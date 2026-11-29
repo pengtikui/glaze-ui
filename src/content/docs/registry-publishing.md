@@ -1,7 +1,7 @@
 ---
 title: Registry 发布
 navLabel: Registry 发布
-description: 编译 230 项静态 Registry JSON，支持 GitHub Raw 与自托管部署。
+description: 编译 253 项静态 Registry JSON，支持 GitHub Raw 与自托管部署。
 order: 5
 ---
 
@@ -10,7 +10,7 @@ order: 5
 执行 `pnpm run build:registry` 生成以下静态文件：
 
 - `registry.json` 与 `public/r/registry.json`：根索引清单
-- `public/r/<name>.json`：230 项独立 JSON（4 核心 + 82 组件 + 119 卡片 + 10 Blocks + 15 页面）
+- `public/r/<name>.json`：253 项独立 JSON（6 核心与预设库 + 82 组件 + 140 卡片 + 10 Blocks + 15 页面）
 - `public/llms.txt`、`public/llms-full.txt` 与 `public/llms/*.md`：AI 检索索引
 
 ## 默认分发（GitHub Raw）

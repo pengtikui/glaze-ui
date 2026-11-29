@@ -1,0 +1,111 @@
+import { StatusDot } from '@/components/ui/status-dot'
+import { StatusPill } from '@/components/ui/status-pill'
+import { Tile } from '@/components/ui/tile'
+import { getSocialPlatform, SocialPlatformBadge, type SocialPlatformId } from '@/lib/social'
+import { TILE_THEMES, type Status, type TileTone } from '@/lib/tokens'
+
+export interface SocialPresenceItem {
+  id: string
+  platform: SocialPlatformId
+  platformName?: string
+  handle: string
+  status: Status
+  statusText: string
+  followers?: string
+  href?: string
+}
+
+export interface SocialPresenceListCardProps {
+  /** 卡片标题 */
+  title?: string
+  /** 总体可用状态 */
+  overallStatus?: Status
+  /** 总体状态文案 */
+  overallLabel?: string
+  /** 多平台实时状态条目（支持 65 个平台，建议 4–5 项） */
+  accounts: SocialPresenceItem[]
+  /** 点击条目回调 */
+  onAccountClick?: (item: SocialPresenceItem) => void
+  /** 卡片色调 */
+  tone?: TileTone
+}
+
+export function SocialPresenceListCard({
+  title = '全平台状态',
+  overallStatus = 'normal',
+  overallLabel = '活跃在线',
+  accounts,
+  onAccountClick,
+  tone = 'white',
+}: SocialPresenceListCardProps) {
+  const theme = TILE_THEMES[tone]
+
+  const rowBg = theme.dark
+    ? 'rgba(255,255,255,0.09)'
+    : theme.bg === '#FFFFFF'
+      ? '#F6F7F9'
+      : 'rgba(255,255,255,0.66)'
+
+  return (
+    <Tile size="t" tone={tone} className="justify-between gap-4">
+      <div className="flex items-center justify-between gap-2">
+        <span className="truncate font-glaze-display text-[17px] font-extrabold">{title}</span>
+        <StatusPill status={overallStatus} label={overallLabel} size="sm" />
+      </div>
+
+      <div className="flex flex-1 flex-col justify-between gap-2">
+        {accounts.slice(0, 5).map((acc) => {
+          const preset = getSocialPlatform(acc.platform)
+
+          return (
+            <button
+              key={acc.id}
+              type="button"
+              onClick={() => {
+                onAccountClick?.(acc)
+                if (acc.href) {
+                  window.open(acc.href, '_blank', 'noopener,noreferrer')
+                }
+              }}
+              className="flex w-full cursor-pointer items-center justify-between gap-2.5 rounded-inner px-3 py-2.5 text-left transition-colors hover:brightness-[0.97] glaze-focus"
+              style={{ backgroundColor: rowBg }}
+            >
+              <div className="flex min-w-0 items-center gap-2.5">
+                <SocialPlatformBadge platform={acc.platform} size="sm" />
+                <div className="min-w-0">
+                  <div className="flex items-center gap-1.5">
+                    <span className="truncate text-[13px] font-bold" style={{ color: theme.ink }}>
+                      {acc.platformName ?? preset.label}
+                    </span>
+                    <StatusDot
+                      status={acc.status}
+                      size="sm"
+                      mode={acc.status === 'disabled' ? 'static' : acc.status === 'error' ? 'blink' : 'ripple'}
+                    />
+                  </div>
+                  <div className="truncate text-[11px]" style={{ color: theme.soft }}>
+                    {acc.statusText}
+                  </div>
+                </div>
+              </div>
+
+              <div className="shrink-0 text-right">
+                {acc.followers && (
+                  <div
+                    className="font-glaze-mono text-[12px] font-bold tabular-nums"
+                    style={{ color: theme.ink }}
+                  >
+                    {acc.followers}
+                  </div>
+                )}
+                <div className="max-w-[84px] truncate font-glaze-mono text-[10px]" style={{ color: theme.soft }}>
+                  {acc.handle}
+                </div>
+              </div>
+            </button>
+          )
+        })}
+      </div>
+    </Tile>
+  )
+}

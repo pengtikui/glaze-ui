@@ -853,7 +853,7 @@ export function HomeNetworkDemoPage() {
       {/* Workbench Header */}
       <header className="z-20 flex shrink-0 flex-wrap items-center justify-between gap-3 px-5 pt-4 pb-2">
         <div className="flex min-w-0 items-center gap-3">
-          <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-[14px] bg-[#0B3D38] text-white">
+          <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-control bg-[#0B3D38] text-white">
             <HouseLine size={22} weight="duotone" />
           </div>
           <div className="min-w-0">

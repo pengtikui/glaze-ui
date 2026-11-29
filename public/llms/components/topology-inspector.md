@@ -208,7 +208,7 @@ export function TopologyInspector({
                   <button
                     type="button"
                     onClick={() => onSelect?.({ type: 'node', id: src.id })}
-                    className="flex cursor-pointer items-center justify-between gap-2 rounded-[12px] bg-white px-3 py-2 text-left transition-colors hover:bg-[#EEF7FD]"
+                    className="flex cursor-pointer items-center justify-between gap-2 rounded-item bg-white px-3 py-2 text-left transition-colors hover:bg-[#EEF7FD]"
                   >
                     <span className="inline-flex min-w-0 items-center gap-2 text-[13px] font-semibold text-[#1B1F27]">
                       <ArrowRight size={13} className="shrink-0 text-[#4A9BD8]" />
@@ -221,7 +221,7 @@ export function TopologyInspector({
                   <button
                     type="button"
                     onClick={() => onSelect?.({ type: 'node', id: tgt.id })}
-                    className="flex cursor-pointer items-center justify-between gap-2 rounded-[12px] bg-white px-3 py-2 text-left transition-colors hover:bg-[#EEF7FD]"
+                    className="flex cursor-pointer items-center justify-between gap-2 rounded-item bg-white px-3 py-2 text-left transition-colors hover:bg-[#EEF7FD]"
                   >
                     <span className="inline-flex min-w-0 items-center gap-2 text-[13px] font-semibold text-[#1B1F27]">
                       <ArrowLeft size={13} className="shrink-0 text-[#7B80EA]" />
@@ -236,7 +236,7 @@ export function TopologyInspector({
             {/* Key Link Metrics */}
             <div className="grid grid-cols-2 gap-2">
               {edge.data?.bandwidth && (
-                <div className="rounded-[14px] bg-[#F6F7F9] p-3">
+                <div className="rounded-control bg-[#F6F7F9] p-3">
                   <span className="block text-[11px] text-[#8A90A0]">实时带宽 / 速率</span>
                   <span className="mt-0.5 block font-glaze-mono text-[15px] font-bold text-[#1B1F27]">
                     {edge.data.bandwidth}
@@ -244,7 +244,7 @@ export function TopologyInspector({
                 </div>
               )}
               {edge.data?.latency && (
-                <div className="rounded-[14px] bg-[#F6F7F9] p-3">
+                <div className="rounded-control bg-[#F6F7F9] p-3">
                   <span className="block text-[11px] text-[#8A90A0]">往返延迟 RTT</span>
                   <span className="mt-0.5 block font-glaze-mono text-[15px] font-bold text-[#1B1F27]">
                     {edge.data.latency}
@@ -252,7 +252,7 @@ export function TopologyInspector({
                 </div>
               )}
               {edge.data?.loss && (
-                <div className="rounded-[14px] bg-[#F6F7F9] p-3">
+                <div className="rounded-control bg-[#F6F7F9] p-3">
                   <span className="block text-[11px] text-[#8A90A0]">丢包 / 错误率</span>
                   <span
                     className="mt-0.5 block font-glaze-mono text-[15px] font-bold"
@@ -263,7 +263,7 @@ export function TopologyInspector({
                 </div>
               )}
               {edge.data?.protocol && (
-                <div className="rounded-[14px] bg-[#F6F7F9] p-3">
+                <div className="rounded-control bg-[#F6F7F9] p-3">
                   <span className="block text-[11px] text-[#8A90A0]">传输协议</span>
                   <span className="mt-0.5 block font-glaze-mono text-[15px] font-bold text-[#1B1F27]">
                     {edge.data.protocol}
@@ -365,7 +365,7 @@ export function TopologyInspector({
                     key={child.id}
                     type="button"
                     onClick={() => onSelect?.({ type: 'node', id: child.id })}
-                    className="flex cursor-pointer items-center justify-between gap-2 rounded-[14px] bg-[#F6F7F9] px-3 py-2.5 text-left transition-colors hover:bg-[#EEF7FD]"
+                    className="flex cursor-pointer items-center justify-between gap-2 rounded-control bg-[#F6F7F9] px-3 py-2.5 text-left transition-colors hover:bg-[#EEF7FD]"
                   >
                     <div className="min-w-0">
                       <div className="truncate text-[13px] font-semibold text-[#1B1F27]">
@@ -473,7 +473,7 @@ export function TopologyInspector({
           {node.data.metrics && node.data.metrics.length > 0 && (
             <div className="grid grid-cols-2 gap-2">
               {node.data.metrics.map((m, idx) => (
-                <div key={idx} className="rounded-[14px] bg-[#F6F7F9] p-3">
+                <div key={idx} className="rounded-control bg-[#F6F7F9] p-3">
                   <span className="block text-[11px] font-medium text-[#8A90A0]">{m.label}</span>
                   <span
                     className="mt-0.5 block font-glaze-mono text-[15px] font-bold"
@@ -528,7 +528,7 @@ export function TopologyInspector({
                         key={edge.id}
                         type="button"
                         onClick={() => onSelect?.({ type: 'node', id: peer.id })}
-                        className="flex cursor-pointer items-center justify-between gap-2 rounded-[12px] bg-[#F6F7F9] px-3 py-2 text-left transition-colors hover:bg-[#EEF7FD]"
+                        className="flex cursor-pointer items-center justify-between gap-2 rounded-item bg-[#F6F7F9] px-3 py-2 text-left transition-colors hover:bg-[#EEF7FD]"
                       >
                         <span className="inline-flex min-w-0 items-center gap-2 text-[12.5px] font-semibold text-[#1B1F27]">
                           <ArrowRight size={12} className="shrink-0 text-[#4A9BD8]" />
@@ -558,7 +558,7 @@ export function TopologyInspector({
                         key={edge.id}
                         type="button"
                         onClick={() => onSelect?.({ type: 'node', id: peer.id })}
-                        className="flex cursor-pointer items-center justify-between gap-2 rounded-[12px] bg-[#F6F7F9] px-3 py-2 text-left transition-colors hover:bg-[#F3F4FE]"
+                        className="flex cursor-pointer items-center justify-between gap-2 rounded-item bg-[#F6F7F9] px-3 py-2 text-left transition-colors hover:bg-[#F3F4FE]"
                       >
                         <span className="inline-flex min-w-0 items-center gap-2 text-[12.5px] font-semibold text-[#1B1F27]">
                           <ArrowRight size={12} className="shrink-0 text-[#7B80EA]" />

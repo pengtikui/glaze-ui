@@ -30,7 +30,7 @@ export function ObjectDetailCard({
   return (
     <Tile size="w" tone={tone}>
       <div className="flex items-center gap-3">
-        <IconTile hue={iconHue} size="md" className="w-10 h-10 rounded-[12px]">
+        <IconTile hue={iconHue} size="md" className="w-10 h-10 rounded-item">
           {icon ?? <Cube size={20} />}
         </IconTile>
         <span className="flex-1 min-w-0 flex flex-col gap-0.5">

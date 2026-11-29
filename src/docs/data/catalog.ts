@@ -127,6 +127,7 @@ export const CARD_DOMAIN_CATEGORIES = [
   { id: 'charts', title: '图表与分析', en: 'Charts & Analytics' },
   { id: 'ops', title: '运维、拓扑与 IoT', en: 'Ops, Topology & IoT' },
   { id: 'ai', title: 'AI 与智能体', en: 'AI & Agents' },
+  { id: 'social', title: '社交与个人主页', en: 'Social & Creator Bio' },
   { id: 'collaboration', title: '列表、日程与协作', en: 'Lists, Schedule & Tasks' },
   { id: 'controls', title: '交互、表单与控制', en: 'Forms, Controls & Actions' },
   { id: 'data-views', title: '表格与通栏视图', en: 'Tables & Full-Width' },

@@ -176,7 +176,7 @@ export function CommandDialog({
         <BaseDialog.Viewport className="fixed inset-0 z-50 flex items-start justify-center overflow-y-auto px-4 pt-[12vh] pb-6">
           <BaseDialog.Popup
             className={cn(
-              'glaze-dialog-popup relative w-full overflow-hidden rounded-[24px] bg-white shadow-[0_24px_64px_rgba(18,58,92,0.20)] outline-none',
+              'glaze-dialog-popup relative w-full overflow-hidden rounded-tile bg-white shadow-[0_24px_64px_rgba(18,58,92,0.20)] outline-none',
               className,
             )}
             style={{ maxWidth }}
@@ -374,7 +374,7 @@ export const CommandItem = React.forwardRef<
         else if (ref) ref.current = node
       }}
       className={cn(
-        'relative flex cursor-pointer items-center gap-2.5 rounded-[14px] px-3 py-2.5 text-[13.5px] font-medium text-[#1B1F27] outline-none select-none transition-colors duration-150',
+        'relative flex cursor-pointer items-center gap-2.5 rounded-control px-3 py-2.5 text-[13.5px] font-medium text-[#1B1F27] outline-none select-none transition-colors duration-150',
         'data-[selected=true]:bg-[#F3F4FE] data-[selected=true]:text-[#262B7A]',
         'data-[disabled=true]:pointer-events-none data-[disabled=true]:opacity-45',
         className,

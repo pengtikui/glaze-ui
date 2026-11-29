@@ -292,6 +292,36 @@ body {
 }
 
 /* ================================================================
+   Apple-style Continuous Corners (Native CSS corner-shape)
+   Progressive enhancement: Chromium 139+ renders G2-like superellipse
+   curves with optical radius compensation; other engines fall back
+   cleanly to standard circular border-radius with zero JS overhead.
+   Explicitly excludes `rounded-full` pill controls and micro radii.
+   ================================================================ */
+@utility glaze-squircle {
+  corner-shape: squircle;
+}
+
+@supports (corner-shape: superellipse(1.6)) {
+  :root {
+    --radius-tile: 32px;
+    --radius-overlay: 23px;
+    --radius-inner: 21px;
+    --radius-control: 16px;
+  }
+
+  .rounded-tile,
+  .rounded-overlay,
+  .rounded-inner,
+  .rounded-control,
+  .glaze-toast-root,
+  .glaze-toast-anchored-root,
+  .glaze-topology .react-flow__minimap {
+    corner-shape: superellipse(1.6);
+  }
+}
+
+/* ================================================================
    Pure-CSS GPU-Composited Overlay & Modal Transitions
    ================================================================ */
 .glaze-popup {
@@ -453,7 +483,7 @@ body {
   margin: 0 auto;
   width: 100%;
   box-sizing: border-box;
-  border-radius: 20px;
+  border-radius: var(--radius-overlay, 20px);
   border: 1px solid rgba(232, 235, 240, 0.95);
   background: #FFFFFF;
   padding: 14px 16px;
@@ -634,7 +664,7 @@ body {
 .glaze-toast-anchored-root {
   position: relative;
   box-sizing: border-box;
-  border-radius: 16px;
+  border-radius: var(--radius-inner, 18px);
   border: 1px solid rgba(232, 235, 240, 0.95);
   background: #FFFFFF;
   padding: 9px 13px;
@@ -711,7 +741,7 @@ body {
 }
 
 .glaze-topology .react-flow__minimap {
-  border-radius: 18px;
+  border-radius: var(--radius-inner, 18px);
   overflow: hidden;
   border: 1px solid var(--glaze-n100);
   box-shadow: var(--glaze-shadow-overlay);

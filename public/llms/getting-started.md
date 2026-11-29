@@ -67,7 +67,7 @@ export function Providers({ children }: { children: React.ReactNode }) {
 # Install UI primitives & charts (82 available)
 npx shadcn@latest add @glaze/button @glaze/dialog @glaze/calendar @glaze/data-table
 
-# Install Bento business cards (119 available)
+# Install Bento business cards (140 available)
 npx shadcn@latest add @glaze/status-card @glaze/area-trend-card @glaze/data-table-card
 
 # Install reusable composite Blocks (10 available)

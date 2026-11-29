@@ -262,7 +262,7 @@ export function TopologyNodeCard({
       {/* Inline Telemetry Metrics */}
       {!isCompact && data.metrics && data.metrics.length > 0 && (
         <div
-          className="grid gap-1.5 rounded-[12px] px-2.5 py-2"
+          className="grid gap-1.5 rounded-item px-2.5 py-2"
           style={{
             gridTemplateColumns: `repeat(${Math.min(data.metrics.length, 3)}, minmax(0, 1fr))`,
             backgroundColor: isDark ? 'rgba(255,255,255,0.09)' : '#F6F7F9',

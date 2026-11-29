@@ -28,7 +28,7 @@ export function PricingPlansCard({
         {plans.slice(0, 3).map((p) => (
           <div
             key={p.id}
-            className="flex flex-col justify-between gap-5 rounded-[22px] p-5"
+            className="flex flex-col justify-between gap-5 rounded-overlay p-5"
             style={{
               backgroundColor: p.highlighted ? HUE_PALETTES[p.hue][100] : '#F6F7F9',
               color: p.highlighted ? HUE_PALETTES[p.hue][900] : '#1B1F27',

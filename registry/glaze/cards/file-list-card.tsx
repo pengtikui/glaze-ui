@@ -27,7 +27,7 @@ export function FileListCard({
           return (
             <div
               key={f.name}
-              className="flex items-center gap-3 rounded-2xl bg-[#F6F7F9] px-3 py-2.5"
+              className="flex items-center gap-3 rounded-inner bg-[#F6F7F9] px-3 py-2.5"
             >
               <IconTile hue={meta.hue} size="sm" radius="icon">
                 {meta.icon}

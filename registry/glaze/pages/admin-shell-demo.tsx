@@ -1478,7 +1478,7 @@ function AdminShellWorkspace({
               type="button"
               aria-label="切换工作区"
               className={cn(
-                'flex w-full cursor-pointer items-center rounded-[18px] transition-colors duration-150 outline-none',
+                'flex w-full cursor-pointer items-center rounded-inner transition-colors duration-150 outline-none',
                 'focus-visible:ring-2 focus-visible:ring-[#7B80EA]',
                 isCollapsed
                   ? 'mx-auto h-11 w-11 justify-center p-0 hover:bg-[#F6F7F9]'
@@ -1486,7 +1486,7 @@ function AdminShellWorkspace({
               )}
             >
               <span
-                className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-[12px] font-glaze-display text-[13px] font-extrabold"
+                className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-item font-glaze-display text-[13px] font-extrabold"
                 style={{ backgroundColor: wsPalette[100], color: wsPalette[700] }}
               >
                 {activeWorkspace.code}
@@ -2889,7 +2889,7 @@ function AdminShellWorkspace({
               'sticky z-30 w-full bg-white',
               isEdgeSidebar
                 ? 'top-0 lg:border-l lg:border-[#F2F3F5]'
-                : 'top-3 rounded-[22px] sm:top-4',
+                : 'top-3 rounded-overlay sm:top-4',
             )}
           >
             <div
@@ -3058,7 +3058,7 @@ function AdminShellWorkspace({
                         navigate('inbox')
                       }}
                       className={cn(
-                        'flex cursor-pointer flex-col gap-0.5 rounded-[14px] p-2.5 text-left transition-colors hover:bg-[#F6F7F9]',
+                        'flex cursor-pointer flex-col gap-0.5 rounded-control p-2.5 text-left transition-colors hover:bg-[#F6F7F9]',
                         item.unread && 'bg-[#F3F4FE]/60',
                       )}
                     >

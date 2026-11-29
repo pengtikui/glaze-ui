@@ -13,7 +13,7 @@ npx shadcn@latest add @glaze/autocomplete
 - **Exports**: `Autocomplete`
 - **Base UI Primitive**: `@base-ui/react/autocomplete` ([Base UI Docs](https://base-ui.com/react/components/autocomplete))
 - **NPM Dependencies**: `@base-ui/react`, `@phosphor-icons/react`, `cn`
-- **Registry Dependencies**: `@glaze/motion`
+- **Registry Dependencies**: `@glaze/motion`, `@glaze/style`
 
 ## API Reference
 
@@ -105,7 +105,7 @@ export function Autocomplete({
                 <BaseAutocomplete.Item
                   key={item}
                   value={item}
-                  className="cursor-pointer rounded-[12px] px-3 py-2 text-[14px] text-[#1B1F27] select-none outline-none transition-colors duration-150 ease-[cubic-bezier(0.2,0,0,1)] data-highlighted:bg-[#F2F3F5]"
+                  className="cursor-pointer rounded-item px-3 py-2 text-[14px] text-[#1B1F27] select-none outline-none transition-colors duration-150 ease-[cubic-bezier(0.2,0,0,1)] data-highlighted:bg-[#F2F3F5]"
                 >
                   {item}
                 </BaseAutocomplete.Item>

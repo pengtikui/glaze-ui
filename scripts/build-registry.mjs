@@ -86,6 +86,10 @@ function analyzeFileDependencies(code, selfName) {
       regDeps.add(depRef('motion'))
     } else if (spec === '@/lib/topology') {
       regDeps.add(depRef('topology'))
+    } else if (spec === '@/lib/social') {
+      regDeps.add(depRef('social'))
+    } else if (spec === '@/lib/social-icons') {
+      regDeps.add(depRef('social-icons'))
     } else if (spec.startsWith('@/components/ui/')) {
       const target = spec.replace('@/components/ui/', '')
       if (target !== selfName) regDeps.add(depRef(target))
@@ -494,6 +498,36 @@ addRegistryItem(
     files: [{ path: topologyLibPath, type: 'registry:lib', target: 'lib/topology.ts' }],
   },
   new Map([[topologyLibPath, topologyLibContent]]),
+)
+
+const socialIconsLibPath = 'registry/glaze/lib/social-icons.ts'
+const socialIconsLibContent = fs.readFileSync(path.join(ROOT, socialIconsLibPath), 'utf8')
+addRegistryItem(
+  {
+    name: 'social-icons',
+    type: 'registry:lib',
+    title: 'Glaze Official Simple Icons SVG Paths',
+    description: '从 simple-icons 同步保存的 70 个官方社交、设计、开发与影音平台 SVG 路径与官方品牌色数据。',
+    categories: ['social'],
+    files: [{ path: socialIconsLibPath, type: 'registry:lib', target: 'lib/social-icons.ts' }],
+  },
+  new Map([[socialIconsLibPath, socialIconsLibContent]]),
+)
+
+const socialLibPath = 'registry/glaze/lib/social.ts'
+const socialLibContent = fs.readFileSync(path.join(ROOT, socialLibPath), 'utf8')
+addRegistryItem(
+  {
+    name: 'social',
+    type: 'registry:lib',
+    title: 'Glaze Social Platforms Registry',
+    description: '覆盖 86 个国内外主流社交、内容、开源、设计与音视频平台的官方 Simple Icons 品牌徽章与元数据预设库。',
+    dependencies: ['cn', '@phosphor-icons/react'],
+    registryDependencies: [depRef('tokens'), depRef('social-icons')],
+    categories: ['social'],
+    files: [{ path: socialLibPath, type: 'registry:lib', target: 'lib/social.ts' }],
+  },
+  new Map([[socialLibPath, socialLibContent]]),
 )
 
 // 2. All 58 UI components

@@ -13,7 +13,7 @@ npx shadcn@latest add @glaze/combobox
 - **Exports**: `Combobox`, `MultiCombobox`
 - **Base UI Primitive**: `@base-ui/react/combobox` ([Base UI Docs](https://base-ui.com/react/components/combobox))
 - **NPM Dependencies**: `@base-ui/react`, `@phosphor-icons/react`, `cn`
-- **Registry Dependencies**: `@glaze/motion`
+- **Registry Dependencies**: `@glaze/motion`, `@glaze/style`
 
 ## API Reference
 
@@ -154,7 +154,7 @@ export function Combobox({
                   key={item.value}
                   value={item}
                   className={cn(
-                    'flex cursor-pointer items-center justify-between gap-2 rounded-[12px] px-3 py-2 text-[14px] text-[#1B1F27] select-none outline-none',
+                    'flex cursor-pointer items-center justify-between gap-2 rounded-item px-3 py-2 text-[14px] text-[#1B1F27] select-none outline-none',
                     'transition-colors duration-150 ease-[cubic-bezier(0.2,0,0,1)]',
                     'data-highlighted:bg-[#F2F3F5]',
                     'data-selected:bg-[#E4E6FD]/70 data-selected:font-semibold data-selected:text-[#262B7A]',
@@ -259,7 +259,7 @@ export function MultiCombobox({
                   key={item.value}
                   value={item}
                   className={cn(
-                    'flex cursor-pointer items-center justify-between rounded-[12px] px-3 py-2 text-[14px] text-[#1B1F27] select-none outline-none',
+                    'flex cursor-pointer items-center justify-between rounded-item px-3 py-2 text-[14px] text-[#1B1F27] select-none outline-none',
                     'transition-colors duration-150 ease-[cubic-bezier(0.2,0,0,1)]',
                     'data-highlighted:bg-[#F2F3F5]',
                     'data-selected:bg-[#E4E6FD]/70 data-selected:font-semibold data-selected:text-[#262B7A]',

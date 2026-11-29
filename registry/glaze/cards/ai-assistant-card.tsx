@@ -95,7 +95,7 @@ export function AiAssistantCard({
     <Tile size="l" tone={tone} className="justify-between gap-3">
       <div className="flex items-center justify-between gap-2">
         <div className="flex items-center gap-2">
-          <span className="inline-flex h-7 w-7 items-center justify-center rounded-[10px] bg-[#E4E6FD] text-[#4A4FB8]">
+          <span className="inline-flex h-7 w-7 items-center justify-center rounded-icon bg-[#E4E6FD] text-[#4A4FB8]">
             <Sparkle size={15} weight="duotone" />
           </span>
           <span className="font-glaze-display text-[17px] font-extrabold">{title}</span>

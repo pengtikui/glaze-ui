@@ -484,7 +484,7 @@ function FormErrorsBound({
     <div
       role="alert"
       className={cn(
-        'flex flex-col gap-1 rounded-[14px] bg-[#FDE5DC] px-3.5 py-2.5 text-[13px] font-medium text-[#A6360F]',
+        'flex flex-col gap-1 rounded-control bg-[#FDE5DC] px-3.5 py-2.5 text-[13px] font-medium text-[#A6360F]',
         className,
       )}
       {...props}

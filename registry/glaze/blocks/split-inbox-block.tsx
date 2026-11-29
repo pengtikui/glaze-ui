@@ -153,7 +153,7 @@ export function SplitInboxBlock() {
                         )
                       }}
                       className={cn(
-                        'flex w-full cursor-pointer flex-col gap-1.5 rounded-[16px] border-0 p-3.5 text-left transition-colors',
+                        'flex w-full cursor-pointer flex-col gap-1.5 rounded-inner border-0 p-3.5 text-left transition-colors',
                         isActive ? 'bg-white' : 'bg-transparent hover:bg-white/60',
                       )}
                     >
@@ -224,7 +224,7 @@ export function SplitInboxBlock() {
                   </div>
                 </div>
 
-                <div className="rounded-[18px] bg-white p-4 text-[13.5px] leading-relaxed whitespace-pre-line text-[#1B1F27]">
+                <div className="rounded-inner bg-white p-4 text-[13.5px] leading-relaxed whitespace-pre-line text-[#1B1F27]">
                   {active.body}
                 </div>
               </div>

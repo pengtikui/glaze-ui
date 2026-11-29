@@ -45,7 +45,7 @@ function PaneContent({ pane }: { pane: SplitComparePane }) {
 
       <div className="grid grid-cols-3 gap-2">
         {pane.metrics.map((m) => (
-          <div key={m.label} className="rounded-[12px] bg-white px-3 py-2">
+          <div key={m.label} className="rounded-item bg-white px-3 py-2">
             <div className="text-[11px] text-[#6B7280]">{m.label}</div>
             <div className="mt-0.5 font-glaze-display text-[16px] font-extrabold tabular-nums text-[#1B1F27]">
               {m.value}
@@ -55,7 +55,7 @@ function PaneContent({ pane }: { pane: SplitComparePane }) {
       </div>
 
       {pane.snippet && (
-        <pre className="m-0 overflow-x-auto rounded-[12px] bg-[#1B1F27] px-3 py-2.5 font-glaze-mono text-[11px] leading-relaxed text-[#E2E8F0]">
+        <pre className="m-0 overflow-x-auto rounded-item bg-[#1B1F27] px-3 py-2.5 font-glaze-mono text-[11px] leading-relaxed text-[#E2E8F0]">
           {pane.snippet}
         </pre>
       )}

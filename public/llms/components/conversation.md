@@ -269,7 +269,7 @@ export function ConversationEmptyState({
       {...props}
     >
       <div
-        className="flex h-14 w-14 items-center justify-center rounded-[18px]"
+        className="flex h-14 w-14 items-center justify-center rounded-inner"
         style={{ backgroundColor: palette[100], color: palette[700] }}
       >
         {icon ?? <Sparkle size={26} weight="duotone" />}

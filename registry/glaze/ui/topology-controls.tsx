@@ -260,7 +260,7 @@ export function TopologyLegend({
   return (
     <Panel position={position} className={cn('!m-3 max-w-[calc(100%-24px)]', className)}>
       <div
-        className="flex flex-wrap items-center gap-x-3 gap-y-1 rounded-[18px] border border-[#E8EBF0] bg-white/95 px-3 py-1.5 text-[11.5px] font-medium text-[#5B6170] sm:rounded-full sm:px-3.5 sm:py-2 sm:text-[12px]"
+        className="flex flex-wrap items-center gap-x-3 gap-y-1 rounded-inner border border-[#E8EBF0] bg-white/95 px-3 py-1.5 text-[11.5px] font-medium text-[#5B6170] sm:rounded-full sm:px-3.5 sm:py-2 sm:text-[12px]"
         style={{
           boxShadow: '0 8px 24px rgba(18, 58, 92, 0.08), 0 1px 3px rgba(18, 58, 92, 0.04)',
         }}

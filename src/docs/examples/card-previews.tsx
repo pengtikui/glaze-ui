@@ -134,6 +134,27 @@ import {
   OtpVerifyCard,
   QuickFormCard,
   SplitCompareCard,
+  CreatorProfileGridCard,
+  SocialAppDownloadCard,
+  SocialAudienceTrendCard,
+  SocialAudioNowCard,
+  SocialBioBannerCard,
+  SocialCommunityInviteCard,
+  SocialDesignShowcaseCard,
+  SocialFollowerCard,
+  SocialGithubContribCard,
+  SocialHubBannerCard,
+  SocialLinkTileCard,
+  SocialLinksStackCard,
+  SocialMilestoneFeedCard,
+  SocialNewsletterCard,
+  SocialPlatformRowCard,
+  SocialPostHighlightCard,
+  SocialPresenceListCard,
+  SocialQrCard,
+  SocialStatusCard,
+  SocialSupportCard,
+  SocialVideoDropCard,
 } from '@/components/cards'
 import { useToast } from '@/components/ui/toast'
 
@@ -1601,6 +1622,387 @@ export const CARD_PREVIEW_RENDERERS: Record<string, (ctx: BlockPreviewContext) =
         ],
         snippet: 'protocol: http3-quic\npool_size: 256\nkeepalive: 60s',
       }}
+    />
+  ),
+  'social-follower-card': ({ toast }) => (
+    <SocialFollowerCard
+      platform="youtube"
+      handle="@LinmoDev"
+      followers="58.9K"
+      delta="+2.4K"
+      verified
+      showBell
+      trendBars={[38, 52, 46, 68, 74, 86, 100]}
+      tone="white"
+      onFollowChange={(f) =>
+        toast({ title: f ? '已订阅 @LinmoDev 频道' : '已取消订阅', status: f ? 'normal' : 'info' })
+      }
+    />
+  ),
+  'social-status-card': () => (
+    <SocialStatusCard
+      platform="spotify"
+      status="normal"
+      statusLabel="正在听歌"
+      activity="Midnight City"
+      detail="M83 · Hurry Up, We're Dreaming"
+      elapsed="已播放 02:18 / 04:03"
+      tone="mint"
+      href="https://open.spotify.com"
+    />
+  ),
+  'social-link-tile-card': ({ toast }) => (
+    <SocialLinkTileCard
+      platform="xiaohongshu"
+      title="小红书设计笔记"
+      handle="@林墨聊设计"
+      badge="12.8W 获赞"
+      tone="rose"
+      onClick={() => toast({ title: '正在打开小红书主页', status: 'info' })}
+    />
+  ),
+  'social-qr-card': ({ toast }) => (
+    <SocialQrCard
+      platform="wechat"
+      title="微信交个朋友"
+      handle="linmo_studio"
+      hint="备注「设计交流」通过更快"
+      tone="mint"
+      onCopy={(id) => toast({ title: '已复制微信号', description: id, status: 'normal' })}
+    />
+  ),
+  'social-support-card': ({ toast }) => (
+    <SocialSupportCard
+      platform="coffee"
+      title="请我喝杯手冲"
+      subtitle="支持持续维护开源组件库"
+      tiers={['1 杯', '3 杯', '5 杯']}
+      supporters={186}
+      goalPercent={78}
+      tone="peach"
+      onSupport={(tier) => toast({ title: `感谢支持（${tier}）`, status: 'normal' })}
+    />
+  ),
+  'social-audio-now-card': ({ toast }) => (
+    <SocialAudioNowCard
+      platform="spotify"
+      title="Midnight City"
+      artist="M83"
+      coverHue="mint"
+      defaultPlaying
+      tone="ink"
+      onPlayingChange={(p) => toast({ title: p ? '继续播放 Midnight City' : '已暂停播放', status: 'info' })}
+      onLikeChange={(l) => toast({ title: l ? '已收藏到我的喜欢' : '已取消收藏', status: 'normal' })}
+    />
+  ),
+  'social-community-invite-card': ({ toast }) => (
+    <SocialCommunityInviteCard
+      platform="discord"
+      communityName="Glaze 设计工程社"
+      subtitle="组件源码与设计评审"
+      onlineCount="348 在线"
+      memberCount="12.4K 成员"
+      tone="periwinkle"
+      onJoinChange={(j) => toast({ title: j ? '欢迎加入 Glaze 设计工程社' : '已退出社区预览', status: 'normal' })}
+    />
+  ),
+  'social-bio-banner-card': ({ toast }) => (
+    <SocialBioBannerCard
+      name="林墨 Linmo"
+      handle="@linmo.design"
+      initials="林"
+      avatarHue="periwinkle"
+      verified
+      status="normal"
+      bio="独立设计系统架构师 & 开源作者，专注柔和色彩、高密度界面排版与无障碍前端工程。"
+      location="上海 · UTC+8"
+      tags={['Design Systems', 'React', '开源作者']}
+      profileUrl="https://glaze.bio/linmo"
+      tone="white"
+      onFollowChange={(f) => toast({ title: f ? '已关注林墨' : '已取消关注', status: 'normal' })}
+      onShare={(url) => toast({ title: '已复制个人主页链接', description: url, status: 'info' })}
+    />
+  ),
+  'social-platform-row-card': ({ toast }) => (
+    <SocialPlatformRowCard
+      title="全平台粉丝"
+      totalFollowers="248.6K"
+      totalDelta="+7.4%"
+      tone="white"
+      platforms={[
+        { id: 'bili', platform: 'bilibili', followers: '92.4K', delta: '+8.2%' },
+        { id: 'xhs', platform: 'xiaohongshu', followers: '68.5K', delta: '+11%' },
+        { id: 'x', platform: 'x', followers: '49.6K', delta: '+4.1%' },
+        { id: 'gh', platform: 'github', followers: '38.1K', delta: '+5.2%' },
+      ]}
+      onPlatformClick={(item) => toast({ title: `打开 ${item.label ?? item.platform} 主页`, description: `${item.followers} 粉丝`, status: 'info' })}
+    />
+  ),
+  'social-post-highlight-card': ({ toast }) => (
+    <SocialPostHighlightCard
+      platform="x"
+      author="林墨 Linmo"
+      handle="@linmo_ui"
+      timestamp="2 小时前"
+      content="刚把 Glaze（釉）设计系统的社交卡片组扩充到 21 张，接入 70 个 Simple Icons 官方品牌 SVG，涵盖粉丝数、实时状态、GitHub 提交热力图、App Store 下载与作品集。"
+      pinned
+      likes={1284}
+      replies="96"
+      reposts="312"
+      views="48.2K"
+      tone="sky"
+      onLikeChange={(liked) => toast({ title: liked ? '已点赞该动态' : '已取消点赞', status: 'info' })}
+    />
+  ),
+  'social-newsletter-card': ({ toast }) => (
+    <SocialNewsletterCard
+      platform="substack"
+      title="设计工程周刊"
+      description="每周五发出一篇深度设计系统与前端交互拆解"
+      subscribers="18.4K 读者"
+      cadence="每周五 · 免费"
+      tone="sky"
+      onSubscribe={(email) => toast({ title: '订阅成功', description: `已向 ${email} 发送欢迎邮件`, status: 'normal' })}
+    />
+  ),
+  'social-video-drop-card': ({ toast }) => (
+    <SocialVideoDropCard
+      platform="bilibili"
+      title="从零构建无描边柔和色彩设计系统：140 张卡片排版心法"
+      subtitle="EP.42 · 前端与设计系统实战"
+      duration="18:42"
+      views="84.2K 播放"
+      likes="6.4K"
+      publishedAt="昨天更新"
+      tone="white"
+      onPlay={() => toast({ title: '正在打开 B站 视频', status: 'info' })}
+      onSubscribeChange={(s) => toast({ title: s ? '已关注 UP 主' : '已取消关注', status: 'normal' })}
+    />
+  ),
+  'social-github-contrib-card': ({ toast }) => (
+    <SocialGithubContribCard
+      username="pengtikui"
+      subtitle="Glaze Design System · Open Source"
+      totalCommits="1,428"
+      streak="42 天连续"
+      stars="4.6K"
+      tone="white"
+      onFollowChange={(f) => toast({ title: f ? '已 Follow @pengtikui' : '已取消 Follow', status: 'normal' })}
+    />
+  ),
+  'social-app-download-card': ({ toast }) => (
+    <SocialAppDownloadCard
+      store="appstore"
+      appName="Glaze Notes"
+      tagline="极简柔和色彩与卡片式知识空间"
+      category="效率工具 · 免费含内购"
+      rating="4.9"
+      reviewCount="3.2K 评分"
+      versionInfo="v2.4 · 42 MB"
+      devices={['iOS', 'macOS', 'iPadOS']}
+      appIconHue="periwinkle"
+      tone="white"
+      onDownload={() => toast({ title: '正在前往 App Store 获取 Glaze Notes', status: 'normal' })}
+    />
+  ),
+  'social-links-stack-card': ({ toast }) => (
+    <SocialLinksStackCard
+      name="林墨 Linmo"
+      handle="@linmo.design"
+      initials="林"
+      avatarHue="lilac"
+      verified
+      tone="white"
+      links={[
+        { id: 'l1', title: 'Glaze 开源组件库', subtitle: 'GitHub · 135 张卡片', platform: 'github', badge: '4.6K ★' },
+        { id: 'l2', title: 'B站技术与设计频道', subtitle: '每周深度实战视频', platform: 'bilibili', badge: '92.4K' },
+        { id: 'l3', title: '小红书视觉笔记', subtitle: '配色与版式日常分享', platform: 'xiaohongshu', badge: 'HOT' },
+        { id: 'l4', title: '小宇宙设计播客', subtitle: 'EP.28 独立创作者访谈', platform: 'xiaoyuzhou', badge: 'NEW' },
+        { id: 'l5', title: '知识星球交流圈', subtitle: '源码答疑与设计评审', platform: 'zsxq', badge: '3.2K' },
+      ]}
+      socialBar={['x', 'github', 'bilibili', 'xiaohongshu', 'wechat']}
+      onLinkClick={(item) => toast({ title: `跳转：${item.title}`, status: 'info' })}
+      onSocialClick={(p) => toast({ title: `正在打开 ${p}`, status: 'info' })}
+    />
+  ),
+  'social-presence-list-card': ({ toast }) => (
+    <SocialPresenceListCard
+      title="全平台实时状态"
+      overallStatus="normal"
+      overallLabel="4 平台活跃"
+      tone="white"
+      accounts={[
+        { id: 'p1', platform: 'bilibili', handle: '林墨Design', status: 'error', statusText: '直播中 · 写组件库', followers: '92.4K' },
+        { id: 'p2', platform: 'github', handle: '@pengtikui', status: 'normal', statusText: '刚推送 3 个提交', followers: '38.1K' },
+        { id: 'p3', platform: 'netease-music', handle: '林墨的歌单', status: 'info', statusText: '正在听 · 夜航星', followers: '4.2K' },
+        { id: 'p4', platform: 'discord', handle: 'linmo#0420', status: 'normal', statusText: '开源社区频道在线', followers: '6.2K' },
+        { id: 'p5', platform: 'xiaohongshu', handle: '@林墨聊设计', status: 'warning', statusText: '28 分钟前发布笔记', followers: '68.5K' },
+      ]}
+      onAccountClick={(acc) => toast({ title: `${acc.handle} · ${acc.statusText}`, status: 'info' })}
+    />
+  ),
+  'social-milestone-feed-card': ({ toast }) => (
+    <SocialMilestoneFeedCard
+      title="创作里程碑"
+      summary="近 90 天成就"
+      tone="white"
+      milestones={[
+        { id: 'm1', platform: 'bilibili', title: '突破 10 万粉丝银牌成就', metric: '100K 粉', date: '11月24日' },
+        { id: 'm2', platform: 'xiaohongshu', title: '配色教程笔记冲上热门', metric: '12.4W 赞', date: '11月12日' },
+        { id: 'm3', platform: 'github', title: 'Glaze UI 登顶周榜趋势', metric: '4.6K ★', date: '10月29日' },
+        { id: 'm4', platform: 'youtube', title: '设计系统架构视频破 10W', metric: '108K 播', date: '10月14日' },
+        { id: 'm5', platform: 'xiaoyuzhou', title: '播客订阅突破三万里程碑', metric: '31.2K 订', date: '09月28日' },
+      ]}
+      onSelect={(item) => toast({ title: item.title, description: item.metric, status: 'normal' })}
+    />
+  ),
+  'creator-profile-grid-card': ({ toast }) => (
+    <CreatorProfileGridCard
+      name="林墨 Linmo"
+      handle="@linmo.design"
+      initials="林"
+      avatarHue="periwinkle"
+      verified
+      location="上海"
+      status="normal"
+      statusLabel="开放咨询"
+      bio="打造温和、无边界的现代界面系统。平时在 GitHub 写开源组件、在 B站 与 YouTube 分享设计工程视频。"
+      tone="white"
+      tiles={[
+        { id: 'b1', platform: 'bilibili', handle: '林墨Design', followers: '92.4K', hue: 'sky' },
+        { id: 'b2', platform: 'xiaohongshu', handle: '@林墨聊设计', followers: '68.5K', hue: 'rose' },
+        { id: 'b3', platform: 'github', handle: 'pengtikui', followers: '38.1K', hue: 'periwinkle' },
+        { id: 'b4', platform: 'youtube', handle: 'Linmo Dev', followers: '58.9K', hue: 'coral' },
+      ]}
+      featured={{
+        label: '最新发布',
+        title: 'Glaze UI · 135 张模块化卡片与 65 平台社交套件全解析',
+        meta: '阅读 8 min',
+      }}
+      onNavigate={(label) => toast({ title: `正在前往 ${label}`, status: 'info' })}
+      onFollowChange={(f) => toast({ title: f ? '已关注林墨' : '已取消关注', status: 'normal' })}
+    />
+  ),
+  'social-audience-trend-card': () => (
+    <SocialAudienceTrendCard
+      title="全网涨粉趋势"
+      tone="white"
+      channels={[
+        {
+          id: 'all',
+          platform: 'website',
+          label: '全网',
+          totalFollowers: '312.6K',
+          delta: '+18.4K / 30d',
+          engagementRate: '6.8%',
+          dailyAvg: '+614',
+          hue: 'periwinkle',
+          data: [
+            { date: '11/01', followers: 294200 },
+            { date: '11/06', followers: 297800 },
+            { date: '11/11', followers: 301500 },
+            { date: '11/16', followers: 304900 },
+            { date: '11/21', followers: 308700 },
+            { date: '11/26', followers: 312600 },
+          ],
+        },
+        {
+          id: 'bili',
+          platform: 'bilibili',
+          totalFollowers: '92.4K',
+          delta: '+7.6K',
+          engagementRate: '8.4%',
+          dailyAvg: '+253',
+          data: [
+            { date: '11/01', followers: 84800 },
+            { date: '11/06', followers: 86100 },
+            { date: '11/11', followers: 87900 },
+            { date: '11/16', followers: 89200 },
+            { date: '11/21', followers: 91000 },
+            { date: '11/26', followers: 92400 },
+          ],
+        },
+        {
+          id: 'xhs',
+          platform: 'xiaohongshu',
+          totalFollowers: '68.5K',
+          delta: '+6.2K',
+          engagementRate: '9.1%',
+          dailyAvg: '+206',
+          data: [
+            { date: '11/01', followers: 62300 },
+            { date: '11/06', followers: 63400 },
+            { date: '11/11', followers: 65100 },
+            { date: '11/16', followers: 66200 },
+            { date: '11/21', followers: 67300 },
+            { date: '11/26', followers: 68500 },
+          ],
+        },
+        {
+          id: 'x',
+          platform: 'x',
+          totalFollowers: '49.6K',
+          delta: '+2.4K',
+          engagementRate: '4.5%',
+          dailyAvg: '+80',
+          data: [
+            { date: '11/01', followers: 47200 },
+            { date: '11/06', followers: 47600 },
+            { date: '11/11', followers: 48100 },
+            { date: '11/16', followers: 48600 },
+            { date: '11/21', followers: 49100 },
+            { date: '11/26', followers: 49600 },
+          ],
+        },
+      ]}
+    />
+  ),
+  'social-design-showcase-card': ({ toast }) => (
+    <SocialDesignShowcaseCard
+      platform="figma"
+      author="林墨工作室"
+      handle="@linmo.design"
+      summary="28 个开源文件 · 42K 社区复用"
+      tone="white"
+      shots={[
+        { id: 'ds1', title: 'Glaze UI Kit v2', tag: 'UI Kit', likes: 842, views: '18K', hue: 'periwinkle', artStyle: 'ui-grid' },
+        { id: 'ds2', title: '柔彩色阶 Token 集', tag: 'Tokens', likes: 624, views: '12K', hue: 'rose', artStyle: 'palette' },
+        { id: 'ds3', title: '移动卡片交互原型', tag: 'iOS', likes: 519, views: '9.4K', hue: 'sky', artStyle: 'mobile-app' },
+        { id: 'ds4', title: '中文字体排印规范', tag: 'Type', likes: 412, views: '7.8K', hue: 'mint', artStyle: 'typography' },
+      ]}
+      onFollowChange={(f) => toast({ title: f ? '已关注 Figma 社区主页' : '已取消关注', status: 'normal' })}
+      onShotClick={(shot) => toast({ title: `预览作品：${shot.title}`, status: 'info' })}
+    />
+  ),
+  'social-hub-banner-card': ({ toast }) => (
+    <SocialHubBannerCard
+      name="林墨 Linmo"
+      handle="@linmo.design"
+      bio="开源设计系统作者 & 独立创作者，全平台分享组件架构、动效设计与高密度界面美学。"
+      initials="林"
+      avatarHue="periwinkle"
+      verified
+      location="上海 · Remote"
+      tags={['Design Systems', 'Open Source', 'Creator']}
+      status="normal"
+      statusLabel="在线创作中"
+      totalAudience="312.6K"
+      audienceDelta="+8.4% / 30d"
+      profileUrl="https://glaze.bio/linmo"
+      tone="white"
+      platforms={[
+        { id: 'h1', platform: 'bilibili', handle: '林墨Design', followers: '92.4K', delta: '+8.2%', status: 'error', statusText: '直播中' },
+        { id: 'h2', platform: 'xiaohongshu', handle: '@林墨聊设计', followers: '68.5K', delta: '+11%', status: 'normal', statusText: '刚更新' },
+        { id: 'h3', platform: 'youtube', handle: '@LinmoDev', followers: '58.9K', delta: '+9.4%', status: 'normal', statusText: '周更' },
+        { id: 'h4', platform: 'x', name: 'X (Twitter)', handle: '@linmo_ui', followers: '49.6K', delta: '+4.1%', status: 'normal', statusText: '活跃' },
+        { id: 'h5', platform: 'github', handle: 'pengtikui', followers: '38.1K', delta: '+5.2%', status: 'normal', statusText: '刚提交' },
+        { id: 'h6', platform: 'wechat-mp', handle: '林墨设计工程', followers: '24.8K', delta: '+6.0%', status: 'info', statusText: '周刊中' },
+        { id: 'h7', platform: 'xiaoyuzhou', handle: '设计电波 FM', followers: '31.2K', delta: '+14%', status: 'info', statusText: '新单集' },
+        { id: 'h8', platform: 'figma', handle: '@linmo', followers: '19.4K', delta: '+7.1%', status: 'normal', statusText: '免费 Kit' },
+      ]}
+      onPlatformClick={(item) => toast({ title: `打开 ${item.name ?? item.platform}`, description: `${item.handle} · ${item.followers}`, status: 'info' })}
+      onShare={(url) => toast({ title: '已复制主页链接', description: url, status: 'info' })}
+      onFollowChange={(f) => toast({ title: f ? '已关注林墨全平台' : '已取消关注', status: 'normal' })}
     />
   ),
 }

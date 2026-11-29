@@ -1,6 +1,6 @@
 # Glaze（釉） Design System
 
-> 基于 Base UI 1.9、Tailwind CSS v4 与 Recharts v3 的无障碍设计系统与 shadcn Registry. 82 single-file UI components, 119 specialized Bento cards, 10 reusable business blocks, and 15 full application pages published as a shadcn Registry.
+> 基于 Base UI 1.9、Tailwind CSS v4 与 Recharts v3 的无障碍设计系统与 shadcn Registry. 82 single-file UI components, 140 specialized Bento cards, 10 reusable business blocks, and 15 full application pages published as a shadcn Registry.
 
 ## Quick CLI Reference
 
@@ -15,7 +15,7 @@
 
 - [Getting Started & Registry Setup](/llms/getting-started.md): Configure `components.json`, install `@glaze/style`, and wrap providers.
 - [Design Foundations & Strict Rules](/llms/foundations.md): Canvas, shadowless cards, capsule radii, 9 pastel hues, 4-col dense grid, Base UI v1.9 conventions, CSS-first motion rules.
-- [119 Specialized Cards Catalog](/llms/cards.md): Complete index of S/W/T/L/F Bento cards (`/cards`).
+- [140 Specialized Cards Catalog](/llms/cards.md): Complete index of S/W/T/L/F Bento cards (`/cards`).
 - [10 Reusable Business Blocks](/llms/blocks.md): Composite multi-component business modules (`/blocks`).
 - [15 Full Application Pages](/llms/pages.md): End-to-end pages and their standalone preview routes (`/pages`).
 

@@ -138,7 +138,7 @@ export function AiArtifact({
       <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#EEF0F3] px-4 py-3">
         <div className="flex min-w-0 items-center gap-2.5">
           <span
-            className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-[10px]"
+            className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-icon"
             style={{ backgroundColor: palette[100], color: palette[700] }}
           >
             <FileCode size={16} weight="duotone" />
@@ -251,7 +251,7 @@ export function AiFileTree({
           onClick={() => (isFolder ? toggle(node.path) : onSelectPath?.(node.path))}
           style={{ paddingLeft: 10 + depth * 14 }}
           className={cn(
-            'flex w-full cursor-pointer items-center justify-between gap-2 rounded-[10px] py-1.5 pr-2.5 text-left text-[12.5px] transition-colors outline-none',
+            'flex w-full cursor-pointer items-center justify-between gap-2 rounded-icon py-1.5 pr-2.5 text-left text-[12.5px] transition-colors outline-none',
             isSelected
               ? 'bg-[#E4E6FD] font-bold text-[#262B7A]'
               : 'font-medium text-[#1B1F27] hover:bg-white',

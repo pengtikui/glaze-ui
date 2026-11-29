@@ -41,7 +41,7 @@ export function AppLauncherCard({
             key={app.id}
             type="button"
             onClick={app.onClick}
-            className="group flex flex-col items-center gap-2 border-0 bg-transparent p-0 cursor-pointer glaze-focus rounded-2xl"
+            className="group flex flex-col items-center gap-2 border-0 bg-transparent p-0 cursor-pointer glaze-focus rounded-inner"
           >
             <IconTile
               hue={app.hue}

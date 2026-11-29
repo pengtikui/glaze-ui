@@ -12,7 +12,7 @@ npx shadcn@latest add @glaze/form
 - **Import Path**: `@/components/ui/form`
 - **Exports**: `createFormHook`, `createFormHookContexts`, `formOptions`, `revalidateLogic`, `useField`, `useForm`, `useStore`, `formatFormError`, `getFieldErrors`, `isFieldInvalid`, `useFormContext`, `useFormField`, `Form`, `FormItem`, `FormLabel`, `FormControl`, `FormDescription`, `FormMessage`, `FormErrors`, `FormSubscribe`, `FormSubmit`, `FormReset`
 - **NPM Dependencies**: `@tanstack/react-form`, `cn`
-- **Registry Dependencies**: `@glaze/button`
+- **Registry Dependencies**: `@glaze/button`, `@glaze/style`
 
 ## API Reference
 
@@ -668,7 +668,7 @@ function FormErrorsBound({
     <div
       role="alert"
       className={cn(
-        'flex flex-col gap-1 rounded-[14px] bg-[#FDE5DC] px-3.5 py-2.5 text-[13px] font-medium text-[#A6360F]',
+        'flex flex-col gap-1 rounded-control bg-[#FDE5DC] px-3.5 py-2.5 text-[13px] font-medium text-[#A6360F]',
         className,
       )}
       {...props}

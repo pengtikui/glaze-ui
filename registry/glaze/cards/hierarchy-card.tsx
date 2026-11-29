@@ -46,7 +46,7 @@ export function HierarchyCard({
       <div className="overflow-x-auto">
         <div className="min-w-215 flex items-start text-[13px] leading-4.5">
         {/* Root Node */}
-        <div className="shrink-0 w-47 h-16 px-3 flex items-center gap-2.5 rounded-2xl bg-[#123A5C] text-white">
+        <div className="shrink-0 w-47 h-16 px-3 flex items-center gap-2.5 rounded-inner bg-[#123A5C] text-white">
           <IconTile hue="dark-glass" size="sm">
             {rootIcon ?? <TreeStructure size={18} />}
           </IconTile>

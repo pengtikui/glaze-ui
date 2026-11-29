@@ -354,7 +354,7 @@ export function ChartTooltipContent({
     <div
       className={cn(
         'pointer-events-none tabular-nums',
-        compact ? 'min-w-26 rounded-[12px] px-2.5 py-1.5 text-[11px]' : 'min-w-36 rounded-[16px] px-3.5 py-2.5 text-[12px]',
+        compact ? 'min-w-26 rounded-item px-2.5 py-1.5 text-[11px]' : 'min-w-36 rounded-inner px-3.5 py-2.5 text-[12px]',
         isInk
           ? 'border border-white/10 bg-[#1B1F27] text-white shadow-[0_8px_24px_rgba(27,31,39,0.22)]'
           : 'border border-[#E8EBF0] bg-white text-[#1B1F27] shadow-[var(--glaze-shadow-overlay)]',

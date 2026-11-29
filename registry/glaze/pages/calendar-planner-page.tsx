@@ -227,7 +227,7 @@ export function CalendarPlannerPage() {
                                     status: 'info',
                                   })
                                 }
-                                className="flex cursor-pointer flex-col gap-2 rounded-[16px] p-3 transition-transform hover:-translate-y-0.5"
+                                className="flex cursor-pointer flex-col gap-2 rounded-inner p-3 transition-transform hover:-translate-y-0.5"
                                 style={{ backgroundColor: pal[100], color: pal[900] }}
                               >
                                 <div className="flex items-center justify-between text-[11px] font-bold">

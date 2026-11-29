@@ -13,7 +13,7 @@ npx shadcn@latest add @glaze/tooltip
 - **Exports**: `TooltipProvider`, `Tooltip`
 - **Base UI Primitive**: `@base-ui/react/tooltip` ([Base UI Docs](https://base-ui.com/react/components/tooltip))
 - **NPM Dependencies**: `@base-ui/react`, `cn`
-- **Registry Dependencies**: `@glaze/motion`
+- **Registry Dependencies**: `@glaze/motion`, `@glaze/style`
 
 ## API Reference
 
@@ -74,7 +74,7 @@ export function Tooltip({
           <BaseTooltip.Popup
             className={cn(
               POPUP_TRANSITION_CLASS,
-              'rounded-[12px] bg-[#1B1F27] px-3 py-1.5 text-[12px] font-medium text-white shadow-[0_8px_24px_rgba(27,31,39,0.2)]',
+              'rounded-item bg-[#1B1F27] px-3 py-1.5 text-[12px] font-medium text-white shadow-[0_8px_24px_rgba(27,31,39,0.2)]',
             )}
           >
             {content}

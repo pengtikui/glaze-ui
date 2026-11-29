@@ -632,7 +632,7 @@ export function DataTable<TData extends RowData>({
 
       {/* Bulk Row Selection Bar */}
       {enableRowSelection && selectedCount > 0 && (
-        <div className="flex flex-wrap items-center justify-between gap-2.5 rounded-[18px] bg-[#F3F4FE] px-4 py-2.5">
+        <div className="flex flex-wrap items-center justify-between gap-2.5 rounded-inner bg-[#F3F4FE] px-4 py-2.5">
           <div className="flex items-center gap-2.5">
             <span className="inline-flex h-6 min-w-6 items-center justify-center rounded-full bg-[#4A4FB8] px-2 font-glaze-mono text-[11px] font-bold text-white">
               {selectedCount}

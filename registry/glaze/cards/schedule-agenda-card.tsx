@@ -27,7 +27,7 @@ export function ScheduleAgendaCard({
         {events.map((ev) => (
           <div
             key={`${ev.time}-${ev.title}`}
-            className="flex gap-2.5 rounded-2xl px-3 py-2"
+            className="flex gap-2.5 rounded-inner px-3 py-2"
             style={{ backgroundColor: cardBg }}
           >
             <span

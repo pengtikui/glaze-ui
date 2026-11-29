@@ -201,7 +201,7 @@ export function ToolCallInput({ input, label = '调用参数', className }: Tool
       <span className="text-[11px] font-bold tracking-[0.04em] text-[#8A90A0] uppercase">
         {label}
       </span>
-      <pre className="m-0 overflow-x-auto rounded-[12px] bg-white p-3 font-glaze-mono text-[12px] leading-relaxed text-[#1B1F27]">
+      <pre className="m-0 overflow-x-auto rounded-item bg-white p-3 font-glaze-mono text-[12px] leading-relaxed text-[#1B1F27]">
         <code>{formatted}</code>
       </pre>
     </div>
@@ -238,7 +238,7 @@ export function ToolCallOutput({
       </span>
       <pre
         className={cn(
-          'm-0 overflow-x-auto rounded-[12px] p-3 font-glaze-mono text-[12px] leading-relaxed',
+          'm-0 overflow-x-auto rounded-item p-3 font-glaze-mono text-[12px] leading-relaxed',
           isError ? 'bg-[#FEF2EE] text-[#A6360F]' : 'bg-white text-[#1B1F27]',
         )}
       >

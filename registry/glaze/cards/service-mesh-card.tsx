@@ -76,7 +76,7 @@ export function ServiceMeshCard({
           style={{ gridTemplateColumns: `repeat(${Math.min(metrics.length, 3)}, minmax(0, 1fr))` }}
         >
           {metrics.slice(0, 3).map((m, idx) => (
-            <div key={idx} className="rounded-[14px] bg-[#F6F7F9] px-3 py-2">
+            <div key={idx} className="rounded-control bg-[#F6F7F9] px-3 py-2">
               <span className="block text-[11px] text-[#8A90A0]">{m.label}</span>
               <span className="mt-0.5 block font-glaze-mono text-[15px] font-bold text-[#1B1F27]">
                 {m.value}

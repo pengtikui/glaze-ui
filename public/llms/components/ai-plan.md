@@ -167,7 +167,7 @@ export function AiPlanHeader({
       <BaseCollapsible.Trigger className="group flex w-full cursor-pointer items-center justify-between gap-3 text-left outline-none">
         <div className="flex min-w-0 items-center gap-2.5">
           <span
-            className="inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-[10px]"
+            className="inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-icon"
             style={{ backgroundColor: palette[100], color: palette[700] }}
           >
             <ListChecks size={15} weight="bold" />
@@ -257,7 +257,7 @@ export function AiPlanStep({
     <div
       data-status={status}
       className={cn(
-        'flex items-start gap-2.5 rounded-[12px] px-3 py-2 transition-colors',
+        'flex items-start gap-2.5 rounded-item px-3 py-2 transition-colors',
         status === 'running' ? 'bg-white' : 'bg-transparent',
         status === 'skipped' && 'opacity-55',
         className,

@@ -857,7 +857,7 @@ export function NetworkTopologyDemoPage() {
       {/* Top Floating Workbench Header */}
       <header className="z-20 flex shrink-0 flex-wrap items-center justify-between gap-3 px-5 pt-4 pb-2">
         <div className="flex min-w-0 items-center gap-3">
-          <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-[14px] bg-[#123A5C] text-white">
+          <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-control bg-[#123A5C] text-white">
             <Graph size={22} weight="duotone" />
           </div>
           <div className="min-w-0">

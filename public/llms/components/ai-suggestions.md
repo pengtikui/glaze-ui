@@ -189,7 +189,7 @@ export function AiQueue({
             <div
               key={item.id}
               className={cn(
-                'flex items-center justify-between gap-2 rounded-[10px] px-2.5 py-1.5 text-[12.5px]',
+                'flex items-center justify-between gap-2 rounded-icon px-2.5 py-1.5 text-[12.5px]',
                 item.status === 'running' ? 'bg-white font-semibold text-[#262B7A]' : 'text-[#1B1F27]',
               )}
             >
@@ -223,7 +223,7 @@ export function AiQueue({
           {completed.map((item) => (
             <div
               key={item.id}
-              className="flex items-center justify-between gap-2 rounded-[10px] px-2.5 py-1 text-[12px] text-[#6B7280]"
+              className="flex items-center justify-between gap-2 rounded-icon px-2.5 py-1 text-[12px] text-[#6B7280]"
             >
               <div className="flex min-w-0 items-center gap-2">
                 <CheckCircle

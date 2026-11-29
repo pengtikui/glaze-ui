@@ -213,7 +213,7 @@ export function MailDeskPage() {
         <Sidebar variant="sidebar" collapsible="icon">
           <SidebarHeader className="gap-3 p-3.5">
             <div className="flex items-center gap-2.5 px-1 group-data-[collapsible=icon]/sidebar:justify-center group-data-[collapsible=icon]/sidebar:px-0">
-              <span className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-[10px] bg-[#123A5C] text-white">
+              <span className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-icon bg-[#123A5C] text-white">
                 <EnvelopeSimple size={17} weight="fill" />
               </span>
               <div className="min-w-0 group-data-[collapsible=icon]/sidebar:hidden">

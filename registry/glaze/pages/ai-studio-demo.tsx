@@ -525,7 +525,7 @@ export function AiStudioDemoPage() {
       <header className="sticky top-0 z-30 border-b border-[#E5E8EE]/90 bg-[#F2F4F8]/95 px-4 py-3 sm:px-6">
         <div className="mx-auto flex max-w-[1440px] flex-wrap items-center justify-between gap-3">
           <div className="flex items-center gap-3">
-            <span className="inline-flex h-9 w-9 items-center justify-center rounded-[12px] bg-[#123A5C] text-white">
+            <span className="inline-flex h-9 w-9 items-center justify-center rounded-item bg-[#123A5C] text-white">
               <Sparkle size={18} weight="duotone" />
             </span>
             <div>
@@ -618,8 +618,8 @@ export function AiStudioDemoPage() {
                       onClick={() => setActiveSession(s.id)}
                       className={
                         selected
-                          ? 'flex w-full cursor-pointer flex-col gap-0.5 rounded-[14px] bg-[#F3F4FE] px-3 py-2.5 text-left outline-none'
-                          : 'flex w-full cursor-pointer flex-col gap-0.5 rounded-[14px] px-3 py-2.5 text-left transition-colors hover:bg-[#F6F7F9] outline-none'
+                          ? 'flex w-full cursor-pointer flex-col gap-0.5 rounded-control bg-[#F3F4FE] px-3 py-2.5 text-left outline-none'
+                          : 'flex w-full cursor-pointer flex-col gap-0.5 rounded-control px-3 py-2.5 text-left transition-colors hover:bg-[#F6F7F9] outline-none'
                       }
                     >
                       <span

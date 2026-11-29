@@ -77,7 +77,7 @@ export function MenubarItem({
   return (
     <BaseMenu.Item
       onClick={onClick}
-      className="flex cursor-pointer items-center justify-between gap-4 rounded-[12px] px-3 py-2 text-[13px] font-medium text-[#1B1F27] outline-none transition-colors duration-150 ease-[cubic-bezier(0.2,0,0,1)] data-highlighted:bg-[#F2F3F5]"
+      className="flex cursor-pointer items-center justify-between gap-4 rounded-item px-3 py-2 text-[13px] font-medium text-[#1B1F27] outline-none transition-colors duration-150 ease-[cubic-bezier(0.2,0,0,1)] data-highlighted:bg-[#F2F3F5]"
     >
       <span>{children}</span>
       {shortcut && (

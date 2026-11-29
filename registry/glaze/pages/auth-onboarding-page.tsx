@@ -33,7 +33,7 @@ export function AuthOnboardingPage() {
       <div className="flex w-full max-w-[1040px] flex-col gap-6">
         <header className="flex flex-wrap items-center justify-between gap-4">
           <div className="flex items-center gap-2.5">
-            <span className="inline-flex h-9 w-9 items-center justify-center rounded-[12px] bg-[#123A5C] font-glaze-display text-[16px] font-extrabold text-white">
+            <span className="inline-flex h-9 w-9 items-center justify-center rounded-item bg-[#123A5C] font-glaze-display text-[16px] font-extrabold text-white">
               G
             </span>
             <div>

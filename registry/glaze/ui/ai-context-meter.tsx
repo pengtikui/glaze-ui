@@ -233,13 +233,13 @@ export function AiModelSelector({
                       setOpen(false)
                     }}
                     className={cn(
-                      'flex w-full cursor-pointer items-start justify-between gap-2.5 rounded-[12px] px-2.5 py-2 text-left transition-colors outline-none',
+                      'flex w-full cursor-pointer items-start justify-between gap-2.5 rounded-item px-2.5 py-2 text-left transition-colors outline-none',
                       selected ? 'bg-[#F3F4FE]' : 'hover:bg-[#F6F7F9]',
                     )}
                   >
                     <div className="flex min-w-0 items-start gap-2.5">
                       <span
-                        className="mt-0.5 inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-[9px]"
+                        className="mt-0.5 inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-icon"
                         style={{ backgroundColor: palette[100], color: palette[700] }}
                       >
                         {m.tag === '极速' ? (

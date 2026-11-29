@@ -108,7 +108,7 @@ export function ContextMenu({
                   <BaseContextMenu.CheckboxItem
                     checked={item.checked}
                     onCheckedChange={() => item.onSelect?.()}
-                    className="flex cursor-pointer items-center justify-between gap-3 rounded-[12px] px-3 py-2 text-[13px] font-medium text-[#1B1F27] select-none outline-none transition-colors duration-150 ease-[cubic-bezier(0.2,0,0,1)] data-highlighted:bg-[#F2F3F5]"
+                    className="flex cursor-pointer items-center justify-between gap-3 rounded-item px-3 py-2 text-[13px] font-medium text-[#1B1F27] select-none outline-none transition-colors duration-150 ease-[cubic-bezier(0.2,0,0,1)] data-highlighted:bg-[#F2F3F5]"
                   >
                     <span className="flex items-center gap-2">
                       <span className="inline-flex h-4 w-4 items-center justify-center text-[#4A4FB8]">
@@ -128,7 +128,7 @@ export function ContextMenu({
                   <BaseContextMenu.Item
                     onClick={item.onSelect}
                     className={cn(
-                      'flex cursor-pointer items-center justify-between gap-3 rounded-[12px] px-3 py-2 text-[13px] font-medium select-none outline-none transition-colors duration-150 ease-[cubic-bezier(0.2,0,0,1)]',
+                      'flex cursor-pointer items-center justify-between gap-3 rounded-item px-3 py-2 text-[13px] font-medium select-none outline-none transition-colors duration-150 ease-[cubic-bezier(0.2,0,0,1)]',
                       item.danger
                         ? 'text-[#A6360F] data-highlighted:bg-[#FDE5DC]'
                         : 'text-[#1B1F27] data-highlighted:bg-[#F2F3F5]',

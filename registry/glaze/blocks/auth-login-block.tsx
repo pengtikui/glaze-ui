@@ -64,7 +64,7 @@ export function AuthLoginBlock({
       >
         <div className="flex items-center justify-between gap-2">
           <span className="inline-flex items-center gap-2 font-glaze-display text-[18px] font-extrabold text-white">
-            <span className="inline-flex h-8 w-8 items-center justify-center rounded-[10px] bg-white/15">
+            <span className="inline-flex h-8 w-8 items-center justify-center rounded-icon bg-white/15">
               <Sparkle size={16} weight="fill" />
             </span>
             {brandName}

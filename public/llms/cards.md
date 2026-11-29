@@ -1,4 +1,4 @@
-# Glaze 119 Specialized Cards Catalog
+# Glaze 140 Specialized Cards Catalog
 
 Cards are specialized Bento components on the same dimension as UI components. Install any card via `npx shadcn@latest add @glaze/<slug>` and import from `@/components/cards/<slug>`.
 
@@ -36,6 +36,13 @@ Cards are specialized Bento components on the same dimension as UI components. I
 | S30 | `RadialScoreCard` | `@glaze/radial-score-card` | S | charts | 径向评分小卡 — 多环径向进度 · 中心得分 |
 | S31 | `AiTokenBudgetCard` | `@glaze/ai-token-budget-card` | S | ai | AI 上下文预算小卡 — Token 环形用量 · 缓存命中 · 费用 |
 | S32 | `AiAgentStatusCard` | `@glaze/ai-agent-status-card` | S | ai | 智能体运行状态小卡 — 模型标识 · 呼吸状态点 · 子智能体数 |
+| S33 | `SocialFollowerCard` | `@glaze/social-follower-card` | S | social | 社交粉丝数小卡 — 65 平台预设 · 粉丝大数 · 增长胶囊 · 关注按钮 |
+| S34 | `SocialStatusCard` | `@glaze/social-status-card` | S | social | 社交实时状态小卡 — 平台标识 · 呼吸状态点 · 正在进行的动态 |
+| S35 | `SocialLinkTileCard` | `@glaze/social-link-tile-card` | S | social | 社交主页入口小卡 — 品牌方砖 · 跳转角标 · 账号与指标胶囊 |
+| S36 | `SocialQrCard` | `@glaze/social-qr-card` | S | social | 社交名片二维码小卡 — 品牌徽章 · 自适应点阵码 · 账号一键复制 |
+| S37 | `SocialSupportCard` | `@glaze/social-support-card` | S | social | 创作者赞赏小卡 — 支持者头像组 · 目标进度条 · 多档位打赏支持 |
+| S38 | `SocialAudioNowCard` | `@glaze/social-audio-now-card` | S | social | 音乐播客实时播放小卡 — 唱片封面 · 动态声波条 · 播停与红心收藏 |
+| S39 | `SocialCommunityInviteCard` | `@glaze/social-community-invite-card` | S | social | 社区频道邀请小卡 — 在线呼吸点 · 成员头像组 · 一键加入社区 |
 | W1 | `AreaTrendCard` | `@glaze/area-trend-card` | W | charts | 面积趋势卡 — 标题 · 现值 · 面积折线 |
 | W2 | `AppLauncherCard` | `@glaze/app-launcher-card` | W | controls | 应用发射台卡 — 8 宫格彩色应用入口 |
 | W3 | `StepsCard` | `@glaze/steps-card` | W | collaboration | 步骤流程横卡 — 编号进度 · 当前激活步骤 |
@@ -68,6 +75,13 @@ Cards are specialized Bento components on the same dimension as UI components. I
 | W30 | `DateRangeCard` | `@glaze/date-range-card` | W | collaboration | 日期区间快选卡 — 基于 Calendar + Popover 的跨月区间选择与预设切换 |
 | W31 | `OtpVerifyCard` | `@glaze/otp-verify-card` | W | controls | 2FA 动态口令校验卡 — 基于 OTPField 的 6 位安全验证码实时校验 |
 | W32 | `NodeHealthChainCard` | `@glaze/node-health-chain-card` | W | ops | 服务链路健康宽卡 — 基于 TopologyKindIcon 的上游依赖延迟链条 |
+| W33 | `SocialBioBannerCard` | `@glaze/social-bio-banner-card` | W | social | 创作者个人简介横卡 — 头像认证 · 简介坐标 · 关注与复制主页链接 |
+| W34 | `SocialPlatformRowCard` | `@glaze/social-platform-row-card` | W | social | 多平台粉丝矩阵横卡 — 全网总粉 · 4 平台粉丝数与增速快捷矩阵 |
+| W35 | `SocialPostHighlightCard` | `@glaze/social-post-highlight-card` | W | social | 置顶动态精选横卡 — 平台账号 · 置顶推文正文 · 交互点赞与互动数 |
+| W36 | `SocialNewsletterCard` | `@glaze/social-newsletter-card` | W | social | 专栏周刊订阅横卡 — 读者头像组 · 最新期数 · 胶囊邮箱输入与一键订阅 |
+| W37 | `SocialVideoDropCard` | `@glaze/social-video-drop-card` | W | social | 最新视频播客横卡 — 柔彩封面 · 订阅追番与稍后再看 · 播放量互动 |
+| W38 | `SocialGithubContribCard` | `@glaze/social-github-contrib-card` | W | social | GitHub 提交记录横卡 — 7×18 绿阶贡献热力图 · 连续提交 · 语言条与 Follow |
+| W39 | `SocialAppDownloadCard` | `@glaze/social-app-download-card` | W | social | App Store 应用下载横卡 — 应用图标 · 4.9★ 评分 · 交互式获取/下载按钮 |
 | T1 | `BarListCard` | `@glaze/bar-list-card` | T | collaboration | 条形排行卡 — 总指标 · 进度条排行列表 |
 | T2 | `EventTimelineCard` | `@glaze/event-timeline-card` | T | collaboration | 事件时间线卡 — 时间戳 · 状态点 · 事件描述 |
 | T3 | `VerticalBarsCard` | `@glaze/vertical-bars-card` | T | charts | 竖柱趋势竖卡 — 大数字 · 多月竖柱 |
@@ -85,6 +99,9 @@ Cards are specialized Bento components on the same dimension as UI components. I
 | T15 | `StackedColumnCard` | `@glaze/stacked-column-card` | T | charts | 堆叠柱状分布竖卡 — 总指标 · 多状态堆叠竖柱 |
 | T16 | `AiPlanQueueCard` | `@glaze/ai-plan-queue-card` | T | ai | Agent 规划与队列竖卡 — 阶段进度条 · 执行步骤 · 待办队列 |
 | T17 | `AiSourcesCard` | `@glaze/ai-sources-card` | T | ai | RAG 溯源参考竖卡 — 语义命中文档 · 相关度 · 摘要跳转 |
+| T18 | `SocialLinksStackCard` | `@glaze/social-links-stack-card` | T | social | 社交精选链接竖卡 — 头像抬头 · 胶囊堆叠链接树 · 底部社媒栏 |
+| T19 | `SocialPresenceListCard` | `@glaze/social-presence-list-card` | T | social | 全平台在线状态竖卡 — 总体可用状态 · 多平台实时动态与粉丝数列表 |
+| T20 | `SocialMilestoneFeedCard` | `@glaze/social-milestone-feed-card` | T | social | 社交涨粉里程碑竖卡 — 跨平台成就时间轴 · 平台图标与高亮数据胶囊 |
 | L1 | `HeroMetricCard` | `@glaze/hero-metric-card` | L | metrics | 主指标英雄大卡 — 深色聚焦 · 趋势线 · 3 副指标 |
 | L2 | `DonutChartCard` | `@glaze/donut-chart-card` | L | charts | 环形占比图 — 多段圆环 · 中心汇总 · 图例 |
 | L3 | `ItemListCard` | `@glaze/item-list-card` | L | collaboration | 明细列表大卡 — 图标 · 标题 · 状态胶囊列表 |
@@ -105,6 +122,9 @@ Cards are specialized Bento components on the same dimension as UI components. I
 | L18 | `AiTraceInspectorCard` | `@glaze/ai-trace-inspector-card` | L | ai | 智能体执行链路大卡 — 思维链步骤 · 检索胶囊 · 工具入参输出 |
 | L19 | `ServiceMeshCard` | `@glaze/service-mesh-card` | L | ops | 服务依赖网格大卡 — 核心指标带 · 紧凑交互拓扑预览 |
 | L20 | `QuickFormCard` | `@glaze/quick-form-card` | L | controls | 快捷表单提交大卡 — 基于 TanStack Form 的轻量工单提交与实时校验 |
+| L21 | `CreatorProfileGridCard` | `@glaze/creator-profile-grid-card` | L | social | 创作者主页聚合大卡 — 简介认证 · 2×2 品牌子瓷砖 · 精选作品条 |
+| L22 | `SocialAudienceTrendCard` | `@glaze/social-audience-trend-card` | L | social | 全网涨粉趋势大卡 — 多平台分段切换 · 面积趋势图 · 互动率与日均净增 |
+| L23 | `SocialDesignShowcaseCard` | `@glaze/social-design-showcase-card` | L | social | 设计平台作品集大卡 — Figma/Dribbble/Behance 风格 · 2×2 作品画廊与点赞收藏 |
 | F1 | `DataTableCard` | `@glaze/data-table-card` | F | data-views | 数据表格通栏卡 — 基于 TanStack DataTable 的排序、搜索、筛选与列显隐通栏卡 |
 | F2 | `HierarchyCard` | `@glaze/hierarchy-card` | F | data-views | 层级架构通栏卡 — 根节点 · 多分支节点树 |
 | F3 | `PhaseTimelineCard` | `@glaze/phase-timeline-card` | F | data-views | 阶段时间轴通栏卡 — 横向里程碑节点连线 |
@@ -123,3 +143,4 @@ Cards are specialized Bento components on the same dimension as UI components. I
 | F16 | `AiModelEvalCard` | `@glaze/ai-model-eval-card` | F | ai | 多模型评测路由矩阵通栏卡 — 延迟/吞吐/推理得分对比 · 一键切换主路由 |
 | F17 | `TopologyMapCard` | `@glaze/topology-map-card` | F | ops | 交互网络拓扑通栏卡 — 实时流量连线 · 上下游路径追踪 · 缩放工具栏 |
 | F18 | `SplitCompareCard` | `@glaze/split-compare-card` | F | data-views | 可调分栏对比通栏卡 — 基于 Resizable 的双版本灰度配置与指标拖拽对照 |
+| F19 | `SocialHubBannerCard` | `@glaze/social-hub-banner-card` | F | social | 全平台社交主页通栏卡 — 创作者名片 · 全网触达汇总 · 4 列平台状态与粉丝矩阵 |

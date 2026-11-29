@@ -10,7 +10,7 @@ order: 1
 | 层级 | 路径 | 数量 | 说明 |
 | --- | --- | --- | --- |
 | **组件** | `@/components/ui/*` | 82 | Base UI 1.9 原语、表单、表格、日历、分栏、图表、AI 与拓扑组件 |
-| **卡片** | `@/components/cards/*` | 119 | 按 `S / W / T / L / F` 尺寸划分的 Bento 专用卡片（`/cards`） |
+| **卡片** | `@/components/cards/*` | 140 | 按 `S / W / T / L / F` 尺寸划分的专用卡片（`/cards`） |
 | **Blocks** | `@/components/blocks/*` | 10 | 组合组件与卡片封装的通用业务区块（`/blocks`） |
 | **页面** | `@/components/pages/*` | 15 | 独立可运行的完整业务页面（`/pages`） |
 
@@ -26,9 +26,9 @@ order: 1
 ```text
 registry/glaze/
 ├── styles/glaze.css             # 主题变量、4 列栅格与纯 CSS 动效
-├── lib/{tokens,motion,topology}.ts
+├── lib/{tokens,motion,topology,social}.ts
 ├── ui/*.tsx                     # 82 个基础组件
-├── cards/*.tsx                  # 119 张业务卡片
+├── cards/*.tsx                  # 140 张业务卡片
 ├── blocks/*.tsx                 # 10 个通用 Blocks
 └── pages/*.tsx                  # 15 个完整页面
 ```
@@ -36,4 +36,4 @@ registry/glaze/
 ## 快速入口
 
 - [安装与 Registry](/docs/installation) · [设计规范](/docs/foundations) · [AI Agent](/docs/ai-agent)
-- [组件 (82)](/docs/components) · [卡片 (119)](/cards) · [Blocks (10)](/blocks) · [页面 (15)](/pages)
+- [组件 (82)](/docs/components) · [卡片 (140)](/cards) · [Blocks (10)](/blocks) · [页面 (15)](/pages)

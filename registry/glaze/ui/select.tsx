@@ -133,7 +133,7 @@ function SelectOptionItem({ option }: { option: SelectOption }) {
       value={option.value}
       disabled={option.disabled}
       className={cn(
-        'flex cursor-pointer items-center justify-between gap-3 rounded-[12px] px-3 py-2 text-[14px] text-[#1B1F27] select-none outline-none',
+        'flex cursor-pointer items-center justify-between gap-3 rounded-item px-3 py-2 text-[14px] text-[#1B1F27] select-none outline-none',
         'transition-colors duration-150 ease-[cubic-bezier(0.2,0,0,1)]',
         'data-highlighted:bg-[#F2F3F5]',
         'data-selected:bg-[#E4E6FD]/70 data-selected:font-semibold data-selected:text-[#262B7A]',

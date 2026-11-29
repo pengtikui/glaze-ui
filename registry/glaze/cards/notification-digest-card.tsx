@@ -33,7 +33,7 @@ export function NotificationDigestCard({
           </HueTag>
         ))}
       </div>
-      <p className="truncate rounded-[12px] bg-[#F6F7F9] px-3 py-2 text-[12px] text-[#5B6170]">
+      <p className="truncate rounded-item bg-[#F6F7F9] px-3 py-2 text-[12px] text-[#5B6170]">
         最新：{latest}
       </p>
     </Tile>

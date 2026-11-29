@@ -24,7 +24,7 @@ export function WeatherForecastCard({
         {days.slice(0, 5).map((d) => (
           <div
             key={d.day}
-            className="flex min-w-0 flex-col items-center gap-1 rounded-2xl px-1.5 py-2.5"
+            className="flex min-w-0 flex-col items-center gap-1 rounded-inner px-1.5 py-2.5"
             style={{
               backgroundColor: theme.dark
                 ? 'rgba(255,255,255,0.1)'

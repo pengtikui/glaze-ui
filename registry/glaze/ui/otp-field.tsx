@@ -27,7 +27,7 @@ export function OTPField({
         <React.Fragment key={index}>
           <BaseOTPField.Input
             className={cn(
-              'h-12 w-11 rounded-2xl border-0 text-center font-glaze-display text-[18px] font-extrabold text-[#1B1F27] tabular-nums outline-none',
+              'h-12 w-11 rounded-inner border-0 text-center font-glaze-display text-[18px] font-extrabold text-[#1B1F27] tabular-nums outline-none',
               surface === 'white'
                 ? 'bg-white shadow-[0_1px_2px_rgba(16,24,40,0.06)] hover:bg-[#FAFBFD]'
                 : 'bg-[#F6F7F9] hover:bg-[#EEF0F4]',

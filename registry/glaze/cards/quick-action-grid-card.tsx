@@ -25,7 +25,7 @@ export function QuickActionGridCard({
             key={a.id}
             type="button"
             onClick={a.onClick}
-            className={`flex min-w-0 cursor-pointer flex-col items-center justify-center gap-1 rounded-[14px] px-2 py-1.5 text-[11px] font-semibold outline-none hover:brightness-95 ${PRESS_CLASS}`}
+            className={`flex min-w-0 cursor-pointer flex-col items-center justify-center gap-1 rounded-control px-2 py-1.5 text-[11px] font-semibold outline-none hover:brightness-95 ${PRESS_CLASS}`}
             style={{
               backgroundColor: theme.dark
                 ? 'rgba(255,255,255,0.12)'

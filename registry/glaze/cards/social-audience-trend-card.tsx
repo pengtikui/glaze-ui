@@ -1,0 +1,129 @@
+import * as React from 'react'
+import { AreaChart } from '@/components/ui/area-chart'
+import { SegmentedControl } from '@/components/ui/segmented-control'
+import { Tile } from '@/components/ui/tile'
+import { getSocialPlatform, SocialPlatformBadge, type SocialPlatformId } from '@/lib/social'
+import { HUE_PALETTES, SEMANTIC_TOKENS, TILE_THEMES, type Hue, type TileTone } from '@/lib/tokens'
+
+export interface SocialAudienceTrendSeries {
+  id: string
+  platform: SocialPlatformId
+  label?: string
+  totalFollowers: string
+  delta: string
+  engagementRate: string
+  dailyAvg: string
+  hue?: Hue
+  data: { date: string; followers: number }[]
+}
+
+export interface SocialAudienceTrendCardProps {
+  /** 卡片标题 */
+  title?: string
+  /** 多平台涨粉趋势数据（支持分段切换查看各平台走势） */
+  channels: SocialAudienceTrendSeries[]
+  /** 卡片色调 */
+  tone?: TileTone
+}
+
+export function SocialAudienceTrendCard({
+  title = '全网涨粉趋势',
+  channels,
+  tone = 'white',
+}: SocialAudienceTrendCardProps) {
+  const [activeId, setActiveId] = React.useState(channels[0]?.id ?? '')
+  const theme = TILE_THEMES[tone]
+
+  const current = React.useMemo(
+    () => channels.find((c) => c.id === activeId) ?? channels[0],
+    [channels, activeId],
+  )
+
+  if (!current) return null
+
+  const preset = getSocialPlatform(current.platform)
+  const hue: Hue = current.hue ?? preset.hue
+  const strokeColor = theme.dark ? '#FFFFFF' : HUE_PALETTES[hue][500]
+
+  const metricBg = theme.dark
+    ? 'rgba(255,255,255,0.1)'
+    : theme.bg === '#FFFFFF'
+      ? '#F6F7F9'
+      : 'rgba(255,255,255,0.72)'
+
+  return (
+    <Tile size="l" tone={tone} className="justify-between gap-4">
+      <div className="flex flex-wrap items-center justify-between gap-2">
+        <div className="flex min-w-0 items-center gap-2.5">
+          <SocialPlatformBadge platform={current.platform} size="sm" />
+          <span className="truncate font-glaze-display text-[17px] font-extrabold">{title}</span>
+        </div>
+
+        {channels.length > 1 && (
+          <SegmentedControl
+            size="sm"
+            value={current.id}
+            onValueChange={setActiveId}
+            listClassName={theme.dark ? 'bg-white/12' : 'bg-[#F2F3F5]'}
+            options={channels.slice(0, 4).map((c) => ({
+              value: c.id,
+              label: c.label ?? getSocialPlatform(c.platform).label,
+            }))}
+          />
+        )}
+      </div>
+
+      <div className="flex flex-wrap items-baseline justify-between gap-3">
+        <div className="flex items-baseline gap-2.5">
+          <span className="font-glaze-display text-[38px] leading-none font-extrabold tracking-[-0.03em] tabular-nums">
+            {current.totalFollowers}
+          </span>
+          <span
+            className="rounded-full px-2.5 py-0.5 font-glaze-mono text-[11px] font-bold"
+            style={{
+              backgroundColor: theme.dark ? 'rgba(255,255,255,0.16)' : SEMANTIC_TOKENS.normal.pillBg,
+              color: theme.dark ? '#FFFFFF' : SEMANTIC_TOKENS.normal.ink,
+            }}
+          >
+            {current.delta}
+          </span>
+        </div>
+
+        <div className="flex items-center gap-2">
+          <span
+            className="rounded-full px-3 py-1 font-glaze-mono text-[11px] font-semibold"
+            style={{ backgroundColor: metricBg, color: theme.soft }}
+          >
+            互动率 <strong style={{ color: theme.ink }}>{current.engagementRate}</strong>
+          </span>
+          <span
+            className="rounded-full px-3 py-1 font-glaze-mono text-[11px] font-semibold"
+            style={{ backgroundColor: metricBg, color: theme.soft }}
+          >
+            日均 <strong style={{ color: theme.ink }}>{current.dailyAvg}</strong>
+          </span>
+        </div>
+      </div>
+
+      <div className="min-h-48 flex-1 w-full">
+        <AreaChart
+          data={current.data}
+          xKey="date"
+          series={[
+            {
+              dataKey: 'followers',
+              label: `${current.label ?? preset.label} 粉丝`,
+              color: strokeColor,
+            },
+          ]}
+          tone={tone}
+          height={200}
+          showGrid
+          showXAxis
+          showYAxis={false}
+          gradient
+        />
+      </div>
+    </Tile>
+  )
+}

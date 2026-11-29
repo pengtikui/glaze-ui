@@ -23,7 +23,7 @@ export function HabitTrackerCard({
         {habits.map((h) => (
           <div
             key={h.name}
-            className="flex flex-col gap-1.5 rounded-2xl p-3"
+            className="flex flex-col gap-1.5 rounded-inner p-3"
             style={{
               backgroundColor: theme.dark
                 ? 'rgba(255,255,255,0.1)'

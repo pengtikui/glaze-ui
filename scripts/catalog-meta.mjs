@@ -1348,6 +1348,7 @@ export const CARD_DOMAIN_CATEGORIES = [
   { id: 'charts', title: '图表与分析', en: 'Charts & Analytics' },
   { id: 'ops', title: '运维、拓扑与 IoT', en: 'Ops, Topology & IoT' },
   { id: 'ai', title: 'AI 与智能体', en: 'AI & Agents' },
+  { id: 'social', title: '社交与个人主页', en: 'Social & Creator Bio' },
   { id: 'collaboration', title: '列表、日程与协作', en: 'Lists, Schedule & Tasks' },
   { id: 'controls', title: '交互、表单与控制', en: 'Forms, Controls & Actions' },
   { id: 'data-views', title: '表格与通栏视图', en: 'Tables & Full-Width' },
@@ -1388,6 +1389,13 @@ export const CARDS_CATALOG_RAW = [
   ['S30', 'RadialScoreCard', '径向评分小卡', '多环径向进度 · 中心得分', 'charts'],
   ['S31', 'AiTokenBudgetCard', 'AI 上下文预算小卡', 'Token 环形用量 · 缓存命中 · 费用', 'ai'],
   ['S32', 'AiAgentStatusCard', '智能体运行状态小卡', '模型标识 · 呼吸状态点 · 子智能体数', 'ai'],
+  ['S33', 'SocialFollowerCard', '社交粉丝数小卡', '65 平台预设 · 粉丝大数 · 增长胶囊 · 关注按钮', 'social'],
+  ['S34', 'SocialStatusCard', '社交实时状态小卡', '平台标识 · 呼吸状态点 · 正在进行的动态', 'social'],
+  ['S35', 'SocialLinkTileCard', '社交主页入口小卡', '品牌方砖 · 跳转角标 · 账号与指标胶囊', 'social'],
+  ['S36', 'SocialQrCard', '社交名片二维码小卡', '品牌徽章 · 自适应点阵码 · 账号一键复制', 'social'],
+  ['S37', 'SocialSupportCard', '创作者赞赏小卡', '支持者头像组 · 目标进度条 · 多档位打赏支持', 'social'],
+  ['S38', 'SocialAudioNowCard', '音乐播客实时播放小卡', '唱片封面 · 动态声波条 · 播停与红心收藏', 'social'],
+  ['S39', 'SocialCommunityInviteCard', '社区频道邀请小卡', '在线呼吸点 · 成员头像组 · 一键加入社区', 'social'],
 
   // W (2×1) — 32 cards
   ['W1', 'AreaTrendCard', '面积趋势卡', '标题 · 现值 · 面积折线', 'charts'],
@@ -1422,6 +1430,13 @@ export const CARDS_CATALOG_RAW = [
   ['W30', 'DateRangeCard', '日期区间快选卡', '基于 Calendar + Popover 的跨月区间选择与预设切换', 'collaboration'],
   ['W31', 'OtpVerifyCard', '2FA 动态口令校验卡', '基于 OTPField 的 6 位安全验证码实时校验', 'controls'],
   ['W32', 'NodeHealthChainCard', '服务链路健康宽卡', '基于 TopologyKindIcon 的上游依赖延迟链条', 'ops'],
+  ['W33', 'SocialBioBannerCard', '创作者个人简介横卡', '头像认证 · 简介坐标 · 关注与复制主页链接', 'social'],
+  ['W34', 'SocialPlatformRowCard', '多平台粉丝矩阵横卡', '全网总粉 · 4 平台粉丝数与增速快捷矩阵', 'social'],
+  ['W35', 'SocialPostHighlightCard', '置顶动态精选横卡', '平台账号 · 置顶推文正文 · 交互点赞与互动数', 'social'],
+  ['W36', 'SocialNewsletterCard', '专栏周刊订阅横卡', '读者头像组 · 最新期数 · 胶囊邮箱输入与一键订阅', 'social'],
+  ['W37', 'SocialVideoDropCard', '最新视频播客横卡', '柔彩封面 · 订阅追番与稍后再看 · 播放量互动', 'social'],
+  ['W38', 'SocialGithubContribCard', 'GitHub 提交记录横卡', '7×18 绿阶贡献热力图 · 连续提交 · 语言条与 Follow', 'social'],
+  ['W39', 'SocialAppDownloadCard', 'App Store 应用下载横卡', '应用图标 · 4.9★ 评分 · 交互式获取/下载按钮', 'social'],
 
   // T (1×2) — 17 cards
   ['T1', 'BarListCard', '条形排行卡', '总指标 · 进度条排行列表', 'collaboration'],
@@ -1441,6 +1456,9 @@ export const CARDS_CATALOG_RAW = [
   ['T15', 'StackedColumnCard', '堆叠柱状分布竖卡', '总指标 · 多状态堆叠竖柱', 'charts'],
   ['T16', 'AiPlanQueueCard', 'Agent 规划与队列竖卡', '阶段进度条 · 执行步骤 · 待办队列', 'ai'],
   ['T17', 'AiSourcesCard', 'RAG 溯源参考竖卡', '语义命中文档 · 相关度 · 摘要跳转', 'ai'],
+  ['T18', 'SocialLinksStackCard', '社交精选链接竖卡', '头像抬头 · 胶囊堆叠链接树 · 底部社媒栏', 'social'],
+  ['T19', 'SocialPresenceListCard', '全平台在线状态竖卡', '总体可用状态 · 多平台实时动态与粉丝数列表', 'social'],
+  ['T20', 'SocialMilestoneFeedCard', '社交涨粉里程碑竖卡', '跨平台成就时间轴 · 平台图标与高亮数据胶囊', 'social'],
 
   // L (2×2) — 20 cards
   ['L1', 'HeroMetricCard', '主指标英雄大卡', '深色聚焦 · 趋势线 · 3 副指标', 'metrics'],
@@ -1463,6 +1481,9 @@ export const CARDS_CATALOG_RAW = [
   ['L18', 'AiTraceInspectorCard', '智能体执行链路大卡', '思维链步骤 · 检索胶囊 · 工具入参输出', 'ai'],
   ['L19', 'ServiceMeshCard', '服务依赖网格大卡', '核心指标带 · 紧凑交互拓扑预览', 'ops'],
   ['L20', 'QuickFormCard', '快捷表单提交大卡', '基于 TanStack Form 的轻量工单提交与实时校验', 'controls'],
+  ['L21', 'CreatorProfileGridCard', '创作者主页聚合大卡', '简介认证 · 2×2 品牌子瓷砖 · 精选作品条', 'social'],
+  ['L22', 'SocialAudienceTrendCard', '全网涨粉趋势大卡', '多平台分段切换 · 面积趋势图 · 互动率与日均净增', 'social'],
+  ['L23', 'SocialDesignShowcaseCard', '设计平台作品集大卡', 'Figma/Dribbble/Behance 风格 · 2×2 作品画廊与点赞收藏', 'social'],
 
   // F (4×auto) — 18 cards
   ['F1', 'DataTableCard', '数据表格通栏卡', '基于 TanStack DataTable 的排序、搜索、筛选与列显隐通栏卡', 'data-views'],
@@ -1483,6 +1504,7 @@ export const CARDS_CATALOG_RAW = [
   ['F16', 'AiModelEvalCard', '多模型评测路由矩阵通栏卡', '延迟/吞吐/推理得分对比 · 一键切换主路由', 'ai'],
   ['F17', 'TopologyMapCard', '交互网络拓扑通栏卡', '实时流量连线 · 上下游路径追踪 · 缩放工具栏', 'ops'],
   ['F18', 'SplitCompareCard', '可调分栏对比通栏卡', '基于 Resizable 的双版本灰度配置与指标拖拽对照', 'data-views'],
+  ['F19', 'SocialHubBannerCard', '全平台社交主页通栏卡', '创作者名片 · 全网触达汇总 · 4 列平台状态与粉丝矩阵', 'social'],
 ]
 
 export const BLOCK_CATEGORIES = [

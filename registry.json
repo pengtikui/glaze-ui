@@ -160,6 +160,46 @@
       ]
     },
     {
+      "name": "social-icons",
+      "type": "registry:lib",
+      "title": "Glaze Official Simple Icons SVG Paths",
+      "description": "从 simple-icons 同步保存的 70 个官方社交、设计、开发与影音平台 SVG 路径与官方品牌色数据。",
+      "categories": [
+        "social"
+      ],
+      "files": [
+        {
+          "path": "registry/glaze/lib/social-icons.ts",
+          "type": "registry:lib",
+          "target": "lib/social-icons.ts"
+        }
+      ]
+    },
+    {
+      "name": "social",
+      "type": "registry:lib",
+      "title": "Glaze Social Platforms Registry",
+      "description": "覆盖 86 个国内外主流社交、内容、开源、设计与音视频平台的官方 Simple Icons 品牌徽章与元数据预设库。",
+      "dependencies": [
+        "cn",
+        "@phosphor-icons/react"
+      ],
+      "registryDependencies": [
+        "@glaze/tokens",
+        "@glaze/social-icons"
+      ],
+      "categories": [
+        "social"
+      ],
+      "files": [
+        {
+          "path": "registry/glaze/lib/social.ts",
+          "type": "registry:lib",
+          "target": "lib/social.ts"
+        }
+      ]
+    },
+    {
       "name": "grid",
       "type": "registry:ui",
       "title": "Grid (四列密集栅格)",
@@ -658,7 +698,8 @@
         "cn"
       ],
       "registryDependencies": [
-        "@glaze/button"
+        "@glaze/button",
+        "@glaze/style"
       ],
       "categories": [
         "inputs"
@@ -707,7 +748,8 @@
         "cn"
       ],
       "registryDependencies": [
-        "@glaze/motion"
+        "@glaze/motion",
+        "@glaze/style"
       ],
       "categories": [
         "selection"
@@ -730,7 +772,8 @@
         "cn"
       ],
       "registryDependencies": [
-        "@glaze/motion"
+        "@glaze/motion",
+        "@glaze/style"
       ],
       "categories": [
         "selection"
@@ -753,7 +796,8 @@
         "cn"
       ],
       "registryDependencies": [
-        "@glaze/motion"
+        "@glaze/motion",
+        "@glaze/style"
       ],
       "categories": [
         "selection"
@@ -1009,7 +1053,8 @@
         "cn"
       ],
       "registryDependencies": [
-        "@glaze/motion"
+        "@glaze/motion",
+        "@glaze/style"
       ],
       "categories": [
         "overlays"
@@ -2004,6 +2049,7 @@
       "registryDependencies": [
         "@glaze/button",
         "@glaze/status-dot",
+        "@glaze/style",
         "@glaze/tokens",
         "@glaze/tooltip",
         "@glaze/topology"
@@ -2727,6 +2773,7 @@
       "registryDependencies": [
         "@glaze/icon-tile",
         "@glaze/motion",
+        "@glaze/style",
         "@glaze/tile",
         "@glaze/tokens"
       ],
@@ -2848,6 +2895,205 @@
       ]
     },
     {
+      "name": "social-follower-card",
+      "type": "registry:component",
+      "title": "S33 社交粉丝数小卡 (SocialFollowerCard)",
+      "description": "社交粉丝数小卡（S33 · 尺寸 S）— 65 平台预设 · 粉丝大数 · 增长胶囊 · 关注按钮",
+      "dependencies": [
+        "@phosphor-icons/react"
+      ],
+      "registryDependencies": [
+        "@glaze/motion",
+        "@glaze/social",
+        "@glaze/style",
+        "@glaze/tile",
+        "@glaze/tokens"
+      ],
+      "categories": [
+        "cards",
+        "social",
+        "size-s"
+      ],
+      "files": [
+        {
+          "path": "registry/glaze/cards/social-follower-card.tsx",
+          "type": "registry:component",
+          "target": "components/cards/social-follower-card.tsx"
+        }
+      ]
+    },
+    {
+      "name": "social-status-card",
+      "type": "registry:component",
+      "title": "S34 社交实时状态小卡 (SocialStatusCard)",
+      "description": "社交实时状态小卡（S34 · 尺寸 S）— 平台标识 · 呼吸状态点 · 正在进行的动态",
+      "dependencies": [
+        "@phosphor-icons/react"
+      ],
+      "registryDependencies": [
+        "@glaze/social",
+        "@glaze/status-dot",
+        "@glaze/style",
+        "@glaze/tile",
+        "@glaze/tokens"
+      ],
+      "categories": [
+        "cards",
+        "social",
+        "size-s"
+      ],
+      "files": [
+        {
+          "path": "registry/glaze/cards/social-status-card.tsx",
+          "type": "registry:component",
+          "target": "components/cards/social-status-card.tsx"
+        }
+      ]
+    },
+    {
+      "name": "social-link-tile-card",
+      "type": "registry:component",
+      "title": "S35 社交主页入口小卡 (SocialLinkTileCard)",
+      "description": "社交主页入口小卡（S35 · 尺寸 S）— 品牌方砖 · 跳转角标 · 账号与指标胶囊",
+      "dependencies": [
+        "@phosphor-icons/react"
+      ],
+      "registryDependencies": [
+        "@glaze/social",
+        "@glaze/style",
+        "@glaze/tile",
+        "@glaze/tokens"
+      ],
+      "categories": [
+        "cards",
+        "social",
+        "size-s"
+      ],
+      "files": [
+        {
+          "path": "registry/glaze/cards/social-link-tile-card.tsx",
+          "type": "registry:component",
+          "target": "components/cards/social-link-tile-card.tsx"
+        }
+      ]
+    },
+    {
+      "name": "social-qr-card",
+      "type": "registry:component",
+      "title": "S36 社交名片二维码小卡 (SocialQrCard)",
+      "description": "社交名片二维码小卡（S36 · 尺寸 S）— 品牌徽章 · 自适应点阵码 · 账号一键复制",
+      "dependencies": [
+        "@phosphor-icons/react"
+      ],
+      "registryDependencies": [
+        "@glaze/motion",
+        "@glaze/social",
+        "@glaze/style",
+        "@glaze/tile",
+        "@glaze/tokens"
+      ],
+      "categories": [
+        "cards",
+        "social",
+        "size-s"
+      ],
+      "files": [
+        {
+          "path": "registry/glaze/cards/social-qr-card.tsx",
+          "type": "registry:component",
+          "target": "components/cards/social-qr-card.tsx"
+        }
+      ]
+    },
+    {
+      "name": "social-support-card",
+      "type": "registry:component",
+      "title": "S37 创作者赞赏小卡 (SocialSupportCard)",
+      "description": "创作者赞赏小卡（S37 · 尺寸 S）— 支持者头像组 · 目标进度条 · 多档位打赏支持",
+      "dependencies": [
+        "@phosphor-icons/react"
+      ],
+      "registryDependencies": [
+        "@glaze/avatar",
+        "@glaze/motion",
+        "@glaze/progress",
+        "@glaze/social",
+        "@glaze/style",
+        "@glaze/tile",
+        "@glaze/tokens"
+      ],
+      "categories": [
+        "cards",
+        "social",
+        "size-s"
+      ],
+      "files": [
+        {
+          "path": "registry/glaze/cards/social-support-card.tsx",
+          "type": "registry:component",
+          "target": "components/cards/social-support-card.tsx"
+        }
+      ]
+    },
+    {
+      "name": "social-audio-now-card",
+      "type": "registry:component",
+      "title": "S38 音乐播客实时播放小卡 (SocialAudioNowCard)",
+      "description": "音乐播客实时播放小卡（S38 · 尺寸 S）— 唱片封面 · 动态声波条 · 播停与红心收藏",
+      "dependencies": [
+        "@phosphor-icons/react"
+      ],
+      "registryDependencies": [
+        "@glaze/motion",
+        "@glaze/social",
+        "@glaze/style",
+        "@glaze/tile",
+        "@glaze/tokens"
+      ],
+      "categories": [
+        "cards",
+        "social",
+        "size-s"
+      ],
+      "files": [
+        {
+          "path": "registry/glaze/cards/social-audio-now-card.tsx",
+          "type": "registry:component",
+          "target": "components/cards/social-audio-now-card.tsx"
+        }
+      ]
+    },
+    {
+      "name": "social-community-invite-card",
+      "type": "registry:component",
+      "title": "S39 社区频道邀请小卡 (SocialCommunityInviteCard)",
+      "description": "社区频道邀请小卡（S39 · 尺寸 S）— 在线呼吸点 · 成员头像组 · 一键加入社区",
+      "dependencies": [
+        "@phosphor-icons/react"
+      ],
+      "registryDependencies": [
+        "@glaze/avatar",
+        "@glaze/motion",
+        "@glaze/social",
+        "@glaze/status-dot",
+        "@glaze/style",
+        "@glaze/tile",
+        "@glaze/tokens"
+      ],
+      "categories": [
+        "cards",
+        "social",
+        "size-s"
+      ],
+      "files": [
+        {
+          "path": "registry/glaze/cards/social-community-invite-card.tsx",
+          "type": "registry:component",
+          "target": "components/cards/social-community-invite-card.tsx"
+        }
+      ]
+    },
+    {
       "name": "area-trend-card",
       "type": "registry:component",
       "title": "W1 面积趋势卡 (AreaTrendCard)",
@@ -2927,6 +3173,7 @@
       "registryDependencies": [
         "@glaze/icon-tile",
         "@glaze/status-pill",
+        "@glaze/style",
         "@glaze/tile",
         "@glaze/tokens"
       ],
@@ -3665,6 +3912,200 @@
       ]
     },
     {
+      "name": "social-bio-banner-card",
+      "type": "registry:component",
+      "title": "W33 创作者个人简介横卡 (SocialBioBannerCard)",
+      "description": "创作者个人简介横卡（W33 · 尺寸 W）— 头像认证 · 简介坐标 · 关注与复制主页链接",
+      "dependencies": [
+        "@phosphor-icons/react"
+      ],
+      "registryDependencies": [
+        "@glaze/avatar",
+        "@glaze/motion",
+        "@glaze/status-dot",
+        "@glaze/style",
+        "@glaze/tile",
+        "@glaze/tokens"
+      ],
+      "categories": [
+        "cards",
+        "social",
+        "size-w"
+      ],
+      "files": [
+        {
+          "path": "registry/glaze/cards/social-bio-banner-card.tsx",
+          "type": "registry:component",
+          "target": "components/cards/social-bio-banner-card.tsx"
+        }
+      ]
+    },
+    {
+      "name": "social-platform-row-card",
+      "type": "registry:component",
+      "title": "W34 多平台粉丝矩阵横卡 (SocialPlatformRowCard)",
+      "description": "多平台粉丝矩阵横卡（W34 · 尺寸 W）— 全网总粉 · 4 平台粉丝数与增速快捷矩阵",
+      "registryDependencies": [
+        "@glaze/social",
+        "@glaze/style",
+        "@glaze/tile",
+        "@glaze/tokens"
+      ],
+      "categories": [
+        "cards",
+        "social",
+        "size-w"
+      ],
+      "files": [
+        {
+          "path": "registry/glaze/cards/social-platform-row-card.tsx",
+          "type": "registry:component",
+          "target": "components/cards/social-platform-row-card.tsx"
+        }
+      ]
+    },
+    {
+      "name": "social-post-highlight-card",
+      "type": "registry:component",
+      "title": "W35 置顶动态精选横卡 (SocialPostHighlightCard)",
+      "description": "置顶动态精选横卡（W35 · 尺寸 W）— 平台账号 · 置顶推文正文 · 交互点赞与互动数",
+      "dependencies": [
+        "@phosphor-icons/react"
+      ],
+      "registryDependencies": [
+        "@glaze/motion",
+        "@glaze/social",
+        "@glaze/style",
+        "@glaze/tile",
+        "@glaze/tokens"
+      ],
+      "categories": [
+        "cards",
+        "social",
+        "size-w"
+      ],
+      "files": [
+        {
+          "path": "registry/glaze/cards/social-post-highlight-card.tsx",
+          "type": "registry:component",
+          "target": "components/cards/social-post-highlight-card.tsx"
+        }
+      ]
+    },
+    {
+      "name": "social-newsletter-card",
+      "type": "registry:component",
+      "title": "W36 专栏周刊订阅横卡 (SocialNewsletterCard)",
+      "description": "专栏周刊订阅横卡（W36 · 尺寸 W）— 读者头像组 · 最新期数 · 胶囊邮箱输入与一键订阅",
+      "dependencies": [
+        "@phosphor-icons/react"
+      ],
+      "registryDependencies": [
+        "@glaze/avatar",
+        "@glaze/motion",
+        "@glaze/social",
+        "@glaze/style",
+        "@glaze/tile",
+        "@glaze/tokens"
+      ],
+      "categories": [
+        "cards",
+        "social",
+        "size-w"
+      ],
+      "files": [
+        {
+          "path": "registry/glaze/cards/social-newsletter-card.tsx",
+          "type": "registry:component",
+          "target": "components/cards/social-newsletter-card.tsx"
+        }
+      ]
+    },
+    {
+      "name": "social-video-drop-card",
+      "type": "registry:component",
+      "title": "W37 最新视频播客横卡 (SocialVideoDropCard)",
+      "description": "最新视频播客横卡（W37 · 尺寸 W）— 柔彩封面 · 订阅追番与稍后再看 · 播放量互动",
+      "dependencies": [
+        "@phosphor-icons/react"
+      ],
+      "registryDependencies": [
+        "@glaze/motion",
+        "@glaze/social",
+        "@glaze/style",
+        "@glaze/tile",
+        "@glaze/tokens"
+      ],
+      "categories": [
+        "cards",
+        "social",
+        "size-w"
+      ],
+      "files": [
+        {
+          "path": "registry/glaze/cards/social-video-drop-card.tsx",
+          "type": "registry:component",
+          "target": "components/cards/social-video-drop-card.tsx"
+        }
+      ]
+    },
+    {
+      "name": "social-github-contrib-card",
+      "type": "registry:component",
+      "title": "W38 GitHub 提交记录横卡 (SocialGithubContribCard)",
+      "description": "GitHub 提交记录横卡（W38 · 尺寸 W）— 7×18 绿阶贡献热力图 · 连续提交 · 语言条与 Follow",
+      "dependencies": [
+        "@phosphor-icons/react"
+      ],
+      "registryDependencies": [
+        "@glaze/motion",
+        "@glaze/social",
+        "@glaze/style",
+        "@glaze/tile",
+        "@glaze/tokens"
+      ],
+      "categories": [
+        "cards",
+        "social",
+        "size-w"
+      ],
+      "files": [
+        {
+          "path": "registry/glaze/cards/social-github-contrib-card.tsx",
+          "type": "registry:component",
+          "target": "components/cards/social-github-contrib-card.tsx"
+        }
+      ]
+    },
+    {
+      "name": "social-app-download-card",
+      "type": "registry:component",
+      "title": "W39 App Store 应用下载横卡 (SocialAppDownloadCard)",
+      "description": "App Store 应用下载横卡（W39 · 尺寸 W）— 应用图标 · 4.9★ 评分 · 交互式获取/下载按钮",
+      "dependencies": [
+        "@phosphor-icons/react"
+      ],
+      "registryDependencies": [
+        "@glaze/motion",
+        "@glaze/social",
+        "@glaze/style",
+        "@glaze/tile",
+        "@glaze/tokens"
+      ],
+      "categories": [
+        "cards",
+        "social",
+        "size-w"
+      ],
+      "files": [
+        {
+          "path": "registry/glaze/cards/social-app-download-card.tsx",
+          "type": "registry:component",
+          "target": "components/cards/social-app-download-card.tsx"
+        }
+      ]
+    },
+    {
       "name": "bar-list-card",
       "type": "registry:component",
       "title": "T1 条形排行卡 (BarListCard)",
@@ -4080,6 +4521,88 @@
           "path": "registry/glaze/cards/ai-sources-card.tsx",
           "type": "registry:component",
           "target": "components/cards/ai-sources-card.tsx"
+        }
+      ]
+    },
+    {
+      "name": "social-links-stack-card",
+      "type": "registry:component",
+      "title": "T18 社交精选链接竖卡 (SocialLinksStackCard)",
+      "description": "社交精选链接竖卡（T18 · 尺寸 T）— 头像抬头 · 胶囊堆叠链接树 · 底部社媒栏",
+      "dependencies": [
+        "@phosphor-icons/react"
+      ],
+      "registryDependencies": [
+        "@glaze/avatar",
+        "@glaze/social",
+        "@glaze/style",
+        "@glaze/tile",
+        "@glaze/tokens"
+      ],
+      "categories": [
+        "cards",
+        "social",
+        "size-t"
+      ],
+      "files": [
+        {
+          "path": "registry/glaze/cards/social-links-stack-card.tsx",
+          "type": "registry:component",
+          "target": "components/cards/social-links-stack-card.tsx"
+        }
+      ]
+    },
+    {
+      "name": "social-presence-list-card",
+      "type": "registry:component",
+      "title": "T19 全平台在线状态竖卡 (SocialPresenceListCard)",
+      "description": "全平台在线状态竖卡（T19 · 尺寸 T）— 总体可用状态 · 多平台实时动态与粉丝数列表",
+      "registryDependencies": [
+        "@glaze/social",
+        "@glaze/status-dot",
+        "@glaze/status-pill",
+        "@glaze/style",
+        "@glaze/tile",
+        "@glaze/tokens"
+      ],
+      "categories": [
+        "cards",
+        "social",
+        "size-t"
+      ],
+      "files": [
+        {
+          "path": "registry/glaze/cards/social-presence-list-card.tsx",
+          "type": "registry:component",
+          "target": "components/cards/social-presence-list-card.tsx"
+        }
+      ]
+    },
+    {
+      "name": "social-milestone-feed-card",
+      "type": "registry:component",
+      "title": "T20 社交涨粉里程碑竖卡 (SocialMilestoneFeedCard)",
+      "description": "社交涨粉里程碑竖卡（T20 · 尺寸 T）— 跨平台成就时间轴 · 平台图标与高亮数据胶囊",
+      "dependencies": [
+        "@phosphor-icons/react"
+      ],
+      "registryDependencies": [
+        "@glaze/icon-tile",
+        "@glaze/social",
+        "@glaze/style",
+        "@glaze/tile",
+        "@glaze/tokens"
+      ],
+      "categories": [
+        "cards",
+        "social",
+        "size-t"
+      ],
+      "files": [
+        {
+          "path": "registry/glaze/cards/social-milestone-feed-card.tsx",
+          "type": "registry:component",
+          "target": "components/cards/social-milestone-feed-card.tsx"
         }
       ]
     },
@@ -4594,6 +5117,91 @@
       ]
     },
     {
+      "name": "creator-profile-grid-card",
+      "type": "registry:component",
+      "title": "L21 创作者主页聚合大卡 (CreatorProfileGridCard)",
+      "description": "创作者主页聚合大卡（L21 · 尺寸 L）— 简介认证 · 2×2 品牌子瓷砖 · 精选作品条",
+      "dependencies": [
+        "@phosphor-icons/react"
+      ],
+      "registryDependencies": [
+        "@glaze/avatar",
+        "@glaze/icon-tile",
+        "@glaze/motion",
+        "@glaze/social",
+        "@glaze/status-pill",
+        "@glaze/style",
+        "@glaze/tile",
+        "@glaze/tokens"
+      ],
+      "categories": [
+        "cards",
+        "social",
+        "size-l"
+      ],
+      "files": [
+        {
+          "path": "registry/glaze/cards/creator-profile-grid-card.tsx",
+          "type": "registry:component",
+          "target": "components/cards/creator-profile-grid-card.tsx"
+        }
+      ]
+    },
+    {
+      "name": "social-audience-trend-card",
+      "type": "registry:component",
+      "title": "L22 全网涨粉趋势大卡 (SocialAudienceTrendCard)",
+      "description": "全网涨粉趋势大卡（L22 · 尺寸 L）— 多平台分段切换 · 面积趋势图 · 互动率与日均净增",
+      "registryDependencies": [
+        "@glaze/area-chart",
+        "@glaze/segmented-control",
+        "@glaze/social",
+        "@glaze/style",
+        "@glaze/tile",
+        "@glaze/tokens"
+      ],
+      "categories": [
+        "cards",
+        "social",
+        "size-l"
+      ],
+      "files": [
+        {
+          "path": "registry/glaze/cards/social-audience-trend-card.tsx",
+          "type": "registry:component",
+          "target": "components/cards/social-audience-trend-card.tsx"
+        }
+      ]
+    },
+    {
+      "name": "social-design-showcase-card",
+      "type": "registry:component",
+      "title": "L23 设计平台作品集大卡 (SocialDesignShowcaseCard)",
+      "description": "设计平台作品集大卡（L23 · 尺寸 L）— Figma/Dribbble/Behance 风格 · 2×2 作品画廊与点赞收藏",
+      "dependencies": [
+        "@phosphor-icons/react"
+      ],
+      "registryDependencies": [
+        "@glaze/motion",
+        "@glaze/social",
+        "@glaze/style",
+        "@glaze/tile",
+        "@glaze/tokens"
+      ],
+      "categories": [
+        "cards",
+        "social",
+        "size-l"
+      ],
+      "files": [
+        {
+          "path": "registry/glaze/cards/social-design-showcase-card.tsx",
+          "type": "registry:component",
+          "target": "components/cards/social-design-showcase-card.tsx"
+        }
+      ]
+    },
+    {
       "name": "data-table-card",
       "type": "registry:component",
       "title": "F1 数据表格通栏卡 (DataTableCard)",
@@ -5058,6 +5666,37 @@
           "path": "registry/glaze/cards/split-compare-card.tsx",
           "type": "registry:component",
           "target": "components/cards/split-compare-card.tsx"
+        }
+      ]
+    },
+    {
+      "name": "social-hub-banner-card",
+      "type": "registry:component",
+      "title": "F19 全平台社交主页通栏卡 (SocialHubBannerCard)",
+      "description": "全平台社交主页通栏卡（F19 · 尺寸 F）— 创作者名片 · 全网触达汇总 · 4 列平台状态与粉丝矩阵",
+      "dependencies": [
+        "@phosphor-icons/react"
+      ],
+      "registryDependencies": [
+        "@glaze/avatar",
+        "@glaze/motion",
+        "@glaze/social",
+        "@glaze/status-dot",
+        "@glaze/status-pill",
+        "@glaze/style",
+        "@glaze/tile",
+        "@glaze/tokens"
+      ],
+      "categories": [
+        "cards",
+        "social",
+        "size-f"
+      ],
+      "files": [
+        {
+          "path": "registry/glaze/cards/social-hub-banner-card.tsx",
+          "type": "registry:component",
+          "target": "components/cards/social-hub-banner-card.tsx"
         }
       ]
     },

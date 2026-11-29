@@ -54,7 +54,7 @@ export function Menu({
                   disabled={item.disabled}
                   onClick={item.onSelect}
                   className={cn(
-                    'flex cursor-pointer items-center justify-between gap-3 rounded-[12px] px-3 py-2 text-[13px] font-medium select-none outline-none',
+                    'flex cursor-pointer items-center justify-between gap-3 rounded-item px-3 py-2 text-[13px] font-medium select-none outline-none',
                     'transition-colors duration-150 ease-[cubic-bezier(0.2,0,0,1)]',
                     item.danger
                       ? 'text-[#A6360F] data-highlighted:bg-[#FDE5DC]'

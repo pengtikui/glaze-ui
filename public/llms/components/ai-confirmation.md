@@ -111,7 +111,7 @@ export function AiConfirmation({
       <div className="flex flex-wrap items-start justify-between gap-2">
         <div className="flex min-w-0 items-start gap-2.5">
           <span
-            className="mt-0.5 inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-[10px]"
+            className="mt-0.5 inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-icon"
             style={{ backgroundColor: palette[100], color: palette[700] }}
           >
             {state === 'approved' ? (
@@ -144,7 +144,7 @@ export function AiConfirmation({
       </div>
 
       {command && (
-        <pre className="m-0 overflow-x-auto rounded-[12px] bg-white/85 px-3 py-2 font-glaze-mono text-[12px] text-[#1B1F27]">
+        <pre className="m-0 overflow-x-auto rounded-item bg-white/85 px-3 py-2 font-glaze-mono text-[12px] text-[#1B1F27]">
           <code>{command}</code>
         </pre>
       )}
