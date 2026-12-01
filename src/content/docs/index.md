@@ -19,7 +19,7 @@ order: 1
 - **画布与卡片**：画布固定 `#F2F4F8`；`<Tile>` 卡片无描边、无阴影，圆角 `28px`。
 - **单行控件**：统一 `rounded-full`、`h-11`（`44px`）、柔灰底 `#F6F7F9`。
 - **Base UI 1.9**：组合触发器使用 `render` 或 `trigger`，不使用 Radix `asChild`。
-- **依赖约定**：图标来自 `@phosphor-icons/react`，类名合并使用 `import { cn } from 'cn'`。
+- **依赖约定**：紧凑控件图标来自 `@phosphor-icons/react`，双色面性展示图标来自 `kubai-icons-react` + `<GlazeIcon />`（[图标系统](/docs/icons)），类名合并使用 `import { cn } from 'cn'`。
 
 ## 目录结构
 
@@ -35,5 +35,5 @@ registry/glaze/
 
 ## 快速入口
 
-- [安装与 Registry](/docs/installation) · [设计规范](/docs/foundations) · [AI Agent](/docs/ai-agent)
-- [组件 (82)](/docs/components) · [卡片 (140)](/cards) · [Blocks (10)](/blocks) · [页面 (15)](/pages)
+- [安装与 Registry](/docs/installation) · [设计规范](/docs/foundations) · [图标系统](/docs/icons) · [AI Agent](/docs/ai-agent)
+- [组件 (83)](/docs/components) · [图标 (5,345)](/icons) · [卡片 (140)](/cards) · [Blocks (10)](/blocks) · [页面 (15)](/pages)

@@ -1,0 +1,13 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro'
+import { SiteHeaderIsland } from '@/docs/islands/SiteHeaderIsland'
+import { IconsIndexIsland } from '@/docs/islands/PageIslands'
+---
+
+<BaseLayout
+  title="图标 (5,345) · Glaze UI"
+  description="全量 MIT 开源 Kubai Icons 双色面性、层叠动态与线性图标库，原生适配 Glaze 9 组色板"
+>
+  <SiteHeaderIsland pathname="/icons" client:load />
+  <IconsIndexIsland client:only="react" />
+</BaseLayout>

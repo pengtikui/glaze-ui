@@ -9,6 +9,7 @@ import { COMPONENT_DEMOS } from '@/docs/examples/component-demos'
 import { BlocksIndexPage } from '@/docs/pages/BlocksIndexPage'
 import { CardsIndexPage } from '@/docs/pages/CardsIndexPage'
 import { FoundationsPage } from '@/docs/pages/FoundationsContent'
+import { IconsIndexPage } from '@/docs/pages/IconsIndexPage'
 import { PagesIndexPage } from '@/docs/pages/PagesIndexPage'
 import {
   StandaloneBlockViewPage,
@@ -20,6 +21,14 @@ export function FoundationsIsland() {
   return (
     <GlazeProviders pathname="/docs/foundations">
       <FoundationsPage hideHeader />
+    </GlazeProviders>
+  )
+}
+
+export function IconsIndexIsland() {
+  return (
+    <GlazeProviders pathname="/icons">
+      <IconsIndexPage hideHeader />
     </GlazeProviders>
   )
 }

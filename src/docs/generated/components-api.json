@@ -454,6 +454,180 @@
     },
     "sourceCode": "import * as React from 'react'\nimport { cn } from 'cn'\nimport { HUE_PALETTES, type Hue } from '@/lib/tokens'\nimport { useTileTheme } from '@/components/ui/tile'\n\nexport interface IconTileProps extends React.HTMLAttributes<HTMLDivElement> {\n  hue?: Hue | 'neutral' | 'dark' | 'dark-glass' | 'coral-solid'\n  size?: 'sm' | 'md' | 'lg' | 'xl'\n  radius?: 'icon' | 'app' | 'full'\n  badge?: number\n  badgeRingColor?: string\n}\n\nexport function IconTile({\n  hue = 'sky',\n  size = 'md',\n  radius = 'app',\n  badge,\n  badgeRingColor = '#FFFFFF',\n  className,\n  style,\n  children,\n  ...props\n}: IconTileProps) {\n  const tileTheme = useTileTheme()\n\n  const colors =\n    hue === 'neutral'\n      ? tileTheme.dark\n        ? { backgroundColor: 'rgba(255,255,255,0.16)', color: '#FFFFFF' }\n        : { backgroundColor: tileTheme.bg === '#FFFFFF' ? '#F2F3F5' : 'rgba(255,255,255,0.68)', color: tileTheme.ink }\n      : hue === 'dark' || hue === 'dark-glass'\n        ? { backgroundColor: 'rgba(255,255,255,0.16)', color: '#FFFFFF' }\n        : hue === 'coral-solid'\n          ? { backgroundColor: HUE_PALETTES.coral[500], color: '#FFFFFF' }\n          : {\n              backgroundColor:\n                HUE_PALETTES[hue][100] === tileTheme.bg\n                  ? 'rgba(255,255,255,0.68)'\n                  : HUE_PALETTES[hue][100],\n              color: HUE_PALETTES[hue][700],\n            }\n\n  return (\n    <div\n      className={cn(\n        'relative inline-flex shrink-0 items-center justify-center',\n        size === 'sm' && 'h-8 w-8 text-[15px]',\n        size === 'md' && 'h-10 w-10 text-[18px]',\n        size === 'lg' && 'h-12 w-12 text-[20px]',\n        size === 'xl' && 'h-14 w-14 text-[24px]',\n        radius === 'icon' && 'rounded-icon',\n        radius === 'app' && 'rounded-control',\n        radius === 'full' && 'rounded-full',\n        className,\n      )}\n      style={{ ...colors, ...style }}\n      {...props}\n    >\n      {children}\n      {badge !== undefined && badge > 0 && (\n        <span\n          className=\"absolute -top-1.5 -right-1.5 inline-flex h-4.5 min-w-4.5 items-center justify-center rounded-full bg-[#E5603B] px-1 text-[10px] font-bold text-white tabular-nums\"\n          style={{ boxShadow: `0 0 0 2px ${badgeRingColor}` }}\n        >\n          {badge}\n        </span>\n      )}\n    </div>\n  )\n}\n"
   },
+  "glaze-icon": {
+    "slug": "glaze-icon",
+    "title": "GlazeIcon",
+    "cnTitle": "双色面性图标",
+    "category": "primitives",
+    "kind": "primitive",
+    "description": "基于 MIT 协议 Kubai Icons 的双色面性与动态展示图标包装器，自动绑定 Glaze 9 组色板、Tile 深浅底自适应与无描边圆角底托，与 Phosphor 功能图标互补。",
+    "parts": [
+      "GlazeIcon"
+    ],
+    "dataAttributes": [
+      {
+        "attr": "data-glaze-icon",
+        "desc": "标识 GlazeIcon 根容器"
+      },
+      {
+        "attr": "data-hue",
+        "desc": "当前色相（sky | mint | peach | ... | coral）"
+      },
+      {
+        "attr": "data-surface",
+        "desc": "当前底托样式（none | soft | tinted | circle）"
+      }
+    ],
+    "cssVars": [
+      "--kd-b",
+      "--kl-light",
+      "--kl-fill",
+      "--ki-b"
+    ],
+    "baseUiUrl": null,
+    "dependencies": [
+      "cn",
+      "kubai-icons",
+      "kubai-icons-react"
+    ],
+    "registryDependencies": [
+      "@glaze/style",
+      "@glaze/tile",
+      "@glaze/tokens"
+    ],
+    "api": {
+      "exportedComponents": [
+        "GlazeIcon"
+      ],
+      "sections": [
+        {
+          "name": "GlazeIcon",
+          "extends": "Omit<React.HTMLAttributes<HTMLSpanElement>, 'color' | 'title'>",
+          "props": [
+            {
+              "name": "icon",
+              "type": "KubaiIconComponent | KubaiIconData",
+              "required": true,
+              "defaultValue": null,
+              "description": "来自 `kubai-icons-react/duotone`（推荐双色面性）、`kubai-icons-react`（层叠） 或 `kubai-icons-react/line`（线性）的图标组件，或原始 `KubaiIconData` 对象。"
+            },
+            {
+              "name": "hue",
+              "type": "Hue",
+              "required": false,
+              "defaultValue": "'sky'",
+              "description": "Glaze 9 组色相之一"
+            },
+            {
+              "name": "badgeStatus",
+              "type": "Status",
+              "required": false,
+              "defaultValue": null,
+              "description": "语义角标配色（覆盖 badgeColor，适用于带 +/-/check/alert 角标的图标）"
+            },
+            {
+              "name": "surface",
+              "type": "GlazeIconSurface",
+              "required": false,
+              "defaultValue": "'soft'",
+              "description": "底托容器样式（严格无描边、无阴影）"
+            },
+            {
+              "name": "size",
+              "type": "GlazeIconSize | number",
+              "required": false,
+              "defaultValue": "'md'",
+              "description": "尺寸预设或自定义像素值（数值表示图标本体尺寸）"
+            },
+            {
+              "name": "trigger",
+              "type": "KubaiIconProps['trigger']",
+              "required": false,
+              "defaultValue": null,
+              "description": "动效触发方式：带底托时默认 'parent'（悬停整个底托触发），传 'none' 可关闭动效"
+            },
+            {
+              "name": "variant",
+              "type": "KubaiIconProps['variant']",
+              "required": false,
+              "defaultValue": null,
+              "description": "Kubai 图标内部变体（layered: 'color' | 'soft'；line: 'outline' | 'line-duo' | 'fill' | 'solid-tint'）"
+            },
+            {
+              "name": "strokeWidth",
+              "type": "number",
+              "required": false,
+              "defaultValue": null,
+              "description": "线性图标描边宽度（仅 kubai-icons-react/line 生效）"
+            },
+            {
+              "name": "badgeColor",
+              "type": "KubaiIconProps['badgeColor']",
+              "required": false,
+              "defaultValue": null,
+              "description": "自定义角标颜色或 'semantic'"
+            },
+            {
+              "name": "hover",
+              "type": "boolean",
+              "required": false,
+              "defaultValue": null,
+              "description": "受控悬停动效状态"
+            },
+            {
+              "name": "active",
+              "type": "boolean",
+              "required": false,
+              "defaultValue": null,
+              "description": "受控激活态（适用于 bookmark / heart 等可切换图标）"
+            },
+            {
+              "name": "defaultActive",
+              "type": "boolean",
+              "required": false,
+              "defaultValue": null,
+              "description": "非受控初始激活态"
+            },
+            {
+              "name": "onActiveChange",
+              "type": "(active: boolean) => void",
+              "required": false,
+              "defaultValue": null,
+              "description": "激活态变化回调"
+            },
+            {
+              "name": "title",
+              "type": "string",
+              "required": false,
+              "defaultValue": null,
+              "description": "无障碍 SVG 标题；不传时图标自动 aria-hidden"
+            },
+            {
+              "name": "onTone",
+              "type": "TileTone",
+              "required": false,
+              "defaultValue": null,
+              "description": "显式指定所在卡片底色以自动适配双色对比度；默认自动读取外层 <Tile> 的 tone"
+            }
+          ]
+        }
+      ],
+      "helperInterfaces": [],
+      "typeAliases": [
+        {
+          "name": "GlazeIconSurface",
+          "definition": "'none' | 'soft' | 'tinted' | 'circle'",
+          "description": ""
+        },
+        {
+          "name": "GlazeIconSize",
+          "definition": "'sm' | 'md' | 'lg' | 'xl'",
+          "description": ""
+        }
+      ]
+    },
+    "sourceCode": "import * as React from 'react'\nimport { cn } from 'cn'\nimport type { KubaiIconData } from 'kubai-icons'\nimport {\n  KubaiIcon,\n  type KubaiIconComponent,\n  type KubaiIconProps,\n} from 'kubai-icons-react'\nimport {\n  HUE_PALETTES,\n  SEMANTIC_TOKENS,\n  TILE_THEMES,\n  type Hue,\n  type Status,\n  type TileTone,\n} from '@/lib/tokens'\nimport { useTileTheme } from '@/components/ui/tile'\n\nexport type GlazeIconSurface = 'none' | 'soft' | 'tinted' | 'circle'\nexport type GlazeIconSize = 'sm' | 'md' | 'lg' | 'xl'\n\nexport interface GlazeIconProps\n  extends Omit<React.HTMLAttributes<HTMLSpanElement>, 'color' | 'title'> {\n  /**\n   * 来自 `kubai-icons-react/duotone`（推荐双色面性）、`kubai-icons-react`（层叠）\n   * 或 `kubai-icons-react/line`（线性）的图标组件，或原始 `KubaiIconData` 对象。\n   */\n  icon: KubaiIconComponent | KubaiIconData\n  /** Glaze 9 组色相之一 */\n  hue?: Hue\n  /** 语义角标配色（覆盖 badgeColor，适用于带 +/-/check/alert 角标的图标） */\n  badgeStatus?: Status\n  /** 底托容器样式（严格无描边、无阴影） */\n  surface?: GlazeIconSurface\n  /** 尺寸预设或自定义像素值（数值表示图标本体尺寸） */\n  size?: GlazeIconSize | number\n  /** 动效触发方式：带底托时默认 'parent'（悬停整个底托触发），传 'none' 可关闭动效 */\n  trigger?: KubaiIconProps['trigger']\n  /** Kubai 图标内部变体（layered: 'color' | 'soft'；line: 'outline' | 'line-duo' | 'fill' | 'solid-tint'） */\n  variant?: KubaiIconProps['variant']\n  /** 线性图标描边宽度（仅 kubai-icons-react/line 生效） */\n  strokeWidth?: number\n  /** 自定义角标颜色或 'semantic' */\n  badgeColor?: KubaiIconProps['badgeColor']\n  /** 受控悬停动效状态 */\n  hover?: boolean\n  /** 受控激活态（适用于 bookmark / heart 等可切换图标） */\n  active?: boolean\n  /** 非受控初始激活态 */\n  defaultActive?: boolean\n  /** 激活态变化回调 */\n  onActiveChange?: (active: boolean) => void\n  /** 无障碍 SVG 标题；不传时图标自动 aria-hidden */\n  title?: string\n  /** 显式指定所在卡片底色以自动适配双色对比度；默认自动读取外层 <Tile> 的 tone */\n  onTone?: TileTone\n}\n\nconst SIZE_MAP: Record<\n  GlazeIconSize,\n  { icon: number; box: number; radius: string }\n> = {\n  sm: { icon: 20, box: 36, radius: 'rounded-icon' },\n  md: { icon: 26, box: 48, radius: 'rounded-control' },\n  lg: { icon: 34, box: 64, radius: 'rounded-inner' },\n  xl: { icon: 42, box: 80, radius: 'rounded-[22px]' },\n}\n\nfunction isKubaiIconData(\n  value: KubaiIconComponent | KubaiIconData,\n): value is KubaiIconData {\n  return (\n    typeof value === 'object' &&\n    value !== null &&\n    'markup' in value &&\n    typeof (value as KubaiIconData).markup === 'string'\n  )\n}\n\nfunction resolveColors(hue: Hue, tone: TileTone, surface: GlazeIconSurface) {\n  const palette = HUE_PALETTES[hue]\n  const theme = TILE_THEMES[tone]\n\n  // 深色聚焦卡上且无底托：用高亮柔和双阶，避免发暗\n  if (theme.dark && surface === 'none') {\n    return {\n      accent: '#FFFFFF',\n      soft: palette[300],\n      tint: 'rgba(255, 255, 255, 0.16)',\n      surfaceBg: 'transparent',\n    }\n  }\n\n  // 深色聚焦卡上带底托：微透白柔和底托 + 品牌亮色双阶\n  if (theme.dark) {\n    return {\n      accent: palette[500],\n      soft: palette[300],\n      tint: 'rgba(255, 255, 255, 0.16)',\n      surfaceBg: 'rgba(255, 255, 255, 0.12)',\n    }\n  }\n\n  const isPastelTile = tone !== 'white' && !theme.dark\n  const sameTintAsTile = palette[100] === theme.bg\n\n  // 柔彩卡片上无底托时加深焦点层，保证清晰对比度\n  const accent = isPastelTile && surface === 'none' ? palette[700] : palette[500]\n  const soft = palette[300]\n  const tint = palette[100]\n\n  const surfaceBg =\n    surface === 'none'\n      ? 'transparent'\n      : surface === 'soft'\n        ? isPastelTile\n          ? 'rgba(255, 255, 255, 0.72)'\n          : '#F6F7F9'\n        : sameTintAsTile\n          ? 'rgba(255, 255, 255, 0.72)'\n          : palette[50]\n\n  return { accent, soft, tint, surfaceBg }\n}\n\n/**\n * Glaze 双色面性与动态展示图标组件（基于 MIT 协议的 Kubai Icons）。\n * 与 `@phosphor-icons/react` 分工互补：\n * - Phosphor 负责 14–20px 按钮、表单、表格、菜单等高密度控件功能图标；\n * - GlazeIcon 负责 24–48px 卡片徽标、功能入口、空状态与可交互动态展示图标。\n */\nexport const GlazeIcon = React.forwardRef<HTMLSpanElement, GlazeIconProps>(\n  function GlazeIcon(\n    {\n      icon,\n      hue = 'sky',\n      badgeStatus,\n      surface = 'soft',\n      size = 'md',\n      trigger,\n      variant,\n      strokeWidth,\n      badgeColor,\n      hover,\n      active,\n      defaultActive,\n      onActiveChange,\n      title,\n      onTone,\n      className,\n      style,\n      ...props\n    },\n    ref,\n  ) {\n    const tileTheme = useTileTheme()\n    const effectiveTone = onTone ?? tileTheme.id\n    const colors = resolveColors(hue, effectiveTone, surface)\n\n    const metrics =\n      typeof size === 'number'\n        ? {\n            icon: size,\n            box: Math.round(size * 1.85),\n            radius: size >= 32 ? 'rounded-inner' : 'rounded-control',\n          }\n        : SIZE_MAP[size]\n\n    const effectiveTrigger = trigger ?? (surface === 'none' ? 'hover' : 'parent')\n    const resolvedBadgeColor = badgeStatus\n      ? SEMANTIC_TOKENS[badgeStatus].dot\n      : badgeColor\n\n    const iconStyle = {\n      '--kd-b': colors.soft,\n      '--kl-light': colors.soft,\n      '--kl-fill': colors.tint,\n    } as React.CSSProperties\n\n    const kubaiProps: KubaiIconProps = {\n      size: metrics.icon,\n      color: colors.accent,\n      variant,\n      strokeWidth,\n      badgeColor: resolvedBadgeColor,\n      trigger: effectiveTrigger,\n      hover,\n      active,\n      defaultActive,\n      onActiveChange,\n      title,\n      style: iconStyle,\n    }\n\n    return (\n      <span\n        ref={ref}\n        data-glaze-icon=\"\"\n        data-kubai-trigger={effectiveTrigger === 'parent' ? '' : undefined}\n        data-hue={hue}\n        data-surface={surface}\n        className={cn(\n          'relative inline-flex shrink-0 items-center justify-center select-none',\n          surface === 'circle'\n            ? 'rounded-full'\n            : surface !== 'none' && metrics.radius,\n          className,\n        )}\n        style={{\n          width: surface === 'none' ? metrics.icon : metrics.box,\n          height: surface === 'none' ? metrics.icon : metrics.box,\n          backgroundColor: colors.surfaceBg,\n          ...style,\n        }}\n        {...props}\n      >\n        {isKubaiIconData(icon) ? (\n          <KubaiIcon icon={icon} {...kubaiProps} />\n        ) : (\n          React.createElement(icon, kubaiProps)\n        )}\n      </span>\n    )\n  },\n)\n"
+  },
   "textarea": {
     "slug": "textarea",
     "title": "Textarea",

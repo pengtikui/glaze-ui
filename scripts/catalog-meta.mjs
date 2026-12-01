@@ -111,6 +111,21 @@ export const COMPONENTS_CATALOG = [
     cssVars: ['--radius-control', '--radius-item', '--radius-icon'],
   },
   {
+    slug: 'glaze-icon',
+    title: 'GlazeIcon',
+    cnTitle: '双色面性图标',
+    category: 'primitives',
+    kind: 'primitive',
+    description: '基于 MIT 协议 Kubai Icons 的双色面性与动态展示图标包装器，自动绑定 Glaze 9 组色板、Tile 深浅底自适应与无描边圆角底托，与 Phosphor 功能图标互补。',
+    parts: ['GlazeIcon'],
+    dataAttributes: [
+      { attr: 'data-glaze-icon', desc: '标识 GlazeIcon 根容器' },
+      { attr: 'data-hue', desc: '当前色相（sky | mint | peach | ... | coral）' },
+      { attr: 'data-surface', desc: '当前底托样式（none | soft | tinted | circle）' },
+    ],
+    cssVars: ['--kd-b', '--kl-light', '--kl-fill', '--ki-b'],
+  },
+  {
     slug: 'textarea',
     title: 'Textarea',
     cnTitle: '多行文本域',

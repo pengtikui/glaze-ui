@@ -15,8 +15,21 @@ import {
   SquaresFour,
   TerminalWindow,
 } from '@phosphor-icons/react'
+import {
+  Bell as KubaiBell,
+  Calendar as KubaiCalendar,
+  ChartPie as KubaiChartPie,
+  Clock as KubaiClock,
+  Database as KubaiDatabase,
+  Folder as KubaiFolder,
+  Gamepad as KubaiGamepad,
+  Rocket as KubaiRocket,
+  Sparkles as KubaiSparkles,
+  Wallet as KubaiWallet,
+} from 'kubai-icons-react/duotone'
 import { Button } from '@/components/ui/button'
 import { CountBadge } from '@/components/ui/count-badge'
+import { GlazeIcon } from '@/components/ui/glaze-icon'
 import { Grid } from '@/components/ui/grid'
 import { HueTag } from '@/components/ui/hue-tag'
 import { IconTile } from '@/components/ui/icon-tile'
@@ -1030,6 +1043,121 @@ export function Example() {
         { value: 'forecast', label: '容量预测', badge: 'AI' },
       ]}
     />
+  )
+}`,
+      },
+    ],
+  },
+
+  'glaze-icon': {
+    hero: {
+      minHeight: 190,
+      render: () => (
+        <div className="flex flex-wrap items-center justify-center gap-3">
+          <GlazeIcon icon={KubaiWallet} hue="peach" size="lg" />
+          <GlazeIcon icon={KubaiClock} hue="sky" size="lg" />
+          <GlazeIcon icon={KubaiChartPie} hue="aqua" size="lg" />
+          <GlazeIcon icon={KubaiCalendar} hue="rose" size="lg" />
+          <GlazeIcon icon={KubaiDatabase} hue="coral" size="lg" />
+          <GlazeIcon icon={KubaiGamepad} hue="periwinkle" size="lg" />
+          <GlazeIcon icon={KubaiBell} hue="lemon" size="lg" />
+          <GlazeIcon icon={KubaiFolder} hue="mint" size="lg" />
+          <GlazeIcon icon={KubaiSparkles} hue="lilac" size="lg" />
+        </div>
+      ),
+      code: `import { Wallet, Clock, ChartPie, Calendar, Database, Gamepad } from 'kubai-icons-react/duotone'
+import { GlazeIcon } from '@/components/ui/glaze-icon'
+
+export function Example() {
+  return (
+    <div className="flex flex-wrap items-center gap-3">
+      <GlazeIcon icon={Wallet} hue="peach" size="lg" />
+      <GlazeIcon icon={Clock} hue="sky" size="lg" />
+      <GlazeIcon icon={ChartPie} hue="aqua" size="lg" />
+      <GlazeIcon icon={Calendar} hue="rose" size="lg" />
+      <GlazeIcon icon={Database} hue="coral" size="lg" />
+      <GlazeIcon icon={Gamepad} hue="periwinkle" size="lg" />
+    </div>
+  )
+}`,
+    },
+    examples: [
+      {
+        id: 'surfaces-and-sizes',
+        title: '四种底托与尺寸阶梯',
+        description: '支持 soft（柔灰 N25）、tinted（柔彩 50）、circle（全圆）与 none（无底托），均无描边无阴影。',
+        minHeight: 170,
+        render: () => (
+          <div className="flex flex-wrap items-center justify-center gap-5">
+            <div className="flex flex-col items-center gap-1.5">
+              <GlazeIcon icon={KubaiRocket} hue="coral" surface="soft" size="lg" />
+              <span className="text-[11px] text-[#6B7280]">soft</span>
+            </div>
+            <div className="flex flex-col items-center gap-1.5">
+              <GlazeIcon icon={KubaiRocket} hue="coral" surface="tinted" size="lg" />
+              <span className="text-[11px] text-[#6B7280]">tinted</span>
+            </div>
+            <div className="flex flex-col items-center gap-1.5">
+              <GlazeIcon icon={KubaiRocket} hue="coral" surface="circle" size="lg" />
+              <span className="text-[11px] text-[#6B7280]">circle</span>
+            </div>
+            <div className="flex flex-col items-center gap-1.5">
+              <GlazeIcon icon={KubaiRocket} hue="coral" surface="none" size="lg" />
+              <span className="text-[11px] text-[#6B7280]">none</span>
+            </div>
+          </div>
+        ),
+        code: `import { Rocket } from 'kubai-icons-react/duotone'
+import { GlazeIcon } from '@/components/ui/glaze-icon'
+
+export function Example() {
+  return (
+    <div className="flex items-center gap-4">
+      <GlazeIcon icon={Rocket} hue="coral" surface="soft" size="lg" />
+      <GlazeIcon icon={Rocket} hue="coral" surface="tinted" size="lg" />
+      <GlazeIcon icon={Rocket} hue="coral" surface="circle" size="lg" />
+      <GlazeIcon icon={Rocket} hue="coral" surface="none" size="lg" />
+    </div>
+  )
+}`,
+      },
+      {
+        id: 'dark-tile-adaptation',
+        title: '深色卡片上下文自适应',
+        description: '放进 ink / sky-dark / lilac-dark 等深色 <Tile> 后，自动通过 TileContext 切换高对比双阶与半透柔底。',
+        minHeight: 180,
+        render: () => (
+          <div className="grid w-full max-w-xl grid-cols-1 gap-3 sm:grid-cols-2">
+            <Tile tone="ink" padding="compact" className="min-h-0 flex-row items-center gap-3">
+              <GlazeIcon icon={KubaiSparkles} hue="periwinkle" surface="soft" size="md" />
+              <div>
+                <div className="text-[14px] font-bold">带柔底托</div>
+                <div className="text-[12px] opacity-70">自动切换 12% 柔白底</div>
+              </div>
+            </Tile>
+            <Tile tone="sky-dark" padding="compact" className="min-h-0 flex-row items-center gap-3">
+              <GlazeIcon icon={KubaiClock} hue="sky" surface="none" size="lg" />
+              <div>
+                <div className="text-[14px] font-bold">无底托模式</div>
+                <div className="text-[12px] opacity-70">焦点层自动提亮为纯白</div>
+              </div>
+            </Tile>
+          </div>
+        ),
+        code: `import { Clock, Sparkles } from 'kubai-icons-react/duotone'
+import { GlazeIcon } from '@/components/ui/glaze-icon'
+import { Tile } from '@/components/ui/tile'
+
+export function Example() {
+  return (
+    <div className="grid grid-cols-2 gap-3">
+      <Tile tone="ink" padding="compact">
+        <GlazeIcon icon={Sparkles} hue="periwinkle" surface="soft" />
+      </Tile>
+      <Tile tone="sky-dark" padding="compact">
+        <GlazeIcon icon={Clock} hue="sky" surface="none" size="lg" />
+      </Tile>
+    </div>
   )
 }`,
       },

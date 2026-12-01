@@ -11,9 +11,12 @@ const TOP_NAV = [
     label: '文档',
     to: '/docs',
     match: (p: string) =>
-      p.startsWith('/docs') && !p.startsWith('/docs/components') && p !== '/docs/ai-agent',
+      p.startsWith('/docs') &&
+      !p.startsWith('/docs/components') &&
+      p !== '/docs/ai-agent',
   },
   { label: '组件', to: '/docs/components', match: (p: string) => p.startsWith('/docs/components') },
+  { label: '图标', to: '/icons', match: (p: string) => p.startsWith('/icons') },
   { label: '卡片', to: '/cards', match: (p: string) => p.startsWith('/cards') },
   { label: 'Blocks', to: '/blocks', match: (p: string) => p.startsWith('/blocks') },
   { label: '页面', to: '/pages', match: (p: string) => p.startsWith('/pages') },

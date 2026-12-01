@@ -57,6 +57,22 @@ const DOC_ITEMS: SearchItem[] = [
     keywords: ['tokens', 'colors', 'typography', 'motion', 'grid', '色彩', '动效'],
   },
   {
+    id: 'doc-icons',
+    group: '文档',
+    title: '图标系统（使用指南）',
+    subtitle: 'Phosphor 与 Kubai 双图标体系分工与用法',
+    to: '/docs/icons',
+    keywords: ['icons', 'kubai', 'phosphor', 'duotone', 'glaze-icon', '图标', '规范'],
+  },
+  {
+    id: 'page-icons-gallery',
+    group: '文档',
+    title: '图标库（全部 5,345 个 Kubai Icons）',
+    subtitle: '双色面性 / 层叠动态 / 线性 全量检索与代码复制',
+    to: '/icons',
+    keywords: ['icons', 'kubai', 'gallery', 'duotone', 'svg', '图标库', '双色'],
+  },
+  {
     id: 'doc-ai',
     group: '文档',
     title: 'AI Agent',

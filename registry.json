@@ -351,6 +351,31 @@
       ]
     },
     {
+      "name": "glaze-icon",
+      "type": "registry:ui",
+      "title": "GlazeIcon (双色面性图标)",
+      "description": "基于 MIT 协议 Kubai Icons 的双色面性与动态展示图标包装器，自动绑定 Glaze 9 组色板、Tile 深浅底自适应与无描边圆角底托，与 Phosphor 功能图标互补。",
+      "dependencies": [
+        "cn",
+        "kubai-icons",
+        "kubai-icons-react"
+      ],
+      "registryDependencies": [
+        "@glaze/style",
+        "@glaze/tile",
+        "@glaze/tokens"
+      ],
+      "categories": [
+        "primitives"
+      ],
+      "files": [
+        {
+          "path": "registry/glaze/ui/glaze-icon.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "textarea",
       "type": "registry:ui",
       "title": "Textarea (多行文本域)",

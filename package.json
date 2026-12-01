@@ -12,7 +12,7 @@
   "scripts": {
     "dev": "astro dev",
     "build": "pnpm run build:registry && astro build",
-    "build:registry": "node scripts/build-registry.mjs",
+    "build:registry": "node scripts/build-kubai-data.mjs && node scripts/build-registry.mjs",
     "preview": "astro preview",
     "typecheck": "astro sync && astro check && tsc --noEmit"
   },
@@ -26,6 +26,8 @@
     "cn": "^0.5.2",
     "date-fns": "^4.4.0",
     "elkjs": "^0.12.2",
+    "kubai-icons": "^0.19.0",
+    "kubai-icons-react": "^0.19.0",
     "motion": "^14.14.0",
     "react": "^19.1.0",
     "react-day-picker": "^10.0.2",

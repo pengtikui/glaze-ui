@@ -1,6 +1,6 @@
 # Glaze（釉） Design System
 
-> 基于 Base UI 1.9、Tailwind CSS v4 与 Recharts v3 的无障碍设计系统与 shadcn Registry. 82 single-file UI components, 140 specialized Bento cards, 10 reusable business blocks, and 15 full application pages published as a shadcn Registry.
+> 基于 Base UI 1.9、Tailwind CSS v4 与 Recharts v3 的无障碍设计系统与 shadcn Registry. 83 single-file UI components, 140 specialized Bento cards, 10 reusable business blocks, and 15 full application pages published as a shadcn Registry.
 
 ## Quick CLI Reference
 
@@ -28,6 +28,7 @@
 - [StatusDot (语义状态点)](/llms/components/status-dot.md): 展示实时在线/告警状态的圆点指示器，支持 CSS 涟漪扩散（normal）与呼吸闪烁（warning/error）动画。
 - [CountBadge (数字角标)](/llms/components/count-badge.md): 紧凑的等宽数字计数徽章，支持 9 组色相自动配色。
 - [IconTile (图标方砖)](/llms/components/icon-tile.md): 用于应用图标与列表前置标识的柔彩圆角方砖，可自动感知父级 Tile 深浅背景。
+- [GlazeIcon (双色面性图标)](/llms/components/glaze-icon.md): 基于 MIT 协议 Kubai Icons 的双色面性与动态展示图标包装器，自动绑定 Glaze 9 组色板、Tile 深浅底自适应与无描边圆角底托，与 Phosphor 功能图标互补。
 - [Textarea (多行文本域)](/llms/components/textarea.md): 采用 18px 圆角（rounded-inner）与柔灰底色（#F6F7F9）的多行输入框。
 - [SegmentedControl (分段控制器)](/llms/components/segmented-control.md): 基于 Base UI Tabs 封装的胶囊分段切换器，内置平滑纯 CSS 滑动指示块。
 

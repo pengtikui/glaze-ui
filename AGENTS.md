@@ -91,7 +91,7 @@ AI Agent 生成任何 Glaze 页面或组件时，**必须**遵守以下视觉与
    - 底层是 `@base-ui/react` v1.9，**禁止使用 Radix 的 `asChild` 属性**。
    - Base UI 组合触发器使用 `render={<Button>...</Button>}`，或直接使用 Glaze 封装好的 `trigger={<Button>...</Button>}`。
    - 工具函数为 `import { cn } from 'cn'`（`shadcn-ui/cn`）。
-   - 图标统一从 `@phosphor-icons/react` 导入，禁止混用 `lucide-react` 除非项目明确要求。
+   - 图标采用双体系分工：`14–20px` 紧凑控件（按钮、输入框、菜单、表格操作）统一从 `@phosphor-icons/react` 导入；`24–48px` 卡片徽标、功能入口与动态展示图标使用 `kubai-icons-react/duotone`（MIT）搭配 `<GlazeIcon />`（`@glaze/glaze-icon`）。禁止混用 `lucide-react` 除非项目明确要求。
 5. **CSS 优先动效与性能红线**：
    - **禁止**在 `Dialog` / `Drawer` 遮罩上添加 `backdrop-blur`。
    - `PRESS_SCALE` (`scale(0.97)`) **仅限**独立紧凑操作（`Button`、`Toggle`、`Checkbox`、`Radio`、`ToolbarButton`），严禁用于 `Select`、`Tabs`、`SegmentedControl`、`Switch`、`Tile` 及任何浮层触发器。

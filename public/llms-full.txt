@@ -66,7 +66,7 @@ export function Providers({ children }: { children: React.ReactNode }) {
 ## 3. Install Components, Cards, Blocks, or Full Pages
 
 ```bash
-# Install UI primitives & charts (82 available)
+# Install UI primitives & charts (83 available)
 npx shadcn@latest add @glaze/button @glaze/dialog @glaze/calendar @glaze/data-table
 
 # Install Bento business cards (140 available)
@@ -93,7 +93,7 @@ npx shadcn@latest add @glaze/page-mail-desk
   - `rounded-full`: ALL single-line controls (`Button`, `Input`, `Select`, `Combobox`, `Autocomplete`, `NumberField`, `Switch`, `Toggle`, `Tabs`, `SegmentedControl`, `Menubar`, `Toolbar`) at standard `44px` height (`h-11`), soft background `#F6F7F9`, borderless by default.
 
 ## Four-Layer Architecture
-1. **UI Components** (`@/components/ui/*`): 82 atomic Base UI, primitive, chart, AI, and topology components.
+1. **UI Components** (`@/components/ui/*`): 83 atomic Base UI, primitive, chart, AI, and topology components.
 2. **Cards** (`@/components/cards/*`, URL `/cards`): 140 specialized Bento tile components across S/W/T/L/F sizes.
 3. **Blocks** (`@/components/blocks/*`, URL `/blocks`): 10 reusable multi-component business modules (Auth, KPI Overview, CRUD Data Management, Pricing, Calendar Booking, AI Workbench, etc.).
 4. **Pages** (`@/components/pages/*`, URL `/pages`): 15 full end-to-end application pages previewable standalone at `/view/pages/<slug>`.
@@ -317,7 +317,7 @@ Cards are specialized Bento components on the same dimension as UI components. I
 
 ---
 
-# UI Components API Reference (82 Components)
+# UI Components API Reference (83 Components)
 
 ## Grid (四列密集栅格) — `@glaze/grid`
 
@@ -408,6 +408,32 @@ Glaze 4 列 dense 自动排布栅格容器，桌面 4 列 / 平板 2 列 / 手�
 - `radius: 'icon' | 'app' | 'full'` = 'app'
 - `badge: number`
 - `badgeRingColor: string` = '#FFFFFF'
+
+## GlazeIcon (双色面性图标) — `@glaze/glaze-icon`
+
+基于 MIT 协议 Kubai Icons 的双色面性与动态展示图标包装器，自动绑定 Glaze 9 组色板、Tile 深浅底自适应与无描边圆角底托，与 Phosphor 功能图标互补。
+- Install: `npx shadcn@latest add @glaze/glaze-icon`
+- Import: `import { GlazeIcon } from '@/components/ui/glaze-icon'`
+- Registry Deps: @glaze/style, @glaze/tile, @glaze/tokens
+
+**GlazeIcon Props:**
+- `icon: KubaiIconComponent | KubaiIconData` (required) — 来自 `kubai-icons-react/duotone`（推荐双色面性）、`kubai-icons-react`（层叠） 或 `kubai-icons-react/line`（线性）的图标组件，或原始 `KubaiIconData` 对象。
+- `hue: Hue` = 'sky' — Glaze 9 组色相之一
+- `badgeStatus: Status` — 语义角标配色（覆盖 badgeColor，适用于带 +/-/check/alert 角标的图标）
+- `surface: GlazeIconSurface` = 'soft' — 底托容器样式（严格无描边、无阴影）
+- `size: GlazeIconSize | number` = 'md' — 尺寸预设或自定义像素值（数值表示图标本体尺寸）
+- `trigger: KubaiIconProps['trigger']` — 动效触发方式：带底托时默认 'parent'（悬停整个底托触发），传 'none' 可关闭动效
+- `variant: KubaiIconProps['variant']` — Kubai 图标内部变体（layered: 'color' | 'soft'；line: 'outline' | 'line-duo' | 'fill' | 'solid-tint'）
+- `strokeWidth: number` — 线性图标描边宽度（仅 kubai-icons-react/line 生效）
+- `badgeColor: KubaiIconProps['badgeColor']` — 自定义角标颜色或 'semantic'
+- `hover: boolean` — 受控悬停动效状态
+- `active: boolean` — 受控激活态（适用于 bookmark / heart 等可切换图标）
+- `defaultActive: boolean` — 非受控初始激活态
+- `onActiveChange: (active: boolean) => void` — 激活态变化回调
+- `title: string` — 无障碍 SVG 标题；不传时图标自动 aria-hidden
+- `onTone: TileTone` — 显式指定所在卡片底色以自动适配双色对比度；默认自动读取外层 <Tile> 的 tone
+
+**Data Attributes:** `data-glaze-icon` (标识 GlazeIcon 根容器), `data-hue` (当前色相（sky | mint | peach | ... | coral）), `data-surface` (当前底托样式（none | soft | tinted | circle）)
 
 ## Textarea (多行文本域) — `@glaze/textarea`
 
