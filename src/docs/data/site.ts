@@ -144,6 +144,7 @@ export const BLOCK_CATEGORIES = [
   { id: 'settings', title: '设置与团队', en: 'Settings & Team' },
   { id: 'commerce', title: '定价与计费', en: 'Pricing & Billing' },
   { id: 'ops', title: '运维与拓扑', en: 'Ops & Topology' },
+  { id: 'dnd', title: '拖拽与看板', en: 'Drag & Drop' },
 ] as const
 
 export const PAGE_CATEGORIES = [

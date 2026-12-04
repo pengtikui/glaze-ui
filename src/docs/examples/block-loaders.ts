@@ -26,4 +26,12 @@ export const BLOCK_LOADERS: Record<string, () => Promise<React.ComponentType>> =
     import('@/components/blocks/split-inbox-block').then((m) => m.SplitInboxBlock),
   'topology-health-panel-block': () =>
     import('@/components/blocks/topology-health-panel-block').then((m) => m.TopologyHealthPanelBlock),
+  'kanban-board-block': () =>
+    import('@/components/blocks/kanban-board-block').then((m) => m.KanbanBoardBlock),
+  'sortable-list-block': () =>
+    import('@/components/blocks/sortable-list-block').then((m) => m.SortableListBlock),
+  'dashboard-arrange-block': () =>
+    import('@/components/blocks/dashboard-arrange-block').then((m) => m.DashboardArrangeBlock),
+  'schedule-assign-block': () =>
+    import('@/components/blocks/schedule-assign-block').then((m) => m.ScheduleAssignBlock),
 }

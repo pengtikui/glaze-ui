@@ -1,0 +1,441 @@
+import * as React from 'react'
+import { move } from '@dnd-kit/helpers'
+import { DragDropProvider } from '@dnd-kit/react'
+import { useSortable } from '@dnd-kit/react/sortable'
+import {
+  ArrowUpRight,
+  CalendarBlank,
+  ChatCircle,
+  DotsSixVertical,
+  Flag,
+  MagnifyingGlass,
+  Plus,
+} from '@phosphor-icons/react'
+import { cn } from 'cn'
+import { Avatar } from '@/components/ui/avatar'
+import { Button } from '@/components/ui/button'
+import { HueTag } from '@/components/ui/hue-tag'
+import { Input } from '@/components/ui/input'
+import { Select } from '@/components/ui/select'
+import { Tile } from '@/components/ui/tile'
+import { useToast } from '@/components/ui/toast'
+import type { Hue } from '@/lib/tokens'
+
+export type KanbanPriority = 'high' | 'medium' | 'low'
+
+export interface KanbanTask {
+  id: string
+  title: string
+  tag: string
+  tagHue: Hue
+  priority: KanbanPriority
+  assignee: string
+  assigneeHue: Hue
+  due: string
+  comments: number
+  /** Story points, summed in the column header. */
+  points: number
+}
+
+export interface KanbanColumn {
+  id: string
+  title: string
+  hue: Hue
+  /** Work-in-progress limit; the counter turns into a warning once exceeded. */
+  limit?: number
+}
+
+/** Tasks keyed by column id, in display order. */
+export type KanbanBoardState = Record<string, KanbanTask[]>
+
+export interface KanbanBoardBlockProps {
+  title?: string
+  subtitle?: string
+  columns?: KanbanColumn[]
+  defaultTasks?: KanbanBoardState
+  /** Fired after a drop or a quick-add settles, with the new board state. */
+  onTasksChange?: (tasks: KanbanBoardState) => void
+  /** Fired when a card is clicked (not dragged) or its open button is pressed. */
+  onTaskOpen?: (task: KanbanTask, columnId: string) => void
+  className?: string
+}
+
+const PRIORITY_META: Record<KanbanPriority, { label: string; className: string }> = {
+  high: { label: '高', className: 'text-glaze-coral-500' },
+  medium: { label: '中', className: 'text-glaze-peach-500' },
+  low: { label: '低', className: 'text-glaze-mint-500' },
+}
+
+const DEFAULT_COLUMNS: KanbanColumn[] = [
+  { id: 'backlog', title: '待规划', hue: 'sky' },
+  { id: 'doing', title: '进行中', hue: 'periwinkle', limit: 3 },
+  { id: 'review', title: '评审中', hue: 'peach', limit: 2 },
+  { id: 'done', title: '已完成', hue: 'mint' },
+]
+
+const DEFAULT_TASKS: KanbanBoardState = {
+  backlog: [
+    { id: 'GLZ-214', title: '暗色模式下的图表配色走查', tag: '设计', tagHue: 'lilac', priority: 'medium', assignee: '林', assigneeHue: 'periwinkle', due: '12-12', comments: 3, points: 3 },
+    { id: 'GLZ-219', title: 'Registry 构建脚本支持增量产物', tag: '工程', tagHue: 'sky', priority: 'low', assignee: '周', assigneeHue: 'sky', due: '12-16', comments: 1, points: 5 },
+    { id: 'GLZ-223', title: '补充 Combobox 异步搜索示例', tag: '文档', tagHue: 'aqua', priority: 'low', assignee: '许', assigneeHue: 'mint', due: '12-18', comments: 0, points: 2 },
+  ],
+  doing: [
+    { id: 'GLZ-201', title: '看板拖拽排序与跨列移动', tag: '前端', tagHue: 'periwinkle', priority: 'high', assignee: '陈', assigneeHue: 'coral', due: '12-08', comments: 8, points: 8 },
+    { id: 'GLZ-207', title: '金融行情卡片视觉规范', tag: '设计', tagHue: 'lilac', priority: 'high', assignee: '林', assigneeHue: 'periwinkle', due: '12-09', comments: 5, points: 5 },
+  ],
+  review: [
+    { id: 'GLZ-196', title: 'Typeset 排版预设与文档页', tag: '前端', tagHue: 'periwinkle', priority: 'medium', assignee: '陆', assigneeHue: 'aqua', due: '12-06', comments: 4, points: 3 },
+  ],
+  done: [
+    { id: 'GLZ-188', title: '页面索引缩略图上线', tag: '文档', tagHue: 'aqua', priority: 'low', assignee: '许', assigneeHue: 'mint', due: '12-02', comments: 2, points: 2 },
+    { id: 'GLZ-190', title: 'Cloudflare Workers 部署流水线', tag: '工程', tagHue: 'sky', priority: 'medium', assignee: '周', assigneeHue: 'sky', due: '12-03', comments: 6, points: 5 },
+  ],
+}
+
+function findColumn(state: KanbanBoardState, taskId: string) {
+  return Object.keys(state).find((columnId) => state[columnId].some((t) => t.id === taskId))
+}
+
+/** `CollisionPriority.Low`: cards win over the column they sit in when both collide. */
+const COLUMN_COLLISION_PRIORITY = 1
+
+function TaskCard({
+  task,
+  index,
+  columnId,
+  dimmed,
+  onOpen,
+}: {
+  task: KanbanTask
+  index: number
+  columnId: string
+  dimmed: boolean
+  onOpen?: () => void
+}) {
+  const { ref, isDragging } = useSortable({
+    id: task.id,
+    index,
+    group: columnId,
+    type: 'task',
+    accept: 'task',
+  })
+  const priority = PRIORITY_META[task.priority]
+
+  return (
+    <div
+      ref={ref}
+      data-dragging={isDragging || undefined}
+      onClick={onOpen}
+      className={cn(
+        'group/task flex cursor-grab flex-col gap-2.5 rounded-control bg-glaze-n0 p-3.5 outline-none select-none',
+        'transition-[opacity,box-shadow] duration-150 focus-visible:ring-2 focus-visible:ring-glaze-periwinkle-500',
+        'data-dragging:cursor-grabbing data-dragging:shadow-glaze-overlay data-dragging:ring-2 data-dragging:ring-glaze-periwinkle-300',
+        dimmed && 'opacity-35',
+      )}
+    >
+      <div className="flex items-center justify-between gap-2">
+        <div className="flex items-center gap-1.5">
+          <HueTag hue={task.tagHue} size="xs">
+            {task.tag}
+          </HueTag>
+          <span className="font-glaze-mono text-[11px] font-semibold text-glaze-n500">{task.id}</span>
+        </div>
+        {onOpen && (
+          <button
+            type="button"
+            aria-label={`打开 ${task.title}`}
+            onClick={(e) => {
+              e.stopPropagation()
+              onOpen()
+            }}
+            className="inline-flex h-6 w-6 cursor-pointer items-center justify-center rounded-full text-glaze-n500 opacity-0 outline-none transition-opacity group-hover/task:opacity-100 hover:bg-glaze-n50 hover:text-glaze-n900 focus-visible:opacity-100 focus-visible:ring-2 focus-visible:ring-glaze-periwinkle-500"
+          >
+            <ArrowUpRight size={14} weight="bold" />
+          </button>
+        )}
+      </div>
+
+      <div className="text-[13.5px] leading-snug font-bold text-glaze-n900">{task.title}</div>
+
+      <div className="flex items-center justify-between gap-2 text-[11.5px] text-glaze-n600">
+        <div className="flex items-center gap-2.5">
+          <span className="inline-flex items-center gap-1">
+            <Flag size={13} weight="fill" className={priority.className} />
+            {priority.label}
+          </span>
+          <span className="inline-flex items-center gap-1">
+            <CalendarBlank size={13} />
+            {task.due}
+          </span>
+          {task.comments > 0 && (
+            <span className="inline-flex items-center gap-1">
+              <ChatCircle size={13} />
+              {task.comments}
+            </span>
+          )}
+        </div>
+        <Avatar fallback={task.assignee} hue={task.assigneeHue} size="xs" />
+      </div>
+    </div>
+  )
+}
+
+function BoardColumn({
+  column,
+  index,
+  tasks,
+  isDimmed,
+  onAdd,
+  onOpen,
+}: {
+  column: KanbanColumn
+  index: number
+  tasks: KanbanTask[]
+  isDimmed: (task: KanbanTask) => boolean
+  onAdd: (columnId: string, title: string) => void
+  onOpen?: (task: KanbanTask, columnId: string) => void
+}) {
+  const { ref, handleRef, isDragging } = useSortable({
+    id: column.id,
+    index,
+    type: 'column',
+    accept: ['task', 'column'],
+    collisionPriority: COLUMN_COLLISION_PRIORITY,
+  })
+  const [adding, setAdding] = React.useState(false)
+  const [draft, setDraft] = React.useState('')
+  const points = tasks.reduce((sum, t) => sum + t.points, 0)
+  const overLimit = column.limit !== undefined && tasks.length > column.limit
+
+  const commit = () => {
+    const title = draft.trim()
+    if (title) onAdd(column.id, title)
+    setDraft('')
+    setAdding(false)
+  }
+
+  return (
+    <section
+      ref={ref}
+      data-dragging={isDragging || undefined}
+      aria-label={column.title}
+      className="flex min-w-0 flex-col gap-2.5 rounded-inner bg-glaze-n25 p-3 transition-shadow duration-150 data-dragging:shadow-glaze-overlay data-dragging:ring-2 data-dragging:ring-glaze-periwinkle-300"
+    >
+      <header className="flex items-center justify-between gap-2">
+        <div className="flex min-w-0 items-center gap-1.5">
+          <button
+            ref={handleRef}
+            type="button"
+            aria-label={`拖拽调整「${column.title}」列顺序`}
+            className="inline-flex h-7 w-5 shrink-0 cursor-grab touch-none items-center justify-center rounded-full text-glaze-n500 outline-none hover:text-glaze-n900 focus-visible:ring-2 focus-visible:ring-glaze-periwinkle-500 active:cursor-grabbing"
+          >
+            <DotsSixVertical size={16} weight="bold" />
+          </button>
+          <HueTag hue={column.hue} size="sm">
+            {column.title}
+          </HueTag>
+          <span
+            className={cn(
+              'rounded-full px-2 py-0.5 font-glaze-mono text-[11px] font-bold',
+              overLimit ? 'bg-glaze-peach-100 text-glaze-peach-700' : 'text-glaze-n600',
+            )}
+          >
+            {column.limit !== undefined ? `${tasks.length}/${column.limit}` : tasks.length}
+          </span>
+        </div>
+        <div className="flex shrink-0 items-center gap-1">
+          <span className="font-glaze-mono text-[11px] font-semibold text-glaze-n500">{points} pt</span>
+          <button
+            type="button"
+            aria-label={`在「${column.title}」添加任务`}
+            onClick={() => setAdding(true)}
+            className="inline-flex h-7 w-7 cursor-pointer items-center justify-center rounded-full text-glaze-n600 outline-none hover:bg-glaze-n100 hover:text-glaze-n900 focus-visible:ring-2 focus-visible:ring-glaze-periwinkle-500"
+          >
+            <Plus size={14} weight="bold" />
+          </button>
+        </div>
+      </header>
+
+      {adding && (
+        <Input
+          autoFocus
+          surface="white"
+          inputSize="sm"
+          value={draft}
+          placeholder="输入任务标题，回车添加"
+          onChange={(e) => setDraft(e.target.value)}
+          onBlur={commit}
+          onKeyDown={(e) => {
+            if (e.key === 'Enter') commit()
+            if (e.key === 'Escape') {
+              setDraft('')
+              setAdding(false)
+            }
+          }}
+        />
+      )}
+
+      <div className="flex min-h-28 flex-1 flex-col gap-2">
+        {tasks.map((task, taskIndex) => (
+          <TaskCard
+            key={task.id}
+            task={task}
+            index={taskIndex}
+            columnId={column.id}
+            dimmed={isDimmed(task)}
+            onOpen={onOpen ? () => onOpen(task, column.id) : undefined}
+          />
+        ))}
+        {tasks.length === 0 && (
+          <div className="flex flex-1 items-center justify-center rounded-control border border-dashed border-glaze-n300 text-[12px] text-glaze-n500">
+            拖拽任务到此处
+          </div>
+        )}
+      </div>
+    </section>
+  )
+}
+
+export function KanbanBoardBlock({
+  title = '迭代看板',
+  subtitle = '拖拽卡片调整顺序或跨列流转，拖拽列头手柄重排泳道',
+  columns = DEFAULT_COLUMNS,
+  defaultTasks = DEFAULT_TASKS,
+  onTasksChange,
+  onTaskOpen,
+  className,
+}: KanbanBoardBlockProps) {
+  const toast = useToast()
+  const [tasks, setTasks] = React.useState<KanbanBoardState>(defaultTasks)
+  const [columnOrder, setColumnOrder] = React.useState(() => columns.map((c) => c.id))
+  const [query, setQuery] = React.useState('')
+  const [priority, setPriority] = React.useState('all')
+  const snapshot = React.useRef(tasks)
+  const latest = React.useRef(tasks)
+  const nextId = React.useRef(300)
+  latest.current = tasks
+
+  const columnMap = React.useMemo(() => new Map(columns.map((c) => [c.id, c])), [columns])
+  const total = Object.values(tasks).reduce((sum, list) => sum + list.length, 0)
+
+  const isDimmed = React.useCallback(
+    (task: KanbanTask) => {
+      const q = query.trim().toLowerCase()
+      if (priority !== 'all' && task.priority !== priority) return true
+      return Boolean(q) && !`${task.id} ${task.title} ${task.tag}`.toLowerCase().includes(q)
+    },
+    [query, priority],
+  )
+
+  const addTask = (columnId: string, taskTitle: string) => {
+    nextId.current += 1
+    const task: KanbanTask = {
+      id: `GLZ-${nextId.current}`,
+      title: taskTitle,
+      tag: '新建',
+      tagHue: 'sky',
+      priority: 'medium',
+      assignee: '我',
+      assigneeHue: 'periwinkle',
+      due: '待定',
+      comments: 0,
+      points: 1,
+    }
+    const next = { ...tasks, [columnId]: [task, ...(tasks[columnId] ?? [])] }
+    setTasks(next)
+    onTasksChange?.(next)
+  }
+
+  return (
+    <Tile tone="white" size="f" className={cn('justify-start gap-4 p-5', className)}>
+      <div className="flex flex-wrap items-center justify-between gap-3">
+        <div className="flex flex-col gap-0.5">
+          <div className="flex items-baseline gap-2">
+            <span className="font-glaze-display text-[18px] font-extrabold text-glaze-sky-900">{title}</span>
+            <span className="font-glaze-mono text-[12px] font-semibold text-glaze-n500">{total} 项</span>
+          </div>
+          <span className="text-[12.5px] text-glaze-n600">{subtitle}</span>
+        </div>
+        <div className="flex flex-wrap items-center gap-2">
+          <div className="w-52">
+            <Input
+              inputSize="sm"
+              value={query}
+              onChange={(e) => setQuery(e.target.value)}
+              placeholder="搜索编号、标题或标签…"
+              leadingIcon={<MagnifyingGlass size={14} />}
+            />
+          </div>
+          <div className="w-32">
+            <Select
+              size="sm"
+              value={priority}
+              onValueChange={setPriority}
+              options={[
+                { value: 'all', label: '全部优先级' },
+                { value: 'high', label: '高优先级' },
+                { value: 'medium', label: '中优先级' },
+                { value: 'low', label: '低优先级' },
+              ]}
+            />
+          </div>
+          <Button size="sm" variant="primary" onClick={() => addTask(columnOrder[0], '未命名任务')}>
+            <Plus size={14} weight="bold" />
+            <span>新建任务</span>
+          </Button>
+        </div>
+      </div>
+
+      <DragDropProvider
+        onDragStart={() => {
+          snapshot.current = latest.current
+        }}
+        onDragOver={(event) => {
+          if (event.operation.source?.type === 'column') return
+          setTasks((prev) => move(prev, event))
+        }}
+        onDragEnd={(event) => {
+          const { source } = event.operation
+          if (!source) return
+          if (event.canceled) {
+            if (source.type === 'task') setTasks(snapshot.current)
+            return
+          }
+          if (source.type === 'column') {
+            setColumnOrder((prev) => move(prev, event))
+            return
+          }
+          const from = findColumn(snapshot.current, String(source.id))
+          const to = findColumn(latest.current, String(source.id))
+          if (to && from !== to) {
+            toast({ title: `${source.id} 已移至「${columnMap.get(to)?.title ?? to}」`, status: 'normal' })
+          }
+          onTasksChange?.(latest.current)
+        }}
+      >
+        <div className="overflow-x-auto">
+          <div
+            className="grid min-w-[880px] items-start gap-3"
+            style={{ gridTemplateColumns: `repeat(${columnOrder.length}, minmax(0, 1fr))` }}
+          >
+            {columnOrder.map((columnId, columnIndex) => {
+              const column = columnMap.get(columnId)
+              if (!column) return null
+              return (
+                <BoardColumn
+                  key={column.id}
+                  column={column}
+                  index={columnIndex}
+                  tasks={tasks[column.id] ?? []}
+                  isDimmed={isDimmed}
+                  onAdd={addTask}
+                  onOpen={onTaskOpen}
+                />
+              )
+            })}
+          </div>
+        </div>
+      </DragDropProvider>
+    </Tile>
+  )
+}

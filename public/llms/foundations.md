@@ -12,8 +12,8 @@
 ## Four-Layer Architecture
 1. **UI Components** (`@/components/ui/*`): 84 atomic Base UI, primitive, chart, AI, and topology components.
 2. **Cards** (`@/components/cards/*`, URL `/cards`): 140 specialized Bento tile components across S/W/T/L/F sizes.
-3. **Blocks** (`@/components/blocks/*`, URL `/blocks`): 10 reusable multi-component business modules (Auth, KPI Overview, CRUD Data Management, Pricing, Calendar Booking, AI Workbench, etc.).
-4. **Pages** (`@/components/pages/*`, URL `/pages`): 15 full end-to-end application pages previewable standalone at `/view/pages/<slug>`.
+3. **Blocks** (`@/components/blocks/*`, URL `/blocks`): 14 reusable multi-component business modules (Auth, KPI Overview, CRUD Data Management, Pricing, Calendar Booking, AI Workbench, etc.).
+4. **Pages** (`@/components/pages/*`, URL `/pages`): 17 full end-to-end application pages previewable standalone at `/view/pages/<slug>`.
 
 ## Color Tokens
 - **9 Pastel Hue Families** (`Hue`): `sky`, `mint`, `peach`, `lilac`, `rose`, `lemon`, `aqua`, `periwinkle`, `coral` — each with 6 shades: `50, 100, 300, 500, 700, 900`.

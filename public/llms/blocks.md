@@ -1,4 +1,4 @@
-# Glaze 10 Reusable Business Blocks
+# Glaze 14 Reusable Business Blocks
 
 Blocks are multi-component composite business sections built on top of Glaze UI primitives and Cards (inspired by shadcn Blocks). View standalone at `/view/blocks/<slug>` or install via `npx shadcn@latest add @glaze/<slug>`.
 
@@ -14,3 +14,7 @@ Blocks are multi-component composite business sections built on top of Glaze UI 
 | 团队成员与权限管理区 | `TeamMembersBlock` | settings | `npx shadcn@latest add @glaze/team-members-block` | 组合 MembersCard、QuotaCard、语义 Table 原语、行内 Select 角色切换与邀请成员表单 Dialog 的组织管理区块。 |
 | 可调分栏收件箱与工单流 | `SplitInboxBlock` | workspace | `npx shadcn@latest add @glaze/split-inbox-block` | 基于 ResizablePanelGroup 打造的轻量主从收件箱区块，支持全部/未读/星标筛选、关键字检索、标星归档与底部快捷回复。 |
 | 服务拓扑与告警联查区 | `TopologyHealthPanelBlock` | ops | `npx shadcn@latest add @glaze/topology-health-panel-block` | 将 TopologyCanvas、NodeHealthChainCard、StatusCard 与 UptimeStripCard 联动封装，一键注入缓存抖动故障并观测全链路变化。 |
+| 拖拽任务看板区 | `KanbanBoardBlock` | dnd | `npx shadcn@latest add @glaze/kanban-board-block` | 基于 @dnd-kit/react 的多列任务看板，支持卡片列内排序、跨列流转与列头手柄重排泳道，内置 WIP 上限、搜索高亮与快速新建。 |
+| 优先级拖拽排序清单 | `SortableListBlock` | dnd | `npx shadcn@latest add @glaze/sortable-list-block` | 带拖拽手柄的路线图优先级清单，排序时实时按研发容量自上而下划分「本季承诺」与「候补」，支持一键按影响力排序与恢复默认。 |
+| 仪表盘组件编排区 | `DashboardArrangeBlock` | dnd | `npx shadcn@latest add @glaze/dashboard-arrange-block` | 在 Glaze 4 列栅格中拖拽重排指标组件的可编辑仪表盘，编辑模式下可切换组件宽度、隐藏到组件库并随时恢复。 |
+| 拖拽排班分配区 | `ScheduleAssignBlock` | dnd | `npx shadcn@latest add @glaze/schedule-assign-block` | 基于 useDraggable / useDroppable 与 DragOverlay 的值班排班表：从成员池拖入班次完成分配，班次间可互相调换，拖回成员池即撤销。 |

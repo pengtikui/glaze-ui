@@ -10,7 +10,7 @@
 
 | 资源 | 路径 / URL | 用途 |
 | --- | --- | --- |
-| Registry 索引 | `registry.json` / `https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/r/registry.json` | 全部 256 个可安装条目清单（style、6 lib、84 UI、140 cards、10 blocks、15 pages） |
+| Registry 索引 | `registry.json` / `https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/r/registry.json` | 全部 262 个可安装条目清单（style、6 lib、84 UI、140 cards、14 blocks、17 pages） |
 | 单条目 Registry | `https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/r/<slug>.json` | 包含源码、NPM 依赖与 `registryDependencies` 的 shadcn item JSON |
 | LLM 站点索引 | `public/llms.txt` / `https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/llms.txt` | 遵循 llmstxt.org 标准的文档与组件全目录 |
 | LLM 完整上下文 | `public/llms-full.txt` / `https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/llms-full.txt` | 单文件完整 API、设计规范、卡片/Blocks/页面索引 |
@@ -162,8 +162,8 @@ pnpm dev
 - `registry/glaze/assets/simple-icons/*.svg` — 本地保存的 70 个 Simple Icons 官方平台 SVG 源文件
 - `registry/glaze/ui/*.tsx` — 84 个单文件基础组件、图表、AI Elements 与拓扑组件
 - `registry/glaze/cards/*.tsx` — 140 个单文件专用业务卡片（路由 `/cards`、`/view/cards/:slug`）
-- `registry/glaze/blocks/*.tsx` — 10 个复合通用业务 Blocks（路由 `/blocks`、`/view/blocks/:slug`）
-- `registry/glaze/pages/*.tsx` — 15 个完整业务页面（路由 `/pages`、`/view/pages/:slug`）
+- `registry/glaze/blocks/*.tsx` — 14 个复合通用业务 Blocks（路由 `/blocks`、`/view/blocks/:slug`）
+- `registry/glaze/pages/*.tsx` — 17 个完整业务页面（路由 `/pages`、`/view/pages/:slug`）
 - `scripts/build-registry.mjs` — Registry 编译器、TS AST API 提取器与 `llms*.txt` 生成器
 - `public/r/*.json` — 静态托管的 shadcn Registry JSON 产物
 - `public/llms.txt`, `public/llms-full.txt`, `public/llms/**` — AI Agent 可直接检索的 Markdown 文档

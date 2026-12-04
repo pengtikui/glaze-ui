@@ -527,6 +527,76 @@ export function MiniThumb({ slug, tone }: { slug: string; tone: TileTone }) {
         </div>
       )
 
+    case 'project-kanban':
+      return (
+        <div
+          className="flex h-36 w-full gap-2 rounded-inner p-3.5"
+          style={{ backgroundColor: bg }}
+        >
+          {[3, 2, 2, 1].map((count, col) => (
+            <div key={col} className="flex flex-1 flex-col gap-1.5 rounded-[10px] bg-glaze-n0/70 p-1.5">
+              <span
+                className="h-2 w-8 rounded-full"
+                style={{ backgroundColor: col === 1 ? accent : soft }}
+              />
+              {Array.from({ length: count }).map((_, idx) => (
+                <div
+                  key={idx}
+                  className="flex flex-col gap-1 rounded-[7px] bg-glaze-n0 p-1.5"
+                  style={
+                    col === 1 && idx === 0
+                      ? { rotate: '-4deg', translate: '6px 4px', boxShadow: 'var(--glaze-shadow-overlay)' }
+                      : undefined
+                  }
+                >
+                  <span className="h-1.5 w-full rounded-full bg-glaze-n300" />
+                  <span className="h-1.5 w-3/5 rounded-full bg-glaze-n100" />
+                </div>
+              ))}
+            </div>
+          ))}
+        </div>
+      )
+
+    case 'dashboard-builder':
+      return (
+        <div
+          className="grid h-36 w-full grid-cols-4 grid-rows-2 gap-2 rounded-inner p-3.5"
+          style={{ backgroundColor: bg }}
+        >
+          <div className="col-span-2 flex items-end gap-1 rounded-[10px] bg-glaze-n0 p-2">
+            {[40, 62, 50, 78, 66, 92].map((h, idx) => (
+              <span
+                key={idx}
+                className="flex-1 rounded-t-[3px]"
+                style={{ height: `${h}%`, backgroundColor: idx === 5 ? accent : soft }}
+              />
+            ))}
+          </div>
+          <div className="rounded-[10px] glaze-on-dark bg-glaze-aqua-dark p-2">
+            <span className="block h-1.5 w-6 rounded-full bg-white/40" />
+            <span className="mt-1.5 block h-3 w-9 rounded-full bg-glaze-n0" />
+          </div>
+          <div
+            className="rounded-[10px] bg-glaze-n0 p-2 outline-2 outline-offset-[-2px] outline-dashed"
+            style={{ outlineColor: accent, rotate: '5deg', boxShadow: 'var(--glaze-shadow-overlay)' }}
+          >
+            <span className="block h-1.5 w-6 rounded-full bg-glaze-n300" />
+            <span className="mt-1.5 block h-3 w-8 rounded-full" style={{ backgroundColor: accent }} />
+          </div>
+          <div className="rounded-[10px] bg-glaze-n0 p-2">
+            <span className="block h-1.5 w-6 rounded-full bg-glaze-n300" />
+            <span className="mt-1.5 block h-3 w-9 rounded-full bg-glaze-inverse" />
+          </div>
+          <div className="rounded-[10px] border-2 border-dashed" style={{ borderColor: soft }} />
+          <div className="col-span-2 flex flex-col justify-center gap-1.5 rounded-[10px] bg-glaze-n0 px-2.5">
+            <span className="h-1.5 w-full rounded-full bg-glaze-n150" />
+            <span className="h-1.5 w-4/5 rounded-full" style={{ backgroundColor: soft }} />
+            <span className="h-1.5 w-3/5 rounded-full bg-glaze-n150" />
+          </div>
+        </div>
+      )
+
     default:
       return (
         <div

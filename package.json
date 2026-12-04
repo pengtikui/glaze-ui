@@ -4,7 +4,7 @@
   "version": "2.0.0",
   "type": "module",
   "packageManager": "pnpm@12.21.0",
-  "description": "Glaze Design System — shadcn Registry, Base UI 1.9 components, 119 cards, 10 blocks, 15 pages & AI Agent reference",
+  "description": "Glaze Design System — shadcn Registry, Base UI 1.9 components, 119 cards, 14 blocks, 17 pages & AI Agent reference",
   "homepage": "https://github.com/pengtikui/glaze-ui",
   "repository": {
     "type": "git",
@@ -20,6 +20,8 @@
   },
   "dependencies": {
     "@base-ui/react": "^1.9.0",
+    "@dnd-kit/helpers": "^0.5.3",
+    "@dnd-kit/react": "^0.5.3",
     "@phosphor-icons/react": "^2.1.10",
     "@tanstack/react-form": "^1.33.6",
     "@tanstack/react-table": "^9.3.1",

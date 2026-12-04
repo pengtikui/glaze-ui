@@ -646,5 +646,90 @@
       "@glaze/toast",
       "@glaze/uptime-strip-card"
     ]
+  },
+  {
+    "slug": "project-kanban",
+    "registryName": "page-project-kanban",
+    "file": "project-kanban-page.tsx",
+    "exportName": "ProjectKanbanPage",
+    "index": "16",
+    "title": "项目看板与迭代规划台",
+    "enTitle": "Project Kanban & Sprint Planner",
+    "badge": "BOARD.DND",
+    "tone": "periwinkle",
+    "category": "workspace",
+    "fullBleed": true,
+    "description": "基于 @dnd-kit/react 的迭代工作台：拖拽看板流转任务并联动迭代完成度，点击卡片滑出详情抽屉，可切换至路线图优先级排序与值班排班视图。",
+    "highlights": [
+      "看板 / 优先级 / 排班三视图切换",
+      "拖拽流转实时联动迭代指标",
+      "任务详情 Drawer 与评论"
+    ],
+    "dependencies": [
+      "@phosphor-icons/react"
+    ],
+    "registryDependencies": [
+      "@glaze/avatar",
+      "@glaze/button",
+      "@glaze/drawer",
+      "@glaze/hue-tag",
+      "@glaze/kanban-board-block",
+      "@glaze/progress",
+      "@glaze/schedule-assign-block",
+      "@glaze/segmented-control",
+      "@glaze/sortable-list-block",
+      "@glaze/status-pill",
+      "@glaze/style",
+      "@glaze/textarea",
+      "@glaze/tile",
+      "@glaze/toast",
+      "@glaze/tokens"
+    ]
+  },
+  {
+    "slug": "dashboard-builder",
+    "registryName": "page-dashboard-builder",
+    "file": "dashboard-builder-page.tsx",
+    "exportName": "DashboardBuilderPage",
+    "index": "17",
+    "title": "可拖拽编排的数据看板",
+    "enTitle": "Drag-and-Drop Dashboard Builder",
+    "badge": "DASH.DND",
+    "tone": "aqua",
+    "category": "dashboard",
+    "fullBleed": false,
+    "description": "用户可自定义的经营看板：编辑模式下拖拽真实 Glaze 卡片在 4 列栅格中重排，通过组件库抽屉显隐卡片，布局持久化到 localStorage。",
+    "highlights": [
+      "S / W / T / L / F 混合尺寸卡片拖拽重排",
+      "组件库 Drawer 开关显隐",
+      "布局本地持久化与一键重置"
+    ],
+    "dependencies": [
+      "@dnd-kit/helpers",
+      "@dnd-kit/react",
+      "@phosphor-icons/react",
+      "cn"
+    ],
+    "registryDependencies": [
+      "@glaze/activity-feed-card",
+      "@glaze/area-trend-card",
+      "@glaze/budget-meter-card",
+      "@glaze/button",
+      "@glaze/donut-chart-card",
+      "@glaze/drawer",
+      "@glaze/dual-series-trend-card",
+      "@glaze/funnel-card",
+      "@glaze/grid",
+      "@glaze/kpi-strip-card",
+      "@glaze/leaderboard-card",
+      "@glaze/metric-card",
+      "@glaze/progress-card",
+      "@glaze/rating-card",
+      "@glaze/status-pill",
+      "@glaze/style",
+      "@glaze/switch",
+      "@glaze/toast",
+      "@glaze/tokens"
+    ]
   }
 ]

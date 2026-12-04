@@ -30,8 +30,8 @@ registry/glaze/
 ├── lib/{tokens,motion,theme,topology,social}.ts
 ├── ui/*.tsx                     # 84 个基础组件
 ├── cards/*.tsx                  # 140 张业务卡片
-├── blocks/*.tsx                 # 10 个通用 Blocks
-└── pages/*.tsx                  # 15 个完整页面
+├── blocks/*.tsx                 # 14 个通用 Blocks
+└── pages/*.tsx                  # 17 个完整页面
 ```
 
 ## 快速入口

@@ -70,9 +70,9 @@ npx shadcn@latest add @glaze/button @glaze/dialog @glaze/calendar @glaze/data-ta
 # Install Bento business cards (140 available)
 npx shadcn@latest add @glaze/status-card @glaze/area-trend-card @glaze/data-table-card
 
-# Install reusable composite Blocks (10 available)
+# Install reusable composite Blocks (14 available)
 npx shadcn@latest add @glaze/auth-login-block @glaze/data-management-block @glaze/calendar-booking-block
 
-# Install a complete application Page (15 available)
+# Install a complete application Page (17 available)
 npx shadcn@latest add @glaze/page-mail-desk
 ```

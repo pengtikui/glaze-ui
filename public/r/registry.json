@@ -6386,6 +6386,137 @@
       ]
     },
     {
+      "name": "kanban-board-block",
+      "type": "registry:block",
+      "title": "拖拽任务看板区 (KanbanBoardBlock)",
+      "description": "基于 @dnd-kit/react 的多列任务看板，支持卡片列内排序、跨列流转与列头手柄重排泳道，内置 WIP 上限、搜索高亮与快速新建。",
+      "dependencies": [
+        "@dnd-kit/helpers",
+        "@dnd-kit/react",
+        "@phosphor-icons/react",
+        "cn"
+      ],
+      "registryDependencies": [
+        "@glaze/avatar",
+        "@glaze/button",
+        "@glaze/hue-tag",
+        "@glaze/input",
+        "@glaze/select",
+        "@glaze/style",
+        "@glaze/tile",
+        "@glaze/toast",
+        "@glaze/tokens"
+      ],
+      "categories": [
+        "blocks",
+        "dnd"
+      ],
+      "files": [
+        {
+          "path": "registry/glaze/blocks/kanban-board-block.tsx",
+          "type": "registry:block",
+          "target": "components/blocks/kanban-board-block.tsx"
+        }
+      ]
+    },
+    {
+      "name": "sortable-list-block",
+      "type": "registry:block",
+      "title": "优先级拖拽排序清单 (SortableListBlock)",
+      "description": "带拖拽手柄的路线图优先级清单，排序时实时按研发容量自上而下划分「本季承诺」与「候补」，支持一键按影响力排序与恢复默认。",
+      "dependencies": [
+        "@dnd-kit/helpers",
+        "@dnd-kit/react",
+        "@phosphor-icons/react",
+        "cn"
+      ],
+      "registryDependencies": [
+        "@glaze/button",
+        "@glaze/hue-tag",
+        "@glaze/progress",
+        "@glaze/status-pill",
+        "@glaze/style",
+        "@glaze/tile",
+        "@glaze/toast",
+        "@glaze/tokens"
+      ],
+      "categories": [
+        "blocks",
+        "dnd"
+      ],
+      "files": [
+        {
+          "path": "registry/glaze/blocks/sortable-list-block.tsx",
+          "type": "registry:block",
+          "target": "components/blocks/sortable-list-block.tsx"
+        }
+      ]
+    },
+    {
+      "name": "dashboard-arrange-block",
+      "type": "registry:block",
+      "title": "仪表盘组件编排区 (DashboardArrangeBlock)",
+      "description": "在 Glaze 4 列栅格中拖拽重排指标组件的可编辑仪表盘，编辑模式下可切换组件宽度、隐藏到组件库并随时恢复。",
+      "dependencies": [
+        "@dnd-kit/helpers",
+        "@dnd-kit/react",
+        "@phosphor-icons/react",
+        "cn"
+      ],
+      "registryDependencies": [
+        "@glaze/button",
+        "@glaze/grid",
+        "@glaze/progress",
+        "@glaze/spark-chart",
+        "@glaze/style",
+        "@glaze/tile",
+        "@glaze/toast",
+        "@glaze/tokens"
+      ],
+      "categories": [
+        "blocks",
+        "dnd"
+      ],
+      "files": [
+        {
+          "path": "registry/glaze/blocks/dashboard-arrange-block.tsx",
+          "type": "registry:block",
+          "target": "components/blocks/dashboard-arrange-block.tsx"
+        }
+      ]
+    },
+    {
+      "name": "schedule-assign-block",
+      "type": "registry:block",
+      "title": "拖拽排班分配区 (ScheduleAssignBlock)",
+      "description": "基于 useDraggable / useDroppable 与 DragOverlay 的值班排班表：从成员池拖入班次完成分配，班次间可互相调换，拖回成员池即撤销。",
+      "dependencies": [
+        "@dnd-kit/react",
+        "@phosphor-icons/react",
+        "cn"
+      ],
+      "registryDependencies": [
+        "@glaze/avatar",
+        "@glaze/button",
+        "@glaze/status-pill",
+        "@glaze/style",
+        "@glaze/tile",
+        "@glaze/toast",
+        "@glaze/tokens"
+      ],
+      "categories": [
+        "blocks",
+        "dnd"
+      ],
+      "files": [
+        {
+          "path": "registry/glaze/blocks/schedule-assign-block.tsx",
+          "type": "registry:block",
+          "target": "components/blocks/schedule-assign-block.tsx"
+        }
+      ]
+    },
+    {
       "name": "page-mail-desk",
       "type": "registry:block",
       "title": "Page 01 · 邮件与工单分栏工作台",
@@ -6996,6 +7127,87 @@
           "path": "registry/glaze/pages/cloud-ops-demo.tsx",
           "type": "registry:page",
           "target": "components/pages/cloud-ops-demo.tsx"
+        }
+      ]
+    },
+    {
+      "name": "page-project-kanban",
+      "type": "registry:block",
+      "title": "Page 16 · 项目看板与迭代规划台",
+      "description": "基于 @dnd-kit/react 的迭代工作台：拖拽看板流转任务并联动迭代完成度，点击卡片滑出详情抽屉，可切换至路线图优先级排序与值班排班视图。",
+      "dependencies": [
+        "@phosphor-icons/react"
+      ],
+      "registryDependencies": [
+        "@glaze/avatar",
+        "@glaze/button",
+        "@glaze/drawer",
+        "@glaze/hue-tag",
+        "@glaze/kanban-board-block",
+        "@glaze/progress",
+        "@glaze/schedule-assign-block",
+        "@glaze/segmented-control",
+        "@glaze/sortable-list-block",
+        "@glaze/status-pill",
+        "@glaze/style",
+        "@glaze/textarea",
+        "@glaze/tile",
+        "@glaze/toast",
+        "@glaze/tokens"
+      ],
+      "categories": [
+        "pages",
+        "workspace"
+      ],
+      "files": [
+        {
+          "path": "registry/glaze/pages/project-kanban-page.tsx",
+          "type": "registry:page",
+          "target": "components/pages/project-kanban-page.tsx"
+        }
+      ]
+    },
+    {
+      "name": "page-dashboard-builder",
+      "type": "registry:block",
+      "title": "Page 17 · 可拖拽编排的数据看板",
+      "description": "用户可自定义的经营看板：编辑模式下拖拽真实 Glaze 卡片在 4 列栅格中重排，通过组件库抽屉显隐卡片，布局持久化到 localStorage。",
+      "dependencies": [
+        "@dnd-kit/helpers",
+        "@dnd-kit/react",
+        "@phosphor-icons/react",
+        "cn"
+      ],
+      "registryDependencies": [
+        "@glaze/activity-feed-card",
+        "@glaze/area-trend-card",
+        "@glaze/budget-meter-card",
+        "@glaze/button",
+        "@glaze/donut-chart-card",
+        "@glaze/drawer",
+        "@glaze/dual-series-trend-card",
+        "@glaze/funnel-card",
+        "@glaze/grid",
+        "@glaze/kpi-strip-card",
+        "@glaze/leaderboard-card",
+        "@glaze/metric-card",
+        "@glaze/progress-card",
+        "@glaze/rating-card",
+        "@glaze/status-pill",
+        "@glaze/style",
+        "@glaze/switch",
+        "@glaze/toast",
+        "@glaze/tokens"
+      ],
+      "categories": [
+        "pages",
+        "dashboard"
+      ],
+      "files": [
+        {
+          "path": "registry/glaze/pages/dashboard-builder-page.tsx",
+          "type": "registry:page",
+          "target": "components/pages/dashboard-builder-page.tsx"
         }
       ]
     }

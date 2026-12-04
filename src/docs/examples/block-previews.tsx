@@ -2,10 +2,14 @@ import * as React from 'react'
 import { AiChatWorkbenchBlock } from '@/components/blocks/ai-chat-workbench-block'
 import { AuthLoginBlock } from '@/components/blocks/auth-login-block'
 import { CalendarBookingBlock } from '@/components/blocks/calendar-booking-block'
+import { DashboardArrangeBlock } from '@/components/blocks/dashboard-arrange-block'
 import { DashboardKpiOverviewBlock } from '@/components/blocks/dashboard-kpi-overview-block'
 import { DataManagementBlock } from '@/components/blocks/data-management-block'
+import { KanbanBoardBlock } from '@/components/blocks/kanban-board-block'
 import { PricingComparisonBlock } from '@/components/blocks/pricing-comparison-block'
+import { ScheduleAssignBlock } from '@/components/blocks/schedule-assign-block'
 import { SettingsAccountBlock } from '@/components/blocks/settings-account-block'
+import { SortableListBlock } from '@/components/blocks/sortable-list-block'
 import { SplitInboxBlock } from '@/components/blocks/split-inbox-block'
 import { TeamMembersBlock } from '@/components/blocks/team-members-block'
 import { TopologyHealthPanelBlock } from '@/components/blocks/topology-health-panel-block'
@@ -21,4 +25,8 @@ export const BLOCK_PREVIEW_RENDERERS: Record<string, () => React.ReactNode> = {
   'team-members-block': () => <TeamMembersBlock />,
   'split-inbox-block': () => <SplitInboxBlock />,
   'topology-health-panel-block': () => <TopologyHealthPanelBlock />,
+  'kanban-board-block': () => <KanbanBoardBlock />,
+  'sortable-list-block': () => <SortableListBlock />,
+  'dashboard-arrange-block': () => <DashboardArrangeBlock />,
+  'schedule-assign-block': () => <ScheduleAssignBlock />,
 }

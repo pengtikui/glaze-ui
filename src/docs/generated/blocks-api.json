@@ -408,5 +408,325 @@
     ],
     "props": [],
     "sourceCode": "import * as React from 'react'\nimport { NodeHealthChainCard } from '@/components/cards/node-health-chain-card'\nimport { StatusCard } from '@/components/cards/status-card'\nimport { UptimeStripCard } from '@/components/cards/uptime-strip-card'\nimport { Button } from '@/components/ui/button'\nimport { Tile } from '@/components/ui/tile'\nimport { TopologyCanvas } from '@/components/ui/topology-canvas'\nimport { TopologyLegend, TopologyToolbar } from '@/components/ui/topology-controls'\nimport { useToast } from '@/components/ui/toast'\nimport type { Status } from '@/lib/tokens'\nimport type { TopologyFlowEdge, TopologyFlowNode } from '@/lib/topology'\n\nconst BASE_NODES: TopologyFlowNode[] = [\n  {\n    id: 'edge',\n    type: 'topologyNode',\n    position: { x: 0, y: 0 },\n    data: { label: 'Edge Gateway', subtitle: '48.2k req/s', kind: 'gateway', hue: 'sky', status: 'normal' },\n  },\n  {\n    id: 'auth',\n    type: 'topologyNode',\n    position: { x: 0, y: 0 },\n    data: { label: 'Auth Service', subtitle: 'P99 8ms', kind: 'service', hue: 'periwinkle', status: 'normal' },\n  },\n  {\n    id: 'api',\n    type: 'topologyNode',\n    position: { x: 0, y: 0 },\n    data: { label: 'Core API', subtitle: 'P99 18ms', kind: 'service', hue: 'mint', status: 'normal' },\n  },\n  {\n    id: 'pg',\n    type: 'topologyNode',\n    position: { x: 0, y: 0 },\n    data: { label: 'Postgres Primary', subtitle: 'CPU 44%', kind: 'database', hue: 'aqua', status: 'normal' },\n  },\n  {\n    id: 'redis',\n    type: 'topologyNode',\n    position: { x: 0, y: 0 },\n    data: { label: 'Redis Cache', subtitle: 'Hit 99.1%', kind: 'cache', hue: 'peach', status: 'normal' },\n  },\n]\n\nconst BASE_EDGES: TopologyFlowEdge[] = [\n  { id: 'e1', source: 'edge', target: 'auth', type: 'topologyEdge', data: { label: 'gRPC · 4ms', status: 'normal', animated: true } },\n  { id: 'e2', source: 'edge', target: 'api', type: 'topologyEdge', data: { label: 'HTTP/3 · 9ms', status: 'normal', animated: true } },\n  { id: 'e3', source: 'api', target: 'pg', type: 'topologyEdge', data: { label: 'SQL · 6ms', status: 'normal', animated: true } },\n  { id: 'e4', source: 'api', target: 'redis', type: 'topologyEdge', data: { label: 'RESP · 1ms', status: 'normal', animated: true } },\n]\n\nconst SLA_30: ('ok' | 'warn' | 'down')[] = Array.from({ length: 30 }, (_, i) =>\n  i === 19 ? 'warn' : 'ok',\n)\n\nexport function TopologyHealthPanelBlock() {\n  const toast = useToast()\n  const [faultInjected, setFaultInjected] = React.useState(false)\n\n  return (\n    <section className=\"flex flex-col gap-4\">\n      <div className=\"grid grid-cols-1 gap-4 lg:grid-cols-4\">\n        <StatusCard\n          tone={faultInjected ? 'coral' : 'mint'}\n          label=\"生产拓扑状态\"\n          statusText={faultInjected ? '缓存降级' : '全链路健康'}\n          description={faultInjected ? '已自动切换只读回源' : '5 核心服务 · 0 丢包'}\n          status={faultInjected ? 'warning' : 'normal'}\n        />\n        <NodeHealthChainCard\n          tone=\"white\"\n          title=\"关键交易路径\"\n          summaryStatus={faultInjected ? 'warning' : 'normal'}\n          summaryLabel={faultInjected ? '回源 32ms' : '端到端 14ms'}\n          nodes={[\n            { id: 'n1', label: 'Edge', kind: 'gateway', hue: 'sky', status: 'normal', latency: '4ms' },\n            { id: 'n2', label: 'Core API', kind: 'service', hue: 'mint', status: 'normal', latency: '9ms' },\n            { id: 'n3', label: 'Redis', kind: 'cache', hue: 'peach', status: faultInjected ? 'warning' : 'normal', latency: faultInjected ? '18ms' : '1ms' },\n          ]}\n        />\n        <Tile tone=\"sky-dark\" className=\"justify-between gap-3\">\n          <span className=\"text-[13px] font-semibold text-white/75\">混沌演练控制</span>\n          <div className=\"font-glaze-display text-[20px] font-extrabold text-white\">\n            {faultInjected ? 'Redis 延迟注入中' : '就绪 · 点击演练'}\n          </div>\n          <Button\n            variant=\"secondary\"\n            size=\"sm\"\n            onClick={() => {\n              const next = !faultInjected\n              setFaultInjected(next)\n              toast({\n                title: next ? '已注入 Redis 延迟故障' : '故障已恢复，拓扑回到健康态',\n                status: next ? 'warning' : 'normal',\n              })\n            }}\n          >\n            {faultInjected ? '恢复健康态' : '注入缓存抖动'}\n          </Button>\n        </Tile>\n      </div>\n\n      <Tile tone=\"white\" className=\"h-[380px] gap-2 p-4\">\n        <TopologyCanvas\n          nodes={BASE_NODES}\n          edges={BASE_EDGES}\n          nodeStatusOverrides={\n            faultInjected ? new Map<string, Status>([['redis', 'warning']]) : undefined\n          }\n          autoLayout\n          direction=\"LR\"\n          surface=\"canvas\"\n          className=\"h-full w-full rounded-inner\"\n        >\n          <TopologyToolbar />\n          <TopologyLegend />\n        </TopologyCanvas>\n      </Tile>\n\n      <UptimeStripCard\n        tone=\"white\"\n        service=\"Core API & Edge Gateway · 30 日可用性\"\n        uptimePct=\"99.97%\"\n        days={SLA_30}\n      />\n    </section>\n  )\n}\n"
+  },
+  {
+    "slug": "kanban-board-block",
+    "exportName": "KanbanBoardBlock",
+    "title": "拖拽任务看板区",
+    "enTitle": "Drag-and-Drop Kanban Board",
+    "category": "dnd",
+    "tone": "periwinkle",
+    "description": "基于 @dnd-kit/react 的多列任务看板，支持卡片列内排序、跨列流转与列头手柄重排泳道，内置 WIP 上限、搜索高亮与快速新建。",
+    "highlights": [
+      "卡片跨列拖拽 + 泳道整列重排",
+      "WIP 上限预警与故事点汇总",
+      "键盘可达的拖拽与取消回滚"
+    ],
+    "dependencies": [
+      "@dnd-kit/helpers",
+      "@dnd-kit/react",
+      "@phosphor-icons/react",
+      "cn"
+    ],
+    "registryDependencies": [
+      "@glaze/avatar",
+      "@glaze/button",
+      "@glaze/hue-tag",
+      "@glaze/input",
+      "@glaze/select",
+      "@glaze/style",
+      "@glaze/tile",
+      "@glaze/toast",
+      "@glaze/tokens"
+    ],
+    "props": [
+      {
+        "name": "title",
+        "type": "string",
+        "required": false,
+        "defaultValue": "'迭代看板'",
+        "description": ""
+      },
+      {
+        "name": "subtitle",
+        "type": "string",
+        "required": false,
+        "defaultValue": "'拖拽卡片调整顺序或跨列流转，拖拽列头手柄重排泳道'",
+        "description": ""
+      },
+      {
+        "name": "columns",
+        "type": "KanbanColumn[]",
+        "required": false,
+        "defaultValue": "DEFAULT_COLUMNS",
+        "description": ""
+      },
+      {
+        "name": "defaultTasks",
+        "type": "KanbanBoardState",
+        "required": false,
+        "defaultValue": "DEFAULT_TASKS",
+        "description": ""
+      },
+      {
+        "name": "onTasksChange",
+        "type": "(tasks: KanbanBoardState) => void",
+        "required": false,
+        "defaultValue": null,
+        "description": "Fired after a drop or a quick-add settles, with the new board state."
+      },
+      {
+        "name": "onTaskOpen",
+        "type": "(task: KanbanTask, columnId: string) => void",
+        "required": false,
+        "defaultValue": null,
+        "description": "Fired when a card is clicked (not dragged) or its open button is pressed."
+      },
+      {
+        "name": "className",
+        "type": "string",
+        "required": false,
+        "defaultValue": null,
+        "description": ""
+      }
+    ],
+    "sourceCode": "import * as React from 'react'\nimport { move } from '@dnd-kit/helpers'\nimport { DragDropProvider } from '@dnd-kit/react'\nimport { useSortable } from '@dnd-kit/react/sortable'\nimport {\n  ArrowUpRight,\n  CalendarBlank,\n  ChatCircle,\n  DotsSixVertical,\n  Flag,\n  MagnifyingGlass,\n  Plus,\n} from '@phosphor-icons/react'\nimport { cn } from 'cn'\nimport { Avatar } from '@/components/ui/avatar'\nimport { Button } from '@/components/ui/button'\nimport { HueTag } from '@/components/ui/hue-tag'\nimport { Input } from '@/components/ui/input'\nimport { Select } from '@/components/ui/select'\nimport { Tile } from '@/components/ui/tile'\nimport { useToast } from '@/components/ui/toast'\nimport type { Hue } from '@/lib/tokens'\n\nexport type KanbanPriority = 'high' | 'medium' | 'low'\n\nexport interface KanbanTask {\n  id: string\n  title: string\n  tag: string\n  tagHue: Hue\n  priority: KanbanPriority\n  assignee: string\n  assigneeHue: Hue\n  due: string\n  comments: number\n  /** Story points, summed in the column header. */\n  points: number\n}\n\nexport interface KanbanColumn {\n  id: string\n  title: string\n  hue: Hue\n  /** Work-in-progress limit; the counter turns into a warning once exceeded. */\n  limit?: number\n}\n\n/** Tasks keyed by column id, in display order. */\nexport type KanbanBoardState = Record<string, KanbanTask[]>\n\nexport interface KanbanBoardBlockProps {\n  title?: string\n  subtitle?: string\n  columns?: KanbanColumn[]\n  defaultTasks?: KanbanBoardState\n  /** Fired after a drop or a quick-add settles, with the new board state. */\n  onTasksChange?: (tasks: KanbanBoardState) => void\n  /** Fired when a card is clicked (not dragged) or its open button is pressed. */\n  onTaskOpen?: (task: KanbanTask, columnId: string) => void\n  className?: string\n}\n\nconst PRIORITY_META: Record<KanbanPriority, { label: string; className: string }> = {\n  high: { label: '高', className: 'text-glaze-coral-500' },\n  medium: { label: '中', className: 'text-glaze-peach-500' },\n  low: { label: '低', className: 'text-glaze-mint-500' },\n}\n\nconst DEFAULT_COLUMNS: KanbanColumn[] = [\n  { id: 'backlog', title: '待规划', hue: 'sky' },\n  { id: 'doing', title: '进行中', hue: 'periwinkle', limit: 3 },\n  { id: 'review', title: '评审中', hue: 'peach', limit: 2 },\n  { id: 'done', title: '已完成', hue: 'mint' },\n]\n\nconst DEFAULT_TASKS: KanbanBoardState = {\n  backlog: [\n    { id: 'GLZ-214', title: '暗色模式下的图表配色走查', tag: '设计', tagHue: 'lilac', priority: 'medium', assignee: '林', assigneeHue: 'periwinkle', due: '12-12', comments: 3, points: 3 },\n    { id: 'GLZ-219', title: 'Registry 构建脚本支持增量产物', tag: '工程', tagHue: 'sky', priority: 'low', assignee: '周', assigneeHue: 'sky', due: '12-16', comments: 1, points: 5 },\n    { id: 'GLZ-223', title: '补充 Combobox 异步搜索示例', tag: '文档', tagHue: 'aqua', priority: 'low', assignee: '许', assigneeHue: 'mint', due: '12-18', comments: 0, points: 2 },\n  ],\n  doing: [\n    { id: 'GLZ-201', title: '看板拖拽排序与跨列移动', tag: '前端', tagHue: 'periwinkle', priority: 'high', assignee: '陈', assigneeHue: 'coral', due: '12-08', comments: 8, points: 8 },\n    { id: 'GLZ-207', title: '金融行情卡片视觉规范', tag: '设计', tagHue: 'lilac', priority: 'high', assignee: '林', assigneeHue: 'periwinkle', due: '12-09', comments: 5, points: 5 },\n  ],\n  review: [\n    { id: 'GLZ-196', title: 'Typeset 排版预设与文档页', tag: '前端', tagHue: 'periwinkle', priority: 'medium', assignee: '陆', assigneeHue: 'aqua', due: '12-06', comments: 4, points: 3 },\n  ],\n  done: [\n    { id: 'GLZ-188', title: '页面索引缩略图上线', tag: '文档', tagHue: 'aqua', priority: 'low', assignee: '许', assigneeHue: 'mint', due: '12-02', comments: 2, points: 2 },\n    { id: 'GLZ-190', title: 'Cloudflare Workers 部署流水线', tag: '工程', tagHue: 'sky', priority: 'medium', assignee: '周', assigneeHue: 'sky', due: '12-03', comments: 6, points: 5 },\n  ],\n}\n\nfunction findColumn(state: KanbanBoardState, taskId: string) {\n  return Object.keys(state).find((columnId) => state[columnId].some((t) => t.id === taskId))\n}\n\n/** `CollisionPriority.Low`: cards win over the column they sit in when both collide. */\nconst COLUMN_COLLISION_PRIORITY = 1\n\nfunction TaskCard({\n  task,\n  index,\n  columnId,\n  dimmed,\n  onOpen,\n}: {\n  task: KanbanTask\n  index: number\n  columnId: string\n  dimmed: boolean\n  onOpen?: () => void\n}) {\n  const { ref, isDragging } = useSortable({\n    id: task.id,\n    index,\n    group: columnId,\n    type: 'task',\n    accept: 'task',\n  })\n  const priority = PRIORITY_META[task.priority]\n\n  return (\n    <div\n      ref={ref}\n      data-dragging={isDragging || undefined}\n      onClick={onOpen}\n      className={cn(\n        'group/task flex cursor-grab flex-col gap-2.5 rounded-control bg-glaze-n0 p-3.5 outline-none select-none',\n        'transition-[opacity,box-shadow] duration-150 focus-visible:ring-2 focus-visible:ring-glaze-periwinkle-500',\n        'data-dragging:cursor-grabbing data-dragging:shadow-glaze-overlay data-dragging:ring-2 data-dragging:ring-glaze-periwinkle-300',\n        dimmed && 'opacity-35',\n      )}\n    >\n      <div className=\"flex items-center justify-between gap-2\">\n        <div className=\"flex items-center gap-1.5\">\n          <HueTag hue={task.tagHue} size=\"xs\">\n            {task.tag}\n          </HueTag>\n          <span className=\"font-glaze-mono text-[11px] font-semibold text-glaze-n500\">{task.id}</span>\n        </div>\n        {onOpen && (\n          <button\n            type=\"button\"\n            aria-label={`打开 ${task.title}`}\n            onClick={(e) => {\n              e.stopPropagation()\n              onOpen()\n            }}\n            className=\"inline-flex h-6 w-6 cursor-pointer items-center justify-center rounded-full text-glaze-n500 opacity-0 outline-none transition-opacity group-hover/task:opacity-100 hover:bg-glaze-n50 hover:text-glaze-n900 focus-visible:opacity-100 focus-visible:ring-2 focus-visible:ring-glaze-periwinkle-500\"\n          >\n            <ArrowUpRight size={14} weight=\"bold\" />\n          </button>\n        )}\n      </div>\n\n      <div className=\"text-[13.5px] leading-snug font-bold text-glaze-n900\">{task.title}</div>\n\n      <div className=\"flex items-center justify-between gap-2 text-[11.5px] text-glaze-n600\">\n        <div className=\"flex items-center gap-2.5\">\n          <span className=\"inline-flex items-center gap-1\">\n            <Flag size={13} weight=\"fill\" className={priority.className} />\n            {priority.label}\n          </span>\n          <span className=\"inline-flex items-center gap-1\">\n            <CalendarBlank size={13} />\n            {task.due}\n          </span>\n          {task.comments > 0 && (\n            <span className=\"inline-flex items-center gap-1\">\n              <ChatCircle size={13} />\n              {task.comments}\n            </span>\n          )}\n        </div>\n        <Avatar fallback={task.assignee} hue={task.assigneeHue} size=\"xs\" />\n      </div>\n    </div>\n  )\n}\n\nfunction BoardColumn({\n  column,\n  index,\n  tasks,\n  isDimmed,\n  onAdd,\n  onOpen,\n}: {\n  column: KanbanColumn\n  index: number\n  tasks: KanbanTask[]\n  isDimmed: (task: KanbanTask) => boolean\n  onAdd: (columnId: string, title: string) => void\n  onOpen?: (task: KanbanTask, columnId: string) => void\n}) {\n  const { ref, handleRef, isDragging } = useSortable({\n    id: column.id,\n    index,\n    type: 'column',\n    accept: ['task', 'column'],\n    collisionPriority: COLUMN_COLLISION_PRIORITY,\n  })\n  const [adding, setAdding] = React.useState(false)\n  const [draft, setDraft] = React.useState('')\n  const points = tasks.reduce((sum, t) => sum + t.points, 0)\n  const overLimit = column.limit !== undefined && tasks.length > column.limit\n\n  const commit = () => {\n    const title = draft.trim()\n    if (title) onAdd(column.id, title)\n    setDraft('')\n    setAdding(false)\n  }\n\n  return (\n    <section\n      ref={ref}\n      data-dragging={isDragging || undefined}\n      aria-label={column.title}\n      className=\"flex min-w-0 flex-col gap-2.5 rounded-inner bg-glaze-n25 p-3 transition-shadow duration-150 data-dragging:shadow-glaze-overlay data-dragging:ring-2 data-dragging:ring-glaze-periwinkle-300\"\n    >\n      <header className=\"flex items-center justify-between gap-2\">\n        <div className=\"flex min-w-0 items-center gap-1.5\">\n          <button\n            ref={handleRef}\n            type=\"button\"\n            aria-label={`拖拽调整「${column.title}」列顺序`}\n            className=\"inline-flex h-7 w-5 shrink-0 cursor-grab touch-none items-center justify-center rounded-full text-glaze-n500 outline-none hover:text-glaze-n900 focus-visible:ring-2 focus-visible:ring-glaze-periwinkle-500 active:cursor-grabbing\"\n          >\n            <DotsSixVertical size={16} weight=\"bold\" />\n          </button>\n          <HueTag hue={column.hue} size=\"sm\">\n            {column.title}\n          </HueTag>\n          <span\n            className={cn(\n              'rounded-full px-2 py-0.5 font-glaze-mono text-[11px] font-bold',\n              overLimit ? 'bg-glaze-peach-100 text-glaze-peach-700' : 'text-glaze-n600',\n            )}\n          >\n            {column.limit !== undefined ? `${tasks.length}/${column.limit}` : tasks.length}\n          </span>\n        </div>\n        <div className=\"flex shrink-0 items-center gap-1\">\n          <span className=\"font-glaze-mono text-[11px] font-semibold text-glaze-n500\">{points} pt</span>\n          <button\n            type=\"button\"\n            aria-label={`在「${column.title}」添加任务`}\n            onClick={() => setAdding(true)}\n            className=\"inline-flex h-7 w-7 cursor-pointer items-center justify-center rounded-full text-glaze-n600 outline-none hover:bg-glaze-n100 hover:text-glaze-n900 focus-visible:ring-2 focus-visible:ring-glaze-periwinkle-500\"\n          >\n            <Plus size={14} weight=\"bold\" />\n          </button>\n        </div>\n      </header>\n\n      {adding && (\n        <Input\n          autoFocus\n          surface=\"white\"\n          inputSize=\"sm\"\n          value={draft}\n          placeholder=\"输入任务标题，回车添加\"\n          onChange={(e) => setDraft(e.target.value)}\n          onBlur={commit}\n          onKeyDown={(e) => {\n            if (e.key === 'Enter') commit()\n            if (e.key === 'Escape') {\n              setDraft('')\n              setAdding(false)\n            }\n          }}\n        />\n      )}\n\n      <div className=\"flex min-h-28 flex-1 flex-col gap-2\">\n        {tasks.map((task, taskIndex) => (\n          <TaskCard\n            key={task.id}\n            task={task}\n            index={taskIndex}\n            columnId={column.id}\n            dimmed={isDimmed(task)}\n            onOpen={onOpen ? () => onOpen(task, column.id) : undefined}\n          />\n        ))}\n        {tasks.length === 0 && (\n          <div className=\"flex flex-1 items-center justify-center rounded-control border border-dashed border-glaze-n300 text-[12px] text-glaze-n500\">\n            拖拽任务到此处\n          </div>\n        )}\n      </div>\n    </section>\n  )\n}\n\nexport function KanbanBoardBlock({\n  title = '迭代看板',\n  subtitle = '拖拽卡片调整顺序或跨列流转，拖拽列头手柄重排泳道',\n  columns = DEFAULT_COLUMNS,\n  defaultTasks = DEFAULT_TASKS,\n  onTasksChange,\n  onTaskOpen,\n  className,\n}: KanbanBoardBlockProps) {\n  const toast = useToast()\n  const [tasks, setTasks] = React.useState<KanbanBoardState>(defaultTasks)\n  const [columnOrder, setColumnOrder] = React.useState(() => columns.map((c) => c.id))\n  const [query, setQuery] = React.useState('')\n  const [priority, setPriority] = React.useState('all')\n  const snapshot = React.useRef(tasks)\n  const latest = React.useRef(tasks)\n  const nextId = React.useRef(300)\n  latest.current = tasks\n\n  const columnMap = React.useMemo(() => new Map(columns.map((c) => [c.id, c])), [columns])\n  const total = Object.values(tasks).reduce((sum, list) => sum + list.length, 0)\n\n  const isDimmed = React.useCallback(\n    (task: KanbanTask) => {\n      const q = query.trim().toLowerCase()\n      if (priority !== 'all' && task.priority !== priority) return true\n      return Boolean(q) && !`${task.id} ${task.title} ${task.tag}`.toLowerCase().includes(q)\n    },\n    [query, priority],\n  )\n\n  const addTask = (columnId: string, taskTitle: string) => {\n    nextId.current += 1\n    const task: KanbanTask = {\n      id: `GLZ-${nextId.current}`,\n      title: taskTitle,\n      tag: '新建',\n      tagHue: 'sky',\n      priority: 'medium',\n      assignee: '我',\n      assigneeHue: 'periwinkle',\n      due: '待定',\n      comments: 0,\n      points: 1,\n    }\n    const next = { ...tasks, [columnId]: [task, ...(tasks[columnId] ?? [])] }\n    setTasks(next)\n    onTasksChange?.(next)\n  }\n\n  return (\n    <Tile tone=\"white\" size=\"f\" className={cn('justify-start gap-4 p-5', className)}>\n      <div className=\"flex flex-wrap items-center justify-between gap-3\">\n        <div className=\"flex flex-col gap-0.5\">\n          <div className=\"flex items-baseline gap-2\">\n            <span className=\"font-glaze-display text-[18px] font-extrabold text-glaze-sky-900\">{title}</span>\n            <span className=\"font-glaze-mono text-[12px] font-semibold text-glaze-n500\">{total} 项</span>\n          </div>\n          <span className=\"text-[12.5px] text-glaze-n600\">{subtitle}</span>\n        </div>\n        <div className=\"flex flex-wrap items-center gap-2\">\n          <div className=\"w-52\">\n            <Input\n              inputSize=\"sm\"\n              value={query}\n              onChange={(e) => setQuery(e.target.value)}\n              placeholder=\"搜索编号、标题或标签…\"\n              leadingIcon={<MagnifyingGlass size={14} />}\n            />\n          </div>\n          <div className=\"w-32\">\n            <Select\n              size=\"sm\"\n              value={priority}\n              onValueChange={setPriority}\n              options={[\n                { value: 'all', label: '全部优先级' },\n                { value: 'high', label: '高优先级' },\n                { value: 'medium', label: '中优先级' },\n                { value: 'low', label: '低优先级' },\n              ]}\n            />\n          </div>\n          <Button size=\"sm\" variant=\"primary\" onClick={() => addTask(columnOrder[0], '未命名任务')}>\n            <Plus size={14} weight=\"bold\" />\n            <span>新建任务</span>\n          </Button>\n        </div>\n      </div>\n\n      <DragDropProvider\n        onDragStart={() => {\n          snapshot.current = latest.current\n        }}\n        onDragOver={(event) => {\n          if (event.operation.source?.type === 'column') return\n          setTasks((prev) => move(prev, event))\n        }}\n        onDragEnd={(event) => {\n          const { source } = event.operation\n          if (!source) return\n          if (event.canceled) {\n            if (source.type === 'task') setTasks(snapshot.current)\n            return\n          }\n          if (source.type === 'column') {\n            setColumnOrder((prev) => move(prev, event))\n            return\n          }\n          const from = findColumn(snapshot.current, String(source.id))\n          const to = findColumn(latest.current, String(source.id))\n          if (to && from !== to) {\n            toast({ title: `${source.id} 已移至「${columnMap.get(to)?.title ?? to}」`, status: 'normal' })\n          }\n          onTasksChange?.(latest.current)\n        }}\n      >\n        <div className=\"overflow-x-auto\">\n          <div\n            className=\"grid min-w-[880px] items-start gap-3\"\n            style={{ gridTemplateColumns: `repeat(${columnOrder.length}, minmax(0, 1fr))` }}\n          >\n            {columnOrder.map((columnId, columnIndex) => {\n              const column = columnMap.get(columnId)\n              if (!column) return null\n              return (\n                <BoardColumn\n                  key={column.id}\n                  column={column}\n                  index={columnIndex}\n                  tasks={tasks[column.id] ?? []}\n                  isDimmed={isDimmed}\n                  onAdd={addTask}\n                  onOpen={onTaskOpen}\n                />\n              )\n            })}\n          </div>\n        </div>\n      </DragDropProvider>\n    </Tile>\n  )\n}\n"
+  },
+  {
+    "slug": "sortable-list-block",
+    "exportName": "SortableListBlock",
+    "title": "优先级拖拽排序清单",
+    "enTitle": "Sortable Priority List",
+    "category": "dnd",
+    "tone": "sky",
+    "description": "带拖拽手柄的路线图优先级清单，排序时实时按研发容量自上而下划分「本季承诺」与「候补」，支持一键按影响力排序与恢复默认。",
+    "highlights": [
+      "手柄拖拽排序 + 序号实时更新",
+      "容量占用与承诺/候补自动划线",
+      "按影响力排序、恢复与保存"
+    ],
+    "dependencies": [
+      "@dnd-kit/helpers",
+      "@dnd-kit/react",
+      "@phosphor-icons/react",
+      "cn"
+    ],
+    "registryDependencies": [
+      "@glaze/button",
+      "@glaze/hue-tag",
+      "@glaze/progress",
+      "@glaze/status-pill",
+      "@glaze/style",
+      "@glaze/tile",
+      "@glaze/toast",
+      "@glaze/tokens"
+    ],
+    "props": [
+      {
+        "name": "title",
+        "type": "string",
+        "required": false,
+        "defaultValue": "'季度路线图优先级'",
+        "description": ""
+      },
+      {
+        "name": "subtitle",
+        "type": "string",
+        "required": false,
+        "defaultValue": "'拖拽手柄调整顺序，容量从上往下依次占用'",
+        "description": ""
+      },
+      {
+        "name": "items",
+        "type": "SortableListItem[]",
+        "required": false,
+        "defaultValue": "DEFAULT_ITEMS",
+        "description": ""
+      },
+      {
+        "name": "capacity",
+        "type": "number",
+        "required": false,
+        "defaultValue": "48",
+        "description": "Total person-days available; items that no longer fit are marked as standby."
+      },
+      {
+        "name": "onSave",
+        "type": "(orderedIds: string[]) => void",
+        "required": false,
+        "defaultValue": null,
+        "description": "Fired with the ordered ids when the user saves the ranking."
+      },
+      {
+        "name": "className",
+        "type": "string",
+        "required": false,
+        "defaultValue": null,
+        "description": ""
+      }
+    ],
+    "sourceCode": "import * as React from 'react'\nimport { move } from '@dnd-kit/helpers'\nimport { DragDropProvider } from '@dnd-kit/react'\nimport { useSortable } from '@dnd-kit/react/sortable'\nimport { ArrowCounterClockwise, DotsSixVertical, FloppyDisk, SortAscending } from '@phosphor-icons/react'\nimport { cn } from 'cn'\nimport { Button } from '@/components/ui/button'\nimport { HueTag } from '@/components/ui/hue-tag'\nimport { Progress } from '@/components/ui/progress'\nimport { StatusPill } from '@/components/ui/status-pill'\nimport { Tile } from '@/components/ui/tile'\nimport { useToast } from '@/components/ui/toast'\nimport type { Hue } from '@/lib/tokens'\n\nexport interface SortableListItem {\n  id: string\n  title: string\n  team: string\n  teamHue: Hue\n  /** Estimated effort in person-days; consumed against `capacity` from the top down. */\n  effort: number\n  /** Business impact score (1–10), used by the \"sort by impact\" shortcut. */\n  impact: number\n}\n\nexport interface SortableListBlockProps {\n  title?: string\n  subtitle?: string\n  items?: SortableListItem[]\n  /** Total person-days available; items that no longer fit are marked as standby. */\n  capacity?: number\n  /** Fired with the ordered ids when the user saves the ranking. */\n  onSave?: (orderedIds: string[]) => void\n  className?: string\n}\n\nconst DEFAULT_ITEMS: SortableListItem[] = [\n  { id: 'R-01', title: '看板拖拽排序与跨列流转', team: '协作', teamHue: 'periwinkle', effort: 12, impact: 9 },\n  { id: 'R-02', title: '行情与交易卡片套件', team: '金融', teamHue: 'mint', effort: 18, impact: 8 },\n  { id: 'R-03', title: 'Typeset 长文排版预设', team: '文档', teamHue: 'aqua', effort: 6, impact: 7 },\n  { id: 'R-04', title: '表格虚拟滚动与列固定', team: '数据', teamHue: 'sky', effort: 15, impact: 8 },\n  { id: 'R-05', title: 'AI 产物多版本对比视图', team: '智能体', teamHue: 'lilac', effort: 10, impact: 6 },\n  { id: 'R-06', title: '主题编辑器与 Token 导出', team: '设计', teamHue: 'peach', effort: 14, impact: 5 },\n]\n\nfunction SortableRow({\n  item,\n  index,\n  committed,\n}: {\n  item: SortableListItem\n  index: number\n  committed: boolean\n}) {\n  const { ref, handleRef, isDragging } = useSortable({ id: item.id, index })\n\n  return (\n    <li\n      ref={ref}\n      data-dragging={isDragging || undefined}\n      className={cn(\n        'flex items-center gap-3 rounded-inner bg-glaze-n25 py-2.5 pr-4 pl-2 transition-[opacity,box-shadow] duration-150',\n        'data-dragging:bg-glaze-n0 data-dragging:shadow-glaze-overlay data-dragging:ring-2 data-dragging:ring-glaze-periwinkle-300',\n        !committed && !isDragging && 'opacity-60',\n      )}\n    >\n      <button\n        ref={handleRef}\n        type=\"button\"\n        aria-label={`拖拽调整「${item.title}」的优先级`}\n        className=\"inline-flex h-9 w-7 shrink-0 cursor-grab touch-none items-center justify-center rounded-full text-glaze-n500 outline-none hover:text-glaze-n900 focus-visible:ring-2 focus-visible:ring-glaze-periwinkle-500 active:cursor-grabbing\"\n      >\n        <DotsSixVertical size={18} weight=\"bold\" />\n      </button>\n\n      <span\n        className={cn(\n          'inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-full font-glaze-mono text-[12px] font-bold',\n          committed ? 'bg-glaze-inverse text-glaze-on-inverse' : 'bg-glaze-n100 text-glaze-n700',\n        )}\n      >\n        {index + 1}\n      </span>\n\n      <div className=\"flex min-w-0 flex-1 flex-col gap-1\">\n        <span className=\"truncate text-[13.5px] font-bold text-glaze-n900\">{item.title}</span>\n        <div className=\"flex items-center gap-2 text-[11.5px] text-glaze-n600\">\n          <HueTag hue={item.teamHue} size=\"xs\">\n            {item.team}\n          </HueTag>\n          <span className=\"font-glaze-mono\">{item.id}</span>\n          <span>影响力 {item.impact}</span>\n        </div>\n      </div>\n\n      <span className=\"shrink-0 font-glaze-mono text-[12.5px] font-bold text-glaze-n900 tabular-nums\">\n        {item.effort} 人日\n      </span>\n      <StatusPill\n        status={committed ? 'normal' : 'disabled'}\n        label={committed ? '本季承诺' : '候补'}\n        showDot={false}\n        size=\"sm\"\n        className=\"hidden sm:inline-flex\"\n      />\n    </li>\n  )\n}\n\nexport function SortableListBlock({\n  title = '季度路线图优先级',\n  subtitle = '拖拽手柄调整顺序，容量从上往下依次占用',\n  items: initialItems = DEFAULT_ITEMS,\n  capacity = 48,\n  onSave,\n  className,\n}: SortableListBlockProps) {\n  const toast = useToast()\n  const [items, setItems] = React.useState(initialItems)\n  const snapshot = React.useRef(items)\n\n  // Walk the ranking top-down: an item is committed while the running total still fits.\n  let used = 0\n  const committedIds = new Set<string>()\n  for (const item of items) {\n    if (used + item.effort > capacity) break\n    used += item.effort\n    committedIds.add(item.id)\n  }\n  const dirty = items.some((item, idx) => item.id !== initialItems[idx]?.id)\n\n  return (\n    <Tile tone=\"white\" size=\"f\" className={cn('justify-start gap-4 p-5', className)}>\n      <div className=\"flex flex-wrap items-end justify-between gap-3\">\n        <div className=\"flex flex-col gap-0.5\">\n          <span className=\"font-glaze-display text-[18px] font-extrabold text-glaze-sky-900\">{title}</span>\n          <span className=\"text-[12.5px] text-glaze-n600\">{subtitle}</span>\n        </div>\n        <div className=\"flex flex-wrap items-center gap-2\">\n          <Button\n            size=\"sm\"\n            variant=\"secondary\"\n            onClick={() => setItems((prev) => [...prev].sort((a, b) => b.impact - a.impact))}\n          >\n            <SortAscending size={14} weight=\"bold\" />\n            <span>按影响力排序</span>\n          </Button>\n          <Button size=\"sm\" variant=\"secondary\" disabled={!dirty} onClick={() => setItems(initialItems)}>\n            <ArrowCounterClockwise size={14} weight=\"bold\" />\n            <span>恢复默认</span>\n          </Button>\n          <Button\n            size=\"sm\"\n            variant=\"primary\"\n            onClick={() => {\n              onSave?.(items.map((item) => item.id))\n              toast({ title: '优先级已保存', description: `本季承诺 ${committedIds.size} 项，共 ${used} 人日`, status: 'normal' })\n            }}\n          >\n            <FloppyDisk size={14} weight=\"bold\" />\n            <span>保存排序</span>\n          </Button>\n        </div>\n      </div>\n\n      <div className=\"grid grid-cols-1 items-start gap-4 lg:grid-cols-[minmax(0,1fr)_260px]\">\n        <DragDropProvider\n          onDragStart={() => {\n            snapshot.current = items\n          }}\n          onDragOver={(event) => setItems((prev) => move(prev, event))}\n          onDragEnd={(event) => {\n            if (event.canceled) setItems(snapshot.current)\n          }}\n        >\n          <ol className=\"m-0 flex list-none flex-col gap-2 p-0\">\n            {items.map((item, index) => (\n              <SortableRow key={item.id} item={item} index={index} committed={committedIds.has(item.id)} />\n            ))}\n          </ol>\n        </DragDropProvider>\n\n        <aside className=\"flex flex-col gap-4 rounded-inner bg-glaze-periwinkle-50 p-4\">\n          <div className=\"flex flex-col gap-1\">\n            <span className=\"text-[12px] font-semibold text-glaze-periwinkle-700\">季度研发容量</span>\n            <div className=\"flex items-baseline gap-1.5\">\n              <span className=\"font-glaze-display text-[30px] leading-none font-extrabold text-glaze-periwinkle-900 tabular-nums\">\n                {used}\n              </span>\n              <span className=\"text-[13px] font-semibold text-glaze-periwinkle-700\">/ {capacity} 人日</span>\n            </div>\n          </div>\n          <Progress value={used} max={capacity} hue=\"periwinkle\" height=\"md\" />\n          <dl className=\"m-0 grid grid-cols-2 gap-2 text-[12px]\">\n            <div className=\"rounded-control bg-glaze-n0 p-3\">\n              <dt className=\"text-glaze-n600\">本季承诺</dt>\n              <dd className=\"m-0 mt-1 font-glaze-display text-[18px] font-extrabold text-glaze-n900\">\n                {committedIds.size} 项\n              </dd>\n            </div>\n            <div className=\"rounded-control bg-glaze-n0 p-3\">\n              <dt className=\"text-glaze-n600\">候补</dt>\n              <dd className=\"m-0 mt-1 font-glaze-display text-[18px] font-extrabold text-glaze-n900\">\n                {items.length - committedIds.size} 项\n              </dd>\n            </div>\n          </dl>\n          <p className=\"m-0 text-[12px] leading-relaxed text-glaze-periwinkle-700\">\n            聚焦手柄后可用空格拾起、方向键移动、再次空格放下，Esc 取消。\n          </p>\n        </aside>\n      </div>\n    </Tile>\n  )\n}\n"
+  },
+  {
+    "slug": "dashboard-arrange-block",
+    "exportName": "DashboardArrangeBlock",
+    "title": "仪表盘组件编排区",
+    "enTitle": "Arrangeable Dashboard Grid",
+    "category": "dnd",
+    "tone": "aqua",
+    "description": "在 Glaze 4 列栅格中拖拽重排指标组件的可编辑仪表盘，编辑模式下可切换组件宽度、隐藏到组件库并随时恢复。",
+    "highlights": [
+      "栅格内不同宽度组件自由重排",
+      "编辑模式切换宽度与显隐",
+      "组件库托盘一键恢复"
+    ],
+    "dependencies": [
+      "@dnd-kit/helpers",
+      "@dnd-kit/react",
+      "@phosphor-icons/react",
+      "cn"
+    ],
+    "registryDependencies": [
+      "@glaze/button",
+      "@glaze/grid",
+      "@glaze/progress",
+      "@glaze/spark-chart",
+      "@glaze/style",
+      "@glaze/tile",
+      "@glaze/toast",
+      "@glaze/tokens"
+    ],
+    "props": [
+      {
+        "name": "title",
+        "type": "string",
+        "required": false,
+        "defaultValue": "'经营概览'",
+        "description": ""
+      },
+      {
+        "name": "widgets",
+        "type": "DashboardWidget[]",
+        "required": false,
+        "defaultValue": "DEFAULT_WIDGETS",
+        "description": ""
+      },
+      {
+        "name": "defaultHidden",
+        "type": "string[]",
+        "required": false,
+        "defaultValue": "['churn']",
+        "description": "Ids hidden into the widget tray on first render."
+      },
+      {
+        "name": "onLayoutChange",
+        "type": "(layout: { id: string; size: 's' | 'w' }[]) => void",
+        "required": false,
+        "defaultValue": null,
+        "description": "Fired when the user leaves edit mode, with the visible widgets in order."
+      },
+      {
+        "name": "className",
+        "type": "string",
+        "required": false,
+        "defaultValue": null,
+        "description": ""
+      }
+    ],
+    "sourceCode": "import * as React from 'react'\nimport { move } from '@dnd-kit/helpers'\nimport { DragDropProvider } from '@dnd-kit/react'\nimport { useSortable } from '@dnd-kit/react/sortable'\nimport {\n  ArrowsHorizontal,\n  ArrowsOutCardinal,\n  EyeSlash,\n  PencilSimple,\n  Plus,\n} from '@phosphor-icons/react'\nimport { cn } from 'cn'\nimport { Button } from '@/components/ui/button'\nimport { Grid } from '@/components/ui/grid'\nimport { Progress } from '@/components/ui/progress'\nimport { SparkChart } from '@/components/ui/spark-chart'\nimport { Tile } from '@/components/ui/tile'\nimport { useToast } from '@/components/ui/toast'\nimport { TILE_THEMES, alpha, type Hue, type TileTone } from '@/lib/tokens'\n\nexport type DashboardWidgetKind = 'metric' | 'spark' | 'progress' | 'bars'\n\nexport interface DashboardWidget {\n  id: string\n  title: string\n  kind: DashboardWidgetKind\n  /** `s` spans one grid column, `w` spans two. */\n  size: 's' | 'w'\n  tone?: TileTone\n  value: string\n  /** Secondary line: delta, target or caption. */\n  caption?: string\n  /** `spark`: trend points. */\n  points?: number[]\n  /** `progress`: 0–100. */\n  percent?: number\n  /** `bars`: labelled shares (0–100). */\n  bars?: { label: string; percent: number; hue: Hue }[]\n}\n\nexport interface DashboardArrangeBlockProps {\n  title?: string\n  widgets?: DashboardWidget[]\n  /** Ids hidden into the widget tray on first render. */\n  defaultHidden?: string[]\n  /** Fired when the user leaves edit mode, with the visible widgets in order. */\n  onLayoutChange?: (layout: { id: string; size: 's' | 'w' }[]) => void\n  className?: string\n}\n\nconst DEFAULT_WIDGETS: DashboardWidget[] = [\n  { id: 'mrr', title: '月度经常性收入', kind: 'metric', size: 's', value: '¥153.4万', caption: '环比 +18.4%' },\n  { id: 'active', title: '活跃团队趋势', kind: 'spark', size: 'w', tone: 'sky', value: '3,412', caption: '近 12 周', points: [22, 26, 24, 31, 35, 33, 40, 44, 42, 51, 56, 62] },\n  { id: 'quota', title: 'API 配额消耗', kind: 'progress', size: 's', value: '68%', caption: '6.8M / 10M 次调用', percent: 68 },\n  { id: 'channels', title: '新签渠道占比', kind: 'bars', size: 'w', value: '684 单', bars: [\n    { label: '自然流量', percent: 46, hue: 'periwinkle' },\n    { label: '合作伙伴', percent: 31, hue: 'aqua' },\n    { label: '付费投放', percent: 23, hue: 'peach' },\n  ] },\n  { id: 'latency', title: 'P95 接口延迟', kind: 'spark', size: 's', tone: 'ink', value: '182 ms', caption: '目标 ≤ 200 ms', points: [210, 198, 204, 190, 186, 192, 182] },\n  { id: 'tickets', title: '待处理工单', kind: 'metric', size: 's', tone: 'mint', value: '24', caption: '较昨日 -6' },\n  { id: 'nps', title: '客户满意度 NPS', kind: 'metric', size: 's', tone: 'lemon', value: '62', caption: '样本 1,420 份' },\n  { id: 'churn', title: '月度流失率', kind: 'progress', size: 's', value: '0.84%', caption: '警戒线 1.5%', percent: 56 },\n]\n\nfunction WidgetBody({ widget }: { widget: DashboardWidget }) {\n  const tone = widget.tone ?? 'white'\n  const theme = TILE_THEMES[tone]\n\n  return (\n    <>\n      <span className=\"truncate pr-16 text-[13px] font-medium\" style={{ color: theme.soft }}>\n        {widget.title}\n      </span>\n      <div className=\"flex items-baseline gap-2\">\n        <span className=\"font-glaze-display text-[32px] leading-9 font-extrabold tracking-[-0.02em] tabular-nums\">\n          {widget.value}\n        </span>\n        {widget.kind !== 'bars' && widget.caption && (\n          <span className=\"truncate text-[12px] font-medium\" style={{ color: theme.soft }}>\n            {widget.caption}\n          </span>\n        )}\n      </div>\n\n      {widget.kind === 'metric' && (\n        <div className=\"h-1.5 w-12 rounded-full\" style={{ backgroundColor: theme.accent }} />\n      )}\n      {widget.kind === 'spark' && widget.points && (\n        <SparkChart data={widget.points} variant=\"area\" tone={tone} label={widget.title} height={44} />\n      )}\n      {widget.kind === 'progress' && (\n        <Progress\n          value={widget.percent ?? 0}\n          height=\"md\"\n          trackColor={theme.track}\n          barColor={theme.accent}\n        />\n      )}\n      {widget.kind === 'bars' && (\n        <div className=\"flex flex-col gap-2\">\n          {widget.bars?.map((bar) => (\n            <div key={bar.label} className=\"flex items-center gap-2.5 text-[12px]\">\n              <span className=\"w-16 shrink-0 truncate\" style={{ color: theme.soft }}>\n                {bar.label}\n              </span>\n              <span className=\"h-2 flex-1 overflow-hidden rounded-full\" style={{ backgroundColor: theme.track }}>\n                <span\n                  className=\"block h-full rounded-full\"\n                  style={{ width: `${bar.percent}%`, backgroundColor: `var(--glaze-${bar.hue}-500)` }}\n                />\n              </span>\n              <span className=\"w-9 shrink-0 text-right font-glaze-mono font-bold tabular-nums\">{bar.percent}%</span>\n            </div>\n          ))}\n        </div>\n      )}\n    </>\n  )\n}\n\nfunction SortableWidget({\n  widget,\n  index,\n  editing,\n  onHide,\n  onResize,\n}: {\n  widget: DashboardWidget\n  index: number\n  editing: boolean\n  onHide: () => void\n  onResize: () => void\n}) {\n  const { ref, handleRef, isDragging } = useSortable({ id: widget.id, index, disabled: !editing })\n  const tone = widget.tone ?? 'white'\n  const theme = TILE_THEMES[tone]\n  const chip = {\n    backgroundColor: theme.dark ? 'rgba(255,255,255,0.14)' : alpha(theme.ink, 8),\n    color: theme.ink,\n  }\n  const chipClass =\n    'inline-flex h-7 w-7 cursor-pointer items-center justify-center rounded-full outline-none focus-visible:ring-2 focus-visible:ring-glaze-periwinkle-500'\n\n  return (\n    <Tile\n      ref={ref}\n      tone={tone}\n      size={widget.size}\n      padding=\"compact\"\n      data-dragging={isDragging || undefined}\n      className={cn(\n        'min-h-[168px] transition-shadow duration-150',\n        'data-dragging:z-10 data-dragging:shadow-glaze-overlay',\n        editing && 'outline-2 outline-offset-[-2px] outline-glaze-periwinkle-300 outline-dashed',\n      )}\n    >\n      {editing && (\n        <div className=\"absolute top-3 right-3 flex items-center gap-1\">\n          <button\n            type=\"button\"\n            aria-label={`切换「${widget.title}」宽度`}\n            onClick={onResize}\n            className={chipClass}\n            style={chip}\n          >\n            <ArrowsHorizontal size={14} weight=\"bold\" />\n          </button>\n          <button\n            type=\"button\"\n            aria-label={`隐藏「${widget.title}」`}\n            onClick={onHide}\n            className={chipClass}\n            style={chip}\n          >\n            <EyeSlash size={14} weight=\"bold\" />\n          </button>\n          <button\n            ref={handleRef}\n            type=\"button\"\n            aria-label={`拖拽移动「${widget.title}」`}\n            className={cn(chipClass, 'cursor-grab touch-none active:cursor-grabbing')}\n            style={chip}\n          >\n            <ArrowsOutCardinal size={14} weight=\"bold\" />\n          </button>\n        </div>\n      )}\n      <WidgetBody widget={widget} />\n    </Tile>\n  )\n}\n\nexport function DashboardArrangeBlock({\n  title = '经营概览',\n  widgets: initialWidgets = DEFAULT_WIDGETS,\n  defaultHidden = ['churn'],\n  onLayoutChange,\n  className,\n}: DashboardArrangeBlockProps) {\n  const toast = useToast()\n  const [widgets, setWidgets] = React.useState(initialWidgets)\n  const [hidden, setHidden] = React.useState<string[]>(defaultHidden)\n  const [editing, setEditing] = React.useState(false)\n\n  const visible = widgets.filter((w) => !hidden.includes(w.id))\n  const tray = widgets.filter((w) => hidden.includes(w.id))\n\n  const toggleEditing = () => {\n    if (editing) {\n      onLayoutChange?.(visible.map(({ id, size }) => ({ id, size })))\n      toast({ title: '看板布局已保存', description: `共 ${visible.length} 个组件`, status: 'normal' })\n    }\n    setEditing(!editing)\n  }\n\n  return (\n    <div className={cn('flex flex-col gap-4', className)}>\n      <div className=\"flex flex-wrap items-center justify-between gap-3\">\n        <div className=\"flex flex-col gap-0.5\">\n          <span className=\"font-glaze-display text-[18px] font-extrabold text-glaze-sky-900\">{title}</span>\n          <span className=\"text-[12.5px] text-glaze-n600\">\n            {editing ? '拖拽右上角手柄重排，可切换宽度或隐藏组件' : '进入编辑模式后可自由编排组件'}\n          </span>\n        </div>\n        <Button size=\"sm\" variant={editing ? 'primary' : 'secondary'} onClick={toggleEditing}>\n          <PencilSimple size={14} weight=\"bold\" />\n          <span>{editing ? '完成编排' : '编辑布局'}</span>\n        </Button>\n      </div>\n\n      <DragDropProvider\n        onDragEnd={(event) => {\n          if (event.canceled) return\n          // Reorder within the visible subset, then keep hidden widgets at the end.\n          setWidgets((prev) => {\n            const shown = prev.filter((w) => !hidden.includes(w.id))\n            const rest = prev.filter((w) => hidden.includes(w.id))\n            return [...move(shown, event), ...rest]\n          })\n        }}\n      >\n        <Grid>\n          {visible.map((widget, index) => (\n            <SortableWidget\n              key={widget.id}\n              widget={widget}\n              index={index}\n              editing={editing}\n              onHide={() => setHidden((prev) => [...prev, widget.id])}\n              onResize={() =>\n                setWidgets((prev) =>\n                  prev.map((w) => (w.id === widget.id ? { ...w, size: w.size === 's' ? 'w' : 's' } : w)),\n                )\n              }\n            />\n          ))}\n        </Grid>\n      </DragDropProvider>\n\n      {editing && (\n        <div className=\"flex flex-wrap items-center gap-2 rounded-inner bg-glaze-n0 p-3\">\n          <span className=\"px-1.5 text-[12px] font-semibold text-glaze-n600\">组件库</span>\n          {tray.length === 0 && <span className=\"text-[12px] text-glaze-n500\">所有组件均已展示</span>}\n          {tray.map((widget) => (\n            <button\n              key={widget.id}\n              type=\"button\"\n              onClick={() => setHidden((prev) => prev.filter((id) => id !== widget.id))}\n              className=\"inline-flex h-8 cursor-pointer items-center gap-1.5 rounded-full bg-glaze-n25 px-3 text-[12px] font-semibold text-glaze-n900 outline-none transition-colors hover:bg-glaze-periwinkle-100 hover:text-glaze-periwinkle-900 focus-visible:ring-2 focus-visible:ring-glaze-periwinkle-500\"\n            >\n              <Plus size={13} weight=\"bold\" />\n              <span>{widget.title}</span>\n            </button>\n          ))}\n        </div>\n      )}\n    </div>\n  )\n}\n"
+  },
+  {
+    "slug": "schedule-assign-block",
+    "exportName": "ScheduleAssignBlock",
+    "title": "拖拽排班分配区",
+    "enTitle": "Drag-to-Assign Shift Schedule",
+    "category": "dnd",
+    "tone": "mint",
+    "description": "基于 useDraggable / useDroppable 与 DragOverlay 的值班排班表：从成员池拖入班次完成分配，班次间可互相调换，拖回成员池即撤销。",
+    "highlights": [
+      "成员池 → 班次的拖放分配",
+      "满员与重复分配即时拦截提示",
+      "自动轮转排班与覆盖率统计"
+    ],
+    "dependencies": [
+      "@dnd-kit/react",
+      "@phosphor-icons/react",
+      "cn"
+    ],
+    "registryDependencies": [
+      "@glaze/avatar",
+      "@glaze/button",
+      "@glaze/status-pill",
+      "@glaze/style",
+      "@glaze/tile",
+      "@glaze/toast",
+      "@glaze/tokens"
+    ],
+    "props": [
+      {
+        "name": "title",
+        "type": "string",
+        "required": false,
+        "defaultValue": "'值班排班表'",
+        "description": ""
+      },
+      {
+        "name": "subtitle",
+        "type": "string",
+        "required": false,
+        "defaultValue": "'把成员拖入班次完成分配，拖回成员池即可撤销'",
+        "description": ""
+      },
+      {
+        "name": "members",
+        "type": "ScheduleMember[]",
+        "required": false,
+        "defaultValue": "DEFAULT_MEMBERS",
+        "description": ""
+      },
+      {
+        "name": "days",
+        "type": "string[]",
+        "required": false,
+        "defaultValue": "DEFAULT_DAYS",
+        "description": ""
+      },
+      {
+        "name": "shifts",
+        "type": "ScheduleShift[]",
+        "required": false,
+        "defaultValue": "DEFAULT_SHIFTS",
+        "description": ""
+      },
+      {
+        "name": "defaultAssignments",
+        "type": "ScheduleAssignments",
+        "required": false,
+        "defaultValue": "DEFAULT_ASSIGNMENTS",
+        "description": ""
+      },
+      {
+        "name": "slotCapacity",
+        "type": "number",
+        "required": false,
+        "defaultValue": "2",
+        "description": "Maximum members per slot."
+      },
+      {
+        "name": "onAssignmentsChange",
+        "type": "(assignments: ScheduleAssignments) => void",
+        "required": false,
+        "defaultValue": null,
+        "description": ""
+      },
+      {
+        "name": "className",
+        "type": "string",
+        "required": false,
+        "defaultValue": null,
+        "description": ""
+      }
+    ],
+    "sourceCode": "import * as React from 'react'\nimport { DragDropProvider, DragOverlay, useDraggable, useDroppable } from '@dnd-kit/react'\nimport { Broom, MagicWand, X } from '@phosphor-icons/react'\nimport { cn } from 'cn'\nimport { Avatar } from '@/components/ui/avatar'\nimport { Button } from '@/components/ui/button'\nimport { StatusPill } from '@/components/ui/status-pill'\nimport { Tile } from '@/components/ui/tile'\nimport { useToast } from '@/components/ui/toast'\nimport type { Hue } from '@/lib/tokens'\n\nexport interface ScheduleMember {\n  id: string\n  name: string\n  initials: string\n  role: string\n  hue: Hue\n}\n\nexport interface ScheduleShift {\n  id: string\n  label: string\n  time: string\n}\n\n/** Member ids keyed by slot id (`<day index>-<shift id>`). */\nexport type ScheduleAssignments = Record<string, string[]>\n\nexport interface ScheduleAssignBlockProps {\n  title?: string\n  subtitle?: string\n  members?: ScheduleMember[]\n  days?: string[]\n  shifts?: ScheduleShift[]\n  defaultAssignments?: ScheduleAssignments\n  /** Maximum members per slot. */\n  slotCapacity?: number\n  onAssignmentsChange?: (assignments: ScheduleAssignments) => void\n  className?: string\n}\n\ninterface DragData {\n  memberId: string\n  /** Slot the chip was picked up from; `null` when it comes from the member pool. */\n  from: string | null\n}\n\nconst POOL_ID = 'pool'\n\nconst DEFAULT_MEMBERS: ScheduleMember[] = [\n  { id: 'm1', name: '周明哲', initials: '周', role: 'SRE', hue: 'sky' },\n  { id: 'm2', name: '林知夏', initials: '林', role: '后端', hue: 'periwinkle' },\n  { id: 'm3', name: '许清禾', initials: '许', role: '客服', hue: 'mint' },\n  { id: 'm4', name: '陈一帆', initials: '陈', role: 'SRE', hue: 'peach' },\n  { id: 'm5', name: '陆思远', initials: '陆', role: '后端', hue: 'lilac' },\n]\n\nconst DEFAULT_DAYS = ['周一', '周二', '周三', '周四', '周五']\n\nconst DEFAULT_SHIFTS: ScheduleShift[] = [\n  { id: 'day', label: '早班', time: '08:00–16:00' },\n  { id: 'night', label: '晚班', time: '16:00–24:00' },\n]\n\nconst DEFAULT_ASSIGNMENTS: ScheduleAssignments = {\n  '0-day': ['m1', 'm3'],\n  '0-night': ['m2'],\n  '1-day': ['m4'],\n  '2-night': ['m5', 'm1'],\n  '3-day': ['m2'],\n}\n\nfunction MemberChip({\n  member,\n  compact = false,\n  floating = false,\n  trailing,\n}: {\n  member: ScheduleMember\n  compact?: boolean\n  floating?: boolean\n  trailing?: React.ReactNode\n}) {\n  return (\n    <div\n      className={cn(\n        'flex items-center gap-2 rounded-full bg-glaze-n0 select-none',\n        compact ? 'py-1 pr-2 pl-1' : 'py-1.5 pr-3 pl-1.5',\n        floating && 'shadow-glaze-overlay ring-2 ring-glaze-periwinkle-300',\n      )}\n    >\n      <Avatar fallback={member.initials} hue={member.hue} size=\"xs\" />\n      <span className=\"min-w-0 flex-1 truncate text-[12.5px] font-bold text-glaze-n900\">{member.name}</span>\n      {trailing}\n    </div>\n  )\n}\n\nfunction PoolMember({ member, count }: { member: ScheduleMember; count: number }) {\n  const { ref, isDragSource } = useDraggable<DragData>({\n    id: `${POOL_ID}:${member.id}`,\n    data: { memberId: member.id, from: null },\n  })\n\n  return (\n    <div\n      ref={ref}\n      className={cn(\n        'cursor-grab touch-none rounded-full outline-none focus-visible:ring-2 focus-visible:ring-glaze-periwinkle-500 active:cursor-grabbing',\n        isDragSource && 'opacity-50',\n      )}\n    >\n      <MemberChip\n        member={member}\n        trailing={\n          <span className=\"shrink-0 font-glaze-mono text-[11px] font-semibold text-glaze-n500\">\n            {member.role} · {count} 班\n          </span>\n        }\n      />\n    </div>\n  )\n}\n\nfunction AssignedMember({\n  member,\n  slotId,\n  onRemove,\n}: {\n  member: ScheduleMember\n  slotId: string\n  onRemove: () => void\n}) {\n  const { ref, isDragSource } = useDraggable<DragData>({\n    id: `${slotId}:${member.id}`,\n    data: { memberId: member.id, from: slotId },\n  })\n\n  return (\n    <div\n      ref={ref}\n      className={cn(\n        'cursor-grab touch-none rounded-full outline-none focus-visible:ring-2 focus-visible:ring-glaze-periwinkle-500 active:cursor-grabbing',\n        isDragSource && 'opacity-40',\n      )}\n    >\n      <MemberChip\n        member={member}\n        compact\n        trailing={\n          <button\n            type=\"button\"\n            aria-label={`移除 ${member.name}`}\n            onClick={onRemove}\n            className=\"inline-flex h-5 w-5 shrink-0 cursor-pointer items-center justify-center rounded-full text-glaze-n500 outline-none hover:bg-glaze-n50 hover:text-glaze-n900 focus-visible:ring-2 focus-visible:ring-glaze-periwinkle-500\"\n          >\n            <X size={11} weight=\"bold\" />\n          </button>\n        }\n      />\n    </div>\n  )\n}\n\nfunction SlotCell({\n  slotId,\n  label,\n  full,\n  children,\n}: {\n  slotId: string\n  label: string\n  full: boolean\n  children: React.ReactNode\n}) {\n  const { ref, isDropTarget } = useDroppable({ id: slotId })\n\n  return (\n    <div\n      ref={ref}\n      role=\"group\"\n      aria-label={label}\n      className={cn(\n        'flex min-h-[92px] flex-col gap-1.5 rounded-control bg-glaze-n25 p-2 transition-colors duration-150',\n        isDropTarget && !full && 'bg-glaze-periwinkle-100 ring-2 ring-glaze-periwinkle-300',\n        isDropTarget && full && 'bg-glaze-peach-100 ring-2 ring-glaze-peach-300',\n      )}\n    >\n      {children}\n    </div>\n  )\n}\n\nfunction MemberPool({ children }: { children: React.ReactNode }) {\n  const { ref, isDropTarget } = useDroppable({ id: POOL_ID })\n\n  return (\n    <div\n      ref={ref}\n      className={cn(\n        'flex flex-col gap-2 rounded-inner bg-glaze-n25 p-3 transition-colors duration-150',\n        isDropTarget && 'bg-glaze-coral-50 ring-2 ring-glaze-coral-300',\n      )}\n    >\n      {children}\n    </div>\n  )\n}\n\nexport function ScheduleAssignBlock({\n  title = '值班排班表',\n  subtitle = '把成员拖入班次完成分配，拖回成员池即可撤销',\n  members = DEFAULT_MEMBERS,\n  days = DEFAULT_DAYS,\n  shifts = DEFAULT_SHIFTS,\n  defaultAssignments = DEFAULT_ASSIGNMENTS,\n  slotCapacity = 2,\n  onAssignmentsChange,\n  className,\n}: ScheduleAssignBlockProps) {\n  const toast = useToast()\n  const [assignments, setAssignments] = React.useState<ScheduleAssignments>(defaultAssignments)\n  const memberMap = React.useMemo(() => new Map(members.map((m) => [m.id, m])), [members])\n\n  const slotIds = days.flatMap((_, dayIndex) => shifts.map((shift) => `${dayIndex}-${shift.id}`))\n  const staffed = slotIds.filter((id) => (assignments[id]?.length ?? 0) > 0).length\n  const countOf = (memberId: string) =>\n    Object.values(assignments).filter((ids) => ids.includes(memberId)).length\n\n  const commit = (next: ScheduleAssignments) => {\n    setAssignments(next)\n    onAssignmentsChange?.(next)\n  }\n\n  const remove = (slotId: string, memberId: string) =>\n    commit({ ...assignments, [slotId]: (assignments[slotId] ?? []).filter((id) => id !== memberId) })\n\n  const autoFill = () => {\n    const next: ScheduleAssignments = {}\n    slotIds.forEach((slotId, idx) => {\n      next[slotId] = [members[idx % members.length].id]\n    })\n    commit(next)\n    toast({ title: '已按轮转规则自动排班', status: 'info' })\n  }\n\n  return (\n    <Tile tone=\"white\" size=\"f\" className={cn('justify-start gap-4 p-5', className)}>\n      <div className=\"flex flex-wrap items-end justify-between gap-3\">\n        <div className=\"flex flex-col gap-0.5\">\n          <span className=\"font-glaze-display text-[18px] font-extrabold text-glaze-sky-900\">{title}</span>\n          <span className=\"text-[12.5px] text-glaze-n600\">{subtitle}</span>\n        </div>\n        <div className=\"flex flex-wrap items-center gap-2\">\n          <StatusPill\n            status={staffed === slotIds.length ? 'normal' : 'warning'}\n            label={`已覆盖 ${staffed} / ${slotIds.length} 个班次`}\n          />\n          <Button size=\"sm\" variant=\"secondary\" onClick={autoFill}>\n            <MagicWand size={14} weight=\"bold\" />\n            <span>自动排班</span>\n          </Button>\n          <Button size=\"sm\" variant=\"secondary\" onClick={() => commit({})}>\n            <Broom size={14} weight=\"bold\" />\n            <span>清空</span>\n          </Button>\n        </div>\n      </div>\n\n      <DragDropProvider<DragData>\n        onDragEnd={(event) => {\n          const { source, target } = event.operation\n          if (event.canceled || !source || !target) return\n          const { memberId, from } = source.data\n          const to = String(target.id)\n\n          if (to === POOL_ID) {\n            if (from) remove(from, memberId)\n            return\n          }\n          if (to === from) return\n\n          const current = assignments[to] ?? []\n          const member = memberMap.get(memberId)\n          if (current.includes(memberId)) {\n            toast({ title: `${member?.name ?? '该成员'}已在此班次`, status: 'warning' })\n            return\n          }\n          if (current.length >= slotCapacity) {\n            toast({ title: '该班次已满员', description: `每个班次最多 ${slotCapacity} 人`, status: 'warning' })\n            return\n          }\n\n          const next = { ...assignments, [to]: [...current, memberId] }\n          if (from) next[from] = (next[from] ?? []).filter((id) => id !== memberId)\n          commit(next)\n        }}\n      >\n        <div className=\"grid grid-cols-1 items-start gap-4 lg:grid-cols-[220px_minmax(0,1fr)]\">\n          <MemberPool>\n            <span className=\"px-1 text-[12px] font-semibold text-glaze-n600\">成员池（{members.length}）</span>\n            {members.map((member) => (\n              <PoolMember key={member.id} member={member} count={countOf(member.id)} />\n            ))}\n          </MemberPool>\n\n          <div className=\"overflow-x-auto\">\n            <div\n              className=\"grid min-w-[720px] gap-2\"\n              style={{ gridTemplateColumns: `84px repeat(${days.length}, minmax(0, 1fr))` }}\n            >\n              <span />\n              {days.map((day) => (\n                <span key={day} className=\"px-1 text-center text-[12px] font-bold text-glaze-n700\">\n                  {day}\n                </span>\n              ))}\n\n              {shifts.map((shift) => (\n                <React.Fragment key={shift.id}>\n                  <div className=\"flex flex-col justify-center gap-0.5 px-1\">\n                    <span className=\"text-[13px] font-bold text-glaze-n900\">{shift.label}</span>\n                    <span className=\"font-glaze-mono text-[10.5px] text-glaze-n500\">{shift.time}</span>\n                  </div>\n                  {days.map((day, dayIndex) => {\n                    const slotId = `${dayIndex}-${shift.id}`\n                    const ids = assignments[slotId] ?? []\n                    return (\n                      <SlotCell\n                        key={slotId}\n                        slotId={slotId}\n                        label={`${day} ${shift.label}`}\n                        full={ids.length >= slotCapacity}\n                      >\n                        {ids.map((id) => {\n                          const member = memberMap.get(id)\n                          return member ? (\n                            <AssignedMember\n                              key={id}\n                              member={member}\n                              slotId={slotId}\n                              onRemove={() => remove(slotId, id)}\n                            />\n                          ) : null\n                        })}\n                        {ids.length === 0 && (\n                          <span className=\"m-auto text-[11.5px] text-glaze-n500\">拖入成员</span>\n                        )}\n                      </SlotCell>\n                    )\n                  })}\n                </React.Fragment>\n              ))}\n            </div>\n          </div>\n        </div>\n\n        <DragOverlay>\n          {(source) => {\n            const member = memberMap.get(source.data.memberId)\n            return member ? <MemberChip member={member} compact floating /> : null\n          }}\n        </DragOverlay>\n      </DragDropProvider>\n    </Tile>\n  )\n}\n"
   }
 ]

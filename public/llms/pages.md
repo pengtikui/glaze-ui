@@ -1,4 +1,4 @@
-# Glaze 15 Full Application Pages
+# Glaze 17 Full Application Pages
 
 Each page can be viewed standalone at `/view/pages/<slug>` (outside the docs frame) or installed via shadcn CLI.
 
@@ -19,3 +19,5 @@ Each page can be viewed standalone at `/view/pages/<slug>` (outside the docs fra
 | 13 | SaaS 营收与财务驾驶舱 (`AnalyticsDemoPage`) | dashboard | `/view/pages/analytics` | `npx shadcn@latest add @glaze/page-analytics` | 融合 Recharts v3 交互式多视图趋势、全年双轴组合分析、转化漏斗、收入构成与多维指标对比的经营分析大屏。 |
 | 14 | 个人效率与数字生活 OS (`PersonalOsDemoPage`) | workspace | `/view/pages/personal-os` | `npx shadcn@latest add @glaze/page-personal-os` | 整合番茄钟、交互待办清单、习惯打卡矩阵、日历议程、心率饮水与灵感速记的个人数字生活仪表盘。 |
 | 15 | 云原生运维与可观测性中心 (`CloudOpsDemoPage`) | ops | `/view/pages/cloud-ops` | `npx shadcn@latest add @glaze/page-cloud-ops` | 展示全站 30 日 SLA 状态、集群资源三环监控、告警事件日志、散点延迟分布与全局命令栏的 SRE 运维中心。 |
+| 16 | 项目看板与迭代规划台 (`ProjectKanbanPage`) | workspace | `/view/pages/project-kanban` | `npx shadcn@latest add @glaze/page-project-kanban` | 基于 @dnd-kit/react 的迭代工作台：拖拽看板流转任务并联动迭代完成度，点击卡片滑出详情抽屉，可切换至路线图优先级排序与值班排班视图。 |
+| 17 | 可拖拽编排的数据看板 (`DashboardBuilderPage`) | dashboard | `/view/pages/dashboard-builder` | `npx shadcn@latest add @glaze/page-dashboard-builder` | 用户可自定义的经营看板：编辑模式下拖拽真实 Glaze 卡片在 4 列栅格中重排，通过组件库抽屉显隐卡片，布局持久化到 localStorage。 |

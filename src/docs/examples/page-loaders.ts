@@ -2,7 +2,7 @@ import type * as React from 'react'
 
 /**
  * Lazy per-page chunks for the standalone `/view/pages/:slug` canvases, so opening one demo
- * page (or embedding it in an iframe) does not download the other fourteen.
+ * page (or embedding it in an iframe) does not download the others.
  */
 export const PAGE_LOADERS: Record<string, () => Promise<React.ComponentType>> = {
   'mail-desk': () => import('@/registry/glaze/pages/mail-desk-page').then((m) => m.MailDeskPage),
@@ -24,4 +24,8 @@ export const PAGE_LOADERS: Record<string, () => Promise<React.ComponentType>> = 
   analytics: () => import('@/registry/glaze/pages/analytics-demo').then((m) => m.AnalyticsDemoPage),
   'personal-os': () => import('@/registry/glaze/pages/personal-os-demo').then((m) => m.PersonalOsDemoPage),
   'cloud-ops': () => import('@/registry/glaze/pages/cloud-ops-demo').then((m) => m.CloudOpsDemoPage),
+  'project-kanban': () =>
+    import('@/registry/glaze/pages/project-kanban-page').then((m) => m.ProjectKanbanPage),
+  'dashboard-builder': () =>
+    import('@/registry/glaze/pages/dashboard-builder-page').then((m) => m.DashboardBuilderPage),
 }
