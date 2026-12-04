@@ -1,0 +1,35 @@
+---
+import { ArrowSquareOut, FileText } from '@phosphor-icons/react'
+
+/** Machine-readable entry points listed on /docs/ai-agent. Plain links — no client JS. */
+const endpoints = [
+  { title: '/llms.txt', tag: '目录索引', href: '/llms.txt' },
+  { title: '/llms-full.txt', tag: '全量参考', href: '/llms-full.txt' },
+  { title: '/r/registry.json', tag: 'Registry 清单', href: '/r/registry.json' },
+  { title: '/llms/cards.md', tag: '卡片目录 MD', href: '/llms/cards.md' },
+  { title: '/llms/blocks.md', tag: 'Blocks MD', href: '/llms/blocks.md' },
+  { title: '/llms/pages.md', tag: '页面目录 MD', href: '/llms/pages.md' },
+]
+---
+
+<div class="grid grid-cols-1 gap-3 sm:grid-cols-2">
+  {
+    endpoints.map((ep) => (
+      <a
+        href={ep.href}
+        target="_blank"
+        rel="noopener noreferrer"
+        class="flex items-center justify-between gap-2 rounded-[18px] bg-glaze-n0 px-4 py-3.5 no-underline transition-transform hover:-translate-y-0.5"
+      >
+        <span class="inline-flex items-center gap-2 font-glaze-mono text-[13px] font-bold text-glaze-sky-900">
+          <FileText size={15} className="text-glaze-periwinkle-500" />
+          {ep.title}
+        </span>
+        <span class="inline-flex items-center gap-1 rounded-full bg-glaze-periwinkle-50 px-2.5 py-0.5 text-[11px] font-semibold text-glaze-periwinkle-700">
+          {ep.tag}
+          <ArrowSquareOut size={12} />
+        </span>
+      </a>
+    ))
+  }
+</div>

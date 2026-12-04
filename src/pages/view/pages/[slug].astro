@@ -1,7 +1,7 @@
 ---
 import BaseLayout from '@/layouts/BaseLayout.astro'
 import { PAGES_LIST } from '@/docs/data/catalog'
-import { StandalonePageIsland } from '@/docs/islands/PageIslands'
+import { StandalonePageIsland } from '@/docs/islands/StandalonePageIsland'
 
 export async function getStaticPaths() {
   return PAGES_LIST.map((page) => ({
@@ -14,5 +14,5 @@ const { page } = Astro.props
 ---
 
 <BaseLayout title={`${page.title} · Glaze Page`} description={page.description} clientRouter={false}>
-  <StandalonePageIsland slug={page.slug} client:only="react" />
+  <StandalonePageIsland slug={page.slug} fullBleed={page.fullBleed} client:only="react" />
 </BaseLayout>

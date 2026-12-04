@@ -1,11 +1,12 @@
 ---
 import DocsLayout, { type TocItem } from '@/layouts/DocsLayout.astro'
+import CliCommand from '@/components/CliCommand.astro'
+import CodeBlock from '@/components/CodeBlock.astro'
+import CopyMarkdownButton from '@/components/CopyMarkdownButton.astro'
 import { ApiReference } from '@/docs/components/ApiReference'
 import { COMPONENT_CATEGORIES, COMPONENTS_SIDEBAR_ORDER } from '@/docs/data/catalog'
-import { COMPONENT_DEMOS } from '@/docs/examples/component-demos'
-import { CliCommandIsland, CodeBlockIsland } from '@/docs/islands/CodeIslands'
-import { ComponentDemoIsland, CopyMarkdownButtonIsland } from '@/docs/islands/PageIslands'
-import { highlightCode } from '@/docs/lib/shiki'
+import { COMPONENT_DEMOS, DEMO_SOURCE_BY_SLUG } from '@/docs/examples/component-demos'
+import { ComponentDemoIsland } from '@/docs/islands/ComponentDemoIsland'
 
 export async function getStaticPaths() {
   return COMPONENTS_SIDEBAR_ORDER.map((comp, idx) => ({
@@ -24,12 +25,7 @@ const demoGroup = COMPONENT_DEMOS[comp.slug]
 const examples = demoGroup?.examples ?? []
 
 const importCode = `import { ${comp.api.exportedComponents.join(', ') || comp.title} } from '@/components/ui/${comp.slug}'`
-const [importHtml, sourceHtml, heroCodeHtml, ...exampleCodeHtmls] = await Promise.all([
-  highlightCode(importCode, 'tsx'),
-  highlightCode(comp.sourceCode, 'tsx'),
-  demoGroup ? highlightCode(demoGroup.hero.code, 'tsx') : Promise.resolve(undefined),
-  ...examples.map((ex) => highlightCode(ex.code, 'tsx')),
-])
+const demoSource = DEMO_SOURCE_BY_SLUG[comp.slug]
 
 const toc: TocItem[] = [
   { id: 'preview', label: '预览' },
@@ -67,7 +63,7 @@ const toc: TocItem[] = [
         </div>
 
         <div class="flex flex-wrap items-center gap-1.5">
-          <CopyMarkdownButtonIsland slug={comp.slug} variant="pill" client:load />
+          <CopyMarkdownButton slug={comp.slug} variant="pill" />
           <a
             href={`/r/${comp.slug}.json`}
             target="_blank"
@@ -103,16 +99,26 @@ const toc: TocItem[] = [
     </header>
 
     <section id="preview">
-      {demoGroup && (
-        <ComponentDemoIsland slug={comp.slug} highlightedCodeHtml={heroCodeHtml} client:only="react" />
-      )}
+      {/* Prerendered, then hydrated once on screen; the code tab is a static slot. */}
+      {
+        demoGroup &&
+          (demoGroup.hero.clientOnly ? (
+            <ComponentDemoIsland slug={comp.slug} source={demoSource} client:only="react">
+              <CodeBlock slot="code" code={demoGroup.hero.code} filename={`${comp.slug}-demo.tsx`} maxHeight={460} />
+            </ComponentDemoIsland>
+          ) : (
+            <ComponentDemoIsland slug={comp.slug} source={demoSource} client:visible>
+              <CodeBlock slot="code" code={demoGroup.hero.code} filename={`${comp.slug}-demo.tsx`} maxHeight={460} />
+            </ComponentDemoIsland>
+          ))
+      }
     </section>
 
     <section id="installation" class="flex flex-col gap-3">
       <h2 class="m-0 font-glaze-display text-[20px] font-extrabold text-glaze-n900">
         安装
       </h2>
-      <CliCommandIsland command={`shadcn@latest add @glaze/${comp.slug}`} client:load />
+      <CliCommand command={`shadcn@latest add @glaze/${comp.slug}`} />
     </section>
 
     {examples.length > 0 && (
@@ -127,7 +133,7 @@ const toc: TocItem[] = [
         </div>
 
         <div class="flex flex-col gap-9">
-          {examples.map((ex, idx) => (
+          {examples.map((ex) => (
             <div id={`example-${ex.id}`} class="flex scroll-mt-24 flex-col gap-3">
               <div class="flex flex-col gap-1">
                 <h3 class="m-0 font-glaze-display text-[17px] font-extrabold text-glaze-sky-900">
@@ -139,12 +145,15 @@ const toc: TocItem[] = [
                   </p>
                 )}
               </div>
-              <ComponentDemoIsland
-                slug={comp.slug}
-                exampleId={ex.id}
-                highlightedCodeHtml={exampleCodeHtmls[idx]}
-                client:only="react"
-              />
+              {ex.clientOnly ? (
+                <ComponentDemoIsland slug={comp.slug} source={demoSource} exampleId={ex.id} client:only="react">
+                  <CodeBlock slot="code" code={ex.code} filename={`${comp.slug}-${ex.id}.tsx`} maxHeight={460} />
+                </ComponentDemoIsland>
+              ) : (
+                <ComponentDemoIsland slug={comp.slug} source={demoSource} exampleId={ex.id} client:visible>
+                  <CodeBlock slot="code" code={ex.code} filename={`${comp.slug}-${ex.id}.tsx`} maxHeight={460} />
+                </ComponentDemoIsland>
+              )}
             </div>
           ))}
         </div>
@@ -155,21 +164,8 @@ const toc: TocItem[] = [
       <h2 class="m-0 font-glaze-display text-[20px] font-extrabold text-glaze-n900">
         导入与源码
       </h2>
-      <CodeBlockIsland
-        code={importCode}
-        highlightedHtml={importHtml}
-        language="tsx"
-        filename="import"
-        client:load
-      />
-      <CodeBlockIsland
-        code={comp.sourceCode}
-        highlightedHtml={sourceHtml}
-        language="tsx"
-        filename={`components/ui/${comp.slug}.tsx`}
-        maxHeight={380}
-        client:load
-      />
+      <CodeBlock code={importCode} filename="import" />
+      <CodeBlock code={comp.sourceCode} filename={`components/ui/${comp.slug}.tsx`} maxHeight={380} />
     </section>
 
     <ApiReference component={comp} />
@@ -203,7 +199,7 @@ const toc: TocItem[] = [
   </article>
 
   <div slot="toc-footer" class="flex flex-col gap-1 border-t border-glaze-n100 pt-3">
-    <CopyMarkdownButtonIsland slug={comp.slug} variant="link" client:load />
+    <CopyMarkdownButton slug={comp.slug} variant="link" />
     <a
       href={`/r/${comp.slug}.json`}
       target="_blank"

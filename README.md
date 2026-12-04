@@ -4,7 +4,7 @@
 
 - **256 项 shadcn Registry 产物**：包含基础样式与工具库（7 项）、**84 个单文件基础 UI / 图表 / AI / 拓扑组件**、**140 张专用业务卡片（`/cards`）**、**10 个复合通用业务 Blocks（`/blocks`）**以及 **15 个完整业务页面（`/pages`）**，均支持 `npx shadcn@latest add @glaze/<name>` 一键安装。
 - **完整暗色模式**：全部颜色为 CSS 变量，`<html>` 切换 `.dark` 即可零闪烁换肤；内置 `@glaze/theme`（`useTheme` + 首屏初始化脚本）与 `<ThemeToggle />`，支持浅色 / 深色 / 跟随系统。
-- **Astro 静态文档站 + Markdown 内容维护 + Shiki 代码高亮**：内置三栏布局、全局 `⌘K` 搜索、Preview / Code 切换与 Base UI API 参考表。
+- **Astro 文档站（预渲染 + Islands 按需水合，部署于 Cloudflare Workers）+ Markdown 内容维护 + Shiki 代码高亮**：内置三栏布局、全局 `⌘K` 搜索、Preview / Code 切换与 Base UI API 参考表。
 - **独立无框架预览路由**：单卡片（`/view/cards/:slug`）、复合 Blocks（`/view/blocks/:slug`）与完整页面（`/view/pages/:slug`）均脱离文档站外框独立渲染，支持桌面/平板/手机响应式视口预览。
 - **AI Agent 专属文档套件**：内置根目录 [`AGENTS.md`](./AGENTS.md)、[`CLAUDE.md`](./CLAUDE.md)，构建时自动生成 `public/llms.txt`、`public/llms-full.txt` 与 89 份 Markdown 索引。
 
@@ -38,8 +38,28 @@ pnpm install
 pnpm run build:registry   # 编译 registry.json、public/r/*.json、API 元数据与 llms*.txt
 pnpm dev                  # 启动 Astro 文档站点（默认 http://localhost:4321）
 pnpm run typecheck        # TypeScript 与 Astro 严格类型检查
-pnpm run build            # 完整构建（自动先执行 build:registry）
+pnpm run build            # 完整构建（自动先执行 build:registry），产物在 dist/client
+pnpm preview              # 用 workerd 本地预览生产构建
+pnpm run deploy           # 构建并 wrangler deploy 到 Cloudflare Workers
 ```
+
+### 部署（Cloudflare Workers + Workers Builds）
+
+文档站使用 `@astrojs/cloudflare` 适配器，全部页面在构建期预渲染，由 Cloudflare 边缘静态资源直接分发（Worker 名称与路由见 [`wrangler.jsonc`](./wrangler.jsonc)）。自动部署由 Cloudflare 自带的 **Workers Builds**（Git 集成）完成：推送到 `main` 后 Cloudflare 自行拉取代码、构建并部署，仓库内不需要 CI 配置，也不需要任何 API Token。
+
+首次使用需在 Cloudflare 控制台 **Workers & Pages → `glaze` → Settings → Builds** 中连接本仓库，并填写：
+
+| 配置项 | 值 |
+| --- | --- |
+| Production branch | `main` |
+| Build command | `pnpm run typecheck && pnpm run build` |
+| Deploy command | `npx wrangler deploy` |
+| Root directory | `/` |
+| 构建环境变量 | `NODE_VERSION=24`、`PNPM_VERSION=12.21.0` |
+
+控制台里的 Worker 名称必须与 `wrangler.jsonc` 的 `name` 一致，否则构建会失败。非 `main` 分支的推送会生成预览地址，不影响线上。也可以在本地用 `pnpm run deploy` 手动部署（需先 `wrangler login`）。
+
+需要服务端能力的路由只需 `export const prerender = false`，适配器会自动把它打进 Worker，其余页面仍保持静态。
 
 ### 常用路由
 

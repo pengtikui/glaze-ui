@@ -1,0 +1,68 @@
+---
+import { Check, Copy, TerminalWindow } from '@phosphor-icons/react'
+
+/**
+ * Static install command with a package-manager switcher. Rendered as plain HTML and wired
+ * by `copy-actions.ts`; the React `CliCommand` remains for use inside interactive islands.
+ */
+export interface Props {
+  /** Command arguments after the runner, e.g. "shadcn@latest add @glaze/button" */
+  command: string
+  class?: string
+}
+
+const PM_PREFIX = {
+  pnpm: 'pnpm dlx',
+  npm: 'npx',
+  yarn: 'yarn dlx',
+  bun: 'bunx --bun',
+} as const
+
+const { command, class: className } = Astro.props
+const managers = Object.keys(PM_PREFIX) as (keyof typeof PM_PREFIX)[]
+---
+
+<div
+  data-cli
+  data-command={command}
+  class:list={['overflow-hidden rounded-[20px] bg-(--docs-code-surface) text-[#E6EAF2]', className]}
+>
+  <div class="flex items-center justify-between border-b border-white/8 px-3.5 py-2">
+    <div class="flex items-center gap-1">
+      <TerminalWindow size={14} className="mr-1.5 text-glaze-n500" />
+      {
+        managers.map((pm, idx) => (
+          <button
+            type="button"
+            data-cli-pm={pm}
+            data-prefix={PM_PREFIX[pm]}
+            aria-pressed={idx === 0 ? 'true' : 'false'}
+            class="cursor-pointer rounded-full px-2.5 py-1 font-glaze-mono text-[11px] font-semibold text-glaze-n500 transition-colors hover:text-[#D5DAE5] aria-pressed:bg-white/14 aria-pressed:text-white"
+          >
+            {pm}
+          </button>
+        ))
+      }
+    </div>
+    <button
+      type="button"
+      data-cli-copy
+      class="group inline-flex cursor-pointer items-center gap-1.5 rounded-full bg-white/8 px-3 py-1 text-[12px] font-medium text-[#D5DAE5] transition-colors hover:bg-white/14 hover:text-white"
+    >
+      <Copy size={13} className="group-data-[copied=true]:hidden" />
+      <Check size={13} weight="bold" className="hidden text-glaze-aqua-300 group-data-[copied=true]:block" />
+      <span data-copy-label data-label-done="已复制">复制</span>
+    </button>
+  </div>
+
+  <div class="flex items-center justify-between gap-3 px-4 py-3">
+    <code class="docs-code-scroll overflow-x-auto font-glaze-mono text-[13px] whitespace-nowrap text-[#E6EAF2]">
+      <span data-cli-prefix class="text-glaze-aqua-300">{PM_PREFIX.pnpm}</span>{' '}
+      <span>{command}</span>
+    </code>
+  </div>
+</div>
+
+<script>
+  import '@/scripts/copy-actions'
+</script>

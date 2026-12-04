@@ -14,14 +14,19 @@ import { Input } from '@/components/ui/input'
 import { useToast } from '@/components/ui/toast'
 import { CliCommand } from '@/docs/components/CliCommand'
 import { SiteHeader } from '@/docs/components/SiteHeader'
-import { PAGE_CATEGORIES, PAGES_LIST, type PageDocMeta } from '@/docs/data/catalog'
+import { PAGE_CATEGORIES, type PageDocMeta } from '@/docs/data/site'
 import { TILE_THEMES, type TileTone } from '@/lib/tokens'
 
 const CATEGORY_LABEL: Record<string, string> = Object.fromEntries(
   PAGE_CATEGORIES.map((c) => [c.id, c.title]),
 )
 
-export function PagesIndexPage({ hideHeader = false }: { hideHeader?: boolean } = {}) {
+export interface PagesIndexPageProps {
+  pages: PageDocMeta[]
+  hideHeader?: boolean
+}
+
+export function PagesIndexPage({ pages, hideHeader = false }: PagesIndexPageProps) {
   const toast = useToast()
   const [category, setCategory] = React.useState('all')
   const [query, setQuery] = React.useState('')
@@ -30,7 +35,7 @@ export function PagesIndexPage({ hideHeader = false }: { hideHeader?: boolean } 
 
   const filtered = React.useMemo(() => {
     const q = query.trim().toLowerCase()
-    return PAGES_LIST.filter((p) => {
+    return pages.filter((p) => {
       if (category !== 'all' && p.category !== category) return false
       if (
         q &&
@@ -47,7 +52,7 @@ export function PagesIndexPage({ hideHeader = false }: { hideHeader?: boolean } 
       }
       return true
     })
-  }, [category, query])
+  }, [pages, category, query])
 
   const copyCli = (page: PageDocMeta) => {
     const cmd = `npx shadcn@latest add @glaze/${page.registryName}`
@@ -70,7 +75,7 @@ export function PagesIndexPage({ hideHeader = false }: { hideHeader?: boolean } 
                   页面
                 </h1>
                 <span className="text-[14px] text-glaze-n600">
-                  {filtered.length} / {PAGES_LIST.length} 个完整业务页面
+                  {filtered.length} / {pages.length} 个完整业务页面
                 </span>
               </div>
               <p className="m-0 text-[13.5px] text-glaze-n700">

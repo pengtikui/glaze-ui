@@ -1,7 +1,14 @@
 ---
 import BaseLayout from '@/layouts/BaseLayout.astro'
+import { BLOCK_SUMMARIES, CATALOG_COUNTS, PAGES_LIST } from '@/docs/data/catalog'
 import { SiteHeaderIsland } from '@/docs/islands/SiteHeaderIsland'
 import { HomeBentoIsland } from '@/docs/islands/HomeBentoIsland'
+import { FEATURED_BLOCK_SLUGS, FEATURED_PAGE_SLUGS } from '@/docs/pages/HomePageContent'
+
+const featuredPages = FEATURED_PAGE_SLUGS.flatMap((slug) => PAGES_LIST.find((p) => p.slug === slug) ?? [])
+const featuredBlocks = FEATURED_BLOCK_SLUGS.flatMap(
+  (slug) => BLOCK_SUMMARIES.find((b) => b.slug === slug) ?? [],
+)
 ---
 
 <BaseLayout
@@ -10,6 +17,11 @@ import { HomeBentoIsland } from '@/docs/islands/HomeBentoIsland'
 >
   <div class="min-h-screen bg-glaze-canvas text-glaze-n900">
     <SiteHeaderIsland pathname="/" client:load />
-    <HomeBentoIsland client:only="react" />
+    <HomeBentoIsland
+      counts={CATALOG_COUNTS}
+      featuredPages={featuredPages}
+      featuredBlocks={featuredBlocks}
+      client:load
+    />
   </div>
 </BaseLayout>

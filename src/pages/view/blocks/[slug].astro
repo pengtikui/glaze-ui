@@ -1,7 +1,7 @@
 ---
 import BaseLayout from '@/layouts/BaseLayout.astro'
 import { BLOCKS_LIST } from '@/docs/data/catalog'
-import { StandaloneBlockIsland } from '@/docs/islands/PageIslands'
+import { StandaloneBlockIsland } from '@/docs/islands/StandaloneBlockIsland'
 
 export async function getStaticPaths() {
   return BLOCKS_LIST.map((block) => ({

@@ -7,6 +7,17 @@
   animation: none !important;
 }
 
+/*
+ * Point the Glaze font stacks at the self-hosted families: Latin fonts registered in
+ * astro.config.mjs (`fonts`), Noto Sans SC from @fontsource-variable (linked in BaseLayout).
+ * Same families as glaze.css, served from this origin instead of Google Fonts.
+ */
+:root {
+  --font-display: var(--font-jakarta), 'Noto Sans SC Variable', system-ui, -apple-system, sans-serif;
+  --font-sans: var(--font-inter), 'Noto Sans SC Variable', system-ui, -apple-system, sans-serif;
+  --font-mono: var(--font-jetbrains-mono), ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
 /* Docs-only prose inks (between N700 and N900) */
 :root,
 .light {
@@ -55,13 +66,15 @@
   tab-size: 2;
 }
 
-.docs-codeblock-body .shiki {
+.docs-codeblock-body .shiki,
+.docs-codeblock-body .astro-code {
   margin: 0;
   padding: 16px;
   overflow: auto;
 }
 
-.docs-codeblock-body .shiki code {
+.docs-codeblock-body .shiki code,
+.docs-codeblock-body .astro-code code {
   font-family: var(--font-mono);
   font-size: 13px;
   line-height: 1.65;

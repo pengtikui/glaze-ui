@@ -2,13 +2,14 @@ import * as React from 'react'
 import { ArrowsClockwise, Code, Eye } from '@phosphor-icons/react'
 import { cn } from 'cn'
 import type { PreviewSurface } from '@/docs/examples/types'
-import { CodeBlock } from './CodeBlock'
 
 export interface ComponentPreviewProps {
   children: React.ReactNode
-  code: string
-  highlightedCodeHtml?: string
-  filename?: string
+  /**
+   * The "代码" panel. On docs pages this is a build-time highlighted, static Astro slot,
+   * so demo source never has to be serialized into island props or highlighted in the browser.
+   */
+  codePanel?: React.ReactNode
   minHeight?: number
   align?: 'center' | 'start'
   surface?: PreviewSurface
@@ -17,9 +18,7 @@ export interface ComponentPreviewProps {
 
 export function ComponentPreview({
   children,
-  code,
-  highlightedCodeHtml,
-  filename,
+  codePanel,
   minHeight = 200,
   align = 'center',
   surface = 'white',
@@ -73,31 +72,24 @@ export function ComponentPreview({
         )}
       </div>
 
-      {tab === 'preview' ? (
-        <div
-          key={mountKey}
-          className={cn(
-            'flex w-full rounded-[24px] p-6 sm:p-8',
-            surface === 'white' && 'bg-glaze-n0 text-glaze-n900',
-            surface === 'canvas' && 'bg-glaze-n100 text-glaze-n900',
-            surface === 'dark' && 'glaze-on-dark bg-glaze-sky-dark text-white',
-            align === 'center'
-              ? 'items-center justify-center'
-              : 'flex-col items-stretch justify-start',
-          )}
-          style={{ minHeight }}
-        >
-          {children}
-        </div>
-      ) : (
-        <CodeBlock
-          code={code}
-          highlightedHtml={highlightedCodeHtml}
-          language="tsx"
-          filename={filename || 'example.tsx'}
-          maxHeight={460}
-        />
-      )}
+      {/* Both panels stay mounted (toggled with `hidden`) so the static code slot is never re-created. */}
+      <div
+        key={mountKey}
+        hidden={tab !== 'preview'}
+        className={cn(
+          'flex w-full rounded-[24px] p-6 sm:p-8',
+          surface === 'white' && 'bg-glaze-n0 text-glaze-n900',
+          surface === 'canvas' && 'bg-glaze-n100 text-glaze-n900',
+          surface === 'dark' && 'glaze-on-dark bg-glaze-sky-dark text-white',
+          align === 'center'
+            ? 'items-center justify-center'
+            : 'flex-col items-stretch justify-start',
+        )}
+        style={{ minHeight }}
+      >
+        {children}
+      </div>
+      <div hidden={tab !== 'code'}>{codePanel}</div>
     </div>
   )
 }

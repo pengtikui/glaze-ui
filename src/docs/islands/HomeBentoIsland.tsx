@@ -1,10 +1,10 @@
 import { GlazeProviders } from '@/docs/components/GlazeProviders'
-import { HomePageContent } from '@/docs/pages/HomePageContent'
+import { HomePageContent, type HomePageContentProps } from '@/docs/pages/HomePageContent'
 
-export function HomeBentoIsland() {
+export function HomeBentoIsland(props: HomePageContentProps) {
   return (
     <GlazeProviders pathname="/">
-      <HomePageContent />
+      <HomePageContent {...props} />
     </GlazeProviders>
   )
 }

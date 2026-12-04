@@ -1,6 +1,6 @@
 import * as React from 'react'
 import type { Edge, Node } from '@xyflow/react'
-import ELK, { type ElkExtendedEdge, type ElkNode, type LayoutOptions } from 'elkjs/lib/elk.bundled.js'
+import type { ElkExtendedEdge, ElkNode, LayoutOptions } from 'elkjs/lib/elk.bundled.js'
 import type { Hue, Status, TileTone } from '@/lib/tokens'
 
 /**
@@ -448,7 +448,14 @@ export interface TopologyLayoutOptions {
   elkOptions?: LayoutOptions
 }
 
-const elkInstance = new ELK()
+// ELK is ~1.5 MB of JavaScript: load it on the first auto-layout instead of with every
+// module that merely imports topology types or helpers.
+let elkInstance: Promise<{ layout: (graph: ElkNode) => Promise<ElkNode> }> | undefined
+
+function loadElk() {
+  elkInstance ??= import('elkjs/lib/elk.bundled.js').then(({ default: ELK }) => new ELK())
+  return elkInstance
+}
 
 /**
  * Accurately estimate a Glaze TopologyNode's rendered bounding box from its content
@@ -602,7 +609,8 @@ export async function layoutTopologyGraph(
     edges: elkEdges,
   }
 
-  const laidOutRoot = await elkInstance.layout(elkGraph)
+  const elk = await loadElk()
+  const laidOutRoot = await elk.layout(elkGraph)
 
   // Pre-order flatten ensures parent group nodes always precede their children (required by React Flow)
   const result: TopologyFlowNode[] = []

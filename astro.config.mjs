@@ -1,12 +1,52 @@
-import { defineConfig } from 'astro/config'
+import { defineConfig, fontProviders } from 'astro/config'
+import cloudflare from '@astrojs/cloudflare'
 import react from '@astrojs/react'
 import tailwindcss from '@tailwindcss/vite'
 
 const r = (rel) => new URL(rel, import.meta.url).pathname
 
+// Latin fonts: Astro's Fonts API downloads them at build time and serves them from our own
+// origin (inlined @font-face + preload, no render-blocking request to fonts.googleapis.com).
+// Noto Sans SC is NOT configured here: its ~100 unicode-range slices would inline ~94 KB of
+// @font-face rules into every page. BaseLayout loads it from @fontsource-variable instead,
+// as one cacheable, non-blocking stylesheet. Stacks are composed in src/styles/docs.css, so
+// no generic fallback is appended here (it would shadow Noto Sans SC for CJK glyphs).
+const latinFont = (name, cssVariable, weights) => ({
+  provider: fontProviders.google(),
+  name,
+  cssVariable,
+  weights: [weights],
+  styles: ['normal'],
+  subsets: ['latin'],
+  fallbacks: [],
+  optimizedFallbacks: false,
+})
+
 export default defineConfig({
   site: 'https://github.com/pengtikui/glaze-ui',
+  // Every docs route is prerendered and served from Cloudflare's edge asset store;
+  // the Worker only runs for requests that match no asset (404s, future on-demand routes).
+  output: 'static',
+  adapter: cloudflare({
+    // Shiki + the registry catalog are prerendered with Node APIs.
+    prerenderEnvironment: 'node',
+    // No astro:assets images — skip the Cloudflare Images binding.
+    imageService: 'passthrough',
+  }),
+  // No sessions: keeps the KV binding and session runtime out of the Worker.
+  session: false,
   integrations: [react()],
+  fonts: [
+    latinFont('Inter', '--font-inter', '400 700'),
+    latinFont('Plus Jakarta Sans', '--font-jakarta', '600 800'),
+    latinFont('JetBrains Mono', '--font-jetbrains-mono', '400 600'),
+  ],
+  // Prefetch every internal link on hover/focus (viewport prefetching would fetch all 80+
+  // sidebar links at once).
+  prefetch: {
+    prefetchAll: true,
+    defaultStrategy: 'hover',
+  },
   markdown: {
     shikiConfig: {
       theme: 'one-dark-pro',

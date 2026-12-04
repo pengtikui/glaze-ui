@@ -1,8 +1,19 @@
 {
-  "name": "glaze-ui",
-  "compatibility_date": "2025-05-01",
+  "$schema": "node_modules/wrangler/config-schema.json",
+  // Worker name = <name>.<account-subdomain>.workers.dev (live docs: glaze.pengtikui.workers.dev)
+  "name": "glaze",
+  // Used as soon as a route opts out of prerendering (`export const prerender = false`).
+  // While every route is prerendered, @astrojs/cloudflare deploys an assets-only Worker.
+  "main": "@astrojs/cloudflare/entrypoints/server",
+  "compatibility_date": "2026-11-01",
+  "compatibility_flags": ["nodejs_compat"],
   "assets": {
     "directory": "./dist",
+    "binding": "ASSETS",
+    // Unknown URLs get the prerendered 404.html with a 404 status.
     "not_found_handling": "404-page"
+  },
+  "observability": {
+    "enabled": true
   }
 }

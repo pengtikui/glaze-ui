@@ -1133,6 +1133,8 @@ export function DeferredPreviewExample() {
         '借助 react-resizable-panels v4 内置的 useDefaultLayout Hook 将分栏比例写入 localStorage，刷新页面后自动还原用户上次拖拽的布局。',
       align: 'start',
       surface: 'canvas',
+      // Restores the saved layout from localStorage during render — browser only.
+      clientOnly: true,
       render: () => <ResizablePersistenceDemo />,
       code: `import {
   ResizableHandle,

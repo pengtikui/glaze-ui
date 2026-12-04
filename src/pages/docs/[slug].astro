@@ -1,7 +1,8 @@
 ---
 import { getCollection, render } from 'astro:content'
 import DocsLayout from '@/layouts/DocsLayout.astro'
-import { AiEndpointsIsland, FoundationsIsland } from '@/docs/islands/PageIslands'
+import AiEndpoints from '@/components/AiEndpoints.astro'
+import { FoundationsIsland } from '@/docs/islands/FoundationsIsland'
 
 export async function getStaticPaths() {
   const entries = await getCollection('docs')
@@ -30,7 +31,7 @@ const toc = headings
     </header>
 
     {entry.data.interactiveWidget === 'ai-endpoints' && (
-      <AiEndpointsIsland client:load />
+      <AiEndpoints />
     )}
 
     <div class="docs-prose">
@@ -39,7 +40,7 @@ const toc = headings
 
     {entry.data.interactiveWidget === 'foundations' && (
       <div class="pt-2">
-        <FoundationsIsland client:only="react" />
+        <FoundationsIsland client:visible />
       </div>
     )}
   </article>

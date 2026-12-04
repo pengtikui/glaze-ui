@@ -1,11 +1,10 @@
 import * as React from 'react'
 import { GithubLogo, List, MagnifyingGlass, Robot } from '@phosphor-icons/react'
 import { cn } from 'cn'
-import { SITE_CONFIG } from '@/docs/data/catalog'
+import { SITE_CONFIG, type SearchIndex } from '@/docs/data/site'
 import { Link, useRouter } from '@/docs/router'
 import { ThemeToggle } from '@/components/ui/theme-toggle'
 import { PRESS_CLASS } from '@/lib/motion'
-import { CommandSearch } from './CommandSearch'
 import { GlazeLogo } from './GlazeLogo'
 
 const TOP_NAV = [
@@ -25,6 +24,29 @@ const TOP_NAV = [
   { label: 'AI Agent', to: '/docs/ai-agent', match: (p: string) => p === '/docs/ai-agent' },
 ]
 
+// The ⌘K palette (cmdk + dialog) and its index are only fetched when search is first used.
+const CommandSearch = React.lazy(() => import('./CommandSearch'))
+
+let searchIndexPromise: Promise<SearchIndex> | null = null
+
+function loadSearchIndex(): Promise<SearchIndex> {
+  searchIndexPromise ??= fetch('/search-index.json')
+    .then((res) => {
+      if (!res.ok) throw new Error(`HTTP ${res.status}`)
+      return res.json() as Promise<SearchIndex>
+    })
+    .catch((error) => {
+      searchIndexPromise = null
+      throw error
+    })
+  return searchIndexPromise
+}
+
+function preloadSearch() {
+  void import('./CommandSearch')
+  loadSearchIndex().catch(() => {})
+}
+
 export interface SiteHeaderProps {
   onOpenMobileMenu?: () => void
   showMobileMenuButton?: boolean
@@ -33,6 +55,30 @@ export interface SiteHeaderProps {
 export function SiteHeader({ onOpenMobileMenu, showMobileMenuButton = false }: SiteHeaderProps) {
   const { pathname } = useRouter()
   const [searchOpen, setSearchOpen] = React.useState(false)
+  const [searchMounted, setSearchMounted] = React.useState(false)
+  const [searchIndex, setSearchIndex] = React.useState<SearchIndex | null>(null)
+
+  const setSearch = React.useCallback((next: boolean) => {
+    if (next) {
+      setSearchMounted(true)
+      loadSearchIndex().then(setSearchIndex, () => {})
+    }
+    setSearchOpen(next)
+  }, [])
+
+  const searchOpenRef = React.useRef(searchOpen)
+  searchOpenRef.current = searchOpen
+
+  React.useEffect(() => {
+    const onKeyDown = (e: KeyboardEvent) => {
+      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
+        e.preventDefault()
+        setSearch(!searchOpenRef.current)
+      }
+    }
+    window.addEventListener('keydown', onKeyDown)
+    return () => window.removeEventListener('keydown', onKeyDown)
+  }, [setSearch])
 
   return (
     <>
@@ -95,7 +141,9 @@ export function SiteHeader({ onOpenMobileMenu, showMobileMenuButton = false }: S
           <div className="flex shrink-0 items-center gap-2">
             <button
               type="button"
-              onClick={() => setSearchOpen(true)}
+              onClick={() => setSearch(true)}
+              onPointerEnter={preloadSearch}
+              onFocus={preloadSearch}
               className="inline-flex h-9.5 cursor-pointer items-center gap-2 rounded-full bg-glaze-n0 px-3.5 text-[13px] font-medium text-glaze-n600 transition-colors hover:bg-glaze-n100/80 hover:text-glaze-n900"
             >
               <MagnifyingGlass size={15} weight="bold" />
@@ -158,7 +206,11 @@ export function SiteHeader({ onOpenMobileMenu, showMobileMenuButton = false }: S
         })}
       </div>
 
-      <CommandSearch open={searchOpen} onOpenChange={setSearchOpen} />
+      {searchMounted && (
+        <React.Suspense fallback={null}>
+          <CommandSearch open={searchOpen} onOpenChange={setSearch} index={searchIndex} />
+        </React.Suspense>
+      )}
     </>
   )
 }

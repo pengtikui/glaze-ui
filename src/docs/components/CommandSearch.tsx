@@ -18,134 +18,39 @@ import {
   CommandList,
   CommandSeparator,
 } from '@/components/ui/command'
-import { BLOCKS_LIST, CARDS_LIST, COMPONENTS_LIST, PAGES_LIST } from '@/docs/data/catalog'
+import type { SearchIndex, SearchIndexItem } from '@/docs/data/site'
 import { useRouter } from '@/docs/router'
 
-interface SearchItem {
-  id: string
-  group: '文档' | '组件' | '卡片' | 'Block' | '页面'
-  title: string
-  subtitle: string
-  to: string
-  keywords: string[]
-  external?: boolean
-}
-
-const DOC_ITEMS: SearchItem[] = [
-  {
-    id: 'doc-intro',
-    group: '文档',
-    title: '简介',
-    subtitle: '四层架构与核心约束',
-    to: '/docs',
-    keywords: ['intro', '简介', '概述'],
-  },
-  {
-    id: 'doc-install',
-    group: '文档',
-    title: '安装与 Registry',
-    subtitle: 'shadcn CLI 与 @glaze 配置',
-    to: '/docs/installation',
-    keywords: ['install', 'shadcn', 'cli', 'registry', 'components.json'],
-  },
-  {
-    id: 'doc-foundations',
-    group: '文档',
-    title: '设计规范',
-    subtitle: '色板、排版、圆角、栅格与动效',
-    to: '/docs/foundations',
-    keywords: ['tokens', 'colors', 'typography', 'motion', 'grid', '色彩', '动效'],
-  },
-  {
-    id: 'doc-icons',
-    group: '文档',
-    title: '图标系统（使用指南）',
-    subtitle: 'Phosphor 与 Kubai 双图标体系分工与用法',
-    to: '/docs/icons',
-    keywords: ['icons', 'kubai', 'phosphor', 'duotone', 'glaze-icon', '图标', '规范'],
-  },
-  {
-    id: 'page-icons-gallery',
-    group: '文档',
-    title: '图标库（全部 5,345 个 Kubai Icons）',
-    subtitle: '双色面性 / 层叠动态 / 线性 全量检索与代码复制',
-    to: '/icons',
-    keywords: ['icons', 'kubai', 'gallery', 'duotone', 'svg', '图标库', '双色'],
-  },
-  {
-    id: 'doc-ai',
-    group: '文档',
-    title: 'AI Agent',
-    subtitle: 'llms.txt、规则片段与 MCP',
-    to: '/docs/ai-agent',
-    keywords: ['ai', 'agent', 'llms.txt', 'claude', 'cursor', 'mcp'],
-  },
-  {
-    id: 'doc-publish',
-    group: '文档',
-    title: 'Registry 发布',
-    subtitle: 'GitHub Raw 与自托管部署',
-    to: '/docs/registry-publishing',
-    keywords: ['publish', 'deploy', 'github', 'raw', 'self', 'host', '发布', '托管'],
-  },
-]
-
-const COMPONENT_ITEMS: SearchItem[] = COMPONENTS_LIST.map((c) => ({
-  id: `comp-${c.slug}`,
-  group: '组件',
-  title: `${c.title} · ${c.cnTitle}`,
-  subtitle: c.description,
-  to: `/docs/components/${c.slug}`,
-  keywords: [c.slug, c.title, c.cnTitle, c.category, ...c.parts],
-}))
-
-const CARD_ITEMS: SearchItem[] = CARDS_LIST.map((c) => ({
-  id: `card-${c.slug}`,
-  group: '卡片',
-  title: `${c.code} ${c.cnName} (${c.componentName})`,
-  subtitle: c.slots,
-  to: `/cards#${c.slug}`,
-  keywords: [c.code, c.slug, c.componentName, c.cnName, c.domain, c.slots],
-}))
-
-const BLOCK_ITEMS: SearchItem[] = BLOCKS_LIST.map((b) => ({
-  id: `blk-${b.slug}`,
-  group: 'Block',
-  title: `${b.title} (${b.exportName})`,
-  subtitle: b.description,
-  to: `/blocks#${b.slug}`,
-  keywords: [b.slug, b.title, b.enTitle, b.exportName, b.category],
-}))
-
-const PAGE_ITEMS: SearchItem[] = PAGES_LIST.map((p) => ({
-  id: `page-${p.slug}`,
-  group: '页面',
-  title: `Page ${p.index} · ${p.title}`,
-  subtitle: `${p.enTitle} · 独立预览 /view/pages/${p.slug}`,
-  to: `/view/pages/${p.slug}`,
-  keywords: [p.slug, p.title, p.enTitle, p.badge, p.category],
-  external: true,
-}))
+type SearchItem = SearchIndexItem
 
 export interface CommandSearchProps {
   open: boolean
   onOpenChange: (open: boolean) => void
+  /** `/search-index.json`, or `null` while it is still loading. */
+  index: SearchIndex | null
 }
 
-export function CommandSearch({ open, onOpenChange }: CommandSearchProps) {
+const EMPTY_ITEMS: SearchItem[] = []
+
+/**
+ * ⌘K dialog. Loaded lazily by `SiteHeader` (which also owns the keyboard shortcut), so the
+ * command palette and its index stay out of every page's initial bundle.
+ */
+export default function CommandSearch({ open, onOpenChange, index }: CommandSearchProps) {
   const { navigate } = useRouter()
   const [query, setQuery] = React.useState('')
 
-  React.useEffect(() => {
-    const onKeyDown = (e: KeyboardEvent) => {
-      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
-        e.preventDefault()
-        onOpenChange(!open)
-      }
+  const groups = React.useMemo(() => {
+    const by = (group: SearchItem['group']) =>
+      index ? index.items.filter((item) => item.group === group) : EMPTY_ITEMS
+    return {
+      docs: by('文档'),
+      components: by('组件'),
+      cards: by('卡片'),
+      blocks: by('Block'),
+      pages: by('页面'),
     }
-    window.addEventListener('keydown', onKeyDown)
-    return () => window.removeEventListener('keydown', onKeyDown)
-  }, [open, onOpenChange])
+  }, [index])
 
   React.useEffect(() => {
     if (open) {
@@ -172,10 +77,10 @@ export function CommandSearch({ open, onOpenChange }: CommandSearchProps) {
   }
 
   const hasQuery = query.trim().length > 0
-  const visibleComponents = hasQuery ? COMPONENT_ITEMS : COMPONENT_ITEMS.slice(0, 5)
-  const visibleCards = hasQuery ? CARD_ITEMS : CARD_ITEMS.slice(0, 4)
-  const visibleBlocks = hasQuery ? BLOCK_ITEMS : BLOCK_ITEMS.slice(0, 4)
-  const visiblePages = hasQuery ? PAGE_ITEMS : PAGE_ITEMS.slice(0, 5)
+  const visibleComponents = hasQuery ? groups.components : groups.components.slice(0, 5)
+  const visibleCards = hasQuery ? groups.cards : groups.cards.slice(0, 4)
+  const visibleBlocks = hasQuery ? groups.blocks : groups.blocks.slice(0, 4)
+  const visiblePages = hasQuery ? groups.pages : groups.pages.slice(0, 5)
 
   const renderEntry = (item: SearchItem) => (
     <CommandItem
@@ -217,9 +122,11 @@ export function CommandSearch({ open, onOpenChange }: CommandSearchProps) {
         placeholder="搜索文档、组件、卡片、Blocks 或页面..."
       />
       <CommandList className="max-h-[420px]">
-        <CommandEmpty>未找到与 “{query}” 匹配的内容</CommandEmpty>
+        <CommandEmpty>
+          {index ? `未找到与 “${query}” 匹配的内容` : '正在加载搜索索引…'}
+        </CommandEmpty>
 
-        <CommandGroup heading="文档">{DOC_ITEMS.map(renderEntry)}</CommandGroup>
+        <CommandGroup heading="文档">{groups.docs.map(renderEntry)}</CommandGroup>
         <CommandSeparator />
         <CommandGroup heading={hasQuery ? '组件' : '常用组件'}>
           {visibleComponents.map(renderEntry)}
@@ -239,10 +146,12 @@ export function CommandSearch({ open, onOpenChange }: CommandSearchProps) {
       </CommandList>
       <CommandFooter>
         <span>↑↓ 切换 · Enter 打开 · Esc 关闭</span>
-        <span>
-          {COMPONENTS_LIST.length} 组件 · {CARDS_LIST.length} 卡片 · {BLOCKS_LIST.length} Blocks ·{' '}
-          {PAGES_LIST.length} 页面
-        </span>
+        {index && (
+          <span>
+            {index.counts.components} 组件 · {index.counts.cards} 卡片 · {index.counts.blocks} Blocks ·{' '}
+            {index.counts.pages} 页面
+          </span>
+        )}
       </CommandFooter>
     </CommandDialog>
   )

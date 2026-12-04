@@ -8,7 +8,8 @@ Read [AGENTS.md](./AGENTS.md) for the complete architecture, strict design rules
 
 - `pnpm run build:registry` — Regenerate `registry.json`, `public/r/*.json`, `src/docs/generated/{components,cards,blocks,pages}-api.json`, `public/llms.txt`, `public/llms-full.txt`, and `public/llms/*.md`.
 - `pnpm run typecheck` — Run `astro sync`, `astro check`, and `tsc --noEmit` across `src/` and `registry/`.
-- `pnpm run build` — Run `build:registry` + `astro build`.
+- `pnpm run build` — Run `build:registry` + `astro build` (output: `dist/client`, prerendered for Cloudflare Workers).
+- `pnpm run deploy` — Build and `wrangler deploy`. Pushes to `main` deploy automatically via Cloudflare Workers Builds (Git integration configured in the Cloudflare dashboard; there is no CI workflow in the repo).
 - `pnpm dev` — Start the Astro docs site (`http://localhost:4321`).
 
 ## Critical Rules
@@ -18,4 +19,5 @@ Read [AGENTS.md](./AGENTS.md) for the complete architecture, strict design rules
 3. **Base UI v1.9 only**: Never use Radix `asChild`; use Base UI `render` prop or Glaze's `trigger` prop.
 4. **Glaze aesthetics**: `bg-glaze-canvas` canvas (`#F2F4F8` light / `#0D0F13` dark), borderless & shadowless `<Tile>` cards, `rounded-full` `44px` single-line controls, no `backdrop-blur` on modal/drawer backdrops.
 5. **Dark mode**: Class-driven (`.dark` on `<html>`, controller in `@/lib/theme`, `<ThemeToggle />`). Never hard-code hex or `bg-white` in class names — use token utilities (`bg-glaze-n25`, `text-glaze-n900`, `bg-glaze-sky-100`, `bg-glaze-inverse text-glaze-on-inverse`, `bg-glaze-raised`, `bg-glaze-scrim`) or `var(--glaze-*)`. Surfaces that stay dark in both themes get `glaze-on-dark`; glass on pastel tiles uses `glass()` / `glaze-glass-NN`. See AGENTS.md §3.5.
-6. **Standalone previews**: `/view/cards/:slug`, `/view/blocks/:slug`, and `/view/pages/:slug` render outside the docs site layout shell.
+6. **Docs performance**: Islands must not import `@/docs/data/catalog` (the full ~1.6 MB catalog) — it is build-time only. Pass trimmed data as props from `.astro` files and import constants/types from `@/docs/data/site`. Keep one island per file in `src/docs/islands/`, prefer prerendered islands (`client:load` / `client:visible`) over `client:only`, and render static widgets (code blocks, install commands) with the `.astro` components in `src/components/`.
+7. **Standalone previews**: `/view/cards/:slug`, `/view/blocks/:slug`, and `/view/pages/:slug` render outside the docs site layout shell.

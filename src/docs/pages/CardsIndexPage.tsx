@@ -15,12 +15,13 @@ import { useToast } from '@/components/ui/toast'
 import { CliCommand } from '@/docs/components/CliCommand'
 import { CodeBlock } from '@/docs/components/CodeBlock'
 import { SiteHeader } from '@/docs/components/SiteHeader'
-import { CARD_DOMAIN_CATEGORIES, CARDS_LIST, type CardDocMeta } from '@/docs/data/catalog'
+import { CARD_DOMAIN_CATEGORIES, type CardSummary } from '@/docs/data/site'
 import { CARD_PREVIEW_RENDERERS } from '@/docs/examples/card-previews'
+import { useSource } from '@/docs/lib/source'
 
 type SizeFilter = 'all' | 's' | 'w' | 't' | 'l' | 'f'
 
-const SIZE_GRID_CLASS: Record<CardDocMeta['size'], string> = {
+const SIZE_GRID_CLASS: Record<CardSummary['size'], string> = {
   s: 'col-span-1',
   w: 'col-span-1 sm:col-span-2',
   t: 'col-span-1',
@@ -28,7 +29,7 @@ const SIZE_GRID_CLASS: Record<CardDocMeta['size'], string> = {
   f: 'col-span-1 sm:col-span-2 lg:col-span-4',
 }
 
-const SIZE_HEIGHT_CLASS: Record<CardDocMeta['size'], string> = {
+const SIZE_HEIGHT_CLASS: Record<CardSummary['size'], string> = {
   s: 'min-h-50',
   w: 'min-h-50',
   t: 'min-h-104',
@@ -36,18 +37,26 @@ const SIZE_HEIGHT_CLASS: Record<CardDocMeta['size'], string> = {
   f: '',
 }
 
-export function CardsIndexPage({ hideHeader = false }: { hideHeader?: boolean } = {}) {
+export interface CardsIndexPageProps {
+  /** Trimmed catalog rows from the build-time catalog (no source code / prop tables). */
+  cards: CardSummary[]
+  hideHeader?: boolean
+}
+
+export function CardsIndexPage({ cards, hideHeader = false }: CardsIndexPageProps) {
   const toast = useToast()
   const [domain, setDomain] = React.useState<string>('all')
   const [size, setSize] = React.useState<SizeFilter>('all')
   const [query, setQuery] = React.useState('')
   const [demoSwitch, setDemoSwitch] = React.useState(true)
-  const [inspectCard, setInspectCard] = React.useState<CardDocMeta | null>(null)
+  const [inspectCard, setInspectCard] = React.useState<CardSummary | null>(null)
+  // Source + prop table are prerendered per card and fetched when the dialog opens.
+  const inspectSource = useSource('cards', inspectCard?.slug ?? null)
   const [copiedSlug, setCopiedSlug] = React.useState<string | null>(null)
 
   const filtered = React.useMemo(() => {
     const q = query.trim().toLowerCase()
-    return CARDS_LIST.filter((c) => {
+    return cards.filter((c) => {
       if (domain !== 'all' && c.domain !== domain) return false
       if (size !== 'all' && c.size !== size) return false
       if (
@@ -64,7 +73,7 @@ export function CardsIndexPage({ hideHeader = false }: { hideHeader?: boolean } 
       }
       return true
     })
-  }, [domain, size, query])
+  }, [cards, domain, size, query])
 
   const copyCli = (slug: string) => {
     const cmd = `npx shadcn@latest add @glaze/${slug}`
@@ -87,7 +96,7 @@ export function CardsIndexPage({ hideHeader = false }: { hideHeader?: boolean } 
                   卡片
                 </h1>
                 <span className="text-[14px] text-glaze-n600">
-                  {filtered.length} / {CARDS_LIST.length}
+                  {filtered.length} / {cards.length}
                 </span>
               </div>
               <p className="m-0 text-[13.5px] text-glaze-n700">
@@ -215,7 +224,7 @@ export function CardsIndexPage({ hideHeader = false }: { hideHeader?: boolean } 
           <div className="flex max-h-[70vh] flex-col gap-4 overflow-y-auto pr-1">
             <CliCommand command={`shadcn@latest add @glaze/${inspectCard.slug}`} />
 
-            {inspectCard.props.length > 0 && (
+            {inspectSource && inspectSource.props.length > 0 && (
               <div className="overflow-x-auto rounded-[16px] border border-glaze-n150">
                 <table className="w-full border-collapse text-left text-[12px]">
                   <thead>
@@ -226,7 +235,7 @@ export function CardsIndexPage({ hideHeader = false }: { hideHeader?: boolean } 
                     </tr>
                   </thead>
                   <tbody className="divide-y divide-glaze-n50">
-                    {inspectCard.props.map((p) => (
+                    {inspectSource.props.map((p) => (
                       <tr key={p.name}>
                         <td className="px-3 py-2 font-glaze-mono font-semibold text-glaze-periwinkle-700">
                           {p.name}
@@ -244,7 +253,7 @@ export function CardsIndexPage({ hideHeader = false }: { hideHeader?: boolean } 
             )}
 
             <CodeBlock
-              code={inspectCard.sourceCode}
+              highlightedHtml={inspectSource?.html}
               language="tsx"
               filename={`components/cards/${inspectCard.slug}.tsx`}
               maxHeight={340}

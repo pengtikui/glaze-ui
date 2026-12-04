@@ -19,6 +19,11 @@ export interface ComponentDemoItem {
   align?: 'center' | 'start'
   /** Preview box background surface */
   surface?: PreviewSurface
+  /**
+   * Skip prerendering and render in the browser only. Set it for demos that read browser
+   * state during render (e.g. `localStorage`), which cannot produce matching server HTML.
+   */
+  clientOnly?: boolean
 }
 
 export interface ComponentDemoHero {
@@ -27,6 +32,8 @@ export interface ComponentDemoHero {
   minHeight?: number
   align?: 'center' | 'start'
   surface?: PreviewSurface
+  /** See `ComponentDemoItem.clientOnly`. */
+  clientOnly?: boolean
 }
 
 export interface ComponentDemoGroup {

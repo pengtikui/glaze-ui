@@ -58,12 +58,11 @@ import {
 import { CliCommand } from '@/docs/components/CliCommand'
 import { GlazeLogo } from '@/docs/components/GlazeLogo'
 import {
-  BLOCKS_LIST,
-  CARDS_LIST,
-  COMPONENTS_LIST,
-  PAGES_LIST,
   SITE_CONFIG,
-} from '@/docs/data/catalog'
+  type BlockSummary,
+  type CatalogCounts,
+  type PageDocMeta,
+} from '@/docs/data/site'
 import { PRESS_CLASS } from '@/lib/motion'
 import {
   DATAVIZ_PALETTES,
@@ -200,7 +199,7 @@ const AI_MODELS = [
   },
 ]
 
-const FEATURED_PAGE_SLUGS = [
+export const FEATURED_PAGE_SLUGS = [
   'ai-studio',
   'analytics',
   'mail-desk',
@@ -209,7 +208,7 @@ const FEATURED_PAGE_SLUGS = [
   'smart-home',
 ]
 
-const FEATURED_BLOCK_SLUGS = [
+export const FEATURED_BLOCK_SLUGS = [
   'auth-login-block',
   'dashboard-kpi-overview-block',
   'data-management-block',
@@ -481,7 +480,14 @@ function MiniThumb({ slug, tone }: { slug: string; tone: TileTone }) {
    Main Homepage Content
    ============================================================================ */
 
-export function HomePageContent() {
+export interface HomePageContentProps {
+  counts: CatalogCounts
+  /** `FEATURED_PAGE_SLUGS` / `FEATURED_BLOCK_SLUGS` resolved against the build-time catalog. */
+  featuredPages: PageDocMeta[]
+  featuredBlocks: BlockSummary[]
+}
+
+export function HomePageContent({ counts, featuredPages, featuredBlocks }: HomePageContentProps) {
   const toast = useToast()
 
   // Live Hero interactive state
@@ -518,22 +524,6 @@ export function HomePageContent() {
   const currentPeriod = PERIOD_DATA[period]
 
   const checkedCount = Object.values(heroChecks).filter(Boolean).length
-
-  const featuredPages = React.useMemo(
-    () =>
-      FEATURED_PAGE_SLUGS.map((slug) => PAGES_LIST.find((p) => p.slug === slug)).filter(
-        (p): p is (typeof PAGES_LIST)[number] => Boolean(p),
-      ),
-    [],
-  )
-
-  const featuredBlocks = React.useMemo(
-    () =>
-      FEATURED_BLOCK_SLUGS.map((slug) => BLOCKS_LIST.find((b) => b.slug === slug)).filter(
-        (b): b is (typeof BLOCKS_LIST)[number] => Boolean(b),
-      ),
-    [],
-  )
 
   const copyText = (text: string, title: string) => {
     navigator.clipboard?.writeText(text).catch(() => {})
@@ -931,7 +921,7 @@ export function HomePageContent() {
               <div className="flex flex-col gap-0.5">
                 <div className="flex items-baseline gap-2">
                   <span className="font-glaze-display text-[32px] leading-none font-extrabold text-glaze-sky-900">
-                    {COMPONENTS_LIST.length}
+                    {counts.components}
                   </span>
                   <span className="font-glaze-display text-[16px] font-extrabold text-glaze-n900">
                     基础组件
@@ -963,7 +953,7 @@ export function HomePageContent() {
               <div className="flex flex-col gap-0.5">
                 <div className="flex items-baseline gap-2">
                   <span className="font-glaze-display text-[32px] leading-none font-extrabold text-glaze-sky-900">
-                    {CARDS_LIST.length}
+                    {counts.cards}
                   </span>
                   <span className="font-glaze-display text-[16px] font-extrabold text-glaze-n900">
                     业务卡片
@@ -1008,7 +998,7 @@ export function HomePageContent() {
               <div className="flex flex-col gap-0.5">
                 <div className="flex items-baseline gap-2">
                   <span className="font-glaze-display text-[32px] leading-none font-extrabold text-glaze-sky-900">
-                    {BLOCKS_LIST.length}
+                    {counts.blocks}
                   </span>
                   <span className="font-glaze-display text-[16px] font-extrabold text-glaze-n900">
                     业务区块
@@ -1052,7 +1042,7 @@ export function HomePageContent() {
               <div className="flex flex-col gap-0.5">
                 <div className="flex items-baseline gap-2">
                   <span className="font-glaze-display text-[32px] leading-none font-extrabold text-glaze-sky-900">
-                    {PAGES_LIST.length}
+                    {counts.pages}
                   </span>
                   <span className="font-glaze-display text-[16px] font-extrabold text-glaze-n900">
                     完整页面
@@ -1586,7 +1576,7 @@ export function HomePageContent() {
               className="inline-flex items-center gap-1 text-[13px] font-semibold text-glaze-periwinkle-700 no-underline hover:underline"
             >
               <span>
-                全部 {galleryTab === 'pages' ? `${PAGES_LIST.length} 页` : `${BLOCKS_LIST.length} 区块`}
+                全部 {galleryTab === 'pages' ? `${counts.pages} 页` : `${counts.blocks} 区块`}
               </span>
               <ArrowRight size={13} weight="bold" />
             </a>
@@ -1598,8 +1588,8 @@ export function HomePageContent() {
             ariaLabel="切换页面或区块"
             listClassName="bg-glaze-n0"
             options={[
-              { value: 'pages', label: `完整页面 (${PAGES_LIST.length})` },
-              { value: 'blocks', label: `业务区块 (${BLOCKS_LIST.length})` },
+              { value: 'pages', label: `完整页面 (${counts.pages})` },
+              { value: 'blocks', label: `业务区块 (${counts.blocks})` },
             ]}
           />
         </div>

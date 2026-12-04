@@ -13,8 +13,9 @@ import { SegmentedControl } from '@/components/ui/segmented-control'
 import { CliCommand } from '@/docs/components/CliCommand'
 import { CodeBlock } from '@/docs/components/CodeBlock'
 import { SiteHeader } from '@/docs/components/SiteHeader'
-import { BLOCK_CATEGORIES, BLOCKS_LIST, type BlockDocMeta } from '@/docs/data/catalog'
+import { BLOCK_CATEGORIES, type BlockSummary } from '@/docs/data/site'
 import { BLOCK_PREVIEW_RENDERERS } from '@/docs/examples/block-previews'
+import { useSource } from '@/docs/lib/source'
 import type { Hue } from '@/lib/tokens'
 
 type ViewportMode = 'desktop' | 'tablet' | 'mobile'
@@ -25,11 +26,13 @@ const VIEWPORT_WIDTH: Record<ViewportMode, string> = {
   mobile: '410px',
 }
 
-function BlockShowcaseItem({ block }: { block: BlockDocMeta }) {
+function BlockShowcaseItem({ block }: { block: BlockSummary }) {
   const [tab, setTab] = React.useState<'preview' | 'code'>('preview')
   const [viewport, setViewport] = React.useState<ViewportMode>('desktop')
   const renderBlock = BLOCK_PREVIEW_RENDERERS[block.slug]
   const standaloneUrl = `/view/blocks/${block.slug}`
+  // Prerendered, highlighted source is only fetched once the 源码 tab is opened.
+  const source = useSource('blocks', tab === 'code' ? block.slug : null)
 
   return (
     <section
@@ -123,7 +126,7 @@ function BlockShowcaseItem({ block }: { block: BlockDocMeta }) {
         )
       ) : (
         <CodeBlock
-          code={block.sourceCode}
+          highlightedHtml={source?.html}
           language="tsx"
           filename={`components/blocks/${block.slug}.tsx`}
           maxHeight={480}
@@ -133,13 +136,19 @@ function BlockShowcaseItem({ block }: { block: BlockDocMeta }) {
   )
 }
 
-export function BlocksIndexPage({ hideHeader = false }: { hideHeader?: boolean } = {}) {
+export interface BlocksIndexPageProps {
+  /** Trimmed catalog rows from the build-time catalog (no source code / prop tables). */
+  blocks: BlockSummary[]
+  hideHeader?: boolean
+}
+
+export function BlocksIndexPage({ blocks, hideHeader = false }: BlocksIndexPageProps) {
   const [category, setCategory] = React.useState('all')
   const [query, setQuery] = React.useState('')
 
   const filtered = React.useMemo(() => {
     const q = query.trim().toLowerCase()
-    return BLOCKS_LIST.filter((b) => {
+    return blocks.filter((b) => {
       if (category !== 'all' && b.category !== category) return false
       if (
         q &&
@@ -154,7 +163,7 @@ export function BlocksIndexPage({ hideHeader = false }: { hideHeader?: boolean }
       }
       return true
     })
-  }, [category, query])
+  }, [blocks, category, query])
 
   return (
     <div className="min-h-screen bg-glaze-canvas text-glaze-n900">
@@ -169,7 +178,7 @@ export function BlocksIndexPage({ hideHeader = false }: { hideHeader?: boolean }
                   Blocks
                 </h1>
                 <span className="text-[14px] text-glaze-n600">
-                  {filtered.length} / {BLOCKS_LIST.length} 个复合业务区块
+                  {filtered.length} / {blocks.length} 个复合业务区块
                 </span>
               </div>
               <p className="m-0 text-[13.5px] text-glaze-n700">

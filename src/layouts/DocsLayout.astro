@@ -27,6 +27,18 @@ const docsNav = [
   })),
   { label: `组件总览 (${COMPONENTS_LIST.length})`, to: '/docs/components' },
 ]
+
+// Sidebar groups, computed once here and reused by the desktop sidebar and the mobile drawer
+// (the drawer island gets them as props instead of bundling the catalog).
+const componentNav = COMPONENT_CATEGORIES.map((cat) => ({
+  title: cat.title,
+  items: getComponentsByCategory(cat.id).map(({ slug, title, cnTitle, category }) => ({
+    slug,
+    title,
+    cnTitle,
+    category,
+  })),
+}))
 ---
 
 <BaseLayout title={title} description={description}>
@@ -34,6 +46,7 @@ const docsNav = [
     <SiteHeaderIsland
       pathname={rawPath}
       docsNav={docsNav}
+      componentNav={componentNav}
       showMobileMenuButton={true}
       transition:persist="docs-header"
       transition:animate="none"
@@ -73,8 +86,8 @@ const docsNav = [
             })}
           </div>
 
-          {COMPONENT_CATEGORIES.map((cat) => {
-            const items = getComponentsByCategory(cat.id)
+          {componentNav.map((cat) => {
+            const items = cat.items
             return (
               <div class="flex flex-col gap-0.5">
                 <span class="mb-1 px-3 text-[11px] font-bold tracking-[0.06em] text-glaze-n500 uppercase">

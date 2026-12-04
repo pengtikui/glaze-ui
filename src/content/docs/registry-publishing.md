@@ -41,8 +41,8 @@ npx shadcn@latest add https://ui.your-company.com/r/button.json
 
 ## 部署要点
 
-`pnpm run build` 将文档站与所有独立预览路由（`/view/{cards,blocks,pages}/*`）编译为纯静态产物至 `dist/`：
+`pnpm run build` 将文档站与所有独立预览路由（`/view/{cards,blocks,pages}/*`）预渲染为静态产物至 `dist/client/`：
 
 1. `/r/*.json` 需返回 `application/json` 并允许跨域。
 2. `/llms.txt`、`/llms-full.txt` 与 `/llms/**/*.md` 保持静态可访问。
-3. 根目录已包含 `wrangler.jsonc`，可直接部署至 Cloudflare Pages / Workers Assets。
+3. 根目录已包含 `wrangler.jsonc` 与 `@astrojs/cloudflare` 适配器配置，`pnpm run deploy` 即可部署至 Cloudflare Workers；推送到 `main` 时由 Cloudflare Workers Builds（在 Cloudflare 控制台把 Worker 连接到 Git 仓库）自动构建并部署，无需 CI 工作流或 API Token。

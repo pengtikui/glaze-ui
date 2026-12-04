@@ -4,15 +4,18 @@ import { cn } from 'cn'
 import { useToast } from '@/components/ui/toast'
 
 export interface CodeBlockProps {
-  code: string
+  /** Raw source for the copy button; falls back to the rendered text when omitted. */
+  code?: string
+  /**
+   * Shiki HTML produced at build time (page frontmatter or `/source/*.json`).
+   * While it is missing the block shows the plain code, or a placeholder if that is missing too.
+   */
   highlightedHtml?: string
   language?: 'tsx' | 'ts' | 'bash' | 'json' | 'css' | 'markdown' | 'html' | 'text'
   filename?: string
   maxHeight?: number
   className?: string
 }
-
-const clientHighlightCache = new Map<string, string>()
 
 export function CodeBlock({
   code,
@@ -24,52 +27,17 @@ export function CodeBlock({
 }: CodeBlockProps) {
   const toast = useToast()
   const [copied, setCopied] = React.useState(false)
-  const trimmed = code.trim()
-  const cacheKey = `${language}:${trimmed}`
-
-  const [clientHtml, setClientHtml] = React.useState<string | null>(() => {
-    if (highlightedHtml) return highlightedHtml
-    return clientHighlightCache.get(cacheKey) ?? null
-  })
-
-  React.useEffect(() => {
-    if (highlightedHtml) {
-      setClientHtml(highlightedHtml)
-      return
-    }
-    const cached = clientHighlightCache.get(cacheKey)
-    if (cached) {
-      setClientHtml(cached)
-      return
-    }
-    let cancelled = false
-    import('shiki/bundle/web')
-      .then(({ codeToHtml }) =>
-        codeToHtml(trimmed, {
-          lang: language,
-          theme: 'one-dark-pro',
-        }),
-      )
-      .then((html) => {
-        clientHighlightCache.set(cacheKey, html)
-        if (!cancelled) setClientHtml(html)
-      })
-      .catch(() => {
-        // Fallback to plain code if Shiki client load fails
-      })
-    return () => {
-      cancelled = true
-    }
-  }, [highlightedHtml, cacheKey, trimmed, language])
+  const bodyRef = React.useRef<HTMLDivElement | null>(null)
+  const trimmed = code?.trim()
 
   const handleCopy = () => {
-    navigator.clipboard?.writeText(trimmed).catch(() => {})
+    const text = trimmed ?? bodyRef.current?.textContent?.trim()
+    if (!text) return
+    navigator.clipboard?.writeText(text).catch(() => {})
     setCopied(true)
     toast({ title: '已复制代码', description: filename || language.toUpperCase(), status: 'normal' })
     window.setTimeout(() => setCopied(false), 1600)
   }
-
-  const resolvedHtml = highlightedHtml ?? clientHtml
 
   return (
     <div
@@ -93,19 +61,28 @@ export function CodeBlock({
           <span>{copied ? '已复制' : '复制'}</span>
         </button>
       </div>
-      {resolvedHtml ? (
+      {highlightedHtml ? (
         <div
+          ref={bodyRef}
           className="docs-codeblock-body docs-code-scroll overflow-auto"
           style={maxHeight ? { maxHeight } : undefined}
-          dangerouslySetInnerHTML={{ __html: resolvedHtml }}
+          dangerouslySetInnerHTML={{ __html: highlightedHtml }}
         />
-      ) : (
+      ) : trimmed ? (
         <pre
           className="docs-code-scroll m-0 overflow-auto p-4 font-glaze-mono text-[13px] leading-6 text-[#E6EAF2]"
           style={maxHeight ? { maxHeight } : undefined}
         >
           <code>{trimmed}</code>
         </pre>
+      ) : (
+        <div
+          role="status"
+          className="flex items-center p-4 font-glaze-mono text-[13px] leading-6 text-[#9CA3B5]"
+          style={{ minHeight: maxHeight ? Math.min(maxHeight, 160) : 96 }}
+        >
+          正在加载源码…
+        </div>
       )}
     </div>
   )

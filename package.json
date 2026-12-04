@@ -3,6 +3,7 @@
   "private": true,
   "version": "2.0.0",
   "type": "module",
+  "packageManager": "pnpm@12.21.0",
   "description": "Glaze Design System — shadcn Registry, Base UI 1.9 components, 119 cards, 10 blocks, 15 pages & AI Agent reference",
   "homepage": "https://github.com/pengtikui/glaze-ui",
   "repository": {
@@ -14,6 +15,7 @@
     "build": "pnpm run build:registry && astro build",
     "build:registry": "node scripts/build-kubai-data.mjs && node scripts/build-registry.mjs",
     "preview": "astro preview",
+    "deploy": "pnpm run build && wrangler deploy",
     "typecheck": "astro sync && astro check && tsc --noEmit"
   },
   "dependencies": {
@@ -37,13 +39,16 @@
   },
   "devDependencies": {
     "@astrojs/check": "^0.9.12",
+    "@astrojs/cloudflare": "^14.4.10",
     "@astrojs/react": "^7.1.9",
+    "@fontsource-variable/noto-sans-sc": "^5.3.1",
     "@tailwindcss/vite": "^4.1.8",
     "@types/react": "^19.1.6",
     "@types/react-dom": "^19.1.5",
     "astro": "^7.4.13",
     "shiki": "^4.6.0",
     "tailwindcss": "^4.1.8",
-    "typescript": "^5.8.3"
+    "typescript": "^5.8.3",
+    "wrangler": "^4.170.0"
   }
 }

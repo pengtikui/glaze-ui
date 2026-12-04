@@ -3,7 +3,7 @@ import { cn } from 'cn'
 import { Drawer } from '@/components/ui/drawer'
 import { GlazeProviders } from '@/docs/components/GlazeProviders'
 import { SiteHeader } from '@/docs/components/SiteHeader'
-import { COMPONENT_CATEGORIES, COMPONENTS_LIST, getComponentsByCategory } from '@/docs/data/catalog'
+import type { ComponentSummary } from '@/docs/data/site'
 import { useRouter } from '@/docs/router'
 
 export interface DocsNavItem {
@@ -11,19 +11,24 @@ export interface DocsNavItem {
   to: string
 }
 
+export interface ComponentNavGroup {
+  title: string
+  items: ComponentSummary[]
+}
+
 export interface SiteHeaderIslandProps {
   pathname: string
   showMobileMenuButton?: boolean
   docsNav?: DocsNavItem[]
+  /** Sidebar groups for the mobile drawer — built by the layout from the build-time catalog. */
+  componentNav?: ComponentNavGroup[]
 }
 
 function SiteHeaderShell({
   showMobileMenuButton = false,
   docsNav = [],
-}: {
-  showMobileMenuButton?: boolean
-  docsNav?: DocsNavItem[]
-}) {
+  componentNav = [],
+}: Omit<SiteHeaderIslandProps, 'pathname'>) {
   const { pathname } = useRouter()
   const [mobileOpen, setMobileOpen] = React.useState(false)
 
@@ -39,7 +44,7 @@ function SiteHeaderShell({
           onOpenChange={setMobileOpen}
           side="right"
           title="Glaze 文档导航"
-          description={`Markdown 文档与 ${COMPONENTS_LIST.length} 个组件`}
+          description={`Markdown 文档与 ${componentNav.reduce((n, group) => n + group.items.length, 0)} 个组件`}
         >
           <div className="flex flex-col gap-6 pb-12">
             {docsNav.length > 0 && (
@@ -68,10 +73,10 @@ function SiteHeaderShell({
               </div>
             )}
 
-            {COMPONENT_CATEGORIES.map((cat) => {
-              const items = getComponentsByCategory(cat.id)
+            {componentNav.map((cat) => {
+              const items = cat.items
               return (
-                <div key={cat.id} className="flex flex-col gap-0.5">
+                <div key={cat.title} className="flex flex-col gap-0.5">
                   <span className="mb-1 px-3 text-[11px] font-bold tracking-[0.06em] text-glaze-n500 uppercase">
                     {cat.title} ({items.length})
                   </span>
@@ -105,14 +110,10 @@ function SiteHeaderShell({
   )
 }
 
-export function SiteHeaderIsland({
-  pathname,
-  showMobileMenuButton = false,
-  docsNav = [],
-}: SiteHeaderIslandProps) {
+export function SiteHeaderIsland({ pathname, ...shell }: SiteHeaderIslandProps) {
   return (
     <GlazeProviders pathname={pathname}>
-      <SiteHeaderShell showMobileMenuButton={showMobileMenuButton} docsNav={docsNav} />
+      <SiteHeaderShell {...shell} />
     </GlazeProviders>
   )
 }

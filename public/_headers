@@ -2,11 +2,19 @@
   X-Frame-Options: SAMEORIGIN
   X-Content-Type-Options: nosniff
 
-/assets/*
-  Cache-Control: public, max-age=31536000, immutable
+# Hashed build assets (/_astro/*) get `immutable` caching from @astrojs/cloudflare at build
+# time; HTML keeps Cloudflare's default `max-age=0, must-revalidate`.
 
-/index.html
-  Cache-Control: public, max-age=0, must-revalidate
+# Prerendered JSON fetched lazily by the docs UI (⌘K index, card/block source dialogs)
+/search-index.json
+  Cache-Control: public, max-age=300
+
+/source/*
+  Cache-Control: public, max-age=300
+
+# Kubai icon catalogs for /icons (multi-MB, only change with the kubai-icons version)
+/data/*
+  Cache-Control: public, max-age=86400
 
 /r/*
   Access-Control-Allow-Origin: *

@@ -1,14 +1,14 @@
 ---
 import BaseLayout from '@/layouts/BaseLayout.astro'
-import { CARDS_LIST } from '@/docs/data/catalog'
+import { CARD_SUMMARIES } from '@/docs/data/catalog'
 import { SiteHeaderIsland } from '@/docs/islands/SiteHeaderIsland'
-import { CardsIndexIsland } from '@/docs/islands/PageIslands'
+import { CardsIndexIsland } from '@/docs/islands/CardsIndexIsland'
 ---
 
 <BaseLayout
-  title={`卡片 (${CARDS_LIST.length}) · Glaze UI`}
-  description={`${CARDS_LIST.length} 张可独立安装的 Glaze 专用 Bento 卡片组件`}
+  title={`卡片 (${CARD_SUMMARIES.length}) · Glaze UI`}
+  description={`${CARD_SUMMARIES.length} 张可独立安装的 Glaze 专用 Bento 卡片组件`}
 >
   <SiteHeaderIsland pathname="/cards" client:load />
-  <CardsIndexIsland client:only="react" />
+  <CardsIndexIsland cards={CARD_SUMMARIES} client:load />
 </BaseLayout>

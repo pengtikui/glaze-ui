@@ -1,0 +1,40 @@
+---
+import { Check, Copy } from '@phosphor-icons/react'
+
+/** Copies a component's `/llms/components/<slug>.md` to the clipboard (wired by `copy-actions.ts`). */
+export interface Props {
+  slug: string
+  variant?: 'pill' | 'link'
+}
+
+const { slug, variant = 'pill' } = Astro.props
+const url = `/llms/components/${slug}.md`
+---
+
+{
+  variant === 'link' ? (
+    <button
+      type="button"
+      data-copy-url={url}
+      class="group flex cursor-pointer items-center gap-1.5 py-1 text-left text-[12px] font-medium text-glaze-n700 hover:text-glaze-sky-900"
+    >
+      <Copy size={13} className="group-data-[copied=true]:hidden" />
+      <Check size={13} className="hidden text-glaze-mint-700 group-data-[copied=true]:block" />
+      <span data-copy-label data-label-done="已复制 MD">复制 Markdown</span>
+    </button>
+  ) : (
+    <button
+      type="button"
+      data-copy-url={url}
+      class="group inline-flex cursor-pointer items-center gap-1.5 rounded-full bg-glaze-n0 px-3 py-1 text-[12px] font-semibold text-glaze-n900 transition-colors hover:bg-glaze-n100"
+    >
+      <Copy size={13} className="group-data-[copied=true]:hidden" />
+      <Check size={13} weight="bold" className="hidden text-glaze-mint-700 group-data-[copied=true]:block" />
+      <span>Markdown</span>
+    </button>
+  )
+}
+
+<script>
+  import '@/scripts/copy-actions'
+</script>

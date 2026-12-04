@@ -1,5 +1,7 @@
 ---
+import { Font } from 'astro:assets'
 import { ClientRouter } from 'astro:transitions'
+import notoSansScCss from '@fontsource-variable/noto-sans-sc/wght.css?url'
 import { THEME_INIT_SCRIPT, THEME_STORAGE_KEY } from '@/lib/theme'
 import '../styles/docs.css'
 
@@ -41,12 +43,13 @@ const {
     </script>
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <title>{title}</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Noto+Sans+SC:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap"
-      rel="stylesheet"
-    />
+    {/* Latin fonts: self-hosted via Astro's Fonts API (astro.config.mjs); stacks live in docs.css */}
+    <Font cssVariable="--font-inter" preload />
+    <Font cssVariable="--font-jakarta" preload />
+    <Font cssVariable="--font-jetbrains-mono" />
+    {/* Noto Sans SC: ~100 unicode-range slices in one cacheable stylesheet, loaded without blocking first paint */}
+    <link rel="stylesheet" href={notoSansScCss} media="print" onload="this.media='all'" />
+    <noscript><link rel="stylesheet" href={notoSansScCss} /></noscript>
     {clientRouter && <ClientRouter />}
   </head>
   <body class="min-h-screen bg-glaze-canvas text-glaze-n900 antialiased">

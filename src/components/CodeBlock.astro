@@ -1,0 +1,46 @@
+---
+import { Code } from 'astro:components'
+import { Check, Copy } from '@phosphor-icons/react'
+
+/**
+ * Static code block: highlighted by Astro's built-in Shiki `<Code />` at build time and
+ * shipped as plain HTML. The copy button is wired by `copy-actions.ts` (no React island).
+ */
+export interface Props {
+  code: string
+  language?: 'tsx' | 'ts' | 'bash' | 'json' | 'css' | 'markdown' | 'html' | 'text'
+  filename?: string
+  maxHeight?: number
+  class?: string
+}
+
+const { code, language = 'tsx', filename, maxHeight, class: className } = Astro.props
+---
+
+<div
+  data-code-block
+  class:list={['overflow-hidden rounded-[20px] bg-(--docs-code-surface) text-[#E6EAF2]', className]}
+>
+  <div class="flex items-center justify-between border-b border-white/8 px-4 py-2.5">
+    <span class="font-glaze-mono text-[12px] font-medium text-[#9CA3B5]">{filename || language}</span>
+    <button
+      type="button"
+      data-copy-code
+      class="group inline-flex cursor-pointer items-center gap-1.5 rounded-full bg-white/8 px-3 py-1 text-[12px] font-medium text-[#D5DAE5] transition-colors hover:bg-white/14 hover:text-white"
+    >
+      <Copy size={13} className="group-data-[copied=true]:hidden" />
+      <Check size={13} weight="bold" className="hidden text-glaze-aqua-300 group-data-[copied=true]:block" />
+      <span data-copy-label data-label-done="已复制">复制</span>
+    </button>
+  </div>
+  <div
+    class="docs-codeblock-body docs-code-scroll overflow-auto"
+    style={maxHeight ? `max-height:${maxHeight}px` : undefined}
+  >
+    <Code code={code.trim()} lang={language} theme="one-dark-pro" />
+  </div>
+</div>
+
+<script>
+  import '@/scripts/copy-actions'
+</script>

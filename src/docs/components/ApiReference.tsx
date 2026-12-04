@@ -1,7 +1,7 @@
 import { ArrowSquareOut, Cube, Link as LinkIcon, Package } from '@phosphor-icons/react'
 import { HueTag } from '@/components/ui/hue-tag'
 import { Link } from '@/docs/router'
-import type { ComponentDocMeta } from '@/docs/data/catalog'
+import type { ComponentDocMeta } from '@/docs/data/site'
 
 export interface ApiReferenceProps {
   component: ComponentDocMeta

@@ -145,8 +145,11 @@ pnpm run build:registry
 # TypeScript 类型检查
 pnpm run typecheck
 
-# 完整生产构建（自动先执行 build:registry）
+# 完整生产构建（自动先执行 build:registry），产物在 dist/client
 pnpm run build
+
+# 手动构建并部署到 Cloudflare Workers（推送到 main 时 Cloudflare Workers Builds 会自动构建部署，无需手动执行）
+pnpm run deploy
 
 # 启动文档站点本地开发服务器
 pnpm dev
@@ -165,4 +168,6 @@ pnpm dev
 - `public/r/*.json` — 静态托管的 shadcn Registry JSON 产物
 - `public/llms.txt`, `public/llms-full.txt`, `public/llms/**` — AI Agent 可直接检索的 Markdown 文档
 - `src/content/docs/*.md` — Astro Content Collections 维护的 Markdown 文档页面
-- `src/pages/` & `src/docs/` — Astro 静态文档站
+- `src/pages/` & `src/docs/` — Astro 文档站（页面、Islands 与示例；全部预渲染，Islands 按需水合）
+- `src/components/*.astro` & `src/scripts/` — 零 JS 的静态文档部件（代码块、安装命令）及其复制脚本
+- `wrangler.jsonc` — Cloudflare Workers 部署配置；推送 `main` 后的自动部署由 Cloudflare Workers Builds（Git 集成，在控制台配置，见 README）完成，仓库内没有 CI 工作流
