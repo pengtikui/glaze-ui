@@ -13,13 +13,10 @@ import { Dialog } from '@/components/ui/dialog'
 import { Input } from '@/components/ui/input'
 import { useToast } from '@/components/ui/toast'
 import { CliCommand } from '@/docs/components/CliCommand'
+import { MiniThumb } from '@/docs/components/MiniThumb'
 import { SiteHeader } from '@/docs/components/SiteHeader'
 import { PAGE_CATEGORIES, type PageDocMeta } from '@/docs/data/site'
-import { TILE_THEMES, type TileTone } from '@/lib/tokens'
-
-const CATEGORY_LABEL: Record<string, string> = Object.fromEntries(
-  PAGE_CATEGORIES.map((c) => [c.id, c.title]),
-)
+import type { TileTone } from '@/lib/tokens'
 
 export interface PagesIndexPageProps {
   pages: PageDocMeta[]
@@ -125,7 +122,7 @@ export function PagesIndexPage({ pages, hideHeader = false }: PagesIndexPageProp
         ) : (
           <section className="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3">
             {filtered.map((page) => {
-              const theme = TILE_THEMES[(page.tone as TileTone) || 'sky']
+              const tone = (page.tone as TileTone) || 'sky'
               const standaloneUrl = `/view/pages/${page.slug}`
               const cliText = `npx shadcn@latest add @glaze/${page.registryName}`
               const copied = copiedSlug === page.slug
@@ -133,67 +130,45 @@ export function PagesIndexPage({ pages, hideHeader = false }: PagesIndexPageProp
               return (
                 <article
                   key={page.slug}
-                  className="group flex flex-col justify-between gap-4 rounded-tile bg-glaze-n0 p-6 transition-transform duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-0.5"
+                  className="group flex flex-col gap-4 rounded-tile bg-glaze-n0 p-4 transition-transform duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-0.5"
                 >
-                  <div className="flex flex-col gap-3.5">
-                    <div className="flex items-center justify-between gap-2">
-                      <div className="flex min-w-0 items-center gap-2">
-                        <span
-                          className="shrink-0 rounded-full px-2.5 py-0.5 font-glaze-mono text-[11px] font-bold"
-                          style={{ backgroundColor: theme.bg, color: theme.ink }}
-                        >
-                          {page.index} · {page.badge}
-                        </span>
-                        <span className="truncate text-[11.5px] font-semibold text-glaze-n500">
-                          {CATEGORY_LABEL[page.category] ?? page.category}
-                        </span>
-                      </div>
+                  <a
+                    href={standaloneUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="block no-underline"
+                    aria-label={`预览 ${page.title}`}
+                  >
+                    <MiniThumb slug={page.slug} tone={tone} />
+                  </a>
 
-                      <button
-                        type="button"
-                        onClick={() => setInspectPage(page)}
-                        title="查看安装与依赖详情"
-                        aria-label={`查看 ${page.title} 安装与依赖详情`}
-                        className="inline-flex h-8 w-8 shrink-0 cursor-pointer items-center justify-center rounded-full bg-glaze-n25 text-glaze-n700 transition-colors hover:bg-glaze-periwinkle-100 hover:text-glaze-periwinkle-900"
-                      >
-                        <Info size={15} weight="bold" />
-                      </button>
-                    </div>
-
-                    <div className="flex flex-col gap-1.5">
-                      <a
-                        href={standaloneUrl}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="inline-flex items-baseline gap-2 no-underline"
-                      >
-                        <h2 className="m-0 font-glaze-display text-[19px] leading-snug font-extrabold text-glaze-sky-900 transition-colors group-hover:text-glaze-periwinkle-700">
-                          {page.title}
-                        </h2>
-                      </a>
-                      <span className="font-glaze-mono text-[11.5px] font-medium text-glaze-n500">
+                  <div className="flex items-center justify-between gap-3 px-1">
+                    <a
+                      href={standaloneUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="flex min-w-0 flex-col gap-0.5 no-underline"
+                    >
+                      <h2 className="m-0 truncate font-glaze-display text-[17px] leading-snug font-extrabold text-glaze-sky-900 transition-colors group-hover:text-glaze-periwinkle-700">
+                        {page.title}
+                      </h2>
+                      <span className="truncate font-glaze-mono text-[11.5px] font-medium text-glaze-n500">
                         {page.enTitle}
                       </span>
-                      <p className="m-0 mt-0.5 line-clamp-2 text-[13px] leading-relaxed text-glaze-n700">
-                        {page.description}
-                      </p>
-                    </div>
+                    </a>
 
-                    {page.highlights.length > 0 && (
-                      <div className="flex flex-wrap gap-1.5">
-                        {page.highlights.map((hl) => (
-                          <span
-                            key={hl}
-                            className="rounded-full bg-glaze-n25 px-2.5 py-1 text-[11.5px] font-medium text-glaze-n700"
-                          >
-                            {hl}
-                          </span>
-                        ))}
-                      </div>
-                    )}
+                    <button
+                      type="button"
+                      onClick={() => setInspectPage(page)}
+                      title="查看安装与依赖详情"
+                      aria-label={`查看 ${page.title} 安装与依赖详情`}
+                      className="inline-flex h-8 w-8 shrink-0 cursor-pointer items-center justify-center rounded-full bg-glaze-n25 text-glaze-n700 transition-colors hover:bg-glaze-periwinkle-100 hover:text-glaze-periwinkle-900"
+                    >
+                      <Info size={15} weight="bold" />
+                    </button>
                   </div>
 
-                  <div className="flex flex-col gap-2.5 pt-1">
+                  <div className="mt-auto flex flex-col gap-2.5">
                     <button
                       type="button"
                       onClick={() => copyCli(page)}
