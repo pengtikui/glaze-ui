@@ -142,8 +142,8 @@ export function Example() {
     examples: [
       {
         id: 'interactive-legend',
-        title: '交互式图例显隐切换（ChartLegend）',
-        description: '传入 hiddenKeys 与 onToggleKey，点击图例胶囊即可动态切换对应数据序列的可见性。',
+        title: '交互式图例',
+        description: '为 ChartLegend 传入 hiddenKeys 与 onToggleKey，点击图例切换序列显隐。',
         align: 'start',
         render: () => <ChartLegendInteractiveDemo />,
         code: `import * as React from 'react'
@@ -172,8 +172,8 @@ export function Example() {
       },
       {
         id: 'dark-tile-context',
-        title: '深色 Tile 上下文自动主题适配',
-        description: '图表置于深色 Tile 内时，ChartContainer 会通过 useTileTheme 自动将网格线、坐标轴与图例切换为高对比度浅色。',
+        title: '深色卡片',
+        description: '置于 tone="sky-dark" 的 Tile 内时，图表网格、坐标轴与图例自动适配深色。',
         align: 'start',
         surface: 'canvas',
         render: () => (
@@ -253,8 +253,8 @@ export function Example() {
     examples: [
       {
         id: 'stacked-area',
-        title: '堆叠面积图与 Y 轴刻度（stacked + showYAxis）',
-        description: '开启 stacked 展示多来源流量总量构成，配合 showYAxis 显示左侧刻度。',
+        title: '堆叠面积图',
+        description: '开启 stacked 堆叠多条序列，showYAxis 显示 Y 轴刻度。',
         align: 'start',
         render: () => (
           <AreaChart
@@ -292,8 +292,8 @@ export function Example() {
       },
       {
         id: 'curve-and-reference',
-        title: '折线风格、数据点与警戒基线',
-        description: '通过 curve="linear"、showDots 与 referenceLine 清晰标注容量警戒阈值。',
+        title: '折线与参考线',
+        description: '通过 curve="linear" 与 showDots 绘制带数据点的折线，referenceLine 标注阈值。',
         align: 'start',
         render: () => (
           <AreaChart
@@ -355,8 +355,8 @@ export function Example() {
     examples: [
       {
         id: 'multi-dashed',
-        title: '实线实测 vs 虚线目标对比',
-        description: '在 series 项中设置 dashed: true 与 showDots，区分真实观测值与目标基线。',
+        title: '虚线序列',
+        description: '在 series 项上设置 dashed 绘制虚线目标线，showDots 为实测线显示数据点。',
         align: 'start',
         render: () => (
           <LineChart
@@ -390,8 +390,8 @@ export function Example() {
       },
       {
         id: 'step-curve-dark',
-        title: '阶梯折线与深色主题（stepAfter + tone）',
-        description: '使用 curve="stepAfter" 表现离散配额/版本切换变化，并通过 tone="lilac-dark" 适配深色画布。',
+        title: '阶梯折线',
+        description: '通过 curve="stepAfter" 绘制阶梯折线，tone="sky-dark" 适配深色背景。',
         align: 'start',
         surface: 'dark',
         render: () => (
@@ -457,8 +457,8 @@ export function Example() {
     examples: [
       {
         id: 'stacked-bars',
-        title: '堆叠柱状图（stacked）',
-        description: '开启 stacked 合并多产品线营收，清晰观察季度总盘增长。',
+        title: '堆叠柱状图',
+        description: '开启 stacked 将多条序列堆叠为一根柱子，便于比较总量。',
         align: 'start',
         render: () => (
           <BarChart
@@ -496,8 +496,8 @@ export function Example() {
       },
       {
         id: 'horizontal-highlight',
-        title: '水平条形排行与高亮首项（orientation="horizontal"）',
-        description: '通过 orientation="horizontal" 与 highlightIndex={0} 打造区域 QPS 排行榜。',
+        title: '水平条形图',
+        description: '通过 orientation="horizontal" 横向排布条形，highlightIndex={0} 高亮首项。',
         align: 'start',
         render: () => (
           <BarChart
@@ -559,8 +559,8 @@ export function Example() {
     examples: [
       {
         id: 'legend-and-format',
-        title: '带图例与自定义数值格式（showLegend）',
-        description: '开启 showLegend 显示分类占比说明，并自定义 valueFormatter 与圆角间隙。',
+        title: '图例与格式化',
+        description: '开启 showLegend 显示图例，valueFormatter 自定义数值格式。',
         align: 'start',
         render: () => (
           <DonutChart
@@ -592,8 +592,8 @@ export function Example() {
       },
       {
         id: 'dark-donut',
-        title: '深色聚焦卡环形图（tone="ink"）',
-        description: '在深色背景下自动提升中心数字与图例的明度对比。',
+        title: '深色主题',
+        description: '通过 tone="sky-dark" 让中心数值与图例适配深色背景。',
         align: 'start',
         surface: 'dark',
         render: () => (
@@ -649,8 +649,8 @@ export function Example() {
     examples: [
       {
         id: 'circle-grid',
-        title: '圆形网格与刻度轴（gridType="circle"）',
-        description: '切换为同心圆极坐标网格并开启 showRadiusAxis 显示分值标尺。',
+        title: '圆形网格',
+        description: '通过 gridType="circle" 切换为同心圆网格，showRadiusAxis 显示径向刻度。',
         align: 'start',
         render: () => (
           <RadarChart
@@ -678,8 +678,8 @@ export function Example() {
       },
       {
         id: 'dark-radar',
-        title: '深色聚焦卡雷达图（tone="sky-dark"）',
-        description: '在深色卡片中自动调整网格线透明度与维度标签对比度。',
+        title: '深色主题',
+        description: '通过 tone="sky-dark" 让网格线与维度标签适配深色背景。',
         align: 'start',
         surface: 'dark',
         render: () => (
@@ -739,8 +739,8 @@ export function Example() {
     examples: [
       {
         id: 'gauge-variants',
-        title: '多指标仪表盘组合（semicircle 与 ring）',
-        description: 'GaugeChart 同时提供半圆仪表盘（semicircle）与整圆进度环（ring）两种视觉形态。',
+        title: '仪表盘形态',
+        description: 'GaugeChart 通过 variant 提供 semicircle 半圆仪表与 ring 整圆进度环两种形态。',
         align: 'start',
         render: () => (
           <div className="grid w-full grid-cols-1 gap-4 sm:grid-cols-3">
@@ -763,8 +763,8 @@ export function Example() {
       },
       {
         id: 'dark-radial',
-        title: '深色背景同心圆环与图例',
-        description: '结合 tone="sky-dark" 与 showLegend，适合作为深色英雄大卡的核心 KPI 展示。',
+        title: '深色主题',
+        description: 'RadialChart 结合 tone="sky-dark" 与 showLegend，在深色背景展示同心圆环与图例。',
         align: 'start',
         surface: 'dark',
         render: () => (
@@ -852,8 +852,8 @@ export function Example() {
     examples: [
       {
         id: '2d-correlation',
-        title: '纯二维散点分布（省略 zKey）',
-        description: '不传 zKey 时以统一大小散点展示双变量相关性，适合性能压测与异常离群点分析。',
+        title: '二维散点',
+        description: '省略 zKey 时所有散点大小一致，用于展示两个变量的相关性。',
         align: 'start',
         render: () => (
           <ScatterChart
@@ -906,8 +906,8 @@ export function Example() {
       },
       {
         id: 'dark-scatter',
-        title: '深色主题散点监控（tone="sky-dark"）',
-        description: '在深色监控面板上以高明度点群呈现延迟与吞吐分布。',
+        title: '深色主题',
+        description: '通过 tone="sky-dark" 在深色背景上呈现散点分布。',
         align: 'start',
         surface: 'dark',
         render: () => (
@@ -993,8 +993,8 @@ export function Example() {
     examples: [
       {
         id: 'stacked-bar-area-line',
-        title: '堆叠柱 + 面积 + 虚线预测三合一',
-        description: '使用 stackId 堆叠多条柱状序列，同时叠加平滑预测面积与虚线目标曲线。',
+        title: '多类型组合',
+        description: 'series 以 type 混用 bar、line、area，stackId 堆叠柱状序列，dashed 绘制虚线。',
         align: 'start',
         render: () => (
           <ComposedChart
@@ -1029,8 +1029,8 @@ export function Example() {
       },
       {
         id: 'dark-composed',
-        title: '深色主题双轴组合分析（tone="sky-dark"）',
-        description: '左右双 Y 轴与交互图例均自动适配深色釉面背景。',
+        title: '深色主题',
+        description: '通过 tone="sky-dark" 让双 Y 轴与图例适配深色背景。',
         align: 'start',
         surface: 'dark',
         render: () => (
@@ -1098,8 +1098,8 @@ export function Example() {
     examples: [
       {
         id: 'inside-metric-tiles',
-        title: '嵌入多色调指标卡片实战',
-        description: 'SparkChart 在白卡、柔彩卡与深色聚焦卡内均自动协调颜色，默认高亮最新一根柱子或末点。',
+        title: '指标卡片',
+        description: '将 area、line、bar 三种 SparkChart 嵌入白色、柔彩与深色 Tile 指标卡。',
         align: 'start',
         surface: 'canvas',
         render: () => (
@@ -1136,8 +1136,8 @@ export function Example() {
       },
       {
         id: 'curve-and-highlight',
-        title: '折线平滑度与末点高亮控制（curve / highlightLast）',
-        description: '对比平滑曲线与折线风格，并支持关闭 highlightLast 以等权呈现所有柱条。',
+        title: '末项高亮',
+        description: '对比 highlightLast 开启与关闭时柱状迷你图的末项高亮效果。',
         render: () => (
           <div className="grid w-full max-w-lg grid-cols-1 gap-4 sm:grid-cols-2">
             <div className="flex flex-col gap-1 rounded-[16px] bg-glaze-n25 p-3.5">

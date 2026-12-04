@@ -959,9 +959,8 @@ export function CalendarExample() {
   examples: [
     {
       id: 'date-range',
-      title: '双月日期区间选择（mode="range" + numberOfMonths）',
-      description:
-        '通过 mode="range" 与 numberOfMonths={2} 并排展示两个月，起止日期自动渲染连续柔彩胶囊区间带，并搭配 date-fns 计算天数/晚数。',
+      title: '区间选择',
+      description: '通过 mode="range" 选择起止日期，numberOfMonths={2} 并排展示两个月。',
       align: 'center',
       surface: 'canvas',
       render: () => <CalendarRangeDemo />,
@@ -997,9 +996,8 @@ export function DateRangeExample() {
     },
     {
       id: 'presets-range',
-      title: '快捷时间窗预设（date-fns 相对日期计算）',
-      description:
-        '在 BI 看板与监控检索中，结合 date-fns 的 subDays / addDays / startOfMonth / endOfMonth 快速切换近 7 天、近 30 天与本月区间，并同步跳转可视月份。',
+      title: '快捷预设',
+      description: '用 date-fns 计算近 7 天、近 30 天、本月等预设区间，并同步跳转可视月份。',
       align: 'center',
       surface: 'canvas',
       render: () => <CalendarPresetsDemo />,
@@ -1043,9 +1041,8 @@ export function PresetsCalendarExample() {
     },
     {
       id: 'multiple-dates',
-      title: '多日期选择与上限约束（mode="multiple"）',
-      description:
-        '适用于排班计划、会议候选日等场景，设置 max={5} 限制最多选择数量，支持从底部标签单独移除已选日期。',
+      title: '多选日期',
+      description: '通过 mode="multiple" 选择多个日期，max={5} 限制最多可选数量。',
       align: 'center',
       surface: 'canvas',
       render: () => <CalendarMultipleDemo />,
@@ -1075,9 +1072,8 @@ export function MultipleDatesExample() {
     },
     {
       id: 'dropdown-navigation',
-      title: '年月下拉快速跳转（captionLayout="dropdown"）',
-      description:
-        '用于出生日期、合同起止日或历史归档筛选。开启 captionLayout="dropdown" 配合 startMonth / endMonth，无需逐月翻页即可直达任意年份月份。',
+      title: '年月下拉',
+      description: '通过 captionLayout="dropdown" 以下拉选择年月，startMonth 与 endMonth 限定范围。',
       align: 'center',
       surface: 'canvas',
       render: () => <CalendarDropdownDemo />,
@@ -1103,9 +1099,8 @@ export function DropdownCaptionExample() {
     },
     {
       id: 'date-picker-popover',
-      title: '弹出式日期与区间选择器（Popover + Calendar）',
-      description:
-        '将 surface="embedded" 与 size="sm" 组合放入 Glaze Popover，即可零冗余嵌套边框构建单日 DatePicker 与双月 DateRangePicker。',
+      title: '弹出式选择器',
+      description: '将 surface="embedded" 的 Calendar 放入 Popover，组成单日与区间日期选择器。',
       align: 'center',
       surface: 'canvas',
       render: () => <CalendarPopoverPickerDemo />,
@@ -1144,9 +1139,8 @@ export function DatePickerExample() {
     },
     {
       id: 'disabled-and-constraints',
-      title: '禁选日期、周末屏蔽与区间跨度约束（disabled + min / max）',
-      description:
-        '利用 react-day-picker Matcher 规则轻松屏蔽过去日期、周末或特定维护日，并通过 excludeDisabled 与 min / max 防止跨过禁用日或超出允许天数。',
+      title: '禁选与跨度',
+      description: '通过 disabled 屏蔽过去日期、周末与指定日，min 与 max 限制区间天数。',
       align: 'center',
       surface: 'canvas',
       render: () => <CalendarDisabledDemo />,
@@ -1178,9 +1172,8 @@ export function DisabledDatesExample() {
     },
     {
       id: 'accents-and-sizes',
-      title: '色相强调、尺寸密度与表面变体（accent / size / surface）',
-      description:
-        '支持默认墨色（ink）及全部 9 组 Glaze 柔彩色相，提供 sm (32px) / md (36px) / lg (42px) 三档格宽和 card / soft / embedded 三种容器表面。',
+      title: '外观变体',
+      description: '通过 accent、size、surface 切换强调色相、格子尺寸与容器表面。',
       align: 'center',
       surface: 'canvas',
       render: () => <CalendarThemesDemo />,
@@ -1199,9 +1192,8 @@ export function AccentAndSizeExample() {
     },
     {
       id: 'week-numbers-and-locale',
-      title: 'ISO 周数与多语言切换（showWeekNumber + date-fns/locale）',
-      description:
-        '开启 showWeekNumber 与 ISOWeek 显示全年周序，直接传入 date-fns/locale 中的任意语言包（zhCN / enUS / ja 等）即可自动适配星期、月份标题与格式化输出。',
+      title: '周数与多语言',
+      description: 'showWeekNumber 与 ISOWeek 显示 ISO 周数，locale 传入 date-fns/locale 语言包切换语言。',
       align: 'center',
       surface: 'canvas',
       render: () => <CalendarLocaleWeekDemo />,
@@ -1227,9 +1219,8 @@ export function LocaleWeekExample() {
     },
     {
       id: 'custom-day-button',
-      title: '自定义日期单元格：日程标记与价格日历（CalendarDayButton）',
-      description:
-        '复用导出的 CalendarDayButton 原语扩展每日内容，轻松实现日程多色圆点提醒、酒店/机票价格日历等业务形态。',
+      title: '自定义单元格',
+      description: '通过 components.DayButton 复用 CalendarDayButton，为日期添加日程圆点或价格。',
       align: 'start',
       surface: 'canvas',
       render: () => <CalendarCustomCellsDemo />,
@@ -1264,9 +1255,8 @@ export function PriceCalendarExample() {
     },
     {
       id: 'form-integration',
-      title: '搭配 TanStack Form 表单校验（Form + Popover + Calendar）',
-      description:
-        '将 Calendar 嵌入 Glaze Form 作为受控日期区间字段，结合 date-fns 编写跨度校验规则并在提交后格式化输出结果。',
+      title: '表单集成',
+      description: '将 Popover 与 Calendar 组合为 Form 的日期区间字段，并校验必填与最长跨度。',
       align: 'center',
       surface: 'canvas',
       render: () => <CalendarFormDemo />,

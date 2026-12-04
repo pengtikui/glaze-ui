@@ -869,8 +869,8 @@ export function Example() {
     examples: [
       {
         id: 'controlled-form',
-        title: '受控表单提交',
-        description: '通过 open 与 onOpenChange 控制关闭时机，在表单校验提交后关闭并通知用户。',
+        title: '受控表单',
+        description: '通过 open 与 onOpenChange 受控，表单提交后关闭对话框并弹出通知。',
         minHeight: 150,
         render: () => <DialogControlledFormDemo />,
         code: `import * as React from 'react'
@@ -896,7 +896,7 @@ export function Example() {
       {
         id: 'nested-dialogs',
         title: '嵌套对话框',
-        description: '参考 Base UI 嵌套模式：在主对话框内打开二级确认弹窗，键盘焦点与 Esc 键逐层回收。',
+        description: '在主对话框内再打开二级确认弹窗，Esc 按层级逐层关闭。',
         minHeight: 150,
         render: () => <DialogNestedDemo />,
         code: `import { Button } from '@/components/ui/button'
@@ -921,8 +921,8 @@ export function Example() {
       },
       {
         id: 'wide-scrollable',
-        title: '自定义宽度与长内容滚动（maxWidth）',
-        description: '通过 maxWidth 扩展弹窗尺寸，内容超出视口高度时由 BaseDialog.Viewport 原生流畅滚动。',
+        title: '宽度与滚动',
+        description: '通过 maxWidth 加宽弹窗，内容超出视口高度时可整体滚动。',
         minHeight: 150,
         render: () => (
           <Dialog
@@ -992,8 +992,8 @@ export function Example() {
     examples: [
       {
         id: 'non-destructive',
-        title: '非破坏性确认与执行回调（danger={false}）',
-        description: '设置 danger={false} 切换为主色确认按钮，用于上线发布、权限移交等需要显式确认的关键流程。',
+        title: '非破坏性确认',
+        description: '设置 danger={false} 使用主色确认按钮，并在 onConfirm 中执行操作。',
         minHeight: 150,
         render: () => <AlertDialogControlledDemo />,
         code: `import { AlertDialog } from '@/components/ui/alert-dialog'
@@ -1015,8 +1015,8 @@ export function Example() {
       },
       {
         id: 'programmatic-shared',
-        title: '列表复用单个受控确认框',
-        description: '省略 trigger，通过状态保存待确认条目 ID，多个列表项共享同一个 AlertDialog 实例。',
+        title: '共享确认框',
+        description: '省略 trigger，用状态记录待确认条目，多个列表项共用一个受控 AlertDialog。',
         render: () => <AlertDialogProgrammaticDemo />,
         code: `import * as React from 'react'
 import { AlertDialog } from '@/components/ui/alert-dialog'
@@ -1064,8 +1064,8 @@ export function Example() {
     examples: [
       {
         id: 'form-with-footer',
-        title: '带底部操作栏的表单抽屉（footer）',
-        description: '传入 footer 会在抽屉底部自动固定分割线与操作按钮，中间内容区独立滚动。',
+        title: '底部操作栏',
+        description: '传入 footer 在抽屉底部固定操作按钮，内容区独立滚动。',
         minHeight: 150,
         render: () => <DrawerFormFooterDemo />,
         code: `import * as React from 'react'
@@ -1096,8 +1096,8 @@ export function Example() {
       },
       {
         id: 'list-detail-drawer',
-        title: '列表点击唤起受控详情抽屉',
-        description: '点击列表中的任意节点项，使用同一个受控 Drawer 动态加载该节点的实时负载详情。',
+        title: '列表详情',
+        description: '点击列表项，由同一个受控 Drawer 展示对应节点的负载详情。',
         render: () => <DrawerListDetailDemo />,
         code: `import * as React from 'react'
 import { Drawer } from '@/components/ui/drawer'
@@ -1150,8 +1150,8 @@ export function Example() {
     examples: [
       {
         id: 'quick-controls',
-        title: '快捷参数微调面板',
-        description: '在气泡浮层内嵌入 Slider 与 Switch，不离开当前上下文即可完成参数实时调节。',
+        title: '参数微调',
+        description: '在浮层内嵌入 Slider 与 Switch，就地调节参数。',
         minHeight: 160,
         render: () => <PopoverQuickTuneDemo />,
         code: `import * as React from 'react'
@@ -1172,8 +1172,8 @@ export function Example() {
       },
       {
         id: 'placements',
-        title: '四个弹出方位（top / right / bottom / left）',
-        description: '支持任意方位弹出并在视口边缘自动翻转避让。',
+        title: '弹出方位',
+        description: '通过 side 设置 top、right、bottom、left 四个弹出方位。',
         minHeight: 160,
         render: () => (
           <div className="flex flex-wrap items-center gap-2.5">
@@ -1238,8 +1238,8 @@ export function Example() {
     examples: [
       {
         id: 'member-and-metric',
-        title: '成员名片与指标快照预览',
-        description: '悬停链接即可预览协作成员资料卡或实时吞吐微趋势图，减少页面跳转打断。',
+        title: '名片与指标',
+        description: '悬停链接预览成员名片或吞吐趋势图。',
         minHeight: 160,
         render: () => (
           <div className="flex flex-wrap items-center gap-6 text-[14px]">
@@ -1307,8 +1307,8 @@ export function Example() {
       },
       {
         id: 'placements',
-        title: '不同弹出方向（side）',
-        description: '根据触发链接所在位置设置 top、bottom、left 或 right 方向展示预览卡。',
+        title: '弹出方向',
+        description: '通过 side 设置预览卡向 top、right、bottom 或 left 方向弹出。',
         minHeight: 150,
         render: () => (
           <div className="flex flex-wrap items-center gap-4 text-[13px]">
@@ -1379,8 +1379,8 @@ export function Example() {
     examples: [
       {
         id: 'sides-and-delay',
-        title: '四向定位与延迟响应（side / delay）',
-        description: '外层 TooltipProvider 会自动协调同组提示快速切换，也支持为单个 Tooltip 指定即时 delay={0}。',
+        title: '方位与延迟',
+        description: '通过 side 设置弹出方位，delay={0} 让提示即时出现。',
         minHeight: 160,
         render: () => (
           <div className="flex flex-wrap items-center gap-2.5">
@@ -1419,8 +1419,8 @@ export function Example() {
       },
       {
         id: 'rich-shortcut',
-        title: '富内容与快捷键提示',
-        description: 'content 支持任意 ReactNode，可在气泡中展示操作标题与键盘快捷键徽章。',
+        title: '快捷键提示',
+        description: 'content 接受任意 ReactNode，可在提示中组合文字与快捷键徽标。',
         minHeight: 150,
         render: () => (
           <Tooltip
@@ -1488,8 +1488,8 @@ export function Example() {
     examples: [
       {
         id: 'position',
-        title: '自定义停靠位置（position）',
-        description: '遵循 Base UI Custom Position 范式，支持 6 个屏幕方位，并自动切换堆叠增长轴、入场方向与滑动关闭手势。',
+        title: '停靠位置',
+        description: '通过 ToastProvider 的 position 在 6 个屏幕位置间切换通知停靠点。',
         minHeight: 160,
         render: () => <ToastPositionDemo />,
         code: `import * as React from 'react'
@@ -1527,8 +1527,8 @@ function PositionButtons({
       },
       {
         id: 'anchored',
-        title: '锚定元素通知（Anchored Toasts / useAnchoredToast）',
-        description: '遵循 Base UI Anchored Toasts 规范，基于 Toast.Positioner 在触发元素附近弹出轻提示，支持 top / bottom / left / right 与重复点击缩放提醒。',
+        title: '锚定通知',
+        description: '使用 useAnchoredToast 传入 anchor 与 side，在触发元素旁弹出轻提示。',
         minHeight: 160,
         render: () => <ToastAnchoredDemo />,
         code: `import * as React from 'react'
@@ -1559,8 +1559,8 @@ export function Example() {
       },
       {
         id: 'promise',
-        title: '异步 Promise 状态流转（toast.promise）',
-        description: '对应 Base UI Promise Toast：进行中自动显示 loading 旋转态且不超时，resolve/reject 后自动切换为成功或异常状态。',
+        title: 'Promise 状态',
+        description: 'toast.promise 跟随 Promise 依次展示加载中、成功或失败通知。',
         minHeight: 150,
         render: () => <ToastPromiseDemo />,
         code: `import { Button } from '@/components/ui/button'
@@ -1585,8 +1585,8 @@ export function Example() {
       },
       {
         id: 'update-progress',
-        title: '原地更新通知内容（toast.update）',
-        description: '使用 loading 状态发起常驻通知，再通过 toast.update(id, patch) 实时刷新进度并在完成后切换为成功态自动关闭。',
+        title: '原地更新',
+        description: '先发出 loading 通知，再用 toast.update 刷新进度并切换为成功态。',
         minHeight: 150,
         render: () => <ToastUpdateDemo />,
         code: `import { Button } from '@/components/ui/button'
@@ -1606,8 +1606,8 @@ export function Example() {
       },
       {
         id: 'undo-action',
-        title: '带撤销操作按钮的通知（actionLabel + onAction）',
-        description: '参考 Base UI Undo Toast 范式：在非破坏性或可逆操作后提供一键撤销入口，点击操作按钮默认自动关闭通知（可设 closeOnAction: false）。',
+        title: '撤销操作',
+        description: '通过 actionLabel 与 onAction 在通知中提供撤销按钮。',
         minHeight: 150,
         render: () => <ToastUndoActionDemo />,
         code: `import { Button } from '@/components/ui/button'
@@ -1635,8 +1635,8 @@ export function Example() {
       },
       {
         id: 'duration',
-        title: '自定义停留时长与常驻通知（timeout）',
-        description: '单条通知可覆盖 ToastProvider 的默认 timeout；设为 0 时常驻不自动关闭，悬停或聚焦任意通知会自动暂停倒计时。',
+        title: '停留时长',
+        description: '通过 timeout 设置单条通知的停留时长，设为 0 则常驻不自动关闭。',
         minHeight: 150,
         render: () => <ToastDurationDemo />,
         code: `import { Button } from '@/components/ui/button'
@@ -1658,8 +1658,8 @@ export function Example() {
       },
       {
         id: 'dedupe-upsert',
-        title: '固定 ID 去重、原地刷新与缩放提醒（id）',
-        description: '传入相同 id 时不会产生重复堆叠，而是原地更新内容、重置倒计时并触发轻量缩放提醒动效（data-bump），适合网络重试或高频告警。',
+        title: '去重与刷新',
+        description: '传入相同 id 时不新增通知，而是原地更新内容、重置计时并缩放提醒。',
         minHeight: 150,
         render: () => <ToastDedupeDemo />,
         code: `import { Button } from '@/components/ui/button'
@@ -1687,8 +1687,8 @@ export function Example() {
       },
       {
         id: 'stacked-batch',
-        title: '多条通知自动堆叠与悬停展开',
-        description: 'ToastProvider 默认支持最多 4 条通知层叠呈现（limit 可配），超出上限自动标记 data-limited 隐藏，悬停可展开全部并滑动关闭。',
+        title: '通知堆叠',
+        description: '连续发出的多条通知自动层叠，悬停后展开全部。',
         minHeight: 150,
         render: () => <ToastStackingDemo />,
         code: `import { Button } from '@/components/ui/button'
@@ -1706,8 +1706,8 @@ export function Example() {
       },
       {
         id: 'programmatic-close',
-        title: '编程式关闭与生命周期回调（close / onClose / onRemove）',
-        description: '支持按 ID 关闭单条通知或无参关闭全部通知，并监听开始退场（onClose）与动画结束移除（onRemove）两个生命周期钩子。',
+        title: '关闭与回调',
+        description: 'toast.close 按 ID 或无参关闭全部通知，onClose 与 onRemove 监听退场和移除。',
         minHeight: 170,
         render: () => <ToastCloseDemo />,
         code: `import { Button } from '@/components/ui/button'
@@ -1734,8 +1734,8 @@ export function Example() {
       },
       {
         id: 'priority-custom-content',
-        title: '无障碍播报优先级与富文本内容（priority + ReactNode）',
-        description: 'priority 默认 low（polite 礼貌播报），关键故障可设为 high（assertive 立即播报）；title 与 description 均支持自定义 JSX。',
+        title: '优先级与富内容',
+        description: 'priority 设为 high 时读屏立即播报，description 可传入 ReactNode。',
         minHeight: 150,
         render: () => <ToastPriorityDemo />,
         code: `import { Button } from '@/components/ui/button'
@@ -1766,8 +1766,8 @@ export function Example() {
       },
       {
         id: 'global-manager',
-        title: '在 React 组件外部触发通知（createToaster）',
-        description: '对应 Base UI Global Toast Manager：通过 createToaster() 创建独立实例并注入 ToastProvider，即可在请求拦截器或普通模块函数中直接触发。',
+        title: '组件外触发',
+        description: '用 createToaster 创建实例并传给 ToastProvider 的 toastManager，即可在组件外调用。',
         minHeight: 150,
         render: () => <ToastGlobalManagerDemo />,
         code: `import { Button } from '@/components/ui/button'
@@ -1831,8 +1831,8 @@ export function Example() {
     examples: [
       {
         id: 'ring-variant',
-        title: '环形进度条（variant="ring"）',
-        description: '内置 SVG 环形进度模式，支持自定义 size 直径、strokeWidth 与多色相。',
+        title: '环形进度',
+        description: '通过 variant="ring" 渲染环形进度，size 与 strokeWidth 控制直径和线宽。',
         minHeight: 170,
         render: () => (
           <div className="flex flex-wrap items-center gap-6">
@@ -1856,8 +1856,8 @@ export function Example() {
       },
       {
         id: 'dynamic-and-indeterminate',
-        title: '动态更新与不确定状态（value={null}）',
-        description: '支持动态调节进度值；当任务总耗时未知时传入 value={null} 呈现不确定进度状态。',
+        title: '动态与不确定',
+        description: '点击按钮动态更新 value，传入 value={null} 则显示不确定进度。',
         render: () => <ProgressInteractiveDemo />,
         code: `import * as React from 'react'
 import { Button } from '@/components/ui/button'
@@ -1901,8 +1901,8 @@ export function Example() {
     examples: [
       {
         id: 'interactive-threshold',
-        title: '自动阈值变色体验（hue="auto"）',
-        description: '默认 hue="auto" 会根据百分比在绿色健康、橙黄警戒、珊瑚临界三档自动切换配色。',
+        title: '阈值变色',
+        description: '默认 hue="auto" 按数值在健康、警戒、临界三档间自动切换配色。',
         render: () => <MeterInteractiveDemo />,
         code: `import * as React from 'react'
 import { Meter } from '@/components/ui/meter'
@@ -1920,8 +1920,8 @@ export function Example() {
       },
       {
         id: 'custom-range-and-hue',
-        title: '自定义数值区间与固定色相',
-        description: '设置 min / max 计量任意物理单位（如存储容量 GB），并可通过 hue 指定固定柔彩色相。',
+        title: '区间与色相',
+        description: '通过 min、max 自定义量程，hue 指定固定色相。',
         render: () => (
           <div className="flex w-full max-w-md flex-col gap-4">
             <Meter value={680} min={0} max={1024} hue="periwinkle" label="对象存储配额" valueLabel="680 / 1,024 GB" />
@@ -1986,8 +1986,8 @@ export function Example() {
     examples: [
       {
         id: 'sizes-and-status',
-        title: '四级尺寸与在线状态角标',
-        description: '内置 xs / sm / md / lg 尺寸，可搭配 ringWidth 与 StatusDot 呈现成员实时在线态。',
+        title: '尺寸与状态',
+        description: 'size 提供 xs、sm、md、lg 四档，可叠加 StatusDot 作为在线状态角标。',
         minHeight: 160,
         render: () => (
           <div className="flex flex-wrap items-center gap-5">
@@ -2023,8 +2023,8 @@ export function Example() {
       },
       {
         id: 'group-overflow',
-        title: '头像组溢出折叠（AvatarGroup）',
-        description: '通过 max 限制显示人数并自动渲染 +N 溢出气泡，支持自定义 ringColor 适配柔彩或深色底。',
+        title: '溢出折叠',
+        description: 'AvatarGroup 通过 max 限制显示数量，超出部分折叠为 +N，ringColor 适配底色。',
         surface: 'canvas',
         minHeight: 150,
         render: () => (

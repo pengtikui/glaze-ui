@@ -319,15 +319,15 @@ export function Example() {
     examples: [
       {
         id: 'branch-and-actions',
-        title: '多版本分支切换与快捷操作栏',
-        description: '结合 MessageBranch 与 MessageQuickToolbar 实现类似 ChatGPT/Claude 的多候选回复切换与一键复制。',
+        title: '分支与操作栏',
+        description: 'MessageBranch 切换多个候选回复，MessageQuickToolbar 提供复制与重新生成。',
         render: () => <ConversationBranchDemo />,
         code: `import { Message, MessageAvatar, MessageBranch, MessageContent, MessageQuickToolbar } from '@/components/ui/conversation'`,
       },
       {
         id: 'empty-state',
-        title: '空会话引导态（ConversationEmptyState）',
-        description: '新会话尚未产生消息时，展示柔和色块图标、标题与快捷提示插槽。',
+        title: '空状态',
+        description: 'ConversationEmptyState 在无消息时展示图标、标题与描述，children 可放快捷提示。',
         render: () => (
           <ConversationEmptyState
             title="Glaze AI 助手已就绪"
@@ -376,8 +376,8 @@ export function Example() {
     examples: [
       {
         id: 'submit-states',
-        title: '发送按钮四种状态（ready / submitted / streaming / error）',
-        description: 'PromptInputSubmit 自动根据流式状态在发送箭头、停止方块与异常提示间切换。',
+        title: '发送状态',
+        description: 'PromptInputSubmit 按 status 切换 ready / submitted / streaming / error 四种状态。',
         minHeight: 140,
         render: () => (
           <div className="flex flex-wrap items-center gap-6">
@@ -413,8 +413,8 @@ export function Example() {
     examples: [
       {
         id: 'hues',
-        title: '多柔彩色相变体',
-        description: '可通过 hue 属性切换 lilac / periwinkle / sky 等柔彩表面，适配不同类型模型或子智能体。',
+        title: '色相变体',
+        description: '通过 hue 切换柔彩表面（如 periwinkle、aqua），用于区分不同模型或子智能体。',
         render: () => (
           <div className="flex w-full max-w-xl flex-col gap-2.5">
             <Reasoning hue="periwinkle" duration={1.9} defaultOpen={false}>
@@ -568,8 +568,8 @@ export function Example() {
     examples: [
       {
         id: 'risk-levels',
-        title: '低 / 中 / 高三级风险色板',
-        description: '自动映射至 Glaze 天蓝（low）、杏桃（medium）与珊瑚（high）柔彩色板。',
+        title: '风险等级',
+        description: 'risk 取 low / medium / high，分别映射天蓝、杏桃与珊瑚色板。',
         render: () => (
           <div className="flex w-full max-w-xl flex-col gap-3">
             <AiConfirmation risk="low" state="approved" title="读取只读监控指标" description="已自动放行只读 Prometheus 查询。" />
@@ -657,8 +657,8 @@ export function Example() {
     examples: [
       {
         id: 'dark-code-block',
-        title: '深色代码表面与运行中终端光标',
-        description: 'AiCodeBlock 支持 dark 表面变体，AiTerminal 在 status="running" 时自动显示闪烁光标。',
+        title: '深色与终端',
+        description: 'AiCodeBlock 通过 variant="dark" 使用深色表面，AiTerminal 在 status="running" 时显示闪烁光标。',
         render: () => (
           <div className="flex w-full max-w-2xl flex-col gap-3">
             <AiCodeBlock
@@ -744,8 +744,8 @@ export function Example() {
     examples: [
       {
         id: 'file-tree',
-        title: '变更文件树（AiFileTree）',
-        description: '展示智能体在工作区中新增（A）、修改（M）或删除（D）的文件结构，支持展开折叠与选中回调。',
+        title: '变更文件树',
+        description: 'AiFileTree 以树形展示新增、修改、删除的文件，支持展开折叠与 onSelectPath 选中回调。',
         render: () => <FileTreeDemo />,
         code: `import { AiFileTree } from '@/components/ui/ai-artifact'`,
       },

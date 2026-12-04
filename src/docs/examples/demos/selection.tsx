@@ -545,8 +545,8 @@ export function Example() {
     examples: [
       {
         id: 'sizes-and-surface',
-        title: '紧凑尺寸与纯白画布表面',
-        description: '支持 size="sm" / "md" 与 surface="white"，适配画布顶部筛选条。',
+        title: '尺寸与表面',
+        description: 'size 提供 sm / md 两种尺寸，surface="white" 用于画布上的筛选条。',
         surface: 'canvas',
         minHeight: 160,
         render: () => (
@@ -578,8 +578,8 @@ export function Example() {
       },
       {
         id: 'disabled-options',
-        title: '单项禁用与整项禁用',
-        description: '单个选项可通过 disabled: true 置灰，整项禁用时自动阻止浮层弹出。',
+        title: '禁用状态',
+        description: '选项设置 disabled: true 可单独置灰，Select 设置 disabled 则整体不可展开。',
         minHeight: 160,
         render: () => (
           <div className="flex w-full max-w-sm flex-col gap-3">
@@ -614,8 +614,8 @@ export function Example() {
       },
       {
         id: 'controlled',
-        title: '受控模式与外部切换',
-        description: '通过 value 与 onValueChange 实现编程式环境切换。',
+        title: '受控模式',
+        description: '通过 value 与 onValueChange 受控，可由外部按钮切换选中项。',
         render: () => <SelectControlledDemo />,
         code: `import * as React from 'react'
 import { Button } from '@/components/ui/button'
@@ -667,8 +667,8 @@ export function Example() {
     examples: [
       {
         id: 'multi-presets',
-        title: '多选标签管理与一键预设（MultiCombobox）',
-        description: '结合 MultiCombobox 实现可搜索多选芯片列表，并支持外部快捷填入或清空。',
+        title: '多选预设',
+        description: 'MultiCombobox 以可搜索的芯片列表管理多选，外部按钮可一键填入或清空。',
         render: () => <MultiComboboxPresetsDemo />,
         code: `import * as React from 'react'
 import { Button } from '@/components/ui/button'
@@ -691,8 +691,8 @@ export function Example() {
       },
       {
         id: 'empty-and-surface',
-        title: '自定义空态文案与纯白表面',
-        description: '通过 emptyText 定制无匹配结果时的友好提示，surface="white" 适配浅灰画布。',
+        title: '空态与表面',
+        description: 'emptyText 自定义无匹配结果时的提示，surface="white" 适配画布背景。',
         surface: 'canvas',
         minHeight: 160,
         render: () => <ComboboxWhiteSurfaceDemo />,
@@ -729,8 +729,8 @@ export function Example() {
     examples: [
       {
         id: 'controlled-email',
-        title: '受控输入与常用邮箱补全',
-        description: '与 Combobox 不同，Autocomplete 允许保留任意自由输入文本，同时提供即时候选补全。',
+        title: '邮箱补全',
+        description: '通过 value 与 onValueChange 受控，保留任意自由输入并给出候选补全。',
         render: () => <AutocompleteEmailDemo />,
         code: `import * as React from 'react'
 import { Autocomplete } from '@/components/ui/autocomplete'
@@ -749,8 +749,8 @@ export function Example() {
       },
       {
         id: 'white-surface',
-        title: '画布背景纯白表面（surface="white"）',
-        description: '在 --glaze-canvas 画布工具栏中保持高辨识度。',
+        title: '纯白表面',
+        description: '在画布背景上使用 surface="white" 保持辨识度。',
         surface: 'canvas',
         minHeight: 150,
         render: () => (
@@ -809,8 +809,8 @@ export function Example() {
     examples: [
       {
         id: 'interactive-disabled',
-        title: '点击回调、禁用项与分组分隔',
-        description: '结合 onSelect 触发 Toast 反馈，支持 disabled 禁用项与 separatorBefore 视觉分组。',
+        title: '回调与禁用',
+        description: 'onSelect 触发 Toast 反馈，disabled 禁用单项，separatorBefore 在项前插入分隔线。',
         minHeight: 160,
         render: () => <MenuToastDemo />,
         code: `import { Copy, Trash } from '@phosphor-icons/react'
@@ -834,8 +834,8 @@ export function Example() {
       },
       {
         id: 'placement',
-        title: '弹出方向与对齐方式（side / align）',
-        description: '灵活控制浮层相对于触发按钮的弹出方位与对齐边缘。',
+        title: '弹出位置',
+        description: '通过 side 与 align 控制浮层相对触发器的方向与对齐。',
         minHeight: 160,
         render: () => (
           <div className="flex flex-wrap items-center gap-3">
@@ -907,8 +907,8 @@ export function Example() {
     examples: [
       {
         id: 'checked-options',
-        title: '带勾选状态的画布右键菜单（checked）',
-        description: '为菜单项传入 checked 布尔值即可渲染可切换勾选状态，常用于画布视图开关。',
+        title: '勾选项',
+        description: '菜单项传入 checked 布尔值显示勾选状态，并在 onSelect 中切换。',
         render: () => <ContextMenuCheckedDemo />,
         code: `import * as React from 'react'
 import { GridFour } from '@phosphor-icons/react'
@@ -929,8 +929,8 @@ export function Example() {
       },
       {
         id: 'per-card-actions',
-        title: '多卡片独立右键操作',
-        description: '为列表或网格中的每张卡片包裹 ContextMenu，针对各自节点上下文执行独立操作。',
+        title: '多卡片菜单',
+        description: '为每张卡片各包裹一个 ContextMenu，按各自节点提供独立操作。',
         surface: 'canvas',
         render: () => (
           <div className="grid w-full max-w-md grid-cols-2 gap-3">
@@ -1019,8 +1019,8 @@ export function Example() {
     examples: [
       {
         id: 'shortcuts-and-actions',
-        title: '多菜单快捷键与状态联动',
-        description: '打开任意菜单后左右移动指针或方向键可无缝在菜单项间滑移切换。',
+        title: '快捷键与联动',
+        description: 'MenubarItem 通过 shortcut 显示快捷键，onClick 触发 Toast 或更新外部状态。',
         render: () => <MenubarInteractiveDemo />,
         code: `import * as React from 'react'
 import { Menubar, MenubarContent, MenubarItem, MenubarMenu, MenubarTrigger } from '@/components/ui/menubar'
@@ -1042,8 +1042,8 @@ export function Example() {
       },
       {
         id: 'workspace-header',
-        title: '工作台顶栏组合布局',
-        description: '将 Menubar 嵌入浅灰画布顶部工具栏，与状态标签及主操作按钮协同排布。',
+        title: '工作台顶栏',
+        description: '将 Menubar 嵌入顶部工具栏，与状态标签和主操作按钮并排。',
         surface: 'canvas',
         minHeight: 150,
         render: () => (
@@ -1138,8 +1138,8 @@ export function Example() {
     examples: [
       {
         id: 'mixed-links-and-callbacks',
-        title: '下拉面板与直达链接混排',
-        description: '省略 items 并传入 onClick 即可作为顶级直达入口；子项支持 badge 与点击回调。',
+        title: '面板与直达',
+        description: '带 items 的菜单展开下拉面板，省略 items 并传入 onClick 则作为直达入口。',
         render: () => <NavigationMenuInteractiveDemo />,
         code: `import { NavigationMenu } from '@/components/ui/navigation-menu'
 
@@ -1164,8 +1164,8 @@ export function Example() {
       },
       {
         id: 'canvas-navbar',
-        title: '顶栏导航条集成',
-        description: '置于站点 Header 中与品牌标识和 CTA 按钮组合，提供平滑的浮层视口过渡。',
+        title: '顶栏集成',
+        description: '置于站点 Header 中，与品牌标识和 CTA 按钮组合。',
         surface: 'canvas',
         minHeight: 160,
         render: () => (
@@ -1263,8 +1263,8 @@ export function Example() {
     examples: [
       {
         id: 'dialog',
-        title: '模态命令面板（CommandDialog）',
-        description: '结合 Base UI Dialog 与 cmdk，用于实现全局 ⌘K 快速搜索与指令启动器（文档站顶部搜索已直接基于此组件构建）。',
+        title: '模态命令面板',
+        description: 'CommandDialog 以模态对话框呈现命令面板，适合全局 ⌘K 搜索。',
         render: () => <CommandDialogDemo />,
         code: `import * as React from 'react'
 import { Button } from '@/components/ui/button'

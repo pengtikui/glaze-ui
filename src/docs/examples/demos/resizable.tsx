@@ -927,9 +927,8 @@ export function WorkspaceExample() {
   examples: [
     {
       id: 'handle-variants',
-      title: '分隔把手变体与色相（line / pill / gap + hue）',
-      description:
-        '内置细线（line）、柔和胶囊（pill）与透明画布槽（gap）三种分隔条形态；其中 gap 专为在 --glaze-canvas 画布上无描边分割多张 Glaze Tile 卡片打造，并支持 9 组色相自定义悬停与拖拽高亮色。',
+      title: '把手变体',
+      description: 'ResizableHandle 通过 variant 提供 line、pill、gap 三种形态，hue 设置高亮色相。',
       align: 'start',
       surface: 'canvas',
       render: () => <ResizableVariantsDemo />,
@@ -958,9 +957,8 @@ export function GapTilesExample() {
     },
     {
       id: 'vertical-split',
-      title: '垂直上下分栏（orientation="vertical"）',
-      description:
-        '将 orientation 设为 "vertical" 即可构建上下分栏，ResizableHandle 会自动感应父分组方向并切换为水平分隔把手与上下拖拽光标。',
+      title: '上下分栏',
+      description: '设置 orientation="vertical" 构建上下分栏，分隔把手自动转为水平方向。',
       align: 'start',
       surface: 'canvas',
       render: () => <ResizableVerticalDemo />,
@@ -988,9 +986,8 @@ export function VerticalSplitExample() {
     },
     {
       id: 'collapsible-sidebar',
-      title: '可折叠面板与命令式控制（collapsible + usePanelRef）',
-      description:
-        '为侧栏面板配置 collapsible、collapsedSize 与 minSize，拖过阈值自动折叠为窄图标栏；结合 usePanelRef 与 useGroupRef 可随时以编程方式折叠、展开或重置布局。',
+      title: '可折叠面板',
+      description: 'collapsible 与 collapsedSize 让面板可折叠，usePanelRef、useGroupRef 支持代码控制折叠与重置布局。',
       align: 'start',
       surface: 'canvas',
       render: () => <ResizableCollapsibleDemo />,
@@ -1054,9 +1051,8 @@ export function CollapsibleExample() {
     },
     {
       id: 'snap-sizes',
-      title: '多档位吸附刻度（snapSizes + snapBehavior）',
-      description:
-        '通过 snapSizes 指定固定百分比或像素断点，支持拖拽过程中实时吸附（on-drag）或松手时平滑归位（on-release），非常适合响应式视口预览器。',
+      title: '吸附刻度',
+      description: '通过 snapSizes 设置吸附档位，snapBehavior 选择拖拽中吸附或松手后吸附。',
       align: 'start',
       surface: 'canvas',
       render: () => <ResizableSnapDemo />,
@@ -1090,9 +1086,8 @@ export function SnapViewportExample() {
     },
     {
       id: 'deferred-preview',
-      title: '延迟拖拽预览线（resizePreviewMode="separator"）',
-      description:
-        '当面板内部包含重型图表、拓扑画布或大表格时，开启 resizePreviewMode="separator" 并挂载 ResizableSeparatorOverlay，拖拽期间仅移动轻量预览线，松手后一次性提交布局重排。',
+      title: '拖拽预览线',
+      description: '开启 resizePreviewMode="separator" 并挂载 ResizableSeparatorOverlay，拖拽时仅移动预览线，松手后提交布局。',
       align: 'start',
       surface: 'canvas',
       render: () => <ResizableDeferredPreviewDemo />,
@@ -1128,9 +1123,8 @@ export function DeferredPreviewExample() {
     },
     {
       id: 'layout-persistence',
-      title: '布局持久化记忆（useDefaultLayout）',
-      description:
-        '借助 react-resizable-panels v4 内置的 useDefaultLayout Hook 将分栏比例写入 localStorage，刷新页面后自动还原用户上次拖拽的布局。',
+      title: '布局持久化',
+      description: '使用 useDefaultLayout 将分栏比例存入 localStorage，刷新后自动还原。',
       align: 'start',
       surface: 'canvas',
       // Restores the saved layout from localStorage during render — browser only.
@@ -1168,9 +1162,8 @@ export function PersistedLayoutExample() {
     },
     {
       id: 'mail-workbench',
-      title: '经典收件箱分栏工作台（键盘无障碍）',
-      description:
-        '结合列表与详情面板的常见业务分栏示例。分隔把手原生实现 WAI-ARIA role="separator"，支持 Tab 聚焦、方向键调节、Home/End 跳至极值与双击复位。',
+      title: '收件箱工作台',
+      description: '列表与详情两栏的收件箱布局，分隔把手支持 Tab 聚焦与方向键调节。',
       align: 'start',
       surface: 'canvas',
       render: () => <ResizableMailWorkbenchDemo />,

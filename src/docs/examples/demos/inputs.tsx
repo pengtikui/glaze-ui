@@ -1513,8 +1513,8 @@ export function Example() {
     examples: [
       {
         id: 'sizes',
-        title: '四种尺寸（sm / md / lg / icon）',
-        description: '默认 md 严格遵循 44px 胶囊高度规范，sm 适用于卡片内操作，lg 用于落地页主 CTA。',
+        title: '尺寸',
+        description: '提供 sm / md / lg / icon 四种尺寸，默认 md 为 44px 胶囊高度。',
         minHeight: 150,
         render: () => (
           <div className="flex flex-wrap items-center gap-3">
@@ -1540,8 +1540,8 @@ export function Example() {
       },
       {
         id: 'soft-hues',
-        title: '柔和变体与 9 组色相（soft + hue）',
-        description: 'variant="soft" 支持全部 9 组 Glaze 柔彩色相，自动计算高对比度文字与底色。',
+        title: '柔和变体',
+        description: 'variant="soft" 搭配 hue 可渲染全部 9 组柔彩色相。',
         minHeight: 160,
         render: () => (
           <div className="flex flex-wrap items-center justify-center gap-2">
@@ -1567,8 +1567,8 @@ export function Example() {
       },
       {
         id: 'dark-variants',
-        title: '深色表面变体（dark-surface / dark-on-coral）',
-        description: '在深色釉面聚焦卡上使用 dark-surface 半透明胶囊按钮，在暖珊瑚卡上使用 dark-on-coral。',
+        title: '深色表面',
+        description: '深色卡片上使用 variant="dark-surface"，珊瑚卡片上使用 "dark-on-coral"。',
         surface: 'dark',
         minHeight: 150,
         render: () => (
@@ -1593,8 +1593,8 @@ export function Example() {
       },
       {
         id: 'states-and-render',
-        title: '加载、聚焦禁用与 render 多态链接',
-        description: '支持 Base UI 的 focusableWhenDisabled（加载中保持焦点）以及 render={<a />} 多态渲染（不使用 Radix asChild）。',
+        title: '加载与多态',
+        description: 'focusableWhenDisabled 让加载中的按钮保留焦点，render={<a />} 将按钮渲染为链接。',
         minHeight: 150,
         render: () => <ButtonLoadingDemo />,
         code: `import * as React from 'react'
@@ -1643,8 +1643,8 @@ export function Example() {
     examples: [
       {
         id: 'decorators',
-        title: '前后装饰元素（一键清空 / 密码显隐 / 域名后缀）',
-        description: '组合 leadingIcon 与 trailingElement 打造搜索框、密钥输入与前缀后缀输入控件。',
+        title: '前后装饰',
+        description: '用 leadingIcon 与 trailingElement 实现一键清空、密码显隐与域名后缀。',
         render: () => <InputDecoratorsDemo />,
         code: `import * as React from 'react'
 import { Eye, EyeSlash, MagnifyingGlass, X } from '@phosphor-icons/react'
@@ -1672,8 +1672,8 @@ export function Example() {
       },
       {
         id: 'sizes-and-surface',
-        title: '尺寸规格与画布纯白表面',
-        description: '支持 inputSize="sm" / "md"；置于 --glaze-canvas 画布时使用 surface="white"。',
+        title: '尺寸与表面',
+        description: 'inputSize 提供 sm / md 两种尺寸，置于画布上时使用 surface="white"。',
         surface: 'canvas',
         minHeight: 160,
         render: () => (
@@ -1695,8 +1695,8 @@ export function Example() {
       },
       {
         id: 'disabled-readonly',
-        title: '禁用与只读状态',
-        description: '清晰区分不可交互的 disabled 状态与可选中复制的 readOnly 状态。',
+        title: '禁用与只读',
+        description: 'disabled 不可交互，readOnly 仍可选中并复制内容。',
         minHeight: 150,
         render: () => (
           <div className="flex w-full max-w-sm flex-col gap-3">
@@ -1734,8 +1734,8 @@ export function Example() {
     examples: [
       {
         id: 'scrub-and-controlled',
-        title: '拖拽标签微调（ScrubArea）与受控联动',
-        description: '传入 label 自动启用 Base UI ScrubArea，按住标签左右拖动即可丝滑调整数值。',
+        title: '拖拽微调',
+        description: '传入 label 即启用 ScrubArea，按住标签左右拖动可调整受控数值。',
         render: () => <NumberFieldControlledDemo />,
         code: `import * as React from 'react'
 import { NumberField } from '@/components/ui/number-field'
@@ -1756,8 +1756,8 @@ export function Example() {
       },
       {
         id: 'formatting-steps',
-        title: '小数步长、货币与百分比格式',
-        description: '透传 Intl.NumberFormatOptions（format）与 step / smallStep / largeStep（Alt / Shift 微调）。',
+        title: '格式与步长',
+        description: 'format 透传 Intl.NumberFormatOptions 显示货币与百分比，step / smallStep 控制步长。',
         render: () => (
           <div className="flex w-full max-w-md flex-wrap items-end justify-center gap-4">
             <NumberField
@@ -1803,8 +1803,8 @@ export function Example() {
       },
       {
         id: 'surface-disabled',
-        title: '纯白表面与禁用状态',
-        description: '支持画布背景下的 surface="white" 与 disabled 禁用态。',
+        title: '表面与禁用',
+        description: '画布背景下使用 surface="white"，disabled 锁定数值。',
         surface: 'canvas',
         minHeight: 160,
         render: () => (
@@ -1839,8 +1839,8 @@ export function Example() {
     examples: [
       {
         id: 'controlled-verify',
-        title: '受控输入与自动核验反馈',
-        description: '通过 value 与 onValueChange 监听输入进度，完整输入 6 位后即时校验。',
+        title: '受控校验',
+        description: '通过 value 与 onValueChange 受控，输满 6 位后即时反馈校验结果。',
         render: () => <OTPVerifyDemo />,
         code: `import * as React from 'react'
 import { OTPField } from '@/components/ui/otp-field'
@@ -1857,8 +1857,8 @@ export function Example() {
       },
       {
         id: 'length-and-separator',
-        title: '自定义长度与分隔位置',
-        description: '设置 length={4} separatorAt={0} 生成无分隔 4 位 PIN，或 length={8} separatorAt={4} 用于恢复码。',
+        title: '长度与分隔',
+        description: 'length 设置位数，separatorAt 设置分隔位置，传 0 则不显示分隔。',
         minHeight: 170,
         render: () => (
           <div className="flex flex-col items-center gap-4">
@@ -1879,8 +1879,8 @@ export function Example() {
       },
       {
         id: 'mask-disabled',
-        title: '掩码输入（mask）与禁用态',
-        description: '开启 mask 以圆点隐藏敏感 PIN 码，disabled 用于锁定已提交验证码。',
+        title: '掩码与禁用',
+        description: 'mask 以圆点隐藏输入内容，disabled 锁定已提交的验证码。',
         minHeight: 170,
         render: () => (
           <div className="flex flex-col items-center gap-4">
@@ -1920,8 +1920,8 @@ export function Example() {
     examples: [
       {
         id: 'controlled',
-        title: '受控状态与按钮联动',
-        description: '通过 checked 与 onCheckedChange 控制提交按钮的可用状态。',
+        title: '受控模式',
+        description: '通过 checked 与 onCheckedChange 受控，勾选后才启用提交按钮。',
         render: () => <CheckboxControlledDemo />,
         code: `import * as React from 'react'
 import { Button } from '@/components/ui/button'
@@ -1939,8 +1939,8 @@ export function Example() {
       },
       {
         id: 'disabled-states',
-        title: '禁用态组合',
-        description: '同时支持未选禁用、已选禁用和半选禁用，用于展示只读权限项。',
+        title: '禁用状态',
+        description: 'disabled 可与未选、已选、半选（indeterminate）三种状态组合。',
         minHeight: 160,
         render: () => (
           <div className="flex flex-col gap-2.5">
@@ -1985,8 +1985,8 @@ export function Example() {
     examples: [
       {
         id: 'parent-select-all',
-        title: '父级全选与自动半选（allValues + parent）',
-        description: '参考 Base UI 经典模式：为 CheckboxGroup 传入 allValues 并在顶部复选框添加 parent，自动联动全选与半选态。',
+        title: '全选联动',
+        description: '为 CheckboxGroup 传入 allValues，并给顶部 Checkbox 加 parent，自动联动全选与半选。',
         render: () => <CheckboxGroupParentDemo />,
         code: `import * as React from 'react'
 import { Checkbox } from '@/components/ui/checkbox'
@@ -2011,8 +2011,8 @@ export function Example() {
       },
       {
         id: 'disabled-group',
-        title: '整组禁用与 Fieldset 组合',
-        description: '在 CheckboxGroup 上设置 disabled 一次性禁用组内所有选项。',
+        title: '整组禁用',
+        description: '在 CheckboxGroup 上设置 disabled 禁用全部选项，并用 Fieldset 提供分组标题。',
         minHeight: 170,
         render: () => (
           <Fieldset className="w-full max-w-xs">
@@ -2062,8 +2062,8 @@ export function Example() {
     examples: [
       {
         id: 'card-style',
-        title: '卡片模式（card）',
-        description: '传入 card 属性将 Radio 渲染为 Glaze 圆角选中卡片，选中时自动高亮浅薰衣草底色与边框环。',
+        title: '卡片模式',
+        description: '传入 card 将 Radio 渲染为圆角卡片，选中时高亮底色与边框。',
         render: () => <RadioCardDemo />,
         code: `import * as React from 'react'
 import { Radio } from '@/components/ui/radio'
@@ -2081,8 +2081,8 @@ export function Example() {
       },
       {
         id: 'horizontal-and-disabled',
-        title: '横向排列与禁用选项',
-        description: '通过 className="flex-row" 横向排布选项，单项支持 disabled 属性。',
+        title: '横排与禁用',
+        description: 'RadioGroup 通过 className="flex-row" 横向排列，单个 Radio 可设置 disabled。',
         minHeight: 140,
         render: () => (
           <RadioGroup defaultValue="monthly" className="flex-row flex-wrap gap-5">
@@ -2126,8 +2126,8 @@ export function Example() {
     examples: [
       {
         id: 'cards',
-        title: '受控卡片单选组',
-        description: '在配置面板与计费方案页中结合 Radio card 属性呈现清晰的点击热区。',
+        title: '卡片单选组',
+        description: '通过 value 与 onValueChange 受控，配合 Radio 的 card 属性呈现方案选择。',
         render: () => <RadioCardDemo />,
         code: `import * as React from 'react'
 import { Radio } from '@/components/ui/radio'
@@ -2145,8 +2145,8 @@ export function Example() {
       },
       {
         id: 'with-fieldset',
-        title: '结合 Fieldset 与表单语义',
-        description: '使用 Fieldset + FieldsetLegend 为单选组提供无障碍分组标题。',
+        title: '分组标题',
+        description: '用 Fieldset 与 FieldsetLegend 为单选组提供无障碍分组标题。',
         render: () => (
           <Fieldset className="w-full max-w-sm">
             <FieldsetLegend>默认发布通道</FieldsetLegend>
@@ -2197,8 +2197,8 @@ export function Example() {
     examples: [
       {
         id: 'segmented-labels',
-        title: '三段胶囊与文字标签',
-        description: 'variant="segmented" 提供浅色 / 深色 / 跟随系统三态；showLabels 显示文字，适合放在设置页。',
+        title: '分段与标签',
+        description: 'variant="segmented" 提供浅色、深色、跟随系统三态，showLabels 显示文字标签。',
         minHeight: 150,
         render: () => (
           <div className="flex flex-col items-center gap-4">
@@ -2219,8 +2219,8 @@ export function Example() {
       },
       {
         id: 'use-theme',
-        title: 'useTheme 自定义控件',
-        description: '通过 @/lib/theme 的 useTheme 读取与设置主题偏好；所有实例与其他标签页自动保持同步。',
+        title: '自定义控件',
+        description: '用 @/lib/theme 的 useTheme 读取与设置主题偏好，自建控件与其他实例保持同步。',
         minHeight: 170,
         render: () => <ThemeHookDemo />,
         code: `import { Button } from '@/components/ui/button'
@@ -2247,8 +2247,8 @@ export function Example() {
       },
       {
         id: 'scoped',
-        title: '局部主题作用域',
-        description: '任意容器加上 .dark 或 .light 即可锁定一块区域的主题，适合并排对照或固定深色的展示区。',
+        title: '局部主题',
+        description: '给容器加上 .dark 或 .light 类名，即可锁定该区域的主题。',
         minHeight: 220,
         render: () => (
           <div className="grid w-full max-w-xl grid-cols-2 gap-3">
@@ -2310,8 +2310,8 @@ export function Example() {
     examples: [
       {
         id: 'hues-and-sizes',
-        title: '尺寸与色相主题',
-        description: '支持 sm / md 两种尺寸，以及全部 9 组柔彩与 ink 深墨色相。',
+        title: '尺寸与色相',
+        description: 'size 提供 sm / md 两种尺寸，hue 切换柔彩或 ink 色相。',
         minHeight: 160,
         render: () => (
           <div className="flex flex-col items-center gap-4">
@@ -2349,8 +2349,8 @@ export function Example() {
       },
       {
         id: 'settings-list',
-        title: '设置项列表卡片',
-        description: '将 Switch 包裹在柔灰圆角行内，点击整行即可切换状态，常用于系统偏好设置。',
+        title: '设置列表',
+        description: '用 label 包裹整行与 Switch，点击行内任意位置即可切换。',
         render: () => <SwitchSettingsListDemo />,
         code: `import * as React from 'react'
 import { Switch } from '@/components/ui/switch'
@@ -2391,8 +2391,8 @@ export function Example() {
     examples: [
       {
         id: 'live-preview',
-        title: '受控实时联动与步长（step）',
-        description: '结合 min / max / step 实时驱动视觉参数预览。',
+        title: '实时联动',
+        description: '通过 value 与 onValueChange 受控，配合 min / max / step 实时驱动圆角预览。',
         render: () => <SliderInteractiveRadiusDemo />,
         code: `import * as React from 'react'
 import { Slider } from '@/components/ui/slider'
@@ -2415,8 +2415,8 @@ export function Example() {
       },
       {
         id: 'hues-and-disabled',
-        title: '色相主题、隐藏数值与禁用态',
-        description: '支持多种色相，可通过 showValue={false} 隐藏右上角数值或通过 disabled 禁用拖动。',
+        title: '色相与禁用',
+        description: 'hue 切换色相，showValue={false} 隐藏数值，disabled 禁止拖动。',
         render: () => (
           <div className="flex w-full max-w-sm flex-col gap-4">
             <Slider defaultValue={82} label="薄荷主题" unit="%" hue="mint" />
@@ -2457,8 +2457,8 @@ export function Example() {
     examples: [
       {
         id: 'controlled-states',
-        title: '受控状态与动态图标反馈',
-        description: '结合 pressed 与 onPressedChange 动态切换图标字重、文案及紧凑 sm 尺寸。',
+        title: '受控模式',
+        description: '通过 pressed 与 onPressedChange 受控，随按下状态切换图标与文案。',
         minHeight: 150,
         render: () => <ToggleControlledDemo />,
         code: `import * as React from 'react'
@@ -2478,7 +2478,7 @@ export function Example() {
       {
         id: 'disabled',
         title: '禁用状态',
-        description: '禁用后自动移除按压缩放并降低不透明度。',
+        description: '设置 disabled 后不可点击，未激活与已激活两种状态均可禁用。',
         minHeight: 140,
         render: () => (
           <div className="flex items-center gap-3">
@@ -2526,8 +2526,8 @@ export function Example() {
     examples: [
       {
         id: 'multiple',
-        title: '多选模式（multiple）',
-        description: '设置 multiple 允许同时激活多个切换按钮，非常适合富文本格式或标签组合筛选。',
+        title: '多选模式',
+        description: '设置 multiple 后可同时激活多个 Toggle，适合富文本格式工具栏。',
         minHeight: 160,
         render: () => <ToggleGroupMultipleDemo />,
         code: `import * as React from 'react'
@@ -2548,8 +2548,8 @@ export function Example() {
       },
       {
         id: 'text-and-disabled',
-        title: '文本选项与禁用状态',
-        description: '支持纯文字紧凑按钮组，可单独禁用某项或禁用整组。',
+        title: '文本与禁用',
+        description: '用纯文字 Toggle 组成紧凑的时间范围切换，单项可设置 disabled。',
         minHeight: 150,
         render: () => (
           <div className="flex flex-wrap items-center gap-4">
@@ -2605,8 +2605,8 @@ export function Example() {
     examples: [
       {
         id: 'validation-errors',
-        title: '约束校验与 FieldError 匹配',
-        description: '结合 FieldError 的 match 属性按原生 ValidityState 精确展示不同错误提示。',
+        title: '约束校验',
+        description: 'FieldError 的 match 对应原生 ValidityState，失焦校验后按错误类型显示提示。',
         render: () => <FieldValidationDemo />,
         code: `import { Button } from '@/components/ui/button'
 import { Field, FieldDescription, FieldError, FieldLabel } from '@/components/ui/field'
@@ -2629,8 +2629,8 @@ export function Example() {
       },
       {
         id: 'disabled-and-invalid',
-        title: '禁用字段与手动标记无效状态',
-        description: '在 Field 上设置 disabled 会自动同步给内部控件；invalid={true} 可强制显示 FieldError。',
+        title: '禁用与无效',
+        description: 'Field 的 disabled 会同步到内部控件，invalid 强制显示 FieldError。',
         render: () => (
           <div className="flex w-full max-w-sm flex-col gap-4">
             <Field name="org" disabled>
@@ -2704,8 +2704,8 @@ export function Example() {
     examples: [
       {
         id: 'multi-field-group',
-        title: '表单区块分组',
-        description: '将多个相关联的 Field 组合在一个 Fieldset 内，自动拥有柔和圆角面板与语义化 legend。',
+        title: '字段分组',
+        description: '用 Fieldset 包裹多个相关 Field，由 FieldsetLegend 提供分组标题。',
         render: () => (
           <Fieldset className="w-full max-w-md">
             <FieldsetLegend>TLS 证书配置</FieldsetLegend>
@@ -2741,8 +2741,8 @@ export function Example() {
       },
       {
         id: 'disabled-fieldset',
-        title: '整组禁用（disabled）',
-        description: '为 Fieldset 传入 disabled，一键禁用分组内的所有输入框与开关。',
+        title: '整组禁用',
+        description: '为 Fieldset 传入 disabled，一次禁用组内所有输入框与开关。',
         render: () => (
           <Fieldset disabled className="w-full max-w-md opacity-70">
             <FieldsetLegend>企业版专属配额（未开通）</FieldsetLegend>
@@ -2834,8 +2834,8 @@ export function Example() {
     examples: [
       {
         id: 'async-field-debounce',
-        title: '字段级防抖异步校验（onChangeAsync + AbortSignal）',
-        description: '配置 onChangeAsyncDebounceMs 实现输入防抖与自动取消过期请求；校验期间 FormMessage 通过 validatingText 显示加载提示，全部通过前由 FormSubmit disableWhenInvalid 拦截提交。',
+        title: '异步校验',
+        description: 'onChangeAsync 配合 onChangeAsyncDebounceMs 防抖查重，并用 AbortSignal 丢弃过期请求。',
         render: () => <FormAsyncDebounceDemo />,
         code: `import {
   Form,
@@ -2896,8 +2896,8 @@ export function Example() {
       },
       {
         id: 'linked-fields',
-        title: '跨字段联动校验（onChangeListenTo）',
-        description: '通过 onChangeListenTo 监听关联字段变更，无需手写 useEffect 即可在修改主密码时自动重跑确认密码校验。',
+        title: '联动校验',
+        description: '确认密码通过 onChangeListenTo 监听密码字段，密码变更时自动重新校验。',
         render: () => <FormLinkedFieldsDemo />,
         code: `import {
   Form,
@@ -2973,8 +2973,8 @@ export function Example() {
       },
       {
         id: 'dynamic-array',
-        title: '动态数组字段（mode="array"）',
-        description: '使用 mode="array" 声明数组字段，内置 pushValue、removeValue、swapValues 操作与强类型索引路径 env[i].key 逐项校验。',
+        title: '数组字段',
+        description: 'mode="array" 声明数组字段，用 pushValue / removeValue / swapValues 增删与排序，并逐项校验。',
         render: () => <FormDynamicArrayDemo />,
         code: `import { Plus, Trash } from '@phosphor-icons/react'
 import { Button } from '@/components/ui/button'
@@ -3058,8 +3058,8 @@ export function Example() {
       },
       {
         id: 'nested-and-listeners',
-        title: '嵌套对象路径与字段联动副作用（DeepKeys + listeners）',
-        description: '支持 compute.preset、network.host 等深度嵌套字段路径；借助 listeners.onChange 在切换模板时自动更新 NumberField 副本数与 Switch 弹性伸缩开关。',
+        title: '嵌套与联动',
+        description: '字段名支持 compute.preset 等嵌套路径（DeepKeys），listeners.onChange 在切换模板时同步其他字段。',
         render: () => <FormNestedListenersDemo />,
         code: `import { Fieldset, FieldsetLegend } from '@/components/ui/fieldset'
 import { Form, FormItem, FormLabel, FormSubmit, useForm } from '@/components/ui/form'
@@ -3137,8 +3137,8 @@ export function Example() {
       },
       {
         id: 'revalidate-logic',
-        title: '动态校验策略与条件字段（revalidateLogic + FormSubscribe）',
-        description: '通过 revalidateLogic({ mode: "submit", modeAfterSubmission: "change" }) 实现“首次提交前不打扰，提交失败后实时重校验”的渐进式体验，并搭配 FormSubscribe 按所选通道条件渲染不同输入项。',
+        title: '动态校验',
+        description: 'revalidateLogic 让校验在首次提交后转为实时触发，FormSubscribe 按所选通道渲染条件字段。',
         render: () => <FormRevalidateLogicDemo />,
         code: `import {
   Form,
@@ -3231,8 +3231,8 @@ export function Example() {
       },
       {
         id: 'server-errors',
-        title: '异步校验与服务端错误映射（onSubmitAsync）',
-        description: '利用 TanStack Form 的 onSubmitAsync 返回 { form, fields } 错误对象，同时在顶部 FormErrors 与对应字段 FormMessage 精准展示错误，FormSubmit 自动切换提交加载态。',
+        title: '服务端错误',
+        description: 'onSubmitAsync 返回 { form, fields } 错误，分别显示在 FormErrors 与字段的 FormMessage 中。',
         render: () => <FormServerErrorsDemo />,
         code: `import {
   Form,
@@ -3289,8 +3289,8 @@ export function Example() {
       },
       {
         id: 'submit-meta',
-        title: '多操作提交元数据与配置复用（formOptions + onSubmitMeta）',
-        description: '通过 formOptions 声明可复用表单配置与 onSubmitMeta 类型，同一个表单可支持「发布上线」与「保存草稿」等不同提交意图。',
+        title: '提交元数据',
+        description: 'formOptions 复用表单配置，onSubmitMeta 区分发布上线与保存草稿两种提交意图。',
         render: () => <FormSubmitMetaDemo />,
         code: `import { Button } from '@/components/ui/button'
 import {
@@ -3366,8 +3366,8 @@ export function Example() {
       },
       {
         id: 'complete-form',
-        title: '综合配置表单（多控件、重置与状态订阅）',
-        description: '搭配原封不动的 Glaze Input、Select、Textarea 与 Checkbox，结合 FormSubmit、FormReset 与 FormSubscribe 实现细粒度脏状态追踪。',
+        title: '综合表单',
+        description: '组合 Input、Select、Textarea 与 Checkbox，用 FormReset 重置、FormSubscribe 订阅脏状态。',
         render: () => <FormCompleteDemo />,
         code: `import { Checkbox } from '@/components/ui/checkbox'
 import {

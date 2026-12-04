@@ -637,8 +637,8 @@ export function Example() {
     examples: [
       {
         id: 'icons-and-badges',
-        title: '带图标与计数徽标',
-        description: '在 TabsTrigger 内自由组合 Phosphor 图标与 CountBadge，滑块指示器自动测量实际宽度。',
+        title: '图标与徽标',
+        description: '在 TabsTrigger 内组合图标与 CountBadge。',
         render: () => (
           <Tabs defaultValue="activity" className="w-full max-w-lg">
             <TabsList>
@@ -693,8 +693,8 @@ export function Example() {
       },
       {
         id: 'controlled',
-        title: '受控模式与外部切换',
-        description: '通过 value 与 onValueChange 实现编程式切换，常用于向导步骤或快捷跳转。',
+        title: '受控切换',
+        description: '通过 value 与 onValueChange 受控，用外部按钮切换当前标签。',
         render: () => <TabsControlledDemo />,
         code: `import * as React from 'react'
 import { Button } from '@/components/ui/button'
@@ -719,8 +719,8 @@ export function Example() {
       },
       {
         id: 'disabled-tab',
-        title: '禁用单个选项',
-        description: '为指定 TabsTrigger 传入 disabled，键盘左右方向键会自动跳过禁用项。',
+        title: '禁用选项',
+        description: '为 TabsTrigger 传入 disabled 禁用单个标签。',
         minHeight: 160,
         render: () => (
           <Tabs defaultValue="code" className="w-full max-w-md">
@@ -799,8 +799,8 @@ export function Example() {
     examples: [
       {
         id: 'multiple-controlled',
-        title: '多项同时展开与受控切换（multiple）',
-        description: '设置 multiple 允许同时打开多个面板，并结合 value / onValueChange 实现全部展开或一键收起。',
+        title: '多项展开',
+        description: '设置 multiple 允许同时展开多项，配合 value 与 onValueChange 一键全部展开或收起。',
         render: () => <AccordionControlledDemo />,
         code: `import * as React from 'react'
 import { Accordion, AccordionItem } from '@/components/ui/accordion'
@@ -827,8 +827,8 @@ export function Example() {
       },
       {
         id: 'rich-subtitle',
-        title: '副标题与富状态内容',
-        description: 'AccordionItem 支持 subtitle 辅助说明，面板内可嵌入状态标签与操作按钮。',
+        title: '副标题与富内容',
+        description: '通过 subtitle 添加辅助说明，面板内可嵌入 StatusPill、HueTag 等组件。',
         render: () => (
           <div className="w-full max-w-md">
             <Accordion defaultValue={['node-1']}>
@@ -900,8 +900,8 @@ export function Example() {
     examples: [
       {
         id: 'stacked-panels',
-        title: '多个独立折叠面板',
-        description: '与手风琴不同，多个 Collapsible 彼此独立，适合日志详情、环境变量等按需展开区块。',
+        title: '独立面板',
+        description: '多个 Collapsible 各自展开收起、互不影响，badge 可展示计数或状态。',
         render: () => (
           <div className="flex w-full max-w-md flex-col gap-2.5">
             <Collapsible title="环境变量清单" badge={<CountBadge count={4} hue="sky" />}>
@@ -934,8 +934,8 @@ export function Example() {
       },
       {
         id: 'code-details',
-        title: '配置明细与日志折叠',
-        description: '默认收起冗长的配置或诊断日志，保持主界面清爽并在点击时平滑展开高度。',
+        title: '配置明细',
+        description: '默认收起较长的配置代码，点击标题后展开查看。',
         render: () => (
           <div className="w-full max-w-md">
             <Collapsible
@@ -999,8 +999,8 @@ export function Example() {
     examples: [
       {
         id: 'rich-editor',
-        title: '组合 ToggleGroup 与 Select',
-        description: '参考 Base UI 编辑器工具栏范式，在 Toolbar 中组合多选切换、对齐组与字号下拉选择，统一支持方向键 roving tabindex。',
+        title: '编辑器工具栏',
+        description: '在 Toolbar 中组合多选与单选 ToggleGroup 以及字号 Select。',
         render: () => <ToolbarRichDemo />,
         code: `import * as React from 'react'
 import { TextAlignLeft, TextAlignCenter, TextB, TextItalic } from '@phosphor-icons/react'
@@ -1032,8 +1032,8 @@ export function Example() {
       },
       {
         id: 'disabled-items',
-        title: '禁用单项与操作分组',
-        description: '使用 ToolbarGroup 逻辑分组，禁用按钮会自动跳过键盘焦点循环。',
+        title: '分组与禁用',
+        description: '用 ToolbarGroup 与 ToolbarSeparator 划分操作组，disabled 禁用单个按钮。',
         minHeight: 150,
         render: () => (
           <Toolbar>
@@ -1101,8 +1101,8 @@ export function Example() {
     examples: [
       {
         id: 'horizontal-gallery',
-        title: '横向卡片滚动画廊',
-        description: '配合横向 flex 容器呈现平滑的水平滚动条，适用于时间轴或紧凑色卡陈列。',
+        title: '横向滚动',
+        description: '内容宽度超出容器时显示水平滚动条，适合横向卡片列表。',
         render: () => (
           <ScrollArea className="w-full max-w-lg rounded-[18px] bg-glaze-n25 p-4">
             <div className="flex w-max gap-3 pb-1">
@@ -1137,8 +1137,8 @@ export function Example() {
       },
       {
         id: 'both-axes',
-        title: '双向滚动宽表预览',
-        description: '同时溢出宽高时自动展示纵横双轴柔和滚动条，避免破坏外层卡片圆角。',
+        title: '双向滚动',
+        description: '内容同时超出宽高时显示纵横两条滚动条，适合宽表预览。',
         render: () => (
           <ScrollArea className="h-44 w-full max-w-lg rounded-[18px] bg-glaze-n25 p-3">
             <div className="w-[640px] rounded-[12px] bg-glaze-n0 p-3 text-[12px]">
@@ -1210,8 +1210,8 @@ export function Example() {
     examples: [
       {
         id: 'card-sections',
-        title: '卡片内信息分层',
-        description: '在无描边卡片内部使用水平与垂直 Separator 划分标题、正文和底部指标栏。',
+        title: '卡片分层',
+        description: '在卡片内用水平与垂直 Separator 划分标题、正文与指标栏。',
         surface: 'canvas',
         render: () => (
           <Tile tone="white" className="w-full max-w-sm">
@@ -1249,8 +1249,8 @@ export function Example() {
       },
       {
         id: 'action-bar',
-        title: '操作栏竖向分隔（orientation="vertical"）',
-        description: '在按钮组、筛选条件或统计摘要之间使用垂直分隔线建立清晰分组。',
+        title: '操作栏分隔',
+        description: '通过 orientation="vertical" 在操作栏的统计项与按钮之间添加垂直分隔线。',
         minHeight: 140,
         render: () => (
           <div className="flex h-10 items-center gap-3 rounded-full bg-glaze-n25 px-4">
@@ -1304,8 +1304,8 @@ export function Example() {
     examples: [
       {
         id: 'multi-components-rtl',
-        title: '多组件 RTL 镜像适配',
-        description: 'DirectionProvider 会同步通知内部所有 Base UI 控件（Tabs、Input、Progress、Slider 等）切换方向与键盘左右导航逻辑。',
+        title: 'RTL 适配',
+        description: '切换 direction 后，内部的 Tabs、Input、Progress 同步镜像为 RTL。',
         render: () => <DirectionMultiComponentsDemo />,
         code: `import { DirectionProvider } from '@/components/ui/direction-provider'
 import { Input } from '@/components/ui/input'
@@ -1331,8 +1331,8 @@ export function Example() {
       },
       {
         id: 'side-by-side-override',
-        title: '局部嵌套方向对比（LTR vs RTL）',
-        description: '支持在同一页面内局部嵌套 DirectionProvider，并排对比左右阅读方向表现。',
+        title: '方向对比',
+        description: '并排使用两个 DirectionProvider，对比 Slider 在 LTR 与 RTL 下的表现。',
         align: 'start',
         render: () => (
           <div className="grid w-full grid-cols-1 gap-4 sm:grid-cols-2">
@@ -1475,8 +1475,8 @@ export function Example() {
     examples: [
       {
         id: 'density-variants',
-        title: '密度上下文（compact / comfortable / spacious）',
-        description: '在根组件 Table 上指定 density，所有 TableHead 与 TableCell 自动通过 Context 同步内边距。',
+        title: '密度切换',
+        description: '在 Table 上设置 density 为 compact、comfortable 或 spacious，统一调整单元格内边距。',
         align: 'start',
         render: () => <TableDensityDemo />,
         code: `import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table'
@@ -1546,8 +1546,8 @@ export function Example() {
     examples: [
       {
         id: 'compact-embedded',
-        title: '精简嵌入式模式（embedded + 斑马纹）',
-        description: '开启 embedded 去掉外层 Tile 容器，关闭分页和搜索，适合嵌入抽屉、弹窗或仪表盘卡片内部。',
+        title: '精简嵌入',
+        description: '开启 embedded 去掉外层容器，配合 striped 斑马纹并关闭搜索与分页，适合嵌入卡片或弹窗。',
         align: 'start',
         render: () => (
           <div className="w-full">
@@ -1649,8 +1649,8 @@ export function AppShell() {
     examples: [
       {
         id: 'variants-and-collapsible',
-        title: '布局变体与收起模式（floating / sidebar / inset）',
-        description: '支持悬浮釉面卡（floating）、贴边白栏（sidebar）与内嵌白画布（inset），并可切换图标栏收起或完全隐藏。',
+        title: '变体与收起',
+        description: '通过 variant 切换 floating、sidebar、inset 布局，collapsible 设置收起为图标栏或完全隐藏。',
         align: 'start',
         surface: 'canvas',
         render: () => <SidebarVariantsDemo />,

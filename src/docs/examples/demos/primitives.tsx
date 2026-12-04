@@ -218,8 +218,8 @@ export function Example() {
     examples: [
       {
         id: 'tile-sizes',
-        title: '五种标准占格组合（s / w / t / l / f）',
-        description: '搭配 Tile 的 size 属性，快速构建经典 4 列 Bento 仪表盘骨架。',
+        title: '占格尺寸',
+        description: 'Tile 的 size 支持 s / w / t / l / f 五种占格，可拼出 4 列 Bento 布局。',
         align: 'start',
         surface: 'canvas',
         render: () => (
@@ -266,8 +266,8 @@ export function Example() {
       },
       {
         id: 'force-cols',
-        title: '固定列数（forceCols）',
-        description: '通过 forceCols 强制锁定 2 列或 1 列布局，适用于侧边栏抽屉或嵌套子面板。',
+        title: '固定列数',
+        description: 'forceCols={2} 将栅格锁定为 2 列，适合侧边栏或嵌套子面板。',
         align: 'start',
         surface: 'canvas',
         render: () => (
@@ -325,8 +325,8 @@ export function Example() {
     examples: [
       {
         id: 'pastel-hues',
-        title: '9 组柔彩色相',
-        description: '所有柔彩卡片均遵循无描边、无阴影原则，依靠色块底色与画布形成柔和层次。',
+        title: '柔彩色相',
+        description: 'tone 可取 9 组柔彩色相，卡片无描边、无阴影。',
         align: 'start',
         surface: 'canvas',
         render: () => (
@@ -357,8 +357,8 @@ export function Example() {
       },
       {
         id: 'dark-tones',
-        title: '4 组深色聚焦卡',
-        description: '仪表盘中建议最多放置 1–2 张深色聚焦卡（sky-dark / lilac-dark / aqua-dark / ink）用于视觉锚点。',
+        title: '深色聚焦卡',
+        description: 'tone 取 sky-dark / lilac-dark / aqua-dark / ink，用作仪表盘的视觉锚点。',
         align: 'start',
         surface: 'canvas',
         render: () => (
@@ -386,8 +386,8 @@ export function Example() {
       },
       {
         id: 'interactive-and-context',
-        title: '链接卡片、内边距与 useTileTheme 上下文',
-        description: '传入 href 自动渲染为可点击链接卡片；子组件可通过 useTileTheme() 自动同步当前卡片的配色与深浅状态。',
+        title: '链接与上下文',
+        description: '传入 href 后点击卡片在新标签页打开链接，子组件用 useTileTheme() 读取当前卡片配色。',
         align: 'start',
         surface: 'canvas',
         render: () => (
@@ -462,8 +462,8 @@ export function Example() {
     examples: [
       {
         id: 'sizes',
-        title: '紧凑与标准尺寸',
-        description: '通过 size="sm" 适配表格行或密集列表，默认 size="md" 用于卡片标题与详情页。',
+        title: '尺寸',
+        description: 'size="sm" 用于表格行与密集列表，默认 "md" 用于卡片标题与详情页。',
         minHeight: 150,
         render: () => (
           <div className="flex flex-col items-center gap-4">
@@ -494,8 +494,8 @@ export function Example() {
       },
       {
         id: 'without-dot',
-        title: '纯文本模式与默认语义文案',
-        description: '设置 showDot={false} 隐藏前置圆点；省略 label 时自动使用语义预设文案。',
+        title: '圆点与文案',
+        description: 'showDot={false} 隐藏前置圆点，省略 label 时显示状态的预设文案。',
         minHeight: 150,
         render: () => (
           <div className="flex flex-wrap items-center gap-2.5">
@@ -547,8 +547,8 @@ export function Example() {
     examples: [
       {
         id: 'tones',
-        title: '三种填充风格（soft / solid / neutral）',
-        description: 'soft 用于柔彩辅助标签，solid 用于高强调焦点标识，neutral 用于低干扰元信息。',
+        title: '填充风格',
+        description: 'tone 提供 soft / solid / neutral 三种填充，分别用于辅助标签、强调标识与元信息。',
         minHeight: 160,
         render: () => (
           <div className="flex flex-col items-center gap-3">
@@ -583,8 +583,8 @@ export function Example() {
       },
       {
         id: 'sizes',
-        title: '三级尺寸（xs / sm / md）',
-        description: '根据所在容器密度选择 xs、sm 或 md 尺寸。',
+        title: '尺寸',
+        description: 'size 提供 xs / sm / md 三级，按容器密度选择。',
         minHeight: 140,
         render: () => (
           <div className="flex flex-wrap items-center gap-3">
@@ -629,8 +629,8 @@ export function Example() {
     examples: [
       {
         id: 'modes',
-        title: '三种动效模式（static / ripple / blink）',
-        description: 'static 静态展示，ripple 脉冲水波扩散，blink 柔和呼吸闪烁，适用于实时监控节点。',
+        title: '动效模式',
+        description: 'mode 提供 static 静态、ripple 波纹扩散、blink 闪烁三种动效。',
         minHeight: 150,
         render: () => (
           <div className="flex flex-wrap items-center gap-8">
@@ -662,8 +662,8 @@ export function Example() {
       },
       {
         id: 'sizes-and-color',
-        title: '尺寸规格与自定义颜色',
-        description: '支持预设 sm / md / lg 或精确像素值，并可通过 color 覆盖语义色。',
+        title: '尺寸与颜色',
+        description: 'size 支持 sm / md / lg 或像素数值，color 可覆盖语义色。',
         minHeight: 150,
         render: () => (
           <div className="flex flex-wrap items-center gap-6">
@@ -728,8 +728,8 @@ export function Example() {
     examples: [
       {
         id: 'interactive-counter',
-        title: '动态更新与 99+ 溢出展示',
-        description: '结合 React 状态动态增减计数，超过阈值时优雅展示字符串 99+。',
+        title: '动态计数',
+        description: 'count 随状态增减，超过 99 时由调用方传入字符串 "99+"。',
         minHeight: 150,
         render: () => <CountBadgeInteractiveDemo />,
         code: `import * as React from 'react'
@@ -748,8 +748,8 @@ export function Example() {
       },
       {
         id: 'in-navigation',
-        title: '附着于列表项与按钮',
-        description: '常用于侧边栏导航、通知按钮及待处理工单数量标注。',
+        title: '列表标注',
+        description: '置于列表项右侧标注数量，并用 hue 区分类别。',
         minHeight: 160,
         render: () => (
           <div className="flex w-full max-w-xs flex-col gap-1.5">
@@ -803,8 +803,8 @@ export function Example() {
     examples: [
       {
         id: 'sizes-and-radius',
-        title: '尺寸规格与圆角形态',
-        description: '支持 sm / md / lg / xl 四级尺寸，以及 icon（微圆角）、app（应用圆角）和 full（正圆）三种形态。',
+        title: '尺寸与圆角',
+        description: 'size 提供 sm / md / lg / xl 四级，radius 提供 icon / app / full 三种圆角。',
         minHeight: 170,
         render: () => (
           <div className="flex flex-col items-center gap-5">
@@ -836,8 +836,8 @@ export function Example() {
       },
       {
         id: 'badges-and-dark',
-        title: '数字角标与深色毛玻璃变体',
-        description: '传入 badge 在右上角展示数字红点；dark 与 dark-glass 专为深色釉面卡片打造。',
+        title: '角标与深色',
+        description: 'badge 在右上角显示数字角标，hue="dark" 与 "dark-glass" 用于深色卡片。',
         surface: 'dark',
         minHeight: 160,
         render: () => (
@@ -891,8 +891,8 @@ export function Example() {
     examples: [
       {
         id: 'white-surface',
-        title: '画布上的纯白表面（surface="white"）',
-        description: '当 Textarea 直接置于 --glaze-canvas 画布或柔彩背景上时，使用 surface="white" 保持清晰反差。',
+        title: '纯白表面',
+        description: '置于画布或柔彩背景上时，使用 surface="white" 保持反差。',
         surface: 'canvas',
         minHeight: 170,
         render: () => (
@@ -908,8 +908,8 @@ export function Example() {
       },
       {
         id: 'controlled-counter',
-        title: '受控输入与字数统计',
-        description: '结合 value 与 onChange 实时统计剩余字数并在临近上限时给出提示。',
+        title: '字数统计',
+        description: '通过 value 与 onChange 受控，实时显示字数并在接近 maxLength 时高亮。',
         render: () => <TextareaControlledDemo />,
         code: `import * as React from 'react'
 import { Textarea } from '@/components/ui/textarea'
@@ -926,8 +926,8 @@ export function Example() {
       },
       {
         id: 'disabled-readonly',
-        title: '禁用与只读状态',
-        description: '原生支持 disabled 与 readOnly 属性，保持可访问焦点与柔和视觉降权。',
+        title: '禁用与只读',
+        description: 'disabled 禁止编辑，readOnly 仍可选中并复制内容。',
         minHeight: 170,
         render: () => (
           <div className="grid w-full max-w-lg grid-cols-1 gap-3 sm:grid-cols-2">
@@ -973,8 +973,8 @@ export function Example() {
     examples: [
       {
         id: 'icons-and-badges',
-        title: '带图标与数量徽标',
-        description: '选项支持 icon 与 badge 字段，适用于视图切换或状态过滤栏。',
+        title: '图标与徽标',
+        description: 'options 的每一项可设置 icon 与 badge，适合视图切换与状态筛选。',
         minHeight: 160,
         render: () => <SegmentedIconsDemo />,
         code: `import * as React from 'react'
@@ -998,8 +998,8 @@ export function Example() {
       },
       {
         id: 'sizes',
-        title: '紧凑与标准尺寸',
-        description: '卡片标题栏中推荐使用 size="sm"，页面顶部筛选栏推荐使用默认 size="md"。',
+        title: '尺寸',
+        description: 'size="sm" 适合卡片标题栏，默认 "md" 适合页面顶部筛选栏。',
         minHeight: 170,
         render: () => <SegmentedSizesDemo />,
         code: `import * as React from 'react'
@@ -1022,8 +1022,8 @@ export function Example() {
       },
       {
         id: 'dark-mode',
-        title: '深色卡片适配（dark）',
-        description: '在 sky-dark、lilac-dark、ink 等深色釉面卡片中传入 dark 自动切换半透明毛玻璃轨道。',
+        title: '深色适配',
+        description: '在深色卡片中传入 dark，轨道切换为半透明样式。',
         surface: 'dark',
         minHeight: 150,
         render: () => <SegmentedDarkDemo />,
@@ -1084,8 +1084,8 @@ export function Example() {
     examples: [
       {
         id: 'surfaces-and-sizes',
-        title: '四种底托与尺寸阶梯',
-        description: '支持 soft（柔灰 N25）、tinted（柔彩 50）、circle（全圆）与 none（无底托），均无描边无阴影。',
+        title: '底托样式',
+        description: 'surface 提供 soft / tinted / circle / none 四种底托，均无描边、无阴影。',
         minHeight: 170,
         render: () => (
           <div className="flex flex-wrap items-center justify-center gap-5">
@@ -1123,8 +1123,8 @@ export function Example() {
       },
       {
         id: 'dark-tile-adaptation',
-        title: '深色卡片上下文自适应',
-        description: '放进 ink / sky-dark / lilac-dark 等深色 <Tile> 后，自动通过 TileContext 切换高对比双阶与半透柔底。',
+        title: '深色自适应',
+        description: '置于 ink、sky-dark 等深色 Tile 内时，通过 TileContext 自动切换为高对比配色。',
         minHeight: 180,
         render: () => (
           <div className="grid w-full max-w-xl grid-cols-1 gap-3 sm:grid-cols-2">
