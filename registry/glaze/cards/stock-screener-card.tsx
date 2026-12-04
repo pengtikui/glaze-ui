@@ -1,0 +1,220 @@
+import * as React from 'react'
+import {
+  createGlazeColumnHelper,
+  DataTable,
+  type DataTableColumnDef,
+} from '@/components/ui/data-table'
+import { HueTag } from '@/components/ui/hue-tag'
+import { SparkChart } from '@/components/ui/spark-chart'
+import { StatusPill } from '@/components/ui/status-pill'
+import { Tile } from '@/components/ui/tile'
+import type { Hue, TileTone } from '@/lib/tokens'
+
+export interface ScreenerStock {
+  symbol: string
+  name: string
+  /** Sector / board name; also drives the tag colour and the quick filter tabs. */
+  sector: string
+  price: number
+  /** Signed percentage change (e.g. `2.35` → `+2.35%`). */
+  changePct: number
+  /** Pre-formatted volume, e.g. `3.28万手`. */
+  volume: string
+  /** Pre-formatted market cap, e.g. `2.12万亿`. */
+  marketCap: string
+  /** Price / earnings ratio; `null` renders a dash (loss-making). */
+  pe: number | null
+  /** Recent closes for the 7-day sparkline. */
+  points: number[]
+}
+
+export interface StockScreenerCardProps {
+  title: string
+  subtitle?: string
+  stocks: ScreenerStock[]
+  /** Makes rows clickable and reports the stock symbol. */
+  onSelect?: (symbol: string) => void
+  /** Rows per page; pagination appears once there are more stocks (default 8). */
+  pageSize?: number
+  /** Decimal places for the price column (default 2). */
+  precision?: number
+  /** White and pastel tones are supported; the table primitive is not designed for deep tones. */
+  tone?: TileTone
+}
+
+// Mint / coral are reserved for the rise / fall convention, so sectors cycle through the rest.
+const SECTOR_HUES: Hue[] = ['periwinkle', 'aqua', 'peach', 'lilac', 'sky', 'rose', 'lemon']
+const MAX_SECTOR_TABS = 6
+
+const columnHelper = createGlazeColumnHelper<ScreenerStock>()
+
+/** SparkChart's value axis starts at zero; rebase to the series' own range so the trend stays readable. */
+function rebase(points: number[]) {
+  if (points.length === 0) return points
+  const min = Math.min(...points)
+  const pad = (Math.max(...points) - min) * 0.08
+  return points.map((p) => p - min + pad)
+}
+
+export function StockScreenerCard({
+  title,
+  subtitle,
+  stocks,
+  onSelect,
+  pageSize = 8,
+  precision = 2,
+  tone = 'white',
+}: StockScreenerCardProps) {
+  const sectors = React.useMemo(
+    () => Array.from(new Set(stocks.map((s) => s.sector))),
+    [stocks],
+  )
+
+  const columns = React.useMemo(
+    () =>
+      [
+        columnHelper.accessor((row) => `${row.symbol} ${row.name}`, {
+          id: 'symbol',
+          header: '代码 / 名称',
+          meta: { label: '代码 / 名称' },
+          cell: (ctx) => (
+            <span className="flex min-w-28 flex-col">
+              <span className="font-glaze-mono text-[13px] font-bold text-glaze-n900">
+                {ctx.row.original.symbol}
+              </span>
+              <span className="text-[12px] text-glaze-n600">{ctx.row.original.name}</span>
+            </span>
+          ),
+        }),
+        columnHelper.accessor('sector', {
+          header: '板块',
+          meta: { label: '板块' },
+          filterFn: 'equalsString',
+          enableSorting: false,
+          cell: (ctx) => {
+            const index = Math.max(0, sectors.indexOf(ctx.getValue()))
+            return (
+              <HueTag hue={SECTOR_HUES[index % SECTOR_HUES.length]} size="sm">
+                {ctx.getValue()}
+              </HueTag>
+            )
+          },
+        }),
+        columnHelper.accessor('price', {
+          header: '现价',
+          meta: { label: '现价', numeric: true },
+          enableGlobalFilter: false,
+          cell: (ctx) => (
+            <span className="font-semibold text-glaze-n900">
+              {ctx.getValue().toLocaleString('en-US', {
+                minimumFractionDigits: precision,
+                maximumFractionDigits: precision,
+              })}
+            </span>
+          ),
+        }),
+        columnHelper.accessor('changePct', {
+          header: '涨跌幅',
+          meta: { label: '涨跌幅', numeric: true },
+          enableGlobalFilter: false,
+          cell: (ctx) => {
+            const pct = ctx.getValue()
+            return (
+              <StatusPill
+                status={pct > 0 ? 'normal' : pct < 0 ? 'error' : 'disabled'}
+                label={`${pct > 0 ? '+' : ''}${pct.toFixed(2)}%`}
+                showDot={false}
+                size="sm"
+              />
+            )
+          },
+        }),
+        columnHelper.accessor('volume', {
+          header: '成交量',
+          meta: { label: '成交量', align: 'right' },
+          enableSorting: false,
+          enableGlobalFilter: false,
+          cell: (ctx) => <span className="whitespace-nowrap text-glaze-n700">{ctx.getValue()}</span>,
+        }),
+        columnHelper.accessor('marketCap', {
+          header: '总市值',
+          meta: { label: '总市值', align: 'right' },
+          enableSorting: false,
+          enableGlobalFilter: false,
+          cell: (ctx) => <span className="whitespace-nowrap text-glaze-n700">{ctx.getValue()}</span>,
+        }),
+        columnHelper.accessor('pe', {
+          header: '市盈率',
+          meta: { label: '市盈率', numeric: true },
+          enableGlobalFilter: false,
+          sortFn: 'basic',
+          cell: (ctx) => {
+            const pe = ctx.getValue()
+            return pe === null ? (
+              <span className="text-glaze-n500">—</span>
+            ) : (
+              <span className="text-glaze-n700">{pe.toFixed(1)}</span>
+            )
+          },
+        }),
+        columnHelper.display({
+          id: 'trend',
+          header: '近 7 日',
+          meta: { label: '近 7 日', align: 'right' },
+          cell: (ctx) => {
+            const points = ctx.row.original.points
+            const rising = points.length < 2 || points[points.length - 1] >= points[0]
+            return (
+              <span aria-hidden="true" className="ml-auto block w-24">
+                <SparkChart
+                  data={rebase(points)}
+                  variant="line"
+                  color={rising ? 'var(--glaze-mint-500)' : 'var(--glaze-coral-500)'}
+                  strokeWidth={2}
+                  height={28}
+                  showTooltip={false}
+                  tone={tone}
+                />
+              </span>
+            )
+          },
+        }),
+      ] as DataTableColumnDef<ScreenerStock, unknown>[],
+    [sectors, precision, tone],
+  )
+
+  return (
+    <Tile size="f" tone={tone} className="min-w-0 justify-start px-6 py-6 sm:px-7">
+      <DataTable
+        embedded
+        title={title}
+        description={subtitle}
+        data={stocks}
+        columns={columns}
+        getRowId={(row) => row.symbol}
+        searchable
+        searchPlaceholder="搜索代码 / 名称…"
+        facetFilter={
+          sectors.length > 1
+            ? {
+                columnId: 'sector',
+                allLabel: '全部板块',
+                ariaLabel: '板块筛选',
+                options: sectors
+                  .slice(0, MAX_SECTOR_TABS)
+                  .map((sector) => ({ value: sector, label: sector })),
+              }
+            : undefined
+        }
+        initialSorting={[{ id: 'changePct', desc: true }]}
+        enableColumnVisibility
+        enablePagination={stocks.length > pageSize}
+        defaultPageSize={pageSize}
+        onRowClick={onSelect ? (row) => onSelect(row.symbol) : undefined}
+        emptyTitle="没有匹配的股票"
+        emptyDescription="换个代码、名称或板块再试试。"
+        minTableWidth={860}
+      />
+    </Tile>
+  )
+}

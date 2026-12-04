@@ -597,6 +597,87 @@ export function MiniThumb({ slug, tone }: { slug: string; tone: TileTone }) {
         </div>
       )
 
+    case 'stock-terminal':
+      return (
+        <div
+          className="grid h-36 w-full grid-cols-[1.1fr_1.6fr_1fr] gap-2 rounded-inner p-3.5"
+          style={{ backgroundColor: bg }}
+        >
+          <div className="flex flex-col justify-between rounded-[10px] bg-glaze-n0 p-2">
+            {[0, 1, 2, 3].map((row) => (
+              <div key={row} className="flex items-center justify-between gap-1.5">
+                <span className="h-1.5 w-6 rounded-full bg-glaze-n300" />
+                <span
+                  className="h-2.5 w-5 rounded-full"
+                  style={{ backgroundColor: row === 2 ? 'var(--glaze-coral-300)' : 'var(--glaze-mint-300)' }}
+                />
+              </div>
+            ))}
+          </div>
+          <div className="flex items-end justify-between gap-[3px] rounded-[10px] bg-glaze-n0 p-2">
+            {[
+              [18, 34, true],
+              [30, 30, true],
+              [40, 22, false],
+              [34, 36, true],
+              [52, 26, true],
+              [48, 20, false],
+              [58, 30, true],
+              [70, 24, true],
+            ].map(([offset, height, rising], idx) => (
+              <span key={idx} className="relative h-full flex-1">
+                <span
+                  className="absolute inset-x-0 mx-auto w-[5px] rounded-[2px]"
+                  style={{
+                    bottom: `${offset}%`,
+                    height: `${height}%`,
+                    backgroundColor: rising ? 'var(--glaze-mint-500)' : 'var(--glaze-coral-500)',
+                  }}
+                />
+              </span>
+            ))}
+          </div>
+          <div className="flex flex-col gap-1.5 rounded-[10px] bg-glaze-n0 p-2">
+            <span className="h-1.5 w-8 rounded-full bg-glaze-n300" />
+            <span className="h-3 w-full rounded-full bg-glaze-n50" />
+            <span className="h-3 w-full rounded-full bg-glaze-n50" />
+            <span className="mt-auto h-4 w-full rounded-full" style={{ backgroundColor: accent }} />
+          </div>
+        </div>
+      )
+
+    case 'wealth-dashboard':
+      return (
+        <div
+          className="grid h-36 w-full grid-cols-4 grid-rows-2 gap-2 rounded-inner p-3.5"
+          style={{ backgroundColor: bg }}
+        >
+          <div className="col-span-2 flex flex-col justify-between rounded-[10px] p-2" style={{ backgroundColor: soft }}>
+            <span className="h-1.5 w-8 rounded-full bg-glaze-n0" />
+            <span className="h-3.5 w-16 rounded-full" style={{ backgroundColor: accent }} />
+          </div>
+          <div className="col-span-2 row-span-2 flex items-center justify-center gap-2.5 rounded-[10px] bg-glaze-n0 p-2">
+            <span
+              className="h-14 w-14 shrink-0 rounded-full"
+              style={{
+                background: `conic-gradient(${accent} 0 42%, var(--glaze-aqua-500) 42% 68%, var(--glaze-peach-500) 68% 86%, var(--glaze-lemon-500) 86% 100%)`,
+                mask: 'radial-gradient(circle, transparent 46%, #000 48%)',
+                WebkitMask: 'radial-gradient(circle, transparent 46%, #000 48%)',
+              }}
+            />
+            <span className="flex flex-col gap-1.5">
+              <span className="h-1.5 w-9 rounded-full bg-glaze-n300" />
+              <span className="h-1.5 w-7 rounded-full bg-glaze-n150" />
+              <span className="h-1.5 w-8 rounded-full bg-glaze-n150" />
+            </span>
+          </div>
+          <div className="col-span-2 flex flex-col justify-between rounded-[10px] glaze-on-dark bg-glaze-inverse p-2">
+            <span className="block h-2.5 w-4 rounded-[3px] bg-glaze-lemon-300" />
+            <span className="block h-1.5 w-16 rounded-full bg-white/40" />
+          </div>
+        </div>
+      )
+
     default:
       return (
         <div

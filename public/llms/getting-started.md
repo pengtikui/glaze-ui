@@ -67,12 +67,12 @@ export function Providers({ children }: { children: React.ReactNode }) {
 # Install UI primitives & charts (84 available)
 npx shadcn@latest add @glaze/button @glaze/dialog @glaze/calendar @glaze/data-table
 
-# Install Bento business cards (140 available)
+# Install Bento business cards (156 available)
 npx shadcn@latest add @glaze/status-card @glaze/area-trend-card @glaze/data-table-card
 
-# Install reusable composite Blocks (14 available)
+# Install reusable composite Blocks (17 available)
 npx shadcn@latest add @glaze/auth-login-block @glaze/data-management-block @glaze/calendar-booking-block
 
-# Install a complete application Page (17 available)
+# Install a complete application Page (19 available)
 npx shadcn@latest add @glaze/page-mail-desk
 ```

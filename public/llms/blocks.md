@@ -1,4 +1,4 @@
-# Glaze 14 Reusable Business Blocks
+# Glaze 17 Reusable Business Blocks
 
 Blocks are multi-component composite business sections built on top of Glaze UI primitives and Cards (inspired by shadcn Blocks). View standalone at `/view/blocks/<slug>` or install via `npx shadcn@latest add @glaze/<slug>`.
 
@@ -18,3 +18,6 @@ Blocks are multi-component composite business sections built on top of Glaze UI 
 | 优先级拖拽排序清单 | `SortableListBlock` | dnd | `npx shadcn@latest add @glaze/sortable-list-block` | 带拖拽手柄的路线图优先级清单，排序时实时按研发容量自上而下划分「本季承诺」与「候补」，支持一键按影响力排序与恢复默认。 |
 | 仪表盘组件编排区 | `DashboardArrangeBlock` | dnd | `npx shadcn@latest add @glaze/dashboard-arrange-block` | 在 Glaze 4 列栅格中拖拽重排指标组件的可编辑仪表盘，编辑模式下可切换组件宽度、隐藏到组件库并随时恢复。 |
 | 拖拽排班分配区 | `ScheduleAssignBlock` | dnd | `npx shadcn@latest add @glaze/schedule-assign-block` | 基于 useDraggable / useDroppable 与 DragOverlay 的值班排班表：从成员池拖入班次完成分配，班次间可互相调换，拖回成员池即撤销。 |
+| 股票交易台 | `StockTradingBlock` | finance | `npx shadcn@latest add @glaze/stock-trading-block` | 自选列表、K 线、五档盘口、下单面板与当日委托联动的交易工作区：切换标的即同步刷新行情，提交委托后实时扣减资金与持仓并写入委托流水。 |
+| 市场行情总览 | `MarketOverviewBlock` | finance | `npx shadcn@latest add @glaze/market-overview-block` | 沪深 / 港股 / 美股一键切换的大盘总览：行情跑马灯、三大指数、情绪仪表、板块热力、涨跌榜、资金流向与涨跌家数分布同屏呈现。 |
+| 投资组合总览 | `PortfolioOverviewBlock` | finance | `npx shadcn@latest add @glaze/portfolio-overview-block` | 多账户资产总览：净值走势与盈亏、资产配置环形图、持仓明细（市值 / 浮盈 / 仓位）、资金流水、结算银行卡与基准指数对照。 |

@@ -10,9 +10,9 @@ order: 1
 | 层级 | 路径 | 数量 | 说明 |
 | --- | --- | --- | --- |
 | **组件** | `@/components/ui/*` | 84 | Base UI 1.9 原语、表单、表格、日历、分栏、图表、AI 与拓扑组件 |
-| **卡片** | `@/components/cards/*` | 140 | 按 `S / W / T / L / F` 尺寸划分的专用卡片（`/cards`） |
-| **Blocks** | `@/components/blocks/*` | 10 | 组合组件与卡片封装的通用业务区块（`/blocks`） |
-| **页面** | `@/components/pages/*` | 15 | 独立可运行的完整业务页面（`/pages`） |
+| **卡片** | `@/components/cards/*` | 156 | 按 `S / W / T / L / F` 尺寸划分的专用卡片（`/cards`） |
+| **Blocks** | `@/components/blocks/*` | 17 | 组合组件与卡片封装的通用业务区块（`/blocks`） |
+| **页面** | `@/components/pages/*` | 19 | 独立可运行的完整业务页面（`/pages`） |
 
 ## 设计约束
 
@@ -29,12 +29,12 @@ registry/glaze/
 ├── styles/glaze.css             # 明暗主题变量、4 列栅格与纯 CSS 动效
 ├── lib/{tokens,motion,theme,topology,social}.ts
 ├── ui/*.tsx                     # 84 个基础组件
-├── cards/*.tsx                  # 140 张业务卡片
-├── blocks/*.tsx                 # 14 个通用 Blocks
-└── pages/*.tsx                  # 17 个完整页面
+├── cards/*.tsx                  # 156 张业务卡片
+├── blocks/*.tsx                 # 17 个通用 Blocks
+└── pages/*.tsx                  # 19 个完整页面
 ```
 
 ## 快速入口
 
 - [安装与 Registry](/docs/installation) · [设计规范](/docs/foundations) · [图标系统](/docs/icons) · [AI Agent](/docs/ai-agent)
-- [组件 (84)](/docs/components) · [图标 (5,345)](/icons) · [卡片 (140)](/cards) · [Blocks (10)](/blocks) · [页面 (15)](/pages)
+- [组件 (84)](/docs/components) · [图标 (5,345)](/icons) · [卡片 (156)](/cards) · [Blocks (17)](/blocks) · [页面 (19)](/pages)

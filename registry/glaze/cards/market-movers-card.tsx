@@ -1,0 +1,146 @@
+import * as React from 'react'
+import { cn } from 'cn'
+import { SegmentedControl } from '@/components/ui/segmented-control'
+import { Tile } from '@/components/ui/tile'
+import { HUE_PALETTES, TILE_THEMES, type TileTheme, type TileTone } from '@/lib/tokens'
+
+export interface MarketMoversItem {
+  /** Ticker / security code, rendered in mono. */
+  symbol: string
+  name: string
+  /** Pre-formatted last price. */
+  price: string
+  /** Change in percent, signed (e.g. `10.02` → `+10.02%`). */
+  changePct: number
+}
+
+export interface MarketMoversList {
+  id: string
+  /** Segmented-control label (e.g. `涨幅榜` / `跌幅榜` / `成交额`). */
+  label: string
+  /** Already ranked; rendered top to bottom. */
+  items: MarketMoversItem[]
+}
+
+export interface MarketMoversCardProps {
+  title: string
+  lists: MarketMoversList[]
+  /** `id` of the initially selected list; defaults to the first one. */
+  defaultList?: string
+  /** Rows shown per list. */
+  maxRows?: number
+  /** Makes rows clickable and reports the picked symbol. */
+  onSelect?: (symbol: string) => void
+  /** Fired when the user switches list. */
+  onListChange?: (id: string) => void
+  tone?: TileTone
+}
+
+function pctColor(pct: number, theme: TileTheme) {
+  if (pct === 0) return theme.soft
+  const hue = pct > 0 ? HUE_PALETTES.mint : HUE_PALETTES.coral
+  return theme.dark ? hue[300] : hue[700]
+}
+
+function formatPct(pct: number) {
+  return `${pct > 0 ? '+' : ''}${pct.toFixed(2)}%`
+}
+
+export function MarketMoversCard({
+  title,
+  lists,
+  defaultList,
+  maxRows = 6,
+  onSelect,
+  onListChange,
+  tone = 'white',
+}: MarketMoversCardProps) {
+  const theme = TILE_THEMES[tone]
+  const [listId, setListId] = React.useState(defaultList ?? lists[0]?.id ?? '')
+  const current = lists.find((l) => l.id === listId) ?? lists[0]
+
+  if (!current) return null
+
+  return (
+    <Tile size="t" tone={tone} className="justify-start gap-3.5">
+      <span className="truncate font-glaze-display text-[17px] font-extrabold">{title}</span>
+
+      {lists.length > 1 && (
+        <SegmentedControl
+          size="sm"
+          ariaLabel={title}
+          className="w-full"
+          listClassName="w-full [&>[role=tab]]:min-w-0 [&>[role=tab]]:flex-1 [&>[role=tab]]:px-1"
+          dark={Boolean(theme.dark)}
+          value={current.id}
+          onValueChange={(id) => {
+            setListId(id)
+            onListChange?.(id)
+          }}
+          options={lists.map((l) => ({ value: l.id, label: l.label }))}
+        />
+      )}
+
+      <div className="flex flex-1 flex-col justify-between gap-1">
+        {current.items.slice(0, maxRows).map((item, idx) => {
+          const row = (
+            <>
+              <span
+                className="inline-flex h-5.5 w-5.5 shrink-0 items-center justify-center rounded-full font-glaze-display text-[11px] font-extrabold tabular-nums"
+                style={{
+                  backgroundColor: idx < 3 ? theme.ink : theme.track,
+                  color: idx < 3 ? theme.onInk : theme.soft,
+                }}
+              >
+                {idx + 1}
+              </span>
+              <span className="min-w-0 flex-1">
+                <span className="block truncate font-glaze-mono text-[13px] leading-4.5 font-bold">
+                  {item.symbol}
+                </span>
+                <span
+                  className="block truncate text-[11px] leading-4"
+                  style={{ color: theme.soft }}
+                >
+                  {item.name}
+                </span>
+              </span>
+              <span className="shrink-0 text-right">
+                <span className="block font-glaze-display text-[13px] leading-4.5 font-extrabold tabular-nums">
+                  {item.price}
+                </span>
+                <span
+                  className="block font-glaze-mono text-[11px] leading-4 font-bold tabular-nums"
+                  style={{ color: pctColor(item.changePct, theme) }}
+                >
+                  {formatPct(item.changePct)}
+                </span>
+              </span>
+            </>
+          )
+          const rowClass = 'flex min-w-0 items-center gap-2.5 text-left'
+
+          return onSelect ? (
+            <button
+              key={item.symbol}
+              type="button"
+              onClick={() => onSelect(item.symbol)}
+              className={cn(
+                rowClass,
+                '-mx-2 w-[calc(100%+1rem)] cursor-pointer rounded-control px-2 py-1 outline-none',
+                'transition-colors duration-150 ease-[cubic-bezier(0.2,0,0,1)] hover:bg-(--row-hover) focus-visible:bg-(--row-hover)',
+              )}
+              style={{ '--row-hover': theme.track, color: theme.ink } as React.CSSProperties}
+            >
+              {row}
+            </button>
+          ) : (
+            <div key={item.symbol} className={cn(rowClass, 'w-full py-1')}>
+              {row}
+            </div>
+          )
+        })}
+      </div>
+    </Tile>
+  )
+}

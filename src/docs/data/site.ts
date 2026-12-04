@@ -130,6 +130,7 @@ export const CARD_DOMAIN_CATEGORIES = [
   { id: 'ops', title: '运维、拓扑与 IoT', en: 'Ops, Topology & IoT' },
   { id: 'ai', title: 'AI 与智能体', en: 'AI & Agents' },
   { id: 'social', title: '社交与个人主页', en: 'Social & Creator Bio' },
+  { id: 'finance', title: '金融与行情', en: 'Finance & Markets' },
   { id: 'collaboration', title: '列表、日程与协作', en: 'Lists, Schedule & Tasks' },
   { id: 'controls', title: '交互、表单与控制', en: 'Forms, Controls & Actions' },
   { id: 'data-views', title: '表格与通栏视图', en: 'Tables & Full-Width' },
@@ -145,6 +146,7 @@ export const BLOCK_CATEGORIES = [
   { id: 'commerce', title: '定价与计费', en: 'Pricing & Billing' },
   { id: 'ops', title: '运维与拓扑', en: 'Ops & Topology' },
   { id: 'dnd', title: '拖拽与看板', en: 'Drag & Drop' },
+  { id: 'finance', title: '金融与行情', en: 'Finance & Markets' },
 ] as const
 
 export const PAGE_CATEGORIES = [
@@ -153,6 +155,7 @@ export const PAGE_CATEGORIES = [
   { id: 'workspace', title: '协作与效率工作台', en: 'Workspace & Productivity' },
   { id: 'dashboard', title: '数据看板与中控', en: 'Dashboards & Consoles' },
   { id: 'ops', title: '运维与拓扑观测', en: 'Ops & Topology' },
+  { id: 'finance', title: '金融与交易', en: 'Finance & Trading' },
 ] as const
 
 

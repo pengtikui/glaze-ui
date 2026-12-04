@@ -731,5 +731,83 @@
       "@glaze/toast",
       "@glaze/tokens"
     ]
+  },
+  {
+    "slug": "stock-terminal",
+    "registryName": "page-stock-terminal",
+    "file": "stock-terminal-page.tsx",
+    "exportName": "StockTerminalPage",
+    "index": "18",
+    "title": "股票交易终端",
+    "enTitle": "Stock Trading Terminal",
+    "badge": "TRADE.DESK",
+    "tone": "mint",
+    "category": "finance",
+    "fullBleed": true,
+    "description": "集行情、盘口、下单与选股于一体的证券交易终端：交易 / 行情 / 选股三视图切换，在跑马灯、涨跌榜或筛选表格中点击任意标的即可带入交易台。",
+    "highlights": [
+      "交易 / 行情 / 选股三视图",
+      "任意入口点击标的直达下单",
+      "切换视图保留资金、持仓与委托"
+    ],
+    "dependencies": [
+      "@phosphor-icons/react"
+    ],
+    "registryDependencies": [
+      "@glaze/avatar",
+      "@glaze/hue-tag",
+      "@glaze/input",
+      "@glaze/market-overview-block",
+      "@glaze/segmented-control",
+      "@glaze/status-pill",
+      "@glaze/stock-screener-card",
+      "@glaze/stock-trading-block",
+      "@glaze/style",
+      "@glaze/ticker-tape-card",
+      "@glaze/tile",
+      "@glaze/toast",
+      "@glaze/tokens"
+    ]
+  },
+  {
+    "slug": "wealth-dashboard",
+    "registryName": "page-wealth-dashboard",
+    "file": "wealth-dashboard-page.tsx",
+    "exportName": "WealthDashboardPage",
+    "index": "19",
+    "title": "个人财富管理看板",
+    "enTitle": "Personal Wealth Dashboard",
+    "badge": "WEALTH.HOME",
+    "tone": "periwinkle",
+    "category": "finance",
+    "fullBleed": false,
+    "description": "面向个人投资者的财富首页：跨账户资产与持仓总览、理财目标进度、定投计划开关、汇率换算与风险匹配，并通过对话框完成银证转账。",
+    "highlights": [
+      "多账户资产 / 持仓 / 流水总览",
+      "理财目标与定投计划管理",
+      "银证转账 Dialog 与汇率换算"
+    ],
+    "dependencies": [
+      "@phosphor-icons/react"
+    ],
+    "registryDependencies": [
+      "@glaze/button",
+      "@glaze/currency-converter-card",
+      "@glaze/dialog",
+      "@glaze/field",
+      "@glaze/grid",
+      "@glaze/hue-tag",
+      "@glaze/input",
+      "@glaze/market-sentiment-card",
+      "@glaze/portfolio-overview-block",
+      "@glaze/progress",
+      "@glaze/segmented-control",
+      "@glaze/status-pill",
+      "@glaze/style",
+      "@glaze/switch",
+      "@glaze/tile",
+      "@glaze/toast",
+      "@glaze/tokens"
+    ]
   }
 ]

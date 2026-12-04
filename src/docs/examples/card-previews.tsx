@@ -155,6 +155,22 @@ import {
   SocialStatusCard,
   SocialSupportCard,
   SocialVideoDropCard,
+  StockQuoteCard,
+  MarketIndexCard,
+  MarketSentimentCard,
+  PortfolioSummaryCard,
+  SectorHeatmapCard,
+  CurrencyConverterCard,
+  BankCardCard,
+  MarketMoversCard,
+  OrderBookCard,
+  TransactionListCard,
+  CandlestickChartCard,
+  AssetAllocationCard,
+  WatchlistCard,
+  TradeTicketCard,
+  StockScreenerCard,
+  TickerTapeCard,
 } from '@/components/cards'
 import { useToast } from '@/components/ui/toast'
 
@@ -206,6 +222,63 @@ const SAMPLE_TABLE_ROWS: DataTableRow[] = [
 const OK_30: ('ok' | 'warn' | 'down')[] = Array.from({ length: 30 }, (_, i) =>
   i === 14 ? 'warn' : i === 22 ? 'down' : 'ok',
 )
+
+/** Deterministic OHLCV series: seeded LCG random walk scaled to end at `lastClose`, no Math.random. */
+function makeFinanceCandles(
+  seed: number,
+  count: number,
+  lastClose: number,
+  volatility: number,
+  baseVolume: number,
+  stepDays: number,
+  labelMode: 'day' | 'month',
+) {
+  let state = seed
+  const rand = () => {
+    state = (state * 1664525 + 1013904223) % 4294967296
+    return state / 4294967296
+  }
+  const pad = (n: number) => String(n).padStart(2, '0')
+  const cursor = new Date(Date.UTC(2026, 11, 4))
+  const labels: string[] = []
+  for (let i = 0; i < count; i++) {
+    labels.unshift(
+      labelMode === 'month'
+        ? `${cursor.getUTCFullYear()}-${pad(cursor.getUTCMonth() + 1)}`
+        : `${pad(cursor.getUTCMonth() + 1)}-${pad(cursor.getUTCDate())}`,
+    )
+    if (labelMode === 'month') {
+      cursor.setUTCMonth(cursor.getUTCMonth() - 1)
+    } else {
+      cursor.setUTCDate(cursor.getUTCDate() - stepDays)
+      // Daily series skip weekends.
+      while (stepDays === 1 && (cursor.getUTCDay() === 0 || cursor.getUTCDay() === 6)) {
+        cursor.setUTCDate(cursor.getUTCDate() - 1)
+      }
+    }
+  }
+
+  let prevClose = 100
+  const raw = labels.map((t) => {
+    const o = prevClose * (1 + (rand() - 0.5) * volatility * 0.4)
+    const move = (rand() - 0.46) * volatility * 2
+    const c = o * (1 + move)
+    const h = Math.max(o, c) * (1 + rand() * volatility * 0.6)
+    const l = Math.min(o, c) * (1 - rand() * volatility * 0.6)
+    const v = Math.round(baseVolume * (0.55 + rand() * 0.9 + Math.abs(move) * 18))
+    prevClose = c
+    return { t, o, h, l, c, v }
+  })
+  const k = lastClose / prevClose
+  const round = (n: number) => Math.round(n * k * 100) / 100
+  return raw.map((d) => ({ t: d.t, o: round(d.o), h: round(d.h), l: round(d.l), c: round(d.c), v: d.v }))
+}
+
+const FINANCE_CANDLE_PERIODS = [
+  { id: 'day', label: '日K', candles: makeFinanceCandles(20261214, 40, 1688.2, 0.014, 32000, 1, 'day') },
+  { id: 'week', label: '周K', candles: makeFinanceCandles(7723, 40, 1688.2, 0.03, 158000, 7, 'day') },
+  { id: 'month', label: '月K', candles: makeFinanceCandles(4211, 40, 1688.2, 0.06, 642000, 30, 'month') },
+]
 
 export interface BlockPreviewContext {
   toast: ReturnType<typeof useToast>
@@ -2003,6 +2076,355 @@ export const CARD_PREVIEW_RENDERERS: Record<string, (ctx: BlockPreviewContext) =
       onPlatformClick={(item) => toast({ title: `打开 ${item.name ?? item.platform}`, description: `${item.handle} · ${item.followers}`, status: 'info' })}
       onShare={(url) => toast({ title: '已复制主页链接', description: url, status: 'info' })}
       onFollowChange={(f) => toast({ title: f ? '已关注林墨全平台' : '已取消关注', status: 'normal' })}
+    />
+  ),
+  'stock-quote-card': () => (
+    <StockQuoteCard
+      tone="white"
+      symbol="600519"
+      name="贵州茅台"
+      price="1,688.50"
+      change="+20.56"
+      changePct="+1.23%"
+      trend="up"
+      marketStatus="交易中"
+      points={[
+        1667.9, 1671.2, 1669.4, 1673.8, 1676.5, 1674.1, 1672.6, 1678.3, 1681.7, 1679.2, 1683.4,
+        1686.9, 1684.6, 1685.8, 1688.5,
+      ]}
+    />
+  ),
+  'market-index-card': () => (
+    <MarketIndexCard
+      tone="white"
+      name="恒生指数"
+      code="HSI"
+      value="19,864.55"
+      change="-152.38"
+      changePct="-0.76%"
+      trend="down"
+      high="20,048.16"
+      low="19,802.41"
+      points={[
+        20016.9, 20048.2, 20021.5, 19987.3, 19962.8, 19978.4, 19931.6, 19904.2, 19918.7, 19876.3,
+        19842.9, 19802.4, 19829.6, 19851.2, 19864.6,
+      ]}
+    />
+  ),
+  'market-sentiment-card': () => (
+    <MarketSentimentCard tone="white" score={68} label="贪婪" yesterday={62} lastWeek={74} />
+  ),
+  'portfolio-summary-card': () => (
+    <PortfolioSummaryCard
+      tone="periwinkle"
+      title="账户总资产"
+      defaultPeriod="day"
+      stats={[
+        { label: '持仓市值', value: '1,024,300.00' },
+        { label: '可用资金', value: '262,130.52' },
+      ]}
+      periods={[
+        {
+          id: 'day',
+          label: '日',
+          total: '1,286,430.52',
+          pnl: '+12,480.36',
+          pnlPct: '+0.98%',
+          trend: 'up',
+          pnlLabel: '今日盈亏',
+          points: [
+            1273950, 1276420, 1275180, 1278640, 1281300, 1279860, 1282540, 1284910, 1283370,
+            1285220, 1286430,
+          ],
+        },
+        {
+          id: 'week',
+          label: '周',
+          total: '1,286,430.52',
+          pnl: '+28,915.20',
+          pnlPct: '+2.30%',
+          trend: 'up',
+          pnlLabel: '本周盈亏',
+          points: [1257515, 1264280, 1260930, 1271640, 1273950, 1286430],
+        },
+        {
+          id: 'month',
+          label: '月',
+          total: '1,286,430.52',
+          pnl: '-18,642.75',
+          pnlPct: '-1.43%',
+          trend: 'down',
+          pnlLabel: '本月盈亏',
+          points: [
+            1305073, 1311840, 1298620, 1302450, 1287310, 1271960, 1264280, 1258740, 1269530,
+            1262180, 1273950, 1286430,
+          ],
+        },
+        {
+          id: 'year',
+          label: '年',
+          total: '1,286,430.52',
+          pnl: '+186,204.18',
+          pnlPct: '+16.92%',
+          trend: 'up',
+          pnlLabel: '今年盈亏',
+          points: [
+            1100226, 1118400, 1096750, 1142380, 1175900, 1168240, 1214660, 1249870, 1305073,
+            1262180, 1286430,
+          ],
+        },
+      ]}
+    />
+  ),
+  'sector-heatmap-card': () => (
+    <SectorHeatmapCard
+      tone="white"
+      title="板块涨跌"
+      sectors={[
+        { name: '半导体', changePct: 3.42, weight: 2 },
+        { name: '白酒', changePct: 1.86, weight: 2 },
+        { name: '新能源车', changePct: -2.18 },
+        { name: '银行', changePct: 0.42 },
+        { name: '人工智能', changePct: 2.65 },
+        { name: '医药生物', changePct: -0.87 },
+        { name: '证券', changePct: 1.24 },
+        { name: '煤炭', changePct: -1.52 },
+        { name: '房地产', changePct: -3.05 },
+        { name: '军工', changePct: 0.76 },
+      ]}
+    />
+  ),
+  'currency-converter-card': () => (
+    <CurrencyConverterCard
+      tone="sky"
+      defaultFrom="USD"
+      defaultTo="CNY"
+      defaultAmount={1000}
+      updatedAt="14:32 更新"
+      currencies={[
+        { code: 'CNY', name: '人民币', rateToBase: 1 },
+        { code: 'USD', name: '美元', rateToBase: 7.1825 },
+        { code: 'HKD', name: '港币', rateToBase: 0.9216 },
+        { code: 'EUR', name: '欧元', rateToBase: 7.7843 },
+        { code: 'GBP', name: '英镑', rateToBase: 9.1204 },
+        { code: 'JPY', name: '日元', rateToBase: 0.0479 },
+      ]}
+    />
+  ),
+  'bank-card-card': () => (
+    <BankCardCard
+      tone="ink"
+      bank="招商银行 · 一卡通"
+      network="UnionPay"
+      holder="林清野"
+      number="6225 8801 3672 4821"
+      expiry="09/29"
+      balance="128,460.52"
+    />
+  ),
+  'market-movers-card': () => (
+    <MarketMoversCard
+      tone="white"
+      title="沪深涨跌榜"
+      lists={[
+        {
+          id: 'gainers',
+          label: '涨幅榜',
+          items: [
+            { symbol: '688981', name: '中芯国际', price: '98.36', changePct: 12.48 },
+            { symbol: '300750', name: '宁德时代', price: '268.40', changePct: 7.92 },
+            { symbol: '002594', name: '比亚迪', price: '312.85', changePct: 6.35 },
+            { symbol: '601138', name: '工业富联', price: '24.18', changePct: 5.87 },
+            { symbol: '300308', name: '中际旭创', price: '142.60', changePct: 5.21 },
+            { symbol: '002475', name: '立讯精密', price: '41.75', changePct: 4.66 },
+          ],
+        },
+        {
+          id: 'losers',
+          label: '跌幅榜',
+          items: [
+            { symbol: '601012', name: '隆基绿能', price: '16.82', changePct: -6.74 },
+            { symbol: '000002', name: '万科A', price: '7.35', changePct: -5.18 },
+            { symbol: '600276', name: '恒瑞医药', price: '46.90', changePct: -4.25 },
+            { symbol: '601888', name: '中国中免', price: '68.14', changePct: -3.96 },
+            { symbol: '300059', name: '东方财富', price: '22.47', changePct: -3.12 },
+            { symbol: '601318', name: '中国平安', price: '52.08', changePct: -2.34 },
+          ],
+        },
+        {
+          id: 'turnover',
+          label: '成交额',
+          items: [
+            { symbol: '300750', name: '宁德时代', price: '268.40', changePct: 7.92 },
+            { symbol: '600519', name: '贵州茅台', price: '1,688.50', changePct: 1.23 },
+            { symbol: '300059', name: '东方财富', price: '22.47', changePct: -3.12 },
+            { symbol: '688981', name: '中芯国际', price: '98.36', changePct: 12.48 },
+            { symbol: '002594', name: '比亚迪', price: '312.85', changePct: 6.35 },
+            { symbol: '601318', name: '中国平安', price: '52.08', changePct: -2.34 },
+          ],
+        },
+      ]}
+    />
+  ),
+  'order-book-card': () => (
+    <OrderBookCard
+      tone="white"
+      symbol="600519"
+      lastPrice={1688.2}
+      changePct={1.24}
+      asks={[
+        { price: 1688.3, size: 12 },
+        { price: 1688.5, size: 38 },
+        { price: 1688.88, size: 126 },
+        { price: 1689.0, size: 254 },
+        { price: 1689.5, size: 87 },
+      ]}
+      bids={[
+        { price: 1688.2, size: 46 },
+        { price: 1688.0, size: 312 },
+        { price: 1687.8, size: 95 },
+        { price: 1687.5, size: 168 },
+        { price: 1687.0, size: 221 },
+      ]}
+    />
+  ),
+  'transaction-list-card': () => (
+    <TransactionListCard
+      tone="white"
+      title="交易流水"
+      subtitle="本周 6 笔"
+      transactions={[
+        { id: 'tx-1', type: 'buy', title: '买入 招商银行', sub: '600036 · 1,000 股 @ 38.62', amount: '-¥38,620.00', time: '今天 10:42' },
+        { id: 'tx-2', type: 'sell', title: '卖出 宁德时代', sub: '300750 · 200 股 @ 268.50', amount: '+¥53,700.00', time: '今天 09:35' },
+        { id: 'tx-3', type: 'dividend', title: '分红 长江电力', sub: '600900 · 每 10 股派 8.20 元', amount: '+¥1,640.00', time: '昨天 16:00' },
+        { id: 'tx-4', type: 'deposit', title: '银证转入', sub: '招商银行储蓄卡 · 尾号 6411', amount: '+¥100,000.00', time: '12-02 09:12' },
+        { id: 'tx-5', type: 'buy', title: '买入 腾讯控股', sub: '00700 · 300 股 @ HK$412.60', amount: '-HK$123,780.00', time: '12-01 14:28' },
+        { id: 'tx-6', type: 'withdraw', title: '银证转出', sub: '招商银行储蓄卡 · 尾号 6411', amount: '-¥20,000.00', time: '11-28 15:06' },
+      ]}
+    />
+  ),
+  'candlestick-chart-card': () => (
+    <CandlestickChartCard
+      tone="white"
+      symbol="600519"
+      name="贵州茅台"
+      periods={FINANCE_CANDLE_PERIODS}
+      defaultPeriod="day"
+    />
+  ),
+  'asset-allocation-card': () => (
+    <AssetAllocationCard
+      tone="white"
+      title="资产配置"
+      total="128.64万"
+      totalLabel="总资产（元）"
+      assets={[
+        { name: 'A 股', value: 52.8, amount: '52.80万', hue: 'periwinkle', delta: '+2.4%' },
+        { name: '港股', value: 21.36, amount: '21.36万', hue: 'aqua', delta: '-0.8%' },
+        { name: '美股', value: 18.72, amount: '18.72万', hue: 'sky', delta: '+1.6%' },
+        { name: '公募基金', value: 16.4, amount: '16.40万', hue: 'peach', delta: '+0.5%' },
+        { name: '债券', value: 12.86, amount: '12.86万', hue: 'lilac', delta: '+0.1%' },
+        { name: '现金', value: 6.5, amount: '6.50万', hue: 'lemon' },
+      ]}
+    />
+  ),
+  'watchlist-card': () => (
+    <WatchlistCard
+      tone="white"
+      title="我的自选"
+      selected="600519"
+      groups={[
+        {
+          id: 'cn',
+          label: '沪深',
+          items: [
+            { symbol: '600519', name: '贵州茅台', price: '1,688.20', changePct: 1.24, points: [1662, 1668, 1665, 1674, 1671, 1680, 1677, 1684, 1688] },
+            { symbol: '300750', name: '宁德时代', price: 268.5, changePct: 2.86, points: [254, 256, 255, 259, 262, 261, 265, 266, 268.5] },
+            { symbol: '600036', name: '招商银行', price: 38.62, changePct: -0.44, points: [39.1, 39.0, 38.9, 39.0, 38.8, 38.7, 38.75, 38.6, 38.62] },
+            { symbol: '002594', name: '比亚迪', price: 312.4, changePct: 0.92, points: [305, 307, 306, 309, 308, 311, 310, 313, 312.4] },
+            { symbol: '601318', name: '中国平安', price: 52.18, changePct: -1.36, points: [53.4, 53.2, 53.3, 52.9, 52.7, 52.8, 52.4, 52.3, 52.18] },
+            { symbol: '688981', name: '中芯国际', price: 96.75, changePct: 0, points: [96.2, 96.9, 96.4, 97.1, 96.6, 96.9, 96.5, 96.8, 96.75] },
+          ],
+        },
+        {
+          id: 'hk',
+          label: '港股',
+          items: [
+            { symbol: '00700', name: '腾讯控股', price: 412.6, changePct: 1.08, points: [402, 404, 403, 407, 406, 409, 408, 411, 412.6] },
+            { symbol: '09988', name: '阿里巴巴-W', price: 86.35, changePct: -0.63, points: [88.1, 87.6, 87.9, 87.2, 87.0, 86.8, 86.9, 86.5, 86.35] },
+            { symbol: '03690', name: '美团-W', price: 168.9, changePct: 2.37, points: [160, 161, 163, 162, 165, 164, 167, 166, 168.9] },
+            { symbol: '01810', name: '小米集团-W', price: 28.45, changePct: 3.12, points: [26.8, 27.0, 27.2, 27.1, 27.6, 27.9, 28.0, 28.3, 28.45] },
+            { symbol: '00941', name: '中国移动', price: 74.2, changePct: -0.27, points: [74.9, 74.7, 74.8, 74.5, 74.6, 74.3, 74.4, 74.1, 74.2] },
+            { symbol: '02318', name: '中国平安', price: 46.85, changePct: -1.05, points: [48.0, 47.8, 47.6, 47.7, 47.3, 47.2, 47.0, 46.9, 46.85] },
+          ],
+        },
+        {
+          id: 'us',
+          label: '美股',
+          items: [
+            { symbol: 'AAPL', name: '苹果', price: 238.72, changePct: 0.58, points: [233, 234, 236, 235, 237, 236, 238, 237.5, 238.72] },
+            { symbol: 'NVDA', name: '英伟达', price: 142.36, changePct: 3.45, points: [132, 134, 133, 136, 138, 137, 140, 141, 142.36] },
+            { symbol: 'MSFT', name: '微软', price: 436.18, changePct: -0.32, points: [440, 439, 441, 438, 437, 438, 436, 437, 436.18] },
+            { symbol: 'TSLA', name: '特斯拉', price: 352.94, changePct: -2.14, points: [366, 364, 361, 363, 358, 356, 357, 354, 352.94] },
+            { symbol: 'AMZN', name: '亚马逊', price: 214.05, changePct: 1.17, points: [208, 209, 211, 210, 212, 211, 213, 213.5, 214.05] },
+            { symbol: 'PDD', name: '拼多多', price: 104.62, changePct: 0.74, points: [101, 102, 101.5, 103, 102.6, 103.8, 103.5, 104.2, 104.62] },
+          ],
+        },
+      ]}
+    />
+  ),
+  'trade-ticket-card': () => (
+    <TradeTicketCard
+      tone="white"
+      symbol="600036"
+      name="招商银行"
+      lastPrice={38.62}
+      available={286500}
+      holding={3200}
+      lotSize={100}
+      feeRate={0.0003}
+      defaultQuantity={1000}
+    />
+  ),
+  'stock-screener-card': () => (
+    <StockScreenerCard
+      tone="white"
+      title="行情筛选"
+      subtitle="沪深两市 · 按涨跌幅排序 · 延时 15 分钟"
+      stocks={[
+        { symbol: '600519', name: '贵州茅台', sector: '白酒', price: 1688.2, changePct: 1.24, volume: '3.28万手', marketCap: '2.12万亿', pe: 24.6, points: [1662, 1668, 1665, 1674, 1671, 1680, 1688.2] },
+        { symbol: '000858', name: '五粮液', sector: '白酒', price: 148.36, changePct: 0.82, volume: '18.6万手', marketCap: '5,758亿', pe: 17.9, points: [145.2, 146.0, 145.6, 147.1, 146.8, 147.9, 148.36] },
+        { symbol: '300750', name: '宁德时代', sector: '新能源', price: 268.5, changePct: 2.86, volume: '42.1万手', marketCap: '1.18万亿', pe: 22.3, points: [254, 256, 255, 259, 262, 265, 268.5] },
+        { symbol: '002594', name: '比亚迪', sector: '新能源', price: 312.4, changePct: 0.92, volume: '21.7万手', marketCap: '9,092亿', pe: 26.8, points: [305, 307, 306, 309, 308, 311, 312.4] },
+        { symbol: '601012', name: '隆基绿能', sector: '新能源', price: 18.42, changePct: -2.38, volume: '96.4万手', marketCap: '1,396亿', pe: null, points: [19.6, 19.4, 19.5, 19.1, 18.9, 18.7, 18.42] },
+        { symbol: '600036', name: '招商银行', sector: '银行', price: 38.62, changePct: -0.44, volume: '58.3万手', marketCap: '9,740亿', pe: 6.7, points: [39.1, 39.0, 38.9, 39.0, 38.8, 38.7, 38.62] },
+        { symbol: '601398', name: '工商银行', sector: '银行', price: 6.28, changePct: 0.32, volume: '214万手', marketCap: '2.24万亿', pe: 6.2, points: [6.21, 6.23, 6.22, 6.25, 6.24, 6.27, 6.28] },
+        { symbol: '688981', name: '中芯国际', sector: '半导体', price: 96.75, changePct: 4.12, volume: '67.9万手', marketCap: '7,718亿', pe: 148.5, points: [89.4, 90.8, 90.1, 92.6, 93.2, 94.9, 96.75] },
+        { symbol: '002371', name: '北方华创', sector: '半导体', price: 428.6, changePct: 3.05, volume: '9.84万手', marketCap: '2,286亿', pe: 41.2, points: [404, 409, 407, 415, 418, 423, 428.6] },
+        { symbol: '600276', name: '恒瑞医药', sector: '医药', price: 47.93, changePct: -1.16, volume: '31.5万手', marketCap: '3,057亿', pe: 56.4, points: [49.2, 49.0, 48.8, 48.9, 48.5, 48.2, 47.93] },
+        { symbol: '300760', name: '迈瑞医疗', sector: '医药', price: 262.18, changePct: 0, volume: '6.12万手', marketCap: '3,179亿', pe: 25.1, points: [261.4, 262.6, 261.9, 262.8, 262.0, 262.5, 262.18] },
+        { symbol: '688235', name: '百济神州', sector: '医药', price: 176.3, changePct: 1.87, volume: '4.37万手', marketCap: '2,412亿', pe: null, points: [169.8, 171.2, 170.6, 172.9, 173.5, 174.8, 176.3] },
+      ]}
+    />
+  ),
+  'ticker-tape-card': () => (
+    <TickerTapeCard
+      tone="ink"
+      label="实时行情"
+      speedSeconds={40}
+      items={[
+        { symbol: '000001', name: '上证指数', price: '3,286.41', changePct: 0.62 },
+        { symbol: '399001', name: '深证成指', price: '10,512.76', changePct: 0.94 },
+        { symbol: '399006', name: '创业板指', price: '2,198.33', changePct: 1.38 },
+        { symbol: 'HSI', name: '恒生指数', price: '19,864.55', changePct: -0.76 },
+        { symbol: 'HSTECH', name: '恒生科技', price: '4,472.18', changePct: -1.12 },
+        { symbol: 'IXIC', name: '纳斯达克', price: '19,480.91', changePct: 0.83 },
+        { symbol: 'SPX', name: '标普 500', price: '6,049.88', changePct: 0.24 },
+        { symbol: '600519', name: '贵州茅台', price: '1,688.20', changePct: 1.24 },
+        { symbol: '00700', name: '腾讯控股', price: '412.60', changePct: 1.08 },
+        { symbol: 'NVDA', name: '英伟达', price: '142.36', changePct: 3.45 },
+        { symbol: 'USDCNH', name: '美元/离岸人民币', price: '7.2684', changePct: 0 },
+      ]}
     />
   ),
 }

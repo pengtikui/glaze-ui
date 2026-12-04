@@ -2,8 +2,9 @@
 
 **Glaze** 是一套基于 `@base-ui/react`（v1.9）、`tailwindcss`（v4）、`recharts`（v3）、`@phosphor-icons/react` 与 `shadcn-ui/cn` 构建的无障碍设计系统，采用 **组件 / 卡片 / Blocks / 页面** 四层架构与 **shadcn Custom Registry** 分发体系：
 
-- **262 项 shadcn Registry 产物**：包含基础样式与工具库（7 项）、**84 个单文件基础 UI / 图表 / AI / 拓扑组件**、**140 张专用业务卡片（`/cards`）**、**14 个复合通用业务 Blocks（`/blocks`）**以及 **17 个完整业务页面（`/pages`）**，均支持 `npx shadcn@latest add @glaze/<name>` 一键安装。
+- **283 项 shadcn Registry 产物**：包含基础样式与工具库（7 项）、**84 个单文件基础 UI / 图表 / AI / 拓扑组件**、**156 张专用业务卡片（`/cards`）**、**17 个复合通用业务 Blocks（`/blocks`）**以及 **19 个完整业务页面（`/pages`）**，均支持 `npx shadcn@latest add @glaze/<name>` 一键安装。
 - **拖拽交互 Blocks 与页面**：基于 `@dnd-kit/react` 的任务看板、优先级排序清单、仪表盘组件编排与拖拽排班，以及项目看板、可编排数据看板两个完整页面，支持指针、触屏与键盘拖拽。
+- **股票与金融套件**：16 张「金融与行情」卡片（个股报价、K 线、五档盘口、自选股、快捷下单、资产配置、板块热力、行情跑马灯等），股票交易台、市场行情总览、投资组合总览 3 个 Blocks，以及股票交易终端、个人财富管理看板两个完整页面；涨跌统一使用 Glaze 语义色（上涨 mint、下跌 coral）。
 - **完整暗色模式**：全部颜色为 CSS 变量，`<html>` 切换 `.dark` 即可零闪烁换肤；内置 `@glaze/theme`（`useTheme` + 首屏初始化脚本）与 `<ThemeToggle />`，支持浅色 / 深色 / 跟随系统。
 - **Astro 文档站（预渲染 + Islands 按需水合，部署于 Cloudflare Workers）+ Markdown 内容维护 + Shiki 代码高亮**：内置三栏布局、全局 `⌘K` 搜索、Preview / Code 切换与 Base UI API 参考表。
 - **独立无框架预览路由**：单卡片（`/view/cards/:slug`）、复合 Blocks（`/view/blocks/:slug`）与完整页面（`/view/pages/:slug`）均脱离文档站外框独立渲染，支持桌面/平板/手机响应式视口预览。
@@ -67,6 +68,6 @@ pnpm run deploy           # 构建并 wrangler deploy 到 Cloudflare Workers
 - `/` — 首页
 - `/docs`、`/docs/installation`、`/docs/foundations`、`/docs/ai-agent` — 核心文档与 AI Agent 指南
 - `/docs/components`、`/docs/components/:slug` — 84 个基础组件与 Base UI 风格 API 文档
-- `/cards` — 140 张专用业务卡片画廊（独立预览 `/view/cards/:slug`）
-- `/blocks` — 14 个通用复合业务 Blocks（独立预览 `/view/blocks/:slug`）
-- `/pages` — 17 个完整业务页面与响应式视口预览（独立预览 `/view/pages/:slug`）
+- `/cards` — 156 张专用业务卡片画廊（独立预览 `/view/cards/:slug`）
+- `/blocks` — 17 个通用复合业务 Blocks（独立预览 `/view/blocks/:slug`）
+- `/pages` — 19 个完整业务页面与响应式视口预览（独立预览 `/view/pages/:slug`）

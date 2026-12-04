@@ -1,0 +1,220 @@
+import * as React from 'react'
+import { Star } from '@phosphor-icons/react'
+import { cn } from 'cn'
+import { SegmentedControl } from '@/components/ui/segmented-control'
+import { SparkChart } from '@/components/ui/spark-chart'
+import { Tile } from '@/components/ui/tile'
+import { Toggle } from '@/components/ui/toggle'
+import { SEMANTIC_TOKENS, TILE_THEMES, alpha, glass, type TileTone } from '@/lib/tokens'
+
+export interface WatchlistItem {
+  symbol: string
+  name: string
+  /** Last price; numbers are rendered with two decimals, strings as given. */
+  price: string | number
+  /** Signed percentage change (e.g. `-0.86` → `-0.86%`). */
+  changePct: number
+  /** Recent closes for the row sparkline. */
+  points: number[]
+}
+
+export interface WatchlistGroup {
+  id: string
+  /** Label of the group tab, e.g. `沪深`. */
+  label: string
+  items: WatchlistItem[]
+}
+
+export interface WatchlistCardProps {
+  title: string
+  groups: WatchlistGroup[]
+  /** Id of the initially visible group (defaults to the first one). */
+  defaultGroup?: string
+  /** Controlled visible group id; pair with `onGroupChange`. */
+  group?: string
+  onGroupChange?: (id: string) => void
+  /** Highlighted symbol. Clicks are tracked locally and re-synced whenever this prop changes. */
+  selected?: string
+  onSelect?: (symbol: string) => void
+  /** Fired when the star of a row is toggled (favourite state itself is kept locally). */
+  onFavoriteChange?: (symbol: string, favorite: boolean) => void
+  /** Maximum rows rendered per group so the list never overflows the tile (default 6). */
+  maxRows?: number
+  tone?: TileTone
+}
+
+/** SparkChart's value axis starts at zero; rebase to the series' own range so the trend stays readable. */
+function rebase(points: number[]) {
+  if (points.length === 0) return points
+  const min = Math.min(...points)
+  const pad = (Math.max(...points) - min) * 0.08
+  return points.map((p) => p - min + pad)
+}
+
+export function WatchlistCard({
+  title,
+  groups,
+  defaultGroup,
+  group: controlledGroup,
+  onGroupChange,
+  selected,
+  onSelect,
+  onFavoriteChange,
+  maxRows = 6,
+  tone = 'white',
+}: WatchlistCardProps) {
+  const theme = TILE_THEMES[tone]
+  const [localGroup, setLocalGroup] = React.useState(defaultGroup ?? groups[0]?.id ?? '')
+  const groupId = controlledGroup ?? localGroup
+  const setGroupId = (id: string) => {
+    setLocalGroup(id)
+    onGroupChange?.(id)
+  }
+  const [current, setCurrent] = React.useState(selected)
+  const [unstarred, setUnstarred] = React.useState<ReadonlySet<string>>(() => new Set())
+
+  React.useEffect(() => {
+    setCurrent(selected)
+  }, [selected])
+
+  const group = groups.find((g) => g.id === groupId) ?? groups[0]
+  const items = (group?.items ?? []).slice(0, maxRows)
+
+  const selectedBg = theme.dark
+    ? 'rgba(255,255,255,0.1)'
+    : theme.id === 'white'
+      ? 'var(--glaze-n25)'
+      : glass(0.6)
+  const hoverBg = theme.dark
+    ? 'rgba(255,255,255,0.06)'
+    : theme.id === 'white'
+      ? alpha('var(--glaze-n25)', 70)
+      : glass(0.36)
+  const upInk = theme.dark ? 'var(--glaze-mint-300)' : SEMANTIC_TOKENS.normal.ink
+  const downInk = theme.dark ? 'var(--glaze-coral-300)' : SEMANTIC_TOKENS.error.ink
+
+  const handleSelect = (symbol: string) => {
+    setCurrent(symbol)
+    onSelect?.(symbol)
+  }
+
+  const handleFavorite = (symbol: string, favorite: boolean) => {
+    setUnstarred((prev) => {
+      const next = new Set(prev)
+      if (favorite) next.delete(symbol)
+      else next.add(symbol)
+      return next
+    })
+    onFavoriteChange?.(symbol, favorite)
+  }
+
+  return (
+    <Tile size="l" tone={tone} className="justify-start gap-3.5">
+      <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-2">
+        <span className="truncate font-glaze-display text-[19px] font-extrabold">{title}</span>
+        {groups.length > 1 && (
+          <SegmentedControl
+            size="sm"
+            dark={theme.dark}
+            ariaLabel="自选分组"
+            value={group?.id ?? ''}
+            onValueChange={setGroupId}
+            options={groups.map((g) => ({ value: g.id, label: g.label }))}
+          />
+        )}
+      </div>
+
+      {items.length === 0 ? (
+        <div
+          className="flex flex-1 items-center justify-center text-[13px]"
+          style={{ color: theme.soft }}
+        >
+          暂无自选标的
+        </div>
+      ) : (
+        <ul
+          className="m-0 flex flex-1 list-none flex-col gap-0.5 p-0"
+          style={{ '--watch-hover': hoverBg } as React.CSSProperties}
+        >
+          {items.map((item) => {
+            const status = item.changePct > 0 ? 'normal' : item.changePct < 0 ? 'error' : 'disabled'
+            const token = SEMANTIC_TOKENS[status]
+            const lineColor =
+              item.changePct > 0
+                ? 'var(--glaze-mint-500)'
+                : item.changePct < 0
+                  ? 'var(--glaze-coral-500)'
+                  : 'var(--glaze-n300)'
+            const pctInk =
+              item.changePct > 0 ? upInk : item.changePct < 0 ? downInk : theme.ink
+            const isSelected = current === item.symbol
+            const favorite = !unstarred.has(item.symbol)
+
+            return (
+              <li
+                key={item.symbol}
+                className="flex min-h-12 flex-1 items-center gap-0.5 rounded-control pr-1 transition-colors duration-150 ease-[cubic-bezier(0.2,0,0,1)] motion-reduce:transition-none"
+                style={{ backgroundColor: isSelected ? selectedBg : 'transparent' }}
+              >
+                <button
+                  type="button"
+                  aria-pressed={isSelected}
+                  onClick={() => handleSelect(item.symbol)}
+                  className={cn(
+                    'flex min-w-0 flex-1 cursor-pointer self-stretch items-center gap-3 rounded-control border-0 bg-transparent px-2.5 py-1.5 text-left text-inherit outline-none',
+                    'transition-colors duration-150 ease-[cubic-bezier(0.2,0,0,1)] motion-reduce:transition-none',
+                    'focus-visible:ring-2 focus-visible:ring-glaze-periwinkle-500 focus-visible:ring-inset',
+                    !isSelected && 'hover:bg-(--watch-hover)',
+                  )}
+                >
+                  <span className="flex min-w-0 flex-1 flex-col">
+                    <span className="truncate font-glaze-mono text-[13px] leading-5 font-bold">
+                      {item.symbol}
+                    </span>
+                    <span className="truncate text-[11px] leading-4" style={{ color: theme.soft }}>
+                      {item.name}
+                    </span>
+                  </span>
+                  <span aria-hidden="true" className="hidden w-20 shrink-0 sm:block">
+                    <SparkChart
+                      data={rebase(item.points)}
+                      variant="line"
+                      color={lineColor}
+                      strokeWidth={2}
+                      height={30}
+                      showTooltip={false}
+                      tone={tone}
+                    />
+                  </span>
+                  <span className="w-20 shrink-0 truncate text-right font-glaze-display text-[14px] font-extrabold tabular-nums">
+                    {typeof item.price === 'number' ? item.price.toFixed(2) : item.price}
+                  </span>
+                  <span
+                    className="w-17 shrink-0 rounded-full py-0.5 text-center text-[11px] font-semibold whitespace-nowrap tabular-nums"
+                    style={{
+                      backgroundColor: theme.dark ? 'rgba(255,255,255,0.14)' : token.pillBg,
+                      color: theme.dark ? pctInk : token.ink,
+                    }}
+                  >
+                    {item.changePct > 0 ? '+' : ''}
+                    {item.changePct.toFixed(2)}%
+                  </span>
+                </button>
+                <Toggle
+                  size="sm"
+                  pressed={favorite}
+                  onPressedChange={(pressed) => handleFavorite(item.symbol, pressed)}
+                  aria-label={favorite ? `取消自选 ${item.name}` : `加入自选 ${item.name}`}
+                  className="h-8 w-8 shrink-0 bg-transparent px-0 hover:bg-transparent hover:brightness-90 data-pressed:bg-transparent"
+                  style={{ color: favorite ? 'var(--glaze-lemon-500)' : theme.soft }}
+                >
+                  <Star size={16} weight={favorite ? 'fill' : 'regular'} />
+                </Toggle>
+              </li>
+            )
+          })}
+        </ul>
+      )}
+    </Tile>
+  )
+}

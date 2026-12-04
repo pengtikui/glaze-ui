@@ -1,0 +1,26 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "market-index-card",
+  "type": "registry:component",
+  "title": "S41 大盘指数卡 (MarketIndexCard)",
+  "description": "大盘指数卡（S41 · 尺寸 S）— 指数名 + 代码 · 点位大字 + 涨跌点 · 面积微图 · 最高/最低",
+  "registryDependencies": [
+    "@glaze/spark-chart",
+    "@glaze/style",
+    "@glaze/tile",
+    "@glaze/tokens"
+  ],
+  "categories": [
+    "cards",
+    "finance",
+    "size-s"
+  ],
+  "files": [
+    {
+      "path": "registry/glaze/cards/market-index-card.tsx",
+      "type": "registry:component",
+      "target": "components/cards/market-index-card.tsx",
+      "content": "import { SparkChart } from '@/components/ui/spark-chart'\nimport { Tile } from '@/components/ui/tile'\nimport {\n  HUE_PALETTES,\n  SEMANTIC_TOKENS,\n  TILE_THEMES,\n  type TileTheme,\n  type TileTone,\n  alpha,\n  glass,\n} from '@/lib/tokens'\n\ntype Trend = 'up' | 'down' | 'flat'\n\nexport interface MarketIndexCardProps {\n  /** Index name (e.g. `上证指数`). */\n  name: string\n  /** Index code, rendered in mono (e.g. `000001.SH`). */\n  code: string\n  /** Pre-formatted index level. */\n  value: string\n  /** Pre-formatted signed point change (e.g. `+18.42`). */\n  change: string\n  /** Pre-formatted signed change percent (e.g. `+0.58%`), shown in the pill. */\n  changePct: string\n  /** Rising = mint, falling = coral, flat = neutral. */\n  trend: 'up' | 'down' | 'flat'\n  /** Intraday index series; the area sparkline is auto-scaled to its min / max. */\n  points: number[]\n  /** Pre-formatted session high. */\n  high: string\n  /** Pre-formatted session low. */\n  low: string\n  tone?: TileTone\n}\n\nfunction trendColors(trend: Trend, theme: TileTheme) {\n  const token =\n    SEMANTIC_TOKENS[trend === 'up' ? 'normal' : trend === 'down' ? 'error' : 'disabled']\n  const hue = trend === 'up' ? HUE_PALETTES.mint : trend === 'down' ? HUE_PALETTES.coral : null\n  return {\n    line: hue ? hue[500] : theme.dark ? theme.mutedBar : token.dot,\n    ink: theme.dark ? (hue ? hue[300] : theme.soft) : token.ink,\n    pillBg: theme.dark\n      ? alpha(theme.ink, 14)\n      : theme.id === 'white'\n        ? token.pillBg\n        : glass(0.7),\n  }\n}\n\n/** Shift an index series so the sparkline spans its own range instead of starting at 0. */\nfunction rebase(points: number[]) {\n  if (points.length === 0) return { data: points, base: 0 }\n  const min = Math.min(...points)\n  const max = Math.max(...points)\n  const base = min - ((max - min) * 0.18 || Math.abs(min) * 0.01 || 1)\n  return { data: points.map((p) => p - base), base }\n}\n\nexport function MarketIndexCard({\n  name,\n  code,\n  value,\n  change,\n  changePct,\n  trend,\n  points,\n  high,\n  low,\n  tone = 'white',\n}: MarketIndexCardProps) {\n  const theme = TILE_THEMES[tone]\n  const colors = trendColors(trend, theme)\n  const { data, base } = rebase(points)\n\n  return (\n    <Tile size=\"s\" tone={tone} className=\"gap-2\">\n      <div className=\"flex items-center justify-between gap-2\">\n        <div className=\"flex min-w-0 items-baseline gap-1.5\">\n          <span className=\"truncate text-[14px] font-semibold\">{name}</span>\n          <span\n            className=\"shrink-0 font-glaze-mono text-[10px] font-semibold whitespace-nowrap\"\n            style={{ color: theme.soft }}\n          >\n            {code}\n          </span>\n        </div>\n        <span\n          className=\"shrink-0 rounded-full px-2.5 py-0.5 font-glaze-mono text-[11px] font-bold whitespace-nowrap tabular-nums\"\n          style={{ backgroundColor: colors.pillBg, color: colors.ink }}\n        >\n          {changePct}\n        </span>\n      </div>\n\n      <div className=\"flex min-w-0 items-baseline gap-2\">\n        <span className=\"truncate font-glaze-display text-[32px] leading-9 font-extrabold tracking-[-0.03em] tabular-nums\">\n          {value}\n        </span>\n        <span\n          className=\"shrink-0 font-glaze-mono text-[12px] font-bold whitespace-nowrap tabular-nums\"\n          style={{ color: colors.ink }}\n        >\n          {change}\n        </span>\n      </div>\n\n      <SparkChart\n        data={data}\n        variant=\"area\"\n        color={colors.line}\n        label={name}\n        valueFormatter={(v) =>\n          (Number(v) + base).toLocaleString('zh-CN', { maximumFractionDigits: 2 })\n        }\n        strokeWidth={2}\n        tone={tone}\n        height={34}\n      />\n\n      <div\n        className=\"flex items-center justify-between gap-3 text-[11px] whitespace-nowrap\"\n        style={{ color: theme.soft }}\n      >\n        <span className=\"flex min-w-0 items-baseline gap-1.5\">\n          最高\n          <span\n            className=\"truncate font-glaze-mono font-bold tabular-nums\"\n            style={{ color: theme.ink }}\n          >\n            {high}\n          </span>\n        </span>\n        <span className=\"flex min-w-0 items-baseline gap-1.5\">\n          最低\n          <span\n            className=\"truncate font-glaze-mono font-bold tabular-nums\"\n            style={{ color: theme.ink }}\n          >\n            {low}\n          </span>\n        </span>\n      </div>\n    </Tile>\n  )\n}\n"
+    }
+  ]
+}

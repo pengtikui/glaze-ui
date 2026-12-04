@@ -34,4 +34,10 @@ export const BLOCK_LOADERS: Record<string, () => Promise<React.ComponentType>> =
     import('@/components/blocks/dashboard-arrange-block').then((m) => m.DashboardArrangeBlock),
   'schedule-assign-block': () =>
     import('@/components/blocks/schedule-assign-block').then((m) => m.ScheduleAssignBlock),
+  'stock-trading-block': () =>
+    import('@/components/blocks/stock-trading-block').then((m) => m.StockTradingBlock),
+  'market-overview-block': () =>
+    import('@/components/blocks/market-overview-block').then((m) => m.MarketOverviewBlock),
+  'portfolio-overview-block': () =>
+    import('@/components/blocks/portfolio-overview-block').then((m) => m.PortfolioOverviewBlock),
 }

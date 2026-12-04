@@ -3438,6 +3438,80 @@
       ]
     },
     {
+      "name": "stock-quote-card",
+      "type": "registry:component",
+      "title": "S40 个股报价卡 (StockQuoteCard)",
+      "description": "个股报价卡（S40 · 尺寸 S）— 代码 + 交易状态 · 涨跌幅胶囊 · 现价大字 + 涨跌额 · 分时微线",
+      "registryDependencies": [
+        "@glaze/spark-chart",
+        "@glaze/style",
+        "@glaze/tile",
+        "@glaze/tokens"
+      ],
+      "categories": [
+        "cards",
+        "finance",
+        "size-s"
+      ],
+      "files": [
+        {
+          "path": "registry/glaze/cards/stock-quote-card.tsx",
+          "type": "registry:component",
+          "target": "components/cards/stock-quote-card.tsx"
+        }
+      ]
+    },
+    {
+      "name": "market-index-card",
+      "type": "registry:component",
+      "title": "S41 大盘指数卡 (MarketIndexCard)",
+      "description": "大盘指数卡（S41 · 尺寸 S）— 指数名 + 代码 · 点位大字 + 涨跌点 · 面积微图 · 最高/最低",
+      "registryDependencies": [
+        "@glaze/spark-chart",
+        "@glaze/style",
+        "@glaze/tile",
+        "@glaze/tokens"
+      ],
+      "categories": [
+        "cards",
+        "finance",
+        "size-s"
+      ],
+      "files": [
+        {
+          "path": "registry/glaze/cards/market-index-card.tsx",
+          "type": "registry:component",
+          "target": "components/cards/market-index-card.tsx"
+        }
+      ]
+    },
+    {
+      "name": "market-sentiment-card",
+      "type": "registry:component",
+      "title": "S42 市场情绪仪表卡 (MarketSentimentCard)",
+      "description": "市场情绪仪表卡（S42 · 尺寸 S）— 情绪标签胶囊 · 四段半圆仪表 + 指针 · 昨日/上周对比",
+      "dependencies": [
+        "@phosphor-icons/react"
+      ],
+      "registryDependencies": [
+        "@glaze/style",
+        "@glaze/tile",
+        "@glaze/tokens"
+      ],
+      "categories": [
+        "cards",
+        "finance",
+        "size-s"
+      ],
+      "files": [
+        {
+          "path": "registry/glaze/cards/market-sentiment-card.tsx",
+          "type": "registry:component",
+          "target": "components/cards/market-sentiment-card.tsx"
+        }
+      ]
+    },
+    {
       "name": "area-trend-card",
       "type": "registry:component",
       "title": "W1 面积趋势卡 (AreaTrendCard)",
@@ -4454,6 +4528,113 @@
       ]
     },
     {
+      "name": "portfolio-summary-card",
+      "type": "registry:component",
+      "title": "W40 投资组合总览卡 (PortfolioSummaryCard)",
+      "description": "投资组合总览卡（W40 · 尺寸 W）— 总资产大字 · 盈亏胶囊 + 收益率 · 周期分段切换 · 净值面积图",
+      "registryDependencies": [
+        "@glaze/segmented-control",
+        "@glaze/spark-chart",
+        "@glaze/style",
+        "@glaze/tile",
+        "@glaze/tokens"
+      ],
+      "categories": [
+        "cards",
+        "finance",
+        "size-w"
+      ],
+      "files": [
+        {
+          "path": "registry/glaze/cards/portfolio-summary-card.tsx",
+          "type": "registry:component",
+          "target": "components/cards/portfolio-summary-card.tsx"
+        }
+      ]
+    },
+    {
+      "name": "sector-heatmap-card",
+      "type": "registry:component",
+      "title": "W41 板块涨跌热力卡 (SectorHeatmapCard)",
+      "description": "板块涨跌热力卡（W41 · 尺寸 W）— 涨跌图例条 · 板块热力网格（权重跨 2 列）· 名称 + 涨跌幅",
+      "dependencies": [
+        "cn"
+      ],
+      "registryDependencies": [
+        "@glaze/style",
+        "@glaze/tile",
+        "@glaze/tokens"
+      ],
+      "categories": [
+        "cards",
+        "finance",
+        "size-w"
+      ],
+      "files": [
+        {
+          "path": "registry/glaze/cards/sector-heatmap-card.tsx",
+          "type": "registry:component",
+          "target": "components/cards/sector-heatmap-card.tsx"
+        }
+      ]
+    },
+    {
+      "name": "currency-converter-card",
+      "type": "registry:component",
+      "title": "W42 汇率换算卡 (CurrencyConverterCard)",
+      "description": "汇率换算卡（W42 · 尺寸 W）— 金额输入 · 源/目标币种下拉 · 交换按钮 · 换算结果与单位汇率",
+      "dependencies": [
+        "@phosphor-icons/react"
+      ],
+      "registryDependencies": [
+        "@glaze/button",
+        "@glaze/input",
+        "@glaze/select",
+        "@glaze/style",
+        "@glaze/tile",
+        "@glaze/tokens"
+      ],
+      "categories": [
+        "cards",
+        "finance",
+        "size-w"
+      ],
+      "files": [
+        {
+          "path": "registry/glaze/cards/currency-converter-card.tsx",
+          "type": "registry:component",
+          "target": "components/cards/currency-converter-card.tsx"
+        }
+      ]
+    },
+    {
+      "name": "bank-card-card",
+      "type": "registry:component",
+      "title": "W43 银行卡账户卡 (BankCardCard)",
+      "description": "银行卡账户卡（W43 · 尺寸 W）— 银行名 + 卡组织 · 芯片 · 掩码卡号 + 显隐按钮 · 可用余额",
+      "dependencies": [
+        "@phosphor-icons/react"
+      ],
+      "registryDependencies": [
+        "@glaze/button",
+        "@glaze/style",
+        "@glaze/tile",
+        "@glaze/tokens"
+      ],
+      "categories": [
+        "cards",
+        "finance",
+        "size-w"
+      ],
+      "files": [
+        {
+          "path": "registry/glaze/cards/bank-card-card.tsx",
+          "type": "registry:component",
+          "target": "components/cards/bank-card-card.tsx"
+        }
+      ]
+    },
+    {
       "name": "bar-list-card",
       "type": "registry:component",
       "title": "T1 条形排行卡 (BarListCard)",
@@ -4952,6 +5133,83 @@
           "path": "registry/glaze/cards/social-milestone-feed-card.tsx",
           "type": "registry:component",
           "target": "components/cards/social-milestone-feed-card.tsx"
+        }
+      ]
+    },
+    {
+      "name": "market-movers-card",
+      "type": "registry:component",
+      "title": "T21 涨跌幅榜卡 (MarketMoversCard)",
+      "description": "涨跌幅榜卡（T21 · 尺寸 T）— 榜单分段切换 · 排名行（序号 · 代码/名称 · 现价 · 涨跌幅）",
+      "dependencies": [
+        "cn"
+      ],
+      "registryDependencies": [
+        "@glaze/segmented-control",
+        "@glaze/style",
+        "@glaze/tile",
+        "@glaze/tokens"
+      ],
+      "categories": [
+        "cards",
+        "finance",
+        "size-t"
+      ],
+      "files": [
+        {
+          "path": "registry/glaze/cards/market-movers-card.tsx",
+          "type": "registry:component",
+          "target": "components/cards/market-movers-card.tsx"
+        }
+      ]
+    },
+    {
+      "name": "order-book-card",
+      "type": "registry:component",
+      "title": "T22 买卖盘口卡 (OrderBookCard)",
+      "description": "买卖盘口卡（T22 · 尺寸 T）— 五档卖盘深度条 · 最新价 + 涨跌幅 + 价差 · 五档买盘深度条",
+      "registryDependencies": [
+        "@glaze/style",
+        "@glaze/tile",
+        "@glaze/tokens"
+      ],
+      "categories": [
+        "cards",
+        "finance",
+        "size-t"
+      ],
+      "files": [
+        {
+          "path": "registry/glaze/cards/order-book-card.tsx",
+          "type": "registry:component",
+          "target": "components/cards/order-book-card.tsx"
+        }
+      ]
+    },
+    {
+      "name": "transaction-list-card",
+      "type": "registry:component",
+      "title": "T23 交易流水卡 (TransactionListCard)",
+      "description": "交易流水卡（T23 · 尺寸 T）— 流水行（类型图标 · 标题/说明 · 带符号金额 · 时间）",
+      "dependencies": [
+        "@phosphor-icons/react",
+        "cn"
+      ],
+      "registryDependencies": [
+        "@glaze/style",
+        "@glaze/tile",
+        "@glaze/tokens"
+      ],
+      "categories": [
+        "cards",
+        "finance",
+        "size-t"
+      ],
+      "files": [
+        {
+          "path": "registry/glaze/cards/transaction-list-card.tsx",
+          "type": "registry:component",
+          "target": "components/cards/transaction-list-card.tsx"
         }
       ]
     },
@@ -5551,6 +5809,114 @@
       ]
     },
     {
+      "name": "candlestick-chart-card",
+      "type": "registry:component",
+      "title": "L24 K 线行情卡 (CandlestickChartCard)",
+      "description": "K 线行情卡（L24 · 尺寸 L）— 周期分段切换 · 开/高/低/量 · 蜡烛图 + MA5 + 成交量条 · 悬停十字线",
+      "registryDependencies": [
+        "@glaze/segmented-control",
+        "@glaze/style",
+        "@glaze/tile",
+        "@glaze/tokens"
+      ],
+      "categories": [
+        "cards",
+        "finance",
+        "size-l"
+      ],
+      "files": [
+        {
+          "path": "registry/glaze/cards/candlestick-chart-card.tsx",
+          "type": "registry:component",
+          "target": "components/cards/candlestick-chart-card.tsx"
+        }
+      ]
+    },
+    {
+      "name": "asset-allocation-card",
+      "type": "registry:component",
+      "title": "L25 资产配置环形卡 (AssetAllocationCard)",
+      "description": "资产配置环形卡（L25 · 尺寸 L）— 环形图 + 中心总资产 · 图例行（色点 · 占比 · 市值 · 涨跌）",
+      "registryDependencies": [
+        "@glaze/pie-chart",
+        "@glaze/style",
+        "@glaze/tile",
+        "@glaze/tokens"
+      ],
+      "categories": [
+        "cards",
+        "finance",
+        "size-l"
+      ],
+      "files": [
+        {
+          "path": "registry/glaze/cards/asset-allocation-card.tsx",
+          "type": "registry:component",
+          "target": "components/cards/asset-allocation-card.tsx"
+        }
+      ]
+    },
+    {
+      "name": "watchlist-card",
+      "type": "registry:component",
+      "title": "L26 自选股列表卡 (WatchlistCard)",
+      "description": "自选股列表卡（L26 · 尺寸 L）— 分组分段切换 · 行（代码/名称 · 走势微线 · 现价 · 涨跌幅 · 星标）",
+      "dependencies": [
+        "@phosphor-icons/react",
+        "cn"
+      ],
+      "registryDependencies": [
+        "@glaze/segmented-control",
+        "@glaze/spark-chart",
+        "@glaze/style",
+        "@glaze/tile",
+        "@glaze/toggle",
+        "@glaze/tokens"
+      ],
+      "categories": [
+        "cards",
+        "finance",
+        "size-l"
+      ],
+      "files": [
+        {
+          "path": "registry/glaze/cards/watchlist-card.tsx",
+          "type": "registry:component",
+          "target": "components/cards/watchlist-card.tsx"
+        }
+      ]
+    },
+    {
+      "name": "trade-ticket-card",
+      "type": "registry:component",
+      "title": "L27 快捷下单卡 (TradeTicketCard)",
+      "description": "快捷下单卡（L27 · 尺寸 L）— 买卖方向切换 · 委托类型 · 价格/数量步进 · 仓位快捷 · 金额与手续费汇总",
+      "dependencies": [
+        "cn"
+      ],
+      "registryDependencies": [
+        "@glaze/button",
+        "@glaze/number-field",
+        "@glaze/segmented-control",
+        "@glaze/select",
+        "@glaze/style",
+        "@glaze/tile",
+        "@glaze/tokens"
+      ],
+      "categories": [
+        "cards",
+        "finance",
+        "size-l"
+      ],
+      "files": [
+        {
+          "path": "registry/glaze/cards/trade-ticket-card.tsx",
+          "type": "registry:component",
+          "target": "components/cards/trade-ticket-card.tsx"
+        }
+      ]
+    },
+    {
       "name": "data-table-card",
       "type": "registry:component",
       "title": "F1 数据表格通栏卡 (DataTableCard)",
@@ -6050,6 +6416,60 @@
       ]
     },
     {
+      "name": "stock-screener-card",
+      "type": "registry:component",
+      "title": "F20 行情筛选表格卡 (StockScreenerCard)",
+      "description": "行情筛选表格卡（F20 · 尺寸 F）— 搜索 + 板块筛选 · 现价/涨跌幅/成交量/市值/市盈率 · 近 7 日走势 · 分页",
+      "registryDependencies": [
+        "@glaze/data-table",
+        "@glaze/hue-tag",
+        "@glaze/spark-chart",
+        "@glaze/status-pill",
+        "@glaze/style",
+        "@glaze/tile",
+        "@glaze/tokens"
+      ],
+      "categories": [
+        "cards",
+        "finance",
+        "size-f"
+      ],
+      "files": [
+        {
+          "path": "registry/glaze/cards/stock-screener-card.tsx",
+          "type": "registry:component",
+          "target": "components/cards/stock-screener-card.tsx"
+        }
+      ]
+    },
+    {
+      "name": "ticker-tape-card",
+      "type": "registry:component",
+      "title": "F21 行情跑马灯通栏卡 (TickerTapeCard)",
+      "description": "行情跑马灯通栏卡（F21 · 尺寸 F）— 实时标签胶囊 + 呼吸点 · 无缝循环行情带 · 两端渐隐",
+      "dependencies": [
+        "@phosphor-icons/react",
+        "cn"
+      ],
+      "registryDependencies": [
+        "@glaze/style",
+        "@glaze/tile",
+        "@glaze/tokens"
+      ],
+      "categories": [
+        "cards",
+        "finance",
+        "size-f"
+      ],
+      "files": [
+        {
+          "path": "registry/glaze/cards/ticker-tape-card.tsx",
+          "type": "registry:component",
+          "target": "components/cards/ticker-tape-card.tsx"
+        }
+      ]
+    },
+    {
       "name": "auth-login-block",
       "type": "registry:block",
       "title": "认证登录区块 (AuthLoginBlock)",
@@ -6513,6 +6933,108 @@
           "path": "registry/glaze/blocks/schedule-assign-block.tsx",
           "type": "registry:block",
           "target": "components/blocks/schedule-assign-block.tsx"
+        }
+      ]
+    },
+    {
+      "name": "stock-trading-block",
+      "type": "registry:block",
+      "title": "股票交易台 (StockTradingBlock)",
+      "description": "自选列表、K 线、五档盘口、下单面板与当日委托联动的交易工作区：切换标的即同步刷新行情，提交委托后实时扣减资金与持仓并写入委托流水。",
+      "dependencies": [
+        "@phosphor-icons/react",
+        "cn"
+      ],
+      "registryDependencies": [
+        "@glaze/candlestick-chart-card",
+        "@glaze/grid",
+        "@glaze/order-book-card",
+        "@glaze/status-pill",
+        "@glaze/style",
+        "@glaze/toast",
+        "@glaze/trade-ticket-card",
+        "@glaze/transaction-list-card",
+        "@glaze/watchlist-card"
+      ],
+      "categories": [
+        "blocks",
+        "finance"
+      ],
+      "files": [
+        {
+          "path": "registry/glaze/blocks/stock-trading-block.tsx",
+          "type": "registry:block",
+          "target": "components/blocks/stock-trading-block.tsx"
+        }
+      ]
+    },
+    {
+      "name": "market-overview-block",
+      "type": "registry:block",
+      "title": "市场行情总览 (MarketOverviewBlock)",
+      "description": "沪深 / 港股 / 美股一键切换的大盘总览：行情跑马灯、三大指数、情绪仪表、板块热力、涨跌榜、资金流向与涨跌家数分布同屏呈现。",
+      "dependencies": [
+        "cn"
+      ],
+      "registryDependencies": [
+        "@glaze/grid",
+        "@glaze/market-index-card",
+        "@glaze/market-movers-card",
+        "@glaze/market-sentiment-card",
+        "@glaze/sector-heatmap-card",
+        "@glaze/segmented-control",
+        "@glaze/status-pill",
+        "@glaze/style",
+        "@glaze/ticker-tape-card",
+        "@glaze/tile",
+        "@glaze/toast",
+        "@glaze/tokens"
+      ],
+      "categories": [
+        "blocks",
+        "finance"
+      ],
+      "files": [
+        {
+          "path": "registry/glaze/blocks/market-overview-block.tsx",
+          "type": "registry:block",
+          "target": "components/blocks/market-overview-block.tsx"
+        }
+      ]
+    },
+    {
+      "name": "portfolio-overview-block",
+      "type": "registry:block",
+      "title": "投资组合总览 (PortfolioOverviewBlock)",
+      "description": "多账户资产总览：净值走势与盈亏、资产配置环形图、持仓明细（市值 / 浮盈 / 仓位）、资金流水、结算银行卡与基准指数对照。",
+      "dependencies": [
+        "@phosphor-icons/react",
+        "cn"
+      ],
+      "registryDependencies": [
+        "@glaze/asset-allocation-card",
+        "@glaze/bank-card-card",
+        "@glaze/button",
+        "@glaze/grid",
+        "@glaze/market-index-card",
+        "@glaze/portfolio-summary-card",
+        "@glaze/segmented-control",
+        "@glaze/stock-quote-card",
+        "@glaze/style",
+        "@glaze/tile",
+        "@glaze/toast",
+        "@glaze/tokens",
+        "@glaze/transaction-list-card"
+      ],
+      "categories": [
+        "blocks",
+        "finance"
+      ],
+      "files": [
+        {
+          "path": "registry/glaze/blocks/portfolio-overview-block.tsx",
+          "type": "registry:block",
+          "target": "components/blocks/portfolio-overview-block.tsx"
         }
       ]
     },
@@ -7208,6 +7730,80 @@
           "path": "registry/glaze/pages/dashboard-builder-page.tsx",
           "type": "registry:page",
           "target": "components/pages/dashboard-builder-page.tsx"
+        }
+      ]
+    },
+    {
+      "name": "page-stock-terminal",
+      "type": "registry:block",
+      "title": "Page 18 · 股票交易终端",
+      "description": "集行情、盘口、下单与选股于一体的证券交易终端：交易 / 行情 / 选股三视图切换，在跑马灯、涨跌榜或筛选表格中点击任意标的即可带入交易台。",
+      "dependencies": [
+        "@phosphor-icons/react"
+      ],
+      "registryDependencies": [
+        "@glaze/avatar",
+        "@glaze/hue-tag",
+        "@glaze/input",
+        "@glaze/market-overview-block",
+        "@glaze/segmented-control",
+        "@glaze/status-pill",
+        "@glaze/stock-screener-card",
+        "@glaze/stock-trading-block",
+        "@glaze/style",
+        "@glaze/ticker-tape-card",
+        "@glaze/tile",
+        "@glaze/toast",
+        "@glaze/tokens"
+      ],
+      "categories": [
+        "pages",
+        "finance"
+      ],
+      "files": [
+        {
+          "path": "registry/glaze/pages/stock-terminal-page.tsx",
+          "type": "registry:page",
+          "target": "components/pages/stock-terminal-page.tsx"
+        }
+      ]
+    },
+    {
+      "name": "page-wealth-dashboard",
+      "type": "registry:block",
+      "title": "Page 19 · 个人财富管理看板",
+      "description": "面向个人投资者的财富首页：跨账户资产与持仓总览、理财目标进度、定投计划开关、汇率换算与风险匹配，并通过对话框完成银证转账。",
+      "dependencies": [
+        "@phosphor-icons/react"
+      ],
+      "registryDependencies": [
+        "@glaze/button",
+        "@glaze/currency-converter-card",
+        "@glaze/dialog",
+        "@glaze/field",
+        "@glaze/grid",
+        "@glaze/hue-tag",
+        "@glaze/input",
+        "@glaze/market-sentiment-card",
+        "@glaze/portfolio-overview-block",
+        "@glaze/progress",
+        "@glaze/segmented-control",
+        "@glaze/status-pill",
+        "@glaze/style",
+        "@glaze/switch",
+        "@glaze/tile",
+        "@glaze/toast",
+        "@glaze/tokens"
+      ],
+      "categories": [
+        "pages",
+        "finance"
+      ],
+      "files": [
+        {
+          "path": "registry/glaze/pages/wealth-dashboard-page.tsx",
+          "type": "registry:page",
+          "target": "components/pages/wealth-dashboard-page.tsx"
         }
       ]
     }

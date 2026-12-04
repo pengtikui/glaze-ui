@@ -1,0 +1,28 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "sector-heatmap-card",
+  "type": "registry:component",
+  "title": "W41 板块涨跌热力卡 (SectorHeatmapCard)",
+  "description": "板块涨跌热力卡（W41 · 尺寸 W）— 涨跌图例条 · 板块热力网格（权重跨 2 列）· 名称 + 涨跌幅",
+  "dependencies": [
+    "cn"
+  ],
+  "registryDependencies": [
+    "@glaze/style",
+    "@glaze/tile",
+    "@glaze/tokens"
+  ],
+  "categories": [
+    "cards",
+    "finance",
+    "size-w"
+  ],
+  "files": [
+    {
+      "path": "registry/glaze/cards/sector-heatmap-card.tsx",
+      "type": "registry:component",
+      "target": "components/cards/sector-heatmap-card.tsx",
+      "content": "import { cn } from 'cn'\nimport { Tile } from '@/components/ui/tile'\nimport { HUE_PALETTES, TILE_THEMES, type TileTheme, type TileTone, alpha } from '@/lib/tokens'\n\nexport interface SectorHeatmapItem {\n  name: string\n  /** Change in percent, signed (e.g. `2.36` → `+2.36%`). */\n  changePct: number\n  /** Relative size; `2` or more makes the cell span two columns. */\n  weight?: number\n}\n\nexport interface SectorHeatmapCardProps {\n  title: string\n  /** Cells flow into a 6-column grid; 12 column units (two rows) fit the default height. */\n  sectors: SectorHeatmapItem[]\n  /** |changePct| at which the cell colour is fully saturated. */\n  maxPct?: number\n  tone?: TileTone\n}\n\nconst MIN_ALPHA = 12\nconst MAX_ALPHA = 60\n\n/** Mint for gains, coral for losses; intensity scales with |pct| / maxPct. */\nfunction cellColor(pct: number, maxPct: number, theme: TileTheme) {\n  if (pct === 0 || maxPct <= 0) return theme.track\n  const ratio = Math.min(1, Math.abs(pct) / maxPct)\n  const hue = pct > 0 ? HUE_PALETTES.mint : HUE_PALETTES.coral\n  return alpha(hue[500], Math.round(MIN_ALPHA + (MAX_ALPHA - MIN_ALPHA) * ratio))\n}\n\nfunction formatPct(pct: number) {\n  return `${pct > 0 ? '+' : ''}${pct.toFixed(2)}%`\n}\n\nexport function SectorHeatmapCard({\n  title,\n  sectors,\n  maxPct = 3,\n  tone = 'white',\n}: SectorHeatmapCardProps) {\n  const theme = TILE_THEMES[tone]\n  const legend = [-maxPct, -maxPct / 2, 0, maxPct / 2, maxPct]\n\n  return (\n    <Tile size=\"w\" tone={tone} className=\"justify-start gap-3\">\n      <div className=\"flex items-center justify-between gap-2\">\n        <span className=\"truncate font-glaze-display text-[17px] font-extrabold\">{title}</span>\n        <span\n          className=\"flex shrink-0 items-center gap-1 text-[11px] font-medium whitespace-nowrap\"\n          style={{ color: theme.soft }}\n          aria-hidden\n        >\n          <span>跌</span>\n          {legend.map((pct, idx) => (\n            <span\n              key={idx}\n              className=\"h-2.5 w-4 rounded-full\"\n              style={{ backgroundColor: cellColor(pct, maxPct, theme) }}\n            />\n          ))}\n          <span>涨</span>\n        </span>\n      </div>\n\n      <div className=\"grid flex-1 grid-flow-dense auto-rows-fr grid-cols-3 gap-1.5 sm:grid-cols-6\">\n        {sectors.map((s) => (\n          <div\n            key={s.name}\n            className={cn(\n              'flex min-h-12 min-w-0 flex-col justify-between gap-1 rounded-control px-2.5 py-2',\n              (s.weight ?? 1) >= 2 && 'col-span-2',\n            )}\n            style={{ backgroundColor: cellColor(s.changePct, maxPct, theme) }}\n          >\n            <span className=\"truncate text-[12px] leading-4 font-bold\">{s.name}</span>\n            <span className=\"truncate font-glaze-mono text-[12px] leading-4 font-bold tabular-nums\">\n              {formatPct(s.changePct)}\n            </span>\n          </div>\n        ))}\n      </div>\n    </Tile>\n  )\n}\n"
+    }
+  ]
+}

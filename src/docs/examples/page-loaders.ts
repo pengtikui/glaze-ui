@@ -28,4 +28,8 @@ export const PAGE_LOADERS: Record<string, () => Promise<React.ComponentType>> = 
     import('@/registry/glaze/pages/project-kanban-page').then((m) => m.ProjectKanbanPage),
   'dashboard-builder': () =>
     import('@/registry/glaze/pages/dashboard-builder-page').then((m) => m.DashboardBuilderPage),
+  'stock-terminal': () =>
+    import('@/registry/glaze/pages/stock-terminal-page').then((m) => m.StockTerminalPage),
+  'wealth-dashboard': () =>
+    import('@/registry/glaze/pages/wealth-dashboard-page').then((m) => m.WealthDashboardPage),
 }

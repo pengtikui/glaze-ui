@@ -1,4 +1,4 @@
-# Glaze 17 Full Application Pages
+# Glaze 19 Full Application Pages
 
 Each page can be viewed standalone at `/view/pages/<slug>` (outside the docs frame) or installed via shadcn CLI.
 
@@ -21,3 +21,5 @@ Each page can be viewed standalone at `/view/pages/<slug>` (outside the docs fra
 | 15 | 云原生运维与可观测性中心 (`CloudOpsDemoPage`) | ops | `/view/pages/cloud-ops` | `npx shadcn@latest add @glaze/page-cloud-ops` | 展示全站 30 日 SLA 状态、集群资源三环监控、告警事件日志、散点延迟分布与全局命令栏的 SRE 运维中心。 |
 | 16 | 项目看板与迭代规划台 (`ProjectKanbanPage`) | workspace | `/view/pages/project-kanban` | `npx shadcn@latest add @glaze/page-project-kanban` | 基于 @dnd-kit/react 的迭代工作台：拖拽看板流转任务并联动迭代完成度，点击卡片滑出详情抽屉，可切换至路线图优先级排序与值班排班视图。 |
 | 17 | 可拖拽编排的数据看板 (`DashboardBuilderPage`) | dashboard | `/view/pages/dashboard-builder` | `npx shadcn@latest add @glaze/page-dashboard-builder` | 用户可自定义的经营看板：编辑模式下拖拽真实 Glaze 卡片在 4 列栅格中重排，通过组件库抽屉显隐卡片，布局持久化到 localStorage。 |
+| 18 | 股票交易终端 (`StockTerminalPage`) | finance | `/view/pages/stock-terminal` | `npx shadcn@latest add @glaze/page-stock-terminal` | 集行情、盘口、下单与选股于一体的证券交易终端：交易 / 行情 / 选股三视图切换，在跑马灯、涨跌榜或筛选表格中点击任意标的即可带入交易台。 |
+| 19 | 个人财富管理看板 (`WealthDashboardPage`) | finance | `/view/pages/wealth-dashboard` | `npx shadcn@latest add @glaze/page-wealth-dashboard` | 面向个人投资者的财富首页：跨账户资产与持仓总览、理财目标进度、定投计划开关、汇率换算与风险匹配，并通过对话框完成银证转账。 |

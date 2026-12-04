@@ -1,0 +1,180 @@
+import * as React from 'react'
+import { ArrowsLeftRight } from '@phosphor-icons/react'
+import { Button } from '@/components/ui/button'
+import { Input } from '@/components/ui/input'
+import { Select } from '@/components/ui/select'
+import { Tile } from '@/components/ui/tile'
+import { TILE_THEMES, type TileTone, glass } from '@/lib/tokens'
+
+export interface CurrencyConverterCurrency {
+  /** ISO code, rendered in mono (e.g. `USD`). */
+  code: string
+  name: string
+  /** Value of 1 unit of this currency in the shared base currency (base itself = 1). */
+  rateToBase: number
+}
+
+export interface CurrencyConverterState {
+  from: string
+  to: string
+  amount: number
+  /** Converted amount in the `to` currency; `NaN` when the input is not a number. */
+  result: number
+}
+
+export interface CurrencyConverterCardProps {
+  title?: string
+  currencies: CurrencyConverterCurrency[]
+  /** Initial source currency code. */
+  defaultFrom: string
+  /** Initial target currency code. */
+  defaultTo: string
+  defaultAmount?: number
+  /** Quote timestamp caption (e.g. `14:32 更新`). */
+  updatedAt?: string
+  /** Fired whenever the amount or either currency changes. */
+  onChange?: (state: CurrencyConverterState) => void
+  tone?: TileTone
+}
+
+function formatAmount(value: number) {
+  if (!Number.isFinite(value)) return '—'
+  const small = value !== 0 && Math.abs(value) < 1
+  return value.toLocaleString('en-US', {
+    minimumFractionDigits: 2,
+    maximumFractionDigits: small ? 4 : 2,
+  })
+}
+
+function formatRate(value: number) {
+  if (!Number.isFinite(value)) return '—'
+  return value.toLocaleString('en-US', { maximumFractionDigits: Math.abs(value) < 1 ? 6 : 4 })
+}
+
+export function CurrencyConverterCard({
+  title = '汇率换算',
+  currencies,
+  defaultFrom,
+  defaultTo,
+  defaultAmount = 1,
+  updatedAt,
+  onChange,
+  tone = 'white',
+}: CurrencyConverterCardProps) {
+  const theme = TILE_THEMES[tone]
+  const [from, setFrom] = React.useState(defaultFrom)
+  const [to, setTo] = React.useState(defaultTo)
+  const [amountText, setAmountText] = React.useState(String(defaultAmount))
+
+  const rateOf = (code: string) => currencies.find((c) => c.code === code)?.rateToBase
+  const convert = (amount: number, fromCode: string, toCode: string) => {
+    const fromRate = rateOf(fromCode)
+    const toRate = rateOf(toCode)
+    if (fromRate === undefined || !toRate) return Number.NaN
+    return (amount * fromRate) / toRate
+  }
+  const parse = (text: string) => (text.trim() === '' ? Number.NaN : Number(text))
+
+  const amount = parse(amountText)
+  const result = convert(amount, from, to)
+  const unitRate = convert(1, from, to)
+
+  const update = (nextFrom: string, nextTo: string, nextText: string) => {
+    setFrom(nextFrom)
+    setTo(nextTo)
+    setAmountText(nextText)
+    const nextAmount = parse(nextText)
+    onChange?.({
+      from: nextFrom,
+      to: nextTo,
+      amount: nextAmount,
+      result: convert(nextAmount, nextFrom, nextTo),
+    })
+  }
+
+  const options = currencies.map((c) => ({ value: c.code, label: `${c.code} ${c.name}` }))
+  const surface = theme.id === 'white' ? 'soft' : 'white'
+  const pastel = !theme.dark && theme.id !== 'white'
+
+  return (
+    <Tile size="w" tone={tone} className="gap-3">
+      <div className="flex items-center justify-between gap-2">
+        <span className="truncate text-[14px] font-medium" style={{ color: theme.soft }}>
+          {title}
+        </span>
+        {updatedAt && (
+          <span className="shrink-0 text-[12px] whitespace-nowrap" style={{ color: theme.soft }}>
+            {updatedAt}
+          </span>
+        )}
+      </div>
+
+      <div className="flex flex-wrap items-center gap-2">
+        <div className="min-w-0 flex-1 basis-36">
+          <Input
+            aria-label="兑换金额"
+            inputMode="decimal"
+            surface={surface}
+            value={amountText}
+            onChange={(e) => {
+              const [int = '', ...rest] = e.target.value.replace(/[^\d.]/g, '').split('.')
+              update(from, to, rest.length > 0 ? `${int}.${rest.join('')}` : int)
+            }}
+            className="min-w-0 font-glaze-display font-bold tabular-nums"
+            trailingElement={
+              <span className="font-glaze-mono text-[12px] font-bold text-glaze-n600">{from}</span>
+            }
+          />
+        </div>
+        <div className="flex min-w-0 flex-[2] basis-64 items-center gap-2">
+          <div className="min-w-0 flex-1">
+            <Select
+              options={options}
+              surface={surface}
+              value={from}
+              onValueChange={(code) => update(code, code === to ? from : to, amountText)}
+            />
+          </div>
+          <Button
+            size="icon"
+            variant={theme.dark ? 'dark-surface' : 'secondary'}
+            aria-label="交换币种"
+            onClick={() => update(to, from, amountText)}
+            className={pastel ? 'hover:brightness-95' : undefined}
+            style={pastel ? { backgroundColor: glass(0.7), color: theme.ink } : undefined}
+          >
+            <ArrowsLeftRight size={16} weight="bold" />
+          </Button>
+          <div className="min-w-0 flex-1">
+            <Select
+              options={options}
+              surface={surface}
+              value={to}
+              onValueChange={(code) => update(code === from ? to : from, code, amountText)}
+            />
+          </div>
+        </div>
+      </div>
+
+      <div className="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1">
+        <div className="flex min-w-0 items-baseline gap-1.5">
+          <span className="truncate font-glaze-display text-[34px] leading-10 font-extrabold tracking-[-0.03em] tabular-nums">
+            {formatAmount(result)}
+          </span>
+          <span
+            className="shrink-0 font-glaze-mono text-[13px] font-bold"
+            style={{ color: theme.soft }}
+          >
+            {to}
+          </span>
+        </div>
+        <span
+          className="shrink-0 font-glaze-mono text-[12px] whitespace-nowrap tabular-nums"
+          style={{ color: theme.soft }}
+        >
+          1 {from} = {formatRate(unitRate)} {to}
+        </span>
+      </div>
+    </Tile>
+  )
+}

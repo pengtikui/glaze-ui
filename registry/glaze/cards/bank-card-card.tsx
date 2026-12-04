@@ -1,0 +1,146 @@
+import * as React from 'react'
+import { Eye, EyeSlash } from '@phosphor-icons/react'
+import { Button } from '@/components/ui/button'
+import { Tile } from '@/components/ui/tile'
+import { HUE_PALETTES, TILE_THEMES, type TileTone, alpha, glass } from '@/lib/tokens'
+
+export interface BankCardCardProps {
+  /** Issuing bank name. */
+  bank: string
+  /** Cardholder name. */
+  holder: string
+  /** Full card number (spaces optional); only the last group shows until revealed. */
+  number: string
+  /** Expiry in `MM/YY`. */
+  expiry: string
+  /** Pre-formatted available balance, without currency sign. */
+  balance: string
+  /** Currency sign or code shown before the balance. */
+  currency?: string
+  /** Card network wordmark text (e.g. `UnionPay`, `VISA`). */
+  network?: string
+  /** Show the full number initially. */
+  defaultRevealed?: boolean
+  /** Fired when the eye toggle shows / hides the full number. */
+  onRevealChange?: (revealed: boolean) => void
+  tone?: TileTone
+}
+
+export function BankCardCard({
+  bank,
+  holder,
+  number,
+  expiry,
+  balance,
+  currency = '¥',
+  network,
+  defaultRevealed = false,
+  onRevealChange,
+  tone = 'ink',
+}: BankCardCardProps) {
+  const theme = TILE_THEMES[tone]
+  const [revealed, setRevealed] = React.useState(defaultRevealed)
+
+  const groups = number.replace(/\s+/g, '').match(/.{1,4}/g) ?? []
+  const display = groups
+    .map((g, i) => (revealed || i === groups.length - 1 ? g : '•'.repeat(g.length)))
+    .join(' ')
+
+  const pastel = !theme.dark && theme.id !== 'white'
+  const chipLine = alpha(HUE_PALETTES.peach[900], 32)
+
+  return (
+    <Tile size="w" tone={tone} className="gap-3">
+      <span
+        aria-hidden
+        className="pointer-events-none absolute -top-24 -right-14 h-60 w-60 rounded-full"
+        style={{ backgroundColor: alpha(theme.accent, theme.dark ? 16 : 10) }}
+      />
+      <span
+        aria-hidden
+        className="pointer-events-none absolute right-28 -bottom-32 h-52 w-52 rounded-full"
+        style={{ backgroundColor: alpha(theme.accent, theme.dark ? 10 : 7) }}
+      />
+
+      <div className="relative flex items-center justify-between gap-3">
+        <span className="truncate font-glaze-display text-[17px] font-extrabold">{bank}</span>
+        {network && (
+          <span
+            className="shrink-0 font-glaze-display text-[14px] font-extrabold tracking-[0.04em] whitespace-nowrap italic"
+            style={{ color: theme.soft }}
+          >
+            {network}
+          </span>
+        )}
+      </div>
+
+      <div className="relative flex items-center gap-3">
+        <span
+          aria-hidden
+          className="relative h-7 w-9.5 shrink-0 overflow-hidden rounded-[7px]"
+          style={{
+            backgroundImage: `linear-gradient(135deg, ${HUE_PALETTES.lemon[300]}, ${HUE_PALETTES.peach[300]})`,
+          }}
+        >
+          <span
+            className="absolute inset-x-0 top-1/2 h-px -translate-y-1/2"
+            style={{ backgroundColor: chipLine }}
+          />
+          <span className="absolute inset-y-0 left-1/3 w-px" style={{ backgroundColor: chipLine }} />
+          <span
+            className="absolute inset-y-0 right-1/3 w-px"
+            style={{ backgroundColor: chipLine }}
+          />
+        </span>
+        <span className="min-w-0 flex-1 truncate font-glaze-mono text-[19px] font-bold tracking-[0.08em] tabular-nums">
+          {display}
+        </span>
+        <Button
+          size="icon"
+          variant={theme.dark ? 'dark-surface' : 'secondary'}
+          className={pastel ? 'h-8 w-8 hover:brightness-95' : 'h-8 w-8'}
+          style={pastel ? { backgroundColor: glass(0.7), color: theme.ink } : undefined}
+          aria-label={revealed ? '隐藏卡号' : '显示完整卡号'}
+          aria-pressed={revealed}
+          onClick={() => {
+            const next = !revealed
+            setRevealed(next)
+            onRevealChange?.(next)
+          }}
+        >
+          {revealed ? <EyeSlash size={16} weight="bold" /> : <Eye size={16} weight="bold" />}
+        </Button>
+      </div>
+
+      <div className="relative flex flex-wrap items-end justify-between gap-x-4 gap-y-2">
+        <div className="flex min-w-0 items-end gap-5">
+          <div className="min-w-0">
+            <div className="text-[11px]" style={{ color: theme.soft }}>
+              持卡人
+            </div>
+            <div className="truncate text-[13px] font-bold">{holder}</div>
+          </div>
+          <div className="shrink-0">
+            <div className="text-[11px]" style={{ color: theme.soft }}>
+              有效期
+            </div>
+            <div className="font-glaze-mono text-[13px] font-bold tabular-nums">{expiry}</div>
+          </div>
+        </div>
+        <div className="min-w-0 text-right">
+          <div className="text-[11px]" style={{ color: theme.soft }}>
+            可用余额
+          </div>
+          <div className="flex min-w-0 items-baseline justify-end gap-1">
+            <span className="shrink-0 text-[14px] font-bold" style={{ color: theme.soft }}>
+              {currency}
+            </span>
+            <span className="truncate font-glaze-display text-[26px] leading-8 font-extrabold tracking-[-0.02em] tabular-nums">
+              {balance}
+            </span>
+          </div>
+        </div>
+      </div>
+    </Tile>
+  )
+}

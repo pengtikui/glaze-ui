@@ -1375,6 +1375,7 @@ export const CARD_DOMAIN_CATEGORIES = [
   { id: 'ops', title: '运维、拓扑与 IoT', en: 'Ops, Topology & IoT' },
   { id: 'ai', title: 'AI 与智能体', en: 'AI & Agents' },
   { id: 'social', title: '社交与个人主页', en: 'Social & Creator Bio' },
+  { id: 'finance', title: '金融与行情', en: 'Finance & Markets' },
   { id: 'collaboration', title: '列表、日程与协作', en: 'Lists, Schedule & Tasks' },
   { id: 'controls', title: '交互、表单与控制', en: 'Forms, Controls & Actions' },
   { id: 'data-views', title: '表格与通栏视图', en: 'Tables & Full-Width' },
@@ -1422,6 +1423,9 @@ export const CARDS_CATALOG_RAW = [
   ['S37', 'SocialSupportCard', '创作者赞赏小卡', '支持者头像组 · 目标进度条 · 多档位打赏支持', 'social'],
   ['S38', 'SocialAudioNowCard', '音乐播客实时播放小卡', '唱片封面 · 动态声波条 · 播停与红心收藏', 'social'],
   ['S39', 'SocialCommunityInviteCard', '社区频道邀请小卡', '在线呼吸点 · 成员头像组 · 一键加入社区', 'social'],
+  ['S40', 'StockQuoteCard', '个股报价卡', '代码 + 交易状态 · 涨跌幅胶囊 · 现价大字 + 涨跌额 · 分时微线', 'finance'],
+  ['S41', 'MarketIndexCard', '大盘指数卡', '指数名 + 代码 · 点位大字 + 涨跌点 · 面积微图 · 最高/最低', 'finance'],
+  ['S42', 'MarketSentimentCard', '市场情绪仪表卡', '情绪标签胶囊 · 四段半圆仪表 + 指针 · 昨日/上周对比', 'finance'],
 
   // W (2×1) — 32 cards
   ['W1', 'AreaTrendCard', '面积趋势卡', '标题 · 现值 · 面积折线', 'charts'],
@@ -1463,6 +1467,10 @@ export const CARDS_CATALOG_RAW = [
   ['W37', 'SocialVideoDropCard', '最新视频播客横卡', '柔彩封面 · 订阅追番与稍后再看 · 播放量互动', 'social'],
   ['W38', 'SocialGithubContribCard', 'GitHub 提交记录横卡', '7×18 绿阶贡献热力图 · 连续提交 · 语言条与 Follow', 'social'],
   ['W39', 'SocialAppDownloadCard', 'App Store 应用下载横卡', '应用图标 · 4.9★ 评分 · 交互式获取/下载按钮', 'social'],
+  ['W40', 'PortfolioSummaryCard', '投资组合总览卡', '总资产大字 · 盈亏胶囊 + 收益率 · 周期分段切换 · 净值面积图', 'finance'],
+  ['W41', 'SectorHeatmapCard', '板块涨跌热力卡', '涨跌图例条 · 板块热力网格（权重跨 2 列）· 名称 + 涨跌幅', 'finance'],
+  ['W42', 'CurrencyConverterCard', '汇率换算卡', '金额输入 · 源/目标币种下拉 · 交换按钮 · 换算结果与单位汇率', 'finance'],
+  ['W43', 'BankCardCard', '银行卡账户卡', '银行名 + 卡组织 · 芯片 · 掩码卡号 + 显隐按钮 · 可用余额', 'finance'],
 
   // T (1×2) — 17 cards
   ['T1', 'BarListCard', '条形排行卡', '总指标 · 进度条排行列表', 'collaboration'],
@@ -1485,6 +1493,9 @@ export const CARDS_CATALOG_RAW = [
   ['T18', 'SocialLinksStackCard', '社交精选链接竖卡', '头像抬头 · 胶囊堆叠链接树 · 底部社媒栏', 'social'],
   ['T19', 'SocialPresenceListCard', '全平台在线状态竖卡', '总体可用状态 · 多平台实时动态与粉丝数列表', 'social'],
   ['T20', 'SocialMilestoneFeedCard', '社交涨粉里程碑竖卡', '跨平台成就时间轴 · 平台图标与高亮数据胶囊', 'social'],
+  ['T21', 'MarketMoversCard', '涨跌幅榜卡', '榜单分段切换 · 排名行（序号 · 代码/名称 · 现价 · 涨跌幅）', 'finance'],
+  ['T22', 'OrderBookCard', '买卖盘口卡', '五档卖盘深度条 · 最新价 + 涨跌幅 + 价差 · 五档买盘深度条', 'finance'],
+  ['T23', 'TransactionListCard', '交易流水卡', '流水行（类型图标 · 标题/说明 · 带符号金额 · 时间）', 'finance'],
 
   // L (2×2) — 20 cards
   ['L1', 'HeroMetricCard', '主指标英雄大卡', '深色聚焦 · 趋势线 · 3 副指标', 'metrics'],
@@ -1510,6 +1521,10 @@ export const CARDS_CATALOG_RAW = [
   ['L21', 'CreatorProfileGridCard', '创作者主页聚合大卡', '简介认证 · 2×2 品牌子瓷砖 · 精选作品条', 'social'],
   ['L22', 'SocialAudienceTrendCard', '全网涨粉趋势大卡', '多平台分段切换 · 面积趋势图 · 互动率与日均净增', 'social'],
   ['L23', 'SocialDesignShowcaseCard', '设计平台作品集大卡', 'Figma/Dribbble/Behance 风格 · 2×2 作品画廊与点赞收藏', 'social'],
+  ['L24', 'CandlestickChartCard', 'K 线行情卡', '周期分段切换 · 开/高/低/量 · 蜡烛图 + MA5 + 成交量条 · 悬停十字线', 'finance'],
+  ['L25', 'AssetAllocationCard', '资产配置环形卡', '环形图 + 中心总资产 · 图例行（色点 · 占比 · 市值 · 涨跌）', 'finance'],
+  ['L26', 'WatchlistCard', '自选股列表卡', '分组分段切换 · 行（代码/名称 · 走势微线 · 现价 · 涨跌幅 · 星标）', 'finance'],
+  ['L27', 'TradeTicketCard', '快捷下单卡', '买卖方向切换 · 委托类型 · 价格/数量步进 · 仓位快捷 · 金额与手续费汇总', 'finance'],
 
   // F (4×auto) — 18 cards
   ['F1', 'DataTableCard', '数据表格通栏卡', '基于 TanStack DataTable 的排序、搜索、筛选与列显隐通栏卡', 'data-views'],
@@ -1531,6 +1546,8 @@ export const CARDS_CATALOG_RAW = [
   ['F17', 'TopologyMapCard', '交互网络拓扑通栏卡', '实时流量连线 · 上下游路径追踪 · 缩放工具栏', 'ops'],
   ['F18', 'SplitCompareCard', '可调分栏对比通栏卡', '基于 Resizable 的双版本灰度配置与指标拖拽对照', 'data-views'],
   ['F19', 'SocialHubBannerCard', '全平台社交主页通栏卡', '创作者名片 · 全网触达汇总 · 4 列平台状态与粉丝矩阵', 'social'],
+  ['F20', 'StockScreenerCard', '行情筛选表格卡', '搜索 + 板块筛选 · 现价/涨跌幅/成交量/市值/市盈率 · 近 7 日走势 · 分页', 'finance'],
+  ['F21', 'TickerTapeCard', '行情跑马灯通栏卡', '实时标签胶囊 + 呼吸点 · 无缝循环行情带 · 两端渐隐', 'finance'],
 ]
 
 export const BLOCK_CATEGORIES = [
@@ -1543,6 +1560,7 @@ export const BLOCK_CATEGORIES = [
   { id: 'commerce', title: '定价与计费', en: 'Pricing & Billing' },
   { id: 'ops', title: '运维与拓扑', en: 'Ops & Topology' },
   { id: 'dnd', title: '拖拽与看板', en: 'Drag & Drop' },
+  { id: 'finance', title: '金融与行情', en: 'Finance & Markets' },
 ]
 
 export const BLOCKS_CATALOG = [
@@ -1686,6 +1704,36 @@ export const BLOCKS_CATALOG = [
     description: '基于 useDraggable / useDroppable 与 DragOverlay 的值班排班表：从成员池拖入班次完成分配，班次间可互相调换，拖回成员池即撤销。',
     highlights: ['成员池 → 班次的拖放分配', '满员与重复分配即时拦截提示', '自动轮转排班与覆盖率统计'],
   },
+  {
+    slug: 'stock-trading-block',
+    exportName: 'StockTradingBlock',
+    title: '股票交易台',
+    enTitle: 'Stock Trading Desk',
+    category: 'finance',
+    tone: 'mint',
+    description: '自选列表、K 线、五档盘口、下单面板与当日委托联动的交易工作区：切换标的即同步刷新行情，提交委托后实时扣减资金与持仓并写入委托流水。',
+    highlights: ['自选 → K 线 / 盘口 / 下单四卡联动', '买卖委托实时更新可用资金与持仓', '确定性模拟行情，SSR 与客户端一致'],
+  },
+  {
+    slug: 'market-overview-block',
+    exportName: 'MarketOverviewBlock',
+    title: '市场行情总览',
+    enTitle: 'Market Overview',
+    category: 'finance',
+    tone: 'sky',
+    description: '沪深 / 港股 / 美股一键切换的大盘总览：行情跑马灯、三大指数、情绪仪表、板块热力、涨跌榜、资金流向与涨跌家数分布同屏呈现。',
+    highlights: ['三大市场数据整组切换', '板块热力 + 资金流向 + 涨跌分布', '点击榜单或跑马灯回调选中标的'],
+  },
+  {
+    slug: 'portfolio-overview-block',
+    exportName: 'PortfolioOverviewBlock',
+    title: '投资组合总览',
+    enTitle: 'Portfolio Overview',
+    category: 'finance',
+    tone: 'periwinkle',
+    description: '多账户资产总览：净值走势与盈亏、资产配置环形图、持仓明细（市值 / 浮盈 / 仓位）、资金流水、结算银行卡与基准指数对照。',
+    highlights: ['人民币 / 港美股账户切换', '持仓明细带仓位占比条与盈亏着色', '对账单导出与持仓点击回调'],
+  },
 ]
 
 export const PAGE_CATEGORIES = [
@@ -1694,6 +1742,7 @@ export const PAGE_CATEGORIES = [
   { id: 'workspace', title: '协作与效率工作台', en: 'Workspace & Productivity' },
   { id: 'dashboard', title: '数据看板与中控', en: 'Dashboards & Consoles' },
   { id: 'ops', title: '运维与拓扑观测', en: 'Ops & Topology' },
+  { id: 'finance', title: '金融与交易', en: 'Finance & Trading' },
 ]
 
 export const PAGES_CATALOG = [
@@ -1951,5 +2000,35 @@ export const PAGES_CATALOG = [
     fullBleed: false,
     description: '用户可自定义的经营看板：编辑模式下拖拽真实 Glaze 卡片在 4 列栅格中重排，通过组件库抽屉显隐卡片，布局持久化到 localStorage。',
     highlights: ['S / W / T / L / F 混合尺寸卡片拖拽重排', '组件库 Drawer 开关显隐', '布局本地持久化与一键重置'],
+  },
+  {
+    slug: 'stock-terminal',
+    registryName: 'page-stock-terminal',
+    file: 'stock-terminal-page.tsx',
+    exportName: 'StockTerminalPage',
+    index: '18',
+    title: '股票交易终端',
+    enTitle: 'Stock Trading Terminal',
+    badge: 'TRADE.DESK',
+    tone: 'mint',
+    category: 'finance',
+    fullBleed: true,
+    description: '集行情、盘口、下单与选股于一体的证券交易终端：交易 / 行情 / 选股三视图切换，在跑马灯、涨跌榜或筛选表格中点击任意标的即可带入交易台。',
+    highlights: ['交易 / 行情 / 选股三视图', '任意入口点击标的直达下单', '切换视图保留资金、持仓与委托'],
+  },
+  {
+    slug: 'wealth-dashboard',
+    registryName: 'page-wealth-dashboard',
+    file: 'wealth-dashboard-page.tsx',
+    exportName: 'WealthDashboardPage',
+    index: '19',
+    title: '个人财富管理看板',
+    enTitle: 'Personal Wealth Dashboard',
+    badge: 'WEALTH.HOME',
+    tone: 'periwinkle',
+    category: 'finance',
+    fullBleed: false,
+    description: '面向个人投资者的财富首页：跨账户资产与持仓总览、理财目标进度、定投计划开关、汇率换算与风险匹配，并通过对话框完成银证转账。',
+    highlights: ['多账户资产 / 持仓 / 流水总览', '理财目标与定投计划管理', '银证转账 Dialog 与汇率换算'],
   },
 ]

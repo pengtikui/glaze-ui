@@ -1,0 +1,157 @@
+import * as React from 'react'
+import { PieChart } from '@/components/ui/pie-chart'
+import { Tile } from '@/components/ui/tile'
+import {
+  HUE_PALETTES,
+  SEMANTIC_TOKENS,
+  TILE_THEMES,
+  glass,
+  type Hue,
+  type TileTone,
+} from '@/lib/tokens'
+
+export interface AllocationAsset {
+  name: string
+  /** Raw weight used for the arc size and the computed percentage. */
+  value: number
+  /** Pre-formatted market value shown in the legend, e.g. `¥52.80万`. */
+  amount: string
+  hue: Hue
+  /** Optional signed change, e.g. `+2.4%`. A leading `+` / `-` decides the colour. */
+  delta?: string
+}
+
+export interface AssetAllocationCardProps {
+  title: string
+  /** Pre-formatted total shown in the donut centre, e.g. `128.64万`. */
+  total: string
+  /** Caption under the centre total (default `总资产`). */
+  totalLabel?: string
+  /** Small caption on the right of the header (defaults to `N 类资产`). */
+  subtitle?: string
+  assets: AllocationAsset[]
+  tone?: TileTone
+}
+
+export function AssetAllocationCard({
+  title,
+  total,
+  totalLabel = '总资产',
+  subtitle,
+  assets,
+  tone = 'white',
+}: AssetAllocationCardProps) {
+  const theme = TILE_THEMES[tone]
+  const [active, setActive] = React.useState<number | null>(null)
+
+  const sum = assets.reduce((s, a) => s + a.value, 0)
+  const rows = assets.map((a) => ({
+    ...a,
+    pct: sum > 0 ? ((a.value / sum) * 100).toFixed(1) : '0.0',
+  }))
+
+  // Stable reference so hovering the legend never restarts the pie animation.
+  const data = React.useMemo(
+    () => assets.map((a) => ({ name: a.name, value: a.value, hue: a.hue, display: a.amount })),
+    [assets],
+  )
+
+  const focused = active !== null ? rows[active] : undefined
+  const upInk = theme.dark ? 'var(--glaze-mint-300)' : SEMANTIC_TOKENS.normal.ink
+  const downInk = theme.dark ? 'var(--glaze-coral-300)' : SEMANTIC_TOKENS.error.ink
+  const hasDelta = assets.some((a) => a.delta !== undefined)
+  const divider = theme.id === 'white' ? 'var(--glaze-n150)' : theme.divider
+  const rowHover = theme.dark
+    ? 'rgba(255,255,255,0.08)'
+    : theme.id === 'white'
+      ? 'var(--glaze-n25)'
+      : glass(0.6)
+
+  return (
+    <Tile size="l" tone={tone} className="justify-start gap-4">
+      <div className="flex items-baseline justify-between gap-2">
+        <span className="truncate text-[17px] font-bold">{title}</span>
+        <span className="shrink-0 text-[13px]" style={{ color: theme.soft }}>
+          {subtitle ?? `${assets.length} 类资产`}
+        </span>
+      </div>
+
+      <div className="flex flex-1 flex-col items-center gap-5 sm:flex-row sm:gap-7">
+        <div className="w-50 shrink-0">
+          <PieChart
+            variant="donut"
+            data={data}
+            tone={tone}
+            height={200}
+            innerRadius="68%"
+            outerRadius="94%"
+            paddingAngle={3}
+            cornerRadius={6}
+            centerValue={
+              <span className="block max-w-30 truncate text-[22px] leading-7 tabular-nums">
+                {focused ? `${focused.pct}%` : total}
+              </span>
+            }
+            centerLabel={
+              <span className="block max-w-30 truncate">{focused ? focused.name : totalLabel}</span>
+            }
+            valueFormatter={(val, itemName) => {
+              const found = rows.find((r) => r.name === itemName)
+              return found ? `${found.amount}（${found.pct}%）` : val
+            }}
+          />
+        </div>
+
+        <ul className="m-0 flex w-full min-w-0 flex-1 list-none flex-col p-0">
+          {rows.map((row, i) => {
+            const sign = row.delta?.trim().charAt(0)
+            const deltaColor =
+              sign === '+' ? upInk : sign === '-' || sign === '−' ? downInk : theme.soft
+            const dimmed = active !== null && active !== i
+            return (
+              <li
+                key={row.name}
+                className="flex flex-1 flex-col justify-center py-0.5"
+                style={{ borderTop: i === 0 ? 'none' : `1px solid ${divider}` }}
+              >
+                <div
+                  onMouseEnter={() => setActive(i)}
+                  onMouseLeave={() => setActive(null)}
+                  className="-mx-2 flex min-h-9 items-center gap-2.5 rounded-control px-2 text-[13px] transition-[background-color,opacity] duration-150 ease-[cubic-bezier(0.2,0,0,1)] motion-reduce:transition-none"
+                  style={{
+                    backgroundColor: active === i ? rowHover : 'transparent',
+                    opacity: dimmed ? 0.55 : 1,
+                  }}
+                >
+                  <span
+                    aria-hidden="true"
+                    className="h-2.5 w-2.5 shrink-0 rounded-full"
+                    style={{ backgroundColor: HUE_PALETTES[row.hue][500] }}
+                  />
+                  <span className="min-w-0 flex-1 truncate font-medium">{row.name}</span>
+                  <span
+                    className="w-11 shrink-0 text-right whitespace-nowrap tabular-nums"
+                    style={{ color: theme.soft }}
+                  >
+                    {row.pct}%
+                  </span>
+                  <span className="w-20 shrink-0 text-right font-glaze-display font-extrabold whitespace-nowrap tabular-nums">
+                    {row.amount}
+                  </span>
+                  {hasDelta && (
+                    <span
+                      className="w-13 shrink-0 text-right text-[12px] font-semibold whitespace-nowrap tabular-nums"
+                      style={{ color: deltaColor }}
+                    >
+                      {row.delta ?? '—'}
+                    </span>
+                  )}
+                </div>
+              </li>
+            )
+          })}
+        </ul>
+      </div>
+    </Tile>
+  )
+}

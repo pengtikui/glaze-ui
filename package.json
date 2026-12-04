@@ -4,7 +4,7 @@
   "version": "2.0.0",
   "type": "module",
   "packageManager": "pnpm@12.21.0",
-  "description": "Glaze Design System — shadcn Registry, Base UI 1.9 components, 119 cards, 14 blocks, 17 pages & AI Agent reference",
+  "description": "Glaze Design System — shadcn Registry, Base UI 1.9 components, 156 cards, 17 blocks, 19 pages & AI Agent reference",
   "homepage": "https://github.com/pengtikui/glaze-ui",
   "repository": {
     "type": "git",

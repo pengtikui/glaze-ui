@@ -10,7 +10,7 @@
 
 | 资源 | 路径 / URL | 用途 |
 | --- | --- | --- |
-| Registry 索引 | `registry.json` / `https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/r/registry.json` | 全部 262 个可安装条目清单（style、6 lib、84 UI、140 cards、14 blocks、17 pages） |
+| Registry 索引 | `registry.json` / `https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/r/registry.json` | 全部 283 个可安装条目清单（style、6 lib、84 UI、156 cards、17 blocks、19 pages） |
 | 单条目 Registry | `https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/r/<slug>.json` | 包含源码、NPM 依赖与 `registryDependencies` 的 shadcn item JSON |
 | LLM 站点索引 | `public/llms.txt` / `https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/llms.txt` | 遵循 llmstxt.org 标准的文档与组件全目录 |
 | LLM 完整上下文 | `public/llms-full.txt` / `https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/llms-full.txt` | 单文件完整 API、设计规范、卡片/Blocks/页面索引 |
@@ -126,11 +126,11 @@ import { useTheme } from '@/lib/theme'
 
 | 尺寸 | 占格（桌面 4 列） | 最小高度 | 适用场景 |
 | --- | --- | --- | --- |
-| `s` | 1 列 × 1 行 | `200px` | 单指标、状态、仪表盘、微趋势、社交粉丝、实时状态、二维码、音乐播客与社群邀请（39 种） |
-| `w` | 2 列 × 1 行 | `200px` | 面积/折线趋势、社交简介、粉丝矩阵、GitHub 提交热力图、App Store 下载与周刊订阅（39 种） |
-| `t` | 1 列 × 2 行 | `416px` | 排行榜、时间线、待办清单、精选链接树、全平台状态与成长里程碑（20 种） |
-| `l` | 2 列 × 2 行 | `416px` | 英雄大卡、环形图、日历、创作者主页聚合、设计平台作品集与全网涨粉趋势（23 种） |
-| `f` | 通栏 4 列 × 自适应 | auto | TanStack 数据表格、可调分栏对比、拓扑图、全平台社交主页（19 种） |
+| `s` | 1 列 × 1 行 | `200px` | 单指标、状态、仪表盘、微趋势、社交粉丝、实时状态、二维码、音乐播客、社群邀请、个股报价、大盘指数与市场情绪（42 种） |
+| `w` | 2 列 × 1 行 | `200px` | 面积/折线趋势、社交简介、粉丝矩阵、GitHub 提交热力图、App Store 下载、周刊订阅、投资组合总览、板块热力、汇率换算与银行卡（43 种） |
+| `t` | 1 列 × 2 行 | `416px` | 排行榜、时间线、待办清单、精选链接树、全平台状态、成长里程碑、涨跌幅榜、买卖盘口与交易流水（23 种） |
+| `l` | 2 列 × 2 行 | `416px` | 英雄大卡、环形图、日历、创作者主页聚合、设计平台作品集、全网涨粉趋势、K 线行情、资产配置、自选股与快捷下单（27 种） |
+| `f` | 通栏 4 列 × 自适应 | auto | TanStack 数据表格、可调分栏对比、拓扑图、全平台社交主页、行情筛选表格与行情跑马灯（21 种） |
 
 ---
 
@@ -161,9 +161,9 @@ pnpm dev
 - `registry/glaze/lib/{tokens,motion,theme,topology,social,social-icons}.ts` — 设计 Token、动效预设、明暗主题控制器、ELK 拓扑工具、86 平台社交预设与 70 个 Simple Icons 官方 SVG 路径
 - `registry/glaze/assets/simple-icons/*.svg` — 本地保存的 70 个 Simple Icons 官方平台 SVG 源文件
 - `registry/glaze/ui/*.tsx` — 84 个单文件基础组件、图表、AI Elements 与拓扑组件
-- `registry/glaze/cards/*.tsx` — 140 个单文件专用业务卡片（路由 `/cards`、`/view/cards/:slug`）
-- `registry/glaze/blocks/*.tsx` — 14 个复合通用业务 Blocks（路由 `/blocks`、`/view/blocks/:slug`）
-- `registry/glaze/pages/*.tsx` — 17 个完整业务页面（路由 `/pages`、`/view/pages/:slug`）
+- `registry/glaze/cards/*.tsx` — 156 个单文件专用业务卡片（路由 `/cards`、`/view/cards/:slug`）
+- `registry/glaze/blocks/*.tsx` — 17 个复合通用业务 Blocks（路由 `/blocks`、`/view/blocks/:slug`）
+- `registry/glaze/pages/*.tsx` — 19 个完整业务页面（路由 `/pages`、`/view/pages/:slug`）
 - `scripts/build-registry.mjs` — Registry 编译器、TS AST API 提取器与 `llms*.txt` 生成器
 - `public/r/*.json` — 静态托管的 shadcn Registry JSON 产物
 - `public/llms.txt`, `public/llms-full.txt`, `public/llms/**` — AI Agent 可直接检索的 Markdown 文档

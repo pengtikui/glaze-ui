@@ -1,4 +1,4 @@
-# Glaze 140 Specialized Cards Catalog
+# Glaze 156 Specialized Cards Catalog
 
 Cards are specialized Bento components on the same dimension as UI components. Install any card via `npx shadcn@latest add @glaze/<slug>` and import from `@/components/cards/<slug>`.
 
@@ -43,6 +43,9 @@ Cards are specialized Bento components on the same dimension as UI components. I
 | S37 | `SocialSupportCard` | `@glaze/social-support-card` | S | social | 创作者赞赏小卡 — 支持者头像组 · 目标进度条 · 多档位打赏支持 |
 | S38 | `SocialAudioNowCard` | `@glaze/social-audio-now-card` | S | social | 音乐播客实时播放小卡 — 唱片封面 · 动态声波条 · 播停与红心收藏 |
 | S39 | `SocialCommunityInviteCard` | `@glaze/social-community-invite-card` | S | social | 社区频道邀请小卡 — 在线呼吸点 · 成员头像组 · 一键加入社区 |
+| S40 | `StockQuoteCard` | `@glaze/stock-quote-card` | S | finance | 个股报价卡 — 代码 + 交易状态 · 涨跌幅胶囊 · 现价大字 + 涨跌额 · 分时微线 |
+| S41 | `MarketIndexCard` | `@glaze/market-index-card` | S | finance | 大盘指数卡 — 指数名 + 代码 · 点位大字 + 涨跌点 · 面积微图 · 最高/最低 |
+| S42 | `MarketSentimentCard` | `@glaze/market-sentiment-card` | S | finance | 市场情绪仪表卡 — 情绪标签胶囊 · 四段半圆仪表 + 指针 · 昨日/上周对比 |
 | W1 | `AreaTrendCard` | `@glaze/area-trend-card` | W | charts | 面积趋势卡 — 标题 · 现值 · 面积折线 |
 | W2 | `AppLauncherCard` | `@glaze/app-launcher-card` | W | controls | 应用发射台卡 — 8 宫格彩色应用入口 |
 | W3 | `StepsCard` | `@glaze/steps-card` | W | collaboration | 步骤流程横卡 — 编号进度 · 当前激活步骤 |
@@ -82,6 +85,10 @@ Cards are specialized Bento components on the same dimension as UI components. I
 | W37 | `SocialVideoDropCard` | `@glaze/social-video-drop-card` | W | social | 最新视频播客横卡 — 柔彩封面 · 订阅追番与稍后再看 · 播放量互动 |
 | W38 | `SocialGithubContribCard` | `@glaze/social-github-contrib-card` | W | social | GitHub 提交记录横卡 — 7×18 绿阶贡献热力图 · 连续提交 · 语言条与 Follow |
 | W39 | `SocialAppDownloadCard` | `@glaze/social-app-download-card` | W | social | App Store 应用下载横卡 — 应用图标 · 4.9★ 评分 · 交互式获取/下载按钮 |
+| W40 | `PortfolioSummaryCard` | `@glaze/portfolio-summary-card` | W | finance | 投资组合总览卡 — 总资产大字 · 盈亏胶囊 + 收益率 · 周期分段切换 · 净值面积图 |
+| W41 | `SectorHeatmapCard` | `@glaze/sector-heatmap-card` | W | finance | 板块涨跌热力卡 — 涨跌图例条 · 板块热力网格（权重跨 2 列）· 名称 + 涨跌幅 |
+| W42 | `CurrencyConverterCard` | `@glaze/currency-converter-card` | W | finance | 汇率换算卡 — 金额输入 · 源/目标币种下拉 · 交换按钮 · 换算结果与单位汇率 |
+| W43 | `BankCardCard` | `@glaze/bank-card-card` | W | finance | 银行卡账户卡 — 银行名 + 卡组织 · 芯片 · 掩码卡号 + 显隐按钮 · 可用余额 |
 | T1 | `BarListCard` | `@glaze/bar-list-card` | T | collaboration | 条形排行卡 — 总指标 · 进度条排行列表 |
 | T2 | `EventTimelineCard` | `@glaze/event-timeline-card` | T | collaboration | 事件时间线卡 — 时间戳 · 状态点 · 事件描述 |
 | T3 | `VerticalBarsCard` | `@glaze/vertical-bars-card` | T | charts | 竖柱趋势竖卡 — 大数字 · 多月竖柱 |
@@ -102,6 +109,9 @@ Cards are specialized Bento components on the same dimension as UI components. I
 | T18 | `SocialLinksStackCard` | `@glaze/social-links-stack-card` | T | social | 社交精选链接竖卡 — 头像抬头 · 胶囊堆叠链接树 · 底部社媒栏 |
 | T19 | `SocialPresenceListCard` | `@glaze/social-presence-list-card` | T | social | 全平台在线状态竖卡 — 总体可用状态 · 多平台实时动态与粉丝数列表 |
 | T20 | `SocialMilestoneFeedCard` | `@glaze/social-milestone-feed-card` | T | social | 社交涨粉里程碑竖卡 — 跨平台成就时间轴 · 平台图标与高亮数据胶囊 |
+| T21 | `MarketMoversCard` | `@glaze/market-movers-card` | T | finance | 涨跌幅榜卡 — 榜单分段切换 · 排名行（序号 · 代码/名称 · 现价 · 涨跌幅） |
+| T22 | `OrderBookCard` | `@glaze/order-book-card` | T | finance | 买卖盘口卡 — 五档卖盘深度条 · 最新价 + 涨跌幅 + 价差 · 五档买盘深度条 |
+| T23 | `TransactionListCard` | `@glaze/transaction-list-card` | T | finance | 交易流水卡 — 流水行（类型图标 · 标题/说明 · 带符号金额 · 时间） |
 | L1 | `HeroMetricCard` | `@glaze/hero-metric-card` | L | metrics | 主指标英雄大卡 — 深色聚焦 · 趋势线 · 3 副指标 |
 | L2 | `DonutChartCard` | `@glaze/donut-chart-card` | L | charts | 环形占比图 — 多段圆环 · 中心汇总 · 图例 |
 | L3 | `ItemListCard` | `@glaze/item-list-card` | L | collaboration | 明细列表大卡 — 图标 · 标题 · 状态胶囊列表 |
@@ -125,6 +135,10 @@ Cards are specialized Bento components on the same dimension as UI components. I
 | L21 | `CreatorProfileGridCard` | `@glaze/creator-profile-grid-card` | L | social | 创作者主页聚合大卡 — 简介认证 · 2×2 品牌子瓷砖 · 精选作品条 |
 | L22 | `SocialAudienceTrendCard` | `@glaze/social-audience-trend-card` | L | social | 全网涨粉趋势大卡 — 多平台分段切换 · 面积趋势图 · 互动率与日均净增 |
 | L23 | `SocialDesignShowcaseCard` | `@glaze/social-design-showcase-card` | L | social | 设计平台作品集大卡 — Figma/Dribbble/Behance 风格 · 2×2 作品画廊与点赞收藏 |
+| L24 | `CandlestickChartCard` | `@glaze/candlestick-chart-card` | L | finance | K 线行情卡 — 周期分段切换 · 开/高/低/量 · 蜡烛图 + MA5 + 成交量条 · 悬停十字线 |
+| L25 | `AssetAllocationCard` | `@glaze/asset-allocation-card` | L | finance | 资产配置环形卡 — 环形图 + 中心总资产 · 图例行（色点 · 占比 · 市值 · 涨跌） |
+| L26 | `WatchlistCard` | `@glaze/watchlist-card` | L | finance | 自选股列表卡 — 分组分段切换 · 行（代码/名称 · 走势微线 · 现价 · 涨跌幅 · 星标） |
+| L27 | `TradeTicketCard` | `@glaze/trade-ticket-card` | L | finance | 快捷下单卡 — 买卖方向切换 · 委托类型 · 价格/数量步进 · 仓位快捷 · 金额与手续费汇总 |
 | F1 | `DataTableCard` | `@glaze/data-table-card` | F | data-views | 数据表格通栏卡 — 基于 TanStack DataTable 的排序、搜索、筛选与列显隐通栏卡 |
 | F2 | `HierarchyCard` | `@glaze/hierarchy-card` | F | data-views | 层级架构通栏卡 — 根节点 · 多分支节点树 |
 | F3 | `PhaseTimelineCard` | `@glaze/phase-timeline-card` | F | data-views | 阶段时间轴通栏卡 — 横向里程碑节点连线 |
@@ -144,3 +158,5 @@ Cards are specialized Bento components on the same dimension as UI components. I
 | F17 | `TopologyMapCard` | `@glaze/topology-map-card` | F | ops | 交互网络拓扑通栏卡 — 实时流量连线 · 上下游路径追踪 · 缩放工具栏 |
 | F18 | `SplitCompareCard` | `@glaze/split-compare-card` | F | data-views | 可调分栏对比通栏卡 — 基于 Resizable 的双版本灰度配置与指标拖拽对照 |
 | F19 | `SocialHubBannerCard` | `@glaze/social-hub-banner-card` | F | social | 全平台社交主页通栏卡 — 创作者名片 · 全网触达汇总 · 4 列平台状态与粉丝矩阵 |
+| F20 | `StockScreenerCard` | `@glaze/stock-screener-card` | F | finance | 行情筛选表格卡 — 搜索 + 板块筛选 · 现价/涨跌幅/成交量/市值/市盈率 · 近 7 日走势 · 分页 |
+| F21 | `TickerTapeCard` | `@glaze/ticker-tape-card` | F | finance | 行情跑马灯通栏卡 — 实时标签胶囊 + 呼吸点 · 无缝循环行情带 · 两端渐隐 |

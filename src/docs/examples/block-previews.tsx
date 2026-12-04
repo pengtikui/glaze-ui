@@ -6,11 +6,14 @@ import { DashboardArrangeBlock } from '@/components/blocks/dashboard-arrange-blo
 import { DashboardKpiOverviewBlock } from '@/components/blocks/dashboard-kpi-overview-block'
 import { DataManagementBlock } from '@/components/blocks/data-management-block'
 import { KanbanBoardBlock } from '@/components/blocks/kanban-board-block'
+import { MarketOverviewBlock } from '@/components/blocks/market-overview-block'
+import { PortfolioOverviewBlock } from '@/components/blocks/portfolio-overview-block'
 import { PricingComparisonBlock } from '@/components/blocks/pricing-comparison-block'
 import { ScheduleAssignBlock } from '@/components/blocks/schedule-assign-block'
 import { SettingsAccountBlock } from '@/components/blocks/settings-account-block'
 import { SortableListBlock } from '@/components/blocks/sortable-list-block'
 import { SplitInboxBlock } from '@/components/blocks/split-inbox-block'
+import { StockTradingBlock } from '@/components/blocks/stock-trading-block'
 import { TeamMembersBlock } from '@/components/blocks/team-members-block'
 import { TopologyHealthPanelBlock } from '@/components/blocks/topology-health-panel-block'
 
@@ -29,4 +32,7 @@ export const BLOCK_PREVIEW_RENDERERS: Record<string, () => React.ReactNode> = {
   'sortable-list-block': () => <SortableListBlock />,
   'dashboard-arrange-block': () => <DashboardArrangeBlock />,
   'schedule-assign-block': () => <ScheduleAssignBlock />,
+  'stock-trading-block': () => <StockTradingBlock />,
+  'market-overview-block': () => <MarketOverviewBlock />,
+  'portfolio-overview-block': () => <PortfolioOverviewBlock />,
 }
