@@ -3,6 +3,7 @@ import { getCollection, render } from 'astro:content'
 import DocsLayout from '@/layouts/DocsLayout.astro'
 import AiEndpoints from '@/components/AiEndpoints.astro'
 import { FoundationsIsland } from '@/docs/islands/FoundationsIsland'
+import { TypesetPlaygroundIsland } from '@/docs/islands/TypesetPlaygroundIsland'
 
 export async function getStaticPaths() {
   const entries = await getCollection('docs')
@@ -34,13 +35,19 @@ const toc = headings
       <AiEndpoints />
     )}
 
-    <div class="docs-prose">
+    <div class="typeset typeset-docs docs-prose">
       <Content />
     </div>
 
     {entry.data.interactiveWidget === 'foundations' && (
       <div class="pt-2">
         <FoundationsIsland client:visible />
+      </div>
+    )}
+
+    {entry.data.interactiveWidget === 'typeset' && (
+      <div id="typeset-vars" class="pt-2">
+        <TypesetPlaygroundIsland client:visible />
       </div>
     )}
   </article>

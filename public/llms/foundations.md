@@ -45,6 +45,12 @@
   - `l` (2×2, min 416px)
   - `f` (full-width 4×auto)
 
+## Typeset (rendered Markdown, CMS & AI output)
+- Install `@glaze/typeset` and `@import "./typeset.css"` after `glaze.css`. Wrap HTML you do not control in `<div class="typeset">`; never hand-style `h2 / p / ul / table` of rendered Markdown with utilities.
+- Presets only reassign variables: `typeset-docs` (docs pages), `typeset-chat` (chat bubbles / streamed answers), `typeset-reading` (long-form), `typeset-compact` (cards, popovers). Tune with `--typeset-size`, `--typeset-leading`, `--typeset-flow` (also `--typeset-font-body|heading|mono`, `--typeset-h1..h4`, `--typeset-ink`, `--typeset-link`).
+- Add `typeset-inherit` on pastel / deep Tiles and chat bubbles so every ink follows the surrounding text colour. Opt a subtree out with `not-typeset` or `data-not-typeset`; wrap wide tables in `<div class="typeset-scroll">`.
+- Rules live in `@layer components` with zero specificity, so utilities always win; spacing is `margin-block-start` only (safe while streaming). Typeset sets no max-width — size the container (e.g. `max-w-[68ch]`).
+
 ## Motion Rules (CSS-First, GPU-Composited)
 - NEVER use `backdrop-blur` on modal/drawer backdrops.
 - `PRESS_SCALE` (`0.97`) is ONLY for standalone compact actions (`Button`, `Toggle`, `Checkbox`, `Radio`, `ToolbarButton`). NEVER scale popup triggers, `Select`, `Tabs`, `Switch`, or `Tile`.

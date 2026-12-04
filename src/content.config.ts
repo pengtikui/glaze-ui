@@ -9,7 +9,7 @@ const docs = defineCollection({
     navLabel: z.string().optional(),
     description: z.string(),
     order: z.number().default(99),
-    interactiveWidget: z.enum(['foundations', 'ai-endpoints']).optional(),
+    interactiveWidget: z.enum(['foundations', 'ai-endpoints', 'typeset']).optional(),
   }),
 })
 

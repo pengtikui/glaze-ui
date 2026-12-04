@@ -93,6 +93,16 @@ const {
             frame.appendChild(header)
             frame.appendChild(pre)
           })
+
+          // Wide Markdown tables scroll sideways inside `.typeset-scroll` (see typeset.css).
+          document.querySelectorAll('.docs-prose table').forEach((table) => {
+            const parent = table.parentElement
+            if (!parent || parent.classList.contains('typeset-scroll')) return
+            const scroller = document.createElement('div')
+            scroller.className = 'typeset-scroll'
+            parent.insertBefore(scroller, table)
+            scroller.appendChild(table)
+          })
         }
 
         if (!window.__glazeCodeCopyBound) {

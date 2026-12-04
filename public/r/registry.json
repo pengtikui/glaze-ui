@@ -343,6 +343,25 @@
       }
     },
     {
+      "name": "typeset",
+      "type": "registry:item",
+      "title": "Glaze Typeset",
+      "description": "面向渲染后 Markdown、CMS 富文本与流式 AI 输出的排版样式表：.typeset 容器 + docs / chat / reading / compact 预设，三个变量控制字号、行高与段落节奏，零优先级选择器、not-typeset 排除与流式稳定。",
+      "registryDependencies": [
+        "@glaze/style"
+      ],
+      "categories": [
+        "core"
+      ],
+      "files": [
+        {
+          "path": "registry/glaze/styles/typeset.css",
+          "type": "registry:file",
+          "target": "src/styles/typeset.css"
+        }
+      ]
+    },
+    {
       "name": "tokens",
       "type": "registry:lib",
       "title": "Glaze Design Tokens",

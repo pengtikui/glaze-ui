@@ -10,7 +10,7 @@
 
 | 资源 | 路径 / URL | 用途 |
 | --- | --- | --- |
-| Registry 索引 | `registry.json` / `https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/r/registry.json` | 全部 283 个可安装条目清单（style、6 lib、84 UI、156 cards、17 blocks、19 pages） |
+| Registry 索引 | `registry.json` / `https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/r/registry.json` | 全部 284 个可安装条目清单（style、typeset、6 lib、84 UI、156 cards、17 blocks、19 pages） |
 | 单条目 Registry | `https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/r/<slug>.json` | 包含源码、NPM 依赖与 `registryDependencies` 的 shadcn item JSON |
 | LLM 站点索引 | `public/llms.txt` / `https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/llms.txt` | 遵循 llmstxt.org 标准的文档与组件全目录 |
 | LLM 完整上下文 | `public/llms-full.txt` / `https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/llms-full.txt` | 单文件完整 API、设计规范、卡片/Blocks/页面索引 |
@@ -52,6 +52,9 @@
 ```bash
 # 1. 初始化基础样式、色板 Token 与动效预设（首次必装）
 npx shadcn@latest add @glaze/style
+
+# 可选：Typeset 排版样式表（渲染后的 Markdown / CMS 富文本 / AI 输出），之后在 glaze.css 后 @import "./typeset.css"
+npx shadcn@latest add @glaze/typeset
 
 # 2. 按需安装基础 UI 组件（自动拉取依赖）
 npx shadcn@latest add @glaze/button @glaze/dialog @glaze/calendar @glaze/data-table @glaze/resizable
@@ -104,6 +107,11 @@ AI Agent 生成任何 Glaze 页面或组件时，**必须**遵守以下视觉与
    - **禁止**在 `Dialog` / `Drawer` 遮罩上添加 `backdrop-blur`。
    - `PRESS_SCALE` (`scale(0.97)`) **仅限**独立紧凑操作（`Button`、`Toggle`、`Checkbox`、`Radio`、`ToolbarButton`），严禁用于 `Select`、`Tabs`、`SegmentedControl`、`Switch`、`Tile` 及任何浮层触发器。
    - 应用根部必须包裹 `<TooltipProvider>` 与 `<ToastProvider>`。
+7. **富文本排版用 Typeset**：
+   - 渲染后的 Markdown、CMS 富文本、AI 回答等不可控 HTML，外层加 `typeset`（`registry/glaze/styles/typeset.css`，`@glaze/typeset`），不要逐个给 `h2 / p / ul / table` 写工具类。
+   - 预设只改变量：`typeset-docs`、`typeset-chat`、`typeset-reading`、`typeset-compact`；用 `--typeset-size` / `--typeset-leading` / `--typeset-flow` 微调。
+   - 柔彩 / 深色 Tile 与聊天气泡内追加 `typeset-inherit`；嵌入的组件用 `not-typeset`（或 `data-not-typeset`）排除；宽表格包一层 `typeset-scroll`。
+   - 规则全部位于 `@layer components` 且为零优先级，间距只用 `margin-block-start`（流式输出稳定）；不要在其中使用 `:last-child` / `:has()` 依赖的间距。
 
 ---
 
@@ -158,6 +166,7 @@ pnpm dev
 ### 仓库目录结构
 
 - `registry/glaze/styles/glaze.css` — 核心样式、明暗两套 CSS 变量与 Tailwind v4 主题映射
+- `registry/glaze/styles/typeset.css` — Typeset 富文本排版样式表（文档站 Markdown 页面即渲染在 `typeset typeset-docs` 中）
 - `registry/glaze/lib/{tokens,motion,theme,topology,social,social-icons}.ts` — 设计 Token、动效预设、明暗主题控制器、ELK 拓扑工具、86 平台社交预设与 70 个 Simple Icons 官方 SVG 路径
 - `registry/glaze/assets/simple-icons/*.svg` — 本地保存的 70 个 Simple Icons 官方平台 SVG 源文件
 - `registry/glaze/ui/*.tsx` — 84 个单文件基础组件、图表、AI Elements 与拓扑组件

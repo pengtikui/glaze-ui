@@ -39,6 +39,14 @@ const DOC_ITEMS: SearchIndexItem[] = [
     keywords: ['tokens', 'colors', 'typography', 'motion', 'grid', '色彩', '动效'],
   },
   {
+    id: 'doc-typeset',
+    group: '文档',
+    title: 'Typeset 排版',
+    subtitle: 'Markdown、CMS 与 AI 输出的排版样式表',
+    to: '/docs/typeset',
+    keywords: ['typeset', 'prose', 'markdown', 'typography', 'not-typeset', '排版', '富文本', '流式'],
+  },
+  {
     id: 'doc-icons',
     group: '文档',
     title: '图标系统（使用指南）',

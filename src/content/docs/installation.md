@@ -46,6 +46,12 @@ npx shadcn@latest add @glaze/style
 import './styles/glaze.css'
 ```
 
+需要渲染 Markdown、CMS 富文本或 AI 回答时，可再安装 [Typeset 排版](/docs/typeset)：
+
+```bash
+npx shadcn@latest add @glaze/typeset
+```
+
 ## 3. 挂载 Providers
 
 ```tsx

@@ -476,6 +476,22 @@ addRegistryItem(
   new Map([[glazeCssPath, glazeCssContent]]),
 )
 
+const typesetCssPath = 'registry/glaze/styles/typeset.css'
+const typesetCssContent = fs.readFileSync(path.join(ROOT, typesetCssPath), 'utf8')
+addRegistryItem(
+  {
+    name: 'typeset',
+    type: 'registry:item',
+    title: 'Glaze Typeset',
+    description:
+      '面向渲染后 Markdown、CMS 富文本与流式 AI 输出的排版样式表：.typeset 容器 + docs / chat / reading / compact 预设，三个变量控制字号、行高与段落节奏，零优先级选择器、not-typeset 排除与流式稳定。',
+    registryDependencies: [depRef('style')],
+    categories: ['core'],
+    files: [{ path: typesetCssPath, type: 'registry:file', target: 'src/styles/typeset.css' }],
+  },
+  new Map([[typesetCssPath, typesetCssContent]]),
+)
+
 const tokensPath = 'registry/glaze/lib/tokens.ts'
 const tokensContent = fs.readFileSync(path.join(ROOT, tokensPath), 'utf8')
 addRegistryItem(
@@ -991,6 +1007,12 @@ const foundationsMd = `# Glaze Design Foundations & Strict Rules for AI Agents
   - \`l\` (2×2, min 416px)
   - \`f\` (full-width 4×auto)
 
+## Typeset (rendered Markdown, CMS & AI output)
+- Install \`@glaze/typeset\` and \`@import "./typeset.css"\` after \`glaze.css\`. Wrap HTML you do not control in \`<div class="typeset">\`; never hand-style \`h2 / p / ul / table\` of rendered Markdown with utilities.
+- Presets only reassign variables: \`typeset-docs\` (docs pages), \`typeset-chat\` (chat bubbles / streamed answers), \`typeset-reading\` (long-form), \`typeset-compact\` (cards, popovers). Tune with \`--typeset-size\`, \`--typeset-leading\`, \`--typeset-flow\` (also \`--typeset-font-body|heading|mono\`, \`--typeset-h1..h4\`, \`--typeset-ink\`, \`--typeset-link\`).
+- Add \`typeset-inherit\` on pastel / deep Tiles and chat bubbles so every ink follows the surrounding text colour. Opt a subtree out with \`not-typeset\` or \`data-not-typeset\`; wrap wide tables in \`<div class="typeset-scroll">\`.
+- Rules live in \`@layer components\` with zero specificity, so utilities always win; spacing is \`margin-block-start\` only (safe while streaming). Typeset sets no max-width — size the container (e.g. \`max-w-[68ch]\`).
+
 ## Motion Rules (CSS-First, GPU-Composited)
 - NEVER use \`backdrop-blur\` on modal/drawer backdrops.
 - \`PRESS_SCALE\` (\`0.97\`) is ONLY for standalone compact actions (\`Button\`, \`Toggle\`, \`Checkbox\`, \`Radio\`, \`ToolbarButton\`). NEVER scale popup triggers, \`Select\`, \`Tabs\`, \`Switch\`, or \`Tile\`.
@@ -1067,7 +1089,7 @@ const llmsTxtLines = [
   '## Core Documentation',
   '',
   '- [Getting Started & Registry Setup](/llms/getting-started.md): Configure `components.json`, install `@glaze/style`, and wrap providers.',
-  '- [Design Foundations & Strict Rules](/llms/foundations.md): Canvas, shadowless cards, capsule radii, 9 pastel hues, class-driven dark mode, 4-col dense grid, Base UI v1.9 conventions, CSS-first motion rules.',
+  '- [Design Foundations & Strict Rules](/llms/foundations.md): Canvas, shadowless cards, capsule radii, 9 pastel hues, class-driven dark mode, 4-col dense grid, Base UI v1.9 conventions, Typeset for rendered Markdown / AI output, CSS-first motion rules.',
   `- [${cardsApiList.length} Specialized Cards Catalog](/llms/cards.md): Complete index of S/W/T/L/F Bento cards (\`/cards\`).`,
   `- [${blocksApiList.length} Reusable Business Blocks](/llms/blocks.md): Composite multi-component business modules (\`/blocks\`).`,
   `- [${pagesApiList.length} Full Application Pages](/llms/pages.md): End-to-end pages and their standalone preview routes (\`/pages\`).`,

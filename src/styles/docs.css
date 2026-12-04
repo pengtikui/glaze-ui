@@ -1,4 +1,5 @@
 @import "../../registry/glaze/styles/glaze.css";
+@import "../../registry/glaze/styles/typeset.css";
 
 /* Instant, flicker-free SPA transitions for Astro ClientRouter */
 ::view-transition-group(*),
@@ -18,17 +19,13 @@
   --font-mono: var(--font-jetbrains-mono), ui-monospace, SFMono-Regular, Menlo, monospace;
 }
 
-/* Docs-only prose inks (between N700 and N900) */
+/* Docs-only code block surface */
 :root,
 .light {
-  --docs-prose: #363c4a;
-  --docs-prose-cell: #464d5c;
   --docs-code-surface: #161922;
 }
 
 .dark {
-  --docs-prose: #c9ced8;
-  --docs-prose-cell: #b7bdc9;
   --docs-code-surface: #14161b;
 }
 
@@ -80,148 +77,24 @@
   line-height: 1.65;
 }
 
-/* Markdown Prose Styling (Glaze Design System native aesthetics) */
-.docs-prose {
-  color: var(--docs-prose);
-  font-size: 15px;
-  line-height: 1.75;
-}
-
-.docs-prose > :first-child {
-  margin-top: 0;
-}
-
-.docs-prose > :last-child {
-  margin-bottom: 0;
-}
-
+/*
+ * Markdown pages render inside `.typeset.typeset-docs` (registry/glaze/styles/typeset.css).
+ * Only the docs site's own flourishes live here; they are unlayered, so they win over the
+ * zero-specificity typeset rules.
+ */
 .docs-prose h2 {
-  margin: 2.25rem 0 0.9rem;
   padding-bottom: 0.55rem;
   border-bottom: 1px solid var(--glaze-n100);
-  font-family: var(--font-display);
-  font-size: 21px;
-  line-height: 1.3;
-  font-weight: 800;
-  letter-spacing: -0.015em;
-  color: var(--glaze-n900);
 }
 
 .docs-prose h3 {
-  margin: 1.6rem 0 0.65rem;
-  font-family: var(--font-display);
-  font-size: 17px;
-  line-height: 1.35;
-  font-weight: 800;
   color: var(--glaze-sky-900);
 }
 
-.docs-prose p {
-  margin: 0.85rem 0;
-}
-
-.docs-prose strong {
-  color: var(--glaze-n900);
-  font-weight: 700;
-}
-
-.docs-prose a {
-  color: var(--glaze-periwinkle-700);
-  font-weight: 600;
-  text-decoration: none;
-}
-
-.docs-prose a:hover {
-  text-decoration: underline;
-}
-
-.docs-prose ul,
-.docs-prose ol {
-  margin: 0.85rem 0;
-  padding-left: 1.4rem;
-}
-
-.docs-prose ul {
-  list-style-type: disc;
-}
-
-.docs-prose ol {
-  list-style-type: decimal;
-}
-
-.docs-prose li {
-  margin: 0.4rem 0;
-}
-
-.docs-prose li::marker {
-  color: var(--glaze-periwinkle-500);
-  font-weight: 700;
-}
-
+/* Inline code reads as a white chip on the canvas, and as a periwinkle chip inside tables. */
 .docs-prose :not(pre) > code {
-  border-radius: 7px;
   background-color: var(--glaze-n0);
-  padding: 0.14rem 0.42rem;
-  font-family: var(--font-mono);
-  font-size: 0.84em;
-  font-weight: 600;
   color: var(--glaze-sky-900);
-}
-
-.docs-prose blockquote {
-  margin: 1.25rem 0;
-  border-radius: 18px;
-  background-color: var(--glaze-sky-50);
-  padding: 0.9rem 1.2rem;
-  color: var(--glaze-sky-700);
-}
-
-.docs-prose blockquote p {
-  margin: 0;
-}
-
-.docs-prose hr {
-  margin: 2rem 0;
-  border: 0;
-  border-top: 1px solid var(--glaze-n100);
-}
-
-/* Glaze borderless white tables in Markdown */
-.docs-prose table {
-  display: block;
-  width: 100%;
-  overflow-x: auto;
-  margin: 1.25rem 0;
-  border-collapse: collapse;
-  border-radius: 18px;
-  background-color: var(--glaze-n0);
-  font-size: 13.5px;
-  line-height: 1.55;
-}
-
-.docs-prose thead,
-.docs-prose tbody {
-  display: table;
-  width: 100%;
-}
-
-.docs-prose thead tr {
-  border-bottom: 1px solid var(--glaze-n150);
-}
-
-.docs-prose th {
-  padding: 11px 16px;
-  text-align: left;
-  font-size: 12px;
-  font-weight: 700;
-  color: var(--glaze-n600);
-}
-
-.docs-prose td {
-  padding: 11px 16px;
-  border-top: 1px solid var(--glaze-n50);
-  vertical-align: top;
-  color: var(--docs-prose-cell);
 }
 
 .docs-prose td :not(pre) > code {
@@ -231,7 +104,6 @@
 
 /* Markdown fenced code blocks enhanced with Glaze dark header frame */
 .docs-prose .docs-md-code-frame {
-  margin: 1.15rem 0;
   overflow: hidden;
   border-radius: 20px;
   background-color: var(--docs-code-surface);
@@ -277,7 +149,6 @@
 }
 
 .docs-prose pre.astro-code {
-  margin: 1.15rem 0;
   overflow-x: auto;
   border-radius: 20px;
   padding: 16px 18px;
