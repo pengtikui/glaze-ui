@@ -1,7 +1,7 @@
 {
   "$schema": "node_modules/wrangler/config-schema.json",
-  // Worker name = <name>.<account-subdomain>.workers.dev (live docs: glaze.pengtikui.workers.dev)
-  "name": "glaze",
+  // Worker name = <name>.<account-subdomain>.workers.dev (docs: glaze-ui.pengtikui.workers.dev)
+  "name": "glaze-ui",
   // Used as soon as a route opts out of prerendering (`export const prerender = false`).
   // While every route is prerendered, @astrojs/cloudflare deploys an assets-only Worker.
   "main": "@astrojs/cloudflare/entrypoints/server",

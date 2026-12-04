@@ -47,7 +47,7 @@ pnpm run deploy           # 构建并 wrangler deploy 到 Cloudflare Workers
 
 文档站使用 `@astrojs/cloudflare` 适配器，全部页面在构建期预渲染，由 Cloudflare 边缘静态资源直接分发（Worker 名称与路由见 [`wrangler.jsonc`](./wrangler.jsonc)）。自动部署由 Cloudflare 自带的 **Workers Builds**（Git 集成）完成：推送到 `main` 后 Cloudflare 自行拉取代码、构建并部署，仓库内不需要 CI 配置，也不需要任何 API Token。
 
-首次使用需在 Cloudflare 控制台 **Workers & Pages → `glaze` → Settings → Builds** 中连接本仓库，并填写：
+首次使用需在 Cloudflare 控制台 **Workers & Pages → `glaze-ui` → Settings → Builds** 中连接本仓库，并填写：
 
 | 配置项 | 值 |
 | --- | --- |
