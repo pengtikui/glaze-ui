@@ -40,16 +40,13 @@ function BlockShowcaseItem({ block }: { block: BlockSummary }) {
       className="flex scroll-mt-24 flex-col gap-3.5"
     >
       <div className="flex flex-wrap items-end justify-between gap-3">
-        <div className="flex flex-col gap-1">
-          <div className="flex flex-wrap items-center gap-2">
-            <h2 className="m-0 font-glaze-display text-[21px] font-extrabold text-glaze-sky-900">
-              {block.title}
-            </h2>
-            <HueTag hue={(block.tone as Hue) || 'periwinkle'} size="xs">
-              {block.exportName}
-            </HueTag>
-          </div>
-          <p className="m-0 text-[13.5px] text-glaze-n700">{block.description}</p>
+        <div className="flex flex-wrap items-center gap-2">
+          <h2 className="m-0 font-glaze-display text-[21px] font-extrabold text-glaze-sky-900">
+            {block.title}
+          </h2>
+          <HueTag hue={(block.tone as Hue) || 'periwinkle'} size="xs">
+            {block.exportName}
+          </HueTag>
         </div>
 
         <div className="flex flex-wrap items-center gap-2">
