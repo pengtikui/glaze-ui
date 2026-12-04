@@ -8,6 +8,9 @@
     "@base-ui/react",
     "cn"
   ],
+  "registryDependencies": [
+    "@glaze/style"
+  ],
   "categories": [
     "inputs"
   ],
@@ -15,7 +18,7 @@
     {
       "path": "registry/glaze/ui/field.tsx",
       "type": "registry:ui",
-      "content": "import * as React from 'react'\nimport { Field as BaseField } from '@base-ui/react/field'\nimport { cn } from 'cn'\n\nexport function Field({\n  className,\n  ...props\n}: React.ComponentPropsWithoutRef<typeof BaseField.Root>) {\n  return (\n    <BaseField.Root\n      className={cn('flex w-full flex-col gap-1.5', className)}\n      {...props}\n    />\n  )\n}\n\nexport function FieldLabel({\n  className,\n  ...props\n}: React.ComponentPropsWithoutRef<typeof BaseField.Label>) {\n  return (\n    <BaseField.Label\n      className={cn('text-[13px] font-semibold text-[#1B1F27]', className)}\n      {...props}\n    />\n  )\n}\n\nexport function FieldDescription({\n  className,\n  ...props\n}: React.ComponentPropsWithoutRef<typeof BaseField.Description>) {\n  return (\n    <BaseField.Description\n      className={cn('text-[12px] text-[#6B7280]', className)}\n      {...props}\n    />\n  )\n}\n\nexport function FieldError({\n  className,\n  ...props\n}: React.ComponentPropsWithoutRef<typeof BaseField.Error>) {\n  return (\n    <BaseField.Error\n      className={cn('text-[12px] font-medium text-[#A6360F]', className)}\n      {...props}\n    />\n  )\n}\n\nexport const FieldControl = BaseField.Control\n"
+      "content": "import * as React from 'react'\nimport { Field as BaseField } from '@base-ui/react/field'\nimport { cn } from 'cn'\n\nexport function Field({\n  className,\n  ...props\n}: React.ComponentPropsWithoutRef<typeof BaseField.Root>) {\n  return (\n    <BaseField.Root\n      className={cn('flex w-full flex-col gap-1.5', className)}\n      {...props}\n    />\n  )\n}\n\nexport function FieldLabel({\n  className,\n  ...props\n}: React.ComponentPropsWithoutRef<typeof BaseField.Label>) {\n  return (\n    <BaseField.Label\n      className={cn('text-[13px] font-semibold text-glaze-n900', className)}\n      {...props}\n    />\n  )\n}\n\nexport function FieldDescription({\n  className,\n  ...props\n}: React.ComponentPropsWithoutRef<typeof BaseField.Description>) {\n  return (\n    <BaseField.Description\n      className={cn('text-[12px] text-glaze-n600', className)}\n      {...props}\n    />\n  )\n}\n\nexport function FieldError({\n  className,\n  ...props\n}: React.ComponentPropsWithoutRef<typeof BaseField.Error>) {\n  return (\n    <BaseField.Error\n      className={cn('text-[12px] font-medium text-glaze-coral-700', className)}\n      {...props}\n    />\n  )\n}\n\nexport const FieldControl = BaseField.Control\n"
     }
   ]
 }

@@ -30,8 +30,8 @@ export function PricingPlansCard({
             key={p.id}
             className="flex flex-col justify-between gap-5 rounded-overlay p-5"
             style={{
-              backgroundColor: p.highlighted ? HUE_PALETTES[p.hue][100] : '#F6F7F9',
-              color: p.highlighted ? HUE_PALETTES[p.hue][900] : '#1B1F27',
+              backgroundColor: p.highlighted ? HUE_PALETTES[p.hue][100] : 'var(--glaze-n25)',
+              color: p.highlighted ? HUE_PALETTES[p.hue][900] : 'var(--glaze-n900)',
             }}
           >
             <div>

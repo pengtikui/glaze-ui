@@ -89,12 +89,12 @@ export function Popover({
             )}
           >
             {title && (
-              <BasePopover.Title className="font-glaze-display text-[15px] font-bold text-[#1B1F27]">
+              <BasePopover.Title className="font-glaze-display text-[15px] font-bold text-glaze-n900">
                 {title}
               </BasePopover.Title>
             )}
             {description && (
-              <BasePopover.Description className="mt-1 text-[13px] leading-relaxed text-[#6B7280]">
+              <BasePopover.Description className="mt-1 text-[13px] leading-relaxed text-glaze-n600">
                 {description}
               </BasePopover.Description>
             )}

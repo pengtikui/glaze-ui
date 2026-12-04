@@ -51,11 +51,14 @@ import { Radio } from '@/components/ui/radio'
 import { RadioGroup } from '@/components/ui/radio-group'
 import { Select } from '@/components/ui/select'
 import { Slider } from '@/components/ui/slider'
+import { StatusPill } from '@/components/ui/status-pill'
 import { Switch } from '@/components/ui/switch'
+import { ThemeToggle } from '@/components/ui/theme-toggle'
 import { Textarea } from '@/components/ui/textarea'
 import { Toggle } from '@/components/ui/toggle'
 import { ToggleGroup } from '@/components/ui/toggle-group'
 import type { ComponentDemoGroup } from '@/docs/examples/types'
+import { useTheme } from '@/lib/theme'
 
 const ALL_HUES = [
   'sky',
@@ -113,7 +116,7 @@ function InputDecoratorsDemo() {
               type="button"
               onClick={() => setKeyword('')}
               aria-label="清空"
-              className="inline-flex h-6 w-6 cursor-pointer items-center justify-center rounded-full text-[#8A90A0] hover:bg-[#E8EBF0] hover:text-[#1B1F27]"
+              className="inline-flex h-6 w-6 cursor-pointer items-center justify-center rounded-full text-glaze-n500 hover:bg-glaze-n100 hover:text-glaze-n900"
             >
               <X size={13} weight="bold" />
             </button>
@@ -129,7 +132,7 @@ function InputDecoratorsDemo() {
             type="button"
             onClick={() => setShowPwd((v) => !v)}
             aria-label={showPwd ? '隐藏密钥' : '显示密钥'}
-            className="inline-flex h-7 w-7 cursor-pointer items-center justify-center rounded-full text-[#6B7280] hover:bg-[#E8EBF0] hover:text-[#1B1F27]"
+            className="inline-flex h-7 w-7 cursor-pointer items-center justify-center rounded-full text-glaze-n600 hover:bg-glaze-n100 hover:text-glaze-n900"
           >
             {showPwd ? <EyeSlash size={15} /> : <Eye size={15} />}
           </button>
@@ -138,7 +141,7 @@ function InputDecoratorsDemo() {
       <Input
         defaultValue="ops-team"
         leadingIcon={<At size={15} />}
-        trailingElement={<span className="text-[12px] font-semibold text-[#6B7280]">.glaze.dev</span>}
+        trailingElement={<span className="text-[12px] font-semibold text-glaze-n600">.glaze.dev</span>}
       />
     </div>
   )
@@ -157,7 +160,7 @@ function NumberFieldControlledDemo() {
         step={1}
         unit="台"
       />
-      <div className="flex items-center justify-between text-[12px] text-[#6B7280]">
+      <div className="flex items-center justify-between text-[12px] text-glaze-n600">
         <span>预估并发：{(replicas ?? 0) * 2500} req/s</span>
         <Button size="sm" variant="ghost" onClick={() => setReplicas(3)}>
           重置默认
@@ -182,7 +185,7 @@ function OTPVerifyDemo() {
             <HueTag hue="coral" size="sm">验证码不正确（测试码 123456）</HueTag>
           )
         ) : (
-          <span className="text-[#6B7280]">请输入测试验证码 123456（已输入 {code.length}/6）</span>
+          <span className="text-glaze-n600">请输入测试验证码 123456（已输入 {code.length}/6）</span>
         )}
         {code && (
           <Button size="sm" variant="ghost" onClick={() => setCode('')}>
@@ -236,7 +239,7 @@ function CheckboxGroupHeroDemo() {
         <Checkbox name="alerts" label="异常指标告警推送" />
         <Checkbox name="digest" label="每周运营摘要邮件" />
       </CheckboxGroup>
-      <span className="text-[12px] text-[#6B7280]">当前已选：{list.join(', ') || '无'}</span>
+      <span className="text-[12px] text-glaze-n600">当前已选：{list.join(', ') || '无'}</span>
     </div>
   )
 }
@@ -245,14 +248,14 @@ function CheckboxGroupParentDemo() {
   const allPermissions = ['read', 'write', 'deploy', 'audit']
   const [selected, setSelected] = React.useState<string[]>(['read', 'write'])
   return (
-    <div className="w-full max-w-xs rounded-[18px] bg-[#F6F7F9] p-4">
+    <div className="w-full max-w-xs rounded-[18px] bg-glaze-n25 p-4">
       <CheckboxGroup
         value={selected}
         onValueChange={setSelected}
         allValues={allPermissions}
       >
         <Checkbox parent label="全部项目权限（父级全选）" />
-        <div className="ml-6 flex flex-col gap-2.5 border-l border-[#E5E8EE] pl-3.5">
+        <div className="ml-6 flex flex-col gap-2.5 border-l border-glaze-n100 pl-3.5">
           <Checkbox value="read" label="只读查看" />
           <Checkbox value="write" label="配置编辑" />
           <Checkbox value="deploy" label="生产发布" />
@@ -298,7 +301,24 @@ function RadioCardDemo() {
           description="专属集群隔离、mTLS 零信任与 7×24 SLA"
         />
       </RadioGroup>
-      <span className="text-[12px] text-[#6B7280]">当前所选方案：{plan}</span>
+      <span className="text-[12px] text-glaze-n600">当前所选方案：{plan}</span>
+    </div>
+  )
+}
+
+function ThemeHookDemo() {
+  const { theme, resolvedTheme, setTheme, toggleTheme } = useTheme()
+  return (
+    <div className="flex flex-col items-center gap-3">
+      <StatusPill status="info" label={`偏好 ${theme} · 当前 ${resolvedTheme}`} />
+      <div className="flex items-center gap-2">
+        <Button size="sm" onClick={toggleTheme}>
+          切换明暗
+        </Button>
+        <Button size="sm" variant="secondary" onClick={() => setTheme('system')}>
+          跟随系统
+        </Button>
+      </div>
     </div>
   )
 }
@@ -316,7 +336,7 @@ function SwitchHeroDemo() {
         <Switch checked={b} onCheckedChange={setB} hue="periwinkle" />
         <span>暗色聚焦模式</span>
       </label>
-      <label className="flex items-center gap-2.5 text-[14px] text-[#8A90A0]">
+      <label className="flex items-center gap-2.5 text-[14px] text-glaze-n500">
         <Switch checked disabled />
         <span>系统锁定</span>
       </label>
@@ -339,11 +359,11 @@ function SwitchSettingsListDemo() {
       ].map((item) => (
         <label
           key={item.key}
-          className="flex cursor-pointer items-center justify-between gap-4 rounded-[18px] bg-[#F6F7F9] px-4 py-3"
+          className="flex cursor-pointer items-center justify-between gap-4 rounded-[18px] bg-glaze-n25 px-4 py-3"
         >
           <div className="flex flex-col">
-            <span className="text-[14px] font-semibold text-[#1B1F27]">{item.title}</span>
-            <span className="text-[12px] text-[#6B7280]">{item.desc}</span>
+            <span className="text-[14px] font-semibold text-glaze-n900">{item.title}</span>
+            <span className="text-[12px] text-glaze-n600">{item.desc}</span>
           </div>
           <Switch
             hue={item.hue}
@@ -378,7 +398,7 @@ function SliderInteractiveRadiusDemo() {
   return (
     <div className="flex w-full max-w-sm flex-col items-center gap-5">
       <div
-        className="flex h-20 w-full items-center justify-center bg-[#EEF7FD] font-glaze-display text-[15px] font-extrabold text-[#123A5C] transition-[border-radius] duration-150"
+        className="flex h-20 w-full items-center justify-center bg-glaze-sky-50 font-glaze-display text-[15px] font-extrabold text-glaze-sky-900 transition-[border-radius] duration-150"
         style={{ borderRadius: radius }}
       >
         实时圆角预览：{radius}px
@@ -461,7 +481,7 @@ function ToggleGroupMultipleDemo() {
           <TextUnderline size={16} weight="bold" />
         </Toggle>
       </ToggleGroup>
-      <span className="text-[12px] text-[#6B7280]">
+      <span className="text-[12px] text-glaze-n600">
         当前启用样式：{styles.length ? styles.join(' + ') : '无'}
       </span>
     </div>
@@ -542,7 +562,7 @@ function FormHeroDemo() {
       </form.Field>
       <div className="flex items-center gap-3">
         <FormSubmit>提交校验</FormSubmit>
-        {msg && <span className="text-[12px] font-medium text-[#2F6B28]">{msg}</span>}
+        {msg && <span className="text-[12px] font-medium text-glaze-mint-700">{msg}</span>}
       </div>
     </Form>
   )
@@ -710,7 +730,7 @@ function FormCompleteDemo() {
       </div>
 
       {submitted && (
-        <code className="rounded-[12px] bg-[#F6F7F9] px-3 py-2 font-glaze-mono text-[11px] text-[#123A5C]">
+        <code className="rounded-[12px] bg-glaze-n25 px-3 py-2 font-glaze-mono text-[11px] text-glaze-sky-900">
           {submitted}
         </code>
       )}
@@ -786,11 +806,11 @@ function FormAsyncDebounceDemo() {
                   placeholder="尝试输入 api / admin 或自定义名称"
                   wrapperClassName={
                     field.state.meta.isTouched && field.state.meta.errors.length > 0
-                      ? 'ring-2 ring-inset ring-[#E5603B]'
+                      ? 'ring-2 ring-inset ring-glaze-coral-500'
                       : undefined
                   }
                   trailingElement={
-                    <span className="font-glaze-mono text-[12px] text-[#8A90A0]">.glaze.app</span>
+                    <span className="font-glaze-mono text-[12px] text-glaze-n500">.glaze.app</span>
                   }
                 />
               </FormControl>
@@ -799,7 +819,7 @@ function FormAsyncDebounceDemo() {
               </FormDescription>
               <FormMessage validatingText="正在检查子域名可用性..." />
               {isAvailable && (
-                <span className="text-[12px] font-medium text-[#2F6B28]">
+                <span className="text-[12px] font-medium text-glaze-mint-700">
                   ✓ {field.state.value}.glaze.app 可用
                 </span>
               )}
@@ -926,7 +946,7 @@ function FormDynamicArrayDemo() {
           <div className="flex flex-col gap-3">
             <div className="flex items-center justify-between gap-2">
               <div className="flex items-center gap-2">
-                <span className="text-[13px] font-semibold text-[#1B1F27]">环境变量</span>
+                <span className="text-[13px] font-semibold text-glaze-n900">环境变量</span>
                 <HueTag hue="periwinkle" size="xs">
                   {arrayField.state.value.length} 项
                 </HueTag>
@@ -943,7 +963,7 @@ function FormDynamicArrayDemo() {
             </div>
 
             {arrayField.state.value.length === 0 ? (
-              <div className="rounded-inner bg-[#F6F7F9] px-4 py-5 text-center text-[13px] text-[#6B7280]">
+              <div className="rounded-inner bg-glaze-n25 px-4 py-5 text-center text-[13px] text-glaze-n600">
                 暂无环境变量，点击右上角「新增变量」添加
               </div>
             ) : (
@@ -951,7 +971,7 @@ function FormDynamicArrayDemo() {
                 {arrayField.state.value.map((_, index) => (
                   <div
                     key={index}
-                    className="grid grid-cols-1 items-start gap-2 rounded-inner bg-[#F6F7F9] p-3 sm:grid-cols-[1fr_1fr_auto]"
+                    className="grid grid-cols-1 items-start gap-2 rounded-inner bg-glaze-n25 p-3 sm:grid-cols-[1fr_1fr_auto]"
                   >
                     <form.Field
                       name={`env[${index}].key`}
@@ -1061,7 +1081,7 @@ function FormDynamicArrayDemo() {
       </div>
 
       {output && (
-        <code className="rounded-[12px] bg-[#F6F7F9] px-3 py-2 font-glaze-mono text-[11px] text-[#123A5C] break-all">
+        <code className="rounded-[12px] bg-glaze-n25 px-3 py-2 font-glaze-mono text-[11px] text-glaze-sky-900 break-all">
           {output}
         </code>
       )}
@@ -1146,7 +1166,7 @@ function FormNestedListenersDemo() {
 
           <form.Field name="compute.autoScale">
             {(field) => (
-              <label className="flex h-11 cursor-pointer items-center gap-3 text-[13px] font-semibold text-[#1B1F27]">
+              <label className="flex h-11 cursor-pointer items-center gap-3 text-[13px] font-semibold text-glaze-n900">
                 <span>弹性伸缩</span>
                 <Switch
                   hue="mint"
@@ -1218,7 +1238,7 @@ function FormNestedListenersDemo() {
       </div>
 
       {result && (
-        <code className="rounded-[12px] bg-[#F6F7F9] px-3 py-2 font-glaze-mono text-[11px] text-[#123A5C] break-all">
+        <code className="rounded-[12px] bg-glaze-n25 px-3 py-2 font-glaze-mono text-[11px] text-glaze-sky-900 break-all">
           {result}
         </code>
       )}
@@ -1351,7 +1371,7 @@ function FormRevalidateLogicDemo() {
         </FormSubscribe>
       </div>
 
-      {saved && <span className="text-[12px] font-medium text-[#2F6B28]">{saved}</span>}
+      {saved && <span className="text-[12px] font-medium text-glaze-mint-700">{saved}</span>}
     </Form>
   )
 }
@@ -1653,7 +1673,7 @@ export function Example() {
       {
         id: 'sizes-and-surface',
         title: '尺寸规格与画布纯白表面',
-        description: '支持 inputSize="sm" / "md"；置于 #F2F4F8 画布时使用 surface="white"。',
+        description: '支持 inputSize="sm" / "md"；置于 --glaze-canvas 画布时使用 surface="white"。',
         surface: 'canvas',
         minHeight: 160,
         render: () => (
@@ -2155,6 +2175,122 @@ export function Example() {
     ],
   },
 
+  'theme-toggle': {
+    hero: {
+      render: () => (
+        <div className="flex flex-wrap items-center gap-5">
+          <ThemeToggle />
+          <ThemeToggle variant="segmented" />
+        </div>
+      ),
+      code: `import { ThemeToggle } from '@/components/ui/theme-toggle'
+
+export function Example() {
+  return (
+    <div className="flex items-center gap-5">
+      <ThemeToggle />
+      <ThemeToggle variant="segmented" />
+    </div>
+  )
+}`,
+    },
+    examples: [
+      {
+        id: 'segmented-labels',
+        title: '三段胶囊与文字标签',
+        description: 'variant="segmented" 提供浅色 / 深色 / 跟随系统三态；showLabels 显示文字，适合放在设置页。',
+        minHeight: 150,
+        render: () => (
+          <div className="flex flex-col items-center gap-4">
+            <ThemeToggle variant="segmented" showLabels />
+            <ThemeToggle variant="segmented" size="sm" showLabels />
+          </div>
+        ),
+        code: `import { ThemeToggle } from '@/components/ui/theme-toggle'
+
+export function Example() {
+  return (
+    <div className="flex flex-col items-center gap-4">
+      <ThemeToggle variant="segmented" showLabels />
+      <ThemeToggle variant="segmented" size="sm" showLabels />
+    </div>
+  )
+}`,
+      },
+      {
+        id: 'use-theme',
+        title: 'useTheme 自定义控件',
+        description: '通过 @/lib/theme 的 useTheme 读取与设置主题偏好；所有实例与其他标签页自动保持同步。',
+        minHeight: 170,
+        render: () => <ThemeHookDemo />,
+        code: `import { Button } from '@/components/ui/button'
+import { StatusPill } from '@/components/ui/status-pill'
+import { useTheme } from '@/lib/theme'
+
+export function Example() {
+  const { theme, resolvedTheme, setTheme, toggleTheme } = useTheme()
+  return (
+    <div className="flex flex-col items-center gap-3">
+      <StatusPill
+        status="info"
+        label={\`偏好 \${theme} · 当前 \${resolvedTheme}\`}
+      />
+      <div className="flex items-center gap-2">
+        <Button size="sm" onClick={toggleTheme}>切换明暗</Button>
+        <Button size="sm" variant="secondary" onClick={() => setTheme('system')}>
+          跟随系统
+        </Button>
+      </div>
+    </div>
+  )
+}`,
+      },
+      {
+        id: 'scoped',
+        title: '局部主题作用域',
+        description: '任意容器加上 .dark 或 .light 即可锁定一块区域的主题，适合并排对照或固定深色的展示区。',
+        minHeight: 220,
+        render: () => (
+          <div className="grid w-full max-w-xl grid-cols-2 gap-3">
+            {(['light', 'dark'] as const).map((mode) => (
+              <div
+                key={mode}
+                className={`${mode} flex flex-col gap-3 rounded-tile bg-glaze-canvas p-4 text-glaze-n900`}
+              >
+                <span className="text-[12px] font-semibold text-glaze-n600">.{mode}</span>
+                <div className="flex flex-col gap-2.5 rounded-inner bg-glaze-n0 p-3.5">
+                  <span className="text-[13px] font-bold">白卡 · N0</span>
+                  <div className="flex items-center gap-2">
+                    <Button size="sm">主按钮</Button>
+                    <Button size="sm" variant="soft" hue="periwinkle">
+                      柔彩
+                    </Button>
+                  </div>
+                </div>
+              </div>
+            ))}
+          </div>
+        ),
+        code: `import { Button } from '@/components/ui/button'
+
+export function Example() {
+  return (
+    <div className="grid grid-cols-2 gap-3">
+      {(['light', 'dark'] as const).map((mode) => (
+        <div key={mode} className={\`\${mode} rounded-tile bg-glaze-canvas p-4 text-glaze-n900\`}>
+          <div className="rounded-inner bg-glaze-n0 p-3.5">
+            <Button size="sm">主按钮</Button>
+            <Button size="sm" variant="soft" hue="periwinkle">柔彩</Button>
+          </div>
+        </div>
+      ))}
+    </div>
+  )
+}`,
+      },
+    ],
+  },
+
   switch: {
     hero: {
       render: () => <SwitchHeroDemo />,
@@ -2187,7 +2323,7 @@ export function Example() {
               <Switch defaultChecked hue="coral" />
               <Switch defaultChecked hue="ink" />
             </div>
-            <div className="flex items-center gap-5 text-[12px] text-[#6B7280]">
+            <div className="flex items-center gap-5 text-[12px] text-glaze-n600">
               <label className="flex cursor-pointer items-center gap-2">
                 <Switch defaultChecked size="sm" hue="periwinkle" />
                 <span>sm 紧凑</span>
@@ -2222,10 +2358,10 @@ import { Switch } from '@/components/ui/switch'
 export function Example() {
   const [backup, setBackup] = React.useState(true)
   return (
-    <label className="flex cursor-pointer items-center justify-between rounded-[18px] bg-[#F6F7F9] px-4 py-3">
+    <label className="flex cursor-pointer items-center justify-between rounded-[18px] bg-glaze-n25 px-4 py-3">
       <div>
         <div className="text-[14px] font-semibold">每日快照备份</div>
-        <div className="text-[12px] text-[#6B7280]">凌晨 03:00 自动归档</div>
+        <div className="text-[12px] text-glaze-n600">凌晨 03:00 自动归档</div>
       </div>
       <Switch checked={backup} onCheckedChange={setBackup} hue="mint" />
     </label>
@@ -2745,7 +2881,7 @@ export function Example() {
                 value={field.state.value}
                 onBlur={field.handleBlur}
                 onChange={(e) => field.handleChange(e.target.value)}
-                trailingElement={<span className="text-[12px] text-[#8A90A0]">.glaze.app</span>}
+                trailingElement={<span className="text-[12px] text-glaze-n500">.glaze.app</span>}
               />
             </FormControl>
             <FormDescription>400ms 防抖后自动查重</FormDescription>

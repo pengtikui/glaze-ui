@@ -74,7 +74,7 @@ export function Tooltip({
           <BaseTooltip.Popup
             className={cn(
               POPUP_TRANSITION_CLASS,
-              'rounded-item bg-[#1B1F27] px-3 py-1.5 text-[12px] font-medium text-white shadow-[0_8px_24px_rgba(27,31,39,0.2)]',
+              'rounded-item bg-glaze-inverse px-3 py-1.5 text-[12px] font-medium text-glaze-on-inverse shadow-[0_8px_24px_rgba(27,31,39,0.2)]',
             )}
           >
             {content}

@@ -31,7 +31,7 @@ export function ServerRackCard({
             key={b.id}
             className="flex items-center gap-3 rounded-control px-3.5 py-2.5"
             style={{
-              backgroundColor: theme.dark ? 'rgba(255,255,255,0.08)' : '#F6F7F9',
+              backgroundColor: theme.dark ? 'rgba(255,255,255,0.08)' : 'var(--glaze-n25)',
             }}
           >
             <StatusDot status={b.status} mode={b.status === 'normal' ? 'ripple' : 'blink'} />
@@ -42,8 +42,8 @@ export function ServerRackCard({
             <div className="min-w-0 flex-1">
               <Progress
                 value={b.load}
-                barColor={b.load > 80 ? '#E5603B' : '#93DAD3'}
-                trackColor={theme.dark ? 'rgba(255,255,255,0.14)' : '#E8EBF0'}
+                barColor={b.load > 80 ? 'var(--glaze-coral-500)' : 'var(--glaze-aqua-300)'}
+                trackColor={theme.dark ? 'rgba(255,255,255,0.14)' : 'var(--glaze-n100)'}
               />
             </div>
             <span className="w-10 shrink-0 text-right font-glaze-mono text-[12px] whitespace-nowrap">{b.temp}</span>

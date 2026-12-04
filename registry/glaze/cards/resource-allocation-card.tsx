@@ -15,9 +15,9 @@ export function ResourceAllocationCard({
     <Tile size="f" tone={tone} className="gap-4">
       <div className="flex items-center justify-between">
         <span className="font-glaze-display text-[20px] font-extrabold">{title}</span>
-        <span className="text-[12px] text-[#6B7280]">按集群配额加权</span>
+        <span className="text-[12px] text-glaze-n600">按集群配额加权</span>
       </div>
-      <div className="flex h-3.5 w-full overflow-hidden rounded-full bg-[#F2F3F5]">
+      <div className="flex h-3.5 w-full overflow-hidden rounded-full bg-glaze-n50">
         {teams.map((t) => (
           <div
             key={t.name}
@@ -29,7 +29,7 @@ export function ResourceAllocationCard({
         {teams.map((t) => (
           <div
             key={t.name}
-            className="flex items-center justify-between rounded-inner bg-[#F6F7F9] px-4 py-3"
+            className="flex items-center justify-between rounded-inner bg-glaze-n25 px-4 py-3"
           >
             <div>
               <div className="flex items-center gap-1.5 text-[13px] font-bold">
@@ -39,13 +39,13 @@ export function ResourceAllocationCard({
                 />
                 {t.name}
               </div>
-              <div className="mt-0.5 text-[12px] text-[#6B7280]">
+              <div className="mt-0.5 text-[12px] text-glaze-n600">
                 {t.quota} · {t.share}%
               </div>
             </div>
             <div className="flex -space-x-2">
               {t.members.map((m, idx) => (
-                <Avatar key={idx} fallback={m} hue={t.hue} size="xs" className="ring-2 ring-white" />
+                <Avatar key={idx} fallback={m} hue={t.hue} size="xs" className="ring-2 ring-glaze-n0" />
               ))}
             </div>
           </div>

@@ -266,7 +266,7 @@ export const AI_DEMOS: Record<string, ComponentDemoGroup> = {
       align: 'start',
       surface: 'canvas',
       render: () => (
-        <Conversation className="h-[320px] w-full rounded-tile bg-white">
+        <Conversation className="h-[320px] w-full rounded-tile bg-glaze-n0">
           <ConversationContent>
             <Message from="user">
               <MessageAvatar from="user" label="PT" />
@@ -278,9 +278,9 @@ export const AI_DEMOS: Record<string, ComponentDemoGroup> = {
               <MessageAvatar from="assistant" />
               <MessageContent from="assistant">
                 <p className="m-0">
-                  Glaze 画布固定为 #F2F4F8，卡片统一采用 28px 圆角且严禁添加描边或阴影，依靠纯白与 9 组柔彩底色建立自然层级。
+                  Glaze 画布固定为 --glaze-canvas，卡片统一采用 28px 圆角且严禁添加描边或阴影，依靠纯白与 9 组柔彩底色建立自然层级。
                 </p>
-                <MessageQuickToolbar textToCopy="Glaze 画布固定为 #F2F4F8，卡片统一采用 28px 圆角且严禁添加描边或阴影。" />
+                <MessageQuickToolbar textToCopy="Glaze 画布固定为 --glaze-canvas，卡片统一采用 28px 圆角且严禁添加描边或阴影。" />
               </MessageContent>
             </Message>
           </ConversationContent>
@@ -298,7 +298,7 @@ export const AI_DEMOS: Record<string, ComponentDemoGroup> = {
 
 export function Example() {
   return (
-    <Conversation className="h-[320px] rounded-tile bg-white">
+    <Conversation className="h-[320px] rounded-tile bg-glaze-n0">
       <ConversationContent>
         <Message from="user">
           <MessageAvatar from="user" label="PT" />
@@ -384,7 +384,7 @@ export function Example() {
             {(['ready', 'submitted', 'streaming', 'error'] as const).map((st) => (
               <div key={st} className="flex flex-col items-center gap-1.5">
                 <PromptInputSubmit status={st} />
-                <span className="font-glaze-mono text-[11px] text-[#6B7280]">{st}</span>
+                <span className="font-glaze-mono text-[11px] text-glaze-n600">{st}</span>
               </div>
             ))}
           </div>
@@ -586,8 +586,8 @@ export function Example() {
     hero: {
       render: () => (
         <div className="flex w-full max-w-xl flex-col gap-4">
-          <p className="m-0 text-[14px] leading-relaxed text-[#1B1F27]">
-            Glaze 组件基于 Base UI 1.9 原语构建，通过 <code className="rounded bg-[#F2F3F5] px-1 py-0.5 text-[12px]">render</code> 属性实现无障碍触发器组合
+          <p className="m-0 text-[14px] leading-relaxed text-glaze-n900">
+            Glaze 组件基于 Base UI 1.9 原语构建，通过 <code className="rounded bg-glaze-n50 px-1 py-0.5 text-[12px]">render</code> 属性实现无障碍触发器组合
             <InlineCitation
               index={1}
               title="Base UI Composition Guide"
@@ -601,7 +601,7 @@ export function Example() {
               title="Glaze Design Foundations"
               url="https://github.com/pengtikui/glaze-ui"
               domain="glaze-ui.dev"
-              snippet="画布背景 #F2F4F8，卡片 28px 圆角无描边，推荐 60% 纯白 + 30% 柔彩 + 10% 深色卡。"
+              snippet="画布背景 --glaze-canvas，卡片 28px 圆角无描边，推荐 60% 纯白 + 30% 柔彩 + 10% 深色卡。"
               hue="sky"
             />
             。

@@ -49,10 +49,10 @@ export function SettingsAccountBlock() {
         <div className="flex items-center gap-3.5">
           <Avatar fallback="林" hue="periwinkle" size="lg" />
           <div>
-            <h2 className="m-0 font-glaze-display text-[22px] font-extrabold text-[#123A5C]">
+            <h2 className="m-0 font-glaze-display text-[22px] font-extrabold text-glaze-sky-900">
               账户与安全设置
             </h2>
-            <p className="m-0 mt-0.5 text-[13px] text-[#6B7280]">
+            <p className="m-0 mt-0.5 text-[13px] text-glaze-n600">
               管理个人档案、双重验证 (MFA) 与消息通知偏好
             </p>
           </div>
@@ -136,9 +136,9 @@ export function SettingsAccountBlock() {
         </TabsContent>
 
         <TabsContent value="security" className="flex flex-col gap-5 pt-4">
-          <div className="flex flex-col gap-3 rounded-inner bg-[#F6F7F9] p-5">
+          <div className="flex flex-col gap-3 rounded-inner bg-glaze-n25 p-5">
             <div className="flex items-center justify-between gap-2">
-              <span className="font-glaze-display text-[16px] font-extrabold text-[#1B1F27]">
+              <span className="font-glaze-display text-[16px] font-extrabold text-glaze-n900">
                 绑定 TOTP 验证器
               </span>
               <StatusPill
@@ -147,7 +147,7 @@ export function SettingsAccountBlock() {
                 size="sm"
               />
             </div>
-            <p className="m-0 text-[13px] text-[#5B6170]">
+            <p className="m-0 text-[13px] text-glaze-n700">
               输入验证器应用显示的 6 位口令完成二次验证绑定（演示任意 6 位数字即可）。
             </p>
             <div className="flex flex-wrap items-center gap-3 pt-1">
@@ -167,12 +167,12 @@ export function SettingsAccountBlock() {
             </div>
           </div>
 
-          <div className="flex flex-wrap items-center justify-between gap-3 rounded-inner bg-[#FDECE9] p-5">
+          <div className="flex flex-wrap items-center justify-between gap-3 rounded-inner bg-glaze-coral-50 p-5">
             <div>
-              <div className="font-glaze-display text-[15px] font-extrabold text-[#7D2419]">
+              <div className="font-glaze-display text-[15px] font-extrabold text-glaze-coral-700">
                 危险区域 · 吊销所有活跃会话
               </div>
-              <div className="mt-0.5 text-[12.5px] text-[#7D2419]/80">
+              <div className="mt-0.5 text-[12.5px] text-glaze-coral-700/80">
                 立即强制所有设备下线并重新进行身份认证。
               </div>
             </div>

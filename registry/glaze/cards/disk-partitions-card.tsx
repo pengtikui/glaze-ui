@@ -23,7 +23,7 @@ export function DiskPartitionsCard({
               max={v.totalGb}
               valueLabel={`${v.usedGb}/${v.totalGb} GB`}
             />
-            <span className="font-glaze-mono text-[11px] text-[#8A90A0]">{v.mount}</span>
+            <span className="font-glaze-mono text-[11px] text-glaze-n500">{v.mount}</span>
           </div>
         ))}
       </div>

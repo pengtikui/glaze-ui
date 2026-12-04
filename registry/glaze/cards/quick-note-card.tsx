@@ -30,7 +30,7 @@ export function QuickNoteCard({
         value={text}
         onChange={(e) => setText(e.target.value)}
         rows={3}
-        className="w-full resize-none rounded-control bg-white/55 px-3 py-2 text-[13px] leading-relaxed text-[#1B1F27] outline-none focus:bg-white/85"
+        className="w-full resize-none rounded-control glaze-glass-55 px-3 py-2 text-[13px] leading-relaxed text-glaze-n900 outline-none focus:glaze-glass-85"
       />
     </Tile>
   )

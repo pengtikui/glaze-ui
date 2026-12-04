@@ -12,7 +12,7 @@ import {
 } from '@/components/ui/command'
 import { Tile } from '@/components/ui/tile'
 import { PRESS_CLASS } from '@/lib/motion'
-import { TILE_THEMES, type TileTone } from '@/lib/tokens'
+import { TILE_THEMES, type TileTone, glass } from '@/lib/tokens'
 
 export function CommandPaletteBarCard({
   placeholder = '输入指令、跳转到节点或搜索模块…',
@@ -36,13 +36,13 @@ export function CommandPaletteBarCard({
           <button
             type="button"
             onClick={() => setOpen(true)}
-            className="flex h-11 min-w-0 flex-1 cursor-pointer items-center justify-between gap-3 rounded-full bg-white px-4 text-left text-[14px] text-[#8A90A0] transition-colors outline-none hover:bg-[#FAFBFC] focus-visible:ring-2 focus-visible:ring-[#7B80EA]"
+            className="flex h-11 min-w-0 flex-1 cursor-pointer items-center justify-between gap-3 rounded-full bg-glaze-n0 px-4 text-left text-[14px] text-glaze-n500 transition-colors outline-none hover:bg-glaze-n25 focus-visible:ring-2 focus-visible:ring-glaze-periwinkle-500"
           >
             <span className="flex min-w-0 items-center gap-2.5">
-              <MagnifyingGlass size={16} weight="bold" className="shrink-0 text-[#8A90A0]" />
+              <MagnifyingGlass size={16} weight="bold" className="shrink-0 text-glaze-n500" />
               <span className="truncate">{placeholder}</span>
             </span>
-            <kbd className="shrink-0 rounded-full bg-[#F2F3F5] px-2.5 py-0.5 font-glaze-mono text-[11px] font-bold whitespace-nowrap text-[#5B6170]">
+            <kbd className="shrink-0 rounded-full bg-glaze-n50 px-2.5 py-0.5 font-glaze-mono text-[11px] font-bold whitespace-nowrap text-glaze-n700">
               ⌘ K
             </kbd>
           </button>
@@ -57,9 +57,9 @@ export function CommandPaletteBarCard({
                 style={{
                   backgroundColor: theme.dark
                     ? 'rgba(255,255,255,0.12)'
-                    : theme.bg === '#FFFFFF'
-                      ? '#F2F3F5'
-                      : 'rgba(255,255,255,0.7)',
+                    : theme.id === 'white'
+                      ? 'var(--glaze-n50)'
+                      : glass(0.7),
                   color: theme.ink,
                 }}
               >

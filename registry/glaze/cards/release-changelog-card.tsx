@@ -20,17 +20,17 @@ export function ReleaseChangelogCard({
       <span className="font-glaze-display text-[20px] font-extrabold">近期版本发布记录</span>
       <div className="grid grid-cols-1 gap-4 md:grid-cols-3">
         {releases.slice(0, 3).map((r) => (
-          <div key={r.version} className="flex flex-col gap-2.5 rounded-overlay bg-[#F6F7F9] p-4">
+          <div key={r.version} className="flex flex-col gap-2.5 rounded-overlay bg-glaze-n25 p-4">
             <div className="flex items-center justify-between">
               <HueTag hue={r.hue} size="sm">
                 {r.version}
               </HueTag>
-              <span className="font-glaze-mono text-[11px] text-[#8A90A0]">{r.date}</span>
+              <span className="font-glaze-mono text-[11px] text-glaze-n500">{r.date}</span>
             </div>
-            <div className="font-glaze-display text-[16px] font-extrabold text-[#1B1F27]">
+            <div className="font-glaze-display text-[16px] font-extrabold text-glaze-n900">
               {r.title}
             </div>
-            <ul className="flex flex-col gap-1.5 text-[12px] text-[#5B6170]">
+            <ul className="flex flex-col gap-1.5 text-[12px] text-glaze-n700">
               {r.highlights.map((h) => (
                 <li key={h}>· {h}</li>
               ))}

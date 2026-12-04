@@ -1,6 +1,6 @@
 import { CloudSun } from '@phosphor-icons/react'
 import { Tile } from '@/components/ui/tile'
-import { TILE_THEMES, type TileTone } from '@/lib/tokens'
+import { TILE_THEMES, type TileTone, glass } from '@/lib/tokens'
 
 export function WeatherForecastCard({
   location,
@@ -28,9 +28,9 @@ export function WeatherForecastCard({
             style={{
               backgroundColor: theme.dark
                 ? 'rgba(255,255,255,0.1)'
-                : theme.bg === '#FFFFFF'
-                  ? '#F6F7F9'
-                  : 'rgba(255,255,255,0.6)',
+                : theme.id === 'white'
+                  ? 'var(--glaze-n25)'
+                  : glass(0.6),
             }}
           >
             <span className="text-[11px] font-semibold whitespace-nowrap" style={{ color: theme.soft }}>

@@ -5,7 +5,7 @@ import { Progress } from '@/components/ui/progress'
 import { Tile } from '@/components/ui/tile'
 import { PRESS_CLASS } from '@/lib/motion'
 import { SocialPlatformBadge, type SocialPlatformId } from '@/lib/social'
-import { HUE_PALETTES, TILE_THEMES, type TileTone } from '@/lib/tokens'
+import { HUE_PALETTES, TILE_THEMES, type TileTone, glass } from '@/lib/tokens'
 
 export interface SocialSupportCardProps {
   /** 平台预设（默认 coffee，也支持 patreon / github / wechat 等） */
@@ -52,9 +52,9 @@ export function SocialSupportCard({
 
   const chipBg = theme.dark
     ? 'rgba(255,255,255,0.14)'
-    : theme.bg === '#FFFFFF'
-      ? '#F6F7F9'
-      : 'rgba(255,255,255,0.72)'
+    : theme.id === 'white'
+      ? 'var(--glaze-n25)'
+      : glass(0.72)
 
   const handleSupport = () => {
     setDone(true)
@@ -111,8 +111,8 @@ export function SocialSupportCard({
                 onClick={() => setSelected(tier)}
                 className="h-7 cursor-pointer rounded-full px-2 text-[11px] font-semibold transition-colors glaze-focus"
                 style={{
-                  backgroundColor: active ? (theme.dark ? '#FFFFFF' : theme.ink) : chipBg,
-                  color: active ? (theme.dark ? '#1B1F27' : '#FFFFFF') : theme.ink,
+                  backgroundColor: active ? (theme.ink) : chipBg,
+                  color: active ? (theme.onInk) : theme.ink,
                 }}
               >
                 {tier}
@@ -126,8 +126,8 @@ export function SocialSupportCard({
           onClick={handleSupport}
           className={`inline-flex h-7 shrink-0 cursor-pointer items-center gap-1 rounded-full px-3 text-[11.5px] font-bold whitespace-nowrap glaze-focus ${PRESS_CLASS}`}
           style={{
-            backgroundColor: theme.dark ? '#FFFFFF' : theme.ink,
-            color: theme.dark ? '#1B1F27' : '#FFFFFF',
+            backgroundColor: theme.ink,
+            color: theme.onInk,
           }}
         >
           {done ? <Check size={12} weight="bold" /> : null}

@@ -107,7 +107,7 @@ export function Menu({
             {items.map((item) => (
               <React.Fragment key={item.id}>
                 {item.separatorBefore && (
-                  <BaseMenu.Separator className="my-1 h-px bg-[#EEF0F3]" />
+                  <BaseMenu.Separator className="my-1 h-px bg-glaze-n150" />
                 )}
                 <BaseMenu.Item
                   disabled={item.disabled}
@@ -116,8 +116,8 @@ export function Menu({
                     'flex cursor-pointer items-center justify-between gap-3 rounded-item px-3 py-2 text-[13px] font-medium select-none outline-none',
                     'transition-colors duration-150 ease-[cubic-bezier(0.2,0,0,1)]',
                     item.danger
-                      ? 'text-[#A6360F] data-highlighted:bg-[#FDE5DC]'
-                      : 'text-[#1B1F27] data-highlighted:bg-[#F2F3F5]',
+                      ? 'text-glaze-coral-700 data-highlighted:bg-glaze-coral-100'
+                      : 'text-glaze-n900 data-highlighted:bg-glaze-n50',
                     'data-disabled:pointer-events-none data-disabled:opacity-40',
                   )}
                 >
@@ -126,7 +126,7 @@ export function Menu({
                     {item.label}
                   </span>
                   {item.shortcut && (
-                    <span className="font-glaze-mono text-[11px] text-[#8A90A0]">
+                    <span className="font-glaze-mono text-[11px] text-glaze-n500">
                       {item.shortcut}
                     </span>
                   )}

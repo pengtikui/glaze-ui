@@ -16,7 +16,7 @@ export function GalleryMosaicCard({
     <Tile size="l" tone={tone} className="justify-between gap-4">
       <div className="flex items-center justify-between">
         <span className="font-glaze-display text-[20px] font-extrabold">{title}</span>
-        <span className="text-[12px] font-semibold text-[#6B7280]">{count}</span>
+        <span className="text-[12px] font-semibold text-glaze-n600">{count}</span>
       </div>
       <div className="grid flex-1 grid-cols-2 gap-3">
         {albums.slice(0, 4).map((al) => (

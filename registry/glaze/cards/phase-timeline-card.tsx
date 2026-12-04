@@ -1,5 +1,5 @@
 import { Tile } from '@/components/ui/tile'
-import { TILE_THEMES, type TileTone } from '@/lib/tokens'
+import { TILE_THEMES, type TileTone, alpha } from '@/lib/tokens'
 
 export interface PhaseItem {
   name: string
@@ -77,10 +77,10 @@ export function PhaseTimelineCard({
                   backgroundColor: isTodo
                     ? theme.bg
                     : isCur
-                      ? '#FFFFFF'
+                      ? 'var(--glaze-n0)'
                       : theme.accent,
-                  borderColor: isTodo ? `${theme.ink}40` : theme.accent,
-                  boxShadow: isCur ? `0 0 0 6px ${theme.accent}40` : 'none',
+                  borderColor: isTodo ? alpha(theme.ink, 25) : theme.accent,
+                  boxShadow: isCur ? `0 0 0 6px ${alpha(theme.accent, 25)}` : 'none',
                 }}
               />
               <span className="flex flex-col gap-0.5">

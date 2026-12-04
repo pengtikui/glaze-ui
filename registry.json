@@ -7,7 +7,7 @@
       "name": "style",
       "type": "registry:style",
       "title": "Glaze Design System Style",
-      "description": "Glaze 核心样式表、Tailwind v4 主题变量、4 列 dense 栅格与纯 CSS GPU 合成弹窗/抽屉/3D 堆叠 Toast 动效。",
+      "description": "Glaze 核心样式表、Tailwind v4 主题变量、亮色 / 暗色（.dark）双主题色板、4 列 dense 栅格与纯 CSS GPU 合成弹窗/抽屉/3D 堆叠 Toast 动效。",
       "dependencies": [
         "cn",
         "@phosphor-icons/react"
@@ -36,7 +36,85 @@
           "radius-inner": "18px",
           "radius-control": "14px",
           "radius-item": "12px",
-          "radius-icon": "10px"
+          "radius-icon": "10px",
+          "color-glaze-canvas": "var(--glaze-canvas)",
+          "color-glaze-n0": "var(--glaze-n0)",
+          "color-glaze-n25": "var(--glaze-n25)",
+          "color-glaze-n50": "var(--glaze-n50)",
+          "color-glaze-n100": "var(--glaze-n100)",
+          "color-glaze-n150": "var(--glaze-n150)",
+          "color-glaze-n300": "var(--glaze-n300)",
+          "color-glaze-n500": "var(--glaze-n500)",
+          "color-glaze-n600": "var(--glaze-n600)",
+          "color-glaze-n700": "var(--glaze-n700)",
+          "color-glaze-n900": "var(--glaze-n900)",
+          "color-glaze-sky-50": "var(--glaze-sky-50)",
+          "color-glaze-sky-100": "var(--glaze-sky-100)",
+          "color-glaze-sky-300": "var(--glaze-sky-300)",
+          "color-glaze-sky-500": "var(--glaze-sky-500)",
+          "color-glaze-sky-700": "var(--glaze-sky-700)",
+          "color-glaze-sky-900": "var(--glaze-sky-900)",
+          "color-glaze-mint-50": "var(--glaze-mint-50)",
+          "color-glaze-mint-100": "var(--glaze-mint-100)",
+          "color-glaze-mint-300": "var(--glaze-mint-300)",
+          "color-glaze-mint-500": "var(--glaze-mint-500)",
+          "color-glaze-mint-700": "var(--glaze-mint-700)",
+          "color-glaze-mint-900": "var(--glaze-mint-900)",
+          "color-glaze-peach-50": "var(--glaze-peach-50)",
+          "color-glaze-peach-100": "var(--glaze-peach-100)",
+          "color-glaze-peach-300": "var(--glaze-peach-300)",
+          "color-glaze-peach-500": "var(--glaze-peach-500)",
+          "color-glaze-peach-700": "var(--glaze-peach-700)",
+          "color-glaze-peach-900": "var(--glaze-peach-900)",
+          "color-glaze-lilac-50": "var(--glaze-lilac-50)",
+          "color-glaze-lilac-100": "var(--glaze-lilac-100)",
+          "color-glaze-lilac-300": "var(--glaze-lilac-300)",
+          "color-glaze-lilac-500": "var(--glaze-lilac-500)",
+          "color-glaze-lilac-700": "var(--glaze-lilac-700)",
+          "color-glaze-lilac-900": "var(--glaze-lilac-900)",
+          "color-glaze-rose-50": "var(--glaze-rose-50)",
+          "color-glaze-rose-100": "var(--glaze-rose-100)",
+          "color-glaze-rose-300": "var(--glaze-rose-300)",
+          "color-glaze-rose-500": "var(--glaze-rose-500)",
+          "color-glaze-rose-700": "var(--glaze-rose-700)",
+          "color-glaze-rose-900": "var(--glaze-rose-900)",
+          "color-glaze-lemon-50": "var(--glaze-lemon-50)",
+          "color-glaze-lemon-100": "var(--glaze-lemon-100)",
+          "color-glaze-lemon-300": "var(--glaze-lemon-300)",
+          "color-glaze-lemon-500": "var(--glaze-lemon-500)",
+          "color-glaze-lemon-700": "var(--glaze-lemon-700)",
+          "color-glaze-lemon-900": "var(--glaze-lemon-900)",
+          "color-glaze-aqua-50": "var(--glaze-aqua-50)",
+          "color-glaze-aqua-100": "var(--glaze-aqua-100)",
+          "color-glaze-aqua-300": "var(--glaze-aqua-300)",
+          "color-glaze-aqua-500": "var(--glaze-aqua-500)",
+          "color-glaze-aqua-700": "var(--glaze-aqua-700)",
+          "color-glaze-aqua-900": "var(--glaze-aqua-900)",
+          "color-glaze-periwinkle-50": "var(--glaze-periwinkle-50)",
+          "color-glaze-periwinkle-100": "var(--glaze-periwinkle-100)",
+          "color-glaze-periwinkle-300": "var(--glaze-periwinkle-300)",
+          "color-glaze-periwinkle-500": "var(--glaze-periwinkle-500)",
+          "color-glaze-periwinkle-700": "var(--glaze-periwinkle-700)",
+          "color-glaze-periwinkle-900": "var(--glaze-periwinkle-900)",
+          "color-glaze-coral-50": "var(--glaze-coral-50)",
+          "color-glaze-coral-100": "var(--glaze-coral-100)",
+          "color-glaze-coral-300": "var(--glaze-coral-300)",
+          "color-glaze-coral-500": "var(--glaze-coral-500)",
+          "color-glaze-coral-700": "var(--glaze-coral-700)",
+          "color-glaze-coral-900": "var(--glaze-coral-900)",
+          "color-glaze-inverse": "var(--glaze-inverse)",
+          "color-glaze-inverse-hover": "var(--glaze-inverse-hover)",
+          "color-glaze-on-inverse": "var(--glaze-on-inverse)",
+          "color-glaze-raised": "var(--glaze-raised)",
+          "color-glaze-track": "var(--glaze-track)",
+          "color-glaze-scrim": "var(--glaze-scrim)",
+          "color-glaze-sky-dark": "var(--glaze-sky-dark)",
+          "color-glaze-lilac-dark": "var(--glaze-lilac-dark)",
+          "color-glaze-aqua-dark": "var(--glaze-aqua-dark)",
+          "color-glaze-ink": "var(--glaze-ink)",
+          "shadow-glaze-subtle": "var(--glaze-shadow-subtle)",
+          "shadow-glaze-overlay": "var(--glaze-shadow-overlay)",
+          "shadow-glaze-modal": "var(--glaze-shadow-modal)"
         },
         "light": {
           "glaze-canvas": "#F2F4F8",
@@ -50,6 +128,73 @@
           "glaze-n600": "#6B7280",
           "glaze-n700": "#5B6170",
           "glaze-n900": "#1B1F27",
+          "glaze-sky-50": "#EEF7FD",
+          "glaze-sky-100": "#DDF0FB",
+          "glaze-sky-300": "#A9D6F3",
+          "glaze-sky-500": "#4A9BD8",
+          "glaze-sky-700": "#24557F",
+          "glaze-sky-900": "#123A5C",
+          "glaze-mint-50": "#F1FAEC",
+          "glaze-mint-100": "#E2F5DA",
+          "glaze-mint-300": "#B2DE9F",
+          "glaze-mint-500": "#49A851",
+          "glaze-mint-700": "#2F6B28",
+          "glaze-mint-900": "#173F12",
+          "glaze-peach-50": "#FEF6EA",
+          "glaze-peach-100": "#FBEBD4",
+          "glaze-peach-300": "#F5C995",
+          "glaze-peach-500": "#E3A33B",
+          "glaze-peach-700": "#8A4B12",
+          "glaze-peach-900": "#4D2306",
+          "glaze-lilac-50": "#FAF1FB",
+          "glaze-lilac-100": "#F4E3F6",
+          "glaze-lilac-300": "#DDB4E2",
+          "glaze-lilac-500": "#A970D6",
+          "glaze-lilac-700": "#6A2D70",
+          "glaze-lilac-900": "#42104A",
+          "glaze-rose-50": "#FDF1F4",
+          "glaze-rose-100": "#FBE3E8",
+          "glaze-rose-300": "#F2AEBE",
+          "glaze-rose-500": "#E0607E",
+          "glaze-rose-700": "#8C2440",
+          "glaze-rose-900": "#561228",
+          "glaze-lemon-50": "#FEFBEA",
+          "glaze-lemon-100": "#FBF3C9",
+          "glaze-lemon-300": "#F2DE7C",
+          "glaze-lemon-500": "#D4B21E",
+          "glaze-lemon-700": "#6E5A06",
+          "glaze-lemon-900": "#3E3200",
+          "glaze-aqua-50": "#EDF9F8",
+          "glaze-aqua-100": "#D5F2EF",
+          "glaze-aqua-300": "#93DAD3",
+          "glaze-aqua-500": "#2FA79B",
+          "glaze-aqua-700": "#17625B",
+          "glaze-aqua-900": "#0B3D38",
+          "glaze-periwinkle-50": "#F3F4FE",
+          "glaze-periwinkle-100": "#E4E6FD",
+          "glaze-periwinkle-300": "#B5BAF6",
+          "glaze-periwinkle-500": "#7B80EA",
+          "glaze-periwinkle-700": "#4A4FB8",
+          "glaze-periwinkle-900": "#262B7A",
+          "glaze-coral-50": "#FEF2EE",
+          "glaze-coral-100": "#FDE5DC",
+          "glaze-coral-300": "#F7B39C",
+          "glaze-coral-500": "#E5603B",
+          "glaze-coral-700": "#A6360F",
+          "glaze-coral-900": "#5E1E0A",
+          "glaze-inverse": "#1B1F27",
+          "glaze-inverse-hover": "#2B313D",
+          "glaze-on-inverse": "#FFFFFF",
+          "glaze-raised": "#FFFFFF",
+          "glaze-track": "#ECECF4",
+          "glaze-scrim": "rgba(27, 31, 39, 0.38)",
+          "glaze-glass-k": "1",
+          "glaze-e0": "#FFFFFF",
+          "glaze-e25": "#F6F7F9",
+          "glaze-e50": "#F2F3F5",
+          "glaze-e100": "#E8EBF0",
+          "glaze-e150": "#EEF0F3",
+          "glaze-e300": "#CDD3DD",
           "glaze-dur-exit": "120ms",
           "glaze-dur-fast": "150ms",
           "glaze-dur-base": "200ms",
@@ -58,7 +203,103 @@
           "glaze-dur-drawer-out": "220ms",
           "glaze-dur-toast": "360ms",
           "glaze-ease-crisp": "cubic-bezier(0.2, 0, 0, 1)",
-          "glaze-ease-standard": "cubic-bezier(0.22, 1, 0.36, 1)"
+          "glaze-ease-standard": "cubic-bezier(0.22, 1, 0.36, 1)",
+          "glaze-sky-dark": "#123A5C",
+          "glaze-lilac-dark": "#42104A",
+          "glaze-aqua-dark": "#0B3D38",
+          "glaze-ink": "#1B1F27",
+          "glaze-shadow-subtle": "0 1px 2px rgba(16, 24, 40, 0.08)",
+          "glaze-shadow-overlay": "0 10px 28px rgba(18, 58, 92, 0.1), 0 1px 4px rgba(18, 58, 92, 0.05)",
+          "glaze-shadow-modal": "0 24px 64px rgba(18, 58, 92, 0.18)",
+          "glaze-shadow-toast": "0 12px 32px rgba(18, 58, 92, 0.11), 0 2px 6px rgba(18, 58, 92, 0.05)"
+        },
+        "dark": {
+          "glaze-canvas": "#0D0F13",
+          "glaze-n0": "#181B21",
+          "glaze-n25": "#20242C",
+          "glaze-n50": "#262A33",
+          "glaze-n100": "#2F3540",
+          "glaze-n150": "#292E37",
+          "glaze-n300": "#444B58",
+          "glaze-n500": "#7A8292",
+          "glaze-n600": "#959CAB",
+          "glaze-n700": "#A9B0BD",
+          "glaze-n900": "#EDEFF3",
+          "glaze-sky-50": "#162431",
+          "glaze-sky-100": "#1D3246",
+          "glaze-sky-300": "#365E82",
+          "glaze-sky-500": "#4A9BD8",
+          "glaze-sky-700": "#A9D6F3",
+          "glaze-sky-900": "#DDF0FB",
+          "glaze-mint-50": "#192717",
+          "glaze-mint-100": "#21371E",
+          "glaze-mint-300": "#3A6834",
+          "glaze-mint-500": "#49A851",
+          "glaze-mint-700": "#B2DE9F",
+          "glaze-mint-900": "#E2F5DA",
+          "glaze-peach-50": "#2F1E15",
+          "glaze-peach-100": "#42291B",
+          "glaze-peach-300": "#814C21",
+          "glaze-peach-500": "#E3A33B",
+          "glaze-peach-700": "#F5C995",
+          "glaze-peach-900": "#FBEBD4",
+          "glaze-lilac-50": "#2B1D2D",
+          "glaze-lilac-100": "#3D2740",
+          "glaze-lilac-300": "#754779",
+          "glaze-lilac-500": "#A970D6",
+          "glaze-lilac-700": "#DDB4E2",
+          "glaze-lilac-900": "#F4E3F6",
+          "glaze-rose-50": "#321B20",
+          "glaze-rose-100": "#46252C",
+          "glaze-rose-300": "#87424F",
+          "glaze-rose-500": "#E0607E",
+          "glaze-rose-700": "#F2AEBE",
+          "glaze-rose-900": "#FBE3E8",
+          "glaze-lemon-50": "#272313",
+          "glaze-lemon-100": "#373018",
+          "glaze-lemon-300": "#6A5A1E",
+          "glaze-lemon-500": "#D4B21E",
+          "glaze-lemon-700": "#F2DE7C",
+          "glaze-lemon-900": "#FBF3C9",
+          "glaze-aqua-50": "#172624",
+          "glaze-aqua-100": "#1D3632",
+          "glaze-aqua-300": "#2D6660",
+          "glaze-aqua-500": "#2FA79B",
+          "glaze-aqua-700": "#93DAD3",
+          "glaze-aqua-900": "#D5F2EF",
+          "glaze-periwinkle-50": "#1D2134",
+          "glaze-periwinkle-100": "#282E4B",
+          "glaze-periwinkle-300": "#4D558F",
+          "glaze-periwinkle-500": "#7B80EA",
+          "glaze-periwinkle-700": "#B5BAF6",
+          "glaze-periwinkle-900": "#E4E6FD",
+          "glaze-coral-50": "#321C16",
+          "glaze-coral-100": "#47261D",
+          "glaze-coral-300": "#874632",
+          "glaze-coral-500": "#E5603B",
+          "glaze-coral-700": "#F7B39C",
+          "glaze-coral-900": "#FDE5DC",
+          "glaze-inverse": "#EDEFF3",
+          "glaze-inverse-hover": "#FFFFFF",
+          "glaze-on-inverse": "#14171C",
+          "glaze-raised": "#3D4350",
+          "glaze-track": "#2A2F3A",
+          "glaze-scrim": "rgba(0, 0, 0, 0.62)",
+          "glaze-glass-k": "0.12",
+          "glaze-sky-dark": "#15446B",
+          "glaze-lilac-dark": "#4E1757",
+          "glaze-aqua-dark": "#0E4943",
+          "glaze-ink": "#2B303B",
+          "glaze-e0": "#20242C",
+          "glaze-e25": "#282D36",
+          "glaze-e50": "#2D323C",
+          "glaze-e100": "#383E4A",
+          "glaze-e150": "#30353F",
+          "glaze-e300": "#4D5564",
+          "glaze-shadow-subtle": "0 1px 2px rgba(0, 0, 0, 0.4)",
+          "glaze-shadow-overlay": "0 12px 32px rgba(0, 0, 0, 0.5), 0 1px 4px rgba(0, 0, 0, 0.35)",
+          "glaze-shadow-modal": "0 24px 64px rgba(0, 0, 0, 0.6)",
+          "glaze-shadow-toast": "0 12px 32px rgba(0, 0, 0, 0.5), 0 2px 6px rgba(0, 0, 0, 0.35)"
         }
       },
       "css": {
@@ -133,6 +374,25 @@
           "path": "registry/glaze/lib/motion.ts",
           "type": "registry:lib",
           "target": "lib/motion.ts"
+        }
+      ]
+    },
+    {
+      "name": "theme",
+      "type": "registry:lib",
+      "title": "Glaze Theme Controller",
+      "description": "亮色 / 暗色 / 跟随系统主题控制器：useTheme Hook、首屏防闪烁内联脚本 THEME_INIT_SCRIPT 与跨标签页同步，纯 CSS 变量切换、零重渲染。",
+      "registryDependencies": [
+        "@glaze/style"
+      ],
+      "categories": [
+        "core"
+      ],
+      "files": [
+        {
+          "path": "registry/glaze/lib/theme.ts",
+          "type": "registry:lib",
+          "target": "lib/theme.ts"
         }
       ]
     },
@@ -272,6 +532,7 @@
         "cn"
       ],
       "registryDependencies": [
+        "@glaze/style",
         "@glaze/tokens"
       ],
       "categories": [
@@ -315,6 +576,7 @@
         "cn"
       ],
       "registryDependencies": [
+        "@glaze/style",
         "@glaze/tokens"
       ],
       "categories": [
@@ -384,7 +646,8 @@
         "cn"
       ],
       "registryDependencies": [
-        "@glaze/motion"
+        "@glaze/motion",
+        "@glaze/style"
       ],
       "categories": [
         "primitives"
@@ -404,6 +667,9 @@
       "dependencies": [
         "@base-ui/react",
         "cn"
+      ],
+      "registryDependencies": [
+        "@glaze/style"
       ],
       "categories": [
         "primitives"
@@ -426,6 +692,7 @@
       ],
       "registryDependencies": [
         "@glaze/motion",
+        "@glaze/style",
         "@glaze/tokens"
       ],
       "categories": [
@@ -448,7 +715,8 @@
         "cn"
       ],
       "registryDependencies": [
-        "@glaze/motion"
+        "@glaze/motion",
+        "@glaze/style"
       ],
       "categories": [
         "inputs"
@@ -515,6 +783,9 @@
         "@base-ui/react",
         "@phosphor-icons/react",
         "cn"
+      ],
+      "registryDependencies": [
+        "@glaze/style"
       ],
       "categories": [
         "inputs"
@@ -587,6 +858,30 @@
       ]
     },
     {
+      "name": "theme-toggle",
+      "type": "registry:ui",
+      "title": "ThemeToggle (主题切换)",
+      "description": "亮色 / 暗色 / 跟随系统主题切换控件，提供单键图标与三段胶囊两种形态；基于 useTheme 与 .dark 类，纯 CSS 变量切换、无闪烁。",
+      "dependencies": [
+        "@phosphor-icons/react",
+        "cn"
+      ],
+      "registryDependencies": [
+        "@glaze/motion",
+        "@glaze/style",
+        "@glaze/theme"
+      ],
+      "categories": [
+        "inputs"
+      ],
+      "files": [
+        {
+          "path": "registry/glaze/ui/theme-toggle.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "switch",
       "type": "registry:ui",
       "title": "Switch (开关)",
@@ -596,6 +891,7 @@
         "cn"
       ],
       "registryDependencies": [
+        "@glaze/style",
         "@glaze/tokens"
       ],
       "categories": [
@@ -641,7 +937,8 @@
         "cn"
       ],
       "registryDependencies": [
-        "@glaze/motion"
+        "@glaze/motion",
+        "@glaze/style"
       ],
       "categories": [
         "inputs"
@@ -662,6 +959,9 @@
         "@base-ui/react",
         "cn"
       ],
+      "registryDependencies": [
+        "@glaze/style"
+      ],
       "categories": [
         "inputs"
       ],
@@ -680,6 +980,9 @@
       "dependencies": [
         "@base-ui/react",
         "cn"
+      ],
+      "registryDependencies": [
+        "@glaze/style"
       ],
       "categories": [
         "inputs"
@@ -1172,6 +1475,7 @@
         "cn"
       ],
       "registryDependencies": [
+        "@glaze/style",
         "@glaze/tokens"
       ],
       "categories": [
@@ -1192,6 +1496,9 @@
       "dependencies": [
         "@base-ui/react",
         "cn"
+      ],
+      "registryDependencies": [
+        "@glaze/style"
       ],
       "categories": [
         "navigation"
@@ -1259,7 +1566,8 @@
         "cn"
       ],
       "registryDependencies": [
-        "@glaze/motion"
+        "@glaze/motion",
+        "@glaze/style"
       ],
       "categories": [
         "navigation"
@@ -1280,6 +1588,9 @@
         "@base-ui/react",
         "cn"
       ],
+      "registryDependencies": [
+        "@glaze/style"
+      ],
       "categories": [
         "navigation"
       ],
@@ -1298,6 +1609,9 @@
       "dependencies": [
         "@base-ui/react",
         "cn"
+      ],
+      "registryDependencies": [
+        "@glaze/style"
       ],
       "categories": [
         "navigation"
@@ -1334,6 +1648,9 @@
       "description": "纯 HTML 语义表格标签与 Glaze 样式原语（Table / TableHeader / TableBody / TableFooter / TableRow / TableHead / TableCell / TableCaption），支持紧凑/标准/宽松密度上下文、表头吸顶、行选中态与等宽数字排版，零重依赖。",
       "dependencies": [
         "cn"
+      ],
+      "registryDependencies": [
+        "@glaze/style"
       ],
       "categories": [
         "navigation"
@@ -1416,6 +1733,7 @@
         "react-resizable-panels"
       ],
       "registryDependencies": [
+        "@glaze/style",
         "@glaze/tokens"
       ],
       "categories": [
@@ -2321,6 +2639,7 @@
       "title": "S9 对比进度小卡 (CompareCard)",
       "description": "对比进度小卡（S9 · 尺寸 S）— 两项数值对比条 · 差值",
       "registryDependencies": [
+        "@glaze/style",
         "@glaze/tile",
         "@glaze/tokens"
       ],
@@ -3125,6 +3444,7 @@
       "description": "面积趋势卡（W1 · 尺寸 W）— 标题 · 现值 · 面积折线",
       "registryDependencies": [
         "@glaze/area-chart",
+        "@glaze/style",
         "@glaze/tile",
         "@glaze/tokens"
       ],
@@ -3171,6 +3491,7 @@
       "title": "W3 步骤流程横卡 (StepsCard)",
       "description": "步骤流程横卡（W3 · 尺寸 W）— 编号进度 · 当前激活步骤",
       "registryDependencies": [
+        "@glaze/style",
         "@glaze/tile",
         "@glaze/tokens"
       ],
@@ -3244,6 +3565,7 @@
       "title": "W6 贡献热力图卡 (HeatmapCard)",
       "description": "贡献热力图卡（W6 · 尺寸 W）— 7×24 活跃色阶方块矩阵",
       "registryDependencies": [
+        "@glaze/style",
         "@glaze/tile",
         "@glaze/tokens",
         "@glaze/tooltip"
@@ -3828,6 +4150,7 @@
       "description": "智能体人工审批宽卡（W29 · 尺寸 W）— 风险等级 · 命令预览 · 批准/拒绝",
       "registryDependencies": [
         "@glaze/ai-confirmation",
+        "@glaze/style",
         "@glaze/tile",
         "@glaze/tokens"
       ],
@@ -4161,6 +4484,7 @@
       "description": "事件时间线卡（T2 · 尺寸 T）— 时间戳 · 状态点 · 事件描述",
       "registryDependencies": [
         "@glaze/status-dot",
+        "@glaze/style",
         "@glaze/tile",
         "@glaze/tokens"
       ],

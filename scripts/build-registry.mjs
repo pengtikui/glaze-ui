@@ -84,6 +84,8 @@ function analyzeFileDependencies(code, selfName) {
       regDeps.add(depRef('tokens'))
     } else if (spec === '@/lib/motion') {
       regDeps.add(depRef('motion'))
+    } else if (spec === '@/lib/theme') {
+      regDeps.add(depRef('theme'))
     } else if (spec === '@/lib/topology') {
       regDeps.add(depRef('topology'))
     } else if (spec === '@/lib/social') {
@@ -104,7 +106,7 @@ function analyzeFileDependencies(code, selfName) {
 
   // Detect glaze.css utility classes that require @glaze/style
   if (
-    /glaze-(grid|size-|popup|dialog-|drawer-|toast-|focus|topology)|animate-glaze-|font-glaze-|rounded-(tile|overlay|inner|control|item|icon)/.test(
+    /glaze-(grid|size-|popup|dialog-|drawer-|toast-|focus|topology|on-dark|elevated|glass-)|animate-glaze-|font-glaze-|-glaze-[a-z]|var\(--glaze-|rounded-(tile|overlay|inner|control|item|icon)/.test(
       code,
     )
   ) {
@@ -333,8 +335,43 @@ function extractApiInfo(filePath) {
   }
 }
 
+// Parse `--glaze-*` declarations of a top-level rule block in glaze.css
+function parseCssVarBlock(css, selectorPattern) {
+  const vars = {}
+  const re = new RegExp(`(?:^|\\n)${selectorPattern}\\s*\\{([^}]*)\\}`, 'g')
+  let match
+  while ((match = re.exec(css))) {
+    for (const decl of match[1].matchAll(/--(glaze-[\w-]+)\s*:\s*([^;]+);/g)) {
+      vars[decl[1]] = decl[2].trim()
+    }
+  }
+  return vars
+}
+
 // Build Tailwind v4 cssVars + css payload for @glaze/style
-function buildStylePayload() {
+// Light / dark color variables are read from glaze.css (single source of truth).
+function buildStylePayload(glazeCss) {
+  const light = {
+    ...parseCssVarBlock(glazeCss, ':root,\\n\\.light,\\n\\.glaze-on-dark'),
+    ...parseCssVarBlock(glazeCss, ':root,\\n\\.light'),
+  }
+  const dark = parseCssVarBlock(glazeCss, '\\.dark')
+  if (!light['glaze-canvas'] || !dark['glaze-canvas']) {
+    throw new Error('build-registry: failed to parse light/dark variables from glaze.css')
+  }
+  const missing = Object.keys(light).filter(
+    (k) => /^glaze-(canvas|n\d+|e\d+|[a-z]+-\d+|inverse|on-inverse|raised|track|scrim|ink|[a-z]+-dark)/.test(k) && !(k in dark),
+  )
+  if (missing.length) {
+    throw new Error(`build-registry: dark theme is missing variables: ${missing.join(', ')}`)
+  }
+
+  const themeColors = Object.fromEntries(
+    Object.keys(light)
+      .filter((k) => !/^glaze-(dur|ease|shadow|glass|e\d)/.test(k))
+      .map((k) => [`color-${k}`, `var(--${k})`]),
+  )
+
   return {
     cssVars: {
       theme: {
@@ -347,29 +384,13 @@ function buildStylePayload() {
         'radius-control': '14px',
         'radius-item': '12px',
         'radius-icon': '10px',
+        ...themeColors,
+        'shadow-glaze-subtle': 'var(--glaze-shadow-subtle)',
+        'shadow-glaze-overlay': 'var(--glaze-shadow-overlay)',
+        'shadow-glaze-modal': 'var(--glaze-shadow-modal)',
       },
-      light: {
-        'glaze-canvas': '#F2F4F8',
-        'glaze-n0': '#FFFFFF',
-        'glaze-n25': '#F6F7F9',
-        'glaze-n50': '#F2F3F5',
-        'glaze-n100': '#E8EBF0',
-        'glaze-n150': '#EEF0F3',
-        'glaze-n300': '#CDD3DD',
-        'glaze-n500': '#8A90A0',
-        'glaze-n600': '#6B7280',
-        'glaze-n700': '#5B6170',
-        'glaze-n900': '#1B1F27',
-        'glaze-dur-exit': '120ms',
-        'glaze-dur-fast': '150ms',
-        'glaze-dur-base': '200ms',
-        'glaze-dur-modal-exit': '150ms',
-        'glaze-dur-drawer-in': '300ms',
-        'glaze-dur-drawer-out': '220ms',
-        'glaze-dur-toast': '360ms',
-        'glaze-ease-crisp': 'cubic-bezier(0.2, 0, 0, 1)',
-        'glaze-ease-standard': 'cubic-bezier(0.22, 1, 0.36, 1)',
-      },
+      light,
+      dark,
     },
     css: {
       '.glaze-grid': {
@@ -437,14 +458,14 @@ function addRegistryItem(itemSpec, fileContentsMap) {
 // 1. Core style + lib items (style, tokens, motion)
 const glazeCssPath = 'registry/glaze/styles/glaze.css'
 const glazeCssContent = fs.readFileSync(path.join(ROOT, glazeCssPath), 'utf8')
-const stylePayload = buildStylePayload()
+const stylePayload = buildStylePayload(glazeCssContent)
 addRegistryItem(
   {
     name: 'style',
     type: 'registry:style',
     title: 'Glaze Design System Style',
     description:
-      'Glaze 核心样式表、Tailwind v4 主题变量、4 列 dense 栅格与纯 CSS GPU 合成弹窗/抽屉/3D 堆叠 Toast 动效。',
+      'Glaze 核心样式表、Tailwind v4 主题变量、亮色 / 暗色（.dark）双主题色板、4 列 dense 栅格与纯 CSS GPU 合成弹窗/抽屉/3D 堆叠 Toast 动效。',
     dependencies: ['cn', '@phosphor-icons/react'],
     registryDependencies: [depRef('tokens'), depRef('motion')],
     categories: ['core'],
@@ -482,6 +503,22 @@ addRegistryItem(
     files: [{ path: motionPath, type: 'registry:lib', target: 'lib/motion.ts' }],
   },
   new Map([[motionPath, motionContent]]),
+)
+
+const themeLibPath = 'registry/glaze/lib/theme.ts'
+const themeLibContent = fs.readFileSync(path.join(ROOT, themeLibPath), 'utf8')
+addRegistryItem(
+  {
+    name: 'theme',
+    type: 'registry:lib',
+    title: 'Glaze Theme Controller',
+    description:
+      '亮色 / 暗色 / 跟随系统主题控制器：useTheme Hook、首屏防闪烁内联脚本 THEME_INIT_SCRIPT 与跨标签页同步，纯 CSS 变量切换、零重渲染。',
+    registryDependencies: [depRef('style')],
+    categories: ['core'],
+    files: [{ path: themeLibPath, type: 'registry:lib', target: 'lib/theme.ts' }],
+  },
+  new Map([[themeLibPath, themeLibContent]]),
 )
 
 const topologyLibPath = 'registry/glaze/lib/topology.ts'
@@ -910,13 +947,13 @@ fs.writeFileSync(path.join(PUBLIC_LLMS_DIR, 'getting-started.md'), gettingStarte
 const foundationsMd = `# Glaze Design Foundations & Strict Rules for AI Agents
 
 ## Canvas & Card Rules (CRITICAL)
-- Page canvas background MUST be \`#F2F4F8\` (\`--glaze-canvas\`).
-- Cards (\`<Tile>\`) have **NO border and NO box-shadow** on the canvas; elevation is created purely by surface contrast (white \`#FFFFFF\` or pastel tone against \`#F2F4F8\`).
+- Page canvas background MUST be \`bg-glaze-canvas\` (\`--glaze-canvas\`: \`#F2F4F8\` light / \`#0D0F13\` dark).
+- Cards (\`<Tile>\`) have **NO border and NO box-shadow** on the canvas in either theme; elevation is created purely by surface contrast (tile surface \`--glaze-n0\` or pastel tone against the canvas).
 - Border radius scale:
   - \`rounded-tile\` (\`28px\`): \`Tile\`, \`Dialog\`, \`Drawer\`
   - \`rounded-overlay\` (\`20px\`): floating popups (\`Menu\`, \`Select\`, \`Popover\`, \`Combobox\`, \`ContextMenu\`, \`Toast\`)
   - \`rounded-inner\` (\`18px\`): multiline & nested surfaces (\`Textarea\`, \`Fieldset\`, \`Accordion\`, \`Collapsible\`)
-  - \`rounded-full\`: ALL single-line controls (\`Button\`, \`Input\`, \`Select\`, \`Combobox\`, \`Autocomplete\`, \`NumberField\`, \`Switch\`, \`Toggle\`, \`Tabs\`, \`SegmentedControl\`, \`Menubar\`, \`Toolbar\`) at standard \`44px\` height (\`h-11\`), soft background \`#F6F7F9\`, borderless by default.
+  - \`rounded-full\`: ALL single-line controls (\`Button\`, \`Input\`, \`Select\`, \`Combobox\`, \`Autocomplete\`, \`NumberField\`, \`Switch\`, \`Toggle\`, \`Tabs\`, \`SegmentedControl\`, \`Menubar\`, \`Toolbar\`) at standard \`44px\` height (\`h-11\`), soft background \`bg-glaze-n25\`, borderless by default.
 
 ## Four-Layer Architecture
 1. **UI Components** (\`@/components/ui/*\`): ${COMPONENTS_CATALOG.length} atomic Base UI, primitive, chart, AI, and topology components.
@@ -928,6 +965,16 @@ const foundationsMd = `# Glaze Design Foundations & Strict Rules for AI Agents
 - **9 Pastel Hue Families** (\`Hue\`): \`sky\`, \`mint\`, \`peach\`, \`lilac\`, \`rose\`, \`lemon\`, \`aqua\`, \`periwinkle\`, \`coral\` — each with 6 shades: \`50, 100, 300, 500, 700, 900\`.
 - **14 Tile Tones** (\`TileTone\`): \`white\` + 9 pastel hues + 4 dark focus tones (\`sky-dark\`, \`lilac-dark\`, \`aqua-dark\`, \`ink\`).
 - **5 Semantic Statuses** (\`Status\`): \`normal\` (mint), \`warning\` (peach), \`error\` (coral), \`info\` (sky), \`disabled\` (neutral).
+- **NEVER hard-code hex or \`bg-white\`** in class names. Use token utilities (\`bg-glaze-canvas\`, \`bg-glaze-n25\`, \`text-glaze-n900\`, \`bg-glaze-sky-100\`, \`text-glaze-sky-700\`) or \`var(--glaze-*)\` in inline styles. \`HUE_PALETTES\` / \`TILE_THEMES\` / \`SEMANTIC_TOKENS\` / \`DATAVIZ_PALETTES\` values are \`var(--glaze-*)\` references that follow the active theme; literal hex per theme lives in \`HUE_HEX[mode]\`.
+
+## Dark Mode (class-driven, CSS variables only)
+- Toggle \`.dark\` on \`<html>\`. Inline \`THEME_INIT_SCRIPT\` from \`@/lib/theme\` in \`<head>\` to avoid a flash; read/write the preference (\`light | dark | system\`, localStorage key \`glaze-theme\`) with \`useTheme()\` or drop in \`<ThemeToggle />\` (\`@glaze/theme-toggle\`, variants \`icon\` / \`segmented\`).
+- **Mirrored scales**: neutral \`n0\` is always the tile surface and \`n900\` always body text. Hue steps \`50/100/300\` become deep low-chroma tints in dark, \`700/900\` become light text, \`500\` stays. So \`bg-glaze-<hue>-100\` + \`text-glaze-<hue>-700|900\` works in both themes.
+- **Inverse fills**: primary buttons, tooltips, checked states use \`bg-glaze-inverse text-glaze-on-inverse\` (hover \`bg-glaze-inverse-hover\`). Text on a solid \`bg-glaze-<hue>-700|900\` fill is \`text-glaze-on-inverse\`, not \`text-white\`.
+- **Tracks & pills**: \`bg-glaze-track\` for tracks, \`bg-glaze-raised\` for the active pill / thumb sitting on a soft track, \`bg-glaze-scrim\` for modal backdrops.
+- **Always-dark surfaces** (deep tiles, code blocks, dark bubbles) add the \`glaze-on-dark\` class so nested scales resolve to their light values; backgrounds are \`bg-glaze-ink\`, \`bg-glaze-sky-dark\`, \`bg-glaze-lilac-dark\`, \`bg-glaze-aqua-dark\`.
+- **Glass on pastel tiles**: use \`glass(0.6)\` from \`@/lib/tokens\` or the \`glaze-glass-60\` utility instead of \`bg-white/60\`. Per-tile foregrounds come from \`theme.ink\` / \`theme.onInk\`; detect the white tile with \`theme.id === 'white'\`; build translucent colors with \`alpha(color, 25)\`.
+- **Overlays** (\`.glaze-popup\`, Dialog, Drawer, Toast, \`.glaze-elevated\`) automatically use a one-step-lifted neutral scale in dark. Add \`.light\` / \`.dark\` to any container to pin a sub-tree to one theme.
 
 ## Base UI v1.9 Conventions (DO NOT USE RADIX PATTERNS)
 - **NEVER** pass \`asChild\` (that is Radix UI). Base UI uses the \`render\` prop (e.g., \`<BaseDialog.Trigger render={<Button>Open</Button>} />\`) or Glaze's explicit \`trigger={<Button>Open</Button>}\` prop.
@@ -1020,7 +1067,7 @@ const llmsTxtLines = [
   '## Core Documentation',
   '',
   '- [Getting Started & Registry Setup](/llms/getting-started.md): Configure `components.json`, install `@glaze/style`, and wrap providers.',
-  '- [Design Foundations & Strict Rules](/llms/foundations.md): Canvas, shadowless cards, capsule radii, 9 pastel hues, 4-col dense grid, Base UI v1.9 conventions, CSS-first motion rules.',
+  '- [Design Foundations & Strict Rules](/llms/foundations.md): Canvas, shadowless cards, capsule radii, 9 pastel hues, class-driven dark mode, 4-col dense grid, Base UI v1.9 conventions, CSS-first motion rules.',
   `- [${cardsApiList.length} Specialized Cards Catalog](/llms/cards.md): Complete index of S/W/T/L/F Bento cards (\`/cards\`).`,
   `- [${blocksApiList.length} Reusable Business Blocks](/llms/blocks.md): Composite multi-component business modules (\`/blocks\`).`,
   `- [${pagesApiList.length} Full Application Pages](/llms/pages.md): End-to-end pages and their standalone preview routes (\`/pages\`).`,

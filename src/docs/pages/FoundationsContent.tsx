@@ -30,6 +30,7 @@ import {
 } from '@/lib/motion'
 import {
   DATAVIZ_PALETTES,
+  HUE_HEX,
   HUE_LIST,
   NEUTRALS,
   RADII_TOKENS,
@@ -40,6 +41,7 @@ import {
   type Status,
   type TileTone,
 } from '@/lib/tokens'
+import { useTheme } from '@/lib/theme'
 
 const TILE_PREVIEW_ORDER: TileTone[] = [
   'sky',
@@ -78,11 +80,11 @@ function SectionHeader({
   subtitle?: string
 }) {
   return (
-    <div className="flex flex-wrap items-baseline gap-4 pb-3 border-b border-[#EEF0F3]">
-      <h2 className="m-0 font-glaze-display text-[24px] font-extrabold text-[#1B1F27]">
+    <div className="flex flex-wrap items-baseline gap-4 pb-3 border-b border-glaze-n150">
+      <h2 className="m-0 font-glaze-display text-[24px] font-extrabold text-glaze-n900">
         {title}
       </h2>
-      {subtitle && <span className="text-[14px] text-[#6B7280]">{subtitle}</span>}
+      {subtitle && <span className="text-[14px] text-glaze-n600">{subtitle}</span>}
     </div>
   )
 }
@@ -93,7 +95,15 @@ export function FoundationsPage({ hideHeader = false }: { hideHeader?: boolean }
   const [motionSwitch, setMotionSwitch] = React.useState(true)
   const [motionTab, setMotionTab] = React.useState<'spring' | 'ease' | 'press'>('spring')
 
-  const copyHex = (hex: string, name: string) => {
+  const { resolvedTheme } = useTheme()
+  const isDarkTheme = resolvedTheme === 'dark'
+
+  const copyHex = (value: string, name: string) => {
+    // Tokens are CSS variables: resolve to the literal hex of the active theme.
+    const token = /^var\((--[\w-]+)\)$/.exec(value)?.[1]
+    const hex = token
+      ? getComputedStyle(document.documentElement).getPropertyValue(token).trim() || value
+      : value
     navigator.clipboard?.writeText(hex).catch(() => {})
     toast({
       title: `已复制 ${hex}`,
@@ -107,10 +117,10 @@ export function FoundationsPage({ hideHeader = false }: { hideHeader?: boolean }
       {/* Header */}
       {!hideHeader && (
         <header className="flex flex-col gap-1.5">
-          <h1 className="m-0 font-glaze-display text-[34px] leading-10 font-extrabold tracking-[-0.02em] text-[#123A5C]">
+          <h1 className="m-0 font-glaze-display text-[34px] leading-10 font-extrabold tracking-[-0.02em] text-glaze-sky-900">
             设计规范
           </h1>
-          <span className="text-[14px] text-[#6B7280]">色板 · 字体 · 圆角 · 栅格 · 动效（点击色块复制 HEX）</span>
+          <span className="text-[14px] text-glaze-n600">色板 · 字体 · 圆角 · 栅格 · 动效（点击色块复制 HEX）</span>
         </header>
       )}
 
@@ -119,7 +129,7 @@ export function FoundationsPage({ hideHeader = false }: { hideHeader?: boolean }
         <SectionHeader title="色板" subtitle="9 组色相 × 6 级明度 · 点击复制 HEX" />
         <div className="overflow-x-auto">
           <div className="min-w-180 flex flex-col gap-3.5">
-            <div className="grid grid-cols-[136px_repeat(6,minmax(0,1fr))] gap-x-2.5 text-[12px] text-[#6B7280]">
+            <div className="grid grid-cols-[136px_repeat(6,minmax(0,1fr))] gap-x-2.5 text-[12px] text-glaze-n600">
               <span />
               <span>50 · 浅底</span>
               <span>100 · 格子</span>
@@ -135,10 +145,11 @@ export function FoundationsPage({ hideHeader = false }: { hideHeader?: boolean }
               >
                 <span className="flex flex-col gap-0.5 pt-2">
                   <span className="text-[15px] font-bold">{h.cn}</span>
-                  <span className="text-[12px] text-[#6B7280]">{h.en}</span>
+                  <span className="text-[12px] text-glaze-n600">{h.en}</span>
                 </span>
                 {SHADE_KEYS.map((step) => {
-                  const hex = h[step]
+                  const fill = h[step]
+                  const hex = HUE_HEX[resolvedTheme][h.id][step]
                   return (
                     <button
                       key={step}
@@ -149,14 +160,14 @@ export function FoundationsPage({ hideHeader = false }: { hideHeader?: boolean }
                       <span
                         className="h-13 w-full rounded-[12px] transition-transform duration-150 group-hover:scale-[1.03] group-active:scale-[0.98]"
                         style={{
-                          backgroundColor: hex,
+                          backgroundColor: fill,
                           boxShadow:
                             step === 50
-                              ? 'inset 0 0 0 1px rgba(16,24,40,0.06)'
+                              ? 'inset 0 0 0 1px color-mix(in srgb, var(--glaze-n900) 7%, transparent)'
                               : 'none',
                         }}
                       />
-                      <span className="font-glaze-mono text-[11px] text-[#5B6170]">
+                      <span className="font-glaze-mono text-[11px] text-glaze-n700">
                         {hex}
                       </span>
                     </button>
@@ -167,28 +178,28 @@ export function FoundationsPage({ hideHeader = false }: { hideHeader?: boolean }
           </div>
         </div>
 
-        <div className="grid grid-cols-[repeat(auto-fit,minmax(min(220px,100%),1fr))] gap-x-6 gap-y-3 p-5 px-6 rounded-inner bg-white text-[13px] leading-5">
+        <div className="grid grid-cols-[repeat(auto-fit,minmax(min(220px,100%),1fr))] gap-x-6 gap-y-3 p-5 px-6 rounded-inner bg-glaze-n0 text-[13px] leading-5">
           <span>
-            <b>100</b> <span className="text-[#5B6170]">彩色格子的底色</span>
+            <b>100</b> <span className="text-glaze-n700">彩色格子的底色</span>
           </span>
           <span>
-            <b>900</b> <span className="text-[#5B6170]">格子内的标题与数字</span>
+            <b>900</b> <span className="text-glaze-n700">格子内的标题与数字</span>
           </span>
           <span>
-            <b>700</b> <span className="text-[#5B6170]">格子内的标签与说明</span>
+            <b>700</b> <span className="text-glaze-n700">格子内的标签与说明</span>
           </span>
           <span>
-            <b>500</b> <span className="text-[#5B6170]">图表、进度、状态点</span>
+            <b>500</b> <span className="text-glaze-n700">图表、进度、状态点</span>
           </span>
           <span>
-            <b>300</b> <span className="text-[#5B6170]">描边、次要图形</span>
+            <b>300</b> <span className="text-glaze-n700">描边、次要图形</span>
           </span>
           <span>
-            <b>50</b> <span className="text-[#5B6170]">白格内的浅色提示底</span>
+            <b>50</b> <span className="text-glaze-n700">白格内的浅色提示底</span>
           </span>
           <span>
             <b>900 @ 12%</b>{' '}
-            <span className="text-[#5B6170]">彩色格子里的轨道与分隔线</span>
+            <span className="text-glaze-n700">彩色格子里的轨道与分隔线</span>
           </span>
         </div>
       </section>
@@ -236,21 +247,21 @@ export function FoundationsPage({ hideHeader = false }: { hideHeader?: boolean }
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-3 gap-4 text-[14px] leading-5.5">
-          <div className="p-5 rounded-inner bg-white">
+          <div className="p-5 rounded-inner bg-glaze-n0">
             <b className="font-bold">白色卡片无描边无投影</b>
-            <p className="m-0 mt-1 text-[#5B6170]">
-              页面画布采用 #F2F4F8 柔和冷灰，纯白 #FFFFFF 卡片无需边框与阴影即可清晰分离，保持极致干净的扁平节奏。
+            <p className="m-0 mt-1 text-glaze-n700">
+              画布（--glaze-canvas）与卡片（--glaze-n0）仅靠底色反差分层：浅色为冷灰托纯白，深色为深墨托浅一阶的釉面，无需边框与阴影。
             </p>
           </div>
-          <div className="p-5 rounded-inner bg-white">
+          <div className="p-5 rounded-inner bg-glaze-n0">
             <b className="font-bold">全圆胶囊单行控件规范</b>
-            <p className="m-0 mt-1 text-[#5B6170]">
+            <p className="m-0 mt-1 text-glaze-n700">
               所有单行交互控件（Button / Select / Input / Combobox / Autocomplete / Switch / Tabs）统一全圆胶囊；多行内嵌块 18px，浮层 20px，卡片与弹窗 28px。
             </p>
           </div>
-          <div className="p-5 rounded-inner bg-white">
+          <div className="p-5 rounded-inner bg-glaze-n0">
             <b className="font-bold">轻柔协调的物理动效</b>
-            <p className="m-0 mt-1 text-[#5B6170]">
+            <p className="m-0 mt-1 text-glaze-n700">
               全站基于 GPU 合成层与 Motion 柔和缓动曲线（cubic-bezier(0.22, 1, 0.36, 1)），避免任何布局抖动与卡顿。
             </p>
           </div>
@@ -266,24 +277,24 @@ export function FoundationsPage({ hideHeader = false }: { hideHeader?: boolean }
               <button
                 key={n.name}
                 type="button"
-                onClick={() => copyHex(n.hex, n.name)}
-                className="flex items-center gap-3 border-0 bg-transparent p-1.5 -m-1.5 rounded-control text-left hover:bg-[#F6F7F9] cursor-pointer transition-colors"
+                onClick={() => copyHex(isDarkTheme ? n.darkHex : n.hex, n.name)}
+                className="flex items-center gap-3 border-0 bg-transparent p-1.5 -m-1.5 rounded-control text-left hover:bg-glaze-n25 cursor-pointer transition-colors"
               >
                 <span
                   className="w-10 h-10 shrink-0 rounded-[12px]"
                   style={{
-                    backgroundColor: n.hex,
-                    boxShadow: 'inset 0 0 0 1px rgba(16,24,40,0.08)',
+                    backgroundColor: n.color,
+                    boxShadow: 'inset 0 0 0 1px color-mix(in srgb, var(--glaze-n900) 10%, transparent)',
                   }}
                 />
                 <span className="flex flex-col">
                   <span className="text-[13px] font-semibold">
                     {n.name}{' '}
-                    <span className="font-glaze-mono font-normal text-[#6B7280]">
-                      {n.hex}
+                    <span className="font-glaze-mono font-normal text-glaze-n600">
+                      {isDarkTheme ? n.darkHex : n.hex}
                     </span>
                   </span>
-                  <span className="text-[12px] text-[#6B7280]">{n.use}</span>
+                  <span className="text-[12px] text-glaze-n600">{n.use}</span>
                 </span>
               </button>
             ))}
@@ -307,12 +318,12 @@ export function FoundationsPage({ hideHeader = false }: { hideHeader?: boolean }
                   >
                     {m.name}
                   </span>
-                  <span className="flex items-center gap-2.5 text-[12px] text-[#5B6170]">
+                  <span className="flex items-center gap-2.5 text-[12px] text-glaze-n700">
                     <span
                       className="w-2.5 h-2.5 rounded-full"
                       style={{ backgroundColor: m.dot }}
                     />
-                    <span className="font-glaze-mono">{m.dot}</span>
+                    <span className="font-glaze-mono">{m.dot.replace(/^var\((.*)\)$/, '$1')}</span>
                     <span>{m.base}</span>
                   </span>
                   <StatusPill status={key} />
@@ -344,7 +355,7 @@ export function FoundationsPage({ hideHeader = false }: { hideHeader?: boolean }
                     className="w-12.5 h-12.5 rounded-[12px] hover:scale-105 transition-transform"
                     style={{ backgroundColor: hex }}
                   />
-                  <span className="text-[11px] text-[#6B7280]">{i + 1}</span>
+                  <span className="text-[11px] text-glaze-n600">{i + 1}</span>
                 </button>
               ))}
             </div>
@@ -402,9 +413,9 @@ export function FoundationsPage({ hideHeader = false }: { hideHeader?: boolean }
           {TYPOGRAPHY_SCALE.map((t) => (
             <div
               key={t.name}
-              className="grid grid-cols-1 md:grid-cols-[120px_1fr_240px] gap-3 md:gap-6 items-center py-3.5 border-b border-[#F2F3F5]"
+              className="grid grid-cols-1 md:grid-cols-[120px_1fr_240px] gap-3 md:gap-6 items-center py-3.5 border-b border-glaze-n50"
             >
-              <span className="text-[13px] font-semibold text-[#5B6170]">
+              <span className="text-[13px] font-semibold text-glaze-n700">
                 {t.name}
               </span>
               <span
@@ -419,7 +430,7 @@ export function FoundationsPage({ hideHeader = false }: { hideHeader?: boolean }
               >
                 {t.sample}
               </span>
-              <span className="text-[12px] text-[#6B7280]">{t.spec}</span>
+              <span className="text-[12px] text-glaze-n600">{t.spec}</span>
             </div>
           ))}
         </div>
@@ -440,8 +451,8 @@ export function FoundationsPage({ hideHeader = false }: { hideHeader?: boolean }
                     backgroundColor: r.bg,
                   }}
                 />
-                <span className="text-[12px] text-[#5B6170]">
-                  <b className="text-[#1B1F27]">
+                <span className="text-[12px] text-glaze-n700">
+                  <b className="text-glaze-n900">
                     {'displayLabel' in r ? r.displayLabel : r.px}
                   </b>{' '}
                   {r.label}
@@ -479,27 +490,27 @@ export function FoundationsPage({ hideHeader = false }: { hideHeader?: boolean }
               >
                 <span className="w-7 font-bold text-right">{p.v}</span>
                 <span
-                  className="h-3 rounded-[3px] bg-[#7B80EA]"
+                  className="h-3 rounded-[3px] bg-glaze-periwinkle-500"
                   style={{ width: `${p.v * 4.5}px` }}
                 />
-                <span className="text-[#6B7280]">{p.use}</span>
+                <span className="text-glaze-n600">{p.use}</span>
               </div>
             ))}
           </div>
-          <p className="m-0 text-[13px] leading-5 text-[#5B6170]">
-            层级：整体扁平。在 #F2F4F8 柔和冷灰画布上，纯白卡片不加描边与投影；内嵌区块与表单控件统一采用无边框 N25 (#F6F7F9)；仅分段选中胶囊与弹出浮层使用克制阴影。
+          <p className="m-0 text-[13px] leading-5 text-glaze-n700">
+            层级：整体扁平。在 --glaze-canvas 柔和冷灰画布上，纯白卡片不加描边与投影；内嵌区块与表单控件统一采用无边框 N25 (--glaze-n25)；仅分段选中胶囊与弹出浮层使用克制阴影。
           </p>
         </div>
       </section>
 
       {/* Grid System Interactive Section */}
       <section className="flex flex-col gap-6">
-        <div className="flex flex-wrap items-center justify-between gap-4 pb-3 border-b border-[#EEF0F3]">
+        <div className="flex flex-wrap items-center justify-between gap-4 pb-3 border-b border-glaze-n150">
           <div className="flex items-baseline gap-4">
-            <h2 className="m-0 font-glaze-display text-[24px] font-extrabold text-[#1B1F27]">
+            <h2 className="m-0 font-glaze-display text-[24px] font-extrabold text-glaze-n900">
               五种尺寸与响应式重排
             </h2>
-            <span className="text-[14px] text-[#6B7280]">
+            <span className="text-[14px] text-glaze-n600">
               切换视口列数实时预览 CSS Grid dense 重排
             </span>
           </div>
@@ -507,7 +518,7 @@ export function FoundationsPage({ hideHeader = false }: { hideHeader?: boolean }
             value={gridCols}
             onValueChange={setGridCols}
             ariaLabel="网格预览列数"
-            listClassName="bg-[#E6E9F0]"
+            listClassName="bg-glaze-n100"
             options={[
               { value: '4', label: '桌面 4 列' },
               { value: '2', label: '平板 2 列' },
@@ -517,14 +528,14 @@ export function FoundationsPage({ hideHeader = false }: { hideHeader?: boolean }
         </div>
 
         {/* Spec Strip */}
-        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 border-y border-[#EEF0F3]">
+        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 border-y border-glaze-n150">
           {GRID_SPECS.map((s) => (
             <div key={s.k} className="py-5 pr-5 flex flex-col gap-1">
-              <span className="text-[13px] text-[#6B7280]">{s.k}</span>
+              <span className="text-[13px] text-glaze-n600">{s.k}</span>
               <span className="font-glaze-display text-[28px] leading-8.5 font-extrabold">
                 {s.v}
               </span>
-              <span className="text-[12px] text-[#6B7280]">{s.n}</span>
+              <span className="text-[12px] text-glaze-n600">{s.n}</span>
             </div>
           ))}
         </div>
@@ -546,7 +557,7 @@ export function FoundationsPage({ hideHeader = false }: { hideHeader?: boolean }
               </span>
               <span className="flex flex-col gap-1">
                 <span className="text-[18px] font-bold">大格 · 2 × 2</span>
-                <span className="text-[14px] text-[#24557F]">
+                <span className="text-[14px] text-glaze-sky-700">
                   592 × 416 · 主视觉、地图、大图表
                 </span>
               </span>
@@ -557,7 +568,7 @@ export function FoundationsPage({ hideHeader = false }: { hideHeader?: boolean }
               </span>
               <span className="flex flex-col gap-1">
                 <span className="text-[17px] font-bold">竖格 · 1 × 2</span>
-                <span className="text-[13px] text-[#6A2D70]">
+                <span className="text-[13px] text-glaze-lilac-700">
                   288 × 416 · 条形列表、排行、事件流
                 </span>
               </span>
@@ -568,7 +579,7 @@ export function FoundationsPage({ hideHeader = false }: { hideHeader?: boolean }
               </span>
               <span className="flex flex-col gap-1">
                 <span className="text-[16px] font-bold">小格 · 1 × 1</span>
-                <span className="text-[13px] text-[#2F6B28]">
+                <span className="text-[13px] text-glaze-mint-700">
                   288 × 200 · 单个指标、状态
                 </span>
               </span>
@@ -579,7 +590,7 @@ export function FoundationsPage({ hideHeader = false }: { hideHeader?: boolean }
               </span>
               <span className="flex flex-col gap-1">
                 <span className="text-[16px] font-bold">小格 · 白色变体</span>
-                <span className="text-[13px] text-[#6B7280]">与色块交替使用</span>
+                <span className="text-[13px] text-glaze-n600">与色块交替使用</span>
               </span>
             </Tile>
             <Tile size="w" tone="peach">
@@ -588,7 +599,7 @@ export function FoundationsPage({ hideHeader = false }: { hideHeader?: boolean }
               </span>
               <span className="flex flex-col gap-1">
                 <span className="text-[17px] font-bold">宽格 · 2 × 1</span>
-                <span className="text-[13px] text-[#8A4B12]">
+                <span className="text-[13px] text-glaze-peach-700">
                   592 × 200 · 趋势图、应用入口、多指标
                 </span>
               </span>
@@ -599,7 +610,7 @@ export function FoundationsPage({ hideHeader = false }: { hideHeader?: boolean }
               </span>
               <span className="flex flex-col gap-1">
                 <span className="text-[17px] font-bold">宽格 · 白色变体</span>
-                <span className="text-[13px] text-[#6B7280]">
+                <span className="text-[13px] text-glaze-n600">
                   内容密集时优先用白色
                 </span>
               </span>
@@ -607,7 +618,7 @@ export function FoundationsPage({ hideHeader = false }: { hideHeader?: boolean }
             <Tile
               size="f"
               tone="white"
-              className="flex-row flex-wrap items-center justify-between gap-4 min-h-30 border-2 border-dashed border-[#CDD3DD]"
+              className="flex-row flex-wrap items-center justify-between gap-4 min-h-30 border-2 border-dashed border-glaze-n300"
             >
               <span className="flex items-baseline gap-5">
                 <span className="font-glaze-display text-[48px] leading-12 font-extrabold">
@@ -615,12 +626,12 @@ export function FoundationsPage({ hideHeader = false }: { hideHeader?: boolean }
                 </span>
                 <span className="flex flex-col gap-1">
                   <span className="text-[17px] font-bold">通栏 · 4 × 自适应</span>
-                  <span className="text-[13px] text-[#6B7280]">
+                  <span className="text-[13px] text-glaze-n600">
                     1200 × 内容高度 · 数据表格、层级结构、分布图
                   </span>
                 </span>
               </span>
-              <span className="text-[13px] text-[#6B7280]">
+              <span className="text-[13px] text-glaze-n600">
                 虚线表示高度不受行高约束
               </span>
             </Tile>
@@ -639,20 +650,20 @@ export function FoundationsPage({ hideHeader = false }: { hideHeader?: boolean }
           {MOTION_TOKENS.map((m) => (
             <div
               key={m.token}
-              className="flex flex-col gap-2 rounded-3xl bg-white p-6"
+              className="flex flex-col gap-2 rounded-3xl bg-glaze-n0 p-6"
             >
               <div className="flex items-center justify-between gap-2">
-                <span className="font-glaze-display text-[17px] font-extrabold text-[#1B1F27]">
+                <span className="font-glaze-display text-[17px] font-extrabold text-glaze-n900">
                   {m.name}
                 </span>
                 <HueTag hue="periwinkle" size="sm">
                   {m.token}
                 </HueTag>
               </div>
-              <span className="font-glaze-mono text-[12px] font-semibold text-[#4A4FB8]">
+              <span className="font-glaze-mono text-[12px] font-semibold text-glaze-periwinkle-700">
                 {m.spec}
               </span>
-              <p className="m-0 text-[13px] leading-relaxed text-[#5B6170]">
+              <p className="m-0 text-[13px] leading-relaxed text-glaze-n700">
                 {m.use}
               </p>
             </div>
@@ -660,10 +671,10 @@ export function FoundationsPage({ hideHeader = false }: { hideHeader?: boolean }
         </div>
 
         {/* Interactive Motion Playground */}
-        <div className="rounded-tile bg-white p-6">
-          <div className="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-[#EEF0F3]">
+        <div className="rounded-tile bg-glaze-n0 p-6">
+          <div className="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-glaze-n150">
             <div>
-              <h3 className="m-0 font-glaze-display text-[17px] font-extrabold text-[#1B1F27]">
+              <h3 className="m-0 font-glaze-display text-[17px] font-extrabold text-glaze-n900">
                 动效体验台
               </h3>
             </div>
@@ -679,8 +690,8 @@ export function FoundationsPage({ hideHeader = false }: { hideHeader?: boolean }
           </div>
 
           <div className="mt-5 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
-            <div className="flex flex-col justify-between gap-3 rounded-overlay bg-[#F6F7F9] p-4">
-              <span className="text-[12px] font-semibold text-[#6B7280]">
+            <div className="flex flex-col justify-between gap-3 rounded-overlay bg-glaze-n25 p-4">
+              <span className="text-[12px] font-semibold text-glaze-n600">
                 独立按钮按压 (150ms)
               </span>
               <div className="flex flex-wrap gap-2">
@@ -691,8 +702,8 @@ export function FoundationsPage({ hideHeader = false }: { hideHeader?: boolean }
               </div>
             </div>
 
-            <div className="flex flex-col justify-between gap-3 rounded-overlay bg-[#F6F7F9] p-4">
-              <span className="text-[12px] font-semibold text-[#6B7280]">
+            <div className="flex flex-col justify-between gap-3 rounded-overlay bg-glaze-n25 p-4">
+              <span className="text-[12px] font-semibold text-glaze-n600">
                 纯 CSS 开关滑块 (200ms)
               </span>
               <div className="flex items-center justify-between">
@@ -707,8 +718,8 @@ export function FoundationsPage({ hideHeader = false }: { hideHeader?: boolean }
               </div>
             </div>
 
-            <div className="flex flex-col justify-between gap-3 rounded-overlay bg-[#F6F7F9] p-4">
-              <span className="text-[12px] font-semibold text-[#6B7280]">
+            <div className="flex flex-col justify-between gap-3 rounded-overlay bg-glaze-n25 p-4">
+              <span className="text-[12px] font-semibold text-glaze-n600">
                 浮层双向过渡 (150ms / 120ms)
               </span>
               <Popover
@@ -718,8 +729,8 @@ export function FoundationsPage({ hideHeader = false }: { hideHeader?: boolean }
               />
             </div>
 
-            <div className="flex flex-col justify-between gap-3 rounded-overlay bg-[#F6F7F9] p-4">
-              <span className="text-[12px] font-semibold text-[#6B7280]">
+            <div className="flex flex-col justify-between gap-3 rounded-overlay bg-glaze-n25 p-4">
+              <span className="text-[12px] font-semibold text-glaze-n600">
                 3D 堆叠通知 (360ms)
               </span>
               <Button
@@ -743,7 +754,7 @@ export function FoundationsPage({ hideHeader = false }: { hideHeader?: boolean }
             initial={{ opacity: 0, y: 6 }}
             animate={{ opacity: 1, y: 0 }}
             transition={MOTION_SPRING}
-            className="mt-4 rounded-inner bg-[#EEF7FD] px-4 py-3 text-[13px] text-[#24557F]"
+            className="mt-4 rounded-inner bg-glaze-sky-50 px-4 py-3 text-[13px] text-glaze-sky-700"
           >
             {motionTab === 'spring' &&
               '分级时长：Fast 150ms/120ms（Menu/Popover/Select 等浮层与按压）· Base 200ms/150ms（Tabs/Switch/Accordion/Dialog）· Emphasized 300ms/360ms（Drawer/Toast）。'}

@@ -4,7 +4,7 @@ import { Avatar } from '@/components/ui/avatar'
 import { StatusDot } from '@/components/ui/status-dot'
 import { Tile } from '@/components/ui/tile'
 import { PRESS_CLASS } from '@/lib/motion'
-import { HUE_PALETTES, TILE_THEMES, type Hue, type Status, type TileTone } from '@/lib/tokens'
+import { HUE_PALETTES, TILE_THEMES, type Hue, type Status, type TileTone, glass } from '@/lib/tokens'
 
 export interface SocialBioBannerCardProps {
   /** 创作者展示名 */
@@ -62,9 +62,9 @@ export function SocialBioBannerCard({
 
   const chipBg = theme.dark
     ? 'rgba(255,255,255,0.14)'
-    : theme.bg === '#FFFFFF'
-      ? '#F6F7F9'
-      : 'rgba(255,255,255,0.68)'
+    : theme.id === 'white'
+      ? 'var(--glaze-n25)'
+      : glass(0.68)
 
   const handleFollow = () => {
     const next = !following
@@ -121,8 +121,8 @@ export function SocialBioBannerCard({
             aria-pressed={following}
             className={`inline-flex h-8 cursor-pointer items-center gap-1 rounded-full px-3.5 text-[12px] font-semibold whitespace-nowrap glaze-focus ${PRESS_CLASS}`}
             style={{
-              backgroundColor: following ? chipBg : theme.dark ? '#FFFFFF' : theme.ink,
-              color: following ? theme.ink : theme.dark ? '#1B1F27' : '#FFFFFF',
+              backgroundColor: following ? chipBg : theme.ink,
+              color: following ? theme.ink : theme.onInk,
             }}
           >
             {following ? <Check size={13} weight="bold" /> : <Plus size={13} weight="bold" />}

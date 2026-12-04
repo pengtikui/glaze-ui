@@ -85,10 +85,10 @@ export function DashboardKpiOverviewBlock({
     <section className="flex flex-col gap-5">
       <div className="flex flex-wrap items-end justify-between gap-4">
         <div>
-          <h2 className="m-0 font-glaze-display text-[24px] font-extrabold text-[#123A5C]">
+          <h2 className="m-0 font-glaze-display text-[24px] font-extrabold text-glaze-sky-900">
             {title}
           </h2>
-          <p className="m-0 mt-1 text-[13.5px] text-[#5B6170]">{subtitle}</p>
+          <p className="m-0 mt-1 text-[13.5px] text-glaze-n700">{subtitle}</p>
         </div>
 
         <div className="flex flex-wrap items-center gap-2">

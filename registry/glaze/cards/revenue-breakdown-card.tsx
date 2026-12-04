@@ -19,14 +19,14 @@ export function RevenueBreakdownCard({
     <Tile size="l" tone={tone} className="justify-between gap-4">
       <div className="flex items-start justify-between">
         <div>
-          <div className="text-[13px] font-semibold text-[#6B7280]">{title}</div>
+          <div className="text-[13px] font-semibold text-glaze-n600">{title}</div>
           <div className="mt-1 font-glaze-display text-[40px] leading-none font-extrabold tracking-[-0.03em]">
             {total}
           </div>
         </div>
         <StatusPill status="normal" label={delta} showDot={false} />
       </div>
-      <div className="flex h-3 w-full overflow-hidden rounded-full bg-[#F2F3F5]">
+      <div className="flex h-3 w-full overflow-hidden rounded-full bg-glaze-n50">
         {channels.map((c) => (
           <div
             key={c.name}
@@ -42,11 +42,11 @@ export function RevenueBreakdownCard({
                 className="h-2.5 w-2.5 shrink-0 rounded-full"
                 style={{ backgroundColor: HUE_PALETTES[c.hue][500] }}
               />
-              <span className="truncate font-semibold text-[#1B1F27]">{c.name}</span>
+              <span className="truncate font-semibold text-glaze-n900">{c.name}</span>
             </div>
             <div className="flex shrink-0 items-center gap-3 whitespace-nowrap">
               <span className="font-glaze-display font-extrabold">{c.amount}</span>
-              <span className="w-10 text-right font-glaze-mono text-[12px] text-[#6B7280]">
+              <span className="w-10 text-right font-glaze-mono text-[12px] text-glaze-n600">
                 {c.pct}%
               </span>
             </div>

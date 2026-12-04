@@ -108,10 +108,10 @@ export function TeamMembersBlock() {
       <Tile tone="white" className="gap-4 p-6">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div>
-            <h3 className="m-0 font-glaze-display text-[19px] font-extrabold text-[#123A5C]">
+            <h3 className="m-0 font-glaze-display text-[19px] font-extrabold text-glaze-sky-900">
               成员与角色权限
             </h3>
-            <p className="m-0 mt-0.5 text-[12.5px] text-[#6B7280]">
+            <p className="m-0 mt-0.5 text-[12.5px] text-glaze-n600">
               支持实时检索成员与按行调整 RBAC 访问角色
             </p>
           </div>
@@ -149,8 +149,8 @@ export function TeamMembersBlock() {
                     <div className="flex items-center gap-3">
                       <Avatar fallback={m.initials} hue={m.hue} size="sm" />
                       <div className="flex flex-col">
-                        <span className="font-semibold text-[#1B1F27]">{m.name}</span>
-                        <span className="text-[12px] text-[#6B7280]">{m.email}</span>
+                        <span className="font-semibold text-glaze-n900">{m.name}</span>
+                        <span className="text-[12px] text-glaze-n600">{m.email}</span>
                       </div>
                     </div>
                   </TableCell>
@@ -189,7 +189,7 @@ export function TeamMembersBlock() {
                   <TableCell>
                     <StatusPill status={m.status} label={m.statusLabel} size="sm" />
                   </TableCell>
-                  <TableCell className="text-right text-[13px] text-[#6B7280]">
+                  <TableCell className="text-right text-[13px] text-glaze-n600">
                     {m.lastActive}
                   </TableCell>
                 </TableRow>

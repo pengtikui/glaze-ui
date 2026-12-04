@@ -81,10 +81,10 @@ export function Autocomplete({
           className,
         )}
       >
-        <MagnifyingGlass size={15} className="shrink-0 text-[#8A90A0]" />
+        <MagnifyingGlass size={15} className="shrink-0 text-glaze-n500" />
         <BaseAutocomplete.Input
           placeholder={placeholder}
-          className="h-full w-full bg-transparent text-[14px] text-[#1B1F27] outline-none placeholder:text-[#8A90A0]"
+          className="h-full w-full bg-transparent text-[14px] text-glaze-n900 outline-none placeholder:text-glaze-n500"
         />
       </div>
 
@@ -97,7 +97,7 @@ export function Autocomplete({
               'w-(--anchor-width) overflow-hidden p-1.5',
             )}
           >
-            <BaseAutocomplete.Empty className="px-3 py-4 text-center text-[13px] text-[#8A90A0] empty:hidden">
+            <BaseAutocomplete.Empty className="px-3 py-4 text-center text-[13px] text-glaze-n500 empty:hidden">
               无匹配建议
             </BaseAutocomplete.Empty>
             <BaseAutocomplete.List className="max-h-55 overflow-y-auto">
@@ -105,7 +105,7 @@ export function Autocomplete({
                 <BaseAutocomplete.Item
                   key={item}
                   value={item}
-                  className="cursor-pointer rounded-item px-3 py-2 text-[14px] text-[#1B1F27] select-none outline-none transition-colors duration-150 ease-[cubic-bezier(0.2,0,0,1)] data-highlighted:bg-[#F2F3F5]"
+                  className="cursor-pointer rounded-item px-3 py-2 text-[14px] text-glaze-n900 select-none outline-none transition-colors duration-150 ease-[cubic-bezier(0.2,0,0,1)] data-highlighted:bg-glaze-n50"
                 >
                   {item}
                 </BaseAutocomplete.Item>

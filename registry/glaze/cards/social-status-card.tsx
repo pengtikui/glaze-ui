@@ -3,7 +3,7 @@ import { ArrowUpRight } from '@phosphor-icons/react'
 import { StatusDot } from '@/components/ui/status-dot'
 import { Tile } from '@/components/ui/tile'
 import { getSocialPlatform, SocialPlatformBadge, type SocialPlatformId } from '@/lib/social'
-import { HUE_PALETTES, SEMANTIC_TOKENS, TILE_THEMES, type Status, type TileTone } from '@/lib/tokens'
+import { HUE_PALETTES, SEMANTIC_TOKENS, TILE_THEMES, type Status, type TileTone, glass } from '@/lib/tokens'
 
 export interface SocialStatusCardProps {
   /** 社交平台预设（支持 65 个国内外主流平台） */
@@ -62,9 +62,9 @@ export function SocialStatusCard({
                 ? HUE_PALETTES.coral[500]
                 : theme.dark
                   ? 'rgba(255,255,255,0.16)'
-                  : theme.bg === '#FFFFFF'
+                  : theme.id === 'white'
                     ? sem.pillBg
-                    : 'rgba(255,255,255,0.72)',
+                    : glass(0.72),
             color: status === 'error' ? '#FFFFFF' : theme.dark ? '#FFFFFF' : sem.ink,
           }}
         >

@@ -11,13 +11,13 @@ export function SparkMetricRowCard({
 }) {
   return (
     <Tile size="w" tone={tone} className="justify-center">
-      <div className="grid grid-cols-3 divide-x divide-[#EEF0F3]">
+      <div className="grid grid-cols-3 divide-x divide-glaze-n150">
         {items.slice(0, 3).map((it, idx) => (
           <div
             key={it.label}
             className={idx === 0 ? 'pr-4' : idx === 1 ? 'px-4' : 'pl-4'}
           >
-            <div className="text-[12px] text-[#6B7280]">{it.label}</div>
+            <div className="text-[12px] text-glaze-n600">{it.label}</div>
             <div className="mt-1 font-glaze-display text-[26px] leading-none font-extrabold">
               {it.value}
             </div>

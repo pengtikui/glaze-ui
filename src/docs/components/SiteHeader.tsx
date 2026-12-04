@@ -3,6 +3,7 @@ import { GithubLogo, List, MagnifyingGlass, Robot } from '@phosphor-icons/react'
 import { cn } from 'cn'
 import { SITE_CONFIG } from '@/docs/data/catalog'
 import { Link, useRouter } from '@/docs/router'
+import { ThemeToggle } from '@/components/ui/theme-toggle'
 import { PRESS_CLASS } from '@/lib/motion'
 import { CommandSearch } from './CommandSearch'
 import { GlazeLogo } from './GlazeLogo'
@@ -35,7 +36,7 @@ export function SiteHeader({ onOpenMobileMenu, showMobileMenuButton = false }: S
 
   return (
     <>
-      <header className="sticky top-0 z-40 h-16 bg-[#F2F4F8]/92 backdrop-blur-md">
+      <header className="sticky top-0 z-40 h-16 bg-glaze-canvas/92 backdrop-blur-md">
         <div className="mx-auto flex h-full max-w-[1440px] items-center justify-between gap-4 px-4 sm:px-6">
           {/* Left: Brand Lockup */}
           <div className="flex shrink-0 items-center gap-2.5">
@@ -45,7 +46,7 @@ export function SiteHeader({ onOpenMobileMenu, showMobileMenuButton = false }: S
                 onClick={onOpenMobileMenu}
                 aria-label="打开文档导航"
                 className={cn(
-                  'inline-flex h-9 w-9 cursor-pointer items-center justify-center rounded-full bg-white text-[#1B1F27] transition-colors hover:bg-[#E8EBF0] lg:hidden',
+                  'inline-flex h-9 w-9 cursor-pointer items-center justify-center rounded-full bg-glaze-n0 text-glaze-n900 transition-colors hover:bg-glaze-n100 lg:hidden',
                   PRESS_CLASS,
                 )}
               >
@@ -60,7 +61,7 @@ export function SiteHeader({ onOpenMobileMenu, showMobileMenuButton = false }: S
                 size={30}
                 className="shrink-0 transition-transform duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.04]"
               />
-              <span className="font-glaze-display text-[16px] font-extrabold tracking-[-0.025em] text-[#123A5C]">
+              <span className="font-glaze-display text-[16px] font-extrabold tracking-[-0.025em] text-glaze-sky-900">
                 Glaze UI
               </span>
             </Link>
@@ -69,7 +70,7 @@ export function SiteHeader({ onOpenMobileMenu, showMobileMenuButton = false }: S
           {/* Center: Borderless Floating White Capsule Navigation */}
           <nav
             aria-label="主导航"
-            className="hidden items-center gap-0.5 rounded-full bg-white p-1 md:flex"
+            className="hidden items-center gap-0.5 rounded-full bg-glaze-n0 p-1 md:flex"
           >
             {TOP_NAV.map((item) => {
               const active = item.match(pathname)
@@ -80,8 +81,8 @@ export function SiteHeader({ onOpenMobileMenu, showMobileMenuButton = false }: S
                   className={cn(
                     'rounded-full px-3.5 py-1.5 text-[13px] font-semibold whitespace-nowrap no-underline transition-colors duration-150',
                     active
-                      ? 'bg-[#123A5C] text-white'
-                      : 'text-[#5B6170] hover:bg-[#F2F4F8] hover:text-[#1B1F27]',
+                      ? 'bg-glaze-sky-900 text-glaze-on-inverse'
+                      : 'text-glaze-n700 hover:bg-glaze-canvas hover:text-glaze-n900',
                   )}
                 >
                   {item.label}
@@ -95,15 +96,17 @@ export function SiteHeader({ onOpenMobileMenu, showMobileMenuButton = false }: S
             <button
               type="button"
               onClick={() => setSearchOpen(true)}
-              className="inline-flex h-9.5 cursor-pointer items-center gap-2 rounded-full bg-white px-3.5 text-[13px] font-medium text-[#6B7280] transition-colors hover:bg-[#E8EBF0]/80 hover:text-[#1B1F27]"
+              className="inline-flex h-9.5 cursor-pointer items-center gap-2 rounded-full bg-glaze-n0 px-3.5 text-[13px] font-medium text-glaze-n600 transition-colors hover:bg-glaze-n100/80 hover:text-glaze-n900"
             >
               <MagnifyingGlass size={15} weight="bold" />
               <span className="hidden lg:inline">搜索组件...</span>
               <span className="lg:hidden">搜索</span>
-              <kbd className="hidden rounded-full bg-[#F2F4F8] px-2 py-0.5 font-glaze-mono text-[10.5px] font-bold text-[#5B6170] sm:inline">
+              <kbd className="hidden rounded-full bg-glaze-canvas px-2 py-0.5 font-glaze-mono text-[10.5px] font-bold text-glaze-n700 sm:inline">
                 ⌘K
               </kbd>
             </button>
+
+            <ThemeToggle className="h-9.5 w-9.5 bg-glaze-n0 hover:bg-glaze-n100/80" />
 
             <a
               href={SITE_CONFIG.githubUrl}
@@ -112,7 +115,7 @@ export function SiteHeader({ onOpenMobileMenu, showMobileMenuButton = false }: S
               aria-label="打开 GitHub 仓库"
               title="GitHub: pengtikui/glaze-ui"
               className={cn(
-                'inline-flex h-9.5 w-9.5 items-center justify-center rounded-full bg-white text-[#1B1F27] no-underline transition-colors hover:bg-[#E8EBF0]/80 hover:text-[#123A5C]',
+                'inline-flex h-9.5 w-9.5 items-center justify-center rounded-full bg-glaze-n0 text-glaze-n900 no-underline transition-colors hover:bg-glaze-n100/80 hover:text-glaze-sky-900',
                 PRESS_CLASS,
               )}
             >
@@ -125,7 +128,7 @@ export function SiteHeader({ onOpenMobileMenu, showMobileMenuButton = false }: S
               rel="noopener noreferrer"
               title="打开机器可读 llms.txt 索引"
               className={cn(
-                'hidden h-9.5 items-center gap-1.5 rounded-full bg-[#E4E6FD] px-3.5 text-[12px] font-bold text-[#262B7A] no-underline transition-colors hover:bg-[#D6DAFB] sm:inline-flex',
+                'hidden h-9.5 items-center gap-1.5 rounded-full bg-glaze-periwinkle-100 px-3.5 text-[12px] font-bold text-glaze-periwinkle-900 no-underline transition-colors hover:brightness-95 sm:inline-flex',
                 PRESS_CLASS,
               )}
             >
@@ -137,7 +140,7 @@ export function SiteHeader({ onOpenMobileMenu, showMobileMenuButton = false }: S
       </header>
 
       {/* Mobile Secondary Pill Nav */}
-      <div className="flex items-center gap-1.5 overflow-x-auto bg-[#F2F4F8] px-4 pb-2.5 md:hidden">
+      <div className="flex items-center gap-1.5 overflow-x-auto bg-glaze-canvas px-4 pb-2.5 md:hidden">
         {TOP_NAV.map((item) => {
           const active = item.match(pathname)
           return (
@@ -146,7 +149,7 @@ export function SiteHeader({ onOpenMobileMenu, showMobileMenuButton = false }: S
               to={item.to}
               className={cn(
                 'shrink-0 rounded-full px-3.5 py-1.5 text-[12px] font-semibold no-underline transition-colors',
-                active ? 'bg-[#123A5C] text-white' : 'bg-white text-[#5B6170]',
+                active ? 'bg-glaze-sky-900 text-glaze-on-inverse' : 'bg-glaze-n0 text-glaze-n700',
               )}
             >
               {item.label}

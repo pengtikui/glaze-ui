@@ -13,6 +13,7 @@ npx shadcn@latest add @glaze/scroll-area
 - **Exports**: `ScrollArea`
 - **Base UI Primitive**: `@base-ui/react/scroll-area` ([Base UI Docs](https://base-ui.com/react/components/scroll-area))
 - **NPM Dependencies**: `@base-ui/react`, `cn`
+- **Registry Dependencies**: `@glaze/style`
 
 ## API Reference
 
@@ -61,7 +62,7 @@ export function ScrollArea({
         orientation="vertical"
         className="m-1 flex w-1.5 justify-center rounded-full bg-transparent opacity-0 transition-opacity duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] data-hovering:opacity-100 data-scrolling:opacity-100"
       >
-        <BaseScrollArea.Thumb className="w-full rounded-full bg-[#CDD3DD]" />
+        <BaseScrollArea.Thumb className="w-full rounded-full bg-glaze-n300" />
       </BaseScrollArea.Scrollbar>
     </BaseScrollArea.Root>
   )

@@ -44,7 +44,7 @@ function SiteHeaderShell({
           <div className="flex flex-col gap-6 pb-12">
             {docsNav.length > 0 && (
               <div className="flex flex-col gap-1">
-                <span className="px-3 text-[11px] font-bold tracking-[0.06em] text-[#8A90A0] uppercase">
+                <span className="px-3 text-[11px] font-bold tracking-[0.06em] text-glaze-n500 uppercase">
                   起步指南
                 </span>
                 {docsNav.map((item) => {
@@ -57,8 +57,8 @@ function SiteHeaderShell({
                       className={cn(
                         'rounded-[12px] px-3 py-1.5 text-[13px] no-underline transition-colors',
                         active
-                          ? 'bg-white font-bold text-[#123A5C]'
-                          : 'font-medium text-[#5B6170] hover:bg-white/60 hover:text-[#1B1F27]',
+                          ? 'bg-glaze-n0 font-bold text-glaze-sky-900'
+                          : 'font-medium text-glaze-n700 hover:bg-glaze-n0/60 hover:text-glaze-n900',
                       )}
                     >
                       {item.label}
@@ -72,7 +72,7 @@ function SiteHeaderShell({
               const items = getComponentsByCategory(cat.id)
               return (
                 <div key={cat.id} className="flex flex-col gap-0.5">
-                  <span className="mb-1 px-3 text-[11px] font-bold tracking-[0.06em] text-[#8A90A0] uppercase">
+                  <span className="mb-1 px-3 text-[11px] font-bold tracking-[0.06em] text-glaze-n500 uppercase">
                     {cat.title} ({items.length})
                   </span>
                   {items.map((c) => {
@@ -86,12 +86,12 @@ function SiteHeaderShell({
                         className={cn(
                           'flex items-center justify-between gap-2 rounded-[12px] px-3 py-1.5 text-[13px] no-underline transition-colors',
                           active
-                            ? 'bg-white font-bold text-[#123A5C]'
-                            : 'font-medium text-[#5B6170] hover:bg-white/60 hover:text-[#1B1F27]',
+                            ? 'bg-glaze-n0 font-bold text-glaze-sky-900'
+                            : 'font-medium text-glaze-n700 hover:bg-glaze-n0/60 hover:text-glaze-n900',
                         )}
                       >
                         <span className="truncate">{c.title}</span>
-                        <span className="shrink-0 text-[11px] text-[#8A90A0]">{c.cnTitle}</span>
+                        <span className="shrink-0 text-[11px] text-glaze-n500">{c.cnTitle}</span>
                       </a>
                     )
                   })}

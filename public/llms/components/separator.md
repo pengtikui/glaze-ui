@@ -13,6 +13,7 @@ npx shadcn@latest add @glaze/separator
 - **Exports**: `Separator`
 - **Base UI Primitive**: `@base-ui/react/separator` ([Base UI Docs](https://base-ui.com/react/components/separator))
 - **NPM Dependencies**: `@base-ui/react`, `cn`
+- **Registry Dependencies**: `@glaze/style`
 
 ## API Reference
 
@@ -42,7 +43,7 @@ export function Separator({
     <BaseSeparator
       orientation={orientation}
       className={cn(
-        'shrink-0 bg-[#E8EBF0]',
+        'shrink-0 bg-glaze-n100',
         orientation === 'horizontal' ? 'h-px w-full' : 'h-full w-px',
         className,
       )}

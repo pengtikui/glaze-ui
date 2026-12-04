@@ -112,9 +112,9 @@ export function SplitInboxBlock() {
     <Tile tone="white" className="h-[520px] p-4">
       <ResizablePanelGroup orientation="horizontal">
         <ResizablePanel defaultSize="40%" minSize="28%">
-          <div className="flex h-full flex-col gap-3 rounded-inner bg-[#F6F7F9] p-3">
+          <div className="flex h-full flex-col gap-3 rounded-inner bg-glaze-n25 p-3">
             <div className="flex items-center justify-between gap-2">
-              <span className="font-glaze-display text-[16px] font-extrabold text-[#123A5C]">
+              <span className="font-glaze-display text-[16px] font-extrabold text-glaze-sky-900">
                 收件箱
               </span>
               <SegmentedControl
@@ -154,21 +154,21 @@ export function SplitInboxBlock() {
                       }}
                       className={cn(
                         'flex w-full cursor-pointer flex-col gap-1.5 rounded-inner border-0 p-3.5 text-left transition-colors',
-                        isActive ? 'bg-white' : 'bg-transparent hover:bg-white/60',
+                        isActive ? 'bg-glaze-n0' : 'bg-transparent hover:bg-glaze-n0/60',
                       )}
                     >
                       <div className="flex items-center justify-between gap-2">
                         <div className="flex items-center gap-2">
                           <Avatar fallback={t.initials} hue={t.hue} size="xs" />
-                          <span className="text-[13px] font-bold text-[#1B1F27]">{t.sender}</span>
-                          {t.unread && <span className="h-2 w-2 rounded-full bg-[#4A9BD8]" />}
+                          <span className="text-[13px] font-bold text-glaze-n900">{t.sender}</span>
+                          {t.unread && <span className="h-2 w-2 rounded-full bg-glaze-sky-500" />}
                         </div>
-                        <span className="text-[11px] text-[#8A90A0]">{t.time}</span>
+                        <span className="text-[11px] text-glaze-n500">{t.time}</span>
                       </div>
-                      <div className="truncate text-[13px] font-semibold text-[#123A5C]">
+                      <div className="truncate text-[13px] font-semibold text-glaze-sky-900">
                         {t.subject}
                       </div>
-                      <div className="line-clamp-2 text-[12px] text-[#6B7280]">{t.preview}</div>
+                      <div className="line-clamp-2 text-[12px] text-glaze-n600">{t.preview}</div>
                     </button>
                   )
                 })}
@@ -181,16 +181,16 @@ export function SplitInboxBlock() {
 
         <ResizablePanel defaultSize="60%" minSize="38%">
           {active ? (
-            <div className="flex h-full flex-col justify-between gap-4 rounded-inner bg-[#F6F7F9] p-5">
+            <div className="flex h-full flex-col justify-between gap-4 rounded-inner bg-glaze-n25 p-5">
               <div className="flex flex-col gap-3">
                 <div className="flex flex-wrap items-start justify-between gap-3">
                   <div className="flex items-center gap-3">
                     <Avatar fallback={active.initials} hue={active.hue} size="md" />
                     <div>
-                      <h3 className="m-0 font-glaze-display text-[17px] font-extrabold text-[#123A5C]">
+                      <h3 className="m-0 font-glaze-display text-[17px] font-extrabold text-glaze-sky-900">
                         {active.subject}
                       </h3>
-                      <div className="mt-1 flex items-center gap-2 text-[12px] text-[#6B7280]">
+                      <div className="mt-1 flex items-center gap-2 text-[12px] text-glaze-n600">
                         <span>{active.sender}</span>
                         <span>·</span>
                         <span>{active.time}</span>
@@ -210,7 +210,7 @@ export function SplitInboxBlock() {
                       <Star
                         size={15}
                         weight={active.starred ? 'fill' : 'regular'}
-                        className={active.starred ? 'text-[#E3A33B]' : ''}
+                        className={active.starred ? 'text-glaze-peach-500' : ''}
                       />
                     </Button>
                     <Button
@@ -224,7 +224,7 @@ export function SplitInboxBlock() {
                   </div>
                 </div>
 
-                <div className="rounded-inner bg-white p-4 text-[13.5px] leading-relaxed whitespace-pre-line text-[#1B1F27]">
+                <div className="rounded-inner bg-glaze-n0 p-4 text-[13.5px] leading-relaxed whitespace-pre-line text-glaze-n900">
                   {active.body}
                 </div>
               </div>
@@ -235,7 +235,7 @@ export function SplitInboxBlock() {
                   value={reply}
                   onChange={(e) => setReply(e.target.value)}
                   placeholder={`快速回复 ${active.sender}…`}
-                  className="bg-white"
+                  className="bg-glaze-n0"
                 />
                 <div className="flex items-center justify-between">
                   <StatusPill status="normal" label="自动草稿已保存" size="sm" />
@@ -252,7 +252,7 @@ export function SplitInboxBlock() {
               </div>
             </div>
           ) : (
-            <div className="flex h-full items-center justify-center rounded-inner bg-[#F6F7F9] text-[13px] text-[#8A90A0]">
+            <div className="flex h-full items-center justify-center rounded-inner bg-glaze-n25 text-[13px] text-glaze-n500">
               当前筛选条件下暂无消息
             </div>
           )}

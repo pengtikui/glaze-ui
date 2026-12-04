@@ -667,10 +667,10 @@ export const CARD_PREVIEW_RENDERERS: Record<string, (ctx: BlockPreviewContext) =
                     title="磁盘空间类型分布"
                     summary="已用 11.4 TB"
                     segments={[
-                      { name: '影音库', percent: 46, color: '#A970D6' },
-                      { name: '照片备份', percent: 28, color: '#E0607E' },
-                      { name: '容器镜像', percent: 16, color: '#4A9BD8' },
-                      { name: '其他', percent: 10, color: '#E8EBF0' },
+                      { name: '影音库', percent: 46, color: 'var(--glaze-lilac-500)' },
+                      { name: '照片备份', percent: 28, color: 'var(--glaze-rose-500)' },
+                      { name: '容器镜像', percent: 16, color: 'var(--glaze-sky-500)' },
+                      { name: '其他', percent: 10, color: 'var(--glaze-n100)' },
                     ]}
                   />
   ),
@@ -681,8 +681,8 @@ export const CARD_PREVIEW_RENDERERS: Record<string, (ctx: BlockPreviewContext) =
     <DualSeriesTrendCard
                     tone="white"
                     label="入站 vs 出站流量"
-                    seriesA={{ name: '入站', color: '#7B80EA', data: [42, 55, 62, 58, 74, 88], current: '88 MB/s' }}
-                    seriesB={{ name: '出站', color: '#2FA79B', data: [24, 30, 28, 36, 41, 46], current: '46 MB/s' }}
+                    seriesA={{ name: '入站', color: 'var(--glaze-periwinkle-500)', data: [42, 55, 62, 58, 74, 88], current: '88 MB/s' }}
+                    seriesB={{ name: '出站', color: 'var(--glaze-aqua-500)', data: [24, 30, 28, 36, 41, 46], current: '46 MB/s' }}
                   />
   ),
   'uptime-strip-card': () => (
@@ -986,10 +986,10 @@ export const CARD_PREVIEW_RENDERERS: Record<string, (ctx: BlockPreviewContext) =
                     totalValue="100%"
                     totalLabel="总访问"
                     segments={[
-                      { name: '自然搜索', value: 44, display: '44%', color: '#7B80EA' },
-                      { name: '直接访问', value: 28, display: '28%', color: '#2FA79B' },
-                      { name: '社区推荐', value: 18, display: '18%', color: '#E3A33B' },
-                      { name: '其他', value: 10, display: '10%', color: '#E0607E' },
+                      { name: '自然搜索', value: 44, display: '44%', color: 'var(--glaze-periwinkle-500)' },
+                      { name: '直接访问', value: 28, display: '28%', color: 'var(--glaze-aqua-500)' },
+                      { name: '社区推荐', value: 18, display: '18%', color: 'var(--glaze-peach-500)' },
+                      { name: '其他', value: 10, display: '10%', color: 'var(--glaze-rose-500)' },
                     ]}
                   />
   ),
@@ -1354,7 +1354,7 @@ export const CARD_PREVIEW_RENDERERS: Record<string, (ctx: BlockPreviewContext) =
           title: 'Glaze 柔彩圆角与无描边规范',
           url: 'https://github.com/pengtikui/glaze-ui',
           domain: 'glaze-ui.dev',
-          snippet: '画布 #F2F4F8，28px 卡片无描边无阴影，依靠底色对比建立层次。',
+          snippet: '画布 --glaze-canvas，28px 卡片无描边无阴影，依靠底色对比建立层次。',
           score: 0.98,
           hue: 'periwinkle',
         },

@@ -193,7 +193,7 @@ export const SidebarProvider = React.forwardRef<HTMLDivElement, SidebarProviderP
             } as React.CSSProperties
           }
           className={cn(
-            'group/sidebar-wrapper flex w-full bg-[#F2F4F8] text-[#1B1F27]',
+            'group/sidebar-wrapper flex w-full bg-glaze-canvas text-glaze-n900',
             contained ? 'h-full overflow-hidden rounded-tile' : 'min-h-screen',
             variant === 'floating' && (contained ? 'gap-3 p-3' : 'gap-4 p-3 sm:p-4'),
             variant === 'inset' && (contained ? 'gap-2 p-2.5' : 'gap-3 p-3 sm:p-4'),
@@ -253,7 +253,7 @@ export const Sidebar = React.forwardRef<HTMLElement, SidebarProps>(function Side
         swipeDirection={side}
       >
         <BaseDrawer.Portal>
-          <BaseDrawer.Backdrop className="glaze-drawer-backdrop fixed inset-0 z-50 bg-[#1B1F27]/36" />
+          <BaseDrawer.Backdrop className="glaze-drawer-backdrop fixed inset-0 z-50 bg-glaze-scrim" />
           <BaseDrawer.Viewport className="fixed inset-0 z-50 flex">
             <BaseDrawer.Popup
               data-sidebar="sidebar"
@@ -261,19 +261,19 @@ export const Sidebar = React.forwardRef<HTMLElement, SidebarProps>(function Side
               data-side={side}
               style={{ width: 'min(var(--sidebar-width-mobile, 300px), calc(100vw - 24px))' }}
               className={cn(
-                'fixed top-3 bottom-3 flex flex-col overflow-hidden rounded-tile bg-white shadow-[0_24px_64px_rgba(18,58,92,0.18)] outline-none',
+                'fixed top-3 bottom-3 flex flex-col overflow-hidden rounded-tile bg-glaze-n0 shadow-glaze-modal outline-none',
                 side === 'left' ? 'left-3' : 'right-3',
                 className,
               )}
             >
-              <div className="flex shrink-0 items-center justify-between border-b border-[#F2F3F5] px-4 py-3">
-                <span className="font-glaze-display text-[15px] font-extrabold text-[#123A5C]">
+              <div className="flex shrink-0 items-center justify-between border-b border-glaze-n50 px-4 py-3">
+                <span className="font-glaze-display text-[15px] font-extrabold text-glaze-sky-900">
                   {mobileTitle}
                 </span>
                 <BaseDrawer.Close
                   aria-label="关闭侧边栏"
                   className={cn(
-                    'inline-flex h-8 w-8 cursor-pointer items-center justify-center rounded-full bg-[#F2F3F5] text-[#5B6170] hover:bg-[#E8EBF0] hover:text-[#1B1F27]',
+                    'inline-flex h-8 w-8 cursor-pointer items-center justify-center rounded-full bg-glaze-n50 text-glaze-n700 hover:bg-glaze-n100 hover:text-glaze-n900',
                     PRESS_CLASS,
                   )}
                 >
@@ -313,8 +313,8 @@ export const Sidebar = React.forwardRef<HTMLElement, SidebarProps>(function Side
           (variant === 'floating' || variant === 'inset'
             ? 'sticky top-4 h-[calc(100vh-32px)]'
             : 'sticky top-0 h-screen'),
-        variant === 'floating' && 'rounded-tile bg-white',
-        variant === 'sidebar' && 'bg-white',
+        variant === 'floating' && 'rounded-tile bg-glaze-n0',
+        variant === 'sidebar' && 'bg-glaze-n0',
         variant === 'inset' && 'bg-transparent',
         side === 'right' && 'order-last',
         isOffcanvasCollapsed &&
@@ -346,9 +346,9 @@ export const SidebarInset = React.forwardRef<HTMLDivElement, React.HTMLAttribute
         className={cn(
           'relative flex min-w-0 flex-1 flex-col',
           variant === 'floating' && 'gap-4',
-          variant === 'sidebar' && 'bg-[#F2F4F8]',
+          variant === 'sidebar' && 'bg-glaze-canvas',
           variant === 'inset' &&
-            cn('overflow-hidden rounded-tile bg-white', contained ? 'h-full' : 'min-h-[calc(100vh-32px)]'),
+            cn('overflow-hidden rounded-tile bg-glaze-n0', contained ? 'h-full' : 'min-h-[calc(100vh-32px)]'),
           className,
         )}
         {...props}
@@ -443,7 +443,7 @@ export const SidebarRail = React.forwardRef<
       )}
       {...props}
     >
-      <span className="h-12 w-1 rounded-full bg-transparent transition-colors duration-150 group-hover/rail:bg-[#CDD3DD]" />
+      <span className="h-12 w-1 rounded-full bg-transparent transition-colors duration-150 group-hover/rail:bg-glaze-n300" />
     </button>
   )
 })
@@ -480,7 +480,7 @@ export const SidebarFooter = React.forwardRef<HTMLDivElement, React.HTMLAttribut
         ref={ref}
         data-sidebar="footer"
         className={cn(
-          'flex shrink-0 flex-col gap-2 border-t border-[#F2F3F5]',
+          'flex shrink-0 flex-col gap-2 border-t border-glaze-n50',
           collapsed ? 'p-2' : 'p-3',
           className,
         )}
@@ -519,7 +519,7 @@ export const SidebarSeparator = React.forwardRef<
       ref={ref}
       role="separator"
       data-sidebar="separator"
-      className={cn('mx-2 my-1.5 h-px bg-[#EEF0F3]', className)}
+      className={cn('mx-2 my-1.5 h-px bg-glaze-n150', className)}
       {...props}
     />
   )
@@ -567,7 +567,7 @@ export const SidebarGroupLabel = React.forwardRef<HTMLDivElement, SidebarGroupLa
           ref={ref}
           data-sidebar="group-label"
           aria-hidden="true"
-          className="mx-auto my-1.5 h-px w-6 bg-[#EEF0F3]"
+          className="mx-auto my-1.5 h-px w-6 bg-glaze-n150"
         />
       )
     }
@@ -583,7 +583,7 @@ export const SidebarGroupLabel = React.forwardRef<HTMLDivElement, SidebarGroupLa
           <button
             type="button"
             onClick={onToggle}
-            className="inline-flex cursor-pointer items-center gap-1 text-[11px] font-bold tracking-[0.06em] text-[#8A90A0] uppercase transition-colors outline-none hover:text-[#1B1F27]"
+            className="inline-flex cursor-pointer items-center gap-1 text-[11px] font-bold tracking-[0.06em] text-glaze-n500 uppercase transition-colors outline-none hover:text-glaze-n900"
           >
             <CaretRight
               size={11}
@@ -596,7 +596,7 @@ export const SidebarGroupLabel = React.forwardRef<HTMLDivElement, SidebarGroupLa
             <span>{children}</span>
           </button>
         ) : (
-          <span className="text-[11px] font-bold tracking-[0.06em] text-[#8A90A0] uppercase">
+          <span className="text-[11px] font-bold tracking-[0.06em] text-glaze-n500 uppercase">
             {children}
           </span>
         )}
@@ -618,7 +618,7 @@ export const SidebarGroupAction = React.forwardRef<HTMLButtonElement, SidebarGro
         type="button"
         data-sidebar="group-action"
         className={cn(
-          'inline-flex h-5.5 w-5.5 shrink-0 cursor-pointer items-center justify-center rounded-full text-[#8A90A0] hover:bg-[#F2F3F5] hover:text-[#1B1F27] outline-none focus-visible:ring-2 focus-visible:ring-[#7B80EA]',
+          'inline-flex h-5.5 w-5.5 shrink-0 cursor-pointer items-center justify-center rounded-full text-glaze-n500 hover:bg-glaze-n50 hover:text-glaze-n900 outline-none focus-visible:ring-2 focus-visible:ring-glaze-periwinkle-500',
           PRESS_CLASS,
           className,
         )}
@@ -734,7 +734,7 @@ export const SidebarMenuButton = React.forwardRef<HTMLElement, SidebarMenuButton
 
     const baseClass = cn(
       'group/menu-btn relative flex w-full items-center rounded-full font-semibold transition-colors duration-150 ease-[cubic-bezier(0.2,0,0,1)] select-none outline-none',
-      'focus-visible:ring-2 focus-visible:ring-[#7B80EA]',
+      'focus-visible:ring-2 focus-visible:ring-glaze-periwinkle-500',
       collapsed
         ? 'mx-auto h-10 w-10 justify-center p-0'
         : cn(
@@ -744,10 +744,10 @@ export const SidebarMenuButton = React.forwardRef<HTMLElement, SidebarMenuButton
             size === 'lg' && 'h-11 text-[13.5px]',
           ),
       disabled
-        ? 'cursor-not-allowed text-[#8A90A0] opacity-60'
+        ? 'cursor-not-allowed text-glaze-n500 opacity-60'
         : isActive
-          ? 'cursor-pointer bg-[#F3F4FE] text-[#262B7A]'
-          : 'cursor-pointer text-[#5B6170] hover:bg-[#F6F7F9] hover:text-[#1B1F27]',
+          ? 'cursor-pointer bg-glaze-periwinkle-50 text-glaze-periwinkle-900'
+          : 'cursor-pointer text-glaze-n700 hover:bg-glaze-n25 hover:text-glaze-n900',
       className,
     )
 
@@ -758,10 +758,10 @@ export const SidebarMenuButton = React.forwardRef<HTMLElement, SidebarMenuButton
             className={cn(
               'inline-flex shrink-0 items-center justify-center transition-colors',
               isActive
-                ? 'text-[#4A4FB8]'
+                ? 'text-glaze-periwinkle-700'
                 : disabled
-                  ? 'text-[#8A90A0]'
-                  : 'text-[#6B7280] group-hover/menu-btn:text-[#1B1F27]',
+                  ? 'text-glaze-n500'
+                  : 'text-glaze-n600 group-hover/menu-btn:text-glaze-n900',
             )}
           >
             {icon}
@@ -837,8 +837,8 @@ export const SidebarMenuAction = React.forwardRef<HTMLButtonElement, SidebarMenu
         type="button"
         data-sidebar="menu-action"
         className={cn(
-          'inline-flex h-6.5 w-6.5 shrink-0 cursor-pointer items-center justify-center rounded-full text-[#8A90A0] transition-opacity outline-none',
-          'hover:bg-[#E8EBF0] hover:text-[#1B1F27] data-popup-open:bg-[#E8EBF0] data-popup-open:text-[#1B1F27] data-popup-open:opacity-100',
+          'inline-flex h-6.5 w-6.5 shrink-0 cursor-pointer items-center justify-center rounded-full text-glaze-n500 transition-opacity outline-none',
+          'hover:bg-glaze-n100 hover:text-glaze-n900 data-popup-open:bg-glaze-n100 data-popup-open:text-glaze-n900 data-popup-open:opacity-100',
           showOnHover && 'opacity-0 group-hover/menu-item:opacity-100 focus-visible:opacity-100',
           className,
         )}
@@ -860,7 +860,7 @@ export const SidebarMenuBadge = React.forwardRef<
       ref={ref}
       data-sidebar="menu-badge"
       className={cn(
-        'inline-flex shrink-0 items-center justify-center font-glaze-mono text-[11px] font-semibold text-[#8A90A0] select-none',
+        'inline-flex shrink-0 items-center justify-center font-glaze-mono text-[11px] font-semibold text-glaze-n500 select-none',
         className,
       )}
       {...props}
@@ -881,7 +881,7 @@ export const SidebarMenuSub = React.forwardRef<
       ref={ref}
       data-sidebar="menu-sub"
       className={cn(
-        'm-0 mt-0.5 ml-4.5 flex list-none flex-col gap-0.5 border-l border-[#E8EBF0] p-0 pl-2.5',
+        'm-0 mt-0.5 ml-4.5 flex list-none flex-col gap-0.5 border-l border-glaze-n100 p-0 pl-2.5',
         className,
       )}
       {...props}
@@ -921,11 +921,11 @@ export const SidebarMenuSubButton = React.forwardRef<HTMLElement, SidebarMenuSub
   ) {
     const baseClass = cn(
       'group/sub-btn flex w-full cursor-pointer items-center gap-2.5 rounded-full pr-2.5 pl-3 font-semibold transition-colors duration-150 select-none outline-none',
-      'focus-visible:ring-2 focus-visible:ring-[#7B80EA]',
+      'focus-visible:ring-2 focus-visible:ring-glaze-periwinkle-500',
       size === 'sm' ? 'h-8 text-[12px]' : 'h-8.5 text-[12.5px]',
       isActive
-        ? 'bg-[#F3F4FE] text-[#262B7A]'
-        : 'text-[#5B6170] hover:bg-[#F6F7F9] hover:text-[#1B1F27]',
+        ? 'bg-glaze-periwinkle-50 text-glaze-periwinkle-900'
+        : 'text-glaze-n700 hover:bg-glaze-n25 hover:text-glaze-n900',
       className,
     )
 
@@ -933,7 +933,7 @@ export const SidebarMenuSubButton = React.forwardRef<HTMLElement, SidebarMenuSub
       <span
         className={cn(
           'h-1.5 w-1.5 shrink-0 rounded-full transition-colors',
-          isActive ? 'bg-[#4A4FB8]' : 'bg-[#CDD3DD] group-hover/sub-btn:bg-[#8A90A0]',
+          isActive ? 'bg-glaze-periwinkle-700' : 'bg-glaze-n300 group-hover/sub-btn:bg-glaze-n500',
         )}
       />
     )
@@ -943,7 +943,7 @@ export const SidebarMenuSubButton = React.forwardRef<HTMLElement, SidebarMenuSub
         <span
           className={cn(
             'inline-flex shrink-0 items-center justify-center',
-            isActive ? 'text-[#4A4FB8]' : 'text-[#6B7280] group-hover/sub-btn:text-[#1B1F27]',
+            isActive ? 'text-glaze-periwinkle-700' : 'text-glaze-n600 group-hover/sub-btn:text-glaze-n900',
           )}
         >
           {leading}
@@ -1038,10 +1038,10 @@ export function SidebarMenuCollapsible({
             data-active={hasActiveChild ? 'true' : undefined}
             className={cn(
               'mx-auto flex h-10 w-10 cursor-pointer items-center justify-center rounded-full transition-colors duration-150 outline-none',
-              'focus-visible:ring-2 focus-visible:ring-[#7B80EA]',
+              'focus-visible:ring-2 focus-visible:ring-glaze-periwinkle-500',
               hasActiveChild
-                ? 'bg-[#F3F4FE] text-[#4A4FB8]'
-                : 'text-[#6B7280] hover:bg-[#F6F7F9] hover:text-[#1B1F27] data-popup-open:bg-[#F2F3F5] data-popup-open:text-[#1B1F27]',
+                ? 'bg-glaze-periwinkle-50 text-glaze-periwinkle-700'
+                : 'text-glaze-n600 hover:bg-glaze-n25 hover:text-glaze-n900 data-popup-open:bg-glaze-n50 data-popup-open:text-glaze-n900',
             )}
           >
             {icon}
@@ -1059,19 +1059,19 @@ export function SidebarMenuCollapsible({
         data-sidebar="menu-collapsible-trigger"
         className={cn(
           'group/collapsible flex w-full cursor-pointer items-center gap-2.5 rounded-full font-semibold transition-colors duration-150 select-none outline-none',
-          'focus-visible:ring-2 focus-visible:ring-[#7B80EA]',
+          'focus-visible:ring-2 focus-visible:ring-glaze-periwinkle-500',
           level === 0 ? 'h-9.5 px-3 text-[13px]' : 'h-8.5 px-3 text-[12.5px]',
           hasActiveChild
-            ? 'text-[#262B7A] hover:bg-[#F3F4FE]/70'
-            : 'text-[#5B6170] hover:bg-[#F6F7F9] hover:text-[#1B1F27]',
+            ? 'text-glaze-periwinkle-900 hover:bg-glaze-periwinkle-50/70'
+            : 'text-glaze-n700 hover:bg-glaze-n25 hover:text-glaze-n900',
         )}
       >
         <span
           className={cn(
             'inline-flex shrink-0 items-center justify-center',
             hasActiveChild
-              ? 'text-[#4A4FB8]'
-              : 'text-[#6B7280] group-hover/collapsible:text-[#1B1F27]',
+              ? 'text-glaze-periwinkle-700'
+              : 'text-glaze-n600 group-hover/collapsible:text-glaze-n900',
           )}
         >
           {icon}
@@ -1081,7 +1081,7 @@ export function SidebarMenuCollapsible({
         <CaretDown
           size={13}
           weight="bold"
-          className="shrink-0 text-[#8A90A0] transition-transform duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] group-data-panel-open/collapsible:rotate-180"
+          className="shrink-0 text-glaze-n500 transition-transform duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] group-data-panel-open/collapsible:rotate-180"
         />
       </BaseCollapsible.Trigger>
       <BaseCollapsible.Panel className="h-(--collapsible-panel-height) overflow-hidden transition-[height,opacity] duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] data-ending-style:h-0 data-ending-style:opacity-0 data-starting-style:h-0 data-starting-style:opacity-0">
@@ -1107,8 +1107,8 @@ export function SidebarMenuSkeleton({
       data-sidebar="menu-skeleton"
       className={cn('flex h-9.5 items-center gap-2.5 px-3', className)}
     >
-      {showIcon && <span className="h-4.5 w-4.5 shrink-0 animate-pulse rounded-full bg-[#EEF0F3]" />}
-      <span className="h-3.5 w-3/4 animate-pulse rounded-full bg-[#EEF0F3]" />
+      {showIcon && <span className="h-4.5 w-4.5 shrink-0 animate-pulse rounded-full bg-glaze-n150" />}
+      <span className="h-3.5 w-3/4 animate-pulse rounded-full bg-glaze-n150" />
     </div>
   )
 }

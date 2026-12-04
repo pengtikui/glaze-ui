@@ -144,7 +144,7 @@ export function AiConfirmation({
       </div>
 
       {command && (
-        <pre className="m-0 overflow-x-auto rounded-item bg-white/85 px-3 py-2 font-glaze-mono text-[12px] text-[#1B1F27]">
+        <pre className="m-0 overflow-x-auto rounded-item glaze-glass-85 px-3 py-2 font-glaze-mono text-[12px] text-glaze-n900">
           <code>{command}</code>
         </pre>
       )}

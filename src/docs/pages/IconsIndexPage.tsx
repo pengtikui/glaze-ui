@@ -206,7 +206,7 @@ const IconGridCell = React.memo(function IconGridCell({
       : dark
         ? 'rgba(255, 255, 255, 0.11)'
         : surface === 'soft'
-          ? '#F6F7F9'
+          ? 'var(--glaze-n25)'
           : p[50]
 
   const accent = dark && surface === 'none' ? '#FFFFFF' : p[500]
@@ -221,11 +221,11 @@ const IconGridCell = React.memo(function IconGridCell({
         'group relative flex cursor-pointer flex-col items-center gap-2 rounded-[20px] px-2 py-3 text-center transition-colors',
         selected
           ? dark
-            ? 'bg-white/14 ring-2 ring-[#B5BAF6]/70'
-            : 'bg-[#F3F4FE] ring-2 ring-[#7B80EA]/60'
+            ? 'bg-white/14 ring-2 ring-glaze-periwinkle-300/70'
+            : 'bg-glaze-periwinkle-50 ring-2 ring-glaze-periwinkle-500/60'
           : dark
             ? 'hover:bg-white/7'
-            : 'hover:bg-[#F6F7F9]',
+            : 'hover:bg-glaze-n25',
       )}
     >
       {useLiveDuotone && iconData ? (
@@ -275,10 +275,10 @@ const IconGridCell = React.memo(function IconGridCell({
           selected
             ? dark
               ? 'font-bold text-white'
-              : 'font-bold text-[#262B7A]'
+              : 'font-bold text-glaze-periwinkle-900'
             : dark
               ? 'text-white/70'
-              : 'text-[#5B6170]',
+              : 'text-glaze-n700',
         )}
       >
         {item.name}
@@ -343,7 +343,7 @@ function InspectorDrawerContent({
             type="button"
             onClick={triggerReplay}
             title={item.style === 'duotone' ? '点击重放微动效' : undefined}
-            className="flex cursor-pointer flex-col items-center justify-center gap-2 rounded-inner bg-[#F6F7F9] py-4 transition-colors hover:bg-[#EEF0F4]"
+            className="flex cursor-pointer flex-col items-center justify-center gap-2 rounded-inner bg-glaze-n25 py-4 transition-colors hover:bg-glaze-n150"
           >
             {duotoneData ? (
               <GlazeIcon
@@ -352,10 +352,10 @@ function InspectorDrawerContent({
                 surface={surface}
                 size="xl"
                 hover={pulseHover ? true : undefined}
-                className={surface === 'soft' ? 'bg-white' : undefined}
+                className={surface === 'soft' ? 'bg-glaze-n0' : undefined}
               />
             ) : (
-              <span className="inline-flex h-20 w-20 items-center justify-center rounded-[22px] bg-white">
+              <span className="inline-flex h-20 w-20 items-center justify-center rounded-[22px] bg-glaze-n0">
                 <svg
                   viewBox={item.viewBox}
                   width={42}
@@ -376,14 +376,14 @@ function InspectorDrawerContent({
                 />
               </span>
             )}
-            <span className="text-[11px] font-medium text-[#6B7280]">浅色预览</span>
+            <span className="text-[11px] font-medium text-glaze-n600">浅色预览</span>
           </button>
 
           <button
             type="button"
             onClick={triggerReplay}
             title={item.style === 'duotone' ? '点击重放微动效' : undefined}
-            className="flex cursor-pointer flex-col items-center justify-center gap-2 rounded-inner bg-[#1B1F27] py-4 text-white transition-colors hover:bg-[#232833]"
+            className="flex cursor-pointer flex-col items-center justify-center gap-2 rounded-inner glaze-on-dark bg-glaze-ink py-4 text-white transition-colors hover:brightness-110"
           >
             {duotoneData ? (
               <GlazeIcon
@@ -421,11 +421,11 @@ function InspectorDrawerContent({
         </div>
 
         {/* Per-icon Hue Swatches & Size */}
-        <div className="flex flex-col justify-between gap-3 rounded-inner bg-[#F6F7F9] p-3.5">
+        <div className="flex flex-col justify-between gap-3 rounded-inner bg-glaze-n25 p-3.5">
           <div className="flex flex-col gap-2">
             <div className="flex items-center justify-between text-[12px]">
-              <span className="font-semibold text-[#5B6170]">色相 · {p.cn}</span>
-              <span className="font-glaze-mono text-[11px] text-[#6B7280]">
+              <span className="font-semibold text-glaze-n700">色相 · {p.cn}</span>
+              <span className="font-glaze-mono text-[11px] text-glaze-n600">
                 {p[300]} / {p[500]}
               </span>
             </div>
@@ -439,7 +439,7 @@ function InspectorDrawerContent({
                   aria-label={`切换色相为 ${h.cn}`}
                   className={cn(
                     'flex h-6 w-6 cursor-pointer items-center justify-center rounded-full transition-transform hover:scale-110',
-                    hue === h.id && 'ring-2 ring-[#1B1F27] ring-offset-2 ring-offset-[#F6F7F9]',
+                    hue === h.id && 'ring-2 ring-glaze-n900 ring-offset-2 ring-offset-glaze-n25',
                   )}
                   style={{
                     background: `linear-gradient(135deg, ${h[300]} 0%, ${h[500]} 100%)`,
@@ -449,8 +449,8 @@ function InspectorDrawerContent({
             </div>
           </div>
 
-          <div className="flex items-center justify-between border-t border-[#E8EBF0] pt-2.5">
-            <span className="text-[12px] font-semibold text-[#5B6170]">代码尺寸</span>
+          <div className="flex items-center justify-between border-t border-glaze-n100 pt-2.5">
+            <span className="text-[12px] font-semibold text-glaze-n700">代码尺寸</span>
             <div className="flex items-center gap-1">
               {(['sm', 'md', 'lg', 'xl'] as GlazeIconSize[]).map((sz) => (
                 <button
@@ -460,8 +460,8 @@ function InspectorDrawerContent({
                   className={cn(
                     'h-6 cursor-pointer rounded-full px-2.5 font-glaze-mono text-[11px] font-semibold uppercase transition-colors',
                     previewSize === sz
-                      ? 'bg-[#1B1F27] text-white'
-                      : 'bg-white text-[#5B6170] hover:bg-[#E8EBF0]',
+                      ? 'bg-glaze-inverse text-glaze-on-inverse'
+                      : 'bg-glaze-n0 text-glaze-n700 hover:bg-glaze-n100',
                   )}
                 >
                   {sz}
@@ -475,7 +475,7 @@ function InspectorDrawerContent({
       {/* Code Tabs + Snippet */}
       <div className="flex flex-col gap-2">
         <div className="flex items-center justify-between gap-2">
-          <div className="inline-flex rounded-full bg-[#F2F3F5] p-0.5">
+          <div className="inline-flex rounded-full bg-glaze-n50 p-0.5">
             {(
               [
                 ['jsx', 'JSX'],
@@ -490,8 +490,8 @@ function InspectorDrawerContent({
                 className={cn(
                   'h-7 cursor-pointer rounded-full px-3 text-[11px] font-semibold transition-colors',
                   codeTab === t
-                    ? 'bg-white text-[#123A5C]'
-                    : 'text-[#6B7280] hover:text-[#1B1F27]',
+                    ? 'bg-glaze-n0 text-glaze-sky-900'
+                    : 'text-glaze-n600 hover:text-glaze-n900',
                 )}
               >
                 {label}
@@ -504,7 +504,7 @@ function InspectorDrawerContent({
               {item.tags.slice(0, 5).map((tag) => (
                 <span
                   key={tag}
-                  className="rounded-full bg-[#F6F7F9] px-2 py-0.5 font-glaze-mono text-[10.5px] text-[#6B7280]"
+                  className="rounded-full bg-glaze-n25 px-2 py-0.5 font-glaze-mono text-[10.5px] text-glaze-n600"
                 >
                   {tag}
                 </span>
@@ -513,7 +513,7 @@ function InspectorDrawerContent({
           )}
         </div>
 
-        <pre className="m-0 max-h-36 overflow-auto rounded-inner bg-[#1B1F27] p-3.5 font-glaze-mono text-[12px] leading-relaxed text-[#E8EBF0]">
+        <pre className="m-0 max-h-36 overflow-auto rounded-inner glaze-on-dark bg-glaze-ink p-3.5 font-glaze-mono text-[12px] leading-relaxed text-glaze-n100">
           <code>{snippet}</code>
         </pre>
       </div>
@@ -725,7 +725,7 @@ export function IconsIndexPage({ hideHeader = false }: { hideHeader?: boolean } 
     : 'sky'
 
   return (
-    <div className="min-h-screen bg-[#F2F4F8] text-[#1B1F27]">
+    <div className="min-h-screen bg-glaze-canvas text-glaze-n900">
       {!hideHeader && <SiteHeader />}
 
       <main className="mx-auto flex max-w-[1440px] flex-col gap-5 px-4 pt-8 pb-24 sm:px-6">
@@ -733,15 +733,15 @@ export function IconsIndexPage({ hideHeader = false }: { hideHeader?: boolean } 
         <header className="flex flex-wrap items-end justify-between gap-4">
           <div className="flex flex-col gap-1.5">
             <div className="flex flex-wrap items-baseline gap-3">
-              <h1 className="m-0 font-glaze-display text-[34px] leading-10 font-extrabold tracking-[-0.02em] text-[#123A5C]">
+              <h1 className="m-0 font-glaze-display text-[34px] leading-10 font-extrabold tracking-[-0.02em] text-glaze-sky-900">
                 图标
               </h1>
-              <span className="font-glaze-mono text-[13px] font-semibold text-[#6B7280] tabular-nums">
+              <span className="font-glaze-mono text-[13px] font-semibold text-glaze-n600 tabular-nums">
                 {filtered.length} / {meta?.counts.total.toLocaleString() ?? '5,345'}
               </span>
               <a
                 href="/docs/icons"
-                className="inline-flex items-center gap-1 rounded-full bg-white px-3 py-1 text-[12px] font-semibold text-[#4A4FB8] no-underline transition-colors hover:bg-[#E4E6FD]"
+                className="inline-flex items-center gap-1 rounded-full bg-glaze-n0 px-3 py-1 text-[12px] font-semibold text-glaze-periwinkle-700 no-underline transition-colors hover:bg-glaze-periwinkle-100"
               >
                 使用规范
                 <ArrowRight size={12} weight="bold" />
@@ -749,17 +749,17 @@ export function IconsIndexPage({ hideHeader = false }: { hideHeader?: boolean } 
               <button
                 type="button"
                 onClick={copyCli}
-                className="hidden cursor-pointer items-center gap-1.5 rounded-full bg-white px-3 py-1 font-glaze-mono text-[11.5px] font-medium text-[#5B6170] transition-colors hover:bg-[#E8EBF0] hover:text-[#1B1F27] md:inline-flex"
+                className="hidden cursor-pointer items-center gap-1.5 rounded-full bg-glaze-n0 px-3 py-1 font-glaze-mono text-[11.5px] font-medium text-glaze-n700 transition-colors hover:bg-glaze-n100 hover:text-glaze-n900 md:inline-flex"
               >
                 {cliCopied ? (
-                  <Check size={12} weight="bold" className="text-[#49A851]" />
+                  <Check size={12} weight="bold" className="text-glaze-mint-500" />
                 ) : (
                   <TerminalWindow size={13} />
                 )}
                 npx shadcn@latest add @glaze/glaze-icon
               </button>
             </div>
-            <p className="m-0 text-[13.5px] text-[#5B6170]">
+            <p className="m-0 text-[13.5px] text-glaze-n700">
               全量 Kubai Icons（MIT）适配 Glaze 9 组色板；点击查看详情与复制代码，双击直接复制 JSX。
             </p>
           </div>
@@ -768,7 +768,7 @@ export function IconsIndexPage({ hideHeader = false }: { hideHeader?: boolean } 
             size="sm"
             value={style}
             onValueChange={(v) => setStyle(v as KubaiStyle)}
-            listClassName="bg-[#E6E9F0]"
+            listClassName="bg-glaze-n100"
             ariaLabel="Kubai 图标风格"
             options={[
               { value: 'duotone', label: '双色面性', badge: meta?.counts.duotone ?? 802 },
@@ -779,8 +779,8 @@ export function IconsIndexPage({ hideHeader = false }: { hideHeader?: boolean } 
         </header>
 
         {/* Sticky Control Toolbar */}
-        <div className="sticky top-15 z-30 -mx-4 bg-[#F2F4F8]/95 px-4 py-2.5 sm:-mx-6 sm:px-6">
-          <div className="flex flex-wrap items-center justify-between gap-2.5 rounded-[22px] bg-white px-3.5 py-2.5">
+        <div className="sticky top-15 z-30 -mx-4 bg-glaze-canvas/95 px-4 py-2.5 sm:-mx-6 sm:px-6">
+          <div className="flex flex-wrap items-center justify-between gap-2.5 rounded-[22px] bg-glaze-n0 px-3.5 py-2.5">
             {/* Search */}
             <div className="w-full sm:w-64">
               <Input
@@ -796,12 +796,12 @@ export function IconsIndexPage({ hideHeader = false }: { hideHeader?: boolean } 
                       type="button"
                       aria-label="清空搜索"
                       onClick={() => setQuery('')}
-                      className="cursor-pointer text-[#8A90A0] hover:text-[#1B1F27]"
+                      className="cursor-pointer text-glaze-n500 hover:text-glaze-n900"
                     >
                       <X size={13} />
                     </button>
                   ) : (
-                    <kbd className="hidden rounded bg-[#E8EBF0] px-1.5 py-0.5 font-glaze-mono text-[10px] font-semibold text-[#5B6170] sm:inline">
+                    <kbd className="hidden rounded bg-glaze-n100 px-1.5 py-0.5 font-glaze-mono text-[10px] font-semibold text-glaze-n700 sm:inline">
                       /
                     </kbd>
                   )
@@ -821,8 +821,8 @@ export function IconsIndexPage({ hideHeader = false }: { hideHeader?: boolean } 
                 className={cn(
                   'inline-flex h-7 cursor-pointer items-center gap-1 rounded-full px-2.5 text-[11.5px] font-semibold transition-colors',
                   hueMode === 'semantic'
-                    ? 'bg-[#1B1F27] text-white'
-                    : 'bg-[#F6F7F9] text-[#5B6170] hover:bg-[#ECEEF2]',
+                    ? 'bg-glaze-inverse text-glaze-on-inverse'
+                    : 'bg-glaze-n25 text-glaze-n700 hover:bg-glaze-n100',
                 )}
               >
                 <Sparkle size={12} weight="fill" />
@@ -840,7 +840,7 @@ export function IconsIndexPage({ hideHeader = false }: { hideHeader?: boolean } 
                   aria-label={`全部切换为${h.cn}`}
                   className={cn(
                     'h-5 w-5 cursor-pointer rounded-full transition-transform hover:scale-115',
-                    hueMode === h.id && 'ring-2 ring-[#1B1F27] ring-offset-2 ring-offset-white',
+                    hueMode === h.id && 'ring-2 ring-glaze-n900 ring-offset-2 ring-offset-white',
                   )}
                   style={{
                     background: `linear-gradient(135deg, ${h[300]} 0%, ${h[500]} 100%)`,
@@ -851,7 +851,7 @@ export function IconsIndexPage({ hideHeader = false }: { hideHeader?: boolean } 
 
             {/* Surface, Size, Dark, Motion */}
             <div className="flex flex-wrap items-center gap-1.5">
-              <div className="inline-flex rounded-full bg-[#F6F7F9] p-0.5">
+              <div className="inline-flex rounded-full bg-glaze-n25 p-0.5">
                 {(
                   [
                     ['soft', '柔灰'],
@@ -867,8 +867,8 @@ export function IconsIndexPage({ hideHeader = false }: { hideHeader?: boolean } 
                     className={cn(
                       'h-7 cursor-pointer rounded-full px-2.5 text-[11.5px] font-semibold transition-colors',
                       surface === v
-                        ? 'bg-[#123A5C] text-white'
-                        : 'text-[#5B6170] hover:text-[#1B1F27]',
+                        ? 'bg-glaze-sky-900 text-glaze-on-inverse'
+                        : 'text-glaze-n700 hover:text-glaze-n900',
                     )}
                   >
                     {lbl}
@@ -876,7 +876,7 @@ export function IconsIndexPage({ hideHeader = false }: { hideHeader?: boolean } 
                 ))}
               </div>
 
-              <div className="hidden rounded-full bg-[#F6F7F9] p-0.5 sm:inline-flex">
+              <div className="hidden rounded-full bg-glaze-n25 p-0.5 sm:inline-flex">
                 {([24, 32, 40] as const).map((px) => (
                   <button
                     key={px}
@@ -885,8 +885,8 @@ export function IconsIndexPage({ hideHeader = false }: { hideHeader?: boolean } 
                     className={cn(
                       'h-7 cursor-pointer rounded-full px-2 font-glaze-mono text-[11px] font-semibold transition-colors',
                       iconPx === px
-                        ? 'bg-white text-[#123A5C]'
-                        : 'text-[#6B7280] hover:text-[#1B1F27]',
+                        ? 'bg-glaze-n0 text-glaze-sky-900'
+                        : 'text-glaze-n600 hover:text-glaze-n900',
                     )}
                   >
                     {px}
@@ -902,8 +902,8 @@ export function IconsIndexPage({ hideHeader = false }: { hideHeader?: boolean } 
                 className={cn(
                   'inline-flex h-8 w-8 cursor-pointer items-center justify-center rounded-full transition-colors',
                   darkCard
-                    ? 'bg-[#1B1F27] text-white'
-                    : 'bg-[#F6F7F9] text-[#5B6170] hover:bg-[#ECEEF2]',
+                    ? 'bg-glaze-inverse text-glaze-on-inverse'
+                    : 'bg-glaze-n25 text-glaze-n700 hover:bg-glaze-n100',
                 )}
               >
                 {darkCard ? <Moon size={14} weight="fill" /> : <Sun size={14} weight="fill" />}
@@ -916,8 +916,8 @@ export function IconsIndexPage({ hideHeader = false }: { hideHeader?: boolean } 
                   className={cn(
                     'h-8 cursor-pointer rounded-full px-3 text-[11.5px] font-semibold transition-colors',
                     motionEnabled
-                      ? 'bg-[#E2F5DA] text-[#2F6B28]'
-                      : 'bg-[#F6F7F9] text-[#5B6170]',
+                      ? 'bg-glaze-mint-100 text-glaze-mint-700'
+                      : 'bg-glaze-n25 text-glaze-n700',
                   )}
                 >
                   动效 {motionEnabled ? '开' : '关'}
@@ -935,7 +935,7 @@ export function IconsIndexPage({ hideHeader = false }: { hideHeader?: boolean } 
               onClick={() => setCategory('all')}
               className={cn(
                 'shrink-0 cursor-pointer rounded-full px-3 py-1.5 text-[12px] font-semibold',
-                category === 'all' ? 'bg-[#123A5C] text-white' : 'bg-white text-[#5B6170]',
+                category === 'all' ? 'bg-glaze-sky-900 text-glaze-on-inverse' : 'bg-glaze-n0 text-glaze-n700',
               )}
             >
               全部 ({items.length})
@@ -951,8 +951,8 @@ export function IconsIndexPage({ hideHeader = false }: { hideHeader?: boolean } 
                   className={cn(
                     'shrink-0 cursor-pointer rounded-full px-3 py-1.5 text-[12px] font-medium',
                     category === cat.id
-                      ? 'bg-[#123A5C] font-semibold text-white'
-                      : 'bg-white text-[#5B6170]',
+                      ? 'bg-glaze-sky-900 font-semibold text-glaze-on-inverse'
+                      : 'bg-glaze-n0 text-glaze-n700',
                   )}
                 >
                   {cat.cn} ({count})
@@ -966,15 +966,15 @@ export function IconsIndexPage({ hideHeader = false }: { hideHeader?: boolean } 
         <div className="flex items-start gap-5">
           {/* Left Sticky Category Rail (lg+) */}
           <aside className="docs-sidebar-scroll sticky top-[132px] hidden max-h-[calc(100vh-152px)] w-[204px] shrink-0 overflow-y-auto pr-1 lg:block">
-            <div className="flex flex-col gap-0.5 rounded-tile bg-white p-2.5">
+            <div className="flex flex-col gap-0.5 rounded-tile bg-glaze-n0 p-2.5">
               <button
                 type="button"
                 onClick={() => setCategory('all')}
                 className={cn(
                   'flex cursor-pointer items-center justify-between rounded-[14px] px-3 py-2 text-[13px] transition-colors',
                   category === 'all'
-                    ? 'bg-[#F3F4FE] font-bold text-[#262B7A]'
-                    : 'font-medium text-[#5B6170] hover:bg-[#F6F7F9] hover:text-[#1B1F27]',
+                    ? 'bg-glaze-periwinkle-50 font-bold text-glaze-periwinkle-900'
+                    : 'font-medium text-glaze-n700 hover:bg-glaze-n25 hover:text-glaze-n900',
                 )}
               >
                 <span>全部分类</span>
@@ -994,8 +994,8 @@ export function IconsIndexPage({ hideHeader = false }: { hideHeader?: boolean } 
                     className={cn(
                       'flex cursor-pointer items-center justify-between rounded-[14px] px-3 py-1.5 text-[13px] transition-colors',
                       active
-                        ? 'bg-[#F3F4FE] font-bold text-[#262B7A]'
-                        : 'font-medium text-[#5B6170] hover:bg-[#F6F7F9] hover:text-[#1B1F27]',
+                        ? 'bg-glaze-periwinkle-50 font-bold text-glaze-periwinkle-900'
+                        : 'font-medium text-glaze-n700 hover:bg-glaze-n25 hover:text-glaze-n900',
                     )}
                   >
                     <span className="truncate">{cat.cn}</span>
@@ -1012,17 +1012,17 @@ export function IconsIndexPage({ hideHeader = false }: { hideHeader?: boolean } 
           <section
             className={cn(
               'min-w-0 flex-1 rounded-tile p-4 transition-colors sm:p-5',
-              darkCard ? 'bg-[#1B1F27] text-white' : 'bg-white text-[#1B1F27]',
+              darkCard ? 'glaze-on-dark bg-glaze-ink text-white' : 'bg-glaze-n0 text-glaze-n900',
             )}
           >
             {error ? (
-              <div className="py-16 text-center text-[14px] text-[#A6360F]">{error}</div>
+              <div className="py-16 text-center text-[14px] text-glaze-coral-700">{error}</div>
             ) : loading ? (
               <div className="grid grid-cols-3 gap-2 sm:grid-cols-5 md:grid-cols-6 lg:grid-cols-7 xl:grid-cols-8 2xl:grid-cols-9">
                 {Array.from({ length: 45 }).map((_, i) => (
                   <div key={i} className="flex flex-col items-center gap-2 py-3">
-                    <div className="h-14 w-14 animate-pulse rounded-inner bg-[#F2F3F5]" />
-                    <div className="h-2.5 w-12 animate-pulse rounded-full bg-[#F2F3F5]" />
+                    <div className="h-14 w-14 animate-pulse rounded-inner bg-glaze-n50" />
+                    <div className="h-2.5 w-12 animate-pulse rounded-full bg-glaze-n50" />
                   </div>
                 ))}
               </div>

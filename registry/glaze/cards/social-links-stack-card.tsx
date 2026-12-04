@@ -2,7 +2,7 @@ import { ArrowUpRight, SealCheck } from '@phosphor-icons/react'
 import { Avatar } from '@/components/ui/avatar'
 import { Tile } from '@/components/ui/tile'
 import { getSocialPlatform, SocialPlatformBadge, type SocialPlatformId } from '@/lib/social'
-import { HUE_PALETTES, TILE_THEMES, type Hue, type TileTone } from '@/lib/tokens'
+import { HUE_PALETTES, TILE_THEMES, type Hue, type TileTone, glass } from '@/lib/tokens'
 
 export interface SocialLinksStackItem {
   id: string
@@ -56,15 +56,15 @@ export function SocialLinksStackCard({
 
   const itemBg = theme.dark
     ? 'rgba(255,255,255,0.1)'
-    : theme.bg === '#FFFFFF'
-      ? '#F6F7F9'
-      : 'rgba(255,255,255,0.72)'
+    : theme.id === 'white'
+      ? 'var(--glaze-n25)'
+      : glass(0.72)
 
   const badgeBg = theme.dark
     ? 'rgba(255,255,255,0.16)'
-    : theme.bg === '#FFFFFF'
-      ? '#FFFFFF'
-      : 'rgba(255,255,255,0.82)'
+    : theme.id === 'white'
+      ? 'var(--glaze-n0)'
+      : glass(0.82)
 
   return (
     <Tile size="t" tone={tone} className="justify-between gap-4">

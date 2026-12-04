@@ -75,7 +75,7 @@ export function TopologyMapCard({
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div className="flex min-w-0 flex-col gap-1">
           <div className="flex flex-wrap items-center gap-2">
-            <h3 className="m-0 font-glaze-display text-[20px] leading-6.5 font-extrabold text-[#1B1F27]">
+            <h3 className="m-0 font-glaze-display text-[20px] leading-6.5 font-extrabold text-glaze-n900">
               {title}
             </h3>
             <HueTag hue={tagHue} size="xs">
@@ -85,12 +85,12 @@ export function TopologyMapCard({
               {statusLabel}
             </StatusPill>
           </div>
-          {subtitle && <p className="m-0 text-[13px] text-[#6B7280]">{subtitle}</p>}
+          {subtitle && <p className="m-0 text-[13px] text-glaze-n600">{subtitle}</p>}
         </div>
 
         <div className="flex items-center gap-2">
           {selectedLabel && (
-            <span className="inline-flex items-center gap-1.5 rounded-full bg-[#F3F4FE] px-3 py-1 text-[12px] font-semibold text-[#4A4FB8]">
+            <span className="inline-flex items-center gap-1.5 rounded-full bg-glaze-periwinkle-50 px-3 py-1 text-[12px] font-semibold text-glaze-periwinkle-700">
               <Pulse size={13} weight="bold" />
               <span>已追踪：{selectedLabel}</span>
             </span>

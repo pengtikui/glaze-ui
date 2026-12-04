@@ -11,19 +11,19 @@ import { SEMANTIC_TOKENS, type Status } from '@/lib/tokens'
 import { useTopologyView, type TopologyFlowEdge } from '@/lib/topology'
 
 const EDGE_STROKE_BY_STATUS: Record<Status, string> = {
-  normal: '#94A3B8',
-  info: '#4A9BD8',
-  warning: '#E3A33B',
-  error: '#E5603B',
-  disabled: '#CDD3DD',
+  normal: 'var(--glaze-n500)',
+  info: 'var(--glaze-sky-500)',
+  warning: 'var(--glaze-peach-500)',
+  error: 'var(--glaze-coral-500)',
+  disabled: 'var(--glaze-n300)',
 }
 
 const EDGE_ACTIVE_STROKE_BY_STATUS: Record<Status, string> = {
-  normal: '#7B80EA',
-  info: '#4A9BD8',
-  warning: '#E3A33B',
-  error: '#E5603B',
-  disabled: '#8A90A0',
+  normal: 'var(--glaze-periwinkle-500)',
+  info: 'var(--glaze-sky-500)',
+  warning: 'var(--glaze-peach-500)',
+  error: 'var(--glaze-coral-500)',
+  disabled: 'var(--glaze-n500)',
 }
 
 export type TopologyEdgeProps = EdgeProps<TopologyFlowEdge>
@@ -122,7 +122,7 @@ export const TopologyEdge = React.memo(function TopologyEdge({
         <path
           d={edgePath}
           fill="none"
-          stroke={isFault ? '#E5603B' : isWarn ? '#E3A33B' : isSelected || isHighlighted ? '#7B80EA' : '#4A9BD8'}
+          stroke={isFault ? 'var(--glaze-coral-500)' : isWarn ? 'var(--glaze-peach-500)' : isSelected || isHighlighted ? 'var(--glaze-periwinkle-500)' : 'var(--glaze-sky-500)'}
           strokeWidth={strokeWidth}
           strokeDasharray="6 18"
           strokeLinecap="round"
@@ -154,19 +154,19 @@ export const TopologyEdge = React.memo(function TopologyEdge({
             style={{
               transform: `translate(-50%, -50%) translate(${labelX}px, ${labelY}px)`,
               backgroundColor: isFault
-                ? '#FDE5DC'
+                ? 'var(--glaze-coral-100)'
                 : isWarn
-                  ? '#FBEBD4'
+                  ? 'var(--glaze-peach-100)'
                   : isSelected
-                    ? '#E4E6FD'
-                    : '#FFFFFF',
+                    ? 'var(--glaze-periwinkle-100)'
+                    : 'var(--glaze-n0)',
               color: isFault
-                ? '#A6360F'
+                ? 'var(--glaze-coral-700)'
                 : isWarn
-                  ? '#8A4B12'
+                  ? 'var(--glaze-peach-700)'
                   : isSelected
-                    ? '#262B7A'
-                    : '#5B6170',
+                    ? 'var(--glaze-periwinkle-900)'
+                    : 'var(--glaze-n700)',
               boxShadow: isSelected
                 ? `0 0 0 1.5px ${EDGE_ACTIVE_STROKE_BY_STATUS[effectiveStatus]}`
                 : '0 1px 3px rgba(18, 58, 92, 0.08)',

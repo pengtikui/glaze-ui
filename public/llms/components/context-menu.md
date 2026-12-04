@@ -102,16 +102,16 @@ export function ContextMenu({
             {items.map((item) => (
               <React.Fragment key={item.id}>
                 {item.separatorBefore && (
-                  <BaseContextMenu.Separator className="my-1 h-px bg-[#EEF0F3]" />
+                  <BaseContextMenu.Separator className="my-1 h-px bg-glaze-n150" />
                 )}
                 {item.checked !== undefined ? (
                   <BaseContextMenu.CheckboxItem
                     checked={item.checked}
                     onCheckedChange={() => item.onSelect?.()}
-                    className="flex cursor-pointer items-center justify-between gap-3 rounded-item px-3 py-2 text-[13px] font-medium text-[#1B1F27] select-none outline-none transition-colors duration-150 ease-[cubic-bezier(0.2,0,0,1)] data-highlighted:bg-[#F2F3F5]"
+                    className="flex cursor-pointer items-center justify-between gap-3 rounded-item px-3 py-2 text-[13px] font-medium text-glaze-n900 select-none outline-none transition-colors duration-150 ease-[cubic-bezier(0.2,0,0,1)] data-highlighted:bg-glaze-n50"
                   >
                     <span className="flex items-center gap-2">
-                      <span className="inline-flex h-4 w-4 items-center justify-center text-[#4A4FB8]">
+                      <span className="inline-flex h-4 w-4 items-center justify-center text-glaze-periwinkle-700">
                         <BaseContextMenu.CheckboxItemIndicator>
                           <Check size={14} weight="bold" />
                         </BaseContextMenu.CheckboxItemIndicator>
@@ -119,7 +119,7 @@ export function ContextMenu({
                       {item.label}
                     </span>
                     {item.shortcut && (
-                      <span className="font-glaze-mono text-[11px] text-[#8A90A0]">
+                      <span className="font-glaze-mono text-[11px] text-glaze-n500">
                         {item.shortcut}
                       </span>
                     )}
@@ -130,8 +130,8 @@ export function ContextMenu({
                     className={cn(
                       'flex cursor-pointer items-center justify-between gap-3 rounded-item px-3 py-2 text-[13px] font-medium select-none outline-none transition-colors duration-150 ease-[cubic-bezier(0.2,0,0,1)]',
                       item.danger
-                        ? 'text-[#A6360F] data-highlighted:bg-[#FDE5DC]'
-                        : 'text-[#1B1F27] data-highlighted:bg-[#F2F3F5]',
+                        ? 'text-glaze-coral-700 data-highlighted:bg-glaze-coral-100'
+                        : 'text-glaze-n900 data-highlighted:bg-glaze-n50',
                     )}
                   >
                     <span className="flex items-center gap-2">
@@ -139,7 +139,7 @@ export function ContextMenu({
                       {item.label}
                     </span>
                     {item.shortcut && (
-                      <span className="font-glaze-mono text-[11px] text-[#8A90A0]">
+                      <span className="font-glaze-mono text-[11px] text-glaze-n500">
                         {item.shortcut}
                       </span>
                     )}

@@ -58,7 +58,7 @@ export function PagesIndexPage({ hideHeader = false }: { hideHeader?: boolean } 
   }
 
   return (
-    <div className="min-h-screen bg-[#F2F4F8] text-[#1B1F27]">
+    <div className="min-h-screen bg-glaze-canvas text-glaze-n900">
       {!hideHeader && <SiteHeader />}
 
       <main className="mx-auto flex max-w-[1360px] flex-col gap-7 px-4 pt-9 pb-24 sm:px-6">
@@ -66,14 +66,14 @@ export function PagesIndexPage({ hideHeader = false }: { hideHeader?: boolean } 
           <div className="flex flex-wrap items-end justify-between gap-4">
             <div className="flex flex-col gap-1">
               <div className="flex items-baseline gap-3">
-                <h1 className="m-0 font-glaze-display text-[34px] leading-10 font-extrabold tracking-[-0.02em] text-[#123A5C]">
+                <h1 className="m-0 font-glaze-display text-[34px] leading-10 font-extrabold tracking-[-0.02em] text-glaze-sky-900">
                   页面
                 </h1>
-                <span className="text-[14px] text-[#6B7280]">
+                <span className="text-[14px] text-glaze-n600">
                   {filtered.length} / {PAGES_LIST.length} 个完整业务页面
                 </span>
               </div>
-              <p className="m-0 text-[13.5px] text-[#5B6170]">
+              <p className="m-0 text-[13.5px] text-glaze-n700">
                 新窗口全屏体验，或直接复制 CLI 命令安装。
               </p>
             </div>
@@ -98,8 +98,8 @@ export function PagesIndexPage({ hideHeader = false }: { hideHeader?: boolean } 
                 className={cn(
                   'cursor-pointer rounded-full px-3.5 py-1.5 text-[12px] font-semibold transition-colors',
                   category === cat.id
-                    ? 'bg-[#123A5C] text-white'
-                    : 'bg-white text-[#5B6170] hover:bg-[#E8EBF0] hover:text-[#1B1F27]',
+                    ? 'bg-glaze-sky-900 text-glaze-on-inverse'
+                    : 'bg-glaze-n0 text-glaze-n700 hover:bg-glaze-n100 hover:text-glaze-n900',
                 )}
               >
                 {cat.title}
@@ -109,11 +109,11 @@ export function PagesIndexPage({ hideHeader = false }: { hideHeader?: boolean } 
         </header>
 
         {filtered.length === 0 ? (
-          <div className="flex flex-col items-center justify-center gap-2 rounded-tile bg-white py-16 text-center">
-            <span className="font-glaze-display text-[17px] font-extrabold text-[#123A5C]">
+          <div className="flex flex-col items-center justify-center gap-2 rounded-tile bg-glaze-n0 py-16 text-center">
+            <span className="font-glaze-display text-[17px] font-extrabold text-glaze-sky-900">
               未找到匹配的页面
             </span>
-            <span className="text-[13px] text-[#6B7280]">
+            <span className="text-[13px] text-glaze-n600">
               尝试更换搜索关键词或切换顶部分类筛选
             </span>
           </div>
@@ -128,7 +128,7 @@ export function PagesIndexPage({ hideHeader = false }: { hideHeader?: boolean } 
               return (
                 <article
                   key={page.slug}
-                  className="group flex flex-col justify-between gap-4 rounded-tile bg-white p-6 transition-transform duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-0.5"
+                  className="group flex flex-col justify-between gap-4 rounded-tile bg-glaze-n0 p-6 transition-transform duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-0.5"
                 >
                   <div className="flex flex-col gap-3.5">
                     <div className="flex items-center justify-between gap-2">
@@ -139,7 +139,7 @@ export function PagesIndexPage({ hideHeader = false }: { hideHeader?: boolean } 
                         >
                           {page.index} · {page.badge}
                         </span>
-                        <span className="truncate text-[11.5px] font-semibold text-[#8A90A0]">
+                        <span className="truncate text-[11.5px] font-semibold text-glaze-n500">
                           {CATEGORY_LABEL[page.category] ?? page.category}
                         </span>
                       </div>
@@ -149,7 +149,7 @@ export function PagesIndexPage({ hideHeader = false }: { hideHeader?: boolean } 
                         onClick={() => setInspectPage(page)}
                         title="查看安装与依赖详情"
                         aria-label={`查看 ${page.title} 安装与依赖详情`}
-                        className="inline-flex h-8 w-8 shrink-0 cursor-pointer items-center justify-center rounded-full bg-[#F6F7F9] text-[#5B6170] transition-colors hover:bg-[#E4E6FD] hover:text-[#262B7A]"
+                        className="inline-flex h-8 w-8 shrink-0 cursor-pointer items-center justify-center rounded-full bg-glaze-n25 text-glaze-n700 transition-colors hover:bg-glaze-periwinkle-100 hover:text-glaze-periwinkle-900"
                       >
                         <Info size={15} weight="bold" />
                       </button>
@@ -162,14 +162,14 @@ export function PagesIndexPage({ hideHeader = false }: { hideHeader?: boolean } 
                         rel="noopener noreferrer"
                         className="inline-flex items-baseline gap-2 no-underline"
                       >
-                        <h2 className="m-0 font-glaze-display text-[19px] leading-snug font-extrabold text-[#123A5C] transition-colors group-hover:text-[#4A4FB8]">
+                        <h2 className="m-0 font-glaze-display text-[19px] leading-snug font-extrabold text-glaze-sky-900 transition-colors group-hover:text-glaze-periwinkle-700">
                           {page.title}
                         </h2>
                       </a>
-                      <span className="font-glaze-mono text-[11.5px] font-medium text-[#8A90A0]">
+                      <span className="font-glaze-mono text-[11.5px] font-medium text-glaze-n500">
                         {page.enTitle}
                       </span>
-                      <p className="m-0 mt-0.5 line-clamp-2 text-[13px] leading-relaxed text-[#5B6170]">
+                      <p className="m-0 mt-0.5 line-clamp-2 text-[13px] leading-relaxed text-glaze-n700">
                         {page.description}
                       </p>
                     </div>
@@ -179,7 +179,7 @@ export function PagesIndexPage({ hideHeader = false }: { hideHeader?: boolean } 
                         {page.highlights.map((hl) => (
                           <span
                             key={hl}
-                            className="rounded-full bg-[#F6F7F9] px-2.5 py-1 text-[11.5px] font-medium text-[#5B6170]"
+                            className="rounded-full bg-glaze-n25 px-2.5 py-1 text-[11.5px] font-medium text-glaze-n700"
                           >
                             {hl}
                           </span>
@@ -193,11 +193,11 @@ export function PagesIndexPage({ hideHeader = false }: { hideHeader?: boolean } 
                       type="button"
                       onClick={() => copyCli(page)}
                       title="点击复制安装命令"
-                      className="flex h-10 w-full cursor-pointer items-center justify-between gap-2 rounded-full bg-[#F6F7F9] px-3.5 text-left transition-colors hover:bg-[#EEF0F4]"
+                      className="flex h-10 w-full cursor-pointer items-center justify-between gap-2 rounded-full bg-glaze-n25 px-3.5 text-left transition-colors hover:bg-glaze-n150"
                     >
                       <span className="flex min-w-0 items-center gap-2">
-                        <TerminalWindow size={14} className="shrink-0 text-[#8A90A0]" />
-                        <code className="truncate font-glaze-mono text-[11.5px] font-medium text-[#1B1F27]">
+                        <TerminalWindow size={14} className="shrink-0 text-glaze-n500" />
+                        <code className="truncate font-glaze-mono text-[11.5px] font-medium text-glaze-n900">
                           {cliText}
                         </code>
                       </span>
@@ -205,8 +205,8 @@ export function PagesIndexPage({ hideHeader = false }: { hideHeader?: boolean } 
                         className={cn(
                           'inline-flex shrink-0 items-center gap-1 rounded-full px-2 py-0.5 text-[11px] font-semibold',
                           copied
-                            ? 'bg-[#E2F5DA] text-[#2F6B28]'
-                            : 'bg-white text-[#5B6170]',
+                            ? 'bg-glaze-mint-100 text-glaze-mint-700'
+                            : 'bg-glaze-n0 text-glaze-n700',
                         )}
                       >
                         {copied ? <Check size={12} weight="bold" /> : <Copy size={12} />}
@@ -218,7 +218,7 @@ export function PagesIndexPage({ hideHeader = false }: { hideHeader?: boolean } 
                       href={standaloneUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex h-10 w-full items-center justify-center gap-1.5 rounded-full bg-[#123A5C] px-4 text-[13px] font-semibold text-white no-underline transition-colors hover:bg-[#194A73]"
+                      className="inline-flex h-10 w-full items-center justify-center gap-1.5 rounded-full bg-glaze-sky-900 px-4 text-[13px] font-semibold text-glaze-on-inverse no-underline transition-colors hover:brightness-110"
                     >
                       <span>打开页面</span>
                       <ArrowSquareOut size={14} weight="bold" />
@@ -240,25 +240,25 @@ export function PagesIndexPage({ hideHeader = false }: { hideHeader?: boolean } 
       >
         {inspectPage && (
           <div className="flex flex-col gap-5">
-            <p className="m-0 text-[13.5px] leading-relaxed text-[#5B6170]">
+            <p className="m-0 text-[13.5px] leading-relaxed text-glaze-n700">
               {inspectPage.description}
             </p>
 
             <div className="flex flex-col gap-2">
-              <span className="text-[12px] font-bold text-[#6B7280]">安装命令（支持切换包管理器）</span>
+              <span className="text-[12px] font-bold text-glaze-n600">安装命令（支持切换包管理器）</span>
               <CliCommand command={`shadcn@latest add @glaze/${inspectPage.registryName}`} />
             </div>
 
             {inspectPage.registryDependencies.length > 0 && (
               <div className="flex flex-col gap-2">
-                <span className="text-[12px] font-bold text-[#6B7280]">
+                <span className="text-[12px] font-bold text-glaze-n600">
                   包含的 Registry 依赖 ({inspectPage.registryDependencies.length})
                 </span>
-                <div className="flex max-h-36 flex-wrap gap-1.5 overflow-y-auto rounded-inner bg-[#F6F7F9] p-3">
+                <div className="flex max-h-36 flex-wrap gap-1.5 overflow-y-auto rounded-inner bg-glaze-n25 p-3">
                   {inspectPage.registryDependencies.map((dep) => (
                     <code
                       key={dep}
-                      className="rounded-full bg-white px-2.5 py-0.5 font-glaze-mono text-[11px] font-semibold text-[#123A5C]"
+                      className="rounded-full bg-glaze-n0 px-2.5 py-0.5 font-glaze-mono text-[11px] font-semibold text-glaze-sky-900"
                     >
                       {dep}
                     </code>
@@ -267,12 +267,12 @@ export function PagesIndexPage({ hideHeader = false }: { hideHeader?: boolean } 
               </div>
             )}
 
-            <div className="flex flex-wrap items-center justify-between gap-2 border-t border-[#EEF0F3] pt-4">
+            <div className="flex flex-wrap items-center justify-between gap-2 border-t border-glaze-n150 pt-4">
               <a
                 href={`/r/${inspectPage.registryName}.json`}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="text-[12.5px] font-semibold text-[#4A4FB8] no-underline hover:underline"
+                className="text-[12.5px] font-semibold text-glaze-periwinkle-700 no-underline hover:underline"
               >
                 查看 Registry JSON ↗
               </a>

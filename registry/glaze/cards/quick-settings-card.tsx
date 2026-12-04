@@ -24,8 +24,8 @@ export function QuickSettingsCard({
         {settings.map((s) => (
           <div key={s.id} className="flex items-center justify-between gap-3">
             <div className="min-w-0">
-              <div className="truncate text-[13px] font-bold text-[#1B1F27]">{s.label}</div>
-              <div className="truncate text-[11px] text-[#6B7280]">{s.desc}</div>
+              <div className="truncate text-[13px] font-bold text-glaze-n900">{s.label}</div>
+              <div className="truncate text-[11px] text-glaze-n600">{s.desc}</div>
             </div>
             <Switch
               size="sm"

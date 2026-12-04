@@ -39,7 +39,7 @@ export function SignalStrengthCard({
               className="w-2 rounded-full"
               style={{
                 height: h,
-                backgroundColor: i < bars ? '#49A851' : theme.track,
+                backgroundColor: i < bars ? 'var(--glaze-mint-500)' : theme.track,
               }}
             />
           ))}

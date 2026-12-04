@@ -132,7 +132,7 @@ export function AiPlan({
       defaultOpen={defaultOpen}
       open={open}
       onOpenChange={onOpenChange}
-      className={cn('w-full rounded-inner bg-[#F6F7F9] p-4', className)}
+      className={cn('w-full rounded-inner bg-glaze-n25 p-4', className)}
     >
       {children}
     </BaseCollapsible.Root>
@@ -175,14 +175,14 @@ export function AiPlanHeader({
           <div className="min-w-0">
             <div
               className={cn(
-                'truncate font-glaze-display text-[14px] font-extrabold text-[#1B1F27]',
+                'truncate font-glaze-display text-[14px] font-extrabold text-glaze-n900',
                 streaming && 'animate-glaze-shimmer',
               )}
             >
               {title}
             </div>
             {description && (
-              <div className="truncate text-[12px] text-[#6B7280]">{description}</div>
+              <div className="truncate text-[12px] text-glaze-n600">{description}</div>
             )}
           </div>
         </div>
@@ -198,7 +198,7 @@ export function AiPlanHeader({
           <CaretDown
             size={14}
             weight="bold"
-            className="text-[#8A90A0] transition-[rotate] duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] group-data-panel-open:rotate-180"
+            className="text-glaze-n500 transition-[rotate] duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] group-data-panel-open:rotate-180"
           />
         </div>
       </BaseCollapsible.Trigger>
@@ -248,9 +248,9 @@ export function AiPlanStep({
     ) : status === 'error' ? (
       <WarningCircle size={15} weight="fill" style={{ color: SEMANTIC_TOKENS.error.dot }} />
     ) : status === 'skipped' ? (
-      <MinusCircle size={15} weight="fill" className="text-[#CDD3DD]" />
+      <MinusCircle size={15} weight="fill" className="text-glaze-n300" />
     ) : (
-      <Circle size={14} weight="bold" className="text-[#CDD3DD]" />
+      <Circle size={14} weight="bold" className="text-glaze-n300" />
     )
 
   return (
@@ -258,7 +258,7 @@ export function AiPlanStep({
       data-status={status}
       className={cn(
         'flex items-start gap-2.5 rounded-item px-3 py-2 transition-colors',
-        status === 'running' ? 'bg-white' : 'bg-transparent',
+        status === 'running' ? 'bg-glaze-n0' : 'bg-transparent',
         status === 'skipped' && 'opacity-55',
         className,
       )}
@@ -271,18 +271,18 @@ export function AiPlanStep({
             className={cn(
               'text-[13px] font-semibold',
               status === 'done'
-                ? 'text-[#5B6170] line-through decoration-[#CDD3DD]'
-                : 'text-[#1B1F27]',
-              status === 'running' && 'text-[#262B7A]',
+                ? 'text-glaze-n700 line-through decoration-glaze-n300'
+                : 'text-glaze-n900',
+              status === 'running' && 'text-glaze-periwinkle-900',
             )}
           >
             {title}
           </span>
           {duration && (
-            <span className="shrink-0 font-glaze-mono text-[11px] text-[#8A90A0]">{duration}</span>
+            <span className="shrink-0 font-glaze-mono text-[11px] text-glaze-n500">{duration}</span>
           )}
         </div>
-        {detail && <div className="mt-0.5 text-[12px] text-[#6B7280]">{detail}</div>}
+        {detail && <div className="mt-0.5 text-[12px] text-glaze-n600">{detail}</div>}
       </div>
     </div>
   )

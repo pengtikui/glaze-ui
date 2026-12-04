@@ -10,7 +10,7 @@ export function Toolbar({
   return (
     <BaseToolbar.Root
       className={cn(
-        'inline-flex flex-wrap items-center gap-1 rounded-full bg-[#F2F3F5] p-1.5',
+        'inline-flex flex-wrap items-center gap-1 rounded-full bg-glaze-n50 p-1.5',
         className,
       )}
       {...props}
@@ -31,9 +31,9 @@ export function ToolbarButton({
         'inline-flex h-8 cursor-pointer items-center justify-center gap-1.5 rounded-full px-3 text-[13px] font-semibold outline-none',
         PRESS_CLASS,
         active
-          ? 'bg-[#1B1F27] text-white'
-          : 'text-[#5B6170] hover:bg-white hover:text-[#1B1F27]',
-        'focus-visible:ring-2 focus-visible:ring-[#7B80EA]',
+          ? 'bg-glaze-inverse text-glaze-on-inverse'
+          : 'text-glaze-n700 hover:bg-glaze-raised hover:text-glaze-n900',
+        'focus-visible:ring-2 focus-visible:ring-glaze-periwinkle-500',
         'data-disabled:pointer-events-none data-disabled:opacity-40',
         className,
       )}
@@ -60,7 +60,7 @@ export function ToolbarSeparator({
 }: React.ComponentPropsWithoutRef<typeof BaseToolbar.Separator>) {
   return (
     <BaseToolbar.Separator
-      className={cn('mx-1 h-4 w-px bg-[#CDD3DD]', className)}
+      className={cn('mx-1 h-4 w-px bg-glaze-n300', className)}
       {...props}
     />
   )
@@ -73,7 +73,7 @@ export function ToolbarLink({
   return (
     <BaseToolbar.Link
       className={cn(
-        'inline-flex h-8 items-center rounded-full px-3 text-[13px] font-semibold text-[#4A4FB8] transition-colors duration-150 ease-[cubic-bezier(0.2,0,0,1)] hover:bg-[#E4E6FD]',
+        'inline-flex h-8 items-center rounded-full px-3 text-[13px] font-semibold text-glaze-periwinkle-700 transition-colors duration-150 ease-[cubic-bezier(0.2,0,0,1)] hover:bg-glaze-periwinkle-100',
         className,
       )}
       {...props}

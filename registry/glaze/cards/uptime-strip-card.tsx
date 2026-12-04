@@ -24,7 +24,7 @@ export function UptimeStripCard({
         </div>
         <span
           className="shrink-0 font-glaze-display text-[20px] font-extrabold whitespace-nowrap"
-          style={{ color: theme.dark ? '#93DAD3' : '#2F6B28' }}
+          style={{ color: theme.dark ? 'var(--glaze-aqua-300)' : 'var(--glaze-mint-700)' }}
         >
           {uptimePct}
         </span>
@@ -39,7 +39,7 @@ export function UptimeStripCard({
               className="h-full flex-1 rounded-full transition-opacity hover:opacity-80"
               style={{
                 backgroundColor:
-                  d === 'ok' ? '#49A851' : d === 'warn' ? '#E3A33B' : '#E5603B',
+                  d === 'ok' ? 'var(--glaze-mint-500)' : d === 'warn' ? 'var(--glaze-peach-500)' : 'var(--glaze-coral-500)',
               }}
             />
           </Tooltip>

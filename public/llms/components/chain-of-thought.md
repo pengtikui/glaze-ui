@@ -116,7 +116,7 @@ export function ChainOfThought({
       defaultOpen={defaultOpen}
       open={open}
       onOpenChange={onOpenChange}
-      className={cn('w-full rounded-inner bg-[#F6F7F9] px-4 py-3', className)}
+      className={cn('w-full rounded-inner bg-glaze-n25 px-4 py-3', className)}
     >
       {children}
     </BaseCollapsible.Root>
@@ -142,16 +142,16 @@ export function ChainOfThoughtHeader({
       )}
     >
       <div className="flex min-w-0 items-center gap-2">
-        <span className="inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-[#E4E6FD] text-[#4A4FB8]">
+        <span className="inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-glaze-periwinkle-100 text-glaze-periwinkle-700">
           <Path size={14} weight="bold" />
         </span>
-        <span className="truncate text-[13px] font-bold text-[#1B1F27]">{children}</span>
+        <span className="truncate text-[13px] font-bold text-glaze-n900">{children}</span>
         {badge}
       </div>
       <CaretDown
         size={14}
         weight="bold"
-        className="shrink-0 text-[#8A90A0] transition-[rotate] duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] group-data-panel-open:rotate-180"
+        className="shrink-0 text-glaze-n500 transition-[rotate] duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] group-data-panel-open:rotate-180"
       />
     </BaseCollapsible.Trigger>
   )
@@ -205,7 +205,7 @@ export function ChainOfThoughtStep({
     ) : status === 'error' ? (
       <WarningCircle size={15} weight="fill" style={{ color: SEMANTIC_TOKENS.error.dot }} />
     ) : (
-      <Circle size={14} weight="bold" className="text-[#CDD3DD]" />
+      <Circle size={14} weight="bold" className="text-glaze-n300" />
     ))
 
   return (
@@ -219,30 +219,30 @@ export function ChainOfThoughtStep({
       {...props}
     >
       <div className="relative flex flex-col items-center">
-        <span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-white">
+        <span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-glaze-n0">
           {statusIcon}
         </span>
         <span
           aria-hidden="true"
-          className="mt-1 w-[1.5px] flex-1 rounded-full bg-[#E8EBF0] last:hidden"
+          className="mt-1 w-[1.5px] flex-1 rounded-full bg-glaze-n100 last:hidden"
         />
       </div>
       <div className="flex min-w-0 flex-1 flex-col gap-1 pb-1">
         <div className="flex items-center justify-between gap-2">
           <span
             className={cn(
-              'text-[13px] font-semibold text-[#1B1F27]',
+              'text-[13px] font-semibold text-glaze-n900',
               status === 'active' && 'animate-glaze-shimmer',
             )}
           >
             {label}
           </span>
           {duration && (
-            <span className="shrink-0 font-glaze-mono text-[11px] text-[#8A90A0]">{duration}</span>
+            <span className="shrink-0 font-glaze-mono text-[11px] text-glaze-n500">{duration}</span>
           )}
         </div>
         {description && (
-          <p className="m-0 text-[12px] leading-relaxed text-[#6B7280]">{description}</p>
+          <p className="m-0 text-[12px] leading-relaxed text-glaze-n600">{description}</p>
         )}
         {children && <div className="mt-1">{children}</div>}
       </div>

@@ -57,17 +57,17 @@ export function CrmPipelinePage() {
   const [view, setView] = React.useState<'table' | 'board' | 'forecast'>('table')
 
   return (
-    <div className="min-h-screen bg-[#F2F4F8] text-[#1B1F27]">
+    <div className="min-h-screen bg-glaze-canvas text-glaze-n900">
       <div className="mx-auto flex max-w-[1380px] flex-col gap-6 px-4 py-8 sm:px-6">
         <header className="flex flex-wrap items-end justify-between gap-4">
           <div className="flex flex-col gap-1">
-            <span className="text-[12px] font-semibold tracking-[0.06em] text-[#6B7280]">
+            <span className="text-[12px] font-semibold tracking-[0.06em] text-glaze-n600">
               PAGE 13 · CRM.PIPE · 客户关系与商机管线
             </span>
-            <h1 className="m-0 font-glaze-display text-[32px] leading-10 font-extrabold tracking-[-0.02em] text-[#123A5C]">
+            <h1 className="m-0 font-glaze-display text-[32px] leading-10 font-extrabold tracking-[-0.02em] text-glaze-sky-900">
               CRM 订单与商机工作台
             </h1>
-            <p className="m-0 text-[14px] text-[#5B6170]">
+            <p className="m-0 text-[14px] text-glaze-n700">
               支持台账列表、阶段看板与转化预测三视图切换，集成新建、抽屉审批与删除保护
             </p>
           </div>
@@ -97,7 +97,7 @@ export function CrmPipelinePage() {
                   <HueTag hue={lane.hue} size="sm">
                     {lane.stage}
                   </HueTag>
-                  <span className="font-glaze-mono text-[12px] font-bold text-[#123A5C]">
+                  <span className="font-glaze-mono text-[12px] font-bold text-glaze-sky-900">
                     {lane.total}
                   </span>
                 </div>
@@ -106,17 +106,17 @@ export function CrmPipelinePage() {
                   {lane.deals.map((d) => (
                     <div
                       key={d.id}
-                      className="flex flex-col gap-2 rounded-inner bg-[#F6F7F9] p-4 transition-colors hover:bg-[#EEF0F4]"
+                      className="flex flex-col gap-2 rounded-inner bg-glaze-n25 p-4 transition-colors hover:bg-glaze-n150"
                     >
-                      <div className="flex items-center justify-between text-[11px] text-[#6B7280]">
-                        <span className="font-glaze-mono font-bold text-[#4A4FB8]">{d.id}</span>
+                      <div className="flex items-center justify-between text-[11px] text-glaze-n600">
+                        <span className="font-glaze-mono font-bold text-glaze-periwinkle-700">{d.id}</span>
                         <span>赢单率 {d.probability}</span>
                       </div>
-                      <div className="font-glaze-display text-[15px] font-extrabold text-[#1B1F27]">
+                      <div className="font-glaze-display text-[15px] font-extrabold text-glaze-n900">
                         {d.company}
                       </div>
                       <div className="flex items-center justify-between pt-1">
-                        <span className="font-glaze-mono text-[14px] font-extrabold text-[#123A5C]">
+                        <span className="font-glaze-mono text-[14px] font-extrabold text-glaze-sky-900">
                           {d.amount}
                         </span>
                         <Avatar fallback={d.owner} hue={lane.hue} size="xs" />

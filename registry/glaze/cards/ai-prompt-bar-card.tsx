@@ -55,7 +55,7 @@ export function AiPromptBarCard({
       <div className="flex flex-wrap items-center justify-between gap-2">
         <span className="font-glaze-display text-[17px] font-extrabold">{title}</span>
         {lastSent && (
-          <span className="max-w-[240px] truncate rounded-full bg-[#E4E6FD] px-2.5 py-0.5 text-[11px] font-semibold text-[#262B7A]">
+          <span className="max-w-[240px] truncate rounded-full bg-glaze-periwinkle-100 px-2.5 py-0.5 text-[11px] font-semibold text-glaze-periwinkle-900">
             已发送：{lastSent}
           </span>
         )}

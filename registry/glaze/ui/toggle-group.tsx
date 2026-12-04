@@ -9,7 +9,7 @@ export function ToggleGroup({
   return (
     <BaseToggleGroup
       className={cn(
-        'inline-flex items-center gap-1 rounded-full bg-[#F2F3F5] p-1',
+        'inline-flex items-center gap-1 rounded-full bg-glaze-n50 p-1',
         className,
       )}
       {...props}

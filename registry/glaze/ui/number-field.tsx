@@ -26,7 +26,7 @@ export function NumberField({
         <BaseNumberField.ScrubArea className="cursor-ew-resize select-none">
           <label
             htmlFor={id}
-            className="text-[13px] font-semibold text-[#1B1F27]"
+            className="text-[13px] font-semibold text-glaze-n900"
           >
             {label}
           </label>
@@ -41,21 +41,21 @@ export function NumberField({
       >
         <BaseNumberField.Decrement
           className={cn(
-            'inline-flex h-9 w-9 shrink-0 cursor-pointer items-center justify-center rounded-full bg-white text-[#1B1F27] shadow-[0_1px_2px_rgba(16,24,40,0.06)] hover:bg-[#F2F3F5] disabled:opacity-40',
+            'inline-flex h-9 w-9 shrink-0 cursor-pointer items-center justify-center rounded-full bg-glaze-raised text-glaze-n900 shadow-[0_1px_2px_rgba(16,24,40,0.06)] hover:bg-glaze-n50 disabled:opacity-40',
             PRESS_CLASS,
           )}
         >
           <Minus size={14} weight="bold" />
         </BaseNumberField.Decrement>
         <div className="flex min-w-0 flex-1 items-center justify-center gap-1 px-2.5">
-          <BaseNumberField.Input className="w-full min-w-10 max-w-20 bg-transparent text-center font-glaze-display text-[15px] font-bold text-[#1B1F27] tabular-nums outline-none" />
+          <BaseNumberField.Input className="w-full min-w-10 max-w-20 bg-transparent text-center font-glaze-display text-[15px] font-bold text-glaze-n900 tabular-nums outline-none" />
           {unit && (
-            <span className="shrink-0 text-[12px] font-medium text-[#6B7280]">{unit}</span>
+            <span className="shrink-0 text-[12px] font-medium text-glaze-n600">{unit}</span>
           )}
         </div>
         <BaseNumberField.Increment
           className={cn(
-            'inline-flex h-9 w-9 shrink-0 cursor-pointer items-center justify-center rounded-full bg-white text-[#1B1F27] shadow-[0_1px_2px_rgba(16,24,40,0.06)] hover:bg-[#F2F3F5] disabled:opacity-40',
+            'inline-flex h-9 w-9 shrink-0 cursor-pointer items-center justify-center rounded-full bg-glaze-raised text-glaze-n900 shadow-[0_1px_2px_rgba(16,24,40,0.06)] hover:bg-glaze-n50 disabled:opacity-40',
             PRESS_CLASS,
           )}
         >

@@ -11,7 +11,7 @@ export function Separator({
     <BaseSeparator
       orientation={orientation}
       className={cn(
-        'shrink-0 bg-[#E8EBF0]',
+        'shrink-0 bg-glaze-n100',
         orientation === 'horizontal' ? 'h-px w-full' : 'h-full w-px',
         className,
       )}

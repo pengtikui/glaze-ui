@@ -160,7 +160,7 @@ export function DataManagementBlock() {
           header: '编号',
           meta: { label: '编号' },
           cell: (c) => (
-            <span className="font-glaze-mono text-[12px] font-bold text-[#4A4FB8]">
+            <span className="font-glaze-mono text-[12px] font-bold text-glaze-periwinkle-700">
               {c.getValue()}
             </span>
           ),
@@ -168,7 +168,7 @@ export function DataManagementBlock() {
         col.accessor('name', {
           header: '项目名称',
           meta: { label: '项目名称' },
-          cell: (c) => <span className="font-semibold text-[#1B1F27]">{c.getValue()}</span>,
+          cell: (c) => <span className="font-semibold text-glaze-n900">{c.getValue()}</span>,
         }),
         col.accessor('team', {
           header: '归属团队',
@@ -225,7 +225,7 @@ export function DataManagementBlock() {
                 aria-label="删除记录"
                 onClick={() => setDeleteTarget(c.row.original)}
               >
-                <Trash size={14} className="text-[#C83D2B]" />
+                <Trash size={14} className="text-glaze-coral-700" />
               </Button>
             </div>
           ),
@@ -293,10 +293,10 @@ export function DataManagementBlock() {
       >
         {inspectRow && (
           <div className="flex flex-col gap-4">
-            <div className="flex items-center justify-between rounded-inner bg-[#F6F7F9] p-4">
+            <div className="flex items-center justify-between rounded-inner bg-glaze-n25 p-4">
               <div>
-                <div className="text-[12px] text-[#6B7280]">合同金额</div>
-                <div className="mt-1 font-glaze-display text-[26px] font-extrabold text-[#123A5C]">
+                <div className="text-[12px] text-glaze-n600">合同金额</div>
+                <div className="mt-1 font-glaze-display text-[26px] font-extrabold text-glaze-sky-900">
                   {inspectRow.amount}
                 </div>
               </div>
@@ -304,13 +304,13 @@ export function DataManagementBlock() {
             </div>
 
             <div className="grid grid-cols-2 gap-3 text-[13px]">
-              <div className="rounded-inner bg-[#F6F7F9] p-3.5">
-                <div className="text-[#6B7280]">负责人</div>
-                <div className="mt-1 font-bold text-[#1B1F27]">{inspectRow.owner}</div>
+              <div className="rounded-inner bg-glaze-n25 p-3.5">
+                <div className="text-glaze-n600">负责人</div>
+                <div className="mt-1 font-bold text-glaze-n900">{inspectRow.owner}</div>
               </div>
-              <div className="rounded-inner bg-[#F6F7F9] p-3.5">
-                <div className="text-[#6B7280]">归属团队</div>
-                <div className="mt-1 font-bold text-[#1B1F27]">{inspectRow.team}</div>
+              <div className="rounded-inner bg-glaze-n25 p-3.5">
+                <div className="text-glaze-n600">归属团队</div>
+                <div className="mt-1 font-bold text-glaze-n900">{inspectRow.team}</div>
               </div>
             </div>
 

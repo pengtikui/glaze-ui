@@ -27,7 +27,7 @@ export function Avatar({
   hue = 'periwinkle',
   size = 'md',
   ringWidth = 0,
-  ringColor = '#FFFFFF',
+  ringColor = 'var(--glaze-n0)',
   className,
 }: AvatarProps) {
   const palette = HUE_PALETTES[hue]
@@ -67,9 +67,9 @@ export interface AvatarGroupItem {
 export function AvatarGroup({
   items,
   size = 'sm',
-  ringColor = '#FFFFFF',
-  overflowBg = '#F2F3F5',
-  overflowFg = '#5B6170',
+  ringColor = 'var(--glaze-n0)',
+  overflowBg = 'var(--glaze-n50)',
+  overflowFg = 'var(--glaze-n700)',
   max,
   className,
 }: {

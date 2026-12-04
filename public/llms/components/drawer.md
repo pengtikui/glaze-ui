@@ -84,27 +84,27 @@ export function Drawer({
     >
       {trigger && <BaseDrawer.Trigger render={trigger} />}
       <BaseDrawer.Portal>
-        <BaseDrawer.Backdrop className="glaze-drawer-backdrop fixed inset-0 z-50 bg-[#1B1F27]/36" />
+        <BaseDrawer.Backdrop className="glaze-drawer-backdrop fixed inset-0 z-50 bg-glaze-scrim" />
         <BaseDrawer.Viewport className="fixed inset-0 z-50 flex">
           <BaseDrawer.Popup
             data-side={side}
             className={cn(
-              'glaze-drawer-popup fixed flex flex-col bg-white shadow-[0_24px_64px_rgba(18,58,92,0.18)] outline-none',
+              'glaze-drawer-popup fixed flex flex-col bg-glaze-n0 shadow-glaze-modal outline-none',
               isRight
                 ? 'top-3 right-3 bottom-3 w-[min(420px,calc(100vw-24px))] rounded-tile'
                 : 'right-3 bottom-3 left-3 mx-auto max-h-[82vh] max-w-160 rounded-tile',
             )}
           >
             {!isRight && (
-              <div className="mx-auto mt-3 h-1.5 w-10 rounded-full bg-[#E8EBF0]" />
+              <div className="mx-auto mt-3 h-1.5 w-10 rounded-full bg-glaze-n100" />
             )}
             <div className="flex items-start justify-between gap-3 px-6 pt-5 pb-4">
               <div className="flex flex-col gap-1">
-                <BaseDrawer.Title className="font-glaze-display text-[20px] font-extrabold text-[#1B1F27]">
+                <BaseDrawer.Title className="font-glaze-display text-[20px] font-extrabold text-glaze-n900">
                   {title}
                 </BaseDrawer.Title>
                 {description && (
-                  <BaseDrawer.Description className="text-[13px] text-[#6B7280]">
+                  <BaseDrawer.Description className="text-[13px] text-glaze-n600">
                     {description}
                   </BaseDrawer.Description>
                 )}
@@ -112,7 +112,7 @@ export function Drawer({
               <BaseDrawer.Close
                 aria-label="关闭抽屉"
                 className={cn(
-                  'inline-flex h-8 w-8 shrink-0 cursor-pointer items-center justify-center rounded-full bg-[#F2F3F5] text-[#5B6170] hover:bg-[#E8EBF0] hover:text-[#1B1F27]',
+                  'inline-flex h-8 w-8 shrink-0 cursor-pointer items-center justify-center rounded-full bg-glaze-n50 text-glaze-n700 hover:bg-glaze-n100 hover:text-glaze-n900',
                   PRESS_CLASS,
                 )}
               >
@@ -123,7 +123,7 @@ export function Drawer({
               {children}
             </BaseDrawer.Content>
             {footer && (
-              <div className="flex items-center justify-end gap-2 border-t border-[#EEF0F3] px-6 py-4">
+              <div className="flex items-center justify-end gap-2 border-t border-glaze-n150 px-6 py-4">
                 {footer}
               </div>
             )}

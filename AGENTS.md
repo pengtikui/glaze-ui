@@ -10,7 +10,7 @@
 
 | 资源 | 路径 / URL | 用途 |
 | --- | --- | --- |
-| Registry 索引 | `registry.json` / `https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/r/registry.json` | 全部 253 个可安装条目清单（style、lib、82 UI、140 cards、10 blocks、15 pages） |
+| Registry 索引 | `registry.json` / `https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/r/registry.json` | 全部 256 个可安装条目清单（style、6 lib、84 UI、140 cards、10 blocks、15 pages） |
 | 单条目 Registry | `https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/r/<slug>.json` | 包含源码、NPM 依赖与 `registryDependencies` 的 shadcn item JSON |
 | LLM 站点索引 | `public/llms.txt` / `https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/llms.txt` | 遵循 llmstxt.org 标准的文档与组件全目录 |
 | LLM 完整上下文 | `public/llms-full.txt` / `https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/llms-full.txt` | 单文件完整 API、设计规范、卡片/Blocks/页面索引 |
@@ -73,16 +73,17 @@ npx shadcn@latest add @glaze/page-mail-desk
 AI Agent 生成任何 Glaze 页面或组件时，**必须**遵守以下视觉与交互红线：
 
 1. **画布与卡片对比（无描边、无阴影）**：
-   - 页面画布背景固定为 `#F2F4F8`（`--glaze-canvas`）。
-   - `<Tile>` 卡片（纯白 `#FFFFFF`、9 组柔彩或 4 组深色）**严禁**添加 `border` 或 `shadow-*`；层级仅靠卡片与画布的底色反差建立。
+   - 页面画布背景固定为 `bg-glaze-canvas`（`--glaze-canvas`：浅色 `#F2F4F8` / 暗色 `#0D0F13`）。
+   - `<Tile>` 卡片（白卡 `--glaze-n0`、9 组柔彩或 4 组深色）**严禁**添加 `border` 或 `shadow-*`；明暗两种模式下层级都仅靠卡片与画布的底色反差建立。
    - 仅浮层（`Menu`、`Popover`、`Select`、`Dialog`、`Drawer`、`Toast`）使用轻微描边和阴影。
 2. **圆角体系严格分层**：
-   - **全圆胶囊 (`rounded-full`)** + 标准高度 `44px` (`h-11`)：所有单行控件（`Button`、`Input`、`Select`、`Combobox`、`Autocomplete`、`NumberField`、`Switch`、`Toggle`、`Tabs`、`SegmentedControl`、`Menubar`、`Toolbar`），默认柔灰底色 `#F6F7F9`、无描边。
+   - **全圆胶囊 (`rounded-full`)** + 标准高度 `44px` (`h-11`)：所有单行控件（`Button`、`Input`、`Select`、`Combobox`、`Autocomplete`、`NumberField`、`Switch`、`Toggle`、`Tabs`、`SegmentedControl`、`Menubar`、`Toolbar`），默认柔灰底色 `bg-glaze-n25`（浅色 `#F6F7F9`）、无描边。
    - `rounded-inner` (`18px`)：`Textarea`、`Fieldset`、`Accordion`、`Collapsible`。
    - `rounded-overlay` (`20px`)：所有弹出浮层与 `Toast`。
    - `rounded-tile` (`28px`)：`Tile`、`Dialog`、`Drawer`。
-3. **色彩系统（禁止凭空编造 Hex）**：
-   - 从 `@/lib/tokens` 导入 `HUE_PALETTES`、`TILE_THEMES`、`SEMANTIC_TOKENS`、`DATAVIZ_PALETTES`。
+3. **色彩系统（禁止凭空编造 Hex，禁止写死 Hex）**：
+   - 类名一律使用 Token 工具类：`bg-glaze-canvas`、`bg-glaze-n25`、`text-glaze-n900`、`bg-glaze-sky-100`、`text-glaze-sky-700` 等；内联样式使用 `var(--glaze-*)`。**不要**写 `bg-[#F6F7F9]`、`text-[#1B1F27]`、`bg-white` 这类写死的颜色，否则暗色模式会失效。
+   - 从 `@/lib/tokens` 导入 `HUE_PALETTES`、`TILE_THEMES`、`SEMANTIC_TOKENS`、`DATAVIZ_PALETTES`（值均为 `var(--glaze-*)` 引用，随主题自动切换；需要字面 Hex 时用 `HUE_HEX[mode]`）。
    - **9 组柔彩色相 (`Hue`)**：`'sky' | 'mint' | 'peach' | 'lilac' | 'rose' | 'lemon' | 'aqua' | 'periwinkle' | 'coral'`。
    - **14 种卡片色调 (`TileTone`)**：`'white' | Hue | 'sky-dark' | 'lilac-dark' | 'aqua-dark' | 'ink'`。
    - **5 种语义状态 (`Status`)**：`'normal' | 'warning' | 'error' | 'info' | 'disabled'`。
@@ -92,7 +93,14 @@ AI Agent 生成任何 Glaze 页面或组件时，**必须**遵守以下视觉与
    - Base UI 组合触发器使用 `render={<Button>...</Button>}`，或直接使用 Glaze 封装好的 `trigger={<Button>...</Button>}`。
    - 工具函数为 `import { cn } from 'cn'`（`shadcn-ui/cn`）。
    - 图标采用双体系分工：`14–20px` 紧凑控件（按钮、输入框、菜单、表格操作）统一从 `@phosphor-icons/react` 导入；`24–48px` 卡片徽标、功能入口与动态展示图标使用 `kubai-icons-react/duotone`（MIT）搭配 `<GlazeIcon />`（`@glaze/glaze-icon`）。禁止混用 `lucide-react` 除非项目明确要求。
-5. **CSS 优先动效与性能红线**：
+5. **暗色模式（`.dark` 类驱动，纯 CSS 变量切换）**：
+   - 在 `<html>` 上切换 `.dark` 即可，所有颜色都是 `glaze.css` 中的 CSS 变量；`<head>` 内联 `THEME_INIT_SCRIPT`（`@/lib/theme`）避免首屏闪烁，用 `useTheme()` 或 `<ThemeToggle />`（`@glaze/theme-toggle`）读写偏好（`light | dark | system`，localStorage 键 `glaze-theme`）。
+   - **色阶在暗色下镜像**：中性色 `n0` 始终是卡片表面、`n900` 始终是正文；色相 `50/100/300` 变为低饱和深色底，`700/900` 变为浅色文字，`500` 不变。因此「`100` 底 + `700/900` 字」的配对在两种模式下都成立。
+   - **反相填充**用语义 Token：主按钮/Tooltip/选中态用 `bg-glaze-inverse text-glaze-on-inverse`；轨道上的浮起胶囊用 `bg-glaze-raised`；轨道用 `bg-glaze-track`；遮罩用 `bg-glaze-scrim`。`bg-glaze-<hue>-700/900` 实底上的文字用 `text-glaze-on-inverse`，不要写 `text-white`。
+   - **两种模式下都保持深色的表面**（深色 Tile、代码块、深色气泡、深色提示）加 `glaze-on-dark` 类，其内部色阶恢复为浅色值；底色用 `bg-glaze-ink` / `bg-glaze-sky-dark` / `bg-glaze-lilac-dark` / `bg-glaze-aqua-dark`。
+   - **柔彩卡片上的白色玻璃层**用 `glass(0.6)`（`@/lib/tokens`）或 `glaze-glass-60` 工具类，不要写 `bg-white/60`；随卡片主题变化的前景色用 `theme.ink` / `theme.onInk`，判断白卡用 `theme.id === 'white'`；透明度用 `alpha(color, 25)`，不要拼接 `${hex}40`。
+   - 浮层（`.glaze-popup`、Dialog、Drawer、Toast）在暗色下自动使用抬升一级的中性色阶，无需额外处理；局部容器加 `.light` / `.dark` 可锁定该区域主题。
+6. **CSS 优先动效与性能红线**：
    - **禁止**在 `Dialog` / `Drawer` 遮罩上添加 `backdrop-blur`。
    - `PRESS_SCALE` (`scale(0.97)`) **仅限**独立紧凑操作（`Button`、`Toggle`、`Checkbox`、`Radio`、`ToolbarButton`），严禁用于 `Select`、`Tabs`、`SegmentedControl`、`Switch`、`Tile` 及任何浮层触发器。
    - 应用根部必须包裹 `<TooltipProvider>` 与 `<ToastProvider>`。
@@ -111,6 +119,7 @@ import { DataTable } from '@/components/ui/data-table'
 import { StatusCard } from '@/components/cards/status-card'
 import { AuthLoginBlock } from '@/components/blocks/auth-login-block'
 import { HUE_PALETTES, type Hue, type TileTone } from '@/lib/tokens'
+import { useTheme } from '@/lib/theme'
 ```
 
 ### 卡片尺寸速查（`TileSize`）
@@ -145,10 +154,10 @@ pnpm dev
 
 ### 仓库目录结构
 
-- `registry/glaze/styles/glaze.css` — 核心样式与 Tailwind v4 主题变量
-- `registry/glaze/lib/{tokens,motion,topology,social,social-icons}.ts` — 设计 Token、动效预设、ELK 拓扑工具、86 平台社交预设与 70 个 Simple Icons 官方 SVG 路径
+- `registry/glaze/styles/glaze.css` — 核心样式、明暗两套 CSS 变量与 Tailwind v4 主题映射
+- `registry/glaze/lib/{tokens,motion,theme,topology,social,social-icons}.ts` — 设计 Token、动效预设、明暗主题控制器、ELK 拓扑工具、86 平台社交预设与 70 个 Simple Icons 官方 SVG 路径
 - `registry/glaze/assets/simple-icons/*.svg` — 本地保存的 70 个 Simple Icons 官方平台 SVG 源文件
-- `registry/glaze/ui/*.tsx` — 82 个单文件基础组件、图表、AI Elements 与拓扑组件
+- `registry/glaze/ui/*.tsx` — 84 个单文件基础组件、图表、AI Elements 与拓扑组件
 - `registry/glaze/cards/*.tsx` — 140 个单文件专用业务卡片（路由 `/cards`、`/view/cards/:slug`）
 - `registry/glaze/blocks/*.tsx` — 10 个复合通用业务 Blocks（路由 `/blocks`、`/view/blocks/:slug`）
 - `registry/glaze/pages/*.tsx` — 15 个完整业务页面（路由 `/pages`、`/view/pages/:slug`）

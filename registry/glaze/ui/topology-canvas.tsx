@@ -77,7 +77,7 @@ export interface TopologyCanvasProps
   edgeStatusOverrides?: Map<string, Status>
   /** Show subtle Glaze dot grid background */
   showGrid?: boolean
-  /** Canvas surface mode ('canvas' uses #F2F4F8, 'transparent' blends inside a Tile) */
+  /** Canvas surface mode ('canvas' uses var(--glaze-canvas), 'transparent' blends inside a Tile) */
   surface?: 'canvas' | 'transparent'
   /** Allow dragging nodes to adjust layout temporarily */
   draggable?: boolean
@@ -304,7 +304,7 @@ function TopologyCanvasInner({
         data-direction={direction}
         className={cn(
           'glaze-topology relative h-full w-full overflow-hidden',
-          surface === 'canvas' ? 'bg-[#F2F4F8]' : 'bg-transparent',
+          surface === 'canvas' ? 'bg-glaze-canvas' : 'bg-transparent',
           className,
         )}
       >
@@ -336,7 +336,7 @@ function TopologyCanvasInner({
               variant={BackgroundVariant.Dots}
               gap={22}
               size={1.4}
-              color="#CBD2DF"
+              color="var(--glaze-n300)"
             />
           )}
           {children}

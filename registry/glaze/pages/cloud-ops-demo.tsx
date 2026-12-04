@@ -30,13 +30,13 @@ export function CloudOpsDemoPage() {
     <div className="flex flex-col gap-8">
       <header className="flex flex-wrap items-end justify-between gap-4">
         <div className="flex flex-col gap-1.5">
-          <span className="text-[12px] font-semibold tracking-[0.06em] text-[#6B7280]">
+          <span className="text-[12px] font-semibold tracking-[0.06em] text-glaze-n600">
             DEMO 06 · CLOUD OPS · 云原生运维与可观测性中心
           </span>
-          <h1 className="m-0 font-glaze-display text-[36px] sm:text-[40px] leading-11 font-extrabold tracking-[-0.02em] text-[#123A5C]">
+          <h1 className="m-0 font-glaze-display text-[36px] sm:text-[40px] leading-11 font-extrabold tracking-[-0.02em] text-glaze-sky-900">
             Production 集群监控总台
           </h1>
-          <p className="m-0 text-[15px] text-[#5B6170]">
+          <p className="m-0 text-[15px] text-glaze-n700">
             华东 / 华北 / 新加坡三地多活 · 142 Pods 运行正常 · P99 延迟 18ms
           </p>
         </div>

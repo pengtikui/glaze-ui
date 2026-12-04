@@ -7,6 +7,20 @@
   animation: none !important;
 }
 
+/* Docs-only prose inks (between N700 and N900) */
+:root,
+.light {
+  --docs-prose: #363c4a;
+  --docs-prose-cell: #464d5c;
+  --docs-code-surface: #161922;
+}
+
+.dark {
+  --docs-prose: #c9ced8;
+  --docs-prose-cell: #b7bdc9;
+  --docs-code-surface: #14161b;
+}
+
 /* Docs site utilities & prose helpers */
 [id] {
   scroll-margin-top: 84px;
@@ -34,7 +48,7 @@
 /* Shiki code blocks unified dark surface */
 .shiki,
 .astro-code {
-  background-color: #161922 !important;
+  background-color: var(--docs-code-surface) !important;
   font-family: var(--font-mono);
   font-size: 13px;
   line-height: 1.65;
@@ -55,7 +69,7 @@
 
 /* Markdown Prose Styling (Glaze Design System native aesthetics) */
 .docs-prose {
-  color: #363c4a;
+  color: var(--docs-prose);
   font-size: 15px;
   line-height: 1.75;
 }
@@ -71,13 +85,13 @@
 .docs-prose h2 {
   margin: 2.25rem 0 0.9rem;
   padding-bottom: 0.55rem;
-  border-bottom: 1px solid #e5e8ee;
+  border-bottom: 1px solid var(--glaze-n100);
   font-family: var(--font-display);
   font-size: 21px;
   line-height: 1.3;
   font-weight: 800;
   letter-spacing: -0.015em;
-  color: #1b1f27;
+  color: var(--glaze-n900);
 }
 
 .docs-prose h3 {
@@ -86,7 +100,7 @@
   font-size: 17px;
   line-height: 1.35;
   font-weight: 800;
-  color: #123a5c;
+  color: var(--glaze-sky-900);
 }
 
 .docs-prose p {
@@ -94,12 +108,12 @@
 }
 
 .docs-prose strong {
-  color: #1b1f27;
+  color: var(--glaze-n900);
   font-weight: 700;
 }
 
 .docs-prose a {
-  color: #4a4fb8;
+  color: var(--glaze-periwinkle-700);
   font-weight: 600;
   text-decoration: none;
 }
@@ -127,26 +141,26 @@
 }
 
 .docs-prose li::marker {
-  color: #7b80ea;
+  color: var(--glaze-periwinkle-500);
   font-weight: 700;
 }
 
 .docs-prose :not(pre) > code {
   border-radius: 7px;
-  background-color: #ffffff;
+  background-color: var(--glaze-n0);
   padding: 0.14rem 0.42rem;
   font-family: var(--font-mono);
   font-size: 0.84em;
   font-weight: 600;
-  color: #123a5c;
+  color: var(--glaze-sky-900);
 }
 
 .docs-prose blockquote {
   margin: 1.25rem 0;
   border-radius: 18px;
-  background-color: #eef7fd;
+  background-color: var(--glaze-sky-50);
   padding: 0.9rem 1.2rem;
-  color: #24557f;
+  color: var(--glaze-sky-700);
 }
 
 .docs-prose blockquote p {
@@ -156,7 +170,7 @@
 .docs-prose hr {
   margin: 2rem 0;
   border: 0;
-  border-top: 1px solid #e5e8ee;
+  border-top: 1px solid var(--glaze-n100);
 }
 
 /* Glaze borderless white tables in Markdown */
@@ -167,7 +181,7 @@
   margin: 1.25rem 0;
   border-collapse: collapse;
   border-radius: 18px;
-  background-color: #ffffff;
+  background-color: var(--glaze-n0);
   font-size: 13.5px;
   line-height: 1.55;
 }
@@ -179,7 +193,7 @@
 }
 
 .docs-prose thead tr {
-  border-bottom: 1px solid #eef0f3;
+  border-bottom: 1px solid var(--glaze-n150);
 }
 
 .docs-prose th {
@@ -187,19 +201,19 @@
   text-align: left;
   font-size: 12px;
   font-weight: 700;
-  color: #6b7280;
+  color: var(--glaze-n600);
 }
 
 .docs-prose td {
   padding: 11px 16px;
-  border-top: 1px solid #f2f3f5;
+  border-top: 1px solid var(--glaze-n50);
   vertical-align: top;
-  color: #464d5c;
+  color: var(--docs-prose-cell);
 }
 
 .docs-prose td :not(pre) > code {
-  background-color: #f3f4fe;
-  color: #4a4fb8;
+  background-color: var(--glaze-periwinkle-50);
+  color: var(--glaze-periwinkle-700);
 }
 
 /* Markdown fenced code blocks enhanced with Glaze dark header frame */
@@ -207,7 +221,7 @@
   margin: 1.15rem 0;
   overflow: hidden;
   border-radius: 20px;
-  background-color: #161922;
+  background-color: var(--docs-code-surface);
 }
 
 .docs-prose .docs-md-code-header {

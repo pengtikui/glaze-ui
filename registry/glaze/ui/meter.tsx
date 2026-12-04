@@ -40,17 +40,17 @@ export function Meter({
     >
       <div className="flex items-center justify-between text-[13px]">
         {label ? (
-          <BaseMeter.Label className="font-semibold text-[#1B1F27]">
+          <BaseMeter.Label className="font-semibold text-glaze-n900">
             {label}
           </BaseMeter.Label>
         ) : (
           <span />
         )}
-        <BaseMeter.Value className="font-glaze-display font-bold text-[#1B1F27] tabular-nums">
+        <BaseMeter.Value className="font-glaze-display font-bold text-glaze-n900 tabular-nums">
           {() => valueLabel ?? `${Math.round(ratio * 100)}%`}
         </BaseMeter.Value>
       </div>
-      <BaseMeter.Track className="h-2.5 w-full overflow-hidden rounded-full bg-[#ECECF4]">
+      <BaseMeter.Track className="h-2.5 w-full overflow-hidden rounded-full bg-glaze-track">
         <BaseMeter.Indicator
           className="h-full rounded-full transition-[width] duration-200 ease-[cubic-bezier(0.22,1,0.36,1)]"
           style={{ backgroundColor: barColor }}

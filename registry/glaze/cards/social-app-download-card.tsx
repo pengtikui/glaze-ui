@@ -3,7 +3,7 @@ import { Check, CloudArrowDown, Sparkle, Star } from '@phosphor-icons/react'
 import { Tile } from '@/components/ui/tile'
 import { PRESS_CLASS } from '@/lib/motion'
 import { SocialPlatformBadge } from '@/lib/social'
-import { HUE_PALETTES, SEMANTIC_TOKENS, TILE_THEMES, type Hue, type TileTone } from '@/lib/tokens'
+import { HUE_PALETTES, SEMANTIC_TOKENS, TILE_THEMES, type Hue, type TileTone, glass } from '@/lib/tokens'
 
 export interface SocialAppDownloadCardProps {
   /** 应用商店渠道：appstore 或 googleplay */
@@ -55,9 +55,9 @@ export function SocialAppDownloadCard({
 
   const chipBg = theme.dark
     ? 'rgba(255,255,255,0.14)'
-    : theme.bg === '#FFFFFF'
-      ? '#F6F7F9'
-      : 'rgba(255,255,255,0.72)'
+    : theme.id === 'white'
+      ? 'var(--glaze-n25)'
+      : glass(0.72)
 
   const handleGet = () => {
     if (phase === 'loading') return

@@ -2,7 +2,7 @@ import { Trophy } from '@phosphor-icons/react'
 import { IconTile } from '@/components/ui/icon-tile'
 import { Tile } from '@/components/ui/tile'
 import { getSocialPlatform, SocialPlatformBadge, type SocialPlatformId } from '@/lib/social'
-import { HUE_PALETTES, TILE_THEMES, type Hue, type TileTone } from '@/lib/tokens'
+import { HUE_PALETTES, TILE_THEMES, type Hue, type TileTone, glass } from '@/lib/tokens'
 
 export interface SocialMilestoneItem {
   id: string
@@ -38,9 +38,9 @@ export function SocialMilestoneFeedCard({
 
   const itemBg = theme.dark
     ? 'rgba(255,255,255,0.09)'
-    : theme.bg === '#FFFFFF'
-      ? '#F6F7F9'
-      : 'rgba(255,255,255,0.72)'
+    : theme.id === 'white'
+      ? 'var(--glaze-n25)'
+      : glass(0.72)
 
   return (
     <Tile size="t" tone={tone} className="justify-between gap-4">

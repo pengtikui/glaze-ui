@@ -6,7 +6,7 @@ import { StatusPill } from '@/components/ui/status-pill'
 import { Tile } from '@/components/ui/tile'
 import { PRESS_CLASS } from '@/lib/motion'
 import { getSocialPlatform, SocialPlatformBadge, type SocialPlatformId } from '@/lib/social'
-import { HUE_PALETTES, TILE_THEMES, type Hue, type Status, type TileTone } from '@/lib/tokens'
+import { HUE_PALETTES, TILE_THEMES, type Hue, type Status, type TileTone, glass } from '@/lib/tokens'
 
 export interface CreatorProfileGridTileItem {
   id: string
@@ -80,9 +80,9 @@ export function CreatorProfileGridCard({
 
   const softSurface = theme.dark
     ? 'rgba(255,255,255,0.1)'
-    : theme.bg === '#FFFFFF'
-      ? '#F6F7F9'
-      : 'rgba(255,255,255,0.72)'
+    : theme.id === 'white'
+      ? 'var(--glaze-n25)'
+      : glass(0.72)
 
   const handleFollow = () => {
     const next = !following
@@ -130,8 +130,8 @@ export function CreatorProfileGridCard({
               aria-pressed={following}
               className={`inline-flex h-7 cursor-pointer items-center gap-1 rounded-full px-3 text-[11.5px] font-semibold whitespace-nowrap glaze-focus ${PRESS_CLASS}`}
               style={{
-                backgroundColor: following ? softSurface : theme.dark ? '#FFFFFF' : theme.ink,
-                color: following ? theme.ink : theme.dark ? '#1B1F27' : '#FFFFFF',
+                backgroundColor: following ? softSurface : theme.ink,
+                color: following ? theme.ink : theme.onInk,
               }}
             >
               {following ? <Check size={12} weight="bold" /> : <Plus size={12} weight="bold" />}

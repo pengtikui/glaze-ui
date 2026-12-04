@@ -85,14 +85,14 @@ export function HomelabDemoPage() {
         <div className="flex flex-col gap-2">
           <div className="flex items-center gap-2.5">
             <StatusDot status="normal" animated size="sm" />
-            <span className="text-[12px] font-semibold tracking-[0.06em] text-[#6B7280]">
+            <span className="text-[12px] font-semibold tracking-[0.06em] text-glaze-n600">
               DEMO 01 · HOME.LOCAL · 家庭内网总控中心
             </span>
           </div>
-          <h1 className="m-0 font-glaze-display text-[36px] sm:text-[40px] leading-11 font-extrabold tracking-[-0.02em] text-[#123A5C]">
+          <h1 className="m-0 font-glaze-display text-[36px] sm:text-[40px] leading-11 font-extrabold tracking-[-0.02em] text-glaze-sky-900">
             晚上好，内网一切安稳
           </h1>
-          <p className="m-0 text-[15px] text-[#5B6170]">
+          <p className="m-0 text-[15px] text-glaze-n700">
             3 台物理主机 · 14 个在线容器 · 今日广告拦截 12,480 次
           </p>
         </div>

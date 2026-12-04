@@ -17,7 +17,7 @@ export function IncidentLogCard({
     <Tile size="l" tone={tone} className="justify-start gap-4">
       <div className="flex items-center justify-between">
         <div className="flex items-center gap-2">
-          <WarningCircle size={20} weight="duotone" className="text-[#E5603B]" />
+          <WarningCircle size={20} weight="duotone" className="text-glaze-coral-500" />
           <span className="font-glaze-display text-[20px] font-extrabold">{title}</span>
         </div>
         <HueTag hue="coral" size="sm">
@@ -28,18 +28,18 @@ export function IncidentLogCard({
         {incidents.map((inc) => (
           <div
             key={inc.id}
-            className="flex items-center justify-between gap-3 rounded-inner bg-[#F6F7F9] px-4 py-3"
+            className="flex items-center justify-between gap-3 rounded-inner bg-glaze-n25 px-4 py-3"
           >
             <div className="min-w-0 flex-1">
               <div className="flex items-center gap-2">
-                <span className="shrink-0 font-glaze-mono text-[11px] font-bold text-[#8A90A0] whitespace-nowrap">
+                <span className="shrink-0 font-glaze-mono text-[11px] font-bold text-glaze-n500 whitespace-nowrap">
                   {inc.id}
                 </span>
-                <span className="truncate text-[13px] font-bold text-[#1B1F27]">
+                <span className="truncate text-[13px] font-bold text-glaze-n900">
                   {inc.title}
                 </span>
               </div>
-              <div className="mt-0.5 truncate text-[11px] text-[#6B7280]">
+              <div className="mt-0.5 truncate text-[11px] text-glaze-n600">
                 影响：{inc.service} · {inc.time}
               </div>
             </div>

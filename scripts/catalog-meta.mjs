@@ -281,6 +281,17 @@ export const COMPONENTS_CATALOG = [
     cssVars: [],
   },
   {
+    slug: 'theme-toggle',
+    title: 'ThemeToggle',
+    cnTitle: '主题切换',
+    category: 'inputs',
+    kind: 'primitive',
+    description: '亮色 / 暗色 / 跟随系统主题切换控件，提供单键图标与三段胶囊两种形态；基于 useTheme 与 .dark 类，纯 CSS 变量切换、无闪烁。',
+    parts: ['ThemeToggle'],
+    dataAttributes: [],
+    cssVars: ['--glaze-raised', '--glaze-shadow-subtle'],
+  },
+  {
     slug: 'switch',
     title: 'Switch',
     cnTitle: '开关',

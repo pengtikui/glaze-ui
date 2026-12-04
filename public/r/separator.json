@@ -8,6 +8,9 @@
     "@base-ui/react",
     "cn"
   ],
+  "registryDependencies": [
+    "@glaze/style"
+  ],
   "categories": [
     "navigation"
   ],
@@ -15,7 +18,7 @@
     {
       "path": "registry/glaze/ui/separator.tsx",
       "type": "registry:ui",
-      "content": "import * as React from 'react'\nimport { Separator as BaseSeparator } from '@base-ui/react/separator'\nimport { cn } from 'cn'\n\nexport function Separator({\n  orientation = 'horizontal',\n  className,\n  ...props\n}: React.ComponentPropsWithoutRef<typeof BaseSeparator>) {\n  return (\n    <BaseSeparator\n      orientation={orientation}\n      className={cn(\n        'shrink-0 bg-[#E8EBF0]',\n        orientation === 'horizontal' ? 'h-px w-full' : 'h-full w-px',\n        className,\n      )}\n      {...props}\n    />\n  )\n}\n"
+      "content": "import * as React from 'react'\nimport { Separator as BaseSeparator } from '@base-ui/react/separator'\nimport { cn } from 'cn'\n\nexport function Separator({\n  orientation = 'horizontal',\n  className,\n  ...props\n}: React.ComponentPropsWithoutRef<typeof BaseSeparator>) {\n  return (\n    <BaseSeparator\n      orientation={orientation}\n      className={cn(\n        'shrink-0 bg-glaze-n100',\n        orientation === 'horizontal' ? 'h-px w-full' : 'h-full w-px',\n        className,\n      )}\n      {...props}\n    />\n  )\n}\n"
     }
   ]
 }

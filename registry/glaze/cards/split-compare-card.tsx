@@ -28,13 +28,13 @@ export interface SplitCompareCardProps {
 
 function PaneContent({ pane }: { pane: SplitComparePane }) {
   return (
-    <div className="flex h-full flex-col justify-between gap-3 rounded-inner bg-[#F6F7F9] p-4">
+    <div className="flex h-full flex-col justify-between gap-3 rounded-inner bg-glaze-n25 p-4">
       <div className="flex items-center justify-between gap-2">
         <div className="flex items-center gap-2">
           <HueTag hue={pane.badgeHue} size="sm">
             {pane.badge}
           </HueTag>
-          <span className="font-glaze-display text-[15px] font-extrabold text-[#1B1F27]">
+          <span className="font-glaze-display text-[15px] font-extrabold text-glaze-n900">
             {pane.title}
           </span>
         </div>
@@ -45,9 +45,9 @@ function PaneContent({ pane }: { pane: SplitComparePane }) {
 
       <div className="grid grid-cols-3 gap-2">
         {pane.metrics.map((m) => (
-          <div key={m.label} className="rounded-item bg-white px-3 py-2">
-            <div className="text-[11px] text-[#6B7280]">{m.label}</div>
-            <div className="mt-0.5 font-glaze-display text-[16px] font-extrabold tabular-nums text-[#1B1F27]">
+          <div key={m.label} className="rounded-item bg-glaze-n0 px-3 py-2">
+            <div className="text-[11px] text-glaze-n600">{m.label}</div>
+            <div className="mt-0.5 font-glaze-display text-[16px] font-extrabold tabular-nums text-glaze-n900">
               {m.value}
             </div>
           </div>
@@ -55,7 +55,7 @@ function PaneContent({ pane }: { pane: SplitComparePane }) {
       </div>
 
       {pane.snippet && (
-        <pre className="m-0 overflow-x-auto rounded-item bg-[#1B1F27] px-3 py-2.5 font-glaze-mono text-[11px] leading-relaxed text-[#E2E8F0]">
+        <pre className="m-0 overflow-x-auto glaze-on-dark rounded-item bg-glaze-ink px-3 py-2.5 font-glaze-mono text-[11px] leading-relaxed text-white/90">
           {pane.snippet}
         </pre>
       )}

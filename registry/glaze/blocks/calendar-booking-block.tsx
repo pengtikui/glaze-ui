@@ -79,10 +79,10 @@ export function CalendarBookingBlock({
             </HueTag>
             <StatusPill status="normal" label="本周可约" size="sm" />
           </div>
-          <h3 className="m-0 font-glaze-display text-[20px] font-extrabold text-[#123A5C]">
+          <h3 className="m-0 font-glaze-display text-[20px] font-extrabold text-glaze-sky-900">
             {meetingTitle}
           </h3>
-          <div className="flex flex-wrap items-center gap-3 text-[12.5px] text-[#5B6170]">
+          <div className="flex flex-wrap items-center gap-3 text-[12.5px] text-glaze-n700">
             <span className="inline-flex items-center gap-1">
               <VideoCamera size={14} weight="bold" />
               {durationLabel}
@@ -91,7 +91,7 @@ export function CalendarBookingBlock({
           </div>
         </div>
 
-        <div className="flex justify-center rounded-inner bg-[#F6F7F9] p-3">
+        <div className="flex justify-center rounded-inner bg-glaze-n25 p-3">
           <Calendar
             mode="single"
             surface="embedded"
@@ -109,10 +109,10 @@ export function CalendarBookingBlock({
 
       <Tile tone="white" className="min-w-0 justify-start gap-4 p-6 lg:col-span-3">
         <div className="flex items-center justify-between">
-          <span className="font-glaze-display text-[16px] font-extrabold text-[#1B1F27]">
+          <span className="font-glaze-display text-[16px] font-extrabold text-glaze-n900">
             选择时段
           </span>
-          <span className="inline-flex items-center gap-1 text-[12px] text-[#6B7280]">
+          <span className="inline-flex items-center gap-1 text-[12px] text-glaze-n600">
             <Clock size={13} />
             UTC+8
           </span>
@@ -132,8 +132,8 @@ export function CalendarBookingBlock({
                   }}
                   className={`flex h-10 w-full cursor-pointer items-center justify-between rounded-full border-0 px-4 text-[13px] font-bold tabular-nums transition-colors ${PRESS_CLASS}`}
                   style={{
-                    backgroundColor: active ? '#123A5C' : '#F6F7F9',
-                    color: active ? '#FFFFFF' : '#1B1F27',
+                    backgroundColor: active ? 'var(--glaze-sky-900)' : 'var(--glaze-n25)',
+                    color: active ? 'var(--glaze-on-inverse)' : 'var(--glaze-n900)',
                   }}
                 >
                   <span>{slot}</span>
@@ -149,22 +149,22 @@ export function CalendarBookingBlock({
 
       <Tile tone="sky" className="min-w-0 justify-between gap-4 p-6 lg:col-span-4">
         <div>
-          <span className="font-glaze-display text-[18px] font-extrabold text-[#123A5C]">
+          <span className="font-glaze-display text-[18px] font-extrabold text-glaze-sky-900">
             确认参会信息
           </span>
-          <p className="m-0 mt-1 text-[13px] text-[#24557F]">
+          <p className="m-0 mt-1 text-[13px] text-glaze-sky-700">
             已选：{selectedDate ? format(selectedDate, 'yyyy 年 MM 月 dd 日') : '请选择日期'} ·{' '}
             {selectedSlot}
           </p>
         </div>
 
         {confirmed ? (
-          <div className="flex flex-1 flex-col items-center justify-center gap-3 rounded-inner bg-white/80 p-6 text-center">
-            <CalendarCheck size={36} weight="duotone" className="text-[#2F6B28]" />
-            <div className="font-glaze-display text-[18px] font-extrabold text-[#123A5C]">
+          <div className="flex flex-1 flex-col items-center justify-center gap-3 rounded-inner bg-glaze-n0/80 p-6 text-center">
+            <CalendarCheck size={36} weight="duotone" className="text-glaze-mint-700" />
+            <div className="font-glaze-display text-[18px] font-extrabold text-glaze-sky-900">
               日程已锁定
             </div>
-            <p className="m-0 text-[13px] text-[#5B6170]">
+            <p className="m-0 text-[13px] text-glaze-n700">
               会议链接与日历 ICS 附件已发往你的邮箱。
             </p>
             <Button variant="secondary" size="sm" onClick={() => setConfirmed(false)}>

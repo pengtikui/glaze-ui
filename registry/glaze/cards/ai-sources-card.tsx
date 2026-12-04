@@ -45,7 +45,7 @@ export function AiSourcesCard({
             snippet={src.snippet}
             score={src.score}
             hue={src.hue}
-            className={tone === 'white' ? 'bg-[#F6F7F9] hover:bg-[#EEF0F4]' : undefined}
+            className={tone === 'white' ? 'bg-glaze-n25 hover:bg-glaze-n150' : undefined}
           />
         ))}
       </div>

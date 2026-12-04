@@ -13,7 +13,7 @@ export const Textarea = React.forwardRef<HTMLTextAreaElement, TextareaProps>(
       <textarea
         ref={ref}
         className={cn(
-          'min-h-24 w-full resize-y px-4 py-3 text-[14px] text-[#1B1F27] placeholder:text-[#8A90A0]',
+          'min-h-24 w-full resize-y px-4 py-3 text-[14px] text-glaze-n900 placeholder:text-glaze-n500',
           BOX_CONTROL,
           surface === 'white' ? CONTROL_WHITE : CONTROL_SOFT,
           'disabled:cursor-not-allowed disabled:opacity-50',

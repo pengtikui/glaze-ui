@@ -54,7 +54,7 @@ export function DataTableCard({
         columnHelper.accessor('name', {
           header: '名称',
           meta: { label: '名称' },
-          cell: (ctx) => <span className="font-semibold text-[#1B1F27]">{ctx.getValue()}</span>,
+          cell: (ctx) => <span className="font-semibold text-glaze-n900">{ctx.getValue()}</span>,
         }),
         columnHelper.accessor('group', {
           header: '分组',
@@ -89,7 +89,7 @@ export function DataTableCard({
                 height="sm"
                 className="flex-1"
               />
-              <span className="w-9 text-right text-[13px] tabular-nums text-[#5B6170]">
+              <span className="w-9 text-right text-[13px] tabular-nums text-glaze-n700">
                 {ctx.getValue()}%
               </span>
             </span>
@@ -108,7 +108,7 @@ export function DataTableCard({
         columnHelper.accessor('updatedAt', {
           header: '更新时间',
           meta: { label: '更新时间', align: 'right' },
-          cell: (ctx) => <span className="text-[#6B7280]">{ctx.getValue()}</span>,
+          cell: (ctx) => <span className="text-glaze-n600">{ctx.getValue()}</span>,
         }),
       ] as DataTableColumnDef<DataTableRow, unknown>[],
     [],

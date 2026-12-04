@@ -1,6 +1,11 @@
 /**
  * Design System Tokens
  * 9 Pastel Hue Families × 6 Shades + 4 Dark Accent Tiles + 11 Neutrals + 5 Semantic + DataViz
+ *
+ * Theme-aware by construction: every color exported for component use is a CSS
+ * `var(--glaze-*)` reference defined in `glaze.css`, so light / dark switching is a
+ * pure CSS concern (toggle `.dark` on <html>) — no re-render, no flash, SSR-safe.
+ * Need the literal hex (swatches, <canvas>, exports)? Use `HUE_HEX` / `NEUTRAL_HEX`.
  */
 
 export type Hue =
@@ -22,6 +27,10 @@ export type Status = 'normal' | 'warning' | 'error' | 'info' | 'disabled'
 
 export type TileSize = 's' | 'w' | 't' | 'l' | 'f'
 
+export type HueStep = 50 | 100 | 300 | 500 | 700 | 900
+
+export type ThemeMode = 'light' | 'dark'
+
 export interface HuePalette {
   id: Hue
   cn: string
@@ -34,106 +43,90 @@ export interface HuePalette {
   900: string
 }
 
+export const HUE_STEPS: readonly HueStep[] = [50, 100, 300, 500, 700, 900]
+
+type HueScale = Record<HueStep, string>
+
+const scale = (
+  s50: string,
+  s100: string,
+  s300: string,
+  s500: string,
+  s700: string,
+  s900: string,
+): HueScale => ({ 50: s50, 100: s100, 300: s300, 500: s500, 700: s700, 900: s900 })
+
+/**
+ * Literal hex values per theme (mirrors `glaze.css`).
+ * Dark scales are mirrored: 50 / 100 / 300 are low-chroma deep tints for surfaces,
+ * 500 keeps the brand accent, 700 / 900 are the pastel inks.
+ */
+export const HUE_HEX: Record<ThemeMode, Record<Hue, HueScale>> = {
+  light: {
+    sky: scale('#EEF7FD', '#DDF0FB', '#A9D6F3', '#4A9BD8', '#24557F', '#123A5C'),
+    mint: scale('#F1FAEC', '#E2F5DA', '#B2DE9F', '#49A851', '#2F6B28', '#173F12'),
+    peach: scale('#FEF6EA', '#FBEBD4', '#F5C995', '#E3A33B', '#8A4B12', '#4D2306'),
+    lilac: scale('#FAF1FB', '#F4E3F6', '#DDB4E2', '#A970D6', '#6A2D70', '#42104A'),
+    rose: scale('#FDF1F4', '#FBE3E8', '#F2AEBE', '#E0607E', '#8C2440', '#561228'),
+    lemon: scale('#FEFBEA', '#FBF3C9', '#F2DE7C', '#D4B21E', '#6E5A06', '#3E3200'),
+    aqua: scale('#EDF9F8', '#D5F2EF', '#93DAD3', '#2FA79B', '#17625B', '#0B3D38'),
+    periwinkle: scale('#F3F4FE', '#E4E6FD', '#B5BAF6', '#7B80EA', '#4A4FB8', '#262B7A'),
+    coral: scale('#FEF2EE', '#FDE5DC', '#F7B39C', '#E5603B', '#A6360F', '#5E1E0A'),
+  },
+  dark: {
+    sky: scale('#162431', '#1D3246', '#365E82', '#4A9BD8', '#A9D6F3', '#DDF0FB'),
+    mint: scale('#192717', '#21371E', '#3A6834', '#49A851', '#B2DE9F', '#E2F5DA'),
+    peach: scale('#2F1E15', '#42291B', '#814C21', '#E3A33B', '#F5C995', '#FBEBD4'),
+    lilac: scale('#2B1D2D', '#3D2740', '#754779', '#A970D6', '#DDB4E2', '#F4E3F6'),
+    rose: scale('#321B20', '#46252C', '#87424F', '#E0607E', '#F2AEBE', '#FBE3E8'),
+    lemon: scale('#272313', '#373018', '#6A5A1E', '#D4B21E', '#F2DE7C', '#FBF3C9'),
+    aqua: scale('#172624', '#1D3632', '#2D6660', '#2FA79B', '#93DAD3', '#D5F2EF'),
+    periwinkle: scale('#1D2134', '#282E4B', '#4D558F', '#7B80EA', '#B5BAF6', '#E4E6FD'),
+    coral: scale('#321C16', '#47261D', '#874632', '#E5603B', '#F7B39C', '#FDE5DC'),
+  },
+}
+
+/** `var(--glaze-<name>)` reference to a theme-aware color defined in `glaze.css`. */
+export function glazeVar(name: string): string {
+  return `var(--glaze-${name})`
+}
+
+/** Theme-aware translucency: `alpha(theme.accent, 25)` → 25% of the resolved color. */
+export function alpha(color: string, percent: number): string {
+  return `color-mix(in srgb, ${color} ${percent}%, transparent)`
+}
+
+/**
+ * Translucent white "glass" fill for inner blocks on pastel tiles.
+ * `glass(0.68)` is 68% white in light mode and thins automatically to a faint
+ * highlight on the deep tinted tiles of dark mode (`--glaze-glass-k`).
+ */
+export function glass(opacity: number): string {
+  return `rgb(255 255 255 / calc(${opacity} * var(--glaze-glass-k, 1)))`
+}
+
+const palette = (id: Hue, cn: string, en: string): HuePalette => ({
+  id,
+  cn,
+  en,
+  50: glazeVar(`${id}-50`),
+  100: glazeVar(`${id}-100`),
+  300: glazeVar(`${id}-300`),
+  500: glazeVar(`${id}-500`),
+  700: glazeVar(`${id}-700`),
+  900: glazeVar(`${id}-900`),
+})
+
 export const HUE_PALETTES: Record<Hue, HuePalette> = {
-  sky: {
-    id: 'sky',
-    cn: '天蓝',
-    en: 'Sky',
-    50: '#EEF7FD',
-    100: '#DDF0FB',
-    300: '#A9D6F3',
-    500: '#4A9BD8',
-    700: '#24557F',
-    900: '#123A5C',
-  },
-  mint: {
-    id: 'mint',
-    cn: '薄荷',
-    en: 'Mint',
-    50: '#F1FAEC',
-    100: '#E2F5DA',
-    300: '#B2DE9F',
-    500: '#49A851',
-    700: '#2F6B28',
-    900: '#173F12',
-  },
-  peach: {
-    id: 'peach',
-    cn: '杏桃',
-    en: 'Peach',
-    50: '#FEF6EA',
-    100: '#FBEBD4',
-    300: '#F5C995',
-    500: '#E3A33B',
-    700: '#8A4B12',
-    900: '#4D2306',
-  },
-  lilac: {
-    id: 'lilac',
-    cn: '丁香',
-    en: 'Lilac',
-    50: '#FAF1FB',
-    100: '#F4E3F6',
-    300: '#DDB4E2',
-    500: '#A970D6',
-    700: '#6A2D70',
-    900: '#42104A',
-  },
-  rose: {
-    id: 'rose',
-    cn: '玫瑰',
-    en: 'Rose',
-    50: '#FDF1F4',
-    100: '#FBE3E8',
-    300: '#F2AEBE',
-    500: '#E0607E',
-    700: '#8C2440',
-    900: '#561228',
-  },
-  lemon: {
-    id: 'lemon',
-    cn: '柠檬',
-    en: 'Lemon',
-    50: '#FEFBEA',
-    100: '#FBF3C9',
-    300: '#F2DE7C',
-    500: '#D4B21E',
-    700: '#6E5A06',
-    900: '#3E3200',
-  },
-  aqua: {
-    id: 'aqua',
-    cn: '湖水',
-    en: 'Aqua',
-    50: '#EDF9F8',
-    100: '#D5F2EF',
-    300: '#93DAD3',
-    500: '#2FA79B',
-    700: '#17625B',
-    900: '#0B3D38',
-  },
-  periwinkle: {
-    id: 'periwinkle',
-    cn: '长春花',
-    en: 'Periwinkle',
-    50: '#F3F4FE',
-    100: '#E4E6FD',
-    300: '#B5BAF6',
-    500: '#7B80EA',
-    700: '#4A4FB8',
-    900: '#262B7A',
-  },
-  coral: {
-    id: 'coral',
-    cn: '珊瑚',
-    en: 'Coral',
-    50: '#FEF2EE',
-    100: '#FDE5DC',
-    300: '#F7B39C',
-    500: '#E5603B',
-    700: '#A6360F',
-    900: '#5E1E0A',
-  },
+  sky: palette('sky', '天蓝', 'Sky'),
+  mint: palette('mint', '薄荷', 'Mint'),
+  peach: palette('peach', '杏桃', 'Peach'),
+  lilac: palette('lilac', '丁香', 'Lilac'),
+  rose: palette('rose', '玫瑰', 'Rose'),
+  lemon: palette('lemon', '柠檬', 'Lemon'),
+  aqua: palette('aqua', '湖水', 'Aqua'),
+  periwinkle: palette('periwinkle', '长春花', 'Periwinkle'),
+  coral: palette('coral', '珊瑚', 'Coral'),
 }
 
 export const HUE_LIST: HuePalette[] = [
@@ -154,6 +147,8 @@ export interface TileTheme {
   code: string
   bg: string
   ink: string
+  /** Foreground for fills painted with `ink` (inverse buttons, active chips). */
+  onInk: string
   soft: string
   accent: string
   mutedBar: string
@@ -162,194 +157,126 @@ export interface TileTheme {
   dark?: boolean
 }
 
+const pastelTile = (id: Hue, cn: string, code: string): TileTheme => ({
+  id,
+  cn,
+  code,
+  bg: glazeVar(`${id}-100`),
+  ink: glazeVar(`${id}-900`),
+  onInk: glazeVar('on-inverse'),
+  soft: glazeVar(`${id}-700`),
+  accent: glazeVar(`${id}-500`),
+  mutedBar: glazeVar(`${id}-300`),
+  track: alpha(glazeVar(`${id}-900`), 12),
+  divider: alpha(glazeVar(`${id}-900`), 15),
+})
+
+/** Deep tiles keep white ink in both themes; `<Tile>` scopes them with `.glaze-on-dark`. */
+const deepTile = (
+  id: DarkTone,
+  cn: string,
+  code: string,
+  soft: string,
+  accent: string,
+): TileTheme => ({
+  id,
+  cn,
+  code,
+  bg: glazeVar(id),
+  ink: '#FFFFFF',
+  onInk: '#1B1F27',
+  soft,
+  accent,
+  mutedBar: 'rgba(255,255,255,0.24)',
+  track: 'rgba(255,255,255,0.16)',
+  divider: 'rgba(255,255,255,0.16)',
+  dark: true,
+})
+
 export const TILE_THEMES: Record<TileTone, TileTheme> = {
   white: {
     id: 'white',
     cn: '纯白',
     code: 'N0',
-    bg: '#FFFFFF',
-    ink: '#1B1F27',
-    soft: '#5B6170',
-    accent: '#7B80EA',
-    mutedBar: '#ECECF4',
-    track: '#ECECF4',
-    divider: '#F2F3F5',
+    bg: glazeVar('n0'),
+    ink: glazeVar('n900'),
+    onInk: glazeVar('on-inverse'),
+    soft: glazeVar('n700'),
+    accent: glazeVar('periwinkle-500'),
+    mutedBar: glazeVar('track'),
+    track: glazeVar('track'),
+    divider: glazeVar('n50'),
   },
-  sky: {
-    id: 'sky',
-    cn: '天蓝',
-    code: 'Sky',
-    bg: '#DDF0FB',
-    ink: '#123A5C',
-    soft: '#24557F',
-    accent: '#4A9BD8',
-    mutedBar: '#A9D6F3',
-    track: 'rgba(18,58,92,0.12)',
-    divider: 'rgba(18,58,92,0.15)',
-  },
-  mint: {
-    id: 'mint',
-    cn: '薄荷',
-    code: 'Mint',
-    bg: '#E2F5DA',
-    ink: '#173F12',
-    soft: '#2F6B28',
-    accent: '#49A851',
-    mutedBar: '#B2DE9F',
-    track: 'rgba(23,63,18,0.12)',
-    divider: 'rgba(23,63,18,0.15)',
-  },
-  peach: {
-    id: 'peach',
-    cn: '杏桃',
-    code: 'Peach',
-    bg: '#FBEBD4',
-    ink: '#4D2306',
-    soft: '#8A4B12',
-    accent: '#E3A33B',
-    mutedBar: '#F5C995',
-    track: 'rgba(77,35,6,0.12)',
-    divider: 'rgba(77,35,6,0.15)',
-  },
-  lilac: {
-    id: 'lilac',
-    cn: '丁香',
-    code: 'Lilac',
-    bg: '#F4E3F6',
-    ink: '#42104A',
-    soft: '#6A2D70',
-    accent: '#A970D6',
-    mutedBar: '#DDB4E2',
-    track: 'rgba(66,16,74,0.12)',
-    divider: 'rgba(66,16,74,0.15)',
-  },
-  rose: {
-    id: 'rose',
-    cn: '玫瑰',
-    code: 'Rose',
-    bg: '#FBE3E8',
-    ink: '#561228',
-    soft: '#8C2440',
-    accent: '#E0607E',
-    mutedBar: '#F2AEBE',
-    track: 'rgba(86,18,40,0.12)',
-    divider: 'rgba(86,18,40,0.15)',
-  },
-  lemon: {
-    id: 'lemon',
-    cn: '柠檬',
-    code: 'Lemon',
-    bg: '#FBF3C9',
-    ink: '#3E3200',
-    soft: '#6E5A06',
-    accent: '#D4B21E',
-    mutedBar: '#F2DE7C',
-    track: 'rgba(62,50,0,0.12)',
-    divider: 'rgba(62,50,0,0.15)',
-  },
-  aqua: {
-    id: 'aqua',
-    cn: '湖水',
-    code: 'Aqua',
-    bg: '#D5F2EF',
-    ink: '#0B3D38',
-    soft: '#17625B',
-    accent: '#2FA79B',
-    mutedBar: '#93DAD3',
-    track: 'rgba(11,61,56,0.12)',
-    divider: 'rgba(11,61,56,0.15)',
-  },
-  periwinkle: {
-    id: 'periwinkle',
-    cn: '长春花',
-    code: 'Periwinkle',
-    bg: '#E4E6FD',
-    ink: '#262B7A',
-    soft: '#4A4FB8',
-    accent: '#7B80EA',
-    mutedBar: '#B5BAF6',
-    track: 'rgba(38,43,122,0.12)',
-    divider: 'rgba(38,43,122,0.15)',
-  },
-  coral: {
-    id: 'coral',
-    cn: '珊瑚',
-    code: 'Coral',
-    bg: '#FDE5DC',
-    ink: '#5E1E0A',
-    soft: '#A6360F',
-    accent: '#E5603B',
-    mutedBar: '#F7B39C',
-    track: 'rgba(94,30,10,0.12)',
-    divider: 'rgba(94,30,10,0.15)',
-  },
-  'sky-dark': {
-    id: 'sky-dark',
-    cn: '天蓝 · 深',
-    code: 'Sky 900',
-    bg: '#123A5C',
-    ink: '#FFFFFF',
-    soft: '#C9DDEE',
-    accent: '#4A9BD8',
-    mutedBar: 'rgba(255,255,255,0.24)',
-    track: 'rgba(255,255,255,0.16)',
-    divider: 'rgba(255,255,255,0.16)',
-    dark: true,
-  },
-  'lilac-dark': {
-    id: 'lilac-dark',
-    cn: '丁香 · 深',
-    code: 'Lilac 900',
-    bg: '#42104A',
-    ink: '#FFFFFF',
-    soft: '#E7CDEB',
-    accent: '#DDB4E2',
-    mutedBar: 'rgba(255,255,255,0.24)',
-    track: 'rgba(255,255,255,0.16)',
-    divider: 'rgba(255,255,255,0.16)',
-    dark: true,
-  },
-  'aqua-dark': {
-    id: 'aqua-dark',
-    cn: '湖水 · 深',
-    code: 'Aqua 900',
-    bg: '#0B3D38',
-    ink: '#FFFFFF',
-    soft: '#BFE8E3',
-    accent: '#93DAD3',
-    mutedBar: 'rgba(255,255,255,0.24)',
-    track: 'rgba(255,255,255,0.16)',
-    divider: 'rgba(255,255,255,0.16)',
-    dark: true,
-  },
-  ink: {
-    id: 'ink',
-    cn: '墨色',
-    code: 'Ink',
-    bg: '#1B1F27',
-    ink: '#FFFFFF',
-    soft: '#C5CAD3',
-    accent: '#B5BAF6',
-    mutedBar: 'rgba(255,255,255,0.24)',
-    track: 'rgba(255,255,255,0.16)',
-    divider: 'rgba(255,255,255,0.16)',
-    dark: true,
-  },
+  sky: pastelTile('sky', '天蓝', 'Sky'),
+  mint: pastelTile('mint', '薄荷', 'Mint'),
+  peach: pastelTile('peach', '杏桃', 'Peach'),
+  lilac: pastelTile('lilac', '丁香', 'Lilac'),
+  rose: pastelTile('rose', '玫瑰', 'Rose'),
+  lemon: pastelTile('lemon', '柠檬', 'Lemon'),
+  aqua: pastelTile('aqua', '湖水', 'Aqua'),
+  periwinkle: pastelTile('periwinkle', '长春花', 'Periwinkle'),
+  coral: pastelTile('coral', '珊瑚', 'Coral'),
+  'sky-dark': deepTile('sky-dark', '天蓝 · 深', 'Sky 900', '#C9DDEE', '#4A9BD8'),
+  'lilac-dark': deepTile('lilac-dark', '丁香 · 深', 'Lilac 900', '#E7CDEB', '#DDB4E2'),
+  'aqua-dark': deepTile('aqua-dark', '湖水 · 深', 'Aqua 900', '#BFE8E3', '#93DAD3'),
+  ink: deepTile('ink', '墨色', 'Ink', '#C5CAD3', '#B5BAF6'),
 }
 
+/** Literal backgrounds of the 4 deep tiles per theme (mirrors `glaze.css`). */
+export const DEEP_TILE_HEX: Record<ThemeMode, Record<DarkTone, string>> = {
+  light: { 'sky-dark': '#123A5C', 'lilac-dark': '#42104A', 'aqua-dark': '#0B3D38', ink: '#1B1F27' },
+  dark: { 'sky-dark': '#15446B', 'lilac-dark': '#4E1757', 'aqua-dark': '#0E4943', ink: '#2B303B' },
+}
+
+export type NeutralKey =
+  | 'n0'
+  | 'canvas'
+  | 'n25'
+  | 'n50'
+  | 'n100'
+  | 'n150'
+  | 'n300'
+  | 'n500'
+  | 'n600'
+  | 'n700'
+  | 'n900'
+
+/** `hex` / `darkHex` are the literal values per theme; `color` is the theme-aware reference. */
 export const NEUTRALS = [
-  { name: 'N0', hex: '#FFFFFF', use: '白色卡片（无描边无投影）、浮层' },
-  { name: 'Canvas', hex: '#F2F4F8', use: '页面画布底色（自然衬托白卡）' },
-  { name: 'N25', hex: '#F6F7F9', use: '内嵌区块、所有表单控件默认底色' },
-  { name: 'N50', hex: '#F2F3F5', use: '胶囊轨道、次级按钮' },
-  { name: 'N100', hex: '#E8EBF0', use: '分隔线、浮层微描边' },
-  { name: 'N150', hex: '#EEF0F3', use: '列表行分割线' },
-  { name: 'N300', hex: '#CDD3DD', use: '拓扑连接线、禁用态' },
-  { name: 'N500', hex: '#8A90A0', use: '占位符、装饰图标' },
-  { name: 'N600', hex: '#6B7280', use: '说明文字' },
-  { name: 'N700', hex: '#5B6170', use: '标签文字' },
-  { name: 'N900', hex: '#1B1F27', use: '正文、数字、主按钮' },
-] as const
+  { key: 'n0', name: 'N0', hex: '#FFFFFF', darkHex: '#181B21', color: 'var(--glaze-n0)', use: '卡片表面（无描边无投影）、浮层' },
+  { key: 'canvas', name: 'Canvas', hex: '#F2F4F8', darkHex: '#0D0F13', color: 'var(--glaze-canvas)', use: '页面画布底色（自然衬托卡片）' },
+  { key: 'n25', name: 'N25', hex: '#F6F7F9', darkHex: '#20242C', color: 'var(--glaze-n25)', use: '内嵌区块、所有表单控件默认底色' },
+  { key: 'n50', name: 'N50', hex: '#F2F3F5', darkHex: '#262A33', color: 'var(--glaze-n50)', use: '胶囊轨道、次级按钮' },
+  { key: 'n100', name: 'N100', hex: '#E8EBF0', darkHex: '#2F3540', color: 'var(--glaze-n100)', use: '分隔线、浮层微描边' },
+  { key: 'n150', name: 'N150', hex: '#EEF0F3', darkHex: '#292E37', color: 'var(--glaze-n150)', use: '列表行分割线' },
+  { key: 'n300', name: 'N300', hex: '#CDD3DD', darkHex: '#444B58', color: 'var(--glaze-n300)', use: '拓扑连接线、禁用态' },
+  { key: 'n500', name: 'N500', hex: '#8A90A0', darkHex: '#7A8292', color: 'var(--glaze-n500)', use: '占位符、装饰图标' },
+  { key: 'n600', name: 'N600', hex: '#6B7280', darkHex: '#959CAB', color: 'var(--glaze-n600)', use: '说明文字' },
+  { key: 'n700', name: 'N700', hex: '#5B6170', darkHex: '#A9B0BD', color: 'var(--glaze-n700)', use: '标签文字' },
+  { key: 'n900', name: 'N900', hex: '#1B1F27', darkHex: '#EDEFF3', color: 'var(--glaze-n900)', use: '正文、数字、主按钮' },
+] as const satisfies readonly {
+  key: NeutralKey
+  name: string
+  hex: string
+  darkHex: string
+  color: string
+  use: string
+}[]
+
+export const NEUTRAL_HEX: Record<ThemeMode, Record<NeutralKey, string>> = {
+  light: Object.fromEntries(NEUTRALS.map((n) => [n.key, n.hex])) as Record<NeutralKey, string>,
+  dark: Object.fromEntries(NEUTRALS.map((n) => [n.key, n.darkHex])) as Record<NeutralKey, string>,
+}
+
+const status = (name: string, label: string, base: string, hue: Hue) => ({
+  name,
+  label,
+  dot: glazeVar(`${hue}-500`),
+  base,
+  bg50: glazeVar(`${hue}-50`),
+  pillBg: glazeVar(`${hue}-100`),
+  ink: glazeVar(`${hue}-700`),
+})
 
 export const SEMANTIC_TOKENS: Record<
   Status,
@@ -363,84 +290,68 @@ export const SEMANTIC_TOKENS: Record<
     ink: string
   }
 > = {
-  normal: {
-    name: '正常',
-    label: '正常',
-    dot: '#49A851',
-    base: '薄荷 500',
-    bg50: '#F1FAEC',
-    pillBg: '#E2F5DA',
-    ink: '#2F6B28',
-  },
-  warning: {
-    name: '注意',
-    label: '注意',
-    dot: '#E3A33B',
-    base: '杏桃 500',
-    bg50: '#FEF6EA',
-    pillBg: '#FBEBD4',
-    ink: '#8A4B12',
-  },
-  error: {
-    name: '异常',
-    label: '异常',
-    dot: '#E5603B',
-    base: '珊瑚 500',
-    bg50: '#FEF2EE',
-    pillBg: '#FDE5DC',
-    ink: '#A6360F',
-  },
-  info: {
-    name: '信息',
-    label: '进行中',
-    dot: '#4A9BD8',
-    base: '天蓝 500',
-    bg50: '#EEF7FD',
-    pillBg: '#DDF0FB',
-    ink: '#24557F',
-  },
+  normal: status('正常', '正常', '薄荷 500', 'mint'),
+  warning: status('注意', '注意', '杏桃 500', 'peach'),
+  error: status('异常', '异常', '珊瑚 500', 'coral'),
+  info: status('信息', '进行中', '天蓝 500', 'sky'),
   disabled: {
     name: '停用',
     label: '已停用',
-    dot: '#C5CAD3',
+    dot: glazeVar('n300'),
     base: '中性 300',
-    bg50: '#F6F7F9',
-    pillBg: '#F2F3F5',
-    ink: '#5B6170',
+    bg50: glazeVar('n25'),
+    pillBg: glazeVar('n50'),
+    ink: glazeVar('n700'),
   },
 }
 
+/**
+ * Theme-aware DataViz ramps. Because hue scales mirror in dark mode, sequential /
+ * heatmap ramps always run from "close to the surface" to "most prominent".
+ */
 export const DATAVIZ_PALETTES = {
   categorical: [
-    '#7B80EA',
-    '#2FA79B',
-    '#E3A33B',
-    '#E0607E',
-    '#4A9BD8',
-    '#49A851',
-    '#A970D6',
-    '#D4B21E',
+    glazeVar('periwinkle-500'),
+    glazeVar('aqua-500'),
+    glazeVar('peach-500'),
+    glazeVar('rose-500'),
+    glazeVar('sky-500'),
+    glazeVar('mint-500'),
+    glazeVar('lilac-500'),
+    glazeVar('lemon-500'),
   ],
-  sequential: ['#E4E6FD', '#B5BAF6', '#7B80EA', '#4A4FB8', '#262B7A'],
+  sequential: [
+    glazeVar('periwinkle-100'),
+    glazeVar('periwinkle-300'),
+    glazeVar('periwinkle-500'),
+    glazeVar('periwinkle-700'),
+    glazeVar('periwinkle-900'),
+  ],
   diverging: [
-    '#A6360F',
-    '#E5603B',
-    '#F7B39C',
-    '#F2F3F5',
-    '#93DAD3',
-    '#2FA79B',
-    '#17625B',
+    glazeVar('coral-700'),
+    glazeVar('coral-500'),
+    glazeVar('coral-300'),
+    glazeVar('n50'),
+    glazeVar('aqua-300'),
+    glazeVar('aqua-500'),
+    glazeVar('aqua-700'),
   ],
-  heatmapLevels: ['#F2F3F5', '#E4E6FD', '#B5BAF6', '#7B80EA', '#4A4FB8'],
+  heatmapLevels: [
+    glazeVar('n50'),
+    glazeVar('periwinkle-100'),
+    glazeVar('periwinkle-300'),
+    glazeVar('periwinkle-500'),
+    glazeVar('periwinkle-700'),
+  ],
 } as const
 
 export const RADII_TOKENS = [
-  { px: 28, label: '卡片 / Dialog / Drawer', bg: '#DDF0FB', size: 96 },
-  { px: 20, label: '弹出浮层（Menu / Select / Popover）', bg: '#E4E6FD', size: 84 },
-  { px: 18, label: '多行与内嵌块（Textarea / Fieldset / Accordion）', bg: '#F4E3F6', size: 74 },
-  { px: 14, label: '应用图标 / 下拉菜单项（12px）', bg: '#D5F2EF', size: 56 },
-  { px: 10, label: '图标底（Checkbox 6px）', bg: '#FBF3C9', size: 40 },
-  { px: 999, label: '全圆胶囊（Button / Select / Input / Switch / Tabs）', bg: '#E8EBF0', size: 72, height: 26, displayLabel: '全圆' },
+  { px: 28, label: '卡片 / Dialog / Drawer', bg: 'var(--glaze-sky-100)', size: 96 },
+  { px: 20, label: '弹出浮层（Menu / Select / Popover）', bg: 'var(--glaze-periwinkle-100)', size: 84 },
+  { px: 18, label: '多行与内嵌块（Textarea / Fieldset / Accordion）', bg: 'var(--glaze-lilac-100)', size: 74 },
+  { px: 14, label: '应用图标 / 下拉菜单项（12px）', bg: 'var(--glaze-aqua-100)', size: 56 },
+  { px: 10, label: '图标底（Checkbox 6px）', bg: 'var(--glaze-lemon-100)', size: 40 },
+  { px: 999, label: '全圆胶囊（Button / Select / Input / Switch / Tabs）', bg: 'var(--glaze-n100)', size: 72, height: 26, displayLabel: '全圆' },
 ] as const
 
 export const SPACING_TOKENS = [
@@ -463,7 +374,7 @@ export const TYPOGRAPHY_SCALE = [
     lh: '68px',
     weight: 800,
     ls: '-0.03em',
-    color: '#1B1F27',
+    color: 'var(--glaze-n900)',
     spec: 'Jakarta 800 · 68 / 68 · 字距 -3%',
   },
   {
@@ -474,7 +385,7 @@ export const TYPOGRAPHY_SCALE = [
     lh: '50px',
     weight: 800,
     ls: '-0.03em',
-    color: '#1B1F27',
+    color: 'var(--glaze-n900)',
     spec: 'Jakarta 800 · 48 / 50',
   },
   {
@@ -485,7 +396,7 @@ export const TYPOGRAPHY_SCALE = [
     lh: '36px',
     weight: 800,
     ls: '-0.02em',
-    color: '#1B1F27',
+    color: 'var(--glaze-n900)',
     spec: 'Jakarta 800 · 32 / 36',
   },
   {
@@ -496,7 +407,7 @@ export const TYPOGRAPHY_SCALE = [
     lh: '46px',
     weight: 800,
     ls: '-0.02em',
-    color: '#123A5C',
+    color: 'var(--glaze-sky-900)',
     spec: 'Jakarta / 思源黑体 800 · 38 / 46',
   },
   {
@@ -507,7 +418,7 @@ export const TYPOGRAPHY_SCALE = [
     lh: '28px',
     weight: 800,
     ls: '0',
-    color: '#1B1F27',
+    color: 'var(--glaze-n900)',
     spec: 'Jakarta / 思源黑体 800 · 22 / 28',
   },
   {
@@ -518,7 +429,7 @@ export const TYPOGRAPHY_SCALE = [
     lh: '24px',
     weight: 700,
     ls: '0',
-    color: '#1B1F27',
+    color: 'var(--glaze-n900)',
     spec: 'Inter / 思源黑体 700 · 17 / 24',
   },
   {
@@ -529,7 +440,7 @@ export const TYPOGRAPHY_SCALE = [
     lh: '24px',
     weight: 400,
     ls: '0',
-    color: '#1B1F27',
+    color: 'var(--glaze-n900)',
     spec: '400 · 15 / 24',
   },
   {
@@ -540,7 +451,7 @@ export const TYPOGRAPHY_SCALE = [
     lh: '20px',
     weight: 500,
     ls: '0',
-    color: '#5B6170',
+    color: 'var(--glaze-n700)',
     spec: '500 · 14 / 20',
   },
   {
@@ -551,7 +462,7 @@ export const TYPOGRAPHY_SCALE = [
     lh: '16px',
     weight: 400,
     ls: '0',
-    color: '#6B7280',
+    color: 'var(--glaze-n600)',
     spec: '400 · 12 / 16 · 最小字号',
   },
 ] as const

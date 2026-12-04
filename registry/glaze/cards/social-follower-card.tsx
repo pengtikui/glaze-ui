@@ -3,7 +3,7 @@ import { ArrowUpRight, Bell, BellRinging, Check, Plus, SealCheck } from '@phosph
 import { Tile } from '@/components/ui/tile'
 import { PRESS_CLASS } from '@/lib/motion'
 import { getSocialPlatform, SocialPlatformBadge, type SocialPlatformId } from '@/lib/social'
-import { HUE_PALETTES, SEMANTIC_TOKENS, TILE_THEMES, type Status, type TileTone } from '@/lib/tokens'
+import { HUE_PALETTES, SEMANTIC_TOKENS, TILE_THEMES, type Status, type TileTone, glass } from '@/lib/tokens'
 
 export interface SocialFollowerCardProps {
   /** 社交平台预设（支持 65 个国内外主流平台），自动匹配品牌徽章、色相与默认动词 */
@@ -73,9 +73,9 @@ export function SocialFollowerCard({
 
   const softBtnBg = theme.dark
     ? 'rgba(255,255,255,0.16)'
-    : theme.bg === '#FFFFFF'
-      ? '#F2F3F5'
-      : 'rgba(255,255,255,0.68)'
+    : theme.id === 'white'
+      ? 'var(--glaze-n50)'
+      : glass(0.68)
 
   const toggleFollow = (e: React.MouseEvent<HTMLButtonElement>) => {
     e.stopPropagation()
@@ -97,8 +97,8 @@ export function SocialFollowerCard({
             aria-pressed={following}
             className={`inline-flex h-7 cursor-pointer items-center gap-1 rounded-full px-2.5 text-[11.5px] font-bold whitespace-nowrap glaze-focus ${PRESS_CLASS}`}
             style={{
-              backgroundColor: following ? softBtnBg : theme.dark ? '#FFFFFF' : theme.ink,
-              color: following ? theme.ink : theme.dark ? '#1B1F27' : '#FFFFFF',
+              backgroundColor: following ? softBtnBg : theme.ink,
+              color: following ? theme.ink : theme.onInk,
             }}
           >
             {following ? <Check size={12} weight="bold" /> : <Plus size={12} weight="bold" />}

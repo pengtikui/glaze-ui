@@ -13,6 +13,7 @@ npx shadcn@latest add @glaze/toggle-group
 - **Exports**: `ToggleGroup`
 - **Base UI Primitive**: `@base-ui/react/toggle-group` ([Base UI Docs](https://base-ui.com/react/components/toggle-group))
 - **NPM Dependencies**: `@base-ui/react`, `cn`
+- **Registry Dependencies**: `@glaze/style`
 
 ## API Reference
 
@@ -40,7 +41,7 @@ export function ToggleGroup({
   return (
     <BaseToggleGroup
       className={cn(
-        'inline-flex items-center gap-1 rounded-full bg-[#F2F3F5] p-1',
+        'inline-flex items-center gap-1 rounded-full bg-glaze-n50 p-1',
         className,
       )}
       {...props}

@@ -44,21 +44,21 @@ export function ItemListCard({
             key={row.id ?? i}
             type="button"
             onClick={row.onClick}
-            className="flex items-center gap-3 min-h-11.75 w-full border-0 bg-transparent px-1 -mx-1 rounded-item text-left transition-colors hover:bg-[#F6F7F9] cursor-pointer glaze-focus"
-            style={{ borderTop: i === 0 ? 'none' : '1px solid #F2F3F5' }}
+            className="flex items-center gap-3 min-h-11.75 w-full border-0 bg-transparent px-1 -mx-1 rounded-item text-left transition-colors hover:bg-glaze-n25 cursor-pointer glaze-focus"
+            style={{ borderTop: i === 0 ? 'none' : '1px solid var(--glaze-n50)' }}
           >
             <IconTile hue={row.hue} size="sm" className="w-7.5 h-7.5 rounded-icon text-[13px]">
               {row.mark}
             </IconTile>
             <span className="flex-1 min-w-0 flex items-baseline gap-2">
-              <span className="text-[14px] font-semibold text-[#1B1F27] truncate">
+              <span className="text-[14px] font-semibold text-glaze-n900 truncate">
                 {row.name}
               </span>
-              <span className="text-[12px] text-[#6B7280] truncate">
+              <span className="text-[12px] text-glaze-n600 truncate">
                 {row.subtitle}
               </span>
             </span>
-            <span className="text-[13px] text-[#5B6170] shrink-0 whitespace-nowrap">{row.value}</span>
+            <span className="text-[13px] text-glaze-n700 shrink-0 whitespace-nowrap">{row.value}</span>
             <StatusPill status={row.status} size="sm">
               {row.statusLabel}
             </StatusPill>

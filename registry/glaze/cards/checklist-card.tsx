@@ -39,7 +39,7 @@ export function ChecklistCard({
                     setCheckedMap((prev) => ({ ...prev, [it.id]: Boolean(v) }))
                   }
                   label={
-                    <span className={isDone ? 'text-[#8A90A0] line-through' : ''}>
+                    <span className={isDone ? 'text-glaze-n500 line-through' : ''}>
                       {it.label}
                     </span>
                   }

@@ -20,7 +20,7 @@ export function HueTag({
   const palette = HUE_PALETTES[hue]
   const colors =
     tone === 'neutral'
-      ? { backgroundColor: '#F2F3F5', color: '#5B6170' }
+      ? { backgroundColor: 'var(--glaze-n50)', color: 'var(--glaze-n700)' }
       : tone === 'solid'
         ? { backgroundColor: palette[500], color: '#FFFFFF' }
         : { backgroundColor: palette[100], color: palette[700] }

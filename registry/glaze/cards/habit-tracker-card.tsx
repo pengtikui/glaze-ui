@@ -1,5 +1,5 @@
 import { Tile } from '@/components/ui/tile'
-import { HUE_PALETTES, TILE_THEMES, type Hue, type TileTone } from '@/lib/tokens'
+import { HUE_PALETTES, TILE_THEMES, type Hue, type TileTone, glass } from '@/lib/tokens'
 
 export function HabitTrackerCard({
   title,
@@ -27,9 +27,9 @@ export function HabitTrackerCard({
             style={{
               backgroundColor: theme.dark
                 ? 'rgba(255,255,255,0.1)'
-                : theme.bg === '#FFFFFF'
-                  ? '#F6F7F9'
-                  : 'rgba(255,255,255,0.65)',
+                : theme.id === 'white'
+                  ? 'var(--glaze-n25)'
+                  : glass(0.65),
             }}
           >
             <div className="flex items-center justify-between gap-2 text-[13px] font-bold" style={{ color: theme.ink }}>

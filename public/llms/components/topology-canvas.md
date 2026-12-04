@@ -39,7 +39,7 @@ Extends: `Omit<
 | `nodeStatusOverrides?` | `Map<string, Status>` | — | External status overrides for nodes (e.g. fault impact simulation) |
 | `edgeStatusOverrides?` | `Map<string, Status>` | — | External status overrides for edges |
 | `showGrid?` | `boolean` | — | Show subtle Glaze dot grid background |
-| `surface?` | `'canvas' \| 'transparent'` | — | Canvas surface mode ('canvas' uses #F2F4F8, 'transparent' blends inside a Tile) |
+| `surface?` | `'canvas' \| 'transparent'` | — | Canvas surface mode ('canvas' uses var(--glaze-canvas), 'transparent' blends inside a Tile) |
 | `draggable?` | `boolean` | — | Allow dragging nodes to adjust layout temporarily |
 | `autoLayout?` | `boolean` | — | Automatically compute collision-free compound layout with Eclipse Layout Kernel (`elkjs`) |
 | `layoutOptions?` | `Omit<TopologyLayoutOptions, 'direction' \| 'density'>` | — | Fine-grained ELK layout spacing & algorithm options when `autoLayout` is enabled |
@@ -144,7 +144,7 @@ export interface TopologyCanvasProps
   edgeStatusOverrides?: Map<string, Status>
   /** Show subtle Glaze dot grid background */
   showGrid?: boolean
-  /** Canvas surface mode ('canvas' uses #F2F4F8, 'transparent' blends inside a Tile) */
+  /** Canvas surface mode ('canvas' uses var(--glaze-canvas), 'transparent' blends inside a Tile) */
   surface?: 'canvas' | 'transparent'
   /** Allow dragging nodes to adjust layout temporarily */
   draggable?: boolean
@@ -371,7 +371,7 @@ function TopologyCanvasInner({
         data-direction={direction}
         className={cn(
           'glaze-topology relative h-full w-full overflow-hidden',
-          surface === 'canvas' ? 'bg-[#F2F4F8]' : 'bg-transparent',
+          surface === 'canvas' ? 'bg-glaze-canvas' : 'bg-transparent',
           className,
         )}
       >
@@ -403,7 +403,7 @@ function TopologyCanvasInner({
               variant={BackgroundVariant.Dots}
               gap={22}
               size={1.4}
-              color="#CBD2DF"
+              color="var(--glaze-n300)"
             />
           )}
           {children}

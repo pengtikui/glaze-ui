@@ -70,7 +70,7 @@ export function Select({
     >
       <BaseSelect.Trigger
         className={cn(
-          'inline-flex w-full cursor-pointer items-center justify-between gap-2 px-4 text-[#1B1F27]',
+          'inline-flex w-full cursor-pointer items-center justify-between gap-2 px-4 text-glaze-n900',
           PILL_CONTROL,
           surface === 'white' ? CONTROL_WHITE : CONTROL_SOFT,
           size === 'sm' ? 'h-9 text-[13px]' : 'h-11 text-[14px]',
@@ -83,11 +83,11 @@ export function Select({
             val ? (
               labelByValue.get(val) ?? val
             ) : (
-              <span className="text-[#8A90A0]">{placeholder}</span>
+              <span className="text-glaze-n500">{placeholder}</span>
             )
           }
         </BaseSelect.Value>
-        <BaseSelect.Icon className="shrink-0 text-[#8A90A0]">
+        <BaseSelect.Icon className="shrink-0 text-glaze-n500">
           <CaretUpDown size={15} weight="bold" />
         </BaseSelect.Icon>
       </BaseSelect.Trigger>
@@ -105,9 +105,9 @@ export function Select({
               {grouped
                 ? grouped.map(([groupName, groupItems], idx) => (
                     <React.Fragment key={groupName}>
-                      {idx > 0 && <div className="my-1 h-px bg-[#EEF0F3]" />}
+                      {idx > 0 && <div className="my-1 h-px bg-glaze-n150" />}
                       <BaseSelect.Group>
-                        <BaseSelect.GroupLabel className="px-3 py-1.5 text-[11px] font-bold tracking-wide text-[#8A90A0] uppercase">
+                        <BaseSelect.GroupLabel className="px-3 py-1.5 text-[11px] font-bold tracking-wide text-glaze-n500 uppercase">
                           {groupName}
                         </BaseSelect.GroupLabel>
                         {groupItems.map((opt) => (
@@ -133,22 +133,22 @@ function SelectOptionItem({ option }: { option: SelectOption }) {
       value={option.value}
       disabled={option.disabled}
       className={cn(
-        'flex cursor-pointer items-center justify-between gap-3 rounded-item px-3 py-2 text-[14px] text-[#1B1F27] select-none outline-none',
+        'flex cursor-pointer items-center justify-between gap-3 rounded-item px-3 py-2 text-[14px] text-glaze-n900 select-none outline-none',
         'transition-colors duration-150 ease-[cubic-bezier(0.2,0,0,1)]',
-        'data-highlighted:bg-[#F2F3F5]',
-        'data-selected:bg-[#E4E6FD]/70 data-selected:font-semibold data-selected:text-[#262B7A]',
+        'data-highlighted:bg-glaze-n50',
+        'data-selected:bg-glaze-periwinkle-100/70 data-selected:font-semibold data-selected:text-glaze-periwinkle-900',
         'data-disabled:pointer-events-none data-disabled:opacity-40',
       )}
     >
       <div className="flex min-w-0 flex-col">
         <BaseSelect.ItemText className="truncate">{option.label}</BaseSelect.ItemText>
         {option.description && (
-          <span className="truncate text-[12px] font-normal text-[#6B7280]">
+          <span className="truncate text-[12px] font-normal text-glaze-n600">
             {option.description}
           </span>
         )}
       </div>
-      <BaseSelect.ItemIndicator className="shrink-0 text-[#4A4FB8]">
+      <BaseSelect.ItemIndicator className="shrink-0 text-glaze-periwinkle-700">
         <Check size={15} weight="bold" />
       </BaseSelect.ItemIndicator>
     </BaseSelect.Item>

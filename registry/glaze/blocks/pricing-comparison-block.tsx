@@ -70,15 +70,15 @@ export function PricingComparisonBlock({
           <HueTag hue="periwinkle" size="sm">
             Pricing & Plans
           </HueTag>
-          <h2 className="m-0 mt-2 font-glaze-display text-[26px] font-extrabold text-[#123A5C]">
+          <h2 className="m-0 mt-2 font-glaze-display text-[26px] font-extrabold text-glaze-sky-900">
             {title}
           </h2>
-          <p className="m-0 mt-1 text-[14px] text-[#5B6170]">{subtitle}</p>
+          <p className="m-0 mt-1 text-[14px] text-glaze-n700">{subtitle}</p>
         </div>
 
         <div className="flex flex-wrap items-center gap-3">
           <div className="flex items-center gap-2">
-            <span className="shrink-0 text-[13px] font-semibold text-[#5B6170]">团队席位</span>
+            <span className="shrink-0 text-[13px] font-semibold text-glaze-n700">团队席位</span>
             <NumberField
               surface="white"
               unit="席"
@@ -95,7 +95,7 @@ export function PricingComparisonBlock({
             size="sm"
             value={billing}
             onValueChange={setBilling}
-            listClassName="bg-white"
+            listClassName="bg-glaze-n0"
             options={[
               { value: 'monthly', label: '按月付费' },
               { value: 'yearly', label: '按年省 20%' },
@@ -176,7 +176,7 @@ export function PricingComparisonBlock({
       </div>
 
       <Tile tone="white" size="s" className="gap-3 p-6">
-        <span className="font-glaze-display text-[16px] font-extrabold text-[#123A5C]">
+        <span className="font-glaze-display text-[16px] font-extrabold text-glaze-sky-900">
           计费常见问题
         </span>
         <Accordion defaultValue={['q1']}>

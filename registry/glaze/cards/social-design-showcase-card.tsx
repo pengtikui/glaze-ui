@@ -3,7 +3,7 @@ import { ArrowUpRight, BookmarkSimple, Check, Eye, Heart, Plus } from '@phosphor
 import { Tile } from '@/components/ui/tile'
 import { PRESS_CLASS } from '@/lib/motion'
 import { getSocialPlatform, SocialPlatformBadge, type SocialPlatformId } from '@/lib/social'
-import { HUE_PALETTES, TILE_THEMES, type Hue, type TileTone } from '@/lib/tokens'
+import { HUE_PALETTES, TILE_THEMES, type Hue, type TileTone, glass, alpha } from '@/lib/tokens'
 
 export interface DesignShowcaseShot {
   id: string
@@ -58,7 +58,7 @@ function ShotPreviewArt({ style = 'ui-grid', hue }: { style?: DesignShowcaseShot
         <div className="flex h-16 w-12 flex-col gap-1.5 rounded-t-[10px] bg-white/90 p-1.5">
           <span className="h-2 w-6 rounded-full" style={{ backgroundColor: p[500] }} />
           <span className="h-4 w-full rounded-[4px]" style={{ backgroundColor: p[100] }} />
-          <span className="h-2 w-8 rounded-full bg-[#E8EBF0]" />
+          <span className="h-2 w-8 rounded-full bg-glaze-n100" />
         </div>
         <div className="flex h-12 w-10 flex-col gap-1 rounded-t-[10px] bg-white/70 p-1.5">
           <span className="h-2 w-5 rounded-full" style={{ backgroundColor: p[300] }} />
@@ -112,9 +112,9 @@ export function SocialDesignShowcaseCard({
 
   const softSurface = theme.dark
     ? 'rgba(255,255,255,0.1)'
-    : theme.bg === '#FFFFFF'
-      ? '#F6F7F9'
-      : 'rgba(255,255,255,0.72)'
+    : theme.id === 'white'
+      ? 'var(--glaze-n25)'
+      : glass(0.72)
 
   const toggleFollow = () => {
     const next = !following
@@ -145,8 +145,8 @@ export function SocialDesignShowcaseCard({
           aria-pressed={following}
           className={`inline-flex h-8 shrink-0 cursor-pointer items-center gap-1 rounded-full px-3.5 text-[12px] font-bold whitespace-nowrap glaze-focus ${PRESS_CLASS}`}
           style={{
-            backgroundColor: following ? softSurface : theme.dark ? '#FFFFFF' : theme.ink,
-            color: following ? theme.ink : theme.dark ? '#1B1F27' : '#FFFFFF',
+            backgroundColor: following ? softSurface : theme.ink,
+            color: following ? theme.ink : theme.onInk,
           }}
         >
           {following ? <Check size={13} weight="bold" /> : <Plus size={13} weight="bold" />}
@@ -190,7 +190,7 @@ export function SocialDesignShowcaseCard({
                   <span
                     className="absolute top-2 left-2 rounded-full px-2 py-0.5 text-[10px] font-bold"
                     style={{
-                      backgroundColor: 'rgba(255,255,255,0.88)',
+                      backgroundColor: alpha('var(--glaze-n0)', 88),
                       color: palette[900],
                     }}
                   >

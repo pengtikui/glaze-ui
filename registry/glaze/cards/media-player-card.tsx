@@ -3,7 +3,7 @@ import { MusicNotes, Pause, Play, SkipBack, SkipForward } from '@phosphor-icons/
 import { Progress } from '@/components/ui/progress'
 import { Tile } from '@/components/ui/tile'
 import { PRESS_CLASS } from '@/lib/motion'
-import { TILE_THEMES, type TileTone } from '@/lib/tokens'
+import { TILE_THEMES, type TileTone, glass } from '@/lib/tokens'
 
 export function MediaPlayerCard({
   title,
@@ -20,9 +20,9 @@ export function MediaPlayerCard({
 }) {
   const [playing, setPlaying] = React.useState(true)
   const theme = TILE_THEMES[tone]
-  const ctrlBg = theme.dark ? 'rgba(255,255,255,0.14)' : theme.bg === '#FFFFFF' ? '#F2F3F5' : 'rgba(255,255,255,0.72)'
-  const playBg = theme.dark ? '#FFFFFF' : theme.ink
-  const playFg = theme.dark ? '#1B1F27' : '#FFFFFF'
+  const ctrlBg = theme.dark ? 'rgba(255,255,255,0.14)' : theme.id === 'white' ? 'var(--glaze-n50)' : glass(0.72)
+  const playBg = theme.ink
+  const playFg = theme.onInk
   return (
     <Tile size="w" tone={tone} className="justify-between">
       <div className="flex items-center justify-between gap-4">

@@ -3,7 +3,7 @@ import { BookmarkSimple, Check, Eye, Heart, Play, Plus } from '@phosphor-icons/r
 import { Tile } from '@/components/ui/tile'
 import { PRESS_CLASS } from '@/lib/motion'
 import { getSocialPlatform, SocialPlatformBadge, type SocialPlatformId } from '@/lib/social'
-import { HUE_PALETTES, TILE_THEMES, type Hue, type TileTone } from '@/lib/tokens'
+import { HUE_PALETTES, TILE_THEMES, type Hue, type TileTone, glass } from '@/lib/tokens'
 
 export interface SocialVideoDropCardProps {
   /** 平台预设（如 bilibili / youtube / douyin / tiktok / xiaoyuzhou / apple-podcasts / spotify） */
@@ -58,9 +58,9 @@ export function SocialVideoDropCard({
 
   const chipBg = theme.dark
     ? 'rgba(255,255,255,0.14)'
-    : theme.bg === '#FFFFFF'
-      ? '#F6F7F9'
-      : 'rgba(255,255,255,0.72)'
+    : theme.id === 'white'
+      ? 'var(--glaze-n25)'
+      : glass(0.72)
 
   const toggleSubscribe = (e: React.MouseEvent<HTMLButtonElement>) => {
     e.stopPropagation()

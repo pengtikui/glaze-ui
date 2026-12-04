@@ -78,7 +78,7 @@ function SelectControlledDemo() {
           { value: 'prod', label: '生产环境 (prod)', description: '多活边缘分发' },
         ]}
       />
-      <div className="flex items-center justify-between text-[12px] text-[#6B7280]">
+      <div className="flex items-center justify-between text-[12px] text-glaze-n600">
         <span>当前环境：{env}</span>
         <div className="flex gap-1.5">
           <Button size="sm" variant="secondary" onClick={() => setEnv('dev')}>
@@ -184,7 +184,7 @@ function AutocompleteEmailDemo() {
         items={suggestions}
         placeholder="输入收件人邮箱..."
       />
-      <div className="flex items-center justify-between text-[12px] text-[#6B7280]">
+      <div className="flex items-center justify-between text-[12px] text-glaze-n600">
         <span>当前输入：{val || '空'}</span>
         {val && (
           <Button size="sm" variant="ghost" onClick={() => setVal('')}>
@@ -245,7 +245,7 @@ function ContextMenuHeroDemo() {
         { id: 'delete', label: '删除项目', icon: <Trash size={15} />, danger: true, separatorBefore: true, onSelect: () => toast({ title: '已移入回收站', status: 'warning' }) },
       ]}
     >
-      <div className="flex h-32 w-full max-w-sm cursor-context-menu items-center justify-center rounded-[20px] border border-dashed border-[#CDD3DD] bg-[#F6F7F9] text-[13px] font-medium text-[#5B6170]">
+      <div className="flex h-32 w-full max-w-sm cursor-context-menu items-center justify-center rounded-[20px] border border-dashed border-glaze-n300 bg-glaze-n25 text-[13px] font-medium text-glaze-n700">
         在此区域点击鼠标右键打开 ContextMenu
       </div>
     </ContextMenu>
@@ -284,8 +284,8 @@ function ContextMenuCheckedDemo() {
         },
       ]}
     >
-      <div className="flex h-36 w-full max-w-md cursor-context-menu flex-col items-center justify-center gap-2 rounded-[20px] border border-dashed border-[#CDD3DD] bg-[#F6F7F9] p-4 text-center">
-        <span className="text-[13px] font-semibold text-[#1B1F27]">右键切换画布显示选项</span>
+      <div className="flex h-36 w-full max-w-md cursor-context-menu flex-col items-center justify-center gap-2 rounded-[20px] border border-dashed border-glaze-n300 bg-glaze-n25 p-4 text-center">
+        <span className="text-[13px] font-semibold text-glaze-n900">右键切换画布显示选项</span>
         <div className="flex gap-2">
           <HueTag hue={showGrid ? 'mint' : 'periwinkle'} tone={showGrid ? 'soft' : 'neutral'} size="xs">
             参考网格：{showGrid ? '开' : '关'}
@@ -342,7 +342,7 @@ function MenubarInteractiveDemo() {
           </MenubarContent>
         </MenubarMenu>
       </Menubar>
-      <span className="text-[12px] text-[#6B7280]">当前布局视图：{cols}</span>
+      <span className="text-[12px] text-glaze-n600">当前布局视图：{cols}</span>
     </div>
   )
 }
@@ -400,7 +400,7 @@ function NavigationMenuInteractiveDemo() {
 function CommandInlineDemo() {
   const toast = useToast()
   return (
-    <Command className="max-w-md border border-[#EEF0F3]">
+    <Command className="max-w-md border border-glaze-n150">
       <CommandInput placeholder="输入指令或搜索页面..." />
       <CommandList className="max-h-64">
         <CommandEmpty>未找到匹配的命令</CommandEmpty>
@@ -409,7 +409,7 @@ function CommandInlineDemo() {
             onSelect={() => toast({ title: '已新建项目空间', status: 'normal' })}
             keywords={['new', 'project', '创建']}
           >
-            <FolderPlus size={16} weight="duotone" className="text-[#4A4FB8]" />
+            <FolderPlus size={16} weight="duotone" className="text-glaze-periwinkle-700" />
             <span>新建项目空间</span>
             <CommandShortcut>⌘N</CommandShortcut>
           </CommandItem>
@@ -417,7 +417,7 @@ function CommandInlineDemo() {
             onSelect={() => toast({ title: '已唤起 AI 助手', status: 'info' })}
             keywords={['ai', 'agent', '智能体']}
           >
-            <Sparkle size={16} weight="duotone" className="text-[#7B80EA]" />
+            <Sparkle size={16} weight="duotone" className="text-glaze-periwinkle-500" />
             <span>打开 AI 智能体工作台</span>
             <CommandShortcut>⌘J</CommandShortcut>
           </CommandItem>
@@ -425,7 +425,7 @@ function CommandInlineDemo() {
             onSelect={() => toast({ title: '已导出设计 Token', status: 'normal' })}
             keywords={['export', 'download', '导出']}
           >
-            <DownloadSimple size={16} weight="duotone" className="text-[#2FA79B]" />
+            <DownloadSimple size={16} weight="duotone" className="text-glaze-aqua-500" />
             <span>导出 Design Tokens JSON</span>
             <CommandShortcut>⌘E</CommandShortcut>
           </CommandItem>
@@ -436,12 +436,12 @@ function CommandInlineDemo() {
             onSelect={() => toast({ title: '打开外观与色板设置', status: 'info' })}
             keywords={['settings', 'theme', '设置']}
           >
-            <Gear size={16} weight="duotone" className="text-[#5B6170]" />
+            <Gear size={16} weight="duotone" className="text-glaze-n700" />
             <span>工作区偏好设置</span>
             <CommandShortcut>⌘,</CommandShortcut>
           </CommandItem>
           <CommandItem disabled>
-            <Trash size={16} weight="duotone" className="text-[#A6360F]" />
+            <Trash size={16} weight="duotone" className="text-glaze-coral-700" />
             <span>清空生产缓存（无权限）</span>
           </CommandItem>
         </CommandGroup>
@@ -464,7 +464,7 @@ function CommandDialogDemo() {
         <span>打开命令面板</span>
         <kbd className="rounded bg-white/20 px-1.5 py-0.5 font-glaze-mono text-[11px]">⌘K</kbd>
       </Button>
-      <span className="text-[12px] text-[#6B7280]">点击按钮体验基于 Base UI Dialog + cmdk 的模态搜索</span>
+      <span className="text-[12px] text-glaze-n600">点击按钮体验基于 Base UI Dialog + cmdk 的模态搜索</span>
 
       <CommandDialog
         open={open}
@@ -482,7 +482,7 @@ function CommandDialogDemo() {
                 toast({ title: '跳转到组件总览', status: 'info' })
               }}
             >
-              <GridFour size={16} weight="duotone" className="text-[#4A9BD8]" />
+              <GridFour size={16} weight="duotone" className="text-glaze-sky-500" />
               <span>浏览全部 Glaze 组件</span>
               <CommandShortcut>G C</CommandShortcut>
             </CommandItem>
@@ -492,7 +492,7 @@ function CommandDialogDemo() {
                 toast({ title: '已复制安装命令', status: 'normal' })
               }}
             >
-              <Copy size={16} weight="duotone" className="text-[#49A851]" />
+              <Copy size={16} weight="duotone" className="text-glaze-mint-500" />
               <span>复制 @glaze/command 安装命令</span>
               <CommandShortcut>⌘⇧C</CommandShortcut>
             </CommandItem>
@@ -505,7 +505,7 @@ function CommandDialogDemo() {
                 toast({ title: '已生成分享链接', status: 'normal' })
               }}
             >
-              <ShareNetwork size={16} weight="duotone" className="text-[#A970D6]" />
+              <ShareNetwork size={16} weight="duotone" className="text-glaze-lilac-500" />
               <span>分享当前工作区链接</span>
               <CommandShortcut>⌘⇧S</CommandShortcut>
             </CommandItem>
@@ -750,7 +750,7 @@ export function Example() {
       {
         id: 'white-surface',
         title: '画布背景纯白表面（surface="white"）',
-        description: '在 #F2F4F8 画布工具栏中保持高辨识度。',
+        description: '在 --glaze-canvas 画布工具栏中保持高辨识度。',
         surface: 'canvas',
         minHeight: 150,
         render: () => (
@@ -899,7 +899,7 @@ export function Example() {
         { id: 'delete', label: '删除项目', icon: <Trash size={15} />, danger: true, separatorBefore: true },
       ]}
     >
-      <div className="rounded-[20px] bg-[#F6F7F9] p-8 text-center">右键点击这里</div>
+      <div className="rounded-[20px] bg-glaze-n25 p-8 text-center">右键点击这里</div>
     </ContextMenu>
   )
 }`,
@@ -922,7 +922,7 @@ export function Example() {
         { id: 'grid', label: '显示参考网格', icon: <GridFour size={15} />, checked: showGrid, onSelect: () => setShowGrid((v) => !v) },
       ]}
     >
-      <div className="rounded-[20px] bg-[#F6F7F9] p-8 text-center">右键切换参考网格</div>
+      <div className="rounded-[20px] bg-glaze-n25 p-8 text-center">右键切换参考网格</div>
     </ContextMenu>
   )
 }`,
@@ -946,9 +946,9 @@ export function Example() {
                   { id: 'restart', label: '重启该节点', icon: <Trash size={15} />, danger: true, separatorBefore: true },
                 ]}
               >
-                <div className="flex cursor-context-menu flex-col gap-1 rounded-[20px] bg-white p-4">
-                  <span className="text-[13px] font-bold text-[#123A5C]">{node.name}</span>
-                  <span className="text-[12px] text-[#6B7280]">延迟 {node.latency} · 右键操作</span>
+                <div className="flex cursor-context-menu flex-col gap-1 rounded-[20px] bg-glaze-n0 p-4">
+                  <span className="text-[13px] font-bold text-glaze-sky-900">{node.name}</span>
+                  <span className="text-[12px] text-glaze-n600">延迟 {node.latency} · 右键操作</span>
                 </div>
               </ContextMenu>
             ))}
@@ -966,7 +966,7 @@ export function Example() {
         { id: 'restart', label: '重启节点', icon: <Trash size={15} />, danger: true, separatorBefore: true },
       ]}
     >
-      <div className="rounded-[20px] bg-white p-4">华东边缘 #1（右键操作）</div>
+      <div className="rounded-[20px] bg-glaze-n0 p-4">华东边缘 #1（右键操作）</div>
     </ContextMenu>
   )
 }`,
@@ -1047,7 +1047,7 @@ export function Example() {
         surface: 'canvas',
         minHeight: 150,
         render: () => (
-          <div className="flex w-full max-w-lg flex-wrap items-center justify-between gap-3 rounded-[20px] bg-white px-4 py-2.5">
+          <div className="flex w-full max-w-lg flex-wrap items-center justify-between gap-3 rounded-[20px] bg-glaze-n0 px-4 py-2.5">
             <Menubar className="bg-transparent p-0">
               <MenubarMenu>
                 <MenubarTrigger>项目</MenubarTrigger>
@@ -1075,7 +1075,7 @@ import { Menubar, MenubarContent, MenubarItem, MenubarMenu, MenubarTrigger } fro
 
 export function Example() {
   return (
-    <div className="flex items-center justify-between rounded-[20px] bg-white px-4 py-2.5">
+    <div className="flex items-center justify-between rounded-[20px] bg-glaze-n0 px-4 py-2.5">
       <Menubar>
         <MenubarMenu>
           <MenubarTrigger>项目</MenubarTrigger>
@@ -1169,8 +1169,8 @@ export function Example() {
         surface: 'canvas',
         minHeight: 160,
         render: () => (
-          <div className="flex w-full max-w-xl flex-wrap items-center justify-between gap-3 rounded-[22px] bg-white px-5 py-3">
-            <span className="font-glaze-display text-[17px] font-extrabold text-[#123A5C]">Glaze</span>
+          <div className="flex w-full max-w-xl flex-wrap items-center justify-between gap-3 rounded-[22px] bg-glaze-n0 px-5 py-3">
+            <span className="font-glaze-display text-[17px] font-extrabold text-glaze-sky-900">Glaze</span>
             <NavigationMenu
               menus={[
                 {
@@ -1192,7 +1192,7 @@ import { NavigationMenu } from '@/components/ui/navigation-menu'
 
 export function Example() {
   return (
-    <header className="flex items-center justify-between rounded-[22px] bg-white px-5 py-3">
+    <header className="flex items-center justify-between rounded-[22px] bg-glaze-n0 px-5 py-3">
       <span className="font-bold">Glaze</span>
       <NavigationMenu
         menus={[

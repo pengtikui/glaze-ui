@@ -3,7 +3,7 @@ import { ArrowUpRight, BookmarkSimple, ChatCircle, Eye, Heart, PushPin, Repeat }
 import { Tile } from '@/components/ui/tile'
 import { PRESS_CLASS } from '@/lib/motion'
 import { SocialPlatformBadge, type SocialPlatformId } from '@/lib/social'
-import { HUE_PALETTES, TILE_THEMES, type TileTone } from '@/lib/tokens'
+import { HUE_PALETTES, TILE_THEMES, type TileTone, glass } from '@/lib/tokens'
 
 export interface SocialPostHighlightCardProps {
   /** 社交平台预设（支持 X、小红书、微博、即刻、Threads、Bluesky、知乎等 65 个平台） */
@@ -55,9 +55,9 @@ export function SocialPostHighlightCard({
 
   const chipBg = theme.dark
     ? 'rgba(255,255,255,0.14)'
-    : theme.bg === '#FFFFFF'
-      ? '#F6F7F9'
-      : 'rgba(255,255,255,0.68)'
+    : theme.id === 'white'
+      ? 'var(--glaze-n25)'
+      : glass(0.68)
 
   const displayLikes = liked ? likes + 1 : likes
 

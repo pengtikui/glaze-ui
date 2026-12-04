@@ -56,14 +56,14 @@ const toc: TocItem[] = [
   <article class="flex flex-col gap-9">
     <header class="flex flex-col gap-2.5">
       <div class="flex flex-wrap items-center justify-between gap-2">
-        <div class="flex items-center gap-1.5 text-[12px] text-[#6B7280]">
-          <a href="/docs/components" class="font-medium text-[#6B7280] no-underline hover:text-[#123A5C]">
+        <div class="flex items-center gap-1.5 text-[12px] text-glaze-n600">
+          <a href="/docs/components" class="font-medium text-glaze-n600 no-underline hover:text-glaze-sky-900">
             组件
           </a>
           <span>/</span>
           <span>{cat?.title}</span>
           <span>/</span>
-          <span class="font-semibold text-[#1B1F27]">{comp.title}</span>
+          <span class="font-semibold text-glaze-n900">{comp.title}</span>
         </div>
 
         <div class="flex flex-wrap items-center gap-1.5">
@@ -72,7 +72,7 @@ const toc: TocItem[] = [
             href={`/r/${comp.slug}.json`}
             target="_blank"
             rel="noopener noreferrer"
-            class="inline-flex items-center gap-1 rounded-full bg-white px-3 py-1 text-[12px] font-semibold text-[#5B6170] no-underline hover:bg-[#E8EBF0] hover:text-[#1B1F27]"
+            class="inline-flex items-center gap-1 rounded-full bg-glaze-n0 px-3 py-1 text-[12px] font-semibold text-glaze-n700 no-underline hover:bg-glaze-n100 hover:text-glaze-n900"
           >
             <span>JSON ↗</span>
           </a>
@@ -81,7 +81,7 @@ const toc: TocItem[] = [
               href={comp.baseUiUrl}
               target="_blank"
               rel="noopener noreferrer"
-              class="inline-flex items-center gap-1 rounded-full bg-[#E4E6FD] px-3 py-1 text-[12px] font-semibold text-[#262B7A] no-underline hover:opacity-85"
+              class="inline-flex items-center gap-1 rounded-full bg-glaze-periwinkle-100 px-3 py-1 text-[12px] font-semibold text-glaze-periwinkle-900 no-underline hover:opacity-85"
             >
               <span>Base UI ↗</span>
             </a>
@@ -90,16 +90,16 @@ const toc: TocItem[] = [
       </div>
 
       <div class="flex flex-wrap items-baseline gap-2.5">
-        <h1 class="m-0 font-glaze-display text-[34px] leading-10 font-extrabold tracking-[-0.02em] text-[#123A5C]">
+        <h1 class="m-0 font-glaze-display text-[34px] leading-10 font-extrabold tracking-[-0.02em] text-glaze-sky-900">
           {comp.title}
         </h1>
-        <span class="text-[17px] font-bold text-[#6B7280]">{comp.cnTitle}</span>
-        <span class="inline-flex items-center rounded-full bg-[#E4E6FD] px-2.5 py-0.5 font-glaze-mono text-[11px] font-bold text-[#262B7A]">
+        <span class="text-[17px] font-bold text-glaze-n600">{comp.cnTitle}</span>
+        <span class="inline-flex items-center rounded-full bg-glaze-periwinkle-100 px-2.5 py-0.5 font-glaze-mono text-[11px] font-bold text-glaze-periwinkle-900">
           @glaze/{comp.slug}
         </span>
       </div>
 
-      <p class="m-0 text-[14px] text-[#5B6170]">{comp.description}</p>
+      <p class="m-0 text-[14px] text-glaze-n700">{comp.description}</p>
     </header>
 
     <section id="preview">
@@ -109,7 +109,7 @@ const toc: TocItem[] = [
     </section>
 
     <section id="installation" class="flex flex-col gap-3">
-      <h2 class="m-0 font-glaze-display text-[20px] font-extrabold text-[#1B1F27]">
+      <h2 class="m-0 font-glaze-display text-[20px] font-extrabold text-glaze-n900">
         安装
       </h2>
       <CliCommandIsland command={`shadcn@latest add @glaze/${comp.slug}`} client:load />
@@ -118,10 +118,10 @@ const toc: TocItem[] = [
     {examples.length > 0 && (
       <section id="examples" class="flex flex-col gap-8">
         <div class="flex items-baseline gap-2.5">
-          <h2 class="m-0 font-glaze-display text-[20px] font-extrabold text-[#1B1F27]">
+          <h2 class="m-0 font-glaze-display text-[20px] font-extrabold text-glaze-n900">
             示例
           </h2>
-          <span class="rounded-full bg-white px-2.5 py-0.5 text-[11px] font-bold text-[#6B7280]">
+          <span class="rounded-full bg-glaze-n0 px-2.5 py-0.5 text-[11px] font-bold text-glaze-n600">
             {examples.length} 个场景
           </span>
         </div>
@@ -130,11 +130,11 @@ const toc: TocItem[] = [
           {examples.map((ex, idx) => (
             <div id={`example-${ex.id}`} class="flex scroll-mt-24 flex-col gap-3">
               <div class="flex flex-col gap-1">
-                <h3 class="m-0 font-glaze-display text-[17px] font-extrabold text-[#123A5C]">
+                <h3 class="m-0 font-glaze-display text-[17px] font-extrabold text-glaze-sky-900">
                   {ex.title}
                 </h3>
                 {ex.description && (
-                  <p class="m-0 text-[13.5px] leading-relaxed text-[#5B6170]">
+                  <p class="m-0 text-[13.5px] leading-relaxed text-glaze-n700">
                     {ex.description}
                   </p>
                 )}
@@ -152,7 +152,7 @@ const toc: TocItem[] = [
     )}
 
     <section id="usage" class="flex flex-col gap-3">
-      <h2 class="m-0 font-glaze-display text-[20px] font-extrabold text-[#1B1F27]">
+      <h2 class="m-0 font-glaze-display text-[20px] font-extrabold text-glaze-n900">
         导入与源码
       </h2>
       <CodeBlockIsland
@@ -174,14 +174,14 @@ const toc: TocItem[] = [
 
     <ApiReference component={comp} />
 
-    <nav class="grid grid-cols-1 gap-3 border-t border-[#E5E8EE] pt-6 sm:grid-cols-2">
+    <nav class="grid grid-cols-1 gap-3 border-t border-glaze-n100 pt-6 sm:grid-cols-2">
       {prev ? (
         <a
           href={`/docs/components/${prev.slug}`}
-          class="flex items-center gap-3 rounded-[18px] bg-white px-4 py-3.5 no-underline transition-transform hover:-translate-y-0.5"
+          class="flex items-center gap-3 rounded-[18px] bg-glaze-n0 px-4 py-3.5 no-underline transition-transform hover:-translate-y-0.5"
         >
-          <span class="text-[#6B7280]">←</span>
-          <span class="font-glaze-display text-[15px] font-extrabold text-[#123A5C]">
+          <span class="text-glaze-n600">←</span>
+          <span class="font-glaze-display text-[15px] font-extrabold text-glaze-sky-900">
             {prev.title}
           </span>
         </a>
@@ -191,24 +191,24 @@ const toc: TocItem[] = [
       {next && (
         <a
           href={`/docs/components/${next.slug}`}
-          class="flex items-center justify-end gap-3 rounded-[18px] bg-white px-4 py-3.5 text-right no-underline transition-transform hover:-translate-y-0.5"
+          class="flex items-center justify-end gap-3 rounded-[18px] bg-glaze-n0 px-4 py-3.5 text-right no-underline transition-transform hover:-translate-y-0.5"
         >
-          <span class="font-glaze-display text-[15px] font-extrabold text-[#123A5C]">
+          <span class="font-glaze-display text-[15px] font-extrabold text-glaze-sky-900">
             {next.title}
           </span>
-          <span class="text-[#6B7280]">→</span>
+          <span class="text-glaze-n600">→</span>
         </a>
       )}
     </nav>
   </article>
 
-  <div slot="toc-footer" class="flex flex-col gap-1 border-t border-[#E5E8EE] pt-3">
+  <div slot="toc-footer" class="flex flex-col gap-1 border-t border-glaze-n100 pt-3">
     <CopyMarkdownButtonIsland slug={comp.slug} variant="link" client:load />
     <a
       href={`/r/${comp.slug}.json`}
       target="_blank"
       rel="noopener noreferrer"
-      class="flex items-center gap-1.5 py-1 text-[12px] font-medium text-[#5B6170] no-underline hover:text-[#123A5C]"
+      class="flex items-center gap-1.5 py-1 text-[12px] font-medium text-glaze-n700 no-underline hover:text-glaze-sky-900"
     >
       <span>Registry JSON ↗</span>
     </a>
@@ -216,7 +216,7 @@ const toc: TocItem[] = [
       href={`/llms/components/${comp.slug}.md`}
       target="_blank"
       rel="noopener noreferrer"
-      class="flex items-center gap-1.5 py-1 text-[12px] font-medium text-[#5B6170] no-underline hover:text-[#123A5C]"
+      class="flex items-center gap-1.5 py-1 text-[12px] font-medium text-glaze-n700 no-underline hover:text-glaze-sky-900"
     >
       <span>打开 .md ↗</span>
     </a>

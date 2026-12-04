@@ -41,12 +41,12 @@ export const Input = React.forwardRef<HTMLInputElement, InputProps>(
           )}
         >
           {leadingIcon && (
-            <span className="shrink-0 text-[#8A90A0]">{leadingIcon}</span>
+            <span className="shrink-0 text-glaze-n500">{leadingIcon}</span>
           )}
           <BaseInput
             ref={ref}
             className={cn(
-              'h-full w-full bg-transparent text-[#1B1F27] outline-none placeholder:text-[#8A90A0] disabled:cursor-not-allowed disabled:opacity-50',
+              'h-full w-full bg-transparent text-glaze-n900 outline-none placeholder:text-glaze-n500 disabled:cursor-not-allowed disabled:opacity-50',
               className,
             )}
             {...props}
@@ -60,11 +60,11 @@ export const Input = React.forwardRef<HTMLInputElement, InputProps>(
       <BaseInput
         ref={ref}
         className={cn(
-          'w-full px-4 text-[#1B1F27] placeholder:text-[#8A90A0]',
+          'w-full px-4 text-glaze-n900 placeholder:text-glaze-n500',
           heightClass,
           PILL_CONTROL,
           surfaceClass,
-          'data-invalid:ring-2 data-invalid:ring-inset data-invalid:ring-[#E5603B]',
+          'data-invalid:ring-2 data-invalid:ring-inset data-invalid:ring-glaze-coral-500',
           'disabled:cursor-not-allowed disabled:opacity-50',
           className,
         )}

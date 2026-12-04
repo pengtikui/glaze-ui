@@ -64,6 +64,26 @@ export function Providers({ children }: { children: React.ReactNode }) {
 }
 ```
 
+### 暗色模式（可选）
+
+`@glaze/style` 已内置明暗两套变量。安装主题控制器与切换控件后，在 `<head>` 内联初始化脚本即可：
+
+```bash
+npx shadcn@latest add @glaze/theme-toggle
+```
+
+```tsx
+import { THEME_INIT_SCRIPT } from '@/lib/theme'
+import { ThemeToggle } from '@/components/ui/theme-toggle'
+
+// <head>：在首屏绘制前应用已保存或系统的主题，避免闪烁
+<script dangerouslySetInnerHTML={{ __html: THEME_INIT_SCRIPT }} />
+
+// 任意位置：一键明暗切换，或浅色 / 深色 / 跟随系统三段胶囊
+<ThemeToggle />
+<ThemeToggle variant="segmented" showLabels />
+```
+
 ## 4. 按需安装
 
 ```bash
@@ -90,7 +110,7 @@ import { AreaTrendCard } from '@/components/cards/area-trend-card'
 
 export function DashboardExample() {
   return (
-    <div className="min-h-screen bg-[#F2F4F8] text-[#1B1F27]">
+    <div className="min-h-screen bg-glaze-canvas text-glaze-n900">
       <main className="mx-auto flex max-w-312 flex-col gap-8 px-6 py-10">
         <Grid>
           <StatusCard label="核心集群" statusText="运行正常" description="14/14 节点在线" tone="mint" />

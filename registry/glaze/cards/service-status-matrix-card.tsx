@@ -21,15 +21,15 @@ export function ServiceStatusMatrixCard({
         {services.map((s) => (
           <div
             key={s.name}
-            className="flex flex-col gap-2 rounded-inner bg-[#F6F7F9] px-4 py-3.5"
+            className="flex flex-col gap-2 rounded-inner bg-glaze-n25 px-4 py-3.5"
           >
             <div className="flex items-center justify-between">
               <div>
-                <span className="text-[14px] font-bold text-[#1B1F27]">{s.name}</span>
-                <span className="ml-2 text-[12px] text-[#8A90A0]">{s.region}</span>
+                <span className="text-[14px] font-bold text-glaze-n900">{s.name}</span>
+                <span className="ml-2 text-[12px] text-glaze-n500">{s.region}</span>
               </div>
               <div className="flex items-center gap-2">
-                <span className="font-glaze-mono text-[12px] font-bold text-[#2F6B28]">
+                <span className="font-glaze-mono text-[12px] font-bold text-glaze-mint-700">
                   {s.uptime}
                 </span>
                 <StatusPill status={s.status} size="sm" />
@@ -42,7 +42,7 @@ export function ServiceStatusMatrixCard({
                   className="flex-1 rounded-full"
                   style={{
                     backgroundColor:
-                      b === 1 ? '#49A851' : b === 0 ? '#E3A33B' : '#E5603B',
+                      b === 1 ? 'var(--glaze-mint-500)' : b === 0 ? 'var(--glaze-peach-500)' : 'var(--glaze-coral-500)',
                   }}
                 />
               ))}

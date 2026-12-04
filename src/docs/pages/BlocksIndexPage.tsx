@@ -39,14 +39,14 @@ function BlockShowcaseItem({ block }: { block: BlockDocMeta }) {
       <div className="flex flex-wrap items-end justify-between gap-3">
         <div className="flex flex-col gap-1">
           <div className="flex flex-wrap items-center gap-2">
-            <h2 className="m-0 font-glaze-display text-[21px] font-extrabold text-[#123A5C]">
+            <h2 className="m-0 font-glaze-display text-[21px] font-extrabold text-glaze-sky-900">
               {block.title}
             </h2>
             <HueTag hue={(block.tone as Hue) || 'periwinkle'} size="xs">
               {block.exportName}
             </HueTag>
           </div>
-          <p className="m-0 text-[13.5px] text-[#5B6170]">{block.description}</p>
+          <p className="m-0 text-[13.5px] text-glaze-n700">{block.description}</p>
         </div>
 
         <div className="flex flex-wrap items-center gap-2">
@@ -54,7 +54,7 @@ function BlockShowcaseItem({ block }: { block: BlockDocMeta }) {
             size="sm"
             value={tab}
             onValueChange={setTab}
-            listClassName="bg-[#E6E9F0]"
+            listClassName="bg-glaze-n100"
             options={[
               { value: 'preview', label: '预览' },
               { value: 'code', label: '源码' },
@@ -62,7 +62,7 @@ function BlockShowcaseItem({ block }: { block: BlockDocMeta }) {
           />
 
           {tab === 'preview' && (
-            <div className="hidden items-center rounded-full bg-[#E6E9F0] p-1 sm:inline-flex">
+            <div className="hidden items-center rounded-full bg-glaze-n100 p-1 sm:inline-flex">
               {(
                 [
                   { id: 'desktop', icon: Desktop, label: '桌面' },
@@ -80,8 +80,8 @@ function BlockShowcaseItem({ block }: { block: BlockDocMeta }) {
                     className={cn(
                       'inline-flex h-7 w-8 cursor-pointer items-center justify-center rounded-full transition-colors',
                       viewport === item.id
-                        ? 'bg-white text-[#123A5C] shadow-[0_1px_2px_rgba(16,24,40,0.08)]'
-                        : 'text-[#6B7280] hover:text-[#1B1F27]',
+                        ? 'bg-glaze-n0 text-glaze-sky-900 shadow-[0_1px_2px_rgba(16,24,40,0.08)]'
+                        : 'text-glaze-n600 hover:text-glaze-n900',
                     )}
                   >
                     <Icon size={14} weight="bold" />
@@ -95,7 +95,7 @@ function BlockShowcaseItem({ block }: { block: BlockDocMeta }) {
             href={standaloneUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex h-9 items-center gap-1.5 rounded-full bg-[#1B1F27] px-3.5 text-[12px] font-semibold text-white no-underline transition-colors hover:bg-[#2B313D]"
+            className="inline-flex h-9 items-center gap-1.5 rounded-full bg-glaze-inverse px-3.5 text-[12px] font-semibold text-glaze-on-inverse no-underline transition-colors hover:bg-glaze-inverse-hover"
           >
             <span>独立打开</span>
             <ArrowSquareOut size={13} weight="bold" />
@@ -107,17 +107,17 @@ function BlockShowcaseItem({ block }: { block: BlockDocMeta }) {
 
       {tab === 'preview' ? (
         viewport === 'desktop' ? (
-          <div className="rounded-[32px] bg-[#E8ECF3]/75 p-4 sm:p-6">
+          <div className="rounded-[32px] bg-glaze-n100/75 p-4 sm:p-6">
             {renderBlock ? renderBlock() : null}
           </div>
         ) : (
-          <div className="flex justify-center overflow-x-auto rounded-[32px] bg-[#E8ECF3]/75 p-4 sm:p-6">
+          <div className="flex justify-center overflow-x-auto rounded-[32px] bg-glaze-n100/75 p-4 sm:p-6">
             <iframe
               key={`${standaloneUrl}-${viewport}`}
               src={standaloneUrl}
               title={block.title}
               style={{ width: VIEWPORT_WIDTH[viewport], height: 640 }}
-              className="max-w-full rounded-[24px] border border-[#DCE1EA] bg-[#F2F4F8] transition-[width] duration-200"
+              className="max-w-full rounded-[24px] border border-glaze-n100 bg-glaze-canvas transition-[width] duration-200"
             />
           </div>
         )
@@ -157,7 +157,7 @@ export function BlocksIndexPage({ hideHeader = false }: { hideHeader?: boolean }
   }, [category, query])
 
   return (
-    <div className="min-h-screen bg-[#F2F4F8] text-[#1B1F27]">
+    <div className="min-h-screen bg-glaze-canvas text-glaze-n900">
       {!hideHeader && <SiteHeader />}
 
       <main className="mx-auto flex max-w-[1340px] flex-col gap-10 px-4 pt-9 pb-24 sm:px-6">
@@ -165,14 +165,14 @@ export function BlocksIndexPage({ hideHeader = false }: { hideHeader?: boolean }
           <div className="flex flex-wrap items-end justify-between gap-4">
             <div className="flex flex-col gap-1">
               <div className="flex items-baseline gap-3">
-                <h1 className="m-0 font-glaze-display text-[34px] leading-10 font-extrabold tracking-[-0.02em] text-[#123A5C]">
+                <h1 className="m-0 font-glaze-display text-[34px] leading-10 font-extrabold tracking-[-0.02em] text-glaze-sky-900">
                   Blocks
                 </h1>
-                <span className="text-[14px] text-[#6B7280]">
+                <span className="text-[14px] text-glaze-n600">
                   {filtered.length} / {BLOCKS_LIST.length} 个复合业务区块
                 </span>
               </div>
-              <p className="m-0 text-[13.5px] text-[#5B6170]">
+              <p className="m-0 text-[13.5px] text-glaze-n700">
                 组合组件与卡片封装的通用业务区块，可直接嵌入页面。
               </p>
             </div>
@@ -197,8 +197,8 @@ export function BlocksIndexPage({ hideHeader = false }: { hideHeader?: boolean }
                 className={cn(
                   'cursor-pointer rounded-full px-3.5 py-1.5 text-[12px] font-semibold transition-colors',
                   category === cat.id
-                    ? 'bg-[#123A5C] text-white'
-                    : 'bg-white text-[#5B6170] hover:bg-[#E8EBF0] hover:text-[#1B1F27]',
+                    ? 'bg-glaze-sky-900 text-glaze-on-inverse'
+                    : 'bg-glaze-n0 text-glaze-n700 hover:bg-glaze-n100 hover:text-glaze-n900',
                 )}
               >
                 {cat.title}

@@ -17,7 +17,7 @@ export function Menubar({
   return (
     <BaseMenubar
       className={cn(
-        'inline-flex items-center gap-1 rounded-full bg-[#F2F3F5] p-1',
+        'inline-flex items-center gap-1 rounded-full bg-glaze-n50 p-1',
         className,
       )}
     >
@@ -38,7 +38,7 @@ export function MenubarTrigger({
   return (
     <BaseMenu.Trigger
       className={cn(
-        'inline-flex h-8 cursor-pointer items-center rounded-full px-3.5 text-[13px] font-semibold text-[#1B1F27] select-none outline-none transition-[background-color,color,box-shadow] duration-150 ease-[cubic-bezier(0.2,0,0,1)] hover:bg-white data-popup-open:bg-white data-popup-open:shadow-[0_1px_3px_rgba(16,24,40,0.08)]',
+        'inline-flex h-8 cursor-pointer items-center rounded-full px-3.5 text-[13px] font-semibold text-glaze-n900 select-none outline-none transition-[background-color,color,box-shadow] duration-150 ease-[cubic-bezier(0.2,0,0,1)] hover:bg-glaze-raised data-popup-open:bg-glaze-raised data-popup-open:shadow-[0_1px_3px_rgba(16,24,40,0.08)]',
         className,
       )}
     >
@@ -77,11 +77,11 @@ export function MenubarItem({
   return (
     <BaseMenu.Item
       onClick={onClick}
-      className="flex cursor-pointer items-center justify-between gap-4 rounded-item px-3 py-2 text-[13px] font-medium text-[#1B1F27] outline-none transition-colors duration-150 ease-[cubic-bezier(0.2,0,0,1)] data-highlighted:bg-[#F2F3F5]"
+      className="flex cursor-pointer items-center justify-between gap-4 rounded-item px-3 py-2 text-[13px] font-medium text-glaze-n900 outline-none transition-colors duration-150 ease-[cubic-bezier(0.2,0,0,1)] data-highlighted:bg-glaze-n50"
     >
       <span>{children}</span>
       {shortcut && (
-        <span className="font-glaze-mono text-[11px] text-[#8A90A0]">{shortcut}</span>
+        <span className="font-glaze-mono text-[11px] text-glaze-n500">{shortcut}</span>
       )}
     </BaseMenu.Item>
   )

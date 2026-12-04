@@ -27,7 +27,7 @@ export function EventTimelineCard({
     <Tile size="t" tone={tone} className="justify-start gap-4.5">
       <div className="flex items-baseline justify-between gap-2">
         <span className="text-[17px] font-bold">{title}</span>
-        <span className="text-[12px] text-[#6B7280]">{subtitle}</span>
+        <span className="text-[12px] text-glaze-n600">{subtitle}</span>
       </div>
       <div className="flex flex-col">
         {events.map((ev, i) => {
@@ -42,7 +42,7 @@ export function EventTimelineCard({
               {!isLast && (
                 <span
                   aria-hidden="true"
-                  className="absolute left-1 top-3 bottom-0 w-0.5 bg-[#EEF0F3]"
+                  className="absolute left-1 top-3 bottom-0 w-0.5 bg-glaze-n150"
                 />
               )}
               <StatusDot
@@ -54,7 +54,7 @@ export function EventTimelineCard({
                 <span className="text-[13px] font-semibold leading-5 truncate">
                   {ev.text}
                 </span>
-                <span className="text-[12px] text-[#6B7280]">{ev.time}</span>
+                <span className="text-[12px] text-glaze-n600">{ev.time}</span>
               </span>
             </div>
           )

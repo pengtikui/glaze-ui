@@ -19,8 +19,8 @@ export const Command = React.forwardRef<
     <CommandPrimitive
       ref={ref}
       className={cn(
-        'flex h-full w-full flex-col overflow-hidden rounded-tile text-[#1B1F27] outline-none',
-        surface === 'white' ? 'bg-white' : 'bg-[#F6F7F9]',
+        'flex h-full w-full flex-col overflow-hidden rounded-tile text-glaze-n900 outline-none',
+        surface === 'white' ? 'bg-glaze-n0' : 'bg-glaze-n25',
         className,
       )}
       {...props}
@@ -58,11 +58,11 @@ export function CommandDialog({
   return (
     <BaseDialog.Root open={open} onOpenChange={onOpenChange}>
       <BaseDialog.Portal>
-        <BaseDialog.Backdrop className="glaze-dialog-backdrop fixed inset-0 z-50 bg-[#1B1F27]/38" />
+        <BaseDialog.Backdrop className="glaze-dialog-backdrop fixed inset-0 z-50 bg-glaze-scrim" />
         <BaseDialog.Viewport className="fixed inset-0 z-50 flex items-start justify-center overflow-y-auto px-4 pt-[12vh] pb-6">
           <BaseDialog.Popup
             className={cn(
-              'glaze-dialog-popup relative w-full overflow-hidden rounded-tile bg-white shadow-[0_24px_64px_rgba(18,58,92,0.20)] outline-none',
+              'glaze-dialog-popup relative w-full overflow-hidden rounded-tile bg-glaze-n0 shadow-glaze-modal outline-none',
               className,
             )}
             style={{ maxWidth }}
@@ -73,7 +73,7 @@ export function CommandDialog({
               <BaseDialog.Close
                 aria-label="关闭命令面板"
                 className={cn(
-                  'absolute top-3 right-3.5 z-10 inline-flex h-7 w-7 cursor-pointer items-center justify-center rounded-full bg-[#F2F3F5] text-[#5B6170] hover:bg-[#E8EBF0] hover:text-[#1B1F27]',
+                  'absolute top-3 right-3.5 z-10 inline-flex h-7 w-7 cursor-pointer items-center justify-center rounded-full bg-glaze-n50 text-glaze-n700 hover:bg-glaze-n100 hover:text-glaze-n900',
                   PRESS_CLASS,
                 )}
               >
@@ -108,17 +108,17 @@ export const CommandInput = React.forwardRef<
     <div
       cmdk-input-wrapper=""
       className={cn(
-        'flex items-center gap-3 border-b border-[#EEF0F3] px-4 py-3.5',
+        'flex items-center gap-3 border-b border-glaze-n150 px-4 py-3.5',
         wrapperClassName,
       )}
     >
-      <span className="inline-flex shrink-0 items-center text-[#8A90A0]">
+      <span className="inline-flex shrink-0 items-center text-glaze-n500">
         {leadingIcon ?? <MagnifyingGlass size={18} weight="bold" />}
       </span>
       <CommandPrimitive.Input
         ref={ref}
         className={cn(
-          'flex h-6 w-full border-0 bg-transparent pr-8 text-[15px] text-[#1B1F27] outline-none placeholder:text-[#8A90A0] disabled:cursor-not-allowed disabled:opacity-50',
+          'flex h-6 w-full border-0 bg-transparent pr-8 text-[15px] text-glaze-n900 outline-none placeholder:text-glaze-n500 disabled:cursor-not-allowed disabled:opacity-50',
           className,
         )}
         {...props}
@@ -156,7 +156,7 @@ export const CommandEmpty = React.forwardRef<
   return (
     <CommandPrimitive.Empty
       ref={ref}
-      className={cn('py-10 text-center text-[13.5px] text-[#8A90A0]', className)}
+      className={cn('py-10 text-center text-[13.5px] text-glaze-n500', className)}
       {...props}
     />
   )
@@ -172,7 +172,7 @@ export const CommandLoading = React.forwardRef<
   return (
     <CommandPrimitive.Loading
       ref={ref}
-      className={cn('py-6 text-center text-[13px] text-[#8A90A0]', className)}
+      className={cn('py-6 text-center text-[13px] text-glaze-n500', className)}
       {...props}
     />
   )
@@ -213,7 +213,7 @@ export const CommandGroup = React.forwardRef<
         else if (ref) ref.current = node
       }}
       className={cn(
-        'overflow-hidden text-[#1B1F27] [&_[cmdk-group-heading]]:px-3 [&_[cmdk-group-heading]]:pt-2 [&_[cmdk-group-heading]]:pb-1.5 [&_[cmdk-group-heading]]:text-[11px] [&_[cmdk-group-heading]]:font-bold [&_[cmdk-group-heading]]:tracking-[0.04em] [&_[cmdk-group-heading]]:text-[#8A90A0] [&_[cmdk-group-heading]]:uppercase',
+        'overflow-hidden text-glaze-n900 [&_[cmdk-group-heading]]:px-3 [&_[cmdk-group-heading]]:pt-2 [&_[cmdk-group-heading]]:pb-1.5 [&_[cmdk-group-heading]]:text-[11px] [&_[cmdk-group-heading]]:font-bold [&_[cmdk-group-heading]]:tracking-[0.04em] [&_[cmdk-group-heading]]:text-glaze-n500 [&_[cmdk-group-heading]]:uppercase',
         className,
       )}
       {...props}
@@ -231,7 +231,7 @@ export const CommandSeparator = React.forwardRef<
   return (
     <CommandPrimitive.Separator
       ref={ref}
-      className={cn('mx-2 my-1.5 h-px bg-[#EEF0F3]', className)}
+      className={cn('mx-2 my-1.5 h-px bg-glaze-n150', className)}
       {...props}
     />
   )
@@ -260,8 +260,8 @@ export const CommandItem = React.forwardRef<
         else if (ref) ref.current = node
       }}
       className={cn(
-        'relative flex cursor-pointer items-center gap-2.5 rounded-control px-3 py-2.5 text-[13.5px] font-medium text-[#1B1F27] outline-none select-none transition-colors duration-150',
-        'data-[selected=true]:bg-[#F3F4FE] data-[selected=true]:text-[#262B7A]',
+        'relative flex cursor-pointer items-center gap-2.5 rounded-control px-3 py-2.5 text-[13.5px] font-medium text-glaze-n900 outline-none select-none transition-colors duration-150',
+        'data-[selected=true]:bg-glaze-periwinkle-50 data-[selected=true]:text-glaze-periwinkle-900',
         'data-[disabled=true]:pointer-events-none data-[disabled=true]:opacity-45',
         className,
       )}
@@ -276,7 +276,7 @@ export function CommandShortcut({ className, ...props }: CommandShortcutProps) {
   return (
     <span
       className={cn(
-        'ml-auto inline-flex shrink-0 items-center rounded-md bg-[#F2F3F5] px-1.5 py-0.5 font-glaze-mono text-[11px] font-semibold tracking-wider text-[#5B6170]',
+        'ml-auto inline-flex shrink-0 items-center rounded-md bg-glaze-n50 px-1.5 py-0.5 font-glaze-mono text-[11px] font-semibold tracking-wider text-glaze-n700',
         className,
       )}
       {...props}
@@ -290,7 +290,7 @@ export function CommandFooter({ className, ...props }: CommandFooterProps) {
   return (
     <div
       className={cn(
-        'flex items-center justify-between gap-2 border-t border-[#EEF0F3] bg-[#F6F7F9] px-4 py-2 text-[11px] text-[#6B7280]',
+        'flex items-center justify-between gap-2 border-t border-glaze-n150 bg-glaze-n25 px-4 py-2 text-[11px] text-glaze-n600',
         className,
       )}
       {...props}

@@ -17,7 +17,7 @@ export function AreaTrendCard({
   summary,
   points = [18, 20, 14, 22, 34, 30, 16, 26, 56, 48, 38, 58, 88, 82, 64, 70, 74, 72],
   axisLabels,
-  accentColor = '#7B80EA',
+  accentColor = 'var(--glaze-periwinkle-500)',
   tone = 'white',
 }: AreaTrendCardProps) {
   const theme = TILE_THEMES[tone]

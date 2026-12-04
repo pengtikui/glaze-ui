@@ -51,11 +51,11 @@ export function getChartTheme(tile: TileTheme): ChartTheme {
     gridColor: isDark
       ? 'rgba(255,255,255,0.12)'
       : tile.id === 'white'
-        ? '#EEF0F3'
+        ? 'var(--glaze-n150)'
         : tile.divider,
     axisColor: isDark ? 'rgba(255,255,255,0.68)' : tile.soft,
     cursorFill: isDark ? 'rgba(255,255,255,0.08)' : 'rgba(27,31,39,0.045)',
-    cursorStroke: isDark ? 'rgba(255,255,255,0.28)' : '#CDD3DD',
+    cursorStroke: isDark ? 'rgba(255,255,255,0.28)' : 'var(--glaze-n300)',
   }
 }
 
@@ -226,8 +226,8 @@ export function ChartTooltipContent({
         'pointer-events-none tabular-nums',
         compact ? 'min-w-26 rounded-item px-2.5 py-1.5 text-[11px]' : 'min-w-36 rounded-inner px-3.5 py-2.5 text-[12px]',
         isInk
-          ? 'border border-white/10 bg-[#1B1F27] text-white shadow-[0_8px_24px_rgba(27,31,39,0.22)]'
-          : 'border border-[#E8EBF0] bg-white text-[#1B1F27] shadow-[var(--glaze-shadow-overlay)]',
+          ? 'glaze-on-dark border border-white/10 bg-glaze-ink text-white shadow-[0_8px_24px_rgba(27,31,39,0.22)]'
+          : 'glaze-elevated border border-glaze-n100 bg-glaze-n0 text-glaze-n900 shadow-glaze-overlay',
         className,
       )}
     >
@@ -236,7 +236,7 @@ export function ChartTooltipContent({
           className={cn(
             'font-semibold',
             compact ? 'mb-1 text-[11px]' : 'mb-1.5 text-[12px]',
-            isInk ? 'text-white/70' : 'text-[#5B6170]',
+            isInk ? 'text-white/70' : 'text-glaze-n700',
           )}
         >
           {formattedLabel}
@@ -292,7 +292,7 @@ export function ChartTooltipContent({
                 <span
                   className={cn(
                     'truncate',
-                    isInk ? 'text-white/80' : 'text-[#5B6170]',
+                    isInk ? 'text-white/80' : 'text-glaze-n700',
                   )}
                 >
                   {displayName}
@@ -301,7 +301,7 @@ export function ChartTooltipContent({
               <span
                 className={cn(
                   'shrink-0 font-glaze-display font-bold whitespace-nowrap',
-                  isInk ? 'text-white' : 'text-[#1B1F27]',
+                  isInk ? 'text-white' : 'text-glaze-n900',
                 )}
               >
                 {formattedVal}

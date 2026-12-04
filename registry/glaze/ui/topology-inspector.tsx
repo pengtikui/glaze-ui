@@ -101,7 +101,7 @@ export function TopologyInspector({
         onPointerDown={stopBubble}
         onTouchStart={stopBubble}
         className={cn(
-          'flex w-full max-w-[356px] touch-manipulation flex-col overflow-hidden rounded-tile border border-[#E8EBF0] bg-white',
+          'flex w-full max-w-[356px] touch-manipulation flex-col overflow-hidden rounded-tile border border-glaze-n100 bg-glaze-n0',
           className,
         )}
         style={{
@@ -115,10 +115,10 @@ export function TopologyInspector({
               <FlowArrow size={18} weight="duotone" />
             </IconTile>
             <div className="min-w-0">
-              <h3 className="m-0 truncate font-glaze-display text-[16px] font-extrabold text-[#1B1F27]">
+              <h3 className="m-0 truncate font-glaze-display text-[16px] font-extrabold text-glaze-n900">
                 {edge.data?.label ?? '网络链路'}
               </h3>
-              <p className="m-0 mt-0.5 truncate font-glaze-mono text-[12px] text-[#6B7280]">
+              <p className="m-0 mt-0.5 truncate font-glaze-mono text-[12px] text-glaze-n600">
                 {edge.data?.protocol ?? 'TCP / IP'}
               </p>
             </div>
@@ -145,40 +145,40 @@ export function TopologyInspector({
                 {status === 'error' ? '链路异常' : status === 'warning' ? '高延迟 / 降级' : sem.label}
               </StatusPill>
               {edge.data?.utilization !== undefined && (
-                <span className="font-glaze-mono text-[12px] font-semibold text-[#5B6170]">
+                <span className="font-glaze-mono text-[12px] font-semibold text-glaze-n700">
                   负载 {edge.data.utilization}%
                 </span>
               )}
             </div>
 
             {/* Endpoints */}
-            <div className="flex flex-col gap-2 rounded-inner bg-[#F6F7F9] p-3">
-              <span className="text-[11px] font-semibold text-[#8A90A0]">链路端点</span>
+            <div className="flex flex-col gap-2 rounded-inner bg-glaze-n25 p-3">
+              <span className="text-[11px] font-semibold text-glaze-n500">链路端点</span>
               <div className="flex flex-col gap-1.5">
                 {src && (
                   <button
                     type="button"
                     onClick={() => onSelect?.({ type: 'node', id: src.id })}
-                    className="flex cursor-pointer items-center justify-between gap-2 rounded-item bg-white px-3 py-2 text-left transition-colors hover:bg-[#EEF7FD]"
+                    className="flex cursor-pointer items-center justify-between gap-2 rounded-item bg-glaze-n0 px-3 py-2 text-left transition-colors hover:bg-glaze-sky-50"
                   >
-                    <span className="inline-flex min-w-0 items-center gap-2 text-[13px] font-semibold text-[#1B1F27]">
-                      <ArrowRight size={13} className="shrink-0 text-[#4A9BD8]" />
+                    <span className="inline-flex min-w-0 items-center gap-2 text-[13px] font-semibold text-glaze-n900">
+                      <ArrowRight size={13} className="shrink-0 text-glaze-sky-500" />
                       <span className="truncate">{src.data.label}</span>
                     </span>
-                    <span className="shrink-0 text-[11px] text-[#8A90A0]">源端</span>
+                    <span className="shrink-0 text-[11px] text-glaze-n500">源端</span>
                   </button>
                 )}
                 {tgt && (
                   <button
                     type="button"
                     onClick={() => onSelect?.({ type: 'node', id: tgt.id })}
-                    className="flex cursor-pointer items-center justify-between gap-2 rounded-item bg-white px-3 py-2 text-left transition-colors hover:bg-[#EEF7FD]"
+                    className="flex cursor-pointer items-center justify-between gap-2 rounded-item bg-glaze-n0 px-3 py-2 text-left transition-colors hover:bg-glaze-sky-50"
                   >
-                    <span className="inline-flex min-w-0 items-center gap-2 text-[13px] font-semibold text-[#1B1F27]">
-                      <ArrowLeft size={13} className="shrink-0 text-[#7B80EA]" />
+                    <span className="inline-flex min-w-0 items-center gap-2 text-[13px] font-semibold text-glaze-n900">
+                      <ArrowLeft size={13} className="shrink-0 text-glaze-periwinkle-500" />
                       <span className="truncate">{tgt.data.label}</span>
                     </span>
-                    <span className="shrink-0 text-[11px] text-[#8A90A0]">目标</span>
+                    <span className="shrink-0 text-[11px] text-glaze-n500">目标</span>
                   </button>
                 )}
               </div>
@@ -187,36 +187,36 @@ export function TopologyInspector({
             {/* Key Link Metrics */}
             <div className="grid grid-cols-2 gap-2">
               {edge.data?.bandwidth && (
-                <div className="rounded-control bg-[#F6F7F9] p-3">
-                  <span className="block text-[11px] text-[#8A90A0]">实时带宽 / 速率</span>
-                  <span className="mt-0.5 block font-glaze-mono text-[15px] font-bold text-[#1B1F27]">
+                <div className="rounded-control bg-glaze-n25 p-3">
+                  <span className="block text-[11px] text-glaze-n500">实时带宽 / 速率</span>
+                  <span className="mt-0.5 block font-glaze-mono text-[15px] font-bold text-glaze-n900">
                     {edge.data.bandwidth}
                   </span>
                 </div>
               )}
               {edge.data?.latency && (
-                <div className="rounded-control bg-[#F6F7F9] p-3">
-                  <span className="block text-[11px] text-[#8A90A0]">往返延迟 RTT</span>
-                  <span className="mt-0.5 block font-glaze-mono text-[15px] font-bold text-[#1B1F27]">
+                <div className="rounded-control bg-glaze-n25 p-3">
+                  <span className="block text-[11px] text-glaze-n500">往返延迟 RTT</span>
+                  <span className="mt-0.5 block font-glaze-mono text-[15px] font-bold text-glaze-n900">
                     {edge.data.latency}
                   </span>
                 </div>
               )}
               {edge.data?.loss && (
-                <div className="rounded-control bg-[#F6F7F9] p-3">
-                  <span className="block text-[11px] text-[#8A90A0]">丢包 / 错误率</span>
+                <div className="rounded-control bg-glaze-n25 p-3">
+                  <span className="block text-[11px] text-glaze-n500">丢包 / 错误率</span>
                   <span
                     className="mt-0.5 block font-glaze-mono text-[15px] font-bold"
-                    style={{ color: status === 'error' ? '#A6360F' : '#1B1F27' }}
+                    style={{ color: status === 'error' ? 'var(--glaze-coral-700)' : 'var(--glaze-n900)' }}
                   >
                     {edge.data.loss}
                   </span>
                 </div>
               )}
               {edge.data?.protocol && (
-                <div className="rounded-control bg-[#F6F7F9] p-3">
-                  <span className="block text-[11px] text-[#8A90A0]">传输协议</span>
-                  <span className="mt-0.5 block font-glaze-mono text-[15px] font-bold text-[#1B1F27]">
+                <div className="rounded-control bg-glaze-n25 p-3">
+                  <span className="block text-[11px] text-glaze-n500">传输协议</span>
+                  <span className="mt-0.5 block font-glaze-mono text-[15px] font-bold text-glaze-n900">
                     {edge.data.protocol}
                   </span>
                 </div>
@@ -225,17 +225,17 @@ export function TopologyInspector({
 
             {/* Sparkline Trend */}
             {edge.data?.series && edge.data.series.length > 1 && (
-              <div className="rounded-inner bg-[#F6F7F9] p-3.5">
+              <div className="rounded-inner bg-glaze-n25 p-3.5">
                 <div className="mb-2 flex items-center justify-between text-[12px]">
-                  <span className="font-semibold text-[#5B6170]">近 12 采样周期吞吐趋势</span>
-                  <Pulse size={14} className="text-[#4A9BD8]" />
+                  <span className="font-semibold text-glaze-n700">近 12 采样周期吞吐趋势</span>
+                  <Pulse size={14} className="text-glaze-sky-500" />
                 </div>
                 <SparkChart data={edge.data.series} variant="area" hue={hue} height={64} label="吞吐" />
               </div>
             )}
 
             {edge.data?.description && (
-              <p className="m-0 text-[13px] leading-5 text-[#5B6170]">{edge.data.description}</p>
+              <p className="m-0 text-[13px] leading-5 text-glaze-n700">{edge.data.description}</p>
             )}
           </div>
         </ScrollArea>
@@ -263,7 +263,7 @@ export function TopologyInspector({
         onPointerDown={stopBubble}
         onTouchStart={stopBubble}
         className={cn(
-          'flex w-full max-w-[356px] touch-manipulation flex-col overflow-hidden rounded-tile border border-[#E8EBF0] bg-white',
+          'flex w-full max-w-[356px] touch-manipulation flex-col overflow-hidden rounded-tile border border-glaze-n100 bg-glaze-n0',
           className,
         )}
         style={{
@@ -280,11 +280,11 @@ export function TopologyInspector({
                 {node.data.summary ?? SEMANTIC_TOKENS[status].label}
               </StatusPill>
             </div>
-            <h3 className="m-0 mt-2 truncate font-glaze-display text-[17px] font-extrabold text-[#1B1F27]">
+            <h3 className="m-0 mt-2 truncate font-glaze-display text-[17px] font-extrabold text-glaze-n900">
               {node.data.label}
             </h3>
             {node.data.subtitle && (
-              <p className="m-0 mt-0.5 font-glaze-mono text-[12px] text-[#6B7280]">
+              <p className="m-0 mt-0.5 font-glaze-mono text-[12px] text-glaze-n600">
                 {node.data.subtitle}
               </p>
             )}
@@ -305,7 +305,7 @@ export function TopologyInspector({
 
         <ScrollArea className="max-h-[calc(100vh-220px)] flex-1">
           <div className="flex flex-col gap-3 px-5 pb-5">
-            <span className="text-[12px] font-semibold text-[#5B6170]">
+            <span className="text-[12px] font-semibold text-glaze-n700">
               区域内节点（{children.length}）
             </span>
             <div className="flex flex-col gap-1.5">
@@ -316,14 +316,14 @@ export function TopologyInspector({
                     key={child.id}
                     type="button"
                     onClick={() => onSelect?.({ type: 'node', id: child.id })}
-                    className="flex cursor-pointer items-center justify-between gap-2 rounded-control bg-[#F6F7F9] px-3 py-2.5 text-left transition-colors hover:bg-[#EEF7FD]"
+                    className="flex cursor-pointer items-center justify-between gap-2 rounded-control bg-glaze-n25 px-3 py-2.5 text-left transition-colors hover:bg-glaze-sky-50"
                   >
                     <div className="min-w-0">
-                      <div className="truncate text-[13px] font-semibold text-[#1B1F27]">
+                      <div className="truncate text-[13px] font-semibold text-glaze-n900">
                         {child.data.label}
                       </div>
                       {(child.data.subtitle || child.data.address) && (
-                        <div className="truncate font-glaze-mono text-[11px] text-[#6B7280]">
+                        <div className="truncate font-glaze-mono text-[11px] text-glaze-n600">
                           {child.data.subtitle ?? child.data.address}
                         </div>
                       )}
@@ -357,7 +357,7 @@ export function TopologyInspector({
       onPointerDown={stopBubble}
       onTouchStart={stopBubble}
       className={cn(
-        'flex w-full max-w-[356px] touch-manipulation flex-col overflow-hidden rounded-tile border border-[#E8EBF0] bg-white',
+        'flex w-full max-w-[356px] touch-manipulation flex-col overflow-hidden rounded-tile border border-glaze-n100 bg-glaze-n0',
         className,
       )}
       style={{
@@ -371,10 +371,10 @@ export function TopologyInspector({
             {node.data.icon ?? <TopologyKindIcon kind={kind} size={18} />}
           </IconTile>
           <div className="min-w-0">
-            <h3 className="m-0 truncate font-glaze-display text-[16px] font-extrabold text-[#1B1F27]">
+            <h3 className="m-0 truncate font-glaze-display text-[16px] font-extrabold text-glaze-n900">
               {node.data.label}
             </h3>
-            <p className="m-0 mt-0.5 truncate font-glaze-mono text-[12px] text-[#6B7280]">
+            <p className="m-0 mt-0.5 truncate font-glaze-mono text-[12px] text-glaze-n600">
               {node.data.address ?? node.data.subtitle ?? kindMeta.label}
             </p>
           </div>
@@ -410,26 +410,26 @@ export function TopologyInspector({
               {node.data.layer ?? kindMeta.label}
             </HueTag>
             {node.data.location && (
-              <span className="rounded-full bg-[#F2F3F5] px-2 py-0.5 font-glaze-mono text-[11px] font-medium text-[#5B6170]">
+              <span className="rounded-full bg-glaze-n50 px-2 py-0.5 font-glaze-mono text-[11px] font-medium text-glaze-n700">
                 {node.data.location}
               </span>
             )}
           </div>
 
           {node.data.description && (
-            <p className="m-0 text-[13px] leading-5 text-[#5B6170]">{node.data.description}</p>
+            <p className="m-0 text-[13px] leading-5 text-glaze-n700">{node.data.description}</p>
           )}
 
           {/* Metrics Grid */}
           {node.data.metrics && node.data.metrics.length > 0 && (
             <div className="grid grid-cols-2 gap-2">
               {node.data.metrics.map((m, idx) => (
-                <div key={idx} className="rounded-control bg-[#F6F7F9] p-3">
-                  <span className="block text-[11px] font-medium text-[#8A90A0]">{m.label}</span>
+                <div key={idx} className="rounded-control bg-glaze-n25 p-3">
+                  <span className="block text-[11px] font-medium text-glaze-n500">{m.label}</span>
                   <span
                     className="mt-0.5 block font-glaze-mono text-[15px] font-bold"
                     style={{
-                      color: m.status ? SEMANTIC_TOKENS[m.status].ink : '#1B1F27',
+                      color: m.status ? SEMANTIC_TOKENS[m.status].ink : 'var(--glaze-n900)',
                     }}
                   >
                     {m.value}
@@ -441,12 +441,12 @@ export function TopologyInspector({
 
           {/* Live Telemetry SparkChart */}
           {node.data.series && node.data.series.length > 1 && (
-            <div className="rounded-inner bg-[#F6F7F9] p-3.5">
+            <div className="rounded-inner bg-glaze-n25 p-3.5">
               <div className="mb-2 flex items-center justify-between text-[12px]">
-                <span className="font-semibold text-[#5B6170]">
+                <span className="font-semibold text-glaze-n700">
                   {node.data.seriesLabel ?? '近 12 周期负载趋势'}
                 </span>
-                <span className="font-glaze-mono text-[11px] text-[#8A90A0]">
+                <span className="font-glaze-mono text-[11px] text-glaze-n500">
                   {node.data.series[node.data.series.length - 1]}
                   {node.data.seriesUnit ?? ''}
                 </span>
@@ -467,7 +467,7 @@ export function TopologyInspector({
             <div className="flex flex-col gap-2.5">
               {upstreamEdges.length > 0 && (
                 <div className="flex flex-col gap-1.5">
-                  <span className="text-[11px] font-semibold text-[#8A90A0]">
+                  <span className="text-[11px] font-semibold text-glaze-n500">
                     上游入口（{upstreamEdges.length}）
                   </span>
                   {upstreamEdges.map((edge) => {
@@ -479,13 +479,13 @@ export function TopologyInspector({
                         key={edge.id}
                         type="button"
                         onClick={() => onSelect?.({ type: 'node', id: peer.id })}
-                        className="flex cursor-pointer items-center justify-between gap-2 rounded-item bg-[#F6F7F9] px-3 py-2 text-left transition-colors hover:bg-[#EEF7FD]"
+                        className="flex cursor-pointer items-center justify-between gap-2 rounded-item bg-glaze-n25 px-3 py-2 text-left transition-colors hover:bg-glaze-sky-50"
                       >
-                        <span className="inline-flex min-w-0 items-center gap-2 text-[12.5px] font-semibold text-[#1B1F27]">
-                          <ArrowRight size={12} className="shrink-0 text-[#4A9BD8]" />
+                        <span className="inline-flex min-w-0 items-center gap-2 text-[12.5px] font-semibold text-glaze-n900">
+                          <ArrowRight size={12} className="shrink-0 text-glaze-sky-500" />
                           <span className="truncate">{peer.data.label}</span>
                         </span>
-                        <span className="inline-flex shrink-0 items-center gap-1.5 font-glaze-mono text-[11px] text-[#6B7280]">
+                        <span className="inline-flex shrink-0 items-center gap-1.5 font-glaze-mono text-[11px] text-glaze-n600">
                           {edge.data?.latency ?? edge.data?.bandwidth ?? edge.data?.protocol}
                           <StatusDot status={eStatus} size="sm" animated={false} />
                         </span>
@@ -497,7 +497,7 @@ export function TopologyInspector({
 
               {downstreamEdges.length > 0 && (
                 <div className="flex flex-col gap-1.5">
-                  <span className="text-[11px] font-semibold text-[#8A90A0]">
+                  <span className="text-[11px] font-semibold text-glaze-n500">
                     下游依赖（{downstreamEdges.length}）
                   </span>
                   {downstreamEdges.map((edge) => {
@@ -509,13 +509,13 @@ export function TopologyInspector({
                         key={edge.id}
                         type="button"
                         onClick={() => onSelect?.({ type: 'node', id: peer.id })}
-                        className="flex cursor-pointer items-center justify-between gap-2 rounded-item bg-[#F6F7F9] px-3 py-2 text-left transition-colors hover:bg-[#F3F4FE]"
+                        className="flex cursor-pointer items-center justify-between gap-2 rounded-item bg-glaze-n25 px-3 py-2 text-left transition-colors hover:bg-glaze-periwinkle-50"
                       >
-                        <span className="inline-flex min-w-0 items-center gap-2 text-[12.5px] font-semibold text-[#1B1F27]">
-                          <ArrowRight size={12} className="shrink-0 text-[#7B80EA]" />
+                        <span className="inline-flex min-w-0 items-center gap-2 text-[12.5px] font-semibold text-glaze-n900">
+                          <ArrowRight size={12} className="shrink-0 text-glaze-periwinkle-500" />
                           <span className="truncate">{peer.data.label}</span>
                         </span>
-                        <span className="inline-flex shrink-0 items-center gap-1.5 font-glaze-mono text-[11px] text-[#6B7280]">
+                        <span className="inline-flex shrink-0 items-center gap-1.5 font-glaze-mono text-[11px] text-glaze-n600">
                           {edge.data?.latency ?? edge.data?.bandwidth ?? edge.data?.protocol}
                           <StatusDot status={eStatus} size="sm" animated={false} />
                         </span>
@@ -530,14 +530,14 @@ export function TopologyInspector({
           {/* Recent Alerts / Events */}
           {node.data.events && node.data.events.length > 0 && (
             <div className="flex flex-col gap-1.5">
-              <span className="text-[11px] font-semibold text-[#8A90A0]">最近可观测事件</span>
-              <div className="flex flex-col gap-1.5 rounded-inner bg-[#F6F7F9] p-3">
+              <span className="text-[11px] font-semibold text-glaze-n500">最近可观测事件</span>
+              <div className="flex flex-col gap-1.5 rounded-inner bg-glaze-n25 p-3">
                 {node.data.events.map((ev) => (
                   <div key={ev.id} className="flex items-start gap-2 text-[12px]">
                     <StatusDot status={ev.status} size="sm" animated={false} className="mt-1 shrink-0" />
                     <div className="min-w-0 flex-1">
-                      <span className="block text-[#1B1F27]">{ev.message}</span>
-                      <span className="font-glaze-mono text-[11px] text-[#8A90A0]">{ev.time}</span>
+                      <span className="block text-glaze-n900">{ev.message}</span>
+                      <span className="font-glaze-mono text-[11px] text-glaze-n500">{ev.time}</span>
                     </div>
                   </div>
                 ))}

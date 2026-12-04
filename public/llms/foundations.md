@@ -1,16 +1,16 @@
 # Glaze Design Foundations & Strict Rules for AI Agents
 
 ## Canvas & Card Rules (CRITICAL)
-- Page canvas background MUST be `#F2F4F8` (`--glaze-canvas`).
-- Cards (`<Tile>`) have **NO border and NO box-shadow** on the canvas; elevation is created purely by surface contrast (white `#FFFFFF` or pastel tone against `#F2F4F8`).
+- Page canvas background MUST be `bg-glaze-canvas` (`--glaze-canvas`: `#F2F4F8` light / `#0D0F13` dark).
+- Cards (`<Tile>`) have **NO border and NO box-shadow** on the canvas in either theme; elevation is created purely by surface contrast (tile surface `--glaze-n0` or pastel tone against the canvas).
 - Border radius scale:
   - `rounded-tile` (`28px`): `Tile`, `Dialog`, `Drawer`
   - `rounded-overlay` (`20px`): floating popups (`Menu`, `Select`, `Popover`, `Combobox`, `ContextMenu`, `Toast`)
   - `rounded-inner` (`18px`): multiline & nested surfaces (`Textarea`, `Fieldset`, `Accordion`, `Collapsible`)
-  - `rounded-full`: ALL single-line controls (`Button`, `Input`, `Select`, `Combobox`, `Autocomplete`, `NumberField`, `Switch`, `Toggle`, `Tabs`, `SegmentedControl`, `Menubar`, `Toolbar`) at standard `44px` height (`h-11`), soft background `#F6F7F9`, borderless by default.
+  - `rounded-full`: ALL single-line controls (`Button`, `Input`, `Select`, `Combobox`, `Autocomplete`, `NumberField`, `Switch`, `Toggle`, `Tabs`, `SegmentedControl`, `Menubar`, `Toolbar`) at standard `44px` height (`h-11`), soft background `bg-glaze-n25`, borderless by default.
 
 ## Four-Layer Architecture
-1. **UI Components** (`@/components/ui/*`): 83 atomic Base UI, primitive, chart, AI, and topology components.
+1. **UI Components** (`@/components/ui/*`): 84 atomic Base UI, primitive, chart, AI, and topology components.
 2. **Cards** (`@/components/cards/*`, URL `/cards`): 140 specialized Bento tile components across S/W/T/L/F sizes.
 3. **Blocks** (`@/components/blocks/*`, URL `/blocks`): 10 reusable multi-component business modules (Auth, KPI Overview, CRUD Data Management, Pricing, Calendar Booking, AI Workbench, etc.).
 4. **Pages** (`@/components/pages/*`, URL `/pages`): 15 full end-to-end application pages previewable standalone at `/view/pages/<slug>`.
@@ -19,6 +19,16 @@
 - **9 Pastel Hue Families** (`Hue`): `sky`, `mint`, `peach`, `lilac`, `rose`, `lemon`, `aqua`, `periwinkle`, `coral` — each with 6 shades: `50, 100, 300, 500, 700, 900`.
 - **14 Tile Tones** (`TileTone`): `white` + 9 pastel hues + 4 dark focus tones (`sky-dark`, `lilac-dark`, `aqua-dark`, `ink`).
 - **5 Semantic Statuses** (`Status`): `normal` (mint), `warning` (peach), `error` (coral), `info` (sky), `disabled` (neutral).
+- **NEVER hard-code hex or `bg-white`** in class names. Use token utilities (`bg-glaze-canvas`, `bg-glaze-n25`, `text-glaze-n900`, `bg-glaze-sky-100`, `text-glaze-sky-700`) or `var(--glaze-*)` in inline styles. `HUE_PALETTES` / `TILE_THEMES` / `SEMANTIC_TOKENS` / `DATAVIZ_PALETTES` values are `var(--glaze-*)` references that follow the active theme; literal hex per theme lives in `HUE_HEX[mode]`.
+
+## Dark Mode (class-driven, CSS variables only)
+- Toggle `.dark` on `<html>`. Inline `THEME_INIT_SCRIPT` from `@/lib/theme` in `<head>` to avoid a flash; read/write the preference (`light | dark | system`, localStorage key `glaze-theme`) with `useTheme()` or drop in `<ThemeToggle />` (`@glaze/theme-toggle`, variants `icon` / `segmented`).
+- **Mirrored scales**: neutral `n0` is always the tile surface and `n900` always body text. Hue steps `50/100/300` become deep low-chroma tints in dark, `700/900` become light text, `500` stays. So `bg-glaze-<hue>-100` + `text-glaze-<hue>-700|900` works in both themes.
+- **Inverse fills**: primary buttons, tooltips, checked states use `bg-glaze-inverse text-glaze-on-inverse` (hover `bg-glaze-inverse-hover`). Text on a solid `bg-glaze-<hue>-700|900` fill is `text-glaze-on-inverse`, not `text-white`.
+- **Tracks & pills**: `bg-glaze-track` for tracks, `bg-glaze-raised` for the active pill / thumb sitting on a soft track, `bg-glaze-scrim` for modal backdrops.
+- **Always-dark surfaces** (deep tiles, code blocks, dark bubbles) add the `glaze-on-dark` class so nested scales resolve to their light values; backgrounds are `bg-glaze-ink`, `bg-glaze-sky-dark`, `bg-glaze-lilac-dark`, `bg-glaze-aqua-dark`.
+- **Glass on pastel tiles**: use `glass(0.6)` from `@/lib/tokens` or the `glaze-glass-60` utility instead of `bg-white/60`. Per-tile foregrounds come from `theme.ink` / `theme.onInk`; detect the white tile with `theme.id === 'white'`; build translucent colors with `alpha(color, 25)`.
+- **Overlays** (`.glaze-popup`, Dialog, Drawer, Toast, `.glaze-elevated`) automatically use a one-step-lifted neutral scale in dark. Add `.light` / `.dark` to any container to pin a sub-tree to one theme.
 
 ## Base UI v1.9 Conventions (DO NOT USE RADIX PATTERNS)
 - **NEVER** pass `asChild` (that is Radix UI). Base UI uses the `render` prop (e.g., `<BaseDialog.Trigger render={<Button>Open</Button>} />`) or Glaze's explicit `trigger={<Button>Open</Button>}` prop.

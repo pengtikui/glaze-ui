@@ -27,12 +27,12 @@ export function NavigationMenu({
 }) {
   return (
     <BaseNav.Root className={cn('relative inline-flex', className)}>
-      <BaseNav.List className="flex items-center gap-1 rounded-full bg-[#F2F3F5] p-1">
+      <BaseNav.List className="flex items-center gap-1 rounded-full bg-glaze-n50 p-1">
         {menus.map((menu) => (
           <BaseNav.Item key={menu.id} value={menu.id}>
             {menu.items ? (
               <>
-                <BaseNav.Trigger className="group inline-flex h-8 cursor-pointer items-center gap-1.5 rounded-full px-3.5 text-[13px] font-semibold text-[#1B1F27] select-none outline-none transition-[background-color,color,box-shadow] duration-150 ease-[cubic-bezier(0.2,0,0,1)] hover:bg-white data-popup-open:bg-white data-popup-open:shadow-[0_1px_3px_rgba(16,24,40,0.08)]">
+                <BaseNav.Trigger className="group inline-flex h-8 cursor-pointer items-center gap-1.5 rounded-full px-3.5 text-[13px] font-semibold text-glaze-n900 select-none outline-none transition-[background-color,color,box-shadow] duration-150 ease-[cubic-bezier(0.2,0,0,1)] hover:bg-glaze-raised data-popup-open:bg-glaze-raised data-popup-open:shadow-[0_1px_3px_rgba(16,24,40,0.08)]">
                   {menu.label}
                   <BaseNav.Icon className="transition-[rotate] duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] group-data-popup-open:rotate-180">
                     <CaretDown size={13} weight="bold" />
@@ -48,19 +48,19 @@ export function NavigationMenu({
                           e.preventDefault()
                           sub.onClick?.()
                         }}
-                        className="flex flex-col gap-0.5 rounded-control px-3 py-2 text-left transition-colors duration-150 ease-[cubic-bezier(0.2,0,0,1)] hover:bg-[#F6F7F9]"
+                        className="flex flex-col gap-0.5 rounded-control px-3 py-2 text-left transition-colors duration-150 ease-[cubic-bezier(0.2,0,0,1)] hover:bg-glaze-n25"
                       >
                         <div className="flex items-center gap-2">
-                          <span className="text-[13px] font-bold text-[#1B1F27]">
+                          <span className="text-[13px] font-bold text-glaze-n900">
                             {sub.title}
                           </span>
                           {sub.badge && (
-                            <span className="rounded-full bg-[#E4E6FD] px-2 py-0.5 text-[10px] font-bold text-[#4A4FB8]">
+                            <span className="rounded-full bg-glaze-periwinkle-100 px-2 py-0.5 text-[10px] font-bold text-glaze-periwinkle-700">
                               {sub.badge}
                             </span>
                           )}
                         </div>
-                        <span className="text-[12px] text-[#6B7280]">
+                        <span className="text-[12px] text-glaze-n600">
                           {sub.description}
                         </span>
                       </BaseNav.Link>
@@ -75,7 +75,7 @@ export function NavigationMenu({
                   e.preventDefault()
                   menu.onClick?.()
                 }}
-                className="inline-flex h-8 cursor-pointer items-center rounded-full px-3.5 text-[13px] font-semibold text-[#5B6170] select-none transition-colors duration-150 ease-[cubic-bezier(0.2,0,0,1)] hover:bg-white hover:text-[#1B1F27]"
+                className="inline-flex h-8 cursor-pointer items-center rounded-full px-3.5 text-[13px] font-semibold text-glaze-n700 select-none transition-colors duration-150 ease-[cubic-bezier(0.2,0,0,1)] hover:bg-glaze-raised hover:text-glaze-n900"
               >
                 {menu.label}
               </BaseNav.Link>

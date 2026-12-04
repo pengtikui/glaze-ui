@@ -124,7 +124,7 @@ export const MOTION_TOKENS = [
 
 /** Unified Surface & Control Classes */
 export const POPUP_SURFACE =
-  'rounded-overlay border border-[#E8EBF0] bg-white shadow-[0_10px_28px_rgba(18,58,92,0.10),0_1px_4px_rgba(18,58,92,0.05)] outline-none'
+  'rounded-overlay border border-glaze-n100 bg-glaze-n0 shadow-glaze-overlay outline-none'
 
 export const PILL_CONTROL =
   'rounded-full border-0 outline-none transition-[background-color,box-shadow,color] duration-200 ease-[cubic-bezier(0.22,1,0.36,1)]'
@@ -133,7 +133,7 @@ export const BOX_CONTROL =
   'rounded-inner border-0 outline-none transition-[background-color,box-shadow,color] duration-200 ease-[cubic-bezier(0.22,1,0.36,1)]'
 
 export const CONTROL_SOFT =
-  'bg-[#F6F7F9] hover:bg-[#EEF0F4] focus:bg-white focus:ring-2 focus:ring-inset focus:ring-[#7B80EA] focus-within:bg-white focus-within:ring-2 focus-within:ring-inset focus-within:ring-[#7B80EA] data-popup-open:bg-white data-popup-open:ring-2 data-popup-open:ring-inset data-popup-open:ring-[#7B80EA]'
+  'bg-glaze-n25 hover:bg-glaze-n150 focus:bg-glaze-n0 focus:ring-2 focus:ring-inset focus:ring-glaze-periwinkle-500 focus-within:bg-glaze-n0 focus-within:ring-2 focus-within:ring-inset focus-within:ring-glaze-periwinkle-500 data-popup-open:bg-glaze-n0 data-popup-open:ring-2 data-popup-open:ring-inset data-popup-open:ring-glaze-periwinkle-500'
 
 export const CONTROL_WHITE =
-  'bg-white hover:bg-[#FAFBFC] focus:ring-2 focus:ring-inset focus:ring-[#7B80EA] focus-within:ring-2 focus-within:ring-inset focus-within:ring-[#7B80EA] data-popup-open:ring-2 data-popup-open:ring-inset data-popup-open:ring-[#7B80EA]'
+  'bg-glaze-n0 hover:bg-glaze-n25 focus:ring-2 focus:ring-inset focus:ring-glaze-periwinkle-500 focus-within:ring-2 focus-within:ring-inset focus-within:ring-glaze-periwinkle-500 data-popup-open:ring-2 data-popup-open:ring-inset data-popup-open:ring-glaze-periwinkle-500'

@@ -1,5 +1,5 @@
 import { Tile } from '@/components/ui/tile'
-import { HUE_PALETTES, TILE_THEMES, type Hue, type TileTone } from '@/lib/tokens'
+import { HUE_PALETTES, TILE_THEMES, type Hue, type TileTone, alpha } from '@/lib/tokens'
 
 export interface StepsCardProps {
   title: string
@@ -58,11 +58,11 @@ export function StepsCard({
                     ? doneHex
                     : cur
                       ? activeHex
-                      : theme.bg === '#FFFFFF'
-                        ? '#F2F3F5'
-                        : '#FFFFFF',
-                  color: done || cur ? '#FFFFFF' : doneHex,
-                  boxShadow: cur ? `0 0 0 5px ${activeHex}40` : 'none',
+                      : theme.id === 'white'
+                        ? 'var(--glaze-n50)'
+                        : 'var(--glaze-n0)',
+                  color: done ? theme.onInk : cur ? '#FFFFFF' : doneHex,
+                  boxShadow: cur ? `0 0 0 5px ${alpha(activeHex, 25)}` : 'none',
                 }}
               >
                 {done ? '✓' : i + 1}

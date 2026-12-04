@@ -51,7 +51,7 @@ import type { NodeProps } from '@xyflow/react'
 import { cn } from 'cn'
 import { HueTag } from '@/components/ui/hue-tag'
 import { StatusDot } from '@/components/ui/status-dot'
-import { HUE_PALETTES, SEMANTIC_TOKENS, type Hue, type Status } from '@/lib/tokens'
+import { HUE_PALETTES, SEMANTIC_TOKENS, type Hue, type Status, alpha } from '@/lib/tokens'
 import {
   TOPOLOGY_GROUP_META,
   useTopologyView,
@@ -95,17 +95,17 @@ export function TopologyGroupSurface({
   const isWarn = status === 'warning'
 
   const surfaceBg = isFault
-    ? 'rgba(254, 242, 238, 0.78)'
+    ? alpha('var(--glaze-coral-50)', 78)
     : isWarn
-      ? 'rgba(254, 246, 234, 0.78)'
-      : `${palette[50]}CC`
+      ? alpha('var(--glaze-peach-50)', 78)
+      : alpha(palette[50], 80)
 
   const ringColor = selected
     ? palette[500]
     : isFault
-      ? '#F7B39C'
+      ? 'var(--glaze-coral-300)'
       : isWarn
-        ? '#F5C995'
+        ? 'var(--glaze-peach-300)'
         : palette[300]
 
   return (
@@ -136,14 +136,14 @@ export function TopologyGroupSurface({
           </HueTag>
           <span
             className="truncate font-glaze-display text-[13px] font-bold"
-            style={{ color: isFault ? '#5E1E0A' : isWarn ? '#4D2306' : palette[900] }}
+            style={{ color: isFault ? 'var(--glaze-coral-900)' : isWarn ? 'var(--glaze-peach-900)' : palette[900] }}
           >
             {data.label}
           </span>
           {data.subtitle && (
             <span
               className="hidden truncate font-glaze-mono text-[11px] sm:inline"
-              style={{ color: isFault ? '#A6360F' : isWarn ? '#8A4B12' : palette[700] }}
+              style={{ color: isFault ? 'var(--glaze-coral-700)' : isWarn ? 'var(--glaze-peach-700)' : palette[700] }}
             >
               {data.subtitle}
             </span>
@@ -154,7 +154,7 @@ export function TopologyGroupSurface({
           <div
             className="inline-flex shrink-0 items-center gap-1.5 rounded-full px-2.5 py-0.5 text-[11px] font-semibold"
             style={{
-              backgroundColor: '#FFFFFF',
+              backgroundColor: 'var(--glaze-n0)',
               color: sem.ink,
             }}
           >

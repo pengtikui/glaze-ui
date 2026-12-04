@@ -125,7 +125,7 @@ export function ResizableHandle({
         'data-[separator=disabled]:cursor-not-allowed data-[separator=disabled]:opacity-45',
         // Line variant: 1px hairline with expanded hit area
         variant === 'line' && [
-          'bg-[#E8EBF0]',
+          'bg-glaze-n100',
           'data-[separator=hover]:bg-[var(--glaze-resize-hover)]',
           'data-[separator=focus]:bg-[var(--glaze-resize-active)]',
           'data-[separator=active]:bg-[var(--glaze-resize-active)]',
@@ -138,7 +138,7 @@ export function ResizableHandle({
           'bg-transparent',
           isVerticalGroup ? 'h-3.5 w-full' : 'h-full w-3.5',
         ],
-        // Gap variant: invisible gutter between Glaze Tiles on #F2F4F8 canvas
+        // Gap variant: invisible gutter between Glaze Tiles on var(--glaze-canvas) canvas
         variant === 'gap' && [
           'bg-transparent',
           isVerticalGroup ? 'h-4 w-full' : 'h-full w-4',
@@ -153,7 +153,7 @@ export function ResizableHandle({
         <div
           aria-hidden="true"
           className={cn(
-            'z-10 flex items-center justify-center rounded-full border border-[#E8EBF0] bg-white text-[#8A90A0] shadow-[0_1px_2px_rgba(16,24,40,0.08)] transition-[background-color,border-color,color,transform] duration-150 ease-[cubic-bezier(0.2,0,0,1)]',
+            'z-10 flex items-center justify-center rounded-full border border-glaze-n100 bg-glaze-n0 text-glaze-n500 shadow-[0_1px_2px_rgba(16,24,40,0.08)] transition-[background-color,border-color,color,transform] duration-150 ease-[cubic-bezier(0.2,0,0,1)]',
             'group-data-[separator=hover]:border-[var(--glaze-resize-hover)] group-data-[separator=hover]:text-[var(--glaze-resize-ink)]',
             'group-data-[separator=focus]:border-[var(--glaze-resize-active)] group-data-[separator=focus]:bg-[var(--glaze-resize-soft)] group-data-[separator=focus]:text-[var(--glaze-resize-ink)] group-data-[separator=focus]:ring-2 group-data-[separator=focus]:ring-[var(--glaze-resize-active)]/35',
             'group-data-[separator=active]:scale-105 group-data-[separator=active]:border-[var(--glaze-resize-active)] group-data-[separator=active]:bg-[var(--glaze-resize-active)] group-data-[separator=active]:text-white',
@@ -172,8 +172,8 @@ export function ResizableHandle({
           className={cn(
             'rounded-full transition-[background-color,transform,opacity] duration-150 ease-[cubic-bezier(0.2,0,0,1)]',
             variant === 'pill'
-              ? 'bg-[#CDD3DD] opacity-85'
-              : 'bg-[#CDD3DD]/70 opacity-0 group-data-[separator=hover]:opacity-100 group-data-[separator=focus]:opacity-100 group-data-[separator=active]:opacity-100',
+              ? 'bg-glaze-n300 opacity-85'
+              : 'bg-glaze-n300/70 opacity-0 group-data-[separator=hover]:opacity-100 group-data-[separator=focus]:opacity-100 group-data-[separator=active]:opacity-100',
             'group-data-[separator=hover]:bg-[var(--glaze-resize-hover)]',
             'group-data-[separator=focus]:bg-[var(--glaze-resize-active)] group-data-[separator=focus]:ring-2 group-data-[separator=focus]:ring-[var(--glaze-resize-active)]/35',
             'group-data-[separator=active]:bg-[var(--glaze-resize-active)]',

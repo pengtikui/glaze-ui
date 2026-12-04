@@ -51,7 +51,7 @@ export function CommandLauncherCard({
         )}
       </div>
 
-      <Command className="rounded-inner bg-[#F6F7F9]/80">
+      <Command className="rounded-inner bg-glaze-n25/80">
         <CommandInput placeholder={placeholder} className="h-10 text-[13px]" />
         <CommandList className="max-h-30 p-1">
           <CommandEmpty className="py-4 text-[12px]">未找到匹配指令</CommandEmpty>

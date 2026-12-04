@@ -43,7 +43,7 @@ export function AlertBannerCard({
       <Button
         variant="dark-on-coral"
         onClick={onAction}
-        style={{ backgroundColor: theme.ink, color: theme.dark ? theme.bg : '#FFFFFF' }}
+        style={{ backgroundColor: theme.ink, color: theme.dark ? theme.bg : theme.onInk }}
         className="shrink-0"
       >
         {actionLabel}

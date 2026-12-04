@@ -3,7 +3,7 @@ import { Heart, Pause, Play } from '@phosphor-icons/react'
 import { Tile } from '@/components/ui/tile'
 import { PRESS_CLASS } from '@/lib/motion'
 import { getSocialPlatform, SocialPlatformBadge, type SocialPlatformId } from '@/lib/social'
-import { HUE_PALETTES, TILE_THEMES, type Hue, type TileTone } from '@/lib/tokens'
+import { HUE_PALETTES, TILE_THEMES, type Hue, type TileTone, glass } from '@/lib/tokens'
 
 export interface SocialAudioNowCardProps {
   /** 音乐或播客平台（如 spotify / netease-music / xiaoyuzhou / apple-podcasts / soundcloud） */
@@ -48,9 +48,9 @@ export function SocialAudioNowCard({
 
   const ctrlBg = theme.dark
     ? 'rgba(255,255,255,0.14)'
-    : theme.bg === '#FFFFFF'
-      ? '#F2F3F5'
-      : 'rgba(255,255,255,0.72)'
+    : theme.id === 'white'
+      ? 'var(--glaze-n50)'
+      : glass(0.72)
 
   const togglePlay = () => {
     const next = !playing
@@ -114,8 +114,8 @@ export function SocialAudioNowCard({
           onClick={togglePlay}
           className={`inline-flex h-8 cursor-pointer items-center gap-1.5 rounded-full px-3 text-[11.5px] font-bold whitespace-nowrap glaze-focus ${PRESS_CLASS}`}
           style={{
-            backgroundColor: theme.dark ? '#FFFFFF' : theme.ink,
-            color: theme.dark ? '#1B1F27' : '#FFFFFF',
+            backgroundColor: theme.ink,
+            color: theme.onInk,
           }}
         >
           {playing ? <Pause size={12} weight="fill" /> : <Play size={12} weight="fill" />}

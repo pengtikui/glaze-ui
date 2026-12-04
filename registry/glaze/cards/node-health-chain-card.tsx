@@ -4,7 +4,7 @@ import { StatusDot } from '@/components/ui/status-dot'
 import { StatusPill } from '@/components/ui/status-pill'
 import { Tile } from '@/components/ui/tile'
 import { TopologyKindIcon } from '@/components/ui/topology-node'
-import { TILE_THEMES, type Hue, type Status, type TileTone } from '@/lib/tokens'
+import { TILE_THEMES, type Hue, type Status, type TileTone, glass } from '@/lib/tokens'
 import type { TopologyNodeKind } from '@/lib/topology'
 
 export interface HealthChainNode {
@@ -48,9 +48,9 @@ export function NodeHealthChainCard({
               style={{
                 backgroundColor: theme.dark
                   ? 'rgba(255,255,255,0.08)'
-                  : theme.bg === '#FFFFFF'
-                    ? '#F6F7F9'
-                    : 'rgba(255,255,255,0.68)',
+                  : theme.id === 'white'
+                    ? 'var(--glaze-n25)'
+                    : glass(0.68),
               }}
             >
               <IconTile hue={node.hue} size="sm">

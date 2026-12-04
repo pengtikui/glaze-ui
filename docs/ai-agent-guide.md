@@ -10,8 +10,8 @@
 
 Glaze 遵循 [llmstxt.org](https://llmstxt.org/) 规范自动生成实时同步的纯文本 / Markdown 索引，可直接通过 GitHub Raw（或自托管文档站根路径 `/llms.txt`）访问：
 
-- **轻量目录索引**：`https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/llms.txt`（列出所有文档、82 个组件、119 张卡片、10 个 Blocks 与 15 个页面）
-- **单文件完整参考**：`https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/llms-full.txt`（包含安装配置、全部视觉/交互红线、卡片/Blocks/页面对照表与 82 组件完整 Props & Data Attributes）
+- **轻量目录索引**：`https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/llms.txt`（列出所有文档、84 个组件、140 张卡片、10 个 Blocks 与 15 个页面）
+- **单文件完整参考**：`https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/llms-full.txt`（包含安装配置、全部视觉/交互红线、卡片/Blocks/页面对照表与 84 组件完整 Props & Data Attributes）
 - **按需单组件文档**：`https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/llms/components/<slug>.md`（例如 `dialog.md`，包含完整 TS Props 表格与源码）
 
 ### 方式 B：在项目中放入 `AGENTS.md` / `.cursor/rules/glaze.mdc`
@@ -21,8 +21,9 @@ Glaze 遵循 [llmstxt.org](https://llmstxt.org/) 规范自动生成实时同步�
 ```markdown
 You are building UI with the Glaze Design System (Base UI 1.9 + Tailwind v4 + Recharts v3 + Phosphor Icons).
 - Install components via shadcn CLI: `npx shadcn@latest add @glaze/<name>` (first run `npx shadcn@latest add @glaze/style`).
-- Canvas background is `#F2F4F8`. Cards (`<Tile>`) MUST have NO border and NO box-shadow.
-- Single-line controls (Button, Input, Select, Combobox, Switch, Tabs, SegmentedControl) are `rounded-full` with `h-11` (44px) and soft `#F6F7F9` surface.
+- Canvas background is `bg-glaze-canvas` (`#F2F4F8` light / `#0D0F13` dark). Cards (`<Tile>`) MUST have NO border and NO box-shadow.
+- Single-line controls (Button, Input, Select, Combobox, Switch, Tabs, SegmentedControl) are `rounded-full` with `h-11` (44px) and soft `bg-glaze-n25` surface.
+- Dark mode is class-driven (`.dark` on `<html>`; `@/lib/theme` + `<ThemeToggle />`). NEVER hard-code hex or `bg-white`: use `bg-glaze-*` / `text-glaze-*` token utilities. Filled-dark controls use `bg-glaze-inverse text-glaze-on-inverse`; always-dark surfaces add `glaze-on-dark`; glass on pastel tiles uses `glass()` / `glaze-glass-NN`.
 - Base UI v1.9 uses `render={<Button />}` (NEVER Radix `asChild`).
 - Import directly per file: `@/components/ui/button`, `@/components/cards/status-card`, `@/components/blocks/auth-login-block`, `@/lib/tokens`.
 - Wrap app root with `<TooltipProvider>` and `<ToastProvider>`.
@@ -41,7 +42,7 @@ You are building UI with the Glaze Design System (Base UI 1.9 + Tailwind v4 + Re
 }
 ```
 
-配置了官方 `shadcn` MCP Server 的 AI Agent 即可自动调用 `search_items_in_registries`、`view_items_in_registries` 与 `get_add_command_for_items`，直接搜索 `@glaze` 中的 82 个组件、119 张卡片、10 个 Blocks 与 15 个页面并一键安装。
+配置了官方 `shadcn` MCP Server 的 AI Agent 即可自动调用 `search_items_in_registries`、`view_items_in_registries` 与 `get_add_command_for_items`，直接搜索 `@glaze` 中的 84 个组件、140 张卡片、10 个 Blocks 与 15 个页面并一键安装。
 
 ### 方式 D：文档页一键「复制为 Markdown」
 
@@ -58,7 +59,7 @@ You are building UI with the Glaze Design System (Base UI 1.9 + Tailwind v4 + Re
 | `import { Plus } from 'lucide-react'` | `import { Plus } from '@phosphor-icons/react'` |
 | `import { cn } from '@/lib/utils'` | `import { cn } from 'cn'`（Glaze 使用 `shadcn-ui/cn`） |
 | `import { Button, Input } from '@/components/ui'` | `import { Button } from '@/components/ui/button'` 分文件导入 |
-| 在 `Dialog` 遮罩加 `backdrop-blur-md` | 保持纯色半透明 `bg-[#1B1F27]/38`，零模糊开销 |
+| 在 `Dialog` 遮罩加 `backdrop-blur-md` | 保持纯色半透明 `bg-glaze-scrim`，零模糊开销 |
 | 在 4 列栅格中手工写 `grid-cols-4` 与 `col-span-2` | 使用 `<Grid>` + `<Tile size="s" \| "w" \| "t" \| "l" \| "f">` |
 | 忘记注册通知上下文直接调用 `useToast()` | 在应用根部包裹 `<ToastProvider>` 与 `<TooltipProvider>` |
 

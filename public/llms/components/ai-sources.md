@@ -129,7 +129,7 @@ export function AiSources({
       defaultOpen={defaultOpen}
       open={open}
       onOpenChange={onOpenChange}
-      className={cn('w-full rounded-inner bg-[#F6F7F9] px-3.5 py-2.5', className)}
+      className={cn('w-full rounded-inner bg-glaze-n25 px-3.5 py-2.5', className)}
     >
       {children}
     </BaseCollapsible.Root>
@@ -151,17 +151,17 @@ export function AiSourcesTrigger({ count, label, className }: AiSourcesTriggerPr
       )}
     >
       <div className="flex items-center gap-2">
-        <span className="inline-flex h-6 w-6 items-center justify-center rounded-full bg-[#DDF0FB] text-[#24557F]">
+        <span className="inline-flex h-6 w-6 items-center justify-center rounded-full bg-glaze-sky-100 text-glaze-sky-700">
           <BookOpen size={13} weight="duotone" />
         </span>
-        <span className="text-[12.5px] font-bold text-[#1B1F27]">
+        <span className="text-[12.5px] font-bold text-glaze-n900">
           {label ?? `引用了 ${count} 个参考来源`}
         </span>
       </div>
       <CaretDown
         size={14}
         weight="bold"
-        className="text-[#8A90A0] transition-[rotate] duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] group-data-panel-open:rotate-180"
+        className="text-glaze-n500 transition-[rotate] duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] group-data-panel-open:rotate-180"
       />
     </BaseCollapsible.Trigger>
   )
@@ -215,7 +215,7 @@ export function AiSourceItem({
       target="_blank"
       rel="noopener noreferrer"
       className={cn(
-        'group flex flex-col justify-between gap-1.5 rounded-control bg-white p-3 no-underline transition-colors hover:bg-[#FAFBFD]',
+        'group flex flex-col justify-between gap-1.5 rounded-control bg-glaze-n0 p-3 no-underline transition-colors hover:bg-glaze-n25',
         className,
       )}
     >
@@ -227,7 +227,7 @@ export function AiSourceItem({
           >
             <Globe size={11} weight="bold" />
           </span>
-          <span className="truncate font-glaze-mono text-[11px] font-semibold text-[#6B7280]">
+          <span className="truncate font-glaze-mono text-[11px] font-semibold text-glaze-n600">
             {resolvedDomain}
           </span>
         </div>
@@ -243,13 +243,13 @@ export function AiSourceItem({
           <ArrowUpRight
             size={13}
             weight="bold"
-            className="text-[#8A90A0] transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-[#123A5C]"
+            className="text-glaze-n500 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-glaze-sky-900"
           />
         </div>
       </div>
-      <div className="line-clamp-1 text-[13px] font-bold text-[#1B1F27]">{title}</div>
+      <div className="line-clamp-1 text-[13px] font-bold text-glaze-n900">{title}</div>
       {snippet && (
-        <p className="m-0 line-clamp-2 text-[11.5px] leading-relaxed text-[#6B7280]">{snippet}</p>
+        <p className="m-0 line-clamp-2 text-[11.5px] leading-relaxed text-glaze-n600">{snippet}</p>
       )}
     </a>
   )
@@ -316,14 +316,14 @@ export function InlineCitation({
             href={url}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-0.5 text-[11px] font-semibold text-[#4A4FB8] no-underline hover:underline"
+            className="inline-flex items-center gap-0.5 text-[11px] font-semibold text-glaze-periwinkle-700 no-underline hover:underline"
           >
             <span>查看</span>
             <ArrowUpRight size={11} weight="bold" />
           </a>
         </div>
-        <div className="text-[13px] font-bold text-[#1B1F27]">{title}</div>
-        {snippet && <p className="m-0 text-[12px] leading-relaxed text-[#6B7280]">{snippet}</p>}
+        <div className="text-[13px] font-bold text-glaze-n900">{title}</div>
+        {snippet && <p className="m-0 text-[12px] leading-relaxed text-glaze-n600">{snippet}</p>}
       </div>
     </PreviewCard>
   )

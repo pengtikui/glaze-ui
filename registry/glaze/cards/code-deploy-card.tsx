@@ -2,7 +2,7 @@ import { GitBranch } from '@phosphor-icons/react'
 import { HueTag } from '@/components/ui/hue-tag'
 import { StatusPill } from '@/components/ui/status-pill'
 import { Tile } from '@/components/ui/tile'
-import { TILE_THEMES, type Status, type TileTone } from '@/lib/tokens'
+import { TILE_THEMES, type Status, type TileTone, glass } from '@/lib/tokens'
 
 export function CodeDeployCard({
   repo,
@@ -36,9 +36,9 @@ export function CodeDeployCard({
         style={{
           backgroundColor: theme.dark
             ? 'rgba(255,255,255,0.1)'
-            : theme.bg === '#FFFFFF'
-              ? '#F6F7F9'
-              : 'rgba(255,255,255,0.65)',
+            : theme.id === 'white'
+              ? 'var(--glaze-n25)'
+              : glass(0.65),
         }}
       >
         <div className="flex min-w-0 items-center gap-2 font-glaze-mono">

@@ -78,15 +78,15 @@ export function TopologyToolbar({
   return (
     <Panel position={position} className={cn('!m-3 max-w-[calc(100%-24px)]', className)}>
       <div
-        className="flex max-w-full flex-nowrap items-center gap-1.5 overflow-x-auto rounded-full border border-[#E8EBF0] bg-white px-2 py-1.5 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+        className="flex max-w-full flex-nowrap items-center gap-1.5 overflow-x-auto rounded-full border border-glaze-n100 bg-glaze-n0 px-2 py-1.5 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
         style={{
           boxShadow: '0 10px 28px rgba(18, 58, 92, 0.1), 0 1px 4px rgba(18, 58, 92, 0.05)',
         }}
       >
         {/* Inline Search Pill */}
         {onSearchChange && (
-          <div className="relative flex h-8 shrink-0 items-center rounded-full bg-[#F6F7F9] pl-2.5 pr-1.5">
-            <MagnifyingGlass size={14} className="shrink-0 text-[#8A90A0]" />
+          <div className="relative flex h-8 shrink-0 items-center rounded-full bg-glaze-n25 pl-2.5 pr-1.5">
+            <MagnifyingGlass size={14} className="shrink-0 text-glaze-n500" />
             <input
               type="text"
               value={searchQuery}
@@ -94,7 +94,7 @@ export function TopologyToolbar({
               placeholder="搜索节点或 IP..."
               aria-label="搜索拓扑节点"
               className={cn(
-                'bg-transparent px-1.5 text-[12.5px] text-[#1B1F27] placeholder:text-[#8A90A0] focus:outline-none',
+                'bg-transparent px-1.5 text-[12.5px] text-glaze-n900 placeholder:text-glaze-n500 focus:outline-none',
                 compact ? 'w-26' : 'w-28 sm:w-36',
               )}
             />
@@ -103,7 +103,7 @@ export function TopologyToolbar({
                 type="button"
                 onClick={() => onSearchChange('')}
                 aria-label="清空搜索"
-                className="flex h-5 w-5 shrink-0 cursor-pointer items-center justify-center rounded-full text-[#8A90A0] hover:bg-[#E8EBF0] hover:text-[#1B1F27]"
+                className="flex h-5 w-5 shrink-0 cursor-pointer items-center justify-center rounded-full text-glaze-n500 hover:bg-glaze-n100 hover:text-glaze-n900"
               >
                 <X size={11} weight="bold" />
               </button>
@@ -113,7 +113,7 @@ export function TopologyToolbar({
 
         {/* Status Filter Pills */}
         {onStatusFilterChange && (
-          <div className="flex shrink-0 items-center gap-0.5 rounded-full bg-[#F6F7F9] p-0.5">
+          <div className="flex shrink-0 items-center gap-0.5 rounded-full bg-glaze-n25 p-0.5">
             {STATUS_FILTER_OPTIONS.map((opt) => {
               const active = statusFilter === opt.value
               return (
@@ -124,8 +124,8 @@ export function TopologyToolbar({
                   className={cn(
                     'inline-flex h-7 shrink-0 cursor-pointer items-center gap-1 rounded-full px-2.5 text-[12px] font-semibold whitespace-nowrap transition-colors',
                     active
-                      ? 'bg-white text-[#1B1F27] shadow-[0_1px_2px_rgba(16,24,40,0.08)]'
-                      : 'text-[#5B6170] hover:text-[#1B1F27]',
+                      ? 'bg-glaze-raised text-glaze-n900 shadow-[0_1px_2px_rgba(16,24,40,0.08)]'
+                      : 'text-glaze-n700 hover:text-glaze-n900',
                   )}
                 >
                   {opt.value !== 'all' && (
@@ -180,7 +180,7 @@ export function TopologyToolbar({
 
         {/* Zoom & Fit Controls */}
         {showZoomControls && (
-          <div className="flex shrink-0 items-center gap-0.5 border-l border-[#EEF0F3] pl-1.5">
+          <div className="flex shrink-0 items-center gap-0.5 border-l border-glaze-n150 pl-1.5">
             <Tooltip content="缩小">
               <Button
                 size="icon"
@@ -218,7 +218,7 @@ export function TopologyToolbar({
         )}
 
         {actions && (
-          <div className="flex shrink-0 items-center gap-1 border-l border-[#EEF0F3] pl-1.5">
+          <div className="flex shrink-0 items-center gap-1 border-l border-glaze-n150 pl-1.5">
             {actions}
           </div>
         )}
@@ -246,7 +246,7 @@ const DEFAULT_LEGEND_ITEMS: TopologyLegendItem[] = [
   { label: '运行正常', status: 'normal' },
   { label: '延迟/降级', status: 'warning' },
   { label: '链路/节点故障', status: 'error' },
-  { label: '冗余备线', color: '#94A3B8', dashed: true },
+  { label: '冗余备线', color: 'var(--glaze-n500)', dashed: true },
 ]
 
 /**
@@ -260,7 +260,7 @@ export function TopologyLegend({
   return (
     <Panel position={position} className={cn('!m-3 max-w-[calc(100%-24px)]', className)}>
       <div
-        className="flex flex-wrap items-center gap-x-3 gap-y-1 rounded-inner border border-[#E8EBF0] bg-white/95 px-3 py-1.5 text-[11.5px] font-medium text-[#5B6170] sm:rounded-full sm:px-3.5 sm:py-2 sm:text-[12px]"
+        className="flex flex-wrap items-center gap-x-3 gap-y-1 rounded-inner border border-glaze-n100 bg-glaze-n0/95 px-3 py-1.5 text-[11.5px] font-medium text-glaze-n700 sm:rounded-full sm:px-3.5 sm:py-2 sm:text-[12px]"
         style={{
           boxShadow: '0 8px 24px rgba(18, 58, 92, 0.08), 0 1px 3px rgba(18, 58, 92, 0.04)',
         }}
@@ -270,14 +270,14 @@ export function TopologyLegend({
             {item.dashed ? (
               <span
                 className="inline-block w-3.5 shrink-0 border-t-2 border-dashed"
-                style={{ borderColor: item.color ?? '#94A3B8' }}
+                style={{ borderColor: item.color ?? 'var(--glaze-n500)' }}
               />
             ) : item.status ? (
               <StatusDot status={item.status} size="sm" animated={false} />
             ) : (
               <span
                 className="h-2 w-2 shrink-0 rounded-full"
-                style={{ backgroundColor: item.color ?? '#7B80EA' }}
+                style={{ backgroundColor: item.color ?? 'var(--glaze-periwinkle-500)' }}
               />
             )}
             <span>{item.label}</span>
@@ -318,8 +318,8 @@ export function TopologyMinimap({
       className={cn('!m-3', className)}
       nodeColor={(node) => {
         const override = nodeStatusOverrides.get(node.id)
-        if (override === 'error') return '#E5603B'
-        if (override === 'warning') return '#E3A33B'
+        if (override === 'error') return 'var(--glaze-coral-500)'
+        if (override === 'warning') return 'var(--glaze-peach-500)'
 
         if (isTopologyGroupNode(node)) {
           const hue = node.data.hue ?? TOPOLOGY_GROUP_META[node.data.kind ?? 'zone'].defaultHue
@@ -327,14 +327,14 @@ export function TopologyMinimap({
         }
 
         const st = node.data.status ?? 'normal'
-        if (st === 'error') return '#E5603B'
-        if (st === 'warning') return '#E3A33B'
+        if (st === 'error') return 'var(--glaze-coral-500)'
+        if (st === 'warning') return 'var(--glaze-peach-500)'
         const hue = node.data.hue ?? TOPOLOGY_KIND_META[node.data.kind ?? 'service'].defaultHue
         return HUE_PALETTES[hue][500]
       }}
       nodeStrokeWidth={0}
       nodeBorderRadius={6}
-      maskColor="rgba(242, 244, 248, 0.72)"
+      maskColor="color-mix(in srgb, var(--glaze-canvas) 72%, transparent)"
     />
   )
 }

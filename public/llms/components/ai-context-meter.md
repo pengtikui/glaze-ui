@@ -142,13 +142,13 @@ export function AiContextMeter({
       <PopupTriggerScope>
         <BasePopover.Trigger
           className={cn(
-            'inline-flex h-8 cursor-pointer items-center gap-1.5 rounded-full px-3 text-[12px] font-semibold text-[#1B1F27] outline-none transition-colors',
-            surface === 'white' ? 'bg-white hover:bg-[#FAFBFD]' : 'bg-[#F2F3F5] hover:bg-[#E8EBF0]',
+            'inline-flex h-8 cursor-pointer items-center gap-1.5 rounded-full px-3 text-[12px] font-semibold text-glaze-n900 outline-none transition-colors',
+            surface === 'white' ? 'bg-glaze-n0 hover:bg-glaze-n25' : 'bg-glaze-n50 hover:bg-glaze-n100',
             className,
           )}
         >
           <svg width="18" height="18" viewBox="0 0 18 18" className="-rotate-90">
-            <circle cx="9" cy="9" r={r} fill="none" stroke="#E8EBF0" strokeWidth="2.5" />
+            <circle cx="9" cy="9" r={r} fill="none" stroke="var(--glaze-n100)" strokeWidth="2.5" />
             <circle
               cx="9"
               cy="9"
@@ -171,19 +171,19 @@ export function AiContextMeter({
             className={cn(POPUP_SURFACE, POPUP_TRANSITION_CLASS, 'w-72 p-4')}
           >
             <div className="flex items-center justify-between gap-2">
-              <span className="font-glaze-display text-[14px] font-extrabold text-[#1B1F27]">
+              <span className="font-glaze-display text-[14px] font-extrabold text-glaze-n900">
                 上下文窗口用量
               </span>
               <span className="font-glaze-mono text-[12px] font-bold" style={{ color: ringColor }}>
                 {pct}%
               </span>
             </div>
-            <div className="mt-1 flex items-baseline justify-between text-[12px] text-[#6B7280]">
+            <div className="mt-1 flex items-baseline justify-between text-[12px] text-glaze-n600">
               <span>
                 {formatCompactTokens(usage.usedTokens)} / {formatCompactTokens(usage.maxTokens)} tokens
               </span>
               {usage.estimatedCost && (
-                <span className="font-glaze-mono font-semibold text-[#1B1F27]">
+                <span className="font-glaze-mono font-semibold text-glaze-n900">
                   {usage.estimatedCost}
                 </span>
               )}
@@ -195,35 +195,35 @@ export function AiContextMeter({
               </div>
             )}
 
-            <div className="mt-3 flex flex-col gap-1.5 border-t border-[#EEF0F3] pt-2.5 text-[12px]">
+            <div className="mt-3 flex flex-col gap-1.5 border-t border-glaze-n150 pt-2.5 text-[12px]">
               {usage.inputTokens !== undefined && (
                 <div className="flex items-center justify-between">
-                  <span className="text-[#6B7280]">输入 Tokens</span>
-                  <span className="font-glaze-mono font-semibold text-[#1B1F27]">
+                  <span className="text-glaze-n600">输入 Tokens</span>
+                  <span className="font-glaze-mono font-semibold text-glaze-n900">
                     {usage.inputTokens.toLocaleString()}
                   </span>
                 </div>
               )}
               {usage.cachedTokens !== undefined && (
                 <div className="flex items-center justify-between">
-                  <span className="text-[#6B7280]">Prompt 缓存命中</span>
-                  <span className="font-glaze-mono font-semibold text-[#2F6B28]">
+                  <span className="text-glaze-n600">Prompt 缓存命中</span>
+                  <span className="font-glaze-mono font-semibold text-glaze-mint-700">
                     {usage.cachedTokens.toLocaleString()}
                   </span>
                 </div>
               )}
               {usage.reasoningTokens !== undefined && (
                 <div className="flex items-center justify-between">
-                  <span className="text-[#6B7280]">深度推理 Tokens</span>
-                  <span className="font-glaze-mono font-semibold text-[#6A2D70]">
+                  <span className="text-glaze-n600">深度推理 Tokens</span>
+                  <span className="font-glaze-mono font-semibold text-glaze-lilac-700">
                     {usage.reasoningTokens.toLocaleString()}
                   </span>
                 </div>
               )}
               {usage.outputTokens !== undefined && (
                 <div className="flex items-center justify-between">
-                  <span className="text-[#6B7280]">输出 Tokens</span>
-                  <span className="font-glaze-mono font-semibold text-[#1B1F27]">
+                  <span className="text-glaze-n600">输出 Tokens</span>
+                  <span className="font-glaze-mono font-semibold text-glaze-n900">
                     {usage.outputTokens.toLocaleString()}
                   </span>
                 </div>
@@ -272,8 +272,8 @@ export function AiModelSelector({
       <PopupTriggerScope>
         <BasePopover.Trigger
           className={cn(
-            'inline-flex h-8 cursor-pointer items-center gap-1.5 rounded-full px-3 text-[12px] font-semibold text-[#1B1F27] outline-none transition-colors data-popup-open:ring-2 data-popup-open:ring-[#7B80EA]',
-            surface === 'white' ? 'bg-white hover:bg-[#FAFBFD]' : 'bg-[#F2F3F5] hover:bg-[#E8EBF0]',
+            'inline-flex h-8 cursor-pointer items-center gap-1.5 rounded-full px-3 text-[12px] font-semibold text-glaze-n900 outline-none transition-colors data-popup-open:ring-2 data-popup-open:ring-glaze-periwinkle-500',
+            surface === 'white' ? 'bg-glaze-n0 hover:bg-glaze-n25' : 'bg-glaze-n50 hover:bg-glaze-n100',
             className,
           )}
         >
@@ -284,7 +284,7 @@ export function AiModelSelector({
             <Sparkle size={10} weight="fill" />
           </span>
           <span className="max-w-[140px] truncate">{current?.name}</span>
-          <CaretDown size={12} weight="bold" className="text-[#8A90A0]" />
+          <CaretDown size={12} weight="bold" className="text-glaze-n500" />
         </BasePopover.Trigger>
       </PopupTriggerScope>
 
@@ -293,7 +293,7 @@ export function AiModelSelector({
           <BasePopover.Popup
             className={cn(POPUP_SURFACE, POPUP_TRANSITION_CLASS, 'w-80 p-2')}
           >
-            <div className="px-2.5 pt-1 pb-1.5 text-[11px] font-bold tracking-[0.04em] text-[#8A90A0] uppercase">
+            <div className="px-2.5 pt-1 pb-1.5 text-[11px] font-bold tracking-[0.04em] text-glaze-n500 uppercase">
               选择推理模型
             </div>
             <div className="flex flex-col gap-1">
@@ -310,7 +310,7 @@ export function AiModelSelector({
                     }}
                     className={cn(
                       'flex w-full cursor-pointer items-start justify-between gap-2.5 rounded-item px-2.5 py-2 text-left transition-colors outline-none',
-                      selected ? 'bg-[#F3F4FE]' : 'hover:bg-[#F6F7F9]',
+                      selected ? 'bg-glaze-periwinkle-50' : 'hover:bg-glaze-n25',
                     )}
                   >
                     <div className="flex min-w-0 items-start gap-2.5">
@@ -326,7 +326,7 @@ export function AiModelSelector({
                       </span>
                       <div className="min-w-0">
                         <div className="flex items-center gap-1.5">
-                          <span className="truncate text-[13px] font-bold text-[#1B1F27]">
+                          <span className="truncate text-[13px] font-bold text-glaze-n900">
                             {m.name}
                           </span>
                           {m.tag && (
@@ -338,19 +338,19 @@ export function AiModelSelector({
                             </span>
                           )}
                         </div>
-                        <div className="mt-0.5 flex items-center gap-1.5 text-[11px] text-[#6B7280]">
+                        <div className="mt-0.5 flex items-center gap-1.5 text-[11px] text-glaze-n600">
                           <span>{m.provider}</span>
                           {m.contextWindow && <span>· {m.contextWindow}</span>}
                         </div>
                         {m.description && (
-                          <div className="mt-0.5 line-clamp-1 text-[11px] text-[#8A90A0]">
+                          <div className="mt-0.5 line-clamp-1 text-[11px] text-glaze-n500">
                             {m.description}
                           </div>
                         )}
                       </div>
                     </div>
                     {selected && (
-                      <Check size={15} weight="bold" className="mt-1 shrink-0 text-[#4A4FB8]" />
+                      <Check size={15} weight="bold" className="mt-1 shrink-0 text-glaze-periwinkle-700" />
                     )}
                   </button>
                 )

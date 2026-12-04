@@ -67,6 +67,7 @@ import {
 import { PRESS_CLASS } from '@/lib/motion'
 import {
   DATAVIZ_PALETTES,
+  HUE_HEX,
   HUE_LIST,
   HUE_PALETTES,
   TILE_THEMES,
@@ -75,6 +76,7 @@ import {
   type Status,
   type TileTone,
 } from '@/lib/tokens'
+import { useTheme } from '@/lib/theme'
 
 type PeriodKey = 'day' | 'week' | 'month'
 type CapabilityTab = 'controls' | 'charts' | 'ai' | 'ops' | 'social'
@@ -234,18 +236,18 @@ function MiniThumb({ slug, tone }: { slug: string; tone: TileTone }) {
           className="flex h-36 w-full gap-2.5 rounded-inner p-3.5"
           style={{ backgroundColor: bg }}
         >
-          <div className="flex flex-1 flex-col justify-between rounded-[12px] bg-white p-2.5">
+          <div className="flex flex-1 flex-col justify-between rounded-[12px] bg-glaze-n0 p-2.5">
             <div className="flex flex-col gap-1.5">
               <div className="ml-auto h-3 w-3/5 rounded-full" style={{ backgroundColor: bg }} />
-              <div className="h-3 w-4/5 rounded-full bg-[#F2F3F5]" />
-              <div className="h-3 w-2/3 rounded-full bg-[#F2F3F5]" />
+              <div className="h-3 w-4/5 rounded-full bg-glaze-n50" />
+              <div className="h-3 w-2/3 rounded-full bg-glaze-n50" />
             </div>
-            <div className="flex items-center justify-between rounded-full bg-[#F6F7F9] px-2.5 py-1">
-              <span className="h-2 w-14 rounded-full bg-[#CDD3DD]" />
+            <div className="flex items-center justify-between rounded-full bg-glaze-n25 px-2.5 py-1">
+              <span className="h-2 w-14 rounded-full bg-glaze-n300" />
               <span className="h-4 w-4 rounded-full" style={{ backgroundColor: accent }} />
             </div>
           </div>
-          <div className="flex w-2/5 flex-col gap-1.5 rounded-[12px] bg-[#1B1F27] p-2.5">
+          <div className="flex w-2/5 flex-col gap-1.5 rounded-[12px] glaze-on-dark bg-glaze-ink p-2.5">
             <div className="flex gap-1">
               <span className="h-1.5 w-1.5 rounded-full bg-white/35" />
               <span className="h-1.5 w-1.5 rounded-full bg-white/35" />
@@ -266,20 +268,20 @@ function MiniThumb({ slug, tone }: { slug: string; tone: TileTone }) {
           style={{ backgroundColor: bg }}
         >
           <div className="grid grid-cols-3 gap-2">
-            <div className="h-11 rounded-[10px] bg-white p-2">
-              <div className="h-1.5 w-6 rounded-full bg-[#CDD3DD]" />
-              <div className="mt-1.5 h-3 w-10 rounded-full bg-[#1B1F27]" />
+            <div className="h-11 rounded-[10px] bg-glaze-n0 p-2">
+              <div className="h-1.5 w-6 rounded-full bg-glaze-n300" />
+              <div className="mt-1.5 h-3 w-10 rounded-full bg-glaze-inverse" />
             </div>
-            <div className="h-11 rounded-[10px] bg-[#123A5C] p-2">
+            <div className="h-11 rounded-[10px] glaze-on-dark bg-glaze-sky-dark p-2">
               <div className="h-1.5 w-6 rounded-full bg-white/40" />
-              <div className="mt-1.5 h-3 w-10 rounded-full bg-white" />
+              <div className="mt-1.5 h-3 w-10 rounded-full bg-glaze-n0" />
             </div>
-            <div className="h-11 rounded-[10px] bg-white p-2">
-              <div className="h-1.5 w-6 rounded-full bg-[#CDD3DD]" />
+            <div className="h-11 rounded-[10px] bg-glaze-n0 p-2">
+              <div className="h-1.5 w-6 rounded-full bg-glaze-n300" />
               <div className="mt-1.5 h-3 w-9 rounded-full" style={{ backgroundColor: accent }} />
             </div>
           </div>
-          <div className="flex flex-1 items-end gap-1.5 rounded-[12px] bg-white px-3 pt-3 pb-2">
+          <div className="flex flex-1 items-end gap-1.5 rounded-[12px] bg-glaze-n0 px-3 pt-3 pb-2">
             {[36, 52, 44, 68, 58, 84, 74, 96].map((h, idx) => (
               <span
                 key={idx}
@@ -300,29 +302,29 @@ function MiniThumb({ slug, tone }: { slug: string; tone: TileTone }) {
           className="flex h-36 w-full gap-2 rounded-inner p-3.5"
           style={{ backgroundColor: bg }}
         >
-          <div className="flex w-10 flex-col items-center gap-2 rounded-[10px] bg-white py-2.5">
+          <div className="flex w-10 flex-col items-center gap-2 rounded-[10px] bg-glaze-n0 py-2.5">
             <span className="h-4 w-4 rounded-full" style={{ backgroundColor: accent }} />
-            <span className="h-2.5 w-4 rounded-full bg-[#E8EBF0]" />
-            <span className="h-2.5 w-4 rounded-full bg-[#E8EBF0]" />
-            <span className="mt-auto h-4 w-4 rounded-full bg-[#F2F3F5]" />
+            <span className="h-2.5 w-4 rounded-full bg-glaze-n100" />
+            <span className="h-2.5 w-4 rounded-full bg-glaze-n100" />
+            <span className="mt-auto h-4 w-4 rounded-full bg-glaze-n50" />
           </div>
-          <div className="flex w-2/5 flex-col gap-1.5 rounded-[10px] bg-white p-2">
+          <div className="flex w-2/5 flex-col gap-1.5 rounded-[10px] bg-glaze-n0 p-2">
             <div className="rounded-[7px] p-1.5" style={{ backgroundColor: bg }}>
-              <div className="h-2 w-3/4 rounded-full bg-[#1B1F27]" />
-              <div className="mt-1 h-1.5 w-1/2 rounded-full bg-[#5B6170]/40" />
+              <div className="h-2 w-3/4 rounded-full bg-glaze-inverse" />
+              <div className="mt-1 h-1.5 w-1/2 rounded-full bg-glaze-n700/40" />
             </div>
             <div className="px-1.5 py-1">
-              <div className="h-2 w-4/5 rounded-full bg-[#CDD3DD]" />
+              <div className="h-2 w-4/5 rounded-full bg-glaze-n300" />
             </div>
             <div className="px-1.5 py-1">
-              <div className="h-2 w-2/3 rounded-full bg-[#E8EBF0]" />
+              <div className="h-2 w-2/3 rounded-full bg-glaze-n100" />
             </div>
           </div>
-          <div className="flex flex-1 flex-col gap-2 rounded-[10px] bg-white p-2.5">
-            <div className="h-2.5 w-3/5 rounded-full bg-[#1B1F27]" />
-            <div className="h-2 w-full rounded-full bg-[#EEF0F3]" />
-            <div className="h-2 w-5/6 rounded-full bg-[#EEF0F3]" />
-            <div className="mt-auto ml-auto h-5 w-12 rounded-full bg-[#1B1F27]" />
+          <div className="flex flex-1 flex-col gap-2 rounded-[10px] bg-glaze-n0 p-2.5">
+            <div className="h-2.5 w-3/5 rounded-full bg-glaze-inverse" />
+            <div className="h-2 w-full rounded-full bg-glaze-n150" />
+            <div className="h-2 w-5/6 rounded-full bg-glaze-n150" />
+            <div className="mt-auto ml-auto h-5 w-12 rounded-full bg-glaze-inverse" />
           </div>
         </div>
       )
@@ -342,14 +344,14 @@ function MiniThumb({ slug, tone }: { slug: string; tone: TileTone }) {
               strokeLinecap="round"
               opacity="0.7"
             />
-            <rect x="16" y="34" width="44" height="32" rx="10" fill="#FFFFFF" />
+            <rect x="16" y="34" width="44" height="32" rx="10" fill="var(--glaze-n0)" />
             <circle cx="38" cy="50" r="6" fill={accent} />
-            <rect x="114" y="10" width="44" height="28" rx="9" fill="#FFFFFF" />
+            <rect x="114" y="10" width="44" height="28" rx="9" fill="var(--glaze-n0)" />
             <rect x="124" y="21" width="24" height="6" rx="3" fill={soft} />
-            <rect x="114" y="62" width="44" height="28" rx="9" fill="#FFFFFF" />
-            <rect x="124" y="73" width="24" height="6" rx="3" fill="#49A851" opacity="0.65" />
-            <rect x="188" y="34" width="38" height="32" rx="10" fill="#123A5C" />
-            <circle cx="207" cy="50" r="5" fill="#FFFFFF" />
+            <rect x="114" y="62" width="44" height="28" rx="9" fill="var(--glaze-n0)" />
+            <rect x="124" y="73" width="24" height="6" rx="3" fill="var(--glaze-mint-500)" opacity="0.65" />
+            <rect x="188" y="34" width="38" height="32" rx="10" fill="var(--glaze-sky-900)" />
+            <circle cx="207" cy="50" r="5" fill="var(--glaze-n0)" />
           </svg>
         </div>
       )
@@ -361,22 +363,22 @@ function MiniThumb({ slug, tone }: { slug: string; tone: TileTone }) {
           className="flex h-36 w-full gap-2.5 rounded-inner p-3.5"
           style={{ backgroundColor: bg }}
         >
-          <div className="grid flex-1 grid-cols-7 gap-1 rounded-[12px] bg-white p-2.5">
+          <div className="grid flex-1 grid-cols-7 gap-1 rounded-[12px] bg-glaze-n0 p-2.5">
             {Array.from({ length: 21 }).map((_, idx) => (
               <span
                 key={idx}
                 className="flex items-center justify-center rounded-full"
                 style={{
                   backgroundColor:
-                    idx === 9 ? '#1B1F27' : idx === 10 || idx === 11 ? bg : '#F6F7F9',
+                    idx === 9 ? 'var(--glaze-inverse)' : idx === 10 || idx === 11 ? bg : 'var(--glaze-n25)',
                 }}
               />
             ))}
           </div>
-          <div className="flex w-20 flex-col justify-center gap-1.5 rounded-[12px] bg-white p-2">
-            <span className="h-5 w-full rounded-full bg-[#F2F3F5]" />
+          <div className="flex w-20 flex-col justify-center gap-1.5 rounded-[12px] bg-glaze-n0 p-2">
+            <span className="h-5 w-full rounded-full bg-glaze-n50" />
             <span className="h-5 w-full rounded-full" style={{ backgroundColor: accent }} />
-            <span className="h-5 w-full rounded-full bg-[#F2F3F5]" />
+            <span className="h-5 w-full rounded-full bg-glaze-n50" />
           </div>
         </div>
       )
@@ -387,27 +389,27 @@ function MiniThumb({ slug, tone }: { slug: string; tone: TileTone }) {
           className="grid h-36 w-full grid-cols-3 grid-rows-2 gap-2 rounded-inner p-3.5"
           style={{ backgroundColor: bg }}
         >
-          <div className="col-span-2 flex items-center justify-between rounded-[12px] bg-white px-3">
+          <div className="col-span-2 flex items-center justify-between rounded-[12px] bg-glaze-n0 px-3">
             <div className="flex flex-col gap-1">
-              <span className="h-2 w-10 rounded-full bg-[#CDD3DD]" />
-              <span className="h-3.5 w-14 rounded-full bg-[#1B1F27]" />
+              <span className="h-2 w-10 rounded-full bg-glaze-n300" />
+              <span className="h-3.5 w-14 rounded-full bg-glaze-inverse" />
             </div>
             <span className="flex h-5 w-9 items-center justify-end rounded-full p-0.5" style={{ backgroundColor: accent }}>
-              <span className="h-4 w-4 rounded-full bg-white" />
+              <span className="h-4 w-4 rounded-full bg-glaze-n0" />
             </span>
           </div>
-          <div className="row-span-2 flex flex-col justify-between rounded-[12px] bg-[#0B3D38] p-2.5">
+          <div className="row-span-2 flex flex-col justify-between rounded-[12px] glaze-on-dark bg-glaze-aqua-dark p-2.5">
             <span className="h-2 w-7 rounded-full bg-white/40" />
             <span className="h-7 w-7 self-center rounded-full border-4 border-white/25 border-t-white" />
             <span className="h-2 w-8 self-center rounded-full bg-white/50" />
           </div>
-          <div className="flex items-center gap-1.5 rounded-[12px] bg-white px-2.5">
+          <div className="flex items-center gap-1.5 rounded-[12px] bg-glaze-n0 px-2.5">
             <span className="h-2.5 w-2.5 rounded-full" style={{ backgroundColor: accent }} />
-            <span className="h-2 flex-1 rounded-full bg-[#E8EBF0]" />
+            <span className="h-2 flex-1 rounded-full bg-glaze-n100" />
           </div>
-          <div className="flex items-center gap-1.5 rounded-[12px] bg-white px-2.5">
-            <span className="h-2.5 w-2.5 rounded-full bg-[#E3A33B]" />
-            <span className="h-2 flex-1 rounded-full bg-[#E8EBF0]" />
+          <div className="flex items-center gap-1.5 rounded-[12px] bg-glaze-n0 px-2.5">
+            <span className="h-2.5 w-2.5 rounded-full bg-glaze-peach-500" />
+            <span className="h-2 flex-1 rounded-full bg-glaze-n100" />
           </div>
         </div>
       )
@@ -418,11 +420,11 @@ function MiniThumb({ slug, tone }: { slug: string; tone: TileTone }) {
           className="flex h-36 w-full items-center justify-center rounded-inner p-3.5"
           style={{ backgroundColor: bg }}
         >
-          <div className="flex w-44 flex-col gap-2 rounded-[14px] bg-white p-3">
-            <div className="mx-auto h-5 w-5 rounded-[6px] bg-[#123A5C]" />
-            <div className="h-4.5 w-full rounded-full bg-[#F6F7F9]" />
-            <div className="h-4.5 w-full rounded-full bg-[#F6F7F9]" />
-            <div className="h-5 w-full rounded-full bg-[#1B1F27]" />
+          <div className="flex w-44 flex-col gap-2 rounded-[14px] bg-glaze-n0 p-3">
+            <div className="mx-auto h-5 w-5 rounded-[6px] bg-glaze-sky-900" />
+            <div className="h-4.5 w-full rounded-full bg-glaze-n25" />
+            <div className="h-4.5 w-full rounded-full bg-glaze-n25" />
+            <div className="h-5 w-full rounded-full bg-glaze-inverse" />
           </div>
         </div>
       )
@@ -434,17 +436,17 @@ function MiniThumb({ slug, tone }: { slug: string; tone: TileTone }) {
           style={{ backgroundColor: bg }}
         >
           <div className="flex items-center justify-between gap-2">
-            <span className="h-5 w-28 rounded-full bg-white" />
-            <span className="h-5 w-14 rounded-full bg-[#1B1F27]" />
+            <span className="h-5 w-28 rounded-full bg-glaze-n0" />
+            <span className="h-5 w-14 rounded-full bg-glaze-inverse" />
           </div>
-          <div className="flex flex-1 flex-col justify-between rounded-[12px] bg-white p-2.5">
+          <div className="flex flex-1 flex-col justify-between rounded-[12px] bg-glaze-n0 p-2.5">
             {[0, 1, 2].map((r) => (
               <div key={r} className="flex items-center gap-2">
-                <span className="h-2.5 w-2.5 rounded-[3px] bg-[#E8EBF0]" />
-                <span className="h-2 flex-1 rounded-full bg-[#EEF0F3]" />
+                <span className="h-2.5 w-2.5 rounded-[3px] bg-glaze-n100" />
+                <span className="h-2 flex-1 rounded-full bg-glaze-n150" />
                 <span
                   className="h-3.5 w-10 rounded-full"
-                  style={{ backgroundColor: r === 0 ? bg : '#F2F3F5' }}
+                  style={{ backgroundColor: r === 0 ? bg : 'var(--glaze-n50)' }}
                 />
               </div>
             ))}
@@ -458,17 +460,17 @@ function MiniThumb({ slug, tone }: { slug: string; tone: TileTone }) {
           className="grid h-36 w-full grid-cols-3 gap-2 rounded-inner p-3.5"
           style={{ backgroundColor: bg }}
         >
-          <div className="flex flex-col justify-between rounded-[12px] bg-white p-2.5">
-            <span className="h-2 w-8 rounded-full bg-[#CDD3DD]" />
-            <span className="h-4 w-full rounded-full bg-[#F2F3F5]" />
+          <div className="flex flex-col justify-between rounded-[12px] bg-glaze-n0 p-2.5">
+            <span className="h-2 w-8 rounded-full bg-glaze-n300" />
+            <span className="h-4 w-full rounded-full bg-glaze-n50" />
           </div>
-          <div className="flex flex-col justify-between rounded-[12px] bg-[#123A5C] p-2.5">
+          <div className="flex flex-col justify-between rounded-[12px] glaze-on-dark bg-glaze-sky-dark p-2.5">
             <span className="h-2 w-8 rounded-full bg-white/40" />
-            <span className="h-4 w-full rounded-full bg-white" />
+            <span className="h-4 w-full rounded-full bg-glaze-n0" />
           </div>
-          <div className="flex flex-col justify-between rounded-[12px] bg-white p-2.5">
-            <span className="h-2 w-8 rounded-full bg-[#CDD3DD]" />
-            <span className="h-4 w-full rounded-full bg-[#F2F3F5]" />
+          <div className="flex flex-col justify-between rounded-[12px] bg-glaze-n0 p-2.5">
+            <span className="h-2 w-8 rounded-full bg-glaze-n300" />
+            <span className="h-4 w-full rounded-full bg-glaze-n50" />
           </div>
         </div>
       )
@@ -504,6 +506,7 @@ export function HomePageContent() {
 
   // Color system explorer state
   const [paletteHue, setPaletteHue] = React.useState<Hue>('periwinkle')
+  const { resolvedTheme } = useTheme()
 
   // Gallery tab state
   const [galleryTab, setGalleryTab] = React.useState<GalleryTab>('pages')
@@ -555,17 +558,17 @@ export function HomePageContent() {
         <div className="mx-auto flex max-w-[780px] flex-col items-center gap-6 text-center">
           <a
             href="/docs"
-            className="inline-flex items-center gap-2 rounded-full bg-white px-3.5 py-1.5 text-[11.5px] font-semibold whitespace-nowrap text-[#5B6170] no-underline transition-colors hover:text-[#123A5C] sm:px-4 sm:text-[12.5px]"
+            className="inline-flex items-center gap-2 rounded-full bg-glaze-n0 px-3.5 py-1.5 text-[11.5px] font-semibold whitespace-nowrap text-glaze-n700 no-underline transition-colors hover:text-glaze-sky-900 sm:px-4 sm:text-[12.5px]"
           >
             <StatusDot status="normal" animated size="sm" />
             <span>Glaze v2 · Base UI 1.9 · Tailwind v4</span>
           </a>
 
           <div className="flex flex-col gap-3">
-            <h1 className="m-0 font-glaze-display text-[34px] leading-[1.1] font-extrabold tracking-[-0.035em] text-[#123A5C] sm:text-[58px] sm:leading-[1.08]">
+            <h1 className="m-0 font-glaze-display text-[34px] leading-[1.1] font-extrabold tracking-[-0.035em] text-glaze-sky-900 sm:text-[58px] sm:leading-[1.08]">
               柔和、干净、即拿即用
             </h1>
-            <p className="m-0 text-[16px] leading-relaxed text-[#5B6170] sm:text-[18px]">
+            <p className="m-0 text-[16px] leading-relaxed text-glaze-n700 sm:text-[18px]">
               无描边卡片、柔彩色板与完整界面体系，一行命令装进你的 React 项目。
             </p>
           </div>
@@ -575,7 +578,7 @@ export function HomePageContent() {
             <a
               href="/docs/installation"
               className={cn(
-                'inline-flex h-12 items-center gap-2 rounded-full bg-[#123A5C] px-6 text-[14px] font-semibold text-white no-underline hover:bg-[#194A73]',
+                'inline-flex h-12 items-center gap-2 rounded-full bg-glaze-sky-900 px-6 text-[14px] font-semibold text-glaze-on-inverse no-underline hover:brightness-110',
                 PRESS_CLASS,
               )}
             >
@@ -586,7 +589,7 @@ export function HomePageContent() {
             <a
               href="/docs/components"
               className={cn(
-                'inline-flex h-12 items-center gap-2 rounded-full bg-white px-6 text-[14px] font-semibold text-[#1B1F27] no-underline hover:bg-[#E8EBF0]',
+                'inline-flex h-12 items-center gap-2 rounded-full bg-glaze-n0 px-6 text-[14px] font-semibold text-glaze-n900 no-underline hover:bg-glaze-n100',
                 PRESS_CLASS,
               )}
             >
@@ -597,18 +600,18 @@ export function HomePageContent() {
               type="button"
               onClick={handleCopyHeroCli}
               className={cn(
-                'inline-flex h-12 cursor-pointer items-center gap-2.5 rounded-full bg-[#1B1F27] px-5 font-glaze-mono text-[12.5px] text-[#E6EAF2] hover:bg-[#2B313D]',
+                'inline-flex h-12 cursor-pointer items-center gap-2.5 rounded-full glaze-on-dark bg-glaze-ink px-5 font-glaze-mono text-[12.5px] text-[#E6EAF2] hover:brightness-110',
                 PRESS_CLASS,
               )}
               title="点击复制安装命令"
             >
-              <TerminalWindow size={15} className="text-[#93DAD3]" />
+              <TerminalWindow size={15} className="text-glaze-aqua-300" />
               <span className="hidden sm:inline">npx shadcn@latest add @glaze/style</span>
               <span className="sm:hidden">add @glaze/style</span>
               {copiedHeroCli ? (
-                <Check size={14} weight="bold" className="text-[#93DAD3]" />
+                <Check size={14} weight="bold" className="text-glaze-aqua-300" />
               ) : (
-                <Copy size={14} className="text-[#8A90A0]" />
+                <Copy size={14} className="text-glaze-n500" />
               )}
             </button>
           </div>
@@ -628,8 +631,8 @@ export function HomePageContent() {
                   className={cn(
                     'inline-flex h-8 cursor-pointer items-center gap-1.5 rounded-full px-1.5 text-[12px] font-semibold transition-all duration-200 sm:px-2.5',
                     selected
-                      ? 'bg-white px-2.5 pr-3 text-[#1B1F27] sm:pr-3.5'
-                      : 'bg-transparent text-[#5B6170] hover:bg-white/70',
+                      ? 'bg-glaze-n0 px-2.5 pr-3 text-glaze-n900 sm:pr-3.5'
+                      : 'bg-transparent text-glaze-n700 hover:bg-glaze-n0/70',
                   )}
                 >
                   <span
@@ -682,7 +685,7 @@ export function HomePageContent() {
                     hue={activeHue}
                     size="sm"
                   />
-                  <span style={{ color: autoTint ? activeTileTheme.ink : '#1B1F27' }}>
+                  <span style={{ color: autoTint ? activeTileTheme.ink : 'var(--glaze-n900)' }}>
                     柔彩底色
                   </span>
                 </label>
@@ -731,7 +734,7 @@ export function HomePageContent() {
             {/* 3. White AI Agent + Live Context Meter Tile (1×1) */}
             <Tile size="s" tone="white" className="justify-between gap-3">
               <div className="flex items-center justify-between gap-2">
-                <span className="inline-flex items-center gap-2 text-[13px] font-bold text-[#1B1F27]">
+                <span className="inline-flex items-center gap-2 text-[13px] font-bold text-glaze-n900">
                   <StatusDot status="info" animated size="sm" />
                   <span>AI 智能体</span>
                 </span>
@@ -749,10 +752,10 @@ export function HomePageContent() {
               </div>
 
               <div className="flex flex-col gap-1.5">
-                <div className="font-glaze-display text-[22px] leading-tight font-extrabold text-[#1B1F27]">
+                <div className="font-glaze-display text-[22px] leading-tight font-extrabold text-glaze-n900">
                   Glaze Agent
                 </div>
-                <div className="flex items-center gap-1.5 font-glaze-mono text-[11.5px] text-[#6B7280]">
+                <div className="flex items-center gap-1.5 font-glaze-mono text-[11.5px] text-glaze-n600">
                   <Sparkle size={13} weight="fill" style={{ color: activePalette[500] }} />
                   <span>tool_call · 0.32s</span>
                 </div>
@@ -764,7 +767,7 @@ export function HomePageContent() {
                 </HueTag>
                 <a
                   href="/docs/components/conversation"
-                  className="inline-flex items-center gap-1 text-[12px] font-semibold text-[#5B6170] no-underline hover:text-[#123A5C]"
+                  className="inline-flex items-center gap-1 text-[12px] font-semibold text-glaze-n700 no-underline hover:text-glaze-sky-900"
                 >
                   <span>查看</span>
                   <ArrowRight size={12} weight="bold" />
@@ -775,10 +778,10 @@ export function HomePageContent() {
             {/* 4. White Live Animated Icons Tile (1×1) */}
             <Tile size="s" tone="white" className="justify-between gap-3">
               <div className="flex items-center justify-between">
-                <span className="text-[13px] font-bold text-[#1B1F27]">5,345 图标</span>
+                <span className="text-[13px] font-bold text-glaze-n900">5,345 图标</span>
                 <a
                   href="/icons"
-                  className="inline-flex items-center gap-0.5 text-[12px] font-semibold text-[#4A4FB8] no-underline hover:underline"
+                  className="inline-flex items-center gap-0.5 text-[12px] font-semibold text-glaze-periwinkle-700 no-underline hover:underline"
                 >
                   <span>全部</span>
                   <ArrowRight size={12} weight="bold" />
@@ -808,10 +811,10 @@ export function HomePageContent() {
             {/* 5. White Live Recharts Area Trend Tile (2×1) */}
             <Tile size="w" tone="white" className="justify-between gap-2 pb-4.5">
               <div className="flex items-baseline justify-between gap-2">
-                <span className="font-glaze-display text-[17px] font-extrabold text-[#1B1F27]">
+                <span className="font-glaze-display text-[17px] font-extrabold text-glaze-n900">
                   数据可视化
                 </span>
-                <span className="text-[12.5px] font-medium text-[#6B7280]">
+                <span className="text-[12.5px] font-medium text-glaze-n600">
                   {currentPeriod.summary}
                 </span>
               </div>
@@ -839,7 +842,7 @@ export function HomePageContent() {
                 />
               </div>
 
-              <div className="flex justify-between font-glaze-mono text-[11px] text-[#8A90A0]">
+              <div className="flex justify-between font-glaze-mono text-[11px] text-glaze-n500">
                 {currentPeriod.trend.map((pt) => (
                   <span key={pt.label}>{pt.label}</span>
                 ))}
@@ -893,10 +896,10 @@ export function HomePageContent() {
           ==================================================================== */}
       <section className="flex flex-col gap-5">
         <div className="flex items-baseline justify-between gap-4">
-          <h2 className="m-0 font-glaze-display text-[22px] font-extrabold tracking-[-0.02em] text-[#1B1F27] sm:text-[26px]">
+          <h2 className="m-0 font-glaze-display text-[22px] font-extrabold tracking-[-0.02em] text-glaze-n900 sm:text-[26px]">
             一套体系，四层复用
           </h2>
-          <span className="text-[13px] font-medium text-[#6B7280]">按需安装，独立源码</span>
+          <span className="text-[13px] font-medium text-glaze-n600">按需安装，独立源码</span>
         </div>
 
         {/* 4 Visual Layer Cards */}
@@ -904,42 +907,42 @@ export function HomePageContent() {
           {/* Layer 1: Components */}
           <a
             href="/docs/components"
-            className="group flex flex-col justify-between gap-5 rounded-tile bg-white p-5 no-underline transition-transform duration-200 hover:-translate-y-0.5"
+            className="group flex flex-col justify-between gap-5 rounded-tile bg-glaze-n0 p-5 no-underline transition-transform duration-200 hover:-translate-y-0.5"
           >
-            <div className="flex h-32 flex-col justify-between rounded-inner bg-[#F6F7F9] p-3.5">
+            <div className="flex h-32 flex-col justify-between rounded-inner bg-glaze-n25 p-3.5">
               <div className="flex items-center gap-2">
-                <span className="h-7 w-16 rounded-full bg-[#1B1F27]" />
-                <span className="flex h-6 w-11 items-center justify-end rounded-full bg-[#49A851] p-1">
-                  <span className="h-4 w-4 rounded-full bg-white" />
+                <span className="h-7 w-16 rounded-full bg-glaze-inverse" />
+                <span className="flex h-6 w-11 items-center justify-end rounded-full bg-glaze-mint-500 p-1">
+                  <span className="h-4 w-4 rounded-full bg-glaze-n0" />
                 </span>
               </div>
-              <div className="flex h-8 items-center gap-2 rounded-full bg-white px-3">
-                <span className="h-2.5 w-2.5 rounded-full bg-[#CDD3DD]" />
-                <span className="h-2 w-16 rounded-full bg-[#E8EBF0]" />
+              <div className="flex h-8 items-center gap-2 rounded-full bg-glaze-n0 px-3">
+                <span className="h-2.5 w-2.5 rounded-full bg-glaze-n300" />
+                <span className="h-2 w-16 rounded-full bg-glaze-n100" />
               </div>
               <div className="flex items-end gap-1.5">
-                <span className="h-3 flex-1 rounded-full bg-[#DDF0FB]" />
-                <span className="h-3 flex-1 rounded-full bg-[#E2F5DA]" />
-                <span className="h-3 flex-1 rounded-full bg-[#E4E6FD]" />
-                <span className="h-3 flex-1 rounded-full bg-[#FBEBD4]" />
+                <span className="h-3 flex-1 rounded-full bg-glaze-sky-100" />
+                <span className="h-3 flex-1 rounded-full bg-glaze-mint-100" />
+                <span className="h-3 flex-1 rounded-full bg-glaze-periwinkle-100" />
+                <span className="h-3 flex-1 rounded-full bg-glaze-peach-100" />
               </div>
             </div>
             <div className="flex items-end justify-between gap-2">
               <div className="flex flex-col gap-0.5">
                 <div className="flex items-baseline gap-2">
-                  <span className="font-glaze-display text-[32px] leading-none font-extrabold text-[#123A5C]">
+                  <span className="font-glaze-display text-[32px] leading-none font-extrabold text-glaze-sky-900">
                     {COMPONENTS_LIST.length}
                   </span>
-                  <span className="font-glaze-display text-[16px] font-extrabold text-[#1B1F27]">
+                  <span className="font-glaze-display text-[16px] font-extrabold text-glaze-n900">
                     基础组件
                   </span>
                 </div>
-                <span className="text-[12.5px] text-[#6B7280]">表单 · 浮层 · 图表 · AI · 拓扑</span>
+                <span className="text-[12.5px] text-glaze-n600">表单 · 浮层 · 图表 · AI · 拓扑</span>
               </div>
               <ArrowRight
                 size={16}
                 weight="bold"
-                className="shrink-0 text-[#8A90A0] transition-transform group-hover:translate-x-0.5 group-hover:text-[#123A5C]"
+                className="shrink-0 text-glaze-n500 transition-transform group-hover:translate-x-0.5 group-hover:text-glaze-sky-900"
               />
             </div>
           </a>
@@ -947,31 +950,31 @@ export function HomePageContent() {
           {/* Layer 2: Cards */}
           <a
             href="/cards"
-            className="group flex flex-col justify-between gap-5 rounded-tile bg-white p-5 no-underline transition-transform duration-200 hover:-translate-y-0.5"
+            className="group flex flex-col justify-between gap-5 rounded-tile bg-glaze-n0 p-5 no-underline transition-transform duration-200 hover:-translate-y-0.5"
           >
-            <div className="grid h-32 grid-cols-4 grid-rows-2 gap-1.5 rounded-inner bg-[#F6F7F9] p-3">
-              <span className="col-span-2 rounded-[10px] bg-[#DDF0FB]" />
-              <span className="rounded-[10px] bg-white" />
-              <span className="row-span-2 rounded-[10px] bg-[#123A5C]" />
-              <span className="rounded-[10px] bg-[#E2F5DA]" />
-              <span className="col-span-2 rounded-[10px] bg-white" />
+            <div className="grid h-32 grid-cols-4 grid-rows-2 gap-1.5 rounded-inner bg-glaze-n25 p-3">
+              <span className="col-span-2 rounded-[10px] bg-glaze-sky-100" />
+              <span className="rounded-[10px] bg-glaze-n0" />
+              <span className="row-span-2 rounded-[10px] bg-glaze-sky-900" />
+              <span className="rounded-[10px] bg-glaze-mint-100" />
+              <span className="col-span-2 rounded-[10px] bg-glaze-n0" />
             </div>
             <div className="flex items-end justify-between gap-2">
               <div className="flex flex-col gap-0.5">
                 <div className="flex items-baseline gap-2">
-                  <span className="font-glaze-display text-[32px] leading-none font-extrabold text-[#123A5C]">
+                  <span className="font-glaze-display text-[32px] leading-none font-extrabold text-glaze-sky-900">
                     {CARDS_LIST.length}
                   </span>
-                  <span className="font-glaze-display text-[16px] font-extrabold text-[#1B1F27]">
+                  <span className="font-glaze-display text-[16px] font-extrabold text-glaze-n900">
                     业务卡片
                   </span>
                 </div>
-                <span className="text-[12.5px] text-[#6B7280]">S / W / T / L / F 五档尺寸</span>
+                <span className="text-[12.5px] text-glaze-n600">S / W / T / L / F 五档尺寸</span>
               </div>
               <ArrowRight
                 size={16}
                 weight="bold"
-                className="shrink-0 text-[#8A90A0] transition-transform group-hover:translate-x-0.5 group-hover:text-[#123A5C]"
+                className="shrink-0 text-glaze-n500 transition-transform group-hover:translate-x-0.5 group-hover:text-glaze-sky-900"
               />
             </div>
           </a>
@@ -979,44 +982,44 @@ export function HomePageContent() {
           {/* Layer 3: Blocks */}
           <a
             href="/blocks"
-            className="group flex flex-col justify-between gap-5 rounded-tile bg-white p-5 no-underline transition-transform duration-200 hover:-translate-y-0.5"
+            className="group flex flex-col justify-between gap-5 rounded-tile bg-glaze-n0 p-5 no-underline transition-transform duration-200 hover:-translate-y-0.5"
           >
-            <div className="flex h-32 gap-2 rounded-inner bg-[#F6F7F9] p-3">
-              <div className="flex w-1/3 flex-col gap-1.5 rounded-[10px] bg-white p-2">
-                <span className="h-2.5 w-full rounded-full bg-[#E4E6FD]" />
-                <span className="h-2 w-4/5 rounded-full bg-[#EEF0F3]" />
-                <span className="h-2 w-3/5 rounded-full bg-[#EEF0F3]" />
-                <span className="mt-auto h-4 w-full rounded-full bg-[#1B1F27]" />
+            <div className="flex h-32 gap-2 rounded-inner bg-glaze-n25 p-3">
+              <div className="flex w-1/3 flex-col gap-1.5 rounded-[10px] bg-glaze-n0 p-2">
+                <span className="h-2.5 w-full rounded-full bg-glaze-periwinkle-100" />
+                <span className="h-2 w-4/5 rounded-full bg-glaze-n150" />
+                <span className="h-2 w-3/5 rounded-full bg-glaze-n150" />
+                <span className="mt-auto h-4 w-full rounded-full bg-glaze-inverse" />
               </div>
-              <div className="flex flex-1 flex-col gap-2 rounded-[10px] bg-white p-2.5">
+              <div className="flex flex-1 flex-col gap-2 rounded-[10px] bg-glaze-n0 p-2.5">
                 <div className="flex items-center justify-between">
-                  <span className="h-2.5 w-14 rounded-full bg-[#1B1F27]" />
-                  <span className="h-4 w-10 rounded-full bg-[#E2F5DA]" />
+                  <span className="h-2.5 w-14 rounded-full bg-glaze-inverse" />
+                  <span className="h-4 w-10 rounded-full bg-glaze-mint-100" />
                 </div>
-                <span className="h-2 w-full rounded-full bg-[#F2F3F5]" />
-                <span className="h-2 w-4/5 rounded-full bg-[#F2F3F5]" />
+                <span className="h-2 w-full rounded-full bg-glaze-n50" />
+                <span className="h-2 w-4/5 rounded-full bg-glaze-n50" />
                 <div className="mt-auto grid grid-cols-2 gap-1.5">
-                  <span className="h-6 rounded-[7px] bg-[#F6F7F9]" />
-                  <span className="h-6 rounded-[7px] bg-[#F3F4FE]" />
+                  <span className="h-6 rounded-[7px] bg-glaze-n25" />
+                  <span className="h-6 rounded-[7px] bg-glaze-periwinkle-50" />
                 </div>
               </div>
             </div>
             <div className="flex items-end justify-between gap-2">
               <div className="flex flex-col gap-0.5">
                 <div className="flex items-baseline gap-2">
-                  <span className="font-glaze-display text-[32px] leading-none font-extrabold text-[#123A5C]">
+                  <span className="font-glaze-display text-[32px] leading-none font-extrabold text-glaze-sky-900">
                     {BLOCKS_LIST.length}
                   </span>
-                  <span className="font-glaze-display text-[16px] font-extrabold text-[#1B1F27]">
+                  <span className="font-glaze-display text-[16px] font-extrabold text-glaze-n900">
                     业务区块
                   </span>
                 </div>
-                <span className="text-[12.5px] text-[#6B7280]">登录 · 表格 · 对话 · 预约</span>
+                <span className="text-[12.5px] text-glaze-n600">登录 · 表格 · 对话 · 预约</span>
               </div>
               <ArrowRight
                 size={16}
                 weight="bold"
-                className="shrink-0 text-[#8A90A0] transition-transform group-hover:translate-x-0.5 group-hover:text-[#123A5C]"
+                className="shrink-0 text-glaze-n500 transition-transform group-hover:translate-x-0.5 group-hover:text-glaze-sky-900"
               />
             </div>
           </a>
@@ -1024,43 +1027,43 @@ export function HomePageContent() {
           {/* Layer 4: Pages */}
           <a
             href="/pages"
-            className="group flex flex-col justify-between gap-5 rounded-tile bg-white p-5 no-underline transition-transform duration-200 hover:-translate-y-0.5"
+            className="group flex flex-col justify-between gap-5 rounded-tile bg-glaze-n0 p-5 no-underline transition-transform duration-200 hover:-translate-y-0.5"
           >
-            <div className="flex h-32 gap-2 rounded-inner bg-[#F6F7F9] p-3">
-              <div className="flex w-8 flex-col items-center gap-1.5 rounded-[10px] bg-[#123A5C] py-2">
-                <span className="h-3 w-3 rounded-[4px] bg-white" />
+            <div className="flex h-32 gap-2 rounded-inner bg-glaze-n25 p-3">
+              <div className="flex w-8 flex-col items-center gap-1.5 rounded-[10px] glaze-on-dark bg-glaze-sky-dark py-2">
+                <span className="h-3 w-3 rounded-[4px] bg-glaze-n0" />
                 <span className="h-1.5 w-3.5 rounded-full bg-white/35" />
                 <span className="h-1.5 w-3.5 rounded-full bg-white/35" />
                 <span className="mt-auto h-3 w-3 rounded-full bg-white/25" />
               </div>
               <div className="flex flex-1 flex-col gap-1.5">
-                <div className="flex h-5 items-center justify-between rounded-full bg-white px-2">
-                  <span className="h-2 w-10 rounded-full bg-[#CDD3DD]" />
-                  <span className="h-3 w-3 rounded-full bg-[#7B80EA]" />
+                <div className="flex h-5 items-center justify-between rounded-full bg-glaze-n0 px-2">
+                  <span className="h-2 w-10 rounded-full bg-glaze-n300" />
+                  <span className="h-3 w-3 rounded-full bg-glaze-periwinkle-500" />
                 </div>
                 <div className="grid flex-1 grid-cols-2 gap-1.5">
-                  <span className="rounded-[9px] bg-white" />
-                  <span className="rounded-[9px] bg-[#FBEBD4]" />
-                  <span className="col-span-2 rounded-[9px] bg-white" />
+                  <span className="rounded-[9px] bg-glaze-n0" />
+                  <span className="rounded-[9px] bg-glaze-peach-100" />
+                  <span className="col-span-2 rounded-[9px] bg-glaze-n0" />
                 </div>
               </div>
             </div>
             <div className="flex items-end justify-between gap-2">
               <div className="flex flex-col gap-0.5">
                 <div className="flex items-baseline gap-2">
-                  <span className="font-glaze-display text-[32px] leading-none font-extrabold text-[#123A5C]">
+                  <span className="font-glaze-display text-[32px] leading-none font-extrabold text-glaze-sky-900">
                     {PAGES_LIST.length}
                   </span>
-                  <span className="font-glaze-display text-[16px] font-extrabold text-[#1B1F27]">
+                  <span className="font-glaze-display text-[16px] font-extrabold text-glaze-n900">
                     完整页面
                   </span>
                 </div>
-                <span className="text-[12.5px] text-[#6B7280]">独立预览 · 整页安装</span>
+                <span className="text-[12.5px] text-glaze-n600">独立预览 · 整页安装</span>
               </div>
               <ArrowRight
                 size={16}
                 weight="bold"
-                className="shrink-0 text-[#8A90A0] transition-transform group-hover:translate-x-0.5 group-hover:text-[#123A5C]"
+                className="shrink-0 text-glaze-n500 transition-transform group-hover:translate-x-0.5 group-hover:text-glaze-sky-900"
               />
             </div>
           </a>
@@ -1070,18 +1073,18 @@ export function HomePageContent() {
         <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
           <a
             href="/icons"
-            className="group flex flex-wrap items-center justify-between gap-4 rounded-tile bg-white px-6 py-5 no-underline transition-transform duration-200 hover:-translate-y-0.5"
+            className="group flex flex-wrap items-center justify-between gap-4 rounded-tile bg-glaze-n0 px-6 py-5 no-underline transition-transform duration-200 hover:-translate-y-0.5"
           >
             <div className="flex flex-col gap-0.5">
               <div className="flex items-baseline gap-2">
-                <span className="font-glaze-display text-[22px] font-extrabold text-[#123A5C]">
+                <span className="font-glaze-display text-[22px] font-extrabold text-glaze-sky-900">
                   5,345
                 </span>
-                <span className="font-glaze-display text-[16px] font-extrabold text-[#1B1F27]">
+                <span className="font-glaze-display text-[16px] font-extrabold text-glaze-n900">
                   开源动态图标
                 </span>
               </div>
-              <span className="text-[12.5px] text-[#6B7280]">
+              <span className="text-[12.5px] text-glaze-n600">
                 Kubai 双色动效 + Phosphor 控件图标
               </span>
             </div>
@@ -1095,25 +1098,25 @@ export function HomePageContent() {
               <ArrowRight
                 size={16}
                 weight="bold"
-                className="ml-1 text-[#8A90A0] transition-transform group-hover:translate-x-0.5 group-hover:text-[#123A5C]"
+                className="ml-1 text-glaze-n500 transition-transform group-hover:translate-x-0.5 group-hover:text-glaze-sky-900"
               />
             </div>
           </a>
 
           <a
             href="/docs/ai-agent"
-            className="group flex flex-wrap items-center justify-between gap-4 rounded-tile bg-white px-6 py-5 no-underline transition-transform duration-200 hover:-translate-y-0.5"
+            className="group flex flex-wrap items-center justify-between gap-4 rounded-tile bg-glaze-n0 px-6 py-5 no-underline transition-transform duration-200 hover:-translate-y-0.5"
           >
             <div className="flex flex-col gap-0.5">
               <div className="flex items-center gap-2">
-                <span className="font-glaze-display text-[17px] font-extrabold text-[#1B1F27]">
+                <span className="font-glaze-display text-[17px] font-extrabold text-glaze-n900">
                   AI Agent 原生就绪
                 </span>
                 <HueTag hue="periwinkle" size="xs">
                   MCP / LLM
                 </HueTag>
               </div>
-              <span className="text-[12.5px] text-[#6B7280]">
+              <span className="text-[12.5px] text-glaze-n600">
                 完整组件 API 与源码，AI 可直接检索安装
               </span>
             </div>
@@ -1122,7 +1125,7 @@ export function HomePageContent() {
               {['llms.txt', 'llms-full.txt', 'registry.json'].map((ep) => (
                 <span
                   key={ep}
-                  className="rounded-full bg-[#F3F4FE] px-3 py-1 font-glaze-mono text-[11.5px] font-semibold text-[#4A4FB8]"
+                  className="rounded-full bg-glaze-periwinkle-50 px-3 py-1 font-glaze-mono text-[11.5px] font-semibold text-glaze-periwinkle-700"
                 >
                   {ep}
                 </span>
@@ -1130,7 +1133,7 @@ export function HomePageContent() {
               <ArrowRight
                 size={16}
                 weight="bold"
-                className="ml-1 text-[#8A90A0] transition-transform group-hover:translate-x-0.5 group-hover:text-[#123A5C]"
+                className="ml-1 text-glaze-n500 transition-transform group-hover:translate-x-0.5 group-hover:text-glaze-sky-900"
               />
             </div>
           </a>
@@ -1142,14 +1145,14 @@ export function HomePageContent() {
           ==================================================================== */}
       <section className="flex flex-col gap-5">
         <div className="flex flex-wrap items-center justify-between gap-4">
-          <h2 className="m-0 font-glaze-display text-[22px] font-extrabold tracking-[-0.02em] text-[#1B1F27] sm:text-[26px]">
+          <h2 className="m-0 font-glaze-display text-[22px] font-extrabold tracking-[-0.02em] text-glaze-n900 sm:text-[26px]">
             核心能力
           </h2>
           <SegmentedControl
             value={capTab}
             onValueChange={setCapTab}
             ariaLabel="切换能力分类"
-            listClassName="bg-white"
+            listClassName="bg-glaze-n0"
             options={[
               { value: 'controls', label: '交互控件' },
               { value: 'charts', label: '数据图表' },
@@ -1165,7 +1168,7 @@ export function HomePageContent() {
           <Grid>
             <Tile size="w" tone="white" className="justify-between gap-5">
               <div className="flex items-center justify-between gap-2">
-                <span className="font-glaze-display text-[17px] font-extrabold text-[#1B1F27]">
+                <span className="font-glaze-display text-[17px] font-extrabold text-glaze-n900">
                   44px 全圆胶囊控件
                 </span>
                 <HueTag hue="sky" size="xs">
@@ -1216,7 +1219,7 @@ export function HomePageContent() {
             />
 
             <Tile size="s" tone="white" className="justify-between gap-4">
-              <span className="text-[14px] font-bold text-[#1B1F27]">语义状态与开关</span>
+              <span className="text-[14px] font-bold text-glaze-n900">语义状态与开关</span>
               <div className="flex flex-wrap gap-1.5">
                 {(['normal', 'info', 'warning', 'error', 'disabled'] as Status[]).map((s) => (
                   <StatusPill key={s} status={s} size="sm" />
@@ -1298,8 +1301,8 @@ export function HomePageContent() {
                 />
               </div>
 
-              <div className="flex items-center gap-2.5 rounded-inner bg-[#F3F4FE] px-3.5 py-2.5 text-[13px] font-medium text-[#262B7A]">
-                <Sparkle size={15} weight="fill" className="shrink-0 text-[#7B80EA]" />
+              <div className="flex items-center gap-2.5 rounded-inner bg-glaze-periwinkle-50 px-3.5 py-2.5 text-[13px] font-medium text-glaze-periwinkle-900">
+                <Sparkle size={15} weight="fill" className="shrink-0 text-glaze-periwinkle-500" />
                 <span className="truncate">
                   已匹配 @glaze 注册表，可直接安装 dialog 与 data-table。
                 </span>
@@ -1333,7 +1336,7 @@ export function HomePageContent() {
             <Tile size="s" tone="ink" className="justify-between gap-3">
               <div className="flex items-center justify-between">
                 <span className="text-[13px] font-medium text-white/70">Token 吞吐</span>
-                <span className="rounded-full bg-white/14 px-2 py-0.5 font-glaze-mono text-[11px] font-bold text-[#B5BAF6]">
+                <span className="rounded-full bg-white/14 px-2 py-0.5 font-glaze-mono text-[11px] font-bold text-glaze-periwinkle-300">
                   Live
                 </span>
               </div>
@@ -1345,7 +1348,7 @@ export function HomePageContent() {
                 data={[92, 108, 118, 114, 132, 128, 142, 148]}
                 variant="area"
                 tone="ink"
-                color="#B5BAF6"
+                color="var(--glaze-periwinkle-300)"
                 height={42}
                 label="输出速率"
               />
@@ -1410,12 +1413,12 @@ export function HomePageContent() {
           ==================================================================== */}
       <section className="flex flex-col gap-5">
         <div className="flex items-baseline justify-between gap-4">
-          <h2 className="m-0 font-glaze-display text-[22px] font-extrabold tracking-[-0.02em] text-[#1B1F27] sm:text-[26px]">
+          <h2 className="m-0 font-glaze-display text-[22px] font-extrabold tracking-[-0.02em] text-glaze-n900 sm:text-[26px]">
             视觉规范
           </h2>
           <a
             href="/docs/foundations"
-            className="inline-flex items-center gap-1 text-[13px] font-semibold text-[#4A4FB8] no-underline hover:underline"
+            className="inline-flex items-center gap-1 text-[13px] font-semibold text-glaze-periwinkle-700 no-underline hover:underline"
           >
             <span>查看完整规范</span>
             <ArrowRight size={13} weight="bold" />
@@ -1424,15 +1427,15 @@ export function HomePageContent() {
 
         <div className="grid grid-cols-1 gap-4 lg:grid-cols-12">
           {/* Interactive 9 × 6 Pastel Palette Explorer */}
-          <div className="flex flex-col justify-between gap-5 rounded-tile bg-white p-6 lg:col-span-7">
+          <div className="flex flex-col justify-between gap-5 rounded-tile bg-glaze-n0 p-6 lg:col-span-7">
             <div className="flex flex-wrap items-center justify-between gap-2">
               <div className="flex items-baseline gap-2">
-                <span className="font-glaze-display text-[17px] font-extrabold text-[#1B1F27]">
+                <span className="font-glaze-display text-[17px] font-extrabold text-glaze-n900">
                   9 组柔彩 · 6 阶明度
                 </span>
-                <span className="text-[12px] text-[#8A90A0]">点击色块复制 Hex</span>
+                <span className="text-[12px] text-glaze-n500">点击色块复制 Hex</span>
               </div>
-              <span className="font-glaze-mono text-[12px] font-bold text-[#5B6170]">
+              <span className="font-glaze-mono text-[12px] font-bold text-glaze-n700">
                 {HUE_PALETTES[paletteHue].cn} · {HUE_PALETTES[paletteHue].en}
               </span>
             </div>
@@ -1448,7 +1451,7 @@ export function HomePageContent() {
                     onClick={() => setPaletteHue(h.id)}
                     className={cn(
                       'inline-flex cursor-pointer items-center gap-1.5 rounded-full px-3 py-1.5 text-[12px] font-semibold transition-colors',
-                      selected ? 'text-[#1B1F27]' : 'bg-[#F6F7F9] text-[#5B6170] hover:bg-[#EEF0F3]',
+                      selected ? 'text-glaze-n900' : 'bg-glaze-n25 text-glaze-n700 hover:bg-glaze-n150',
                     )}
                     style={selected ? { backgroundColor: h[100], color: h[900] } : undefined}
                   >
@@ -1465,8 +1468,8 @@ export function HomePageContent() {
             {/* 6-Shade Ramp */}
             <div className="grid grid-cols-3 gap-2 sm:grid-cols-6">
               {([50, 100, 300, 500, 700, 900] as const).map((step) => {
-                const hex = HUE_PALETTES[paletteHue][step]
-                const isDark = step >= 500
+                const fill = HUE_PALETTES[paletteHue][step]
+                const hex = HUE_HEX[resolvedTheme][paletteHue][step]
                 return (
                   <button
                     key={step}
@@ -1477,8 +1480,11 @@ export function HomePageContent() {
                       PRESS_CLASS,
                     )}
                     style={{
-                      backgroundColor: hex,
-                      color: isDark ? '#FFFFFF' : HUE_PALETTES[paletteHue][900],
+                      backgroundColor: fill,
+                      color:
+                        step === 500
+                          ? '#FFFFFF'
+                          : HUE_PALETTES[paletteHue][step > 500 ? 50 : 900],
                     }}
                   >
                     <span className="font-glaze-mono text-[11px] font-bold opacity-80">{step}</span>
@@ -1491,14 +1497,14 @@ export function HomePageContent() {
             {/* 60 / 30 / 10 Color Balance Ratio Visual */}
             <div className="flex flex-col gap-2">
               <div className="flex h-3 w-full gap-1 overflow-hidden rounded-full">
-                <span className="w-[60%] rounded-full bg-[#EEF0F3]" />
+                <span className="w-[60%] rounded-full bg-glaze-n150" />
                 <span
                   className="w-[30%] rounded-full"
                   style={{ backgroundColor: HUE_PALETTES[paletteHue][100] }}
                 />
-                <span className="w-[10%] rounded-full bg-[#123A5C]" />
+                <span className="w-[10%] rounded-full bg-glaze-sky-900" />
               </div>
-              <div className="flex justify-between text-[11.5px] font-medium text-[#6B7280]">
+              <div className="flex justify-between text-[11.5px] font-medium text-glaze-n600">
                 <span>60% 纯白卡</span>
                 <span>30% 柔彩卡</span>
                 <span>10% 深色聚焦</span>
@@ -1507,28 +1513,28 @@ export function HomePageContent() {
           </div>
 
           {/* Concentric Radii + 5-Size Bento Diagram */}
-          <div className="flex flex-col justify-between gap-5 rounded-tile bg-white p-6 lg:col-span-5">
-            <span className="font-glaze-display text-[17px] font-extrabold text-[#1B1F27]">
+          <div className="flex flex-col justify-between gap-5 rounded-tile bg-glaze-n0 p-6 lg:col-span-5">
+            <span className="font-glaze-display text-[17px] font-extrabold text-glaze-n900">
               圆角层级与 5 档网格
             </span>
 
             {/* Visual Concentric Radii Nesting */}
-            <div className="rounded-tile bg-[#EEF7FD] p-3.5">
-              <div className="mb-2 flex items-center justify-between px-1 text-[11px] font-bold text-[#24557F]">
+            <div className="rounded-tile bg-glaze-sky-50 p-3.5">
+              <div className="mb-2 flex items-center justify-between px-1 text-[11px] font-bold text-glaze-sky-700">
                 <span>卡片 · Tile</span>
                 <span className="font-glaze-mono">28px</span>
               </div>
-              <div className="rounded-overlay bg-[#E4E6FD] p-3">
-                <div className="mb-2 flex items-center justify-between px-1 text-[11px] font-bold text-[#4A4FB8]">
+              <div className="rounded-overlay bg-glaze-periwinkle-100 p-3">
+                <div className="mb-2 flex items-center justify-between px-1 text-[11px] font-bold text-glaze-periwinkle-700">
                   <span>浮层 · Overlay</span>
                   <span className="font-glaze-mono">20px</span>
                 </div>
-                <div className="rounded-inner bg-white p-3">
-                  <div className="mb-2 flex items-center justify-between text-[11px] font-bold text-[#5B6170]">
+                <div className="rounded-inner bg-glaze-n0 p-3">
+                  <div className="mb-2 flex items-center justify-between text-[11px] font-bold text-glaze-n700">
                     <span>内嵌 · Inner</span>
                     <span className="font-glaze-mono">18px</span>
                   </div>
-                  <div className="flex h-9 items-center justify-between rounded-full bg-[#1B1F27] px-4 text-[11.5px] font-semibold text-white">
+                  <div className="flex h-9 items-center justify-between rounded-full bg-glaze-inverse px-4 text-[11.5px] font-semibold text-glaze-on-inverse">
                     <span>控件 · Pill</span>
                     <span className="font-glaze-mono opacity-75">full</span>
                   </div>
@@ -1539,26 +1545,26 @@ export function HomePageContent() {
             {/* 5 Bento Sizes Visual Map (True Geometric Ratios) */}
             <div className="flex flex-col gap-1.5 font-glaze-mono text-[10.5px] font-bold">
               <div className="grid grid-cols-4 gap-1.5">
-                <div className="flex h-7 items-center justify-center rounded-[9px] bg-[#DDF0FB] text-[#123A5C]">
+                <div className="flex h-7 items-center justify-center rounded-[9px] bg-glaze-sky-100 text-glaze-sky-900">
                   S · 1×1
                 </div>
-                <div className="col-span-2 flex h-7 items-center justify-center rounded-[9px] bg-[#E2F5DA] text-[#173F12]">
+                <div className="col-span-2 flex h-7 items-center justify-center rounded-[9px] bg-glaze-mint-100 text-glaze-mint-900">
                   W · 2×1
                 </div>
-                <div className="row-span-2 flex items-center justify-center rounded-[9px] bg-[#F4E3F6] text-[#42104A]">
+                <div className="row-span-2 flex items-center justify-center rounded-[9px] bg-glaze-lilac-100 text-glaze-lilac-900">
                   T · 1×2
                 </div>
-                <div className="col-span-2 row-span-2 flex items-center justify-center rounded-[9px] bg-[#E4E6FD] text-[#262B7A]">
+                <div className="col-span-2 row-span-2 flex items-center justify-center rounded-[9px] bg-glaze-periwinkle-100 text-glaze-periwinkle-900">
                   L · 2×2
                 </div>
-                <div className="flex h-7 items-center justify-center rounded-[9px] bg-[#F6F7F9] text-[#8A90A0]">
+                <div className="flex h-7 items-center justify-center rounded-[9px] bg-glaze-n25 text-glaze-n500">
                   S
                 </div>
-                <div className="col-span-2 flex h-7 items-center justify-center rounded-[9px] bg-[#F6F7F9] text-[#8A90A0]">
+                <div className="col-span-2 flex h-7 items-center justify-center rounded-[9px] bg-glaze-n25 text-glaze-n500">
                   W
                 </div>
               </div>
-              <div className="flex h-7 w-full items-center justify-center rounded-[9px] bg-[#123A5C] text-white">
+              <div className="flex h-7 w-full items-center justify-center rounded-[9px] bg-glaze-sky-900 text-glaze-on-inverse">
                 F · 4 列通栏
               </div>
             </div>
@@ -1572,12 +1578,12 @@ export function HomePageContent() {
       <section className="flex flex-col gap-5">
         <div className="flex flex-wrap items-center justify-between gap-4">
           <div className="flex items-center gap-3">
-            <h2 className="m-0 font-glaze-display text-[22px] font-extrabold tracking-[-0.02em] text-[#1B1F27] sm:text-[26px]">
+            <h2 className="m-0 font-glaze-display text-[22px] font-extrabold tracking-[-0.02em] text-glaze-n900 sm:text-[26px]">
               即用模板
             </h2>
             <a
               href={galleryTab === 'pages' ? '/pages' : '/blocks'}
-              className="inline-flex items-center gap-1 text-[13px] font-semibold text-[#4A4FB8] no-underline hover:underline"
+              className="inline-flex items-center gap-1 text-[13px] font-semibold text-glaze-periwinkle-700 no-underline hover:underline"
             >
               <span>
                 全部 {galleryTab === 'pages' ? `${PAGES_LIST.length} 页` : `${BLOCKS_LIST.length} 区块`}
@@ -1590,7 +1596,7 @@ export function HomePageContent() {
             value={galleryTab}
             onValueChange={setGalleryTab}
             ariaLabel="切换页面或区块"
-            listClassName="bg-white"
+            listClassName="bg-glaze-n0"
             options={[
               { value: 'pages', label: `完整页面 (${PAGES_LIST.length})` },
               { value: 'blocks', label: `业务区块 (${BLOCKS_LIST.length})` },
@@ -1605,7 +1611,7 @@ export function HomePageContent() {
               return (
                 <div
                   key={page.slug}
-                  className="group flex flex-col gap-4 rounded-tile bg-white p-4 transition-transform duration-200 hover:-translate-y-0.5"
+                  className="group flex flex-col gap-4 rounded-tile bg-glaze-n0 p-4 transition-transform duration-200 hover:-translate-y-0.5"
                 >
                   <a
                     href={`/view/pages/${page.slug}`}
@@ -1618,10 +1624,10 @@ export function HomePageContent() {
                   </a>
                   <div className="flex items-center justify-between gap-3 px-1 pb-1">
                     <div className="flex min-w-0 flex-col gap-0.5">
-                      <span className="truncate font-glaze-display text-[16px] font-extrabold text-[#1B1F27]">
+                      <span className="truncate font-glaze-display text-[16px] font-extrabold text-glaze-n900">
                         {page.title}
                       </span>
-                      <span className="font-glaze-mono text-[11.5px] text-[#8A90A0]">
+                      <span className="font-glaze-mono text-[11.5px] text-glaze-n500">
                         {page.badge}
                       </span>
                     </div>
@@ -1630,7 +1636,7 @@ export function HomePageContent() {
                       target="_blank"
                       rel="noopener noreferrer"
                       className={cn(
-                        'inline-flex h-8 shrink-0 items-center gap-1 rounded-full bg-[#F2F3F5] px-3.5 text-[12px] font-semibold text-[#1B1F27] no-underline transition-colors hover:bg-[#1B1F27] hover:text-white',
+                        'inline-flex h-8 shrink-0 items-center gap-1 rounded-full bg-glaze-n50 px-3.5 text-[12px] font-semibold text-glaze-n900 no-underline transition-colors hover:bg-glaze-inverse hover:text-glaze-on-inverse',
                         PRESS_CLASS,
                       )}
                     >
@@ -1649,7 +1655,7 @@ export function HomePageContent() {
               return (
                 <div
                   key={block.slug}
-                  className="group flex flex-col gap-4 rounded-tile bg-white p-4 transition-transform duration-200 hover:-translate-y-0.5"
+                  className="group flex flex-col gap-4 rounded-tile bg-glaze-n0 p-4 transition-transform duration-200 hover:-translate-y-0.5"
                 >
                   <a
                     href={`/view/blocks/${block.slug}`}
@@ -1662,10 +1668,10 @@ export function HomePageContent() {
                   </a>
                   <div className="flex items-center justify-between gap-3 px-1 pb-1">
                     <div className="flex min-w-0 flex-col gap-0.5">
-                      <span className="truncate font-glaze-display text-[16px] font-extrabold text-[#1B1F27]">
+                      <span className="truncate font-glaze-display text-[16px] font-extrabold text-glaze-n900">
                         {block.title}
                       </span>
-                      <span className="font-glaze-mono text-[11.5px] text-[#8A90A0]">
+                      <span className="font-glaze-mono text-[11.5px] text-glaze-n500">
                         @glaze/{block.slug}
                       </span>
                     </div>
@@ -1674,7 +1680,7 @@ export function HomePageContent() {
                       target="_blank"
                       rel="noopener noreferrer"
                       className={cn(
-                        'inline-flex h-8 shrink-0 items-center gap-1 rounded-full bg-[#F2F3F5] px-3.5 text-[12px] font-semibold text-[#1B1F27] no-underline transition-colors hover:bg-[#1B1F27] hover:text-white',
+                        'inline-flex h-8 shrink-0 items-center gap-1 rounded-full bg-glaze-n50 px-3.5 text-[12px] font-semibold text-glaze-n900 no-underline transition-colors hover:bg-glaze-inverse hover:text-glaze-on-inverse',
                         PRESS_CLASS,
                       )}
                     >
@@ -1693,7 +1699,7 @@ export function HomePageContent() {
           BAND 6: One-Line Start Banner & Minimal Footer
           ==================================================================== */}
       <section className="flex flex-col gap-10">
-        <div className="grid grid-cols-1 items-center gap-8 rounded-tile bg-[#123A5C] p-7 text-white sm:p-10 lg:grid-cols-12">
+        <div className="grid grid-cols-1 items-center gap-8 rounded-tile glaze-on-dark bg-glaze-sky-dark p-7 text-white sm:p-10 lg:grid-cols-12">
           <div className="flex flex-col gap-4 lg:col-span-6">
             <h2 className="m-0 font-glaze-display text-[28px] leading-tight font-extrabold tracking-[-0.025em] text-white sm:text-[34px]">
               一行命令，装进项目
@@ -1716,7 +1722,7 @@ export function HomePageContent() {
               <a
                 href="/docs/installation"
                 className={cn(
-                  'inline-flex h-11 items-center gap-2 rounded-full bg-white px-5 text-[13.5px] font-semibold text-[#123A5C] no-underline hover:bg-[#EEF7FD]',
+                  'inline-flex h-11 items-center gap-2 rounded-full bg-glaze-n0 px-5 text-[13.5px] font-semibold text-glaze-sky-900 no-underline hover:bg-glaze-sky-50',
                   PRESS_CLASS,
                 )}
               >
@@ -1736,11 +1742,11 @@ export function HomePageContent() {
           </div>
         </div>
 
-        <footer className="flex flex-wrap items-center justify-between gap-4 border-t border-[#E5E8EE] pt-7 text-[13px] text-[#6B7280]">
+        <footer className="flex flex-wrap items-center justify-between gap-4 border-t border-glaze-n100 pt-7 text-[13px] text-glaze-n600">
           <div className="flex items-center gap-2.5">
             <GlazeLogo size={26} />
-            <span className="font-glaze-display font-extrabold text-[#123A5C]">Glaze UI</span>
-            <span className="text-[#8A90A0]">·</span>
+            <span className="font-glaze-display font-extrabold text-glaze-sky-900">Glaze UI</span>
+            <span className="text-glaze-n500">·</span>
             <span>MIT License</span>
           </div>
 
@@ -1760,7 +1766,7 @@ export function HomePageContent() {
                 href={item.href}
                 target={item.external ? '_blank' : undefined}
                 rel={item.external ? 'noopener noreferrer' : undefined}
-                className="font-medium text-[#5B6170] no-underline transition-colors hover:text-[#123A5C]"
+                className="font-medium text-glaze-n700 no-underline transition-colors hover:text-glaze-sky-900"
               >
                 {item.label}
               </a>

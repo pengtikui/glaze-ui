@@ -13,7 +13,7 @@ npx shadcn@latest add @glaze/avatar
 - **Exports**: `Avatar`, `AvatarGroup`
 - **Base UI Primitive**: `@base-ui/react/avatar` ([Base UI Docs](https://base-ui.com/react/components/avatar))
 - **NPM Dependencies**: `@base-ui/react`, `cn`
-- **Registry Dependencies**: `@glaze/tokens`
+- **Registry Dependencies**: `@glaze/style`, `@glaze/tokens`
 
 ## API Reference
 
@@ -27,7 +27,7 @@ npx shadcn@latest add @glaze/avatar
 | `hue?` | `Hue` | `'periwinkle'` | — |
 | `size?` | `'xs' \| 'sm' \| 'md' \| 'lg'` | `'md'` | — |
 | `ringWidth?` | `number` | `0` | — |
-| `ringColor?` | `string` | `'#FFFFFF'` | — |
+| `ringColor?` | `string` | `'var(--glaze-n0)'` | — |
 | `className?` | `string` | — | — |
 
 ### AvatarGroup
@@ -36,9 +36,9 @@ npx shadcn@latest add @glaze/avatar
 | --- | --- | --- | --- |
 | `items` | `AvatarGroupItem[]` | — | — |
 | `size?` | `'xs' \| 'sm' \| 'md' \| 'lg'` | `'sm'` | — |
-| `ringColor?` | `string` | `'#FFFFFF'` | — |
-| `overflowBg?` | `string` | `'#F2F3F5'` | — |
-| `overflowFg?` | `string` | `'#5B6170'` | — |
+| `ringColor?` | `string` | `'var(--glaze-n0)'` | — |
+| `overflowBg?` | `string` | `'var(--glaze-n50)'` | — |
+| `overflowFg?` | `string` | `'var(--glaze-n700)'` | — |
 | `max?` | `number` | — | — |
 | `className?` | `string` | — | — |
 
@@ -84,7 +84,7 @@ export function Avatar({
   hue = 'periwinkle',
   size = 'md',
   ringWidth = 0,
-  ringColor = '#FFFFFF',
+  ringColor = 'var(--glaze-n0)',
   className,
 }: AvatarProps) {
   const palette = HUE_PALETTES[hue]
@@ -124,9 +124,9 @@ export interface AvatarGroupItem {
 export function AvatarGroup({
   items,
   size = 'sm',
-  ringColor = '#FFFFFF',
-  overflowBg = '#F2F3F5',
-  overflowFg = '#5B6170',
+  ringColor = 'var(--glaze-n0)',
+  overflowBg = 'var(--glaze-n50)',
+  overflowFg = 'var(--glaze-n700)',
   max,
   className,
 }: {

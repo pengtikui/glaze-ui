@@ -351,8 +351,8 @@ export function DataTable<TData extends RowData>({
                 row.toggleExpanded()
               }}
               className={cn(
-                'inline-flex h-7 w-7 cursor-pointer items-center justify-center rounded-full text-[#6B7280] transition-colors hover:bg-[#EEF0F3] hover:text-[#1B1F27]',
-                isOpen && 'bg-[#F3F4FE] text-[#4A4FB8]',
+                'inline-flex h-7 w-7 cursor-pointer items-center justify-center rounded-full text-glaze-n600 transition-colors hover:bg-glaze-n150 hover:text-glaze-n900',
+                isOpen && 'bg-glaze-periwinkle-50 text-glaze-periwinkle-700',
               )}
             >
               <CaretRight
@@ -499,12 +499,12 @@ export function DataTable<TData extends RowData>({
         <div className="flex flex-wrap items-start justify-between gap-3">
           <div className="flex min-w-0 flex-col gap-0.5">
             {title && (
-              <h2 className="m-0 font-glaze-display text-[20px] leading-7 font-extrabold text-[#1B1F27]">
+              <h2 className="m-0 font-glaze-display text-[20px] leading-7 font-extrabold text-glaze-n900">
                 {title}
               </h2>
             )}
             {description && (
-              <p className="m-0 text-[13px] text-[#6B7280]">{description}</p>
+              <p className="m-0 text-[13px] text-glaze-n600">{description}</p>
             )}
           </div>
           {toolbarActions && (
@@ -535,7 +535,7 @@ export function DataTable<TData extends RowData>({
                         type="button"
                         onClick={() => setGlobalFilter('')}
                         aria-label="清空搜索"
-                        className="inline-flex h-5 w-5 cursor-pointer items-center justify-center rounded-full text-[#8A90A0] hover:bg-[#E8EBF0] hover:text-[#1B1F27]"
+                        className="inline-flex h-5 w-5 cursor-pointer items-center justify-center rounded-full text-glaze-n500 hover:bg-glaze-n100 hover:text-glaze-n900"
                       >
                         <X size={11} weight="bold" />
                       </button>
@@ -559,7 +559,7 @@ export function DataTable<TData extends RowData>({
               <button
                 type="button"
                 onClick={clearFilters}
-                className="inline-flex h-8 cursor-pointer items-center gap-1 rounded-full bg-[#F2F3F5] px-3 text-[12px] font-semibold text-[#5B6170] transition-colors hover:bg-[#E8EBF0] hover:text-[#1B1F27]"
+                className="inline-flex h-8 cursor-pointer items-center gap-1 rounded-full bg-glaze-n50 px-3 text-[12px] font-semibold text-glaze-n700 transition-colors hover:bg-glaze-n100 hover:text-glaze-n900"
               >
                 <X size={12} weight="bold" />
                 <span>重置筛选</span>
@@ -592,7 +592,7 @@ export function DataTable<TData extends RowData>({
                     <Columns size={14} weight="duotone" />
                     <span>列设置</span>
                     {hiddenCount > 0 && (
-                      <span className="rounded-full bg-[#E4E6FD] px-1.5 py-0.5 font-glaze-mono text-[10px] font-bold text-[#4A4FB8]">
+                      <span className="rounded-full bg-glaze-periwinkle-100 px-1.5 py-0.5 font-glaze-mono text-[10px] font-bold text-glaze-periwinkle-700">
                         -{hiddenCount}
                       </span>
                     )}
@@ -606,18 +606,18 @@ export function DataTable<TData extends RowData>({
                       checked={col.getIsVisible()}
                       onCheckedChange={(checked) => col.toggleVisibility(Boolean(checked))}
                       label={
-                        <span className="text-[13px] font-medium text-[#1B1F27]">
+                        <span className="text-[13px] font-medium text-glaze-n900">
                           {getColumnLabel(col)}
                         </span>
                       }
                     />
                   ))}
                   {hiddenCount > 0 && (
-                    <div className="border-t border-[#F2F3F5] pt-2">
+                    <div className="border-t border-glaze-n50 pt-2">
                       <button
                         type="button"
                         onClick={() => table.resetColumnVisibility()}
-                        className="cursor-pointer text-[12px] font-semibold text-[#4A4FB8] hover:underline"
+                        className="cursor-pointer text-[12px] font-semibold text-glaze-periwinkle-700 hover:underline"
                       >
                         恢复显示全部列
                       </button>
@@ -632,12 +632,12 @@ export function DataTable<TData extends RowData>({
 
       {/* Bulk Row Selection Bar */}
       {enableRowSelection && selectedCount > 0 && (
-        <div className="flex flex-wrap items-center justify-between gap-2.5 rounded-inner bg-[#F3F4FE] px-4 py-2.5">
+        <div className="flex flex-wrap items-center justify-between gap-2.5 rounded-inner bg-glaze-periwinkle-50 px-4 py-2.5">
           <div className="flex items-center gap-2.5">
-            <span className="inline-flex h-6 min-w-6 items-center justify-center rounded-full bg-[#4A4FB8] px-2 font-glaze-mono text-[11px] font-bold text-white">
+            <span className="inline-flex h-6 min-w-6 items-center justify-center rounded-full bg-glaze-periwinkle-700 px-2 font-glaze-mono text-[11px] font-bold text-glaze-on-inverse">
               {selectedCount}
             </span>
-            <span className="text-[13px] font-bold text-[#262B7A]">
+            <span className="text-[13px] font-bold text-glaze-periwinkle-900">
               已选中 {selectedCount} 条记录
             </span>
           </div>
@@ -648,7 +648,7 @@ export function DataTable<TData extends RowData>({
               variant="ghost"
               size="sm"
               onClick={clearSelection}
-              className="text-[#4A4FB8] hover:bg-[#E4E6FD] hover:text-[#262B7A]"
+              className="text-glaze-periwinkle-700 hover:bg-glaze-periwinkle-100 hover:text-glaze-periwinkle-900"
             >
               取消选择
             </Button>
@@ -685,11 +685,11 @@ export function DataTable<TData extends RowData>({
                         onClick={header.column.getToggleSortingHandler()}
                         className={cn(
                           'group inline-flex cursor-pointer items-center gap-1 rounded-full py-0.5 text-[12px] font-semibold transition-colors outline-none',
-                          'focus-visible:ring-2 focus-visible:ring-[#7B80EA]',
+                          'focus-visible:ring-2 focus-visible:ring-glaze-periwinkle-500',
                           align === 'right' && 'flex-row-reverse',
                           sorted
-                            ? 'text-[#262B7A]'
-                            : 'text-[#6B7280] hover:text-[#1B1F27]',
+                            ? 'text-glaze-periwinkle-900'
+                            : 'text-glaze-n600 hover:text-glaze-n900',
                         )}
                       >
                         <span>
@@ -699,8 +699,8 @@ export function DataTable<TData extends RowData>({
                           className={cn(
                             'inline-flex shrink-0 transition-colors',
                             sorted
-                              ? 'text-[#4A4FB8]'
-                              : 'text-[#CDD3DD] group-hover:text-[#8A90A0]',
+                              ? 'text-glaze-periwinkle-700'
+                              : 'text-glaze-n300 group-hover:text-glaze-n500',
                           )}
                         >
                           {sorted === 'asc' ? (
@@ -728,7 +728,7 @@ export function DataTable<TData extends RowData>({
               <TableRow key={`skeleton-${rowIdx}`} className="hover:bg-transparent">
                 {table.getVisibleLeafColumns().map((col) => (
                   <TableCell key={col.id}>
-                    <div className="h-4 w-full max-w-36 animate-pulse rounded-full bg-[#EEF0F3]" />
+                    <div className="h-4 w-full max-w-36 animate-pulse rounded-full bg-glaze-n150" />
                   </TableCell>
                 ))}
               </TableRow>
@@ -740,13 +740,13 @@ export function DataTable<TData extends RowData>({
                 className="py-12 text-center"
               >
                 <div className="mx-auto flex max-w-sm flex-col items-center gap-2">
-                  <span className="inline-flex h-10 w-10 items-center justify-center rounded-full bg-[#F6F7F9] text-[#8A90A0]">
+                  <span className="inline-flex h-10 w-10 items-center justify-center rounded-full bg-glaze-n25 text-glaze-n500">
                     <FadersHorizontal size={18} weight="duotone" />
                   </span>
-                  <span className="font-glaze-display text-[15px] font-extrabold text-[#1B1F27]">
+                  <span className="font-glaze-display text-[15px] font-extrabold text-glaze-n900">
                     {emptyTitle}
                   </span>
-                  <span className="text-[12.5px] text-[#6B7280]">{emptyDescription}</span>
+                  <span className="text-[12.5px] text-glaze-n600">{emptyDescription}</span>
                   <div className="mt-1 flex items-center gap-2">
                     {hasActiveFilters && (
                       <Button type="button" size="sm" variant="soft" hue="periwinkle" onClick={clearFilters}>
@@ -767,7 +767,7 @@ export function DataTable<TData extends RowData>({
                   <TableRow
                     selected={isSelected}
                     interactive={Boolean(onRowClick)}
-                    className={cn(striped && idx % 2 === 1 && !isSelected && 'bg-[#F6F7F9]/45')}
+                    className={cn(striped && idx % 2 === 1 && !isSelected && 'bg-glaze-n25/45')}
                     onClick={
                       onRowClick
                         ? (e) => {
@@ -796,9 +796,9 @@ export function DataTable<TData extends RowData>({
                   </TableRow>
 
                   {isExpanded && renderSubComponent && (
-                    <TableRow className="bg-[#F6F7F9]/65 hover:bg-[#F6F7F9]/65">
+                    <TableRow className="bg-glaze-n25/65 hover:bg-glaze-n25/65">
                       <TableCell colSpan={row.getVisibleCells().length} className="px-4 py-3.5">
-                        <div className="rounded-inner bg-white p-4">
+                        <div className="rounded-inner bg-glaze-n0 p-4">
                           {renderSubComponent(row)}
                         </div>
                       </TableCell>
@@ -813,24 +813,24 @@ export function DataTable<TData extends RowData>({
 
       {/* Pagination Footer */}
       {enablePagination && (
-        <div className="flex flex-wrap items-center justify-between gap-3 border-t border-[#F2F3F5] pt-3.5 text-[12.5px] text-[#6B7280]">
+        <div className="flex flex-wrap items-center justify-between gap-3 border-t border-glaze-n50 pt-3.5 text-[12.5px] text-glaze-n600">
           <div className="flex flex-wrap items-center gap-2">
             <span>
-              共 <strong className="font-bold text-[#1B1F27]">{totalFilteredCount}</strong> 条
+              共 <strong className="font-bold text-glaze-n900">{totalFilteredCount}</strong> 条
               {totalFilteredCount !== data.length && (
-                <span className="text-[#8A90A0]">（总计 {data.length} 条）</span>
+                <span className="text-glaze-n500">（总计 {data.length} 条）</span>
               )}
             </span>
-            <span className="text-[#CDD3DD]">·</span>
+            <span className="text-glaze-n300">·</span>
             <span>
-              第 <strong className="font-bold text-[#1B1F27]">{pageIndex + 1}</strong> / {pageCount} 页
+              第 <strong className="font-bold text-glaze-n900">{pageIndex + 1}</strong> / {pageCount} 页
             </span>
           </div>
 
           <div className="flex flex-wrap items-center gap-2.5">
             {/* Page Size Selector */}
             <div className="flex items-center gap-1.5">
-              <span className="hidden text-[12px] text-[#8A90A0] sm:inline">每页</span>
+              <span className="hidden text-[12px] text-glaze-n500 sm:inline">每页</span>
               <div className="w-24">
                 <Select
                   size="sm"
@@ -855,7 +855,7 @@ export function DataTable<TData extends RowData>({
                 disabled={!table.getCanPreviousPage()}
                 onClick={() => table.setPageIndex(0)}
                 className={cn(
-                  'inline-flex h-8 w-8 cursor-pointer items-center justify-center rounded-full bg-[#F6F7F9] text-[#5B6170] hover:bg-[#E8EBF0] hover:text-[#1B1F27] disabled:pointer-events-none disabled:opacity-40',
+                  'inline-flex h-8 w-8 cursor-pointer items-center justify-center rounded-full bg-glaze-n25 text-glaze-n700 hover:bg-glaze-n100 hover:text-glaze-n900 disabled:pointer-events-none disabled:opacity-40',
                   PRESS_CLASS,
                 )}
               >
@@ -867,7 +867,7 @@ export function DataTable<TData extends RowData>({
                 disabled={!table.getCanPreviousPage()}
                 onClick={() => table.previousPage()}
                 className={cn(
-                  'inline-flex h-8 w-8 cursor-pointer items-center justify-center rounded-full bg-[#F6F7F9] text-[#5B6170] hover:bg-[#E8EBF0] hover:text-[#1B1F27] disabled:pointer-events-none disabled:opacity-40',
+                  'inline-flex h-8 w-8 cursor-pointer items-center justify-center rounded-full bg-glaze-n25 text-glaze-n700 hover:bg-glaze-n100 hover:text-glaze-n900 disabled:pointer-events-none disabled:opacity-40',
                   PRESS_CLASS,
                 )}
               >
@@ -876,7 +876,7 @@ export function DataTable<TData extends RowData>({
 
               {getVisiblePageNumbers(pageIndex, pageCount).map((p, i) =>
                 p === 'ellipsis' ? (
-                  <span key={`el-${i}`} className="px-1.5 text-[12px] text-[#8A90A0]">
+                  <span key={`el-${i}`} className="px-1.5 text-[12px] text-glaze-n500">
                     …
                   </span>
                 ) : (
@@ -888,8 +888,8 @@ export function DataTable<TData extends RowData>({
                     className={cn(
                       'inline-flex h-8 min-w-8 cursor-pointer items-center justify-center rounded-full px-2 font-glaze-mono text-[12px] font-bold transition-colors',
                       p === pageIndex
-                        ? 'bg-[#1B1F27] text-white'
-                        : 'bg-transparent text-[#5B6170] hover:bg-[#F2F3F5] hover:text-[#1B1F27]',
+                        ? 'bg-glaze-inverse text-glaze-on-inverse'
+                        : 'bg-transparent text-glaze-n700 hover:bg-glaze-n50 hover:text-glaze-n900',
                     )}
                   >
                     {p + 1}
@@ -903,7 +903,7 @@ export function DataTable<TData extends RowData>({
                 disabled={!table.getCanNextPage()}
                 onClick={() => table.nextPage()}
                 className={cn(
-                  'inline-flex h-8 w-8 cursor-pointer items-center justify-center rounded-full bg-[#F6F7F9] text-[#5B6170] hover:bg-[#E8EBF0] hover:text-[#1B1F27] disabled:pointer-events-none disabled:opacity-40',
+                  'inline-flex h-8 w-8 cursor-pointer items-center justify-center rounded-full bg-glaze-n25 text-glaze-n700 hover:bg-glaze-n100 hover:text-glaze-n900 disabled:pointer-events-none disabled:opacity-40',
                   PRESS_CLASS,
                 )}
               >
@@ -915,7 +915,7 @@ export function DataTable<TData extends RowData>({
                 disabled={!table.getCanNextPage()}
                 onClick={() => table.setPageIndex(pageCount - 1)}
                 className={cn(
-                  'inline-flex h-8 w-8 cursor-pointer items-center justify-center rounded-full bg-[#F6F7F9] text-[#5B6170] hover:bg-[#E8EBF0] hover:text-[#1B1F27] disabled:pointer-events-none disabled:opacity-40',
+                  'inline-flex h-8 w-8 cursor-pointer items-center justify-center rounded-full bg-glaze-n25 text-glaze-n700 hover:bg-glaze-n100 hover:text-glaze-n900 disabled:pointer-events-none disabled:opacity-40',
                   PRESS_CLASS,
                 )}
               >

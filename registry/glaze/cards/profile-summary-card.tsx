@@ -1,7 +1,7 @@
 import { Avatar } from '@/components/ui/avatar'
 import { StatusPill } from '@/components/ui/status-pill'
 import { Tile } from '@/components/ui/tile'
-import { TILE_THEMES, type Hue, type Status, type TileTone } from '@/lib/tokens'
+import { TILE_THEMES, type Hue, type Status, type TileTone, glass } from '@/lib/tokens'
 
 export function ProfileSummaryCard({
   name,
@@ -42,9 +42,9 @@ export function ProfileSummaryCard({
         style={{
           backgroundColor: theme.dark
             ? 'rgba(255,255,255,0.1)'
-            : theme.bg === '#FFFFFF'
-              ? '#F6F7F9'
-              : 'rgba(255,255,255,0.65)',
+            : theme.id === 'white'
+              ? 'var(--glaze-n25)'
+              : glass(0.65),
         }}
       >
         {stats.map((s) => (

@@ -48,7 +48,7 @@ export function ChatPreviewCard({
         <StatusPill status="normal" label={onlineLabel} size="sm" />
       </div>
 
-      <Conversation className="min-h-0 flex-1 rounded-inner bg-[#F6F7F9]/75">
+      <Conversation className="min-h-0 flex-1 rounded-inner bg-glaze-n25/75">
         <ConversationContent className="gap-3 px-3.5 py-3">
           {list.slice(-6).map((m, i) => (
             <Message key={i} from={m.mine ? 'user' : 'assistant'}>
@@ -61,7 +61,7 @@ export function ChatPreviewCard({
                   className={
                     m.mine
                       ? 'mt-1 text-right text-[10px] text-white/65'
-                      : 'mt-1 text-[10px] text-[#8A90A0]'
+                      : 'mt-1 text-[10px] text-glaze-n500'
                   }
                 >
                   {m.sender} · {m.time}

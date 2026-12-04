@@ -13,6 +13,7 @@ import {
   type Hue,
   type Status,
   type TileTone,
+  glass,
 } from '@/lib/tokens'
 import { useTileTheme } from '@/components/ui/tile'
 
@@ -114,10 +115,10 @@ function resolveColors(hue: Hue, tone: TileTone, surface: GlazeIconSurface) {
       ? 'transparent'
       : surface === 'soft'
         ? isPastelTile
-          ? 'rgba(255, 255, 255, 0.72)'
-          : '#F6F7F9'
+          ? glass(0.72)
+          : 'var(--glaze-n25)'
         : sameTintAsTile
-          ? 'rgba(255, 255, 255, 0.72)'
+          ? glass(0.72)
           : palette[50]
 
   return { accent, soft, tint, surfaceBg }

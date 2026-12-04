@@ -49,20 +49,20 @@ export function Combobox({
           className,
         )}
       >
-        <MagnifyingGlass size={15} className="shrink-0 text-[#8A90A0]" />
+        <MagnifyingGlass size={15} className="shrink-0 text-glaze-n500" />
         <BaseCombobox.Input
           placeholder={placeholder}
-          className="h-full w-full bg-transparent text-[14px] text-[#1B1F27] outline-none placeholder:text-[#8A90A0]"
+          className="h-full w-full bg-transparent text-[14px] text-glaze-n900 outline-none placeholder:text-glaze-n500"
         />
         <BaseCombobox.Clear
           aria-label="清空"
-          className="inline-flex h-6 w-6 shrink-0 cursor-pointer items-center justify-center rounded-full text-[#8A90A0] transition-colors duration-150 ease-[cubic-bezier(0.2,0,0,1)] hover:bg-[#E8EBF0] hover:text-[#1B1F27]"
+          className="inline-flex h-6 w-6 shrink-0 cursor-pointer items-center justify-center rounded-full text-glaze-n500 transition-colors duration-150 ease-[cubic-bezier(0.2,0,0,1)] hover:bg-glaze-n100 hover:text-glaze-n900"
         >
           <X size={13} weight="bold" />
         </BaseCombobox.Clear>
         <BaseCombobox.Trigger
           aria-label="展开列表"
-          className="inline-flex h-6 w-6 shrink-0 cursor-pointer items-center justify-center rounded-full text-[#8A90A0] transition-colors duration-150 ease-[cubic-bezier(0.2,0,0,1)] hover:text-[#1B1F27]"
+          className="inline-flex h-6 w-6 shrink-0 cursor-pointer items-center justify-center rounded-full text-glaze-n500 transition-colors duration-150 ease-[cubic-bezier(0.2,0,0,1)] hover:text-glaze-n900"
         >
           <CaretDown size={14} weight="bold" />
         </BaseCombobox.Trigger>
@@ -77,7 +77,7 @@ export function Combobox({
               'w-(--anchor-width) overflow-hidden p-1.5',
             )}
           >
-            <BaseCombobox.Empty className="px-3 py-5 text-center text-[13px] text-[#8A90A0] empty:hidden">
+            <BaseCombobox.Empty className="px-3 py-5 text-center text-[13px] text-glaze-n500 empty:hidden">
               {emptyText}
             </BaseCombobox.Empty>
             <BaseCombobox.List className="max-h-60 overflow-y-auto">
@@ -86,21 +86,21 @@ export function Combobox({
                   key={item.value}
                   value={item}
                   className={cn(
-                    'flex cursor-pointer items-center justify-between gap-2 rounded-item px-3 py-2 text-[14px] text-[#1B1F27] select-none outline-none',
+                    'flex cursor-pointer items-center justify-between gap-2 rounded-item px-3 py-2 text-[14px] text-glaze-n900 select-none outline-none',
                     'transition-colors duration-150 ease-[cubic-bezier(0.2,0,0,1)]',
-                    'data-highlighted:bg-[#F2F3F5]',
-                    'data-selected:bg-[#E4E6FD]/70 data-selected:font-semibold data-selected:text-[#262B7A]',
+                    'data-highlighted:bg-glaze-n50',
+                    'data-selected:bg-glaze-periwinkle-100/70 data-selected:font-semibold data-selected:text-glaze-periwinkle-900',
                   )}
                 >
                   <div className="flex min-w-0 items-center gap-2">
                     <span className="truncate">{item.label}</span>
                     {item.meta && (
-                      <span className="text-[12px] font-normal text-[#8A90A0]">
+                      <span className="text-[12px] font-normal text-glaze-n500">
                         {item.meta}
                       </span>
                     )}
                   </div>
-                  <BaseCombobox.ItemIndicator className="shrink-0 text-[#4A4FB8]">
+                  <BaseCombobox.ItemIndicator className="shrink-0 text-glaze-periwinkle-700">
                     <Check size={15} weight="bold" />
                   </BaseCombobox.ItemIndicator>
                 </BaseCombobox.Item>
@@ -153,12 +153,12 @@ export function MultiCombobox({
               {selected.map((item) => (
                 <BaseCombobox.Chip
                   key={item.value}
-                  className="inline-flex items-center gap-1 rounded-full bg-[#E4E6FD] py-1 pr-1.5 pl-2.5 text-[12px] font-semibold text-[#262B7A]"
+                  className="inline-flex items-center gap-1 rounded-full bg-glaze-periwinkle-100 py-1 pr-1.5 pl-2.5 text-[12px] font-semibold text-glaze-periwinkle-900"
                 >
                   {item.label}
                   <BaseCombobox.ChipRemove
                     aria-label={`移除 ${item.label}`}
-                    className="inline-flex h-4 w-4 cursor-pointer items-center justify-center rounded-full hover:bg-[#B5BAF6]/60"
+                    className="inline-flex h-4 w-4 cursor-pointer items-center justify-center rounded-full hover:bg-glaze-periwinkle-300/60"
                   >
                     <X size={10} weight="bold" />
                   </BaseCombobox.ChipRemove>
@@ -166,7 +166,7 @@ export function MultiCombobox({
               ))}
               <BaseCombobox.Input
                 placeholder={selected.length === 0 ? placeholder : ''}
-                className="min-w-20 flex-1 bg-transparent px-1 text-[14px] text-[#1B1F27] outline-none placeholder:text-[#8A90A0]"
+                className="min-w-20 flex-1 bg-transparent px-1 text-[14px] text-glaze-n900 outline-none placeholder:text-glaze-n500"
               />
             </>
           )}
@@ -182,7 +182,7 @@ export function MultiCombobox({
               'w-(--anchor-width) overflow-hidden p-1.5',
             )}
           >
-            <BaseCombobox.Empty className="px-3 py-4 text-center text-[13px] text-[#8A90A0] empty:hidden">
+            <BaseCombobox.Empty className="px-3 py-4 text-center text-[13px] text-glaze-n500 empty:hidden">
               无匹配项
             </BaseCombobox.Empty>
             <BaseCombobox.List className="max-h-55 overflow-y-auto">
@@ -191,14 +191,14 @@ export function MultiCombobox({
                   key={item.value}
                   value={item}
                   className={cn(
-                    'flex cursor-pointer items-center justify-between rounded-item px-3 py-2 text-[14px] text-[#1B1F27] select-none outline-none',
+                    'flex cursor-pointer items-center justify-between rounded-item px-3 py-2 text-[14px] text-glaze-n900 select-none outline-none',
                     'transition-colors duration-150 ease-[cubic-bezier(0.2,0,0,1)]',
-                    'data-highlighted:bg-[#F2F3F5]',
-                    'data-selected:bg-[#E4E6FD]/70 data-selected:font-semibold data-selected:text-[#262B7A]',
+                    'data-highlighted:bg-glaze-n50',
+                    'data-selected:bg-glaze-periwinkle-100/70 data-selected:font-semibold data-selected:text-glaze-periwinkle-900',
                   )}
                 >
                   <span>{item.label}</span>
-                  <BaseCombobox.ItemIndicator className="text-[#4A4FB8]">
+                  <BaseCombobox.ItemIndicator className="text-glaze-periwinkle-700">
                     <Check size={15} weight="bold" />
                   </BaseCombobox.ItemIndicator>
                 </BaseCombobox.Item>

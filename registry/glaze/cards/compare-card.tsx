@@ -22,7 +22,7 @@ export function CompareCard({
   const sPct = Math.round((secondary.value / maxVal) * 100)
   const mutedFill =
     tone === 'white'
-      ? '#CDD3DD'
+      ? 'var(--glaze-n300)'
       : tone in HUE_PALETTES
         ? HUE_PALETTES[tone as Hue][300]
         : theme.mutedBar

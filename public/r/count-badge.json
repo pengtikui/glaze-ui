@@ -8,6 +8,7 @@
     "cn"
   ],
   "registryDependencies": [
+    "@glaze/style",
     "@glaze/tokens"
   ],
   "categories": [
@@ -17,7 +18,7 @@
     {
       "path": "registry/glaze/ui/count-badge.tsx",
       "type": "registry:ui",
-      "content": "import * as React from 'react'\nimport { cn } from 'cn'\nimport { HUE_PALETTES, type Hue } from '@/lib/tokens'\n\nexport interface CountBadgeProps extends React.HTMLAttributes<HTMLSpanElement> {\n  count: number | string\n  hue?: Hue | 'ink' | 'neutral'\n}\n\nexport function CountBadge({\n  count,\n  hue = 'coral',\n  className,\n  style,\n  ...props\n}: CountBadgeProps) {\n  const colors =\n    hue === 'ink'\n      ? { backgroundColor: '#1B1F27', color: '#FFFFFF' }\n      : hue === 'neutral'\n        ? { backgroundColor: '#F2F3F5', color: '#5B6170' }\n        : { backgroundColor: HUE_PALETTES[hue][500], color: '#FFFFFF' }\n\n  return (\n    <span\n      className={cn(\n        'inline-flex h-5 min-w-5 items-center justify-center rounded-full px-1.5 text-[11px] font-bold tabular-nums',\n        className,\n      )}\n      style={{ ...colors, ...style }}\n      {...props}\n    >\n      {count}\n    </span>\n  )\n}\n"
+      "content": "import * as React from 'react'\nimport { cn } from 'cn'\nimport { HUE_PALETTES, type Hue } from '@/lib/tokens'\n\nexport interface CountBadgeProps extends React.HTMLAttributes<HTMLSpanElement> {\n  count: number | string\n  hue?: Hue | 'ink' | 'neutral'\n}\n\nexport function CountBadge({\n  count,\n  hue = 'coral',\n  className,\n  style,\n  ...props\n}: CountBadgeProps) {\n  const colors =\n    hue === 'ink'\n      ? { backgroundColor: 'var(--glaze-inverse)', color: 'var(--glaze-on-inverse)' }\n      : hue === 'neutral'\n        ? { backgroundColor: 'var(--glaze-n50)', color: 'var(--glaze-n700)' }\n        : { backgroundColor: HUE_PALETTES[hue][500], color: '#FFFFFF' }\n\n  return (\n    <span\n      className={cn(\n        'inline-flex h-5 min-w-5 items-center justify-center rounded-full px-1.5 text-[11px] font-bold tabular-nums',\n        className,\n      )}\n      style={{ ...colors, ...style }}\n      {...props}\n    >\n      {count}\n    </span>\n  )\n}\n"
     }
   ]
 }

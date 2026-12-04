@@ -1,6 +1,6 @@
 import { CalendarBlank } from '@phosphor-icons/react'
 import { Tile } from '@/components/ui/tile'
-import { HUE_PALETTES, TILE_THEMES, type Hue, type TileTone } from '@/lib/tokens'
+import { HUE_PALETTES, TILE_THEMES, type Hue, type TileTone, glass } from '@/lib/tokens'
 
 export function ScheduleAgendaCard({
   dateLabel,
@@ -14,9 +14,9 @@ export function ScheduleAgendaCard({
   const theme = TILE_THEMES[tone]
   const cardBg = theme.dark
     ? 'rgba(255,255,255,0.1)'
-    : theme.bg === '#FFFFFF'
-      ? '#F6F7F9'
-      : 'rgba(255,255,255,0.75)'
+    : theme.id === 'white'
+      ? 'var(--glaze-n25)'
+      : glass(0.75)
   return (
     <Tile size="t" tone={tone} padding="compact" className="justify-start gap-3">
       <div className="flex items-center justify-between gap-2">

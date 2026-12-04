@@ -26,7 +26,7 @@ Extends: `React.HTMLAttributes<HTMLDivElement>`
 | `size?` | `'sm' \| 'md' \| 'lg' \| 'xl'` | `'md'` | — |
 | `radius?` | `'icon' \| 'app' \| 'full'` | `'app'` | — |
 | `badge?` | `number` | — | — |
-| `badgeRingColor?` | `string` | `'#FFFFFF'` | — |
+| `badgeRingColor?` | `string` | `'var(--glaze-n0)'` | — |
 
 ### CSS Variables
 
@@ -39,7 +39,7 @@ Extends: `React.HTMLAttributes<HTMLDivElement>`
 ```tsx
 import * as React from 'react'
 import { cn } from 'cn'
-import { HUE_PALETTES, type Hue } from '@/lib/tokens'
+import { HUE_PALETTES, type Hue, glass } from '@/lib/tokens'
 import { useTileTheme } from '@/components/ui/tile'
 
 export interface IconTileProps extends React.HTMLAttributes<HTMLDivElement> {
@@ -55,7 +55,7 @@ export function IconTile({
   size = 'md',
   radius = 'app',
   badge,
-  badgeRingColor = '#FFFFFF',
+  badgeRingColor = 'var(--glaze-n0)',
   className,
   style,
   children,
@@ -67,7 +67,7 @@ export function IconTile({
     hue === 'neutral'
       ? tileTheme.dark
         ? { backgroundColor: 'rgba(255,255,255,0.16)', color: '#FFFFFF' }
-        : { backgroundColor: tileTheme.bg === '#FFFFFF' ? '#F2F3F5' : 'rgba(255,255,255,0.68)', color: tileTheme.ink }
+        : { backgroundColor: tileTheme.id === 'white' ? 'var(--glaze-n50)' : glass(0.68), color: tileTheme.ink }
       : hue === 'dark' || hue === 'dark-glass'
         ? { backgroundColor: 'rgba(255,255,255,0.16)', color: '#FFFFFF' }
         : hue === 'coral-solid'
@@ -75,7 +75,7 @@ export function IconTile({
           : {
               backgroundColor:
                 HUE_PALETTES[hue][100] === tileTheme.bg
-                  ? 'rgba(255,255,255,0.68)'
+                  ? glass(0.68)
                   : HUE_PALETTES[hue][100],
               color: HUE_PALETTES[hue][700],
             }
@@ -99,7 +99,7 @@ export function IconTile({
       {children}
       {badge !== undefined && badge > 0 && (
         <span
-          className="absolute -top-1.5 -right-1.5 inline-flex h-4.5 min-w-4.5 items-center justify-center rounded-full bg-[#E5603B] px-1 text-[10px] font-bold text-white tabular-nums"
+          className="absolute -top-1.5 -right-1.5 inline-flex h-4.5 min-w-4.5 items-center justify-center rounded-full bg-glaze-coral-500 px-1 text-[10px] font-bold text-white tabular-nums"
           style={{ boxShadow: `0 0 0 2px ${badgeRingColor}` }}
         >
           {badge}

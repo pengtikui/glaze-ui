@@ -102,7 +102,7 @@ export function AiCodeBlock({
       data-variant={variant}
       className={cn(
         'w-full overflow-hidden rounded-inner',
-        isDark ? 'bg-[#1B1F27] text-[#F2F4F8]' : 'bg-[#F6F7F9] text-[#1B1F27]',
+        isDark ? 'glaze-on-dark bg-glaze-ink text-white/95' : 'bg-glaze-n25 text-glaze-n900',
         className,
       )}
       {...props}
@@ -110,15 +110,15 @@ export function AiCodeBlock({
       <div
         className={cn(
           'flex items-center justify-between gap-2 px-3.5 py-2',
-          isDark ? 'border-b border-white/10' : 'border-b border-[#E8EBF0]',
+          isDark ? 'border-b border-white/10' : 'border-b border-glaze-n100',
         )}
       >
         <div className="flex min-w-0 items-center gap-2">
-          <Code size={14} weight="bold" className={isDark ? 'text-[#B5BAF6]' : 'text-[#4A4FB8]'} />
+          <Code size={14} weight="bold" className={isDark ? 'text-glaze-periwinkle-300' : 'text-glaze-periwinkle-700'} />
           <span
             className={cn(
               'truncate font-glaze-mono text-[12px] font-semibold',
-              isDark ? 'text-[#C5CAD3]' : 'text-[#5B6170]',
+              isDark ? 'text-glaze-n300' : 'text-glaze-n700',
             )}
           >
             {filename ?? language}
@@ -127,7 +127,7 @@ export function AiCodeBlock({
             <span
               className={cn(
                 'rounded-full px-2 py-0.5 font-glaze-mono text-[10px] font-bold uppercase',
-                isDark ? 'bg-white/10 text-[#B5BAF6]' : 'bg-white text-[#6B7280]',
+                isDark ? 'bg-white/10 text-glaze-periwinkle-300' : 'bg-glaze-n0 text-glaze-n600',
               )}
             >
               {language}
@@ -146,10 +146,10 @@ export function AiCodeBlock({
               isDark
                 ? wrap
                   ? 'bg-white/20 text-white'
-                  : 'text-[#C5CAD3] hover:bg-white/10'
+                  : 'text-glaze-n300 hover:bg-white/10'
                 : wrap
-                  ? 'bg-[#E4E6FD] text-[#262B7A]'
-                  : 'text-[#6B7280] hover:bg-white',
+                  ? 'bg-glaze-periwinkle-100 text-glaze-periwinkle-900'
+                  : 'text-glaze-n600 hover:bg-glaze-raised',
             )}
           >
             <TextAlignLeft size={12} weight="bold" />
@@ -163,7 +163,7 @@ export function AiCodeBlock({
               PRESS_CLASS,
               isDark
                 ? 'bg-white/10 text-white hover:bg-white/20'
-                : 'bg-white text-[#1B1F27] hover:bg-[#E8EBF0]',
+                : 'bg-glaze-n0 text-glaze-n900 hover:bg-glaze-n100',
             )}
           >
             {copied ? <Check size={12} weight="bold" /> : <Copy size={12} />}
@@ -186,15 +186,15 @@ export function AiCodeBlock({
                 className={cn(
                   'flex rounded-[6px] px-1.5',
                   wrap ? 'whitespace-pre-wrap break-all' : 'whitespace-pre',
-                  isAdd && (isDark ? 'bg-[#49A851]/20 text-[#B2DE9F]' : 'bg-[#E2F5DA] text-[#173F12]'),
-                  isDel && (isDark ? 'bg-[#E5603B]/20 text-[#F7B39C]' : 'bg-[#FDE5DC] text-[#A6360F]'),
+                  isAdd && (isDark ? 'bg-glaze-mint-500/20 text-glaze-mint-300' : 'bg-glaze-mint-100 text-glaze-mint-900'),
+                  isDel && (isDark ? 'bg-glaze-coral-500/20 text-glaze-coral-300' : 'bg-glaze-coral-100 text-glaze-coral-700'),
                 )}
               >
                 {showLineNumbers && (
                   <span
                     className={cn(
                       'mr-3 inline-block w-6 shrink-0 text-right text-[11px] select-none',
-                      isDark ? 'text-white/30' : 'text-[#8A90A0]',
+                      isDark ? 'text-white/30' : 'text-glaze-n500',
                     )}
                   >
                     {i + 1}
@@ -240,13 +240,13 @@ export function AiTerminal({
 
   return (
     <div
-      className={cn('w-full overflow-hidden rounded-inner bg-[#1B1F27] text-[#F2F4F8]', className)}
+      className={cn('glaze-on-dark w-full overflow-hidden rounded-inner bg-glaze-ink text-white/95', className)}
       {...props}
     >
       <div className="flex items-center justify-between gap-2 border-b border-white/10 px-3.5 py-2">
         <div className="flex min-w-0 items-center gap-2">
-          <TerminalWindow size={14} weight="duotone" className="shrink-0 text-[#93DAD3]" />
-          <span className="truncate font-glaze-mono text-[11.5px] font-semibold text-[#C5CAD3]">
+          <TerminalWindow size={14} weight="duotone" className="shrink-0 text-glaze-aqua-300" />
+          <span className="truncate font-glaze-mono text-[11.5px] font-semibold text-glaze-n300">
             {cwd}
           </span>
         </div>
@@ -285,17 +285,17 @@ export function AiTerminal({
         style={{ maxHeight }}
       >
         {command && (
-          <div className="mb-1.5 flex items-baseline gap-2 text-[#B5BAF6]">
-            <span className="select-none text-[#93DAD3]">$</span>
+          <div className="mb-1.5 flex items-baseline gap-2 text-glaze-periwinkle-300">
+            <span className="select-none text-glaze-aqua-300">$</span>
             <span className="font-semibold text-white">{command}</span>
           </div>
         )}
-        <pre className="m-0 whitespace-pre-wrap text-[#C5CAD3]">
+        <pre className="m-0 whitespace-pre-wrap text-glaze-n300">
           {output}
           {status === 'running' && (
             <span
               aria-hidden="true"
-              className="animate-glaze-caret ml-1 inline-block h-3.5 w-1.5 bg-[#93DAD3] align-middle"
+              className="animate-glaze-caret ml-1 inline-block h-3.5 w-1.5 bg-glaze-aqua-300 align-middle"
             />
           )}
         </pre>

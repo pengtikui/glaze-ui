@@ -57,26 +57,26 @@ export const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
           enablePressScale
             ? PRESS_CLASS
             : 'transition-[background-color,color,filter,box-shadow] duration-150 ease-[cubic-bezier(0.2,0,0,1)]',
-          'focus-visible:ring-2 focus-visible:ring-[#7B80EA] focus-visible:ring-offset-2',
+          'focus-visible:ring-2 focus-visible:ring-glaze-periwinkle-500 focus-visible:ring-offset-2',
           'data-disabled:pointer-events-none data-disabled:opacity-45',
           size === 'sm' && 'h-8 px-3.5 text-[12px]',
           size === 'md' && 'h-11 px-5 text-[14px]',
           size === 'lg' && 'h-12 px-6 text-[15px]',
           size === 'icon' && 'h-10 w-10 p-0',
           variant === 'primary' &&
-            'bg-[#1B1F27] text-white hover:bg-[#2B313D] data-popup-open:bg-[#2B313D]',
+            'bg-glaze-inverse text-glaze-on-inverse hover:bg-glaze-inverse-hover data-popup-open:bg-glaze-inverse-hover',
           variant === 'secondary' &&
-            'bg-[#F2F3F5] text-[#1B1F27] hover:bg-[#E8EBF0] data-popup-open:bg-[#E8EBF0]',
+            'bg-glaze-n50 text-glaze-n900 hover:bg-glaze-n100 data-popup-open:bg-glaze-n100',
           variant === 'ghost' &&
-            'bg-transparent text-[#5B6170] hover:bg-[#F2F3F5] hover:text-[#1B1F27] data-popup-open:bg-[#F2F3F5] data-popup-open:text-[#1B1F27]',
+            'bg-transparent text-glaze-n700 hover:bg-glaze-n50 hover:text-glaze-n900 data-popup-open:bg-glaze-n50 data-popup-open:text-glaze-n900',
           variant === 'soft' &&
             'hover:brightness-[0.96] data-popup-open:brightness-[0.96]',
           variant === 'danger' &&
-            'bg-[#FDE5DC] text-[#A6360F] hover:bg-[#F7B39C]/70 data-popup-open:bg-[#F7B39C]/70',
+            'bg-glaze-coral-100 text-glaze-coral-700 hover:bg-glaze-coral-300/70 data-popup-open:bg-glaze-coral-300/70',
           variant === 'dark-surface' &&
             'bg-white/15 text-white hover:bg-white/25 data-popup-open:bg-white/25',
           variant === 'dark-on-coral' &&
-            'bg-[#5E1E0A] text-white hover:bg-[#491606] data-popup-open:bg-[#491606]',
+            'bg-glaze-coral-900 text-glaze-on-inverse hover:brightness-90 data-popup-open:brightness-90',
           className,
         )}
         style={softStyle}

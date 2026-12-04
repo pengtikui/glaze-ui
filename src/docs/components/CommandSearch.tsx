@@ -163,12 +163,12 @@ export function CommandSearch({ open, onOpenChange }: CommandSearchProps) {
   }
 
   const iconFor = (group: SearchItem['group'], id: string) => {
-    if (id === 'doc-ai') return <Robot size={15} className="text-[#7B80EA]" />
-    if (group === '文档') return <BookOpen size={15} className="text-[#4A9BD8]" />
-    if (group === '组件') return <Cube size={15} className="text-[#7B80EA]" />
-    if (group === '卡片') return <Stack size={15} className="text-[#2FA79B]" />
-    if (group === 'Block') return <Layout size={15} className="text-[#E06D94]" />
-    return <House size={15} className="text-[#E3A33B]" />
+    if (id === 'doc-ai') return <Robot size={15} className="text-glaze-periwinkle-500" />
+    if (group === '文档') return <BookOpen size={15} className="text-glaze-sky-500" />
+    if (group === '组件') return <Cube size={15} className="text-glaze-periwinkle-500" />
+    if (group === '卡片') return <Stack size={15} className="text-glaze-aqua-500" />
+    if (group === 'Block') return <Layout size={15} className="text-glaze-rose-500" />
+    return <House size={15} className="text-glaze-peach-500" />
   }
 
   const hasQuery = query.trim().length > 0
@@ -186,19 +186,19 @@ export function CommandSearch({ open, onOpenChange }: CommandSearchProps) {
       className="justify-between gap-3"
     >
       <div className="flex min-w-0 items-center gap-3">
-        <span className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-[10px] bg-white shadow-[0_1px_2px_rgba(16,24,40,0.06)]">
+        <span className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-[10px] bg-glaze-n0 shadow-[0_1px_2px_rgba(16,24,40,0.06)]">
           {iconFor(item.group, item.id)}
         </span>
         <div className="flex min-w-0 flex-col">
           <span className="truncate text-[14px] font-semibold">{item.title}</span>
-          <span className="truncate text-[12px] text-[#6B7280]">{item.subtitle}</span>
+          <span className="truncate text-[12px] text-glaze-n600">{item.subtitle}</span>
         </div>
       </div>
       <div className="flex shrink-0 items-center gap-2">
-        <span className="rounded-full bg-[#F2F3F5] px-2 py-0.5 text-[11px] font-medium text-[#5B6170]">
+        <span className="rounded-full bg-glaze-n50 px-2 py-0.5 text-[11px] font-medium text-glaze-n700">
           {item.group}
         </span>
-        <ArrowRight size={13} className="text-[#8A90A0]" />
+        <ArrowRight size={13} className="text-glaze-n500" />
       </div>
     </CommandItem>
   )

@@ -2,10 +2,11 @@
 
 **Glaze** 是一套基于 `@base-ui/react`（v1.9）、`tailwindcss`（v4）、`recharts`（v3）、`@phosphor-icons/react` 与 `shadcn-ui/cn` 构建的无障碍设计系统，采用 **组件 / 卡片 / Blocks / 页面** 四层架构与 **shadcn Custom Registry** 分发体系：
 
-- **253 项 shadcn Registry 产物**：包含基础样式与工具库（6 项）、**82 个单文件基础 UI / 图表 / AI / 拓扑组件**、**140 张专用业务卡片（`/cards`）**、**10 个复合通用业务 Blocks（`/blocks`）**以及 **15 个完整业务页面（`/pages`）**，均支持 `npx shadcn@latest add @glaze/<name>` 一键安装。
+- **256 项 shadcn Registry 产物**：包含基础样式与工具库（7 项）、**84 个单文件基础 UI / 图表 / AI / 拓扑组件**、**140 张专用业务卡片（`/cards`）**、**10 个复合通用业务 Blocks（`/blocks`）**以及 **15 个完整业务页面（`/pages`）**，均支持 `npx shadcn@latest add @glaze/<name>` 一键安装。
+- **完整暗色模式**：全部颜色为 CSS 变量，`<html>` 切换 `.dark` 即可零闪烁换肤；内置 `@glaze/theme`（`useTheme` + 首屏初始化脚本）与 `<ThemeToggle />`，支持浅色 / 深色 / 跟随系统。
 - **Astro 静态文档站 + Markdown 内容维护 + Shiki 代码高亮**：内置三栏布局、全局 `⌘K` 搜索、Preview / Code 切换与 Base UI API 参考表。
 - **独立无框架预览路由**：单卡片（`/view/cards/:slug`）、复合 Blocks（`/view/blocks/:slug`）与完整页面（`/view/pages/:slug`）均脱离文档站外框独立渲染，支持桌面/平板/手机响应式视口预览。
-- **AI Agent 专属文档套件**：内置根目录 [`AGENTS.md`](./AGENTS.md)、[`CLAUDE.md`](./CLAUDE.md)，构建时自动生成 `public/llms.txt`、`public/llms-full.txt` 与 87 份 Markdown 索引。
+- **AI Agent 专属文档套件**：内置根目录 [`AGENTS.md`](./AGENTS.md)、[`CLAUDE.md`](./CLAUDE.md)，构建时自动生成 `public/llms.txt`、`public/llms-full.txt` 与 89 份 Markdown 索引。
 
 ---
 
@@ -44,7 +45,7 @@ pnpm run build            # 完整构建（自动先执行 build:registry）
 
 - `/` — 首页
 - `/docs`、`/docs/installation`、`/docs/foundations`、`/docs/ai-agent` — 核心文档与 AI Agent 指南
-- `/docs/components`、`/docs/components/:slug` — 82 个基础组件与 Base UI 风格 API 文档
+- `/docs/components`、`/docs/components/:slug` — 84 个基础组件与 Base UI 风格 API 文档
 - `/cards` — 140 张专用业务卡片画廊（独立预览 `/view/cards/:slug`）
 - `/blocks` — 10 个通用复合业务 Blocks（独立预览 `/view/blocks/:slug`）
 - `/pages` — 15 个完整业务页面与响应式视口预览（独立预览 `/view/pages/:slug`）

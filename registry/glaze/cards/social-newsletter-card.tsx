@@ -4,7 +4,7 @@ import { AvatarGroup, type AvatarGroupItem } from '@/components/ui/avatar'
 import { Tile } from '@/components/ui/tile'
 import { PRESS_CLASS } from '@/lib/motion'
 import { SocialPlatformBadge, type SocialPlatformId } from '@/lib/social'
-import { SEMANTIC_TOKENS, TILE_THEMES, type TileTone } from '@/lib/tokens'
+import { SEMANTIC_TOKENS, TILE_THEMES, type TileTone, glass } from '@/lib/tokens'
 
 export interface SocialNewsletterCardProps {
   /** 平台预设（默认 newsletter，也支持 substack / wechat-mp / medium / rss） */
@@ -56,9 +56,9 @@ export function SocialNewsletterCard({
 
   const inputBg = theme.dark
     ? 'rgba(255,255,255,0.14)'
-    : theme.bg === '#FFFFFF'
-      ? '#F6F7F9'
-      : 'rgba(255,255,255,0.82)'
+    : theme.id === 'white'
+      ? 'var(--glaze-n25)'
+      : glass(0.82)
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault()
@@ -138,16 +138,12 @@ export function SocialNewsletterCard({
               ? theme.dark
                 ? 'rgba(255,255,255,0.2)'
                 : SEMANTIC_TOKENS.normal.pillBg
-              : theme.dark
-                ? '#FFFFFF'
-                : theme.ink,
+              : theme.ink,
             color: subscribed
               ? theme.dark
                 ? '#FFFFFF'
                 : SEMANTIC_TOKENS.normal.ink
-              : theme.dark
-                ? '#1B1F27'
-                : '#FFFFFF',
+              : theme.onInk,
           }}
         >
           {subscribed ? (

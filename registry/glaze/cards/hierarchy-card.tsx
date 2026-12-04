@@ -46,13 +46,13 @@ export function HierarchyCard({
       <div className="overflow-x-auto">
         <div className="min-w-215 flex items-start text-[13px] leading-4.5">
         {/* Root Node */}
-        <div className="shrink-0 w-47 h-16 px-3 flex items-center gap-2.5 rounded-inner bg-[#123A5C] text-white">
+        <div className="shrink-0 w-47 h-16 px-3 flex items-center gap-2.5 glaze-on-dark rounded-inner bg-glaze-sky-dark text-white">
           <IconTile hue="dark-glass" size="sm">
             {rootIcon ?? <TreeStructure size={18} />}
           </IconTile>
           <span className="min-w-0">
             <b className="font-semibold block truncate">{rootTitle}</b>
-            <span className="text-[12px] text-[#C9DDEE] block truncate">
+            <span className="text-[12px] text-white/75 block truncate">
               {rootSubtitle}
             </span>
           </span>
@@ -61,7 +61,7 @@ export function HierarchyCard({
         {/* Horizontal connector from root */}
         <div
           aria-hidden="true"
-          className="shrink-0 w-7 h-0.5 mt-7.75 bg-[#CDD3DD]"
+          className="shrink-0 w-7 h-0.5 mt-7.75 bg-glaze-n300"
         />
 
         {/* Groups Column */}
@@ -72,10 +72,10 @@ export function HierarchyCard({
             return (
               <div
                 key={idx}
-                className="relative ml-7 p-3.5 rounded-inner bg-[#F6F7F9] flex flex-col gap-3"
+                className="relative ml-7 p-3.5 rounded-inner bg-glaze-n25 flex flex-col gap-3"
                 style={{
                   boxShadow: group.highlightWarning
-                    ? 'inset 0 0 0 1.5px #F7B39C'
+                    ? 'inset 0 0 0 1.5px var(--glaze-coral-300)'
                     : 'none',
                 }}
               >
@@ -83,7 +83,7 @@ export function HierarchyCard({
                 {!(isFirst && isLast) && (
                   <span
                     aria-hidden="true"
-                    className="absolute -left-7 w-0.5 bg-[#CDD3DD]"
+                    className="absolute -left-7 w-0.5 bg-glaze-n300"
                     style={{
                       top: isFirst ? '32px' : '0px',
                       bottom: isLast ? 'auto' : '-12px',
@@ -94,7 +94,7 @@ export function HierarchyCard({
                 {/* Horizontal connector into group */}
                 <span
                   aria-hidden="true"
-                  className="absolute -left-7 top-7.75 w-7 h-0.5 bg-[#CDD3DD]"
+                  className="absolute -left-7 top-7.75 w-7 h-0.5 bg-glaze-n300"
                 />
 
                 {/* Group Header */}
@@ -103,10 +103,10 @@ export function HierarchyCard({
                     {group.mark}
                   </IconTile>
                   <span className="flex-1 min-w-0 flex flex-col gap-0.5">
-                    <b className="text-[15px] font-semibold text-[#1B1F27]">
+                    <b className="text-[15px] font-semibold text-glaze-n900">
                       {group.name}
                     </b>
-                    <span className="text-[12px] text-[#6B7280]">
+                    <span className="text-[12px] text-glaze-n600">
                       {group.meta}
                     </span>
                   </span>
@@ -116,7 +116,7 @@ export function HierarchyCard({
                 </div>
 
                 {/* Group Children */}
-                <div className="grid grid-cols-[repeat(auto-fill,minmax(min(175px,100%),1fr))] gap-x-4 gap-y-2.5 pt-3 border-t border-[#E8EBF0]">
+                <div className="grid grid-cols-[repeat(auto-fill,minmax(min(175px,100%),1fr))] gap-x-4 gap-y-2.5 pt-3 border-t border-glaze-n100">
                   {group.children.map((c, ci) => {
                     const isWarn = c.status === 'warn'
                     const isOff = c.status === 'off'
@@ -136,7 +136,7 @@ export function HierarchyCard({
                         />
                         <span className="flex flex-col gap-0.75 min-w-0">
                           <span className="flex items-center gap-1.5 flex-wrap">
-                            <span className="text-[13px] font-semibold text-[#1B1F27]">
+                            <span className="text-[13px] font-semibold text-glaze-n900">
                               {c.name}
                             </span>
                             <HueTag hue={c.tagHue} size="xs">
@@ -145,7 +145,7 @@ export function HierarchyCard({
                           </span>
                           <span
                             className="text-[12px]"
-                            style={{ color: isWarn ? '#A6360F' : '#6B7280' }}
+                            style={{ color: isWarn ? 'var(--glaze-coral-700)' : 'var(--glaze-n600)' }}
                           >
                             {c.meta}
                           </span>

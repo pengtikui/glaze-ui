@@ -144,7 +144,7 @@ const STUDIO_SOURCES: AiSourceEntry[] = [
     title: 'Glaze Design System — 色彩与圆角分层规范',
     url: 'https://github.com/pengtikui/glaze-ui',
     domain: 'glaze-ui.dev/foundations',
-    snippet: '画布固定为 #F2F4F8，卡片无描边无阴影；全圆胶囊 44px、内嵌块 18px、浮层 20px、卡片 28px。',
+    snippet: '画布固定为 --glaze-canvas，卡片无描边无阴影；全圆胶囊 44px、内嵌块 18px、浮层 20px、卡片 28px。',
     score: 0.98,
     hue: 'periwinkle',
   },
@@ -213,7 +213,7 @@ import { Reasoning, ReasoningTrigger, ReasoningContent } from '@/components/ui/r
 
 export function AgentThread() {
   return (
-    <Conversation className="h-[480px] rounded-tile bg-white">
+    <Conversation className="h-[480px] rounded-tile bg-glaze-n0">
       <ConversationContent>
         <Message from="assistant">
           <MessageAvatar from="assistant" />
@@ -242,7 +242,7 @@ export function QuickComposer({ onSend }: { onSend: (v: string) => void }) {
     <PromptInput surface="white" onSubmit={() => onSend('hello')}>
       <PromptInputTextarea placeholder="向智能体提问，Enter 发送…" />
       <PromptInputToolbar>
-        <span className="text-[12px] text-[#8A90A0]">支持附件与深度思考</span>
+        <span className="text-[12px] text-glaze-n500">支持附件与深度思考</span>
         <PromptInputSubmit status="ready" />
       </PromptInputToolbar>
     </PromptInput>
@@ -295,7 +295,7 @@ export function QuickComposer({ onSend }: { onSend: (v: string) => void }) {
 +}
 +
 +.animate-glaze-shimmer {
-+  background: linear-gradient(90deg, #5B6170 0%, #7B80EA 45%, #5B6170 90%);
++  background: linear-gradient(90deg, var(--glaze-n700) 0%, var(--glaze-periwinkle-500) 45%, var(--glaze-n700) 90%);
 +  background-size: 200% auto;
 +  background-clip: text;
 +  color: transparent;
@@ -520,24 +520,24 @@ export function AiStudioDemoPage() {
   ]
 
   return (
-    <div className="flex min-h-screen flex-col bg-[#F2F4F8] text-[#1B1F27]">
+    <div className="flex min-h-screen flex-col bg-glaze-canvas text-glaze-n900">
       {/* Top Studio Header */}
-      <header className="sticky top-0 z-30 border-b border-[#E5E8EE]/90 bg-[#F2F4F8]/95 px-4 py-3 sm:px-6">
+      <header className="sticky top-0 z-30 border-b border-glaze-n100/90 bg-glaze-canvas/95 px-4 py-3 sm:px-6">
         <div className="mx-auto flex max-w-[1440px] flex-wrap items-center justify-between gap-3">
           <div className="flex items-center gap-3">
-            <span className="inline-flex h-9 w-9 items-center justify-center rounded-item bg-[#123A5C] text-white">
+            <span className="inline-flex h-9 w-9 items-center justify-center rounded-item bg-glaze-sky-900 text-glaze-on-inverse">
               <Sparkle size={18} weight="duotone" />
             </span>
             <div>
               <div className="flex items-center gap-2">
-                <h1 className="m-0 font-glaze-display text-[18px] leading-tight font-extrabold text-[#123A5C]">
+                <h1 className="m-0 font-glaze-display text-[18px] leading-tight font-extrabold text-glaze-sky-900">
                   Glaze AI Studio
                 </h1>
                 <HueTag hue="periwinkle" size="xs">
                   AI.STUDIO
                 </HueTag>
               </div>
-              <p className="m-0 text-[12px] text-[#6B7280]">
+              <p className="m-0 text-[12px] text-glaze-n600">
                 智能体对话 · 思维链追踪 · 产物审查 · AI Ops 看板
               </p>
             </div>
@@ -589,7 +589,7 @@ export function AiStudioDemoPage() {
       {workspaceMode === 'studio' ? (
         <main className="mx-auto grid w-full max-w-[1440px] flex-1 grid-cols-1 gap-4 p-4 sm:p-6 lg:grid-cols-12">
           {/* Left Session Rail */}
-          <aside className="flex flex-col justify-between gap-4 rounded-tile bg-white p-4 lg:col-span-3 xl:col-span-2">
+          <aside className="flex flex-col justify-between gap-4 rounded-tile bg-glaze-n0 p-4 lg:col-span-3 xl:col-span-2">
             <div className="flex flex-col gap-3">
               <Button
                 variant="primary"
@@ -606,7 +606,7 @@ export function AiStudioDemoPage() {
               </Button>
 
               <div className="flex flex-col gap-1">
-                <span className="px-2 text-[11px] font-bold tracking-[0.04em] text-[#8A90A0] uppercase">
+                <span className="px-2 text-[11px] font-bold tracking-[0.04em] text-glaze-n500 uppercase">
                   最近会话
                 </span>
                 {SESSIONS.map((s) => {
@@ -618,20 +618,20 @@ export function AiStudioDemoPage() {
                       onClick={() => setActiveSession(s.id)}
                       className={
                         selected
-                          ? 'flex w-full cursor-pointer flex-col gap-0.5 rounded-control bg-[#F3F4FE] px-3 py-2.5 text-left outline-none'
-                          : 'flex w-full cursor-pointer flex-col gap-0.5 rounded-control px-3 py-2.5 text-left transition-colors hover:bg-[#F6F7F9] outline-none'
+                          ? 'flex w-full cursor-pointer flex-col gap-0.5 rounded-control bg-glaze-periwinkle-50 px-3 py-2.5 text-left outline-none'
+                          : 'flex w-full cursor-pointer flex-col gap-0.5 rounded-control px-3 py-2.5 text-left transition-colors hover:bg-glaze-n25 outline-none'
                       }
                     >
                       <span
                         className={
                           selected
-                            ? 'truncate text-[13px] font-bold text-[#262B7A]'
-                            : 'truncate text-[13px] font-semibold text-[#1B1F27]'
+                            ? 'truncate text-[13px] font-bold text-glaze-periwinkle-900'
+                            : 'truncate text-[13px] font-semibold text-glaze-n900'
                         }
                       >
                         {s.title}
                       </span>
-                      <span className="flex items-center justify-between text-[11px] text-[#8A90A0]">
+                      <span className="flex items-center justify-between text-[11px] text-glaze-n500">
                         <span>{s.model}</span>
                         <span>{s.time}</span>
                       </span>
@@ -641,7 +641,7 @@ export function AiStudioDemoPage() {
               </div>
             </div>
 
-            <div className="flex flex-col gap-2 rounded-inner bg-[#F1FAEC] p-3.5 text-[#173F12]">
+            <div className="flex flex-col gap-2 rounded-inner bg-glaze-mint-50 p-3.5 text-glaze-mint-900">
               <div className="flex items-center justify-between">
                 <span className="inline-flex items-center gap-1.5 text-[12px] font-bold">
                   <Robot size={14} weight="duotone" />
@@ -649,7 +649,7 @@ export function AiStudioDemoPage() {
                 </span>
                 <StatusDot status="normal" animated size="sm" />
               </div>
-              <span className="text-[11.5px] text-[#2F6B28]">
+              <span className="text-[11.5px] text-glaze-mint-700">
                 3 个子智能体在线 · 平均首字延迟 0.42s
               </span>
             </div>
@@ -659,13 +659,13 @@ export function AiStudioDemoPage() {
           <section
             className={
               inspectorOpen
-                ? 'flex min-h-[700px] flex-col overflow-hidden rounded-tile bg-white lg:col-span-9 xl:col-span-6'
-                : 'flex min-h-[700px] flex-col overflow-hidden rounded-tile bg-white lg:col-span-9 xl:col-span-10'
+                ? 'flex min-h-[700px] flex-col overflow-hidden rounded-tile bg-glaze-n0 lg:col-span-9 xl:col-span-6'
+                : 'flex min-h-[700px] flex-col overflow-hidden rounded-tile bg-glaze-n0 lg:col-span-9 xl:col-span-10'
             }
           >
-            <div className="flex items-center justify-between gap-2 border-b border-[#EEF0F3] px-5 py-3">
+            <div className="flex items-center justify-between gap-2 border-b border-glaze-n150 px-5 py-3">
               <div className="flex items-center gap-2">
-                <span className="font-glaze-display text-[15px] font-extrabold text-[#123A5C]">
+                <span className="font-glaze-display text-[15px] font-extrabold text-glaze-sky-900">
                   {SESSIONS.find((s) => s.id === activeSession)?.title}
                 </span>
                 <StatusPill
@@ -674,7 +674,7 @@ export function AiStudioDemoPage() {
                   size="sm"
                 />
               </div>
-              <span className="font-glaze-mono text-[11.5px] text-[#8A90A0]">
+              <span className="font-glaze-mono text-[11.5px] text-glaze-n500">
                 {STUDIO_MODELS.find((m) => m.id === model)?.name}
               </span>
             </div>
@@ -719,7 +719,7 @@ export function AiStudioDemoPage() {
                           <ReasoningTrigger />
                           <ReasoningContent>
                             1. 对照 shadcn AI Elements 清单（Conversation、PromptInput、Reasoning、ChainOfThought、Tool、Plan、Confirmation、Sources、CodeBlock、Terminal、Queue、Context、Artifact）。{'\n'}
-                            2. 严格遵循 Glaze 设计红线：画布 #F2F4F8、卡片无描边无阴影、Base UI 1.9 render 属性组合、Phosphor 图标体系。{'\n'}
+                            2. 严格遵循 Glaze 设计红线：画布 --glaze-canvas、卡片无描边无阴影、Base UI 1.9 render 属性组合、Phosphor 图标体系。{'\n'}
                             3. 扩展 S/W/T/L/F 五种尺寸共 10 张 AI 业务卡片，便于直接编排 AI Ops 仪表盘。
                           </ReasoningContent>
                         </Reasoning>
@@ -805,7 +805,7 @@ export function AiStudioDemoPage() {
                           </AiPlanContent>
                         </AiPlan>
 
-                        <p className="m-0 text-[14px] leading-relaxed text-[#1B1F27]">
+                        <p className="m-0 text-[14px] leading-relaxed text-glaze-n900">
                           {branchReplies[branchIdx - 1]}
                           <InlineCitation
                             index={1}
@@ -921,7 +921,7 @@ export function AiStudioDemoPage() {
             </Conversation>
 
             {/* Bottom Suggestions + Prompt Composer */}
-            <div className="flex flex-col gap-2.5 border-t border-[#EEF0F3] p-4">
+            <div className="flex flex-col gap-2.5 border-t border-glaze-n150 p-4">
               <AiSuggestions layout="scroll">
                 {[
                   '总结 12 个 AI Elements 的安装命令',
@@ -986,9 +986,9 @@ export function AiStudioDemoPage() {
 
           {/* Right Inspector Panel */}
           {inspectorOpen && (
-            <aside className="flex flex-col gap-3 rounded-tile bg-white p-4 lg:col-span-12 xl:col-span-4">
+            <aside className="flex flex-col gap-3 rounded-tile bg-glaze-n0 p-4 lg:col-span-12 xl:col-span-4">
               <div className="flex items-center justify-between gap-2">
-                <span className="font-glaze-display text-[15px] font-extrabold text-[#123A5C]">
+                <span className="font-glaze-display text-[15px] font-extrabold text-glaze-sky-900">
                   工作区审查器
                 </span>
                 <SegmentedControl
@@ -1009,7 +1009,7 @@ export function AiStudioDemoPage() {
                   subtitle="实时组件产物 · 可切换源码"
                   badge="TSX"
                   copyText={STUDIO_FILES['registry/glaze/ui/conversation.tsx'].code}
-                  className="flex-1 bg-[#F6F7F9]/60"
+                  className="flex-1 bg-glaze-n25/60"
                   preview={
                     <div className="flex flex-col gap-3">
                       <Tile tone="periwinkle" padding="compact" className="min-h-28">
@@ -1109,10 +1109,10 @@ export function AiStudioDemoPage() {
         <main className="mx-auto flex w-full max-w-312 flex-col gap-6 px-4 py-8 sm:px-6">
           <div className="flex flex-wrap items-end justify-between gap-4">
             <div>
-              <h2 className="m-0 font-glaze-display text-[32px] leading-10 font-extrabold tracking-[-0.02em] text-[#123A5C]">
+              <h2 className="m-0 font-glaze-display text-[32px] leading-10 font-extrabold tracking-[-0.02em] text-glaze-sky-900">
                 AI Ops 智能体总控台
               </h2>
-              <p className="m-0 mt-1 text-[14px] text-[#5B6170]">
+              <p className="m-0 mt-1 text-[14px] text-glaze-n700">
                 10 张 Glaze AI Bento 业务卡片在 4 列密集栅格中的全景编排示例
               </p>
             </div>

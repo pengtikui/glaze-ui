@@ -95,7 +95,7 @@ export function AiAssistantCard({
     <Tile size="l" tone={tone} className="justify-between gap-3">
       <div className="flex items-center justify-between gap-2">
         <div className="flex items-center gap-2">
-          <span className="inline-flex h-7 w-7 items-center justify-center rounded-icon bg-[#E4E6FD] text-[#4A4FB8]">
+          <span className="inline-flex h-7 w-7 items-center justify-center rounded-icon bg-glaze-periwinkle-100 text-glaze-periwinkle-700">
             <Sparkle size={15} weight="duotone" />
           </span>
           <span className="font-glaze-display text-[17px] font-extrabold">{title}</span>
@@ -107,7 +107,7 @@ export function AiAssistantCard({
         />
       </div>
 
-      <Conversation className="max-h-[260px] min-h-[200px] rounded-inner bg-[#F6F7F9]/60">
+      <Conversation className="max-h-[260px] min-h-[200px] rounded-inner bg-glaze-n25/60">
         <ConversationContent className="gap-3.5 px-3 py-3">
           {turns.map((turn) => (
             <Message key={turn.id} from={turn.role}>
@@ -135,7 +135,7 @@ export function AiAssistantCard({
           maxRows={2}
         />
         <PromptInputToolbar>
-          <span className="text-[11px] text-[#8A90A0]">Enter 发送 · 支持推理折叠</span>
+          <span className="text-[11px] text-glaze-n500">Enter 发送 · 支持推理折叠</span>
           <PromptInputSubmit
             status={status}
             disabled={!draft.trim()}

@@ -97,7 +97,7 @@ const TABLE_DEMO_COLUMNS = TABLE_DEMO_HELPER.columns([
   TABLE_DEMO_HELPER.accessor('service', {
     header: '服务名称',
     meta: { label: '服务名称' },
-    cell: (info) => <span className="font-bold text-[#1B1F27]">{info.getValue()}</span>,
+    cell: (info) => <span className="font-bold text-glaze-n900">{info.getValue()}</span>,
   }),
   TABLE_DEMO_HELPER.accessor('region', {
     header: '区域',
@@ -194,8 +194,8 @@ function DataTableShowcaseDemo() {
           ],
         }}
         renderSubComponent={(row) => (
-          <div className="text-[12.5px] leading-relaxed text-[#5B6170]">
-            <strong className="text-[#1B1F27]">运行备注：</strong>
+          <div className="text-[12.5px] leading-relaxed text-glaze-n700">
+            <strong className="text-glaze-n900">运行备注：</strong>
             {row.original.notes}
           </div>
         )}
@@ -218,15 +218,15 @@ function SidebarHeroDemo() {
       <SidebarProvider contained sidebarWidth="236px" sidebarWidthIcon="68px">
         <Sidebar>
           <SidebarHeader>
-            <div className="flex items-center gap-2.5 rounded-[16px] bg-[#F6F7F9] px-2.5 py-2">
-              <span className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-[10px] bg-[#E4E6FD] font-glaze-display text-[12px] font-extrabold text-[#4A4FB8]">
+            <div className="flex items-center gap-2.5 rounded-[16px] bg-glaze-n25 px-2.5 py-2">
+              <span className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-[10px] bg-glaze-periwinkle-100 font-glaze-display text-[12px] font-extrabold text-glaze-periwinkle-700">
                 GC
               </span>
               <div className="min-w-0 flex-1 overflow-hidden group-data-[state=collapsed]/sidebar:hidden">
-                <div className="truncate font-glaze-display text-[13px] font-extrabold text-[#1B1F27]">
+                <div className="truncate font-glaze-display text-[13px] font-extrabold text-glaze-n900">
                   Glaze Cloud
                 </div>
-                <div className="truncate text-[11px] text-[#6B7280]">企业工作区</div>
+                <div className="truncate text-[11px] text-glaze-n600">企业工作区</div>
               </div>
             </div>
           </SidebarHeader>
@@ -310,8 +310,8 @@ function SidebarHeroDemo() {
             <div className="flex items-center gap-2.5 px-1.5 py-1">
               <Avatar fallback="林" hue="sky" size="sm" />
               <div className="min-w-0 flex-1 overflow-hidden group-data-[state=collapsed]/sidebar:hidden">
-                <div className="truncate text-[12.5px] font-bold text-[#1B1F27]">林一</div>
-                <div className="truncate text-[11px] text-[#6B7280]">管理员</div>
+                <div className="truncate text-[12.5px] font-bold text-glaze-n900">林一</div>
+                <div className="truncate text-[11px] text-glaze-n600">管理员</div>
               </div>
             </div>
           </SidebarFooter>
@@ -319,20 +319,20 @@ function SidebarHeroDemo() {
         </Sidebar>
 
         <SidebarInset>
-          <header className="flex items-center justify-between gap-2 rounded-[18px] bg-white px-3.5 py-2">
+          <header className="flex items-center justify-between gap-2 rounded-[18px] bg-glaze-n0 px-3.5 py-2">
             <div className="flex items-center gap-2">
               <SidebarTrigger />
-              <span className="font-glaze-display text-[14px] font-extrabold text-[#123A5C]">
+              <span className="font-glaze-display text-[14px] font-extrabold text-glaze-sky-900">
                 当前路由：{active}
               </span>
             </div>
             <HueTag hue="periwinkle" size="xs">点击图标栏可收起/展开</HueTag>
           </header>
-          <div className="flex flex-1 flex-col justify-center rounded-tile bg-white p-6">
-            <span className="font-glaze-display text-[18px] font-extrabold text-[#1B1F27]">
+          <div className="flex flex-1 flex-col justify-center rounded-tile bg-glaze-n0 p-6">
+            <span className="font-glaze-display text-[18px] font-extrabold text-glaze-n900">
               主内容画布 (SidebarInset)
             </span>
-            <p className="m-0 mt-1.5 text-[13px] text-[#5B6170]">
+            <p className="m-0 mt-1.5 text-[13px] text-glaze-n700">
               支持点击顶部触发按钮或侧边边缘轨道一键切换为迷你图标栏，收起态点击「数据中心」自动弹出右侧浮层菜单。
             </p>
           </div>
@@ -416,11 +416,11 @@ function SidebarVariantsDemo() {
             <div className="flex h-full flex-col gap-3 p-4">
               <div className="flex items-center gap-2">
                 <SidebarTrigger />
-                <span className="font-glaze-display text-[14px] font-extrabold text-[#123A5C]">
+                <span className="font-glaze-display text-[14px] font-extrabold text-glaze-sky-900">
                   variant=&quot;{variant}&quot; · collapsible=&quot;{collapsible}&quot;
                 </span>
               </div>
-              <div className="flex flex-1 items-center justify-center rounded-inner bg-[#F6F7F9] p-4 text-[13px] text-[#5B6170]">
+              <div className="flex flex-1 items-center justify-center rounded-inner bg-glaze-n25 p-4 text-[13px] text-glaze-n700">
                 点击左上角按钮体验当前变体的展开 / 收起过渡效果
               </div>
             </div>
@@ -436,7 +436,7 @@ function TabsControlledDemo() {
   return (
     <div className="flex w-full max-w-md flex-col gap-3">
       <div className="flex items-center justify-between">
-        <span className="text-[12px] font-semibold text-[#6B7280]">当前面板：{tab}</span>
+        <span className="text-[12px] font-semibold text-glaze-n600">当前面板：{tab}</span>
         <div className="flex gap-1.5">
           <Button size="sm" variant="secondary" onClick={() => setTab('overview')}>
             回到概览
@@ -452,13 +452,13 @@ function TabsControlledDemo() {
           <TabsTrigger value="metrics">指标</TabsTrigger>
           <TabsTrigger value="logs">日志</TabsTrigger>
         </TabsList>
-        <TabsContent value="overview" className="rounded-[18px] bg-[#F6F7F9] p-4 text-[13px] text-[#5B6170]">
+        <TabsContent value="overview" className="rounded-[18px] bg-glaze-n25 p-4 text-[13px] text-glaze-n700">
           所有核心服务运行健康，可用率 99.98%。
         </TabsContent>
-        <TabsContent value="metrics" className="rounded-[18px] bg-[#F6F7F9] p-4 text-[13px] text-[#5B6170]">
+        <TabsContent value="metrics" className="rounded-[18px] bg-glaze-n25 p-4 text-[13px] text-glaze-n700">
           过去 1 小时平均 CPU 利用率 38%，P99 响应 24ms。
         </TabsContent>
-        <TabsContent value="logs" className="rounded-[18px] bg-[#F6F7F9] p-4 text-[13px] text-[#5B6170]">
+        <TabsContent value="logs" className="rounded-[18px] bg-glaze-n25 p-4 text-[13px] text-glaze-n700">
           [00:12:41] edge-gateway 热重载路由表完成（耗时 14ms）。
         </TabsContent>
       </Tabs>
@@ -474,7 +474,7 @@ function AccordionControlledDemo() {
   return (
     <div className="flex w-full max-w-md flex-col gap-3">
       <div className="flex items-center justify-between">
-        <span className="text-[12px] text-[#6B7280]">已展开 {openItems.length} / 3 项</span>
+        <span className="text-[12px] text-glaze-n600">已展开 {openItems.length} / 3 项</span>
         <Button
           size="sm"
           variant="secondary"
@@ -545,7 +545,7 @@ function ToolbarRichDemo() {
           />
         </div>
       </Toolbar>
-      <span className="text-[12px] text-[#6B7280]">
+      <span className="text-[12px] text-glaze-n600">
         格式：{formats.join(', ') || '无'} · 对齐：{align[0] ?? 'left'} · 字号：{fontSize}px
       </span>
     </div>
@@ -561,7 +561,7 @@ function DirectionHeroDemo() {
         <span>{rtl ? '当前方向：RTL（右向左）' : '当前方向：LTR（左向右）'}</span>
       </label>
       <DirectionProvider direction={rtl ? 'rtl' : 'ltr'}>
-        <div dir={rtl ? 'rtl' : 'ltr'} className="rounded-[18px] bg-[#F6F7F9] p-4">
+        <div dir={rtl ? 'rtl' : 'ltr'} className="rounded-[18px] bg-glaze-n25 p-4">
           <Slider defaultValue={62} label="跟随阅读方向自适应的滑块" unit="%" />
         </div>
       </DirectionProvider>
@@ -580,7 +580,7 @@ function DirectionMultiComponentsDemo() {
         </Button>
       </div>
       <DirectionProvider direction={rtl ? 'rtl' : 'ltr'}>
-        <div dir={rtl ? 'rtl' : 'ltr'} className="flex flex-col gap-4 rounded-[20px] bg-[#F6F7F9] p-5">
+        <div dir={rtl ? 'rtl' : 'ltr'} className="flex flex-col gap-4 rounded-[20px] bg-glaze-n25 p-5">
           <Tabs defaultValue="a">
             <TabsList>
               <TabsTrigger value="a">لوحة التحكم</TabsTrigger>
@@ -606,13 +606,13 @@ export const NAVIGATION_DEMOS: Record<string, ComponentDemoGroup> = {
             <TabsTrigger value="metrics">指标</TabsTrigger>
             <TabsTrigger value="logs">日志</TabsTrigger>
           </TabsList>
-          <TabsContent value="overview" className="rounded-[18px] bg-[#F6F7F9] p-4 text-[13px] text-[#5B6170]">
+          <TabsContent value="overview" className="rounded-[18px] bg-glaze-n25 p-4 text-[13px] text-glaze-n700">
             纯 CSS 200ms 水平滑块指示器，零 JS 动画开销。
           </TabsContent>
-          <TabsContent value="metrics" className="rounded-[18px] bg-[#F6F7F9] p-4 text-[13px] text-[#5B6170]">
+          <TabsContent value="metrics" className="rounded-[18px] bg-glaze-n25 p-4 text-[13px] text-glaze-n700">
             当前 P95 延迟 18ms，吞吐量 42.6k req/s。
           </TabsContent>
-          <TabsContent value="logs" className="rounded-[18px] bg-[#F6F7F9] p-4 text-[13px] text-[#5B6170]">
+          <TabsContent value="logs" className="rounded-[18px] bg-glaze-n25 p-4 text-[13px] text-glaze-n700">
             最近 1 小时无异常错误日志。
           </TabsContent>
         </Tabs>
@@ -656,13 +656,13 @@ export function Example() {
                 <span>终端</span>
               </TabsTrigger>
             </TabsList>
-            <TabsContent value="activity" className="rounded-[18px] bg-[#F6F7F9] p-4 text-[13px] text-[#5B6170]">
+            <TabsContent value="activity" className="rounded-[18px] bg-glaze-n25 p-4 text-[13px] text-glaze-n700">
               14 个边缘节点在线，平均心跳延迟 11ms。
             </TabsContent>
-            <TabsContent value="alerts" className="rounded-[18px] bg-[#F6F7F9] p-4 text-[13px] text-[#5B6170]">
+            <TabsContent value="alerts" className="rounded-[18px] bg-glaze-n25 p-4 text-[13px] text-glaze-n700">
               3 条未确认告警待处理（NAS 卷水位与证书续期提醒）。
             </TabsContent>
-            <TabsContent value="terminal" className="rounded-[18px] bg-[#F6F7F9] p-4 font-glaze-mono text-[12px] text-[#1B1F27]">
+            <TabsContent value="terminal" className="rounded-[18px] bg-glaze-n25 p-4 font-glaze-mono text-[12px] text-glaze-n900">
               $ glaze status --cluster=prod-shanghai
             </TabsContent>
           </Tabs>
@@ -737,10 +737,10 @@ export function Example() {
                 账单（无权限）
               </TabsTrigger>
             </TabsList>
-            <TabsContent value="code" className="rounded-[18px] bg-[#F6F7F9] p-4 text-[13px] text-[#5B6170]">
+            <TabsContent value="code" className="rounded-[18px] bg-glaze-n25 p-4 text-[13px] text-glaze-n700">
               当前角色可查看组件源码与 API 文档。
             </TabsContent>
-            <TabsContent value="docs" className="rounded-[18px] bg-[#F6F7F9] p-4 text-[13px] text-[#5B6170]">
+            <TabsContent value="docs" className="rounded-[18px] bg-glaze-n25 p-4 text-[13px] text-glaze-n700">
               Markdown 与 llms.txt 同步自动生成。
             </TabsContent>
           </Tabs>
@@ -942,7 +942,7 @@ export function Example() {
               title="查看 components.json 配置片段"
               badge={<HueTag hue="sky" size="xs">JSON</HueTag>}
             >
-              <pre className="m-0 overflow-x-auto rounded-[12px] bg-[#1B1F27] p-3 font-glaze-mono text-[11px] text-[#E5E8EE]">
+              <pre className="m-0 overflow-x-auto rounded-[12px] glaze-on-dark bg-glaze-ink p-3 font-glaze-mono text-[11px] text-glaze-n100">
 {`{
   "style": "glaze",
   "iconLibrary": "phosphor",
@@ -958,7 +958,7 @@ import { HueTag } from '@/components/ui/hue-tag'
 export function Example() {
   return (
     <Collapsible title="查看配置片段" badge={<HueTag hue="sky" size="xs">JSON</HueTag>}>
-      <pre className="rounded-[12px] bg-[#1B1F27] p-3 text-[11px] text-white">{"{ \"style\": \"glaze\" }"}</pre>
+      <pre className="rounded-[12px] glaze-on-dark bg-glaze-ink p-3 text-[11px] text-white">{"{ \"style\": \"glaze\" }"}</pre>
     </Collapsible>
   )
 }`,
@@ -1071,12 +1071,12 @@ export function Example() {
   'scroll-area': {
     hero: {
       render: () => (
-        <ScrollArea className="h-44 w-full max-w-md rounded-[18px] bg-[#F6F7F9] p-4">
+        <ScrollArea className="h-44 w-full max-w-md rounded-[18px] bg-glaze-n25 p-4">
           <div className="flex flex-col gap-2.5">
             {Array.from({ length: 10 }, (_, i) => (
-              <div key={i} className="flex items-center justify-between rounded-[12px] bg-white px-3.5 py-2.5 text-[13px]">
+              <div key={i} className="flex items-center justify-between rounded-[12px] bg-glaze-n0 px-3.5 py-2.5 text-[13px]">
                 <span className="font-semibold">集群事件记录 #{i + 1}</span>
-                <span className="text-[#8A90A0]">12:0{i}</span>
+                <span className="text-glaze-n500">12:0{i}</span>
               </div>
             ))}
           </div>
@@ -1086,10 +1086,10 @@ export function Example() {
 
 export function Example() {
   return (
-    <ScrollArea className="h-44 rounded-[18px] bg-[#F6F7F9] p-4">
+    <ScrollArea className="h-44 rounded-[18px] bg-glaze-n25 p-4">
       <div className="flex flex-col gap-2.5">
         {Array.from({ length: 10 }, (_, i) => (
-          <div key={i} className="rounded-[12px] bg-white px-3.5 py-2.5 text-[13px]">
+          <div key={i} className="rounded-[12px] bg-glaze-n0 px-3.5 py-2.5 text-[13px]">
             集群事件记录 #{i + 1}
           </div>
         ))}
@@ -1104,12 +1104,12 @@ export function Example() {
         title: '横向卡片滚动画廊',
         description: '配合横向 flex 容器呈现平滑的水平滚动条，适用于时间轴或紧凑色卡陈列。',
         render: () => (
-          <ScrollArea className="w-full max-w-lg rounded-[18px] bg-[#F6F7F9] p-4">
+          <ScrollArea className="w-full max-w-lg rounded-[18px] bg-glaze-n25 p-4">
             <div className="flex w-max gap-3 pb-1">
               {(['sky', 'mint', 'peach', 'lilac', 'rose', 'aqua', 'periwinkle'] as const).map((hue, idx) => (
                 <div
                   key={hue}
-                  className="flex h-24 w-32 shrink-0 flex-col justify-between rounded-[16px] bg-white p-3"
+                  className="flex h-24 w-32 shrink-0 flex-col justify-between rounded-[16px] bg-glaze-n0 p-3"
                 >
                   <HueTag hue={hue} size="xs">{hue}</HueTag>
                   <span className="font-glaze-display text-[18px] font-extrabold">0{idx + 1}</span>
@@ -1123,10 +1123,10 @@ import { ScrollArea } from '@/components/ui/scroll-area'
 
 export function Example() {
   return (
-    <ScrollArea className="w-full max-w-lg rounded-[18px] bg-[#F6F7F9] p-4">
+    <ScrollArea className="w-full max-w-lg rounded-[18px] bg-glaze-n25 p-4">
       <div className="flex w-max gap-3">
         {(['sky', 'mint', 'peach', 'lilac', 'rose'] as const).map((hue) => (
-          <div key={hue} className="h-24 w-32 shrink-0 rounded-[16px] bg-white p-3">
+          <div key={hue} className="h-24 w-32 shrink-0 rounded-[16px] bg-glaze-n0 p-3">
             <HueTag hue={hue} size="xs">{hue}</HueTag>
           </div>
         ))}
@@ -1140,9 +1140,9 @@ export function Example() {
         title: '双向滚动宽表预览',
         description: '同时溢出宽高时自动展示纵横双轴柔和滚动条，避免破坏外层卡片圆角。',
         render: () => (
-          <ScrollArea className="h-44 w-full max-w-lg rounded-[18px] bg-[#F6F7F9] p-3">
-            <div className="w-[640px] rounded-[12px] bg-white p-3 text-[12px]">
-              <div className="grid grid-cols-5 border-b border-[#EEF0F3] pb-2 font-bold text-[#6B7280]">
+          <ScrollArea className="h-44 w-full max-w-lg rounded-[18px] bg-glaze-n25 p-3">
+            <div className="w-[640px] rounded-[12px] bg-glaze-n0 p-3 text-[12px]">
+              <div className="grid grid-cols-5 border-b border-glaze-n150 pb-2 font-bold text-glaze-n600">
                 <span>节点</span>
                 <span>区域</span>
                 <span>CPU</span>
@@ -1150,7 +1150,7 @@ export function Example() {
                 <span>P95 延迟</span>
               </div>
               {Array.from({ length: 8 }, (_, i) => (
-                <div key={i} className="grid grid-cols-5 border-b border-[#F4F5F8] py-2 last:border-0">
+                <div key={i} className="grid grid-cols-5 border-b border-glaze-n50 py-2 last:border-0">
                   <span className="font-semibold">edge-0{i + 1}</span>
                   <span>cn-shanghai</span>
                   <span>{24 + i * 5}%</span>
@@ -1165,8 +1165,8 @@ export function Example() {
 
 export function Example() {
   return (
-    <ScrollArea className="h-44 w-full max-w-lg rounded-[18px] bg-[#F6F7F9] p-3">
-      <div className="w-[640px] rounded-[12px] bg-white p-4">
+    <ScrollArea className="h-44 w-full max-w-lg rounded-[18px] bg-glaze-n25 p-3">
+      <div className="w-[640px] rounded-[12px] bg-glaze-n0 p-4">
         {/* 宽表格内容 */}
       </div>
     </ScrollArea>
@@ -1182,7 +1182,7 @@ export function Example() {
         <div className="flex w-full max-w-sm flex-col gap-4">
           <div className="text-[13px] font-semibold">上方区块</div>
           <Separator />
-          <div className="flex h-6 items-center gap-3 text-[13px] text-[#5B6170]">
+          <div className="flex h-6 items-center gap-3 text-[13px] text-glaze-n700">
             <span>组件</span>
             <Separator orientation="vertical" />
             <span>卡片</span>
@@ -1216,12 +1216,12 @@ export function Example() {
         render: () => (
           <Tile tone="white" className="w-full max-w-sm">
             <div className="flex items-center justify-between">
-              <span className="font-glaze-display text-[17px] font-extrabold text-[#123A5C]">Glaze Registry</span>
+              <span className="font-glaze-display text-[17px] font-extrabold text-glaze-sky-900">Glaze Registry</span>
               <HueTag hue="mint" size="xs">v2.0</HueTag>
             </div>
-            <p className="m-0 mt-1 text-[13px] text-[#5B6170]">基于 Base UI 1.9 与 Tailwind v4 的可组合组件库。</p>
+            <p className="m-0 mt-1 text-[13px] text-glaze-n700">基于 Base UI 1.9 与 Tailwind v4 的可组合组件库。</p>
             <Separator className="my-4" />
-            <div className="flex h-5 items-center justify-between text-[12px] font-semibold text-[#6B7280]">
+            <div className="flex h-5 items-center justify-between text-[12px] font-semibold text-glaze-n600">
               <span>58 组件</span>
               <Separator orientation="vertical" />
               <span>112 卡片</span>
@@ -1253,10 +1253,10 @@ export function Example() {
         description: '在按钮组、筛选条件或统计摘要之间使用垂直分隔线建立清晰分组。',
         minHeight: 140,
         render: () => (
-          <div className="flex h-10 items-center gap-3 rounded-full bg-[#F6F7F9] px-4">
-            <span className="text-[13px] font-bold text-[#123A5C]">在线 14</span>
+          <div className="flex h-10 items-center gap-3 rounded-full bg-glaze-n25 px-4">
+            <span className="text-[13px] font-bold text-glaze-sky-900">在线 14</span>
             <Separator orientation="vertical" className="h-4" />
-            <span className="text-[13px] font-medium text-[#5B6170]">P95 18ms</span>
+            <span className="text-[13px] font-medium text-glaze-n700">P95 18ms</span>
             <Separator orientation="vertical" className="h-4" />
             <Button size="sm" variant="soft" hue="periwinkle">刷新</Button>
           </div>
@@ -1266,7 +1266,7 @@ import { Separator } from '@/components/ui/separator'
 
 export function Example() {
   return (
-    <div className="flex h-10 items-center gap-3 rounded-full bg-[#F6F7F9] px-4">
+    <div className="flex h-10 items-center gap-3 rounded-full bg-glaze-n25 px-4">
       <span>在线 14</span>
       <Separator orientation="vertical" className="h-4" />
       <span>P95 18ms</span>
@@ -1337,14 +1337,14 @@ export function Example() {
         render: () => (
           <div className="grid w-full grid-cols-1 gap-4 sm:grid-cols-2">
             <DirectionProvider direction="ltr">
-              <div dir="ltr" className="flex flex-col gap-3 rounded-[18px] bg-[#F6F7F9] p-4">
-                <span className="text-[12px] font-bold text-[#6B7280]">LTR（左向右）</span>
+              <div dir="ltr" className="flex flex-col gap-3 rounded-[18px] bg-glaze-n25 p-4">
+                <span className="text-[12px] font-bold text-glaze-n600">LTR（左向右）</span>
                 <Slider defaultValue={70} label="进度" unit="%" hue="sky" />
               </div>
             </DirectionProvider>
             <DirectionProvider direction="rtl">
-              <div dir="rtl" className="flex flex-col gap-3 rounded-[18px] bg-[#F6F7F9] p-4">
-                <span className="text-[12px] font-bold text-[#6B7280]">RTL（右向左）</span>
+              <div dir="rtl" className="flex flex-col gap-3 rounded-[18px] bg-glaze-n25 p-4">
+                <span className="text-[12px] font-bold text-glaze-n600">RTL（右向左）</span>
                 <Slider defaultValue={70} label="التقدم" unit="%" hue="periwinkle" />
               </div>
             </DirectionProvider>

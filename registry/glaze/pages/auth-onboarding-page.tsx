@@ -29,18 +29,18 @@ export function AuthOnboardingPage() {
   const [inviteEmails, setInviteEmails] = React.useState('chen@glaze.design, zhou@glaze.design')
 
   return (
-    <div className="flex min-h-screen flex-col items-center justify-center bg-[#F2F4F8] px-4 py-10 text-[#1B1F27]">
+    <div className="flex min-h-screen flex-col items-center justify-center bg-glaze-canvas px-4 py-10 text-glaze-n900">
       <div className="flex w-full max-w-[1040px] flex-col gap-6">
         <header className="flex flex-wrap items-center justify-between gap-4">
           <div className="flex items-center gap-2.5">
-            <span className="inline-flex h-9 w-9 items-center justify-center rounded-item bg-[#123A5C] font-glaze-display text-[16px] font-extrabold text-white">
+            <span className="inline-flex h-9 w-9 items-center justify-center rounded-item bg-glaze-sky-900 font-glaze-display text-[16px] font-extrabold text-glaze-on-inverse">
               G
             </span>
             <div>
-              <div className="font-glaze-display text-[18px] font-extrabold text-[#123A5C]">
+              <div className="font-glaze-display text-[18px] font-extrabold text-glaze-sky-900">
                 Glaze Cloud Portal
               </div>
-              <div className="text-[12px] text-[#6B7280]">
+              <div className="text-[12px] text-glaze-n600">
                 PAGE 15 · AUTH.FLOW · 认证登录与多步入驻引导
               </div>
             </div>
@@ -71,7 +71,7 @@ export function AuthOnboardingPage() {
                 <HueTag hue="periwinkle" size="sm">
                   步骤 {step} / 3
                 </HueTag>
-                <h2 className="m-0 mt-2 font-glaze-display text-[26px] font-extrabold text-[#123A5C]">
+                <h2 className="m-0 mt-2 font-glaze-display text-[26px] font-extrabold text-glaze-sky-900">
                   {step === 1
                     ? '创建你的团队工作空间'
                     : step === 2
@@ -87,7 +87,7 @@ export function AuthOnboardingPage() {
             {step === 1 && (
               <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
                 <div className="flex flex-col gap-1.5">
-                  <label className="text-[13px] font-semibold text-[#1B1F27]">工作空间名称</label>
+                  <label className="text-[13px] font-semibold text-glaze-n900">工作空间名称</label>
                   <Input
                     value={workspaceName}
                     onChange={(e) => setWorkspaceName(e.target.value)}
@@ -95,7 +95,7 @@ export function AuthOnboardingPage() {
                   />
                 </div>
                 <div className="flex flex-col gap-1.5">
-                  <label className="text-[13px] font-semibold text-[#1B1F27]">数据驻留区域</label>
+                  <label className="text-[13px] font-semibold text-glaze-n900">数据驻留区域</label>
                   <Select
                     value={region}
                     onValueChange={(v) => setRegion(v ?? 'cn-east')}
@@ -119,16 +119,16 @@ export function AuthOnboardingPage() {
                   {TEMPLATES.map((tpl) => (
                     <label
                       key={tpl.value}
-                      className="flex cursor-pointer flex-col gap-2 rounded-inner bg-[#F6F7F9] p-4 transition-colors hover:bg-[#EEF0F4]"
+                      className="flex cursor-pointer flex-col gap-2 rounded-inner bg-glaze-n25 p-4 transition-colors hover:bg-glaze-n150"
                     >
                       <Radio value={tpl.value} label={tpl.label} />
-                      <span className="pl-7 text-[12px] text-[#6B7280]">{tpl.desc}</span>
+                      <span className="pl-7 text-[12px] text-glaze-n600">{tpl.desc}</span>
                     </label>
                   ))}
                 </RadioGroup>
 
                 <div className="flex flex-col gap-1.5">
-                  <label className="text-[13px] font-semibold text-[#1B1F27]">
+                  <label className="text-[13px] font-semibold text-glaze-n900">
                     首批协作者邮箱（逗号分隔）
                   </label>
                   <Input
@@ -140,15 +140,15 @@ export function AuthOnboardingPage() {
             )}
 
             {step === 3 && (
-              <div className="flex flex-col items-center gap-4 rounded-inner bg-[#E7F4E4]/70 p-8 text-center">
-                <CheckCircle size={44} weight="duotone" className="text-[#2F6B28]" />
+              <div className="flex flex-col items-center gap-4 rounded-inner bg-glaze-mint-100/70 p-8 text-center">
+                <CheckCircle size={44} weight="duotone" className="text-glaze-mint-700" />
                 <div className="flex items-center gap-2">
-                  <span className="font-glaze-display text-[22px] font-extrabold text-[#123A5C]">
+                  <span className="font-glaze-display text-[22px] font-extrabold text-glaze-sky-900">
                     {workspaceName} 已就绪
                   </span>
                   <StatusPill status="normal" label="部署完成" size="sm" />
                 </div>
-                <p className="m-0 max-w-md text-[13.5px] text-[#2B5825]">
+                <p className="m-0 max-w-md text-[13.5px] text-glaze-mint-700">
                   已为你在 {region} 区域初始化「{TEMPLATES.find((t) => t.value === template)?.label}」模板，并向协作者发送了入驻邀请。
                 </p>
                 <div className="flex flex-wrap items-center justify-center gap-2 pt-2">
@@ -174,7 +174,7 @@ export function AuthOnboardingPage() {
             )}
 
             {step < 3 && (
-              <div className="flex items-center justify-between border-t border-[#EEF0F3] pt-4">
+              <div className="flex items-center justify-between border-t border-glaze-n150 pt-4">
                 <Button
                   variant="ghost"
                   disabled={step === 1}

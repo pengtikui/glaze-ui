@@ -1,7 +1,7 @@
 import { HueTag } from '@/components/ui/hue-tag'
 import { StatusDot } from '@/components/ui/status-dot'
 import { Tile } from '@/components/ui/tile'
-import { TILE_THEMES, type Hue, type TileTone } from '@/lib/tokens'
+import { TILE_THEMES, type Hue, type TileTone, glass } from '@/lib/tokens'
 
 export function FloorPlanSensorCard({
   title,
@@ -29,9 +29,9 @@ export function FloorPlanSensorCard({
             style={{
               backgroundColor: theme.dark
                 ? 'rgba(255,255,255,0.1)'
-                : theme.bg === '#FFFFFF'
-                  ? '#F6F7F9'
-                  : 'rgba(255,255,255,0.75)',
+                : theme.id === 'white'
+                  ? 'var(--glaze-n25)'
+                  : glass(0.75),
               color: theme.ink,
             }}
           >

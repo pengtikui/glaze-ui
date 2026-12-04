@@ -32,7 +32,7 @@ export function Progress({
   className,
 }: ProgressProps) {
   const accent =
-    barColor ?? (hue === 'ink' ? '#1B1F27' : HUE_PALETTES[hue][500])
+    barColor ?? (hue === 'ink' ? 'var(--glaze-inverse)' : HUE_PALETTES[hue][500])
   const pct = value === null ? 0 : Math.min(100, Math.max(0, (value / max) * 100))
 
   if (variant === 'ring') {
@@ -92,14 +92,14 @@ export function Progress({
       {(label || showValue) && (
         <div className="flex items-center justify-between text-[13px]">
           {label ? (
-            <BaseProgress.Label className="font-semibold text-[#1B1F27]">
+            <BaseProgress.Label className="font-semibold text-glaze-n900">
               {label}
             </BaseProgress.Label>
           ) : (
             <span />
           )}
           {showValue && (
-            <BaseProgress.Value className="font-glaze-display font-bold text-[#1B1F27] tabular-nums">
+            <BaseProgress.Value className="font-glaze-display font-bold text-glaze-n900 tabular-nums">
               {() => (value === null ? '进行中' : `${Math.round(pct)}%`)}
             </BaseProgress.Value>
           )}
@@ -112,7 +112,7 @@ export function Progress({
           height === 'md' && 'h-2.5',
           height === 'lg' && 'h-3.5',
         )}
-        style={{ backgroundColor: trackColor ?? '#ECECF4' }}
+        style={{ backgroundColor: trackColor ?? 'var(--glaze-track)' }}
       >
         <BaseProgress.Indicator
           className="h-full rounded-full transition-[width] duration-200 ease-[cubic-bezier(0.22,1,0.36,1)]"

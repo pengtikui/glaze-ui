@@ -55,7 +55,7 @@ export function AiSuggestion({
         'inline-flex h-9 shrink-0 cursor-pointer items-center gap-1.5 rounded-full px-3.5 text-[12.5px] font-semibold outline-none',
         PRESS_CLASS,
         variant === 'neutral' &&
-          'bg-[#F6F7F9] text-[#1B1F27] hover:bg-[#E8EBF0]',
+          'bg-glaze-n25 text-glaze-n900 hover:bg-glaze-n100',
         variant === 'tinted' && 'hover:brightness-[0.96]',
         className,
       )}
@@ -102,21 +102,21 @@ export function AiQueue({
 
   return (
     <div
-      className={cn('flex w-full flex-col gap-3 rounded-inner bg-[#F6F7F9] p-3.5', className)}
+      className={cn('flex w-full flex-col gap-3 rounded-inner bg-glaze-n25 p-3.5', className)}
       {...props}
     >
       <div className="flex items-center justify-between gap-2">
-        <span className="font-glaze-display text-[13.5px] font-extrabold text-[#1B1F27]">
+        <span className="font-glaze-display text-[13.5px] font-extrabold text-glaze-n900">
           {title}
         </span>
-        <span className="rounded-full bg-white px-2.5 py-0.5 font-glaze-mono text-[11px] font-bold text-[#4A4FB8]">
+        <span className="rounded-full bg-glaze-n0 px-2.5 py-0.5 font-glaze-mono text-[11px] font-bold text-glaze-periwinkle-700">
           {completed.length}/{items.length}
         </span>
       </div>
 
       {remaining.length > 0 && (
         <div className="flex flex-col gap-1">
-          <span className="px-1 text-[10.5px] font-bold tracking-[0.04em] text-[#8A90A0] uppercase">
+          <span className="px-1 text-[10.5px] font-bold tracking-[0.04em] text-glaze-n500 uppercase">
             待执行 ({remaining.length})
           </span>
           {remaining.map((item) => (
@@ -124,7 +124,7 @@ export function AiQueue({
               key={item.id}
               className={cn(
                 'flex items-center justify-between gap-2 rounded-icon px-2.5 py-1.5 text-[12.5px]',
-                item.status === 'running' ? 'bg-white font-semibold text-[#262B7A]' : 'text-[#1B1F27]',
+                item.status === 'running' ? 'bg-glaze-n0 font-semibold text-glaze-periwinkle-900' : 'text-glaze-n900',
               )}
             >
               <div className="flex min-w-0 items-center gap-2">
@@ -132,15 +132,15 @@ export function AiQueue({
                   <CircleNotch
                     size={14}
                     weight="bold"
-                    className="shrink-0 animate-spin text-[#7B80EA]"
+                    className="shrink-0 animate-spin text-glaze-periwinkle-500"
                   />
                 ) : (
-                  <Circle size={13} weight="bold" className="shrink-0 text-[#CDD3DD]" />
+                  <Circle size={13} weight="bold" className="shrink-0 text-glaze-n300" />
                 )}
                 <span className="truncate">{item.title}</span>
               </div>
               {item.meta && (
-                <span className="shrink-0 font-glaze-mono text-[11px] text-[#8A90A0]">
+                <span className="shrink-0 font-glaze-mono text-[11px] text-glaze-n500">
                   {item.meta}
                 </span>
               )}
@@ -151,13 +151,13 @@ export function AiQueue({
 
       {showCompleted && completed.length > 0 && (
         <div className="flex flex-col gap-1">
-          <span className="px-1 text-[10.5px] font-bold tracking-[0.04em] text-[#8A90A0] uppercase">
+          <span className="px-1 text-[10.5px] font-bold tracking-[0.04em] text-glaze-n500 uppercase">
             已完成 ({completed.length})
           </span>
           {completed.map((item) => (
             <div
               key={item.id}
-              className="flex items-center justify-between gap-2 rounded-icon px-2.5 py-1 text-[12px] text-[#6B7280]"
+              className="flex items-center justify-between gap-2 rounded-icon px-2.5 py-1 text-[12px] text-glaze-n600"
             >
               <div className="flex min-w-0 items-center gap-2">
                 <CheckCircle
@@ -166,10 +166,10 @@ export function AiQueue({
                   className="shrink-0"
                   style={{ color: SEMANTIC_TOKENS.normal.dot }}
                 />
-                <span className="truncate line-through decoration-[#CDD3DD]">{item.title}</span>
+                <span className="truncate line-through decoration-glaze-n300">{item.title}</span>
               </div>
               {item.meta && (
-                <span className="shrink-0 font-glaze-mono text-[10.5px] text-[#8A90A0]">
+                <span className="shrink-0 font-glaze-mono text-[10.5px] text-glaze-n500">
                   {item.meta}
                 </span>
               )}

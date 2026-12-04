@@ -46,8 +46,8 @@ export function StandalonePageViewPage({ slug }: { slug: string }) {
 
   if (!PageComp) {
     return (
-      <div className="flex min-h-screen items-center justify-center bg-[#F2F4F8] p-6 text-[#1B1F27]">
-        <div className="rounded-tile bg-white p-8 text-center">
+      <div className="flex min-h-screen items-center justify-center bg-glaze-canvas p-6 text-glaze-n900">
+        <div className="rounded-tile bg-glaze-n0 p-8 text-center">
           <h1 className="m-0 font-glaze-display text-[24px] font-extrabold">未找到页面：{slug}</h1>
         </div>
       </div>
@@ -59,7 +59,7 @@ export function StandalonePageViewPage({ slug }: { slug: string }) {
   }
 
   return (
-    <div className="min-h-screen bg-[#F2F4F8] text-[#1B1F27]">
+    <div className="min-h-screen bg-glaze-canvas text-glaze-n900">
       <main className="mx-auto max-w-312 px-6 py-10">
         <PageComp />
       </main>
@@ -78,8 +78,8 @@ export function StandaloneCardViewPage({ slug }: { slug: string }) {
 
   if (!card || !renderPreview) {
     return (
-      <div className="flex min-h-screen items-center justify-center bg-[#F2F4F8] p-6 text-[#1B1F27]">
-        <div className="rounded-tile bg-white p-8 text-center">
+      <div className="flex min-h-screen items-center justify-center bg-glaze-canvas p-6 text-glaze-n900">
+        <div className="rounded-tile bg-glaze-n0 p-8 text-center">
           <h1 className="m-0 font-glaze-display text-[22px] font-extrabold">未找到卡片：{slug}</h1>
         </div>
       </div>
@@ -94,7 +94,7 @@ export function StandaloneCardViewPage({ slug }: { slug: string }) {
         : 'max-w-[1200px]'
 
   return (
-    <div className="flex min-h-screen items-center justify-center bg-[#F2F4F8] p-6 text-[#1B1F27]">
+    <div className="flex min-h-screen items-center justify-center bg-glaze-canvas p-6 text-glaze-n900">
       <div className={`w-full ${maxW}`}>
         {renderPreview({ toast, demoSwitch, setDemoSwitch })}
       </div>
@@ -111,8 +111,8 @@ export function StandaloneBlockViewPage({ slug }: { slug: string }) {
 
   if (!block || !renderPreview) {
     return (
-      <div className="flex min-h-screen items-center justify-center bg-[#F2F4F8] p-6 text-[#1B1F27]">
-        <div className="rounded-tile bg-white p-8 text-center">
+      <div className="flex min-h-screen items-center justify-center bg-glaze-canvas p-6 text-glaze-n900">
+        <div className="rounded-tile bg-glaze-n0 p-8 text-center">
           <h1 className="m-0 font-glaze-display text-[22px] font-extrabold">未找到 Block：{slug}</h1>
         </div>
       </div>
@@ -120,7 +120,7 @@ export function StandaloneBlockViewPage({ slug }: { slug: string }) {
   }
 
   return (
-    <div className="min-h-screen bg-[#F2F4F8] text-[#1B1F27]">
+    <div className="min-h-screen bg-glaze-canvas text-glaze-n900">
       <main className="mx-auto max-w-[1280px] px-4 py-10 sm:px-6">{renderPreview()}</main>
     </div>
   )

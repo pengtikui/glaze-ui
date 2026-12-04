@@ -74,7 +74,7 @@ export function CodeBlock({
   return (
     <div
       className={cn(
-        'overflow-hidden rounded-[20px] bg-[#161922] text-[#E6EAF2]',
+        'overflow-hidden rounded-[20px] bg-(--docs-code-surface) text-[#E6EAF2]',
         className,
       )}
     >
@@ -89,7 +89,7 @@ export function CodeBlock({
           onClick={handleCopy}
           className="inline-flex cursor-pointer items-center gap-1.5 rounded-full bg-white/8 px-3 py-1 text-[12px] font-medium text-[#D5DAE5] transition-colors hover:bg-white/14 hover:text-white"
         >
-          {copied ? <Check size={13} weight="bold" className="text-[#93DAD3]" /> : <Copy size={13} />}
+          {copied ? <Check size={13} weight="bold" className="text-glaze-aqua-300" /> : <Copy size={13} />}
           <span>{copied ? '已复制' : '复制'}</span>
         </button>
       </div>

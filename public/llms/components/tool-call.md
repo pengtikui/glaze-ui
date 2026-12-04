@@ -116,7 +116,7 @@ export function ToolCall({
       defaultOpen={defaultOpen}
       open={open}
       onOpenChange={onOpenChange}
-      className={cn('w-full rounded-inner bg-[#F6F7F9] px-4 py-3', className)}
+      className={cn('w-full rounded-inner bg-glaze-n25 px-4 py-3', className)}
     >
       {children}
     </BaseCollapsible.Root>
@@ -151,25 +151,25 @@ export function ToolCallHeader({
       )}
     >
       <div className="flex min-w-0 items-center gap-2">
-        <span className="inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-[8px] bg-white text-[#123A5C]">
+        <span className="inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-[8px] bg-glaze-n0 text-glaze-sky-900">
           {icon ?? <Wrench size={13} weight="duotone" />}
         </span>
-        <span className="truncate font-glaze-mono text-[12.5px] font-bold text-[#1B1F27]">
+        <span className="truncate font-glaze-mono text-[12.5px] font-bold text-glaze-n900">
           {name}
         </span>
         {title && (
-          <span className="hidden truncate text-[12px] text-[#6B7280] sm:inline">{title}</span>
+          <span className="hidden truncate text-[12px] text-glaze-n600 sm:inline">{title}</span>
         )}
       </div>
       <div className="flex shrink-0 items-center gap-2">
         {duration && (
-          <span className="font-glaze-mono text-[11px] text-[#8A90A0]">{duration}</span>
+          <span className="font-glaze-mono text-[11px] text-glaze-n500">{duration}</span>
         )}
         <StatusPill status={mapped.status} label={mapped.label} size="sm" />
         <CaretDown
           size={14}
           weight="bold"
-          className="text-[#8A90A0] transition-[rotate] duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] group-data-panel-open:rotate-180"
+          className="text-glaze-n500 transition-[rotate] duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] group-data-panel-open:rotate-180"
         />
       </div>
     </BaseCollapsible.Trigger>
@@ -198,10 +198,10 @@ export function ToolCallInput({ input, label = '调用参数', className }: Tool
   const formatted = typeof input === 'string' ? input : JSON.stringify(input, null, 2)
   return (
     <div className={cn('flex flex-col gap-1', className)}>
-      <span className="text-[11px] font-bold tracking-[0.04em] text-[#8A90A0] uppercase">
+      <span className="text-[11px] font-bold tracking-[0.04em] text-glaze-n500 uppercase">
         {label}
       </span>
-      <pre className="m-0 overflow-x-auto rounded-item bg-white p-3 font-glaze-mono text-[12px] leading-relaxed text-[#1B1F27]">
+      <pre className="m-0 overflow-x-auto rounded-item bg-glaze-n0 p-3 font-glaze-mono text-[12px] leading-relaxed text-glaze-n900">
         <code>{formatted}</code>
       </pre>
     </div>
@@ -231,7 +231,7 @@ export function ToolCallOutput({
       <span
         className={cn(
           'text-[11px] font-bold tracking-[0.04em] uppercase',
-          isError ? 'text-[#A6360F]' : 'text-[#8A90A0]',
+          isError ? 'text-glaze-coral-700' : 'text-glaze-n500',
         )}
       >
         {isError ? '错误信息' : label}
@@ -239,7 +239,7 @@ export function ToolCallOutput({
       <pre
         className={cn(
           'm-0 overflow-x-auto rounded-item p-3 font-glaze-mono text-[12px] leading-relaxed',
-          isError ? 'bg-[#FEF2EE] text-[#A6360F]' : 'bg-white text-[#1B1F27]',
+          isError ? 'bg-glaze-coral-50 text-glaze-coral-700' : 'bg-glaze-n0 text-glaze-n900',
         )}
       >
         <code>{formatted}</code>

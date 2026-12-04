@@ -2,7 +2,7 @@ import { StatusDot } from '@/components/ui/status-dot'
 import { StatusPill } from '@/components/ui/status-pill'
 import { Tile } from '@/components/ui/tile'
 import { getSocialPlatform, SocialPlatformBadge, type SocialPlatformId } from '@/lib/social'
-import { TILE_THEMES, type Status, type TileTone } from '@/lib/tokens'
+import { TILE_THEMES, type Status, type TileTone, glass } from '@/lib/tokens'
 
 export interface SocialPresenceItem {
   id: string
@@ -42,9 +42,9 @@ export function SocialPresenceListCard({
 
   const rowBg = theme.dark
     ? 'rgba(255,255,255,0.09)'
-    : theme.bg === '#FFFFFF'
-      ? '#F6F7F9'
-      : 'rgba(255,255,255,0.66)'
+    : theme.id === 'white'
+      ? 'var(--glaze-n25)'
+      : glass(0.66)
 
   return (
     <Tile size="t" tone={tone} className="justify-between gap-4">

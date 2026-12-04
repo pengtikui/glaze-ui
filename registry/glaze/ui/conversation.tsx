@@ -131,11 +131,11 @@ export function ConversationEmptyState({
         {icon ?? <Sparkle size={26} weight="duotone" />}
       </div>
       <div className="flex max-w-md flex-col gap-1">
-        <h3 className="m-0 font-glaze-display text-[19px] font-extrabold text-[#123A5C]">
+        <h3 className="m-0 font-glaze-display text-[19px] font-extrabold text-glaze-sky-900">
           {title}
         </h3>
         {description && (
-          <p className="m-0 text-[13.5px] leading-relaxed text-[#6B7280]">{description}</p>
+          <p className="m-0 text-[13.5px] leading-relaxed text-glaze-n600">{description}</p>
         )}
       </div>
       {children && <div className="mt-2">{children}</div>}
@@ -168,7 +168,7 @@ export function ConversationScrollButton({
         onClick?.(e)
       }}
       className={cn(
-        'absolute bottom-4 left-1/2 z-20 inline-flex h-9 -translate-x-1/2 cursor-pointer items-center gap-1.5 rounded-full border border-[#E8EBF0] bg-white px-3.5 text-[12px] font-semibold text-[#1B1F27] shadow-[0_8px_20px_rgba(18,58,92,0.10)] outline-none hover:bg-[#F6F7F9]',
+        'absolute bottom-4 left-1/2 z-20 inline-flex h-9 -translate-x-1/2 cursor-pointer items-center gap-1.5 rounded-full border border-glaze-n100 bg-glaze-n0 px-3.5 text-[12px] font-semibold text-glaze-n900 shadow-glaze-overlay outline-none hover:bg-glaze-n25',
         PRESS_CLASS,
         className,
       )}
@@ -229,8 +229,8 @@ export function MessageAvatar({
         className,
       )}
       style={{
-        backgroundColor: from === 'user' ? '#123A5C' : palette[100],
-        color: from === 'user' ? '#FFFFFF' : palette[700],
+        backgroundColor: from === 'user' ? 'var(--glaze-sky-900)' : palette[100],
+        color: from === 'user' ? 'var(--glaze-on-inverse)' : palette[700],
       }}
       {...props}
     >
@@ -270,9 +270,9 @@ export function MessageContent({
         'flex min-w-0 flex-col gap-2.5 text-[14px] leading-relaxed',
         from === 'user' ? 'max-w-[82%] items-end' : 'max-w-full flex-1 items-start',
         resolvedVariant === 'bubble' &&
-          'rounded-inner bg-[#1B1F27] px-4 py-3 text-white',
+          'glaze-on-dark rounded-inner bg-glaze-ink px-4 py-3 text-white',
         resolvedVariant === 'tinted' && 'rounded-inner px-4 py-3',
-        resolvedVariant === 'flat' && 'text-[#1B1F27]',
+        resolvedVariant === 'flat' && 'text-glaze-n900',
         className,
       )}
       style={
@@ -331,8 +331,8 @@ export function MessageAction({
         'inline-flex h-7 cursor-pointer items-center gap-1 rounded-full px-2 text-[12px] font-medium outline-none',
         PRESS_CLASS,
         active
-          ? 'bg-[#E4E6FD] text-[#262B7A]'
-          : 'bg-transparent text-[#6B7280] hover:bg-[#F2F3F5] hover:text-[#1B1F27]',
+          ? 'bg-glaze-periwinkle-100 text-glaze-periwinkle-900'
+          : 'bg-transparent text-glaze-n600 hover:bg-glaze-n50 hover:text-glaze-n900',
         className,
       )}
       {...props}
@@ -416,7 +416,7 @@ export function MessageBranch({ current, total, onChange, className }: MessageBr
   return (
     <div
       className={cn(
-        'inline-flex items-center gap-0.5 rounded-full bg-[#F6F7F9] px-1 py-0.5 text-[11px] font-semibold text-[#5B6170]',
+        'inline-flex items-center gap-0.5 rounded-full bg-glaze-n25 px-1 py-0.5 text-[11px] font-semibold text-glaze-n700',
         className,
       )}
     >
@@ -425,7 +425,7 @@ export function MessageBranch({ current, total, onChange, className }: MessageBr
         disabled={current <= 1}
         onClick={() => onChange(Math.max(1, current - 1))}
         aria-label="上一版本"
-        className="inline-flex h-5 w-5 cursor-pointer items-center justify-center rounded-full hover:bg-white disabled:pointer-events-none disabled:opacity-40"
+        className="inline-flex h-5 w-5 cursor-pointer items-center justify-center rounded-full hover:bg-glaze-raised disabled:pointer-events-none disabled:opacity-40"
       >
         <CaretLeft size={11} weight="bold" />
       </button>
@@ -437,7 +437,7 @@ export function MessageBranch({ current, total, onChange, className }: MessageBr
         disabled={current >= total}
         onClick={() => onChange(Math.min(total, current + 1))}
         aria-label="下一版本"
-        className="inline-flex h-5 w-5 cursor-pointer items-center justify-center rounded-full hover:bg-white disabled:pointer-events-none disabled:opacity-40"
+        className="inline-flex h-5 w-5 cursor-pointer items-center justify-center rounded-full hover:bg-glaze-raised disabled:pointer-events-none disabled:opacity-40"
       >
         <CaretRight size={11} weight="bold" />
       </button>

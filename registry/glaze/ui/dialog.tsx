@@ -31,19 +31,19 @@ export function Dialog({
     <BaseDialog.Root open={open} onOpenChange={onOpenChange}>
       {trigger && <BaseDialog.Trigger render={trigger} />}
       <BaseDialog.Portal>
-        <BaseDialog.Backdrop className="glaze-dialog-backdrop fixed inset-0 z-50 bg-[#1B1F27]/38" />
+        <BaseDialog.Backdrop className="glaze-dialog-backdrop fixed inset-0 z-50 bg-glaze-scrim" />
         <BaseDialog.Viewport className="fixed inset-0 z-50 flex flex-col overflow-y-auto p-4">
           <BaseDialog.Popup
-            className="glaze-dialog-popup m-auto w-full shrink-0 rounded-tile bg-white p-6 shadow-[0_24px_64px_rgba(18,58,92,0.18)] outline-none"
+            className="glaze-dialog-popup m-auto w-full shrink-0 rounded-tile bg-glaze-n0 p-6 shadow-glaze-modal outline-none"
             style={{ maxWidth }}
           >
             <div className="flex items-start justify-between gap-4">
               <div className="flex flex-col gap-1">
-                <BaseDialog.Title className="font-glaze-display text-[20px] font-extrabold text-[#1B1F27]">
+                <BaseDialog.Title className="font-glaze-display text-[20px] font-extrabold text-glaze-n900">
                   {title}
                 </BaseDialog.Title>
                 {description && (
-                  <BaseDialog.Description className="text-[14px] text-[#6B7280]">
+                  <BaseDialog.Description className="text-[14px] text-glaze-n600">
                     {description}
                   </BaseDialog.Description>
                 )}
@@ -51,7 +51,7 @@ export function Dialog({
               <BaseDialog.Close
                 aria-label="关闭"
                 className={cn(
-                  'inline-flex h-8 w-8 shrink-0 cursor-pointer items-center justify-center rounded-full bg-[#F2F3F5] text-[#5B6170] hover:bg-[#E8EBF0] hover:text-[#1B1F27]',
+                  'inline-flex h-8 w-8 shrink-0 cursor-pointer items-center justify-center rounded-full bg-glaze-n50 text-glaze-n700 hover:bg-glaze-n100 hover:text-glaze-n900',
                   PRESS_CLASS,
                 )}
               >

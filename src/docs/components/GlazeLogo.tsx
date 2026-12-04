@@ -27,11 +27,11 @@ export function GlazeLogo({ size = 32, className, ...props }: GlazeLogoProps) {
       <defs>
         <linearGradient id={bgId} x1="3" y1="2" x2="33" y2="34" gradientUnits="userSpaceOnUse">
           <stop offset="0%" stopColor="#1A4C75" />
-          <stop offset="100%" stopColor="#123A5C" />
+          <stop offset="100%" stopColor="var(--glaze-sky-900)" />
         </linearGradient>
         <linearGradient id={pillId} x1="17" y1="18" x2="28" y2="18" gradientUnits="userSpaceOnUse">
-          <stop offset="0%" stopColor="#A9D6F3" />
-          <stop offset="100%" stopColor="#93DAD3" />
+          <stop offset="0%" stopColor="var(--glaze-sky-300)" />
+          <stop offset="100%" stopColor="var(--glaze-aqua-300)" />
         </linearGradient>
       </defs>
       <rect width="36" height="36" rx="10.5" fill={`url(#${bgId})`} />

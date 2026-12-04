@@ -72,8 +72,8 @@ function ChartLegendInteractiveDemo() {
     <div className="flex w-full flex-col gap-3">
       <ChartLegend
         items={[
-          { key: 'inbound', label: '入站流量', color: '#7B80EA' },
-          { key: 'outbound', label: '出站流量', color: '#2FA79B' },
+          { key: 'inbound', label: '入站流量', color: 'var(--glaze-periwinkle-500)' },
+          { key: 'outbound', label: '出站流量', color: 'var(--glaze-aqua-500)' },
           { key: 'cache', label: '边缘缓存', color: '#E38B4F' },
         ]}
         hiddenKeys={hidden}
@@ -97,8 +97,8 @@ export const CHARTS_DEMOS: Record<string, ComponentDemoGroup> = {
         <div className="flex w-full flex-col gap-3">
           <ChartLegend
             items={[
-              { key: 'inbound', label: '入站流量', color: '#7B80EA' },
-              { key: 'outbound', label: '出站流量', color: '#2FA79B' },
+              { key: 'inbound', label: '入站流量', color: 'var(--glaze-periwinkle-500)' },
+              { key: 'outbound', label: '出站流量', color: 'var(--glaze-aqua-500)' },
             ]}
           />
           <ChartContainer
@@ -128,8 +128,8 @@ export function Example() {
     <div className="flex flex-col gap-3">
       <ChartLegend
         items={[
-          { key: 'inbound', label: '入站流量', color: '#7B80EA' },
-          { key: 'outbound', label: '出站流量', color: '#2FA79B' },
+          { key: 'inbound', label: '入站流量', color: 'var(--glaze-periwinkle-500)' },
+          { key: 'outbound', label: '出站流量', color: 'var(--glaze-aqua-500)' },
         ]}
       />
       <ChartContainer config={{ inbound: { label: '入站流量', hue: 'periwinkle' } }} height={180}>
@@ -161,8 +161,8 @@ export function Example() {
   return (
     <ChartLegend
       items={[
-        { key: 'inbound', label: '入站流量', color: '#7B80EA' },
-        { key: 'outbound', label: '出站流量', color: '#2FA79B' },
+        { key: 'inbound', label: '入站流量', color: 'var(--glaze-periwinkle-500)' },
+        { key: 'outbound', label: '出站流量', color: 'var(--glaze-aqua-500)' },
       ]}
       hiddenKeys={hidden}
       onToggleKey={toggle}
@@ -303,7 +303,7 @@ export function Example() {
             curve="linear"
             showDots
             showYAxis
-            referenceLine={{ y: 700, label: '扩容基线 700', color: '#E5603B' }}
+            referenceLine={{ y: 700, label: '扩容基线 700', color: 'var(--glaze-coral-500)' }}
             series={[{ dataKey: 'inbound', label: '峰值带宽', hue: 'sky', unit: 'MB/s' }]}
           />
         ),
@@ -317,7 +317,7 @@ export function Example() {
       curve="linear"
       showDots
       showYAxis
-      referenceLine={{ y: 700, label: '扩容基线 700', color: '#E5603B' }}
+      referenceLine={{ y: 700, label: '扩容基线 700', color: 'var(--glaze-coral-500)' }}
       series={[{ dataKey: 'inbound', label: '峰值带宽', hue: 'sky', unit: 'MB/s' }]}
     />
   )
@@ -335,7 +335,7 @@ export function Example() {
           xKey="month"
           height={220}
           showLegend
-          referenceLine={{ y: 30, label: 'SLA 基线', color: '#E5603B' }}
+          referenceLine={{ y: 30, label: 'SLA 基线', color: 'var(--glaze-coral-500)' }}
           series={[{ dataKey: 'p95', label: 'P95 延迟', hue: 'sky', unit: 'ms' }]}
         />
       ),
@@ -346,7 +346,7 @@ export function Example() {
     <LineChart
       data={[{ month: '1月', p95: 32 }, { month: '2月', p95: 29 }, { month: '3月', p95: 21 }]}
       xKey="month"
-      referenceLine={{ y: 30, label: 'SLA 基线', color: '#E5603B' }}
+      referenceLine={{ y: 30, label: 'SLA 基线', color: 'var(--glaze-coral-500)' }}
       series={[{ dataKey: 'p95', label: 'P95 延迟', hue: 'sky', unit: 'ms' }]}
     />
   )
@@ -1069,16 +1069,16 @@ export function Example() {
     hero: {
       render: () => (
         <div className="grid w-full max-w-lg grid-cols-3 gap-4">
-          <div className="rounded-[16px] bg-[#EEF7FD] p-3">
-            <span className="text-[11px] font-semibold text-[#24557F]">Area</span>
+          <div className="rounded-[16px] bg-glaze-sky-50 p-3">
+            <span className="text-[11px] font-semibold text-glaze-sky-700">Area</span>
             <SparkChart data={[24, 32, 29, 44, 52, 66]} variant="area" hue="sky" height={48} />
           </div>
-          <div className="rounded-[16px] bg-[#F1FAEC] p-3">
-            <span className="text-[11px] font-semibold text-[#2F6B28]">Line</span>
+          <div className="rounded-[16px] bg-glaze-mint-50 p-3">
+            <span className="text-[11px] font-semibold text-glaze-mint-700">Line</span>
             <SparkChart data={[18, 22, 19, 30, 28, 42]} variant="line" hue="mint" height={48} />
           </div>
-          <div className="rounded-[16px] bg-[#F3F4FE] p-3">
-            <span className="text-[11px] font-semibold text-[#4A4FB8]">Bar</span>
+          <div className="rounded-[16px] bg-glaze-periwinkle-50 p-3">
+            <span className="text-[11px] font-semibold text-glaze-periwinkle-700">Bar</span>
             <SparkChart data={[12, 28, 19, 36, 24, 44]} variant="bar" hue="periwinkle" height={48} />
           </div>
         </div>
@@ -1105,7 +1105,7 @@ export function Example() {
         render: () => (
           <div className="grid w-full grid-cols-1 gap-3 sm:grid-cols-3">
             <Tile tone="white" padding="compact" className="min-h-32">
-              <span className="text-[12px] font-semibold text-[#6B7280]">活跃用户</span>
+              <span className="text-[12px] font-semibold text-glaze-n600">活跃用户</span>
               <span className="font-glaze-display text-[26px] font-extrabold">12,480</span>
               <SparkChart data={[82, 91, 88, 102, 114, 124]} variant="area" hue="periwinkle" height={38} unit="k" />
             </Tile>
@@ -1140,12 +1140,12 @@ export function Example() {
         description: '对比平滑曲线与折线风格，并支持关闭 highlightLast 以等权呈现所有柱条。',
         render: () => (
           <div className="grid w-full max-w-lg grid-cols-1 gap-4 sm:grid-cols-2">
-            <div className="flex flex-col gap-1 rounded-[16px] bg-[#F6F7F9] p-3.5">
-              <span className="text-[12px] font-semibold text-[#5B6170]">highlightLast=true（默认）</span>
+            <div className="flex flex-col gap-1 rounded-[16px] bg-glaze-n25 p-3.5">
+              <span className="text-[12px] font-semibold text-glaze-n700">highlightLast=true（默认）</span>
               <SparkChart data={[14, 22, 18, 29, 25, 42]} variant="bar" hue="coral" highlightLast height={48} />
             </div>
-            <div className="flex flex-col gap-1 rounded-[16px] bg-[#F6F7F9] p-3.5">
-              <span className="text-[12px] font-semibold text-[#5B6170]">highlightLast=false 等权柱条</span>
+            <div className="flex flex-col gap-1 rounded-[16px] bg-glaze-n25 p-3.5">
+              <span className="text-[12px] font-semibold text-glaze-n700">highlightLast=false 等权柱条</span>
               <SparkChart data={[14, 22, 18, 29, 25, 42]} variant="bar" hue="aqua" highlightLast={false} height={48} />
             </div>
           </div>

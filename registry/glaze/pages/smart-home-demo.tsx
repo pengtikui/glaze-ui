@@ -40,13 +40,13 @@ export function SmartHomeDemoPage() {
     <div className="flex flex-col gap-8">
       <header className="flex flex-wrap items-end justify-between gap-4">
         <div className="flex flex-col gap-1.5">
-          <span className="text-[12px] font-semibold tracking-[0.06em] text-[#6B7280]">
+          <span className="text-[12px] font-semibold tracking-[0.06em] text-glaze-n600">
             DEMO 03 · SMART HOME · 全屋智能中控面板
           </span>
-          <h1 className="m-0 font-glaze-display text-[36px] sm:text-[40px] leading-11 font-extrabold tracking-[-0.02em] text-[#123A5C]">
+          <h1 className="m-0 font-glaze-display text-[36px] sm:text-[40px] leading-11 font-extrabold tracking-[-0.02em] text-glaze-sky-900">
             客厅舒适 · 23.4°C
           </h1>
-          <p className="m-0 text-[15px] text-[#5B6170]">
+          <p className="m-0 text-[15px] text-glaze-n700">
             Matter + Zigbee 62 台设备在线 · 当前能耗 420W · 空气质量优 (PM2.5 11)
           </p>
         </div>
@@ -56,7 +56,7 @@ export function SmartHomeDemoPage() {
           <SegmentedControl
             value={scene}
             onValueChange={handleScene}
-            listClassName="bg-[#E6E9F0]"
+            listClassName="bg-glaze-n100"
             options={[
               { value: 'home', label: '回家' },
               { value: 'movie', label: '影院' },
@@ -203,7 +203,7 @@ export function SmartHomeDemoPage() {
           summary="峰值 680W"
           points={[260, 290, 340, 520, 680, 590, 440, 420]}
           axisLabels={['00:00', '06:00', '12:00', '18:00', '23:59']}
-          accentColor="#2FA79B"
+          accentColor="var(--glaze-aqua-500)"
         />
 
         <CommandPaletteBarCard

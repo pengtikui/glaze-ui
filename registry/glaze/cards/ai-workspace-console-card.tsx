@@ -42,7 +42,7 @@ export function AiWorkspaceConsoleCard({
       <div className="flex flex-wrap items-center justify-between gap-2">
         <div>
           <span className="font-glaze-display text-[19px] font-extrabold">{title}</span>
-          <p className="m-0 mt-0.5 text-[13px] text-[#6B7280]">{subtitle}</p>
+          <p className="m-0 mt-0.5 text-[13px] text-glaze-n600">{subtitle}</p>
         </div>
         <div className="flex items-center gap-2">
           <HueTag hue="mint" size="sm">
@@ -81,7 +81,7 @@ export function AiWorkspaceConsoleCard({
               subtitle={activeFile.path}
               badge={activeFile.language.toUpperCase()}
               copyText={activeFile.code}
-              className="bg-[#F6F7F9]/60"
+              className="bg-glaze-n25/60"
               code={
                 <AiCodeBlock
                   code={activeFile.code}

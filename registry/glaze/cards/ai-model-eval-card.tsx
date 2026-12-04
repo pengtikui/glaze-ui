@@ -60,10 +60,10 @@ export function AiModelEvalCard({
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
           <span className="font-glaze-display text-[19px] font-extrabold">{title}</span>
-          <p className="m-0 mt-0.5 text-[13px] text-[#6B7280]">{subtitle}</p>
+          <p className="m-0 mt-0.5 text-[13px] text-glaze-n600">{subtitle}</p>
         </div>
         <div className="flex items-center gap-2">
-          <span className="text-[12px] font-semibold text-[#6B7280]">默认主路由</span>
+          <span className="text-[12px] font-semibold text-glaze-n600">默认主路由</span>
           <AiModelSelector
             models={modelOptions}
             value={activeId}
@@ -76,7 +76,7 @@ export function AiModelEvalCard({
       <div className="overflow-x-auto">
         <table className="w-full border-collapse text-left text-[13px]">
           <thead>
-            <tr className="border-b border-[#EEF0F3] text-[11.5px] font-bold text-[#8A90A0]">
+            <tr className="border-b border-glaze-n150 text-[11.5px] font-bold text-glaze-n500">
               <th className="py-2.5 pr-3">模型</th>
               <th className="px-3 py-2.5">上下文</th>
               <th className="px-3 py-2.5">TTFT</th>
@@ -87,7 +87,7 @@ export function AiModelEvalCard({
               <th className="py-2.5 pl-3 text-right">状态</th>
             </tr>
           </thead>
-          <tbody className="divide-y divide-[#F2F3F5]">
+          <tbody className="divide-y divide-glaze-n50">
             {rows.map((row) => {
               const isDefault = row.id === activeId
               return (
@@ -96,30 +96,30 @@ export function AiModelEvalCard({
                   onClick={() => handleSelect(row.id)}
                   className={
                     isDefault
-                      ? 'cursor-pointer bg-[#F3F4FE]/75 transition-colors'
-                      : 'cursor-pointer transition-colors hover:bg-[#F6F7F9]'
+                      ? 'cursor-pointer bg-glaze-periwinkle-50/75 transition-colors'
+                      : 'cursor-pointer transition-colors hover:bg-glaze-n25'
                   }
                 >
                   <td className="py-3 pr-3">
                     <div className="flex items-center gap-2">
                       {isDefault ? (
-                        <CheckCircle size={15} weight="fill" className="shrink-0 text-[#4A4FB8]" />
+                        <CheckCircle size={15} weight="fill" className="shrink-0 text-glaze-periwinkle-700" />
                       ) : (
-                        <Lightning size={14} weight="duotone" className="shrink-0 text-[#8A90A0]" />
+                        <Lightning size={14} weight="duotone" className="shrink-0 text-glaze-n500" />
                       )}
-                      <span className="font-bold text-[#1B1F27]">{row.name}</span>
+                      <span className="font-bold text-glaze-n900">{row.name}</span>
                       <HueTag hue={row.hue} size="xs">
                         {row.tag}
                       </HueTag>
                     </div>
                   </td>
-                  <td className="px-3 py-3 font-glaze-mono text-[12px] text-[#5B6170]">
+                  <td className="px-3 py-3 font-glaze-mono text-[12px] text-glaze-n700">
                     {row.contextWindow}
                   </td>
-                  <td className="px-3 py-3 font-glaze-mono font-semibold text-[#1B1F27]">
+                  <td className="px-3 py-3 font-glaze-mono font-semibold text-glaze-n900">
                     {row.ttft}
                   </td>
-                  <td className="px-3 py-3 font-glaze-mono text-[#5B6170]">{row.throughput}</td>
+                  <td className="px-3 py-3 font-glaze-mono text-glaze-n700">{row.throughput}</td>
                   <td className="w-36 px-3 py-3">
                     <div className="flex items-center gap-2">
                       <Progress value={row.reasoningScore} hue={row.hue} height="sm" />
@@ -136,7 +136,7 @@ export function AiModelEvalCard({
                       </span>
                     </div>
                   </td>
-                  <td className="px-3 py-3 font-glaze-mono text-[12px] font-semibold text-[#1B1F27]">
+                  <td className="px-3 py-3 font-glaze-mono text-[12px] font-semibold text-glaze-n900">
                     {row.costPer1M}
                   </td>
                   <td className="py-3 pl-3 text-right">

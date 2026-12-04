@@ -19,13 +19,13 @@ export function PersonalOsDemoPage() {
   return (
     <div className="flex flex-col gap-8">
       <header className="flex flex-col gap-1.5">
-        <span className="text-[12px] font-semibold tracking-[0.06em] text-[#6B7280]">
+        <span className="text-[12px] font-semibold tracking-[0.06em] text-glaze-n600">
           DEMO 05 · PERSONAL OS · 个人效率与数字生活仪表盘
         </span>
-        <h1 className="m-0 font-glaze-display text-[36px] sm:text-[40px] leading-11 font-extrabold tracking-[-0.02em] text-[#123A5C]">
+        <h1 className="m-0 font-glaze-display text-[36px] sm:text-[40px] leading-11 font-extrabold tracking-[-0.02em] text-glaze-sky-900">
           早安，今天有 3 件重要小事
         </h1>
-        <p className="m-0 text-[15px] text-[#5B6170]">
+        <p className="m-0 text-[15px] text-glaze-n700">
           专注番茄钟、健康习惯、出行航班与灵感速记同屏聚合
         </p>
       </header>

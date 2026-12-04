@@ -43,7 +43,7 @@ export const Table = React.forwardRef<HTMLTableElement, TableProps>(function Tab
           ref={ref}
           data-density={density}
           className={cn(
-            'w-full border-collapse text-left text-[13.5px] text-[#1B1F27] tabular-nums',
+            'w-full border-collapse text-left text-[13.5px] text-glaze-n900 tabular-nums',
             className,
           )}
           {...props}
@@ -61,7 +61,7 @@ export const TableHeader = React.forwardRef<HTMLTableSectionElement, TableHeader
       <thead
         ref={ref}
         className={cn(
-          'text-[12px] font-semibold text-[#6B7280] [&_tr]:hover:bg-transparent',
+          'text-[12px] font-semibold text-glaze-n600 [&_tr]:hover:bg-transparent',
           className,
         )}
         {...props}
@@ -74,7 +74,7 @@ export interface TableBodyProps extends React.HTMLAttributes<HTMLTableSectionEle
 
 export const TableBody = React.forwardRef<HTMLTableSectionElement, TableBodyProps>(
   function TableBody({ className, ...props }, ref) {
-    return <tbody ref={ref} className={cn('divide-y divide-[#F2F3F5]', className)} {...props} />
+    return <tbody ref={ref} className={cn('divide-y divide-glaze-n50', className)} {...props} />
   },
 )
 
@@ -86,7 +86,7 @@ export const TableFooter = React.forwardRef<HTMLTableSectionElement, TableFooter
       <tfoot
         ref={ref}
         className={cn(
-          'border-t border-[#E8EBF0] bg-[#F6F7F9]/70 font-semibold text-[#1B1F27] [&_tr]:hover:bg-transparent',
+          'border-t border-glaze-n100 bg-glaze-n25/70 font-semibold text-glaze-n900 [&_tr]:hover:bg-transparent',
           className,
         )}
         {...props}
@@ -112,7 +112,7 @@ export const TableRow = React.forwardRef<HTMLTableRowElement, TableRowProps>(fun
       data-selected={selected ? '' : undefined}
       className={cn(
         'transition-colors duration-150 ease-[cubic-bezier(0.2,0,0,1)]',
-        selected ? 'bg-[#F3F4FE]/85 hover:bg-[#F3F4FE]' : 'hover:bg-[#F6F7F9]/85',
+        selected ? 'bg-glaze-periwinkle-50/85 hover:bg-glaze-periwinkle-50' : 'hover:bg-glaze-n25/85',
         interactive && 'cursor-pointer',
         className,
       )}
@@ -137,11 +137,11 @@ export const TableHead = React.forwardRef<HTMLTableCellElement, TableHeadProps>(
     <th
       ref={ref}
       className={cn(
-        'border-b border-[#EEF0F3] font-semibold whitespace-nowrap text-[#6B7280] select-none',
+        'border-b border-glaze-n150 font-semibold whitespace-nowrap text-glaze-n600 select-none',
         DENSITY_HEAD_PADDING[density],
         align === 'center' && 'text-center',
         align === 'right' && 'text-right',
-        sticky && 'sticky top-0 z-10 bg-white',
+        sticky && 'sticky top-0 z-10 bg-glaze-n0',
         className,
       )}
       {...props}
@@ -163,7 +163,7 @@ export const TableCell = React.forwardRef<HTMLTableCellElement, TableCellProps>(
     <td
       ref={ref}
       className={cn(
-        'align-middle text-[#1B1F27]',
+        'align-middle text-glaze-n900',
         DENSITY_CELL_PADDING[density],
         align === 'center' && 'text-center',
         align === 'right' && 'text-right',
@@ -181,7 +181,7 @@ export const TableCaption = React.forwardRef<HTMLTableCaptionElement, TableCapti
     return (
       <caption
         ref={ref}
-        className={cn('mt-3 text-[12px] text-[#8A90A0]', className)}
+        className={cn('mt-3 text-[12px] text-glaze-n500', className)}
         {...props}
       />
     )

@@ -9,7 +9,7 @@ export function Fieldset({
   return (
     <BaseFieldset.Root
       className={cn(
-        'flex w-full flex-col gap-4 rounded-inner bg-[#F6F7F9] p-5',
+        'flex w-full flex-col gap-4 rounded-inner bg-glaze-n25 p-5',
         className,
       )}
       {...props}
@@ -23,7 +23,7 @@ export function FieldsetLegend({
 }: React.ComponentPropsWithoutRef<typeof BaseFieldset.Legend>) {
   return (
     <BaseFieldset.Legend
-      className={cn('text-[15px] font-bold text-[#1B1F27]', className)}
+      className={cn('text-[15px] font-bold text-glaze-n900', className)}
       {...props}
     />
   )

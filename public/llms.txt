@@ -1,6 +1,6 @@
 # Glaze（釉） Design System
 
-> 基于 Base UI 1.9、Tailwind CSS v4 与 Recharts v3 的无障碍设计系统与 shadcn Registry. 83 single-file UI components, 140 specialized Bento cards, 10 reusable business blocks, and 15 full application pages published as a shadcn Registry.
+> 基于 Base UI 1.9、Tailwind CSS v4 与 Recharts v3 的无障碍设计系统与 shadcn Registry. 84 single-file UI components, 140 specialized Bento cards, 10 reusable business blocks, and 15 full application pages published as a shadcn Registry.
 
 ## Quick CLI Reference
 
@@ -14,7 +14,7 @@
 ## Core Documentation
 
 - [Getting Started & Registry Setup](/llms/getting-started.md): Configure `components.json`, install `@glaze/style`, and wrap providers.
-- [Design Foundations & Strict Rules](/llms/foundations.md): Canvas, shadowless cards, capsule radii, 9 pastel hues, 4-col dense grid, Base UI v1.9 conventions, CSS-first motion rules.
+- [Design Foundations & Strict Rules](/llms/foundations.md): Canvas, shadowless cards, capsule radii, 9 pastel hues, class-driven dark mode, 4-col dense grid, Base UI v1.9 conventions, CSS-first motion rules.
 - [140 Specialized Cards Catalog](/llms/cards.md): Complete index of S/W/T/L/F Bento cards (`/cards`).
 - [10 Reusable Business Blocks](/llms/blocks.md): Composite multi-component business modules (`/blocks`).
 - [15 Full Application Pages](/llms/pages.md): End-to-end pages and their standalone preview routes (`/pages`).
@@ -42,6 +42,7 @@
 - [CheckboxGroup (复选框组)](/llms/components/checkbox-group.md): 管理多组 Checkbox 共享选中值数组，支持全选联动（parent checkbox）。
 - [Radio (单选框)](/llms/components/radio.md): 配合 RadioGroup 使用的单项选择控件，带有清晰圆点指示与标签描述。
 - [RadioGroup (单选框组)](/llms/components/radio-group.md): 支持方向键漫游焦点的无障碍单选组容器。
+- [ThemeToggle (主题切换)](/llms/components/theme-toggle.md): 亮色 / 暗色 / 跟随系统主题切换控件，提供单键图标与三段胶囊两种形态；基于 useTheme 与 .dark 类，纯 CSS 变量切换、无闪烁。
 - [Switch (开关)](/llms/components/switch.md): 即时生效的胶囊开关控件，采用 200ms 纯 CSS 滑块过渡，支持 9 组色相自定义激活色。
 - [Slider (滑块)](/llms/components/slider.md): 单值与双端区间范围滑块，支持色相主题、步进与键盘精确微调。
 - [Toggle (切换按钮)](/llms/components/toggle.md): 带有按下（pressed）状态的双态胶囊按钮，适用于工具栏格式化、收藏、置顶等操作。

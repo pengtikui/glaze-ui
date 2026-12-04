@@ -31,15 +31,15 @@ export function ComponentPreview({
   return (
     <div className={cn('flex flex-col gap-3', className)}>
       <div className="flex items-center justify-between gap-2">
-        <div className="inline-flex rounded-full bg-[#E6E9F0] p-1">
+        <div className="inline-flex rounded-full bg-glaze-n100 p-1">
           <button
             type="button"
             onClick={() => setTab('preview')}
             className={cn(
               'inline-flex cursor-pointer items-center gap-1.5 rounded-full px-3.5 py-1.5 text-[12px] font-semibold transition-colors',
               tab === 'preview'
-                ? 'bg-white text-[#1B1F27] shadow-[0_1px_2px_rgba(16,24,40,0.08)]'
-                : 'text-[#5B6170] hover:text-[#1B1F27]',
+                ? 'bg-glaze-n0 text-glaze-n900 shadow-[0_1px_2px_rgba(16,24,40,0.08)]'
+                : 'text-glaze-n700 hover:text-glaze-n900',
             )}
           >
             <Eye size={14} weight="bold" />
@@ -51,8 +51,8 @@ export function ComponentPreview({
             className={cn(
               'inline-flex cursor-pointer items-center gap-1.5 rounded-full px-3.5 py-1.5 text-[12px] font-semibold transition-colors',
               tab === 'code'
-                ? 'bg-white text-[#1B1F27] shadow-[0_1px_2px_rgba(16,24,40,0.08)]'
-                : 'text-[#5B6170] hover:text-[#1B1F27]',
+                ? 'bg-glaze-n0 text-glaze-n900 shadow-[0_1px_2px_rgba(16,24,40,0.08)]'
+                : 'text-glaze-n700 hover:text-glaze-n900',
             )}
           >
             <Code size={14} weight="bold" />
@@ -65,7 +65,7 @@ export function ComponentPreview({
             type="button"
             onClick={() => setMountKey((k) => k + 1)}
             title="重置示例状态"
-            className="inline-flex cursor-pointer items-center gap-1 rounded-full bg-white px-3 py-1.5 text-[12px] font-medium text-[#5B6170] transition-colors hover:bg-[#E8EBF0] hover:text-[#1B1F27]"
+            className="inline-flex cursor-pointer items-center gap-1 rounded-full bg-glaze-n0 px-3 py-1.5 text-[12px] font-medium text-glaze-n700 transition-colors hover:bg-glaze-n100 hover:text-glaze-n900"
           >
             <ArrowsClockwise size={13} />
             <span>重置</span>
@@ -78,9 +78,9 @@ export function ComponentPreview({
           key={mountKey}
           className={cn(
             'flex w-full rounded-[24px] p-6 sm:p-8',
-            surface === 'white' && 'bg-white text-[#1B1F27]',
-            surface === 'canvas' && 'bg-[#E9ECF2] text-[#1B1F27]',
-            surface === 'dark' && 'bg-[#123A5C] text-white',
+            surface === 'white' && 'bg-glaze-n0 text-glaze-n900',
+            surface === 'canvas' && 'bg-glaze-n100 text-glaze-n900',
+            surface === 'dark' && 'glaze-on-dark bg-glaze-sky-dark text-white',
             align === 'center'
               ? 'items-center justify-center'
               : 'flex-col items-stretch justify-start',

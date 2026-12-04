@@ -34,26 +34,26 @@ export function AccordionItem({
     <BaseAccordion.Item
       value={value}
       className={cn(
-        'overflow-hidden rounded-inner bg-[#F6F7F9] transition-colors duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] data-open:bg-[#EEF0F5]',
+        'overflow-hidden rounded-inner bg-glaze-n25 transition-colors duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] data-open:bg-glaze-n150',
         className,
       )}
     >
       <BaseAccordion.Header>
-        <BaseAccordion.Trigger className="group flex w-full cursor-pointer items-center justify-between gap-3 px-4 py-3.5 text-left outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#7B80EA]">
+        <BaseAccordion.Trigger className="group flex w-full cursor-pointer items-center justify-between gap-3 px-4 py-3.5 text-left outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-glaze-periwinkle-500">
           <div className="flex min-w-0 flex-col">
-            <span className="text-[14px] font-bold text-[#1B1F27]">{title}</span>
+            <span className="text-[14px] font-bold text-glaze-n900">{title}</span>
             {subtitle && (
-              <span className="text-[12px] text-[#6B7280]">{subtitle}</span>
+              <span className="text-[12px] text-glaze-n600">{subtitle}</span>
             )}
           </div>
           <CaretDown
             size={16}
             weight="bold"
-            className="shrink-0 text-[#8A90A0] transition-[rotate] duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] group-data-panel-open:rotate-180"
+            className="shrink-0 text-glaze-n500 transition-[rotate] duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] group-data-panel-open:rotate-180"
           />
         </BaseAccordion.Trigger>
       </BaseAccordion.Header>
-      <BaseAccordion.Panel className="h-(--accordion-panel-height) overflow-hidden text-[13px] leading-relaxed text-[#5B6170] transition-[height,opacity] duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] data-ending-style:h-0 data-ending-style:opacity-0 data-starting-style:h-0 data-starting-style:opacity-0">
+      <BaseAccordion.Panel className="h-(--accordion-panel-height) overflow-hidden text-[13px] leading-relaxed text-glaze-n700 transition-[height,opacity] duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] data-ending-style:h-0 data-ending-style:opacity-0 data-starting-style:h-0 data-starting-style:opacity-0">
         <div className="px-4 pb-4">{children}</div>
       </BaseAccordion.Panel>
     </BaseAccordion.Item>

@@ -42,7 +42,7 @@ export function HeatmapCard({
     <Tile size="w" tone={tone} className="py-5.5 justify-start gap-3">
       <div className="flex items-center justify-between gap-2">
         <span className="text-[17px] font-bold">{title}</span>
-        <span className="flex items-center gap-1 text-[12px] text-[#6B7280]">
+        <span className="flex items-center gap-1 text-[12px] text-glaze-n600">
           <span>少</span>
           {levels.map((c, i) => (
             <span
@@ -71,7 +71,7 @@ export function HeatmapCard({
           )
         })}
       </div>
-      <div className="flex justify-between text-[11px] text-[#6B7280]">
+      <div className="flex justify-between text-[11px] text-glaze-n600">
         {axisLabels.map((l, i) => (
           <span key={i}>{l}</span>
         ))}

@@ -61,7 +61,7 @@ export function Slider({
   className,
   ...props
 }: SliderProps) {
-  const accent = hue === 'ink' ? '#1B1F27' : HUE_PALETTES[hue][500]
+  const accent = hue === 'ink' ? 'var(--glaze-inverse)' : HUE_PALETTES[hue][500]
   const isRange = Array.isArray(props.value ?? props.defaultValue)
 
   return (
@@ -69,12 +69,12 @@ export function Slider({
       {(label || showValue) && (
         <div className="flex items-center justify-between text-[13px]">
           {label ? (
-            <span className="font-semibold text-[#1B1F27]">{label}</span>
+            <span className="font-semibold text-glaze-n900">{label}</span>
           ) : (
             <span />
           )}
           {showValue && (
-            <BaseSlider.Value className="font-glaze-display font-bold text-[#1B1F27] tabular-nums">
+            <BaseSlider.Value className="font-glaze-display font-bold text-glaze-n900 tabular-nums">
               {(formattedValues) =>
                 formattedValues.length > 1
                   ? `${formattedValues[0]}${unit} – ${formattedValues[1]}${unit}`
@@ -85,7 +85,7 @@ export function Slider({
         </div>
       )}
       <BaseSlider.Control className="relative flex h-6 w-full touch-none items-center select-none">
-        <BaseSlider.Track className="relative h-2 w-full rounded-full bg-[#E8EBF0]">
+        <BaseSlider.Track className="relative h-2 w-full rounded-full bg-glaze-n100">
           <BaseSlider.Indicator
             className="h-full rounded-full"
             style={{ backgroundColor: accent }}
@@ -94,15 +94,15 @@ export function Slider({
             <>
               <BaseSlider.Thumb
                 index={0}
-                className="h-5 w-5 cursor-grab rounded-full border-2 border-white bg-[#1B1F27] shadow-[0_2px_6px_rgba(16,24,40,0.22)] outline-none transition-[scale] duration-150 ease-[cubic-bezier(0.2,0,0,1)] hover:scale-110 active:scale-95 active:cursor-grabbing focus-visible:ring-2 focus-visible:ring-[#7B80EA]"
+                className="h-5 w-5 cursor-grab rounded-full border-2 border-glaze-n0 bg-glaze-inverse shadow-[0_2px_6px_rgba(16,24,40,0.22)] outline-none transition-[scale] duration-150 ease-[cubic-bezier(0.2,0,0,1)] hover:scale-110 active:scale-95 active:cursor-grabbing focus-visible:ring-2 focus-visible:ring-glaze-periwinkle-500"
               />
               <BaseSlider.Thumb
                 index={1}
-                className="h-5 w-5 cursor-grab rounded-full border-2 border-white bg-[#1B1F27] shadow-[0_2px_6px_rgba(16,24,40,0.22)] outline-none transition-[scale] duration-150 ease-[cubic-bezier(0.2,0,0,1)] hover:scale-110 active:scale-95 active:cursor-grabbing focus-visible:ring-2 focus-visible:ring-[#7B80EA]"
+                className="h-5 w-5 cursor-grab rounded-full border-2 border-glaze-n0 bg-glaze-inverse shadow-[0_2px_6px_rgba(16,24,40,0.22)] outline-none transition-[scale] duration-150 ease-[cubic-bezier(0.2,0,0,1)] hover:scale-110 active:scale-95 active:cursor-grabbing focus-visible:ring-2 focus-visible:ring-glaze-periwinkle-500"
               />
             </>
           ) : (
-            <BaseSlider.Thumb className="h-5 w-5 cursor-grab rounded-full border-2 border-white bg-[#1B1F27] shadow-[0_2px_6px_rgba(16,24,40,0.22)] outline-none transition-[scale] duration-150 ease-[cubic-bezier(0.2,0,0,1)] hover:scale-110 active:scale-95 active:cursor-grabbing focus-visible:ring-2 focus-visible:ring-[#7B80EA]" />
+            <BaseSlider.Thumb className="h-5 w-5 cursor-grab rounded-full border-2 border-glaze-n0 bg-glaze-inverse shadow-[0_2px_6px_rgba(16,24,40,0.22)] outline-none transition-[scale] duration-150 ease-[cubic-bezier(0.2,0,0,1)] hover:scale-110 active:scale-95 active:cursor-grabbing focus-visible:ring-2 focus-visible:ring-glaze-periwinkle-500" />
           )}
         </BaseSlider.Track>
       </BaseSlider.Control>

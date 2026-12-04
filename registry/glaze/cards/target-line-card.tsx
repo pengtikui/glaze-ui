@@ -47,7 +47,7 @@ export function TargetLineCard({
           series={series}
           showDots
           showYAxis
-          referenceLine={{ y: targetValue, label: targetLabel, color: '#E5603B' }}
+          referenceLine={{ y: targetValue, label: targetLabel, color: 'var(--glaze-coral-500)' }}
           tone={tone}
           height={122}
         />

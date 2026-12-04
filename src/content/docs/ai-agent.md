@@ -12,7 +12,7 @@ interactiveWidget: ai-endpoints
 | --- | --- | --- |
 | `llms.txt` | `https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/llms.txt` | 目录索引 |
 | `llms-full.txt` | `https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/llms-full.txt` | 规范、目录与全部组件 API |
-| `registry.json` | `https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/r/registry.json` | 253 项 Registry 清单 |
+| `registry.json` | `https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/r/registry.json` | 256 项 Registry 清单 |
 | `cards.md` | `https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/llms/cards.md` | 140 张卡片索引 |
 | `blocks.md` | `https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/llms/blocks.md` | 10 个 Blocks 索引 |
 | `pages.md` | `https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/llms/pages.md` | 15 个页面索引 |
@@ -28,10 +28,11 @@ interactiveWidget: ai-endpoints
 - Add: npx shadcn@latest add @glaze/<slug>
 - Docs: /llms.txt, /llms-full.txt, /llms/components/<slug>.md
 - Visual:
-  1. Canvas #F2F4F8. <Tile> cards: NO border, NO shadow.
-  2. Single-line controls: rounded-full, h-11, bg #F6F7F9.
+  1. Canvas `bg-glaze-canvas`. <Tile> cards: NO border, NO shadow.
+  2. Single-line controls: rounded-full, h-11, `bg-glaze-n25`.
   3. Radii: Tile/Dialog/Drawer 28px, Popups 20px, Multiline/Accordion 18px.
-  4. Tokens from @/lib/tokens.
+  4. Tokens from @/lib/tokens. NEVER hard-code hex / `bg-white`: use `bg-glaze-*` / `text-glaze-*` utilities or `var(--glaze-*)`.
+  5. Dark mode: `.dark` on <html> (`@/lib/theme`, `<ThemeToggle />`). Filled-dark = `bg-glaze-inverse text-glaze-on-inverse`; always-dark surfaces add `glaze-on-dark`; glass on pastel tiles = `glass()` / `glaze-glass-NN`.
 - Code:
   1. Base UI 1.9: use `render={<Button />}` or `trigger`. NEVER `asChild`.
   2. Direct imports: `@/components/ui/<slug>`, `@/components/cards/<slug>`, `@/components/blocks/<slug>`.
@@ -61,4 +62,7 @@ interactiveWidget: ai-endpoints
 | `import { Plus } from 'lucide-react'` | `import { Plus } from '@phosphor-icons/react'` |
 | `import { cn } from '@/lib/utils'` | `import { cn } from 'cn'` |
 | `import { Button } from '@/components/ui'` | `import { Button } from '@/components/ui/button'` |
-| `bg-black/40 backdrop-blur-md` | `bg-[#1B1F27]/38` |
+| `bg-black/40 backdrop-blur-md` | `bg-glaze-scrim` |
+| `bg-white text-[#1B1F27]` | `bg-glaze-n0 text-glaze-n900` |
+| `bg-[#1B1F27] text-white` | `bg-glaze-inverse text-glaze-on-inverse` |
+| `bg-white/60`（柔彩卡片内） | `glaze-glass-60` 或 `glass(0.6)` |

@@ -445,12 +445,12 @@ function ToastViewport({
                 </span>
                 <div className="min-w-0 flex-1">
                   {toast.title && (
-                    <BaseToast.Title className="text-[14px] font-bold text-[#1B1F27]">
+                    <BaseToast.Title className="text-[14px] font-bold text-glaze-n900">
                       {toast.title}
                     </BaseToast.Title>
                   )}
                   {toast.description && (
-                    <BaseToast.Description className="mt-0.5 text-[12px] leading-relaxed text-[#6B7280]">
+                    <BaseToast.Description className="mt-0.5 text-[12px] leading-relaxed text-glaze-n600">
                       {toast.description}
                     </BaseToast.Description>
                   )}
@@ -462,7 +462,7 @@ function ToastViewport({
                         if (toast.data?.closeOnAction !== false) close(toast.id)
                       }}
                       className={cn(
-                        'mt-2 inline-flex cursor-pointer items-center rounded-full bg-[#F2F3F5] px-3 py-1 text-[12px] font-semibold text-[#1B1F27] hover:bg-[#E8EBF0]',
+                        'mt-2 inline-flex cursor-pointer items-center rounded-full bg-glaze-n50 px-3 py-1 text-[12px] font-semibold text-glaze-n900 hover:bg-glaze-n100',
                         PRESS_CLASS,
                       )}
                     />
@@ -471,7 +471,7 @@ function ToastViewport({
                 <BaseToast.Close
                   aria-label="关闭通知"
                   className={cn(
-                    'inline-flex h-6 w-6 shrink-0 cursor-pointer items-center justify-center rounded-full text-[#8A90A0] hover:bg-[#F2F3F5] hover:text-[#1B1F27]',
+                    'inline-flex h-6 w-6 shrink-0 cursor-pointer items-center justify-center rounded-full text-glaze-n500 hover:bg-glaze-n50 hover:text-glaze-n900',
                     PRESS_CLASS,
                   )}
                 >
@@ -526,12 +526,12 @@ function AnchoredToastViewport({ className }: { className?: string }) {
                   </span>
                   <div className="min-w-0 flex-1">
                     {toast.title && (
-                      <BaseToast.Title className="text-[13px] font-bold leading-snug text-[#1B1F27]">
+                      <BaseToast.Title className="text-[13px] font-bold leading-snug text-glaze-n900">
                         {toast.title}
                       </BaseToast.Title>
                     )}
                     {toast.description && (
-                      <BaseToast.Description className="mt-0.5 text-[11.5px] leading-snug text-[#6B7280]">
+                      <BaseToast.Description className="mt-0.5 text-[11.5px] leading-snug text-glaze-n600">
                         {toast.description}
                       </BaseToast.Description>
                     )}
@@ -544,7 +544,7 @@ function AnchoredToastViewport({ className }: { className?: string }) {
                         if (toast.data?.closeOnAction !== false) close(toast.id)
                       }}
                       className={cn(
-                        'inline-flex shrink-0 cursor-pointer items-center rounded-full bg-[#F2F3F5] px-2.5 py-1 text-[11.5px] font-semibold text-[#1B1F27] hover:bg-[#E8EBF0]',
+                        'inline-flex shrink-0 cursor-pointer items-center rounded-full bg-glaze-n50 px-2.5 py-1 text-[11.5px] font-semibold text-glaze-n900 hover:bg-glaze-n100',
                         PRESS_CLASS,
                       )}
                     />

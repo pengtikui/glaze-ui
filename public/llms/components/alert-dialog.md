@@ -78,13 +78,13 @@ export function AlertDialog({
     <BaseAlertDialog.Root open={open} onOpenChange={onOpenChange}>
       {trigger && <BaseAlertDialog.Trigger render={trigger} />}
       <BaseAlertDialog.Portal>
-        <BaseAlertDialog.Backdrop className="glaze-dialog-backdrop fixed inset-0 z-50 bg-[#1B1F27]/38" />
+        <BaseAlertDialog.Backdrop className="glaze-dialog-backdrop fixed inset-0 z-50 bg-glaze-scrim" />
         <BaseAlertDialog.Viewport className="fixed inset-0 z-50 flex flex-col overflow-y-auto p-4">
-          <BaseAlertDialog.Popup className="glaze-dialog-popup m-auto w-full max-w-105 shrink-0 rounded-tile bg-white p-6 shadow-[0_24px_64px_rgba(18,58,92,0.18)] outline-none">
-            <BaseAlertDialog.Title className="font-glaze-display text-[19px] font-extrabold text-[#1B1F27]">
+          <BaseAlertDialog.Popup className="glaze-dialog-popup m-auto w-full max-w-105 shrink-0 rounded-tile bg-glaze-n0 p-6 shadow-glaze-modal outline-none">
+            <BaseAlertDialog.Title className="font-glaze-display text-[19px] font-extrabold text-glaze-n900">
               {title}
             </BaseAlertDialog.Title>
-            <BaseAlertDialog.Description className="mt-2 text-[14px] leading-relaxed text-[#5B6170]">
+            <BaseAlertDialog.Description className="mt-2 text-[14px] leading-relaxed text-glaze-n700">
               {description}
             </BaseAlertDialog.Description>
             <div className="mt-6 flex items-center justify-end gap-2">

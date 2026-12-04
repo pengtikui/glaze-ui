@@ -75,7 +75,7 @@ export function CardsIndexPage({ hideHeader = false }: { hideHeader?: boolean } 
   }
 
   return (
-    <div className="min-h-screen bg-[#F2F4F8] text-[#1B1F27]">
+    <div className="min-h-screen bg-glaze-canvas text-glaze-n900">
       {!hideHeader && <SiteHeader />}
 
       <main className="mx-auto flex max-w-[1340px] flex-col gap-7 px-4 pt-9 pb-24 sm:px-6">
@@ -83,14 +83,14 @@ export function CardsIndexPage({ hideHeader = false }: { hideHeader?: boolean } 
           <div className="flex flex-wrap items-end justify-between gap-4">
             <div className="flex flex-col gap-1">
               <div className="flex items-baseline gap-3">
-                <h1 className="m-0 font-glaze-display text-[34px] leading-10 font-extrabold tracking-[-0.02em] text-[#123A5C]">
+                <h1 className="m-0 font-glaze-display text-[34px] leading-10 font-extrabold tracking-[-0.02em] text-glaze-sky-900">
                   卡片
                 </h1>
-                <span className="text-[14px] text-[#6B7280]">
+                <span className="text-[14px] text-glaze-n600">
                   {filtered.length} / {CARDS_LIST.length}
                 </span>
               </div>
-              <p className="m-0 text-[13.5px] text-[#5B6170]">
+              <p className="m-0 text-[13.5px] text-glaze-n700">
                 S / W / T / L / F 五种栅格尺寸，均支持单卡安装。
               </p>
             </div>
@@ -115,8 +115,8 @@ export function CardsIndexPage({ hideHeader = false }: { hideHeader?: boolean } 
                   className={cn(
                     'cursor-pointer rounded-full px-3.5 py-1.5 text-[12px] font-semibold transition-colors',
                     domain === cat.id
-                      ? 'bg-[#123A5C] text-white'
-                      : 'bg-white text-[#5B6170] hover:bg-[#E8EBF0] hover:text-[#1B1F27]',
+                      ? 'bg-glaze-sky-900 text-glaze-on-inverse'
+                      : 'bg-glaze-n0 text-glaze-n700 hover:bg-glaze-n100 hover:text-glaze-n900',
                   )}
                 >
                   {cat.title}
@@ -128,7 +128,7 @@ export function CardsIndexPage({ hideHeader = false }: { hideHeader?: boolean } 
               size="sm"
               value={size}
               onValueChange={setSize}
-              listClassName="bg-[#E6E9F0]"
+              listClassName="bg-glaze-n100"
               options={[
                 { value: 'all', label: '全部' },
                 { value: 's', label: 'S' },
@@ -152,10 +152,10 @@ export function CardsIndexPage({ hideHeader = false }: { hideHeader?: boolean } 
               >
                 <div className="flex items-center justify-between gap-2 px-1">
                   <div className="flex min-w-0 items-center gap-1.5">
-                    <span className="rounded-md bg-white px-1.5 py-0.5 font-glaze-mono text-[11px] font-bold text-[#123A5C]">
+                    <span className="rounded-md bg-glaze-n0 px-1.5 py-0.5 font-glaze-mono text-[11px] font-bold text-glaze-sky-900">
                       {card.code}
                     </span>
-                    <span className="truncate text-[13px] font-bold text-[#1B1F27]">
+                    <span className="truncate text-[13px] font-bold text-glaze-n900">
                       {card.cnName}
                     </span>
                   </div>
@@ -165,7 +165,7 @@ export function CardsIndexPage({ hideHeader = false }: { hideHeader?: boolean } 
                       type="button"
                       onClick={() => copyCli(card.slug)}
                       title={`npx shadcn@latest add @glaze/${card.slug}`}
-                      className="inline-flex h-7 cursor-pointer items-center gap-1 rounded-full bg-white px-2.5 text-[11px] font-semibold text-[#5B6170] transition-colors hover:bg-[#1B1F27] hover:text-white"
+                      className="inline-flex h-7 cursor-pointer items-center gap-1 rounded-full bg-glaze-n0 px-2.5 text-[11px] font-semibold text-glaze-n700 transition-colors hover:bg-glaze-inverse hover:text-glaze-on-inverse"
                     >
                       {copiedSlug === card.slug ? <Check size={12} weight="bold" /> : <TerminalWindow size={12} />}
                       <span className="hidden sm:inline">CLI</span>
@@ -174,7 +174,7 @@ export function CardsIndexPage({ hideHeader = false }: { hideHeader?: boolean } 
                       type="button"
                       onClick={() => setInspectCard(card)}
                       title="源码与 Props"
-                      className="inline-flex h-7 w-7 cursor-pointer items-center justify-center rounded-full bg-white text-[#5B6170] transition-colors hover:bg-[#E4E6FD] hover:text-[#262B7A]"
+                      className="inline-flex h-7 w-7 cursor-pointer items-center justify-center rounded-full bg-glaze-n0 text-glaze-n700 transition-colors hover:bg-glaze-periwinkle-100 hover:text-glaze-periwinkle-900"
                     >
                       <Code size={13} weight="bold" />
                     </button>
@@ -183,7 +183,7 @@ export function CardsIndexPage({ hideHeader = false }: { hideHeader?: boolean } 
                       target="_blank"
                       rel="noopener noreferrer"
                       title="独立打开"
-                      className="inline-flex h-7 w-7 items-center justify-center rounded-full bg-white text-[#5B6170] no-underline transition-colors hover:bg-[#DDF0FB] hover:text-[#123A5C]"
+                      className="inline-flex h-7 w-7 items-center justify-center rounded-full bg-glaze-n0 text-glaze-n700 no-underline transition-colors hover:bg-glaze-sky-100 hover:text-glaze-sky-900"
                     >
                       <ArrowSquareOut size={13} weight="bold" />
                     </a>
@@ -216,24 +216,24 @@ export function CardsIndexPage({ hideHeader = false }: { hideHeader?: boolean } 
             <CliCommand command={`shadcn@latest add @glaze/${inspectCard.slug}`} />
 
             {inspectCard.props.length > 0 && (
-              <div className="overflow-x-auto rounded-[16px] border border-[#EEF0F3]">
+              <div className="overflow-x-auto rounded-[16px] border border-glaze-n150">
                 <table className="w-full border-collapse text-left text-[12px]">
                   <thead>
-                    <tr className="border-b border-[#EEF0F3] bg-[#F6F7F9] text-[#6B7280]">
+                    <tr className="border-b border-glaze-n150 bg-glaze-n25 text-glaze-n600">
                       <th className="px-3 py-2">Prop</th>
                       <th className="px-3 py-2">Type</th>
                       <th className="px-3 py-2">Default</th>
                     </tr>
                   </thead>
-                  <tbody className="divide-y divide-[#F2F3F5]">
+                  <tbody className="divide-y divide-glaze-n50">
                     {inspectCard.props.map((p) => (
                       <tr key={p.name}>
-                        <td className="px-3 py-2 font-glaze-mono font-semibold text-[#4A4FB8]">
+                        <td className="px-3 py-2 font-glaze-mono font-semibold text-glaze-periwinkle-700">
                           {p.name}
                           {p.required ? '*' : '?'}
                         </td>
-                        <td className="px-3 py-2 font-glaze-mono text-[#24557F]">{p.type}</td>
-                        <td className="px-3 py-2 font-glaze-mono text-[#5B6170]">
+                        <td className="px-3 py-2 font-glaze-mono text-glaze-sky-700">{p.type}</td>
+                        <td className="px-3 py-2 font-glaze-mono text-glaze-n700">
                           {p.defaultValue || '—'}
                         </td>
                       </tr>
@@ -255,7 +255,7 @@ export function CardsIndexPage({ hideHeader = false }: { hideHeader?: boolean } 
                 href={`/r/${inspectCard.slug}.json`}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-1 text-[12px] font-semibold text-[#4A4FB8] no-underline hover:underline"
+                className="inline-flex items-center gap-1 text-[12px] font-semibold text-glaze-periwinkle-700 no-underline hover:underline"
               >
                 <Copy size={12} />
                 <span>Registry JSON</span>

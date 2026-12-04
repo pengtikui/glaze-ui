@@ -30,7 +30,7 @@ const docsNav = [
 ---
 
 <BaseLayout title={title} description={description}>
-  <div class="min-h-screen bg-[#F2F4F8] text-[#1B1F27]">
+  <div class="min-h-screen bg-glaze-canvas text-glaze-n900">
     <SiteHeaderIsland
       pathname={rawPath}
       docsNav={docsNav}
@@ -50,7 +50,7 @@ const docsNav = [
       >
         <div class="flex flex-col gap-6 pt-8 pb-12">
           <div class="flex flex-col gap-1">
-            <span class="px-3 text-[11px] font-bold tracking-[0.06em] text-[#8A90A0] uppercase">
+            <span class="px-3 text-[11px] font-bold tracking-[0.06em] text-glaze-n500 uppercase">
               起步指南
             </span>
             {docsNav.map((item) => {
@@ -63,8 +63,8 @@ const docsNav = [
                   class:list={[
                     'rounded-[12px] px-3 py-1.5 text-[13px] no-underline transition-colors',
                     active
-                      ? 'bg-white font-bold text-[#123A5C]'
-                      : 'font-medium text-[#5B6170] hover:bg-white/60 hover:text-[#1B1F27]',
+                      ? 'bg-glaze-n0 font-bold text-glaze-sky-900'
+                      : 'font-medium text-glaze-n700 hover:bg-glaze-n0/60 hover:text-glaze-n900',
                   ]}
                 >
                   {item.label}
@@ -77,7 +77,7 @@ const docsNav = [
             const items = getComponentsByCategory(cat.id)
             return (
               <div class="flex flex-col gap-0.5">
-                <span class="mb-1 px-3 text-[11px] font-bold tracking-[0.06em] text-[#8A90A0] uppercase">
+                <span class="mb-1 px-3 text-[11px] font-bold tracking-[0.06em] text-glaze-n500 uppercase">
                   {cat.title} ({items.length})
                 </span>
                 {items.map((c) => {
@@ -91,12 +91,12 @@ const docsNav = [
                       class:list={[
                         'flex items-center justify-between gap-2 rounded-[12px] px-3 py-1.5 text-[13px] no-underline transition-colors',
                         active
-                          ? 'bg-white font-bold text-[#123A5C]'
-                          : 'font-medium text-[#5B6170] hover:bg-white/60 hover:text-[#1B1F27]',
+                          ? 'bg-glaze-n0 font-bold text-glaze-sky-900'
+                          : 'font-medium text-glaze-n700 hover:bg-glaze-n0/60 hover:text-glaze-n900',
                       ]}
                     >
                       <span class="truncate">{c.title}</span>
-                      <span class="shrink-0 text-[11px] text-[#8A90A0]">{c.cnTitle}</span>
+                      <span class="shrink-0 text-[11px] text-glaze-n500">{c.cnTitle}</span>
                     </a>
                   )
                 })}
@@ -117,10 +117,10 @@ const docsNav = [
       {toc.length > 0 && (
         <aside class="docs-sidebar-scroll sticky top-16 hidden max-h-[calc(100vh-64px)] w-[210px] shrink-0 flex-col gap-5 overflow-y-auto pt-8 pb-12 xl:flex">
           <div class="flex flex-col gap-1.5">
-            <span class="text-[11px] font-bold tracking-[0.06em] text-[#8A90A0] uppercase">
+            <span class="text-[11px] font-bold tracking-[0.06em] text-glaze-n500 uppercase">
               本页目录
             </span>
-            <nav id="docs-toc-nav" class="flex flex-col border-l border-[#E5E8EE]">
+            <nav id="docs-toc-nav" class="flex flex-col border-l border-glaze-n100">
               {toc.map((item, idx) => (
                 <a
                   href={`#${item.id}`}
@@ -129,8 +129,8 @@ const docsNav = [
                     'docs-toc-link -ml-px border-l-2 py-1.5 text-[12px] no-underline transition-colors',
                     item.depth && item.depth >= 3 ? 'pl-5' : 'pl-3',
                     idx === 0
-                      ? 'border-[#7B80EA] font-semibold text-[#123A5C]'
-                      : 'border-transparent text-[#6B7280] hover:border-[#CDD3DD] hover:text-[#1B1F27]',
+                      ? 'border-glaze-periwinkle-500 font-semibold text-glaze-sky-900'
+                      : 'border-transparent text-glaze-n600 hover:border-glaze-n300 hover:text-glaze-n900',
                   ]}
                 >
                   {item.label}
@@ -210,13 +210,13 @@ const docsNav = [
           const href = normalizePath(a.getAttribute('data-href') || a.getAttribute('href'))
           const active = href === current
 
-          a.classList.toggle('bg-white', active)
+          a.classList.toggle('bg-glaze-n0', active)
           a.classList.toggle('font-bold', active)
-          a.classList.toggle('text-[#123A5C]', active)
+          a.classList.toggle('text-glaze-sky-900', active)
           a.classList.toggle('font-medium', !active)
-          a.classList.toggle('text-[#5B6170]', !active)
-          a.classList.toggle('hover:bg-white/60', !active)
-          a.classList.toggle('hover:text-[#1B1F27]', !active)
+          a.classList.toggle('text-glaze-n700', !active)
+          a.classList.toggle('hover:bg-glaze-n0/60', !active)
+          a.classList.toggle('hover:text-glaze-n900', !active)
         })
       }
 
@@ -235,11 +235,11 @@ const docsNav = [
         const setActive = (id) => {
           links.forEach((a) => {
             const active = a.getAttribute('data-toc-id') === id
-            a.classList.toggle('border-[#7B80EA]', active)
+            a.classList.toggle('border-glaze-periwinkle-500', active)
             a.classList.toggle('font-semibold', active)
-            a.classList.toggle('text-[#123A5C]', active)
+            a.classList.toggle('text-glaze-sky-900', active)
             a.classList.toggle('border-transparent', !active)
-            a.classList.toggle('text-[#6B7280]', !active)
+            a.classList.toggle('text-glaze-n600', !active)
           })
         }
 

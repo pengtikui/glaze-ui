@@ -25,7 +25,7 @@ export interface PromptAttachmentItem {
 export interface PromptInputProps
   extends Omit<React.FormHTMLAttributes<HTMLFormElement>, 'onSubmit'> {
   onSubmit?: (event: React.FormEvent<HTMLFormElement>) => void
-  /** Visual surface: white (on #F2F4F8 canvas) or soft (inside a white Tile) */
+  /** Visual surface: white (on var(--glaze-canvas) canvas) or soft (inside a white Tile) */
   surface?: 'white' | 'soft'
 }
 
@@ -45,8 +45,8 @@ export function PromptInput({
       className={cn(
         'flex w-full flex-col gap-2 rounded-tile p-3 transition-[background-color,box-shadow] duration-200 ease-[cubic-bezier(0.22,1,0.36,1)]',
         surface === 'white'
-          ? 'bg-white focus-within:ring-2 focus-within:ring-[#7B80EA]'
-          : 'bg-[#F6F7F9] focus-within:bg-white focus-within:ring-2 focus-within:ring-[#7B80EA]',
+          ? 'bg-glaze-n0 focus-within:ring-2 focus-within:ring-glaze-periwinkle-500'
+          : 'bg-glaze-n25 focus-within:bg-glaze-n0 focus-within:ring-2 focus-within:ring-glaze-periwinkle-500',
         className,
       )}
       {...props}
@@ -94,7 +94,7 @@ export function PromptInputAttachments({
                 type="button"
                 aria-label={`移除附件 ${item.name}`}
                 onClick={() => onRemove(item.id)}
-                className="ml-0.5 inline-flex h-4 w-4 shrink-0 cursor-pointer items-center justify-center rounded-full hover:bg-black/10"
+                className="ml-0.5 inline-flex h-4 w-4 shrink-0 cursor-pointer items-center justify-center rounded-full hover:bg-black/10 dark:hover:bg-white/15"
               >
                 <X size={10} weight="bold" />
               </button>
@@ -174,7 +174,7 @@ export const PromptInputTextarea = React.forwardRef<HTMLTextAreaElement, PromptI
           onKeyDown?.(e)
         }}
         className={cn(
-          'w-full resize-none border-0 bg-transparent px-2.5 py-1.5 text-[14px] leading-[22px] text-[#1B1F27] outline-none placeholder:text-[#8A90A0]',
+          'w-full resize-none border-0 bg-transparent px-2.5 py-1.5 text-[14px] leading-[22px] text-glaze-n900 outline-none placeholder:text-glaze-n500',
           className,
         )}
         {...props}
@@ -222,7 +222,7 @@ export function PromptInputAction({
       className={cn(
         'inline-flex h-8 cursor-pointer items-center gap-1.5 rounded-full px-3 text-[12px] font-semibold outline-none',
         PRESS_CLASS,
-        !active && 'bg-[#F2F3F5] text-[#5B6170] hover:bg-[#E8EBF0] hover:text-[#1B1F27]',
+        !active && 'bg-glaze-n50 text-glaze-n700 hover:bg-glaze-n100 hover:text-glaze-n900',
         className,
       )}
       style={active ? { backgroundColor: palette[100], color: palette[700] } : undefined}
@@ -266,9 +266,9 @@ export function PromptInputSubmit({
       className={cn(
         'inline-flex h-9 w-9 shrink-0 cursor-pointer items-center justify-center rounded-full outline-none disabled:pointer-events-none disabled:opacity-40',
         PRESS_CLASS,
-        isRunning && 'bg-[#123A5C] text-white hover:bg-[#194A73]',
-        isError && 'bg-[#FDE5DC] text-[#A6360F] hover:bg-[#F7B39C]/70',
-        !isRunning && !isError && 'bg-[#1B1F27] text-white hover:bg-[#2B313D]',
+        isRunning && 'bg-glaze-sky-900 text-glaze-on-inverse hover:brightness-110',
+        isError && 'bg-glaze-coral-100 text-glaze-coral-700 hover:bg-glaze-coral-300/70',
+        !isRunning && !isError && 'bg-glaze-inverse text-glaze-on-inverse hover:bg-glaze-inverse-hover',
         className,
       )}
       {...props}

@@ -8,6 +8,9 @@
     "@base-ui/react",
     "cn"
   ],
+  "registryDependencies": [
+    "@glaze/style"
+  ],
   "categories": [
     "inputs"
   ],
@@ -15,7 +18,7 @@
     {
       "path": "registry/glaze/ui/toggle-group.tsx",
       "type": "registry:ui",
-      "content": "import * as React from 'react'\nimport { ToggleGroup as BaseToggleGroup } from '@base-ui/react/toggle-group'\nimport { cn } from 'cn'\n\nexport function ToggleGroup({\n  className,\n  ...props\n}: React.ComponentPropsWithoutRef<typeof BaseToggleGroup>) {\n  return (\n    <BaseToggleGroup\n      className={cn(\n        'inline-flex items-center gap-1 rounded-full bg-[#F2F3F5] p-1',\n        className,\n      )}\n      {...props}\n    />\n  )\n}\n"
+      "content": "import * as React from 'react'\nimport { ToggleGroup as BaseToggleGroup } from '@base-ui/react/toggle-group'\nimport { cn } from 'cn'\n\nexport function ToggleGroup({\n  className,\n  ...props\n}: React.ComponentPropsWithoutRef<typeof BaseToggleGroup>) {\n  return (\n    <BaseToggleGroup\n      className={cn(\n        'inline-flex items-center gap-1 rounded-full bg-glaze-n50 p-1',\n        className,\n      )}\n      {...props}\n    />\n  )\n}\n"
     }
   ]
 }

@@ -12,7 +12,7 @@ npx shadcn@latest add @glaze/count-badge
 - **Import Path**: `@/components/ui/count-badge`
 - **Exports**: `CountBadge`
 - **NPM Dependencies**: `cn`
-- **Registry Dependencies**: `@glaze/tokens`
+- **Registry Dependencies**: `@glaze/style`, `@glaze/tokens`
 
 ## API Reference
 
@@ -46,9 +46,9 @@ export function CountBadge({
 }: CountBadgeProps) {
   const colors =
     hue === 'ink'
-      ? { backgroundColor: '#1B1F27', color: '#FFFFFF' }
+      ? { backgroundColor: 'var(--glaze-inverse)', color: 'var(--glaze-on-inverse)' }
       : hue === 'neutral'
-        ? { backgroundColor: '#F2F3F5', color: '#5B6170' }
+        ? { backgroundColor: 'var(--glaze-n50)', color: 'var(--glaze-n700)' }
         : { backgroundColor: HUE_PALETTES[hue][500], color: '#FFFFFF' }
 
   return (

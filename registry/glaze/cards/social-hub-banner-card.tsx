@@ -11,7 +11,7 @@ import {
   type SocialPlatformCategory,
   type SocialPlatformId,
 } from '@/lib/social'
-import { HUE_PALETTES, SEMANTIC_TOKENS, TILE_THEMES, type Hue, type Status, type TileTone } from '@/lib/tokens'
+import { HUE_PALETTES, SEMANTIC_TOKENS, TILE_THEMES, type Hue, type Status, type TileTone, glass } from '@/lib/tokens'
 
 export interface SocialHubPlatformItem {
   id: string
@@ -121,9 +121,9 @@ export function SocialHubBannerCard({
 
   const surfaceBg = theme.dark
     ? 'rgba(255,255,255,0.09)'
-    : theme.bg === '#FFFFFF'
-      ? '#F6F7F9'
-      : 'rgba(255,255,255,0.72)'
+    : theme.id === 'white'
+      ? 'var(--glaze-n25)'
+      : glass(0.72)
 
   const handleFollowAll = () => {
     const next = !followingAll
@@ -221,8 +221,8 @@ export function SocialHubBannerCard({
               aria-pressed={followingAll}
               className={`inline-flex h-10 cursor-pointer items-center gap-1.5 rounded-full px-4 text-[13px] font-semibold whitespace-nowrap glaze-focus ${PRESS_CLASS}`}
               style={{
-                backgroundColor: followingAll ? surfaceBg : theme.dark ? '#FFFFFF' : theme.ink,
-                color: followingAll ? theme.ink : theme.dark ? '#1B1F27' : '#FFFFFF',
+                backgroundColor: followingAll ? surfaceBg : theme.ink,
+                color: followingAll ? theme.ink : theme.onInk,
               }}
             >
               {followingAll ? <Check size={14} weight="bold" /> : <Plus size={14} weight="bold" />}
@@ -254,14 +254,10 @@ export function SocialHubBannerCard({
                 className="cursor-pointer rounded-full px-3 py-1 text-[12px] font-semibold transition-colors glaze-focus"
                 style={{
                   backgroundColor: active
-                    ? theme.dark
-                      ? '#FFFFFF'
-                      : theme.ink
+                    ? theme.ink
                     : surfaceBg,
                   color: active
-                    ? theme.dark
-                      ? '#1B1F27'
-                      : '#FFFFFF'
+                    ? theme.onInk
                     : theme.soft,
                 }}
               >
@@ -331,7 +327,7 @@ export function SocialHubBannerCard({
                     backgroundColor: isFollowed
                       ? theme.dark
                         ? 'rgba(255,255,255,0.18)'
-                        : 'rgba(255,255,255,0.85)'
+                        : glass(0.85)
                       : theme.dark
                         ? '#FFFFFF'
                         : palette[900],
@@ -339,9 +335,7 @@ export function SocialHubBannerCard({
                       ? theme.dark
                         ? '#FFFFFF'
                         : palette[900]
-                      : theme.dark
-                        ? '#1B1F27'
-                        : '#FFFFFF',
+                      : theme.onInk,
                   }}
                 >
                   {isFollowed ? <Check size={10} weight="bold" /> : <Plus size={10} weight="bold" />}
@@ -368,7 +362,7 @@ export function SocialHubBannerCard({
                   <span
                     className="inline-flex shrink-0 items-center gap-1.5 rounded-full px-2.5 py-0.5 text-[10.5px] font-semibold"
                     style={{
-                      backgroundColor: theme.dark ? 'rgba(255,255,255,0.14)' : 'rgba(255,255,255,0.82)',
+                      backgroundColor: theme.dark ? 'rgba(255,255,255,0.14)' : glass(0.82),
                       color: theme.dark ? '#FFFFFF' : (statusObj?.ink ?? palette[700]),
                     }}
                   >

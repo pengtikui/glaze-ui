@@ -13,7 +13,100 @@
   --radius-icon: 10px;
 }
 
-:root {
+/* Class-driven dark mode: add `.dark` to <html> (or any subtree); `.light` re-scopes back. */
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* Theme-aware color utilities: `bg-glaze-n25`, `text-glaze-n900`, `border-glaze-n100`,
+   `bg-glaze-sky-100`, `text-glaze-periwinkle-700`, `shadow-glaze-overlay` …
+   Every utility resolves to a CSS variable, so light/dark switching needs zero JS. */
+@theme inline {
+  --color-glaze-canvas: var(--glaze-canvas);
+  --color-glaze-n0: var(--glaze-n0);
+  --color-glaze-n25: var(--glaze-n25);
+  --color-glaze-n50: var(--glaze-n50);
+  --color-glaze-n100: var(--glaze-n100);
+  --color-glaze-n150: var(--glaze-n150);
+  --color-glaze-n300: var(--glaze-n300);
+  --color-glaze-n500: var(--glaze-n500);
+  --color-glaze-n600: var(--glaze-n600);
+  --color-glaze-n700: var(--glaze-n700);
+  --color-glaze-n900: var(--glaze-n900);
+  --color-glaze-inverse: var(--glaze-inverse);
+  --color-glaze-inverse-hover: var(--glaze-inverse-hover);
+  --color-glaze-on-inverse: var(--glaze-on-inverse);
+  --color-glaze-raised: var(--glaze-raised);
+  --color-glaze-track: var(--glaze-track);
+  --color-glaze-scrim: var(--glaze-scrim);
+  --color-glaze-sky-dark: var(--glaze-sky-dark);
+  --color-glaze-lilac-dark: var(--glaze-lilac-dark);
+  --color-glaze-aqua-dark: var(--glaze-aqua-dark);
+  --color-glaze-ink: var(--glaze-ink);
+  --color-glaze-sky-50: var(--glaze-sky-50);
+  --color-glaze-sky-100: var(--glaze-sky-100);
+  --color-glaze-sky-300: var(--glaze-sky-300);
+  --color-glaze-sky-500: var(--glaze-sky-500);
+  --color-glaze-sky-700: var(--glaze-sky-700);
+  --color-glaze-sky-900: var(--glaze-sky-900);
+  --color-glaze-mint-50: var(--glaze-mint-50);
+  --color-glaze-mint-100: var(--glaze-mint-100);
+  --color-glaze-mint-300: var(--glaze-mint-300);
+  --color-glaze-mint-500: var(--glaze-mint-500);
+  --color-glaze-mint-700: var(--glaze-mint-700);
+  --color-glaze-mint-900: var(--glaze-mint-900);
+  --color-glaze-peach-50: var(--glaze-peach-50);
+  --color-glaze-peach-100: var(--glaze-peach-100);
+  --color-glaze-peach-300: var(--glaze-peach-300);
+  --color-glaze-peach-500: var(--glaze-peach-500);
+  --color-glaze-peach-700: var(--glaze-peach-700);
+  --color-glaze-peach-900: var(--glaze-peach-900);
+  --color-glaze-lilac-50: var(--glaze-lilac-50);
+  --color-glaze-lilac-100: var(--glaze-lilac-100);
+  --color-glaze-lilac-300: var(--glaze-lilac-300);
+  --color-glaze-lilac-500: var(--glaze-lilac-500);
+  --color-glaze-lilac-700: var(--glaze-lilac-700);
+  --color-glaze-lilac-900: var(--glaze-lilac-900);
+  --color-glaze-rose-50: var(--glaze-rose-50);
+  --color-glaze-rose-100: var(--glaze-rose-100);
+  --color-glaze-rose-300: var(--glaze-rose-300);
+  --color-glaze-rose-500: var(--glaze-rose-500);
+  --color-glaze-rose-700: var(--glaze-rose-700);
+  --color-glaze-rose-900: var(--glaze-rose-900);
+  --color-glaze-lemon-50: var(--glaze-lemon-50);
+  --color-glaze-lemon-100: var(--glaze-lemon-100);
+  --color-glaze-lemon-300: var(--glaze-lemon-300);
+  --color-glaze-lemon-500: var(--glaze-lemon-500);
+  --color-glaze-lemon-700: var(--glaze-lemon-700);
+  --color-glaze-lemon-900: var(--glaze-lemon-900);
+  --color-glaze-aqua-50: var(--glaze-aqua-50);
+  --color-glaze-aqua-100: var(--glaze-aqua-100);
+  --color-glaze-aqua-300: var(--glaze-aqua-300);
+  --color-glaze-aqua-500: var(--glaze-aqua-500);
+  --color-glaze-aqua-700: var(--glaze-aqua-700);
+  --color-glaze-aqua-900: var(--glaze-aqua-900);
+  --color-glaze-periwinkle-50: var(--glaze-periwinkle-50);
+  --color-glaze-periwinkle-100: var(--glaze-periwinkle-100);
+  --color-glaze-periwinkle-300: var(--glaze-periwinkle-300);
+  --color-glaze-periwinkle-500: var(--glaze-periwinkle-500);
+  --color-glaze-periwinkle-700: var(--glaze-periwinkle-700);
+  --color-glaze-periwinkle-900: var(--glaze-periwinkle-900);
+  --color-glaze-coral-50: var(--glaze-coral-50);
+  --color-glaze-coral-100: var(--glaze-coral-100);
+  --color-glaze-coral-300: var(--glaze-coral-300);
+  --color-glaze-coral-500: var(--glaze-coral-500);
+  --color-glaze-coral-700: var(--glaze-coral-700);
+  --color-glaze-coral-900: var(--glaze-coral-900);
+
+  --shadow-glaze-subtle: var(--glaze-shadow-subtle);
+  --shadow-glaze-overlay: var(--glaze-shadow-overlay);
+  --shadow-glaze-modal: var(--glaze-shadow-modal);
+}
+
+/* Light values. `.glaze-on-dark` re-applies the light scales inside surfaces that stay
+   deep in both themes (dark tiles, code blocks, chat bubbles), so everything designed
+   to sit on a dark fill keeps rendering exactly as it does in light mode. */
+:root,
+.light,
+.glaze-on-dark {
   /* Neutrals */
   --glaze-canvas: #F2F4F8;
   --glaze-n0: #FFFFFF;
@@ -99,9 +192,27 @@
   --glaze-coral-700: #A6360F;
   --glaze-coral-900: #5E1E0A;
 
-  /* Elevation */
-  --glaze-shadow-subtle: 0 1px 2px rgba(16, 24, 40, 0.08);
-  --glaze-shadow-overlay: 0 10px 28px rgba(18, 58, 92, 0.1), 0 1px 4px rgba(18, 58, 92, 0.05);
+  /* Semantic surfaces
+     inverse    — highest-contrast fill (primary Button, Tooltip, checked Checkbox); flips with the theme
+     raised     — sliding thumbs / active pills sitting on an n50 track
+     track      — progress / meter rails on white tiles
+     scrim      — Dialog / Drawer backdrop (never blurred)
+     glass-k    — multiplier for translucent white "glass" blocks on pastel tiles */
+  --glaze-inverse: #1B1F27;
+  --glaze-inverse-hover: #2B313D;
+  --glaze-on-inverse: #FFFFFF;
+  --glaze-raised: #FFFFFF;
+  --glaze-track: #ECECF4;
+  --glaze-scrim: rgba(27, 31, 39, 0.38);
+  --glaze-glass-k: 1;
+
+  /* Elevated neutrals — floating overlays re-map n0…n300 to these (identical in light) */
+  --glaze-e0: #FFFFFF;
+  --glaze-e25: #F6F7F9;
+  --glaze-e50: #F2F3F5;
+  --glaze-e100: #E8EBF0;
+  --glaze-e150: #EEF0F3;
+  --glaze-e300: #CDD3DD;
 
   /* Motion Tiers (CSS-first, GPU-composited) */
   --glaze-dur-exit: 120ms;
@@ -115,10 +226,182 @@
   --glaze-ease-standard: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
+:root,
+.light {
+  color-scheme: light;
+
+  /* Deep accent tiles (white ink in both themes; not reset by .glaze-on-dark) */
+  --glaze-sky-dark: #123A5C;
+  --glaze-lilac-dark: #42104A;
+  --glaze-aqua-dark: #0B3D38;
+  --glaze-ink: #1B1F27;
+
+  /* Elevation */
+  --glaze-shadow-subtle: 0 1px 2px rgba(16, 24, 40, 0.08);
+  --glaze-shadow-overlay: 0 10px 28px rgba(18, 58, 92, 0.1), 0 1px 4px rgba(18, 58, 92, 0.05);
+  --glaze-shadow-modal: 0 24px 64px rgba(18, 58, 92, 0.18);
+  --glaze-shadow-toast: 0 12px 32px rgba(18, 58, 92, 0.11), 0 2px 6px rgba(18, 58, 92, 0.05);
+}
+
+.glaze-on-dark {
+  color-scheme: dark;
+}
+
+/* ================================================================
+   Dark Theme — 「夜釉」
+   · Canvas is the deepest layer; tiles sit one step above it, so hierarchy
+     still comes from surface contrast alone (no borders, no shadows).
+   · Neutrals mirror: n0 = tile surface … n900 = body text.
+   · Hue scales mirror: 50/100/300 become low-chroma deep tints (surfaces),
+     500 keeps the brand accent, 700/900 become the pastel inks.
+     `bg 100 + text 700` and `bg 50 + text 900` pairs therefore work unchanged.
+   · Floating overlays use the elevated neutral set (--glaze-e*).
+   ================================================================ */
+.dark {
+  color-scheme: dark;
+
+  /* Neutrals */
+  --glaze-canvas: #0D0F13;
+  --glaze-n0: #181B21;
+  --glaze-n25: #20242C;
+  --glaze-n50: #262A33;
+  --glaze-n100: #2F3540;
+  --glaze-n150: #292E37;
+  --glaze-n300: #444B58;
+  --glaze-n500: #7A8292;
+  --glaze-n600: #959CAB;
+  --glaze-n700: #A9B0BD;
+  --glaze-n900: #EDEFF3;
+
+  /* Sky */
+  --glaze-sky-50: #162431;
+  --glaze-sky-100: #1D3246;
+  --glaze-sky-300: #365E82;
+  --glaze-sky-500: #4A9BD8;
+  --glaze-sky-700: #A9D6F3;
+  --glaze-sky-900: #DDF0FB;
+
+  /* Mint */
+  --glaze-mint-50: #192717;
+  --glaze-mint-100: #21371E;
+  --glaze-mint-300: #3A6834;
+  --glaze-mint-500: #49A851;
+  --glaze-mint-700: #B2DE9F;
+  --glaze-mint-900: #E2F5DA;
+
+  /* Peach */
+  --glaze-peach-50: #2F1E15;
+  --glaze-peach-100: #42291B;
+  --glaze-peach-300: #814C21;
+  --glaze-peach-500: #E3A33B;
+  --glaze-peach-700: #F5C995;
+  --glaze-peach-900: #FBEBD4;
+
+  /* Lilac */
+  --glaze-lilac-50: #2B1D2D;
+  --glaze-lilac-100: #3D2740;
+  --glaze-lilac-300: #754779;
+  --glaze-lilac-500: #A970D6;
+  --glaze-lilac-700: #DDB4E2;
+  --glaze-lilac-900: #F4E3F6;
+
+  /* Rose */
+  --glaze-rose-50: #321B20;
+  --glaze-rose-100: #46252C;
+  --glaze-rose-300: #87424F;
+  --glaze-rose-500: #E0607E;
+  --glaze-rose-700: #F2AEBE;
+  --glaze-rose-900: #FBE3E8;
+
+  /* Lemon */
+  --glaze-lemon-50: #272313;
+  --glaze-lemon-100: #373018;
+  --glaze-lemon-300: #6A5A1E;
+  --glaze-lemon-500: #D4B21E;
+  --glaze-lemon-700: #F2DE7C;
+  --glaze-lemon-900: #FBF3C9;
+
+  /* Aqua */
+  --glaze-aqua-50: #172624;
+  --glaze-aqua-100: #1D3632;
+  --glaze-aqua-300: #2D6660;
+  --glaze-aqua-500: #2FA79B;
+  --glaze-aqua-700: #93DAD3;
+  --glaze-aqua-900: #D5F2EF;
+
+  /* Periwinkle */
+  --glaze-periwinkle-50: #1D2134;
+  --glaze-periwinkle-100: #282E4B;
+  --glaze-periwinkle-300: #4D558F;
+  --glaze-periwinkle-500: #7B80EA;
+  --glaze-periwinkle-700: #B5BAF6;
+  --glaze-periwinkle-900: #E4E6FD;
+
+  /* Coral */
+  --glaze-coral-50: #321C16;
+  --glaze-coral-100: #47261D;
+  --glaze-coral-300: #874632;
+  --glaze-coral-500: #E5603B;
+  --glaze-coral-700: #F7B39C;
+  --glaze-coral-900: #FDE5DC;
+
+  /* Semantic surfaces */
+  --glaze-inverse: #EDEFF3;
+  --glaze-inverse-hover: #FFFFFF;
+  --glaze-on-inverse: #14171C;
+  --glaze-raised: #3D4350;
+  --glaze-track: #2A2F3A;
+  --glaze-scrim: rgba(0, 0, 0, 0.62);
+  --glaze-glass-k: 0.12;
+
+  /* Deep accent tiles */
+  --glaze-sky-dark: #15446B;
+  --glaze-lilac-dark: #4E1757;
+  --glaze-aqua-dark: #0E4943;
+  --glaze-ink: #2B303B;
+
+  /* Elevated neutrals */
+  --glaze-e0: #20242C;
+  --glaze-e25: #282D36;
+  --glaze-e50: #2D323C;
+  --glaze-e100: #383E4A;
+  --glaze-e150: #30353F;
+  --glaze-e300: #4D5564;
+
+  /* Elevation */
+  --glaze-shadow-subtle: 0 1px 2px rgba(0, 0, 0, 0.4);
+  --glaze-shadow-overlay: 0 12px 32px rgba(0, 0, 0, 0.5), 0 1px 4px rgba(0, 0, 0, 0.35);
+  --glaze-shadow-modal: 0 24px 64px rgba(0, 0, 0, 0.6);
+  --glaze-shadow-toast: 0 12px 32px rgba(0, 0, 0, 0.5), 0 2px 6px rgba(0, 0, 0, 0.35);
+}
+
+/* Floating overlays (Menu, Popover, Select, Dialog, Drawer, Toast …) live on the
+   elevated neutral set. In light mode e* === n*, so this is a no-op there. */
+.glaze-elevated,
+.glaze-popup,
+.glaze-dialog-popup,
+.glaze-drawer-popup,
+.glaze-toast-root,
+.glaze-toast-anchored-root {
+  --glaze-n0: var(--glaze-e0);
+  --glaze-n25: var(--glaze-e25);
+  --glaze-n50: var(--glaze-e50);
+  --glaze-n100: var(--glaze-e100);
+  --glaze-n150: var(--glaze-e150);
+  --glaze-n300: var(--glaze-e300);
+}
+
+/* Translucent white "glass" block for pastel tiles: `glaze-glass-68` = 68% white in
+   light mode, automatically thinned to a faint highlight on deep tints in dark mode. */
+@utility glaze-glass-* {
+  background-color: rgb(255 255 255 / calc(--value(integer) * 1% * var(--glaze-glass-k, 1)));
+}
+
 *,
 *::before,
 *::after {
   box-sizing: border-box;
+  --tw-ring-offset-color: var(--glaze-n0);
 }
 
 html,
@@ -254,7 +537,7 @@ body {
 }
 
 .animate-glaze-shimmer {
-  background: linear-gradient(90deg, #5B6170 0%, #7B80EA 45%, #5B6170 90%);
+  background: linear-gradient(90deg, var(--glaze-n700) 0%, var(--glaze-periwinkle-500) 45%, var(--glaze-n700) 90%);
   background-size: 200% auto;
   background-clip: text;
   -webkit-background-clip: text;
@@ -484,10 +767,10 @@ body {
   width: 100%;
   box-sizing: border-box;
   border-radius: var(--radius-overlay, 20px);
-  border: 1px solid rgba(232, 235, 240, 0.95);
-  background: #FFFFFF;
+  border: 1px solid var(--glaze-n100);
+  background: var(--glaze-n0);
   padding: 14px 16px;
-  box-shadow: 0 12px 32px rgba(18, 58, 92, 0.11), 0 2px 6px rgba(18, 58, 92, 0.05);
+  box-shadow: var(--glaze-shadow-toast);
   z-index: calc(1000 - var(--toast-index));
   transform-origin: bottom center;
   height: var(--height);
@@ -665,10 +948,10 @@ body {
   position: relative;
   box-sizing: border-box;
   border-radius: var(--radius-inner, 18px);
-  border: 1px solid rgba(232, 235, 240, 0.95);
-  background: #FFFFFF;
+  border: 1px solid var(--glaze-n100);
+  background: var(--glaze-n0);
   padding: 9px 13px;
-  box-shadow: 0 10px 28px rgba(18, 58, 92, 0.12), 0 2px 6px rgba(18, 58, 92, 0.05);
+  box-shadow: var(--glaze-shadow-overlay);
   transform-origin: var(--transform-origin);
   will-change: transform, opacity;
   transition:
@@ -712,10 +995,10 @@ body {
   --xy-node-border: none;
   --xy-node-boxshadow-hover: none;
   --xy-node-boxshadow-selected: none;
-  --xy-edge-stroke: #B8C0CE;
+  --xy-edge-stroke: var(--glaze-n300);
   --xy-edge-stroke-selected: var(--glaze-periwinkle-500);
-  --xy-minimap-background-color: #FFFFFF;
-  --xy-minimap-mask-background-color: rgba(242, 244, 248, 0.72);
+  --xy-minimap-background-color: var(--glaze-n0);
+  --xy-minimap-mask-background-color: color-mix(in srgb, var(--glaze-canvas) 72%, transparent);
   --xy-attribution-background-color: transparent;
 }
 
@@ -736,7 +1019,7 @@ body {
 }
 
 .glaze-topology .react-flow__handle {
-  border: 2px solid #FFFFFF;
+  border: 2px solid var(--glaze-n0);
   transition: opacity 150ms ease, transform 150ms ease;
 }
 

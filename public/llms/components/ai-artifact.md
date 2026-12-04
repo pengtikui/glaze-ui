@@ -132,10 +132,10 @@ export function AiArtifact({
 
   return (
     <div
-      className={cn('flex w-full flex-col overflow-hidden rounded-tile bg-white', className)}
+      className={cn('flex w-full flex-col overflow-hidden rounded-tile bg-glaze-n0', className)}
       {...props}
     >
-      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#EEF0F3] px-4 py-3">
+      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-glaze-n150 px-4 py-3">
         <div className="flex min-w-0 items-center gap-2.5">
           <span
             className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-icon"
@@ -145,7 +145,7 @@ export function AiArtifact({
           </span>
           <div className="min-w-0">
             <div className="flex items-center gap-2">
-              <span className="truncate font-glaze-display text-[14px] font-extrabold text-[#1B1F27]">
+              <span className="truncate font-glaze-display text-[14px] font-extrabold text-glaze-n900">
                 {title}
               </span>
               {badge && (
@@ -157,7 +157,7 @@ export function AiArtifact({
                 </span>
               )}
             </div>
-            {subtitle && <div className="truncate text-[11.5px] text-[#6B7280]">{subtitle}</div>}
+            {subtitle && <div className="truncate text-[11.5px] text-glaze-n600">{subtitle}</div>}
           </div>
         </div>
 
@@ -178,7 +178,7 @@ export function AiArtifact({
               type="button"
               onClick={handleCopy}
               className={cn(
-                'inline-flex h-8 cursor-pointer items-center gap-1 rounded-full bg-[#F2F3F5] px-3 text-[12px] font-semibold text-[#1B1F27] hover:bg-[#E8EBF0]',
+                'inline-flex h-8 cursor-pointer items-center gap-1 rounded-full bg-glaze-n50 px-3 text-[12px] font-semibold text-glaze-n900 hover:bg-glaze-n100',
                 PRESS_CLASS,
               )}
             >
@@ -253,8 +253,8 @@ export function AiFileTree({
           className={cn(
             'flex w-full cursor-pointer items-center justify-between gap-2 rounded-icon py-1.5 pr-2.5 text-left text-[12.5px] transition-colors outline-none',
             isSelected
-              ? 'bg-[#E4E6FD] font-bold text-[#262B7A]'
-              : 'font-medium text-[#1B1F27] hover:bg-white',
+              ? 'bg-glaze-periwinkle-100 font-bold text-glaze-periwinkle-900'
+              : 'font-medium text-glaze-n900 hover:bg-glaze-n0',
           )}
         >
           <span className="flex min-w-0 items-center gap-1.5">
@@ -264,20 +264,20 @@ export function AiFileTree({
                   size={11}
                   weight="bold"
                   className={cn(
-                    'shrink-0 text-[#8A90A0] transition-transform duration-150',
+                    'shrink-0 text-glaze-n500 transition-transform duration-150',
                     isOpen && 'rotate-90',
                   )}
                 />
                 {isOpen ? (
-                  <FolderOpen size={14} weight="duotone" className="shrink-0 text-[#4A9BD8]" />
+                  <FolderOpen size={14} weight="duotone" className="shrink-0 text-glaze-sky-500" />
                 ) : (
-                  <Folder size={14} weight="duotone" className="shrink-0 text-[#4A9BD8]" />
+                  <Folder size={14} weight="duotone" className="shrink-0 text-glaze-sky-500" />
                 )}
               </>
             ) : (
               <>
                 <span className="w-[11px] shrink-0" />
-                <FileCode size={14} weight="duotone" className="shrink-0 text-[#7B80EA]" />
+                <FileCode size={14} weight="duotone" className="shrink-0 text-glaze-periwinkle-500" />
               </>
             )}
             <span className="truncate font-glaze-mono">{node.name}</span>
@@ -298,7 +298,7 @@ export function AiFileTree({
 
   return (
     <div
-      className={cn('flex w-full flex-col gap-0.5 rounded-inner bg-[#F6F7F9] p-2', className)}
+      className={cn('flex w-full flex-col gap-0.5 rounded-inner bg-glaze-n25 p-2', className)}
       {...props}
     >
       {nodes.map((n) => renderNode(n, 0))}
@@ -323,17 +323,17 @@ export function AiCheckpoint({
 }: AiCheckpointProps) {
   return (
     <div className={cn('flex w-full items-center gap-3 py-1', className)} {...props}>
-      <span className="h-px flex-1 bg-[#E8EBF0]" />
-      <div className="flex items-center gap-2 rounded-full bg-[#F6F7F9] py-1 pr-2 pl-3 text-[11.5px] font-semibold text-[#5B6170]">
-        <FlagBanner size={13} weight="duotone" className="text-[#4A4FB8]" />
+      <span className="h-px flex-1 bg-glaze-n100" />
+      <div className="flex items-center gap-2 rounded-full bg-glaze-n25 py-1 pr-2 pl-3 text-[11.5px] font-semibold text-glaze-n700">
+        <FlagBanner size={13} weight="duotone" className="text-glaze-periwinkle-700" />
         <span>{label}</span>
-        {timestamp && <span className="font-glaze-mono text-[10.5px] text-[#8A90A0]">{timestamp}</span>}
+        {timestamp && <span className="font-glaze-mono text-[10.5px] text-glaze-n500">{timestamp}</span>}
         {onRestore && (
           <button
             type="button"
             onClick={onRestore}
             className={cn(
-              'ml-1 inline-flex cursor-pointer items-center gap-1 rounded-full bg-white px-2.5 py-0.5 text-[11px] font-bold text-[#123A5C] hover:bg-[#E4E6FD] hover:text-[#262B7A]',
+              'ml-1 inline-flex cursor-pointer items-center gap-1 rounded-full bg-glaze-n0 px-2.5 py-0.5 text-[11px] font-bold text-glaze-sky-900 hover:bg-glaze-periwinkle-100 hover:text-glaze-periwinkle-900',
               PRESS_CLASS,
             )}
           >
@@ -342,7 +342,7 @@ export function AiCheckpoint({
           </button>
         )}
       </div>
-      <span className="h-px flex-1 bg-[#E8EBF0]" />
+      <span className="h-px flex-1 bg-glaze-n100" />
     </div>
   )
 }

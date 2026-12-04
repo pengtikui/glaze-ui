@@ -16,5 +16,6 @@ Read [AGENTS.md](./AGENTS.md) for the complete architecture, strict design rules
 1. **Source of truth**: All publishable artifacts live in `registry/glaze/{styles,lib,ui,cards,blocks,pages}/`. Never duplicate registry code inside `src/`.
 2. **Direct imports**: Always import from `@/components/ui/<slug>`, `@/components/cards/<slug>`, `@/components/blocks/<slug>`, `@/lib/tokens`, `@/lib/motion` (never barrel imports inside `registry/`).
 3. **Base UI v1.9 only**: Never use Radix `asChild`; use Base UI `render` prop or Glaze's `trigger` prop.
-4. **Glaze aesthetics**: `#F2F4F8` canvas, borderless & shadowless `<Tile>` cards, `rounded-full` `44px` single-line controls, no `backdrop-blur` on modal/drawer backdrops.
-5. **Standalone previews**: `/view/cards/:slug`, `/view/blocks/:slug`, and `/view/pages/:slug` render outside the docs site layout shell.
+4. **Glaze aesthetics**: `bg-glaze-canvas` canvas (`#F2F4F8` light / `#0D0F13` dark), borderless & shadowless `<Tile>` cards, `rounded-full` `44px` single-line controls, no `backdrop-blur` on modal/drawer backdrops.
+5. **Dark mode**: Class-driven (`.dark` on `<html>`, controller in `@/lib/theme`, `<ThemeToggle />`). Never hard-code hex or `bg-white` in class names — use token utilities (`bg-glaze-n25`, `text-glaze-n900`, `bg-glaze-sky-100`, `bg-glaze-inverse text-glaze-on-inverse`, `bg-glaze-raised`, `bg-glaze-scrim`) or `var(--glaze-*)`. Surfaces that stay dark in both themes get `glaze-on-dark`; glass on pastel tiles uses `glass()` / `glaze-glass-NN`. See AGENTS.md §3.5.
+6. **Standalone previews**: `/view/cards/:slug`, `/view/blocks/:slug`, and `/view/pages/:slug` render outside the docs site layout shell.

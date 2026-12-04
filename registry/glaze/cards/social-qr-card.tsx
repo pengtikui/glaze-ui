@@ -3,7 +3,7 @@ import { Check, Copy } from '@phosphor-icons/react'
 import { Tile } from '@/components/ui/tile'
 import { PRESS_CLASS } from '@/lib/motion'
 import { getSocialPlatform, SocialPlatformBadge, type SocialPlatformId } from '@/lib/social'
-import { TILE_THEMES, type TileTone } from '@/lib/tokens'
+import { TILE_THEMES, type TileTone, glass } from '@/lib/tokens'
 
 function buildMatrix(seed: string): boolean[][] {
   let h = 2166136261
@@ -71,9 +71,9 @@ export function SocialQrCard({
   const qrDotColor = theme.dark ? '#1B1F27' : theme.ink
   const btnBg = theme.dark
     ? 'rgba(255,255,255,0.16)'
-    : theme.bg === '#FFFFFF'
-      ? '#F2F3F5'
-      : 'rgba(255,255,255,0.72)'
+    : theme.id === 'white'
+      ? 'var(--glaze-n50)'
+      : glass(0.72)
 
   const handleCopy = () => {
     navigator.clipboard?.writeText(handle).catch(() => {})
@@ -106,7 +106,8 @@ export function SocialQrCard({
 
       <div className="flex items-center gap-3.5">
         <div
-          className="flex h-20 w-20 shrink-0 items-center justify-center rounded-inner p-2"
+          // QR codes need a white plate with dark modules in both themes.
+          className="light flex h-20 w-20 shrink-0 items-center justify-center rounded-inner p-2"
           style={{ backgroundColor: qrPlateBg }}
         >
           {qrImageSrc ? (

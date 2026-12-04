@@ -106,10 +106,10 @@ export function AuthLoginBlock({
       >
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div>
-            <h3 className="m-0 font-glaze-display text-[22px] font-extrabold text-[#123A5C]">
+            <h3 className="m-0 font-glaze-display text-[22px] font-extrabold text-glaze-sky-900">
               账号登录
             </h3>
-            <p className="m-0 mt-1 text-[13px] text-[#6B7280]">
+            <p className="m-0 mt-1 text-[13px] text-glaze-n600">
               支持密码与 2FA 一次性口令两种认证方式
             </p>
           </div>
@@ -178,7 +178,7 @@ export function AuthLoginBlock({
           ) : (
             <div className="flex flex-col gap-2">
               <div className="flex items-center justify-between">
-                <span className="text-[13px] font-semibold text-[#1B1F27]">
+                <span className="text-[13px] font-semibold text-glaze-n900">
                   6 位动态验证码
                 </span>
                 <button
@@ -187,7 +187,7 @@ export function AuthLoginBlock({
                     setOtpValue('248910')
                     toast({ title: '已填入演示验证码 248910', status: 'info' })
                   }}
-                  className="cursor-pointer border-0 bg-transparent p-0 text-[12px] font-semibold text-[#4A4FB8] hover:underline"
+                  className="cursor-pointer border-0 bg-transparent p-0 text-[12px] font-semibold text-glaze-periwinkle-700 hover:underline"
                 >
                   获取 / 填入示例口令
                 </button>
@@ -205,7 +205,7 @@ export function AuthLoginBlock({
             <button
               type="button"
               onClick={() => toast({ title: '重置链接已发送至邮箱', status: 'info' })}
-              className="cursor-pointer border-0 bg-transparent p-0 text-[13px] font-semibold text-[#4A4FB8] hover:underline"
+              className="cursor-pointer border-0 bg-transparent p-0 text-[13px] font-semibold text-glaze-periwinkle-700 hover:underline"
             >
               忘记密码？
             </button>

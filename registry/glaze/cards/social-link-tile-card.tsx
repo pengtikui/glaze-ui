@@ -2,7 +2,7 @@ import * as React from 'react'
 import { ArrowUpRight } from '@phosphor-icons/react'
 import { Tile } from '@/components/ui/tile'
 import { getSocialPlatform, SocialPlatformBadge, type SocialPlatformId } from '@/lib/social'
-import { TILE_THEMES, type TileTone } from '@/lib/tokens'
+import { TILE_THEMES, type TileTone, glass } from '@/lib/tokens'
 
 export interface SocialLinkTileCardProps {
   /** 社交平台预设（支持 65 个国内外主流平台），自动匹配品牌徽章与水印装饰 */
@@ -62,9 +62,9 @@ export function SocialLinkTileCard({
           style={{
             backgroundColor: theme.dark
               ? 'rgba(255,255,255,0.14)'
-              : theme.bg === '#FFFFFF'
-                ? '#F2F3F5'
-                : 'rgba(255,255,255,0.72)',
+              : theme.id === 'white'
+                ? 'var(--glaze-n50)'
+                : glass(0.72),
             color: theme.ink,
           }}
         >
@@ -88,9 +88,9 @@ export function SocialLinkTileCard({
             style={{
               backgroundColor: theme.dark
                 ? 'rgba(255,255,255,0.16)'
-                : theme.bg === '#FFFFFF'
-                  ? '#F6F7F9'
-                  : 'rgba(255,255,255,0.78)',
+                : theme.id === 'white'
+                  ? 'var(--glaze-n25)'
+                  : glass(0.78),
               color: theme.ink,
             }}
           >

@@ -118,6 +118,8 @@ export const Tile = React.forwardRef<HTMLDivElement, TileProps>(
             padding === 'default' && 'p-6',
             padding === 'compact' && 'p-5',
             padding === 'none' && 'p-0',
+            // Deep tiles stay dark in both themes: keep their content on the light scales.
+            theme.dark && 'glaze-on-dark',
             (interactive || Boolean(href)) &&
               'cursor-pointer transition-[translate,filter] duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-0.5 hover:brightness-[0.985]',
             className,

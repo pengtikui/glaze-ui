@@ -1,6 +1,6 @@
 import { Tile } from '@/components/ui/tile'
 import { getSocialPlatform, SocialPlatformBadge, type SocialPlatformId } from '@/lib/social'
-import { SEMANTIC_TOKENS, TILE_THEMES, type Hue, type Status, type TileTone } from '@/lib/tokens'
+import { SEMANTIC_TOKENS, TILE_THEMES, type Hue, type Status, type TileTone, glass } from '@/lib/tokens'
 
 export interface SocialPlatformRowItem {
   id: string
@@ -44,9 +44,9 @@ export function SocialPlatformRowCard({
 
   const cellBg = theme.dark
     ? 'rgba(255,255,255,0.1)'
-    : theme.bg === '#FFFFFF'
-      ? '#F6F7F9'
-      : 'rgba(255,255,255,0.68)'
+    : theme.id === 'white'
+      ? 'var(--glaze-n25)'
+      : glass(0.68)
 
   return (
     <Tile size="w" tone={tone} className="justify-between gap-4">

@@ -13,6 +13,7 @@ npx shadcn@latest add @glaze/field
 - **Exports**: `Field`, `FieldLabel`, `FieldDescription`, `FieldError`, `FieldControl`
 - **Base UI Primitive**: `@base-ui/react/field` ([Base UI Docs](https://base-ui.com/react/components/field))
 - **NPM Dependencies**: `@base-ui/react`, `cn`
+- **Registry Dependencies**: `@glaze/style`
 
 ## API Reference
 
@@ -70,7 +71,7 @@ export function FieldLabel({
 }: React.ComponentPropsWithoutRef<typeof BaseField.Label>) {
   return (
     <BaseField.Label
-      className={cn('text-[13px] font-semibold text-[#1B1F27]', className)}
+      className={cn('text-[13px] font-semibold text-glaze-n900', className)}
       {...props}
     />
   )
@@ -82,7 +83,7 @@ export function FieldDescription({
 }: React.ComponentPropsWithoutRef<typeof BaseField.Description>) {
   return (
     <BaseField.Description
-      className={cn('text-[12px] text-[#6B7280]', className)}
+      className={cn('text-[12px] text-glaze-n600', className)}
       {...props}
     />
   )
@@ -94,7 +95,7 @@ export function FieldError({
 }: React.ComponentPropsWithoutRef<typeof BaseField.Error>) {
   return (
     <BaseField.Error
-      className={cn('text-[12px] font-medium text-[#A6360F]', className)}
+      className={cn('text-[12px] font-medium text-glaze-coral-700', className)}
       {...props}
     />
   )

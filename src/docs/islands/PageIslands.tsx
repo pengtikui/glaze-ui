@@ -50,13 +50,13 @@ export function AiEndpointsIsland() {
           href={ep.href}
           target="_blank"
           rel="noopener noreferrer"
-          className="flex items-center justify-between gap-2 rounded-[18px] bg-white px-4 py-3.5 no-underline transition-transform hover:-translate-y-0.5"
+          className="flex items-center justify-between gap-2 rounded-[18px] bg-glaze-n0 px-4 py-3.5 no-underline transition-transform hover:-translate-y-0.5"
         >
-          <span className="inline-flex items-center gap-2 font-glaze-mono text-[13px] font-bold text-[#123A5C]">
-            <FileText size={15} className="text-[#7B80EA]" />
+          <span className="inline-flex items-center gap-2 font-glaze-mono text-[13px] font-bold text-glaze-sky-900">
+            <FileText size={15} className="text-glaze-periwinkle-500" />
             {ep.title}
           </span>
-          <span className="inline-flex items-center gap-1 rounded-full bg-[#F3F4FE] px-2.5 py-0.5 text-[11px] font-semibold text-[#4A4FB8]">
+          <span className="inline-flex items-center gap-1 rounded-full bg-glaze-periwinkle-50 px-2.5 py-0.5 text-[11px] font-semibold text-glaze-periwinkle-700">
             {ep.tag}
             <ArrowSquareOut size={12} />
           </span>
@@ -75,10 +75,10 @@ export function ComponentsIndexIsland() {
       <div className="flex flex-col gap-9">
         <header className="flex flex-wrap items-end justify-between gap-4">
           <div className="flex flex-col gap-1">
-            <h1 className="m-0 font-glaze-display text-[34px] leading-10 font-extrabold tracking-[-0.02em] text-[#123A5C]">
+            <h1 className="m-0 font-glaze-display text-[34px] leading-10 font-extrabold tracking-[-0.02em] text-glaze-sky-900">
               组件
             </h1>
-            <span className="text-[14px] text-[#6B7280]">{COMPONENTS_LIST.length} 个基础组件与图表</span>
+            <span className="text-[14px] text-glaze-n600">{COMPONENTS_LIST.length} 个基础组件与图表</span>
           </div>
           <div className="w-full sm:w-68">
             <Input
@@ -104,11 +104,11 @@ export function ComponentsIndexIsland() {
 
           return (
             <section key={cat.id} id={`cat-${cat.id}`} className="flex flex-col gap-3">
-              <div className="flex items-baseline justify-between border-b border-[#E5E8EE] pb-2">
-                <h2 className="m-0 font-glaze-display text-[18px] font-extrabold text-[#1B1F27]">
+              <div className="flex items-baseline justify-between border-b border-glaze-n100 pb-2">
+                <h2 className="m-0 font-glaze-display text-[18px] font-extrabold text-glaze-n900">
                   {cat.title}
                 </h2>
-                <span className="text-[12px] font-semibold text-[#8A90A0]">{items.length}</span>
+                <span className="text-[12px] font-semibold text-glaze-n500">{items.length}</span>
               </div>
 
               <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2">
@@ -116,21 +116,21 @@ export function ComponentsIndexIsland() {
                   <a
                     key={c.slug}
                     href={`/docs/components/${c.slug}`}
-                    className="group flex items-center justify-between gap-3 rounded-[18px] bg-white px-4 py-3.5 no-underline transition-transform hover:-translate-y-0.5"
+                    className="group flex items-center justify-between gap-3 rounded-[18px] bg-glaze-n0 px-4 py-3.5 no-underline transition-transform hover:-translate-y-0.5"
                   >
                     <div className="flex min-w-0 items-baseline gap-2">
-                      <span className="font-glaze-display text-[15px] font-extrabold text-[#123A5C] group-hover:text-[#4A4FB8]">
+                      <span className="font-glaze-display text-[15px] font-extrabold text-glaze-sky-900 group-hover:text-glaze-periwinkle-700">
                         {c.title}
                       </span>
-                      <span className="truncate text-[12px] text-[#6B7280]">{c.cnTitle}</span>
+                      <span className="truncate text-[12px] text-glaze-n600">{c.cnTitle}</span>
                     </div>
                     <div className="flex shrink-0 items-center gap-2">
-                      <code className="hidden rounded bg-[#F6F7F9] px-1.5 py-0.5 font-glaze-mono text-[11px] text-[#6B7280] sm:inline">
+                      <code className="hidden rounded bg-glaze-n25 px-1.5 py-0.5 font-glaze-mono text-[11px] text-glaze-n600 sm:inline">
                         @{c.slug}
                       </code>
                       <ArrowRight
                         size={14}
-                        className="text-[#8A90A0] transition-transform group-hover:translate-x-0.5 group-hover:text-[#4A4FB8]"
+                        className="text-glaze-n500 transition-transform group-hover:translate-x-0.5 group-hover:text-glaze-periwinkle-700"
                       />
                     </div>
                   </a>
@@ -166,9 +166,9 @@ function CopyMarkdownButtonInner({ slug, variant = 'pill' }: { slug: string; var
       <button
         type="button"
         onClick={handleCopyMarkdown}
-        className="flex cursor-pointer items-center gap-1.5 py-1 text-left text-[12px] font-medium text-[#5B6170] hover:text-[#123A5C]"
+        className="flex cursor-pointer items-center gap-1.5 py-1 text-left text-[12px] font-medium text-glaze-n700 hover:text-glaze-sky-900"
       >
-        {copiedMd ? <Check size={13} className="text-[#2F6B28]" /> : <Copy size={13} />}
+        {copiedMd ? <Check size={13} className="text-glaze-mint-700" /> : <Copy size={13} />}
         <span>{copiedMd ? '已复制 MD' : '复制 Markdown'}</span>
       </button>
     )
@@ -178,9 +178,9 @@ function CopyMarkdownButtonInner({ slug, variant = 'pill' }: { slug: string; var
     <button
       type="button"
       onClick={handleCopyMarkdown}
-      className="inline-flex cursor-pointer items-center gap-1.5 rounded-full bg-white px-3 py-1 text-[12px] font-semibold text-[#1B1F27] transition-colors hover:bg-[#E8EBF0]"
+      className="inline-flex cursor-pointer items-center gap-1.5 rounded-full bg-glaze-n0 px-3 py-1 text-[12px] font-semibold text-glaze-n900 transition-colors hover:bg-glaze-n100"
     >
-      {copiedMd ? <Check size={13} weight="bold" className="text-[#2F6B28]" /> : <Copy size={13} />}
+      {copiedMd ? <Check size={13} weight="bold" className="text-glaze-mint-700" /> : <Copy size={13} />}
       <span>Markdown</span>
     </button>
   )

@@ -29,11 +29,11 @@ export function DeviceControlStripCard({
               key={d.id}
               className="flex flex-col justify-between gap-3 rounded-inner p-3 transition-colors duration-200"
               style={{
-                backgroundColor: on ? HUE_PALETTES[d.hue][50] : '#F6F7F9',
+                backgroundColor: on ? HUE_PALETTES[d.hue][50] : 'var(--glaze-n25)',
               }}
             >
               <div className="flex items-center justify-between gap-2">
-                <span className="truncate text-[13px] font-bold text-[#1B1F27]">{d.name}</span>
+                <span className="truncate text-[13px] font-bold text-glaze-n900">{d.name}</span>
                 <Switch
                   size="sm"
                   hue={d.hue}
@@ -41,7 +41,7 @@ export function DeviceControlStripCard({
                   onCheckedChange={(v) => setState((prev) => ({ ...prev, [d.id]: v }))}
                 />
               </div>
-              <span className="truncate text-[11px] text-[#6B7280]">{on ? d.sub : '已关闭'}</span>
+              <span className="truncate text-[11px] text-glaze-n600">{on ? d.sub : '已关闭'}</span>
             </div>
           )
         })}

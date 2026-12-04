@@ -91,13 +91,13 @@ function DialogNestedDemo() {
       footer={<DialogClose render={<Button variant="secondary">完成</Button>} />}
     >
       <div className="flex flex-col gap-4">
-        <p className="m-0 text-[13px] leading-relaxed text-[#5B6170]">
+        <p className="m-0 text-[13px] leading-relaxed text-glaze-n700">
           调整完灰度权重后，可直接在此唤起子级弹窗进行敏感操作确认，Esc 键会按层级依次关闭。
         </p>
-        <div className="flex items-center justify-between rounded-[16px] bg-[#F6F7F9] p-3.5">
+        <div className="flex items-center justify-between rounded-[16px] bg-glaze-n25 p-3.5">
           <div className="flex flex-col">
             <span className="text-[13px] font-bold">清理全部边缘缓存</span>
-            <span className="text-[12px] text-[#6B7280]">将触发全球节点回源刷新</span>
+            <span className="text-[12px] text-glaze-n600">将触发全球节点回源刷新</span>
           </div>
           <Dialog
             maxWidth="400px"
@@ -134,7 +134,7 @@ function AlertDialogProgrammaticDemo() {
   return (
     <div className="flex w-full max-w-sm flex-col gap-2">
       {items.map((id) => (
-        <div key={id} className="flex items-center justify-between rounded-[14px] bg-[#F6F7F9] px-4 py-2.5">
+        <div key={id} className="flex items-center justify-between rounded-[14px] bg-glaze-n25 px-4 py-2.5">
           <span className="font-glaze-mono text-[13px] font-semibold">{id}</span>
           <Button size="sm" variant="danger" onClick={() => setTarget(id)}>
             卸载
@@ -173,11 +173,11 @@ function DrawerListDetailDemo() {
           key={node.id}
           type="button"
           onClick={() => setActive(node)}
-          className="flex cursor-pointer items-center justify-between rounded-[16px] bg-[#F6F7F9] px-4 py-3 text-left transition-colors hover:bg-[#EEF0F4]"
+          className="flex cursor-pointer items-center justify-between rounded-[16px] bg-glaze-n25 px-4 py-3 text-left transition-colors hover:bg-glaze-n150"
         >
           <div className="flex flex-col">
-            <span className="text-[13px] font-bold text-[#1B1F27]">{node.name}</span>
-            <span className="font-glaze-mono text-[11px] text-[#6B7280]">{node.id}</span>
+            <span className="text-[13px] font-bold text-glaze-n900">{node.name}</span>
+            <span className="font-glaze-mono text-[11px] text-glaze-n600">{node.id}</span>
           </div>
           <StatusPill status={node.status} size="sm" label={node.status === 'normal' ? '健康' : '高负载'} />
         </button>
@@ -235,7 +235,7 @@ function DrawerHeroDemo() {
         title="节点配置检查"
         description="支持手势向右拖拽或点击遮罩关闭"
       >
-        <div className="flex flex-col gap-3 text-[14px] text-[#5B6170]">
+        <div className="flex flex-col gap-3 text-[14px] text-glaze-n700">
           <p className="m-0">采用 300ms 进场 / 220ms 退场纯 CSS GPU 合成动画。</p>
           <StatusPill status="normal" label="所有检查项已通过" />
         </div>
@@ -248,7 +248,7 @@ function DrawerHeroDemo() {
         title="快捷操作面板"
         description="移动端友好的底部滑出抽屉"
       >
-        <p className="m-0 text-[14px] text-[#5B6170]">向下拖动把手可流畅关闭。</p>
+        <p className="m-0 text-[14px] text-glaze-n700">向下拖动把手可流畅关闭。</p>
       </Drawer>
     </div>
   )
@@ -287,7 +287,7 @@ function DrawerFormFooterDemo() {
           <Input defaultValue="CPU 持续超载告警" />
         </Field>
         <Slider defaultValue={85} label="触发阈值" unit="%" hue="coral" />
-        <label className="flex cursor-pointer items-center justify-between rounded-[14px] bg-[#F6F7F9] px-4 py-3 text-[13px] font-semibold">
+        <label className="flex cursor-pointer items-center justify-between rounded-[14px] bg-glaze-n25 px-4 py-3 text-[13px] font-semibold">
           <span>同时推送飞书机器人</span>
           <Switch defaultChecked hue="mint" />
         </label>
@@ -656,7 +656,7 @@ function ToastCloseDemo() {
           关闭全部（{openIds.length}）
         </Button>
       </div>
-      <div className="min-h-[20px] font-glaze-mono text-[12px] text-[#8A90A0]">
+      <div className="min-h-[20px] font-glaze-mono text-[12px] text-glaze-n500">
         {logs.length ? logs.join('  ·  ') : '回调日志：等待操作'}
       </div>
     </div>
@@ -680,7 +680,7 @@ function ToastPriorityDemo() {
             title: '支付网关不可用',
             description: (
               <span>
-                <code className="rounded bg-[#F2F3F5] px-1 font-glaze-mono text-[11px] text-[#1B1F27]">
+                <code className="rounded bg-glaze-n50 px-1 font-glaze-mono text-[11px] text-glaze-n900">
                   POST /v2/charge
                 </code>{' '}
                 返回 503，已自动切换至备用通道
@@ -932,10 +932,10 @@ export function Example() {
             description="完整架构升级与迁移清单"
             footer={<DialogClose render={<Button>我知道了</Button>} />}
           >
-            <div className="flex flex-col gap-3 text-[13.5px] leading-relaxed text-[#5B6170]">
+            <div className="flex flex-col gap-3 text-[13.5px] leading-relaxed text-glaze-n700">
               {Array.from({ length: 6 }, (_, i) => (
-                <div key={i} className="rounded-[16px] bg-[#F6F7F9] p-3.5">
-                  <strong className="text-[#1B1F27]">更新条目 #{i + 1}</strong>
+                <div key={i} className="rounded-[16px] bg-glaze-n25 p-3.5">
+                  <strong className="text-glaze-n900">更新条目 #{i + 1}</strong>
                   <p className="m-0 mt-1">
                     全面升级至 Base UI 1.9 原生过渡状态属性，移除浮层遮罩模糊以确保 60fps 帧率。
                   </p>
@@ -1184,7 +1184,7 @@ export function Example() {
                 trigger={<Button size="sm" variant="secondary">side=&quot;{side}&quot;</Button>}
                 title={`方向：${side}`}
               >
-                <p className="m-0 pt-1 text-[12px] text-[#5B6170]">自动避开视口边界并保持柔和间距。</p>
+                <p className="m-0 pt-1 text-[12px] text-glaze-n700">自动避开视口边界并保持柔和间距。</p>
               </Popover>
             ))}
           </div>
@@ -1211,14 +1211,14 @@ export function Example() {
       render: () => (
         <PreviewCard
           trigger={
-            <a href="#preview" onClick={(e) => e.preventDefault()} className="font-semibold text-[#4A4FB8] underline">
+            <a href="#preview" onClick={(e) => e.preventDefault()} className="font-semibold text-glaze-periwinkle-700 underline">
               悬停预览 @glaze/tile
             </a>
           }
         >
           <div className="flex flex-col gap-1.5">
-            <span className="font-glaze-display text-[15px] font-extrabold text-[#123A5C]">Glaze Tile</span>
-            <p className="m-0 text-[13px] text-[#5B6170]">无描边无阴影核心容器，内置 14 种主题并通过 Context 同步图表配色。</p>
+            <span className="font-glaze-display text-[15px] font-extrabold text-glaze-sky-900">Glaze Tile</span>
+            <p className="m-0 text-[13px] text-glaze-n700">无描边无阴影核心容器，内置 14 种主题并通过 Context 同步图表配色。</p>
           </div>
         </PreviewCard>
       ),
@@ -1229,7 +1229,7 @@ export function Example() {
     <PreviewCard trigger={<a href="#">悬停预览 @glaze/tile</a>}>
       <div className="flex flex-col gap-1.5">
         <span className="font-bold">Glaze Tile</span>
-        <p className="text-[13px] text-[#5B6170]">无描边无阴影核心容器，内置 14 种主题。</p>
+        <p className="text-[13px] text-glaze-n700">无描边无阴影核心容器，内置 14 种主题。</p>
       </div>
     </PreviewCard>
   )
@@ -1246,7 +1246,7 @@ export function Example() {
             <PreviewCard
               side="bottom"
               trigger={
-                <a href="#example-member-and-metric" onClick={(e) => e.preventDefault()} className="font-semibold text-[#123A5C] underline decoration-[#7B80EA]/50 underline-offset-4">
+                <a href="#example-member-and-metric" onClick={(e) => e.preventDefault()} className="font-semibold text-glaze-sky-900 underline decoration-glaze-periwinkle-500/50 underline-offset-4">
                   @林知行
                 </a>
               }
@@ -1255,8 +1255,8 @@ export function Example() {
                 <div className="flex items-center gap-2.5">
                   <Avatar fallback="林" hue="periwinkle" size="md" />
                   <div className="flex flex-col">
-                    <span className="text-[14px] font-bold text-[#1B1F27]">林知行</span>
-                    <span className="text-[12px] text-[#6B7280]">设计系统架构师</span>
+                    <span className="text-[14px] font-bold text-glaze-n900">林知行</span>
+                    <span className="text-[12px] text-glaze-n600">设计系统架构师</span>
                   </div>
                 </div>
                 <div className="flex items-center justify-between">
@@ -1269,15 +1269,15 @@ export function Example() {
             <PreviewCard
               side="top"
               trigger={
-                <a href="#example-member-and-metric" onClick={(e) => e.preventDefault()} className="font-semibold text-[#2F6B28] underline decoration-[#2F6B28]/40 underline-offset-4">
+                <a href="#example-member-and-metric" onClick={(e) => e.preventDefault()} className="font-semibold text-glaze-mint-700 underline decoration-glaze-mint-700/40 underline-offset-4">
                   cn-sh-edge-01 (48.2k/s)
                 </a>
               }
             >
               <div className="flex w-56 flex-col gap-2">
                 <div className="flex items-baseline justify-between">
-                  <span className="text-[12px] font-bold text-[#1B1F27]">近 6 小时吞吐</span>
-                  <span className="font-glaze-display text-[16px] font-extrabold text-[#123A5C]">48.2k/s</span>
+                  <span className="text-[12px] font-bold text-glaze-n900">近 6 小时吞吐</span>
+                  <span className="font-glaze-display text-[16px] font-extrabold text-glaze-sky-900">48.2k/s</span>
                 </div>
                 <SparkChart data={[31, 36, 33, 42, 45, 48]} variant="area" hue="mint" height={42} showTooltip={false} />
               </div>
@@ -1296,7 +1296,7 @@ export function Example() {
           <Avatar fallback="林" hue="periwinkle" />
           <div>
             <div className="font-bold">林知行</div>
-            <div className="text-[12px] text-[#6B7280]">设计系统架构师</div>
+            <div className="text-[12px] text-glaze-n600">设计系统架构师</div>
           </div>
         </div>
         <StatusPill status="normal" size="sm" label="在线" />
@@ -1320,14 +1320,14 @@ export function Example() {
                   <a
                     href="#example-placements"
                     onClick={(e) => e.preventDefault()}
-                    className="rounded-full bg-[#F6F7F9] px-3.5 py-1.5 font-semibold text-[#123A5C] no-underline hover:bg-[#E4E6FD]"
+                    className="rounded-full bg-glaze-n25 px-3.5 py-1.5 font-semibold text-glaze-sky-900 no-underline hover:bg-glaze-periwinkle-100"
                   >
                     悬停 ({side})
                   </a>
                 }
               >
-                <div className="text-[12px] text-[#5B6170]">
-                  <strong className="text-[#1B1F27]">side=&quot;{side}&quot;</strong> · 悬停离开后优雅淡出
+                <div className="text-[12px] text-glaze-n700">
+                  <strong className="text-glaze-n900">side=&quot;{side}&quot;</strong> · 悬停离开后优雅淡出
                 </div>
               </PreviewCard>
             ))}
@@ -1804,9 +1804,9 @@ export function Example() {
           <Progress value={72} label="镜像同步进度" showValue hue="periwinkle" />
           <SegmentedProgress
             segments={[
-              { value: 42, color: '#7B80EA', label: '计算' },
-              { value: 26, color: '#2FA79B', label: '存储' },
-              { value: 18, color: '#E3A33B', label: '缓存' },
+              { value: 42, color: 'var(--glaze-periwinkle-500)', label: '计算' },
+              { value: 26, color: 'var(--glaze-aqua-500)', label: '存储' },
+              { value: 18, color: 'var(--glaze-peach-500)', label: '缓存' },
             ]}
           />
         </div>
@@ -1819,9 +1819,9 @@ export function Example() {
       <Progress value={72} label="镜像同步进度" showValue hue="periwinkle" />
       <SegmentedProgress
         segments={[
-          { value: 42, color: '#7B80EA', label: '计算' },
-          { value: 26, color: '#2FA79B', label: '存储' },
-          { value: 18, color: '#E3A33B', label: '缓存' },
+          { value: 42, color: 'var(--glaze-periwinkle-500)', label: '计算' },
+          { value: 26, color: 'var(--glaze-aqua-500)', label: '存储' },
+          { value: 18, color: 'var(--glaze-peach-500)', label: '缓存' },
         ]}
       />
     </div>
@@ -1995,13 +1995,13 @@ export function Example() {
             <Avatar fallback="B" hue="mint" size="sm" />
             <div className="relative inline-flex">
               <Avatar fallback="陈" hue="periwinkle" size="md" ringWidth={2} />
-              <span className="absolute -right-0.5 -bottom-0.5 rounded-full bg-white p-0.5">
+              <span className="absolute -right-0.5 -bottom-0.5 rounded-full bg-glaze-n0 p-0.5">
                 <StatusDot status="normal" mode="ripple" size="sm" />
               </span>
             </div>
             <div className="relative inline-flex">
               <Avatar fallback="陆" hue="peach" size="lg" ringWidth={2} />
-              <span className="absolute right-0 bottom-0 rounded-full bg-white p-0.5">
+              <span className="absolute right-0 bottom-0 rounded-full bg-glaze-n0 p-0.5">
                 <StatusDot status="warning" size="md" />
               </span>
             </div>
@@ -2014,7 +2014,7 @@ export function Example() {
   return (
     <div className="relative inline-flex">
       <Avatar fallback="陈" hue="periwinkle" size="md" ringWidth={2} />
-      <span className="absolute -right-0.5 -bottom-0.5 rounded-full bg-white p-0.5">
+      <span className="absolute -right-0.5 -bottom-0.5 rounded-full bg-glaze-n0 p-0.5">
         <StatusDot status="normal" mode="ripple" size="sm" />
       </span>
     </div>
@@ -2031,7 +2031,7 @@ export function Example() {
           <div className="flex flex-wrap items-center gap-6">
             <AvatarGroup
               size="md"
-              ringColor="#E9ECF2"
+              ringColor="var(--glaze-n100)"
               max={3}
               items={[
                 { label: '林', hue: 'rose' },
@@ -2042,7 +2042,7 @@ export function Example() {
                 { label: '沈', hue: 'lilac' },
               ]}
             />
-            <div className="flex items-center gap-2 text-[13px] font-medium text-[#5B6170]">
+            <div className="flex items-center gap-2 text-[13px] font-medium text-glaze-n700">
               <Bell size={15} />
               <span>6 位协作者正在查看</span>
             </div>

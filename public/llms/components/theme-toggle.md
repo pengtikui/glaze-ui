@@ -1,0 +1,167 @@
+# ThemeToggle (主题切换)
+
+> 亮色 / 暗色 / 跟随系统主题切换控件，提供单键图标与三段胶囊两种形态；基于 useTheme 与 .dark 类，纯 CSS 变量切换、无闪烁。
+
+## Installation (shadcn CLI)
+
+```bash
+npx shadcn@latest add @glaze/theme-toggle
+```
+
+- **Registry JSON**: `/r/theme-toggle.json`
+- **Import Path**: `@/components/ui/theme-toggle`
+- **Exports**: `ThemeToggle`
+- **NPM Dependencies**: `@phosphor-icons/react`, `cn`
+- **Registry Dependencies**: `@glaze/motion`, `@glaze/style`, `@glaze/theme`
+
+## API Reference
+
+### ThemeToggle
+
+Extends: `Omit<React.HTMLAttributes<HTMLElement>, 'onChange'>`
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `variant?` | `'icon' \| 'segmented'` | `'icon'` | `icon`: one-tap light ⇄ dark button. `segmented`: light / dark / system pill group. |
+| `size?` | `'sm' \| 'md'` | `'md'` | — |
+| `showLabels?` | `boolean` | `false` | Show text labels next to the icons in the `segmented` variant. |
+| `onThemeChange?` | `(theme: ThemePreference) => void` | — | Called after the preference changes. |
+
+### CSS Variables
+
+- `--glaze-raised`
+- `--glaze-shadow-subtle`
+
+## Source Code
+
+```tsx
+import * as React from 'react'
+import { Monitor, Moon, Sun } from '@phosphor-icons/react'
+import { cn } from 'cn'
+import { PRESS_CLASS } from '@/lib/motion'
+import { useTheme, type ThemePreference } from '@/lib/theme'
+
+export interface ThemeToggleProps
+  extends Omit<React.HTMLAttributes<HTMLElement>, 'onChange'> {
+  /** `icon`: one-tap light ⇄ dark button. `segmented`: light / dark / system pill group. */
+  variant?: 'icon' | 'segmented'
+  size?: 'sm' | 'md'
+  /** Show text labels next to the icons in the `segmented` variant. */
+  showLabels?: boolean
+  /** Called after the preference changes. */
+  onThemeChange?: (theme: ThemePreference) => void
+}
+
+const OPTIONS: { value: ThemePreference; label: string; Icon: typeof Sun }[] = [
+  { value: 'light', label: '浅色', Icon: Sun },
+  { value: 'dark', label: '深色', Icon: Moon },
+  { value: 'system', label: '跟随系统', Icon: Monitor },
+]
+
+/**
+ * Light / dark theme switch for Glaze. Icons are swapped with the CSS `dark:` variant,
+ * so the correct glyph is painted before hydration — no flash, no layout shift.
+ */
+export function ThemeToggle({
+  variant = 'icon',
+  size = 'md',
+  showLabels = false,
+  onThemeChange,
+  className,
+  ...props
+}: ThemeToggleProps) {
+  const { theme, resolvedTheme, setTheme } = useTheme()
+
+  // Avoid a hydration mismatch: the stored preference is only known on the client.
+  const [mounted, setMounted] = React.useState(false)
+  React.useEffect(() => setMounted(true), [])
+
+  const change = (next: ThemePreference) => {
+    setTheme(next)
+    onThemeChange?.(next)
+  }
+
+  if (variant === 'segmented') {
+    return (
+      <div
+        role="radiogroup"
+        aria-label="主题"
+        className={cn(
+          'inline-flex shrink-0 items-center gap-0.5 rounded-full bg-glaze-n50 p-1',
+          className,
+        )}
+        {...props}
+      >
+        {OPTIONS.map(({ value, label, Icon }) => {
+          const active = mounted && theme === value
+          return (
+            <button
+              key={value}
+              type="button"
+              role="radio"
+              aria-checked={active}
+              aria-label={label}
+              title={label}
+              onClick={() => change(value)}
+              className={cn(
+                'inline-flex cursor-pointer items-center justify-center gap-1.5 rounded-full font-semibold whitespace-nowrap outline-none select-none',
+                'transition-[background-color,color,box-shadow] duration-200 ease-[cubic-bezier(0.22,1,0.36,1)]',
+                'focus-visible:ring-2 focus-visible:ring-glaze-periwinkle-500',
+                size === 'sm' ? 'h-7 text-[12px]' : 'h-9 text-[13px]',
+                showLabels
+                  ? size === 'sm'
+                    ? 'px-2.5'
+                    : 'px-3.5'
+                  : size === 'sm'
+                    ? 'w-7'
+                    : 'w-9',
+                active
+                  ? 'bg-glaze-raised text-glaze-n900 shadow-glaze-subtle'
+                  : 'text-glaze-n600 hover:text-glaze-n900',
+              )}
+            >
+              <Icon size={size === 'sm' ? 14 : 16} weight={active ? 'fill' : 'bold'} />
+              {showLabels && <span>{label}</span>}
+            </button>
+          )
+        })}
+      </div>
+    )
+  }
+
+  const nextTheme = resolvedTheme === 'dark' ? 'light' : 'dark'
+  const label = mounted
+    ? resolvedTheme === 'dark'
+      ? '切换到浅色模式'
+      : '切换到深色模式'
+    : '切换主题'
+
+  return (
+    <button
+      type="button"
+      aria-label={label}
+      title={label}
+      onClick={() => change(nextTheme)}
+      className={cn(
+        'relative inline-flex shrink-0 cursor-pointer items-center justify-center rounded-full bg-glaze-n50 text-glaze-n900 outline-none select-none hover:bg-glaze-n100',
+        'focus-visible:ring-2 focus-visible:ring-glaze-periwinkle-500 focus-visible:ring-offset-2',
+        PRESS_CLASS,
+        size === 'sm' ? 'h-8 w-8' : 'h-10 w-10',
+        className,
+      )}
+      {...props}
+    >
+      <Sun
+        size={size === 'sm' ? 15 : 17}
+        weight="bold"
+        className="transition-[opacity,rotate,scale] duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] dark:scale-50 dark:-rotate-90 dark:opacity-0"
+      />
+      <Moon
+        size={size === 'sm' ? 15 : 17}
+        weight="bold"
+        className="absolute scale-50 rotate-90 opacity-0 transition-[opacity,rotate,scale] duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] dark:scale-100 dark:rotate-0 dark:opacity-100"
+      />
+    </button>
+  )
+}
+```

@@ -3,7 +3,7 @@ import { Check, Fire, GitCommit, Plus, Star } from '@phosphor-icons/react'
 import { Tile } from '@/components/ui/tile'
 import { PRESS_CLASS } from '@/lib/motion'
 import { SocialPlatformBadge } from '@/lib/social'
-import { HUE_PALETTES, TILE_THEMES, type Hue, type TileTone } from '@/lib/tokens'
+import { HUE_PALETTES, TILE_THEMES, type Hue, type TileTone, glass } from '@/lib/tokens'
 
 export interface GithubLanguageStat {
   name: string
@@ -88,7 +88,7 @@ export function SocialGithubContribCard({
         HUE_PALETTES.mint[500],
       ]
     : [
-        theme.bg === '#FFFFFF' ? '#EEF0F3' : 'rgba(255,255,255,0.55)',
+        theme.id === 'white' ? 'var(--glaze-n150)' : glass(0.55),
         HUE_PALETTES.mint[100],
         HUE_PALETTES.mint[300],
         HUE_PALETTES.mint[500],
@@ -97,9 +97,9 @@ export function SocialGithubContribCard({
 
   const chipBg = theme.dark
     ? 'rgba(255,255,255,0.14)'
-    : theme.bg === '#FFFFFF'
-      ? '#F6F7F9'
-      : 'rgba(255,255,255,0.72)'
+    : theme.id === 'white'
+      ? 'var(--glaze-n25)'
+      : glass(0.72)
 
   const handleFollow = () => {
     const next = !following
@@ -145,8 +145,8 @@ export function SocialGithubContribCard({
             aria-pressed={following}
             className={`inline-flex h-7 cursor-pointer items-center gap-1 rounded-full px-3 text-[11.5px] font-bold whitespace-nowrap glaze-focus ${PRESS_CLASS}`}
             style={{
-              backgroundColor: following ? chipBg : theme.dark ? '#FFFFFF' : '#1B1F27',
-              color: following ? theme.ink : theme.dark ? '#1B1F27' : '#FFFFFF',
+              backgroundColor: following ? chipBg : theme.ink,
+              color: following ? theme.ink : theme.onInk,
             }}
           >
             {following ? <Check size={12} weight="bold" /> : <Plus size={12} weight="bold" />}

@@ -26,13 +26,13 @@ export function AnalyticsDemoPage() {
     <div className="flex flex-col gap-8">
       <header className="flex flex-wrap items-end justify-between gap-4">
         <div className="flex flex-col gap-1.5">
-          <span className="text-[12px] font-semibold tracking-[0.06em] text-[#6B7280]">
+          <span className="text-[12px] font-semibold tracking-[0.06em] text-glaze-n600">
             DEMO 04 · SAAS ANALYTICS · 营收与财务经营驾驶舱
           </span>
-          <h1 className="m-0 font-glaze-display text-[36px] sm:text-[40px] leading-11 font-extrabold tracking-[-0.02em] text-[#123A5C]">
+          <h1 className="m-0 font-glaze-display text-[36px] sm:text-[40px] leading-11 font-extrabold tracking-[-0.02em] text-glaze-sky-900">
             季度经营总览与增长分析
           </h1>
-          <p className="m-0 text-[15px] text-[#5B6170]">
+          <p className="m-0 text-[15px] text-glaze-n700">
             ARR 突破 ¥1,840 万 · 净留存率 NRR 124% · 企业版续费率创年度新高
           </p>
         </div>
@@ -168,8 +168,8 @@ export function AnalyticsDemoPage() {
         <DualSeriesTrendCard
           tone="white"
           label="月度现金流入 vs 运营成本"
-          seriesA={{ name: '现金流入', color: '#49A851', data: [82, 95, 112, 108, 134, 153], current: '¥153万' }}
-          seriesB={{ name: '运营成本', color: '#E3A33B', data: [64, 68, 72, 75, 79, 84], current: '¥84万' }}
+          seriesA={{ name: '现金流入', color: 'var(--glaze-mint-500)', data: [82, 95, 112, 108, 134, 153], current: '¥153万' }}
+          seriesB={{ name: '运营成本', color: 'var(--glaze-peach-500)', data: [64, 68, 72, 75, 79, 84], current: '¥84万' }}
         />
 
         <BudgetMeterCard

@@ -3,7 +3,7 @@ import { AreaChart } from '@/components/ui/area-chart'
 import { SegmentedControl } from '@/components/ui/segmented-control'
 import { Tile } from '@/components/ui/tile'
 import { getSocialPlatform, SocialPlatformBadge, type SocialPlatformId } from '@/lib/social'
-import { HUE_PALETTES, SEMANTIC_TOKENS, TILE_THEMES, type Hue, type TileTone } from '@/lib/tokens'
+import { HUE_PALETTES, SEMANTIC_TOKENS, TILE_THEMES, type Hue, type TileTone, glass } from '@/lib/tokens'
 
 export interface SocialAudienceTrendSeries {
   id: string
@@ -47,9 +47,9 @@ export function SocialAudienceTrendCard({
 
   const metricBg = theme.dark
     ? 'rgba(255,255,255,0.1)'
-    : theme.bg === '#FFFFFF'
-      ? '#F6F7F9'
-      : 'rgba(255,255,255,0.72)'
+    : theme.id === 'white'
+      ? 'var(--glaze-n25)'
+      : glass(0.72)
 
   return (
     <Tile size="l" tone={tone} className="justify-between gap-4">
@@ -64,7 +64,7 @@ export function SocialAudienceTrendCard({
             size="sm"
             value={current.id}
             onValueChange={setActiveId}
-            listClassName={theme.dark ? 'bg-white/12' : 'bg-[#F2F3F5]'}
+            listClassName={theme.dark ? 'bg-white/12' : 'bg-glaze-n50'}
             options={channels.slice(0, 4).map((c) => ({
               value: c.id,
               label: c.label ?? getSocialPlatform(c.platform).label,

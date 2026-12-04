@@ -126,11 +126,11 @@ export function TopologyNodeCard({
 
   let ringColor: string | undefined
   if (selected) {
-    ringColor = isFault ? '#E5603B' : isWarn ? '#E3A33B' : huePalette[500]
+    ringColor = isFault ? 'var(--glaze-coral-500)' : isWarn ? 'var(--glaze-peach-500)' : huePalette[500]
   } else if (isFault) {
-    ringColor = '#E5603B'
+    ringColor = 'var(--glaze-coral-500)'
   } else if (isWarn) {
-    ringColor = '#E3A33B'
+    ringColor = 'var(--glaze-peach-500)'
   }
 
   return (
@@ -208,7 +208,7 @@ export function TopologyNodeCard({
           className="grid gap-1.5 rounded-item px-2.5 py-2"
           style={{
             gridTemplateColumns: `repeat(${Math.min(data.metrics.length, 3)}, minmax(0, 1fr))`,
-            backgroundColor: isDark ? 'rgba(255,255,255,0.09)' : '#F6F7F9',
+            backgroundColor: isDark ? 'rgba(255,255,255,0.09)' : 'var(--glaze-n25)',
           }}
         >
           {data.metrics.slice(0, 3).map((m, idx) => {
@@ -216,12 +216,12 @@ export function TopologyNodeCard({
               ? SEMANTIC_TOKENS[m.status].ink
               : isDark
                 ? '#FFFFFF'
-                : '#1B1F27'
+                : 'var(--glaze-n900)'
             return (
               <div key={idx} className="min-w-0 flex flex-col">
                 <span
                   className="truncate text-[10px] leading-3.5 font-medium"
-                  style={{ color: isDark ? theme.soft : '#8A90A0' }}
+                  style={{ color: isDark ? theme.soft : 'var(--glaze-n500)' }}
                 >
                   {m.label}
                 </span>
@@ -245,8 +245,8 @@ export function TopologyNodeCard({
               <span
                 className="inline-flex items-center rounded-full px-2 py-0.5 font-glaze-mono text-[10px] font-semibold"
                 style={{
-                  backgroundColor: isDark ? 'rgba(255,255,255,0.14)' : '#F2F3F5',
-                  color: isDark ? '#FFFFFF' : '#5B6170',
+                  backgroundColor: isDark ? 'rgba(255,255,255,0.14)' : 'var(--glaze-n50)',
+                  color: isDark ? '#FFFFFF' : 'var(--glaze-n700)',
                 }}
               >
                 {data.badge}

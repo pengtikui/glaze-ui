@@ -853,23 +853,23 @@ export function NetworkTopologyDemoPage() {
   const hasQuickFault = faultNodeIds.includes(currentPreset.quickFaultNodeId)
 
   return (
-    <div className="flex h-dvh w-screen flex-col overflow-hidden bg-[#F2F4F8] text-[#1B1F27]">
+    <div className="flex h-dvh w-screen flex-col overflow-hidden bg-glaze-canvas text-glaze-n900">
       {/* Top Floating Workbench Header */}
       <header className="z-20 flex shrink-0 flex-wrap items-center justify-between gap-3 px-5 pt-4 pb-2">
         <div className="flex min-w-0 items-center gap-3">
-          <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-control bg-[#123A5C] text-white">
+          <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-control bg-glaze-sky-900 text-glaze-on-inverse">
             <Graph size={22} weight="duotone" />
           </div>
           <div className="min-w-0">
             <div className="flex flex-wrap items-center gap-2">
-              <h1 className="m-0 font-glaze-display text-[20px] leading-6 font-extrabold tracking-[-0.02em] text-[#123A5C]">
+              <h1 className="m-0 font-glaze-display text-[20px] leading-6 font-extrabold tracking-[-0.02em] text-glaze-sky-900">
                 网络与架构拓扑观测台
               </h1>
               <HueTag hue={preset === 'cloud' ? 'periwinkle' : 'sky'} size="xs">
                 {currentPreset.badge}
               </HueTag>
             </div>
-            <p className="m-0 mt-0.5 hidden truncate text-[12.5px] text-[#6B7280] md:block">
+            <p className="m-0 mt-0.5 hidden truncate text-[12.5px] text-glaze-n600 md:block">
               {currentPreset.subtitle}
             </p>
           </div>
@@ -895,19 +895,19 @@ export function NetworkTopologyDemoPage() {
 
         {/* Right Live Health Summary + Quick Fault Simulation */}
         <div className="flex items-center gap-2">
-          <div className="hidden items-center gap-3 rounded-full bg-white px-3.5 py-2 text-[12px] font-semibold lg:flex">
-            <span className="inline-flex items-center gap-1.5 text-[#2F6B28]">
+          <div className="hidden items-center gap-3 rounded-full bg-glaze-n0 px-3.5 py-2 text-[12px] font-semibold lg:flex">
+            <span className="inline-flex items-center gap-1.5 text-glaze-mint-700">
               <StatusDot status="normal" size="sm" animated={false} />
               <span>{summary.normal} 正常</span>
             </span>
             {summary.warn > 0 && (
-              <span className="inline-flex items-center gap-1.5 text-[#8A4B12]">
+              <span className="inline-flex items-center gap-1.5 text-glaze-peach-700">
                 <StatusDot status="warning" size="sm" animated={false} />
                 <span>{summary.warn} 降级</span>
               </span>
             )}
             {summary.error > 0 && (
-              <span className="inline-flex items-center gap-1.5 text-[#A6360F]">
+              <span className="inline-flex items-center gap-1.5 text-glaze-coral-700">
                 <StatusDot status="error" size="sm" />
                 <span>{summary.error} 异常</span>
               </span>
@@ -990,7 +990,7 @@ export function NetworkTopologyDemoPage() {
                 setSelection(null)
               }
             }}
-            className="fixed inset-0 z-30 flex items-end justify-center bg-[#123A5C]/18 p-3 md:pointer-events-none md:absolute md:inset-auto md:top-3 md:right-4 md:bottom-20 md:z-20 md:w-[356px] md:items-start md:justify-end md:bg-transparent md:p-0"
+            className="fixed inset-0 z-30 flex items-end justify-center bg-glaze-sky-dark/18 dark:bg-black/45 p-3 md:pointer-events-none md:absolute md:inset-auto md:top-3 md:right-4 md:bottom-20 md:z-20 md:w-[356px] md:items-start md:justify-end md:bg-transparent md:p-0"
           >
             <TopologyInspector
               nodes={layoutNodes}

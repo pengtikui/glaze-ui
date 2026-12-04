@@ -69,8 +69,8 @@ function CountBadgeInteractiveDemo() {
   const display = count > 99 ? '99+' : count
   return (
     <div className="flex flex-wrap items-center gap-4">
-      <div className="flex items-center gap-2 rounded-full bg-[#F6F7F9] px-4 py-2">
-        <Bell size={16} weight="bold" className="text-[#1B1F27]" />
+      <div className="flex items-center gap-2 rounded-full bg-glaze-n25 px-4 py-2">
+        <Bell size={16} weight="bold" className="text-glaze-n900" />
         <span className="text-[13px] font-semibold">未读消息</span>
         <CountBadge count={display} hue="coral" />
       </div>
@@ -103,8 +103,8 @@ function TextareaControlledDemo() {
         placeholder="输入发布变更日志..."
       />
       <div className="flex items-center justify-between text-[12px]">
-        <span className="text-[#6B7280]">支持受控模式与字数限制</span>
-        <span className={remaining < 20 ? 'font-bold text-[#A6360F]' : 'font-medium text-[#6B7280]'}>
+        <span className="text-glaze-n600">支持受控模式与字数限制</span>
+        <span className={remaining < 20 ? 'font-bold text-glaze-coral-700' : 'font-medium text-glaze-n600'}>
           {text.length} / {max}
         </span>
       </div>
@@ -142,7 +142,7 @@ function SegmentedIconsDemo() {
           { value: 'chart', label: '趋势', icon: <ChartBar size={15} weight="bold" />, badge: '新' },
         ]}
       />
-      <span className="text-[12px] text-[#6B7280]">当前选中视图：{view}</span>
+      <span className="text-[12px] text-glaze-n600">当前选中视图：{view}</span>
     </div>
   )
 }
@@ -196,7 +196,7 @@ export const PRIMITIVES_DEMOS: Record<string, ComponentDemoGroup> = {
           </Tile>
           <Tile size="w" tone="white">
             <span className="text-[13px] font-bold">W (2×1 宽格)</span>
-            <span className="text-[13px] text-[#5B6170]">
+            <span className="text-[13px] text-glaze-n700">
               桌面默认 4 列 dense 排布，平板自动 2 列，手机单列堆叠。
             </span>
           </Tile>
@@ -230,8 +230,8 @@ export function Example() {
               <span className="text-[13px] opacity-80">核心实时并发连接</span>
             </Tile>
             <Tile size="t" tone="white">
-              <span className="text-[12px] font-semibold text-[#6B7280]">size=&quot;t&quot; · 1×2 竖格</span>
-              <span className="mt-auto text-[13px] text-[#5B6170]">适合榜单、时间线与待办清单</span>
+              <span className="text-[12px] font-semibold text-glaze-n600">size=&quot;t&quot; · 1×2 竖格</span>
+              <span className="mt-auto text-[13px] text-glaze-n700">适合榜单、时间线与待办清单</span>
             </Tile>
             <Tile size="s" tone="mint">
               <span className="text-[12px] font-semibold">size=&quot;s&quot; · 1×1</span>
@@ -273,7 +273,7 @@ export function Example() {
         render: () => (
           <Grid forceCols={2}>
             <Tile tone="white" padding="compact" className="min-h-24">
-              <span className="text-[12px] text-[#6B7280]">forceCols={2} · 左栏</span>
+              <span className="text-[12px] text-glaze-n600">forceCols={2} · 左栏</span>
               <span className="font-glaze-display text-[22px] font-extrabold">68%</span>
             </Tile>
             <Tile tone="lilac" padding="compact" className="min-h-24">
@@ -615,7 +615,7 @@ export function Example() {
           {(['normal', 'warning', 'error', 'info', 'disabled'] as const).map((s) => (
             <div key={s} className="flex items-center gap-2">
               <StatusDot status={s} animated size="lg" />
-              <span className="text-[13px] font-medium text-[#5B6170]">{s}</span>
+              <span className="text-[13px] font-medium text-glaze-n700">{s}</span>
             </div>
           ))}
         </div>
@@ -669,19 +669,19 @@ export function Example() {
           <div className="flex flex-wrap items-center gap-6">
             <div className="flex items-center gap-2">
               <StatusDot status="info" size="sm" />
-              <span className="text-[12px] text-[#6B7280]">sm</span>
+              <span className="text-[12px] text-glaze-n600">sm</span>
             </div>
             <div className="flex items-center gap-2">
               <StatusDot status="info" size="md" />
-              <span className="text-[12px] text-[#6B7280]">md</span>
+              <span className="text-[12px] text-glaze-n600">md</span>
             </div>
             <div className="flex items-center gap-2">
               <StatusDot status="info" size="lg" />
-              <span className="text-[12px] text-[#6B7280]">lg</span>
+              <span className="text-[12px] text-glaze-n600">lg</span>
             </div>
             <div className="flex items-center gap-2">
-              <StatusDot color="#7B80EA" mode="ripple" size={14} />
-              <span className="text-[12px] text-[#6B7280]">自定义 #7B80EA (14px)</span>
+              <StatusDot color="var(--glaze-periwinkle-500)" mode="ripple" size={14} />
+              <span className="text-[12px] text-glaze-n600">自定义 var(--glaze-periwinkle-500) (14px)</span>
             </div>
           </div>
         ),
@@ -693,7 +693,7 @@ export function Example() {
       <StatusDot status="info" size="sm" />
       <StatusDot status="info" size="md" />
       <StatusDot status="info" size="lg" />
-      <StatusDot color="#7B80EA" mode="ripple" size={14} />
+      <StatusDot color="var(--glaze-periwinkle-500)" mode="ripple" size={14} />
     </div>
   )
 }`,
@@ -760,7 +760,7 @@ export function Example() {
             ].map((row) => (
               <div
                 key={row.label}
-                className="flex items-center justify-between rounded-[14px] bg-[#F6F7F9] px-4 py-2.5 text-[13px] font-semibold"
+                className="flex items-center justify-between rounded-[14px] bg-glaze-n25 px-4 py-2.5 text-[13px] font-semibold"
               >
                 <span>{row.label}</span>
                 <CountBadge count={row.count} hue={row.hue} />
@@ -772,7 +772,7 @@ export function Example() {
 
 export function Example() {
   return (
-    <div className="flex items-center justify-between rounded-[14px] bg-[#F6F7F9] px-4 py-2.5">
+    <div className="flex items-center justify-between rounded-[14px] bg-glaze-n25 px-4 py-2.5">
       <span className="text-[13px] font-semibold">待审批工单</span>
       <CountBadge count={16} hue="periwinkle" />
     </div>
@@ -842,10 +842,10 @@ export function Example() {
         minHeight: 160,
         render: () => (
           <div className="flex flex-wrap items-center gap-4">
-            <IconTile hue="dark-glass" size="lg" badge={3} badgeRingColor="#123A5C">
+            <IconTile hue="dark-glass" size="lg" badge={3} badgeRingColor="var(--glaze-sky-900)">
               <Bell size={22} weight="duotone" />
             </IconTile>
-            <IconTile hue="dark" size="lg" badge={12} badgeRingColor="#123A5C">
+            <IconTile hue="dark" size="lg" badge={12} badgeRingColor="var(--glaze-sky-900)">
               <ShieldCheck size={22} weight="duotone" />
             </IconTile>
             <IconTile hue="coral-solid" size="lg" radius="full">
@@ -862,10 +862,10 @@ import { IconTile } from '@/components/ui/icon-tile'
 export function Example() {
   return (
     <div className="flex items-center gap-4">
-      <IconTile hue="dark-glass" size="lg" badge={3} badgeRingColor="#123A5C">
+      <IconTile hue="dark-glass" size="lg" badge={3} badgeRingColor="var(--glaze-sky-900)">
         <Bell size={22} />
       </IconTile>
-      <IconTile hue="dark" size="lg" badge={12} badgeRingColor="#123A5C">
+      <IconTile hue="dark" size="lg" badge={12} badgeRingColor="var(--glaze-sky-900)">
         <ShieldCheck size={22} />
       </IconTile>
     </div>
@@ -892,7 +892,7 @@ export function Example() {
       {
         id: 'white-surface',
         title: '画布上的纯白表面（surface="white"）',
-        description: '当 Textarea 直接置于 #F2F4F8 画布或柔彩背景上时，使用 surface="white" 保持清晰反差。',
+        description: '当 Textarea 直接置于 --glaze-canvas 画布或柔彩背景上时，使用 surface="white" 保持清晰反差。',
         surface: 'canvas',
         minHeight: 170,
         render: () => (
@@ -919,7 +919,7 @@ export function Example() {
   return (
     <div className="flex flex-col gap-2">
       <Textarea rows={3} maxLength={140} value={text} onChange={(e) => setText(e.target.value)} />
-      <span className="text-right text-[12px] text-[#6B7280]">{text.length} / 140</span>
+      <span className="text-right text-[12px] text-glaze-n600">{text.length} / 140</span>
     </div>
   )
 }`,
@@ -1091,19 +1091,19 @@ export function Example() {
           <div className="flex flex-wrap items-center justify-center gap-5">
             <div className="flex flex-col items-center gap-1.5">
               <GlazeIcon icon={KubaiRocket} hue="coral" surface="soft" size="lg" />
-              <span className="text-[11px] text-[#6B7280]">soft</span>
+              <span className="text-[11px] text-glaze-n600">soft</span>
             </div>
             <div className="flex flex-col items-center gap-1.5">
               <GlazeIcon icon={KubaiRocket} hue="coral" surface="tinted" size="lg" />
-              <span className="text-[11px] text-[#6B7280]">tinted</span>
+              <span className="text-[11px] text-glaze-n600">tinted</span>
             </div>
             <div className="flex flex-col items-center gap-1.5">
               <GlazeIcon icon={KubaiRocket} hue="coral" surface="circle" size="lg" />
-              <span className="text-[11px] text-[#6B7280]">circle</span>
+              <span className="text-[11px] text-glaze-n600">circle</span>
             </div>
             <div className="flex flex-col items-center gap-1.5">
               <GlazeIcon icon={KubaiRocket} hue="coral" surface="none" size="lg" />
-              <span className="text-[11px] text-[#6B7280]">none</span>
+              <span className="text-[11px] text-glaze-n600">none</span>
             </div>
           </div>
         ),

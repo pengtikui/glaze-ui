@@ -100,14 +100,14 @@ export function CalendarPlannerPage() {
   const visibleEvents = events.filter((e) => enabledCals[e.calendar])
 
   return (
-    <div className="min-h-screen bg-[#F2F4F8] text-[#1B1F27]">
+    <div className="min-h-screen bg-glaze-canvas text-glaze-n900">
       <div className="mx-auto flex max-w-[1380px] flex-col gap-6 px-4 py-8 sm:px-6">
         <header className="flex flex-wrap items-end justify-between gap-4">
           <div className="flex flex-col gap-1">
-            <span className="text-[12px] font-semibold tracking-[0.06em] text-[#6B7280]">
+            <span className="text-[12px] font-semibold tracking-[0.06em] text-glaze-n600">
               PAGE 12 · PLAN.CAL · 日程排期与团队预约中心
             </span>
-            <h1 className="m-0 font-glaze-display text-[32px] leading-10 font-extrabold tracking-[-0.02em] text-[#123A5C]">
+            <h1 className="m-0 font-glaze-display text-[32px] leading-10 font-extrabold tracking-[-0.02em] text-glaze-sky-900">
               团队日程与会议预约
             </h1>
           </div>
@@ -147,7 +147,7 @@ export function CalendarPlannerPage() {
               </Tile>
 
               <Tile tone="white" className="min-h-0 justify-start gap-3.5 p-5">
-                <span className="font-glaze-display text-[15px] font-extrabold text-[#123A5C]">
+                <span className="font-glaze-display text-[15px] font-extrabold text-glaze-sky-900">
                   我的日历图层
                 </span>
                 <div className="flex flex-col gap-2.5">
@@ -187,7 +187,7 @@ export function CalendarPlannerPage() {
             <main className="flex flex-col lg:col-span-8 xl:col-span-9">
               <Tile tone="white" className="h-full flex-1 justify-start gap-4 p-5">
                 <div className="flex items-center justify-between">
-                  <span className="font-glaze-display text-[18px] font-extrabold text-[#123A5C]">
+                  <span className="font-glaze-display text-[18px] font-extrabold text-glaze-sky-900">
                     2026 年 11 月第 4 周排期
                   </span>
                   <StatusPill status="normal" label={`${visibleEvents.length} 项日程`} size="sm" />
@@ -199,19 +199,19 @@ export function CalendarPlannerPage() {
                     return (
                       <div
                         key={wd.idx}
-                        className="flex min-h-[460px] flex-col gap-2.5 rounded-inner bg-[#F6F7F9] p-3"
+                        className="flex min-h-[460px] flex-col gap-2.5 rounded-inner bg-glaze-n25 p-3"
                       >
-                        <div className="flex items-baseline justify-between border-b border-[#E8EBF0] pb-2">
-                          <span className="font-glaze-display text-[14px] font-extrabold text-[#123A5C]">
+                        <div className="flex items-baseline justify-between border-b border-glaze-n100 pb-2">
+                          <span className="font-glaze-display text-[14px] font-extrabold text-glaze-sky-900">
                             {wd.label}
                           </span>
-                          <span className="font-glaze-mono text-[11px] font-semibold text-[#8A90A0]">
+                          <span className="font-glaze-mono text-[11px] font-semibold text-glaze-n500">
                             {wd.date}
                           </span>
                         </div>
 
                         {dayEvents.length === 0 ? (
-                          <div className="flex flex-1 items-center justify-center text-[12px] text-[#9CA3AF]">
+                          <div className="flex flex-1 items-center justify-center text-[12px] text-glaze-n500">
                             专注时段
                           </div>
                         ) : (

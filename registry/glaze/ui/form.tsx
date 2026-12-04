@@ -309,14 +309,14 @@ export function FormLabel({
       htmlFor={htmlFor ?? item?.controlId}
       data-invalid={item?.invalid ? '' : undefined}
       className={cn(
-        'inline-flex items-center gap-1 text-[13px] font-semibold text-[#1B1F27]',
+        'inline-flex items-center gap-1 text-[13px] font-semibold text-glaze-n900',
         className,
       )}
       {...props}
     >
       {children}
       {required && (
-        <span aria-hidden="true" className="text-[#E5603B]">
+        <span aria-hidden="true" className="text-glaze-coral-500">
           *
         </span>
       )}
@@ -366,7 +366,7 @@ export function FormDescription({ className, id, ...props }: FormDescriptionProp
   return (
     <p
       id={id ?? item?.descriptionId}
-      className={cn('m-0 text-[12px] text-[#6B7280]', className)}
+      className={cn('m-0 text-[12px] text-glaze-n600', className)}
       {...props}
     />
   )
@@ -407,7 +407,7 @@ export function FormMessage({
       <p
         role="alert"
         id={id ?? item?.messageId}
-        className={cn('m-0 text-[12px] font-medium text-[#A6360F]', className)}
+        className={cn('m-0 text-[12px] font-medium text-glaze-coral-700', className)}
         {...props}
       >
         {children}
@@ -419,7 +419,7 @@ export function FormMessage({
     return (
       <p
         id={id ?? item?.messageId}
-        className={cn('m-0 text-[12px] text-[#6B7280]', className)}
+        className={cn('m-0 text-[12px] text-glaze-n600', className)}
         {...props}
       >
         {validatingText}
@@ -437,7 +437,7 @@ export function FormMessage({
     <p
       role="alert"
       id={id ?? item?.messageId}
-      className={cn('m-0 text-[12px] font-medium text-[#A6360F]', className)}
+      className={cn('m-0 text-[12px] font-medium text-glaze-coral-700', className)}
       {...props}
     >
       {text}
@@ -484,7 +484,7 @@ function FormErrorsBound({
     <div
       role="alert"
       className={cn(
-        'flex flex-col gap-1 rounded-control bg-[#FDE5DC] px-3.5 py-2.5 text-[13px] font-medium text-[#A6360F]',
+        'flex flex-col gap-1 rounded-control bg-glaze-coral-100 px-3.5 py-2.5 text-[13px] font-medium text-glaze-coral-700',
         className,
       )}
       {...props}

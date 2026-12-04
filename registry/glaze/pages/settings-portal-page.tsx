@@ -77,17 +77,17 @@ export function SettingsPortalPage() {
   }
 
   return (
-    <div className="min-h-screen bg-[#F2F4F8] text-[#1B1F27]">
+    <div className="min-h-screen bg-glaze-canvas text-glaze-n900">
       <div className="mx-auto flex max-w-[1320px] flex-col gap-6 px-4 py-8 sm:px-6">
         <header className="flex flex-wrap items-end justify-between gap-4">
           <div className="flex flex-col gap-1">
-            <span className="text-[12px] font-semibold tracking-[0.06em] text-[#6B7280]">
+            <span className="text-[12px] font-semibold tracking-[0.06em] text-glaze-n600">
               PAGE 14 · SPACE.CFG · 工作空间与账单设置中心
             </span>
-            <h1 className="m-0 font-glaze-display text-[32px] leading-10 font-extrabold tracking-[-0.02em] text-[#123A5C]">
+            <h1 className="m-0 font-glaze-display text-[32px] leading-10 font-extrabold tracking-[-0.02em] text-glaze-sky-900">
               工作空间设置中心
             </h1>
-            <p className="m-0 text-[14px] text-[#5B6170]">
+            <p className="m-0 text-[14px] text-glaze-n700">
               统一管理账户安全、团队权限、订阅方案与自动化 API 令牌
             </p>
           </div>
@@ -108,8 +108,8 @@ export function SettingsPortalPage() {
                     className={cn(
                       'flex w-full cursor-pointer items-center gap-3 rounded-inner border-0 px-3.5 py-3 text-left transition-colors',
                       active
-                        ? 'bg-[#123A5C] text-white'
-                        : 'bg-transparent text-[#1B1F27] hover:bg-[#F6F7F9]',
+                        ? 'bg-glaze-sky-900 text-glaze-on-inverse'
+                        : 'bg-transparent text-glaze-n900 hover:bg-glaze-n25',
                     )}
                   >
                     <Icon size={18} weight={active ? 'fill' : 'regular'} />
@@ -118,7 +118,7 @@ export function SettingsPortalPage() {
                       <div
                         className={cn(
                           'truncate text-[11.5px]',
-                          active ? 'text-white/75' : 'text-[#6B7280]',
+                          active ? 'text-glaze-on-inverse/75' : 'text-glaze-n600',
                         )}
                       >
                         {item.desc}
@@ -138,10 +138,10 @@ export function SettingsPortalPage() {
               <Tile tone="white" className="gap-5 p-7">
                 <div className="flex flex-wrap items-center justify-between gap-3">
                   <div>
-                    <h2 className="m-0 font-glaze-display text-[22px] font-extrabold text-[#123A5C]">
+                    <h2 className="m-0 font-glaze-display text-[22px] font-extrabold text-glaze-sky-900">
                       API 访问密钥
                     </h2>
-                    <p className="m-0 mt-1 text-[13px] text-[#6B7280]">
+                    <p className="m-0 mt-1 text-[13px] text-glaze-n600">
                       用于自动化发布私有 Registry、同步 Design Tokens 与 CI 校验
                     </p>
                   </div>
@@ -165,9 +165,9 @@ export function SettingsPortalPage() {
                     <TableBody>
                       {keys.map((k) => (
                         <TableRow key={k.id}>
-                          <TableCell className="font-semibold text-[#1B1F27]">{k.name}</TableCell>
+                          <TableCell className="font-semibold text-glaze-n900">{k.name}</TableCell>
                           <TableCell>
-                            <code className="rounded-md bg-[#F6F7F9] px-2 py-0.5 font-glaze-mono text-[12px] text-[#123A5C]">
+                            <code className="rounded-md bg-glaze-n25 px-2 py-0.5 font-glaze-mono text-[12px] text-glaze-sky-900">
                               {k.prefix}
                             </code>
                           </TableCell>
@@ -176,14 +176,14 @@ export function SettingsPortalPage() {
                               {k.scope}
                             </HueTag>
                           </TableCell>
-                          <TableCell className="text-[13px] text-[#6B7280]">{k.lastUsed}</TableCell>
+                          <TableCell className="text-[13px] text-glaze-n600">{k.lastUsed}</TableCell>
                           <TableCell className="text-right">
                             <Button
                               size="sm"
                               variant="ghost"
                               onClick={() => setRevokeTarget(k)}
                             >
-                              <Trash size={14} className="text-[#C83D2B]" />
+                              <Trash size={14} className="text-glaze-coral-700" />
                               <span>吊销</span>
                             </Button>
                           </TableCell>
@@ -193,7 +193,7 @@ export function SettingsPortalPage() {
                   </Table>
                 </div>
 
-                <div className="flex items-center gap-2.5 rounded-inner bg-[#E7F4E4] px-4 py-3 text-[13px] text-[#1E4B18]">
+                <div className="flex items-center gap-2.5 rounded-inner bg-glaze-mint-100 px-4 py-3 text-[13px] text-glaze-mint-900">
                   <ShieldCheck size={18} weight="fill" />
                   <span>所有密钥均已启用 IP 白名单与 90 天自动轮换提醒。</span>
                 </div>
