@@ -19,7 +19,7 @@ interactiveWidget: ai-endpoints
 
 ## 规则
 
-把仓库根目录的 `AGENTS.md` 复制到你的项目，或者把下面这段加进 `.cursor/rules/glaze.mdc` / `CLAUDE.md`：
+把下面这段加进你项目的 `AGENTS.md`、`CLAUDE.md` 或 `.cursor/rules/glaze.mdc`：
 
 ```markdown
 # Glaze Design System (Base UI 1.9 + Tailwind v4 + Recharts v3)

@@ -14,9 +14,9 @@ Glaze 遵循 [llmstxt.org](https://llmstxt.org/) 规范自动生成实时同步�
 - **单文件完整参考**：`https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/llms-full.txt`（包含安装配置、全部设计规则、卡片 / 区块 / 页面对照表与 84 组件完整 Props & Data Attributes）
 - **按需单组件文档**：`https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/llms/components/<slug>.md`（例如 `dialog.md`，包含完整 TS Props 表格与源码）
 
-### 方式 B：在项目中放入 `AGENTS.md` / `.cursor/rules/glaze.mdc`
+### 方式 B：在项目的 `AGENTS.md` / `CLAUDE.md` / `.cursor/rules/glaze.mdc` 中加入规则
 
-直接复制本仓库根目录的 [`AGENTS.md`](../AGENTS.md) 到你的项目根目录，或将以下规则片段粘贴到你的 Agent 规则文件中：
+将以下规则片段粘贴到你的 Agent 规则文件中（本仓库根目录的 `AGENTS.md` 是给开发 Glaze 本身的 Agent 用的，不要复制到你的项目）：
 
 ```markdown
 You are building UI with the Glaze Design System (Base UI 1.9 + Tailwind v4 + Recharts v3 + Phosphor Icons).

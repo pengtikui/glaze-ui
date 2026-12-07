@@ -16,7 +16,7 @@
 - **Typeset**：给 Markdown、富文本和 AI 回答用的排版样式，外层加一个 `typeset` 类名就生效。
 - **拖拽**：任务看板、排序清单、可编辑仪表盘和排班，基于 `@dnd-kit/react`，支持鼠标、触屏和键盘。
 - **金融**：16 张行情卡片、3 个区块、2 个页面。默认红涨绿跌，改 `@/lib/tokens` 里的 `TREND_HUES` / `TREND_STATUS` 可以对调。
-- **给 AI 用的文档**：[`AGENTS.md`](./AGENTS.md)，以及构建时生成的 `llms.txt`、`llms-full.txt` 和每个组件的 Markdown。
+- **给 AI 用的文档**：构建时生成的 `llms.txt`、`llms-full.txt` 和每个组件的 Markdown；可直接粘贴的 Agent 规则见文档站 `/docs/ai-agent`。仓库根目录的 [`AGENTS.md`](./AGENTS.md) 是给开发本仓库的 Agent 看的。
 - **文档站**：Astro 预渲染，部署在 Cloudflare Workers；卡片、区块、页面都有不带文档站外框的预览地址（`/view/{cards,blocks,pages}/:slug`）。
 
 ---
