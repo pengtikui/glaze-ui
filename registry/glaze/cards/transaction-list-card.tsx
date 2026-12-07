@@ -9,14 +9,7 @@ import {
 } from '@phosphor-icons/react'
 import { cn } from 'cn'
 import { Tile } from '@/components/ui/tile'
-import {
-  HUE_PALETTES,
-  SEMANTIC_TOKENS,
-  TILE_THEMES,
-  alpha,
-  type Hue,
-  type TileTone,
-} from '@/lib/tokens'
+import { HUE_PALETTES, TILE_THEMES, TREND_HUES, alpha, type Hue, type TileTone } from '@/lib/tokens'
 
 export type TransactionType = 'buy' | 'sell' | 'dividend' | 'deposit' | 'withdraw'
 
@@ -63,8 +56,8 @@ export function TransactionListCard({
   const theme = TILE_THEMES[tone]
   const rows = transactions.slice(0, maxItems)
   const divider = theme.id === 'white' ? 'var(--glaze-n150)' : theme.divider
-  const upInk = theme.dark ? 'var(--glaze-mint-300)' : SEMANTIC_TOKENS.normal.ink
-  const downInk = theme.dark ? 'var(--glaze-coral-300)' : SEMANTIC_TOKENS.error.ink
+  const upInk = theme.dark ? TREND_HUES.up[300] : TREND_HUES.up[700]
+  const downInk = theme.dark ? TREND_HUES.down[300] : TREND_HUES.down[700]
 
   return (
     <Tile size="t" tone={tone} className="justify-start gap-3">

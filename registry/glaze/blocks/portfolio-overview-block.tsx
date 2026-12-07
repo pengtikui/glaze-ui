@@ -16,7 +16,7 @@ import { Grid } from '@/components/ui/grid'
 import { SegmentedControl } from '@/components/ui/segmented-control'
 import { Tile } from '@/components/ui/tile'
 import { useToast } from '@/components/ui/toast'
-import { SEMANTIC_TOKENS, type Hue } from '@/lib/tokens'
+import { TREND_HUES, type Hue } from '@/lib/tokens'
 
 export interface PortfolioHolding {
   symbol: string
@@ -90,7 +90,7 @@ const DEFAULT_ACCOUNTS: PortfolioAccount[] = [
       { symbol: '300750', name: '宁德时代', hue: 'aqua', quantity: '1,200 股', marketValue: '322,200.00', pnl: '+58,560.00', pnlPct: 22.21, weight: 25.0 },
       { symbol: '600036', name: '招商银行', hue: 'sky', quantity: '3,200 股', marketValue: '123,584.00', pnl: '-4,896.00', pnlPct: -3.81, weight: 9.6 },
       { symbol: '000858', name: '五粮液', hue: 'lilac', quantity: '600 股', marketValue: '89,016.00', pnl: '+6,372.00', pnlPct: 7.71, weight: 6.9 },
-      { symbol: '601318', name: '中国平安', hue: 'coral', quantity: '1,500 股', marketValue: '78,270.00', pnl: '-9,105.00', pnlPct: -10.42, weight: 6.1 },
+      { symbol: '601318', name: '中国平安', hue: 'lemon', quantity: '1,500 股', marketValue: '78,270.00', pnl: '-9,105.00', pnlPct: -10.42, weight: 6.1 },
       { symbol: '600900', name: '长江电力', hue: 'peach', quantity: '2,500 股', marketValue: '73,590.00', pnl: '+3,240.00', pnlPct: 4.61, weight: 5.7 },
     ],
     transactions: [
@@ -128,12 +128,12 @@ const DEFAULT_ACCOUNTS: PortfolioAccount[] = [
       { name: '现金', value: 12.13, amount: '12.13万', hue: 'lemon' },
     ],
     holdings: [
-      { symbol: 'NVDA', name: '英伟达', hue: 'mint', quantity: '180 股', marketValue: '199,420.00', pnl: '+62,180.00', pnlPct: 45.31, weight: 23.1 },
+      { symbol: 'NVDA', name: '英伟达', hue: 'lilac', quantity: '180 股', marketValue: '199,420.00', pnl: '+62,180.00', pnlPct: 45.31, weight: 23.1 },
       { symbol: '00700', name: '腾讯控股', hue: 'aqua', quantity: '400 股', marketValue: '165,040.00', pnl: '+18,640.00', pnlPct: 12.73, weight: 19.1 },
       { symbol: 'AAPL', name: '苹果', hue: 'periwinkle', quantity: '60 股', marketValue: '111,480.00', pnl: '+9,260.00', pnlPct: 9.06, weight: 12.9 },
       { symbol: '00941', name: '中国移动', hue: 'sky', quantity: '1,550 股', marketValue: '115,010.00', pnl: '+4,185.00', pnlPct: 3.78, weight: 13.3 },
       { symbol: '09988', name: '阿里巴巴-W', hue: 'peach', quantity: '900 股', marketValue: '77,715.00', pnl: '-11,340.00', pnlPct: -12.73, weight: 9.0 },
-      { symbol: 'TSLA', name: '特斯拉', hue: 'coral', quantity: '27 股', marketValue: '74,215.00', pnl: '-3,870.00', pnlPct: -4.96, weight: 8.6 },
+      { symbol: 'TSLA', name: '特斯拉', hue: 'lemon', quantity: '27 股', marketValue: '74,215.00', pnl: '-3,870.00', pnlPct: -4.96, weight: 8.6 },
     ],
     transactions: [
       { id: 'gl-1', type: 'buy', title: '买入 腾讯控股', sub: '00700 · 100 股 @ HK$412.60', amount: '-HK$41,260.00', time: '今天 11:18' },
@@ -177,7 +177,7 @@ function HoldingsTile({
       <ul className="m-0 flex flex-1 list-none flex-col justify-between gap-1 p-0">
         {holdings.map((holding) => {
           const rising = holding.pnlPct >= 0
-          const ink = rising ? SEMANTIC_TOKENS.normal.ink : SEMANTIC_TOKENS.error.ink
+          const ink = rising ? TREND_HUES.up[700] : TREND_HUES.down[700]
           return (
             <li key={holding.symbol}>
               <button

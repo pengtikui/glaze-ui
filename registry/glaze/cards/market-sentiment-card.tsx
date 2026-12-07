@@ -1,6 +1,14 @@
 import { CaretDown, CaretUp } from '@phosphor-icons/react'
 import { Tile } from '@/components/ui/tile'
-import { HUE_PALETTES, TILE_THEMES, type Hue, type TileTone, alpha, glass } from '@/lib/tokens'
+import {
+  HUE_PALETTES,
+  TILE_THEMES,
+  TREND_HUES,
+  type Hue,
+  type TileTone,
+  alpha,
+  glass,
+} from '@/lib/tokens'
 
 export interface MarketSentimentCardProps {
   /** Card caption. */
@@ -25,11 +33,12 @@ const STROKE = 12
 /** Score units trimmed from each segment end so the round caps leave a gap. */
 const PAD = 3.6
 
+// Fear sits on the falling colour and greed on the rising one, so the gauge follows TREND_HUES.
 const SEGMENTS: { from: number; to: number; hue: Hue }[] = [
-  { from: 0, to: 25, hue: 'coral' },
-  { from: 25, to: 50, hue: 'peach' },
-  { from: 50, to: 75, hue: 'lemon' },
-  { from: 75, to: 100, hue: 'mint' },
+  { from: 0, to: 25, hue: TREND_HUES.down.id },
+  { from: 25, to: 50, hue: 'lemon' },
+  { from: 50, to: 75, hue: 'peach' },
+  { from: 75, to: 100, hue: TREND_HUES.up.id },
 ]
 
 function pointAt(score: number) {
@@ -135,7 +144,7 @@ export function MarketSentimentCard({
         >
           {compares.map((c) => {
             const diff = clamped - c.value
-            const hue = diff > 0 ? HUE_PALETTES.mint : diff < 0 ? HUE_PALETTES.coral : null
+            const hue = diff > 0 ? TREND_HUES.up : diff < 0 ? TREND_HUES.down : null
             return (
               <span key={c.key} className="flex items-center gap-1.5">
                 {c.label}

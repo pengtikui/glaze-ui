@@ -3,16 +3,17 @@ import { SegmentedControl } from '@/components/ui/segmented-control'
 import { SparkChart } from '@/components/ui/spark-chart'
 import { Tile } from '@/components/ui/tile'
 import {
-  HUE_PALETTES,
   SEMANTIC_TOKENS,
   TILE_THEMES,
+  TREND_HUES,
+  TREND_STATUS,
   type TileTheme,
   type TileTone,
   alpha,
   glass,
+  type MarketTrend,
 } from '@/lib/tokens'
 
-type Trend = 'up' | 'down' | 'flat'
 
 export interface PortfolioSummaryPeriod {
   id: string
@@ -24,7 +25,7 @@ export interface PortfolioSummaryPeriod {
   pnl: string
   /** Pre-formatted signed return (e.g. `+0.98%`). */
   pnlPct: string
-  /** Rising = mint, falling = coral, flat = neutral. */
+  /** Coloured through `TREND_HUES` (red up, green down by default); flat is neutral. */
   trend: 'up' | 'down' | 'flat'
   /** Net asset value series for the period; the chart is auto-scaled to its min / max. */
   points: number[]
@@ -51,10 +52,9 @@ export interface PortfolioSummaryCardProps {
   tone?: TileTone
 }
 
-function trendColors(trend: Trend, theme: TileTheme) {
-  const token =
-    SEMANTIC_TOKENS[trend === 'up' ? 'normal' : trend === 'down' ? 'error' : 'disabled']
-  const hue = trend === 'up' ? HUE_PALETTES.mint : trend === 'down' ? HUE_PALETTES.coral : null
+function trendColors(trend: MarketTrend, theme: TileTheme) {
+  const token = SEMANTIC_TOKENS[TREND_STATUS[trend]]
+  const hue = trend === 'flat' ? null : TREND_HUES[trend]
   return {
     line: hue ? hue[500] : theme.dark ? theme.mutedBar : token.dot,
     ink: theme.dark ? (hue ? hue[300] : theme.soft) : token.ink,

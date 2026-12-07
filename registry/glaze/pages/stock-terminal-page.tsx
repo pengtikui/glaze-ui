@@ -11,7 +11,7 @@ import { SegmentedControl } from '@/components/ui/segmented-control'
 import { StatusPill } from '@/components/ui/status-pill'
 import { Tile } from '@/components/ui/tile'
 import { useToast } from '@/components/ui/toast'
-import { SEMANTIC_TOKENS, TILE_THEMES } from '@/lib/tokens'
+import { TILE_THEMES, TREND_HUES } from '@/lib/tokens'
 
 interface TerminalStock extends TradingInstrument {
   sector: string
@@ -206,7 +206,7 @@ export function StockTerminalPage() {
               </span>
               <span
                 className="font-glaze-mono text-[13px] font-bold tabular-nums"
-                style={{ color: SEMANTIC_TOKENS.normal.dot }}
+                style={{ color: TREND_HUES.up[500] }}
               >
                 +¥12,480.36
               </span>

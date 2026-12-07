@@ -1,6 +1,6 @@
 import { cn } from 'cn'
 import { Tile } from '@/components/ui/tile'
-import { HUE_PALETTES, TILE_THEMES, type TileTheme, type TileTone, alpha } from '@/lib/tokens'
+import { TILE_THEMES, TREND_HUES, type TileTheme, type TileTone, alpha } from '@/lib/tokens'
 
 export interface SectorHeatmapItem {
   name: string
@@ -22,11 +22,11 @@ export interface SectorHeatmapCardProps {
 const MIN_ALPHA = 12
 const MAX_ALPHA = 60
 
-/** Mint for gains, coral for losses; intensity scales with |pct| / maxPct. */
+/** `TREND_HUES` up / down colours; intensity scales with |pct| / maxPct. */
 function cellColor(pct: number, maxPct: number, theme: TileTheme) {
   if (pct === 0 || maxPct <= 0) return theme.track
   const ratio = Math.min(1, Math.abs(pct) / maxPct)
-  const hue = pct > 0 ? HUE_PALETTES.mint : HUE_PALETTES.coral
+  const hue = pct > 0 ? TREND_HUES.up : TREND_HUES.down
   return alpha(hue[500], Math.round(MIN_ALPHA + (MAX_ALPHA - MIN_ALPHA) * ratio))
 }
 

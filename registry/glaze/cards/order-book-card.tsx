@@ -1,5 +1,12 @@
 import { Tile } from '@/components/ui/tile'
-import { SEMANTIC_TOKENS, TILE_THEMES, alpha, type TileTone } from '@/lib/tokens'
+import {
+  SEMANTIC_TOKENS,
+  TILE_THEMES,
+  TREND_HUES,
+  TREND_STATUS,
+  alpha,
+  type TileTone,
+} from '@/lib/tokens'
 
 export interface OrderBookLevel {
   price: number
@@ -60,17 +67,18 @@ export function OrderBookCard({
       ? (spread / ((bestAsk + bestBid) / 2)) * 100
       : undefined
 
-  const status = changePct > 0 ? 'normal' : changePct < 0 ? 'error' : 'disabled'
+  const status = TREND_STATUS[changePct > 0 ? 'up' : changePct < 0 ? 'down' : 'flat']
   const token = SEMANTIC_TOKENS[status]
-  const upInk = theme.dark ? 'var(--glaze-mint-300)' : SEMANTIC_TOKENS.normal.ink
-  const downInk = theme.dark ? 'var(--glaze-coral-300)' : SEMANTIC_TOKENS.error.ink
+  const upInk = theme.dark ? TREND_HUES.up[300] : TREND_HUES.up[700]
+  const downInk = theme.dark ? TREND_HUES.down[300] : TREND_HUES.down[700]
   const lastInk = changePct > 0 ? upInk : changePct < 0 ? downInk : theme.ink
   const barPct = theme.dark ? 30 : 18
 
   const renderRows = (rows: OrderBookLevel[], side: 'ask' | 'bid') =>
     rows.map((row, i) => {
       const level = side === 'ask' ? rows.length - i : i + 1
-      const color = side === 'ask' ? 'var(--glaze-coral-500)' : 'var(--glaze-mint-500)'
+      // Bids share the rising colour and asks the falling one.
+      const color = side === 'ask' ? TREND_HUES.down[500] : TREND_HUES.up[500]
       return (
         <div
           key={`${side}-${i}-${row.price}`}

@@ -4,7 +4,7 @@
 
 - **284 项 shadcn Registry 产物**：包含基础样式与工具库（8 项）、**84 个单文件基础 UI / 图表 / AI / 拓扑组件**、**156 张专用业务卡片（`/cards`）**、**17 个复合通用业务 Blocks（`/blocks`）**以及 **19 个完整业务页面（`/pages`）**，均支持 `npx shadcn@latest add @glaze/<name>` 一键安装。
 - **拖拽交互 Blocks 与页面**：基于 `@dnd-kit/react` 的任务看板、优先级排序清单、仪表盘组件编排与拖拽排班，以及项目看板、可编排数据看板两个完整页面，支持指针、触屏与键盘拖拽。
-- **股票与金融套件**：16 张「金融与行情」卡片（个股报价、K 线、五档盘口、自选股、快捷下单、资产配置、板块热力、行情跑马灯等），股票交易台、市场行情总览、投资组合总览 3 个 Blocks，以及股票交易终端、个人财富管理看板两个完整页面；涨跌统一使用 Glaze 语义色（上涨 mint、下跌 coral）。
+- **股票与金融套件**：16 张「金融与行情」卡片（个股报价、K 线、五档盘口、自选股、快捷下单、资产配置、板块热力、行情跑马灯等），股票交易台、市场行情总览、投资组合总览 3 个 Blocks，以及股票交易终端、个人财富管理看板两个完整页面；涨跌配色遵循 A 股习惯（红涨绿跌：上涨 coral、下跌 mint），统一由 `@/lib/tokens` 的 `TREND_HUES` / `TREND_STATUS` 控制，对调即可切换为绿涨红跌。
 - **Typeset 富文本排版**：`@glaze/typeset` 一份样式表搞定渲染后的 Markdown、CMS 富文本与流式 AI 输出——`typeset` 容器 + `docs / chat / reading / compact` 预设，三个变量控制字号、行高与块间距，零优先级可被工具类覆盖，`not-typeset` 排除子树，`typeset-inherit` 适配柔彩与深色瓷砖。
 - **完整暗色模式**：全部颜色为 CSS 变量，`<html>` 切换 `.dark` 即可零闪烁换肤；内置 `@glaze/theme`（`useTheme` + 首屏初始化脚本）与 `<ThemeToggle />`，支持浅色 / 深色 / 跟随系统。
 - **Astro 文档站（预渲染 + Islands 按需水合，部署于 Cloudflare Workers）+ Markdown 内容维护 + Shiki 代码高亮**：内置三栏布局、全局 `⌘K` 搜索、Preview / Code 切换与 Base UI API 参考表。

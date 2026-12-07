@@ -2,7 +2,7 @@ import * as React from 'react'
 import { cn } from 'cn'
 import { SegmentedControl } from '@/components/ui/segmented-control'
 import { Tile } from '@/components/ui/tile'
-import { HUE_PALETTES, TILE_THEMES, type TileTheme, type TileTone } from '@/lib/tokens'
+import { TILE_THEMES, TREND_HUES, type TileTheme, type TileTone } from '@/lib/tokens'
 
 export interface MarketMoversItem {
   /** Ticker / security code, rendered in mono. */
@@ -38,7 +38,7 @@ export interface MarketMoversCardProps {
 
 function pctColor(pct: number, theme: TileTheme) {
   if (pct === 0) return theme.soft
-  const hue = pct > 0 ? HUE_PALETTES.mint : HUE_PALETTES.coral
+  const hue = pct > 0 ? TREND_HUES.up : TREND_HUES.down
   return theme.dark ? hue[300] : hue[700]
 }
 

@@ -1,7 +1,14 @@
 import * as React from 'react'
 import { SegmentedControl } from '@/components/ui/segmented-control'
 import { Tile } from '@/components/ui/tile'
-import { SEMANTIC_TOKENS, TILE_THEMES, alpha, type TileTone } from '@/lib/tokens'
+import {
+  SEMANTIC_TOKENS,
+  TILE_THEMES,
+  TREND_HUES,
+  TREND_STATUS,
+  alpha,
+  type TileTone,
+} from '@/lib/tokens'
 
 export interface Candle {
   /** Category label of the candle (date / time), shown on the axis and while hovering. */
@@ -41,8 +48,8 @@ const PRICE_BOTTOM = 70
 const VOLUME_TOP = 78
 const BODY_RATIO = 0.64
 const GRID_STEPS = 4
-const UP = 'var(--glaze-mint-500)'
-const DOWN = 'var(--glaze-coral-500)'
+const UP = TREND_HUES.up[500]
+const DOWN = TREND_HUES.down[500]
 
 function formatVolume(v: number) {
   if (v >= 1e8) return `${(v / 1e8).toFixed(2)}亿`
@@ -111,10 +118,10 @@ export function CandlestickChartCard({
   const changePct = prevClose !== 0 ? (change / prevClose) * 100 : 0
   const activeMa = plot?.ma5[activeIndex] ?? null
 
-  const status = change > 0 ? 'normal' : change < 0 ? 'error' : 'disabled'
+  const status = TREND_STATUS[change > 0 ? 'up' : change < 0 ? 'down' : 'flat']
   const token = SEMANTIC_TOKENS[status]
-  const upInk = theme.dark ? 'var(--glaze-mint-300)' : SEMANTIC_TOKENS.normal.ink
-  const downInk = theme.dark ? 'var(--glaze-coral-300)' : SEMANTIC_TOKENS.error.ink
+  const upInk = theme.dark ? TREND_HUES.up[300] : TREND_HUES.up[700]
+  const downInk = theme.dark ? TREND_HUES.down[300] : TREND_HUES.down[700]
   const changeInk = change > 0 ? upInk : change < 0 ? downInk : theme.ink
   const gridColor = theme.dark
     ? 'rgba(255,255,255,0.12)'

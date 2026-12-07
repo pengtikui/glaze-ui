@@ -5,7 +5,15 @@ import { SegmentedControl } from '@/components/ui/segmented-control'
 import { SparkChart } from '@/components/ui/spark-chart'
 import { Tile } from '@/components/ui/tile'
 import { Toggle } from '@/components/ui/toggle'
-import { SEMANTIC_TOKENS, TILE_THEMES, alpha, glass, type TileTone } from '@/lib/tokens'
+import {
+  SEMANTIC_TOKENS,
+  TILE_THEMES,
+  TREND_HUES,
+  TREND_STATUS,
+  alpha,
+  glass,
+  type TileTone,
+} from '@/lib/tokens'
 
 export interface WatchlistItem {
   symbol: string
@@ -90,8 +98,8 @@ export function WatchlistCard({
     : theme.id === 'white'
       ? alpha('var(--glaze-n25)', 70)
       : glass(0.36)
-  const upInk = theme.dark ? 'var(--glaze-mint-300)' : SEMANTIC_TOKENS.normal.ink
-  const downInk = theme.dark ? 'var(--glaze-coral-300)' : SEMANTIC_TOKENS.error.ink
+  const upInk = theme.dark ? TREND_HUES.up[300] : TREND_HUES.up[700]
+  const downInk = theme.dark ? TREND_HUES.down[300] : TREND_HUES.down[700]
 
   const handleSelect = (symbol: string) => {
     setCurrent(symbol)
@@ -137,13 +145,13 @@ export function WatchlistCard({
           style={{ '--watch-hover': hoverBg } as React.CSSProperties}
         >
           {items.map((item) => {
-            const status = item.changePct > 0 ? 'normal' : item.changePct < 0 ? 'error' : 'disabled'
+            const status = TREND_STATUS[item.changePct > 0 ? 'up' : item.changePct < 0 ? 'down' : 'flat']
             const token = SEMANTIC_TOKENS[status]
             const lineColor =
               item.changePct > 0
-                ? 'var(--glaze-mint-500)'
+                ? TREND_HUES.up[500]
                 : item.changePct < 0
-                  ? 'var(--glaze-coral-500)'
+                  ? TREND_HUES.down[500]
                   : 'var(--glaze-n300)'
             const pctInk =
               item.changePct > 0 ? upInk : item.changePct < 0 ? downInk : theme.ink

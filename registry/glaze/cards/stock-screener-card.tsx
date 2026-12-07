@@ -8,7 +8,7 @@ import { HueTag } from '@/components/ui/hue-tag'
 import { SparkChart } from '@/components/ui/spark-chart'
 import { StatusPill } from '@/components/ui/status-pill'
 import { Tile } from '@/components/ui/tile'
-import type { Hue, TileTone } from '@/lib/tokens'
+import { TREND_HUES, TREND_STATUS, type Hue, type TileTone } from '@/lib/tokens'
 
 export interface ScreenerStock {
   symbol: string
@@ -42,7 +42,7 @@ export interface StockScreenerCardProps {
   tone?: TileTone
 }
 
-// Mint / coral are reserved for the rise / fall convention, so sectors cycle through the rest.
+// Mint / coral are reserved for the rise / fall colours (TREND_HUES), so sectors cycle through the rest.
 const SECTOR_HUES: Hue[] = ['periwinkle', 'aqua', 'peach', 'lilac', 'sky', 'rose', 'lemon']
 const MAX_SECTOR_TABS = 6
 
@@ -121,7 +121,7 @@ export function StockScreenerCard({
             const pct = ctx.getValue()
             return (
               <StatusPill
-                status={pct > 0 ? 'normal' : pct < 0 ? 'error' : 'disabled'}
+                status={TREND_STATUS[pct > 0 ? 'up' : pct < 0 ? 'down' : 'flat']}
                 label={`${pct > 0 ? '+' : ''}${pct.toFixed(2)}%`}
                 showDot={false}
                 size="sm"
@@ -169,7 +169,7 @@ export function StockScreenerCard({
                 <SparkChart
                   data={rebase(points)}
                   variant="line"
-                  color={rising ? 'var(--glaze-mint-500)' : 'var(--glaze-coral-500)'}
+                  color={rising ? TREND_HUES.up[500] : TREND_HUES.down[500]}
                   strokeWidth={2}
                   height={28}
                   showTooltip={false}

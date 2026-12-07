@@ -609,7 +609,7 @@ export function MiniThumb({ slug, tone }: { slug: string; tone: TileTone }) {
                 <span className="h-1.5 w-6 rounded-full bg-glaze-n300" />
                 <span
                   className="h-2.5 w-5 rounded-full"
-                  style={{ backgroundColor: row === 2 ? 'var(--glaze-coral-300)' : 'var(--glaze-mint-300)' }}
+                  style={{ backgroundColor: row === 2 ? 'var(--glaze-mint-300)' : 'var(--glaze-coral-300)' }}
                 />
               </div>
             ))}
@@ -631,7 +631,7 @@ export function MiniThumb({ slug, tone }: { slug: string; tone: TileTone }) {
                   style={{
                     bottom: `${offset}%`,
                     height: `${height}%`,
-                    backgroundColor: rising ? 'var(--glaze-mint-500)' : 'var(--glaze-coral-500)',
+                    backgroundColor: rising ? 'var(--glaze-coral-500)' : 'var(--glaze-mint-500)',
                   }}
                 />
               </span>

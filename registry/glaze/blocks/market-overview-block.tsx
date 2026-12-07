@@ -10,7 +10,7 @@ import { SegmentedControl } from '@/components/ui/segmented-control'
 import { StatusPill } from '@/components/ui/status-pill'
 import { Tile } from '@/components/ui/tile'
 import { useToast } from '@/components/ui/toast'
-import { SEMANTIC_TOKENS } from '@/lib/tokens'
+import { TREND_HUES } from '@/lib/tokens'
 
 export interface MarketBreadthBucket {
   /** Range label, e.g. `涨停`, `+3~5%`, `平`. */
@@ -52,8 +52,8 @@ export interface MarketOverviewBlockProps {
   className?: string
 }
 
-const UP = SEMANTIC_TOKENS.normal.dot
-const DOWN = SEMANTIC_TOKENS.error.dot
+const UP = TREND_HUES.up[500]
+const DOWN = TREND_HUES.down[500]
 const FLAT = 'var(--glaze-n300)'
 const TREND_COLOR = { up: UP, down: DOWN, flat: FLAT }
 
@@ -361,7 +361,7 @@ function FlowTile({ flows, unit }: { flows: MarketCapitalFlow[]; unit: string })
                 <span className="truncate font-semibold">{flow.name}</span>
                 <span
                   className="shrink-0 font-glaze-mono font-bold tabular-nums"
-                  style={{ color: inflow ? SEMANTIC_TOKENS.normal.ink : SEMANTIC_TOKENS.error.ink }}
+                  style={{ color: inflow ? TREND_HUES.up[700] : TREND_HUES.down[700] }}
                 >
                   {signed(flow.net)}
                 </span>
@@ -386,7 +386,7 @@ function FlowTile({ flows, unit }: { flows: MarketCapitalFlow[]; unit: string })
         <span className="text-[12px] text-glaze-n700">主力净流入</span>
         <span
           className="font-glaze-display text-[16px] font-extrabold tabular-nums"
-          style={{ color: net >= 0 ? SEMANTIC_TOKENS.normal.ink : SEMANTIC_TOKENS.error.ink }}
+          style={{ color: net >= 0 ? TREND_HUES.up[700] : TREND_HUES.down[700] }}
         >
           {signed(net)}
         </span>

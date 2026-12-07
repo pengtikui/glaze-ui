@@ -305,6 +305,25 @@ export const SEMANTIC_TOKENS: Record<
   },
 }
 
+export type MarketTrend = 'up' | 'down' | 'flat'
+
+/**
+ * Rise / fall colours for market data. Glaze follows the mainland-China convention:
+ * red (coral) for rising, green (mint) for falling. Every finance card, block and page
+ * reads these two maps, so swap `up` and `down` in both to get green-up / red-down.
+ */
+export const TREND_HUES: Record<Exclude<MarketTrend, 'flat'>, HuePalette> = {
+  up: HUE_PALETTES.coral,
+  down: HUE_PALETTES.mint,
+}
+
+/** Status token matching each trend, for `<StatusPill>` and `SEMANTIC_TOKENS` lookups. */
+export const TREND_STATUS: Record<MarketTrend, Status> = {
+  up: 'error',
+  down: 'normal',
+  flat: 'disabled',
+}
+
 /**
  * Theme-aware DataViz ramps. Because hue scales mirror in dark mode, sequential /
  * heatmap ramps always run from "close to the surface" to "most prominent".

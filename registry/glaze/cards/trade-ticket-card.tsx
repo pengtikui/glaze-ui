@@ -61,20 +61,21 @@ const QUICK_FILLS = [
   { ratio: 1, label: '全仓' },
 ]
 
-// Tints the sliding thumb and the active label of the side switch (mint = buy, coral = sell).
+// Tints the sliding thumb and the active label of the side switch. Buy takes the rising colour
+// and sell the falling one (coral / mint, matching TREND_HUES); Tailwind needs the literal classes.
 const SIDE_ACCENT: Record<TradeSide, string> = {
-  buy: '[&>span[role=presentation]]:bg-glaze-mint-100! [&_[data-active]]:text-glaze-mint-700!',
-  sell: '[&>span[role=presentation]]:bg-glaze-coral-100! [&_[data-active]]:text-glaze-coral-700!',
+  buy: '[&>span[role=presentation]]:bg-glaze-coral-100! [&_[data-active]]:text-glaze-coral-700!',
+  sell: '[&>span[role=presentation]]:bg-glaze-mint-100! [&_[data-active]]:text-glaze-mint-700!',
 }
 
 const SUBMIT_ACCENT: Record<TradeSide, { solid: string; onDark: string }> = {
   buy: {
-    solid: 'bg-glaze-mint-700 hover:bg-glaze-mint-700',
-    onDark: 'bg-glaze-mint-500 hover:bg-glaze-mint-500',
-  },
-  sell: {
     solid: 'bg-glaze-coral-700 hover:bg-glaze-coral-700',
     onDark: 'bg-glaze-coral-500 hover:bg-glaze-coral-500',
+  },
+  sell: {
+    solid: 'bg-glaze-mint-700 hover:bg-glaze-mint-700',
+    onDark: 'bg-glaze-mint-500 hover:bg-glaze-mint-500',
   },
 }
 

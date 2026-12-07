@@ -90,6 +90,7 @@ AI Agent 生成任何 Glaze 页面或组件时，**必须**遵守以下视觉与
    - **9 组柔彩色相 (`Hue`)**：`'sky' | 'mint' | 'peach' | 'lilac' | 'rose' | 'lemon' | 'aqua' | 'periwinkle' | 'coral'`。
    - **14 种卡片色调 (`TileTone`)**：`'white' | Hue | 'sky-dark' | 'lilac-dark' | 'aqua-dark' | 'ink'`。
    - **5 种语义状态 (`Status`)**：`'normal' | 'warning' | 'error' | 'info' | 'disabled'`。
+   - **行情涨跌色**：红涨绿跌（上涨 coral、下跌 mint）。涨跌、盈亏、买卖、资金流入流出一律读取 `@/lib/tokens` 的 `TREND_HUES` / `TREND_STATUS`，不要直接写 `mint` / `coral` 或 `'normal'` / `'error'`。
    - 仪表盘中避免满屏高饱和色块：推荐 **60% 纯白卡 + 30% 柔彩卡 + 10% 深色聚焦卡（最多 1-2 张）**。
 4. **Base UI 1.9 规范（绝不使用 Radix API）**：
    - 底层是 `@base-ui/react` v1.9，**禁止使用 Radix 的 `asChild` 属性**。
