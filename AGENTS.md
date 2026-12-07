@@ -210,6 +210,10 @@ pnpm run deploy
 pnpm dev
 ```
 
+### 提交规范
+
+- commit 信息不要添加 `Co-Authored-By` 等署名行。
+
 ### 仓库目录结构
 
 - `registry/glaze/styles/glaze.css` — 核心样式、明暗两套 CSS 变量与 Tailwind v4 主题映射
