@@ -1,13 +1,13 @@
-import * as React from 'react'
-import { ArrowUpRight, TerminalWindow } from '@phosphor-icons/react'
-import { IconTile } from '@/components/ui/icon-tile'
+import { ArrowUpRight } from '@phosphor-icons/react'
+import { Terminal } from 'kubai-icons-react/duotone'
+import { FeatureIcon, type FeatureIconProps } from '@/components/ui/feature-icon'
 import { Tile } from '@/components/ui/tile'
 import { HUE_PALETTES, TILE_THEMES, type Hue, type TileTone } from '@/lib/tokens'
 
 export interface QuickEntryCardProps {
   title: string
   subtitle?: string
-  icon?: React.ReactNode
+  icon?: FeatureIconProps['icon']
   tone?: TileTone
   href?: string
   onClick?: () => void
@@ -22,18 +22,11 @@ export function QuickEntryCard({
   onClick,
 }: QuickEntryCardProps) {
   const theme = TILE_THEMES[tone]
-  const iconHue =
-    tone in HUE_PALETTES
-      ? (tone as Hue)
-      : theme.dark
-        ? 'dark-glass'
-        : 'sky'
+  const iconHue: Hue = tone in HUE_PALETTES ? (tone as Hue) : 'sky'
   return (
     <Tile size="s" tone={tone} href={href} onClick={onClick} interactive>
       <span className="flex items-start justify-between gap-2">
-        <IconTile hue={iconHue} size="md">
-          {icon ?? <TerminalWindow size={22} />}
-        </IconTile>
+        <FeatureIcon icon={icon ?? Terminal} hue={iconHue} surface="tinted" />
         <ArrowUpRight size={20} weight="bold" className="shrink-0" />
       </span>
       <span className="flex min-w-0 flex-col gap-0.5">

@@ -14,6 +14,17 @@ import {
   WifiHigh,
 } from '@phosphor-icons/react'
 import {
+  Activity,
+  Code,
+  Database,
+  FileText,
+  Images,
+  Kanban,
+  PenTool,
+  Shield,
+  Terminal,
+} from 'kubai-icons-react/duotone'
+import {
   ActivityFeedCard,
   AiAgentStatusCard,
   AiApprovalCard,
@@ -560,7 +571,7 @@ export const CARD_PREVIEW_RENDERERS: Record<string, (ctx: BlockPreviewContext) =
                     tone="lilac"
                     title="接口文档"
                     subtitle="42 个接口 · 昨天更新"
-                    icon={<Stack size={20} weight="duotone" />}
+                    icon={FileText}
                     onClick={() => toast({ title: '已打开接口文档', status: 'info' })}
                   />
   ),
@@ -583,7 +594,7 @@ export const CARD_PREVIEW_RENDERERS: Record<string, (ctx: BlockPreviewContext) =
                     description={demoSwitch ? '已启用 · 03:00' : '已暂停'}
                     checked={demoSwitch}
                     onCheckedChange={setDemoSwitch}
-                    icon={<HardDrives size={18} weight="duotone" />}
+                    icon={Database}
                     iconHue="mint"
                   />
   ),
@@ -677,14 +688,14 @@ export const CARD_PREVIEW_RENDERERS: Record<string, (ctx: BlockPreviewContext) =
                     title="常用应用"
                     summary="8 个"
                     apps={[
-                      { id: '1', name: '文档', mark: '文', hue: 'sky' },
-                      { id: '2', name: '代码', mark: '码', hue: 'periwinkle' },
-                      { id: '3', name: '看板', mark: '看', hue: 'mint' },
-                      { id: '4', name: '监控', mark: '监', hue: 'peach', badge: 2 },
-                      { id: '5', name: '设计', mark: '设', hue: 'lilac' },
-                      { id: '6', name: '相册', mark: '相', hue: 'rose' },
-                      { id: '7', name: '终端', mark: '终', hue: 'aqua' },
-                      { id: '8', name: '安全', mark: '盾', hue: 'lemon' },
+                      { id: '1', name: '文档', icon: FileText, hue: 'sky' },
+                      { id: '2', name: '代码', icon: Code, hue: 'periwinkle' },
+                      { id: '3', name: '看板', icon: Kanban, hue: 'mint' },
+                      { id: '4', name: '监控', icon: Activity, hue: 'peach', count: 2 },
+                      { id: '5', name: '设计', icon: PenTool, hue: 'lilac' },
+                      { id: '6', name: '相册', icon: Images, hue: 'rose' },
+                      { id: '7', name: '终端', icon: Terminal, hue: 'aqua' },
+                      { id: '8', name: '安全', icon: Shield, hue: 'lemon' },
                     ]}
                   />
   ),

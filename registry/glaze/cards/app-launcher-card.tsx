@@ -1,14 +1,13 @@
-import * as React from 'react'
-import { IconTile } from '@/components/ui/icon-tile'
+import { FeatureIcon, type FeatureIconProps } from '@/components/ui/feature-icon'
 import { Tile } from '@/components/ui/tile'
 import { TILE_THEMES, type Hue, type TileTone } from '@/lib/tokens'
 
 export interface AppLauncherItem {
   id: string
   name: string
-  mark: React.ReactNode
+  icon: FeatureIconProps['icon']
   hue: Hue
-  badge?: number
+  count?: number
   href?: string
   onClick?: () => void
 }
@@ -43,15 +42,7 @@ export function AppLauncherCard({
             onClick={app.onClick}
             className="group flex flex-col items-center gap-2 border-0 bg-transparent p-0 cursor-pointer glaze-focus rounded-inner"
           >
-            <IconTile
-              hue={app.hue}
-              size="lg"
-              badge={app.badge}
-              badgeRingColor={theme.bg}
-              className="text-[20px] transition-transform duration-150 group-hover:scale-105 group-active:scale-95"
-            >
-              {app.mark}
-            </IconTile>
+            <FeatureIcon icon={app.icon} hue={app.hue} surface="tinted" count={app.count} />
             <span
               className="max-w-full truncate text-[11px] font-medium whitespace-nowrap"
               style={{ color: theme.soft }}

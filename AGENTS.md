@@ -78,7 +78,7 @@ src/
 - `registry.json`、`public/r/*.json`（shadcn item，用户安装时读取）
 - `src/docs/generated/{components,cards,blocks,pages}-api.json`（文档站 API 表与源码）
 - `public/llms.txt`、`public/llms-full.txt`、`public/llms/**`
-- `public/data/kubai-*.json`
+- `public/data/kubai-{meta,duotone}.json`
 
 要改这些内容，改源头：组件源码、`scripts/catalog-meta.mjs`，或 `scripts/build-registry.mjs` 里的模板文字。
 
@@ -145,7 +145,7 @@ src/
 - 单文件、可独立拷贝；只依赖 §4 列出的别名和 npm 包。
 - 底层是 Base UI 1.9，**不要用 Radix API**：没有 `asChild`，组合触发器用 `render={<Button />}`，或 Glaze 封装的 `trigger` prop。
 - `cn` 从 `'cn'` 导入。
-- 图标：14–20px 的控件图标用 `@phosphor-icons/react`；24–48px 的卡片徽标、入口图标用 `kubai-icons-react/duotone` 配 `<GlazeIcon />`。不要引入 `lucide-react`。
+- 图标按作用分两档：控件、列表行、跟在文字旁的状态用 `@phosphor-icons/react`（14–20px，需要底色时套 `<ItemIcon>`）；卡片主图标、功能入口、应用图标、空状态和结果页用 `kubai-icons-react/duotone` 配 `<FeatureIcon>`（24px 以上）。Kubai 只用双色这一种风格，缺图时给 `FeatureIcon` 传 Phosphor 元素兜底。不要引入 `lucide-react`。
 - 涨跌、盈亏、买卖、资金流向一律读 `TREND_HUES` / `TREND_STATUS`（红涨绿跌），不要直接写 `coral` / `mint` 或 `'error'` / `'normal'`。
 
 ### 颜色与暗色模式

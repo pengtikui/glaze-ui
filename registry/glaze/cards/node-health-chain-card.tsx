@@ -1,5 +1,5 @@
 import { ArrowRight } from '@phosphor-icons/react'
-import { IconTile } from '@/components/ui/icon-tile'
+import { ItemIcon } from '@/components/ui/item-icon'
 import { StatusDot } from '@/components/ui/status-dot'
 import { StatusPill } from '@/components/ui/status-pill'
 import { Tile } from '@/components/ui/tile'
@@ -53,9 +53,9 @@ export function NodeHealthChainCard({
                     : glass(0.68),
               }}
             >
-              <IconTile hue={node.hue} size="sm">
+              <ItemIcon hue={node.hue} size="sm">
                 <TopologyKindIcon kind={node.kind} size={16} />
-              </IconTile>
+              </ItemIcon>
               <div className="flex flex-col">
                 <span className="flex items-center gap-1.5 text-[12px] font-bold whitespace-nowrap">
                   <span>{node.label}</span>

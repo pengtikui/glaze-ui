@@ -10,7 +10,7 @@ import {
 import { cn } from 'cn'
 import { Button } from '@/components/ui/button'
 import { HueTag } from '@/components/ui/hue-tag'
-import { IconTile } from '@/components/ui/icon-tile'
+import { ItemIcon } from '@/components/ui/item-icon'
 import { ScrollArea } from '@/components/ui/scroll-area'
 import { SparkChart } from '@/components/ui/spark-chart'
 import { StatusDot } from '@/components/ui/status-dot'
@@ -111,9 +111,9 @@ export function TopologyInspector({
         {/* Header */}
         <div className="flex items-start justify-between gap-3 px-5 pt-5 pb-3">
           <div className="flex min-w-0 items-center gap-3">
-            <IconTile hue={hue} size="md">
+            <ItemIcon hue={hue} size="md">
               <FlowArrow size={18} weight="duotone" />
-            </IconTile>
+            </ItemIcon>
             <div className="min-w-0">
               <h3 className="m-0 truncate font-glaze-display text-[16px] font-extrabold text-glaze-n900">
                 {edge.data?.label ?? '网络链路'}
@@ -367,9 +367,9 @@ export function TopologyInspector({
       {/* Header */}
       <div className="flex items-start justify-between gap-3 px-5 pt-5 pb-3">
         <div className="flex min-w-0 items-center gap-3">
-          <IconTile hue={hue} size="md">
+          <ItemIcon hue={hue} size="md">
             {node.data.icon ?? <TopologyKindIcon kind={kind} size={18} />}
-          </IconTile>
+          </ItemIcon>
           <div className="min-w-0">
             <h3 className="m-0 truncate font-glaze-display text-[16px] font-extrabold text-glaze-n900">
               {node.data.label}

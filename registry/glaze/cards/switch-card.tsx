@@ -1,6 +1,5 @@
-import * as React from 'react'
-import { ArrowsClockwise } from '@phosphor-icons/react'
-import { IconTile } from '@/components/ui/icon-tile'
+import { RotateCw } from 'kubai-icons-react/duotone'
+import { FeatureIcon, type FeatureIconProps } from '@/components/ui/feature-icon'
 import { Switch } from '@/components/ui/switch'
 import { Tile } from '@/components/ui/tile'
 import { TILE_THEMES, type Hue, type TileTone } from '@/lib/tokens'
@@ -11,7 +10,7 @@ export interface SwitchCardProps {
   checked?: boolean
   defaultChecked?: boolean
   onCheckedChange?: (checked: boolean) => void
-  icon?: React.ReactNode
+  icon?: FeatureIconProps['icon']
   iconHue?: Hue
   tone?: TileTone
 }
@@ -30,9 +29,7 @@ export function SwitchCard({
   return (
     <Tile size="s" tone={tone}>
       <span className="flex items-start justify-between">
-        <IconTile hue={iconHue} size="md">
-          {icon ?? <ArrowsClockwise size={22} />}
-        </IconTile>
+        <FeatureIcon icon={icon ?? RotateCw} hue={iconHue} surface="tinted" />
         <Switch
           hue={iconHue}
           checked={checked}

@@ -1,16 +1,15 @@
-import * as React from 'react'
-import { Warning } from '@phosphor-icons/react'
+import { TriangleAlert } from 'kubai-icons-react/duotone'
 import { Button } from '@/components/ui/button'
-import { IconTile } from '@/components/ui/icon-tile'
+import { FeatureIcon, type FeatureIconProps } from '@/components/ui/feature-icon'
 import { Tile } from '@/components/ui/tile'
-import { TILE_THEMES, type TileTone } from '@/lib/tokens'
+import { HUE_PALETTES, TILE_THEMES, type Hue, type TileTone } from '@/lib/tokens'
 
 export interface AlertBannerCardProps {
   title: string
   description?: string
   actionLabel: string
   onAction?: () => void
-  icon?: React.ReactNode
+  icon?: FeatureIconProps['icon']
   tone?: TileTone
 }
 
@@ -23,15 +22,14 @@ export function AlertBannerCard({
   tone = 'coral',
 }: AlertBannerCardProps) {
   const theme = TILE_THEMES[tone]
+  const iconHue: Hue = tone in HUE_PALETTES ? (tone as Hue) : 'coral'
   return (
     <Tile
       size="w"
       tone={tone}
       className="flex-row items-center gap-5 sm:gap-6 px-7"
     >
-      <IconTile hue="coral-solid" size="xl" style={{ backgroundColor: theme.accent }}>
-        {icon ?? <Warning size={30} />}
-      </IconTile>
+      <FeatureIcon icon={icon ?? TriangleAlert} hue={iconHue} surface="solid" size="xl" />
       <span className="flex-1 min-w-0 flex flex-col gap-1.5">
         <span className="font-glaze-display text-[20px] sm:text-[22px] leading-7 font-extrabold">
           {title}

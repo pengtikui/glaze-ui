@@ -36,7 +36,7 @@ import { AiContextMeter, AiModelSelector } from '@/components/ui/ai-context-mete
 import { AreaChart } from '@/components/ui/area-chart'
 import { Button } from '@/components/ui/button'
 import { Checkbox } from '@/components/ui/checkbox'
-import { GlazeIcon } from '@/components/ui/glaze-icon'
+import { FeatureIcon } from '@/components/ui/feature-icon'
 import { Grid } from '@/components/ui/grid'
 import { HueTag } from '@/components/ui/hue-tag'
 import { Input } from '@/components/ui/input'
@@ -510,7 +510,7 @@ export function HomePageContent({ counts, featuredPages, featuredBlocks }: HomeP
             {/* 4. White Live Animated Icons Tile (1×1) */}
             <Tile size="s" tone="white" className="justify-between gap-3">
               <div className="flex items-center justify-between">
-                <span className="text-[13px] font-bold text-glaze-n900">5,345 图标</span>
+                <span className="text-[13px] font-bold text-glaze-n900">802 图标</span>
                 <a
                   href="/icons"
                   className="inline-flex items-center gap-0.5 text-[12px] font-semibold text-glaze-periwinkle-700 no-underline hover:underline"
@@ -528,7 +528,7 @@ export function HomePageContent({ counts, featuredPages, featuredBlocks }: HomeP
                     title={item.label}
                     className="flex items-center justify-center no-underline"
                   >
-                    <GlazeIcon
+                    <FeatureIcon
                       icon={item.icon}
                       hue={item.hue}
                       surface="tinted"
@@ -809,21 +809,21 @@ export function HomePageContent({ counts, featuredPages, featuredBlocks }: HomeP
             <div className="flex flex-col gap-0.5">
               <div className="flex items-baseline gap-2">
                 <span className="font-glaze-display text-[22px] font-extrabold text-glaze-sky-900">
-                  5,345
+                  802
                 </span>
                 <span className="font-glaze-display text-[16px] font-extrabold text-glaze-n900">
                   图标
                 </span>
               </div>
-              <span className="text-[12.5px] text-glaze-n600">双色 · 动效 · 线性</span>
+              <span className="text-[12.5px] text-glaze-n600">Kubai 双色</span>
             </div>
 
             <div className="flex items-center gap-2">
-              <GlazeIcon icon={KubaiBlocks} hue="sky" surface="tinted" size="sm" />
-              <GlazeIcon icon={KubaiChartPie} hue="mint" surface="tinted" size="sm" />
-              <GlazeIcon icon={KubaiBot} hue="periwinkle" surface="tinted" size="sm" />
-              <GlazeIcon icon={KubaiNetwork} hue="aqua" surface="tinted" size="sm" />
-              <GlazeIcon icon={KubaiSliders} hue="peach" surface="tinted" size="sm" />
+              <FeatureIcon icon={KubaiBlocks} hue="sky" surface="tinted" size={20} />
+              <FeatureIcon icon={KubaiChartPie} hue="mint" surface="tinted" size={20} />
+              <FeatureIcon icon={KubaiBot} hue="periwinkle" surface="tinted" size={20} />
+              <FeatureIcon icon={KubaiNetwork} hue="aqua" surface="tinted" size={20} />
+              <FeatureIcon icon={KubaiSliders} hue="peach" surface="tinted" size={20} />
               <ArrowRight
                 size={16}
                 weight="bold"

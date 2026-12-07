@@ -36,7 +36,7 @@ interactiveWidget: ai-endpoints
 - Code:
   1. Base UI 1.9: use `render={<Button />}` or `trigger`. NEVER `asChild`.
   2. Direct imports: `@/components/ui/<slug>`, `@/components/cards/<slug>`, `@/components/blocks/<slug>`.
-  3. Icons: `@phosphor-icons/react`. Class merge: `import { cn } from 'cn'`.
+  3. Icons: controls, list rows and inline status use `@phosphor-icons/react` (14–20px; boxed: `<ItemIcon>`). Card hero icons, app entries, empty and result states use `kubai-icons-react/duotone` in `<FeatureIcon>` (24px+). Class merge: `import { cn } from 'cn'`.
   4. No `backdrop-blur` on backdrops. Root providers: `<TooltipProvider>` + `<ToastProvider>`.
 ```
 

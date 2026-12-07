@@ -62,7 +62,7 @@ export interface TopologyNodeData extends Record<string, unknown> {
   subtitle?: string
   /** Semantic device / architecture kind used for default icon & hue */
   kind?: TopologyNodeKind
-  /** Accent hue for IconTile & highlight ring */
+  /** Accent hue for ItemIcon & highlight ring */
   hue?: Hue
   /** Optional card surface tone (defaults to 'white') */
   tone?: TileTone

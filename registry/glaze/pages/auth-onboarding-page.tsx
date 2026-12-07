@@ -1,7 +1,9 @@
 import * as React from 'react'
-import { CheckCircle, RocketLaunch, Sparkle } from '@phosphor-icons/react'
+import { RocketLaunch, Sparkle } from '@phosphor-icons/react'
+import { CircleCheck } from 'kubai-icons-react/duotone'
 import { AuthLoginBlock } from '@/components/blocks/auth-login-block'
 import { Button } from '@/components/ui/button'
+import { FeatureIcon } from '@/components/ui/feature-icon'
 import { HueTag } from '@/components/ui/hue-tag'
 import { Input } from '@/components/ui/input'
 import { Progress } from '@/components/ui/progress'
@@ -137,7 +139,7 @@ export function AuthOnboardingPage() {
 
             {step === 3 && (
               <div className="flex flex-col items-center gap-4 rounded-inner bg-glaze-mint-100/70 p-8 text-center">
-                <CheckCircle size={44} weight="duotone" className="text-glaze-mint-700" />
+                <FeatureIcon icon={CircleCheck} hue="mint" surface="none" size={44} />
                 <div className="flex items-center gap-2">
                   <span className="font-glaze-display text-[22px] font-extrabold text-glaze-sky-900">
                     {workspaceName} 已就绪

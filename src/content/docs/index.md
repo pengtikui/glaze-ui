@@ -13,7 +13,7 @@ order: 1
 | [卡片](/cards) | 156 | `components/cards/` | 放进 4 列栅格的指标、图表、列表卡片 |
 | [区块](/blocks) | 17 | `components/blocks/` | 登录、数据表、看板这类拼好的界面片段 |
 | [页面](/pages) | 19 | `components/pages/` | 能直接运行的整页 |
-| [图标](/icons) | 5,345 | — | Kubai 图标，配合 `<GlazeIcon />` 使用 |
+| [图标](/icons) | 802 | — | Kubai 双色图标，配合 `<FeatureIcon />` 使用 |
 
 ## 约定
 
@@ -21,7 +21,7 @@ order: 1
 - 单行控件都是胶囊形，高 `44px`。
 - 颜色用 Token 类（`bg-glaze-*` / `text-glaze-*`），不写死色值，[暗色模式](/docs/foundations#暗色模式)自动生效。
 - 底层是 Base UI：自定义触发元素用 `render` 或 `trigger`，没有 Radix 的 `asChild`。
-- 小图标用 `@phosphor-icons/react`，卡片上的大图标用 [`<GlazeIcon />`](/docs/icons)。
+- 小图标用 `@phosphor-icons/react`，卡片主图标和功能入口用 [`<FeatureIcon />`](/docs/icons)。
 - 合并类名用 `import { cn } from 'cn'`。
 
 ## 下一步

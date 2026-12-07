@@ -1,0 +1,25 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "item-icon",
+  "type": "registry:ui",
+  "title": "ItemIcon (小图标)",
+  "description": "列表行和标题旁带底色的小图标。",
+  "dependencies": [
+    "cn"
+  ],
+  "registryDependencies": [
+    "@glaze/style",
+    "@glaze/tile",
+    "@glaze/tokens"
+  ],
+  "categories": [
+    "primitives"
+  ],
+  "files": [
+    {
+      "path": "registry/glaze/ui/item-icon.tsx",
+      "type": "registry:ui",
+      "content": "import * as React from 'react'\nimport { cn } from 'cn'\nimport { HUE_PALETTES, TILE_THEMES, type Hue, type TileTone, glass } from '@/lib/tokens'\nimport { useTileTheme } from '@/components/ui/tile'\n\nexport interface ItemIconProps extends React.HTMLAttributes<HTMLSpanElement> {\n  /** 颜色；放在深色卡片上时自动改为半透明白底 */\n  hue?: Hue | 'neutral'\n  /** 尺寸：sm 32px、md 40px（底托边长） */\n  size?: 'sm' | 'md'\n  /** 圆角：icon 10px、control 14px、full 圆形 */\n  radius?: 'icon' | 'control' | 'full'\n  /** 所在卡片底色；默认读取外层 <Tile> 的 tone */\n  onTone?: TileTone\n}\n\n/**\n * 列表行、标题旁的小图标底托，放 14–20px 的 Phosphor 图标或一两个字。\n * 卡片主图标、功能入口等大图标用 FeatureIcon。\n */\nexport function ItemIcon({\n  hue = 'sky',\n  size = 'md',\n  radius = 'control',\n  onTone,\n  className,\n  style,\n  children,\n  ...props\n}: ItemIconProps) {\n  const tileTheme = useTileTheme()\n  const theme = onTone ? TILE_THEMES[onTone] : tileTheme\n\n  const colors: React.CSSProperties = theme.dark\n    ? { backgroundColor: theme.track, color: theme.ink }\n    : hue === 'neutral'\n      ? {\n          backgroundColor: theme.id === 'white' ? 'var(--glaze-n50)' : glass(0.68),\n          color: theme.ink,\n        }\n      : {\n          backgroundColor:\n            HUE_PALETTES[hue][100] === theme.bg ? glass(0.68) : HUE_PALETTES[hue][100],\n          color: HUE_PALETTES[hue][700],\n        }\n\n  return (\n    <span\n      data-item-icon=\"\"\n      className={cn(\n        'relative inline-flex shrink-0 items-center justify-center',\n        size === 'sm' && 'h-8 w-8 text-[15px]',\n        size === 'md' && 'h-10 w-10 text-[18px]',\n        radius === 'icon' && 'rounded-icon',\n        radius === 'control' && 'rounded-control',\n        radius === 'full' && 'rounded-full',\n        className,\n      )}\n      style={{ ...colors, ...style }}\n      {...props}\n    >\n      {children}\n    </span>\n  )\n}\n"
+    }
+  ]
+}

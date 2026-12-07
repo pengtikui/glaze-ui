@@ -1,6 +1,7 @@
-import { CloudSun } from '@phosphor-icons/react'
+import { CloudSun } from 'kubai-icons-react/duotone'
+import { FeatureIcon } from '@/components/ui/feature-icon'
 import { Tile } from '@/components/ui/tile'
-import { TILE_THEMES, type TileTone } from '@/lib/tokens'
+import { HUE_PALETTES, TILE_THEMES, type Hue, type TileTone } from '@/lib/tokens'
 
 export function WeatherCard({
   city,
@@ -22,7 +23,12 @@ export function WeatherCard({
         <span className="truncate text-[14px] font-medium" style={{ color: theme.soft }}>
           {city}
         </span>
-        <CloudSun size={24} weight="duotone" className="shrink-0" style={{ color: theme.accent }} />
+        <FeatureIcon
+          icon={CloudSun}
+          hue={tone in HUE_PALETTES ? (tone as Hue) : 'sky'}
+          surface="none"
+          size={28}
+        />
       </div>
       <div className="min-w-0">
         <div className="font-glaze-display text-[52px] leading-none font-extrabold tracking-[-0.03em]">

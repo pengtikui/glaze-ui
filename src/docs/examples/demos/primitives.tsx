@@ -8,7 +8,6 @@ import {
   Cpu,
   Gear,
   House,
-  Lightning,
   ListBullets,
   ShieldCheck,
   Sparkle,
@@ -29,10 +28,10 @@ import {
 } from 'kubai-icons-react/duotone'
 import { Button } from '@/components/ui/button'
 import { CountBadge } from '@/components/ui/count-badge'
-import { GlazeIcon } from '@/components/ui/glaze-icon'
+import { FeatureIcon } from '@/components/ui/feature-icon'
 import { Grid } from '@/components/ui/grid'
 import { HueTag } from '@/components/ui/hue-tag'
-import { IconTile } from '@/components/ui/icon-tile'
+import { ItemIcon } from '@/components/ui/item-icon'
 import { SegmentedControl } from '@/components/ui/segmented-control'
 import { StatusDot } from '@/components/ui/status-dot'
 import { StatusPill } from '@/components/ui/status-pill'
@@ -769,91 +768,93 @@ export function Example() {
     ],
   },
 
-  'icon-tile': {
+  'item-icon': {
     hero: {
       render: () => (
         <div className="flex flex-wrap items-center gap-3">
-          <IconTile hue="sky" size="md"><House size={20} weight="duotone" /></IconTile>
-          <IconTile hue="mint" size="md"><Sparkle size={20} weight="duotone" /></IconTile>
-          <IconTile hue="peach" size="md"><Bell size={20} weight="duotone" /></IconTile>
-          <IconTile hue="periwinkle" size="lg"><Gear size={24} weight="duotone" /></IconTile>
-          <IconTile hue="coral-solid" size="lg"><Lightning size={24} weight="fill" /></IconTile>
+          <ItemIcon hue="sky"><House size={18} weight="duotone" /></ItemIcon>
+          <ItemIcon hue="mint"><Sparkle size={18} weight="duotone" /></ItemIcon>
+          <ItemIcon hue="peach"><Bell size={18} weight="duotone" /></ItemIcon>
+          <ItemIcon hue="periwinkle"><Gear size={18} weight="duotone" /></ItemIcon>
+          <ItemIcon hue="rose" className="text-[15px] font-bold">林</ItemIcon>
         </div>
       ),
       code: `import { House } from '@phosphor-icons/react'
-import { IconTile } from '@/components/ui/icon-tile'
+import { ItemIcon } from '@/components/ui/item-icon'
 
 export function Example() {
-  return <IconTile hue="sky" size="md"><House size={20} weight="duotone" /></IconTile>
+  return (
+    <ItemIcon hue="sky">
+      <House size={18} weight="duotone" />
+    </ItemIcon>
+  )
 }`,
     },
     examples: [
       {
         id: 'sizes-and-radius',
         title: '尺寸与圆角',
-        description: 'size 取 sm / md / lg / xl，radius 取 icon / app / full。',
         minHeight: 170,
         render: () => (
           <div className="flex flex-col items-center gap-5">
             <div className="flex items-end gap-3">
-              <IconTile hue="sky" size="sm"><Cpu size={15} weight="duotone" /></IconTile>
-              <IconTile hue="sky" size="md"><Cpu size={20} weight="duotone" /></IconTile>
-              <IconTile hue="sky" size="lg"><Cpu size={24} weight="duotone" /></IconTile>
-              <IconTile hue="sky" size="xl"><Cpu size={28} weight="duotone" /></IconTile>
+              <ItemIcon hue="sky" size="sm"><Cpu size={15} weight="duotone" /></ItemIcon>
+              <ItemIcon hue="sky" size="md"><Cpu size={18} weight="duotone" /></ItemIcon>
             </div>
             <div className="flex items-center gap-3">
-              <IconTile hue="periwinkle" radius="icon"><TerminalWindow size={20} weight="duotone" /></IconTile>
-              <IconTile hue="periwinkle" radius="app"><TerminalWindow size={20} weight="duotone" /></IconTile>
-              <IconTile hue="periwinkle" radius="full"><TerminalWindow size={20} weight="duotone" /></IconTile>
+              <ItemIcon hue="periwinkle" radius="icon"><TerminalWindow size={18} weight="duotone" /></ItemIcon>
+              <ItemIcon hue="periwinkle" radius="control"><TerminalWindow size={18} weight="duotone" /></ItemIcon>
+              <ItemIcon hue="periwinkle" radius="full"><TerminalWindow size={18} weight="duotone" /></ItemIcon>
             </div>
           </div>
         ),
         code: `import { Cpu } from '@phosphor-icons/react'
-import { IconTile } from '@/components/ui/icon-tile'
+import { ItemIcon } from '@/components/ui/item-icon'
 
 export function Example() {
   return (
     <div className="flex items-center gap-3">
-      <IconTile hue="sky" size="sm" radius="icon"><Cpu size={15} /></IconTile>
-      <IconTile hue="sky" size="md" radius="app"><Cpu size={20} /></IconTile>
-      <IconTile hue="sky" size="lg" radius="full"><Cpu size={24} /></IconTile>
+      <ItemIcon hue="sky" size="sm" radius="icon"><Cpu size={15} /></ItemIcon>
+      <ItemIcon hue="sky" size="md" radius="control"><Cpu size={18} /></ItemIcon>
+      <ItemIcon hue="sky" size="md" radius="full"><Cpu size={18} /></ItemIcon>
     </div>
   )
 }`,
       },
       {
-        id: 'badges-and-dark',
-        title: '角标与深色',
-        surface: 'dark',
-        minHeight: 160,
+        id: 'in-list',
+        title: '列表行',
+        minHeight: 200,
         render: () => (
-          <div className="flex flex-wrap items-center gap-4">
-            <IconTile hue="dark-glass" size="lg" badge={3} badgeRingColor="var(--glaze-sky-900)">
-              <Bell size={22} weight="duotone" />
-            </IconTile>
-            <IconTile hue="dark" size="lg" badge={12} badgeRingColor="var(--glaze-sky-900)">
-              <ShieldCheck size={22} weight="duotone" />
-            </IconTile>
-            <IconTile hue="coral-solid" size="lg" radius="full">
-              <CloudCheck size={22} weight="fill" />
-            </IconTile>
-            <IconTile hue="neutral" size="lg">
-              <CalendarBlank size={22} weight="duotone" />
-            </IconTile>
-          </div>
+          <Tile tone="white" padding="compact" className="min-h-0 w-full max-w-sm gap-3">
+            {[
+              { icon: <ShieldCheck size={16} weight="duotone" />, hue: 'mint' as const, title: '防火墙规则', meta: '12 条 · 2 分钟前同步' },
+              { icon: <CloudCheck size={16} weight="duotone" />, hue: 'sky' as const, title: '异地备份', meta: '今天 03:00 完成' },
+              { icon: <CalendarBlank size={16} weight="duotone" />, hue: 'peach' as const, title: '证书续签', meta: '7 天后到期' },
+            ].map((row) => (
+              <div key={row.title} className="flex items-center gap-3">
+                <ItemIcon hue={row.hue} size="sm" radius="icon">{row.icon}</ItemIcon>
+                <div className="min-w-0">
+                  <div className="truncate text-[14px] font-semibold">{row.title}</div>
+                  <div className="truncate text-[12px] text-glaze-n600">{row.meta}</div>
+                </div>
+              </div>
+            ))}
+          </Tile>
         ),
-        code: `import { Bell, ShieldCheck } from '@phosphor-icons/react'
-import { IconTile } from '@/components/ui/icon-tile'
+        code: `import { ShieldCheck } from '@phosphor-icons/react'
+import { ItemIcon } from '@/components/ui/item-icon'
 
 export function Example() {
   return (
-    <div className="flex items-center gap-4">
-      <IconTile hue="dark-glass" size="lg" badge={3} badgeRingColor="var(--glaze-sky-900)">
-        <Bell size={22} />
-      </IconTile>
-      <IconTile hue="dark" size="lg" badge={12} badgeRingColor="var(--glaze-sky-900)">
-        <ShieldCheck size={22} />
-      </IconTile>
+    <div className="flex items-center gap-3">
+      <ItemIcon hue="mint" size="sm" radius="icon">
+        <ShieldCheck size={16} weight="duotone" />
+      </ItemIcon>
+      <div>
+        <div className="text-[14px] font-semibold">防火墙规则</div>
+        <div className="text-[12px] text-glaze-n600">12 条 · 2 分钟前同步</div>
+      </div>
     </div>
   )
 }`,
@@ -1030,73 +1031,88 @@ export function Example() {
     ],
   },
 
-  'glaze-icon': {
+  'feature-icon': {
     hero: {
       minHeight: 190,
       render: () => (
         <div className="flex flex-wrap items-center justify-center gap-3">
-          <GlazeIcon icon={KubaiWallet} hue="peach" size="lg" />
-          <GlazeIcon icon={KubaiClock} hue="sky" size="lg" />
-          <GlazeIcon icon={KubaiChartPie} hue="aqua" size="lg" />
-          <GlazeIcon icon={KubaiCalendar} hue="rose" size="lg" />
-          <GlazeIcon icon={KubaiDatabase} hue="coral" size="lg" />
-          <GlazeIcon icon={KubaiGamepad} hue="periwinkle" size="lg" />
-          <GlazeIcon icon={KubaiBell} hue="lemon" size="lg" />
-          <GlazeIcon icon={KubaiFolder} hue="mint" size="lg" />
-          <GlazeIcon icon={KubaiSparkles} hue="lilac" size="lg" />
+          <FeatureIcon icon={KubaiWallet} hue="peach" size="lg" />
+          <FeatureIcon icon={KubaiClock} hue="sky" size="lg" />
+          <FeatureIcon icon={KubaiChartPie} hue="aqua" size="lg" />
+          <FeatureIcon icon={KubaiCalendar} hue="rose" size="lg" />
+          <FeatureIcon icon={KubaiDatabase} hue="coral" size="lg" />
+          <FeatureIcon icon={KubaiGamepad} hue="periwinkle" size="lg" />
+          <FeatureIcon icon={KubaiBell} hue="lemon" size="lg" />
+          <FeatureIcon icon={KubaiFolder} hue="mint" size="lg" />
+          <FeatureIcon icon={KubaiSparkles} hue="lilac" size="lg" />
         </div>
       ),
       code: `import { Wallet, Clock, ChartPie, Calendar, Database, Gamepad } from 'kubai-icons-react/duotone'
-import { GlazeIcon } from '@/components/ui/glaze-icon'
+import { FeatureIcon } from '@/components/ui/feature-icon'
 
 export function Example() {
   return (
     <div className="flex flex-wrap items-center gap-3">
-      <GlazeIcon icon={Wallet} hue="peach" size="lg" />
-      <GlazeIcon icon={Clock} hue="sky" size="lg" />
-      <GlazeIcon icon={ChartPie} hue="aqua" size="lg" />
-      <GlazeIcon icon={Calendar} hue="rose" size="lg" />
-      <GlazeIcon icon={Database} hue="coral" size="lg" />
-      <GlazeIcon icon={Gamepad} hue="periwinkle" size="lg" />
+      <FeatureIcon icon={Wallet} hue="peach" size="lg" />
+      <FeatureIcon icon={Clock} hue="sky" size="lg" />
+      <FeatureIcon icon={ChartPie} hue="aqua" size="lg" />
+      <FeatureIcon icon={Calendar} hue="rose" size="lg" />
+      <FeatureIcon icon={Database} hue="coral" size="lg" />
+      <FeatureIcon icon={Gamepad} hue="periwinkle" size="lg" />
     </div>
   )
 }`,
     },
     examples: [
       {
-        id: 'surfaces-and-sizes',
+        id: 'surfaces',
         title: '背景样式',
         minHeight: 170,
         render: () => (
           <div className="flex flex-wrap items-center justify-center gap-5">
-            <div className="flex flex-col items-center gap-1.5">
-              <GlazeIcon icon={KubaiRocket} hue="coral" surface="soft" size="lg" />
-              <span className="text-[11px] text-glaze-n600">soft</span>
-            </div>
-            <div className="flex flex-col items-center gap-1.5">
-              <GlazeIcon icon={KubaiRocket} hue="coral" surface="tinted" size="lg" />
-              <span className="text-[11px] text-glaze-n600">tinted</span>
-            </div>
-            <div className="flex flex-col items-center gap-1.5">
-              <GlazeIcon icon={KubaiRocket} hue="coral" surface="circle" size="lg" />
-              <span className="text-[11px] text-glaze-n600">circle</span>
-            </div>
-            <div className="flex flex-col items-center gap-1.5">
-              <GlazeIcon icon={KubaiRocket} hue="coral" surface="none" size="lg" />
-              <span className="text-[11px] text-glaze-n600">none</span>
-            </div>
+            {(['soft', 'tinted', 'solid', 'circle', 'none'] as const).map((surface) => (
+              <div key={surface} className="flex flex-col items-center gap-1.5">
+                <FeatureIcon icon={KubaiRocket} hue="coral" surface={surface} size="lg" />
+                <span className="text-[11px] text-glaze-n600">{surface}</span>
+              </div>
+            ))}
           </div>
         ),
         code: `import { Rocket } from 'kubai-icons-react/duotone'
-import { GlazeIcon } from '@/components/ui/glaze-icon'
+import { FeatureIcon } from '@/components/ui/feature-icon'
 
 export function Example() {
   return (
     <div className="flex items-center gap-4">
-      <GlazeIcon icon={Rocket} hue="coral" surface="soft" size="lg" />
-      <GlazeIcon icon={Rocket} hue="coral" surface="tinted" size="lg" />
-      <GlazeIcon icon={Rocket} hue="coral" surface="circle" size="lg" />
-      <GlazeIcon icon={Rocket} hue="coral" surface="none" size="lg" />
+      <FeatureIcon icon={Rocket} hue="coral" surface="soft" size="lg" />
+      <FeatureIcon icon={Rocket} hue="coral" surface="tinted" size="lg" />
+      <FeatureIcon icon={Rocket} hue="coral" surface="solid" size="lg" />
+      <FeatureIcon icon={Rocket} hue="coral" surface="circle" size="lg" />
+      <FeatureIcon icon={Rocket} hue="coral" surface="none" size="lg" />
+    </div>
+  )
+}`,
+      },
+      {
+        id: 'sizes-and-count',
+        title: '尺寸与未读数',
+        minHeight: 170,
+        render: () => (
+          <div className="flex flex-wrap items-end justify-center gap-5">
+            <FeatureIcon icon={KubaiBell} hue="sky" surface="tinted" size="md" count={3} />
+            <FeatureIcon icon={KubaiBell} hue="sky" surface="tinted" size="lg" count={12} />
+            <FeatureIcon icon={KubaiBell} hue="sky" surface="tinted" size="xl" count={128} />
+          </div>
+        ),
+        code: `import { Bell } from 'kubai-icons-react/duotone'
+import { FeatureIcon } from '@/components/ui/feature-icon'
+
+export function Example() {
+  return (
+    <div className="flex items-end gap-4">
+      <FeatureIcon icon={Bell} hue="sky" surface="tinted" size="md" count={3} />
+      <FeatureIcon icon={Bell} hue="sky" surface="tinted" size="lg" count={12} />
+      <FeatureIcon icon={Bell} hue="sky" surface="tinted" size="xl" count={128} />
     </div>
   )
 }`,
@@ -1104,19 +1120,18 @@ export function Example() {
       {
         id: 'dark-tile-adaptation',
         title: '深色卡片内',
-        description: '放进深色 Tile 后自动换成高对比配色，不用传参。',
         minHeight: 180,
         render: () => (
           <div className="grid w-full max-w-xl grid-cols-1 gap-3 sm:grid-cols-2">
             <Tile tone="ink" padding="compact" className="min-h-0 flex-row items-center gap-3">
-              <GlazeIcon icon={KubaiSparkles} hue="periwinkle" surface="soft" size="md" />
+              <FeatureIcon icon={KubaiSparkles} hue="periwinkle" surface="soft" />
               <div>
                 <div className="text-[14px] font-bold">智能摘要</div>
                 <div className="text-[12px] opacity-70">3 条新建议</div>
               </div>
             </Tile>
             <Tile tone="sky-dark" padding="compact" className="min-h-0 flex-row items-center gap-3">
-              <GlazeIcon icon={KubaiClock} hue="sky" surface="none" size="lg" />
+              <FeatureIcon icon={KubaiClock} hue="sky" surface="none" size={34} />
               <div>
                 <div className="text-[14px] font-bold">专注时长</div>
                 <div className="text-[12px] opacity-70">今天 2 小时 40 分</div>
@@ -1125,22 +1140,46 @@ export function Example() {
           </div>
         ),
         code: `import { Clock, Sparkles } from 'kubai-icons-react/duotone'
-import { GlazeIcon } from '@/components/ui/glaze-icon'
+import { FeatureIcon } from '@/components/ui/feature-icon'
 import { Tile } from '@/components/ui/tile'
 
 export function Example() {
   return (
     <div className="grid grid-cols-2 gap-3">
       <Tile tone="ink" padding="compact">
-        <GlazeIcon icon={Sparkles} hue="periwinkle" surface="soft" />
+        <FeatureIcon icon={Sparkles} hue="periwinkle" surface="soft" />
       </Tile>
       <Tile tone="sky-dark" padding="compact">
-        <GlazeIcon icon={Clock} hue="sky" surface="none" size="lg" />
+        <FeatureIcon icon={Clock} hue="sky" surface="none" size={34} />
       </Tile>
+    </div>
+  )
+}`,
+      },
+      {
+        id: 'fallback',
+        title: 'Kubai 里没有的图标',
+        description: '传 Phosphor 图标元素（weight="duotone"）或一两个字。',
+        minHeight: 170,
+        render: () => (
+          <div className="flex flex-wrap items-center justify-center gap-4">
+            <FeatureIcon icon={<CloudCheck weight="duotone" />} hue="aqua" surface="tinted" size="lg" />
+            <FeatureIcon icon="林" hue="rose" surface="tinted" size="lg" />
+          </div>
+        ),
+        code: `import { CloudCheck } from '@phosphor-icons/react'
+import { FeatureIcon } from '@/components/ui/feature-icon'
+
+export function Example() {
+  return (
+    <div className="flex items-center gap-4">
+      <FeatureIcon icon={<CloudCheck weight="duotone" />} hue="aqua" surface="tinted" size="lg" />
+      <FeatureIcon icon="林" hue="rose" surface="tinted" size="lg" />
     </div>
   )
 }`,
       },
     ],
   },
+
 }

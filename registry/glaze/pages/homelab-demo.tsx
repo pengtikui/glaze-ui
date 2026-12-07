@@ -5,11 +5,21 @@ import {
   HardDrives,
   House,
   Plus,
-  ShieldCheck,
   TerminalWindow,
-  TreeStructure,
   WifiHigh,
 } from '@phosphor-icons/react'
+import {
+  Activity,
+  Database,
+  Film,
+  HardDrive,
+  Home,
+  Images,
+  Network,
+  Router,
+  Server,
+  Shield,
+} from 'kubai-icons-react/duotone'
 import { AppLauncherCard } from '@/components/cards/app-launcher-card'
 import { AreaTrendCard } from '@/components/cards/area-trend-card'
 import { BarListCard } from '@/components/cards/bar-list-card'
@@ -26,6 +36,7 @@ import { SignalStrengthCard } from '@/components/cards/signal-strength-card'
 import { StatusCard } from '@/components/cards/status-card'
 import { SwitchCard } from '@/components/cards/switch-card'
 import { Button } from '@/components/ui/button'
+import type { FeatureIconProps } from '@/components/ui/feature-icon'
 import { Dialog, DialogClose } from '@/components/ui/dialog'
 import { Field, FieldLabel } from '@/components/ui/field'
 import { Grid } from '@/components/ui/grid'
@@ -46,16 +57,16 @@ export function HomelabDemoPage() {
   const [newHue, setNewHue] = React.useState<Hue>('sky')
 
   const [services, setServices] = React.useState<
-    { id: string; name: string; mark: string; hue: Hue; badge?: number; url: string }[]
+    { id: string; name: string; icon: FeatureIconProps['icon']; hue: Hue; count?: number; url: string }[]
   >([
-    { id: 'dsm', name: '群晖 NAS', mark: '群', hue: 'sky', url: '10.10.10.20:5000' },
-    { id: 'owrt', name: 'OpenWrt', mark: '路', hue: 'aqua', url: '10.10.10.1' },
-    { id: 'graf', name: 'Grafana', mark: '监', hue: 'peach', badge: 1, url: '10.10.10.32:3000' },
-    { id: 'ha', name: '智能家居', mark: '家', hue: 'mint', url: '10.10.10.35:8123' },
-    { id: 'immich', name: '家庭相册', mark: '相', hue: 'rose', url: '10.10.10.20:2283' },
-    { id: 'jelly', name: '影音库', mark: '影', hue: 'lilac', url: '10.10.10.20:8096' },
-    { id: 'pve', name: 'Proxmox', mark: '虚', hue: 'periwinkle', url: '10.10.10.10:8006' },
-    { id: 'adg', name: 'AdGuard', mark: '盾', hue: 'lemon', url: '10.10.10.1:3001' },
+    { id: 'dsm', name: '群晖 NAS', icon: HardDrive, hue: 'sky', url: '10.10.10.20:5000' },
+    { id: 'owrt', name: 'OpenWrt', icon: Router, hue: 'aqua', url: '10.10.10.1' },
+    { id: 'graf', name: 'Grafana', icon: Activity, hue: 'peach', count: 1, url: '10.10.10.32:3000' },
+    { id: 'ha', name: '智能家居', icon: Home, hue: 'mint', url: '10.10.10.35:8123' },
+    { id: 'immich', name: '家庭相册', icon: Images, hue: 'rose', url: '10.10.10.20:2283' },
+    { id: 'jelly', name: '影音库', icon: Film, hue: 'lilac', url: '10.10.10.20:8096' },
+    { id: 'pve', name: 'Proxmox', icon: Server, hue: 'periwinkle', url: '10.10.10.10:8006' },
+    { id: 'adg', name: 'AdGuard', icon: Shield, hue: 'lemon', url: '10.10.10.1:3001' },
   ])
 
   const handleAddService = (e: React.FormEvent) => {
@@ -64,7 +75,7 @@ export function HomelabDemoPage() {
     const item = {
       id: String(Date.now()),
       name: newName.trim(),
-      mark: newName.trim().slice(0, 1),
+      icon: newName.trim().slice(0, 1),
       hue: newHue,
       url: newUrl.trim() || '10.10.10.50',
     }
@@ -242,7 +253,7 @@ export function HomelabDemoPage() {
           description={autoBackup ? '每日 03:00 自动执行' : '已暂停'}
           checked={autoBackup}
           onCheckedChange={setAutoBackup}
-          icon={<HardDrives size={18} weight="duotone" />}
+          icon={Database}
           iconHue="aqua"
         />
         <SwitchCard
@@ -251,7 +262,7 @@ export function HomelabDemoPage() {
           description={dnsGuard ? '拦截率 24.6%' : '已关闭'}
           checked={dnsGuard}
           onCheckedChange={setDnsGuard}
-          icon={<ShieldCheck size={18} weight="duotone" />}
+          icon={Shield}
           iconHue="mint"
         />
 
@@ -281,7 +292,7 @@ export function HomelabDemoPage() {
           tone="lilac"
           title="查看 VLAN 拓扑"
           subtitle="4 个子网"
-          icon={<TreeStructure size={20} weight="duotone" />}
+          icon={Network}
           onClick={() => toast({ title: 'VLAN 拓扑正常', description: '4 个子网路由表无冲突', status: 'normal' })}
         />
 

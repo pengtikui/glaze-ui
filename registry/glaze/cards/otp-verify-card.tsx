@@ -1,7 +1,7 @@
 import * as React from 'react'
 import { ShieldCheck } from '@phosphor-icons/react'
 import { Button } from '@/components/ui/button'
-import { IconTile } from '@/components/ui/icon-tile'
+import { ItemIcon } from '@/components/ui/item-icon'
 import { OTPField } from '@/components/ui/otp-field'
 import { StatusPill } from '@/components/ui/status-pill'
 import { Tile } from '@/components/ui/tile'
@@ -38,9 +38,9 @@ export function OtpVerifyCard({
     <Tile size="w" tone={tone} className="justify-between gap-3">
       <div className="flex items-center justify-between gap-3">
         <div className="flex items-center gap-3">
-          <IconTile hue={iconHue} size="sm">
+          <ItemIcon hue={iconHue} size="sm">
             <ShieldCheck size={18} weight="fill" />
-          </IconTile>
+          </ItemIcon>
           <div className="flex flex-col">
             <span className="font-glaze-display text-[16px] font-extrabold">{title}</span>
             <span className="text-[12px]" style={{ color: theme.soft }}>

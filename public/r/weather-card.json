@@ -5,9 +5,10 @@
   "title": "S14 天气 (WeatherCard)",
   "description": "天气（S14 · 尺寸 S）— 城市 · 温度 · 体感湿度",
   "dependencies": [
-    "@phosphor-icons/react"
+    "kubai-icons-react"
   ],
   "registryDependencies": [
+    "@glaze/feature-icon",
     "@glaze/style",
     "@glaze/tile",
     "@glaze/tokens"
@@ -22,7 +23,7 @@
       "path": "registry/glaze/cards/weather-card.tsx",
       "type": "registry:component",
       "target": "components/cards/weather-card.tsx",
-      "content": "import { CloudSun } from '@phosphor-icons/react'\nimport { Tile } from '@/components/ui/tile'\nimport { TILE_THEMES, type TileTone } from '@/lib/tokens'\n\nexport function WeatherCard({\n  city,\n  temp,\n  condition,\n  feelsLike,\n  tone = 'sky',\n}: {\n  city: string\n  temp: number\n  condition: string\n  feelsLike: string\n  tone?: TileTone\n}) {\n  const theme = TILE_THEMES[tone]\n  return (\n    <Tile size=\"s\" tone={tone} className=\"justify-between\">\n      <div className=\"flex items-center justify-between gap-2\">\n        <span className=\"truncate text-[14px] font-medium\" style={{ color: theme.soft }}>\n          {city}\n        </span>\n        <CloudSun size={24} weight=\"duotone\" className=\"shrink-0\" style={{ color: theme.accent }} />\n      </div>\n      <div className=\"min-w-0\">\n        <div className=\"font-glaze-display text-[52px] leading-none font-extrabold tracking-[-0.03em]\">\n          {temp}°\n        </div>\n        <div className=\"mt-2 flex items-center justify-between gap-2 text-[12px]\" style={{ color: theme.soft }}>\n          <span className=\"shrink-0 font-semibold whitespace-nowrap\" style={{ color: theme.ink }}>\n            {condition}\n          </span>\n          <span className=\"truncate\">{feelsLike}</span>\n        </div>\n      </div>\n    </Tile>\n  )\n}\n"
+      "content": "import { CloudSun } from 'kubai-icons-react/duotone'\nimport { FeatureIcon } from '@/components/ui/feature-icon'\nimport { Tile } from '@/components/ui/tile'\nimport { HUE_PALETTES, TILE_THEMES, type Hue, type TileTone } from '@/lib/tokens'\n\nexport function WeatherCard({\n  city,\n  temp,\n  condition,\n  feelsLike,\n  tone = 'sky',\n}: {\n  city: string\n  temp: number\n  condition: string\n  feelsLike: string\n  tone?: TileTone\n}) {\n  const theme = TILE_THEMES[tone]\n  return (\n    <Tile size=\"s\" tone={tone} className=\"justify-between\">\n      <div className=\"flex items-center justify-between gap-2\">\n        <span className=\"truncate text-[14px] font-medium\" style={{ color: theme.soft }}>\n          {city}\n        </span>\n        <FeatureIcon\n          icon={CloudSun}\n          hue={tone in HUE_PALETTES ? (tone as Hue) : 'sky'}\n          surface=\"none\"\n          size={28}\n        />\n      </div>\n      <div className=\"min-w-0\">\n        <div className=\"font-glaze-display text-[52px] leading-none font-extrabold tracking-[-0.03em]\">\n          {temp}°\n        </div>\n        <div className=\"mt-2 flex items-center justify-between gap-2 text-[12px]\" style={{ color: theme.soft }}>\n          <span className=\"shrink-0 font-semibold whitespace-nowrap\" style={{ color: theme.ink }}>\n            {condition}\n          </span>\n          <span className=\"truncate\">{feelsLike}</span>\n        </div>\n      </div>\n    </Tile>\n  )\n}\n"
     }
   ]
 }

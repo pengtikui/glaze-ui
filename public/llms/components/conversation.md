@@ -11,8 +11,8 @@ npx shadcn@latest add @glaze/conversation
 - **Registry JSON**: `/r/conversation.json`
 - **Import Path**: `@/components/ui/conversation`
 - **Exports**: `useConversation`, `Conversation`, `ConversationContent`, `ConversationEmptyState`, `ConversationScrollButton`, `Message`, `MessageAvatar`, `MessageContent`, `MessageActions`, `MessageAction`, `MessageQuickToolbar`, `MessageBranch`
-- **NPM Dependencies**: `@phosphor-icons/react`, `cn`
-- **Registry Dependencies**: `@glaze/motion`, `@glaze/style`, `@glaze/tokens`
+- **NPM Dependencies**: `@phosphor-icons/react`, `cn`, `kubai-icons-react`
+- **Registry Dependencies**: `@glaze/feature-icon`, `@glaze/motion`, `@glaze/style`, `@glaze/tokens`
 
 ## API Reference
 
@@ -40,7 +40,7 @@ Extends: `Omit<React.HTMLAttributes<HTMLDivElement>, 'title'>`
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
-| `icon?` | `React.ReactNode` | — | — |
+| `icon?` | `FeatureIconProps['icon']` | — | — |
 | `title?` | `React.ReactNode` | `'开始新对话'` | — |
 | `description?` | `React.ReactNode` | — | — |
 | `hue?` | `Hue` | `'periwinkle'` | — |
@@ -151,14 +151,15 @@ import {
   Check,
   Copy,
   Robot,
-  Sparkle,
   ThumbsDown,
   ThumbsUp,
   User,
 } from '@phosphor-icons/react'
+import { Sparkles } from 'kubai-icons-react/duotone'
 import { cn } from 'cn'
 import { HUE_PALETTES, type Hue } from '@/lib/tokens'
 import { PRESS_CLASS } from '@/lib/motion'
+import { FeatureIcon, type FeatureIconProps } from '@/components/ui/feature-icon'
 
 interface ConversationContextValue {
   scrollRef: React.RefObject<HTMLDivElement | null>
@@ -244,7 +245,7 @@ export function ConversationContent({ className, ...props }: ConversationContent
 }
 
 export interface ConversationEmptyStateProps extends Omit<React.HTMLAttributes<HTMLDivElement>, 'title'> {
-  icon?: React.ReactNode
+  icon?: FeatureIconProps['icon']
   title?: React.ReactNode
   description?: React.ReactNode
   hue?: Hue
@@ -259,7 +260,6 @@ export function ConversationEmptyState({
   children,
   ...props
 }: ConversationEmptyStateProps) {
-  const palette = HUE_PALETTES[hue]
   return (
     <div
       className={cn(
@@ -268,12 +268,7 @@ export function ConversationEmptyState({
       )}
       {...props}
     >
-      <div
-        className="flex h-14 w-14 items-center justify-center rounded-inner"
-        style={{ backgroundColor: palette[100], color: palette[700] }}
-      >
-        {icon ?? <Sparkle size={26} weight="duotone" />}
-      </div>
+      <FeatureIcon icon={icon ?? Sparkles} hue={hue} surface="tinted" size="lg" />
       <div className="flex max-w-md flex-col gap-1">
         <h3 className="m-0 font-glaze-display text-[19px] font-extrabold text-glaze-sky-900">
           {title}

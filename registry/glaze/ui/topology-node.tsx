@@ -22,7 +22,7 @@ import {
 } from '@phosphor-icons/react'
 import { cn } from 'cn'
 import { HueTag } from '@/components/ui/hue-tag'
-import { IconTile } from '@/components/ui/icon-tile'
+import { ItemIcon } from '@/components/ui/item-icon'
 import { StatusDot } from '@/components/ui/status-dot'
 import { StatusPill } from '@/components/ui/status-pill'
 import { HUE_PALETTES, SEMANTIC_TOKENS, TILE_THEMES, type Hue, type Status } from '@/lib/tokens'
@@ -160,13 +160,14 @@ export function TopologyNodeCard({
     >
       {/* Header Row */}
       <div className="flex items-start gap-2.5">
-        <IconTile
-          hue={isDark ? 'dark-glass' : hue}
+        <ItemIcon
+          hue={hue}
+          onTone={tone}
           size={isCompact ? 'sm' : 'md'}
           className="shrink-0"
         >
           {data.icon ?? <TopologyKindIcon kind={kind} size={isCompact ? 16 : 18} />}
-        </IconTile>
+        </ItemIcon>
 
         <div className="min-w-0 flex-1">
           <div className="flex items-center justify-between gap-1.5">

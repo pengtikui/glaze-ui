@@ -117,7 +117,7 @@ npx shadcn@latest add @glaze/page-mail-desk
 - **NEVER** pass `asChild` (that is Radix UI). Base UI uses the `render` prop (e.g., `<BaseDialog.Trigger render={<Button>Open</Button>} />`) or Glaze's explicit `trigger={<Button>Open</Button>}` prop.
 - Import directly from single component files: `@/components/ui/button`, `@/components/cards/status-card`, `@/components/blocks/auth-login-block`, `@/lib/tokens`, `@/lib/motion`.
 - Utility class merger is `import { cn } from 'cn'` (`shadcn-ui/cn`).
-- Icons come from `@phosphor-icons/react`.
+- Icons: controls, list rows and inline status use `@phosphor-icons/react` (14–20px; put them in `<ItemIcon>` when they need a tinted box). Card hero icons, app entries, empty and result states use `kubai-icons-react/duotone` inside `<FeatureIcon>` (24px and up). Only the duotone Kubai style belongs to Glaze.
 
 ## 4-Column Dense Bento Grid
 - Use `<Grid>` (`.glaze-grid`: 4 cols desktop, 2 cols tablet, 1 col mobile, 16px gap, `grid-auto-flow: row dense`).
@@ -444,45 +444,45 @@ Cards are specialized Bento components on the same dimension as UI components. I
 - `count: number | string` (required)
 - `hue: Hue | 'ink' | 'neutral'` = 'coral'
 
-## IconTile (图标块) — `@glaze/icon-tile`
+## ItemIcon (小图标) — `@glaze/item-icon`
 
-带圆角底色的图标，用于应用图标和列表项。
-- Install: `npx shadcn@latest add @glaze/icon-tile`
-- Import: `import { IconTile } from '@/components/ui/icon-tile'`
+列表行和标题旁带底色的小图标。
+- Install: `npx shadcn@latest add @glaze/item-icon`
+- Import: `import { ItemIcon } from '@/components/ui/item-icon'`
 - Registry Deps: @glaze/style, @glaze/tile, @glaze/tokens
 
-**IconTile Props:**
-- `hue: Hue | 'neutral' | 'dark' | 'dark-glass' | 'coral-solid'` = 'sky'
-- `size: 'sm' | 'md' | 'lg' | 'xl'` = 'md'
-- `radius: 'icon' | 'app' | 'full'` = 'app'
-- `badge: number`
-- `badgeRingColor: string` = 'var(--glaze-n0)'
+**ItemIcon Props:**
+- `hue: Hue | 'neutral'` = 'sky' — 颜色；放在深色卡片上时自动改为半透明白底
+- `size: 'sm' | 'md'` = 'md' — 尺寸：sm 32px、md 40px（底托边长）
+- `radius: 'icon' | 'control' | 'full'` = 'control' — 圆角：icon 10px、control 14px、full 圆形
+- `onTone: TileTone` — 所在卡片底色；默认读取外层 <Tile> 的 tone
 
-## GlazeIcon (双色图标) — `@glaze/glaze-icon`
+**Data Attributes:** `data-item-icon` (标识 ItemIcon 根容器)
 
-给 Kubai 图标配上 Glaze 的颜色和底色，用于卡片和功能入口。
-- Install: `npx shadcn@latest add @glaze/glaze-icon`
-- Import: `import { GlazeIcon } from '@/components/ui/glaze-icon'`
+## FeatureIcon (大图标) — `@glaze/feature-icon`
+
+卡片主图标和功能入口用的 Kubai 双色图标。
+- Install: `npx shadcn@latest add @glaze/feature-icon`
+- Import: `import { FeatureIcon } from '@/components/ui/feature-icon'`
 - Registry Deps: @glaze/style, @glaze/tile, @glaze/tokens
 
-**GlazeIcon Props:**
-- `icon: KubaiIconComponent | KubaiIconData` (required) — 来自 `kubai-icons-react/duotone`（推荐，双色）、`kubai-icons-react`（层叠） 或 `kubai-icons-react/line`（线性）的图标组件，或原始 `KubaiIconData` 对象。
+**FeatureIcon Props:**
+- `icon: KubaiIconComponent | KubaiIconData | React.ReactElement | string` (required) — `kubai-icons-react/duotone` 的图标组件或 `KubaiIconData`。 Kubai 里没有合适的图标时，可以传 Phosphor 图标元素（建议 `weight="duotone"`） 或一两个字，底托、颜色和尺寸照常处理。
 - `hue: Hue` = 'sky' — 9 组颜色之一
-- `badgeStatus: Status` — 语义角标配色（覆盖 badgeColor，适用于带 +/-/check/alert 角标的图标）
-- `surface: GlazeIconSurface` = 'soft' — 底托样式（无描边、无阴影）
-- `size: GlazeIconSize | number` = 'md' — 尺寸预设或自定义像素值（数值表示图标本体尺寸）
-- `trigger: KubaiIconProps['trigger']` — 动效触发方式：带底托时默认 'parent'（悬停整个底托触发），传 'none' 可关闭动效
-- `variant: KubaiIconProps['variant']` — Kubai 图标内部变体（layered: 'color' | 'soft'；line: 'outline' | 'line-duo' | 'fill' | 'solid-tint'）
-- `strokeWidth: number` — 线性图标描边宽度（仅 kubai-icons-react/line 生效）
-- `badgeColor: KubaiIconProps['badgeColor']` — 自定义角标颜色或 'semantic'
+- `surface: FeatureIconSurface` = 'soft' — 底托样式：`solid` 为实色底配白色图标，用于需要强调的提醒
+- `size: FeatureIconSize | number` = 'md' — 尺寸：md 48px、lg 64px、xl 80px（底托边长）；数值表示图标本体尺寸
+- `count: number` — 右上角数字，例如未读数；0 或不传时不显示
+- `badgeStatus: Status` — 图标自带角标的语义配色（适用于带 +/-/check/alert 角标的图标）
+- `badgeColor: KubaiIconProps['badgeColor']` — 图标自带角标的颜色，或 'semantic'
+- `trigger: KubaiIconProps['trigger']` — 动效触发方式：带底托时默认 'parent'（悬停整个底托触发），传 'none' 关闭动效
 - `hover: boolean` — 受控悬停动效状态
 - `active: boolean` — 受控激活态（适用于 bookmark / heart 等可切换图标）
 - `defaultActive: boolean` — 非受控初始激活态
 - `onActiveChange: (active: boolean) => void` — 激活态变化回调
-- `title: string` — 无障碍 SVG 标题；不传时图标自动 aria-hidden
-- `onTone: TileTone` — 显式指定所在卡片底色以自动适配双色对比度；默认自动读取外层 <Tile> 的 tone
+- `title: string` — 无障碍标题；不传时图标自动 aria-hidden
+- `onTone: TileTone` — 所在卡片底色；默认读取外层 <Tile> 的 tone
 
-**Data Attributes:** `data-glaze-icon` (标识 GlazeIcon 根容器), `data-hue` (当前颜色（sky | mint | peach | ... | coral）), `data-surface` (当前底托样式（none | soft | tinted | circle）)
+**Data Attributes:** `data-feature-icon` (标识 FeatureIcon 根容器), `data-hue` (当前颜色（sky | mint | peach | ... | coral）), `data-surface` (当前底托样式（none | soft | tinted | solid | circle）)
 
 ## Textarea (多行输入框) — `@glaze/textarea`
 
@@ -1767,13 +1767,13 @@ Cards are specialized Bento components on the same dimension as UI components. I
 AI 对话的消息列表和气泡。
 - Install: `npx shadcn@latest add @glaze/conversation`
 - Import: `import { useConversation, Conversation, ConversationContent, ConversationEmptyState, ConversationScrollButton, Message, MessageAvatar, MessageContent, MessageActions, MessageAction, MessageQuickToolbar, MessageBranch } from '@/components/ui/conversation'`
-- Registry Deps: @glaze/motion, @glaze/style, @glaze/tokens
+- Registry Deps: @glaze/feature-icon, @glaze/motion, @glaze/style, @glaze/tokens
 
 **Conversation Props:**
 - `autoScroll: boolean` = true — Automatically stick to bottom when children update and user is near bottom
 
 **ConversationEmptyState Props:**
-- `icon: React.ReactNode`
+- `icon: FeatureIconProps['icon']`
 - `title: React.ReactNode` = '开始新对话'
 - `description: React.ReactNode`
 - `hue: Hue` = 'periwinkle'
@@ -2163,7 +2163,7 @@ AI 生成内容的预览面板、文件树和检查点。
 服务器、数据库、网络设备等节点。
 - Install: `npx shadcn@latest add @glaze/topology-node`
 - Import: `import { TopologyKindIcon, TopologyNodeCard, TopologyNode } from '@/components/ui/topology-node'`
-- Registry Deps: @glaze/hue-tag, @glaze/icon-tile, @glaze/status-dot, @glaze/status-pill, @glaze/style, @glaze/tokens, @glaze/topology
+- Registry Deps: @glaze/hue-tag, @glaze/item-icon, @glaze/status-dot, @glaze/status-pill, @glaze/style, @glaze/tokens, @glaze/topology
 
 **TopologyKindIcon Props:**
 - `kind: TopologyNodeKind` = 'service'
@@ -2238,7 +2238,7 @@ AI 生成内容的预览面板、文件树和检查点。
 点击节点或连线后显示的详情面板。
 - Install: `npx shadcn@latest add @glaze/topology-inspector`
 - Import: `import { TopologyInspector } from '@/components/ui/topology-inspector'`
-- Registry Deps: @glaze/button, @glaze/hue-tag, @glaze/icon-tile, @glaze/scroll-area, @glaze/spark-chart, @glaze/status-dot, @glaze/status-pill, @glaze/style, @glaze/tokens, @glaze/topology, @glaze/topology-node
+- Registry Deps: @glaze/button, @glaze/hue-tag, @glaze/item-icon, @glaze/scroll-area, @glaze/spark-chart, @glaze/status-dot, @glaze/status-pill, @glaze/style, @glaze/tokens, @glaze/topology, @glaze/topology-node
 
 **TopologyInspector Props:**
 - `nodes: TopologyFlowNode[]` (required) — All nodes in the current topology graph

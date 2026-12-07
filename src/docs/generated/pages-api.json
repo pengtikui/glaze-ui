@@ -168,11 +168,13 @@
       "全屏登录页"
     ],
     "dependencies": [
-      "@phosphor-icons/react"
+      "@phosphor-icons/react",
+      "kubai-icons-react"
     ],
     "registryDependencies": [
       "@glaze/auth-login-block",
       "@glaze/button",
+      "@glaze/feature-icon",
       "@glaze/hue-tag",
       "@glaze/input",
       "@glaze/progress",
@@ -397,7 +399,8 @@
       "机架刀片与内网拓扑视图"
     ],
     "dependencies": [
-      "@phosphor-icons/react"
+      "@phosphor-icons/react",
+      "kubai-icons-react"
     ],
     "registryDependencies": [
       "@glaze/app-launcher-card",
@@ -408,6 +411,7 @@
       "@glaze/disk-temp-card",
       "@glaze/distribution-bus-card",
       "@glaze/dot-matrix-card",
+      "@glaze/feature-icon",
       "@glaze/field",
       "@glaze/gauge-card",
       "@glaze/grid",
@@ -496,7 +500,8 @@
       "房间传感器 4 宫格"
     ],
     "dependencies": [
-      "@phosphor-icons/react"
+      "@phosphor-icons/react",
+      "kubai-icons-react"
     ],
     "registryDependencies": [
       "@glaze/area-trend-card",

@@ -991,7 +991,7 @@ const foundationsMd = `# Glaze Design Foundations & Strict Rules for AI Agents
 - **NEVER** pass \`asChild\` (that is Radix UI). Base UI uses the \`render\` prop (e.g., \`<BaseDialog.Trigger render={<Button>Open</Button>} />\`) or Glaze's explicit \`trigger={<Button>Open</Button>}\` prop.
 - Import directly from single component files: \`@/components/ui/button\`, \`@/components/cards/status-card\`, \`@/components/blocks/auth-login-block\`, \`@/lib/tokens\`, \`@/lib/motion\`.
 - Utility class merger is \`import { cn } from 'cn'\` (\`shadcn-ui/cn\`).
-- Icons come from \`@phosphor-icons/react\`.
+- Icons: controls, list rows and inline status use \`@phosphor-icons/react\` (14–20px; put them in \`<ItemIcon>\` when they need a tinted box). Card hero icons, app entries, empty and result states use \`kubai-icons-react/duotone\` inside \`<FeatureIcon>\` (24px and up). Only the duotone Kubai style belongs to Glaze.
 
 ## 4-Column Dense Bento Grid
 - Use \`<Grid>\` (\`.glaze-grid\`: 4 cols desktop, 2 cols tablet, 1 col mobile, 16px gap, \`grid-auto-flow: row dense\`).

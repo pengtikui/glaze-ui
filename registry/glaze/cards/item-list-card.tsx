@@ -1,5 +1,5 @@
 import * as React from 'react'
-import { IconTile } from '@/components/ui/icon-tile'
+import { ItemIcon } from '@/components/ui/item-icon'
 import { StatusPill } from '@/components/ui/status-pill'
 import { Tile } from '@/components/ui/tile'
 import { TILE_THEMES, type Hue, type Status, type TileTone } from '@/lib/tokens'
@@ -47,9 +47,9 @@ export function ItemListCard({
             className="flex items-center gap-3 min-h-11.75 w-full border-0 bg-transparent px-1 -mx-1 rounded-item text-left transition-colors hover:bg-glaze-n25 cursor-pointer glaze-focus"
             style={{ borderTop: i === 0 ? 'none' : '1px solid var(--glaze-n50)' }}
           >
-            <IconTile hue={row.hue} size="sm" className="w-7.5 h-7.5 rounded-icon text-[13px]">
+            <ItemIcon hue={row.hue} size="sm" className="w-7.5 h-7.5 rounded-icon text-[13px]">
               {row.mark}
-            </IconTile>
+            </ItemIcon>
             <span className="flex-1 min-w-0 flex items-baseline gap-2">
               <span className="text-[14px] font-semibold text-glaze-n900 truncate">
                 {row.name}

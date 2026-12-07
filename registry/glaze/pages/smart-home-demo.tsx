@@ -1,5 +1,6 @@
 import * as React from 'react'
-import { Fan, Lamp, LockKey, Moon, ShieldCheck, Sun, Television } from '@phosphor-icons/react'
+import { Fan, Lamp, LockKey, Television } from '@phosphor-icons/react'
+import { Moon, Shield, Sun } from 'kubai-icons-react/duotone'
 import { AreaTrendCard } from '@/components/cards/area-trend-card'
 import { BatteryCard } from '@/components/cards/battery-card'
 import { CommandPaletteBarCard } from '@/components/cards/command-palette-bar-card'
@@ -160,7 +161,7 @@ export function SmartHomeDemoPage() {
           description={securityArmed ? '已布防' : '已暂停'}
           checked={securityArmed}
           onCheckedChange={setSecurityArmed}
-          icon={<ShieldCheck size={18} weight="duotone" />}
+          icon={Shield}
           iconHue="peach"
         />
 
@@ -177,7 +178,7 @@ export function SmartHomeDemoPage() {
           description={nightWarmth ? '18:00 起 3000K' : '已暂停'}
           checked={nightWarmth}
           onCheckedChange={setNightWarmth}
-          icon={scene === 'sleep' ? <Moon size={18} /> : <Sun size={18} />}
+          icon={scene === 'sleep' ? Moon : Sun}
           iconHue="lemon"
         />
 

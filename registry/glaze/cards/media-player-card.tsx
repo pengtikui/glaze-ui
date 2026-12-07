@@ -1,9 +1,11 @@
 import * as React from 'react'
-import { MusicNotes, Pause, Play, SkipBack, SkipForward } from '@phosphor-icons/react'
+import { Pause, Play, SkipBack, SkipForward } from '@phosphor-icons/react'
+import { Music } from 'kubai-icons-react/duotone'
+import { FeatureIcon } from '@/components/ui/feature-icon'
 import { Progress } from '@/components/ui/progress'
 import { Tile } from '@/components/ui/tile'
 import { PRESS_CLASS } from '@/lib/motion'
-import { TILE_THEMES, type TileTone, glass } from '@/lib/tokens'
+import { HUE_PALETTES, TILE_THEMES, type Hue, type TileTone, glass } from '@/lib/tokens'
 
 export function MediaPlayerCard({
   title,
@@ -27,12 +29,11 @@ export function MediaPlayerCard({
     <Tile size="w" tone={tone} className="justify-between">
       <div className="flex items-center justify-between gap-4">
         <div className="flex min-w-0 flex-1 items-center gap-3.5">
-          <div
-            className="flex h-12 w-12 shrink-0 items-center justify-center rounded-control"
-            style={{ backgroundColor: theme.track }}
-          >
-            <MusicNotes size={22} weight="fill" style={{ color: theme.accent }} />
-          </div>
+          <FeatureIcon
+            icon={Music}
+            hue={tone in HUE_PALETTES ? (tone as Hue) : 'lilac'}
+            surface="tinted"
+          />
           <div className="min-w-0 flex-1">
             <div className="truncate font-glaze-display text-[17px] font-extrabold">{title}</div>
             <div className="truncate text-[12px]" style={{ color: theme.soft }}>

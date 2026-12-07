@@ -1,5 +1,5 @@
 import * as React from 'react'
-import { IconTile } from '@/components/ui/icon-tile'
+import { ItemIcon } from '@/components/ui/item-icon'
 import { Tile } from '@/components/ui/tile'
 import { PRESS_CLASS } from '@/lib/motion'
 import { HUE_PALETTES, TILE_THEMES, type Hue, type TileTone } from '@/lib/tokens'
@@ -33,14 +33,14 @@ export function QuickActionGridCard({
               color: theme.dark ? '#FFFFFF' : HUE_PALETTES[a.hue][700],
             }}
           >
-            <IconTile
-              hue={theme.dark ? 'dark-glass' : a.hue}
+            <ItemIcon
+              hue={a.hue}
               size="sm"
               radius="icon"
               className="h-6 w-6 text-[13px]"
             >
               {a.icon}
-            </IconTile>
+            </ItemIcon>
             <span className="w-full truncate text-center">{a.label}</span>
           </button>
         ))}

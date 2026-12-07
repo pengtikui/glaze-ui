@@ -1,6 +1,6 @@
 import * as React from 'react'
 import { Cube } from '@phosphor-icons/react'
-import { IconTile } from '@/components/ui/icon-tile'
+import { ItemIcon } from '@/components/ui/item-icon'
 import { StatusPill } from '@/components/ui/status-pill'
 import { Tile } from '@/components/ui/tile'
 import { TILE_THEMES, type Hue, type Status, type TileTone } from '@/lib/tokens'
@@ -30,9 +30,9 @@ export function ObjectDetailCard({
   return (
     <Tile size="w" tone={tone}>
       <div className="flex items-center gap-3">
-        <IconTile hue={iconHue} size="md" className="w-10 h-10 rounded-item">
+        <ItemIcon hue={iconHue} size="md" className="w-10 h-10 rounded-item">
           {icon ?? <Cube size={20} />}
-        </IconTile>
+        </ItemIcon>
         <span className="flex-1 min-w-0 flex flex-col gap-0.5">
           <span className="text-[16px] font-bold truncate">{name}</span>
           <span className="text-[12px] truncate" style={{ color: theme.soft }}>

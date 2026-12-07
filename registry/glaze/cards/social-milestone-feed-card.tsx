@@ -1,5 +1,5 @@
 import { Trophy } from '@phosphor-icons/react'
-import { IconTile } from '@/components/ui/icon-tile'
+import { ItemIcon } from '@/components/ui/item-icon'
 import { Tile } from '@/components/ui/tile'
 import { getSocialPlatform, SocialPlatformBadge, type SocialPlatformId } from '@/lib/social'
 import { HUE_PALETTES, TILE_THEMES, type Hue, type TileTone, glass } from '@/lib/tokens'
@@ -46,9 +46,9 @@ export function SocialMilestoneFeedCard({
     <Tile size="t" tone={tone} className="justify-between gap-4">
       <div className="flex items-center justify-between gap-2">
         <div className="flex min-w-0 items-center gap-2">
-          <IconTile hue={theme.dark ? 'dark-glass' : 'lemon'} size="sm" radius="icon">
+          <ItemIcon hue="lemon" size="sm" radius="icon">
             <Trophy size={15} weight="fill" />
-          </IconTile>
+          </ItemIcon>
           <span className="truncate font-glaze-display text-[17px] font-extrabold">{title}</span>
         </div>
         {summary && (

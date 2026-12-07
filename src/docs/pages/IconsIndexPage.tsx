@@ -16,17 +16,16 @@ import type { KubaiIconData } from 'kubai-icons'
 import { Button } from '@/components/ui/button'
 import { Drawer } from '@/components/ui/drawer'
 import {
-  GlazeIcon,
-  type GlazeIconSize,
-  type GlazeIconSurface,
-} from '@/components/ui/glaze-icon'
+  FeatureIcon,
+  type FeatureIconSize,
+  type FeatureIconSurface,
+} from '@/components/ui/feature-icon'
 import { Input } from '@/components/ui/input'
-import { SegmentedControl } from '@/components/ui/segmented-control'
 import { useToast } from '@/components/ui/toast'
 import { SiteHeader } from '@/docs/components/SiteHeader'
 import { HUE_LIST, HUE_PALETTES, type Hue } from '@/lib/tokens'
 
-type KubaiStyle = 'duotone' | 'layered' | 'line'
+type KubaiStyle = 'duotone'
 type CodeTab = 'jsx' | 'import' | 'svg'
 
 interface KubaiCategory {
@@ -40,9 +39,6 @@ interface KubaiMeta {
   license: string
   counts: {
     duotone: number
-    line: number
-    layered: number
-    total: number
   }
   categories: KubaiCategory[]
 }
@@ -91,17 +87,7 @@ const CATEGORY_DEFAULT_HUE: Record<string, Hue> = {
   shapes: 'lilac',
 }
 
-const IMPORT_PATH: Record<KubaiStyle, string> = {
-  duotone: 'kubai-icons-react/duotone',
-  layered: 'kubai-icons-react',
-  line: 'kubai-icons-react/line',
-}
-
-const STYLE_CN: Record<KubaiStyle, string> = {
-  duotone: '双色',
-  layered: '动效',
-  line: '线性',
-}
+const IMPORT_PATH = 'kubai-icons-react/duotone'
 
 const PAGE_SIZE = 120
 const styleCache = new Map<KubaiStyle, KubaiCatalogItem[]>()
@@ -141,12 +127,12 @@ function buildCodeSnippet(
   tab: CodeTab,
   item: KubaiCatalogItem,
   hue: Hue,
-  surface: GlazeIconSurface,
-  size: GlazeIconSize,
+  surface: FeatureIconSurface,
+  size: FeatureIconSize,
   motion: boolean,
   dark: boolean,
 ) {
-  const pkg = IMPORT_PATH[item.style]
+  const pkg = IMPORT_PATH
   if (tab === 'import') {
     return `import { ${item.exportName} } from '${pkg}'`
   }
@@ -158,9 +144,9 @@ function buildCodeSnippet(
   if (size !== 'md') props.push(`size="${size}"`)
   if (!motion) props.push('trigger="none"')
   return `import { ${item.exportName} } from '${pkg}'
-import { GlazeIcon } from '@/components/ui/glaze-icon'
+import { FeatureIcon } from '@/components/ui/feature-icon'
 
-<GlazeIcon ${props.join(' ')} />`
+<FeatureIcon ${props.join(' ')} />`
 }
 
 const IconGridCell = React.memo(function IconGridCell({
@@ -176,7 +162,7 @@ const IconGridCell = React.memo(function IconGridCell({
 }: {
   item: KubaiCatalogItem
   hue: Hue
-  surface: GlazeIconSurface
+  surface: FeatureIconSurface
   iconPx: number
   dark: boolean
   motion: boolean
@@ -229,7 +215,7 @@ const IconGridCell = React.memo(function IconGridCell({
       )}
     >
       {useLiveDuotone && iconData ? (
-        <GlazeIcon
+        <FeatureIcon
           icon={iconData}
           hue={hue}
           surface={surface}
@@ -302,13 +288,13 @@ function InspectorDrawerContent({
   item: KubaiCatalogItem
   hue: Hue
   onChangeHue: (h: Hue) => void
-  surface: GlazeIconSurface
+  surface: FeatureIconSurface
   motion: boolean
   darkCard: boolean
   codeTab: CodeTab
   onChangeCodeTab: (tab: CodeTab) => void
-  previewSize: GlazeIconSize
-  onChangePreviewSize: (sz: GlazeIconSize) => void
+  previewSize: FeatureIconSize
+  onChangePreviewSize: (sz: FeatureIconSize) => void
 }) {
   const [pulseHover, setPulseHover] = React.useState(false)
 
@@ -346,7 +332,7 @@ function InspectorDrawerContent({
             className="flex cursor-pointer flex-col items-center justify-center gap-2 rounded-inner bg-glaze-n25 py-4 transition-colors hover:bg-glaze-n150"
           >
             {duotoneData ? (
-              <GlazeIcon
+              <FeatureIcon
                 icon={duotoneData}
                 hue={hue}
                 surface={surface}
@@ -386,7 +372,7 @@ function InspectorDrawerContent({
             className="flex cursor-pointer flex-col items-center justify-center gap-2 rounded-inner glaze-on-dark bg-glaze-ink py-4 text-white transition-colors hover:brightness-110"
           >
             {duotoneData ? (
-              <GlazeIcon
+              <FeatureIcon
                 icon={duotoneData}
                 hue={hue}
                 surface={surface}
@@ -452,7 +438,7 @@ function InspectorDrawerContent({
           <div className="flex items-center justify-between border-t border-glaze-n100 pt-2.5">
             <span className="text-[12px] font-semibold text-glaze-n700">尺寸</span>
             <div className="flex items-center gap-1">
-              {(['sm', 'md', 'lg', 'xl'] as GlazeIconSize[]).map((sz) => (
+              {(['md', 'lg', 'xl'] as FeatureIconSize[]).map((sz) => (
                 <button
                   key={sz}
                   type="button"
@@ -525,7 +511,7 @@ export function IconsIndexPage({ hideHeader = false }: { hideHeader?: boolean } 
   const toast = useToast()
 
   const [meta, setMeta] = React.useState<KubaiMeta | null>(null)
-  const [style, setStyle] = React.useState<KubaiStyle>('duotone')
+  const style: KubaiStyle = 'duotone'
   const [items, setItems] = React.useState<KubaiCatalogItem[]>([])
   const [loading, setLoading] = React.useState(true)
   const [error, setError] = React.useState<string | null>(null)
@@ -534,7 +520,7 @@ export function IconsIndexPage({ hideHeader = false }: { hideHeader?: boolean } 
   const [category, setCategory] = React.useState('all')
   const [hueMode, setHueMode] = React.useState<Hue | 'semantic'>('semantic')
   const [inspectorHueOverride, setInspectorHueOverride] = React.useState<Hue | null>(null)
-  const [surface, setSurface] = React.useState<GlazeIconSurface>('soft')
+  const [surface, setSurface] = React.useState<FeatureIconSurface>('soft')
   const [iconPx, setIconPx] = React.useState<24 | 32 | 40>(32)
   const [darkCard, setDarkCard] = React.useState(false)
   const [motionEnabled, setMotionEnabled] = React.useState(true)
@@ -542,7 +528,7 @@ export function IconsIndexPage({ hideHeader = false }: { hideHeader?: boolean } 
 
   const [selected, setSelected] = React.useState<KubaiCatalogItem | null>(null)
   const [drawerCodeTab, setDrawerCodeTab] = React.useState<CodeTab>('jsx')
-  const [drawerPreviewSize, setDrawerPreviewSize] = React.useState<GlazeIconSize>('lg')
+  const [drawerPreviewSize, setDrawerPreviewSize] = React.useState<FeatureIconSize>('lg')
   const [drawerCopied, setDrawerCopied] = React.useState(false)
   const [cliCopied, setCliCopied] = React.useState(false)
 
@@ -704,7 +690,7 @@ export function IconsIndexPage({ hideHeader = false }: { hideHeader?: boolean } 
       const url = URL.createObjectURL(blob)
       const a = document.createElement('a')
       a.href = url
-      a.download = `${item.name}-${item.style}.svg`
+      a.download = `${item.name}.svg`
       a.click()
       URL.revokeObjectURL(url)
       toast({ title: `已下载 ${item.name}.svg`, status: 'normal' })
@@ -713,7 +699,7 @@ export function IconsIndexPage({ hideHeader = false }: { hideHeader?: boolean } 
   )
 
   const copyCli = () => {
-    const cmd = 'npx shadcn@latest add @glaze/glaze-icon'
+    const cmd = 'npx shadcn@latest add @glaze/feature-icon'
     navigator.clipboard?.writeText(cmd).catch(() => {})
     setCliCopied(true)
     toast({ title: '已复制安装命令', description: cmd, status: 'normal' })
@@ -737,7 +723,7 @@ export function IconsIndexPage({ hideHeader = false }: { hideHeader?: boolean } 
                 图标
               </h1>
               <span className="font-glaze-mono text-[13px] font-semibold text-glaze-n600 tabular-nums">
-                {filtered.length} / {meta?.counts.total.toLocaleString() ?? '5,345'}
+                {filtered.length} / {meta?.counts.duotone ?? 802}
               </span>
               <a
                 href="/docs/icons"
@@ -756,23 +742,11 @@ export function IconsIndexPage({ hideHeader = false }: { hideHeader?: boolean } 
                 ) : (
                   <TerminalWindow size={13} />
                 )}
-                npx shadcn@latest add @glaze/glaze-icon
+                npx shadcn@latest add @glaze/feature-icon
               </button>
             </div>
           </div>
 
-          <SegmentedControl
-            size="sm"
-            value={style}
-            onValueChange={(v) => setStyle(v as KubaiStyle)}
-            listClassName="bg-glaze-n100"
-            ariaLabel="图标风格"
-            options={[
-              { value: 'duotone', label: '双色', badge: meta?.counts.duotone ?? 802 },
-              { value: 'layered', label: '动效', badge: meta?.counts.layered ?? 3105 },
-              { value: 'line', label: '线性', badge: meta?.counts.line ?? 1438 },
-            ]}
-          />
         </header>
 
         {/* Sticky Control Toolbar */}
@@ -853,9 +827,10 @@ export function IconsIndexPage({ hideHeader = false }: { hideHeader?: boolean } 
                   [
                     ['soft', '灰底'],
                     ['tinted', '彩底'],
+                    ['solid', '实色'],
                     ['circle', '圆底'],
                     ['none', '无底'],
-                  ] as [GlazeIconSurface, string][]
+                  ] as [FeatureIconSurface, string][]
                 ).map(([v, lbl]) => (
                   <button
                     key={v}
@@ -1097,7 +1072,7 @@ export function IconsIndexPage({ hideHeader = false }: { hideHeader?: boolean } 
         title={selected?.exportName ?? '图标详情'}
         description={
           selected
-            ? `${selected.name} · ${categoryMap.get(selected.category)?.cn ?? selected.category} · ${STYLE_CN[selected.style]}`
+            ? `${selected.name} · ${categoryMap.get(selected.category)?.cn ?? selected.category}`
             : undefined
         }
         footer={

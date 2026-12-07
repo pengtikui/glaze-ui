@@ -1,7 +1,7 @@
 import * as React from 'react'
 import { ArrowUpRight, Check, MapPin, Plus, SealCheck, Sparkle } from '@phosphor-icons/react'
 import { Avatar } from '@/components/ui/avatar'
-import { IconTile } from '@/components/ui/icon-tile'
+import { ItemIcon } from '@/components/ui/item-icon'
 import { StatusPill } from '@/components/ui/status-pill'
 import { Tile } from '@/components/ui/tile'
 import { PRESS_CLASS } from '@/lib/motion'
@@ -224,9 +224,9 @@ export function CreatorProfileGridCard({
           style={{ backgroundColor: softSurface }}
         >
           <div className="flex min-w-0 items-center gap-2.5">
-            <IconTile hue={theme.dark ? 'dark-glass' : 'peach'} size="sm" radius="full">
+            <ItemIcon hue="peach" size="sm" radius="full">
               <Sparkle size={14} weight="fill" />
-            </IconTile>
+            </ItemIcon>
             <div className="flex min-w-0 items-baseline gap-2">
               <span className="shrink-0 text-[11px] font-bold" style={{ color: theme.soft }}>
                 {featured.label}

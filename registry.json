@@ -609,10 +609,10 @@
       ]
     },
     {
-      "name": "icon-tile",
+      "name": "item-icon",
       "type": "registry:ui",
-      "title": "IconTile (图标块)",
-      "description": "带圆角底色的图标，用于应用图标和列表项。",
+      "title": "ItemIcon (小图标)",
+      "description": "列表行和标题旁带底色的小图标。",
       "dependencies": [
         "cn"
       ],
@@ -626,16 +626,16 @@
       ],
       "files": [
         {
-          "path": "registry/glaze/ui/icon-tile.tsx",
+          "path": "registry/glaze/ui/item-icon.tsx",
           "type": "registry:ui"
         }
       ]
     },
     {
-      "name": "glaze-icon",
+      "name": "feature-icon",
       "type": "registry:ui",
-      "title": "GlazeIcon (双色图标)",
-      "description": "给 Kubai 图标配上 Glaze 的颜色和底色，用于卡片和功能入口。",
+      "title": "FeatureIcon (大图标)",
+      "description": "卡片主图标和功能入口用的 Kubai 双色图标。",
       "dependencies": [
         "cn",
         "kubai-icons",
@@ -651,7 +651,7 @@
       ],
       "files": [
         {
-          "path": "registry/glaze/ui/glaze-icon.tsx",
+          "path": "registry/glaze/ui/feature-icon.tsx",
           "type": "registry:ui"
         }
       ]
@@ -2004,9 +2004,11 @@
       "description": "AI 对话的消息列表和气泡。",
       "dependencies": [
         "@phosphor-icons/react",
-        "cn"
+        "cn",
+        "kubai-icons-react"
       ],
       "registryDependencies": [
+        "@glaze/feature-icon",
         "@glaze/motion",
         "@glaze/style",
         "@glaze/tokens"
@@ -2331,7 +2333,7 @@
       ],
       "registryDependencies": [
         "@glaze/hue-tag",
-        "@glaze/icon-tile",
+        "@glaze/item-icon",
         "@glaze/status-dot",
         "@glaze/status-pill",
         "@glaze/style",
@@ -2438,7 +2440,7 @@
       "registryDependencies": [
         "@glaze/button",
         "@glaze/hue-tag",
-        "@glaze/icon-tile",
+        "@glaze/item-icon",
         "@glaze/scroll-area",
         "@glaze/spark-chart",
         "@glaze/status-dot",
@@ -2632,10 +2634,11 @@
       "title": "S8 快捷入口 (QuickEntryCard)",
       "description": "快捷入口（S8 · 尺寸 S）— 图标底 · 标题 · 跳转箭头",
       "dependencies": [
-        "@phosphor-icons/react"
+        "@phosphor-icons/react",
+        "kubai-icons-react"
       ],
       "registryDependencies": [
-        "@glaze/icon-tile",
+        "@glaze/feature-icon",
         "@glaze/tile",
         "@glaze/tokens"
       ],
@@ -2704,10 +2707,10 @@
       "title": "S11 开关 (SwitchCard)",
       "description": "开关（S11 · 尺寸 S）— 图标 · 实时 Switch 开关",
       "dependencies": [
-        "@phosphor-icons/react"
+        "kubai-icons-react"
       ],
       "registryDependencies": [
-        "@glaze/icon-tile",
+        "@glaze/feature-icon",
         "@glaze/switch",
         "@glaze/tile",
         "@glaze/tokens"
@@ -2778,9 +2781,10 @@
       "title": "S14 天气 (WeatherCard)",
       "description": "天气（S14 · 尺寸 S）— 城市 · 温度 · 体感湿度",
       "dependencies": [
-        "@phosphor-icons/react"
+        "kubai-icons-react"
       ],
       "registryDependencies": [
+        "@glaze/feature-icon",
         "@glaze/style",
         "@glaze/tile",
         "@glaze/tokens"
@@ -3134,7 +3138,7 @@
       "title": "S28 快捷操作 (QuickActionGridCard)",
       "description": "快捷操作（S28 · 尺寸 S）— 4 个高密度快捷按钮",
       "registryDependencies": [
-        "@glaze/icon-tile",
+        "@glaze/item-icon",
         "@glaze/motion",
         "@glaze/style",
         "@glaze/tile",
@@ -3560,7 +3564,7 @@
       "title": "W2 应用入口 (AppLauncherCard)",
       "description": "应用入口（W2 · 尺寸 W）— 8 宫格彩色应用入口",
       "registryDependencies": [
-        "@glaze/icon-tile",
+        "@glaze/feature-icon",
         "@glaze/style",
         "@glaze/tile",
         "@glaze/tokens"
@@ -3610,7 +3614,7 @@
         "@phosphor-icons/react"
       ],
       "registryDependencies": [
-        "@glaze/icon-tile",
+        "@glaze/item-icon",
         "@glaze/status-pill",
         "@glaze/style",
         "@glaze/tile",
@@ -3682,11 +3686,11 @@
       "title": "W7 告警横幅 (AlertBannerCard)",
       "description": "告警横幅（W7 · 尺寸 W）— 标题 · 说明 · 动作按钮",
       "dependencies": [
-        "@phosphor-icons/react"
+        "kubai-icons-react"
       ],
       "registryDependencies": [
         "@glaze/button",
-        "@glaze/icon-tile",
+        "@glaze/feature-icon",
         "@glaze/style",
         "@glaze/tile",
         "@glaze/tokens"
@@ -3734,9 +3738,11 @@
       "title": "W9 媒体播放器 (MediaPlayerCard)",
       "description": "媒体播放器（W9 · 尺寸 W）— 封面 · 播停切歌 · 进度条",
       "dependencies": [
-        "@phosphor-icons/react"
+        "@phosphor-icons/react",
+        "kubai-icons-react"
       ],
       "registryDependencies": [
+        "@glaze/feature-icon",
         "@glaze/motion",
         "@glaze/progress",
         "@glaze/style",
@@ -4301,7 +4307,7 @@
       ],
       "registryDependencies": [
         "@glaze/button",
-        "@glaze/icon-tile",
+        "@glaze/item-icon",
         "@glaze/otp-field",
         "@glaze/status-pill",
         "@glaze/style",
@@ -4330,7 +4336,7 @@
         "@phosphor-icons/react"
       ],
       "registryDependencies": [
-        "@glaze/icon-tile",
+        "@glaze/item-icon",
         "@glaze/status-dot",
         "@glaze/status-pill",
         "@glaze/style",
@@ -4786,7 +4792,7 @@
         "@phosphor-icons/react"
       ],
       "registryDependencies": [
-        "@glaze/icon-tile",
+        "@glaze/item-icon",
         "@glaze/style",
         "@glaze/tile",
         "@glaze/tokens"
@@ -5136,7 +5142,7 @@
         "@phosphor-icons/react"
       ],
       "registryDependencies": [
-        "@glaze/icon-tile",
+        "@glaze/item-icon",
         "@glaze/social",
         "@glaze/style",
         "@glaze/tile",
@@ -5285,7 +5291,7 @@
       "title": "L3 明细列表 (ItemListCard)",
       "description": "明细列表（L3 · 尺寸 L）— 图标 · 标题 · 状态胶囊列表",
       "registryDependencies": [
-        "@glaze/icon-tile",
+        "@glaze/item-icon",
         "@glaze/status-pill",
         "@glaze/style",
         "@glaze/tile",
@@ -5752,7 +5758,7 @@
       ],
       "registryDependencies": [
         "@glaze/avatar",
-        "@glaze/icon-tile",
+        "@glaze/item-icon",
         "@glaze/motion",
         "@glaze/social",
         "@glaze/status-pill",
@@ -5972,7 +5978,7 @@
       ],
       "registryDependencies": [
         "@glaze/hue-tag",
-        "@glaze/icon-tile",
+        "@glaze/item-icon",
         "@glaze/status-dot",
         "@glaze/status-pill",
         "@glaze/style",
@@ -6662,11 +6668,13 @@
       "description": "选日期、选时段、填信息的预约流程。",
       "dependencies": [
         "@phosphor-icons/react",
-        "date-fns"
+        "date-fns",
+        "kubai-icons-react"
       ],
       "registryDependencies": [
         "@glaze/button",
         "@glaze/calendar",
+        "@glaze/feature-icon",
         "@glaze/form",
         "@glaze/hue-tag",
         "@glaze/input",
@@ -7203,11 +7211,13 @@
       "title": "Page 05 · 登录与新用户引导",
       "description": "登录页加三步引导：创建空间、选模板、邀请成员。",
       "dependencies": [
-        "@phosphor-icons/react"
+        "@phosphor-icons/react",
+        "kubai-icons-react"
       ],
       "registryDependencies": [
         "@glaze/auth-login-block",
         "@glaze/button",
+        "@glaze/feature-icon",
         "@glaze/hue-tag",
         "@glaze/input",
         "@glaze/progress",
@@ -7422,7 +7432,8 @@
       "title": "Page 10 · 家庭服务器",
       "description": "主机、NAS、容器、温度和应用入口的总览。",
       "dependencies": [
-        "@phosphor-icons/react"
+        "@phosphor-icons/react",
+        "kubai-icons-react"
       ],
       "registryDependencies": [
         "@glaze/app-launcher-card",
@@ -7433,6 +7444,7 @@
         "@glaze/disk-temp-card",
         "@glaze/distribution-bus-card",
         "@glaze/dot-matrix-card",
+        "@glaze/feature-icon",
         "@glaze/field",
         "@glaze/gauge-card",
         "@glaze/grid",
@@ -7517,7 +7529,8 @@
       "title": "Page 12 · 智能家居",
       "description": "房间传感器、空调、灯光和场景控制。",
       "dependencies": [
-        "@phosphor-icons/react"
+        "@phosphor-icons/react",
+        "kubai-icons-react"
       ],
       "registryDependencies": [
         "@glaze/area-trend-card",

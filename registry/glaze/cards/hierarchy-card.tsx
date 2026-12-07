@@ -1,7 +1,7 @@
 import * as React from 'react'
 import { TreeStructure } from '@phosphor-icons/react'
 import { HueTag } from '@/components/ui/hue-tag'
-import { IconTile } from '@/components/ui/icon-tile'
+import { ItemIcon } from '@/components/ui/item-icon'
 import { StatusDot } from '@/components/ui/status-dot'
 import { StatusPill } from '@/components/ui/status-pill'
 import { Tile } from '@/components/ui/tile'
@@ -47,9 +47,9 @@ export function HierarchyCard({
         <div className="min-w-215 flex items-start text-[13px] leading-4.5">
         {/* Root Node */}
         <div className="shrink-0 w-47 h-16 px-3 flex items-center gap-2.5 glaze-on-dark rounded-inner bg-glaze-sky-dark text-white">
-          <IconTile hue="dark-glass" size="sm">
+          <ItemIcon onTone="sky-dark" size="sm">
             {rootIcon ?? <TreeStructure size={18} />}
-          </IconTile>
+          </ItemIcon>
           <span className="min-w-0">
             <b className="font-semibold block truncate">{rootTitle}</b>
             <span className="text-[12px] text-white/75 block truncate">
@@ -99,9 +99,9 @@ export function HierarchyCard({
 
                 {/* Group Header */}
                 <div className="flex items-center gap-3 min-h-9">
-                  <IconTile hue={group.hue} size="sm" className="text-[14px]">
+                  <ItemIcon hue={group.hue} size="sm" className="text-[14px]">
                     {group.mark}
-                  </IconTile>
+                  </ItemIcon>
                   <span className="flex-1 min-w-0 flex flex-col gap-0.5">
                     <b className="text-[15px] font-semibold text-glaze-n900">
                       {group.name}

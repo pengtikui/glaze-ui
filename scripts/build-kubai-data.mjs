@@ -2,7 +2,8 @@
 /**
  * Compiles MIT-licensed Kubai Icons metadata & SVG definitions from
  * `node_modules/kubai-icons/dist` into compact static JSON catalogs under
- * `public/data/kubai-*.json` for the Docs `/docs/icons` gallery.
+ * `public/data/kubai-*.json` for the Docs `/icons` gallery. Only the duotone
+ * style is published: it is the one FeatureIcon renders.
  */
 import fs from 'node:fs'
 import path from 'node:path'
@@ -68,7 +69,7 @@ async function loadStyle(metaList, subdir, style) {
       category: meta.category || 'interface',
       tags: Array.isArray(meta.tags) ? meta.tags : [],
       markup: def.markup,
-      viewBox: def.viewBox || (style === 'duotone' ? '0 0 16 16' : style === 'line' ? '0 0 24 24' : '0 -3 31 31'),
+      viewBox: def.viewBox || '0 0 16 16',
       style,
     }
     if (style === 'duotone' && def.moves) {
@@ -99,35 +100,19 @@ export async function buildKubaiData() {
   }))
 
   const duotoneMeta = readJson(path.join(KUBAI_DIST, 'duotone/icons.json'))
-  const lineMeta = readJson(path.join(KUBAI_DIST, 'line/icons.json'))
-  const layeredMeta = readJson(path.join(KUBAI_DIST, 'icons.json'))
-
-  const [duotone, line, layered] = await Promise.all([
-    loadStyle(duotoneMeta, 'duotone/icons', 'duotone'),
-    loadStyle(lineMeta, 'line/icons', 'line'),
-    loadStyle(layeredMeta, 'icons', 'layered'),
-  ])
+  const duotone = await loadStyle(duotoneMeta, 'duotone/icons', 'duotone')
 
   const metaOut = {
     version: readJson(path.join(ROOT, 'node_modules/kubai-icons/package.json')).version,
     license: 'MIT',
-    counts: {
-      duotone: duotone.length,
-      line: line.length,
-      layered: layered.length,
-      total: duotone.length + line.length + layered.length,
-    },
+    counts: { duotone: duotone.length },
     categories,
   }
 
   fs.writeFileSync(path.join(OUT_DIR, 'kubai-meta.json'), JSON.stringify(metaOut))
   fs.writeFileSync(path.join(OUT_DIR, 'kubai-duotone.json'), JSON.stringify(duotone))
-  fs.writeFileSync(path.join(OUT_DIR, 'kubai-line.json'), JSON.stringify(line))
-  fs.writeFileSync(path.join(OUT_DIR, 'kubai-layered.json'), JSON.stringify(layered))
 
-  console.log(
-    `[build-kubai-data] Generated Kubai Icons catalogs: duotone=${duotone.length}, line=${line.length}, layered=${layered.length} (total=${metaOut.counts.total})`,
-  )
+  console.log(`[build-kubai-data] Generated Kubai duotone catalog: ${duotone.length} icons`)
 }
 
 if (import.meta.url === pathToFileURL(process.argv[1]).href) {
