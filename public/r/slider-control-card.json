@@ -2,8 +2,8 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "slider-control-card",
   "type": "registry:component",
-  "title": "S20 滑块控制卡 (SliderControlCard)",
-  "description": "滑块控制卡（S20 · 尺寸 S）— 实时数值 · 嵌入式 Slider",
+  "title": "S20 滑块 (SliderControlCard)",
+  "description": "滑块（S20 · 尺寸 S）— 实时数值 · 嵌入式 Slider",
   "registryDependencies": [
     "@glaze/slider",
     "@glaze/style",

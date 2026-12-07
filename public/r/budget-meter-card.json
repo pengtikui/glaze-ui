@@ -2,8 +2,8 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "budget-meter-card",
   "type": "registry:component",
-  "title": "W17 月度预算计量卡 (BudgetMeterCard)",
-  "description": "月度预算计量卡（W17 · 尺寸 W）— 自动语义 Meter · 分类标签",
+  "title": "W17 预算 (BudgetMeterCard)",
+  "description": "预算（W17 · 尺寸 W）— 自动语义 Meter · 分类标签",
   "registryDependencies": [
     "@glaze/hue-tag",
     "@glaze/meter",

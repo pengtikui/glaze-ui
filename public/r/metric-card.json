@@ -2,8 +2,8 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "metric-card",
   "type": "registry:component",
-  "title": "S2 单一指标卡 (MetricCard)",
-  "description": "单一指标卡（S2 · 尺寸 S）— 标签 · 主数字 · 单位 · 图标",
+  "title": "S2 指标 (MetricCard)",
+  "description": "指标（S2 · 尺寸 S）— 标签 · 主数字 · 单位 · 图标",
   "dependencies": [
     "@phosphor-icons/react"
   ],

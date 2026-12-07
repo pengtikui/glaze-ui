@@ -30,14 +30,11 @@ export function CloudOpsDemoPage() {
     <div className="flex flex-col gap-8">
       <header className="flex flex-wrap items-end justify-between gap-4">
         <div className="flex flex-col gap-1.5">
-          <span className="text-[12px] font-semibold tracking-[0.06em] text-glaze-n600">
-            DEMO 06 · CLOUD OPS · 云原生运维与可观测性中心
-          </span>
           <h1 className="m-0 font-glaze-display text-[36px] sm:text-[40px] leading-11 font-extrabold tracking-[-0.02em] text-glaze-sky-900">
-            Production 集群监控总台
+            生产集群监控
           </h1>
           <p className="m-0 text-[15px] text-glaze-n700">
-            华东 / 华北 / 新加坡三地多活 · 142 Pods 运行正常 · P99 延迟 18ms
+            华东 / 华北 / 新加坡 · 142 个 Pod 运行正常 · P99 延迟 18ms
           </p>
         </div>
 
@@ -45,9 +42,9 @@ export function CloudOpsDemoPage() {
           <StatusPill status="normal" label="SLA 99.98%" />
           <Button
             variant="primary"
-            onClick={() => toast({ title: '全链路拨测已启动', description: '正在探测 18 个边缘接入点', status: 'info' })}
+            onClick={() => toast({ title: '巡检已开始', description: '18 个接入点', status: 'info' })}
           >
-            立即触发巡检
+            开始巡检
           </Button>
         </div>
       </header>
@@ -55,7 +52,7 @@ export function CloudOpsDemoPage() {
       <Grid>
         <UptimeStripCard
           tone="white"
-          service="API Gateway · 全球边缘接入"
+          service="API 网关"
           uptimePct="99.98%"
           days={OK_30}
         />
@@ -105,7 +102,7 @@ export function CloudOpsDemoPage() {
 
         <IncidentLogCard
           tone="white"
-          title="告警与事件响应记录"
+          title="告警记录"
           incidents={[
             { id: 'INC-409', title: '亚太边缘缓存命中率短暂下降', service: 'CDN Edge', status: 'warning', statusLabel: '已自愈', time: '28 分钟前' },
             { id: 'INC-408', title: 'Worker-04 CPU 触发弹性扩容', service: 'Queue Pool', status: 'info', statusLabel: '扩容完成', time: '2 小时前' },
@@ -116,7 +113,7 @@ export function CloudOpsDemoPage() {
 
         <DiskPartitionsCard
           tone="white"
-          title="持久化卷容量监控"
+          title="存储卷用量"
           volumes={[
             { name: 'pg-data-primary', usedGb: 780, totalGb: 1024, mount: '/var/lib/pg' },
             { name: 'clickhouse-logs', usedGb: 1620, totalGb: 2048, mount: '/data/ch' },
@@ -127,7 +124,7 @@ export function CloudOpsDemoPage() {
 
         <ContactListCard
           tone="white"
-          title="今日 On-Call 值班表"
+          title="今日值班"
           contacts={[
             { name: '陆远', role: '主值班 · SRE', initials: '陆', hue: 'sky', status: 'normal' },
             { name: '沈清', role: '备值班 · DBA', initials: '沈', hue: 'mint', status: 'normal' },
@@ -138,8 +135,8 @@ export function CloudOpsDemoPage() {
 
         <MultiRadarCompareCard
           tone="white"
-          title="集群六维稳定性评分"
-          subtitle="综合得分 94.2 / 100 · 满足金融级容灾标准"
+          title="稳定性评分"
+          subtitle="综合得分 94.2 / 100"
           angleKey="label"
           data={[
             { label: '可用性', current: 98, baseline: 90 },
@@ -157,9 +154,9 @@ export function CloudOpsDemoPage() {
 
         <ScatterBubbleCard
           tone="white"
-          title="边缘节点延迟与吞吐分布"
-          subtitle="X 轴 P95 延迟 · Y 轴吞吐量 · 气泡映射并发连接数"
-          badge="实时采样"
+          title="节点延迟与吞吐"
+          subtitle="气泡大小：并发连接数"
+          badge="实时"
           badgeHue="aqua"
           xKey="latency"
           yKey="qps"
@@ -193,10 +190,10 @@ export function CloudOpsDemoPage() {
 
         <TargetLineCard
           tone="white"
-          title="网关 P99 响应耗时"
+          title="网关 P99 延迟"
           currentValue="18 ms"
           targetValue={25}
-          targetLabel="SLA 红线 25ms"
+          targetLabel="SLA 上限 25ms"
           status="normal"
           statusLabel="低于阈值"
           xKey="t"
@@ -213,18 +210,18 @@ export function CloudOpsDemoPage() {
 
         <ServiceStatusMatrixCard
           tone="white"
-          title="全站微服务状态矩阵"
+          title="服务状态"
           services={[
-            { name: '认证鉴权 Auth', region: '多活', uptime: '100.0%', status: 'normal', bars: [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1] },
-            { name: '实时推送 WS', region: '华东/华北', uptime: '99.96%', status: 'normal', bars: [1, 1, 1, 1, 1, 0, 1, 1, 1, 1, 1, 1] },
+            { name: '认证服务', region: '多活', uptime: '100.0%', status: 'normal', bars: [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1] },
+            { name: '实时推送', region: '华东/华北', uptime: '99.96%', status: 'normal', bars: [1, 1, 1, 1, 1, 0, 1, 1, 1, 1, 1, 1] },
             { name: '异步任务队列', region: '华东', uptime: '99.99%', status: 'normal', bars: [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1] },
-            { name: '检索服务 Search', region: '新加坡', uptime: '99.92%', status: 'normal', bars: [1, 1, 1, 1, 1, 1, 1, 1, 0, 1, 1, 1] },
+            { name: '检索服务', region: '新加坡', uptime: '99.92%', status: 'normal', bars: [1, 1, 1, 1, 1, 1, 1, 1, 0, 1, 1, 1] },
           ]}
         />
 
         <ResourceAllocationCard
           tone="white"
-          title="集群算力成本按业务线分摊"
+          title="算力成本分摊"
           teams={[
             { name: '核心交易', share: 38, hue: 'periwinkle', members: ['陆', '陈'], quota: '128 vCPU' },
             { name: 'AI 推理', share: 28, hue: 'lilac', members: ['周', '林'], quota: '8 × H100' },
@@ -241,34 +238,34 @@ export function CloudOpsDemoPage() {
               date: '2026-11-26',
               hue: 'mint',
               title: '边缘网关零停机热重载',
-              highlights: ['HTTP/3 QUIC 握手延迟降低 22%', '新增自动金丝雀回滚守护'],
+              highlights: ['HTTP/3 QUIC 握手延迟降低 22%', '金丝雀发布自动回滚'],
             },
             {
               version: 'v4.11.4',
               date: '2026-11-18',
               hue: 'sky',
               title: '日志压缩与冷热分层',
-              highlights: ['ClickHouse 存储占用下降 31%', '支持秒级 Trace 关联检索'],
+              highlights: ['ClickHouse 存储占用下降 31%', 'Trace 关联检索降到秒级'],
             },
             {
               version: 'v4.11.0',
               date: '2026-11-09',
               hue: 'periwinkle',
               title: '多区域故障演练自动化',
-              highlights: ['一键注入延迟与丢包混沌实验', '自动生成 SLO 影响报告'],
+              highlights: ['新增延迟与丢包注入实验', '自动生成 SLO 影响报告'],
             },
           ]}
         />
 
         <CommandPaletteBarCard
           tone="ink"
-          placeholder="输入 kubectl / 节点名 / 告警 ID 快速跳转…"
+          placeholder="搜索节点、告警 ID 或命令…"
           quickActions={[
             { label: '查看 Pod 日志', shortcut: '⌘L' },
             { label: '切换只读模式', shortcut: '⌘R' },
             { label: '回滚上一版', shortcut: '⌘Z' },
           ]}
-          onAction={(label) => toast({ title: `运维指令：${label}`, status: 'info' })}
+          onAction={(label) => toast({ title: label, status: 'info' })}
         />
       </Grid>
     </div>

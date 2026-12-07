@@ -1,13 +1,13 @@
 ---
-title: 安装与 Registry
-navLabel: 安装与 Registry
-description: 通过 shadcn CLI 安装 Glaze 样式、组件、卡片、Blocks 与页面。
+title: 安装
+navLabel: 安装
+description: 用 shadcn CLI 把样式、组件、卡片、区块和页面装进项目。
 order: 2
 ---
 
 ## 1. 配置 `components.json`
 
-注册 `@glaze` 命名空间（默认直连 GitHub Raw，无需额外托管）：
+在 `registries` 里加上 `@glaze`：
 
 ```json
 {
@@ -46,13 +46,13 @@ npx shadcn@latest add @glaze/style
 import './styles/glaze.css'
 ```
 
-需要渲染 Markdown、CMS 富文本或 AI 回答时，可再安装 [Typeset 排版](/docs/typeset)：
+要渲染 Markdown、富文本或 AI 回答，再装 [Typeset](/docs/typeset)：
 
 ```bash
 npx shadcn@latest add @glaze/typeset
 ```
 
-## 3. 挂载 Providers
+## 3. 加上 Provider
 
 ```tsx
 import { IconContext } from '@phosphor-icons/react'
@@ -72,7 +72,7 @@ export function Providers({ children }: { children: React.ReactNode }) {
 
 ### 暗色模式（可选）
 
-`@glaze/style` 已内置明暗两套变量。安装主题控制器与切换控件后，在 `<head>` 内联初始化脚本即可：
+样式里已经带了明暗两套颜色，再装一个切换按钮：
 
 ```bash
 npx shadcn@latest add @glaze/theme-toggle
@@ -82,10 +82,10 @@ npx shadcn@latest add @glaze/theme-toggle
 import { THEME_INIT_SCRIPT } from '@/lib/theme'
 import { ThemeToggle } from '@/components/ui/theme-toggle'
 
-// <head>：在首屏绘制前应用已保存或系统的主题，避免闪烁
+// 放在 <head> 里，避免首屏闪烁
 <script dangerouslySetInnerHTML={{ __html: THEME_INIT_SCRIPT }} />
 
-// 任意位置：一键明暗切换，或浅色 / 深色 / 跟随系统三段胶囊
+// 切换按钮，或 浅色 / 深色 / 跟随系统 三选一
 <ThemeToggle />
 <ThemeToggle variant="segmented" showLabels />
 ```
@@ -93,20 +93,20 @@ import { ThemeToggle } from '@/components/ui/theme-toggle'
 ## 4. 按需安装
 
 ```bash
-# 基础组件
+# 组件
 npx shadcn@latest add @glaze/button @glaze/dialog @glaze/calendar @glaze/data-table
 
-# 专用卡片
+# 卡片
 npx shadcn@latest add @glaze/status-card @glaze/metric-card @glaze/area-trend-card
 
-# 通用 Blocks
+# 区块
 npx shadcn@latest add @glaze/auth-login-block @glaze/data-management-block
 
-# 完整页面
+# 页面
 npx shadcn@latest add @glaze/page-mail-desk
 ```
 
-## 5. 最小示例
+## 5. 示例
 
 ```tsx
 import { Grid } from '@/components/ui/grid'
@@ -134,9 +134,9 @@ export function DashboardExample() {
 }
 ```
 
-## 6. 自托管构建
+## 6. 自己托管
 
-详见 [Registry 发布](/docs/registry-publishing)：
+想把 Registry 放到自己的域名下，见[自托管](/docs/registry-publishing)：
 
 ```bash
 REGISTRY_BASE_URL=https://ui.example.com pnpm run build

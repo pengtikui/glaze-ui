@@ -2,8 +2,8 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "spark-chart",
   "type": "registry:ui",
-  "title": "SparkChart (嵌入式微图表)",
-  "description": "专为小格卡片设计的零轴线超轻微趋势图，支持 area / line / bar 三种形态。",
+  "title": "SparkChart (迷你图)",
+  "description": "放在卡片里的迷你趋势图，没有坐标轴。",
   "dependencies": [
     "recharts"
   ],

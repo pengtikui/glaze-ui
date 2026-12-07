@@ -1,6 +1,6 @@
-# SegmentedControl (分段控制器)
+# SegmentedControl (分段选择)
 
-> 基于 Base UI Tabs 封装的胶囊分段切换器，内置平滑纯 CSS 滑动指示块。
+> 在几个选项里选一个的胶囊形切换器。
 
 ## Installation (shadcn CLI)
 

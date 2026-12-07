@@ -63,7 +63,7 @@ export function ComponentPreview({
           <button
             type="button"
             onClick={() => setMountKey((k) => k + 1)}
-            title="重置示例状态"
+            title="重置"
             className="inline-flex cursor-pointer items-center gap-1 rounded-full bg-glaze-n0 px-3 py-1.5 text-[12px] font-medium text-glaze-n700 transition-colors hover:bg-glaze-n100 hover:text-glaze-n900"
           >
             <ArrowsClockwise size={13} />

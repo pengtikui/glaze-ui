@@ -51,7 +51,7 @@ export function AiApprovalCard({
             onClick={() => setState('requested')}
             className="cursor-pointer rounded-full bg-glaze-n50 px-3 py-1 text-[11px] font-semibold text-glaze-n700 hover:bg-glaze-n100 hover:text-glaze-n900"
           >
-            重置演示状态
+            撤销
           </button>
         </div>
       )}

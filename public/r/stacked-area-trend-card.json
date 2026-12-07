@@ -2,8 +2,8 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "stacked-area-trend-card",
   "type": "registry:component",
-  "title": "W25 堆叠面积趋势宽卡 (StackedAreaTrendCard)",
-  "description": "堆叠面积趋势宽卡（W25 · 尺寸 W）— 多端流量堆叠面积 · 可点击图例",
+  "title": "W25 堆叠面积趋势 (StackedAreaTrendCard)",
+  "description": "堆叠面积趋势（W25 · 尺寸 W）— 多端流量堆叠面积 · 可点击图例",
   "registryDependencies": [
     "@glaze/area-chart",
     "@glaze/style",

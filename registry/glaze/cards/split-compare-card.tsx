@@ -64,8 +64,8 @@ function PaneContent({ pane }: { pane: SplitComparePane }) {
 }
 
 export function SplitCompareCard({
-  title = '双版本灰度对比',
-  subtitle = '拖动中央把手实时调节对照比例',
+  title = '版本对比',
+  subtitle,
   left,
   right,
   tone = 'white',
@@ -76,9 +76,11 @@ export function SplitCompareCard({
     <Tile size="f" tone={tone} className="gap-4">
       <div className="flex flex-wrap items-baseline justify-between gap-2">
         <div className="font-glaze-display text-[20px] font-extrabold">{title}</div>
-        <span className="text-[12px]" style={{ color: theme.soft }}>
-          {subtitle}
-        </span>
+        {subtitle && (
+          <span className="text-[12px]" style={{ color: theme.soft }}>
+            {subtitle}
+          </span>
+        )}
       </div>
 
       <div className="h-60 w-full">

@@ -1,6 +1,6 @@
-# BarChart (柱状与条形图)
+# BarChart (柱状图)
 
-> 支持竖向分组柱状、堆叠柱状与横向圆角条形排行的多功能 BarChart。
+> 柱状图和条形图，支持分组与堆叠。
 
 ## Installation (shadcn CLI)
 

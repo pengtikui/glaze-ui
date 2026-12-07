@@ -1,6 +1,6 @@
 # RadioGroup (单选框组)
 
-> 支持方向键漫游焦点的无障碍单选组容器。
+> 一组单选项。
 
 ## Installation (shadcn CLI)
 

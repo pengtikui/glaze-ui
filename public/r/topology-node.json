@@ -2,8 +2,8 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "topology-node",
   "type": "registry:ui",
-  "title": "TopologyNode (网络与架构节点)",
-  "description": "通用云服务与网络设备节点，内置 18 种架构/设备图标、实时状态呼吸点、遥测指标栏、色调与紧凑/详细双密度模式。",
+  "title": "TopologyNode (拓扑节点)",
+  "description": "服务器、数据库、网络设备等节点。",
   "dependencies": [
     "@phosphor-icons/react",
     "@xyflow/react",

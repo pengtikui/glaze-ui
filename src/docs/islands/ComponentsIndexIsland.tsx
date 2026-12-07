@@ -16,13 +16,13 @@ export function ComponentsIndexIsland({ components }: { components: ComponentSum
             <h1 className="m-0 font-glaze-display text-[34px] leading-10 font-extrabold tracking-[-0.02em] text-glaze-sky-900">
               组件
             </h1>
-            <span className="text-[14px] text-glaze-n600">{components.length} 个基础组件与图表</span>
+            <span className="text-[14px] text-glaze-n600">{components.length}</span>
           </div>
           <div className="w-full sm:w-68">
             <Input
               value={query}
               onChange={(e) => setQuery(e.target.value)}
-              placeholder="筛选组件..."
+              placeholder="搜索组件"
               leadingIcon={<MagnifyingGlass size={16} />}
               surface="white"
             />

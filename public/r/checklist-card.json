@@ -2,8 +2,8 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "checklist-card",
   "type": "registry:component",
-  "title": "T4 交互待办清单 (ChecklistCard)",
-  "description": "交互待办清单（T4 · 尺寸 T）— 真实 Checkbox · 完成统计",
+  "title": "T4 待办清单 (ChecklistCard)",
+  "description": "待办清单（T4 · 尺寸 T）— 真实 Checkbox · 完成统计",
   "registryDependencies": [
     "@glaze/checkbox",
     "@glaze/hue-tag",

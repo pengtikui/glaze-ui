@@ -2,8 +2,8 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "context-menu",
   "type": "registry:ui",
-  "title": "ContextMenu (右键上下文菜单)",
-  "description": "在指针右键位置弹出的操作菜单，支持图标、快捷键与危险操作着色。",
+  "title": "ContextMenu (右键菜单)",
+  "description": "右键弹出的菜单。",
   "dependencies": [
     "@base-ui/react",
     "@phosphor-icons/react",

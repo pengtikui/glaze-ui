@@ -2,8 +2,8 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "interactive-analytics-card",
   "type": "registry:component",
-  "title": "F13 交互式多视图趋势通栏卡 (InteractiveAnalyticsCard)",
-  "description": "交互式多视图趋势通栏卡（F13 · 尺寸 F）— 面积/折线/柱状即时切换 · 3 KPI 摘要带",
+  "title": "F13 多视图趋势 (InteractiveAnalyticsCard)",
+  "description": "多视图趋势（F13 · 尺寸 F）— 面积/折线/柱状即时切换 · 3 KPI 摘要带",
   "registryDependencies": [
     "@glaze/area-chart",
     "@glaze/bar-chart",

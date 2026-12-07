@@ -2,8 +2,8 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "gallery-mosaic-card",
   "type": "registry:component",
-  "title": "L12 相册拼图大卡 (GalleryMosaicCard)",
-  "description": "相册拼图大卡（L12 · 尺寸 L）— 2×2 柔彩色块相册封面",
+  "title": "L12 相册 (GalleryMosaicCard)",
+  "description": "相册（L12 · 尺寸 L）— 2×2 柔彩色块相册封面",
   "registryDependencies": [
     "@glaze/style",
     "@glaze/tile",

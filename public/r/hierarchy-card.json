@@ -2,8 +2,8 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "hierarchy-card",
   "type": "registry:component",
-  "title": "F2 层级架构通栏卡 (HierarchyCard)",
-  "description": "层级架构通栏卡（F2 · 尺寸 F）— 根节点 · 多分支节点树",
+  "title": "F2 层级结构 (HierarchyCard)",
+  "description": "层级结构（F2 · 尺寸 F）— 根节点 · 多分支节点树",
   "dependencies": [
     "@phosphor-icons/react"
   ],

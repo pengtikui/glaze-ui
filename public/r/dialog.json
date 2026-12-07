@@ -2,8 +2,8 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "dialog",
   "type": "registry:ui",
-  "title": "Dialog (模态对话框)",
-  "description": "28px 圆角模态对话框，采用 200ms 纯 CSS 进场与 150ms 退场，禁用昂贵 backdrop-blur 确保高刷流畅。",
+  "title": "Dialog (对话框)",
+  "description": "居中弹出的对话框。",
   "dependencies": [
     "@base-ui/react",
     "@phosphor-icons/react",

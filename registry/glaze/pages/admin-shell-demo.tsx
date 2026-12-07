@@ -3,7 +3,6 @@ import {
   ArrowsClockwise,
   ArrowsInLineHorizontal,
   ArrowsOutLineHorizontal,
-  ArrowSquareOut,
   ArrowUpRight,
   Bell,
   BellSlash,
@@ -16,7 +15,6 @@ import {
   Check,
   CheckCircle,
   Command,
-  Compass,
   Copy,
   CreditCard,
   Crown,
@@ -81,7 +79,6 @@ import {
 import { ContextMenu } from '@/components/ui/context-menu'
 import { CountBadge } from '@/components/ui/count-badge'
 import { Dialog, DialogClose } from '@/components/ui/dialog'
-import { Drawer } from '@/components/ui/drawer'
 import { Field, FieldLabel } from '@/components/ui/field'
 import { Grid } from '@/components/ui/grid'
 import { HueTag } from '@/components/ui/hue-tag'
@@ -120,7 +117,6 @@ import { StatusPill } from '@/components/ui/status-pill'
 import { Switch } from '@/components/ui/switch'
 import { createGlazeColumnHelper, DataTable } from '@/components/ui/data-table'
 import { useToast } from '@/components/ui/toast'
-import { Tooltip } from '@/components/ui/tooltip'
 import { HUE_PALETTES, type Hue, type Status } from '@/lib/tokens'
 
 // ============================================================================
@@ -167,26 +163,26 @@ interface RouteMeta {
   title: string
   section: string
   parent?: string
-  description: string
+  description?: string
 }
 
 const WORKSPACES: WorkspaceOption[] = [
-  { id: 'glaze-cloud', name: 'Glaze Cloud', plan: '企业旗舰版', hue: 'periwinkle', code: 'GC', members: 48 },
-  { id: 'staging-lab', name: '研发沙箱', plan: 'Staging 环境', hue: 'aqua', code: 'ST', members: 16 },
-  { id: 'personal-hq', name: '个人实验室', plan: '免费探索版', hue: 'peach', code: 'PL', members: 3 },
+  { id: 'glaze-cloud', name: 'Glaze Cloud', plan: '企业版', hue: 'periwinkle', code: 'GC', members: 48 },
+  { id: 'staging-lab', name: '研发沙箱', plan: '预发环境', hue: 'aqua', code: 'ST', members: 16 },
+  { id: 'personal-hq', name: '个人实验室', plan: '免费版', hue: 'peach', code: 'PL', members: 3 },
 ]
 
 const INITIAL_PROJECTS: ProjectSpace[] = [
-  { id: 'proj-glaze', name: 'Glaze 设计系统', hue: 'periwinkle', pinned: true, branch: 'main', updatedAt: '12 分钟前', openIssues: 5 },
+  { id: 'proj-console', name: '控制台改版', hue: 'periwinkle', pinned: true, branch: 'main', updatedAt: '12 分钟前', openIssues: 5 },
   { id: 'proj-pay', name: '支付网关 v3', hue: 'mint', pinned: true, branch: 'release/3.4', updatedAt: '1 小时前', openIssues: 2 },
   { id: 'proj-growth', name: '增长实验平台', hue: 'peach', pinned: false, branch: 'feat/ab-v2', updatedAt: '昨天', openIssues: 8 },
   { id: 'proj-mobile', name: '移动端 App', hue: 'rose', pinned: false, branch: 'ios/2.8', updatedAt: '2 天前', openIssues: 4 },
 ]
 
-const TAG_VIEWS: { id: string; label: string; hue: Hue; count: number; description: string }[] = [
-  { id: 'tag-revenue', label: '核心营收', hue: 'mint', count: 14, description: '高价值企业订阅与季度 ARR 核心指标追踪' },
-  { id: 'tag-incident', label: '高优告警', hue: 'coral', count: 3, description: 'P0/P1 生产集群异常与 SLA 阈值预警事件' },
-  { id: 'tag-release', label: 'Q4 发版', hue: 'lilac', count: 9, description: '2.0 里程碑验收、文档同步与灰度发布任务' },
+const TAG_VIEWS: { id: string; label: string; hue: Hue; count: number }[] = [
+  { id: 'tag-revenue', label: '核心营收', hue: 'mint', count: 14 },
+  { id: 'tag-incident', label: '高优告警', hue: 'coral', count: 3 },
+  { id: 'tag-release', label: 'Q4 发版', hue: 'lilac', count: 9 },
 ]
 
 const INITIAL_INBOX: InboxItem[] = [
@@ -200,11 +196,11 @@ const INITIAL_INBOX: InboxItem[] = [
     tag: '监控',
     tagHue: 'mint',
     unread: true,
-    preview: '华东可用区 A 自动弹性扩容已完成，全部 142 个 Pod 健康探测通过。',
+    preview: '华东可用区 A 已自动扩容，142 个 Pod 全部健康。',
   },
   {
     id: 'm2',
-    title: '周舟 请求评审「侧边栏导航规范 v2.1」',
+    title: '周舟 请求评审「结算页改版方案 v2.1」',
     sender: '周舟',
     senderInitial: '周',
     senderHue: 'lilac',
@@ -212,7 +208,7 @@ const INITIAL_INBOX: InboxItem[] = [
     tag: '设计评审',
     tagHue: 'lilac',
     unread: true,
-    preview: '已补充图标收起态悬停浮层、三级树形缩进与移动端抽屉交互标注。',
+    preview: '已补充优惠券叠加规则和移动端支付流程。',
   },
   {
     id: 'm3',
@@ -224,7 +220,7 @@ const INITIAL_INBOX: InboxItem[] = [
     tag: '营收',
     tagHue: 'peach',
     unread: true,
-    preview: '300 席位授权已自动下发，发票抬头已同步至企业计费中心。',
+    preview: '300 个席位已开通，发票已开具。',
   },
   {
     id: 'm4',
@@ -236,11 +232,11 @@ const INITIAL_INBOX: InboxItem[] = [
     tag: '安全',
     tagHue: 'coral',
     unread: true,
-    preview: '请尽快在「平台管理 › 访问控制 › API 密钥」中轮换新密钥。',
+    preview: '请尽快轮换。',
   },
   {
     id: 'm5',
-    title: 'CI/CD 流水线 #1842 构建并部署成功',
+    title: '流水线 #1842 部署成功',
     sender: '林一',
     senderInitial: '林',
     senderHue: 'sky',
@@ -248,104 +244,90 @@ const INITIAL_INBOX: InboxItem[] = [
     tag: '工程',
     tagHue: 'sky',
     unread: false,
-    preview: '所有 58 个组件与 112 张业务卡片通过类型检查与静态构建。',
+    preview: '1,284 项测试全部通过，已发布到生产环境。',
   },
 ]
 
 const ROUTES_META: Record<string, RouteMeta> = {
   overview: {
     id: 'overview',
-    title: '总览驾驶舱',
+    title: '总览',
     section: '工作台',
-    description: '核心业务指标、实时吞吐趋势与待办交付一览',
   },
   'live-monitor': {
     id: 'live-monitor',
-    title: '实时监控大屏',
+    title: '实时监控',
     section: '工作台',
-    description: '全站实时脉冲遥测、节点在线率与流量波动监控',
   },
   inbox: {
     id: 'inbox',
-    title: '消息收件箱',
+    title: '收件箱',
     section: '工作台',
-    description: '审批提醒、系统告警与协作动态集中处理（与侧边栏未读角标实时联动）',
   },
   'ai-assistant': {
     id: 'ai-assistant',
-    title: 'AI 洞察助手',
+    title: 'AI 助手',
     section: '工作台',
-    description: '自动归因异常波动、生成经营周报与 SQL 指标查询',
   },
   'analytics/traffic': {
     id: 'analytics/traffic',
-    title: '实时流量分析',
+    title: '实时流量',
     section: '数据中心',
     parent: '数据中心',
-    description: '按区域、渠道与终端维度的秒级吞吐与会话活跃分析',
   },
   'analytics/funnel': {
     id: 'analytics/funnel',
     title: '转化漏斗',
     section: '数据中心',
     parent: '数据中心',
-    description: '从自然访问、试用激活到企业版付费转化的全链路转化率',
   },
   'analytics/retention': {
     id: 'analytics/retention',
-    title: '留存队列',
+    title: '留存分析',
     section: '数据中心',
     parent: '数据中心',
-    description: '周度与月度净留存率 NRR 与客户生命周期健康度',
   },
   'analytics/custom': {
     id: 'analytics/custom',
     title: '自定义报表',
     section: '数据中心',
     parent: '数据中心',
-    description: '多维度指标组合、对比分析与定时 PDF / CSV 导出',
   },
   'platform/access/roles': {
     id: 'platform/access/roles',
     title: '成员与角色',
     section: '平台管理',
     parent: '访问控制',
-    description: '三级子菜单示例 · RBAC 角色权限矩阵与成员邀请管理',
   },
   'platform/access/api-keys': {
     id: 'platform/access/api-keys',
     title: 'API 密钥',
     section: '平台管理',
     parent: '访问控制',
-    description: '三级子菜单示例 · 生产密钥轮换、调用配额与 IP 白名单',
   },
   'platform/access/sso': {
     id: 'platform/access/sso',
     title: 'SSO 单点登录',
     section: '平台管理',
     parent: '访问控制',
-    description: '三级子菜单示例 · SAML 2.0 / OIDC 企业身份提供商集成',
   },
   'platform/billing/usage': {
     id: 'platform/billing/usage',
     title: '用量明细',
     section: '平台管理',
     parent: '计费与账单',
-    description: '三级子菜单示例 · 各业务线算力与存储用量分摊明细',
   },
   'platform/billing/invoices': {
     id: 'platform/billing/invoices',
     title: '发票与抬头',
     section: '平台管理',
     parent: '计费与账单',
-    description: '三级子菜单示例 · 历史账单下载与企业税务抬头配置',
   },
   'platform/audit': {
     id: 'platform/audit',
-    title: '操作审计日志',
+    title: '审计日志',
     section: '平台管理',
     parent: '平台管理',
-    description: '全员关键变更记录、登录 IP 追踪与合规归档',
   },
 }
 
@@ -460,7 +442,7 @@ const INITIAL_DELIVERIES: DeliveryRecord[] = [
   },
   {
     id: 'DLV-105',
-    name: 'TanStack Table v9 控制台表格封装',
+    name: '控制台订单列表改版',
     group: '前端',
     groupHue: 'sky',
     owner: '林一',
@@ -472,9 +454,9 @@ const INITIAL_DELIVERIES: DeliveryRecord[] = [
     status: 'normal',
     updatedAt: '今天 09:10',
     updatedRank: 5,
-    pr: '#425 · feat/glaze-table',
+    pr: '#425 · feat/order-list',
     targetDate: '2026-11-28',
-    summary: '支持排序、搜索、分段筛选、多选批量操作、行展开、列显隐与分页。',
+    summary: '新列表已全量上线，首屏加载耗时下降 38%。',
   },
   {
     id: 'DLV-106',
@@ -492,7 +474,7 @@ const INITIAL_DELIVERIES: DeliveryRecord[] = [
     updatedRank: 6,
     pr: '#398 · ops/audit-archive',
     targetDate: '2026-12-06',
-    summary: '超过 90 天的审计明细自动压缩至 Parquet 格式并支持按租户快速检索。',
+    summary: '超过 90 天的审计明细已自动归档，可按租户检索。',
   },
   {
     id: 'DLV-107',
@@ -528,7 +510,7 @@ const INITIAL_DELIVERIES: DeliveryRecord[] = [
     updatedRank: 8,
     pr: '#384 · infra/acme-auto',
     targetDate: '2026-11-24',
-    summary: '支持 ACME DNS-01 自动校验与提前 30 天无感续签，已覆盖全部企业域名。',
+    summary: '到期前 30 天自动续签，已覆盖全部企业域名。',
   },
 ]
 
@@ -664,35 +646,10 @@ const RANGE_METRICS: Record<
   },
 }
 
-const SIDEBAR_PATTERN_GUIDE: {
-  id: string
-  num: string
-  name: string
-  desc: string
-  hue: Hue
-  targetRoute?: string
-}[] = [
-  { id: 'p1', num: '01', name: '工作区切换器菜单', desc: '顶部下拉 Menu，支持切换组织/环境与新建工作区', hue: 'periwinkle' },
-  { id: 'p2', num: '02', name: '侧边栏实时过滤框', desc: '行内搜索 Input，实时筛选全部菜单与子菜单节点', hue: 'sky' },
-  { id: 'p3', num: '03', name: '基础单级导航项', desc: '激活柔彩胶囊态 + 实心/双色图标强调', hue: 'periwinkle', targetRoute: 'overview' },
-  { id: 'p4', num: '04', name: '呼吸状态点监控项', desc: '内置动态 ripple StatusDot 与 LIVE 实时徽标', hue: 'mint', targetRoute: 'live-monitor' },
-  { id: 'p5', num: '05', name: '动态计数角标项', desc: '珊瑚红 CountBadge 与收件箱未读数实时双向同步', hue: 'coral', targetRoute: 'inbox' },
-  { id: 'p6', num: '06', name: '新功能语义标签项', desc: '搭配 HueTag (NEW / BETA) 突出新上线模块', hue: 'lilac', targetRoute: 'ai-assistant' },
-  { id: 'p7', num: '07', name: '二级可展开树形菜单', desc: 'Base UI Collapsible 丝滑高度展开 + 竖向引导线', hue: 'sky', targetRoute: 'analytics/funnel' },
-  { id: 'p8', num: '08', name: '三级深层嵌套子菜单', desc: '平台管理 › 访问控制 / 计费账单 三级结构与面包屑联动', hue: 'aqua', targetRoute: 'platform/access/api-keys' },
-  { id: 'p9', num: '09', name: '可折叠分组 + 行内新建', desc: '点击分组标题折叠整区，右侧「+」直接弹出新建项目弹窗', hue: 'peach' },
-  { id: 'p10', num: '10', name: '悬停更多菜单 + 右键菜单', desc: '项目行支持悬停「···」Menu 与右键 ContextMenu 置顶/归档', hue: 'rose', targetRoute: 'project:proj-glaze' },
-  { id: 'p11', num: '11', name: '彩色圆点标签筛选视图', desc: '使用 Token 色相圆点与数量统计的标签分类菜单', hue: 'mint', targetRoute: 'tag:tag-revenue' },
-  { id: 'p12', num: '12', name: '行内微开关设置项', desc: '直接内嵌 Switch 控制免打扰模式与紧凑卡片密度', hue: 'aqua' },
-  { id: 'p13', num: '13', name: '快捷键提示 & 外链菜单', desc: '显示 ⌘K 触发命令面板与 ↗ 外部文档跳转项', hue: 'sky' },
-  { id: 'p14', num: '14', name: '禁用锁定项 + Tooltip', desc: '企业版权限锁定态，悬停 Tooltip 提示升级说明', hue: 'lemon' },
-  { id: 'p15', num: '15', name: '配额卡片 + 账号菜单 + 图标栏', desc: '可关闭配额进度卡、底部用户状态菜单与迷你图标栏悬停浮层', hue: 'periwinkle' },
-]
-
 const PRESENCE_META: Record<UserPresence, { label: string; status: Status }> = {
-  online: { label: '在线中', status: 'normal' },
-  busy: { label: '专注忙碌', status: 'error' },
-  away: { label: '暂时离开', status: 'warning' },
+  online: { label: '在线', status: 'normal' },
+  busy: { label: '忙碌', status: 'error' },
+  away: { label: '离开', status: 'warning' },
 }
 
 // ============================================================================
@@ -703,9 +660,9 @@ export type AdminShellContentWidth = 'full' | 'centered'
 export type AdminShellSidebarStyle = Extract<SidebarVariant, 'floating' | 'sidebar'>
 
 export interface AdminShellDemoPageProps {
-  /** 主内容区默认宽度模式：'full' 全宽铺满，'centered' 居中舒适限宽（默认 'full'） */
+  /** 主内容区默认宽度：'full' 全宽，'centered' 居中限宽 1360px（默认 'full'） */
   defaultContentWidth?: AdminShellContentWidth
-  /** 侧边栏默认外观：'floating' 悬浮圆角栏，'sidebar' 贴边全高栏（默认 'floating'） */
+  /** 侧边栏默认外观：'floating' 悬浮，'sidebar' 贴边（默认 'floating'） */
   defaultSidebarVariant?: AdminShellSidebarStyle
 }
 
@@ -764,10 +721,7 @@ function AdminShellWorkspace({
     (full: boolean) => {
       setContentWidth(full ? 'full' : 'centered')
       toast({
-        title: full ? '已切换为全宽画布' : '已切换为居中限宽 (1360px)',
-        description: full
-          ? '顶栏与主内容区将铺满右侧全部可用视口宽度'
-          : '侧边栏保持贴靠最左侧，顶栏与主内容区同宽居中展示',
+        title: full ? '已切换为全宽布局' : '已切换为居中布局',
         status: 'info',
       })
     },
@@ -778,7 +732,7 @@ function AdminShellWorkspace({
     (edge: boolean) => {
       onSidebarVariantChange(edge ? 'sidebar' : 'floating')
       toast({
-        title: edge ? '侧边栏已切换为贴边全高模式' : '侧边栏已切换为悬浮釉面模式',
+        title: edge ? '侧边栏已贴边' : '侧边栏已悬浮',
         status: 'info',
       })
     },
@@ -807,7 +761,6 @@ function AdminShellWorkspace({
   const [timeRange, setTimeRange] = React.useState<TimeRange>('7d')
   const [cmdOpen, setCmdOpen] = React.useState(false)
   const [cmdQuery, setCmdQuery] = React.useState('')
-  const [guideOpen, setGuideOpen] = React.useState(false)
   const [newProjectOpen, setNewProjectOpen] = React.useState(false)
   const [newProjectName, setNewProjectName] = React.useState('')
   const [newProjectHue, setNewProjectHue] = React.useState<Hue>('sky')
@@ -888,7 +841,7 @@ function AdminShellWorkspace({
     setNewProjectName('')
     setNewProjectOpen(false)
     navigate(`project:${created.id}`)
-    toast({ title: `已创建项目空间「${created.name}」`, status: 'normal' })
+    toast({ title: `已创建项目「${created.name}」`, status: 'normal' })
   }
 
   const handleMarkRead = React.useCallback((id: string) => {
@@ -897,7 +850,7 @@ function AdminShellWorkspace({
 
   const handleMarkAllRead = React.useCallback(() => {
     setInbox((prev) => prev.map((m) => ({ ...m, unread: false })))
-    toast({ title: '全部消息已标为已读', status: 'normal' })
+    toast({ title: '已全部标为已读', status: 'normal' })
   }, [toast])
 
   const handleMarkDeliveriesDone = React.useCallback(
@@ -910,7 +863,7 @@ function AdminShellWorkspace({
             : d,
         ),
       )
-      toast({ title: `已将 ${ids.length} 项交付标为已完成`, status: 'normal' })
+      toast({ title: `已将 ${ids.length} 项标为完成`, status: 'normal' })
     },
     [toast],
   )
@@ -928,12 +881,12 @@ function AdminShellWorkspace({
                 statusLabel: '活跃',
                 status: 'normal',
                 expiresAt: '2027-11-28',
-                lastUsed: '刚刚轮换',
+                lastUsed: '刚刚',
               }
             : k,
         ),
       )
-      toast({ title: '密钥已轮换签发', description: `新前缀 glz_live_${suffix}•••• 已生效`, status: 'normal' })
+      toast({ title: '密钥已轮换', description: `新前缀 glz_live_${suffix}••••`, status: 'normal' })
     },
     [toast],
   )
@@ -970,8 +923,8 @@ function AdminShellWorkspace({
           ),
         }),
         deliveryColHelper.accessor('group', {
-          header: '所属分组',
-          meta: { label: '所属分组' },
+          header: '分组',
+          meta: { label: '分组' },
           cell: ({ row }) => (
             <HueTag hue={row.original.groupHue} size="sm">
               {row.original.group}
@@ -989,8 +942,8 @@ function AdminShellWorkspace({
           ),
         }),
         deliveryColHelper.accessor('progress', {
-          header: '完成进度',
-          meta: { label: '完成进度', headerClassName: 'w-44' },
+          header: '进度',
+          meta: { label: '进度', headerClassName: 'w-44' },
           cell: ({ getValue }) => {
             const val = getValue()
             return (
@@ -1036,7 +989,7 @@ function AdminShellWorkspace({
               items={[
                 {
                   id: 'done',
-                  label: '标记为已完成',
+                  label: '标为完成',
                   icon: <CheckCircle size={14} />,
                   disabled: row.original.stateKey === 'done',
                   onSelect: () => handleMarkDeliveriesDone([row.original.id]),
@@ -1049,7 +1002,7 @@ function AdminShellWorkspace({
                 },
                 {
                   id: 'remove',
-                  label: '从清单移除',
+                  label: '移除',
                   icon: <Trash size={14} />,
                   danger: true,
                   separatorBefore: true,
@@ -1079,8 +1032,8 @@ function AdminShellWorkspace({
     () =>
       inboxColHelper.columns([
         inboxColHelper.accessor('title', {
-          header: '通知主题',
-          meta: { label: '通知主题' },
+          header: '主题',
+          meta: { label: '主题' },
           cell: ({ row }) => (
             <div className="flex items-center gap-2.5">
               {row.original.unread ? (
@@ -1120,8 +1073,8 @@ function AdminShellWorkspace({
         }),
         inboxColHelper.accessor((row) => (row.unread ? 'unread' : 'read'), {
           id: 'readState',
-          header: '阅读状态',
-          meta: { label: '阅读状态' },
+          header: '状态',
+          meta: { label: '状态' },
           cell: ({ row }) => (
             <StatusPill status={row.original.unread ? 'info' : 'normal'}>
               {row.original.unread ? '未读' : '已读'}
@@ -1226,21 +1179,21 @@ function AdminShellWorkspace({
               items={[
                 {
                   id: 'rotate',
-                  label: '轮换新密钥',
+                  label: '轮换密钥',
                   icon: <ArrowsClockwise size={14} />,
                   disabled: row.original.statusKey === 'revoked',
                   onSelect: () => handleRotateApiKey(row.original.id),
                 },
                 {
                   id: 'copy-prefix',
-                  label: '复制密钥前缀',
+                  label: '复制前缀',
                   icon: <Copy size={14} />,
                   onSelect: () =>
                     toast({ title: `已复制 ${row.original.prefix}`, status: 'info' }),
                 },
                 {
                   id: 'revoke',
-                  label: '吊销此密钥',
+                  label: '吊销密钥',
                   icon: <Trash size={14} />,
                   danger: true,
                   disabled: row.original.statusKey === 'revoked',
@@ -1270,22 +1223,22 @@ function AdminShellWorkspace({
       const pid = activeRoute.replace('project:', '')
       const proj = projects.find((p) => p.id === pid)
       return {
-        section: '项目空间',
+        section: '项目',
         parent: undefined as string | undefined,
-        title: proj?.name ?? '项目详情',
+        title: proj?.name ?? '项目',
         description: proj
-          ? `分支 ${proj.branch} · ${proj.openIssues} 项待处理事务 · 最近更新 ${proj.updatedAt}`
-          : '团队协作项目空间',
+          ? `分支 ${proj.branch} · ${proj.openIssues} 项待处理 · ${proj.updatedAt}更新`
+          : undefined,
       }
     }
     if (activeRoute.startsWith('tag:')) {
       const tid = activeRoute.replace('tag:', '')
       const tag = TAG_VIEWS.find((t) => t.id === tid)
       return {
-        section: '标签视图',
+        section: '标签',
         parent: undefined as string | undefined,
         title: `# ${tag?.label ?? '标签'}`,
-        description: tag?.description ?? '按彩色标签聚合的跨模块数据视图',
+        description: tag ? `${tag.count} 项` : undefined,
       }
     }
     return ROUTES_META[activeRoute] ?? ROUTES_META.overview
@@ -1308,7 +1261,7 @@ function AdminShellWorkspace({
       projects.map((p) => ({
         id: `project:${p.id}`,
         label: p.name,
-        group: '项目空间',
+        group: '项目',
         action: () => navigate(`project:${p.id}`),
       })),
     [navigate, projects],
@@ -1319,7 +1272,7 @@ function AdminShellWorkspace({
       TAG_VIEWS.map((t) => ({
         id: `tag:${t.id}`,
         label: `# ${t.label}`,
-        group: '标签视图',
+        group: '标签',
         action: () => navigate(`tag:${t.id}`),
       })),
     [navigate],
@@ -1343,10 +1296,10 @@ function AdminShellWorkspace({
     })),
     {
       id: 'ws-create',
-      label: '创建新工作区',
+      label: '新建工作区',
       icon: <Plus size={14} weight="bold" />,
       separatorBefore: true,
-      onSelect: () => toast({ title: '工作区向导', description: '已准备创建新的企业租户空间', status: 'info' }),
+      onSelect: () => toast({ title: '已提交新建工作区申请', status: 'info' }),
     },
   ]
 
@@ -1354,52 +1307,46 @@ function AdminShellWorkspace({
   const userMenuItems: MenuItemConfig[] = [
     {
       id: 'status-online',
-      label: '状态：在线中',
+      label: '在线',
       icon: <StatusDot status="normal" size={8} />,
       onSelect: () => {
         setPresence('online')
-        toast({ title: '在线状态已更新为「在线中」', status: 'normal' })
+        toast({ title: '状态已改为「在线」', status: 'normal' })
       },
     },
     {
       id: 'status-busy',
-      label: '状态：专注忙碌',
+      label: '忙碌',
       icon: <StatusDot status="error" size={8} />,
       onSelect: () => {
         setPresence('busy')
-        toast({ title: '在线状态已更新为「专注忙碌」', status: 'warning' })
+        toast({ title: '状态已改为「忙碌」', status: 'warning' })
       },
     },
     {
       id: 'status-away',
-      label: '状态：暂时离开',
+      label: '离开',
       icon: <StatusDot status="warning" size={8} />,
       onSelect: () => {
         setPresence('away')
-        toast({ title: '在线状态已更新为「暂时离开」', status: 'info' })
+        toast({ title: '状态已改为「离开」', status: 'info' })
       },
     },
     {
       id: 'account-profile',
-      label: '个人偏好设置',
+      label: '个人设置',
       icon: <UserCircle size={15} />,
       shortcut: '⌘,',
       separatorBefore: true,
       onSelect: () => navigate('platform/access/roles'),
     },
     {
-      id: 'account-guide',
-      label: '查看 15 种菜单清单',
-      icon: <Compass size={15} />,
-      onSelect: () => setGuideOpen(true),
-    },
-    {
       id: 'account-signout',
-      label: '退出当前账号',
+      label: '退出登录',
       icon: <SignOut size={15} />,
       danger: true,
       separatorBefore: true,
-      onSelect: () => toast({ title: '演示模式', description: '已拦截退出登录操作', status: 'warning' }),
+      onSelect: () => toast({ title: '已退出登录', status: 'info' }),
     },
   ]
 
@@ -1412,16 +1359,16 @@ function AdminShellWorkspace({
   // Composable Glaze Sidebar (powered by @/components/ui/sidebar)
   const wsPalette = HUE_PALETTES[activeWorkspace.hue]
 
-  const showOverview = matchesFilter('总览驾驶舱', 'overview', '首页', '工作台')
-  const showLive = matchesFilter('实时监控大屏', 'live', '监控', '遥测')
-  const showInbox = matchesFilter('消息收件箱', 'inbox', '通知', '未读')
-  const showAi = matchesFilter('AI 洞察助手', 'ai', '助手', 'new')
+  const showOverview = matchesFilter('总览', 'overview', '首页', '工作台')
+  const showLive = matchesFilter('实时监控', 'live', '监控')
+  const showInbox = matchesFilter('收件箱', 'inbox', '通知', '未读')
+  const showAi = matchesFilter('AI 助手', 'ai', '助手', 'new')
   const showWorkspaceGroup = showOverview || showLive || showInbox || showAi
 
   const analyticsChildren = [
     { id: 'analytics/traffic', label: '实时流量', trailing: <span className="font-glaze-mono text-[10px] font-bold text-glaze-mint-700">1.4k/s</span> },
     { id: 'analytics/funnel', label: '转化漏斗' },
-    { id: 'analytics/retention', label: '留存队列' },
+    { id: 'analytics/retention', label: '留存分析' },
     { id: 'analytics/custom', label: '自定义报表', trailing: <HueTag hue="sky" size="xs">BETA</HueTag> },
   ].filter((c) => matchesFilter('数据中心', c.label, c.id))
 
@@ -1436,18 +1383,18 @@ function AdminShellWorkspace({
     { id: 'platform/billing/invoices', label: '发票与抬头' },
   ].filter((c) => matchesFilter('平台管理', '计费与账单', c.label, c.id))
 
-  const showAudit = matchesFilter('平台管理', '操作审计日志', 'audit')
+  const showAudit = matchesFilter('平台管理', '审计日志', 'audit')
   const showPlatform = accessChildren.length > 0 || billingChildren.length > 0 || showAudit
 
-  const filteredProjects = sortedProjects.filter((p) => matchesFilter('项目空间', p.name, p.branch))
-  const filteredTags = TAG_VIEWS.filter((t) => matchesFilter('标签视图', t.label))
-  const showDnd = matchesFilter('免打扰模式', '偏好', '开关')
-  const showCompact = matchesFilter('紧凑卡片模式', '密度', '偏好')
-  const showFullWidth = matchesFilter('全宽画布', '全宽', '宽度', '居中', '布局', '偏好')
+  const filteredProjects = sortedProjects.filter((p) => matchesFilter('项目', p.name, p.branch))
+  const filteredTags = TAG_VIEWS.filter((t) => matchesFilter('标签', t.label))
+  const showDnd = matchesFilter('免打扰', '偏好', '开关')
+  const showCompact = matchesFilter('紧凑密度', '偏好')
+  const showFullWidth = matchesFilter('全宽布局', '宽度', '居中', '偏好')
   const showEdgeSidebar = matchesFilter('贴边侧栏', '悬浮', '侧边栏', '布局', '偏好')
-  const showCmdItem = matchesFilter('全局命令面板', '搜索', 'command')
+  const showCmdItem = matchesFilter('命令面板', '搜索', 'command')
   const showDocs = matchesFilter('开发者文档', 'api', 'docs', '外链')
-  const showVault = matchesFilter('合规审计 Vault', '锁定', 'pro', '禁用')
+  const showVault = matchesFilter('合规存档', '锁定', 'pro', '禁用')
   const showUtilityGroup =
     showDnd ||
     showCompact ||
@@ -1514,7 +1461,7 @@ function AdminShellWorkspace({
             surface="soft"
             value={sidebarFilter}
             onChange={(e) => setSidebarFilter(e.target.value)}
-            placeholder="筛选菜单项..."
+            placeholder="筛选菜单"
             leadingIcon={<MagnifyingGlass size={14} weight="bold" />}
             trailingElement={
               sidebarFilter ? (
@@ -1540,13 +1487,13 @@ function AdminShellWorkspace({
       <SidebarContent>
         {!hasAnyResult && (
           <div className="mx-2 my-6 rounded-inner bg-glaze-n25 p-4 text-center">
-            <p className="m-0 text-[12.5px] font-semibold text-glaze-n700">未匹配到菜单项</p>
+            <p className="m-0 text-[12.5px] font-semibold text-glaze-n700">没有匹配的菜单</p>
             <button
               type="button"
               onClick={() => setSidebarFilter('')}
               className="mt-2 cursor-pointer text-[12px] font-semibold text-glaze-periwinkle-700 hover:underline"
             >
-              重置过滤条件
+              清空筛选
             </button>
           </div>
         )}
@@ -1564,7 +1511,7 @@ function AdminShellWorkspace({
                       icon={<House size={17} weight={activeRoute === 'overview' ? 'fill' : 'duotone'} />}
                       onClick={() => navigate('overview')}
                     >
-                      总览驾驶舱
+                      总览
                     </SidebarMenuButton>
                   </SidebarMenuItem>
                 )}
@@ -1581,7 +1528,7 @@ function AdminShellWorkspace({
                       }
                       onClick={() => navigate('live-monitor')}
                     >
-                      实时监控大屏
+                      实时监控
                     </SidebarMenuButton>
                   </SidebarMenuItem>
                 )}
@@ -1599,7 +1546,7 @@ function AdminShellWorkspace({
                       }
                       onClick={() => navigate('inbox')}
                     >
-                      消息收件箱
+                      收件箱
                     </SidebarMenuButton>
                   </SidebarMenuItem>
                 )}
@@ -1611,7 +1558,7 @@ function AdminShellWorkspace({
                       trailing={<HueTag hue="lilac" size="xs">NEW</HueTag>}
                       onClick={() => navigate('ai-assistant')}
                     >
-                      AI 洞察助手
+                      AI 助手
                     </SidebarMenuButton>
                   </SidebarMenuItem>
                 )}
@@ -1668,11 +1615,6 @@ function AdminShellWorkspace({
                     <SidebarMenuCollapsible
                       icon={<ShieldCheck size={17} weight={activeRoute.startsWith('platform/') ? 'fill' : 'duotone'} />}
                       label="平台管理"
-                      badge={
-                        <span className="rounded-full bg-glaze-n50 px-1.5 py-0.5 font-glaze-mono text-[10px] font-bold text-glaze-n600">
-                          3级
-                        </span>
-                      }
                       open={Boolean(filterKeyword) || platformOpen}
                       onOpenChange={setPlatformOpen}
                       hasActiveChild={activeRoute.startsWith('platform/')}
@@ -1725,7 +1667,7 @@ function AdminShellWorkspace({
                               icon={<FileText size={14} weight="duotone" />}
                               onClick={() => navigate('platform/audit')}
                             >
-                              操作审计日志
+                              审计日志
                             </SidebarMenuButton>
                           )}
                         </div>
@@ -1789,7 +1731,7 @@ function AdminShellWorkspace({
                             icon={<FileText size={15} weight="duotone" />}
                             onClick={() => navigate('platform/audit')}
                           >
-                            操作审计日志
+                            审计日志
                           </SidebarMenuSubButton>
                         </SidebarMenuSubItem>
                       )}
@@ -1810,15 +1752,15 @@ function AdminShellWorkspace({
               onToggle={() => setProjectsSectionOpen((o) => !o)}
               action={
                 <SidebarGroupAction
-                  tooltip="新建项目空间"
-                  aria-label="新建项目空间"
+                  tooltip="新建项目"
+                  aria-label="新建项目"
                   onClick={() => setNewProjectOpen(true)}
                 >
                   <Plus size={12} weight="bold" />
                 </SidebarGroupAction>
               }
             >
-              项目空间
+              项目
             </SidebarGroupLabel>
 
             {(isCollapsed || Boolean(filterKeyword) || projectsSectionOpen) && (
@@ -1830,13 +1772,13 @@ function AdminShellWorkspace({
                     const projMenuItems: MenuItemConfig[] = [
                       {
                         id: 'pin',
-                        label: proj.pinned ? '取消置顶' : '置顶收藏',
+                        label: proj.pinned ? '取消置顶' : '置顶',
                         icon: <PushPin size={14} weight={proj.pinned ? 'fill' : 'regular'} />,
                         onSelect: () => handleTogglePinProject(proj.id),
                       },
                       {
                         id: 'copy-link',
-                        label: '复制项目链接',
+                        label: '复制链接',
                         icon: <LinkIcon size={14} />,
                         onSelect: () =>
                           toast({
@@ -1847,7 +1789,7 @@ function AdminShellWorkspace({
                       },
                       {
                         id: 'archive',
-                        label: '归档该项目',
+                        label: '归档',
                         icon: <Trash size={14} />,
                         danger: true,
                         separatorBefore: true,
@@ -1881,26 +1823,26 @@ function AdminShellWorkspace({
                           items={[
                             {
                               id: 'ctx-pin',
-                              label: '置顶到项目顶部',
+                              label: '置顶',
                               checked: proj.pinned,
                               onSelect: () => handleTogglePinProject(proj.id),
                             },
                             {
                               id: 'ctx-open',
-                              label: '打开项目看板',
+                              label: '打开',
                               icon: <FolderSimple size={14} />,
                               separatorBefore: true,
                               onSelect: () => navigate(`project:${proj.id}`),
                             },
                             {
                               id: 'ctx-copy',
-                              label: '复制项目 ID',
+                              label: '复制 ID',
                               icon: <Copy size={14} />,
                               onSelect: () => toast({ title: `已复制 ${proj.id}`, status: 'info' }),
                             },
                             {
                               id: 'ctx-archive',
-                              label: '归档项目',
+                              label: '归档',
                               icon: <Trash size={14} />,
                               danger: true,
                               separatorBefore: true,
@@ -1968,7 +1910,7 @@ function AdminShellWorkspace({
               open={Boolean(filterKeyword) || tagsSectionOpen}
               onToggle={() => setTagsSectionOpen((o) => !o)}
             >
-              标签视图
+              标签
             </SidebarGroupLabel>
             {(isCollapsed || Boolean(filterKeyword) || tagsSectionOpen) && (
               <SidebarGroupContent>
@@ -2010,7 +1952,7 @@ function AdminShellWorkspace({
                           weight={dndMode ? 'fill' : 'duotone'}
                           className={dndMode ? 'text-glaze-periwinkle-700' : 'text-glaze-n600'}
                         />
-                        <span className="truncate">免打扰模式</span>
+                        <span className="truncate">免打扰</span>
                       </span>
                       <Switch
                         size="sm"
@@ -2019,8 +1961,7 @@ function AdminShellWorkspace({
                         onCheckedChange={(checked) => {
                           setDndMode(checked)
                           toast({
-                            title: checked ? '已开启免打扰模式' : '已关闭免打扰模式',
-                            description: checked ? '顶部栏将静音非紧急告警通知' : '恢复接收全部实时告警',
+                            title: checked ? '已开启免打扰' : '已关闭免打扰',
                             status: 'info',
                           })
                         }}
@@ -2058,7 +1999,7 @@ function AdminShellWorkspace({
                         onCheckedChange={(checked) => {
                           setCompactDensity(checked)
                           toast({
-                            title: checked ? '已切换紧凑布局密度' : '已恢复标准 Bento 间距',
+                            title: checked ? '已切换为紧凑密度' : '已切换为标准密度',
                             status: 'info',
                           })
                         }}
@@ -2076,7 +2017,7 @@ function AdminShellWorkspace({
                           weight={isFullWidth ? 'fill' : 'duotone'}
                           className={isFullWidth ? 'text-glaze-periwinkle-700' : 'text-glaze-n600'}
                         />
-                        <span className="truncate">全宽画布</span>
+                        <span className="truncate">全宽布局</span>
                       </span>
                       <Switch
                         size="sm"
@@ -2100,7 +2041,7 @@ function AdminShellWorkspace({
                       }
                       onClick={() => handleSetFullWidth(!isFullWidth)}
                     >
-                      {isFullWidth ? '画布宽度：全宽铺满' : '画布宽度：居中 1360px'}
+                      {isFullWidth ? '布局：全宽' : '布局：居中'}
                     </SidebarMenuButton>
                   </SidebarMenuItem>
                 )}
@@ -2132,7 +2073,7 @@ function AdminShellWorkspace({
                       icon={<Layout size={17} weight={isEdgeSidebar ? 'fill' : 'duotone'} />}
                       onClick={() => handleSetEdgeSidebar(!isEdgeSidebar)}
                     >
-                      {isEdgeSidebar ? '侧栏样式：贴边全高' : '侧栏样式：悬浮圆角'}
+                      {isEdgeSidebar ? '侧栏：贴边' : '侧栏：悬浮'}
                     </SidebarMenuButton>
                   </SidebarMenuItem>
                 )}
@@ -2148,7 +2089,7 @@ function AdminShellWorkspace({
                       }
                       onClick={() => setCmdOpen(true)}
                     >
-                      全局命令面板
+                      命令面板
                     </SidebarMenuButton>
                   </SidebarMenuItem>
                 )}
@@ -2171,7 +2112,7 @@ function AdminShellWorkspace({
                     <SidebarMenuButton
                       disabled
                       icon={<LockSimple size={17} weight="duotone" />}
-                      tooltip="仅企业旗舰版可用 · 联系管理员解锁"
+                      tooltip="仅企业版可用"
                       trailing={
                         <HueTag hue="lemon" size="xs">
                           <Crown size={10} weight="fill" />
@@ -2179,7 +2120,7 @@ function AdminShellWorkspace({
                         </HueTag>
                       }
                     >
-                      合规审计 Vault
+                      合规存档
                     </SidebarMenuButton>
                   </SidebarMenuItem>
                 )}
@@ -2221,7 +2162,7 @@ function AdminShellWorkspace({
                 onClick={() => navigate('platform/billing/usage')}
                 className="cursor-pointer rounded-full bg-glaze-n0 px-2.5 py-1 text-[11px] font-bold text-glaze-periwinkle-900 transition-colors hover:bg-glaze-periwinkle-100"
               >
-                升级配额 →
+                升级配额
               </button>
             </div>
           </div>
@@ -2281,36 +2222,33 @@ function AdminShellWorkspace({
             <AlertBannerCard
               tone={unreadCount > 0 ? 'peach' : 'mint'}
               title={
-                unreadCount > 0
-                  ? `你有 ${unreadCount} 条未读消息待确认`
-                  : '太棒了！全部消息均已处理完毕'
+                unreadCount > 0 ? `${unreadCount} 条未读消息` : '消息已全部处理'
               }
-              description="点击下方任意未读通知标为已读，观察左侧边栏「消息收件箱」的珊瑚红数字角标实时递减。"
-              actionLabel={unreadCount > 0 ? '全部已读' : '恢复演示未读'}
+              description={`共 ${inbox.length} 条消息`}
+              actionLabel={unreadCount > 0 ? '全部已读' : '恢复未读'}
               onAction={() => {
                 if (unreadCount > 0) {
                   handleMarkAllRead()
                 } else {
                   setInbox(INITIAL_INBOX)
-                  toast({ title: '已重置 4 条未读消息', status: 'info' })
+                  toast({ title: '已恢复 4 条未读', status: 'info' })
                 }
               }}
             />
             <StatusCard
               tone="mint"
-              label="自动告警路由"
+              label="告警推送"
               statusText="正常"
-              description={dndMode ? '当前处于免打扰静音态' : '飞书 / Webhook 实时送达'}
+              description={dndMode ? '免打扰中' : '飞书 / Webhook'}
             />
             <MetricCard
               tone="periwinkle"
-              label="平均响应耗时"
+              label="平均响应"
               value="4.2"
               unit="分钟"
             />
             <DataTable
-              title="收件箱通知列表"
-              description="支持搜索、未读筛选、展开正文详情与多选批量已读（与侧边栏未读角标实时联动）"
+              title="通知"
               data={inbox}
               columns={inboxColumns}
               getRowId={(r) => r.id}
@@ -2358,10 +2296,10 @@ function AdminShellWorkspace({
                       prev.map((m) => (idSet.has(m.id) ? { ...m, unread: false } : m)),
                     )
                     clear()
-                    toast({ title: `已批量标为已读 (${rows.length} 条)`, status: 'normal' })
+                    toast({ title: `已将 ${rows.length} 条标为已读`, status: 'normal' })
                   }}
                 >
-                  批量标为已读
+                  标为已读
                 </Button>
               )}
             />
@@ -2377,23 +2315,22 @@ function AdminShellWorkspace({
           <KpiStripCard
             tone="white"
             metrics={[
-              { label: '活跃会话数', value: '84,920', delta: '+16.4%', status: 'normal', sub: '较上周期新增 1.2w' },
+              { label: '活跃会话数', value: '84,920', delta: '+16.4%', status: 'normal', sub: '较上期 +1.2 万' },
               { label: '核心转化率', value: '12.8%', delta: '+1.9%', status: 'normal', sub: '试用 → 付费转化' },
               { label: '次月留存 NRR', value: '124.2%', delta: '+3.1%', status: 'info', sub: '企业版增购拉动' },
-              { label: '平均停留时长', value: '9m 42s', delta: '+48s', status: 'normal', sub: '工作台粘性提升' },
+              { label: '平均停留时长', value: '9m 42s', delta: '+48s', status: 'normal', sub: '较上期 +48 秒' },
             ]}
           />
           <InteractiveAnalyticsCard
             tone="white"
             title={currentMeta.title}
-            subtitle="支持面积图 / 折线图 / 柱状图实时切换"
             summaries={[
-              { label: '窗口期总量', value: rangeData.revenue, delta: rangeData.delta, status: 'normal' },
+              { label: '总量', value: rangeData.revenue, delta: rangeData.delta, status: 'normal' },
               { label: '峰值吞吐', value: '48.2k/s', delta: '+8.4%', status: 'info' },
               { label: '异常波动', value: '0 次', delta: '稳定', status: 'normal' },
             ]}
             xKey="period"
-            referenceLine={{ y: 120, label: '目标基线' }}
+            referenceLine={{ y: 120, label: '目标' }}
             data={[
               { period: '周一', primary: 96, secondary: 42 },
               { period: '周二', primary: 112, secondary: 51 },
@@ -2410,22 +2347,22 @@ function AdminShellWorkspace({
           />
           <FunnelCard
             tone="periwinkle"
-            title="核心漏斗转化"
+            title="转化漏斗"
             steps={[
               { label: '官网自然访问', count: '48,200', pct: 100 },
-              { label: '创建体验工作区', count: '6,140', pct: 66 },
+              { label: '注册试用', count: '6,140', pct: 66 },
               { label: '邀请协作成员', count: '2,480', pct: 44 },
               { label: '开通企业订阅', count: '742', pct: 26 },
             ]}
           />
           <LeaderboardCard
             tone="white"
-            title="高活跃客户排行"
+            title="活跃客户排行"
             entries={[
-              { name: '星尘科技', initials: '星', hue: 'periwinkle', score: '98.4', sub: '企业旗舰版 · 300 席' },
-              { name: '蔚蓝能源', initials: '蔚', hue: 'sky', score: '94.1', sub: '多活私有集群' },
+              { name: '星尘科技', initials: '星', hue: 'periwinkle', score: '98.4', sub: '企业版 · 300 席' },
+              { name: '蔚蓝能源', initials: '蔚', hue: 'sky', score: '94.1', sub: '私有化部署' },
               { name: '清风医疗', initials: '清', hue: 'mint', score: '91.6', sub: '企业版 · 180 席' },
-              { name: '极光物流', initials: '极', hue: 'peach', score: '87.9', sub: '成长专业版' },
+              { name: '极光物流', initials: '极', hue: 'peach', score: '87.9', sub: '专业版' },
             ]}
           />
           <DualSeriesTrendCard
@@ -2446,8 +2383,8 @@ function AdminShellWorkspace({
         <Grid>
           <StatusCard
             tone={proj.hue}
-            label="项目交付状态"
-            statusText={proj.pinned ? '重点置顶' : '正常推进'}
+            label="项目状态"
+            statusText={proj.pinned ? '已置顶' : '正常推进'}
             description={`默认分支 ${proj.branch} · ${proj.openIssues} 项待办`}
           />
           <CodeDeployCard
@@ -2457,49 +2394,49 @@ function AdminShellWorkspace({
             commit="f4b82e1"
             duration="36s"
             status="normal"
-            statusLabel="预览已就绪"
+            statusLabel="预览就绪"
           />
           <MembersCard
             tone="white"
-            label="项目核心成员"
-            countLabel="6 人协作"
+            label="项目成员"
+            countLabel="6 人"
             members={[
               { label: '林', hue: 'sky' },
               { label: '周', hue: 'lilac' },
               { label: '陈', hue: 'peach' },
               { label: '陆', hue: 'mint' },
             ]}
-            description="支持侧边栏右键菜单置顶或归档"
+            description="2 人在线"
           />
           <KanbanMiniCard
             tone="white"
-            title={`${proj.name} · 迭代看板`}
+            title={`${proj.name} · 看板`}
             columns={[
               {
                 name: '进行中',
                 hue: proj.hue,
                 cards: [
-                  { title: '侧边栏多级菜单键盘焦点测试', tag: 'A11y', owner: '林一' },
-                  { title: '顶部栏全局命令面板联动', tag: 'UX', owner: '周舟' },
+                  { title: '订单导出按渠道筛选', tag: '需求', owner: '林一' },
+                  { title: '结算页优惠券叠加规则', tag: '设计', owner: '周舟' },
                 ],
               },
               {
                 name: '待发版',
                 hue: 'mint',
                 cards: [
-                  { title: '紧凑密度模式 Token 对齐', tag: '设计', owner: '周舟' },
-                  { title: '移动端左抽屉手势关闭', tag: '交互', owner: '陈晨' },
+                  { title: '登录页接入短信验证码', tag: '安全', owner: '周舟' },
+                  { title: '移动端支付失败重试', tag: '修复', owner: '陈晨' },
                 ],
               },
             ]}
           />
           <ChecklistCard
             tone="white"
-            title="发版验收项"
+            title="发版检查"
             items={[
-              { id: 'pc1', label: 'TypeScript 零错误编译', checked: true, tag: 'CI', hue: 'mint' },
-              { id: 'pc2', label: '图标收起态浮层对齐复核', checked: true, tag: 'UI', hue: 'sky' },
-              { id: 'pc3', label: '右键菜单与置顶状态同步', checked: false, tag: '交互', hue: 'periwinkle' },
+              { id: 'pc1', label: '回归测试全部通过', checked: true, tag: 'CI', hue: 'mint' },
+              { id: 'pc2', label: '更新日志已同步客服', checked: true, tag: '文档', hue: 'sky' },
+              { id: 'pc3', label: '灰度 10% 观察 24 小时', checked: false, tag: '发布', hue: 'periwinkle' },
             ]}
           />
         </Grid>
@@ -2512,33 +2449,33 @@ function AdminShellWorkspace({
         <Grid>
           <QuotaCard
             tone="periwinkle"
-            label="月度 API 调用额度"
+            label="本月 API 调用"
             used={760000}
             total={1000000}
             unit="次"
-            resetNote="距下月重置还有 3 天"
+            resetNote="3 天后重置"
           />
           <StatusCard
             tone="mint"
-            label="安全策略基线"
+            label="安全策略"
             statusText="合规"
-            description="已启用 MFA 与操作审计归档"
+            description="已启用 MFA 和审计归档"
           />
           <MembersCard
             tone="white"
-            label="已授权管理员"
-            countLabel={`${activeWorkspace.members} 名成员`}
+            label="成员"
+            countLabel={`${activeWorkspace.members} 人`}
             members={[
               { label: '林', hue: 'sky' },
               { label: '陆', hue: 'mint' },
               { label: '周', hue: 'lilac' },
               { label: '沈', hue: 'aqua' },
             ]}
-            description="RBAC 细粒度权限"
+            description="4 位管理员"
           />
           <ResourceAllocationCard
             tone="white"
-            title="组织算力与席位配额分摊"
+            title="席位分配"
             teams={[
               { name: '研发工程', share: 42, hue: 'periwinkle', members: ['林', '陈'], quota: '20 席位' },
               { name: '产品设计', share: 24, hue: 'lilac', members: ['周'], quota: '12 席位' },
@@ -2548,8 +2485,7 @@ function AdminShellWorkspace({
           />
           {activeRoute === 'platform/access/api-keys' ? (
             <DataTable
-              title="API 密钥管理"
-              description="基于 TanStack Table v9 · 支持调用量排序、多选批量吊销、单行轮换与 IP 白名单展开查看"
+              title="API 密钥"
               data={apiKeys}
               columns={apiKeyColumns}
               getRowId={(r) => r.id}
@@ -2587,15 +2523,15 @@ function AdminShellWorkspace({
                       status: 'normal',
                       expiresAt: '2027-11-28',
                       owner: '林一',
-                      lastUsed: '刚刚创建',
+                      lastUsed: '未使用',
                       ipAllowlist: '10.24.0.0/16',
                     }
                     setApiKeys((prev) => [created, ...prev])
-                    toast({ title: `已签发新密钥「${created.name}」`, status: 'normal' })
+                    toast({ title: `已创建密钥「${created.name}」`, status: 'normal' })
                   }}
                 >
                   <Plus size={14} weight="bold" />
-                  生成新密钥
+                  新建密钥
                 </Button>
               }
               renderSubComponent={(row) => (
@@ -2629,8 +2565,7 @@ function AdminShellWorkspace({
             />
           ) : (
             <DataTable
-              title={`${currentMeta.title} · 实时清单`}
-              description="支持关键字检索、列排序、列显隐配置与多选批量处理"
+              title="交付清单"
               data={deliveries}
               columns={deliveryColumns}
               getRowId={(r) => r.id}
@@ -2655,7 +2590,7 @@ function AdminShellWorkspace({
                     {row.original.summary}
                   </p>
                   <span className="font-glaze-mono text-[12px] text-glaze-n600">
-                    目标交付日：{row.original.targetDate}
+                    目标日：{row.original.targetDate}
                   </span>
                 </div>
               )}
@@ -2668,7 +2603,7 @@ function AdminShellWorkspace({
                     clear()
                   }}
                 >
-                  批量标为完成
+                  标为完成
                 </Button>
               )}
             />
@@ -2682,20 +2617,20 @@ function AdminShellWorkspace({
       <Grid className={compactDensity ? 'gap-3!' : undefined}>
         <HeroMetricCard
           tone="sky-dark"
-          label={`${activeWorkspace.name} · 窗口期累计营收`}
+          label={`${activeWorkspace.name} · 累计营收`}
           value={rangeData.revenue}
           delta={rangeData.delta}
           points={rangeData.points}
           subMetrics={[
             { label: '活跃成员', value: `${activeWorkspace.members} 人` },
             { label: 'SLA 达成', value: '99.98%' },
-            { label: '待处理通知', value: `${unreadCount} 条` },
+            { label: '未读通知', value: `${unreadCount} 条` },
           ]}
         />
 
         <StatusCard
           tone="mint"
-          label="核心服务集群"
+          label="服务集群"
           statusText="运行正常"
           description="142 / 142 Pods 在线 · P99 18ms"
           onClick={() => navigate('live-monitor')}
@@ -2711,7 +2646,7 @@ function AdminShellWorkspace({
 
         <AreaTrendCard
           tone="white"
-          title="实时吞吐趋势"
+          title="请求量趋势"
           summary={rangeData.trendSummary}
           points={rangeData.trendPoints}
           axisLabels={rangeData.axisLabels}
@@ -2720,15 +2655,14 @@ function AdminShellWorkspace({
 
         <InteractiveAnalyticsCard
           tone="white"
-          title="多维度增长与资源消耗"
-          subtitle="点击上方时间分段或切换图表类型，体验完整 App Shell 联动"
+          title="营收增长"
           summaries={[
             { label: '本季净增 ARR', value: '¥428万', delta: '+24.6%', status: 'normal' },
-            { label: '未读收件箱', value: `${unreadCount} 条`, delta: dndMode ? '免打扰' : '实时提醒', status: dndMode ? 'disabled' : 'info' },
+            { label: '未读消息', value: `${unreadCount} 条`, delta: dndMode ? '免打扰' : '实时提醒', status: dndMode ? 'disabled' : 'info' },
             { label: '活跃告警数', value: rangeData.alerts, delta: '低风险', status: 'normal' },
           ]}
           xKey="month"
-          referenceLine={{ y: 140, label: '季度基线' }}
+          referenceLine={{ y: 140, label: '季度目标' }}
           data={[
             { month: '7月', newArr: 112, expansion: 44 },
             { month: '8月', newArr: 124, expansion: 51 },
@@ -2745,38 +2679,37 @@ function AdminShellWorkspace({
 
         <ChecklistCard
           tone="white"
-          title="导航壳层体验清单"
+          title="今日待办"
           items={[
-            { id: 'g1', label: '点击顶部切换工作区与过滤菜单', checked: true, tag: 'Menu', hue: 'periwinkle' },
-            { id: 'g2', label: '展开「平台管理」体验 3 级嵌套树', checked: true, tag: 'Tree', hue: 'sky' },
-            { id: 'g3', label: '悬停或右键项目空间进行置顶/归档', checked: false, tag: 'Context', hue: 'rose' },
-            { id: 'g4', label: '点击侧栏收起按钮切换迷你图标栏', checked: false, tag: 'Rail', hue: 'aqua' },
-            { id: 'g5', label: '按 ⌘K 打开顶部栏全局命令面板', checked: false, tag: '⌘K', hue: 'peach' },
+            { id: 'g1', label: '确认星尘科技续约合同', checked: true, tag: '客户', hue: 'periwinkle' },
+            { id: 'g2', label: '评审结算页改版方案', checked: true, tag: '评审', hue: 'sky' },
+            { id: 'g3', label: '轮换 prod-edge-02 密钥', checked: false, tag: '安全', hue: 'rose' },
+            { id: 'g4', label: '排查账单对账队列拥塞', checked: false, tag: '计费', hue: 'aqua' },
+            { id: 'g5', label: '更新 Q4 发版说明', checked: false, tag: '文档', hue: 'peach' },
           ]}
         />
 
         <EventTimelineCard
           tone="white"
-          title="系统操作动态"
+          title="最近动态"
           events={[
-            { time: '5 分钟前', text: '华东可用区 A 弹性扩容完成', status: 'normal' },
-            { time: '24 分钟前', text: '周舟 更新了导航壳层交互标注', status: 'info' },
+            { time: '5 分钟前', text: '华东可用区 A 扩容完成', status: 'normal' },
+            { time: '24 分钟前', text: '周舟 提交了结算页改版方案', status: 'info' },
             { time: '1 小时前', text: '星尘科技 完成 300 席企业续约', status: 'normal' },
-            { time: '3 小时前', text: '安全中心触发密钥到期预警', status: 'warning' },
+            { time: '3 小时前', text: '密钥 prod-edge-02 即将到期', status: 'warning' },
           ]}
         />
 
         <AlertBannerCard
           tone="lilac"
-          title="侧边栏已内置 15 种常见菜单类型"
-          description="包含工作区切换、菜单搜索过滤、2/3 级树形折叠、状态点、动态数字角标、标签徽标、行内 Switch、右键菜单、锁定态与图标收起浮层。"
-          actionLabel="查看完整清单"
-          onAction={() => setGuideOpen(true)}
+          title="10 月账单已出"
+          description="应付 ¥86,400 · 11 月 30 日前付款"
+          actionLabel="查看账单"
+          onAction={() => navigate('platform/billing/invoices')}
         />
 
         <DataTable
-          title="跨团队重点交付追踪"
-          description="由 TanStack Table v9 驱动 · 支持列排序、搜索过滤、多选批量完成、行展开详情、列显隐与分页（密度联动左侧「紧凑密度」开关）"
+          title="重点交付"
           data={deliveries}
           columns={deliveryColumns}
           getRowId={(r) => r.id}
@@ -2802,8 +2735,8 @@ function AdminShellWorkspace({
               variant="secondary"
               onClick={() =>
                 toast({
-                  title: '交付明细已导出',
-                  description: `共导出 ${deliveries.length} 条记录至 deliveries.csv`,
+                  title: '已导出 deliveries.csv',
+                  description: `共 ${deliveries.length} 条`,
                   status: 'normal',
                 })
               }
@@ -2816,7 +2749,7 @@ function AdminShellWorkspace({
             <div className="flex flex-wrap items-center justify-between gap-4 text-[13px]">
               <div className="flex min-w-0 flex-1 flex-col gap-1">
                 <span className="font-bold text-glaze-n900">
-                  里程碑备注 · {row.original.pr}
+                  备注 · {row.original.pr}
                 </span>
                 <p className="m-0 leading-relaxed text-glaze-n700">{row.original.summary}</p>
               </div>
@@ -2831,7 +2764,7 @@ function AdminShellWorkspace({
                     hue="mint"
                     onClick={() => handleMarkDeliveriesDone([row.original.id])}
                   >
-                    标记已完成
+                    标为完成
                   </Button>
                 )}
               </div>
@@ -2847,14 +2780,14 @@ function AdminShellWorkspace({
                   clear()
                 }}
               >
-                批量标为完成
+                标为完成
               </Button>
               <Button
                 size="sm"
                 variant="secondary"
                 onClick={() => {
                   toast({
-                    title: `已导出选中 ${rows.length} 条记录`,
+                    title: `已导出 ${rows.length} 条`,
                     status: 'info',
                   })
                   clear()
@@ -2937,7 +2870,7 @@ function AdminShellWorkspace({
               )}
             </div>
 
-            {/* Right: Search Pill + Time Range + Quick Create + Guide + Notifications + Profile */}
+            {/* Right: Search Pill + Time Range + Quick Create + Notifications + Profile */}
             <div className="flex items-center gap-2">
               {/* Global Command Search Trigger */}
               <button
@@ -2956,7 +2889,7 @@ function AdminShellWorkspace({
               <div className="hidden xl:block">
                 <SegmentedControl
                   size="sm"
-                  ariaLabel="统计时间窗口"
+                  ariaLabel="时间范围"
                   value={timeRange}
                   onValueChange={setTimeRange}
                   options={[
@@ -2967,48 +2900,31 @@ function AdminShellWorkspace({
                 />
               </div>
 
-              {/* 15 Menu Types Guide Drawer Trigger */}
-              <Tooltip content="侧边栏 15 种菜单类型导览" side="bottom">
-                <Button
-                  variant="soft"
-                  hue="periwinkle"
-                  size="sm"
-                  onClick={() => setGuideOpen(true)}
-                  className="hidden sm:inline-flex"
-                >
-                  <Compass size={14} weight="bold" />
-                  <span>菜单清单</span>
-                </Button>
-              </Tooltip>
-
               {/* Quick Create Dropdown Menu */}
               <Menu
                 align="end"
                 items={[
                   {
                     id: 'qc-project',
-                    label: '新建项目空间',
+                    label: '新建项目',
                     icon: <FolderSimple size={15} />,
                     shortcut: 'N',
                     onSelect: () => setNewProjectOpen(true),
                   },
                   {
                     id: 'qc-invite',
-                    label: '邀请团队成员',
+                    label: '邀请成员',
                     icon: <UserPlus size={15} />,
-                    onSelect: () => {
-                      navigate('platform/access/roles')
-                      toast({ title: '已进入成员与角色管理', status: 'info' })
-                    },
+                    onSelect: () => navigate('platform/access/roles'),
                   },
                   {
                     id: 'qc-report',
-                    label: '导出当前报表',
+                    label: '导出报表',
                     icon: <Export size={15} />,
                     separatorBefore: true,
                     onSelect: () =>
                       toast({
-                        title: '报表导出任务已创建',
+                        title: '报表已导出',
                         description: `${currentMeta.title} (${timeRange}).pdf`,
                         status: 'normal',
                       }),
@@ -3026,19 +2942,19 @@ function AdminShellWorkspace({
               <Popover
                 align="end"
                 side="bottom"
-                title="通知中心"
+                title="通知"
                 description={
                   dndMode
-                    ? '免打扰模式已开启 · 非紧急消息已静音'
+                    ? '免打扰中'
                     : unreadCount > 0
-                      ? `还有 ${unreadCount} 条未读消息`
-                      : '所有通知均已阅读'
+                      ? `${unreadCount} 条未读`
+                      : '全部已读'
                 }
                 className="w-84 p-4"
                 trigger={
                   <button
                     type="button"
-                    aria-label="打开通知中心"
+                    aria-label="通知"
                     className="relative inline-flex h-9.5 w-9.5 cursor-pointer items-center justify-center rounded-full bg-glaze-n25 text-glaze-n700 transition-colors hover:bg-glaze-n150 hover:text-glaze-n900 data-popup-open:bg-glaze-n150"
                   >
                     {dndMode ? <BellSlash size={17} weight="duotone" /> : <Bell size={17} weight="duotone" />}
@@ -3079,7 +2995,7 @@ function AdminShellWorkspace({
                       onClick={() => navigate('inbox')}
                       className="cursor-pointer text-[12px] font-semibold text-glaze-periwinkle-700 hover:underline"
                     >
-                      进入收件箱 →
+                      查看全部
                     </button>
                     {unreadCount > 0 && (
                       <button
@@ -3127,25 +3043,24 @@ function AdminShellWorkspace({
             <div className="flex flex-wrap items-end justify-between gap-4 px-1">
               <div className="flex flex-col gap-1">
                 <div className="flex flex-wrap items-center gap-2">
-                  <span className="text-[12px] font-semibold tracking-[0.06em] text-glaze-n600">
-                    DEMO 07 · ADMIN SHELL · 侧边栏与顶部栏控制台
-                  </span>
                   <StatusPill
                     status={dndMode ? 'warning' : 'normal'}
-                    label={dndMode ? '静音免打扰' : '全部系统正常'}
+                    label={dndMode ? '免打扰中' : '系统正常'}
                   />
                 </div>
                 <h1 className="m-0 font-glaze-display text-[32px] leading-10 font-extrabold tracking-[-0.02em] text-glaze-sky-900 sm:text-[36px]">
                   {currentMeta.title}
                 </h1>
-                <p className="m-0 text-[14.5px] text-glaze-n700">{currentMeta.description}</p>
+                {currentMeta.description && (
+                  <p className="m-0 text-[14.5px] text-glaze-n700">{currentMeta.description}</p>
+                )}
               </div>
 
               <div className="flex flex-wrap items-center gap-2">
                 <div className="xl:hidden">
                   <SegmentedControl
                     size="sm"
-                    ariaLabel="时间窗口"
+                    ariaLabel="时间范围"
                     value={timeRange}
                     onValueChange={setTimeRange}
                     options={[
@@ -3155,29 +3070,21 @@ function AdminShellWorkspace({
                     ]}
                   />
                 </div>
-                <Tooltip
-                  content={
-                    isFullWidth
-                      ? '当前全宽铺满，点击切换居中限宽 (1360px)'
-                      : '当前居中限宽 (1360px)，点击切换全宽铺满'
-                  }
-                  side="bottom"
+                <Button
+                  variant={isFullWidth ? 'soft' : 'secondary'}
+                  hue={isFullWidth ? 'periwinkle' : undefined}
+                  size="sm"
+                  aria-pressed={isFullWidth}
+                  onClick={() => handleSetFullWidth(!isFullWidth)}
+                  className="hidden lg:inline-flex"
                 >
-                  <Button
-                    variant={isFullWidth ? 'soft' : 'secondary'}
-                    hue={isFullWidth ? 'periwinkle' : undefined}
-                    size="sm"
-                    onClick={() => handleSetFullWidth(!isFullWidth)}
-                    className="hidden lg:inline-flex"
-                  >
-                    {isFullWidth ? (
-                      <ArrowsInLineHorizontal size={14} weight="bold" />
-                    ) : (
-                      <ArrowsOutLineHorizontal size={14} weight="bold" />
-                    )}
-                    <span>{isFullWidth ? '全宽画布' : '居中限宽'}</span>
-                  </Button>
-                </Tooltip>
+                  {isFullWidth ? (
+                    <ArrowsInLineHorizontal size={14} weight="bold" />
+                  ) : (
+                    <ArrowsOutLineHorizontal size={14} weight="bold" />
+                  )}
+                  <span>全宽布局</span>
+                </Button>
                 <Button
                   variant="secondary"
                   size="sm"
@@ -3185,17 +3092,7 @@ function AdminShellWorkspace({
                   className="hidden lg:inline-flex"
                 >
                   <SidebarSimple size={14} weight="bold" />
-                  <span>{isCollapsed ? '展开完整侧栏' : '切换迷你图标栏'}</span>
-                </Button>
-                <Button
-                  variant="soft"
-                  hue="sky"
-                  size="sm"
-                  onClick={() => setGuideOpen(true)}
-                  className="sm:hidden"
-                >
-                  <Compass size={14} weight="bold" />
-                  <span>15 种菜单</span>
+                  <span>{isCollapsed ? '展开侧栏' : '收起侧栏'}</span>
                 </Button>
               </div>
             </div>
@@ -3212,20 +3109,19 @@ function AdminShellWorkspace({
           setCmdOpen(open)
           if (!open) setCmdQuery('')
         }}
-        title="全局命令面板"
-        description="快速跳转侧边栏任意路由、项目空间或标签视图（快捷键 ⌘K）"
+        title="命令面板"
         maxWidth="540px"
       >
         <CommandInput
           autoFocus
           value={cmdQuery}
           onValueChange={setCmdQuery}
-          placeholder="输入菜单名、项目名或功能关键字..."
+          placeholder="搜索页面、项目或标签…"
         />
         <CommandList className="max-h-72">
-          <CommandEmpty>未找到与 “{cmdQuery}” 匹配的项目</CommandEmpty>
+          <CommandEmpty>没有找到「{cmdQuery}」</CommandEmpty>
 
-          <CommandGroup heading="导航路由">
+          <CommandGroup heading="页面">
             {commandRouteEntries.map((entry) => (
               <CommandItem
                 key={entry.id}
@@ -3248,12 +3144,12 @@ function AdminShellWorkspace({
 
           <CommandSeparator />
 
-          <CommandGroup heading="项目空间">
+          <CommandGroup heading="项目">
             {commandProjectEntries.map((entry) => (
               <CommandItem
                 key={entry.id}
                 value={entry.label}
-                keywords={['项目', '空间', entry.group]}
+                keywords={['项目', entry.group]}
                 onSelect={() => {
                   entry.action()
                   setCmdOpen(false)
@@ -3271,12 +3167,12 @@ function AdminShellWorkspace({
 
           <CommandSeparator />
 
-          <CommandGroup heading="标签视图">
+          <CommandGroup heading="标签">
             {commandTagEntries.map((entry) => (
               <CommandItem
                 key={entry.id}
                 value={entry.label}
-                keywords={['标签', '视图', entry.group]}
+                keywords={['标签', entry.group]}
                 onSelect={() => {
                   entry.action()
                   setCmdOpen(false)
@@ -3294,9 +3190,9 @@ function AdminShellWorkspace({
 
           <CommandSeparator />
 
-          <CommandGroup heading="布局偏好">
+          <CommandGroup heading="布局">
             <CommandItem
-              value="切换全宽画布 居中限宽 布局宽度"
+              value="切换全宽布局 居中布局 宽度"
               keywords={['全宽', '宽度', '居中', 'full', 'width', 'layout']}
               onSelect={() => {
                 handleSetFullWidth(!isFullWidth)
@@ -3306,14 +3202,14 @@ function AdminShellWorkspace({
               className="justify-between gap-3"
             >
               <span className="text-[13.5px] font-bold">
-                {isFullWidth ? '切换为居中限宽 (1360px)' : '切换为全宽画布'}
+                {isFullWidth ? '切换为居中布局' : '切换为全宽布局'}
               </span>
               <span className="rounded-full bg-glaze-n50 px-2.5 py-0.5 text-[11px] font-semibold text-glaze-n600">
                 当前：{isFullWidth ? '全宽' : '居中'}
               </span>
             </CommandItem>
             <CommandItem
-              value="切换侧边栏外观 悬浮圆角 贴边全高"
+              value="切换侧边栏外观 悬浮 贴边"
               keywords={['侧边栏', '贴边', '悬浮', 'floating', 'sidebar', 'dock']}
               onSelect={() => {
                 handleSetEdgeSidebar(!isEdgeSidebar)
@@ -3323,7 +3219,7 @@ function AdminShellWorkspace({
               className="justify-between gap-3"
             >
               <span className="text-[13.5px] font-bold">
-                {isEdgeSidebar ? '切换为悬浮圆角侧栏' : '切换为贴边全高侧栏'}
+                {isEdgeSidebar ? '切换为悬浮侧栏' : '切换为贴边侧栏'}
               </span>
               <span className="rounded-full bg-glaze-n50 px-2.5 py-0.5 text-[11px] font-semibold text-glaze-n600">
                 当前：{isEdgeSidebar ? '贴边' : '悬浮'}
@@ -3344,13 +3240,12 @@ function AdminShellWorkspace({
       <Dialog
         open={newProjectOpen}
         onOpenChange={setNewProjectOpen}
-        title="新建项目空间"
-        description="创建后立即添加到左侧「项目空间」分组，支持右键与悬停菜单操作"
+        title="新建项目"
         footer={
           <>
             <DialogClose render={<Button variant="secondary">取消</Button>} />
             <Button variant="primary" type="submit" form="new-project-form">
-              确认创建
+              创建
             </Button>
           </>
         }
@@ -3366,68 +3261,24 @@ function AdminShellWorkspace({
             />
           </Field>
           <Field>
-            <FieldLabel>标识色相</FieldLabel>
+            <FieldLabel>颜色</FieldLabel>
             <Select
               value={newProjectHue}
               onValueChange={(v) => setNewProjectHue(v as Hue)}
               options={[
-                { value: 'sky', label: '天蓝 Sky' },
-                { value: 'mint', label: '薄荷 Mint' },
-                { value: 'periwinkle', label: '长春花 Periwinkle' },
-                { value: 'peach', label: '杏桃 Peach' },
-                { value: 'lilac', label: '丁香 Lilac' },
-                { value: 'rose', label: '玫瑰 Rose' },
-                { value: 'aqua', label: '湖水 Aqua' },
-                { value: 'coral', label: '珊瑚 Coral' },
+                { value: 'sky', label: '天蓝' },
+                { value: 'mint', label: '薄荷' },
+                { value: 'periwinkle', label: '长春花' },
+                { value: 'peach', label: '杏桃' },
+                { value: 'lilac', label: '丁香' },
+                { value: 'rose', label: '玫瑰' },
+                { value: 'aqua', label: '湖水' },
+                { value: 'coral', label: '珊瑚' },
               ]}
             />
           </Field>
         </form>
       </Dialog>
-
-      {/* 15 Sidebar Menu Patterns Guide Drawer */}
-      <Drawer
-        open={guideOpen}
-        onOpenChange={setGuideOpen}
-        title="侧边栏 15 种菜单类型导览"
-        description="本 Demo 完整覆盖现代企业控制台常见的全部侧边栏交互形态，点击条目可直接跳转体验"
-        footer={
-          <Button variant="primary" size="sm" onClick={() => setGuideOpen(false)}>
-            知道了
-          </Button>
-        }
-      >
-        <div className="flex flex-col gap-2.5">
-          {SIDEBAR_PATTERN_GUIDE.map((item) => (
-            <div
-              key={item.id}
-              onClick={() => {
-                if (item.targetRoute) {
-                  navigate(item.targetRoute)
-                  setGuideOpen(false)
-                }
-              }}
-              className={cn(
-                'flex items-start justify-between gap-3 rounded-inner bg-glaze-n25 p-3.5 transition-colors',
-                item.targetRoute && 'cursor-pointer hover:bg-glaze-periwinkle-50',
-              )}
-            >
-              <div className="flex min-w-0 flex-1 flex-col gap-1">
-                <div className="flex items-center gap-2">
-                  <HueTag hue={item.hue} size="xs" className="font-glaze-mono">
-                    {item.num}
-                  </HueTag>
-                  <span className="text-[13.5px] font-bold text-glaze-n900">{item.name}</span>
-                </div>
-                <p className="m-0 text-[12px] leading-relaxed text-glaze-n700">{item.desc}</p>
-              </div>
-              {item.targetRoute && (
-                <ArrowSquareOut size={15} weight="bold" className="mt-0.5 shrink-0 text-glaze-periwinkle-700" />
-              )}
-            </div>
-          ))}
-        </div>
-      </Drawer>
     </>
   )
 }

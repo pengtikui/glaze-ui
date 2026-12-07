@@ -1,6 +1,6 @@
-# TopologyControls (拓扑工具栏、图例与缩略图)
+# TopologyControls (拓扑工具栏)
 
-> 包含全圆胶囊悬浮工具栏 TopologyToolbar（搜索、状态过滤、横纵切换、流量动效、缩放居中）、状态图例 TopologyLegend 与 Glaze 配色缩略图 TopologyMinimap。
+> 拓扑图的工具栏、图例和缩略图。
 
 ## Installation (shadcn CLI)
 
@@ -121,7 +121,7 @@ const STATUS_FILTER_OPTIONS: Array<{ value: 'all' | Status; label: string }> = [
   { value: 'all', label: '全部' },
   { value: 'normal', label: '正常' },
   { value: 'warning', label: '降级' },
-  { value: 'error', label: '异常' },
+  { value: 'error', label: '故障' },
 ]
 
 /**
@@ -160,7 +160,7 @@ export function TopologyToolbar({
               type="text"
               value={searchQuery}
               onChange={(e) => onSearchChange(e.target.value)}
-              placeholder="搜索节点或 IP..."
+              placeholder="搜索节点或 IP…"
               aria-label="搜索拓扑节点"
               className={cn(
                 'bg-transparent px-1.5 text-[12.5px] text-glaze-n900 placeholder:text-glaze-n500 focus:outline-none',
@@ -214,7 +214,7 @@ export function TopologyToolbar({
         {(onDirectionChange || onAnimateFlowChange) && (
           <div className="flex shrink-0 items-center gap-1">
             {onDirectionChange && (
-              <Tooltip content={direction === 'LR' ? '切换为纵向排布 (TB)' : '切换为横向排布 (LR)'}>
+              <Tooltip content={direction === 'LR' ? '改为纵向' : '改为横向'}>
                 <Button
                   size={compact ? 'icon' : 'sm'}
                   variant="ghost"
@@ -231,7 +231,7 @@ export function TopologyToolbar({
             )}
 
             {onAnimateFlowChange && (
-              <Tooltip content={animateFlow ? '暂停流量动效' : '开启实时流量动效'}>
+              <Tooltip content={animateFlow ? '暂停流量动画' : '播放流量动画'}>
                 <Button
                   size={compact ? 'icon' : 'sm'}
                   variant={animateFlow ? 'soft' : 'ghost'}
@@ -272,13 +272,13 @@ export function TopologyToolbar({
                 <MagnifyingGlassPlus size={15} />
               </Button>
             </Tooltip>
-            <Tooltip content="自适应画布">
+            <Tooltip content="适应窗口">
               <Button
                 size="icon"
                 variant="ghost"
                 className="h-8 w-8 shrink-0"
                 onClick={() => void fitView({ padding: 0.14, duration: 240 })}
-                aria-label="自适应视图"
+                aria-label="适应窗口"
               >
                 <CornersOut size={15} />
               </Button>
@@ -312,10 +312,10 @@ export interface TopologyLegendProps {
 }
 
 const DEFAULT_LEGEND_ITEMS: TopologyLegendItem[] = [
-  { label: '运行正常', status: 'normal' },
-  { label: '延迟/降级', status: 'warning' },
-  { label: '链路/节点故障', status: 'error' },
-  { label: '冗余备线', color: 'var(--glaze-n500)', dashed: true },
+  { label: '正常', status: 'normal' },
+  { label: '降级', status: 'warning' },
+  { label: '故障', status: 'error' },
+  { label: '备用线路', color: 'var(--glaze-n500)', dashed: true },
 ]
 
 /**

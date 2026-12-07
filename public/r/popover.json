@@ -3,7 +3,7 @@
   "name": "popover",
   "type": "registry:ui",
   "title": "Popover (气泡卡片)",
-  "description": "点击触发的交互式浮层面板，可包含表单、筛选器与快捷操作。",
+  "description": "点击后弹出的小面板，可以放表单和操作。",
   "dependencies": [
     "@base-ui/react",
     "cn"

@@ -1,6 +1,6 @@
-# Dialog (模态对话框)
+# Dialog (对话框)
 
-> 28px 圆角模态对话框，采用 200ms 纯 CSS 进场与 150ms 退场，禁用昂贵 backdrop-blur 确保高刷流畅。
+> 居中弹出的对话框。
 
 ## Installation (shadcn CLI)
 

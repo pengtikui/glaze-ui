@@ -2,8 +2,8 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "currency-card",
   "type": "registry:component",
-  "title": "S22 汇率行情卡 (CurrencyCard)",
-  "description": "汇率行情卡（S22 · 尺寸 S）— 币种对 · 现价 · 涨跌胶囊",
+  "title": "S22 汇率 (CurrencyCard)",
+  "description": "汇率（S22 · 尺寸 S）— 币种对 · 现价 · 涨跌胶囊",
   "registryDependencies": [
     "@glaze/status-pill",
     "@glaze/style",

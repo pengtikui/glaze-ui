@@ -2,8 +2,8 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "progress-card",
   "type": "registry:component",
-  "title": "S3 进度条卡 (ProgressCard)",
-  "description": "进度条卡（S3 · 尺寸 S）— 标签 · 数值 · 线性进度条",
+  "title": "S3 进度条 (ProgressCard)",
+  "description": "进度条（S3 · 尺寸 S）— 标签 · 数值 · 线性进度条",
   "registryDependencies": [
     "@glaze/progress",
     "@glaze/style",

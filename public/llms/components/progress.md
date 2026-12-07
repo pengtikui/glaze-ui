@@ -1,6 +1,6 @@
 # Progress (进度条)
 
-> 支持常规线性进度条（Progress）与多段彩色占比进度条（SegmentedProgress）。
+> 进度条，支持多段。
 
 ## Installation (shadcn CLI)
 

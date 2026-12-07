@@ -2,8 +2,8 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "bar-chart",
   "type": "registry:ui",
-  "title": "BarChart (柱状与条形图)",
-  "description": "支持竖向分组柱状、堆叠柱状与横向圆角条形排行的多功能 BarChart。",
+  "title": "BarChart (柱状图)",
+  "description": "柱状图和条形图，支持分组与堆叠。",
   "dependencies": [
     "cn",
     "recharts"

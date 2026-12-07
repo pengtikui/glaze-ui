@@ -2,8 +2,8 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "revenue-breakdown-card",
   "type": "registry:component",
-  "title": "L10 收入构成大卡 (RevenueBreakdownCard)",
-  "description": "收入构成大卡（L10 · 尺寸 L）— 总营收 · 堆叠条 · 分渠道",
+  "title": "L10 收入构成 (RevenueBreakdownCard)",
+  "description": "收入构成（L10 · 尺寸 L）— 总营收 · 堆叠条 · 分渠道",
   "registryDependencies": [
     "@glaze/status-pill",
     "@glaze/style",

@@ -75,20 +75,20 @@ const DEFAULT_COLUMNS: KanbanColumn[] = [
 
 const DEFAULT_TASKS: KanbanBoardState = {
   backlog: [
-    { id: 'GLZ-214', title: '暗色模式下的图表配色走查', tag: '设计', tagHue: 'lilac', priority: 'medium', assignee: '林', assigneeHue: 'periwinkle', due: '12-12', comments: 3, points: 3 },
-    { id: 'GLZ-219', title: 'Registry 构建脚本支持增量产物', tag: '工程', tagHue: 'sky', priority: 'low', assignee: '周', assigneeHue: 'sky', due: '12-16', comments: 1, points: 5 },
-    { id: 'GLZ-223', title: '补充 Combobox 异步搜索示例', tag: '文档', tagHue: 'aqua', priority: 'low', assignee: '许', assigneeHue: 'mint', due: '12-18', comments: 0, points: 2 },
+    { id: 'GLZ-214', title: '结算页改版视觉稿', tag: '设计', tagHue: 'lilac', priority: 'medium', assignee: '林', assigneeHue: 'periwinkle', due: '12-12', comments: 3, points: 3 },
+    { id: 'GLZ-219', title: '构建流水线提速', tag: '工程', tagHue: 'sky', priority: 'low', assignee: '周', assigneeHue: 'sky', due: '12-16', comments: 1, points: 5 },
+    { id: 'GLZ-223', title: '补充开放接口接入指南', tag: '文档', tagHue: 'aqua', priority: 'low', assignee: '许', assigneeHue: 'mint', due: '12-18', comments: 0, points: 2 },
   ],
   doing: [
-    { id: 'GLZ-201', title: '看板拖拽排序与跨列移动', tag: '前端', tagHue: 'periwinkle', priority: 'high', assignee: '陈', assigneeHue: 'coral', due: '12-08', comments: 8, points: 8 },
-    { id: 'GLZ-207', title: '金融行情卡片视觉规范', tag: '设计', tagHue: 'lilac', priority: 'high', assignee: '林', assigneeHue: 'periwinkle', due: '12-09', comments: 5, points: 5 },
+    { id: 'GLZ-201', title: '订单列表支持批量导出', tag: '前端', tagHue: 'periwinkle', priority: 'high', assignee: '陈', assigneeHue: 'coral', due: '12-08', comments: 8, points: 8 },
+    { id: 'GLZ-207', title: '会员中心图标重绘', tag: '设计', tagHue: 'lilac', priority: 'high', assignee: '林', assigneeHue: 'periwinkle', due: '12-09', comments: 5, points: 5 },
   ],
   review: [
-    { id: 'GLZ-196', title: 'Typeset 排版预设与文档页', tag: '前端', tagHue: 'periwinkle', priority: 'medium', assignee: '陆', assigneeHue: 'aqua', due: '12-06', comments: 4, points: 3 },
+    { id: 'GLZ-196', title: '登录页接入短信验证码', tag: '前端', tagHue: 'periwinkle', priority: 'medium', assignee: '陆', assigneeHue: 'aqua', due: '12-06', comments: 4, points: 3 },
   ],
   done: [
-    { id: 'GLZ-188', title: '页面索引缩略图上线', tag: '文档', tagHue: 'aqua', priority: 'low', assignee: '许', assigneeHue: 'mint', due: '12-02', comments: 2, points: 2 },
-    { id: 'GLZ-190', title: 'Cloudflare Workers 部署流水线', tag: '工程', tagHue: 'sky', priority: 'medium', assignee: '周', assigneeHue: 'sky', due: '12-03', comments: 6, points: 5 },
+    { id: 'GLZ-188', title: '更新退款流程说明', tag: '文档', tagHue: 'aqua', priority: 'low', assignee: '许', assigneeHue: 'mint', due: '12-02', comments: 2, points: 2 },
+    { id: 'GLZ-190', title: '支付回调失败自动重试', tag: '工程', tagHue: 'sky', priority: 'medium', assignee: '周', assigneeHue: 'sky', due: '12-03', comments: 6, points: 5 },
   ],
 }
 
@@ -262,7 +262,7 @@ function BoardColumn({
           surface="white"
           inputSize="sm"
           value={draft}
-          placeholder="输入任务标题，回车添加"
+          placeholder="任务标题"
           onChange={(e) => setDraft(e.target.value)}
           onBlur={commit}
           onKeyDown={(e) => {
@@ -288,7 +288,7 @@ function BoardColumn({
         ))}
         {tasks.length === 0 && (
           <div className="flex flex-1 items-center justify-center rounded-control border border-dashed border-glaze-n300 text-[12px] text-glaze-n500">
-            拖拽任务到此处
+            拖到这里
           </div>
         )}
       </div>
@@ -298,7 +298,7 @@ function BoardColumn({
 
 export function KanbanBoardBlock({
   title = '迭代看板',
-  subtitle = '拖拽卡片调整顺序或跨列流转，拖拽列头手柄重排泳道',
+  subtitle,
   columns = DEFAULT_COLUMNS,
   defaultTasks = DEFAULT_TASKS,
   onTasksChange,
@@ -354,7 +354,7 @@ export function KanbanBoardBlock({
             <span className="font-glaze-display text-[18px] font-extrabold text-glaze-sky-900">{title}</span>
             <span className="font-glaze-mono text-[12px] font-semibold text-glaze-n500">{total} 项</span>
           </div>
-          <span className="text-[12.5px] text-glaze-n600">{subtitle}</span>
+          {subtitle && <span className="text-[12.5px] text-glaze-n600">{subtitle}</span>}
         </div>
         <div className="flex flex-wrap items-center gap-2">
           <div className="w-52">

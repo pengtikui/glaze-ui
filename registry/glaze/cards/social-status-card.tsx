@@ -14,7 +14,7 @@ export interface SocialStatusCardProps {
   status?: Status
   /** 状态胶囊文案，如 正在听歌 / 直播中 / 在线写代码 */
   statusLabel: string
-  /** 当前活动主标题，如 Midnight City / glaze-ui */
+  /** 当前活动主标题，如 Midnight City / 重构登录页 */
   activity: string
   /** 活动副说明，如 M83 · Hurry Up, We're Dreaming */
   detail?: string

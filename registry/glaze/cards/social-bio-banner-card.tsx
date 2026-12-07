@@ -17,7 +17,7 @@ export interface SocialBioBannerCardProps {
   avatarSrc?: string
   /** 头像缩写回退字符 */
   initials: string
-  /** 头像色相 */
+  /** 头像颜色 */
   avatarHue?: Hue
   /** 是否展示认证徽章 */
   verified?: boolean

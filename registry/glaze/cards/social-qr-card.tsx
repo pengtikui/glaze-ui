@@ -43,7 +43,7 @@ export interface SocialQrCardProps {
   title?: string
   /** 账号 / 微信号 / 主页短链 */
   handle: string
-  /** 扫码提示副文案 */
+  /** 账号下方的补充信息（可选） */
   hint?: string
   /** 自定义二维码图片 URL（不传时自动生成柔和点阵码） */
   qrImageSrc?: string
@@ -57,7 +57,7 @@ export function SocialQrCard({
   platform = 'wechat',
   title,
   handle,
-  hint = '扫码添加或复制账号',
+  hint,
   qrImageSrc,
   onCopy,
   tone = 'mint',
@@ -137,9 +137,11 @@ export function SocialQrCard({
           <span className="truncate font-glaze-mono text-[13px] font-bold" style={{ color: theme.ink }}>
             {handle}
           </span>
-          <span className="line-clamp-2 text-[11.5px] leading-snug" style={{ color: theme.soft }}>
-            {hint}
-          </span>
+          {hint && (
+            <span className="line-clamp-2 text-[11.5px] leading-snug" style={{ color: theme.soft }}>
+              {hint}
+            </span>
+          )}
         </div>
       </div>
     </Tile>

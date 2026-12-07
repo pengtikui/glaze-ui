@@ -2,8 +2,8 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "rating-card",
   "type": "registry:component",
-  "title": "S19 星级评分卡 (RatingCard)",
-  "description": "星级评分卡（S19 · 尺寸 S）— 大数字评分 · 五星 · 评价数",
+  "title": "S19 评分 (RatingCard)",
+  "description": "评分（S19 · 尺寸 S）— 大数字评分 · 五星 · 评价数",
   "dependencies": [
     "@phosphor-icons/react"
   ],

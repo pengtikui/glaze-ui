@@ -2,8 +2,8 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "device-control-strip-card",
   "type": "registry:component",
-  "title": "W20 三设备联动控制条 (DeviceControlStripCard)",
-  "description": "三设备联动控制条（W20 · 尺寸 W）— 3 组可切换智能设备开关",
+  "title": "W20 设备开关 (DeviceControlStripCard)",
+  "description": "设备开关（W20 · 尺寸 W）— 3 组可切换智能设备开关",
   "registryDependencies": [
     "@glaze/style",
     "@glaze/switch",

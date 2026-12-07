@@ -1,6 +1,6 @@
-# DirectionProvider (阅读方向提供器)
+# DirectionProvider (文字方向)
 
-> 直接透传 Base UI DirectionProvider，为 LTR / RTL 国际化界面提供统一方向上下文。
+> 设置从左到右或从右到左（RTL）。
 
 ## Installation (shadcn CLI)
 

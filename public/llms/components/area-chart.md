@@ -1,6 +1,6 @@
-# AreaChart (面积趋势图)
+# AreaChart (面积图)
 
-> 支持单/多序列渐变填充、堆叠模式、交互图例筛选与悬浮提示的面积图组件。
+> 面积图，支持多序列和堆叠。
 
 ## Installation (shadcn CLI)
 

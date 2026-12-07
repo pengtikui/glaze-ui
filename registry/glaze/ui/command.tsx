@@ -46,7 +46,7 @@ export function CommandDialog({
   open,
   onOpenChange,
   title = '命令面板',
-  description = '输入关键字快速搜索命令、页面或操作',
+  description = '搜索命令、页面或操作',
   maxWidth = '600px',
   showCloseButton = true,
   commandProps,
@@ -71,7 +71,7 @@ export function CommandDialog({
             <BaseDialog.Description className="sr-only">{description}</BaseDialog.Description>
             {showCloseButton && (
               <BaseDialog.Close
-                aria-label="关闭命令面板"
+                aria-label="关闭"
                 className={cn(
                   'absolute top-3 right-3.5 z-10 inline-flex h-7 w-7 cursor-pointer items-center justify-center rounded-full bg-glaze-n50 text-glaze-n700 hover:bg-glaze-n100 hover:text-glaze-n900',
                   PRESS_CLASS,

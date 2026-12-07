@@ -38,7 +38,7 @@ const DEFAULT_MEMBERS: AvatarGroupItem[] = [
 export function SocialCommunityInviteCard({
   platform = 'discord',
   communityName,
-  subtitle = '设计系统与前端交流社区',
+  subtitle,
   onlineCount,
   memberCount,
   members = DEFAULT_MEMBERS,
@@ -86,7 +86,8 @@ export function SocialCommunityInviteCard({
           {communityName}
         </span>
         <span className="truncate text-[12px]" style={{ color: theme.soft }}>
-          {subtitle} · {memberCount}
+          {subtitle ? `${subtitle} · ` : ''}
+          {memberCount}
         </span>
       </div>
 

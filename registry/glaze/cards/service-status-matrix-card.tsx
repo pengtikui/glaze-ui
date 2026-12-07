@@ -15,7 +15,7 @@ export function ServiceStatusMatrixCard({
     <Tile size="f" tone={tone} className="gap-4">
       <div className="flex items-center justify-between">
         <span className="font-glaze-display text-[20px] font-extrabold">{title}</span>
-        <StatusPill status="normal" label="所有核心服务运行中" />
+        <StatusPill status="normal" label="全部正常" />
       </div>
       <div className="grid grid-cols-1 gap-3 md:grid-cols-2">
         {services.map((s) => (

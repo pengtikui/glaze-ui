@@ -2,8 +2,8 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "dual-series-trend-card",
   "type": "registry:component",
-  "title": "W10 双曲线对比卡 (DualSeriesTrendCard)",
-  "description": "双曲线对比卡（W10 · 尺寸 W）— 实线/虚线双序列对比",
+  "title": "W10 双线对比 (DualSeriesTrendCard)",
+  "description": "双线对比（W10 · 尺寸 W）— 实线/虚线双序列对比",
   "registryDependencies": [
     "@glaze/line-chart",
     "@glaze/style",

@@ -1,6 +1,6 @@
-# AiArtifact (产物预览、文件树与检查点)
+# AiArtifact (产物预览)
 
-> 提供预览/源码双态切换的 AI 产物面板 AiArtifact、带 A/M/D 变更标记的目录树 AiFileTree 与对话回溯节点 AiCheckpoint。
+> AI 生成内容的预览面板、文件树和检查点。
 
 ## Installation (shadcn CLI)
 
@@ -52,7 +52,7 @@ Extends: `React.HTMLAttributes<HTMLDivElement>`
 | `label?` | `string` | `'检查点已保存'` | — |
 | `timestamp?` | `string` | — | — |
 | `onRestore?` | `() => void` | — | — |
-| `restoreLabel?` | `string` | `'回溯到此节点'` | — |
+| `restoreLabel?` | `string` | `'恢复到这里'` | — |
 
 ### Supporting Types
 
@@ -317,7 +317,7 @@ export function AiCheckpoint({
   label = '检查点已保存',
   timestamp,
   onRestore,
-  restoreLabel = '回溯到此节点',
+  restoreLabel = '恢复到这里',
   className,
   ...props
 }: AiCheckpointProps) {

@@ -2,8 +2,8 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "countdown-card",
   "type": "registry:component",
-  "title": "S10 倒计时卡 (CountdownCard)",
-  "description": "倒计时卡（S10 · 尺寸 S）— 事件名 · 剩余天数 · 进度格",
+  "title": "S10 倒计时 (CountdownCard)",
+  "description": "倒计时（S10 · 尺寸 S）— 事件名 · 剩余天数 · 进度格",
   "registryDependencies": [
     "@glaze/style",
     "@glaze/tile",

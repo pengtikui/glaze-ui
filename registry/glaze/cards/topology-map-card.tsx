@@ -48,7 +48,7 @@ export interface TopologyMapCardProps {
 export function TopologyMapCard({
   title,
   subtitle,
-  tag = 'TOPOLOGY',
+  tag,
   tagHue = 'sky',
   status = 'normal',
   statusLabel = '链路健康',
@@ -78,9 +78,11 @@ export function TopologyMapCard({
             <h3 className="m-0 font-glaze-display text-[20px] leading-6.5 font-extrabold text-glaze-n900">
               {title}
             </h3>
-            <HueTag hue={tagHue} size="xs">
-              {tag}
-            </HueTag>
+            {tag && (
+              <HueTag hue={tagHue} size="xs">
+                {tag}
+              </HueTag>
+            )}
             <StatusPill status={status} size="sm">
               {statusLabel}
             </StatusPill>
@@ -98,7 +100,7 @@ export function TopologyMapCard({
           {onExpand && (
             <Button size="sm" variant="secondary" onClick={onExpand}>
               <ArrowsOutSimple size={14} />
-              <span>全屏观测</span>
+              <span>全屏</span>
             </Button>
           )}
         </div>

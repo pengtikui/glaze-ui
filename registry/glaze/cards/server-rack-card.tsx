@@ -20,7 +20,7 @@ export function ServerRackCard({
         <div>
           <div className="font-glaze-display text-[20px] font-extrabold">{rackName}</div>
           <div className="text-[12px]" style={{ color: theme.soft }}>
-            {blades.length} 个刀片计算单元实时状态
+            {blades.length} 个刀片
           </div>
         </div>
         <StatusPill status="normal" label="集群在线" size="sm" />

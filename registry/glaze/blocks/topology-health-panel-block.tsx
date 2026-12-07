@@ -39,7 +39,7 @@ const BASE_NODES: TopologyFlowNode[] = [
     id: 'redis',
     type: 'topologyNode',
     position: { x: 0, y: 0 },
-    data: { label: 'Redis Cache', subtitle: 'Hit 99.1%', kind: 'cache', hue: 'peach', status: 'normal' },
+    data: { label: 'Redis Cache', subtitle: '命中 99.1%', kind: 'cache', hue: 'peach', status: 'normal' },
   },
 ]
 
@@ -63,14 +63,14 @@ export function TopologyHealthPanelBlock() {
       <div className="grid grid-cols-1 gap-4 lg:grid-cols-4">
         <StatusCard
           tone={faultInjected ? 'coral' : 'mint'}
-          label="生产拓扑状态"
-          statusText={faultInjected ? '缓存降级' : '全链路健康'}
-          description={faultInjected ? '已自动切换只读回源' : '5 核心服务 · 0 丢包'}
+          label="生产环境"
+          statusText={faultInjected ? '缓存降级' : '运行正常'}
+          description={faultInjected ? '已切换为只读回源' : '5 个服务 · 0 丢包'}
           status={faultInjected ? 'warning' : 'normal'}
         />
         <NodeHealthChainCard
           tone="white"
-          title="关键交易路径"
+          title="交易链路"
           summaryStatus={faultInjected ? 'warning' : 'normal'}
           summaryLabel={faultInjected ? '回源 32ms' : '端到端 14ms'}
           nodes={[
@@ -80,9 +80,9 @@ export function TopologyHealthPanelBlock() {
           ]}
         />
         <Tile tone="sky-dark" className="justify-between gap-3">
-          <span className="text-[13px] font-semibold text-white/75">混沌演练控制</span>
+          <span className="text-[13px] font-semibold text-white/75">故障演练</span>
           <div className="font-glaze-display text-[20px] font-extrabold text-white">
-            {faultInjected ? 'Redis 延迟注入中' : '就绪 · 点击演练'}
+            {faultInjected ? 'Redis 延迟中' : '未开始'}
           </div>
           <Button
             variant="secondary"
@@ -91,12 +91,12 @@ export function TopologyHealthPanelBlock() {
               const next = !faultInjected
               setFaultInjected(next)
               toast({
-                title: next ? '已注入 Redis 延迟故障' : '故障已恢复，拓扑回到健康态',
+                title: next ? '已注入 Redis 延迟' : '已恢复',
                 status: next ? 'warning' : 'normal',
               })
             }}
           >
-            {faultInjected ? '恢复健康态' : '注入缓存抖动'}
+            {faultInjected ? '恢复' : '注入延迟'}
           </Button>
         </Tile>
       </div>
@@ -120,7 +120,7 @@ export function TopologyHealthPanelBlock() {
 
       <UptimeStripCard
         tone="white"
-        service="Core API & Edge Gateway · 30 日可用性"
+        service="Core API 与 Edge Gateway · 近 30 天可用性"
         uptimePct="99.97%"
         days={SLA_30}
       />

@@ -3,7 +3,7 @@
   "name": "slider",
   "type": "registry:ui",
   "title": "Slider (滑块)",
-  "description": "单值与双端区间范围滑块，支持色相主题、步进与键盘精确微调。",
+  "description": "单值或区间滑块。",
   "dependencies": [
     "@base-ui/react",
     "cn"

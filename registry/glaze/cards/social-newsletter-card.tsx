@@ -12,7 +12,7 @@ export interface SocialNewsletterCardProps {
   /** 专栏 / 周刊标题 */
   title: string
   /** 简短介绍 */
-  description: string
+  description?: string
   /** 订阅人数展示，如 18.4K 读者 */
   subscribers: string
   /** 更新频率，如 每周五发送 */
@@ -42,11 +42,11 @@ export function SocialNewsletterCard({
   title,
   description,
   subscribers,
-  cadence = '每周精选',
-  latestIssue = '最新第 42 期',
+  cadence = '每周更新',
+  latestIssue = '第 42 期',
   readerAvatars = DEFAULT_READERS,
-  placeholder = '输入你的邮箱地址...',
-  submitLabel = '免费订阅',
+  placeholder = '邮箱地址',
+  submitLabel = '订阅',
   onSubscribe,
   tone = 'sky',
 }: SocialNewsletterCardProps) {
@@ -88,9 +88,11 @@ export function SocialNewsletterCard({
                 </span>
               )}
             </div>
-            <div className="truncate text-[12.5px]" style={{ color: theme.soft }}>
-              {description}
-            </div>
+            {description && (
+              <div className="truncate text-[12.5px]" style={{ color: theme.soft }}>
+                {description}
+              </div>
+            )}
           </div>
         </div>
 
@@ -122,7 +124,7 @@ export function SocialNewsletterCard({
             setEmail(e.target.value)
             if (subscribed) setSubscribed(false)
           }}
-          placeholder={subscribed ? '已加入订阅清单，欢迎查收确认邮件' : placeholder}
+          placeholder={subscribed ? '已订阅，请查收确认邮件' : placeholder}
           aria-label="订阅邮箱"
           className="h-11 min-w-0 flex-1 rounded-full border-0 px-4 text-[13px] font-medium outline-none glaze-focus"
           style={{

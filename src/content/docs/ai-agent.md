@@ -1,25 +1,25 @@
 ---
-title: AI Agent 指南
+title: 让 AI 使用 Glaze
 navLabel: AI Agent
-description: 机器可读索引、规则片段与 shadcn MCP 配置。
+description: 给 Cursor、Claude Code 等工具用的文档地址、规则和 MCP 配置。
 order: 4
 interactiveWidget: ai-endpoints
 ---
 
-## 索引端点
+## 文档地址
 
 | 文件 | URL（GitHub Raw） | 内容 |
 | --- | --- | --- |
-| `llms.txt` | `https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/llms.txt` | 目录索引 |
-| `llms-full.txt` | `https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/llms-full.txt` | 规范、目录与全部组件 API |
-| `registry.json` | `https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/r/registry.json` | 284 项 Registry 清单 |
-| `cards.md` | `https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/llms/cards.md` | 156 张卡片索引 |
-| `blocks.md` | `https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/llms/blocks.md` | 17 个 Blocks 索引 |
-| `pages.md` | `https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/llms/pages.md` | 19 个页面索引 |
+| `llms.txt` | `https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/llms.txt` | 目录 |
+| `llms-full.txt` | `https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/llms-full.txt` | 规范和全部组件 API |
+| `registry.json` | `https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/r/registry.json` | 全部 284 个可安装条目 |
+| `cards.md` | `https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/llms/cards.md` | 156 张卡片 |
+| `blocks.md` | `https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/llms/blocks.md` | 17 个区块 |
+| `pages.md` | `https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/llms/pages.md` | 19 个页面 |
 
-## 规则片段
+## 规则
 
-直接复制根目录 `AGENTS.md`，或将以下精简规则加入 `.cursor/rules/glaze.mdc` / `CLAUDE.md`：
+把仓库根目录的 `AGENTS.md` 复制到你的项目，或者把下面这段加进 `.cursor/rules/glaze.mdc` / `CLAUDE.md`：
 
 ```markdown
 # Glaze Design System (Base UI 1.9 + Tailwind v4 + Recharts v3)
@@ -53,9 +53,9 @@ interactiveWidget: ai-endpoints
 }
 ```
 
-## 常见误区
+## AI 常写错的地方
 
-| 避免 | 正确 |
+| 错误 | 正确 |
 | --- | --- |
 | `<DialogTrigger asChild><Button /></DialogTrigger>` | `<Dialog trigger={<Button />} title="..." />` |
 | `className="rounded-xl border shadow-sm bg-white"` | `<Tile tone="white" size="s">` |

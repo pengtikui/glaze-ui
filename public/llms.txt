@@ -1,6 +1,6 @@
 # Glaze（釉） Design System
 
-> 基于 Base UI 1.9、Tailwind CSS v4 与 Recharts v3 的无障碍设计系统与 shadcn Registry. 84 single-file UI components, 156 specialized Bento cards, 17 reusable business blocks, and 19 full application pages published as a shadcn Registry.
+> 基于 Base UI 1.9、Tailwind CSS v4 与 Recharts v3 的 React 组件库，用 shadcn CLI 安装. 84 single-file UI components, 156 specialized Bento cards, 17 reusable business blocks, and 19 full application pages published as a shadcn Registry.
 
 ## Quick CLI Reference
 
@@ -19,110 +19,110 @@
 - [17 Reusable Business Blocks](/llms/blocks.md): Composite multi-component business modules (`/blocks`).
 - [19 Full Application Pages](/llms/pages.md): End-to-end pages and their standalone preview routes (`/pages`).
 
-## Components — Primitives & Layout (布局与设计原语)
+## Components — Primitives & Layout (布局与基础)
 
-- [Grid (四列密集栅格)](/llms/components/grid.md): Glaze 4 列 dense 自动排布栅格容器，桌面 4 列 / 平板 2 列 / 手机 1 列，支持预览列数覆盖。
-- [Tile (釉面卡片容器)](/llms/components/tile.md): 无描边、无阴影的核心卡片容器，内置 9 组柔彩 + 4 组深色 + 纯白 14 种主题，通过 Context 向子图表与图标传递色彩。
-- [StatusPill (语义状态胶囊)](/llms/components/status-pill.md): 用于展示正常 / 注意 / 异常 / 信息 / 停用 5 种语义状态的胶囊徽章，可选呼吸状态点。
-- [HueTag (柔彩色相标签)](/llms/components/hue-tag.md): 基于 9 组 Glaze 柔彩色板的轻量标签，支持 xs / sm / md 尺寸与浅/深变体。
-- [StatusDot (语义状态点)](/llms/components/status-dot.md): 展示实时在线/告警状态的圆点指示器，支持 CSS 涟漪扩散（normal）与呼吸闪烁（warning/error）动画。
-- [CountBadge (数字角标)](/llms/components/count-badge.md): 紧凑的等宽数字计数徽章，支持 9 组色相自动配色。
-- [IconTile (图标方砖)](/llms/components/icon-tile.md): 用于应用图标与列表前置标识的柔彩圆角方砖，可自动感知父级 Tile 深浅背景。
-- [GlazeIcon (双色面性图标)](/llms/components/glaze-icon.md): 基于 MIT 协议 Kubai Icons 的双色面性与动态展示图标包装器，自动绑定 Glaze 9 组色板、Tile 深浅底自适应与无描边圆角底托，与 Phosphor 功能图标互补。
-- [Textarea (多行文本域)](/llms/components/textarea.md): 采用 18px 圆角（rounded-inner）与柔灰底色（#F6F7F9）的多行输入框。
-- [SegmentedControl (分段控制器)](/llms/components/segmented-control.md): 基于 Base UI Tabs 封装的胶囊分段切换器，内置平滑纯 CSS 滑动指示块。
+- [Grid (栅格)](/llms/components/grid.md): 4 列卡片栅格，平板 2 列、手机 1 列，自动填满空位。
+- [Tile (卡片)](/llms/components/tile.md): 所有卡片的容器：14 种底色、5 种尺寸，无描边无阴影。
+- [StatusPill (状态标签)](/llms/components/status-pill.md): 正常、注意、异常、信息、停用 5 种状态的胶囊标签。
+- [HueTag (彩色标签)](/llms/components/hue-tag.md): 9 种颜色的小标签。
+- [StatusDot (状态点)](/llms/components/status-dot.md): 表示在线、告警等状态的圆点，可带动画。
+- [CountBadge (数字角标)](/llms/components/count-badge.md): 显示数量的小徽标。
+- [IconTile (图标块)](/llms/components/icon-tile.md): 带圆角底色的图标，用于应用图标和列表项。
+- [GlazeIcon (双色图标)](/llms/components/glaze-icon.md): 给 Kubai 图标配上 Glaze 的颜色和底色，用于卡片和功能入口。
+- [Textarea (多行输入框)](/llms/components/textarea.md): 多行文本输入框。
+- [SegmentedControl (分段选择)](/llms/components/segmented-control.md): 在几个选项里选一个的胶囊形切换器。
 
 ## Components — Forms & Inputs (表单与输入)
 
-- [Button (按钮)](/llms/components/button.md): 全圆胶囊按钮，提供 7 种语义与表面变体，独立使用时启用 0.97 按压缩放，作为浮层触发器时自动禁用缩放以防锚点抖动。
-- [Input (输入框)](/llms/components/input.md): 基于 Base UI Input 的 44px 全圆胶囊单行输入框，支持前后缀图标与柔灰/纯白两种表面。
-- [NumberField (数字步进框)](/llms/components/number-field.md): 支持键盘微调、拖动增减（Scrub）、范围限制与单位后缀的无障碍数值输入控件。
-- [OTPField (验证码输入框)](/llms/components/otp-field.md): 基于 Base UI v1.9 OTPField 构建的一次性密码/验证码分段输入框，支持自动跳格与粘贴填充。
-- [Checkbox (复选框)](/llms/components/checkbox.md): 支持选中、未选中与半选（indeterminate）状态，内置描述文案与按压反馈。
-- [CheckboxGroup (复选框组)](/llms/components/checkbox-group.md): 管理多组 Checkbox 共享选中值数组，支持全选联动（parent checkbox）。
-- [Radio (单选框)](/llms/components/radio.md): 配合 RadioGroup 使用的单项选择控件，带有清晰圆点指示与标签描述。
-- [RadioGroup (单选框组)](/llms/components/radio-group.md): 支持方向键漫游焦点的无障碍单选组容器。
-- [ThemeToggle (主题切换)](/llms/components/theme-toggle.md): 亮色 / 暗色 / 跟随系统主题切换控件，提供单键图标与三段胶囊两种形态；基于 useTheme 与 .dark 类，纯 CSS 变量切换、无闪烁。
-- [Switch (开关)](/llms/components/switch.md): 即时生效的胶囊开关控件，采用 200ms 纯 CSS 滑块过渡，支持 9 组色相自定义激活色。
-- [Slider (滑块)](/llms/components/slider.md): 单值与双端区间范围滑块，支持色相主题、步进与键盘精确微调。
-- [Toggle (切换按钮)](/llms/components/toggle.md): 带有按下（pressed）状态的双态胶囊按钮，适用于工具栏格式化、收藏、置顶等操作。
-- [ToggleGroup (切换按钮组)](/llms/components/toggle-group.md): 协调一组 Toggle 的单选或多选状态，内置柔灰胶囊轨道容器。
-- [Field (表单字段)](/llms/components/field.md): 自动关联 Label、Control、Description 与 Error 的无障碍表单字段容器。
-- [Fieldset (表单分组)](/llms/components/fieldset.md): 将相关表单字段归类到带标题（FieldsetLegend）的 18px 圆角区块内。
-- [Form (表单容器)](/llms/components/form.md): 基于 TanStack Form (@tanstack/react-form) 封装的类型安全表单容器与字段原语，内置同步/异步校验、服务端错误映射、细粒度状态订阅，无缝搭配 Input、Select、Textarea、Checkbox 等 Glaze 基础控件。
-- [Calendar (日历选择器)](/llms/components/calendar.md): 基于 react-day-picker v10 与 date-fns v4 封装的 Glaze 日历原语，内置中文（zh-CN）与周一首日、单选/多选/日期区间、多月并排、年月下拉快选、周数显示、9 组柔彩色相强调与自定义单元格扩展。
+- [Button (按钮)](/llms/components/button.md): 胶囊形按钮，7 种样式。
+- [Input (输入框)](/llms/components/input.md): 单行输入框，可带前后图标。
+- [NumberField (数字输入框)](/llms/components/number-field.md): 带加减按钮的数字输入框，可设范围和单位。
+- [OTPField (验证码输入框)](/llms/components/otp-field.md): 分格的验证码输入框，支持粘贴。
+- [Checkbox (复选框)](/llms/components/checkbox.md): 复选框，支持半选状态。
+- [CheckboxGroup (复选框组)](/llms/components/checkbox-group.md): 一组复选框，支持全选。
+- [Radio (单选框)](/llms/components/radio.md): 单选项，和 RadioGroup 一起用。
+- [RadioGroup (单选框组)](/llms/components/radio-group.md): 一组单选项。
+- [ThemeToggle (主题切换)](/llms/components/theme-toggle.md): 切换浅色、深色或跟随系统。
+- [Switch (开关)](/llms/components/switch.md): 开关，可换颜色。
+- [Slider (滑块)](/llms/components/slider.md): 单值或区间滑块。
+- [Toggle (切换按钮)](/llms/components/toggle.md): 可以按下保持的按钮，如加粗、收藏、置顶。
+- [ToggleGroup (切换按钮组)](/llms/components/toggle-group.md): 一组切换按钮，单选或多选。
+- [Field (表单字段)](/llms/components/field.md): 把标签、输入框、说明和错误提示组合在一起。
+- [Fieldset (表单分组)](/llms/components/fieldset.md): 带标题的一组表单字段。
+- [Form (表单)](/llms/components/form.md): 基于 TanStack Form 的表单，带校验和错误提示。
+- [Calendar (日历)](/llms/components/calendar.md): 日期选择日历，支持单选、多选和区间。
 
-## Components — Selection & Menus (选择与命令)
+## Components — Selection & Menus (选择与菜单)
 
-- [Select (下拉选择器)](/llms/components/select.md): 全圆胶囊触发器 + 20px 圆角浮层，支持选项分组、副标题说明与快速键盘检索。
-- [Combobox (可搜索组合框)](/llms/components/combobox.md): 支持实时过滤与自定义元信息的单选 Combobox 与多选胶囊标签 MultiCombobox。
-- [Autocomplete (自动补全输入)](/llms/components/autocomplete.md): 允许自由输入同时提供实时建议列表的命令/搜索自动补全控件。
-- [Command (命令面板)](/llms/components/command.md): 基于 cmdk 与 Base UI Dialog 封装的通用命令菜单与 ⌘K 搜索面板，支持模糊过滤、分组标题、快捷键提示、键盘导航与弹窗模式 CommandDialog。
-- [Menu (下拉菜单)](/llms/components/menu.md): 支持图标、快捷键提示、分组分隔线与危险操作高亮的命令菜单。通过 PopupTriggerScope 自动稳定触发按钮。
-- [ContextMenu (右键上下文菜单)](/llms/components/context-menu.md): 在指针右键位置弹出的操作菜单，支持图标、快捷键与危险操作着色。
-- [Menubar (应用菜单栏)](/llms/components/menubar.md): 桌面应用风格的顶部水平菜单栏，支持悬停无缝切换相邻下拉菜单。
-- [NavigationMenu (导航菜单)](/llms/components/navigation-menu.md): 带下拉图文面板的站点级水平导航菜单，支持平滑焦点移动与无障碍键盘导航。
+- [Select (下拉选择)](/llms/components/select.md): 下拉选择框，支持分组。
+- [Combobox (可搜索下拉)](/llms/components/combobox.md): 可以输入搜索的下拉选择，支持多选。
+- [Autocomplete (自动补全)](/llms/components/autocomplete.md): 输入时给出建议的输入框。
+- [Command (命令面板)](/llms/components/command.md): ⌘K 搜索与命令面板。
+- [Menu (下拉菜单)](/llms/components/menu.md): 点击按钮弹出的菜单。
+- [ContextMenu (右键菜单)](/llms/components/context-menu.md): 右键弹出的菜单。
+- [Menubar (菜单栏)](/llms/components/menubar.md): 桌面应用那样的顶部菜单栏。
+- [NavigationMenu (导航菜单)](/llms/components/navigation-menu.md): 带下拉面板的网站导航。
 
 ## Components — Overlays & Feedback (浮层与反馈)
 
-- [Dialog (模态对话框)](/llms/components/dialog.md): 28px 圆角模态对话框，采用 200ms 纯 CSS 进场与 150ms 退场，禁用昂贵 backdrop-blur 确保高刷流畅。
-- [AlertDialog (高风险确认框)](/llms/components/alert-dialog.md): 用于删除、重置等不可逆操作的强制确认对话框，禁用点击遮罩意外关闭。
-- [Drawer (抽屉面板)](/llms/components/drawer.md): 基于 Base UI v1.9 Drawer 的侧边/底部滑动抽屉，支持手势拖拽关闭与 300ms/220ms 分级节拍。
-- [Popover (气泡卡片)](/llms/components/popover.md): 点击触发的交互式浮层面板，可包含表单、筛选器与快捷操作。
-- [PreviewCard (悬停预览卡)](/llms/components/preview-card.md): 悬停链接或实体标识时展示的富媒体摘要卡片，内置防误触延迟与平滑进退场。
-- [Tooltip (文字提示)](/llms/components/tooltip.md): 轻量化深色浮层提示，配合 TooltipProvider 实现多提示间零延迟连续切换。
-- [Toast (3D 堆叠通知)](/llms/components/toast.md): 基于 Base UI Toast 引擎构建的 3D 层叠通知系统，支持 6 个停靠方位、锚定元素提示（Anchored Toasts）、悬停展开、全方向滑动关闭、重复触发缩放提醒、Promise 状态流转与跨模块全局通知。
-- [Progress (进度条)](/llms/components/progress.md): 支持常规线性进度条（Progress）与多段彩色占比进度条（SegmentedProgress）。
-- [Meter (语义计量条)](/llms/components/meter.md): 用于展示容量/配额/预算等区间占比，可按阈值自动切换正常/注意/异常语义颜色。
-- [Avatar (头像与头像组)](/llms/components/avatar.md): 支持图片加载降级文字缩写、9 组柔彩底色与叠放人数溢出提示的 AvatarGroup。
+- [Dialog (对话框)](/llms/components/dialog.md): 居中弹出的对话框。
+- [AlertDialog (确认对话框)](/llms/components/alert-dialog.md): 删除等不可撤销操作前的确认框，点击遮罩不会关闭。
+- [Drawer (抽屉)](/llms/components/drawer.md): 从侧边或底部滑出的面板。
+- [Popover (气泡卡片)](/llms/components/popover.md): 点击后弹出的小面板，可以放表单和操作。
+- [PreviewCard (悬停预览)](/llms/components/preview-card.md): 鼠标悬停在链接上时显示的预览卡片。
+- [Tooltip (文字提示)](/llms/components/tooltip.md): 鼠标悬停时显示的简短提示。
+- [Toast (通知)](/llms/components/toast.md): 屏幕角落弹出的通知，多条自动堆叠。
+- [Progress (进度条)](/llms/components/progress.md): 进度条，支持多段。
+- [Meter (计量条)](/llms/components/meter.md): 显示用量或配额，超过阈值自动变色。
+- [Avatar (头像)](/llms/components/avatar.md): 头像和头像组，图片加载失败时显示文字。
 
 ## Components — Navigation & Structure (导航与结构)
 
-- [Tabs (标签页)](/llms/components/tabs.md): 全圆胶囊标签页容器，内置纯 CSS 200ms 水平滑动背景指示器与完整键盘焦点管理。
-- [Accordion (手风琴折叠面板)](/llms/components/accordion.md): 18px 圆角折叠面板组，使用 Base UI --accordion-panel-height 变量驱动平滑高度展开。
-- [Collapsible (单块折叠区)](/llms/components/collapsible.md): 独立可控的展开/收起内容区域，内置平滑高度过渡与标题副文插槽。
-- [Toolbar (工具栏)](/llms/components/toolbar.md): 集成按钮、分组、分隔线与链接的胶囊操作工具栏，支持左右方向键漫游焦点。
-- [ScrollArea (自定义滚动区)](/llms/components/scroll-area.md): 跨平台一致的细胶囊悬浮滚动条容器，悬停或滚动时柔和显现。
-- [Separator (分隔线)](/llms/components/separator.md): 语义化水平或垂直分割线（role="separator"），支持常规与柔浅色调。
-- [DirectionProvider (阅读方向提供器)](/llms/components/direction-provider.md): 直接透传 Base UI DirectionProvider，为 LTR / RTL 国际化界面提供统一方向上下文。
-- [Table (语义表格)](/llms/components/table.md): 纯 HTML 语义表格标签与 Glaze 样式原语（Table / TableHeader / TableBody / TableFooter / TableRow / TableHead / TableCell / TableCaption），支持紧凑/标准/宽松密度上下文、表头吸顶、行选中态与等宽数字排版，零重依赖。
-- [DataTable (数据表格)](/llms/components/data-table.md): 基于 Table 语义原语与 TanStack Table v9 封装的完备数据表格组件，内置排序、全局搜索、分段筛选、多选批量操作、行展开、列显隐、密度切换与分页。
-- [Sidebar (应用侧边栏)](/llms/components/sidebar.md): 参考 shadcn/ui 架构并结合 Base UI 1.9 与 Glaze 视觉规范打造的可组合侧边栏系统，内置 floating / sidebar / inset 三种布局变体、图标栏收起浮层、多级树形折叠、⌘B 快捷键与移动端抽屉。
-- [Resizable (可调分栏面板)](/llms/components/resizable.md): 基于 react-resizable-panels v4 封装的可拖拽分栏布局原语，支持水平/垂直嵌套、line/pill/gap 三种分隔把手形态、面板折叠展开、吸附刻度、延迟预览线、命令式控制与布局持久化。
+- [Tabs (标签页)](/llms/components/tabs.md): 在几块内容之间切换的标签页。
+- [Accordion (折叠面板)](/llms/components/accordion.md): 一组可以展开收起的面板。
+- [Collapsible (折叠区)](/llms/components/collapsible.md): 单个可以展开收起的区域。
+- [Toolbar (工具栏)](/llms/components/toolbar.md): 一排按钮、分组和分隔线。
+- [ScrollArea (滚动区)](/llms/components/scroll-area.md): 带自定义滚动条的滚动容器。
+- [Separator (分隔线)](/llms/components/separator.md): 水平或垂直分隔线。
+- [DirectionProvider (文字方向)](/llms/components/direction-provider.md): 设置从左到右或从右到左（RTL）。
+- [Table (表格)](/llms/components/table.md): 基础表格，支持三种行高和表头吸顶。
+- [DataTable (数据表格)](/llms/components/data-table.md): 带排序、搜索、筛选、多选和分页的表格，基于 TanStack Table。
+- [Sidebar (侧边栏)](/llms/components/sidebar.md): 应用侧边栏，可收起成图标栏，手机上变成抽屉。
+- [Resizable (可调分栏)](/llms/components/resizable.md): 可以拖动调整大小的分栏布局。
 
-## Components — Charts & DataViz (数据可视化图表)
+## Components — Charts & DataViz (图表)
 
-- [Chart (图表主题与容器)](/llms/components/chart.md): Glaze 图表核心基础设施，自动读取父级 Tile 深浅背景色板，提供 ChartContainer、ChartTooltip、ChartLegend 与配色解析器。
-- [AreaChart (面积趋势图)](/llms/components/area-chart.md): 支持单/多序列渐变填充、堆叠模式、交互图例筛选与悬浮提示的面积图组件。
-- [LineChart (折线对比图)](/llms/components/line-chart.md): 支持实线/虚线、参考基线（referenceLine）、多曲线对比与平滑曲线插值。
-- [BarChart (柱状与条形图)](/llms/components/bar-chart.md): 支持竖向分组柱状、堆叠柱状与横向圆角条形排行的多功能 BarChart。
-- [PieChart (饼图与环形图)](/llms/components/pie-chart.md): 内置 PieChart 与中心指标卡槽 DonutChart，自动应用 Glaze 分类色板与悬停提示。
-- [RadarChart (多维雷达图)](/llms/components/radar-chart.md): 支持单/双方案对比的多边形或同心圆网格雷达评分图。
-- [RadialChart (径向环与仪表盘)](/llms/components/radial-chart.md): 包含多环径向进度 RadialChart 与半圆弧形仪表盘 GaugeChart。
-- [ScatterChart (散点与气泡图)](/llms/components/scatter-chart.md): 支持多分组 X/Y 坐标分布与 Z 轴气泡半径映射的散点图表。
-- [ComposedChart (双轴组合图表)](/llms/components/composed-chart.md): 在同一画布融合柱状、面积与折线并支持左右双 Y 轴的综合分析图表。
-- [SparkChart (嵌入式微图表)](/llms/components/spark-chart.md): 专为小格卡片设计的零轴线超轻微趋势图，支持 area / line / bar 三种形态。
+- [Chart (图表基础)](/llms/components/chart.md): 图表容器、提示框和图例，颜色跟随所在卡片。
+- [AreaChart (面积图)](/llms/components/area-chart.md): 面积图，支持多序列和堆叠。
+- [LineChart (折线图)](/llms/components/line-chart.md): 折线图，支持多条线和参考线。
+- [BarChart (柱状图)](/llms/components/bar-chart.md): 柱状图和条形图，支持分组与堆叠。
+- [PieChart (饼图)](/llms/components/pie-chart.md): 饼图和环形图。
+- [RadarChart (雷达图)](/llms/components/radar-chart.md): 雷达图，可以对比两组数据。
+- [RadialChart (环形进度与仪表盘)](/llms/components/radial-chart.md): 多环进度图和半圆仪表盘。
+- [ScatterChart (散点图)](/llms/components/scatter-chart.md): 散点图和气泡图。
+- [ComposedChart (组合图)](/llms/components/composed-chart.md): 柱、线、面积混合的图表，支持双 Y 轴。
+- [SparkChart (迷你图)](/llms/components/spark-chart.md): 放在卡片里的迷你趋势图，没有坐标轴。
 
-## Components — AI Elements (AI 智能体元素)
+## Components — AI Elements (AI 对话)
 
-- [Conversation (AI 对话流与消息)](/llms/components/conversation.md): 支持自动贴底滚动、回到底部悬浮胶囊、角色消息气泡、多版本分支切换与一键复制/点赞操作栏的 AI 对话原语。
-- [PromptInput (智能体提示词输入)](/llms/components/prompt-input.md): 支持多行自适应增高、附件胶囊、深度思考/联网开关、Enter 发送与流式停止按钮的 AI 提示词编排器。
-- [Reasoning (深度推理折叠块)](/llms/components/reasoning.md): 基于 Base UI Collapsible 的流式思维过程组件，支持流式扫光标题、耗时统计、流式自动展开与完成后平滑折叠。
-- [ChainOfThought (思维链执行轨迹)](/llms/components/chain-of-thought.md): 参考 shadcn Trace / Chain of Thought 模式，将多步智能体检索、分析与工具步骤折叠为摘要行并展开为时间线。
-- [ToolCall (工具调用追踪器)](/llms/components/tool-call.md): 展示智能体工具调用全生命周期（参数流式生成、执行中、待审批、成功返回、异常报错），支持展开审查入参与输出。
-- [AiPlan (智能体执行计划)](/llms/components/ai-plan.md): 可视化展示 Agent 拆解的多阶段任务路线图、完成计数、线性进度条与各步骤执行状态。
-- [AiConfirmation (人工审批确认面板)](/llms/components/ai-confirmation.md): Human-in-the-loop 敏感操作审批面板，支持低/中/高风险色板映射、待执行命令预览与批准/拒绝状态流转。
-- [AiSources (引用来源与行内溯源)](/llms/components/ai-sources.md): 提供可折叠的 RAG / 联网参考来源列表与基于 Base UI PreviewCard 的悬停行内角标引用 InlineCitation。
-- [AiCodeBlock (AI 代码块与实时终端)](/llms/components/ai-code-block.md): 专为智能体输出设计的代码块（支持亮/暗双面、行号、Diff 增删高亮、自动换行与复制）及深色墨色实时终端 AiTerminal。
-- [AiSuggestions (快捷提示与任务队列)](/llms/components/ai-suggestions.md): 包含可换行/横滑的快捷提问建议胶囊 AiSuggestions，以及按待执行与已完成分组的实时 Agent 队列 AiQueue。
-- [AiContextMeter (上下文用量与模型选择器)](/llms/components/ai-context-meter.md): 基于 Base UI Popover 的上下文 Token 环形仪表与分段构成面板 AiContextMeter，以及带厂商/能力标签的模型选择器 AiModelSelector。
-- [AiArtifact (产物预览、文件树与检查点)](/llms/components/ai-artifact.md): 提供预览/源码双态切换的 AI 产物面板 AiArtifact、带 A/M/D 变更标记的目录树 AiFileTree 与对话回溯节点 AiCheckpoint。
+- [Conversation (对话)](/llms/components/conversation.md): AI 对话的消息列表和气泡。
+- [PromptInput (提示词输入框)](/llms/components/prompt-input.md): AI 对话的输入框，支持附件、发送和停止。
+- [Reasoning (推理过程)](/llms/components/reasoning.md): 可折叠的 AI 思考过程。
+- [ChainOfThought (思考步骤)](/llms/components/chain-of-thought.md): 把 AI 的多步检索和分析显示成时间线。
+- [ToolCall (工具调用)](/llms/components/tool-call.md): 显示一次工具调用的状态、参数和结果。
+- [AiPlan (执行计划)](/llms/components/ai-plan.md): AI 拆出的任务步骤和进度。
+- [AiConfirmation (操作确认)](/llms/components/ai-confirmation.md): AI 执行敏感操作前，请人批准或拒绝。
+- [AiSources (引用来源)](/llms/components/ai-sources.md): AI 回答的参考来源列表和行内角标。
+- [AiCodeBlock (代码块与终端)](/llms/components/ai-code-block.md): AI 输出的代码块（支持 Diff）和终端。
+- [AiSuggestions (建议与任务队列)](/llms/components/ai-suggestions.md): 快捷提问建议和任务队列。
+- [AiContextMeter (上下文用量与模型选择)](/llms/components/ai-context-meter.md): Token 用量指示和模型选择器。
+- [AiArtifact (产物预览)](/llms/components/ai-artifact.md): AI 生成内容的预览面板、文件树和检查点。
 
-## Components — Topology & Architecture (网络与架构拓扑)
+## Components — Topology & Architecture (拓扑图)
 
-- [TopologyCanvas (拓扑观测画布)](/llms/components/topology-canvas.md): 基于 @xyflow/react 与 elkjs (Eclipse Layout Kernel) 封装的 Glaze 拓扑可视化画布，内置无重叠分组自动布局、无描边主题、点击上下游链路追踪高亮、搜索/状态过滤与故障推演状态覆写。
-- [TopologyNode (网络与架构节点)](/llms/components/topology-node.md): 通用云服务与网络设备节点，内置 18 种架构/设备图标、实时状态呼吸点、遥测指标栏、色调与紧凑/详细双密度模式。
-- [TopologyGroup (逻辑与物理分组容器)](/llms/components/topology-group.md): 用于表达 VPC、可用区 AZ、子网、K8s 集群、VLAN 与机柜边界的柔彩浅底分组容器，自带区域健康汇总胶囊。
-- [TopologyEdge (流量动效拓扑连线)](/llms/components/topology-edge.md): 支持正交折线与贝塞尔曲线的观测连线，内置状态着色、CSS 实时流量脉冲动画、冗余备线虚线及可点击的中点指标胶囊。
-- [TopologyControls (拓扑工具栏、图例与缩略图)](/llms/components/topology-controls.md): 包含全圆胶囊悬浮工具栏 TopologyToolbar（搜索、状态过滤、横纵切换、流量动效、缩放居中）、状态图例 TopologyLegend 与 Glaze 配色缩略图 TopologyMinimap。
-- [TopologyInspector (节点与链路详情检查器)](/llms/components/topology-inspector.md): 右侧悬浮观测检查器，统一支持节点、分组与链路详情查看，集成实时指标卡、SparkChart 趋势、上下游跳转列表、最近告警事件与故障注入演练按钮。
+- [TopologyCanvas (拓扑画布)](/llms/components/topology-canvas.md): 可缩放拖动的拓扑图，自动布局，点击高亮上下游。
+- [TopologyNode (拓扑节点)](/llms/components/topology-node.md): 服务器、数据库、网络设备等节点。
+- [TopologyGroup (拓扑分组)](/llms/components/topology-group.md): 把节点框成一组，如 VPC、可用区、机柜。
+- [TopologyEdge (拓扑连线)](/llms/components/topology-edge.md): 节点之间的连线，可显示状态和流量动画。
+- [TopologyControls (拓扑工具栏)](/llms/components/topology-controls.md): 拓扑图的工具栏、图例和缩略图。
+- [TopologyInspector (拓扑详情面板)](/llms/components/topology-inspector.md): 点击节点或连线后显示的详情面板。

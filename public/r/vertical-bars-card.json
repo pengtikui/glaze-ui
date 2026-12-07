@@ -2,8 +2,8 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "vertical-bars-card",
   "type": "registry:component",
-  "title": "T3 竖柱趋势竖卡 (VerticalBarsCard)",
-  "description": "竖柱趋势竖卡（T3 · 尺寸 T）— 大数字 · 多月竖柱",
+  "title": "T3 柱状趋势 (VerticalBarsCard)",
+  "description": "柱状趋势（T3 · 尺寸 T）— 大数字 · 多月竖柱",
   "registryDependencies": [
     "@glaze/bar-chart",
     "@glaze/style",

@@ -2,8 +2,8 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "ai-agent-status-card",
   "type": "registry:component",
-  "title": "S32 智能体运行状态小卡 (AiAgentStatusCard)",
-  "description": "智能体运行状态小卡（S32 · 尺寸 S）— 模型标识 · 呼吸状态点 · 子智能体数",
+  "title": "S32 AI 运行状态 (AiAgentStatusCard)",
+  "description": "AI 运行状态（S32 · 尺寸 S）— 模型标识 · 状态点 · 子智能体数",
   "dependencies": [
     "@phosphor-icons/react"
   ],

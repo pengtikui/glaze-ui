@@ -13,8 +13,8 @@ export interface AiPlanQueueCardProps {
 }
 
 export function AiPlanQueueCard({
-  planTitle = '发布自动化迁移计划',
-  planDescription = 'Agent 自动拆解 · 实时追踪进度',
+  planTitle = '发布流程迁移',
+  planDescription,
   steps,
   queueItems = [],
   hue = 'periwinkle',
@@ -46,7 +46,7 @@ export function AiPlanQueueCard({
         </AiPlanContent>
       </AiPlan>
 
-      {queueItems.length > 0 && <AiQueue items={queueItems} title="后续排队任务" />}
+      {queueItems.length > 0 && <AiQueue items={queueItems} title="排队中" />}
     </Tile>
   )
 }

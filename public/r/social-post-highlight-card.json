@@ -2,8 +2,8 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "social-post-highlight-card",
   "type": "registry:component",
-  "title": "W35 置顶动态精选横卡 (SocialPostHighlightCard)",
-  "description": "置顶动态精选横卡（W35 · 尺寸 W）— 平台账号 · 置顶推文正文 · 交互点赞与互动数",
+  "title": "W35 置顶动态 (SocialPostHighlightCard)",
+  "description": "置顶动态（W35 · 尺寸 W）— 平台账号 · 置顶推文正文 · 交互点赞与互动数",
   "dependencies": [
     "@phosphor-icons/react"
   ],

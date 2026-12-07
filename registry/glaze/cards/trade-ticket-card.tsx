@@ -191,7 +191,7 @@ export function TradeTicketCard({
               className="text-[12px] font-semibold"
               style={{ color: theme.soft }}
             >
-              {type === 'market' ? '委托价格（按市价成交）' : '委托价格'}
+              委托价格
             </label>
             <NumberField
               id={priceId}

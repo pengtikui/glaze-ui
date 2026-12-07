@@ -104,7 +104,7 @@ export function ApiReference({ component }: ApiReferenceProps) {
             </div>
           ) : (
             <div className="rounded-[16px] bg-glaze-n0 px-4 py-3 text-[13px] text-glaze-n600">
-              透传底层 Base UI / HTML 属性
+              属性与 Base UI / HTML 一致
               {baseUiUrl && (
                 <>
                   {' · '}

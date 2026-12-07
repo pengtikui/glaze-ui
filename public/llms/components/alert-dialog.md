@@ -1,6 +1,6 @@
-# AlertDialog (高风险确认框)
+# AlertDialog (确认对话框)
 
-> 用于删除、重置等不可逆操作的强制确认对话框，禁用点击遮罩意外关闭。
+> 删除等不可撤销操作前的确认框，点击遮罩不会关闭。
 
 ## Installation (shadcn CLI)
 
@@ -26,7 +26,7 @@ npx shadcn@latest add @glaze/alert-dialog
 | `onOpenChange?` | `(open: boolean) => void` | — | — |
 | `title` | `string` | — | — |
 | `description` | `string` | — | — |
-| `confirmLabel?` | `string` | `'确认执行'` | — |
+| `confirmLabel?` | `string` | `'确认'` | — |
 | `cancelLabel?` | `string` | `'取消'` | — |
 | `danger?` | `boolean` | `true` | — |
 | `onConfirm?` | `() => void` | — | — |
@@ -69,7 +69,7 @@ export function AlertDialog({
   onOpenChange,
   title,
   description,
-  confirmLabel = '确认执行',
+  confirmLabel = '确认',
   cancelLabel = '取消',
   danger = true,
   onConfirm,

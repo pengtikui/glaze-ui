@@ -71,16 +71,11 @@ export function DateRangeCard({
       </div>
 
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <div className="flex flex-col gap-0.5">
-          <span className="font-glaze-display text-[22px] leading-tight font-extrabold tabular-nums">
-            {range?.from ? format(range.from, 'yyyy/MM/dd') : '选择起始日期'}
-            {' — '}
-            {range?.to ? format(range.to, 'MM/dd') : '待定'}
-          </span>
-          <span className="text-[12px]" style={{ color: theme.soft }}>
-            支持跨月区间选择与快捷周期切换
-          </span>
-        </div>
+        <span className="font-glaze-display text-[22px] leading-tight font-extrabold tabular-nums">
+          {range?.from ? format(range.from, 'yyyy/MM/dd') : '开始日期'}
+          {' — '}
+          {range?.to ? format(range.to, 'MM/dd') : '结束日期'}
+        </span>
 
         <Popover
           trigger={

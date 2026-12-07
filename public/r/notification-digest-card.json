@@ -2,8 +2,8 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "notification-digest-card",
   "type": "registry:component",
-  "title": "W24 消息摘要通知卡 (NotificationDigestCard)",
-  "description": "消息摘要通知卡（W24 · 尺寸 W）— 未读数 · 分类标签 · 最新预览",
+  "title": "W24 消息摘要 (NotificationDigestCard)",
+  "description": "消息摘要（W24 · 尺寸 W）— 未读数 · 分类标签 · 最新预览",
   "dependencies": [
     "@phosphor-icons/react"
   ],

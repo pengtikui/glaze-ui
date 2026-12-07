@@ -1,6 +1,6 @@
-# Drawer (抽屉面板)
+# Drawer (抽屉)
 
-> 基于 Base UI v1.9 Drawer 的侧边/底部滑动抽屉，支持手势拖拽关闭与 300ms/220ms 分级节拍。
+> 从侧边或底部滑出的面板。
 
 ## Installation (shadcn CLI)
 
@@ -110,7 +110,7 @@ export function Drawer({
                 )}
               </div>
               <BaseDrawer.Close
-                aria-label="关闭抽屉"
+                aria-label="关闭"
                 className={cn(
                   'inline-flex h-8 w-8 shrink-0 cursor-pointer items-center justify-center rounded-full bg-glaze-n50 text-glaze-n700 hover:bg-glaze-n100 hover:text-glaze-n900',
                   PRESS_CLASS,

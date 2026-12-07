@@ -22,7 +22,7 @@ export function Autocomplete({
   items,
   value,
   onValueChange,
-  placeholder = '输入关键字自动补全…',
+  placeholder = '输入关键字…',
   surface = 'soft',
   className,
 }: AutocompleteProps) {
@@ -53,7 +53,7 @@ export function Autocomplete({
             )}
           >
             <BaseAutocomplete.Empty className="px-3 py-4 text-center text-[13px] text-glaze-n500 empty:hidden">
-              无匹配建议
+              没有匹配的结果
             </BaseAutocomplete.Empty>
             <BaseAutocomplete.List className="max-h-55 overflow-y-auto">
               {(item: string) => (

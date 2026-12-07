@@ -37,7 +37,7 @@ export interface SocialHubBannerCardProps {
   avatarSrc?: string
   /** 头像缩写 */
   initials: string
-  /** 头像色相 */
+  /** 头像颜色 */
   avatarHue?: Hue
   /** 是否认证 */
   verified?: boolean
@@ -70,9 +70,9 @@ export interface SocialHubBannerCardProps {
 }
 
 const FILTER_LABELS: Record<'all' | SocialPlatformCategory, string> = {
-  all: '全部平台',
-  china: '国内平台',
-  global: '国际社交',
+  all: '全部',
+  china: '国内',
+  global: '海外',
   dev: '开发与设计',
   media: '影音与播客',
   creator: '专栏与主页',
@@ -89,7 +89,7 @@ export function SocialHubBannerCard({
   location,
   tags = [],
   status = 'normal',
-  statusLabel = '在线创作中',
+  statusLabel = '在线',
   totalAudience,
   audienceDelta,
   profileUrl,
@@ -196,7 +196,7 @@ export function SocialHubBannerCard({
             style={{ backgroundColor: surfaceBg }}
           >
             <span className="text-[11.5px] font-semibold" style={{ color: theme.soft }}>
-              全网触达
+              全网粉丝
             </span>
             <span className="font-glaze-display text-[24px] leading-none font-extrabold tabular-nums">
               {totalAudience}
@@ -226,7 +226,7 @@ export function SocialHubBannerCard({
               }}
             >
               {followingAll ? <Check size={14} weight="bold" /> : <Plus size={14} weight="bold" />}
-              <span>{followingAll ? '已全网关注' : '一键关注'}</span>
+              <span>{followingAll ? '已关注' : '全部关注'}</span>
             </button>
 
             <button
@@ -236,7 +236,7 @@ export function SocialHubBannerCard({
               style={{ backgroundColor: surfaceBg, color: theme.ink }}
             >
               {copied ? <Check size={14} weight="bold" /> : <LinkSimple size={14} weight="bold" />}
-              <span>{copied ? '已复制链接' : '分享主页'}</span>
+              <span>{copied ? '已复制' : '分享'}</span>
             </button>
           </div>
         </div>

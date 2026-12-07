@@ -92,10 +92,10 @@ export function ReasoningTrigger({ title, className }: ReasoningTriggerProps) {
   const palette = HUE_PALETTES[hue]
 
   const defaultLabel = isStreaming
-    ? '正在深度思考…'
+    ? '思考中…'
     : duration !== undefined
       ? `已思考 ${duration.toFixed(duration % 1 === 0 ? 0 : 1)} 秒`
-      : '查看推理过程'
+      : '推理过程'
 
   return (
     <BaseCollapsible.Trigger

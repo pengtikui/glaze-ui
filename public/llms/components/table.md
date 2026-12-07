@@ -1,6 +1,6 @@
-# Table (语义表格)
+# Table (表格)
 
-> 纯 HTML 语义表格标签与 Glaze 样式原语（Table / TableHeader / TableBody / TableFooter / TableRow / TableHead / TableCell / TableCaption），支持紧凑/标准/宽松密度上下文、表头吸顶、行选中态与等宽数字排版，零重依赖。
+> 基础表格，支持三种行高和表头吸顶。
 
 ## Installation (shadcn CLI)
 

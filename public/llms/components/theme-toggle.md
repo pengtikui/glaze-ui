@@ -1,6 +1,6 @@
 # ThemeToggle (主题切换)
 
-> 亮色 / 暗色 / 跟随系统主题切换控件，提供单键图标与三段胶囊两种形态；基于 useTheme 与 .dark 类，纯 CSS 变量切换、无闪烁。
+> 切换浅色、深色或跟随系统。
 
 ## Installation (shadcn CLI)
 

@@ -1,6 +1,6 @@
-# PieChart (饼图与环形图)
+# PieChart (饼图)
 
-> 内置 PieChart 与中心指标卡槽 DonutChart，自动应用 Glaze 分类色板与悬停提示。
+> 饼图和环形图。
 
 ## Installation (shadcn CLI)
 

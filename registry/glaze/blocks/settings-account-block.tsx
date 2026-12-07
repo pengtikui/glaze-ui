@@ -32,11 +32,11 @@ export function SettingsAccountBlock() {
       displayName: '林知夏',
       email: 'lin@glaze.design',
       timezone: 'Asia/Shanghai',
-      bio: '设计系统工程师，专注无障碍交互与高性能微动效。',
+      bio: '前端工程师，负责订单与结算。',
     },
     onSubmit: async ({ value }) => {
       toast({
-        title: '个人资料已保存',
+        title: '资料已保存',
         description: `${value.displayName} · ${value.timezone}`,
         status: 'normal',
       })
@@ -48,26 +48,21 @@ export function SettingsAccountBlock() {
       <div className="flex flex-wrap items-center justify-between gap-4">
         <div className="flex items-center gap-3.5">
           <Avatar fallback="林" hue="periwinkle" size="lg" />
-          <div>
-            <h2 className="m-0 font-glaze-display text-[22px] font-extrabold text-glaze-sky-900">
-              账户与安全设置
-            </h2>
-            <p className="m-0 mt-0.5 text-[13px] text-glaze-n600">
-              管理个人档案、双重验证 (MFA) 与消息通知偏好
-            </p>
-          </div>
+          <h2 className="m-0 font-glaze-display text-[22px] font-extrabold text-glaze-sky-900">
+            账户设置
+          </h2>
         </div>
         <StatusPill
           status={mfaEnabled ? 'normal' : 'warning'}
-          label={mfaEnabled ? 'MFA 已保护' : '建议开启 MFA'}
+          label={mfaEnabled ? '两步验证已开启' : '未开启两步验证'}
         />
       </div>
 
       <Tabs defaultValue="profile">
         <TabsList>
           <TabsTrigger value="profile">个人资料</TabsTrigger>
-          <TabsTrigger value="security">安全与 MFA</TabsTrigger>
-          <TabsTrigger value="notifications">通知偏好</TabsTrigger>
+          <TabsTrigger value="security">安全</TabsTrigger>
+          <TabsTrigger value="notifications">通知</TabsTrigger>
         </TabsList>
 
         <TabsContent value="profile" className="pt-4">
@@ -76,12 +71,12 @@ export function SettingsAccountBlock() {
               <profileForm.Field
                 name="displayName"
                 validators={{
-                  onChange: ({ value }) => (!value.trim() ? '请填写显示名称' : undefined),
+                  onChange: ({ value }) => (!value.trim() ? '请填写姓名' : undefined),
                 }}
               >
                 {(field) => (
                   <FormItem field={field}>
-                    <FormLabel required>显示名称</FormLabel>
+                    <FormLabel required>姓名</FormLabel>
                     <FormControl>
                       <Input
                         value={field.state.value}
@@ -97,7 +92,7 @@ export function SettingsAccountBlock() {
               <profileForm.Field name="timezone">
                 {(field) => (
                   <FormItem field={field}>
-                    <FormLabel>默认时区</FormLabel>
+                    <FormLabel>时区</FormLabel>
                     <FormControl>
                       <Select
                         value={field.state.value}
@@ -117,7 +112,7 @@ export function SettingsAccountBlock() {
             <profileForm.Field name="bio">
               {(field) => (
                 <FormItem field={field}>
-                  <FormLabel>个人简介</FormLabel>
+                  <FormLabel>简介</FormLabel>
                   <FormControl>
                     <Textarea
                       rows={3}
@@ -130,7 +125,7 @@ export function SettingsAccountBlock() {
             </profileForm.Field>
 
             <div className="flex justify-end">
-              <FormSubmit variant="primary">保存更改</FormSubmit>
+              <FormSubmit variant="primary">保存</FormSubmit>
             </div>
           </Form>
         </TabsContent>
@@ -139,16 +134,16 @@ export function SettingsAccountBlock() {
           <div className="flex flex-col gap-3 rounded-inner bg-glaze-n25 p-5">
             <div className="flex items-center justify-between gap-2">
               <span className="font-glaze-display text-[16px] font-extrabold text-glaze-n900">
-                绑定 TOTP 验证器
+                两步验证
               </span>
               <StatusPill
                 status={mfaEnabled ? 'normal' : 'info'}
-                label={mfaEnabled ? '已启用' : '未启用'}
+                label={mfaEnabled ? '已开启' : '未开启'}
                 size="sm"
               />
             </div>
             <p className="m-0 text-[13px] text-glaze-n700">
-              输入验证器应用显示的 6 位口令完成二次验证绑定（演示任意 6 位数字即可）。
+              验证器 App 中的 6 位验证码
             </p>
             <div className="flex flex-wrap items-center gap-3 pt-1">
               <OTPField surface="white" value={mfaCode} onValueChange={setMfaCode} />
@@ -159,10 +154,10 @@ export function SettingsAccountBlock() {
                 onClick={() => {
                   setMfaEnabled(true)
                   setMfaCode('')
-                  toast({ title: '双重验证已启用', status: 'normal' })
+                  toast({ title: '两步验证已开启', status: 'normal' })
                 }}
               >
-                确认绑定
+                开启
               </Button>
             </div>
           </div>
@@ -170,10 +165,10 @@ export function SettingsAccountBlock() {
           <div className="flex flex-wrap items-center justify-between gap-3 rounded-inner bg-glaze-coral-50 p-5">
             <div>
               <div className="font-glaze-display text-[15px] font-extrabold text-glaze-coral-700">
-                危险区域 · 吊销所有活跃会话
+                其他设备
               </div>
               <div className="mt-0.5 text-[12.5px] text-glaze-coral-700/80">
-                立即强制所有设备下线并重新进行身份认证。
+                4 台设备已登录
               </div>
             </div>
             <Button variant="danger" size="sm" onClick={() => setDangerOpen(true)}>
@@ -185,13 +180,13 @@ export function SettingsAccountBlock() {
         <TabsContent value="notifications" className="pt-4">
           <QuickSettingsCard
             tone="sky"
-            title="消息通道偏好"
+            title="通知方式"
             className="min-h-0"
             settings={[
-              { id: 'n1', label: '生产告警短信通知', desc: 'P0/P1 告警即时触达手机', defaultChecked: true, hue: 'coral' },
-              { id: 'n2', label: '每周经营汇总邮件', desc: '每周一 09:00 推送周报', defaultChecked: true, hue: 'periwinkle' },
-              { id: 'n3', label: '安全登录与异地提醒', desc: '新设备登录时发送邮件校验', defaultChecked: true, hue: 'mint' },
-              { id: 'n4', label: '产品更新与变更日志', desc: '新组件与版本发布提醒', defaultChecked: false, hue: 'sky' },
+              { id: 'n1', label: '告警短信', desc: 'P0 / P1 告警', defaultChecked: true, hue: 'coral' },
+              { id: 'n2', label: '经营周报邮件', desc: '每周一 09:00', defaultChecked: true, hue: 'periwinkle' },
+              { id: 'n3', label: '新设备登录提醒', desc: '邮件', defaultChecked: true, hue: 'mint' },
+              { id: 'n4', label: '产品更新', desc: '新版本发布时', defaultChecked: false, hue: 'sky' },
             ]}
           />
         </TabsContent>
@@ -200,14 +195,14 @@ export function SettingsAccountBlock() {
       <AlertDialog
         open={dangerOpen}
         onOpenChange={setDangerOpen}
-        title="强制吊销所有设备会话？"
-        description="除当前浏览器外，所有手机与桌面客户端均需重新登录。"
-        confirmLabel="确认全部下线"
+        title="让其他设备全部下线？"
+        description="这些设备需要重新登录。"
+        confirmLabel="全部下线"
         cancelLabel="取消"
         danger
         onConfirm={() => {
           setDangerOpen(false)
-          toast({ title: '已吊销 4 个历史会话', status: 'warning' })
+          toast({ title: '4 台设备已下线', status: 'warning' })
         }}
       />
     </Tile>

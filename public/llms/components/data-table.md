@@ -1,6 +1,6 @@
 # DataTable (数据表格)
 
-> 基于 Table 语义原语与 TanStack Table v9 封装的完备数据表格组件，内置排序、全局搜索、分段筛选、多选批量操作、行展开、列显隐、密度切换与分页。
+> 带排序、搜索、筛选、多选和分页的表格，基于 TanStack Table。
 
 ## Installation (shadcn CLI)
 
@@ -36,7 +36,7 @@ Inherits standard Base UI / HTML element props.
 | `onDensityChange?` | `(density: TableDensity) => void` | — | Callback when density is changed via the toolbar button |
 | `enableDensityToggle?` | `boolean` | `false` | Show interactive density toggle button in toolbar |
 | `searchable?` | `boolean` | `true` | Enable global keyword search input |
-| `searchPlaceholder?` | `string` | `'搜索关键字…'` | Placeholder text for global search input |
+| `searchPlaceholder?` | `string` | `'搜索…'` | Placeholder text for global search input |
 | `facetFilter?` | `DataTableFacetFilter` | — | Quick segmented filter bound to a specific column |
 | `enableSorting?` | `boolean` | `true` | Enable sorting on sortable columns (default: true) |
 | `initialSorting?` | `SortingState` | `[]` | Initial sorting state |
@@ -56,8 +56,8 @@ Inherits standard Base UI / HTML element props.
 | `loading?` | `boolean` | `false` | Loading skeleton state |
 | `onRowClick?` | `(row: TData) => void` | — | Row click handler (ignored when clicking interactive controls inside a row) |
 | `toolbarActions?` | `React.ReactNode` | — | Extra action buttons placed on the right side of the toolbar |
-| `emptyTitle?` | `string` | `'暂无匹配数据'` | Empty state heading |
-| `emptyDescription?` | `string` | `'尝试调整搜索关键字或筛选条件后再查看。'` | Empty state description |
+| `emptyTitle?` | `string` | `'没有匹配的数据'` | Empty state heading |
+| `emptyDescription?` | `string` | `'换个关键字或筛选条件试试'` | Empty state description |
 | `emptyAction?` | `React.ReactNode` | — | Custom empty state action |
 | `minTableWidth?` | `number \| string` | `680` | Minimum table width before horizontal scroll activates |
 | `className?` | `string` | — | Extra container classes |
@@ -369,7 +369,7 @@ export function DataTable<TData extends RowData>({
   onDensityChange,
   enableDensityToggle = false,
   searchable = true,
-  searchPlaceholder = '搜索关键字…',
+  searchPlaceholder = '搜索…',
   facetFilter,
   enableSorting = true,
   initialSorting = [],
@@ -389,8 +389,8 @@ export function DataTable<TData extends RowData>({
   loading = false,
   onRowClick,
   toolbarActions,
-  emptyTitle = '暂无匹配数据',
-  emptyDescription = '尝试调整搜索关键字或筛选条件后再查看。',
+  emptyTitle = '没有匹配的数据',
+  emptyDescription = '换个关键字或筛选条件试试',
   emptyAction,
   minTableWidth = 680,
   className,
@@ -684,8 +684,7 @@ export function DataTable<TData extends RowData>({
               <Popover
                 side="bottom"
                 align="end"
-                title="显示列配置"
-                description="勾选要在表格中展示的数据列"
+                title="显示的列"
                 className="w-60 p-4"
                 trigger={
                   <Button type="button" variant="secondary" size="sm">
@@ -719,7 +718,7 @@ export function DataTable<TData extends RowData>({
                         onClick={() => table.resetColumnVisibility()}
                         className="cursor-pointer text-[12px] font-semibold text-glaze-periwinkle-700 hover:underline"
                       >
-                        恢复显示全部列
+                        显示全部列
                       </button>
                     </div>
                   )}
@@ -738,7 +737,7 @@ export function DataTable<TData extends RowData>({
               {selectedCount}
             </span>
             <span className="text-[13px] font-bold text-glaze-periwinkle-900">
-              已选中 {selectedCount} 条记录
+              已选 {selectedCount} 条
             </span>
           </div>
           <div className="flex flex-wrap items-center gap-2">
@@ -850,7 +849,7 @@ export function DataTable<TData extends RowData>({
                   <div className="mt-1 flex items-center gap-2">
                     {hasActiveFilters && (
                       <Button type="button" size="sm" variant="soft" hue="periwinkle" onClick={clearFilters}>
-                        清空筛选条件
+                        重置筛选
                       </Button>
                     )}
                     {emptyAction}

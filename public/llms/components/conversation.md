@@ -1,6 +1,6 @@
-# Conversation (AI 对话流与消息)
+# Conversation (对话)
 
-> 支持自动贴底滚动、回到底部悬浮胶囊、角色消息气泡、多版本分支切换与一键复制/点赞操作栏的 AI 对话原语。
+> AI 对话的消息列表和气泡。
 
 ## Installation (shadcn CLI)
 
@@ -41,8 +41,8 @@ Extends: `Omit<React.HTMLAttributes<HTMLDivElement>, 'title'>`
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
 | `icon?` | `React.ReactNode` | — | — |
-| `title?` | `React.ReactNode` | `'开始一段新对话'` | — |
-| `description?` | `React.ReactNode` | `'输入问题、粘贴代码或从下方快捷提示开始协作。'` | — |
+| `title?` | `React.ReactNode` | `'开始新对话'` | — |
+| `description?` | `React.ReactNode` | — | — |
 | `hue?` | `Hue` | `'periwinkle'` | — |
 
 ### ConversationScrollButton
@@ -252,8 +252,8 @@ export interface ConversationEmptyStateProps extends Omit<React.HTMLAttributes<H
 
 export function ConversationEmptyState({
   icon,
-  title = '开始一段新对话',
-  description = '输入问题、粘贴代码或从下方快捷提示开始协作。',
+  title = '开始新对话',
+  description,
   hue = 'periwinkle',
   className,
   children,
@@ -306,7 +306,7 @@ export function ConversationScrollButton({
   return (
     <button
       type="button"
-      aria-label="滚动至最新消息"
+      aria-label="回到底部"
       onClick={(e) => {
         ctx?.scrollToBottom('smooth')
         onClick?.(e)
@@ -538,7 +538,7 @@ export function MessageQuickToolbar({
         <ThumbsUp size={13} weight={feedback === 'up' ? 'fill' : 'regular'} />
       </MessageAction>
       <MessageAction
-        label="需改进"
+        label="没帮助"
         active={feedback === 'down'}
         onClick={() => toggleFeedback('down')}
       >

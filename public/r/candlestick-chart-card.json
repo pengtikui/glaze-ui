@@ -2,8 +2,8 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "candlestick-chart-card",
   "type": "registry:component",
-  "title": "L24 K 线行情卡 (CandlestickChartCard)",
-  "description": "K 线行情卡（L24 · 尺寸 L）— 周期分段切换 · 开/高/低/量 · 蜡烛图 + MA5 + 成交量条 · 悬停十字线",
+  "title": "L24 K 线 (CandlestickChartCard)",
+  "description": "K 线（L24 · 尺寸 L）— 周期分段切换 · 开/高/低/量 · 蜡烛图 + MA5 + 成交量条 · 悬停十字线",
   "registryDependencies": [
     "@glaze/segmented-control",
     "@glaze/style",

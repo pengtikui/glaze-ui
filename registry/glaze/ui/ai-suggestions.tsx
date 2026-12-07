@@ -92,7 +92,7 @@ export interface AiQueueProps extends React.HTMLAttributes<HTMLDivElement> {
 
 export function AiQueue({
   items,
-  title = 'Agent 任务队列',
+  title = '任务队列',
   showCompleted = true,
   className,
   ...props

@@ -16,7 +16,7 @@ export function HabitTrackerCard({
       <div className="flex items-center justify-between">
         <span className="font-glaze-display text-[17px] font-extrabold">{title}</span>
         <span className="text-[11px] font-semibold" style={{ color: theme.soft }}>
-          本周 7 天
+          本周
         </span>
       </div>
       <div className="flex flex-1 flex-col justify-between gap-3">

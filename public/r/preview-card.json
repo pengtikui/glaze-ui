@@ -2,8 +2,8 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "preview-card",
   "type": "registry:ui",
-  "title": "PreviewCard (悬停预览卡)",
-  "description": "悬停链接或实体标识时展示的富媒体摘要卡片，内置防误触延迟与平滑进退场。",
+  "title": "PreviewCard (悬停预览)",
+  "description": "鼠标悬停在链接上时显示的预览卡片。",
   "dependencies": [
     "@base-ui/react",
     "cn"

@@ -1,6 +1,6 @@
-# ChainOfThought (思维链执行轨迹)
+# ChainOfThought (思考步骤)
 
-> 参考 shadcn Trace / Chain of Thought 模式，将多步智能体检索、分析与工具步骤折叠为摘要行并展开为时间线。
+> 把 AI 的多步检索和分析显示成时间线。
 
 ## Installation (shadcn CLI)
 
@@ -30,7 +30,7 @@ npx shadcn@latest add @glaze/chain-of-thought
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
-| `children?` | `React.ReactNode` | `'思维链执行轨迹'` | — |
+| `children?` | `React.ReactNode` | `'思考步骤'` | — |
 | `badge?` | `React.ReactNode` | — | — |
 | `className?` | `string` | — | — |
 
@@ -130,7 +130,7 @@ export interface ChainOfThoughtHeaderProps {
 }
 
 export function ChainOfThoughtHeader({
-  children = '思维链执行轨迹',
+  children = '思考步骤',
   badge,
   className,
 }: ChainOfThoughtHeaderProps) {

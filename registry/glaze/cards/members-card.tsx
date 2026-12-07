@@ -6,7 +6,7 @@ export interface MembersCardProps {
   label: string
   members: AvatarGroupItem[]
   countLabel: string
-  description: string
+  description?: string
   tone?: TileTone
 }
 
@@ -35,9 +35,11 @@ export function MembersCard({
         <span className="shrink-0 font-glaze-display text-[26px] leading-7.5 font-extrabold whitespace-nowrap">
           {countLabel}
         </span>
-        <span className="truncate text-[13px]" style={{ color: theme.soft }}>
-          {description}
-        </span>
+        {description && (
+          <span className="truncate text-[13px]" style={{ color: theme.soft }}>
+            {description}
+          </span>
+        )}
       </span>
     </Tile>
   )

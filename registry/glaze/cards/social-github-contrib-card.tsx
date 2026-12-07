@@ -61,9 +61,9 @@ function generateContribWeeks(seed: string, cols = 18): number[][] {
 
 export function SocialGithubContribCard({
   username,
-  subtitle = 'Open Source Maintainer',
+  subtitle,
   totalCommits,
-  streak = '42 天连续',
+  streak = '连续 42 天',
   stars = '4.6K',
   weeks,
   languages = [
@@ -124,9 +124,11 @@ export function SocialGithubContribCard({
                 github.com/{username}
               </a>
             </div>
-            <div className="truncate text-[11.5px]" style={{ color: theme.soft }}>
-              {subtitle}
-            </div>
+            {subtitle && (
+              <div className="truncate text-[11.5px]" style={{ color: theme.soft }}>
+                {subtitle}
+              </div>
+            )}
           </div>
         </div>
 
@@ -173,7 +175,7 @@ export function SocialGithubContribCard({
         <div className="flex items-center gap-3 font-glaze-mono text-[11.5px] font-semibold">
           <span className="inline-flex items-center gap-1" style={{ color: theme.ink }}>
             <GitCommit size={14} weight="bold" style={{ color: HUE_PALETTES.mint[500] }} />
-            <span>{totalCommits} commits</span>
+            <span>{totalCommits} 次提交</span>
           </span>
           {streak && (
             <span className="inline-flex items-center gap-1" style={{ color: theme.soft }}>

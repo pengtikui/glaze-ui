@@ -14,9 +14,9 @@ import { Tile } from '@/components/ui/tile'
 import { useToast } from '@/components/ui/toast'
 
 const TEMPLATES = [
-  { value: 'saas', label: 'SaaS 控制台与运营后台', desc: '预装侧边栏、TanStack 数据台账与账单设置' },
-  { value: 'ai', label: 'AI 智能体与应用工作台', desc: '预装流式对话、思维链追踪与产物预览分栏' },
-  { value: 'ops', label: '云原生运维与拓扑监控', desc: '预装 ELK 拓扑画布、SLA 可用性矩阵与告警流' },
+  { value: 'saas', label: 'SaaS 后台', desc: '侧边栏、数据表格、账单设置' },
+  { value: 'ai', label: 'AI 工作台', desc: '对话、推理过程、结果预览' },
+  { value: 'ops', label: '运维监控', desc: '拓扑图、可用性、告警' },
 ]
 
 export function AuthOnboardingPage() {
@@ -36,13 +36,8 @@ export function AuthOnboardingPage() {
             <span className="inline-flex h-9 w-9 items-center justify-center rounded-item bg-glaze-sky-900 font-glaze-display text-[16px] font-extrabold text-glaze-on-inverse">
               G
             </span>
-            <div>
-              <div className="font-glaze-display text-[18px] font-extrabold text-glaze-sky-900">
-                Glaze Cloud Portal
-              </div>
-              <div className="text-[12px] text-glaze-n600">
-                PAGE 15 · AUTH.FLOW · 认证登录与多步入驻引导
-              </div>
+            <div className="font-glaze-display text-[18px] font-extrabold text-glaze-sky-900">
+              Glaze Cloud
             </div>
           </div>
 
@@ -51,8 +46,8 @@ export function AuthOnboardingPage() {
             value={flow}
             onValueChange={setFlow}
             options={[
-              { value: 'login', label: '登录认证' },
-              { value: 'wizard', label: '新空间入驻向导' },
+              { value: 'login', label: '登录' },
+              { value: 'wizard', label: '创建空间' },
             ]}
           />
         </header>
@@ -73,10 +68,10 @@ export function AuthOnboardingPage() {
                 </HueTag>
                 <h2 className="m-0 mt-2 font-glaze-display text-[26px] font-extrabold text-glaze-sky-900">
                   {step === 1
-                    ? '创建你的团队工作空间'
+                    ? '创建工作空间'
                     : step === 2
-                      ? '选择起始场景与邀请协作者'
-                      : '空间初始化完成，准备出发'}
+                      ? '选择模板，邀请成员'
+                      : '创建完成'}
                 </h2>
               </div>
               <div className="w-48">
@@ -91,18 +86,18 @@ export function AuthOnboardingPage() {
                   <Input
                     value={workspaceName}
                     onChange={(e) => setWorkspaceName(e.target.value)}
-                    placeholder="输入团队或产品名称"
+                    placeholder="团队或产品名称"
                   />
                 </div>
                 <div className="flex flex-col gap-1.5">
-                  <label className="text-[13px] font-semibold text-glaze-n900">数据驻留区域</label>
+                  <label className="text-[13px] font-semibold text-glaze-n900">数据存放区域</label>
                   <Select
                     value={region}
                     onValueChange={(v) => setRegion(v ?? 'cn-east')}
                     options={[
-                      { value: 'cn-east', label: '华东 · 上海可用区' },
-                      { value: 'ap-sg', label: '亚太 · 新加坡节点' },
-                      { value: 'us-west', label: '美西 · 硅谷节点' },
+                      { value: 'cn-east', label: '华东 · 上海' },
+                      { value: 'ap-sg', label: '亚太 · 新加坡' },
+                      { value: 'us-west', label: '美西 · 硅谷' },
                     ]}
                   />
                 </div>
@@ -129,11 +124,12 @@ export function AuthOnboardingPage() {
 
                 <div className="flex flex-col gap-1.5">
                   <label className="text-[13px] font-semibold text-glaze-n900">
-                    首批协作者邮箱（逗号分隔）
+                    成员邮箱
                   </label>
                   <Input
                     value={inviteEmails}
                     onChange={(e) => setInviteEmails(e.target.value)}
+                    placeholder="多个邮箱用逗号分隔"
                   />
                 </div>
               </div>
@@ -146,28 +142,27 @@ export function AuthOnboardingPage() {
                   <span className="font-glaze-display text-[22px] font-extrabold text-glaze-sky-900">
                     {workspaceName} 已就绪
                   </span>
-                  <StatusPill status="normal" label="部署完成" size="sm" />
+                  <StatusPill status="normal" label="已创建" size="sm" />
                 </div>
                 <p className="m-0 max-w-md text-[13.5px] text-glaze-mint-700">
-                  已为你在 {region} 区域初始化「{TEMPLATES.find((t) => t.value === template)?.label}」模板，并向协作者发送了入驻邀请。
+                  已套用「{TEMPLATES.find((t) => t.value === template)?.label}」模板，成员邀请已发出。
                 </p>
                 <div className="flex flex-wrap items-center justify-center gap-2 pt-2">
                   <Button
                     variant="primary"
                     onClick={() =>
                       toast({
-                        title: `欢迎进入 ${workspaceName}`,
-                        description: '全部组件与默认权限已激活',
+                        title: `已进入 ${workspaceName}`,
                         status: 'normal',
                       })
                     }
                   >
                     <RocketLaunch size={16} weight="bold" />
-                    <span>立即进入控制台</span>
+                    <span>进入控制台</span>
                   </Button>
                   <Button variant="secondary" onClick={() => setStep(1)}>
                     <Sparkle size={15} weight="bold" />
-                    <span>重新配置</span>
+                    <span>重新设置</span>
                   </Button>
                 </div>
               </div>
@@ -186,7 +181,7 @@ export function AuthOnboardingPage() {
                   variant="primary"
                   onClick={() => setStep((s) => (s < 3 ? ((s + 1) as 1 | 2 | 3) : 3))}
                 >
-                  {step === 1 ? '下一步：选择模板' : '完成并初始化空间'}
+                  {step === 1 ? '下一步' : '完成'}
                 </Button>
               </div>
             )}

@@ -20,7 +20,7 @@ import { TILE_THEMES, type Hue } from '@/lib/tokens'
 const GOALS: { id: string; name: string; hue: Hue; saved: number; target: number; due: string }[] = [
   { id: 'house', name: '购房首付', hue: 'periwinkle', saved: 86.4, target: 150, due: '2028-06' },
   { id: 'edu', name: '子女教育金', hue: 'mint', saved: 32.5, target: 60, due: '2032-09' },
-  { id: 'travel', name: '环球旅行基金', hue: 'peach', saved: 7.8, target: 10, due: '2027-02' },
+  { id: 'travel', name: '旅行基金', hue: 'peach', saved: 7.8, target: 10, due: '2027-02' },
 ]
 
 interface AutoInvestPlan {
@@ -81,15 +81,9 @@ export function WealthDashboardPage() {
     <div className="flex flex-col gap-8">
       <header className="flex flex-wrap items-end justify-between gap-4">
         <div className="flex flex-col gap-1.5">
-          <span className="text-[12px] font-semibold tracking-[0.06em] text-glaze-n600">
-            PAGE 19 · WEALTH.HOME · 个人财富管理看板
-          </span>
           <h1 className="m-0 font-glaze-display text-[36px] leading-11 font-extrabold tracking-[-0.02em] text-glaze-sky-900 sm:text-[40px]">
             我的财富
           </h1>
-          <p className="m-0 text-[15px] text-glaze-n700">
-            跨账户查看资产与持仓，跟踪理财目标与定投计划，随时完成资金划转
-          </p>
         </div>
 
         <div className="flex flex-wrap items-center gap-2.5">
@@ -104,7 +98,6 @@ export function WealthDashboardPage() {
               </Button>
             }
             title="银证转账"
-            description="资金在证券账户与绑定银行卡之间实时划转"
             footer={
               <>
                 <DialogClose render={<Button variant="secondary">取消</Button>} />
@@ -125,7 +118,7 @@ export function WealthDashboardPage() {
                 ]}
               />
               <Field>
-                <FieldLabel>划转金额（元）</FieldLabel>
+                <FieldLabel>金额（元）</FieldLabel>
                 <Input
                   inputMode="decimal"
                   value={amount}
@@ -141,13 +134,13 @@ export function WealthDashboardPage() {
                 ))}
               </div>
               <p className="m-0 text-[12px] text-glaze-n600">
-                {direction === 'in' ? '银行卡可用余额 ¥128,460.52' : '证券账户可取资金 ¥262,130.52'} · 交易日 9:00–16:00 实时到账
+                {direction === 'in' ? '银行卡余额 ¥128,460.52' : '可取资金 ¥262,130.52'} · 交易日 9:00–16:00 实时到账
               </p>
             </form>
           </Dialog>
           <Button
             variant="primary"
-            onClick={() => toast({ title: '正在打开交易终端', description: '已为你带入当前持仓', status: 'info' })}
+            onClick={() => toast({ title: '正在打开交易终端', status: 'info' })}
           >
             <ChartLineUp size={16} weight="bold" />
             <span>去交易</span>
@@ -158,10 +151,7 @@ export function WealthDashboardPage() {
       <PortfolioOverviewBlock title="账户与持仓" />
 
       <section className="flex flex-col gap-4">
-        <div className="flex flex-col gap-0.5">
-          <span className="font-glaze-display text-[18px] font-extrabold text-glaze-sky-900">目标与工具</span>
-          <span className="text-[12.5px] text-glaze-n600">理财目标进度、定投计划与常用的换汇、情绪参考</span>
-        </div>
+        <span className="font-glaze-display text-[18px] font-extrabold text-glaze-sky-900">目标与工具</span>
 
         <Grid>
           <Tile tone="white" size="w" className="justify-between gap-3">
@@ -265,7 +255,7 @@ export function WealthDashboardPage() {
               <div className="flex min-w-0 flex-col gap-0.5">
                 <span className="text-[13px] font-bold">权益仓位 62%</span>
                 <span className="text-[12px]" style={{ color: RISK_THEME.soft }}>
-                  建议上限 70%，当前配置与风险等级匹配
+                  上限 70% · 与风险等级匹配
                 </span>
               </div>
             </div>
@@ -274,7 +264,7 @@ export function WealthDashboardPage() {
       </section>
 
       <p className="m-0 text-center text-[12px] text-glaze-n500">
-        页面数据均为演示用途的模拟数据，不构成任何投资建议
+        模拟数据，不构成投资建议
       </p>
     </div>
   )

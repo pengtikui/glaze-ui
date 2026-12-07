@@ -2,8 +2,8 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "topology-edge",
   "type": "registry:ui",
-  "title": "TopologyEdge (流量动效拓扑连线)",
-  "description": "支持正交折线与贝塞尔曲线的观测连线，内置状态着色、CSS 实时流量脉冲动画、冗余备线虚线及可点击的中点指标胶囊。",
+  "title": "TopologyEdge (拓扑连线)",
+  "description": "节点之间的连线，可显示状态和流量动画。",
   "dependencies": [
     "@xyflow/react",
     "cn"

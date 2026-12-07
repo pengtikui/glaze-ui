@@ -3,7 +3,7 @@
   "name": "typeset",
   "type": "registry:item",
   "title": "Glaze Typeset",
-  "description": "面向渲染后 Markdown、CMS 富文本与流式 AI 输出的排版样式表：.typeset 容器 + docs / chat / reading / compact 预设，三个变量控制字号、行高与段落节奏，零优先级选择器、not-typeset 排除与流式稳定。",
+  "description": "给 Markdown、富文本和 AI 回答用的排版样式：外层加 .typeset 即可，另有 docs / chat / reading / compact 四个预设。",
   "registryDependencies": [
     "@glaze/style"
   ],

@@ -35,12 +35,12 @@ export interface SortableListBlockProps {
 }
 
 const DEFAULT_ITEMS: SortableListItem[] = [
-  { id: 'R-01', title: '看板拖拽排序与跨列流转', team: '协作', teamHue: 'periwinkle', effort: 12, impact: 9 },
-  { id: 'R-02', title: '行情与交易卡片套件', team: '金融', teamHue: 'mint', effort: 18, impact: 8 },
-  { id: 'R-03', title: 'Typeset 长文排版预设', team: '文档', teamHue: 'aqua', effort: 6, impact: 7 },
-  { id: 'R-04', title: '表格虚拟滚动与列固定', team: '数据', teamHue: 'sky', effort: 15, impact: 8 },
-  { id: 'R-05', title: 'AI 产物多版本对比视图', team: '智能体', teamHue: 'lilac', effort: 10, impact: 6 },
-  { id: 'R-06', title: '主题编辑器与 Token 导出', team: '设计', teamHue: 'peach', effort: 14, impact: 5 },
+  { id: 'R-01', title: '多人协作看板', team: '协作', teamHue: 'periwinkle', effort: 12, impact: 9 },
+  { id: 'R-02', title: '基金定投', team: '金融', teamHue: 'mint', effort: 18, impact: 8 },
+  { id: 'R-03', title: '帮助中心改版', team: '文档', teamHue: 'aqua', effort: 6, impact: 7 },
+  { id: 'R-04', title: '报表导出提速', team: '数据', teamHue: 'sky', effort: 15, impact: 8 },
+  { id: 'R-05', title: '智能客服接入', team: '智能体', teamHue: 'lilac', effort: 10, impact: 6 },
+  { id: 'R-06', title: '品牌主题定制', team: '设计', teamHue: 'peach', effort: 14, impact: 5 },
 ]
 
 function SortableRow({
@@ -98,7 +98,7 @@ function SortableRow({
       </span>
       <StatusPill
         status={committed ? 'normal' : 'disabled'}
-        label={committed ? '本季承诺' : '候补'}
+        label={committed ? '已排期' : '候补'}
         showDot={false}
         size="sm"
         className="hidden sm:inline-flex"
@@ -108,8 +108,8 @@ function SortableRow({
 }
 
 export function SortableListBlock({
-  title = '季度路线图优先级',
-  subtitle = '拖拽手柄调整顺序，容量从上往下依次占用',
+  title = '季度路线图',
+  subtitle,
   items: initialItems = DEFAULT_ITEMS,
   capacity = 48,
   onSave,
@@ -134,7 +134,7 @@ export function SortableListBlock({
       <div className="flex flex-wrap items-end justify-between gap-3">
         <div className="flex flex-col gap-0.5">
           <span className="font-glaze-display text-[18px] font-extrabold text-glaze-sky-900">{title}</span>
-          <span className="text-[12.5px] text-glaze-n600">{subtitle}</span>
+          {subtitle && <span className="text-[12.5px] text-glaze-n600">{subtitle}</span>}
         </div>
         <div className="flex flex-wrap items-center gap-2">
           <Button
@@ -154,11 +154,11 @@ export function SortableListBlock({
             variant="primary"
             onClick={() => {
               onSave?.(items.map((item) => item.id))
-              toast({ title: '优先级已保存', description: `本季承诺 ${committedIds.size} 项，共 ${used} 人日`, status: 'normal' })
+              toast({ title: '优先级已保存', description: `已排期 ${committedIds.size} 项，共 ${used} 人日`, status: 'normal' })
             }}
           >
             <FloppyDisk size={14} weight="bold" />
-            <span>保存排序</span>
+            <span>保存</span>
           </Button>
         </div>
       </div>
@@ -193,7 +193,7 @@ export function SortableListBlock({
           <Progress value={used} max={capacity} hue="periwinkle" height="md" />
           <dl className="m-0 grid grid-cols-2 gap-2 text-[12px]">
             <div className="rounded-control bg-glaze-n0 p-3">
-              <dt className="text-glaze-n600">本季承诺</dt>
+              <dt className="text-glaze-n600">已排期</dt>
               <dd className="m-0 mt-1 font-glaze-display text-[18px] font-extrabold text-glaze-n900">
                 {committedIds.size} 项
               </dd>
@@ -205,9 +205,6 @@ export function SortableListBlock({
               </dd>
             </div>
           </dl>
-          <p className="m-0 text-[12px] leading-relaxed text-glaze-periwinkle-700">
-            聚焦手柄后可用空格拾起、方向键移动、再次空格放下，Esc 取消。
-          </p>
         </aside>
       </div>
     </Tile>

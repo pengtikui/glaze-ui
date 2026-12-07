@@ -1,6 +1,6 @@
-# TopologyInspector (节点与链路详情检查器)
+# TopologyInspector (拓扑详情面板)
 
-> 右侧悬浮观测检查器，统一支持节点、分组与链路详情查看，集成实时指标卡、SparkChart 趋势、上下游跳转列表、最近告警事件与故障注入演练按钮。
+> 点击节点或连线后显示的详情面板。
 
 ## Installation (shadcn CLI)
 
@@ -180,7 +180,7 @@ export function TopologyInspector({
               variant="ghost"
               className="h-8 w-8 shrink-0 touch-manipulation"
               onClick={handleCloseClick}
-              aria-label="关闭检查器"
+              aria-label="关闭"
             >
               <X size={15} />
             </Button>
@@ -191,7 +191,7 @@ export function TopologyInspector({
           <div className="flex flex-col gap-4 px-5 pb-5">
             <div className="flex items-center justify-between">
               <StatusPill status={status}>
-                {status === 'error' ? '链路异常' : status === 'warning' ? '高延迟 / 降级' : sem.label}
+                {status === 'error' ? '故障' : status === 'warning' ? '降级' : sem.label}
               </StatusPill>
               {edge.data?.utilization !== undefined && (
                 <span className="font-glaze-mono text-[12px] font-semibold text-glaze-n700">
@@ -237,7 +237,7 @@ export function TopologyInspector({
             <div className="grid grid-cols-2 gap-2">
               {edge.data?.bandwidth && (
                 <div className="rounded-control bg-glaze-n25 p-3">
-                  <span className="block text-[11px] text-glaze-n500">实时带宽 / 速率</span>
+                  <span className="block text-[11px] text-glaze-n500">带宽</span>
                   <span className="mt-0.5 block font-glaze-mono text-[15px] font-bold text-glaze-n900">
                     {edge.data.bandwidth}
                   </span>
@@ -245,7 +245,7 @@ export function TopologyInspector({
               )}
               {edge.data?.latency && (
                 <div className="rounded-control bg-glaze-n25 p-3">
-                  <span className="block text-[11px] text-glaze-n500">往返延迟 RTT</span>
+                  <span className="block text-[11px] text-glaze-n500">往返延迟</span>
                   <span className="mt-0.5 block font-glaze-mono text-[15px] font-bold text-glaze-n900">
                     {edge.data.latency}
                   </span>
@@ -253,7 +253,7 @@ export function TopologyInspector({
               )}
               {edge.data?.loss && (
                 <div className="rounded-control bg-glaze-n25 p-3">
-                  <span className="block text-[11px] text-glaze-n500">丢包 / 错误率</span>
+                  <span className="block text-[11px] text-glaze-n500">丢包率</span>
                   <span
                     className="mt-0.5 block font-glaze-mono text-[15px] font-bold"
                     style={{ color: status === 'error' ? 'var(--glaze-coral-700)' : 'var(--glaze-n900)' }}
@@ -276,7 +276,7 @@ export function TopologyInspector({
             {edge.data?.series && edge.data.series.length > 1 && (
               <div className="rounded-inner bg-glaze-n25 p-3.5">
                 <div className="mb-2 flex items-center justify-between text-[12px]">
-                  <span className="font-semibold text-glaze-n700">近 12 采样周期吞吐趋势</span>
+                  <span className="font-semibold text-glaze-n700">吞吐趋势</span>
                   <Pulse size={14} className="text-glaze-sky-500" />
                 </div>
                 <SparkChart data={edge.data.series} variant="area" hue={hue} height={64} label="吞吐" />
@@ -345,7 +345,7 @@ export function TopologyInspector({
               variant="ghost"
               className="h-8 w-8 shrink-0 touch-manipulation"
               onClick={handleCloseClick}
-              aria-label="关闭检查器"
+              aria-label="关闭"
             >
               <X size={15} />
             </Button>
@@ -435,7 +435,7 @@ export function TopologyInspector({
             variant="ghost"
             className="h-8 w-8 shrink-0 touch-manipulation"
             onClick={handleCloseClick}
-            aria-label="关闭检查器"
+            aria-label="关闭"
           >
             <X size={15} />
           </Button>
@@ -448,11 +448,11 @@ export function TopologyInspector({
           <div className="flex flex-wrap items-center gap-1.5">
             <StatusPill status={status}>
               {isFaultInjected
-                ? '模拟故障源'
+                ? '模拟故障中'
                 : status === 'error'
-                  ? '受影响 / 故障'
+                  ? '故障'
                   : status === 'warning'
-                    ? '降级告警'
+                    ? '降级'
                     : node.data.statusLabel ?? sem.label}
             </StatusPill>
             <HueTag hue={hue} size="xs">
@@ -493,7 +493,7 @@ export function TopologyInspector({
             <div className="rounded-inner bg-glaze-n25 p-3.5">
               <div className="mb-2 flex items-center justify-between text-[12px]">
                 <span className="font-semibold text-glaze-n700">
-                  {node.data.seriesLabel ?? '近 12 周期负载趋势'}
+                  {node.data.seriesLabel ?? '负载趋势'}
                 </span>
                 <span className="font-glaze-mono text-[11px] text-glaze-n500">
                   {node.data.series[node.data.series.length - 1]}
@@ -579,7 +579,7 @@ export function TopologyInspector({
           {/* Recent Alerts / Events */}
           {node.data.events && node.data.events.length > 0 && (
             <div className="flex flex-col gap-1.5">
-              <span className="text-[11px] font-semibold text-glaze-n500">最近可观测事件</span>
+              <span className="text-[11px] font-semibold text-glaze-n500">最近事件</span>
               <div className="flex flex-col gap-1.5 rounded-inner bg-glaze-n25 p-3">
                 {node.data.events.map((ev) => (
                   <div key={ev.id} className="flex items-start gap-2 text-[12px]">
@@ -605,7 +605,7 @@ export function TopologyInspector({
                   className="flex-1"
                 >
                   <WarningCircle size={15} weight="bold" />
-                  <span>{isFaultInjected ? '恢复该节点正常' : '模拟该节点故障'}</span>
+                  <span>{isFaultInjected ? '恢复节点' : '模拟故障'}</span>
                 </Button>
               )}
               {footerActions}

@@ -11,7 +11,7 @@ export interface SocialAppDownloadCardProps {
   /** 应用名称 */
   appName: string
   /** 开发者或应用副标题 */
-  tagline: string
+  tagline?: string
   /** 应用分类标签，如 效率工具 · 免费 */
   category?: string
   /** 星级评分，如 4.9 */
@@ -24,7 +24,7 @@ export interface SocialAppDownloadCardProps {
   devices?: string[]
   /** 应用图标 URL（不传时渲染柔彩圆角应用图标） */
   appIconSrc?: string
-  /** 应用图标底色色相 */
+  /** 应用图标底色 */
   appIconHue?: Hue
   /** 商店下载链接 */
   href?: string
@@ -97,9 +97,11 @@ export function SocialAppDownloadCard({
               </span>
               <SocialPlatformBadge platform={store} size="xs" />
             </div>
-            <div className="truncate text-[12.5px]" style={{ color: theme.soft }}>
-              {tagline}
-            </div>
+            {tagline && (
+              <div className="truncate text-[12.5px]" style={{ color: theme.soft }}>
+                {tagline}
+              </div>
+            )}
             <div className="mt-1 flex items-center gap-2 font-glaze-mono text-[11px]" style={{ color: theme.soft }}>
               <span className="inline-flex items-center gap-0.5 font-bold" style={{ color: theme.ink }}>
                 <Star size={12} weight="fill" style={{ color: HUE_PALETTES.peach[500] }} />

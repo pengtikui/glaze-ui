@@ -1,6 +1,6 @@
 # OTPField (验证码输入框)
 
-> 基于 Base UI v1.9 OTPField 构建的一次性密码/验证码分段输入框，支持自动跳格与粘贴填充。
+> 分格的验证码输入框，支持粘贴。
 
 ## Installation (shadcn CLI)
 

@@ -2,8 +2,8 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "radial-score-card",
   "type": "registry:component",
-  "title": "S30 径向评分小卡 (RadialScoreCard)",
-  "description": "径向评分小卡（S30 · 尺寸 S）— 多环径向进度 · 中心得分",
+  "title": "S30 多环评分 (RadialScoreCard)",
+  "description": "多环评分（S30 · 尺寸 S）— 多环径向进度 · 中心得分",
   "registryDependencies": [
     "@glaze/radial-chart",
     "@glaze/style",

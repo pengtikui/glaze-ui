@@ -23,7 +23,7 @@ export interface SocialLinksStackCardProps {
   avatarSrc?: string
   /** 头像缩写 */
   initials: string
-  /** 头像色相 */
+  /** 头像颜色 */
   avatarHue?: Hue
   /** 认证标志 */
   verified?: boolean

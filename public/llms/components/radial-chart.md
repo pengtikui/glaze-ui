@@ -1,6 +1,6 @@
-# RadialChart (径向环与仪表盘)
+# RadialChart (环形进度与仪表盘)
 
-> 包含多环径向进度 RadialChart 与半圆弧形仪表盘 GaugeChart。
+> 多环进度图和半圆仪表盘。
 
 ## Installation (shadcn CLI)
 

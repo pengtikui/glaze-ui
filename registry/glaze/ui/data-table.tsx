@@ -269,7 +269,7 @@ export function DataTable<TData extends RowData>({
   onDensityChange,
   enableDensityToggle = false,
   searchable = true,
-  searchPlaceholder = '搜索关键字…',
+  searchPlaceholder = '搜索…',
   facetFilter,
   enableSorting = true,
   initialSorting = [],
@@ -289,8 +289,8 @@ export function DataTable<TData extends RowData>({
   loading = false,
   onRowClick,
   toolbarActions,
-  emptyTitle = '暂无匹配数据',
-  emptyDescription = '尝试调整搜索关键字或筛选条件后再查看。',
+  emptyTitle = '没有匹配的数据',
+  emptyDescription = '换个关键字或筛选条件试试',
   emptyAction,
   minTableWidth = 680,
   className,
@@ -584,8 +584,7 @@ export function DataTable<TData extends RowData>({
               <Popover
                 side="bottom"
                 align="end"
-                title="显示列配置"
-                description="勾选要在表格中展示的数据列"
+                title="显示的列"
                 className="w-60 p-4"
                 trigger={
                   <Button type="button" variant="secondary" size="sm">
@@ -619,7 +618,7 @@ export function DataTable<TData extends RowData>({
                         onClick={() => table.resetColumnVisibility()}
                         className="cursor-pointer text-[12px] font-semibold text-glaze-periwinkle-700 hover:underline"
                       >
-                        恢复显示全部列
+                        显示全部列
                       </button>
                     </div>
                   )}
@@ -638,7 +637,7 @@ export function DataTable<TData extends RowData>({
               {selectedCount}
             </span>
             <span className="text-[13px] font-bold text-glaze-periwinkle-900">
-              已选中 {selectedCount} 条记录
+              已选 {selectedCount} 条
             </span>
           </div>
           <div className="flex flex-wrap items-center gap-2">
@@ -750,7 +749,7 @@ export function DataTable<TData extends RowData>({
                   <div className="mt-1 flex items-center gap-2">
                     {hasActiveFilters && (
                       <Button type="button" size="sm" variant="soft" hue="periwinkle" onClick={clearFilters}>
-                        清空筛选条件
+                        重置筛选
                       </Button>
                     )}
                     {emptyAction}

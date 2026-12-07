@@ -9,7 +9,7 @@ export function ProfileSummaryCard({
   initials,
   hue = 'periwinkle',
   status = 'normal',
-  statusLabel = '在线办公',
+  statusLabel = '在线',
   stats,
   tone = 'white',
 }: {

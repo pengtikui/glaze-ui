@@ -2,8 +2,8 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "streak-card",
   "type": "registry:component",
-  "title": "S18 连续打卡卡 (StreakCard)",
-  "description": "连续打卡卡（S18 · 尺寸 S）— 天数 · 7 天完成点阵",
+  "title": "S18 连续打卡 (StreakCard)",
+  "description": "连续打卡（S18 · 尺寸 S）— 天数 · 7 天完成点阵",
   "dependencies": [
     "@phosphor-icons/react"
   ],

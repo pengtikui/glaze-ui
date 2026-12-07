@@ -2,8 +2,8 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "scatter-chart",
   "type": "registry:ui",
-  "title": "ScatterChart (散点与气泡图)",
-  "description": "支持多分组 X/Y 坐标分布与 Z 轴气泡半径映射的散点图表。",
+  "title": "ScatterChart (散点图)",
+  "description": "散点图和气泡图。",
   "dependencies": [
     "cn",
     "recharts"

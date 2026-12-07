@@ -2,8 +2,8 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "server-resource-card",
   "type": "registry:component",
-  "title": "W16 三环资源监控卡 (ServerResourceCard)",
-  "description": "三环资源监控卡（W16 · 尺寸 W）— CPU / RAM / Disk 并排环图",
+  "title": "W16 服务器资源 (ServerResourceCard)",
+  "description": "服务器资源（W16 · 尺寸 W）— CPU / RAM / Disk 并排环图",
   "registryDependencies": [
     "@glaze/progress",
     "@glaze/status-pill",

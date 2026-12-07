@@ -2,8 +2,8 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "spark-area-card",
   "type": "registry:component",
-  "title": "S29 面积微趋势小卡 (SparkAreaCard)",
-  "description": "面积微趋势小卡（S29 · 尺寸 S）— KPI · 环比胶囊 · 渐变面积微图",
+  "title": "S29 指标 · 面积图 (SparkAreaCard)",
+  "description": "指标 · 面积图（S29 · 尺寸 S）— KPI · 环比胶囊 · 渐变面积微图",
   "registryDependencies": [
     "@glaze/spark-chart",
     "@glaze/style",

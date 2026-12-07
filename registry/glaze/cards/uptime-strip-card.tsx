@@ -47,7 +47,6 @@ export function UptimeStripCard({
       </div>
       <div className="flex justify-between text-[11px]" style={{ color: theme.soft }}>
         <span>30 天前</span>
-        <span>最近 30 天 SLA 可用性监控</span>
         <span>今天</span>
       </div>
     </Tile>

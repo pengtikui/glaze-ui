@@ -26,7 +26,7 @@ function StandaloneCardView({ slug, size }: StandaloneCardIslandProps) {
     return (
       <div className="flex min-h-screen items-center justify-center bg-glaze-canvas p-6 text-glaze-n900">
         <div className="rounded-tile bg-glaze-n0 p-8 text-center">
-          <h1 className="m-0 font-glaze-display text-[22px] font-extrabold">未找到卡片：{slug}</h1>
+          <h1 className="m-0 font-glaze-display text-[22px] font-extrabold">没有这张卡片：{slug}</h1>
         </div>
       </div>
     )

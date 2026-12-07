@@ -31,9 +31,9 @@ export interface QuickFormCardProps {
 }
 
 export function QuickFormCard({
-  title = '快速提交工单',
-  subtitle = '基于 TanStack Form 实时校验与状态订阅',
-  submitLabel = '立即提交',
+  title = '提交工单',
+  subtitle,
+  submitLabel = '提交',
   tone = 'white',
   onSubmitValues,
 }: QuickFormCardProps) {
@@ -58,9 +58,11 @@ export function QuickFormCard({
       <div className="flex items-start justify-between gap-2">
         <div>
           <div className="font-glaze-display text-[19px] font-extrabold">{title}</div>
-          <div className="mt-0.5 text-[12px]" style={{ color: theme.soft }}>
-            {subtitle}
-          </div>
+          {subtitle && (
+            <div className="mt-0.5 text-[12px]" style={{ color: theme.soft }}>
+              {subtitle}
+            </div>
+          )}
         </div>
         {submittedTitle && <StatusPill status="normal" label="已提交" size="sm" />}
       </div>
@@ -72,12 +74,12 @@ export function QuickFormCard({
               name="title"
               validators={{
                 onChange: ({ value }) =>
-                  !value.trim() ? '请填写事项标题' : value.trim().length < 3 ? '至少输入 3 个字符' : undefined,
+                  !value.trim() ? '请填写标题' : value.trim().length < 3 ? '至少输入 3 个字符' : undefined,
               }}
             >
               {(field) => (
                 <FormItem field={field}>
-                  <FormLabel required>事项标题</FormLabel>
+                  <FormLabel required>标题</FormLabel>
                   <FormControl>
                     <Input
                       inputSize="sm"
@@ -123,7 +125,7 @@ export function QuickFormCard({
                     value={field.state.value}
                     onBlur={field.handleBlur}
                     onChange={(e) => field.handleChange(e.target.value)}
-                    placeholder="填写影响范围或期望完成时间（可选）"
+                    placeholder="影响范围、期望完成时间"
                   />
                 </FormControl>
               </FormItem>

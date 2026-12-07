@@ -2,8 +2,8 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "item-list-card",
   "type": "registry:component",
-  "title": "L3 明细列表大卡 (ItemListCard)",
-  "description": "明细列表大卡（L3 · 尺寸 L）— 图标 · 标题 · 状态胶囊列表",
+  "title": "L3 明细列表 (ItemListCard)",
+  "description": "明细列表（L3 · 尺寸 L）— 图标 · 标题 · 状态胶囊列表",
   "registryDependencies": [
     "@glaze/icon-tile",
     "@glaze/status-pill",

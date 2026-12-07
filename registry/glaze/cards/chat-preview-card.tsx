@@ -78,7 +78,7 @@ export function ChatPreviewCard({
           value={draft}
           onChange={(e) => setDraft(e.target.value)}
           onKeyDown={(e) => e.key === 'Enter' && handleSend()}
-          placeholder="快速回复一条消息…"
+          placeholder="回复…"
         />
         <Button size="icon" variant="primary" onClick={handleSend} aria-label="发送">
           <PaperPlaneTilt size={16} weight="fill" />

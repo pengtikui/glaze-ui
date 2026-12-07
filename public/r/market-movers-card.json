@@ -2,8 +2,8 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "market-movers-card",
   "type": "registry:component",
-  "title": "T21 涨跌幅榜卡 (MarketMoversCard)",
-  "description": "涨跌幅榜卡（T21 · 尺寸 T）— 榜单分段切换 · 排名行（序号 · 代码/名称 · 现价 · 涨跌幅）",
+  "title": "T21 涨跌幅榜 (MarketMoversCard)",
+  "description": "涨跌幅榜（T21 · 尺寸 T）— 榜单分段切换 · 排名行（序号 · 代码/名称 · 现价 · 涨跌幅）",
   "dependencies": [
     "cn"
   ],

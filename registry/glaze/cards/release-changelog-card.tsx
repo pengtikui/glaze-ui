@@ -17,7 +17,7 @@ export function ReleaseChangelogCard({
 }) {
   return (
     <Tile size="f" tone={tone} className="gap-4">
-      <span className="font-glaze-display text-[20px] font-extrabold">近期版本发布记录</span>
+      <span className="font-glaze-display text-[20px] font-extrabold">更新记录</span>
       <div className="grid grid-cols-1 gap-4 md:grid-cols-3">
         {releases.slice(0, 3).map((r) => (
           <div key={r.version} className="flex flex-col gap-2.5 rounded-overlay bg-glaze-n25 p-4">

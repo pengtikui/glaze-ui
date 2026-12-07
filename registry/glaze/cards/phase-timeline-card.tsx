@@ -9,7 +9,7 @@ export interface PhaseItem {
 
 export interface PhaseTimelineCardProps {
   title: string
-  subtitle: string
+  subtitle?: string
   phases: PhaseItem[]
   tone?: TileTone
 }
@@ -34,9 +34,11 @@ export function PhaseTimelineCard({
         <span className="font-glaze-display text-[22px] font-extrabold">
           {title}
         </span>
-        <span className="text-[14px]" style={{ color: theme.soft }}>
-          {subtitle}
-        </span>
+        {subtitle && (
+          <span className="text-[14px]" style={{ color: theme.soft }}>
+            {subtitle}
+          </span>
+        )}
       </div>
 
       <div

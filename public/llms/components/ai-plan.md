@@ -1,6 +1,6 @@
-# AiPlan (智能体执行计划)
+# AiPlan (执行计划)
 
-> 可视化展示 Agent 拆解的多阶段任务路线图、完成计数、线性进度条与各步骤执行状态。
+> AI 拆出的任务步骤和进度。
 
 ## Installation (shadcn CLI)
 

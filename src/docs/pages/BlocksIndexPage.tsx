@@ -97,7 +97,7 @@ function BlockShowcaseItem({ block }: { block: BlockSummary }) {
             rel="noopener noreferrer"
             className="inline-flex h-9 items-center gap-1.5 rounded-full bg-glaze-inverse px-3.5 text-[12px] font-semibold text-glaze-on-inverse no-underline transition-colors hover:bg-glaze-inverse-hover"
           >
-            <span>独立打开</span>
+            <span>新窗口打开</span>
             <ArrowSquareOut size={13} weight="bold" />
           </a>
         </div>
@@ -172,22 +172,19 @@ export function BlocksIndexPage({ blocks, hideHeader = false }: BlocksIndexPageP
             <div className="flex flex-col gap-1">
               <div className="flex items-baseline gap-3">
                 <h1 className="m-0 font-glaze-display text-[34px] leading-10 font-extrabold tracking-[-0.02em] text-glaze-sky-900">
-                  Blocks
+                  区块
                 </h1>
                 <span className="text-[14px] text-glaze-n600">
-                  {filtered.length} / {blocks.length} 个复合业务区块
+                  {filtered.length} / {blocks.length}
                 </span>
               </div>
-              <p className="m-0 text-[13.5px] text-glaze-n700">
-                组合组件与卡片封装的通用业务区块，可直接嵌入页面。
-              </p>
             </div>
 
             <div className="w-full sm:w-68">
               <Input
                 value={query}
                 onChange={(e) => setQuery(e.target.value)}
-                placeholder="搜索 Block 名称或能力..."
+                placeholder="搜索区块"
                 leadingIcon={<MagnifyingGlass size={16} />}
                 surface="white"
               />

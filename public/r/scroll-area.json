@@ -2,8 +2,8 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "scroll-area",
   "type": "registry:ui",
-  "title": "ScrollArea (自定义滚动区)",
-  "description": "跨平台一致的细胶囊悬浮滚动条容器，悬停或滚动时柔和显现。",
+  "title": "ScrollArea (滚动区)",
+  "description": "带自定义滚动条的滚动容器。",
   "dependencies": [
     "@base-ui/react",
     "cn"

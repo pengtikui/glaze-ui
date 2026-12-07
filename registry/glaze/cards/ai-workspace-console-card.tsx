@@ -25,13 +25,13 @@ export interface AiWorkspaceConsoleCardProps {
 }
 
 export function AiWorkspaceConsoleCard({
-  title = 'AI 代码产物与工作区',
-  subtitle = '文件变更树 · 实时差异审查 · 终端构建验证',
+  title = '代码变更',
+  subtitle,
   tree,
   files,
   defaultPath,
   terminalCommand = 'pnpm run typecheck && pnpm test',
-  terminalOutput = '✓ 12 AI Elements compiled cleanly\n✓ 0 TypeScript diagnostics\n✓ 42/42 assertions passed in 1.18s',
+  terminalOutput = '✓ 0 TypeScript diagnostics\n✓ 42/42 assertions passed in 1.18s',
   tone = 'white',
 }: AiWorkspaceConsoleCardProps) {
   const [selectedPath, setSelectedPath] = React.useState(defaultPath)
@@ -42,7 +42,7 @@ export function AiWorkspaceConsoleCard({
       <div className="flex flex-wrap items-center justify-between gap-2">
         <div>
           <span className="font-glaze-display text-[19px] font-extrabold">{title}</span>
-          <p className="m-0 mt-0.5 text-[13px] text-glaze-n600">{subtitle}</p>
+          {subtitle && <p className="m-0 mt-0.5 text-[13px] text-glaze-n600">{subtitle}</p>}
         </div>
         <div className="flex items-center gap-2">
           <HueTag hue="mint" size="sm">

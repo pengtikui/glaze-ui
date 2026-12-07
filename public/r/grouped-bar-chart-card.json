@@ -2,8 +2,8 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "grouped-bar-chart-card",
   "type": "registry:component",
-  "title": "L5 分组对比柱图 (GroupedBarChartCard)",
-  "description": "分组对比柱图（L5 · 尺寸 L）— 双色并排分组柱状图",
+  "title": "L5 分组柱状图 (GroupedBarChartCard)",
+  "description": "分组柱状图（L5 · 尺寸 L）— 双色并排分组柱状图",
   "registryDependencies": [
     "@glaze/bar-chart",
     "@glaze/style",

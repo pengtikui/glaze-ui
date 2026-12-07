@@ -2,8 +2,8 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "radial-chart",
   "type": "registry:ui",
-  "title": "RadialChart (径向环与仪表盘)",
-  "description": "包含多环径向进度 RadialChart 与半圆弧形仪表盘 GaugeChart。",
+  "title": "RadialChart (环形进度与仪表盘)",
+  "description": "多环进度图和半圆仪表盘。",
   "dependencies": [
     "cn",
     "recharts"

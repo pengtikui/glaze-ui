@@ -1,6 +1,6 @@
-# TopologyCanvas (拓扑观测画布)
+# TopologyCanvas (拓扑画布)
 
-> 基于 @xyflow/react 与 elkjs (Eclipse Layout Kernel) 封装的 Glaze 拓扑可视化画布，内置无重叠分组自动布局、无描边主题、点击上下游链路追踪高亮、搜索/状态过滤与故障推演状态覆写。
+> 可缩放拖动的拓扑图，自动布局，点击高亮上下游。
 
 ## Installation (shadcn CLI)
 

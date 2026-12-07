@@ -2,8 +2,8 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "target-line-card",
   "type": "registry:component",
-  "title": "W27 目标基线折线宽卡 (TargetLineCard)",
-  "description": "目标基线折线宽卡（W27 · 尺寸 W）— 带参考红线折线 · 状态徽章",
+  "title": "W27 折线 · 目标线 (TargetLineCard)",
+  "description": "折线 · 目标线（W27 · 尺寸 W）— 折线 · 目标参考线 · 状态标签",
   "registryDependencies": [
     "@glaze/line-chart",
     "@glaze/status-pill",

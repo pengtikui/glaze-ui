@@ -105,8 +105,8 @@ function PromptInputInteractiveDemo() {
   const [deepThink, setDeepThink] = React.useState(true)
   const [webSearch, setWebSearch] = React.useState(false)
   const [attachments, setAttachments] = React.useState<PromptAttachmentItem[]>([
-    { id: 'a1', name: 'tokens.ts', size: '14 KB', kind: 'code', hue: 'periwinkle' },
-    { id: 'a2', name: 'bento-spec.png', size: '420 KB', kind: 'image', hue: 'lilac' },
+    { id: 'a1', name: 'orders.ts', size: '14 KB', kind: 'code', hue: 'periwinkle' },
+    { id: 'a2', name: '延迟曲线.png', size: '420 KB', kind: 'image', hue: 'lilac' },
   ])
 
   const handleSubmit = () => {
@@ -126,7 +126,7 @@ function PromptInputInteractiveDemo() {
         <PromptInputTextarea
           value={value}
           onChange={(e) => setValue(e.target.value)}
-          placeholder="输入指令，按 Enter 模拟流式发送…"
+          placeholder="给助手发消息…"
         />
         <PromptInputToolbar>
           <PromptInputTools>
@@ -177,13 +177,13 @@ function ReasoningStreamingDemo() {
         <ReasoningTrigger />
         <ReasoningContent>
           {streaming
-            ? '正在检索 Base UI 1.9 Collapsible 规范，检查 --collapsible-panel-height 纯 CSS 动画参数…'
-            : '已确认使用 Base UI Collapsible + 200ms cubic-bezier(0.22, 1, 0.36, 1) 过渡，无任何 JS 动画帧开销。'}
+            ? '正在对比近 7 天订单接口的慢查询日志，定位延迟升高的时间点…'
+            : '延迟从周三 14:00 的发布后开始升高，原因是 orders 表新增的筛选条件没有命中索引。'}
         </ReasoningContent>
       </Reasoning>
       <div className="flex justify-end">
         <Button size="sm" variant="secondary" onClick={() => setStreaming((s) => !s)}>
-          {streaming ? '切换为已完成态' : '重新模拟流式思考'}
+          {streaming ? '完成' : '重新思考'}
         </Button>
       </div>
     </div>
@@ -197,7 +197,7 @@ function ConfirmationInteractiveDemo() {
       <AiConfirmation
         state={state}
         risk="high"
-        title="申请执行数据库索引迁移"
+        title="执行数据库索引迁移"
         description="将在主库 orders 表创建并发索引，预计耗时 18 秒且不阻塞读写。"
         command="CREATE INDEX CONCURRENTLY idx_orders_tenant_created ON orders (tenant_id, created_at DESC);"
         onApprove={() => setState('approved')}
@@ -206,7 +206,7 @@ function ConfirmationInteractiveDemo() {
       {state !== 'requested' && (
         <div className="flex justify-end">
           <Button size="sm" variant="ghost" onClick={() => setState('requested')}>
-            重置为待确认
+            重置
           </Button>
         </div>
       )}
@@ -235,16 +235,16 @@ function ContextAndModelDemo() {
 }
 
 function FileTreeDemo() {
-  const [selected, setSelected] = React.useState('registry/glaze/ui/reasoning.tsx')
+  const [selected, setSelected] = React.useState('src/services/auth/token.ts')
   const nodes: AiFileTreeNode[] = [
     {
-      path: 'registry',
-      name: 'registry/glaze/ui',
+      path: 'src',
+      name: 'src/services/auth',
       type: 'folder',
       children: [
-        { path: 'registry/glaze/ui/conversation.tsx', name: 'conversation.tsx', type: 'file', status: 'added' },
-        { path: 'registry/glaze/ui/reasoning.tsx', name: 'reasoning.tsx', type: 'file', status: 'added' },
-        { path: 'registry/glaze/ui/index.ts', name: 'index.ts', type: 'file', status: 'modified' },
+        { path: 'src/services/auth/session.ts', name: 'session.ts', type: 'file', status: 'added' },
+        { path: 'src/services/auth/token.ts', name: 'token.ts', type: 'file', status: 'added' },
+        { path: 'src/services/auth/index.ts', name: 'index.ts', type: 'file', status: 'modified' },
       ],
     },
   ]
@@ -254,7 +254,7 @@ function FileTreeDemo() {
         nodes={nodes}
         selectedPath={selected}
         onSelectPath={setSelected}
-        defaultExpanded={['registry']}
+        defaultExpanded={['src']}
       />
     </div>
   )
@@ -271,16 +271,16 @@ export const AI_DEMOS: Record<string, ComponentDemoGroup> = {
             <Message from="user">
               <MessageAvatar from="user" label="PT" />
               <MessageContent from="user">
-                帮我总结一下 Glaze UI 的卡片圆角和色彩规则。
+                帮我总结一下上周订单服务的告警。
               </MessageContent>
             </Message>
             <Message from="assistant">
               <MessageAvatar from="assistant" />
               <MessageContent from="assistant">
                 <p className="m-0">
-                  Glaze 画布固定为 --glaze-canvas，卡片统一采用 28px 圆角且严禁添加描边或阴影，依靠纯白与 9 组柔彩底色建立自然层级。
+                  上周共 12 条告警：9 条是周三发布后的延迟偏高，回滚后已恢复；另外 3 条是磁盘用量提醒，暂时不用处理。
                 </p>
-                <MessageQuickToolbar textToCopy="Glaze 画布固定为 --glaze-canvas，卡片统一采用 28px 圆角且严禁添加描边或阴影。" />
+                <MessageQuickToolbar textToCopy="上周共 12 条告警：9 条是周三发布后的延迟偏高，回滚后已恢复；另外 3 条是磁盘用量提醒，暂时不用处理。" />
               </MessageContent>
             </Message>
           </ConversationContent>
@@ -302,13 +302,13 @@ export function Example() {
       <ConversationContent>
         <Message from="user">
           <MessageAvatar from="user" label="PT" />
-          <MessageContent from="user">帮我总结一下 Glaze UI 的圆角规范。</MessageContent>
+          <MessageContent from="user">帮我总结一下上周订单服务的告警。</MessageContent>
         </Message>
         <Message from="assistant">
           <MessageAvatar from="assistant" />
           <MessageContent from="assistant">
-            <p className="m-0">卡片统一 28px 圆角，无描边无阴影。</p>
-            <MessageQuickToolbar textToCopy="卡片统一 28px 圆角，无描边无阴影。" />
+            <p className="m-0">上周共 12 条告警：9 条是周三发布后的延迟偏高，回滚后已恢复。</p>
+            <MessageQuickToolbar textToCopy="上周共 12 条告警：9 条是周三发布后的延迟偏高，回滚后已恢复。" />
           </MessageContent>
         </Message>
       </ConversationContent>
@@ -319,24 +319,22 @@ export function Example() {
     examples: [
       {
         id: 'branch-and-actions',
-        title: '分支与操作栏',
-        description: 'MessageBranch 切换多个候选回复，MessageQuickToolbar 提供复制与重新生成。',
+        title: '多版本回复',
+        description: 'MessageBranch 切换回复版本，MessageQuickToolbar 放复制和重新生成。',
         render: () => <ConversationBranchDemo />,
         code: `import { Message, MessageAvatar, MessageBranch, MessageContent, MessageQuickToolbar } from '@/components/ui/conversation'`,
       },
       {
         id: 'empty-state',
         title: '空状态',
-        description: 'ConversationEmptyState 在无消息时展示图标、标题与描述，children 可放快捷提示。',
         render: () => (
           <ConversationEmptyState
-            title="Glaze AI 助手已就绪"
-            description="支持代码审查、指标诊断与 Bento 看板生成。"
+            title="今天想聊点什么？"
             hue="periwinkle"
           >
             <AiSuggestions>
-              <AiSuggestion suggestion="生成 4 列监控大屏" variant="tinted" hue="sky" />
-              <AiSuggestion suggestion="检查无障碍键盘导航" variant="tinted" hue="mint" />
+              <AiSuggestion suggestion="总结今天的告警" variant="tinted" hue="sky" />
+              <AiSuggestion suggestion="排查订单接口变慢" variant="tinted" hue="mint" />
             </AiSuggestions>
           </ConversationEmptyState>
         ),
@@ -362,7 +360,7 @@ export function Example() {
 export function Example() {
   return (
     <PromptInput onSubmit={() => {}}>
-      <PromptInputTextarea placeholder="向智能体提问，Enter 发送…" />
+      <PromptInputTextarea placeholder="给助手发消息…" />
       <PromptInputToolbar>
         <PromptInputTools>
           <PromptInputAction active hue="lilac">深度思考</PromptInputAction>
@@ -377,7 +375,6 @@ export function Example() {
       {
         id: 'submit-states',
         title: '发送状态',
-        description: 'PromptInputSubmit 按 status 切换 ready / submitted / streaming / error 四种状态。',
         minHeight: 140,
         render: () => (
           <div className="flex flex-wrap items-center gap-6">
@@ -404,7 +401,7 @@ export function Example() {
     <Reasoning isStreaming={false} duration={3.4} defaultOpen>
       <ReasoningTrigger />
       <ReasoningContent>
-        对比候选架构并确认纯 CSS 过渡参数，确保零卡顿。
+        延迟从周三 14:00 的发布后开始升高，原因是 orders 表新增的筛选条件没有命中索引。
       </ReasoningContent>
     </Reasoning>
   )
@@ -413,16 +410,16 @@ export function Example() {
     examples: [
       {
         id: 'hues',
-        title: '色相变体',
-        description: '通过 hue 切换柔彩表面（如 periwinkle、aqua），用于区分不同模型或子智能体。',
+        title: '颜色',
+        description: 'hue 换底色，可以用来区分不同模型。',
         render: () => (
           <div className="flex w-full max-w-xl flex-col gap-2.5">
             <Reasoning hue="periwinkle" duration={1.9} defaultOpen={false}>
-              <ReasoningTrigger title="架构规划思考 · 1.9 秒" />
+              <ReasoningTrigger title="架构规划 · 1.9 秒" />
               <ReasoningContent>已拆解为 4 个独立模块并检查循环依赖。</ReasoningContent>
             </Reasoning>
             <Reasoning hue="aqua" duration={0.8} defaultOpen={false}>
-              <ReasoningTrigger title="SQL 查询优化思考 · 0.8 秒" />
+              <ReasoningTrigger title="SQL 优化 · 0.8 秒" />
               <ReasoningContent>已将全表扫描改写为覆盖索引分页查询。</ReasoningContent>
             </Reasoning>
           </div>
@@ -438,31 +435,31 @@ export function Example() {
         <div className="w-full max-w-xl">
           <ChainOfThought defaultOpen>
             <ChainOfThoughtHeader badge={<HueTag hue="mint" size="xs">3 步</HueTag>}>
-              已完成 3 步文档与代码库调研
+              排查订单接口变慢
             </ChainOfThoughtHeader>
             <ChainOfThoughtContent>
               <ChainOfThoughtStep
-                label="检索 Glaze Token 定义"
-                description="定位 HUE_PALETTES 与 TILE_THEMES 柔彩映射表"
+                label="查询近 7 天延迟指标"
+                description="P99 从周三 14:00 起由 45ms 升到 180ms"
                 duration="120ms"
                 status="complete"
               />
               <ChainOfThoughtStep
-                label="对比 shadcn AI Elements 组件清单"
+                label="查阅联合索引文档"
                 duration="340ms"
                 status="complete"
               >
                 <ChainOfThoughtSearchResults>
-                  <ChainOfThoughtSearchResult href="https://ui.shadcn.com/docs/ai-elements" hue="periwinkle">
-                    ui.shadcn.com/docs/ai-elements
+                  <ChainOfThoughtSearchResult href="https://www.postgresql.org/docs/current/indexes-multicolumn.html" hue="periwinkle">
+                    postgresql.org/docs/indexes-multicolumn
                   </ChainOfThoughtSearchResult>
-                  <ChainOfThoughtSearchResult href="https://base-ui.com" hue="sky">
-                    base-ui.com
+                  <ChainOfThoughtSearchResult href="https://www.postgresql.org/docs/current/using-explain.html" hue="sky">
+                    postgresql.org/docs/using-explain
                   </ChainOfThoughtSearchResult>
                 </ChainOfThoughtSearchResults>
               </ChainOfThoughtStep>
               <ChainOfThoughtStep
-                label="验证 Astro 静态构建与类型检查"
+                label="在预发环境验证新索引"
                 status="active"
               />
             </ChainOfThoughtContent>
@@ -522,21 +519,21 @@ export function Example() {
         <div className="w-full max-w-xl">
           <AiPlan defaultOpen>
             <AiPlanHeader
-              title="重构认证中间件执行计划"
-              description="共 4 个阶段 · 自动校验单元测试"
+              title="重构认证中间件"
+              description="预计还需 2 分钟"
               completed={2}
               total={4}
               streaming
             />
             <AiPlanContent>
               <AiPlanStep title="提取 JWT 校验工具函数" status="done" duration="0.6s" />
-              <AiPlanStep title="替换旧版 Session Cookie 解析逻辑" status="done" duration="1.1s" />
+              <AiPlanStep title="替换旧版 Cookie 解析逻辑" status="done" duration="1.1s" />
               <AiPlanStep title="补充刷新令牌并发锁测试" detail="正在运行 vitest auth.spec.ts" status="running" />
               <AiPlanStep title="更新 API 迁移文档" status="pending" />
             </AiPlanContent>
             <AiPlanFooter>
-              <Button size="sm" variant="secondary">暂停计划</Button>
-              <Button size="sm" variant="primary">查看完整日志</Button>
+              <Button size="sm" variant="secondary">暂停</Button>
+              <Button size="sm" variant="primary">查看日志</Button>
             </AiPlanFooter>
           </AiPlan>
         </div>
@@ -556,7 +553,7 @@ export function Example() {
     <AiConfirmation
       state="requested"
       risk="high"
-      title="申请执行数据库索引迁移"
+      title="执行数据库索引迁移"
       description="将在主库 orders 表创建并发索引。"
       command="CREATE INDEX CONCURRENTLY idx_orders_tenant ON orders (tenant_id);"
       onApprove={() => {}}
@@ -569,11 +566,11 @@ export function Example() {
       {
         id: 'risk-levels',
         title: '风险等级',
-        description: 'risk 取 low / medium / high，分别映射天蓝、杏桃与珊瑚色板。',
+        description: 'risk 可选 low、medium、high。',
         render: () => (
           <div className="flex w-full max-w-xl flex-col gap-3">
             <AiConfirmation risk="low" state="approved" title="读取只读监控指标" description="已自动放行只读 Prometheus 查询。" />
-            <AiConfirmation risk="medium" state="requested" title="更新 Staging 环境变量" description="将新增 FEATURE_AI_TRACE=true。" />
+            <AiConfirmation risk="medium" state="requested" title="更新预发环境变量" description="将新增 FEATURE_AI_TRACE=true。" />
             <AiConfirmation risk="high" state="rejected" title="清空生产缓存分片" description="已被值班工程师拒绝。" />
           </div>
         ),
@@ -587,21 +584,21 @@ export function Example() {
       render: () => (
         <div className="flex w-full max-w-xl flex-col gap-4">
           <p className="m-0 text-[14px] leading-relaxed text-glaze-n900">
-            Glaze 组件基于 Base UI 1.9 原语构建，通过 <code className="rounded bg-glaze-n50 px-1 py-0.5 text-[12px]">render</code> 属性实现无障碍触发器组合
+            用 <code className="rounded bg-glaze-n50 px-1 py-0.5 text-[12px]">CONCURRENTLY</code> 创建索引不会阻塞表的写入
             <InlineCitation
               index={1}
-              title="Base UI Composition Guide"
-              url="https://base-ui.com/react/handbook/composition"
-              domain="base-ui.com"
-              snippet="Use the render prop instead of Radix asChild to compose custom triggers safely."
+              title="PostgreSQL 文档：CREATE INDEX"
+              url="https://www.postgresql.org/docs/current/sql-createindex.html"
+              domain="postgresql.org"
+              snippet="并发创建索引时不会阻塞对表的插入、更新和删除。"
             />
-            ，并遵循 4 列 Dense Bento 栅格与无描边卡片体系
+            ，但耗时更长，失败后会留下无效索引，需要删除后重建
             <InlineCitation
               index={2}
-              title="Glaze Design Foundations"
-              url="https://github.com/pengtikui/glaze-ui"
-              domain="glaze-ui.dev"
-              snippet="画布背景 --glaze-canvas，卡片 28px 圆角无描边，推荐 60% 纯白 + 30% 柔彩 + 10% 深色卡。"
+              title="PostgreSQL 文档：REINDEX"
+              url="https://www.postgresql.org/docs/current/sql-reindex.html"
+              domain="postgresql.org"
+              snippet="并发创建失败留下的无效索引可以删除后重建。"
               hue="sky"
             />
             。
@@ -610,18 +607,18 @@ export function Example() {
             <AiSourcesTrigger count={2} />
             <AiSourcesContent>
               <AiSourceItem
-                title="Base UI v1.9 Composition Handbook"
-                url="https://base-ui.com/react/handbook/composition"
-                domain="base-ui.com"
-                snippet="详解 render prop、Floating UI 定位与纯 CSS data-starting-style 动画。"
+                title="PostgreSQL 文档：CREATE INDEX"
+                url="https://www.postgresql.org/docs/current/sql-createindex.html"
+                domain="postgresql.org"
+                snippet="并发创建索引时不会阻塞对表的插入、更新和删除。"
                 score={0.97}
                 hue="sky"
               />
               <AiSourceItem
-                title="shadcn/ui AI Elements Patterns"
-                url="https://ui.shadcn.com/docs/ai-elements"
-                domain="ui.shadcn.com"
-                snippet="面向 Agentic 应用的标准化对话、思维链、工具与引用模式。"
+                title="PostgreSQL 文档：REINDEX"
+                url="https://www.postgresql.org/docs/current/sql-reindex.html"
+                domain="postgresql.org"
+                snippet="并发创建失败留下的无效索引可以删除后重建。"
                 score={0.93}
                 hue="periwinkle"
               />
@@ -639,14 +636,14 @@ export function Example() {
       render: () => (
         <div className="flex w-full max-w-2xl flex-col gap-3">
           <AiCodeBlock
-            filename="registry/glaze/styles/glaze.css"
+            filename="src/styles/skeleton.css"
             language="diff"
             diff
-            code={`--- a/glaze.css\n+++ b/glaze.css\n- .old-pulse { opacity: 0.5; }\n+ .animate-glaze-shimmer {\n+   animation: glaze-shimmer 2.2s linear infinite;\n+ }`}
+            code={`--- a/skeleton.css\n+++ b/skeleton.css\n- .skeleton { opacity: 0.5; }\n+ .skeleton {\n+   animation: shimmer 2.2s linear infinite;\n+ }`}
           />
           <AiTerminal
-            command="pnpm run build:registry && pnpm run typecheck"
-            output={`✓ Built 202 registry items to public/r/\n✓ Generated public/llms-full.txt\n✓ TypeScript strict check passed (0 errors)`}
+            command="pnpm run lint && pnpm test"
+            output={`✓ Lint passed (0 errors)\n✓ 18 test suites passed\n✓ Done in 12.4s`}
             status="success"
             exitCode={0}
           />
@@ -658,14 +655,14 @@ export function Example() {
       {
         id: 'dark-code-block',
         title: '深色与终端',
-        description: 'AiCodeBlock 通过 variant="dark" 使用深色表面，AiTerminal 在 status="running" 时显示闪烁光标。',
+        description: 'variant="dark" 用深色背景；status="running" 显示光标。',
         render: () => (
           <div className="flex w-full max-w-2xl flex-col gap-3">
             <AiCodeBlock
               variant="dark"
               filename="agent.ts"
               language="ts"
-              code={`const result = await streamText({\n  model: google('gemini-3-pro'),\n  prompt: '设计 Glaze AI Elements',\n})`}
+              code={`const result = await streamText({\n  model: google('gemini-3-pro'),\n  prompt: '总结上周的订单告警',\n})`}
             />
             <AiTerminal
               command="pnpm test --watch"
@@ -690,9 +687,9 @@ export function Example() {
           </AiSuggestions>
           <AiQueue
             items={[
-              { id: '1', title: '运行 TypeScript 严格校验', meta: '运行中', status: 'running' },
-              { id: '2', title: '生成静态文档站产物', meta: '待执行', status: 'pending' },
-              { id: '3', title: '编译 12 个 AI Elements 组件', meta: '1.1s', status: 'completed' },
+              { id: '1', title: '运行类型检查', meta: '运行中', status: 'running' },
+              { id: '2', title: '部署到预发环境', meta: '待执行', status: 'pending' },
+              { id: '3', title: '安装依赖', meta: '1.1s', status: 'completed' },
             ]}
           />
         </div>
@@ -716,8 +713,8 @@ export function Example() {
       render: () => (
         <div className="flex w-full max-w-2xl flex-col gap-4">
           <AiArtifact
-            title="KPI 摘要卡产物"
-            subtitle="由 Glaze AI 生成 · 支持预览/源码切换"
+            title="吞吐量卡片"
+            subtitle="2 分钟前生成"
             badge="TSX"
             copyText={`<Tile tone="periwinkle">48.2k tokens</Tile>`}
             preview={
@@ -736,7 +733,7 @@ export function Example() {
               />
             }
           />
-          <AiCheckpoint label="检查点 #2 · 产物已生成" timestamp="11:32" onRestore={() => {}} />
+          <AiCheckpoint label="检查点 #2 · 已生成卡片" timestamp="11:32" onRestore={() => {}} />
         </div>
       ),
       code: `import { AiArtifact, AiFileTree, AiCheckpoint } from '@/components/ui/ai-artifact'`,
@@ -744,8 +741,7 @@ export function Example() {
     examples: [
       {
         id: 'file-tree',
-        title: '变更文件树',
-        description: 'AiFileTree 以树形展示新增、修改、删除的文件，支持展开折叠与 onSelectPath 选中回调。',
+        title: '变更文件',
         render: () => <FileTreeDemo />,
         code: `import { AiFileTree } from '@/components/ui/ai-artifact'`,
       },

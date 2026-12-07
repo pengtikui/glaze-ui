@@ -38,12 +38,12 @@ interface ScheduleEvent {
 }
 
 const INITIAL_EVENTS: ScheduleEvent[] = [
-  { id: 'e1', day: 0, time: '10:00', duration: '45m', title: 'Glaze v2.1 卡片分类复盘', calendar: 'design', hue: 'periwinkle', location: '会议室 A · 飞书视频', attendees: ['林', '陈', '许'] },
-  { id: 'e2', day: 0, time: '15:00', duration: '60m', title: '华东客户私有 Registry 方案演示', calendar: 'customer', hue: 'mint', location: '线上会议室', attendees: ['周', '林'] },
-  { id: 'e3', day: 1, time: '11:00', duration: '30m', title: 'TanStack Table 性能优化同步', calendar: 'eng', hue: 'sky', location: '技术讨论区', attendees: ['陈', '陆'] },
-  { id: 'e4', day: 2, time: '14:00', duration: '90m', title: 'AI Elements 交互走查与体验评审', calendar: 'design', hue: 'lilac', location: 'Design Lab', attendees: ['林', '许', '陈'] },
-  { id: 'e5', day: 3, time: '10:30', duration: '45m', title: 'Q4 营收与订阅转化分析会', calendar: 'customer', hue: 'peach', location: '大会议室 B', attendees: ['周', '许'] },
-  { id: 'e6', day: 4, time: '16:00', duration: '60m', title: '周五研发闪电分享 & Demo Day', calendar: 'eng', hue: 'aqua', location: '大厅剧场', attendees: ['林', '陈', '周', '陆'] },
+  { id: 'e1', day: 0, time: '10:00', duration: '45m', title: '10 月版本复盘', calendar: 'design', hue: 'periwinkle', location: '会议室 A · 飞书视频', attendees: ['林', '陈', '许'] },
+  { id: 'e2', day: 0, time: '15:00', duration: '60m', title: '华东客户方案演示', calendar: 'customer', hue: 'mint', location: '线上会议室', attendees: ['周', '林'] },
+  { id: 'e3', day: 1, time: '11:00', duration: '30m', title: '列表性能优化同步', calendar: 'eng', hue: 'sky', location: '技术讨论区', attendees: ['陈', '陆'] },
+  { id: 'e4', day: 2, time: '14:00', duration: '90m', title: '新手引导交互评审', calendar: 'design', hue: 'lilac', location: 'Design Lab', attendees: ['林', '许', '陈'] },
+  { id: 'e5', day: 3, time: '10:30', duration: '45m', title: 'Q4 营收分析会', calendar: 'customer', hue: 'peach', location: '大会议室 B', attendees: ['周', '许'] },
+  { id: 'e6', day: 4, time: '16:00', duration: '60m', title: '周五技术分享', calendar: 'eng', hue: 'aqua', location: '大厅剧场', attendees: ['林', '陈', '周', '陆'] },
 ]
 
 const WEEK_DAYS = [
@@ -93,7 +93,7 @@ export function CalendarPlannerPage() {
       setEvents((prev) => [...prev, next])
       setDrawerOpen(false)
       form.reset()
-      toast({ title: '已创建新日程', description: `${next.time} · ${next.title}`, status: 'normal' })
+      toast({ title: '日程已创建', description: `${next.time} · ${next.title}`, status: 'normal' })
     },
   })
 
@@ -103,14 +103,9 @@ export function CalendarPlannerPage() {
     <div className="min-h-screen bg-glaze-canvas text-glaze-n900">
       <div className="mx-auto flex max-w-[1380px] flex-col gap-6 px-4 py-8 sm:px-6">
         <header className="flex flex-wrap items-end justify-between gap-4">
-          <div className="flex flex-col gap-1">
-            <span className="text-[12px] font-semibold tracking-[0.06em] text-glaze-n600">
-              PAGE 12 · PLAN.CAL · 日程排期与团队预约中心
-            </span>
-            <h1 className="m-0 font-glaze-display text-[32px] leading-10 font-extrabold tracking-[-0.02em] text-glaze-sky-900">
-              团队日程与会议预约
-            </h1>
-          </div>
+          <h1 className="m-0 font-glaze-display text-[32px] leading-10 font-extrabold tracking-[-0.02em] text-glaze-sky-900">
+            团队日程
+          </h1>
 
           <div className="flex flex-wrap items-center gap-2.5">
             <SegmentedControl
@@ -118,8 +113,8 @@ export function CalendarPlannerPage() {
               value={mode}
               onValueChange={setMode}
               options={[
-                { value: 'schedule', label: '团队周视图' },
-                { value: 'booking', label: '对外预约页' },
+                { value: 'schedule', label: '周视图' },
+                { value: 'booking', label: '预约页' },
               ]}
             />
             <Button variant="primary" size="sm" onClick={() => setDrawerOpen(true)}>
@@ -148,7 +143,7 @@ export function CalendarPlannerPage() {
 
               <Tile tone="white" className="min-h-0 justify-start gap-3.5 p-5">
                 <span className="font-glaze-display text-[15px] font-extrabold text-glaze-sky-900">
-                  我的日历图层
+                  我的日历
                 </span>
                 <div className="flex flex-col gap-2.5">
                   {[
@@ -179,7 +174,7 @@ export function CalendarPlannerPage() {
                   {selectedDate ? format(selectedDate, 'MM 月 dd 日') : '本周'}
                 </span>
                 <span className="text-[12.5px] text-white/80">
-                  本周共排期 {visibleEvents.length} 场核心会议
+                  本周 {visibleEvents.length} 场会议
                 </span>
               </Tile>
             </aside>
@@ -188,7 +183,7 @@ export function CalendarPlannerPage() {
               <Tile tone="white" className="h-full flex-1 justify-start gap-4 p-5">
                 <div className="flex items-center justify-between">
                   <span className="font-glaze-display text-[18px] font-extrabold text-glaze-sky-900">
-                    2026 年 11 月第 4 周排期
+                    2026 年 11 月第 4 周
                   </span>
                   <StatusPill status="normal" label={`${visibleEvents.length} 项日程`} size="sm" />
                 </div>
@@ -212,7 +207,7 @@ export function CalendarPlannerPage() {
 
                         {dayEvents.length === 0 ? (
                           <div className="flex flex-1 items-center justify-center text-[12px] text-glaze-n500">
-                            专注时段
+                            无日程
                           </div>
                         ) : (
                           dayEvents.map((ev) => {
@@ -273,25 +268,24 @@ export function CalendarPlannerPage() {
         open={drawerOpen}
         onOpenChange={setDrawerOpen}
         side="right"
-        title="新建团队日程"
-        description="填写主题、时间与所属图层后将即时同步至周视图"
+        title="新建日程"
       >
         <Form form={form} className="flex flex-col gap-4">
           <form.Field
             name="title"
             validators={{
-              onChange: ({ value }) => (!value.trim() ? '请填写日程主题' : undefined),
+              onChange: ({ value }) => (!value.trim() ? '请填写主题' : undefined),
             }}
           >
             {(field) => (
               <FormItem field={field}>
-                <FormLabel required>日程主题</FormLabel>
+                <FormLabel required>主题</FormLabel>
                 <FormControl>
                   <Input
                     value={field.state.value}
                     onBlur={field.handleBlur}
                     onChange={(e) => field.handleChange(e.target.value)}
-                    placeholder="如：组件库无障碍规范走查"
+                    placeholder="如：周会"
                   />
                 </FormControl>
                 <FormMessage />
@@ -336,7 +330,7 @@ export function CalendarPlannerPage() {
           <form.Field name="calendar">
             {(field) => (
               <FormItem field={field}>
-                <FormLabel>日历图层</FormLabel>
+                <FormLabel>所属日历</FormLabel>
                 <FormControl>
                   <Select
                     value={field.state.value}
@@ -355,7 +349,7 @@ export function CalendarPlannerPage() {
           <form.Field name="location">
             {(field) => (
               <FormItem field={field}>
-                <FormLabel>会议地点</FormLabel>
+                <FormLabel>地点</FormLabel>
                 <FormControl>
                   <Input
                     value={field.state.value}
@@ -367,7 +361,7 @@ export function CalendarPlannerPage() {
           </form.Field>
 
           <FormSubmit variant="primary" className="mt-2 w-full">
-            保存到团队日历
+            保存
           </FormSubmit>
         </Form>
       </Drawer>

@@ -2,8 +2,8 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "stock-quote-card",
   "type": "registry:component",
-  "title": "S40 个股报价卡 (StockQuoteCard)",
-  "description": "个股报价卡（S40 · 尺寸 S）— 代码 + 交易状态 · 涨跌幅胶囊 · 现价大字 + 涨跌额 · 分时微线",
+  "title": "S40 个股报价 (StockQuoteCard)",
+  "description": "个股报价（S40 · 尺寸 S）— 代码 + 交易状态 · 涨跌幅胶囊 · 现价大字 + 涨跌额 · 分时微线",
   "registryDependencies": [
     "@glaze/spark-chart",
     "@glaze/style",

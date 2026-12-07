@@ -1,6 +1,6 @@
 # Separator (分隔线)
 
-> 语义化水平或垂直分割线（role="separator"），支持常规与柔浅色调。
+> 水平或垂直分隔线。
 
 ## Installation (shadcn CLI)
 

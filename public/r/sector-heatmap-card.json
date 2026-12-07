@@ -2,8 +2,8 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "sector-heatmap-card",
   "type": "registry:component",
-  "title": "W41 板块涨跌热力卡 (SectorHeatmapCard)",
-  "description": "板块涨跌热力卡（W41 · 尺寸 W）— 涨跌图例条 · 板块热力网格（权重跨 2 列）· 名称 + 涨跌幅",
+  "title": "W41 板块热力 (SectorHeatmapCard)",
+  "description": "板块热力（W41 · 尺寸 W）— 涨跌图例条 · 板块热力网格（权重跨 2 列）· 名称 + 涨跌幅",
   "dependencies": [
     "cn"
   ],

@@ -2,8 +2,8 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "price-ticker-card",
   "type": "registry:component",
-  "title": "T11 自选行情列表 (PriceTickerCard)",
-  "description": "自选行情列表（T11 · 尺寸 T）— 代码 · 现价 · 涨跌胶囊",
+  "title": "T11 自选行情 (PriceTickerCard)",
+  "description": "自选行情（T11 · 尺寸 T）— 代码 · 现价 · 涨跌胶囊",
   "registryDependencies": [
     "@glaze/status-pill",
     "@glaze/style",

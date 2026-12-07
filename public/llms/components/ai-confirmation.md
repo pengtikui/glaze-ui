@@ -1,6 +1,6 @@
-# AiConfirmation (人工审批确认面板)
+# AiConfirmation (操作确认)
 
-> Human-in-the-loop 敏感操作审批面板，支持低/中/高风险色板映射、待执行命令预览与批准/拒绝状态流转。
+> AI 执行敏感操作前，请人批准或拒绝。
 
 ## Installation (shadcn CLI)
 
@@ -27,7 +27,7 @@ Extends: `Omit<React.HTMLAttributes<HTMLDivElement>, 'title'>`
 | `title` | `React.ReactNode` | — | — |
 | `description?` | `React.ReactNode` | — | — |
 | `command?` | `string` | — | Optional tool name or command preview |
-| `approveLabel?` | `string` | `'批准执行'` | — |
+| `approveLabel?` | `string` | `'批准'` | — |
 | `rejectLabel?` | `string` | `'拒绝'` | — |
 | `onApprove?` | `() => void` | — | — |
 | `onReject?` | `() => void` | — | — |
@@ -63,9 +63,9 @@ const RISK_HUE: Record<AiConfirmationRisk, Hue> = {
 }
 
 const RISK_LABEL: Record<AiConfirmationRisk, string> = {
-  low: '常规操作',
-  medium: '敏感操作',
-  high: '高风险操作',
+  low: '低风险',
+  medium: '中风险',
+  high: '高风险',
 }
 
 export interface AiConfirmationProps
@@ -88,7 +88,7 @@ export function AiConfirmation({
   title,
   description,
   command,
-  approveLabel = '批准执行',
+  approveLabel = '批准',
   rejectLabel = '拒绝',
   onApprove,
   onReject,

@@ -19,7 +19,7 @@ export function MetricComparisonTableCard({
         <table className="w-full min-w-140 border-collapse text-left text-[13px]">
           <thead>
             <tr className="border-b border-glaze-n150 text-[12px] text-glaze-n500">
-              <th className="py-2.5 pr-4 font-semibold whitespace-nowrap">对比指标</th>
+              <th className="py-2.5 pr-4 font-semibold whitespace-nowrap">指标</th>
               {columns.map((c) => (
                 <th key={c} className="px-3 py-2.5 font-semibold whitespace-nowrap">
                   {c}

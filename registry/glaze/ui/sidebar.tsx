@@ -498,7 +498,7 @@ export const SidebarContent = React.forwardRef<HTMLElement, React.HTMLAttributes
       <nav
         ref={ref}
         data-sidebar="content"
-        aria-label="主侧边栏导航"
+        aria-label="侧边栏导航"
         className={cn(
           'flex min-h-0 flex-1 flex-col gap-1 overflow-y-auto pb-3',
           collapsed ? 'px-2' : 'px-2.5',

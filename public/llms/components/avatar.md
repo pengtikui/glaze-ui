@@ -1,6 +1,6 @@
-# Avatar (头像与头像组)
+# Avatar (头像)
 
-> 支持图片加载降级文字缩写、9 组柔彩底色与叠放人数溢出提示的 AvatarGroup。
+> 头像和头像组，图片加载失败时显示文字。
 
 ## Installation (shadcn CLI)
 

@@ -1,6 +1,6 @@
-# Reasoning (深度推理折叠块)
+# Reasoning (推理过程)
 
-> 基于 Base UI Collapsible 的流式思维过程组件，支持流式扫光标题、耗时统计、流式自动展开与完成后平滑折叠。
+> 可折叠的 AI 思考过程。
 
 ## Installation (shadcn CLI)
 
@@ -162,10 +162,10 @@ export function ReasoningTrigger({ title, className }: ReasoningTriggerProps) {
   const palette = HUE_PALETTES[hue]
 
   const defaultLabel = isStreaming
-    ? '正在深度思考…'
+    ? '思考中…'
     : duration !== undefined
       ? `已思考 ${duration.toFixed(duration % 1 === 0 ? 0 : 1)} 秒`
-      : '查看推理过程'
+      : '推理过程'
 
   return (
     <BaseCollapsible.Trigger

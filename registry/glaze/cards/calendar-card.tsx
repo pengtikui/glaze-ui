@@ -50,7 +50,7 @@ export function CalendarCard({
     <Tile size="l" tone={tone} className="justify-between gap-2 py-5 px-6">
       <div className="flex items-center justify-between gap-2">
         <span className="font-glaze-display text-[18px] font-extrabold">
-          日程日历
+          日程
         </span>
         <span className="text-[12px] font-semibold" style={{ color: theme.soft }}>
           {selected

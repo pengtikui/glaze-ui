@@ -14,7 +14,7 @@ export interface SocialAudioNowCardProps {
   artist: string
   /** 封面图 URL（可选，不传则渲染唱片柔彩渐变封面） */
   coverSrc?: string
-  /** 封面色相 */
+  /** 封面颜色 */
   coverHue?: Hue
   /** 初始是否正在播放 */
   defaultPlaying?: boolean
@@ -119,7 +119,7 @@ export function SocialAudioNowCard({
           }}
         >
           {playing ? <Pause size={12} weight="fill" /> : <Play size={12} weight="fill" />}
-          <span>{playing ? '正在播放' : '点击试听'}</span>
+          <span>{playing ? '暂停' : '播放'}</span>
         </button>
 
         <button

@@ -26,37 +26,37 @@ const PLANS: {
 }[] = [
   {
     id: 'starter',
-    name: 'Starter 个人版',
+    name: '个人版',
     tone: 'white',
     monthlyPrice: 0,
-    desc: '适合独立开发者与小规模原型验证',
-    features: ['最多 3 个项目空间', '基础组件与卡片全部免费', '社区工单响应', '7 天操作审计日志'],
+    desc: '适合个人开发者',
+    features: ['最多 3 个项目', '基础功能免费', '社区支持', '7 天审计日志'],
     cta: '免费开始',
   },
   {
     id: 'pro',
-    name: 'Pro 团队协作版',
-    badge: '最受欢迎',
+    name: '团队版',
+    badge: '推荐',
     tone: 'sky-dark',
     monthlyPrice: 129,
-    desc: '面向成长型研发与设计团队的完整工作流',
-    features: ['无限项目与私有 Registry 托管', 'AI Copilot 与实时多端协同', '99.95% SLA 与专属技术支持', '180 天审计日志与角色权限'],
-    cta: '升级至 Pro',
+    desc: '适合研发与设计团队',
+    features: ['项目数量不限', 'AI 助手与多人实时协作', '99.95% SLA，工单 4 小时内响应', '180 天审计日志与角色权限'],
+    cta: '升级',
   },
   {
     id: 'enterprise',
-    name: 'Enterprise 企业版',
+    name: '企业版',
     tone: 'periwinkle',
     monthlyPrice: 369,
-    desc: '金融与大型组织私有化部署与安全合规',
-    features: ['SAML SSO / SCIM 自动同步', '独立专享集群与 VPC 对等连接', '自定义数据保留策略与合规报告', '7×24 专属架构师驻场响应'],
-    cta: '联系商务顾问',
+    desc: '适合需要私有化部署的组织',
+    features: ['SAML SSO 与 SCIM 同步', '独立集群与 VPC 对等连接', '自定义数据保留期与合规报告', '7×24 技术支持'],
+    cta: '联系销售',
   },
 ]
 
 export function PricingComparisonBlock({
-  title = '透明灵活的团队订阅方案',
-  subtitle = '按需增减协作席位，年付立享 8 折优惠，随时可无损切换档位',
+  title = '订阅方案',
+  subtitle,
 }: PricingComparisonBlockProps) {
   const toast = useToast()
   const [billing, setBilling] = React.useState<'monthly' | 'yearly'>('yearly')
@@ -67,18 +67,15 @@ export function PricingComparisonBlock({
     <section className="flex flex-col gap-6">
       <div className="flex flex-wrap items-end justify-between gap-4">
         <div>
-          <HueTag hue="periwinkle" size="sm">
-            Pricing & Plans
-          </HueTag>
-          <h2 className="m-0 mt-2 font-glaze-display text-[26px] font-extrabold text-glaze-sky-900">
+          <h2 className="m-0 font-glaze-display text-[26px] font-extrabold text-glaze-sky-900">
             {title}
           </h2>
-          <p className="m-0 mt-1 text-[14px] text-glaze-n700">{subtitle}</p>
+          {subtitle && <p className="m-0 mt-1 text-[14px] text-glaze-n700">{subtitle}</p>}
         </div>
 
         <div className="flex flex-wrap items-center gap-3">
           <div className="flex items-center gap-2">
-            <span className="shrink-0 text-[13px] font-semibold text-glaze-n700">团队席位</span>
+            <span className="shrink-0 text-[13px] font-semibold text-glaze-n700">席位</span>
             <NumberField
               surface="white"
               unit="席"
@@ -97,8 +94,8 @@ export function PricingComparisonBlock({
             onValueChange={setBilling}
             listClassName="bg-glaze-n0"
             options={[
-              { value: 'monthly', label: '按月付费' },
-              { value: 'yearly', label: '按年省 20%' },
+              { value: 'monthly', label: '月付' },
+              { value: 'yearly', label: '年付 8 折' },
             ]}
           />
         </div>
@@ -162,7 +159,7 @@ export function PricingComparisonBlock({
                 onClick={() =>
                   toast({
                     title: `已选择 ${plan.name}`,
-                    description: `${seatCount} 席位 · ${billing === 'yearly' ? '年付方案' : '月付方案'}`,
+                    description: `${seatCount} 席位 · ${billing === 'yearly' ? '年付' : '月付'}`,
                     status: 'normal',
                   })
                 }
@@ -177,14 +174,14 @@ export function PricingComparisonBlock({
 
       <Tile tone="white" size="s" className="gap-3 p-6">
         <span className="font-glaze-display text-[16px] font-extrabold text-glaze-sky-900">
-          计费常见问题
+          常见问题
         </span>
         <Accordion defaultValue={['q1']}>
-          <AccordionItem value="q1" title="可以随时升级或减少团队席位吗？">
-            可以。所有变更按天自动折算差价并在下个账单周期抵扣，无需联系人工客服。
+          <AccordionItem value="q1" title="可以随时增减席位吗？">
+            可以。差价按天折算，在下期账单里结算。
           </AccordionItem>
-          <AccordionItem value="q2" title="私有 Registry 与组件源码归属权如何约定？">
-            你通过 shadcn CLI 安装的所有源码与自定义组件 100% 归属你的仓库，无任何运行时锁定。
+          <AccordionItem value="q2" title="可以开发票吗？">
+            可以。付款后在「账单」里申请，3 个工作日内开出电子发票。
           </AccordionItem>
         </Accordion>
       </Tile>

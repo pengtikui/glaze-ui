@@ -36,7 +36,7 @@ export interface CreatorProfileGridCardProps {
   avatarSrc?: string
   /** 头像缩写 */
   initials: string
-  /** 头像色相 */
+  /** 头像颜色 */
   avatarHue?: Hue
   /** 是否认证 */
   verified?: boolean
@@ -46,11 +46,11 @@ export interface CreatorProfileGridCardProps {
   status?: Status
   /** 状态胶囊文案 */
   statusLabel?: string
-  /** 2×2 社交平台子瓷砖列表（支持 65 个平台，最多 4 张） */
+  /** 2×2 平台入口列表（最多 4 个） */
   tiles: CreatorProfileGridTileItem[]
   /** 底部精选作品 / 订阅入口条 */
   featured?: CreatorProfileFeaturedLink
-  /** 点击子瓷砖或精选入口回调 */
+  /** 点击平台入口或精选作品时的回调 */
   onNavigate?: (label: string, href?: string) => void
   /** 关注切换回调 */
   onFollowChange?: (following: boolean) => void

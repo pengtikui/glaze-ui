@@ -2,8 +2,8 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "health-pulse-card",
   "type": "registry:component",
-  "title": "S23 心率脉搏卡 (HealthPulseCard)",
-  "description": "心率脉搏卡（S23 · 尺寸 S）— BPM 大数字 · 心电折线",
+  "title": "S23 心率 (HealthPulseCard)",
+  "description": "心率（S23 · 尺寸 S）— BPM 大数字 · 心电折线",
   "dependencies": [
     "@phosphor-icons/react"
   ],

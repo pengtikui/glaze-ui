@@ -2,8 +2,8 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "horizontal-bar-rank-card",
   "type": "registry:component",
-  "title": "W26 横向条形排行宽卡 (HorizontalBarRankCard)",
-  "description": "横向条形排行宽卡（W26 · 尺寸 W）— 横向圆角条形图 · 悬停提示",
+  "title": "W26 条形排行 (HorizontalBarRankCard)",
+  "description": "条形排行（W26 · 尺寸 W）— 横向圆角条形图 · 悬停提示",
   "registryDependencies": [
     "@glaze/bar-chart",
     "@glaze/tile",

@@ -1,6 +1,6 @@
-# Textarea (多行文本域)
+# Textarea (多行输入框)
 
-> 采用 18px 圆角（rounded-inner）与柔灰底色（#F6F7F9）的多行输入框。
+> 多行文本输入框。
 
 ## Installation (shadcn CLI)
 

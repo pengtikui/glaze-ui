@@ -18,7 +18,7 @@ export function FloorPlanSensorCard({
       <div className="flex items-center justify-between">
         <span className="font-glaze-display text-[20px] font-extrabold">{title}</span>
         <span className="text-[12px] font-semibold" style={{ color: theme.soft }}>
-          全屋 {rooms.length} 区域传感器
+          {rooms.length} 个房间
         </span>
       </div>
       <div className="grid flex-1 grid-cols-2 gap-3">
@@ -45,7 +45,7 @@ export function FloorPlanSensorCard({
             <div className="flex items-center justify-between gap-2 text-[12px]" style={{ color: theme.soft }}>
               <span className="whitespace-nowrap">湿度 {r.humidity}</span>
               <HueTag hue={r.hue} size="sm" className="shrink-0">
-                {r.lightOn ? '灯光开' : '待机'}
+                {r.lightOn ? '灯开' : '灯关'}
               </HueTag>
             </div>
           </div>

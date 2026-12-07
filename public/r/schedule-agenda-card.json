@@ -2,8 +2,8 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "schedule-agenda-card",
   "type": "registry:component",
-  "title": "T7 今日议程日程 (ScheduleAgendaCard)",
-  "description": "今日议程日程（T7 · 尺寸 T）— 色条 · 时间 · 会议地点",
+  "title": "T7 今日日程 (ScheduleAgendaCard)",
+  "description": "今日日程（T7 · 尺寸 T）— 色条 · 时间 · 会议地点",
   "dependencies": [
     "@phosphor-icons/react"
   ],

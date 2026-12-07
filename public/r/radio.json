@@ -3,7 +3,7 @@
   "name": "radio",
   "type": "registry:ui",
   "title": "Radio (单选框)",
-  "description": "配合 RadioGroup 使用的单项选择控件，带有清晰圆点指示与标签描述。",
+  "description": "单选项，和 RadioGroup 一起用。",
   "dependencies": [
     "@base-ui/react",
     "cn"

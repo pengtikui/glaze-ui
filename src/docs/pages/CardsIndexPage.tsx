@@ -79,7 +79,7 @@ export function CardsIndexPage({ cards, hideHeader = false }: CardsIndexPageProp
     const cmd = `npx shadcn@latest add @glaze/${slug}`
     navigator.clipboard?.writeText(cmd).catch(() => {})
     setCopiedSlug(slug)
-    toast({ title: '已复制 CLI 命令', description: cmd, status: 'normal' })
+    toast({ title: '已复制安装命令', description: cmd, status: 'normal' })
     window.setTimeout(() => setCopiedSlug(null), 1500)
   }
 
@@ -99,15 +99,12 @@ export function CardsIndexPage({ cards, hideHeader = false }: CardsIndexPageProp
                   {filtered.length} / {cards.length}
                 </span>
               </div>
-              <p className="m-0 text-[13.5px] text-glaze-n700">
-                S / W / T / L / F 五种栅格尺寸，均支持单卡安装。
-              </p>
             </div>
             <div className="w-full sm:w-68">
               <Input
                 value={query}
                 onChange={(e) => setQuery(e.target.value)}
-                placeholder="筛选编号、名称或结构..."
+                placeholder="搜索卡片"
                 leadingIcon={<MagnifyingGlass size={16} />}
                 surface="white"
               />
@@ -182,7 +179,7 @@ export function CardsIndexPage({ cards, hideHeader = false }: CardsIndexPageProp
                     <button
                       type="button"
                       onClick={() => setInspectCard(card)}
-                      title="源码与 Props"
+                      title="源码"
                       className="inline-flex h-7 w-7 cursor-pointer items-center justify-center rounded-full bg-glaze-n0 text-glaze-n700 transition-colors hover:bg-glaze-periwinkle-100 hover:text-glaze-periwinkle-900"
                     >
                       <Code size={13} weight="bold" />
@@ -191,7 +188,7 @@ export function CardsIndexPage({ cards, hideHeader = false }: CardsIndexPageProp
                       href={`/view/cards/${card.slug}`}
                       target="_blank"
                       rel="noopener noreferrer"
-                      title="独立打开"
+                      title="新窗口打开"
                       className="inline-flex h-7 w-7 items-center justify-center rounded-full bg-glaze-n0 text-glaze-n700 no-underline transition-colors hover:bg-glaze-sky-100 hover:text-glaze-sky-900"
                     >
                       <ArrowSquareOut size={13} weight="bold" />

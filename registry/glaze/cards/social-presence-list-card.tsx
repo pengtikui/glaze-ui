@@ -31,9 +31,9 @@ export interface SocialPresenceListCardProps {
 }
 
 export function SocialPresenceListCard({
-  title = '全平台状态',
+  title = '平台状态',
   overallStatus = 'normal',
-  overallLabel = '活跃在线',
+  overallLabel = '在线',
   accounts,
   onAccountClick,
   tone = 'white',

@@ -2,8 +2,8 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "composed-overview-card",
   "type": "registry:component",
-  "title": "F14 全年经营组合双轴通栏卡 (ComposedOverviewCard)",
-  "description": "全年经营组合双轴通栏卡（F14 · 尺寸 F）— 12 月柱状 + 面积 + 折线双轴全景",
+  "title": "F14 全年经营总览 (ComposedOverviewCard)",
+  "description": "全年经营总览（F14 · 尺寸 F）— 12 月柱状 + 面积 + 折线双轴全景",
   "registryDependencies": [
     "@glaze/composed-chart",
     "@glaze/style",

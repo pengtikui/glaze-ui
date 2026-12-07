@@ -2,8 +2,8 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "signal-strength-card",
   "type": "registry:component",
-  "title": "S25 信号强度卡 (SignalStrengthCard)",
-  "description": "信号强度卡（S25 · 尺寸 S）— SSID · 4 格信号柱 · 延迟",
+  "title": "S25 信号强度 (SignalStrengthCard)",
+  "description": "信号强度（S25 · 尺寸 S）— SSID · 4 格信号柱 · 延迟",
   "dependencies": [
     "@phosphor-icons/react"
   ],

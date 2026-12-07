@@ -79,9 +79,9 @@ export function ResizablePanel({ className, ...props }: ResizablePanelProps) {
 export interface ResizableHandleProps extends SeparatorProps {
   /** 是否在分隔条中央显示带抓手图标的胶囊把手 */
   withHandle?: boolean
-  /** 分隔条视觉形态：line（细线）、pill（柔和胶囊轨道）、gap（透明画布槽，适合分割 Glaze Tile 卡片） */
+  /** 分隔条视觉形态：line（细线）、pill（柔和胶囊轨道）、gap（透明间隙，适合分隔卡片） */
   variant?: ResizableHandleVariant
-  /** 悬停、聚焦与拖拽激活时的 Glaze 色相强调色 */
+  /** 悬停、聚焦与拖拽时的强调色 */
   hue?: Hue
   /** 自定义分隔条容器类名 */
   className?: string
@@ -188,7 +188,7 @@ export function ResizableHandle({
 }
 
 export interface ResizableSeparatorOverlayProps extends SeparatorOverlayProps {
-  /** 延迟预览线的 Glaze 色相强调色 */
+  /** 预览线的强调色 */
   hue?: Hue
   /** 自定义预览线类名 */
   className?: string

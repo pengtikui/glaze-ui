@@ -1,6 +1,6 @@
-# Menubar (应用菜单栏)
+# Menubar (菜单栏)
 
-> 桌面应用风格的顶部水平菜单栏，支持悬停无缝切换相邻下拉菜单。
+> 桌面应用那样的顶部菜单栏。
 
 ## Installation (shadcn CLI)
 

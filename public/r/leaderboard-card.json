@@ -2,8 +2,8 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "leaderboard-card",
   "type": "registry:component",
-  "title": "T5 贡献排行榜 (LeaderboardCard)",
-  "description": "贡献排行榜（T5 · 尺寸 T）— 名次徽章 · 头像 · 得分",
+  "title": "T5 排行榜 (LeaderboardCard)",
+  "description": "排行榜（T5 · 尺寸 T）— 名次徽章 · 头像 · 得分",
   "dependencies": [
     "@phosphor-icons/react"
   ],

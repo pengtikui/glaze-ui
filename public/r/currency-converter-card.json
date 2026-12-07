@@ -2,8 +2,8 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "currency-converter-card",
   "type": "registry:component",
-  "title": "W42 汇率换算卡 (CurrencyConverterCard)",
-  "description": "汇率换算卡（W42 · 尺寸 W）— 金额输入 · 源/目标币种下拉 · 交换按钮 · 换算结果与单位汇率",
+  "title": "W42 汇率换算 (CurrencyConverterCard)",
+  "description": "汇率换算（W42 · 尺寸 W）— 金额输入 · 源/目标币种下拉 · 交换按钮 · 换算结果与单位汇率",
   "dependencies": [
     "@phosphor-icons/react"
   ],

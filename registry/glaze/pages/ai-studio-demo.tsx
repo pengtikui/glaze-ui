@@ -116,7 +116,7 @@ const STUDIO_MODELS: AiModelOption[] = [
     contextWindow: '1M',
     tag: '推理',
     hue: 'periwinkle',
-    description: '适合复杂架构规划、长上下文代码库分析与多步工具编排',
+    description: '复杂规划、长上下文',
   },
   {
     id: 'claude-4-sonnet',
@@ -125,53 +125,53 @@ const STUDIO_MODELS: AiModelOption[] = [
     contextWindow: '200k',
     tag: '编程',
     hue: 'peach',
-    description: '代码重构与 UI 组件生成稳定性极高',
+    description: '代码重构、界面生成',
   },
   {
     id: 'gpt-5-mini',
     name: 'GPT-5 Mini',
     provider: 'OpenAI',
     contextWindow: '128k',
-    tag: '极速',
+    tag: '快速',
     hue: 'mint',
-    description: '超低首字延迟，适合实时问答与轻量级路由任务',
+    description: '响应快，适合简单问答',
   },
 ]
 
 const STUDIO_SOURCES: AiSourceEntry[] = [
   {
     id: 's1',
-    title: 'Glaze Design System — 色彩与圆角分层规范',
-    url: 'https://github.com/pengtikui/glaze-ui',
-    domain: 'glaze-ui.dev/foundations',
-    snippet: '画布固定为 --glaze-canvas，卡片无描边无阴影；全圆胶囊 44px、内嵌块 18px、浮层 20px、卡片 28px。',
+    title: 'order-api 慢查询日志 · 近 4 小时',
+    url: 'https://example.com/grafana/order-api/slow-queries',
+    domain: 'grafana.example.com',
+    snippet: 'SELECT * FROM orders WHERE user_id = ? ORDER BY created_at DESC，平均 620ms，全表扫描。',
     score: 0.98,
     hue: 'periwinkle',
   },
   {
     id: 's2',
-    title: 'Base UI v1.9 Collapsible & Popover 原语指南',
-    url: 'https://base-ui.com/react/components/collapsible',
-    domain: 'base-ui.com',
-    snippet: '使用 render 属性组合触发器，通过 --collapsible-panel-height 与 data-starting-style 实现纯 CSS 动画。',
+    title: 'MySQL 8.0 参考手册 — 多列索引',
+    url: 'https://dev.mysql.com/doc/refman/8.0/en/multiple-column-indexes.html',
+    domain: 'dev.mysql.com',
+    snippet: '筛选字段和排序字段按顺序建成复合索引后，查询不再需要额外排序。',
     score: 0.94,
     hue: 'sky',
   },
   {
     id: 's3',
-    title: 'shadcn/ui AI Elements 交互模式参考',
-    url: 'https://ui.shadcn.com/docs/ai-elements',
-    domain: 'ui.shadcn.com',
-    snippet: '涵盖 Conversation、PromptInput、Reasoning、ChainOfThought、Tool、Plan、Confirmation 与 Sources。',
+    title: '发布记录 #482 · order-api v3.8.0',
+    url: 'https://example.com/deploy/order-api/482',
+    domain: 'deploy.example.com',
+    snippet: '周二 14:20 发布：订单列表改为按下单时间倒序。',
     score: 0.92,
     hue: 'lilac',
   },
   {
     id: 's4',
-    title: 'Glaze Registry 编译与 llms-full.txt 生成规范',
-    url: 'https://github.com/pengtikui/glaze-ui',
-    domain: 'glaze-ui.dev/registry',
-    snippet: '单文件直接导入 @/components/ui/<slug>，自动解析 NPM 与 registryDependencies 依赖。',
+    title: 'Redis 文档 — 客户端缓存',
+    url: 'https://redis.io/docs/latest/develop/use/client-side-caching/',
+    domain: 'redis.io',
+    snippet: '读多写少的列表适合加缓存，数据变更时主动失效。',
     score: 0.89,
     hue: 'mint',
   },
@@ -179,128 +179,108 @@ const STUDIO_SOURCES: AiSourceEntry[] = [
 
 const STUDIO_TREE: AiFileTreeNode[] = [
   {
-    path: 'registry',
-    name: 'registry',
+    path: 'order-api',
+    name: 'order-api',
     type: 'folder',
     children: [
       {
-        path: 'registry/ai',
-        name: 'glaze/ui',
+        path: 'order-api/src',
+        name: 'src',
         type: 'folder',
         children: [
-          { path: 'registry/glaze/ui/conversation.tsx', name: 'conversation.tsx', type: 'file', status: 'added' },
-          { path: 'registry/glaze/ui/prompt-input.tsx', name: 'prompt-input.tsx', type: 'file', status: 'added' },
-          { path: 'registry/glaze/ui/reasoning.tsx', name: 'reasoning.tsx', type: 'file', status: 'added' },
-          { path: 'registry/glaze/ui/tool-call.tsx', name: 'tool-call.tsx', type: 'file', status: 'added' },
+          { path: 'order-api/src/orders.cache.ts', name: 'orders.cache.ts', type: 'file', status: 'added' },
+          { path: 'order-api/src/orders.repository.ts', name: 'orders.repository.ts', type: 'file', status: 'modified' },
+          { path: 'order-api/src/orders.service.ts', name: 'orders.service.ts', type: 'file', status: 'modified' },
+          { path: 'order-api/src/orders.test.ts', name: 'orders.test.ts', type: 'file', status: 'added' },
         ],
       },
       {
-        path: 'registry/glaze/styles/glaze.css',
-        name: 'glaze.css',
+        path: 'order-api/migrations/add_orders_index.sql',
+        name: 'add_orders_index.sql',
         type: 'file',
-        status: 'modified',
+        status: 'added',
       },
     ],
   },
 ]
 
 const STUDIO_FILES: Record<string, AiWorkspaceFileEntry> = {
-  'registry/glaze/ui/conversation.tsx': {
-    path: 'registry/glaze/ui/conversation.tsx',
-    language: 'tsx',
-    code: `import { Conversation, ConversationContent, Message, MessageAvatar, MessageContent } from '@/components/ui/conversation'
-import { Reasoning, ReasoningTrigger, ReasoningContent } from '@/components/ui/reasoning'
+  'order-api/src/orders.cache.ts': {
+    path: 'order-api/src/orders.cache.ts',
+    language: 'ts',
+    code: `import { redis } from './redis'
+import type { Order } from './orders.types'
 
-export function AgentThread() {
-  return (
-    <Conversation className="h-[480px] rounded-tile bg-glaze-n0">
-      <ConversationContent>
-        <Message from="assistant">
-          <MessageAvatar from="assistant" />
-          <MessageContent from="assistant">
-            <Reasoning duration={2.8}>
-              <ReasoningTrigger />
-              <ReasoningContent>
-                核查 Base UI 1.9 规范与 Glaze 柔彩圆角 Token...
-              </ReasoningContent>
-            </Reasoning>
-            <p>已为你生成 12 个 Glaze AI Elements 与 10 张 Bento 业务卡片。</p>
-          </MessageContent>
-        </Message>
-      </ConversationContent>
-    </Conversation>
-  )
-}`,
-  },
-  'registry/glaze/ui/prompt-input.tsx': {
-    path: 'registry/glaze/ui/prompt-input.tsx',
-    language: 'tsx',
-    code: `import { PromptInput, PromptInputTextarea, PromptInputToolbar, PromptInputSubmit } from '@/components/ui/prompt-input'
+const TTL_SECONDS = 60
 
-export function QuickComposer({ onSend }: { onSend: (v: string) => void }) {
-  return (
-    <PromptInput surface="white" onSubmit={() => onSend('hello')}>
-      <PromptInputTextarea placeholder="向智能体提问，Enter 发送…" />
-      <PromptInputToolbar>
-        <span className="text-[12px] text-glaze-n500">支持附件与深度思考</span>
-        <PromptInputSubmit status="ready" />
-      </PromptInputToolbar>
-    </PromptInput>
-  )
+const key = (userId: string) => \`orders:list:\${userId}\`
+
+export async function getCachedOrders(userId: string): Promise<Order[] | null> {
+  const hit = await redis.get(key(userId))
+  return hit ? (JSON.parse(hit) as Order[]) : null
+}
+
+export async function setCachedOrders(userId: string, orders: Order[]) {
+  await redis.set(key(userId), JSON.stringify(orders), 'EX', TTL_SECONDS)
+}
+
+export async function invalidateOrders(userId: string) {
+  await redis.del(key(userId))
 }`,
   },
-  'registry/glaze/ui/reasoning.tsx': {
-    path: 'registry/glaze/ui/reasoning.tsx',
-    language: 'tsx',
-    code: `export function ReasoningBadge({ streaming }: { streaming: boolean }) {
-  return (
-    <Reasoning isStreaming={streaming} duration={3.4}>
-      <ReasoningTrigger />
-      <ReasoningContent>
-        对比 shadcn AI Elements 组件清单并映射到 Glaze Base UI 1.9 原语。
-      </ReasoningContent>
-    </Reasoning>
-  )
+  'order-api/src/orders.service.ts': {
+    path: 'order-api/src/orders.service.ts',
+    language: 'ts',
+    code: `import { getCachedOrders, setCachedOrders } from './orders.cache'
+import { findOrdersByUser } from './orders.repository'
+
+export async function listOrders(userId: string) {
+  const cached = await getCachedOrders(userId)
+  if (cached) return cached
+
+  const orders = await findOrdersByUser(userId, { limit: 20 })
+  await setCachedOrders(userId, orders)
+  return orders
 }`,
   },
-  'registry/glaze/ui/tool-call.tsx': {
-    path: 'registry/glaze/ui/tool-call.tsx',
-    language: 'tsx',
-    code: `export function ToolTrace() {
-  return (
-    <ToolCall defaultOpen>
-      <ToolCallHeader name="build_registry" title="构建 Registry" state="output-available" duration="320ms" />
-      <ToolCallContent>
-        <ToolCallInput input={{ target: '@glaze', validate: true }} />
-        <ToolCallOutput output={{ items: 202, warnings: 0 }} />
-      </ToolCallContent>
-    </ToolCall>
-  )
-}`,
+  'order-api/src/orders.test.ts': {
+    path: 'order-api/src/orders.test.ts',
+    language: 'ts',
+    code: `import { expect, test } from 'vitest'
+import { listOrders } from './orders.service'
+
+test('returns the latest 20 orders first', async () => {
+  const orders = await listOrders('u_1024')
+  expect(orders).toHaveLength(20)
+  expect(orders[0].createdAt >= orders[1].createdAt).toBe(true)
+})`,
   },
-  'registry/glaze/styles/glaze.css': {
-    path: 'registry/glaze/styles/glaze.css',
+  'order-api/migrations/add_orders_index.sql': {
+    path: 'order-api/migrations/add_orders_index.sql',
+    language: 'sql',
+    code: `ALTER TABLE orders
+  ADD INDEX idx_user_created (user_id, created_at DESC),
+  ALGORITHM = INPLACE,
+  LOCK = NONE;`,
+  },
+  'order-api/src/orders.repository.ts': {
+    path: 'order-api/src/orders.repository.ts',
     language: 'diff',
     diff: true,
-    code: `--- a/registry/glaze/styles/glaze.css
-+++ b/registry/glaze/styles/glaze.css
-@@ -240,3 +240,18 @@
- .animate-glaze-blink {
-   animation: glaze-blink 1.4s ease-in-out infinite;
- }
-+
-+@keyframes glaze-shimmer {
-+  0% { background-position: 200% center; }
-+  100% { background-position: -200% center; }
-+}
-+
-+.animate-glaze-shimmer {
-+  background: linear-gradient(90deg, var(--glaze-n700) 0%, var(--glaze-periwinkle-500) 45%, var(--glaze-n700) 90%);
-+  background-size: 200% auto;
-+  background-clip: text;
-+  color: transparent;
-+  animation: glaze-shimmer 2.2s linear infinite;
-+}`,
+    code: `--- a/order-api/src/orders.repository.ts
++++ b/order-api/src/orders.repository.ts
+@@ -12,9 +12,10 @@
+ export function findOrdersByUser(userId: string, { limit }: { limit: number }) {
+   return db.query<Order>(
+-    \`SELECT * FROM orders
++    \`SELECT id, status, amount, created_at
++     FROM orders FORCE INDEX (idx_user_created)
+      WHERE user_id = ?
+      ORDER BY created_at DESC
+      LIMIT ?\`,
+     [userId, limit],
+   )
+ }`,
   },
 }
 
@@ -310,7 +290,7 @@ const EVAL_ROWS: AiModelEvalRow[] = [
     name: 'Gemini 3 Pro',
     provider: 'Google',
     contextWindow: '1M',
-    tag: '推理旗舰',
+    tag: '推理',
     hue: 'periwinkle',
     ttft: '0.42s',
     throughput: '118 tok/s',
@@ -324,7 +304,7 @@ const EVAL_ROWS: AiModelEvalRow[] = [
     name: 'Claude 4 Sonnet',
     provider: 'Anthropic',
     contextWindow: '200k',
-    tag: '编码优先',
+    tag: '编程',
     hue: 'peach',
     ttft: '0.58s',
     throughput: '92 tok/s',
@@ -338,7 +318,7 @@ const EVAL_ROWS: AiModelEvalRow[] = [
     name: 'GPT-5 Mini',
     provider: 'OpenAI',
     contextWindow: '128k',
-    tag: '极速路由',
+    tag: '快速',
     hue: 'mint',
     ttft: '0.21s',
     throughput: '185 tok/s',
@@ -352,7 +332,7 @@ const EVAL_ROWS: AiModelEvalRow[] = [
     name: 'DeepSeek R2',
     provider: 'DeepSeek',
     contextWindow: '128k',
-    tag: '高性价比',
+    tag: '低成本',
     hue: 'sky',
     ttft: '0.66s',
     throughput: '78 tok/s',
@@ -364,9 +344,9 @@ const EVAL_ROWS: AiModelEvalRow[] = [
 ]
 
 const SESSIONS = [
-  { id: 's-1', title: 'Glaze AI Elements 架构设计', model: 'Gemini 3 Pro', time: '刚刚', active: true },
-  { id: 's-2', title: 'K8s 延迟毛刺根因排查', model: 'Claude 4 Sonnet', time: '24 分钟前', active: false },
-  { id: 's-3', title: 'Q4 营收预测 SQL 与图表', model: 'GPT-5 Mini', time: '昨天', active: false },
+  { id: 's-1', title: '订单接口延迟排查', model: 'Gemini 3 Pro', time: '刚刚', active: true },
+  { id: 's-2', title: '用户表迁移脚本评审', model: 'Claude 4 Sonnet', time: '24 分钟前', active: false },
+  { id: 's-3', title: 'Q4 营收预测 SQL', model: 'GPT-5 Mini', time: '昨天', active: false },
 ]
 
 interface DynamicTurn {
@@ -384,7 +364,7 @@ export function AiStudioDemoPage() {
   const [activeSession, setActiveSession] = React.useState('s-1')
   const [inspectorOpen, setInspectorOpen] = React.useState(true)
   const [inspectorTab, setInspectorTab] = React.useState<'artifact' | 'terminal' | 'files'>('artifact')
-  const [selectedFile, setSelectedFile] = React.useState('registry/glaze/ui/conversation.tsx')
+  const [selectedFile, setSelectedFile] = React.useState('order-api/src/orders.repository.ts')
 
   const [model, setModel] = React.useState('gemini-3-pro')
   const [deepThink, setDeepThink] = React.useState(true)
@@ -392,7 +372,7 @@ export function AiStudioDemoPage() {
   const [draft, setDraft] = React.useState('')
   const [promptStatus, setPromptStatus] = React.useState<PromptInputStatus>('ready')
   const [attachments, setAttachments] = React.useState<PromptAttachmentItem[]>([
-    { id: 'att-1', name: 'tokens.ts', size: '14 KB', kind: 'code', hue: 'periwinkle' },
+    { id: 'att-1', name: 'slow-query.log', size: '14 KB', kind: 'file', hue: 'periwinkle' },
   ])
 
   const [branchIdx, setBranchIdx] = React.useState(1)
@@ -416,22 +396,22 @@ export function AiStudioDemoPage() {
   }, [])
 
   const planSteps: AiPlanStepItem[] = [
-    { id: 'p1', title: '梳理 shadcn AI Elements 交互范式', detail: '映射至 Glaze Base UI 1.9 与柔彩圆角规范', status: 'done', duration: '0.8s' },
-    { id: 'p2', title: '实现 12 个核心 AI UI 原语', detail: 'Conversation · PromptInput · Reasoning · ToolCall 等', status: 'done', duration: '2.1s' },
-    { id: 'p3', title: '扩展 10 张 S/W/T/L/F AI Bento 卡片', detail: '支持直接嵌入 4 列密集栅格', status: 'done', duration: '1.6s' },
+    { id: 'p1', title: '确定变慢的时间点', detail: '周二 14:20 发布后 P99 从 112ms 升到 842ms', status: 'done', duration: '0.8s' },
+    { id: 'p2', title: '找出慢查询', detail: 'orders 列表查询全表扫描', status: 'done', duration: '2.1s' },
+    { id: 'p3', title: '加索引和列表缓存', detail: '新增 3 个文件，修改 2 个文件', status: 'done', duration: '1.6s' },
     {
       id: 'p4',
-      title: '运行 Registry 构建与 TypeScript 校验',
-      detail: '等待人工审批确认后执行',
+      title: '运行测试并执行迁移',
+      detail: '等待审批',
       status: approvalState === 'approved' ? 'done' : approvalState === 'rejected' ? 'skipped' : 'running',
       duration: approvalState === 'approved' ? '1.2s' : undefined,
     },
   ]
 
   const queueTasks: AiQueueTask[] = [
-    { id: 'q1', title: '生成 public/r/*.json 与 llms-full.txt', meta: 'Registry', status: approvalState === 'approved' ? 'completed' : 'running' },
-    { id: 'q2', title: '校验 Astro 静态文档路由构建', meta: 'Astro', status: approvalState === 'approved' ? 'completed' : 'pending' },
-    { id: 'q3', title: '同步 12 个组件交互演示示例', meta: 'Docs', status: 'completed' },
+    { id: 'q1', title: '运行 order-api 单元测试', meta: 'Test', status: approvalState === 'approved' ? 'completed' : 'running' },
+    { id: 'q2', title: '执行索引迁移', meta: 'DB', status: approvalState === 'approved' ? 'completed' : 'pending' },
+    { id: 'q3', title: '更新接口文档', meta: 'Docs', status: 'completed' },
   ]
 
   const handleApprove = () => {
@@ -439,8 +419,7 @@ export function AiStudioDemoPage() {
     setInspectorOpen(true)
     setInspectorTab('terminal')
     toast({
-      title: '已批准并执行构建命令',
-      description: 'build:registry 与 typecheck 全部通过，0 报错。',
+      title: '测试通过，迁移已执行',
       status: 'normal',
     })
   }
@@ -448,8 +427,7 @@ export function AiStudioDemoPage() {
   const handleReject = () => {
     setApprovalState('rejected')
     toast({
-      title: '已拒绝命令执行',
-      description: 'Agent 已暂停构建步骤，等待进一步指示。',
+      title: '已拒绝执行',
       status: 'warning',
     })
   }
@@ -468,7 +446,7 @@ export function AiStudioDemoPage() {
         id: assistantId,
         role: 'assistant',
         reasoning: deepThink
-          ? `1. 正在解析用户请求「${text}」并检索当前会话上下文与代码库索引。\n2. 结合 ${STUDIO_MODELS.find((m) => m.id === model)?.name ?? model} 规划最优 Glaze 组件组合方案…`
+          ? `1. 理解问题「${text}」，查找相关代码和日志。\n2. 整理结论…`
           : undefined,
         text: '',
         streaming: true,
@@ -485,7 +463,7 @@ export function AiStudioDemoPage() {
                 ...t,
                 streaming: false,
                 duration: deepThink ? 1.8 : undefined,
-                text: `已针对「${text}」完成分析：建议在 Glaze 4 列栅格中组合使用 PromptInput、Reasoning、ToolCall 与 AiArtifact，保留 60% 纯白卡片 + 30% 柔彩卡片比例，并通过 Base UI Collapsible 实现零抖动的纯 CSS 展开过渡。`,
+                text: `关于「${text}」：这次改动只涉及 orders 表的索引和订单列表缓存，不影响下单流程。`,
               }
             : t,
         ),
@@ -515,8 +493,8 @@ export function AiStudioDemoPage() {
   }
 
   const branchReplies = [
-    '已完成 Glaze AI Elements 体系设计：所有 12 个核心 AI 原语全部基于 Base UI 1.9 与 Glaze 柔彩圆角规范实现，并扩展了 10 张覆盖 S/W/T/L/F 五档尺寸的 Bento 业务卡片。',
-    '推荐采用「工作台 + Bento 看板」双模式落地：日常交互用 Conversation + PromptInput + AiArtifact 分栏协作，团队监控则通过顶部切换进入 4 列 AI Ops 运营总览。',
+    '订单列表变慢是因为周二发布后查询改成按下单时间排序，而 orders 表没有对应的复合索引，每次都全表扫描。加上索引后 P99 预计回到 120ms 左右。',
+    '原因是 orders 表缺少 (user_id, created_at) 复合索引。建议先加索引，再给订单列表加 60 秒缓存，两处改动都已写好，等你审批后执行。',
   ]
 
   return (
@@ -528,19 +506,9 @@ export function AiStudioDemoPage() {
             <span className="inline-flex h-9 w-9 items-center justify-center rounded-item bg-glaze-sky-900 text-glaze-on-inverse">
               <Sparkle size={18} weight="duotone" />
             </span>
-            <div>
-              <div className="flex items-center gap-2">
-                <h1 className="m-0 font-glaze-display text-[18px] leading-tight font-extrabold text-glaze-sky-900">
-                  Glaze AI Studio
-                </h1>
-                <HueTag hue="periwinkle" size="xs">
-                  AI.STUDIO
-                </HueTag>
-              </div>
-              <p className="m-0 text-[12px] text-glaze-n600">
-                智能体对话 · 思维链追踪 · 产物审查 · AI Ops 看板
-              </p>
-            </div>
+            <h1 className="m-0 font-glaze-display text-[18px] leading-tight font-extrabold text-glaze-sky-900">
+              Glaze AI Studio
+            </h1>
           </div>
 
           <SegmentedControl
@@ -550,12 +518,12 @@ export function AiStudioDemoPage() {
             options={[
               {
                 value: 'studio',
-                label: '智能体工作台',
+                label: '对话',
                 icon: <ChatCircleDots size={14} weight="duotone" />,
               },
               {
                 value: 'bento',
-                label: 'AI Ops 看板',
+                label: '运行概览',
                 icon: <SquaresFour size={14} weight="duotone" />,
               },
             ]}
@@ -578,7 +546,7 @@ export function AiStudioDemoPage() {
                 onClick={() => setInspectorOpen((v) => !v)}
               >
                 <SidebarSimple size={14} weight="bold" />
-                <span className="hidden sm:inline">{inspectorOpen ? '收起产物栏' : '展开产物栏'}</span>
+                <span className="hidden sm:inline">{inspectorOpen ? '收起侧栏' : '展开侧栏'}</span>
               </Button>
             )}
           </div>
@@ -598,11 +566,11 @@ export function AiStudioDemoPage() {
                 onClick={() => {
                   setDynamicTurns([])
                   setApprovalState('requested')
-                  toast({ title: '已重置新会话', description: '已开启干净上下文窗口', status: 'info' })
+                  toast({ title: '已新建会话', status: 'info' })
                 }}
               >
                 <Plus size={14} weight="bold" />
-                <span>新建智能体会话</span>
+                <span>新建会话</span>
               </Button>
 
               <div className="flex flex-col gap-1">
@@ -645,7 +613,7 @@ export function AiStudioDemoPage() {
               <div className="flex items-center justify-between">
                 <span className="inline-flex items-center gap-1.5 text-[12px] font-bold">
                   <Robot size={14} weight="duotone" />
-                  <span>Agent 集群</span>
+                  <span>智能体</span>
                 </span>
                 <StatusDot status="normal" animated size="sm" />
               </div>
@@ -684,17 +652,16 @@ export function AiStudioDemoPage() {
                 {activeSession !== 's-1' && dynamicTurns.length === 0 ? (
                   <ConversationEmptyState
                     title={SESSIONS.find((s) => s.id === activeSession)?.title}
-                    description="切换到此历史会话或直接输入新指令，体验实时流式思考、工具调用与引用溯源。"
                   >
                     <AiSuggestions>
                       <AiSuggestion
-                        suggestion="生成一份可交互的延迟诊断报告"
+                        suggestion="生成延迟诊断报告"
                         variant="tinted"
                         hue="sky"
                         onSelect={(s) => handleSend(s)}
                       />
                       <AiSuggestion
-                        suggestion="编写 Glaze Bento 看板代码"
+                        suggestion="写一条查本周订单量的 SQL"
                         variant="tinted"
                         hue="periwinkle"
                         onSelect={(s) => handleSend(s)}
@@ -707,7 +674,7 @@ export function AiStudioDemoPage() {
                     <Message from="user">
                       <MessageAvatar from="user" label="PT" />
                       <MessageContent from="user">
-                        参考 shadcn AI Elements，为 Glaze UI 设计一组 AI 智能体组件，并配套 Bento 卡片与可交互工作台。
+                        订单列表接口这两天 P99 超过 800ms，帮我查一下原因并修掉。
                       </MessageContent>
                     </Message>
 
@@ -718,9 +685,9 @@ export function AiStudioDemoPage() {
                         <Reasoning duration={3.6} defaultOpen={false}>
                           <ReasoningTrigger />
                           <ReasoningContent>
-                            1. 对照 shadcn AI Elements 清单（Conversation、PromptInput、Reasoning、ChainOfThought、Tool、Plan、Confirmation、Sources、CodeBlock、Terminal、Queue、Context、Artifact）。{'\n'}
-                            2. 严格遵循 Glaze 设计红线：画布 --glaze-canvas、卡片无描边无阴影、Base UI 1.9 render 属性组合、Phosphor 图标体系。{'\n'}
-                            3. 扩展 S/W/T/L/F 五种尺寸共 10 张 AI 业务卡片，便于直接编排 AI Ops 仪表盘。
+                            1. 先看网关延迟曲线和最近的发布记录，确定从什么时候开始变慢。{'\n'}
+                            2. 对照慢查询日志，看是哪条 SQL 拖慢了接口。{'\n'}
+                            3. 改动数据库前先跑测试，迁移需要人工确认。
                           </ReasoningContent>
                         </Reasoning>
 
@@ -732,32 +699,32 @@ export function AiStudioDemoPage() {
                               </HueTag>
                             }
                           >
-                            已完成 3 步仓库分析与规范检索
+                            已完成 3 步排查
                           </ChainOfThoughtHeader>
                           <ChainOfThoughtContent>
                             <ChainOfThoughtStep
-                              label="读取 Glaze Design Tokens 与样式表"
-                              description="确认 9 组柔彩色板、4 组深色卡与 28/20/18/full 圆角分层"
+                              label="查询网关 P99 延迟"
+                              description="周二 14:20 起从 112ms 升到 842ms"
                               duration="180ms"
                               status="complete"
                             />
                             <ChainOfThoughtStep
-                              label="对照 shadcn AI Elements 组件生态"
-                              description="覆盖对话流、思考过程、工具追踪、审批确认与产物预览"
+                              label="查找复合索引的写法"
+                              description="筛选字段在前，排序字段在后"
                               duration="420ms"
                               status="complete"
                             >
                               <ChainOfThoughtSearchResults>
-                                <ChainOfThoughtSearchResult href="https://ui.shadcn.com/docs/ai-elements" hue="periwinkle">
-                                  ui.shadcn.com/docs/ai-elements
+                                <ChainOfThoughtSearchResult href="https://dev.mysql.com/doc/refman/8.0/en/multiple-column-indexes.html" hue="periwinkle">
+                                  dev.mysql.com/doc/refman
                                 </ChainOfThoughtSearchResult>
-                                <ChainOfThoughtSearchResult href="https://base-ui.com/react/components" hue="sky">
-                                  base-ui.com/react
+                                <ChainOfThoughtSearchResult href="https://redis.io/docs/latest/develop/use/client-side-caching/" hue="sky">
+                                  redis.io/docs
                                 </ChainOfThoughtSearchResult>
                               </ChainOfThoughtSearchResults>
                             </ChainOfThoughtStep>
                             <ChainOfThoughtStep
-                              label="生成单文件 Registry 组件与 API 文档元数据"
+                              label="编写索引迁移和缓存代码"
                               duration="310ms"
                               status="complete"
                             />
@@ -766,19 +733,19 @@ export function AiStudioDemoPage() {
 
                         <ToolCall defaultOpen={false}>
                           <ToolCallHeader
-                            name="inspect_glaze_registry"
-                            title="扫描现有组件与依赖树"
+                            name="query_slow_log"
+                            title="查询慢查询日志"
                             state="output-available"
                             duration="240ms"
                           />
                           <ToolCallContent>
-                            <ToolCallInput input={{ scope: 'registry/glaze', checkBaseUi: true }} />
+                            <ToolCallInput input={{ service: 'order-api', window: '4h' }} />
                             <ToolCallOutput
                               output={{
-                                uiPrimitives: 60,
-                                newAiElements: 12,
-                                newAiBlocks: 10,
-                                radixImportsFound: 0,
+                                slowQueries: 1284,
+                                table: 'orders',
+                                avgMs: 620,
+                                rowsScanned: 2400000,
                               }}
                             />
                           </ToolCallContent>
@@ -786,8 +753,7 @@ export function AiStudioDemoPage() {
 
                         <AiPlan defaultOpen>
                           <AiPlanHeader
-                            title="Glaze AI Elements 实施路线图"
-                            description="12 核心组件 · 10 扩展卡片 · 1 独立工作台"
+                            title="修复计划"
                             completed={planSteps.filter((s) => s.status === 'done').length}
                             total={planSteps.length}
                             streaming={approvalState === 'requested'}
@@ -855,7 +821,7 @@ export function AiStudioDemoPage() {
                             onFeedback={(v) =>
                               v &&
                               toast({
-                                title: v === 'up' ? '感谢正向反馈' : '已记录改进意见',
+                                title: v === 'up' ? '感谢反馈' : '已记录反馈',
                                 status: v === 'up' ? 'normal' : 'info',
                               })
                             }
@@ -865,12 +831,11 @@ export function AiStudioDemoPage() {
                     </Message>
 
                     <AiCheckpoint
-                      label="检查点 #1 · 组件代码已写入"
+                      label="检查点 #1 · 代码已修改"
                       timestamp="11:28"
                       onRestore={() =>
                         toast({
-                          title: '已回溯至检查点 #1',
-                          description: '后续未提交会话已安全归档。',
+                          title: '已回到检查点 #1',
                           status: 'info',
                         })
                       }
@@ -883,9 +848,9 @@ export function AiStudioDemoPage() {
                         <AiConfirmation
                           state={approvalState}
                           risk="medium"
-                          title="请求执行 Registry 编译与类型校验"
-                          description="该命令将重新生成 public/r/*.json、llms-full.txt 并运行 TypeScript 严格校验。"
-                          command="pnpm run build:registry && pnpm run typecheck"
+                          title="运行测试并执行索引迁移"
+                          description="在 orders 表新增索引 idx_user_created，在线执行，不锁表。"
+                          command="pnpm test && pnpm run db:migrate"
                           onApprove={handleApprove}
                           onReject={handleReject}
                         />
@@ -924,9 +889,9 @@ export function AiStudioDemoPage() {
             <div className="flex flex-col gap-2.5 border-t border-glaze-n150 p-4">
               <AiSuggestions layout="scroll">
                 {[
-                  '总结 12 个 AI Elements 的安装命令',
-                  '如何接入 Vercel AI SDK useChat？',
-                  '给 AiConfirmation 增加审计日志',
+                  '这个索引会锁表吗？',
+                  '缓存什么时候失效？',
+                  '写一份故障复盘',
                 ].map((s) => (
                   <AiSuggestion key={s} suggestion={s} onSelect={(text) => handleSend(text)} />
                 ))}
@@ -940,7 +905,7 @@ export function AiStudioDemoPage() {
                 <PromptInputTextarea
                   value={draft}
                   onChange={(e) => setDraft(e.target.value)}
-                  placeholder="继续向 Glaze AI 提问，Enter 发送，Shift + Enter 换行…"
+                  placeholder="继续提问…"
                 />
                 <PromptInputToolbar>
                   <PromptInputTools>
@@ -989,54 +954,53 @@ export function AiStudioDemoPage() {
             <aside className="flex flex-col gap-3 rounded-tile bg-glaze-n0 p-4 lg:col-span-12 xl:col-span-4">
               <div className="flex items-center justify-between gap-2">
                 <span className="font-glaze-display text-[15px] font-extrabold text-glaze-sky-900">
-                  工作区审查器
+                  工作区
                 </span>
                 <SegmentedControl
                   size="sm"
                   value={inspectorTab}
                   onValueChange={setInspectorTab}
                   options={[
-                    { value: 'artifact', label: '产物' },
+                    { value: 'artifact', label: '预览' },
                     { value: 'terminal', label: '终端' },
-                    { value: 'files', label: '文件树' },
+                    { value: 'files', label: '文件' },
                   ]}
                 />
               </div>
 
               {inspectorTab === 'artifact' && (
                 <AiArtifact
-                  title="Glaze AI 卡片预览"
-                  subtitle="实时组件产物 · 可切换源码"
-                  badge="TSX"
-                  copyText={STUDIO_FILES['registry/glaze/ui/conversation.tsx'].code}
+                  title="修复效果预估"
+                  badge="SQL"
+                  copyText={STUDIO_FILES['order-api/migrations/add_orders_index.sql'].code}
                   className="flex-1 bg-glaze-n25/60"
                   preview={
                     <div className="flex flex-col gap-3">
                       <Tile tone="periwinkle" padding="compact" className="min-h-28">
                         <div className="flex items-center justify-between">
-                          <span className="text-[12px] font-bold">Glaze AI Elements</span>
+                          <span className="text-[12px] font-bold">订单列表 P99</span>
                           <HueTag hue="periwinkle" size="xs" tone="solid">
-                            v2.0
+                            -86%
                           </HueTag>
                         </div>
                         <span className="mt-2 font-glaze-display text-[32px] leading-none font-extrabold">
-                          12 + 10
+                          118 ms
                         </span>
                         <span className="mt-1 text-[12px] opacity-80">
-                          12 个 AI 原语组件 · 10 张 Bento 业务卡片
+                          修复前 842 ms
                         </span>
                       </Tile>
                       <div className="grid grid-cols-2 gap-2.5">
                         <Tile tone="mint" padding="compact" className="min-h-24">
-                          <span className="text-[11px] font-bold opacity-80">Base UI 1.9</span>
+                          <span className="text-[11px] font-bold opacity-80">缓存命中率</span>
                           <span className="mt-auto font-glaze-display text-[20px] font-extrabold">
-                            100%
+                            92%
                           </span>
                         </Tile>
                         <Tile tone="sky" padding="compact" className="min-h-24">
-                          <span className="text-[11px] font-bold opacity-80">无描边圆角</span>
+                          <span className="text-[11px] font-bold opacity-80">单次扫描行数</span>
                           <span className="mt-auto font-glaze-display text-[20px] font-extrabold">
-                            28px
+                            20
                           </span>
                         </Tile>
                       </div>
@@ -1044,9 +1008,9 @@ export function AiStudioDemoPage() {
                   }
                   code={
                     <AiCodeBlock
-                      code={STUDIO_FILES['registry/glaze/ui/conversation.tsx'].code}
-                      language="tsx"
-                      filename="conversation-example.tsx"
+                      code={STUDIO_FILES['order-api/migrations/add_orders_index.sql'].code}
+                      language="sql"
+                      filename="add_orders_index.sql"
                       maxHeight={340}
                     />
                   }
@@ -1056,7 +1020,7 @@ export function AiStudioDemoPage() {
               {inspectorTab === 'terminal' && (
                 <div className="flex flex-1 flex-col gap-3">
                   <AiTerminal
-                    command="pnpm run build:registry && pnpm run typecheck"
+                    command="pnpm test && pnpm run db:migrate"
                     status={
                       approvalState === 'approved'
                         ? 'success'
@@ -1069,14 +1033,14 @@ export function AiStudioDemoPage() {
                     }
                     output={
                       approvalState === 'approved'
-                        ? '▶ Building @glaze registry...\n✓ Generated 202 registry items in public/r/\n✓ Updated public/llms.txt & public/llms-full.txt\n✓ astro check: 0 errors, 0 warnings\n✓ tsc --noEmit: passed cleanly'
+                        ? '▶ Running order-api tests...\n✓ 48 passed, 0 failed\n▶ Applying add_orders_index.sql\n✓ Index idx_user_created created in 3.2s'
                         : approvalState === 'rejected'
-                          ? '✖ Command execution rejected by human reviewer.'
-                          : '⏳ Waiting for human approval in conversation thread...\n   Click "批准执行" to run build & typecheck.'
+                          ? '✖ Command rejected by reviewer.'
+                          : '⏳ Waiting for approval...'
                     }
                     maxHeight={220}
                   />
-                  <AiQueue items={queueTasks} title="后台执行队列" />
+                  <AiQueue items={queueTasks} title="后台任务" />
                 </div>
               )}
 
@@ -1088,7 +1052,7 @@ export function AiStudioDemoPage() {
                     onSelectPath={(p) => {
                       if (STUDIO_FILES[p]) setSelectedFile(p)
                     }}
-                    defaultExpanded={['registry', 'registry/ai']}
+                    defaultExpanded={['order-api', 'order-api/src']}
                   />
                   {STUDIO_FILES[selectedFile] && (
                     <AiCodeBlock
@@ -1110,11 +1074,8 @@ export function AiStudioDemoPage() {
           <div className="flex flex-wrap items-end justify-between gap-4">
             <div>
               <h2 className="m-0 font-glaze-display text-[32px] leading-10 font-extrabold tracking-[-0.02em] text-glaze-sky-900">
-                AI Ops 智能体总控台
+                运行概览
               </h2>
-              <p className="m-0 mt-1 text-[14px] text-glaze-n700">
-                10 张 Glaze AI Bento 业务卡片在 4 列密集栅格中的全景编排示例
-              </p>
             </div>
             <StatusPill status="normal" label="4 个模型网关健康" />
           </div>
@@ -1124,33 +1085,33 @@ export function AiStudioDemoPage() {
               agentName="Glaze Coder"
               modelName="Gemini 3 Pro"
               status="normal"
-              statusText="自主运行中"
+              statusText="运行中"
               activeSubagents={3}
               ttft="0.42s"
               tone="mint"
             />
             <AiTokenBudgetCard
-              label="当前上下文预算"
+              label="上下文用量"
               usage={usage}
               cacheHitRate="64%"
               hue="periwinkle"
               tone="white"
             />
             <AiPromptBarCard
-              title="快速下发 Agent 指令"
+              title="发送指令"
               onSubmitPrompt={(prompt) =>
                 toast({
-                  title: '已派发至智能体队列',
+                  title: '已发送',
                   description: prompt,
                   status: 'info',
                 })
               }
             />
 
-            <AiAssistantCard title="AI 运维副驾驶" modelLabel="Gemini 3 Pro" />
+            <AiAssistantCard title="运维助手" modelLabel="Gemini 3 Pro" />
             <AiTraceInspectorCard
-              title="根因排查 Trace"
-              summary="已完成 3 步指标与日志溯源"
+              title="根因排查"
+              summary="已完成 3 步"
               steps={[
                 { id: '1', label: '拉取 ap-east-1 网关 P99 延迟', status: 'complete', duration: '140ms' },
                 {
@@ -1180,13 +1141,13 @@ export function AiStudioDemoPage() {
             <AiSourcesCard sources={STUDIO_SOURCES} tone="white" />
 
             <AiApprovalCard
-              title="生产集群滚动扩缩容"
-              description="将 inference-gateway 副本数由 6 扩展至 10，预计增加月度预算 $420。"
+              title="生产集群扩容"
+              description="inference-gateway 副本数由 6 扩到 10，每月预算增加 $420。"
               command="kubectl scale deploy/inference-gateway --replicas=10 -n prod-ai"
               risk="high"
               onDecision={(d) =>
                 toast({
-                  title: d === 'approved' ? '已批准扩容操作' : '已拒绝扩容操作',
+                  title: d === 'approved' ? '已批准扩容' : '已拒绝扩容',
                   status: d === 'approved' ? 'normal' : 'warning',
                 })
               }
@@ -1195,7 +1156,7 @@ export function AiStudioDemoPage() {
             <AiWorkspaceConsoleCard
               tree={STUDIO_TREE}
               files={STUDIO_FILES}
-              defaultPath="registry/glaze/styles/glaze.css"
+              defaultPath="order-api/src/orders.repository.ts"
             />
 
             <AiModelEvalCard
@@ -1203,7 +1164,7 @@ export function AiStudioDemoPage() {
               defaultModelId={model}
               onSelectDefault={(id) => {
                 setModel(id)
-                toast({ title: '默认推理路由已切换', description: id, status: 'normal' })
+                toast({ title: '已切换默认模型', description: id, status: 'normal' })
               }}
             />
           </Grid>

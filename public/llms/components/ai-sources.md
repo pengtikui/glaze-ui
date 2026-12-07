@@ -1,6 +1,6 @@
-# AiSources (引用来源与行内溯源)
+# AiSources (引用来源)
 
-> 提供可折叠的 RAG / 联网参考来源列表与基于 Base UI PreviewCard 的悬停行内角标引用 InlineCitation。
+> AI 回答的参考来源列表和行内角标。
 
 ## Installation (shadcn CLI)
 
@@ -155,7 +155,7 @@ export function AiSourcesTrigger({ count, label, className }: AiSourcesTriggerPr
           <BookOpen size={13} weight="duotone" />
         </span>
         <span className="text-[12.5px] font-bold text-glaze-n900">
-          {label ?? `引用了 ${count} 个参考来源`}
+          {label ?? `${count} 个来源`}
         </span>
       </div>
       <CaretDown

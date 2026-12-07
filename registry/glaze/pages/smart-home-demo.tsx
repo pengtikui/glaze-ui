@@ -28,10 +28,9 @@ export function SmartHomeDemoPage() {
 
   const handleScene = (next: 'home' | 'movie' | 'sleep' | 'away') => {
     setScene(next)
-    const names = { home: '回家舒适', movie: '影院氛围', sleep: '晚安助眠', away: '离家布防' }
+    const names = { home: '回家', movie: '影院', sleep: '睡眠', away: '离家' }
     toast({
-      title: `已切换至「${names[next]}」场景`,
-      description: '全屋照明、空调与窗帘已联动更新',
+      title: `已切换到「${names[next]}」`,
       status: 'normal',
     })
   }
@@ -40,19 +39,16 @@ export function SmartHomeDemoPage() {
     <div className="flex flex-col gap-8">
       <header className="flex flex-wrap items-end justify-between gap-4">
         <div className="flex flex-col gap-1.5">
-          <span className="text-[12px] font-semibold tracking-[0.06em] text-glaze-n600">
-            DEMO 03 · SMART HOME · 全屋智能中控面板
-          </span>
           <h1 className="m-0 font-glaze-display text-[36px] sm:text-[40px] leading-11 font-extrabold tracking-[-0.02em] text-glaze-sky-900">
-            客厅舒适 · 23.4°C
+            客厅 23.4°C
           </h1>
           <p className="m-0 text-[15px] text-glaze-n700">
-            Matter + Zigbee 62 台设备在线 · 当前能耗 420W · 空气质量优 (PM2.5 11)
+            62 台设备在线 · 当前功率 420W · PM2.5 11（优）
           </p>
         </div>
 
         <div className="flex flex-wrap items-center gap-3">
-          <StatusPill status="normal" label="全屋安防正常" />
+          <StatusPill status="normal" label="安防正常" />
           <SegmentedControl
             value={scene}
             onValueChange={handleScene}
@@ -77,13 +73,13 @@ export function SmartHomeDemoPage() {
         />
         <TemperatureCard
           tone="aqua"
-          room="客厅新风空调"
+          room="客厅空调"
           initialTemp={23}
           mode={scene === 'sleep' ? '静音' : '舒适'}
         />
         <SliderControlCard
           tone="white"
-          label="客厅主灯亮度"
+          label="客厅主灯"
           defaultValue={scene === 'movie' ? 20 : 75}
           unit="%"
           hue="peach"
@@ -93,12 +89,12 @@ export function SmartHomeDemoPage() {
           device="扫拖机器人"
           percent={92}
           charging
-          remaining="基站快充中 · 预计 12 分钟满"
+          remaining="充电中 · 12 分钟后充满"
         />
 
         <FloorPlanSensorCard
           tone="aqua"
-          title="全屋房间环境总览"
+          title="房间环境"
           rooms={[
             { name: '客厅', temp: '23.4°', humidity: '52%', lightOn: true, hue: 'peach' },
             { name: '主卧', temp: '22.1°', humidity: '55%', lightOn: false, hue: 'lilac' },
@@ -109,7 +105,7 @@ export function SmartHomeDemoPage() {
 
         <DeviceControlStripCard
           tone="white"
-          title="客厅常用设备开关"
+          title="客厅设备"
           devices={[
             { id: 'd1', name: '氛围灯带', sub: '暖光 2700K', hue: 'peach', defaultOn: true },
             { id: 'd2', name: '空气净化', sub: '自动低风', hue: 'mint', defaultOn: true },
@@ -120,17 +116,17 @@ export function SmartHomeDemoPage() {
         <MediaPlayerCard
           tone="lilac-dark"
           title="Midnight City (Acoustic)"
-          artist="HomePod 客厅立体声 · AirPlay 2"
+          artist="客厅 HomePod"
           duration="04:08"
           progress={58}
         />
 
         <ScheduleAgendaCard
           tone="sky"
-          dateLabel="今日自动化联动"
+          dateLabel="今日自动化"
           events={[
-            { time: '07:30', title: '主卧窗帘缓缓开启', room: '日出唤醒 · 已执行', hue: 'peach' },
-            { time: '10:00', title: '扫拖机器人全屋巡航', room: '离家自动 · 已完成', hue: 'mint' },
+            { time: '07:30', title: '主卧窗帘开启', room: '日出唤醒 · 已执行', hue: 'peach' },
+            { time: '10:00', title: '扫拖机器人清扫', room: '离家自动 · 已完成', hue: 'mint' },
             { time: '18:30', title: '玄关与客厅灯带点亮', room: '日落触发 · 已执行', hue: 'lilac' },
             { time: '23:00', title: '门锁自检并切换静音', room: '晚安模式 · 待执行', hue: 'periwinkle' },
           ]}
@@ -138,30 +134,30 @@ export function SmartHomeDemoPage() {
 
         <QuickSettingsCard
           tone="white"
-          title="安防与节能策略"
+          title="安防与节能"
           settings={[
-            { id: 's1', label: '人体存在感应开灯', desc: '走廊与卫生间自动照明', hue: 'peach', defaultChecked: true },
-            { id: 's2', label: '开窗自动暂停空调', desc: '门窗传感器联动节能', hue: 'mint', defaultChecked: true },
-            { id: 's3', label: '访客门铃推送截图', desc: '手机与电视同步提醒', hue: 'sky', defaultChecked: true },
-            { id: 's4', label: '夜间儿童锁', desc: '22:00 后锁定插座开关', hue: 'coral', defaultChecked: false },
+            { id: 's1', label: '有人时自动开灯', desc: '走廊、卫生间', hue: 'peach', defaultChecked: true },
+            { id: 's2', label: '开窗自动暂停空调', desc: '全屋门窗', hue: 'mint', defaultChecked: true },
+            { id: 's3', label: '门铃推送截图', desc: '手机、电视', hue: 'sky', defaultChecked: true },
+            { id: 's4', label: '夜间儿童锁', desc: '22:00 后锁定插座', hue: 'coral', defaultChecked: false },
           ]}
         />
 
         <QuickActionGridCard
           tone="white"
-          label="一键场景快捷按钮"
+          label="快捷操作"
           actions={[
-            { id: 'a1', label: '全关灯光', icon: <Lamp size={15} />, hue: 'peach', onClick: () => toast({ title: '已关闭全屋灯光', status: 'info' }) },
-            { id: 'a2', label: '新风强排', icon: <Fan size={15} />, hue: 'aqua', onClick: () => toast({ title: '新风强排已开启 15 分钟', status: 'normal' }) },
+            { id: 'a1', label: '全屋关灯', icon: <Lamp size={15} />, hue: 'peach', onClick: () => toast({ title: '已关闭全屋灯光', status: 'info' }) },
+            { id: 'a2', label: '新风强排', icon: <Fan size={15} />, hue: 'aqua', onClick: () => toast({ title: '新风强排已开启，15 分钟后关闭', status: 'normal' }) },
             { id: 'a3', label: '影院模式', icon: <Television size={15} />, hue: 'lilac', onClick: () => handleScene('movie') },
-            { id: 'a4', label: '门锁落锁', icon: <LockKey size={15} />, hue: 'mint', onClick: () => toast({ title: '入户门已确认反锁', status: 'normal' }) },
+            { id: 'a4', label: '锁门', icon: <LockKey size={15} />, hue: 'mint', onClick: () => toast({ title: '入户门已反锁', status: 'normal' }) },
           ]}
         />
 
         <SwitchCard
           tone="peach"
-          title="全屋离家布防"
-          description={securityArmed ? '门磁与红外传感器已布防' : '布防已暂停'}
+          title="离家布防"
+          description={securityArmed ? '已布防' : '已暂停'}
           checked={securityArmed}
           onCheckedChange={setSecurityArmed}
           icon={<ShieldCheck size={18} weight="duotone" />}
@@ -170,15 +166,15 @@ export function SmartHomeDemoPage() {
 
         <MetricCard
           tone="lemon"
-          label="今日累计用电"
+          label="今日用电"
           value="8.6"
           unit="kWh"
         />
 
         <SwitchCard
           tone="white"
-          title="日落护眼色温"
-          description={nightWarmth ? '18:00 自动过渡至 3000K' : '已暂停自动色温调节'}
+          title="夜间暖光"
+          description={nightWarmth ? '18:00 起 3000K' : '已暂停'}
           checked={nightWarmth}
           onCheckedChange={setNightWarmth}
           icon={scene === 'sleep' ? <Moon size={18} /> : <Sun size={18} />}
@@ -187,7 +183,7 @@ export function SmartHomeDemoPage() {
 
         <WeatherForecastCard
           tone="sky"
-          location="未来五日户外天气"
+          location="未来五天"
           days={[
             { day: '今天', high: 22, low: 14, rain: '10%' },
             { day: '周六', high: 24, low: 15, rain: '5%' },
@@ -199,7 +195,7 @@ export function SmartHomeDemoPage() {
 
         <AreaTrendCard
           tone="white"
-          title="今日全屋实时功耗"
+          title="今日功耗"
           summary="峰值 680W"
           points={[260, 290, 340, 520, 680, 590, 440, 420]}
           axisLabels={['00:00', '06:00', '12:00', '18:00', '23:59']}
@@ -208,7 +204,7 @@ export function SmartHomeDemoPage() {
 
         <CommandPaletteBarCard
           tone="ink"
-          placeholder="输入语音/文本指令，例如：把书房空调调到 24 度并拉上窗帘…"
+          placeholder="例如：把书房空调调到 24 度"
           quickActions={[
             { label: '全屋关灯', shortcut: '⌘L' },
             { label: '开启影院', shortcut: '⌘M' },

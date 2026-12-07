@@ -2,8 +2,8 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "compare-card",
   "type": "registry:component",
-  "title": "S9 对比进度小卡 (CompareCard)",
-  "description": "对比进度小卡（S9 · 尺寸 S）— 两项数值对比条 · 差值",
+  "title": "S9 两项对比 (CompareCard)",
+  "description": "两项对比（S9 · 尺寸 S）— 两项数值对比条 · 差值",
   "registryDependencies": [
     "@glaze/style",
     "@glaze/tile",

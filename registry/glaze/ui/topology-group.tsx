@@ -111,7 +111,7 @@ export function TopologyGroupSurface({
             }}
           >
             <StatusDot status={status} size="sm" animated={isFault || isWarn} />
-            <span>{data.summary ?? (isFault ? '区域异常' : isWarn ? '部分降级' : '正常')}</span>
+            <span>{data.summary ?? (isFault ? '故障' : isWarn ? '部分降级' : '正常')}</span>
           </div>
         )}
       </div>

@@ -96,7 +96,7 @@ export function AiContextMeter({
           >
             <div className="flex items-center justify-between gap-2">
               <span className="font-glaze-display text-[14px] font-extrabold text-glaze-n900">
-                上下文窗口用量
+                上下文用量
               </span>
               <span className="font-glaze-mono text-[12px] font-bold" style={{ color: ringColor }}>
                 {pct}%
@@ -130,7 +130,7 @@ export function AiContextMeter({
               )}
               {usage.cachedTokens !== undefined && (
                 <div className="flex items-center justify-between">
-                  <span className="text-glaze-n600">Prompt 缓存命中</span>
+                  <span className="text-glaze-n600">缓存命中</span>
                   <span className="font-glaze-mono font-semibold text-glaze-mint-700">
                     {usage.cachedTokens.toLocaleString()}
                   </span>
@@ -138,7 +138,7 @@ export function AiContextMeter({
               )}
               {usage.reasoningTokens !== undefined && (
                 <div className="flex items-center justify-between">
-                  <span className="text-glaze-n600">深度推理 Tokens</span>
+                  <span className="text-glaze-n600">推理 Tokens</span>
                   <span className="font-glaze-mono font-semibold text-glaze-lilac-700">
                     {usage.reasoningTokens.toLocaleString()}
                   </span>
@@ -218,7 +218,7 @@ export function AiModelSelector({
             className={cn(POPUP_SURFACE, POPUP_TRANSITION_CLASS, 'w-80 p-2')}
           >
             <div className="px-2.5 pt-1 pb-1.5 text-[11px] font-bold tracking-[0.04em] text-glaze-n500 uppercase">
-              选择推理模型
+              选择模型
             </div>
             <div className="flex flex-col gap-1">
               {models.map((m) => {

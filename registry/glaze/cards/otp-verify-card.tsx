@@ -17,8 +17,8 @@ export interface OtpVerifyCardProps {
 }
 
 export function OtpVerifyCard({
-  title = '二次验证 (2FA)',
-  subtitle = '输入验证器中的 6 位动态口令',
+  title = '两步验证',
+  subtitle = '输入验证器中的 6 位验证码',
   expectedCode = '248910',
   iconHue = 'periwinkle',
   tone = 'white',
@@ -51,7 +51,7 @@ export function OtpVerifyCard({
         {state === 'verified' ? (
           <StatusPill status="normal" label="验证通过" size="sm" />
         ) : state === 'error' ? (
-          <StatusPill status="error" label="口令有误" size="sm" />
+          <StatusPill status="error" label="验证码错误" size="sm" />
         ) : (
           <StatusPill status="info" label={`示例 ${expectedCode}`} size="sm" />
         )}
@@ -71,7 +71,7 @@ export function OtpVerifyCard({
           disabled={code.length < 6}
           onClick={handleSubmit}
         >
-          验证口令
+          验证
         </Button>
       </div>
     </Tile>

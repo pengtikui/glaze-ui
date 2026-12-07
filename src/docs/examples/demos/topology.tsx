@@ -208,7 +208,7 @@ function EdgeStatesDemo() {
       id: 't1',
       type: 'topologyNode',
       position: { x: 330, y: 20 },
-      data: { label: '10G 万兆主链路', subtitle: 'SFP+ 正常', kind: 'switch', hue: 'aqua', density: 'compact' },
+      data: { label: '汇聚交换机', subtitle: 'SFP+ 正常', kind: 'switch', hue: 'aqua', density: 'compact' },
     },
     {
       id: 's2',

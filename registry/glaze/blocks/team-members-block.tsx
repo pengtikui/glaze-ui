@@ -42,6 +42,12 @@ interface TeamMember {
   lastActive: string
 }
 
+const ROLE_OPTIONS: { value: Exclude<TeamMember['role'], 'owner'>; label: string }[] = [
+  { value: 'admin', label: '管理员' },
+  { value: 'editor', label: '编辑' },
+  { value: 'viewer', label: '只读' },
+]
+
 const INITIAL_MEMBERS: TeamMember[] = [
   { id: 'm1', name: '林知夏', email: 'lin@glaze.design', initials: '林', hue: 'periwinkle', role: 'owner', status: 'normal', statusLabel: '在线', lastActive: '刚刚' },
   { id: 'm2', name: '陈思远', email: 'chen@glaze.design', initials: '陈', hue: 'sky', role: 'admin', status: 'normal', statusLabel: '在线', lastActive: '5 分钟前' },
@@ -73,7 +79,7 @@ export function TeamMembersBlock() {
       setMembers((prev) => [next, ...prev])
       setInviteOpen(false)
       inviteForm.reset()
-      toast({ title: '邀请邮件已发出', description: `${value.name} (${value.email})`, status: 'normal' })
+      toast({ title: '邀请已发送', description: `${value.name} (${value.email})`, status: 'normal' })
     },
   })
 
@@ -90,31 +96,26 @@ export function TeamMembersBlock() {
       <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
         <MembersCard
           tone="white"
-          label="工作空间成员"
+          label="成员"
           countLabel={`${members.length} 人`}
-          description="含 2 位管理员与 2 位核心编辑"
+          description="2 位管理员 · 2 位编辑"
           members={members.slice(0, 5).map((m) => ({ label: m.initials, hue: m.hue }))}
         />
         <QuotaCard
           tone="periwinkle"
-          label="团队协作席位配额"
+          label="席位"
           used={members.length}
           total={20}
           unit="席位"
-          resetNote="Pro 订阅可随时扩容至 200 席位"
+          resetNote="2026-12-31 到期"
         />
       </div>
 
       <Tile tone="white" className="gap-4 p-6">
         <div className="flex flex-wrap items-center justify-between gap-3">
-          <div>
-            <h3 className="m-0 font-glaze-display text-[19px] font-extrabold text-glaze-sky-900">
-              成员与角色权限
-            </h3>
-            <p className="m-0 mt-0.5 text-[12.5px] text-glaze-n600">
-              支持实时检索成员与按行调整 RBAC 访问角色
-            </p>
-          </div>
+          <h3 className="m-0 font-glaze-display text-[19px] font-extrabold text-glaze-sky-900">
+            成员
+          </h3>
           <div className="flex flex-wrap items-center gap-2">
             <div className="w-56">
               <Input
@@ -137,7 +138,7 @@ export function TeamMembersBlock() {
             <TableHeader>
               <TableRow>
                 <TableHead>成员</TableHead>
-                <TableHead>角色权限</TableHead>
+                <TableHead>角色</TableHead>
                 <TableHead>状态</TableHead>
                 <TableHead className="text-right">最近活跃</TableHead>
               </TableRow>
@@ -156,7 +157,7 @@ export function TeamMembersBlock() {
                   </TableCell>
                   <TableCell>
                     {m.role === 'owner' ? (
-                      <HueTag hue="periwinkle">空间所有者</HueTag>
+                      <HueTag hue="periwinkle">所有者</HueTag>
                     ) : (
                       <div className="w-36">
                         <Select
@@ -171,17 +172,10 @@ export function TeamMembersBlock() {
                                   : item,
                               ),
                             )
-                            toast({
-                              title: `已更新 ${m.name} 的角色`,
-                              description: `当前权限：${nextRole}`,
-                              status: 'info',
-                            })
+                            const roleLabel = ROLE_OPTIONS.find((o) => o.value === nextRole)?.label ?? nextRole
+                            toast({ title: `已将 ${m.name} 设为${roleLabel}`, status: 'info' })
                           }}
-                          options={[
-                            { value: 'admin', label: '管理员 Admin' },
-                            { value: 'editor', label: '编辑者 Editor' },
-                            { value: 'viewer', label: '只读 Viewer' },
-                          ]}
+                          options={ROLE_OPTIONS}
                         />
                       </div>
                     )}
@@ -202,14 +196,13 @@ export function TeamMembersBlock() {
       <Dialog
         open={inviteOpen}
         onOpenChange={setInviteOpen}
-        title="邀请新成员加入"
-        description="受邀成员将收到带有 48 小时有效链接的邮箱邀请"
+        title="邀请成员"
       >
         <Form form={inviteForm} className="flex flex-col gap-4">
           <inviteForm.Field
             name="name"
             validators={{
-              onChange: ({ value }) => (!value.trim() ? '请填写成员姓名' : undefined),
+              onChange: ({ value }) => (!value.trim() ? '请填写姓名' : undefined),
             }}
           >
             {(field) => (
@@ -232,12 +225,12 @@ export function TeamMembersBlock() {
             name="email"
             validators={{
               onChange: ({ value }) =>
-                !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value) ? '请输入有效邮箱' : undefined,
+                !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value) ? '邮箱格式不正确' : undefined,
             }}
           >
             {(field) => (
               <FormItem field={field}>
-                <FormLabel required>企业邮箱</FormLabel>
+                <FormLabel required>邮箱</FormLabel>
                 <FormControl>
                   <Input
                     type="email"
@@ -255,18 +248,14 @@ export function TeamMembersBlock() {
           <inviteForm.Field name="role">
             {(field) => (
               <FormItem field={field}>
-                <FormLabel>初始角色</FormLabel>
+                <FormLabel>角色</FormLabel>
                 <FormControl>
                   <Select
                     value={field.state.value}
                     onValueChange={(v) =>
                       field.handleChange((v ?? 'editor') as TeamMember['role'])
                     }
-                    options={[
-                      { value: 'admin', label: '管理员 Admin' },
-                      { value: 'editor', label: '编辑者 Editor' },
-                      { value: 'viewer', label: '只读 Viewer' },
-                    ]}
+                    options={ROLE_OPTIONS}
                   />
                 </FormControl>
               </FormItem>

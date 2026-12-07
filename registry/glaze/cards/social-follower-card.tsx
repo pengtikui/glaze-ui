@@ -6,7 +6,7 @@ import { getSocialPlatform, SocialPlatformBadge, type SocialPlatformId } from '@
 import { HUE_PALETTES, SEMANTIC_TOKENS, TILE_THEMES, type Status, type TileTone, glass } from '@/lib/tokens'
 
 export interface SocialFollowerCardProps {
-  /** 社交平台预设（支持 65 个国内外主流平台），自动匹配品牌徽章、色相与默认动词 */
+  /** 平台预设，自动匹配图标、颜色和默认动词 */
   platform?: SocialPlatformId
   /** 平台名称覆盖（默认取平台预设名） */
   platformName?: string

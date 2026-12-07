@@ -32,8 +32,8 @@ export interface AiModelEvalCardProps {
 }
 
 export function AiModelEvalCard({
-  title = '多模型评测与智能路由矩阵',
-  subtitle = '实时基准 · 首字延迟 / 吞吐 / 推理与编程得分对比',
+  title = '模型评测',
+  subtitle,
   rows,
   defaultModelId,
   onSelectDefault,
@@ -60,10 +60,10 @@ export function AiModelEvalCard({
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
           <span className="font-glaze-display text-[19px] font-extrabold">{title}</span>
-          <p className="m-0 mt-0.5 text-[13px] text-glaze-n600">{subtitle}</p>
+          {subtitle && <p className="m-0 mt-0.5 text-[13px] text-glaze-n600">{subtitle}</p>}
         </div>
         <div className="flex items-center gap-2">
-          <span className="text-[12px] font-semibold text-glaze-n600">默认主路由</span>
+          <span className="text-[12px] font-semibold text-glaze-n600">默认模型</span>
           <AiModelSelector
             models={modelOptions}
             value={activeId}
@@ -79,10 +79,10 @@ export function AiModelEvalCard({
             <tr className="border-b border-glaze-n150 text-[11.5px] font-bold text-glaze-n500">
               <th className="py-2.5 pr-3">模型</th>
               <th className="px-3 py-2.5">上下文</th>
-              <th className="px-3 py-2.5">TTFT</th>
+              <th className="px-3 py-2.5">首字延迟</th>
               <th className="px-3 py-2.5">吞吐</th>
               <th className="px-3 py-2.5">推理得分</th>
-              <th className="px-3 py-2.5">编码得分</th>
+              <th className="px-3 py-2.5">编程得分</th>
               <th className="px-3 py-2.5">价格 / 1M</th>
               <th className="py-2.5 pl-3 text-right">状态</th>
             </tr>
@@ -142,7 +142,7 @@ export function AiModelEvalCard({
                   <td className="py-3 pl-3 text-right">
                     <StatusPill
                       status={row.status}
-                      label={isDefault ? '主路由' : '可用'}
+                      label={isDefault ? '默认' : '可用'}
                       size="sm"
                     />
                   </td>

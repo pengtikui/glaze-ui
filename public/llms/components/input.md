@@ -1,6 +1,6 @@
 # Input (输入框)
 
-> 基于 Base UI Input 的 44px 全圆胶囊单行输入框，支持前后缀图标与柔灰/纯白两种表面。
+> 单行输入框，可带前后图标。
 
 ## Installation (shadcn CLI)
 

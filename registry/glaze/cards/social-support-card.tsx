@@ -37,7 +37,7 @@ const DEFAULT_SUPPORTERS: AvatarGroupItem[] = [
 export function SocialSupportCard({
   platform = 'coffee',
   title = '请我喝杯咖啡',
-  subtitle = '支持持续开源与内容创作',
+  subtitle,
   tiers = ['1 杯', '3 杯', '5 杯'],
   supporters = 186,
   goalPercent = 76,
@@ -90,9 +90,11 @@ export function SocialSupportCard({
         <span className="truncate font-glaze-display text-[17px] leading-snug font-extrabold">
           {title}
         </span>
-        <span className="truncate text-[11.5px]" style={{ color: theme.soft }}>
-          {subtitle}
-        </span>
+        {subtitle && (
+          <span className="truncate text-[11.5px]" style={{ color: theme.soft }}>
+            {subtitle}
+          </span>
+        )}
         <Progress
           value={Math.min(100, goalPercent + (count - supporters) * 2)}
           barColor={theme.dark ? '#FFFFFF' : HUE_PALETTES.peach[500]}

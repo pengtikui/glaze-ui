@@ -1,6 +1,6 @@
-# AiCodeBlock (AI 代码块与实时终端)
+# AiCodeBlock (代码块与终端)
 
-> 专为智能体输出设计的代码块（支持亮/暗双面、行号、Diff 增删高亮、自动换行与复制）及深色墨色实时终端 AiTerminal。
+> AI 输出的代码块（支持 Diff）和终端。
 
 ## Installation (shadcn CLI)
 

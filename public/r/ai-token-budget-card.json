@@ -2,8 +2,8 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "ai-token-budget-card",
   "type": "registry:component",
-  "title": "S31 AI 上下文预算小卡 (AiTokenBudgetCard)",
-  "description": "AI 上下文预算小卡（S31 · 尺寸 S）— Token 环形用量 · 缓存命中 · 费用",
+  "title": "S31 Token 用量 (AiTokenBudgetCard)",
+  "description": "Token 用量（S31 · 尺寸 S）— Token 环形用量 · 缓存命中 · 费用",
   "dependencies": [
     "@phosphor-icons/react"
   ],

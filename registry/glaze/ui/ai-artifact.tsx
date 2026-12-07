@@ -241,7 +241,7 @@ export function AiCheckpoint({
   label = '检查点已保存',
   timestamp,
   onRestore,
-  restoreLabel = '回溯到此节点',
+  restoreLabel = '恢复到这里',
   className,
   ...props
 }: AiCheckpointProps) {

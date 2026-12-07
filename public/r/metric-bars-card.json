@@ -2,8 +2,8 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "metric-bars-card",
   "type": "registry:component",
-  "title": "S5 微柱指标卡 (MetricBarsCard)",
-  "description": "微柱指标卡（S5 · 尺寸 S）— 标签 · 数值 · 7 天迷你柱",
+  "title": "S5 指标 · 柱图 (MetricBarsCard)",
+  "description": "指标 · 柱图（S5 · 尺寸 S）— 标签 · 数值 · 7 天迷你柱",
   "registryDependencies": [
     "@glaze/spark-chart",
     "@glaze/style",

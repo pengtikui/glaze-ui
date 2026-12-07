@@ -2,8 +2,8 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "ring-card",
   "type": "registry:component",
-  "title": "S4 环形进度卡 (RingCard)",
-  "description": "环形进度卡（S4 · 尺寸 S）— 标签 · 环形图 · 说明",
+  "title": "S4 环形进度 (RingCard)",
+  "description": "环形进度（S4 · 尺寸 S）— 标签 · 环形图 · 说明",
   "registryDependencies": [
     "@glaze/radial-chart",
     "@glaze/style",

@@ -59,7 +59,7 @@ const DEFAULT_WIDGETS: DashboardWidget[] = [
   ] },
   { id: 'latency', title: 'P95 接口延迟', kind: 'spark', size: 's', tone: 'ink', value: '182 ms', caption: '目标 ≤ 200 ms', points: [210, 198, 204, 190, 186, 192, 182] },
   { id: 'tickets', title: '待处理工单', kind: 'metric', size: 's', tone: 'mint', value: '24', caption: '较昨日 -6' },
-  { id: 'nps', title: '客户满意度 NPS', kind: 'metric', size: 's', tone: 'lemon', value: '62', caption: '样本 1,420 份' },
+  { id: 'nps', title: 'NPS', kind: 'metric', size: 's', tone: 'lemon', value: '62', caption: '样本 1,420 份' },
   { id: 'churn', title: '月度流失率', kind: 'progress', size: 's', value: '0.84%', caption: '警戒线 1.5%', percent: 56 },
 ]
 
@@ -209,7 +209,7 @@ export function DashboardArrangeBlock({
   const toggleEditing = () => {
     if (editing) {
       onLayoutChange?.(visible.map(({ id, size }) => ({ id, size })))
-      toast({ title: '看板布局已保存', description: `共 ${visible.length} 个组件`, status: 'normal' })
+      toast({ title: '布局已保存', status: 'normal' })
     }
     setEditing(!editing)
   }
@@ -217,15 +217,10 @@ export function DashboardArrangeBlock({
   return (
     <div className={cn('flex flex-col gap-4', className)}>
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <div className="flex flex-col gap-0.5">
-          <span className="font-glaze-display text-[18px] font-extrabold text-glaze-sky-900">{title}</span>
-          <span className="text-[12.5px] text-glaze-n600">
-            {editing ? '拖拽右上角手柄重排，可切换宽度或隐藏组件' : '进入编辑模式后可自由编排组件'}
-          </span>
-        </div>
+        <span className="font-glaze-display text-[18px] font-extrabold text-glaze-sky-900">{title}</span>
         <Button size="sm" variant={editing ? 'primary' : 'secondary'} onClick={toggleEditing}>
           <PencilSimple size={14} weight="bold" />
-          <span>{editing ? '完成编排' : '编辑布局'}</span>
+          <span>{editing ? '完成' : '编辑布局'}</span>
         </Button>
       </div>
 
@@ -260,8 +255,8 @@ export function DashboardArrangeBlock({
 
       {editing && (
         <div className="flex flex-wrap items-center gap-2 rounded-inner bg-glaze-n0 p-3">
-          <span className="px-1.5 text-[12px] font-semibold text-glaze-n600">组件库</span>
-          {tray.length === 0 && <span className="text-[12px] text-glaze-n500">所有组件均已展示</span>}
+          <span className="px-1.5 text-[12px] font-semibold text-glaze-n600">已隐藏</span>
+          {tray.length === 0 && <span className="text-[12px] text-glaze-n500">无</span>}
           {tray.map((widget) => (
             <button
               key={widget.id}

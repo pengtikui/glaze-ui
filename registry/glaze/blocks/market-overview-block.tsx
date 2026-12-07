@@ -397,7 +397,7 @@ function FlowTile({ flows, unit }: { flows: MarketCapitalFlow[]; unit: string })
 
 export function MarketOverviewBlock({
   title = '市场总览',
-  subtitle = '切换市场查看指数、情绪、板块热力、涨跌榜与资金流向',
+  subtitle,
   markets = DEFAULT_MARKETS,
   defaultMarket,
   ticker = DEFAULT_TICKER,
@@ -412,7 +412,7 @@ export function MarketOverviewBlock({
 
   const select = (symbol: string) => {
     if (onSymbolSelect) onSymbolSelect(symbol)
-    else toast({ title: `已选中 ${symbol}`, description: '可在交易台中查看 K 线与盘口', status: 'info' })
+    else toast({ title: `已选中 ${symbol}`, status: 'info' })
   }
 
   return (
@@ -420,7 +420,7 @@ export function MarketOverviewBlock({
       <div className="flex flex-wrap items-end justify-between gap-3">
         <div className="flex flex-col gap-0.5">
           <span className="font-glaze-display text-[18px] font-extrabold text-glaze-sky-900">{title}</span>
-          <span className="text-[12.5px] text-glaze-n600">{subtitle}</span>
+          {subtitle && <span className="text-[12.5px] text-glaze-n600">{subtitle}</span>}
         </div>
         <div className="flex flex-wrap items-center gap-2">
           <StatusPill status={market.sessionStatus} label={market.session} />

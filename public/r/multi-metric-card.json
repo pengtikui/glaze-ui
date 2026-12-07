@@ -2,8 +2,8 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "multi-metric-card",
   "type": "registry:component",
-  "title": "W5 多指标横排卡 (MultiMetricCard)",
-  "description": "多指标横排卡（W5 · 尺寸 W）— 3 列并排大指标",
+  "title": "W5 多指标 (MultiMetricCard)",
+  "description": "多指标（W5 · 尺寸 W）— 3 列并排大指标",
   "registryDependencies": [
     "@glaze/style",
     "@glaze/tile",

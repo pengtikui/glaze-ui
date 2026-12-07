@@ -2,8 +2,8 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "social-link-tile-card",
   "type": "registry:component",
-  "title": "S35 社交主页入口小卡 (SocialLinkTileCard)",
-  "description": "社交主页入口小卡（S35 · 尺寸 S）— 品牌方砖 · 跳转角标 · 账号与指标胶囊",
+  "title": "S35 主页链接 (SocialLinkTileCard)",
+  "description": "主页链接（S35 · 尺寸 S）— 平台图标 · 跳转角标 · 账号与指标胶囊",
   "dependencies": [
     "@phosphor-icons/react"
   ],

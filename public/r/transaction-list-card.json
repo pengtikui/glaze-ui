@@ -2,8 +2,8 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "transaction-list-card",
   "type": "registry:component",
-  "title": "T23 交易流水卡 (TransactionListCard)",
-  "description": "交易流水卡（T23 · 尺寸 T）— 流水行（类型图标 · 标题/说明 · 带符号金额 · 时间）",
+  "title": "T23 交易流水 (TransactionListCard)",
+  "description": "交易流水（T23 · 尺寸 T）— 流水行（类型图标 · 标题/说明 · 带符号金额 · 时间）",
   "dependencies": [
     "@phosphor-icons/react",
     "cn"

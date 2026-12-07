@@ -19,15 +19,9 @@ export function PersonalOsDemoPage() {
   return (
     <div className="flex flex-col gap-8">
       <header className="flex flex-col gap-1.5">
-        <span className="text-[12px] font-semibold tracking-[0.06em] text-glaze-n600">
-          DEMO 05 · PERSONAL OS · 个人效率与数字生活仪表盘
-        </span>
         <h1 className="m-0 font-glaze-display text-[36px] sm:text-[40px] leading-11 font-extrabold tracking-[-0.02em] text-glaze-sky-900">
-          早安，今天有 3 件重要小事
+          早安，今天有 3 件事
         </h1>
-        <p className="m-0 text-[15px] text-glaze-n700">
-          专注番茄钟、健康习惯、出行航班与灵感速记同屏聚合
-        </p>
       </header>
 
       <Grid>
@@ -40,11 +34,11 @@ export function PersonalOsDemoPage() {
         />
         <ClockCard tone="white" weekday="上海 · 周五" live />
         <WaterIntakeCard tone="sky" initialCups={5} goal={8} />
-        <HealthPulseCard tone="rose" bpm={64} zone="今日状态极佳 · 恢复良好" />
+        <HealthPulseCard tone="rose" bpm={64} zone="恢复良好" />
 
         <PomodoroCard
           tone="coral"
-          task="深度写作：设计系统动效规范章节"
+          task="写季度总结"
           minutes={25}
         />
         <FlightRouteCard
@@ -61,19 +55,19 @@ export function PersonalOsDemoPage() {
 
         <ChecklistCard
           tone="white"
-          title="今日优先清单"
+          title="今日待办"
           items={[
-            { id: 'c1', label: '完成设计系统 2.0 验收截图', checked: true, tag: '工作', hue: 'periwinkle' },
+            { id: 'c1', label: '提交 Q4 预算表', checked: true, tag: '工作', hue: 'periwinkle' },
             { id: 'c2', label: '预订下周北京差旅酒店', checked: true, tag: '出行', hue: 'sky' },
-            { id: 'c3', label: '整理 11 月阅读笔记与摘录', checked: false, tag: '学习', hue: 'mint' },
+            { id: 'c3', label: '整理 11 月读书笔记', checked: false, tag: '学习', hue: 'mint' },
             { id: 'c4', label: '晚间 5 公里轻松跑', checked: false, tag: '运动', hue: 'peach' },
-            { id: 'c5', label: '给家里老人寄送体检报告', checked: false, tag: '生活', hue: 'rose' },
+            { id: 'c5', label: '给爸妈寄体检报告', checked: false, tag: '生活', hue: 'rose' },
           ]}
         />
 
         <HabitTrackerCard
           tone="mint"
-          title="本周习惯打卡"
+          title="本周打卡"
           habits={[
             { name: '晨间阅读 30 分钟', hue: 'mint', days: [true, true, true, true, true, false, false] },
             { name: '午后冥想呼吸', hue: 'aqua', days: [true, false, true, true, true, false, false] },
@@ -84,24 +78,24 @@ export function PersonalOsDemoPage() {
 
         <GalleryMosaicCard
           tone="white"
-          title="近期摄影与灵感收藏"
+          title="相册"
           count="1,248 张"
           albums={[
             { title: '京都秋日', items: '86 张 · 胶片', hue: 'coral' },
             { title: '建筑光影', items: '142 张 · 极简', hue: 'sky' },
-            { title: '界面灵感', items: '214 张 · Glaze', hue: 'periwinkle' },
+            { title: '界面灵感', items: '214 张 · 截图', hue: 'periwinkle' },
             { title: '咖啡地图', items: '39 家 · 上海', hue: 'peach' },
           ]}
         />
 
         <ProfileSummaryCard
           tone="white"
-          name="林一 · Design Engineer"
-          role="上海 · 专注组件库与交互动效"
+          name="林一"
+          role="设计工程师 · 上海"
           initials="林"
           hue="periwinkle"
           status="normal"
-          statusLabel="专注写作中"
+          statusLabel="专注中"
           stats={[
             { label: '本周专注', value: '18.5h' },
             { label: '阅读完本', value: '2 本' },
@@ -111,9 +105,8 @@ export function PersonalOsDemoPage() {
 
         <QuickNoteCard
           tone="lemon"
-          title="随手灵感便签"
-          tag="可编辑"
-          initialText="下一版组件库可以考虑补充快捷键面板与暗色模式完整映射，并保持 220ms 统一轻柔阻尼手感。"
+          title="便签"
+          initialText="周末去宜家看书架和台灯，顺路取干洗的大衣。"
         />
 
         <StreakCard

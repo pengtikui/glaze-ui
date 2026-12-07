@@ -2,8 +2,8 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "quick-action-grid-card",
   "type": "registry:component",
-  "title": "S28 2×2 快捷网格卡 (QuickActionGridCard)",
-  "description": "2×2 快捷网格卡（S28 · 尺寸 S）— 4 个高密度快捷按钮",
+  "title": "S28 快捷操作 (QuickActionGridCard)",
+  "description": "快捷操作（S28 · 尺寸 S）— 4 个高密度快捷按钮",
   "registryDependencies": [
     "@glaze/icon-tile",
     "@glaze/motion",

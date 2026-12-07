@@ -178,7 +178,7 @@ const AI_MODELS = [
     contextWindow: '200K',
     tag: '推荐',
     hue: 'periwinkle' as Hue,
-    description: '均衡速度与推理质量',
+    description: '速度与质量均衡',
   },
   {
     id: 'glaze-flash',
@@ -187,16 +187,16 @@ const AI_MODELS = [
     contextWindow: '128K',
     tag: '极速',
     hue: 'mint' as Hue,
-    description: '毫秒级首字响应',
+    description: '响应最快',
   },
   {
     id: 'glaze-coder',
     name: 'Glaze Coder',
-    provider: 'UI & Registry',
+    provider: 'Code',
     contextWindow: '256K',
     tag: '代码',
     hue: 'sky' as Hue,
-    description: '精准生成 Glaze 组件树',
+    description: '擅长写代码',
   },
 ]
 
@@ -301,7 +301,7 @@ export function HomePageContent({ counts, featuredPages, featuredBlocks }: HomeP
               柔和、干净、即拿即用
             </h1>
             <p className="m-0 text-[16px] leading-relaxed text-glaze-n700 sm:text-[18px]">
-              无描边卡片、柔彩色板与完整界面体系，一行命令装进你的 React 项目。
+              组件、卡片、区块和整页模板，一行命令装进你的 React 项目。
             </p>
           </div>
 
@@ -335,7 +335,7 @@ export function HomePageContent({ counts, featuredPages, featuredBlocks }: HomeP
                 'inline-flex h-12 cursor-pointer items-center gap-2.5 rounded-full glaze-on-dark bg-glaze-ink px-5 font-glaze-mono text-[12.5px] text-[#E6EAF2] hover:brightness-110',
                 PRESS_CLASS,
               )}
-              title="点击复制安装命令"
+              aria-label="复制安装命令"
             >
               <TerminalWindow size={15} className="text-glaze-aqua-300" />
               <span className="hidden sm:inline">npx shadcn@latest add @glaze/style</span>
@@ -404,7 +404,7 @@ export function HomePageContent({ counts, featuredPages, featuredBlocks }: HomeP
                   value={intensity}
                   onValueChange={(v) => setIntensity(typeof v === 'number' ? v : v[0])}
                   hue={activeHue}
-                  label="动效阻尼"
+                  label="音量"
                   unit="%"
                 />
               </div>
@@ -428,8 +428,8 @@ export function HomePageContent({ counts, featuredPages, featuredBlocks }: HomeP
                     variant="primary"
                     onClick={() =>
                       toast({
-                        title: 'Glaze 堆叠通知',
-                        description: `当前色相：${activePalette.cn} · 阻尼 ${intensity}%`,
+                        title: '已保存',
+                        description: `${activePalette.cn} · 音量 ${intensity}%`,
                         status: 'normal',
                       })
                     }
@@ -468,7 +468,7 @@ export function HomePageContent({ counts, featuredPages, featuredBlocks }: HomeP
               <div className="flex items-center justify-between gap-2">
                 <span className="inline-flex items-center gap-2 text-[13px] font-bold text-glaze-n900">
                   <StatusDot status="info" animated size="sm" />
-                  <span>AI 智能体</span>
+                  <span>AI 助手</span>
                 </span>
                 <AiContextMeter
                   usage={{
@@ -525,7 +525,7 @@ export function HomePageContent({ counts, featuredPages, featuredBlocks }: HomeP
                   <a
                     key={item.label}
                     href="/icons"
-                    title={`${item.label} · 悬停查看动效`}
+                    title={item.label}
                     className="flex items-center justify-center no-underline"
                   >
                     <GlazeIcon
@@ -544,7 +544,7 @@ export function HomePageContent({ counts, featuredPages, featuredBlocks }: HomeP
             <Tile size="w" tone="white" className="justify-between gap-2 pb-4.5">
               <div className="flex items-baseline justify-between gap-2">
                 <span className="font-glaze-display text-[17px] font-extrabold text-glaze-n900">
-                  数据可视化
+                  图表
                 </span>
                 <span className="text-[12.5px] font-medium text-glaze-n600">
                   {currentPeriod.summary}
@@ -596,8 +596,8 @@ export function HomePageContent({ counts, featuredPages, featuredBlocks }: HomeP
               <div className="flex flex-col gap-2.5">
                 {[
                   { id: 'borderless', label: '卡片无描边无阴影' },
-                  { id: 'pill', label: '全圆胶囊控件' },
-                  { id: 'a11y', label: '完整键盘无障碍' },
+                  { id: 'pill', label: '胶囊形控件' },
+                  { id: 'a11y', label: '支持键盘操作' },
                 ].map((item) => (
                   <Checkbox
                     key={item.id}
@@ -629,9 +629,8 @@ export function HomePageContent({ counts, featuredPages, featuredBlocks }: HomeP
       <section className="flex flex-col gap-5">
         <div className="flex items-baseline justify-between gap-4">
           <h2 className="m-0 font-glaze-display text-[22px] font-extrabold tracking-[-0.02em] text-glaze-n900 sm:text-[26px]">
-            一套体系，四层复用
+            从组件到整页
           </h2>
-          <span className="text-[13px] font-medium text-glaze-n600">按需安装，独立源码</span>
         </div>
 
         {/* 4 Visual Layer Cards */}
@@ -666,7 +665,7 @@ export function HomePageContent({ counts, featuredPages, featuredBlocks }: HomeP
                     {counts.components}
                   </span>
                   <span className="font-glaze-display text-[16px] font-extrabold text-glaze-n900">
-                    基础组件
+                    组件
                   </span>
                 </div>
                 <span className="text-[12.5px] text-glaze-n600">表单 · 浮层 · 图表 · AI · 拓扑</span>
@@ -698,10 +697,10 @@ export function HomePageContent({ counts, featuredPages, featuredBlocks }: HomeP
                     {counts.cards}
                   </span>
                   <span className="font-glaze-display text-[16px] font-extrabold text-glaze-n900">
-                    业务卡片
+                    卡片
                   </span>
                 </div>
-                <span className="text-[12.5px] text-glaze-n600">S / W / T / L / F 五档尺寸</span>
+                <span className="text-[12.5px] text-glaze-n600">指标 · 图表 · 列表 · 社交 · 金融</span>
               </div>
               <ArrowRight
                 size={16}
@@ -743,10 +742,10 @@ export function HomePageContent({ counts, featuredPages, featuredBlocks }: HomeP
                     {counts.blocks}
                   </span>
                   <span className="font-glaze-display text-[16px] font-extrabold text-glaze-n900">
-                    业务区块
+                    区块
                   </span>
                 </div>
-                <span className="text-[12.5px] text-glaze-n600">登录 · 表格 · 对话 · 预约</span>
+                <span className="text-[12.5px] text-glaze-n600">登录 · 数据表 · 看板 · 定价</span>
               </div>
               <ArrowRight
                 size={16}
@@ -787,10 +786,10 @@ export function HomePageContent({ counts, featuredPages, featuredBlocks }: HomeP
                     {counts.pages}
                   </span>
                   <span className="font-glaze-display text-[16px] font-extrabold text-glaze-n900">
-                    完整页面
+                    页面
                   </span>
                 </div>
-                <span className="text-[12.5px] text-glaze-n600">独立预览 · 整页安装</span>
+                <span className="text-[12.5px] text-glaze-n600">后台 · 看板 · 邮件 · 交易</span>
               </div>
               <ArrowRight
                 size={16}
@@ -813,12 +812,10 @@ export function HomePageContent({ counts, featuredPages, featuredBlocks }: HomeP
                   5,345
                 </span>
                 <span className="font-glaze-display text-[16px] font-extrabold text-glaze-n900">
-                  开源动态图标
+                  图标
                 </span>
               </div>
-              <span className="text-[12.5px] text-glaze-n600">
-                Kubai 双色动效 + Phosphor 控件图标
-              </span>
+              <span className="text-[12.5px] text-glaze-n600">双色 · 动效 · 线性</span>
             </div>
 
             <div className="flex items-center gap-2">
@@ -839,19 +836,9 @@ export function HomePageContent({ counts, featuredPages, featuredBlocks }: HomeP
             href="/docs/ai-agent"
             className="group flex flex-wrap items-center justify-between gap-4 rounded-tile bg-glaze-n0 px-6 py-5 no-underline transition-transform duration-200 hover:-translate-y-0.5"
           >
-            <div className="flex flex-col gap-0.5">
-              <div className="flex items-center gap-2">
-                <span className="font-glaze-display text-[17px] font-extrabold text-glaze-n900">
-                  AI Agent 原生就绪
-                </span>
-                <HueTag hue="periwinkle" size="xs">
-                  MCP / LLM
-                </HueTag>
-              </div>
-              <span className="text-[12.5px] text-glaze-n600">
-                完整组件 API 与源码，AI 可直接检索安装
-              </span>
-            </div>
+            <span className="font-glaze-display text-[17px] font-extrabold text-glaze-n900">
+              让 AI 使用 Glaze
+            </span>
 
             <div className="flex flex-wrap items-center gap-1.5">
               {['llms.txt', 'llms-full.txt', 'registry.json'].map((ep) => (
@@ -878,19 +865,19 @@ export function HomePageContent({ counts, featuredPages, featuredBlocks }: HomeP
       <section className="flex flex-col gap-5">
         <div className="flex flex-wrap items-center justify-between gap-4">
           <h2 className="m-0 font-glaze-display text-[22px] font-extrabold tracking-[-0.02em] text-glaze-n900 sm:text-[26px]">
-            核心能力
+            试一试
           </h2>
           <SegmentedControl
             value={capTab}
             onValueChange={setCapTab}
-            ariaLabel="切换能力分类"
+            ariaLabel="分类"
             listClassName="bg-glaze-n0"
             options={[
-              { value: 'controls', label: '交互控件' },
-              { value: 'charts', label: '数据图表' },
-              { value: 'ai', label: 'AI 元素' },
-              { value: 'ops', label: '拓扑运维' },
-              { value: 'social', label: '社交卡片' },
+              { value: 'controls', label: '控件' },
+              { value: 'charts', label: '图表' },
+              { value: 'ai', label: 'AI' },
+              { value: 'ops', label: '运维' },
+              { value: 'social', label: '社交' },
             ]}
           />
         </div>
@@ -899,20 +886,15 @@ export function HomePageContent({ counts, featuredPages, featuredBlocks }: HomeP
         {capTab === 'controls' && (
           <Grid>
             <Tile size="w" tone="white" className="justify-between gap-5">
-              <div className="flex items-center justify-between gap-2">
-                <span className="font-glaze-display text-[17px] font-extrabold text-glaze-n900">
-                  44px 全圆胶囊控件
-                </span>
-                <HueTag hue="sky" size="xs">
-                  Base UI 1.9
-                </HueTag>
-              </div>
+              <span className="font-glaze-display text-[17px] font-extrabold text-glaze-n900">
+                表单控件
+              </span>
 
               <div className="flex flex-col gap-3">
                 <Input
                   value={demoQuery}
                   onChange={(e) => setDemoQuery(e.target.value)}
-                  placeholder="试试输入文字..."
+                  placeholder="搜索"
                   leadingIcon={<MagnifyingGlass size={16} />}
                 />
                 <div className="flex flex-wrap items-center gap-2">
@@ -921,8 +903,8 @@ export function HomePageContent({ counts, featuredPages, featuredBlocks }: HomeP
                     variant="primary"
                     onClick={() =>
                       toast({
-                        title: '已提交操作',
-                        description: demoQuery ? `输入内容：${demoQuery}` : '支持堆叠与滑动关闭',
+                        title: '已提交',
+                        description: demoQuery || undefined,
                         status: 'normal',
                       })
                     }
@@ -936,7 +918,7 @@ export function HomePageContent({ counts, featuredPages, featuredBlocks }: HomeP
                     次级按钮
                   </Button>
                   <Button size="sm" variant="danger">
-                    危险操作
+                    危险按钮
                   </Button>
                 </div>
               </div>
@@ -951,7 +933,7 @@ export function HomePageContent({ counts, featuredPages, featuredBlocks }: HomeP
             />
 
             <Tile size="s" tone="white" className="justify-between gap-4">
-              <span className="text-[14px] font-bold text-glaze-n900">语义状态与开关</span>
+              <span className="text-[14px] font-bold text-glaze-n900">状态与开关</span>
               <div className="flex flex-wrap gap-1.5">
                 {(['normal', 'info', 'warning', 'error', 'disabled'] as Status[]).map((s) => (
                   <StatusPill key={s} status={s} size="sm" />
@@ -1035,21 +1017,19 @@ export function HomePageContent({ counts, featuredPages, featuredBlocks }: HomeP
 
               <div className="flex items-center gap-2.5 rounded-inner bg-glaze-periwinkle-50 px-3.5 py-2.5 text-[13px] font-medium text-glaze-periwinkle-900">
                 <Sparkle size={15} weight="fill" className="shrink-0 text-glaze-periwinkle-500" />
-                <span className="truncate">
-                  已匹配 @glaze 注册表，可直接安装 dialog 与 data-table。
-                </span>
+                <span className="truncate">找到 3 笔本周已付款订单，合计 ¥12,480。</span>
               </div>
 
               <ToolCall defaultOpen={false}>
                 <ToolCallHeader
-                  name="install_glaze_component"
-                  title="点击展开参数"
+                  name="search_orders"
+                  title="查询订单"
                   state="output-available"
                   duration="0.28s"
                 />
                 <ToolCallContent>
-                  <ToolCallInput input={{ registry: '@glaze', items: ['dialog', 'data-table'] }} />
-                  <ToolCallOutput output={{ installed: 2, files: ['dialog.tsx', 'data-table.tsx'] }} />
+                  <ToolCallInput input={{ status: 'paid', days: 7 }} />
+                  <ToolCallOutput output={{ count: 3, total: 12480 }} />
                 </ToolCallContent>
               </ToolCall>
             </Tile>
@@ -1146,13 +1126,13 @@ export function HomePageContent({ counts, featuredPages, featuredBlocks }: HomeP
       <section className="flex flex-col gap-5">
         <div className="flex items-baseline justify-between gap-4">
           <h2 className="m-0 font-glaze-display text-[22px] font-extrabold tracking-[-0.02em] text-glaze-n900 sm:text-[26px]">
-            视觉规范
+            设计规范
           </h2>
           <a
             href="/docs/foundations"
             className="inline-flex items-center gap-1 text-[13px] font-semibold text-glaze-periwinkle-700 no-underline hover:underline"
           >
-            <span>查看完整规范</span>
+            <span>全部规范</span>
             <ArrowRight size={13} weight="bold" />
           </a>
         </div>
@@ -1161,12 +1141,9 @@ export function HomePageContent({ counts, featuredPages, featuredBlocks }: HomeP
           {/* Interactive 9 × 6 Pastel Palette Explorer */}
           <div className="flex flex-col justify-between gap-5 rounded-tile bg-glaze-n0 p-6 lg:col-span-7">
             <div className="flex flex-wrap items-center justify-between gap-2">
-              <div className="flex items-baseline gap-2">
-                <span className="font-glaze-display text-[17px] font-extrabold text-glaze-n900">
-                  9 组柔彩 · 6 阶明度
-                </span>
-                <span className="text-[12px] text-glaze-n500">点击色块复制 Hex</span>
-              </div>
+              <span className="font-glaze-display text-[17px] font-extrabold text-glaze-n900">
+                9 种颜色 · 6 级深浅
+              </span>
               <span className="font-glaze-mono text-[12px] font-bold text-glaze-n700">
                 {HUE_PALETTES[paletteHue].cn} · {HUE_PALETTES[paletteHue].en}
               </span>
@@ -1208,7 +1185,7 @@ export function HomePageContent({ counts, featuredPages, featuredBlocks }: HomeP
                     type="button"
                     onClick={() => copyText(hex, `已复制 ${HUE_PALETTES[paletteHue].cn} ${step}`)}
                     className={cn(
-                      'flex h-24 cursor-pointer flex-col justify-between rounded-inner p-3 text-left transition-transform hover:-translate-y-0.5',
+                      'group flex h-24 cursor-pointer flex-col justify-between rounded-inner p-3 text-left transition-transform hover:-translate-y-0.5',
                       PRESS_CLASS,
                     )}
                     style={{
@@ -1220,7 +1197,10 @@ export function HomePageContent({ counts, featuredPages, featuredBlocks }: HomeP
                     }}
                   >
                     <span className="font-glaze-mono text-[11px] font-bold opacity-80">{step}</span>
-                    <span className="font-glaze-mono text-[11px] font-semibold">{hex}</span>
+                    <span className="flex items-center justify-between font-glaze-mono text-[11px] font-semibold">
+                      {hex}
+                      <Copy size={11} className="opacity-0 transition-opacity group-hover:opacity-70" />
+                    </span>
                   </button>
                 )
               })}
@@ -1237,9 +1217,9 @@ export function HomePageContent({ counts, featuredPages, featuredBlocks }: HomeP
                 <span className="w-[10%] rounded-full bg-glaze-sky-900" />
               </div>
               <div className="flex justify-between text-[11.5px] font-medium text-glaze-n600">
-                <span>60% 纯白卡</span>
-                <span>30% 柔彩卡</span>
-                <span>10% 深色聚焦</span>
+                <span>白色 60%</span>
+                <span>柔彩 30%</span>
+                <span>深色 10%</span>
               </div>
             </div>
           </div>
@@ -1247,28 +1227,28 @@ export function HomePageContent({ counts, featuredPages, featuredBlocks }: HomeP
           {/* Concentric Radii + 5-Size Bento Diagram */}
           <div className="flex flex-col justify-between gap-5 rounded-tile bg-glaze-n0 p-6 lg:col-span-5">
             <span className="font-glaze-display text-[17px] font-extrabold text-glaze-n900">
-              圆角层级与 5 档网格
+              圆角与卡片尺寸
             </span>
 
             {/* Visual Concentric Radii Nesting */}
             <div className="rounded-tile bg-glaze-sky-50 p-3.5">
               <div className="mb-2 flex items-center justify-between px-1 text-[11px] font-bold text-glaze-sky-700">
-                <span>卡片 · Tile</span>
+                <span>卡片</span>
                 <span className="font-glaze-mono">28px</span>
               </div>
               <div className="rounded-overlay bg-glaze-periwinkle-100 p-3">
                 <div className="mb-2 flex items-center justify-between px-1 text-[11px] font-bold text-glaze-periwinkle-700">
-                  <span>浮层 · Overlay</span>
+                  <span>浮层</span>
                   <span className="font-glaze-mono">20px</span>
                 </div>
                 <div className="rounded-inner bg-glaze-n0 p-3">
                   <div className="mb-2 flex items-center justify-between text-[11px] font-bold text-glaze-n700">
-                    <span>内嵌 · Inner</span>
+                    <span>内嵌块</span>
                     <span className="font-glaze-mono">18px</span>
                   </div>
                   <div className="flex h-9 items-center justify-between rounded-full bg-glaze-inverse px-4 text-[11.5px] font-semibold text-glaze-on-inverse">
-                    <span>控件 · Pill</span>
-                    <span className="font-glaze-mono opacity-75">full</span>
+                    <span>控件</span>
+                    <span className="opacity-75">胶囊</span>
                   </div>
                 </div>
               </div>
@@ -1297,7 +1277,7 @@ export function HomePageContent({ counts, featuredPages, featuredBlocks }: HomeP
                 </div>
               </div>
               <div className="flex h-7 w-full items-center justify-center rounded-[9px] bg-glaze-sky-900 text-glaze-on-inverse">
-                F · 4 列通栏
+                F · 通栏
               </div>
             </div>
           </div>
@@ -1311,14 +1291,14 @@ export function HomePageContent({ counts, featuredPages, featuredBlocks }: HomeP
         <div className="flex flex-wrap items-center justify-between gap-4">
           <div className="flex items-center gap-3">
             <h2 className="m-0 font-glaze-display text-[22px] font-extrabold tracking-[-0.02em] text-glaze-n900 sm:text-[26px]">
-              即用模板
+              页面与区块
             </h2>
             <a
               href={galleryTab === 'pages' ? '/pages' : '/blocks'}
               className="inline-flex items-center gap-1 text-[13px] font-semibold text-glaze-periwinkle-700 no-underline hover:underline"
             >
               <span>
-                全部 {galleryTab === 'pages' ? `${counts.pages} 页` : `${counts.blocks} 区块`}
+                全部 {galleryTab === 'pages' ? counts.pages : counts.blocks} 个
               </span>
               <ArrowRight size={13} weight="bold" />
             </a>
@@ -1327,11 +1307,11 @@ export function HomePageContent({ counts, featuredPages, featuredBlocks }: HomeP
           <SegmentedControl
             value={galleryTab}
             onValueChange={setGalleryTab}
-            ariaLabel="切换页面或区块"
+            ariaLabel="页面或区块"
             listClassName="bg-glaze-n0"
             options={[
-              { value: 'pages', label: `完整页面 (${counts.pages})` },
-              { value: 'blocks', label: `业务区块 (${counts.blocks})` },
+              { value: 'pages', label: '页面' },
+              { value: 'blocks', label: '区块' },
             ]}
           />
         </div>
@@ -1360,7 +1340,7 @@ export function HomePageContent({ counts, featuredPages, featuredBlocks }: HomeP
                         {page.title}
                       </span>
                       <span className="font-glaze-mono text-[11.5px] text-glaze-n500">
-                        {page.badge}
+                        @glaze/{page.registryName}
                       </span>
                     </div>
                     <a
@@ -1437,7 +1417,7 @@ export function HomePageContent({ counts, featuredPages, featuredBlocks }: HomeP
               一行命令，装进项目
             </h2>
             <div className="flex flex-wrap gap-2">
-              {['MIT 开源', '源码归你', 'AI 友好'].map((tag) => (
+              {['MIT 开源', '源码归你'].map((tag) => (
                 <span
                   key={tag}
                   className="rounded-full bg-white/12 px-3 py-1 text-[12px] font-semibold text-white/85"
@@ -1468,7 +1448,7 @@ export function HomePageContent({ counts, featuredPages, featuredBlocks }: HomeP
                   PRESS_CLASS,
                 )}
               >
-                <span>AI 接入</span>
+                <span>给 AI 用</span>
               </a>
             </div>
           </div>
@@ -1488,7 +1468,7 @@ export function HomePageContent({ counts, featuredPages, featuredBlocks }: HomeP
               { label: '组件', href: '/docs/components' },
               { label: '图标', href: '/icons' },
               { label: '卡片', href: '/cards' },
-              { label: 'Blocks', href: '/blocks' },
+              { label: '区块', href: '/blocks' },
               { label: '页面', href: '/pages' },
               { label: 'llms.txt', href: '/llms.txt', external: true },
               { label: 'GitHub', href: SITE_CONFIG.githubUrl, external: true },

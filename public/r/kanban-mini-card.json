@@ -2,8 +2,8 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "kanban-mini-card",
   "type": "registry:component",
-  "title": "L6 双列迷你看板 (KanbanMiniCard)",
-  "description": "双列迷你看板（L6 · 尺寸 L）— 泳道计数 · 任务卡片组",
+  "title": "L6 迷你看板 (KanbanMiniCard)",
+  "description": "迷你看板（L6 · 尺寸 L）— 泳道计数 · 任务卡片组",
   "registryDependencies": [
     "@glaze/hue-tag",
     "@glaze/style",

@@ -2,8 +2,8 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "ticker-tape-card",
   "type": "registry:component",
-  "title": "F21 行情跑马灯通栏卡 (TickerTapeCard)",
-  "description": "行情跑马灯通栏卡（F21 · 尺寸 F）— 实时标签胶囊 + 呼吸点 · 无缝循环行情带 · 两端渐隐",
+  "title": "F21 行情跑马灯 (TickerTapeCard)",
+  "description": "行情跑马灯（F21 · 尺寸 F）— 实时标签胶囊 + 状态点 · 无缝循环行情带 · 两端渐隐",
   "dependencies": [
     "@phosphor-icons/react",
     "cn"

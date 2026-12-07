@@ -26,14 +26,11 @@ export function AnalyticsDemoPage() {
     <div className="flex flex-col gap-8">
       <header className="flex flex-wrap items-end justify-between gap-4">
         <div className="flex flex-col gap-1.5">
-          <span className="text-[12px] font-semibold tracking-[0.06em] text-glaze-n600">
-            DEMO 04 · SAAS ANALYTICS · 营收与财务经营驾驶舱
-          </span>
           <h1 className="m-0 font-glaze-display text-[36px] sm:text-[40px] leading-11 font-extrabold tracking-[-0.02em] text-glaze-sky-900">
-            季度经营总览与增长分析
+            经营总览
           </h1>
           <p className="m-0 text-[15px] text-glaze-n700">
-            ARR 突破 ¥1,840 万 · 净留存率 NRR 124% · 企业版续费率创年度新高
+            ARR ¥1,840 万 · 净留存率 124% · 企业版续费率 96%
           </p>
         </div>
 
@@ -52,9 +49,9 @@ export function AnalyticsDemoPage() {
           </div>
           <Button
             variant="primary"
-            onClick={() => toast({ title: '财务月报已导出', description: `${quarter}.pdf 已生成`, status: 'normal' })}
+            onClick={() => toast({ title: '报表已导出', description: `${quarter}.pdf`, status: 'normal' })}
           >
-            导出经营报表
+            导出报表
           </Button>
         </div>
       </header>
@@ -63,17 +60,16 @@ export function AnalyticsDemoPage() {
         <KpiStripCard
           tone="white"
           metrics={[
-            { label: '月度经常性收入 MRR', value: '¥153.4万', delta: '+18.4%', status: 'normal', sub: '目标达成率 109%' },
+            { label: '月度经常性收入', value: '¥153.4万', delta: '+18.4%', status: 'normal', sub: '目标达成率 109%' },
             { label: '付费企业客户', value: '1,284', delta: '+64 家', status: 'normal', sub: '本月新增 72 · 流失 8' },
-            { label: '净留存率 NRR', value: '124.2%', delta: '+3.1%', status: 'info', sub: '大客户增购强劲' },
-            { label: '平均回本周期 CAC', value: '7.4 月', delta: '-0.8 月', status: 'normal', sub: '优于行业中位数 11 月' },
+            { label: '净留存率', value: '124.2%', delta: '+3.1%', status: 'info', sub: '大客户增购强劲' },
+            { label: '获客回本周期', value: '7.4 月', delta: '-0.8 月', status: 'normal', sub: '优于行业中位数 11 月' },
           ]}
         />
 
         <InteractiveAnalyticsCard
           tone="white"
-          title="月度 ARR 增长与净新增趋势"
-          subtitle="支持切换面积图 / 折线图 / 柱状图与点击图例筛选序列"
+          title="月度 ARR 趋势"
           summaries={[
             { label: '本季净增 ARR', value: '¥428万', delta: '+24.6%', status: 'normal' },
             { label: '增购贡献占比', value: '38.2%', delta: '+4.1%', status: 'info' },
@@ -97,8 +93,7 @@ export function AnalyticsDemoPage() {
 
         <ComposedRevenueCard
           tone="white"
-          title="营收与毛利率双轴走势"
-          subtitle="柱状表示季度收入（万），折线表示毛利率（%）"
+          title="营收与毛利率"
           delta="毛利 +3.2pt"
           xKey="q"
           leftYTickFormatter={(v) => `¥${v}万`}
@@ -118,7 +113,7 @@ export function AnalyticsDemoPage() {
 
         <RevenueBreakdownCard
           tone="white"
-          title="季度收入渠道构成"
+          title="收入构成"
           total="¥462.8万"
           delta="环比 +21.6%"
           channels={[
@@ -131,7 +126,7 @@ export function AnalyticsDemoPage() {
 
         <GroupedBarChartCard
           tone="white"
-          title="年度季度营收对比 (万元)"
+          title="季度营收对比（万元）"
           legendA="2026 实际"
           legendB="2025 同期"
           groups={[
@@ -174,7 +169,7 @@ export function AnalyticsDemoPage() {
 
         <BudgetMeterCard
           tone="white"
-          label="Q4 市场投放预算消耗"
+          label="Q4 投放预算"
           spent={384000}
           budget={500000}
           categories={[
@@ -186,9 +181,9 @@ export function AnalyticsDemoPage() {
 
         <RatingCard
           tone="lemon"
-          label="客户满意度 NPS"
+          label="客户满意度"
           score="4.92"
-          reviews="基于 1,420 份有效问卷"
+          reviews="1,420 份问卷"
         />
 
         <CurrencyCard
@@ -197,7 +192,7 @@ export function AnalyticsDemoPage() {
           rate="7.214"
           change="-0.18%"
           status="info"
-          range="海外回款结汇参考价"
+          range="结汇参考价"
         />
 
         <SparkMetricRowCard
@@ -219,36 +214,36 @@ export function AnalyticsDemoPage() {
               price: '¥299',
               period: '/ 月起',
               hue: 'sky',
-              features: ['最多 20 名协作成员', '完整 100 卡片组件', '基础 API 与 Webhook'],
+              features: ['最多 20 名协作成员', '10 个工作区', '基础 API 与 Webhook'],
             },
             {
               id: 'pro',
-              name: '成长专业版',
+              name: '专业版',
               price: '¥899',
               period: '/ 月起',
               badge: '最受欢迎',
               hue: 'periwinkle',
               highlighted: true,
-              features: ['无限协作成员与工作区', '高级分析与权限审计', '7×12 小时专属技术支持'],
+              features: ['无限协作成员与工作区', '高级分析与权限审计', '7×12 小时技术支持'],
             },
             {
               id: 'enterprise',
-              name: '企业私有版',
+              name: '企业版',
               price: '定制',
               period: '年度授权',
               hue: 'aqua',
-              features: ['私有云 / 离线部署包', 'SSO / SAML 与定制 SLA', '专属架构师驻场支持'],
+              features: ['私有云 / 离线部署包', 'SSO / SAML 与定制 SLA', '驻场技术支持'],
             },
           ]}
         />
 
         <MetricComparisonTableCard
           tone="white"
-          title="区域业务线健康度对比"
+          title="区域对比"
           columns={['华东大区', '华北大区', '华南大区', '海外亚太']}
           rows={[
             { metric: '季度营收达成', values: ['118%', '104%', '109%', '126%'], bestIndex: 3 },
-            { metric: '平均客单价 ARPU', values: ['¥18,400', '¥16,200', '¥14,900', '¥22,600'], bestIndex: 3 },
+            { metric: '平均客单价', values: ['¥18,400', '¥16,200', '¥14,900', '¥22,600'], bestIndex: 3 },
             { metric: '年度续约率', values: ['96.4%', '94.1%', '93.8%', '95.2%'], bestIndex: 0 },
             { metric: '平均交付周期', values: ['4.2 天', '5.1 天', '4.8 天', '6.0 天'], bestIndex: 0 },
           ]}

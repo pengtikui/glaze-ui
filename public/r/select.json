@@ -2,8 +2,8 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "select",
   "type": "registry:ui",
-  "title": "Select (下拉选择器)",
-  "description": "全圆胶囊触发器 + 20px 圆角浮层，支持选项分组、副标题说明与快速键盘检索。",
+  "title": "Select (下拉选择)",
+  "description": "下拉选择框，支持分组。",
   "dependencies": [
     "@base-ui/react",
     "@phosphor-icons/react",

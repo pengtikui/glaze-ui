@@ -1,6 +1,6 @@
 # Glaze shadcn Registry 发布与托管指南
 
-Glaze 完全遵循 [shadcn/ui Custom Registry](https://ui.shadcn.com/docs/registry) 规范，所有组件、设计 Token、156 张业务卡片、17 个复合 Blocks 与 19 个完整页面均编译为静态 JSON 文件输出到 `public/r/`。
+Glaze 完全遵循 [shadcn/ui Custom Registry](https://ui.shadcn.com/docs/registry) 规范，所有组件、设计 Token、156 张业务卡片、17 个区块 与 19 个完整页面均编译为静态 JSON 文件输出到 `public/r/`。
 
 ---
 

@@ -1,6 +1,6 @@
-# Calendar (日历选择器)
+# Calendar (日历)
 
-> 基于 react-day-picker v10 与 date-fns v4 封装的 Glaze 日历原语，内置中文（zh-CN）与周一首日、单选/多选/日期区间、多月并排、年月下拉快选、周数显示、9 组柔彩色相强调与自定义单元格扩展。
+> 日期选择日历，支持单选、多选和区间。
 
 ## Installation (shadcn CLI)
 
@@ -30,8 +30,8 @@ Extends: `DayPickerProps`
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
-| `accent?` | `CalendarAccent` | `'ink'` | 选中态与区间高亮色：默认 ink（墨色主按钮 + 长春花柔和区间），或 9 组 Glaze 柔彩色相之一 |
-| `surface?` | `CalendarSurface` | `'card'` | 外层表面形态：card（纯白 28px 釉面卡）、soft（柔灰内嵌块）、embedded（透明无内边距，适合 Popover / Tile 内嵌） |
+| `accent?` | `CalendarAccent` | `'ink'` | 选中日期与区间的高亮色：默认 ink，或 9 组颜色之一 |
+| `surface?` | `CalendarSurface` | `'card'` | 外观：card（白色卡片）、soft（浅灰底）、embedded（透明、无内边距，适合放进 Popover / Tile） |
 | `size?` | `CalendarSize` | `'md'` | 日期单元格尺寸密度：sm (32px) | md (36px) | lg (42px) |
 | `showTodayDot?` | `boolean` | `true` | 是否在“今日”数字下方显示圆点提示（仅未选中今日时显示） |
 
@@ -84,9 +84,9 @@ export type CalendarSurface = 'card' | 'soft' | 'embedded'
 export type CalendarSize = 'sm' | 'md' | 'lg'
 
 export interface CalendarStyleProps {
-  /** 选中态与区间高亮色：默认 ink（墨色主按钮 + 长春花柔和区间），或 9 组 Glaze 柔彩色相之一 */
+  /** 选中日期与区间的高亮色：默认 ink，或 9 组颜色之一 */
   accent?: CalendarAccent
-  /** 外层表面形态：card（纯白 28px 釉面卡）、soft（柔灰内嵌块）、embedded（透明无内边距，适合 Popover / Tile 内嵌） */
+  /** 外观：card（白色卡片）、soft（浅灰底）、embedded（透明、无内边距，适合放进 Popover / Tile） */
   surface?: CalendarSurface
   /** 日期单元格尺寸密度：sm (32px) | md (36px) | lg (42px) */
   size?: CalendarSize
@@ -132,7 +132,7 @@ export interface CalendarDayButtonProps extends DayButtonProps {
 }
 
 /**
- * 日历单元格按钮原语，暴露标准 data-* 状态属性以便在预订、日程、价格日历等场景自定义单元格内容。
+ * 日历单元格按钮，带标准 data-* 状态属性，用来自定义单元格内容。
  */
 export function CalendarDayButton({
   className,
@@ -203,7 +203,7 @@ export function CalendarDayButton({
 }
 
 /**
- * 基于 react-day-picker v10 与 date-fns v4 打造的 Glaze 日历组件。
+ * 日历，基于 react-day-picker v10 与 date-fns v4。
  * 默认启用中文（zh-CN）与周一作为周起始日，支持单选、多选、日期范围、多月并排、年月下拉快选、周数显示与自定义单元格。
  */
 export function Calendar({

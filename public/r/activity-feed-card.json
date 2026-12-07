@@ -2,8 +2,8 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "activity-feed-card",
   "type": "registry:component",
-  "title": "L7 实时动态信息流 (ActivityFeedCard)",
-  "description": "实时动态信息流（L7 · 尺寸 L）— 头像 · 动作目标 · 时间",
+  "title": "L7 动态 (ActivityFeedCard)",
+  "description": "动态（L7 · 尺寸 L）— 头像 · 动作目标 · 时间",
   "registryDependencies": [
     "@glaze/avatar",
     "@glaze/style",

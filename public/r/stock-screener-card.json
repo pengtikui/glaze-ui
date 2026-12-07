@@ -2,8 +2,8 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "stock-screener-card",
   "type": "registry:component",
-  "title": "F20 行情筛选表格卡 (StockScreenerCard)",
-  "description": "行情筛选表格卡（F20 · 尺寸 F）— 搜索 + 板块筛选 · 现价/涨跌幅/成交量/市值/市盈率 · 近 7 日走势 · 分页",
+  "title": "F20 行情筛选 (StockScreenerCard)",
+  "description": "行情筛选（F20 · 尺寸 F）— 搜索 + 板块筛选 · 现价/涨跌幅/成交量/市值/市盈率 · 近 7 日走势 · 分页",
   "registryDependencies": [
     "@glaze/data-table",
     "@glaze/hue-tag",

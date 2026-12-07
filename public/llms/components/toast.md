@@ -1,6 +1,6 @@
-# Toast (3D 堆叠通知)
+# Toast (通知)
 
-> 基于 Base UI Toast 引擎构建的 3D 层叠通知系统，支持 6 个停靠方位、锚定元素提示（Anchored Toasts）、悬停展开、全方向滑动关闭、重复触发缩放提醒、Promise 状态流转与跨模块全局通知。
+> 屏幕角落弹出的通知，多条自动堆叠。
 
 ## Installation (shadcn CLI)
 

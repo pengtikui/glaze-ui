@@ -2,8 +2,8 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "multi-radar-compare-card",
   "type": "registry:component",
-  "title": "L16 多维雷达对比大卡 (MultiRadarCompareCard)",
-  "description": "多维雷达对比大卡（L16 · 尺寸 L）— 单/双序列对比 · 多边形/同心圆切换",
+  "title": "L16 雷达对比 (MultiRadarCompareCard)",
+  "description": "雷达对比（L16 · 尺寸 L）— 单/双序列对比 · 多边形/同心圆切换",
   "registryDependencies": [
     "@glaze/radar-chart",
     "@glaze/segmented-control",

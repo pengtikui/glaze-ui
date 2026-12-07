@@ -1,6 +1,6 @@
-# Collapsible (单块折叠区)
+# Collapsible (折叠区)
 
-> 独立可控的展开/收起内容区域，内置平滑高度过渡与标题副文插槽。
+> 单个可以展开收起的区域。
 
 ## Installation (shadcn CLI)
 

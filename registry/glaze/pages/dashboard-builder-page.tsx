@@ -39,15 +39,15 @@ interface BuilderWidget {
 const WIDGETS: BuilderWidget[] = [
   {
     id: 'kpi',
-    title: '核心 KPI 指标带',
+    title: '核心指标',
     size: 'f',
     render: () => (
       <KpiStripCard
         metrics={[
-          { label: '月度经常性收入 MRR', value: '¥153.4万', delta: '+18.4%', status: 'normal', sub: '目标达成率 109%' },
+          { label: '月度经常性收入', value: '¥153.4万', delta: '+18.4%', status: 'normal', sub: '目标达成率 109%' },
           { label: '付费企业客户', value: '1,284', delta: '+64 家', status: 'normal', sub: '本月新增 72 · 流失 8' },
-          { label: '净留存率 NRR', value: '124.2%', delta: '+3.1%', status: 'info', sub: '大客户增购强劲' },
-          { label: '平均回本周期', value: '7.4 月', delta: '-0.8 月', status: 'normal', sub: '优于行业中位数' },
+          { label: '净留存率', value: '124.2%', delta: '+3.1%', status: 'info', sub: '大客户增购强劲' },
+          { label: '获客回本周期', value: '7.4 月', delta: '-0.8 月', status: 'normal', sub: '优于行业中位数' },
         ]}
       />
     ),
@@ -146,7 +146,7 @@ const WIDGETS: BuilderWidget[] = [
     size: 'w',
     render: () => (
       <BudgetMeterCard
-        label="Q4 市场投放预算消耗"
+        label="Q4 投放预算"
         spent={384000}
         budget={500000}
         categories={[
@@ -161,7 +161,7 @@ const WIDGETS: BuilderWidget[] = [
     id: 'nps',
     title: '客户满意度',
     size: 's',
-    render: () => <RatingCard tone="lemon" label="客户满意度 NPS" score="4.92" reviews="基于 1,420 份有效问卷" />,
+    render: () => <RatingCard tone="lemon" label="客户满意度" score="4.92" reviews="1,420 份问卷" />,
   },
   {
     id: 'activity',
@@ -169,12 +169,12 @@ const WIDGETS: BuilderWidget[] = [
     size: 'l',
     render: () => (
       <ActivityFeedCard
-        title="团队最新动态"
+        title="团队动态"
         feed={[
-          { user: '林一', initials: '林', hue: 'rose', action: '合并了', target: 'PR #142 看板拖拽', time: '5 分钟前' },
-          { user: '周舟', initials: '周', hue: 'aqua', action: '更新了', target: '行情卡片规范', time: '22 分钟前' },
-          { user: '吴越', initials: '吴', hue: 'peach', action: '发布了', target: 'Typeset 文档页', time: '1 小时前' },
-          { user: '陈晨', initials: '陈', hue: 'lemon', action: '通过了', target: '暗色模式回归测试', time: '2 小时前' },
+          { user: '林一', initials: '林', hue: 'rose', action: '合并了', target: 'PR #142 订单导出', time: '5 分钟前' },
+          { user: '周舟', initials: '周', hue: 'aqua', action: '更新了', target: '报价单模板', time: '22 分钟前' },
+          { user: '吴越', initials: '吴', hue: 'peach', action: '发布了', target: '11 月周报', time: '1 小时前' },
+          { user: '陈晨', initials: '陈', hue: 'lemon', action: '通过了', target: '支付回归测试', time: '2 小时前' },
         ]}
       />
     ),
@@ -297,25 +297,19 @@ export function DashboardBuilderPage() {
     <div className="flex flex-col gap-8">
       <header className="flex flex-wrap items-end justify-between gap-4">
         <div className="flex flex-col gap-1.5">
-          <span className="text-[12px] font-semibold tracking-[0.06em] text-glaze-n600">
-            PAGE 17 · DASH.DND · 可拖拽编排的数据看板
-          </span>
           <h1 className="m-0 font-glaze-display text-[36px] leading-11 font-extrabold tracking-[-0.02em] text-glaze-sky-900 sm:text-[40px]">
-            我的经营看板
+            经营看板
           </h1>
-          <p className="m-0 text-[15px] text-glaze-n700">
-            进入编辑模式后拖拽卡片重排，在组件库中按需显示或隐藏，布局自动保存在本机
-          </p>
         </div>
 
         <div className="flex flex-wrap items-center gap-2.5">
           <StatusPill
             status={editing ? 'warning' : 'normal'}
-            label={editing ? '编辑中' : `已展示 ${visible.length} / ${WIDGETS.length}`}
+            label={editing ? '编辑中' : `已显示 ${visible.length} / ${WIDGETS.length}`}
           />
           <Button variant="secondary" onClick={() => setLibraryOpen(true)}>
             <SquaresFour size={16} weight="bold" />
-            <span>组件库</span>
+            <span>选择卡片</span>
           </Button>
           <Button
             variant="secondary"
@@ -330,12 +324,12 @@ export function DashboardBuilderPage() {
           <Button
             variant="primary"
             onClick={() => {
-              if (editing) toast({ title: '看板布局已保存', status: 'normal' })
+              if (editing) toast({ title: '布局已保存', status: 'normal' })
               setEditing(!editing)
             }}
           >
             <PencilSimple size={16} weight="bold" />
-            <span>{editing ? '完成编排' : '编辑布局'}</span>
+            <span>{editing ? '完成' : '编辑布局'}</span>
           </Button>
         </div>
       </header>
@@ -365,16 +359,18 @@ export function DashboardBuilderPage() {
 
       {visible.length === 0 && (
         <div className="flex flex-col items-center gap-2 rounded-tile bg-glaze-n0 py-16 text-center">
-          <span className="font-glaze-display text-[17px] font-extrabold text-glaze-sky-900">看板暂无组件</span>
-          <span className="text-[13px] text-glaze-n600">打开组件库，选择要展示的卡片</span>
+          <span className="font-glaze-display text-[17px] font-extrabold text-glaze-sky-900">还没有卡片</span>
+          <Button variant="secondary" size="sm" onClick={() => setLibraryOpen(true)}>
+            选择卡片
+          </Button>
         </div>
       )}
 
       <Drawer
         open={libraryOpen}
         onOpenChange={setLibraryOpen}
-        title="组件库"
-        description={`共 ${WIDGETS.length} 个可用组件，切换开关即时生效`}
+        title="选择卡片"
+        description={`已显示 ${visible.length} / ${WIDGETS.length}`}
       >
         <div className="flex flex-col gap-2">
           {WIDGETS.map((widget) => {
@@ -384,12 +380,7 @@ export function DashboardBuilderPage() {
                 key={widget.id}
                 className="flex cursor-pointer items-center justify-between gap-3 rounded-inner bg-glaze-n25 px-4 py-3"
               >
-                <span className="flex min-w-0 flex-col gap-0.5">
-                  <span className="truncate text-[13.5px] font-bold text-glaze-n900">{widget.title}</span>
-                  <span className="font-glaze-mono text-[11px] text-glaze-n500">
-                    尺寸 {widget.size.toUpperCase()}
-                  </span>
-                </span>
+                <span className="min-w-0 truncate text-[13.5px] font-bold text-glaze-n900">{widget.title}</span>
                 <Switch checked={shown} onCheckedChange={(checked) => setHidden(widget.id, !checked)} />
               </label>
             )

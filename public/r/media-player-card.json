@@ -2,8 +2,8 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "media-player-card",
   "type": "registry:component",
-  "title": "W9 宽格媒体播放器 (MediaPlayerCard)",
-  "description": "宽格媒体播放器（W9 · 尺寸 W）— 封面 · 播停切歌 · 进度条",
+  "title": "W9 媒体播放器 (MediaPlayerCard)",
+  "description": "媒体播放器（W9 · 尺寸 W）— 封面 · 播停切歌 · 进度条",
   "dependencies": [
     "@phosphor-icons/react"
   ],

@@ -2,8 +2,8 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "water-intake-card",
   "type": "registry:component",
-  "title": "S24 饮水记录卡 (WaterIntakeCard)",
-  "description": "饮水记录卡（S24 · 尺寸 S）— 杯数统计 · 点击 +1 交互",
+  "title": "S24 饮水记录 (WaterIntakeCard)",
+  "description": "饮水记录（S24 · 尺寸 S）— 杯数统计 · 点击 +1 交互",
   "dependencies": [
     "@phosphor-icons/react"
   ],

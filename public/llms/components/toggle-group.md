@@ -1,6 +1,6 @@
 # ToggleGroup (切换按钮组)
 
-> 协调一组 Toggle 的单选或多选状态，内置柔灰胶囊轨道容器。
+> 一组切换按钮，单选或多选。
 
 ## Installation (shadcn CLI)
 

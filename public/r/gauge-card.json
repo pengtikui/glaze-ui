@@ -2,8 +2,8 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "gauge-card",
   "type": "registry:component",
-  "title": "S7 仪表盘卡 (GaugeCard)",
-  "description": "仪表盘卡（S7 · 尺寸 S）— 标签 · 弧形表盘 · 百分比",
+  "title": "S7 仪表盘 (GaugeCard)",
+  "description": "仪表盘（S7 · 尺寸 S）— 标签 · 弧形表盘 · 百分比",
   "registryDependencies": [
     "@glaze/radial-chart",
     "@glaze/tile",

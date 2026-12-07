@@ -2,8 +2,8 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "order-book-card",
   "type": "registry:component",
-  "title": "T22 买卖盘口卡 (OrderBookCard)",
-  "description": "买卖盘口卡（T22 · 尺寸 T）— 五档卖盘深度条 · 最新价 + 涨跌幅 + 价差 · 五档买盘深度条",
+  "title": "T22 买卖盘口 (OrderBookCard)",
+  "description": "买卖盘口（T22 · 尺寸 T）— 五档卖盘深度条 · 最新价 + 涨跌幅 + 价差 · 五档买盘深度条",
   "registryDependencies": [
     "@glaze/style",
     "@glaze/tile",

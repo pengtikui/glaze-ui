@@ -2,8 +2,8 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "segmented-control",
   "type": "registry:ui",
-  "title": "SegmentedControl (分段控制器)",
-  "description": "基于 Base UI Tabs 封装的胶囊分段切换器，内置平滑纯 CSS 滑动指示块。",
+  "title": "SegmentedControl (分段选择)",
+  "description": "在几个选项里选一个的胶囊形切换器。",
   "dependencies": [
     "@base-ui/react",
     "cn"

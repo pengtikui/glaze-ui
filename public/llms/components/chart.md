@@ -1,6 +1,6 @@
-# Chart (图表主题与容器)
+# Chart (图表基础)
 
-> Glaze 图表核心基础设施，自动读取父级 Tile 深浅背景色板，提供 ChartContainer、ChartTooltip、ChartLegend 与配色解析器。
+> 图表容器、提示框和图例，颜色跟随所在卡片。
 
 ## Installation (shadcn CLI)
 

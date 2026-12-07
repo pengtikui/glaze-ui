@@ -26,8 +26,8 @@ export interface CommandLauncherCardProps {
 }
 
 export function CommandLauncherCard({
-  title = '快捷命令检索',
-  placeholder = '输入关键词过滤指令…',
+  title = '快捷命令',
+  placeholder = '搜索命令…',
   items,
   onSelect,
   tone = 'white',
@@ -54,7 +54,7 @@ export function CommandLauncherCard({
       <Command className="rounded-inner bg-glaze-n25/80">
         <CommandInput placeholder={placeholder} className="h-10 text-[13px]" />
         <CommandList className="max-h-30 p-1">
-          <CommandEmpty className="py-4 text-[12px]">未找到匹配指令</CommandEmpty>
+          <CommandEmpty className="py-4 text-[12px]">没有匹配的命令</CommandEmpty>
           <CommandGroup>
             {items.map((item) => (
               <CommandItem

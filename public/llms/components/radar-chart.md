@@ -1,6 +1,6 @@
-# RadarChart (多维雷达图)
+# RadarChart (雷达图)
 
-> 支持单/双方案对比的多边形或同心圆网格雷达评分图。
+> 雷达图，可以对比两组数据。
 
 ## Installation (shadcn CLI)
 

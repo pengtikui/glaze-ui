@@ -1,6 +1,6 @@
-# PromptInput (智能体提示词输入)
+# PromptInput (提示词输入框)
 
-> 支持多行自适应增高、附件胶囊、深度思考/联网开关、Enter 发送与流式停止按钮的 AI 提示词编排器。
+> AI 对话的输入框，支持附件、发送和停止。
 
 ## Installation (shadcn CLI)
 
@@ -224,7 +224,7 @@ export const PromptInputTextarea = React.forwardRef<HTMLTextAreaElement, PromptI
       onKeyDown,
       onChange,
       value,
-      placeholder = '向智能体提问，Enter 发送，Shift + Enter 换行…',
+      placeholder = '输入消息…',
       ...props
     },
     ref,

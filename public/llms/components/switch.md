@@ -1,6 +1,6 @@
 # Switch (开关)
 
-> 即时生效的胶囊开关控件，采用 200ms 纯 CSS 滑块过渡，支持 9 组色相自定义激活色。
+> 开关，可换颜色。
 
 ## Installation (shadcn CLI)
 

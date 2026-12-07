@@ -2,8 +2,8 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "app-launcher-card",
   "type": "registry:component",
-  "title": "W2 应用发射台卡 (AppLauncherCard)",
-  "description": "应用发射台卡（W2 · 尺寸 W）— 8 宫格彩色应用入口",
+  "title": "W2 应用入口 (AppLauncherCard)",
+  "description": "应用入口（W2 · 尺寸 W）— 8 宫格彩色应用入口",
   "registryDependencies": [
     "@glaze/icon-tile",
     "@glaze/style",

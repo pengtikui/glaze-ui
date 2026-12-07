@@ -108,8 +108,8 @@ export interface ConversationEmptyStateProps extends Omit<React.HTMLAttributes<H
 
 export function ConversationEmptyState({
   icon,
-  title = '开始一段新对话',
-  description = '输入问题、粘贴代码或从下方快捷提示开始协作。',
+  title = '开始新对话',
+  description,
   hue = 'periwinkle',
   className,
   children,
@@ -162,7 +162,7 @@ export function ConversationScrollButton({
   return (
     <button
       type="button"
-      aria-label="滚动至最新消息"
+      aria-label="回到底部"
       onClick={(e) => {
         ctx?.scrollToBottom('smooth')
         onClick?.(e)
@@ -394,7 +394,7 @@ export function MessageQuickToolbar({
         <ThumbsUp size={13} weight={feedback === 'up' ? 'fill' : 'regular'} />
       </MessageAction>
       <MessageAction
-        label="需改进"
+        label="没帮助"
         active={feedback === 'down'}
         onClick={() => toggleFeedback('down')}
       >

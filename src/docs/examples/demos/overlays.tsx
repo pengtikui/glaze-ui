@@ -37,6 +37,17 @@ import {
 import { Tooltip } from '@/components/ui/tooltip'
 import type { ComponentDemoGroup } from '@/docs/examples/types'
 
+const SIDE_LABEL = { top: '上方', right: '右侧', bottom: '下方', left: '左侧' } as const
+
+const RELEASE_NOTES = [
+  { title: '订单导出', body: '导出可按时间范围筛选，单次最多 10 万行。' },
+  { title: '告警规则', body: '新增按服务分组的静默时段。' },
+  { title: '成员权限', body: '只读成员不再能看到账单页。' },
+  { title: '单点登录', body: '修复了登录回跳后偶尔停在空白页的问题。' },
+  { title: '仪表盘', body: '图表加载时间缩短约 40%。' },
+  { title: '开放接口', body: 'v1 接口将于明年 3 月下线，请尽快迁移到 v2。' },
+]
+
 function DialogControlledFormDemo() {
   const toast = useToast()
   const [open, setOpen] = React.useState(false)
@@ -53,16 +64,15 @@ function DialogControlledFormDemo() {
     <Dialog
       open={open}
       onOpenChange={setOpen}
-      trigger={<Button variant="primary">受控表单对话框</Button>}
+      trigger={<Button variant="primary">编辑</Button>}
       title="编辑监控入口"
-      description="提交表单后由受控状态关闭对话框并触发 Toast 提示"
       footer={
         <>
           <Button variant="secondary" onClick={() => setOpen(false)}>
             取消
           </Button>
           <Button type="submit" form="edit-service-form">
-            保存修改
+            保存
           </Button>
         </>
       }
@@ -85,15 +95,11 @@ function DialogNestedDemo() {
   const toast = useToast()
   return (
     <Dialog
-      trigger={<Button variant="secondary">打开主对话框（支持嵌套）</Button>}
+      trigger={<Button variant="secondary">发布设置</Button>}
       title="集群发布设置"
-      description="参考 Base UI 嵌套对话框模式：主弹窗内部可继续唤起子级确认弹窗"
       footer={<DialogClose render={<Button variant="secondary">完成</Button>} />}
     >
       <div className="flex flex-col gap-4">
-        <p className="m-0 text-[13px] leading-relaxed text-glaze-n700">
-          调整完灰度权重后，可直接在此唤起子级弹窗进行敏感操作确认，Esc 键会按层级依次关闭。
-        </p>
         <div className="flex items-center justify-between rounded-[16px] bg-glaze-n25 p-3.5">
           <div className="flex flex-col">
             <span className="text-[13px] font-bold">清理全部边缘缓存</span>
@@ -101,7 +107,7 @@ function DialogNestedDemo() {
           </div>
           <Dialog
             maxWidth="400px"
-            trigger={<Button size="sm" variant="danger">立即清理</Button>}
+            trigger={<Button size="sm" variant="danger">清理</Button>}
             title="确认清理缓存？"
             description="清理后约 30 秒内回源带宽会短暂上升。"
             footer={
@@ -112,7 +118,7 @@ function DialogNestedDemo() {
                     <Button
                       size="sm"
                       variant="danger"
-                      onClick={() => toast({ title: '已下发全球缓存清理指令', status: 'warning' })}
+                      onClick={() => toast({ title: '缓存清理已开始', status: 'warning' })}
                     >
                       确认清理
                     </Button>
@@ -152,7 +158,7 @@ function AlertDialogProgrammaticDemo() {
         cancelLabel="保留挂载"
         danger
         onConfirm={() => {
-          toast({ title: `已安全卸载 ${target}`, status: 'warning' })
+          toast({ title: `已卸载 ${target}`, status: 'warning' })
           setTarget(null)
         }}
       />
@@ -189,7 +195,6 @@ function DrawerListDetailDemo() {
         }}
         side="right"
         title={active ? `${active.name} (${active.id})` : ''}
-        description="共享单个受控 Drawer 实例动态切换节点详情"
       >
         {active && (
           <div className="flex flex-col gap-4">
@@ -210,13 +215,13 @@ function AlertDialogControlledDemo() {
       <AlertDialog
         open={open}
         onOpenChange={setOpen}
-        trigger={<Button variant="soft" hue="periwinkle">发布到生产环境</Button>}
-        title="确认发布 v2.4.0 至生产集群？"
-        description="将按金丝雀策略分批滚动更新 14 个边缘节点，预计耗时 2 分钟。"
+        trigger={<Button variant="soft" hue="periwinkle">发布</Button>}
+        title="发布 v2.4.0 到生产环境？"
+        description="将分批滚动更新 14 个边缘节点，预计耗时 2 分钟。"
         confirmLabel="开始发布"
         cancelLabel="暂不发布"
         danger={false}
-        onConfirm={() => toast({ title: '已启动 v2.4.0 滚动发布', status: 'normal' })}
+        onConfirm={() => toast({ title: 'v2.4.0 开始发布', status: 'normal' })}
       />
     </div>
   )
@@ -231,24 +236,22 @@ function DrawerHeroDemo() {
         open={rightOpen}
         onOpenChange={setRightOpen}
         side="right"
-        trigger={<Button variant="primary">打开右侧抽屉</Button>}
+        trigger={<Button variant="primary">右侧抽屉</Button>}
         title="节点配置检查"
-        description="支持手势向右拖拽或点击遮罩关闭"
       >
-        <div className="flex flex-col gap-3 text-[14px] text-glaze-n700">
-          <p className="m-0">采用 300ms 进场 / 220ms 退场纯 CSS GPU 合成动画。</p>
-          <StatusPill status="normal" label="所有检查项已通过" />
-        </div>
+        <StatusPill status="normal" label="检查全部通过" />
       </Drawer>
       <Drawer
         open={bottomOpen}
         onOpenChange={setBottomOpen}
         side="bottom"
-        trigger={<Button variant="secondary">打开底部抽屉</Button>}
-        title="快捷操作面板"
-        description="移动端友好的底部滑出抽屉"
+        trigger={<Button variant="secondary">底部抽屉</Button>}
+        title="快捷操作"
       >
-        <p className="m-0 text-[14px] text-glaze-n700">向下拖动把手可流畅关闭。</p>
+        <div className="flex flex-wrap gap-2.5">
+          <Button variant="secondary">重启节点</Button>
+          <Button variant="secondary">导出日志</Button>
+        </div>
       </Drawer>
     </div>
   )
@@ -262,9 +265,8 @@ function DrawerFormFooterDemo() {
       open={open}
       onOpenChange={setOpen}
       side="right"
-      trigger={<Button variant="soft" hue="sky">新建告警规则</Button>}
+      trigger={<Button variant="soft" hue="sky">新建规则</Button>}
       title="新建告警规则"
-      description="配置阈值与通知通道，底部固定操作栏始终可见"
       footer={
         <>
           <Button variant="secondary" onClick={() => setOpen(false)}>
@@ -276,7 +278,7 @@ function DrawerFormFooterDemo() {
               toast({ title: '告警规则已启用', status: 'normal' })
             }}
           >
-            保存规则
+            保存
           </Button>
         </>
       }
@@ -288,7 +290,7 @@ function DrawerFormFooterDemo() {
         </Field>
         <Slider defaultValue={85} label="触发阈值" unit="%" hue="coral" />
         <label className="flex cursor-pointer items-center justify-between rounded-[14px] bg-glaze-n25 px-4 py-3 text-[13px] font-semibold">
-          <span>同时推送飞书机器人</span>
+          <span>同时通知飞书群</span>
           <Switch defaultChecked hue="mint" />
         </label>
       </div>
@@ -307,13 +309,13 @@ function PopoverQuickTuneDemo() {
           <span>采样率 {rate}%</span>
         </Button>
       }
-      title="实时链路采样配置"
-      description="修改立即生效，无需重启网关"
+      title="链路采样"
+      description="修改立即生效"
     >
       <div className="flex w-64 flex-col gap-4 pt-2">
         <Slider value={rate} onValueChange={(v) => setRate(Number(v))} label="采样比例" unit="%" hue="periwinkle" />
         <label className="flex cursor-pointer items-center justify-between text-[13px] font-medium">
-          <span>异常请求强制全量采样</span>
+          <span>异常请求全量采样</span>
           <Switch size="sm" checked={auto} onCheckedChange={setAuto} hue="mint" />
         </label>
       </div>
@@ -329,36 +331,36 @@ function ToastHeroDemo() {
       <Button
         variant="primary"
         onClick={() => {
-          toast({ title: `构建部署成功 #${count}`, description: '边缘节点已全部热更新完成', status: 'normal' })
+          toast({ title: `部署成功 #${count}`, description: '全部节点已生效', status: 'normal' })
           setCount((c) => c + 1)
         }}
       >
-        成功通知
+        成功
       </Button>
       <Button
         variant="secondary"
-        onClick={() => toast({ title: '已开启只读维护模式', description: '当前仅支持查询与日志导出', status: 'info' })}
+        onClick={() => toast({ title: '已开启维护模式', description: '期间只能查询和导出日志', status: 'info' })}
       >
-        信息通知
+        信息
       </Button>
       <Button
         variant="soft"
         hue="peach"
         onClick={() => toast({ title: '存储水位偏高', description: 'NAS 卷 2 已使用 86%', status: 'warning' })}
       >
-        警告通知
+        警告
       </Button>
       <Button
         variant="danger"
-        onClick={() => toast({ title: '节点连接超时', description: 'ap-sg-02 心跳中断 15s', status: 'error' })}
+        onClick={() => toast({ title: '节点连接超时', description: 'ap-sg-02 心跳中断 15 秒', status: 'error' })}
       >
-        异常通知
+        异常
       </Button>
       <Button
         variant="ghost"
-        onClick={() => toast({ title: '自动扩容已暂停', description: '已由管理员手动冻结策略', status: 'disabled' })}
+        onClick={() => toast({ title: '自动扩容已暂停', description: '管理员已冻结扩容策略', status: 'disabled' })}
       >
-        禁用态
+        禁用
       </Button>
     </div>
   )
@@ -399,11 +401,7 @@ function ToastPositionPicker({
           variant={item === position ? 'primary' : 'secondary'}
           onClick={() => {
             onPositionChange(item)
-            toast({
-              title: `通知已停靠在「${TOAST_POSITION_LABEL[item]}」`,
-              description: `position="${item}"，支持沿对应屏幕边缘方向滑动关闭`,
-              status: 'info',
-            })
+            toast({ title: `通知位置已改为「${TOAST_POSITION_LABEL[item]}」`, status: 'info' })
           }}
         >
           {TOAST_POSITION_LABEL[item]}
@@ -439,7 +437,7 @@ function ToastAnchoredDemo() {
         }}
       >
         <Copy size={15} />
-        <span>上方锚定提示</span>
+        <span>复制链接</span>
       </Button>
       <Button
         ref={saveRef}
@@ -450,12 +448,12 @@ function ToastAnchoredDemo() {
             anchor: saveRef.current,
             side: 'bottom',
             title: '草稿已保存',
-            description: '2 秒前同步至云端',
+            description: '已同步到云端',
             status: 'info',
           })
         }
       >
-        下方锚定提示
+        保存草稿
       </Button>
       <Button
         ref={rightRef}
@@ -471,7 +469,7 @@ function ToastAnchoredDemo() {
           })
         }
       >
-        右侧锚定提示
+        部署
       </Button>
     </div>
   )
@@ -486,7 +484,7 @@ function ToastDurationDemo() {
         onClick={() => toast({ title: '链接已复制', status: 'normal', timeout: 1500 })}
       >
         <Copy size={15} />
-        <span>1.5 秒后消失</span>
+        <span>1.5 秒</span>
       </Button>
       <Button
         variant="soft"
@@ -494,26 +492,26 @@ function ToastDurationDemo() {
         onClick={() =>
           toast({
             title: 'TLS 证书将于 7 天后过期',
-            description: '停留 10 秒，悬停或聚焦时暂停计时',
+            description: '请在到期前续签',
             status: 'warning',
             timeout: 10000,
           })
         }
       >
-        停留 10 秒
+        10 秒
       </Button>
       <Button
         variant="danger"
         onClick={() =>
           toast({
             title: '磁盘阵列已降级',
-            description: 'RAID-5 缺失 1 块成员盘，需手动确认后关闭',
+            description: 'RAID-5 缺失 1 块成员盘',
             status: 'error',
             timeout: 0,
           })
         }
       >
-        常驻通知（timeout: 0）
+        常驻
       </Button>
     </div>
   )
@@ -548,7 +546,7 @@ function ToastUpdateDemo() {
 
   return (
     <Button variant="primary" disabled={running} onClick={start}>
-      {running ? '上传中…' : '开始上传并实时更新通知'}
+      {running ? '上传中…' : '开始上传'}
     </Button>
   )
 }
@@ -581,10 +579,10 @@ function ToastPromiseDemo() {
   return (
     <div className="flex flex-wrap items-center gap-2.5">
       <Button variant="primary" onClick={() => run(true)}>
-        模拟成功请求
+        模拟成功
       </Button>
       <Button variant="soft" hue="coral" onClick={() => run(false)}>
-        模拟失败请求
+        模拟失败
       </Button>
     </div>
   )
@@ -602,7 +600,7 @@ function ToastDedupeDemo() {
         toast({
           id: 'network-unstable',
           title: '网络连接不稳定',
-          description: `已重试 ${retriesRef.current} 次 · 相同 ID 只保留一条通知并重置计时`,
+          description: `已重试 ${retriesRef.current} 次`,
           status: 'warning',
           onRemove: () => {
             retriesRef.current = 0
@@ -610,7 +608,7 @@ function ToastDedupeDemo() {
         })
       }}
     >
-      重复点击触发同一条通知
+      重试
     </Button>
   )
 }
@@ -627,7 +625,6 @@ function ToastCloseDemo() {
     const seq = seqRef.current
     const id = toast({
       title: `后台任务 #${seq} 运行中`,
-      description: '常驻通知，需通过代码或关闭按钮移除',
       status: 'info',
       timeout: 0,
       onClose: () => {
@@ -643,21 +640,21 @@ function ToastCloseDemo() {
     <div className="flex w-full flex-col items-center gap-3">
       <div className="flex flex-wrap items-center justify-center gap-2.5">
         <Button variant="primary" onClick={open}>
-          新增常驻通知
+          新增通知
         </Button>
         <Button
           variant="secondary"
           disabled={openIds.length === 0}
           onClick={() => toast.close(openIds[openIds.length - 1])}
         >
-          关闭最新一条
+          关闭最新
         </Button>
         <Button variant="danger" disabled={openIds.length === 0} onClick={() => toast.close()}>
           关闭全部（{openIds.length}）
         </Button>
       </div>
       <div className="min-h-[20px] font-glaze-mono text-[12px] text-glaze-n500">
-        {logs.length ? logs.join('  ·  ') : '回调日志：等待操作'}
+        {logs.length ? logs.join('  ·  ') : '暂无回调'}
       </div>
     </div>
   )
@@ -671,7 +668,7 @@ function ToastPriorityDemo() {
         variant="secondary"
         onClick={() => toast({ title: '草稿已自动保存', status: 'normal' })}
       >
-        礼貌播报（low）
+        普通
       </Button>
       <Button
         variant="danger"
@@ -691,7 +688,7 @@ function ToastPriorityDemo() {
           })
         }
       >
-        紧急播报（high）
+        紧急
       </Button>
     </div>
   )
@@ -699,12 +696,12 @@ function ToastPriorityDemo() {
 
 const demoToaster = createToaster()
 
-function syncRegistryOutsideReact() {
+function checkUpdateOutsideReact() {
   return demoToaster
     .promise(new Promise((resolve) => window.setTimeout(resolve, 1400)), {
-      loading: '正在拉取 Registry 索引…',
-      success: 'Registry 已更新至 v2.4.0',
-      error: 'Registry 拉取失败',
+      loading: '正在检查更新…',
+      success: '已更新到 v2.4.0',
+      error: '检查更新失败',
     })
     .catch(() => {})
 }
@@ -717,17 +714,17 @@ function ToastGlobalManagerDemo() {
           variant="primary"
           onClick={() =>
             demoToaster({
-              title: '来自组件外部的通知',
-              description: 'createToaster() 实例可在任意模块中直接调用',
+              title: '登录已过期',
+              description: '请重新登录后再试',
               status: 'info',
             })
           }
         >
           <Bell size={15} />
-          <span>直接调用 toaster()</span>
+          <span>发起请求</span>
         </Button>
-        <Button variant="secondary" onClick={() => void syncRegistryOutsideReact()}>
-          在普通函数中触发 promise
+        <Button variant="secondary" onClick={() => void checkUpdateOutsideReact()}>
+          检查更新
         </Button>
       </div>
     </ToastProvider>
@@ -748,7 +745,7 @@ function ToastUndoActionDemo() {
             title: '已归档快照 snap-2026-11',
             description: '可在 30 天内从回收站恢复',
             status: 'warning',
-            actionLabel: '撤销操作',
+            actionLabel: '撤销',
             onAction: () => {
               setDeleted(false)
               toast({ title: '已撤销归档', status: 'normal' })
@@ -757,11 +754,11 @@ function ToastUndoActionDemo() {
         }}
       >
         <Trash size={15} />
-        <span>{deleted ? '已归档（点击通知中撤销）' : '归档快照并支持撤销'}</span>
+        <span>{deleted ? '已归档' : '归档快照'}</span>
       </Button>
       {deleted && (
         <Button size="sm" variant="secondary" onClick={() => setDeleted(false)}>
-          手动恢复
+          恢复
         </Button>
       )}
     </div>
@@ -771,14 +768,14 @@ function ToastUndoActionDemo() {
 function ToastStackingDemo() {
   const toast = useToast()
   const fireBatch = () => {
-    toast({ title: '1/3 校验 Registry Schema', status: 'info' })
-    window.setTimeout(() => toast({ title: '2/3 生成 58 个组件 JSON', status: 'normal' }), 260)
-    window.setTimeout(() => toast({ title: '3/3 已更新 public/llms-full.txt', status: 'normal' }), 520)
+    toast({ title: '1/3 正在备份数据库', status: 'info' })
+    window.setTimeout(() => toast({ title: '2/3 备份已上传', status: 'normal' }), 260)
+    window.setTimeout(() => toast({ title: '3/3 已清理 7 天前的备份', status: 'normal' }), 520)
   }
   return (
     <Button variant="secondary" onClick={fireBatch}>
       <Lightning size={16} weight="bold" />
-      <span>连续发送 3 条堆叠通知</span>
+      <span>开始备份</span>
     </Button>
   )
 }
@@ -787,8 +784,8 @@ function ProgressInteractiveDemo() {
   const [val, setVal] = React.useState(64)
   return (
     <div className="flex w-full max-w-md flex-col gap-4">
-      <Progress value={val} label="制品上传进度" showValue hue="sky" height="lg" />
-      <Progress value={null} label="正在连接远程节点（不确定状态）" hue="periwinkle" height="sm" />
+      <Progress value={val} label="上传进度" showValue hue="sky" height="lg" />
+      <Progress value={null} label="正在连接远程节点…" hue="periwinkle" height="sm" />
       <div className="flex items-center gap-2">
         <Button size="sm" variant="secondary" onClick={() => setVal((v) => Math.max(0, v - 15))}>
           -15%
@@ -797,7 +794,7 @@ function ProgressInteractiveDemo() {
           +15%
         </Button>
         <Button size="sm" variant="soft" hue="mint" onClick={() => setVal(100)}>
-          完成 100%
+          完成
         </Button>
       </div>
     </div>
@@ -810,7 +807,7 @@ function MeterInteractiveDemo() {
     <div className="flex w-full max-w-md flex-col gap-4">
       <Meter
         value={load}
-        label="实时内存水位（auto 阈值自动变色）"
+        label="内存占用"
         valueLabel={`${load}%`}
       />
       <Slider
@@ -818,7 +815,7 @@ function MeterInteractiveDemo() {
         onValueChange={(v) => setLoad(Number(v))}
         min={0}
         max={100}
-        label="拖动模拟负载变化"
+        label="模拟负载"
         unit="%"
         hue="sky"
       />
@@ -831,17 +828,16 @@ export const OVERLAYS_DEMOS: Record<string, ComponentDemoGroup> = {
     hero: {
       render: () => (
         <Dialog
-          trigger={<Button variant="primary">打开对话框</Button>}
-          title="新增内网服务入口"
-          description="采用 28px 圆角与纯 CSS 200ms 进场动画（无 backdrop-blur）"
+          trigger={<Button variant="primary">新增服务</Button>}
+          title="新增服务入口"
           footer={
             <>
               <DialogClose render={<Button variant="secondary">取消</Button>} />
-              <DialogClose render={<Button variant="primary">确认保存</Button>} />
+              <DialogClose render={<Button variant="primary">保存</Button>} />
             </>
           }
         >
-          <Input placeholder="输入服务名称，例如 Grafana" />
+          <Input placeholder="服务名称，例如 Grafana" />
         </Dialog>
       ),
       code: `import { Button } from '@/components/ui/button'
@@ -851,17 +847,16 @@ import { Input } from '@/components/ui/input'
 export function Example() {
   return (
     <Dialog
-      trigger={<Button variant="primary">打开对话框</Button>}
-      title="新增内网服务入口"
-      description="配置后将同步到应用发射台"
+      trigger={<Button variant="primary">新增服务</Button>}
+      title="新增服务入口"
       footer={
         <>
           <DialogClose render={<Button variant="secondary">取消</Button>} />
-          <DialogClose render={<Button variant="primary">确认保存</Button>} />
+          <DialogClose render={<Button variant="primary">保存</Button>} />
         </>
       }
     >
-      <Input placeholder="输入服务名称，例如 Grafana" />
+      <Input placeholder="服务名称，例如 Grafana" />
     </Dialog>
   )
 }`,
@@ -870,7 +865,6 @@ export function Example() {
       {
         id: 'controlled-form',
         title: '受控表单',
-        description: '通过 open 与 onOpenChange 受控，表单提交后关闭对话框并弹出通知。',
         minHeight: 150,
         render: () => <DialogControlledFormDemo />,
         code: `import * as React from 'react'
@@ -884,9 +878,9 @@ export function Example() {
     <Dialog
       open={open}
       onOpenChange={setOpen}
-      trigger={<Button>受控表单对话框</Button>}
+      trigger={<Button>编辑</Button>}
       title="编辑监控入口"
-      footer={<Button onClick={() => setOpen(false)}>保存修改</Button>}
+      footer={<Button onClick={() => setOpen(false)}>保存</Button>}
     >
       <Input defaultValue="Grafana" />
     </Dialog>
@@ -896,7 +890,6 @@ export function Example() {
       {
         id: 'nested-dialogs',
         title: '嵌套对话框',
-        description: '在主对话框内再打开二级确认弹窗，Esc 按层级逐层关闭。',
         minHeight: 150,
         render: () => <DialogNestedDemo />,
         code: `import { Button } from '@/components/ui/button'
@@ -905,15 +898,15 @@ import { Dialog, DialogClose } from '@/components/ui/dialog'
 export function Example() {
   return (
     <Dialog
-      trigger={<Button variant="secondary">打开主对话框</Button>}
+      trigger={<Button variant="secondary">发布设置</Button>}
       title="集群发布设置"
       footer={<DialogClose render={<Button variant="secondary">完成</Button>} />}
     >
       <Dialog
         maxWidth="400px"
-        trigger={<Button size="sm" variant="danger">清理缓存</Button>}
+        trigger={<Button size="sm" variant="danger">清理</Button>}
         title="确认清理缓存？"
-        footer={<DialogClose render={<Button size="sm" variant="danger">确认</Button>} />}
+        footer={<DialogClose render={<Button size="sm" variant="danger">确认清理</Button>} />}
       />
     </Dialog>
   )
@@ -922,23 +915,20 @@ export function Example() {
       {
         id: 'wide-scrollable',
         title: '宽度与滚动',
-        description: '通过 maxWidth 加宽弹窗，内容超出视口高度时可整体滚动。',
         minHeight: 150,
         render: () => (
           <Dialog
             maxWidth="620px"
-            trigger={<Button variant="soft" hue="sky">查看发布说明（宽版 620px）</Button>}
-            title="Glaze UI v2.0 发布说明"
-            description="完整架构升级与迁移清单"
-            footer={<DialogClose render={<Button>我知道了</Button>} />}
+            trigger={<Button variant="soft" hue="sky">发布说明</Button>}
+            title="v2.0 发布说明"
+            description="共 6 项更新"
+            footer={<DialogClose render={<Button>知道了</Button>} />}
           >
             <div className="flex flex-col gap-3 text-[13.5px] leading-relaxed text-glaze-n700">
-              {Array.from({ length: 6 }, (_, i) => (
-                <div key={i} className="rounded-[16px] bg-glaze-n25 p-3.5">
-                  <strong className="text-glaze-n900">更新条目 #{i + 1}</strong>
-                  <p className="m-0 mt-1">
-                    全面升级至 Base UI 1.9 原生过渡状态属性，移除浮层遮罩模糊以确保 60fps 帧率。
-                  </p>
+              {RELEASE_NOTES.map((note) => (
+                <div key={note.title} className="rounded-[16px] bg-glaze-n25 p-3.5">
+                  <strong className="text-glaze-n900">{note.title}</strong>
+                  <p className="m-0 mt-1">{note.body}</p>
                 </div>
               ))}
             </div>
@@ -947,15 +937,29 @@ export function Example() {
         code: `import { Button } from '@/components/ui/button'
 import { Dialog, DialogClose } from '@/components/ui/dialog'
 
+const notes = [
+  { title: '订单导出', body: '导出可按时间范围筛选，单次最多 10 万行。' },
+  { title: '告警规则', body: '新增按服务分组的静默时段。' },
+  { title: '成员权限', body: '只读成员不再能看到账单页。' },
+]
+
 export function Example() {
   return (
     <Dialog
       maxWidth="620px"
-      trigger={<Button variant="soft" hue="sky">查看发布说明</Button>}
-      title="Glaze UI v2.0 发布说明"
-      footer={<DialogClose render={<Button>我知道了</Button>} />}
+      trigger={<Button variant="soft" hue="sky">发布说明</Button>}
+      title="v2.0 发布说明"
+      description="共 6 项更新"
+      footer={<DialogClose render={<Button>知道了</Button>} />}
     >
-      <p>支持超长内容自动滚动...</p>
+      <div className="flex flex-col gap-3">
+        {notes.map((note) => (
+          <div key={note.title} className="rounded-[16px] bg-glaze-n25 p-3.5">
+            <strong>{note.title}</strong>
+            <p className="m-0 mt-1">{note.body}</p>
+          </div>
+        ))}
+      </div>
     </Dialog>
   )
 }`,
@@ -967,7 +971,7 @@ export function Example() {
     hero: {
       render: () => (
         <AlertDialog
-          trigger={<Button variant="danger">销毁集群节点</Button>}
+          trigger={<Button variant="danger">销毁节点</Button>}
           title="确认销毁该节点？"
           description="此操作不可撤销，该节点上的临时缓存卷将被永久清除。"
           confirmLabel="确认销毁"
@@ -980,7 +984,7 @@ import { Button } from '@/components/ui/button'
 export function Example() {
   return (
     <AlertDialog
-      trigger={<Button variant="danger">销毁集群节点</Button>}
+      trigger={<Button variant="danger">销毁节点</Button>}
       title="确认销毁该节点？"
       description="此操作不可撤销，该节点上的临时缓存卷将被永久清除。"
       confirmLabel="确认销毁"
@@ -992,8 +996,8 @@ export function Example() {
     examples: [
       {
         id: 'non-destructive',
-        title: '非破坏性确认',
-        description: '设置 danger={false} 使用主色确认按钮，并在 onConfirm 中执行操作。',
+        title: '普通确认',
+        description: 'danger={false} 改用普通确认按钮。',
         minHeight: 150,
         render: () => <AlertDialogControlledDemo />,
         code: `import { AlertDialog } from '@/components/ui/alert-dialog'
@@ -1002,9 +1006,9 @@ import { Button } from '@/components/ui/button'
 export function Example() {
   return (
     <AlertDialog
-      trigger={<Button variant="soft" hue="periwinkle">发布到生产环境</Button>}
-      title="确认发布 v2.4.0 至生产集群？"
-      description="将按金丝雀策略分批滚动更新 14 个边缘节点。"
+      trigger={<Button variant="soft" hue="periwinkle">发布</Button>}
+      title="发布 v2.4.0 到生产环境？"
+      description="将分批滚动更新 14 个边缘节点，预计耗时 2 分钟。"
       confirmLabel="开始发布"
       cancelLabel="暂不发布"
       danger={false}
@@ -1015,8 +1019,8 @@ export function Example() {
       },
       {
         id: 'programmatic-shared',
-        title: '共享确认框',
-        description: '省略 trigger，用状态记录待确认条目，多个列表项共用一个受控 AlertDialog。',
+        title: '共用确认框',
+        description: '不传 trigger，用 open 控制，多个列表项共用一个确认框。',
         render: () => <AlertDialogProgrammaticDemo />,
         code: `import * as React from 'react'
 import { AlertDialog } from '@/components/ui/alert-dialog'
@@ -1026,7 +1030,7 @@ export function Example() {
   const [target, setTarget] = React.useState<string | null>(null)
   return (
     <>
-      <Button size="sm" variant="danger" onClick={() => setTarget('nas-volume-01')}>卸载卷</Button>
+      <Button size="sm" variant="danger" onClick={() => setTarget('nas-volume-01')}>卸载</Button>
       <AlertDialog
         open={Boolean(target)}
         onOpenChange={(open) => !open && setTarget(null)}
@@ -1047,15 +1051,19 @@ export function Example() {
       render: () => <DrawerHeroDemo />,
       code: `import { Button } from '@/components/ui/button'
 import { Drawer } from '@/components/ui/drawer'
+import { StatusPill } from '@/components/ui/status-pill'
 
 export function Example() {
   return (
     <div className="flex gap-2.5">
-      <Drawer side="right" trigger={<Button>打开右侧抽屉</Button>} title="节点配置检查">
-        <p>支持向右滑动手势关闭。</p>
+      <Drawer side="right" trigger={<Button>右侧抽屉</Button>} title="节点配置检查">
+        <StatusPill status="normal" label="检查全部通过" />
       </Drawer>
-      <Drawer side="bottom" trigger={<Button variant="secondary">打开底部抽屉</Button>} title="快捷操作">
-        <p>支持向下滑动手势关闭。</p>
+      <Drawer side="bottom" trigger={<Button variant="secondary">底部抽屉</Button>} title="快捷操作">
+        <div className="flex flex-wrap gap-2.5">
+          <Button variant="secondary">重启节点</Button>
+          <Button variant="secondary">导出日志</Button>
+        </div>
       </Drawer>
     </div>
   )
@@ -1065,7 +1073,6 @@ export function Example() {
       {
         id: 'form-with-footer',
         title: '底部操作栏',
-        description: '传入 footer 在抽屉底部固定操作按钮，内容区独立滚动。',
         minHeight: 150,
         render: () => <DrawerFormFooterDemo />,
         code: `import * as React from 'react'
@@ -1080,12 +1087,12 @@ export function Example() {
       open={open}
       onOpenChange={setOpen}
       side="right"
-      trigger={<Button variant="soft" hue="sky">新建告警规则</Button>}
+      trigger={<Button variant="soft" hue="sky">新建规则</Button>}
       title="新建告警规则"
       footer={
         <>
           <Button variant="secondary" onClick={() => setOpen(false)}>取消</Button>
-          <Button onClick={() => setOpen(false)}>保存规则</Button>
+          <Button onClick={() => setOpen(false)}>保存</Button>
         </>
       }
     >
@@ -1097,7 +1104,6 @@ export function Example() {
       {
         id: 'list-detail-drawer',
         title: '列表详情',
-        description: '点击列表项，由同一个受控 Drawer 展示对应节点的负载详情。',
         render: () => <DrawerListDetailDemo />,
         code: `import * as React from 'react'
 import { Drawer } from '@/components/ui/drawer'
@@ -1124,7 +1130,6 @@ export function Example() {
         <Popover
           trigger={<Button variant="secondary">筛选条件</Button>}
           title="按区域筛选"
-          description="实时过滤当前画布指标"
         >
           <div className="flex flex-col gap-2 pt-2">
             <Checkbox defaultChecked label="华东集群" />
@@ -1151,7 +1156,6 @@ export function Example() {
       {
         id: 'quick-controls',
         title: '参数微调',
-        description: '在浮层内嵌入 Slider 与 Switch，就地调节参数。',
         minHeight: 160,
         render: () => <PopoverQuickTuneDemo />,
         code: `import * as React from 'react'
@@ -1162,7 +1166,7 @@ import { Slider } from '@/components/ui/slider'
 export function Example() {
   const [rate, setRate] = React.useState(60)
   return (
-    <Popover trigger={<Button variant="soft" hue="periwinkle">采样率 {rate}%</Button>} title="采样配置">
+    <Popover trigger={<Button variant="soft" hue="periwinkle">采样率 {rate}%</Button>} title="链路采样" description="修改立即生效">
       <div className="w-60 pt-2">
         <Slider value={rate} onValueChange={(v) => setRate(Number(v))} label="采样比例" unit="%" />
       </div>
@@ -1172,8 +1176,7 @@ export function Example() {
       },
       {
         id: 'placements',
-        title: '弹出方位',
-        description: '通过 side 设置 top、right、bottom、left 四个弹出方位。',
+        title: '弹出方向',
         minHeight: 160,
         render: () => (
           <div className="flex flex-wrap items-center gap-2.5">
@@ -1181,11 +1184,9 @@ export function Example() {
               <Popover
                 key={side}
                 side={side}
-                trigger={<Button size="sm" variant="secondary">side=&quot;{side}&quot;</Button>}
-                title={`方向：${side}`}
-              >
-                <p className="m-0 pt-1 text-[12px] text-glaze-n700">自动避开视口边界并保持柔和间距。</p>
-              </Popover>
+                trigger={<Button size="sm" variant="secondary">{SIDE_LABEL[side]}</Button>}
+                title={SIDE_LABEL[side]}
+              />
             ))}
           </div>
         ),
@@ -1195,10 +1196,10 @@ import { Popover } from '@/components/ui/popover'
 export function Example() {
   return (
     <div className="flex gap-2">
-      <Popover side="top" trigger={<Button size="sm">上方</Button>} title="上方气泡" />
-      <Popover side="right" trigger={<Button size="sm">右侧</Button>} title="右侧气泡" />
-      <Popover side="bottom" trigger={<Button size="sm">下方</Button>} title="下方气泡" />
-      <Popover side="left" trigger={<Button size="sm">左侧</Button>} title="左侧气泡" />
+      <Popover side="top" trigger={<Button size="sm">上方</Button>} title="上方" />
+      <Popover side="right" trigger={<Button size="sm">右侧</Button>} title="右侧" />
+      <Popover side="bottom" trigger={<Button size="sm">下方</Button>} title="下方" />
+      <Popover side="left" trigger={<Button size="sm">左侧</Button>} title="左侧" />
     </div>
   )
 }`,
@@ -1212,13 +1213,13 @@ export function Example() {
         <PreviewCard
           trigger={
             <a href="#preview" onClick={(e) => e.preventDefault()} className="font-semibold text-glaze-periwinkle-700 underline">
-              悬停预览 @glaze/tile
+              order-service
             </a>
           }
         >
           <div className="flex flex-col gap-1.5">
-            <span className="font-glaze-display text-[15px] font-extrabold text-glaze-sky-900">Glaze Tile</span>
-            <p className="m-0 text-[13px] text-glaze-n700">无描边无阴影核心容器，内置 14 种主题并通过 Context 同步图表配色。</p>
+            <span className="font-glaze-display text-[15px] font-extrabold text-glaze-sky-900">订单服务</span>
+            <p className="m-0 text-[13px] text-glaze-n700">处理下单、支付回调与退款，由交易组维护。</p>
           </div>
         </PreviewCard>
       ),
@@ -1226,10 +1227,10 @@ export function Example() {
 
 export function Example() {
   return (
-    <PreviewCard trigger={<a href="#">悬停预览 @glaze/tile</a>}>
+    <PreviewCard trigger={<a href="#">order-service</a>}>
       <div className="flex flex-col gap-1.5">
-        <span className="font-bold">Glaze Tile</span>
-        <p className="text-[13px] text-glaze-n700">无描边无阴影核心容器，内置 14 种主题。</p>
+        <span className="font-bold">订单服务</span>
+        <p className="text-[13px] text-glaze-n700">处理下单、支付回调与退款，由交易组维护。</p>
       </div>
     </PreviewCard>
   )
@@ -1239,7 +1240,6 @@ export function Example() {
       {
         id: 'member-and-metric',
         title: '名片与指标',
-        description: '悬停链接预览成员名片或吞吐趋势图。',
         minHeight: 160,
         render: () => (
           <div className="flex flex-wrap items-center gap-6 text-[14px]">
@@ -1256,12 +1256,12 @@ export function Example() {
                   <Avatar fallback="林" hue="periwinkle" size="md" />
                   <div className="flex flex-col">
                     <span className="text-[14px] font-bold text-glaze-n900">林知行</span>
-                    <span className="text-[12px] text-glaze-n600">设计系统架构师</span>
+                    <span className="text-[12px] text-glaze-n600">前端工程师</span>
                   </div>
                 </div>
                 <div className="flex items-center justify-between">
                   <StatusPill status="normal" size="sm" label="在线" />
-                  <HueTag hue="sky" size="xs">维护 58 组件</HueTag>
+                  <HueTag hue="sky" size="xs">交易组</HueTag>
                 </div>
               </div>
             </PreviewCard>
@@ -1296,7 +1296,7 @@ export function Example() {
           <Avatar fallback="林" hue="periwinkle" />
           <div>
             <div className="font-bold">林知行</div>
-            <div className="text-[12px] text-glaze-n600">设计系统架构师</div>
+            <div className="text-[12px] text-glaze-n600">前端工程师</div>
           </div>
         </div>
         <StatusPill status="normal" size="sm" label="在线" />
@@ -1308,7 +1308,6 @@ export function Example() {
       {
         id: 'placements',
         title: '弹出方向',
-        description: '通过 side 设置预览卡向 top、right、bottom 或 left 方向弹出。',
         minHeight: 150,
         render: () => (
           <div className="flex flex-wrap items-center gap-4 text-[13px]">
@@ -1322,12 +1321,12 @@ export function Example() {
                     onClick={(e) => e.preventDefault()}
                     className="rounded-full bg-glaze-n25 px-3.5 py-1.5 font-semibold text-glaze-sky-900 no-underline hover:bg-glaze-periwinkle-100"
                   >
-                    悬停 ({side})
+                    {SIDE_LABEL[side]}
                   </a>
                 }
               >
                 <div className="text-[12px] text-glaze-n700">
-                  <strong className="text-glaze-n900">side=&quot;{side}&quot;</strong> · 悬停离开后优雅淡出
+                  <strong className="text-glaze-n900">side=&quot;{side}&quot;</strong>
                 </div>
               </PreviewCard>
             ))}
@@ -1338,8 +1337,10 @@ export function Example() {
 export function Example() {
   return (
     <div className="flex gap-3">
-      <PreviewCard side="top" trigger={<a href="#">上方预览</a>}>顶部卡片</PreviewCard>
-      <PreviewCard side="right" trigger={<a href="#">右侧预览</a>}>右侧卡片</PreviewCard>
+      <PreviewCard side="top" trigger={<a href="#">上方</a>}>side="top"</PreviewCard>
+      <PreviewCard side="right" trigger={<a href="#">右侧</a>}>side="right"</PreviewCard>
+      <PreviewCard side="bottom" trigger={<a href="#">下方</a>}>side="bottom"</PreviewCard>
+      <PreviewCard side="left" trigger={<a href="#">左侧</a>}>side="left"</PreviewCard>
     </div>
   )
 }`,
@@ -1351,10 +1352,10 @@ export function Example() {
     hero: {
       render: () => (
         <div className="flex items-center gap-3">
-          <Tooltip content="复制到剪贴板 (⌘C)">
+          <Tooltip content="复制 ⌘C">
             <Button variant="secondary" size="icon" aria-label="复制"><Copy size={16} /></Button>
           </Tooltip>
-          <Tooltip content="打开系统设置" side="bottom">
+          <Tooltip content="设置" side="bottom">
             <Button variant="secondary" size="icon" aria-label="设置"><Gear size={16} /></Button>
           </Tooltip>
         </div>
@@ -1366,10 +1367,10 @@ import { Tooltip } from '@/components/ui/tooltip'
 export function Example() {
   return (
     <div className="flex items-center gap-3">
-      <Tooltip content="复制到剪贴板 (⌘C)">
+      <Tooltip content="复制 ⌘C">
         <Button variant="secondary" size="icon" aria-label="复制"><Copy size={16} /></Button>
       </Tooltip>
-      <Tooltip content="打开系统设置" side="bottom">
+      <Tooltip content="设置" side="bottom">
         <Button variant="secondary" size="icon" aria-label="设置"><Gear size={16} /></Button>
       </Tooltip>
     </div>
@@ -1379,24 +1380,23 @@ export function Example() {
     examples: [
       {
         id: 'sides-and-delay',
-        title: '方位与延迟',
-        description: '通过 side 设置弹出方位，delay={0} 让提示即时出现。',
+        title: '方向与延迟',
         minHeight: 160,
         render: () => (
           <div className="flex flex-wrap items-center gap-2.5">
-            <Tooltip content="顶部提示" side="top">
-              <Button size="sm" variant="secondary">Top</Button>
+            <Tooltip content="上方提示" side="top">
+              <Button size="sm" variant="secondary">上方</Button>
             </Tooltip>
             <Tooltip content="右侧提示" side="right">
-              <Button size="sm" variant="secondary">Right</Button>
+              <Button size="sm" variant="secondary">右侧</Button>
             </Tooltip>
-            <Tooltip content="底部提示" side="bottom">
-              <Button size="sm" variant="secondary">Bottom</Button>
+            <Tooltip content="下方提示" side="bottom">
+              <Button size="sm" variant="secondary">下方</Button>
             </Tooltip>
             <Tooltip content="左侧提示" side="left">
-              <Button size="sm" variant="secondary">Left</Button>
+              <Button size="sm" variant="secondary">左侧</Button>
             </Tooltip>
-            <Tooltip content="0ms 即时弹出" delay={0}>
+            <Tooltip content="数据每 5 分钟更新" delay={0}>
               <Button size="sm" variant="soft" hue="sky">
                 <Info size={14} weight="bold" />
                 <span>无延迟</span>
@@ -1410,9 +1410,11 @@ import { Tooltip } from '@/components/ui/tooltip'
 export function Example() {
   return (
     <div className="flex gap-2">
-      <Tooltip content="顶部提示" side="top"><Button size="sm">Top</Button></Tooltip>
-      <Tooltip content="右侧提示" side="right"><Button size="sm">Right</Button></Tooltip>
-      <Tooltip content="0ms 即时弹出" delay={0}><Button size="sm">无延迟</Button></Tooltip>
+      <Tooltip content="上方提示" side="top"><Button size="sm">上方</Button></Tooltip>
+      <Tooltip content="右侧提示" side="right"><Button size="sm">右侧</Button></Tooltip>
+      <Tooltip content="下方提示" side="bottom"><Button size="sm">下方</Button></Tooltip>
+      <Tooltip content="左侧提示" side="left"><Button size="sm">左侧</Button></Tooltip>
+      <Tooltip content="数据每 5 分钟更新" delay={0}><Button size="sm">无延迟</Button></Tooltip>
     </div>
   )
 }`,
@@ -1420,19 +1422,18 @@ export function Example() {
       {
         id: 'rich-shortcut',
         title: '快捷键提示',
-        description: 'content 接受任意 ReactNode，可在提示中组合文字与快捷键徽标。',
         minHeight: 150,
         render: () => (
           <Tooltip
             delay={0}
             content={
               <span className="inline-flex items-center gap-2">
-                <span>全局命令面板</span>
+                <span>命令面板</span>
                 <kbd className="rounded bg-white/20 px-1.5 py-0.5 font-glaze-mono text-[10px]">⌘K</kbd>
               </span>
             }
           >
-            <Button variant="primary">悬停查看快捷键</Button>
+            <Button variant="primary">搜索</Button>
           </Tooltip>
         ),
         code: `import { Button } from '@/components/ui/button'
@@ -1443,12 +1444,12 @@ export function Example() {
     <Tooltip
       content={
         <span className="inline-flex items-center gap-2">
-          <span>全局命令面板</span>
+          <span>命令面板</span>
           <kbd className="rounded bg-white/20 px-1.5 py-0.5 text-[10px]">⌘K</kbd>
         </span>
       }
     >
-      <Button>悬停查看快捷键</Button>
+      <Button>搜索</Button>
     </Tooltip>
   )
 }`,
@@ -1467,19 +1468,19 @@ export function Example() {
   return (
     <div className="flex flex-wrap gap-2.5">
       <Button onClick={() => toast({ title: '部署成功', description: '全部节点已生效', status: 'normal' })}>
-        成功通知
+        成功
       </Button>
       <Button variant="secondary" onClick={() => toast({ title: '已开启维护模式', status: 'info' })}>
-        信息通知
+        信息
       </Button>
       <Button variant="soft" hue="peach" onClick={() => toast({ title: '存储水位偏高', status: 'warning' })}>
-        警告通知
+        警告
       </Button>
       <Button variant="danger" onClick={() => toast({ title: '节点连接超时', status: 'error' })}>
-        异常通知
+        异常
       </Button>
       <Button variant="ghost" onClick={() => toast({ title: '自动扩容已暂停', status: 'disabled' })}>
-        禁用态
+        禁用
       </Button>
     </div>
   )
@@ -1488,8 +1489,7 @@ export function Example() {
     examples: [
       {
         id: 'position',
-        title: '停靠位置',
-        description: '通过 ToastProvider 的 position 在 6 个屏幕位置间切换通知停靠点。',
+        title: '显示位置',
         minHeight: 160,
         render: () => <ToastPositionDemo />,
         code: `import * as React from 'react'
@@ -1515,20 +1515,20 @@ function PositionButtons({
   const toast = useToast()
   return (
     <Button
+      variant={position === 'top-center' ? 'primary' : 'secondary'}
       onClick={() => {
         onChange('top-center')
-        toast({ title: '通知已停靠在顶部居中', description: \`position="\${position}"\`, status: 'info' })
+        toast({ title: '通知位置已改为「顶部居中」', status: 'info' })
       }}
     >
-      切换至顶部居中
+      顶部居中
     </Button>
   )
 }`,
       },
       {
         id: 'anchored',
-        title: '锚定通知',
-        description: '使用 useAnchoredToast 传入 anchor 与 side，在触发元素旁弹出轻提示。',
+        title: '按钮旁提示',
         minHeight: 160,
         render: () => <ToastAnchoredDemo />,
         code: `import * as React from 'react'
@@ -1560,7 +1560,6 @@ export function Example() {
       {
         id: 'promise',
         title: 'Promise 状态',
-        description: 'toast.promise 跟随 Promise 依次展示加载中、成功或失败通知。',
         minHeight: 150,
         render: () => <ToastPromiseDemo />,
         code: `import { Button } from '@/components/ui/button'
@@ -1585,8 +1584,7 @@ export function Example() {
       },
       {
         id: 'update-progress',
-        title: '原地更新',
-        description: '先发出 loading 通知，再用 toast.update 刷新进度并切换为成功态。',
+        title: '更新通知',
         minHeight: 150,
         render: () => <ToastUpdateDemo />,
         code: `import { Button } from '@/components/ui/button'
@@ -1606,8 +1604,7 @@ export function Example() {
       },
       {
         id: 'undo-action',
-        title: '撤销操作',
-        description: '通过 actionLabel 与 onAction 在通知中提供撤销按钮。',
+        title: '撤销按钮',
         minHeight: 150,
         render: () => <ToastUndoActionDemo />,
         code: `import { Button } from '@/components/ui/button'
@@ -1623,7 +1620,7 @@ export function Example() {
           title: '已归档快照 snap-2026-11',
           description: '可在 30 天内从回收站恢复',
           status: 'warning',
-          actionLabel: '撤销操作',
+          actionLabel: '撤销',
           onAction: () => toast({ title: '已撤销归档', status: 'normal' }),
         })
       }
@@ -1636,7 +1633,7 @@ export function Example() {
       {
         id: 'duration',
         title: '停留时长',
-        description: '通过 timeout 设置单条通知的停留时长，设为 0 则常驻不自动关闭。',
+        description: 'timeout 单位为毫秒，设为 0 不自动关闭。',
         minHeight: 150,
         render: () => <ToastDurationDemo />,
         code: `import { Button } from '@/components/ui/button'
@@ -1647,10 +1644,10 @@ export function Example() {
   return (
     <div className="flex gap-2.5">
       <Button variant="secondary" onClick={() => toast({ title: '链接已复制', status: 'normal', timeout: 1500 })}>
-        1.5 秒后消失
+        1.5 秒
       </Button>
       <Button variant="danger" onClick={() => toast({ title: '磁盘阵列已降级', status: 'error', timeout: 0 })}>
-        常驻通知
+        常驻
       </Button>
     </div>
   )
@@ -1658,8 +1655,8 @@ export function Example() {
       },
       {
         id: 'dedupe-upsert',
-        title: '去重与刷新',
-        description: '传入相同 id 时不新增通知，而是原地更新内容、重置计时并缩放提醒。',
+        title: '合并重复通知',
+        description: 'id 相同时只更新已有通知，不新增。',
         minHeight: 150,
         render: () => <ToastDedupeDemo />,
         code: `import { Button } from '@/components/ui/button'
@@ -1675,20 +1672,19 @@ export function Example() {
         toast({
           id: 'network-unstable',
           title: '网络连接不稳定',
-          description: '相同 ID 只保留一条通知并重置计时',
+          description: '正在重新连接',
           status: 'warning',
         })
       }
     >
-      触发去重通知
+      重试
     </Button>
   )
 }`,
       },
       {
         id: 'stacked-batch',
-        title: '通知堆叠',
-        description: '连续发出的多条通知自动层叠，悬停后展开全部。',
+        title: '多条通知',
         minHeight: 150,
         render: () => <ToastStackingDemo />,
         code: `import { Button } from '@/components/ui/button'
@@ -1697,17 +1693,17 @@ import { useToast } from '@/components/ui/toast'
 export function Example() {
   const toast = useToast()
   const fireBatch = () => {
-    toast({ title: '1/3 校验 Registry Schema', status: 'info' })
-    setTimeout(() => toast({ title: '2/3 生成组件 JSON', status: 'normal' }), 260)
-    setTimeout(() => toast({ title: '3/3 已更新 llms-full.txt', status: 'normal' }), 520)
+    toast({ title: '1/3 正在备份数据库', status: 'info' })
+    setTimeout(() => toast({ title: '2/3 备份已上传', status: 'normal' }), 260)
+    setTimeout(() => toast({ title: '3/3 已清理 7 天前的备份', status: 'normal' }), 520)
   }
-  return <Button variant="secondary" onClick={fireBatch}>连续发送 3 条堆叠通知</Button>
+  return <Button variant="secondary" onClick={fireBatch}>开始备份</Button>
 }`,
       },
       {
         id: 'programmatic-close',
         title: '关闭与回调',
-        description: 'toast.close 按 ID 或无参关闭全部通知，onClose 与 onRemove 监听退场和移除。',
+        description: 'toast.close(id) 关闭一条，不传 id 关闭全部。',
         minHeight: 170,
         render: () => <ToastCloseDemo />,
         code: `import { Button } from '@/components/ui/button'
@@ -1726,7 +1722,7 @@ export function Example() {
   }
   return (
     <div className="flex gap-2.5">
-      <Button onClick={open}>新增常驻通知</Button>
+      <Button onClick={open}>新增通知</Button>
       <Button variant="danger" onClick={() => toast.close()}>关闭全部</Button>
     </div>
   )
@@ -1734,8 +1730,8 @@ export function Example() {
       },
       {
         id: 'priority-custom-content',
-        title: '优先级与富内容',
-        description: 'priority 设为 high 时读屏立即播报，description 可传入 ReactNode。',
+        title: '优先级',
+        description: 'priority="high" 时读屏软件立即播报；description 可以传 ReactNode。',
         minHeight: 150,
         render: () => <ToastPriorityDemo />,
         code: `import { Button } from '@/components/ui/button'
@@ -1759,7 +1755,7 @@ export function Example() {
         })
       }
     >
-      紧急播报（high）
+      紧急
     </Button>
   )
 }`,
@@ -1767,13 +1763,13 @@ export function Example() {
       {
         id: 'global-manager',
         title: '组件外触发',
-        description: '用 createToaster 创建实例并传给 ToastProvider 的 toastManager，即可在组件外调用。',
+        description: 'createToaster() 的实例传给 toastManager 后，可在组件外调用。',
         minHeight: 150,
         render: () => <ToastGlobalManagerDemo />,
         code: `import { Button } from '@/components/ui/button'
 import { createToaster, ToastProvider } from '@/components/ui/toast'
 
-// 可在任意非 React 模块中导出并调用
+// 放在任意模块里导出，请求拦截器等非组件代码也能调用
 export const toaster = createToaster()
 
 export function Example() {
@@ -1782,13 +1778,13 @@ export function Example() {
       <Button
         onClick={() =>
           toaster({
-            title: '来自组件外部的通知',
-            description: '无需依赖 React Context 即可触发',
+            title: '登录已过期',
+            description: '请重新登录后再试',
             status: 'info',
           })
         }
       >
-        直接调用 toaster()
+        发起请求
       </Button>
     </ToastProvider>
   )
@@ -1832,7 +1828,6 @@ export function Example() {
       {
         id: 'ring-variant',
         title: '环形进度',
-        description: '通过 variant="ring" 渲染环形进度，size 与 strokeWidth 控制直径和线宽。',
         minHeight: 170,
         render: () => (
           <div className="flex flex-wrap items-center gap-6">
@@ -1856,8 +1851,8 @@ export function Example() {
       },
       {
         id: 'dynamic-and-indeterminate',
-        title: '动态与不确定',
-        description: '点击按钮动态更新 value，传入 value={null} 则显示不确定进度。',
+        title: '未知进度',
+        description: 'value={null} 表示进度未知。',
         render: () => <ProgressInteractiveDemo />,
         code: `import * as React from 'react'
 import { Button } from '@/components/ui/button'
@@ -1867,8 +1862,8 @@ export function Example() {
   const [val, setVal] = React.useState(64)
   return (
     <div className="flex flex-col gap-4">
-      <Progress value={val} label="制品上传进度" showValue hue="sky" height="lg" />
-      <Progress value={null} label="正在连接远程节点..." hue="periwinkle" height="sm" />
+      <Progress value={val} label="上传进度" showValue hue="sky" height="lg" />
+      <Progress value={null} label="正在连接远程节点…" hue="periwinkle" height="sm" />
       <Button size="sm" onClick={() => setVal((v) => Math.min(100, v + 15))}>+15%</Button>
     </div>
   )
@@ -1902,7 +1897,7 @@ export function Example() {
       {
         id: 'interactive-threshold',
         title: '阈值变色',
-        description: '默认 hue="auto" 按数值在健康、警戒、临界三档间自动切换配色。',
+        description: '默认 hue="auto"，颜色随数值变化。',
         render: () => <MeterInteractiveDemo />,
         code: `import * as React from 'react'
 import { Meter } from '@/components/ui/meter'
@@ -1912,7 +1907,7 @@ export function Example() {
   const [load, setLoad] = React.useState(62)
   return (
     <div className="flex flex-col gap-4">
-      <Meter value={load} label="实时内存水位" valueLabel={\`\${load}%\`} />
+      <Meter value={load} label="内存占用" valueLabel={\`\${load}%\`} />
       <Slider value={load} onValueChange={(v) => setLoad(Number(v))} label="模拟负载" unit="%" />
     </div>
   )
@@ -1920,12 +1915,11 @@ export function Example() {
       },
       {
         id: 'custom-range-and-hue',
-        title: '区间与色相',
-        description: '通过 min、max 自定义量程，hue 指定固定色相。',
+        title: '范围与颜色',
         render: () => (
           <div className="flex w-full max-w-md flex-col gap-4">
             <Meter value={680} min={0} max={1024} hue="periwinkle" label="对象存储配额" valueLabel="680 / 1,024 GB" />
-            <Meter value={36} min={0} max={64} hue="aqua" label="活跃 Worker 线程" valueLabel="36 / 64" />
+            <Meter value={36} min={0} max={64} hue="aqua" label="活跃线程" valueLabel="36 / 64" />
           </div>
         ),
         code: `import { Meter } from '@/components/ui/meter'
@@ -1934,7 +1928,7 @@ export function Example() {
   return (
     <div className="flex flex-col gap-4">
       <Meter value={680} min={0} max={1024} hue="periwinkle" label="对象存储配额" valueLabel="680 / 1,024 GB" />
-      <Meter value={36} min={0} max={64} hue="aqua" label="活跃 Worker" valueLabel="36 / 64" />
+      <Meter value={36} min={0} max={64} hue="aqua" label="活跃线程" valueLabel="36 / 64" />
     </div>
   )
 }`,
@@ -1987,7 +1981,7 @@ export function Example() {
       {
         id: 'sizes-and-status',
         title: '尺寸与状态',
-        description: 'size 提供 xs、sm、md、lg 四档，可叠加 StatusDot 作为在线状态角标。',
+        description: 'size 可选 xs、sm、md、lg。',
         minHeight: 160,
         render: () => (
           <div className="flex flex-wrap items-center gap-5">
@@ -2023,8 +2017,8 @@ export function Example() {
       },
       {
         id: 'group-overflow',
-        title: '溢出折叠',
-        description: 'AvatarGroup 通过 max 限制显示数量，超出部分折叠为 +N，ringColor 适配底色。',
+        title: '超出折叠',
+        description: 'max 限制显示个数；ringColor 设为所在背景的颜色。',
         surface: 'canvas',
         minHeight: 150,
         render: () => (
@@ -2044,7 +2038,7 @@ export function Example() {
             />
             <div className="flex items-center gap-2 text-[13px] font-medium text-glaze-n700">
               <Bell size={15} />
-              <span>6 位协作者正在查看</span>
+              <span>6 人正在查看</span>
             </div>
           </div>
         ),
@@ -2054,6 +2048,7 @@ export function Example() {
   return (
     <AvatarGroup
       size="md"
+      ringColor="var(--glaze-n100)"
       max={3}
       items={[
         { label: '林', hue: 'rose' },

@@ -41,7 +41,7 @@ const HOME_PHYSICAL_NODES: TopologyFlowNode[] = [
     type: 'topologyGroup',
     position: { x: 0, y: 0 },
     data: {
-      label: 'VLAN 10 · 书房万兆机柜区',
+      label: 'VLAN 10 · 书房机柜',
       subtitle: '192.168.10.0/24 · 10GbE Fiber',
       kind: 'vlan',
       badge: 'VLAN 10',
@@ -54,8 +54,8 @@ const HOME_PHYSICAL_NODES: TopologyFlowNode[] = [
     type: 'topologyGroup',
     position: { x: 0, y: 0 },
     data: {
-      label: 'VLAN 20 · 客厅影音与游戏区',
-      subtitle: '192.168.20.0/24 · 低延迟有线',
+      label: 'VLAN 20 · 客厅影音',
+      subtitle: '192.168.20.0/24 · 有线',
       kind: 'vlan',
       badge: 'VLAN 20',
       hue: 'peach',
@@ -67,12 +67,12 @@ const HOME_PHYSICAL_NODES: TopologyFlowNode[] = [
     type: 'topologyGroup',
     position: { x: 0, y: 0 },
     data: {
-      label: 'VLAN 30 · 全屋 Wi-Fi 7 Mesh',
+      label: 'VLAN 30 · 全屋 Wi-Fi',
       subtitle: '192.168.30.0/24 · 2.5G PoE++',
       kind: 'zone',
       badge: 'Wi-Fi 7',
       hue: 'sky',
-      summary: '32 终端漫游正常',
+      summary: '32 台终端在线',
     },
   },
   {
@@ -80,7 +80,7 @@ const HOME_PHYSICAL_NODES: TopologyFlowNode[] = [
     type: 'topologyGroup',
     position: { x: 0, y: 0 },
     data: {
-      label: 'VLAN 40 · 智能家居 IoT 隔离网',
+      label: 'VLAN 40 · 智能家居',
       subtitle: '192.168.40.0/24 · 单向 ACL 隔离',
       kind: 'vlan',
       badge: 'IoT 隔离',
@@ -103,8 +103,8 @@ const HOME_PHYSICAL_NODES: TopologyFlowNode[] = [
       badge: 'WAN1 主线',
       address: '218.82.xx.42 / /56',
       location: '入户弱电箱',
-      layer: '宽带入户层',
-      description: '主用电信千兆光纤桥接模式，由软路由直接 PPPoE 拨号获取动态公网 IPv4 与原生 IPv6 /56 前缀。',
+      layer: '宽带入户',
+      description: '主线，光猫桥接，由软路由 PPPoE 拨号，有公网 IPv4 和 IPv6 /56 前缀。',
       metrics: [
         { label: '下行', value: '518 Mbps' },
         { label: '上行', value: '96 Mbps' },
@@ -124,15 +124,15 @@ const HOME_PHYSICAL_NODES: TopologyFlowNode[] = [
     position: { x: 0, y: 0 },
     data: {
       label: '联通 1000M 备线光猫',
-      subtitle: '桥接模式 · 热备与访客分流',
+      subtitle: '桥接 · 备线与访客分流',
       kind: 'internet',
       hue: 'aqua',
       status: 'normal',
       badge: 'WAN2 热备',
       address: '112.64.xx.18',
       location: '入户弱电箱',
-      layer: '冗余宽带层',
-      description: '作为主线断网自动接管的热备宽带，日常承载客卧访客 Wi-Fi 与 BT 下载分流。',
+      layer: '备用宽带',
+      description: '备线，主线断网时自动接管，平时走访客 Wi-Fi 和 BT 下载。',
       metrics: [
         { label: '下行', value: '42 Mbps' },
         { label: 'RTT', value: '13ms' },
@@ -158,8 +158,8 @@ const HOME_PHYSICAL_NODES: TopologyFlowNode[] = [
       badge: 'Tailscale + DNS',
       address: '192.168.1.1',
       location: '弱电箱 / 机柜 U1',
-      layer: '家庭核心网关',
-      description: '负责双 WAN 策略路由与负载均衡、AdGuard Home 广告过滤、VLAN 间防火墙 ACL 与 WireGuard/Tailscale 远程回家。',
+      layer: '网关',
+      description: '双 WAN 分流、AdGuard Home 广告过滤、VLAN 间防火墙，以及 WireGuard / Tailscale 远程访问。',
       metrics: [
         { label: 'CPU', value: '16%' },
         { label: '温度', value: '44°C' },
@@ -170,7 +170,7 @@ const HOME_PHYSICAL_NODES: TopologyFlowNode[] = [
       seriesUnit: '%',
       events: [
         { id: 'h2', time: '14:10:02', message: 'AdGuard Home 今日已拦截广告/追踪请求 14,280 次', status: 'normal' },
-        { id: 'h3', time: '12:42:18', message: 'Tailscale 子网路由状态健康 (192.168.10.0/24)', status: 'info' },
+        { id: 'h3', time: '12:42:18', message: 'Tailscale 子网路由正常 (192.168.10.0/24)', status: 'info' },
       ],
     },
   },
@@ -181,7 +181,7 @@ const HOME_PHYSICAL_NODES: TopologyFlowNode[] = [
     type: 'topologyNode',
     position: { x: 0, y: 0 },
     data: {
-      label: '核心万兆网管交换机',
+      label: '核心交换机',
       subtitle: '192.168.10.2 · 4×10G SFP+ · 8×2.5G PoE',
       kind: 'switch',
       hue: 'aqua',
@@ -189,8 +189,8 @@ const HOME_PHYSICAL_NODES: TopologyFlowNode[] = [
       badge: 'L2+ VLAN',
       address: '192.168.10.2',
       location: '书房机柜 U2',
-      layer: '全屋汇聚交换',
-      description: '承担书房万兆光口高速内网交换，并通过六类/超六类暗线向客厅、卧室 AP 提供 2.5G PoE++ 供电与回程。',
+      layer: '核心交换',
+      description: '书房万兆设备互联，并给客厅、卧室 AP 提供 2.5G PoE++ 供电和回程。',
       metrics: [
         { label: '内网速率', value: '8.6 Gbps' },
         { label: 'PoE 功耗', value: '46 / 150W' },
@@ -216,7 +216,7 @@ const HOME_PHYSICAL_NODES: TopologyFlowNode[] = [
       badge: '10GbE 光纤',
       address: '192.168.10.10',
       location: '书房机柜 U3',
-      layer: '家庭计算节点',
+      layer: '计算主机',
       description: '运行 Home Assistant、Immich 照片库、Emby 影音转码、Vaultwarden 密码库与开发测试容器。',
       metrics: [
         { label: 'CPU', value: '34%' },
@@ -242,8 +242,8 @@ const HOME_PHYSICAL_NODES: TopologyFlowNode[] = [
       badge: '2×10G LACP',
       address: '192.168.10.20',
       location: '书房机柜 U5',
-      layer: '全屋数据中心',
-      description: '家庭照片原图、4K 蓝光电影库、Mac TimeMachine 定时备份与摄像头 NVR 录像归档中心。',
+      layer: '存储',
+      description: '存放照片原图、4K 电影、Time Machine 备份和摄像头录像。',
       metrics: [
         { label: '已用容量', value: '72%' },
         { label: '盘温', value: '48°C', status: 'warning' },
@@ -270,8 +270,8 @@ const HOME_PHYSICAL_NODES: TopologyFlowNode[] = [
       badge: 'SMB 1.1GB/s',
       address: '192.168.10.35',
       location: '书房桌面',
-      layer: '生产桌面端',
-      description: '通过万兆网口直连 NAS 剪辑 4K ProRes 素材并连接 PVE 本地开发环境。',
+      layer: '工作电脑',
+      description: '万兆直连 NAS 剪辑 4K ProRes 素材，连接 PVE 上的开发环境。',
       metrics: [
         { label: 'SMB 读', value: '980 MB/s' },
         { label: '延迟', value: '0.2ms' },
@@ -294,8 +294,8 @@ const HOME_PHYSICAL_NODES: TopologyFlowNode[] = [
       badge: '4K HDR',
       address: '192.168.20.12',
       location: '客厅电视柜',
-      layer: '影音播放端',
-      description: '千兆有线接入客厅影音墙，挂载 NAS SMB 共享解码播放 4K Dolby Vision 原盘。',
+      layer: '影音播放',
+      description: '千兆有线，挂载 NAS 共享播放 4K Dolby Vision 原盘。',
       metrics: [
         { label: '码率', value: '82 Mbps' },
         { label: '缓冲', value: '0 次' },
@@ -316,8 +316,8 @@ const HOME_PHYSICAL_NODES: TopologyFlowNode[] = [
       badge: '2.5GbE',
       address: '192.168.20.18',
       location: '客厅电视柜',
-      layer: '娱乐主机',
-      description: '绑定软路由游戏低延迟策略与 Full-Cone NAT，联机延迟稳定低于 28ms。',
+      layer: '游戏主机',
+      description: '走软路由的游戏加速策略和 Full-Cone NAT，联机延迟低于 28ms。',
       metrics: [
         { label: '联机 RTT', value: '24ms' },
         { label: '丢包', value: '0%' },
@@ -340,8 +340,8 @@ const HOME_PHYSICAL_NODES: TopologyFlowNode[] = [
       badge: 'PoE++ 2.5G',
       address: '192.168.30.2',
       location: '客厅吊顶',
-      layer: '无线主覆盖',
-      description: '覆盖客厅、餐厅与阳台区域，支持 802.11k/v/r 无缝漫游与访客 SSID 隔离。',
+      layer: '无线接入',
+      description: '覆盖客厅、餐厅和阳台，已开启 802.11k/v/r 漫游和访客 SSID 隔离。',
       metrics: [
         { label: '在线终端', value: '18 台' },
         { label: '协商速率', value: '2.8 Gbps' },
@@ -365,8 +365,8 @@ const HOME_PHYSICAL_NODES: TopologyFlowNode[] = [
       badge: 'PoE++ 2.5G',
       address: '192.168.30.3',
       location: '主卧过道面板',
-      layer: '卧室无线覆盖',
-      description: '通过 2.5G 有线回程接入核心交换机，保证主卧与次卧高速稳定漫游。',
+      layer: '无线接入',
+      description: '2.5G 有线回程，覆盖主卧和次卧。',
       metrics: [
         { label: '在线终端', value: '14 台' },
         { label: '信道干扰', value: '4%' },
@@ -381,16 +381,16 @@ const HOME_PHYSICAL_NODES: TopologyFlowNode[] = [
     parentId: 'home-grp-iot',
     position: { x: 0, y: 0 },
     data: {
-      label: 'Matter / Zigbee 中枢网关',
-      subtitle: '192.168.40.5 · PoE 有线中枢',
+      label: 'Matter / Zigbee 网关',
+      subtitle: '192.168.40.5 · PoE 有线',
       kind: 'iot',
       hue: 'mint',
       status: 'normal',
       badge: '42 子设备',
       address: '192.168.40.5',
-      location: '全屋弱电中枢',
+      location: '入户弱电箱',
       layer: '智能家居控制',
-      description: '全屋灯光、窗帘、温湿度传感器与人体存在雷达的本地化 Matter/Zigbee 网关，禁止主动访问 VLAN 10。',
+      description: '连接全屋灯光、窗帘、温湿度传感器和人体传感器，禁止访问 VLAN 10。',
       metrics: [
         { label: '在线率', value: '100%' },
         { label: '本地延迟', value: '11ms' },
@@ -411,8 +411,8 @@ const HOME_PHYSICAL_NODES: TopologyFlowNode[] = [
       badge: '仅内网录像',
       address: '192.168.40.21/29',
       location: '玄关 / 阳台 / 车库',
-      layer: '本地安防监控',
-      description: '防火墙完全阻断公网访问，仅允许通过 RTSP 推流至 PVE Frigate AI 识别并归档至 NAS。',
+      layer: '安防监控',
+      description: '禁止访问外网，仅通过 RTSP 推流到 PVE 上的 Frigate，录像存到 NAS。',
       metrics: [
         { label: '总码流', value: '24 Mbps' },
         { label: '外网权限', value: '已阻断' },
@@ -518,7 +518,7 @@ const HOME_SERVICES_NODES: TopologyFlowNode[] = [
     type: 'topologyGroup',
     position: { x: 0, y: 0 },
     data: {
-      label: '家庭影音与相册服务',
+      label: '影音与相册',
       subtitle: 'PVE Docker · 依赖 NAS 存储池',
       kind: 'cluster',
       badge: 'MEDIA',
@@ -531,8 +531,8 @@ const HOME_SERVICES_NODES: TopologyFlowNode[] = [
     type: 'topologyGroup',
     position: { x: 0, y: 0 },
     data: {
-      label: '智能家居与个人效率',
-      subtitle: 'PVE 本地 SSD · 高可用常驻',
+      label: '智能家居与个人工具',
+      subtitle: 'PVE 本地 SSD',
       kind: 'cluster',
       badge: 'SELF-HOSTED',
       hue: 'mint',
@@ -545,15 +545,15 @@ const HOME_SERVICES_NODES: TopologyFlowNode[] = [
     type: 'topologyNode',
     position: { x: 0, y: 0 },
     data: {
-      label: '外部终端 · 手机 / 笔记本',
-      subtitle: '5G / 咖啡馆远程回家',
+      label: '外出设备 · 手机 / 笔记本',
+      subtitle: '5G / 公共 Wi-Fi',
       kind: 'client',
       hue: 'sky',
       status: 'normal',
       badge: 'iOS / macOS',
       address: 'Remote Roaming',
-      layer: '外部访问端',
-      description: '外出时通过 HTTPS 反代或 Tailscale P2P 加密隧道无感访问家中相册、影库与智能家居。',
+      layer: '外部访问',
+      description: '外出时通过 HTTPS 反代或 Tailscale 访问家里的相册、影库和智能家居。',
       metrics: [
         { label: '隧道模式', value: 'P2P 直连' },
         { label: '延迟', value: '22ms' },
@@ -566,15 +566,15 @@ const HOME_SERVICES_NODES: TopologyFlowNode[] = [
     position: { x: 0, y: 0 },
     data: {
       label: 'Tailscale + Lucky 反代网关',
-      subtitle: 'HTTPS 自动证书 · 零端口暴露',
+      subtitle: 'HTTPS 自动证书 · 不开放端口',
       kind: 'gateway',
       tone: 'sky-dark',
       hue: 'periwinkle',
       status: 'normal',
       badge: 'TLS 1.3 + ACL',
       address: 'home.example.me',
-      layer: '安全接入网关',
-      description: '统一签发通配符 Let’s Encrypt SSL 证书，对外零暴露 SSH/管理口，所有内部服务经反代鉴权分发。',
+      layer: '接入网关',
+      description: '统一签发 Let’s Encrypt 通配符证书，不对外开放 SSH 和管理端口，内部服务都经反代鉴权。',
       metrics: [
         { label: '日访问', value: '1,840 次' },
         { label: '拦截扫描', value: '64 次' },
@@ -589,15 +589,15 @@ const HOME_SERVICES_NODES: TopologyFlowNode[] = [
     type: 'topologyNode',
     position: { x: 0, y: 0 },
     data: {
-      label: 'NAS 媒体与备份存储池',
+      label: 'NAS 存储池',
       subtitle: 'NFSv4 / SMB3 · 64TB RAID6',
       kind: 'nas',
       hue: 'peach',
       status: 'normal',
-      badge: '共享数据底座',
+      badge: '共享存储',
       address: '192.168.10.20:/volume1',
-      layer: '底层持久化存储',
-      description: '以万兆 NFS 只读/读写挂载提供给影音与相册容器，并每日凌晨向云端对象存储增量加密异地备份。',
+      layer: '存储',
+      description: '通过万兆 NFS 挂载给影音和相册容器，每天凌晨增量加密备份到云端。',
       metrics: [
         { label: 'NFS IOPS', value: '3.4k' },
         { label: '可用空间', value: '17.8 TB' },
@@ -619,8 +619,8 @@ const HOME_SERVICES_NODES: TopologyFlowNode[] = [
       status: 'normal',
       badge: '2,480 部影片',
       address: 'media.home.me',
-      layer: '家庭媒体服务',
-      description: '自动刮削海报墙与字幕，外网播放支持 QSV 实时转码降码率。',
+      layer: '媒体服务',
+      description: '自动匹配海报和字幕，外网播放时用 QSV 实时转码。',
       metrics: [
         { label: '并发流', value: '2 路' },
         { label: 'GPU 转码', value: '28%' },
@@ -633,15 +633,15 @@ const HOME_SERVICES_NODES: TopologyFlowNode[] = [
     parentId: 'svc-grp-media',
     position: { x: 0, y: 0 },
     data: {
-      label: 'Immich 家庭智能相册',
-      subtitle: 'CLIP 语义搜图 · 自动同步',
+      label: 'Immich 相册',
+      subtitle: '以文搜图 · 自动同步',
       kind: 'service',
       hue: 'rose',
       status: 'normal',
       badge: '84,200 张',
       address: 'photos.home.me',
-      layer: '家庭媒体服务',
-      description: '替代云相册的私有照片备份方案，自动按人物、地点与场景建立本地 AI 向量索引。',
+      layer: '媒体服务',
+      description: '照片自动备份到本地，按人物、地点和场景建立索引。',
       metrics: [
         { label: '同步状态', value: '已最新' },
         { label: '索引库', value: '1.8 TB' },
@@ -656,15 +656,15 @@ const HOME_SERVICES_NODES: TopologyFlowNode[] = [
     parentId: 'svc-grp-life',
     position: { x: 0, y: 0 },
     data: {
-      label: 'Home Assistant 智能中枢',
+      label: 'Home Assistant',
       subtitle: '42 设备 · 18 条本地自动化',
       kind: 'service',
       hue: 'mint',
       status: 'normal',
       badge: 'HomeKit Bridge',
       address: 'ha.home.me',
-      layer: '全屋自动化',
-      description: '接入米家、Matter 与 Apple HomeKit，断外网仍可 100% 本地执行灯光与恒温自动化。',
+      layer: '自动化',
+      description: '接入米家、Matter 和 HomeKit，断网时灯光和恒温自动化仍在本地运行。',
       metrics: [
         { label: '自动化', value: '18 条' },
         { label: '响应', value: '14ms' },
@@ -684,8 +684,8 @@ const HOME_SERVICES_NODES: TopologyFlowNode[] = [
       status: 'normal',
       badge: 'E2EE',
       address: 'vault.home.me',
-      layer: '个人数字资产',
-      description: '全平台 Bitwarden 密码同步与私有笔记知识库，运行于本地 NVMe 并定时异地加密归档。',
+      layer: '密码与笔记',
+      description: 'Bitwarden 密码同步和个人笔记，存在本地 NVMe，定时加密备份到异地。',
       metrics: [
         { label: '条目', value: '612 项' },
         { label: '备份', value: '今日 03:00' },
@@ -752,7 +752,6 @@ const HOME_VIEWS: Record<
   HomeViewKey,
   {
     badge: string
-    subtitle: string
     nodes: TopologyFlowNode[]
     edges: TopologyFlowEdge[]
     defaultSelectedId: string
@@ -762,21 +761,19 @@ const HOME_VIEWS: Record<
 > = {
   physical: {
     badge: 'HOME.LAN · 10GbE + Wi-Fi 7',
-    subtitle: '双宽带光猫桥接 → 软路由 → 万兆核心交换机 → 书房机柜 / 客厅影音 / Wi-Fi 7 / IoT 隔离四区拓扑。',
     nodes: HOME_PHYSICAL_NODES,
     edges: HOME_PHYSICAL_EDGES,
     defaultSelectedId: 'home-nas',
     quickFaultNodeId: 'home-isp-ct',
-    quickFaultLabel: '模拟电信主线断网',
+    quickFaultLabel: '模拟主线断网',
   },
   services: {
     badge: 'HOMELAB · SELF-HOSTED',
-    subtitle: '展示外部设备经 Tailscale / 反代安全回家访问 Emby、Immich、Home Assistant 与 NAS 存储池的依赖关系。',
     nodes: HOME_SERVICES_NODES,
     edges: HOME_SERVICES_EDGES,
     defaultSelectedId: 'svc-tunnel',
     quickFaultNodeId: 'svc-nas-pool',
-    quickFaultLabel: '模拟 NAS 存储离线',
+    quickFaultLabel: '模拟 NAS 离线',
   },
 }
 
@@ -834,12 +831,11 @@ export function HomeNetworkDemoPage() {
     setFaultNodeIds((prev) => {
       const exists = prev.includes(nodeId)
       if (exists) {
-        toast({ title: `已恢复正常：${targetLabel}`, status: 'normal' })
+        toast({ title: `已恢复：${targetLabel}`, status: 'normal' })
         return prev.filter((id) => id !== nodeId)
       }
       toast({
-        title: `排障演练：${targetLabel} 已断连`,
-        description: '已自动标出主备切换降级与受影响的下游设备/服务',
+        title: `已模拟断连：${targetLabel}`,
         status: 'error',
       })
       return [...prev, nodeId]
@@ -856,18 +852,13 @@ export function HomeNetworkDemoPage() {
           <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-control bg-glaze-aqua-900 text-glaze-on-inverse">
             <HouseLine size={22} weight="duotone" />
           </div>
-          <div className="min-w-0">
-            <div className="flex flex-wrap items-center gap-2">
-              <h1 className="m-0 font-glaze-display text-[20px] leading-6 font-extrabold tracking-[-0.02em] text-glaze-sky-900">
-                家庭内网与 Homelab 架构图
-              </h1>
-              <HueTag hue={view === 'physical' ? 'aqua' : 'peach'} size="xs">
-                {currentView.badge}
-              </HueTag>
-            </div>
-            <p className="m-0 mt-0.5 hidden truncate text-[12.5px] text-glaze-n600 md:block">
-              {currentView.subtitle}
-            </p>
+          <div className="flex min-w-0 flex-wrap items-center gap-2">
+            <h1 className="m-0 font-glaze-display text-[20px] leading-6 font-extrabold tracking-[-0.02em] text-glaze-sky-900">
+              家庭网络
+            </h1>
+            <HueTag hue={view === 'physical' ? 'aqua' : 'peach'} size="xs">
+              {currentView.badge}
+            </HueTag>
           </div>
         </div>
 
@@ -878,12 +869,12 @@ export function HomeNetworkDemoPage() {
           options={[
             {
               value: 'physical',
-              label: '全屋物理与 VLAN',
+              label: '设备与布线',
               icon: <PlugsConnected size={15} weight="duotone" />,
             },
             {
               value: 'services',
-              label: '自托管与远程回家',
+              label: '服务与远程访问',
               icon: <ShareNetwork size={15} weight="duotone" />,
             },
           ]}
@@ -916,7 +907,7 @@ export function HomeNetworkDemoPage() {
             onClick={() => handleToggleFault(currentView.quickFaultNodeId)}
           >
             <WarningCircle size={15} weight="bold" />
-            <span>{hasQuickFault ? '恢复排障演练' : currentView.quickFaultLabel}</span>
+            <span>{hasQuickFault ? '结束演练' : currentView.quickFaultLabel}</span>
           </Button>
 
           {faultNodeIds.length > 0 && (
@@ -925,7 +916,7 @@ export function HomeNetworkDemoPage() {
               variant="ghost"
               onClick={() => {
                 setFaultNodeIds([])
-                toast({ title: '已恢复全部设备正常状态', status: 'normal' })
+                toast({ title: '已全部恢复', status: 'normal' })
               }}
             >
               <ArrowCounterClockwise size={14} />
@@ -958,7 +949,7 @@ export function HomeNetworkDemoPage() {
               <StatusPill status="error">
                 <Pulse size={13} weight="bold" />
                 <span>
-                  排障演练中：{faultNodeIds.length} 处故障导致 {faultImpact.impactedCount} 个下游设备/服务受影响
+                  {faultNodeIds.length} 处故障 · 影响 {faultImpact.impactedCount} 个下游设备或服务
                 </span>
               </StatusPill>
             </div>

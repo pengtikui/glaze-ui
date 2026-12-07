@@ -2,8 +2,8 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "switch-card",
   "type": "registry:component",
-  "title": "S11 开关控制卡 (SwitchCard)",
-  "description": "开关控制卡（S11 · 尺寸 S）— 图标 · 实时 Switch 开关",
+  "title": "S11 开关 (SwitchCard)",
+  "description": "开关（S11 · 尺寸 S）— 图标 · 实时 Switch 开关",
   "dependencies": [
     "@phosphor-icons/react"
   ],

@@ -113,49 +113,49 @@ export const SITE_CONFIG = {
 }
 
 export const COMPONENT_CATEGORIES = [
-  { id: 'primitives', title: '布局与设计原语', en: 'Primitives & Layout' },
+  { id: 'primitives', title: '布局与基础', en: 'Primitives & Layout' },
   { id: 'inputs', title: '表单与输入', en: 'Forms & Inputs' },
-  { id: 'selection', title: '选择与命令', en: 'Selection & Menus' },
+  { id: 'selection', title: '选择与菜单', en: 'Selection & Menus' },
   { id: 'overlays', title: '浮层与反馈', en: 'Overlays & Feedback' },
   { id: 'navigation', title: '导航与结构', en: 'Navigation & Structure' },
-  { id: 'charts', title: '数据可视化图表', en: 'Charts & DataViz' },
-  { id: 'ai', title: 'AI 智能体元素', en: 'AI Elements' },
-  { id: 'topology', title: '网络与架构拓扑', en: 'Topology & Architecture' },
+  { id: 'charts', title: '图表', en: 'Charts & DataViz' },
+  { id: 'ai', title: 'AI 对话', en: 'AI Elements' },
+  { id: 'topology', title: '拓扑图', en: 'Topology & Architecture' },
 ] as const
 
 export const CARD_DOMAIN_CATEGORIES = [
-  { id: 'all', title: '全部卡片', en: 'All' },
-  { id: 'metrics', title: '指标与 KPI', en: 'Metrics & KPI' },
-  { id: 'charts', title: '图表与分析', en: 'Charts & Analytics' },
-  { id: 'ops', title: '运维、拓扑与 IoT', en: 'Ops, Topology & IoT' },
-  { id: 'ai', title: 'AI 与智能体', en: 'AI & Agents' },
-  { id: 'social', title: '社交与个人主页', en: 'Social & Creator Bio' },
-  { id: 'finance', title: '金融与行情', en: 'Finance & Markets' },
-  { id: 'collaboration', title: '列表、日程与协作', en: 'Lists, Schedule & Tasks' },
-  { id: 'controls', title: '交互、表单与控制', en: 'Forms, Controls & Actions' },
-  { id: 'data-views', title: '表格与通栏视图', en: 'Tables & Full-Width' },
+  { id: 'all', title: '全部', en: 'All' },
+  { id: 'metrics', title: '指标', en: 'Metrics & KPI' },
+  { id: 'charts', title: '图表', en: 'Charts & Analytics' },
+  { id: 'ops', title: '运维与设备', en: 'Ops, Topology & IoT' },
+  { id: 'ai', title: 'AI', en: 'AI & Agents' },
+  { id: 'social', title: '社交', en: 'Social & Creator Bio' },
+  { id: 'finance', title: '金融', en: 'Finance & Markets' },
+  { id: 'collaboration', title: '列表与日程', en: 'Lists, Schedule & Tasks' },
+  { id: 'controls', title: '表单与控制', en: 'Forms, Controls & Actions' },
+  { id: 'data-views', title: '表格', en: 'Tables & Full-Width' },
 ] as const
 
 export const BLOCK_CATEGORIES = [
-  { id: 'all', title: '全部 Block', en: 'All' },
-  { id: 'auth', title: '认证与安全', en: 'Auth & Security' },
-  { id: 'dashboard', title: '仪表盘与数据', en: 'Dashboard & Data' },
-  { id: 'workspace', title: '协作与预约', en: 'Workspace & Booking' },
-  { id: 'ai', title: 'AI 智能体', en: 'AI Workbench' },
-  { id: 'settings', title: '设置与团队', en: 'Settings & Team' },
-  { id: 'commerce', title: '定价与计费', en: 'Pricing & Billing' },
-  { id: 'ops', title: '运维与拓扑', en: 'Ops & Topology' },
-  { id: 'dnd', title: '拖拽与看板', en: 'Drag & Drop' },
-  { id: 'finance', title: '金融与行情', en: 'Finance & Markets' },
+  { id: 'all', title: '全部', en: 'All' },
+  { id: 'auth', title: '登录', en: 'Auth & Security' },
+  { id: 'dashboard', title: '数据', en: 'Dashboard & Data' },
+  { id: 'workspace', title: '协作', en: 'Workspace & Booking' },
+  { id: 'ai', title: 'AI', en: 'AI Workbench' },
+  { id: 'settings', title: '设置', en: 'Settings & Team' },
+  { id: 'commerce', title: '定价', en: 'Pricing & Billing' },
+  { id: 'ops', title: '运维', en: 'Ops & Topology' },
+  { id: 'dnd', title: '拖拽', en: 'Drag & Drop' },
+  { id: 'finance', title: '金融', en: 'Finance & Markets' },
 ] as const
 
 export const PAGE_CATEGORIES = [
-  { id: 'all', title: '全部页面', en: 'All' },
-  { id: 'app', title: '业务应用与流程', en: 'Applications & Flows' },
-  { id: 'workspace', title: '协作与效率工作台', en: 'Workspace & Productivity' },
-  { id: 'dashboard', title: '数据看板与中控', en: 'Dashboards & Consoles' },
-  { id: 'ops', title: '运维与拓扑观测', en: 'Ops & Topology' },
-  { id: 'finance', title: '金融与交易', en: 'Finance & Trading' },
+  { id: 'all', title: '全部', en: 'All' },
+  { id: 'app', title: '业务应用', en: 'Applications & Flows' },
+  { id: 'workspace', title: '协作', en: 'Workspace & Productivity' },
+  { id: 'dashboard', title: '看板', en: 'Dashboards & Consoles' },
+  { id: 'ops', title: '运维', en: 'Ops & Topology' },
+  { id: 'finance', title: '金融', en: 'Finance & Trading' },
 ] as const
 
 
@@ -180,7 +180,7 @@ export interface CatalogCounts {
 /** One row of `/search-index.json`, consumed lazily by the ⌘K dialog. */
 export interface SearchIndexItem {
   id: string
-  group: '文档' | '组件' | '卡片' | 'Block' | '页面'
+  group: '文档' | '组件' | '卡片' | '区块' | '页面'
   title: string
   subtitle: string
   to: string

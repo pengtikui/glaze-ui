@@ -2,8 +2,8 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "milestone-banner-card",
   "type": "registry:component",
-  "title": "W22 里程碑进度横幅 (MilestoneBannerCard)",
-  "description": "里程碑进度横幅（W22 · 尺寸 W）— 版本号 · 进度条 · 负责人头像",
+  "title": "W22 里程碑 (MilestoneBannerCard)",
+  "description": "里程碑（W22 · 尺寸 W）— 版本号 · 进度条 · 负责人头像",
   "registryDependencies": [
     "@glaze/avatar",
     "@glaze/progress",

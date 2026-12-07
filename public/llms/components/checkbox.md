@@ -1,6 +1,6 @@
 # Checkbox (复选框)
 
-> 支持选中、未选中与半选（indeterminate）状态，内置描述文案与按压反馈。
+> 复选框，支持半选状态。
 
 ## Installation (shadcn CLI)
 

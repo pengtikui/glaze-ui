@@ -1,6 +1,6 @@
 # Tooltip (文字提示)
 
-> 轻量化深色浮层提示，配合 TooltipProvider 实现多提示间零延迟连续切换。
+> 鼠标悬停时显示的简短提示。
 
 ## Installation (shadcn CLI)
 

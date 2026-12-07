@@ -11,7 +11,7 @@ export interface DistributionBusCardProps {
   label: string
   totalValue: string | number
   unit: string
-  subtitle: string
+  subtitle?: string
   items: DistributionBusItem[]
   footnote?: string
   tone?: TileTone
@@ -44,9 +44,11 @@ export function DistributionBusCard({
           </span>
           <span className="text-[16px] font-bold">{unit}</span>
         </span>
-        <span className="text-[13px]" style={{ color: theme.soft }}>
-          {subtitle}
-        </span>
+        {subtitle && (
+          <span className="text-[13px]" style={{ color: theme.soft }}>
+            {subtitle}
+          </span>
+        )}
       </div>
 
       <div className="flex-[1_1_560px] min-w-0 flex flex-col gap-4">

@@ -2,8 +2,8 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "disk-temp-card",
   "type": "registry:component",
-  "title": "S26 硬件温度计卡 (DiskTempCard)",
-  "description": "硬件温度计卡（S26 · 尺寸 S）— 温度 · 竖条温度计 · 设备",
+  "title": "S26 硬件温度 (DiskTempCard)",
+  "description": "硬件温度（S26 · 尺寸 S）— 温度 · 竖条温度计 · 设备",
   "dependencies": [
     "@phosphor-icons/react"
   ],

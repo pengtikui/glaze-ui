@@ -2,8 +2,8 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "data-table-card",
   "type": "registry:component",
-  "title": "F1 数据表格通栏卡 (DataTableCard)",
-  "description": "数据表格通栏卡（F1 · 尺寸 F）— 基于 TanStack DataTable 的排序、搜索、筛选与列显隐通栏卡",
+  "title": "F1 数据表格 (DataTableCard)",
+  "description": "数据表格（F1 · 尺寸 F）— 基于 TanStack DataTable 的排序、搜索、筛选与列显隐通栏卡",
   "registryDependencies": [
     "@glaze/avatar",
     "@glaze/data-table",

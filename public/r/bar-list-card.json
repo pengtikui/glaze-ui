@@ -2,8 +2,8 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "bar-list-card",
   "type": "registry:component",
-  "title": "T1 条形排行卡 (BarListCard)",
-  "description": "条形排行卡（T1 · 尺寸 T）— 总指标 · 进度条排行列表",
+  "title": "T1 排行列表 (BarListCard)",
+  "description": "排行列表（T1 · 尺寸 T）— 总指标 · 进度条排行列表",
   "registryDependencies": [
     "@glaze/progress",
     "@glaze/style",

@@ -2,8 +2,8 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "composed-revenue-card",
   "type": "registry:component",
-  "title": "L14 双轴组合分析大卡 (ComposedRevenueCard)",
-  "description": "双轴组合分析大卡（L14 · 尺寸 L）— 堆叠柱状 + 折线双 Y 轴",
+  "title": "L14 双轴组合图 (ComposedRevenueCard)",
+  "description": "双轴组合图（L14 · 尺寸 L）— 堆叠柱状 + 折线双 Y 轴",
   "registryDependencies": [
     "@glaze/composed-chart",
     "@glaze/status-pill",

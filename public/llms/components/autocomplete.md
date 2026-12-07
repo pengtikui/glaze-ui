@@ -1,6 +1,6 @@
-# Autocomplete (自动补全输入)
+# Autocomplete (自动补全)
 
-> 允许自由输入同时提供实时建议列表的命令/搜索自动补全控件。
+> 输入时给出建议的输入框。
 
 ## Installation (shadcn CLI)
 
@@ -24,7 +24,7 @@ npx shadcn@latest add @glaze/autocomplete
 | `items` | `string[]` | — | — |
 | `value?` | `string` | — | — |
 | `onValueChange?` | `(val: string) => void` | — | — |
-| `placeholder?` | `string` | `'输入关键字自动补全…'` | — |
+| `placeholder?` | `string` | `'输入关键字…'` | — |
 | `surface?` | `'soft' \| 'white'` | `'soft'` | — |
 | `className?` | `string` | — | — |
 
@@ -67,7 +67,7 @@ export function Autocomplete({
   items,
   value,
   onValueChange,
-  placeholder = '输入关键字自动补全…',
+  placeholder = '输入关键字…',
   surface = 'soft',
   className,
 }: AutocompleteProps) {
@@ -98,7 +98,7 @@ export function Autocomplete({
             )}
           >
             <BaseAutocomplete.Empty className="px-3 py-4 text-center text-[13px] text-glaze-n500 empty:hidden">
-              无匹配建议
+              没有匹配的结果
             </BaseAutocomplete.Empty>
             <BaseAutocomplete.List className="max-h-55 overflow-y-auto">
               {(item: string) => (

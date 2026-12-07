@@ -40,8 +40,8 @@ const INITIAL_THREADS: InboxThread[] = [
     initials: '周',
     hue: 'sky',
     subject: '华东边缘节点证书自动续签确认',
-    preview: '所有 18 个接入点的 TLS 证书已完成预检，计划今晚 23:00 无感切换…',
-    body: '团队好，\n\n所有 18 个华东边缘接入点的 TLS 证书已完成预检，自动化脚本已在金丝雀节点验证通过，计划今晚 23:00 零停机滚动切换。如有特殊窗口限制请直接回复本工单。',
+    preview: '18 个接入点的 TLS 证书都已预检通过，计划今晚 23:00 切换…',
+    body: '大家好，\n\n华东 18 个边缘接入点的 TLS 证书都已预检通过，灰度节点验证正常，计划今晚 23:00 滚动切换，不会中断服务。时间上有冲突的话直接回复我。',
     time: '10:24',
     tag: '运维告警',
     tagHue: 'sky',
@@ -53,9 +53,9 @@ const INITIAL_THREADS: InboxThread[] = [
     sender: '林知夏',
     initials: '林',
     hue: 'periwinkle',
-    subject: 'Glaze v2.1 新卡片与 Blocks 走查反馈',
-    preview: '刚完成了 CalendarCard 和 SplitCompareCard 的视觉验收，整体非常统一…',
-    body: '刚完成了新版 Cards 目录与 Blocks 模块的视觉验收：圆角与画布反差非常克制，建议在预约区块补充时区提示，其它部分可以直接合并发布。',
+    subject: '结算页改版走查反馈',
+    preview: '刚看完结算页和订单详情的新稿，整体没问题，有一处小建议…',
+    body: '刚看完结算页和订单详情的新稿，整体没问题。建议在预约时间旁边补上时区，其余可以直接提测。',
     time: '09:15',
     tag: '设计评审',
     tagHue: 'periwinkle',
@@ -68,8 +68,8 @@ const INITIAL_THREADS: InboxThread[] = [
     initials: '许',
     hue: 'mint',
     subject: 'Q4 企业版客户续约账单核对',
-    preview: '附件已整理本月 12 家年度客户的扩容席位明细，请财务同学复核…',
-    body: '本月共有 12 家企业客户完成了席位扩容，年付 8 折折算后的应收账单已同步至 CRM 订单台账，确认无误后将自动开票。',
+    preview: '本月 12 家年付客户的扩容明细整理好了，请财务复核…',
+    body: '本月有 12 家企业客户扩容了席位，按年付 8 折算出的应收账单已同步到 CRM，确认无误后开票。',
     time: '昨天',
     tag: '客户支持',
     tagHue: 'mint',
@@ -217,7 +217,7 @@ export function SplitInboxBlock() {
                       size="icon"
                       variant="secondary"
                       aria-label="归档"
-                      onClick={() => toast({ title: '已归档当前会话', status: 'info' })}
+                      onClick={() => toast({ title: '已归档', status: 'info' })}
                     >
                       <Archive size={15} />
                     </Button>
@@ -234,11 +234,11 @@ export function SplitInboxBlock() {
                   rows={2}
                   value={reply}
                   onChange={(e) => setReply(e.target.value)}
-                  placeholder={`快速回复 ${active.sender}…`}
+                  placeholder={`回复 ${active.sender}…`}
                   className="bg-glaze-n0"
                 />
                 <div className="flex items-center justify-between">
-                  <StatusPill status="normal" label="自动草稿已保存" size="sm" />
+                  <StatusPill status="normal" label="草稿已保存" size="sm" />
                   <Button
                     variant="primary"
                     size="sm"
@@ -246,14 +246,14 @@ export function SplitInboxBlock() {
                     onClick={sendReply}
                   >
                     <PaperPlaneTilt size={14} weight="fill" />
-                    <span>发送回复</span>
+                    <span>发送</span>
                   </Button>
                 </div>
               </div>
             </div>
           ) : (
             <div className="flex h-full items-center justify-center rounded-inner bg-glaze-n25 text-[13px] text-glaze-n500">
-              当前筛选条件下暂无消息
+              没有消息
             </div>
           )}
         </ResizablePanel>

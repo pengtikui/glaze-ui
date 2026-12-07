@@ -2,8 +2,8 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "market-index-card",
   "type": "registry:component",
-  "title": "S41 大盘指数卡 (MarketIndexCard)",
-  "description": "大盘指数卡（S41 · 尺寸 S）— 指数名 + 代码 · 点位大字 + 涨跌点 · 面积微图 · 最高/最低",
+  "title": "S41 大盘指数 (MarketIndexCard)",
+  "description": "大盘指数（S41 · 尺寸 S）— 指数名 + 代码 · 点位大字 + 涨跌点 · 面积微图 · 最高/最低",
   "registryDependencies": [
     "@glaze/spark-chart",
     "@glaze/style",

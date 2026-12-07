@@ -2,8 +2,8 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "battery-card",
   "type": "registry:component",
-  "title": "S15 电量分段卡 (BatteryCard)",
-  "description": "电量分段卡（S15 · 尺寸 S）— 设备 · 5 段电芯 · 剩余时长",
+  "title": "S15 电量 (BatteryCard)",
+  "description": "电量（S15 · 尺寸 S）— 设备 · 5 段电芯 · 剩余时长",
   "dependencies": [
     "@phosphor-icons/react"
   ],

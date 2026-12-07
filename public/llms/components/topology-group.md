@@ -1,6 +1,6 @@
-# TopologyGroup (逻辑与物理分组容器)
+# TopologyGroup (拓扑分组)
 
-> 用于表达 VPC、可用区 AZ、子网、K8s 集群、VLAN 与机柜边界的柔彩浅底分组容器，自带区域健康汇总胶囊。
+> 把节点框成一组，如 VPC、可用区、机柜。
 
 ## Installation (shadcn CLI)
 
@@ -159,7 +159,7 @@ export function TopologyGroupSurface({
             }}
           >
             <StatusDot status={status} size="sm" animated={isFault || isWarn} />
-            <span>{data.summary ?? (isFault ? '区域异常' : isWarn ? '部分降级' : '正常')}</span>
+            <span>{data.summary ?? (isFault ? '故障' : isWarn ? '部分降级' : '正常')}</span>
           </div>
         )}
       </div>

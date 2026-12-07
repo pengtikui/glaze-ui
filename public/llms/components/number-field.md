@@ -1,6 +1,6 @@
-# NumberField (数字步进框)
+# NumberField (数字输入框)
 
-> 支持键盘微调、拖动增减（Scrub）、范围限制与单位后缀的无障碍数值输入控件。
+> 带加减按钮的数字输入框，可设范围和单位。
 
 ## Installation (shadcn CLI)
 

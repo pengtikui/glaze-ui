@@ -1,6 +1,6 @@
-# Sidebar (应用侧边栏)
+# Sidebar (侧边栏)
 
-> 参考 shadcn/ui 架构并结合 Base UI 1.9 与 Glaze 视觉规范打造的可组合侧边栏系统，内置 floating / sidebar / inset 三种布局变体、图标栏收起浮层、多级树形折叠、⌘B 快捷键与移动端抽屉。
+> 应用侧边栏，可收起成图标栏，手机上变成抽屉。
 
 ## Installation (shadcn CLI)
 
@@ -727,7 +727,7 @@ export const SidebarContent = React.forwardRef<HTMLElement, React.HTMLAttributes
       <nav
         ref={ref}
         data-sidebar="content"
-        aria-label="主侧边栏导航"
+        aria-label="侧边栏导航"
         className={cn(
           'flex min-h-0 flex-1 flex-col gap-1 overflow-y-auto pb-3',
           collapsed ? 'px-2' : 'px-2.5',

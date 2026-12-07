@@ -59,7 +59,7 @@ const INITIAL_RECORDS: ManagedRecord[] = [
   },
   {
     id: 'ORD-2042',
-    name: 'AI 智能客服坐席扩容',
+    name: '智能客服坐席扩容',
     team: 'AI 产品',
     teamHue: 'lilac',
     owner: '林知夏',
@@ -73,7 +73,7 @@ const INITIAL_RECORDS: ManagedRecord[] = [
   },
   {
     id: 'ORD-2043',
-    name: '金融级多活容灾套餐',
+    name: '多活容灾套餐',
     team: '金融客户',
     teamHue: 'peach',
     owner: '周明哲',
@@ -87,7 +87,7 @@ const INITIAL_RECORDS: ManagedRecord[] = [
   },
   {
     id: 'ORD-2044',
-    name: '私有化设计系统培训',
+    name: '私有化部署培训',
     team: '专业服务',
     teamHue: 'mint',
     owner: '许清禾',
@@ -101,7 +101,7 @@ const INITIAL_RECORDS: ManagedRecord[] = [
   },
   {
     id: 'ORD-2045',
-    name: '实时可观测性日志归档',
+    name: '日志归档服务',
     team: '基础设施',
     teamHue: 'sky',
     owner: '陆远',
@@ -149,7 +149,7 @@ export function DataManagementBlock() {
       setRecords((prev) => [next, ...prev])
       setCreateOpen(false)
       form.reset()
-      toast({ title: '新建记录成功', description: `${next.id} · ${next.name}`, status: 'normal' })
+      toast({ title: '订单已创建', description: `${next.id} · ${next.name}`, status: 'normal' })
     },
   })
 
@@ -222,7 +222,7 @@ export function DataManagementBlock() {
               <Button
                 size="icon"
                 variant="ghost"
-                aria-label="删除记录"
+                aria-label="删除"
                 onClick={() => setDeleteTarget(c.row.original)}
               >
                 <Trash size={14} className="text-glaze-coral-700" />
@@ -239,27 +239,27 @@ export function DataManagementBlock() {
       <KpiStripCard
         tone="white"
         metrics={[
-          { label: '记录总数', value: String(records.length), delta: '实时同步', status: 'info', sub: '当前台账' },
+          { label: '订单总数', value: String(records.length), delta: '+3', status: 'info', sub: '较上周' },
           {
             label: '履约中',
             value: String(records.filter((r) => r.statusKey === 'active').length),
             delta: '+14%',
             status: 'normal',
-            sub: '健康履约',
+            sub: '较上季度',
           },
           {
             label: '待审批',
             value: String(records.filter((r) => r.statusKey === 'review').length),
-            delta: '需关注',
+            delta: '需处理',
             status: 'warning',
-            sub: '等待复核',
+            sub: '平均等待 42 分钟',
           },
           { label: '签约总额', value: '¥69.2万', delta: '+22.5%', status: 'normal', sub: '本季度累计' },
         ]}
       />
 
       <DataTable
-        title="合同与订单台账"
+        title="订单"
         data={records}
         columns={columns}
         searchable
@@ -289,7 +289,6 @@ export function DataManagementBlock() {
         onOpenChange={(open) => !open && setInspectRow(null)}
         side="right"
         title={inspectRow ? `${inspectRow.id} · ${inspectRow.name}` : ''}
-        description="合同主体信息与履约状态详情"
       >
         {inspectRow && (
           <div className="flex flex-col gap-4">
@@ -325,10 +324,10 @@ export function DataManagementBlock() {
                   ),
                 )
                 setInspectRow(null)
-                toast({ title: '已审批通过并转为履约中', status: 'normal' })
+                toast({ title: '已批准', status: 'normal' })
               }}
             >
-              批准并推进至履约中
+              批准
             </Button>
           </div>
         )}
@@ -337,8 +336,7 @@ export function DataManagementBlock() {
       <Dialog
         open={createOpen}
         onOpenChange={setCreateOpen}
-        title="新建订单记录"
-        description="提交后将自动写入当前数据台账"
+        title="新建订单"
       >
         <Form form={form} className="flex flex-col gap-4">
           <form.Field
@@ -355,7 +353,7 @@ export function DataManagementBlock() {
                     value={field.state.value}
                     onBlur={field.handleBlur}
                     onChange={(e) => field.handleChange(e.target.value)}
-                    placeholder="例如：华南区专享集群部署"
+                    placeholder="例如：华南区集群部署"
                   />
                 </FormControl>
                 <FormMessage />
@@ -402,7 +400,7 @@ export function DataManagementBlock() {
             <Button type="button" variant="ghost" onClick={() => setCreateOpen(false)}>
               取消
             </Button>
-            <FormSubmit variant="primary">确认创建</FormSubmit>
+            <FormSubmit variant="primary">创建</FormSubmit>
           </div>
         </Form>
       </Dialog>
@@ -410,19 +408,19 @@ export function DataManagementBlock() {
       <AlertDialog
         open={Boolean(deleteTarget)}
         onOpenChange={(open) => !open && setDeleteTarget(null)}
-        title="确认移除该记录？"
+        title="删除这条订单？"
         description={
           deleteTarget
-            ? `移除 ${deleteTarget.id}（${deleteTarget.name}）后将无法恢复，请谨慎操作。`
+            ? `${deleteTarget.id} · ${deleteTarget.name}，删除后无法恢复。`
             : ''
         }
-        confirmLabel="确认移除"
-        cancelLabel="保留"
+        confirmLabel="删除"
+        cancelLabel="取消"
         danger
         onConfirm={() => {
           if (!deleteTarget) return
           setRecords((prev) => prev.filter((r) => r.id !== deleteTarget.id))
-          toast({ title: `已移除 ${deleteTarget.id}`, status: 'warning' })
+          toast({ title: `已删除 ${deleteTarget.id}`, status: 'warning' })
           setDeleteTarget(null)
         }}
       />

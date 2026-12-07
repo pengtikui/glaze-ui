@@ -243,13 +243,13 @@ export type NeutralKey =
 
 /** `hex` / `darkHex` are the literal values per theme; `color` is the theme-aware reference. */
 export const NEUTRALS = [
-  { key: 'n0', name: 'N0', hex: '#FFFFFF', darkHex: '#181B21', color: 'var(--glaze-n0)', use: '卡片表面（无描边无投影）、浮层' },
-  { key: 'canvas', name: 'Canvas', hex: '#F2F4F8', darkHex: '#0D0F13', color: 'var(--glaze-canvas)', use: '页面画布底色（自然衬托卡片）' },
-  { key: 'n25', name: 'N25', hex: '#F6F7F9', darkHex: '#20242C', color: 'var(--glaze-n25)', use: '内嵌区块、所有表单控件默认底色' },
+  { key: 'n0', name: 'N0', hex: '#FFFFFF', darkHex: '#181B21', color: 'var(--glaze-n0)', use: '卡片、浮层' },
+  { key: 'canvas', name: 'Canvas', hex: '#F2F4F8', darkHex: '#0D0F13', color: 'var(--glaze-canvas)', use: '页面背景' },
+  { key: 'n25', name: 'N25', hex: '#F6F7F9', darkHex: '#20242C', color: 'var(--glaze-n25)', use: '内嵌区块、表单控件' },
   { key: 'n50', name: 'N50', hex: '#F2F3F5', darkHex: '#262A33', color: 'var(--glaze-n50)', use: '胶囊轨道、次级按钮' },
-  { key: 'n100', name: 'N100', hex: '#E8EBF0', darkHex: '#2F3540', color: 'var(--glaze-n100)', use: '分隔线、浮层微描边' },
-  { key: 'n150', name: 'N150', hex: '#EEF0F3', darkHex: '#292E37', color: 'var(--glaze-n150)', use: '列表行分割线' },
-  { key: 'n300', name: 'N300', hex: '#CDD3DD', darkHex: '#444B58', color: 'var(--glaze-n300)', use: '拓扑连接线、禁用态' },
+  { key: 'n100', name: 'N100', hex: '#E8EBF0', darkHex: '#2F3540', color: 'var(--glaze-n100)', use: '分隔线、浮层描边' },
+  { key: 'n150', name: 'N150', hex: '#EEF0F3', darkHex: '#292E37', color: 'var(--glaze-n150)', use: '列表分隔线' },
+  { key: 'n300', name: 'N300', hex: '#CDD3DD', darkHex: '#444B58', color: 'var(--glaze-n300)', use: '连接线、禁用态' },
   { key: 'n500', name: 'N500', hex: '#8A90A0', darkHex: '#7A8292', color: 'var(--glaze-n500)', use: '占位符、装饰图标' },
   { key: 'n600', name: 'N600', hex: '#6B7280', darkHex: '#959CAB', color: 'var(--glaze-n600)', use: '说明文字' },
   { key: 'n700', name: 'N700', hex: '#5B6170', darkHex: '#A9B0BD', color: 'var(--glaze-n700)', use: '标签文字' },
@@ -366,11 +366,11 @@ export const DATAVIZ_PALETTES = {
 
 export const RADII_TOKENS = [
   { px: 28, label: '卡片 / Dialog / Drawer', bg: 'var(--glaze-sky-100)', size: 96 },
-  { px: 20, label: '弹出浮层（Menu / Select / Popover）', bg: 'var(--glaze-periwinkle-100)', size: 84 },
-  { px: 18, label: '多行与内嵌块（Textarea / Fieldset / Accordion）', bg: 'var(--glaze-lilac-100)', size: 74 },
-  { px: 14, label: '应用图标 / 下拉菜单项（12px）', bg: 'var(--glaze-aqua-100)', size: 56 },
-  { px: 10, label: '图标底（Checkbox 6px）', bg: 'var(--glaze-lemon-100)', size: 40 },
-  { px: 999, label: '全圆胶囊（Button / Select / Input / Switch / Tabs）', bg: 'var(--glaze-n100)', size: 72, height: 26, displayLabel: '全圆' },
+  { px: 20, label: '浮层（Menu / Select / Popover）', bg: 'var(--glaze-periwinkle-100)', size: 84 },
+  { px: 18, label: '内嵌块（Textarea / Fieldset / Accordion）', bg: 'var(--glaze-lilac-100)', size: 74 },
+  { px: 14, label: '应用图标、菜单项', bg: 'var(--glaze-aqua-100)', size: 56 },
+  { px: 10, label: '图标底色', bg: 'var(--glaze-lemon-100)', size: 40 },
+  { px: 999, label: '单行控件（Button / Input / Select / Tabs）', bg: 'var(--glaze-n100)', size: 72, height: 26, displayLabel: '胶囊' },
 ] as const
 
 export const SPACING_TOKENS = [
@@ -379,7 +379,7 @@ export const SPACING_TOKENS = [
   { v: 12, use: '列表行距' },
   { v: 16, use: '网格间隙' },
   { v: 20, use: '内嵌区块内边距' },
-  { v: 24, use: '格子内边距' },
+  { v: 24, use: '卡片内边距' },
   { v: 32, use: '区块之间' },
   { v: 48, use: '页面分区' },
 ] as const
@@ -420,7 +420,7 @@ export const TYPOGRAPHY_SCALE = [
   },
   {
     name: '页面标题',
-    sample: '这里是页面标题',
+    sample: '页面标题',
     family: "'Plus Jakarta Sans', 'Noto Sans SC', sans-serif",
     size: '38px',
     lh: '46px',
@@ -442,7 +442,7 @@ export const TYPOGRAPHY_SCALE = [
   },
   {
     name: '小标题',
-    sample: '区块小标题',
+    sample: '小标题',
     family: "'Inter', 'Noto Sans SC', sans-serif",
     size: '17px',
     lh: '24px',
@@ -453,7 +453,7 @@ export const TYPOGRAPHY_SCALE = [
   },
   {
     name: '正文',
-    sample: '正文用于说明与段落，单行不超过 40 个汉字。',
+    sample: '本周共处理 128 个请求，平均响应 42 毫秒。',
     family: "'Inter', 'Noto Sans SC', sans-serif",
     size: '15px',
     lh: '24px',
@@ -464,7 +464,7 @@ export const TYPOGRAPHY_SCALE = [
   },
   {
     name: '标签',
-    sample: '格子左上角的标签',
+    sample: '今日请求',
     family: "'Inter', 'Noto Sans SC', sans-serif",
     size: '14px',
     lh: '20px',
@@ -475,7 +475,7 @@ export const TYPOGRAPHY_SCALE = [
   },
   {
     name: '说明',
-    sample: '辅助说明 · 12:30 更新',
+    sample: '12:30 更新',
     family: "'Inter', 'Noto Sans SC', sans-serif",
     size: '12px',
     lh: '16px',

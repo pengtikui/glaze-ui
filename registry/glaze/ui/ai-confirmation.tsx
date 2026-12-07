@@ -15,9 +15,9 @@ const RISK_HUE: Record<AiConfirmationRisk, Hue> = {
 }
 
 const RISK_LABEL: Record<AiConfirmationRisk, string> = {
-  low: '常规操作',
-  medium: '敏感操作',
-  high: '高风险操作',
+  low: '低风险',
+  medium: '中风险',
+  high: '高风险',
 }
 
 export interface AiConfirmationProps
@@ -40,7 +40,7 @@ export function AiConfirmation({
   title,
   description,
   command,
-  approveLabel = '批准执行',
+  approveLabel = '批准',
   rejectLabel = '拒绝',
   onApprove,
   onReject,

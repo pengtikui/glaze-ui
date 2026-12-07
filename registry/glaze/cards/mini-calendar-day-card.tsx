@@ -32,7 +32,7 @@ export function MiniCalendarDayCard({
         {day}
       </div>
       <span className="text-[12px] font-medium" style={{ color: theme.soft }}>
-        今日 {eventsCount} 场日程安排
+        今天 {eventsCount} 个日程
       </span>
     </Tile>
   )

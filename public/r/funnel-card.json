@@ -2,8 +2,8 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "funnel-card",
   "type": "registry:component",
-  "title": "T13 转化漏斗竖卡 (FunnelCard)",
-  "description": "转化漏斗竖卡（T13 · 尺寸 T）— 4 阶段递减宽条 · 转化率",
+  "title": "T13 转化漏斗 (FunnelCard)",
+  "description": "转化漏斗（T13 · 尺寸 T）— 4 阶段递减宽条 · 转化率",
   "registryDependencies": [
     "@glaze/style",
     "@glaze/tile",

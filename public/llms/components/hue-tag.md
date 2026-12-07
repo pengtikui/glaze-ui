@@ -1,6 +1,6 @@
-# HueTag (柔彩色相标签)
+# HueTag (彩色标签)
 
-> 基于 9 组 Glaze 柔彩色板的轻量标签，支持 xs / sm / md 尺寸与浅/深变体。
+> 9 种颜色的小标签。
 
 ## Installation (shadcn CLI)
 

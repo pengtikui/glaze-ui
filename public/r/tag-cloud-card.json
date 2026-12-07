@@ -2,8 +2,8 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "tag-cloud-card",
   "type": "registry:component",
-  "title": "S27 标签云小卡 (TagCloudCard)",
-  "description": "标签云小卡（S27 · 尺寸 S）— 标题 · 多色 HueTag 集合",
+  "title": "S27 标签云 (TagCloudCard)",
+  "description": "标签云（S27 · 尺寸 S）— 标题 · 多色 HueTag 集合",
   "registryDependencies": [
     "@glaze/hue-tag",
     "@glaze/tile",

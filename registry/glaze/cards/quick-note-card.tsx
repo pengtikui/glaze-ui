@@ -3,7 +3,7 @@ import { Tile } from '@/components/ui/tile'
 import { TILE_THEMES, type TileTone } from '@/lib/tokens'
 
 export function QuickNoteCard({
-  title = '灵感速记',
+  title = '速记',
   initialText,
   tag = '工作台',
   tone = 'lemon',

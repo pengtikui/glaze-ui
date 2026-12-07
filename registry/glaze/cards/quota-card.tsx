@@ -14,7 +14,7 @@ export function QuotaCard({
   used: number
   total: number
   unit: string
-  resetNote: string
+  resetNote?: string
   tone?: TileTone
 }) {
   const theme = TILE_THEMES[tone]
@@ -39,9 +39,11 @@ export function QuotaCard({
       </div>
       <div className="flex flex-col gap-1.5">
         <Progress value={pct} barColor={theme.accent} trackColor={theme.track} />
-        <span className="text-[11px]" style={{ color: theme.soft }}>
-          {resetNote}
-        </span>
+        {resetNote && (
+          <span className="text-[11px]" style={{ color: theme.soft }}>
+            {resetNote}
+          </span>
+        )}
       </div>
     </Tile>
   )

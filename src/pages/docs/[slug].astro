@@ -35,20 +35,16 @@ const toc = headings
       <AiEndpoints />
     )}
 
-    <div class="typeset typeset-docs docs-prose">
-      <Content />
-    </div>
-
     {entry.data.interactiveWidget === 'foundations' && (
-      <div class="pt-2">
-        <FoundationsIsland client:visible />
-      </div>
+      <FoundationsIsland client:load />
     )}
 
     {entry.data.interactiveWidget === 'typeset' && (
-      <div id="typeset-vars" class="pt-2">
-        <TypesetPlaygroundIsland client:visible />
-      </div>
+      <TypesetPlaygroundIsland client:load />
     )}
+
+    <div class="typeset typeset-docs docs-prose">
+      <Content />
+    </div>
   </article>
 </DocsLayout>

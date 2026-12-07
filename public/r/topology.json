@@ -3,7 +3,7 @@
   "name": "topology",
   "type": "registry:lib",
   "title": "Glaze Topology Data, ELK Layout & Trace Utils",
-  "description": "网络与云架构拓扑通用数据模型、上下游链路追踪、级联故障影响推演与基于 elkjs (Eclipse Layout Kernel) 的分组自动布局。",
+  "description": "拓扑图的数据模型、上下游追踪、故障影响计算和基于 elkjs 的自动布局。",
   "dependencies": [
     "@xyflow/react",
     "elkjs"

@@ -2,8 +2,8 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "weather-card",
   "type": "registry:component",
-  "title": "S14 天气实况卡 (WeatherCard)",
-  "description": "天气实况卡（S14 · 尺寸 S）— 城市 · 温度 · 体感湿度",
+  "title": "S14 天气 (WeatherCard)",
+  "description": "天气（S14 · 尺寸 S）— 城市 · 温度 · 体感湿度",
   "dependencies": [
     "@phosphor-icons/react"
   ],

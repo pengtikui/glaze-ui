@@ -48,7 +48,7 @@ export interface ChainOfThoughtHeaderProps {
 }
 
 export function ChainOfThoughtHeader({
-  children = '思维链执行轨迹',
+  children = '思考步骤',
   badge,
   className,
 }: ChainOfThoughtHeaderProps) {

@@ -1,6 +1,6 @@
-# SparkChart (嵌入式微图表)
+# SparkChart (迷你图)
 
-> 专为小格卡片设计的零轴线超轻微趋势图，支持 area / line / bar 三种形态。
+> 放在卡片里的迷你趋势图，没有坐标轴。
 
 ## Installation (shadcn CLI)
 

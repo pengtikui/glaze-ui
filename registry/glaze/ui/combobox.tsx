@@ -20,7 +20,7 @@ export function Combobox({
   items,
   value,
   onValueChange,
-  placeholder = '搜索并选择…',
+  placeholder = '搜索…',
   emptyText = '没有匹配的结果',
   surface = 'soft',
   className,
@@ -183,7 +183,7 @@ export function MultiCombobox({
             )}
           >
             <BaseCombobox.Empty className="px-3 py-4 text-center text-[13px] text-glaze-n500 empty:hidden">
-              无匹配项
+              没有匹配的结果
             </BaseCombobox.Empty>
             <BaseCombobox.List className="max-h-55 overflow-y-auto">
               {(item: ComboboxOption) => (

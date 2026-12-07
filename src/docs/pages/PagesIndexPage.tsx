@@ -55,7 +55,7 @@ export function PagesIndexPage({ pages, hideHeader = false }: PagesIndexPageProp
     const cmd = `npx shadcn@latest add @glaze/${page.registryName}`
     navigator.clipboard?.writeText(cmd).catch(() => {})
     setCopiedSlug(page.slug)
-    toast({ title: `已复制 ${page.title} 安装命令`, description: cmd, status: 'normal' })
+    toast({ title: '已复制安装命令', description: cmd, status: 'normal' })
     window.setTimeout(() => setCopiedSlug((cur) => (cur === page.slug ? null : cur)), 1600)
   }
 
@@ -72,19 +72,16 @@ export function PagesIndexPage({ pages, hideHeader = false }: PagesIndexPageProp
                   页面
                 </h1>
                 <span className="text-[14px] text-glaze-n600">
-                  {filtered.length} / {pages.length} 个完整业务页面
+                  {filtered.length} / {pages.length}
                 </span>
               </div>
-              <p className="m-0 text-[13.5px] text-glaze-n700">
-                新窗口全屏体验，或直接复制 CLI 命令安装。
-              </p>
             </div>
 
             <div className="w-full sm:w-72">
               <Input
                 value={query}
                 onChange={(e) => setQuery(e.target.value)}
-                placeholder="搜索页面名称、场景或特性..."
+                placeholder="搜索页面"
                 leadingIcon={<MagnifyingGlass size={16} />}
                 surface="white"
               />
@@ -113,10 +110,7 @@ export function PagesIndexPage({ pages, hideHeader = false }: PagesIndexPageProp
         {filtered.length === 0 ? (
           <div className="flex flex-col items-center justify-center gap-2 rounded-tile bg-glaze-n0 py-16 text-center">
             <span className="font-glaze-display text-[17px] font-extrabold text-glaze-sky-900">
-              未找到匹配的页面
-            </span>
-            <span className="text-[13px] text-glaze-n600">
-              尝试更换搜索关键词或切换顶部分类筛选
+              没有找到页面
             </span>
           </div>
         ) : (
@@ -160,8 +154,8 @@ export function PagesIndexPage({ pages, hideHeader = false }: PagesIndexPageProp
                     <button
                       type="button"
                       onClick={() => setInspectPage(page)}
-                      title="查看安装与依赖详情"
-                      aria-label={`查看 ${page.title} 安装与依赖详情`}
+                      title="详情"
+                      aria-label={`${page.title} 详情`}
                       className="inline-flex h-8 w-8 shrink-0 cursor-pointer items-center justify-center rounded-full bg-glaze-n25 text-glaze-n700 transition-colors hover:bg-glaze-periwinkle-100 hover:text-glaze-periwinkle-900"
                     >
                       <Info size={15} weight="bold" />
@@ -172,7 +166,6 @@ export function PagesIndexPage({ pages, hideHeader = false }: PagesIndexPageProp
                     <button
                       type="button"
                       onClick={() => copyCli(page)}
-                      title="点击复制安装命令"
                       className="flex h-10 w-full cursor-pointer items-center justify-between gap-2 rounded-full bg-glaze-n25 px-3.5 text-left transition-colors hover:bg-glaze-n150"
                     >
                       <span className="flex min-w-0 items-center gap-2">
@@ -200,7 +193,7 @@ export function PagesIndexPage({ pages, hideHeader = false }: PagesIndexPageProp
                       rel="noopener noreferrer"
                       className="inline-flex h-10 w-full items-center justify-center gap-1.5 rounded-full bg-glaze-sky-900 px-4 text-[13px] font-semibold text-glaze-on-inverse no-underline transition-colors hover:brightness-110"
                     >
-                      <span>打开页面</span>
+                      <span>预览</span>
                       <ArrowSquareOut size={14} weight="bold" />
                     </a>
                   </div>
@@ -225,14 +218,14 @@ export function PagesIndexPage({ pages, hideHeader = false }: PagesIndexPageProp
             </p>
 
             <div className="flex flex-col gap-2">
-              <span className="text-[12px] font-bold text-glaze-n600">安装命令（支持切换包管理器）</span>
+              <span className="text-[12px] font-bold text-glaze-n600">安装</span>
               <CliCommand command={`shadcn@latest add @glaze/${inspectPage.registryName}`} />
             </div>
 
             {inspectPage.registryDependencies.length > 0 && (
               <div className="flex flex-col gap-2">
                 <span className="text-[12px] font-bold text-glaze-n600">
-                  包含的 Registry 依赖 ({inspectPage.registryDependencies.length})
+                  依赖 ({inspectPage.registryDependencies.length})
                 </span>
                 <div className="flex max-h-36 flex-wrap gap-1.5 overflow-y-auto rounded-inner bg-glaze-n25 p-3">
                   {inspectPage.registryDependencies.map((dep) => (
@@ -254,7 +247,7 @@ export function PagesIndexPage({ pages, hideHeader = false }: PagesIndexPageProp
                 rel="noopener noreferrer"
                 className="text-[12.5px] font-semibold text-glaze-periwinkle-700 no-underline hover:underline"
               >
-                查看 Registry JSON ↗
+                Registry JSON ↗
               </a>
 
               <a
@@ -264,7 +257,7 @@ export function PagesIndexPage({ pages, hideHeader = false }: PagesIndexPageProp
                 className="no-underline"
               >
                 <Button variant="primary" size="sm">
-                  <span>全屏打开页面</span>
+                  <span>预览</span>
                   <ArrowSquareOut size={14} weight="bold" />
                 </Button>
               </a>

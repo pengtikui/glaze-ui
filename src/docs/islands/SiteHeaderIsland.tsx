@@ -43,14 +43,13 @@ function SiteHeaderShell({
           open={mobileOpen}
           onOpenChange={setMobileOpen}
           side="right"
-          title="Glaze 文档导航"
-          description={`Markdown 文档与 ${componentNav.reduce((n, group) => n + group.items.length, 0)} 个组件`}
+          title="导航"
         >
           <div className="flex flex-col gap-6 pb-12">
             {docsNav.length > 0 && (
               <div className="flex flex-col gap-1">
                 <span className="px-3 text-[11px] font-bold tracking-[0.06em] text-glaze-n500 uppercase">
-                  起步指南
+                  指南
                 </span>
                 {docsNav.map((item) => {
                   const active = pathname === item.to

@@ -1,6 +1,6 @@
 # Command (命令面板)
 
-> 基于 cmdk 与 Base UI Dialog 封装的通用命令菜单与 ⌘K 搜索面板，支持模糊过滤、分组标题、快捷键提示、键盘导航与弹窗模式 CommandDialog。
+> ⌘K 搜索与命令面板。
 
 ## Installation (shadcn CLI)
 
@@ -31,7 +31,7 @@ Extends: `React.ComponentPropsWithoutRef<typeof CommandPrimitive>`
 | `open?` | `boolean` | — | — |
 | `onOpenChange?` | `(open: boolean) => void` | — | — |
 | `title?` | `string` | `'命令面板'` | Accessible title (visually hidden for screen readers) |
-| `description?` | `string` | `'输入关键字快速搜索命令、页面或操作'` | Accessible description (visually hidden for screen readers) |
+| `description?` | `string` | `'搜索命令、页面或操作'` | Accessible description (visually hidden for screen readers) |
 | `maxWidth?` | `string` | `'600px'` | — |
 | `showCloseButton?` | `boolean` | `true` | — |
 | `commandProps?` | `Omit<CommandProps, 'children'>` | — | — |
@@ -160,7 +160,7 @@ export function CommandDialog({
   open,
   onOpenChange,
   title = '命令面板',
-  description = '输入关键字快速搜索命令、页面或操作',
+  description = '搜索命令、页面或操作',
   maxWidth = '600px',
   showCloseButton = true,
   commandProps,
@@ -185,7 +185,7 @@ export function CommandDialog({
             <BaseDialog.Description className="sr-only">{description}</BaseDialog.Description>
             {showCloseButton && (
               <BaseDialog.Close
-                aria-label="关闭命令面板"
+                aria-label="关闭"
                 className={cn(
                   'absolute top-3 right-3.5 z-10 inline-flex h-7 w-7 cursor-pointer items-center justify-center rounded-full bg-glaze-n50 text-glaze-n700 hover:bg-glaze-n100 hover:text-glaze-n900',
                   PRESS_CLASS,

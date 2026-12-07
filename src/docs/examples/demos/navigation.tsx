@@ -131,9 +131,9 @@ function TableDensityDemo() {
           value={density}
           onValueChange={setDensity}
           options={[
-            { value: 'compact', label: '紧凑 compact' },
-            { value: 'comfortable', label: '标准 comfortable' },
-            { value: 'spacious', label: '宽松 spacious' },
+            { value: 'compact', label: '紧凑' },
+            { value: 'comfortable', label: '标准' },
+            { value: 'spacious', label: '宽松' },
           ]}
         />
       </div>
@@ -201,7 +201,7 @@ function DataTableShowcaseDemo() {
         )}
         bulkActions={(rows, clear) => (
           <Button size="sm" variant="primary" onClick={clear}>
-            巡检已选 {rows.length} 项
+            巡检
           </Button>
         )}
       />
@@ -209,9 +209,17 @@ function DataTableShowcaseDemo() {
   )
 }
 
+const SIDEBAR_HERO_PAGES: Record<string, { title: string; summary: string }> = {
+  overview: { title: '总览', summary: '今日访问 12,480 · 订单 326' },
+  inbox: { title: '收件箱', summary: '4 条未读' },
+  'analytics/traffic': { title: '实时流量', summary: '当前在线 1,204 人' },
+  'analytics/funnel': { title: '转化漏斗', summary: '下单转化率 3.8%' },
+}
+
 function SidebarHeroDemo() {
   const [active, setActive] = React.useState('overview')
   const [analyticsOpen, setAnalyticsOpen] = React.useState(true)
+  const page = SIDEBAR_HERO_PAGES[active] ?? SIDEBAR_HERO_PAGES.overview
 
   return (
     <div className="h-112 w-full">
@@ -220,13 +228,13 @@ function SidebarHeroDemo() {
           <SidebarHeader>
             <div className="flex items-center gap-2.5 rounded-[16px] bg-glaze-n25 px-2.5 py-2">
               <span className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-[10px] bg-glaze-periwinkle-100 font-glaze-display text-[12px] font-extrabold text-glaze-periwinkle-700">
-                GC
+                云帆
               </span>
               <div className="min-w-0 flex-1 overflow-hidden group-data-[state=collapsed]/sidebar:hidden">
                 <div className="truncate font-glaze-display text-[13px] font-extrabold text-glaze-n900">
-                  Glaze Cloud
+                  云帆科技
                 </div>
-                <div className="truncate text-[11px] text-glaze-n600">企业工作区</div>
+                <div className="truncate text-[11px] text-glaze-n600">企业版</div>
               </div>
             </div>
           </SidebarHeader>
@@ -242,7 +250,7 @@ function SidebarHeroDemo() {
                       icon={<House size={16} weight={active === 'overview' ? 'fill' : 'duotone'} />}
                       onClick={() => setActive('overview')}
                     >
-                      总览驾驶舱
+                      总览
                     </SidebarMenuButton>
                   </SidebarMenuItem>
                   <SidebarMenuItem>
@@ -252,7 +260,7 @@ function SidebarHeroDemo() {
                       trailing={<CountBadge count={4} hue="coral" />}
                       onClick={() => setActive('inbox')}
                     >
-                      消息收件箱
+                      收件箱
                     </SidebarMenuButton>
                   </SidebarMenuItem>
                   <SidebarMenuItem>
@@ -319,22 +327,16 @@ function SidebarHeroDemo() {
         </Sidebar>
 
         <SidebarInset>
-          <header className="flex items-center justify-between gap-2 rounded-[18px] bg-glaze-n0 px-3.5 py-2">
-            <div className="flex items-center gap-2">
-              <SidebarTrigger />
-              <span className="font-glaze-display text-[14px] font-extrabold text-glaze-sky-900">
-                当前路由：{active}
-              </span>
-            </div>
-            <HueTag hue="periwinkle" size="xs">点击图标栏可收起/展开</HueTag>
+          <header className="flex items-center gap-2 rounded-[18px] bg-glaze-n0 px-3.5 py-2">
+            <SidebarTrigger />
+            <span className="font-glaze-display text-[14px] font-extrabold text-glaze-sky-900">
+              {page.title}
+            </span>
           </header>
           <div className="flex flex-1 flex-col justify-center rounded-tile bg-glaze-n0 p-6">
             <span className="font-glaze-display text-[18px] font-extrabold text-glaze-n900">
-              主内容画布 (SidebarInset)
+              {page.summary}
             </span>
-            <p className="m-0 mt-1.5 text-[13px] text-glaze-n700">
-              支持点击顶部触发按钮或侧边边缘轨道一键切换为迷你图标栏，收起态点击「数据中心」自动弹出右侧浮层菜单。
-            </p>
           </div>
         </SidebarInset>
       </SidebarProvider>
@@ -355,9 +357,9 @@ function SidebarVariantsDemo() {
           value={variant}
           onValueChange={setVariant}
           options={[
-            { value: 'floating', label: 'Floating 悬浮釉面' },
-            { value: 'sidebar', label: 'Sidebar 贴边栏' },
-            { value: 'inset', label: 'Inset 内嵌画布' },
+            { value: 'floating', label: '悬浮' },
+            { value: 'sidebar', label: '贴边' },
+            { value: 'inset', label: '内嵌' },
           ]}
         />
         <SegmentedControl
@@ -365,7 +367,7 @@ function SidebarVariantsDemo() {
           value={collapsible}
           onValueChange={setCollapsible}
           options={[
-            { value: 'icon', label: '图标栏收起' },
+            { value: 'icon', label: '收成图标' },
             { value: 'offcanvas', label: '完全隐藏' },
           ]}
         />
@@ -376,7 +378,7 @@ function SidebarVariantsDemo() {
           <Sidebar collapsible={collapsible}>
             <SidebarContent className="pt-3">
               <SidebarGroup>
-                <SidebarGroupLabel>导航变体</SidebarGroupLabel>
+                <SidebarGroupLabel>工作区</SidebarGroupLabel>
                 <SidebarGroupContent>
                   <SidebarMenu>
                     <SidebarMenuItem>
@@ -420,9 +422,7 @@ function SidebarVariantsDemo() {
                   variant=&quot;{variant}&quot; · collapsible=&quot;{collapsible}&quot;
                 </span>
               </div>
-              <div className="flex flex-1 items-center justify-center rounded-inner bg-glaze-n25 p-4 text-[13px] text-glaze-n700">
-                点击左上角按钮体验当前变体的展开 / 收起过渡效果
-              </div>
+              <div className="flex-1 rounded-inner bg-glaze-n25" />
             </div>
           </SidebarInset>
         </SidebarProvider>
@@ -435,16 +435,13 @@ function TabsControlledDemo() {
   const [tab, setTab] = React.useState('overview')
   return (
     <div className="flex w-full max-w-md flex-col gap-3">
-      <div className="flex items-center justify-between">
-        <span className="text-[12px] font-semibold text-glaze-n600">当前面板：{tab}</span>
-        <div className="flex gap-1.5">
-          <Button size="sm" variant="secondary" onClick={() => setTab('overview')}>
-            回到概览
-          </Button>
-          <Button size="sm" variant="soft" hue="periwinkle" onClick={() => setTab('logs')}>
-            跳转日志
-          </Button>
-        </div>
+      <div className="flex gap-1.5">
+        <Button size="sm" variant="secondary" onClick={() => setTab('overview')}>
+          回到概览
+        </Button>
+        <Button size="sm" variant="soft" hue="periwinkle" onClick={() => setTab('logs')}>
+          查看日志
+        </Button>
       </div>
       <Tabs value={tab} onValueChange={(v) => setTab(String(v))}>
         <TabsList>
@@ -488,7 +485,7 @@ function AccordionControlledDemo() {
           全球 42 个边缘接入点自动开启 HTTP/3 QUIC 加速与智能健康探测。
         </AccordionItem>
         <AccordionItem value="storage" title="持久化快照策略" subtitle="每 6 小时增量归档">
-          支持异地双活冷备份，任意时间点最快 30 秒内完成卷级恢复。
+          异地双活冷备份，最快 30 秒完成卷级恢复。
         </AccordionItem>
         <AccordionItem value="security" title="零信任访问控制" subtitle="mTLS 双向证书校验">
           内部东西向微服务流量默认加密并按最小权限签发短期令牌。
@@ -545,9 +542,6 @@ function ToolbarRichDemo() {
           />
         </div>
       </Toolbar>
-      <span className="text-[12px] text-glaze-n600">
-        格式：{formats.join(', ') || '无'} · 对齐：{align[0] ?? 'left'} · 字号：{fontSize}px
-      </span>
     </div>
   )
 }
@@ -558,11 +552,11 @@ function DirectionHeroDemo() {
     <div className="flex w-full max-w-md flex-col gap-4">
       <label className="flex cursor-pointer items-center gap-2.5 text-[14px] font-medium">
         <Switch checked={rtl} onCheckedChange={setRtl} />
-        <span>{rtl ? '当前方向：RTL（右向左）' : '当前方向：LTR（左向右）'}</span>
+        <span>从右到左</span>
       </label>
       <DirectionProvider direction={rtl ? 'rtl' : 'ltr'}>
         <div dir={rtl ? 'rtl' : 'ltr'} className="rounded-[18px] bg-glaze-n25 p-4">
-          <Slider defaultValue={62} label="跟随阅读方向自适应的滑块" unit="%" />
+          <Slider defaultValue={62} label="音量" unit="%" />
         </div>
       </DirectionProvider>
     </div>
@@ -573,12 +567,10 @@ function DirectionMultiComponentsDemo() {
   const [rtl, setRtl] = React.useState(true)
   return (
     <div className="flex w-full max-w-md flex-col gap-4">
-      <div className="flex items-center justify-between">
-        <span className="text-[13px] font-semibold">切换 RTL 镜像预览</span>
-        <Button size="sm" variant="soft" hue="periwinkle" onClick={() => setRtl((v) => !v)}>
-          切换为 {rtl ? 'LTR' : 'RTL'}
-        </Button>
-      </div>
+      <label className="flex cursor-pointer items-center gap-2.5 text-[14px] font-medium">
+        <Switch checked={rtl} onCheckedChange={setRtl} />
+        <span>从右到左</span>
+      </label>
       <DirectionProvider direction={rtl ? 'rtl' : 'ltr'}>
         <div dir={rtl ? 'rtl' : 'ltr'} className="flex flex-col gap-4 rounded-[20px] bg-glaze-n25 p-5">
           <Tabs defaultValue="a">
@@ -607,7 +599,7 @@ export const NAVIGATION_DEMOS: Record<string, ComponentDemoGroup> = {
             <TabsTrigger value="logs">日志</TabsTrigger>
           </TabsList>
           <TabsContent value="overview" className="rounded-[18px] bg-glaze-n25 p-4 text-[13px] text-glaze-n700">
-            纯 CSS 200ms 水平滑块指示器，零 JS 动画开销。
+            14 个服务运行正常，可用率 99.98%。
           </TabsContent>
           <TabsContent value="metrics" className="rounded-[18px] bg-glaze-n25 p-4 text-[13px] text-glaze-n700">
             当前 P95 延迟 18ms，吞吐量 42.6k req/s。
@@ -638,7 +630,6 @@ export function Example() {
       {
         id: 'icons-and-badges',
         title: '图标与徽标',
-        description: '在 TabsTrigger 内组合图标与 CountBadge。',
         render: () => (
           <Tabs defaultValue="activity" className="w-full max-w-lg">
             <TabsList>
@@ -663,7 +654,7 @@ export function Example() {
               3 条未确认告警待处理（NAS 卷水位与证书续期提醒）。
             </TabsContent>
             <TabsContent value="terminal" className="rounded-[18px] bg-glaze-n25 p-4 font-glaze-mono text-[12px] text-glaze-n900">
-              $ glaze status --cluster=prod-shanghai
+              $ kubectl get nodes --context prod-shanghai
             </TabsContent>
           </Tabs>
         ),
@@ -694,7 +685,6 @@ export function Example() {
       {
         id: 'controlled',
         title: '受控切换',
-        description: '通过 value 与 onValueChange 受控，用外部按钮切换当前标签。',
         render: () => <TabsControlledDemo />,
         code: `import * as React from 'react'
 import { Button } from '@/components/ui/button'
@@ -704,7 +694,7 @@ export function Example() {
   const [tab, setTab] = React.useState('overview')
   return (
     <div className="flex flex-col gap-3">
-      <Button size="sm" onClick={() => setTab('logs')}>跳转到日志</Button>
+      <Button size="sm" onClick={() => setTab('logs')}>查看日志</Button>
       <Tabs value={tab} onValueChange={(v) => setTab(String(v))}>
         <TabsList>
           <TabsTrigger value="overview">概览</TabsTrigger>
@@ -720,7 +710,6 @@ export function Example() {
       {
         id: 'disabled-tab',
         title: '禁用选项',
-        description: '为 TabsTrigger 传入 disabled 禁用单个标签。',
         minHeight: 160,
         render: () => (
           <Tabs defaultValue="code" className="w-full max-w-md">
@@ -738,10 +727,10 @@ export function Example() {
               </TabsTrigger>
             </TabsList>
             <TabsContent value="code" className="rounded-[18px] bg-glaze-n25 p-4 text-[13px] text-glaze-n700">
-              当前角色可查看组件源码与 API 文档。
+              main 分支，最近一次提交在 2 小时前。
             </TabsContent>
             <TabsContent value="docs" className="rounded-[18px] bg-glaze-n25 p-4 text-[13px] text-glaze-n700">
-              Markdown 与 llms.txt 同步自动生成。
+              12 篇文档，昨天更新过 3 篇。
             </TabsContent>
           </Tabs>
         ),
@@ -769,14 +758,14 @@ export function Example() {
       render: () => (
         <div className="w-full max-w-md">
           <Accordion defaultValue={['a']}>
-            <AccordionItem value="a" title="如何通过 shadcn CLI 安装 Glaze？">
-              在 components.json 注册 @glaze 命名空间后，执行 npx shadcn@latest add @glaze/style 与任意组件名即可。
+            <AccordionItem value="a" title="怎么申请发票？">
+              付款后在「订单详情」里申请，电子发票 1 个工作日内发到邮箱。
             </AccordionItem>
-            <AccordionItem value="b" title="为什么使用 Base UI 1.9？">
-              Base UI 提供完整无障碍键盘行为与原生 data-starting-style / data-ending-style 纯 CSS 动画钩子。
+            <AccordionItem value="b" title="可以用哪些方式付款？">
+              支付宝、微信支付和银行卡。企业客户可以对公转账。
             </AccordionItem>
-            <AccordionItem value="c" title="是否支持按需安装单组件？">
-              支持，全部 58 个 UI 与 112 张业务卡片均采用单文件直接导入，CLI 会自动拉取关联依赖。
+            <AccordionItem value="c" title="订阅可以随时取消吗？">
+              可以。取消后当前计费周期内仍可使用，到期不再续费。
             </AccordionItem>
           </Accordion>
         </div>
@@ -786,11 +775,11 @@ export function Example() {
 export function Example() {
   return (
     <Accordion defaultValue={['a']}>
-      <AccordionItem value="a" title="如何通过 shadcn CLI 安装 Glaze？">
-        在 components.json 注册 @glaze 后执行 npx shadcn@latest add 即可。
+      <AccordionItem value="a" title="怎么申请发票？">
+        付款后在「订单详情」里申请，电子发票 1 个工作日内发到邮箱。
       </AccordionItem>
-      <AccordionItem value="b" title="为什么使用 Base UI 1.9？">
-        提供原生无障碍与纯 CSS 高度过渡动画。
+      <AccordionItem value="b" title="可以用哪些方式付款？">
+        支付宝、微信支付和银行卡。企业客户可以对公转账。
       </AccordionItem>
     </Accordion>
   )
@@ -800,7 +789,6 @@ export function Example() {
       {
         id: 'multiple-controlled',
         title: '多项展开',
-        description: '设置 multiple 允许同时展开多项，配合 value 与 onValueChange 一键全部展开或收起。',
         render: () => <AccordionControlledDemo />,
         code: `import * as React from 'react'
 import { Accordion, AccordionItem } from '@/components/ui/accordion'
@@ -818,7 +806,7 @@ export function Example() {
           全球 42 个边缘接入点自动开启 HTTP/3 加速。
         </AccordionItem>
         <AccordionItem value="storage" title="持久化快照策略" subtitle="每 6 小时增量归档">
-          支持异地双活冷备份与秒级恢复。
+          异地双活冷备份，秒级恢复。
         </AccordionItem>
       </Accordion>
     </div>
@@ -827,8 +815,7 @@ export function Example() {
       },
       {
         id: 'rich-subtitle',
-        title: '副标题与富内容',
-        description: '通过 subtitle 添加辅助说明，面板内可嵌入 StatusPill、HueTag 等组件。',
+        title: '副标题',
         render: () => (
           <div className="w-full max-w-md">
             <Accordion defaultValue={['node-1']}>
@@ -876,12 +863,12 @@ export function Example() {
       render: () => (
         <div className="w-full max-w-md">
           <Collapsible
-            title="查看高级路由规则"
-            badge={<HueTag hue="periwinkle" size="xs">3 条生效规则</HueTag>}
+            title="路由规则"
+            badge={<HueTag hue="periwinkle" size="xs">3 条生效</HueTag>}
             defaultOpen
           >
             <p className="m-0">
-              静态资产 /r/*.json 启用长期缓存，/view/demos/* 独立渲染完整画布。
+              /static/* 缓存 30 天，/api/* 不缓存，其余路径回源。
             </p>
           </Collapsible>
         </div>
@@ -891,8 +878,8 @@ import { HueTag } from '@/components/ui/hue-tag'
 
 export function Example() {
   return (
-    <Collapsible title="查看高级路由规则" badge={<HueTag hue="periwinkle" size="xs">3 条规则</HueTag>} defaultOpen>
-      <p>可折叠展开的明细区域</p>
+    <Collapsible title="路由规则" badge={<HueTag hue="periwinkle" size="xs">3 条生效</HueTag>} defaultOpen>
+      <p>/static/* 缓存 30 天，/api/* 不缓存，其余路径回源。</p>
     </Collapsible>
   )
 }`,
@@ -900,13 +887,12 @@ export function Example() {
     examples: [
       {
         id: 'stacked-panels',
-        title: '独立面板',
-        description: '多个 Collapsible 各自展开收起、互不影响，badge 可展示计数或状态。',
+        title: '多个面板',
         render: () => (
           <div className="flex w-full max-w-md flex-col gap-2.5">
             <Collapsible title="环境变量清单" badge={<CountBadge count={4} hue="sky" />}>
               <div className="flex flex-col gap-1 font-glaze-mono text-[12px]">
-                <span>REGISTRY_BASE_URL=https://glaze.dev</span>
+                <span>API_BASE_URL=https://api.example.com</span>
                 <span>NODE_ENV=production</span>
                 <span>EDGE_CACHE_TTL=3600</span>
               </div>
@@ -934,19 +920,19 @@ export function Example() {
       },
       {
         id: 'code-details',
-        title: '配置明细',
-        description: '默认收起较长的配置代码，点击标题后展开查看。',
+        title: '收起代码',
         render: () => (
           <div className="w-full max-w-md">
             <Collapsible
-              title="查看 components.json 配置片段"
+              title="tsconfig.json"
               badge={<HueTag hue="sky" size="xs">JSON</HueTag>}
             >
               <pre className="m-0 overflow-x-auto rounded-[12px] glaze-on-dark bg-glaze-ink p-3 font-glaze-mono text-[11px] text-glaze-n100">
 {`{
-  "style": "glaze",
-  "iconLibrary": "phosphor",
-  "registries": { "@glaze": ".../r/{name}.json" }
+  "compilerOptions": {
+    "target": "ES2022",
+    "strict": true
+  }
 }`}
               </pre>
             </Collapsible>
@@ -957,8 +943,8 @@ import { HueTag } from '@/components/ui/hue-tag'
 
 export function Example() {
   return (
-    <Collapsible title="查看配置片段" badge={<HueTag hue="sky" size="xs">JSON</HueTag>}>
-      <pre className="rounded-[12px] glaze-on-dark bg-glaze-ink p-3 text-[11px] text-white">{"{ \"style\": \"glaze\" }"}</pre>
+    <Collapsible title="tsconfig.json" badge={<HueTag hue="sky" size="xs">JSON</HueTag>}>
+      <pre className="rounded-[12px] glaze-on-dark bg-glaze-ink p-3 text-[11px] text-white">{'{ "compilerOptions": { "strict": true } }'}</pre>
     </Collapsible>
   )
 }`,
@@ -976,7 +962,7 @@ export function Example() {
             <ToolbarButton aria-label="下划线"><TextUnderline size={16} weight="bold" /></ToolbarButton>
           </ToolbarGroup>
           <ToolbarSeparator />
-          <ToolbarLink href="#preview" onClick={(e) => e.preventDefault()}>排版规范</ToolbarLink>
+          <ToolbarLink href="#preview" onClick={(e) => e.preventDefault()}>帮助</ToolbarLink>
         </Toolbar>
       ),
       code: `import { TextB, TextItalic, TextUnderline } from '@phosphor-icons/react'
@@ -991,7 +977,7 @@ export function Example() {
         <ToolbarButton aria-label="下划线"><TextUnderline size={16} weight="bold" /></ToolbarButton>
       </ToolbarGroup>
       <ToolbarSeparator />
-      <ToolbarLink href="#docs">排版规范</ToolbarLink>
+      <ToolbarLink href="#docs">帮助</ToolbarLink>
     </Toolbar>
   )
 }`,
@@ -1000,7 +986,6 @@ export function Example() {
       {
         id: 'rich-editor',
         title: '编辑器工具栏',
-        description: '在 Toolbar 中组合多选与单选 ToggleGroup 以及字号 Select。',
         render: () => <ToolbarRichDemo />,
         code: `import * as React from 'react'
 import { TextAlignLeft, TextAlignCenter, TextB, TextItalic } from '@phosphor-icons/react'
@@ -1033,7 +1018,6 @@ export function Example() {
       {
         id: 'disabled-items',
         title: '分组与禁用',
-        description: '用 ToolbarGroup 与 ToolbarSeparator 划分操作组，disabled 禁用单个按钮。',
         minHeight: 150,
         render: () => (
           <Toolbar>
@@ -1102,7 +1086,7 @@ export function Example() {
       {
         id: 'horizontal-gallery',
         title: '横向滚动',
-        description: '内容宽度超出容器时显示水平滚动条，适合横向卡片列表。',
+        description: '内层设 w-max，内容超宽时横向滚动。',
         render: () => (
           <ScrollArea className="w-full max-w-lg rounded-[18px] bg-glaze-n25 p-4">
             <div className="flex w-max gap-3 pb-1">
@@ -1138,7 +1122,6 @@ export function Example() {
       {
         id: 'both-axes',
         title: '双向滚动',
-        description: '内容同时超出宽高时显示纵横两条滚动条，适合宽表预览。',
         render: () => (
           <ScrollArea className="h-44 w-full max-w-lg rounded-[18px] bg-glaze-n25 p-3">
             <div className="w-[640px] rounded-[12px] bg-glaze-n0 p-3 text-[12px]">
@@ -1180,14 +1163,14 @@ export function Example() {
     hero: {
       render: () => (
         <div className="flex w-full max-w-sm flex-col gap-4">
-          <div className="text-[13px] font-semibold">上方区块</div>
+          <div className="text-[13px] font-semibold">账户设置</div>
           <Separator />
           <div className="flex h-6 items-center gap-3 text-[13px] text-glaze-n700">
-            <span>组件</span>
+            <span>资料</span>
             <Separator orientation="vertical" />
-            <span>卡片</span>
+            <span>安全</span>
             <Separator orientation="vertical" />
-            <span>Demo</span>
+            <span>通知</span>
           </div>
         </div>
       ),
@@ -1196,12 +1179,12 @@ export function Example() {
 export function Example() {
   return (
     <div className="flex flex-col gap-4">
-      <div>上方区块</div>
+      <div>账户设置</div>
       <Separator />
       <div className="flex h-6 items-center gap-3">
-        <span>组件</span>
+        <span>资料</span>
         <Separator orientation="vertical" />
-        <span>卡片</span>
+        <span>安全</span>
       </div>
     </div>
   )
@@ -1210,23 +1193,22 @@ export function Example() {
     examples: [
       {
         id: 'card-sections',
-        title: '卡片分层',
-        description: '在卡片内用水平与垂直 Separator 划分标题、正文与指标栏。',
+        title: '卡片内分隔',
         surface: 'canvas',
         render: () => (
           <Tile tone="white" className="w-full max-w-sm">
             <div className="flex items-center justify-between">
-              <span className="font-glaze-display text-[17px] font-extrabold text-glaze-sky-900">Glaze Registry</span>
-              <HueTag hue="mint" size="xs">v2.0</HueTag>
+              <span className="font-glaze-display text-[17px] font-extrabold text-glaze-sky-900">华东主集群</span>
+              <HueTag hue="mint" size="xs">运行中</HueTag>
             </div>
-            <p className="m-0 mt-1 text-[13px] text-glaze-n700">基于 Base UI 1.9 与 Tailwind v4 的可组合组件库。</p>
+            <p className="m-0 mt-1 text-[13px] text-glaze-n700">cn-sh-01 · Kubernetes 1.31</p>
             <Separator className="my-4" />
             <div className="flex h-5 items-center justify-between text-[12px] font-semibold text-glaze-n600">
-              <span>58 组件</span>
+              <span>14 节点</span>
               <Separator orientation="vertical" />
-              <span>112 卡片</span>
+              <span>326 容器</span>
               <Separator orientation="vertical" />
-              <span>6 Demo</span>
+              <span>可用率 99.98%</span>
             </div>
           </Tile>
         ),
@@ -1236,12 +1218,12 @@ import { Tile } from '@/components/ui/tile'
 export function Example() {
   return (
     <Tile tone="white">
-      <div className="font-bold">Glaze Registry</div>
+      <div className="font-bold">华东主集群</div>
       <Separator className="my-4" />
       <div className="flex h-5 items-center gap-3 text-[12px]">
-        <span>58 组件</span>
+        <span>14 节点</span>
         <Separator orientation="vertical" />
-        <span>112 卡片</span>
+        <span>326 容器</span>
       </div>
     </Tile>
   )
@@ -1250,7 +1232,6 @@ export function Example() {
       {
         id: 'action-bar',
         title: '操作栏分隔',
-        description: '通过 orientation="vertical" 在操作栏的统计项与按钮之间添加垂直分隔线。',
         minHeight: 140,
         render: () => (
           <div className="flex h-10 items-center gap-3 rounded-full bg-glaze-n25 px-4">
@@ -1294,7 +1275,7 @@ export function Example() {
       <Switch checked={rtl} onCheckedChange={setRtl} />
       <DirectionProvider direction={rtl ? 'rtl' : 'ltr'}>
         <div dir={rtl ? 'rtl' : 'ltr'}>
-          <Slider defaultValue={62} label="自适应方向滑块" unit="%" />
+          <Slider defaultValue={62} label="音量" unit="%" />
         </div>
       </DirectionProvider>
     </div>
@@ -1305,7 +1286,7 @@ export function Example() {
       {
         id: 'multi-components-rtl',
         title: 'RTL 适配',
-        description: '切换 direction 后，内部的 Tabs、Input、Progress 同步镜像为 RTL。',
+        description: '除了 direction，外层元素也要设 dir="rtl"。',
         render: () => <DirectionMultiComponentsDemo />,
         code: `import { DirectionProvider } from '@/components/ui/direction-provider'
 import { Input } from '@/components/ui/input'
@@ -1332,19 +1313,18 @@ export function Example() {
       {
         id: 'side-by-side-override',
         title: '方向对比',
-        description: '并排使用两个 DirectionProvider，对比 Slider 在 LTR 与 RTL 下的表现。',
         align: 'start',
         render: () => (
           <div className="grid w-full grid-cols-1 gap-4 sm:grid-cols-2">
             <DirectionProvider direction="ltr">
               <div dir="ltr" className="flex flex-col gap-3 rounded-[18px] bg-glaze-n25 p-4">
-                <span className="text-[12px] font-bold text-glaze-n600">LTR（左向右）</span>
+                <span className="text-[12px] font-bold text-glaze-n600">从左到右</span>
                 <Slider defaultValue={70} label="进度" unit="%" hue="sky" />
               </div>
             </DirectionProvider>
             <DirectionProvider direction="rtl">
               <div dir="rtl" className="flex flex-col gap-3 rounded-[18px] bg-glaze-n25 p-4">
-                <span className="text-[12px] font-bold text-glaze-n600">RTL（右向左）</span>
+                <span className="text-[12px] font-bold text-glaze-n600">从右到左</span>
                 <Slider defaultValue={70} label="التقدم" unit="%" hue="periwinkle" />
               </div>
             </DirectionProvider>
@@ -1376,7 +1356,7 @@ export function Example() {
       render: () => (
         <div className="w-full">
           <Table>
-            <TableCaption>华东 / 亚太核心集群节点实时资源账单（共 3 节点）</TableCaption>
+            <TableCaption>核心集群节点资源用量</TableCaption>
             <TableHeader>
               <TableRow>
                 <TableHead>节点</TableHead>
@@ -1412,7 +1392,7 @@ export function Example() {
             <TableFooter>
               <TableRow>
                 <TableCell colSpan={3}>集群合计</TableCell>
-                <TableCell align="right" className="font-glaze-mono">58% avg</TableCell>
+                <TableCell align="right" className="font-glaze-mono">平均 58%</TableCell>
                 <TableCell align="right" className="font-glaze-mono">90.4 GB</TableCell>
               </TableRow>
             </TableFooter>
@@ -1435,7 +1415,7 @@ import { StatusPill } from '@/components/ui/status-pill'
 export function Example() {
   return (
     <Table>
-      <TableCaption>核心集群节点实时资源账单</TableCaption>
+      <TableCaption>核心集群节点资源用量</TableCaption>
       <TableHeader>
         <TableRow>
           <TableHead>节点</TableHead>
@@ -1464,7 +1444,7 @@ export function Example() {
       <TableFooter>
         <TableRow>
           <TableCell colSpan={3}>集群合计</TableCell>
-          <TableCell align="right" className="font-glaze-mono">58% avg</TableCell>
+          <TableCell align="right" className="font-glaze-mono">平均 58%</TableCell>
           <TableCell align="right" className="font-glaze-mono">90.4 GB</TableCell>
         </TableRow>
       </TableFooter>
@@ -1476,7 +1456,7 @@ export function Example() {
       {
         id: 'density-variants',
         title: '密度切换',
-        description: '在 Table 上设置 density 为 compact、comfortable 或 spacious，统一调整单元格内边距。',
+        description: 'density 可选 compact、comfortable、spacious。',
         align: 'start',
         render: () => <TableDensityDemo />,
         code: `import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table'
@@ -1546,8 +1526,8 @@ export function Example() {
     examples: [
       {
         id: 'compact-embedded',
-        title: '精简嵌入',
-        description: '开启 embedded 去掉外层容器，配合 striped 斑马纹并关闭搜索与分页，适合嵌入卡片或弹窗。',
+        title: '嵌入卡片',
+        description: 'embedded 去掉外层容器；searchable、enablePagination 设为 false 关掉搜索和分页。',
         align: 'start',
         render: () => (
           <div className="w-full">
@@ -1613,7 +1593,7 @@ export function AppShell() {
   return (
     <SidebarProvider>
       <Sidebar variant="floating" collapsible="icon">
-        <SidebarHeader>{/* Workspace Switcher */}</SidebarHeader>
+        <SidebarHeader>{/* 工作区切换 */}</SidebarHeader>
         <SidebarContent>
           <SidebarGroup>
             <SidebarGroupLabel>工作台</SidebarGroupLabel>
@@ -1621,7 +1601,7 @@ export function AppShell() {
               <SidebarMenu>
                 <SidebarMenuItem>
                   <SidebarMenuButton isActive icon={<House size={16} weight="fill" />}>
-                    总览驾驶舱
+                    总览
                   </SidebarMenuButton>
                 </SidebarMenuItem>
                 <SidebarMenuItem>
@@ -1635,12 +1615,12 @@ export function AppShell() {
             </SidebarGroupContent>
           </SidebarGroup>
         </SidebarContent>
-        <SidebarFooter>{/* User Profile Menu */}</SidebarFooter>
+        <SidebarFooter>{/* 当前用户 */}</SidebarFooter>
         <SidebarRail />
       </Sidebar>
       <SidebarInset>
         <header><SidebarTrigger /></header>
-        <main>{/* Dashboard Grid */}</main>
+        <main>{/* 页面内容 */}</main>
       </SidebarInset>
     </SidebarProvider>
   )
@@ -1649,8 +1629,8 @@ export function AppShell() {
     examples: [
       {
         id: 'variants-and-collapsible',
-        title: '变体与收起',
-        description: '通过 variant 切换 floating、sidebar、inset 布局，collapsible 设置收起为图标栏或完全隐藏。',
+        title: '布局与收起',
+        description: 'variant 可选 floating、sidebar、inset；collapsible 可选 icon、offcanvas。',
         align: 'start',
         surface: 'canvas',
         render: () => <SidebarVariantsDemo />,

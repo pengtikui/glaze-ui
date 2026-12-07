@@ -2,8 +2,8 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "incident-log-card",
   "type": "registry:component",
-  "title": "L13 告警事件日志大卡 (IncidentLogCard)",
-  "description": "告警事件日志大卡（L13 · 尺寸 L）— 事件编号 · 影响服务 · 状态",
+  "title": "L13 告警日志 (IncidentLogCard)",
+  "description": "告警日志（L13 · 尺寸 L）— 事件编号 · 影响服务 · 状态",
   "dependencies": [
     "@phosphor-icons/react"
   ],

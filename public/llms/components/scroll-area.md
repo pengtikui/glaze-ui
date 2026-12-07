@@ -1,6 +1,6 @@
-# ScrollArea (自定义滚动区)
+# ScrollArea (滚动区)
 
-> 跨平台一致的细胶囊悬浮滚动条容器，悬停或滚动时柔和显现。
+> 带自定义滚动条的滚动容器。
 
 ## Installation (shadcn CLI)
 

@@ -16,8 +16,8 @@ export interface Props {
 const THEME_SYNC_SCRIPT = `(function(){if(window.__glazeThemeSync)return;window.__glazeThemeSync=1;var apply=function(){${THEME_INIT_SCRIPT}};addEventListener('storage',function(e){if(!e.key||e.key==='${THEME_STORAGE_KEY}')apply()});matchMedia('(prefers-color-scheme: dark)').addEventListener('change',apply)})()`
 
 const {
-  title = 'Glaze UI · Base UI 组件库与 shadcn Registry 文档',
-  description = '基于 Base UI 1.9、Tailwind CSS v4 与 Recharts v3 的无障碍设计系统与 shadcn Registry',
+  title = 'Glaze UI · 柔和、干净的 React 组件库',
+  description = '基于 Base UI、Tailwind CSS v4 与 Recharts 的 React 组件库，用 shadcn CLI 安装',
   clientRouter = true,
 } = Astro.props
 ---

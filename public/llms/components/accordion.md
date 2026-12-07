@@ -1,6 +1,6 @@
-# Accordion (手风琴折叠面板)
+# Accordion (折叠面板)
 
-> 18px 圆角折叠面板组，使用 Base UI --accordion-panel-height 变量驱动平滑高度展开。
+> 一组可以展开收起的面板。
 
 ## Installation (shadcn CLI)
 

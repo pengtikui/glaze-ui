@@ -20,7 +20,7 @@ export function AlertDialog({
   onOpenChange,
   title,
   description,
-  confirmLabel = '确认执行',
+  confirmLabel = '确认',
   cancelLabel = '取消',
   danger = true,
   onConfirm,

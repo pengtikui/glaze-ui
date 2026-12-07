@@ -1,6 +1,6 @@
-# IconTile (图标方砖)
+# IconTile (图标块)
 
-> 用于应用图标与列表前置标识的柔彩圆角方砖，可自动感知父级 Tile 深浅背景。
+> 带圆角底色的图标，用于应用图标和列表项。
 
 ## Installation (shadcn CLI)
 

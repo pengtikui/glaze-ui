@@ -3,7 +3,7 @@
   "name": "fieldset",
   "type": "registry:ui",
   "title": "Fieldset (表单分组)",
-  "description": "将相关表单字段归类到带标题（FieldsetLegend）的 18px 圆角区块内。",
+  "description": "带标题的一组表单字段。",
   "dependencies": [
     "@base-ui/react",
     "cn"

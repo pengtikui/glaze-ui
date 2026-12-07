@@ -208,8 +208,8 @@ function MemberPool({ children }: { children: React.ReactNode }) {
 }
 
 export function ScheduleAssignBlock({
-  title = '值班排班表',
-  subtitle = '把成员拖入班次完成分配，拖回成员池即可撤销',
+  title = '值班表',
+  subtitle,
   members = DEFAULT_MEMBERS,
   days = DEFAULT_DAYS,
   shifts = DEFAULT_SHIFTS,
@@ -241,7 +241,7 @@ export function ScheduleAssignBlock({
       next[slotId] = [members[idx % members.length].id]
     })
     commit(next)
-    toast({ title: '已按轮转规则自动排班', status: 'info' })
+    toast({ title: '已自动排班', status: 'info' })
   }
 
   return (
@@ -249,12 +249,12 @@ export function ScheduleAssignBlock({
       <div className="flex flex-wrap items-end justify-between gap-3">
         <div className="flex flex-col gap-0.5">
           <span className="font-glaze-display text-[18px] font-extrabold text-glaze-sky-900">{title}</span>
-          <span className="text-[12.5px] text-glaze-n600">{subtitle}</span>
+          {subtitle && <span className="text-[12.5px] text-glaze-n600">{subtitle}</span>}
         </div>
         <div className="flex flex-wrap items-center gap-2">
           <StatusPill
             status={staffed === slotIds.length ? 'normal' : 'warning'}
-            label={`已覆盖 ${staffed} / ${slotIds.length} 个班次`}
+            label={`已排 ${staffed}/${slotIds.length} 个班次`}
           />
           <Button size="sm" variant="secondary" onClick={autoFill}>
             <MagicWand size={14} weight="bold" />
@@ -287,7 +287,7 @@ export function ScheduleAssignBlock({
             return
           }
           if (current.length >= slotCapacity) {
-            toast({ title: '该班次已满员', description: `每个班次最多 ${slotCapacity} 人`, status: 'warning' })
+            toast({ title: '班次已满', description: `每班最多 ${slotCapacity} 人`, status: 'warning' })
             return
           }
 
@@ -298,7 +298,7 @@ export function ScheduleAssignBlock({
       >
         <div className="grid grid-cols-1 items-start gap-4 lg:grid-cols-[220px_minmax(0,1fr)]">
           <MemberPool>
-            <span className="px-1 text-[12px] font-semibold text-glaze-n600">成员池（{members.length}）</span>
+            <span className="px-1 text-[12px] font-semibold text-glaze-n600">成员（{members.length}）</span>
             {members.map((member) => (
               <PoolMember key={member.id} member={member} count={countOf(member.id)} />
             ))}

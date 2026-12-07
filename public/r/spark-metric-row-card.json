@@ -2,8 +2,8 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "spark-metric-row-card",
   "type": "registry:component",
-  "title": "W21 三列微柱 KPI 带 (SparkMetricRowCard)",
-  "description": "三列微柱 KPI 带（W21 · 尺寸 W）— 3 组紧凑 KPI + 迷你柱图",
+  "title": "W21 多指标 · 柱图 (SparkMetricRowCard)",
+  "description": "多指标 · 柱图（W21 · 尺寸 W）— 3 组紧凑 KPI + 迷你柱图",
   "registryDependencies": [
     "@glaze/spark-chart",
     "@glaze/style",

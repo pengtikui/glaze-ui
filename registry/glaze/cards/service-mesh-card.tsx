@@ -43,10 +43,10 @@ export interface ServiceMeshCardProps {
  */
 export function ServiceMeshCard({
   title,
-  badge = 'MESH',
+  badge,
   badgeHue = 'periwinkle',
   status = 'normal',
-  statusLabel = '全链路正常',
+  statusLabel = '正常',
   metrics,
   nodes,
   edges,
@@ -61,9 +61,11 @@ export function ServiceMeshCard({
           <h3 className="m-0 font-glaze-display text-[19px] leading-6 font-extrabold text-glaze-n900">
             {title}
           </h3>
-          <HueTag hue={badgeHue} size="xs">
-            {badge}
-          </HueTag>
+          {badge && (
+            <HueTag hue={badgeHue} size="xs">
+              {badge}
+            </HueTag>
+          )}
         </div>
         <StatusPill status={status} size="sm">
           {statusLabel}

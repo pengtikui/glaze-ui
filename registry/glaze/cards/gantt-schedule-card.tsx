@@ -19,7 +19,7 @@ export function GanttScheduleCard({
       </div>
       <div className="flex flex-col gap-3">
         <div className="hidden items-center gap-4 sm:flex">
-          <div className="w-36 shrink-0 text-[11px] font-semibold text-glaze-n500">工作项</div>
+          <div className="w-36 shrink-0 text-[11px] font-semibold text-glaze-n500">任务</div>
           <div
             className="grid flex-1 text-[11px] font-semibold text-glaze-n500"
             style={{ gridTemplateColumns: `repeat(${weeks.length}, minmax(0, 1fr))` }}

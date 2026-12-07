@@ -2,8 +2,8 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "dot-matrix-card",
   "type": "registry:component",
-  "title": "S6 点阵占比卡 (DotMatrixCard)",
-  "description": "点阵占比卡（S6 · 尺寸 S）— 标签 · 24 点阵 · 统计",
+  "title": "S6 点阵占比 (DotMatrixCard)",
+  "description": "点阵占比（S6 · 尺寸 S）— 标签 · 24 点阵 · 统计",
   "registryDependencies": [
     "@glaze/style",
     "@glaze/tile",

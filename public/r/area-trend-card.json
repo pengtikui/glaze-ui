@@ -2,8 +2,8 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "area-trend-card",
   "type": "registry:component",
-  "title": "W1 面积趋势卡 (AreaTrendCard)",
-  "description": "面积趋势卡（W1 · 尺寸 W）— 标题 · 现值 · 面积折线",
+  "title": "W1 面积趋势 (AreaTrendCard)",
+  "description": "面积趋势（W1 · 尺寸 W）— 标题 · 现值 · 面积折线",
   "registryDependencies": [
     "@glaze/area-chart",
     "@glaze/style",

@@ -23,15 +23,15 @@ export type GlazeIconSize = 'sm' | 'md' | 'lg' | 'xl'
 export interface GlazeIconProps
   extends Omit<React.HTMLAttributes<HTMLSpanElement>, 'color' | 'title'> {
   /**
-   * 来自 `kubai-icons-react/duotone`（推荐双色面性）、`kubai-icons-react`（层叠）
+   * 来自 `kubai-icons-react/duotone`（推荐，双色）、`kubai-icons-react`（层叠）
    * 或 `kubai-icons-react/line`（线性）的图标组件，或原始 `KubaiIconData` 对象。
    */
   icon: KubaiIconComponent | KubaiIconData
-  /** Glaze 9 组色相之一 */
+  /** 9 组颜色之一 */
   hue?: Hue
   /** 语义角标配色（覆盖 badgeColor，适用于带 +/-/check/alert 角标的图标） */
   badgeStatus?: Status
-  /** 底托容器样式（严格无描边、无阴影） */
+  /** 底托样式（无描边、无阴影） */
   surface?: GlazeIconSurface
   /** 尺寸预设或自定义像素值（数值表示图标本体尺寸） */
   size?: GlazeIconSize | number
@@ -82,7 +82,7 @@ function resolveColors(hue: Hue, tone: TileTone, surface: GlazeIconSurface) {
   const palette = HUE_PALETTES[hue]
   const theme = TILE_THEMES[tone]
 
-  // 深色聚焦卡上且无底托：用高亮柔和双阶，避免发暗
+  // 深色卡上且无底托：用高亮柔和双阶，避免发暗
   if (theme.dark && surface === 'none') {
     return {
       accent: '#FFFFFF',
@@ -92,7 +92,7 @@ function resolveColors(hue: Hue, tone: TileTone, surface: GlazeIconSurface) {
     }
   }
 
-  // 深色聚焦卡上带底托：微透白柔和底托 + 品牌亮色双阶
+  // 深色卡上带底托：微透白柔和底托 + 品牌亮色双阶
   if (theme.dark) {
     return {
       accent: palette[500],
@@ -125,7 +125,7 @@ function resolveColors(hue: Hue, tone: TileTone, surface: GlazeIconSurface) {
 }
 
 /**
- * Glaze 双色面性与动态展示图标组件（基于 MIT 协议的 Kubai Icons）。
+ * 双色图标与动态图标（基于 MIT 协议的 Kubai Icons）。
  * 与 `@phosphor-icons/react` 分工互补：
  * - Phosphor 负责 14–20px 按钮、表单、表格、菜单等高密度控件功能图标；
  * - GlazeIcon 负责 24–48px 卡片徽标、功能入口、空状态与可交互动态展示图标。

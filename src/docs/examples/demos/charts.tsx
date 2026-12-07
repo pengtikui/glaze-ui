@@ -44,12 +44,12 @@ const PIE_DATA = [
 ]
 
 const RADAR_DATA = [
-  { skill: '性能', current: 92, benchmark: 76 },
-  { skill: '无障碍', current: 96, benchmark: 70 },
-  { skill: '动效', current: 88, benchmark: 72 },
-  { skill: '可维护', current: 94, benchmark: 78 },
-  { skill: '响应式', current: 90, benchmark: 80 },
-  { skill: '文档', current: 95, benchmark: 68 },
+  { skill: '响应速度', current: 92, benchmark: 76 },
+  { skill: '解决率', current: 96, benchmark: 70 },
+  { skill: '满意度', current: 88, benchmark: 72 },
+  { skill: '专业度', current: 94, benchmark: 78 },
+  { skill: '沟通', current: 90, benchmark: 80 },
+  { skill: '合规', current: 95, benchmark: 68 },
 ]
 
 function ChartLegendInteractiveDemo() {
@@ -142,8 +142,8 @@ export function Example() {
     examples: [
       {
         id: 'interactive-legend',
-        title: '交互式图例',
-        description: '为 ChartLegend 传入 hiddenKeys 与 onToggleKey，点击图例切换序列显隐。',
+        title: '图例切换',
+        description: 'hiddenKeys 记录隐藏的序列，图表的 series 按它过滤。',
         align: 'start',
         render: () => <ChartLegendInteractiveDemo />,
         code: `import * as React from 'react'
@@ -173,14 +173,14 @@ export function Example() {
       {
         id: 'dark-tile-context',
         title: '深色卡片',
-        description: '置于 tone="sky-dark" 的 Tile 内时，图表网格、坐标轴与图例自动适配深色。',
+        description: '放在深色 Tile 里，图表自动用深色配色，不用传 tone。',
         align: 'start',
         surface: 'canvas',
         render: () => (
           <Tile tone="sky-dark" className="w-full">
             <div className="mb-3 flex items-baseline justify-between">
-              <span className="font-glaze-display text-[17px] font-extrabold">深色卡片自适应图表</span>
-              <span className="text-[12px] opacity-75">tone=&quot;sky-dark&quot;</span>
+              <span className="font-glaze-display text-[17px] font-extrabold">流量趋势</span>
+              <span className="text-[12px] opacity-75">近 6 个月</span>
             </div>
             <AreaChart
               data={TRAFFIC_DATA}
@@ -254,7 +254,6 @@ export function Example() {
       {
         id: 'stacked-area',
         title: '堆叠面积图',
-        description: '开启 stacked 堆叠多条序列，showYAxis 显示 Y 轴刻度。',
         align: 'start',
         render: () => (
           <AreaChart
@@ -293,7 +292,6 @@ export function Example() {
       {
         id: 'curve-and-reference',
         title: '折线与参考线',
-        description: '通过 curve="linear" 与 showDots 绘制带数据点的折线，referenceLine 标注阈值。',
         align: 'start',
         render: () => (
           <AreaChart
@@ -356,7 +354,6 @@ export function Example() {
       {
         id: 'multi-dashed',
         title: '虚线序列',
-        description: '在 series 项上设置 dashed 绘制虚线目标线，showDots 为实测线显示数据点。',
         align: 'start',
         render: () => (
           <LineChart
@@ -366,8 +363,8 @@ export function Example() {
             showYAxis
             showLegend
             series={[
-              { dataKey: 'p95', label: '实际 P95 延迟', hue: 'periwinkle', unit: 'ms', showDots: true },
-              { dataKey: 'target', label: 'SLA 目标值', hue: 'coral', unit: 'ms', dashed: true },
+              { dataKey: 'p95', label: 'P95 延迟', hue: 'periwinkle', unit: 'ms', showDots: true },
+              { dataKey: 'target', label: 'SLA 目标', hue: 'coral', unit: 'ms', dashed: true },
             ]}
           />
         ),
@@ -381,8 +378,8 @@ export function Example() {
       showYAxis
       showLegend
       series={[
-        { dataKey: 'p95', label: '实际延迟', hue: 'periwinkle', unit: 'ms', showDots: true },
-        { dataKey: 'target', label: '目标基线', hue: 'coral', unit: 'ms', dashed: true },
+        { dataKey: 'p95', label: 'P95 延迟', hue: 'periwinkle', unit: 'ms', showDots: true },
+        { dataKey: 'target', label: 'SLA 目标', hue: 'coral', unit: 'ms', dashed: true },
       ]}
     />
   )
@@ -391,7 +388,6 @@ export function Example() {
       {
         id: 'step-curve-dark',
         title: '阶梯折线',
-        description: '通过 curve="stepAfter" 绘制阶梯折线，tone="sky-dark" 适配深色背景。',
         align: 'start',
         surface: 'dark',
         render: () => (
@@ -458,7 +454,6 @@ export function Example() {
       {
         id: 'stacked-bars',
         title: '堆叠柱状图',
-        description: '开启 stacked 将多条序列堆叠为一根柱子，便于比较总量。',
         align: 'start',
         render: () => (
           <BarChart
@@ -496,8 +491,7 @@ export function Example() {
       },
       {
         id: 'horizontal-highlight',
-        title: '水平条形图',
-        description: '通过 orientation="horizontal" 横向排布条形，highlightIndex={0} 高亮首项。',
+        title: '横向条形图',
         align: 'start',
         render: () => (
           <BarChart
@@ -559,8 +553,7 @@ export function Example() {
     examples: [
       {
         id: 'legend-and-format',
-        title: '图例与格式化',
-        description: '开启 showLegend 显示图例，valueFormatter 自定义数值格式。',
+        title: '图例与数值格式',
         align: 'start',
         render: () => (
           <DonutChart
@@ -592,8 +585,7 @@ export function Example() {
       },
       {
         id: 'dark-donut',
-        title: '深色主题',
-        description: '通过 tone="sky-dark" 让中心数值与图例适配深色背景。',
+        title: '深色背景',
         align: 'start',
         surface: 'dark',
         render: () => (
@@ -625,8 +617,8 @@ export function Example() {
           showLegend
           data={RADAR_DATA}
           series={[
-            { dataKey: 'current', label: 'Glaze v2', hue: 'periwinkle' },
-            { dataKey: 'benchmark', label: '行业基线', hue: 'aqua' },
+            { dataKey: 'current', label: '本季度', hue: 'periwinkle' },
+            { dataKey: 'benchmark', label: '上季度', hue: 'aqua' },
           ]}
         />
       ),
@@ -637,10 +629,10 @@ export function Example() {
     <RadarChart
       angleKey="skill"
       showLegend
-      data={[{ skill: '性能', current: 92, benchmark: 76 }]}
+      data={[{ skill: '响应速度', current: 92, benchmark: 76 }]}
       series={[
-        { dataKey: 'current', label: 'Glaze v2', hue: 'periwinkle' },
-        { dataKey: 'benchmark', label: '行业基线', hue: 'aqua' },
+        { dataKey: 'current', label: '本季度', hue: 'periwinkle' },
+        { dataKey: 'benchmark', label: '上季度', hue: 'aqua' },
       ]}
     />
   )
@@ -650,7 +642,6 @@ export function Example() {
       {
         id: 'circle-grid',
         title: '圆形网格',
-        description: '通过 gridType="circle" 切换为同心圆网格，showRadiusAxis 显示径向刻度。',
         align: 'start',
         render: () => (
           <RadarChart
@@ -678,8 +669,7 @@ export function Example() {
       },
       {
         id: 'dark-radar',
-        title: '深色主题',
-        description: '通过 tone="sky-dark" 让网格线与维度标签适配深色背景。',
+        title: '深色背景',
         align: 'start',
         surface: 'dark',
         render: () => (
@@ -690,8 +680,8 @@ export function Example() {
             showLegend
             data={RADAR_DATA}
             series={[
-              { dataKey: 'current', label: 'Glaze v2', hue: 'mint' },
-              { dataKey: 'benchmark', label: '行业基线', hue: 'sky' },
+              { dataKey: 'current', label: '本季度', hue: 'mint' },
+              { dataKey: 'benchmark', label: '上季度', hue: 'sky' },
             ]}
           />
         ),
@@ -704,7 +694,7 @@ export function Example() {
       angleKey="skill"
       showLegend
       data={data}
-      series={[{ dataKey: 'current', label: 'Glaze v2', hue: 'mint' }]}
+      series={[{ dataKey: 'current', label: '本季度', hue: 'mint' }]}
     />
   )
 }`,
@@ -740,7 +730,7 @@ export function Example() {
       {
         id: 'gauge-variants',
         title: '仪表盘形态',
-        description: 'GaugeChart 通过 variant 提供 semicircle 半圆仪表与 ring 整圆进度环两种形态。',
+        description: 'variant 可选 semicircle（半圆）、ring（整圆）。',
         align: 'start',
         render: () => (
           <div className="grid w-full grid-cols-1 gap-4 sm:grid-cols-3">
@@ -763,8 +753,7 @@ export function Example() {
       },
       {
         id: 'dark-radial',
-        title: '深色主题',
-        description: 'RadialChart 结合 tone="sky-dark" 与 showLegend，在深色背景展示同心圆环与图例。',
+        title: '深色背景',
         align: 'start',
         surface: 'dark',
         render: () => (
@@ -775,9 +764,9 @@ export function Example() {
             centerLabel="季度 OKR"
             showLegend
             data={[
-              { name: '性能达标', value: 96, hue: 'mint' },
-              { name: '文档覆盖', value: 92, hue: 'sky' },
-              { name: '组件验收', value: 85, hue: 'peach' },
+              { name: '营收', value: 96, hue: 'mint' },
+              { name: '新客户', value: 92, hue: 'sky' },
+              { name: '续约率', value: 85, hue: 'peach' },
             ]}
           />
         ),
@@ -791,8 +780,8 @@ export function Example() {
       centerLabel="季度 OKR"
       showLegend
       data={[
-        { name: '性能达标', value: 96, hue: 'mint' },
-        { name: '文档覆盖', value: 92, hue: 'sky' },
+        { name: '营收', value: 96, hue: 'mint' },
+        { name: '新客户', value: 92, hue: 'sky' },
       ]}
     />
   )
@@ -853,7 +842,7 @@ export function Example() {
       {
         id: '2d-correlation',
         title: '二维散点',
-        description: '省略 zKey 时所有散点大小一致，用于展示两个变量的相关性。',
+        description: '不传 zKey，所有点一样大。',
         align: 'start',
         render: () => (
           <ScatterChart
@@ -906,8 +895,7 @@ export function Example() {
       },
       {
         id: 'dark-scatter',
-        title: '深色主题',
-        description: '通过 tone="sky-dark" 在深色背景上呈现散点分布。',
+        title: '深色背景',
         align: 'start',
         surface: 'dark',
         render: () => (
@@ -994,7 +982,7 @@ export function Example() {
       {
         id: 'stacked-bar-area-line',
         title: '多类型组合',
-        description: 'series 以 type 混用 bar、line、area，stackId 堆叠柱状序列，dashed 绘制虚线。',
+        description: 'stackId 相同的柱子堆在一起；yAxisId 设为 right 的序列用右轴。',
         align: 'start',
         render: () => (
           <ComposedChart
@@ -1029,8 +1017,7 @@ export function Example() {
       },
       {
         id: 'dark-composed',
-        title: '深色主题',
-        description: '通过 tone="sky-dark" 让双 Y 轴与图例适配深色背景。',
+        title: '深色背景',
         align: 'start',
         surface: 'dark',
         render: () => (
@@ -1070,15 +1057,15 @@ export function Example() {
       render: () => (
         <div className="grid w-full max-w-lg grid-cols-3 gap-4">
           <div className="rounded-[16px] bg-glaze-sky-50 p-3">
-            <span className="text-[11px] font-semibold text-glaze-sky-700">Area</span>
+            <span className="text-[11px] font-semibold text-glaze-sky-700">面积</span>
             <SparkChart data={[24, 32, 29, 44, 52, 66]} variant="area" hue="sky" height={48} />
           </div>
           <div className="rounded-[16px] bg-glaze-mint-50 p-3">
-            <span className="text-[11px] font-semibold text-glaze-mint-700">Line</span>
+            <span className="text-[11px] font-semibold text-glaze-mint-700">折线</span>
             <SparkChart data={[18, 22, 19, 30, 28, 42]} variant="line" hue="mint" height={48} />
           </div>
           <div className="rounded-[16px] bg-glaze-periwinkle-50 p-3">
-            <span className="text-[11px] font-semibold text-glaze-periwinkle-700">Bar</span>
+            <span className="text-[11px] font-semibold text-glaze-periwinkle-700">柱状</span>
             <SparkChart data={[12, 28, 19, 36, 24, 44]} variant="bar" hue="periwinkle" height={48} />
           </div>
         </div>
@@ -1099,7 +1086,6 @@ export function Example() {
       {
         id: 'inside-metric-tiles',
         title: '指标卡片',
-        description: '将 area、line、bar 三种 SparkChart 嵌入白色、柔彩与深色 Tile 指标卡。',
         align: 'start',
         surface: 'canvas',
         render: () => (
@@ -1137,15 +1123,15 @@ export function Example() {
       {
         id: 'curve-and-highlight',
         title: '末项高亮',
-        description: '对比 highlightLast 开启与关闭时柱状迷你图的末项高亮效果。',
+        description: 'highlightLast 默认开启，传 false 关闭。',
         render: () => (
           <div className="grid w-full max-w-lg grid-cols-1 gap-4 sm:grid-cols-2">
             <div className="flex flex-col gap-1 rounded-[16px] bg-glaze-n25 p-3.5">
-              <span className="text-[12px] font-semibold text-glaze-n700">highlightLast=true（默认）</span>
+              <span className="text-[12px] font-semibold text-glaze-n700">高亮末项</span>
               <SparkChart data={[14, 22, 18, 29, 25, 42]} variant="bar" hue="coral" highlightLast height={48} />
             </div>
             <div className="flex flex-col gap-1 rounded-[16px] bg-glaze-n25 p-3.5">
-              <span className="text-[12px] font-semibold text-glaze-n700">highlightLast=false 等权柱条</span>
+              <span className="text-[12px] font-semibold text-glaze-n700">不高亮</span>
               <SparkChart data={[14, 22, 18, 29, 25, 42]} variant="bar" hue="aqua" highlightLast={false} height={48} />
             </div>
           </div>

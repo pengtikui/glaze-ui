@@ -51,6 +51,12 @@
 - Add `typeset-inherit` on pastel / deep Tiles and chat bubbles so every ink follows the surrounding text colour. Opt a subtree out with `not-typeset` or `data-not-typeset`; wrap wide tables in `<div class="typeset-scroll">`.
 - Rules live in `@layer components` with zero specificity, so utilities always win; spacing is `margin-block-start` only (safe while streaming). Typeset sets no max-width — size the container (e.g. `max-w-[68ch]`).
 
+## Copy Rules (UI text you write with Glaze)
+- Do not explain the UI in the UI. No subtitle under a heading that says what the section is, what it supports, or how to operate it ("支持…", "可…", "拖拽…调整…"). Affordances (drag handles, segmented controls, placeholders, empty states) carry that.
+- Subtitles and descriptions hold data or state only ("5 人 · 2 位管理员", "2 秒前保存"). No data → no subtitle; leave optional `subtitle` / `description` props unset.
+- Use the plain everyday word, never an invented or literally translated term: 卡片 (not 瓷砖 / 格子), 字号、行高、间距 (not 节奏), 颜色 (not 色相), 通知 (not 3D 堆叠通知). Names are short nouns; buttons are 2–4 character actions ("登录", not "立即登录"); no mixed "管理员 Admin".
+- No self-praise or implementation trivia in user-facing text ("纯 CSS", "GPU 合成", "企业级", "开箱即用"). Sample data should look like a real product, not be about the component library itself.
+
 ## Motion Rules (CSS-First, GPU-Composited)
 - NEVER use `backdrop-blur` on modal/drawer backdrops.
 - `PRESS_SCALE` (`0.97`) is ONLY for standalone compact actions (`Button`, `Toggle`, `Checkbox`, `Radio`, `ToolbarButton`). NEVER scale popup triggers, `Select`, `Tabs`, `Switch`, or `Tile`.

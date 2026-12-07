@@ -2,8 +2,8 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "social-platform-row-card",
   "type": "registry:component",
-  "title": "W34 多平台粉丝矩阵横卡 (SocialPlatformRowCard)",
-  "description": "多平台粉丝矩阵横卡（W34 · 尺寸 W）— 全网总粉 · 4 平台粉丝数与增速快捷矩阵",
+  "title": "W34 多平台粉丝 (SocialPlatformRowCard)",
+  "description": "多平台粉丝（W34 · 尺寸 W）— 全网总粉 · 4 平台粉丝数与增速快捷矩阵",
   "registryDependencies": [
     "@glaze/social",
     "@glaze/style",

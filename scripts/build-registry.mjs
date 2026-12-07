@@ -465,7 +465,7 @@ addRegistryItem(
     type: 'registry:style',
     title: 'Glaze Design System Style',
     description:
-      'Glaze 核心样式表、Tailwind v4 主题变量、亮色 / 暗色（.dark）双主题色板、4 列 dense 栅格与纯 CSS GPU 合成弹窗/抽屉/3D 堆叠 Toast 动效。',
+      '基础样式：颜色变量（浅色 / 暗色）、Tailwind v4 主题、4 列栅格和浮层动效。',
     dependencies: ['cn', '@phosphor-icons/react'],
     registryDependencies: [depRef('tokens'), depRef('motion')],
     categories: ['core'],
@@ -484,7 +484,7 @@ addRegistryItem(
     type: 'registry:item',
     title: 'Glaze Typeset',
     description:
-      '面向渲染后 Markdown、CMS 富文本与流式 AI 输出的排版样式表：.typeset 容器 + docs / chat / reading / compact 预设，三个变量控制字号、行高与段落节奏，零优先级选择器、not-typeset 排除与流式稳定。',
+      '给 Markdown、富文本和 AI 回答用的排版样式：外层加 .typeset 即可，另有 docs / chat / reading / compact 四个预设。',
     registryDependencies: [depRef('style')],
     categories: ['core'],
     files: [{ path: typesetCssPath, type: 'registry:file', target: 'src/styles/typeset.css' }],
@@ -499,7 +499,7 @@ addRegistryItem(
     name: 'tokens',
     type: 'registry:lib',
     title: 'Glaze Design Tokens',
-    description: '9 组柔彩色相 × 6 阶、4 组深色聚焦卡、11 级中性色、5 种语义状态与 DataViz 色板。',
+    description: '颜色与设计变量：9 种柔彩色 × 6 级深浅、4 种深色卡片、中性色、5 种状态色和图表配色。',
     categories: ['core'],
     files: [{ path: tokensPath, type: 'registry:lib', target: 'lib/tokens.ts' }],
   },
@@ -513,7 +513,7 @@ addRegistryItem(
     name: 'motion',
     type: 'registry:lib',
     title: 'Glaze Motion & Surface Presets',
-    description: '分级动效时长与缓动、PopupTriggerScope 防锚点抖动上下文、PRESS_CLASS 与统一表面预设。',
+    description: '动效时长与缓动曲线、PRESS_CLASS 按压效果和浮层触发器上下文。',
     dependencies: ['motion'],
     categories: ['core'],
     files: [{ path: motionPath, type: 'registry:lib', target: 'lib/motion.ts' }],
@@ -529,7 +529,7 @@ addRegistryItem(
     type: 'registry:lib',
     title: 'Glaze Theme Controller',
     description:
-      '亮色 / 暗色 / 跟随系统主题控制器：useTheme Hook、首屏防闪烁内联脚本 THEME_INIT_SCRIPT 与跨标签页同步，纯 CSS 变量切换、零重渲染。',
+      '浅色 / 暗色 / 跟随系统的主题控制：useTheme、防闪烁脚本 THEME_INIT_SCRIPT 和跨标签页同步。',
     registryDependencies: [depRef('style')],
     categories: ['core'],
     files: [{ path: themeLibPath, type: 'registry:lib', target: 'lib/theme.ts' }],
@@ -544,7 +544,7 @@ addRegistryItem(
     name: 'topology',
     type: 'registry:lib',
     title: 'Glaze Topology Data, ELK Layout & Trace Utils',
-    description: '网络与云架构拓扑通用数据模型、上下游链路追踪、级联故障影响推演与基于 elkjs (Eclipse Layout Kernel) 的分组自动布局。',
+    description: '拓扑图的数据模型、上下游追踪、故障影响计算和基于 elkjs 的自动布局。',
     dependencies: ['@xyflow/react', 'elkjs'],
     registryDependencies: [depRef('tokens')],
     categories: ['topology'],
@@ -560,7 +560,7 @@ addRegistryItem(
     name: 'social-icons',
     type: 'registry:lib',
     title: 'Glaze Official Simple Icons SVG Paths',
-    description: '从 simple-icons 同步保存的 70 个官方社交、设计、开发与影音平台 SVG 路径与官方品牌色数据。',
+    description: '70 个社交、设计、开发和影音平台的官方图标路径与品牌色（来自 simple-icons）。',
     categories: ['social'],
     files: [{ path: socialIconsLibPath, type: 'registry:lib', target: 'lib/social-icons.ts' }],
   },
@@ -574,7 +574,7 @@ addRegistryItem(
     name: 'social',
     type: 'registry:lib',
     title: 'Glaze Social Platforms Registry',
-    description: '覆盖 86 个国内外主流社交、内容、开源、设计与音视频平台的官方 Simple Icons 品牌徽章与元数据预设库。',
+    description: '86 个社交、内容、开源、设计和音视频平台的图标与预设数据。',
     dependencies: ['cn', '@phosphor-icons/react'],
     registryDependencies: [depRef('tokens'), depRef('social-icons')],
     categories: ['social'],
@@ -1012,6 +1012,12 @@ const foundationsMd = `# Glaze Design Foundations & Strict Rules for AI Agents
 - Presets only reassign variables: \`typeset-docs\` (docs pages), \`typeset-chat\` (chat bubbles / streamed answers), \`typeset-reading\` (long-form), \`typeset-compact\` (cards, popovers). Tune with \`--typeset-size\`, \`--typeset-leading\`, \`--typeset-flow\` (also \`--typeset-font-body|heading|mono\`, \`--typeset-h1..h4\`, \`--typeset-ink\`, \`--typeset-link\`).
 - Add \`typeset-inherit\` on pastel / deep Tiles and chat bubbles so every ink follows the surrounding text colour. Opt a subtree out with \`not-typeset\` or \`data-not-typeset\`; wrap wide tables in \`<div class="typeset-scroll">\`.
 - Rules live in \`@layer components\` with zero specificity, so utilities always win; spacing is \`margin-block-start\` only (safe while streaming). Typeset sets no max-width — size the container (e.g. \`max-w-[68ch]\`).
+
+## Copy Rules (UI text you write with Glaze)
+- Do not explain the UI in the UI. No subtitle under a heading that says what the section is, what it supports, or how to operate it ("支持…", "可…", "拖拽…调整…"). Affordances (drag handles, segmented controls, placeholders, empty states) carry that.
+- Subtitles and descriptions hold data or state only ("5 人 · 2 位管理员", "2 秒前保存"). No data → no subtitle; leave optional \`subtitle\` / \`description\` props unset.
+- Use the plain everyday word, never an invented or literally translated term: 卡片 (not 瓷砖 / 格子), 字号、行高、间距 (not 节奏), 颜色 (not 色相), 通知 (not 3D 堆叠通知). Names are short nouns; buttons are 2–4 character actions ("登录", not "立即登录"); no mixed "管理员 Admin".
+- No self-praise or implementation trivia in user-facing text ("纯 CSS", "GPU 合成", "企业级", "开箱即用"). Sample data should look like a real product, not be about the component library itself.
 
 ## Motion Rules (CSS-First, GPU-Composited)
 - NEVER use \`backdrop-blur\` on modal/drawer backdrops.

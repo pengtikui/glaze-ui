@@ -204,7 +204,7 @@ function buildSeries(instrument: TradingInstrument): InstrumentSeries {
 
 export function StockTradingBlock({
   title = '股票交易台',
-  subtitle = '在自选列表中切换标的，K 线、盘口与下单面板同步联动',
+  subtitle,
   groups = DEFAULT_GROUPS,
   instruments = DEFAULT_INSTRUMENTS,
   defaultSymbol,
@@ -298,7 +298,7 @@ export function StockTradingBlock({
       <div className="flex flex-wrap items-end justify-between gap-3">
         <div className="flex flex-col gap-0.5">
           <span className="font-glaze-display text-[18px] font-extrabold text-glaze-sky-900">{title}</span>
-          <span className="text-[12.5px] text-glaze-n600">{subtitle}</span>
+          {subtitle && <span className="text-[12.5px] text-glaze-n600">{subtitle}</span>}
         </div>
         <div className="flex flex-wrap items-center gap-2">
           <StatusPill status="normal" label="沪深 · 交易中" />

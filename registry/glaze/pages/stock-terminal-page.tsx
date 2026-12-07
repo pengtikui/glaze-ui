@@ -109,13 +109,13 @@ export function StockTerminalPage() {
   const openSymbol = (next: string) => {
     const target = STOCK_MAP.get(next)
     if (!target) {
-      toast({ title: `${next} 暂未开通交易`, description: '当前账户仅支持沪深 A 股', status: 'warning' })
+      toast({ title: `${next} 暂不能交易`, description: '仅支持沪深 A 股', status: 'warning' })
       return
     }
     setSymbol(next)
     if (view !== 'trade') {
       setView('trade')
-      toast({ title: `已切换至 ${target.name}`, description: `${target.symbol} · ${target.sector}`, status: 'info' })
+      toast({ title: `已切换到 ${target.name}`, description: `${target.symbol} · ${target.sector}`, status: 'info' })
     }
   }
 
@@ -127,7 +127,7 @@ export function StockTerminalPage() {
       openSymbol(match.symbol)
       setQuery('')
     } else {
-      toast({ title: '未找到匹配的标的', description: `「${keyword}」不在可交易列表中`, status: 'warning' })
+      toast({ title: `未找到「${keyword}」`, status: 'warning' })
     }
   }
 
@@ -135,17 +135,9 @@ export function StockTerminalPage() {
     <div className="min-h-screen bg-glaze-canvas text-glaze-n900">
       <div className="mx-auto flex max-w-[1380px] flex-col gap-6 px-4 py-8 sm:px-6">
         <header className="flex flex-wrap items-end justify-between gap-4">
-          <div className="flex flex-col gap-1">
-            <span className="text-[12px] font-semibold tracking-[0.06em] text-glaze-n600">
-              PAGE 18 · TRADE.DESK · 股票交易终端
-            </span>
-            <h1 className="m-0 font-glaze-display text-[32px] leading-10 font-extrabold tracking-[-0.02em] text-glaze-sky-900">
-              Glaze 证券交易终端
-            </h1>
-            <p className="m-0 text-[14px] text-glaze-n700">
-              行情、盘口、下单与选股集中在一个工作台，点击任意标的即可进入交易
-            </p>
-          </div>
+          <h1 className="m-0 font-glaze-display text-[32px] leading-10 font-extrabold tracking-[-0.02em] text-glaze-sky-900">
+            Glaze 证券
+          </h1>
 
           <div className="flex flex-wrap items-center gap-3">
             <form
@@ -160,7 +152,7 @@ export function StockTerminalPage() {
                 inputSize="sm"
                 value={query}
                 onChange={(event) => setQuery(event.target.value)}
-                placeholder="输入代码或名称后回车"
+                placeholder="代码或名称"
                 aria-label="搜索标的"
                 leadingIcon={<MagnifyingGlass size={15} weight="bold" />}
               />
@@ -222,15 +214,12 @@ export function StockTerminalPage() {
         {view === 'screener' && (
           <div className="flex flex-col gap-4">
             <div className="flex flex-wrap items-end justify-between gap-3">
-              <div className="flex flex-col gap-0.5">
-                <span className="font-glaze-display text-[18px] font-extrabold text-glaze-sky-900">条件选股</span>
-                <span className="text-[12.5px] text-glaze-n600">按板块筛选并排序，点击任意一行进入该标的的交易视图</span>
-              </div>
+              <span className="font-glaze-display text-[18px] font-extrabold text-glaze-sky-900">选股</span>
               <div className="flex flex-wrap items-center gap-2">
                 <HueTag hue="periwinkle" size="sm">
                   沪深 A 股
                 </HueTag>
-                <StatusPill status="info" label={`共 ${SCREENER_STOCKS.length} 只标的`} />
+                <StatusPill status="info" label={`共 ${SCREENER_STOCKS.length} 只`} />
               </div>
             </div>
             <StockScreenerCard
@@ -243,7 +232,7 @@ export function StockTerminalPage() {
         )}
 
         <p className="m-0 text-center text-[12px] text-glaze-n500">
-          页面数据均为演示用途的模拟行情，不构成任何投资建议
+          模拟行情，不构成投资建议
         </p>
       </div>
     </div>

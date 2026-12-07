@@ -1,19 +1,19 @@
 ---
-title: Registry 发布
-navLabel: Registry 发布
-description: 编译 284 项静态 Registry JSON，支持 GitHub Raw 与自托管部署。
+title: 自托管
+navLabel: 自托管
+description: 把 Registry 构建成静态文件，放到自己的域名下。
 order: 5
 ---
 
 ## 构建产物
 
-执行 `pnpm run build:registry` 生成以下静态文件：
+`pnpm run build:registry` 会生成：
 
-- `registry.json` 与 `public/r/registry.json`：根索引清单
-- `public/r/<name>.json`：284 项独立 JSON（8 核心样式与预设库 + 84 组件 + 156 卡片 + 17 Blocks + 19 页面）
-- `public/llms.txt`、`public/llms-full.txt` 与 `public/llms/*.md`：AI 检索索引
+- `registry.json` 与 `public/r/registry.json`：总清单
+- `public/r/<name>.json`：每个条目一个文件，共 284 个（8 个样式与工具库 + 84 组件 + 156 卡片 + 17 区块 + 19 页面）
+- `public/llms.txt`、`public/llms-full.txt` 与 `public/llms/*.md`：给 AI 读的文档
 
-## 默认分发（GitHub Raw）
+## 默认地址（GitHub Raw）
 
 ```json
 {
@@ -23,26 +23,26 @@ order: 5
 }
 ```
 
-## 自托管域名
+## 用自己的域名
 
 ```bash
-# 命名空间模式（推荐）
+# 推荐：使用方在 components.json 里配置 @glaze
 REGISTRY_BASE_URL=https://ui.your-company.com pnpm run build
 
-# 直链模式（无需配置 components.json）
+# 或者：依赖写成完整 URL，使用方不用配置 components.json
 REGISTRY_BASE_URL=https://ui.your-company.com REGISTRY_DEP_MODE=url pnpm run build
 ```
 
-直链模式安装示例：
+第二种方式下这样安装：
 
 ```bash
 npx shadcn@latest add https://ui.your-company.com/r/button.json
 ```
 
-## 部署要点
+## 部署
 
-`pnpm run build` 将文档站与所有独立预览路由（`/view/{cards,blocks,pages}/*`）预渲染为静态产物至 `dist/client/`：
+`pnpm run build` 把文档站和所有预览页输出成静态文件，放在 `dist/client/`。部署时注意：
 
-1. `/r/*.json` 需返回 `application/json` 并允许跨域。
-2. `/llms.txt`、`/llms-full.txt` 与 `/llms/**/*.md` 保持静态可访问。
-3. 根目录已包含 `wrangler.jsonc` 与 `@astrojs/cloudflare` 适配器配置，`pnpm run deploy` 即可部署至 Cloudflare Workers；推送到 `main` 时由 Cloudflare Workers Builds（在 Cloudflare 控制台把 Worker 连接到 Git 仓库）自动构建并部署，无需 CI 工作流或 API Token。
+1. `/r/*.json` 要返回 `application/json` 并允许跨域。
+2. `/llms.txt`、`/llms-full.txt` 与 `/llms/**/*.md` 要能直接访问。
+3. 仓库已配好 Cloudflare Workers：`pnpm run deploy` 手动部署；在 Cloudflare 控制台把 Worker 连到 Git 仓库后，推送 `main` 会自动部署。

@@ -2,8 +2,8 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "file-list-card",
   "type": "registry:component",
-  "title": "T6 最近文件列表 (FileListCard)",
-  "description": "最近文件列表（T6 · 尺寸 T）— 文件类型图标 · 体积时间",
+  "title": "T6 最近文件 (FileListCard)",
+  "description": "最近文件（T6 · 尺寸 T）— 文件类型图标 · 体积时间",
   "dependencies": [
     "@phosphor-icons/react"
   ],

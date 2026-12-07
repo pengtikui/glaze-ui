@@ -2,8 +2,8 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "portfolio-summary-card",
   "type": "registry:component",
-  "title": "W40 投资组合总览卡 (PortfolioSummaryCard)",
-  "description": "投资组合总览卡（W40 · 尺寸 W）— 总资产大字 · 盈亏胶囊 + 收益率 · 周期分段切换 · 净值面积图",
+  "title": "W40 投资组合 (PortfolioSummaryCard)",
+  "description": "投资组合（W40 · 尺寸 W）— 总资产大字 · 盈亏胶囊 + 收益率 · 周期分段切换 · 净值面积图",
   "registryDependencies": [
     "@glaze/segmented-control",
     "@glaze/spark-chart",

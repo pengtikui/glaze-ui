@@ -1,6 +1,6 @@
-# PreviewCard (悬停预览卡)
+# PreviewCard (悬停预览)
 
-> 悬停链接或实体标识时展示的富媒体摘要卡片，内置防误触延迟与平滑进退场。
+> 鼠标悬停在链接上时显示的预览卡片。
 
 ## Installation (shadcn CLI)
 

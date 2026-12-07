@@ -3,7 +3,7 @@
   "name": "social-icons",
   "type": "registry:lib",
   "title": "Glaze Official Simple Icons SVG Paths",
-  "description": "从 simple-icons 同步保存的 70 个官方社交、设计、开发与影音平台 SVG 路径与官方品牌色数据。",
+  "description": "70 个社交、设计、开发和影音平台的官方图标路径与品牌色（来自 simple-icons）。",
   "categories": [
     "social"
   ],

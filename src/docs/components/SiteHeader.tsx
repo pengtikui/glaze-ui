@@ -19,7 +19,7 @@ const TOP_NAV = [
   { label: '组件', to: '/docs/components', match: (p: string) => p.startsWith('/docs/components') },
   { label: '图标', to: '/icons', match: (p: string) => p.startsWith('/icons') },
   { label: '卡片', to: '/cards', match: (p: string) => p.startsWith('/cards') },
-  { label: 'Blocks', to: '/blocks', match: (p: string) => p.startsWith('/blocks') },
+  { label: '区块', to: '/blocks', match: (p: string) => p.startsWith('/blocks') },
   { label: '页面', to: '/pages', match: (p: string) => p.startsWith('/pages') },
   { label: 'AI Agent', to: '/docs/ai-agent', match: (p: string) => p === '/docs/ai-agent' },
 ]
@@ -90,7 +90,7 @@ export function SiteHeader({ onOpenMobileMenu, showMobileMenuButton = false }: S
               <button
                 type="button"
                 onClick={onOpenMobileMenu}
-                aria-label="打开文档导航"
+                aria-label="打开导航"
                 className={cn(
                   'inline-flex h-9 w-9 cursor-pointer items-center justify-center rounded-full bg-glaze-n0 text-glaze-n900 transition-colors hover:bg-glaze-n100 lg:hidden',
                   PRESS_CLASS,
@@ -147,7 +147,7 @@ export function SiteHeader({ onOpenMobileMenu, showMobileMenuButton = false }: S
               className="inline-flex h-9.5 cursor-pointer items-center gap-2 rounded-full bg-glaze-n0 px-3.5 text-[13px] font-medium text-glaze-n600 transition-colors hover:bg-glaze-n100/80 hover:text-glaze-n900"
             >
               <MagnifyingGlass size={15} weight="bold" />
-              <span className="hidden lg:inline">搜索组件...</span>
+              <span className="hidden lg:inline">搜索</span>
               <span className="lg:hidden">搜索</span>
               <kbd className="hidden rounded-full bg-glaze-canvas px-2 py-0.5 font-glaze-mono text-[10.5px] font-bold text-glaze-n700 sm:inline">
                 ⌘K
@@ -174,7 +174,7 @@ export function SiteHeader({ onOpenMobileMenu, showMobileMenuButton = false }: S
               href="/llms.txt"
               target="_blank"
               rel="noopener noreferrer"
-              title="打开机器可读 llms.txt 索引"
+              title="给 AI 读的文档目录"
               className={cn(
                 'hidden h-9.5 items-center gap-1.5 rounded-full bg-glaze-periwinkle-100 px-3.5 text-[12px] font-bold text-glaze-periwinkle-900 no-underline transition-colors hover:brightness-95 sm:inline-flex',
                 PRESS_CLASS,

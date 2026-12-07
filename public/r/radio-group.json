@@ -3,7 +3,7 @@
   "name": "radio-group",
   "type": "registry:ui",
   "title": "RadioGroup (单选框组)",
-  "description": "支持方向键漫游焦点的无障碍单选组容器。",
+  "description": "一组单选项。",
   "dependencies": [
     "@base-ui/react",
     "cn"

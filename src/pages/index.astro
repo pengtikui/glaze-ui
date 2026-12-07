@@ -12,8 +12,8 @@ const featuredBlocks = FEATURED_BLOCK_SLUGS.flatMap(
 ---
 
 <BaseLayout
-  title="Glaze UI · 柔和、无描边的现代 React 组件库"
-  description="基于 Base UI 1.9、Tailwind v4 与 Recharts v3 的现代组件库与 shadcn Registry：83 组件、140 卡片、10 区块、15 页面与 5,345 开源动态图标。"
+  title="Glaze UI · 柔和、干净的 React 组件库"
+  description={`基于 Base UI、Tailwind CSS v4 与 Recharts 的 React 组件库，用 shadcn CLI 安装：${CATALOG_COUNTS.components} 个组件、${CATALOG_COUNTS.cards} 张卡片、${CATALOG_COUNTS.blocks} 个区块、${CATALOG_COUNTS.pages} 个页面和 5,345 个图标。`}
 >
   <div class="min-h-screen bg-glaze-canvas text-glaze-n900">
     <SiteHeaderIsland pathname="/" client:load />

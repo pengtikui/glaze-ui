@@ -16,7 +16,7 @@ import type { TileTone } from '@/lib/tokens'
 const DEFAULT_MODELS: AiModelOption[] = [
   { id: 'gemini-3-pro', name: 'Gemini 3 Pro', provider: 'Google', contextWindow: '1M', tag: '推理', hue: 'periwinkle' },
   { id: 'claude-4-sonnet', name: 'Claude 4 Sonnet', provider: 'Anthropic', contextWindow: '200k', tag: '编程', hue: 'peach' },
-  { id: 'gpt-5-mini', name: 'GPT-5 Mini', provider: 'OpenAI', contextWindow: '128k', tag: '极速', hue: 'mint' },
+  { id: 'gpt-5-mini', name: 'GPT-5 Mini', provider: 'OpenAI', contextWindow: '128k', tag: '快速', hue: 'mint' },
 ]
 
 export interface AiPromptBarCardProps {
@@ -29,8 +29,8 @@ export interface AiPromptBarCardProps {
 }
 
 export function AiPromptBarCard({
-  title = '向 Glaze AI 提问',
-  placeholder = '描述需求、分析指标或生成组件代码…',
+  title = '向 AI 提问',
+  placeholder = '输入问题…',
   suggestions = ['排查线上延迟毛刺', '生成本周营收摘要', '编写单元测试'],
   models = DEFAULT_MODELS,
   onSubmitPrompt,

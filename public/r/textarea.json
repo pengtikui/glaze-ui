@@ -2,8 +2,8 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "textarea",
   "type": "registry:ui",
-  "title": "Textarea (多行文本域)",
-  "description": "采用 18px 圆角（rounded-inner）与柔灰底色（#F6F7F9）的多行输入框。",
+  "title": "Textarea (多行输入框)",
+  "description": "多行文本输入框。",
   "dependencies": [
     "cn"
   ],

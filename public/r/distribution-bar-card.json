@@ -2,8 +2,8 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "distribution-bar-card",
   "type": "registry:component",
-  "title": "W8 分段分布条卡 (DistributionBarCard)",
-  "description": "分段分布条卡（W8 · 尺寸 W）— 堆叠彩色比例条 · 图例",
+  "title": "W8 分布条 (DistributionBarCard)",
+  "description": "分布条（W8 · 尺寸 W）— 堆叠彩色比例条 · 图例",
   "registryDependencies": [
     "@glaze/progress",
     "@glaze/style",

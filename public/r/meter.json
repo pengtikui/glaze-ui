@@ -2,8 +2,8 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "meter",
   "type": "registry:ui",
-  "title": "Meter (语义计量条)",
-  "description": "用于展示容量/配额/预算等区间占比，可按阈值自动切换正常/注意/异常语义颜色。",
+  "title": "Meter (计量条)",
+  "description": "显示用量或配额，超过阈值自动变色。",
   "dependencies": [
     "@base-ui/react",
     "cn"

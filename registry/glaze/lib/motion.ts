@@ -4,7 +4,7 @@ import type { Transition, Variants } from 'motion/react'
 /**
  * Unified Design System Motion Tokens
  *
- * Philosophy: 「CSS 优先 · 分级节拍 · 性能与手感兼顾」
+ * Three duration tiers (fast / base / emphasized), CSS transitions first.
  * All UI primitives run on pure CSS GPU-composited transitions (`transform`, `opacity`)
  * with zero JS animation loop overhead. `motion/react` is reserved strictly for
  * multi-element layout FLIP / AnimatePresence orchestration where JS adds real value.
@@ -97,28 +97,28 @@ export const PAGE_VARIANTS: Variants = {
 
 export const MOTION_TOKENS = [
   {
-    name: 'Fast · 轻快浮层与微交互',
+    name: '快 · 浮层与按压',
     token: '150ms / 120ms',
-    spec: 'cubic-bezier(0.2, 0, 0, 1) · 纯 CSS 合成',
-    use: 'Menu、ContextMenu、Menubar、Popover、PreviewCard、Tooltip、Select、Combobox、列表高亮与独立按钮按压',
+    spec: 'cubic-bezier(0.2, 0, 0, 1)',
+    use: 'Menu、Popover、Tooltip、Select、Combobox、列表高亮、按钮按压',
   },
   {
-    name: 'Base · 常规控件与对话框',
+    name: '中 · 控件与对话框',
     token: '200ms / 150ms',
-    spec: 'cubic-bezier(0.22, 1, 0.36, 1) · 纯 CSS 合成',
-    use: 'Tabs / SegmentedControl 水平滑块、Switch 滑块、Accordion / Collapsible 展开、Dialog / AlertDialog 开关',
+    spec: 'cubic-bezier(0.22, 1, 0.36, 1)',
+    use: 'Tabs、SegmentedControl、Switch、Accordion、Collapsible、Dialog、AlertDialog',
   },
   {
-    name: 'Emphasized · 抽屉与堆叠通知',
-    token: '300ms · 360ms',
-    spec: 'cubic-bezier(0.22, 1, 0.36, 1) · 纯 CSS 合成',
-    use: 'Drawer 侧边/底部抽屉滑入滑出 (300ms/220ms)、Toast 3D 堆叠进退场与展开 (360ms)',
+    name: '慢 · 抽屉与通知',
+    token: '300ms / 360ms',
+    spec: 'cubic-bezier(0.22, 1, 0.36, 1)',
+    use: 'Drawer（进 300ms / 出 220ms）、Toast（360ms）',
   },
   {
-    name: 'Scoped Tactile Press',
+    name: '按压缩放',
     token: 'PRESS_SCALE',
-    spec: 'transform: scale(0.97) · 150ms · 仅限独立紧凑操作',
-    use: '仅用于独立 Button、Toggle、Checkbox、Radio、ToolbarButton 与步进/关闭按钮；Select、Tabs、Switch、Tile 及所有浮层触发器严禁缩放',
+    spec: 'transform: scale(0.97) · 150ms',
+    use: '只用于 Button、Toggle、Checkbox、Radio、ToolbarButton；Select、Tabs、Switch、Tile 和浮层触发器不缩放',
   },
 ] as const
 

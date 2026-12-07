@@ -3,7 +3,7 @@
   "name": "checkbox-group",
   "type": "registry:ui",
   "title": "CheckboxGroup (复选框组)",
-  "description": "管理多组 Checkbox 共享选中值数组，支持全选联动（parent checkbox）。",
+  "description": "一组复选框，支持全选。",
   "dependencies": [
     "@base-ui/react",
     "cn"

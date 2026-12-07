@@ -1,6 +1,6 @@
-# ScatterChart (散点与气泡图)
+# ScatterChart (散点图)
 
-> 支持多分组 X/Y 坐标分布与 Z 轴气泡半径映射的散点图表。
+> 散点图和气泡图。
 
 ## Installation (shadcn CLI)
 

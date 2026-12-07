@@ -42,13 +42,13 @@ const REGION_OPTIONS = [
   { value: 'us-w', label: '美西 · 硅谷', description: '边缘缓存', group: '海外节点' },
 ]
 
-const FRAMEWORK_ITEMS: ComboboxOption[] = [
-  { value: 'base-ui', label: 'Base UI', meta: 'v1.9' },
-  { value: 'react', label: 'React 19', meta: '核心框架' },
-  { value: 'motion', label: 'Motion', meta: '布局动效' },
-  { value: 'tailwind', label: 'Tailwind CSS', meta: 'v4' },
-  { value: 'phosphor', label: 'Phosphor Icons', meta: '线性图标' },
-  { value: 'recharts', label: 'Recharts', meta: 'v3 图表' },
+const TEAM_ITEMS: ComboboxOption[] = [
+  { value: 'frontend', label: '前端', meta: '12 人' },
+  { value: 'backend', label: '后端', meta: '18 人' },
+  { value: 'design', label: '设计', meta: '5 人' },
+  { value: 'qa', label: '测试', meta: '7 人' },
+  { value: 'ops', label: '运维', meta: '4 人' },
+  { value: 'data', label: '数据', meta: '6 人' },
 ]
 
 function SelectHeroDemo() {
@@ -73,19 +73,19 @@ function SelectControlledDemo() {
         value={env}
         onValueChange={setEnv}
         options={[
-          { value: 'dev', label: '开发环境 (dev)', description: '自动热更新，无缓存' },
-          { value: 'staging', label: '预发环境 (staging)', description: '与生产镜像一致' },
-          { value: 'prod', label: '生产环境 (prod)', description: '多活边缘分发' },
+          { value: 'dev', label: '开发环境', description: '自动热更新，无缓存' },
+          { value: 'staging', label: '预发环境', description: '与生产镜像一致' },
+          { value: 'prod', label: '生产环境', description: '多活边缘分发' },
         ]}
       />
       <div className="flex items-center justify-between text-[12px] text-glaze-n600">
         <span>当前环境：{env}</span>
         <div className="flex gap-1.5">
           <Button size="sm" variant="secondary" onClick={() => setEnv('dev')}>
-            切到 dev
+            切到开发
           </Button>
           <Button size="sm" variant="soft" hue="mint" onClick={() => setEnv('prod')}>
-            切到 prod
+            切到生产
           </Button>
         </div>
       </div>
@@ -94,37 +94,37 @@ function SelectControlledDemo() {
 }
 
 function ComboboxHeroDemo() {
-  const [single, setSingle] = React.useState<ComboboxOption | null>(FRAMEWORK_ITEMS[0])
-  const [multi, setMulti] = React.useState<ComboboxOption[]>([FRAMEWORK_ITEMS[0], FRAMEWORK_ITEMS[2]])
+  const [single, setSingle] = React.useState<ComboboxOption | null>(TEAM_ITEMS[0])
+  const [multi, setMulti] = React.useState<ComboboxOption[]>([TEAM_ITEMS[0], TEAM_ITEMS[2]])
   return (
     <div className="flex w-full max-w-sm flex-col gap-3">
-      <Combobox items={FRAMEWORK_ITEMS} value={single} onValueChange={setSingle} placeholder="单选搜索技术栈..." />
-      <MultiCombobox items={FRAMEWORK_ITEMS} value={multi} onValueChange={setMulti} placeholder="多选技术标签..." />
+      <Combobox items={TEAM_ITEMS} value={single} onValueChange={setSingle} placeholder="选择团队" />
+      <MultiCombobox items={TEAM_ITEMS} value={multi} onValueChange={setMulti} placeholder="添加团队" />
     </div>
   )
 }
 
 function MultiComboboxPresetsDemo() {
-  const [tags, setTags] = React.useState<ComboboxOption[]>([FRAMEWORK_ITEMS[0], FRAMEWORK_ITEMS[3]])
+  const [tags, setTags] = React.useState<ComboboxOption[]>([TEAM_ITEMS[0], TEAM_ITEMS[3]])
   return (
     <div className="flex w-full max-w-sm flex-col gap-3">
       <MultiCombobox
-        items={FRAMEWORK_ITEMS}
+        items={TEAM_ITEMS}
         value={tags}
         onValueChange={setTags}
-        placeholder="搜索并添加技术标签..."
+        placeholder="添加团队"
       />
       <div className="flex flex-wrap items-center gap-2">
         <Button
           size="sm"
           variant="soft"
           hue="periwinkle"
-          onClick={() => setTags([FRAMEWORK_ITEMS[0], FRAMEWORK_ITEMS[1], FRAMEWORK_ITEMS[3]])}
+          onClick={() => setTags([TEAM_ITEMS[0], TEAM_ITEMS[1], TEAM_ITEMS[3]])}
         >
-          一键填入推荐栈
+          常用组合
         </Button>
         <Button size="sm" variant="ghost" onClick={() => setTags([])}>
-          清空已选 ({tags.length})
+          清空 ({tags.length})
         </Button>
       </div>
     </div>
@@ -137,11 +137,11 @@ function ComboboxWhiteSurfaceDemo() {
     <div className="w-full max-w-sm">
       <Combobox
         surface="white"
-        items={FRAMEWORK_ITEMS}
+        items={TEAM_ITEMS}
         value={selected}
         onValueChange={setSelected}
-        placeholder="输入不存在的词查看自定义空态..."
-        emptyText="未找到匹配技术栈，请换个关键字"
+        placeholder="搜索团队"
+        emptyText="没有匹配的团队"
       />
     </div>
   )
@@ -161,20 +161,20 @@ function AutocompleteHeroDemo() {
           'inspect --cluster=k3s-edge',
           'prune --images --force',
         ]}
-        placeholder="输入命令行指令..."
+        placeholder="输入命令"
       />
     </div>
   )
 }
 
 function AutocompleteEmailDemo() {
-  const [val, setVal] = React.useState('glaze@')
+  const [val, setVal] = React.useState('ops@')
   const suggestions = [
-    'glaze@design.dev',
-    'ops@glaze.dev',
-    'security@glaze.dev',
-    'release@glaze.dev',
-    'billing@glaze.dev',
+    'ops@example.com',
+    'security@example.com',
+    'release@example.com',
+    'billing@example.com',
+    'support@example.com',
   ]
   return (
     <div className="flex w-full max-w-sm flex-col gap-2.5">
@@ -182,7 +182,7 @@ function AutocompleteEmailDemo() {
         value={val}
         onValueChange={setVal}
         items={suggestions}
-        placeholder="输入收件人邮箱..."
+        placeholder="收件人邮箱"
       />
       <div className="flex items-center justify-between text-[12px] text-glaze-n600">
         <span>当前输入：{val || '空'}</span>
@@ -211,14 +211,14 @@ function MenuToastDemo() {
         },
         {
           id: 'copy',
-          label: '复制 Registry 地址',
+          label: '复制访问地址',
           icon: <Copy size={15} />,
           shortcut: '⌘C',
-          onSelect: () => toast({ title: '地址已复制到剪贴板', status: 'normal' }),
+          onSelect: () => toast({ title: '已复制地址', status: 'normal' }),
         },
         {
           id: 'rollback',
-          label: '回滚至上一版本',
+          label: '回滚到上一版本',
           icon: <Sparkle size={15} />,
           disabled: true,
         },
@@ -228,7 +228,7 @@ function MenuToastDemo() {
           icon: <Trash size={15} />,
           danger: true,
           separatorBefore: true,
-          onSelect: () => toast({ title: '已提交销毁确认请求', status: 'error' }),
+          onSelect: () => toast({ title: '实例已销毁', status: 'error' }),
         },
       ]}
     />
@@ -241,12 +241,12 @@ function ContextMenuHeroDemo() {
     <ContextMenu
       items={[
         { id: 'copy', label: '复制链接', icon: <Copy size={15} />, shortcut: '⌘C', onSelect: () => toast({ title: '已复制链接', status: 'info' }) },
-        { id: 'share', label: '分享节点', icon: <ShareNetwork size={15} />, shortcut: '⌘S', onSelect: () => toast({ title: '已生成分享口令', status: 'normal' }) },
-        { id: 'delete', label: '删除项目', icon: <Trash size={15} />, danger: true, separatorBefore: true, onSelect: () => toast({ title: '已移入回收站', status: 'warning' }) },
+        { id: 'share', label: '分享', icon: <ShareNetwork size={15} />, shortcut: '⌘S', onSelect: () => toast({ title: '已生成分享链接', status: 'normal' }) },
+        { id: 'delete', label: '删除', icon: <Trash size={15} />, danger: true, separatorBefore: true, onSelect: () => toast({ title: '已移入回收站', status: 'warning' }) },
       ]}
     >
       <div className="flex h-32 w-full max-w-sm cursor-context-menu items-center justify-center rounded-[20px] border border-dashed border-glaze-n300 bg-glaze-n25 text-[13px] font-medium text-glaze-n700">
-        在此区域点击鼠标右键打开 ContextMenu
+        右键点击这里
       </div>
     </ContextMenu>
   )
@@ -260,21 +260,21 @@ function ContextMenuCheckedDemo() {
       items={[
         {
           id: 'grid',
-          label: '显示 4 列参考网格',
+          label: '显示参考网格',
           icon: <GridFour size={15} />,
           checked: showGrid,
           onSelect: () => setShowGrid((v) => !v),
         },
         {
           id: 'labels',
-          label: '显示节点延迟标签',
+          label: '显示延迟标签',
           icon: <Eye size={15} />,
           checked: showLabels,
           onSelect: () => setShowLabels((v) => !v),
         },
         {
           id: 'reset',
-          label: '恢复默认画布视图',
+          label: '恢复默认视图',
           icon: <Gear size={15} />,
           separatorBefore: true,
           onSelect: () => {
@@ -285,7 +285,7 @@ function ContextMenuCheckedDemo() {
       ]}
     >
       <div className="flex h-36 w-full max-w-md cursor-context-menu flex-col items-center justify-center gap-2 rounded-[20px] border border-dashed border-glaze-n300 bg-glaze-n25 p-4 text-center">
-        <span className="text-[13px] font-semibold text-glaze-n900">右键切换画布显示选项</span>
+        <span className="text-[13px] font-semibold text-glaze-n900">右键点击这里</span>
         <div className="flex gap-2">
           <HueTag hue={showGrid ? 'mint' : 'periwinkle'} tone={showGrid ? 'soft' : 'neutral'} size="xs">
             参考网格：{showGrid ? '开' : '关'}
@@ -301,28 +301,28 @@ function ContextMenuCheckedDemo() {
 
 function MenubarInteractiveDemo() {
   const toast = useToast()
-  const [cols, setCols] = React.useState('4 列桌面栅格')
+  const [cols, setCols] = React.useState('桌面视图')
   return (
     <div className="flex flex-col items-center gap-3">
       <Menubar>
         <MenubarMenu>
           <MenubarTrigger>文件</MenubarTrigger>
           <MenubarContent>
-            <MenubarItem shortcut="⌘N" onClick={() => toast({ title: '已新建空白画板', status: 'normal' })}>
+            <MenubarItem shortcut="⌘N" onClick={() => toast({ title: '已新建画板', status: 'normal' })}>
               新建画板
             </MenubarItem>
-            <MenubarItem shortcut="⌘E" onClick={() => toast({ title: '正在导出 Registry JSON', status: 'info' })}>
-              导出 Registry
+            <MenubarItem shortcut="⌘E" onClick={() => toast({ title: '正在导出 PDF', status: 'info' })}>
+              导出 PDF
             </MenubarItem>
           </MenubarContent>
         </MenubarMenu>
         <MenubarMenu>
           <MenubarTrigger>编辑</MenubarTrigger>
           <MenubarContent>
-            <MenubarItem shortcut="⌘Z" onClick={() => toast({ title: '已撤销上一步操作', status: 'info' })}>
+            <MenubarItem shortcut="⌘Z" onClick={() => toast({ title: '已撤销', status: 'info' })}>
               撤销
             </MenubarItem>
-            <MenubarItem shortcut="⇧⌘Z" onClick={() => toast({ title: '已重做操作', status: 'info' })}>
+            <MenubarItem shortcut="⇧⌘Z" onClick={() => toast({ title: '已重做', status: 'info' })}>
               重做
             </MenubarItem>
           </MenubarContent>
@@ -330,19 +330,19 @@ function MenubarInteractiveDemo() {
         <MenubarMenu>
           <MenubarTrigger>视图</MenubarTrigger>
           <MenubarContent>
-            <MenubarItem shortcut="⌘4" onClick={() => setCols('4 列桌面栅格')}>
-              4 列桌面栅格
+            <MenubarItem shortcut="⌘4" onClick={() => setCols('桌面视图')}>
+              桌面视图
             </MenubarItem>
-            <MenubarItem shortcut="⌘2" onClick={() => setCols('2 列平板栅格')}>
-              2 列平板栅格
+            <MenubarItem shortcut="⌘2" onClick={() => setCols('平板视图')}>
+              平板视图
             </MenubarItem>
-            <MenubarItem shortcut="⌘1" onClick={() => setCols('1 列移动栅格')}>
-              1 列移动栅格
+            <MenubarItem shortcut="⌘1" onClick={() => setCols('手机视图')}>
+              手机视图
             </MenubarItem>
           </MenubarContent>
         </MenubarMenu>
       </Menubar>
-      <span className="text-[12px] text-glaze-n600">当前布局视图：{cols}</span>
+      <span className="text-[12px] text-glaze-n600">当前视图：{cols}</span>
     </div>
   )
 }
@@ -354,43 +354,43 @@ function NavigationMenuInteractiveDemo() {
       menus={[
         {
           id: 'components',
-          label: '组件体系',
+          label: '产品',
           items: [
             {
-              title: 'Base UI 原语',
-              description: '39 个完整封装的无障碍交互组件',
-              badge: '39',
-              onClick: () => toast({ title: '导航至 Base UI 原语', status: 'info' }),
+              title: '数据看板',
+              description: '实时查看核心指标',
+              badge: '新',
+              onClick: () => toast({ title: '已打开数据看板', status: 'info' }),
             },
             {
-              title: 'Recharts v3 图表',
-              description: '10 种自适应主题数据可视化组件',
-              badge: '10',
-              onClick: () => toast({ title: '导航至图表体系', status: 'info' }),
+              title: '告警中心',
+              description: '按规则通知到群和电话',
+              badge: '3',
+              onClick: () => toast({ title: '已打开告警中心', status: 'info' }),
             },
           ],
         },
         {
           id: 'blocks',
-          label: '业务卡片',
+          label: '解决方案',
           items: [
             {
-              title: '监控与智能硬件',
-              description: '节点拓扑、温湿度与能源仪表盘',
-              onClick: () => toast({ title: '导航至监控卡片分类', status: 'normal' }),
+              title: '电商',
+              description: '订单、库存与营销分析',
+              onClick: () => toast({ title: '已打开电商方案', status: 'normal' }),
             },
             {
-              title: 'KPI 与运营分析',
-              description: '漏斗、热力图与多维营收对比',
+              title: '物联网',
+              description: '设备监控与能耗管理',
               badge: '热门',
-              onClick: () => toast({ title: '导航至运营分析分类', status: 'normal' }),
+              onClick: () => toast({ title: '已打开物联网方案', status: 'normal' }),
             },
           ],
         },
         {
           id: 'changelog',
           label: '更新日志',
-          onClick: () => toast({ title: '已打开 v2.0 更新日志', status: 'normal' }),
+          onClick: () => toast({ title: '已打开更新日志', status: 'normal' }),
         },
       ]}
     />
@@ -401,54 +401,53 @@ function CommandInlineDemo() {
   const toast = useToast()
   return (
     <Command className="max-w-md border border-glaze-n150">
-      <CommandInput placeholder="输入指令或搜索页面..." />
+      <CommandInput placeholder="搜索命令或页面" />
       <CommandList className="max-h-64">
-        <CommandEmpty>未找到匹配的命令</CommandEmpty>
+        <CommandEmpty>没有匹配的命令</CommandEmpty>
         <CommandGroup heading="快捷操作">
           <CommandItem
-            onSelect={() => toast({ title: '已新建项目空间', status: 'normal' })}
+            onSelect={() => toast({ title: '已新建项目', status: 'normal' })}
             keywords={['new', 'project', '创建']}
           >
             <FolderPlus size={16} weight="duotone" className="text-glaze-periwinkle-700" />
-            <span>新建项目空间</span>
+            <span>新建项目</span>
             <CommandShortcut>⌘N</CommandShortcut>
           </CommandItem>
           <CommandItem
-            onSelect={() => toast({ title: '已唤起 AI 助手', status: 'info' })}
+            onSelect={() => toast({ title: '已打开 AI 助手', status: 'info' })}
             keywords={['ai', 'agent', '智能体']}
           >
             <Sparkle size={16} weight="duotone" className="text-glaze-periwinkle-500" />
-            <span>打开 AI 智能体工作台</span>
+            <span>打开 AI 助手</span>
             <CommandShortcut>⌘J</CommandShortcut>
           </CommandItem>
           <CommandItem
-            onSelect={() => toast({ title: '已导出设计 Token', status: 'normal' })}
+            onSelect={() => toast({ title: '报表已导出', status: 'normal' })}
             keywords={['export', 'download', '导出']}
           >
             <DownloadSimple size={16} weight="duotone" className="text-glaze-aqua-500" />
-            <span>导出 Design Tokens JSON</span>
+            <span>导出报表</span>
             <CommandShortcut>⌘E</CommandShortcut>
           </CommandItem>
         </CommandGroup>
         <CommandSeparator />
         <CommandGroup heading="系统设置">
           <CommandItem
-            onSelect={() => toast({ title: '打开外观与色板设置', status: 'info' })}
+            onSelect={() => toast({ title: '已打开偏好设置', status: 'info' })}
             keywords={['settings', 'theme', '设置']}
           >
             <Gear size={16} weight="duotone" className="text-glaze-n700" />
-            <span>工作区偏好设置</span>
+            <span>偏好设置</span>
             <CommandShortcut>⌘,</CommandShortcut>
           </CommandItem>
           <CommandItem disabled>
             <Trash size={16} weight="duotone" className="text-glaze-coral-700" />
-            <span>清空生产缓存（无权限）</span>
+            <span>清空生产缓存</span>
           </CommandItem>
         </CommandGroup>
       </CommandList>
       <CommandFooter>
         <span>↑↓ 选择 · Enter 执行</span>
-        <span>由 cmdk 驱动</span>
       </CommandFooter>
     </Command>
   )
@@ -461,39 +460,33 @@ function CommandDialogDemo() {
   return (
     <div className="flex flex-col items-center gap-3">
       <Button variant="primary" onClick={() => setOpen(true)}>
-        <span>打开命令面板</span>
+        <span>命令面板</span>
         <kbd className="rounded bg-white/20 px-1.5 py-0.5 font-glaze-mono text-[11px]">⌘K</kbd>
       </Button>
-      <span className="text-[12px] text-glaze-n600">点击按钮体验基于 Base UI Dialog + cmdk 的模态搜索</span>
 
-      <CommandDialog
-        open={open}
-        onOpenChange={setOpen}
-        title="演示命令面板"
-        description="搜索并快速执行演示指令"
-      >
-        <CommandInput autoFocus placeholder="搜索路由、组件或操作..." />
+      <CommandDialog open={open} onOpenChange={setOpen}>
+        <CommandInput autoFocus placeholder="搜索页面或操作" />
         <CommandList>
-          <CommandEmpty>没有找到匹配结果</CommandEmpty>
+          <CommandEmpty>没有匹配的结果</CommandEmpty>
           <CommandGroup heading="常用跳转">
             <CommandItem
               onSelect={() => {
                 setOpen(false)
-                toast({ title: '跳转到组件总览', status: 'info' })
+                toast({ title: '已打开项目列表', status: 'info' })
               }}
             >
               <GridFour size={16} weight="duotone" className="text-glaze-sky-500" />
-              <span>浏览全部 Glaze 组件</span>
+              <span>打开项目列表</span>
               <CommandShortcut>G C</CommandShortcut>
             </CommandItem>
             <CommandItem
               onSelect={() => {
                 setOpen(false)
-                toast({ title: '已复制安装命令', status: 'normal' })
+                toast({ title: '已复制邀请链接', status: 'normal' })
               }}
             >
               <Copy size={16} weight="duotone" className="text-glaze-mint-500" />
-              <span>复制 @glaze/command 安装命令</span>
+              <span>复制邀请链接</span>
               <CommandShortcut>⌘⇧C</CommandShortcut>
             </CommandItem>
           </CommandGroup>
@@ -506,14 +499,13 @@ function CommandDialogDemo() {
               }}
             >
               <ShareNetwork size={16} weight="duotone" className="text-glaze-lilac-500" />
-              <span>分享当前工作区链接</span>
+              <span>分享工作区</span>
               <CommandShortcut>⌘⇧S</CommandShortcut>
             </CommandItem>
           </CommandGroup>
         </CommandList>
         <CommandFooter>
           <span>↑↓ 切换 · Enter 确认 · Esc 关闭</span>
-          <span>CommandDialog</span>
         </CommandFooter>
       </CommandDialog>
     </div>
@@ -545,8 +537,8 @@ export function Example() {
     examples: [
       {
         id: 'sizes-and-surface',
-        title: '尺寸与表面',
-        description: 'size 提供 sm / md 两种尺寸，surface="white" 用于画布上的筛选条。',
+        title: '尺寸与白底',
+        description: 'surface="white" 用在灰色页面背景上。',
         surface: 'canvas',
         minHeight: 160,
         render: () => (
@@ -579,7 +571,6 @@ export function Example() {
       {
         id: 'disabled-options',
         title: '禁用状态',
-        description: '选项设置 disabled: true 可单独置灰，Select 设置 disabled 则整体不可展开。',
         minHeight: 160,
         render: () => (
           <div className="flex w-full max-w-sm flex-col gap-3">
@@ -594,7 +585,7 @@ export function Example() {
             <Select
               disabled
               defaultValue="locked"
-              options={[{ value: 'locked', label: '已锁定默认集群' }]}
+              options={[{ value: 'locked', label: '默认集群' }]}
             />
           </div>
         ),
@@ -615,7 +606,6 @@ export function Example() {
       {
         id: 'controlled',
         title: '受控模式',
-        description: '通过 value 与 onValueChange 受控，可由外部按钮切换选中项。',
         render: () => <SelectControlledDemo />,
         code: `import * as React from 'react'
 import { Button } from '@/components/ui/button'
@@ -633,7 +623,7 @@ export function Example() {
           { value: 'prod', label: '生产环境' },
         ]}
       />
-      <Button size="sm" onClick={() => setEnv('dev')}>切到开发环境</Button>
+      <Button size="sm" onClick={() => setEnv('dev')}>切到开发</Button>
     </div>
   )
 }`,
@@ -648,9 +638,9 @@ export function Example() {
 import { Combobox, MultiCombobox, type ComboboxOption } from '@/components/ui/combobox'
 
 const ITEMS: ComboboxOption[] = [
-  { value: 'base-ui', label: 'Base UI', meta: 'v1.9' },
-  { value: 'react', label: 'React 19', meta: '核心框架' },
-  { value: 'tailwind', label: 'Tailwind CSS', meta: 'v4' },
+  { value: 'frontend', label: '前端', meta: '12 人' },
+  { value: 'backend', label: '后端', meta: '18 人' },
+  { value: 'design', label: '设计', meta: '5 人' },
 ]
 
 export function Example() {
@@ -658,8 +648,8 @@ export function Example() {
   const [multi, setMulti] = React.useState<ComboboxOption[]>([ITEMS[0]])
   return (
     <div className="flex flex-col gap-3">
-      <Combobox items={ITEMS} value={single} onValueChange={setSingle} placeholder="单选搜索..." />
-      <MultiCombobox items={ITEMS} value={multi} onValueChange={setMulti} placeholder="多选标签..." />
+      <Combobox items={ITEMS} value={single} onValueChange={setSingle} placeholder="选择团队" />
+      <MultiCombobox items={ITEMS} value={multi} onValueChange={setMulti} placeholder="添加团队" />
     </div>
   )
 }`,
@@ -667,32 +657,30 @@ export function Example() {
     examples: [
       {
         id: 'multi-presets',
-        title: '多选预设',
-        description: 'MultiCombobox 以可搜索的芯片列表管理多选，外部按钮可一键填入或清空。',
+        title: '多选',
         render: () => <MultiComboboxPresetsDemo />,
         code: `import * as React from 'react'
 import { Button } from '@/components/ui/button'
 import { MultiCombobox, type ComboboxOption } from '@/components/ui/combobox'
 
 const ITEMS: ComboboxOption[] = [
-  { value: 'base-ui', label: 'Base UI', meta: 'v1.9' },
-  { value: 'tailwind', label: 'Tailwind CSS', meta: 'v4' },
+  { value: 'frontend', label: '前端', meta: '12 人' },
+  { value: 'backend', label: '后端', meta: '18 人' },
 ]
 
 export function Example() {
   const [tags, setTags] = React.useState<ComboboxOption[]>([ITEMS[0]])
   return (
     <div className="flex flex-col gap-3">
-      <MultiCombobox items={ITEMS} value={tags} onValueChange={setTags} />
-      <Button size="sm" variant="ghost" onClick={() => setTags([])}>清空已选</Button>
+      <MultiCombobox items={ITEMS} value={tags} onValueChange={setTags} placeholder="添加团队" />
+      <Button size="sm" variant="ghost" onClick={() => setTags([])}>清空</Button>
     </div>
   )
 }`,
       },
       {
         id: 'empty-and-surface',
-        title: '空态与表面',
-        description: 'emptyText 自定义无匹配结果时的提示，surface="white" 适配画布背景。',
+        title: '无结果提示',
         surface: 'canvas',
         minHeight: 160,
         render: () => <ComboboxWhiteSurfaceDemo />,
@@ -702,9 +690,9 @@ export function Example() {
   return (
     <Combobox
       surface="white"
-      items={[{ value: 'base-ui', label: 'Base UI', meta: 'v1.9' }]}
-      placeholder="输入不存在的词查看空态..."
-      emptyText="未找到匹配技术栈，请换个关键字"
+      items={[{ value: 'frontend', label: '前端', meta: '12 人' }]}
+      placeholder="搜索团队"
+      emptyText="没有匹配的团队"
     />
   )
 }`,
@@ -721,7 +709,7 @@ export function Example() {
   return (
     <Autocomplete
       items={['deploy --env=production', 'backup --target=nas-raid', 'restart --service=gateway']}
-      placeholder="输入命令行指令..."
+      placeholder="输入命令"
     />
   )
 }`,
@@ -730,27 +718,25 @@ export function Example() {
       {
         id: 'controlled-email',
         title: '邮箱补全',
-        description: '通过 value 与 onValueChange 受控，保留任意自由输入并给出候选补全。',
         render: () => <AutocompleteEmailDemo />,
         code: `import * as React from 'react'
 import { Autocomplete } from '@/components/ui/autocomplete'
 
 export function Example() {
-  const [val, setVal] = React.useState('glaze@')
+  const [val, setVal] = React.useState('ops@')
   return (
     <Autocomplete
       value={val}
       onValueChange={setVal}
-      items={['glaze@design.dev', 'ops@glaze.dev', 'security@glaze.dev']}
-      placeholder="输入收件人邮箱..."
+      items={['ops@example.com', 'security@example.com', 'release@example.com']}
+      placeholder="收件人邮箱"
     />
   )
 }`,
       },
       {
         id: 'white-surface',
-        title: '纯白表面',
-        description: '在画布背景上使用 surface="white" 保持辨识度。',
+        title: '白底样式',
         surface: 'canvas',
         minHeight: 150,
         render: () => (
@@ -758,7 +744,7 @@ export function Example() {
             <Autocomplete
               surface="white"
               items={['cn-shanghai-edge', 'cn-beijing-core', 'ap-singapore-01', 'us-silicon-valley']}
-              placeholder="快速定位集群节点..."
+              placeholder="搜索节点"
             />
           </div>
         ),
@@ -769,7 +755,7 @@ export function Example() {
     <Autocomplete
       surface="white"
       items={['cn-shanghai-edge', 'ap-singapore-01']}
-      placeholder="快速定位集群节点..."
+      placeholder="搜索节点"
     />
   )
 }`,
@@ -810,7 +796,7 @@ export function Example() {
       {
         id: 'interactive-disabled',
         title: '回调与禁用',
-        description: 'onSelect 触发 Toast 反馈，disabled 禁用单项，separatorBefore 在项前插入分隔线。',
+        description: 'separatorBefore 在该项上方加分隔线。',
         minHeight: 160,
         render: () => <MenuToastDemo />,
         code: `import { Copy, Trash } from '@phosphor-icons/react'
@@ -824,8 +810,8 @@ export function Example() {
     <Menu
       trigger={<Button>部署操作</Button>}
       items={[
-        { id: 'copy', label: '复制地址', icon: <Copy size={15} />, onSelect: () => toast({ title: '已复制' }) },
-        { id: 'rollback', label: '回滚版本', disabled: true },
+        { id: 'copy', label: '复制访问地址', icon: <Copy size={15} />, onSelect: () => toast({ title: '已复制地址' }) },
+        { id: 'rollback', label: '回滚到上一版本', disabled: true },
         { id: 'destroy', label: '销毁实例', icon: <Trash size={15} />, danger: true, separatorBefore: true },
       ]}
     />
@@ -835,7 +821,6 @@ export function Example() {
       {
         id: 'placement',
         title: '弹出位置',
-        description: '通过 side 与 align 控制浮层相对触发器的方向与对齐。',
         minHeight: 160,
         render: () => (
           <div className="flex flex-wrap items-center gap-3">
@@ -895,8 +880,8 @@ export function Example() {
     <ContextMenu
       items={[
         { id: 'copy', label: '复制链接', icon: <Copy size={15} />, shortcut: '⌘C' },
-        { id: 'share', label: '分享节点', icon: <ShareNetwork size={15} />, shortcut: '⌘S' },
-        { id: 'delete', label: '删除项目', icon: <Trash size={15} />, danger: true, separatorBefore: true },
+        { id: 'share', label: '分享', icon: <ShareNetwork size={15} />, shortcut: '⌘S' },
+        { id: 'delete', label: '删除', icon: <Trash size={15} />, danger: true, separatorBefore: true },
       ]}
     >
       <div className="rounded-[20px] bg-glaze-n25 p-8 text-center">右键点击这里</div>
@@ -908,7 +893,6 @@ export function Example() {
       {
         id: 'checked-options',
         title: '勾选项',
-        description: '菜单项传入 checked 布尔值显示勾选状态，并在 onSelect 中切换。',
         render: () => <ContextMenuCheckedDemo />,
         code: `import * as React from 'react'
 import { GridFour } from '@phosphor-icons/react'
@@ -922,15 +906,14 @@ export function Example() {
         { id: 'grid', label: '显示参考网格', icon: <GridFour size={15} />, checked: showGrid, onSelect: () => setShowGrid((v) => !v) },
       ]}
     >
-      <div className="rounded-[20px] bg-glaze-n25 p-8 text-center">右键切换参考网格</div>
+      <div className="rounded-[20px] bg-glaze-n25 p-8 text-center">右键点击这里</div>
     </ContextMenu>
   )
 }`,
       },
       {
         id: 'per-card-actions',
-        title: '多卡片菜单',
-        description: '为每张卡片各包裹一个 ContextMenu，按各自节点提供独立操作。',
+        title: '卡片菜单',
         surface: 'canvas',
         render: () => (
           <div className="grid w-full max-w-md grid-cols-2 gap-3">
@@ -943,12 +926,12 @@ export function Example() {
                 items={[
                   { id: 'inspect', label: `查看 ${node.id} 日志`, icon: <Eye size={15} /> },
                   { id: 'copy', label: '复制节点 ID', icon: <Copy size={15} />, shortcut: '⌘C' },
-                  { id: 'restart', label: '重启该节点', icon: <Trash size={15} />, danger: true, separatorBefore: true },
+                  { id: 'restart', label: '重启节点', icon: <Trash size={15} />, danger: true, separatorBefore: true },
                 ]}
               >
                 <div className="flex cursor-context-menu flex-col gap-1 rounded-[20px] bg-glaze-n0 p-4">
                   <span className="text-[13px] font-bold text-glaze-sky-900">{node.name}</span>
-                  <span className="text-[12px] text-glaze-n600">延迟 {node.latency} · 右键操作</span>
+                  <span className="text-[12px] text-glaze-n600">延迟 {node.latency}</span>
                 </div>
               </ContextMenu>
             ))}
@@ -966,7 +949,7 @@ export function Example() {
         { id: 'restart', label: '重启节点', icon: <Trash size={15} />, danger: true, separatorBefore: true },
       ]}
     >
-      <div className="rounded-[20px] bg-glaze-n0 p-4">华东边缘 #1（右键操作）</div>
+      <div className="rounded-[20px] bg-glaze-n0 p-4">华东边缘 #1</div>
     </ContextMenu>
   )
 }`,
@@ -982,14 +965,14 @@ export function Example() {
             <MenubarTrigger>文件</MenubarTrigger>
             <MenubarContent>
               <MenubarItem shortcut="⌘N">新建画板</MenubarItem>
-              <MenubarItem shortcut="⌘E">导出 Registry</MenubarItem>
+              <MenubarItem shortcut="⌘E">导出 PDF</MenubarItem>
             </MenubarContent>
           </MenubarMenu>
           <MenubarMenu>
             <MenubarTrigger>视图</MenubarTrigger>
             <MenubarContent>
-              <MenubarItem>4 列桌面栅格</MenubarItem>
-              <MenubarItem>2 列平板栅格</MenubarItem>
+              <MenubarItem>桌面视图</MenubarItem>
+              <MenubarItem>平板视图</MenubarItem>
             </MenubarContent>
           </MenubarMenu>
         </Menubar>
@@ -1003,13 +986,13 @@ export function Example() {
         <MenubarTrigger>文件</MenubarTrigger>
         <MenubarContent>
           <MenubarItem shortcut="⌘N">新建画板</MenubarItem>
-          <MenubarItem shortcut="⌘E">导出 Registry</MenubarItem>
+          <MenubarItem shortcut="⌘E">导出 PDF</MenubarItem>
         </MenubarContent>
       </MenubarMenu>
       <MenubarMenu>
         <MenubarTrigger>视图</MenubarTrigger>
         <MenubarContent>
-          <MenubarItem>4 列桌面栅格</MenubarItem>
+          <MenubarItem>桌面视图</MenubarItem>
         </MenubarContent>
       </MenubarMenu>
     </Menubar>
@@ -1019,21 +1002,20 @@ export function Example() {
     examples: [
       {
         id: 'shortcuts-and-actions',
-        title: '快捷键与联动',
-        description: 'MenubarItem 通过 shortcut 显示快捷键，onClick 触发 Toast 或更新外部状态。',
+        title: '快捷键与回调',
         render: () => <MenubarInteractiveDemo />,
         code: `import * as React from 'react'
 import { Menubar, MenubarContent, MenubarItem, MenubarMenu, MenubarTrigger } from '@/components/ui/menubar'
 
 export function Example() {
-  const [cols, setCols] = React.useState('4 列桌面栅格')
+  const [cols, setCols] = React.useState('桌面视图')
   return (
     <Menubar>
       <MenubarMenu>
         <MenubarTrigger>视图</MenubarTrigger>
         <MenubarContent>
-          <MenubarItem shortcut="⌘4" onClick={() => setCols('4 列桌面栅格')}>4 列桌面栅格</MenubarItem>
-          <MenubarItem shortcut="⌘2" onClick={() => setCols('2 列平板栅格')}>2 列平板栅格</MenubarItem>
+          <MenubarItem shortcut="⌘4" onClick={() => setCols('桌面视图')}>桌面视图</MenubarItem>
+          <MenubarItem shortcut="⌘2" onClick={() => setCols('平板视图')}>平板视图</MenubarItem>
         </MenubarContent>
       </MenubarMenu>
     </Menubar>
@@ -1042,8 +1024,7 @@ export function Example() {
       },
       {
         id: 'workspace-header',
-        title: '工作台顶栏',
-        description: '将 Menubar 嵌入顶部工具栏，与状态标签和主操作按钮并排。',
+        title: '顶部工具栏',
         surface: 'canvas',
         minHeight: 150,
         render: () => (
@@ -1059,8 +1040,8 @@ export function Example() {
               <MenubarMenu>
                 <MenubarTrigger>部署</MenubarTrigger>
                 <MenubarContent>
-                  <MenubarItem shortcut="⌘D">发布预发环境</MenubarItem>
-                  <MenubarItem shortcut="⇧⌘D">发布生产环境</MenubarItem>
+                  <MenubarItem shortcut="⌘D">发布到预发</MenubarItem>
+                  <MenubarItem shortcut="⇧⌘D">发布到生产</MenubarItem>
                 </MenubarContent>
               </MenubarMenu>
             </Menubar>
@@ -1099,18 +1080,18 @@ export function Example() {
           menus={[
             {
               id: 'product',
-              label: '产品能力',
+              label: '产品',
               items: [
-                { title: 'shadcn Registry', description: '按需 CLI 安装单文件源码', badge: 'v2' },
-                { title: 'Base UI 1.9', description: '原生无障碍与纯 CSS 过渡' },
+                { title: '数据看板', description: '实时查看核心指标', badge: '新' },
+                { title: '告警中心', description: '按规则通知到群和电话' },
               ],
             },
             {
               id: 'resources',
               label: '资源',
               items: [
-                { title: 'llms.txt', description: '面向 AI Agent 的标准文档索引' },
-                { title: '112 卡片库', description: '开箱即用的多业务仪表盘模块' },
+                { title: '帮助文档', description: '接入指南与常见问题' },
+                { title: '更新日志', description: '每两周更新一次' },
               ],
             },
           ]}
@@ -1124,10 +1105,18 @@ export function Example() {
       menus={[
         {
           id: 'product',
-          label: '产品能力',
+          label: '产品',
           items: [
-            { title: 'shadcn Registry', description: '通过 CLI 按需安装', badge: 'v2' },
-            { title: 'Base UI 1.9', description: '原生无障碍与纯 CSS 过渡' },
+            { title: '数据看板', description: '实时查看核心指标', badge: '新' },
+            { title: '告警中心', description: '按规则通知到群和电话' },
+          ],
+        },
+        {
+          id: 'resources',
+          label: '资源',
+          items: [
+            { title: '帮助文档', description: '接入指南与常见问题' },
+            { title: '更新日志', description: '每两周更新一次' },
           ],
         },
       ]}
@@ -1138,8 +1127,8 @@ export function Example() {
     examples: [
       {
         id: 'mixed-links-and-callbacks',
-        title: '面板与直达',
-        description: '带 items 的菜单展开下拉面板，省略 items 并传入 onClick 则作为直达入口。',
+        title: '下拉与链接',
+        description: '不传 items、只传 onClick 的菜单项直接响应点击。',
         render: () => <NavigationMenuInteractiveDemo />,
         code: `import { NavigationMenu } from '@/components/ui/navigation-menu'
 
@@ -1149,8 +1138,8 @@ export function Example() {
       menus={[
         {
           id: 'components',
-          label: '组件体系',
-          items: [{ title: 'Base UI 原语', description: '39 个交互组件', badge: '39' }],
+          label: '产品',
+          items: [{ title: '数据看板', description: '实时查看核心指标', badge: '新' }],
         },
         {
           id: 'changelog',
@@ -1164,24 +1153,23 @@ export function Example() {
       },
       {
         id: 'canvas-navbar',
-        title: '顶栏集成',
-        description: '置于站点 Header 中，与品牌标识和 CTA 按钮组合。',
+        title: '网站顶栏',
         surface: 'canvas',
         minHeight: 160,
         render: () => (
           <div className="flex w-full max-w-xl flex-wrap items-center justify-between gap-3 rounded-[22px] bg-glaze-n0 px-5 py-3">
-            <span className="font-glaze-display text-[17px] font-extrabold text-glaze-sky-900">Glaze</span>
+            <span className="font-glaze-display text-[17px] font-extrabold text-glaze-sky-900">Acme</span>
             <NavigationMenu
               menus={[
                 {
                   id: 'guides',
                   label: '指南',
                   items: [
-                    { title: '快速安装', description: '3 分钟配置 @glaze Registry', badge: '推荐' },
-                    { title: '色彩与动效', description: '9 组柔彩与 CSS 优先动效红线' },
+                    { title: '快速开始', description: '5 分钟完成接入', badge: '推荐' },
+                    { title: 'API 文档', description: '接口说明与示例' },
                   ],
                 },
-                { id: 'demos', label: 'Demo 展厅', onClick: () => {} },
+                { id: 'demos', label: '案例', onClick: () => {} },
               ]}
             />
             <Button size="sm" variant="primary">开始使用</Button>
@@ -1193,11 +1181,11 @@ import { NavigationMenu } from '@/components/ui/navigation-menu'
 export function Example() {
   return (
     <header className="flex items-center justify-between rounded-[22px] bg-glaze-n0 px-5 py-3">
-      <span className="font-bold">Glaze</span>
+      <span className="font-bold">Acme</span>
       <NavigationMenu
         menus={[
-          { id: 'guides', label: '指南', items: [{ title: '快速安装', description: '配置 @glaze Registry' }] },
-          { id: 'demos', label: 'Demo 展厅', onClick: () => {} },
+          { id: 'guides', label: '指南', items: [{ title: '快速开始', description: '5 分钟完成接入', badge: '推荐' }] },
+          { id: 'demos', label: '案例', onClick: () => {} },
         ]}
       />
       <Button size="sm">开始使用</Button>
@@ -1228,18 +1216,18 @@ import {
 export function Example() {
   return (
     <Command className="max-w-md">
-      <CommandInput placeholder="输入指令或搜索页面..." />
+      <CommandInput placeholder="搜索命令或页面" />
       <CommandList>
-        <CommandEmpty>未找到匹配的命令</CommandEmpty>
+        <CommandEmpty>没有匹配的命令</CommandEmpty>
         <CommandGroup heading="快捷操作">
           <CommandItem onSelect={() => console.log('new')}>
             <FolderPlus size={16} />
-            <span>新建项目空间</span>
+            <span>新建项目</span>
             <CommandShortcut>⌘N</CommandShortcut>
           </CommandItem>
           <CommandItem onSelect={() => console.log('ai')}>
             <Sparkle size={16} />
-            <span>打开 AI 智能体工作台</span>
+            <span>打开 AI 助手</span>
             <CommandShortcut>⌘J</CommandShortcut>
           </CommandItem>
         </CommandGroup>
@@ -1247,14 +1235,13 @@ export function Example() {
         <CommandGroup heading="系统设置">
           <CommandItem onSelect={() => console.log('settings')}>
             <Gear size={16} />
-            <span>工作区偏好设置</span>
+            <span>偏好设置</span>
             <CommandShortcut>⌘,</CommandShortcut>
           </CommandItem>
         </CommandGroup>
       </CommandList>
       <CommandFooter>
         <span>↑↓ 选择 · Enter 执行</span>
-        <span>由 cmdk 驱动</span>
       </CommandFooter>
     </Command>
   )
@@ -1263,8 +1250,7 @@ export function Example() {
     examples: [
       {
         id: 'dialog',
-        title: '模态命令面板',
-        description: 'CommandDialog 以模态对话框呈现命令面板，适合全局 ⌘K 搜索。',
+        title: '弹窗形式',
         render: () => <CommandDialogDemo />,
         code: `import * as React from 'react'
 import { Button } from '@/components/ui/button'
@@ -1282,14 +1268,14 @@ export function Example() {
   const [open, setOpen] = React.useState(false)
   return (
     <>
-      <Button onClick={() => setOpen(true)}>打开命令面板 ⌘K</Button>
+      <Button onClick={() => setOpen(true)}>命令面板 ⌘K</Button>
       <CommandDialog open={open} onOpenChange={setOpen}>
-        <CommandInput autoFocus placeholder="搜索路由、组件或操作..." />
+        <CommandInput autoFocus placeholder="搜索页面或操作" />
         <CommandList>
-          <CommandEmpty>没有找到匹配结果</CommandEmpty>
+          <CommandEmpty>没有匹配的结果</CommandEmpty>
           <CommandGroup heading="常用跳转">
             <CommandItem onSelect={() => setOpen(false)}>
-              <span>浏览全部 Glaze 组件</span>
+              <span>打开项目列表</span>
               <CommandShortcut>G C</CommandShortcut>
             </CommandItem>
           </CommandGroup>

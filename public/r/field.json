@@ -3,7 +3,7 @@
   "name": "field",
   "type": "registry:ui",
   "title": "Field (表单字段)",
-  "description": "自动关联 Label、Control、Description 与 Error 的无障碍表单字段容器。",
+  "description": "把标签、输入框、说明和错误提示组合在一起。",
   "dependencies": [
     "@base-ui/react",
     "cn"

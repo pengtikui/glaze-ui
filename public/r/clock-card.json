@@ -2,8 +2,8 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "clock-card",
   "type": "registry:component",
-  "title": "S13 实时时钟卡 (ClockCard)",
-  "description": "实时时钟卡（S13 · 尺寸 S）— 城市 · 实时时间 · 日期",
+  "title": "S13 时钟 (ClockCard)",
+  "description": "时钟（S13 · 尺寸 S）— 城市 · 实时时间 · 日期",
   "registryDependencies": [
     "@glaze/style",
     "@glaze/tile",

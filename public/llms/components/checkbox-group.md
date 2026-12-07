@@ -1,6 +1,6 @@
 # CheckboxGroup (复选框组)
 
-> 管理多组 Checkbox 共享选中值数组，支持全选联动（parent checkbox）。
+> 一组复选框，支持全选。
 
 ## Installation (shadcn CLI)
 

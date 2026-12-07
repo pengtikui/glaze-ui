@@ -47,7 +47,7 @@ export default function CommandSearch({ open, onOpenChange, index }: CommandSear
       docs: by('文档'),
       components: by('组件'),
       cards: by('卡片'),
-      blocks: by('Block'),
+      blocks: by('区块'),
       pages: by('页面'),
     }
   }, [index])
@@ -72,7 +72,7 @@ export default function CommandSearch({ open, onOpenChange, index }: CommandSear
     if (group === '文档') return <BookOpen size={15} className="text-glaze-sky-500" />
     if (group === '组件') return <Cube size={15} className="text-glaze-periwinkle-500" />
     if (group === '卡片') return <Stack size={15} className="text-glaze-aqua-500" />
-    if (group === 'Block') return <Layout size={15} className="text-glaze-rose-500" />
+    if (group === '区块') return <Layout size={15} className="text-glaze-rose-500" />
     return <House size={15} className="text-glaze-peach-500" />
   }
 
@@ -112,35 +112,35 @@ export default function CommandSearch({ open, onOpenChange, index }: CommandSear
     <CommandDialog
       open={open}
       onOpenChange={onOpenChange}
-      title="全局文档搜索"
-      description="按关键字搜索 Glaze 文档、组件、卡片、Blocks 与完整页面"
+      title="搜索"
+      description="搜索文档、组件、卡片、区块和页面"
     >
       <CommandInput
         autoFocus
         value={query}
         onValueChange={setQuery}
-        placeholder="搜索文档、组件、卡片、Blocks 或页面..."
+        placeholder="搜索文档、组件、卡片、区块、页面"
       />
       <CommandList className="max-h-[420px]">
         <CommandEmpty>
-          {index ? `未找到与 “${query}” 匹配的内容` : '正在加载搜索索引…'}
+          {index ? `没有找到“${query}”` : '加载中…'}
         </CommandEmpty>
 
         <CommandGroup heading="文档">{groups.docs.map(renderEntry)}</CommandGroup>
         <CommandSeparator />
-        <CommandGroup heading={hasQuery ? '组件' : '常用组件'}>
+        <CommandGroup heading="组件">
           {visibleComponents.map(renderEntry)}
         </CommandGroup>
         <CommandSeparator />
-        <CommandGroup heading={hasQuery ? 'Blocks' : '精选 Blocks'}>
+        <CommandGroup heading="区块">
           {visibleBlocks.map(renderEntry)}
         </CommandGroup>
         <CommandSeparator />
-        <CommandGroup heading={hasQuery ? '页面' : '精选页面'}>
+        <CommandGroup heading="页面">
           {visiblePages.map(renderEntry)}
         </CommandGroup>
         <CommandSeparator />
-        <CommandGroup heading={hasQuery ? '卡片' : '热门卡片'}>
+        <CommandGroup heading="卡片">
           {visibleCards.map(renderEntry)}
         </CommandGroup>
       </CommandList>
@@ -148,7 +148,7 @@ export default function CommandSearch({ open, onOpenChange, index }: CommandSear
         <span>↑↓ 切换 · Enter 打开 · Esc 关闭</span>
         {index && (
           <span>
-            {index.counts.components} 组件 · {index.counts.cards} 卡片 · {index.counts.blocks} Blocks ·{' '}
+            {index.counts.components} 组件 · {index.counts.cards} 卡片 · {index.counts.blocks} 区块 ·{' '}
             {index.counts.pages} 页面
           </span>
         )}

@@ -1,6 +1,6 @@
-# ContextMenu (右键上下文菜单)
+# ContextMenu (右键菜单)
 
-> 在指针右键位置弹出的操作菜单，支持图标、快捷键与危险操作着色。
+> 右键弹出的菜单。
 
 ## Installation (shadcn CLI)
 

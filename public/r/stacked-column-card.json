@@ -2,8 +2,8 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "stacked-column-card",
   "type": "registry:component",
-  "title": "T15 堆叠柱状分布竖卡 (StackedColumnCard)",
-  "description": "堆叠柱状分布竖卡（T15 · 尺寸 T）— 总指标 · 多状态堆叠竖柱",
+  "title": "T15 堆叠柱状图 (StackedColumnCard)",
+  "description": "堆叠柱状图（T15 · 尺寸 T）— 总指标 · 多状态堆叠竖柱",
   "registryDependencies": [
     "@glaze/bar-chart",
     "@glaze/style",

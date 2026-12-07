@@ -2,8 +2,8 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "icon-tile",
   "type": "registry:ui",
-  "title": "IconTile (图标方砖)",
-  "description": "用于应用图标与列表前置标识的柔彩圆角方砖，可自动感知父级 Tile 深浅背景。",
+  "title": "IconTile (图标块)",
+  "description": "带圆角底色的图标，用于应用图标和列表项。",
   "dependencies": [
     "cn"
   ],

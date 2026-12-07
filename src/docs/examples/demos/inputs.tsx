@@ -82,10 +82,10 @@ function ButtonLoadingDemo() {
     <div className="flex flex-wrap items-center gap-2.5">
       <Button disabled={loading} focusableWhenDisabled onClick={trigger}>
         {loading && <CircleNotch size={16} className="animate-spin" />}
-        <span>{loading ? '正在部署...' : '点击模拟异步提交'}</span>
+        <span>{loading ? '部署中' : '部署'}</span>
       </Button>
       <Button variant="secondary" disabled>
-        已禁用
+        回滚
       </Button>
       <Button
         variant="soft"
@@ -93,7 +93,7 @@ function ButtonLoadingDemo() {
         render={<a href="#examples" className="no-underline" />}
         nativeButton={false}
       >
-        <span>作为链接渲染</span>
+        <span>查看文档</span>
         <ArrowRight size={15} weight="bold" />
       </Button>
     </div>
@@ -101,14 +101,14 @@ function ButtonLoadingDemo() {
 }
 
 function InputDecoratorsDemo() {
-  const [keyword, setKeyword] = React.useState('glaze-ui')
+  const [keyword, setKeyword] = React.useState('季度报表')
   const [showPwd, setShowPwd] = React.useState(false)
   return (
     <div className="flex w-full max-w-sm flex-col gap-3">
       <Input
         value={keyword}
         onChange={(e) => setKeyword(e.target.value)}
-        placeholder="输入关键字搜索..."
+        placeholder="搜索"
         leadingIcon={<MagnifyingGlass size={16} />}
         trailingElement={
           keyword ? (
@@ -125,8 +125,8 @@ function InputDecoratorsDemo() {
       />
       <Input
         type={showPwd ? 'text' : 'password'}
-        defaultValue="glaze-secret-2026"
-        placeholder="输入 API 密钥"
+        defaultValue="demo-secret-2026"
+        placeholder="API 密钥"
         trailingElement={
           <button
             type="button"
@@ -141,7 +141,7 @@ function InputDecoratorsDemo() {
       <Input
         defaultValue="ops-team"
         leadingIcon={<At size={15} />}
-        trailingElement={<span className="text-[12px] font-semibold text-glaze-n600">.glaze.dev</span>}
+        trailingElement={<span className="text-[12px] font-semibold text-glaze-n600">.example.com</span>}
       />
     </div>
   )
@@ -152,7 +152,7 @@ function NumberFieldControlledDemo() {
   return (
     <div className="flex w-full max-w-xs flex-col gap-3">
       <NumberField
-        label="节点副本数（拖拽标签可微调）"
+        label="副本数"
         value={replicas}
         onValueChange={setReplicas}
         min={1}
@@ -163,7 +163,7 @@ function NumberFieldControlledDemo() {
       <div className="flex items-center justify-between text-[12px] text-glaze-n600">
         <span>预估并发：{(replicas ?? 0) * 2500} req/s</span>
         <Button size="sm" variant="ghost" onClick={() => setReplicas(3)}>
-          重置默认
+          重置
         </Button>
       </div>
     </div>
@@ -180,12 +180,12 @@ function OTPVerifyDemo() {
       <div className="flex items-center gap-2 text-[12px]">
         {isComplete ? (
           isValid ? (
-            <HueTag hue="mint" size="sm">验证通过 ✓</HueTag>
+            <HueTag hue="mint" size="sm">验证通过</HueTag>
           ) : (
-            <HueTag hue="coral" size="sm">验证码不正确（测试码 123456）</HueTag>
+            <HueTag hue="coral" size="sm">验证码不正确</HueTag>
           )
         ) : (
-          <span className="text-glaze-n600">请输入测试验证码 123456（已输入 {code.length}/6）</span>
+          <span className="text-glaze-n600">测试码 123456</span>
         )}
         {code && (
           <Button size="sm" variant="ghost" onClick={() => setCode('')}>
@@ -207,8 +207,8 @@ function CheckboxHeroDemo() {
         label="开启自动快照备份"
         description="每日凌晨 03:00 自动归档至 NAS"
       />
-      <Checkbox indeterminate label="半选状态示例" />
-      <Checkbox disabled label="禁用状态选项" />
+      <Checkbox indeterminate label="全部节点" />
+      <Checkbox disabled label="异地备份" />
     </div>
   )
 }
@@ -220,11 +220,11 @@ function CheckboxControlledDemo() {
       <Checkbox
         checked={agreed}
         onCheckedChange={setAgreed}
-        label="我已阅读并同意服务 SLA 协议"
-        description="启用生产环境自动扩容前需确认计费策略"
+        label="我已阅读并同意服务协议"
+        description="自动扩容按实际用量计费"
       />
       <Button size="sm" variant="primary" disabled={!agreed}>
-        {agreed ? '立即部署生产集群' : '请先勾选确认'}
+        部署
       </Button>
     </div>
   )
@@ -239,7 +239,6 @@ function CheckboxGroupHeroDemo() {
         <Checkbox name="alerts" label="异常指标告警推送" />
         <Checkbox name="digest" label="每周运营摘要邮件" />
       </CheckboxGroup>
-      <span className="text-[12px] text-glaze-n600">当前已选：{list.join(', ') || '无'}</span>
     </div>
   )
 }
@@ -254,7 +253,7 @@ function CheckboxGroupParentDemo() {
         onValueChange={setSelected}
         allValues={allPermissions}
       >
-        <Checkbox parent label="全部项目权限（父级全选）" />
+        <Checkbox parent label="全部权限" />
         <div className="ml-6 flex flex-col gap-2.5 border-l border-glaze-n100 pl-3.5">
           <Checkbox value="read" label="只读查看" />
           <Checkbox value="write" label="配置编辑" />
@@ -285,23 +284,22 @@ function RadioCardDemo() {
         <Radio
           card
           value="starter"
-          label="Starter · 免费"
-          description="适合个人 Homelab，包含 3 个边缘节点"
+          label="入门版 · 免费"
+          description="3 个边缘节点"
         />
         <Radio
           card
           value="pro"
-          label="Pro · ¥99 / 月"
-          description="无限节点与自动异地冷备，团队协作推荐"
+          label="专业版 · ¥99 / 月"
+          description="不限节点，自动异地备份"
         />
         <Radio
           card
           value="enterprise"
-          label="Enterprise · 私有化部署"
-          description="专属集群隔离、mTLS 零信任与 7×24 SLA"
+          label="企业版 · 私有化部署"
+          description="专属集群，7×24 小时支持"
         />
       </RadioGroup>
-      <span className="text-[12px] text-glaze-n600">当前所选方案：{plan}</span>
     </div>
   )
 }
@@ -334,7 +332,7 @@ function SwitchHeroDemo() {
       </label>
       <label className="flex cursor-pointer items-center gap-2.5 text-[14px] font-medium">
         <Switch checked={b} onCheckedChange={setB} hue="periwinkle" />
-        <span>暗色聚焦模式</span>
+        <span>专注模式</span>
       </label>
       <label className="flex items-center gap-2.5 text-[14px] text-glaze-n500">
         <Switch checked disabled />
@@ -381,11 +379,11 @@ function SliderHeroDemo() {
   const [range, setRange] = React.useState<[number, number]>([25, 78])
   return (
     <div className="flex w-full max-w-sm flex-col gap-5">
-      <Slider value={val} onValueChange={(v) => setVal(Number(v))} label="亮度调节" unit="%" hue="periwinkle" />
+      <Slider value={val} onValueChange={(v) => setVal(Number(v))} label="亮度" unit="%" hue="periwinkle" />
       <Slider
         value={range}
         onValueChange={(v) => Array.isArray(v) && setRange([v[0], v[1]])}
-        label="告警阈值区间"
+        label="告警阈值"
         unit="%"
         hue="aqua"
       />
@@ -401,7 +399,7 @@ function SliderInteractiveRadiusDemo() {
         className="flex h-20 w-full items-center justify-center bg-glaze-sky-50 font-glaze-display text-[15px] font-extrabold text-glaze-sky-900 transition-[border-radius] duration-150"
         style={{ borderRadius: radius }}
       >
-        实时圆角预览：{radius}px
+        {radius}px
       </div>
       <Slider
         value={radius}
@@ -409,7 +407,7 @@ function SliderInteractiveRadiusDemo() {
         min={4}
         max={36}
         step={2}
-        label="容器圆角"
+        label="圆角"
         unit="px"
         hue="sky"
       />
@@ -481,9 +479,6 @@ function ToggleGroupMultipleDemo() {
           <TextUnderline size={16} weight="bold" />
         </Toggle>
       </ToggleGroup>
-      <span className="text-[12px] text-glaze-n600">
-        当前启用样式：{styles.length ? styles.join(' + ') : '无'}
-      </span>
     </div>
   )
 }
@@ -499,14 +494,14 @@ function FieldValidationDemo() {
         <Input
           required
           pattern="^[a-z0-9-]+$"
-          placeholder="例如 glaze-design-system"
+          placeholder="例如 order-service"
         />
-        <FieldDescription>失焦时自动触发原生正则校验（仅小写字母、数字和连字符）</FieldDescription>
+        <FieldDescription>仅小写字母、数字和连字符</FieldDescription>
         <FieldError match="valueMissing">仓库名称不能为空</FieldError>
         <FieldError match="patternMismatch">只能包含小写字母、数字和连字符 (-)</FieldError>
       </Field>
       <Button type="submit" size="sm" className="w-fit">
-        验证字段
+        提交
       </Button>
     </form>
   )
@@ -519,7 +514,7 @@ function FormHeroDemo() {
       project: '',
     },
     onSubmit: ({ value }) => {
-      setMsg(`项目 "${value.project}" 已通过 TanStack Form 校验并提交！`)
+      setMsg(`已创建项目「${value.project}」`)
     },
   })
 
@@ -530,12 +525,12 @@ function FormHeroDemo() {
         validators={{
           onBlur: ({ value }) => {
             if (!value.trim()) return '请输入项目标识'
-            if (!/^[a-z0-9-]+$/.test(value)) return '仅支持小写字母、数字与连字符 (-)'
+            if (!/^[a-z0-9-]+$/.test(value)) return '只能用小写字母、数字和连字符'
             return undefined
           },
           onSubmit: ({ value }) => {
             if (!value.trim()) return '请输入项目标识'
-            if (!/^[a-z0-9-]+$/.test(value)) return '仅支持小写字母、数字与连字符 (-)'
+            if (!/^[a-z0-9-]+$/.test(value)) return '只能用小写字母、数字和连字符'
             return undefined
           },
         }}
@@ -552,16 +547,16 @@ function FormHeroDemo() {
                   setMsg('')
                   field.handleChange(e.target.value)
                 }}
-                placeholder="例如 glaze-console"
+                placeholder="例如 order-console"
               />
             </FormControl>
-            <FormDescription>仅支持小写字母、数字与连字符</FormDescription>
+            <FormDescription>小写字母、数字和连字符</FormDescription>
             <FormMessage />
           </FormItem>
         )}
       </form.Field>
       <div className="flex items-center gap-3">
-        <FormSubmit>提交校验</FormSubmit>
+        <FormSubmit>创建</FormSubmit>
         {msg && <span className="text-[12px] font-medium text-glaze-mint-700">{msg}</span>}
       </div>
     </Form>
@@ -587,9 +582,9 @@ function FormServerErrorsDemo() {
         }
         if (value.username.trim().toLowerCase() === 'admin') {
           return {
-            form: '服务端拒绝了本次提交，请修正下方冲突字段',
+            form: '提交失败，请修改用户名后重试',
             fields: {
-              username: '用户名 "admin" 已被系统保留，请更换其他名称',
+              username: '「admin」已被占用，请换一个',
             },
           }
         }
@@ -617,16 +612,15 @@ function FormServerErrorsDemo() {
                   setOk(false)
                   field.handleChange(e.target.value)
                 }}
-                placeholder="输入非 admin 即可通过"
+                placeholder="用户名"
               />
             </FormControl>
-            <FormDescription>尝试直接提交 &quot;admin&quot; 观察异步校验与错误映射</FormDescription>
             <FormMessage />
           </FormItem>
         )}
       </form.Field>
       <div className="flex items-center gap-3">
-        <FormSubmit pendingText="校验中...">模拟服务端提交</FormSubmit>
+        <FormSubmit pendingText="提交中...">提交</FormSubmit>
         {ok && <HueTag hue="mint" size="sm">提交成功</HueTag>}
       </div>
     </Form>
@@ -693,7 +687,7 @@ function FormCompleteDemo() {
       <form.Field name="notes">
         {(field) => (
           <FormItem field={field}>
-            <FormLabel>备注说明</FormLabel>
+            <FormLabel>备注</FormLabel>
             <FormControl>
               <Textarea
                 name={field.name}
@@ -701,7 +695,7 @@ function FormCompleteDemo() {
                 value={field.state.value}
                 onBlur={field.handleBlur}
                 onChange={(e) => field.handleChange(e.target.value)}
-                placeholder="可选发布备注..."
+                placeholder="选填"
               />
             </FormControl>
           </FormItem>
@@ -714,7 +708,7 @@ function FormCompleteDemo() {
             name={field.name}
             checked={field.state.value}
             onCheckedChange={(checked) => field.handleChange(Boolean(checked))}
-            label="强制启用 HTTPS / TLS 1.3"
+            label="强制使用 HTTPS"
           />
         )}
       </form.Field>
@@ -748,7 +742,7 @@ function FormAsyncDebounceDemo() {
       subdomain: '',
     },
     onSubmit: ({ value }) => {
-      setClaimed(`${value.subdomain}.glaze.app`)
+      setClaimed(`${value.subdomain}.example.com`)
     },
   })
 
@@ -758,9 +752,9 @@ function FormAsyncDebounceDemo() {
         name="subdomain"
         validators={{
           onChange: ({ value }) => {
-            if (!value.trim()) return '请输入子域名前缀'
+            if (!value.trim()) return '请输入子域名'
             if (value.length < 3) return '至少需要 3 个字符'
-            if (!/^[a-z0-9-]+$/.test(value)) return '仅支持小写字母、数字和连字符 (-)'
+            if (!/^[a-z0-9-]+$/.test(value)) return '只能用小写字母、数字和连字符'
             return undefined
           },
           onChangeAsyncDebounceMs: 400,
@@ -778,7 +772,7 @@ function FormAsyncDebounceDemo() {
               )
             })
             if (RESERVED_SUBDOMAINS.has(value.toLowerCase())) {
-              return `子域名 "${value}" 已被占用，请换一个名称`
+              return `「${value}」已被占用`
             }
             return undefined
           },
@@ -793,7 +787,7 @@ function FormAsyncDebounceDemo() {
 
           return (
             <FormItem field={field}>
-              <FormLabel required>工作区子域名</FormLabel>
+              <FormLabel required>子域名</FormLabel>
               <FormControl>
                 <Input
                   name={field.name}
@@ -803,24 +797,21 @@ function FormAsyncDebounceDemo() {
                     setClaimed(null)
                     field.handleChange(e.target.value)
                   }}
-                  placeholder="尝试输入 api / admin 或自定义名称"
+                  placeholder="例如 acme"
                   wrapperClassName={
                     field.state.meta.isTouched && field.state.meta.errors.length > 0
                       ? 'ring-2 ring-inset ring-glaze-coral-500'
                       : undefined
                   }
                   trailingElement={
-                    <span className="font-glaze-mono text-[12px] text-glaze-n500">.glaze.app</span>
+                    <span className="font-glaze-mono text-[12px] text-glaze-n500">.example.com</span>
                   }
                 />
               </FormControl>
-              <FormDescription>
-                400ms 防抖后自动请求远端查重（api / app / admin / www 为保留名）
-              </FormDescription>
-              <FormMessage validatingText="正在检查子域名可用性..." />
+              <FormMessage validatingText="检查中..." />
               {isAvailable && (
                 <span className="text-[12px] font-medium text-glaze-mint-700">
-                  ✓ {field.state.value}.glaze.app 可用
+                  {field.state.value}.example.com 可用
                 </span>
               )}
             </FormItem>
@@ -828,7 +819,7 @@ function FormAsyncDebounceDemo() {
         }}
       </form.Field>
       <div className="flex items-center gap-3">
-        <FormSubmit disableWhenInvalid>绑定子域名</FormSubmit>
+        <FormSubmit disableWhenInvalid>绑定</FormSubmit>
         {claimed && <HueTag hue="mint" size="sm">已绑定 {claimed}</HueTag>}
       </div>
     </Form>
@@ -873,7 +864,7 @@ function FormLinkedFieldsDemo() {
                   setSaved(false)
                   field.handleChange(e.target.value)
                 }}
-                placeholder="至少 8 位字符"
+                placeholder="至少 8 位"
               />
             </FormControl>
             <FormMessage />
@@ -886,7 +877,7 @@ function FormLinkedFieldsDemo() {
         validators={{
           onChangeListenTo: ['password'],
           onChange: ({ value, fieldApi }) => {
-            if (!value) return '请再次输入以确认密码'
+            if (!value) return '请再次输入密码'
             if (value !== fieldApi.form.getFieldValue('password')) {
               return '两次输入的密码不一致'
             }
@@ -910,7 +901,6 @@ function FormLinkedFieldsDemo() {
                 placeholder="再次输入新密码"
               />
             </FormControl>
-            <FormDescription>修改上方密码时会自动触发本字段重新校验</FormDescription>
             <FormMessage />
           </FormItem>
         )}
@@ -964,7 +954,7 @@ function FormDynamicArrayDemo() {
 
             {arrayField.state.value.length === 0 ? (
               <div className="rounded-inner bg-glaze-n25 px-4 py-5 text-center text-[13px] text-glaze-n600">
-                暂无环境变量，点击右上角「新增变量」添加
+                暂无环境变量
               </div>
             ) : (
               <div className="flex flex-col gap-2.5">
@@ -980,13 +970,13 @@ function FormDynamicArrayDemo() {
                           !value.trim()
                             ? '变量名不能为空'
                             : !/^[A-Z_][A-Z0-9_]*$/.test(value)
-                              ? '需大写字母与下划线'
+                              ? '只能用大写字母、数字和下划线'
                               : undefined,
                         onSubmit: ({ value }) =>
                           !value.trim()
                             ? '变量名不能为空'
                             : !/^[A-Z_][A-Z0-9_]*$/.test(value)
-                              ? '需大写字母与下划线'
+                              ? '只能用大写字母、数字和下划线'
                               : undefined,
                       }}
                     >
@@ -1076,8 +1066,8 @@ function FormDynamicArrayDemo() {
       </form.Field>
 
       <div className="flex items-center gap-2">
-        <FormSubmit>保存环境变量</FormSubmit>
-        <FormReset onClick={() => setOutput(null)}>重置默认</FormReset>
+        <FormSubmit>保存</FormSubmit>
+        <FormReset onClick={() => setOutput(null)}>重置</FormReset>
       </div>
 
       {output && (
@@ -1106,7 +1096,7 @@ function FormNestedListenersDemo() {
         autoScale: false,
       },
       network: {
-        host: 'api.glaze.dev',
+        host: 'api.example.com',
         port: 8443,
       },
     },
@@ -1118,7 +1108,7 @@ function FormNestedListenersDemo() {
   return (
     <Form form={form} className="w-full max-w-md">
       <Fieldset>
-        <FieldsetLegend>计算规格（compute.*）</FieldsetLegend>
+        <FieldsetLegend>计算规格</FieldsetLegend>
         <form.Field
           name="compute.preset"
           listeners={{
@@ -1132,7 +1122,7 @@ function FormNestedListenersDemo() {
         >
           {(field) => (
             <FormItem field={field}>
-              <FormLabel>规格模板（切换自动联动副本与弹性伸缩）</FormLabel>
+              <FormLabel>规格模板</FormLabel>
               <Select
                 surface="white"
                 value={field.state.value}
@@ -1152,7 +1142,7 @@ function FormNestedListenersDemo() {
             {(field) => (
               <NumberField
                 surface="white"
-                label="实例副本数"
+                label="副本数"
                 unit="个"
                 min={1}
                 max={32}
@@ -1180,7 +1170,7 @@ function FormNestedListenersDemo() {
       </Fieldset>
 
       <Fieldset>
-        <FieldsetLegend>网络入口（network.*）</FieldsetLegend>
+        <FieldsetLegend>网络</FieldsetLegend>
         <div className="grid grid-cols-1 gap-3 sm:grid-cols-[1fr_120px]">
           <form.Field
             name="network.host"
@@ -1233,7 +1223,7 @@ function FormNestedListenersDemo() {
       </Fieldset>
 
       <div className="flex items-center gap-2">
-        <FormSubmit>应用集群配置</FormSubmit>
+        <FormSubmit>应用配置</FormSubmit>
         <FormReset onClick={() => setResult(null)}>恢复默认</FormReset>
       </div>
 
@@ -1264,14 +1254,14 @@ function FormRevalidateLogicDemo() {
         if (value.channel === 'webhook' && !/^https:\/\/.+/.test(value.webhookUrl.trim())) {
           return {
             fields: {
-              webhookUrl: '请输入以 https:// 开头的有效 Webhook 地址',
+              webhookUrl: '地址需以 https:// 开头',
             },
           }
         }
         if (value.channel === 'email' && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value.email.trim())) {
           return {
             fields: {
-              email: '请输入合法的接收邮箱地址',
+              email: '邮箱格式不正确',
             },
           }
         }
@@ -1280,7 +1270,7 @@ function FormRevalidateLogicDemo() {
     },
     onSubmit: ({ value }) => {
       const target = value.channel === 'webhook' ? value.webhookUrl : value.email
-      setSaved(`已启用 ${value.channel.toUpperCase()} 告警：${target}`)
+      setSaved(`告警将发送到 ${target}`)
     },
   })
 
@@ -1321,12 +1311,9 @@ function FormRevalidateLogicDemo() {
                         setSaved(null)
                         field.handleChange(e.target.value)
                       }}
-                      placeholder="https://hooks.glaze.dev/alerts"
+                      placeholder="https://hooks.example.com/alerts"
                     />
                   </FormControl>
-                  <FormDescription>
-                    首次提交前输入不打扰；提交失败后自动切换为实时输入重校验
-                  </FormDescription>
                   <FormMessage />
                 </FormItem>
               )}
@@ -1346,12 +1333,9 @@ function FormRevalidateLogicDemo() {
                         setSaved(null)
                         field.handleChange(e.target.value)
                       }}
-                      placeholder="oncall@glaze.dev"
+                      placeholder="oncall@example.com"
                     />
                   </FormControl>
-                  <FormDescription>
-                    首次提交前输入不打扰；提交失败后自动切换为实时输入重校验
-                  </FormDescription>
                   <FormMessage />
                 </FormItem>
               )}
@@ -1361,11 +1345,11 @@ function FormRevalidateLogicDemo() {
       </FormSubscribe>
 
       <div className="flex flex-wrap items-center gap-3">
-        <FormSubmit>保存告警配置</FormSubmit>
+        <FormSubmit>保存</FormSubmit>
         <FormSubscribe selector={(state) => state.submissionAttempts}>
           {(attempts) => (
             <HueTag hue={attempts > 0 ? 'peach' : 'sky'} size="xs">
-              {attempts > 0 ? `已切换为 onChange 实时校验（尝试 ${attempts} 次）` : '当前模式：提交时校验'}
+              {attempts > 0 ? '输入时校验' : '提交时校验'}
             </HueTag>
           )}
         </FormSubscribe>
@@ -1399,13 +1383,13 @@ function FormSubmitMetaDemo() {
       if (meta.action === 'draft') {
         setNotice({
           hue: 'sky',
-          text: `已保存草稿 ${value.version}（说明 ${value.changelog.length} 字）`,
+          text: `已保存草稿 ${value.version}`,
         })
         return
       }
       setNotice({
         hue: 'mint',
-        text: `已正式发布 ${value.version}！`,
+        text: `已发布 ${value.version}`,
       })
     },
   })
@@ -1416,12 +1400,12 @@ function FormSubmitMetaDemo() {
         name="version"
         validators={{
           onSubmit: ({ value }) =>
-            !/^v\d+\.\d+\.\d+$/.test(value.trim()) ? '版本号格式需如 v2.4.0' : undefined,
+            !/^v\d+\.\d+\.\d+$/.test(value.trim()) ? '格式应为 v2.4.0' : undefined,
         }}
       >
         {(field) => (
           <FormItem field={field}>
-            <FormLabel required>发布版本号</FormLabel>
+            <FormLabel required>版本号</FormLabel>
             <FormControl>
               <Input
                 name={field.name}
@@ -1454,7 +1438,7 @@ function FormSubmitMetaDemo() {
                   setNotice(null)
                   field.handleChange(e.target.value)
                 }}
-                placeholder="填写本次发布的重点更新内容..."
+                placeholder="本次更新了什么"
               />
             </FormControl>
           </FormItem>
@@ -1462,7 +1446,7 @@ function FormSubmitMetaDemo() {
       </form.Field>
 
       <div className="flex flex-wrap items-center gap-2">
-        <FormSubmit>发布上线</FormSubmit>
+        <FormSubmit>发布</FormSubmit>
         <Button
           type="button"
           variant="secondary"
@@ -1485,12 +1469,12 @@ export const INPUTS_DEMOS: Record<string, ComponentDemoGroup> = {
     hero: {
       render: () => (
         <div className="flex flex-wrap items-center gap-2.5">
-          <Button variant="primary">主按钮</Button>
-          <Button variant="secondary">次级按钮</Button>
-          <Button variant="soft" hue="periwinkle">柔和色</Button>
-          <Button variant="soft" hue="mint">薄荷色</Button>
-          <Button variant="danger">危险操作</Button>
-          <Button variant="ghost">幽灵按钮</Button>
+          <Button variant="primary">保存</Button>
+          <Button variant="secondary">取消</Button>
+          <Button variant="soft" hue="periwinkle">预览</Button>
+          <Button variant="soft" hue="mint">通过</Button>
+          <Button variant="danger">删除</Button>
+          <Button variant="ghost">跳过</Button>
           <Button variant="primary" size="icon" aria-label="新增"><Plus size={18} weight="bold" /></Button>
         </div>
       ),
@@ -1500,11 +1484,11 @@ import { Button } from '@/components/ui/button'
 export function Example() {
   return (
     <div className="flex flex-wrap items-center gap-2.5">
-      <Button variant="primary">主按钮</Button>
-      <Button variant="secondary">次级按钮</Button>
-      <Button variant="soft" hue="periwinkle">柔和色</Button>
-      <Button variant="danger">危险操作</Button>
-      <Button variant="ghost">幽灵按钮</Button>
+      <Button variant="primary">保存</Button>
+      <Button variant="secondary">取消</Button>
+      <Button variant="soft" hue="periwinkle">预览</Button>
+      <Button variant="danger">删除</Button>
+      <Button variant="ghost">跳过</Button>
       <Button variant="primary" size="icon" aria-label="新增"><Plus size={18} weight="bold" /></Button>
     </div>
   )
@@ -1514,13 +1498,12 @@ export function Example() {
       {
         id: 'sizes',
         title: '尺寸',
-        description: '提供 sm / md / lg / icon 四种尺寸，默认 md 为 44px 胶囊高度。',
         minHeight: 150,
         render: () => (
           <div className="flex flex-wrap items-center gap-3">
-            <Button size="sm">小型 sm</Button>
-            <Button size="md">标准 md (44px)</Button>
-            <Button size="lg">大型 lg</Button>
+            <Button size="sm">小号</Button>
+            <Button size="md">默认</Button>
+            <Button size="lg">大号</Button>
             <Button size="icon" aria-label="添加"><Plus size={18} weight="bold" /></Button>
           </div>
         ),
@@ -1530,9 +1513,9 @@ import { Button } from '@/components/ui/button'
 export function Example() {
   return (
     <div className="flex items-center gap-3">
-      <Button size="sm">小型 sm</Button>
-      <Button size="md">标准 md</Button>
-      <Button size="lg">大型 lg</Button>
+      <Button size="sm">小号</Button>
+      <Button size="md">默认</Button>
+      <Button size="lg">大号</Button>
       <Button size="icon" aria-label="添加"><Plus size={18} /></Button>
     </div>
   )
@@ -1540,8 +1523,7 @@ export function Example() {
       },
       {
         id: 'soft-hues',
-        title: '柔和变体',
-        description: 'variant="soft" 搭配 hue 可渲染全部 9 组柔彩色相。',
+        title: '颜色',
         minHeight: 160,
         render: () => (
           <div className="flex flex-wrap items-center justify-center gap-2">
@@ -1567,17 +1549,17 @@ export function Example() {
       },
       {
         id: 'dark-variants',
-        title: '深色表面',
-        description: '深色卡片上使用 variant="dark-surface"，珊瑚卡片上使用 "dark-on-coral"。',
+        title: '深色背景',
+        description: '深色卡片上用 variant="dark-surface"，珊瑚色卡片上用 "dark-on-coral"。',
         surface: 'dark',
         minHeight: 150,
         render: () => (
           <div className="flex flex-wrap items-center gap-3">
-            <Button variant="dark-surface">深色卡次级操作</Button>
+            <Button variant="dark-surface">查看详情</Button>
             <Button variant="dark-surface" size="icon" aria-label="新增">
               <Plus size={18} weight="bold" />
             </Button>
-            <Button variant="dark-on-coral">珊瑚卡高对比按钮</Button>
+            <Button variant="dark-on-coral">立即处理</Button>
           </div>
         ),
         code: `import { Button } from '@/components/ui/button'
@@ -1585,16 +1567,16 @@ export function Example() {
 export function Example() {
   return (
     <div className="flex gap-3">
-      <Button variant="dark-surface">深色卡操作</Button>
-      <Button variant="dark-on-coral">珊瑚卡按钮</Button>
+      <Button variant="dark-surface">查看详情</Button>
+      <Button variant="dark-on-coral">立即处理</Button>
     </div>
   )
 }`,
       },
       {
         id: 'states-and-render',
-        title: '加载与多态',
-        description: 'focusableWhenDisabled 让加载中的按钮保留焦点，render={<a />} 将按钮渲染为链接。',
+        title: '加载与链接',
+        description: 'focusableWhenDisabled 让加载中的按钮保留焦点；render={<a />} 把按钮渲染成链接。',
         minHeight: 150,
         render: () => <ButtonLoadingDemo />,
         code: `import * as React from 'react'
@@ -1607,10 +1589,10 @@ export function Example() {
     <div className="flex flex-wrap items-center gap-2.5">
       <Button disabled={loading} focusableWhenDisabled onClick={() => setLoading(true)}>
         {loading && <CircleNotch size={16} className="animate-spin" />}
-        <span>{loading ? '正在部署...' : '提交'}</span>
+        <span>{loading ? '部署中' : '部署'}</span>
       </Button>
       <Button variant="soft" hue="sky" render={<a href="#examples" />} nativeButton={false}>
-        <span>作为链接渲染</span>
+        <span>查看文档</span>
         <ArrowRight size={15} />
       </Button>
     </div>
@@ -1624,8 +1606,8 @@ export function Example() {
     hero: {
       render: () => (
         <div className="flex w-full max-w-sm flex-col gap-3">
-          <Input placeholder="搜索组件或节点名称..." leadingIcon={<MagnifyingGlass size={16} />} />
-          <Input defaultValue="glaze-prod-01" surface="soft" />
+          <Input placeholder="搜索节点" leadingIcon={<MagnifyingGlass size={16} />} />
+          <Input defaultValue="web-prod-01" surface="soft" />
         </div>
       ),
       code: `import { MagnifyingGlass } from '@phosphor-icons/react'
@@ -1634,8 +1616,8 @@ import { Input } from '@/components/ui/input'
 export function Example() {
   return (
     <div className="flex flex-col gap-3">
-      <Input placeholder="搜索组件..." leadingIcon={<MagnifyingGlass size={16} />} />
-      <Input defaultValue="glaze-prod-01" />
+      <Input placeholder="搜索节点" leadingIcon={<MagnifyingGlass size={16} />} />
+      <Input defaultValue="web-prod-01" />
     </div>
   )
 }`,
@@ -1643,15 +1625,14 @@ export function Example() {
     examples: [
       {
         id: 'decorators',
-        title: '前后装饰',
-        description: '用 leadingIcon 与 trailingElement 实现一键清空、密码显隐与域名后缀。',
+        title: '图标与后缀',
         render: () => <InputDecoratorsDemo />,
         code: `import * as React from 'react'
 import { Eye, EyeSlash, MagnifyingGlass, X } from '@phosphor-icons/react'
 import { Input } from '@/components/ui/input'
 
 export function Example() {
-  const [value, setValue] = React.useState('glaze-ui')
+  const [value, setValue] = React.useState('季度报表')
   const [show, setShow] = React.useState(false)
   return (
     <div className="flex flex-col gap-3">
@@ -1672,14 +1653,14 @@ export function Example() {
       },
       {
         id: 'sizes-and-surface',
-        title: '尺寸与表面',
-        description: 'inputSize 提供 sm / md 两种尺寸，置于画布上时使用 surface="white"。',
+        title: '尺寸与背景',
+        description: 'inputSize 取 sm / md；放在页面背景上时用 surface="white"。',
         surface: 'canvas',
         minHeight: 160,
         render: () => (
           <div className="flex w-full max-w-sm flex-col gap-3">
-            <Input inputSize="sm" surface="white" placeholder="紧凑尺寸 sm（36px）" />
-            <Input inputSize="md" surface="white" placeholder="标准尺寸 md（44px）" />
+            <Input inputSize="sm" surface="white" placeholder="小号" />
+            <Input inputSize="md" surface="white" placeholder="默认" />
           </div>
         ),
         code: `import { Input } from '@/components/ui/input'
@@ -1687,8 +1668,8 @@ export function Example() {
 export function Example() {
   return (
     <div className="flex flex-col gap-3">
-      <Input inputSize="sm" surface="white" placeholder="紧凑尺寸 sm" />
-      <Input inputSize="md" surface="white" placeholder="标准尺寸 md" />
+      <Input inputSize="sm" surface="white" placeholder="小号" />
+      <Input inputSize="md" surface="white" placeholder="默认" />
     </div>
   )
 }`,
@@ -1696,12 +1677,11 @@ export function Example() {
       {
         id: 'disabled-readonly',
         title: '禁用与只读',
-        description: 'disabled 不可交互，readOnly 仍可选中并复制内容。',
         minHeight: 150,
         render: () => (
           <div className="flex w-full max-w-sm flex-col gap-3">
-            <Input disabled defaultValue="已锁定不可编辑" />
-            <Input readOnly defaultValue="https://raw.githubusercontent.com/pengtikui/glaze-ui" />
+            <Input disabled defaultValue="web-prod-01" />
+            <Input readOnly defaultValue="https://example.com/invite/8f3k2a" />
           </div>
         ),
         code: `import { Input } from '@/components/ui/input'
@@ -1709,8 +1689,8 @@ export function Example() {
 export function Example() {
   return (
     <div className="flex flex-col gap-3">
-      <Input disabled defaultValue="已锁定不可编辑" />
-      <Input readOnly defaultValue="只读地址，可复制" />
+      <Input disabled defaultValue="web-prod-01" />
+      <Input readOnly defaultValue="https://example.com/invite/8f3k2a" />
     </div>
   )
 }`,
@@ -1735,7 +1715,7 @@ export function Example() {
       {
         id: 'scrub-and-controlled',
         title: '拖拽微调',
-        description: '传入 label 即启用 ScrubArea，按住标签左右拖动可调整受控数值。',
+        description: '传 label 后，按住标签左右拖动可以调整数值。',
         render: () => <NumberFieldControlledDemo />,
         code: `import * as React from 'react'
 import { NumberField } from '@/components/ui/number-field'
@@ -1744,7 +1724,7 @@ export function Example() {
   const [replicas, setReplicas] = React.useState<number | null>(3)
   return (
     <NumberField
-      label="节点副本数（按住标签左右拖动）"
+      label="副本数"
       value={replicas}
       onValueChange={setReplicas}
       min={1}
@@ -1757,7 +1737,7 @@ export function Example() {
       {
         id: 'formatting-steps',
         title: '格式与步长',
-        description: 'format 透传 Intl.NumberFormatOptions 显示货币与百分比，step / smallStep 控制步长。',
+        description: 'format 接受 Intl.NumberFormatOptions；step / smallStep 设置步长。',
         render: () => (
           <div className="flex w-full max-w-md flex-wrap items-end justify-center gap-4">
             <NumberField
@@ -1803,14 +1783,13 @@ export function Example() {
       },
       {
         id: 'surface-disabled',
-        title: '表面与禁用',
-        description: '画布背景下使用 surface="white"，disabled 锁定数值。',
+        title: '背景与禁用',
         surface: 'canvas',
         minHeight: 160,
         render: () => (
           <div className="flex flex-wrap items-end justify-center gap-4">
             <NumberField surface="white" label="最大连接数" defaultValue={128} step={16} />
-            <NumberField surface="white" label="已锁定配额" defaultValue={64} disabled />
+            <NumberField surface="white" label="配额" defaultValue={64} disabled />
           </div>
         ),
         code: `import { NumberField } from '@/components/ui/number-field'
@@ -1819,7 +1798,7 @@ export function Example() {
   return (
     <div className="flex gap-4">
       <NumberField surface="white" label="最大连接数" defaultValue={128} step={16} />
-      <NumberField surface="white" label="已锁定配额" defaultValue={64} disabled />
+      <NumberField surface="white" label="配额" defaultValue={64} disabled />
     </div>
   )
 }`,
@@ -1839,18 +1818,23 @@ export function Example() {
     examples: [
       {
         id: 'controlled-verify',
-        title: '受控校验',
-        description: '通过 value 与 onValueChange 受控，输满 6 位后即时反馈校验结果。',
+        title: '校验结果',
         render: () => <OTPVerifyDemo />,
         code: `import * as React from 'react'
+import { HueTag } from '@/components/ui/hue-tag'
 import { OTPField } from '@/components/ui/otp-field'
 
 export function Example() {
   const [code, setCode] = React.useState('')
+  const valid = code === '123456'
   return (
-    <div className="flex flex-col items-center gap-2">
+    <div className="flex flex-col items-center gap-3">
       <OTPField length={6} value={code} onValueChange={setCode} />
-      <span className="text-[12px]">当前输入：{code || '空'}</span>
+      {code.length === 6 && (
+        <HueTag hue={valid ? 'mint' : 'coral'} size="sm">
+          {valid ? '验证通过' : '验证码不正确'}
+        </HueTag>
+      )}
     </div>
   )
 }`,
@@ -1858,7 +1842,7 @@ export function Example() {
       {
         id: 'length-and-separator',
         title: '长度与分隔',
-        description: 'length 设置位数，separatorAt 设置分隔位置，传 0 则不显示分隔。',
+        description: 'separatorAt 设置分隔位置，传 0 不显示。',
         minHeight: 170,
         render: () => (
           <div className="flex flex-col items-center gap-4">
@@ -1879,8 +1863,7 @@ export function Example() {
       },
       {
         id: 'mask-disabled',
-        title: '掩码与禁用',
-        description: 'mask 以圆点隐藏输入内容，disabled 锁定已提交的验证码。',
+        title: '密文与禁用',
         minHeight: 170,
         render: () => (
           <div className="flex flex-col items-center gap-4">
@@ -1911,8 +1894,8 @@ export function Example() {
   return (
     <div className="flex flex-col gap-3">
       <Checkbox defaultChecked label="开启自动快照备份" description="每日 03:00 执行" />
-      <Checkbox indeterminate label="半选状态示例" />
-      <Checkbox disabled label="禁用状态选项" />
+      <Checkbox indeterminate label="全部节点" />
+      <Checkbox disabled label="异地备份" />
     </div>
   )
 }`,
@@ -1921,7 +1904,6 @@ export function Example() {
       {
         id: 'controlled',
         title: '受控模式',
-        description: '通过 checked 与 onCheckedChange 受控，勾选后才启用提交按钮。',
         render: () => <CheckboxControlledDemo />,
         code: `import * as React from 'react'
 import { Button } from '@/components/ui/button'
@@ -1931,8 +1913,8 @@ export function Example() {
   const [agreed, setAgreed] = React.useState(false)
   return (
     <div className="flex flex-col items-start gap-3">
-      <Checkbox checked={agreed} onCheckedChange={setAgreed} label="我已阅读并同意服务 SLA 协议" />
-      <Button size="sm" disabled={!agreed}>立即部署</Button>
+      <Checkbox checked={agreed} onCheckedChange={setAgreed} label="我已阅读并同意服务协议" />
+      <Button size="sm" disabled={!agreed}>部署</Button>
     </div>
   )
 }`,
@@ -1940,13 +1922,12 @@ export function Example() {
       {
         id: 'disabled-states',
         title: '禁用状态',
-        description: 'disabled 可与未选、已选、半选（indeterminate）三种状态组合。',
         minHeight: 160,
         render: () => (
           <div className="flex flex-col gap-2.5">
-            <Checkbox disabled label="未选中禁用项" />
-            <Checkbox disabled defaultChecked label="已选中禁用项（系统必选）" />
-            <Checkbox disabled indeterminate label="半选禁用项" />
+            <Checkbox disabled label="短信通知" />
+            <Checkbox disabled defaultChecked label="邮件通知" />
+            <Checkbox disabled indeterminate label="全部通知" />
           </div>
         ),
         code: `import { Checkbox } from '@/components/ui/checkbox'
@@ -1954,9 +1935,9 @@ export function Example() {
 export function Example() {
   return (
     <div className="flex flex-col gap-2.5">
-      <Checkbox disabled label="未选中禁用项" />
-      <Checkbox disabled defaultChecked label="已选中禁用项" />
-      <Checkbox disabled indeterminate label="半选禁用项" />
+      <Checkbox disabled label="短信通知" />
+      <Checkbox disabled defaultChecked label="邮件通知" />
+      <Checkbox disabled indeterminate label="全部通知" />
     </div>
   )
 }`,
@@ -1985,8 +1966,8 @@ export function Example() {
     examples: [
       {
         id: 'parent-select-all',
-        title: '全选联动',
-        description: '为 CheckboxGroup 传入 allValues，并给顶部 Checkbox 加 parent，自动联动全选与半选。',
+        title: '全选',
+        description: 'CheckboxGroup 传 allValues，全选项加 parent。',
         render: () => <CheckboxGroupParentDemo />,
         code: `import * as React from 'react'
 import { Checkbox } from '@/components/ui/checkbox'
@@ -1998,7 +1979,7 @@ export function Example() {
   const [selected, setSelected] = React.useState(['read', 'write'])
   return (
     <CheckboxGroup value={selected} onValueChange={setSelected} allValues={ALL}>
-      <Checkbox parent label="全部项目权限" />
+      <Checkbox parent label="全部权限" />
       <div className="ml-6 flex flex-col gap-2">
         <Checkbox value="read" label="只读查看" />
         <Checkbox value="write" label="配置编辑" />
@@ -2012,11 +1993,10 @@ export function Example() {
       {
         id: 'disabled-group',
         title: '整组禁用',
-        description: '在 CheckboxGroup 上设置 disabled 禁用全部选项，并用 Fieldset 提供分组标题。',
         minHeight: 170,
         render: () => (
           <Fieldset className="w-full max-w-xs">
-            <FieldsetLegend>只读合规策略</FieldsetLegend>
+            <FieldsetLegend>合规策略</FieldsetLegend>
             <CheckboxGroup defaultValue={['tls', 'audit']} disabled>
               <Checkbox name="tls" label="强制 TLS 1.3 加密" />
               <Checkbox name="audit" label="保留 90 天审计日志" />
@@ -2031,7 +2011,7 @@ import { Fieldset, FieldsetLegend } from '@/components/ui/fieldset'
 export function Example() {
   return (
     <Fieldset>
-      <FieldsetLegend>只读合规策略</FieldsetLegend>
+      <FieldsetLegend>合规策略</FieldsetLegend>
       <CheckboxGroup defaultValue={['tls']} disabled>
         <Checkbox name="tls" label="强制 TLS 1.3" />
         <Checkbox name="public" label="允许匿名访问" />
@@ -2062,8 +2042,7 @@ export function Example() {
     examples: [
       {
         id: 'card-style',
-        title: '卡片模式',
-        description: '传入 card 将 Radio 渲染为圆角卡片，选中时高亮底色与边框。',
+        title: '卡片样式',
         render: () => <RadioCardDemo />,
         code: `import * as React from 'react'
 import { Radio } from '@/components/ui/radio'
@@ -2073,8 +2052,8 @@ export function Example() {
   const [plan, setPlan] = React.useState('pro')
   return (
     <RadioGroup value={plan} onValueChange={(v) => setPlan(String(v))}>
-      <Radio card value="starter" label="Starter · 免费" description="适合个人 Homelab" />
-      <Radio card value="pro" label="Pro · ¥99 / 月" description="无限节点与自动异地冷备" />
+      <Radio card value="starter" label="入门版 · 免费" description="3 个边缘节点" />
+      <Radio card value="pro" label="专业版 · ¥99 / 月" description="不限节点，自动异地备份" />
     </RadioGroup>
   )
 }`,
@@ -2082,7 +2061,6 @@ export function Example() {
       {
         id: 'horizontal-and-disabled',
         title: '横排与禁用',
-        description: 'RadioGroup 通过 className="flex-row" 横向排列，单个 Radio 可设置 disabled。',
         minHeight: 140,
         render: () => (
           <RadioGroup defaultValue="monthly" className="flex-row flex-wrap gap-5">
@@ -2126,8 +2104,7 @@ export function Example() {
     examples: [
       {
         id: 'cards',
-        title: '卡片单选组',
-        description: '通过 value 与 onValueChange 受控，配合 Radio 的 card 属性呈现方案选择。',
+        title: '卡片样式',
         render: () => <RadioCardDemo />,
         code: `import * as React from 'react'
 import { Radio } from '@/components/ui/radio'
@@ -2137,8 +2114,8 @@ export function Example() {
   const [plan, setPlan] = React.useState('pro')
   return (
     <RadioGroup value={plan} onValueChange={(v) => setPlan(String(v))}>
-      <Radio card value="starter" label="Starter" description="3 个节点" />
-      <Radio card value="pro" label="Pro" description="无限节点与冷备" />
+      <Radio card value="starter" label="入门版" description="3 个边缘节点" />
+      <Radio card value="pro" label="专业版" description="不限节点，自动异地备份" />
     </RadioGroup>
   )
 }`,
@@ -2146,13 +2123,12 @@ export function Example() {
       {
         id: 'with-fieldset',
         title: '分组标题',
-        description: '用 Fieldset 与 FieldsetLegend 为单选组提供无障碍分组标题。',
         render: () => (
           <Fieldset className="w-full max-w-sm">
-            <FieldsetLegend>默认发布通道</FieldsetLegend>
+            <FieldsetLegend>更新通道</FieldsetLegend>
             <RadioGroup defaultValue="stable" name="channel">
-              <Radio value="stable" label="Stable 稳定版" description="仅推送通过全量回归验证的版本" />
-              <Radio value="canary" label="Canary 金丝雀" description="第一时间体验最新实验特性" />
+              <Radio value="stable" label="稳定版" description="只推送完成全量测试的版本" />
+              <Radio value="canary" label="测试版" description="最早用到新功能" />
             </RadioGroup>
           </Fieldset>
         ),
@@ -2163,10 +2139,10 @@ import { RadioGroup } from '@/components/ui/radio-group'
 export function Example() {
   return (
     <Fieldset>
-      <FieldsetLegend>默认发布通道</FieldsetLegend>
+      <FieldsetLegend>更新通道</FieldsetLegend>
       <RadioGroup defaultValue="stable" name="channel">
-        <Radio value="stable" label="Stable 稳定版" />
-        <Radio value="canary" label="Canary 金丝雀" />
+        <Radio value="stable" label="稳定版" />
+        <Radio value="canary" label="测试版" />
       </RadioGroup>
     </Fieldset>
   )
@@ -2197,8 +2173,7 @@ export function Example() {
     examples: [
       {
         id: 'segmented-labels',
-        title: '分段与标签',
-        description: 'variant="segmented" 提供浅色、深色、跟随系统三态，showLabels 显示文字标签。',
+        title: '分段样式',
         minHeight: 150,
         render: () => (
           <div className="flex flex-col items-center gap-4">
@@ -2220,7 +2195,7 @@ export function Example() {
       {
         id: 'use-theme',
         title: '自定义控件',
-        description: '用 @/lib/theme 的 useTheme 读取与设置主题偏好，自建控件与其他实例保持同步。',
+        description: 'useTheme() 读取和设置主题，与页面上其他开关保持同步。',
         minHeight: 170,
         render: () => <ThemeHookDemo />,
         code: `import { Button } from '@/components/ui/button'
@@ -2248,7 +2223,7 @@ export function Example() {
       {
         id: 'scoped',
         title: '局部主题',
-        description: '给容器加上 .dark 或 .light 类名，即可锁定该区域的主题。',
+        description: '给容器加 .dark 或 .light 类名，固定这一块的主题。',
         minHeight: 220,
         render: () => (
           <div className="grid w-full max-w-xl grid-cols-2 gap-3">
@@ -2259,11 +2234,11 @@ export function Example() {
               >
                 <span className="text-[12px] font-semibold text-glaze-n600">.{mode}</span>
                 <div className="flex flex-col gap-2.5 rounded-inner bg-glaze-n0 p-3.5">
-                  <span className="text-[13px] font-bold">白卡 · N0</span>
+                  <span className="text-[13px] font-bold">本月账单</span>
                   <div className="flex items-center gap-2">
-                    <Button size="sm">主按钮</Button>
+                    <Button size="sm">支付</Button>
                     <Button size="sm" variant="soft" hue="periwinkle">
-                      柔彩
+                      查看
                     </Button>
                   </div>
                 </div>
@@ -2279,8 +2254,8 @@ export function Example() {
       {(['light', 'dark'] as const).map((mode) => (
         <div key={mode} className={\`\${mode} rounded-tile bg-glaze-canvas p-4 text-glaze-n900\`}>
           <div className="rounded-inner bg-glaze-n0 p-3.5">
-            <Button size="sm">主按钮</Button>
-            <Button size="sm" variant="soft" hue="periwinkle">柔彩</Button>
+            <Button size="sm">支付</Button>
+            <Button size="sm" variant="soft" hue="periwinkle">查看</Button>
           </div>
         </div>
       ))}
@@ -2302,7 +2277,7 @@ export function Example() {
   return (
     <label className="flex cursor-pointer items-center gap-2.5 text-[14px] font-medium">
       <Switch checked={enabled} onCheckedChange={setEnabled} hue="mint" />
-      <span>启用广告拦截</span>
+      <span>广告拦截</span>
     </label>
   )
 }`,
@@ -2310,8 +2285,7 @@ export function Example() {
     examples: [
       {
         id: 'hues-and-sizes',
-        title: '尺寸与色相',
-        description: 'size 提供 sm / md 两种尺寸，hue 切换柔彩或 ink 色相。',
+        title: '尺寸与颜色',
         minHeight: 160,
         render: () => (
           <div className="flex flex-col items-center gap-4">
@@ -2326,11 +2300,11 @@ export function Example() {
             <div className="flex items-center gap-5 text-[12px] text-glaze-n600">
               <label className="flex cursor-pointer items-center gap-2">
                 <Switch defaultChecked size="sm" hue="periwinkle" />
-                <span>sm 紧凑</span>
+                <span>sm</span>
               </label>
               <label className="flex cursor-pointer items-center gap-2">
                 <Switch defaultChecked size="md" hue="periwinkle" />
-                <span>md 标准</span>
+                <span>md</span>
               </label>
             </div>
           </div>
@@ -2350,7 +2324,7 @@ export function Example() {
       {
         id: 'settings-list',
         title: '设置列表',
-        description: '用 label 包裹整行与 Switch，点击行内任意位置即可切换。',
+        description: '用 label 包住整行，点哪里都能切换。',
         render: () => <SwitchSettingsListDemo />,
         code: `import * as React from 'react'
 import { Switch } from '@/components/ui/switch'
@@ -2382,8 +2356,8 @@ export function Example() {
   const [range, setRange] = React.useState<[number, number]>([25, 78])
   return (
     <div className="flex flex-col gap-5">
-      <Slider value={val} onValueChange={(v) => setVal(Number(v))} label="亮度调节" unit="%" hue="periwinkle" />
-      <Slider value={range} onValueChange={(v) => Array.isArray(v) && setRange([v[0], v[1]])} label="告警阈值区间" unit="%" hue="aqua" />
+      <Slider value={val} onValueChange={(v) => setVal(Number(v))} label="亮度" unit="%" hue="periwinkle" />
+      <Slider value={range} onValueChange={(v) => Array.isArray(v) && setRange([v[0], v[1]])} label="告警阈值" unit="%" hue="aqua" />
     </div>
   )
 }`,
@@ -2391,8 +2365,7 @@ export function Example() {
     examples: [
       {
         id: 'live-preview',
-        title: '实时联动',
-        description: '通过 value 与 onValueChange 受控，配合 min / max / step 实时驱动圆角预览。',
+        title: '联动预览',
         render: () => <SliderInteractiveRadiusDemo />,
         code: `import * as React from 'react'
 import { Slider } from '@/components/ui/slider'
@@ -2406,7 +2379,7 @@ export function Example() {
       min={4}
       max={36}
       step={2}
-      label="容器圆角"
+      label="圆角"
       unit="px"
       hue="sky"
     />
@@ -2415,13 +2388,12 @@ export function Example() {
       },
       {
         id: 'hues-and-disabled',
-        title: '色相与禁用',
-        description: 'hue 切换色相，showValue={false} 隐藏数值，disabled 禁止拖动。',
+        title: '颜色与禁用',
         render: () => (
           <div className="flex w-full max-w-sm flex-col gap-4">
-            <Slider defaultValue={82} label="薄荷主题" unit="%" hue="mint" />
-            <Slider defaultValue={54} label="隐藏数值显示" showValue={false} hue="coral" />
-            <Slider defaultValue={40} label="只读锁定阈值" unit="%" hue="ink" disabled />
+            <Slider defaultValue={82} label="音量" unit="%" hue="mint" />
+            <Slider defaultValue={54} label="对比度" showValue={false} hue="coral" />
+            <Slider defaultValue={40} label="配额上限" unit="%" hue="ink" disabled />
           </div>
         ),
         code: `import { Slider } from '@/components/ui/slider'
@@ -2429,9 +2401,9 @@ export function Example() {
 export function Example() {
   return (
     <div className="flex flex-col gap-4">
-      <Slider defaultValue={82} label="薄荷主题" unit="%" hue="mint" />
-      <Slider defaultValue={54} label="隐藏数值" showValue={false} hue="coral" />
-      <Slider defaultValue={40} label="禁用状态" unit="%" disabled />
+      <Slider defaultValue={82} label="音量" unit="%" hue="mint" />
+      <Slider defaultValue={54} label="对比度" showValue={false} hue="coral" />
+      <Slider defaultValue={40} label="配额上限" unit="%" disabled />
     </div>
   )
 }`,
@@ -2458,7 +2430,6 @@ export function Example() {
       {
         id: 'controlled-states',
         title: '受控模式',
-        description: '通过 pressed 与 onPressedChange 受控，随按下状态切换图标与文案。',
         minHeight: 150,
         render: () => <ToggleControlledDemo />,
         code: `import * as React from 'react'
@@ -2478,17 +2449,16 @@ export function Example() {
       {
         id: 'disabled',
         title: '禁用状态',
-        description: '设置 disabled 后不可点击，未激活与已激活两种状态均可禁用。',
         minHeight: 140,
         render: () => (
           <div className="flex items-center gap-3">
-            <Toggle disabled aria-label="禁用未激活">
+            <Toggle disabled aria-label="加粗">
               <TextB size={16} weight="bold" />
-              <span>未激活禁用</span>
+              <span>加粗</span>
             </Toggle>
-            <Toggle disabled defaultPressed aria-label="禁用已激活">
+            <Toggle disabled defaultPressed aria-label="锁定">
               <Lock size={16} weight="bold" />
-              <span>已激活锁定</span>
+              <span>已锁定</span>
             </Toggle>
           </div>
         ),
@@ -2497,8 +2467,8 @@ export function Example() {
 export function Example() {
   return (
     <div className="flex gap-3">
-      <Toggle disabled>未激活禁用</Toggle>
-      <Toggle disabled defaultPressed>已激活锁定</Toggle>
+      <Toggle disabled>加粗</Toggle>
+      <Toggle disabled defaultPressed>已锁定</Toggle>
     </div>
   )
 }`,
@@ -2526,8 +2496,7 @@ export function Example() {
     examples: [
       {
         id: 'multiple',
-        title: '多选模式',
-        description: '设置 multiple 后可同时激活多个 Toggle，适合富文本格式工具栏。',
+        title: '多选',
         minHeight: 160,
         render: () => <ToggleGroupMultipleDemo />,
         code: `import * as React from 'react'
@@ -2549,12 +2518,11 @@ export function Example() {
       {
         id: 'text-and-disabled',
         title: '文本与禁用',
-        description: '用纯文字 Toggle 组成紧凑的时间范围切换，单项可设置 disabled。',
         minHeight: 150,
         render: () => (
           <div className="flex flex-wrap items-center gap-4">
             <ToggleGroup defaultValue={['7d']}>
-              <Toggle value="24h" size="sm">24h</Toggle>
+              <Toggle value="24h" size="sm">24 小时</Toggle>
               <Toggle value="7d" size="sm">7 天</Toggle>
               <Toggle value="30d" size="sm">30 天</Toggle>
               <Toggle value="all" size="sm" disabled>全部</Toggle>
@@ -2567,7 +2535,7 @@ import { ToggleGroup } from '@/components/ui/toggle-group'
 export function Example() {
   return (
     <ToggleGroup defaultValue={['7d']}>
-      <Toggle value="24h" size="sm">24h</Toggle>
+      <Toggle value="24h" size="sm">24 小时</Toggle>
       <Toggle value="7d" size="sm">7 天</Toggle>
       <Toggle value="30d" size="sm">30 天</Toggle>
       <Toggle value="all" size="sm" disabled>全部</Toggle>
@@ -2583,9 +2551,9 @@ export function Example() {
       render: () => (
         <div className="w-full max-w-sm">
           <Field name="domain">
-            <FieldLabel>自定义 Registry 域名</FieldLabel>
+            <FieldLabel>自定义域名</FieldLabel>
             <Input defaultValue="https://example.com" />
-            <FieldDescription>用于生成 shadcn CLI 安装地址</FieldDescription>
+            <FieldDescription>生效约需 10 分钟</FieldDescription>
           </Field>
         </div>
       ),
@@ -2595,9 +2563,9 @@ import { Input } from '@/components/ui/input'
 export function Example() {
   return (
     <Field name="domain">
-      <FieldLabel>自定义 Registry 域名</FieldLabel>
+      <FieldLabel>自定义域名</FieldLabel>
       <Input placeholder="https://example.com" />
-      <FieldDescription>用于生成 shadcn CLI 安装地址</FieldDescription>
+      <FieldDescription>生效约需 10 分钟</FieldDescription>
     </Field>
   )
 }`,
@@ -2605,8 +2573,8 @@ export function Example() {
     examples: [
       {
         id: 'validation-errors',
-        title: '约束校验',
-        description: 'FieldError 的 match 对应原生 ValidityState，失焦校验后按错误类型显示提示。',
+        title: '校验提示',
+        description: 'FieldError 的 match 对应原生 ValidityState 的键。',
         render: () => <FieldValidationDemo />,
         code: `import { Button } from '@/components/ui/button'
 import { Field, FieldDescription, FieldError, FieldLabel } from '@/components/ui/field'
@@ -2617,30 +2585,30 @@ export function Example() {
     <form className="flex flex-col gap-4" onSubmit={(e) => e.preventDefault()}>
       <Field name="slug" validationMode="onBlur">
         <FieldLabel>仓库名称</FieldLabel>
-        <Input required pattern="^[a-z0-9-]+$" placeholder="glaze-design-system" />
+        <Input required pattern="^[a-z0-9-]+$" placeholder="例如 order-service" />
         <FieldDescription>仅小写字母、数字和连字符</FieldDescription>
         <FieldError match="valueMissing">仓库名称不能为空</FieldError>
         <FieldError match="patternMismatch">只能包含小写字母、数字和连字符 (-)</FieldError>
       </Field>
-      <Button type="submit" size="sm">验证字段</Button>
+      <Button type="submit" size="sm">提交</Button>
     </form>
   )
 }`,
       },
       {
         id: 'disabled-and-invalid',
-        title: '禁用与无效',
-        description: 'Field 的 disabled 会同步到内部控件，invalid 强制显示 FieldError。',
+        title: '禁用与报错',
+        description: 'disabled 会传给内部控件；invalid 直接显示 FieldError。',
         render: () => (
           <div className="flex w-full max-w-sm flex-col gap-4">
             <Field name="org" disabled>
-              <FieldLabel>所属组织（只读锁定）</FieldLabel>
-              <Input defaultValue="glaze-core" />
-              <FieldDescription>如需迁移组织请联系管理员</FieldDescription>
+              <FieldLabel>所属组织</FieldLabel>
+              <Input defaultValue="acme-core" />
+              <FieldDescription>迁移组织请联系管理员</FieldDescription>
             </Field>
             <Field name="token" invalid>
               <FieldLabel>访问令牌</FieldLabel>
-              <Input defaultValue="glz_expired_920" />
+              <Input defaultValue="tok_expired_920" />
               <FieldError match={true}>该令牌已过期，请重新生成</FieldError>
             </Field>
           </div>
@@ -2653,11 +2621,11 @@ export function Example() {
     <div className="flex flex-col gap-4">
       <Field name="org" disabled>
         <FieldLabel>所属组织</FieldLabel>
-        <Input defaultValue="glaze-core" />
+        <Input defaultValue="acme-core" />
       </Field>
       <Field name="token" invalid>
         <FieldLabel>访问令牌</FieldLabel>
-        <Input defaultValue="glz_expired_920" />
+        <Input defaultValue="tok_expired_920" />
         <FieldError match={true}>该令牌已过期</FieldError>
       </Field>
     </div>
@@ -2671,13 +2639,13 @@ export function Example() {
     hero: {
       render: () => (
         <Fieldset className="w-full max-w-md">
-          <FieldsetLegend>通知通道设置</FieldsetLegend>
+          <FieldsetLegend>通知设置</FieldsetLegend>
           <label className="flex cursor-pointer items-center justify-between text-[14px]">
             <span>Webhook 告警</span>
             <Switch defaultChecked hue="sky" />
           </label>
           <label className="flex cursor-pointer items-center justify-between text-[14px]">
-            <span>邮件日报汇总</span>
+            <span>邮件日报</span>
             <Switch hue="periwinkle" />
           </label>
         </Fieldset>
@@ -2688,13 +2656,13 @@ import { Switch } from '@/components/ui/switch'
 export function Example() {
   return (
     <Fieldset>
-      <FieldsetLegend>通知通道设置</FieldsetLegend>
+      <FieldsetLegend>通知设置</FieldsetLegend>
       <label className="flex items-center justify-between">
         <span>Webhook 告警</span>
         <Switch defaultChecked hue="sky" />
       </label>
       <label className="flex items-center justify-between">
-        <span>邮件日报汇总</span>
+        <span>邮件日报</span>
         <Switch hue="periwinkle" />
       </label>
     </Fieldset>
@@ -2705,17 +2673,16 @@ export function Example() {
       {
         id: 'multi-field-group',
         title: '字段分组',
-        description: '用 Fieldset 包裹多个相关 Field，由 FieldsetLegend 提供分组标题。',
         render: () => (
           <Fieldset className="w-full max-w-md">
-            <FieldsetLegend>TLS 证书配置</FieldsetLegend>
+            <FieldsetLegend>TLS 证书</FieldsetLegend>
             <Field name="cn">
               <FieldLabel>主域名</FieldLabel>
-              <Input surface="white" defaultValue="registry.glaze.dev" />
+              <Input surface="white" defaultValue="shop.example.com" />
             </Field>
             <Field name="email">
-              <FieldLabel>ACME 续期邮箱</FieldLabel>
-              <Input surface="white" type="email" defaultValue="ops@glaze.dev" />
+              <FieldLabel>续期提醒邮箱</FieldLabel>
+              <Input surface="white" type="email" defaultValue="ops@example.com" />
             </Field>
           </Fieldset>
         ),
@@ -2726,14 +2693,14 @@ import { Input } from '@/components/ui/input'
 export function Example() {
   return (
     <Fieldset>
-      <FieldsetLegend>TLS 证书配置</FieldsetLegend>
+      <FieldsetLegend>TLS 证书</FieldsetLegend>
       <Field name="cn">
         <FieldLabel>主域名</FieldLabel>
-        <Input surface="white" defaultValue="registry.glaze.dev" />
+        <Input surface="white" defaultValue="shop.example.com" />
       </Field>
       <Field name="email">
-        <FieldLabel>ACME 续期邮箱</FieldLabel>
-        <Input surface="white" type="email" defaultValue="ops@glaze.dev" />
+        <FieldLabel>续期提醒邮箱</FieldLabel>
+        <Input surface="white" type="email" defaultValue="ops@example.com" />
       </Field>
     </Fieldset>
   )
@@ -2742,16 +2709,15 @@ export function Example() {
       {
         id: 'disabled-fieldset',
         title: '整组禁用',
-        description: '为 Fieldset 传入 disabled，一次禁用组内所有输入框与开关。',
         render: () => (
           <Fieldset disabled className="w-full max-w-md opacity-70">
-            <FieldsetLegend>企业版专属配额（未开通）</FieldsetLegend>
+            <FieldsetLegend>企业版功能（未开通）</FieldsetLegend>
             <Field name="ip">
               <FieldLabel>固定出口 IP</FieldLabel>
               <Input surface="white" defaultValue="103.24.18.9" />
             </Field>
             <label className="flex items-center justify-between text-[14px]">
-              <span>独享物理网关</span>
+              <span>独享网关</span>
               <Switch defaultChecked hue="periwinkle" />
             </label>
           </Fieldset>
@@ -2763,7 +2729,7 @@ import { Input } from '@/components/ui/input'
 export function Example() {
   return (
     <Fieldset disabled>
-      <FieldsetLegend>企业版专属配额</FieldsetLegend>
+      <FieldsetLegend>企业版功能（未开通）</FieldsetLegend>
       <Field name="ip">
         <FieldLabel>固定出口 IP</FieldLabel>
         <Input surface="white" defaultValue="103.24.18.9" />
@@ -2805,7 +2771,7 @@ export function Example() {
             !value.trim()
               ? '请输入项目标识'
               : !/^[a-z0-9-]+$/.test(value)
-                ? '仅支持小写字母、数字与连字符 (-)'
+                ? '只能用小写字母、数字和连字符'
                 : undefined,
         }}
       >
@@ -2818,15 +2784,15 @@ export function Example() {
                 value={field.state.value}
                 onBlur={field.handleBlur}
                 onChange={(e) => field.handleChange(e.target.value)}
-                placeholder="例如 glaze-console"
+                placeholder="例如 order-console"
               />
             </FormControl>
-            <FormDescription>仅支持小写字母、数字与连字符</FormDescription>
+            <FormDescription>小写字母、数字和连字符</FormDescription>
             <FormMessage />
           </FormItem>
         )}
       </form.Field>
-      <FormSubmit>提交校验</FormSubmit>
+      <FormSubmit>创建</FormSubmit>
     </Form>
   )
 }`,
@@ -2835,12 +2801,11 @@ export function Example() {
       {
         id: 'async-field-debounce',
         title: '异步校验',
-        description: 'onChangeAsync 配合 onChangeAsyncDebounceMs 防抖查重，并用 AbortSignal 丢弃过期请求。',
+        description: 'onChangeAsync 做远程校验，onChangeAsyncDebounceMs 设置防抖，signal 用来丢弃过期请求。',
         render: () => <FormAsyncDebounceDemo />,
         code: `import {
   Form,
   FormControl,
-  FormDescription,
   FormItem,
   FormLabel,
   FormMessage,
@@ -2868,28 +2833,27 @@ export function Example() {
           onChangeAsync: async ({ value, signal }) => {
             await new Promise((r) => setTimeout(r, 450))
             if (signal.aborted) return undefined
-            return RESERVED.has(value) ? \`子域名 "\${value}" 已被占用\` : undefined
+            return RESERVED.has(value) ? \`「\${value}」已被占用\` : undefined
           },
         }}
       >
         {(field) => (
           <FormItem field={field}>
-            <FormLabel required>工作区子域名</FormLabel>
+            <FormLabel required>子域名</FormLabel>
             <FormControl>
               <Input
                 name={field.name}
                 value={field.state.value}
                 onBlur={field.handleBlur}
                 onChange={(e) => field.handleChange(e.target.value)}
-                trailingElement={<span className="text-[12px] text-glaze-n500">.glaze.app</span>}
+                trailingElement={<span className="text-[12px] text-glaze-n500">.example.com</span>}
               />
             </FormControl>
-            <FormDescription>400ms 防抖后自动查重</FormDescription>
-            <FormMessage validatingText="正在检查子域名可用性..." />
+            <FormMessage validatingText="检查中..." />
           </FormItem>
         )}
       </form.Field>
-      <FormSubmit disableWhenInvalid>绑定子域名</FormSubmit>
+      <FormSubmit disableWhenInvalid>绑定</FormSubmit>
     </Form>
   )
 }`,
@@ -2897,7 +2861,7 @@ export function Example() {
       {
         id: 'linked-fields',
         title: '联动校验',
-        description: '确认密码通过 onChangeListenTo 监听密码字段，密码变更时自动重新校验。',
+        description: 'onChangeListenTo 指定要监听的字段，对方变化时重新校验。',
         render: () => <FormLinkedFieldsDemo />,
         code: `import {
   Form,
@@ -2974,7 +2938,6 @@ export function Example() {
       {
         id: 'dynamic-array',
         title: '数组字段',
-        description: 'mode="array" 声明数组字段，用 pushValue / removeValue / swapValues 增删与排序，并逐项校验。',
         render: () => <FormDynamicArrayDemo />,
         code: `import { Plus, Trash } from '@phosphor-icons/react'
 import { Button } from '@/components/ui/button'
@@ -3051,7 +3014,7 @@ export function Example() {
           </div>
         )}
       </form.Field>
-      <FormSubmit>保存环境变量</FormSubmit>
+      <FormSubmit>保存</FormSubmit>
     </Form>
   )
 }`,
@@ -3059,7 +3022,7 @@ export function Example() {
       {
         id: 'nested-and-listeners',
         title: '嵌套与联动',
-        description: '字段名支持 compute.preset 等嵌套路径（DeepKeys），listeners.onChange 在切换模板时同步其他字段。',
+        description: 'name 可以写嵌套路径（如 compute.preset）；listeners.onChange 用来同步其他字段。',
         render: () => <FormNestedListenersDemo />,
         code: `import { Fieldset, FieldsetLegend } from '@/components/ui/fieldset'
 import { Form, FormItem, FormLabel, FormSubmit, useForm } from '@/components/ui/form'
@@ -3116,7 +3079,7 @@ export function Example() {
           {(field) => (
             <NumberField
               surface="white"
-              label="实例副本数"
+              label="副本数"
               min={1}
               max={32}
               value={field.state.value}
@@ -3137,8 +3100,8 @@ export function Example() {
       },
       {
         id: 'revalidate-logic',
-        title: '动态校验',
-        description: 'revalidateLogic 让校验在首次提交后转为实时触发，FormSubscribe 按所选通道渲染条件字段。',
+        title: '校验时机',
+        description: 'revalidateLogic 让校验在第一次提交后改为输入时触发。',
         render: () => <FormRevalidateLogicDemo />,
         code: `import {
   Form,
@@ -3162,10 +3125,10 @@ export function Example() {
     validators: {
       onDynamic: ({ value }) => {
         if (value.channel === 'webhook' && !value.webhookUrl.startsWith('https://')) {
-          return { fields: { webhookUrl: '请输入以 https:// 开头的地址' } }
+          return { fields: { webhookUrl: '地址需以 https:// 开头' } }
         }
         if (value.channel === 'email' && !value.email.includes('@')) {
-          return { fields: { email: '请输入合法邮箱' } }
+          return { fields: { email: '邮箱格式不正确' } }
         }
         return undefined
       },
@@ -3224,7 +3187,7 @@ export function Example() {
           )
         }
       </FormSubscribe>
-      <FormSubmit>保存告警配置</FormSubmit>
+      <FormSubmit>保存</FormSubmit>
     </Form>
   )
 }`,
@@ -3232,7 +3195,7 @@ export function Example() {
       {
         id: 'server-errors',
         title: '服务端错误',
-        description: 'onSubmitAsync 返回 { form, fields } 错误，分别显示在 FormErrors 与字段的 FormMessage 中。',
+        description: 'onSubmitAsync 返回 { form, fields }，分别显示在 FormErrors 和各字段的 FormMessage。',
         render: () => <FormServerErrorsDemo />,
         code: `import {
   Form,
@@ -3253,8 +3216,8 @@ export function Example() {
       onSubmitAsync: async ({ value }) => {
         if (value.username.toLowerCase() === 'admin') {
           return {
-            form: '服务端拒绝了本次提交，请修正下方冲突字段',
-            fields: { username: '用户名 "admin" 已被系统保留' },
+            form: '提交失败，请修改用户名后重试',
+            fields: { username: '「admin」已被占用，请换一个' },
           }
         }
         return undefined
@@ -3282,15 +3245,15 @@ export function Example() {
           </FormItem>
         )}
       </form.Field>
-      <FormSubmit pendingText="校验中...">提交</FormSubmit>
+      <FormSubmit pendingText="提交中...">提交</FormSubmit>
     </Form>
   )
 }`,
       },
       {
         id: 'submit-meta',
-        title: '提交元数据',
-        description: 'formOptions 复用表单配置，onSubmitMeta 区分发布上线与保存草稿两种提交意图。',
+        title: '多个提交按钮',
+        description: 'onSubmitMeta 区分是哪个按钮触发的提交。',
         render: () => <FormSubmitMetaDemo />,
         code: `import { Button } from '@/components/ui/button'
 import {
@@ -3324,7 +3287,7 @@ export function Example() {
       <form.Field name="version">
         {(field) => (
           <FormItem field={field}>
-            <FormLabel required>发布版本号</FormLabel>
+            <FormLabel required>版本号</FormLabel>
             <FormControl>
               <Input
                 value={field.state.value}
@@ -3351,7 +3314,7 @@ export function Example() {
         )}
       </form.Field>
       <div className="flex items-center gap-2">
-        <FormSubmit>发布上线</FormSubmit>
+        <FormSubmit>发布</FormSubmit>
         <Button
           type="button"
           variant="secondary"
@@ -3366,8 +3329,7 @@ export function Example() {
       },
       {
         id: 'complete-form',
-        title: '综合表单',
-        description: '组合 Input、Select、Textarea 与 Checkbox，用 FormReset 重置、FormSubscribe 订阅脏状态。',
+        title: '完整示例',
         render: () => <FormCompleteDemo />,
         code: `import { Checkbox } from '@/components/ui/checkbox'
 import {
@@ -3433,14 +3395,14 @@ export function Example() {
       <form.Field name="notes">
         {(field) => (
           <FormItem field={field}>
-            <FormLabel>备注说明</FormLabel>
+            <FormLabel>备注</FormLabel>
             <FormControl>
               <Textarea
                 rows={2}
                 value={field.state.value}
                 onBlur={field.handleBlur}
                 onChange={(e) => field.handleChange(e.target.value)}
-                placeholder="可选发布备注..."
+                placeholder="选填"
               />
             </FormControl>
           </FormItem>
@@ -3451,7 +3413,7 @@ export function Example() {
           <Checkbox
             checked={field.state.value}
             onCheckedChange={(checked) => field.handleChange(Boolean(checked))}
-            label="强制启用 TLS 1.3"
+            label="强制使用 HTTPS"
           />
         )}
       </form.Field>

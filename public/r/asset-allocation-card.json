@@ -2,8 +2,8 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "asset-allocation-card",
   "type": "registry:component",
-  "title": "L25 资产配置环形卡 (AssetAllocationCard)",
-  "description": "资产配置环形卡（L25 · 尺寸 L）— 环形图 + 中心总资产 · 图例行（色点 · 占比 · 市值 · 涨跌）",
+  "title": "L25 资产配置 (AssetAllocationCard)",
+  "description": "资产配置（L25 · 尺寸 L）— 环形图 + 中心总资产 · 图例行（色点 · 占比 · 市值 · 涨跌）",
   "registryDependencies": [
     "@glaze/pie-chart",
     "@glaze/style",

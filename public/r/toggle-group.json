@@ -3,7 +3,7 @@
   "name": "toggle-group",
   "type": "registry:ui",
   "title": "ToggleGroup (切换按钮组)",
-  "description": "协调一组 Toggle 的单选或多选状态，内置柔灰胶囊轨道容器。",
+  "description": "一组切换按钮，单选或多选。",
   "dependencies": [
     "@base-ui/react",
     "cn"

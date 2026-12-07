@@ -1,6 +1,6 @@
-# Form (表单容器)
+# Form (表单)
 
-> 基于 TanStack Form (@tanstack/react-form) 封装的类型安全表单容器与字段原语，内置同步/异步校验、服务端错误映射、细粒度状态订阅，无缝搭配 Input、Select、Textarea、Checkbox 等 Glaze 基础控件。
+> 基于 TanStack Form 的表单，带校验和错误提示。
 
 ## Installation (shadcn CLI)
 

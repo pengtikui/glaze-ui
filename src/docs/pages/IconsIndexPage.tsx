@@ -98,8 +98,8 @@ const IMPORT_PATH: Record<KubaiStyle, string> = {
 }
 
 const STYLE_CN: Record<KubaiStyle, string> = {
-  duotone: '双色面性',
-  layered: '层叠动态',
+  duotone: '双色',
+  layered: '动效',
   line: '线性',
 }
 
@@ -216,7 +216,7 @@ const IconGridCell = React.memo(function IconGridCell({
       type="button"
       onClick={() => onSelect(item)}
       onDoubleClick={() => onQuickCopy(item, hue)}
-      title={`${item.exportName} · 双击快速复制 JSX`}
+      title={item.exportName}
       className={cn(
         'group relative flex cursor-pointer flex-col items-center gap-2 rounded-[20px] px-2 py-3 text-center transition-colors',
         selected
@@ -342,7 +342,7 @@ function InspectorDrawerContent({
           <button
             type="button"
             onClick={triggerReplay}
-            title={item.style === 'duotone' ? '点击重放微动效' : undefined}
+            title={item.style === 'duotone' ? '点击重播' : undefined}
             className="flex cursor-pointer flex-col items-center justify-center gap-2 rounded-inner bg-glaze-n25 py-4 transition-colors hover:bg-glaze-n150"
           >
             {duotoneData ? (
@@ -376,13 +376,13 @@ function InspectorDrawerContent({
                 />
               </span>
             )}
-            <span className="text-[11px] font-medium text-glaze-n600">浅色预览</span>
+            <span className="text-[11px] font-medium text-glaze-n600">浅色</span>
           </button>
 
           <button
             type="button"
             onClick={triggerReplay}
-            title={item.style === 'duotone' ? '点击重放微动效' : undefined}
+            title={item.style === 'duotone' ? '点击重播' : undefined}
             className="flex cursor-pointer flex-col items-center justify-center gap-2 rounded-inner glaze-on-dark bg-glaze-ink py-4 text-white transition-colors hover:brightness-110"
           >
             {duotoneData ? (
@@ -416,7 +416,7 @@ function InspectorDrawerContent({
                 />
               </span>
             )}
-            <span className="text-[11px] font-medium text-white/65">深墨预览</span>
+            <span className="text-[11px] font-medium text-white/65">深色</span>
           </button>
         </div>
 
@@ -424,7 +424,7 @@ function InspectorDrawerContent({
         <div className="flex flex-col justify-between gap-3 rounded-inner bg-glaze-n25 p-3.5">
           <div className="flex flex-col gap-2">
             <div className="flex items-center justify-between text-[12px]">
-              <span className="font-semibold text-glaze-n700">色相 · {p.cn}</span>
+              <span className="font-semibold text-glaze-n700">颜色 · {p.cn}</span>
               <span className="font-glaze-mono text-[11px] text-glaze-n600">
                 {p[300]} / {p[500]}
               </span>
@@ -436,7 +436,7 @@ function InspectorDrawerContent({
                   type="button"
                   onClick={() => onChangeHue(h.id)}
                   title={`${h.cn} (${h.id})`}
-                  aria-label={`切换色相为 ${h.cn}`}
+                  aria-label={h.cn}
                   className={cn(
                     'flex h-6 w-6 cursor-pointer items-center justify-center rounded-full transition-transform hover:scale-110',
                     hue === h.id && 'ring-2 ring-glaze-n900 ring-offset-2 ring-offset-glaze-n25',
@@ -450,7 +450,7 @@ function InspectorDrawerContent({
           </div>
 
           <div className="flex items-center justify-between border-t border-glaze-n100 pt-2.5">
-            <span className="text-[12px] font-semibold text-glaze-n700">代码尺寸</span>
+            <span className="text-[12px] font-semibold text-glaze-n700">尺寸</span>
             <div className="flex items-center gap-1">
               {(['sm', 'md', 'lg', 'xl'] as GlazeIconSize[]).map((sz) => (
                 <button
@@ -561,7 +561,7 @@ export function IconsIndexPage({ hideHeader = false }: { hideHeader?: boolean } 
         if (alive) setMeta(d)
       })
       .catch(() => {
-        if (alive) setError('图标索引加载失败，请先执行 pnpm run build:registry')
+        if (alive) setError('图标加载失败，请先运行 pnpm run build:registry')
       })
     return () => {
       alive = false
@@ -743,7 +743,7 @@ export function IconsIndexPage({ hideHeader = false }: { hideHeader?: boolean } 
                 href="/docs/icons"
                 className="inline-flex items-center gap-1 rounded-full bg-glaze-n0 px-3 py-1 text-[12px] font-semibold text-glaze-periwinkle-700 no-underline transition-colors hover:bg-glaze-periwinkle-100"
               >
-                使用规范
+                用法
                 <ArrowRight size={12} weight="bold" />
               </a>
               <button
@@ -759,9 +759,6 @@ export function IconsIndexPage({ hideHeader = false }: { hideHeader?: boolean } 
                 npx shadcn@latest add @glaze/glaze-icon
               </button>
             </div>
-            <p className="m-0 text-[13.5px] text-glaze-n700">
-              全量 Kubai Icons（MIT）适配 Glaze 9 组色板；点击查看详情与复制代码，双击直接复制 JSX。
-            </p>
           </div>
 
           <SegmentedControl
@@ -769,10 +766,10 @@ export function IconsIndexPage({ hideHeader = false }: { hideHeader?: boolean } 
             value={style}
             onValueChange={(v) => setStyle(v as KubaiStyle)}
             listClassName="bg-glaze-n100"
-            ariaLabel="Kubai 图标风格"
+            ariaLabel="图标风格"
             options={[
-              { value: 'duotone', label: '双色面性', badge: meta?.counts.duotone ?? 802 },
-              { value: 'layered', label: '层叠动态', badge: meta?.counts.layered ?? 3105 },
+              { value: 'duotone', label: '双色', badge: meta?.counts.duotone ?? 802 },
+              { value: 'layered', label: '动效', badge: meta?.counts.layered ?? 3105 },
               { value: 'line', label: '线性', badge: meta?.counts.line ?? 1438 },
             ]}
           />
@@ -788,7 +785,7 @@ export function IconsIndexPage({ hideHeader = false }: { hideHeader?: boolean } 
                 inputSize="sm"
                 value={query}
                 onChange={(e) => setQuery(e.target.value)}
-                placeholder="搜索图标名称、标签或分类..."
+                placeholder="搜索图标"
                 leadingIcon={<MagnifyingGlass size={15} />}
                 trailingElement={
                   query ? (
@@ -810,14 +807,14 @@ export function IconsIndexPage({ hideHeader = false }: { hideHeader?: boolean } 
             </div>
 
             {/* Hue Swatches */}
-            <div className="flex items-center gap-1.5" role="group" aria-label="图标色相">
+            <div className="flex items-center gap-1.5" role="group" aria-label="图标颜色">
               <button
                 type="button"
                 onClick={() => {
                   setHueMode('semantic')
                   setInspectorHueOverride(null)
                 }}
-                title="语义多彩（按分类自动配色）"
+                title="按分类自动配色"
                 className={cn(
                   'inline-flex h-7 cursor-pointer items-center gap-1 rounded-full px-2.5 text-[11.5px] font-semibold transition-colors',
                   hueMode === 'semantic'
@@ -837,7 +834,7 @@ export function IconsIndexPage({ hideHeader = false }: { hideHeader?: boolean } 
                     setInspectorHueOverride(null)
                   }}
                   title={`${h.cn} (${h.id})`}
-                  aria-label={`全部切换为${h.cn}`}
+                  aria-label={h.cn}
                   className={cn(
                     'h-5 w-5 cursor-pointer rounded-full transition-transform hover:scale-115',
                     hueMode === h.id && 'ring-2 ring-glaze-n900 ring-offset-2 ring-offset-white',
@@ -854,9 +851,9 @@ export function IconsIndexPage({ hideHeader = false }: { hideHeader?: boolean } 
               <div className="inline-flex rounded-full bg-glaze-n25 p-0.5">
                 {(
                   [
-                    ['soft', '柔灰'],
-                    ['tinted', '柔彩'],
-                    ['circle', '圆形'],
+                    ['soft', '灰底'],
+                    ['tinted', '彩底'],
+                    ['circle', '圆底'],
                     ['none', '无底'],
                   ] as [GlazeIconSurface, string][]
                 ).map(([v, lbl]) => (
@@ -897,8 +894,8 @@ export function IconsIndexPage({ hideHeader = false }: { hideHeader?: boolean } 
               <button
                 type="button"
                 onClick={() => setDarkCard((d) => !d)}
-                aria-label="切换纯白或深墨画布"
-                title={darkCard ? '切回纯白底' : '切换深墨底'}
+                aria-label="切换预览背景"
+                title={darkCard ? '浅色背景' : '深色背景'}
                 className={cn(
                   'inline-flex h-8 w-8 cursor-pointer items-center justify-center rounded-full transition-colors',
                   darkCard
@@ -1028,7 +1025,7 @@ export function IconsIndexPage({ hideHeader = false }: { hideHeader?: boolean } 
               </div>
             ) : filtered.length === 0 ? (
               <div className="flex flex-col items-center gap-3 py-20 text-center">
-                <p className="m-0 text-[15px] font-semibold">没有找到匹配的图标</p>
+                <p className="m-0 text-[15px] font-semibold">没有找到图标</p>
                 <Button
                   size="sm"
                   variant="secondary"

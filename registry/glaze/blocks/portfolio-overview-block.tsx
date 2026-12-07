@@ -233,7 +233,7 @@ function HoldingsTile({
 
 export function PortfolioOverviewBlock({
   title = '投资组合总览',
-  subtitle = '切换账户查看净值走势、资产配置、持仓明细与资金流水',
+  subtitle,
   accounts = DEFAULT_ACCOUNTS,
   defaultAccount,
   onAccountChange,
@@ -251,7 +251,7 @@ export function PortfolioOverviewBlock({
       <div className="flex flex-wrap items-end justify-between gap-3">
         <div className="flex flex-col gap-0.5">
           <span className="font-glaze-display text-[18px] font-extrabold text-glaze-sky-900">{title}</span>
-          <span className="text-[12.5px] text-glaze-n600">{subtitle}</span>
+          {subtitle && <span className="text-[12.5px] text-glaze-n600">{subtitle}</span>}
         </div>
         <div className="flex flex-wrap items-center gap-2">
           <SegmentedControl

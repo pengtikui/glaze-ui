@@ -3,7 +3,7 @@
   "name": "toolbar",
   "type": "registry:ui",
   "title": "Toolbar (工具栏)",
-  "description": "集成按钮、分组、分隔线与链接的胶囊操作工具栏，支持左右方向键漫游焦点。",
+  "description": "一排按钮、分组和分隔线。",
   "dependencies": [
     "@base-ui/react",
     "cn"

@@ -1,6 +1,6 @@
-# Resizable (可调分栏面板)
+# Resizable (可调分栏)
 
-> 基于 react-resizable-panels v4 封装的可拖拽分栏布局原语，支持水平/垂直嵌套、line/pill/gap 三种分隔把手形态、面板折叠展开、吸附刻度、延迟预览线、命令式控制与布局持久化。
+> 可以拖动调整大小的分栏布局。
 
 ## Installation (shadcn CLI)
 
@@ -40,8 +40,8 @@ Extends: `SeparatorProps`
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
 | `withHandle?` | `boolean` | `false` | 是否在分隔条中央显示带抓手图标的胶囊把手 |
-| `variant?` | `ResizableHandleVariant` | `'line'` | 分隔条视觉形态：line（细线）、pill（柔和胶囊轨道）、gap（透明画布槽，适合分割 Glaze Tile 卡片） |
-| `hue?` | `Hue` | `'periwinkle'` | 悬停、聚焦与拖拽激活时的 Glaze 色相强调色 |
+| `variant?` | `ResizableHandleVariant` | `'line'` | 分隔条视觉形态：line（细线）、pill（柔和胶囊轨道）、gap（透明间隙，适合分隔卡片） |
+| `hue?` | `Hue` | `'periwinkle'` | 悬停、聚焦与拖拽时的强调色 |
 | `className?` | `string` | — | 自定义分隔条容器类名 |
 
 ### ResizableSeparatorOverlay
@@ -50,7 +50,7 @@ Extends: `SeparatorOverlayProps`
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
-| `hue?` | `Hue` | `'periwinkle'` | 延迟预览线的 Glaze 色相强调色 |
+| `hue?` | `Hue` | `'periwinkle'` | 预览线的强调色 |
 | `className?` | `string` | — | 自定义预览线类名 |
 
 ### useDefaultLayout
@@ -173,9 +173,9 @@ export function ResizablePanel({ className, ...props }: ResizablePanelProps) {
 export interface ResizableHandleProps extends SeparatorProps {
   /** 是否在分隔条中央显示带抓手图标的胶囊把手 */
   withHandle?: boolean
-  /** 分隔条视觉形态：line（细线）、pill（柔和胶囊轨道）、gap（透明画布槽，适合分割 Glaze Tile 卡片） */
+  /** 分隔条视觉形态：line（细线）、pill（柔和胶囊轨道）、gap（透明间隙，适合分隔卡片） */
   variant?: ResizableHandleVariant
-  /** 悬停、聚焦与拖拽激活时的 Glaze 色相强调色 */
+  /** 悬停、聚焦与拖拽时的强调色 */
   hue?: Hue
   /** 自定义分隔条容器类名 */
   className?: string
@@ -282,7 +282,7 @@ export function ResizableHandle({
 }
 
 export interface ResizableSeparatorOverlayProps extends SeparatorOverlayProps {
-  /** 延迟预览线的 Glaze 色相强调色 */
+  /** 预览线的强调色 */
   hue?: Hue
   /** 自定义预览线类名 */
   className?: string

@@ -79,9 +79,9 @@ const INITIAL_MAILS: MailItem[] = [
     email: 'chen@glaze.design',
     initials: '陈',
     hue: 'sky',
-    subject: 'Glaze v2.1 Cards & Blocks 架构评审纪要',
-    preview: '所有 119 张卡片与 10 个通用业务 Block 已同步至 Registry，建议明天上午发布…',
-    body: '团队好：\n\n本次架构调整已经完成以下核心目标：\n1. 卡片正式独立为 /cards 维度，与基础组件平级并按 7 大业务域重新归类；\n2. 新增 10 个参考 shadcn 理念封装的复合业务 Blocks（认证、KPI 总览、数据管理、预约、分栏收件箱等）；\n3. 新增 5 个完全不同交互形态的完整业务页面。\n\n如无其他意见，明天上午 10:00 正式发布 v2.1。',
+    subject: '12 月版本评审纪要',
+    preview: '订单导出、批量退款已通过测试，建议明天上午发布…',
+    body: '团队好：\n\n12 月版本已完成：\n1. 订单导出，可选 CSV 和 Excel；\n2. 批量退款，单次最多 200 笔；\n3. 对账单按门店拆分。\n\n如无其他意见，明天上午 10:00 发布。',
     time: '10:42',
     label: '产品发布',
     labelHue: 'periwinkle',
@@ -95,9 +95,9 @@ const INITIAL_MAILS: MailItem[] = [
     email: 'lin@glaze.design',
     initials: '林',
     hue: 'mint',
-    subject: '企业客户私有化 Registry 接入答疑',
-    preview: '金融客户团队询问如何在内网环境通过 REGISTRY_DEP_MODE=url 进行零配置分发…',
-    body: 'Hi 大家，\n\n华东某银行研发平台团队正在评估 Glaze UI，他们希望在内网 Nginx 静态托管 public/r/*.json。我已经把 REGISTRY_BASE_URL 与直链构建方案发给对方，预计本周五安排一次 30 分钟的架构演示。',
+    subject: '华东银行私有化部署答疑',
+    preview: '客户询问内网能否离线安装，以及升级包怎么分发…',
+    body: 'Hi 大家，\n\n华东某银行的研发平台团队在评估私有化部署，希望在内网离线安装。我已把部署文档和离线升级方案发给对方，本周五安排一次 30 分钟的演示。',
     time: '09:18',
     label: '客户支持',
     labelHue: 'mint',
@@ -128,8 +128,8 @@ const INITIAL_MAILS: MailItem[] = [
     initials: '我',
     hue: 'lilac',
     subject: 'Re: Q4 订阅账单与席位扩容确认',
-    preview: '已核对 12 家年度企业客户的 8 折账单，财务可以直接触发自动开票流程。',
-    body: '清禾，\n\n账单核对完全一致，已同步更新至 CRM 合同台账，可以直接进入开票流程。',
+    preview: '已核对 12 家年度企业客户的 8 折账单，可以开票。',
+    body: '清禾，\n\n账单核对无误，合同记录已更新，可以开票。',
     time: '周三',
     label: '财务账单',
     labelHue: 'lilac',
@@ -143,9 +143,9 @@ const INITIAL_MAILS: MailItem[] = [
     email: 'bot@github.com',
     initials: 'CI',
     hue: 'aqua',
-    subject: '[glaze-ui] Production Astro Build #418 Passed',
-    preview: 'Build succeeded in 18.4s · 0 TypeScript errors · 212 static routes generated.',
-    body: 'Deployment preview is live and all static registry JSON files passed schema validation.',
+    subject: '[web-console] Production Build #418 Passed',
+    preview: 'Build succeeded in 18.4s · 0 errors · 212 tests passed.',
+    body: 'Build succeeded in 18.4s. Deployment preview is live.',
     time: '11 月 24 日',
     label: '自动化',
     labelHue: 'aqua',
@@ -226,18 +226,18 @@ export function MailDeskPage() {
             <Button
               variant="primary"
               size="sm"
-              aria-label="写新邮件"
+              aria-label="写邮件"
               className="w-full group-data-[collapsible=icon]/sidebar:mx-auto group-data-[collapsible=icon]/sidebar:h-10 group-data-[collapsible=icon]/sidebar:w-10 group-data-[collapsible=icon]/sidebar:px-0"
               onClick={() => setComposeOpen(true)}
             >
               <PencilSimpleLine size={15} weight="bold" />
-              <span className="group-data-[collapsible=icon]/sidebar:hidden">写新邮件</span>
+              <span className="group-data-[collapsible=icon]/sidebar:hidden">写邮件</span>
             </Button>
           </SidebarHeader>
 
           <SidebarContent>
             <SidebarGroup>
-              <SidebarGroupLabel>邮箱目录</SidebarGroupLabel>
+              <SidebarGroupLabel>文件夹</SidebarGroupLabel>
               <SidebarGroupContent>
                 <SidebarMenu>
                   {(
@@ -272,7 +272,7 @@ export function MailDeskPage() {
             </SidebarGroup>
 
             <SidebarGroup>
-              <SidebarGroupLabel>分类标签</SidebarGroupLabel>
+              <SidebarGroupLabel>标签</SidebarGroupLabel>
               <SidebarGroupContent>
                 <SidebarMenu>
                   {[
@@ -311,9 +311,9 @@ export function MailDeskPage() {
             <div className="flex items-center gap-2.5">
               <SidebarTrigger />
               <span className="font-glaze-display text-[17px] font-extrabold text-glaze-sky-900">
-                邮件与工单分栏工作台
+                邮件
               </span>
-              <StatusPill status="normal" label="实时同步" size="sm" />
+              <StatusPill status="normal" label="已同步" size="sm" />
             </div>
 
             <div className="w-64 sm:w-80">
@@ -322,7 +322,7 @@ export function MailDeskPage() {
                 inputSize="sm"
                 value={query}
                 onChange={(e) => setQuery(e.target.value)}
-                placeholder="搜索发件人、主题或标签…"
+                placeholder="搜索发件人、主题或标签"
                 leadingIcon={<MagnifyingGlass size={15} />}
               />
             </div>
@@ -334,7 +334,7 @@ export function MailDeskPage() {
                 <div className="flex h-full flex-col rounded-tile bg-glaze-n0 p-3">
                   <div className="flex items-center justify-between px-2 pb-2.5">
                     <span className="text-[12px] font-bold text-glaze-n600">
-                      共 {filtered.length} 封会话
+                      {filtered.length} 封
                     </span>
                     {query && (
                       <button
@@ -429,7 +429,7 @@ export function MailDeskPage() {
                           <Button
                             size="icon"
                             variant="secondary"
-                            aria-label="切换星标"
+                            aria-label="星标"
                             onClick={() =>
                               setMails((prev) =>
                                 prev.map((item) =>
@@ -456,7 +456,7 @@ export function MailDeskPage() {
                                   item.id === activeMail.id ? { ...item, folder: 'archive' } : item,
                                 ),
                               )
-                              toast({ title: '已移至归档', status: 'info' })
+                              toast({ title: '已归档', status: 'info' })
                             }}
                           >
                             <Archive size={16} />
@@ -467,7 +467,7 @@ export function MailDeskPage() {
                             aria-label="删除"
                             onClick={() => {
                               setMails((prev) => prev.filter((item) => item.id !== activeMail.id))
-                              toast({ title: '已删除该邮件', status: 'warning' })
+                              toast({ title: '已删除', status: 'warning' })
                             }}
                           >
                             <Trash size={16} />
@@ -489,10 +489,7 @@ export function MailDeskPage() {
                         onChange={(e) => setReplyText(e.target.value)}
                         placeholder={`回复 ${activeMail.sender}…`}
                       />
-                      <div className="flex items-center justify-between">
-                        <span className="text-[12px] text-glaze-n500">
-                          拖动中央分隔条可自由调节列表与阅读区宽度
-                        </span>
+                      <div className="flex justify-end">
                         <Button
                           variant="primary"
                           size="sm"
@@ -507,14 +504,14 @@ export function MailDeskPage() {
                           }}
                         >
                           <PaperPlaneTilt size={14} weight="fill" />
-                          <span>发送回复</span>
+                          <span>发送</span>
                         </Button>
                       </div>
                     </div>
                   </div>
                 ) : (
                   <div className="flex h-full items-center justify-center rounded-tile bg-glaze-n0 text-[14px] text-glaze-n500">
-                    当前目录暂无会话
+                    没有邮件
                   </div>
                 )}
               </ResizablePanel>
@@ -526,14 +523,13 @@ export function MailDeskPage() {
       <Dialog
         open={composeOpen}
         onOpenChange={setComposeOpen}
-        title="撰写新邮件"
-        description="发送后将自动保存在已发送目录"
+        title="写邮件"
       >
         <Form form={composeForm} className="flex flex-col gap-4">
           <composeForm.Field
             name="to"
             validators={{
-              onChange: ({ value }) => (!value.trim() ? '请填写收件人邮箱' : undefined),
+              onChange: ({ value }) => (!value.trim() ? '请填写收件人' : undefined),
             }}
           >
             {(field) => (
@@ -555,7 +551,7 @@ export function MailDeskPage() {
           <composeForm.Field
             name="subject"
             validators={{
-              onChange: ({ value }) => (!value.trim() ? '请填写邮件主题' : undefined),
+              onChange: ({ value }) => (!value.trim() ? '请填写主题' : undefined),
             }}
           >
             {(field) => (
@@ -566,7 +562,6 @@ export function MailDeskPage() {
                     value={field.state.value}
                     onBlur={field.handleBlur}
                     onChange={(e) => field.handleChange(e.target.value)}
-                    placeholder="输入邮件主题"
                   />
                 </FormControl>
                 <FormMessage />
@@ -577,13 +572,12 @@ export function MailDeskPage() {
           <composeForm.Field name="body">
             {(field) => (
               <FormItem field={field}>
-                <FormLabel>正文内容</FormLabel>
+                <FormLabel>正文</FormLabel>
                 <FormControl>
                   <Textarea
                     rows={4}
                     value={field.state.value}
                     onChange={(e) => field.handleChange(e.target.value)}
-                    placeholder="编写正文…"
                   />
                 </FormControl>
               </FormItem>
@@ -594,7 +588,7 @@ export function MailDeskPage() {
             <Button type="button" variant="ghost" onClick={() => setComposeOpen(false)}>
               取消
             </Button>
-            <FormSubmit variant="primary">立即发送</FormSubmit>
+            <FormSubmit variant="primary">发送</FormSubmit>
           </div>
         </Form>
       </Dialog>

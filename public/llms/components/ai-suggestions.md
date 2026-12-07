@@ -1,6 +1,6 @@
-# AiSuggestions (快捷提示与任务队列)
+# AiSuggestions (建议与任务队列)
 
-> 包含可换行/横滑的快捷提问建议胶囊 AiSuggestions，以及按待执行与已完成分组的实时 Agent 队列 AiQueue。
+> 快捷提问建议和任务队列。
 
 ## Installation (shadcn CLI)
 
@@ -43,7 +43,7 @@ Extends: `React.HTMLAttributes<HTMLDivElement>`
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
 | `items` | `AiQueueTask[]` | — | — |
-| `title?` | `string` | `'Agent 任务队列'` | — |
+| `title?` | `string` | `'任务队列'` | — |
 | `showCompleted?` | `boolean` | `true` | — |
 
 ### Supporting Types
@@ -158,7 +158,7 @@ export interface AiQueueProps extends React.HTMLAttributes<HTMLDivElement> {
 
 export function AiQueue({
   items,
-  title = 'Agent 任务队列',
+  title = '任务队列',
   showCompleted = true,
   className,
   ...props

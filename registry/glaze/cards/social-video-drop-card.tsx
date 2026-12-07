@@ -22,7 +22,7 @@ export interface SocialVideoDropCardProps {
   publishedAt?: string
   /** 封面图片 URL（可选，不传则使用柔彩渐变封面） */
   coverSrc?: string
-  /** 封面底色色相 */
+  /** 封面底色 */
   coverHue?: Hue
   /** 外部播放链接 */
   href?: string

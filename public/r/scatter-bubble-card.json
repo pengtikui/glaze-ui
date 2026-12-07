@@ -2,8 +2,8 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "scatter-bubble-card",
   "type": "registry:component",
-  "title": "L15 散点气泡分布大卡 (ScatterBubbleCard)",
-  "description": "散点气泡分布大卡（L15 · 尺寸 L）— 多组 X/Y 散点 · Z 轴气泡映射",
+  "title": "L15 散点气泡图 (ScatterBubbleCard)",
+  "description": "散点气泡图（L15 · 尺寸 L）— 多组 X/Y 散点 · Z 轴气泡映射",
   "registryDependencies": [
     "@glaze/hue-tag",
     "@glaze/scatter-chart",

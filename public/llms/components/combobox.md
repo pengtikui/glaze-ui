@@ -1,6 +1,6 @@
-# Combobox (可搜索组合框)
+# Combobox (可搜索下拉)
 
-> 支持实时过滤与自定义元信息的单选 Combobox 与多选胶囊标签 MultiCombobox。
+> 可以输入搜索的下拉选择，支持多选。
 
 ## Installation (shadcn CLI)
 
@@ -24,7 +24,7 @@ npx shadcn@latest add @glaze/combobox
 | `items` | `ComboboxOption[]` | — | — |
 | `value?` | `ComboboxOption \| null` | — | — |
 | `onValueChange?` | `(val: ComboboxOption \| null) => void` | — | — |
-| `placeholder?` | `string` | `'搜索并选择…'` | — |
+| `placeholder?` | `string` | `'搜索…'` | — |
 | `emptyText?` | `string` | `'没有匹配的结果'` | — |
 | `surface?` | `'soft' \| 'white'` | `'soft'` | — |
 | `className?` | `string` | — | — |
@@ -88,7 +88,7 @@ export function Combobox({
   items,
   value,
   onValueChange,
-  placeholder = '搜索并选择…',
+  placeholder = '搜索…',
   emptyText = '没有匹配的结果',
   surface = 'soft',
   className,
@@ -251,7 +251,7 @@ export function MultiCombobox({
             )}
           >
             <BaseCombobox.Empty className="px-3 py-4 text-center text-[13px] text-glaze-n500 empty:hidden">
-              无匹配项
+              没有匹配的结果
             </BaseCombobox.Empty>
             <BaseCombobox.List className="max-h-55 overflow-y-auto">
               {(item: ComboboxOption) => (

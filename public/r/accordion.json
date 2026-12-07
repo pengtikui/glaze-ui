@@ -2,8 +2,8 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "accordion",
   "type": "registry:ui",
-  "title": "Accordion (手风琴折叠面板)",
-  "description": "18px 圆角折叠面板组，使用 Base UI --accordion-panel-height 变量驱动平滑高度展开。",
+  "title": "Accordion (折叠面板)",
+  "description": "一组可以展开收起的面板。",
   "dependencies": [
     "@base-ui/react",
     "@phosphor-icons/react",

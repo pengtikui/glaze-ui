@@ -1,6 +1,6 @@
 # Menu (下拉菜单)
 
-> 支持图标、快捷键提示、分组分隔线与危险操作高亮的命令菜单。通过 PopupTriggerScope 自动稳定触发按钮。
+> 点击按钮弹出的菜单。
 
 ## Installation (shadcn CLI)
 

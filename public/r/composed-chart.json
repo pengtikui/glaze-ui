@@ -2,8 +2,8 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "composed-chart",
   "type": "registry:ui",
-  "title": "ComposedChart (双轴组合图表)",
-  "description": "在同一画布融合柱状、面积与折线并支持左右双 Y 轴的综合分析图表。",
+  "title": "ComposedChart (组合图)",
+  "description": "柱、线、面积混合的图表，支持双 Y 轴。",
   "dependencies": [
     "cn",
     "recharts"

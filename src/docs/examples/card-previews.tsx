@@ -313,13 +313,13 @@ export const CARD_PREVIEW_RENDERERS: Record<string, (ctx: BlockPreviewContext) =
   'radial-goals-card': () => (
     <RadialGoalsCard
                     tone="white"
-                    title="季度关键目标"
+                    title="季度目标"
                     subtitle="Q4 OKR"
                     centerValue="86%"
                     goals={[
                       { name: '营收达成', value: 94, hue: 'periwinkle', detail: '¥462万' },
-                      { name: '净留存 NRR', value: 86, hue: 'aqua', detail: '124%' },
-                      { name: '交付提效', value: 78, hue: 'peach', detail: '4.2 天' },
+                      { name: '净留存', value: 86, hue: 'aqua', detail: '124%' },
+                      { name: '交付周期', value: 78, hue: 'peach', detail: '4.2 天' },
                     ]}
                   />
   ),
@@ -346,7 +346,7 @@ export const CARD_PREVIEW_RENDERERS: Record<string, (ctx: BlockPreviewContext) =
   'stacked-area-trend-card': () => (
     <StackedAreaTrendCard
                     tone="white"
-                    title="各端访问流量构成"
+                    title="各端访问量"
                     totalValue="84.2k / 日"
                     xKey="day"
                     data={[
@@ -366,7 +366,7 @@ export const CARD_PREVIEW_RENDERERS: Record<string, (ctx: BlockPreviewContext) =
   'horizontal-bar-rank-card': () => (
     <HorizontalBarRankCard
                     tone="white"
-                    title="热门模块调用量"
+                    title="模块调用量"
                     subtitle="单位：万次"
                     categoryKey="name"
                     valueKey="calls"
@@ -384,7 +384,7 @@ export const CARD_PREVIEW_RENDERERS: Record<string, (ctx: BlockPreviewContext) =
   'target-line-card': () => (
     <TargetLineCard
                     tone="white"
-                    title="API P99 延迟监控"
+                    title="API P99 延迟"
                     currentValue="18 ms"
                     targetValue={25}
                     targetLabel="SLA 上限"
@@ -405,7 +405,6 @@ export const CARD_PREVIEW_RENDERERS: Record<string, (ctx: BlockPreviewContext) =
     <ComposedRevenueCard
                     tone="white"
                     title="季度收入与毛利率"
-                    subtitle="左轴营收（万）· 右轴毛利率（%）"
                     delta="+3.2pt"
                     xKey="q"
                     leftYTickFormatter={(v) => `¥${v}万`}
@@ -426,9 +425,9 @@ export const CARD_PREVIEW_RENDERERS: Record<string, (ctx: BlockPreviewContext) =
   'scatter-bubble-card': () => (
     <ScatterBubbleCard
                     tone="white"
-                    title="节点延迟 vs 吞吐分布"
-                    subtitle="气泡面积表示实时并发连接数"
-                    badge="集群采样"
+                    title="节点延迟与吞吐"
+                    subtitle="气泡大小：并发连接数"
+                    badge="6 个节点"
                     xKey="latency"
                     yKey="qps"
                     zKey="size"
@@ -447,7 +446,7 @@ export const CARD_PREVIEW_RENDERERS: Record<string, (ctx: BlockPreviewContext) =
                         ],
                       },
                       {
-                        name: '金丝雀',
+                        name: '灰度',
                         hue: 'aqua',
                         data: [
                           { latency: 10, qps: 2200, size: 220 },
@@ -461,19 +460,18 @@ export const CARD_PREVIEW_RENDERERS: Record<string, (ctx: BlockPreviewContext) =
   'multi-radar-compare-card': () => (
     <MultiRadarCompareCard
                     tone="white"
-                    title="版本能力对比雷达"
-                    subtitle="Glaze v2 vs 行业基准"
+                    title="版本能力对比"
                     angleKey="dim"
                     data={[
                       { dim: '性能', cur: 95, base: 76 },
-                      { dim: '无障碍', cur: 96, base: 70 },
-                      { dim: '动效', cur: 92, base: 74 },
-                      { dim: '响应式', cur: 94, base: 80 },
-                      { dim: '可定制', cur: 90, base: 72 },
+                      { dim: '稳定性', cur: 96, base: 70 },
+                      { dim: '安全', cur: 92, base: 74 },
+                      { dim: '易用性', cur: 94, base: 80 },
+                      { dim: '扩展性', cur: 90, base: 72 },
                       { dim: '文档', cur: 88, base: 68 },
                     ]}
                     series={[
-                      { dataKey: 'cur', label: 'Glaze v2', hue: 'periwinkle', unit: '分' },
+                      { dataKey: 'cur', label: 'v2.0', hue: 'periwinkle', unit: '分' },
                       { dataKey: 'base', label: '行业基准', hue: 'aqua', unit: '分', fillOpacity: 0.14 },
                     ]}
                   />
@@ -481,15 +479,14 @@ export const CARD_PREVIEW_RENDERERS: Record<string, (ctx: BlockPreviewContext) =
   'interactive-analytics-card': () => (
     <InteractiveAnalyticsCard
                     tone="white"
-                    title="全局业务增长交互分析"
-                    subtitle="自由切换图表形态，点击图例动态筛选序列"
+                    title="业务增长"
                     summaries={[
                       { label: '累计活跃用户', value: '128.4k', delta: '+18.6%', status: 'normal' },
-                      { label: '核心留存率', value: '68.4%', delta: '+2.4%', status: 'info' },
-                      { label: '转化效率', value: '12.8%', delta: '+1.5%', status: 'normal' },
+                      { label: '留存率', value: '68.4%', delta: '+2.4%', status: 'info' },
+                      { label: '转化率', value: '12.8%', delta: '+1.5%', status: 'normal' },
                     ]}
                     xKey="m"
-                    referenceLine={{ y: 500, label: '目标基线' }}
+                    referenceLine={{ y: 500, label: '目标' }}
                     data={[
                       { m: '1月', active: 360, paid: 180 },
                       { m: '2月', active: 420, paid: 215 },
@@ -507,8 +504,7 @@ export const CARD_PREVIEW_RENDERERS: Record<string, (ctx: BlockPreviewContext) =
   'composed-overview-card': () => (
     <ComposedOverviewCard
                     tone="white"
-                    title="全年营收与利润率全景"
-                    subtitle="1–12 月收入构成与净利率双轴联动"
+                    title="全年营收与净利率"
                     highlights={[
                       { label: '全年总营收', value: '¥1,840万', hue: 'periwinkle' },
                       { label: '平均净利率', value: '28.4%', hue: 'mint' },
@@ -562,10 +558,10 @@ export const CARD_PREVIEW_RENDERERS: Record<string, (ctx: BlockPreviewContext) =
   'quick-entry-card': ({ toast }) => (
     <QuickEntryCard
                     tone="lilac"
-                    title="组件规范文档"
-                    subtitle="查看 39 个 Base UI 原语"
+                    title="接口文档"
+                    subtitle="42 个接口 · 昨天更新"
                     icon={<Stack size={20} weight="duotone" />}
-                    onClick={() => toast({ title: '触发快捷入口', status: 'info' })}
+                    onClick={() => toast({ title: '已打开接口文档', status: 'info' })}
                   />
   ),
   'compare-card': () => (
@@ -578,7 +574,7 @@ export const CARD_PREVIEW_RENDERERS: Record<string, (ctx: BlockPreviewContext) =
                   />
   ),
   'countdown-card': () => (
-    <CountdownCard tone="sky-dark" label="版本发布倒计时" remaining={6} unit="天" deadlineText="目标日：12 月 3 日" totalSteps={10} elapsedSteps={4} />
+    <CountdownCard tone="sky-dark" label="版本发布倒计时" remaining={6} unit="天" deadlineText="12 月 3 日发布" totalSteps={10} elapsedSteps={4} />
   ),
   'switch-card': ({ demoSwitch, setDemoSwitch }) => (
     <SwitchCard
@@ -612,7 +608,7 @@ export const CARD_PREVIEW_RENDERERS: Record<string, (ctx: BlockPreviewContext) =
     <WeatherCard tone="sky" city="上海" temp={21} condition="晴朗" feelsLike="湿度 52%" />
   ),
   'battery-card': () => (
-    <BatteryCard tone="mint" device="MacBook Pro" percent={86} charging remaining="已接入电源 · 18m 充满" />
+    <BatteryCard tone="mint" device="MacBook Pro" percent={86} charging remaining="充电中 · 18 分钟充满" />
   ),
   'temperature-card': () => (
     <TemperatureCard tone="aqua" room="客厅空调" initialTemp={23} mode="制冷" />
@@ -624,7 +620,7 @@ export const CARD_PREVIEW_RENDERERS: Record<string, (ctx: BlockPreviewContext) =
     <StreakCard tone="peach" label="阅读打卡" days={28} week={[true, true, true, true, true, true, false]} />
   ),
   'rating-card': () => (
-    <RatingCard tone="lemon" label="应用评分" score="4.9" reviews="2,184 条真实好评" />
+    <RatingCard tone="lemon" label="应用评分" score="4.9" reviews="2,184 条评价" />
   ),
   'slider-control-card': () => (
     <SliderControlCard tone="white" label="环境光亮度" defaultValue={72} unit="%" hue="periwinkle" />
@@ -636,7 +632,7 @@ export const CARD_PREVIEW_RENDERERS: Record<string, (ctx: BlockPreviewContext) =
     <CurrencyCard tone="white" pair="USD / CNY" rate="7.214" change="+0.12%" status="normal" range="24h 7.19 – 7.23" />
   ),
   'health-pulse-card': () => (
-    <HealthPulseCard tone="rose" bpm={64} zone="静息区间 · 健康" />
+    <HealthPulseCard tone="rose" bpm={64} zone="静息 · 正常" />
   ),
   'water-intake-card': () => (
     <WaterIntakeCard tone="sky" initialCups={5} goal={8} />
@@ -650,20 +646,20 @@ export const CARD_PREVIEW_RENDERERS: Record<string, (ctx: BlockPreviewContext) =
   'tag-cloud-card': () => (
     <TagCloudCard
                     tone="white"
-                    label="热门技术主题"
+                    label="热门话题"
                     tags={[
-                      { text: 'Base UI', hue: 'periwinkle' },
-                      { text: 'Motion', hue: 'lilac' },
+                      { text: 'TypeScript', hue: 'periwinkle' },
+                      { text: 'Kubernetes', hue: 'lilac' },
                       { text: 'React 19', hue: 'sky' },
-                      { text: 'Tailwind v4', hue: 'aqua' },
-                      { text: 'Design Tokens', hue: 'mint' },
+                      { text: 'PostgreSQL', hue: 'aqua' },
+                      { text: 'Rust', hue: 'mint' },
                     ]}
                   />
   ),
   'quick-action-grid-card': () => (
     <QuickActionGridCard
                     tone="white"
-                    label="高频快捷动作"
+                    label="快捷操作"
                     actions={[
                       { id: '1', label: '灯光', icon: <Lamp size={14} />, hue: 'peach' },
                       { id: '2', label: '门锁', icon: <LockKey size={14} />, hue: 'mint' },
@@ -673,13 +669,13 @@ export const CARD_PREVIEW_RENDERERS: Record<string, (ctx: BlockPreviewContext) =
                   />
   ),
   'area-trend-card': () => (
-    <AreaTrendCard tone="white" title="本周吞吐趋势" summary="4.2k req/s · +18%" points={[18, 26, 22, 34, 30, 42, 39, 48]} axisLabels={['周一', '周三', '周五', '周日']} />
+    <AreaTrendCard tone="white" title="本周吞吐" summary="4.2k req/s · +18%" points={[18, 26, 22, 34, 30, 42, 39, 48]} axisLabels={['周一', '周三', '周五', '周日']} />
   ),
   'app-launcher-card': () => (
     <AppLauncherCard
                     tone="white"
-                    title="常用工作入口"
-                    summary="8 个服务"
+                    title="常用应用"
+                    summary="8 个"
                     apps={[
                       { id: '1', name: '文档', mark: '文', hue: 'sky' },
                       { id: '2', name: '代码', mark: '码', hue: 'periwinkle' },
@@ -693,7 +689,7 @@ export const CARD_PREVIEW_RENDERERS: Record<string, (ctx: BlockPreviewContext) =
                   />
   ),
   'steps-card': () => (
-    <StepsCard tone="sky" title="节点初始化流程" steps={['安装镜像', '配置网络', '挂载存储', '接入监控']} currentStep={2} />
+    <StepsCard tone="sky" title="节点初始化" steps={['安装镜像', '配置网络', '挂载存储', '接入监控']} currentStep={2} />
   ),
   'object-detail-card': () => (
     <ObjectDetailCard
@@ -714,7 +710,7 @@ export const CARD_PREVIEW_RENDERERS: Record<string, (ctx: BlockPreviewContext) =
   'multi-metric-card': () => (
     <MultiMetricCard
                     tone="mint"
-                    label="核心性能指标"
+                    label="性能指标"
                     metrics={[
                       { label: '可用率', value: '99.98', unit: '%' },
                       { label: 'P95 延迟', value: '14', unit: 'ms' },
@@ -723,21 +719,21 @@ export const CARD_PREVIEW_RENDERERS: Record<string, (ctx: BlockPreviewContext) =
                   />
   ),
   'heatmap-card': () => (
-    <HeatmapCard tone="white" title="代码提交热力图" />
+    <HeatmapCard tone="white" title="代码提交" />
   ),
   'alert-banner-card': ({ toast }) => (
     <AlertBannerCard
                     tone="coral"
                     title="证书将于 7 天后过期"
-                    description="请及时运行 ACME 自动续签任务以保障 HTTPS 正常访问。"
-                    actionLabel="立即续签"
-                    onAction={() => toast({ title: '已触发自动续签', status: 'normal' })}
+                    description="api.example.com · 12 月 4 日到期"
+                    actionLabel="续签"
+                    onAction={() => toast({ title: '已开始续签', status: 'normal' })}
                   />
   ),
   'distribution-bar-card': () => (
     <DistributionBarCard
                     tone="white"
-                    title="磁盘空间类型分布"
+                    title="磁盘占用"
                     summary="已用 11.4 TB"
                     segments={[
                       { name: '影音库', percent: 46, color: 'var(--glaze-lilac-500)' },
@@ -753,25 +749,25 @@ export const CARD_PREVIEW_RENDERERS: Record<string, (ctx: BlockPreviewContext) =
   'dual-series-trend-card': () => (
     <DualSeriesTrendCard
                     tone="white"
-                    label="入站 vs 出站流量"
+                    label="入站与出站流量"
                     seriesA={{ name: '入站', color: 'var(--glaze-periwinkle-500)', data: [42, 55, 62, 58, 74, 88], current: '88 MB/s' }}
                     seriesB={{ name: '出站', color: 'var(--glaze-aqua-500)', data: [24, 30, 28, 36, 41, 46], current: '46 MB/s' }}
                   />
   ),
   'uptime-strip-card': () => (
-    <UptimeStripCard tone="white" service="核心结算网关" uptimePct="99.94%" days={OK_30} />
+    <UptimeStripCard tone="white" service="结算网关" uptimePct="99.94%" days={OK_30} />
   ),
   'profile-summary-card': () => (
     <ProfileSummaryCard
                     tone="white"
                     name="周舟"
-                    role="首席设计系统架构师"
+                    role="产品设计师"
                     initials="周"
                     hue="aqua"
                     stats={[
-                      { label: '组件数', value: '48' },
-                      { label: '卡片库', value: '100' },
-                      { label: 'PR 合并', value: '142' },
+                      { label: '项目', value: '12' },
+                      { label: '设计稿', value: '86' },
+                      { label: '评审', value: '142' },
                     ]}
                   />
   ),
@@ -818,15 +814,15 @@ export const CARD_PREVIEW_RENDERERS: Record<string, (ctx: BlockPreviewContext) =
                   />
   ),
   'pomodoro-card': () => (
-    <PomodoroCard tone="coral" task="完成 100 卡片模块验收" minutes={25} />
+    <PomodoroCard tone="coral" task="写周报" minutes={25} />
   ),
   'quick-note-card': () => (
-    <QuickNoteCard tone="lemon" initialText="所有单行输入与选择控件统一为全圆角 44px，交互动效采用纯 CSS 分级时长规范。" />
+    <QuickNoteCard tone="lemon" initialText="周五前把报价单发给客户，记得附上去年的合同。" />
   ),
   'device-control-strip-card': () => (
     <DeviceControlStripCard
                     tone="white"
-                    title="书房设备快捷条"
+                    title="书房设备"
                     devices={[
                       { id: '1', name: '屏幕挂灯', sub: '4500K', hue: 'peach', defaultOn: true },
                       { id: '2', name: '空气净化', sub: '静音档', hue: 'mint', defaultOn: true },
@@ -848,7 +844,7 @@ export const CARD_PREVIEW_RENDERERS: Record<string, (ctx: BlockPreviewContext) =
     <MilestoneBannerCard
                     tone="mint"
                     version="v2.0.0"
-                    title="设计系统全面焕新交付"
+                    title="结算中心上线"
                     progress={88}
                     dueDate="12 月 03 日"
                     owners={[
@@ -861,7 +857,7 @@ export const CARD_PREVIEW_RENDERERS: Record<string, (ctx: BlockPreviewContext) =
   'code-deploy-card': () => (
     <CodeDeployCard
                     tone="white"
-                    repo="glaze-ui"
+                    repo="web-console"
                     branch="main"
                     commit="f48d29a"
                     duration="34s"
@@ -886,7 +882,7 @@ export const CARD_PREVIEW_RENDERERS: Record<string, (ctx: BlockPreviewContext) =
                     label="容器内存占用"
                     bigValue="9.3"
                     bigUnit="GB"
-                    subtitle="共 32 GB 可用内存"
+                    subtitle="共 32 GB"
                     items={[
                       { label: 'Immich', value: '3.8 GB', percent: 78 },
                       { label: 'Jellyfin', value: '2.6 GB', percent: 56 },
@@ -898,7 +894,7 @@ export const CARD_PREVIEW_RENDERERS: Record<string, (ctx: BlockPreviewContext) =
   'event-timeline-card': () => (
     <EventTimelineCard
                     tone="white"
-                    title="最新系统事件"
+                    title="系统事件"
                     events={[
                       { time: '14:20', text: '自动快照备份完成', status: 'normal' },
                       { time: '12:05', text: '发布 v2.0 候选版本', status: 'info' },
@@ -910,7 +906,7 @@ export const CARD_PREVIEW_RENDERERS: Record<string, (ctx: BlockPreviewContext) =
   'vertical-bars-card': () => (
     <VerticalBarsCard
                     tone="white"
-                    label="月度活跃趋势"
+                    label="月活跃用户"
                     totalValue="96.4"
                     unit="k"
                     bars={[
@@ -927,10 +923,10 @@ export const CARD_PREVIEW_RENDERERS: Record<string, (ctx: BlockPreviewContext) =
                     tone="white"
                     title="发版检查清单"
                     items={[
-                      { id: '1', label: '统一 Glaze 品牌与简洁 API', checked: true, tag: 'API', hue: 'periwinkle' },
-                      { id: '2', label: '1 组件 1 文件拆分', checked: true, tag: '结构', hue: 'sky' },
-                      { id: '3', label: '全量组件动效时长统一', checked: true, tag: '视觉', hue: 'mint' },
-                      { id: '4', label: '核验 100 卡片响应', checked: false, tag: 'QA', hue: 'peach' },
+                      { id: '1', label: '更新版本号和变更日志', checked: true, tag: '文档', hue: 'periwinkle' },
+                      { id: '2', label: '评审数据库迁移脚本', checked: true, tag: '后端', hue: 'sky' },
+                      { id: '3', label: '跑完回归测试', checked: true, tag: 'QA', hue: 'mint' },
+                      { id: '4', label: '灰度 10% 流量观察一小时', checked: false, tag: '运维', hue: 'peach' },
                     ]}
                   />
   ),
@@ -939,22 +935,22 @@ export const CARD_PREVIEW_RENDERERS: Record<string, (ctx: BlockPreviewContext) =
                     tone="white"
                     title="本月贡献榜"
                     entries={[
-                      { name: '林一', initials: '林', hue: 'rose', score: '142 PR', sub: '组件架构' },
-                      { name: '周舟', initials: '周', hue: 'aqua', score: '98 PR', sub: '视觉系统' },
-                      { name: '陈晨', initials: '陈', hue: 'lemon', score: '76 PR', sub: '性能优化' },
-                      { name: '吴越', initials: '吴', hue: 'peach', score: '64 PR', sub: '文档示例' },
+                      { name: '林一', initials: '林', hue: 'rose', score: '142 PR', sub: '后端' },
+                      { name: '周舟', initials: '周', hue: 'aqua', score: '98 PR', sub: '前端' },
+                      { name: '陈晨', initials: '陈', hue: 'lemon', score: '76 PR', sub: '基础设施' },
+                      { name: '吴越', initials: '吴', hue: 'peach', score: '64 PR', sub: '文档' },
                     ]}
                   />
   ),
   'file-list-card': () => (
     <FileListCard
                     tone="white"
-                    title="最近修改文档"
+                    title="最近文件"
                     files={[
-                      { name: 'Design-Tokens-v2.pdf', type: 'pdf', size: '4.2 MB', updated: '10 分钟前' },
-                      { name: 'motion.ts', type: 'code', size: '3.8 KB', updated: '1 小时前' },
-                      { name: 'Glaze-Grid-Spec.png', type: 'img', size: '1.6 MB', updated: '昨天' },
-                      { name: 'Release-Notes.md', type: 'doc', size: '18 KB', updated: '2 天前' },
+                      { name: 'Q4-报价单.pdf', type: 'pdf', size: '4.2 MB', updated: '10 分钟前' },
+                      { name: 'billing.ts', type: 'code', size: '3.8 KB', updated: '1 小时前' },
+                      { name: '首页改版.png', type: 'img', size: '1.6 MB', updated: '昨天' },
+                      { name: '发布说明.md', type: 'doc', size: '18 KB', updated: '2 天前' },
                     ]}
                   />
   ),
@@ -963,16 +959,16 @@ export const CARD_PREVIEW_RENDERERS: Record<string, (ctx: BlockPreviewContext) =
                     tone="sky"
                     dateLabel="11月27日 · 日程"
                     events={[
-                      { time: '10:00', title: '设计系统双周评审', room: '会议室 3A', hue: 'periwinkle' },
-                      { time: '14:00', title: 'Base UI 性能排查', room: '线上腾讯会议', hue: 'aqua' },
-                      { time: '16:30', title: 'Q4 里程碑对齐', room: '大圆桌', hue: 'peach' },
+                      { time: '10:00', title: '产品双周评审', room: '会议室 3A', hue: 'periwinkle' },
+                      { time: '14:00', title: '首页性能排查', room: '腾讯会议', hue: 'aqua' },
+                      { time: '16:30', title: 'Q4 目标复盘', room: '大圆桌', hue: 'peach' },
                     ]}
                   />
   ),
   'disk-partitions-card': () => (
     <DiskPartitionsCard
                     tone="white"
-                    title="存储卷监控"
+                    title="存储卷"
                     volumes={[
                       { name: 'nvme-system', usedGb: 180, totalGb: 512, mount: '/' },
                       { name: 'raid-media', usedGb: 8400, totalGb: 10000, mount: '/mnt/media' },
@@ -983,19 +979,19 @@ export const CARD_PREVIEW_RENDERERS: Record<string, (ctx: BlockPreviewContext) =
   'contact-list-card': () => (
     <ContactListCard
                     tone="white"
-                    title="核心值班成员"
+                    title="值班成员"
                     contacts={[
-                      { name: '陆远', role: 'SRE 主值班', initials: '陆', hue: 'sky', status: 'normal' },
-                      { name: '沈清', role: '数据库专家', initials: '沈', hue: 'mint', status: 'normal' },
-                      { name: '高翔', role: '网络架构', initials: '高', hue: 'peach', status: 'info' },
-                      { name: '许诺', role: '安全响应', initials: '许', hue: 'lilac', status: 'disabled' },
+                      { name: '陆远', role: '主值班', initials: '陆', hue: 'sky', status: 'normal' },
+                      { name: '沈清', role: '数据库', initials: '沈', hue: 'mint', status: 'normal' },
+                      { name: '高翔', role: '网络', initials: '高', hue: 'peach', status: 'info' },
+                      { name: '许诺', role: '安全', initials: '许', hue: 'lilac', status: 'disabled' },
                     ]}
                   />
   ),
   'habit-tracker-card': () => (
     <HabitTrackerCard
                     tone="mint"
-                    title="个人习惯追踪"
+                    title="习惯打卡"
                     habits={[
                       { name: '晨间阅读', hue: 'mint', days: [true, true, true, true, true, false, false] },
                       { name: '每日喝水', hue: 'sky', days: [true, true, true, true, false, false, false] },
@@ -1006,7 +1002,7 @@ export const CARD_PREVIEW_RENDERERS: Record<string, (ctx: BlockPreviewContext) =
   'price-ticker-card': () => (
     <PriceTickerCard
                     tone="white"
-                    title="关注指数行情"
+                    title="关注的指数"
                     tickers={[
                       { symbol: 'NDX', name: '纳斯达克 100', price: '21,420', delta: '+1.24%', status: 'normal' },
                       { symbol: 'SPX', name: '标普 500', price: '6,018', delta: '+0.68%', status: 'normal' },
@@ -1018,12 +1014,12 @@ export const CARD_PREVIEW_RENDERERS: Record<string, (ctx: BlockPreviewContext) =
   'quick-settings-card': () => (
     <QuickSettingsCard
                     tone="white"
-                    title="系统偏好设置"
+                    title="偏好设置"
                     settings={[
-                      { id: '1', label: '自动深色切换', desc: '跟随日落时间', hue: 'periwinkle', defaultChecked: true },
-                      { id: '2', label: '减弱动态效果', desc: '尊重系统无障碍设置', hue: 'sky', defaultChecked: false },
+                      { id: '1', label: '自动深色模式', desc: '日落后开启', hue: 'periwinkle', defaultChecked: true },
+                      { id: '2', label: '减弱动态效果', desc: '跟随系统设置', hue: 'sky', defaultChecked: false },
                       { id: '3', label: '错误自动上报', desc: '匿名发送诊断信息', hue: 'mint', defaultChecked: true },
-                      { id: '4', label: '实验性网格', desc: '启用密集自动补位', hue: 'peach', defaultChecked: true },
+                      { id: '4', label: '测试版功能', desc: '已开启 2 项', hue: 'peach', defaultChecked: true },
                     ]}
                   />
   ),
@@ -1033,7 +1029,7 @@ export const CARD_PREVIEW_RENDERERS: Record<string, (ctx: BlockPreviewContext) =
                     title="注册转化漏斗"
                     steps={[
                       { label: '落地页访问', count: '32,000', pct: 100 },
-                      { label: '点击体验', count: '14,800', pct: 68 },
+                      { label: '开始试用', count: '14,800', pct: 68 },
                       { label: '创建项目', count: '6,120', pct: 44 },
                       { label: '付费升级', count: '1,480', pct: 22 },
                     ]}
@@ -1042,11 +1038,11 @@ export const CARD_PREVIEW_RENDERERS: Record<string, (ctx: BlockPreviewContext) =
   'hero-metric-card': () => (
     <HeroMetricCard
                     tone="sky-dark"
-                    label="月度活跃用户 MAU"
+                    label="月活跃用户"
                     value="128,490"
-                    delta="+14.2% 环比增长"
+                    delta="环比 +14.2%"
                     subMetrics={[
-                      { label: '日活 DAU', value: '42.6k' },
+                      { label: '日活', value: '42.6k' },
                       { label: '次日留存', value: '68.4%' },
                       { label: '平均时长', value: '14.2m' },
                     ]}
@@ -1069,13 +1065,13 @@ export const CARD_PREVIEW_RENDERERS: Record<string, (ctx: BlockPreviewContext) =
   'item-list-card': () => (
     <ItemListCard
                     tone="white"
-                    title="核心服务清单"
-                    summary="4 项核心实例"
+                    title="核心服务"
+                    summary="4 个"
                     rows={[
                       { mark: <Broadcast size={16} />, hue: 'sky', name: 'API 网关集群', subtitle: '12 实例运行中', value: '12 ms', status: 'normal' },
-                      { mark: <HardDrives size={16} />, hue: 'mint', name: '主数据库集群', subtitle: '主从延迟极低', value: '4 ms', status: 'normal' },
+                      { mark: <HardDrives size={16} />, hue: 'mint', name: '主数据库集群', subtitle: '主从同步正常', value: '4 ms', status: 'normal' },
                       { mark: <Cpu size={16} />, hue: 'peach', name: '图像转码队列', subtitle: '堆积 18 项任务', value: '78%', status: 'warning' },
-                      { mark: <Pulse size={16} />, hue: 'lilac', name: '实时推送中心', subtitle: '长连接在线', value: '4.2k', status: 'info' },
+                      { mark: <Pulse size={16} />, hue: 'lilac', name: '推送服务', subtitle: '长连接在线', value: '4.2k', status: 'info' },
                     ]}
                   />
   ),
@@ -1099,22 +1095,22 @@ export const CARD_PREVIEW_RENDERERS: Record<string, (ctx: BlockPreviewContext) =
   'kanban-mini-card': () => (
     <KanbanMiniCard
                     tone="white"
-                    title="迭代迷你看板"
+                    title="本次迭代"
                     columns={[
                       {
                         name: '进行中',
                         hue: 'sky',
                         cards: [
-                          { title: '动效 Token 文档', tag: '文档', owner: '周舟' },
-                          { title: '100 卡片验收', tag: '前端', owner: '林一' },
+                          { title: '补全接口文档', tag: '文档', owner: '周舟' },
+                          { title: '订单页联调', tag: '前端', owner: '林一' },
                         ],
                       },
                       {
                         name: '已完成',
                         hue: 'mint',
                         cards: [
-                          { title: '单文件组件拆分', tag: '架构', owner: '林一' },
-                          { title: 'Toast 3D 堆叠', tag: '动效', owner: '陈晨' },
+                          { title: '支付回调重构', tag: '后端', owner: '林一' },
+                          { title: '登录页改版', tag: '设计', owner: '陈晨' },
                         ],
                       },
                     ]}
@@ -1123,12 +1119,12 @@ export const CARD_PREVIEW_RENDERERS: Record<string, (ctx: BlockPreviewContext) =
   'activity-feed-card': () => (
     <ActivityFeedCard
                     tone="white"
-                    title="团队最新动态"
+                    title="团队动态"
                     feed={[
-                      { user: '林一', initials: '林', hue: 'rose', action: '合并了', target: 'PR #142 单文件架构', time: '5 分钟前' },
-                      { user: '周舟', initials: '周', hue: 'aqua', action: '更新了', target: 'Motion 220ms 规范', time: '22 分钟前' },
-                      { user: '吴越', initials: '吴', hue: 'peach', action: '发布了', target: '6 套全场景 Demo', time: '1 小时前' },
-                      { user: '陈晨', initials: '陈', hue: 'lemon', action: '通过了', target: 'Chrome 帧率回归测试', time: '2 小时前' },
+                      { user: '林一', initials: '林', hue: 'rose', action: '合并了', target: 'PR #142 订单导出', time: '5 分钟前' },
+                      { user: '周舟', initials: '周', hue: 'aqua', action: '更新了', target: '接口文档', time: '22 分钟前' },
+                      { user: '吴越', initials: '吴', hue: 'peach', action: '发布了', target: 'v2.3.0', time: '1 小时前' },
+                      { user: '陈晨', initials: '陈', hue: 'lemon', action: '通过了', target: '支付回调评审', time: '2 小时前' },
                     ]}
                   />
   ),
@@ -1147,7 +1143,7 @@ export const CARD_PREVIEW_RENDERERS: Record<string, (ctx: BlockPreviewContext) =
   'floor-plan-sensor-card': () => (
     <FloorPlanSensorCard
                     tone="aqua"
-                    title="全屋传感器分布"
+                    title="全屋传感器"
                     rooms={[
                       { name: '客厅', temp: '23.4°', humidity: '52%', lightOn: true, hue: 'peach' },
                       { name: '主卧', temp: '22.0°', humidity: '54%', lightOn: false, hue: 'lilac' },
@@ -1159,7 +1155,7 @@ export const CARD_PREVIEW_RENDERERS: Record<string, (ctx: BlockPreviewContext) =
   'revenue-breakdown-card': () => (
     <RevenueBreakdownCard
                     tone="white"
-                    title="月度收入结构"
+                    title="月度收入"
                     total="¥153.4万"
                     delta="+18.4%"
                     channels={[
@@ -1172,30 +1168,30 @@ export const CARD_PREVIEW_RENDERERS: Record<string, (ctx: BlockPreviewContext) =
   'chat-preview-card': () => (
     <ChatPreviewCard
                     tone="white"
-                    channel="设计系统协作群"
+                    channel="产品研发群"
                     messages={[
-                      { sender: '周舟', text: '新版浮层开关过渡顺滑多了！', time: '10:02' },
-                      { sender: '林一', text: '按钮按压和弹窗都已统一为 220ms 轻柔阻尼', mine: true, time: '10:05' },
+                      { sender: '周舟', text: '登录页改版什么时候上线？', time: '10:02' },
+                      { sender: '林一', text: '今晚灰度，明早全量', mine: true, time: '10:05' },
                     ]}
                   />
   ),
   'gallery-mosaic-card': () => (
     <GalleryMosaicCard
                     tone="white"
-                    title="灵感视觉素材库"
+                    title="素材库"
                     count="486 项"
                     albums={[
                       { title: '色彩研究', items: '120 张', hue: 'sky' },
                       { title: '动效参考', items: '84 段', hue: 'lilac' },
-                      { title: '空间网格', items: '152 张', hue: 'mint' },
-                      { title: '排版样本', items: '130 张', hue: 'peach' },
+                      { title: '版式参考', items: '152 张', hue: 'mint' },
+                      { title: '字体样张', items: '130 张', hue: 'peach' },
                     ]}
                   />
   ),
   'incident-log-card': () => (
     <IncidentLogCard
                     tone="white"
-                    title="近期告警日志"
+                    title="近期告警"
                     incidents={[
                       { id: 'INC-21', title: '缓存节点短暂抖动', service: 'Edge CDN', status: 'warning', statusLabel: '已恢复', time: '20 分钟前' },
                       { id: 'INC-20', title: '弹性扩容 2 实例', service: 'API Pool', status: 'info', statusLabel: '已完成', time: '2 小时前' },
@@ -1204,7 +1200,7 @@ export const CARD_PREVIEW_RENDERERS: Record<string, (ctx: BlockPreviewContext) =
                   />
   ),
   'data-table-card': () => (
-    <DataTableCard tone="white" title="项目交付物明细表" rows={SAMPLE_TABLE_ROWS} />
+    <DataTableCard tone="white" title="交付物" rows={SAMPLE_TABLE_ROWS} />
   ),
   'hierarchy-card': () => (
     <HierarchyCard
@@ -1229,7 +1225,7 @@ export const CARD_PREVIEW_RENDERERS: Record<string, (ctx: BlockPreviewContext) =
                         meta: 'Mesh',
                         status: 'normal',
                         statusLabel: '健康',
-                        children: [{ name: '核心业务集群', tag: 'K8s', tagHue: 'periwinkle', meta: '142 Pods', status: 'normal' }],
+                        children: [{ name: '业务集群', tag: 'K8s', tagHue: 'periwinkle', meta: '142 Pods', status: 'normal' }],
                       },
                       {
                         mark: <HardDrives size={16} />,
@@ -1238,7 +1234,7 @@ export const CARD_PREVIEW_RENDERERS: Record<string, (ctx: BlockPreviewContext) =
                         meta: 'Data',
                         status: 'normal',
                         statusLabel: '同步中',
-                        children: [{ name: '分布式主从库', tag: 'PG', tagHue: 'mint', meta: '零延迟', status: 'normal' }],
+                        children: [{ name: '分布式主从库', tag: 'PG', tagHue: 'mint', meta: '延迟 0 ms', status: 'normal' }],
                       },
                     ]}
                   />
@@ -1246,8 +1242,8 @@ export const CARD_PREVIEW_RENDERERS: Record<string, (ctx: BlockPreviewContext) =
   'phase-timeline-card': () => (
     <PhaseTimelineCard
                     tone="white"
-                    title="产品发布里程碑"
-                    subtitle="4 阶段交付节拍"
+                    title="发布计划"
+                    subtitle="4 个阶段 · 已完成 2 个"
                     phases={[
                       { name: '需求冻结', date: '11/01', state: 'done' },
                       { name: '设计定稿', date: '11/12', state: 'done' },
@@ -1259,10 +1255,10 @@ export const CARD_PREVIEW_RENDERERS: Record<string, (ctx: BlockPreviewContext) =
   'distribution-bus-card': () => (
     <DistributionBusCard
                     tone="white"
-                    label="节点流量分摊总线"
+                    label="设备流量"
                     totalValue="184"
                     unit="GB"
-                    subtitle="近 24 小时核心节点流量分布"
+                    subtitle="近 24 小时"
                     items={[
                       { name: '群晖 NAS', value: 76, display: '76 GB' },
                       { name: '影音转码', value: 48, display: '48 GB' },
@@ -1275,9 +1271,9 @@ export const CARD_PREVIEW_RENDERERS: Record<string, (ctx: BlockPreviewContext) =
     <KpiStripCard
                     tone="white"
                     metrics={[
-                      { label: '总营收', value: '¥462.8万', delta: '+21%', status: 'normal', sub: '超额完成目标' },
+                      { label: '总营收', value: '¥462.8万', delta: '+21%', status: 'normal', sub: '目标 ¥380万' },
                       { label: '活跃客户', value: '1,284', delta: '+64', status: 'normal', sub: '月留存 96.4%' },
-                      { label: '平均响应', value: '14 ms', delta: '-18%', status: 'info', sub: '全球边缘节点' },
+                      { label: '平均响应', value: '14 ms', delta: '-18%', status: 'info', sub: 'P95 · 近 7 天' },
                       { label: '满意度', value: '4.92', delta: '+0.1', status: 'normal', sub: '1,420 条评价' },
                     ]}
                   />
@@ -1286,16 +1282,16 @@ export const CARD_PREVIEW_RENDERERS: Record<string, (ctx: BlockPreviewContext) =
     <PricingPlansCard
                     tone="white"
                     plans={[
-                      { id: 's', name: '标准版', price: '¥199', period: '/月', hue: 'sky', features: ['10 名成员', '基础卡片模块', '邮件支持'] },
-                      { id: 'p', name: '专业版', price: '¥699', period: '/月', badge: '推荐', hue: 'periwinkle', highlighted: true, features: ['无限成员', '全部 100 卡片', '专属动效定制'] },
-                      { id: 'e', name: '企业版', price: '定制', period: '年度', hue: 'aqua', features: ['私有部署', 'SSO 单点登录', 'SLA 99.99%'] },
+                      { id: 's', name: '标准版', price: '¥199', period: '/月', hue: 'sky', features: ['10 名成员', '5 个项目', '邮件支持'] },
+                      { id: 'p', name: '专业版', price: '¥699', period: '/月', badge: '推荐', hue: 'periwinkle', highlighted: true, features: ['不限成员', '不限项目', '优先客服'] },
+                      { id: 'e', name: '企业版', price: '定制', period: '年度', hue: 'aqua', features: ['私有部署', 'SSO 登录', 'SLA 99.99%'] },
                     ]}
                   />
   ),
   'service-status-matrix-card': () => (
     <ServiceStatusMatrixCard
                     tone="white"
-                    title="核心服务实时可用性"
+                    title="服务可用性"
                     services={[
                       { name: '身份认证', region: '全球', uptime: '100%', status: 'normal', bars: [1, 1, 1, 1, 1, 1, 1, 1, 1, 1] },
                       { name: '消息推送', region: '亚太', uptime: '99.95%', status: 'normal', bars: [1, 1, 1, 1, 0, 1, 1, 1, 1, 1] },
@@ -1305,12 +1301,12 @@ export const CARD_PREVIEW_RENDERERS: Record<string, (ctx: BlockPreviewContext) =
   'gantt-schedule-card': () => (
     <GanttScheduleCard
                     tone="white"
-                    title="迭代甘特排期表"
+                    title="迭代排期"
                     weeks={['W1', 'W2', 'W3', 'W4']}
                     lanes={[
-                      { name: '视觉 Token 升级', owner: '周舟', startPct: 0, widthPct: 40, hue: 'lilac' },
-                      { name: '组件单文件拆分', owner: '林一', startPct: 25, widthPct: 50, hue: 'sky' },
-                      { name: '100 卡片与验收', owner: '全员', startPct: 60, widthPct: 40, hue: 'mint' },
+                      { name: '登录页改版', owner: '周舟', startPct: 0, widthPct: 40, hue: 'lilac' },
+                      { name: '订单接口重构', owner: '林一', startPct: 25, widthPct: 50, hue: 'sky' },
+                      { name: '联调与验收', owner: '全员', startPct: 60, widthPct: 40, hue: 'mint' },
                     ]}
                   />
   ),
@@ -1318,16 +1314,16 @@ export const CARD_PREVIEW_RENDERERS: Record<string, (ctx: BlockPreviewContext) =
     <ReleaseChangelogCard
                     tone="white"
                     releases={[
-                      { version: 'v2.0.0', date: '11-27', hue: 'mint', title: '100 卡片与统一动效', highlights: ['单文件组件架构', '220ms 轻柔阻尼'] },
-                      { version: 'v1.8.0', date: '11-15', hue: 'sky', title: 'Phosphor 图标全面升级', highlights: ['全圆角表单控件', '堆叠 Toast'] },
-                      { version: 'v1.5.0', date: '11-02', hue: 'periwinkle', title: 'Base UI 1.9 全量覆盖', highlights: ['39 原语模块', '键盘无障碍'] },
+                      { version: 'v2.0.0', date: '11-27', hue: 'mint', title: '团队空间与权限', highlights: ['按角色分配权限', '导出操作记录'] },
+                      { version: 'v1.8.0', date: '11-15', hue: 'sky', title: '账单与发票', highlights: ['在线开票', '月度账单邮件'] },
+                      { version: 'v1.5.0', date: '11-02', hue: 'periwinkle', title: '搜索提速', highlights: ['全文检索', '键盘快捷键'] },
                     ]}
                   />
   ),
   'resource-allocation-card': () => (
     <ResourceAllocationCard
                     tone="white"
-                    title="团队算力配额分布"
+                    title="算力配额"
                     teams={[
                       { name: '核心平台', share: 40, hue: 'periwinkle', members: ['林', '陆'], quota: '128C' },
                       { name: 'AI 实验室', share: 30, hue: 'lilac', members: ['周'], quota: '8 GPU' },
@@ -1340,22 +1336,22 @@ export const CARD_PREVIEW_RENDERERS: Record<string, (ctx: BlockPreviewContext) =
     <CommandPaletteBarCard
                     tone="ink"
                     quickActions={[
-                      { label: '新建卡片', shortcut: '⌘N' },
+                      { label: '新建工单', shortcut: '⌘N' },
                       { label: '切换主题', shortcut: '⌘T' },
-                      { label: '导出规范', shortcut: '⌘E' },
+                      { label: '导出报表', shortcut: '⌘E' },
                     ]}
-                    onAction={(label) => toast({ title: `执行快捷指令：${label}`, status: 'info' })}
+                    onAction={(label) => toast({ title: `已执行：${label}`, status: 'info' })}
                   />
   ),
   'metric-comparison-table-card': () => (
     <MetricComparisonTableCard
                     tone="white"
-                    title="边缘节点实测对比"
-                    columns={['上海节点', '北京节点', '新加坡节点']}
+                    title="节点对比"
+                    columns={['上海', '北京', '新加坡']}
                     rows={[
-                      { metric: 'P99 响应延迟', values: ['12 ms', '16 ms', '34 ms'], bestIndex: 0 },
-                      { metric: '单机峰值 QPS', values: ['18,400', '16,900', '19,200'], bestIndex: 2 },
-                      { metric: '月度可用率', values: ['99.99%', '99.97%', '99.98%'], bestIndex: 0 },
+                      { metric: 'P99 延迟', values: ['12 ms', '16 ms', '34 ms'], bestIndex: 0 },
+                      { metric: '峰值 QPS', values: ['18,400', '16,900', '19,200'], bestIndex: 2 },
+                      { metric: '月可用率', values: ['99.99%', '99.97%', '99.98%'], bestIndex: 0 },
                     ]}
                   />
   ),
@@ -1377,10 +1373,10 @@ export const CARD_PREVIEW_RENDERERS: Record<string, (ctx: BlockPreviewContext) =
   ),
   'ai-agent-status-card': () => (
     <AiAgentStatusCard
-      agentName="Glaze Coder"
+      agentName="代码助手"
       modelName="Gemini 3 Pro"
       status="normal"
-      statusText="自主运行中"
+      statusText="运行中"
       activeSubagents={3}
       ttft="0.42s"
       tone="mint"
@@ -1388,18 +1384,18 @@ export const CARD_PREVIEW_RENDERERS: Record<string, (ctx: BlockPreviewContext) =
   ),
   'ai-prompt-bar-card': ({ toast }) => (
     <AiPromptBarCard
-      onSubmitPrompt={(prompt) => toast({ title: '已提交 AI 提示词', description: prompt, status: 'info' })}
+      onSubmitPrompt={(prompt) => toast({ title: '已发送', description: prompt, status: 'info' })}
     />
   ),
   'ai-approval-card': ({ toast }) => (
     <AiApprovalCard
-      title="生产网关扩容确认"
-      description="将 inference-gateway 副本由 6 扩展至 10，预计增加预算 $420/月。"
+      title="扩容生产网关"
+      description="inference-gateway 副本 6 → 10，每月多 $420。"
       command="kubectl scale deploy/inference-gateway --replicas=10 -n prod-ai"
       risk="high"
       onDecision={(d) =>
         toast({
-          title: d === 'approved' ? '已批准 Agent 操作' : '已拒绝 Agent 操作',
+          title: d === 'approved' ? '已批准' : '已拒绝',
           status: d === 'approved' ? 'normal' : 'warning',
         })
       }
@@ -1408,14 +1404,14 @@ export const CARD_PREVIEW_RENDERERS: Record<string, (ctx: BlockPreviewContext) =
   'ai-plan-queue-card': () => (
     <AiPlanQueueCard
       steps={[
-        { id: '1', title: '检索设计 Token 与规范', status: 'done', duration: '0.4s' },
-        { id: '2', title: '编写 12 个 AI Elements', status: 'done', duration: '2.1s' },
-        { id: '3', title: '执行 TypeScript 校验', status: 'running' },
-        { id: '4', title: '发布 Registry 产物', status: 'pending' },
+        { id: '1', title: '读取订单表结构', status: 'done', duration: '0.4s' },
+        { id: '2', title: '编写导出接口', status: 'done', duration: '2.1s' },
+        { id: '3', title: '运行类型检查', status: 'running' },
+        { id: '4', title: '提交合并请求', status: 'pending' },
       ]}
       queueItems={[
-        { id: 'q1', title: '同步 llms-full.txt', meta: 'Registry', status: 'running' },
-        { id: 'q2', title: '构建 Astro 静态站点', meta: 'Docs', status: 'pending' },
+        { id: 'q1', title: '更新接口文档', meta: '文档', status: 'running' },
+        { id: 'q2', title: '部署到预发环境', meta: '部署', status: 'pending' },
       ]}
     />
   ),
@@ -1424,28 +1420,28 @@ export const CARD_PREVIEW_RENDERERS: Record<string, (ctx: BlockPreviewContext) =
       sources={[
         {
           id: 's1',
-          title: 'Glaze 柔彩圆角与无描边规范',
-          url: 'https://github.com/pengtikui/glaze-ui',
-          domain: 'glaze-ui.dev',
-          snippet: '画布 --glaze-canvas，28px 卡片无描边无阴影，依靠底色对比建立层次。',
+          title: 'PostgreSQL 连接与认证配置',
+          url: 'https://www.postgresql.org/docs/current/runtime-config-connection.html',
+          domain: 'postgresql.org',
+          snippet: 'max_connections 默认 100，调大前先确认内存够用。',
           score: 0.98,
           hue: 'periwinkle',
         },
         {
           id: 's2',
-          title: 'shadcn/ui AI Elements 模式库',
-          url: 'https://ui.shadcn.com/docs/ai-elements',
-          domain: 'ui.shadcn.com',
-          snippet: '涵盖 Conversation、Reasoning、ChainOfThought、Tool 与 Confirmation。',
+          title: 'PgBouncer 配置说明',
+          url: 'https://www.pgbouncer.org/config.html',
+          domain: 'pgbouncer.org',
+          snippet: 'transaction 模式下，事务结束后连接立即归还，适合短事务的 Web 服务。',
           score: 0.94,
           hue: 'sky',
         },
         {
           id: 's3',
-          title: 'Base UI v1.9 Collapsible 文档',
-          url: 'https://base-ui.com/react/components/collapsible',
-          domain: 'base-ui.com',
-          snippet: '使用 --collapsible-panel-height 实现零卡顿纯 CSS 折叠。',
+          title: 'HikariCP：连接池该设多大',
+          url: 'https://github.com/brettwooldridge/HikariCP/wiki/About-Pool-Sizing',
+          domain: 'github.com',
+          snippet: '连接数 ≈ CPU 核数 × 2 + 磁盘数，连接池不是越大越好。',
           score: 0.91,
           hue: 'mint',
         },
@@ -1462,7 +1458,7 @@ export const CARD_PREVIEW_RENDERERS: Record<string, (ctx: BlockPreviewContext) =
           label: '关联发布日志与缓存命中率变化',
           status: 'complete',
           duration: '260ms',
-          links: [{ label: 'grafana/p99', href: 'https://github.com/pengtikui/glaze-ui' }],
+          links: [{ label: 'grafana/p99', href: 'https://grafana.example.com/d/p99' }],
         },
         { id: '3', label: '输出限速与副本分流建议', status: 'complete', duration: '310ms' },
       ]}
@@ -1480,33 +1476,33 @@ export const CARD_PREVIEW_RENDERERS: Record<string, (ctx: BlockPreviewContext) =
     <AiWorkspaceConsoleCard
       tree={[
         {
-          path: 'registry',
-          name: 'registry/glaze/ui',
+          path: 'src',
+          name: 'src/api',
           type: 'folder',
           children: [
-            { path: 'registry/glaze/ui/reasoning.tsx', name: 'reasoning.tsx', type: 'file', status: 'added' },
-            { path: 'registry/glaze/ui/tool-call.tsx', name: 'tool-call.tsx', type: 'file', status: 'added' },
-            { path: 'registry/glaze/styles/glaze.css', name: 'glaze.css', type: 'file', status: 'modified' },
+            { path: 'src/api/orders.ts', name: 'orders.ts', type: 'file', status: 'added' },
+            { path: 'src/api/export.ts', name: 'export.ts', type: 'file', status: 'added' },
+            { path: 'src/api/rate-limit.ts', name: 'rate-limit.ts', type: 'file', status: 'modified' },
           ],
         },
       ]}
-      defaultPath="registry/glaze/styles/glaze.css"
+      defaultPath="src/api/rate-limit.ts"
       files={{
-        'registry/glaze/ui/reasoning.tsx': {
-          path: 'registry/glaze/ui/reasoning.tsx',
-          language: 'tsx',
-          code: `export function ReasoningBadge() {\n  return <Reasoning isStreaming duration={2.4}><ReasoningTrigger /></Reasoning>\n}`,
+        'src/api/orders.ts': {
+          path: 'src/api/orders.ts',
+          language: 'ts',
+          code: `export async function listOrders(page = 1) {\n  return db.order.findMany({ skip: (page - 1) * 20, take: 20 })\n}`,
         },
-        'registry/glaze/ui/tool-call.tsx': {
-          path: 'registry/glaze/ui/tool-call.tsx',
-          language: 'tsx',
-          code: `export function ToolTrace() {\n  return <ToolCall><ToolCallHeader name="build_registry" state="output-available" /></ToolCall>\n}`,
+        'src/api/export.ts': {
+          path: 'src/api/export.ts',
+          language: 'ts',
+          code: `export async function exportOrders(month: string) {\n  const rows = await listOrders()\n  return toCsv(rows, month)\n}`,
         },
-        'registry/glaze/styles/glaze.css': {
-          path: 'registry/glaze/styles/glaze.css',
+        'src/api/rate-limit.ts': {
+          path: 'src/api/rate-limit.ts',
           language: 'diff',
           diff: true,
-          code: `--- a/glaze.css\n+++ b/glaze.css\n+ .animate-glaze-shimmer {\n+   animation: glaze-shimmer 2.2s linear infinite;\n+ }`,
+          code: `--- a/rate-limit.ts\n+++ b/rate-limit.ts\n- const LIMIT = 60\n+ const LIMIT = 120\n+ const WINDOW_MS = 60_000`,
         },
       }}
     />
@@ -1514,16 +1510,16 @@ export const CARD_PREVIEW_RENDERERS: Record<string, (ctx: BlockPreviewContext) =
   'ai-model-eval-card': ({ toast }) => (
     <AiModelEvalCard
       rows={[
-        { id: 'gemini-3-pro', name: 'Gemini 3 Pro', provider: 'Google', contextWindow: '1M', tag: '推理旗舰', hue: 'periwinkle', ttft: '0.42s', throughput: '118 tok/s', costPer1M: '$1.25', reasoningScore: 96, codingScore: 95, status: 'normal' },
-        { id: 'claude-4-sonnet', name: 'Claude 4 Sonnet', provider: 'Anthropic', contextWindow: '200k', tag: '编码优先', hue: 'peach', ttft: '0.58s', throughput: '92 tok/s', costPer1M: '$3.00', reasoningScore: 93, codingScore: 97, status: 'normal' },
-        { id: 'gpt-5-mini', name: 'GPT-5 Mini', provider: 'OpenAI', contextWindow: '128k', tag: '极速路由', hue: 'mint', ttft: '0.21s', throughput: '185 tok/s', costPer1M: '$0.30', reasoningScore: 86, codingScore: 88, status: 'info' },
+        { id: 'gemini-3-pro', name: 'Gemini 3 Pro', provider: 'Google', contextWindow: '1M', tag: '推理强', hue: 'periwinkle', ttft: '0.42s', throughput: '118 tok/s', costPer1M: '$1.25', reasoningScore: 96, codingScore: 95, status: 'normal' },
+        { id: 'claude-4-sonnet', name: 'Claude 4 Sonnet', provider: 'Anthropic', contextWindow: '200k', tag: '擅长编码', hue: 'peach', ttft: '0.58s', throughput: '92 tok/s', costPer1M: '$3.00', reasoningScore: 93, codingScore: 97, status: 'normal' },
+        { id: 'gpt-5-mini', name: 'GPT-5 Mini', provider: 'OpenAI', contextWindow: '128k', tag: '速度快', hue: 'mint', ttft: '0.21s', throughput: '185 tok/s', costPer1M: '$0.30', reasoningScore: 86, codingScore: 88, status: 'info' },
       ]}
-      onSelectDefault={(id) => toast({ title: '已切换主推理模型', description: id, status: 'normal' })}
+      onSelectDefault={(id) => toast({ title: '已设为默认模型', description: id, status: 'normal' })}
     />
   ),
   'service-mesh-card': () => (
     <ServiceMeshCard
-      title="核心交易服务网格"
+      title="交易服务"
       badge="MESH"
       status="normal"
       statusLabel="4/4 在线"
@@ -1560,12 +1556,12 @@ export const CARD_PREVIEW_RENDERERS: Record<string, (ctx: BlockPreviewContext) =
   ),
   'topology-map-card': ({ toast }) => (
     <TopologyMapCard
-      title="生产 VPC 与核心网络拓扑"
-      subtitle="点击任意节点可即时追踪上下游依赖链路"
+      title="生产网络拓扑"
+      subtitle="4 个节点 · 3 条链路"
       tag="VPC-PROD"
       status="normal"
-      statusLabel="全链路健康"
-      onExpand={() => toast({ title: '已打开全屏拓扑观测台', status: 'info' })}
+      statusLabel="全部正常"
+      onExpand={() => toast({ title: '已全屏打开', status: 'info' })}
       nodes={[
         {
           id: 'tm-group',
@@ -1615,12 +1611,12 @@ export const CARD_PREVIEW_RENDERERS: Record<string, (ctx: BlockPreviewContext) =
   'command-launcher-card': ({ toast }) => (
     <CommandLauncherCard
       tone="white"
-      title="快捷命令检索"
+      title="快捷命令"
       items={[
-        { label: '新建部署流水线', shortcut: '⌘D' },
-        { label: '切换生产集群视角', shortcut: '⌘P' },
-        { label: '导出本月指标快照', shortcut: '⌘E' },
-        { label: '打开 AI 诊断助手', shortcut: '⌘I' },
+        { label: '新建流水线', shortcut: '⌘D' },
+        { label: '切换到生产集群', shortcut: '⌘P' },
+        { label: '导出本月指标', shortcut: '⌘E' },
+        { label: '打开诊断助手', shortcut: '⌘I' },
       ]}
       onSelect={(label) => toast({ title: `已执行：${label}`, status: 'info' })}
     />
@@ -1628,7 +1624,7 @@ export const CARD_PREVIEW_RENDERERS: Record<string, (ctx: BlockPreviewContext) =
   'date-range-card': () => (
     <DateRangeCard
       tone="white"
-      title="经营分析周期"
+      title="统计周期"
       accent="periwinkle"
     />
   ),
@@ -1638,7 +1634,7 @@ export const CARD_PREVIEW_RENDERERS: Record<string, (ctx: BlockPreviewContext) =
       expectedCode="248910"
       onVerify={(_, ok) =>
         toast({
-          title: ok ? '二次验证通过' : '口令不匹配（演示口令 248910）',
+          title: ok ? '验证通过' : '验证码不对，试试 248910',
           status: ok ? 'normal' : 'warning',
         })
       }
@@ -1647,7 +1643,7 @@ export const CARD_PREVIEW_RENDERERS: Record<string, (ctx: BlockPreviewContext) =
   'node-health-chain-card': () => (
     <NodeHealthChainCard
       tone="white"
-      title="支付核心链路健康"
+      title="支付链路"
       summaryStatus="normal"
       summaryLabel="端到端 14ms"
       nodes={[
@@ -1670,9 +1666,9 @@ export const CARD_PREVIEW_RENDERERS: Record<string, (ctx: BlockPreviewContext) =
     <SplitCompareCard
       tone="white"
       left={{
-        badge: 'Stable v4.11',
+        badge: '稳定版 v4.11',
         badgeHue: 'sky',
-        title: '生产主干集群',
+        title: '主集群',
         status: 'normal',
         statusLabel: '90% 流量',
         metrics: [
@@ -1683,9 +1679,9 @@ export const CARD_PREVIEW_RENDERERS: Record<string, (ctx: BlockPreviewContext) =
         snippet: 'protocol: http2\npool_size: 128\nkeepalive: 30s',
       }}
       right={{
-        badge: 'Canary v4.12',
+        badge: '灰度 v4.12',
         badgeHue: 'mint',
-        title: '金丝雀灰度集群',
+        title: '灰度集群',
         status: 'normal',
         statusLabel: '10% 流量',
         metrics: [
@@ -1708,7 +1704,7 @@ export const CARD_PREVIEW_RENDERERS: Record<string, (ctx: BlockPreviewContext) =
       trendBars={[38, 52, 46, 68, 74, 86, 100]}
       tone="white"
       onFollowChange={(f) =>
-        toast({ title: f ? '已订阅 @LinmoDev 频道' : '已取消订阅', status: f ? 'normal' : 'info' })
+        toast({ title: f ? '已订阅 @LinmoDev' : '已取消订阅', status: f ? 'normal' : 'info' })
       }
     />
   ),
@@ -1719,7 +1715,7 @@ export const CARD_PREVIEW_RENDERERS: Record<string, (ctx: BlockPreviewContext) =
       statusLabel="正在听歌"
       activity="Midnight City"
       detail="M83 · Hurry Up, We're Dreaming"
-      elapsed="已播放 02:18 / 04:03"
+      elapsed="02:18 / 04:03"
       tone="mint"
       href="https://open.spotify.com"
     />
@@ -1727,9 +1723,9 @@ export const CARD_PREVIEW_RENDERERS: Record<string, (ctx: BlockPreviewContext) =
   'social-link-tile-card': ({ toast }) => (
     <SocialLinkTileCard
       platform="xiaohongshu"
-      title="小红书设计笔记"
+      title="小红书"
       handle="@林墨聊设计"
-      badge="12.8W 获赞"
+      badge="12.8 万获赞"
       tone="rose"
       onClick={() => toast({ title: '正在打开小红书主页', status: 'info' })}
     />
@@ -1737,9 +1733,8 @@ export const CARD_PREVIEW_RENDERERS: Record<string, (ctx: BlockPreviewContext) =
   'social-qr-card': ({ toast }) => (
     <SocialQrCard
       platform="wechat"
-      title="微信交个朋友"
+      title="加我微信"
       handle="linmo_studio"
-      hint="备注「设计交流」通过更快"
       tone="mint"
       onCopy={(id) => toast({ title: '已复制微信号', description: id, status: 'normal' })}
     />
@@ -1747,8 +1742,7 @@ export const CARD_PREVIEW_RENDERERS: Record<string, (ctx: BlockPreviewContext) =
   'social-support-card': ({ toast }) => (
     <SocialSupportCard
       platform="coffee"
-      title="请我喝杯手冲"
-      subtitle="支持持续维护开源组件库"
+      title="请我喝杯咖啡"
       tiers={['1 杯', '3 杯', '5 杯']}
       supporters={186}
       goalPercent={78}
@@ -1764,19 +1758,19 @@ export const CARD_PREVIEW_RENDERERS: Record<string, (ctx: BlockPreviewContext) =
       coverHue="mint"
       defaultPlaying
       tone="ink"
-      onPlayingChange={(p) => toast({ title: p ? '继续播放 Midnight City' : '已暂停播放', status: 'info' })}
-      onLikeChange={(l) => toast({ title: l ? '已收藏到我的喜欢' : '已取消收藏', status: 'normal' })}
+      onPlayingChange={(p) => toast({ title: p ? '继续播放 Midnight City' : '已暂停', status: 'info' })}
+      onLikeChange={(l) => toast({ title: l ? '已收藏' : '已取消收藏', status: 'normal' })}
     />
   ),
   'social-community-invite-card': ({ toast }) => (
     <SocialCommunityInviteCard
       platform="discord"
-      communityName="Glaze 设计工程社"
-      subtitle="组件源码与设计评审"
+      communityName="独立开发者社区"
+      subtitle="每周四 20:00 语音分享"
       onlineCount="348 在线"
       memberCount="12.4K 成员"
       tone="periwinkle"
-      onJoinChange={(j) => toast({ title: j ? '欢迎加入 Glaze 设计工程社' : '已退出社区预览', status: 'normal' })}
+      onJoinChange={(j) => toast({ title: j ? '已加入' : '已退出', status: 'normal' })}
     />
   ),
   'social-bio-banner-card': ({ toast }) => (
@@ -1787,13 +1781,13 @@ export const CARD_PREVIEW_RENDERERS: Record<string, (ctx: BlockPreviewContext) =
       avatarHue="periwinkle"
       verified
       status="normal"
-      bio="独立设计系统架构师 & 开源作者，专注柔和色彩、高密度界面排版与无障碍前端工程。"
+      bio="独立设计师，做界面也写代码，偶尔录视频。"
       location="上海 · UTC+8"
-      tags={['Design Systems', 'React', '开源作者']}
-      profileUrl="https://glaze.bio/linmo"
+      tags={['界面设计', 'React', '开源']}
+      profileUrl="https://linmo.design"
       tone="white"
       onFollowChange={(f) => toast({ title: f ? '已关注林墨' : '已取消关注', status: 'normal' })}
-      onShare={(url) => toast({ title: '已复制个人主页链接', description: url, status: 'info' })}
+      onShare={(url) => toast({ title: '已复制主页链接', description: url, status: 'info' })}
     />
   ),
   'social-platform-row-card': ({ toast }) => (
@@ -1817,21 +1811,21 @@ export const CARD_PREVIEW_RENDERERS: Record<string, (ctx: BlockPreviewContext) =
       author="林墨 Linmo"
       handle="@linmo_ui"
       timestamp="2 小时前"
-      content="刚把 Glaze（釉）设计系统的社交卡片组扩充到 21 张，接入 70 个 Simple Icons 官方品牌 SVG，涵盖粉丝数、实时状态、GitHub 提交热力图、App Store 下载与作品集。"
+      content="新视频发了：用一个周末把个人主页重做了一遍，过程和踩过的坑都在里面，欢迎来看。"
       pinned
       likes={1284}
       replies="96"
       reposts="312"
       views="48.2K"
       tone="sky"
-      onLikeChange={(liked) => toast({ title: liked ? '已点赞该动态' : '已取消点赞', status: 'info' })}
+      onLikeChange={(liked) => toast({ title: liked ? '已点赞' : '已取消点赞', status: 'info' })}
     />
   ),
   'social-newsletter-card': ({ toast }) => (
     <SocialNewsletterCard
       platform="substack"
       title="设计工程周刊"
-      description="每周五发出一篇深度设计系统与前端交互拆解"
+      description="第 86 期 · 上周五发出"
       subscribers="18.4K 读者"
       cadence="每周五 · 免费"
       tone="sky"
@@ -1841,8 +1835,8 @@ export const CARD_PREVIEW_RENDERERS: Record<string, (ctx: BlockPreviewContext) =
   'social-video-drop-card': ({ toast }) => (
     <SocialVideoDropCard
       platform="bilibili"
-      title="从零构建无描边柔和色彩设计系统：140 张卡片排版心法"
-      subtitle="EP.42 · 前端与设计系统实战"
+      title="周末重做个人主页：从草图到上线"
+      subtitle="EP.42 · 设计与前端"
       duration="18:42"
       views="84.2K 播放"
       likes="6.4K"
@@ -1855,27 +1849,27 @@ export const CARD_PREVIEW_RENDERERS: Record<string, (ctx: BlockPreviewContext) =
   'social-github-contrib-card': ({ toast }) => (
     <SocialGithubContribCard
       username="pengtikui"
-      subtitle="Glaze Design System · Open Source"
+      subtitle="132 个仓库 · 上海"
       totalCommits="1,428"
-      streak="42 天连续"
+      streak="连续 42 天"
       stars="4.6K"
       tone="white"
-      onFollowChange={(f) => toast({ title: f ? '已 Follow @pengtikui' : '已取消 Follow', status: 'normal' })}
+      onFollowChange={(f) => toast({ title: f ? '已关注 @pengtikui' : '已取消关注', status: 'normal' })}
     />
   ),
   'social-app-download-card': ({ toast }) => (
     <SocialAppDownloadCard
       store="appstore"
-      appName="Glaze Notes"
-      tagline="极简柔和色彩与卡片式知识空间"
-      category="效率工具 · 免费含内购"
+      appName="轻记"
+      tagline="笔记与待办清单"
+      category="效率 · 免费"
       rating="4.9"
       reviewCount="3.2K 评分"
       versionInfo="v2.4 · 42 MB"
       devices={['iOS', 'macOS', 'iPadOS']}
       appIconHue="periwinkle"
       tone="white"
-      onDownload={() => toast({ title: '正在前往 App Store 获取 Glaze Notes', status: 'normal' })}
+      onDownload={() => toast({ title: '正在打开 App Store', status: 'normal' })}
     />
   ),
   'social-links-stack-card': ({ toast }) => (
@@ -1887,28 +1881,28 @@ export const CARD_PREVIEW_RENDERERS: Record<string, (ctx: BlockPreviewContext) =
       verified
       tone="white"
       links={[
-        { id: 'l1', title: 'Glaze 开源组件库', subtitle: 'GitHub · 135 张卡片', platform: 'github', badge: '4.6K ★' },
-        { id: 'l2', title: 'B站技术与设计频道', subtitle: '每周深度实战视频', platform: 'bilibili', badge: '92.4K' },
-        { id: 'l3', title: '小红书视觉笔记', subtitle: '配色与版式日常分享', platform: 'xiaohongshu', badge: 'HOT' },
-        { id: 'l4', title: '小宇宙设计播客', subtitle: 'EP.28 独立创作者访谈', platform: 'xiaoyuzhou', badge: 'NEW' },
-        { id: 'l5', title: '知识星球交流圈', subtitle: '源码答疑与设计评审', platform: 'zsxq', badge: '3.2K' },
+        { id: 'l1', title: '开源项目', subtitle: 'GitHub · 132 个仓库', platform: 'github', badge: '4.6K ★' },
+        { id: 'l2', title: 'B站频道', subtitle: '每周五更新', platform: 'bilibili', badge: '92.4K' },
+        { id: 'l3', title: '小红书', subtitle: '配色和版式笔记', platform: 'xiaohongshu', badge: 'HOT' },
+        { id: 'l4', title: '小宇宙播客', subtitle: 'EP.28 独立创作者访谈', platform: 'xiaoyuzhou', badge: 'NEW' },
+        { id: 'l5', title: '知识星球', subtitle: '答疑和作品点评', platform: 'zsxq', badge: '3.2K' },
       ]}
       socialBar={['x', 'github', 'bilibili', 'xiaohongshu', 'wechat']}
-      onLinkClick={(item) => toast({ title: `跳转：${item.title}`, status: 'info' })}
+      onLinkClick={(item) => toast({ title: `正在打开 ${item.title}`, status: 'info' })}
       onSocialClick={(p) => toast({ title: `正在打开 ${p}`, status: 'info' })}
     />
   ),
   'social-presence-list-card': ({ toast }) => (
     <SocialPresenceListCard
-      title="全平台实时状态"
+      title="各平台状态"
       overallStatus="normal"
-      overallLabel="4 平台活跃"
+      overallLabel="4 个在线"
       tone="white"
       accounts={[
-        { id: 'p1', platform: 'bilibili', handle: '林墨Design', status: 'error', statusText: '直播中 · 写组件库', followers: '92.4K' },
+        { id: 'p1', platform: 'bilibili', handle: '林墨Design', status: 'error', statusText: '直播中 · 写代码', followers: '92.4K' },
         { id: 'p2', platform: 'github', handle: '@pengtikui', status: 'normal', statusText: '刚推送 3 个提交', followers: '38.1K' },
         { id: 'p3', platform: 'netease-music', handle: '林墨的歌单', status: 'info', statusText: '正在听 · 夜航星', followers: '4.2K' },
-        { id: 'p4', platform: 'discord', handle: 'linmo#0420', status: 'normal', statusText: '开源社区频道在线', followers: '6.2K' },
+        { id: 'p4', platform: 'discord', handle: 'linmo#0420', status: 'normal', statusText: '在线', followers: '6.2K' },
         { id: 'p5', platform: 'xiaohongshu', handle: '@林墨聊设计', status: 'warning', statusText: '28 分钟前发布笔记', followers: '68.5K' },
       ]}
       onAccountClick={(acc) => toast({ title: `${acc.handle} · ${acc.statusText}`, status: 'info' })}
@@ -1916,15 +1910,15 @@ export const CARD_PREVIEW_RENDERERS: Record<string, (ctx: BlockPreviewContext) =
   ),
   'social-milestone-feed-card': ({ toast }) => (
     <SocialMilestoneFeedCard
-      title="创作里程碑"
-      summary="近 90 天成就"
+      title="里程碑"
+      summary="近 90 天"
       tone="white"
       milestones={[
-        { id: 'm1', platform: 'bilibili', title: '突破 10 万粉丝银牌成就', metric: '100K 粉', date: '11月24日' },
-        { id: 'm2', platform: 'xiaohongshu', title: '配色教程笔记冲上热门', metric: '12.4W 赞', date: '11月12日' },
-        { id: 'm3', platform: 'github', title: 'Glaze UI 登顶周榜趋势', metric: '4.6K ★', date: '10月29日' },
-        { id: 'm4', platform: 'youtube', title: '设计系统架构视频破 10W', metric: '108K 播', date: '10月14日' },
-        { id: 'm5', platform: 'xiaoyuzhou', title: '播客订阅突破三万里程碑', metric: '31.2K 订', date: '09月28日' },
+        { id: 'm1', platform: 'bilibili', title: '粉丝破 10 万', metric: '100K 粉', date: '11月24日' },
+        { id: 'm2', platform: 'xiaohongshu', title: '配色教程上热门', metric: '12.4W 赞', date: '11月12日' },
+        { id: 'm3', platform: 'github', title: '开源项目登上周榜', metric: '4.6K ★', date: '10月29日' },
+        { id: 'm4', platform: 'youtube', title: '单条视频播放破 10 万', metric: '108K 播', date: '10月14日' },
+        { id: 'm5', platform: 'xiaoyuzhou', title: '播客订阅破 3 万', metric: '31.2K 订', date: '09月28日' },
       ]}
       onSelect={(item) => toast({ title: item.title, description: item.metric, status: 'normal' })}
     />
@@ -1938,8 +1932,8 @@ export const CARD_PREVIEW_RENDERERS: Record<string, (ctx: BlockPreviewContext) =
       verified
       location="上海"
       status="normal"
-      statusLabel="开放咨询"
-      bio="打造温和、无边界的现代界面系统。平时在 GitHub 写开源组件、在 B站 与 YouTube 分享设计工程视频。"
+      statusLabel="接受咨询"
+      bio="独立设计师。在 GitHub 写开源项目，在 B站和 YouTube 发视频。"
       tone="white"
       tiles={[
         { id: 'b1', platform: 'bilibili', handle: '林墨Design', followers: '92.4K', hue: 'sky' },
@@ -1949,8 +1943,8 @@ export const CARD_PREVIEW_RENDERERS: Record<string, (ctx: BlockPreviewContext) =
       ]}
       featured={{
         label: '最新发布',
-        title: 'Glaze UI · 135 张模块化卡片与 65 平台社交套件全解析',
-        meta: '阅读 8 min',
+        title: '周末重做个人主页：从草图到上线',
+        meta: '8 分钟读完',
       }}
       onNavigate={(label) => toast({ title: `正在前往 ${label}`, status: 'info' })}
       onFollowChange={(f) => toast({ title: f ? '已关注林墨' : '已取消关注', status: 'normal' })}
@@ -1966,7 +1960,7 @@ export const CARD_PREVIEW_RENDERERS: Record<string, (ctx: BlockPreviewContext) =
           platform: 'website',
           label: '全网',
           totalFollowers: '312.6K',
-          delta: '+18.4K / 30d',
+          delta: '+18.4K / 30 天',
           engagementRate: '6.8%',
           dailyAvg: '+614',
           hue: 'periwinkle',
@@ -2035,15 +2029,15 @@ export const CARD_PREVIEW_RENDERERS: Record<string, (ctx: BlockPreviewContext) =
       platform="figma"
       author="林墨工作室"
       handle="@linmo.design"
-      summary="28 个开源文件 · 42K 社区复用"
+      summary="28 个文件 · 4.2 万次使用"
       tone="white"
       shots={[
-        { id: 'ds1', title: 'Glaze UI Kit v2', tag: 'UI Kit', likes: 842, views: '18K', hue: 'periwinkle', artStyle: 'ui-grid' },
-        { id: 'ds2', title: '柔彩色阶 Token 集', tag: 'Tokens', likes: 624, views: '12K', hue: 'rose', artStyle: 'palette' },
-        { id: 'ds3', title: '移动卡片交互原型', tag: 'iOS', likes: 519, views: '9.4K', hue: 'sky', artStyle: 'mobile-app' },
-        { id: 'ds4', title: '中文字体排印规范', tag: 'Type', likes: 412, views: '7.8K', hue: 'mint', artStyle: 'typography' },
+        { id: 'ds1', title: '后台界面套件 v2', tag: 'UI Kit', likes: 842, views: '18K', hue: 'periwinkle', artStyle: 'ui-grid' },
+        { id: 'ds2', title: '配色方案合集', tag: '配色', likes: 624, views: '12K', hue: 'rose', artStyle: 'palette' },
+        { id: 'ds3', title: '记账 App 原型', tag: 'iOS', likes: 519, views: '9.4K', hue: 'sky', artStyle: 'mobile-app' },
+        { id: 'ds4', title: '中文排版规范', tag: 'Type', likes: 412, views: '7.8K', hue: 'mint', artStyle: 'typography' },
       ]}
-      onFollowChange={(f) => toast({ title: f ? '已关注 Figma 社区主页' : '已取消关注', status: 'normal' })}
+      onFollowChange={(f) => toast({ title: f ? '已关注' : '已取消关注', status: 'normal' })}
       onShotClick={(shot) => toast({ title: `预览作品：${shot.title}`, status: 'info' })}
     />
   ),
@@ -2051,17 +2045,17 @@ export const CARD_PREVIEW_RENDERERS: Record<string, (ctx: BlockPreviewContext) =
     <SocialHubBannerCard
       name="林墨 Linmo"
       handle="@linmo.design"
-      bio="开源设计系统作者 & 独立创作者，全平台分享组件架构、动效设计与高密度界面美学。"
+      bio="独立设计师，做界面也写代码，各平台同步更新。"
       initials="林"
       avatarHue="periwinkle"
       verified
-      location="上海 · Remote"
-      tags={['Design Systems', 'Open Source', 'Creator']}
+      location="上海 · 远程"
+      tags={['界面设计', '开源', '视频']}
       status="normal"
-      statusLabel="在线创作中"
+      statusLabel="在线"
       totalAudience="312.6K"
-      audienceDelta="+8.4% / 30d"
-      profileUrl="https://glaze.bio/linmo"
+      audienceDelta="+8.4% / 30 天"
+      profileUrl="https://linmo.design"
       tone="white"
       platforms={[
         { id: 'h1', platform: 'bilibili', handle: '林墨Design', followers: '92.4K', delta: '+8.2%', status: 'error', statusText: '直播中' },
@@ -2069,13 +2063,13 @@ export const CARD_PREVIEW_RENDERERS: Record<string, (ctx: BlockPreviewContext) =
         { id: 'h3', platform: 'youtube', handle: '@LinmoDev', followers: '58.9K', delta: '+9.4%', status: 'normal', statusText: '周更' },
         { id: 'h4', platform: 'x', name: 'X (Twitter)', handle: '@linmo_ui', followers: '49.6K', delta: '+4.1%', status: 'normal', statusText: '活跃' },
         { id: 'h5', platform: 'github', handle: 'pengtikui', followers: '38.1K', delta: '+5.2%', status: 'normal', statusText: '刚提交' },
-        { id: 'h6', platform: 'wechat-mp', handle: '林墨设计工程', followers: '24.8K', delta: '+6.0%', status: 'info', statusText: '周刊中' },
+        { id: 'h6', platform: 'wechat-mp', handle: '林墨设计工程', followers: '24.8K', delta: '+6.0%', status: 'info', statusText: '每周五' },
         { id: 'h7', platform: 'xiaoyuzhou', handle: '设计电波 FM', followers: '31.2K', delta: '+14%', status: 'info', statusText: '新单集' },
-        { id: 'h8', platform: 'figma', handle: '@linmo', followers: '19.4K', delta: '+7.1%', status: 'normal', statusText: '免费 Kit' },
+        { id: 'h8', platform: 'figma', handle: '@linmo', followers: '19.4K', delta: '+7.1%', status: 'normal', statusText: '新文件' },
       ]}
       onPlatformClick={(item) => toast({ title: `打开 ${item.name ?? item.platform}`, description: `${item.handle} · ${item.followers}`, status: 'info' })}
       onShare={(url) => toast({ title: '已复制主页链接', description: url, status: 'info' })}
-      onFollowChange={(f) => toast({ title: f ? '已关注林墨全平台' : '已取消关注', status: 'normal' })}
+      onFollowChange={(f) => toast({ title: f ? '已关注林墨' : '已取消关注', status: 'normal' })}
     />
   ),
   'stock-quote-card': () => (
@@ -2331,7 +2325,7 @@ export const CARD_PREVIEW_RENDERERS: Record<string, (ctx: BlockPreviewContext) =
   'watchlist-card': () => (
     <WatchlistCard
       tone="white"
-      title="我的自选"
+      title="自选"
       selected="600519"
       groups={[
         {

@@ -32,7 +32,6 @@ import { Grid } from '@/components/ui/grid'
 import { Input } from '@/components/ui/input'
 import { Menu } from '@/components/ui/menu'
 import { Select } from '@/components/ui/select'
-import { StatusDot } from '@/components/ui/status-dot'
 import { StatusPill } from '@/components/ui/status-pill'
 import { useToast } from '@/components/ui/toast'
 import type { Hue } from '@/lib/tokens'
@@ -74,7 +73,7 @@ export function HomelabDemoPage() {
     setAddOpen(false)
     toast({
       title: `已添加 ${item.name}`,
-      description: `入口地址 ${item.url}`,
+      description: item.url,
       status: 'normal',
     })
   }
@@ -83,14 +82,8 @@ export function HomelabDemoPage() {
     <div className="flex flex-col gap-8">
       <header className="flex flex-wrap items-end justify-between gap-4">
         <div className="flex flex-col gap-2">
-          <div className="flex items-center gap-2.5">
-            <StatusDot status="normal" animated size="sm" />
-            <span className="text-[12px] font-semibold tracking-[0.06em] text-glaze-n600">
-              DEMO 01 · HOME.LOCAL · 家庭内网总控中心
-            </span>
-          </div>
           <h1 className="m-0 font-glaze-display text-[36px] sm:text-[40px] leading-11 font-extrabold tracking-[-0.02em] text-glaze-sky-900">
-            晚上好，内网一切安稳
+            晚上好，内网一切正常
           </h1>
           <p className="m-0 text-[15px] text-glaze-n700">
             3 台物理主机 · 14 个在线容器 · 今日广告拦截 12,480 次
@@ -105,16 +98,15 @@ export function HomelabDemoPage() {
             trigger={
               <Button variant="primary">
                 <Plus size={16} weight="bold" />
-                新增服务入口
+                添加服务
               </Button>
             }
-            title="新增内网服务入口"
-            description="添加到应用发射台，方便一键直达"
+            title="添加服务"
             footer={
               <>
                 <DialogClose render={<Button variant="secondary">取消</Button>} />
                 <Button variant="primary" type="submit" form="add-service-form">
-                  确认添加
+                  添加
                 </Button>
               </>
             }
@@ -134,17 +126,17 @@ export function HomelabDemoPage() {
                 <Input value={newUrl} onChange={(e) => setNewUrl(e.target.value)} />
               </Field>
               <Field>
-                <FieldLabel>图标色相</FieldLabel>
+                <FieldLabel>图标颜色</FieldLabel>
                 <Select
                   value={newHue}
                   onValueChange={(v) => setNewHue(v as Hue)}
                   options={[
-                    { value: 'sky', label: '天蓝 Sky' },
-                    { value: 'mint', label: '薄荷 Mint' },
-                    { value: 'peach', label: '杏桃 Peach' },
-                    { value: 'lilac', label: '丁香 Lilac' },
-                    { value: 'aqua', label: '湖水 Aqua' },
-                    { value: 'periwinkle', label: '长春花 Periwinkle' },
+                    { value: 'sky', label: '天蓝' },
+                    { value: 'mint', label: '薄荷' },
+                    { value: 'peach', label: '杏桃' },
+                    { value: 'lilac', label: '丁香' },
+                    { value: 'aqua', label: '湖水' },
+                    { value: 'periwinkle', label: '长春花' },
                   ]}
                 />
               </Field>
@@ -156,15 +148,15 @@ export function HomelabDemoPage() {
             items={[
               {
                 id: 'ping',
-                label: '刷新全网延迟',
+                label: '重新测速',
                 icon: <ArrowsClockwise size={14} />,
                 onSelect: () => toast({ title: '测速完成', description: '平均内网延迟 1.2ms', status: 'normal' }),
               },
               {
                 id: 'ssh',
-                label: '打开 Web Terminal',
+                label: '打开终端',
                 icon: <TerminalWindow size={14} />,
-                onSelect: () => toast({ title: '已就绪', description: 'root@pve-node-01', status: 'info' }),
+                onSelect: () => toast({ title: '终端已连接', description: 'root@pve-node-01', status: 'info' }),
               },
             ]}
           />
@@ -174,10 +166,10 @@ export function HomelabDemoPage() {
       <Grid>
         <StatusCard
           tone="mint"
-          label="全网健康状态"
+          label="网络状态"
           statusText="全部在线"
           status="normal"
-          description="14 / 14 服务正常 · 零告警"
+          description="14 / 14 服务正常 · 无告警"
           animated
         />
         <MetricCard
@@ -202,8 +194,8 @@ export function HomelabDemoPage() {
 
         <AppLauncherCard
           tone="white"
-          title="常用内网服务"
-          summary="点击直达"
+          title="常用服务"
+          summary={`${services.length} 个`}
           apps={services.map((s) => ({
             ...s,
             onClick: () =>
@@ -220,9 +212,9 @@ export function HomelabDemoPage() {
 
         <ServerRackCard
           tone="ink"
-          rackName="核心机柜 · 节点刀片"
+          rackName="核心机柜"
           blades={[
-            { id: 'NODE-01', role: 'Proxmox 主宿', load: 32, status: 'normal', temp: '44°C' },
+            { id: 'NODE-01', role: 'Proxmox 主机', load: 32, status: 'normal', temp: '44°C' },
             { id: 'NODE-02', role: 'DS920+ NAS', load: 58, status: 'normal', temp: '39°C' },
             { id: 'NODE-03', role: 'OpenWrt 软路由', load: 18, status: 'normal', temp: '36°C' },
             { id: 'NODE-04', role: 'AI 推理节点', load: 86, status: 'warning', temp: '67°C' },
@@ -234,7 +226,7 @@ export function HomelabDemoPage() {
           label="容器内存排行"
           bigValue="10.3"
           bigUnit="GB"
-          subtitle="共 32 GB 物理内存"
+          subtitle="共 32 GB"
           items={[
             { label: 'Immich 相册', value: '3.8 GB', percent: 76 },
             { label: 'Jellyfin 转码', value: '2.9 GB', percent: 58 },
@@ -280,7 +272,7 @@ export function HomelabDemoPage() {
 
         <DotMatrixCard
           tone="periwinkle"
-          label="容器存活矩阵"
+          label="容器状态"
           subLabel="23 / 24 运行"
           total={24}
           active={23}
@@ -288,17 +280,17 @@ export function HomelabDemoPage() {
         <QuickEntryCard
           tone="lilac"
           title="查看 VLAN 拓扑"
-          subtitle="4 个子网路由表巡检"
+          subtitle="4 个子网"
           icon={<TreeStructure size={20} weight="duotone" />}
           onClick={() => toast({ title: 'VLAN 拓扑正常', description: '4 个子网路由表无冲突', status: 'normal' })}
         />
 
         <DistributionBusCard
           tone="white"
-          label="内网节点今日流量分摊"
+          label="今日流量分布"
           totalValue="184.2"
           unit="GB"
-          subtitle="近 24 小时各物理主机外网吞吐"
+          subtitle="近 24 小时"
           items={[
             { name: '群晖 NAS', value: 76, display: '76 GB' },
             { name: 'Jellyfin', value: 48, display: '48 GB' },
@@ -306,19 +298,18 @@ export function HomelabDemoPage() {
             { name: 'AI 节点', value: 18, display: '18 GB' },
             { name: '其他设备', value: 10, display: '10 GB' },
           ]}
-          footnote="通过 OpenWrt NetFlow 实时统计"
         />
 
         <HierarchyCard
           tone="white"
           rootTitle="HomeLab Core"
-          rootSubtitle="10.10.0.0/16 · 3 物理宿主机"
+          rootSubtitle="10.10.0.0/16 · 3 台主机"
           rootIcon={<House size={18} />}
           groups={[
             {
               mark: <Broadcast size={16} />,
               hue: 'aqua',
-              name: '基础设施层',
+              name: '基础设施',
               meta: 'VLAN 10',
               status: 'normal',
               statusLabel: '在线',
@@ -342,7 +333,7 @@ export function HomelabDemoPage() {
             {
               mark: <House size={16} />,
               hue: 'peach',
-              name: '物联网专网',
+              name: '物联网',
               meta: 'VLAN 30',
               status: 'normal',
               statusLabel: '62 台',

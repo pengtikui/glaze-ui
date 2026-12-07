@@ -7,7 +7,7 @@ import { TILE_THEMES, type TileTone } from '@/lib/tokens'
 
 export interface AlertBannerCardProps {
   title: string
-  description: string
+  description?: string
   actionLabel: string
   onAction?: () => void
   icon?: React.ReactNode
@@ -36,9 +36,11 @@ export function AlertBannerCard({
         <span className="font-glaze-display text-[20px] sm:text-[22px] leading-7 font-extrabold">
           {title}
         </span>
-        <span className="text-[14px] leading-5.5" style={{ color: theme.soft }}>
-          {description}
-        </span>
+        {description && (
+          <span className="text-[14px] leading-5.5" style={{ color: theme.soft }}>
+            {description}
+          </span>
+        )}
       </span>
       <Button
         variant="dark-on-coral"

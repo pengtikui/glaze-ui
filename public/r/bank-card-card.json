@@ -2,8 +2,8 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "bank-card-card",
   "type": "registry:component",
-  "title": "W43 银行卡账户卡 (BankCardCard)",
-  "description": "银行卡账户卡（W43 · 尺寸 W）— 银行名 + 卡组织 · 芯片 · 掩码卡号 + 显隐按钮 · 可用余额",
+  "title": "W43 银行卡 (BankCardCard)",
+  "description": "银行卡（W43 · 尺寸 W）— 银行名 + 卡组织 · 芯片 · 掩码卡号 + 显隐按钮 · 可用余额",
   "dependencies": [
     "@phosphor-icons/react"
   ],

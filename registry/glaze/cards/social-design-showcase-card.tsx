@@ -14,7 +14,7 @@ export interface DesignShowcaseShot {
   views?: string
   /** 自定义封面图 URL（不传时渲染风格化设计稿缩略预览） */
   imageSrc?: string
-  /** 缩略预览色相 */
+  /** 缩略预览颜色 */
   hue: Hue
   /** 预览版式风格，体现不同设计作品质感 */
   artStyle?: 'ui-grid' | 'mobile-app' | 'palette' | 'typography'

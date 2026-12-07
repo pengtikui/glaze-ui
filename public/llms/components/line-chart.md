@@ -1,6 +1,6 @@
-# LineChart (折线对比图)
+# LineChart (折线图)
 
-> 支持实线/虚线、参考基线（referenceLine）、多曲线对比与平滑曲线插值。
+> 折线图，支持多条线和参考线。
 
 ## Installation (shadcn CLI)
 

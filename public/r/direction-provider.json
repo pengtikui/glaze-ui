@@ -2,8 +2,8 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "direction-provider",
   "type": "registry:ui",
-  "title": "DirectionProvider (阅读方向提供器)",
-  "description": "直接透传 Base UI DirectionProvider，为 LTR / RTL 国际化界面提供统一方向上下文。",
+  "title": "DirectionProvider (文字方向)",
+  "description": "设置从左到右或从右到左（RTL）。",
   "dependencies": [
     "@base-ui/react"
   ],

@@ -1,6 +1,6 @@
-# ComposedChart (双轴组合图表)
+# ComposedChart (组合图)
 
-> 在同一画布融合柱状、面积与折线并支持左右双 Y 轴的综合分析图表。
+> 柱、线、面积混合的图表，支持双 Y 轴。
 
 ## Installation (shadcn CLI)
 

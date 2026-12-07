@@ -27,7 +27,7 @@ export interface SocialAudienceTrendCardProps {
 }
 
 export function SocialAudienceTrendCard({
-  title = '全网涨粉趋势',
+  title = '涨粉趋势',
   channels,
   tone = 'white',
 }: SocialAudienceTrendCardProps) {

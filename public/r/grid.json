@@ -2,8 +2,8 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "grid",
   "type": "registry:ui",
-  "title": "Grid (四列密集栅格)",
-  "description": "Glaze 4 列 dense 自动排布栅格容器，桌面 4 列 / 平板 2 列 / 手机 1 列，支持预览列数覆盖。",
+  "title": "Grid (栅格)",
+  "description": "4 列卡片栅格，平板 2 列、手机 1 列，自动填满空位。",
   "dependencies": [
     "cn"
   ],

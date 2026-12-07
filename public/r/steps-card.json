@@ -2,8 +2,8 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "steps-card",
   "type": "registry:component",
-  "title": "W3 步骤流程横卡 (StepsCard)",
-  "description": "步骤流程横卡（W3 · 尺寸 W）— 编号进度 · 当前激活步骤",
+  "title": "W3 步骤流程 (StepsCard)",
+  "description": "步骤流程（W3 · 尺寸 W）— 编号进度 · 当前激活步骤",
   "registryDependencies": [
     "@glaze/style",
     "@glaze/tile",

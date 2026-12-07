@@ -6,7 +6,7 @@ import { HUE_PALETTES, TILE_THEMES, type Hue, type TileTone } from '@/lib/tokens
 
 export interface QuickEntryCardProps {
   title: string
-  subtitle: string
+  subtitle?: string
   icon?: React.ReactNode
   tone?: TileTone
   href?: string
@@ -38,9 +38,11 @@ export function QuickEntryCard({
       </span>
       <span className="flex min-w-0 flex-col gap-0.5">
         <span className="truncate text-[20px] font-bold">{title}</span>
-        <span className="truncate text-[13px]" style={{ color: theme.soft }}>
-          {subtitle}
-        </span>
+        {subtitle && (
+          <span className="truncate text-[13px]" style={{ color: theme.soft }}>
+            {subtitle}
+          </span>
+        )}
       </span>
     </Tile>
   )

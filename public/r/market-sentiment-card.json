@@ -2,8 +2,8 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "market-sentiment-card",
   "type": "registry:component",
-  "title": "S42 市场情绪仪表卡 (MarketSentimentCard)",
-  "description": "市场情绪仪表卡（S42 · 尺寸 S）— 情绪标签胶囊 · 四段半圆仪表 + 指针 · 昨日/上周对比",
+  "title": "S42 市场情绪 (MarketSentimentCard)",
+  "description": "市场情绪（S42 · 尺寸 S）— 情绪标签胶囊 · 四段半圆仪表 + 指针 · 昨日/上周对比",
   "dependencies": [
     "@phosphor-icons/react"
   ],

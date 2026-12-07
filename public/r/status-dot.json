@@ -2,8 +2,8 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "status-dot",
   "type": "registry:ui",
-  "title": "StatusDot (语义状态点)",
-  "description": "展示实时在线/告警状态的圆点指示器，支持 CSS 涟漪扩散（normal）与呼吸闪烁（warning/error）动画。",
+  "title": "StatusDot (状态点)",
+  "description": "表示在线、告警等状态的圆点，可带动画。",
   "dependencies": [
     "cn"
   ],

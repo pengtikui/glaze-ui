@@ -42,7 +42,7 @@ const CLOUD_NODES: TopologyFlowNode[] = [
     position: { x: 560, y: 20 },
     style: { width: 576, height: 336 },
     data: {
-      label: '可用区 AZ-A · 核心业务区',
+      label: '可用区 A · 核心业务',
       subtitle: '10.20.1.0/24',
       kind: 'az',
       badge: 'AZ-A',
@@ -56,7 +56,7 @@ const CLOUD_NODES: TopologyFlowNode[] = [
     position: { x: 560, y: 382 },
     style: { width: 576, height: 224 },
     data: {
-      label: '可用区 AZ-B · 异步与容灾区',
+      label: '可用区 B · 异步与容灾',
       subtitle: '10.20.2.0/24',
       kind: 'az',
       badge: 'AZ-B',
@@ -80,8 +80,8 @@ const CLOUD_NODES: TopologyFlowNode[] = [
       badge: 'HTTP/3',
       address: 'edge.glaze.cloud',
       location: 'Global Anycast',
-      layer: '边缘安全接入',
-      description: '全球边缘内容分发与 L7 WAF 防护层，拦截异常爬虫与 DDoS 峰值流量。',
+      layer: '边缘接入',
+      description: '全球 CDN 与 WAF，拦截异常爬虫和 DDoS 流量。',
       metrics: [
         { label: 'QPS', value: '24.8k' },
         { label: '缓存命中', value: '94.2%', status: 'normal' },
@@ -91,7 +91,7 @@ const CLOUD_NODES: TopologyFlowNode[] = [
       seriesLabel: '边缘请求吞吐',
       seriesUnit: 'k rps',
       events: [
-        { id: 'e1', time: '14:22:08', message: '边缘规则集 v4.18 全量热更新完成', status: 'normal' },
+        { id: 'e1', time: '14:22:08', message: '边缘规则集 v4.18 已全量更新', status: 'normal' },
         { id: 'e2', time: '13:51:12', message: '香港 PoP 拦截异常 CC 突发流量 1.4k rps', status: 'info' },
       ],
     },
@@ -109,8 +109,8 @@ const CLOUD_NODES: TopologyFlowNode[] = [
       badge: 'HA ×2',
       address: '10.20.0.10:443',
       location: 'VPC Ingress',
-      layer: '流量调度层',
-      description: '双活应用型负载均衡与 API 网关，负责 JWT 鉴权、限流熔断与灰度权重分发。',
+      layer: '网关',
+      description: '双活负载均衡与 API 网关，负责 JWT 鉴权、限流熔断和灰度分流。',
       metrics: [
         { label: 'P99 延迟', value: '14ms' },
         { label: '活跃连接', value: '6.4k' },
@@ -142,7 +142,7 @@ const CLOUD_NODES: TopologyFlowNode[] = [
       address: 'svc-auth.prod.svc',
       location: 'AZ-A · K8s',
       layer: '核心微服务',
-      description: '统一身份认证、OAuth2 签发与 RBAC 细粒度鉴权服务。',
+      description: '登录认证、OAuth2 签发与 RBAC 鉴权。',
       metrics: [
         { label: 'CPU', value: '38%' },
         { label: 'P95', value: '8.4ms' },
@@ -169,7 +169,7 @@ const CLOUD_NODES: TopologyFlowNode[] = [
       address: 'svc-order.prod.svc',
       location: 'AZ-A · K8s',
       layer: '核心微服务',
-      description: '交易订单编排、计费扣款与异步事件发件箱核心服务。',
+      description: '订单、计费扣款与异步事件发送。',
       metrics: [
         { label: 'CPU', value: '76%', status: 'warning' },
         { label: 'P95', value: '68ms', status: 'warning' },
@@ -197,8 +197,8 @@ const CLOUD_NODES: TopologyFlowNode[] = [
       badge: '0.4ms',
       address: 'redis-prod:6379',
       location: 'AZ-A · Managed',
-      layer: '高速缓存层',
-      description: '会话令牌、限流计数器与热点商品元数据分布式缓存集群。',
+      layer: '缓存',
+      description: '缓存会话令牌、限流计数和热门商品信息。',
       metrics: [
         { label: '命中率', value: '98.6%' },
         { label: '内存', value: '54%' },
@@ -223,8 +223,8 @@ const CLOUD_NODES: TopologyFlowNode[] = [
       badge: 'RW Primary',
       address: 'pg-primary.db.internal',
       location: 'AZ-A · Stateful',
-      layer: '关系型主库',
-      description: '核心交易与账户账本主数据库，实时流复制同步至 AZ-B 只读副本。',
+      layer: '主库',
+      description: '交易与账户主库，实时复制到可用区 B 的只读副本。',
       metrics: [
         { label: 'IOPS', value: '14.2k' },
         { label: '连接数', value: '312/500' },
@@ -254,8 +254,8 @@ const CLOUD_NODES: TopologyFlowNode[] = [
       badge: 'Lag 12',
       address: 'kafka-bus.prod.svc',
       location: 'AZ-B · Streaming',
-      layer: '异步事件总线',
-      description: '解耦订单支付、风控审计与数仓同步的高吞吐消息队列。',
+      layer: '消息队列',
+      description: '订单支付、风控审计与数仓同步共用的消息队列。',
       metrics: [
         { label: '入站', value: '4.6k/s' },
         { label: '积压', value: '12 msg' },
@@ -280,8 +280,8 @@ const CLOUD_NODES: TopologyFlowNode[] = [
       badge: 'RO Standby',
       address: 'pg-replica.db.internal',
       location: 'AZ-B · Failover',
-      layer: '异地容灾副本',
-      description: '跨可用区同步只读副本，承接报表查询并在主库异常时自动切换提升。',
+      layer: '容灾副本',
+      description: '只读副本，承接报表查询，主库异常时自动接管。',
       metrics: [
         { label: '复制延迟', value: '4ms' },
         { label: '只读 QPS', value: '5.1k' },
@@ -340,7 +340,7 @@ const CLOUD_EDGES: TopologyFlowEdge[] = [
       utilization: 78,
       status: 'warning',
       series: [38, 41, 45, 50, 56, 61, 64, 66, 70, 69, 67, 68],
-      description: '大促波峰期间订单服务上游请求延迟接近 SLA 阈值（80ms）。',
+      description: '大促高峰期，订单服务延迟接近 SLA 阈值（80ms）。',
     },
   },
   {
@@ -433,7 +433,7 @@ const PHYSICAL_NODES: TopologyFlowNode[] = [
     position: { x: 840, y: 20 },
     style: { width: 280, height: 344 },
     data: {
-      label: 'VLAN 20 · 服务器与存储网',
+      label: 'VLAN 20 · 服务器与存储',
       subtitle: '192.168.20.0/24',
       kind: 'vlan',
       badge: 'VLAN 20',
@@ -447,7 +447,7 @@ const PHYSICAL_NODES: TopologyFlowNode[] = [
     position: { x: 840, y: 390 },
     style: { width: 280, height: 224 },
     data: {
-      label: 'VLAN 30 · 无线与办公接入',
+      label: 'VLAN 30 · 无线与办公',
       subtitle: '192.168.30.0/24',
       kind: 'vlan',
       badge: 'VLAN 30',
@@ -471,7 +471,7 @@ const PHYSICAL_NODES: TopologyFlowNode[] = [
       address: '218.82.xx.14',
       location: '机房弱电井 A',
       layer: '外网出口',
-      description: '主用 FTTR 专线拨号，承载核心生产出站与 WireGuard 回连流量。',
+      description: '主线，承载日常出站与 WireGuard 回连流量。',
       metrics: [
         { label: '下行', value: '642 Mbps' },
         { label: '上行', value: '88 Mbps' },
@@ -495,8 +495,8 @@ const PHYSICAL_NODES: TopologyFlowNode[] = [
       badge: 'Failover',
       address: '112.64.xx.91',
       location: '机房弱电井 B',
-      layer: '冗余出口',
-      description: '热备宽带线路，主线连续 3 次探活超时自动无缝切换，日常承载访客流量。',
+      layer: '备用出口',
+      description: '备用线路，主线连续 3 次探测超时后自动切换，平时走访客流量。',
       metrics: [
         { label: '下行', value: '48 Mbps' },
         { label: 'RTT', value: '14ms' },
@@ -552,8 +552,8 @@ const PHYSICAL_NODES: TopologyFlowNode[] = [
       badge: 'LACP 20G',
       address: '192.168.10.2',
       location: '机柜 U2',
-      layer: '核心汇聚层',
-      description: '三层万兆光口核心交换机，负责 VLAN 间线速转发与 PoE++ 下行汇聚。',
+      layer: '核心交换',
+      description: '三层万兆交换机，负责 VLAN 间转发与 PoE++ 供电。',
       metrics: [
         { label: '背板速率', value: '11.8 Gbps' },
         { label: '温度', value: '43°C' },
@@ -609,7 +609,7 @@ const PHYSICAL_NODES: TopologyFlowNode[] = [
       address: '192.168.20.20',
       location: '机柜 U6',
       layer: '集中存储',
-      description: '64TB 全闪缓存 + 机械阵列的 SMB / NFS / iSCSI 核心存储，承接剪辑素材与快照备份。',
+      description: '64TB，提供 SMB / NFS / iSCSI，存放剪辑素材与快照备份。',
       metrics: [
         { label: '容量', value: '74%' },
         { label: '盘温', value: '49°C', status: 'warning' },
@@ -618,7 +618,7 @@ const PHYSICAL_NODES: TopologyFlowNode[] = [
       seriesLabel: '最高硬盘温度',
       seriesUnit: '°C',
       events: [
-        { id: 'ne2', time: '14:25:19', message: 'Bay 3 硬盘温度达 49°C，已自动拉高风扇转速', status: 'warning' },
+        { id: 'ne2', time: '14:25:19', message: 'Bay 3 硬盘温度达 49°C，已提高风扇转速', status: 'warning' },
       ],
     },
   },
@@ -639,8 +639,8 @@ const PHYSICAL_NODES: TopologyFlowNode[] = [
       badge: 'PoE++ 2.5G',
       address: '192.168.30.5',
       location: '客厅 / 书房 / 会议室',
-      layer: '无线接入层',
-      description: '3 台三频 Wi-Fi 7 吸顶 AP，支持 802.11k/v/r 无缝漫游与访客 SSID 隔离。',
+      layer: '无线接入',
+      description: '3 台三频 Wi-Fi 7 吸顶 AP，已开启 802.11k/v/r 漫游和访客 SSID 隔离。',
       metrics: [
         { label: '在线终端', value: '46 台' },
         { label: '信道干扰', value: '6%' },
@@ -753,7 +753,6 @@ const PRESETS: Record<
   {
     title: string
     badge: string
-    subtitle: string
     nodes: TopologyFlowNode[]
     edges: TopologyFlowEdge[]
     quickFaultNodeId: string
@@ -761,22 +760,20 @@ const PRESETS: Record<
   }
 > = {
   cloud: {
-    title: '云原生微服务架构',
+    title: '云服务架构',
     badge: 'VPC-PROD · AP-EAST',
-    subtitle: '点击任意节点或连线追踪上下游依赖链路，或开启故障演练观察级联影响。',
     nodes: CLOUD_NODES,
     edges: CLOUD_EDGES,
     quickFaultNodeId: 'cloud-alb',
     quickFaultLabel: '模拟网关故障',
   },
   physical: {
-    title: '物理与 VLAN 网络拓扑',
+    title: '物理网络',
     badge: 'HOME.LAB · 10GbE',
-    subtitle: '双线 ISP 冗余接入、边界防火墙与万兆核心交换机实时端口遥测视图。',
     nodes: PHYSICAL_NODES,
     edges: PHYSICAL_EDGES,
     quickFaultNodeId: 'net-isp-a',
-    quickFaultLabel: '模拟电信主线中断',
+    quickFaultLabel: '模拟主线中断',
   },
 }
 
@@ -842,8 +839,7 @@ export function NetworkTopologyDemoPage() {
         return prev.filter((id) => id !== nodeId)
       }
       toast({
-        title: `已注入故障演练：${targetLabel}`,
-        description: '下游受影响链路与冗余降级节点已自动高亮',
+        title: `已模拟故障：${targetLabel}`,
         status: 'error',
       })
       return [...prev, nodeId]
@@ -860,18 +856,13 @@ export function NetworkTopologyDemoPage() {
           <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-control bg-glaze-sky-900 text-glaze-on-inverse">
             <Graph size={22} weight="duotone" />
           </div>
-          <div className="min-w-0">
-            <div className="flex flex-wrap items-center gap-2">
-              <h1 className="m-0 font-glaze-display text-[20px] leading-6 font-extrabold tracking-[-0.02em] text-glaze-sky-900">
-                网络与架构拓扑观测台
-              </h1>
-              <HueTag hue={preset === 'cloud' ? 'periwinkle' : 'sky'} size="xs">
-                {currentPreset.badge}
-              </HueTag>
-            </div>
-            <p className="m-0 mt-0.5 hidden truncate text-[12.5px] text-glaze-n600 md:block">
-              {currentPreset.subtitle}
-            </p>
+          <div className="flex min-w-0 flex-wrap items-center gap-2">
+            <h1 className="m-0 font-glaze-display text-[20px] leading-6 font-extrabold tracking-[-0.02em] text-glaze-sky-900">
+              网络拓扑
+            </h1>
+            <HueTag hue={preset === 'cloud' ? 'periwinkle' : 'sky'} size="xs">
+              {currentPreset.badge}
+            </HueTag>
           </div>
         </div>
 
@@ -882,12 +873,12 @@ export function NetworkTopologyDemoPage() {
           options={[
             {
               value: 'cloud',
-              label: '云原生架构',
+              label: '云服务',
               icon: <Cloud size={15} weight="duotone" />,
             },
             {
               value: 'physical',
-              label: '物理 / VLAN 网络',
+              label: '物理网络',
               icon: <HardDrives size={15} weight="duotone" />,
             },
           ]}
@@ -920,7 +911,7 @@ export function NetworkTopologyDemoPage() {
             onClick={() => handleToggleFault(currentPreset.quickFaultNodeId)}
           >
             <WarningCircle size={15} weight="bold" />
-            <span>{hasQuickFault ? '恢复故障演练' : currentPreset.quickFaultLabel}</span>
+            <span>{hasQuickFault ? '结束演练' : currentPreset.quickFaultLabel}</span>
           </Button>
 
           {faultNodeIds.length > 0 && (
@@ -962,7 +953,7 @@ export function NetworkTopologyDemoPage() {
               <StatusPill status="error">
                 <Pulse size={13} weight="bold" />
                 <span>
-                  故障演练生效中：{faultNodeIds.length} 个故障源影响 {faultImpact.impactedCount} 个下游节点
+                  {faultNodeIds.length} 个故障源 · 影响 {faultImpact.impactedCount} 个下游节点
                 </span>
               </StatusPill>
             </div>

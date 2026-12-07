@@ -25,7 +25,7 @@ export interface NodeHealthChainCardProps {
 }
 
 export function NodeHealthChainCard({
-  title = '核心调用链路健康',
+  title = '调用链路',
   summaryStatus = 'normal',
   summaryLabel = '端到端 14ms',
   nodes,

@@ -47,7 +47,7 @@ export interface AiTraceInspectorCardProps {
 }
 
 export function AiTraceInspectorCard({
-  title = '智能体执行链路',
+  title = '执行过程',
   summary = '已完成 3 步调研',
   steps,
   toolCall,
@@ -55,12 +55,7 @@ export function AiTraceInspectorCard({
 }: AiTraceInspectorCardProps) {
   return (
     <Tile size="l" tone={tone} className="justify-start gap-3">
-      <div className="flex items-center justify-between gap-2">
-        <span className="font-glaze-display text-[17px] font-extrabold">{title}</span>
-        <HueTag hue="periwinkle" size="xs">
-          Trace
-        </HueTag>
-      </div>
+      <span className="font-glaze-display text-[17px] font-extrabold">{title}</span>
 
       <ChainOfThought defaultOpen>
         <ChainOfThoughtHeader

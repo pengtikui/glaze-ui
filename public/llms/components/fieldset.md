@@ -1,6 +1,6 @@
 # Fieldset (表单分组)
 
-> 将相关表单字段归类到带标题（FieldsetLegend）的 18px 圆角区块内。
+> 带标题的一组表单字段。
 
 ## Installation (shadcn CLI)
 

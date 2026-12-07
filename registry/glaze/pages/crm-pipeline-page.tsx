@@ -43,7 +43,7 @@ const PIPELINE_LANES: {
     ],
   },
   {
-    stage: '赢单签约',
+    stage: '已签约',
     hue: 'mint',
     total: '¥ 69.2万',
     deals: [
@@ -60,17 +60,9 @@ export function CrmPipelinePage() {
     <div className="min-h-screen bg-glaze-canvas text-glaze-n900">
       <div className="mx-auto flex max-w-[1380px] flex-col gap-6 px-4 py-8 sm:px-6">
         <header className="flex flex-wrap items-end justify-between gap-4">
-          <div className="flex flex-col gap-1">
-            <span className="text-[12px] font-semibold tracking-[0.06em] text-glaze-n600">
-              PAGE 13 · CRM.PIPE · 客户关系与商机管线
-            </span>
-            <h1 className="m-0 font-glaze-display text-[32px] leading-10 font-extrabold tracking-[-0.02em] text-glaze-sky-900">
-              CRM 订单与商机工作台
-            </h1>
-            <p className="m-0 text-[14px] text-glaze-n700">
-              支持台账列表、阶段看板与转化预测三视图切换，集成新建、抽屉审批与删除保护
-            </p>
-          </div>
+          <h1 className="m-0 font-glaze-display text-[32px] leading-10 font-extrabold tracking-[-0.02em] text-glaze-sky-900">
+            订单与商机
+          </h1>
 
           <div className="flex flex-wrap items-center gap-2.5">
             <StatusPill status="normal" label="Q4 达成率 114%" />
@@ -79,9 +71,9 @@ export function CrmPipelinePage() {
               value={view}
               onValueChange={setView}
               options={[
-                { value: 'table', label: '订单台账' },
-                { value: 'board', label: '阶段看板' },
-                { value: 'forecast', label: '漏斗预测' },
+                { value: 'table', label: '订单' },
+                { value: 'board', label: '看板' },
+                { value: 'forecast', label: '预测' },
               ]}
             />
           </div>
@@ -134,7 +126,7 @@ export function CrmPipelinePage() {
             <div className="flex [&>*]:w-full [&>*]:flex-1">
               <FunnelCard
                 tone="white"
-                title="商机阶段转化漏斗"
+                title="转化漏斗"
                 steps={[
                   { label: '有效线索', count: '420', pct: 100 },
                   { label: '方案演示', count: '218', pct: 52 },
@@ -146,8 +138,7 @@ export function CrmPipelinePage() {
             <div className="flex lg:col-span-2 [&>*]:w-full [&>*]:flex-1">
               <ComposedRevenueCard
                 tone="white"
-                title="月度回款额与签约客单价趋势"
-                subtitle="柱状表示实际回款（万元），折线表示平均客单价"
+                title="月度回款与客单价"
                 xKey="month"
                 data={[
                   { month: '7月', revenue: 42, arp: 8.4 },

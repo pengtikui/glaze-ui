@@ -41,8 +41,8 @@ export interface CalendarBookingBlockProps {
 }
 
 export function CalendarBookingBlock({
-  hostName = 'Glaze 架构顾问组',
-  meetingTitle = '设计系统落地方案 1v1 演示',
+  hostName = '周航',
+  meetingTitle = '产品演示',
   durationLabel = '30 分钟 · 视频会议',
 }: CalendarBookingBlockProps) {
   const toast = useToast()
@@ -56,7 +56,7 @@ export function CalendarBookingBlock({
     defaultValues: {
       guestName: '',
       guestEmail: '',
-      topic: 'registry',
+      topic: 'product',
     },
     onSubmit: async ({ value }) => {
       setConfirmed(true)
@@ -150,7 +150,7 @@ export function CalendarBookingBlock({
       <Tile tone="sky" className="min-w-0 justify-between gap-4 p-6 lg:col-span-4">
         <div>
           <span className="font-glaze-display text-[18px] font-extrabold text-glaze-sky-900">
-            确认参会信息
+            参会信息
           </span>
           <p className="m-0 mt-1 text-[13px] text-glaze-sky-700">
             已选：{selectedDate ? format(selectedDate, 'yyyy 年 MM 月 dd 日') : '请选择日期'} ·{' '}
@@ -162,13 +162,13 @@ export function CalendarBookingBlock({
           <div className="flex flex-1 flex-col items-center justify-center gap-3 rounded-inner bg-glaze-n0/80 p-6 text-center">
             <CalendarCheck size={36} weight="duotone" className="text-glaze-mint-700" />
             <div className="font-glaze-display text-[18px] font-extrabold text-glaze-sky-900">
-              日程已锁定
+              预约成功
             </div>
             <p className="m-0 text-[13px] text-glaze-n700">
-              会议链接与日历 ICS 附件已发往你的邮箱。
+              会议链接已发到你的邮箱
             </p>
             <Button variant="secondary" size="sm" onClick={() => setConfirmed(false)}>
-              修改预约时间
+              修改时间
             </Button>
           </div>
         ) : (
@@ -177,12 +177,12 @@ export function CalendarBookingBlock({
               <form.Field
                 name="guestName"
                 validators={{
-                  onChange: ({ value }) => (!value.trim() ? '请填写你的姓名' : undefined),
+                  onChange: ({ value }) => (!value.trim() ? '请填写姓名' : undefined),
                 }}
               >
                 {(field) => (
                   <FormItem field={field}>
-                    <FormLabel required>你的姓名</FormLabel>
+                    <FormLabel required>姓名</FormLabel>
                     <FormControl>
                       <Input
                         surface="white"
@@ -201,12 +201,12 @@ export function CalendarBookingBlock({
                 name="guestEmail"
                 validators={{
                   onChange: ({ value }) =>
-                    !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value) ? '请填写有效邮箱' : undefined,
+                    !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value) ? '邮箱格式不正确' : undefined,
                 }}
               >
                 {(field) => (
                   <FormItem field={field}>
-                    <FormLabel required>接收邀请邮箱</FormLabel>
+                    <FormLabel required>邮箱</FormLabel>
                     <FormControl>
                       <Input
                         surface="white"
@@ -225,16 +225,16 @@ export function CalendarBookingBlock({
               <form.Field name="topic">
                 {(field) => (
                   <FormItem field={field}>
-                    <FormLabel>关注主题</FormLabel>
+                    <FormLabel>咨询主题</FormLabel>
                     <FormControl>
                       <Select
                         surface="white"
                         value={field.state.value}
-                        onValueChange={(v) => field.handleChange(v ?? 'registry')}
+                        onValueChange={(v) => field.handleChange(v ?? 'product')}
                         options={[
-                          { value: 'registry', label: '私有 Registry 搭建' },
-                          { value: 'ai', label: 'AI 智能体界面集成' },
-                          { value: 'migration', label: '旧组件库平滑迁移' },
+                          { value: 'product', label: '产品功能' },
+                          { value: 'pricing', label: '价格方案' },
+                          { value: 'migration', label: '数据迁移' },
                         ]}
                       />
                     </FormControl>
@@ -244,7 +244,7 @@ export function CalendarBookingBlock({
             </div>
 
             <FormSubmit variant="primary" className="w-full">
-              确认预约时段
+              确认预约
             </FormSubmit>
           </Form>
         )}

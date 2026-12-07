@@ -1,6 +1,6 @@
 # CountBadge (数字角标)
 
-> 紧凑的等宽数字计数徽章，支持 9 组色相自动配色。
+> 显示数量的小徽标。
 
 ## Installation (shadcn CLI)
 

@@ -28,8 +28,8 @@ export interface SocialMilestoneFeedCardProps {
 }
 
 export function SocialMilestoneFeedCard({
-  title = '成长里程碑',
-  summary = '全平台成就',
+  title = '里程碑',
+  summary,
   milestones,
   onSelect,
   tone = 'white',
@@ -51,9 +51,11 @@ export function SocialMilestoneFeedCard({
           </IconTile>
           <span className="truncate font-glaze-display text-[17px] font-extrabold">{title}</span>
         </div>
-        <span className="shrink-0 text-[11.5px] font-semibold" style={{ color: theme.soft }}>
-          {summary}
-        </span>
+        {summary && (
+          <span className="shrink-0 text-[11.5px] font-semibold" style={{ color: theme.soft }}>
+            {summary}
+          </span>
+        )}
       </div>
 
       <div className="flex flex-1 flex-col justify-between gap-2.5">

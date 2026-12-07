@@ -2,8 +2,8 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "radial-goals-card",
   "type": "registry:component",
-  "title": "T14 多环目标达成竖卡 (RadialGoalsCard)",
-  "description": "多环目标达成竖卡（T14 · 尺寸 T）— 3 环径向进度 · 目标明细行",
+  "title": "T14 多环目标 (RadialGoalsCard)",
+  "description": "多环目标（T14 · 尺寸 T）— 3 环径向进度 · 目标明细行",
   "registryDependencies": [
     "@glaze/radial-chart",
     "@glaze/style",

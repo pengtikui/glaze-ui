@@ -1,6 +1,6 @@
 # Field (表单字段)
 
-> 自动关联 Label、Control、Description 与 Error 的无障碍表单字段容器。
+> 把标签、输入框、说明和错误提示组合在一起。
 
 ## Installation (shadcn CLI)
 

@@ -61,7 +61,7 @@ export function AiSourcesTrigger({ count, label, className }: AiSourcesTriggerPr
           <BookOpen size={13} weight="duotone" />
         </span>
         <span className="text-[12.5px] font-bold text-glaze-n900">
-          {label ?? `引用了 ${count} 个参考来源`}
+          {label ?? `${count} 个来源`}
         </span>
       </div>
       <CaretDown

@@ -2,8 +2,8 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "contact-list-card",
   "type": "registry:component",
-  "title": "T9 值班联系人卡 (ContactListCard)",
-  "description": "值班联系人卡（T9 · 尺寸 T）— 头像 · 角色 · 在线呼吸点",
+  "title": "T9 联系人 (ContactListCard)",
+  "description": "联系人（T9 · 尺寸 T）— 头像 · 角色 · 在线状态点",
   "registryDependencies": [
     "@glaze/avatar",
     "@glaze/status-dot",

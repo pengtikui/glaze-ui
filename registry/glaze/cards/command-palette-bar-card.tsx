@@ -15,7 +15,7 @@ import { PRESS_CLASS } from '@/lib/motion'
 import { TILE_THEMES, type TileTone, glass } from '@/lib/tokens'
 
 export function CommandPaletteBarCard({
-  placeholder = '输入指令、跳转到节点或搜索模块…',
+  placeholder = '搜索命令…',
   quickActions,
   onAction,
   tone = 'ink',
@@ -79,8 +79,8 @@ export function CommandPaletteBarCard({
           setOpen(next)
           if (!next) setQuery('')
         }}
-        title="快捷指令面板"
-        description="搜索并执行快捷命令"
+        title="命令面板"
+        description="搜索并执行命令"
         maxWidth="520px"
       >
         <CommandInput
@@ -90,8 +90,8 @@ export function CommandPaletteBarCard({
           placeholder={placeholder}
         />
         <CommandList>
-          <CommandEmpty>未找到匹配的指令</CommandEmpty>
-          <CommandGroup heading="快捷指令">
+          <CommandEmpty>没有匹配的命令</CommandEmpty>
+          <CommandGroup heading="快捷命令">
             {quickActions.map((a) => (
               <CommandItem
                 key={a.label}
@@ -111,7 +111,7 @@ export function CommandPaletteBarCard({
         </CommandList>
         <CommandFooter>
           <span>↑↓ 选择 · Enter 执行 · Esc 关闭</span>
-          <span>{quickActions.length} 条快捷指令</span>
+          <span>{quickActions.length} 条命令</span>
         </CommandFooter>
       </CommandDialog>
     </>

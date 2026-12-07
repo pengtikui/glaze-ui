@@ -25,7 +25,7 @@ const docsNav = [
     label: entry.data.navLabel || entry.data.title,
     to: entry.id === 'index' ? '/docs' : `/docs/${entry.id}`,
   })),
-  { label: `组件总览 (${COMPONENTS_LIST.length})`, to: '/docs/components' },
+  { label: `全部组件 (${COMPONENTS_LIST.length})`, to: '/docs/components' },
 ]
 
 // Sidebar groups, computed once here and reused by the desktop sidebar and the mobile drawer
@@ -64,7 +64,7 @@ const componentNav = COMPONENT_CATEGORIES.map((cat) => ({
         <div class="flex flex-col gap-6 pt-8 pb-12">
           <div class="flex flex-col gap-1">
             <span class="px-3 text-[11px] font-bold tracking-[0.06em] text-glaze-n500 uppercase">
-              起步指南
+              指南
             </span>
             {docsNav.map((item) => {
               const active = rawPath === item.to

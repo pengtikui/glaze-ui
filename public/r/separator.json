@@ -3,7 +3,7 @@
   "name": "separator",
   "type": "registry:ui",
   "title": "Separator (分隔线)",
-  "description": "语义化水平或垂直分割线（role=\"separator\"），支持常规与柔浅色调。",
+  "description": "水平或垂直分隔线。",
   "dependencies": [
     "@base-ui/react",
     "cn"

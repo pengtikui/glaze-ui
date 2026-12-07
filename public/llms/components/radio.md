@@ -1,6 +1,6 @@
 # Radio (单选框)
 
-> 配合 RadioGroup 使用的单项选择控件，带有清晰圆点指示与标签描述。
+> 单选项，和 RadioGroup 一起用。
 
 ## Installation (shadcn CLI)
 

@@ -74,7 +74,7 @@ function CalendarHeroDemo() {
                 setMonth(today)
               }}
             >
-              回到今天
+              今天
             </Button>
           </div>
         }
@@ -112,8 +112,8 @@ function CalendarRangeDemo() {
                 {range?.from
                   ? range.to
                     ? `${format(range.from, 'yyyy/MM/dd')} → ${format(range.to, 'yyyy/MM/dd')}`
-                    : `${format(range.from, 'yyyy/MM/dd')} → 请选择结束日`
-                  : '点击选择起始与结束日期'}
+                    : `${format(range.from, 'yyyy/MM/dd')} → 结束日期`
+                  : '选择起止日期'}
               </HueTag>
               {nights > 0 && (
                 <span className="font-glaze-mono text-[12px] font-bold text-glaze-periwinkle-700">
@@ -136,7 +136,7 @@ function CalendarRangeDemo() {
                   setRange({ from: addDays(today, 2), to: addDays(today, 11) })
                 }
               >
-                示例区间
+                重置
               </Button>
             </div>
           </div>
@@ -158,7 +158,7 @@ function CalendarPresetsDemo() {
       { id: 'last30', label: '最近 30 天', range: { from: subDays(today, 29), to: today } },
       {
         id: 'thisMonth',
-        label: '本月完整周期',
+        label: '本月',
         range: { from: startOfMonth(today), to: endOfMonth(today) },
       },
       { id: 'next14', label: '未来 14 天', range: { from: today, to: addDays(today, 13) } },
@@ -182,7 +182,7 @@ function CalendarPresetsDemo() {
         <div>
           <div className="mb-2.5 flex items-center gap-1.5 px-2 text-[11.5px] font-bold text-glaze-n600">
             <Clock size={14} weight="bold" />
-            <span>快捷时间窗</span>
+            <span>快捷选择</span>
           </div>
           <div className="flex flex-row flex-wrap gap-1.5 md:flex-col">
             {presets.map((p) => {
@@ -205,7 +205,7 @@ function CalendarPresetsDemo() {
           </div>
         </div>
         <div className="rounded-[14px] bg-glaze-n0 p-3 text-[11.5px] leading-relaxed text-glaze-n700">
-          <div className="font-bold text-glaze-sky-900">当前筛选范围</div>
+          <div className="font-bold text-glaze-sky-900">已选范围</div>
           <div className="mt-1 font-glaze-mono text-[11px]">
             {range?.from ? format(range.from, 'yyyy-MM-dd') : '—'}
             <br />→ {range?.to ? format(range.to, 'yyyy-MM-dd') : '—'}
@@ -260,7 +260,7 @@ function CalendarMultipleDemo() {
           <div className="flex flex-col gap-2">
             <div className="flex items-center justify-between text-[12px]">
               <span className="font-semibold text-glaze-n900">
-                已选候选日（最多 5 天）
+                已选日期
               </span>
               <span className="font-glaze-mono font-bold text-glaze-mint-700">
                 {sorted.length} / 5
@@ -268,7 +268,7 @@ function CalendarMultipleDemo() {
             </div>
             <div className="flex flex-wrap gap-1.5">
               {sorted.length === 0 ? (
-                <span className="text-[12px] text-glaze-n500">点击日历添加排班或会议候选日</span>
+                <span className="text-[12px] text-glaze-n500">未选择日期</span>
               ) : (
                 sorted.map((d) => (
                   <button
@@ -310,9 +310,9 @@ function CalendarDropdownDemo() {
           setLayout(v as 'dropdown' | 'dropdown-months' | 'dropdown-years')
         }
         options={[
-          { value: 'dropdown', label: '年月双下拉' },
-          { value: 'dropdown-months', label: '仅月份下拉' },
-          { value: 'dropdown-years', label: '仅年份下拉' },
+          { value: 'dropdown', label: '年和月' },
+          { value: 'dropdown-months', label: '仅月份' },
+          { value: 'dropdown-years', label: '仅年份' },
         ]}
       />
       <Calendar
@@ -326,7 +326,7 @@ function CalendarDropdownDemo() {
         endMonth={new Date(2035, 11)}
         footer={
           <div className="flex items-center justify-between text-[12px]">
-            <span>跨年快速定位（1980 — 2035）</span>
+            <span>出生日期</span>
             <span className="font-glaze-mono font-bold text-glaze-lilac-700">
               {date ? format(date, 'yyyy-MM-dd') : '未选择'}
             </span>
@@ -351,7 +351,7 @@ function CalendarPopoverPickerDemo() {
   return (
     <div className="flex flex-wrap items-center justify-center gap-4">
       <div className="flex flex-col gap-1.5">
-        <span className="px-1 text-[12px] font-semibold text-glaze-n700">单日选择器</span>
+        <span className="px-1 text-[12px] font-semibold text-glaze-n700">发布日期</span>
         <Popover
           align="start"
           className="w-auto p-3.5"
@@ -365,9 +365,11 @@ function CalendarPopoverPickerDemo() {
                     : '选择发布日期'}
                 </span>
               </span>
-              <HueTag hue="periwinkle" size="xs">
-                {singleDate ? format(singleDate, 'EEE', { locale: zhCN }) : '单选'}
-              </HueTag>
+              {singleDate && (
+                <HueTag hue="periwinkle" size="xs">
+                  {format(singleDate, 'EEE', { locale: zhCN })}
+                </HueTag>
+              )}
             </Button>
           }
         >
@@ -382,7 +384,7 @@ function CalendarPopoverPickerDemo() {
       </div>
 
       <div className="flex flex-col gap-1.5">
-        <span className="px-1 text-[12px] font-semibold text-glaze-n700">双月区间选择器</span>
+        <span className="px-1 text-[12px] font-semibold text-glaze-n700">统计区间</span>
         <Popover
           align="start"
           className="w-auto p-3.5"
@@ -440,15 +442,9 @@ function CalendarDisabledDemo() {
 
   return (
     <div className="flex flex-col items-center gap-4">
-      <div className="flex flex-wrap items-center gap-4 rounded-full bg-glaze-n0 px-5 py-2.5 text-[13px] font-medium text-glaze-n700">
-        <span className="flex items-center gap-2">
-          <span>屏蔽周末</span>
-          <Switch checked={blockWeekends} onCheckedChange={setBlockWeekends} hue="coral" />
-        </span>
-        <span className="text-glaze-n300">|</span>
-        <span className="text-[12px]">
-          自动禁用过去日期 + {format(addDays(today, 4), 'M/d')}（维护日），区间需选 2~7 天
-        </span>
+      <div className="flex items-center gap-2 rounded-full bg-glaze-n0 px-5 py-2.5 text-[13px] font-medium text-glaze-n700">
+        <span>禁用周末</span>
+        <Switch checked={blockWeekends} onCheckedChange={setBlockWeekends} hue="coral" />
       </div>
 
       <Calendar
@@ -467,7 +463,7 @@ function CalendarDisabledDemo() {
                 ? `已预约：${format(range.from, 'MM/dd')} — ${format(range.to, 'MM/dd')}（${
                     differenceInCalendarDays(range.to, range.from) + 1
                   } 天）`
-                : '请选择 2 至 7 天的连续可用工作日'}
+                : '选择 2–7 天'}
             </span>
             {range && (
               <Button size="sm" variant="ghost" onClick={() => setRange(undefined)}>
@@ -502,7 +498,7 @@ function CalendarThemesDemo() {
           value={accent}
           onValueChange={(v) => setAccent(v as CalendarAccent)}
           options={[
-            { value: 'ink', label: '墨色' },
+            { value: 'ink', label: '黑色' },
             { value: 'periwinkle', label: '长春花' },
             { value: 'sky', label: '天蓝' },
             { value: 'mint', label: '薄荷' },
@@ -515,9 +511,9 @@ function CalendarThemesDemo() {
           value={size}
           onValueChange={(v) => setSize(v as CalendarSize)}
           options={[
-            { value: 'sm', label: 'sm · 32px' },
-            { value: 'md', label: 'md · 36px' },
-            { value: 'lg', label: 'lg · 42px' },
+            { value: 'sm', label: '小' },
+            { value: 'md', label: '中' },
+            { value: 'lg', label: '大' },
           ]}
         />
         <SegmentedControl
@@ -525,8 +521,8 @@ function CalendarThemesDemo() {
           value={surface}
           onValueChange={(v) => setSurface(v as CalendarSurface)}
           options={[
-            { value: 'card', label: 'card 白卡' },
-            { value: 'soft', label: 'soft 柔灰' },
+            { value: 'card', label: '白底' },
+            { value: 'soft', label: '灰底' },
           ]}
         />
       </div>
@@ -561,9 +557,9 @@ function CalendarLocaleWeekDemo() {
         value={lang}
         onValueChange={(v) => setLang(v as 'zh' | 'en' | 'ja')}
         options={[
-          { value: 'zh', label: '简体中文 (zhCN)' },
-          { value: 'en', label: 'English (enUS)' },
-          { value: 'ja', label: '日本語 (ja)' },
+          { value: 'zh', label: '简体中文' },
+          { value: 'en', label: 'English' },
+          { value: 'ja', label: '日本語' },
         ]}
       />
 
@@ -577,7 +573,7 @@ function CalendarLocaleWeekDemo() {
         onSelect={setDate}
         footer={
           <div className="flex items-center justify-between text-[12px]">
-            <span>ISO 8601 周数 · W{date ? format(date, 'II') : '--'}</span>
+            <span>第 {date ? format(date, 'I') : '--'} 周</span>
             <span className="font-bold text-glaze-aqua-900">
               {date ? format(date, 'PPP', { locale: currentLocale }) : '—'}
             </span>
@@ -603,14 +599,14 @@ function CalendarCustomCellsDemo() {
     () => [
       {
         date: today,
-        title: '设计系统组件评审',
+        title: '季度规划评审',
         time: '14:00 - 15:00',
         status: 'info' as const,
         dot: 'var(--glaze-sky-500)',
       },
       {
         date: addDays(today, 2),
-        title: 'v2.1 Registry 正式发布',
+        title: 'v2.1 版本发布',
         time: '10:30 - 11:30',
         status: 'normal' as const,
         dot: 'var(--glaze-mint-500)',
@@ -654,11 +650,8 @@ function CalendarCustomCellsDemo() {
       <div className="flex flex-col items-center justify-between gap-3 rounded-tile bg-glaze-n0 p-5">
         <div className="flex w-full items-center justify-between">
           <span className="font-glaze-display text-[15px] font-extrabold text-glaze-sky-900">
-            日程圆点标记
+            日程
           </span>
-          <HueTag hue="sky" size="xs">
-            自定义 DayButton
-          </HueTag>
         </div>
 
         <Calendar
@@ -706,7 +699,7 @@ function CalendarCustomCellsDemo() {
             ))
           ) : (
             <div className="text-center text-[12px] text-glaze-n500">
-              {selectedEventDate ? format(selectedEventDate, 'M 月 d 日') : '当日'}暂无日程安排
+              {selectedEventDate ? format(selectedEventDate, 'M 月 d 日') : '当天'}没有日程
             </div>
           )}
         </div>
@@ -717,11 +710,8 @@ function CalendarCustomCellsDemo() {
         <div className="flex w-full items-center justify-between">
           <span className="flex items-center gap-1.5 font-glaze-display text-[15px] font-extrabold text-glaze-sky-900">
             <Sparkle size={16} weight="duotone" className="text-glaze-mint-500" />
-            <span>酒店价格日历</span>
+            <span>酒店价格</span>
           </span>
-          <HueTag hue="mint" size="xs">
-            实时计价
-          </HueTag>
         </div>
 
         <Calendar
@@ -773,7 +763,7 @@ function CalendarCustomCellsDemo() {
                   stayRange.to,
                   stayRange.from,
                 )} 晚`
-              : '请选择入住与离店日期'}
+              : '选择入住和离店日期'}
           </div>
           <div className="font-glaze-display text-[18px] font-extrabold tabular-nums">
             {totalPrice > 0 ? `¥${totalPrice.toLocaleString()}` : '—'}
@@ -820,17 +810,17 @@ function CalendarFormDemo() {
           name="destination"
           validators={{
             onChange: ({ value }) =>
-              value.trim().length < 2 ? '请填写至少 2 个字的出差目的地' : undefined,
+              value.trim().length < 2 ? '目的地至少 2 个字' : undefined,
           }}
         >
           {(field) => (
             <FormItem field={field}>
-              <FormLabel required>出差目的地</FormLabel>
+              <FormLabel required>目的地</FormLabel>
               <Input
                 value={field.state.value}
                 onBlur={field.handleBlur}
                 onChange={(e) => field.handleChange(e.target.value)}
-                placeholder="例如：北京 / 深圳 / 新加坡"
+                placeholder="例如：北京"
               />
               <FormMessage />
             </FormItem>
@@ -842,10 +832,10 @@ function CalendarFormDemo() {
           validators={{
             onChange: ({ value }) => {
               if (!value?.from || !value?.to) {
-                return '请选择完整的出发与返程日期区间'
+                return '请选择出发和返程日期'
               }
               if (differenceInCalendarDays(value.to, value.from) > 14) {
-                return '单次差旅申请不得超过 15 天'
+                return '行程不能超过 15 天'
               }
               return undefined
             },
@@ -855,7 +845,7 @@ function CalendarFormDemo() {
             const val = field.state.value
             return (
               <FormItem field={field}>
-                <FormLabel required>行程日期区间</FormLabel>
+                <FormLabel required>行程日期</FormLabel>
                 <Popover
                   align="start"
                   className="w-auto p-3.5"
@@ -871,8 +861,8 @@ function CalendarFormDemo() {
                           {val?.from
                             ? val.to
                               ? `${format(val.from, 'yyyy/MM/dd')} → ${format(val.to, 'yyyy/MM/dd')}`
-                              : `${format(val.from, 'yyyy/MM/dd')} → 请选择返程日`
-                            : '点击打开日历选择出发与返程日'}
+                              : `${format(val.from, 'yyyy/MM/dd')} → 返程日期`
+                            : '选择行程日期'}
                         </span>
                       </span>
                       <CalendarBlank size={15} className="text-glaze-n600" />
@@ -892,7 +882,7 @@ function CalendarFormDemo() {
                     }}
                   />
                 </Popover>
-                <FormDescription>不可选择今天以前的日期，单次行程最长 15 天。</FormDescription>
+                <FormDescription>最长 15 天</FormDescription>
                 <FormMessage />
               </FormItem>
             )
@@ -900,14 +890,14 @@ function CalendarFormDemo() {
         </form.Field>
 
         <div className="flex items-center gap-2 pt-1">
-          <FormSubmit>提交差旅申请</FormSubmit>
+          <FormSubmit>提交</FormSubmit>
           <FormReset onClick={() => setSubmitted(null)}>重置</FormReset>
         </div>
       </Form>
 
       {submitted && (
         <div className="mt-4 rounded-[16px] bg-glaze-sky-50 p-3.5 text-[12.5px] text-glaze-sky-900">
-          <div className="font-bold">已提交行程：{submitted.destination}</div>
+          <div className="font-bold">已提交：{submitted.destination}</div>
           <div className="mt-0.5 font-glaze-mono text-[12px] text-glaze-sky-700">
             {submitted.period} · 共 {submitted.days} 天
           </div>
@@ -948,7 +938,7 @@ export function CalendarExample() {
         <div className="flex items-center justify-between gap-3">
           <span>{date ? format(date, 'yyyy 年 M 月 d 日 · EEEE', { locale: zhCN }) : '未选择'}</span>
           <Button size="sm" variant="secondary" onClick={() => { setDate(today); setMonth(today) }}>
-            回到今天
+            今天
           </Button>
         </div>
       }
@@ -960,7 +950,6 @@ export function CalendarExample() {
     {
       id: 'date-range',
       title: '区间选择',
-      description: '通过 mode="range" 选择起止日期，numberOfMonths={2} 并排展示两个月。',
       align: 'center',
       surface: 'canvas',
       render: () => <CalendarRangeDemo />,
@@ -988,7 +977,7 @@ export function DateRangeExample() {
       footer={
         range?.from && range?.to
           ? \`\${format(range.from, 'yyyy/MM/dd')} → \${format(range.to, 'yyyy/MM/dd')}（共 \${days} 天）\`
-          : '请选择起止日期'
+          : '选择起止日期'
       }
     />
   )
@@ -997,7 +986,7 @@ export function DateRangeExample() {
     {
       id: 'presets-range',
       title: '快捷预设',
-      description: '用 date-fns 计算近 7 天、近 30 天、本月等预设区间，并同步跳转可视月份。',
+      description: 'month 受控，选预设后跳到区间的起始月。',
       align: 'center',
       surface: 'canvas',
       render: () => <CalendarPresetsDemo />,
@@ -1042,7 +1031,6 @@ export function PresetsCalendarExample() {
     {
       id: 'multiple-dates',
       title: '多选日期',
-      description: '通过 mode="multiple" 选择多个日期，max={5} 限制最多可选数量。',
       align: 'center',
       surface: 'canvas',
       render: () => <CalendarMultipleDemo />,
@@ -1073,7 +1061,7 @@ export function MultipleDatesExample() {
     {
       id: 'dropdown-navigation',
       title: '年月下拉',
-      description: '通过 captionLayout="dropdown" 以下拉选择年月，startMonth 与 endMonth 限定范围。',
+      description: 'captionLayout="dropdown" 开启下拉，startMonth、endMonth 限定可选范围。',
       align: 'center',
       surface: 'canvas',
       render: () => <CalendarDropdownDemo />,
@@ -1099,8 +1087,8 @@ export function DropdownCaptionExample() {
     },
     {
       id: 'date-picker-popover',
-      title: '弹出式选择器',
-      description: '将 surface="embedded" 的 Calendar 放入 Popover，组成单日与区间日期选择器。',
+      title: '日期选择器',
+      description: 'Calendar 设 surface="embedded" 后放进 Popover。',
       align: 'center',
       surface: 'canvas',
       render: () => <CalendarPopoverPickerDemo />,
@@ -1139,8 +1127,8 @@ export function DatePickerExample() {
     },
     {
       id: 'disabled-and-constraints',
-      title: '禁选与跨度',
-      description: '通过 disabled 屏蔽过去日期、周末与指定日，min 与 max 限制区间天数。',
+      title: '禁用日期',
+      description: 'disabled 可传日期、范围或星期几；min、max 限制区间天数。',
       align: 'center',
       surface: 'canvas',
       render: () => <CalendarDisabledDemo />,
@@ -1172,8 +1160,7 @@ export function DisabledDatesExample() {
     },
     {
       id: 'accents-and-sizes',
-      title: '外观变体',
-      description: '通过 accent、size、surface 切换强调色相、格子尺寸与容器表面。',
+      title: '颜色与尺寸',
       align: 'center',
       surface: 'canvas',
       render: () => <CalendarThemesDemo />,
@@ -1193,7 +1180,6 @@ export function AccentAndSizeExample() {
     {
       id: 'week-numbers-and-locale',
       title: '周数与多语言',
-      description: 'showWeekNumber 与 ISOWeek 显示 ISO 周数，locale 传入 date-fns/locale 语言包切换语言。',
       align: 'center',
       surface: 'canvas',
       render: () => <CalendarLocaleWeekDemo />,
@@ -1220,7 +1206,6 @@ export function LocaleWeekExample() {
     {
       id: 'custom-day-button',
       title: '自定义单元格',
-      description: '通过 components.DayButton 复用 CalendarDayButton，为日期添加日程圆点或价格。',
       align: 'start',
       surface: 'canvas',
       render: () => <CalendarCustomCellsDemo />,
@@ -1256,7 +1241,7 @@ export function PriceCalendarExample() {
     {
       id: 'form-integration',
       title: '表单集成',
-      description: '将 Popover 与 Calendar 组合为 Form 的日期区间字段，并校验必填与最长跨度。',
+      description: '选完日期后调用 field.handleChange 和 field.handleBlur 触发校验。',
       align: 'center',
       surface: 'canvas',
       render: () => <CalendarFormDemo />,
@@ -1278,15 +1263,15 @@ export function TripFormExample() {
         name="tripRange"
         validators={{
           onChange: ({ value }) => {
-            if (!value?.from || !value?.to) return '请选择完整的出发与返程日期区间'
-            if (differenceInCalendarDays(value.to, value.from) > 14) return '单次行程不得超过 15 天'
+            if (!value?.from || !value?.to) return '请选择出发和返程日期'
+            if (differenceInCalendarDays(value.to, value.from) > 14) return '行程不能超过 15 天'
             return undefined
           },
         }}
       >
         {(field) => (
           <FormItem field={field}>
-            <FormLabel required>行程日期区间</FormLabel>
+            <FormLabel required>行程日期</FormLabel>
             <Popover
               align="start"
               className="w-auto p-3.5"
@@ -1314,7 +1299,7 @@ export function TripFormExample() {
           </FormItem>
         )}
       </form.Field>
-      <FormSubmit>提交申请</FormSubmit>
+      <FormSubmit>提交</FormSubmit>
     </Form>
   )
 }`,

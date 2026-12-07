@@ -3,7 +3,7 @@
   "name": "style",
   "type": "registry:style",
   "title": "Glaze Design System Style",
-  "description": "Glaze 核心样式表、Tailwind v4 主题变量、亮色 / 暗色（.dark）双主题色板、4 列 dense 栅格与纯 CSS GPU 合成弹窗/抽屉/3D 堆叠 Toast 动效。",
+  "description": "基础样式：颜色变量（浅色 / 暗色）、Tailwind v4 主题、4 列栅格和浮层动效。",
   "dependencies": [
     "cn",
     "@phosphor-icons/react"

@@ -41,7 +41,7 @@ const RANGE_DATA: Record<
   },
   '30d': {
     statusText: '99.98%',
-    statusDesc: '健康达标 · 本月 1 次自动扩容',
+    statusDesc: '本月 1 次自动扩容',
     mrr: '1,148',
     mrrDelta: '+18.9%',
     mrrPoints: [820, 880, 910, 960, 1020, 1090, 1148],
@@ -70,7 +70,7 @@ export interface DashboardKpiOverviewBlockProps {
 
 export function DashboardKpiOverviewBlock({
   title = '核心指标总览',
-  subtitle = '按统计窗口联动刷新全组指标卡片与趋势图',
+  subtitle,
 }: DashboardKpiOverviewBlockProps) {
   const toast = useToast()
   const [rangeKey, setRangeKey] = React.useState<RangeKey>('30d')
@@ -88,7 +88,7 @@ export function DashboardKpiOverviewBlock({
           <h2 className="m-0 font-glaze-display text-[24px] font-extrabold text-glaze-sky-900">
             {title}
           </h2>
-          <p className="m-0 mt-1 text-[13.5px] text-glaze-n700">{subtitle}</p>
+          {subtitle && <p className="m-0 mt-1 text-[13.5px] text-glaze-n700">{subtitle}</p>}
         </div>
 
         <div className="flex flex-wrap items-center gap-2">
@@ -131,11 +131,7 @@ export function DashboardKpiOverviewBlock({
             variant="primary"
             size="sm"
             onClick={() =>
-              toast({
-                title: '已导出指标快照',
-                description: `统计窗口：${rangeKey.toUpperCase()} · CSV 与 PDF 已生成`,
-                status: 'normal',
-              })
+              toast({ title: '报表已导出', status: 'normal' })
             }
           >
             <DownloadSimple size={15} weight="bold" />

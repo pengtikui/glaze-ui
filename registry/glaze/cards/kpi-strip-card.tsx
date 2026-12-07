@@ -6,7 +6,7 @@ export function KpiStripCard({
   metrics,
   tone = 'white',
 }: {
-  metrics: { label: string; value: string; delta: string; status: Status; sub: string }[]
+  metrics: { label: string; value: string; delta: string; status: Status; sub?: string }[]
   tone?: TileTone
 }) {
   return (
@@ -24,7 +24,7 @@ export function KpiStripCard({
             <div className="mt-2 font-glaze-display text-[36px] leading-none font-extrabold tracking-[-0.03em] text-glaze-n900">
               {m.value}
             </div>
-            <div className="mt-1.5 text-[12px] text-glaze-n500">{m.sub}</div>
+            {m.sub && <div className="mt-1.5 text-[12px] text-glaze-n500">{m.sub}</div>}
           </div>
         ))}
       </div>

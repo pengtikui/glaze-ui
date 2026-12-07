@@ -33,7 +33,7 @@ export function PomodoroCard({
       <div className="flex flex-col gap-1.5">
         <div className="flex items-center gap-1.5 text-[13px] font-semibold" style={{ color: theme.soft }}>
           <Timer size={16} weight="bold" />
-          <span>专注番茄钟</span>
+          <span>番茄钟</span>
         </div>
         <div className="font-glaze-display text-[48px] leading-none font-extrabold tracking-[-0.03em]">
           {mm}:{ss}
@@ -44,7 +44,7 @@ export function PomodoroCard({
       </div>
       <div className="flex flex-col gap-2">
         <Button size="sm" variant="primary" onClick={() => setRunning((r) => !r)}>
-          {running ? '暂停' : '开始专注'}
+          {running ? '暂停' : '开始'}
         </Button>
         <Button
           size="sm"

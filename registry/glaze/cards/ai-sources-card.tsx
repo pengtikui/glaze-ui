@@ -12,8 +12,8 @@ export interface AiSourcesCardProps {
 }
 
 export function AiSourcesCard({
-  title = 'RAG 溯源参考',
-  queryLabel = '语义检索 · Top 4',
+  title = '参考来源',
+  queryLabel,
   sources,
   tone = 'white',
 }: AiSourcesCardProps) {
@@ -31,9 +31,11 @@ export function AiSourcesCard({
         </HueTag>
       </div>
 
-      <span className="-mt-1 text-[12px]" style={{ color: theme.soft }}>
-        {queryLabel}
-      </span>
+      {queryLabel && (
+        <span className="-mt-1 text-[12px]" style={{ color: theme.soft }}>
+          {queryLabel}
+        </span>
+      )}
 
       <div className="flex flex-1 flex-col gap-2 overflow-y-auto">
         {sources.map((src) => (

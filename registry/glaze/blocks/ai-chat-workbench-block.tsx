@@ -14,7 +14,6 @@ import {
   PromptInputSubmit,
   PromptInputTextarea,
   PromptInputToolbar,
-  PromptInputTools,
 } from '@/components/ui/prompt-input'
 import { Reasoning, ReasoningContent, ReasoningTrigger } from '@/components/ui/reasoning'
 import {
@@ -25,16 +24,14 @@ import {
 import { StatusPill } from '@/components/ui/status-pill'
 import { Tile } from '@/components/ui/tile'
 
-const SAMPLE_CODE = `import { Grid } from '@/components/ui/grid'
-import { StatusCard } from '@/components/cards/status-card'
-import { SparkAreaCard } from '@/components/cards/spark-area-card'
+const SAMPLE_CODE = `import { MetricCard } from './metric-card'
 
 export function LiveMetricsStrip() {
   return (
-    <Grid>
-      <StatusCard label="边缘节点" statusText="在线" description="24/24 健康" tone="mint" />
-      <SparkAreaCard label="QPS" value="54.2" unit="k" delta="+18%" points={[32, 39, 44, 49, 54]} tone="sky" />
-    </Grid>
+    <div className="grid grid-cols-2 gap-3">
+      <MetricCard label="边缘节点" value="在线" note="24/24 健康" tone="mint" />
+      <MetricCard label="实时 QPS" value="54.2k" note="+18% 环比" tone="sky" />
+    </div>
   )
 }`
 
@@ -46,13 +43,13 @@ export function AiChatWorkbenchBlock() {
   >([
     {
       role: 'user',
-      text: '帮我用 Glaze 卡片生成一个边缘监控指标带，要求无描边无阴影。',
+      text: '做一个边缘监控的指标条，放节点状态和实时 QPS。',
     },
     {
       role: 'assistant',
       reasoning:
-        '检查 Glaze 视觉规范：画布 --glaze-canvas，卡片统一使用 <Tile> 与直接文件导入 @/components/cards/*。挑选 StatusCard 与 SparkAreaCard 组成指标行。',
-      text: '已为你生成符合 Glaze 规范的 LiveMetricsStrip 组件代码，右侧可实时预览渲染效果与拷贝源码。',
+        '需要两项指标：节点在线状态、实时 QPS 及环比。用两张并排的指标卡，数据取最近 5 分钟。',
+      text: '做好了：左边是节点状态，右边是实时 QPS 和环比。',
     },
   ])
 
@@ -64,7 +61,7 @@ export function AiChatWorkbenchBlock() {
       { role: 'user', text: trimmed },
       {
         role: 'assistant',
-        text: `已收到指令「${trimmed}」，已将更新后的代码同步至右侧产物面板。`,
+        text: `已按「${trimmed}」更新。`,
       },
     ])
     setInput('')
@@ -75,14 +72,14 @@ export function AiChatWorkbenchBlock() {
       <div className="flex flex-wrap items-center justify-between gap-2 px-2">
         <div className="flex items-center gap-2.5">
           <span className="font-glaze-display text-[17px] font-extrabold text-glaze-sky-900">
-            AI 协作工作台
+            AI 对话
           </span>
           <AiModelSelector
             value={model}
             onValueChange={setModel}
             models={[
               { id: 'glaze-pro', name: 'Glaze Coder Pro', provider: 'Glaze', tag: '推荐', hue: 'periwinkle' },
-              { id: 'glaze-fast', name: 'Glaze Flash', provider: 'Glaze', tag: '极速', hue: 'mint' },
+              { id: 'glaze-fast', name: 'Glaze Flash', provider: 'Glaze', tag: '快速', hue: 'mint' },
             ]}
           />
         </div>
@@ -126,16 +123,16 @@ export function AiChatWorkbenchBlock() {
               <div className="flex flex-col gap-2">
                 <AiSuggestions>
                   <AiSuggestion
-                    suggestion="补充一个深色聚焦卡片"
+                    suggestion="再加一张错误率卡片"
                     onSelect={(s) => sendMessage(s)}
                   >
-                    补充深色聚焦卡
+                    加错误率卡片
                   </AiSuggestion>
                   <AiSuggestion
-                    suggestion="接入 Recharts 面积趋势图"
+                    suggestion="把 QPS 换成近 24 小时趋势图"
                     onSelect={(s) => sendMessage(s)}
                   >
-                    接入面积趋势图
+                    换成趋势图
                   </AiSuggestion>
                 </AiSuggestions>
 
@@ -143,15 +140,10 @@ export function AiChatWorkbenchBlock() {
                   <PromptInputTextarea
                     value={input}
                     onChange={(e) => setInput(e.target.value)}
-                    placeholder="描述你想要的组件调整或新增卡片…"
+                    placeholder="描述要改的地方…"
                   />
                   <PromptInputToolbar>
-                    <PromptInputTools>
-                      <span className="text-[11px] font-medium text-glaze-n500">
-                        Enter 发送 · Shift+Enter 换行
-                      </span>
-                    </PromptInputTools>
-                    <PromptInputSubmit disabled={!input.trim()} />
+                    <PromptInputSubmit className="ml-auto" disabled={!input.trim()} />
                   </PromptInputToolbar>
                 </PromptInput>
               </div>
@@ -163,7 +155,6 @@ export function AiChatWorkbenchBlock() {
           <ResizablePanel defaultSize="48%" minSize="32%">
             <AiArtifact
               title="LiveMetricsStrip.tsx"
-              subtitle="Glaze React 19 产物"
               className="h-full"
               copyText={SAMPLE_CODE}
               preview={

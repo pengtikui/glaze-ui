@@ -10,7 +10,7 @@ export function QuickSettingsCard({
   className,
 }: {
   title: string
-  settings: { id: string; label: string; desc: string; hue: Hue; defaultChecked: boolean }[]
+  settings: { id: string; label: string; desc?: string; hue: Hue; defaultChecked: boolean }[]
   tone?: TileTone
   className?: string
 }) {
@@ -25,7 +25,7 @@ export function QuickSettingsCard({
           <div key={s.id} className="flex items-center justify-between gap-3">
             <div className="min-w-0">
               <div className="truncate text-[13px] font-bold text-glaze-n900">{s.label}</div>
-              <div className="truncate text-[11px] text-glaze-n600">{s.desc}</div>
+              {s.desc && <div className="truncate text-[11px] text-glaze-n600">{s.desc}</div>}
             </div>
             <Switch
               size="sm"

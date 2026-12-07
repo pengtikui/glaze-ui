@@ -2,8 +2,8 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "status-pill",
   "type": "registry:ui",
-  "title": "StatusPill (语义状态胶囊)",
-  "description": "用于展示正常 / 注意 / 异常 / 信息 / 停用 5 种语义状态的胶囊徽章，可选呼吸状态点。",
+  "title": "StatusPill (状态标签)",
+  "description": "正常、注意、异常、信息、停用 5 种状态的胶囊标签。",
   "dependencies": [
     "cn"
   ],

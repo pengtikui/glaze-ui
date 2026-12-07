@@ -3,7 +3,7 @@
   "name": "social",
   "type": "registry:lib",
   "title": "Glaze Social Platforms Registry",
-  "description": "覆盖 86 个国内外主流社交、内容、开源、设计与音视频平台的官方 Simple Icons 品牌徽章与元数据预设库。",
+  "description": "86 个社交、内容、开源、设计和音视频平台的图标与预设数据。",
   "dependencies": [
     "cn",
     "@phosphor-icons/react"

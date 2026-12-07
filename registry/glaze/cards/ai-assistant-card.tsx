@@ -52,7 +52,7 @@ const DEFAULT_TURNS: AiAssistantTurn[] = [
 ]
 
 export function AiAssistantCard({
-  title = 'AI 运维副驾驶',
+  title = '运维助手',
   modelLabel = 'Gemini 3 Pro',
   initialTurns = DEFAULT_TURNS,
   tone = 'white',
@@ -82,9 +82,9 @@ export function AiAssistantCard({
         {
           id: `a-${Date.now()}`,
           role: 'assistant',
-          reasoning: `正在解析问题「${text}」并关联当前集群上下文指标与最近变更记录。`,
+          reasoning: `查看与「${text}」相关的集群指标和最近的变更记录。`,
           duration: 1.3,
-          text: `已收到你的指令「${text}」。已为你生成可执行建议与风险核查清单，可直接在右侧终端或工作台中一键应用。`,
+          text: `已根据「${text}」整理出处理建议和风险清单。`,
         },
       ])
       setStatus('ready')
@@ -131,11 +131,10 @@ export function AiAssistantCard({
         <PromptInputTextarea
           value={draft}
           onChange={(e) => setDraft(e.target.value)}
-          placeholder="继续追问或下发排查指令…"
+          placeholder="继续提问…"
           maxRows={2}
         />
-        <PromptInputToolbar>
-          <span className="text-[11px] text-glaze-n500">Enter 发送 · 支持推理折叠</span>
+        <PromptInputToolbar className="justify-end">
           <PromptInputSubmit
             status={status}
             disabled={!draft.trim()}

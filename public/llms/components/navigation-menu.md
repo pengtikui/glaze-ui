@@ -1,6 +1,6 @@
 # NavigationMenu (导航菜单)
 
-> 带下拉图文面板的站点级水平导航菜单，支持平滑焦点移动与无障碍键盘导航。
+> 带下拉面板的网站导航。
 
 ## Installation (shadcn CLI)
 

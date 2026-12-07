@@ -2,8 +2,8 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "donut-chart-card",
   "type": "registry:component",
-  "title": "L2 环形占比图 (DonutChartCard)",
-  "description": "环形占比图（L2 · 尺寸 L）— 多段圆环 · 中心汇总 · 图例",
+  "title": "L2 环形图 (DonutChartCard)",
+  "description": "环形图（L2 · 尺寸 L）— 多段圆环 · 中心汇总 · 图例",
   "registryDependencies": [
     "@glaze/pie-chart",
     "@glaze/tile",

@@ -2,8 +2,8 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "radar-chart",
   "type": "registry:ui",
-  "title": "RadarChart (多维雷达图)",
-  "description": "支持单/双方案对比的多边形或同心圆网格雷达评分图。",
+  "title": "RadarChart (雷达图)",
+  "description": "雷达图，可以对比两组数据。",
   "dependencies": [
     "cn",
     "recharts"

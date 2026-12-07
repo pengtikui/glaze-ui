@@ -2,8 +2,8 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "line-chart",
   "type": "registry:ui",
-  "title": "LineChart (折线对比图)",
-  "description": "支持实线/虚线、参考基线（referenceLine）、多曲线对比与平滑曲线插值。",
+  "title": "LineChart (折线图)",
+  "description": "折线图，支持多条线和参考线。",
   "dependencies": [
     "cn",
     "recharts"

@@ -62,7 +62,7 @@ export function TemperatureCard({
         </button>
       </div>
       <div className="truncate text-center text-[12px]" style={{ color: theme.soft }}>
-        室内实时 {(target + 0.4).toFixed(1)}°C
+        室内 {(target + 0.4).toFixed(1)}°C
       </div>
     </Tile>
   )

@@ -1,6 +1,6 @@
-# StatusDot (语义状态点)
+# StatusDot (状态点)
 
-> 展示实时在线/告警状态的圆点指示器，支持 CSS 涟漪扩散（normal）与呼吸闪烁（warning/error）动画。
+> 表示在线、告警等状态的圆点，可带动画。
 
 ## Installation (shadcn CLI)
 

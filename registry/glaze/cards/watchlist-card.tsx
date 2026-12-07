@@ -137,7 +137,7 @@ export function WatchlistCard({
           className="flex flex-1 items-center justify-center text-[13px]"
           style={{ color: theme.soft }}
         >
-          暂无自选标的
+          暂无自选
         </div>
       ) : (
         <ul

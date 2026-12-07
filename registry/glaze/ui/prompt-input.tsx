@@ -123,7 +123,7 @@ export const PromptInputTextarea = React.forwardRef<HTMLTextAreaElement, PromptI
       onKeyDown,
       onChange,
       value,
-      placeholder = '向智能体提问，Enter 发送，Shift + Enter 换行…',
+      placeholder = '输入消息…',
       ...props
     },
     ref,
