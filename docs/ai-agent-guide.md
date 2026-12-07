@@ -8,7 +8,7 @@
 
 ### 方式 A：直接引用 `llms.txt` / `llms-full.txt`（推荐）
 
-Glaze 遵循 [llmstxt.org](https://llmstxt.org/) 规范自动生成实时同步的纯文本 / Markdown 索引，可直接通过 GitHub Raw（或自托管文档站根路径 `/llms.txt`）访问：
+Glaze 遵循 [llmstxt.org](https://llmstxt.org/) 规范自动生成实时同步的纯文本 / Markdown 索引，可直接通过 GitHub Raw 访问：
 
 - **轻量目录索引**：`https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/llms.txt`（列出所有文档、84 个组件、156 张卡片、17 个区块与 19 个页面）
 - **单文件完整参考**：`https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/llms-full.txt`（包含安装配置、全部设计规则、卡片 / 区块 / 页面对照表与 84 组件完整 Props & Data Attributes）

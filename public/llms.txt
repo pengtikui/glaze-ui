@@ -6,8 +6,8 @@
 
 - Repository: https://github.com/pengtikui/glaze-ui
 - Registry URL Template: `https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/r/{name}.json`
-- Registry Manifest: `https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/r/registry.json` (or `/r/registry.json`)
-- Full Consolidated AI Reference: `https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/llms-full.txt` (or `/llms-full.txt`)
+- Registry Manifest: `https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/r/registry.json`
+- Full Consolidated AI Reference: `https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/llms-full.txt`
 - Install Base Theme & Tokens: `npx shadcn@latest add @glaze/style`
 - Install Any Component, Card, Block, or Page: `npx shadcn@latest add @glaze/<name>`
 

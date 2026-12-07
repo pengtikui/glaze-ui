@@ -70,14 +70,6 @@ const DOC_ITEMS: SearchIndexItem[] = [
     to: '/docs/ai-agent',
     keywords: ['ai', 'agent', 'llms.txt', 'claude', 'cursor', 'mcp'],
   },
-  {
-    id: 'doc-publish',
-    group: '文档',
-    title: '自托管',
-    subtitle: '把 Registry 放到自己的域名',
-    to: '/docs/registry-publishing',
-    keywords: ['publish', 'deploy', 'github', 'raw', 'self', 'host', '发布', '托管'],
-  },
 ]
 
 const COMPONENT_ITEMS: SearchIndexItem[] = COMPONENTS_LIST.map((c) => ({

@@ -26,7 +26,7 @@ interactiveWidget: ai-endpoints
 - Registry: "@glaze": "https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/r/{name}.json"
 - Init: npx shadcn@latest add @glaze/style
 - Add: npx shadcn@latest add @glaze/<slug>
-- Docs: /llms.txt, /llms-full.txt, /llms/components/<slug>.md
+- Docs: https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/{llms.txt,llms-full.txt,llms/components/<slug>.md}
 - Visual:
   1. Canvas `bg-glaze-canvas`. <Tile> cards: NO border, NO shadow.
   2. Single-line controls: rounded-full, h-11, `bg-glaze-n25`.

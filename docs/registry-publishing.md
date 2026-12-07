@@ -1,4 +1,4 @@
-# Glaze shadcn Registry 发布与托管指南
+# Glaze shadcn Registry 发布指南
 
 Glaze 完全遵循 [shadcn/ui Custom Registry](https://ui.shadcn.com/docs/registry) 规范，所有组件、设计 Token、156 张业务卡片、17 个区块 与 19 个完整页面均编译为静态 JSON 文件输出到 `public/r/`。
 
@@ -21,36 +21,19 @@ Glaze 完全遵循 [shadcn/ui Custom Registry](https://ui.shadcn.com/docs/regist
 
 ---
 
-## 2. 默认 GitHub Raw 分发与自定义托管域名
+## 2. 分发地址
 
-默认情况下，`public/r/*.json` 已随仓库提交到 GitHub（[`github.com/pengtikui/glaze-ui`](https://github.com/pengtikui/glaze-ui)），用户无需等待自定义域名即可直接通过 GitHub Raw 地址安装：
+`public/r/*.json` 随仓库提交到 GitHub（[`github.com/pengtikui/glaze-ui`](https://github.com/pengtikui/glaze-ui)），通过 GitHub Raw 分发：
 
 ```text
 https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/r/{name}.json
 ```
 
-如果你希望部署到自己的静态域名，构建时可通过环境变量指定实际部署域名与依赖引用模式：
-
-```bash
-# 使用 @glaze/<name> 命名空间依赖（默认，推荐搭配 components.json 的 registries 字段）
-REGISTRY_BASE_URL=https://ui.your-company.com pnpm run build
-
-# 如果希望用户无需配置 components.json 直接通过完整 URL 安装：
-REGISTRY_BASE_URL=https://ui.your-company.com REGISTRY_DEP_MODE=url pnpm run build
-```
-
-部署 `dist/` 到任意静态托管平台（Vercel、Cloudflare Pages、Netlify、GitHub Pages、Nginx）后，确保：
-1. `/r/*.json` 返回 `application/json` 且允许 CORS（静态托管默认支持）。
-2. `/llms.txt`、`/llms-full.txt`、`/llms/**/*.md` 可直接静态访问。
-3. 独立预览路由（如 `/view/cards/*`、`/view/blocks/*`、`/view/pages/*`）由 Astro 静态输出，开箱支持直接访问。
-
 ---
 
 ## 3. 用户端安装方式
 
-### 方式一：命名空间安装（推荐）
-
-在目标项目 `components.json` 中添加（如已自托管，替换为你的自定义域名 `https://ui.your-company.com/r/{name}.json`）：
+在目标项目 `components.json` 中添加：
 
 ```json
 {
@@ -65,12 +48,4 @@ REGISTRY_BASE_URL=https://ui.your-company.com REGISTRY_DEP_MODE=url pnpm run bui
 ```bash
 npx shadcn@latest add @glaze/style
 npx shadcn@latest add @glaze/button @glaze/dialog @glaze/status-card
-```
-
-### 方式二：直接 URL 安装（零配置）
-
-使用 `REGISTRY_DEP_MODE=url` 构建后，用户可直接执行：
-
-```bash
-npx shadcn@latest add https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/r/button.json
 ```

@@ -22,13 +22,8 @@ const PUBLIC_R_DIR = path.join(ROOT, 'public/r')
 const PUBLIC_LLMS_DIR = path.join(ROOT, 'public/llms')
 const GENERATED_DIR = path.join(ROOT, 'src/docs/generated')
 
-const REGISTRY_HOMEPAGE = (
-  process.env.REGISTRY_HOMEPAGE ||
-  process.env.REGISTRY_BASE_URL ||
-  SITE_META.homepage
-).replace(/\/$/, '')
-const REGISTRY_BASE_URL = (process.env.REGISTRY_BASE_URL || SITE_META.registryBaseUrl).replace(/\/$/, '')
-const DEP_MODE = process.env.REGISTRY_DEP_MODE || 'namespace' // 'namespace' (@glaze/foo) | 'url' (https://.../r/foo.json)
+const REGISTRY_HOMEPAGE = SITE_META.homepage.replace(/\/$/, '')
+const REGISTRY_BASE_URL = SITE_META.registryBaseUrl.replace(/\/$/, '')
 
 function toKebab(name) {
   return name
@@ -38,7 +33,7 @@ function toKebab(name) {
 }
 
 function depRef(name) {
-  return DEP_MODE === 'url' ? `${REGISTRY_BASE_URL}/r/${name}.json` : `${SITE_META.registryNamespace}/${name}`
+  return `${SITE_META.registryNamespace}/${name}`
 }
 
 function ensureDir(dir) {
@@ -1087,8 +1082,8 @@ const llmsTxtLines = [
   '',
   `- Repository: ${SITE_META.repository}`,
   `- Registry URL Template: \`${REGISTRY_BASE_URL}/r/{name}.json\``,
-  `- Registry Manifest: \`${REGISTRY_BASE_URL}/r/registry.json\` (or \`/r/registry.json\`)`,
-  `- Full Consolidated AI Reference: \`${REGISTRY_BASE_URL}/llms-full.txt\` (or \`/llms-full.txt\`)`,
+  `- Registry Manifest: \`${REGISTRY_BASE_URL}/r/registry.json\``,
+  `- Full Consolidated AI Reference: \`${REGISTRY_BASE_URL}/llms-full.txt\``,
   '- Install Base Theme & Tokens: `npx shadcn@latest add @glaze/style`',
   '- Install Any Component, Card, Block, or Page: `npx shadcn@latest add @glaze/<name>`',
   '',

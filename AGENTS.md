@@ -6,7 +6,7 @@
 
 ## 1. 快速索引（机器可读端点）
 
-如果当前环境可以读取项目文件或通过 HTTP 访问 GitHub 仓库（`https://github.com/pengtikui/glaze-ui`）或自托管文档站，优先使用以下结构化入口：
+如果当前环境可以读取项目文件或通过 HTTP 访问 GitHub 仓库（`https://github.com/pengtikui/glaze-ui`），优先使用以下结构化入口：
 
 | 资源 | 路径 / URL | 用途 |
 | --- | --- | --- |

@@ -133,11 +133,3 @@ export function DashboardExample() {
   )
 }
 ```
-
-## 6. 自己托管
-
-想把 Registry 放到自己的域名下，见[自托管](/docs/registry-publishing)：
-
-```bash
-REGISTRY_BASE_URL=https://ui.example.com pnpm run build
-```
