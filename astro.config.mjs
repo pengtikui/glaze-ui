@@ -36,6 +36,8 @@ export default defineConfig({
   // No sessions: keeps the KV binding and session runtime out of the Worker.
   session: false,
   integrations: [react()],
+  // Keep the floating dev toolbar out of the docs and standalone previews.
+  devToolbar: { enabled: false },
   fonts: [
     latinFont('Inter', '--font-inter', '400 700'),
     latinFont('Plus Jakarta Sans', '--font-jakarta', '600 800'),
