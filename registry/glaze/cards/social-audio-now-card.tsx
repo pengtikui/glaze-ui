@@ -3,7 +3,7 @@ import { Heart, Pause, Play } from '@phosphor-icons/react'
 import { Tile } from '@/components/ui/tile'
 import { PRESS_CLASS } from '@/lib/motion'
 import { getSocialPlatform, SocialPlatformBadge, type SocialPlatformId } from '@/lib/social'
-import { HUE_PALETTES, TILE_THEMES, type Hue, type TileTone, glass } from '@/lib/tokens'
+import { alpha, HUE_PALETTES, TILE_THEMES, type Hue, type TileTone, glass } from '@/lib/tokens'
 
 export interface SocialAudioNowCardProps {
   /** 音乐或播客平台（如 spotify / netease-music / xiaoyuzhou / apple-podcasts / soundcloud） */
@@ -47,7 +47,7 @@ export function SocialAudioNowCard({
   const palette = HUE_PALETTES[hue]
 
   const ctrlBg = theme.dark
-    ? 'rgba(255,255,255,0.14)'
+    ? alpha(theme.ink, 14)
     : theme.id === 'white'
       ? 'var(--glaze-n50)'
       : glass(0.72)
@@ -78,7 +78,7 @@ export function SocialAudioNowCard({
           {coverSrc ? (
             <img src={coverSrc} alt={title} className="h-full w-full object-cover" />
           ) : (
-            <span className="h-4 w-4 rounded-full bg-white/85" />
+            <span className="h-4 w-4 rounded-full glaze-glass-85" />
           )}
         </div>
 
@@ -130,7 +130,7 @@ export function SocialAudioNowCard({
           className={`inline-flex h-8 w-8 cursor-pointer items-center justify-center rounded-full glaze-focus ${PRESS_CLASS}`}
           style={{
             backgroundColor: liked ? HUE_PALETTES.rose[500] : ctrlBg,
-            color: liked ? '#FFFFFF' : theme.ink,
+            color: liked ? 'var(--glaze-on-accent)' : theme.ink,
           }}
         >
           <Heart size={14} weight={liked ? 'fill' : 'bold'} />

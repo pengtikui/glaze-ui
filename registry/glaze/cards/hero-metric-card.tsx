@@ -55,7 +55,6 @@ export function HeroMetricCard({
           xKey="idx"
           series={[{ dataKey: 'value', label, color: theme.accent, strokeWidth: 3, fillOpacity: 0.24 }]}
           tone={tone}
-          height="100%"
           showGrid={false}
           showXAxis={false}
           showYAxis={false}

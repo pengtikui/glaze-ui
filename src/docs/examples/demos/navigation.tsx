@@ -17,18 +17,18 @@ import {
   TextUnderline,
   Tray,
 } from '@phosphor-icons/react'
-import { Accordion, AccordionItem } from '@/components/ui/accordion'
-import { Avatar } from '@/components/ui/avatar'
+import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '@/components/ui/accordion'
+import { Avatar, AvatarFallback } from '@/components/ui/avatar'
 import { Button } from '@/components/ui/button'
-import { Collapsible } from '@/components/ui/collapsible'
+import { Collapsible, CollapsibleContent, CollapsibleTrigger } from '@/components/ui/collapsible'
 import { CountBadge } from '@/components/ui/count-badge'
 import { DirectionProvider } from '@/components/ui/direction-provider'
 import { HueTag } from '@/components/ui/hue-tag'
 import { Input } from '@/components/ui/input'
-import { Progress } from '@/components/ui/progress'
-import { ScrollArea } from '@/components/ui/scroll-area'
+import { Progress, ProgressLabel, ProgressValue } from '@/components/ui/progress'
+import { ScrollArea, ScrollBar } from '@/components/ui/scroll-area'
 import { SegmentedControl } from '@/components/ui/segmented-control'
-import { Select } from '@/components/ui/select'
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select'
 import { Separator } from '@/components/ui/separator'
 import {
   Sidebar,
@@ -40,9 +40,13 @@ import {
   SidebarHeader,
   SidebarInset,
   SidebarMenu,
-  SidebarMenuCollapsible,
+  SidebarMenuBadge,
   SidebarMenuButton,
+  SidebarMenuCollapsible,
+  SidebarMenuCollapsibleContent,
+  SidebarMenuCollapsibleTrigger,
   SidebarMenuItem,
+  SidebarMenuSub,
   SidebarMenuSubButton,
   SidebarMenuSubItem,
   SidebarProvider,
@@ -51,10 +55,24 @@ import {
   type SidebarCollapsible,
   type SidebarVariant,
 } from '@/components/ui/sidebar'
-import { Slider } from '@/components/ui/slider'
+import { Slider, SliderControl, SliderLabel, SliderValue } from '@/components/ui/slider'
 import { StatusPill } from '@/components/ui/status-pill'
 import { Switch } from '@/components/ui/switch'
-import { createGlazeColumnHelper, DataTable } from '@/components/ui/data-table'
+import {
+  createDataTableExpandColumn,
+  createDataTableSelectColumn,
+  createGlazeColumnHelper,
+  DataTable,
+  DataTableColumnToggle,
+  DataTableDensityToggle,
+  DataTableFacetFilter,
+  DataTablePagination,
+  DataTableResetFilters,
+  DataTableSearch,
+  DataTableSelectionBar,
+  DataTableToolbar,
+  useDataTable,
+} from '@/components/ui/data-table'
 import {
   Table,
   TableBody,
@@ -68,12 +86,11 @@ import {
 } from '@/components/ui/table'
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs'
 import { Tile } from '@/components/ui/tile'
-import { Toggle } from '@/components/ui/toggle'
-import { ToggleGroup } from '@/components/ui/toggle-group'
+import { ToggleGroup, ToggleGroupItem } from '@/components/ui/toggle-group'
 import { Toolbar, ToolbarButton, ToolbarGroup, ToolbarLink, ToolbarSeparator } from '@/components/ui/toolbar'
 import type { ComponentDemoGroup } from '@/docs/examples/types'
 
-const TABLE_DEMO_HELPER = createGlazeColumnHelper<{
+interface TableDemoRow {
   id: string
   service: string
   region: string
@@ -82,9 +99,11 @@ const TABLE_DEMO_HELPER = createGlazeColumnHelper<{
   statusLabel: string
   uptime: string
   notes: string
-}>()
+}
 
-const TABLE_DEMO_DATA = [
+const TABLE_DEMO_HELPER = createGlazeColumnHelper<TableDemoRow>()
+
+const TABLE_DEMO_DATA: TableDemoRow[] = [
   { id: 's1', service: 'API Gateway Edge', region: '华东 · 上海', latency: 18, status: 'normal' as const, statusLabel: '运行中', uptime: '99.99%', notes: 'HTTP/3 QUIC 已开启，42 个边缘接入点全部健康。' },
   { id: 's2', service: 'Auth & SSO Core', region: '多活集群', latency: 24, status: 'normal' as const, statusLabel: '运行中', uptime: '100.0%', notes: 'SAML 2.0 与 OIDC 会话平均签发耗时 11ms。' },
   { id: 's3', service: 'Billing Reconciler', region: '华北 · 北京', latency: 86, status: 'warning' as const, statusLabel: '高负载', uptime: '99.82%', notes: '月末出账批处理队列峰值，已触发自动扩容。' },
@@ -127,7 +146,7 @@ function TableDensityDemo() {
       <div className="flex justify-end">
         <SegmentedControl
           size="sm"
-          ariaLabel="表格密度"
+          aria-label="表格密度"
           value={density}
           onValueChange={setDensity}
           options={[
@@ -142,28 +161,28 @@ function TableDensityDemo() {
           <TableRow>
             <TableHead>节点</TableHead>
             <TableHead>角色</TableHead>
-            <TableHead align="right">CPU</TableHead>
-            <TableHead align="right">内存</TableHead>
+            <TableHead className="text-right">CPU</TableHead>
+            <TableHead className="text-right">内存</TableHead>
           </TableRow>
         </TableHeader>
         <TableBody>
           <TableRow>
             <TableCell className="font-bold">k8s-sh-01</TableCell>
             <TableCell><HueTag hue="periwinkle" size="sm">Ingress</HueTag></TableCell>
-            <TableCell align="right" className="font-glaze-mono">38%</TableCell>
-            <TableCell align="right" className="font-glaze-mono">12.4 GB</TableCell>
+            <TableCell className="text-right font-glaze-mono">38%</TableCell>
+            <TableCell className="text-right font-glaze-mono">12.4 GB</TableCell>
           </TableRow>
           <TableRow>
             <TableCell className="font-bold">k8s-sh-02</TableCell>
             <TableCell><HueTag hue="mint" size="sm">Postgres</HueTag></TableCell>
-            <TableCell align="right" className="font-glaze-mono">64%</TableCell>
-            <TableCell align="right" className="font-glaze-mono">48.2 GB</TableCell>
+            <TableCell className="text-right font-glaze-mono">64%</TableCell>
+            <TableCell className="text-right font-glaze-mono">48.2 GB</TableCell>
           </TableRow>
-          <TableRow selected>
+          <TableRow data-state="selected">
             <TableCell className="font-bold">k8s-sg-01</TableCell>
             <TableCell><HueTag hue="aqua" size="sm">Worker</HueTag></TableCell>
-            <TableCell align="right" className="font-glaze-mono">72%</TableCell>
-            <TableCell align="right" className="font-glaze-mono">29.8 GB</TableCell>
+            <TableCell className="text-right font-glaze-mono">72%</TableCell>
+            <TableCell className="text-right font-glaze-mono">29.8 GB</TableCell>
           </TableRow>
         </TableBody>
       </Table>
@@ -171,40 +190,73 @@ function TableDensityDemo() {
   )
 }
 
+const TABLE_DEMO_SHOWCASE_COLUMNS = [
+  createDataTableExpandColumn<TableDemoRow>(),
+  createDataTableSelectColumn<TableDemoRow>(),
+  ...TABLE_DEMO_COLUMNS,
+]
+
 function DataTableShowcaseDemo() {
+  const [density, setDensity] = React.useState<TableDensity>('comfortable')
+  const table = useDataTable({
+    data: TABLE_DEMO_DATA,
+    columns: TABLE_DEMO_SHOWCASE_COLUMNS,
+    getRowId: (r) => r.id,
+    getRowCanExpand: () => true,
+    initialState: { pagination: { pageIndex: 0, pageSize: 4 } },
+  })
+
   return (
-    <div className="w-full">
-      <DataTable
-        embedded
-        data={TABLE_DEMO_DATA}
-        columns={TABLE_DEMO_COLUMNS}
-        getRowId={(r) => r.id}
-        searchPlaceholder="搜索服务或区域…"
-        enableRowSelection
-        enableColumnVisibility
-        enableDensityToggle
-        defaultPageSize={4}
-        pageSizeOptions={[4, 6]}
-        facetFilter={{
-          columnId: 'status',
-          options: [
+    <div className="flex w-full flex-col gap-4">
+      <DataTableToolbar>
+        <DataTableSearch table={table} placeholder="搜索服务或区域…" />
+        <DataTableFacetFilter
+          table={table}
+          columnId="status"
+          options={[
             { value: 'normal', label: '运行中' },
             { value: 'info', label: '灰度中' },
             { value: 'warning', label: '高负载' },
-          ],
-        }}
+          ]}
+        />
+        <DataTableResetFilters table={table} />
+        <div className="ml-auto flex items-center gap-2">
+          <DataTableDensityToggle value={density} onValueChange={setDensity} />
+          <DataTableColumnToggle table={table} />
+        </div>
+      </DataTableToolbar>
+      <DataTableSelectionBar table={table}>
+        <Button size="sm" variant="primary" onClick={() => table.setRowSelection({})}>
+          巡检
+        </Button>
+      </DataTableSelectionBar>
+      <DataTable
+        table={table}
+        density={density}
         renderSubComponent={(row) => (
           <div className="text-[12.5px] leading-relaxed text-glaze-n700">
             <strong className="text-glaze-n900">运行备注：</strong>
             {row.original.notes}
           </div>
         )}
-        bulkActions={(rows, clear) => (
-          <Button size="sm" variant="primary" onClick={clear}>
-            巡检
-          </Button>
-        )}
       />
+      <DataTablePagination table={table} pageSizeOptions={[4, 6]} />
+    </div>
+  )
+}
+
+const TABLE_DEMO_COMPACT_DATA = TABLE_DEMO_DATA.slice(0, 4)
+
+function DataTableCompactDemo() {
+  const table = useDataTable({
+    data: TABLE_DEMO_COMPACT_DATA,
+    columns: TABLE_DEMO_COLUMNS,
+    getRowId: (r) => r.id,
+    manualPagination: true,
+  })
+  return (
+    <div className="w-full">
+      <DataTable table={table} density="compact" striped />
     </div>
   )
 }
@@ -223,7 +275,7 @@ function SidebarHeroDemo() {
 
   return (
     <div className="h-112 w-full">
-      <SidebarProvider contained sidebarWidth="236px" sidebarWidthIcon="68px">
+      <SidebarProvider contained className="[--sidebar-width-icon:68px] [--sidebar-width:236px]">
         <Sidebar>
           <SidebarHeader>
             <div className="flex items-center gap-2.5 rounded-[16px] bg-glaze-n25 px-2.5 py-2">
@@ -247,66 +299,52 @@ function SidebarHeroDemo() {
                   <SidebarMenuItem>
                     <SidebarMenuButton
                       isActive={active === 'overview'}
-                      icon={<House size={16} weight={active === 'overview' ? 'fill' : 'duotone'} />}
+                      tooltip="总览"
                       onClick={() => setActive('overview')}
                     >
-                      总览
+                      <House size={16} weight={active === 'overview' ? 'fill' : 'duotone'} />
+                      <span>总览</span>
                     </SidebarMenuButton>
                   </SidebarMenuItem>
                   <SidebarMenuItem>
                     <SidebarMenuButton
                       isActive={active === 'inbox'}
-                      icon={<Tray size={16} weight={active === 'inbox' ? 'fill' : 'duotone'} />}
-                      trailing={<CountBadge count={4} hue="coral" />}
+                      tooltip="收件箱"
                       onClick={() => setActive('inbox')}
                     >
-                      收件箱
+                      <Tray size={16} weight={active === 'inbox' ? 'fill' : 'duotone'} />
+                      <span>收件箱</span>
+                      <SidebarMenuBadge>
+                        <CountBadge count={4} hue="coral" />
+                      </SidebarMenuBadge>
                     </SidebarMenuButton>
                   </SidebarMenuItem>
                   <SidebarMenuItem>
-                    <SidebarMenuCollapsible
-                      icon={<ChartLineUp size={16} weight="duotone" />}
-                      label="数据中心"
-                      open={analyticsOpen}
-                      onOpenChange={setAnalyticsOpen}
-                      hasActiveChild={active.startsWith('analytics/')}
-                      flyoutContent={
-                        <>
-                          <SidebarMenuButton
-                            forceExpanded
-                            size="sm"
-                            isActive={active === 'analytics/traffic'}
-                            onClick={() => setActive('analytics/traffic')}
-                          >
-                            实时流量
-                          </SidebarMenuButton>
-                          <SidebarMenuButton
-                            forceExpanded
-                            size="sm"
-                            isActive={active === 'analytics/funnel'}
-                            onClick={() => setActive('analytics/funnel')}
-                          >
-                            转化漏斗
-                          </SidebarMenuButton>
-                        </>
-                      }
-                    >
-                      <SidebarMenuSubItem>
-                        <SidebarMenuSubButton
-                          isActive={active === 'analytics/traffic'}
-                          onClick={() => setActive('analytics/traffic')}
-                        >
-                          实时流量
-                        </SidebarMenuSubButton>
-                      </SidebarMenuSubItem>
-                      <SidebarMenuSubItem>
-                        <SidebarMenuSubButton
-                          isActive={active === 'analytics/funnel'}
-                          onClick={() => setActive('analytics/funnel')}
-                        >
-                          转化漏斗
-                        </SidebarMenuSubButton>
-                      </SidebarMenuSubItem>
+                    <SidebarMenuCollapsible open={analyticsOpen} onOpenChange={setAnalyticsOpen}>
+                      <SidebarMenuCollapsibleTrigger isActive={active.startsWith('analytics/')}>
+                        <ChartLineUp size={16} weight="duotone" />
+                        <span>数据中心</span>
+                      </SidebarMenuCollapsibleTrigger>
+                      <SidebarMenuCollapsibleContent>
+                        <SidebarMenuSub>
+                          <SidebarMenuSubItem>
+                            <SidebarMenuSubButton
+                              isActive={active === 'analytics/traffic'}
+                              onClick={() => setActive('analytics/traffic')}
+                            >
+                              实时流量
+                            </SidebarMenuSubButton>
+                          </SidebarMenuSubItem>
+                          <SidebarMenuSubItem>
+                            <SidebarMenuSubButton
+                              isActive={active === 'analytics/funnel'}
+                              onClick={() => setActive('analytics/funnel')}
+                            >
+                              转化漏斗
+                            </SidebarMenuSubButton>
+                          </SidebarMenuSubItem>
+                        </SidebarMenuSub>
+                      </SidebarMenuCollapsibleContent>
                     </SidebarMenuCollapsible>
                   </SidebarMenuItem>
                 </SidebarMenu>
@@ -316,7 +354,7 @@ function SidebarHeroDemo() {
 
           <SidebarFooter>
             <div className="flex items-center gap-2.5 px-1.5 py-1">
-              <Avatar fallback="林" hue="sky" size="sm" />
+              <Avatar hue="sky" size="sm"><AvatarFallback>林</AvatarFallback></Avatar>
               <div className="min-w-0 flex-1 overflow-hidden group-data-[state=collapsed]/sidebar:hidden">
                 <div className="truncate text-[12.5px] font-bold text-glaze-n900">林一</div>
                 <div className="truncate text-[11px] text-glaze-n600">管理员</div>
@@ -374,7 +412,11 @@ function SidebarVariantsDemo() {
       </div>
 
       <div className="h-84 w-full">
-        <SidebarProvider contained variant={variant} sidebarWidth="216px" sidebarWidthIcon="68px">
+        <SidebarProvider
+          contained
+          variant={variant}
+          className="[--sidebar-width-icon:68px] [--sidebar-width:216px]"
+        >
           <Sidebar collapsible={collapsible}>
             <SidebarContent className="pt-3">
               <SidebarGroup>
@@ -384,28 +426,31 @@ function SidebarVariantsDemo() {
                     <SidebarMenuItem>
                       <SidebarMenuButton
                         isActive={active === 'projects'}
-                        icon={<FolderSimple size={16} weight="duotone" />}
+                        tooltip="项目空间"
                         onClick={() => setActive('projects')}
                       >
-                        项目空间
+                        <FolderSimple size={16} weight="duotone" />
+                        <span>项目空间</span>
                       </SidebarMenuButton>
                     </SidebarMenuItem>
                     <SidebarMenuItem>
                       <SidebarMenuButton
                         isActive={active === 'security'}
-                        icon={<ShieldCheck size={16} weight="duotone" />}
+                        tooltip="访问控制"
                         onClick={() => setActive('security')}
                       >
-                        访问控制
+                        <ShieldCheck size={16} weight="duotone" />
+                        <span>访问控制</span>
                       </SidebarMenuButton>
                     </SidebarMenuItem>
                     <SidebarMenuItem>
                       <SidebarMenuButton
                         isActive={active === 'settings'}
-                        icon={<GearSix size={16} weight="duotone" />}
+                        tooltip="系统设置"
                         onClick={() => setActive('settings')}
                       >
-                        系统设置
+                        <GearSix size={16} weight="duotone" />
+                        <span>系统设置</span>
                       </SidebarMenuButton>
                     </SidebarMenuItem>
                   </SidebarMenu>
@@ -481,19 +526,50 @@ function AccordionControlledDemo() {
         </Button>
       </div>
       <Accordion multiple value={openItems} onValueChange={(val) => setOpenItems(val as string[])}>
-        <AccordionItem value="network" title="网络与边缘加速" subtitle="Anycast BGP · TLS 1.3">
-          全球 42 个边缘接入点自动开启 HTTP/3 QUIC 加速与智能健康探测。
+        <AccordionItem value="network">
+          <AccordionTrigger>
+            <span className="flex min-w-0 flex-col">
+              网络与边缘加速
+              <span className="text-[12px] font-normal text-glaze-n600">Anycast BGP · TLS 1.3</span>
+            </span>
+          </AccordionTrigger>
+          <AccordionContent>
+            全球 42 个边缘接入点自动开启 HTTP/3 QUIC 加速与智能健康探测。
+          </AccordionContent>
         </AccordionItem>
-        <AccordionItem value="storage" title="持久化快照策略" subtitle="每 6 小时增量归档">
-          异地双活冷备份，最快 30 秒完成卷级恢复。
+        <AccordionItem value="storage">
+          <AccordionTrigger>
+            <span className="flex min-w-0 flex-col">
+              持久化快照策略
+              <span className="text-[12px] font-normal text-glaze-n600">每 6 小时增量归档</span>
+            </span>
+          </AccordionTrigger>
+          <AccordionContent>
+            异地双活冷备份，最快 30 秒完成卷级恢复。
+          </AccordionContent>
         </AccordionItem>
-        <AccordionItem value="security" title="零信任访问控制" subtitle="mTLS 双向证书校验">
-          内部东西向微服务流量默认加密并按最小权限签发短期令牌。
+        <AccordionItem value="security">
+          <AccordionTrigger>
+            <span className="flex min-w-0 flex-col">
+              零信任访问控制
+              <span className="text-[12px] font-normal text-glaze-n600">mTLS 双向证书校验</span>
+            </span>
+          </AccordionTrigger>
+          <AccordionContent>
+            内部东西向微服务流量默认加密并按最小权限签发短期令牌。
+          </AccordionContent>
         </AccordionItem>
       </Accordion>
     </div>
   )
 }
+
+const FONT_SIZES = [
+  { value: '12', label: '12 px' },
+  { value: '14', label: '14 px' },
+  { value: '16', label: '16 px' },
+  { value: '20', label: '20 px' },
+]
 
 function ToolbarRichDemo() {
   const [formats, setFormats] = React.useState<string[]>(['bold'])
@@ -503,43 +579,43 @@ function ToolbarRichDemo() {
   return (
     <div className="flex flex-col items-center gap-3">
       <Toolbar className="flex-wrap">
-        <ToggleGroup multiple value={formats} onValueChange={setFormats} className="bg-transparent p-0">
-          <Toggle value="bold" size="sm" aria-label="加粗">
+        <ToggleGroup size="sm" multiple value={formats} onValueChange={setFormats} className="bg-transparent p-0">
+          <ToggleGroupItem value="bold" aria-label="加粗">
             <TextB size={15} weight="bold" />
-          </Toggle>
-          <Toggle value="italic" size="sm" aria-label="斜体">
+          </ToggleGroupItem>
+          <ToggleGroupItem value="italic" aria-label="斜体">
             <TextItalic size={15} weight="bold" />
-          </Toggle>
-          <Toggle value="underline" size="sm" aria-label="下划线">
+          </ToggleGroupItem>
+          <ToggleGroupItem value="underline" aria-label="下划线">
             <TextUnderline size={15} weight="bold" />
-          </Toggle>
+          </ToggleGroupItem>
         </ToggleGroup>
         <ToolbarSeparator />
-        <ToggleGroup value={align} onValueChange={setAlign} className="bg-transparent p-0">
-          <Toggle value="left" size="sm" aria-label="左对齐">
+        <ToggleGroup size="sm" value={align} onValueChange={setAlign} className="bg-transparent p-0">
+          <ToggleGroupItem value="left" aria-label="左对齐">
             <TextAlignLeft size={15} />
-          </Toggle>
-          <Toggle value="center" size="sm" aria-label="居中">
+          </ToggleGroupItem>
+          <ToggleGroupItem value="center" aria-label="居中">
             <TextAlignCenter size={15} />
-          </Toggle>
-          <Toggle value="right" size="sm" aria-label="右对齐">
+          </ToggleGroupItem>
+          <ToggleGroupItem value="right" aria-label="右对齐">
             <TextAlignRight size={15} />
-          </Toggle>
+          </ToggleGroupItem>
         </ToggleGroup>
         <ToolbarSeparator />
         <div className="w-24">
-          <Select
-            size="sm"
-            surface="white"
-            value={fontSize}
-            onValueChange={setFontSize}
-            options={[
-              { value: '12', label: '12 px' },
-              { value: '14', label: '14 px' },
-              { value: '16', label: '16 px' },
-              { value: '20', label: '20 px' },
-            ]}
-          />
+          <Select items={FONT_SIZES} value={fontSize} onValueChange={(v) => v && setFontSize(v)}>
+            <SelectTrigger size="sm" surface="white">
+              <SelectValue />
+            </SelectTrigger>
+            <SelectContent>
+              {FONT_SIZES.map((o) => (
+                <SelectItem key={o.value} value={o.value}>
+                  {o.label}
+                </SelectItem>
+              ))}
+            </SelectContent>
+          </Select>
         </div>
       </Toolbar>
     </div>
@@ -556,7 +632,13 @@ function DirectionHeroDemo() {
       </label>
       <DirectionProvider direction={rtl ? 'rtl' : 'ltr'}>
         <div dir={rtl ? 'rtl' : 'ltr'} className="rounded-[18px] bg-glaze-n25 p-4">
-          <Slider defaultValue={62} label="音量" unit="%" />
+          <Slider defaultValue={62}>
+            <div className="flex items-center justify-between">
+              <SliderLabel>音量</SliderLabel>
+              <SliderValue>{([value]) => `${value}%`}</SliderValue>
+            </div>
+            <SliderControl />
+          </Slider>
         </div>
       </DirectionProvider>
     </div>
@@ -581,7 +663,10 @@ function DirectionMultiComponentsDemo() {
             </TabsList>
           </Tabs>
           <Input surface="white" placeholder="ابحث عن المكونات..." />
-          <Progress value={74} label="نسبة الإنجاز" showValue hue="aqua" />
+          <Progress value={74} hue="aqua">
+            <ProgressLabel>نسبة الإنجاز</ProgressLabel>
+            <ProgressValue />
+          </Progress>
         </div>
       </DirectionProvider>
     </div>
@@ -758,28 +843,43 @@ export function Example() {
       render: () => (
         <div className="w-full max-w-md">
           <Accordion defaultValue={['a']}>
-            <AccordionItem value="a" title="怎么申请发票？">
-              付款后在「订单详情」里申请，电子发票 1 个工作日内发到邮箱。
+            <AccordionItem value="a">
+              <AccordionTrigger>怎么申请发票？</AccordionTrigger>
+              <AccordionContent>
+                付款后在「订单详情」里申请，电子发票 1 个工作日内发到邮箱。
+              </AccordionContent>
             </AccordionItem>
-            <AccordionItem value="b" title="可以用哪些方式付款？">
-              支付宝、微信支付和银行卡。企业客户可以对公转账。
+            <AccordionItem value="b">
+              <AccordionTrigger>可以用哪些方式付款？</AccordionTrigger>
+              <AccordionContent>
+                支付宝、微信支付和银行卡。企业客户可以对公转账。
+              </AccordionContent>
             </AccordionItem>
-            <AccordionItem value="c" title="订阅可以随时取消吗？">
-              可以。取消后当前计费周期内仍可使用，到期不再续费。
+            <AccordionItem value="c">
+              <AccordionTrigger>订阅可以随时取消吗？</AccordionTrigger>
+              <AccordionContent>
+                可以。取消后当前计费周期内仍可使用，到期不再续费。
+              </AccordionContent>
             </AccordionItem>
           </Accordion>
         </div>
       ),
-      code: `import { Accordion, AccordionItem } from '@/components/ui/accordion'
+      code: `import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '@/components/ui/accordion'
 
 export function Example() {
   return (
     <Accordion defaultValue={['a']}>
-      <AccordionItem value="a" title="怎么申请发票？">
-        付款后在「订单详情」里申请，电子发票 1 个工作日内发到邮箱。
+      <AccordionItem value="a">
+        <AccordionTrigger>怎么申请发票？</AccordionTrigger>
+        <AccordionContent>
+          付款后在「订单详情」里申请，电子发票 1 个工作日内发到邮箱。
+        </AccordionContent>
       </AccordionItem>
-      <AccordionItem value="b" title="可以用哪些方式付款？">
-        支付宝、微信支付和银行卡。企业客户可以对公转账。
+      <AccordionItem value="b">
+        <AccordionTrigger>可以用哪些方式付款？</AccordionTrigger>
+        <AccordionContent>
+          支付宝、微信支付和银行卡。企业客户可以对公转账。
+        </AccordionContent>
       </AccordionItem>
     </Accordion>
   )
@@ -791,7 +891,7 @@ export function Example() {
         title: '多项展开',
         render: () => <AccordionControlledDemo />,
         code: `import * as React from 'react'
-import { Accordion, AccordionItem } from '@/components/ui/accordion'
+import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '@/components/ui/accordion'
 import { Button } from '@/components/ui/button'
 
 export function Example() {
@@ -802,11 +902,27 @@ export function Example() {
         全部展开
       </Button>
       <Accordion multiple value={openItems} onValueChange={(v) => setOpenItems(v as string[])}>
-        <AccordionItem value="network" title="网络与边缘加速" subtitle="Anycast BGP · TLS 1.3">
-          全球 42 个边缘接入点自动开启 HTTP/3 加速。
+        <AccordionItem value="network">
+          <AccordionTrigger>
+            <span className="flex min-w-0 flex-col">
+              网络与边缘加速
+              <span className="text-[12px] font-normal text-glaze-n600">Anycast BGP · TLS 1.3</span>
+            </span>
+          </AccordionTrigger>
+          <AccordionContent>
+            全球 42 个边缘接入点自动开启 HTTP/3 加速。
+          </AccordionContent>
         </AccordionItem>
-        <AccordionItem value="storage" title="持久化快照策略" subtitle="每 6 小时增量归档">
-          异地双活冷备份，秒级恢复。
+        <AccordionItem value="storage">
+          <AccordionTrigger>
+            <span className="flex min-w-0 flex-col">
+              持久化快照策略
+              <span className="text-[12px] font-normal text-glaze-n600">每 6 小时增量归档</span>
+            </span>
+          </AccordionTrigger>
+          <AccordionContent>
+            异地双活冷备份，秒级恢复。
+          </AccordionContent>
         </AccordionItem>
       </Accordion>
     </div>
@@ -819,37 +935,53 @@ export function Example() {
         render: () => (
           <div className="w-full max-w-md">
             <Accordion defaultValue={['node-1']}>
-              <AccordionItem
-                value="node-1"
-                title="华东主集群 · cn-sh-01"
-                subtitle="14 节点在线 · 延迟 11ms"
-              >
-                <div className="flex flex-wrap items-center justify-between gap-2 pt-1">
-                  <StatusPill status="normal" label="健康检查通过" size="sm" />
-                  <HueTag hue="sky" size="xs">Kubernetes 1.31</HueTag>
-                </div>
+              <AccordionItem value="node-1">
+                <AccordionTrigger>
+                  <span className="flex min-w-0 flex-col">
+                    华东主集群 · cn-sh-01
+                    <span className="text-[12px] font-normal text-glaze-n600">14 节点在线 · 延迟 11ms</span>
+                  </span>
+                </AccordionTrigger>
+                <AccordionContent>
+                  <div className="flex flex-wrap items-center justify-between gap-2 pt-1">
+                    <StatusPill status="normal" size="sm">健康检查通过</StatusPill>
+                    <HueTag hue="sky" size="xs">Kubernetes 1.31</HueTag>
+                  </div>
+                </AccordionContent>
               </AccordionItem>
-              <AccordionItem
-                value="node-2"
-                title="亚太边缘集群 · ap-sg-02"
-                subtitle="6 节点在线 · 磁盘水位 84%"
-              >
-                <div className="flex flex-wrap items-center justify-between gap-2 pt-1">
-                  <StatusPill status="warning" label="建议扩容存储卷" size="sm" />
-                  <HueTag hue="peach" size="xs">自动伸缩开启</HueTag>
-                </div>
+              <AccordionItem value="node-2">
+                <AccordionTrigger>
+                  <span className="flex min-w-0 flex-col">
+                    亚太边缘集群 · ap-sg-02
+                    <span className="text-[12px] font-normal text-glaze-n600">6 节点在线 · 磁盘水位 84%</span>
+                  </span>
+                </AccordionTrigger>
+                <AccordionContent>
+                  <div className="flex flex-wrap items-center justify-between gap-2 pt-1">
+                    <StatusPill status="warning" size="sm">建议扩容存储卷</StatusPill>
+                    <HueTag hue="peach" size="xs">自动伸缩开启</HueTag>
+                  </div>
+                </AccordionContent>
               </AccordionItem>
             </Accordion>
           </div>
         ),
-        code: `import { Accordion, AccordionItem } from '@/components/ui/accordion'
+        code: `import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '@/components/ui/accordion'
 import { StatusPill } from '@/components/ui/status-pill'
 
 export function Example() {
   return (
     <Accordion defaultValue={['node-1']}>
-      <AccordionItem value="node-1" title="华东主集群" subtitle="14 节点在线 · 延迟 11ms">
-        <StatusPill status="normal" label="健康检查通过" size="sm" />
+      <AccordionItem value="node-1">
+        <AccordionTrigger>
+          <span className="flex min-w-0 flex-col">
+            华东主集群
+            <span className="text-[12px] font-normal text-glaze-n600">14 节点在线 · 延迟 11ms</span>
+          </span>
+        </AccordionTrigger>
+        <AccordionContent>
+          <StatusPill status="normal" size="sm">健康检查通过</StatusPill>
+        </AccordionContent>
       </AccordionItem>
     </Accordion>
   )
@@ -862,24 +994,36 @@ export function Example() {
     hero: {
       render: () => (
         <div className="w-full max-w-md">
-          <Collapsible
-            title="路由规则"
-            badge={<HueTag hue="periwinkle" size="xs">3 条生效</HueTag>}
-            defaultOpen
-          >
-            <p className="m-0">
-              /static/* 缓存 30 天，/api/* 不缓存，其余路径回源。
-            </p>
+          <Collapsible defaultOpen>
+            <CollapsibleTrigger>
+              <span className="flex items-center gap-2">
+                路由规则
+                <HueTag hue="periwinkle" size="xs">3 条生效</HueTag>
+              </span>
+            </CollapsibleTrigger>
+            <CollapsibleContent>
+              <p className="m-0">
+                /static/* 缓存 30 天，/api/* 不缓存，其余路径回源。
+              </p>
+            </CollapsibleContent>
           </Collapsible>
         </div>
       ),
-      code: `import { Collapsible } from '@/components/ui/collapsible'
+      code: `import { Collapsible, CollapsibleContent, CollapsibleTrigger } from '@/components/ui/collapsible'
 import { HueTag } from '@/components/ui/hue-tag'
 
 export function Example() {
   return (
-    <Collapsible title="路由规则" badge={<HueTag hue="periwinkle" size="xs">3 条生效</HueTag>} defaultOpen>
-      <p>/static/* 缓存 30 天，/api/* 不缓存，其余路径回源。</p>
+    <Collapsible defaultOpen>
+      <CollapsibleTrigger>
+        <span className="flex items-center gap-2">
+          路由规则
+          <HueTag hue="periwinkle" size="xs">3 条生效</HueTag>
+        </span>
+      </CollapsibleTrigger>
+      <CollapsibleContent>
+        <p>/static/* 缓存 30 天，/api/* 不缓存，其余路径回源。</p>
+      </CollapsibleContent>
     </Collapsible>
   )
 }`,
@@ -890,29 +1034,56 @@ export function Example() {
         title: '多个面板',
         render: () => (
           <div className="flex w-full max-w-md flex-col gap-2.5">
-            <Collapsible title="环境变量清单" badge={<CountBadge count={4} hue="sky" />}>
-              <div className="flex flex-col gap-1 font-glaze-mono text-[12px]">
-                <span>API_BASE_URL=https://api.example.com</span>
-                <span>NODE_ENV=production</span>
-                <span>EDGE_CACHE_TTL=3600</span>
-              </div>
+            <Collapsible>
+              <CollapsibleTrigger>
+                <span className="flex items-center gap-2">
+                  环境变量清单
+                  <CountBadge count={4} hue="sky" />
+                </span>
+              </CollapsibleTrigger>
+              <CollapsibleContent>
+                <div className="flex flex-col gap-1 font-glaze-mono text-[12px]">
+                  <span>API_BASE_URL=https://api.example.com</span>
+                  <span>NODE_ENV=production</span>
+                  <span>EDGE_CACHE_TTL=3600</span>
+                </div>
+              </CollapsibleContent>
             </Collapsible>
-            <Collapsible title="构建产物校验和" badge={<StatusPill status="normal" size="sm" label="已验证" />}>
-              <p className="m-0 font-glaze-mono text-[12px]">sha256: 9f86d081884c7d659a2feaa0c55ad015</p>
+            <Collapsible>
+              <CollapsibleTrigger>
+                <span className="flex items-center gap-2">
+                  构建产物校验和
+                  <StatusPill status="normal" size="sm">已验证</StatusPill>
+                </span>
+              </CollapsibleTrigger>
+              <CollapsibleContent>
+                <p className="m-0 font-glaze-mono text-[12px]">sha256: 9f86d081884c7d659a2feaa0c55ad015</p>
+              </CollapsibleContent>
             </Collapsible>
           </div>
         ),
-        code: `import { Collapsible } from '@/components/ui/collapsible'
+        code: `import { Collapsible, CollapsibleContent, CollapsibleTrigger } from '@/components/ui/collapsible'
 import { CountBadge } from '@/components/ui/count-badge'
 
 export function Example() {
   return (
     <div className="flex flex-col gap-2.5">
-      <Collapsible title="环境变量清单" badge={<CountBadge count={4} hue="sky" />}>
-        <code>NODE_ENV=production</code>
+      <Collapsible>
+        <CollapsibleTrigger>
+          <span className="flex items-center gap-2">
+            环境变量清单
+            <CountBadge count={4} hue="sky" />
+          </span>
+        </CollapsibleTrigger>
+        <CollapsibleContent>
+          <code>NODE_ENV=production</code>
+        </CollapsibleContent>
       </Collapsible>
-      <Collapsible title="构建产物校验和">
-        <code>sha256: 9f86d081...</code>
+      <Collapsible>
+        <CollapsibleTrigger>构建产物校验和</CollapsibleTrigger>
+        <CollapsibleContent>
+          <code>sha256: 9f86d081...</code>
+        </CollapsibleContent>
       </Collapsible>
     </div>
   )
@@ -923,28 +1094,41 @@ export function Example() {
         title: '收起代码',
         render: () => (
           <div className="w-full max-w-md">
-            <Collapsible
-              title="tsconfig.json"
-              badge={<HueTag hue="sky" size="xs">JSON</HueTag>}
-            >
-              <pre className="m-0 overflow-x-auto rounded-[12px] glaze-on-dark bg-glaze-ink p-3 font-glaze-mono text-[11px] text-glaze-n100">
+            <Collapsible>
+              <CollapsibleTrigger>
+                <span className="flex items-center gap-2">
+                  tsconfig.json
+                  <HueTag hue="sky" size="xs">JSON</HueTag>
+                </span>
+              </CollapsibleTrigger>
+              <CollapsibleContent>
+                <pre className="m-0 overflow-x-auto rounded-[12px] glaze-on-dark bg-glaze-ink p-3 font-glaze-mono text-[11px] text-glaze-n100">
 {`{
   "compilerOptions": {
     "target": "ES2022",
     "strict": true
   }
 }`}
-              </pre>
+                </pre>
+              </CollapsibleContent>
             </Collapsible>
           </div>
         ),
-        code: `import { Collapsible } from '@/components/ui/collapsible'
+        code: `import { Collapsible, CollapsibleContent, CollapsibleTrigger } from '@/components/ui/collapsible'
 import { HueTag } from '@/components/ui/hue-tag'
 
 export function Example() {
   return (
-    <Collapsible title="tsconfig.json" badge={<HueTag hue="sky" size="xs">JSON</HueTag>}>
-      <pre className="rounded-[12px] glaze-on-dark bg-glaze-ink p-3 text-[11px] text-white">{'{ "compilerOptions": { "strict": true } }'}</pre>
+    <Collapsible>
+      <CollapsibleTrigger>
+        <span className="flex items-center gap-2">
+          tsconfig.json
+          <HueTag hue="sky" size="xs">JSON</HueTag>
+        </span>
+      </CollapsibleTrigger>
+      <CollapsibleContent>
+        <pre className="rounded-[12px] glaze-on-dark bg-glaze-ink p-3 text-[11px] text-glaze-n0">{'{ "compilerOptions": { "strict": true } }'}</pre>
+      </CollapsibleContent>
     </Collapsible>
   )
 }`,
@@ -989,28 +1173,35 @@ export function Example() {
         render: () => <ToolbarRichDemo />,
         code: `import * as React from 'react'
 import { TextAlignLeft, TextAlignCenter, TextB, TextItalic } from '@phosphor-icons/react'
-import { Select } from '@/components/ui/select'
-import { Toggle } from '@/components/ui/toggle'
-import { ToggleGroup } from '@/components/ui/toggle-group'
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select'
+import { ToggleGroup, ToggleGroupItem } from '@/components/ui/toggle-group'
 import { Toolbar, ToolbarSeparator } from '@/components/ui/toolbar'
+
+const FONT_SIZES = [
+  { value: '14', label: '14 px' },
+  { value: '16', label: '16 px' },
+]
 
 export function Example() {
   const [formats, setFormats] = React.useState(['bold'])
   const [fontSize, setFontSize] = React.useState('14')
   return (
     <Toolbar>
-      <ToggleGroup multiple value={formats} onValueChange={setFormats} className="bg-transparent p-0">
-        <Toggle value="bold" size="sm"><TextB size={15} /></Toggle>
-        <Toggle value="italic" size="sm"><TextItalic size={15} /></Toggle>
+      <ToggleGroup size="sm" multiple value={formats} onValueChange={setFormats} className="bg-transparent p-0">
+        <ToggleGroupItem value="bold" aria-label="加粗"><TextB size={15} /></ToggleGroupItem>
+        <ToggleGroupItem value="italic" aria-label="斜体"><TextItalic size={15} /></ToggleGroupItem>
       </ToggleGroup>
       <ToolbarSeparator />
-      <Select
-        size="sm"
-        surface="white"
-        value={fontSize}
-        onValueChange={setFontSize}
-        options={[{ value: '14', label: '14 px' }, { value: '16', label: '16 px' }]}
-      />
+      <Select items={FONT_SIZES} value={fontSize} onValueChange={(v) => v && setFontSize(v)}>
+        <SelectTrigger size="sm" surface="white" className="w-24">
+          <SelectValue />
+        </SelectTrigger>
+        <SelectContent>
+          {FONT_SIZES.map((o) => (
+            <SelectItem key={o.value} value={o.value}>{o.label}</SelectItem>
+          ))}
+        </SelectContent>
+      </Select>
     </Toolbar>
   )
 }`,
@@ -1086,7 +1277,7 @@ export function Example() {
       {
         id: 'horizontal-gallery',
         title: '横向滚动',
-        description: '内层设 w-max，内容超宽时横向滚动。',
+        description: '内层设 w-max，children 里加横向 ScrollBar。',
         render: () => (
           <ScrollArea className="w-full max-w-lg rounded-[18px] bg-glaze-n25 p-4">
             <div className="flex w-max gap-3 pb-1">
@@ -1100,10 +1291,11 @@ export function Example() {
                 </div>
               ))}
             </div>
+            <ScrollBar orientation="horizontal" />
           </ScrollArea>
         ),
         code: `import { HueTag } from '@/components/ui/hue-tag'
-import { ScrollArea } from '@/components/ui/scroll-area'
+import { ScrollArea, ScrollBar } from '@/components/ui/scroll-area'
 
 export function Example() {
   return (
@@ -1115,6 +1307,7 @@ export function Example() {
           </div>
         ))}
       </div>
+      <ScrollBar orientation="horizontal" />
     </ScrollArea>
   )
 }`,
@@ -1265,17 +1458,26 @@ export function Example() {
       render: () => <DirectionHeroDemo />,
       code: `import * as React from 'react'
 import { DirectionProvider } from '@/components/ui/direction-provider'
-import { Slider } from '@/components/ui/slider'
+import { Slider, SliderControl, SliderLabel, SliderValue } from '@/components/ui/slider'
 import { Switch } from '@/components/ui/switch'
 
 export function Example() {
   const [rtl, setRtl] = React.useState(false)
   return (
     <div className="flex flex-col gap-4">
-      <Switch checked={rtl} onCheckedChange={setRtl} />
+      <label className="flex items-center gap-2.5 text-[14px] font-medium">
+        <Switch checked={rtl} onCheckedChange={setRtl} />
+        从右到左
+      </label>
       <DirectionProvider direction={rtl ? 'rtl' : 'ltr'}>
         <div dir={rtl ? 'rtl' : 'ltr'}>
-          <Slider defaultValue={62} label="音量" unit="%" />
+          <Slider defaultValue={62}>
+            <div className="flex items-center justify-between">
+              <SliderLabel>音量</SliderLabel>
+              <SliderValue>{([value]) => \`\${value}%\`}</SliderValue>
+            </div>
+            <SliderControl />
+          </Slider>
         </div>
       </DirectionProvider>
     </div>
@@ -1290,7 +1492,7 @@ export function Example() {
         render: () => <DirectionMultiComponentsDemo />,
         code: `import { DirectionProvider } from '@/components/ui/direction-provider'
 import { Input } from '@/components/ui/input'
-import { Progress } from '@/components/ui/progress'
+import { Progress, ProgressValue } from '@/components/ui/progress'
 import { Tabs, TabsList, TabsTrigger } from '@/components/ui/tabs'
 
 export function Example() {
@@ -1304,7 +1506,9 @@ export function Example() {
           </TabsList>
         </Tabs>
         <Input placeholder="ابحث..." />
-        <Progress value={74} showValue hue="aqua" />
+        <Progress value={74} hue="aqua">
+          <ProgressValue />
+        </Progress>
       </div>
     </DirectionProvider>
   )
@@ -1319,28 +1523,52 @@ export function Example() {
             <DirectionProvider direction="ltr">
               <div dir="ltr" className="flex flex-col gap-3 rounded-[18px] bg-glaze-n25 p-4">
                 <span className="text-[12px] font-bold text-glaze-n600">从左到右</span>
-                <Slider defaultValue={70} label="进度" unit="%" hue="sky" />
+                <Slider defaultValue={70} hue="sky">
+                  <div className="flex items-center justify-between">
+                    <SliderLabel>进度</SliderLabel>
+                    <SliderValue>{([value]) => `${value}%`}</SliderValue>
+                  </div>
+                  <SliderControl />
+                </Slider>
               </div>
             </DirectionProvider>
             <DirectionProvider direction="rtl">
               <div dir="rtl" className="flex flex-col gap-3 rounded-[18px] bg-glaze-n25 p-4">
                 <span className="text-[12px] font-bold text-glaze-n600">从右到左</span>
-                <Slider defaultValue={70} label="التقدم" unit="%" hue="periwinkle" />
+                <Slider defaultValue={70} hue="periwinkle">
+                  <div className="flex items-center justify-between">
+                    <SliderLabel>التقدم</SliderLabel>
+                    <SliderValue>{([value]) => `${value}%`}</SliderValue>
+                  </div>
+                  <SliderControl />
+                </Slider>
               </div>
             </DirectionProvider>
           </div>
         ),
         code: `import { DirectionProvider } from '@/components/ui/direction-provider'
-import { Slider } from '@/components/ui/slider'
+import { Slider, SliderControl, SliderLabel, SliderValue } from '@/components/ui/slider'
 
 export function Example() {
   return (
     <div className="grid grid-cols-2 gap-4">
       <DirectionProvider direction="ltr">
-        <div dir="ltr"><Slider defaultValue={70} label="LTR" unit="%" /></div>
+        <Slider dir="ltr" defaultValue={70} hue="sky">
+          <div className="flex items-center justify-between">
+            <SliderLabel>进度</SliderLabel>
+            <SliderValue />
+          </div>
+          <SliderControl />
+        </Slider>
       </DirectionProvider>
       <DirectionProvider direction="rtl">
-        <div dir="rtl"><Slider defaultValue={70} label="RTL" unit="%" /></div>
+        <Slider dir="rtl" defaultValue={70}>
+          <div className="flex items-center justify-between">
+            <SliderLabel>التقدم</SliderLabel>
+            <SliderValue />
+          </div>
+          <SliderControl />
+        </Slider>
       </DirectionProvider>
     </div>
   )
@@ -1362,8 +1590,8 @@ export function Example() {
                 <TableHead>节点</TableHead>
                 <TableHead>角色</TableHead>
                 <TableHead>状态</TableHead>
-                <TableHead align="right">CPU</TableHead>
-                <TableHead align="right">内存</TableHead>
+                <TableHead className="text-right">CPU</TableHead>
+                <TableHead className="text-right">内存</TableHead>
               </TableRow>
             </TableHeader>
             <TableBody>
@@ -1371,29 +1599,29 @@ export function Example() {
                 <TableCell className="font-bold">k8s-sh-01</TableCell>
                 <TableCell><HueTag hue="periwinkle" size="sm">Ingress</HueTag></TableCell>
                 <TableCell><StatusPill status="normal">在线</StatusPill></TableCell>
-                <TableCell align="right" className="font-glaze-mono">38%</TableCell>
-                <TableCell align="right" className="font-glaze-mono">12.4 GB</TableCell>
+                <TableCell className="text-right font-glaze-mono">38%</TableCell>
+                <TableCell className="text-right font-glaze-mono">12.4 GB</TableCell>
               </TableRow>
               <TableRow>
                 <TableCell className="font-bold">k8s-sh-02</TableCell>
                 <TableCell><HueTag hue="mint" size="sm">Postgres</HueTag></TableCell>
                 <TableCell><StatusPill status="normal">在线</StatusPill></TableCell>
-                <TableCell align="right" className="font-glaze-mono">64%</TableCell>
-                <TableCell align="right" className="font-glaze-mono">48.2 GB</TableCell>
+                <TableCell className="text-right font-glaze-mono">64%</TableCell>
+                <TableCell className="text-right font-glaze-mono">48.2 GB</TableCell>
               </TableRow>
-              <TableRow selected>
+              <TableRow data-state="selected">
                 <TableCell className="font-bold">k8s-sg-01</TableCell>
                 <TableCell><HueTag hue="aqua" size="sm">Worker</HueTag></TableCell>
                 <TableCell><StatusPill status="warning">高负载</StatusPill></TableCell>
-                <TableCell align="right" className="font-glaze-mono">72%</TableCell>
-                <TableCell align="right" className="font-glaze-mono">29.8 GB</TableCell>
+                <TableCell className="text-right font-glaze-mono">72%</TableCell>
+                <TableCell className="text-right font-glaze-mono">29.8 GB</TableCell>
               </TableRow>
             </TableBody>
             <TableFooter>
               <TableRow>
                 <TableCell colSpan={3}>集群合计</TableCell>
-                <TableCell align="right" className="font-glaze-mono">平均 58%</TableCell>
-                <TableCell align="right" className="font-glaze-mono">90.4 GB</TableCell>
+                <TableCell className="text-right font-glaze-mono">平均 58%</TableCell>
+                <TableCell className="text-right font-glaze-mono">90.4 GB</TableCell>
               </TableRow>
             </TableFooter>
           </Table>
@@ -1421,8 +1649,8 @@ export function Example() {
           <TableHead>节点</TableHead>
           <TableHead>角色</TableHead>
           <TableHead>状态</TableHead>
-          <TableHead align="right">CPU</TableHead>
-          <TableHead align="right">内存</TableHead>
+          <TableHead className="text-right">CPU</TableHead>
+          <TableHead className="text-right">内存</TableHead>
         </TableRow>
       </TableHeader>
       <TableBody>
@@ -1430,22 +1658,22 @@ export function Example() {
           <TableCell className="font-bold">k8s-sh-01</TableCell>
           <TableCell><HueTag hue="periwinkle" size="sm">Ingress</HueTag></TableCell>
           <TableCell><StatusPill status="normal">在线</StatusPill></TableCell>
-          <TableCell align="right" className="font-glaze-mono">38%</TableCell>
-          <TableCell align="right" className="font-glaze-mono">12.4 GB</TableCell>
+          <TableCell className="text-right font-glaze-mono">38%</TableCell>
+          <TableCell className="text-right font-glaze-mono">12.4 GB</TableCell>
         </TableRow>
-        <TableRow selected>
+        <TableRow data-state="selected">
           <TableCell className="font-bold">k8s-sg-01</TableCell>
           <TableCell><HueTag hue="aqua" size="sm">Worker</HueTag></TableCell>
           <TableCell><StatusPill status="warning">高负载</StatusPill></TableCell>
-          <TableCell align="right" className="font-glaze-mono">72%</TableCell>
-          <TableCell align="right" className="font-glaze-mono">29.8 GB</TableCell>
+          <TableCell className="text-right font-glaze-mono">72%</TableCell>
+          <TableCell className="text-right font-glaze-mono">29.8 GB</TableCell>
         </TableRow>
       </TableBody>
       <TableFooter>
         <TableRow>
           <TableCell colSpan={3}>集群合计</TableCell>
-          <TableCell align="right" className="font-glaze-mono">平均 58%</TableCell>
-          <TableCell align="right" className="font-glaze-mono">90.4 GB</TableCell>
+          <TableCell className="text-right font-glaze-mono">平均 58%</TableCell>
+          <TableCell className="text-right font-glaze-mono">90.4 GB</TableCell>
         </TableRow>
       </TableFooter>
     </Table>
@@ -1467,13 +1695,13 @@ export function Example() {
       <TableHeader>
         <TableRow>
           <TableHead>节点</TableHead>
-          <TableHead align="right">CPU</TableHead>
+          <TableHead className="text-right">CPU</TableHead>
         </TableRow>
       </TableHeader>
       <TableBody>
         <TableRow>
           <TableCell className="font-bold">k8s-sh-01</TableCell>
-          <TableCell align="right" className="font-glaze-mono">38%</TableCell>
+          <TableCell className="text-right font-glaze-mono">38%</TableCell>
         </TableRow>
       </TableBody>
     </Table>
@@ -1488,75 +1716,102 @@ export function Example() {
       align: 'start',
       minHeight: 360,
       render: () => <DataTableShowcaseDemo />,
-      code: `import { createGlazeColumnHelper, DataTable } from '@/components/ui/data-table'
+      code: `import * as React from 'react'
+import {
+  createDataTableExpandColumn,
+  createDataTableSelectColumn,
+  createGlazeColumnHelper,
+  DataTable,
+  DataTableColumnToggle,
+  DataTableDensityToggle,
+  DataTableFacetFilter,
+  DataTablePagination,
+  DataTableResetFilters,
+  DataTableSearch,
+  DataTableSelectionBar,
+  DataTableToolbar,
+  useDataTable,
+} from '@/components/ui/data-table'
+import { Button } from '@/components/ui/button'
 import { HueTag } from '@/components/ui/hue-tag'
 import { StatusPill } from '@/components/ui/status-pill'
+import type { TableDensity } from '@/components/ui/table'
 
 const helper = createGlazeColumnHelper<ServiceRow>()
-const columns = helper.columns([
-  helper.accessor('service', { header: '服务名称' }),
-  helper.accessor('region', {
-    header: '区域',
-    cell: (info) => <HueTag hue="sky" size="sm">{info.getValue()}</HueTag>,
-  }),
-  helper.accessor('latency', {
-    header: 'P99 延迟',
-    meta: { numeric: true },
-    cell: (info) => \`\${info.getValue()} ms\`,
-  }),
-  helper.accessor('status', {
-    header: '状态',
-    cell: ({ row }) => <StatusPill status={row.original.status}>{row.original.statusLabel}</StatusPill>,
-  }),
-])
+const columns = [
+  createDataTableExpandColumn<ServiceRow>(),
+  createDataTableSelectColumn<ServiceRow>(),
+  ...helper.columns([
+    helper.accessor('service', { header: '服务名称' }),
+    helper.accessor('region', {
+      header: '区域',
+      cell: (info) => <HueTag hue="sky" size="sm">{info.getValue()}</HueTag>,
+    }),
+    helper.accessor('latency', {
+      header: 'P99 延迟',
+      meta: { numeric: true },
+      cell: (info) => \`\${info.getValue()} ms\`,
+    }),
+    helper.accessor('status', {
+      header: '状态',
+      cell: ({ row }) => <StatusPill status={row.original.status}>{row.original.statusLabel}</StatusPill>,
+    }),
+  ]),
+]
 
 export function Example() {
+  const [density, setDensity] = React.useState<TableDensity>('comfortable')
+  const table = useDataTable({
+    data: rows,
+    columns,
+    getRowId: (r) => r.id,
+    getRowCanExpand: () => true,
+    initialState: { pagination: { pageIndex: 0, pageSize: 4 } },
+  })
+
   return (
-    <DataTable
-      data={rows}
-      columns={columns}
-      enableRowSelection
-      enableColumnVisibility
-      enableDensityToggle
-      renderSubComponent={(row) => <div>{row.original.notes}</div>}
-    />
+    <div className="flex flex-col gap-4">
+      <DataTableToolbar>
+        <DataTableSearch table={table} placeholder="搜索服务或区域…" />
+        <DataTableFacetFilter
+          table={table}
+          columnId="status"
+          options={[
+            { value: 'normal', label: '运行中' },
+            { value: 'warning', label: '高负载' },
+          ]}
+        />
+        <DataTableResetFilters table={table} />
+        <div className="ml-auto flex items-center gap-2">
+          <DataTableDensityToggle value={density} onValueChange={setDensity} />
+          <DataTableColumnToggle table={table} />
+        </div>
+      </DataTableToolbar>
+      <DataTableSelectionBar table={table}>
+        <Button size="sm" variant="primary">巡检</Button>
+      </DataTableSelectionBar>
+      <DataTable
+        table={table}
+        density={density}
+        renderSubComponent={(row) => <div>{row.original.notes}</div>}
+      />
+      <DataTablePagination table={table} pageSizeOptions={[4, 6]} />
+    </div>
   )
 }`,
     },
     examples: [
       {
-        id: 'compact-embedded',
-        title: '嵌入卡片',
-        description: 'embedded 去掉外层容器；searchable、enablePagination 设为 false 关掉搜索和分页。',
+        id: 'compact',
+        title: '只要表格',
+        description: '不放工具栏和分页；manualPagination 设为 true 显示全部行。',
         align: 'start',
-        render: () => (
-          <div className="w-full">
-            <DataTable
-              embedded
-              striped
-              density="compact"
-              searchable={false}
-              enablePagination={false}
-              data={TABLE_DEMO_DATA.slice(0, 4)}
-              columns={TABLE_DEMO_COLUMNS}
-              getRowId={(r) => r.id}
-            />
-          </div>
-        ),
-        code: `import { createGlazeColumnHelper, DataTable } from '@/components/ui/data-table'
+        render: () => <DataTableCompactDemo />,
+        code: `import { DataTable, useDataTable } from '@/components/ui/data-table'
 
 export function CompactExample() {
-  return (
-    <DataTable
-      embedded
-      striped
-      density="compact"
-      searchable={false}
-      enablePagination={false}
-      data={rows}
-      columns={columns}
-    />
-  )
+  const table = useDataTable({ data: rows, columns, manualPagination: true })
+  return <DataTable table={table} density="compact" striped />
 }`,
       },
     ],
@@ -1581,7 +1836,10 @@ import {
   SidebarMenu,
   SidebarMenuButton,
   SidebarMenuCollapsible,
+  SidebarMenuCollapsibleContent,
+  SidebarMenuCollapsibleTrigger,
   SidebarMenuItem,
+  SidebarMenuSub,
   SidebarMenuSubButton,
   SidebarMenuSubItem,
   SidebarProvider,
@@ -1591,7 +1849,7 @@ import {
 
 export function AppShell() {
   return (
-    <SidebarProvider>
+    <SidebarProvider className="[--sidebar-width:240px]">
       <Sidebar variant="floating" collapsible="icon">
         <SidebarHeader>{/* 工作区切换 */}</SidebarHeader>
         <SidebarContent>
@@ -1600,15 +1858,24 @@ export function AppShell() {
             <SidebarGroupContent>
               <SidebarMenu>
                 <SidebarMenuItem>
-                  <SidebarMenuButton isActive icon={<House size={16} weight="fill" />}>
-                    总览
+                  <SidebarMenuButton isActive tooltip="总览">
+                    <House size={16} weight="fill" />
+                    <span>总览</span>
                   </SidebarMenuButton>
                 </SidebarMenuItem>
                 <SidebarMenuItem>
-                  <SidebarMenuCollapsible icon={<ChartLineUp size={16} />} label="数据中心" defaultOpen>
-                    <SidebarMenuSubItem>
-                      <SidebarMenuSubButton>实时流量</SidebarMenuSubButton>
-                    </SidebarMenuSubItem>
+                  <SidebarMenuCollapsible defaultOpen>
+                    <SidebarMenuCollapsibleTrigger>
+                      <ChartLineUp size={16} />
+                      <span>数据中心</span>
+                    </SidebarMenuCollapsibleTrigger>
+                    <SidebarMenuCollapsibleContent>
+                      <SidebarMenuSub>
+                        <SidebarMenuSubItem>
+                          <SidebarMenuSubButton>实时流量</SidebarMenuSubButton>
+                        </SidebarMenuSubItem>
+                      </SidebarMenuSub>
+                    </SidebarMenuCollapsibleContent>
                   </SidebarMenuCollapsible>
                 </SidebarMenuItem>
               </SidebarMenu>

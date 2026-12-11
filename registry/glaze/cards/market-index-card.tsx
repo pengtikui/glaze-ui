@@ -116,7 +116,7 @@ export function MarketIndexCard({
         }
         strokeWidth={2}
         tone={tone}
-        height={34}
+        className="h-8.5"
       />
 
       <div

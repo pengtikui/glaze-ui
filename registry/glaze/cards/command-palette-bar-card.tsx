@@ -1,6 +1,7 @@
 import * as React from 'react'
 import { MagnifyingGlass } from '@phosphor-icons/react'
 import {
+  Command,
   CommandDialog,
   CommandEmpty,
   CommandFooter,
@@ -12,7 +13,7 @@ import {
 } from '@/components/ui/command'
 import { Tile } from '@/components/ui/tile'
 import { PRESS_CLASS } from '@/lib/motion'
-import { TILE_THEMES, type TileTone, glass } from '@/lib/tokens'
+import { alpha, TILE_THEMES, type TileTone, glass } from '@/lib/tokens'
 
 export function CommandPaletteBarCard({
   placeholder = '搜索命令…',
@@ -31,7 +32,7 @@ export function CommandPaletteBarCard({
 
   return (
     <>
-      <Tile size="f" tone={tone} padding="compact" className="justify-center gap-4">
+      <Tile size="f" tone={tone} className="p-5 justify-center gap-4">
         <div className="flex flex-col gap-3 md:flex-row md:items-center">
           <button
             type="button"
@@ -56,7 +57,7 @@ export function CommandPaletteBarCard({
                 className={`inline-flex cursor-pointer items-center gap-2 rounded-full px-3.5 py-2 text-[12px] font-semibold whitespace-nowrap hover:brightness-95 ${PRESS_CLASS}`}
                 style={{
                   backgroundColor: theme.dark
-                    ? 'rgba(255,255,255,0.12)'
+                    ? alpha(theme.ink, 12)
                     : theme.id === 'white'
                       ? 'var(--glaze-n50)'
                       : glass(0.7),
@@ -81,38 +82,40 @@ export function CommandPaletteBarCard({
         }}
         title="命令面板"
         description="搜索并执行命令"
-        maxWidth="520px"
+        className="max-w-[520px]"
       >
-        <CommandInput
-          autoFocus
-          value={query}
-          onValueChange={setQuery}
-          placeholder={placeholder}
-        />
-        <CommandList>
-          <CommandEmpty>没有匹配的命令</CommandEmpty>
-          <CommandGroup heading="快捷命令">
-            {quickActions.map((a) => (
-              <CommandItem
-                key={a.label}
-                value={a.label}
-                keywords={[a.shortcut]}
-                onSelect={() => {
-                  onAction?.(a.label)
-                  setOpen(false)
-                  setQuery('')
-                }}
-              >
-                <span className="font-semibold">{a.label}</span>
-                <CommandShortcut>{a.shortcut}</CommandShortcut>
-              </CommandItem>
-            ))}
-          </CommandGroup>
-        </CommandList>
-        <CommandFooter>
-          <span>↑↓ 选择 · Enter 执行 · Esc 关闭</span>
-          <span>{quickActions.length} 条命令</span>
-        </CommandFooter>
+        <Command loop>
+          <CommandInput
+            autoFocus
+            value={query}
+            onValueChange={setQuery}
+            placeholder={placeholder}
+          />
+          <CommandList>
+            <CommandEmpty>没有匹配的命令</CommandEmpty>
+            <CommandGroup heading="快捷命令">
+              {quickActions.map((a) => (
+                <CommandItem
+                  key={a.label}
+                  value={a.label}
+                  keywords={[a.shortcut]}
+                  onSelect={() => {
+                    onAction?.(a.label)
+                    setOpen(false)
+                    setQuery('')
+                  }}
+                >
+                  <span className="font-semibold">{a.label}</span>
+                  <CommandShortcut>{a.shortcut}</CommandShortcut>
+                </CommandItem>
+              ))}
+            </CommandGroup>
+          </CommandList>
+          <CommandFooter>
+            <span>↑↓ 选择 · Enter 执行 · Esc 关闭</span>
+            <span>{quickActions.length} 条命令</span>
+          </CommandFooter>
+        </Command>
       </CommandDialog>
     </>
   )

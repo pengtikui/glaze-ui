@@ -1,28 +1,12 @@
 import * as React from 'react'
 import { cn } from 'cn'
 
-export interface GridProps extends React.HTMLAttributes<HTMLDivElement> {
-  /** Force preview column count (used by responsive grid demos) */
-  forceCols?: 4 | 2 | 1
-}
+export interface GridProps extends React.ComponentProps<'div'> {}
 
-export function Grid({
-  forceCols,
-  className,
-  children,
-  ...props
-}: GridProps) {
-  return (
-    <div
-      className={cn(
-        'glaze-grid',
-        forceCols === 2 && 'glaze-grid-cols-2',
-        forceCols === 1 && 'glaze-grid-cols-1',
-        className,
-      )}
-      {...props}
-    >
-      {children}
-    </div>
-  )
+/**
+ * 4 列卡片栅格，平板 2 列、手机 1 列。
+ * 固定列数加 `glaze-grid-cols-2` 或 `glaze-grid-cols-1`。
+ */
+export function Grid({ className, ...props }: GridProps) {
+  return <div data-slot="grid" className={cn('glaze-grid', className)} {...props} />
 }

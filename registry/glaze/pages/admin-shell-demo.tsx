@@ -64,9 +64,10 @@ import { MetricCard } from '@/components/cards/metric-card'
 import { QuotaCard } from '@/components/cards/quota-card'
 import { ResourceAllocationCard } from '@/components/cards/resource-allocation-card'
 import { StatusCard } from '@/components/cards/status-card'
-import { Avatar } from '@/components/ui/avatar'
+import { Avatar, AvatarFallback } from '@/components/ui/avatar'
 import { Button } from '@/components/ui/button'
 import {
+  Command as CommandMenu,
   CommandDialog,
   CommandEmpty,
   CommandFooter,
@@ -76,18 +77,54 @@ import {
   CommandList,
   CommandSeparator,
 } from '@/components/ui/command'
-import { ContextMenu } from '@/components/ui/context-menu'
+import {
+  ContextMenu,
+  ContextMenuCheckboxItem,
+  ContextMenuContent,
+  ContextMenuItem,
+  ContextMenuSeparator,
+  ContextMenuTrigger,
+} from '@/components/ui/context-menu'
 import { CountBadge } from '@/components/ui/count-badge'
-import { Dialog, DialogClose } from '@/components/ui/dialog'
+import {
+  Dialog,
+  DialogBody,
+  DialogClose,
+  DialogContent,
+  DialogFooter,
+  DialogHeader,
+  DialogTitle,
+} from '@/components/ui/dialog'
 import { Field, FieldLabel } from '@/components/ui/field'
 import { Grid } from '@/components/ui/grid'
+import { Tile } from '@/components/ui/tile'
 import { HueTag } from '@/components/ui/hue-tag'
-import { Input } from '@/components/ui/input'
-import { Menu, type MenuItemConfig } from '@/components/ui/menu'
-import { Popover } from '@/components/ui/popover'
+import {
+  Input,
+  InputGroup,
+  InputGroupAddon,
+  InputGroupButton,
+  InputGroupInput,
+} from '@/components/ui/input'
+import {
+  Menu,
+  MenuContent,
+  MenuItem,
+  MenuSeparator,
+  MenuShortcut,
+  MenuTrigger,
+} from '@/components/ui/menu'
+import {
+  Popover,
+  PopoverContent,
+  PopoverDescription,
+  PopoverHeader,
+  PopoverTitle,
+  PopoverTrigger,
+} from '@/components/ui/popover'
 import { Progress } from '@/components/ui/progress'
 import { SegmentedControl } from '@/components/ui/segmented-control'
-import { Select } from '@/components/ui/select'
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select'
 import {
   Sidebar,
   SidebarContent,
@@ -103,7 +140,10 @@ import {
   SidebarMenuBadge,
   SidebarMenuButton,
   SidebarMenuCollapsible,
+  SidebarMenuCollapsibleContent,
+  SidebarMenuCollapsibleTrigger,
   SidebarMenuItem,
+  SidebarMenuSub,
   SidebarMenuSubButton,
   SidebarMenuSubItem,
   SidebarProvider,
@@ -115,8 +155,27 @@ import {
 import { StatusDot } from '@/components/ui/status-dot'
 import { StatusPill } from '@/components/ui/status-pill'
 import { Switch } from '@/components/ui/switch'
-import { createGlazeColumnHelper, DataTable } from '@/components/ui/data-table'
+import {
+  createDataTableExpandColumn,
+  createDataTableSelectColumn,
+  createGlazeColumnHelper,
+  DataTable,
+  DataTableActions,
+  DataTableColumnToggle,
+  DataTableDensityToggle,
+  DataTableFacetFilter,
+  DataTableHeader,
+  DataTablePagination,
+  DataTableResetFilters,
+  DataTableSearch,
+  DataTableSelectionBar,
+  DataTableTitle,
+  DataTableToolbar,
+  useDataTable,
+} from '@/components/ui/data-table'
+import type { TableDensity } from '@/components/ui/table'
 import { useToast } from '@/components/ui/toast'
+import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip'
 import { HUE_PALETTES, type Hue, type Status } from '@/lib/tokens'
 
 // ============================================================================
@@ -167,7 +226,7 @@ interface RouteMeta {
 }
 
 const WORKSPACES: WorkspaceOption[] = [
-  { id: 'glaze-cloud', name: 'Glaze Cloud', plan: '企业版', hue: 'periwinkle', code: 'GC', members: 48 },
+  { id: 'yunfan', name: '云帆科技', plan: '企业版', hue: 'periwinkle', code: 'YF', members: 48 },
   { id: 'staging-lab', name: '研发沙箱', plan: '预发环境', hue: 'aqua', code: 'ST', members: 16 },
   { id: 'personal-hq', name: '个人实验室', plan: '免费版', hue: 'peach', code: 'PL', members: 3 },
 ]
@@ -692,6 +751,17 @@ export function AdminShellDemoPage({
   )
 }
 
+const PROJECT_HUE_OPTIONS: { value: Hue; label: string }[] = [
+  { value: 'sky', label: '天蓝' },
+  { value: 'mint', label: '薄荷' },
+  { value: 'periwinkle', label: '长春花' },
+  { value: 'peach', label: '杏桃' },
+  { value: 'lilac', label: '丁香' },
+  { value: 'rose', label: '玫瑰' },
+  { value: 'aqua', label: '湖水' },
+  { value: 'coral', label: '珊瑚' },
+]
+
 interface AdminShellWorkspaceProps {
   defaultContentWidth: AdminShellContentWidth
   sidebarVariant: AdminShellSidebarStyle
@@ -936,7 +1006,7 @@ function AdminShellWorkspace({
           meta: { label: '负责人' },
           cell: ({ row }) => (
             <span className="inline-flex items-center gap-2 whitespace-nowrap">
-              <Avatar fallback={row.original.ownerAvatar} hue={row.original.ownerHue} size="xs" />
+              <Avatar hue={row.original.ownerHue} size="xs"><AvatarFallback>{row.original.ownerAvatar}</AvatarFallback></Avatar>
               <span className="font-medium text-glaze-n900">{row.original.owner}</span>
             </span>
           ),
@@ -951,7 +1021,7 @@ function AdminShellWorkspace({
                 <Progress
                   value={val}
                   hue={val === 100 ? 'mint' : val < 65 ? 'coral' : 'periwinkle'}
-                  height="sm"
+                  size="sm"
                   className="flex-1"
                 />
                 <span className="w-9 text-right font-glaze-mono text-[12px] font-bold text-glaze-n700">
@@ -984,44 +1054,43 @@ function AdminShellWorkspace({
           meta: { align: 'right', label: '操作', headerClassName: 'w-14', cellClassName: 'w-14' },
           header: () => null,
           cell: ({ row }) => (
-            <Menu
-              align="end"
-              items={[
-                {
-                  id: 'done',
-                  label: '标为完成',
-                  icon: <CheckCircle size={14} />,
-                  disabled: row.original.stateKey === 'done',
-                  onSelect: () => handleMarkDeliveriesDone([row.original.id]),
-                },
-                {
-                  id: 'copy-id',
-                  label: `复制编号 ${row.original.id}`,
-                  icon: <Copy size={14} />,
-                  onSelect: () => toast({ title: `已复制 ${row.original.id}`, status: 'info' }),
-                },
-                {
-                  id: 'remove',
-                  label: '移除',
-                  icon: <Trash size={14} />,
-                  danger: true,
-                  separatorBefore: true,
-                  onSelect: () => {
+            <Menu>
+              <MenuTrigger
+                render={
+                  <button
+                    type="button"
+                    aria-label={`${row.original.name} 更多操作`}
+                    className="inline-flex h-7 w-7 cursor-pointer items-center justify-center rounded-full text-glaze-n500 transition-colors hover:bg-glaze-n150 hover:text-glaze-n900"
+                  >
+                    <DotsThree size={16} weight="bold" />
+                  </button>
+                }
+              />
+              <MenuContent align="end">
+                <MenuItem
+                  disabled={row.original.stateKey === 'done'}
+                  onClick={() => handleMarkDeliveriesDone([row.original.id])}
+                >
+                  <CheckCircle size={14} />
+                  标为完成
+                </MenuItem>
+                <MenuItem onClick={() => toast({ title: `已复制 ${row.original.id}`, status: 'info' })}>
+                  <Copy size={14} />
+                  复制编号 {row.original.id}
+                </MenuItem>
+                <MenuSeparator />
+                <MenuItem
+                  variant="danger"
+                  onClick={() => {
                     setDeliveries((prev) => prev.filter((d) => d.id !== row.original.id))
                     toast({ title: `已移除「${row.original.name}」`, status: 'warning' })
-                  },
-                },
-              ]}
-              trigger={
-                <button
-                  type="button"
-                  aria-label={`${row.original.name} 更多操作`}
-                  className="inline-flex h-7 w-7 cursor-pointer items-center justify-center rounded-full text-glaze-n500 transition-colors hover:bg-glaze-n150 hover:text-glaze-n900"
+                  }}
                 >
-                  <DotsThree size={16} weight="bold" />
-                </button>
-              }
-            />
+                  <Trash size={14} />
+                  移除
+                </MenuItem>
+              </MenuContent>
+            </Menu>
           ),
         }),
       ]),
@@ -1037,7 +1106,7 @@ function AdminShellWorkspace({
           cell: ({ row }) => (
             <div className="flex items-center gap-2.5">
               {row.original.unread ? (
-                <StatusDot status="info" size={7} />
+                <StatusDot status="info" size="sm" />
               ) : (
                 <span className="h-1.75 w-1.75 shrink-0 rounded-full bg-transparent" />
               )}
@@ -1057,7 +1126,7 @@ function AdminShellWorkspace({
           meta: { label: '来源' },
           cell: ({ row }) => (
             <span className="inline-flex items-center gap-2 whitespace-nowrap">
-              <Avatar fallback={row.original.senderInitial} hue={row.original.senderHue} size="xs" />
+              <Avatar hue={row.original.senderHue} size="xs"><AvatarFallback>{row.original.senderInitial}</AvatarFallback></Avatar>
               <span>{row.original.sender}</span>
             </span>
           ),
@@ -1174,48 +1243,98 @@ function AdminShellWorkspace({
           meta: { align: 'right', label: '操作', headerClassName: 'w-14', cellClassName: 'w-14' },
           header: () => null,
           cell: ({ row }) => (
-            <Menu
-              align="end"
-              items={[
-                {
-                  id: 'rotate',
-                  label: '轮换密钥',
-                  icon: <ArrowsClockwise size={14} />,
-                  disabled: row.original.statusKey === 'revoked',
-                  onSelect: () => handleRotateApiKey(row.original.id),
-                },
-                {
-                  id: 'copy-prefix',
-                  label: '复制前缀',
-                  icon: <Copy size={14} />,
-                  onSelect: () =>
-                    toast({ title: `已复制 ${row.original.prefix}`, status: 'info' }),
-                },
-                {
-                  id: 'revoke',
-                  label: '吊销密钥',
-                  icon: <Trash size={14} />,
-                  danger: true,
-                  disabled: row.original.statusKey === 'revoked',
-                  separatorBefore: true,
-                  onSelect: () => handleRevokeApiKeys([row.original.id]),
-                },
-              ]}
-              trigger={
-                <button
-                  type="button"
-                  aria-label={`${row.original.name} 操作菜单`}
-                  className="inline-flex h-7 w-7 cursor-pointer items-center justify-center rounded-full text-glaze-n500 transition-colors hover:bg-glaze-n150 hover:text-glaze-n900"
+            <Menu>
+              <MenuTrigger
+                render={
+                  <button
+                    type="button"
+                    aria-label={`${row.original.name} 操作菜单`}
+                    className="inline-flex h-7 w-7 cursor-pointer items-center justify-center rounded-full text-glaze-n500 transition-colors hover:bg-glaze-n150 hover:text-glaze-n900"
+                  >
+                    <DotsThree size={16} weight="bold" />
+                  </button>
+                }
+              />
+              <MenuContent align="end">
+                <MenuItem
+                  disabled={row.original.statusKey === 'revoked'}
+                  onClick={() => handleRotateApiKey(row.original.id)}
                 >
-                  <DotsThree size={16} weight="bold" />
-                </button>
-              }
-            />
+                  <ArrowsClockwise size={14} />
+                  轮换密钥
+                </MenuItem>
+                <MenuItem
+                  onClick={() => toast({ title: `已复制 ${row.original.prefix}`, status: 'info' })}
+                >
+                  <Copy size={14} />
+                  复制前缀
+                </MenuItem>
+                <MenuSeparator />
+                <MenuItem
+                  variant="danger"
+                  disabled={row.original.statusKey === 'revoked'}
+                  onClick={() => handleRevokeApiKeys([row.original.id])}
+                >
+                  <Trash size={14} />
+                  吊销密钥
+                </MenuItem>
+              </MenuContent>
+            </Menu>
           ),
         }),
       ]),
     [handleRevokeApiKeys, handleRotateApiKey, toast],
   )
+
+  const inboxTable = useDataTable({
+    data: inbox,
+    columns: React.useMemo(
+      () => [createDataTableExpandColumn<InboxItem>(), createDataTableSelectColumn<InboxItem>(), ...inboxColumns],
+      [inboxColumns],
+    ),
+    getRowId: (r) => r.id,
+    getRowCanExpand: () => true,
+    initialState: { pagination: { pageIndex: 0, pageSize: 5 } },
+  })
+  const inboxTableSelected = inboxTable.getFilteredSelectedRowModel().rows.map((r) => r.original)
+
+  const apiKeyTable = useDataTable({
+    data: apiKeys,
+    columns: React.useMemo(
+      () => [createDataTableExpandColumn<ApiKeyRecord>(), createDataTableSelectColumn<ApiKeyRecord>(), ...apiKeyColumns],
+      [apiKeyColumns],
+    ),
+    getRowId: (r) => r.id,
+    getRowCanExpand: () => true,
+    initialState: {
+      sorting: [{ id: 'calls30d', desc: true }],
+      pagination: { pageIndex: 0, pageSize: 5 },
+    },
+  })
+  const apiKeyTableSelected = apiKeyTable.getFilteredSelectedRowModel().rows.map((r) => r.original)
+
+  const deliveryTableColumns = React.useMemo(
+    () => [createDataTableExpandColumn<DeliveryRecord>(), createDataTableSelectColumn<DeliveryRecord>(), ...deliveryColumns],
+    [deliveryColumns],
+  )
+  const deliveryTable = useDataTable({
+    data: deliveries,
+    columns: deliveryTableColumns,
+    getRowId: (r) => r.id,
+    getRowCanExpand: () => true,
+    initialState: { pagination: { pageIndex: 0, pageSize: 5 } },
+  })
+  const deliveryTableSelected = deliveryTable.getFilteredSelectedRowModel().rows.map((r) => r.original)
+
+  const [highlightDensity, setHighlightDensity] = React.useState<TableDensity>('comfortable')
+  const highlightTable = useDataTable({
+    data: deliveries,
+    columns: deliveryTableColumns,
+    getRowId: (r) => r.id,
+    getRowCanExpand: () => true,
+    initialState: { pagination: { pageIndex: 0, pageSize: 5 } },
+  })
+  const highlightTableSelected = highlightTable.getFilteredSelectedRowModel().rows.map((r) => r.original)
 
   // Derive active breadcrumb & page header metadata
   const currentMeta = React.useMemo(() => {
@@ -1279,76 +1398,75 @@ function AdminShellWorkspace({
   )
 
   // Workspace Switcher Menu items
-  const workspaceMenuItems: MenuItemConfig[] = [
-    ...WORKSPACES.map((ws) => ({
-      id: ws.id,
-      label: `${ws.name} · ${ws.plan}`,
-      icon:
-        ws.id === workspaceId ? (
-          <Check size={14} weight="bold" className="text-glaze-periwinkle-700" />
-        ) : (
-          <Buildings size={14} weight="duotone" />
-        ),
-      onSelect: () => {
-        setWorkspaceId(ws.id)
-        toast({ title: `已切换至「${ws.name}」`, description: `${ws.plan} · ${ws.members} 名成员`, status: 'info' })
-      },
-    })),
-    {
-      id: 'ws-create',
-      label: '新建工作区',
-      icon: <Plus size={14} weight="bold" />,
-      separatorBefore: true,
-      onSelect: () => toast({ title: '已提交新建工作区申请', status: 'info' }),
-    },
-  ]
+  const workspaceMenuItems = (
+    <>
+      {WORKSPACES.map((ws) => (
+        <MenuItem
+          key={ws.id}
+          onClick={() => {
+            setWorkspaceId(ws.id)
+            toast({ title: `已切换至「${ws.name}」`, description: `${ws.plan} · ${ws.members} 名成员`, status: 'info' })
+          }}
+        >
+          {ws.id === workspaceId ? (
+            <Check size={14} weight="bold" className="text-glaze-periwinkle-700" />
+          ) : (
+            <Buildings size={14} weight="duotone" />
+          )}
+          {ws.name} · {ws.plan}
+        </MenuItem>
+      ))}
+      <MenuSeparator />
+      <MenuItem onClick={() => toast({ title: '已提交新建工作区申请', status: 'info' })}>
+        <Plus size={14} weight="bold" />
+        新建工作区
+      </MenuItem>
+    </>
+  )
 
   // User Profile Footer & Topbar Menu items
-  const userMenuItems: MenuItemConfig[] = [
-    {
-      id: 'status-online',
-      label: '在线',
-      icon: <StatusDot status="normal" size={8} />,
-      onSelect: () => {
-        setPresence('online')
-        toast({ title: '状态已改为「在线」', status: 'normal' })
-      },
-    },
-    {
-      id: 'status-busy',
-      label: '忙碌',
-      icon: <StatusDot status="error" size={8} />,
-      onSelect: () => {
-        setPresence('busy')
-        toast({ title: '状态已改为「忙碌」', status: 'warning' })
-      },
-    },
-    {
-      id: 'status-away',
-      label: '离开',
-      icon: <StatusDot status="warning" size={8} />,
-      onSelect: () => {
-        setPresence('away')
-        toast({ title: '状态已改为「离开」', status: 'info' })
-      },
-    },
-    {
-      id: 'account-profile',
-      label: '个人设置',
-      icon: <UserCircle size={15} />,
-      shortcut: '⌘,',
-      separatorBefore: true,
-      onSelect: () => navigate('platform/access/roles'),
-    },
-    {
-      id: 'account-signout',
-      label: '退出登录',
-      icon: <SignOut size={15} />,
-      danger: true,
-      separatorBefore: true,
-      onSelect: () => toast({ title: '已退出登录', status: 'info' }),
-    },
-  ]
+  const userMenuItems = (
+    <>
+      <MenuItem
+        onClick={() => {
+          setPresence('online')
+          toast({ title: '状态已改为「在线」', status: 'normal' })
+        }}
+      >
+        <span className="opacity-75"><StatusDot status="normal" /></span>
+        在线
+      </MenuItem>
+      <MenuItem
+        onClick={() => {
+          setPresence('busy')
+          toast({ title: '状态已改为「忙碌」', status: 'warning' })
+        }}
+      >
+        <span className="opacity-75"><StatusDot status="error" /></span>
+        忙碌
+      </MenuItem>
+      <MenuItem
+        onClick={() => {
+          setPresence('away')
+          toast({ title: '状态已改为「离开」', status: 'info' })
+        }}
+      >
+        <span className="opacity-75"><StatusDot status="warning" /></span>
+        离开
+      </MenuItem>
+      <MenuSeparator />
+      <MenuItem onClick={() => navigate('platform/access/roles')}>
+        <UserCircle size={15} />
+        个人设置
+        <MenuShortcut>⌘,</MenuShortcut>
+      </MenuItem>
+      <MenuSeparator />
+      <MenuItem variant="danger" onClick={() => toast({ title: '已退出登录', status: 'info' })}>
+        <SignOut size={15} />
+        退出登录
+      </MenuItem>
+    </>
+  )
 
   // Sorted projects: pinned first
   const sortedProjects = React.useMemo(
@@ -1413,73 +1531,76 @@ function AdminShellWorkspace({
     showUtilityGroup
 
   const sidebarElement = (
-    <Sidebar collapsible="icon" mobileTitle="导航菜单">
+    <Sidebar collapsible="icon">
       {/* 1. Workspace Switcher + 2. Quick Menu Filter */}
       <SidebarHeader>
-        <Menu
-          align="start"
-          side={isCollapsed ? 'right' : 'bottom'}
-          items={workspaceMenuItems}
-          trigger={
-            <button
-              type="button"
-              aria-label="切换工作区"
-              className={cn(
-                'flex w-full cursor-pointer items-center rounded-inner transition-colors duration-150 outline-none',
-                'focus-visible:ring-2 focus-visible:ring-glaze-periwinkle-500',
-                isCollapsed
-                  ? 'mx-auto h-11 w-11 justify-center p-0 hover:bg-glaze-n25'
-                  : 'gap-2.5 bg-glaze-n25 px-2.5 py-2 hover:bg-glaze-n150 data-popup-open:bg-glaze-n150',
-              )}
-            >
-              <span
-                className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-item font-glaze-display text-[13px] font-extrabold"
-                style={{ backgroundColor: wsPalette[100], color: wsPalette[700] }}
+        <Menu>
+          <MenuTrigger
+            render={
+              <button
+                type="button"
+                aria-label="切换工作区"
+                className={cn(
+                  'flex w-full cursor-pointer items-center rounded-inner transition-colors duration-150 outline-none',
+                  'focus-visible:ring-2 focus-visible:ring-glaze-periwinkle-500',
+                  isCollapsed
+                    ? 'mx-auto h-11 w-11 justify-center p-0 hover:bg-glaze-n25'
+                    : 'gap-2.5 bg-glaze-n25 px-2.5 py-2 hover:bg-glaze-n150 data-popup-open:bg-glaze-n150',
+                )}
               >
-                {activeWorkspace.code}
-              </span>
-              {!isCollapsed && (
-                <>
-                  <span className="flex min-w-0 flex-1 flex-col text-left">
-                    <span className="truncate font-glaze-display text-[14px] leading-tight font-extrabold text-glaze-n900">
-                      {activeWorkspace.name}
+                <span
+                  className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-item font-glaze-display text-[13px] font-extrabold"
+                  style={{ backgroundColor: wsPalette[100], color: wsPalette[700] }}
+                >
+                  {activeWorkspace.code}
+                </span>
+                {!isCollapsed && (
+                  <>
+                    <span className="flex min-w-0 flex-1 flex-col text-left">
+                      <span className="truncate font-glaze-display text-[14px] leading-tight font-extrabold text-glaze-n900">
+                        {activeWorkspace.name}
+                      </span>
+                      <span className="truncate text-[11px] font-medium text-glaze-n600">
+                        {activeWorkspace.plan}
+                      </span>
                     </span>
-                    <span className="truncate text-[11px] font-medium text-glaze-n600">
-                      {activeWorkspace.plan}
-                    </span>
-                  </span>
-                  <CaretUpDown size={15} weight="bold" className="shrink-0 text-glaze-n500" />
-                </>
-              )}
-            </button>
-          }
-        />
+                    <CaretUpDown size={15} weight="bold" className="shrink-0 text-glaze-n500" />
+                  </>
+                )}
+              </button>
+            }
+          />
+          <MenuContent align="start" side={isCollapsed ? 'right' : 'bottom'}>
+            {workspaceMenuItems}
+          </MenuContent>
+        </Menu>
 
         {!isCollapsed && (
-          <Input
-            inputSize="sm"
-            surface="soft"
-            value={sidebarFilter}
-            onChange={(e) => setSidebarFilter(e.target.value)}
-            placeholder="筛选菜单"
-            leadingIcon={<MagnifyingGlass size={14} weight="bold" />}
-            trailingElement={
-              sidebarFilter ? (
-                <button
-                  type="button"
+          <InputGroup size="sm" surface="soft">
+            <InputGroupAddon>
+              <MagnifyingGlass size={14} weight="bold" />
+            </InputGroupAddon>
+            <InputGroupInput
+              value={sidebarFilter}
+              onChange={(e) => setSidebarFilter(e.target.value)}
+              placeholder="筛选菜单"
+            />
+            <InputGroupAddon align="inline-end">
+              {sidebarFilter ? (
+                <InputGroupButton
                   onClick={() => setSidebarFilter('')}
                   aria-label="清空筛选"
-                  className="inline-flex h-5 w-5 cursor-pointer items-center justify-center rounded-full text-glaze-n500 hover:bg-glaze-n100 hover:text-glaze-n900"
+                  className="h-5 min-w-5"
                 >
                   <X size={11} weight="bold" />
-                </button>
+                </InputGroupButton>
               ) : (
                 <span className="rounded-full bg-glaze-n0 px-1.5 py-0.5 font-glaze-mono text-[10px] font-semibold text-glaze-n500">
                   /
                 </span>
-              )
-            }
-          />
+              )}
+            </InputGroupAddon>
+          </InputGroup>
         )}
       </SidebarHeader>
 
@@ -1508,10 +1629,11 @@ function AdminShellWorkspace({
                   <SidebarMenuItem>
                     <SidebarMenuButton
                       isActive={activeRoute === 'overview'}
-                      icon={<House size={17} weight={activeRoute === 'overview' ? 'fill' : 'duotone'} />}
+                      tooltip="总览"
                       onClick={() => navigate('overview')}
                     >
-                      总览
+                      <House size={17} weight={activeRoute === 'overview' ? 'fill' : 'duotone'} />
+                      <span>总览</span>
                     </SidebarMenuButton>
                   </SidebarMenuItem>
                 )}
@@ -1519,16 +1641,17 @@ function AdminShellWorkspace({
                   <SidebarMenuItem>
                     <SidebarMenuButton
                       isActive={activeRoute === 'live-monitor'}
-                      icon={<Broadcast size={17} weight={activeRoute === 'live-monitor' ? 'fill' : 'duotone'} />}
-                      trailing={
-                        <span className="inline-flex items-center gap-1.5 rounded-full bg-glaze-mint-100 px-2 py-0.5 text-[10px] font-bold text-glaze-mint-700">
-                          <StatusDot status="normal" mode="ripple" size={6} />
-                          LIVE
-                        </span>
-                      }
+                      tooltip="实时监控"
                       onClick={() => navigate('live-monitor')}
                     >
-                      实时监控
+                      <Broadcast size={17} weight={activeRoute === 'live-monitor' ? 'fill' : 'duotone'} />
+                      <span>实时监控</span>
+                      <span className="ml-auto flex shrink-0 items-center gap-1.5">
+                        <span className="inline-flex items-center gap-1.5 rounded-full bg-glaze-mint-100 px-2 py-0.5 text-[10px] font-bold text-glaze-mint-700">
+                          <StatusDot status="normal" mode="ripple" className="size-1.5" />
+                          LIVE
+                        </span>
+                      </span>
                     </SidebarMenuButton>
                   </SidebarMenuItem>
                 )}
@@ -1536,17 +1659,18 @@ function AdminShellWorkspace({
                   <SidebarMenuItem>
                     <SidebarMenuButton
                       isActive={activeRoute === 'inbox'}
-                      icon={<Tray size={17} weight={activeRoute === 'inbox' ? 'fill' : 'duotone'} />}
-                      trailing={
-                        unreadCount > 0 ? (
+                      tooltip="收件箱"
+                      onClick={() => navigate('inbox')}
+                    >
+                      <Tray size={17} weight={activeRoute === 'inbox' ? 'fill' : 'duotone'} />
+                      <span>收件箱</span>
+                      <span className="ml-auto flex shrink-0 items-center gap-1.5">
+                        {unreadCount > 0 ? (
                           <CountBadge count={unreadCount} hue="coral" />
                         ) : (
                           <CheckCircle size={14} weight="fill" className="text-glaze-mint-500" />
-                        )
-                      }
-                      onClick={() => navigate('inbox')}
-                    >
-                      收件箱
+                        )}
+                      </span>
                     </SidebarMenuButton>
                   </SidebarMenuItem>
                 )}
@@ -1554,11 +1678,12 @@ function AdminShellWorkspace({
                   <SidebarMenuItem>
                     <SidebarMenuButton
                       isActive={activeRoute === 'ai-assistant'}
-                      icon={<Sparkle size={17} weight={activeRoute === 'ai-assistant' ? 'fill' : 'duotone'} />}
-                      trailing={<HueTag hue="lilac" size="xs">NEW</HueTag>}
+                      tooltip="AI 助手"
                       onClick={() => navigate('ai-assistant')}
                     >
-                      AI 助手
+                      <Sparkle size={17} weight={activeRoute === 'ai-assistant' ? 'fill' : 'duotone'} />
+                      <span>AI 助手</span>
+                      <span className="ml-auto flex shrink-0 items-center gap-1.5"><HueTag hue="lilac" size="xs">NEW</HueTag></span>
                     </SidebarMenuButton>
                   </SidebarMenuItem>
                 )}
@@ -1576,36 +1701,30 @@ function AdminShellWorkspace({
                 {analyticsChildren.length > 0 && (
                   <SidebarMenuItem>
                     <SidebarMenuCollapsible
-                      icon={<ChartLineUp size={17} weight={activeRoute.startsWith('analytics/') ? 'fill' : 'duotone'} />}
-                      label="数据中心"
                       open={Boolean(filterKeyword) || analyticsOpen}
                       onOpenChange={setAnalyticsOpen}
-                      hasActiveChild={activeRoute.startsWith('analytics/')}
-                      flyoutContent={analyticsChildren.map((child) => (
-                        <SidebarMenuButton
-                          key={child.id}
-                          forceExpanded
-                          size="sm"
-                          isActive={activeRoute === child.id}
-                          icon={<ChartBar size={14} weight="duotone" />}
-                          trailing={child.trailing}
-                          onClick={() => navigate(child.id)}
-                        >
-                          {child.label}
-                        </SidebarMenuButton>
-                      ))}
                     >
-                      {analyticsChildren.map((child) => (
-                        <SidebarMenuSubItem key={child.id}>
-                          <SidebarMenuSubButton
-                            isActive={activeRoute === child.id}
-                            trailing={child.trailing}
-                            onClick={() => navigate(child.id)}
-                          >
-                            {child.label}
-                          </SidebarMenuSubButton>
-                        </SidebarMenuSubItem>
-                      ))}
+                      <SidebarMenuCollapsibleTrigger isActive={activeRoute.startsWith('analytics/')}>
+                        <ChartLineUp size={17} weight={activeRoute.startsWith('analytics/') ? 'fill' : 'duotone'} />
+                        <span>数据中心</span>
+                      </SidebarMenuCollapsibleTrigger>
+                      <SidebarMenuCollapsibleContent>
+                        <SidebarMenuSub>
+                          {analyticsChildren.map((child) => (
+                            <SidebarMenuSubItem key={child.id}>
+                              <SidebarMenuSubButton
+                                isActive={activeRoute === child.id}
+                                onClick={() => navigate(child.id)}
+                              >
+                                <span>{child.label}</span>
+                                {child.trailing && (
+                                  <span className="ml-auto flex shrink-0 items-center gap-1.5">{child.trailing}</span>
+                                )}
+                              </SidebarMenuSubButton>
+                            </SidebarMenuSubItem>
+                          ))}
+                        </SidebarMenuSub>
+                      </SidebarMenuCollapsibleContent>
                     </SidebarMenuCollapsible>
                   </SidebarMenuItem>
                 )}
@@ -1613,128 +1732,95 @@ function AdminShellWorkspace({
                 {showPlatform && (
                   <SidebarMenuItem>
                     <SidebarMenuCollapsible
-                      icon={<ShieldCheck size={17} weight={activeRoute.startsWith('platform/') ? 'fill' : 'duotone'} />}
-                      label="平台管理"
                       open={Boolean(filterKeyword) || platformOpen}
                       onOpenChange={setPlatformOpen}
-                      hasActiveChild={activeRoute.startsWith('platform/')}
-                      flyoutContent={
-                        <div className="flex flex-col gap-2">
-                          {accessChildren.length > 0 && (
-                            <div className="flex flex-col gap-0.5">
-                              <span className="px-2.5 text-[10px] font-bold tracking-[0.06em] text-glaze-n500 uppercase">
-                                访问控制
-                              </span>
-                              {accessChildren.map((c) => (
-                                <SidebarMenuButton
-                                  key={c.id}
-                                  forceExpanded
-                                  size="sm"
-                                  isActive={activeRoute === c.id}
-                                  icon={<Key size={14} weight="duotone" />}
-                                  trailing={c.badge}
-                                  onClick={() => navigate(c.id)}
-                                >
-                                  {c.label}
-                                </SidebarMenuButton>
-                              ))}
-                            </div>
-                          )}
-                          {billingChildren.length > 0 && (
-                            <div className="flex flex-col gap-0.5">
-                              <span className="px-2.5 text-[10px] font-bold tracking-[0.06em] text-glaze-n500 uppercase">
-                                计费与账单
-                              </span>
-                              {billingChildren.map((c) => (
-                                <SidebarMenuButton
-                                  key={c.id}
-                                  forceExpanded
-                                  size="sm"
-                                  isActive={activeRoute === c.id}
-                                  icon={<Receipt size={14} weight="duotone" />}
-                                  onClick={() => navigate(c.id)}
-                                >
-                                  {c.label}
-                                </SidebarMenuButton>
-                              ))}
-                            </div>
-                          )}
-                          {showAudit && (
-                            <SidebarMenuButton
-                              forceExpanded
-                              size="sm"
-                              isActive={activeRoute === 'platform/audit'}
-                              icon={<FileText size={14} weight="duotone" />}
-                              onClick={() => navigate('platform/audit')}
-                            >
-                              审计日志
-                            </SidebarMenuButton>
-                          )}
-                        </div>
-                      }
                     >
-                      {accessChildren.length > 0 && (
-                        <SidebarMenuSubItem>
-                          <SidebarMenuCollapsible
-                            level={1}
-                            icon={<UsersThree size={15} weight="duotone" />}
-                            label="访问控制"
-                            open={Boolean(filterKeyword) || accessOpen}
-                            onOpenChange={setAccessOpen}
-                            hasActiveChild={activeRoute.startsWith('platform/access/')}
-                          >
-                            {accessChildren.map((c) => (
-                              <SidebarMenuSubItem key={c.id}>
-                                <SidebarMenuSubButton
+                      <SidebarMenuCollapsibleTrigger isActive={activeRoute.startsWith('platform/')}>
+                        <ShieldCheck size={17} weight={activeRoute.startsWith('platform/') ? 'fill' : 'duotone'} />
+                        <span>平台管理</span>
+                      </SidebarMenuCollapsibleTrigger>
+                      <SidebarMenuCollapsibleContent>
+                        <SidebarMenuSub>
+                          {accessChildren.length > 0 && (
+                            <SidebarMenuSubItem>
+                              <SidebarMenuCollapsible
+                                open={Boolean(filterKeyword) || accessOpen}
+                                onOpenChange={setAccessOpen}
+                              >
+                                <SidebarMenuCollapsibleTrigger
                                   size="sm"
-                                  isActive={activeRoute === c.id}
-                                  trailing={c.badge}
-                                  onClick={() => navigate(c.id)}
+                                  isActive={activeRoute.startsWith('platform/access/')}
                                 >
-                                  {c.label}
-                                </SidebarMenuSubButton>
-                              </SidebarMenuSubItem>
-                            ))}
-                          </SidebarMenuCollapsible>
-                        </SidebarMenuSubItem>
-                      )}
+                                  <UsersThree size={15} weight="duotone" />
+                                  <span>访问控制</span>
+                                </SidebarMenuCollapsibleTrigger>
+                                <SidebarMenuCollapsibleContent>
+                                  <SidebarMenuSub>
+                                    {accessChildren.map((c) => (
+                                      <SidebarMenuSubItem key={c.id}>
+                                        <SidebarMenuSubButton
+                                          size="sm"
+                                          isActive={activeRoute === c.id}
+                                          onClick={() => navigate(c.id)}
+                                        >
+                                          <span>{c.label}</span>
+                                          {c.badge && (
+                                            <span className="ml-auto flex shrink-0 items-center gap-1.5">{c.badge}</span>
+                                          )}
+                                        </SidebarMenuSubButton>
+                                      </SidebarMenuSubItem>
+                                    ))}
+                                  </SidebarMenuSub>
+                                </SidebarMenuCollapsibleContent>
+                              </SidebarMenuCollapsible>
+                            </SidebarMenuSubItem>
+                          )}
 
-                      {billingChildren.length > 0 && (
-                        <SidebarMenuSubItem>
-                          <SidebarMenuCollapsible
-                            level={1}
-                            icon={<CreditCard size={15} weight="duotone" />}
-                            label="计费与账单"
-                            open={Boolean(filterKeyword) || billingOpen}
-                            onOpenChange={setBillingOpen}
-                            hasActiveChild={activeRoute.startsWith('platform/billing/')}
-                          >
-                            {billingChildren.map((c) => (
-                              <SidebarMenuSubItem key={c.id}>
-                                <SidebarMenuSubButton
+                          {billingChildren.length > 0 && (
+                            <SidebarMenuSubItem>
+                              <SidebarMenuCollapsible
+                                open={Boolean(filterKeyword) || billingOpen}
+                                onOpenChange={setBillingOpen}
+                              >
+                                <SidebarMenuCollapsibleTrigger
                                   size="sm"
-                                  isActive={activeRoute === c.id}
-                                  onClick={() => navigate(c.id)}
+                                  isActive={activeRoute.startsWith('platform/billing/')}
                                 >
-                                  {c.label}
-                                </SidebarMenuSubButton>
-                              </SidebarMenuSubItem>
-                            ))}
-                          </SidebarMenuCollapsible>
-                        </SidebarMenuSubItem>
-                      )}
+                                  <CreditCard size={15} weight="duotone" />
+                                  <span>计费与账单</span>
+                                </SidebarMenuCollapsibleTrigger>
+                                <SidebarMenuCollapsibleContent>
+                                  <SidebarMenuSub>
+                                    {billingChildren.map((c) => (
+                                      <SidebarMenuSubItem key={c.id}>
+                                        <SidebarMenuSubButton
+                                          size="sm"
+                                          isActive={activeRoute === c.id}
+                                          onClick={() => navigate(c.id)}
+                                        >
+                                          <span>{c.label}</span>
+                                        </SidebarMenuSubButton>
+                                      </SidebarMenuSubItem>
+                                    ))}
+                                  </SidebarMenuSub>
+                                </SidebarMenuCollapsibleContent>
+                              </SidebarMenuCollapsible>
+                            </SidebarMenuSubItem>
+                          )}
 
-                      {showAudit && (
-                        <SidebarMenuSubItem>
-                          <SidebarMenuSubButton
-                            isActive={activeRoute === 'platform/audit'}
-                            icon={<FileText size={15} weight="duotone" />}
-                            onClick={() => navigate('platform/audit')}
-                          >
-                            审计日志
-                          </SidebarMenuSubButton>
-                        </SidebarMenuSubItem>
-                      )}
+                          {showAudit && (
+                            <SidebarMenuSubItem>
+                              <SidebarMenuSubButton
+                                isActive={activeRoute === 'platform/audit'}
+                                onClick={() => navigate('platform/audit')}
+                              >
+                                <FileText size={15} weight="duotone" />
+                                <span>审计日志</span>
+                              </SidebarMenuSubButton>
+                            </SidebarMenuSubItem>
+                          )}
+                        </SidebarMenuSub>
+                      </SidebarMenuCollapsibleContent>
                     </SidebarMenuCollapsible>
                   </SidebarMenuItem>
                 )}
@@ -1747,21 +1833,28 @@ function AdminShellWorkspace({
         {filteredProjects.length > 0 && (
           <SidebarGroup>
             <SidebarGroupLabel
-              collapsible
-              open={Boolean(filterKeyword) || projectsSectionOpen}
-              onToggle={() => setProjectsSectionOpen((o) => !o)}
-              action={
-                <SidebarGroupAction
-                  tooltip="新建项目"
-                  aria-label="新建项目"
-                  onClick={() => setNewProjectOpen(true)}
-                >
-                  <Plus size={12} weight="bold" />
-                </SidebarGroupAction>
-              }
+              render={<button type="button" onClick={() => setProjectsSectionOpen((o) => !o)} />}
             >
+              <CaretRight
+                size={11}
+                weight="bold"
+                className={cn(
+                  'transition-transform duration-200 ease-[cubic-bezier(0.22,1,0.36,1)]',
+                  (Boolean(filterKeyword) || projectsSectionOpen) && 'rotate-90',
+                )}
+              />
               项目
             </SidebarGroupLabel>
+            <Tooltip>
+              <TooltipTrigger
+                render={
+                  <SidebarGroupAction aria-label="新建项目" onClick={() => setNewProjectOpen(true)} />
+                }
+              >
+                <Plus size={12} weight="bold" />
+              </TooltipTrigger>
+              <TooltipContent>新建项目</TooltipContent>
+            </Tooltip>
 
             {(isCollapsed || Boolean(filterKeyword) || projectsSectionOpen) && (
               <SidebarGroupContent>
@@ -1769,49 +1862,45 @@ function AdminShellWorkspace({
                   {filteredProjects.map((proj) => {
                     const isActive = activeRoute === `project:${proj.id}`
                     const swatch = HUE_PALETTES[proj.hue][500]
-                    const projMenuItems: MenuItemConfig[] = [
-                      {
-                        id: 'pin',
-                        label: proj.pinned ? '取消置顶' : '置顶',
-                        icon: <PushPin size={14} weight={proj.pinned ? 'fill' : 'regular'} />,
-                        onSelect: () => handleTogglePinProject(proj.id),
-                      },
-                      {
-                        id: 'copy-link',
-                        label: '复制链接',
-                        icon: <LinkIcon size={14} />,
-                        onSelect: () =>
-                          toast({
-                            title: '已复制链接',
-                            description: `https://glaze.cloud/projects/${proj.id}`,
-                            status: 'normal',
-                          }),
-                      },
-                      {
-                        id: 'archive',
-                        label: '归档',
-                        icon: <Trash size={14} />,
-                        danger: true,
-                        separatorBefore: true,
-                        onSelect: () => handleArchiveProject(proj.id),
-                      },
-                    ]
+                    const projMenuItems = (
+                      <>
+                        <MenuItem onClick={() => handleTogglePinProject(proj.id)}>
+                          <PushPin size={14} weight={proj.pinned ? 'fill' : 'regular'} />
+                          {proj.pinned ? '取消置顶' : '置顶'}
+                        </MenuItem>
+                        <MenuItem
+                          onClick={() =>
+                            toast({
+                              title: '已复制链接',
+                              description: `https://yunfan.cloud/projects/${proj.id}`,
+                              status: 'normal',
+                            })
+                          }
+                        >
+                          <LinkIcon size={14} />
+                          复制链接
+                        </MenuItem>
+                        <MenuSeparator />
+                        <MenuItem variant="danger" onClick={() => handleArchiveProject(proj.id)}>
+                          <Trash size={14} />
+                          归档
+                        </MenuItem>
+                      </>
+                    )
 
                     if (isCollapsed) {
                       return (
                         <SidebarMenuItem key={proj.id}>
                           <SidebarMenuButton
                             isActive={isActive}
-                            icon={
-                              <span
-                                className="h-2.5 w-2.5 rounded-full"
-                                style={{ backgroundColor: swatch }}
-                              />
-                            }
                             tooltip={`${proj.name}${proj.pinned ? '（已置顶）' : ''}`}
                             onClick={() => navigate(`project:${proj.id}`)}
                           >
-                            {proj.name}
+                            <span
+                              className="h-2.5 w-2.5 shrink-0 rounded-full"
+                              style={{ backgroundColor: swatch }}
+                            />
+                            <span>{proj.name}</span>
                           </SidebarMenuButton>
                         </SidebarMenuItem>
                       )
@@ -1819,79 +1908,77 @@ function AdminShellWorkspace({
 
                     return (
                       <SidebarMenuItem key={proj.id}>
-                        <ContextMenu
-                          items={[
-                            {
-                              id: 'ctx-pin',
-                              label: '置顶',
-                              checked: proj.pinned,
-                              onSelect: () => handleTogglePinProject(proj.id),
-                            },
-                            {
-                              id: 'ctx-open',
-                              label: '打开',
-                              icon: <FolderSimple size={14} />,
-                              separatorBefore: true,
-                              onSelect: () => navigate(`project:${proj.id}`),
-                            },
-                            {
-                              id: 'ctx-copy',
-                              label: '复制 ID',
-                              icon: <Copy size={14} />,
-                              onSelect: () => toast({ title: `已复制 ${proj.id}`, status: 'info' }),
-                            },
-                            {
-                              id: 'ctx-archive',
-                              label: '归档',
-                              icon: <Trash size={14} />,
-                              danger: true,
-                              separatorBefore: true,
-                              onSelect: () => handleArchiveProject(proj.id),
-                            },
-                          ]}
-                        >
-                          <div
-                            className={cn(
-                              'relative flex h-9 w-full items-center gap-2 rounded-full pr-1.5 pl-3 text-[13px] font-semibold transition-colors duration-150',
-                              isActive
-                                ? 'bg-glaze-periwinkle-50 text-glaze-periwinkle-900'
-                                : 'text-glaze-n700 hover:bg-glaze-n25 hover:text-glaze-n900',
-                            )}
-                          >
-                            <button
-                              type="button"
-                              onClick={() => navigate(`project:${proj.id}`)}
-                              className="flex min-w-0 flex-1 cursor-pointer items-center gap-2.5 text-left outline-none"
+                        <ContextMenu>
+                          <ContextMenuTrigger>
+                            <div
+                              className={cn(
+                                'relative flex h-9 w-full items-center gap-2 rounded-full pr-1.5 pl-3 text-[13px] font-semibold transition-colors duration-150',
+                                isActive
+                                  ? 'bg-glaze-periwinkle-50 text-glaze-periwinkle-900'
+                                  : 'text-glaze-n700 hover:bg-glaze-n25 hover:text-glaze-n900',
+                              )}
                             >
-                              <span
-                                className="h-2.5 w-2.5 shrink-0 rounded-full"
-                                style={{ backgroundColor: swatch }}
-                              />
-                              <span className="truncate">{proj.name}</span>
-                            </button>
+                              <button
+                                type="button"
+                                onClick={() => navigate(`project:${proj.id}`)}
+                                className="flex min-w-0 flex-1 cursor-pointer items-center gap-2.5 text-left outline-none"
+                              >
+                                <span
+                                  className="h-2.5 w-2.5 shrink-0 rounded-full"
+                                  style={{ backgroundColor: swatch }}
+                                />
+                                <span className="truncate">{proj.name}</span>
+                              </button>
 
-                            {proj.pinned && (
-                              <PushPin
-                                size={12}
-                                weight="fill"
-                                className="shrink-0 text-glaze-periwinkle-500 transition-opacity group-hover/menu-item:hidden"
-                              />
-                            )}
+                              {proj.pinned && (
+                                <PushPin
+                                  size={12}
+                                  weight="fill"
+                                  className="shrink-0 text-glaze-periwinkle-500 transition-opacity group-hover/menu-item:hidden"
+                                />
+                              )}
 
-                            <Menu
-                              side="right"
-                              align="start"
-                              items={projMenuItems}
-                              trigger={
-                                <SidebarMenuAction
-                                  showOnHover
-                                  aria-label={`${proj.name} 更多操作`}
-                                >
-                                  <DotsThree size={16} weight="bold" />
-                                </SidebarMenuAction>
-                              }
-                            />
-                          </div>
+                              <Menu>
+                                <MenuTrigger
+                                  render={
+                                    <SidebarMenuAction
+                                      showOnHover
+                                      aria-label={`${proj.name} 更多操作`}
+                                    >
+                                      <DotsThree size={16} weight="bold" />
+                                    </SidebarMenuAction>
+                                  }
+                                />
+                                <MenuContent side="right" align="start">
+                                  {projMenuItems}
+                                </MenuContent>
+                              </Menu>
+                            </div>
+                          </ContextMenuTrigger>
+                          <ContextMenuContent>
+                            <ContextMenuCheckboxItem
+                              checked={proj.pinned}
+                              onCheckedChange={() => handleTogglePinProject(proj.id)}
+                            >
+                              置顶
+                            </ContextMenuCheckboxItem>
+                            <ContextMenuSeparator />
+                            <ContextMenuItem onClick={() => navigate(`project:${proj.id}`)}>
+                              <FolderSimple size={14} />
+                              打开
+                            </ContextMenuItem>
+                            <ContextMenuItem
+                              onClick={() => toast({ title: `已复制 ${proj.id}`, status: 'info' })}
+                            >
+                              <Copy size={14} />
+                              复制 ID
+                            </ContextMenuItem>
+                            <ContextMenuSeparator />
+                            <ContextMenuItem variant="danger" onClick={() => handleArchiveProject(proj.id)}>
+                              <Trash size={14} />
+                              归档
+                            </ContextMenuItem>
+                          </ContextMenuContent>
                         </ContextMenu>
                       </SidebarMenuItem>
                     )
@@ -1906,10 +1993,16 @@ function AdminShellWorkspace({
         {filteredTags.length > 0 && (
           <SidebarGroup>
             <SidebarGroupLabel
-              collapsible
-              open={Boolean(filterKeyword) || tagsSectionOpen}
-              onToggle={() => setTagsSectionOpen((o) => !o)}
+              render={<button type="button" onClick={() => setTagsSectionOpen((o) => !o)} />}
             >
+              <CaretRight
+                size={11}
+                weight="bold"
+                className={cn(
+                  'transition-transform duration-200 ease-[cubic-bezier(0.22,1,0.36,1)]',
+                  (Boolean(filterKeyword) || tagsSectionOpen) && 'rotate-90',
+                )}
+              />
               标签
             </SidebarGroupLabel>
             {(isCollapsed || Boolean(filterKeyword) || tagsSectionOpen) && (
@@ -1922,11 +2015,12 @@ function AdminShellWorkspace({
                       <SidebarMenuItem key={tag.id}>
                         <SidebarMenuButton
                           isActive={isActive}
-                          icon={<Tag size={15} weight="fill" style={{ color: palette[500] }} />}
-                          trailing={<SidebarMenuBadge>{tag.count}</SidebarMenuBadge>}
+                          tooltip={tag.label}
                           onClick={() => navigate(`tag:${tag.id}`)}
                         >
-                          {tag.label}
+                          <Tag size={15} weight="fill" style={{ color: palette[500] }} />
+                          <span>{tag.label}</span>
+                          <SidebarMenuBadge>{tag.count}</SidebarMenuBadge>
                         </SidebarMenuButton>
                       </SidebarMenuItem>
                     )
@@ -1973,10 +2067,11 @@ function AdminShellWorkspace({
                   <SidebarMenuItem>
                     <SidebarMenuButton
                       isActive={dndMode}
-                      icon={<BellSlash size={17} weight={dndMode ? 'fill' : 'duotone'} />}
+                      tooltip={dndMode ? '免打扰：已开启' : '免打扰：已关闭'}
                       onClick={() => setDndMode((v) => !v)}
                     >
-                      {dndMode ? '免打扰：已开启' : '免打扰：已关闭'}
+                      <BellSlash size={17} weight={dndMode ? 'fill' : 'duotone'} />
+                      <span>{dndMode ? '免打扰：已开启' : '免打扰：已关闭'}</span>
                     </SidebarMenuButton>
                   </SidebarMenuItem>
                 )}
@@ -2032,16 +2127,15 @@ function AdminShellWorkspace({
                   <SidebarMenuItem>
                     <SidebarMenuButton
                       isActive={isFullWidth}
-                      icon={
-                        isFullWidth ? (
-                          <ArrowsInLineHorizontal size={17} weight="fill" />
-                        ) : (
-                          <ArrowsOutLineHorizontal size={17} weight="duotone" />
-                        )
-                      }
+                      tooltip={isFullWidth ? '布局：全宽' : '布局：居中'}
                       onClick={() => handleSetFullWidth(!isFullWidth)}
                     >
-                      {isFullWidth ? '布局：全宽' : '布局：居中'}
+                      {isFullWidth ? (
+                        <ArrowsInLineHorizontal size={17} weight="fill" />
+                      ) : (
+                        <ArrowsOutLineHorizontal size={17} weight="duotone" />
+                      )}
+                      <span>{isFullWidth ? '布局：全宽' : '布局：居中'}</span>
                     </SidebarMenuButton>
                   </SidebarMenuItem>
                 )}
@@ -2070,10 +2164,11 @@ function AdminShellWorkspace({
                   <SidebarMenuItem>
                     <SidebarMenuButton
                       isActive={isEdgeSidebar}
-                      icon={<Layout size={17} weight={isEdgeSidebar ? 'fill' : 'duotone'} />}
+                      tooltip={isEdgeSidebar ? '侧栏：贴边' : '侧栏：悬浮'}
                       onClick={() => handleSetEdgeSidebar(!isEdgeSidebar)}
                     >
-                      {isEdgeSidebar ? '侧栏：贴边' : '侧栏：悬浮'}
+                      <Layout size={17} weight={isEdgeSidebar ? 'fill' : 'duotone'} />
+                      <span>{isEdgeSidebar ? '侧栏：贴边' : '侧栏：悬浮'}</span>
                     </SidebarMenuButton>
                   </SidebarMenuItem>
                 )}
@@ -2081,15 +2176,16 @@ function AdminShellWorkspace({
                 {showCmdItem && (
                   <SidebarMenuItem>
                     <SidebarMenuButton
-                      icon={<Command size={17} weight="duotone" />}
-                      trailing={
+                      onClick={() => setCmdOpen(true)}
+                      tooltip="命令面板"
+                    >
+                      <Command size={17} weight="duotone" />
+                      <span>命令面板</span>
+                      <span className="ml-auto flex shrink-0 items-center gap-1.5">
                         <span className="rounded-full bg-glaze-n50 px-2 py-0.5 font-glaze-mono text-[10px] font-bold text-glaze-n600">
                           ⌘K
                         </span>
-                      }
-                      onClick={() => setCmdOpen(true)}
-                    >
-                      命令面板
+                      </span>
                     </SidebarMenuButton>
                   </SidebarMenuItem>
                 )}
@@ -2097,12 +2193,12 @@ function AdminShellWorkspace({
                 {showDocs && (
                   <SidebarMenuItem>
                     <SidebarMenuButton
-                      icon={<Terminal size={17} weight="duotone" />}
-                      trailing={<ArrowUpRight size={14} weight="bold" className="text-glaze-n500" />}
-                      href="/docs/components"
-                      target="_blank"
+                      tooltip="开发者文档"
+                      render={<a href="/docs/components" target="_blank" rel="noopener noreferrer" />}
                     >
-                      开发者文档
+                      <Terminal size={17} weight="duotone" />
+                      <span>开发者文档</span>
+                      <span className="ml-auto flex shrink-0 items-center gap-1.5"><ArrowUpRight size={14} weight="bold" className="text-glaze-n500" /></span>
                     </SidebarMenuButton>
                   </SidebarMenuItem>
                 )}
@@ -2111,16 +2207,16 @@ function AdminShellWorkspace({
                   <SidebarMenuItem>
                     <SidebarMenuButton
                       disabled
-                      icon={<LockSimple size={17} weight="duotone" />}
                       tooltip="仅企业版可用"
-                      trailing={
+                    >
+                      <LockSimple size={17} weight="duotone" />
+                      <span>合规存档</span>
+                      <span className="ml-auto flex shrink-0 items-center gap-1.5">
                         <HueTag hue="lemon" size="xs">
                           <Crown size={10} weight="fill" />
                           PRO
                         </HueTag>
-                      }
-                    >
-                      合规存档
+                      </span>
                     </SidebarMenuButton>
                   </SidebarMenuItem>
                 )}
@@ -2151,9 +2247,8 @@ function AdminShellWorkspace({
             <Progress
               value={76}
               hue="periwinkle"
-              height="sm"
-              trackColor="rgba(38,43,122,0.12)"
-              className="mt-2.5"
+              size="sm"
+              className="mt-2.5 *:data-[slot=progress-track]:bg-glaze-periwinkle-900/12"
             />
             <div className="mt-2.5 flex items-center justify-between">
               <span className="font-glaze-mono text-[11px] font-bold text-glaze-periwinkle-900">76%</span>
@@ -2168,42 +2263,44 @@ function AdminShellWorkspace({
           </div>
         )}
 
-        <Menu
-          side="right"
-          align="end"
-          items={userMenuItems}
-          trigger={
-            <button
-              type="button"
-              aria-label="账号与状态菜单"
-              className={cn(
-                'flex w-full cursor-pointer items-center rounded-full transition-colors duration-150 outline-none',
-                'focus-visible:ring-2 focus-visible:ring-glaze-periwinkle-500',
-                isCollapsed
-                  ? 'mx-auto h-11 w-11 justify-center p-0 hover:bg-glaze-n25'
-                  : 'gap-2.5 px-2 py-1.5 hover:bg-glaze-n25 data-popup-open:bg-glaze-n50',
-              )}
-            >
-              <span className="relative shrink-0">
-                <Avatar fallback="林" hue="sky" size="sm" />
-                <span className="absolute -right-0.5 -bottom-0.5 rounded-full bg-glaze-n0 p-0.5">
-                  <StatusDot status={PRESENCE_META[presence].status} size={7} />
-                </span>
-              </span>
-              {!isCollapsed && (
-                <>
-                  <span className="flex min-w-0 flex-1 flex-col text-left">
-                    <span className="truncate text-[13px] font-bold text-glaze-n900">林一</span>
-                    <span className="truncate text-[11px] text-glaze-n600">
-                      {PRESENCE_META[presence].label} · 管理员
-                    </span>
+        <Menu>
+          <MenuTrigger
+            render={
+              <button
+                type="button"
+                aria-label="账号与状态菜单"
+                className={cn(
+                  'flex w-full cursor-pointer items-center rounded-full transition-colors duration-150 outline-none',
+                  'focus-visible:ring-2 focus-visible:ring-glaze-periwinkle-500',
+                  isCollapsed
+                    ? 'mx-auto h-11 w-11 justify-center p-0 hover:bg-glaze-n25'
+                    : 'gap-2.5 px-2 py-1.5 hover:bg-glaze-n25 data-popup-open:bg-glaze-n50',
+                )}
+              >
+                <span className="relative shrink-0">
+                  <Avatar hue="sky" size="sm"><AvatarFallback>林</AvatarFallback></Avatar>
+                  <span className="absolute -right-0.5 -bottom-0.5 rounded-full bg-glaze-n0 p-0.5">
+                    <StatusDot status={PRESENCE_META[presence].status} size="sm" />
                   </span>
-                  <GearSix size={16} weight="duotone" className="shrink-0 text-glaze-n500" />
-                </>
-              )}
-            </button>
-          }
-        />
+                </span>
+                {!isCollapsed && (
+                  <>
+                    <span className="flex min-w-0 flex-1 flex-col text-left">
+                      <span className="truncate text-[13px] font-bold text-glaze-n900">林一</span>
+                      <span className="truncate text-[11px] text-glaze-n600">
+                        {PRESENCE_META[presence].label} · 管理员
+                      </span>
+                    </span>
+                    <GearSix size={16} weight="duotone" className="shrink-0 text-glaze-n500" />
+                  </>
+                )}
+              </button>
+            }
+          />
+          <MenuContent side="right" align="end">
+            {userMenuItems}
+          </MenuContent>
+        </Menu>
       </SidebarFooter>
 
       <SidebarRail />
@@ -2247,62 +2344,69 @@ function AdminShellWorkspace({
               value="4.2"
               unit="分钟"
             />
-            <DataTable
-              title="通知"
-              data={inbox}
-              columns={inboxColumns}
-              getRowId={(r) => r.id}
-              density={compactDensity ? 'compact' : 'comfortable'}
-              searchPlaceholder="搜索主题、发送人或分类…"
-              enableRowSelection
-              enableColumnVisibility
-              defaultPageSize={5}
-              facetFilter={{
-                columnId: 'readState',
-                ariaLabel: '收件箱筛选',
-                options: [
-                  { value: 'unread', label: '未读', badge: unreadCount },
-                  { value: 'read', label: '已读' },
-                ],
-              }}
-              onRowClick={(item) => {
-                if (item.unread) handleMarkRead(item.id)
-              }}
-              renderSubComponent={(row) => (
-                <div className="flex flex-wrap items-center justify-between gap-3">
-                  <p className="m-0 text-[13px] leading-relaxed text-glaze-n700">
-                    <strong className="text-glaze-n900">消息详情：</strong>
-                    {row.original.preview}
-                  </p>
-                  {row.original.unread && (
-                    <Button
-                      size="sm"
-                      variant="soft"
-                      hue="periwinkle"
-                      onClick={() => handleMarkRead(row.original.id)}
-                    >
-                      标为已读
-                    </Button>
-                  )}
+            <Tile size="f" className="justify-start gap-4 sm:px-7">
+              <DataTableHeader>
+                <DataTableTitle>通知</DataTableTitle>
+              </DataTableHeader>
+              <DataTableToolbar>
+                <DataTableSearch table={inboxTable} placeholder="搜索主题、发送人或分类…" />
+                <DataTableFacetFilter
+                  table={inboxTable}
+                  columnId="readState"
+                  aria-label="收件箱筛选"
+                  options={[
+                    { value: 'unread', label: '未读', badge: unreadCount },
+                    { value: 'read', label: '已读' },
+                  ]}
+                />
+                <DataTableResetFilters table={inboxTable} />
+                <div className="ml-auto flex items-center gap-2">
+                  <DataTableColumnToggle table={inboxTable} />
                 </div>
-              )}
-              bulkActions={(rows, clear) => (
+              </DataTableToolbar>
+              <DataTableSelectionBar table={inboxTable}>
                 <Button
                   size="sm"
                   variant="primary"
                   onClick={() => {
-                    const idSet = new Set(rows.map((r) => r.id))
+                    const idSet = new Set(inboxTableSelected.map((r) => r.id))
                     setInbox((prev) =>
                       prev.map((m) => (idSet.has(m.id) ? { ...m, unread: false } : m)),
                     )
-                    clear()
-                    toast({ title: `已将 ${rows.length} 条标为已读`, status: 'normal' })
+                    inboxTable.setRowSelection({})
+                    toast({ title: `已将 ${inboxTableSelected.length} 条标为已读`, status: 'normal' })
                   }}
                 >
                   标为已读
                 </Button>
-              )}
-            />
+              </DataTableSelectionBar>
+              <DataTable
+                table={inboxTable}
+                density={compactDensity ? 'compact' : 'comfortable'}
+                onRowClick={(item) => {
+                  if (item.unread) handleMarkRead(item.id)
+                }}
+                renderSubComponent={(row) => (
+                  <div className="flex flex-wrap items-center justify-between gap-3">
+                    <p className="m-0 text-[13px] leading-relaxed text-glaze-n700">
+                      <strong className="text-glaze-n900">消息详情：</strong>
+                      {row.original.preview}
+                    </p>
+                    {row.original.unread && (
+                      <Button
+                        size="sm"
+                        variant="soft"
+                        hue="periwinkle"
+                        onClick={() => handleMarkRead(row.original.id)}
+                      >
+                        标为已读
+                      </Button>
+                    )}
+                  </div>
+                )}
+              />
+              <DataTablePagination table={inboxTable} />
+            </Tile>
           </Grid>
         </div>
       )
@@ -2484,129 +2588,142 @@ function AdminShellWorkspace({
             ]}
           />
           {activeRoute === 'platform/access/api-keys' ? (
-            <DataTable
-              title="API 密钥"
-              data={apiKeys}
-              columns={apiKeyColumns}
-              getRowId={(r) => r.id}
-              density={compactDensity ? 'compact' : 'comfortable'}
-              searchPlaceholder="搜索密钥名、前缀或作用域…"
-              enableRowSelection
-              enableColumnVisibility
-              initialSorting={[{ id: 'calls30d', desc: true }]}
-              defaultPageSize={5}
-              facetFilter={{
-                columnId: 'statusKey',
-                ariaLabel: '密钥状态筛选',
-                options: [
-                  { value: 'active', label: '活跃' },
-                  { value: 'expiring', label: '即将到期' },
-                  { value: 'revoked', label: '已吊销' },
-                ],
-              }}
-              toolbarActions={
-                <Button
-                  size="sm"
-                  variant="primary"
-                  onClick={() => {
-                    const rand = Math.random().toString(16).slice(2, 6)
-                    const created: ApiKeyRecord = {
-                      id: `key-${Date.now()}`,
-                      name: `custom-service-${rand}`,
-                      prefix: `glz_live_${rand}••••`,
-                      env: 'Production',
-                      envHue: 'mint',
-                      scope: 'read:metrics',
-                      calls30d: 0,
-                      statusKey: 'active',
-                      statusLabel: '活跃',
-                      status: 'normal',
-                      expiresAt: '2027-11-28',
-                      owner: '林一',
-                      lastUsed: '未使用',
-                      ipAllowlist: '10.24.0.0/16',
-                    }
-                    setApiKeys((prev) => [created, ...prev])
-                    toast({ title: `已创建密钥「${created.name}」`, status: 'normal' })
-                  }}
-                >
-                  <Plus size={14} weight="bold" />
-                  新建密钥
-                </Button>
-              }
-              renderSubComponent={(row) => (
-                <div className="grid grid-cols-1 gap-3 text-[12.5px] sm:grid-cols-3">
-                  <div>
-                    <span className="text-glaze-n500">创建人：</span>
-                    <strong className="text-glaze-n900">{row.original.owner}</strong>
-                  </div>
-                  <div>
-                    <span className="text-glaze-n500">最近调用：</span>
-                    <strong className="text-glaze-n900">{row.original.lastUsed}</strong>
-                  </div>
-                  <div>
-                    <span className="text-glaze-n500">IP 白名单：</span>
-                    <code className="font-glaze-mono text-glaze-sky-900">{row.original.ipAllowlist}</code>
-                  </div>
+            <Tile size="f" className="justify-start gap-4 sm:px-7">
+              <DataTableHeader>
+                <DataTableTitle>API 密钥</DataTableTitle>
+                <DataTableActions>
+                  <Button
+                    size="sm"
+                    variant="primary"
+                    onClick={() => {
+                      const rand = Math.random().toString(16).slice(2, 6)
+                      const created: ApiKeyRecord = {
+                        id: `key-${Date.now()}`,
+                        name: `custom-service-${rand}`,
+                        prefix: `glz_live_${rand}••••`,
+                        env: 'Production',
+                        envHue: 'mint',
+                        scope: 'read:metrics',
+                        calls30d: 0,
+                        statusKey: 'active',
+                        statusLabel: '活跃',
+                        status: 'normal',
+                        expiresAt: '2027-11-28',
+                        owner: '林一',
+                        lastUsed: '未使用',
+                        ipAllowlist: '10.24.0.0/16',
+                      }
+                      setApiKeys((prev) => [created, ...prev])
+                      toast({ title: `已创建密钥「${created.name}」`, status: 'normal' })
+                    }}
+                  >
+                    <Plus size={14} weight="bold" />
+                    新建密钥
+                  </Button>
+                </DataTableActions>
+              </DataTableHeader>
+              <DataTableToolbar>
+                <DataTableSearch table={apiKeyTable} placeholder="搜索密钥名、前缀或作用域…" />
+                <DataTableFacetFilter
+                  table={apiKeyTable}
+                  columnId="statusKey"
+                  aria-label="密钥状态筛选"
+                  options={[
+                    { value: 'active', label: '活跃' },
+                    { value: 'expiring', label: '即将到期' },
+                    { value: 'revoked', label: '已吊销' },
+                  ]}
+                />
+                <DataTableResetFilters table={apiKeyTable} />
+                <div className="ml-auto flex items-center gap-2">
+                  <DataTableColumnToggle table={apiKeyTable} />
                 </div>
-              )}
-              bulkActions={(rows, clear) => (
+              </DataTableToolbar>
+              <DataTableSelectionBar table={apiKeyTable}>
                 <Button
                   size="sm"
                   variant="danger"
                   onClick={() => {
-                    handleRevokeApiKeys(rows.map((r) => r.id))
-                    clear()
+                    handleRevokeApiKeys(apiKeyTableSelected.map((r) => r.id))
+                    apiKeyTable.setRowSelection({})
                   }}
                 >
-                  批量吊销 ({rows.length})
+                  批量吊销 ({apiKeyTableSelected.length})
                 </Button>
-              )}
-            />
+              </DataTableSelectionBar>
+              <DataTable
+                table={apiKeyTable}
+                density={compactDensity ? 'compact' : 'comfortable'}
+                renderSubComponent={(row) => (
+                  <div className="grid grid-cols-1 gap-3 text-[12.5px] sm:grid-cols-3">
+                    <div>
+                      <span className="text-glaze-n500">创建人：</span>
+                      <strong className="text-glaze-n900">{row.original.owner}</strong>
+                    </div>
+                    <div>
+                      <span className="text-glaze-n500">最近调用：</span>
+                      <strong className="text-glaze-n900">{row.original.lastUsed}</strong>
+                    </div>
+                    <div>
+                      <span className="text-glaze-n500">IP 白名单：</span>
+                      <code className="font-glaze-mono text-glaze-sky-900">{row.original.ipAllowlist}</code>
+                    </div>
+                  </div>
+                )}
+              />
+              <DataTablePagination table={apiKeyTable} />
+            </Tile>
           ) : (
-            <DataTable
-              title="交付清单"
-              data={deliveries}
-              columns={deliveryColumns}
-              getRowId={(r) => r.id}
-              density={compactDensity ? 'compact' : 'comfortable'}
-              searchPlaceholder="搜索事项、编号或负责人…"
-              enableRowSelection
-              enableColumnVisibility
-              defaultPageSize={5}
-              facetFilter={{
-                columnId: 'stateKey',
-                ariaLabel: '状态筛选',
-                options: [
-                  { value: 'doing', label: '进行中' },
-                  { value: 'done', label: '已完成' },
-                  { value: 'risk', label: '需关注' },
-                ],
-              }}
-              renderSubComponent={(row) => (
-                <div className="flex flex-wrap items-center justify-between gap-3 text-[13px]">
-                  <p className="m-0 text-glaze-n700">
-                    <strong className="text-glaze-n900">交付说明：</strong>
-                    {row.original.summary}
-                  </p>
-                  <span className="font-glaze-mono text-[12px] text-glaze-n600">
-                    目标日：{row.original.targetDate}
-                  </span>
+            <Tile size="f" className="justify-start gap-4 sm:px-7">
+              <DataTableHeader>
+                <DataTableTitle>交付清单</DataTableTitle>
+              </DataTableHeader>
+              <DataTableToolbar>
+                <DataTableSearch table={deliveryTable} placeholder="搜索事项、编号或负责人…" />
+                <DataTableFacetFilter
+                  table={deliveryTable}
+                  columnId="stateKey"
+                  aria-label="状态筛选"
+                  options={[
+                    { value: 'doing', label: '进行中' },
+                    { value: 'done', label: '已完成' },
+                    { value: 'risk', label: '需关注' },
+                  ]}
+                />
+                <DataTableResetFilters table={deliveryTable} />
+                <div className="ml-auto flex items-center gap-2">
+                  <DataTableColumnToggle table={deliveryTable} />
                 </div>
-              )}
-              bulkActions={(rows, clear) => (
+              </DataTableToolbar>
+              <DataTableSelectionBar table={deliveryTable}>
                 <Button
                   size="sm"
                   variant="primary"
                   onClick={() => {
-                    handleMarkDeliveriesDone(rows.map((r) => r.id))
-                    clear()
+                    handleMarkDeliveriesDone(deliveryTableSelected.map((r) => r.id))
+                    deliveryTable.setRowSelection({})
                   }}
                 >
                   标为完成
                 </Button>
-              )}
-            />
+              </DataTableSelectionBar>
+              <DataTable
+                table={deliveryTable}
+                density={compactDensity ? 'compact' : 'comfortable'}
+                renderSubComponent={(row) => (
+                  <div className="flex flex-wrap items-center justify-between gap-3 text-[13px]">
+                    <p className="m-0 text-glaze-n700">
+                      <strong className="text-glaze-n900">交付说明：</strong>
+                      {row.original.summary}
+                    </p>
+                    <span className="font-glaze-mono text-[12px] text-glaze-n600">
+                      目标日：{row.original.targetDate}
+                    </span>
+                  </div>
+                )}
+              />
+              <DataTablePagination table={deliveryTable} />
+            </Tile>
           )}
         </Grid>
       )
@@ -2708,76 +2825,54 @@ function AdminShellWorkspace({
           onAction={() => navigate('platform/billing/invoices')}
         />
 
-        <DataTable
-          title="重点交付"
-          data={deliveries}
-          columns={deliveryColumns}
-          getRowId={(r) => r.id}
-          density={compactDensity ? 'compact' : undefined}
-          enableDensityToggle={!compactDensity}
-          searchPlaceholder="搜索交付名称、编号或负责人…"
-          enableRowSelection
-          enableColumnVisibility
-          defaultPageSize={5}
-          pageSizeOptions={[5, 8, 15]}
-          facetFilter={{
-            columnId: 'stateKey',
-            ariaLabel: '交付状态筛选',
-            options: [
-              { value: 'doing', label: '进行中' },
-              { value: 'done', label: '已完成' },
-              { value: 'risk', label: '需关注' },
-            ],
-          }}
-          toolbarActions={
-            <Button
-              size="sm"
-              variant="secondary"
-              onClick={() =>
-                toast({
-                  title: '已导出 deliveries.csv',
-                  description: `共 ${deliveries.length} 条`,
-                  status: 'normal',
-                })
-              }
-            >
-              <Export size={14} weight="bold" />
-              导出 CSV
-            </Button>
-          }
-          renderSubComponent={(row) => (
-            <div className="flex flex-wrap items-center justify-between gap-4 text-[13px]">
-              <div className="flex min-w-0 flex-1 flex-col gap-1">
-                <span className="font-bold text-glaze-n900">
-                  备注 · {row.original.pr}
-                </span>
-                <p className="m-0 leading-relaxed text-glaze-n700">{row.original.summary}</p>
-              </div>
-              <div className="flex shrink-0 items-center gap-2">
-                <HueTag hue={row.original.groupHue} size="sm">
-                  目标日 {row.original.targetDate}
-                </HueTag>
-                {row.original.stateKey !== 'done' && (
-                  <Button
-                    size="sm"
-                    variant="soft"
-                    hue="mint"
-                    onClick={() => handleMarkDeliveriesDone([row.original.id])}
-                  >
-                    标为完成
-                  </Button>
-                )}
-              </div>
+        <Tile size="f" className="justify-start gap-4 sm:px-7">
+          <DataTableHeader>
+            <DataTableTitle>重点交付</DataTableTitle>
+            <DataTableActions>
+              <Button
+                size="sm"
+                variant="secondary"
+                onClick={() =>
+                  toast({
+                    title: '已导出 deliveries.csv',
+                    description: `共 ${deliveries.length} 条`,
+                    status: 'normal',
+                  })
+                }
+              >
+                <Export size={14} weight="bold" />
+                导出 CSV
+              </Button>
+            </DataTableActions>
+          </DataTableHeader>
+          <DataTableToolbar>
+            <DataTableSearch table={highlightTable} placeholder="搜索交付名称、编号或负责人…" />
+            <DataTableFacetFilter
+              table={highlightTable}
+              columnId="stateKey"
+              aria-label="交付状态筛选"
+              options={[
+                { value: 'doing', label: '进行中' },
+                { value: 'done', label: '已完成' },
+                { value: 'risk', label: '需关注' },
+              ]}
+            />
+            <DataTableResetFilters table={highlightTable} />
+            <div className="ml-auto flex items-center gap-2">
+              {!compactDensity && (
+                <DataTableDensityToggle value={highlightDensity} onValueChange={setHighlightDensity} />
+              )}
+              <DataTableColumnToggle table={highlightTable} />
             </div>
-          )}
-          bulkActions={(rows, clear) => (
+          </DataTableToolbar>
+          <DataTableSelectionBar table={highlightTable}>
             <>
               <Button
                 size="sm"
                 variant="primary"
                 onClick={() => {
-                  handleMarkDeliveriesDone(rows.map((r) => r.id))
-                  clear()
+                  handleMarkDeliveriesDone(highlightTableSelected.map((r) => r.id))
+                  highlightTable.setRowSelection({})
                 }}
               >
                 标为完成
@@ -2787,17 +2882,47 @@ function AdminShellWorkspace({
                 variant="secondary"
                 onClick={() => {
                   toast({
-                    title: `已导出 ${rows.length} 条`,
+                    title: `已导出 ${highlightTableSelected.length} 条`,
                     status: 'info',
                   })
-                  clear()
+                  highlightTable.setRowSelection({})
                 }}
               >
                 导出选中
               </Button>
             </>
-          )}
-        />
+          </DataTableSelectionBar>
+          <DataTable
+            table={highlightTable}
+            density={compactDensity ? 'compact' : highlightDensity}
+            renderSubComponent={(row) => (
+              <div className="flex flex-wrap items-center justify-between gap-4 text-[13px]">
+                <div className="flex min-w-0 flex-1 flex-col gap-1">
+                  <span className="font-bold text-glaze-n900">
+                    备注 · {row.original.pr}
+                  </span>
+                  <p className="m-0 leading-relaxed text-glaze-n700">{row.original.summary}</p>
+                </div>
+                <div className="flex shrink-0 items-center gap-2">
+                  <HueTag hue={row.original.groupHue} size="sm">
+                    目标日 {row.original.targetDate}
+                  </HueTag>
+                  {row.original.stateKey !== 'done' && (
+                    <Button
+            size="sm"
+            variant="soft"
+            hue="mint"
+            onClick={() => handleMarkDeliveriesDone([row.original.id])}
+          >
+            标为完成
+          </Button>
+        )}
+      </div>
+    </div>
+  )}
+          />
+          <DataTablePagination table={highlightTable} pageSizeOptions={[5, 8, 15]} />
+        </Tile>
       </Grid>
     )
   }
@@ -2889,7 +3014,7 @@ function AdminShellWorkspace({
               <div className="hidden xl:block">
                 <SegmentedControl
                   size="sm"
-                  ariaLabel="时间范围"
+                  aria-label="时间范围"
                   value={timeRange}
                   onValueChange={setTimeRange}
                   options={[
@@ -2901,132 +3026,135 @@ function AdminShellWorkspace({
               </div>
 
               {/* Quick Create Dropdown Menu */}
-              <Menu
-                align="end"
-                items={[
-                  {
-                    id: 'qc-project',
-                    label: '新建项目',
-                    icon: <FolderSimple size={15} />,
-                    shortcut: 'N',
-                    onSelect: () => setNewProjectOpen(true),
-                  },
-                  {
-                    id: 'qc-invite',
-                    label: '邀请成员',
-                    icon: <UserPlus size={15} />,
-                    onSelect: () => navigate('platform/access/roles'),
-                  },
-                  {
-                    id: 'qc-report',
-                    label: '导出报表',
-                    icon: <Export size={15} />,
-                    separatorBefore: true,
-                    onSelect: () =>
+              <Menu>
+                <MenuTrigger
+                  render={
+                    <Button variant="primary" size="sm">
+                      <Plus size={14} weight="bold" />
+                      <span className="hidden sm:inline">新建</span>
+                    </Button>
+                  }
+                />
+                <MenuContent align="end">
+                  <MenuItem onClick={() => setNewProjectOpen(true)}>
+                    <FolderSimple size={15} />
+                    新建项目
+                    <MenuShortcut>N</MenuShortcut>
+                  </MenuItem>
+                  <MenuItem onClick={() => navigate('platform/access/roles')}>
+                    <UserPlus size={15} />
+                    邀请成员
+                  </MenuItem>
+                  <MenuSeparator />
+                  <MenuItem
+                    onClick={() =>
                       toast({
                         title: '报表已导出',
                         description: `${currentMeta.title} (${timeRange}).pdf`,
                         status: 'normal',
-                      }),
-                  },
-                ]}
-                trigger={
-                  <Button variant="primary" size="sm">
-                    <Plus size={14} weight="bold" />
-                    <span className="hidden sm:inline">新建</span>
-                  </Button>
-                }
-              />
+                      })
+                    }
+                  >
+                    <Export size={15} />
+                    导出报表
+                  </MenuItem>
+                </MenuContent>
+              </Menu>
 
               {/* Notification Center Popover */}
-              <Popover
-                align="end"
-                side="bottom"
-                title="通知"
-                description={
-                  dndMode
-                    ? '免打扰中'
-                    : unreadCount > 0
-                      ? `${unreadCount} 条未读`
-                      : '全部已读'
-                }
-                className="w-84 p-4"
-                trigger={
-                  <button
-                    type="button"
-                    aria-label="通知"
-                    className="relative inline-flex h-9.5 w-9.5 cursor-pointer items-center justify-center rounded-full bg-glaze-n25 text-glaze-n700 transition-colors hover:bg-glaze-n150 hover:text-glaze-n900 data-popup-open:bg-glaze-n150"
-                  >
-                    {dndMode ? <BellSlash size={17} weight="duotone" /> : <Bell size={17} weight="duotone" />}
-                    {unreadCount > 0 && !dndMode && (
-                      <span className="absolute top-1.5 right-1.5 h-2 w-2 rounded-full bg-glaze-coral-500" />
-                    )}
-                  </button>
-                }
-              >
-                <div className="flex flex-col gap-2">
-                  {inbox.slice(0, 3).map((item) => (
+              <Popover>
+                <PopoverTrigger
+                  render={
                     <button
-                      key={item.id}
                       type="button"
-                      onClick={() => {
-                        handleMarkRead(item.id)
-                        navigate('inbox')
-                      }}
-                      className={cn(
-                        'flex cursor-pointer flex-col gap-0.5 rounded-control p-2.5 text-left transition-colors hover:bg-glaze-n25',
-                        item.unread && 'bg-glaze-periwinkle-50/60',
+                      aria-label="通知"
+                      className="relative inline-flex h-9.5 w-9.5 cursor-pointer items-center justify-center rounded-full bg-glaze-n25 text-glaze-n700 transition-colors hover:bg-glaze-n150 hover:text-glaze-n900 data-popup-open:bg-glaze-n150"
+                    >
+                      {dndMode ? <BellSlash size={17} weight="duotone" /> : <Bell size={17} weight="duotone" />}
+                      {unreadCount > 0 && !dndMode && (
+                        <span className="absolute top-1.5 right-1.5 h-2 w-2 rounded-full bg-glaze-coral-500" />
                       )}
-                    >
-                      <div className="flex items-center justify-between gap-2">
-                        <span className="truncate text-[12.5px] font-bold text-glaze-n900">
-                          {item.title}
+                    </button>
+                  }
+                />
+                <PopoverContent side="bottom" align="end" className="w-84 p-4">
+                  <PopoverHeader>
+                    <PopoverTitle>通知</PopoverTitle>
+                    <PopoverDescription>
+                      {dndMode
+                        ? '免打扰中'
+                        : unreadCount > 0
+                          ? `${unreadCount} 条未读`
+                          : '全部已读'}
+                    </PopoverDescription>
+                  </PopoverHeader>
+                  <div className="flex flex-col gap-2">
+                    {inbox.slice(0, 3).map((item) => (
+                      <button
+                        key={item.id}
+                        type="button"
+                        onClick={() => {
+                          handleMarkRead(item.id)
+                          navigate('inbox')
+                        }}
+                        className={cn(
+                          'flex cursor-pointer flex-col gap-0.5 rounded-control p-2.5 text-left transition-colors hover:bg-glaze-n25',
+                          item.unread && 'bg-glaze-periwinkle-50/60',
+                        )}
+                      >
+                        <div className="flex items-center justify-between gap-2">
+                          <span className="truncate text-[12.5px] font-bold text-glaze-n900">
+                            {item.title}
+                          </span>
+                          {item.unread && <StatusDot status="info" className="size-1.5" />}
+                        </div>
+                        <span className="text-[11px] text-glaze-n500">
+                          {item.sender} · {item.time}
                         </span>
-                        {item.unread && <StatusDot status="info" size={6} />}
-                      </div>
-                      <span className="text-[11px] text-glaze-n500">
-                        {item.sender} · {item.time}
-                      </span>
-                    </button>
-                  ))}
-                  <div className="mt-1 flex items-center justify-between border-t border-glaze-n50 pt-2.5">
-                    <button
-                      type="button"
-                      onClick={() => navigate('inbox')}
-                      className="cursor-pointer text-[12px] font-semibold text-glaze-periwinkle-700 hover:underline"
-                    >
-                      查看全部
-                    </button>
-                    {unreadCount > 0 && (
+                      </button>
+                    ))}
+                    <div className="mt-1 flex items-center justify-between border-t border-glaze-n50 pt-2.5">
                       <button
                         type="button"
-                        onClick={handleMarkAllRead}
-                        className="cursor-pointer text-[12px] font-semibold text-glaze-n600 hover:text-glaze-n900"
+                        onClick={() => navigate('inbox')}
+                        className="cursor-pointer text-[12px] font-semibold text-glaze-periwinkle-700 hover:underline"
                       >
-                        全部已读
+                        查看全部
                       </button>
-                    )}
+                      {unreadCount > 0 && (
+                        <button
+                          type="button"
+                          onClick={handleMarkAllRead}
+                          className="cursor-pointer text-[12px] font-semibold text-glaze-n600 hover:text-glaze-n900"
+                        >
+                          全部已读
+                        </button>
+                      )}
+                    </div>
                   </div>
-                </div>
+                </PopoverContent>
               </Popover>
 
               {/* Topbar User Avatar Menu */}
-              <Menu
-                align="end"
-                items={userMenuItems}
-                trigger={
-                  <button
-                    type="button"
-                    aria-label="用户菜单"
-                    className="relative inline-flex cursor-pointer items-center rounded-full p-0.5 transition-opacity hover:opacity-90 outline-none focus-visible:ring-2 focus-visible:ring-glaze-periwinkle-500"
-                  >
-                    <Avatar fallback="林" hue="sky" size="sm" />
-                    <span className="absolute right-0 bottom-0 rounded-full bg-glaze-n0 p-0.5">
-                      <StatusDot status={PRESENCE_META[presence].status} size={6} />
-                    </span>
-                  </button>
-                }
-              />
+              <Menu>
+                <MenuTrigger
+                  render={
+                    <button
+                      type="button"
+                      aria-label="用户菜单"
+                      className="relative inline-flex cursor-pointer items-center rounded-full p-0.5 transition-opacity hover:opacity-90 outline-none focus-visible:ring-2 focus-visible:ring-glaze-periwinkle-500"
+                    >
+                      <Avatar hue="sky" size="sm"><AvatarFallback>林</AvatarFallback></Avatar>
+                      <span className="absolute right-0 bottom-0 rounded-full bg-glaze-n0 p-0.5">
+                        <StatusDot status={PRESENCE_META[presence].status} className="size-1.5" />
+                      </span>
+                    </button>
+                  }
+                />
+                <MenuContent align="end">
+                  {userMenuItems}
+                </MenuContent>
+              </Menu>
             </div>
             </div>
           </header>
@@ -3043,10 +3171,7 @@ function AdminShellWorkspace({
             <div className="flex flex-wrap items-end justify-between gap-4 px-1">
               <div className="flex flex-col gap-1">
                 <div className="flex flex-wrap items-center gap-2">
-                  <StatusPill
-                    status={dndMode ? 'warning' : 'normal'}
-                    label={dndMode ? '免打扰中' : '系统正常'}
-                  />
+                  <StatusPill status={dndMode ? 'warning' : 'normal'}>{dndMode ? '免打扰中' : '系统正常'}</StatusPill>
                 </div>
                 <h1 className="m-0 font-glaze-display text-[32px] leading-10 font-extrabold tracking-[-0.02em] text-glaze-sky-900 sm:text-[36px]">
                   {currentMeta.title}
@@ -3060,7 +3185,7 @@ function AdminShellWorkspace({
                 <div className="xl:hidden">
                   <SegmentedControl
                     size="sm"
-                    ariaLabel="时间范围"
+                    aria-label="时间范围"
                     value={timeRange}
                     onValueChange={setTimeRange}
                     options={[
@@ -3110,174 +3235,179 @@ function AdminShellWorkspace({
           if (!open) setCmdQuery('')
         }}
         title="命令面板"
-        maxWidth="540px"
+        className="max-w-[540px]"
       >
-        <CommandInput
-          autoFocus
-          value={cmdQuery}
-          onValueChange={setCmdQuery}
-          placeholder="搜索页面、项目或标签…"
-        />
-        <CommandList className="max-h-72">
-          <CommandEmpty>没有找到「{cmdQuery}」</CommandEmpty>
+        <CommandMenu loop>
+          <CommandInput
+            autoFocus
+            value={cmdQuery}
+            onValueChange={setCmdQuery}
+            placeholder="搜索页面、项目或标签…"
+          />
+          <CommandList className="max-h-72">
+            <CommandEmpty>没有找到「{cmdQuery}」</CommandEmpty>
 
-          <CommandGroup heading="页面">
-            {commandRouteEntries.map((entry) => (
+            <CommandGroup heading="页面">
+              {commandRouteEntries.map((entry) => (
+                <CommandItem
+                  key={entry.id}
+                  value={`${entry.label} ${entry.group}`}
+                  keywords={[entry.id, entry.group]}
+                  onSelect={() => {
+                    entry.action()
+                    setCmdOpen(false)
+                    setCmdQuery('')
+                  }}
+                  className="justify-between gap-3"
+                >
+                  <span className="text-[13.5px] font-bold">{entry.label}</span>
+                  <span className="rounded-full bg-glaze-n50 px-2.5 py-0.5 text-[11px] font-semibold text-glaze-n600">
+                    {entry.group}
+                  </span>
+                </CommandItem>
+              ))}
+            </CommandGroup>
+
+            <CommandSeparator />
+
+            <CommandGroup heading="项目">
+              {commandProjectEntries.map((entry) => (
+                <CommandItem
+                  key={entry.id}
+                  value={entry.label}
+                  keywords={['项目', entry.group]}
+                  onSelect={() => {
+                    entry.action()
+                    setCmdOpen(false)
+                    setCmdQuery('')
+                  }}
+                  className="justify-between gap-3"
+                >
+                  <span className="text-[13.5px] font-bold">{entry.label}</span>
+                  <span className="rounded-full bg-glaze-n50 px-2.5 py-0.5 text-[11px] font-semibold text-glaze-n600">
+                    {entry.group}
+                  </span>
+                </CommandItem>
+              ))}
+            </CommandGroup>
+
+            <CommandSeparator />
+
+            <CommandGroup heading="标签">
+              {commandTagEntries.map((entry) => (
+                <CommandItem
+                  key={entry.id}
+                  value={entry.label}
+                  keywords={['标签', entry.group]}
+                  onSelect={() => {
+                    entry.action()
+                    setCmdOpen(false)
+                    setCmdQuery('')
+                  }}
+                  className="justify-between gap-3"
+                >
+                  <span className="text-[13.5px] font-bold">{entry.label}</span>
+                  <span className="rounded-full bg-glaze-n50 px-2.5 py-0.5 text-[11px] font-semibold text-glaze-n600">
+                    {entry.group}
+                  </span>
+                </CommandItem>
+              ))}
+            </CommandGroup>
+
+            <CommandSeparator />
+
+            <CommandGroup heading="布局">
               <CommandItem
-                key={entry.id}
-                value={`${entry.label} ${entry.group}`}
-                keywords={[entry.id, entry.group]}
+                value="切换全宽布局 居中布局 宽度"
+                keywords={['全宽', '宽度', '居中', 'full', 'width', 'layout']}
                 onSelect={() => {
-                  entry.action()
+                  handleSetFullWidth(!isFullWidth)
                   setCmdOpen(false)
                   setCmdQuery('')
                 }}
                 className="justify-between gap-3"
               >
-                <span className="text-[13.5px] font-bold">{entry.label}</span>
+                <span className="text-[13.5px] font-bold">
+                  {isFullWidth ? '切换为居中布局' : '切换为全宽布局'}
+                </span>
                 <span className="rounded-full bg-glaze-n50 px-2.5 py-0.5 text-[11px] font-semibold text-glaze-n600">
-                  {entry.group}
+                  当前：{isFullWidth ? '全宽' : '居中'}
                 </span>
               </CommandItem>
-            ))}
-          </CommandGroup>
-
-          <CommandSeparator />
-
-          <CommandGroup heading="项目">
-            {commandProjectEntries.map((entry) => (
               <CommandItem
-                key={entry.id}
-                value={entry.label}
-                keywords={['项目', entry.group]}
+                value="切换侧边栏外观 悬浮 贴边"
+                keywords={['侧边栏', '贴边', '悬浮', 'floating', 'sidebar', 'dock']}
                 onSelect={() => {
-                  entry.action()
+                  handleSetEdgeSidebar(!isEdgeSidebar)
                   setCmdOpen(false)
                   setCmdQuery('')
                 }}
                 className="justify-between gap-3"
               >
-                <span className="text-[13.5px] font-bold">{entry.label}</span>
+                <span className="text-[13.5px] font-bold">
+                  {isEdgeSidebar ? '切换为悬浮侧栏' : '切换为贴边侧栏'}
+                </span>
                 <span className="rounded-full bg-glaze-n50 px-2.5 py-0.5 text-[11px] font-semibold text-glaze-n600">
-                  {entry.group}
+                  当前：{isEdgeSidebar ? '贴边' : '悬浮'}
                 </span>
               </CommandItem>
-            ))}
-          </CommandGroup>
-
-          <CommandSeparator />
-
-          <CommandGroup heading="标签">
-            {commandTagEntries.map((entry) => (
-              <CommandItem
-                key={entry.id}
-                value={entry.label}
-                keywords={['标签', entry.group]}
-                onSelect={() => {
-                  entry.action()
-                  setCmdOpen(false)
-                  setCmdQuery('')
-                }}
-                className="justify-between gap-3"
-              >
-                <span className="text-[13.5px] font-bold">{entry.label}</span>
-                <span className="rounded-full bg-glaze-n50 px-2.5 py-0.5 text-[11px] font-semibold text-glaze-n600">
-                  {entry.group}
-                </span>
-              </CommandItem>
-            ))}
-          </CommandGroup>
-
-          <CommandSeparator />
-
-          <CommandGroup heading="布局">
-            <CommandItem
-              value="切换全宽布局 居中布局 宽度"
-              keywords={['全宽', '宽度', '居中', 'full', 'width', 'layout']}
-              onSelect={() => {
-                handleSetFullWidth(!isFullWidth)
-                setCmdOpen(false)
-                setCmdQuery('')
-              }}
-              className="justify-between gap-3"
-            >
-              <span className="text-[13.5px] font-bold">
-                {isFullWidth ? '切换为居中布局' : '切换为全宽布局'}
-              </span>
-              <span className="rounded-full bg-glaze-n50 px-2.5 py-0.5 text-[11px] font-semibold text-glaze-n600">
-                当前：{isFullWidth ? '全宽' : '居中'}
-              </span>
-            </CommandItem>
-            <CommandItem
-              value="切换侧边栏外观 悬浮 贴边"
-              keywords={['侧边栏', '贴边', '悬浮', 'floating', 'sidebar', 'dock']}
-              onSelect={() => {
-                handleSetEdgeSidebar(!isEdgeSidebar)
-                setCmdOpen(false)
-                setCmdQuery('')
-              }}
-              className="justify-between gap-3"
-            >
-              <span className="text-[13.5px] font-bold">
-                {isEdgeSidebar ? '切换为悬浮侧栏' : '切换为贴边侧栏'}
-              </span>
-              <span className="rounded-full bg-glaze-n50 px-2.5 py-0.5 text-[11px] font-semibold text-glaze-n600">
-                当前：{isEdgeSidebar ? '贴边' : '悬浮'}
-              </span>
-            </CommandItem>
-          </CommandGroup>
-        </CommandList>
-        <CommandFooter>
-          <span>↑↓ 选择 · Enter 跳转 · Esc 关闭</span>
-          <span>
-            {commandRouteEntries.length + commandProjectEntries.length + commandTagEntries.length + 2}{' '}
-            项命令
-          </span>
-        </CommandFooter>
+            </CommandGroup>
+          </CommandList>
+          <CommandFooter>
+            <span>↑↓ 选择 · Enter 跳转 · Esc 关闭</span>
+            <span>
+              {commandRouteEntries.length + commandProjectEntries.length + commandTagEntries.length + 2}{' '}
+              项命令
+            </span>
+          </CommandFooter>
+        </CommandMenu>
       </CommandDialog>
 
       {/* New Project Dialog (Triggered from Sidebar Section '+' or Topbar '+ 新建') */}
-      <Dialog
-        open={newProjectOpen}
-        onOpenChange={setNewProjectOpen}
-        title="新建项目"
-        footer={
-          <>
+      <Dialog open={newProjectOpen} onOpenChange={setNewProjectOpen}>
+        <DialogContent>
+          <DialogHeader>
+            <DialogTitle>新建项目</DialogTitle>
+          </DialogHeader>
+          <DialogBody>
+            <form id="new-project-form" onSubmit={handleAddProject} className="flex flex-col gap-4">
+              <Field>
+                <FieldLabel>项目名称</FieldLabel>
+                <Input
+                  value={newProjectName}
+                  onChange={(e) => setNewProjectName(e.target.value)}
+                  placeholder="例如：数据中台 3.0"
+                  required
+                />
+              </Field>
+              <Field>
+                <FieldLabel>颜色</FieldLabel>
+                <Select
+                  items={PROJECT_HUE_OPTIONS}
+                  value={newProjectHue}
+                  onValueChange={(v) => v && setNewProjectHue(v)}
+                >
+                  <SelectTrigger>
+                    <SelectValue placeholder="请选择" />
+                  </SelectTrigger>
+                  <SelectContent>
+                    {PROJECT_HUE_OPTIONS.map((o) => (
+                      <SelectItem key={o.value} value={o.value}>
+                        {o.label}
+                      </SelectItem>
+                    ))}
+                  </SelectContent>
+                </Select>
+              </Field>
+            </form>
+          </DialogBody>
+          <DialogFooter>
             <DialogClose render={<Button variant="secondary">取消</Button>} />
             <Button variant="primary" type="submit" form="new-project-form">
               创建
             </Button>
-          </>
-        }
-      >
-        <form id="new-project-form" onSubmit={handleAddProject} className="flex flex-col gap-4">
-          <Field>
-            <FieldLabel>项目名称</FieldLabel>
-            <Input
-              value={newProjectName}
-              onChange={(e) => setNewProjectName(e.target.value)}
-              placeholder="例如：数据中台 3.0"
-              required
-            />
-          </Field>
-          <Field>
-            <FieldLabel>颜色</FieldLabel>
-            <Select
-              value={newProjectHue}
-              onValueChange={(v) => setNewProjectHue(v as Hue)}
-              options={[
-                { value: 'sky', label: '天蓝' },
-                { value: 'mint', label: '薄荷' },
-                { value: 'periwinkle', label: '长春花' },
-                { value: 'peach', label: '杏桃' },
-                { value: 'lilac', label: '丁香' },
-                { value: 'rose', label: '玫瑰' },
-                { value: 'aqua', label: '湖水' },
-                { value: 'coral', label: '珊瑚' },
-              ]}
-            />
-          </Field>
-        </form>
+          </DialogFooter>
+        </DialogContent>
       </Dialog>
     </>
   )

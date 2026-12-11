@@ -1,6 +1,13 @@
 import * as React from 'react'
 import {
   AiConfirmation,
+  AiConfirmationActions,
+  AiConfirmationApprove,
+  AiConfirmationCommand,
+  AiConfirmationDescription,
+  AiConfirmationHeader,
+  AiConfirmationReject,
+  AiConfirmationTitle,
   type AiConfirmationRisk,
   type AiConfirmationState,
 } from '@/components/ui/ai-confirmation'
@@ -34,16 +41,18 @@ export function AiApprovalCard({
   }
 
   return (
-    <Tile size="w" tone={tone} padding="compact" className="justify-between gap-2">
-      <AiConfirmation
-        state={state}
-        risk={risk}
-        title={title}
-        description={description}
-        command={command}
-        onApprove={() => decide('approved')}
-        onReject={() => decide('rejected')}
-      />
+    <Tile size="w" tone={tone} className="p-5 justify-between gap-2">
+      <AiConfirmation state={state} risk={risk}>
+        <AiConfirmationHeader>
+          <AiConfirmationTitle>{title}</AiConfirmationTitle>
+          <AiConfirmationDescription>{description}</AiConfirmationDescription>
+        </AiConfirmationHeader>
+        {command && <AiConfirmationCommand>{command}</AiConfirmationCommand>}
+        <AiConfirmationActions>
+          <AiConfirmationReject onClick={() => decide('rejected')} />
+          <AiConfirmationApprove onClick={() => decide('approved')} />
+        </AiConfirmationActions>
+      </AiConfirmation>
       {state !== 'requested' && (
         <div className="flex justify-end">
           <button

@@ -33,10 +33,7 @@ export interface ResizablePanelGroupProps extends GroupProps {
   className?: string
 }
 
-/**
- * 可拖拽调整尺寸的面板分组容器（基于 react-resizable-panels v4 Group）。
- * 支持水平/垂直嵌套布局、键盘无障碍调节、持久化布局与双模式拖拽预览。
- */
+/** 一组可调分栏（react-resizable-panels v4 的 Group），可嵌套。 */
 export function ResizablePanelGroup({
   orientation = 'horizontal',
   className,
@@ -62,10 +59,7 @@ export interface ResizablePanelProps extends PanelProps {
   className?: string
 }
 
-/**
- * 面板分组内的独立可调面板。
- * 在 react-resizable-panels v4 中：数字按 px 解析，带 "%" 的字符串按百分比解析（如 defaultSize="30%"、minSize="15%"）。
- */
+/** 单个分栏。尺寸数字按 px、带 "%" 的字符串按百分比解析（如 defaultSize="30%"）。 */
 export function ResizablePanel({ className, ...props }: ResizablePanelProps) {
   return (
     <Panel
@@ -87,10 +81,7 @@ export interface ResizableHandleProps extends SeparatorProps {
   className?: string
 }
 
-/**
- * 面板间的可拖拽分隔把手，自动感知父级 ResizablePanelGroup 的水平/垂直方向。
- * 支持鼠标/触控拖拽、方向键步进调整、Home/End 极值跳转与双击复位默认尺寸。
- */
+/** 分栏之间的拖动把手，方向跟随父级 ResizablePanelGroup。 */
 export function ResizableHandle({
   withHandle = false,
   variant = 'line',
@@ -151,12 +142,13 @@ export function ResizableHandle({
         children
       ) : withHandle ? (
         <div
+          data-slot="resizable-handle-grip"
           aria-hidden="true"
           className={cn(
-            'z-10 flex items-center justify-center rounded-full border border-glaze-n100 bg-glaze-n0 text-glaze-n500 shadow-[0_1px_2px_rgba(16,24,40,0.08)] transition-[background-color,border-color,color,transform] duration-150 ease-[cubic-bezier(0.2,0,0,1)]',
+            'z-10 flex items-center justify-center rounded-full border border-glaze-n100 bg-glaze-n0 text-glaze-n500 shadow-glaze-subtle transition-[background-color,border-color,color,transform] duration-150 ease-[cubic-bezier(0.2,0,0,1)]',
             'group-data-[separator=hover]:border-[var(--glaze-resize-hover)] group-data-[separator=hover]:text-[var(--glaze-resize-ink)]',
             'group-data-[separator=focus]:border-[var(--glaze-resize-active)] group-data-[separator=focus]:bg-[var(--glaze-resize-soft)] group-data-[separator=focus]:text-[var(--glaze-resize-ink)] group-data-[separator=focus]:ring-2 group-data-[separator=focus]:ring-[var(--glaze-resize-active)]/35',
-            'group-data-[separator=active]:scale-105 group-data-[separator=active]:border-[var(--glaze-resize-active)] group-data-[separator=active]:bg-[var(--glaze-resize-active)] group-data-[separator=active]:text-white',
+            'group-data-[separator=active]:scale-105 group-data-[separator=active]:border-[var(--glaze-resize-active)] group-data-[separator=active]:bg-[var(--glaze-resize-active)] group-data-[separator=active]:text-glaze-on-accent',
             isVerticalGroup ? 'h-4 w-8' : 'h-8 w-4',
           )}
         >
@@ -168,6 +160,7 @@ export function ResizableHandle({
         </div>
       ) : variant === 'pill' || variant === 'gap' ? (
         <span
+          data-slot="resizable-handle-bar"
           aria-hidden="true"
           className={cn(
             'rounded-full transition-[background-color,transform,opacity] duration-150 ease-[cubic-bezier(0.2,0,0,1)]',
@@ -194,10 +187,7 @@ export interface ResizableSeparatorOverlayProps extends SeparatorOverlayProps {
   className?: string
 }
 
-/**
- * 搭配 ResizablePanelGroup 的 resizePreviewMode="separator" 使用的延迟拖拽预览线，
- * 拖拽过程中仅渲染轻量化预览指示线，松手后一次性提交布局变更（适合复杂图表/大表格面板）。
- */
+/** 配合 ResizablePanelGroup 的 resizePreviewMode="separator"：拖动时只画预览线，松手后才改布局。 */
 export function ResizableSeparatorOverlay({
   hue = 'periwinkle',
   className,
@@ -208,12 +198,9 @@ export function ResizableSeparatorOverlay({
   return (
     <SeparatorOverlay
       data-slot="resizable-separator-overlay"
-      style={{
-        backgroundColor: palette[500],
-        ...style,
-      }}
+      style={{ '--glaze-resize-active': palette[500], ...style } as React.CSSProperties}
       className={cn(
-        'rounded-full opacity-90 data-[separator-overlay=inactive]:opacity-40',
+        'rounded-full bg-(--glaze-resize-active) opacity-90 data-[separator-overlay=inactive]:opacity-40',
         className,
       )}
       {...props}

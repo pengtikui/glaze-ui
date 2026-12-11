@@ -49,9 +49,7 @@ export function BarListCard({
             </span>
             <Progress
               value={item.percent}
-              trackColor={theme.track}
-              barColor={theme.accent}
-              height="md"
+              size="md"
             />
           </div>
         ))}

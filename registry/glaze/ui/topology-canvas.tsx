@@ -22,7 +22,6 @@ import {
   isTopologyGroupNode,
   traceTopologyPath,
   useTopologyLayout,
-  useTopologyView,
   type TopologyDirection,
   type TopologyFlowEdge,
   type TopologyFlowNode,
@@ -47,7 +46,7 @@ const DEFAULT_FIT_VIEW_OPTIONS: FitViewOptions = {
 export interface TopologyCanvasProps
   extends Omit<
     ReactFlowProps<TopologyFlowNode, TopologyFlowEdge>,
-    'nodes' | 'edges' | 'nodeTypes' | 'edgeTypes' | 'onNodeClick' | 'onEdgeClick' | 'onSelectionChange'
+    'nodes' | 'edges' | 'onSelectionChange'
   > {
   /** Topology nodes (including optional `topologyGroup` parent containers) */
   nodes: TopologyFlowNode[]
@@ -87,8 +86,12 @@ export interface TopologyCanvasProps
   layoutOptions?: Omit<TopologyLayoutOptions, 'direction' | 'density'>
   /** Automatically re-fit viewport when `fitViewKey` changes */
   fitViewKey?: string | number
-  /** Container className (must supply explicit height or flex-1) */
+  /** 加在画布容器上，可改尺寸、圆角、底色；容器默认撑满父元素 */
   className?: string
+  /** 自定义节点类型，和内置的 `topologyNode`、`topologyGroup` 合并；同名时替换内置节点。尺寸与内置卡片不同的节点，在节点上写 `width` / `height` 供自动布局使用 */
+  nodeTypes?: ReactFlowProps<TopologyFlowNode, TopologyFlowEdge>['nodeTypes']
+  /** 自定义连线类型，和内置的 `topologyEdge` 合并；同名时替换内置连线 */
+  edgeTypes?: ReactFlowProps<TopologyFlowNode, TopologyFlowEdge>['edgeTypes']
   /** Floating overlay children (`TopologyToolbar`, `TopologyLegend`, `TopologyMinimap`, etc.) */
   children?: React.ReactNode
 }
@@ -114,9 +117,22 @@ function TopologyCanvasInner({
   layoutOptions,
   fitViewKey,
   className,
+  nodeTypes,
+  edgeTypes,
+  onNodeClick,
+  onEdgeClick,
+  onPaneClick,
   children,
   ...rest
 }: TopologyCanvasProps) {
+  const mergedNodeTypes = React.useMemo(
+    () => (nodeTypes ? { ...GLAZE_NODE_TYPES, ...nodeTypes } : GLAZE_NODE_TYPES),
+    [nodeTypes],
+  )
+  const mergedEdgeTypes = React.useMemo(
+    () => (edgeTypes ? { ...GLAZE_EDGE_TYPES, ...edgeTypes } : GLAZE_EDGE_TYPES),
+    [edgeTypes],
+  )
   const { fitView } = useReactFlow()
   const {
     nodes: resolvedNodes,
@@ -243,7 +259,8 @@ function TopologyCanvasInner({
   }, [fitViewKey, direction, layoutVersion, autoLayout, isLayouting, fitView])
 
   const handleNodeClick: NodeMouseHandler<TopologyFlowNode> = React.useCallback(
-    (_event, node) => {
+    (event, node) => {
+      onNodeClick?.(event, node)
       if (performance.now() - lastDismissedAtRef.current < 360) return
       selectItem(
         selection?.type === 'node' && selection.id === node.id
@@ -251,11 +268,12 @@ function TopologyCanvasInner({
           : { type: 'node', id: node.id },
       )
     },
-    [selectItem, selection],
+    [selectItem, selection, onNodeClick],
   )
 
   const handleEdgeClick: EdgeMouseHandler<TopologyFlowEdge> = React.useCallback(
-    (_event, edge) => {
+    (event, edge) => {
+      onEdgeClick?.(event, edge)
       if (performance.now() - lastDismissedAtRef.current < 360) return
       selectItem(
         selection?.type === 'edge' && selection.id === edge.id
@@ -263,12 +281,16 @@ function TopologyCanvasInner({
           : { type: 'edge', id: edge.id },
       )
     },
-    [selectItem, selection],
+    [selectItem, selection, onEdgeClick],
   )
 
-  const handlePaneClick = React.useCallback(() => {
-    if (selection) selectItem(null)
-  }, [selection, selectItem])
+  const handlePaneClick = React.useCallback(
+    (event: React.MouseEvent) => {
+      onPaneClick?.(event)
+      if (selection) selectItem(null)
+    },
+    [selection, selectItem, onPaneClick],
+  )
 
   const ctxValue = React.useMemo(
     () => ({
@@ -300,6 +322,7 @@ function TopologyCanvasInner({
   return (
     <TopologyViewContext.Provider value={ctxValue}>
       <div
+        data-slot="topology-canvas"
         data-surface={surface}
         data-direction={direction}
         className={cn(
@@ -311,8 +334,8 @@ function TopologyCanvasInner({
         <ReactFlow<TopologyFlowNode, TopologyFlowEdge>
           nodes={interactiveNodes}
           edges={edges}
-          nodeTypes={GLAZE_NODE_TYPES}
-          edgeTypes={GLAZE_EDGE_TYPES}
+          nodeTypes={mergedNodeTypes}
+          edgeTypes={mergedEdgeTypes}
           onNodesChange={draggable ? handleNodesChange : undefined}
           onNodeClick={handleNodeClick}
           onEdgeClick={handleEdgeClick}
@@ -358,5 +381,3 @@ export function TopologyCanvas(props: TopologyCanvasProps) {
     </ReactFlowProvider>
   )
 }
-
-export { useTopologyView as useTopology }

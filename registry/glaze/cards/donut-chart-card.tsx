@@ -50,7 +50,7 @@ export function DonutChartCard({
             variant="donut"
             data={segments}
             tone={tone}
-            height={180}
+            className="h-45"
             innerRadius="64%"
             outerRadius="92%"
             paddingAngle={3}

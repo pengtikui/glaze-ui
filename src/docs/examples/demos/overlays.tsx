@@ -8,20 +8,67 @@ import {
   SlidersHorizontal,
   Trash,
 } from '@phosphor-icons/react'
-import { AlertDialog } from '@/components/ui/alert-dialog'
-import { Avatar, AvatarGroup } from '@/components/ui/avatar'
+import {
+  AlertDialog,
+  AlertDialogAction,
+  AlertDialogCancel,
+  AlertDialogContent,
+  AlertDialogDescription,
+  AlertDialogFooter,
+  AlertDialogHeader,
+  AlertDialogTitle,
+  AlertDialogTrigger,
+} from '@/components/ui/alert-dialog'
+import { Avatar, AvatarFallback, AvatarGroup, AvatarGroupCount } from '@/components/ui/avatar'
 import { Button } from '@/components/ui/button'
 import { Checkbox } from '@/components/ui/checkbox'
-import { Dialog, DialogClose } from '@/components/ui/dialog'
-import { Drawer } from '@/components/ui/drawer'
+import {
+  Dialog,
+  DialogBody,
+  DialogClose,
+  DialogContent,
+  DialogDescription,
+  DialogFooter,
+  DialogHeader,
+  DialogTitle,
+  DialogTrigger,
+} from '@/components/ui/dialog'
+import {
+  Drawer,
+  DrawerBody,
+  DrawerClose,
+  DrawerContent,
+  DrawerDescription,
+  DrawerFooter,
+  DrawerHeader,
+  DrawerTitle,
+  DrawerTrigger,
+} from '@/components/ui/drawer'
 import { Field, FieldLabel } from '@/components/ui/field'
 import { HueTag } from '@/components/ui/hue-tag'
 import { Input } from '@/components/ui/input'
-import { Meter } from '@/components/ui/meter'
-import { Popover } from '@/components/ui/popover'
-import { PreviewCard } from '@/components/ui/preview-card'
-import { Progress, SegmentedProgress } from '@/components/ui/progress'
-import { Slider } from '@/components/ui/slider'
+import { Meter, MeterLabel, MeterValue } from '@/components/ui/meter'
+import {
+  Popover,
+  PopoverContent,
+  PopoverDescription,
+  PopoverHeader,
+  PopoverTitle,
+  PopoverTrigger,
+} from '@/components/ui/popover'
+import {
+  PreviewCard,
+  PreviewCardContent,
+  PreviewCardTrigger,
+} from '@/components/ui/preview-card'
+import {
+  Progress,
+  ProgressLabel,
+  ProgressRing,
+  ProgressValue,
+  SegmentedProgress,
+} from '@/components/ui/progress'
+import { Slider, SliderControl, SliderLabel, SliderValue } from '@/components/ui/slider'
 import { SparkChart } from '@/components/ui/spark-chart'
 import { StatusDot } from '@/components/ui/status-dot'
 import { StatusPill } from '@/components/ui/status-pill'
@@ -34,8 +81,18 @@ import {
   useToast,
   type ToastPosition,
 } from '@/components/ui/toast'
-import { Tooltip } from '@/components/ui/tooltip'
+import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip'
 import type { ComponentDemoGroup } from '@/docs/examples/types'
+import type { Hue } from '@/lib/tokens'
+
+const TEAM_AVATARS: { label: string; hue: Hue }[] = [
+  { label: '林', hue: 'rose' },
+  { label: '周', hue: 'aqua' },
+  { label: '陈', hue: 'sky' },
+  { label: '顾', hue: 'peach' },
+  { label: '许', hue: 'mint' },
+  { label: '沈', hue: 'lilac' },
+]
 
 const SIDE_LABEL = { top: '上方', right: '右侧', bottom: '下方', left: '左侧' } as const
 
@@ -61,32 +118,33 @@ function DialogControlledFormDemo() {
   }
 
   return (
-    <Dialog
-      open={open}
-      onOpenChange={setOpen}
-      trigger={<Button variant="primary">编辑</Button>}
-      title="编辑监控入口"
-      footer={
-        <>
+    <Dialog open={open} onOpenChange={setOpen}>
+      <DialogTrigger render={<Button variant="primary">编辑</Button>} />
+      <DialogContent>
+        <DialogHeader>
+          <DialogTitle>编辑监控入口</DialogTitle>
+        </DialogHeader>
+        <DialogBody>
+          <form id="edit-service-form" onSubmit={handleSave} className="flex flex-col gap-3">
+            <Field name="name">
+              <FieldLabel>服务名称</FieldLabel>
+              <Input value={name} onChange={(e) => setName(e.target.value)} required />
+            </Field>
+            <Field name="url">
+              <FieldLabel>访问地址</FieldLabel>
+              <Input value={url} onChange={(e) => setUrl(e.target.value)} required />
+            </Field>
+          </form>
+        </DialogBody>
+        <DialogFooter>
           <Button variant="secondary" onClick={() => setOpen(false)}>
             取消
           </Button>
           <Button type="submit" form="edit-service-form">
             保存
           </Button>
-        </>
-      }
-    >
-      <form id="edit-service-form" onSubmit={handleSave} className="flex flex-col gap-3">
-        <Field name="name">
-          <FieldLabel>服务名称</FieldLabel>
-          <Input value={name} onChange={(e) => setName(e.target.value)} required />
-        </Field>
-        <Field name="url">
-          <FieldLabel>访问地址</FieldLabel>
-          <Input value={url} onChange={(e) => setUrl(e.target.value)} required />
-        </Field>
-      </form>
+        </DialogFooter>
+      </DialogContent>
     </Dialog>
   )
 }
@@ -94,41 +152,49 @@ function DialogControlledFormDemo() {
 function DialogNestedDemo() {
   const toast = useToast()
   return (
-    <Dialog
-      trigger={<Button variant="secondary">发布设置</Button>}
-      title="集群发布设置"
-      footer={<DialogClose render={<Button variant="secondary">完成</Button>} />}
-    >
-      <div className="flex flex-col gap-4">
-        <div className="flex items-center justify-between rounded-[16px] bg-glaze-n25 p-3.5">
-          <div className="flex flex-col">
-            <span className="text-[13px] font-bold">清理全部边缘缓存</span>
-            <span className="text-[12px] text-glaze-n600">将触发全球节点回源刷新</span>
+    <Dialog>
+      <DialogTrigger render={<Button variant="secondary">发布设置</Button>} />
+      <DialogContent>
+        <DialogHeader>
+          <DialogTitle>集群发布设置</DialogTitle>
+        </DialogHeader>
+        <DialogBody>
+          <div className="flex flex-col gap-4">
+            <div className="flex items-center justify-between rounded-[16px] bg-glaze-n25 p-3.5">
+              <div className="flex flex-col">
+                <span className="text-[13px] font-bold">清理全部边缘缓存</span>
+                <span className="text-[12px] text-glaze-n600">将触发全球节点回源刷新</span>
+              </div>
+              <Dialog>
+                <DialogTrigger render={<Button size="sm" variant="danger">清理</Button>} />
+                <DialogContent className="max-w-[400px]">
+                  <DialogHeader>
+                    <DialogTitle>确认清理缓存？</DialogTitle>
+                    <DialogDescription>清理后约 30 秒内回源带宽会短暂上升。</DialogDescription>
+                  </DialogHeader>
+                  <DialogFooter>
+                    <DialogClose render={<Button size="sm" variant="secondary">返回</Button>} />
+                    <DialogClose
+                      render={
+                        <Button
+                          size="sm"
+                          variant="danger"
+                          onClick={() => toast({ title: '缓存清理已开始', status: 'warning' })}
+                        >
+                          确认清理
+                        </Button>
+                      }
+                    />
+                  </DialogFooter>
+                </DialogContent>
+              </Dialog>
+            </div>
           </div>
-          <Dialog
-            maxWidth="400px"
-            trigger={<Button size="sm" variant="danger">清理</Button>}
-            title="确认清理缓存？"
-            description="清理后约 30 秒内回源带宽会短暂上升。"
-            footer={
-              <>
-                <DialogClose render={<Button size="sm" variant="secondary">返回</Button>} />
-                <DialogClose
-                  render={
-                    <Button
-                      size="sm"
-                      variant="danger"
-                      onClick={() => toast({ title: '缓存清理已开始', status: 'warning' })}
-                    >
-                      确认清理
-                    </Button>
-                  }
-                />
-              </>
-            }
-          />
-        </div>
-      </div>
+        </DialogBody>
+        <DialogFooter>
+          <DialogClose render={<Button variant="secondary">完成</Button>} />
+        </DialogFooter>
+      </DialogContent>
     </Dialog>
   )
 }
@@ -152,16 +218,25 @@ function AlertDialogProgrammaticDemo() {
         onOpenChange={(open) => {
           if (!open) setTarget(null)
         }}
-        title={`卸载卷 ${target ?? ''}？`}
-        description="卸载后正在写入的容器将暂时无法访问该卷，但数据不会被删除。"
-        confirmLabel="确认卸载"
-        cancelLabel="保留挂载"
-        danger
-        onConfirm={() => {
-          toast({ title: `已卸载 ${target}`, status: 'warning' })
-          setTarget(null)
-        }}
-      />
+      >
+        <AlertDialogContent>
+          <AlertDialogHeader>
+            <AlertDialogTitle>{`卸载卷 ${target ?? ''}？`}</AlertDialogTitle>
+            <AlertDialogDescription>
+              卸载后正在写入的容器将暂时无法访问该卷，但数据不会被删除。
+            </AlertDialogDescription>
+          </AlertDialogHeader>
+          <AlertDialogFooter>
+            <AlertDialogCancel>保留挂载</AlertDialogCancel>
+            <AlertDialogAction
+              variant="danger"
+              onClick={() => toast({ title: `已卸载 ${target}`, status: 'warning' })}
+            >
+              确认卸载
+            </AlertDialogAction>
+          </AlertDialogFooter>
+        </AlertDialogContent>
+      </AlertDialog>
     </div>
   )
 }
@@ -185,7 +260,7 @@ function DrawerListDetailDemo() {
             <span className="text-[13px] font-bold text-glaze-n900">{node.name}</span>
             <span className="font-glaze-mono text-[11px] text-glaze-n600">{node.id}</span>
           </div>
-          <StatusPill status={node.status} size="sm" label={node.status === 'normal' ? '健康' : '高负载'} />
+          <StatusPill status={node.status} size="sm">{node.status === 'normal' ? '健康' : '高负载'}</StatusPill>
         </button>
       ))}
       <Drawer
@@ -193,15 +268,26 @@ function DrawerListDetailDemo() {
         onOpenChange={(open) => {
           if (!open) setActive(null)
         }}
-        side="right"
-        title={active ? `${active.name} (${active.id})` : ''}
       >
-        {active && (
-          <div className="flex flex-col gap-4">
-            <Meter value={active.cpu} label="CPU 负载" valueLabel={`${active.cpu}%`} />
-            <Meter value={active.mem} label="内存占用" valueLabel={`${active.mem}%`} />
-          </div>
-        )}
+        <DrawerContent>
+          <DrawerHeader>
+            <DrawerTitle>{active ? `${active.name} (${active.id})` : ''}</DrawerTitle>
+          </DrawerHeader>
+          <DrawerBody>
+            {active && (
+              <div className="flex flex-col gap-4">
+                <Meter value={active.cpu}>
+                  <MeterLabel>CPU 负载</MeterLabel>
+                  <MeterValue>{`${active.cpu}%`}</MeterValue>
+                </Meter>
+                <Meter value={active.mem}>
+                  <MeterLabel>内存占用</MeterLabel>
+                  <MeterValue>{`${active.mem}%`}</MeterValue>
+                </Meter>
+              </div>
+            )}
+          </DrawerBody>
+        </DrawerContent>
       </Drawer>
     </div>
   )
@@ -212,17 +298,21 @@ function AlertDialogControlledDemo() {
   const [open, setOpen] = React.useState(false)
   return (
     <div className="flex flex-wrap items-center gap-3">
-      <AlertDialog
-        open={open}
-        onOpenChange={setOpen}
-        trigger={<Button variant="soft" hue="periwinkle">发布</Button>}
-        title="发布 v2.4.0 到生产环境？"
-        description="将分批滚动更新 14 个边缘节点，预计耗时 2 分钟。"
-        confirmLabel="开始发布"
-        cancelLabel="暂不发布"
-        danger={false}
-        onConfirm={() => toast({ title: 'v2.4.0 开始发布', status: 'normal' })}
-      />
+      <AlertDialog open={open} onOpenChange={setOpen}>
+        <AlertDialogTrigger render={<Button variant="soft" hue="periwinkle">发布</Button>} />
+        <AlertDialogContent>
+          <AlertDialogHeader>
+            <AlertDialogTitle>发布 v2.4.0 到生产环境？</AlertDialogTitle>
+            <AlertDialogDescription>将分批滚动更新 14 个边缘节点，预计耗时 2 分钟。</AlertDialogDescription>
+          </AlertDialogHeader>
+          <AlertDialogFooter>
+            <AlertDialogCancel>暂不发布</AlertDialogCancel>
+            <AlertDialogAction onClick={() => toast({ title: 'v2.4.0 开始发布', status: 'normal' })}>
+              开始发布
+            </AlertDialogAction>
+          </AlertDialogFooter>
+        </AlertDialogContent>
+      </AlertDialog>
     </div>
   )
 }
@@ -235,25 +325,58 @@ function DrawerHeroDemo() {
       <Drawer
         open={rightOpen}
         onOpenChange={setRightOpen}
-        side="right"
-        trigger={<Button variant="primary">右侧抽屉</Button>}
-        title="节点配置检查"
       >
-        <StatusPill status="normal" label="检查全部通过" />
+        <DrawerTrigger render={<Button variant="primary">右侧抽屉</Button>} />
+        <DrawerContent>
+          <DrawerHeader>
+            <DrawerTitle>节点配置检查</DrawerTitle>
+          </DrawerHeader>
+          <DrawerBody>
+            <StatusPill status="normal">检查全部通过</StatusPill>
+          </DrawerBody>
+        </DrawerContent>
       </Drawer>
       <Drawer
         open={bottomOpen}
         onOpenChange={setBottomOpen}
-        side="bottom"
-        trigger={<Button variant="secondary">底部抽屉</Button>}
-        title="快捷操作"
+        swipeDirection="down"
       >
-        <div className="flex flex-wrap gap-2.5">
-          <Button variant="secondary">重启节点</Button>
-          <Button variant="secondary">导出日志</Button>
-        </div>
+        <DrawerTrigger render={<Button variant="secondary">底部抽屉</Button>} />
+        <DrawerContent>
+          <DrawerHeader>
+            <DrawerTitle>快捷操作</DrawerTitle>
+          </DrawerHeader>
+          <DrawerBody>
+            <div className="flex flex-wrap gap-2.5">
+              <Button variant="secondary">重启节点</Button>
+              <Button variant="secondary">导出日志</Button>
+            </div>
+          </DrawerBody>
+        </DrawerContent>
       </Drawer>
     </div>
+  )
+}
+
+function DrawerLeftDemo() {
+  return (
+    <Drawer swipeDirection="left">
+      <DrawerTrigger render={<Button variant="secondary">筛选</Button>} />
+      <DrawerContent className="w-[min(560px,calc(100vw-24px))]">
+        <DrawerHeader>
+          <DrawerTitle>筛选订单</DrawerTitle>
+          <DrawerDescription>已选 3 项</DrawerDescription>
+        </DrawerHeader>
+        <DrawerBody className="flex flex-col gap-3">
+          <Input placeholder="订单号" />
+          <Input placeholder="收货城市" />
+        </DrawerBody>
+        <DrawerFooter className="justify-between">
+          <Button variant="ghost">重置</Button>
+          <DrawerClose render={<Button>应用</Button>} />
+        </DrawerFooter>
+      </DrawerContent>
+    </Drawer>
   )
 }
 
@@ -264,11 +387,32 @@ function DrawerFormFooterDemo() {
     <Drawer
       open={open}
       onOpenChange={setOpen}
-      side="right"
-      trigger={<Button variant="soft" hue="sky">新建规则</Button>}
-      title="新建告警规则"
-      footer={
-        <>
+    >
+      <DrawerTrigger render={<Button variant="soft" hue="sky">新建规则</Button>} />
+      <DrawerContent>
+        <DrawerHeader>
+          <DrawerTitle>新建告警规则</DrawerTitle>
+        </DrawerHeader>
+        <DrawerBody>
+          <div className="flex flex-col gap-4">
+            <Field name="rule">
+              <FieldLabel>规则名称</FieldLabel>
+              <Input defaultValue="CPU 持续超载告警" />
+            </Field>
+            <Slider defaultValue={85} hue="coral">
+              <div className="flex items-center justify-between">
+                <SliderLabel>触发阈值</SliderLabel>
+                <SliderValue>{([value]) => `${value}%`}</SliderValue>
+              </div>
+              <SliderControl />
+            </Slider>
+            <label className="flex cursor-pointer items-center justify-between rounded-[14px] bg-glaze-n25 px-4 py-3 text-[13px] font-semibold">
+              <span>同时通知飞书群</span>
+              <Switch defaultChecked hue="mint" />
+            </label>
+          </div>
+        </DrawerBody>
+        <DrawerFooter>
           <Button variant="secondary" onClick={() => setOpen(false)}>
             取消
           </Button>
@@ -280,20 +424,8 @@ function DrawerFormFooterDemo() {
           >
             保存
           </Button>
-        </>
-      }
-    >
-      <div className="flex flex-col gap-4">
-        <Field name="rule">
-          <FieldLabel>规则名称</FieldLabel>
-          <Input defaultValue="CPU 持续超载告警" />
-        </Field>
-        <Slider defaultValue={85} label="触发阈值" unit="%" hue="coral" />
-        <label className="flex cursor-pointer items-center justify-between rounded-[14px] bg-glaze-n25 px-4 py-3 text-[13px] font-semibold">
-          <span>同时通知飞书群</span>
-          <Switch defaultChecked hue="mint" />
-        </label>
-      </div>
+        </DrawerFooter>
+      </DrawerContent>
     </Drawer>
   )
 }
@@ -302,23 +434,34 @@ function PopoverQuickTuneDemo() {
   const [rate, setRate] = React.useState(60)
   const [auto, setAuto] = React.useState(true)
   return (
-    <Popover
-      trigger={
-        <Button variant="soft" hue="periwinkle">
-          <SlidersHorizontal size={16} weight="bold" />
-          <span>采样率 {rate}%</span>
-        </Button>
-      }
-      title="链路采样"
-      description="修改立即生效"
-    >
-      <div className="flex w-64 flex-col gap-4 pt-2">
-        <Slider value={rate} onValueChange={(v) => setRate(Number(v))} label="采样比例" unit="%" hue="periwinkle" />
-        <label className="flex cursor-pointer items-center justify-between text-[13px] font-medium">
-          <span>异常请求全量采样</span>
-          <Switch size="sm" checked={auto} onCheckedChange={setAuto} hue="mint" />
-        </label>
-      </div>
+    <Popover>
+      <PopoverTrigger
+        render={
+          <Button variant="soft" hue="periwinkle">
+            <SlidersHorizontal size={16} weight="bold" />
+            <span>采样率 {rate}%</span>
+          </Button>
+        }
+      />
+      <PopoverContent>
+        <PopoverHeader>
+          <PopoverTitle>链路采样</PopoverTitle>
+          <PopoverDescription>修改立即生效</PopoverDescription>
+        </PopoverHeader>
+        <div className="flex w-64 flex-col gap-4 pt-2">
+          <Slider value={rate} onValueChange={(v) => setRate(Number(v))} hue="periwinkle">
+            <div className="flex items-center justify-between">
+              <SliderLabel>采样比例</SliderLabel>
+              <SliderValue>{([value]) => `${value}%`}</SliderValue>
+            </div>
+            <SliderControl />
+          </Slider>
+          <label className="flex cursor-pointer items-center justify-between text-[13px] font-medium">
+            <span>异常请求全量采样</span>
+            <Switch size="sm" checked={auto} onCheckedChange={setAuto} hue="mint" />
+          </label>
+        </div>
+      </PopoverContent>
     </Popover>
   )
 }
@@ -784,8 +927,13 @@ function ProgressInteractiveDemo() {
   const [val, setVal] = React.useState(64)
   return (
     <div className="flex w-full max-w-md flex-col gap-4">
-      <Progress value={val} label="上传进度" showValue hue="sky" height="lg" />
-      <Progress value={null} label="正在连接远程节点…" hue="periwinkle" height="sm" />
+      <Progress value={val} hue="sky" size="lg">
+        <ProgressLabel>上传进度</ProgressLabel>
+        <ProgressValue />
+      </Progress>
+      <Progress value={null} hue="periwinkle" size="sm">
+        <ProgressLabel>正在连接远程节点…</ProgressLabel>
+      </Progress>
       <div className="flex items-center gap-2">
         <Button size="sm" variant="secondary" onClick={() => setVal((v) => Math.max(0, v - 15))}>
           -15%
@@ -805,20 +953,23 @@ function MeterInteractiveDemo() {
   const [load, setLoad] = React.useState(62)
   return (
     <div className="flex w-full max-w-md flex-col gap-4">
-      <Meter
-        value={load}
-        label="内存占用"
-        valueLabel={`${load}%`}
-      />
+      <Meter value={load}>
+        <MeterLabel>内存占用</MeterLabel>
+        <MeterValue>{`${load}%`}</MeterValue>
+      </Meter>
       <Slider
         value={load}
         onValueChange={(v) => setLoad(Number(v))}
         min={0}
         max={100}
-        label="模拟负载"
-        unit="%"
         hue="sky"
-      />
+      >
+        <div className="flex items-center justify-between">
+          <SliderLabel>模拟负载</SliderLabel>
+          <SliderValue>{([value]) => `${value}%`}</SliderValue>
+        </div>
+        <SliderControl />
+      </Slider>
     </div>
   )
 }
@@ -827,36 +978,51 @@ export const OVERLAYS_DEMOS: Record<string, ComponentDemoGroup> = {
   dialog: {
     hero: {
       render: () => (
-        <Dialog
-          trigger={<Button variant="primary">新增服务</Button>}
-          title="新增服务入口"
-          footer={
-            <>
+        <Dialog>
+          <DialogTrigger render={<Button variant="primary">新增服务</Button>} />
+          <DialogContent>
+            <DialogHeader>
+              <DialogTitle>新增服务入口</DialogTitle>
+            </DialogHeader>
+            <DialogBody>
+              <Input placeholder="服务名称，例如 Grafana" />
+            </DialogBody>
+            <DialogFooter>
               <DialogClose render={<Button variant="secondary">取消</Button>} />
               <DialogClose render={<Button variant="primary">保存</Button>} />
-            </>
-          }
-        >
-          <Input placeholder="服务名称，例如 Grafana" />
+            </DialogFooter>
+          </DialogContent>
         </Dialog>
       ),
       code: `import { Button } from '@/components/ui/button'
-import { Dialog, DialogClose } from '@/components/ui/dialog'
+import {
+  Dialog,
+  DialogBody,
+  DialogClose,
+  DialogContent,
+  DialogFooter,
+  DialogHeader,
+  DialogTitle,
+  DialogTrigger,
+} from '@/components/ui/dialog'
 import { Input } from '@/components/ui/input'
 
 export function Example() {
   return (
-    <Dialog
-      trigger={<Button variant="primary">新增服务</Button>}
-      title="新增服务入口"
-      footer={
-        <>
+    <Dialog>
+      <DialogTrigger render={<Button variant="primary">新增服务</Button>} />
+      <DialogContent>
+        <DialogHeader>
+          <DialogTitle>新增服务入口</DialogTitle>
+        </DialogHeader>
+        <DialogBody>
+          <Input placeholder="服务名称，例如 Grafana" />
+        </DialogBody>
+        <DialogFooter>
           <DialogClose render={<Button variant="secondary">取消</Button>} />
           <DialogClose render={<Button variant="primary">保存</Button>} />
-        </>
-      }
-    >
-      <Input placeholder="服务名称，例如 Grafana" />
+        </DialogFooter>
+      </DialogContent>
     </Dialog>
   )
 }`,
@@ -869,20 +1035,33 @@ export function Example() {
         render: () => <DialogControlledFormDemo />,
         code: `import * as React from 'react'
 import { Button } from '@/components/ui/button'
-import { Dialog } from '@/components/ui/dialog'
+import {
+  Dialog,
+  DialogBody,
+  DialogContent,
+  DialogFooter,
+  DialogHeader,
+  DialogTitle,
+  DialogTrigger,
+} from '@/components/ui/dialog'
 import { Input } from '@/components/ui/input'
 
 export function Example() {
   const [open, setOpen] = React.useState(false)
   return (
-    <Dialog
-      open={open}
-      onOpenChange={setOpen}
-      trigger={<Button>编辑</Button>}
-      title="编辑监控入口"
-      footer={<Button onClick={() => setOpen(false)}>保存</Button>}
-    >
-      <Input defaultValue="Grafana" />
+    <Dialog open={open} onOpenChange={setOpen}>
+      <DialogTrigger render={<Button>编辑</Button>} />
+      <DialogContent>
+        <DialogHeader>
+          <DialogTitle>编辑监控入口</DialogTitle>
+        </DialogHeader>
+        <DialogBody>
+          <Input defaultValue="Grafana" />
+        </DialogBody>
+        <DialogFooter>
+          <Button onClick={() => setOpen(false)}>保存</Button>
+        </DialogFooter>
+      </DialogContent>
     </Dialog>
   )
 }`,
@@ -893,21 +1072,42 @@ export function Example() {
         minHeight: 150,
         render: () => <DialogNestedDemo />,
         code: `import { Button } from '@/components/ui/button'
-import { Dialog, DialogClose } from '@/components/ui/dialog'
+import {
+  Dialog,
+  DialogBody,
+  DialogClose,
+  DialogContent,
+  DialogFooter,
+  DialogHeader,
+  DialogTitle,
+  DialogTrigger,
+} from '@/components/ui/dialog'
 
 export function Example() {
   return (
-    <Dialog
-      trigger={<Button variant="secondary">发布设置</Button>}
-      title="集群发布设置"
-      footer={<DialogClose render={<Button variant="secondary">完成</Button>} />}
-    >
-      <Dialog
-        maxWidth="400px"
-        trigger={<Button size="sm" variant="danger">清理</Button>}
-        title="确认清理缓存？"
-        footer={<DialogClose render={<Button size="sm" variant="danger">确认清理</Button>} />}
-      />
+    <Dialog>
+      <DialogTrigger render={<Button variant="secondary">发布设置</Button>} />
+      <DialogContent>
+        <DialogHeader>
+          <DialogTitle>集群发布设置</DialogTitle>
+        </DialogHeader>
+        <DialogBody>
+          <Dialog>
+            <DialogTrigger render={<Button size="sm" variant="danger">清理</Button>} />
+            <DialogContent className="max-w-[400px]">
+              <DialogHeader>
+                <DialogTitle>确认清理缓存？</DialogTitle>
+              </DialogHeader>
+              <DialogFooter>
+                <DialogClose render={<Button size="sm" variant="danger">确认清理</Button>} />
+              </DialogFooter>
+            </DialogContent>
+          </Dialog>
+        </DialogBody>
+        <DialogFooter>
+          <DialogClose render={<Button variant="secondary">完成</Button>} />
+        </DialogFooter>
+      </DialogContent>
     </Dialog>
   )
 }`,
@@ -917,25 +1117,41 @@ export function Example() {
         title: '宽度与滚动',
         minHeight: 150,
         render: () => (
-          <Dialog
-            maxWidth="620px"
-            trigger={<Button variant="soft" hue="sky">发布说明</Button>}
-            title="v2.0 发布说明"
-            description="共 6 项更新"
-            footer={<DialogClose render={<Button>知道了</Button>} />}
-          >
-            <div className="flex flex-col gap-3 text-[13.5px] leading-relaxed text-glaze-n700">
-              {RELEASE_NOTES.map((note) => (
-                <div key={note.title} className="rounded-[16px] bg-glaze-n25 p-3.5">
-                  <strong className="text-glaze-n900">{note.title}</strong>
-                  <p className="m-0 mt-1">{note.body}</p>
+          <Dialog>
+            <DialogTrigger render={<Button variant="soft" hue="sky">发布说明</Button>} />
+            <DialogContent className="max-w-[620px]">
+              <DialogHeader>
+                <DialogTitle>v2.0 发布说明</DialogTitle>
+                <DialogDescription>共 6 项更新</DialogDescription>
+              </DialogHeader>
+              <DialogBody>
+                <div className="flex flex-col gap-3 text-[13.5px] leading-relaxed text-glaze-n700">
+                  {RELEASE_NOTES.map((note) => (
+                    <div key={note.title} className="rounded-[16px] bg-glaze-n25 p-3.5">
+                      <strong className="text-glaze-n900">{note.title}</strong>
+                      <p className="m-0 mt-1">{note.body}</p>
+                    </div>
+                  ))}
                 </div>
-              ))}
-            </div>
+              </DialogBody>
+              <DialogFooter>
+                <DialogClose render={<Button>知道了</Button>} />
+              </DialogFooter>
+            </DialogContent>
           </Dialog>
         ),
         code: `import { Button } from '@/components/ui/button'
-import { Dialog, DialogClose } from '@/components/ui/dialog'
+import {
+  Dialog,
+  DialogBody,
+  DialogClose,
+  DialogContent,
+  DialogDescription,
+  DialogFooter,
+  DialogHeader,
+  DialogTitle,
+  DialogTrigger,
+} from '@/components/ui/dialog'
 
 const notes = [
   { title: '订单导出', body: '导出可按时间范围筛选，单次最多 10 万行。' },
@@ -945,21 +1161,27 @@ const notes = [
 
 export function Example() {
   return (
-    <Dialog
-      maxWidth="620px"
-      trigger={<Button variant="soft" hue="sky">发布说明</Button>}
-      title="v2.0 发布说明"
-      description="共 6 项更新"
-      footer={<DialogClose render={<Button>知道了</Button>} />}
-    >
-      <div className="flex flex-col gap-3">
-        {notes.map((note) => (
-          <div key={note.title} className="rounded-[16px] bg-glaze-n25 p-3.5">
-            <strong>{note.title}</strong>
-            <p className="m-0 mt-1">{note.body}</p>
+    <Dialog>
+      <DialogTrigger render={<Button variant="soft" hue="sky">发布说明</Button>} />
+      <DialogContent className="max-w-[620px]">
+        <DialogHeader>
+          <DialogTitle>v2.0 发布说明</DialogTitle>
+          <DialogDescription>共 6 项更新</DialogDescription>
+        </DialogHeader>
+        <DialogBody>
+          <div className="flex flex-col gap-3">
+            {notes.map((note) => (
+              <div key={note.title} className="rounded-[16px] bg-glaze-n25 p-3.5">
+                <strong>{note.title}</strong>
+                <p className="m-0 mt-1">{note.body}</p>
+              </div>
+            ))}
           </div>
-        ))}
-      </div>
+        </DialogBody>
+        <DialogFooter>
+          <DialogClose render={<Button>知道了</Button>} />
+        </DialogFooter>
+      </DialogContent>
     </Dialog>
   )
 }`,
@@ -970,26 +1192,48 @@ export function Example() {
   'alert-dialog': {
     hero: {
       render: () => (
-        <AlertDialog
-          trigger={<Button variant="danger">销毁节点</Button>}
-          title="确认销毁该节点？"
-          description="此操作不可撤销，该节点上的临时缓存卷将被永久清除。"
-          confirmLabel="确认销毁"
-          danger
-        />
+        <AlertDialog>
+          <AlertDialogTrigger render={<Button variant="danger">销毁节点</Button>} />
+          <AlertDialogContent>
+            <AlertDialogHeader>
+              <AlertDialogTitle>确认销毁该节点？</AlertDialogTitle>
+              <AlertDialogDescription>此操作不可撤销，该节点上的临时缓存卷将被永久清除。</AlertDialogDescription>
+            </AlertDialogHeader>
+            <AlertDialogFooter>
+              <AlertDialogCancel>取消</AlertDialogCancel>
+              <AlertDialogAction variant="danger">确认销毁</AlertDialogAction>
+            </AlertDialogFooter>
+          </AlertDialogContent>
+        </AlertDialog>
       ),
-      code: `import { AlertDialog } from '@/components/ui/alert-dialog'
+      code: `import {
+  AlertDialog,
+  AlertDialogAction,
+  AlertDialogCancel,
+  AlertDialogContent,
+  AlertDialogDescription,
+  AlertDialogFooter,
+  AlertDialogHeader,
+  AlertDialogTitle,
+  AlertDialogTrigger,
+} from '@/components/ui/alert-dialog'
 import { Button } from '@/components/ui/button'
 
 export function Example() {
   return (
-    <AlertDialog
-      trigger={<Button variant="danger">销毁节点</Button>}
-      title="确认销毁该节点？"
-      description="此操作不可撤销，该节点上的临时缓存卷将被永久清除。"
-      confirmLabel="确认销毁"
-      danger
-    />
+    <AlertDialog>
+      <AlertDialogTrigger render={<Button variant="danger">销毁节点</Button>} />
+      <AlertDialogContent>
+        <AlertDialogHeader>
+          <AlertDialogTitle>确认销毁该节点？</AlertDialogTitle>
+          <AlertDialogDescription>此操作不可撤销，该节点上的临时缓存卷将被永久清除。</AlertDialogDescription>
+        </AlertDialogHeader>
+        <AlertDialogFooter>
+          <AlertDialogCancel>取消</AlertDialogCancel>
+          <AlertDialogAction variant="danger">确认销毁</AlertDialogAction>
+        </AlertDialogFooter>
+      </AlertDialogContent>
+    </AlertDialog>
   )
 }`,
     },
@@ -997,33 +1241,56 @@ export function Example() {
       {
         id: 'non-destructive',
         title: '普通确认',
-        description: 'danger={false} 改用普通确认按钮。',
+        description: 'AlertDialogAction 不传 variant 时是普通确认按钮。',
         minHeight: 150,
         render: () => <AlertDialogControlledDemo />,
-        code: `import { AlertDialog } from '@/components/ui/alert-dialog'
+        code: `import {
+  AlertDialog,
+  AlertDialogAction,
+  AlertDialogCancel,
+  AlertDialogContent,
+  AlertDialogDescription,
+  AlertDialogFooter,
+  AlertDialogHeader,
+  AlertDialogTitle,
+  AlertDialogTrigger,
+} from '@/components/ui/alert-dialog'
 import { Button } from '@/components/ui/button'
 
 export function Example() {
   return (
-    <AlertDialog
-      trigger={<Button variant="soft" hue="periwinkle">发布</Button>}
-      title="发布 v2.4.0 到生产环境？"
-      description="将分批滚动更新 14 个边缘节点，预计耗时 2 分钟。"
-      confirmLabel="开始发布"
-      cancelLabel="暂不发布"
-      danger={false}
-      onConfirm={() => console.log('deploy started')}
-    />
+    <AlertDialog>
+      <AlertDialogTrigger render={<Button variant="soft" hue="periwinkle">发布</Button>} />
+      <AlertDialogContent>
+        <AlertDialogHeader>
+          <AlertDialogTitle>发布 v2.4.0 到生产环境？</AlertDialogTitle>
+          <AlertDialogDescription>将分批滚动更新 14 个边缘节点，预计耗时 2 分钟。</AlertDialogDescription>
+        </AlertDialogHeader>
+        <AlertDialogFooter>
+          <AlertDialogCancel>暂不发布</AlertDialogCancel>
+          <AlertDialogAction onClick={() => console.log('deploy started')}>开始发布</AlertDialogAction>
+        </AlertDialogFooter>
+      </AlertDialogContent>
+    </AlertDialog>
   )
 }`,
       },
       {
         id: 'programmatic-shared',
         title: '共用确认框',
-        description: '不传 trigger，用 open 控制，多个列表项共用一个确认框。',
+        description: '不放 AlertDialogTrigger，用 open 控制，多个列表项共用一个确认框。',
         render: () => <AlertDialogProgrammaticDemo />,
         code: `import * as React from 'react'
-import { AlertDialog } from '@/components/ui/alert-dialog'
+import {
+  AlertDialog,
+  AlertDialogAction,
+  AlertDialogCancel,
+  AlertDialogContent,
+  AlertDialogDescription,
+  AlertDialogFooter,
+  AlertDialogHeader,
+  AlertDialogTitle,
+} from '@/components/ui/alert-dialog'
 import { Button } from '@/components/ui/button'
 
 export function Example() {
@@ -1031,14 +1298,20 @@ export function Example() {
   return (
     <>
       <Button size="sm" variant="danger" onClick={() => setTarget('nas-volume-01')}>卸载</Button>
-      <AlertDialog
-        open={Boolean(target)}
-        onOpenChange={(open) => !open && setTarget(null)}
-        title={\`卸载卷 \${target ?? ''}？\`}
-        description="卸载后正在写入的容器将暂时无法访问该卷。"
-        confirmLabel="确认卸载"
-        onConfirm={() => setTarget(null)}
-      />
+      <AlertDialog open={Boolean(target)} onOpenChange={(open) => !open && setTarget(null)}>
+        <AlertDialogContent>
+          <AlertDialogHeader>
+            <AlertDialogTitle>{\`卸载卷 \${target ?? ''}？\`}</AlertDialogTitle>
+            <AlertDialogDescription>卸载后正在写入的容器将暂时无法访问该卷。</AlertDialogDescription>
+          </AlertDialogHeader>
+          <AlertDialogFooter>
+            <AlertDialogCancel>取消</AlertDialogCancel>
+            <AlertDialogAction variant="danger" onClick={() => setTarget(null)}>
+              确认卸载
+            </AlertDialogAction>
+          </AlertDialogFooter>
+        </AlertDialogContent>
+      </AlertDialog>
     </>
   )
 }`,
@@ -1050,20 +1323,43 @@ export function Example() {
     hero: {
       render: () => <DrawerHeroDemo />,
       code: `import { Button } from '@/components/ui/button'
-import { Drawer } from '@/components/ui/drawer'
+import {
+  Drawer,
+  DrawerBody,
+  DrawerContent,
+  DrawerHeader,
+  DrawerTitle,
+  DrawerTrigger,
+} from '@/components/ui/drawer'
 import { StatusPill } from '@/components/ui/status-pill'
 
 export function Example() {
   return (
     <div className="flex gap-2.5">
-      <Drawer side="right" trigger={<Button>右侧抽屉</Button>} title="节点配置检查">
-        <StatusPill status="normal" label="检查全部通过" />
+      <Drawer>
+        <DrawerTrigger render={<Button>右侧抽屉</Button>} />
+        <DrawerContent>
+          <DrawerHeader>
+            <DrawerTitle>节点配置检查</DrawerTitle>
+          </DrawerHeader>
+          <DrawerBody>
+            <StatusPill status="normal">检查全部通过</StatusPill>
+          </DrawerBody>
+        </DrawerContent>
       </Drawer>
-      <Drawer side="bottom" trigger={<Button variant="secondary">底部抽屉</Button>} title="快捷操作">
-        <div className="flex flex-wrap gap-2.5">
-          <Button variant="secondary">重启节点</Button>
-          <Button variant="secondary">导出日志</Button>
-        </div>
+      <Drawer swipeDirection="down">
+        <DrawerTrigger render={<Button variant="secondary">底部抽屉</Button>} />
+        <DrawerContent>
+          <DrawerHeader>
+            <DrawerTitle>快捷操作</DrawerTitle>
+          </DrawerHeader>
+          <DrawerBody>
+            <div className="flex flex-wrap gap-2.5">
+              <Button variant="secondary">重启节点</Button>
+              <Button variant="secondary">导出日志</Button>
+            </div>
+          </DrawerBody>
+        </DrawerContent>
       </Drawer>
     </div>
   )
@@ -1077,7 +1373,15 @@ export function Example() {
         render: () => <DrawerFormFooterDemo />,
         code: `import * as React from 'react'
 import { Button } from '@/components/ui/button'
-import { Drawer } from '@/components/ui/drawer'
+import {
+  Drawer,
+  DrawerBody,
+  DrawerContent,
+  DrawerFooter,
+  DrawerHeader,
+  DrawerTitle,
+  DrawerTrigger,
+} from '@/components/ui/drawer'
 import { Input } from '@/components/ui/input'
 
 export function Example() {
@@ -1086,17 +1390,62 @@ export function Example() {
     <Drawer
       open={open}
       onOpenChange={setOpen}
-      side="right"
-      trigger={<Button variant="soft" hue="sky">新建规则</Button>}
-      title="新建告警规则"
-      footer={
-        <>
+    >
+      <DrawerTrigger render={<Button variant="soft" hue="sky">新建规则</Button>} />
+      <DrawerContent>
+        <DrawerHeader>
+          <DrawerTitle>新建告警规则</DrawerTitle>
+        </DrawerHeader>
+        <DrawerBody>
+          <Input defaultValue="CPU 持续超载告警" />
+        </DrawerBody>
+        <DrawerFooter>
           <Button variant="secondary" onClick={() => setOpen(false)}>取消</Button>
           <Button onClick={() => setOpen(false)}>保存</Button>
-        </>
-      }
-    >
-      <Input defaultValue="CPU 持续超载告警" />
+        </DrawerFooter>
+      </DrawerContent>
+    </Drawer>
+  )
+}`,
+      },
+      {
+        id: 'left-custom-width',
+        title: '左侧滑出',
+        description: '宽度直接写在 DrawerContent 的 className 上。',
+        minHeight: 150,
+        render: () => <DrawerLeftDemo />,
+        code: `import { Button } from '@/components/ui/button'
+import {
+  Drawer,
+  DrawerBody,
+  DrawerClose,
+  DrawerContent,
+  DrawerDescription,
+  DrawerFooter,
+  DrawerHeader,
+  DrawerTitle,
+  DrawerTrigger,
+} from '@/components/ui/drawer'
+import { Input } from '@/components/ui/input'
+
+export function Example() {
+  return (
+    <Drawer swipeDirection="left">
+      <DrawerTrigger render={<Button variant="secondary">筛选</Button>} />
+      <DrawerContent className="w-[min(560px,calc(100vw-24px))]">
+        <DrawerHeader>
+          <DrawerTitle>筛选订单</DrawerTitle>
+          <DrawerDescription>已选 3 项</DrawerDescription>
+        </DrawerHeader>
+        <DrawerBody className="flex flex-col gap-3">
+          <Input placeholder="订单号" />
+          <Input placeholder="收货城市" />
+        </DrawerBody>
+        <DrawerFooter className="justify-between">
+          <Button variant="ghost">重置</Button>
+          <DrawerClose render={<Button>应用</Button>} />
+        </DrawerFooter>
+      </DrawerContent>
     </Drawer>
   )
 }`,
@@ -1106,16 +1455,32 @@ export function Example() {
         title: '列表详情',
         render: () => <DrawerListDetailDemo />,
         code: `import * as React from 'react'
-import { Drawer } from '@/components/ui/drawer'
-import { Meter } from '@/components/ui/meter'
+import {
+  Drawer,
+  DrawerBody,
+  DrawerContent,
+  DrawerHeader,
+  DrawerTitle,
+} from '@/components/ui/drawer'
+import { Meter, MeterLabel, MeterValue } from '@/components/ui/meter'
 
 export function Example() {
   const [active, setActive] = React.useState<{ id: string; cpu: number } | null>(null)
   return (
     <>
       <button type="button" onClick={() => setActive({ id: 'cn-sh-01', cpu: 42 })}>查看节点</button>
-      <Drawer open={Boolean(active)} onOpenChange={(o) => !o && setActive(null)} title={active?.id ?? ''}>
-        {active && <Meter value={active.cpu} label="CPU 负载" valueLabel={\`\${active.cpu}%\`} />}
+      <Drawer
+        open={Boolean(active)}
+        onOpenChange={(o) => !o && setActive(null)}
+      >
+        <DrawerContent>
+          <DrawerHeader>
+            <DrawerTitle>{active?.id ?? ''}</DrawerTitle>
+          </DrawerHeader>
+          <DrawerBody>
+            {active && <Meter value={active.cpu}><MeterLabel>CPU 负载</MeterLabel><MeterValue>{\`\${active.cpu}%\`}</MeterValue></Meter>}
+          </DrawerBody>
+        </DrawerContent>
       </Drawer>
     </>
   )
@@ -1127,27 +1492,54 @@ export function Example() {
   popover: {
     hero: {
       render: () => (
-        <Popover
-          trigger={<Button variant="secondary">筛选条件</Button>}
-          title="按区域筛选"
-        >
-          <div className="flex flex-col gap-2 pt-2">
-            <Checkbox defaultChecked label="华东集群" />
-            <Checkbox defaultChecked label="亚太边缘" />
-          </div>
+        <Popover>
+          <PopoverTrigger render={<Button variant="secondary">筛选条件</Button>} />
+          <PopoverContent>
+            <PopoverHeader>
+              <PopoverTitle>按区域筛选</PopoverTitle>
+            </PopoverHeader>
+            <div className="flex flex-col gap-2 pt-2">
+              <label className="inline-flex cursor-pointer items-center gap-2.5 text-[14px] font-medium text-glaze-n900 select-none">
+                <Checkbox defaultChecked />
+                华东集群
+              </label>
+              <label className="inline-flex cursor-pointer items-center gap-2.5 text-[14px] font-medium text-glaze-n900 select-none">
+                <Checkbox defaultChecked />
+                亚太边缘
+              </label>
+            </div>
+          </PopoverContent>
         </Popover>
       ),
       code: `import { Button } from '@/components/ui/button'
 import { Checkbox } from '@/components/ui/checkbox'
-import { Popover } from '@/components/ui/popover'
+import {
+  Popover,
+  PopoverContent,
+  PopoverHeader,
+  PopoverTitle,
+  PopoverTrigger,
+} from '@/components/ui/popover'
 
 export function Example() {
   return (
-    <Popover trigger={<Button variant="secondary">筛选条件</Button>} title="按区域筛选">
-      <div className="flex flex-col gap-2 pt-2">
-        <Checkbox defaultChecked label="华东集群" />
-        <Checkbox defaultChecked label="亚太边缘" />
-      </div>
+    <Popover>
+      <PopoverTrigger render={<Button variant="secondary">筛选条件</Button>} />
+      <PopoverContent>
+        <PopoverHeader>
+          <PopoverTitle>按区域筛选</PopoverTitle>
+        </PopoverHeader>
+        <div className="flex flex-col gap-2 pt-2">
+          <label className="flex items-center gap-2.5 text-[14px] font-medium">
+            <Checkbox defaultChecked />
+            华东集群
+          </label>
+          <label className="flex items-center gap-2.5 text-[14px] font-medium">
+            <Checkbox defaultChecked />
+            亚太边缘
+          </label>
+        </div>
+      </PopoverContent>
     </Popover>
   )
 }`,
@@ -1160,16 +1552,36 @@ export function Example() {
         render: () => <PopoverQuickTuneDemo />,
         code: `import * as React from 'react'
 import { Button } from '@/components/ui/button'
-import { Popover } from '@/components/ui/popover'
-import { Slider } from '@/components/ui/slider'
+import {
+  Popover,
+  PopoverContent,
+  PopoverDescription,
+  PopoverHeader,
+  PopoverTitle,
+  PopoverTrigger,
+} from '@/components/ui/popover'
+import { Slider, SliderControl, SliderLabel, SliderValue } from '@/components/ui/slider'
 
 export function Example() {
   const [rate, setRate] = React.useState(60)
   return (
-    <Popover trigger={<Button variant="soft" hue="periwinkle">采样率 {rate}%</Button>} title="链路采样" description="修改立即生效">
-      <div className="w-60 pt-2">
-        <Slider value={rate} onValueChange={(v) => setRate(Number(v))} label="采样比例" unit="%" />
-      </div>
+    <Popover>
+      <PopoverTrigger render={<Button variant="soft" hue="periwinkle">采样率 {rate}%</Button>} />
+      <PopoverContent>
+        <PopoverHeader>
+          <PopoverTitle>链路采样</PopoverTitle>
+          <PopoverDescription>修改立即生效</PopoverDescription>
+        </PopoverHeader>
+        <div className="w-60 pt-2">
+          <Slider value={rate} onValueChange={(v) => setRate(Number(v))}>
+            <div className="flex items-center justify-between">
+              <SliderLabel>采样比例</SliderLabel>
+              <SliderValue>{([value]) => \`\${value}%\`}</SliderValue>
+            </div>
+            <SliderControl />
+          </Slider>
+        </div>
+      </PopoverContent>
     </Popover>
   )
 }`,
@@ -1181,25 +1593,61 @@ export function Example() {
         render: () => (
           <div className="flex flex-wrap items-center gap-2.5">
             {(['top', 'right', 'bottom', 'left'] as const).map((side) => (
-              <Popover
-                key={side}
-                side={side}
-                trigger={<Button size="sm" variant="secondary">{SIDE_LABEL[side]}</Button>}
-                title={SIDE_LABEL[side]}
-              />
+              <Popover key={side}>
+                <PopoverTrigger render={<Button size="sm" variant="secondary">{SIDE_LABEL[side]}</Button>} />
+                <PopoverContent side={side}>
+                  <PopoverHeader>
+                    <PopoverTitle>{SIDE_LABEL[side]}</PopoverTitle>
+                  </PopoverHeader>
+                </PopoverContent>
+              </Popover>
             ))}
           </div>
         ),
         code: `import { Button } from '@/components/ui/button'
-import { Popover } from '@/components/ui/popover'
+import {
+  Popover,
+  PopoverContent,
+  PopoverHeader,
+  PopoverTitle,
+  PopoverTrigger,
+} from '@/components/ui/popover'
 
 export function Example() {
   return (
     <div className="flex gap-2">
-      <Popover side="top" trigger={<Button size="sm">上方</Button>} title="上方" />
-      <Popover side="right" trigger={<Button size="sm">右侧</Button>} title="右侧" />
-      <Popover side="bottom" trigger={<Button size="sm">下方</Button>} title="下方" />
-      <Popover side="left" trigger={<Button size="sm">左侧</Button>} title="左侧" />
+      <Popover>
+        <PopoverTrigger render={<Button size="sm">上方</Button>} />
+        <PopoverContent side="top">
+          <PopoverHeader>
+            <PopoverTitle>上方</PopoverTitle>
+          </PopoverHeader>
+        </PopoverContent>
+      </Popover>
+      <Popover>
+        <PopoverTrigger render={<Button size="sm">右侧</Button>} />
+        <PopoverContent side="right">
+          <PopoverHeader>
+            <PopoverTitle>右侧</PopoverTitle>
+          </PopoverHeader>
+        </PopoverContent>
+      </Popover>
+      <Popover>
+        <PopoverTrigger render={<Button size="sm">下方</Button>} />
+        <PopoverContent side="bottom">
+          <PopoverHeader>
+            <PopoverTitle>下方</PopoverTitle>
+          </PopoverHeader>
+        </PopoverContent>
+      </Popover>
+      <Popover>
+        <PopoverTrigger render={<Button size="sm">左侧</Button>} />
+        <PopoverContent side="left">
+          <PopoverHeader>
+            <PopoverTitle>左侧</PopoverTitle>
+          </PopoverHeader>
+        </PopoverContent>
+      </Popover>
     </div>
   )
 }`,
@@ -1210,28 +1658,38 @@ export function Example() {
   'preview-card': {
     hero: {
       render: () => (
-        <PreviewCard
-          trigger={
-            <a href="#preview" onClick={(e) => e.preventDefault()} className="font-semibold text-glaze-periwinkle-700 underline">
-              order-service
-            </a>
-          }
-        >
-          <div className="flex flex-col gap-1.5">
-            <span className="font-glaze-display text-[15px] font-extrabold text-glaze-sky-900">订单服务</span>
-            <p className="m-0 text-[13px] text-glaze-n700">处理下单、支付回调与退款，由交易组维护。</p>
-          </div>
+        <PreviewCard>
+          <PreviewCardTrigger
+            render={
+              <a href="#preview" onClick={(e) => e.preventDefault()} className="font-semibold text-glaze-periwinkle-700 underline">
+                order-service
+              </a>
+            }
+          />
+          <PreviewCardContent>
+            <div className="flex flex-col gap-1.5">
+              <span className="font-glaze-display text-[15px] font-extrabold text-glaze-sky-900">订单服务</span>
+              <p className="m-0 text-[13px] text-glaze-n700">处理下单、支付回调与退款，由交易组维护。</p>
+            </div>
+          </PreviewCardContent>
         </PreviewCard>
       ),
-      code: `import { PreviewCard } from '@/components/ui/preview-card'
+      code: `import {
+  PreviewCard,
+  PreviewCardContent,
+  PreviewCardTrigger,
+} from '@/components/ui/preview-card'
 
 export function Example() {
   return (
-    <PreviewCard trigger={<a href="#">order-service</a>}>
-      <div className="flex flex-col gap-1.5">
-        <span className="font-bold">订单服务</span>
-        <p className="text-[13px] text-glaze-n700">处理下单、支付回调与退款，由交易组维护。</p>
-      </div>
+    <PreviewCard>
+      <PreviewCardTrigger render={<a href="#">order-service</a>} />
+      <PreviewCardContent>
+        <div className="flex flex-col gap-1.5">
+          <span className="font-bold">订单服务</span>
+          <p className="text-[13px] text-glaze-n700">处理下单、支付回调与退款，由交易组维护。</p>
+        </div>
+      </PreviewCardContent>
     </PreviewCard>
   )
 }`,
@@ -1243,64 +1701,75 @@ export function Example() {
         minHeight: 160,
         render: () => (
           <div className="flex flex-wrap items-center gap-6 text-[14px]">
-            <PreviewCard
-              side="bottom"
-              trigger={
-                <a href="#example-member-and-metric" onClick={(e) => e.preventDefault()} className="font-semibold text-glaze-sky-900 underline decoration-glaze-periwinkle-500/50 underline-offset-4">
-                  @林知行
-                </a>
-              }
-            >
-              <div className="flex w-60 flex-col gap-2.5">
-                <div className="flex items-center gap-2.5">
-                  <Avatar fallback="林" hue="periwinkle" size="md" />
-                  <div className="flex flex-col">
-                    <span className="text-[14px] font-bold text-glaze-n900">林知行</span>
-                    <span className="text-[12px] text-glaze-n600">前端工程师</span>
+            <PreviewCard>
+              <PreviewCardTrigger
+                render={
+                  <a href="#example-member-and-metric" onClick={(e) => e.preventDefault()} className="font-semibold text-glaze-sky-900 underline decoration-glaze-periwinkle-500/50 underline-offset-4">
+                    @林知行
+                  </a>
+                }
+              />
+              <PreviewCardContent side="bottom">
+                <div className="flex w-60 flex-col gap-2.5">
+                  <div className="flex items-center gap-2.5">
+                    <Avatar hue="periwinkle" size="md"><AvatarFallback>林</AvatarFallback></Avatar>
+                    <div className="flex flex-col">
+                      <span className="text-[14px] font-bold text-glaze-n900">林知行</span>
+                      <span className="text-[12px] text-glaze-n600">前端工程师</span>
+                    </div>
+                  </div>
+                  <div className="flex items-center justify-between">
+                    <StatusPill status="normal" size="sm">在线</StatusPill>
+                    <HueTag hue="sky" size="xs">交易组</HueTag>
                   </div>
                 </div>
-                <div className="flex items-center justify-between">
-                  <StatusPill status="normal" size="sm" label="在线" />
-                  <HueTag hue="sky" size="xs">交易组</HueTag>
-                </div>
-              </div>
+              </PreviewCardContent>
             </PreviewCard>
 
-            <PreviewCard
-              side="top"
-              trigger={
-                <a href="#example-member-and-metric" onClick={(e) => e.preventDefault()} className="font-semibold text-glaze-mint-700 underline decoration-glaze-mint-700/40 underline-offset-4">
-                  cn-sh-edge-01 (48.2k/s)
-                </a>
-              }
-            >
-              <div className="flex w-56 flex-col gap-2">
-                <div className="flex items-baseline justify-between">
-                  <span className="text-[12px] font-bold text-glaze-n900">近 6 小时吞吐</span>
-                  <span className="font-glaze-display text-[16px] font-extrabold text-glaze-sky-900">48.2k/s</span>
+            <PreviewCard>
+              <PreviewCardTrigger
+                render={
+                  <a href="#example-member-and-metric" onClick={(e) => e.preventDefault()} className="font-semibold text-glaze-mint-700 underline decoration-glaze-mint-700/40 underline-offset-4">
+                    cn-sh-edge-01 (48.2k/s)
+                  </a>
+                }
+              />
+              <PreviewCardContent side="top">
+                <div className="flex w-56 flex-col gap-2">
+                  <div className="flex items-baseline justify-between">
+                    <span className="text-[12px] font-bold text-glaze-n900">近 6 小时吞吐</span>
+                    <span className="font-glaze-display text-[16px] font-extrabold text-glaze-sky-900">48.2k/s</span>
+                  </div>
+                  <SparkChart data={[31, 36, 33, 42, 45, 48]} variant="area" hue="mint" className="h-10.5" showTooltip={false} />
                 </div>
-                <SparkChart data={[31, 36, 33, 42, 45, 48]} variant="area" hue="mint" height={42} showTooltip={false} />
-              </div>
+              </PreviewCardContent>
             </PreviewCard>
           </div>
         ),
-        code: `import { Avatar } from '@/components/ui/avatar'
-import { PreviewCard } from '@/components/ui/preview-card'
+        code: `import { Avatar, AvatarFallback } from '@/components/ui/avatar'
+import {
+  PreviewCard,
+  PreviewCardContent,
+  PreviewCardTrigger,
+} from '@/components/ui/preview-card'
 import { StatusPill } from '@/components/ui/status-pill'
 
 export function Example() {
   return (
-    <PreviewCard side="bottom" trigger={<a href="#">@林知行</a>}>
-      <div className="flex flex-col gap-2">
-        <div className="flex items-center gap-2.5">
-          <Avatar fallback="林" hue="periwinkle" />
-          <div>
-            <div className="font-bold">林知行</div>
-            <div className="text-[12px] text-glaze-n600">前端工程师</div>
+    <PreviewCard>
+      <PreviewCardTrigger render={<a href="#">@林知行</a>} />
+      <PreviewCardContent side="bottom">
+        <div className="flex flex-col gap-2">
+          <div className="flex items-center gap-2.5">
+            <Avatar hue="periwinkle"><AvatarFallback>林</AvatarFallback></Avatar>
+            <div>
+              <div className="font-bold">林知行</div>
+              <div className="text-[12px] text-glaze-n600">前端工程师</div>
+            </div>
           </div>
+          <StatusPill status="normal" size="sm">在线</StatusPill>
         </div>
-        <StatusPill status="normal" size="sm" label="在线" />
-      </div>
+      </PreviewCardContent>
     </PreviewCard>
   )
 }`,
@@ -1312,35 +1781,52 @@ export function Example() {
         render: () => (
           <div className="flex flex-wrap items-center gap-4 text-[13px]">
             {(['top', 'right', 'bottom', 'left'] as const).map((side) => (
-              <PreviewCard
-                key={side}
-                side={side}
-                trigger={
-                  <a
-                    href="#example-placements"
-                    onClick={(e) => e.preventDefault()}
-                    className="rounded-full bg-glaze-n25 px-3.5 py-1.5 font-semibold text-glaze-sky-900 no-underline hover:bg-glaze-periwinkle-100"
-                  >
-                    {SIDE_LABEL[side]}
-                  </a>
-                }
-              >
-                <div className="text-[12px] text-glaze-n700">
-                  <strong className="text-glaze-n900">side=&quot;{side}&quot;</strong>
-                </div>
+              <PreviewCard key={side}>
+                <PreviewCardTrigger
+                  render={
+                    <a
+                      href="#example-placements"
+                      onClick={(e) => e.preventDefault()}
+                      className="rounded-full bg-glaze-n25 px-3.5 py-1.5 font-semibold text-glaze-sky-900 no-underline hover:bg-glaze-periwinkle-100"
+                    >
+                      {SIDE_LABEL[side]}
+                    </a>
+                  }
+                />
+                <PreviewCardContent side={side}>
+                  <div className="text-[12px] text-glaze-n700">
+                    <strong className="text-glaze-n900">side=&quot;{side}&quot;</strong>
+                  </div>
+                </PreviewCardContent>
               </PreviewCard>
             ))}
           </div>
         ),
-        code: `import { PreviewCard } from '@/components/ui/preview-card'
+        code: `import {
+  PreviewCard,
+  PreviewCardContent,
+  PreviewCardTrigger,
+} from '@/components/ui/preview-card'
 
 export function Example() {
   return (
     <div className="flex gap-3">
-      <PreviewCard side="top" trigger={<a href="#">上方</a>}>side="top"</PreviewCard>
-      <PreviewCard side="right" trigger={<a href="#">右侧</a>}>side="right"</PreviewCard>
-      <PreviewCard side="bottom" trigger={<a href="#">下方</a>}>side="bottom"</PreviewCard>
-      <PreviewCard side="left" trigger={<a href="#">左侧</a>}>side="left"</PreviewCard>
+      <PreviewCard>
+        <PreviewCardTrigger render={<a href="#">上方</a>} />
+        <PreviewCardContent side="top">side="top"</PreviewCardContent>
+      </PreviewCard>
+      <PreviewCard>
+        <PreviewCardTrigger render={<a href="#">右侧</a>} />
+        <PreviewCardContent side="right">side="right"</PreviewCardContent>
+      </PreviewCard>
+      <PreviewCard>
+        <PreviewCardTrigger render={<a href="#">下方</a>} />
+        <PreviewCardContent side="bottom">side="bottom"</PreviewCardContent>
+      </PreviewCard>
+      <PreviewCard>
+        <PreviewCardTrigger render={<a href="#">左侧</a>} />
+        <PreviewCardContent side="left">side="left"</PreviewCardContent>
+      </PreviewCard>
     </div>
   )
 }`,
@@ -1352,26 +1838,30 @@ export function Example() {
     hero: {
       render: () => (
         <div className="flex items-center gap-3">
-          <Tooltip content="复制 ⌘C">
-            <Button variant="secondary" size="icon" aria-label="复制"><Copy size={16} /></Button>
+          <Tooltip>
+            <TooltipTrigger render={<Button variant="secondary" size="icon" aria-label="复制"><Copy size={16} /></Button>} />
+            <TooltipContent>复制 ⌘C</TooltipContent>
           </Tooltip>
-          <Tooltip content="设置" side="bottom">
-            <Button variant="secondary" size="icon" aria-label="设置"><Gear size={16} /></Button>
+          <Tooltip>
+            <TooltipTrigger render={<Button variant="secondary" size="icon" aria-label="设置"><Gear size={16} /></Button>} />
+            <TooltipContent side="bottom">设置</TooltipContent>
           </Tooltip>
         </div>
       ),
       code: `import { Copy, Gear } from '@phosphor-icons/react'
 import { Button } from '@/components/ui/button'
-import { Tooltip } from '@/components/ui/tooltip'
+import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip'
 
 export function Example() {
   return (
     <div className="flex items-center gap-3">
-      <Tooltip content="复制 ⌘C">
-        <Button variant="secondary" size="icon" aria-label="复制"><Copy size={16} /></Button>
+      <Tooltip>
+        <TooltipTrigger render={<Button variant="secondary" size="icon" aria-label="复制"><Copy size={16} /></Button>} />
+        <TooltipContent>复制 ⌘C</TooltipContent>
       </Tooltip>
-      <Tooltip content="设置" side="bottom">
-        <Button variant="secondary" size="icon" aria-label="设置"><Gear size={16} /></Button>
+      <Tooltip>
+        <TooltipTrigger render={<Button variant="secondary" size="icon" aria-label="设置"><Gear size={16} /></Button>} />
+        <TooltipContent side="bottom">设置</TooltipContent>
       </Tooltip>
     </div>
   )
@@ -1384,37 +1874,62 @@ export function Example() {
         minHeight: 160,
         render: () => (
           <div className="flex flex-wrap items-center gap-2.5">
-            <Tooltip content="上方提示" side="top">
-              <Button size="sm" variant="secondary">上方</Button>
+            <Tooltip>
+              <TooltipTrigger render={<Button size="sm" variant="secondary">上方</Button>} />
+              <TooltipContent side="top">上方提示</TooltipContent>
             </Tooltip>
-            <Tooltip content="右侧提示" side="right">
-              <Button size="sm" variant="secondary">右侧</Button>
+            <Tooltip>
+              <TooltipTrigger render={<Button size="sm" variant="secondary">右侧</Button>} />
+              <TooltipContent side="right">右侧提示</TooltipContent>
             </Tooltip>
-            <Tooltip content="下方提示" side="bottom">
-              <Button size="sm" variant="secondary">下方</Button>
+            <Tooltip>
+              <TooltipTrigger render={<Button size="sm" variant="secondary">下方</Button>} />
+              <TooltipContent side="bottom">下方提示</TooltipContent>
             </Tooltip>
-            <Tooltip content="左侧提示" side="left">
-              <Button size="sm" variant="secondary">左侧</Button>
+            <Tooltip>
+              <TooltipTrigger render={<Button size="sm" variant="secondary">左侧</Button>} />
+              <TooltipContent side="left">左侧提示</TooltipContent>
             </Tooltip>
-            <Tooltip content="数据每 5 分钟更新" delay={0}>
-              <Button size="sm" variant="soft" hue="sky">
-                <Info size={14} weight="bold" />
-                <span>无延迟</span>
-              </Button>
+            <Tooltip>
+              <TooltipTrigger
+                render={
+                  <Button size="sm" variant="soft" hue="sky">
+                    <Info size={14} weight="bold" />
+                    <span>无延迟</span>
+                  </Button>
+                }
+                delay={0}
+              />
+              <TooltipContent>数据每 5 分钟更新</TooltipContent>
             </Tooltip>
           </div>
         ),
         code: `import { Button } from '@/components/ui/button'
-import { Tooltip } from '@/components/ui/tooltip'
+import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip'
 
 export function Example() {
   return (
     <div className="flex gap-2">
-      <Tooltip content="上方提示" side="top"><Button size="sm">上方</Button></Tooltip>
-      <Tooltip content="右侧提示" side="right"><Button size="sm">右侧</Button></Tooltip>
-      <Tooltip content="下方提示" side="bottom"><Button size="sm">下方</Button></Tooltip>
-      <Tooltip content="左侧提示" side="left"><Button size="sm">左侧</Button></Tooltip>
-      <Tooltip content="数据每 5 分钟更新" delay={0}><Button size="sm">无延迟</Button></Tooltip>
+      <Tooltip>
+        <TooltipTrigger render={<Button size="sm">上方</Button>} />
+        <TooltipContent side="top">上方提示</TooltipContent>
+      </Tooltip>
+      <Tooltip>
+        <TooltipTrigger render={<Button size="sm">右侧</Button>} />
+        <TooltipContent side="right">右侧提示</TooltipContent>
+      </Tooltip>
+      <Tooltip>
+        <TooltipTrigger render={<Button size="sm">下方</Button>} />
+        <TooltipContent side="bottom">下方提示</TooltipContent>
+      </Tooltip>
+      <Tooltip>
+        <TooltipTrigger render={<Button size="sm">左侧</Button>} />
+        <TooltipContent side="left">左侧提示</TooltipContent>
+      </Tooltip>
+      <Tooltip>
+        <TooltipTrigger render={<Button size="sm">无延迟</Button>} delay={0} />
+        <TooltipContent>数据每 5 分钟更新</TooltipContent>
+      </Tooltip>
     </div>
   )
 }`,
@@ -1424,32 +1939,29 @@ export function Example() {
         title: '快捷键提示',
         minHeight: 150,
         render: () => (
-          <Tooltip
-            delay={0}
-            content={
+          <Tooltip>
+            <TooltipTrigger render={<Button variant="primary">搜索</Button>} delay={0} />
+            <TooltipContent>
               <span className="inline-flex items-center gap-2">
                 <span>命令面板</span>
-                <kbd className="rounded bg-white/20 px-1.5 py-0.5 font-glaze-mono text-[10px]">⌘K</kbd>
+                <kbd className="rounded bg-glaze-on-inverse/20 px-1.5 py-0.5 font-glaze-mono text-[10px]">⌘K</kbd>
               </span>
-            }
-          >
-            <Button variant="primary">搜索</Button>
+            </TooltipContent>
           </Tooltip>
         ),
         code: `import { Button } from '@/components/ui/button'
-import { Tooltip } from '@/components/ui/tooltip'
+import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip'
 
 export function Example() {
   return (
-    <Tooltip
-      content={
+    <Tooltip>
+      <TooltipTrigger render={<Button>搜索</Button>} />
+      <TooltipContent>
         <span className="inline-flex items-center gap-2">
           <span>命令面板</span>
-          <kbd className="rounded bg-white/20 px-1.5 py-0.5 text-[10px]">⌘K</kbd>
+          <kbd className="rounded bg-glaze-on-inverse/20 px-1.5 py-0.5 text-[10px]">⌘K</kbd>
         </span>
-      }
-    >
-      <Button>搜索</Button>
+      </TooltipContent>
     </Tooltip>
   )
 }`,
@@ -1797,7 +2309,10 @@ export function Example() {
     hero: {
       render: () => (
         <div className="flex w-full max-w-md flex-col gap-5">
-          <Progress value={72} label="镜像同步进度" showValue hue="periwinkle" />
+          <Progress value={72} hue="periwinkle">
+            <ProgressLabel>镜像同步进度</ProgressLabel>
+            <ProgressValue />
+          </Progress>
           <SegmentedProgress
             segments={[
               { value: 42, color: 'var(--glaze-periwinkle-500)', label: '计算' },
@@ -1807,12 +2322,15 @@ export function Example() {
           />
         </div>
       ),
-      code: `import { Progress, SegmentedProgress } from '@/components/ui/progress'
+      code: `import { Progress, ProgressLabel, ProgressValue, SegmentedProgress } from '@/components/ui/progress'
 
 export function Example() {
   return (
     <div className="flex flex-col gap-5">
-      <Progress value={72} label="镜像同步进度" showValue hue="periwinkle" />
+      <Progress value={72} hue="periwinkle">
+        <ProgressLabel>镜像同步进度</ProgressLabel>
+        <ProgressValue />
+      </Progress>
       <SegmentedProgress
         segments={[
           { value: 42, color: 'var(--glaze-periwinkle-500)', label: '计算' },
@@ -1831,20 +2349,20 @@ export function Example() {
         minHeight: 170,
         render: () => (
           <div className="flex flex-wrap items-center gap-6">
-            <Progress variant="ring" value={88} size={72} strokeWidth={7} hue="mint" showValue />
-            <Progress variant="ring" value={64} size={72} strokeWidth={7} hue="sky" showValue />
-            <Progress variant="ring" value={42} size={72} strokeWidth={7} hue="periwinkle" showValue />
-            <Progress variant="ring" value={95} size={72} strokeWidth={7} hue="coral" showValue />
+            <ProgressRing value={88} size={72} strokeWidth={7} hue="mint" showValue />
+            <ProgressRing value={64} size={72} strokeWidth={7} hue="sky" showValue />
+            <ProgressRing value={42} size={72} strokeWidth={7} hue="periwinkle" showValue />
+            <ProgressRing value={95} size={72} strokeWidth={7} hue="coral" showValue />
           </div>
         ),
-        code: `import { Progress } from '@/components/ui/progress'
+        code: `import { ProgressRing } from '@/components/ui/progress'
 
 export function Example() {
   return (
     <div className="flex items-center gap-6">
-      <Progress variant="ring" value={88} size={72} strokeWidth={7} hue="mint" showValue />
-      <Progress variant="ring" value={64} size={72} strokeWidth={7} hue="sky" showValue />
-      <Progress variant="ring" value={95} size={72} strokeWidth={7} hue="coral" showValue />
+      <ProgressRing value={88} size={72} strokeWidth={7} hue="mint" showValue />
+      <ProgressRing value={64} size={72} strokeWidth={7} hue="sky" showValue />
+      <ProgressRing value={95} size={72} strokeWidth={7} hue="coral" showValue />
     </div>
   )
 }`,
@@ -1856,14 +2374,19 @@ export function Example() {
         render: () => <ProgressInteractiveDemo />,
         code: `import * as React from 'react'
 import { Button } from '@/components/ui/button'
-import { Progress } from '@/components/ui/progress'
+import { Progress, ProgressLabel, ProgressValue } from '@/components/ui/progress'
 
 export function Example() {
   const [val, setVal] = React.useState(64)
   return (
     <div className="flex flex-col gap-4">
-      <Progress value={val} label="上传进度" showValue hue="sky" height="lg" />
-      <Progress value={null} label="正在连接远程节点…" hue="periwinkle" height="sm" />
+      <Progress value={val} hue="sky" size="lg">
+        <ProgressLabel>上传进度</ProgressLabel>
+        <ProgressValue />
+      </Progress>
+      <Progress value={null} hue="periwinkle" size="sm">
+        <ProgressLabel>正在连接远程节点…</ProgressLabel>
+      </Progress>
       <Button size="sm" onClick={() => setVal((v) => Math.min(100, v + 15))}>+15%</Button>
     </div>
   )
@@ -1876,19 +2399,37 @@ export function Example() {
     hero: {
       render: () => (
         <div className="flex w-full max-w-md flex-col gap-4">
-          <Meter value={42} label="正常负载" valueLabel="42%" />
-          <Meter value={78} label="警戒水位" valueLabel="78%" />
-          <Meter value={94} label="临界告警" valueLabel="94%" />
+          <Meter value={42}>
+            <MeterLabel>正常负载</MeterLabel>
+            <MeterValue>42%</MeterValue>
+          </Meter>
+          <Meter value={78}>
+            <MeterLabel>警戒水位</MeterLabel>
+            <MeterValue>78%</MeterValue>
+          </Meter>
+          <Meter value={94}>
+            <MeterLabel>临界告警</MeterLabel>
+            <MeterValue>94%</MeterValue>
+          </Meter>
         </div>
       ),
-      code: `import { Meter } from '@/components/ui/meter'
+      code: `import { Meter, MeterLabel, MeterValue } from '@/components/ui/meter'
 
 export function Example() {
   return (
     <div className="flex flex-col gap-4">
-      <Meter value={42} label="正常负载" valueLabel="42%" />
-      <Meter value={78} label="警戒水位" valueLabel="78%" />
-      <Meter value={94} label="临界告警" valueLabel="94%" />
+      <Meter value={42}>
+        <MeterLabel>正常负载</MeterLabel>
+        <MeterValue>42%</MeterValue>
+      </Meter>
+      <Meter value={78}>
+        <MeterLabel>警戒水位</MeterLabel>
+        <MeterValue>78%</MeterValue>
+      </Meter>
+      <Meter value={94}>
+        <MeterLabel>临界告警</MeterLabel>
+        <MeterValue>94%</MeterValue>
+      </Meter>
     </div>
   )
 }`,
@@ -1900,15 +2441,24 @@ export function Example() {
         description: '默认 hue="auto"，颜色随数值变化。',
         render: () => <MeterInteractiveDemo />,
         code: `import * as React from 'react'
-import { Meter } from '@/components/ui/meter'
-import { Slider } from '@/components/ui/slider'
+import { Meter, MeterLabel, MeterValue } from '@/components/ui/meter'
+import { Slider, SliderControl, SliderLabel, SliderValue } from '@/components/ui/slider'
 
 export function Example() {
   const [load, setLoad] = React.useState(62)
   return (
     <div className="flex flex-col gap-4">
-      <Meter value={load} label="内存占用" valueLabel={\`\${load}%\`} />
-      <Slider value={load} onValueChange={(v) => setLoad(Number(v))} label="模拟负载" unit="%" />
+      <Meter value={load}>
+        <MeterLabel>内存占用</MeterLabel>
+        <MeterValue>{\`\${load}%\`}</MeterValue>
+      </Meter>
+      <Slider value={load} onValueChange={(v) => setLoad(Number(v))}>
+        <div className="flex items-center justify-between">
+          <SliderLabel>模拟负载</SliderLabel>
+          <SliderValue>{([value]) => \`\${value}%\`}</SliderValue>
+        </div>
+        <SliderControl />
+      </Slider>
     </div>
   )
 }`,
@@ -1918,17 +2468,29 @@ export function Example() {
         title: '范围与颜色',
         render: () => (
           <div className="flex w-full max-w-md flex-col gap-4">
-            <Meter value={680} min={0} max={1024} hue="periwinkle" label="对象存储配额" valueLabel="680 / 1,024 GB" />
-            <Meter value={36} min={0} max={64} hue="aqua" label="活跃线程" valueLabel="36 / 64" />
+            <Meter value={680} min={0} max={1024} hue="periwinkle">
+              <MeterLabel>对象存储配额</MeterLabel>
+              <MeterValue>680 / 1,024 GB</MeterValue>
+            </Meter>
+            <Meter value={36} min={0} max={64} hue="aqua">
+              <MeterLabel>活跃线程</MeterLabel>
+              <MeterValue>36 / 64</MeterValue>
+            </Meter>
           </div>
         ),
-        code: `import { Meter } from '@/components/ui/meter'
+        code: `import { Meter, MeterLabel, MeterValue } from '@/components/ui/meter'
 
 export function Example() {
   return (
     <div className="flex flex-col gap-4">
-      <Meter value={680} min={0} max={1024} hue="periwinkle" label="对象存储配额" valueLabel="680 / 1,024 GB" />
-      <Meter value={36} min={0} max={64} hue="aqua" label="活跃线程" valueLabel="36 / 64" />
+      <Meter value={680} min={0} max={1024} hue="periwinkle">
+        <MeterLabel>对象存储配额</MeterLabel>
+        <MeterValue>680 / 1,024 GB</MeterValue>
+      </Meter>
+      <Meter value={36} min={0} max={64} hue="aqua">
+        <MeterLabel>活跃线程</MeterLabel>
+        <MeterValue>36 / 64</MeterValue>
+      </Meter>
     </div>
   )
 }`,
@@ -1941,38 +2503,48 @@ export function Example() {
       render: () => (
         <div className="flex flex-wrap items-center gap-6">
           <div className="flex items-center gap-2.5">
-            <Avatar fallback="林" hue="rose" size="sm" />
-            <Avatar fallback="周" hue="aqua" size="md" />
-            <Avatar fallback="陈" hue="periwinkle" size="lg" />
+            <Avatar hue="rose" size="sm">
+              <AvatarFallback>林</AvatarFallback>
+            </Avatar>
+            <Avatar hue="aqua" size="md">
+              <AvatarFallback>周</AvatarFallback>
+            </Avatar>
+            <Avatar hue="periwinkle" size="lg">
+              <AvatarFallback>陈</AvatarFallback>
+            </Avatar>
           </div>
-          <AvatarGroup
-            items={[
-              { label: '林', hue: 'rose' },
-              { label: '周', hue: 'aqua' },
-              { label: '陈', hue: 'sky' },
-              { label: '顾', hue: 'peach' },
-              { label: '许', hue: 'mint' },
-            ]}
-            max={4}
-          />
+          <AvatarGroup>
+            {TEAM_AVATARS.slice(0, 4).map((m) => (
+              <Avatar key={m.label} hue={m.hue} size="sm">
+                <AvatarFallback>{m.label}</AvatarFallback>
+              </Avatar>
+            ))}
+            <AvatarGroupCount size="sm">+{TEAM_AVATARS.length - 4}</AvatarGroupCount>
+          </AvatarGroup>
         </div>
       ),
-      code: `import { Avatar, AvatarGroup } from '@/components/ui/avatar'
+      code: `import {
+  Avatar,
+  AvatarFallback,
+  AvatarGroup,
+  AvatarGroupCount,
+  AvatarImage,
+} from '@/components/ui/avatar'
 
 export function Example() {
   return (
     <div className="flex items-center gap-6">
-      <Avatar fallback="周" hue="aqua" size="md" />
-      <AvatarGroup
-        items={[
-          { label: '林', hue: 'rose' },
-          { label: '周', hue: 'aqua' },
-          { label: '陈', hue: 'sky' },
-          { label: '顾', hue: 'peach' },
-          { label: '许', hue: 'mint' },
-        ]}
-        max={4}
-      />
+      <Avatar hue="aqua">
+        <AvatarImage src="/avatars/zhou.png" alt="周然" />
+        <AvatarFallback>周</AvatarFallback>
+      </Avatar>
+      <AvatarGroup>
+        <Avatar hue="rose" size="sm"><AvatarFallback>林</AvatarFallback></Avatar>
+        <Avatar hue="aqua" size="sm"><AvatarFallback>周</AvatarFallback></Avatar>
+        <Avatar hue="sky" size="sm"><AvatarFallback>陈</AvatarFallback></Avatar>
+        <Avatar hue="peach" size="sm"><AvatarFallback>顾</AvatarFallback></Avatar>
+        <AvatarGroupCount size="sm">+1</AvatarGroupCount>
+      </AvatarGroup>
     </div>
   )
 }`,
@@ -1985,29 +2557,39 @@ export function Example() {
         minHeight: 160,
         render: () => (
           <div className="flex flex-wrap items-center gap-5">
-            <Avatar fallback="A" hue="sky" size="xs" />
-            <Avatar fallback="B" hue="mint" size="sm" />
+            <Avatar hue="sky" size="xs">
+              <AvatarFallback>A</AvatarFallback>
+            </Avatar>
+            <Avatar hue="mint" size="sm">
+              <AvatarFallback>B</AvatarFallback>
+            </Avatar>
             <div className="relative inline-flex">
-              <Avatar fallback="陈" hue="periwinkle" size="md" ringWidth={2} />
+              <Avatar hue="periwinkle" size="md" className="ring-2 ring-glaze-n0">
+                <AvatarFallback>陈</AvatarFallback>
+              </Avatar>
               <span className="absolute -right-0.5 -bottom-0.5 rounded-full bg-glaze-n0 p-0.5">
                 <StatusDot status="normal" mode="ripple" size="sm" />
               </span>
             </div>
             <div className="relative inline-flex">
-              <Avatar fallback="陆" hue="peach" size="lg" ringWidth={2} />
+              <Avatar hue="peach" size="lg" className="ring-2 ring-glaze-n0">
+                <AvatarFallback>陆</AvatarFallback>
+              </Avatar>
               <span className="absolute right-0 bottom-0 rounded-full bg-glaze-n0 p-0.5">
                 <StatusDot status="warning" size="md" />
               </span>
             </div>
           </div>
         ),
-        code: `import { Avatar } from '@/components/ui/avatar'
+        code: `import { Avatar, AvatarFallback } from '@/components/ui/avatar'
 import { StatusDot } from '@/components/ui/status-dot'
 
 export function Example() {
   return (
     <div className="relative inline-flex">
-      <Avatar fallback="陈" hue="periwinkle" size="md" ringWidth={2} />
+      <Avatar hue="periwinkle" size="md" className="ring-2 ring-glaze-n0">
+        <AvatarFallback>陈</AvatarFallback>
+      </Avatar>
       <span className="absolute -right-0.5 -bottom-0.5 rounded-full bg-glaze-n0 p-0.5">
         <StatusDot status="normal" mode="ripple" size="sm" />
       </span>
@@ -2018,45 +2600,52 @@ export function Example() {
       {
         id: 'group-overflow',
         title: '超出折叠',
-        description: 'max 限制显示个数；ringColor 设为所在背景的颜色。',
+        description: '描边默认跟随所在卡片底色，其它背景上用 *:ring-… 改成背景色。',
         surface: 'canvas',
         minHeight: 150,
         render: () => (
           <div className="flex flex-wrap items-center gap-6">
-            <AvatarGroup
-              size="md"
-              ringColor="var(--glaze-n100)"
-              max={3}
-              items={[
-                { label: '林', hue: 'rose' },
-                { label: '周', hue: 'aqua' },
-                { label: '陈', hue: 'sky' },
-                { label: '顾', hue: 'peach' },
-                { label: '许', hue: 'mint' },
-                { label: '沈', hue: 'lilac' },
-              ]}
-            />
+            <AvatarGroup className="*:ring-glaze-canvas">
+              {TEAM_AVATARS.slice(0, 3).map((m) => (
+                <Avatar key={m.label} hue={m.hue}>
+                  <AvatarFallback>{m.label}</AvatarFallback>
+                </Avatar>
+              ))}
+              <AvatarGroupCount>+{TEAM_AVATARS.length - 3}</AvatarGroupCount>
+            </AvatarGroup>
             <div className="flex items-center gap-2 text-[13px] font-medium text-glaze-n700">
               <Bell size={15} />
-              <span>6 人正在查看</span>
+              <span>{TEAM_AVATARS.length} 人正在查看</span>
             </div>
           </div>
         ),
-        code: `import { AvatarGroup } from '@/components/ui/avatar'
+        code: `import {
+  Avatar,
+  AvatarFallback,
+  AvatarGroup,
+  AvatarGroupCount,
+} from '@/components/ui/avatar'
+import type { Hue } from '@/lib/tokens'
+
+const viewers: { name: string; hue: Hue }[] = [
+  { name: '林', hue: 'rose' },
+  { name: '周', hue: 'aqua' },
+  { name: '陈', hue: 'sky' },
+  { name: '顾', hue: 'peach' },
+  { name: '许', hue: 'mint' },
+  { name: '沈', hue: 'lilac' },
+]
 
 export function Example() {
   return (
-    <AvatarGroup
-      size="md"
-      ringColor="var(--glaze-n100)"
-      max={3}
-      items={[
-        { label: '林', hue: 'rose' },
-        { label: '周', hue: 'aqua' },
-        { label: '陈', hue: 'sky' },
-        { label: '顾', hue: 'peach' },
-      ]}
-    />
+    <AvatarGroup className="*:ring-glaze-canvas">
+      {viewers.slice(0, 3).map((v) => (
+        <Avatar key={v.name} hue={v.hue}>
+          <AvatarFallback>{v.name}</AvatarFallback>
+        </Avatar>
+      ))}
+      <AvatarGroupCount>+{viewers.length - 3}</AvatarGroupCount>
+    </AvatarGroup>
   )
 }`,
       },

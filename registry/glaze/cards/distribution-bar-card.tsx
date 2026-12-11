@@ -31,11 +31,11 @@ export function DistributionBarCard({
         </span>
       </div>
       <SegmentedProgress
-        height="lg"
-        gap={3}
+        size="lg"
+        className="gap-[3px]"
         segments={segments.map((s) => ({
           label: s.name,
-          percent: s.percent,
+          value: s.percent,
           color: s.color,
         }))}
       />

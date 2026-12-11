@@ -1,10 +1,18 @@
-import * as React from 'react'
+import { Area, AreaChart as RechartsAreaChart, CartesianGrid, XAxis } from 'recharts'
 import { AreaChart } from '@/components/ui/area-chart'
 import { BarChart } from '@/components/ui/bar-chart'
-import { ChartContainer, ChartLegend } from '@/components/ui/chart'
+import {
+  ChartContainer,
+  ChartLegend,
+  ChartLegendContent,
+  ChartTooltip,
+  ChartTooltipContent,
+  useChartHiddenKeys,
+  type ChartConfig,
+} from '@/components/ui/chart'
 import { ComposedChart } from '@/components/ui/composed-chart'
 import { LineChart } from '@/components/ui/line-chart'
-import { DonutChart, PieChart } from '@/components/ui/pie-chart'
+import { PieChart } from '@/components/ui/pie-chart'
 import { RadarChart } from '@/components/ui/radar-chart'
 import { GaugeChart, RadialChart } from '@/components/ui/radial-chart'
 import { ScatterChart } from '@/components/ui/scatter-chart'
@@ -52,40 +60,40 @@ const RADAR_DATA = [
   { skill: '合规', current: 95, benchmark: 68 },
 ]
 
-function ChartLegendInteractiveDemo() {
-  const [hidden, setHidden] = React.useState<Set<string>>(() => new Set())
-  const toggleKey = (key: string) => {
-    setHidden((prev) => {
-      const next = new Set(prev)
-      if (next.has(key)) next.delete(key)
-      else next.add(key)
-      return next
-    })
-  }
-  const activeSeries = [
-    { dataKey: 'inbound', label: '入站流量', hue: 'periwinkle' as const },
-    { dataKey: 'outbound', label: '出站流量', hue: 'aqua' as const },
-    { dataKey: 'cache', label: '边缘缓存', hue: 'peach' as const },
-  ].filter((s) => !hidden.has(s.dataKey))
+const TRAFFIC_CONFIG = {
+  inbound: { label: '入站流量', hue: 'periwinkle', unit: 'MB/s' },
+  outbound: { label: '出站流量', hue: 'aqua', unit: 'MB/s' },
+  cache: { label: '边缘缓存', hue: 'peach', unit: 'MB/s' },
+} satisfies ChartConfig
 
+function ChartLegendToggleDemo() {
+  const [hiddenKeys, toggleKey] = useChartHiddenKeys()
   return (
-    <div className="flex w-full flex-col gap-3">
-      <ChartLegend
-        items={[
-          { key: 'inbound', label: '入站流量', color: 'var(--glaze-periwinkle-500)' },
-          { key: 'outbound', label: '出站流量', color: 'var(--glaze-aqua-500)' },
-          { key: 'cache', label: '边缘缓存', color: '#E38B4F' },
-        ]}
-        hiddenKeys={hidden}
-        onToggleKey={toggleKey}
-      />
-      <AreaChart
-        data={TRAFFIC_DATA}
-        xKey="month"
-        height={180}
-        series={activeSeries.length ? activeSeries : [{ dataKey: 'inbound', label: '入站流量', hue: 'periwinkle' }]}
-      />
-    </div>
+    <ChartContainer config={TRAFFIC_CONFIG} className="h-60">
+      <RechartsAreaChart data={TRAFFIC_DATA} margin={{ top: 8, right: 12, left: 12 }}>
+        <CartesianGrid vertical={false} strokeDasharray="3 4" />
+        <XAxis dataKey="month" axisLine={false} tickLine={false} tickMargin={8} />
+        <ChartTooltip />
+        <ChartLegend
+          verticalAlign="top"
+          align="left"
+          content={<ChartLegendContent onToggleKey={toggleKey} />}
+        />
+        {(['inbound', 'outbound', 'cache'] as const).map((key) => (
+          <Area
+            key={key}
+            dataKey={key}
+            hide={hiddenKeys.has(key)}
+            type="monotone"
+            stackId="traffic"
+            stroke={`var(--color-${key})`}
+            fill={`var(--color-${key})`}
+            fillOpacity={0.16}
+            strokeWidth={2}
+          />
+        ))}
+      </RechartsAreaChart>
+    </ChartContainer>
   )
 }
 
@@ -94,48 +102,64 @@ export const CHARTS_DEMOS: Record<string, ComponentDemoGroup> = {
     hero: {
       align: 'start',
       render: () => (
-        <div className="flex w-full flex-col gap-3">
-          <ChartLegend
-            items={[
-              { key: 'inbound', label: '入站流量', color: 'var(--glaze-periwinkle-500)' },
-              { key: 'outbound', label: '出站流量', color: 'var(--glaze-aqua-500)' },
-            ]}
-          />
-          <ChartContainer
-            config={{
-              inbound: { label: '入站流量', hue: 'periwinkle', unit: 'MB/s' },
-              outbound: { label: '出站流量', hue: 'aqua', unit: 'MB/s' },
-            }}
-            height={180}
-          >
-            <AreaChart
-              data={TRAFFIC_DATA}
-              xKey="month"
-              height={180}
-              series={[
-                { dataKey: 'inbound', label: '入站流量', hue: 'periwinkle' },
-                { dataKey: 'outbound', label: '出站流量', hue: 'aqua' },
-              ]}
+        <ChartContainer config={TRAFFIC_CONFIG} className="h-60">
+          <RechartsAreaChart data={TRAFFIC_DATA} margin={{ top: 8, right: 12, left: 12 }}>
+            <CartesianGrid vertical={false} strokeDasharray="3 4" />
+            <XAxis dataKey="month" axisLine={false} tickLine={false} tickMargin={8} />
+            <ChartTooltip content={<ChartTooltipContent indicator="line" />} />
+            <ChartLegend verticalAlign="top" align="left" content={<ChartLegendContent />} />
+            <Area
+              dataKey="inbound"
+              type="monotone"
+              stroke="var(--color-inbound)"
+              fill="var(--color-inbound)"
+              fillOpacity={0.16}
+              strokeWidth={2.5}
             />
-          </ChartContainer>
-        </div>
+            <Area
+              dataKey="outbound"
+              type="monotone"
+              stroke="var(--color-outbound)"
+              fill="var(--color-outbound)"
+              fillOpacity={0.16}
+              strokeWidth={2.5}
+            />
+          </RechartsAreaChart>
+        </ChartContainer>
       ),
-      code: `import { AreaChart } from '@/components/ui/area-chart'
-import { ChartContainer, ChartLegend } from '@/components/ui/chart'
+      code: `import { Area, AreaChart, CartesianGrid, XAxis } from 'recharts'
+import {
+  ChartContainer,
+  ChartLegend,
+  ChartLegendContent,
+  ChartTooltip,
+  ChartTooltipContent,
+  type ChartConfig,
+} from '@/components/ui/chart'
+
+const data = [
+  { month: '1月', inbound: 420, outbound: 260 },
+  { month: '2月', inbound: 495, outbound: 310 },
+  { month: '3月', inbound: 612, outbound: 380 },
+]
+
+const config = {
+  inbound: { label: '入站流量', hue: 'periwinkle', unit: 'MB/s' },
+  outbound: { label: '出站流量', hue: 'aqua', unit: 'MB/s' },
+} satisfies ChartConfig
 
 export function Example() {
   return (
-    <div className="flex flex-col gap-3">
-      <ChartLegend
-        items={[
-          { key: 'inbound', label: '入站流量', color: 'var(--glaze-periwinkle-500)' },
-          { key: 'outbound', label: '出站流量', color: 'var(--glaze-aqua-500)' },
-        ]}
-      />
-      <ChartContainer config={{ inbound: { label: '入站流量', hue: 'periwinkle' } }} height={180}>
-        <AreaChart data={data} xKey="month" height={180} series={[{ dataKey: 'inbound', hue: 'periwinkle' }]} />
-      </ChartContainer>
-    </div>
+    <ChartContainer config={config} className="h-60">
+      <AreaChart data={data} margin={{ top: 8, right: 12, left: 12 }}>
+        <CartesianGrid vertical={false} strokeDasharray="3 4" />
+        <XAxis dataKey="month" axisLine={false} tickLine={false} tickMargin={8} />
+        <ChartTooltip content={<ChartTooltipContent indicator="line" />} />
+        <ChartLegend verticalAlign="top" align="left" content={<ChartLegendContent />} />
+        <Area dataKey="inbound" type="monotone" stroke="var(--color-inbound)" fill="var(--color-inbound)" fillOpacity={0.16} />
+        <Area dataKey="outbound" type="monotone" stroke="var(--color-outbound)" fill="var(--color-outbound)" fillOpacity={0.16} />
+      </AreaChart>
+    </ChartContainer>
   )
 }`,
     },
@@ -143,30 +167,51 @@ export function Example() {
       {
         id: 'interactive-legend',
         title: '图例切换',
-        description: 'hiddenKeys 记录隐藏的序列，图表的 series 按它过滤。',
+        description: 'ChartLegendContent 传 onToggleKey，序列用 hide 隐藏。',
         align: 'start',
-        render: () => <ChartLegendInteractiveDemo />,
-        code: `import * as React from 'react'
-import { AreaChart } from '@/components/ui/area-chart'
-import { ChartLegend } from '@/components/ui/chart'
+        render: () => <ChartLegendToggleDemo />,
+        code: `import { Area, AreaChart, CartesianGrid, XAxis } from 'recharts'
+import {
+  ChartContainer,
+  ChartLegend,
+  ChartLegendContent,
+  ChartTooltip,
+  useChartHiddenKeys,
+  type ChartConfig,
+} from '@/components/ui/chart'
+
+const config = {
+  inbound: { label: '入站流量', hue: 'periwinkle' },
+  outbound: { label: '出站流量', hue: 'aqua' },
+  cache: { label: '边缘缓存', hue: 'peach' },
+} satisfies ChartConfig
 
 export function Example() {
-  const [hidden, setHidden] = React.useState<Set<string>>(() => new Set())
-  const toggle = (key: string) =>
-    setHidden((prev) => {
-      const next = new Set(prev)
-      next.has(key) ? next.delete(key) : next.add(key)
-      return next
-    })
+  const [hiddenKeys, toggleKey] = useChartHiddenKeys()
   return (
-    <ChartLegend
-      items={[
-        { key: 'inbound', label: '入站流量', color: 'var(--glaze-periwinkle-500)' },
-        { key: 'outbound', label: '出站流量', color: 'var(--glaze-aqua-500)' },
-      ]}
-      hiddenKeys={hidden}
-      onToggleKey={toggle}
-    />
+    <ChartContainer config={config} className="h-60">
+      <AreaChart data={data}>
+        <CartesianGrid vertical={false} strokeDasharray="3 4" />
+        <XAxis dataKey="month" axisLine={false} tickLine={false} />
+        <ChartTooltip />
+        <ChartLegend
+          verticalAlign="top"
+          align="left"
+          content={<ChartLegendContent onToggleKey={toggleKey} />}
+        />
+        {(['inbound', 'outbound', 'cache'] as const).map((key) => (
+          <Area
+            key={key}
+            dataKey={key}
+            hide={hiddenKeys.has(key)}
+            stackId="traffic"
+            stroke={\`var(--color-\${key})\`}
+            fill={\`var(--color-\${key})\`}
+            fillOpacity={0.16}
+          />
+        ))}
+      </AreaChart>
+    </ChartContainer>
   )
 }`,
       },
@@ -185,7 +230,7 @@ export function Example() {
             <AreaChart
               data={TRAFFIC_DATA}
               xKey="month"
-              height={180}
+              className="h-53"
               showLegend
               series={[
                 { dataKey: 'inbound', label: '入站流量', hue: 'sky', unit: 'MB/s' },
@@ -203,7 +248,7 @@ export function Example() {
       <AreaChart
         data={data}
         xKey="month"
-        height={180}
+        className="h-53"
         showLegend
         series={[{ dataKey: 'inbound', label: '入站流量', hue: 'sky' }]}
       />
@@ -221,7 +266,6 @@ export function Example() {
         <AreaChart
           data={TRAFFIC_DATA}
           xKey="month"
-          height={220}
           showLegend
           series={[
             { dataKey: 'inbound', label: '入站流量', hue: 'periwinkle', unit: 'MB/s' },
@@ -240,7 +284,6 @@ export function Example() {
         { month: '3月', inbound: 612, outbound: 380 },
       ]}
       xKey="month"
-      height={220}
       showLegend
       series={[
         { dataKey: 'inbound', label: '入站流量', hue: 'periwinkle', unit: 'MB/s' },
@@ -259,7 +302,6 @@ export function Example() {
           <AreaChart
             data={TRAFFIC_DATA}
             xKey="month"
-            height={220}
             stacked
             showYAxis
             showLegend
@@ -297,7 +339,7 @@ export function Example() {
           <AreaChart
             data={TRAFFIC_DATA}
             xKey="month"
-            height={210}
+            className="h-52.5"
             curve="linear"
             showDots
             showYAxis
@@ -331,7 +373,6 @@ export function Example() {
         <LineChart
           data={TRAFFIC_DATA}
           xKey="month"
-          height={220}
           showLegend
           referenceLine={{ y: 30, label: 'SLA 基线', color: 'var(--glaze-coral-500)' }}
           series={[{ dataKey: 'p95', label: 'P95 延迟', hue: 'sky', unit: 'ms' }]}
@@ -359,7 +400,6 @@ export function Example() {
           <LineChart
             data={TRAFFIC_DATA}
             xKey="month"
-            height={220}
             showYAxis
             showLegend
             series={[
@@ -394,7 +434,7 @@ export function Example() {
           <LineChart
             data={TRAFFIC_DATA}
             xKey="month"
-            height={200}
+            className="h-50"
             tone="sky-dark"
             curve="stepAfter"
             showYAxis
@@ -426,7 +466,6 @@ export function Example() {
         <BarChart
           data={REVENUE_DATA}
           xKey="quarter"
-          height={220}
           showLegend
           series={[
             { dataKey: 'enterprise', label: '企业订阅', hue: 'periwinkle', unit: '万' },
@@ -459,7 +498,6 @@ export function Example() {
           <BarChart
             data={REVENUE_DATA}
             xKey="quarter"
-            height={220}
             stacked
             showYAxis
             showLegend
@@ -497,7 +535,6 @@ export function Example() {
           <BarChart
             data={RANKING_DATA}
             xKey="region"
-            height={220}
             orientation="horizontal"
             highlightIndex={0}
             showYAxis
@@ -531,15 +568,15 @@ export function Example() {
       align: 'start',
       render: () => (
         <div className="grid w-full grid-cols-1 gap-6 sm:grid-cols-2">
-          <DonutChart height={210} centerValue="1,120万" centerLabel="总营收" data={PIE_DATA} />
-          <PieChart height={210} variant="pie" data={PIE_DATA} />
+          <PieChart className="h-52.5" centerValue="1,120万" centerLabel="总营收" data={PIE_DATA} />
+          <PieChart className="h-52.5" variant="pie" data={PIE_DATA} />
         </div>
       ),
-      code: `import { DonutChart, PieChart } from '@/components/ui/pie-chart'
+      code: `import { PieChart } from '@/components/ui/pie-chart'
 
 export function Example() {
   return (
-    <DonutChart
+    <PieChart
       centerValue="1,120万"
       centerLabel="总营收"
       data={[
@@ -556,8 +593,8 @@ export function Example() {
         title: '图例与数值格式',
         align: 'start',
         render: () => (
-          <DonutChart
-            height={230}
+          <PieChart
+            className="h-65"
             centerValue="100%"
             centerLabel="资源分配"
             paddingAngle={4}
@@ -567,11 +604,11 @@ export function Example() {
             data={PIE_DATA}
           />
         ),
-        code: `import { DonutChart } from '@/components/ui/pie-chart'
+        code: `import { PieChart } from '@/components/ui/pie-chart'
 
 export function Example() {
   return (
-    <DonutChart
+    <PieChart
       centerValue="100%"
       centerLabel="资源分配"
       paddingAngle={4}
@@ -589,8 +626,8 @@ export function Example() {
         align: 'start',
         surface: 'dark',
         render: () => (
-          <DonutChart
-            height={210}
+          <PieChart
+            className="h-60"
             tone="sky-dark"
             centerValue="1,120万"
             centerLabel="年度 ARR"
@@ -598,10 +635,10 @@ export function Example() {
             data={PIE_DATA}
           />
         ),
-        code: `import { DonutChart } from '@/components/ui/pie-chart'
+        code: `import { PieChart } from '@/components/ui/pie-chart'
 
 export function Example() {
-  return <DonutChart tone="sky-dark" centerValue="1,120万" centerLabel="年度 ARR" showLegend data={data} />
+  return <PieChart tone="sky-dark" centerValue="1,120万" centerLabel="年度 ARR" showLegend data={data} />
 }`,
       },
     ],
@@ -612,7 +649,6 @@ export function Example() {
       align: 'start',
       render: () => (
         <RadarChart
-          height={240}
           angleKey="skill"
           showLegend
           data={RADAR_DATA}
@@ -645,7 +681,6 @@ export function Example() {
         align: 'start',
         render: () => (
           <RadarChart
-            height={240}
             angleKey="skill"
             gridType="circle"
             showRadiusAxis
@@ -674,7 +709,7 @@ export function Example() {
         surface: 'dark',
         render: () => (
           <RadarChart
-            height={230}
+            className="h-65.5"
             tone="sky-dark"
             angleKey="skill"
             showLegend
@@ -708,7 +743,7 @@ export function Example() {
       render: () => (
         <div className="grid w-full grid-cols-1 gap-6 sm:grid-cols-2">
           <RadialChart
-            height={210}
+            className="h-52.5"
             centerValue="86%"
             centerLabel="总达成率"
             data={[
@@ -717,7 +752,7 @@ export function Example() {
               { name: '缓存命中', value: 76, hue: 'sky' },
             ]}
           />
-          <GaugeChart value={78} height={210} hue="sky" label="带宽利用率" />
+          <GaugeChart value={78} className="h-52.5 w-37" hue="sky" label="带宽利用率" />
         </div>
       ),
       code: `import { GaugeChart, RadialChart } from '@/components/ui/radial-chart'
@@ -734,9 +769,9 @@ export function Example() {
         align: 'start',
         render: () => (
           <div className="grid w-full grid-cols-1 gap-4 sm:grid-cols-3">
-            <GaugeChart value={92} variant="ring" hue="mint" label="健康度" unit="%" subLabel="极佳" height={170} />
-            <GaugeChart value={68} variant="ring" hue="periwinkle" label="CPU 负载" unit="%" subLabel="平稳" height={170} />
-            <GaugeChart value={88} variant="semicircle" hue="coral" label="存储水位" unit="%" subLabel="建议扩容" height={170} />
+            <GaugeChart value={92} variant="ring" hue="mint" label="健康度" unit="%" subLabel="极佳" className="h-42.5 w-24" />
+            <GaugeChart value={68} variant="ring" hue="periwinkle" label="CPU 负载" unit="%" subLabel="平稳" className="h-42.5 w-24" />
+            <GaugeChart value={88} variant="semicircle" hue="coral" label="存储水位" unit="%" subLabel="建议扩容" className="h-42.5 w-37" />
           </div>
         ),
         code: `import { GaugeChart } from '@/components/ui/radial-chart'
@@ -758,7 +793,6 @@ export function Example() {
         surface: 'dark',
         render: () => (
           <RadialChart
-            height={220}
             tone="sky-dark"
             centerValue="91%"
             centerLabel="季度 OKR"
@@ -795,7 +829,6 @@ export function Example() {
       align: 'start',
       render: () => (
         <ScatterChart
-          height={220}
           xKey="latency"
           yKey="qps"
           zKey="size"
@@ -846,7 +879,7 @@ export function Example() {
         align: 'start',
         render: () => (
           <ScatterChart
-            height={210}
+            className="h-60.5"
             xKey="cpu"
             yKey="temp"
             xUnit="%"
@@ -900,7 +933,7 @@ export function Example() {
         surface: 'dark',
         render: () => (
           <ScatterChart
-            height={210}
+            className="h-60.5"
             tone="sky-dark"
             xKey="latency"
             yKey="qps"
@@ -953,7 +986,7 @@ export function Example() {
         <ComposedChart
           data={REVENUE_DATA}
           xKey="quarter"
-          height={230}
+          className="h-65.5"
           showLegend
           series={[
             { dataKey: 'enterprise', type: 'bar', label: '企业订阅', hue: 'periwinkle', unit: '万' },
@@ -988,7 +1021,7 @@ export function Example() {
           <ComposedChart
             data={REVENUE_DATA}
             xKey="quarter"
-            height={230}
+            className="h-65.5"
             showLegend
             series={[
               { dataKey: 'enterprise', type: 'bar', stackId: 'rev', label: '企业订阅', hue: 'periwinkle', unit: '万' },
@@ -1024,7 +1057,7 @@ export function Example() {
           <ComposedChart
             data={REVENUE_DATA}
             xKey="quarter"
-            height={220}
+            className="h-63"
             tone="sky-dark"
             showLegend
             series={[
@@ -1058,15 +1091,15 @@ export function Example() {
         <div className="grid w-full max-w-lg grid-cols-3 gap-4">
           <div className="rounded-[16px] bg-glaze-sky-50 p-3">
             <span className="text-[11px] font-semibold text-glaze-sky-700">面积</span>
-            <SparkChart data={[24, 32, 29, 44, 52, 66]} variant="area" hue="sky" height={48} />
+            <SparkChart data={[24, 32, 29, 44, 52, 66]} variant="area" hue="sky" className="h-12" />
           </div>
           <div className="rounded-[16px] bg-glaze-mint-50 p-3">
             <span className="text-[11px] font-semibold text-glaze-mint-700">折线</span>
-            <SparkChart data={[18, 22, 19, 30, 28, 42]} variant="line" hue="mint" height={48} />
+            <SparkChart data={[18, 22, 19, 30, 28, 42]} variant="line" hue="mint" className="h-12" />
           </div>
           <div className="rounded-[16px] bg-glaze-periwinkle-50 p-3">
             <span className="text-[11px] font-semibold text-glaze-periwinkle-700">柱状</span>
-            <SparkChart data={[12, 28, 19, 36, 24, 44]} variant="bar" hue="periwinkle" height={48} />
+            <SparkChart data={[12, 28, 19, 36, 24, 44]} variant="bar" hue="periwinkle" className="h-12" />
           </div>
         </div>
       ),
@@ -1075,9 +1108,9 @@ export function Example() {
 export function Example() {
   return (
     <div className="grid grid-cols-3 gap-4">
-      <SparkChart data={[24, 32, 29, 44, 52, 66]} variant="area" hue="sky" height={48} />
-      <SparkChart data={[18, 22, 19, 30, 28, 42]} variant="line" hue="mint" height={48} />
-      <SparkChart data={[12, 28, 19, 36, 24, 44]} variant="bar" hue="periwinkle" height={48} />
+      <SparkChart data={[24, 32, 29, 44, 52, 66]} variant="area" hue="sky" className="h-12" />
+      <SparkChart data={[18, 22, 19, 30, 28, 42]} variant="line" hue="mint" className="h-12" />
+      <SparkChart data={[12, 28, 19, 36, 24, 44]} variant="bar" hue="periwinkle" className="h-12" />
     </div>
   )
 }`,
@@ -1090,20 +1123,20 @@ export function Example() {
         surface: 'canvas',
         render: () => (
           <div className="grid w-full grid-cols-1 gap-3 sm:grid-cols-3">
-            <Tile tone="white" padding="compact" className="min-h-32">
+            <Tile tone="white" className="p-5 min-h-32">
               <span className="text-[12px] font-semibold text-glaze-n600">活跃用户</span>
               <span className="font-glaze-display text-[26px] font-extrabold">12,480</span>
-              <SparkChart data={[82, 91, 88, 102, 114, 124]} variant="area" hue="periwinkle" height={38} unit="k" />
+              <SparkChart data={[82, 91, 88, 102, 114, 124]} variant="area" hue="periwinkle" className="h-9.5" unit="k" />
             </Tile>
-            <Tile tone="mint" padding="compact" className="min-h-32">
+            <Tile tone="mint" className="p-5 min-h-32">
               <span className="text-[12px] font-semibold opacity-75">缓存命中率</span>
               <span className="font-glaze-display text-[26px] font-extrabold">96.4%</span>
-              <SparkChart data={[91, 93, 92, 95, 94, 96.4]} variant="line" curve="linear" hue="mint" height={38} unit="%" />
+              <SparkChart data={[91, 93, 92, 95, 94, 96.4]} variant="line" curve="linear" hue="mint" className="h-9.5" unit="%" />
             </Tile>
-            <Tile tone="sky-dark" padding="compact" className="min-h-32">
+            <Tile tone="sky-dark" className="p-5 min-h-32">
               <span className="text-[12px] font-semibold opacity-75">每秒请求</span>
               <span className="font-glaze-display text-[26px] font-extrabold">48.2k</span>
-              <SparkChart data={[22, 31, 28, 39, 35, 48]} variant="bar" hue="sky" height={38} unit="k/s" />
+              <SparkChart data={[22, 31, 28, 39, 35, 48]} variant="bar" hue="sky" className="h-9.5" unit="k/s" />
             </Tile>
           </div>
         ),
@@ -1112,10 +1145,10 @@ import { Tile } from '@/components/ui/tile'
 
 export function Example() {
   return (
-    <Tile tone="sky-dark" padding="compact">
+    <Tile tone="sky-dark" className="p-5">
       <span className="text-[12px] opacity-75">每秒请求</span>
       <span className="font-glaze-display text-[26px] font-extrabold">48.2k</span>
-      <SparkChart data={[22, 31, 28, 39, 35, 48]} variant="bar" hue="sky" height={38} unit="k/s" />
+      <SparkChart data={[22, 31, 28, 39, 35, 48]} variant="bar" hue="sky" className="h-9.5" unit="k/s" />
     </Tile>
   )
 }`,
@@ -1128,11 +1161,11 @@ export function Example() {
           <div className="grid w-full max-w-lg grid-cols-1 gap-4 sm:grid-cols-2">
             <div className="flex flex-col gap-1 rounded-[16px] bg-glaze-n25 p-3.5">
               <span className="text-[12px] font-semibold text-glaze-n700">高亮末项</span>
-              <SparkChart data={[14, 22, 18, 29, 25, 42]} variant="bar" hue="coral" highlightLast height={48} />
+              <SparkChart data={[14, 22, 18, 29, 25, 42]} variant="bar" hue="coral" highlightLast className="h-12" />
             </div>
             <div className="flex flex-col gap-1 rounded-[16px] bg-glaze-n25 p-3.5">
               <span className="text-[12px] font-semibold text-glaze-n700">不高亮</span>
-              <SparkChart data={[14, 22, 18, 29, 25, 42]} variant="bar" hue="aqua" highlightLast={false} height={48} />
+              <SparkChart data={[14, 22, 18, 29, 25, 42]} variant="bar" hue="aqua" highlightLast={false} className="h-12" />
             </div>
           </div>
         ),
@@ -1141,8 +1174,8 @@ export function Example() {
 export function Example() {
   return (
     <div className="grid grid-cols-2 gap-4">
-      <SparkChart data={[14, 22, 18, 29, 25, 42]} variant="bar" hue="coral" highlightLast height={48} />
-      <SparkChart data={[14, 22, 18, 29, 25, 42]} variant="bar" hue="aqua" highlightLast={false} height={48} />
+      <SparkChart data={[14, 22, 18, 29, 25, 42]} variant="bar" hue="coral" highlightLast className="h-12" />
+      <SparkChart data={[14, 22, 18, 29, 25, 42]} variant="bar" hue="aqua" highlightLast={false} className="h-12" />
     </div>
   )
 }`,

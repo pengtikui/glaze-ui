@@ -10,7 +10,7 @@ npx shadcn@latest add @glaze/tooltip
 
 - **Registry JSON**: `/r/tooltip.json`
 - **Import Path**: `@/components/ui/tooltip`
-- **Exports**: `TooltipProvider`, `Tooltip`
+- **Exports**: `TooltipProvider`, `Tooltip`, `TooltipTrigger`, `TooltipContent`
 - **Base UI Primitive**: `@base-ui/react/tooltip` ([Base UI Docs](https://base-ui.com/react/components/tooltip))
 - **NPM Dependencies**: `@base-ui/react`, `cn`
 - **Registry Dependencies**: `@glaze/motion`, `@glaze/style`
@@ -19,16 +19,30 @@ npx shadcn@latest add @glaze/tooltip
 
 ### TooltipProvider
 
+Extends: `React.ComponentProps<typeof BaseTooltip.Provider>`
+
 Inherits standard Base UI / HTML element props.
 
 ### Tooltip
 
-| Prop | Type | Default | Description |
-| --- | --- | --- | --- |
-| `content` | `React.ReactNode` | — | — |
-| `children` | `React.ReactElement` | — | — |
-| `side?` | `'top' \| 'bottom' \| 'left' \| 'right'` | `'top'` | — |
-| `delay?` | `number` | `180` | — |
+Extends: `React.ComponentProps<typeof BaseTooltip.Root>`
+
+Inherits standard Base UI / HTML element props.
+
+### TooltipTrigger
+
+Extends: `React.ComponentProps<typeof BaseTooltip.Trigger>`
+
+Inherits standard Base UI / HTML element props.
+
+### TooltipContent
+
+Extends: `React.ComponentProps<typeof BaseTooltip.Popup>, Pick<
+      TooltipPositionerProps,
+      'side' | 'sideOffset' | 'align' | 'alignOffset' | 'anchor' | 'collisionPadding' | 'sticky'
+    >`
+
+Inherits standard Base UI / HTML element props.
 
 ### Data Attributes (Base UI State)
 
@@ -49,39 +63,70 @@ import { Tooltip as BaseTooltip } from '@base-ui/react/tooltip'
 import { cn } from 'cn'
 import { POPUP_TRANSITION_CLASS, PopupTriggerScope } from '@/lib/motion'
 
-export const TooltipProvider = BaseTooltip.Provider
+type TooltipPositionerProps = React.ComponentProps<typeof BaseTooltip.Positioner>
 
-export interface TooltipProps {
-  content: React.ReactNode
-  children: React.ReactElement
-  side?: 'top' | 'bottom' | 'left' | 'right'
-  delay?: number
+export interface TooltipContentProps
+  extends React.ComponentProps<typeof BaseTooltip.Popup>,
+    Pick<
+      TooltipPositionerProps,
+      'side' | 'sideOffset' | 'align' | 'alignOffset' | 'anchor' | 'collisionPadding' | 'sticky'
+    > {}
+
+/** 放在应用根部，统一悬停延迟（默认 180ms）。 */
+export function TooltipProvider({
+  delay = 180,
+  ...props
+}: React.ComponentProps<typeof BaseTooltip.Provider>) {
+  return <BaseTooltip.Provider delay={delay} {...props} />
 }
 
-export function Tooltip({
-  content,
-  children,
-  side = 'top',
-  delay = 180,
-}: TooltipProps) {
+export function Tooltip(props: React.ComponentProps<typeof BaseTooltip.Root>) {
+  return <BaseTooltip.Root {...props} />
+}
+
+export function TooltipTrigger(props: React.ComponentProps<typeof BaseTooltip.Trigger>) {
   return (
-    <BaseTooltip.Root>
-      <PopupTriggerScope>
-        <BaseTooltip.Trigger delay={delay} render={children} />
-      </PopupTriggerScope>
-      <BaseTooltip.Portal>
-        <BaseTooltip.Positioner side={side} sideOffset={8} className="z-50">
-          <BaseTooltip.Popup
-            className={cn(
-              POPUP_TRANSITION_CLASS,
-              'rounded-item bg-glaze-inverse px-3 py-1.5 text-[12px] font-medium text-glaze-on-inverse shadow-[0_8px_24px_rgba(27,31,39,0.2)]',
-            )}
-          >
-            {content}
-          </BaseTooltip.Popup>
-        </BaseTooltip.Positioner>
-      </BaseTooltip.Portal>
-    </BaseTooltip.Root>
+    <PopupTriggerScope>
+      <BaseTooltip.Trigger data-slot="tooltip-trigger" {...props} />
+    </PopupTriggerScope>
+  )
+}
+
+/** 提示气泡，定位参数（`side`、`align`、`sideOffset`……）直接写在这里。 */
+export function TooltipContent({
+  className,
+  side = 'top',
+  sideOffset = 8,
+  align,
+  alignOffset,
+  anchor,
+  collisionPadding,
+  sticky,
+  ...props
+}: TooltipContentProps) {
+  return (
+    <BaseTooltip.Portal>
+      <BaseTooltip.Positioner
+        side={side}
+        sideOffset={sideOffset}
+        align={align}
+        alignOffset={alignOffset}
+        anchor={anchor}
+        collisionPadding={collisionPadding}
+        sticky={sticky}
+        className="z-50"
+      >
+        <BaseTooltip.Popup
+          data-slot="tooltip-content"
+          className={cn(
+            POPUP_TRANSITION_CLASS,
+            'rounded-item bg-glaze-inverse px-3 py-1.5 text-[12px] font-medium text-glaze-on-inverse shadow-glaze-overlay',
+            className,
+          )}
+          {...props}
+        />
+      </BaseTooltip.Positioner>
+    </BaseTooltip.Portal>
   )
 }
 ```

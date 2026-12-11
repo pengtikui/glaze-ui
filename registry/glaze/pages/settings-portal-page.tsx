@@ -12,9 +12,24 @@ import { cn } from 'cn'
 import { PricingComparisonBlock } from '@/components/blocks/pricing-comparison-block'
 import { SettingsAccountBlock } from '@/components/blocks/settings-account-block'
 import { TeamMembersBlock } from '@/components/blocks/team-members-block'
-import { AlertDialog } from '@/components/ui/alert-dialog'
+import {
+  AlertDialog,
+  AlertDialogAction,
+  AlertDialogCancel,
+  AlertDialogContent,
+  AlertDialogDescription,
+  AlertDialogFooter,
+  AlertDialogHeader,
+  AlertDialogTitle,
+} from '@/components/ui/alert-dialog'
 import { Button } from '@/components/ui/button'
-import { Dialog } from '@/components/ui/dialog'
+import {
+  Dialog,
+  DialogBody,
+  DialogContent,
+  DialogHeader,
+  DialogTitle,
+} from '@/components/ui/dialog'
 import { HueTag } from '@/components/ui/hue-tag'
 import { Input } from '@/components/ui/input'
 import { StatusPill } from '@/components/ui/status-pill'
@@ -83,7 +98,7 @@ export function SettingsPortalPage() {
           <h1 className="m-0 font-glaze-display text-[32px] leading-10 font-extrabold tracking-[-0.02em] text-glaze-sky-900">
             设置
           </h1>
-          <StatusPill status="normal" label="专业版 · 计费正常" />
+          <StatusPill status="normal">专业版 · 计费正常</StatusPill>
         </header>
 
         <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
@@ -180,47 +195,57 @@ export function SettingsPortalPage() {
         </div>
       </div>
 
-      <Dialog
-        open={newKeyOpen}
-        onOpenChange={setNewKeyOpen}
-        title="新建密钥"
-      >
-        <div className="flex flex-col gap-4">
-          <Input
-            value={newKeyName}
-            onChange={(e) => setNewKeyName(e.target.value)}
-            placeholder="密钥名称，如 GitHub Actions"
-          />
-          <div className="flex justify-end gap-2">
-            <Button variant="ghost" onClick={() => setNewKeyOpen(false)}>
-              取消
-            </Button>
-            <Button variant="primary" disabled={!newKeyName.trim()} onClick={createKey}>
-              创建
-            </Button>
-          </div>
-        </div>
+      <Dialog open={newKeyOpen} onOpenChange={setNewKeyOpen}>
+        <DialogContent>
+          <DialogHeader>
+            <DialogTitle>新建密钥</DialogTitle>
+          </DialogHeader>
+          <DialogBody className="flex flex-col gap-4">
+            <Input
+              value={newKeyName}
+              onChange={(e) => setNewKeyName(e.target.value)}
+              placeholder="密钥名称，如 GitHub Actions"
+            />
+            <div className="flex justify-end gap-2">
+              <Button variant="ghost" onClick={() => setNewKeyOpen(false)}>
+                取消
+              </Button>
+              <Button variant="primary" disabled={!newKeyName.trim()} onClick={createKey}>
+                创建
+              </Button>
+            </div>
+          </DialogBody>
+        </DialogContent>
       </Dialog>
 
       <AlertDialog
         open={Boolean(revokeTarget)}
         onOpenChange={(open) => !open && setRevokeTarget(null)}
-        title="吊销这个密钥？"
-        description={
-          revokeTarget
-            ? `${revokeTarget.name}（${revokeTarget.prefix}）吊销后立即失效，无法恢复。`
-            : ''
-        }
-        confirmLabel="吊销"
-        cancelLabel="取消"
-        danger
-        onConfirm={() => {
-          if (!revokeTarget) return
-          setKeys((prev) => prev.filter((k) => k.id !== revokeTarget.id))
-          toast({ title: `已吊销 ${revokeTarget.name}`, status: 'warning' })
-          setRevokeTarget(null)
-        }}
-      />
+      >
+        <AlertDialogContent>
+          <AlertDialogHeader>
+            <AlertDialogTitle>吊销这个密钥？</AlertDialogTitle>
+            <AlertDialogDescription>
+              {revokeTarget
+                ? `${revokeTarget.name}（${revokeTarget.prefix}）吊销后立即失效，无法恢复。`
+                : ''}
+            </AlertDialogDescription>
+          </AlertDialogHeader>
+          <AlertDialogFooter>
+            <AlertDialogCancel>取消</AlertDialogCancel>
+            <AlertDialogAction
+              variant="danger"
+              onClick={() => {
+                if (!revokeTarget) return
+                setKeys((prev) => prev.filter((k) => k.id !== revokeTarget.id))
+                toast({ title: `已吊销 ${revokeTarget.name}`, status: 'warning' })
+              }}
+            >
+              吊销
+            </AlertDialogAction>
+          </AlertDialogFooter>
+        </AlertDialogContent>
+      </AlertDialog>
     </div>
   )
 }

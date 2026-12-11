@@ -1,6 +1,6 @@
 import { SparkChart } from '@/components/ui/spark-chart'
 import { Tile } from '@/components/ui/tile'
-import { SEMANTIC_TOKENS, TILE_THEMES, type Status, type TileTone } from '@/lib/tokens'
+import { alpha, SEMANTIC_TOKENS, TILE_THEMES, type Status, type TileTone } from '@/lib/tokens'
 
 export interface SparkAreaCardProps {
   label: string
@@ -36,7 +36,7 @@ export function SparkAreaCard({
           <span
             className="shrink-0 rounded-full px-2 py-0.5 text-[11px] font-semibold whitespace-nowrap"
             style={{
-              backgroundColor: theme.dark ? 'rgba(255,255,255,0.14)' : pill.pillBg,
+              backgroundColor: theme.dark ? alpha(theme.ink, 14) : pill.pillBg,
               color: theme.dark ? theme.ink : pill.ink,
             }}
           >
@@ -61,7 +61,7 @@ export function SparkAreaCard({
         label={label}
         unit={unit}
         tone={tone}
-        height={40}
+        className="h-10"
       />
     </Tile>
   )

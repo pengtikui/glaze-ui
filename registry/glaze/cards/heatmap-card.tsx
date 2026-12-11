@@ -1,5 +1,5 @@
 import { Tile } from '@/components/ui/tile'
-import { Tooltip } from '@/components/ui/tooltip'
+import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip'
 import { DATAVIZ_PALETTES, type TileTone } from '@/lib/tokens'
 
 export interface HeatmapCardProps {
@@ -59,14 +59,16 @@ export function HeatmapCard({
           const day = DAY_NAMES[Math.floor(idx / 24)]
           const hour = String(idx % 24).padStart(2, '0')
           return (
-            <Tooltip
-              key={idx}
-              content={`${day} ${hour}:00 · 活跃度 ${lvl}/4`}
-            >
-              <span
-                className="rounded-[3px] transition-opacity hover:opacity-80"
-                style={{ backgroundColor: levels[lvl] ?? levels[0] }}
+            <Tooltip key={idx}>
+              <TooltipTrigger
+                render={
+                  <span
+                    className="rounded-[3px] transition-opacity hover:opacity-80"
+                    style={{ backgroundColor: levels[lvl] ?? levels[0] }}
+                  />
+                }
               />
+              <TooltipContent>{`${day} ${hour}:00 · 活跃度 ${lvl}/4`}</TooltipContent>
             </Tooltip>
           )
         })}

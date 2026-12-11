@@ -68,9 +68,8 @@ export function MarketMoversCard({
       {lists.length > 1 && (
         <SegmentedControl
           size="sm"
-          ariaLabel={title}
-          className="w-full"
-          listClassName="w-full [&>[role=tab]]:min-w-0 [&>[role=tab]]:flex-1 [&>[role=tab]]:px-1"
+          aria-label={title}
+          className="w-full [&>[role=tab]]:min-w-0 [&>[role=tab]]:flex-1 [&>[role=tab]]:px-1"
           dark={Boolean(theme.dark)}
           value={current.id}
           onValueChange={(id) => {

@@ -1,11 +1,11 @@
 import * as React from 'react'
 import { Check, Heart } from '@phosphor-icons/react'
-import { AvatarGroup, type AvatarGroupItem } from '@/components/ui/avatar'
+import { Avatar, AvatarFallback, AvatarGroup, AvatarGroupCount, AvatarImage } from '@/components/ui/avatar'
 import { Progress } from '@/components/ui/progress'
 import { Tile } from '@/components/ui/tile'
 import { PRESS_CLASS } from '@/lib/motion'
 import { SocialPlatformBadge, type SocialPlatformId } from '@/lib/social'
-import { HUE_PALETTES, TILE_THEMES, type TileTone, glass } from '@/lib/tokens'
+import { alpha, HUE_PALETTES, TILE_THEMES, type Hue, type TileTone, glass } from '@/lib/tokens'
 
 export interface SocialSupportCardProps {
   /** 平台预设（默认 coffee，也支持 patreon / github / wechat 等） */
@@ -21,14 +21,14 @@ export interface SocialSupportCardProps {
   /** 本月目标达成百分比（0–100） */
   goalPercent?: number
   /** 最近支持者头像组 */
-  recentSupporters?: AvatarGroupItem[]
+  recentSupporters?: { label: string; hue: Hue; src?: string }[]
   /** 按钮提交回调 */
   onSupport?: (tier: string) => void
   /** 卡片色调 */
   tone?: TileTone
 }
 
-const DEFAULT_SUPPORTERS: AvatarGroupItem[] = [
+const DEFAULT_SUPPORTERS: { label: string; hue: Hue; src?: string }[] = [
   { label: '苏', hue: 'rose' },
   { label: '陆', hue: 'sky' },
   { label: '沈', hue: 'mint' },
@@ -51,7 +51,7 @@ export function SocialSupportCard({
   const theme = TILE_THEMES[tone]
 
   const chipBg = theme.dark
-    ? 'rgba(255,255,255,0.14)'
+    ? alpha(theme.ink, 14)
     : theme.id === 'white'
       ? 'var(--glaze-n25)'
       : glass(0.72)
@@ -68,14 +68,19 @@ export function SocialSupportCard({
       <div className="flex items-start justify-between gap-2">
         <SocialPlatformBadge platform={platform} size="md" />
         <div className="flex items-center gap-1.5">
-          <AvatarGroup
-            items={recentSupporters}
-            max={3}
-            size="xs"
-            ringColor={theme.bg}
-            overflowBg={chipBg}
-            overflowFg={theme.ink}
-          />
+          <AvatarGroup>
+            {recentSupporters.slice(0, 3).map((m, idx) => (
+              <Avatar key={idx} hue={m.hue} size="xs">
+                {m.src && <AvatarImage src={m.src} alt={m.label} />}
+                <AvatarFallback>{m.label}</AvatarFallback>
+              </Avatar>
+            ))}
+            {recentSupporters.length > 3 && (
+              <AvatarGroupCount size="xs" style={{ backgroundColor: chipBg, color: theme.ink }}>
+                +{recentSupporters.length - 3}
+              </AvatarGroupCount>
+            )}
+          </AvatarGroup>
           <span
             className="inline-flex items-center gap-1 rounded-full px-2 py-0.5 font-glaze-mono text-[10.5px] font-bold"
             style={{ backgroundColor: chipBg, color: theme.ink }}
@@ -97,8 +102,8 @@ export function SocialSupportCard({
         )}
         <Progress
           value={Math.min(100, goalPercent + (count - supporters) * 2)}
-          barColor={theme.dark ? '#FFFFFF' : HUE_PALETTES.peach[500]}
-          trackColor={theme.track}
+          hue="peach"
+          className={theme.dark ? '**:data-[slot=progress-indicator]:bg-glaze-n0' : undefined}
         />
       </div>
 

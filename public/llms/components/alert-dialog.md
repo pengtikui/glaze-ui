@@ -10,26 +10,74 @@ npx shadcn@latest add @glaze/alert-dialog
 
 - **Registry JSON**: `/r/alert-dialog.json`
 - **Import Path**: `@/components/ui/alert-dialog`
-- **Exports**: `AlertDialog`
+- **Exports**: `AlertDialog`, `AlertDialogTrigger`, `AlertDialogPortal`, `AlertDialogOverlay`, `AlertDialogContent`, `AlertDialogHeader`, `AlertDialogFooter`, `AlertDialogTitle`, `AlertDialogDescription`, `AlertDialogAction`, `AlertDialogCancel`
 - **Base UI Primitive**: `@base-ui/react/alert-dialog` ([Base UI Docs](https://base-ui.com/react/components/alert-dialog))
-- **NPM Dependencies**: `@base-ui/react`
+- **NPM Dependencies**: `@base-ui/react`, `cn`
 - **Registry Dependencies**: `@glaze/button`, `@glaze/style`
 
 ## API Reference
 
 ### AlertDialog
 
-| Prop | Type | Default | Description |
-| --- | --- | --- | --- |
-| `trigger?` | `React.ReactElement` | — | — |
-| `open?` | `boolean` | — | — |
-| `onOpenChange?` | `(open: boolean) => void` | — | — |
-| `title` | `string` | — | — |
-| `description` | `string` | — | — |
-| `confirmLabel?` | `string` | `'确认'` | — |
-| `cancelLabel?` | `string` | `'取消'` | — |
-| `danger?` | `boolean` | `true` | — |
-| `onConfirm?` | `() => void` | — | — |
+Extends: `React.ComponentProps<typeof BaseAlertDialog.Root>`
+
+Inherits standard Base UI / HTML element props.
+
+### AlertDialogTrigger
+
+Extends: `React.ComponentProps<typeof BaseAlertDialog.Trigger>`
+
+Inherits standard Base UI / HTML element props.
+
+### AlertDialogPortal
+
+Extends: `React.ComponentProps<typeof BaseAlertDialog.Portal>`
+
+Inherits standard Base UI / HTML element props.
+
+### AlertDialogOverlay
+
+Extends: `React.ComponentProps<typeof BaseAlertDialog.Backdrop>`
+
+Inherits standard Base UI / HTML element props.
+
+### AlertDialogContent
+
+Extends: `React.ComponentProps<typeof BaseAlertDialog.Popup>`
+
+Inherits standard Base UI / HTML element props.
+
+### AlertDialogHeader
+
+Extends: `React.ComponentProps<'div'>`
+
+Inherits standard Base UI / HTML element props.
+
+### AlertDialogFooter
+
+Extends: `React.ComponentProps<'div'>`
+
+Inherits standard Base UI / HTML element props.
+
+### AlertDialogTitle
+
+Extends: `React.ComponentProps<typeof BaseAlertDialog.Title>`
+
+Inherits standard Base UI / HTML element props.
+
+### AlertDialogDescription
+
+Extends: `React.ComponentProps<typeof BaseAlertDialog.Description>`
+
+Inherits standard Base UI / HTML element props.
+
+### AlertDialogAction
+
+Inherits standard Base UI / HTML element props.
+
+### AlertDialogCancel
+
+Inherits standard Base UI / HTML element props.
 
 ### Data Attributes (Base UI State)
 
@@ -49,63 +97,119 @@ npx shadcn@latest add @glaze/alert-dialog
 ```tsx
 import * as React from 'react'
 import { AlertDialog as BaseAlertDialog } from '@base-ui/react/alert-dialog'
+import { cn } from 'cn'
 import { Button } from '@/components/ui/button'
 
-export interface AlertDialogProps {
-  trigger?: React.ReactElement
-  open?: boolean
-  onOpenChange?: (open: boolean) => void
-  title: string
-  description: string
-  confirmLabel?: string
-  cancelLabel?: string
-  danger?: boolean
-  onConfirm?: () => void
+export type AlertDialogActionProps = React.ComponentProps<typeof Button>
+
+export function AlertDialog(props: React.ComponentProps<typeof BaseAlertDialog.Root>) {
+  return <BaseAlertDialog.Root {...props} />
 }
 
-export function AlertDialog({
-  trigger,
-  open,
-  onOpenChange,
-  title,
-  description,
-  confirmLabel = '确认',
-  cancelLabel = '取消',
-  danger = true,
-  onConfirm,
-}: AlertDialogProps) {
+export function AlertDialogTrigger(props: React.ComponentProps<typeof BaseAlertDialog.Trigger>) {
+  return <BaseAlertDialog.Trigger data-slot="alert-dialog-trigger" {...props} />
+}
+
+export function AlertDialogPortal(props: React.ComponentProps<typeof BaseAlertDialog.Portal>) {
+  return <BaseAlertDialog.Portal data-slot="alert-dialog-portal" {...props} />
+}
+
+export function AlertDialogOverlay({
+  className,
+  ...props
+}: React.ComponentProps<typeof BaseAlertDialog.Backdrop>) {
   return (
-    <BaseAlertDialog.Root open={open} onOpenChange={onOpenChange}>
-      {trigger && <BaseAlertDialog.Trigger render={trigger} />}
-      <BaseAlertDialog.Portal>
-        <BaseAlertDialog.Backdrop className="glaze-dialog-backdrop fixed inset-0 z-50 bg-glaze-scrim" />
-        <BaseAlertDialog.Viewport className="fixed inset-0 z-50 flex flex-col overflow-y-auto p-4">
-          <BaseAlertDialog.Popup className="glaze-dialog-popup m-auto w-full max-w-105 shrink-0 rounded-tile bg-glaze-n0 p-6 shadow-glaze-modal outline-none">
-            <BaseAlertDialog.Title className="font-glaze-display text-[19px] font-extrabold text-glaze-n900">
-              {title}
-            </BaseAlertDialog.Title>
-            <BaseAlertDialog.Description className="mt-2 text-[14px] leading-relaxed text-glaze-n700">
-              {description}
-            </BaseAlertDialog.Description>
-            <div className="mt-6 flex items-center justify-end gap-2">
-              <BaseAlertDialog.Close
-                render={<Button variant="secondary">{cancelLabel}</Button>}
-              />
-              <BaseAlertDialog.Close
-                render={
-                  <Button
-                    variant={danger ? 'danger' : 'primary'}
-                    onClick={onConfirm}
-                  >
-                    {confirmLabel}
-                  </Button>
-                }
-              />
-            </div>
-          </BaseAlertDialog.Popup>
-        </BaseAlertDialog.Viewport>
-      </BaseAlertDialog.Portal>
-    </BaseAlertDialog.Root>
+    <BaseAlertDialog.Backdrop
+      data-slot="alert-dialog-overlay"
+      className={cn('glaze-dialog-backdrop fixed inset-0 z-50 bg-glaze-scrim', className)}
+      {...props}
+    />
+  )
+}
+
+/** 确认框面板，默认最大宽度 420px，点击遮罩不会关闭。 */
+export function AlertDialogContent({
+  className,
+  ...props
+}: React.ComponentProps<typeof BaseAlertDialog.Popup>) {
+  return (
+    <AlertDialogPortal>
+      <AlertDialogOverlay />
+      <BaseAlertDialog.Viewport
+        data-slot="alert-dialog-viewport"
+        className="fixed inset-0 z-50 flex flex-col overflow-y-auto p-4"
+      >
+        <BaseAlertDialog.Popup
+          data-slot="alert-dialog-content"
+          className={cn(
+            'glaze-dialog-popup m-auto w-full max-w-105 shrink-0 rounded-tile bg-glaze-n0 p-6 shadow-glaze-modal outline-none',
+            className,
+          )}
+          {...props}
+        />
+      </BaseAlertDialog.Viewport>
+    </AlertDialogPortal>
+  )
+}
+
+export function AlertDialogHeader({ className, ...props }: React.ComponentProps<'div'>) {
+  return (
+    <div data-slot="alert-dialog-header" className={cn('flex flex-col gap-2', className)} {...props} />
+  )
+}
+
+export function AlertDialogFooter({ className, ...props }: React.ComponentProps<'div'>) {
+  return (
+    <div
+      data-slot="alert-dialog-footer"
+      className={cn('mt-6 flex items-center justify-end gap-2', className)}
+      {...props}
+    />
+  )
+}
+
+export function AlertDialogTitle({
+  className,
+  ...props
+}: React.ComponentProps<typeof BaseAlertDialog.Title>) {
+  return (
+    <BaseAlertDialog.Title
+      data-slot="alert-dialog-title"
+      className={cn('font-glaze-display text-[19px] font-extrabold text-glaze-n900', className)}
+      {...props}
+    />
+  )
+}
+
+export function AlertDialogDescription({
+  className,
+  ...props
+}: React.ComponentProps<typeof BaseAlertDialog.Description>) {
+  return (
+    <BaseAlertDialog.Description
+      data-slot="alert-dialog-description"
+      className={cn('text-[14px] leading-relaxed text-glaze-n700', className)}
+      {...props}
+    />
+  )
+}
+
+/** 确认按钮，点击后关闭确认框。危险操作传 `variant="danger"`。 */
+export function AlertDialogAction({ variant = 'primary', ...props }: AlertDialogActionProps) {
+  return (
+    <BaseAlertDialog.Close
+      data-slot="alert-dialog-action"
+      render={<Button variant={variant} {...props} />}
+    />
+  )
+}
+
+export function AlertDialogCancel({ variant = 'secondary', ...props }: AlertDialogActionProps) {
+  return (
+    <BaseAlertDialog.Close
+      data-slot="alert-dialog-cancel"
+      render={<Button variant={variant} {...props} />}
+    />
   )
 }
 ```

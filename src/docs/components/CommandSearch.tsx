@@ -9,6 +9,7 @@ import {
   Stack,
 } from '@phosphor-icons/react'
 import {
+  Command,
   CommandDialog,
   CommandEmpty,
   CommandFooter,
@@ -115,44 +116,46 @@ export default function CommandSearch({ open, onOpenChange, index }: CommandSear
       title="搜索"
       description="搜索文档、组件、卡片、区块和页面"
     >
-      <CommandInput
-        autoFocus
-        value={query}
-        onValueChange={setQuery}
-        placeholder="搜索文档、组件、卡片、区块、页面"
-      />
-      <CommandList className="max-h-[420px]">
-        <CommandEmpty>
-          {index ? `没有找到“${query}”` : '加载中…'}
-        </CommandEmpty>
+      <Command loop>
+        <CommandInput
+          autoFocus
+          value={query}
+          onValueChange={setQuery}
+          placeholder="搜索文档、组件、卡片、区块、页面"
+        />
+        <CommandList className="max-h-[420px]">
+          <CommandEmpty>
+            {index ? `没有找到“${query}”` : '加载中…'}
+          </CommandEmpty>
 
-        <CommandGroup heading="文档">{groups.docs.map(renderEntry)}</CommandGroup>
-        <CommandSeparator />
-        <CommandGroup heading="组件">
-          {visibleComponents.map(renderEntry)}
-        </CommandGroup>
-        <CommandSeparator />
-        <CommandGroup heading="区块">
-          {visibleBlocks.map(renderEntry)}
-        </CommandGroup>
-        <CommandSeparator />
-        <CommandGroup heading="页面">
-          {visiblePages.map(renderEntry)}
-        </CommandGroup>
-        <CommandSeparator />
-        <CommandGroup heading="卡片">
-          {visibleCards.map(renderEntry)}
-        </CommandGroup>
-      </CommandList>
-      <CommandFooter>
-        <span>↑↓ 切换 · Enter 打开 · Esc 关闭</span>
-        {index && (
-          <span>
-            {index.counts.components} 组件 · {index.counts.cards} 卡片 · {index.counts.blocks} 区块 ·{' '}
-            {index.counts.pages} 页面
-          </span>
-        )}
-      </CommandFooter>
+          <CommandGroup heading="文档">{groups.docs.map(renderEntry)}</CommandGroup>
+          <CommandSeparator />
+          <CommandGroup heading="组件">
+            {visibleComponents.map(renderEntry)}
+          </CommandGroup>
+          <CommandSeparator />
+          <CommandGroup heading="区块">
+            {visibleBlocks.map(renderEntry)}
+          </CommandGroup>
+          <CommandSeparator />
+          <CommandGroup heading="页面">
+            {visiblePages.map(renderEntry)}
+          </CommandGroup>
+          <CommandSeparator />
+          <CommandGroup heading="卡片">
+            {visibleCards.map(renderEntry)}
+          </CommandGroup>
+        </CommandList>
+        <CommandFooter>
+          <span>↑↓ 切换 · Enter 打开 · Esc 关闭</span>
+          {index && (
+            <span>
+              {index.counts.components} 组件 · {index.counts.cards} 卡片 · {index.counts.blocks} 区块 ·{' '}
+              {index.counts.pages} 页面
+            </span>
+          )}
+        </CommandFooter>
+      </Command>
     </CommandDialog>
   )
 }

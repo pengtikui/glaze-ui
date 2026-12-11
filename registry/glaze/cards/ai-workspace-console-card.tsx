@@ -1,6 +1,26 @@
 import * as React from 'react'
-import { AiArtifact, AiFileTree, type AiFileTreeNode } from '@/components/ui/ai-artifact'
-import { AiCodeBlock, AiTerminal } from '@/components/ui/ai-code-block'
+import {
+  AiArtifact,
+  AiArtifactActions,
+  AiArtifactContent,
+  AiArtifactCopyButton,
+  AiArtifactDescription,
+  AiArtifactHeader,
+  AiArtifactHeading,
+  AiArtifactTitle,
+  AiFileTree,
+  type AiFileTreeNode,
+} from '@/components/ui/ai-artifact'
+import {
+  AiCodeBlock,
+  AiCodeBlockActions,
+  AiCodeBlockContent,
+  AiCodeBlockCopyButton,
+  AiCodeBlockHeader,
+  AiCodeBlockTitle,
+  AiCodeBlockWrapButton,
+  AiTerminal,
+} from '@/components/ui/ai-code-block'
 import { HueTag } from '@/components/ui/hue-tag'
 import { StatusPill } from '@/components/ui/status-pill'
 import { Tile } from '@/components/ui/tile'
@@ -51,7 +71,7 @@ export function AiWorkspaceConsoleCard({
           <HueTag hue="peach" size="sm">
             1 修改
           </HueTag>
-          <StatusPill status="normal" label="测试通过" size="sm" />
+          <StatusPill status="normal" size="sm">测试通过</StatusPill>
         </div>
       </div>
 
@@ -70,28 +90,41 @@ export function AiWorkspaceConsoleCard({
             output={terminalOutput}
             status="success"
             exitCode={0}
-            maxHeight={160}
+            className="max-h-[201px]"
           />
         </div>
 
         <div className="lg:col-span-8">
           {activeFile && (
-            <AiArtifact
-              title={activeFile.path.split('/').pop() ?? activeFile.path}
-              subtitle={activeFile.path}
-              badge={activeFile.language.toUpperCase()}
-              copyText={activeFile.code}
-              className="bg-glaze-n25/60"
-              code={
+            <AiArtifact className="bg-glaze-n25/60">
+              <AiArtifactHeader>
+                <AiArtifactHeading>
+                  <AiArtifactTitle badge={activeFile.language.toUpperCase()}>
+                    {activeFile.path.split('/').pop() ?? activeFile.path}
+                  </AiArtifactTitle>
+                  <AiArtifactDescription>{activeFile.path}</AiArtifactDescription>
+                </AiArtifactHeading>
+                <AiArtifactActions>
+                  <AiArtifactCopyButton text={activeFile.code} />
+                </AiArtifactActions>
+              </AiArtifactHeader>
+              <AiArtifactContent>
                 <AiCodeBlock
                   code={activeFile.code}
                   language={activeFile.language}
-                  filename={activeFile.path}
                   diff={activeFile.diff}
-                  maxHeight={300}
-                />
-              }
-            />
+                >
+                  <AiCodeBlockHeader>
+                    <AiCodeBlockTitle>{activeFile.path}</AiCodeBlockTitle>
+                    <AiCodeBlockActions>
+                      <AiCodeBlockWrapButton />
+                      <AiCodeBlockCopyButton />
+                    </AiCodeBlockActions>
+                  </AiCodeBlockHeader>
+                  <AiCodeBlockContent className="max-h-75" />
+                </AiCodeBlock>
+              </AiArtifactContent>
+            </AiArtifact>
           )}
         </div>
       </div>

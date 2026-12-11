@@ -50,7 +50,6 @@ export function DualSeriesTrendCard({
             { dataKey: 'b', label: seriesB.name, color: seriesB.color, strokeWidth: 2.5, dashed: true },
           ]}
           tone={tone}
-          height="100%"
           showGrid
           showXAxis={false}
           showYAxis={false}

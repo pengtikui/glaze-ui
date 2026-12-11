@@ -1,16 +1,50 @@
 import * as React from 'react'
 import { Eye, Plus, Trash } from '@phosphor-icons/react'
 import { KpiStripCard } from '@/components/cards/kpi-strip-card'
-import { AlertDialog } from '@/components/ui/alert-dialog'
-import { Avatar } from '@/components/ui/avatar'
+import {
+  AlertDialog,
+  AlertDialogAction,
+  AlertDialogCancel,
+  AlertDialogContent,
+  AlertDialogDescription,
+  AlertDialogFooter,
+  AlertDialogHeader,
+  AlertDialogTitle,
+} from '@/components/ui/alert-dialog'
+import { Avatar, AvatarFallback } from '@/components/ui/avatar'
 import { Button } from '@/components/ui/button'
 import {
+  createDataTableSelectColumn,
   createGlazeColumnHelper,
   DataTable,
+  DataTableActions,
+  DataTableColumnToggle,
+  DataTableDensityToggle,
+  DataTableFacetFilter,
+  DataTableHeader,
+  DataTablePagination,
+  DataTableResetFilters,
+  DataTableSearch,
+  DataTableSelectionBar,
+  DataTableTitle,
+  DataTableToolbar,
+  useDataTable,
   type DataTableColumnDef,
 } from '@/components/ui/data-table'
-import { Dialog } from '@/components/ui/dialog'
-import { Drawer } from '@/components/ui/drawer'
+import {
+  Dialog,
+  DialogBody,
+  DialogContent,
+  DialogHeader,
+  DialogTitle,
+} from '@/components/ui/dialog'
+import {
+  Drawer,
+  DrawerBody,
+  DrawerContent,
+  DrawerHeader,
+  DrawerTitle,
+} from '@/components/ui/drawer'
 import {
   Form,
   FormControl,
@@ -22,8 +56,10 @@ import {
 } from '@/components/ui/form'
 import { HueTag } from '@/components/ui/hue-tag'
 import { Input } from '@/components/ui/input'
-import { Select } from '@/components/ui/select'
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select'
 import { StatusPill } from '@/components/ui/status-pill'
+import type { TableDensity } from '@/components/ui/table'
+import { Tile } from '@/components/ui/tile'
 import { useToast } from '@/components/ui/toast'
 import type { Hue, Status } from '@/lib/tokens'
 
@@ -115,6 +151,12 @@ const INITIAL_RECORDS: ManagedRecord[] = [
   },
 ]
 
+const TEAM_OPTIONS = [
+  { value: '基础设施', label: '基础设施' },
+  { value: 'AI 产品', label: 'AI 产品' },
+  { value: '金融客户', label: '金融客户' },
+]
+
 const col = createGlazeColumnHelper<ManagedRecord>()
 
 export function DataManagementBlock() {
@@ -156,6 +198,7 @@ export function DataManagementBlock() {
   const columns = React.useMemo(
     () =>
       [
+        createDataTableSelectColumn<ManagedRecord>(),
         col.accessor('id', {
           header: '编号',
           meta: { label: '编号' },
@@ -180,12 +223,7 @@ export function DataManagementBlock() {
           meta: { label: '负责人' },
           cell: (c) => (
             <span className="inline-flex items-center gap-2">
-              <Avatar
-                fallback={c.row.original.ownerInitials}
-                hue={c.row.original.ownerHue}
-                size="xs"
-                ringWidth={0}
-              />
+              <Avatar hue={c.row.original.ownerHue} size="xs"><AvatarFallback>{c.row.original.ownerInitials}</AvatarFallback></Avatar>
               <span>{c.getValue()}</span>
             </span>
           ),
@@ -234,6 +272,13 @@ export function DataManagementBlock() {
     [],
   )
 
+  const [density, setDensity] = React.useState<TableDensity>('comfortable')
+  const table = useDataTable({
+    data: records,
+    columns,
+    initialState: { pagination: { pageIndex: 0, pageSize: 5 } },
+  })
+
   return (
     <section className="flex flex-col gap-4">
       <KpiStripCard
@@ -258,172 +303,201 @@ export function DataManagementBlock() {
         ]}
       />
 
-      <DataTable
-        title="订单"
-        data={records}
-        columns={columns}
-        searchable
-        searchPlaceholder="搜索编号、项目或负责人…"
-        enableRowSelection
-        enableColumnVisibility
-        enableDensityToggle
-        facetFilter={{
-          columnId: 'statusKey',
-          allLabel: '全部状态',
-          options: [
-            { value: 'active', label: '履约中' },
-            { value: 'review', label: '待审批' },
-            { value: 'paused', label: '已暂缓' },
-          ],
-        }}
-        toolbarActions={
-          <Button variant="primary" size="sm" onClick={() => setCreateOpen(true)}>
-            <Plus size={14} weight="bold" />
-            <span>新建订单</span>
-          </Button>
-        }
-      />
+      <Tile size="f" className="justify-start gap-4 sm:px-7">
+        <DataTableHeader>
+          <DataTableTitle>订单</DataTableTitle>
+          <DataTableActions>
+            <Button variant="primary" size="sm" onClick={() => setCreateOpen(true)}>
+              <Plus size={14} weight="bold" />
+              <span>新建订单</span>
+            </Button>
+          </DataTableActions>
+        </DataTableHeader>
+        <DataTableToolbar>
+          <DataTableSearch table={table} placeholder="搜索编号、项目或负责人…" />
+          <DataTableFacetFilter
+            table={table}
+            columnId="statusKey"
+            allLabel="全部状态"
+            options={[
+              { value: 'active', label: '履约中' },
+              { value: 'review', label: '待审批' },
+              { value: 'paused', label: '已暂缓' },
+            ]}
+          />
+          <DataTableResetFilters table={table} />
+          <div className="ml-auto flex items-center gap-2">
+            <DataTableDensityToggle value={density} onValueChange={setDensity} />
+            <DataTableColumnToggle table={table} />
+          </div>
+        </DataTableToolbar>
+        <DataTableSelectionBar table={table} />
+        <DataTable table={table} density={density} />
+        <DataTablePagination table={table} />
+      </Tile>
 
       <Drawer
         open={Boolean(inspectRow)}
         onOpenChange={(open) => !open && setInspectRow(null)}
-        side="right"
-        title={inspectRow ? `${inspectRow.id} · ${inspectRow.name}` : ''}
       >
-        {inspectRow && (
-          <div className="flex flex-col gap-4">
-            <div className="flex items-center justify-between rounded-inner bg-glaze-n25 p-4">
-              <div>
-                <div className="text-[12px] text-glaze-n600">合同金额</div>
-                <div className="mt-1 font-glaze-display text-[26px] font-extrabold text-glaze-sky-900">
-                  {inspectRow.amount}
+        <DrawerContent>
+          <DrawerHeader>
+            <DrawerTitle>{inspectRow ? `${inspectRow.id} · ${inspectRow.name}` : ''}</DrawerTitle>
+          </DrawerHeader>
+          <DrawerBody>
+            {inspectRow && (
+              <div className="flex flex-col gap-4">
+                <div className="flex items-center justify-between rounded-inner bg-glaze-n25 p-4">
+                  <div>
+                    <div className="text-[12px] text-glaze-n600">合同金额</div>
+                    <div className="mt-1 font-glaze-display text-[26px] font-extrabold text-glaze-sky-900">
+                      {inspectRow.amount}
+                    </div>
+                  </div>
+                  <StatusPill status={inspectRow.status}>{inspectRow.statusLabel}</StatusPill>
                 </div>
-              </div>
-              <StatusPill status={inspectRow.status} label={inspectRow.statusLabel} />
-            </div>
 
-            <div className="grid grid-cols-2 gap-3 text-[13px]">
-              <div className="rounded-inner bg-glaze-n25 p-3.5">
-                <div className="text-glaze-n600">负责人</div>
-                <div className="mt-1 font-bold text-glaze-n900">{inspectRow.owner}</div>
-              </div>
-              <div className="rounded-inner bg-glaze-n25 p-3.5">
-                <div className="text-glaze-n600">归属团队</div>
-                <div className="mt-1 font-bold text-glaze-n900">{inspectRow.team}</div>
-              </div>
-            </div>
+                <div className="grid grid-cols-2 gap-3 text-[13px]">
+                  <div className="rounded-inner bg-glaze-n25 p-3.5">
+                    <div className="text-glaze-n600">负责人</div>
+                    <div className="mt-1 font-bold text-glaze-n900">{inspectRow.owner}</div>
+                  </div>
+                  <div className="rounded-inner bg-glaze-n25 p-3.5">
+                    <div className="text-glaze-n600">归属团队</div>
+                    <div className="mt-1 font-bold text-glaze-n900">{inspectRow.team}</div>
+                  </div>
+                </div>
 
-            <Button
-              variant="primary"
-              onClick={() => {
-                setRecords((prev) =>
-                  prev.map((r) =>
-                    r.id === inspectRow.id
-                      ? { ...r, statusKey: 'active', statusLabel: '履约中', status: 'normal', updatedAt: '刚刚' }
-                      : r,
-                  ),
-                )
-                setInspectRow(null)
-                toast({ title: '已批准', status: 'normal' })
-              }}
-            >
-              批准
-            </Button>
-          </div>
-        )}
+                <Button
+                  variant="primary"
+                  onClick={() => {
+                    setRecords((prev) =>
+                      prev.map((r) =>
+                        r.id === inspectRow.id
+                          ? { ...r, statusKey: 'active', statusLabel: '履约中', status: 'normal', updatedAt: '刚刚' }
+                          : r,
+                      ),
+                    )
+                    setInspectRow(null)
+                    toast({ title: '已批准', status: 'normal' })
+                  }}
+                >
+                  批准
+                </Button>
+              </div>
+            )}
+          </DrawerBody>
+        </DrawerContent>
       </Drawer>
 
-      <Dialog
-        open={createOpen}
-        onOpenChange={setCreateOpen}
-        title="新建订单"
-      >
-        <Form form={form} className="flex flex-col gap-4">
-          <form.Field
-            name="name"
-            validators={{
-              onChange: ({ value }) => (!value.trim() ? '请填写项目名称' : undefined),
-            }}
-          >
-            {(field) => (
-              <FormItem field={field}>
-                <FormLabel required>项目名称</FormLabel>
-                <FormControl>
-                  <Input
-                    value={field.state.value}
-                    onBlur={field.handleBlur}
-                    onChange={(e) => field.handleChange(e.target.value)}
-                    placeholder="例如：华南区集群部署"
-                  />
-                </FormControl>
-                <FormMessage />
-              </FormItem>
-            )}
-          </form.Field>
+      <Dialog open={createOpen} onOpenChange={setCreateOpen}>
+        <DialogContent>
+          <DialogHeader>
+            <DialogTitle>新建订单</DialogTitle>
+          </DialogHeader>
+          <DialogBody>
+            <Form form={form} className="flex flex-col gap-4">
+              <form.Field
+                name="name"
+                validators={{
+                  onChange: ({ value }) => (!value.trim() ? '请填写项目名称' : undefined),
+                }}
+              >
+                {(field) => (
+                  <FormItem field={field}>
+                    <FormLabel required>项目名称</FormLabel>
+                    <FormControl>
+                      <Input
+                        value={field.state.value}
+                        onBlur={field.handleBlur}
+                        onChange={(e) => field.handleChange(e.target.value)}
+                        placeholder="例如：华南区集群部署"
+                      />
+                    </FormControl>
+                    <FormMessage />
+                  </FormItem>
+                )}
+              </form.Field>
 
-          <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
-            <form.Field name="team">
-              {(field) => (
-                <FormItem field={field}>
-                  <FormLabel>归属团队</FormLabel>
-                  <FormControl>
-                    <Select
-                      value={field.state.value}
-                      onValueChange={(v) => field.handleChange(v ?? '基础设施')}
-                      options={[
-                        { value: '基础设施', label: '基础设施' },
-                        { value: 'AI 产品', label: 'AI 产品' },
-                        { value: '金融客户', label: '金融客户' },
-                      ]}
-                    />
-                  </FormControl>
-                </FormItem>
-              )}
-            </form.Field>
+              <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+                <form.Field name="team">
+                  {(field) => (
+                    <FormItem field={field}>
+                      <FormLabel>归属团队</FormLabel>
+                      <Select
+                        items={TEAM_OPTIONS}
+                        value={field.state.value}
+                        onValueChange={(v) => field.handleChange(v ?? '基础设施')}
+                      >
+                        <FormControl>
+                          <SelectTrigger>
+                            <SelectValue placeholder="请选择" />
+                          </SelectTrigger>
+                        </FormControl>
+                        <SelectContent>
+                          {TEAM_OPTIONS.map((o) => (
+                            <SelectItem key={o.value} value={o.value}>
+                              {o.label}
+                            </SelectItem>
+                          ))}
+                        </SelectContent>
+                      </Select>
+                    </FormItem>
+                  )}
+                </form.Field>
 
-            <form.Field name="amount">
-              {(field) => (
-                <FormItem field={field}>
-                  <FormLabel>合同金额</FormLabel>
-                  <FormControl>
-                    <Input
-                      value={field.state.value}
-                      onChange={(e) => field.handleChange(e.target.value)}
-                    />
-                  </FormControl>
-                </FormItem>
-              )}
-            </form.Field>
-          </div>
+                <form.Field name="amount">
+                  {(field) => (
+                    <FormItem field={field}>
+                      <FormLabel>合同金额</FormLabel>
+                      <FormControl>
+                        <Input
+                          value={field.state.value}
+                          onChange={(e) => field.handleChange(e.target.value)}
+                        />
+                      </FormControl>
+                    </FormItem>
+                  )}
+                </form.Field>
+              </div>
 
-          <div className="flex justify-end gap-2 pt-2">
-            <Button type="button" variant="ghost" onClick={() => setCreateOpen(false)}>
-              取消
-            </Button>
-            <FormSubmit variant="primary">创建</FormSubmit>
-          </div>
-        </Form>
+              <div className="flex justify-end gap-2 pt-2">
+                <Button type="button" variant="ghost" onClick={() => setCreateOpen(false)}>
+                  取消
+                </Button>
+                <FormSubmit variant="primary">创建</FormSubmit>
+              </div>
+            </Form>
+          </DialogBody>
+        </DialogContent>
       </Dialog>
 
       <AlertDialog
         open={Boolean(deleteTarget)}
         onOpenChange={(open) => !open && setDeleteTarget(null)}
-        title="删除这条订单？"
-        description={
-          deleteTarget
-            ? `${deleteTarget.id} · ${deleteTarget.name}，删除后无法恢复。`
-            : ''
-        }
-        confirmLabel="删除"
-        cancelLabel="取消"
-        danger
-        onConfirm={() => {
-          if (!deleteTarget) return
-          setRecords((prev) => prev.filter((r) => r.id !== deleteTarget.id))
-          toast({ title: `已删除 ${deleteTarget.id}`, status: 'warning' })
-          setDeleteTarget(null)
-        }}
-      />
+      >
+        <AlertDialogContent>
+          <AlertDialogHeader>
+            <AlertDialogTitle>删除这条订单？</AlertDialogTitle>
+            <AlertDialogDescription>
+              {deleteTarget ? `${deleteTarget.id} · ${deleteTarget.name}，删除后无法恢复。` : ''}
+            </AlertDialogDescription>
+          </AlertDialogHeader>
+          <AlertDialogFooter>
+            <AlertDialogCancel>取消</AlertDialogCancel>
+            <AlertDialogAction
+              variant="danger"
+              onClick={() => {
+                if (!deleteTarget) return
+                setRecords((prev) => prev.filter((r) => r.id !== deleteTarget.id))
+                toast({ title: `已删除 ${deleteTarget.id}`, status: 'warning' })
+              }}
+            >
+              删除
+            </AlertDialogAction>
+          </AlertDialogFooter>
+        </AlertDialogContent>
+      </AlertDialog>
     </section>
   )
 }

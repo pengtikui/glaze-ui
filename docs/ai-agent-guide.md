@@ -23,7 +23,7 @@ You are building UI with the Glaze Design System (Base UI 1.9 + Tailwind v4 + Re
 - Install components via shadcn CLI: `npx shadcn@latest add @glaze/<name>` (first run `npx shadcn@latest add @glaze/style`).
 - Canvas background is `bg-glaze-canvas` (`#F2F4F8` light / `#0D0F13` dark). Cards (`<Tile>`) MUST have NO border and NO box-shadow.
 - Single-line controls (Button, Input, Select, Combobox, Switch, Tabs, SegmentedControl) are `rounded-full` with `h-11` (44px) and soft `bg-glaze-n25` surface.
-- Dark mode is class-driven (`.dark` on `<html>`; `@/lib/theme` + `<ThemeToggle />`). NEVER hard-code hex or `bg-white`: use `bg-glaze-*` / `text-glaze-*` token utilities. Filled-dark controls use `bg-glaze-inverse text-glaze-on-inverse`; always-dark surfaces add `glaze-on-dark`; glass on pastel tiles uses `glass()` / `glaze-glass-NN`.
+- Dark mode is class-driven (`.dark` on `<html>`; `@/lib/theme` + `<ThemeToggle />`). NEVER hard-code hex or `bg-white`: use `bg-glaze-*` / `text-glaze-*` token utilities. Filled-dark controls use `bg-glaze-inverse text-glaze-on-inverse`; text and knobs on saturated `500` fills use `text-glaze-on-accent`; always-dark surfaces add `glaze-on-dark` and use `text-glaze-n0` inside; shadows use `shadow-glaze-subtle` / `shadow-glaze-knob` / `shadow-glaze-overlay`; glass on pastel tiles uses `glass()` / `glaze-glass-NN`.
 - Base UI v1.9 uses `render={<Button />}` (NEVER Radix `asChild`).
 - Import directly per file: `@/components/ui/button`, `@/components/cards/status-card`, `@/components/blocks/auth-login-block`, `@/lib/tokens`.
 - Wrap app root with `<TooltipProvider>` and `<ToastProvider>`.
@@ -54,7 +54,7 @@ You are building UI with the Glaze Design System (Base UI 1.9 + Tailwind v4 + Re
 
 | 常见错误（不要这样做） | 正确做法（Glaze 标准） |
 | --- | --- |
-| `<DialogTrigger asChild><Button>打开</Button></DialogTrigger>` | `<Dialog trigger={<Button>打开</Button>} title="标题">...</Dialog>` |
+| `<DialogTrigger asChild><Button>打开</Button></DialogTrigger>` | `<DialogTrigger render={<Button>打开</Button>} />` |
 | 给卡片加 `border border-gray-200 shadow-sm rounded-xl` | 使用 `<Tile tone="white" size="s">`（28px 圆角、无描边无阴影） |
 | `import { Plus } from 'lucide-react'` | `import { Plus } from '@phosphor-icons/react'` |
 | `import { cn } from '@/lib/utils'` | `import { cn } from 'cn'`（Glaze 使用 `shadcn-ui/cn`） |

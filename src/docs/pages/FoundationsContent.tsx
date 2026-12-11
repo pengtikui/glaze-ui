@@ -17,6 +17,11 @@ import {
   Grid,
   HueTag,
   Popover,
+  PopoverContent,
+  PopoverDescription,
+  PopoverHeader,
+  PopoverTitle,
+  PopoverTrigger,
   SegmentedControl,
   StatusPill,
   Switch,
@@ -467,8 +472,8 @@ export function FoundationsPage({ hideHeader = false }: { hideHeader?: boolean }
           <SegmentedControl
             value={gridCols}
             onValueChange={setGridCols}
-            ariaLabel="预览列数"
-            listClassName="bg-glaze-n100"
+            aria-label="预览列数"
+            className="bg-glaze-n100"
             options={[
               { value: '4', label: '桌面' },
               { value: '2', label: '平板' },
@@ -500,7 +505,7 @@ export function FoundationsPage({ hideHeader = false }: { hideHeader?: boolean }
               gridCols === '1' ? '390px' : gridCols === '2' ? '680px' : '100%',
           }}
         >
-          <Grid forceCols={Number(gridCols) as 4 | 2 | 1}>
+          <Grid className={gridCols === '2' ? 'glaze-grid-cols-2' : gridCols === '1' ? 'glaze-grid-cols-1' : undefined}>
             <Tile size="l" tone="sky">
               <span className="font-glaze-display text-[56px] leading-14 font-extrabold">
                 L
@@ -634,11 +639,15 @@ export function FoundationsPage({ hideHeader = false }: { hideHeader?: boolean }
 
           <div className="flex flex-col justify-between gap-3 rounded-overlay bg-glaze-n0 p-4">
             <span className="text-[12px] font-semibold text-glaze-n600">浮层 · 150 / 120ms</span>
-            <Popover
-              trigger={<Button variant="secondary">打开浮层</Button>}
-              title="浮层"
-              description="进场 150ms，退场 120ms。"
-            />
+            <Popover>
+              <PopoverTrigger render={<Button variant="secondary">打开浮层</Button>} />
+              <PopoverContent>
+                <PopoverHeader>
+                  <PopoverTitle>浮层</PopoverTitle>
+                  <PopoverDescription>进场 150ms，退场 120ms。</PopoverDescription>
+                </PopoverHeader>
+              </PopoverContent>
+            </Popover>
           </div>
 
           <div className="flex flex-col justify-between gap-3 rounded-overlay bg-glaze-n0 p-4">

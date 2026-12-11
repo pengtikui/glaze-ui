@@ -3,7 +3,7 @@ import { BookmarkSimple, Check, Eye, Heart, Play, Plus } from '@phosphor-icons/r
 import { Tile } from '@/components/ui/tile'
 import { PRESS_CLASS } from '@/lib/motion'
 import { getSocialPlatform, SocialPlatformBadge, type SocialPlatformId } from '@/lib/social'
-import { HUE_PALETTES, TILE_THEMES, type Hue, type TileTone, glass } from '@/lib/tokens'
+import { alpha, HUE_PALETTES, TILE_THEMES, type Hue, type TileTone, glass } from '@/lib/tokens'
 
 export interface SocialVideoDropCardProps {
   /** 平台预设（如 bilibili / youtube / douyin / tiktok / xiaoyuzhou / apple-podcasts / spotify） */
@@ -57,7 +57,7 @@ export function SocialVideoDropCard({
   const palette = HUE_PALETTES[hue]
 
   const chipBg = theme.dark
-    ? 'rgba(255,255,255,0.14)'
+    ? alpha(theme.ink, 14)
     : theme.id === 'white'
       ? 'var(--glaze-n25)'
       : glass(0.72)
@@ -90,17 +90,12 @@ export function SocialVideoDropCard({
             <img src={coverSrc} alt={title} className="absolute inset-0 h-full w-full object-cover" />
           )}
           <span
-            className="relative inline-flex h-11 w-11 items-center justify-center rounded-full transition-transform duration-150 group-hover:scale-105"
-            style={{
-              backgroundColor: 'rgba(27,31,39,0.78)',
-              color: '#FFFFFF',
-            }}
+            className="glaze-on-dark relative inline-flex h-11 w-11 items-center justify-center rounded-full bg-glaze-ink/78 text-glaze-n0 transition-transform duration-150 group-hover:scale-105"
           >
             <Play size={18} weight="fill" className="translate-x-0.5" />
           </span>
           <span
-            className="absolute right-2 bottom-2 rounded-full px-2 py-0.5 font-glaze-mono text-[10px] font-bold text-white"
-            style={{ backgroundColor: 'rgba(27,31,39,0.72)' }}
+            className="glaze-on-dark absolute right-2 bottom-2 rounded-full bg-glaze-ink/72 px-2 py-0.5 font-glaze-mono text-[10px] font-bold text-glaze-n0"
           >
             {duration}
           </span>
@@ -123,7 +118,7 @@ export function SocialVideoDropCard({
                 className={`inline-flex h-7 cursor-pointer items-center gap-1 rounded-full px-2.5 text-[11px] font-bold whitespace-nowrap glaze-focus ${PRESS_CLASS}`}
                 style={{
                   backgroundColor: subscribed ? chipBg : HUE_PALETTES[preset.hue][500],
-                  color: subscribed ? theme.ink : '#FFFFFF',
+                  color: subscribed ? theme.ink : 'var(--glaze-on-accent)',
                 }}
               >
                 {subscribed ? <Check size={11} weight="bold" /> : <Plus size={11} weight="bold" />}

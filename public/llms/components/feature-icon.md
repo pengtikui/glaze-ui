@@ -18,7 +18,7 @@ npx shadcn@latest add @glaze/feature-icon
 
 ### FeatureIcon
 
-Extends: `Omit<React.HTMLAttributes<HTMLSpanElement>, 'color' | 'title'>`
+Extends: `Omit<React.ComponentProps<'span'>, 'color' | 'title'>`
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
@@ -59,6 +59,8 @@ Extends: `Omit<React.HTMLAttributes<HTMLSpanElement>, 'color' | 'title'>`
 ### CSS Variables
 
 - `--kd-b`
+- `--feature-icon-box`
+- `--feature-icon-bg`
 
 ## Source Code
 
@@ -86,7 +88,7 @@ export type FeatureIconSurface = 'none' | 'soft' | 'tinted' | 'solid' | 'circle'
 export type FeatureIconSize = 'md' | 'lg' | 'xl'
 
 export interface FeatureIconProps
-  extends Omit<React.HTMLAttributes<HTMLSpanElement>, 'color' | 'title'> {
+  extends Omit<React.ComponentProps<'span'>, 'color' | 'title'> {
   /**
    * `kubai-icons-react/duotone` 的图标组件或 `KubaiIconData`。
    * Kubai 里没有合适的图标时，可以传 Phosphor 图标元素（建议 `weight="duotone"`）
@@ -191,117 +193,115 @@ function resolveColors(hue: Hue, tone: TileTone, surface: FeatureIconSurface): R
 
 /**
  * 卡片主图标、功能入口、应用图标、空状态和结果页上的大图标（Kubai 双色）。
+ * 底托的边长和底色用 `--feature-icon-box`、`--feature-icon-bg` 设置，`className` 里的 `size-*`、`bg-*` 可以直接覆盖。
  * 20px 以下的小图标用 Phosphor，需要底托时用 ItemIcon。
  */
-export const FeatureIcon = React.forwardRef<HTMLSpanElement, FeatureIconProps>(
-  function FeatureIcon(
-    {
-      icon,
-      hue = 'sky',
-      surface = 'soft',
-      size = 'md',
-      count,
-      badgeStatus,
-      badgeColor,
-      trigger,
+export function FeatureIcon({
+  icon,
+  hue = 'sky',
+  surface = 'soft',
+  size = 'md',
+  count,
+  badgeStatus,
+  badgeColor,
+  trigger,
+  hover,
+  active,
+  defaultActive,
+  onActiveChange,
+  title,
+  onTone,
+  className,
+  style,
+  ...props
+}: FeatureIconProps) {
+  const tileTheme = useTileTheme()
+  const tone = onTone ?? tileTheme.id
+  const colors = resolveColors(hue, tone, surface)
+  const ringColor = TILE_THEMES[tone].bg
+
+  const metrics =
+    typeof size === 'number'
+      ? {
+          icon: size,
+          box: Math.round(size * 1.85),
+          radius: size >= 32 ? 'rounded-inner' : 'rounded-control',
+        }
+      : SIZE_MAP[size]
+
+  const effectiveTrigger = trigger ?? (surface === 'none' ? 'hover' : 'parent')
+  const resolvedBadgeColor = badgeStatus ? SEMANTIC_TOKENS[badgeStatus].dot : badgeColor
+
+  let glyph: React.ReactNode
+  if (typeof icon === 'string' || React.isValidElement(icon)) {
+    // Phosphor 图标与文字都跟随这里的字号和颜色，svg 统一撑到图标尺寸
+    glyph = (
+      <span
+        role={title ? 'img' : undefined}
+        aria-label={title}
+        aria-hidden={title ? undefined : true}
+        className="inline-flex items-center justify-center font-bold leading-none [&>svg]:h-[1em] [&>svg]:w-[1em]"
+        style={{
+          fontSize: typeof icon === 'string' ? Math.round(metrics.icon * 0.78) : metrics.icon,
+          color: colors.accent,
+        }}
+      >
+        {icon}
+      </span>
+    )
+  } else {
+    const kubaiProps: KubaiIconProps = {
+      size: metrics.icon,
+      color: colors.accent,
+      badgeColor: resolvedBadgeColor,
+      trigger: effectiveTrigger,
       hover,
       active,
       defaultActive,
       onActiveChange,
       title,
-      onTone,
-      className,
-      style,
-      ...props
-    },
-    ref,
-  ) {
-    const tileTheme = useTileTheme()
-    const tone = onTone ?? tileTheme.id
-    const colors = resolveColors(hue, tone, surface)
-    const ringColor = TILE_THEMES[tone].bg
-
-    const metrics =
-      typeof size === 'number'
-        ? {
-            icon: size,
-            box: Math.round(size * 1.85),
-            radius: size >= 32 ? 'rounded-inner' : 'rounded-control',
-          }
-        : SIZE_MAP[size]
-
-    const effectiveTrigger = trigger ?? (surface === 'none' ? 'hover' : 'parent')
-    const resolvedBadgeColor = badgeStatus ? SEMANTIC_TOKENS[badgeStatus].dot : badgeColor
-
-    let glyph: React.ReactNode
-    if (typeof icon === 'string' || React.isValidElement(icon)) {
-      // Phosphor 图标与文字都跟随这里的字号和颜色，svg 统一撑到图标尺寸
-      glyph = (
-        <span
-          role={title ? 'img' : undefined}
-          aria-label={title}
-          aria-hidden={title ? undefined : true}
-          className="inline-flex items-center justify-center font-bold leading-none [&>svg]:h-[1em] [&>svg]:w-[1em]"
-          style={{
-            fontSize: typeof icon === 'string' ? Math.round(metrics.icon * 0.78) : metrics.icon,
-            color: colors.accent,
-          }}
-        >
-          {icon}
-        </span>
-      )
-    } else {
-      const kubaiProps: KubaiIconProps = {
-        size: metrics.icon,
-        color: colors.accent,
-        badgeColor: resolvedBadgeColor,
-        trigger: effectiveTrigger,
-        hover,
-        active,
-        defaultActive,
-        onActiveChange,
-        title,
-        style: { '--kd-b': colors.soft } as React.CSSProperties,
-      }
-      glyph = isKubaiIconData(icon) ? (
-        <KubaiIcon icon={icon} {...kubaiProps} />
-      ) : (
-        React.createElement(icon, kubaiProps)
-      )
+      style: { '--kd-b': colors.soft } as React.CSSProperties,
     }
-
-    return (
-      <span
-        ref={ref}
-        data-feature-icon=""
-        data-kubai-trigger={effectiveTrigger === 'parent' ? '' : undefined}
-        data-hue={hue}
-        data-surface={surface}
-        className={cn(
-          'relative inline-flex shrink-0 items-center justify-center select-none',
-          colors.onDark && 'glaze-on-dark',
-          surface === 'circle' ? 'rounded-full' : surface !== 'none' && metrics.radius,
-          className,
-        )}
-        style={{
-          width: surface === 'none' ? metrics.icon : metrics.box,
-          height: surface === 'none' ? metrics.icon : metrics.box,
-          backgroundColor: colors.surfaceBg,
-          ...style,
-        }}
-        {...props}
-      >
-        {glyph}
-        {count !== undefined && count > 0 && (
-          <span
-            className="glaze-on-dark absolute -top-1.5 -right-1.5 inline-flex h-4.5 min-w-4.5 items-center justify-center rounded-full bg-glaze-coral-500 px-1 text-[10px] font-bold text-glaze-n0 tabular-nums"
-            style={{ boxShadow: `0 0 0 2px ${ringColor}` }}
-          >
-            {count > 99 ? '99+' : count}
-          </span>
-        )}
-      </span>
+    glyph = isKubaiIconData(icon) ? (
+      <KubaiIcon icon={icon} {...kubaiProps} />
+    ) : (
+      React.createElement(icon, kubaiProps)
     )
-  },
-)
+  }
+
+  return (
+    <span
+      data-slot="feature-icon"
+      data-feature-icon=""
+      data-kubai-trigger={effectiveTrigger === 'parent' ? '' : undefined}
+      data-hue={hue}
+      data-surface={surface}
+      className={cn(
+        'relative inline-flex size-(--feature-icon-box) shrink-0 items-center justify-center bg-(--feature-icon-bg) select-none',
+        colors.onDark && 'glaze-on-dark',
+        surface === 'circle' ? 'rounded-full' : surface !== 'none' && metrics.radius,
+        className,
+      )}
+      style={
+        {
+          '--feature-icon-box': `${surface === 'none' ? metrics.icon : metrics.box}px`,
+          '--feature-icon-bg': colors.surfaceBg,
+          ...style,
+        } as React.CSSProperties
+      }
+      {...props}
+    >
+      {glyph}
+      {count !== undefined && count > 0 && (
+        <span
+          data-slot="feature-icon-count"
+          className="glaze-on-dark absolute -top-1.5 -right-1.5 inline-flex h-4.5 min-w-4.5 items-center justify-center rounded-full bg-glaze-coral-500 px-1 text-[10px] font-bold text-glaze-n0 tabular-nums"
+          style={{ boxShadow: `0 0 0 2px ${ringColor}` }}
+        >
+          {count > 99 ? '99+' : count}
+        </span>
+      )}
+    </span>
+  )
+}
 ```

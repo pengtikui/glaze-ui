@@ -10,7 +10,7 @@ npx shadcn@latest add @glaze/preview-card
 
 - **Registry JSON**: `/r/preview-card.json`
 - **Import Path**: `@/components/ui/preview-card`
-- **Exports**: `PreviewCard`
+- **Exports**: `PreviewCard`, `PreviewCardTrigger`, `PreviewCardContent`
 - **Base UI Primitive**: `@base-ui/react/preview-card` ([Base UI Docs](https://base-ui.com/react/components/preview-card))
 - **NPM Dependencies**: `@base-ui/react`, `cn`
 - **Registry Dependencies**: `@glaze/motion`
@@ -19,12 +19,24 @@ npx shadcn@latest add @glaze/preview-card
 
 ### PreviewCard
 
-| Prop | Type | Default | Description |
-| --- | --- | --- | --- |
-| `trigger` | `React.ReactElement` | — | — |
-| `children` | `React.ReactNode` | — | — |
-| `side?` | `'top' \| 'bottom' \| 'left' \| 'right'` | `'top'` | — |
-| `className?` | `string` | — | — |
+Extends: `React.ComponentProps<typeof BasePreviewCard.Root>`
+
+Inherits standard Base UI / HTML element props.
+
+### PreviewCardTrigger
+
+Extends: `React.ComponentProps<typeof BasePreviewCard.Trigger>`
+
+Inherits standard Base UI / HTML element props.
+
+### PreviewCardContent
+
+Extends: `React.ComponentProps<typeof BasePreviewCard.Popup>, Pick<
+      PreviewCardPositionerProps,
+      'side' | 'sideOffset' | 'align' | 'alignOffset' | 'anchor' | 'collisionPadding' | 'sticky'
+    >`
+
+Inherits standard Base UI / HTML element props.
 
 ### Data Attributes (Base UI State)
 
@@ -44,45 +56,69 @@ npx shadcn@latest add @glaze/preview-card
 import * as React from 'react'
 import { PreviewCard as BasePreviewCard } from '@base-ui/react/preview-card'
 import { cn } from 'cn'
-import {
-  POPUP_SURFACE,
-  POPUP_TRANSITION_CLASS,
-  PopupTriggerScope,
-} from '@/lib/motion'
+import { POPUP_SURFACE, POPUP_TRANSITION_CLASS, PopupTriggerScope } from '@/lib/motion'
 
-export interface PreviewCardProps {
-  trigger: React.ReactElement
-  children: React.ReactNode
-  side?: 'top' | 'bottom' | 'left' | 'right'
-  className?: string
+type PreviewCardPositionerProps = React.ComponentProps<typeof BasePreviewCard.Positioner>
+
+export interface PreviewCardContentProps
+  extends React.ComponentProps<typeof BasePreviewCard.Popup>,
+    Pick<
+      PreviewCardPositionerProps,
+      'side' | 'sideOffset' | 'align' | 'alignOffset' | 'anchor' | 'collisionPadding' | 'sticky'
+    > {}
+
+export function PreviewCard(props: React.ComponentProps<typeof BasePreviewCard.Root>) {
+  return <BasePreviewCard.Root {...props} />
 }
 
-export function PreviewCard({
-  trigger,
-  children,
-  side = 'top',
-  className,
-}: PreviewCardProps) {
+export function PreviewCardTrigger({
+  delay = 240,
+  closeDelay = 120,
+  ...props
+}: React.ComponentProps<typeof BasePreviewCard.Trigger>) {
   return (
-    <BasePreviewCard.Root>
-      <PopupTriggerScope>
-        <BasePreviewCard.Trigger delay={240} closeDelay={120} render={trigger} />
-      </PopupTriggerScope>
-      <BasePreviewCard.Portal>
-        <BasePreviewCard.Positioner side={side} sideOffset={8} className="z-50">
-          <BasePreviewCard.Popup
-            className={cn(
-              POPUP_SURFACE,
-              POPUP_TRANSITION_CLASS,
-              'w-75 p-5',
-              className,
-            )}
-          >
-            {children}
-          </BasePreviewCard.Popup>
-        </BasePreviewCard.Positioner>
-      </BasePreviewCard.Portal>
-    </BasePreviewCard.Root>
+    <PopupTriggerScope>
+      <BasePreviewCard.Trigger
+        data-slot="preview-card-trigger"
+        delay={delay}
+        closeDelay={closeDelay}
+        {...props}
+      />
+    </PopupTriggerScope>
+  )
+}
+
+/** 预览面板，定位参数（`side`、`align`、`sideOffset`……）直接写在这里。 */
+export function PreviewCardContent({
+  className,
+  side = 'top',
+  sideOffset = 8,
+  align,
+  alignOffset,
+  anchor,
+  collisionPadding,
+  sticky,
+  ...props
+}: PreviewCardContentProps) {
+  return (
+    <BasePreviewCard.Portal>
+      <BasePreviewCard.Positioner
+        side={side}
+        sideOffset={sideOffset}
+        align={align}
+        alignOffset={alignOffset}
+        anchor={anchor}
+        collisionPadding={collisionPadding}
+        sticky={sticky}
+        className="z-50"
+      >
+        <BasePreviewCard.Popup
+          data-slot="preview-card-content"
+          className={cn(POPUP_SURFACE, POPUP_TRANSITION_CLASS, 'w-75 p-5', className)}
+          {...props}
+        />
+      </BasePreviewCard.Positioner>
+    </BasePreviewCard.Portal>
   )
 }
 ```

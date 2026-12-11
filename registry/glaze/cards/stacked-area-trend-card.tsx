@@ -39,7 +39,7 @@ export function StackedAreaTrendCard({
           showLegend
           showYAxis={false}
           tone={tone}
-          height={118}
+          className="h-37.5"
         />
       </div>
     </Tile>

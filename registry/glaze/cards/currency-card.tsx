@@ -24,7 +24,7 @@ export function CurrencyCard({
         <span className="font-glaze-mono text-[13px] font-bold" style={{ color: theme.soft }}>
           {pair}
         </span>
-        <StatusPill status={status} label={change} showDot={false} size="sm" />
+        <StatusPill status={status} showDot={false} size="sm">{change}</StatusPill>
       </div>
       <div className="font-glaze-display text-[36px] leading-none font-extrabold tracking-[-0.02em]">
         {rate}

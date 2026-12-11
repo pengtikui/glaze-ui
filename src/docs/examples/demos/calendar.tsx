@@ -39,7 +39,7 @@ import {
 } from '@/components/ui/form'
 import { HueTag } from '@/components/ui/hue-tag'
 import { Input } from '@/components/ui/input'
-import { Popover } from '@/components/ui/popover'
+import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover'
 import { SegmentedControl } from '@/components/ui/segmented-control'
 import { StatusPill } from '@/components/ui/status-pill'
 import { Switch } from '@/components/ui/switch'
@@ -352,71 +352,73 @@ function CalendarPopoverPickerDemo() {
     <div className="flex flex-wrap items-center justify-center gap-4">
       <div className="flex flex-col gap-1.5">
         <span className="px-1 text-[12px] font-semibold text-glaze-n700">发布日期</span>
-        <Popover
-          align="start"
-          className="w-auto p-3.5"
-          trigger={
-            <Button variant="secondary" className="min-w-56 justify-between bg-glaze-n0 hover:bg-glaze-n25">
-              <span className="flex items-center gap-2">
-                <CalendarBlank size={16} weight="duotone" className="text-glaze-periwinkle-700" />
-                <span className={singleDate ? 'text-glaze-n900' : 'text-glaze-n500'}>
-                  {singleDate
-                    ? format(singleDate, 'yyyy 年 M 月 d 日', { locale: zhCN })
-                    : '选择发布日期'}
+        <Popover>
+          <PopoverTrigger
+            render={
+              <Button variant="secondary" className="min-w-56 justify-between bg-glaze-n0 hover:bg-glaze-n25">
+                <span className="flex items-center gap-2">
+                  <CalendarBlank size={16} weight="duotone" className="text-glaze-periwinkle-700" />
+                  <span className={singleDate ? 'text-glaze-n900' : 'text-glaze-n500'}>
+                    {singleDate
+                      ? format(singleDate, 'yyyy 年 M 月 d 日', { locale: zhCN })
+                      : '选择发布日期'}
+                  </span>
                 </span>
-              </span>
-              {singleDate && (
-                <HueTag hue="periwinkle" size="xs">
-                  {format(singleDate, 'EEE', { locale: zhCN })}
-                </HueTag>
-              )}
-            </Button>
-          }
-        >
-          <Calendar
-            surface="embedded"
-            size="sm"
-            mode="single"
-            selected={singleDate}
-            onSelect={setSingleDate}
+                {singleDate && (
+                  <HueTag hue="periwinkle" size="xs">
+                    {format(singleDate, 'EEE', { locale: zhCN })}
+                  </HueTag>
+                )}
+              </Button>
+            }
           />
+          <PopoverContent align="start" className="w-auto p-3.5">
+            <Calendar
+              surface="embedded"
+              size="sm"
+              mode="single"
+              selected={singleDate}
+              onSelect={setSingleDate}
+            />
+          </PopoverContent>
         </Popover>
       </div>
 
       <div className="flex flex-col gap-1.5">
         <span className="px-1 text-[12px] font-semibold text-glaze-n700">统计区间</span>
-        <Popover
-          align="start"
-          className="w-auto p-3.5"
-          trigger={
-            <Button variant="secondary" className="min-w-72 justify-between bg-glaze-n0 hover:bg-glaze-n25">
-              <span className="flex items-center gap-2">
-                <CalendarDots size={16} weight="duotone" className="text-glaze-aqua-500" />
-                <span className="font-glaze-mono text-[13px] text-glaze-n900">
-                  {range?.from
-                    ? range.to
-                      ? `${format(range.from, 'yyyy/MM/dd')} - ${format(range.to, 'yyyy/MM/dd')}`
-                      : `${format(range.from, 'yyyy/MM/dd')} - ...`
-                    : '选择统计区间'}
+        <Popover>
+          <PopoverTrigger
+            render={
+              <Button variant="secondary" className="min-w-72 justify-between bg-glaze-n0 hover:bg-glaze-n25">
+                <span className="flex items-center gap-2">
+                  <CalendarDots size={16} weight="duotone" className="text-glaze-aqua-500" />
+                  <span className="font-glaze-mono text-[13px] text-glaze-n900">
+                    {range?.from
+                      ? range.to
+                        ? `${format(range.from, 'yyyy/MM/dd')} - ${format(range.to, 'yyyy/MM/dd')}`
+                        : `${format(range.from, 'yyyy/MM/dd')} - ...`
+                      : '选择统计区间'}
+                  </span>
                 </span>
-              </span>
-              {range?.from && range?.to && (
-                <HueTag hue="aqua" size="xs">
-                  {differenceInCalendarDays(range.to, range.from) + 1} 天
-                </HueTag>
-              )}
-            </Button>
-          }
-        >
-          <Calendar
-            surface="embedded"
-            size="sm"
-            accent="aqua"
-            mode="range"
-            numberOfMonths={2}
-            selected={range}
-            onSelect={setRange}
+                {range?.from && range?.to && (
+                  <HueTag hue="aqua" size="xs">
+                    {differenceInCalendarDays(range.to, range.from) + 1} 天
+                  </HueTag>
+                )}
+              </Button>
+            }
           />
+          <PopoverContent align="start" className="w-auto p-3.5">
+            <Calendar
+              surface="embedded"
+              size="sm"
+              accent="aqua"
+              mode="range"
+              numberOfMonths={2}
+              selected={range}
+              onSelect={setRange}
+            />
+          </PopoverContent>
         </Popover>
       </div>
     </div>
@@ -741,7 +743,7 @@ function CalendarCustomCellsDemo() {
                     <span
                       className={`font-glaze-mono text-[9.5px] leading-none font-bold ${
                         isEndpoint
-                          ? 'text-white/85'
+                          ? 'text-(--cal-accent-ink)/85'
                           : isCheap
                             ? 'text-glaze-mint-700'
                             : 'text-glaze-n500'
@@ -846,41 +848,42 @@ function CalendarFormDemo() {
             return (
               <FormItem field={field}>
                 <FormLabel required>行程日期</FormLabel>
-                <Popover
-                  align="start"
-                  className="w-auto p-3.5"
-                  trigger={
-                    <Button
-                      type="button"
-                      variant="secondary"
-                      className="w-full justify-between"
-                    >
-                      <span className="flex items-center gap-2">
-                        <AirplaneTilt size={16} weight="duotone" className="text-glaze-sky-500" />
-                        <span className={val?.from ? 'text-glaze-n900' : 'text-glaze-n500'}>
-                          {val?.from
-                            ? val.to
-                              ? `${format(val.from, 'yyyy/MM/dd')} → ${format(val.to, 'yyyy/MM/dd')}`
-                              : `${format(val.from, 'yyyy/MM/dd')} → 返程日期`
-                            : '选择行程日期'}
+                <Popover>
+                  <PopoverTrigger
+                    render={
+                      <Button
+                        type="button"
+                        variant="secondary"
+                        className="w-full justify-between"
+                      >
+                        <span className="flex items-center gap-2">
+                          <AirplaneTilt size={16} weight="duotone" className="text-glaze-sky-500" />
+                          <span className={val?.from ? 'text-glaze-n900' : 'text-glaze-n500'}>
+                            {val?.from
+                              ? val.to
+                                ? `${format(val.from, 'yyyy/MM/dd')} → ${format(val.to, 'yyyy/MM/dd')}`
+                                : `${format(val.from, 'yyyy/MM/dd')} → 返程日期`
+                              : '选择行程日期'}
+                          </span>
                         </span>
-                      </span>
-                      <CalendarBlank size={15} className="text-glaze-n600" />
-                    </Button>
-                  }
-                >
-                  <Calendar
-                    surface="embedded"
-                    size="sm"
-                    accent="sky"
-                    mode="range"
-                    disabled={{ before: today }}
-                    selected={val}
-                    onSelect={(next) => {
-                      field.handleChange(next)
-                      field.handleBlur()
-                    }}
+                        <CalendarBlank size={15} className="text-glaze-n600" />
+                      </Button>
+                    }
                   />
+                  <PopoverContent align="start" className="w-auto p-3.5">
+                    <Calendar
+                      surface="embedded"
+                      size="sm"
+                      accent="sky"
+                      mode="range"
+                      disabled={{ before: today }}
+                      selected={val}
+                      onSelect={(next) => {
+                        field.handleChange(next)
+                        field.handleBlur()
+                      }}
+                    />
+                  </PopoverContent>
                 </Popover>
                 <FormDescription>最长 15 天</FormDescription>
                 <FormMessage />
@@ -1098,29 +1101,30 @@ import { zhCN } from 'date-fns/locale'
 import { CalendarBlank } from '@phosphor-icons/react'
 import { Button } from '@/components/ui/button'
 import { Calendar } from '@/components/ui/calendar'
-import { Popover } from '@/components/ui/popover'
+import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover'
 
 export function DatePickerExample() {
   const [date, setDate] = React.useState<Date | undefined>(new Date())
 
   return (
-    <Popover
-      align="start"
-      className="w-auto p-3.5"
-      trigger={
-        <Button variant="secondary">
-          <CalendarBlank size={16} />
-          <span>{date ? format(date, 'yyyy 年 M 月 d 日', { locale: zhCN }) : '选择日期'}</span>
-        </Button>
-      }
-    >
-      <Calendar
-        surface="embedded"
-        size="sm"
-        mode="single"
-        selected={date}
-        onSelect={setDate}
+    <Popover>
+      <PopoverTrigger
+        render={
+          <Button variant="secondary">
+            <CalendarBlank size={16} />
+            <span>{date ? format(date, 'yyyy 年 M 月 d 日', { locale: zhCN }) : '选择日期'}</span>
+          </Button>
+        }
       />
+      <PopoverContent align="start" className="w-auto p-3.5">
+        <Calendar
+          surface="embedded"
+          size="sm"
+          mode="single"
+          selected={date}
+          onSelect={setDate}
+        />
+      </PopoverContent>
     </Popover>
   )
 }`,
@@ -1249,7 +1253,7 @@ export function PriceCalendarExample() {
 import { Button } from '@/components/ui/button'
 import { Calendar, type DateRange } from '@/components/ui/calendar'
 import { Form, FormItem, FormLabel, FormMessage, FormSubmit, useForm } from '@/components/ui/form'
-import { Popover } from '@/components/ui/popover'
+import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover'
 
 export function TripFormExample() {
   const form = useForm({
@@ -1272,28 +1276,29 @@ export function TripFormExample() {
         {(field) => (
           <FormItem field={field}>
             <FormLabel required>行程日期</FormLabel>
-            <Popover
-              align="start"
-              className="w-auto p-3.5"
-              trigger={
-                <Button type="button" variant="secondary">
-                  {field.state.value?.from && field.state.value?.to
-                    ? \`\${format(field.state.value.from, 'yyyy/MM/dd')} → \${format(field.state.value.to, 'yyyy/MM/dd')}\`
-                    : '选择行程日期'}
-                </Button>
-              }
-            >
-              <Calendar
-                surface="embedded"
-                size="sm"
-                mode="range"
-                disabled={{ before: startOfToday() }}
-                selected={field.state.value}
-                onSelect={(next) => {
-                  field.handleChange(next)
-                  field.handleBlur()
-                }}
+            <Popover>
+              <PopoverTrigger
+                render={
+                  <Button type="button" variant="secondary">
+                    {field.state.value?.from && field.state.value?.to
+                      ? \`\${format(field.state.value.from, 'yyyy/MM/dd')} → \${format(field.state.value.to, 'yyyy/MM/dd')}\`
+                      : '选择行程日期'}
+                  </Button>
+                }
               />
+              <PopoverContent align="start" className="w-auto p-3.5">
+                <Calendar
+                  surface="embedded"
+                  size="sm"
+                  mode="range"
+                  disabled={{ before: startOfToday() }}
+                  selected={field.state.value}
+                  onSelect={(next) => {
+                    field.handleChange(next)
+                    field.handleBlur()
+                  }}
+                />
+              </PopoverContent>
             </Popover>
             <FormMessage />
           </FormItem>

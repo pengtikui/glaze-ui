@@ -4,9 +4,9 @@ import { MarketOverviewBlock } from '@/components/blocks/market-overview-block'
 import { StockTradingBlock, type TradingInstrument } from '@/components/blocks/stock-trading-block'
 import { StockScreenerCard, type ScreenerStock } from '@/components/cards/stock-screener-card'
 import { TickerTapeCard, type TickerTapeItem } from '@/components/cards/ticker-tape-card'
-import { Avatar } from '@/components/ui/avatar'
+import { Avatar, AvatarFallback } from '@/components/ui/avatar'
 import { HueTag } from '@/components/ui/hue-tag'
-import { Input } from '@/components/ui/input'
+import { InputGroup, InputGroupAddon, InputGroupInput } from '@/components/ui/input'
 import { SegmentedControl } from '@/components/ui/segmented-control'
 import { StatusPill } from '@/components/ui/status-pill'
 import { Tile } from '@/components/ui/tile'
@@ -147,15 +147,17 @@ export function StockTerminalPage() {
                 search()
               }}
             >
-              <Input
-                surface="white"
-                inputSize="sm"
-                value={query}
-                onChange={(event) => setQuery(event.target.value)}
-                placeholder="代码或名称"
-                aria-label="搜索标的"
-                leadingIcon={<MagnifyingGlass size={15} weight="bold" />}
-              />
+              <InputGroup surface="white" size="sm">
+                <InputGroupAddon>
+                  <MagnifyingGlass size={15} weight="bold" />
+                </InputGroupAddon>
+                <InputGroupInput
+                  value={query}
+                  onChange={(event) => setQuery(event.target.value)}
+                  placeholder="代码或名称"
+                  aria-label="搜索标的"
+                />
+              </InputGroup>
             </form>
             <SegmentedControl
               size="sm"
@@ -174,9 +176,9 @@ export function StockTerminalPage() {
           <div className="flex min-w-0 flex-1 flex-col *:flex-1">
             <TickerTapeCard items={TICKER} label="实时行情" onSelect={openSymbol} />
           </div>
-          <Tile tone="ink" padding="compact" className="min-h-0 shrink-0 flex-row flex-wrap items-center justify-start gap-x-5 gap-y-3 py-3.5">
+          <Tile tone="ink" className="p-5 min-h-0 shrink-0 flex-row flex-wrap items-center justify-start gap-x-5 gap-y-3 py-3.5">
             <div className="flex items-center gap-2.5">
-              <Avatar fallback="林" hue="periwinkle" size="sm" />
+              <Avatar hue="periwinkle" size="sm"><AvatarFallback>林</AvatarFallback></Avatar>
               <div className="flex flex-col">
                 <span className="text-[13px] font-bold">林清野</span>
                 <span className="text-[11px]" style={{ color: ACCOUNT_THEME.soft }}>
@@ -219,7 +221,7 @@ export function StockTerminalPage() {
                 <HueTag hue="periwinkle" size="sm">
                   沪深 A 股
                 </HueTag>
-                <StatusPill status="info" label={`共 ${SCREENER_STOCKS.length} 只`} />
+                <StatusPill status="info">{`共 ${SCREENER_STOCKS.length} 只`}</StatusPill>
               </div>
             </div>
             <StockScreenerCard

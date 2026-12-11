@@ -18,11 +18,11 @@ npx shadcn@latest add @glaze/textarea
 
 ### Textarea
 
-Extends: `React.TextareaHTMLAttributes<HTMLTextAreaElement>`
+Extends: `React.ComponentProps<'textarea'>`
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
-| `surface?` | `'soft' \| 'white'` | `'soft'` | — |
+| `surface?` | `'soft' \| 'white'` | `'soft'` | 底色：soft 放在白卡上，white 放在页面背景上 |
 
 ### CSS Variables
 
@@ -35,26 +35,25 @@ import * as React from 'react'
 import { cn } from 'cn'
 import { BOX_CONTROL, CONTROL_SOFT, CONTROL_WHITE } from '@/lib/motion'
 
-export interface TextareaProps
-  extends React.TextareaHTMLAttributes<HTMLTextAreaElement> {
+export interface TextareaProps extends React.ComponentProps<'textarea'> {
+  /** 底色：soft 放在白卡上，white 放在页面背景上 */
   surface?: 'soft' | 'white'
 }
 
-export const Textarea = React.forwardRef<HTMLTextAreaElement, TextareaProps>(
-  function Textarea({ surface = 'soft', className, ...props }, ref) {
-    return (
-      <textarea
-        ref={ref}
-        className={cn(
-          'min-h-24 w-full resize-y px-4 py-3 text-[14px] text-glaze-n900 placeholder:text-glaze-n500',
-          BOX_CONTROL,
-          surface === 'white' ? CONTROL_WHITE : CONTROL_SOFT,
-          'disabled:cursor-not-allowed disabled:opacity-50',
-          className,
-        )}
-        {...props}
-      />
-    )
-  },
-)
+export function Textarea({ surface = 'soft', className, ...props }: TextareaProps) {
+  return (
+    <textarea
+      data-slot="textarea"
+      className={cn(
+        'min-h-24 w-full resize-y px-4 py-3 text-[14px] text-glaze-n900 placeholder:text-glaze-n500',
+        BOX_CONTROL,
+        surface === 'white' ? CONTROL_WHITE : CONTROL_SOFT,
+        'aria-invalid:ring-2 aria-invalid:ring-inset aria-invalid:ring-glaze-coral-500',
+        'disabled:cursor-not-allowed disabled:opacity-50',
+        className,
+      )}
+      {...props}
+    />
+  )
+}
 ```

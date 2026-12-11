@@ -301,7 +301,7 @@ export function StockTradingBlock({
           {subtitle && <span className="text-[12.5px] text-glaze-n600">{subtitle}</span>}
         </div>
         <div className="flex flex-wrap items-center gap-2">
-          <StatusPill status="normal" label="沪深 · 交易中" />
+          <StatusPill status="normal">沪深 · 交易中</StatusPill>
           <span className="inline-flex h-8 items-center gap-1.5 rounded-full bg-glaze-n0 px-3 text-[12.5px] text-glaze-n700">
             <Wallet size={14} weight="bold" />
             可用资金

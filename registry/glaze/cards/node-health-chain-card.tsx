@@ -4,7 +4,7 @@ import { StatusDot } from '@/components/ui/status-dot'
 import { StatusPill } from '@/components/ui/status-pill'
 import { Tile } from '@/components/ui/tile'
 import { TopologyKindIcon } from '@/components/ui/topology-node'
-import { TILE_THEMES, type Hue, type Status, type TileTone, glass } from '@/lib/tokens'
+import { alpha, TILE_THEMES, type Hue, type Status, type TileTone, glass } from '@/lib/tokens'
 import type { TopologyNodeKind } from '@/lib/topology'
 
 export interface HealthChainNode {
@@ -37,7 +37,7 @@ export function NodeHealthChainCard({
     <Tile size="w" tone={tone} className="justify-between gap-4">
       <div className="flex items-center justify-between gap-2">
         <span className="font-glaze-display text-[17px] font-extrabold">{title}</span>
-        <StatusPill status={summaryStatus} label={summaryLabel} size="sm" />
+        <StatusPill status={summaryStatus} size="sm">{summaryLabel}</StatusPill>
       </div>
 
       <div className="flex items-center gap-1.5 overflow-x-auto pb-0.5">
@@ -47,7 +47,7 @@ export function NodeHealthChainCard({
               className="flex items-center gap-2.5 rounded-inner px-3 py-2.5"
               style={{
                 backgroundColor: theme.dark
-                  ? 'rgba(255,255,255,0.08)'
+                  ? alpha(theme.ink, 8)
                   : theme.id === 'white'
                     ? 'var(--glaze-n25)'
                     : glass(0.68),
@@ -59,7 +59,7 @@ export function NodeHealthChainCard({
               <div className="flex flex-col">
                 <span className="flex items-center gap-1.5 text-[12px] font-bold whitespace-nowrap">
                   <span>{node.label}</span>
-                  <StatusDot status={node.status} size={6} />
+                  <StatusDot status={node.status} className="size-1.5" />
                 </span>
                 <span
                   className="font-glaze-mono text-[11px] tabular-nums"

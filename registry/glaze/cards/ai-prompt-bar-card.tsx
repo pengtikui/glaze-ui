@@ -1,6 +1,13 @@
 import * as React from 'react'
 import { Brain, Globe } from '@phosphor-icons/react'
-import { AiModelSelector, type AiModelOption } from '@/components/ui/ai-context-meter'
+import {
+  AiModelSelector,
+  AiModelSelectorContent,
+  AiModelSelectorItem,
+  AiModelSelectorLabel,
+  AiModelSelectorTrigger,
+  type AiModelOption,
+} from '@/components/ui/ai-context-meter'
 import { AiSuggestion, AiSuggestions } from '@/components/ui/ai-suggestions'
 import {
   PromptInput,
@@ -38,6 +45,7 @@ export function AiPromptBarCard({
 }: AiPromptBarCardProps) {
   const [value, setValue] = React.useState('')
   const [model, setModel] = React.useState(models[0]?.id ?? 'gemini-3-pro')
+  const currentModel = models.find((m) => m.id === model) ?? models[0]
   const [deepThink, setDeepThink] = React.useState(true)
   const [webSearch, setWebSearch] = React.useState(false)
   const [lastSent, setLastSent] = React.useState<string | null>(null)
@@ -70,12 +78,15 @@ export function AiPromptBarCard({
         />
         <PromptInputToolbar>
           <PromptInputTools>
-            <AiModelSelector
-              models={models}
-              value={model}
-              onValueChange={setModel}
-              surface={tone === 'white' ? 'white' : 'soft'}
-            />
+            <AiModelSelector value={model} onValueChange={setModel}>
+              <AiModelSelectorTrigger hue={currentModel?.hue} surface={tone === 'white' ? 'white' : 'soft'}>{currentModel?.name}</AiModelSelectorTrigger>
+              <AiModelSelectorContent>
+                <AiModelSelectorLabel>选择模型</AiModelSelectorLabel>
+                {models.map((m) => (
+                  <AiModelSelectorItem key={m.id} model={m} />
+                ))}
+              </AiModelSelectorContent>
+            </AiModelSelector>
             <PromptInputAction
               active={deepThink}
               hue="lilac"

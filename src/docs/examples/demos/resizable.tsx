@@ -163,7 +163,7 @@ export function OrderList({ orders }: Props) {
                 <div className="flex items-center justify-between text-[11px] font-semibold text-glaze-n500">
                   <span className="flex items-center gap-1.5">
                     <TerminalWindow size={14} weight="bold" className="text-glaze-periwinkle-300" />
-                    <span className="text-white">终端</span>
+                    <span className="text-glaze-n0">终端</span>
                   </span>
                   <span className="font-glaze-mono text-glaze-aqua-300">0 个错误 · 1.8s</span>
                 </div>

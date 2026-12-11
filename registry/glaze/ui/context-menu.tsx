@@ -1,99 +1,121 @@
 import * as React from 'react'
 import { ContextMenu as BaseContextMenu } from '@base-ui/react/context-menu'
-import { Check } from '@phosphor-icons/react'
 import { cn } from 'cn'
+import { POPUP_SURFACE, POPUP_TRANSITION_CLASS } from '@/lib/motion'
 import {
-  POPUP_SURFACE,
-  POPUP_TRANSITION_CLASS,
-} from '@/lib/motion'
+  MenuCheckboxItem,
+  MenuGroup,
+  MenuItem,
+  MenuLabel,
+  MenuRadioGroup,
+  MenuRadioItem,
+  MenuSeparator,
+  MenuShortcut,
+  MenuSub,
+  MenuSubContent,
+  MenuSubTrigger,
+  type MenuContentProps,
+  type MenuItemProps,
+} from '@/components/ui/menu'
 
-export interface ContextMenuItemConfig {
-  id: string
-  label: string
-  icon?: React.ReactNode
-  shortcut?: string
-  danger?: boolean
-  checked?: boolean
-  separatorBefore?: boolean
-  onSelect?: () => void
+type ContextMenuPositionerProps = React.ComponentProps<typeof BaseContextMenu.Positioner>
+
+export interface ContextMenuContentProps
+  extends React.ComponentProps<typeof BaseContextMenu.Popup>,
+    Pick<
+      ContextMenuPositionerProps,
+      'side' | 'sideOffset' | 'align' | 'alignOffset' | 'collisionPadding' | 'sticky'
+    > {}
+
+export function ContextMenu(props: React.ComponentProps<typeof BaseContextMenu.Root>) {
+  return <BaseContextMenu.Root {...props} />
 }
 
-export interface ContextMenuProps {
-  items: ContextMenuItemConfig[]
-  children: React.ReactNode
-  className?: string
-}
-
-export function ContextMenu({
-  items,
-  children,
+/** 右键生效的区域，默认渲染为 `div`。 */
+export function ContextMenuTrigger({
   className,
-}: ContextMenuProps) {
+  ...props
+}: React.ComponentProps<typeof BaseContextMenu.Trigger>) {
   return (
-    <BaseContextMenu.Root>
-      <BaseContextMenu.Trigger className={cn('outline-none', className)}>
-        {children}
-      </BaseContextMenu.Trigger>
-      <BaseContextMenu.Portal>
-        <BaseContextMenu.Positioner className="z-50">
-          <BaseContextMenu.Popup
-            className={cn(
-              POPUP_SURFACE,
-              POPUP_TRANSITION_CLASS,
-              'min-w-52 p-1.5',
-            )}
-          >
-            {items.map((item) => (
-              <React.Fragment key={item.id}>
-                {item.separatorBefore && (
-                  <BaseContextMenu.Separator className="my-1 h-px bg-glaze-n150" />
-                )}
-                {item.checked !== undefined ? (
-                  <BaseContextMenu.CheckboxItem
-                    checked={item.checked}
-                    onCheckedChange={() => item.onSelect?.()}
-                    className="flex cursor-pointer items-center justify-between gap-3 rounded-item px-3 py-2 text-[13px] font-medium text-glaze-n900 select-none outline-none transition-colors duration-150 ease-[cubic-bezier(0.2,0,0,1)] data-highlighted:bg-glaze-n50"
-                  >
-                    <span className="flex items-center gap-2">
-                      <span className="inline-flex h-4 w-4 items-center justify-center text-glaze-periwinkle-700">
-                        <BaseContextMenu.CheckboxItemIndicator>
-                          <Check size={14} weight="bold" />
-                        </BaseContextMenu.CheckboxItemIndicator>
-                      </span>
-                      {item.label}
-                    </span>
-                    {item.shortcut && (
-                      <span className="font-glaze-mono text-[11px] text-glaze-n500">
-                        {item.shortcut}
-                      </span>
-                    )}
-                  </BaseContextMenu.CheckboxItem>
-                ) : (
-                  <BaseContextMenu.Item
-                    onClick={item.onSelect}
-                    className={cn(
-                      'flex cursor-pointer items-center justify-between gap-3 rounded-item px-3 py-2 text-[13px] font-medium select-none outline-none transition-colors duration-150 ease-[cubic-bezier(0.2,0,0,1)]',
-                      item.danger
-                        ? 'text-glaze-coral-700 data-highlighted:bg-glaze-coral-100'
-                        : 'text-glaze-n900 data-highlighted:bg-glaze-n50',
-                    )}
-                  >
-                    <span className="flex items-center gap-2">
-                      {item.icon && <span className="opacity-75">{item.icon}</span>}
-                      {item.label}
-                    </span>
-                    {item.shortcut && (
-                      <span className="font-glaze-mono text-[11px] text-glaze-n500">
-                        {item.shortcut}
-                      </span>
-                    )}
-                  </BaseContextMenu.Item>
-                )}
-              </React.Fragment>
-            ))}
-          </BaseContextMenu.Popup>
-        </BaseContextMenu.Positioner>
-      </BaseContextMenu.Portal>
-    </BaseContextMenu.Root>
+    <BaseContextMenu.Trigger
+      data-slot="context-menu-trigger"
+      className={cn('outline-none', className)}
+      {...props}
+    />
   )
+}
+
+export function ContextMenuContent({
+  className,
+  side,
+  sideOffset,
+  align,
+  alignOffset,
+  collisionPadding,
+  sticky,
+  ...props
+}: ContextMenuContentProps) {
+  return (
+    <BaseContextMenu.Portal>
+      <BaseContextMenu.Positioner
+        side={side}
+        sideOffset={sideOffset}
+        align={align}
+        alignOffset={alignOffset}
+        collisionPadding={collisionPadding}
+        sticky={sticky}
+        className="z-50"
+      >
+        <BaseContextMenu.Popup
+          data-slot="context-menu-content"
+          className={cn(POPUP_SURFACE, POPUP_TRANSITION_CLASS, 'min-w-52 p-1.5', className)}
+          {...props}
+        />
+      </BaseContextMenu.Positioner>
+    </BaseContextMenu.Portal>
+  )
+}
+
+export function ContextMenuItem(props: MenuItemProps) {
+  return <MenuItem data-slot="context-menu-item" {...props} />
+}
+
+export function ContextMenuCheckboxItem(props: React.ComponentProps<typeof MenuCheckboxItem>) {
+  return <MenuCheckboxItem data-slot="context-menu-checkbox-item" {...props} />
+}
+
+export function ContextMenuRadioGroup(props: React.ComponentProps<typeof MenuRadioGroup>) {
+  return <MenuRadioGroup data-slot="context-menu-radio-group" {...props} />
+}
+
+export function ContextMenuRadioItem(props: React.ComponentProps<typeof MenuRadioItem>) {
+  return <MenuRadioItem data-slot="context-menu-radio-item" {...props} />
+}
+
+export function ContextMenuGroup(props: React.ComponentProps<typeof MenuGroup>) {
+  return <MenuGroup data-slot="context-menu-group" {...props} />
+}
+
+export function ContextMenuLabel(props: React.ComponentProps<typeof MenuLabel>) {
+  return <MenuLabel data-slot="context-menu-label" {...props} />
+}
+
+export function ContextMenuSeparator(props: React.ComponentProps<typeof MenuSeparator>) {
+  return <MenuSeparator data-slot="context-menu-separator" {...props} />
+}
+
+export function ContextMenuShortcut(props: React.ComponentProps<'span'>) {
+  return <MenuShortcut data-slot="context-menu-shortcut" {...props} />
+}
+
+export function ContextMenuSub(props: React.ComponentProps<typeof MenuSub>) {
+  return <MenuSub {...props} />
+}
+
+export function ContextMenuSubTrigger(props: React.ComponentProps<typeof MenuSubTrigger>) {
+  return <MenuSubTrigger data-slot="context-menu-sub-trigger" {...props} />
+}
+
+export function ContextMenuSubContent(props: MenuContentProps) {
+  return <MenuSubContent data-slot="context-menu-sub-content" {...props} />
 }

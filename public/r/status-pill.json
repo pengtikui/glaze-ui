@@ -8,6 +8,7 @@
     "cn"
   ],
   "registryDependencies": [
+    "@glaze/style",
     "@glaze/tokens"
   ],
   "categories": [
@@ -17,7 +18,7 @@
     {
       "path": "registry/glaze/ui/status-pill.tsx",
       "type": "registry:ui",
-      "content": "import * as React from 'react'\nimport { cn } from 'cn'\nimport { SEMANTIC_TOKENS, type Status } from '@/lib/tokens'\n\nexport interface StatusPillProps extends React.HTMLAttributes<HTMLSpanElement> {\n  status: Status\n  label?: string\n  showDot?: boolean\n  size?: 'sm' | 'md'\n}\n\nexport function StatusPill({\n  status,\n  label,\n  showDot = true,\n  size = 'md',\n  className,\n  children,\n  ...props\n}: StatusPillProps) {\n  const token = SEMANTIC_TOKENS[status]\n  return (\n    <span\n      className={cn(\n        'inline-flex shrink-0 items-center gap-1.5 rounded-full font-semibold whitespace-nowrap select-none',\n        size === 'sm' ? 'px-2.5 py-0.5 text-[11px]' : 'px-3 py-1 text-[12px]',\n        className,\n      )}\n      style={{ backgroundColor: token.pillBg, color: token.ink }}\n      {...props}\n    >\n      {showDot && (\n        <span\n          className=\"h-1.5 w-1.5 shrink-0 rounded-full\"\n          style={{ backgroundColor: token.dot }}\n        />\n      )}\n      {children ?? label ?? token.label}\n    </span>\n  )\n}\n"
+      "content": "import * as React from 'react'\nimport { cn } from 'cn'\nimport { SEMANTIC_TOKENS, type Status } from '@/lib/tokens'\n\nexport interface StatusPillProps extends React.ComponentProps<'span'> {\n  status: Status\n  /** 文字前的圆点 */\n  showDot?: boolean\n  size?: 'sm' | 'md'\n}\n\nconst STATUS_CLASSES: Record<Status, { pill: string; dot: string }> = {\n  normal: { pill: 'bg-glaze-mint-100 text-glaze-mint-700', dot: 'bg-glaze-mint-500' },\n  warning: { pill: 'bg-glaze-peach-100 text-glaze-peach-700', dot: 'bg-glaze-peach-500' },\n  error: { pill: 'bg-glaze-coral-100 text-glaze-coral-700', dot: 'bg-glaze-coral-500' },\n  info: { pill: 'bg-glaze-sky-100 text-glaze-sky-700', dot: 'bg-glaze-sky-500' },\n  disabled: { pill: 'bg-glaze-n50 text-glaze-n700', dot: 'bg-glaze-n300' },\n}\n\n/** 状态胶囊。不传 children 时显示该状态的默认文字（正常、注意、异常、进行中、已停用）。 */\nexport function StatusPill({\n  status,\n  showDot = true,\n  size = 'md',\n  className,\n  children,\n  ...props\n}: StatusPillProps) {\n  const classes = STATUS_CLASSES[status]\n  return (\n    <span\n      data-slot=\"status-pill\"\n      data-status={status}\n      className={cn(\n        'inline-flex shrink-0 items-center gap-1.5 rounded-full font-semibold whitespace-nowrap select-none',\n        size === 'sm' ? 'px-2.5 py-0.5 text-[11px]' : 'px-3 py-1 text-[12px]',\n        classes.pill,\n        className,\n      )}\n      {...props}\n    >\n      {showDot && (\n        <span\n          data-slot=\"status-pill-dot\"\n          className={cn('h-1.5 w-1.5 shrink-0 rounded-full', classes.dot)}\n        />\n      )}\n      {children ?? SEMANTIC_TOKENS[status].label}\n    </span>\n  )\n}\n"
     }
   ]
 }

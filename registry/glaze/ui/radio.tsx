@@ -2,23 +2,15 @@ import * as React from 'react'
 import { Radio as BaseRadio } from '@base-ui/react/radio'
 import { cn } from 'cn'
 
-export interface RadioProps
-  extends Omit<React.ComponentPropsWithoutRef<typeof BaseRadio.Root>, 'className'> {
-  label?: React.ReactNode
-  description?: string
-  card?: boolean
-  className?: string
-}
-
+/** 单选框本体，放在 RadioGroup 里用；文字标签由外层 `<label>` 或 Field 组合。不传 children 时渲染默认圆点。 */
 export function Radio({
-  label,
-  description,
-  card = false,
   className,
+  children,
   ...props
-}: RadioProps) {
-  const indicator = (
+}: React.ComponentProps<typeof BaseRadio.Root>) {
+  return (
     <BaseRadio.Root
+      data-slot="radio"
       className={cn(
         'relative box-border inline-flex h-5 w-5 shrink-0 cursor-pointer items-center justify-center rounded-full border-[1.5px] p-0 outline-none',
         'transition-[transform,border-color,background-color] duration-150 ease-[cubic-bezier(0.2,0,0,1)] active:[transform:scale(0.95)]',
@@ -30,30 +22,24 @@ export function Radio({
       )}
       {...props}
     >
-      <BaseRadio.Indicator className="pointer-events-none h-2 w-2 rounded-full bg-glaze-on-inverse transition-[opacity,transform] duration-150 ease-[cubic-bezier(0.2,0,0,1)] data-ending-style:[transform:scale(0.4)] data-ending-style:opacity-0 data-starting-style:[transform:scale(0.4)] data-starting-style:opacity-0" />
+      {children ?? <RadioIndicator />}
     </BaseRadio.Root>
   )
+}
 
-  if (!label) return indicator
-
+/** 选中时显示的圆点。 */
+export function RadioIndicator({
+  className,
+  ...props
+}: React.ComponentProps<typeof BaseRadio.Indicator>) {
   return (
-    <label
+    <BaseRadio.Indicator
+      data-slot="radio-indicator"
       className={cn(
-        'inline-flex cursor-pointer gap-2.5 select-none',
-        description ? 'items-start' : 'items-center',
-        card &&
-          'w-full rounded-inner bg-glaze-n25 px-4 py-3 transition-colors duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] hover:bg-glaze-n150 has-data-checked:bg-glaze-periwinkle-100/65 has-data-checked:ring-2 has-data-checked:ring-inset has-data-checked:ring-glaze-periwinkle-500',
+        'pointer-events-none h-2 w-2 rounded-full bg-glaze-on-inverse transition-[opacity,transform] duration-150 ease-[cubic-bezier(0.2,0,0,1)] data-ending-style:[transform:scale(0.4)] data-ending-style:opacity-0 data-starting-style:[transform:scale(0.4)] data-starting-style:opacity-0',
+        className,
       )}
-    >
-      <span className="inline-flex h-5 shrink-0 items-center">{indicator}</span>
-      <span className="flex flex-col gap-0.5">
-        <span className="text-[14px] leading-5 font-medium text-glaze-n900">
-          {label}
-        </span>
-        {description && (
-          <span className="text-[12px] leading-4 text-glaze-n600">{description}</span>
-        )}
-      </span>
-    </label>
+      {...props}
+    />
   )
 }

@@ -37,15 +37,33 @@ import { StatusCard } from '@/components/cards/status-card'
 import { SwitchCard } from '@/components/cards/switch-card'
 import { Button } from '@/components/ui/button'
 import type { FeatureIconProps } from '@/components/ui/feature-icon'
-import { Dialog, DialogClose } from '@/components/ui/dialog'
+import {
+  Dialog,
+  DialogBody,
+  DialogClose,
+  DialogContent,
+  DialogFooter,
+  DialogHeader,
+  DialogTitle,
+  DialogTrigger,
+} from '@/components/ui/dialog'
 import { Field, FieldLabel } from '@/components/ui/field'
 import { Grid } from '@/components/ui/grid'
 import { Input } from '@/components/ui/input'
-import { Menu } from '@/components/ui/menu'
-import { Select } from '@/components/ui/select'
+import { Menu, MenuContent, MenuItem, MenuTrigger } from '@/components/ui/menu'
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select'
 import { StatusPill } from '@/components/ui/status-pill'
 import { useToast } from '@/components/ui/toast'
 import type { Hue } from '@/lib/tokens'
+
+const HUE_OPTIONS: { value: Hue; label: string }[] = [
+  { value: 'sky', label: '天蓝' },
+  { value: 'mint', label: '薄荷' },
+  { value: 'peach', label: '杏桃' },
+  { value: 'lilac', label: '丁香' },
+  { value: 'aqua', label: '湖水' },
+  { value: 'periwinkle', label: '长春花' },
+]
 
 export function HomelabDemoPage() {
   const toast = useToast()
@@ -102,75 +120,82 @@ export function HomelabDemoPage() {
         </div>
 
         <div className="flex flex-wrap items-center gap-2.5">
-          <StatusPill status="normal" label="WAN 1000M 已连通" />
-          <Dialog
-            open={addOpen}
-            onOpenChange={setAddOpen}
-            trigger={
-              <Button variant="primary">
-                <Plus size={16} weight="bold" />
-                添加服务
-              </Button>
-            }
-            title="添加服务"
-            footer={
-              <>
+          <StatusPill status="normal">WAN 1000M 已连通</StatusPill>
+          <Dialog open={addOpen} onOpenChange={setAddOpen}>
+            <DialogTrigger
+              render={
+                <Button variant="primary">
+                  <Plus size={16} weight="bold" />
+                  添加服务
+                </Button>
+              }
+            />
+            <DialogContent>
+              <DialogHeader>
+                <DialogTitle>添加服务</DialogTitle>
+              </DialogHeader>
+              <DialogBody>
+                <form id="add-service-form" onSubmit={handleAddService} className="flex flex-col gap-4">
+                  <Field>
+                    <FieldLabel>服务名称</FieldLabel>
+                    <Input
+                      value={newName}
+                      onChange={(e) => setNewName(e.target.value)}
+                      placeholder="例如：青龙面板 / Alist"
+                      required
+                    />
+                  </Field>
+                  <Field>
+                    <FieldLabel>内网地址</FieldLabel>
+                    <Input value={newUrl} onChange={(e) => setNewUrl(e.target.value)} />
+                  </Field>
+                  <Field>
+                    <FieldLabel>图标颜色</FieldLabel>
+                    <Select
+                      items={HUE_OPTIONS}
+                      value={newHue}
+                      onValueChange={(v) => v && setNewHue(v)}
+                    >
+                      <SelectTrigger>
+                        <SelectValue placeholder="请选择" />
+                      </SelectTrigger>
+                      <SelectContent>
+                        {HUE_OPTIONS.map((o) => (
+                          <SelectItem key={o.value} value={o.value}>
+                            {o.label}
+                          </SelectItem>
+                        ))}
+                      </SelectContent>
+                    </Select>
+                  </Field>
+                </form>
+              </DialogBody>
+              <DialogFooter>
                 <DialogClose render={<Button variant="secondary">取消</Button>} />
                 <Button variant="primary" type="submit" form="add-service-form">
                   添加
                 </Button>
-              </>
-            }
-          >
-            <form id="add-service-form" onSubmit={handleAddService} className="flex flex-col gap-4">
-              <Field>
-                <FieldLabel>服务名称</FieldLabel>
-                <Input
-                  value={newName}
-                  onChange={(e) => setNewName(e.target.value)}
-                  placeholder="例如：青龙面板 / Alist"
-                  required
-                />
-              </Field>
-              <Field>
-                <FieldLabel>内网地址</FieldLabel>
-                <Input value={newUrl} onChange={(e) => setNewUrl(e.target.value)} />
-              </Field>
-              <Field>
-                <FieldLabel>图标颜色</FieldLabel>
-                <Select
-                  value={newHue}
-                  onValueChange={(v) => setNewHue(v as Hue)}
-                  options={[
-                    { value: 'sky', label: '天蓝' },
-                    { value: 'mint', label: '薄荷' },
-                    { value: 'peach', label: '杏桃' },
-                    { value: 'lilac', label: '丁香' },
-                    { value: 'aqua', label: '湖水' },
-                    { value: 'periwinkle', label: '长春花' },
-                  ]}
-                />
-              </Field>
-            </form>
+              </DialogFooter>
+            </DialogContent>
           </Dialog>
 
-          <Menu
-            trigger={<Button variant="secondary">快捷操作</Button>}
-            items={[
-              {
-                id: 'ping',
-                label: '重新测速',
-                icon: <ArrowsClockwise size={14} />,
-                onSelect: () => toast({ title: '测速完成', description: '平均内网延迟 1.2ms', status: 'normal' }),
-              },
-              {
-                id: 'ssh',
-                label: '打开终端',
-                icon: <TerminalWindow size={14} />,
-                onSelect: () => toast({ title: '终端已连接', description: 'root@pve-node-01', status: 'info' }),
-              },
-            ]}
-          />
+          <Menu>
+            <MenuTrigger render={<Button variant="secondary">快捷操作</Button>} />
+            <MenuContent align="end">
+              <MenuItem
+                onClick={() => toast({ title: '测速完成', description: '平均内网延迟 1.2ms', status: 'normal' })}
+              >
+                <ArrowsClockwise size={14} />
+                重新测速
+              </MenuItem>
+              <MenuItem
+                onClick={() => toast({ title: '终端已连接', description: 'root@pve-node-01', status: 'info' })}
+              >
+                <TerminalWindow size={14} />
+                打开终端
+              </MenuItem>
+            </MenuContent>
+          </Menu>
         </div>
       </header>
 

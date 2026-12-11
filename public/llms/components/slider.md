@@ -10,7 +10,7 @@ npx shadcn@latest add @glaze/slider
 
 - **Registry JSON**: `/r/slider.json`
 - **Import Path**: `@/components/ui/slider`
-- **Exports**: `Slider`
+- **Exports**: `Slider`, `SliderLabel`, `SliderValue`, `SliderControl`, `SliderTrack`, `SliderIndicator`, `SliderThumb`
 - **Base UI Primitive**: `@base-ui/react/slider` ([Base UI Docs](https://base-ui.com/react/components/slider))
 - **NPM Dependencies**: `@base-ui/react`, `cn`
 - **Registry Dependencies**: `@glaze/style`, `@glaze/tokens`
@@ -19,15 +19,47 @@ npx shadcn@latest add @glaze/slider
 
 ### Slider
 
-Extends: `Omit<React.ComponentPropsWithoutRef<typeof BaseSlider.Root>, 'className'>`
+Extends: `React.ComponentProps<typeof BaseSlider.Root>`
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
-| `hue?` | `Hue \| 'ink'` | `'periwinkle'` | — |
-| `label?` | `string` | — | — |
-| `showValue?` | `boolean` | `true` | — |
-| `unit?` | `string` | `''` | — |
-| `className?` | `string` | — | — |
+| `hue?` | `Hue \| 'ink'` | `'periwinkle'` | 已选区段的颜色 |
+
+### SliderLabel
+
+Extends: `React.ComponentProps<typeof BaseSlider.Label>`
+
+Inherits standard Base UI / HTML element props.
+
+### SliderValue
+
+Extends: `React.ComponentProps<typeof BaseSlider.Value>`
+
+Inherits standard Base UI / HTML element props.
+
+### SliderControl
+
+Extends: `React.ComponentProps<typeof BaseSlider.Control>`
+
+Inherits standard Base UI / HTML element props.
+
+### SliderTrack
+
+Extends: `React.ComponentProps<typeof BaseSlider.Track>`
+
+Inherits standard Base UI / HTML element props.
+
+### SliderIndicator
+
+Extends: `React.ComponentProps<typeof BaseSlider.Indicator>`
+
+Inherits standard Base UI / HTML element props.
+
+### SliderThumb
+
+Extends: `React.ComponentProps<typeof BaseSlider.Thumb>`
+
+Inherits standard Base UI / HTML element props.
 
 ### Data Attributes (Base UI State)
 
@@ -35,6 +67,10 @@ Extends: `Omit<React.ComponentPropsWithoutRef<typeof BaseSlider.Root>, 'classNam
 | --- | --- |
 | `data-dragging` | 正在拖拽滑块 |
 | `data-disabled` | 禁用状态 |
+
+### CSS Variables
+
+- `--slider-accent`
 
 ## Source Code
 
@@ -44,69 +80,148 @@ import { Slider as BaseSlider } from '@base-ui/react/slider'
 import { cn } from 'cn'
 import { HUE_PALETTES, type Hue } from '@/lib/tokens'
 
-export interface SliderProps
-  extends Omit<React.ComponentPropsWithoutRef<typeof BaseSlider.Root>, 'className'> {
+export interface SliderProps extends React.ComponentProps<typeof BaseSlider.Root> {
+  /** 已选区段的颜色 */
   hue?: Hue | 'ink'
-  label?: string
-  showValue?: boolean
-  unit?: string
-  className?: string
 }
 
+/** 滑块拇指的个数，由 value / defaultValue 是否为数组决定 */
+const SliderThumbCountContext = React.createContext(1)
+
+/**
+ * 滑块根节点。不传 children 时只渲染 SliderControl；
+ * 要加标签或数值时，把 SliderLabel、SliderValue 和 SliderControl 一起放进来。
+ */
 export function Slider({
   hue = 'periwinkle',
-  label,
-  showValue = true,
-  unit = '',
   className,
+  style,
+  children,
   ...props
 }: SliderProps) {
-  const accent = hue === 'ink' ? 'var(--glaze-inverse)' : HUE_PALETTES[hue][500]
-  const isRange = Array.isArray(props.value ?? props.defaultValue)
+  const current = props.value ?? props.defaultValue
+  const thumbCount = Array.isArray(current) ? current.length : 1
+  const vars = {
+    '--slider-accent': hue === 'ink' ? 'var(--glaze-inverse)' : HUE_PALETTES[hue][500],
+  } as React.CSSProperties
 
   return (
-    <BaseSlider.Root className={cn('flex w-full flex-col gap-2', className)} {...props}>
-      {(label || showValue) && (
-        <div className="flex items-center justify-between text-[13px]">
-          {label ? (
-            <span className="font-semibold text-glaze-n900">{label}</span>
-          ) : (
-            <span />
-          )}
-          {showValue && (
-            <BaseSlider.Value className="font-glaze-display font-bold text-glaze-n900 tabular-nums">
-              {(formattedValues) =>
-                formattedValues.length > 1
-                  ? `${formattedValues[0]}${unit} – ${formattedValues[1]}${unit}`
-                  : `${formattedValues[0]}${unit}`
-              }
-            </BaseSlider.Value>
-          )}
-        </div>
+    <SliderThumbCountContext.Provider value={thumbCount}>
+      <BaseSlider.Root
+        data-slot="slider"
+        className={cn('flex w-full flex-col gap-2', className)}
+        style={
+          typeof style === 'function'
+            ? (state) => ({ ...vars, ...style(state) })
+            : { ...vars, ...style }
+        }
+        {...props}
+      >
+        {children ?? <SliderControl />}
+      </BaseSlider.Root>
+    </SliderThumbCountContext.Provider>
+  )
+}
+
+export function SliderLabel({
+  className,
+  ...props
+}: React.ComponentProps<typeof BaseSlider.Label>) {
+  return (
+    <BaseSlider.Label
+      data-slot="slider-label"
+      className={cn('text-[13px] font-semibold text-glaze-n900', className)}
+      {...props}
+    />
+  )
+}
+
+/** 当前数值；children 传函数可自定义格式，如加单位。 */
+export function SliderValue({
+  className,
+  ...props
+}: React.ComponentProps<typeof BaseSlider.Value>) {
+  return (
+    <BaseSlider.Value
+      data-slot="slider-value"
+      className={cn(
+        'font-glaze-display text-[13px] font-bold text-glaze-n900 tabular-nums',
+        className,
       )}
-      <BaseSlider.Control className="relative flex h-6 w-full touch-none items-center select-none">
-        <BaseSlider.Track className="relative h-2 w-full rounded-full bg-glaze-n100">
-          <BaseSlider.Indicator
-            className="h-full rounded-full"
-            style={{ backgroundColor: accent }}
-          />
-          {isRange ? (
-            <>
-              <BaseSlider.Thumb
-                index={0}
-                className="h-5 w-5 cursor-grab rounded-full border-2 border-glaze-n0 bg-glaze-inverse shadow-[0_2px_6px_rgba(16,24,40,0.22)] outline-none transition-[scale] duration-150 ease-[cubic-bezier(0.2,0,0,1)] hover:scale-110 active:scale-95 active:cursor-grabbing focus-visible:ring-2 focus-visible:ring-glaze-periwinkle-500"
-              />
-              <BaseSlider.Thumb
-                index={1}
-                className="h-5 w-5 cursor-grab rounded-full border-2 border-glaze-n0 bg-glaze-inverse shadow-[0_2px_6px_rgba(16,24,40,0.22)] outline-none transition-[scale] duration-150 ease-[cubic-bezier(0.2,0,0,1)] hover:scale-110 active:scale-95 active:cursor-grabbing focus-visible:ring-2 focus-visible:ring-glaze-periwinkle-500"
-              />
-            </>
+      {...props}
+    />
+  )
+}
+
+/** 可拖动区域。不传 children 时渲染轨道、已选区段和拇指。 */
+export function SliderControl({
+  className,
+  children,
+  ...props
+}: React.ComponentProps<typeof BaseSlider.Control>) {
+  const thumbCount = React.useContext(SliderThumbCountContext)
+  return (
+    <BaseSlider.Control
+      data-slot="slider-control"
+      className={cn('relative flex h-6 w-full touch-none items-center select-none', className)}
+      {...props}
+    >
+      {children ?? (
+        <SliderTrack>
+          <SliderIndicator />
+          {thumbCount > 1 ? (
+            Array.from({ length: thumbCount }, (_, index) => (
+              <SliderThumb key={index} index={index} />
+            ))
           ) : (
-            <BaseSlider.Thumb className="h-5 w-5 cursor-grab rounded-full border-2 border-glaze-n0 bg-glaze-inverse shadow-[0_2px_6px_rgba(16,24,40,0.22)] outline-none transition-[scale] duration-150 ease-[cubic-bezier(0.2,0,0,1)] hover:scale-110 active:scale-95 active:cursor-grabbing focus-visible:ring-2 focus-visible:ring-glaze-periwinkle-500" />
+            <SliderThumb />
           )}
-        </BaseSlider.Track>
-      </BaseSlider.Control>
-    </BaseSlider.Root>
+        </SliderTrack>
+      )}
+    </BaseSlider.Control>
+  )
+}
+
+export function SliderTrack({
+  className,
+  ...props
+}: React.ComponentProps<typeof BaseSlider.Track>) {
+  return (
+    <BaseSlider.Track
+      data-slot="slider-track"
+      className={cn('relative h-2 w-full rounded-full bg-glaze-n100', className)}
+      {...props}
+    />
+  )
+}
+
+/** 已选区段，颜色取 Slider 的 `hue`。 */
+export function SliderIndicator({
+  className,
+  ...props
+}: React.ComponentProps<typeof BaseSlider.Indicator>) {
+  return (
+    <BaseSlider.Indicator
+      data-slot="slider-indicator"
+      className={cn('h-full rounded-full bg-(--slider-accent)', className)}
+      {...props}
+    />
+  )
+}
+
+export function SliderThumb({
+  className,
+  ...props
+}: React.ComponentProps<typeof BaseSlider.Thumb>) {
+  return (
+    <BaseSlider.Thumb
+      data-slot="slider-thumb"
+      className={cn(
+        'h-5 w-5 cursor-grab rounded-full border-2 border-glaze-n0 bg-glaze-inverse shadow-glaze-knob outline-none transition-[scale] duration-150 ease-[cubic-bezier(0.2,0,0,1)] hover:scale-110 active:scale-95 active:cursor-grabbing focus-visible:ring-2 focus-visible:ring-glaze-periwinkle-500',
+        className,
+      )}
+      {...props}
+    />
   )
 }
 ```

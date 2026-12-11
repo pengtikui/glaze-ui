@@ -20,7 +20,8 @@ order: 1
 - 卡片不加描边和阴影，靠和页面背景的颜色差区分；浮层才有阴影。
 - 单行控件都是胶囊形，高 `44px`。
 - 颜色用 Token 类（`bg-glaze-*` / `text-glaze-*`），不写死色值，[暗色模式](/docs/foundations#暗色模式)自动生效。
-- 底层是 Base UI：自定义触发元素用 `render` 或 `trigger`，没有 Radix 的 `asChild`。
+- 底层是 Base UI：自定义触发元素用 `render`，没有 Radix 的 `asChild`。
+- 写法和 shadcn 一样是组合式：`<Drawer>` 里放 `DrawerTrigger`、`DrawerContent`、`DrawerHeader`……；改样式写在对应部件的 `className` 上。
 - 小图标用 `@phosphor-icons/react`，卡片主图标和功能入口用 [`<FeatureIcon />`](/docs/icons)。
 - 合并类名用 `import { cn } from 'cn'`。
 

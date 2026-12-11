@@ -1,4 +1,4 @@
-import { Avatar } from '@/components/ui/avatar'
+import { Avatar, AvatarFallback } from '@/components/ui/avatar'
 import { Progress } from '@/components/ui/progress'
 import { Tile } from '@/components/ui/tile'
 import { TILE_THEMES, type Hue, type TileTone } from '@/lib/tokens'
@@ -33,19 +33,12 @@ export function MilestoneBannerCard({
         </div>
         <div className="flex shrink-0 -space-x-2">
           {owners.map((o, i) => (
-            <Avatar
-              key={i}
-              fallback={o.initials}
-              hue={o.hue}
-              size="sm"
-              ringWidth={2}
-              ringColor={theme.bg}
-            />
+            <Avatar key={i} hue={o.hue} size="sm" className="ring-2 ring-(color:--tile-bg)"><AvatarFallback>{o.initials}</AvatarFallback></Avatar>
           ))}
         </div>
       </div>
       <div className="flex flex-col gap-1.5">
-        <Progress value={progress} barColor={theme.accent} trackColor={theme.track} />
+        <Progress value={progress} />
         <div className="flex justify-between text-[12px]" style={{ color: theme.soft }}>
           <span>已完成 {progress}%</span>
           <span>目标交付：{dueDate}</span>

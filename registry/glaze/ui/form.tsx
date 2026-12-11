@@ -172,8 +172,7 @@ export function useFormField(): FormFieldContextValue {
 // Form Container
 // ============================================================================
 
-export interface FormProps
-  extends Omit<React.FormHTMLAttributes<HTMLFormElement>, 'onSubmit'> {
+export interface FormProps extends Omit<React.ComponentProps<'form'>, 'onSubmit'> {
   /** TanStack Form instance created with `useForm()` */
   form?: AnyFormApi
   /** Optional submit event handler invoked alongside `form.handleSubmit()` */
@@ -182,10 +181,15 @@ export interface FormProps
   noValidate?: boolean
 }
 
-export const Form = React.forwardRef<HTMLFormElement, FormProps>(function Form(
-  { form, noValidate, onSubmit, onReset, className, children, ...props },
-  ref,
-) {
+export function Form({
+  form,
+  noValidate,
+  onSubmit,
+  onReset,
+  className,
+  children,
+  ...props
+}: FormProps) {
   const handleSubmit: React.FormEventHandler<HTMLFormElement> = (event) => {
     if (form) {
       event.preventDefault()
@@ -209,7 +213,7 @@ export const Form = React.forwardRef<HTMLFormElement, FormProps>(function Form(
 
   const element = (
     <form
-      ref={ref}
+      data-slot="form"
       noValidate={noValidate ?? Boolean(form)}
       onSubmit={handleSubmit}
       onReset={handleReset}
@@ -223,13 +227,13 @@ export const Form = React.forwardRef<HTMLFormElement, FormProps>(function Form(
   if (!form) return element
 
   return <FormContext.Provider value={form}>{element}</FormContext.Provider>
-})
+}
 
 // ============================================================================
 // Field Layout & Accessibility Primitives
 // ============================================================================
 
-export interface FormItemProps extends React.HTMLAttributes<HTMLDivElement> {
+export interface FormItemProps extends React.ComponentProps<'div'> {
   /** TanStack Form field API from `<form.Field>` or `useField()` */
   field?: AnyFieldApi
   /** Manually override invalid state */
@@ -277,6 +281,7 @@ export function FormItem({
   return (
     <FormItemContext.Provider value={contextValue}>
       <div
+        data-slot="form-item"
         data-invalid={computedInvalid ? '' : undefined}
         data-valid={isValid ? '' : undefined}
         data-dirty={isDirty ? '' : undefined}
@@ -290,7 +295,7 @@ export function FormItem({
   )
 }
 
-export interface FormLabelProps extends React.LabelHTMLAttributes<HTMLLabelElement> {
+export interface FormLabelProps extends React.ComponentProps<'label'> {
   /** Render a visual required indicator next to the label text */
   required?: boolean
 }
@@ -306,6 +311,7 @@ export function FormLabel({
 
   return (
     <label
+      data-slot="form-label"
       htmlFor={htmlFor ?? item?.controlId}
       data-invalid={item?.invalid ? '' : undefined}
       className={cn(
@@ -316,7 +322,7 @@ export function FormLabel({
     >
       {children}
       {required && (
-        <span aria-hidden="true" className="text-glaze-coral-500">
+        <span data-slot="form-label-required" aria-hidden="true" className="text-glaze-coral-500">
           *
         </span>
       )}
@@ -358,13 +364,14 @@ export function FormControl({ children }: FormControlProps) {
   })
 }
 
-export interface FormDescriptionProps extends React.HTMLAttributes<HTMLParagraphElement> {}
+export interface FormDescriptionProps extends React.ComponentProps<'p'> {}
 
 export function FormDescription({ className, id, ...props }: FormDescriptionProps) {
   const item = React.useContext(FormItemContext)
 
   return (
     <p
+      data-slot="form-description"
       id={id ?? item?.descriptionId}
       className={cn('m-0 text-[12px] text-glaze-n600', className)}
       {...props}
@@ -372,7 +379,7 @@ export function FormDescription({ className, id, ...props }: FormDescriptionProp
   )
 }
 
-export interface FormMessageProps extends React.HTMLAttributes<HTMLParagraphElement> {
+export interface FormMessageProps extends React.ComponentProps<'p'> {
   /** Optional TanStack Form field override when rendered outside `<FormItem>` */
   field?: AnyFieldApi
   /** Control when validation errors become visible (used when `field` prop is passed directly) */
@@ -405,6 +412,7 @@ export function FormMessage({
   if (children != null) {
     return (
       <p
+        data-slot="form-message"
         role="alert"
         id={id ?? item?.messageId}
         className={cn('m-0 text-[12px] font-medium text-glaze-coral-700', className)}
@@ -418,6 +426,8 @@ export function FormMessage({
   if (isValidating && validatingText) {
     return (
       <p
+        data-slot="form-message"
+        data-validating=""
         id={id ?? item?.messageId}
         className={cn('m-0 text-[12px] text-glaze-n600', className)}
         {...props}
@@ -435,6 +445,7 @@ export function FormMessage({
 
   return (
     <p
+      data-slot="form-message"
       role="alert"
       id={id ?? item?.messageId}
       className={cn('m-0 text-[12px] font-medium text-glaze-coral-700', className)}
@@ -449,7 +460,7 @@ export function FormMessage({
 // Form-Level Reactive Components (Errors, Subscribe, Submit, Reset)
 // ============================================================================
 
-export interface FormErrorsProps extends React.HTMLAttributes<HTMLDivElement> {
+export interface FormErrorsProps extends React.ComponentProps<'div'> {
   /** Optional TanStack Form instance (defaults to nearest `<Form form={form}>`) */
   form?: AnyFormApi
 }
@@ -482,6 +493,7 @@ function FormErrorsBound({
 
   return (
     <div
+      data-slot="form-errors"
       role="alert"
       className={cn(
         'flex flex-col gap-1 rounded-control bg-glaze-coral-100 px-3.5 py-2.5 text-[13px] font-medium text-glaze-coral-700',
@@ -556,6 +568,7 @@ function FormSubmitBound({
 
   return (
     <Button
+      data-slot="form-submit"
       type="submit"
       disabled={isDisabled}
       focusableWhenDisabled={focusableWhenDisabled}
@@ -577,7 +590,7 @@ export function FormSubmit({
   const resolvedForm = formProp ?? contextForm
 
   if (!resolvedForm) {
-    return <Button type="submit" {...props} />
+    return <Button data-slot="form-submit" type="submit" {...props} />
   }
 
   return (
@@ -610,6 +623,7 @@ function FormResetBound({
 
   return (
     <Button
+      data-slot="form-reset"
       type="button"
       variant={variant}
       disabled={isDisabled}
@@ -632,7 +646,7 @@ export function FormReset({
   const resolvedForm = formProp ?? contextForm
 
   if (!resolvedForm) {
-    return <Button type="reset" variant={variant} {...props} />
+    return <Button data-slot="form-reset" type="reset" variant={variant} {...props} />
   }
 
   return (

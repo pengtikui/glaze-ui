@@ -1,6 +1,6 @@
 import { Tile } from '@/components/ui/tile'
 import { getSocialPlatform, SocialPlatformBadge, type SocialPlatformId } from '@/lib/social'
-import { SEMANTIC_TOKENS, TILE_THEMES, type Hue, type Status, type TileTone, glass } from '@/lib/tokens'
+import { alpha, SEMANTIC_TOKENS, TILE_THEMES, type Hue, type Status, type TileTone, glass } from '@/lib/tokens'
 
 export interface SocialPlatformRowItem {
   id: string
@@ -43,7 +43,7 @@ export function SocialPlatformRowCard({
   const items = platforms.slice(0, 4)
 
   const cellBg = theme.dark
-    ? 'rgba(255,255,255,0.1)'
+    ? alpha(theme.ink, 10)
     : theme.id === 'white'
       ? 'var(--glaze-n25)'
       : glass(0.68)
@@ -64,8 +64,8 @@ export function SocialPlatformRowCard({
           <span
             className="shrink-0 rounded-full px-2.5 py-0.5 font-glaze-mono text-[11px] font-bold whitespace-nowrap"
             style={{
-              backgroundColor: theme.dark ? 'rgba(255,255,255,0.16)' : sem.pillBg,
-              color: theme.dark ? '#FFFFFF' : sem.ink,
+              backgroundColor: theme.dark ? alpha(theme.ink, 16) : sem.pillBg,
+              color: theme.dark ? theme.ink : sem.ink,
             }}
           >
             {totalDelta}
@@ -98,7 +98,7 @@ export function SocialPlatformRowCard({
                 {item.delta && (
                   <span
                     className="truncate font-glaze-mono text-[10px] font-bold"
-                    style={{ color: theme.dark ? 'rgba(255,255,255,0.78)' : SEMANTIC_TOKENS.normal.ink }}
+                    style={{ color: theme.dark ? alpha(theme.ink, 78) : SEMANTIC_TOKENS.normal.ink }}
                   >
                     {item.delta}
                   </span>

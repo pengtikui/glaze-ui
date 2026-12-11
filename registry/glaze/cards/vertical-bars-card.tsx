@@ -54,7 +54,6 @@ export function VerticalBarsCard({
           ]}
           highlightKey="highlight"
           tone={tone}
-          height="100%"
           showGrid={false}
           showXAxis
           showYAxis={false}

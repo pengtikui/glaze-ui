@@ -12,57 +12,53 @@ npx shadcn@latest add @glaze/ai-sources
 - **Import Path**: `@/components/ui/ai-sources`
 - **Exports**: `AiSources`, `AiSourcesTrigger`, `AiSourcesContent`, `AiSourceItem`, `InlineCitation`
 - **NPM Dependencies**: `@base-ui/react`, `@phosphor-icons/react`, `cn`
-- **Registry Dependencies**: `@glaze/preview-card`, `@glaze/style`, `@glaze/tokens`
+- **Registry Dependencies**: `@glaze/motion`, `@glaze/style`, `@glaze/tokens`
 
 ## API Reference
 
 ### AiSources
 
-| Prop | Type | Default | Description |
-| --- | --- | --- | --- |
-| `defaultOpen?` | `boolean` | `false` | — |
-| `open?` | `boolean` | — | — |
-| `onOpenChange?` | `(open: boolean) => void` | — | — |
-| `className?` | `string` | — | — |
-| `children` | `React.ReactNode` | — | — |
+Extends: `React.ComponentProps<typeof BaseCollapsible.Root>`
+
+Inherits standard Base UI / HTML element props.
 
 ### AiSourcesTrigger
 
+Extends: `React.ComponentProps<typeof BaseCollapsible.Trigger>`
+
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
-| `count` | `number` | — | — |
-| `label?` | `string` | — | — |
-| `className?` | `string` | — | — |
+| `count?` | `number` | — | 来源数量；不传 children 时显示为「N 个来源」 |
 
 ### AiSourcesContent
 
-Extends: `React.HTMLAttributes<HTMLDivElement>`
+Extends: `React.ComponentProps<typeof BaseCollapsible.Panel>`
 
 Inherits standard Base UI / HTML element props.
 
 ### AiSourceItem
 
+Extends: `Omit<React.ComponentProps<'a'>, 'title' | 'children'>`
+
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
-| `title` | `string` | — | — |
-| `url` | `string` | — | — |
-| `domain?` | `string` | — | — |
-| `snippet?` | `string` | — | — |
-| `score?` | `number` | — | — |
+| `title` | `React.ReactNode` | — | — |
+| `domain?` | `string` | — | 不传时取 href 的域名 |
+| `snippet?` | `React.ReactNode` | — | — |
+| `score?` | `number` | — | 相关度，0–1 |
 | `hue?` | `Hue` | `'sky'` | — |
-| `className?` | `string` | — | — |
 
 ### InlineCitation
 
+Extends: `Omit<React.ComponentProps<'a'>, 'title' | 'children'>`
+
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
-| `index` | `number \| string` | — | Citation index or short label, e.g. `1` or `docs` |
-| `title` | `string` | — | — |
-| `url` | `string` | — | — |
-| `domain?` | `string` | — | — |
-| `snippet?` | `string` | — | — |
+| `index` | `number \| string` | — | 角标文字，如 `1` |
+| `title` | `React.ReactNode` | — | — |
+| `domain?` | `string` | — | 不传时取 href 的域名 |
+| `snippet?` | `React.ReactNode` | — | — |
 | `hue?` | `Hue` | `'periwinkle'` | — |
-| `className?` | `string` | — | — |
 
 ### Supporting Types
 
@@ -94,10 +90,13 @@ Inherits standard Base UI / HTML element props.
 ```tsx
 import * as React from 'react'
 import { Collapsible as BaseCollapsible } from '@base-ui/react/collapsible'
+import { PreviewCard as BasePreviewCard } from '@base-ui/react/preview-card'
 import { ArrowUpRight, BookOpen, CaretDown, Globe } from '@phosphor-icons/react'
 import { cn } from 'cn'
-import { PreviewCard } from '@/components/ui/preview-card'
 import { HUE_PALETTES, type Hue } from '@/lib/tokens'
+import { POPUP_SURFACE, POPUP_TRANSITION_CLASS, PopupTriggerScope } from '@/lib/motion'
+
+export interface AiSourcesProps extends React.ComponentProps<typeof BaseCollapsible.Root> {}
 
 export interface AiSourceEntry {
   id: string
@@ -109,53 +108,62 @@ export interface AiSourceEntry {
   hue?: Hue
 }
 
-export interface AiSourcesProps {
-  defaultOpen?: boolean
-  open?: boolean
-  onOpenChange?: (open: boolean) => void
-  className?: string
-  children: React.ReactNode
+const PANEL_MOTION =
+  'h-(--collapsible-panel-height) overflow-hidden transition-[height,opacity,margin] duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] data-ending-style:mt-0 data-ending-style:h-0 data-ending-style:opacity-0 data-starting-style:mt-0 data-starting-style:h-0 data-starting-style:opacity-0'
+
+const CITATION_HUE: Record<Hue, string> = {
+  sky: 'bg-glaze-sky-100 text-glaze-sky-700',
+  mint: 'bg-glaze-mint-100 text-glaze-mint-700',
+  peach: 'bg-glaze-peach-100 text-glaze-peach-700',
+  lilac: 'bg-glaze-lilac-100 text-glaze-lilac-700',
+  rose: 'bg-glaze-rose-100 text-glaze-rose-700',
+  lemon: 'bg-glaze-lemon-100 text-glaze-lemon-700',
+  aqua: 'bg-glaze-aqua-100 text-glaze-aqua-700',
+  periwinkle: 'bg-glaze-periwinkle-100 text-glaze-periwinkle-700',
+  coral: 'bg-glaze-coral-100 text-glaze-coral-700',
 }
 
-export function AiSources({
-  defaultOpen = false,
-  open,
-  onOpenChange,
-  className,
-  children,
-}: AiSourcesProps) {
+function hostnameOf(href: string | undefined) {
+  if (!href) return ''
+  try {
+    return new URL(href).hostname.replace(/^www\./, '')
+  } catch {
+    return href
+  }
+}
+
+export function AiSources({ className, ...props }: AiSourcesProps) {
   return (
     <BaseCollapsible.Root
-      defaultOpen={defaultOpen}
-      open={open}
-      onOpenChange={onOpenChange}
+      data-slot="ai-sources"
       className={cn('w-full rounded-inner bg-glaze-n25 px-3.5 py-2.5', className)}
-    >
-      {children}
-    </BaseCollapsible.Root>
+      {...props}
+    />
   )
 }
 
-export interface AiSourcesTriggerProps {
-  count: number
-  label?: string
-  className?: string
+export interface AiSourcesTriggerProps
+  extends React.ComponentProps<typeof BaseCollapsible.Trigger> {
+  /** 来源数量；不传 children 时显示为「N 个来源」 */
+  count?: number
 }
 
-export function AiSourcesTrigger({ count, label, className }: AiSourcesTriggerProps) {
+export function AiSourcesTrigger({ count, className, children, ...props }: AiSourcesTriggerProps) {
   return (
     <BaseCollapsible.Trigger
+      data-slot="ai-sources-trigger"
       className={cn(
         'group flex w-full cursor-pointer items-center justify-between gap-2 text-left outline-none',
         className,
       )}
+      {...props}
     >
       <div className="flex items-center gap-2">
         <span className="inline-flex h-6 w-6 items-center justify-center rounded-full bg-glaze-sky-100 text-glaze-sky-700">
           <BookOpen size={13} weight="duotone" />
         </span>
         <span className="text-[12.5px] font-bold text-glaze-n900">
-          {label ?? `${count} 个来源`}
+          {children ?? `${count ?? 0} 个来源`}
         </span>
       </div>
       <CaretDown
@@ -167,57 +175,52 @@ export function AiSourcesTrigger({ count, label, className }: AiSourcesTriggerPr
   )
 }
 
-export interface AiSourcesContentProps extends React.HTMLAttributes<HTMLDivElement> {}
-
-export function AiSourcesContent({ className, children, ...props }: AiSourcesContentProps) {
+export function AiSourcesContent({
+  className,
+  ...props
+}: React.ComponentProps<typeof BaseCollapsible.Panel>) {
   return (
-    <BaseCollapsible.Panel className="h-(--collapsible-panel-height) overflow-hidden transition-[height,opacity] duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] data-ending-style:h-0 data-ending-style:opacity-0 data-starting-style:h-0 data-starting-style:opacity-0">
-      <div className={cn('mt-2.5 grid grid-cols-1 gap-2 sm:grid-cols-2', className)} {...props}>
-        {children}
-      </div>
-    </BaseCollapsible.Panel>
+    <BaseCollapsible.Panel
+      data-slot="ai-sources-content"
+      className={cn(PANEL_MOTION, 'mt-2.5 grid grid-cols-1 gap-2 sm:grid-cols-2', className)}
+      {...props}
+    />
   )
 }
 
-export interface AiSourceItemProps {
-  title: string
-  url: string
+export interface AiSourceItemProps extends Omit<React.ComponentProps<'a'>, 'title' | 'children'> {
+  title: React.ReactNode
+  /** 不传时取 href 的域名 */
   domain?: string
-  snippet?: string
+  snippet?: React.ReactNode
+  /** 相关度，0–1 */
   score?: number
   hue?: Hue
-  className?: string
 }
 
 export function AiSourceItem({
   title,
-  url,
+  href,
   domain,
   snippet,
   score,
   hue = 'sky',
   className,
+  ...props
 }: AiSourceItemProps) {
   const palette = HUE_PALETTES[hue]
-  const resolvedDomain =
-    domain ??
-    (() => {
-      try {
-        return new URL(url).hostname.replace(/^www\./, '')
-      } catch {
-        return url
-      }
-    })()
 
   return (
     <a
-      href={url}
+      data-slot="ai-source-item"
+      href={href}
       target="_blank"
       rel="noopener noreferrer"
       className={cn(
         'group flex flex-col justify-between gap-1.5 rounded-control bg-glaze-n0 p-3 no-underline transition-colors hover:bg-glaze-n25',
         className,
       )}
+      {...props}
     >
       <div className="flex items-start justify-between gap-2">
         <div className="flex min-w-0 items-center gap-1.5">
@@ -228,7 +231,7 @@ export function AiSourceItem({
             <Globe size={11} weight="bold" />
           </span>
           <span className="truncate font-glaze-mono text-[11px] font-semibold text-glaze-n600">
-            {resolvedDomain}
+            {domain ?? hostnameOf(href)}
           </span>
         </div>
         <div className="flex shrink-0 items-center gap-1">
@@ -255,77 +258,83 @@ export function AiSourceItem({
   )
 }
 
-export interface InlineCitationProps {
-  /** Citation index or short label, e.g. `1` or `docs` */
+export interface InlineCitationProps
+  extends Omit<React.ComponentProps<'a'>, 'title' | 'children'> {
+  /** 角标文字，如 `1` */
   index: number | string
-  title: string
-  url: string
+  title: React.ReactNode
+  /** 不传时取 href 的域名 */
   domain?: string
-  snippet?: string
+  snippet?: React.ReactNode
   hue?: Hue
-  className?: string
 }
 
+/** 正文里的引用角标，悬停显示来源。`className` 加在角标上。 */
 export function InlineCitation({
   index,
   title,
-  url,
+  href,
   domain,
   snippet,
   hue = 'periwinkle',
   className,
+  ...props
 }: InlineCitationProps) {
   const palette = HUE_PALETTES[hue]
-  const resolvedDomain =
-    domain ??
-    (() => {
-      try {
-        return new URL(url).hostname.replace(/^www\./, '')
-      } catch {
-        return url
-      }
-    })()
 
   return (
-    <PreviewCard
-      className="w-72"
-      trigger={
-        <a
-          href={url}
+    <BasePreviewCard.Root>
+      <PopupTriggerScope>
+        <BasePreviewCard.Trigger
+          data-slot="inline-citation"
+          delay={240}
+          closeDelay={120}
+          href={href}
           target="_blank"
           rel="noopener noreferrer"
           className={cn(
             'mx-0.5 inline-flex h-[18px] min-w-[18px] items-center justify-center rounded-full px-1.5 align-baseline font-glaze-mono text-[10.5px] font-bold no-underline transition-opacity hover:opacity-80',
+            CITATION_HUE[hue],
             className,
           )}
-          style={{ backgroundColor: palette[100], color: palette[700] }}
+          {...props}
         >
           {index}
-        </a>
-      }
-    >
-      <div className="flex flex-col gap-1.5">
-        <div className="flex items-center justify-between gap-2">
-          <span
-            className="rounded-full px-2 py-0.5 font-glaze-mono text-[10.5px] font-bold"
-            style={{ backgroundColor: palette[50], color: palette[700] }}
+        </BasePreviewCard.Trigger>
+      </PopupTriggerScope>
+      <BasePreviewCard.Portal>
+        <BasePreviewCard.Positioner side="top" sideOffset={8} className="z-50">
+          <BasePreviewCard.Popup
+            data-slot="inline-citation-content"
+            className={cn(POPUP_SURFACE, POPUP_TRANSITION_CLASS, 'w-72 p-5')}
           >
-            {resolvedDomain}
-          </span>
-          <a
-            href={url}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex items-center gap-0.5 text-[11px] font-semibold text-glaze-periwinkle-700 no-underline hover:underline"
-          >
-            <span>查看</span>
-            <ArrowUpRight size={11} weight="bold" />
-          </a>
-        </div>
-        <div className="text-[13px] font-bold text-glaze-n900">{title}</div>
-        {snippet && <p className="m-0 text-[12px] leading-relaxed text-glaze-n600">{snippet}</p>}
-      </div>
-    </PreviewCard>
+            <div className="flex flex-col gap-1.5">
+              <div className="flex items-center justify-between gap-2">
+                <span
+                  className="rounded-full px-2 py-0.5 font-glaze-mono text-[10.5px] font-bold"
+                  style={{ backgroundColor: palette[50], color: palette[700] }}
+                >
+                  {domain ?? hostnameOf(href)}
+                </span>
+                <a
+                  href={href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-0.5 text-[11px] font-semibold text-glaze-periwinkle-700 no-underline hover:underline"
+                >
+                  <span>查看</span>
+                  <ArrowUpRight size={11} weight="bold" />
+                </a>
+              </div>
+              <div className="text-[13px] font-bold text-glaze-n900">{title}</div>
+              {snippet && (
+                <p className="m-0 text-[12px] leading-relaxed text-glaze-n600">{snippet}</p>
+              )}
+            </div>
+          </BasePreviewCard.Popup>
+        </BasePreviewCard.Positioner>
+      </BasePreviewCard.Portal>
+    </BasePreviewCard.Root>
   )
 }
 ```

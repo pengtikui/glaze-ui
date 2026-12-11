@@ -2,7 +2,7 @@ import * as React from 'react'
 import { DataManagementBlock } from '@/components/blocks/data-management-block'
 import { ComposedRevenueCard } from '@/components/cards/composed-revenue-card'
 import { FunnelCard } from '@/components/cards/funnel-card'
-import { Avatar } from '@/components/ui/avatar'
+import { Avatar, AvatarFallback } from '@/components/ui/avatar'
 import { HueTag } from '@/components/ui/hue-tag'
 import { SegmentedControl } from '@/components/ui/segmented-control'
 import { StatusPill } from '@/components/ui/status-pill'
@@ -65,7 +65,7 @@ export function CrmPipelinePage() {
           </h1>
 
           <div className="flex flex-wrap items-center gap-2.5">
-            <StatusPill status="normal" label="Q4 达成率 114%" />
+            <StatusPill status="normal">Q4 达成率 114%</StatusPill>
             <SegmentedControl
               size="sm"
               value={view}
@@ -111,7 +111,7 @@ export function CrmPipelinePage() {
                         <span className="font-glaze-mono text-[14px] font-extrabold text-glaze-sky-900">
                           {d.amount}
                         </span>
-                        <Avatar fallback={d.owner} hue={lane.hue} size="xs" />
+                        <Avatar hue={lane.hue} size="xs"><AvatarFallback>{d.owner}</AvatarFallback></Avatar>
                       </div>
                     </div>
                   ))}

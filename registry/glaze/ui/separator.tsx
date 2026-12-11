@@ -6,9 +6,10 @@ export function Separator({
   orientation = 'horizontal',
   className,
   ...props
-}: React.ComponentPropsWithoutRef<typeof BaseSeparator>) {
+}: React.ComponentProps<typeof BaseSeparator>) {
   return (
     <BaseSeparator
+      data-slot="separator"
       orientation={orientation}
       className={cn(
         'shrink-0 bg-glaze-n100',

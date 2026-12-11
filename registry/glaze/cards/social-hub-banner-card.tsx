@@ -1,6 +1,6 @@
 import * as React from 'react'
 import { Check, LinkSimple, MapPin, Plus, SealCheck } from '@phosphor-icons/react'
-import { Avatar } from '@/components/ui/avatar'
+import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar'
 import { StatusDot } from '@/components/ui/status-dot'
 import { StatusPill } from '@/components/ui/status-pill'
 import { Tile } from '@/components/ui/tile'
@@ -11,7 +11,7 @@ import {
   type SocialPlatformCategory,
   type SocialPlatformId,
 } from '@/lib/social'
-import { HUE_PALETTES, SEMANTIC_TOKENS, TILE_THEMES, type Hue, type Status, type TileTone, glass } from '@/lib/tokens'
+import { alpha, HUE_PALETTES, SEMANTIC_TOKENS, TILE_THEMES, type Hue, type Status, type TileTone, glass } from '@/lib/tokens'
 
 export interface SocialHubPlatformItem {
   id: string
@@ -120,7 +120,7 @@ export function SocialHubBannerCard({
   }, [platforms, activeCategory])
 
   const surfaceBg = theme.dark
-    ? 'rgba(255,255,255,0.09)'
+    ? alpha(theme.ink, 9)
     : theme.id === 'white'
       ? 'var(--glaze-n25)'
       : glass(0.72)
@@ -135,7 +135,7 @@ export function SocialHubBannerCard({
   }
 
   const handleShare = () => {
-    const url = profileUrl ?? `https://glaze.bio/${handle.replace(/^@/, '')}`
+    const url = profileUrl ?? `https://example.com/${handle.replace(/^@/, '')}`
     navigator.clipboard?.writeText(url).catch(() => {})
     setCopied(true)
     onShare?.(url)
@@ -146,7 +146,7 @@ export function SocialHubBannerCard({
     <Tile size="f" tone={tone} className="gap-5">
       <div className="flex flex-col justify-between gap-4 lg:flex-row lg:items-center">
         <div className="flex min-w-0 items-start gap-4">
-          <Avatar src={avatarSrc} alt={name} fallback={initials} hue={avatarHue} size="lg" />
+          <Avatar hue={avatarHue} size="lg"><AvatarImage src={avatarSrc} alt={name} /><AvatarFallback>{initials}</AvatarFallback></Avatar>
           <div className="flex min-w-0 flex-col gap-1.5">
             <div className="flex flex-wrap items-center gap-2">
               <span className="font-glaze-display text-[22px] leading-tight font-extrabold">{name}</span>
@@ -154,13 +154,13 @@ export function SocialHubBannerCard({
                 <SealCheck
                   size={18}
                   weight="fill"
-                  style={{ color: theme.dark ? '#FFFFFF' : HUE_PALETTES.sky[500] }}
+                  style={{ color: theme.dark ? theme.ink : HUE_PALETTES.sky[500] }}
                 />
               )}
               <span className="font-glaze-mono text-[12.5px]" style={{ color: theme.soft }}>
                 {handle}
               </span>
-              <StatusPill status={status} label={statusLabel} size="sm" />
+              <StatusPill status={status} size="sm">{statusLabel}</StatusPill>
             </div>
 
             <p className="m-0 max-w-2xl text-[13.5px] leading-relaxed" style={{ color: theme.soft }}>
@@ -205,8 +205,8 @@ export function SocialHubBannerCard({
               <span
                 className="rounded-full px-2 py-0.5 font-glaze-mono text-[10.5px] font-bold"
                 style={{
-                  backgroundColor: theme.dark ? 'rgba(255,255,255,0.16)' : SEMANTIC_TOKENS.normal.pillBg,
-                  color: theme.dark ? '#FFFFFF' : SEMANTIC_TOKENS.normal.ink,
+                  backgroundColor: theme.dark ? alpha(theme.ink, 16) : SEMANTIC_TOKENS.normal.pillBg,
+                  color: theme.dark ? theme.ink : SEMANTIC_TOKENS.normal.ink,
                 }}
               >
                 {audienceDelta}
@@ -297,8 +297,8 @@ export function SocialHubBannerCard({
               }}
               className="group flex min-w-0 cursor-pointer flex-col justify-between gap-3 rounded-overlay p-4 text-left transition-colors hover:brightness-[0.97] glaze-focus"
               style={{
-                backgroundColor: theme.dark ? 'rgba(255,255,255,0.08)' : palette[50],
-                color: theme.dark ? '#FFFFFF' : palette[900],
+                backgroundColor: theme.dark ? alpha(theme.ink, 8) : palette[50],
+                color: theme.dark ? theme.ink : palette[900],
               }}
             >
               <div className="flex items-start justify-between gap-2">
@@ -308,7 +308,7 @@ export function SocialHubBannerCard({
                     <div className="truncate text-[14px] font-bold">{displayName}</div>
                     <div
                       className="truncate font-glaze-mono text-[11px]"
-                      style={{ color: theme.dark ? 'rgba(255,255,255,0.68)' : palette[700] }}
+                      style={{ color: theme.dark ? alpha(theme.ink, 68) : palette[700] }}
                     >
                       {item.handle}
                     </div>
@@ -326,14 +326,14 @@ export function SocialHubBannerCard({
                   style={{
                     backgroundColor: isFollowed
                       ? theme.dark
-                        ? 'rgba(255,255,255,0.18)'
+                        ? alpha(theme.ink, 18)
                         : glass(0.85)
                       : theme.dark
-                        ? '#FFFFFF'
+                        ? theme.ink
                         : palette[900],
                     color: isFollowed
                       ? theme.dark
-                        ? '#FFFFFF'
+                        ? theme.ink
                         : palette[900]
                       : theme.onInk,
                   }}
@@ -351,7 +351,7 @@ export function SocialHubBannerCard({
                   {item.delta && (
                     <span
                       className="font-glaze-mono text-[11px] font-bold"
-                      style={{ color: theme.dark ? 'rgba(255,255,255,0.82)' : SEMANTIC_TOKENS.normal.ink }}
+                      style={{ color: theme.dark ? alpha(theme.ink, 82) : SEMANTIC_TOKENS.normal.ink }}
                     >
                       {item.delta}
                     </span>
@@ -362,8 +362,8 @@ export function SocialHubBannerCard({
                   <span
                     className="inline-flex shrink-0 items-center gap-1.5 rounded-full px-2.5 py-0.5 text-[10.5px] font-semibold"
                     style={{
-                      backgroundColor: theme.dark ? 'rgba(255,255,255,0.14)' : glass(0.82),
-                      color: theme.dark ? '#FFFFFF' : (statusObj?.ink ?? palette[700]),
+                      backgroundColor: theme.dark ? alpha(theme.ink, 14) : glass(0.82),
+                      color: theme.dark ? theme.ink : (statusObj?.ink ?? palette[700]),
                     }}
                   >
                     <StatusDot

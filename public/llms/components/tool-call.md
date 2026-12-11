@@ -18,53 +18,53 @@ npx shadcn@latest add @glaze/tool-call
 
 ### ToolCall
 
-| Prop | Type | Default | Description |
-| --- | --- | --- | --- |
-| `defaultOpen?` | `boolean` | `false` | — |
-| `open?` | `boolean` | — | — |
-| `onOpenChange?` | `(open: boolean) => void` | — | — |
-| `className?` | `string` | — | — |
-| `children` | `React.ReactNode` | — | — |
+Extends: `React.ComponentProps<typeof BaseCollapsible.Root>`
+
+Inherits standard Base UI / HTML element props.
 
 ### ToolCallHeader
 
+Extends: `Omit<React.ComponentProps<typeof BaseCollapsible.Trigger>, 'name' | 'title'>`
+
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
-| `name` | `string` | — | Tool function name, e.g. `query_metrics` |
-| `title?` | `string` | — | Optional friendly Chinese title |
+| `name` | `string` | — | 工具函数名，如 `query_metrics` |
+| `title?` | `string` | — | 工具的中文名 |
 | `state` | `ToolCallState` | — | — |
 | `duration?` | `string` | — | — |
 | `icon?` | `React.ReactNode` | — | — |
-| `className?` | `string` | — | — |
 
 ### ToolCallContent
 
-Extends: `React.HTMLAttributes<HTMLDivElement>`
+Extends: `React.ComponentProps<typeof BaseCollapsible.Panel>`
 
 Inherits standard Base UI / HTML element props.
 
 ### ToolCallInput
 
+Extends: `Omit<React.ComponentProps<'div'>, 'children'>`
+
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
 | `input` | `unknown` | — | — |
-| `label?` | `string` | `'调用参数'` | — |
-| `className?` | `string` | — | — |
+| `label?` | `React.ReactNode` | `'调用参数'` | — |
 
 ### ToolCallOutput
+
+Extends: `Omit<React.ComponentProps<'div'>, 'children'>`
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
 | `output?` | `unknown` | — | — |
 | `errorText?` | `string` | — | — |
-| `label?` | `string` | `'返回结果'` | — |
-| `className?` | `string` | — | — |
+| `label?` | `React.ReactNode` | `'返回结果'` | — |
 
 ### Data Attributes (Base UI State)
 
 | Attribute | Description |
 | --- | --- |
 | `data-panel-open` | 工具入参/输出详情已展开 |
+| `data-tool-state` | 调用状态（input-streaming | input-available | approval-requested | output-available | output-error） |
 
 ### CSS Variables
 
@@ -88,6 +88,8 @@ export type ToolCallState =
   | 'output-available'
   | 'output-error'
 
+export interface ToolCallProps extends React.ComponentProps<typeof BaseCollapsible.Root> {}
+
 const TOOL_STATE_MAP: Record<ToolCallState, { status: Status; label: string }> = {
   'input-streaming': { status: 'info', label: '生成参数' },
   'input-available': { status: 'info', label: '执行中' },
@@ -96,42 +98,28 @@ const TOOL_STATE_MAP: Record<ToolCallState, { status: Status; label: string }> =
   'output-error': { status: 'error', label: '执行失败' },
 }
 
-export interface ToolCallProps {
-  defaultOpen?: boolean
-  open?: boolean
-  onOpenChange?: (open: boolean) => void
-  className?: string
-  children: React.ReactNode
-}
+const PANEL_MOTION =
+  'h-(--collapsible-panel-height) overflow-hidden transition-[height,opacity,margin] duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] data-ending-style:mt-0 data-ending-style:h-0 data-ending-style:opacity-0 data-starting-style:mt-0 data-starting-style:h-0 data-starting-style:opacity-0'
 
-export function ToolCall({
-  defaultOpen = false,
-  open,
-  onOpenChange,
-  className,
-  children,
-}: ToolCallProps) {
+export function ToolCall({ className, ...props }: ToolCallProps) {
   return (
     <BaseCollapsible.Root
-      defaultOpen={defaultOpen}
-      open={open}
-      onOpenChange={onOpenChange}
+      data-slot="tool-call"
       className={cn('w-full rounded-inner bg-glaze-n25 px-4 py-3', className)}
-    >
-      {children}
-    </BaseCollapsible.Root>
+      {...props}
+    />
   )
 }
 
-export interface ToolCallHeaderProps {
-  /** Tool function name, e.g. `query_metrics` */
+export interface ToolCallHeaderProps
+  extends Omit<React.ComponentProps<typeof BaseCollapsible.Trigger>, 'name' | 'title'> {
+  /** 工具函数名，如 `query_metrics` */
   name: string
-  /** Optional friendly Chinese title */
+  /** 工具的中文名 */
   title?: string
   state: ToolCallState
   duration?: string
   icon?: React.ReactNode
-  className?: string
 }
 
 export function ToolCallHeader({
@@ -141,14 +129,18 @@ export function ToolCallHeader({
   duration,
   icon,
   className,
+  ...props
 }: ToolCallHeaderProps) {
   const mapped = TOOL_STATE_MAP[state]
   return (
     <BaseCollapsible.Trigger
+      data-slot="tool-call-header"
+      data-tool-state={state}
       className={cn(
         'group flex w-full cursor-pointer items-center justify-between gap-2 text-left outline-none',
         className,
       )}
+      {...props}
     >
       <div className="flex min-w-0 items-center gap-2">
         <span className="inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-[8px] bg-glaze-n0 text-glaze-sky-900">
@@ -165,7 +157,7 @@ export function ToolCallHeader({
         {duration && (
           <span className="font-glaze-mono text-[11px] text-glaze-n500">{duration}</span>
         )}
-        <StatusPill status={mapped.status} label={mapped.label} size="sm" />
+        <StatusPill status={mapped.status} size="sm">{mapped.label}</StatusPill>
         <CaretDown
           size={14}
           weight="bold"
@@ -176,43 +168,45 @@ export function ToolCallHeader({
   )
 }
 
-export interface ToolCallContentProps extends React.HTMLAttributes<HTMLDivElement> {}
-
-export function ToolCallContent({ className, children, ...props }: ToolCallContentProps) {
+export function ToolCallContent({
+  className,
+  ...props
+}: React.ComponentProps<typeof BaseCollapsible.Panel>) {
   return (
-    <BaseCollapsible.Panel className="h-(--collapsible-panel-height) overflow-hidden transition-[height,opacity] duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] data-ending-style:h-0 data-ending-style:opacity-0 data-starting-style:h-0 data-starting-style:opacity-0">
-      <div className={cn('mt-3 flex flex-col gap-2.5', className)} {...props}>
-        {children}
-      </div>
-    </BaseCollapsible.Panel>
+    <BaseCollapsible.Panel
+      data-slot="tool-call-content"
+      className={cn(PANEL_MOTION, 'mt-3 flex flex-col gap-2.5', className)}
+      {...props}
+    />
   )
 }
 
-export interface ToolCallInputProps {
-  input: unknown
-  label?: string
-  className?: string
+function formatPayload(value: unknown) {
+  return typeof value === 'string' ? value : JSON.stringify(value, null, 2)
 }
 
-export function ToolCallInput({ input, label = '调用参数', className }: ToolCallInputProps) {
-  const formatted = typeof input === 'string' ? input : JSON.stringify(input, null, 2)
+export interface ToolCallInputProps extends Omit<React.ComponentProps<'div'>, 'children'> {
+  input: unknown
+  label?: React.ReactNode
+}
+
+export function ToolCallInput({ input, label = '调用参数', className, ...props }: ToolCallInputProps) {
   return (
-    <div className={cn('flex flex-col gap-1', className)}>
+    <div data-slot="tool-call-input" className={cn('flex flex-col gap-1', className)} {...props}>
       <span className="text-[11px] font-bold tracking-[0.04em] text-glaze-n500 uppercase">
         {label}
       </span>
       <pre className="m-0 overflow-x-auto rounded-item bg-glaze-n0 p-3 font-glaze-mono text-[12px] leading-relaxed text-glaze-n900">
-        <code>{formatted}</code>
+        <code>{formatPayload(input)}</code>
       </pre>
     </div>
   )
 }
 
-export interface ToolCallOutputProps {
+export interface ToolCallOutputProps extends Omit<React.ComponentProps<'div'>, 'children'> {
   output?: unknown
   errorText?: string
-  label?: string
-  className?: string
+  label?: React.ReactNode
 }
 
 export function ToolCallOutput({
@@ -220,14 +214,18 @@ export function ToolCallOutput({
   errorText,
   label = '返回结果',
   className,
+  ...props
 }: ToolCallOutputProps) {
   if (!output && !errorText) return null
-  const formatted =
-    errorText ?? (typeof output === 'string' ? output : JSON.stringify(output, null, 2))
   const isError = Boolean(errorText)
 
   return (
-    <div className={cn('flex flex-col gap-1', className)}>
+    <div
+      data-slot="tool-call-output"
+      data-error={isError ? '' : undefined}
+      className={cn('flex flex-col gap-1', className)}
+      {...props}
+    >
       <span
         className={cn(
           'text-[11px] font-bold tracking-[0.04em] uppercase',
@@ -242,7 +240,7 @@ export function ToolCallOutput({
           isError ? 'bg-glaze-coral-50 text-glaze-coral-700' : 'bg-glaze-n0 text-glaze-n900',
         )}
       >
-        <code>{formatted}</code>
+        <code>{errorText ?? formatPayload(output)}</code>
       </pre>
     </div>
   )

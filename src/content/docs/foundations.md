@@ -26,7 +26,8 @@ import { DURATION, EASE_STANDARD, PRESS_CLASS } from '@/lib/motion'
 | 主按钮、Tooltip、选中态 | `bg-glaze-inverse` + `text-glaze-on-inverse` |
 | 轨道与上面的滑块 | `bg-glaze-track` + `bg-glaze-raised` |
 | 遮罩 | `bg-glaze-scrim` |
-| 始终深色的区域（深色卡片、代码块） | 容器加 `glaze-on-dark` |
+| `500` 色填充上的字、开关滑块 | `text-glaze-on-accent`（两种模式都是白色） |
+| 始终深色的区域（深色卡片、代码块） | 容器加 `glaze-on-dark`，里面的白字写 `text-glaze-n0` |
 | 柔彩卡片上的半透明白层 | `glass(0.6)` 或 `glaze-glass-60` |
 | 只让某一块固定浅色或深色 | 容器加 `.light` / `.dark` |
 

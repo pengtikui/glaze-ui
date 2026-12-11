@@ -10,7 +10,7 @@ import {
   useForm,
 } from '@/components/ui/form'
 import { Input } from '@/components/ui/input'
-import { Select } from '@/components/ui/select'
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select'
 import { StatusPill } from '@/components/ui/status-pill'
 import { Textarea } from '@/components/ui/textarea'
 import { Tile } from '@/components/ui/tile'
@@ -29,6 +29,12 @@ export interface QuickFormCardProps {
   tone?: TileTone
   onSubmitValues?: (values: QuickFormValues) => void
 }
+
+const CATEGORY_OPTIONS = [
+  { value: 'incident', label: '线上告警' },
+  { value: 'feature', label: '需求变更' },
+  { value: 'access', label: '权限申请' },
+]
 
 export function QuickFormCard({
   title = '提交工单',
@@ -64,7 +70,7 @@ export function QuickFormCard({
             </div>
           )}
         </div>
-        {submittedTitle && <StatusPill status="normal" label="已提交" size="sm" />}
+        {submittedTitle && <StatusPill status="normal" size="sm">已提交</StatusPill>}
       </div>
 
       <Form form={form} className="flex flex-1 flex-col justify-between gap-3">
@@ -82,7 +88,7 @@ export function QuickFormCard({
                   <FormLabel required>标题</FormLabel>
                   <FormControl>
                     <Input
-                      inputSize="sm"
+                      size="sm"
                       value={field.state.value}
                       onBlur={field.handleBlur}
                       onChange={(e) => field.handleChange(e.target.value)}
@@ -98,18 +104,24 @@ export function QuickFormCard({
               {(field) => (
                 <FormItem field={field}>
                   <FormLabel>分类</FormLabel>
-                  <FormControl>
-                    <Select
-                      size="sm"
-                      value={field.state.value}
-                      onValueChange={(v) => field.handleChange(v ?? 'incident')}
-                      options={[
-                        { value: 'incident', label: '线上告警' },
-                        { value: 'feature', label: '需求变更' },
-                        { value: 'access', label: '权限申请' },
-                      ]}
-                    />
-                  </FormControl>
+                  <Select
+                    items={CATEGORY_OPTIONS}
+                    value={field.state.value}
+                    onValueChange={(v) => field.handleChange(v ?? 'incident')}
+                  >
+                    <FormControl>
+                      <SelectTrigger size="sm">
+                        <SelectValue placeholder="请选择" />
+                      </SelectTrigger>
+                    </FormControl>
+                    <SelectContent>
+                      {CATEGORY_OPTIONS.map((o) => (
+                        <SelectItem key={o.value} value={o.value}>
+                          {o.label}
+                        </SelectItem>
+                      ))}
+                    </SelectContent>
+                  </Select>
                 </FormItem>
               )}
             </form.Field>

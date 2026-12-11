@@ -14,50 +14,54 @@ import { HUE_PALETTES, SEMANTIC_TOKENS, type Hue } from '@/lib/tokens'
 
 export type ChainStepStatus = 'complete' | 'active' | 'pending' | 'error'
 
-export interface ChainOfThoughtProps {
-  defaultOpen?: boolean
-  open?: boolean
-  onOpenChange?: (open: boolean) => void
-  className?: string
-  children: React.ReactNode
+export interface ChainOfThoughtProps extends React.ComponentProps<typeof BaseCollapsible.Root> {}
+
+const PANEL_MOTION =
+  'h-(--collapsible-panel-height) overflow-hidden transition-[height,opacity,margin] duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] data-ending-style:mt-0 data-ending-style:h-0 data-ending-style:opacity-0 data-starting-style:mt-0 data-starting-style:h-0 data-starting-style:opacity-0'
+
+const SEARCH_RESULT_HUE: Record<Hue, string> = {
+  sky: 'bg-glaze-sky-100 text-glaze-sky-700',
+  mint: 'bg-glaze-mint-100 text-glaze-mint-700',
+  peach: 'bg-glaze-peach-100 text-glaze-peach-700',
+  lilac: 'bg-glaze-lilac-100 text-glaze-lilac-700',
+  rose: 'bg-glaze-rose-100 text-glaze-rose-700',
+  lemon: 'bg-glaze-lemon-100 text-glaze-lemon-700',
+  aqua: 'bg-glaze-aqua-100 text-glaze-aqua-700',
+  periwinkle: 'bg-glaze-periwinkle-100 text-glaze-periwinkle-700',
+  coral: 'bg-glaze-coral-100 text-glaze-coral-700',
 }
 
-export function ChainOfThought({
-  defaultOpen = true,
-  open,
-  onOpenChange,
-  className,
-  children,
-}: ChainOfThoughtProps) {
+export function ChainOfThought({ defaultOpen = true, className, ...props }: ChainOfThoughtProps) {
   return (
     <BaseCollapsible.Root
+      data-slot="chain-of-thought"
       defaultOpen={defaultOpen}
-      open={open}
-      onOpenChange={onOpenChange}
       className={cn('w-full rounded-inner bg-glaze-n25 px-4 py-3', className)}
-    >
-      {children}
-    </BaseCollapsible.Root>
+      {...props}
+    />
   )
 }
 
-export interface ChainOfThoughtHeaderProps {
-  children?: React.ReactNode
+export interface ChainOfThoughtHeaderProps
+  extends React.ComponentProps<typeof BaseCollapsible.Trigger> {
+  /** 标题右侧的标签，如步骤数 */
   badge?: React.ReactNode
-  className?: string
 }
 
 export function ChainOfThoughtHeader({
   children = '思考步骤',
   badge,
   className,
+  ...props
 }: ChainOfThoughtHeaderProps) {
   return (
     <BaseCollapsible.Trigger
+      data-slot="chain-of-thought-header"
       className={cn(
         'group flex w-full cursor-pointer items-center justify-between gap-2 text-left outline-none',
         className,
       )}
+      {...props}
     >
       <div className="flex min-w-0 items-center gap-2">
         <span className="inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-glaze-periwinkle-100 text-glaze-periwinkle-700">
@@ -75,23 +79,20 @@ export function ChainOfThoughtHeader({
   )
 }
 
-export interface ChainOfThoughtContentProps extends React.HTMLAttributes<HTMLDivElement> {}
-
 export function ChainOfThoughtContent({
   className,
-  children,
   ...props
-}: ChainOfThoughtContentProps) {
+}: React.ComponentProps<typeof BaseCollapsible.Panel>) {
   return (
-    <BaseCollapsible.Panel className="h-(--collapsible-panel-height) overflow-hidden transition-[height,opacity] duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] data-ending-style:h-0 data-ending-style:opacity-0 data-starting-style:h-0 data-starting-style:opacity-0">
-      <div className={cn('mt-3 flex flex-col gap-3', className)} {...props}>
-        {children}
-      </div>
-    </BaseCollapsible.Panel>
+    <BaseCollapsible.Panel
+      data-slot="chain-of-thought-content"
+      className={cn(PANEL_MOTION, 'mt-3 flex flex-col gap-3', className)}
+      {...props}
+    />
   )
 }
 
-export interface ChainOfThoughtStepProps extends React.HTMLAttributes<HTMLDivElement> {
+export interface ChainOfThoughtStepProps extends React.ComponentProps<'div'> {
   label: React.ReactNode
   description?: React.ReactNode
   status?: ChainStepStatus
@@ -128,6 +129,7 @@ export function ChainOfThoughtStep({
 
   return (
     <div
+      data-slot="chain-of-thought-step"
       data-status={status}
       className={cn(
         'relative flex gap-2.5 pl-0.5',
@@ -168,17 +170,17 @@ export function ChainOfThoughtStep({
   )
 }
 
-export interface ChainOfThoughtSearchResultsProps extends React.HTMLAttributes<HTMLDivElement> {}
-
-export function ChainOfThoughtSearchResults({
-  className,
-  ...props
-}: ChainOfThoughtSearchResultsProps) {
-  return <div className={cn('flex flex-wrap items-center gap-1.5', className)} {...props} />
+export function ChainOfThoughtSearchResults({ className, ...props }: React.ComponentProps<'div'>) {
+  return (
+    <div
+      data-slot="chain-of-thought-search-results"
+      className={cn('flex flex-wrap items-center gap-1.5', className)}
+      {...props}
+    />
+  )
 }
 
-export interface ChainOfThoughtSearchResultProps
-  extends React.AnchorHTMLAttributes<HTMLAnchorElement> {
+export interface ChainOfThoughtSearchResultProps extends React.ComponentProps<'a'> {
   hue?: Hue
 }
 
@@ -188,16 +190,16 @@ export function ChainOfThoughtSearchResult({
   children,
   ...props
 }: ChainOfThoughtSearchResultProps) {
-  const palette = HUE_PALETTES[hue]
   return (
     <a
+      data-slot="chain-of-thought-search-result"
       target="_blank"
       rel="noopener noreferrer"
       className={cn(
         'inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 text-[11.5px] font-semibold no-underline transition-opacity hover:opacity-80',
+        SEARCH_RESULT_HUE[hue],
         className,
       )}
-      style={{ backgroundColor: palette[100], color: palette[700] }}
       {...props}
     >
       <Globe size={11} weight="bold" />

@@ -30,9 +30,7 @@ export function ProgressCard({
       <span className="flex flex-col gap-2">
         <Progress
           value={percent}
-          trackColor={theme.track}
-          barColor={theme.accent}
-          height="md"
+          size="md"
         />
         <span className="text-[13px]" style={{ color: theme.soft }}>
           {description}

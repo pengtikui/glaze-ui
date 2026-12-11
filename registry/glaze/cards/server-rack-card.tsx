@@ -1,8 +1,9 @@
+import { cn } from 'cn'
 import { Progress } from '@/components/ui/progress'
 import { StatusDot } from '@/components/ui/status-dot'
 import { StatusPill } from '@/components/ui/status-pill'
 import { Tile } from '@/components/ui/tile'
-import { TILE_THEMES, type Status, type TileTone } from '@/lib/tokens'
+import { alpha, TILE_THEMES, type Status, type TileTone } from '@/lib/tokens'
 
 export function ServerRackCard({
   rackName,
@@ -23,7 +24,7 @@ export function ServerRackCard({
             {blades.length} 个刀片
           </div>
         </div>
-        <StatusPill status="normal" label="集群在线" size="sm" />
+        <StatusPill status="normal" size="sm">集群在线</StatusPill>
       </div>
       <div className="flex flex-1 flex-col justify-between gap-2.5">
         {blades.map((b) => (
@@ -31,7 +32,7 @@ export function ServerRackCard({
             key={b.id}
             className="flex items-center gap-3 rounded-control px-3.5 py-2.5"
             style={{
-              backgroundColor: theme.dark ? 'rgba(255,255,255,0.08)' : 'var(--glaze-n25)',
+              backgroundColor: theme.dark ? alpha(theme.ink, 8) : 'var(--glaze-n25)',
             }}
           >
             <StatusDot status={b.status} mode={b.status === 'normal' ? 'ripple' : 'blink'} />
@@ -42,8 +43,12 @@ export function ServerRackCard({
             <div className="min-w-0 flex-1">
               <Progress
                 value={b.load}
-                barColor={b.load > 80 ? 'var(--glaze-coral-500)' : 'var(--glaze-aqua-300)'}
-                trackColor={theme.dark ? 'rgba(255,255,255,0.14)' : 'var(--glaze-n100)'}
+                className={cn(
+                  b.load > 80
+                    ? '**:data-[slot=progress-indicator]:bg-glaze-coral-500'
+                    : '**:data-[slot=progress-indicator]:bg-glaze-aqua-300',
+                  !theme.dark && '*:data-[slot=progress-track]:bg-glaze-n100',
+                )}
               />
             </div>
             <span className="w-10 shrink-0 text-right font-glaze-mono text-[12px] whitespace-nowrap">{b.temp}</span>

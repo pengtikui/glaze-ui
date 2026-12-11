@@ -2,7 +2,7 @@ import * as React from 'react'
 import { Minus, Plus } from '@phosphor-icons/react'
 import { Tile } from '@/components/ui/tile'
 import { PRESS_CLASS } from '@/lib/motion'
-import { TILE_THEMES, type TileTone, glass } from '@/lib/tokens'
+import { alpha, TILE_THEMES, type TileTone, glass } from '@/lib/tokens'
 
 export function TemperatureCard({
   room,
@@ -19,7 +19,7 @@ export function TemperatureCard({
   const theme = TILE_THEMES[tone]
   const btnStyle: React.CSSProperties = {
     backgroundColor: theme.dark
-      ? 'rgba(255,255,255,0.16)'
+      ? alpha(theme.ink, 16)
       : theme.id === 'white'
         ? 'var(--glaze-n50)'
         : glass(0.8),

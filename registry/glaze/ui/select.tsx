@@ -10,147 +10,177 @@ import {
   POPUP_TRANSITION_CLASS,
 } from '@/lib/motion'
 
-export interface SelectOption {
-  value: string
-  label: string
-  description?: string
-  group?: string
-  disabled?: boolean
-}
-
-export interface SelectProps {
-  options: SelectOption[]
-  value?: string
-  defaultValue?: string
-  onValueChange?: (value: string) => void
-  placeholder?: string
-  disabled?: boolean
+export interface SelectTriggerProps extends React.ComponentProps<typeof BaseSelect.Trigger> {
+  /** 高度：sm 36px，md 44px */
   size?: 'sm' | 'md'
+  /** 底色：soft 放在白卡上，white 放在页面背景上 */
   surface?: 'soft' | 'white'
-  className?: string
 }
 
-export function Select({
-  options,
-  value,
-  defaultValue,
-  onValueChange,
-  placeholder = '请选择',
-  disabled = false,
+/** 下拉选择的根部件，不渲染 DOM。传 `items` 后 SelectValue 会自动显示选中项的文字。 */
+export const Select = BaseSelect.Root
+
+export function SelectTrigger({
   size = 'md',
   surface = 'soft',
   className,
-}: SelectProps) {
-  const hasGroups = options.some((o) => o.group)
-  const grouped = React.useMemo(() => {
-    if (!hasGroups) return null
-    const map = new Map<string, SelectOption[]>()
-    for (const opt of options) {
-      const key = opt.group ?? '其他'
-      if (!map.has(key)) map.set(key, [])
-      map.get(key)!.push(opt)
-    }
-    return Array.from(map.entries())
-  }, [options, hasGroups])
-
-  const labelByValue = React.useMemo(() => {
-    const m = new Map<string, string>()
-    for (const o of options) m.set(o.value, o.label)
-    return m
-  }, [options])
-
+  children,
+  ...props
+}: SelectTriggerProps) {
   return (
-    <BaseSelect.Root
-      value={value}
-      defaultValue={defaultValue}
-      disabled={disabled}
-      onValueChange={(v) => {
-        if (v !== null && onValueChange) onValueChange(v)
-      }}
+    <BaseSelect.Trigger
+      data-slot="select-trigger"
+      data-size={size}
+      className={cn(
+        'inline-flex w-full cursor-pointer items-center justify-between gap-2 px-4 text-glaze-n900',
+        PILL_CONTROL,
+        surface === 'white' ? CONTROL_WHITE : CONTROL_SOFT,
+        size === 'sm' ? 'h-9 text-[13px]' : 'h-11 text-[14px]',
+        'data-disabled:cursor-not-allowed data-disabled:opacity-45',
+        'data-invalid:ring-2 data-invalid:ring-inset data-invalid:ring-glaze-coral-500',
+        className,
+      )}
+      {...props}
     >
-      <BaseSelect.Trigger
-        className={cn(
-          'inline-flex w-full cursor-pointer items-center justify-between gap-2 px-4 text-glaze-n900',
-          PILL_CONTROL,
-          surface === 'white' ? CONTROL_WHITE : CONTROL_SOFT,
-          size === 'sm' ? 'h-9 text-[13px]' : 'h-11 text-[14px]',
-          'data-disabled:cursor-not-allowed data-disabled:opacity-45',
-          className,
-        )}
-      >
-        <BaseSelect.Value className="truncate font-medium">
-          {(val) =>
-            val ? (
-              labelByValue.get(val) ?? val
-            ) : (
-              <span className="text-glaze-n500">{placeholder}</span>
-            )
-          }
-        </BaseSelect.Value>
-        <BaseSelect.Icon className="shrink-0 text-glaze-n500">
-          <CaretUpDown size={15} weight="bold" />
-        </BaseSelect.Icon>
-      </BaseSelect.Trigger>
-
-      <BaseSelect.Portal>
-        <BaseSelect.Positioner sideOffset={8} alignItemWithTrigger={false} className="z-50">
-          <BaseSelect.Popup
-            className={cn(
-              POPUP_SURFACE,
-              POPUP_TRANSITION_CLASS,
-              'min-w-(--anchor-width) overflow-hidden p-1.5',
-            )}
-          >
-            <BaseSelect.List className="max-h-70 overflow-y-auto">
-              {grouped
-                ? grouped.map(([groupName, groupItems], idx) => (
-                    <React.Fragment key={groupName}>
-                      {idx > 0 && <div className="my-1 h-px bg-glaze-n150" />}
-                      <BaseSelect.Group>
-                        <BaseSelect.GroupLabel className="px-3 py-1.5 text-[11px] font-bold tracking-wide text-glaze-n500 uppercase">
-                          {groupName}
-                        </BaseSelect.GroupLabel>
-                        {groupItems.map((opt) => (
-                          <SelectOptionItem key={opt.value} option={opt} />
-                        ))}
-                      </BaseSelect.Group>
-                    </React.Fragment>
-                  ))
-                : options.map((opt) => (
-                    <SelectOptionItem key={opt.value} option={opt} />
-                  ))}
-            </BaseSelect.List>
-          </BaseSelect.Popup>
-        </BaseSelect.Positioner>
-      </BaseSelect.Portal>
-    </BaseSelect.Root>
+      {children}
+      <BaseSelect.Icon data-slot="select-icon" className="shrink-0 text-glaze-n500">
+        <CaretUpDown size={15} weight="bold" />
+      </BaseSelect.Icon>
+    </BaseSelect.Trigger>
   )
 }
 
-function SelectOptionItem({ option }: { option: SelectOption }) {
+export function SelectValue({
+  className,
+  ...props
+}: React.ComponentProps<typeof BaseSelect.Value>) {
+  return (
+    <BaseSelect.Value
+      data-slot="select-value"
+      className={cn('truncate font-medium data-placeholder:text-glaze-n500', className)}
+      {...props}
+    />
+  )
+}
+
+export interface SelectContentProps
+  extends React.ComponentProps<typeof BaseSelect.Popup>,
+    Pick<
+      React.ComponentProps<typeof BaseSelect.Positioner>,
+      'side' | 'sideOffset' | 'align' | 'alignOffset' | 'alignItemWithTrigger'
+    > {}
+
+/** 下拉面板。`className` 落在面板上；列表高度用 `[&_[data-slot=select-list]]:max-h-96` 之类覆盖。 */
+export function SelectContent({
+  side,
+  sideOffset = 8,
+  align,
+  alignOffset,
+  alignItemWithTrigger = false,
+  className,
+  children,
+  ...props
+}: SelectContentProps) {
+  return (
+    <BaseSelect.Portal>
+      <BaseSelect.Positioner
+        side={side}
+        sideOffset={sideOffset}
+        align={align}
+        alignOffset={alignOffset}
+        alignItemWithTrigger={alignItemWithTrigger}
+        className="z-50"
+      >
+        <BaseSelect.Popup
+          data-slot="select-content"
+          className={cn(
+            POPUP_SURFACE,
+            POPUP_TRANSITION_CLASS,
+            'min-w-(--anchor-width) overflow-hidden p-1.5',
+            className,
+          )}
+          {...props}
+        >
+          <BaseSelect.List data-slot="select-list" className="max-h-70 overflow-y-auto">
+            {children}
+          </BaseSelect.List>
+        </BaseSelect.Popup>
+      </BaseSelect.Positioner>
+    </BaseSelect.Portal>
+  )
+}
+
+export interface SelectItemProps extends React.ComponentProps<typeof BaseSelect.Item> {
+  /** 选项文字下方的一行补充信息 */
+  description?: React.ReactNode
+}
+
+export function SelectItem({ className, children, description, ...props }: SelectItemProps) {
   return (
     <BaseSelect.Item
-      value={option.value}
-      disabled={option.disabled}
+      data-slot="select-item"
       className={cn(
         'flex cursor-pointer items-center justify-between gap-3 rounded-item px-3 py-2 text-[14px] text-glaze-n900 select-none outline-none',
         'transition-colors duration-150 ease-[cubic-bezier(0.2,0,0,1)]',
         'data-highlighted:bg-glaze-n50',
         'data-selected:bg-glaze-periwinkle-100/70 data-selected:font-semibold data-selected:text-glaze-periwinkle-900',
         'data-disabled:pointer-events-none data-disabled:opacity-40',
+        className,
       )}
+      {...props}
     >
       <div className="flex min-w-0 flex-col">
-        <BaseSelect.ItemText className="truncate">{option.label}</BaseSelect.ItemText>
-        {option.description && (
-          <span className="truncate text-[12px] font-normal text-glaze-n600">
-            {option.description}
+        <BaseSelect.ItemText data-slot="select-item-text" className="truncate">
+          {children}
+        </BaseSelect.ItemText>
+        {description != null && (
+          <span
+            data-slot="select-item-description"
+            className="truncate text-[12px] font-normal text-glaze-n600"
+          >
+            {description}
           </span>
         )}
       </div>
-      <BaseSelect.ItemIndicator className="shrink-0 text-glaze-periwinkle-700">
+      <BaseSelect.ItemIndicator
+        data-slot="select-item-indicator"
+        className="shrink-0 text-glaze-periwinkle-700"
+      >
         <Check size={15} weight="bold" />
       </BaseSelect.ItemIndicator>
     </BaseSelect.Item>
+  )
+}
+
+export function SelectGroup({ className, ...props }: React.ComponentProps<typeof BaseSelect.Group>) {
+  return <BaseSelect.Group data-slot="select-group" className={className} {...props} />
+}
+
+export function SelectLabel({
+  className,
+  ...props
+}: React.ComponentProps<typeof BaseSelect.GroupLabel>) {
+  return (
+    <BaseSelect.GroupLabel
+      data-slot="select-label"
+      className={cn(
+        'px-3 py-1.5 text-[11px] font-bold tracking-wide text-glaze-n500 uppercase',
+        className,
+      )}
+      {...props}
+    />
+  )
+}
+
+export function SelectSeparator({
+  className,
+  ...props
+}: React.ComponentProps<typeof BaseSelect.Separator>) {
+  return (
+    <BaseSelect.Separator
+      data-slot="select-separator"
+      className={cn('my-1 h-px bg-glaze-n150', className)}
+      {...props}
+    />
   )
 }

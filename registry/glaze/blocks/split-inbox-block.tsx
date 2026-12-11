@@ -1,10 +1,10 @@
 import * as React from 'react'
 import { Archive, MagnifyingGlass, PaperPlaneTilt, Star } from '@phosphor-icons/react'
 import { cn } from 'cn'
-import { Avatar } from '@/components/ui/avatar'
+import { Avatar, AvatarFallback } from '@/components/ui/avatar'
 import { Button } from '@/components/ui/button'
 import { HueTag } from '@/components/ui/hue-tag'
-import { Input } from '@/components/ui/input'
+import { InputGroup, InputGroupAddon, InputGroupInput } from '@/components/ui/input'
 import {
   ResizableHandle,
   ResizablePanel,
@@ -129,14 +129,16 @@ export function SplitInboxBlock() {
               />
             </div>
 
-            <Input
-              surface="white"
-              inputSize="sm"
-              value={query}
-              onChange={(e) => setQuery(e.target.value)}
-              placeholder="搜索发件人或主题…"
-              leadingIcon={<MagnifyingGlass size={14} />}
-            />
+            <InputGroup surface="white" size="sm">
+              <InputGroupAddon>
+                <MagnifyingGlass size={14} />
+              </InputGroupAddon>
+              <InputGroupInput
+                value={query}
+                onChange={(e) => setQuery(e.target.value)}
+                placeholder="搜索发件人或主题…"
+              />
+            </InputGroup>
 
             <ScrollArea className="min-h-0 flex-1 pr-1">
               <div className="flex flex-col gap-2">
@@ -159,7 +161,7 @@ export function SplitInboxBlock() {
                     >
                       <div className="flex items-center justify-between gap-2">
                         <div className="flex items-center gap-2">
-                          <Avatar fallback={t.initials} hue={t.hue} size="xs" />
+                          <Avatar hue={t.hue} size="xs"><AvatarFallback>{t.initials}</AvatarFallback></Avatar>
                           <span className="text-[13px] font-bold text-glaze-n900">{t.sender}</span>
                           {t.unread && <span className="h-2 w-2 rounded-full bg-glaze-sky-500" />}
                         </div>
@@ -185,7 +187,7 @@ export function SplitInboxBlock() {
               <div className="flex flex-col gap-3">
                 <div className="flex flex-wrap items-start justify-between gap-3">
                   <div className="flex items-center gap-3">
-                    <Avatar fallback={active.initials} hue={active.hue} size="md" />
+                    <Avatar hue={active.hue} size="md"><AvatarFallback>{active.initials}</AvatarFallback></Avatar>
                     <div>
                       <h3 className="m-0 font-glaze-display text-[17px] font-extrabold text-glaze-sky-900">
                         {active.subject}
@@ -238,7 +240,7 @@ export function SplitInboxBlock() {
                   className="bg-glaze-n0"
                 />
                 <div className="flex items-center justify-between">
-                  <StatusPill status="normal" label="草稿已保存" size="sm" />
+                  <StatusPill status="normal" size="sm">草稿已保存</StatusPill>
                   <Button
                     variant="primary"
                     size="sm"

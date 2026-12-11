@@ -1,12 +1,12 @@
 import * as React from 'react'
 import { ArrowUpRight, Check, MapPin, Plus, SealCheck, Sparkle } from '@phosphor-icons/react'
-import { Avatar } from '@/components/ui/avatar'
+import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar'
 import { ItemIcon } from '@/components/ui/item-icon'
 import { StatusPill } from '@/components/ui/status-pill'
 import { Tile } from '@/components/ui/tile'
 import { PRESS_CLASS } from '@/lib/motion'
 import { getSocialPlatform, SocialPlatformBadge, type SocialPlatformId } from '@/lib/social'
-import { HUE_PALETTES, TILE_THEMES, type Hue, type Status, type TileTone, glass } from '@/lib/tokens'
+import { alpha, HUE_PALETTES, TILE_THEMES, type Hue, type Status, type TileTone, glass } from '@/lib/tokens'
 
 export interface CreatorProfileGridTileItem {
   id: string
@@ -79,7 +79,7 @@ export function CreatorProfileGridCard({
   const theme = TILE_THEMES[tone]
 
   const softSurface = theme.dark
-    ? 'rgba(255,255,255,0.1)'
+    ? alpha(theme.ink, 10)
     : theme.id === 'white'
       ? 'var(--glaze-n25)'
       : glass(0.72)
@@ -95,7 +95,7 @@ export function CreatorProfileGridCard({
       <div className="flex flex-col gap-3">
         <div className="flex items-start justify-between gap-3">
           <div className="flex min-w-0 items-center gap-3.5">
-            <Avatar src={avatarSrc} alt={name} fallback={initials} hue={avatarHue} size="lg" />
+            <Avatar hue={avatarHue} size="lg"><AvatarImage src={avatarSrc} alt={name} /><AvatarFallback>{initials}</AvatarFallback></Avatar>
             <div className="min-w-0">
               <div className="flex items-center gap-1.5">
                 <span className="truncate font-glaze-display text-[20px] leading-tight font-extrabold">
@@ -106,7 +106,7 @@ export function CreatorProfileGridCard({
                     size={17}
                     weight="fill"
                     className="shrink-0"
-                    style={{ color: theme.dark ? '#FFFFFF' : HUE_PALETTES.sky[500] }}
+                    style={{ color: theme.dark ? theme.ink : HUE_PALETTES.sky[500] }}
                   />
                 )}
               </div>
@@ -123,7 +123,7 @@ export function CreatorProfileGridCard({
           </div>
 
           <div className="flex shrink-0 items-center gap-1.5">
-            <StatusPill status={status} label={statusLabel} size="sm" />
+            <StatusPill status={status} size="sm">{statusLabel}</StatusPill>
             <button
               type="button"
               onClick={handleFollow}
@@ -165,14 +165,14 @@ export function CreatorProfileGridCard({
               }}
               className="group relative flex min-w-0 cursor-pointer flex-col justify-between overflow-hidden rounded-overlay p-3.5 text-left transition-[transform,filter] duration-150 hover:brightness-[0.97] glaze-focus"
               style={{
-                backgroundColor: theme.dark ? 'rgba(255,255,255,0.1)' : palette[100],
-                color: theme.dark ? '#FFFFFF' : palette[900],
+                backgroundColor: theme.dark ? alpha(theme.ink, 10) : palette[100],
+                color: theme.dark ? theme.ink : palette[900],
               }}
             >
               <span
                 aria-hidden="true"
                 className="pointer-events-none absolute -right-2 -bottom-2 opacity-[0.07]"
-                style={{ color: theme.dark ? '#FFFFFF' : palette[900] }}
+                style={{ color: theme.dark ? theme.ink : palette[900] }}
               >
                 <WatermarkIcon size={58} weight="fill" />
               </span>
@@ -183,7 +183,7 @@ export function CreatorProfileGridCard({
                   size={14}
                   weight="bold"
                   className="shrink-0 transition-transform duration-150 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
-                  style={{ color: theme.dark ? 'rgba(255,255,255,0.75)' : palette[700] }}
+                  style={{ color: theme.dark ? alpha(theme.ink, 75) : palette[700] }}
                 />
               </div>
 
@@ -194,14 +194,14 @@ export function CreatorProfileGridCard({
                   </span>
                   <span
                     className="truncate text-[11px] font-bold"
-                    style={{ color: theme.dark ? 'rgba(255,255,255,0.8)' : palette[700] }}
+                    style={{ color: theme.dark ? alpha(theme.ink, 80) : palette[700] }}
                   >
                     {displayName}
                   </span>
                 </div>
                 <div
                   className="truncate font-glaze-mono text-[10.5px]"
-                  style={{ color: theme.dark ? 'rgba(255,255,255,0.68)' : palette[700] }}
+                  style={{ color: theme.dark ? alpha(theme.ink, 68) : palette[700] }}
                 >
                   {item.handle}
                 </div>
@@ -224,7 +224,7 @@ export function CreatorProfileGridCard({
           style={{ backgroundColor: softSurface }}
         >
           <div className="flex min-w-0 items-center gap-2.5">
-            <ItemIcon hue="peach" size="sm" radius="full">
+            <ItemIcon hue="peach" size="sm" className="rounded-full">
               <Sparkle size={14} weight="fill" />
             </ItemIcon>
             <div className="flex min-w-0 items-baseline gap-2">

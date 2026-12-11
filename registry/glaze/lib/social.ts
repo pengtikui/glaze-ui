@@ -17,7 +17,7 @@ import {
 } from '@phosphor-icons/react'
 import { cn } from 'cn'
 import { SIMPLE_ICONS, type SimpleIconSlug } from '@/lib/social-icons'
-import { HUE_PALETTES, type Hue } from '@/lib/tokens'
+import { HUE_PALETTES, alpha, glazeVar, type Hue } from '@/lib/tokens'
 
 export type SocialPlatformCategory = 'global' | 'china' | 'dev' | 'media' | 'creator'
 
@@ -149,12 +149,12 @@ export type SocialPlatformId =
 /** Compute relative luminance of a #RRGGBB hex string to pick legible dark/light foreground */
 function contrastInkForHex(hex: string): string {
   const clean = hex.replace('#', '')
-  if (clean.length !== 6) return '#FFFFFF'
+  if (clean.length !== 6) return glazeVar('on-accent')
   const r = parseInt(clean.slice(0, 2), 16) / 255
   const g = parseInt(clean.slice(2, 4), 16) / 255
   const b = parseInt(clean.slice(4, 6), 16) / 255
   const lum = 0.2126 * r + 0.7152 * g + 0.0722 * b
-  return lum > 0.66 ? '#1B1F27' : '#FFFFFF'
+  return lum > 0.66 ? glazeVar('ink') : glazeVar('on-accent')
 }
 
 /** Factory returning an icon component backed directly by an official saved Simple Icons SVG path */
@@ -386,7 +386,7 @@ export function SocialPlatformBadge({
 
   const style: React.CSSProperties =
     variant === 'glass'
-      ? { backgroundColor: 'rgba(255,255,255,0.16)', color: '#FFFFFF' }
+      ? { backgroundColor: alpha(glazeVar('on-accent'), 16), color: glazeVar('on-accent') }
       : variant === 'soft'
         ? { backgroundColor: HUE_PALETTES[meta.hue][100], color: HUE_PALETTES[meta.hue][700] }
         : { backgroundColor: meta.brandBg, color: meta.brandFg }

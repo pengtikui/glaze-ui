@@ -48,19 +48,19 @@ function ShotPreviewArt({ style = 'ui-grid', hue }: { style?: DesignShowcaseShot
         <span className="h-10 w-6 rounded-full" style={{ backgroundColor: p[300] }} />
         <span className="h-12 w-7 rounded-full" style={{ backgroundColor: p[500] }} />
         <span className="h-9 w-6 rounded-full" style={{ backgroundColor: p[700] }} />
-        <span className="h-7 w-5 rounded-full bg-white/80" />
+        <span className="h-7 w-5 rounded-full glaze-glass-80" />
       </div>
     )
   }
   if (style === 'mobile-app') {
     return (
       <div className="flex h-full w-full items-end justify-center gap-2 px-3 pt-3">
-        <div className="flex h-16 w-12 flex-col gap-1.5 rounded-t-[10px] bg-white/90 p-1.5">
+        <div className="flex h-16 w-12 flex-col gap-1.5 rounded-t-[10px] glaze-glass-90 p-1.5">
           <span className="h-2 w-6 rounded-full" style={{ backgroundColor: p[500] }} />
           <span className="h-4 w-full rounded-[4px]" style={{ backgroundColor: p[100] }} />
           <span className="h-2 w-8 rounded-full bg-glaze-n100" />
         </div>
-        <div className="flex h-12 w-10 flex-col gap-1 rounded-t-[10px] bg-white/70 p-1.5">
+        <div className="flex h-12 w-10 flex-col gap-1 rounded-t-[10px] glaze-glass-70 p-1.5">
           <span className="h-2 w-5 rounded-full" style={{ backgroundColor: p[300] }} />
           <span className="h-3 w-full rounded-[4px]" style={{ backgroundColor: p[100] }} />
         </div>
@@ -78,18 +78,18 @@ function ShotPreviewArt({ style = 'ui-grid', hue }: { style?: DesignShowcaseShot
         </span>
         <div className="flex flex-col gap-1">
           <span className="h-2 w-12 rounded-full" style={{ backgroundColor: p[500] }} />
-          <span className="h-1.5 w-9 rounded-full bg-white/85" />
-          <span className="h-1.5 w-11 rounded-full bg-white/60" />
+          <span className="h-1.5 w-9 rounded-full glaze-glass-85" />
+          <span className="h-1.5 w-11 rounded-full glaze-glass-60" />
         </div>
       </div>
     )
   }
   return (
     <div className="grid h-full w-full grid-cols-3 gap-1.5 p-3">
-      <span className="col-span-2 rounded-[8px] bg-white/85" />
+      <span className="col-span-2 rounded-[8px] glaze-glass-85" />
       <span className="rounded-[8px]" style={{ backgroundColor: p[300] }} />
       <span className="rounded-[8px]" style={{ backgroundColor: p[500] }} />
-      <span className="col-span-2 rounded-[8px] bg-white/65" />
+      <span className="col-span-2 rounded-[8px] glaze-glass-65" />
     </div>
   )
 }
@@ -111,7 +111,7 @@ export function SocialDesignShowcaseCard({
   const preset = getSocialPlatform(platform)
 
   const softSurface = theme.dark
-    ? 'rgba(255,255,255,0.1)'
+    ? alpha(theme.ink, 10)
     : theme.id === 'white'
       ? 'var(--glaze-n25)'
       : glass(0.72)
@@ -198,8 +198,7 @@ export function SocialDesignShowcaseCard({
                   </span>
                 )}
                 <span
-                  className="absolute top-2 right-2 inline-flex h-6 w-6 items-center justify-center rounded-full opacity-0 transition-opacity duration-150 group-hover:opacity-100"
-                  style={{ backgroundColor: 'rgba(27,31,39,0.75)', color: '#FFFFFF' }}
+                  className="glaze-on-dark absolute top-2 right-2 inline-flex h-6 w-6 items-center justify-center rounded-full bg-glaze-ink/75 text-glaze-n0 opacity-0 transition-opacity duration-150 group-hover:opacity-100"
                 >
                   <ArrowUpRight size={12} weight="bold" />
                 </span>

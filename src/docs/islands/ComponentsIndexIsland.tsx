@@ -1,6 +1,6 @@
 import * as React from 'react'
 import { ArrowRight, MagnifyingGlass } from '@phosphor-icons/react'
-import { Input } from '@/components/ui/input'
+import { InputGroup, InputGroupAddon, InputGroupInput } from '@/components/ui/input'
 import { GlazeProviders } from '@/docs/components/GlazeProviders'
 import { COMPONENT_CATEGORIES, type ComponentSummary } from '@/docs/data/site'
 
@@ -19,13 +19,16 @@ export function ComponentsIndexIsland({ components }: { components: ComponentSum
             <span className="text-[14px] text-glaze-n600">{components.length}</span>
           </div>
           <div className="w-full sm:w-68">
-            <Input
-              value={query}
-              onChange={(e) => setQuery(e.target.value)}
-              placeholder="搜索组件"
-              leadingIcon={<MagnifyingGlass size={16} />}
-              surface="white"
-            />
+            <InputGroup surface="white">
+              <InputGroupAddon>
+                <MagnifyingGlass size={16} />
+              </InputGroupAddon>
+              <InputGroupInput
+                value={query}
+                onChange={(e) => setQuery(e.target.value)}
+                placeholder="搜索组件"
+              />
+            </InputGroup>
           </div>
         </header>
 

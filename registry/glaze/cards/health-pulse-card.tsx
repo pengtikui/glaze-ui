@@ -41,7 +41,7 @@ export function HealthPulseCard({
         label={label}
         unit="bpm"
         tone={tone}
-        height={30}
+        className="h-7.5"
         strokeWidth={2.2}
       />
       <span className="truncate text-[11px]" style={{ color: theme.soft }}>

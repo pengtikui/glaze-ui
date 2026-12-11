@@ -1,5 +1,5 @@
 import { HueTag } from '@/components/ui/hue-tag'
-import { Meter } from '@/components/ui/meter'
+import { Meter, MeterValue } from '@/components/ui/meter'
 import { Tile } from '@/components/ui/tile'
 import { TILE_THEMES, type Hue, type TileTone } from '@/lib/tokens'
 
@@ -30,7 +30,9 @@ export function BudgetMeterCard({
           </span>
         </div>
       </div>
-      <Meter value={spent} max={budget} valueLabel={`${Math.round((spent / budget) * 100)}% 已用`} />
+      <Meter value={spent} max={budget}>
+        <MeterValue>{`${Math.round((spent / budget) * 100)}% 已用`}</MeterValue>
+      </Meter>
       <div className="flex flex-wrap gap-2">
         {categories.map((c) => (
           <HueTag key={c.name} hue={c.hue} size="sm">

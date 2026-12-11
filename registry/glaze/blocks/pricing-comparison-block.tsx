@@ -1,6 +1,6 @@
 import * as React from 'react'
 import { CheckCircle } from '@phosphor-icons/react'
-import { Accordion, AccordionItem } from '@/components/ui/accordion'
+import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '@/components/ui/accordion'
 import { Button } from '@/components/ui/button'
 import { HueTag } from '@/components/ui/hue-tag'
 import { NumberField } from '@/components/ui/number-field'
@@ -92,7 +92,7 @@ export function PricingComparisonBlock({
             size="sm"
             value={billing}
             onValueChange={setBilling}
-            listClassName="bg-glaze-n0"
+            className="bg-glaze-n0"
             options={[
               { value: 'monthly', label: '月付' },
               { value: 'yearly', label: '年付 8 折' },
@@ -145,7 +145,7 @@ export function PricingComparisonBlock({
                       <CheckCircle
                         size={16}
                         weight="fill"
-                        style={{ color: isDark ? '#7DD3FC' : theme.accent }}
+                        style={{ color: isDark ? 'var(--glaze-sky-300)' : theme.accent }}
                         className="shrink-0"
                       />
                       <span>{f}</span>
@@ -177,11 +177,17 @@ export function PricingComparisonBlock({
           常见问题
         </span>
         <Accordion defaultValue={['q1']}>
-          <AccordionItem value="q1" title="可以随时增减席位吗？">
-            可以。差价按天折算，在下期账单里结算。
+          <AccordionItem value="q1">
+            <AccordionTrigger>可以随时增减席位吗？</AccordionTrigger>
+            <AccordionContent>
+              可以。差价按天折算，在下期账单里结算。
+            </AccordionContent>
           </AccordionItem>
-          <AccordionItem value="q2" title="可以开发票吗？">
-            可以。付款后在「账单」里申请，3 个工作日内开出电子发票。
+          <AccordionItem value="q2">
+            <AccordionTrigger>可以开发票吗？</AccordionTrigger>
+            <AccordionContent>
+              可以。付款后在「账单」里申请，3 个工作日内开出电子发票。
+            </AccordionContent>
           </AccordionItem>
         </Accordion>
       </Tile>

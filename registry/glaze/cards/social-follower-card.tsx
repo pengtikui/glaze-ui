@@ -3,7 +3,7 @@ import { ArrowUpRight, Bell, BellRinging, Check, Plus, SealCheck } from '@phosph
 import { Tile } from '@/components/ui/tile'
 import { PRESS_CLASS } from '@/lib/motion'
 import { getSocialPlatform, SocialPlatformBadge, type SocialPlatformId } from '@/lib/social'
-import { HUE_PALETTES, SEMANTIC_TOKENS, TILE_THEMES, type Status, type TileTone, glass } from '@/lib/tokens'
+import { alpha, HUE_PALETTES, SEMANTIC_TOKENS, TILE_THEMES, type Status, type TileTone, glass } from '@/lib/tokens'
 
 export interface SocialFollowerCardProps {
   /** 平台预设，自动匹配图标、颜色和默认动词 */
@@ -72,7 +72,7 @@ export function SocialFollowerCard({
     : (followLabel ?? preset.defaultActionLabel)
 
   const softBtnBg = theme.dark
-    ? 'rgba(255,255,255,0.16)'
+    ? alpha(theme.ink, 16)
     : theme.id === 'white'
       ? 'var(--glaze-n50)'
       : glass(0.68)
@@ -117,7 +117,7 @@ export function SocialFollowerCard({
               className={`inline-flex h-7 w-7 cursor-pointer items-center justify-center rounded-full glaze-focus ${PRESS_CLASS}`}
               style={{
                 backgroundColor: bellOn ? HUE_PALETTES.peach[500] : softBtnBg,
-                color: bellOn ? '#FFFFFF' : theme.ink,
+                color: bellOn ? 'var(--glaze-on-accent)' : theme.ink,
               }}
             >
               {bellOn ? <BellRinging size={13} weight="fill" /> : <Bell size={13} weight="bold" />}
@@ -149,8 +149,8 @@ export function SocialFollowerCard({
               <span
                 className="rounded-full px-2 py-0.5 font-glaze-mono text-[10.5px] font-bold whitespace-nowrap"
                 style={{
-                  backgroundColor: theme.dark ? 'rgba(255,255,255,0.16)' : sem.pillBg,
-                  color: theme.dark ? '#FFFFFF' : sem.ink,
+                  backgroundColor: theme.dark ? alpha(theme.ink, 16) : sem.pillBg,
+                  color: theme.dark ? theme.ink : sem.ink,
                 }}
               >
                 {delta}
@@ -174,7 +174,7 @@ export function SocialFollowerCard({
                     idx === trendBars.length - 1
                       ? HUE_PALETTES[preset.hue][500]
                       : theme.dark
-                        ? 'rgba(255,255,255,0.22)'
+                        ? alpha(theme.ink, 22)
                         : HUE_PALETTES[preset.hue][100],
                 }}
               />
@@ -192,7 +192,7 @@ export function SocialFollowerCard({
             size={14}
             weight="fill"
             className="shrink-0"
-            style={{ color: theme.dark ? '#FFFFFF' : HUE_PALETTES[preset.hue][500] }}
+            style={{ color: theme.dark ? theme.ink : HUE_PALETTES[preset.hue][500] }}
           />
         )}
       </div>

@@ -100,19 +100,15 @@ export function AiAssistantCard({
           </span>
           <span className="font-glaze-display text-[17px] font-extrabold">{title}</span>
         </div>
-        <StatusPill
-          status={status === 'streaming' ? 'info' : 'normal'}
-          label={status === 'streaming' ? '思考中' : modelLabel}
-          size="sm"
-        />
+        <StatusPill status={status === 'streaming' ? 'info' : 'normal'} size="sm">{status === 'streaming' ? '思考中' : modelLabel}</StatusPill>
       </div>
 
       <Conversation className="max-h-[260px] min-h-[200px] rounded-inner bg-glaze-n25/60">
         <ConversationContent className="gap-3.5 px-3 py-3">
           {turns.map((turn) => (
             <Message key={turn.id} from={turn.role}>
-              <MessageAvatar from={turn.role} />
-              <MessageContent from={turn.role}>
+              <MessageAvatar />
+              <MessageContent>
                 {turn.reasoning && (
                   <Reasoning duration={turn.duration} defaultOpen={false}>
                     <ReasoningTrigger />

@@ -10,6 +10,21 @@ import { cn } from 'cn'
 import { SEMANTIC_TOKENS, type Status } from '@/lib/tokens'
 import { useTopologyView, type TopologyFlowEdge } from '@/lib/topology'
 
+export interface TopologyEdgeLabelProps extends React.ComponentProps<'button'> {
+  /** 标签中心点的画布坐标，取 `getSmoothStepPath` 等返回的 labelX */
+  x: number
+  /** 标签中心点的画布坐标，取 labelY */
+  y: number
+  /** 链路状态 */
+  status?: Status
+  /** 选中 */
+  selected?: boolean
+  /** 链路追踪或筛选时弱化 */
+  dimmed?: boolean
+}
+
+type CSSVars = React.CSSProperties & Record<`--${string}`, string | undefined>
+
 const EDGE_STROKE_BY_STATUS: Record<Status, string> = {
   normal: 'var(--glaze-n500)',
   info: 'var(--glaze-sky-500)',
@@ -26,11 +41,101 @@ const EDGE_ACTIVE_STROKE_BY_STATUS: Record<Status, string> = {
   disabled: 'var(--glaze-n500)',
 }
 
+/**
+ * 连线中点的胶囊标签，已包在 `EdgeLabelRenderer` 里。
+ * 底色、文字色走 `--topology-edge-label-*` 变量，`className` 可以直接覆盖。
+ */
+export function TopologyEdgeLabel({
+  x,
+  y,
+  status = 'normal',
+  selected = false,
+  dimmed = false,
+  className,
+  style,
+  children,
+  ...props
+}: TopologyEdgeLabelProps) {
+  const isFault = status === 'error'
+  const isWarn = status === 'warning'
+
+  return (
+    <EdgeLabelRenderer>
+      <button
+        type="button"
+        data-slot="topology-edge-label"
+        data-status={status}
+        data-selected={selected ? '' : undefined}
+        className={cn(
+          'nodrag nopan pointer-events-auto absolute inline-flex cursor-pointer items-center gap-1.5 rounded-full bg-(--topology-edge-label-bg) px-2.5 py-0.5 font-glaze-mono text-[11px] font-semibold text-(--topology-edge-label-ink) transition-[opacity,transform,box-shadow] duration-150',
+          selected
+            ? 'shadow-[0_0_0_1.5px_var(--topology-edge-label-ring)]'
+            : 'shadow-glaze-subtle',
+          dimmed ? 'opacity-20' : 'opacity-100',
+          className,
+        )}
+        style={
+          {
+            transform: `translate(-50%, -50%) translate(${x}px, ${y}px)`,
+            '--topology-edge-label-bg': isFault
+              ? 'var(--glaze-coral-100)'
+              : isWarn
+                ? 'var(--glaze-peach-100)'
+                : selected
+                  ? 'var(--glaze-periwinkle-100)'
+                  : 'var(--glaze-n0)',
+            '--topology-edge-label-ink': isFault
+              ? 'var(--glaze-coral-700)'
+              : isWarn
+                ? 'var(--glaze-peach-700)'
+                : selected
+                  ? 'var(--glaze-periwinkle-900)'
+                  : 'var(--glaze-n700)',
+            '--topology-edge-label-ring': EDGE_ACTIVE_STROKE_BY_STATUS[status],
+            ...style,
+          } as CSSVars
+        }
+        {...props}
+      >
+        <span
+          className="h-1.5 w-1.5 shrink-0 rounded-full"
+          style={{ backgroundColor: SEMANTIC_TOKENS[status].dot }}
+        />
+        <span>{children}</span>
+      </button>
+    </EdgeLabelRenderer>
+  )
+}
+
+/**
+ * 自定义连线里读取画布状态：叠加故障模拟后的状态、是否选中、是否高亮或弱化，以及描边色。
+ */
+export function useTopologyEdgeState(
+  id: string,
+  { selected, status }: { selected?: boolean; status?: Status } = {},
+) {
+  const { hasActiveHighlight, highlightedEdgeIds, edgeStatusOverrides, selection } =
+    useTopologyView()
+  const effectiveStatus: Status = edgeStatusOverrides.get(id) ?? status ?? 'normal'
+  const isSelected = Boolean(selected || (selection?.type === 'edge' && selection.id === id))
+  const highlighted = highlightedEdgeIds.has(id)
+  return {
+    status: effectiveStatus,
+    selected: isSelected,
+    highlighted,
+    dimmed: hasActiveHighlight && !highlighted && !isSelected,
+    stroke:
+      isSelected || highlighted
+        ? EDGE_ACTIVE_STROKE_BY_STATUS[effectiveStatus]
+        : EDGE_STROKE_BY_STATUS[effectiveStatus],
+  }
+}
+
 export type TopologyEdgeProps = EdgeProps<TopologyFlowEdge>
 
 /**
- * Glaze observability topology edge supporting smooth orthogonal or bezier paths,
- * animated directional traffic flow, semantic health coloring, and floating pill labels.
+ * 注册为 `topologyEdge` 的 React Flow 连线：直角或贝塞尔路径、流量动画、按状态着色、胶囊标签。
+ * 连线对象上的 `style`、`markerStart`、`markerEnd`、`interactionWidth` 会透传给路径。
  */
 export const TopologyEdge = React.memo(function TopologyEdge({
   id,
@@ -42,24 +147,18 @@ export const TopologyEdge = React.memo(function TopologyEdge({
   targetPosition,
   data,
   selected,
+  style,
+  markerStart,
+  markerEnd,
+  interactionWidth,
 }: TopologyEdgeProps) {
-  const {
-    animateFlow,
-    hasActiveHighlight,
-    highlightedEdgeIds,
-    edgeStatusOverrides,
-    selection,
-    selectItem,
-  } = useTopologyView()
+  const { animateFlow, selectItem } = useTopologyView()
+  const state = useTopologyEdgeState(id, { selected, status: data?.status })
+  const { status, dimmed } = state
+  const active = state.selected || state.highlighted
 
-  const effectiveStatus: Status = edgeStatusOverrides.get(id) ?? data?.status ?? 'normal'
-  const isSelected = Boolean(selected || (selection?.type === 'edge' && selection.id === id))
-  const isHighlighted = highlightedEdgeIds.has(id)
-  const dimmed = hasActiveHighlight && !isHighlighted && !isSelected
-
-  const curve = data?.curve ?? 'smoothstep'
   const [edgePath, labelX, labelY] =
-    curve === 'bezier'
+    data?.curve === 'bezier'
       ? getBezierPath({
           sourceX,
           sourceY,
@@ -79,50 +178,45 @@ export const TopologyEdge = React.memo(function TopologyEdge({
           borderRadius: 16,
         })
 
-  const strokeColor =
-    isSelected || isHighlighted
-      ? EDGE_ACTIVE_STROKE_BY_STATUS[effectiveStatus]
-      : EDGE_STROKE_BY_STATUS[effectiveStatus]
+  const isFault = status === 'error'
+  const isWarn = status === 'warning'
+  const isDisabled = status === 'disabled'
+  const showAnimatedOverlay = animateFlow && (data?.animated ?? true) && !isDisabled && !dimmed
+  const strokeWidth = state.selected ? 2.75 : state.highlighted || isFault || isWarn ? 2.25 : 1.75
 
-  const isFault = effectiveStatus === 'error'
-  const isWarn = effectiveStatus === 'warning'
-  const isDisabled = effectiveStatus === 'disabled'
-  const showAnimatedOverlay =
-    animateFlow && (data?.animated ?? true) && !isDisabled && !dimmed
-
-  const strokeWidth = isSelected
-    ? 2.75
-    : isHighlighted || isFault || isWarn
-      ? 2.25
-      : 1.75
-
-  const pillText =
-    data?.label ??
-    [data?.bandwidth, data?.latency].filter(Boolean).join(' · ') ??
-    data?.protocol
-
-  const sem = SEMANTIC_TOKENS[effectiveStatus]
+  const labelText =
+    data?.label ?? [data?.bandwidth, data?.latency].filter(Boolean).join(' · ') ?? data?.protocol
 
   return (
     <>
-      {/* Base solid or dashed track */}
       <BaseEdge
         id={id}
         path={edgePath}
+        markerStart={markerStart}
+        markerEnd={markerEnd}
+        interactionWidth={interactionWidth}
         style={{
-          stroke: strokeColor,
+          stroke: state.stroke,
           strokeWidth,
           strokeDasharray: data?.dashed || isDisabled ? '5 5' : undefined,
           opacity: dimmed ? 0.2 : 1,
+          ...style,
         }}
       />
 
-      {/* Animated directional traffic pulse overlay */}
       {showAnimatedOverlay && (
         <path
           d={edgePath}
           fill="none"
-          stroke={isFault ? 'var(--glaze-coral-500)' : isWarn ? 'var(--glaze-peach-500)' : isSelected || isHighlighted ? 'var(--glaze-periwinkle-500)' : 'var(--glaze-sky-500)'}
+          stroke={
+            isFault
+              ? 'var(--glaze-coral-500)'
+              : isWarn
+                ? 'var(--glaze-peach-500)'
+                : active
+                  ? 'var(--glaze-periwinkle-500)'
+                  : 'var(--glaze-sky-500)'
+          }
           strokeWidth={strokeWidth}
           strokeDasharray="6 18"
           strokeLinecap="round"
@@ -130,55 +224,24 @@ export const TopologyEdge = React.memo(function TopologyEdge({
             'pointer-events-none',
             isFault ? 'animate-glaze-flow-slow' : 'animate-glaze-flow',
           )}
-          style={{
-            opacity: isSelected || isHighlighted || isFault || isWarn ? 0.95 : 0.65,
-          }}
+          style={{ opacity: active || isFault || isWarn ? 0.95 : 0.65 }}
         />
       )}
 
-      {/* Floating Glaze Pill Label */}
-      {pillText && (
-        <EdgeLabelRenderer>
-          <button
-            type="button"
-            onClick={(e) => {
-              e.stopPropagation()
-              selectItem({ type: 'edge', id })
-            }}
-            data-status={effectiveStatus}
-            data-selected={isSelected ? '' : undefined}
-            className={cn(
-              'nodrag nopan pointer-events-auto absolute inline-flex cursor-pointer items-center gap-1.5 rounded-full px-2.5 py-0.5 font-glaze-mono text-[11px] font-semibold transition-[opacity,transform,box-shadow] duration-150',
-              dimmed ? 'opacity-20' : 'opacity-100',
-            )}
-            style={{
-              transform: `translate(-50%, -50%) translate(${labelX}px, ${labelY}px)`,
-              backgroundColor: isFault
-                ? 'var(--glaze-coral-100)'
-                : isWarn
-                  ? 'var(--glaze-peach-100)'
-                  : isSelected
-                    ? 'var(--glaze-periwinkle-100)'
-                    : 'var(--glaze-n0)',
-              color: isFault
-                ? 'var(--glaze-coral-700)'
-                : isWarn
-                  ? 'var(--glaze-peach-700)'
-                  : isSelected
-                    ? 'var(--glaze-periwinkle-900)'
-                    : 'var(--glaze-n700)',
-              boxShadow: isSelected
-                ? `0 0 0 1.5px ${EDGE_ACTIVE_STROKE_BY_STATUS[effectiveStatus]}`
-                : '0 1px 3px rgba(18, 58, 92, 0.08)',
-            }}
-          >
-            <span
-              className="h-1.5 w-1.5 rounded-full shrink-0"
-              style={{ backgroundColor: sem.dot }}
-            />
-            <span>{pillText}</span>
-          </button>
-        </EdgeLabelRenderer>
+      {labelText && (
+        <TopologyEdgeLabel
+          x={labelX}
+          y={labelY}
+          status={status}
+          selected={state.selected}
+          dimmed={dimmed}
+          onClick={(e) => {
+            e.stopPropagation()
+            selectItem({ type: 'edge', id })
+          }}
+        >
+          {labelText}
+        </TopologyEdgeLabel>
       )}
     </>
   )

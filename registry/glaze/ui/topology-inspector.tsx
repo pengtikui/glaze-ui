@@ -1,12 +1,5 @@
 import * as React from 'react'
-import {
-  ArrowLeft,
-  ArrowRight,
-  FlowArrow,
-  Pulse,
-  WarningCircle,
-  X,
-} from '@phosphor-icons/react'
+import { ArrowLeft, ArrowRight, FlowArrow, Pulse, WarningCircle, X } from '@phosphor-icons/react'
 import { cn } from 'cn'
 import { Button } from '@/components/ui/button'
 import { HueTag } from '@/components/ui/hue-tag'
@@ -23,37 +16,614 @@ import {
   isTopologyGroupNode,
   type TopologyFlowEdge,
   type TopologyFlowNode,
+  type TopologyGroupItem,
   type TopologyNodeItem,
   type TopologySelection,
 } from '@/lib/topology'
 
-export interface TopologyInspectorProps {
-  /** All nodes in the current topology graph */
+export interface TopologyInspectorProps
+  extends Omit<React.ComponentProps<'aside'>, 'onSelect' | 'children'> {
+  /** 画布上的全部节点 */
   nodes: TopologyFlowNode[]
-  /** All edges in the current topology graph */
+  /** 画布上的全部连线 */
   edges: TopologyFlowEdge[]
-  /** Currently selected node or edge */
+  /** 当前选中的节点或连线，为空时不渲染 */
   selection: TopologySelection | null
-  /** Close inspector callback */
+  /** 点关闭按钮；不传则不显示关闭按钮 */
   onClose?: () => void
-  /** Jump to another node or edge from upstream/downstream hops */
+  /** 点上下游、端点或分组成员时跳转 */
   onSelect?: (selection: TopologySelection) => void
-  /** Optional status overrides (e.g. fault simulation) */
+  /** 节点状态覆盖，如故障模拟 */
   nodeStatusOverrides?: Map<string, Status>
-  /** Optional edge status overrides */
+  /** 连线状态覆盖 */
   edgeStatusOverrides?: Map<string, Status>
-  /** Whether the selected node is currently injected as a simulated fault */
+  /** 选中节点正处于模拟故障 */
   isFaultInjected?: boolean
-  /** Optional handler to toggle fault simulation on the selected node */
+  /** 传入后在节点详情底部显示「模拟故障 / 恢复节点」按钮 */
   onToggleFault?: (nodeId: string) => void
-  /** Custom footer actions */
+  /** 节点详情底部的其它操作 */
   footerActions?: React.ReactNode
-  className?: string
 }
 
 /**
- * Glaze observability detail panel for inspecting a selected topology node, group, or link.
- * Displays live status, telemetry metrics, SparkChart trend, upstream/downstream hops, and recent events.
+ * 详情面板外壳。点击和触摸不会冒泡到画布，避免关闭后误选背后的节点。
+ */
+export function TopologyInspectorContent({
+  className,
+  onClick,
+  onPointerDown,
+  onTouchStart,
+  ...props
+}: React.ComponentProps<'aside'>) {
+  return (
+    <aside
+      data-slot="topology-inspector"
+      onClick={(e) => {
+        e.stopPropagation()
+        onClick?.(e)
+      }}
+      onPointerDown={(e) => {
+        e.stopPropagation()
+        onPointerDown?.(e)
+      }}
+      onTouchStart={(e) => {
+        e.stopPropagation()
+        onTouchStart?.(e)
+      }}
+      className={cn(
+        'flex w-full max-w-[356px] touch-manipulation flex-col overflow-hidden rounded-tile border border-glaze-n100 bg-glaze-n0 shadow-glaze-overlay',
+        className,
+      )}
+      {...props}
+    />
+  )
+}
+
+export function TopologyInspectorHeader({ className, ...props }: React.ComponentProps<'div'>) {
+  return (
+    <div
+      data-slot="topology-inspector-header"
+      className={cn('flex items-start justify-between gap-3 px-5 pt-5 pb-3', className)}
+      {...props}
+    />
+  )
+}
+
+export function TopologyInspectorTitle({ className, ...props }: React.ComponentProps<'h3'>) {
+  return (
+    <h3
+      data-slot="topology-inspector-title"
+      className={cn(
+        'm-0 truncate font-glaze-display text-[16px] font-extrabold text-glaze-n900',
+        className,
+      )}
+      {...props}
+    />
+  )
+}
+
+export function TopologyInspectorDescription({ className, ...props }: React.ComponentProps<'p'>) {
+  return (
+    <p
+      data-slot="topology-inspector-description"
+      className={cn('m-0 mt-0.5 truncate font-glaze-mono text-[12px] text-glaze-n600', className)}
+      {...props}
+    />
+  )
+}
+
+/** 右上角关闭按钮，不传 children 时显示 × 图标。 */
+export function TopologyInspectorClose({
+  className,
+  children,
+  onClick,
+  ...props
+}: React.ComponentProps<typeof Button>) {
+  return (
+    <Button
+      data-slot="topology-inspector-close"
+      type="button"
+      size="icon"
+      variant="ghost"
+      aria-label="关闭"
+      className={cn('h-8 w-8 shrink-0 touch-manipulation', className)}
+      onClick={(e) => {
+        e.stopPropagation()
+        e.preventDefault()
+        onClick?.(e)
+      }}
+      {...props}
+    >
+      {children ?? <X size={15} />}
+    </Button>
+  )
+}
+
+/** 可滚动的正文区，`className` 加在内容容器上。 */
+export function TopologyInspectorBody({ className, ...props }: React.ComponentProps<'div'>) {
+  return (
+    <ScrollArea className="max-h-[calc(100vh-220px)] flex-1">
+      <div
+        data-slot="topology-inspector-body"
+        className={cn('flex flex-col gap-4 px-5 pb-5', className)}
+        {...props}
+      />
+    </ScrollArea>
+  )
+}
+
+export function TopologyInspectorSection({ className, ...props }: React.ComponentProps<'div'>) {
+  return (
+    <div
+      data-slot="topology-inspector-section"
+      className={cn('flex flex-col gap-1.5', className)}
+      {...props}
+    />
+  )
+}
+
+export function TopologyInspectorLabel({ className, ...props }: React.ComponentProps<'span'>) {
+  return (
+    <span
+      data-slot="topology-inspector-label"
+      className={cn('text-[11px] font-semibold text-glaze-n500', className)}
+      {...props}
+    />
+  )
+}
+
+export function TopologyInspectorMetrics({ className, ...props }: React.ComponentProps<'div'>) {
+  return (
+    <div
+      data-slot="topology-inspector-metrics"
+      className={cn('grid grid-cols-2 gap-2', className)}
+      {...props}
+    />
+  )
+}
+
+export interface TopologyInspectorMetricProps
+  extends Omit<React.ComponentProps<'div'>, 'children'> {
+  label: React.ReactNode
+  value: React.ReactNode
+  /** 数值按状态着色 */
+  status?: Status
+}
+
+export function TopologyInspectorMetric({
+  label,
+  value,
+  status,
+  className,
+  ...props
+}: TopologyInspectorMetricProps) {
+  return (
+    <div
+      data-slot="topology-inspector-metric"
+      className={cn('rounded-control bg-glaze-n25 p-3', className)}
+      {...props}
+    >
+      <span className="block text-[11px] font-medium text-glaze-n500">{label}</span>
+      <span
+        className="mt-0.5 block font-glaze-mono text-[15px] font-bold"
+        style={{ color: status ? SEMANTIC_TOKENS[status].ink : 'var(--glaze-n900)' }}
+      >
+        {value}
+      </span>
+    </div>
+  )
+}
+
+/** 可点击的一行，用于端点、上下游和分组成员。 */
+export function TopologyInspectorItem({ className, ...props }: React.ComponentProps<'button'>) {
+  return (
+    <button
+      data-slot="topology-inspector-item"
+      type="button"
+      className={cn(
+        'flex cursor-pointer items-center justify-between gap-2 rounded-item bg-glaze-n25 px-3 py-2 text-left transition-colors hover:bg-glaze-sky-50',
+        className,
+      )}
+      {...props}
+    />
+  )
+}
+
+export function TopologyInspectorFooter({ className, ...props }: React.ComponentProps<'div'>) {
+  return (
+    <div
+      data-slot="topology-inspector-footer"
+      className={cn('flex flex-wrap items-center gap-2 pt-1', className)}
+      {...props}
+    />
+  )
+}
+
+type InspectorViewProps = Omit<TopologyInspectorProps, 'selection' | 'className' | 'style'> & {
+  nodeMap: Map<string, TopologyFlowNode>
+}
+
+function statusText(status: Status) {
+  return status === 'error' ? '故障' : status === 'warning' ? '降级' : SEMANTIC_TOKENS[status].label
+}
+
+function EdgeView({
+  edge,
+  nodeMap,
+  onClose,
+  onSelect,
+  edgeStatusOverrides,
+}: InspectorViewProps & { edge: TopologyFlowEdge }) {
+  const src = nodeMap.get(edge.source)
+  const tgt = nodeMap.get(edge.target)
+  const status: Status = edgeStatusOverrides?.get(edge.id) ?? edge.data?.status ?? 'normal'
+  const hue: Hue = status === 'error' ? 'coral' : status === 'warning' ? 'peach' : 'sky'
+  const d = edge.data
+
+  return (
+    <>
+      <TopologyInspectorHeader>
+        <div className="flex min-w-0 items-center gap-3">
+          <ItemIcon hue={hue} size="md">
+            <FlowArrow size={18} weight="duotone" />
+          </ItemIcon>
+          <div className="min-w-0">
+            <TopologyInspectorTitle>{d?.label ?? '网络链路'}</TopologyInspectorTitle>
+            <TopologyInspectorDescription>{d?.protocol ?? 'TCP / IP'}</TopologyInspectorDescription>
+          </div>
+        </div>
+        {onClose && <TopologyInspectorClose onClick={onClose} />}
+      </TopologyInspectorHeader>
+
+      <TopologyInspectorBody>
+        <div className="flex items-center justify-between">
+          <StatusPill status={status}>{statusText(status)}</StatusPill>
+          {d?.utilization !== undefined && (
+            <span className="font-glaze-mono text-[12px] font-semibold text-glaze-n700">
+              负载 {d.utilization}%
+            </span>
+          )}
+        </div>
+
+        <TopologyInspectorSection className="gap-2 rounded-inner bg-glaze-n25 p-3">
+          <TopologyInspectorLabel>链路端点</TopologyInspectorLabel>
+          <div className="flex flex-col gap-1.5">
+            {src && (
+              <TopologyInspectorItem
+                className="bg-glaze-n0"
+                onClick={() => onSelect?.({ type: 'node', id: src.id })}
+              >
+                <span className="inline-flex min-w-0 items-center gap-2 text-[13px] font-semibold text-glaze-n900">
+                  <ArrowRight size={13} className="shrink-0 text-glaze-sky-500" />
+                  <span className="truncate">{src.data.label}</span>
+                </span>
+                <span className="shrink-0 text-[11px] text-glaze-n500">源端</span>
+              </TopologyInspectorItem>
+            )}
+            {tgt && (
+              <TopologyInspectorItem
+                className="bg-glaze-n0"
+                onClick={() => onSelect?.({ type: 'node', id: tgt.id })}
+              >
+                <span className="inline-flex min-w-0 items-center gap-2 text-[13px] font-semibold text-glaze-n900">
+                  <ArrowLeft size={13} className="shrink-0 text-glaze-periwinkle-500" />
+                  <span className="truncate">{tgt.data.label}</span>
+                </span>
+                <span className="shrink-0 text-[11px] text-glaze-n500">目标</span>
+              </TopologyInspectorItem>
+            )}
+          </div>
+        </TopologyInspectorSection>
+
+        <TopologyInspectorMetrics>
+          {d?.bandwidth && <TopologyInspectorMetric label="带宽" value={d.bandwidth} />}
+          {d?.latency && <TopologyInspectorMetric label="往返延迟" value={d.latency} />}
+          {d?.loss && (
+            <TopologyInspectorMetric
+              label="丢包率"
+              value={d.loss}
+              status={status === 'error' ? 'error' : undefined}
+            />
+          )}
+          {d?.protocol && <TopologyInspectorMetric label="传输协议" value={d.protocol} />}
+        </TopologyInspectorMetrics>
+
+        {d?.series && d.series.length > 1 && (
+          <div className="rounded-inner bg-glaze-n25 p-3.5">
+            <div className="mb-2 flex items-center justify-between text-[12px]">
+              <span className="font-semibold text-glaze-n700">吞吐趋势</span>
+              <Pulse size={14} className="text-glaze-sky-500" />
+            </div>
+            <SparkChart data={d.series} variant="area" hue={hue} className="h-16" label="吞吐" />
+          </div>
+        )}
+
+        {d?.description && (
+          <p className="m-0 text-[13px] leading-5 text-glaze-n700">{d.description}</p>
+        )}
+      </TopologyInspectorBody>
+    </>
+  )
+}
+
+function GroupView({
+  node,
+  nodes,
+  onClose,
+  onSelect,
+  nodeStatusOverrides,
+}: InspectorViewProps & { node: TopologyGroupItem }) {
+  const members = nodes.filter(
+    (n): n is TopologyNodeItem => !isTopologyGroupNode(n) && n.parentId === node.id,
+  )
+  const status: Status = nodeStatusOverrides?.get(node.id) ?? node.data.status ?? 'normal'
+  const meta = TOPOLOGY_GROUP_META[node.data.kind ?? 'zone']
+  const hue: Hue = node.data.hue ?? meta.defaultHue
+
+  return (
+    <>
+      <TopologyInspectorHeader>
+        <div className="min-w-0">
+          <div className="flex items-center gap-2">
+            <HueTag hue={hue} size="xs" tone="solid">
+              {node.data.badge ?? meta.label}
+            </HueTag>
+            <StatusPill status={status} size="sm">
+              {node.data.summary ?? SEMANTIC_TOKENS[status].label}
+            </StatusPill>
+          </div>
+          <TopologyInspectorTitle className="mt-2 text-[17px]">{node.data.label}</TopologyInspectorTitle>
+          {node.data.subtitle && (
+            <TopologyInspectorDescription className="whitespace-normal">
+              {node.data.subtitle}
+            </TopologyInspectorDescription>
+          )}
+        </div>
+        {onClose && <TopologyInspectorClose onClick={onClose} />}
+      </TopologyInspectorHeader>
+
+      <TopologyInspectorBody className="gap-3">
+        <span className="text-[12px] font-semibold text-glaze-n700">
+          区域内节点（{members.length}）
+        </span>
+        <div className="flex flex-col gap-1.5">
+          {members.map((child) => {
+            const cStatus = nodeStatusOverrides?.get(child.id) ?? child.data.status ?? 'normal'
+            return (
+              <TopologyInspectorItem
+                key={child.id}
+                className="rounded-control py-2.5"
+                onClick={() => onSelect?.({ type: 'node', id: child.id })}
+              >
+                <div className="min-w-0">
+                  <div className="truncate text-[13px] font-semibold text-glaze-n900">
+                    {child.data.label}
+                  </div>
+                  {(child.data.subtitle || child.data.address) && (
+                    <div className="truncate font-glaze-mono text-[11px] text-glaze-n600">
+                      {child.data.subtitle ?? child.data.address}
+                    </div>
+                  )}
+                </div>
+                <StatusDot status={cStatus} size="sm" mode={cStatus !== 'normal' ? 'ripple' : 'static'} />
+              </TopologyInspectorItem>
+            )
+          })}
+        </div>
+      </TopologyInspectorBody>
+    </>
+  )
+}
+
+function HopList({
+  title,
+  edges,
+  peerOf,
+  nodeMap,
+  edgeStatusOverrides,
+  onSelect,
+  downstream,
+}: {
+  title: string
+  edges: TopologyFlowEdge[]
+  peerOf: (edge: TopologyFlowEdge) => string
+  nodeMap: Map<string, TopologyFlowNode>
+  edgeStatusOverrides?: Map<string, Status>
+  onSelect?: (selection: TopologySelection) => void
+  downstream?: boolean
+}) {
+  return (
+    <TopologyInspectorSection>
+      <TopologyInspectorLabel>
+        {title}（{edges.length}）
+      </TopologyInspectorLabel>
+      {edges.map((edge) => {
+        const peer = nodeMap.get(peerOf(edge))
+        if (!peer) return null
+        const eStatus = edgeStatusOverrides?.get(edge.id) ?? edge.data?.status ?? 'normal'
+        return (
+          <TopologyInspectorItem
+            key={edge.id}
+            className={downstream ? 'hover:bg-glaze-periwinkle-50' : undefined}
+            onClick={() => onSelect?.({ type: 'node', id: peer.id })}
+          >
+            <span className="inline-flex min-w-0 items-center gap-2 text-[12.5px] font-semibold text-glaze-n900">
+              <ArrowRight
+                size={12}
+                className={cn(
+                  'shrink-0',
+                  downstream ? 'text-glaze-periwinkle-500' : 'text-glaze-sky-500',
+                )}
+              />
+              <span className="truncate">{peer.data.label}</span>
+            </span>
+            <span className="inline-flex shrink-0 items-center gap-1.5 font-glaze-mono text-[11px] text-glaze-n600">
+              {edge.data?.latency ?? edge.data?.bandwidth ?? edge.data?.protocol}
+              <StatusDot status={eStatus} size="sm" />
+            </span>
+          </TopologyInspectorItem>
+        )
+      })}
+    </TopologyInspectorSection>
+  )
+}
+
+function NodeView({
+  node,
+  edges,
+  nodeMap,
+  onClose,
+  onSelect,
+  nodeStatusOverrides,
+  edgeStatusOverrides,
+  isFaultInjected = false,
+  onToggleFault,
+  footerActions,
+}: InspectorViewProps & { node: TopologyNodeItem }) {
+  const kind = node.data.kind ?? 'service'
+  const kindMeta = TOPOLOGY_KIND_META[kind]
+  const hue: Hue = node.data.hue ?? kindMeta.defaultHue
+  const status: Status = nodeStatusOverrides?.get(node.id) ?? node.data.status ?? 'normal'
+  const d = node.data
+
+  const upstreamEdges = edges.filter((e) => e.target === node.id)
+  const downstreamEdges = edges.filter((e) => e.source === node.id)
+
+  return (
+    <>
+      <TopologyInspectorHeader>
+        <div className="flex min-w-0 items-center gap-3">
+          <ItemIcon hue={hue} size="md">
+            {d.icon ?? <TopologyKindIcon kind={kind} size={18} />}
+          </ItemIcon>
+          <div className="min-w-0">
+            <TopologyInspectorTitle>{d.label}</TopologyInspectorTitle>
+            <TopologyInspectorDescription>
+              {d.address ?? d.subtitle ?? kindMeta.label}
+            </TopologyInspectorDescription>
+          </div>
+        </div>
+        {onClose && <TopologyInspectorClose onClick={onClose} />}
+      </TopologyInspectorHeader>
+
+      <TopologyInspectorBody>
+        <div className="flex flex-wrap items-center gap-1.5">
+          <StatusPill status={status}>
+            {isFaultInjected
+              ? '模拟故障中'
+              : status === 'error' || status === 'warning'
+                ? statusText(status)
+                : (d.statusLabel ?? SEMANTIC_TOKENS[status].label)}
+          </StatusPill>
+          <HueTag hue={hue} size="xs">
+            {d.layer ?? kindMeta.label}
+          </HueTag>
+          {d.location && (
+            <span className="rounded-full bg-glaze-n50 px-2 py-0.5 font-glaze-mono text-[11px] font-medium text-glaze-n700">
+              {d.location}
+            </span>
+          )}
+        </div>
+
+        {d.description && (
+          <p className="m-0 text-[13px] leading-5 text-glaze-n700">{d.description}</p>
+        )}
+
+        {d.metrics && d.metrics.length > 0 && (
+          <TopologyInspectorMetrics>
+            {d.metrics.map((m, idx) => (
+              <TopologyInspectorMetric key={idx} label={m.label} value={m.value} status={m.status} />
+            ))}
+          </TopologyInspectorMetrics>
+        )}
+
+        {d.series && d.series.length > 1 && (
+          <div className="rounded-inner bg-glaze-n25 p-3.5">
+            <div className="mb-2 flex items-center justify-between text-[12px]">
+              <span className="font-semibold text-glaze-n700">{d.seriesLabel ?? '负载趋势'}</span>
+              <span className="font-glaze-mono text-[11px] text-glaze-n500">
+                {d.series[d.series.length - 1]}
+                {d.seriesUnit ?? ''}
+              </span>
+            </div>
+            <SparkChart
+              data={d.series}
+              variant="area"
+              hue={status === 'error' ? 'coral' : status === 'warning' ? 'peach' : hue}
+              className="h-15.5"
+              label={d.seriesLabel ?? '指标'}
+              unit={d.seriesUnit}
+            />
+          </div>
+        )}
+
+        {(upstreamEdges.length > 0 || downstreamEdges.length > 0) && (
+          <div className="flex flex-col gap-2.5">
+            {upstreamEdges.length > 0 && (
+              <HopList
+                title="上游入口"
+                edges={upstreamEdges}
+                peerOf={(e) => e.source}
+                nodeMap={nodeMap}
+                edgeStatusOverrides={edgeStatusOverrides}
+                onSelect={onSelect}
+              />
+            )}
+            {downstreamEdges.length > 0 && (
+              <HopList
+                title="下游依赖"
+                edges={downstreamEdges}
+                peerOf={(e) => e.target}
+                nodeMap={nodeMap}
+                edgeStatusOverrides={edgeStatusOverrides}
+                onSelect={onSelect}
+                downstream
+              />
+            )}
+          </div>
+        )}
+
+        {d.events && d.events.length > 0 && (
+          <TopologyInspectorSection>
+            <TopologyInspectorLabel>最近事件</TopologyInspectorLabel>
+            <div className="flex flex-col gap-1.5 rounded-inner bg-glaze-n25 p-3">
+              {d.events.map((ev) => (
+                <div key={ev.id} className="flex items-start gap-2 text-[12px]">
+                  <StatusDot status={ev.status} size="sm" className="mt-1 shrink-0" />
+                  <div className="min-w-0 flex-1">
+                    <span className="block text-glaze-n900">{ev.message}</span>
+                    <span className="font-glaze-mono text-[11px] text-glaze-n500">{ev.time}</span>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </TopologyInspectorSection>
+        )}
+
+        {(onToggleFault || footerActions) && (
+          <TopologyInspectorFooter>
+            {onToggleFault && (
+              <Button
+                size="sm"
+                variant={isFaultInjected ? 'secondary' : 'danger'}
+                onClick={() => onToggleFault(node.id)}
+                className="flex-1"
+              >
+                <WarningCircle size={15} weight="bold" />
+                <span>{isFaultInjected ? '恢复节点' : '模拟故障'}</span>
+              </Button>
+            )}
+            {footerActions}
+          </TopologyInspectorFooter>
+        )}
+      </TopologyInspectorBody>
+    </>
+  )
+}
+
+/**
+ * 选中节点、分组或连线后的详情面板，按 `selection` 从 `nodes` / `edges` 取数据渲染。
+ * 要换结构时用 `TopologyInspectorContent`、`TopologyInspectorHeader` 等部件自己拼。
  */
 export function TopologyInspector({
   nodes,
@@ -63,507 +633,53 @@ export function TopologyInspector({
   onSelect,
   nodeStatusOverrides,
   edgeStatusOverrides,
-  isFaultInjected = false,
+  isFaultInjected,
   onToggleFault,
   footerActions,
-  className,
+  ...props
 }: TopologyInspectorProps) {
-  const handleCloseClick = (e: React.MouseEvent<HTMLButtonElement>) => {
-    e.stopPropagation()
-    e.preventDefault()
-    onClose?.()
-  }
-
-  const stopBubble = (e: React.SyntheticEvent) => {
-    e.stopPropagation()
-  }
-
   if (!selection) return null
 
   const nodeMap = new Map(nodes.map((n) => [n.id, n]))
+  const viewProps: InspectorViewProps = {
+    nodes,
+    edges,
+    nodeMap,
+    onClose,
+    onSelect,
+    nodeStatusOverrides,
+    edgeStatusOverrides,
+    isFaultInjected,
+    onToggleFault,
+    footerActions,
+  }
 
-  // ── Edge Inspection View ──────────────────────────────────────────────────
   if (selection.type === 'edge') {
     const edge = edges.find((e) => e.id === selection.id)
     if (!edge) return null
-
-    const src = nodeMap.get(edge.source)
-    const tgt = nodeMap.get(edge.target)
-    const status: Status = edgeStatusOverrides?.get(edge.id) ?? edge.data?.status ?? 'normal'
-    const sem = SEMANTIC_TOKENS[status]
-    const hue: Hue = status === 'error' ? 'coral' : status === 'warning' ? 'peach' : 'sky'
-
+    const status = edgeStatusOverrides?.get(edge.id) ?? edge.data?.status ?? 'normal'
     return (
-      <aside
-        data-kind="edge"
-        data-status={status}
-        onClick={stopBubble}
-        onPointerDown={stopBubble}
-        onTouchStart={stopBubble}
-        className={cn(
-          'flex w-full max-w-[356px] touch-manipulation flex-col overflow-hidden rounded-tile border border-glaze-n100 bg-glaze-n0',
-          className,
-        )}
-        style={{
-          boxShadow: '0 10px 28px rgba(18, 58, 92, 0.1), 0 1px 4px rgba(18, 58, 92, 0.05)',
-        }}
-      >
-        {/* Header */}
-        <div className="flex items-start justify-between gap-3 px-5 pt-5 pb-3">
-          <div className="flex min-w-0 items-center gap-3">
-            <ItemIcon hue={hue} size="md">
-              <FlowArrow size={18} weight="duotone" />
-            </ItemIcon>
-            <div className="min-w-0">
-              <h3 className="m-0 truncate font-glaze-display text-[16px] font-extrabold text-glaze-n900">
-                {edge.data?.label ?? '网络链路'}
-              </h3>
-              <p className="m-0 mt-0.5 truncate font-glaze-mono text-[12px] text-glaze-n600">
-                {edge.data?.protocol ?? 'TCP / IP'}
-              </p>
-            </div>
-          </div>
-
-          {onClose && (
-            <Button
-              type="button"
-              size="icon"
-              variant="ghost"
-              className="h-8 w-8 shrink-0 touch-manipulation"
-              onClick={handleCloseClick}
-              aria-label="关闭"
-            >
-              <X size={15} />
-            </Button>
-          )}
-        </div>
-
-        <ScrollArea className="max-h-[calc(100vh-220px)] flex-1">
-          <div className="flex flex-col gap-4 px-5 pb-5">
-            <div className="flex items-center justify-between">
-              <StatusPill status={status}>
-                {status === 'error' ? '故障' : status === 'warning' ? '降级' : sem.label}
-              </StatusPill>
-              {edge.data?.utilization !== undefined && (
-                <span className="font-glaze-mono text-[12px] font-semibold text-glaze-n700">
-                  负载 {edge.data.utilization}%
-                </span>
-              )}
-            </div>
-
-            {/* Endpoints */}
-            <div className="flex flex-col gap-2 rounded-inner bg-glaze-n25 p-3">
-              <span className="text-[11px] font-semibold text-glaze-n500">链路端点</span>
-              <div className="flex flex-col gap-1.5">
-                {src && (
-                  <button
-                    type="button"
-                    onClick={() => onSelect?.({ type: 'node', id: src.id })}
-                    className="flex cursor-pointer items-center justify-between gap-2 rounded-item bg-glaze-n0 px-3 py-2 text-left transition-colors hover:bg-glaze-sky-50"
-                  >
-                    <span className="inline-flex min-w-0 items-center gap-2 text-[13px] font-semibold text-glaze-n900">
-                      <ArrowRight size={13} className="shrink-0 text-glaze-sky-500" />
-                      <span className="truncate">{src.data.label}</span>
-                    </span>
-                    <span className="shrink-0 text-[11px] text-glaze-n500">源端</span>
-                  </button>
-                )}
-                {tgt && (
-                  <button
-                    type="button"
-                    onClick={() => onSelect?.({ type: 'node', id: tgt.id })}
-                    className="flex cursor-pointer items-center justify-between gap-2 rounded-item bg-glaze-n0 px-3 py-2 text-left transition-colors hover:bg-glaze-sky-50"
-                  >
-                    <span className="inline-flex min-w-0 items-center gap-2 text-[13px] font-semibold text-glaze-n900">
-                      <ArrowLeft size={13} className="shrink-0 text-glaze-periwinkle-500" />
-                      <span className="truncate">{tgt.data.label}</span>
-                    </span>
-                    <span className="shrink-0 text-[11px] text-glaze-n500">目标</span>
-                  </button>
-                )}
-              </div>
-            </div>
-
-            {/* Key Link Metrics */}
-            <div className="grid grid-cols-2 gap-2">
-              {edge.data?.bandwidth && (
-                <div className="rounded-control bg-glaze-n25 p-3">
-                  <span className="block text-[11px] text-glaze-n500">带宽</span>
-                  <span className="mt-0.5 block font-glaze-mono text-[15px] font-bold text-glaze-n900">
-                    {edge.data.bandwidth}
-                  </span>
-                </div>
-              )}
-              {edge.data?.latency && (
-                <div className="rounded-control bg-glaze-n25 p-3">
-                  <span className="block text-[11px] text-glaze-n500">往返延迟</span>
-                  <span className="mt-0.5 block font-glaze-mono text-[15px] font-bold text-glaze-n900">
-                    {edge.data.latency}
-                  </span>
-                </div>
-              )}
-              {edge.data?.loss && (
-                <div className="rounded-control bg-glaze-n25 p-3">
-                  <span className="block text-[11px] text-glaze-n500">丢包率</span>
-                  <span
-                    className="mt-0.5 block font-glaze-mono text-[15px] font-bold"
-                    style={{ color: status === 'error' ? 'var(--glaze-coral-700)' : 'var(--glaze-n900)' }}
-                  >
-                    {edge.data.loss}
-                  </span>
-                </div>
-              )}
-              {edge.data?.protocol && (
-                <div className="rounded-control bg-glaze-n25 p-3">
-                  <span className="block text-[11px] text-glaze-n500">传输协议</span>
-                  <span className="mt-0.5 block font-glaze-mono text-[15px] font-bold text-glaze-n900">
-                    {edge.data.protocol}
-                  </span>
-                </div>
-              )}
-            </div>
-
-            {/* Sparkline Trend */}
-            {edge.data?.series && edge.data.series.length > 1 && (
-              <div className="rounded-inner bg-glaze-n25 p-3.5">
-                <div className="mb-2 flex items-center justify-between text-[12px]">
-                  <span className="font-semibold text-glaze-n700">吞吐趋势</span>
-                  <Pulse size={14} className="text-glaze-sky-500" />
-                </div>
-                <SparkChart data={edge.data.series} variant="area" hue={hue} height={64} label="吞吐" />
-              </div>
-            )}
-
-            {edge.data?.description && (
-              <p className="m-0 text-[13px] leading-5 text-glaze-n700">{edge.data.description}</p>
-            )}
-          </div>
-        </ScrollArea>
-      </aside>
+      <TopologyInspectorContent data-kind="edge" data-status={status} {...props}>
+        <EdgeView edge={edge} {...viewProps} />
+      </TopologyInspectorContent>
     )
   }
 
-  // ── Node or Group Inspection View ─────────────────────────────────────────
   const node = nodeMap.get(selection.id)
   if (!node) return null
+  const status = nodeStatusOverrides?.get(node.id) ?? node.data.status ?? 'normal'
 
   if (isTopologyGroupNode(node)) {
-    const children = nodes.filter(
-      (n): n is TopologyNodeItem => !isTopologyGroupNode(n) && n.parentId === node.id,
-    )
-    const status: Status = nodeStatusOverrides?.get(node.id) ?? node.data.status ?? 'normal'
-    const meta = TOPOLOGY_GROUP_META[node.data.kind ?? 'zone']
-    const hue: Hue = node.data.hue ?? meta.defaultHue
-
     return (
-      <aside
-        data-kind="group"
-        data-status={status}
-        onClick={stopBubble}
-        onPointerDown={stopBubble}
-        onTouchStart={stopBubble}
-        className={cn(
-          'flex w-full max-w-[356px] touch-manipulation flex-col overflow-hidden rounded-tile border border-glaze-n100 bg-glaze-n0',
-          className,
-        )}
-        style={{
-          boxShadow: '0 10px 28px rgba(18, 58, 92, 0.1), 0 1px 4px rgba(18, 58, 92, 0.05)',
-        }}
-      >
-        <div className="flex items-start justify-between gap-3 px-5 pt-5 pb-3">
-          <div className="min-w-0">
-            <div className="flex items-center gap-2">
-              <HueTag hue={hue} size="xs" tone="solid">
-                {node.data.badge ?? meta.label}
-              </HueTag>
-              <StatusPill status={status} size="sm">
-                {node.data.summary ?? SEMANTIC_TOKENS[status].label}
-              </StatusPill>
-            </div>
-            <h3 className="m-0 mt-2 truncate font-glaze-display text-[17px] font-extrabold text-glaze-n900">
-              {node.data.label}
-            </h3>
-            {node.data.subtitle && (
-              <p className="m-0 mt-0.5 font-glaze-mono text-[12px] text-glaze-n600">
-                {node.data.subtitle}
-              </p>
-            )}
-          </div>
-          {onClose && (
-            <Button
-              type="button"
-              size="icon"
-              variant="ghost"
-              className="h-8 w-8 shrink-0 touch-manipulation"
-              onClick={handleCloseClick}
-              aria-label="关闭"
-            >
-              <X size={15} />
-            </Button>
-          )}
-        </div>
-
-        <ScrollArea className="max-h-[calc(100vh-220px)] flex-1">
-          <div className="flex flex-col gap-3 px-5 pb-5">
-            <span className="text-[12px] font-semibold text-glaze-n700">
-              区域内节点（{children.length}）
-            </span>
-            <div className="flex flex-col gap-1.5">
-              {children.map((child) => {
-                const cStatus = nodeStatusOverrides?.get(child.id) ?? child.data.status ?? 'normal'
-                return (
-                  <button
-                    key={child.id}
-                    type="button"
-                    onClick={() => onSelect?.({ type: 'node', id: child.id })}
-                    className="flex cursor-pointer items-center justify-between gap-2 rounded-control bg-glaze-n25 px-3 py-2.5 text-left transition-colors hover:bg-glaze-sky-50"
-                  >
-                    <div className="min-w-0">
-                      <div className="truncate text-[13px] font-semibold text-glaze-n900">
-                        {child.data.label}
-                      </div>
-                      {(child.data.subtitle || child.data.address) && (
-                        <div className="truncate font-glaze-mono text-[11px] text-glaze-n600">
-                          {child.data.subtitle ?? child.data.address}
-                        </div>
-                      )}
-                    </div>
-                    <StatusDot status={cStatus} size="sm" animated={cStatus !== 'normal'} />
-                  </button>
-                )
-              })}
-            </div>
-          </div>
-        </ScrollArea>
-      </aside>
+      <TopologyInspectorContent data-kind="group" data-status={status} {...props}>
+        <GroupView node={node} {...viewProps} />
+      </TopologyInspectorContent>
     )
   }
 
-  // Standard TopologyNodeItem
-  const kind = node.data.kind ?? 'service'
-  const kindMeta = TOPOLOGY_KIND_META[kind]
-  const hue: Hue = node.data.hue ?? kindMeta.defaultHue
-  const status: Status = nodeStatusOverrides?.get(node.id) ?? node.data.status ?? 'normal'
-  const sem = SEMANTIC_TOKENS[status]
-
-  const upstreamEdges = edges.filter((e) => e.target === node.id)
-  const downstreamEdges = edges.filter((e) => e.source === node.id)
-
   return (
-    <aside
-      data-kind={kind}
-      data-status={status}
-      onClick={stopBubble}
-      onPointerDown={stopBubble}
-      onTouchStart={stopBubble}
-      className={cn(
-        'flex w-full max-w-[356px] touch-manipulation flex-col overflow-hidden rounded-tile border border-glaze-n100 bg-glaze-n0',
-        className,
-      )}
-      style={{
-        boxShadow: '0 10px 28px rgba(18, 58, 92, 0.1), 0 1px 4px rgba(18, 58, 92, 0.05)',
-      }}
-    >
-      {/* Header */}
-      <div className="flex items-start justify-between gap-3 px-5 pt-5 pb-3">
-        <div className="flex min-w-0 items-center gap-3">
-          <ItemIcon hue={hue} size="md">
-            {node.data.icon ?? <TopologyKindIcon kind={kind} size={18} />}
-          </ItemIcon>
-          <div className="min-w-0">
-            <h3 className="m-0 truncate font-glaze-display text-[16px] font-extrabold text-glaze-n900">
-              {node.data.label}
-            </h3>
-            <p className="m-0 mt-0.5 truncate font-glaze-mono text-[12px] text-glaze-n600">
-              {node.data.address ?? node.data.subtitle ?? kindMeta.label}
-            </p>
-          </div>
-        </div>
-        {onClose && (
-          <Button
-            type="button"
-            size="icon"
-            variant="ghost"
-            className="h-8 w-8 shrink-0 touch-manipulation"
-            onClick={handleCloseClick}
-            aria-label="关闭"
-          >
-            <X size={15} />
-          </Button>
-        )}
-      </div>
-
-      <ScrollArea className="max-h-[calc(100vh-230px)] flex-1">
-        <div className="flex flex-col gap-4 px-5 pb-5">
-          {/* Status + Tags */}
-          <div className="flex flex-wrap items-center gap-1.5">
-            <StatusPill status={status}>
-              {isFaultInjected
-                ? '模拟故障中'
-                : status === 'error'
-                  ? '故障'
-                  : status === 'warning'
-                    ? '降级'
-                    : node.data.statusLabel ?? sem.label}
-            </StatusPill>
-            <HueTag hue={hue} size="xs">
-              {node.data.layer ?? kindMeta.label}
-            </HueTag>
-            {node.data.location && (
-              <span className="rounded-full bg-glaze-n50 px-2 py-0.5 font-glaze-mono text-[11px] font-medium text-glaze-n700">
-                {node.data.location}
-              </span>
-            )}
-          </div>
-
-          {node.data.description && (
-            <p className="m-0 text-[13px] leading-5 text-glaze-n700">{node.data.description}</p>
-          )}
-
-          {/* Metrics Grid */}
-          {node.data.metrics && node.data.metrics.length > 0 && (
-            <div className="grid grid-cols-2 gap-2">
-              {node.data.metrics.map((m, idx) => (
-                <div key={idx} className="rounded-control bg-glaze-n25 p-3">
-                  <span className="block text-[11px] font-medium text-glaze-n500">{m.label}</span>
-                  <span
-                    className="mt-0.5 block font-glaze-mono text-[15px] font-bold"
-                    style={{
-                      color: m.status ? SEMANTIC_TOKENS[m.status].ink : 'var(--glaze-n900)',
-                    }}
-                  >
-                    {m.value}
-                  </span>
-                </div>
-              ))}
-            </div>
-          )}
-
-          {/* Live Telemetry SparkChart */}
-          {node.data.series && node.data.series.length > 1 && (
-            <div className="rounded-inner bg-glaze-n25 p-3.5">
-              <div className="mb-2 flex items-center justify-between text-[12px]">
-                <span className="font-semibold text-glaze-n700">
-                  {node.data.seriesLabel ?? '负载趋势'}
-                </span>
-                <span className="font-glaze-mono text-[11px] text-glaze-n500">
-                  {node.data.series[node.data.series.length - 1]}
-                  {node.data.seriesUnit ?? ''}
-                </span>
-              </div>
-              <SparkChart
-                data={node.data.series}
-                variant="area"
-                hue={status === 'error' ? 'coral' : status === 'warning' ? 'peach' : hue}
-                height={62}
-                label={node.data.seriesLabel ?? '指标'}
-                unit={node.data.seriesUnit}
-              />
-            </div>
-          )}
-
-          {/* Connected Upstream & Downstream Hops */}
-          {(upstreamEdges.length > 0 || downstreamEdges.length > 0) && (
-            <div className="flex flex-col gap-2.5">
-              {upstreamEdges.length > 0 && (
-                <div className="flex flex-col gap-1.5">
-                  <span className="text-[11px] font-semibold text-glaze-n500">
-                    上游入口（{upstreamEdges.length}）
-                  </span>
-                  {upstreamEdges.map((edge) => {
-                    const peer = nodeMap.get(edge.source)
-                    if (!peer) return null
-                    const eStatus = edgeStatusOverrides?.get(edge.id) ?? edge.data?.status ?? 'normal'
-                    return (
-                      <button
-                        key={edge.id}
-                        type="button"
-                        onClick={() => onSelect?.({ type: 'node', id: peer.id })}
-                        className="flex cursor-pointer items-center justify-between gap-2 rounded-item bg-glaze-n25 px-3 py-2 text-left transition-colors hover:bg-glaze-sky-50"
-                      >
-                        <span className="inline-flex min-w-0 items-center gap-2 text-[12.5px] font-semibold text-glaze-n900">
-                          <ArrowRight size={12} className="shrink-0 text-glaze-sky-500" />
-                          <span className="truncate">{peer.data.label}</span>
-                        </span>
-                        <span className="inline-flex shrink-0 items-center gap-1.5 font-glaze-mono text-[11px] text-glaze-n600">
-                          {edge.data?.latency ?? edge.data?.bandwidth ?? edge.data?.protocol}
-                          <StatusDot status={eStatus} size="sm" animated={false} />
-                        </span>
-                      </button>
-                    )
-                  })}
-                </div>
-              )}
-
-              {downstreamEdges.length > 0 && (
-                <div className="flex flex-col gap-1.5">
-                  <span className="text-[11px] font-semibold text-glaze-n500">
-                    下游依赖（{downstreamEdges.length}）
-                  </span>
-                  {downstreamEdges.map((edge) => {
-                    const peer = nodeMap.get(edge.target)
-                    if (!peer) return null
-                    const eStatus = edgeStatusOverrides?.get(edge.id) ?? edge.data?.status ?? 'normal'
-                    return (
-                      <button
-                        key={edge.id}
-                        type="button"
-                        onClick={() => onSelect?.({ type: 'node', id: peer.id })}
-                        className="flex cursor-pointer items-center justify-between gap-2 rounded-item bg-glaze-n25 px-3 py-2 text-left transition-colors hover:bg-glaze-periwinkle-50"
-                      >
-                        <span className="inline-flex min-w-0 items-center gap-2 text-[12.5px] font-semibold text-glaze-n900">
-                          <ArrowRight size={12} className="shrink-0 text-glaze-periwinkle-500" />
-                          <span className="truncate">{peer.data.label}</span>
-                        </span>
-                        <span className="inline-flex shrink-0 items-center gap-1.5 font-glaze-mono text-[11px] text-glaze-n600">
-                          {edge.data?.latency ?? edge.data?.bandwidth ?? edge.data?.protocol}
-                          <StatusDot status={eStatus} size="sm" animated={false} />
-                        </span>
-                      </button>
-                    )
-                  })}
-                </div>
-              )}
-            </div>
-          )}
-
-          {/* Recent Alerts / Events */}
-          {node.data.events && node.data.events.length > 0 && (
-            <div className="flex flex-col gap-1.5">
-              <span className="text-[11px] font-semibold text-glaze-n500">最近事件</span>
-              <div className="flex flex-col gap-1.5 rounded-inner bg-glaze-n25 p-3">
-                {node.data.events.map((ev) => (
-                  <div key={ev.id} className="flex items-start gap-2 text-[12px]">
-                    <StatusDot status={ev.status} size="sm" animated={false} className="mt-1 shrink-0" />
-                    <div className="min-w-0 flex-1">
-                      <span className="block text-glaze-n900">{ev.message}</span>
-                      <span className="font-glaze-mono text-[11px] text-glaze-n500">{ev.time}</span>
-                    </div>
-                  </div>
-                ))}
-              </div>
-            </div>
-          )}
-
-          {/* Fault Simulation & Footer Actions */}
-          {(onToggleFault || footerActions) && (
-            <div className="flex flex-wrap items-center gap-2 pt-1">
-              {onToggleFault && (
-                <Button
-                  size="sm"
-                  variant={isFaultInjected ? 'secondary' : 'danger'}
-                  onClick={() => onToggleFault(node.id)}
-                  className="flex-1"
-                >
-                  <WarningCircle size={15} weight="bold" />
-                  <span>{isFaultInjected ? '恢复节点' : '模拟故障'}</span>
-                </Button>
-              )}
-              {footerActions}
-            </div>
-          )}
-        </div>
-      </ScrollArea>
-    </aside>
+    <TopologyInspectorContent data-kind={node.data.kind ?? 'service'} data-status={status} {...props}>
+      <NodeView node={node} {...viewProps} />
+    </TopologyInspectorContent>
   )
 }

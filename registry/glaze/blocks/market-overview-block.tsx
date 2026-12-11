@@ -423,7 +423,7 @@ export function MarketOverviewBlock({
           {subtitle && <span className="text-[12.5px] text-glaze-n600">{subtitle}</span>}
         </div>
         <div className="flex flex-wrap items-center gap-2">
-          <StatusPill status={market.sessionStatus} label={market.session} />
+          <StatusPill status={market.sessionStatus}>{market.session}</StatusPill>
           <SegmentedControl
             size="sm"
             value={market.id}

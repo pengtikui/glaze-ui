@@ -45,7 +45,7 @@ export function ChatPreviewCard({
     <Tile size="l" tone={tone} className="justify-between gap-3">
       <div className="flex items-center justify-between gap-2">
         <span className="font-glaze-display text-[18px] font-extrabold">{channel}</span>
-        <StatusPill status="normal" label={onlineLabel} size="sm" />
+        <StatusPill status="normal" size="sm">{onlineLabel}</StatusPill>
       </div>
 
       <Conversation className="min-h-0 flex-1 rounded-inner bg-glaze-n25/75">
@@ -53,14 +53,13 @@ export function ChatPreviewCard({
           {list.slice(-6).map((m, i) => (
             <Message key={i} from={m.mine ? 'user' : 'assistant'}>
               <MessageContent
-                from={m.mine ? 'user' : 'assistant'}
                 className="px-3.5 py-2 text-[13px] leading-snug"
               >
                 <div>{m.text}</div>
                 <div
                   className={
                     m.mine
-                      ? 'mt-1 text-right text-[10px] text-white/65'
+                      ? 'mt-1 text-right text-[10px] text-glaze-n0/65'
                       : 'mt-1 text-[10px] text-glaze-n500'
                   }
                 >
@@ -74,7 +73,7 @@ export function ChatPreviewCard({
 
       <div className="flex items-center gap-2">
         <Input
-          inputSize="sm"
+          size="sm"
           value={draft}
           onChange={(e) => setDraft(e.target.value)}
           onKeyDown={(e) => e.key === 'Enter' && handleSend()}

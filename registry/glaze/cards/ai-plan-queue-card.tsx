@@ -1,4 +1,12 @@
-import { AiPlan, AiPlanContent, AiPlanHeader, AiPlanStep, type AiPlanStepItem } from '@/components/ui/ai-plan'
+import {
+  AiPlan,
+  AiPlanContent,
+  AiPlanDescription,
+  AiPlanHeader,
+  AiPlanStep,
+  AiPlanTitle,
+  type AiPlanStepItem,
+} from '@/components/ui/ai-plan'
 import { AiQueue, type AiQueueTask } from '@/components/ui/ai-suggestions'
 import { Tile } from '@/components/ui/tile'
 import type { Hue, TileTone } from '@/lib/tokens'
@@ -24,15 +32,16 @@ export function AiPlanQueueCard({
 
   return (
     <Tile size="t" tone={tone} className="justify-start gap-3">
-      <AiPlan defaultOpen>
-        <AiPlanHeader
-          title={planTitle}
-          description={planDescription}
-          completed={completed}
-          total={steps.length}
-          hue={hue}
-          streaming={steps.some((s) => s.status === 'running')}
-        />
+      <AiPlan
+        completed={completed}
+        total={steps.length}
+        hue={hue}
+        streaming={steps.some((s) => s.status === 'running')}
+      >
+        <AiPlanHeader>
+          <AiPlanTitle>{planTitle}</AiPlanTitle>
+          {planDescription && <AiPlanDescription>{planDescription}</AiPlanDescription>}
+        </AiPlanHeader>
         <AiPlanContent>
           {steps.map((step) => (
             <AiPlanStep

@@ -3,9 +3,9 @@ import { cn } from 'cn'
 import { Button } from '@/components/ui/button'
 import { NumberField } from '@/components/ui/number-field'
 import { SegmentedControl } from '@/components/ui/segmented-control'
-import { Select } from '@/components/ui/select'
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select'
 import { Tile } from '@/components/ui/tile'
-import { TILE_THEMES, glass, type TileTone } from '@/lib/tokens'
+import { alpha, TILE_THEMES, glass, type TileTone } from '@/lib/tokens'
 
 export type TradeSide = 'buy' | 'sell'
 export type TradeOrderType = 'limit' | 'market'
@@ -126,7 +126,7 @@ export function TradeTicketCard({
     : `${sideLabel} ${name}`
 
   const innerBg = theme.dark
-    ? 'rgba(255,255,255,0.08)'
+    ? alpha(theme.ink, 8)
     : theme.id === 'white'
       ? 'var(--glaze-n25)'
       : glass(0.68)
@@ -170,18 +170,28 @@ export function TradeTicketCard({
         <div className="grid grid-cols-1 items-center gap-3 sm:grid-cols-2">
           <SegmentedControl
             dark={theme.dark}
-            ariaLabel="买卖方向"
+            aria-label="买卖方向"
             value={side}
             onValueChange={setSide}
             options={SIDE_OPTIONS}
-            className="flex w-full"
-            listClassName={cn('grid h-11 w-full grid-cols-2', SIDE_ACCENT[side])}
+            className={cn('grid h-11 w-full grid-cols-2', SIDE_ACCENT[side])}
           />
           <Select
+            items={TYPE_OPTIONS}
             value={type}
             onValueChange={(v) => setType(v === 'market' ? 'market' : 'limit')}
-            options={TYPE_OPTIONS}
-          />
+          >
+            <SelectTrigger>
+              <SelectValue placeholder="请选择" />
+            </SelectTrigger>
+            <SelectContent>
+              {TYPE_OPTIONS.map((o) => (
+                <SelectItem key={o.value} value={o.value}>
+                  {o.label}
+                </SelectItem>
+              ))}
+            </SelectContent>
+          </Select>
         </div>
 
         <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">

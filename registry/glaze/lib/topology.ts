@@ -144,10 +144,15 @@ export interface TopologyEdgeData extends Record<string, unknown> {
   description?: string
 }
 
-export type TopologyNodeItem = Node<TopologyNodeData, 'topologyNode'>
+/**
+ * 内置节点的类型名是 `topologyNode`。自定义节点起一个新名字（如 `'service'`），在
+ * `TopologyCanvas` 的 `nodeTypes` 里注册；数据仍是 `TopologyNodeData`，追踪、筛选和检查器照常可用。
+ */
+export type TopologyNodeItem<TType extends string = string> = Node<TopologyNodeData, TType>
 export type TopologyGroupItem = Node<TopologyGroupData, 'topologyGroup'>
 export type TopologyFlowNode = TopologyNodeItem | TopologyGroupItem
-export type TopologyFlowEdge = Edge<TopologyEdgeData, 'topologyEdge'>
+/** 内置连线的类型名是 `topologyEdge`；自定义连线同理，在 `edgeTypes` 里注册。 */
+export type TopologyFlowEdge<TType extends string = string> = Edge<TopologyEdgeData, TType>
 
 export interface TopologyTraceResult {
   /** Highlighted node IDs (includes focus node or edge endpoints + traversed hops) */
@@ -458,13 +463,19 @@ function loadElk() {
 }
 
 /**
- * Accurately estimate a Glaze TopologyNode's rendered bounding box from its content
- * (or use React Flow's `node.measured` dimensions when already rendered).
+ * Estimate a node's rendered box for auto-layout. Priority: the node's own `width` /
+ * `height` (set these on custom node types whose size differs from the built-in card),
+ * React Flow's `measured` size, `style.width` / `style.height`, then an estimate of the
+ * built-in card from its data.
  */
 export function estimateTopologyNodeSize(
   node: TopologyNodeItem,
   defaultDensity: 'compact' | 'detailed' = 'detailed',
 ): { width: number; height: number } {
+  if (node.width && node.height) {
+    return { width: Math.ceil(node.width), height: Math.ceil(node.height) }
+  }
+
   if (
     node.measured?.width &&
     node.measured?.height &&

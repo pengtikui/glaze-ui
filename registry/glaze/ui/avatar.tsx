@@ -1,117 +1,110 @@
+import * as React from 'react'
 import { Avatar as BaseAvatar } from '@base-ui/react/avatar'
 import { cn } from 'cn'
-import { HUE_PALETTES, type Hue } from '@/lib/tokens'
+import type { Hue } from '@/lib/tokens'
 
-export interface AvatarProps {
-  src?: string
-  alt?: string
-  fallback: string
+export type AvatarSize = 'xs' | 'sm' | 'md' | 'lg'
+
+export interface AvatarProps
+  extends Omit<React.ComponentProps<typeof BaseAvatar.Root>, 'className'> {
+  /** 没有图片时的底色 */
   hue?: Hue
-  size?: 'xs' | 'sm' | 'md' | 'lg'
-  ringWidth?: number
-  ringColor?: string
+  /** 尺寸：xs 24px、sm 32px、md 40px、lg 48px */
+  size?: AvatarSize
   className?: string
 }
 
-const AVATAR_SIZES = {
+const SIZE_CLASSES: Record<AvatarSize, string> = {
   xs: 'h-6 w-6 text-[10px]',
   sm: 'h-8 w-8 text-[12px]',
   md: 'h-10 w-10 text-[14px]',
   lg: 'h-12 w-12 text-[16px]',
 }
 
-export function Avatar({
-  src,
-  alt = '',
-  fallback,
-  hue = 'periwinkle',
-  size = 'md',
-  ringWidth = 0,
-  ringColor = 'var(--glaze-n0)',
-  className,
-}: AvatarProps) {
-  const palette = HUE_PALETTES[hue]
+const HUE_CLASSES: Record<Hue, string> = {
+  sky: 'bg-glaze-sky-100 text-glaze-sky-700',
+  mint: 'bg-glaze-mint-100 text-glaze-mint-700',
+  peach: 'bg-glaze-peach-100 text-glaze-peach-700',
+  lilac: 'bg-glaze-lilac-100 text-glaze-lilac-700',
+  rose: 'bg-glaze-rose-100 text-glaze-rose-700',
+  lemon: 'bg-glaze-lemon-100 text-glaze-lemon-700',
+  aqua: 'bg-glaze-aqua-100 text-glaze-aqua-700',
+  periwinkle: 'bg-glaze-periwinkle-100 text-glaze-periwinkle-700',
+  coral: 'bg-glaze-coral-100 text-glaze-coral-700',
+}
+
+export function Avatar({ hue = 'periwinkle', size = 'md', className, ...props }: AvatarProps) {
   return (
     <BaseAvatar.Root
+      data-slot="avatar"
+      data-size={size}
       className={cn(
         'relative inline-flex shrink-0 items-center justify-center overflow-hidden rounded-full font-bold select-none',
-        AVATAR_SIZES[size],
+        SIZE_CLASSES[size],
+        HUE_CLASSES[hue],
         className,
       )}
-      style={{
-        backgroundColor: palette[100],
-        color: palette[700],
-        boxShadow: ringWidth > 0 ? `0 0 0 ${ringWidth}px ${ringColor}` : undefined,
-      }}
-    >
-      {src && (
-        <BaseAvatar.Image
-          src={src}
-          alt={alt}
-          className="h-full w-full object-cover"
-        />
-      )}
-      <BaseAvatar.Fallback className="flex h-full w-full items-center justify-center">
-        {fallback}
-      </BaseAvatar.Fallback>
-    </BaseAvatar.Root>
+      {...props}
+    />
   )
 }
 
-export interface AvatarGroupItem {
-  label: string
-  hue: Hue
-  src?: string
+export function AvatarImage({
+  className,
+  ...props
+}: React.ComponentProps<typeof BaseAvatar.Image>) {
+  return (
+    <BaseAvatar.Image
+      data-slot="avatar-image"
+      className={cn('h-full w-full object-cover', className)}
+      {...props}
+    />
+  )
 }
 
-export function AvatarGroup({
-  items,
-  size = 'sm',
-  ringColor = 'var(--glaze-n0)',
-  overflowBg = 'var(--glaze-n50)',
-  overflowFg = 'var(--glaze-n700)',
-  max,
+export function AvatarFallback({
   className,
-}: {
-  items: AvatarGroupItem[]
-  size?: 'xs' | 'sm' | 'md' | 'lg'
-  ringColor?: string
-  overflowBg?: string
-  overflowFg?: string
-  max?: number
-  className?: string
-}) {
-  const visible = max ? items.slice(0, max) : items
-  const extra = max && items.length > max ? items.length - max : 0
-
+  ...props
+}: React.ComponentProps<typeof BaseAvatar.Fallback>) {
   return (
-    <div className={cn('flex items-center -space-x-2', className)}>
-      {visible.map((item, idx) => (
-        <Avatar
-          key={`${item.label}-${idx}`}
-          src={item.src}
-          fallback={item.label}
-          hue={item.hue}
-          size={size}
-          ringWidth={2}
-          ringColor={ringColor}
-        />
-      ))}
-      {extra > 0 && (
-        <span
-          className={cn(
-            'relative inline-flex shrink-0 items-center justify-center rounded-full font-bold',
-            AVATAR_SIZES[size],
-          )}
-          style={{
-            backgroundColor: overflowBg,
-            color: overflowFg,
-            boxShadow: `0 0 0 2px ${ringColor}`,
-          }}
-        >
-          +{extra}
-        </span>
+    <BaseAvatar.Fallback
+      data-slot="avatar-fallback"
+      className={cn('flex h-full w-full items-center justify-center', className)}
+      {...props}
+    />
+  )
+}
+
+/** 叠放的一组头像。每个头像带一圈与所在卡片同色的描边，`className` 里用 `*:ring-…` 改色。 */
+export function AvatarGroup({ className, ...props }: React.ComponentProps<'div'>) {
+  return (
+    <div
+      data-slot="avatar-group"
+      className={cn(
+        'flex items-center -space-x-2 *:ring-2 *:ring-[color:var(--tile-bg,var(--glaze-n0))]',
+        className,
       )}
-    </div>
+      {...props}
+    />
+  )
+}
+
+export interface AvatarGroupCountProps extends React.ComponentProps<'span'> {
+  /** 与同组头像一致的尺寸 */
+  size?: AvatarSize
+}
+
+/** 头像组末尾的「+N」。 */
+export function AvatarGroupCount({ size = 'md', className, ...props }: AvatarGroupCountProps) {
+  return (
+    <span
+      data-slot="avatar-group-count"
+      className={cn(
+        'relative inline-flex shrink-0 items-center justify-center rounded-full bg-glaze-n50 font-bold text-glaze-n700',
+        SIZE_CLASSES[size],
+        className,
+      )}
+      {...props}
+    />
   )
 }

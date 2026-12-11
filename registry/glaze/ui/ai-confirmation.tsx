@@ -1,12 +1,17 @@
 import * as React from 'react'
 import { Check, ShieldCheck, ShieldWarning, X } from '@phosphor-icons/react'
 import { cn } from 'cn'
-import { Button } from '@/components/ui/button'
+import { Button, type ButtonProps } from '@/components/ui/button'
 import { StatusPill } from '@/components/ui/status-pill'
 import { HUE_PALETTES, type Hue } from '@/lib/tokens'
 
 export type AiConfirmationState = 'requested' | 'approved' | 'rejected'
 export type AiConfirmationRisk = 'low' | 'medium' | 'high'
+
+export interface AiConfirmationProps extends React.ComponentProps<'div'> {
+  state?: AiConfirmationState
+  risk?: AiConfirmationRisk
+}
 
 const RISK_HUE: Record<AiConfirmationRisk, Hue> = {
   low: 'sky',
@@ -20,109 +25,186 @@ const RISK_LABEL: Record<AiConfirmationRisk, string> = {
   high: '高风险',
 }
 
-export interface AiConfirmationProps
-  extends Omit<React.HTMLAttributes<HTMLDivElement>, 'title'> {
-  state?: AiConfirmationState
-  risk?: AiConfirmationRisk
-  title: React.ReactNode
-  description?: React.ReactNode
-  /** Optional tool name or command preview */
-  command?: string
-  approveLabel?: string
-  rejectLabel?: string
-  onApprove?: () => void
-  onReject?: () => void
+const SURFACE: Record<Hue, string> = {
+  sky: 'bg-glaze-sky-50 text-glaze-sky-900',
+  mint: 'bg-glaze-mint-50 text-glaze-mint-900',
+  peach: 'bg-glaze-peach-50 text-glaze-peach-900',
+  lilac: 'bg-glaze-lilac-50 text-glaze-lilac-900',
+  rose: 'bg-glaze-rose-50 text-glaze-rose-900',
+  lemon: 'bg-glaze-lemon-50 text-glaze-lemon-900',
+  aqua: 'bg-glaze-aqua-50 text-glaze-aqua-900',
+  periwinkle: 'bg-glaze-periwinkle-50 text-glaze-periwinkle-900',
+  coral: 'bg-glaze-coral-50 text-glaze-coral-900',
 }
+
+interface AiConfirmationContextValue {
+  state: AiConfirmationState
+  risk: AiConfirmationRisk
+  hue: Hue
+}
+
+const AiConfirmationContext = React.createContext<AiConfirmationContextValue>({
+  state: 'requested',
+  risk: 'medium',
+  hue: 'peach',
+})
 
 export function AiConfirmation({
   state = 'requested',
   risk = 'medium',
-  title,
-  description,
-  command,
-  approveLabel = '批准',
-  rejectLabel = '拒绝',
-  onApprove,
-  onReject,
+  className,
+  ...props
+}: AiConfirmationProps) {
+  const hue: Hue = state === 'approved' ? 'mint' : state === 'rejected' ? 'rose' : RISK_HUE[risk]
+  const value = React.useMemo(() => ({ state, risk, hue }), [state, risk, hue])
+
+  return (
+    <AiConfirmationContext.Provider value={value}>
+      <div
+        data-slot="ai-confirmation"
+        data-state={state}
+        data-risk={risk}
+        className={cn('flex w-full flex-col gap-3 rounded-inner p-4', SURFACE[hue], className)}
+        {...props}
+      />
+    </AiConfirmationContext.Provider>
+  )
+}
+
+export interface AiConfirmationHeaderProps extends React.ComponentProps<'div'> {
+  /** 替换左侧的盾牌图标 */
+  icon?: React.ReactNode
+}
+
+/** 图标、标题区和右侧状态标签；children 放 AiConfirmationTitle、AiConfirmationDescription。 */
+export function AiConfirmationHeader({
+  icon,
   className,
   children,
   ...props
-}: AiConfirmationProps) {
-  const hue: Hue =
-    state === 'approved' ? 'mint' : state === 'rejected' ? 'rose' : RISK_HUE[risk]
+}: AiConfirmationHeaderProps) {
+  const { state, hue } = React.useContext(AiConfirmationContext)
   const palette = HUE_PALETTES[hue]
 
   return (
     <div
-      data-state={state}
-      data-risk={risk}
-      className={cn('flex w-full flex-col gap-3 rounded-inner p-4', className)}
-      style={{ backgroundColor: palette[50], color: palette[900] }}
+      data-slot="ai-confirmation-header"
+      className={cn('flex flex-wrap items-start justify-between gap-2', className)}
       {...props}
     >
-      <div className="flex flex-wrap items-start justify-between gap-2">
-        <div className="flex min-w-0 items-start gap-2.5">
-          <span
-            className="mt-0.5 inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-icon"
-            style={{ backgroundColor: palette[100], color: palette[700] }}
-          >
-            {state === 'approved' ? (
+      <div className="flex min-w-0 items-start gap-2.5">
+        <span
+          className="mt-0.5 inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-icon"
+          style={{ backgroundColor: palette[100], color: palette[700] }}
+        >
+          {icon ??
+            (state === 'approved' ? (
               <ShieldCheck size={17} weight="duotone" />
             ) : (
               <ShieldWarning size={17} weight="duotone" />
-            )}
-          </span>
-          <div className="min-w-0">
-            <div className="flex flex-wrap items-center gap-2">
-              <span className="font-glaze-display text-[14px] font-extrabold">{title}</span>
-              <span
-                className="rounded-full px-2 py-0.5 text-[10.5px] font-bold"
-                style={{ backgroundColor: palette[100], color: palette[700] }}
-              >
-                {RISK_LABEL[risk]}
-              </span>
-            </div>
-            {description && (
-              <p className="m-0 mt-0.5 text-[12.5px] leading-relaxed" style={{ color: palette[700] }}>
-                {description}
-              </p>
-            )}
-          </div>
-        </div>
-
-        {state === 'approved' && <StatusPill status="normal" label="已批准" size="sm" />}
-        {state === 'rejected' && <StatusPill status="error" label="已拒绝" size="sm" />}
-        {state === 'requested' && <StatusPill status="warning" label="等待确认" size="sm" />}
+            ))}
+        </span>
+        <div className="min-w-0">{children}</div>
       </div>
 
-      {command && (
-        <pre className="m-0 overflow-x-auto rounded-item glaze-glass-85 px-3 py-2 font-glaze-mono text-[12px] text-glaze-n900">
-          <code>{command}</code>
-        </pre>
-      )}
-
-      {children}
-
-      {state === 'requested' && (onApprove || onReject) && (
-        <div className="flex flex-wrap items-center justify-end gap-2">
-          {onReject && (
-            <Button size="sm" variant="secondary" onClick={onReject}>
-              <X size={13} weight="bold" />
-              <span>{rejectLabel}</span>
-            </Button>
-          )}
-          {onApprove && (
-            <Button
-              size="sm"
-              variant={risk === 'high' ? 'dark-on-coral' : 'primary'}
-              onClick={onApprove}
-            >
-              <Check size={13} weight="bold" />
-              <span>{approveLabel}</span>
-            </Button>
-          )}
-        </div>
-      )}
+      {state === 'approved' && <StatusPill status="normal" size="sm">已批准</StatusPill>}
+      {state === 'rejected' && <StatusPill status="error" size="sm">已拒绝</StatusPill>}
+      {state === 'requested' && <StatusPill status="warning" size="sm">等待确认</StatusPill>}
     </div>
+  )
+}
+
+/** 标题，后面跟风险等级标签。 */
+export function AiConfirmationTitle({ className, children, ...props }: React.ComponentProps<'div'>) {
+  const { risk, hue } = React.useContext(AiConfirmationContext)
+  const palette = HUE_PALETTES[hue]
+
+  return (
+    <div
+      data-slot="ai-confirmation-title"
+      className={cn('flex flex-wrap items-center gap-2', className)}
+      {...props}
+    >
+      <span className="font-glaze-display text-[14px] font-extrabold">{children}</span>
+      <span
+        className="rounded-full px-2 py-0.5 text-[10.5px] font-bold"
+        style={{ backgroundColor: palette[100], color: palette[700] }}
+      >
+        {RISK_LABEL[risk]}
+      </span>
+    </div>
+  )
+}
+
+export function AiConfirmationDescription({
+  className,
+  style,
+  ...props
+}: React.ComponentProps<'p'>) {
+  const { hue } = React.useContext(AiConfirmationContext)
+  return (
+    <p
+      data-slot="ai-confirmation-description"
+      className={cn('m-0 mt-0.5 text-[12.5px] leading-relaxed', className)}
+      style={{ color: HUE_PALETTES[hue][700], ...style }}
+      {...props}
+    />
+  )
+}
+
+/** 待执行的命令或工具调用预览。 */
+export function AiConfirmationCommand({
+  className,
+  children,
+  ...props
+}: React.ComponentProps<'pre'>) {
+  return (
+    <pre
+      data-slot="ai-confirmation-command"
+      className={cn(
+        'm-0 overflow-x-auto rounded-item glaze-glass-85 px-3 py-2 font-glaze-mono text-[12px] text-glaze-n900',
+        className,
+      )}
+      {...props}
+    >
+      <code>{children}</code>
+    </pre>
+  )
+}
+
+/** 批准 / 拒绝按钮区，只在 state 为 requested 时显示。 */
+export function AiConfirmationActions({ className, ...props }: React.ComponentProps<'div'>) {
+  const { state } = React.useContext(AiConfirmationContext)
+  if (state !== 'requested') return null
+  return (
+    <div
+      data-slot="ai-confirmation-actions"
+      className={cn('flex flex-wrap items-center justify-end gap-2', className)}
+      {...props}
+    />
+  )
+}
+
+export function AiConfirmationApprove({ children = '批准', ...props }: ButtonProps) {
+  const { risk } = React.useContext(AiConfirmationContext)
+  return (
+    <Button
+      data-slot="ai-confirmation-approve"
+      size="sm"
+      variant={risk === 'high' ? 'dark-on-coral' : 'primary'}
+      {...props}
+    >
+      <Check size={13} weight="bold" />
+      <span>{children}</span>
+    </Button>
+  )
+}
+
+export function AiConfirmationReject({ children = '拒绝', ...props }: ButtonProps) {
+  return (
+    <Button data-slot="ai-confirmation-reject" size="sm" variant="secondary" {...props}>
+      <X size={13} weight="bold" />
+      <span>{children}</span>
+    </Button>
   )
 }

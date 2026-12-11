@@ -89,12 +89,12 @@ export function WatchlistCard({
   const items = (group?.items ?? []).slice(0, maxRows)
 
   const selectedBg = theme.dark
-    ? 'rgba(255,255,255,0.1)'
+    ? alpha(theme.ink, 10)
     : theme.id === 'white'
       ? 'var(--glaze-n25)'
       : glass(0.6)
   const hoverBg = theme.dark
-    ? 'rgba(255,255,255,0.06)'
+    ? alpha(theme.ink, 6)
     : theme.id === 'white'
       ? alpha('var(--glaze-n25)', 70)
       : glass(0.36)
@@ -124,7 +124,7 @@ export function WatchlistCard({
           <SegmentedControl
             size="sm"
             dark={theme.dark}
-            ariaLabel="自选分组"
+            aria-label="自选分组"
             value={group?.id ?? ''}
             onValueChange={setGroupId}
             options={groups.map((g) => ({ value: g.id, label: g.label }))}
@@ -189,7 +189,7 @@ export function WatchlistCard({
                       variant="line"
                       color={lineColor}
                       strokeWidth={2}
-                      height={30}
+                      className="h-7.5"
                       showTooltip={false}
                       tone={tone}
                     />
@@ -200,7 +200,7 @@ export function WatchlistCard({
                   <span
                     className="w-17 shrink-0 rounded-full py-0.5 text-center text-[11px] font-semibold whitespace-nowrap tabular-nums"
                     style={{
-                      backgroundColor: theme.dark ? 'rgba(255,255,255,0.14)' : token.pillBg,
+                      backgroundColor: theme.dark ? alpha(theme.ink, 14) : token.pillBg,
                       color: theme.dark ? pctInk : token.ink,
                     }}
                   >

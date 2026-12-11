@@ -25,18 +25,50 @@ import {
 } from '@/components/cards/ai-workspace-console-card'
 import {
   AiArtifact,
+  AiArtifactActions,
+  AiArtifactContent,
+  AiArtifactCopyButton,
+  AiArtifactHeader,
+  AiArtifactHeading,
+  AiArtifactTitle,
+  AiArtifactViewToggle,
   AiCheckpoint,
   AiFileTree,
   type AiFileTreeNode,
 } from '@/components/ui/ai-artifact'
-import { AiCodeBlock, AiTerminal } from '@/components/ui/ai-code-block'
+import {
+  AiCodeBlock,
+  AiCodeBlockActions,
+  AiCodeBlockContent,
+  AiCodeBlockCopyButton,
+  AiCodeBlockHeader,
+  AiCodeBlockTitle,
+  AiCodeBlockWrapButton,
+  AiTerminal,
+} from '@/components/ui/ai-code-block'
 import {
   AiConfirmation,
+  AiConfirmationActions,
+  AiConfirmationApprove,
+  AiConfirmationCommand,
+  AiConfirmationDescription,
+  AiConfirmationHeader,
+  AiConfirmationReject,
+  AiConfirmationTitle,
   type AiConfirmationState,
 } from '@/components/ui/ai-confirmation'
 import {
   AiContextMeter,
+  AiContextMeterBreakdown,
+  AiContextMeterContent,
+  AiContextMeterDetails,
+  AiContextMeterHeader,
+  AiContextMeterTrigger,
   AiModelSelector,
+  AiModelSelectorContent,
+  AiModelSelectorItem,
+  AiModelSelectorLabel,
+  AiModelSelectorTrigger,
   type AiContextUsage,
   type AiModelOption,
 } from '@/components/ui/ai-context-meter'
@@ -45,6 +77,7 @@ import {
   AiPlanContent,
   AiPlanHeader,
   AiPlanStep,
+  AiPlanTitle,
   type AiPlanStepItem,
 } from '@/components/ui/ai-plan'
 import {
@@ -86,6 +119,7 @@ import { HueTag } from '@/components/ui/hue-tag'
 import {
   PromptInput,
   PromptInputAction,
+  PromptInputAttachment,
   PromptInputAttachments,
   PromptInputSubmit,
   PromptInputTextarea,
@@ -367,6 +401,7 @@ export function AiStudioDemoPage() {
   const [selectedFile, setSelectedFile] = React.useState('order-api/src/orders.repository.ts')
 
   const [model, setModel] = React.useState('gemini-3-pro')
+  const currentModel = STUDIO_MODELS.find((m) => m.id === model)
   const [deepThink, setDeepThink] = React.useState(true)
   const [webSearch, setWebSearch] = React.useState(true)
   const [draft, setDraft] = React.useState('')
@@ -507,7 +542,7 @@ export function AiStudioDemoPage() {
               <Sparkle size={18} weight="duotone" />
             </span>
             <h1 className="m-0 font-glaze-display text-[18px] leading-tight font-extrabold text-glaze-sky-900">
-              Glaze AI Studio
+              AI 工作台
             </h1>
           </div>
 
@@ -530,14 +565,25 @@ export function AiStudioDemoPage() {
           />
 
           <div className="flex items-center gap-2">
-            <AiModelSelector
-              models={STUDIO_MODELS}
-              value={model}
-              onValueChange={setModel}
-              surface="white"
-              side="bottom"
-            />
-            <AiContextMeter usage={usage} surface="white" />
+            <AiModelSelector value={model} onValueChange={setModel}>
+              <AiModelSelectorTrigger surface="white" hue={currentModel?.hue}>
+                {currentModel?.name}
+              </AiModelSelectorTrigger>
+              <AiModelSelectorContent side="bottom">
+                <AiModelSelectorLabel>选择模型</AiModelSelectorLabel>
+                {STUDIO_MODELS.map((m) => (
+                  <AiModelSelectorItem key={m.id} model={m} />
+                ))}
+              </AiModelSelectorContent>
+            </AiModelSelector>
+            <AiContextMeter usage={usage}>
+              <AiContextMeterTrigger surface="white" />
+              <AiContextMeterContent>
+                <AiContextMeterHeader />
+                <AiContextMeterBreakdown />
+                <AiContextMeterDetails />
+              </AiContextMeterContent>
+            </AiContextMeter>
             {workspaceMode === 'studio' && (
               <Button
                 size="sm"
@@ -615,7 +661,7 @@ export function AiStudioDemoPage() {
                   <Robot size={14} weight="duotone" />
                   <span>智能体</span>
                 </span>
-                <StatusDot status="normal" animated size="sm" />
+                <StatusDot status="normal" mode="ripple" size="sm" />
               </div>
               <span className="text-[11.5px] text-glaze-mint-700">
                 3 个子智能体在线 · 平均首字延迟 0.42s
@@ -636,11 +682,7 @@ export function AiStudioDemoPage() {
                 <span className="font-glaze-display text-[15px] font-extrabold text-glaze-sky-900">
                   {SESSIONS.find((s) => s.id === activeSession)?.title}
                 </span>
-                <StatusPill
-                  status={promptStatus === 'streaming' ? 'info' : 'normal'}
-                  label={promptStatus === 'streaming' ? '正在生成' : '就绪'}
-                  size="sm"
-                />
+                <StatusPill status={promptStatus === 'streaming' ? 'info' : 'normal'} size="sm">{promptStatus === 'streaming' ? '正在生成' : '就绪'}</StatusPill>
               </div>
               <span className="font-glaze-mono text-[11.5px] text-glaze-n500">
                 {STUDIO_MODELS.find((m) => m.id === model)?.name}
@@ -672,16 +714,16 @@ export function AiStudioDemoPage() {
                   <>
                     {/* Turn 1: User */}
                     <Message from="user">
-                      <MessageAvatar from="user" label="PT" />
-                      <MessageContent from="user">
+                      <MessageAvatar label="PT" />
+                      <MessageContent>
                         订单列表接口这两天 P99 超过 800ms，帮我查一下原因并修掉。
                       </MessageContent>
                     </Message>
 
                     {/* Turn 2: Rich Assistant with Reasoning + CoT + Tool + Plan + Citations + Sources */}
                     <Message from="assistant">
-                      <MessageAvatar from="assistant" />
-                      <MessageContent from="assistant">
+                      <MessageAvatar />
+                      <MessageContent>
                         <Reasoning duration={3.6} defaultOpen={false}>
                           <ReasoningTrigger />
                           <ReasoningContent>
@@ -751,13 +793,14 @@ export function AiStudioDemoPage() {
                           </ToolCallContent>
                         </ToolCall>
 
-                        <AiPlan defaultOpen>
-                          <AiPlanHeader
-                            title="修复计划"
-                            completed={planSteps.filter((s) => s.status === 'done').length}
-                            total={planSteps.length}
-                            streaming={approvalState === 'requested'}
-                          />
+                        <AiPlan
+                          completed={planSteps.filter((s) => s.status === 'done').length}
+                          total={planSteps.length}
+                          streaming={approvalState === 'requested'}
+                        >
+                          <AiPlanHeader>
+                            <AiPlanTitle>修复计划</AiPlanTitle>
+                          </AiPlanHeader>
                           <AiPlanContent>
                             {planSteps.map((step) => (
                               <AiPlanStep
@@ -776,14 +819,14 @@ export function AiStudioDemoPage() {
                           <InlineCitation
                             index={1}
                             title={STUDIO_SOURCES[0].title}
-                            url={STUDIO_SOURCES[0].url}
+                            href={STUDIO_SOURCES[0].url}
                             domain={STUDIO_SOURCES[0].domain}
                             snippet={STUDIO_SOURCES[0].snippet}
                           />
                           <InlineCitation
                             index={2}
                             title={STUDIO_SOURCES[2].title}
-                            url={STUDIO_SOURCES[2].url}
+                            href={STUDIO_SOURCES[2].url}
                             domain={STUDIO_SOURCES[2].domain}
                             snippet={STUDIO_SOURCES[2].snippet}
                             hue="sky"
@@ -797,7 +840,7 @@ export function AiStudioDemoPage() {
                               <AiSourceItem
                                 key={src.id}
                                 title={src.title}
-                                url={src.url}
+                                href={src.url}
                                 domain={src.domain}
                                 snippet={src.snippet}
                                 score={src.score}
@@ -843,25 +886,29 @@ export function AiStudioDemoPage() {
 
                     {/* Turn 3: Human-in-the-loop Confirmation */}
                     <Message from="assistant">
-                      <MessageAvatar from="assistant" />
-                      <MessageContent from="assistant">
-                        <AiConfirmation
-                          state={approvalState}
-                          risk="medium"
-                          title="运行测试并执行索引迁移"
-                          description="在 orders 表新增索引 idx_user_created，在线执行，不锁表。"
-                          command="pnpm test && pnpm run db:migrate"
-                          onApprove={handleApprove}
-                          onReject={handleReject}
-                        />
+                      <MessageAvatar />
+                      <MessageContent>
+                        <AiConfirmation state={approvalState} risk="medium">
+                          <AiConfirmationHeader>
+                            <AiConfirmationTitle>运行测试并执行索引迁移</AiConfirmationTitle>
+                            <AiConfirmationDescription>
+                              在 orders 表新增索引 idx_user_created，在线执行，不锁表。
+                            </AiConfirmationDescription>
+                          </AiConfirmationHeader>
+                          <AiConfirmationCommand>pnpm test && pnpm run db:migrate</AiConfirmationCommand>
+                          <AiConfirmationActions>
+                            <AiConfirmationReject onClick={handleReject} />
+                            <AiConfirmationApprove onClick={handleApprove} />
+                          </AiConfirmationActions>
+                        </AiConfirmation>
                       </MessageContent>
                     </Message>
 
                     {/* Dynamic user-submitted turns */}
                     {dynamicTurns.map((turn) => (
                       <Message key={turn.id} from={turn.role}>
-                        <MessageAvatar from={turn.role} label={turn.role === 'user' ? 'PT' : undefined} />
-                        <MessageContent from={turn.role}>
+                        <MessageAvatar label={turn.role === 'user' ? 'PT' : undefined} />
+                        <MessageContent>
                           {turn.reasoning && (
                             <Reasoning
                               isStreaming={turn.streaming}
@@ -898,10 +945,18 @@ export function AiStudioDemoPage() {
               </AiSuggestions>
 
               <PromptInput surface="soft" onSubmit={() => handleSend()}>
-                <PromptInputAttachments
-                  items={attachments}
-                  onRemove={(id) => setAttachments((prev) => prev.filter((a) => a.id !== id))}
-                />
+                <PromptInputAttachments>
+                  {attachments.map((a) => (
+                    <PromptInputAttachment
+                      key={a.id}
+                      name={a.name}
+                      size={a.size}
+                      kind={a.kind}
+                      hue={a.hue}
+                      onRemove={() => setAttachments((prev) => prev.filter((x) => x.id !== a.id))}
+                    />
+                  ))}
+                </PromptInputAttachments>
                 <PromptInputTextarea
                   value={draft}
                   onChange={(e) => setDraft(e.target.value)}
@@ -934,7 +989,14 @@ export function AiStudioDemoPage() {
                   </PromptInputTools>
 
                   <div className="flex items-center gap-2">
-                    <AiContextMeter usage={usage} surface="white" />
+                    <AiContextMeter usage={usage}>
+                      <AiContextMeterTrigger surface="white" />
+                      <AiContextMeterContent>
+                        <AiContextMeterHeader />
+                        <AiContextMeterBreakdown />
+                        <AiContextMeterDetails />
+                      </AiContextMeterContent>
+                    </AiContextMeter>
                     <PromptInputSubmit
                       status={promptStatus}
                       disabled={!draft.trim()}
@@ -969,14 +1031,21 @@ export function AiStudioDemoPage() {
               </div>
 
               {inspectorTab === 'artifact' && (
-                <AiArtifact
-                  title="修复效果预估"
-                  badge="SQL"
-                  copyText={STUDIO_FILES['order-api/migrations/add_orders_index.sql'].code}
-                  className="flex-1 bg-glaze-n25/60"
-                  preview={
+                <AiArtifact className="flex-1 bg-glaze-n25/60">
+                  <AiArtifactHeader>
+                    <AiArtifactHeading>
+                      <AiArtifactTitle badge="SQL">修复效果预估</AiArtifactTitle>
+                    </AiArtifactHeading>
+                    <AiArtifactActions>
+                      <AiArtifactViewToggle />
+                      <AiArtifactCopyButton
+                        text={STUDIO_FILES['order-api/migrations/add_orders_index.sql'].code}
+                      />
+                    </AiArtifactActions>
+                  </AiArtifactHeader>
+                  <AiArtifactContent view="preview">
                     <div className="flex flex-col gap-3">
-                      <Tile tone="periwinkle" padding="compact" className="min-h-28">
+                      <Tile tone="periwinkle" className="p-5 min-h-28">
                         <div className="flex items-center justify-between">
                           <span className="text-[12px] font-bold">订单列表 P99</span>
                           <HueTag hue="periwinkle" size="xs" tone="solid">
@@ -991,13 +1060,13 @@ export function AiStudioDemoPage() {
                         </span>
                       </Tile>
                       <div className="grid grid-cols-2 gap-2.5">
-                        <Tile tone="mint" padding="compact" className="min-h-24">
+                        <Tile tone="mint" className="p-5 min-h-24">
                           <span className="text-[11px] font-bold opacity-80">缓存命中率</span>
                           <span className="mt-auto font-glaze-display text-[20px] font-extrabold">
                             92%
                           </span>
                         </Tile>
-                        <Tile tone="sky" padding="compact" className="min-h-24">
+                        <Tile tone="sky" className="p-5 min-h-24">
                           <span className="text-[11px] font-bold opacity-80">单次扫描行数</span>
                           <span className="mt-auto font-glaze-display text-[20px] font-extrabold">
                             20
@@ -1005,16 +1074,23 @@ export function AiStudioDemoPage() {
                         </Tile>
                       </div>
                     </div>
-                  }
-                  code={
+                  </AiArtifactContent>
+                  <AiArtifactContent view="code">
                     <AiCodeBlock
                       code={STUDIO_FILES['order-api/migrations/add_orders_index.sql'].code}
                       language="sql"
-                      filename="add_orders_index.sql"
-                      maxHeight={340}
-                    />
-                  }
-                />
+                    >
+                      <AiCodeBlockHeader>
+                        <AiCodeBlockTitle>add_orders_index.sql</AiCodeBlockTitle>
+                        <AiCodeBlockActions>
+                          <AiCodeBlockWrapButton />
+                          <AiCodeBlockCopyButton />
+                        </AiCodeBlockActions>
+                      </AiCodeBlockHeader>
+                      <AiCodeBlockContent className="max-h-85" />
+                    </AiCodeBlock>
+                  </AiArtifactContent>
+                </AiArtifact>
               )}
 
               {inspectorTab === 'terminal' && (
@@ -1038,7 +1114,7 @@ export function AiStudioDemoPage() {
                           ? '✖ Command rejected by reviewer.'
                           : '⏳ Waiting for approval...'
                     }
-                    maxHeight={220}
+                    className="max-h-[261px]"
                   />
                   <AiQueue items={queueTasks} title="后台任务" />
                 </div>
@@ -1058,10 +1134,17 @@ export function AiStudioDemoPage() {
                     <AiCodeBlock
                       code={STUDIO_FILES[selectedFile].code}
                       language={STUDIO_FILES[selectedFile].language}
-                      filename={STUDIO_FILES[selectedFile].path}
                       diff={STUDIO_FILES[selectedFile].diff}
-                      maxHeight={260}
-                    />
+                    >
+                      <AiCodeBlockHeader>
+                        <AiCodeBlockTitle>{STUDIO_FILES[selectedFile].path}</AiCodeBlockTitle>
+                        <AiCodeBlockActions>
+                          <AiCodeBlockWrapButton />
+                          <AiCodeBlockCopyButton />
+                        </AiCodeBlockActions>
+                      </AiCodeBlockHeader>
+                      <AiCodeBlockContent className="max-h-65" />
+                    </AiCodeBlock>
                   )}
                 </div>
               )}
@@ -1077,12 +1160,12 @@ export function AiStudioDemoPage() {
                 运行概览
               </h2>
             </div>
-            <StatusPill status="normal" label="4 个模型网关健康" />
+            <StatusPill status="normal">4 个模型网关健康</StatusPill>
           </div>
 
           <Grid>
             <AiAgentStatusCard
-              agentName="Glaze Coder"
+              agentName="代码助手"
               modelName="Gemini 3 Pro"
               status="normal"
               statusText="运行中"
@@ -1119,7 +1202,7 @@ export function AiStudioDemoPage() {
                   label: '比对最近 2 小时发布记录与缓存命中率',
                   status: 'complete',
                   duration: '260ms',
-                  links: [{ label: 'grafana/latency', href: 'https://github.com/pengtikui/glaze-ui' }],
+                  links: [{ label: 'grafana/latency', href: 'https://grafana.yunfan.io/d/latency' }],
                 },
                 { id: '3', label: '生成限速与读副本分流方案', status: 'complete', duration: '390ms' },
               ]}

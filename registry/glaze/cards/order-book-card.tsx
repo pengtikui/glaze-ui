@@ -137,7 +137,7 @@ export function OrderBookCard({
         className="flex items-center justify-between gap-2 rounded-control px-3 py-2"
         style={{
           backgroundColor: theme.dark
-            ? 'rgba(255,255,255,0.08)'
+            ? alpha(theme.ink, 8)
             : theme.id === 'white'
               ? 'var(--glaze-n25)'
               : alpha(theme.ink, 6),
@@ -153,7 +153,7 @@ export function OrderBookCard({
           <span
             className="shrink-0 rounded-full px-2 py-0.5 text-[11px] font-semibold whitespace-nowrap tabular-nums"
             style={{
-              backgroundColor: theme.dark ? 'rgba(255,255,255,0.14)' : token.pillBg,
+              backgroundColor: theme.dark ? alpha(theme.ink, 14) : token.pillBg,
               color: theme.dark ? lastInk : token.ink,
             }}
           >

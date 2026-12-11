@@ -17,11 +17,17 @@ import {
 import { HueTag } from '@/components/ui/hue-tag'
 import { Input } from '@/components/ui/input'
 import { ScrollArea } from '@/components/ui/scroll-area'
-import { Select } from '@/components/ui/select'
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select'
 import { StatusPill } from '@/components/ui/status-pill'
 import { Tile } from '@/components/ui/tile'
 import { useToast } from '@/components/ui/toast'
 import { PRESS_CLASS } from '@/lib/motion'
+
+const TOPIC_OPTIONS = [
+  { value: 'product', label: '产品功能' },
+  { value: 'pricing', label: '价格方案' },
+  { value: 'migration', label: '数据迁移' },
+]
 
 const TIME_SLOTS = [
   '09:30',
@@ -79,7 +85,7 @@ export function CalendarBookingBlock({
             <HueTag hue="periwinkle" size="sm">
               在线预约
             </HueTag>
-            <StatusPill status="normal" label="本周可约" size="sm" />
+            <StatusPill status="normal" size="sm">本周可约</StatusPill>
           </div>
           <h3 className="m-0 font-glaze-display text-[20px] font-extrabold text-glaze-sky-900">
             {meetingTitle}
@@ -228,18 +234,24 @@ export function CalendarBookingBlock({
                 {(field) => (
                   <FormItem field={field}>
                     <FormLabel>咨询主题</FormLabel>
-                    <FormControl>
-                      <Select
-                        surface="white"
-                        value={field.state.value}
-                        onValueChange={(v) => field.handleChange(v ?? 'product')}
-                        options={[
-                          { value: 'product', label: '产品功能' },
-                          { value: 'pricing', label: '价格方案' },
-                          { value: 'migration', label: '数据迁移' },
-                        ]}
-                      />
-                    </FormControl>
+                    <Select
+                      items={TOPIC_OPTIONS}
+                      value={field.state.value}
+                      onValueChange={(v) => field.handleChange(v ?? 'product')}
+                    >
+                      <FormControl>
+                        <SelectTrigger surface="white">
+                          <SelectValue placeholder="请选择" />
+                        </SelectTrigger>
+                      </FormControl>
+                      <SelectContent>
+                        {TOPIC_OPTIONS.map((o) => (
+                          <SelectItem key={o.value} value={o.value}>
+                            {o.label}
+                          </SelectItem>
+                        ))}
+                      </SelectContent>
+                    </Select>
                   </FormItem>
                 )}
               </form.Field>

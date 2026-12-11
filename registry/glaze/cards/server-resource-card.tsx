@@ -1,4 +1,4 @@
-import { Progress } from '@/components/ui/progress'
+import { ProgressRing } from '@/components/ui/progress'
 import { StatusPill } from '@/components/ui/status-pill'
 import { Tile } from '@/components/ui/tile'
 import { TILE_THEMES, type Hue, type TileTone } from '@/lib/tokens'
@@ -28,19 +28,17 @@ export function ServerResourceCard({
         <span className="truncate text-[14px] font-semibold" style={{ color: theme.soft }}>
           {nodeName}
         </span>
-        <StatusPill status="normal" label="健康" size="sm" />
+        <StatusPill status="normal" size="sm">健康</StatusPill>
       </div>
 
       <div className="my-auto grid grid-cols-3 gap-4">
         {items.map((it) => (
           <div key={it.label} className="flex min-w-0 items-center gap-3.5">
-            <Progress
-              variant="ring"
+            <ProgressRing
               value={it.val}
               size={88}
               strokeWidth={8}
               hue={it.hue}
-              trackColor={theme.track}
               showValue
               className="shrink-0"
             />

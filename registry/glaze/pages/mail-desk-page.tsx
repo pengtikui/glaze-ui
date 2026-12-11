@@ -11,9 +11,15 @@ import {
   Tray,
 } from '@phosphor-icons/react'
 import { cn } from 'cn'
-import { Avatar } from '@/components/ui/avatar'
+import { Avatar, AvatarFallback } from '@/components/ui/avatar'
 import { Button } from '@/components/ui/button'
-import { Dialog } from '@/components/ui/dialog'
+import {
+  Dialog,
+  DialogBody,
+  DialogContent,
+  DialogHeader,
+  DialogTitle,
+} from '@/components/ui/dialog'
 import {
   Form,
   FormControl,
@@ -24,7 +30,7 @@ import {
   useForm,
 } from '@/components/ui/form'
 import { HueTag } from '@/components/ui/hue-tag'
-import { Input } from '@/components/ui/input'
+import { Input, InputGroup, InputGroupAddon, InputGroupInput } from '@/components/ui/input'
 import {
   ResizableHandle,
   ResizablePanel,
@@ -76,7 +82,7 @@ const INITIAL_MAILS: MailItem[] = [
     id: 'm1',
     folder: 'inbox',
     sender: '陈思远',
-    email: 'chen@glaze.design',
+    email: 'chen@yunfan.io',
     initials: '陈',
     hue: 'sky',
     subject: '12 月版本评审纪要',
@@ -92,7 +98,7 @@ const INITIAL_MAILS: MailItem[] = [
     id: 'm2',
     folder: 'inbox',
     sender: '林知夏',
-    email: 'lin@glaze.design',
+    email: 'lin@yunfan.io',
     initials: '林',
     hue: 'mint',
     subject: '华东银行私有化部署答疑',
@@ -108,7 +114,7 @@ const INITIAL_MAILS: MailItem[] = [
     id: 'm3',
     folder: 'inbox',
     sender: '周明哲',
-    email: 'zhou@glaze.design',
+    email: 'zhou@yunfan.io',
     initials: '周',
     hue: 'peach',
     subject: '亚太边缘集群 P99 延迟优化周报',
@@ -124,7 +130,7 @@ const INITIAL_MAILS: MailItem[] = [
     id: 'm4',
     folder: 'sent',
     sender: '我 → 许清禾',
-    email: 'xu@glaze.design',
+    email: 'xu@yunfan.io',
     initials: '我',
     hue: 'lilac',
     subject: 'Re: Q4 订阅账单与席位扩容确认',
@@ -218,9 +224,9 @@ export function MailDeskPage() {
               </span>
               <div className="min-w-0 group-data-[collapsible=icon]/sidebar:hidden">
                 <div className="truncate font-glaze-display text-[15px] font-extrabold text-glaze-sky-900">
-                  Glaze Mail
+                  团队邮箱
                 </div>
-                <div className="truncate text-[11px] text-glaze-n600">desk@glaze.design</div>
+                <div className="truncate text-[11px] text-glaze-n600">desk@yunfan.io</div>
               </div>
             </div>
             <Button
@@ -254,15 +260,11 @@ export function MailDeskPage() {
                         <SidebarMenuButton
                           isActive={folder === item.id}
                           tooltip={item.label}
-                          icon={<Icon size={17} weight={folder === item.id ? 'fill' : 'regular'} />}
-                          trailing={
-                            item.badge > 0 ? (
-                              <SidebarMenuBadge>{item.badge}</SidebarMenuBadge>
-                            ) : undefined
-                          }
                           onClick={() => setFolder(item.id)}
                         >
-                          {item.label}
+                          <Icon size={17} weight={folder === item.id ? 'fill' : 'regular'} />
+                          <span>{item.label}</span>
+                          {item.badge > 0 && <SidebarMenuBadge>{item.badge}</SidebarMenuBadge>}
                         </SidebarMenuButton>
                       </SidebarMenuItem>
                     )
@@ -281,12 +283,9 @@ export function MailDeskPage() {
                     { name: '基础设施', color: 'var(--glaze-peach-500)' },
                   ].map((tag) => (
                     <SidebarMenuItem key={tag.name}>
-                      <SidebarMenuButton
-                        tooltip={tag.name}
-                        icon={<Tag size={16} style={{ color: tag.color }} weight="fill" />}
-                        onClick={() => setQuery(tag.name)}
-                      >
-                        {tag.name}
+                      <SidebarMenuButton tooltip={tag.name} onClick={() => setQuery(tag.name)}>
+                        <Tag size={16} style={{ color: tag.color }} weight="fill" />
+                        <span>{tag.name}</span>
                       </SidebarMenuButton>
                     </SidebarMenuItem>
                   ))}
@@ -297,7 +296,7 @@ export function MailDeskPage() {
 
           <SidebarFooter className="p-3">
             <div className="flex items-center gap-2.5 rounded-inner bg-glaze-n25 p-2.5 group-data-[collapsible=icon]/sidebar:justify-center group-data-[collapsible=icon]/sidebar:bg-transparent group-data-[collapsible=icon]/sidebar:p-0">
-              <Avatar fallback="林" hue="periwinkle" size="sm" />
+              <Avatar hue="periwinkle" size="sm"><AvatarFallback>林</AvatarFallback></Avatar>
               <div className="min-w-0 group-data-[collapsible=icon]/sidebar:hidden">
                 <div className="truncate text-[13px] font-bold text-glaze-n900">林知夏</div>
                 <div className="truncate text-[11px] text-glaze-n600">在线 · 值班中</div>
@@ -313,18 +312,20 @@ export function MailDeskPage() {
               <span className="font-glaze-display text-[17px] font-extrabold text-glaze-sky-900">
                 邮件
               </span>
-              <StatusPill status="normal" label="已同步" size="sm" />
+              <StatusPill status="normal" size="sm">已同步</StatusPill>
             </div>
 
             <div className="w-64 sm:w-80">
-              <Input
-                surface="white"
-                inputSize="sm"
-                value={query}
-                onChange={(e) => setQuery(e.target.value)}
-                placeholder="搜索发件人、主题或标签"
-                leadingIcon={<MagnifyingGlass size={15} />}
-              />
+              <InputGroup surface="white" size="sm">
+                <InputGroupAddon>
+                  <MagnifyingGlass size={15} />
+                </InputGroupAddon>
+                <InputGroupInput
+                  value={query}
+                  onChange={(e) => setQuery(e.target.value)}
+                  placeholder="搜索发件人、主题或标签"
+                />
+              </InputGroup>
             </div>
           </header>
 
@@ -369,7 +370,7 @@ export function MailDeskPage() {
                           >
                             <div className="flex items-center justify-between gap-2">
                               <div className="flex items-center gap-2">
-                                <Avatar fallback={m.initials} hue={m.hue} size="xs" />
+                                <Avatar hue={m.hue} size="xs"><AvatarFallback>{m.initials}</AvatarFallback></Avatar>
                                 <span className="text-[13px] font-bold text-glaze-n900">
                                   {m.sender}
                                 </span>
@@ -406,7 +407,7 @@ export function MailDeskPage() {
                     <div className="flex min-h-0 flex-1 flex-col gap-4">
                       <div className="flex flex-wrap items-start justify-between gap-3 border-b border-glaze-n150 pb-4">
                         <div className="flex items-center gap-3">
-                          <Avatar fallback={activeMail.initials} hue={activeMail.hue} size="md" />
+                          <Avatar hue={activeMail.hue} size="md"><AvatarFallback>{activeMail.initials}</AvatarFallback></Avatar>
                           <div>
                             <h1 className="m-0 font-glaze-display text-[20px] font-extrabold text-glaze-sky-900">
                               {activeMail.subject}
@@ -520,77 +521,80 @@ export function MailDeskPage() {
         </SidebarInset>
       </SidebarProvider>
 
-      <Dialog
-        open={composeOpen}
-        onOpenChange={setComposeOpen}
-        title="写邮件"
-      >
-        <Form form={composeForm} className="flex flex-col gap-4">
-          <composeForm.Field
-            name="to"
-            validators={{
-              onChange: ({ value }) => (!value.trim() ? '请填写收件人' : undefined),
-            }}
-          >
-            {(field) => (
-              <FormItem field={field}>
-                <FormLabel required>收件人</FormLabel>
-                <FormControl>
-                  <Input
-                    value={field.state.value}
-                    onBlur={field.handleBlur}
-                    onChange={(e) => field.handleChange(e.target.value)}
-                    placeholder="teammate@glaze.design"
-                  />
-                </FormControl>
-                <FormMessage />
-              </FormItem>
-            )}
-          </composeForm.Field>
+      <Dialog open={composeOpen} onOpenChange={setComposeOpen}>
+        <DialogContent>
+          <DialogHeader>
+            <DialogTitle>写邮件</DialogTitle>
+          </DialogHeader>
+          <DialogBody>
+            <Form form={composeForm} className="flex flex-col gap-4">
+              <composeForm.Field
+                name="to"
+                validators={{
+                  onChange: ({ value }) => (!value.trim() ? '请填写收件人' : undefined),
+                }}
+              >
+                {(field) => (
+                  <FormItem field={field}>
+                    <FormLabel required>收件人</FormLabel>
+                    <FormControl>
+                      <Input
+                        value={field.state.value}
+                        onBlur={field.handleBlur}
+                        onChange={(e) => field.handleChange(e.target.value)}
+                        placeholder="teammate@yunfan.io"
+                      />
+                    </FormControl>
+                    <FormMessage />
+                  </FormItem>
+                )}
+              </composeForm.Field>
 
-          <composeForm.Field
-            name="subject"
-            validators={{
-              onChange: ({ value }) => (!value.trim() ? '请填写主题' : undefined),
-            }}
-          >
-            {(field) => (
-              <FormItem field={field}>
-                <FormLabel required>主题</FormLabel>
-                <FormControl>
-                  <Input
-                    value={field.state.value}
-                    onBlur={field.handleBlur}
-                    onChange={(e) => field.handleChange(e.target.value)}
-                  />
-                </FormControl>
-                <FormMessage />
-              </FormItem>
-            )}
-          </composeForm.Field>
+              <composeForm.Field
+                name="subject"
+                validators={{
+                  onChange: ({ value }) => (!value.trim() ? '请填写主题' : undefined),
+                }}
+              >
+                {(field) => (
+                  <FormItem field={field}>
+                    <FormLabel required>主题</FormLabel>
+                    <FormControl>
+                      <Input
+                        value={field.state.value}
+                        onBlur={field.handleBlur}
+                        onChange={(e) => field.handleChange(e.target.value)}
+                      />
+                    </FormControl>
+                    <FormMessage />
+                  </FormItem>
+                )}
+              </composeForm.Field>
 
-          <composeForm.Field name="body">
-            {(field) => (
-              <FormItem field={field}>
-                <FormLabel>正文</FormLabel>
-                <FormControl>
-                  <Textarea
-                    rows={4}
-                    value={field.state.value}
-                    onChange={(e) => field.handleChange(e.target.value)}
-                  />
-                </FormControl>
-              </FormItem>
-            )}
-          </composeForm.Field>
+              <composeForm.Field name="body">
+                {(field) => (
+                  <FormItem field={field}>
+                    <FormLabel>正文</FormLabel>
+                    <FormControl>
+                      <Textarea
+                        rows={4}
+                        value={field.state.value}
+                        onChange={(e) => field.handleChange(e.target.value)}
+                      />
+                    </FormControl>
+                  </FormItem>
+                )}
+              </composeForm.Field>
 
-          <div className="flex justify-end gap-2 pt-2">
-            <Button type="button" variant="ghost" onClick={() => setComposeOpen(false)}>
-              取消
-            </Button>
-            <FormSubmit variant="primary">发送</FormSubmit>
-          </div>
-        </Form>
+              <div className="flex justify-end gap-2 pt-2">
+                <Button type="button" variant="ghost" onClick={() => setComposeOpen(false)}>
+                  取消
+                </Button>
+                <FormSubmit variant="primary">发送</FormSubmit>
+              </div>
+            </Form>
+          </DialogBody>
+        </DialogContent>
       </Dialog>
     </div>
   )

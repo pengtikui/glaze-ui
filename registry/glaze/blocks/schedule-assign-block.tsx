@@ -2,7 +2,7 @@ import * as React from 'react'
 import { DragDropProvider, DragOverlay, useDraggable, useDroppable } from '@dnd-kit/react'
 import { Broom, MagicWand, X } from '@phosphor-icons/react'
 import { cn } from 'cn'
-import { Avatar } from '@/components/ui/avatar'
+import { Avatar, AvatarFallback } from '@/components/ui/avatar'
 import { Button } from '@/components/ui/button'
 import { StatusPill } from '@/components/ui/status-pill'
 import { Tile } from '@/components/ui/tile'
@@ -89,7 +89,7 @@ function MemberChip({
         floating && 'shadow-glaze-overlay ring-2 ring-glaze-periwinkle-300',
       )}
     >
-      <Avatar fallback={member.initials} hue={member.hue} size="xs" />
+      <Avatar hue={member.hue} size="xs"><AvatarFallback>{member.initials}</AvatarFallback></Avatar>
       <span className="min-w-0 flex-1 truncate text-[12.5px] font-bold text-glaze-n900">{member.name}</span>
       {trailing}
     </div>
@@ -252,10 +252,7 @@ export function ScheduleAssignBlock({
           {subtitle && <span className="text-[12.5px] text-glaze-n600">{subtitle}</span>}
         </div>
         <div className="flex flex-wrap items-center gap-2">
-          <StatusPill
-            status={staffed === slotIds.length ? 'normal' : 'warning'}
-            label={`已排 ${staffed}/${slotIds.length} 个班次`}
-          />
+          <StatusPill status={staffed === slotIds.length ? 'normal' : 'warning'}>{`已排 ${staffed}/${slotIds.length} 个班次`}</StatusPill>
           <Button size="sm" variant="secondary" onClick={autoFill}>
             <MagicWand size={14} weight="bold" />
             <span>自动排班</span>

@@ -63,7 +63,7 @@ export function ScatterBubbleCard({
           xUnit={xUnit}
           yUnit={yUnit}
           tone={tone}
-          height={270}
+          className="h-75.5"
         />
       </div>
     </Tile>

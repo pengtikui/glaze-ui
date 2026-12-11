@@ -124,12 +124,12 @@ export function CandlestickChartCard({
   const downInk = theme.dark ? TREND_HUES.down[300] : TREND_HUES.down[700]
   const changeInk = change > 0 ? upInk : change < 0 ? downInk : theme.ink
   const gridColor = theme.dark
-    ? 'rgba(255,255,255,0.12)'
+    ? alpha(theme.ink, 12)
     : theme.id === 'white'
       ? 'var(--glaze-n150)'
       : theme.divider
-  const guideColor = theme.dark ? 'rgba(255,255,255,0.4)' : alpha(theme.ink, 35)
-  const bandColor = theme.dark ? 'rgba(255,255,255,0.08)' : alpha(theme.ink, 5)
+  const guideColor = theme.dark ? alpha(theme.ink, 40) : alpha(theme.ink, 35)
+  const bandColor = theme.dark ? alpha(theme.ink, 8) : alpha(theme.ink, 5)
 
   const fmt = (n: number) =>
     n.toLocaleString('en-US', {
@@ -203,7 +203,7 @@ export function CandlestickChartCard({
           <SegmentedControl
             size="sm"
             dark={theme.dark}
-            ariaLabel="K 线周期"
+            aria-label="K 线周期"
             value={period?.id ?? ''}
             onValueChange={handlePeriodChange}
             options={periods.map((p) => ({ value: p.id, label: p.label }))}
@@ -225,7 +225,7 @@ export function CandlestickChartCard({
                 <span
                   className="shrink-0 rounded-full px-2 py-0.5 text-[11px] font-semibold whitespace-nowrap tabular-nums"
                   style={{
-                    backgroundColor: theme.dark ? 'rgba(255,255,255,0.14)' : token.pillBg,
+                    backgroundColor: theme.dark ? alpha(theme.ink, 14) : token.pillBg,
                     color: theme.dark ? changeInk : token.ink,
                   }}
                 >

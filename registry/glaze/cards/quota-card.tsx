@@ -38,7 +38,7 @@ export function QuotaCard({
         </span>
       </div>
       <div className="flex flex-col gap-1.5">
-        <Progress value={pct} barColor={theme.accent} trackColor={theme.track} />
+        <Progress value={pct} />
         {resetNote && (
           <span className="text-[11px]" style={{ color: theme.soft }}>
             {resetNote}

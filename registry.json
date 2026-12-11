@@ -112,6 +112,11 @@
           "color-glaze-lilac-dark": "var(--glaze-lilac-dark)",
           "color-glaze-aqua-dark": "var(--glaze-aqua-dark)",
           "color-glaze-ink": "var(--glaze-ink)",
+          "color-glaze-sky-dark-soft": "var(--glaze-sky-dark-soft)",
+          "color-glaze-lilac-dark-soft": "var(--glaze-lilac-dark-soft)",
+          "color-glaze-aqua-dark-soft": "var(--glaze-aqua-dark-soft)",
+          "color-glaze-ink-soft": "var(--glaze-ink-soft)",
+          "color-glaze-on-accent": "var(--glaze-on-accent)",
           "shadow-glaze-subtle": "var(--glaze-shadow-subtle)",
           "shadow-glaze-overlay": "var(--glaze-shadow-overlay)",
           "shadow-glaze-modal": "var(--glaze-shadow-modal)"
@@ -208,7 +213,13 @@
           "glaze-lilac-dark": "#42104A",
           "glaze-aqua-dark": "#0B3D38",
           "glaze-ink": "#1B1F27",
+          "glaze-sky-dark-soft": "#C9DDEE",
+          "glaze-lilac-dark-soft": "#E7CDEB",
+          "glaze-aqua-dark-soft": "#BFE8E3",
+          "glaze-ink-soft": "#C5CAD3",
+          "glaze-on-accent": "#FFFFFF",
           "glaze-shadow-subtle": "0 1px 2px rgba(16, 24, 40, 0.08)",
+          "glaze-shadow-knob": "0 1px 3px rgba(16, 24, 40, 0.2)",
           "glaze-shadow-overlay": "0 10px 28px rgba(18, 58, 92, 0.1), 0 1px 4px rgba(18, 58, 92, 0.05)",
           "glaze-shadow-modal": "0 24px 64px rgba(18, 58, 92, 0.18)",
           "glaze-shadow-toast": "0 12px 32px rgba(18, 58, 92, 0.11), 0 2px 6px rgba(18, 58, 92, 0.05)"
@@ -290,6 +301,11 @@
           "glaze-lilac-dark": "#4E1757",
           "glaze-aqua-dark": "#0E4943",
           "glaze-ink": "#2B303B",
+          "glaze-sky-dark-soft": "#C9DDEE",
+          "glaze-lilac-dark-soft": "#E7CDEB",
+          "glaze-aqua-dark-soft": "#BFE8E3",
+          "glaze-ink-soft": "#C5CAD3",
+          "glaze-on-accent": "#FFFFFF",
           "glaze-e0": "#20242C",
           "glaze-e25": "#282D36",
           "glaze-e50": "#2D323C",
@@ -297,6 +313,7 @@
           "glaze-e150": "#30353F",
           "glaze-e300": "#4D5564",
           "glaze-shadow-subtle": "0 1px 2px rgba(0, 0, 0, 0.4)",
+          "glaze-shadow-knob": "0 1px 3px rgba(0, 0, 0, 0.45)",
           "glaze-shadow-overlay": "0 12px 32px rgba(0, 0, 0, 0.5), 0 1px 4px rgba(0, 0, 0, 0.35)",
           "glaze-shadow-modal": "0 24px 64px rgba(0, 0, 0, 0.6)",
           "glaze-shadow-toast": "0 12px 32px rgba(0, 0, 0, 0.5), 0 2px 6px rgba(0, 0, 0, 0.35)"
@@ -530,6 +547,7 @@
         "cn"
       ],
       "registryDependencies": [
+        "@glaze/style",
         "@glaze/tokens"
       ],
       "categories": [
@@ -979,7 +997,8 @@
         "cn"
       ],
       "registryDependencies": [
-        "@glaze/style"
+        "@glaze/style",
+        "@glaze/toggle"
       ],
       "categories": [
         "inputs"
@@ -1016,7 +1035,7 @@
     {
       "name": "fieldset",
       "type": "registry:ui",
-      "title": "Fieldset (表单分组)",
+      "title": "FieldSet (表单分组)",
       "description": "带标题的一组表单字段。",
       "dependencies": [
         "@base-ui/react",
@@ -1119,6 +1138,7 @@
         "cn"
       ],
       "registryDependencies": [
+        "@glaze/input",
         "@glaze/motion",
         "@glaze/style"
       ],
@@ -1143,6 +1163,7 @@
         "cn"
       ],
       "registryDependencies": [
+        "@glaze/input",
         "@glaze/motion",
         "@glaze/style"
       ],
@@ -1188,6 +1209,7 @@
       "description": "点击按钮弹出的菜单。",
       "dependencies": [
         "@base-ui/react",
+        "@phosphor-icons/react",
         "cn"
       ],
       "registryDependencies": [
@@ -1211,12 +1233,11 @@
       "description": "右键弹出的菜单。",
       "dependencies": [
         "@base-ui/react",
-        "@phosphor-icons/react",
         "cn"
       ],
       "registryDependencies": [
-        "@glaze/motion",
-        "@glaze/style"
+        "@glaze/menu",
+        "@glaze/motion"
       ],
       "categories": [
         "selection"
@@ -1238,7 +1259,7 @@
         "cn"
       ],
       "registryDependencies": [
-        "@glaze/motion",
+        "@glaze/menu",
         "@glaze/style"
       ],
       "categories": [
@@ -1305,7 +1326,8 @@
       "title": "AlertDialog (确认对话框)",
       "description": "删除等不可撤销操作前的确认框，点击遮罩不会关闭。",
       "dependencies": [
-        "@base-ui/react"
+        "@base-ui/react",
+        "cn"
       ],
       "registryDependencies": [
         "@glaze/button",
@@ -1442,7 +1464,7 @@
       "name": "progress",
       "type": "registry:ui",
       "title": "Progress (进度条)",
-      "description": "进度条，支持多段。",
+      "description": "线形、环形和多段进度条。",
       "dependencies": [
         "@base-ui/react",
         "cn"
@@ -1664,7 +1686,7 @@
       "name": "table",
       "type": "registry:ui",
       "title": "Table (表格)",
-      "description": "基础表格，支持三种行高和表头吸顶。",
+      "description": "基础表格，有三种行高，表头可吸顶。",
       "dependencies": [
         "cn"
       ],
@@ -1700,9 +1722,7 @@
         "@glaze/segmented-control",
         "@glaze/select",
         "@glaze/style",
-        "@glaze/table",
-        "@glaze/tile",
-        "@glaze/tokens"
+        "@glaze/table"
       ],
       "categories": [
         "navigation"
@@ -1981,6 +2001,7 @@
       "title": "SparkChart (迷你图)",
       "description": "放在卡片里的迷你趋势图，没有坐标轴。",
       "dependencies": [
+        "cn",
         "recharts"
       ],
       "registryDependencies": [
@@ -2131,7 +2152,6 @@
         "cn"
       ],
       "registryDependencies": [
-        "@glaze/progress",
         "@glaze/style",
         "@glaze/tokens"
       ],
@@ -2181,7 +2201,7 @@
         "cn"
       ],
       "registryDependencies": [
-        "@glaze/preview-card",
+        "@glaze/motion",
         "@glaze/style",
         "@glaze/tokens"
       ],
@@ -2255,7 +2275,6 @@
       ],
       "registryDependencies": [
         "@glaze/motion",
-        "@glaze/progress",
         "@glaze/style",
         "@glaze/tokens"
       ],
@@ -5411,6 +5430,9 @@
       "type": "registry:component",
       "title": "L8 机架监控 (ServerRackCard)",
       "description": "机架监控（L8 · 尺寸 L）— 深色机柜 · 状态灯 · 负载条",
+      "dependencies": [
+        "cn"
+      ],
       "registryDependencies": [
         "@glaze/progress",
         "@glaze/status-dot",
@@ -5953,6 +5975,8 @@
         "@glaze/progress",
         "@glaze/status-pill",
         "@glaze/style",
+        "@glaze/table",
+        "@glaze/tile",
         "@glaze/tokens"
       ],
       "categories": [
@@ -6582,6 +6606,8 @@
         "@glaze/select",
         "@glaze/status-pill",
         "@glaze/style",
+        "@glaze/table",
+        "@glaze/tile",
         "@glaze/toast",
         "@glaze/tokens"
       ],
@@ -7290,8 +7316,11 @@
         "@glaze/status-pill",
         "@glaze/style",
         "@glaze/switch",
+        "@glaze/table",
+        "@glaze/tile",
         "@glaze/toast",
-        "@glaze/tokens"
+        "@glaze/tokens",
+        "@glaze/tooltip"
       ],
       "categories": [
         "pages",

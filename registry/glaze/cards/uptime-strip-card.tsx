@@ -1,6 +1,6 @@
 import { StatusDot } from '@/components/ui/status-dot'
 import { Tile } from '@/components/ui/tile'
-import { Tooltip } from '@/components/ui/tooltip'
+import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip'
 import { TILE_THEMES, type TileTone } from '@/lib/tokens'
 
 export function UptimeStripCard({
@@ -31,17 +31,21 @@ export function UptimeStripCard({
       </div>
       <div className="flex h-11 items-end gap-0.75">
         {days.map((d, i) => (
-          <Tooltip
-            key={i}
-            content={`第 ${i + 1} 天 · ${d === 'ok' ? '正常运行' : d === 'warn' ? '短暂抖动' : '异常中断'}`}
-          >
-            <div
-              className="h-full flex-1 rounded-full transition-opacity hover:opacity-80"
-              style={{
-                backgroundColor:
-                  d === 'ok' ? 'var(--glaze-mint-500)' : d === 'warn' ? 'var(--glaze-peach-500)' : 'var(--glaze-coral-500)',
-              }}
+          <Tooltip key={i}>
+            <TooltipTrigger
+              render={
+                <div
+                  className="h-full flex-1 rounded-full transition-opacity hover:opacity-80"
+                  style={{
+                    backgroundColor:
+                      d === 'ok' ? 'var(--glaze-mint-500)' : d === 'warn' ? 'var(--glaze-peach-500)' : 'var(--glaze-coral-500)',
+                  }}
+                />
+              }
             />
+            <TooltipContent>
+              {`第 ${i + 1} 天 · ${d === 'ok' ? '正常运行' : d === 'warn' ? '短暂抖动' : '异常中断'}`}
+            </TooltipContent>
           </Tooltip>
         ))}
       </div>

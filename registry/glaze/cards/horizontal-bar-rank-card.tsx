@@ -49,7 +49,7 @@ export function HorizontalBarRankCard({
           showYAxis
           barSize={14}
           tone={tone}
-          height={132}
+          className="h-33"
         />
       </div>
     </Tile>

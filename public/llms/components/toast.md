@@ -30,8 +30,8 @@ Inherits standard Base UI / HTML element props.
 | `limit?` | `number` | `4` | 同时可见的最大通知数，超出的旧通知会标记 `data-limited` 并淡出。 @default 4 |
 | `timeout?` | `number` | `4200` | 默认自动关闭时长（ms），`0` 表示不自动关闭。 @default 4200 |
 | `swipeDirection?` | `ToastSwipeDirection \| ToastSwipeDirection[]` | — | 自定义滑动关闭方向，默认根据 `position` 推导（如 `top-right` → `['up', 'right']`）。 |
-| `toastManager?` | `Toaster \| ToastManager` | — | 由 `createToaster()` 创建的全局通知器（或 Base UI `createToastManager()`），用于在 React 组件外部触发通知。 |
-| `className?` | `string` | — | 附加到通知视口（`Toast.Viewport`）的类名 |
+| `toastManager?` | `GlobalToaster` | — | `createToaster()` 创建的全局通知器，用于在组件外部触发通知 |
+| `className?` | `string` | — | 加在通知视口上 |
 
 ### AnchoredToastProvider
 
@@ -40,8 +40,8 @@ Inherits standard Base UI / HTML element props.
 | `children?` | `React.ReactNode` | — | — |
 | `limit?` | `number` | `3` | 同时可见的最大锚定通知数。 @default 3 |
 | `timeout?` | `number` | `2600` | 锚定通知默认自动关闭时长（ms），`0` 表示不自动关闭。 @default 2600 |
-| `toastManager?` | `Toaster \| ToastManager` | — | 由 `createToaster()` 创建的独立锚定通知器 |
-| `className?` | `string` | — | 附加到锚定通知视口（`Toast.Viewport`）的类名 |
+| `toastManager?` | `GlobalToaster` | — | `createToaster()` 创建的独立锚定通知器 |
+| `className?` | `string` | — | 加在锚定通知视口上 |
 
 ### createToaster
 
@@ -63,6 +63,7 @@ Inherits standard Base UI / HTML element props.
 | --- | --- | --- |
 | `status` | `ToastStatus` | No |
 | `closeOnAction` | `boolean` | No |
+| `className` | `string` | No |
 
 #### `ViewportRegistryEntry`
 
@@ -76,6 +77,7 @@ Inherits standard Base UI / HTML element props.
 | Property | Type | Required |
 | --- | --- | --- |
 | `title` | `React.ReactNode` | Yes |
+| `className` | `string` | No |
 | `description` | `React.ReactNode` | No |
 | `status` | `ToastStatus` | No |
 | `id` | `string` | No |
@@ -104,11 +106,15 @@ Inherits standard Base UI / HTML element props.
 
 | Property | Type | Required |
 | --- | --- | --- |
-| `notify` | `(options: NotifyOptions) => string` | Yes |
 | `update` | `(id: string, options: ToastUpdateOptions) => void` | Yes |
 | `close` | `(id?: string) => void` | Yes |
 | `promise` | `<Value>(promise: Promise<Value>, options: ToastPromiseOptions<Value>) => Promise<Value>` | Yes |
-| `manager` | `ToastManager<ToastData>` | No |
+
+#### `GlobalToaster`
+
+| Property | Type | Required |
+| --- | --- | --- |
+| `manager` | `ToastManager<ToastData>` | Yes |
 
 ### Data Attributes (Base UI State)
 
@@ -180,6 +186,8 @@ export interface ToastData {
   status?: ToastStatus
   /** 点击操作按钮后是否自动关闭该通知，默认 `true` */
   closeOnAction?: boolean
+  /** 加在这条通知的根元素上 */
+  className?: string
 }
 
 export const TOAST_POSITIONS: ToastPosition[] = [
@@ -273,9 +281,9 @@ export interface ToastProviderProps {
   timeout?: number
   /** 自定义滑动关闭方向，默认根据 `position` 推导（如 `top-right` → `['up', 'right']`）。 */
   swipeDirection?: ToastSwipeDirection | ToastSwipeDirection[]
-  /** 由 `createToaster()` 创建的全局通知器（或 Base UI `createToastManager()`），用于在 React 组件外部触发通知。 */
-  toastManager?: Toaster | ToastManager
-  /** 附加到通知视口（`Toast.Viewport`）的类名 */
+  /** `createToaster()` 创建的全局通知器，用于在组件外部触发通知 */
+  toastManager?: GlobalToaster
+  /** 加在通知视口上 */
   className?: string
 }
 
@@ -288,8 +296,7 @@ export function ToastProvider({
   toastManager,
   className,
 }: ToastProviderProps) {
-  const manager =
-    typeof toastManager === 'function' ? toastManager.manager : toastManager
+  const manager = toastManager?.manager
   const isViewportOwner = useIsViewportOwner(manager)
   const sharedToaster = React.useMemo(
     () => (manager ? buildToaster(manager) : null),
@@ -332,9 +339,9 @@ export interface AnchoredToastProviderProps {
    * @default 2600
    */
   timeout?: number
-  /** 由 `createToaster()` 创建的独立锚定通知器 */
-  toastManager?: Toaster | ToastManager
-  /** 附加到锚定通知视口（`Toast.Viewport`）的类名 */
+  /** `createToaster()` 创建的独立锚定通知器 */
+  toastManager?: GlobalToaster
+  /** 加在锚定通知视口上 */
   className?: string
 }
 
@@ -350,15 +357,10 @@ export function AnchoredToastProvider({
   className,
 }: AnchoredToastProviderProps) {
   const fallbackToaster = React.useMemo(() => createToaster(), [])
-  const resolvedToaster =
-    typeof toastManager === 'function' ? toastManager : fallbackToaster
-  const manager =
-    typeof toastManager === 'function'
-      ? toastManager.manager
-      : (toastManager ?? fallbackToaster.manager)
+  const resolvedToaster = toastManager ?? fallbackToaster
 
   return (
-    <BaseToast.Provider limit={limit} timeout={timeout} toastManager={manager}>
+    <BaseToast.Provider limit={limit} timeout={timeout} toastManager={resolvedToaster.manager}>
       {children ? (
         <AnchoredToastContext.Provider value={resolvedToaster}>
           {children}
@@ -412,6 +414,7 @@ function ToastViewport({
   return (
     <BaseToast.Portal>
       <BaseToast.Viewport
+        data-slot="toast-viewport"
         data-position={position}
         style={{ zIndex: layer }}
         className={cn('glaze-toast-viewport', className)}
@@ -428,12 +431,14 @@ function ToastViewport({
               key={toast.id}
               toast={toast}
               swipeDirection={swipeDirection}
+              data-slot="toast"
               data-status={status}
               data-bump={bump}
-              className="glaze-toast-root"
+              className={cn('glaze-toast-root', toast.data?.className)}
             >
-              <BaseToast.Content className="glaze-toast-content flex items-start gap-3">
+              <BaseToast.Content data-slot="toast-content" className="glaze-toast-content flex items-start gap-3">
                 <span
+                  data-slot="toast-icon"
                   className="mt-0.5 inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full"
                   style={{ backgroundColor: token.pillBg, color: token.ink }}
                 >
@@ -445,17 +450,18 @@ function ToastViewport({
                 </span>
                 <div className="min-w-0 flex-1">
                   {toast.title && (
-                    <BaseToast.Title className="text-[14px] font-bold text-glaze-n900">
+                    <BaseToast.Title data-slot="toast-title" className="text-[14px] font-bold text-glaze-n900">
                       {toast.title}
                     </BaseToast.Title>
                   )}
                   {toast.description && (
-                    <BaseToast.Description className="mt-0.5 text-[12px] leading-relaxed text-glaze-n600">
+                    <BaseToast.Description data-slot="toast-description" className="mt-0.5 text-[12px] leading-relaxed text-glaze-n600">
                       {toast.description}
                     </BaseToast.Description>
                   )}
                   {toast.actionProps && (
                     <BaseToast.Action
+                      data-slot="toast-action"
                       {...actionProps}
                       onClick={(event) => {
                         onActionClick?.(event)
@@ -469,6 +475,7 @@ function ToastViewport({
                   )}
                 </div>
                 <BaseToast.Close
+                  data-slot="toast-close"
                   aria-label="关闭通知"
                   className={cn(
                     'inline-flex h-6 w-6 shrink-0 cursor-pointer items-center justify-center rounded-full text-glaze-n500 hover:bg-glaze-n50 hover:text-glaze-n900',
@@ -491,7 +498,10 @@ function AnchoredToastViewport({ className }: { className?: string }) {
 
   return (
     <BaseToast.Portal>
-      <BaseToast.Viewport className={cn('glaze-toast-anchored-viewport', className)}>
+      <BaseToast.Viewport
+        data-slot="toast-viewport"
+        className={cn('glaze-toast-anchored-viewport', className)}
+      >
         {toasts.map((toast) => {
           const status = resolveStatus(toast)
           const token = SEMANTIC_TOKENS[status === 'loading' ? 'info' : status]
@@ -509,12 +519,14 @@ function AnchoredToastViewport({ className }: { className?: string }) {
             >
               <BaseToast.Root
                 toast={toast}
+                data-slot="toast"
                 data-status={status}
                 data-bump={bump}
-                className="glaze-toast-anchored-root"
+                className={cn('glaze-toast-anchored-root', toast.data?.className)}
               >
-                <BaseToast.Content className="glaze-toast-content flex items-center gap-2.5">
+                <BaseToast.Content data-slot="toast-content" className="glaze-toast-content flex items-center gap-2.5">
                   <span
+                    data-slot="toast-icon"
                     className="inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-full"
                     style={{ backgroundColor: token.pillBg, color: token.ink }}
                   >
@@ -526,18 +538,19 @@ function AnchoredToastViewport({ className }: { className?: string }) {
                   </span>
                   <div className="min-w-0 flex-1">
                     {toast.title && (
-                      <BaseToast.Title className="text-[13px] font-bold leading-snug text-glaze-n900">
+                      <BaseToast.Title data-slot="toast-title" className="text-[13px] font-bold leading-snug text-glaze-n900">
                         {toast.title}
                       </BaseToast.Title>
                     )}
                     {toast.description && (
-                      <BaseToast.Description className="mt-0.5 text-[11.5px] leading-snug text-glaze-n600">
+                      <BaseToast.Description data-slot="toast-description" className="mt-0.5 text-[11.5px] leading-snug text-glaze-n600">
                         {toast.description}
                       </BaseToast.Description>
                     )}
                   </div>
                   {toast.actionProps && (
                     <BaseToast.Action
+                      data-slot="toast-action"
                       {...actionProps}
                       onClick={(event) => {
                         onActionClick?.(event)
@@ -562,6 +575,8 @@ function AnchoredToastViewport({ className }: { className?: string }) {
 export interface NotifyOptions {
   /** 通知标题 */
   title: React.ReactNode
+  /** 加在这条通知的根元素上 */
+  className?: string
   /** 通知描述，支持任意 ReactNode */
   description?: React.ReactNode
   /**
@@ -623,16 +638,17 @@ export interface ToastPromiseOptions<Value> {
 export interface Toaster {
   /** 新增一条通知，返回通知 ID */
   (options: NotifyOptions): string
-  /** 同调用本身：新增一条通知并返回 ID */
-  notify: (options: NotifyOptions) => string
   /** 局部更新指定通知（标题、描述、状态、计时等） */
   update: (id: string, options: ToastUpdateOptions) => void
   /** 关闭指定通知；不传 ID 时关闭全部 */
   close: (id?: string) => void
   /** 绑定 Promise：进行中显示 loading，结束后自动切换为成功 / 失败通知 */
   promise: <Value>(promise: Promise<Value>, options: ToastPromiseOptions<Value>) => Promise<Value>
-  /** 仅 `createToaster()` 返回：底层 Base UI ToastManager，用于传给 `ToastProvider` / `AnchoredToastProvider` */
-  manager?: ToastManager<ToastData>
+}
+
+/** `createToaster()` 的返回值，传给 `ToastProvider` / `AnchoredToastProvider` 的 `toastManager` */
+export interface GlobalToaster extends Toaster {
+  manager: ToastManager<ToastData>
 }
 
 function toManagerOptions(
@@ -647,10 +663,11 @@ function toManagerOptions(
   if (opts.onClose) out.onClose = opts.onClose
   if (opts.onRemove) out.onRemove = opts.onRemove
   if (opts.status !== undefined) out.type = opts.status
-  if (opts.status !== undefined || opts.closeOnAction !== undefined) {
+  if (opts.status !== undefined || opts.closeOnAction !== undefined || opts.className !== undefined) {
     out.data = {
       status: opts.status ?? prev?.status,
       closeOnAction: opts.closeOnAction ?? prev?.closeOnAction,
+      className: opts.className ?? prev?.className,
     }
   }
   if ('actionLabel' in opts || 'onAction' in opts) {
@@ -694,7 +711,6 @@ function buildToaster(manager: ManagerLike): Toaster {
     } as ToastManagerAddOptions<ToastData>)
 
   return Object.assign(notify, {
-    notify,
     update: (id: string, opts: ToastUpdateOptions) =>
       manager.update(id, (prev) => toManagerOptions(opts, prev.data)),
     close: (id?: string) => manager.close(id),
@@ -711,12 +727,12 @@ function buildToaster(manager: ManagerLike): Toaster {
  * 在 React 组件外部（请求拦截器、Store、工具函数等）触发通知的全局通知器。
  * 需将其传给 `<ToastProvider toastManager={toaster}>` 或 `<AnchoredToastProvider toastManager={toaster}>`。
  */
-export function createToaster(): Toaster & { manager: ToastManager<ToastData> } {
+export function createToaster(): GlobalToaster {
   const manager = BaseToast.createToastManager<ToastData>()
   return Object.assign(buildToaster(manager), { manager })
 }
 
-/** 读取最近的 `ToastProvider`，返回可直接调用的通知器（含 `notify` / `update` / `close` / `promise`）。 */
+/** 读取最近的 `ToastProvider`，返回通知器：直接调用即发送，另有 `update` / `close` / `promise`。 */
 export function useToast(): Toaster {
   const sharedToaster = React.useContext(ToasterContext)
   const { add, close, update, promise } = BaseToast.useToastManager<ToastData>()

@@ -249,8 +249,11 @@
       "@glaze/status-pill",
       "@glaze/style",
       "@glaze/switch",
+      "@glaze/table",
+      "@glaze/tile",
       "@glaze/toast",
-      "@glaze/tokens"
+      "@glaze/tokens",
+      "@glaze/tooltip"
     ]
   },
   {

@@ -31,7 +31,7 @@ export function SparkMetricRowCard({
                 hue={it.hue}
                 label={it.label}
                 tone={tone}
-                height={30}
+                className="h-7.5"
               />
             </div>
           </div>

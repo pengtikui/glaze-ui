@@ -15,8 +15,14 @@ import { RevenueBreakdownCard } from '@/components/cards/revenue-breakdown-card'
 import { SparkMetricRowCard } from '@/components/cards/spark-metric-row-card'
 import { Button } from '@/components/ui/button'
 import { Grid } from '@/components/ui/grid'
-import { Select } from '@/components/ui/select'
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select'
 import { useToast } from '@/components/ui/toast'
+
+const QUARTER_OPTIONS = [
+  { value: '2026-q4', label: '2026 Q4 实时' },
+  { value: '2026-q3', label: '2026 Q3 结账' },
+  { value: '2026-q2', label: '2026 Q2 结账' },
+]
 
 export function AnalyticsDemoPage() {
   const toast = useToast()
@@ -37,15 +43,21 @@ export function AnalyticsDemoPage() {
         <div className="flex items-center gap-2.5">
           <div className="w-42.5">
             <Select
-              surface="white"
+              items={QUARTER_OPTIONS}
               value={quarter}
-              onValueChange={setQuarter}
-              options={[
-                { value: '2026-q4', label: '2026 Q4 实时' },
-                { value: '2026-q3', label: '2026 Q3 结账' },
-                { value: '2026-q2', label: '2026 Q2 结账' },
-              ]}
-            />
+              onValueChange={(v) => v && setQuarter(v)}
+            >
+              <SelectTrigger surface="white">
+                <SelectValue placeholder="请选择" />
+              </SelectTrigger>
+              <SelectContent>
+                {QUARTER_OPTIONS.map((o) => (
+                  <SelectItem key={o.value} value={o.value}>
+                    {o.label}
+                  </SelectItem>
+                ))}
+              </SelectContent>
+            </Select>
           </div>
           <Button
             variant="primary"

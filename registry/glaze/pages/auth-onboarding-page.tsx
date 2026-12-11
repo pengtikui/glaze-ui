@@ -10,7 +10,7 @@ import { Progress } from '@/components/ui/progress'
 import { RadioGroup } from '@/components/ui/radio-group'
 import { Radio } from '@/components/ui/radio'
 import { SegmentedControl } from '@/components/ui/segmented-control'
-import { Select } from '@/components/ui/select'
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select'
 import { StatusPill } from '@/components/ui/status-pill'
 import { Tile } from '@/components/ui/tile'
 import { useToast } from '@/components/ui/toast'
@@ -21,14 +21,20 @@ const TEMPLATES = [
   { value: 'ops', label: '运维监控', desc: '拓扑图、可用性、告警' },
 ]
 
+const REGION_OPTIONS = [
+  { value: 'cn-east', label: '华东 · 上海' },
+  { value: 'ap-sg', label: '亚太 · 新加坡' },
+  { value: 'us-west', label: '美西 · 硅谷' },
+]
+
 export function AuthOnboardingPage() {
   const toast = useToast()
   const [flow, setFlow] = React.useState<'login' | 'wizard'>('login')
   const [step, setStep] = React.useState<1 | 2 | 3>(1)
-  const [workspaceName, setWorkspaceName] = React.useState('Glaze Studio')
+  const [workspaceName, setWorkspaceName] = React.useState('云帆设计组')
   const [region, setRegion] = React.useState('cn-east')
   const [template, setTemplate] = React.useState('saas')
-  const [inviteEmails, setInviteEmails] = React.useState('chen@glaze.design, zhou@glaze.design')
+  const [inviteEmails, setInviteEmails] = React.useState('chen@yunfan.io, zhou@yunfan.io')
 
   return (
     <div className="flex min-h-screen flex-col items-center justify-center bg-glaze-canvas px-4 py-10 text-glaze-n900">
@@ -36,10 +42,10 @@ export function AuthOnboardingPage() {
         <header className="flex flex-wrap items-center justify-between gap-4">
           <div className="flex items-center gap-2.5">
             <span className="inline-flex h-9 w-9 items-center justify-center rounded-item bg-glaze-sky-900 font-glaze-display text-[16px] font-extrabold text-glaze-on-inverse">
-              G
+              云
             </span>
             <div className="font-glaze-display text-[18px] font-extrabold text-glaze-sky-900">
-              Glaze Cloud
+              云帆科技
             </div>
           </div>
 
@@ -77,7 +83,7 @@ export function AuthOnboardingPage() {
                 </h2>
               </div>
               <div className="w-48">
-                <Progress value={(step / 3) * 100} hue="periwinkle" height="sm" />
+                <Progress value={(step / 3) * 100} hue="periwinkle" size="sm" />
               </div>
             </div>
 
@@ -94,14 +100,21 @@ export function AuthOnboardingPage() {
                 <div className="flex flex-col gap-1.5">
                   <label className="text-[13px] font-semibold text-glaze-n900">数据存放区域</label>
                   <Select
+                    items={REGION_OPTIONS}
                     value={region}
                     onValueChange={(v) => setRegion(v ?? 'cn-east')}
-                    options={[
-                      { value: 'cn-east', label: '华东 · 上海' },
-                      { value: 'ap-sg', label: '亚太 · 新加坡' },
-                      { value: 'us-west', label: '美西 · 硅谷' },
-                    ]}
-                  />
+                  >
+                    <SelectTrigger>
+                      <SelectValue placeholder="请选择" />
+                    </SelectTrigger>
+                    <SelectContent>
+                      {REGION_OPTIONS.map((o) => (
+                        <SelectItem key={o.value} value={o.value}>
+                          {o.label}
+                        </SelectItem>
+                      ))}
+                    </SelectContent>
+                  </Select>
                 </div>
               </div>
             )}
@@ -118,7 +131,10 @@ export function AuthOnboardingPage() {
                       key={tpl.value}
                       className="flex cursor-pointer flex-col gap-2 rounded-inner bg-glaze-n25 p-4 transition-colors hover:bg-glaze-n150"
                     >
-                      <Radio value={tpl.value} label={tpl.label} />
+                      <span className="inline-flex items-center gap-2.5 text-[14px] leading-5 font-medium text-glaze-n900 select-none">
+                        <Radio value={tpl.value} />
+                        {tpl.label}
+                      </span>
                       <span className="pl-7 text-[12px] text-glaze-n600">{tpl.desc}</span>
                     </label>
                   ))}
@@ -144,7 +160,7 @@ export function AuthOnboardingPage() {
                   <span className="font-glaze-display text-[22px] font-extrabold text-glaze-sky-900">
                     {workspaceName} 已就绪
                   </span>
-                  <StatusPill status="normal" label="已创建" size="sm" />
+                  <StatusPill status="normal" size="sm">已创建</StatusPill>
                 </div>
                 <p className="m-0 max-w-md text-[13.5px] text-glaze-mint-700">
                   已套用「{TEMPLATES.find((t) => t.value === template)?.label}」模板，成员邀请已发出。

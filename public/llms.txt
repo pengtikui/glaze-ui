@@ -48,7 +48,7 @@
 - [Toggle (切换按钮)](/llms/components/toggle.md): 可以按下保持的按钮，如加粗、收藏、置顶。
 - [ToggleGroup (切换按钮组)](/llms/components/toggle-group.md): 一组切换按钮，单选或多选。
 - [Field (表单字段)](/llms/components/field.md): 把标签、输入框、说明和错误提示组合在一起。
-- [Fieldset (表单分组)](/llms/components/fieldset.md): 带标题的一组表单字段。
+- [FieldSet (表单分组)](/llms/components/fieldset.md): 带标题的一组表单字段。
 - [Form (表单)](/llms/components/form.md): 基于 TanStack Form 的表单，带校验和错误提示。
 - [Calendar (日历)](/llms/components/calendar.md): 日期选择日历，支持单选、多选和区间。
 
@@ -72,7 +72,7 @@
 - [PreviewCard (悬停预览)](/llms/components/preview-card.md): 鼠标悬停在链接上时显示的预览卡片。
 - [Tooltip (文字提示)](/llms/components/tooltip.md): 鼠标悬停时显示的简短提示。
 - [Toast (通知)](/llms/components/toast.md): 屏幕角落弹出的通知，多条自动堆叠。
-- [Progress (进度条)](/llms/components/progress.md): 进度条，支持多段。
+- [Progress (进度条)](/llms/components/progress.md): 线形、环形和多段进度条。
 - [Meter (计量条)](/llms/components/meter.md): 显示用量或配额，超过阈值自动变色。
 - [Avatar (头像)](/llms/components/avatar.md): 头像和头像组，图片加载失败时显示文字。
 
@@ -85,7 +85,7 @@
 - [ScrollArea (滚动区)](/llms/components/scroll-area.md): 带自定义滚动条的滚动容器。
 - [Separator (分隔线)](/llms/components/separator.md): 水平或垂直分隔线。
 - [DirectionProvider (文字方向)](/llms/components/direction-provider.md): 设置从左到右或从右到左（RTL）。
-- [Table (表格)](/llms/components/table.md): 基础表格，支持三种行高和表头吸顶。
+- [Table (表格)](/llms/components/table.md): 基础表格，有三种行高，表头可吸顶。
 - [DataTable (数据表格)](/llms/components/data-table.md): 带排序、搜索、筛选、多选和分页的表格，基于 TanStack Table。
 - [Sidebar (侧边栏)](/llms/components/sidebar.md): 应用侧边栏，可收起成图标栏，手机上变成抽屉。
 - [Resizable (可调分栏)](/llms/components/resizable.md): 可以拖动调整大小的分栏布局。

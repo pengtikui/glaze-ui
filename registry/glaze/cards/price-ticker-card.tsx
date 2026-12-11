@@ -28,7 +28,7 @@ export function PriceTickerCard({
             </div>
             <div className="text-right">
               <div className="font-glaze-display text-[14px] font-extrabold">{t.price}</div>
-              <StatusPill status={t.status} label={t.delta} showDot={false} size="sm" />
+              <StatusPill status={t.status} showDot={false} size="sm">{t.delta}</StatusPill>
             </div>
           </div>
         ))}

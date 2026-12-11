@@ -39,7 +39,7 @@ function PaneContent({ pane }: { pane: SplitComparePane }) {
           </span>
         </div>
         {pane.status && pane.statusLabel && (
-          <StatusPill status={pane.status} label={pane.statusLabel} size="sm" />
+          <StatusPill status={pane.status} size="sm">{pane.statusLabel}</StatusPill>
         )}
       </div>
 
@@ -55,7 +55,7 @@ function PaneContent({ pane }: { pane: SplitComparePane }) {
       </div>
 
       {pane.snippet && (
-        <pre className="m-0 overflow-x-auto glaze-on-dark rounded-item bg-glaze-ink px-3 py-2.5 font-glaze-mono text-[11px] leading-relaxed text-white/90">
+        <pre className="m-0 overflow-x-auto glaze-on-dark rounded-item bg-glaze-ink px-3 py-2.5 font-glaze-mono text-[11px] leading-relaxed text-glaze-n0/90">
           {pane.snippet}
         </pre>
       )}

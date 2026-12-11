@@ -38,7 +38,7 @@ export function ComposedRevenueCard({
             </div>
           )}
         </div>
-        {delta && <StatusPill status="normal" label={delta} showDot={false} size="sm" />}
+        {delta && <StatusPill status="normal" showDot={false} size="sm">{delta}</StatusPill>}
       </div>
       <div className="min-h-68 flex-1 w-full">
         <ComposedChart
@@ -48,7 +48,7 @@ export function ComposedRevenueCard({
           leftYTickFormatter={leftYTickFormatter}
           rightYTickFormatter={rightYTickFormatter}
           tone={tone}
-          height={275}
+          className="h-[307px]"
         />
       </div>
     </Tile>

@@ -1,5 +1,13 @@
 import { Sparkle } from '@phosphor-icons/react'
-import { AiContextMeter, type AiContextUsage } from '@/components/ui/ai-context-meter'
+import {
+  AiContextMeter,
+  AiContextMeterBreakdown,
+  AiContextMeterContent,
+  AiContextMeterDetails,
+  AiContextMeterHeader,
+  AiContextMeterTrigger,
+  type AiContextUsage,
+} from '@/components/ui/ai-context-meter'
 import { Progress } from '@/components/ui/progress'
 import { Tile } from '@/components/ui/tile'
 import { TILE_THEMES, type Hue, type TileTone } from '@/lib/tokens'
@@ -31,7 +39,14 @@ export function AiTokenBudgetCard({
             {label}
           </span>
         </div>
-        <AiContextMeter usage={usage} surface={tone === 'white' ? 'soft' : 'white'} />
+        <AiContextMeter usage={usage}>
+          <AiContextMeterTrigger surface={tone === 'white' ? 'soft' : 'white'} />
+          <AiContextMeterContent>
+            <AiContextMeterHeader />
+            <AiContextMeterBreakdown />
+            <AiContextMeterDetails />
+          </AiContextMeterContent>
+        </AiContextMeter>
       </div>
 
       <div className="flex flex-col gap-1">
@@ -48,7 +63,7 @@ export function AiTokenBudgetCard({
         </span>
       </div>
 
-      <Progress value={pct} hue={hue} height="sm" />
+      <Progress value={pct} hue={hue} size="sm" />
     </Tile>
   )
 }

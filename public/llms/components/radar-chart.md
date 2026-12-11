@@ -18,6 +18,8 @@ npx shadcn@latest add @glaze/radar-chart
 
 ### RadarChart
 
+Extends: `Omit<React.ComponentProps<'div'>, 'children'>`
+
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
 | `data` | `readonly object[]` | — | — |
@@ -25,7 +27,6 @@ npx shadcn@latest add @glaze/radar-chart
 | `series` | `RadarSeries[]` | — | — |
 | `config?` | `ChartConfig` | — | — |
 | `tone?` | `TileTone` | — | — |
-| `height?` | `number \| string` | `240` | — |
 | `domain?` | `[number, number]` | `[0, 100]` | — |
 | `gridType?` | `'polygon' \| 'circle'` | `'polygon'` | — |
 | `outerRadius?` | `number \| string` | `'74%'` | — |
@@ -33,10 +34,10 @@ npx shadcn@latest add @glaze/radar-chart
 | `showRadiusAxis?` | `boolean` | `false` | — |
 | `showTooltip?` | `boolean` | `true` | — |
 | `showLegend?` | `boolean` | `false` | — |
-| `interactiveLegend?` | `boolean` | `true` | — |
+| `interactiveLegend?` | `boolean` | `true` | 点图例显示 / 隐藏序列 |
 | `valueFormatter?` | `(value: number \| string, name?: string) => React.ReactNode` | — | — |
 | `animate?` | `boolean` | `true` | — |
-| `className?` | `string` | — | — |
+| `children?` | `React.ReactNode` | — | 追加到 Recharts 图表里的元素，如 ReferenceArea、自定义的 ChartTooltip |
 
 ### Supporting Types
 
@@ -70,12 +71,36 @@ import {
   CHART_ANIMATION_EASING,
   ChartContainer,
   ChartLegend,
+  ChartLegendContent,
   ChartTooltip,
   ChartTooltipContent,
+  chartLegendOrder,
   resolveSeriesColor,
+  useChartHiddenKeys,
   useChartTheme,
   type ChartConfig,
 } from '@/components/ui/chart'
+
+export interface RadarChartProps extends Omit<React.ComponentProps<'div'>, 'children'> {
+  data: readonly object[]
+  angleKey: string
+  series: RadarSeries[]
+  config?: ChartConfig
+  tone?: TileTone
+  domain?: [number, number]
+  gridType?: 'polygon' | 'circle'
+  outerRadius?: number | string
+  showGrid?: boolean
+  showRadiusAxis?: boolean
+  showTooltip?: boolean
+  showLegend?: boolean
+  /** 点图例显示 / 隐藏序列 */
+  interactiveLegend?: boolean
+  valueFormatter?: (value: number | string, name?: string) => React.ReactNode
+  animate?: boolean
+  /** 追加到 Recharts 图表里的元素，如 ReferenceArea、自定义的 ChartTooltip */
+  children?: React.ReactNode
+}
 
 export interface RadarSeries {
   dataKey: string
@@ -87,33 +112,12 @@ export interface RadarSeries {
   strokeWidth?: number
 }
 
-export interface RadarChartProps {
-  data: readonly object[]
-  angleKey: string
-  series: RadarSeries[]
-  config?: ChartConfig
-  tone?: TileTone
-  height?: number | string
-  domain?: [number, number]
-  gridType?: 'polygon' | 'circle'
-  outerRadius?: number | string
-  showGrid?: boolean
-  showRadiusAxis?: boolean
-  showTooltip?: boolean
-  showLegend?: boolean
-  interactiveLegend?: boolean
-  valueFormatter?: (value: number | string, name?: string) => React.ReactNode
-  animate?: boolean
-  className?: string
-}
-
 export function RadarChart({
   data,
   angleKey,
   series,
   config,
   tone,
-  height = 240,
   domain = [0, 100],
   gridType = 'polygon',
   outerRadius = '74%',
@@ -125,9 +129,11 @@ export function RadarChart({
   valueFormatter,
   animate = true,
   className,
+  children,
+  ...props
 }: RadarChartProps) {
   const theme = useChartTheme(tone)
-  const [hiddenKeys, setHiddenKeys] = React.useState<Set<string>>(() => new Set())
+  const [hiddenKeys, toggleKey] = useChartHiddenKeys()
 
   const resolvedSeries = React.useMemo(
     () =>
@@ -152,82 +158,65 @@ export function RadarChart({
     return out
   }, [config, resolvedSeries])
 
-  const toggleKey = React.useCallback((key: string) => {
-    setHiddenKeys((prev) => {
-      const next = new Set(prev)
-      if (next.has(key)) next.delete(key)
-      else next.add(key)
-      return next
-    })
-  }, [])
-
   return (
-    <div className={cn('flex w-full min-w-0 flex-col gap-2.5', className)}>
-      {showLegend && (
-        <ChartLegend
-          tone={tone}
-          align="center"
-          items={resolvedSeries.map((s) => ({
-            key: s.dataKey,
-            label: s.resolvedLabel,
-            color: s.resolvedColor,
-          }))}
-          hiddenKeys={interactiveLegend ? hiddenKeys : undefined}
-          onToggleKey={interactiveLegend ? toggleKey : undefined}
+    <ChartContainer
+      config={mergedConfig}
+      tone={tone}
+      className={cn('aspect-auto', showLegend ? 'h-68' : 'h-60', className)}
+      {...props}
+    >
+      <RechartsRadarChart data={data} cx="50%" cy="50%" outerRadius={outerRadius}>
+        {showLegend && (
+          <ChartLegend
+            verticalAlign="top"
+            align="center"
+            wrapperStyle={{ top: 0, left: 0, width: '100%' }}
+            itemSorter={chartLegendOrder(series.map((s) => s.dataKey))}
+            content={<ChartLegendContent onToggleKey={interactiveLegend ? toggleKey : undefined} />}
+          />
+        )}
+
+        {showGrid && (
+          <PolarGrid
+            gridType={gridType}
+            stroke={theme.gridColor}
+          />
+        )}
+        <PolarAngleAxis
+          dataKey={angleKey}
+          tick={{ fill: theme.axisColor, fontSize: 11, fontWeight: 600 }}
         />
-      )}
-      <ChartContainer config={mergedConfig} tone={tone} height={height}>
-        <RechartsRadarChart data={data} cx="50%" cy="50%" outerRadius={outerRadius}>
-          {showGrid && (
-            <PolarGrid
-              gridType={gridType}
-              stroke={theme.gridColor}
-            />
-          )}
-          <PolarAngleAxis
-            dataKey={angleKey}
-            tick={{ fill: theme.axisColor, fontSize: 11, fontWeight: 600 }}
+        <PolarRadiusAxis
+          angle={90}
+          domain={domain}
+          axisLine={false}
+          tick={showRadiusAxis ? { fill: theme.axisColor, fontSize: 10 } : false}
+        />
+        {showTooltip && (
+          <ChartTooltip
+            content={<ChartTooltipContent valueFormatter={valueFormatter} />}
           />
-          <PolarRadiusAxis
-            angle={90}
-            domain={domain}
-            axisLine={false}
-            tick={showRadiusAxis ? { fill: theme.axisColor, fontSize: 10 } : false}
+        )}
+        {resolvedSeries.map((s) => (
+          <Radar
+            key={s.dataKey}
+            hide={hiddenKeys.has(s.dataKey)}
+            name={String(s.resolvedLabel)}
+            dataKey={s.dataKey}
+            stroke={s.resolvedColor}
+            strokeWidth={s.strokeWidth ?? 2.25}
+            fill={s.resolvedColor}
+            fillOpacity={s.fillOpacity ?? 0.22}
+            dot={{ r: 3, fill: s.resolvedColor, strokeWidth: 0 }}
+            activeDot={{ r: 4.5, fill: s.resolvedColor, stroke: theme.tile.bg, strokeWidth: 2 }}
+            isAnimationActive={animate}
+            animationDuration={CHART_ANIMATION_DURATION}
+            animationEasing={CHART_ANIMATION_EASING}
           />
-          {showTooltip && (
-            <ChartTooltip
-              content={(tooltipProps) => (
-                <ChartTooltipContent
-                  active={tooltipProps.active}
-                  payload={tooltipProps.payload}
-                  label={tooltipProps.label}
-                  valueFormatter={valueFormatter}
-                />
-              )}
-            />
-          )}
-          {resolvedSeries.map((s) => {
-            if (hiddenKeys.has(s.dataKey)) return null
-            return (
-              <Radar
-                key={s.dataKey}
-                name={String(s.resolvedLabel)}
-                dataKey={s.dataKey}
-                stroke={s.resolvedColor}
-                strokeWidth={s.strokeWidth ?? 2.25}
-                fill={s.resolvedColor}
-                fillOpacity={s.fillOpacity ?? 0.22}
-                dot={{ r: 3, fill: s.resolvedColor, strokeWidth: 0 }}
-                activeDot={{ r: 4.5, fill: s.resolvedColor, stroke: theme.tile.bg, strokeWidth: 2 }}
-                isAnimationActive={animate}
-                animationDuration={CHART_ANIMATION_DURATION}
-                animationEasing={CHART_ANIMATION_EASING}
-              />
-            )
-          })}
-        </RechartsRadarChart>
-      </ChartContainer>
-    </div>
+        ))}
+        {children}
+      </RechartsRadarChart>
+    </ChartContainer>
   )
 }
 ```

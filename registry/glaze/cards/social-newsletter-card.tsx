@@ -1,10 +1,10 @@
 import * as React from 'react'
 import { ArrowRight, Check } from '@phosphor-icons/react'
-import { AvatarGroup, type AvatarGroupItem } from '@/components/ui/avatar'
+import { Avatar, AvatarFallback, AvatarGroup, AvatarGroupCount, AvatarImage } from '@/components/ui/avatar'
 import { Tile } from '@/components/ui/tile'
 import { PRESS_CLASS } from '@/lib/motion'
 import { SocialPlatformBadge, type SocialPlatformId } from '@/lib/social'
-import { SEMANTIC_TOKENS, TILE_THEMES, type TileTone, glass } from '@/lib/tokens'
+import { alpha, SEMANTIC_TOKENS, TILE_THEMES, type Hue, type TileTone, glass } from '@/lib/tokens'
 
 export interface SocialNewsletterCardProps {
   /** 平台预设（默认 newsletter，也支持 substack / wechat-mp / medium / rss） */
@@ -20,7 +20,7 @@ export interface SocialNewsletterCardProps {
   /** 最新一期标签，如 第 42 期 */
   latestIssue?: string
   /** 订阅读者头像组 */
-  readerAvatars?: AvatarGroupItem[]
+  readerAvatars?: { label: string; hue: Hue; src?: string }[]
   /** 输入框占位提示 */
   placeholder?: string
   /** 按钮文案 */
@@ -31,7 +31,7 @@ export interface SocialNewsletterCardProps {
   tone?: TileTone
 }
 
-const DEFAULT_READERS: AvatarGroupItem[] = [
+const DEFAULT_READERS: { label: string; hue: Hue; src?: string }[] = [
   { label: '林', hue: 'periwinkle' },
   { label: '周', hue: 'rose' },
   { label: '陈', hue: 'mint' },
@@ -55,7 +55,7 @@ export function SocialNewsletterCard({
   const theme = TILE_THEMES[tone]
 
   const inputBg = theme.dark
-    ? 'rgba(255,255,255,0.14)'
+    ? alpha(theme.ink, 14)
     : theme.id === 'white'
       ? 'var(--glaze-n25)'
       : glass(0.82)
@@ -98,14 +98,19 @@ export function SocialNewsletterCard({
 
         <div className="flex shrink-0 flex-col items-end gap-1 text-right">
           <div className="flex items-center gap-1.5">
-            <AvatarGroup
-              items={readerAvatars}
-              max={3}
-              size="xs"
-              ringColor={theme.bg}
-              overflowBg={inputBg}
-              overflowFg={theme.ink}
-            />
+            <AvatarGroup>
+              {readerAvatars.slice(0, 3).map((m, idx) => (
+                <Avatar key={idx} hue={m.hue} size="xs">
+                  {m.src && <AvatarImage src={m.src} alt={m.label} />}
+                  <AvatarFallback>{m.label}</AvatarFallback>
+                </Avatar>
+              ))}
+              {readerAvatars.length > 3 && (
+                <AvatarGroupCount size="xs" style={{ backgroundColor: inputBg, color: theme.ink }}>
+                  +{readerAvatars.length - 3}
+                </AvatarGroupCount>
+              )}
+            </AvatarGroup>
             <span className="font-glaze-mono text-[12.5px] font-extrabold tabular-nums">
               {subscribers}
             </span>
@@ -138,12 +143,12 @@ export function SocialNewsletterCard({
           style={{
             backgroundColor: subscribed
               ? theme.dark
-                ? 'rgba(255,255,255,0.2)'
+                ? alpha(theme.ink, 20)
                 : SEMANTIC_TOKENS.normal.pillBg
               : theme.ink,
             color: subscribed
               ? theme.dark
-                ? '#FFFFFF'
+                ? theme.ink
                 : SEMANTIC_TOKENS.normal.ink
               : theme.onInk,
           }}

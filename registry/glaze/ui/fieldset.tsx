@@ -2,27 +2,23 @@ import * as React from 'react'
 import { Fieldset as BaseFieldset } from '@base-ui/react/fieldset'
 import { cn } from 'cn'
 
-export function Fieldset({
-  className,
-  ...props
-}: React.ComponentPropsWithoutRef<typeof BaseFieldset.Root>) {
+export function FieldSet({ className, ...props }: React.ComponentProps<typeof BaseFieldset.Root>) {
   return (
     <BaseFieldset.Root
-      className={cn(
-        'flex w-full flex-col gap-4 rounded-inner bg-glaze-n25 p-5',
-        className,
-      )}
+      data-slot="field-set"
+      className={cn('flex w-full flex-col gap-4 rounded-inner bg-glaze-n25 p-5', className)}
       {...props}
     />
   )
 }
 
-export function FieldsetLegend({
+export function FieldLegend({
   className,
   ...props
-}: React.ComponentPropsWithoutRef<typeof BaseFieldset.Legend>) {
+}: React.ComponentProps<typeof BaseFieldset.Legend>) {
   return (
     <BaseFieldset.Legend
+      data-slot="field-legend"
       className={cn('text-[15px] font-bold text-glaze-n900', className)}
       {...props}
     />

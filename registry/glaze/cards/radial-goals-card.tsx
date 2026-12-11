@@ -35,7 +35,7 @@ export function RadialGoalsCard({
       <RadialChart
         data={goals}
         tone={tone}
-        height={196}
+        className="h-49"
         innerRadius="36%"
         outerRadius="94%"
         barSize={12}

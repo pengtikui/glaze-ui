@@ -14,13 +14,21 @@ import {
 import { cn } from 'cn'
 import type { KubaiIconData } from 'kubai-icons'
 import { Button } from '@/components/ui/button'
-import { Drawer } from '@/components/ui/drawer'
+import {
+  Drawer,
+  DrawerBody,
+  DrawerContent,
+  DrawerDescription,
+  DrawerFooter,
+  DrawerHeader,
+  DrawerTitle,
+} from '@/components/ui/drawer'
 import {
   FeatureIcon,
   type FeatureIconSize,
   type FeatureIconSurface,
 } from '@/components/ui/feature-icon'
-import { Input } from '@/components/ui/input'
+import { InputGroup, InputGroupAddon, InputGroupInput } from '@/components/ui/input'
 import { useToast } from '@/components/ui/toast'
 import { SiteHeader } from '@/docs/components/SiteHeader'
 import { HUE_LIST, HUE_PALETTES, type Hue } from '@/lib/tokens'
@@ -754,15 +762,18 @@ export function IconsIndexPage({ hideHeader = false }: { hideHeader?: boolean } 
           <div className="flex flex-wrap items-center justify-between gap-2.5 rounded-[22px] bg-glaze-n0 px-3.5 py-2.5">
             {/* Search */}
             <div className="w-full sm:w-64">
-              <Input
-                ref={searchRef}
-                inputSize="sm"
-                value={query}
-                onChange={(e) => setQuery(e.target.value)}
-                placeholder="搜索图标"
-                leadingIcon={<MagnifyingGlass size={15} />}
-                trailingElement={
-                  query ? (
+              <InputGroup size="sm">
+                <InputGroupAddon>
+                  <MagnifyingGlass size={15} />
+                </InputGroupAddon>
+                <InputGroupInput
+                  ref={searchRef}
+                  value={query}
+                  onChange={(e) => setQuery(e.target.value)}
+                  placeholder="搜索图标"
+                />
+                <InputGroupAddon align="inline-end">
+                  {query ? (
                     <button
                       type="button"
                       aria-label="清空搜索"
@@ -775,9 +786,9 @@ export function IconsIndexPage({ hideHeader = false }: { hideHeader?: boolean } 
                     <kbd className="hidden rounded bg-glaze-n100 px-1.5 py-0.5 font-glaze-mono text-[10px] font-semibold text-glaze-n700 sm:inline">
                       /
                     </kbd>
-                  )
-                }
-              />
+                  )}
+                </InputGroupAddon>
+              </InputGroup>
             </div>
 
             {/* Hue Swatches */}
@@ -1068,16 +1079,35 @@ export function IconsIndexPage({ hideHeader = false }: { hideHeader?: boolean } 
         onOpenChange={(open) => {
           if (!open) setSelected(null)
         }}
-        side="bottom"
-        title={selected?.exportName ?? '图标详情'}
-        description={
-          selected
-            ? `${selected.name} · ${categoryMap.get(selected.category)?.cn ?? selected.category}`
-            : undefined
-        }
-        footer={
-          selected ? (
-            <>
+        swipeDirection="down"
+      >
+        <DrawerContent>
+          <DrawerHeader>
+            <DrawerTitle>{selected?.exportName ?? '图标详情'}</DrawerTitle>
+            {selected && (
+              <DrawerDescription>
+                {selected.name} · {categoryMap.get(selected.category)?.cn ?? selected.category}
+              </DrawerDescription>
+            )}
+          </DrawerHeader>
+          <DrawerBody>
+            {selected && (
+              <InspectorDrawerContent
+                item={selected}
+                hue={activeHue}
+                onChangeHue={setInspectorHueOverride}
+                surface={surface}
+                motion={motionEnabled}
+                darkCard={darkCard}
+                codeTab={drawerCodeTab}
+                onChangeCodeTab={setDrawerCodeTab}
+                previewSize={drawerPreviewSize}
+                onChangePreviewSize={setDrawerPreviewSize}
+              />
+            )}
+          </DrawerBody>
+          {selected && (
+            <DrawerFooter>
               <Button
                 size="sm"
                 variant="secondary"
@@ -1106,24 +1136,9 @@ export function IconsIndexPage({ hideHeader = false }: { hideHeader?: boolean } 
                 {drawerCopied ? <Check size={14} weight="bold" /> : <Copy size={14} weight="bold" />}
                 {drawerCopied ? '已复制' : `复制 ${drawerCodeTab.toUpperCase()}`}
               </Button>
-            </>
-          ) : undefined
-        }
-      >
-        {selected && (
-          <InspectorDrawerContent
-            item={selected}
-            hue={activeHue}
-            onChangeHue={setInspectorHueOverride}
-            surface={surface}
-            motion={motionEnabled}
-            darkCard={darkCard}
-            codeTab={drawerCodeTab}
-            onChangeCodeTab={setDrawerCodeTab}
-            previewSize={drawerPreviewSize}
-            onChangePreviewSize={setDrawerPreviewSize}
-          />
-        )}
+            </DrawerFooter>
+          )}
+        </DrawerContent>
       </Drawer>
     </div>
   )

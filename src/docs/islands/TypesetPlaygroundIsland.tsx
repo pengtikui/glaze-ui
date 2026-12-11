@@ -3,7 +3,7 @@ import { cn } from 'cn'
 import { GlazeProviders } from '@/docs/components/GlazeProviders'
 import { Button } from '@/components/ui/button'
 import { SegmentedControl } from '@/components/ui/segmented-control'
-import { Slider } from '@/components/ui/slider'
+import { Slider, SliderControl, SliderLabel, SliderValue } from '@/components/ui/slider'
 import { StatusPill } from '@/components/ui/status-pill'
 import { Tile } from '@/components/ui/tile'
 import type { TileTone } from '@/lib/tokens'
@@ -63,7 +63,7 @@ function PlaygroundBody() {
 
   return (
     <div className="flex flex-col gap-4">
-      <Tile tone="white" size="f" padding="compact" className="justify-start gap-5">
+      <Tile tone="white" size="f" className="p-5 justify-start gap-5">
         <div className="grid grid-cols-1 gap-x-6 gap-y-5 md:grid-cols-2">
           <div className="flex flex-col gap-2">
             <span className="text-[12px] font-bold text-glaze-n600">预设</span>
@@ -71,8 +71,8 @@ function PlaygroundBody() {
               size="sm"
               value={preset}
               onValueChange={selectPreset}
-              ariaLabel="Typeset 预设"
-              listClassName="flex-wrap"
+              aria-label="Typeset 预设"
+              className="flex-wrap"
               options={(Object.keys(PRESETS) as Preset[]).map((key) => ({ value: key, label: PRESETS[key].label }))}
             />
             <span className="text-[12px] text-glaze-n600">{PRESETS[preset].note}</span>
@@ -84,8 +84,8 @@ function PlaygroundBody() {
               size="sm"
               value={surface}
               onValueChange={setSurface}
-              ariaLabel="背景"
-              listClassName="flex-wrap"
+              aria-label="背景"
+              className="flex-wrap"
               options={SURFACES}
             />
           </div>
@@ -93,34 +93,44 @@ function PlaygroundBody() {
 
         <div className="grid grid-cols-1 gap-x-6 gap-y-5 md:grid-cols-3">
           <Slider
-            label="字号"
-            showValue
-            unit="px"
             min={12}
             max={20}
             step={1}
             value={metrics.size}
             onValueChange={(value) => setMetrics((prev) => ({ ...prev, size: value as number }))}
-          />
+          >
+            <div className="flex items-center justify-between">
+              <SliderLabel>字号</SliderLabel>
+              <SliderValue>{(values) => `${values[0]}px`}</SliderValue>
+            </div>
+            <SliderControl />
+          </Slider>
           <Slider
-            label="行高"
-            showValue
             min={1.3}
             max={2.1}
             step={0.05}
             value={metrics.leading}
             onValueChange={(value) => setMetrics((prev) => ({ ...prev, leading: Number((value as number).toFixed(2)) }))}
-          />
+          >
+            <div className="flex items-center justify-between">
+              <SliderLabel>行高</SliderLabel>
+              <SliderValue />
+            </div>
+            <SliderControl />
+          </Slider>
           <Slider
-            label="段落间距"
-            showValue
-            unit="em"
             min={0.5}
             max={2}
             step={0.05}
             value={metrics.flow}
             onValueChange={(value) => setMetrics((prev) => ({ ...prev, flow: Number((value as number).toFixed(2)) }))}
-          />
+          >
+            <div className="flex items-center justify-between">
+              <SliderLabel>段落间距</SliderLabel>
+              <SliderValue>{(values) => `${values[0]}em`}</SliderValue>
+            </div>
+            <SliderControl />
+          </Slider>
         </div>
 
         <pre className="m-0 overflow-x-auto rounded-control bg-glaze-n25 p-3 font-glaze-mono text-[11.5px] leading-[1.6] text-glaze-n900">
@@ -182,7 +192,7 @@ function PlaygroundBody() {
             <code>{`npm install example@3.2.0`}</code>
           </pre>
           <div className="not-typeset flex flex-wrap items-center gap-2.5 rounded-inner bg-glaze-n25 p-3.5 text-glaze-n900">
-            <StatusPill status="normal" label="已发布" />
+            <StatusPill status="normal">已发布</StatusPill>
             <code className="font-glaze-mono text-[12px] text-glaze-n600">not-typeset</code>
             <Button size="sm" variant="secondary" className="ml-auto">
               查看详情

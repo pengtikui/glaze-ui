@@ -2,7 +2,7 @@ import * as React from 'react'
 import { ShieldCheck } from '@phosphor-icons/react'
 import { Button } from '@/components/ui/button'
 import { ItemIcon } from '@/components/ui/item-icon'
-import { OTPField } from '@/components/ui/otp-field'
+import { OTPField, OTPFieldInput, OTPFieldSeparator } from '@/components/ui/otp-field'
 import { StatusPill } from '@/components/ui/status-pill'
 import { Tile } from '@/components/ui/tile'
 import { TILE_THEMES, type Hue, type TileTone } from '@/lib/tokens'
@@ -49,22 +49,31 @@ export function OtpVerifyCard({
           </div>
         </div>
         {state === 'verified' ? (
-          <StatusPill status="normal" label="验证通过" size="sm" />
+          <StatusPill status="normal" size="sm">验证通过</StatusPill>
         ) : state === 'error' ? (
-          <StatusPill status="error" label="验证码错误" size="sm" />
+          <StatusPill status="error" size="sm">验证码错误</StatusPill>
         ) : (
-          <StatusPill status="info" label={`示例 ${expectedCode}`} size="sm" />
+          <StatusPill status="info" size="sm">{`示例 ${expectedCode}`}</StatusPill>
         )}
       </div>
 
       <div className="flex flex-wrap items-center justify-between gap-3">
         <OTPField
+          length={6}
           value={code}
           onValueChange={(next) => {
             setCode(next)
             if (state !== 'idle') setState('idle')
           }}
-        />
+        >
+          <OTPFieldInput />
+          <OTPFieldInput />
+          <OTPFieldInput />
+          <OTPFieldSeparator />
+          <OTPFieldInput />
+          <OTPFieldInput />
+          <OTPFieldInput />
+        </OTPField>
         <Button
           variant="primary"
           size="sm"

@@ -5,7 +5,13 @@ import { HueTag } from '@/components/ui/hue-tag'
 import { StatusPill } from '@/components/ui/status-pill'
 import { Tile } from '@/components/ui/tile'
 import { TopologyCanvas } from '@/components/ui/topology-canvas'
-import { TopologyLegend, TopologyToolbar } from '@/components/ui/topology-controls'
+import {
+  TopologyLegend,
+  TopologyToolbar,
+  TopologyToolbarFlowToggle,
+  TopologyToolbarSeparator,
+  TopologyToolbarZoom,
+} from '@/components/ui/topology-controls'
 import type { Hue, Status, TileTone } from '@/lib/tokens'
 import type {
   TopologyDirection,
@@ -120,11 +126,11 @@ export function TopologyMapCard({
           onSelectionChange={setSelection}
         >
           <TopologyLegend position="top-left" />
-          <TopologyToolbar
-            position="bottom-right"
-            onAnimateFlowChange={setAnimateFlow}
-            showZoomControls
-          />
+          <TopologyToolbar position="bottom-right">
+            <TopologyToolbarFlowToggle onAnimateFlowChange={setAnimateFlow} />
+            <TopologyToolbarSeparator />
+            <TopologyToolbarZoom />
+          </TopologyToolbar>
         </TopologyCanvas>
       </div>
     </Tile>

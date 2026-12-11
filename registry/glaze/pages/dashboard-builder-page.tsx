@@ -22,7 +22,14 @@ import { MetricCard } from '@/components/cards/metric-card'
 import { ProgressCard } from '@/components/cards/progress-card'
 import { RatingCard } from '@/components/cards/rating-card'
 import { Button } from '@/components/ui/button'
-import { Drawer } from '@/components/ui/drawer'
+import {
+  Drawer,
+  DrawerBody,
+  DrawerContent,
+  DrawerDescription,
+  DrawerHeader,
+  DrawerTitle,
+} from '@/components/ui/drawer'
 import { Grid } from '@/components/ui/grid'
 import { StatusPill } from '@/components/ui/status-pill'
 import { Switch } from '@/components/ui/switch'
@@ -236,7 +243,7 @@ function SortableSlot({
       className={cn(
         SIZE_CLASS[widget.size],
         // The card keeps its own Tile; the slot owns the grid span and stretches it.
-        'relative flex rounded-tile [&>[data-tone]]:min-w-0 [&>[data-tone]]:flex-1',
+        'relative flex rounded-tile [&>[data-slot=tile]]:min-w-0 [&>[data-slot=tile]]:flex-1',
         'data-dragging:z-10 data-dragging:shadow-glaze-overlay',
       )}
     >
@@ -303,10 +310,7 @@ export function DashboardBuilderPage() {
         </div>
 
         <div className="flex flex-wrap items-center gap-2.5">
-          <StatusPill
-            status={editing ? 'warning' : 'normal'}
-            label={editing ? '编辑中' : `已显示 ${visible.length} / ${WIDGETS.length}`}
-          />
+          <StatusPill status={editing ? 'warning' : 'normal'}>{editing ? '编辑中' : `已显示 ${visible.length} / ${WIDGETS.length}`}</StatusPill>
           <Button variant="secondary" onClick={() => setLibraryOpen(true)}>
             <SquaresFour size={16} weight="bold" />
             <span>选择卡片</span>
@@ -369,23 +373,29 @@ export function DashboardBuilderPage() {
       <Drawer
         open={libraryOpen}
         onOpenChange={setLibraryOpen}
-        title="选择卡片"
-        description={`已显示 ${visible.length} / ${WIDGETS.length}`}
       >
-        <div className="flex flex-col gap-2">
-          {WIDGETS.map((widget) => {
-            const shown = !layout.hidden.includes(widget.id)
-            return (
-              <label
-                key={widget.id}
-                className="flex cursor-pointer items-center justify-between gap-3 rounded-inner bg-glaze-n25 px-4 py-3"
-              >
-                <span className="min-w-0 truncate text-[13.5px] font-bold text-glaze-n900">{widget.title}</span>
-                <Switch checked={shown} onCheckedChange={(checked) => setHidden(widget.id, !checked)} />
-              </label>
-            )
-          })}
-        </div>
+        <DrawerContent>
+          <DrawerHeader>
+            <DrawerTitle>选择卡片</DrawerTitle>
+            <DrawerDescription>{`已显示 ${visible.length} / ${WIDGETS.length}`}</DrawerDescription>
+          </DrawerHeader>
+          <DrawerBody>
+            <div className="flex flex-col gap-2">
+              {WIDGETS.map((widget) => {
+                const shown = !layout.hidden.includes(widget.id)
+                return (
+                  <label
+                    key={widget.id}
+                    className="flex cursor-pointer items-center justify-between gap-3 rounded-inner bg-glaze-n25 px-4 py-3"
+                  >
+                    <span className="min-w-0 truncate text-[13.5px] font-bold text-glaze-n900">{widget.title}</span>
+                    <Switch checked={shown} onCheckedChange={(checked) => setHidden(widget.id, !checked)} />
+                  </label>
+                )
+              })}
+            </div>
+          </DrawerBody>
+        </DrawerContent>
       </Drawer>
     </div>
   )

@@ -71,6 +71,7 @@ import {
   DayPicker,
   type DateRange,
   type DayButtonProps,
+  type ClassNames,
   type DayPickerProps,
   type Matcher,
 } from 'react-day-picker'
@@ -181,7 +182,7 @@ export function CalendarDayButton({
         'hover:bg-glaze-n50 active:scale-[0.95] glaze-focus',
         'data-[outside=true]:text-glaze-n500/65 data-[outside=true]:hover:bg-glaze-n25',
         'data-[today=true]:bg-[var(--cal-today-bg)] data-[today=true]:font-bold data-[today=true]:text-[var(--cal-today-ink)]',
-        'data-[range-middle=true]:rounded-none data-[range-middle=true]:bg-transparent data-[range-middle=true]:font-semibold data-[range-middle=true]:text-[var(--cal-range-ink)] data-[range-middle=true]:hover:bg-black/[0.04] dark:data-[range-middle=true]:hover:bg-white/[0.06]',
+        'data-[range-middle=true]:rounded-none data-[range-middle=true]:bg-transparent data-[range-middle=true]:font-semibold data-[range-middle=true]:text-[var(--cal-range-ink)] data-[range-middle=true]:hover:bg-glaze-n900/4 dark:data-[range-middle=true]:hover:bg-glaze-n900/6',
         'data-[selected-single=true]:bg-[var(--cal-accent)] data-[selected-single=true]:font-bold data-[selected-single=true]:text-[var(--cal-accent-ink)] data-[selected-single=true]:hover:bg-[var(--cal-accent)]',
         'data-[range-start=true]:bg-[var(--cal-accent)] data-[range-start=true]:font-bold data-[range-start=true]:text-[var(--cal-accent-ink)] data-[range-start=true]:hover:bg-[var(--cal-accent)]',
         'data-[range-end=true]:bg-[var(--cal-accent)] data-[range-end=true]:font-bold data-[range-end=true]:text-[var(--cal-accent-ink)] data-[range-end=true]:hover:bg-[var(--cal-accent)]',
@@ -193,6 +194,7 @@ export function CalendarDayButton({
       <span>{children}</span>
       {showTodayDot && isToday && !isSelected && (
         <span
+          data-slot="calendar-today-dot"
           aria-hidden="true"
           className="pointer-events-none absolute bottom-1 h-1 w-1 rounded-full"
           style={{ backgroundColor: 'var(--cal-today-dot)' }}
@@ -203,8 +205,8 @@ export function CalendarDayButton({
 }
 
 /**
- * 日历，基于 react-day-picker v10 与 date-fns v4。
- * 默认启用中文（zh-CN）与周一作为周起始日，支持单选、多选、日期范围、多月并排、年月下拉快选、周数显示与自定义单元格。
+ * 日历，基于 react-day-picker v10 与 date-fns v4，默认中文、周一为一周第一天。
+ * `className` 加在外层；`classNames` 按部件名与默认样式合并，`components` 替换部件。
  */
 export function Calendar({
   accent = 'ink',
@@ -285,6 +287,62 @@ export function Calendar({
     PRESS_CLASS,
   )
 
+  const defaultClassNames: Partial<ClassNames> = {
+    root: 'relative',
+    months: 'relative flex flex-col gap-5 sm:flex-row sm:gap-6',
+    month: cn('flex flex-col gap-3', navLayout && 'relative'),
+    nav: 'pointer-events-none absolute inset-x-0 top-0 z-10 flex h-9 items-center justify-between',
+    button_previous: cn(
+      navBtnClass,
+      navLayout === 'around' && 'absolute top-0.5 left-0 z-10',
+    ),
+    button_next: cn(
+      navBtnClass,
+      navLayout === 'around' && 'absolute top-0.5 right-0 z-10',
+    ),
+    month_caption: 'flex h-9 items-center justify-center px-10',
+    caption_label: cn(
+      'inline-flex items-center gap-1 select-none',
+      isDropdownCaption
+        ? 'h-8 rounded-full bg-glaze-n25 px-3 text-[13px] font-bold text-glaze-n900 transition-colors group-hover/dropdown:bg-glaze-n150'
+        : 'font-glaze-display text-[15px] font-extrabold tracking-[-0.01em] text-glaze-sky-900',
+    ),
+    dropdowns: 'inline-flex items-center gap-1.5',
+    dropdown_root:
+      'group/dropdown relative inline-flex items-center rounded-full focus-within:ring-2 focus-within:ring-glaze-periwinkle-500 focus-within:ring-offset-1',
+    dropdown: 'absolute inset-0 z-10 h-full w-full cursor-pointer opacity-0',
+    months_dropdown: '',
+    years_dropdown: '',
+    month_grid: 'w-full border-collapse',
+    weekdays: 'flex',
+    weekday:
+      'flex h-8 w-[var(--cal-cell)] items-center justify-center text-[12px] font-semibold text-glaze-n600 select-none',
+    weeks: 'mt-1 flex flex-col gap-1',
+    week: 'flex w-full items-center',
+    week_number_header:
+      'flex h-8 w-[var(--cal-cell)] items-center justify-center text-[11px] font-semibold text-glaze-n500 select-none',
+    week_number:
+      'flex h-[var(--cal-cell)] w-[var(--cal-cell)] items-center justify-center font-glaze-mono text-[11px] font-medium text-glaze-n500 select-none',
+    day: 'relative flex h-[var(--cal-cell)] w-[var(--cal-cell)] items-center justify-center p-0 text-center',
+    day_button: '',
+    selected: '',
+    today: '',
+    outside: '',
+    disabled: 'pointer-events-none opacity-35',
+    hidden: 'invisible',
+    range_start: 'glaze-cal-range-start rounded-l-full bg-[var(--cal-range-bg)]',
+    range_middle: 'bg-[var(--cal-range-bg)]',
+    range_end:
+      'glaze-cal-range-end rounded-r-full bg-[var(--cal-range-bg)] [&.glaze-cal-range-start]:bg-transparent',
+    footer: 'mt-3 border-t border-glaze-n150 pt-3 text-[12.5px] text-glaze-n700',
+  }
+  const mergedClassNames: Partial<ClassNames> = { ...defaultClassNames }
+  if (classNames) {
+    for (const key of Object.keys(classNames) as (keyof ClassNames)[]) {
+      mergedClassNames[key] = cn(defaultClassNames[key], classNames[key])
+    }
+  }
+
   return (
     <DayPicker
       data-slot="calendar"
@@ -306,56 +364,7 @@ export function Calendar({
         surface === 'embedded' && 'bg-transparent p-1',
         className,
       )}
-      classNames={{
-        root: 'relative',
-        months: 'relative flex flex-col gap-5 sm:flex-row sm:gap-6',
-        month: cn('flex flex-col gap-3', navLayout && 'relative'),
-        nav: 'pointer-events-none absolute inset-x-0 top-0 z-10 flex h-9 items-center justify-between',
-        button_previous: cn(
-          navBtnClass,
-          navLayout === 'around' && 'absolute top-0.5 left-0 z-10',
-        ),
-        button_next: cn(
-          navBtnClass,
-          navLayout === 'around' && 'absolute top-0.5 right-0 z-10',
-        ),
-        month_caption: 'flex h-9 items-center justify-center px-10',
-        caption_label: cn(
-          'inline-flex items-center gap-1 select-none',
-          isDropdownCaption
-            ? 'h-8 rounded-full bg-glaze-n25 px-3 text-[13px] font-bold text-glaze-n900 transition-colors group-hover/dropdown:bg-glaze-n150'
-            : 'font-glaze-display text-[15px] font-extrabold tracking-[-0.01em] text-glaze-sky-900',
-        ),
-        dropdowns: 'inline-flex items-center gap-1.5',
-        dropdown_root:
-          'group/dropdown relative inline-flex items-center rounded-full focus-within:ring-2 focus-within:ring-glaze-periwinkle-500 focus-within:ring-offset-1',
-        dropdown: 'absolute inset-0 z-10 h-full w-full cursor-pointer opacity-0',
-        months_dropdown: '',
-        years_dropdown: '',
-        month_grid: 'w-full border-collapse',
-        weekdays: 'flex',
-        weekday:
-          'flex h-8 w-[var(--cal-cell)] items-center justify-center text-[12px] font-semibold text-glaze-n600 select-none',
-        weeks: 'mt-1 flex flex-col gap-1',
-        week: 'flex w-full items-center',
-        week_number_header:
-          'flex h-8 w-[var(--cal-cell)] items-center justify-center text-[11px] font-semibold text-glaze-n500 select-none',
-        week_number:
-          'flex h-[var(--cal-cell)] w-[var(--cal-cell)] items-center justify-center font-glaze-mono text-[11px] font-medium text-glaze-n500 select-none',
-        day: 'relative flex h-[var(--cal-cell)] w-[var(--cal-cell)] items-center justify-center p-0 text-center',
-        day_button: '',
-        selected: '',
-        today: '',
-        outside: '',
-        disabled: 'pointer-events-none opacity-35',
-        hidden: 'invisible',
-        range_start: 'glaze-cal-range-start rounded-l-full bg-[var(--cal-range-bg)]',
-        range_middle: 'bg-[var(--cal-range-bg)]',
-        range_end:
-          'glaze-cal-range-end rounded-r-full bg-[var(--cal-range-bg)] [&.glaze-cal-range-start]:bg-transparent',
-        footer: 'mt-3 border-t border-glaze-n150 pt-3 text-[12.5px] text-glaze-n700',
-        ...classNames,
-      }}
+      classNames={mergedClassNames}
       components={{
         Chevron: ({ orientation, className: iconClassName }) => {
           if (orientation === 'left') {

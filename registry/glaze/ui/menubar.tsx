@@ -3,86 +3,103 @@ import { Menubar as BaseMenubar } from '@base-ui/react/menubar'
 import { Menu as BaseMenu } from '@base-ui/react/menu'
 import { cn } from 'cn'
 import {
-  POPUP_SURFACE,
-  POPUP_TRANSITION_CLASS,
-} from '@/lib/motion'
+  MenuCheckboxItem,
+  MenuContent,
+  MenuGroup,
+  MenuItem,
+  MenuLabel,
+  MenuRadioGroup,
+  MenuRadioItem,
+  MenuSeparator,
+  MenuShortcut,
+  MenuSub,
+  MenuSubContent,
+  MenuSubTrigger,
+  type MenuContentProps,
+  type MenuItemProps,
+} from '@/components/ui/menu'
 
-export function Menubar({
-  className,
-  children,
-}: {
-  className?: string
-  children: React.ReactNode
-}) {
+export function Menubar({ className, ...props }: React.ComponentProps<typeof BaseMenubar>) {
   return (
     <BaseMenubar
-      className={cn(
-        'inline-flex items-center gap-1 rounded-full bg-glaze-n50 p-1',
-        className,
-      )}
-    >
-      {children}
-    </BaseMenubar>
+      data-slot="menubar"
+      className={cn('inline-flex items-center gap-1 rounded-full bg-glaze-n50 p-1', className)}
+      {...props}
+    />
   )
 }
 
-export const MenubarMenu = BaseMenu.Root
+export function MenubarMenu(props: React.ComponentProps<typeof BaseMenu.Root>) {
+  return <BaseMenu.Root {...props} />
+}
 
 export function MenubarTrigger({
   className,
-  children,
-}: {
-  className?: string
-  children: React.ReactNode
-}) {
+  ...props
+}: React.ComponentProps<typeof BaseMenu.Trigger>) {
   return (
     <BaseMenu.Trigger
+      data-slot="menubar-trigger"
       className={cn(
-        'inline-flex h-8 cursor-pointer items-center rounded-full px-3.5 text-[13px] font-semibold text-glaze-n900 select-none outline-none transition-[background-color,color,box-shadow] duration-150 ease-[cubic-bezier(0.2,0,0,1)] hover:bg-glaze-raised data-popup-open:bg-glaze-raised data-popup-open:shadow-[0_1px_3px_rgba(16,24,40,0.08)]',
+        'inline-flex h-8 cursor-pointer items-center rounded-full px-3.5 text-[13px] font-semibold text-glaze-n900 select-none outline-none transition-[background-color,color,box-shadow] duration-150 ease-[cubic-bezier(0.2,0,0,1)] hover:bg-glaze-raised data-popup-open:bg-glaze-raised data-popup-open:shadow-glaze-subtle',
         className,
       )}
-    >
-      {children}
-    </BaseMenu.Trigger>
+      {...props}
+    />
   )
 }
 
-export function MenubarContent({ children }: { children: React.ReactNode }) {
+export function MenubarContent({ align = 'start', className, ...props }: MenuContentProps) {
   return (
-    <BaseMenu.Portal>
-      <BaseMenu.Positioner sideOffset={8} align="start" className="z-50">
-        <BaseMenu.Popup
-          className={cn(
-            POPUP_SURFACE,
-            POPUP_TRANSITION_CLASS,
-            'min-w-45 p-1.5',
-          )}
-        >
-          {children}
-        </BaseMenu.Popup>
-      </BaseMenu.Positioner>
-    </BaseMenu.Portal>
+    <MenuContent
+      data-slot="menubar-content"
+      align={align}
+      className={cn('min-w-45', className)}
+      {...props}
+    />
   )
 }
 
-export function MenubarItem({
-  children,
-  shortcut,
-  onClick,
-}: {
-  children: React.ReactNode
-  shortcut?: string
-  onClick?: () => void
-}) {
-  return (
-    <BaseMenu.Item
-      onClick={onClick}
-      className="flex cursor-pointer items-center justify-between gap-4 rounded-item px-3 py-2 text-[13px] font-medium text-glaze-n900 outline-none transition-colors duration-150 ease-[cubic-bezier(0.2,0,0,1)] data-highlighted:bg-glaze-n50"
-    >
-      <span>{children}</span>
-      {shortcut && (
-        <span className="font-glaze-mono text-[11px] text-glaze-n500">{shortcut}</span>
-      )}
-    </BaseMenu.Item>
-  )
+export function MenubarItem(props: MenuItemProps) {
+  return <MenuItem data-slot="menubar-item" {...props} />
+}
+
+export function MenubarCheckboxItem(props: React.ComponentProps<typeof MenuCheckboxItem>) {
+  return <MenuCheckboxItem data-slot="menubar-checkbox-item" {...props} />
+}
+
+export function MenubarRadioGroup(props: React.ComponentProps<typeof MenuRadioGroup>) {
+  return <MenuRadioGroup data-slot="menubar-radio-group" {...props} />
+}
+
+export function MenubarRadioItem(props: React.ComponentProps<typeof MenuRadioItem>) {
+  return <MenuRadioItem data-slot="menubar-radio-item" {...props} />
+}
+
+export function MenubarGroup(props: React.ComponentProps<typeof MenuGroup>) {
+  return <MenuGroup data-slot="menubar-group" {...props} />
+}
+
+export function MenubarLabel(props: React.ComponentProps<typeof MenuLabel>) {
+  return <MenuLabel data-slot="menubar-label" {...props} />
+}
+
+export function MenubarSeparator(props: React.ComponentProps<typeof MenuSeparator>) {
+  return <MenuSeparator data-slot="menubar-separator" {...props} />
+}
+
+export function MenubarShortcut(props: React.ComponentProps<'span'>) {
+  return <MenuShortcut data-slot="menubar-shortcut" {...props} />
+}
+
+export function MenubarSub(props: React.ComponentProps<typeof MenuSub>) {
+  return <MenuSub {...props} />
+}
+
+export function MenubarSubTrigger(props: React.ComponentProps<typeof MenuSubTrigger>) {
+  return <MenuSubTrigger data-slot="menubar-sub-trigger" {...props} />
+}
+
+export function MenubarSubContent(props: MenuContentProps) {
+  return <MenuSubContent data-slot="menubar-sub-content" {...props} />
 }

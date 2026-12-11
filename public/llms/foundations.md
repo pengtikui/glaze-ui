@@ -6,7 +6,7 @@
 - Border radius scale:
   - `rounded-tile` (`28px`): `Tile`, `Dialog`, `Drawer`
   - `rounded-overlay` (`20px`): floating popups (`Menu`, `Select`, `Popover`, `Combobox`, `ContextMenu`, `Toast`)
-  - `rounded-inner` (`18px`): multiline & nested surfaces (`Textarea`, `Fieldset`, `Accordion`, `Collapsible`)
+  - `rounded-inner` (`18px`): multiline & nested surfaces (`Textarea`, `FieldSet`, `Accordion`, `Collapsible`)
   - `rounded-full`: ALL single-line controls (`Button`, `Input`, `Select`, `Combobox`, `Autocomplete`, `NumberField`, `Switch`, `Toggle`, `Tabs`, `SegmentedControl`, `Menubar`, `Toolbar`) at standard `44px` height (`h-11`), soft background `bg-glaze-n25`, borderless by default.
 
 ## Four-Layer Architecture
@@ -24,17 +24,24 @@
 ## Dark Mode (class-driven, CSS variables only)
 - Toggle `.dark` on `<html>`. Inline `THEME_INIT_SCRIPT` from `@/lib/theme` in `<head>` to avoid a flash; read/write the preference (`light | dark | system`, localStorage key `glaze-theme`) with `useTheme()` or drop in `<ThemeToggle />` (`@glaze/theme-toggle`, variants `icon` / `segmented`).
 - **Mirrored scales**: neutral `n0` is always the tile surface and `n900` always body text. Hue steps `50/100/300` become deep low-chroma tints in dark, `700/900` become light text, `500` stays. So `bg-glaze-<hue>-100` + `text-glaze-<hue>-700|900` works in both themes.
-- **Inverse fills**: primary buttons, tooltips, checked states use `bg-glaze-inverse text-glaze-on-inverse` (hover `bg-glaze-inverse-hover`). Text on a solid `bg-glaze-<hue>-700|900` fill is `text-glaze-on-inverse`, not `text-white`.
+- **Inverse fills**: primary buttons, tooltips, checked states use `bg-glaze-inverse text-glaze-on-inverse` (hover `bg-glaze-inverse-hover`). Text on a solid `bg-glaze-<hue>-700|900` fill is `text-glaze-on-inverse`, not `text-white`. Text and knobs on a saturated `500` fill (switch thumb, active chip) use `text-glaze-on-accent` / `bg-glaze-on-accent`, white in both themes.
+- **Shadows**: `shadow-glaze-subtle` for small controls and raised pills, `shadow-glaze-knob` for slider / switch thumbs, `shadow-glaze-overlay` / `shadow-glaze-modal` for floating layers. Never `shadow-[…rgba(…)]`.
 - **Tracks & pills**: `bg-glaze-track` for tracks, `bg-glaze-raised` for the active pill / thumb sitting on a soft track, `bg-glaze-scrim` for modal backdrops.
-- **Always-dark surfaces** (deep tiles, code blocks, dark bubbles) add the `glaze-on-dark` class so nested scales resolve to their light values; backgrounds are `bg-glaze-ink`, `bg-glaze-sky-dark`, `bg-glaze-lilac-dark`, `bg-glaze-aqua-dark`.
+- **Always-dark surfaces** (deep tiles, code blocks, dark bubbles) add the `glaze-on-dark` class so nested scales resolve to their light values; backgrounds are `bg-glaze-ink`, `bg-glaze-sky-dark`, `bg-glaze-lilac-dark`, `bg-glaze-aqua-dark`. White text and tints inside them are `text-glaze-n0` / `bg-glaze-n0/15` (or `theme.ink` / `alpha(theme.ink, 15)` in a deep tile), never `text-white` / `rgba(255,255,255,…)`.
 - **Glass on pastel tiles**: use `glass(0.6)` from `@/lib/tokens` or the `glaze-glass-60` utility instead of `bg-white/60`. Per-tile foregrounds come from `theme.ink` / `theme.onInk`; detect the white tile with `theme.id === 'white'`; build translucent colors with `alpha(color, 25)`.
 - **Overlays** (`.glaze-popup`, Dialog, Drawer, Toast, `.glaze-elevated`) automatically use a one-step-lifted neutral scale in dark. Add `.light` / `.dark` to any container to pin a sub-tree to one theme.
 
 ## Base UI v1.9 Conventions (DO NOT USE RADIX PATTERNS)
-- **NEVER** pass `asChild` (that is Radix UI). Base UI uses the `render` prop (e.g., `<BaseDialog.Trigger render={<Button>Open</Button>} />`) or Glaze's explicit `trigger={<Button>Open</Button>}` prop.
+- **NEVER** pass `asChild` (that is Radix UI). Base UI uses the `render` prop (e.g., `<DialogTrigger render={<Button>Open</Button>} />`).
 - Import directly from single component files: `@/components/ui/button`, `@/components/cards/status-card`, `@/components/blocks/auth-login-block`, `@/lib/tokens`, `@/lib/motion`.
 - Utility class merger is `import { cn } from 'cn'` (`shadcn-ui/cn`).
 - Icons: controls, list rows and inline status use `@phosphor-icons/react` (14–20px; put them in `<ItemIcon>` when they need a tinted box). Card hero icons, app entries, empty and result states use `kubai-icons-react/duotone` inside `<FeatureIcon>` (24px and up). Only the duotone Kubai style belongs to Glaze.
+
+## Customizing Components (shadcn-style)
+- Every rendered part accepts `className` (merged last with `cn`, so it wins) and forwards the rest of its HTML / Base UI props. Do not look for style props like `maxWidth`, `width` or `xxxClassName`; they do not exist.
+- Composite components are composition-only, with shadcn names: the root keeps the plain name (`Drawer`, `Select`, `Tooltip`) and parts are `DrawerTrigger`, `DrawerContent`, `DrawerHeader`, `DrawerTitle`, `DrawerFooter`, `SelectTrigger`, `SelectItem`… There are no `title` / `footer` / `items` / `options` shortcut props. Glaze-only components (charts, AI, topology, `SegmentedControl`, `StatusPill`) take data props and also export composable parts.
+- Every part carries `data-slot="<component>-<part>"`; style descendants from a parent with `[&_[data-slot=drawer-footer]]:justify-between`.
+- Root state props (`open`, `defaultOpen`, `onOpenChange`, `value`, `onValueChange`, `disabled`…) pass straight through to Base UI.
 
 ## 4-Column Dense Bento Grid
 - Use `<Grid>` (`.glaze-grid`: 4 cols desktop, 2 cols tablet, 1 col mobile, 16px gap, `grid-auto-flow: row dense`).

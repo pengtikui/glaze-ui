@@ -1,4 +1,4 @@
-# Fieldset (表单分组)
+# FieldSet (表单分组)
 
 > 带标题的一组表单字段。
 
@@ -10,18 +10,22 @@ npx shadcn@latest add @glaze/fieldset
 
 - **Registry JSON**: `/r/fieldset.json`
 - **Import Path**: `@/components/ui/fieldset`
-- **Exports**: `Fieldset`, `FieldsetLegend`
+- **Exports**: `FieldSet`, `FieldLegend`
 - **Base UI Primitive**: `@base-ui/react/fieldset` ([Base UI Docs](https://base-ui.com/react/components/fieldset))
 - **NPM Dependencies**: `@base-ui/react`, `cn`
 - **Registry Dependencies**: `@glaze/style`
 
 ## API Reference
 
-### Fieldset
+### FieldSet
+
+Extends: `React.ComponentProps<typeof BaseFieldset.Root>`
 
 Inherits standard Base UI / HTML element props.
 
-### FieldsetLegend
+### FieldLegend
+
+Extends: `React.ComponentProps<typeof BaseFieldset.Legend>`
 
 Inherits standard Base UI / HTML element props.
 
@@ -42,27 +46,23 @@ import * as React from 'react'
 import { Fieldset as BaseFieldset } from '@base-ui/react/fieldset'
 import { cn } from 'cn'
 
-export function Fieldset({
-  className,
-  ...props
-}: React.ComponentPropsWithoutRef<typeof BaseFieldset.Root>) {
+export function FieldSet({ className, ...props }: React.ComponentProps<typeof BaseFieldset.Root>) {
   return (
     <BaseFieldset.Root
-      className={cn(
-        'flex w-full flex-col gap-4 rounded-inner bg-glaze-n25 p-5',
-        className,
-      )}
+      data-slot="field-set"
+      className={cn('flex w-full flex-col gap-4 rounded-inner bg-glaze-n25 p-5', className)}
       {...props}
     />
   )
 }
 
-export function FieldsetLegend({
+export function FieldLegend({
   className,
   ...props
-}: React.ComponentPropsWithoutRef<typeof BaseFieldset.Legend>) {
+}: React.ComponentProps<typeof BaseFieldset.Legend>) {
   return (
     <BaseFieldset.Legend
+      data-slot="field-legend"
       className={cn('text-[15px] font-bold text-glaze-n900', className)}
       {...props}
     />

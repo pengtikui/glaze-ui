@@ -3,59 +3,72 @@ import { Accordion as BaseAccordion } from '@base-ui/react/accordion'
 import { CaretDown } from '@phosphor-icons/react'
 import { cn } from 'cn'
 
-export function Accordion({
-  className,
-  ...props
-}: React.ComponentPropsWithoutRef<typeof BaseAccordion.Root>) {
+export function Accordion({ className, ...props }: React.ComponentProps<typeof BaseAccordion.Root>) {
   return (
     <BaseAccordion.Root
+      data-slot="accordion"
       className={cn('flex w-full flex-col gap-2', className)}
       {...props}
     />
   )
 }
 
-export interface AccordionItemProps {
-  value: string
-  title: React.ReactNode
-  subtitle?: string
-  children: React.ReactNode
-  className?: string
-}
-
 export function AccordionItem({
-  value,
-  title,
-  subtitle,
-  children,
   className,
-}: AccordionItemProps) {
+  ...props
+}: React.ComponentProps<typeof BaseAccordion.Item>) {
   return (
     <BaseAccordion.Item
-      value={value}
+      data-slot="accordion-item"
       className={cn(
         'overflow-hidden rounded-inner bg-glaze-n25 transition-colors duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] data-open:bg-glaze-n150',
         className,
       )}
+      {...props}
+    />
+  )
+}
+
+/** 标题行，右侧带展开箭头。 */
+export function AccordionTrigger({
+  className,
+  children,
+  ...props
+}: React.ComponentProps<typeof BaseAccordion.Trigger>) {
+  return (
+    <BaseAccordion.Header data-slot="accordion-header" className="flex">
+      <BaseAccordion.Trigger
+        data-slot="accordion-trigger"
+        className={cn(
+          'group flex flex-1 cursor-pointer items-center justify-between gap-3 px-4 py-3.5 text-left text-[14px] font-bold text-glaze-n900 outline-none focus-visible:ring-2 focus-visible:ring-glaze-periwinkle-500 focus-visible:ring-inset',
+          className,
+        )}
+        {...props}
+      >
+        {children}
+        <CaretDown
+          size={16}
+          weight="bold"
+          className="shrink-0 text-glaze-n500 transition-[rotate] duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] group-data-panel-open:rotate-180"
+        />
+      </BaseAccordion.Trigger>
+    </BaseAccordion.Header>
+  )
+}
+
+/** 展开的内容。`className` 加在内层内容上，改内边距直接写 `px-*`、`pb-*`。 */
+export function AccordionContent({
+  className,
+  children,
+  ...props
+}: React.ComponentProps<typeof BaseAccordion.Panel>) {
+  return (
+    <BaseAccordion.Panel
+      data-slot="accordion-content"
+      className="h-(--accordion-panel-height) overflow-hidden text-[13px] leading-relaxed text-glaze-n700 transition-[height,opacity] duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] data-ending-style:h-0 data-ending-style:opacity-0 data-starting-style:h-0 data-starting-style:opacity-0"
+      {...props}
     >
-      <BaseAccordion.Header>
-        <BaseAccordion.Trigger className="group flex w-full cursor-pointer items-center justify-between gap-3 px-4 py-3.5 text-left outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-glaze-periwinkle-500">
-          <div className="flex min-w-0 flex-col">
-            <span className="text-[14px] font-bold text-glaze-n900">{title}</span>
-            {subtitle && (
-              <span className="text-[12px] text-glaze-n600">{subtitle}</span>
-            )}
-          </div>
-          <CaretDown
-            size={16}
-            weight="bold"
-            className="shrink-0 text-glaze-n500 transition-[rotate] duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] group-data-panel-open:rotate-180"
-          />
-        </BaseAccordion.Trigger>
-      </BaseAccordion.Header>
-      <BaseAccordion.Panel className="h-(--accordion-panel-height) overflow-hidden text-[13px] leading-relaxed text-glaze-n700 transition-[height,opacity] duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] data-ending-style:h-0 data-ending-style:opacity-0 data-starting-style:h-0 data-starting-style:opacity-0">
-        <div className="px-4 pb-4">{children}</div>
-      </BaseAccordion.Panel>
-    </BaseAccordion.Item>
+      <div className={cn('px-4 pb-4', className)}>{children}</div>
+    </BaseAccordion.Panel>
   )
 }

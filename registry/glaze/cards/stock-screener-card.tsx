@@ -2,6 +2,17 @@ import * as React from 'react'
 import {
   createGlazeColumnHelper,
   DataTable,
+  DataTableColumnToggle,
+  DataTableDescription,
+  DataTableEmpty,
+  DataTableFacetFilter,
+  DataTableHeader,
+  DataTablePagination,
+  DataTableResetFilters,
+  DataTableSearch,
+  DataTableTitle,
+  DataTableToolbar,
+  useDataTable,
   type DataTableColumnDef,
 } from '@/components/ui/data-table'
 import { HueTag } from '@/components/ui/hue-tag'
@@ -120,12 +131,7 @@ export function StockScreenerCard({
           cell: (ctx) => {
             const pct = ctx.getValue()
             return (
-              <StatusPill
-                status={TREND_STATUS[pct > 0 ? 'up' : pct < 0 ? 'down' : 'flat']}
-                label={`${pct > 0 ? '+' : ''}${pct.toFixed(2)}%`}
-                showDot={false}
-                size="sm"
-              />
+              <StatusPill status={TREND_STATUS[pct > 0 ? 'up' : pct < 0 ? 'down' : 'flat']} showDot={false} size="sm">{`${pct > 0 ? '+' : ''}${pct.toFixed(2)}%`}</StatusPill>
             )
           },
         }),
@@ -171,7 +177,7 @@ export function StockScreenerCard({
                   variant="line"
                   color={rising ? TREND_HUES.up[500] : TREND_HUES.down[500]}
                   strokeWidth={2}
-                  height={28}
+                  className="h-7"
                   showTooltip={false}
                   tone={tone}
                 />
@@ -183,38 +189,51 @@ export function StockScreenerCard({
     [sectors, precision, tone],
   )
 
+  const table = useDataTable({
+    data: stocks,
+    columns,
+    getRowId: (row) => row.symbol,
+    initialState: {
+      sorting: [{ id: 'changePct', desc: true }],
+      pagination: { pageIndex: 0, pageSize },
+    },
+  })
+
   return (
-    <Tile size="f" tone={tone} className="min-w-0 justify-start px-6 py-6 sm:px-7">
+    <Tile size="f" tone={tone} className="min-w-0 justify-start gap-4 sm:px-7">
+      <DataTableHeader>
+        <DataTableTitle>{title}</DataTableTitle>
+        {subtitle && <DataTableDescription>{subtitle}</DataTableDescription>}
+      </DataTableHeader>
+      <DataTableToolbar>
+        <DataTableSearch table={table} placeholder="搜索代码 / 名称…" />
+        {sectors.length > 1 && (
+          <DataTableFacetFilter
+            table={table}
+            columnId="sector"
+            allLabel="全部板块"
+            aria-label="板块筛选"
+            options={sectors
+              .slice(0, MAX_SECTOR_TABS)
+              .map((sector) => ({ value: sector, label: sector }))}
+          />
+        )}
+        <DataTableResetFilters table={table} />
+        <div className="ml-auto flex items-center gap-2">
+          <DataTableColumnToggle table={table} />
+        </div>
+      </DataTableToolbar>
       <DataTable
-        embedded
-        title={title}
-        description={subtitle}
-        data={stocks}
-        columns={columns}
-        getRowId={(row) => row.symbol}
-        searchable
-        searchPlaceholder="搜索代码 / 名称…"
-        facetFilter={
-          sectors.length > 1
-            ? {
-                columnId: 'sector',
-                allLabel: '全部板块',
-                ariaLabel: '板块筛选',
-                options: sectors
-                  .slice(0, MAX_SECTOR_TABS)
-                  .map((sector) => ({ value: sector, label: sector })),
-              }
-            : undefined
-        }
-        initialSorting={[{ id: 'changePct', desc: true }]}
-        enableColumnVisibility
-        enablePagination={stocks.length > pageSize}
-        defaultPageSize={pageSize}
+        table={table}
+        className="min-w-[860px]"
         onRowClick={onSelect ? (row) => onSelect(row.symbol) : undefined}
-        emptyTitle="没有匹配的股票"
-        emptyDescription="换个代码、名称或板块再试试。"
-        minTableWidth={860}
+        empty={
+          <DataTableEmpty title="没有匹配的股票" description="换个代码、名称或板块再试试。">
+            <DataTableResetFilters table={table} />
+          </DataTableEmpty>
+        }
       />
+      {stocks.length > pageSize && <DataTablePagination table={table} />}
     </Tile>
   )
 }

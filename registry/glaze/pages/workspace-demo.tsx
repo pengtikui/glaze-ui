@@ -14,14 +14,23 @@ import { MembersCard } from '@/components/cards/members-card'
 import { PhaseTimelineCard } from '@/components/cards/phase-timeline-card'
 import { RingCard } from '@/components/cards/ring-card'
 import { Button } from '@/components/ui/button'
-import { Dialog, DialogClose } from '@/components/ui/dialog'
+import {
+  Dialog,
+  DialogBody,
+  DialogClose,
+  DialogContent,
+  DialogFooter,
+  DialogHeader,
+  DialogTitle,
+  DialogTrigger,
+} from '@/components/ui/dialog'
 import { Field, FieldLabel } from '@/components/ui/field'
 import { Grid } from '@/components/ui/grid'
 import { Input } from '@/components/ui/input'
 import { Radio } from '@/components/ui/radio'
 import { RadioGroup } from '@/components/ui/radio-group'
-import { Select } from '@/components/ui/select'
-import { Slider } from '@/components/ui/slider'
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select'
+import { Slider, SliderControl, SliderLabel, SliderValue } from '@/components/ui/slider'
 import { useToast } from '@/components/ui/toast'
 import type { Hue, Status } from '@/lib/tokens'
 
@@ -98,6 +107,19 @@ const INITIAL_TASKS: DataTableRow[] = [
   },
 ]
 
+const TASK_GROUP_OPTIONS: { value: '工程' | '设计' | '文档' | '发布'; label: string }[] = [
+  { value: '工程', label: '工程' },
+  { value: '设计', label: '设计' },
+  { value: '文档', label: '文档' },
+  { value: '发布', label: '发布' },
+]
+
+const SPRINT_OPTIONS = [
+  { value: 'sprint-24', label: 'Sprint 24 (当前)' },
+  { value: 'sprint-23', label: 'Sprint 23 (已归档)' },
+  { value: 'sprint-25', label: 'Sprint 25 (规划中)' },
+]
+
 export function WorkspaceDemoPage() {
   const toast = useToast()
   const [tasks, setTasks] = React.useState<DataTableRow[]>(INITIAL_TASKS)
@@ -157,76 +179,105 @@ export function WorkspaceDemoPage() {
         <div className="flex flex-wrap items-center gap-2.5">
           <div className="w-45">
             <Select
-              surface="white"
+              items={SPRINT_OPTIONS}
               value={sprint}
-              onValueChange={setSprint}
-              options={[
-                { value: 'sprint-24', label: 'Sprint 24 (当前)' },
-                { value: 'sprint-23', label: 'Sprint 23 (已归档)' },
-                { value: 'sprint-25', label: 'Sprint 25 (规划中)' },
-              ]}
-            />
+              onValueChange={(v) => v && setSprint(v)}
+            >
+              <SelectTrigger surface="white">
+                <SelectValue placeholder="请选择" />
+              </SelectTrigger>
+              <SelectContent>
+                {SPRINT_OPTIONS.map((o) => (
+                  <SelectItem key={o.value} value={o.value}>
+                    {o.label}
+                  </SelectItem>
+                ))}
+              </SelectContent>
+            </Select>
           </div>
 
-          <Dialog
-            open={createOpen}
-            onOpenChange={setCreateOpen}
-            trigger={
-              <Button variant="primary">
-                <Plus size={16} weight="bold" />
-                新建任务
-              </Button>
-            }
-            title="新建任务"
-            footer={
-              <>
+          <Dialog open={createOpen} onOpenChange={setCreateOpen}>
+            <DialogTrigger
+              render={
+                <Button variant="primary">
+                  <Plus size={16} weight="bold" />
+                  新建任务
+                </Button>
+              }
+            />
+            <DialogContent>
+              <DialogHeader>
+                <DialogTitle>新建任务</DialogTitle>
+              </DialogHeader>
+              <DialogBody>
+                <form id="create-task-form" onSubmit={handleCreateTask} className="flex flex-col gap-4">
+                  <Field>
+                    <FieldLabel>任务名称</FieldLabel>
+                    <Input
+                      value={taskName}
+                      onChange={(e) => setTaskName(e.target.value)}
+                      placeholder="例如：补充退款单元测试"
+                      required
+                    />
+                  </Field>
+                  <Field>
+                    <FieldLabel>分组</FieldLabel>
+                    <Select
+                      items={TASK_GROUP_OPTIONS}
+                      value={taskGroup}
+                      onValueChange={(v) => v && setTaskGroup(v)}
+                    >
+                      <SelectTrigger>
+                        <SelectValue placeholder="请选择" />
+                      </SelectTrigger>
+                      <SelectContent>
+                        {TASK_GROUP_OPTIONS.map((o) => (
+                          <SelectItem key={o.value} value={o.value}>
+                            {o.label}
+                          </SelectItem>
+                        ))}
+                      </SelectContent>
+                    </Select>
+                  </Field>
+                  <RadioGroup
+                    value={taskState}
+                    onValueChange={(v) => setTaskState(v as typeof taskState)}
+                    className="grid grid-cols-3 gap-2"
+                  >
+                    {[
+                      { value: 'doing', label: '进行中' },
+                      { value: 'done', label: '已完成' },
+                      { value: 'risk', label: '有风险' },
+                    ].map((option) => (
+                      <label
+                        key={option.value}
+                        className="inline-flex w-full cursor-pointer items-center gap-2.5 rounded-inner bg-glaze-n25 px-4 py-3 text-[14px] leading-5 font-medium text-glaze-n900 select-none transition-colors duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] hover:bg-glaze-n150 has-data-checked:bg-glaze-periwinkle-100/65 has-data-checked:ring-2 has-data-checked:ring-glaze-periwinkle-500 has-data-checked:ring-inset"
+                      >
+                        <Radio value={option.value} />
+                        {option.label}
+                      </label>
+                    ))}
+                  </RadioGroup>
+                  <Slider
+                    value={taskProgress}
+                    onValueChange={(v) => setTaskProgress(typeof v === 'number' ? v : v[0])}
+                    hue="periwinkle"
+                  >
+                    <div className="flex items-center justify-between">
+                      <SliderLabel>完成度</SliderLabel>
+                      <SliderValue>{(values) => `${values[0]}%`}</SliderValue>
+                    </div>
+                    <SliderControl />
+                  </Slider>
+                </form>
+              </DialogBody>
+              <DialogFooter>
                 <DialogClose render={<Button variant="secondary">取消</Button>} />
                 <Button variant="primary" type="submit" form="create-task-form">
                   创建
                 </Button>
-              </>
-            }
-          >
-            <form id="create-task-form" onSubmit={handleCreateTask} className="flex flex-col gap-4">
-              <Field>
-                <FieldLabel>任务名称</FieldLabel>
-                <Input
-                  value={taskName}
-                  onChange={(e) => setTaskName(e.target.value)}
-                  placeholder="例如：补充退款单元测试"
-                  required
-                />
-              </Field>
-              <Field>
-                <FieldLabel>分组</FieldLabel>
-                <Select
-                  value={taskGroup}
-                  onValueChange={(v) => setTaskGroup(v as typeof taskGroup)}
-                  options={[
-                    { value: '工程', label: '工程' },
-                    { value: '设计', label: '设计' },
-                    { value: '文档', label: '文档' },
-                    { value: '发布', label: '发布' },
-                  ]}
-                />
-              </Field>
-              <RadioGroup
-                value={taskState}
-                onValueChange={(v) => setTaskState(v as typeof taskState)}
-                className="grid grid-cols-3 gap-2"
-              >
-                <Radio card value="doing" label="进行中" />
-                <Radio card value="done" label="已完成" />
-                <Radio card value="risk" label="有风险" />
-              </RadioGroup>
-              <Slider
-                label="完成度"
-                value={taskProgress}
-                onValueChange={(v) => setTaskProgress(typeof v === 'number' ? v : v[0])}
-                unit="%"
-                hue="periwinkle"
-              />
-            </form>
+              </DialogFooter>
+            </DialogContent>
           </Dialog>
         </div>
       </header>

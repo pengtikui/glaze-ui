@@ -24,12 +24,7 @@ export function StatusCard({
   const theme = TILE_THEMES[tone]
   return (
     <Tile size="s" tone={tone} onClick={onClick} interactive={Boolean(onClick)}>
-      <StatusDot
-        status={status}
-        animated={animated}
-        size="lg"
-        className="absolute right-6.5 top-7"
-      />
+      <StatusDot status={status} mode={animated ? 'ripple' : 'static'} size="lg" className="absolute right-6.5 top-7" />
       <span className="truncate pr-6 text-[14px] font-medium" style={{ color: theme.soft }}>
         {label}
       </span>

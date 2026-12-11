@@ -8,7 +8,7 @@ import { StatusCard } from '@/components/cards/status-card'
 import { Button } from '@/components/ui/button'
 import { Calendar, type DateRange } from '@/components/ui/calendar'
 import { Grid } from '@/components/ui/grid'
-import { Popover } from '@/components/ui/popover'
+import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover'
 import { SegmentedControl } from '@/components/ui/segmented-control'
 import { useToast } from '@/components/ui/toast'
 
@@ -103,28 +103,29 @@ export function DashboardKpiOverviewBlock({
             ]}
           />
 
-          <Popover
-            trigger={
-              <Button variant="secondary" size="sm">
-                <CalendarBlank size={15} weight="bold" />
-                <span className="tabular-nums">
-                  {dateRange?.from ? format(dateRange.from, 'MM/dd') : '起'} –{' '}
-                  {dateRange?.to ? format(dateRange.to, 'MM/dd') : '止'}
-                </span>
-              </Button>
-            }
-            align="end"
-            className="w-auto p-3"
-          >
-            <Calendar
-              mode="range"
-              surface="embedded"
-              size="sm"
-              accent="periwinkle"
-              selected={dateRange}
-              onSelect={setDateRange}
-              defaultMonth={dateRange?.from}
+          <Popover>
+            <PopoverTrigger
+              render={
+                <Button variant="secondary" size="sm">
+                  <CalendarBlank size={15} weight="bold" />
+                  <span className="tabular-nums">
+                    {dateRange?.from ? format(dateRange.from, 'MM/dd') : '起'} –{' '}
+                    {dateRange?.to ? format(dateRange.to, 'MM/dd') : '止'}
+                  </span>
+                </Button>
+              }
             />
+            <PopoverContent align="end" className="w-auto p-3">
+              <Calendar
+                mode="range"
+                surface="embedded"
+                size="sm"
+                accent="periwinkle"
+                selected={dateRange}
+                onSelect={setDateRange}
+                defaultMonth={dateRange?.from}
+              />
+            </PopoverContent>
           </Popover>
 
           <Button

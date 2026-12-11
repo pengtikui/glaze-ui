@@ -48,7 +48,7 @@ export function StackedColumnCard({
           showYAxis={false}
           barSize={18}
           tone={tone}
-          height={230}
+          className="h-65.5"
         />
       </div>
     </Tile>

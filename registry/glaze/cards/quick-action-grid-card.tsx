@@ -2,7 +2,7 @@ import * as React from 'react'
 import { ItemIcon } from '@/components/ui/item-icon'
 import { Tile } from '@/components/ui/tile'
 import { PRESS_CLASS } from '@/lib/motion'
-import { HUE_PALETTES, TILE_THEMES, type Hue, type TileTone } from '@/lib/tokens'
+import { alpha, HUE_PALETTES, TILE_THEMES, type Hue, type TileTone } from '@/lib/tokens'
 
 export function QuickActionGridCard({
   label,
@@ -15,7 +15,7 @@ export function QuickActionGridCard({
 }) {
   const theme = TILE_THEMES[tone]
   return (
-    <Tile size="s" tone={tone} padding="compact" className="justify-between gap-2">
+    <Tile size="s" tone={tone} className="p-5 justify-between gap-2">
       <span className="truncate text-[13px] font-medium" style={{ color: theme.soft }}>
         {label}
       </span>
@@ -28,17 +28,12 @@ export function QuickActionGridCard({
             className={`flex min-w-0 cursor-pointer flex-col items-center justify-center gap-1 rounded-control px-2 py-1.5 text-[11px] font-semibold outline-none hover:brightness-95 ${PRESS_CLASS}`}
             style={{
               backgroundColor: theme.dark
-                ? 'rgba(255,255,255,0.12)'
+                ? alpha(theme.ink, 12)
                 : HUE_PALETTES[a.hue][50],
-              color: theme.dark ? '#FFFFFF' : HUE_PALETTES[a.hue][700],
+              color: theme.dark ? theme.ink : HUE_PALETTES[a.hue][700],
             }}
           >
-            <ItemIcon
-              hue={a.hue}
-              size="sm"
-              radius="icon"
-              className="h-6 w-6 text-[13px]"
-            >
+            <ItemIcon hue={a.hue} size="sm" className="h-6 w-6 text-[13px] rounded-icon">
               {a.icon}
             </ItemIcon>
             <span className="w-full truncate text-center">{a.label}</span>

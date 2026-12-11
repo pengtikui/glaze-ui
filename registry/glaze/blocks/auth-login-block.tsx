@@ -11,8 +11,8 @@ import {
   FormSubmit,
   useForm,
 } from '@/components/ui/form'
-import { Input } from '@/components/ui/input'
-import { OTPField } from '@/components/ui/otp-field'
+import { InputGroup, InputGroupAddon, InputGroupInput } from '@/components/ui/input'
+import { OTPField, OTPFieldInput, OTPFieldSeparator } from '@/components/ui/otp-field'
 import { SegmentedControl } from '@/components/ui/segmented-control'
 import { StatusPill } from '@/components/ui/status-pill'
 import { Tile } from '@/components/ui/tile'
@@ -26,7 +26,7 @@ export interface AuthLoginBlockProps {
 }
 
 export function AuthLoginBlock({
-  brandName = 'Glaze Cloud',
+  brandName = '云帆科技',
   headline = '欢迎回来',
   subtitle,
   onSuccess,
@@ -38,7 +38,7 @@ export function AuthLoginBlock({
 
   const form = useForm({
     defaultValues: {
-      email: 'alex@glaze.design',
+      email: 'alex@yunfan.io',
       password: '',
     },
     onSubmit: async ({ value }) => {
@@ -62,36 +62,36 @@ export function AuthLoginBlock({
         className="min-w-0 justify-between gap-8 p-8 lg:col-span-5"
       >
         <div className="flex items-center justify-between gap-2">
-          <span className="inline-flex items-center gap-2 font-glaze-display text-[18px] font-extrabold text-white">
-            <span className="inline-flex h-8 w-8 items-center justify-center rounded-icon bg-white/15">
+          <span className="inline-flex items-center gap-2 font-glaze-display text-[18px] font-extrabold text-glaze-n0">
+            <span className="inline-flex h-8 w-8 items-center justify-center rounded-icon bg-glaze-n0/15">
               <Sparkle size={16} weight="fill" />
             </span>
             {brandName}
           </span>
-          <StatusPill status="normal" label="SSO 就绪" size="sm" />
+          <StatusPill status="normal" size="sm">SSO 就绪</StatusPill>
         </div>
 
         <div className="flex flex-col gap-3">
-          <h2 className="m-0 font-glaze-display text-[28px] leading-9 font-extrabold tracking-[-0.02em] text-white">
+          <h2 className="m-0 font-glaze-display text-[28px] leading-9 font-extrabold tracking-[-0.02em] text-glaze-n0">
             {headline}
           </h2>
           {subtitle && (
-            <p className="m-0 text-[14px] leading-relaxed text-white/75">
+            <p className="m-0 text-[14px] leading-relaxed text-glaze-n0/75">
               {subtitle}
             </p>
           )}
         </div>
 
         <div className="grid grid-cols-2 gap-3">
-          <div className="rounded-inner bg-white/10 p-3.5">
-            <div className="text-[11px] font-medium text-white/65">可用性</div>
-            <div className="mt-1 font-glaze-display text-[22px] font-extrabold text-white tabular-nums">
+          <div className="rounded-inner bg-glaze-n0/10 p-3.5">
+            <div className="text-[11px] font-medium text-glaze-n0/65">可用性</div>
+            <div className="mt-1 font-glaze-display text-[22px] font-extrabold text-glaze-n0 tabular-nums">
               99.99%
             </div>
           </div>
-          <div className="rounded-inner bg-white/10 p-3.5">
-            <div className="text-[11px] font-medium text-white/65">端到端加密</div>
-            <div className="mt-1 font-glaze-display text-[22px] font-extrabold text-white">
+          <div className="rounded-inner bg-glaze-n0/10 p-3.5">
+            <div className="text-[11px] font-medium text-glaze-n0/65">端到端加密</div>
+            <div className="mt-1 font-glaze-display text-[22px] font-extrabold text-glaze-n0">
               AES-256
             </div>
           </div>
@@ -128,16 +128,20 @@ export function AuthLoginBlock({
             {(field) => (
               <FormItem field={field}>
                 <FormLabel required>企业邮箱</FormLabel>
-                <FormControl>
-                  <Input
-                    type="email"
-                    value={field.state.value}
-                    onBlur={field.handleBlur}
-                    onChange={(e) => field.handleChange(e.target.value)}
-                    placeholder="name@company.com"
-                    leadingIcon={<EnvelopeSimple size={16} />}
-                  />
-                </FormControl>
+                <InputGroup>
+                  <InputGroupAddon>
+                    <EnvelopeSimple size={16} />
+                  </InputGroupAddon>
+                  <FormControl>
+                    <InputGroupInput
+                      type="email"
+                      value={field.state.value}
+                      onBlur={field.handleBlur}
+                      onChange={(e) => field.handleChange(e.target.value)}
+                      placeholder="name@company.com"
+                    />
+                  </FormControl>
+                </InputGroup>
                 <FormMessage />
               </FormItem>
             )}
@@ -154,16 +158,20 @@ export function AuthLoginBlock({
               {(field) => (
                 <FormItem field={field}>
                   <FormLabel required>密码</FormLabel>
-                  <FormControl>
-                    <Input
-                      type="password"
-                      value={field.state.value}
-                      onBlur={field.handleBlur}
-                      onChange={(e) => field.handleChange(e.target.value)}
-                      placeholder="至少 6 位"
-                      leadingIcon={<LockKey size={16} />}
-                    />
-                  </FormControl>
+                  <InputGroup>
+                    <InputGroupAddon>
+                      <LockKey size={16} />
+                    </InputGroupAddon>
+                    <FormControl>
+                      <InputGroupInput
+                        type="password"
+                        value={field.state.value}
+                        onBlur={field.handleBlur}
+                        onChange={(e) => field.handleChange(e.target.value)}
+                        placeholder="至少 6 位"
+                      />
+                    </FormControl>
+                  </InputGroup>
                   <FormMessage />
                 </FormItem>
               )}
@@ -185,16 +193,23 @@ export function AuthLoginBlock({
                   获取验证码
                 </button>
               </div>
-              <OTPField value={otpValue} onValueChange={setOtpValue} />
+              <OTPField length={6} value={otpValue} onValueChange={setOtpValue}>
+                <OTPFieldInput />
+                <OTPFieldInput />
+                <OTPFieldInput />
+                <OTPFieldSeparator />
+                <OTPFieldInput />
+                <OTPFieldInput />
+                <OTPFieldInput />
+              </OTPField>
             </div>
           )}
 
           <div className="flex flex-wrap items-center justify-between gap-2 pt-1">
-            <Checkbox
-              checked={remember}
-              onCheckedChange={setRemember}
-              label="30 天内免登录"
-            />
+            <label className="inline-flex cursor-pointer items-center gap-2.5 text-[14px] font-medium text-glaze-n900 select-none">
+              <Checkbox checked={remember} onCheckedChange={setRemember} />
+              30 天内免登录
+            </label>
             <button
               type="button"
               onClick={() => toast({ title: '重置链接已发到邮箱', status: 'info' })}

@@ -5,7 +5,7 @@ import { LineChart } from '@/components/ui/line-chart'
 import { SegmentedControl } from '@/components/ui/segmented-control'
 import { StatusPill } from '@/components/ui/status-pill'
 import { Tile } from '@/components/ui/tile'
-import { TILE_THEMES, type Hue, type Status, type TileTone, glass } from '@/lib/tokens'
+import { alpha, TILE_THEMES, type Hue, type Status, type TileTone, glass } from '@/lib/tokens'
 
 export interface AnalyticsSummaryItem {
   label: string
@@ -68,7 +68,7 @@ export function InteractiveAnalyticsCard({
             className="flex items-center justify-between gap-2 rounded-inner px-4 py-3"
             style={{
               backgroundColor: theme.dark
-                ? 'rgba(255,255,255,0.08)'
+                ? alpha(theme.ink, 8)
                 : theme.id === 'white'
                   ? 'var(--glaze-n25)'
                   : glass(0.68),
@@ -82,7 +82,7 @@ export function InteractiveAnalyticsCard({
                 {s.value}
               </div>
             </div>
-            <StatusPill status={s.status ?? 'normal'} label={s.delta} showDot={false} size="sm" />
+            <StatusPill status={s.status ?? 'normal'} showDot={false} size="sm">{s.delta}</StatusPill>
           </div>
         ))}
       </div>
@@ -97,7 +97,7 @@ export function InteractiveAnalyticsCard({
             showLegend
             referenceLine={referenceLine}
             tone={tone}
-            height={260}
+            className="h-73"
           />
         )}
         {chartType === 'line' && (
@@ -110,7 +110,7 @@ export function InteractiveAnalyticsCard({
             showDots
             referenceLine={referenceLine}
             tone={tone}
-            height={260}
+            className="h-73"
           />
         )}
         {chartType === 'bar' && (
@@ -122,7 +122,7 @@ export function InteractiveAnalyticsCard({
             showLegend
             referenceLine={referenceLine ? { value: referenceLine.y, label: referenceLine.label } : undefined}
             tone={tone}
-            height={260}
+            className="h-73"
           />
         )}
       </div>

@@ -9,8 +9,15 @@ import {
 } from '@phosphor-icons/react'
 import { cn } from 'cn'
 import { Button } from '@/components/ui/button'
-import { Dialog } from '@/components/ui/dialog'
-import { Input } from '@/components/ui/input'
+import {
+  Dialog,
+  DialogBody,
+  DialogContent,
+  DialogDescription,
+  DialogHeader,
+  DialogTitle,
+} from '@/components/ui/dialog'
+import { InputGroup, InputGroupAddon, InputGroupInput } from '@/components/ui/input'
 import { useToast } from '@/components/ui/toast'
 import { CliCommand } from '@/docs/components/CliCommand'
 import { MiniThumb } from '@/docs/components/MiniThumb'
@@ -78,13 +85,16 @@ export function PagesIndexPage({ pages, hideHeader = false }: PagesIndexPageProp
             </div>
 
             <div className="w-full sm:w-72">
-              <Input
-                value={query}
-                onChange={(e) => setQuery(e.target.value)}
-                placeholder="搜索页面"
-                leadingIcon={<MagnifyingGlass size={16} />}
-                surface="white"
-              />
+              <InputGroup surface="white">
+                <InputGroupAddon>
+                  <MagnifyingGlass size={16} />
+                </InputGroupAddon>
+                <InputGroupInput
+                  value={query}
+                  onChange={(e) => setQuery(e.target.value)}
+                  placeholder="搜索页面"
+                />
+              </InputGroup>
             </div>
           </div>
 
@@ -204,66 +214,68 @@ export function PagesIndexPage({ pages, hideHeader = false }: PagesIndexPageProp
         )}
       </main>
 
-      <Dialog
-        open={Boolean(inspectPage)}
-        onOpenChange={(open) => !open && setInspectPage(null)}
-        maxWidth="640px"
-        title={inspectPage ? `${inspectPage.index} · ${inspectPage.title}` : ''}
-        description={inspectPage ? `${inspectPage.enTitle} · @glaze/${inspectPage.registryName}` : ''}
-      >
-        {inspectPage && (
-          <div className="flex flex-col gap-5">
-            <p className="m-0 text-[13.5px] leading-relaxed text-glaze-n700">
-              {inspectPage.description}
-            </p>
+      <Dialog open={Boolean(inspectPage)} onOpenChange={(open) => !open && setInspectPage(null)}>
+        <DialogContent className="max-w-[640px]">
+          <DialogHeader>
+            <DialogTitle>{inspectPage ? `${inspectPage.index} · ${inspectPage.title}` : ''}</DialogTitle>
+            <DialogDescription>{inspectPage ? `${inspectPage.enTitle} · @glaze/${inspectPage.registryName}` : ''}</DialogDescription>
+          </DialogHeader>
+          <DialogBody>
+            {inspectPage && (
+              <div className="flex flex-col gap-5">
+                <p className="m-0 text-[13.5px] leading-relaxed text-glaze-n700">
+                  {inspectPage.description}
+                </p>
 
-            <div className="flex flex-col gap-2">
-              <span className="text-[12px] font-bold text-glaze-n600">安装</span>
-              <CliCommand command={`shadcn@latest add @glaze/${inspectPage.registryName}`} />
-            </div>
+                <div className="flex flex-col gap-2">
+                  <span className="text-[12px] font-bold text-glaze-n600">安装</span>
+                  <CliCommand command={`shadcn@latest add @glaze/${inspectPage.registryName}`} />
+                </div>
 
-            {inspectPage.registryDependencies.length > 0 && (
-              <div className="flex flex-col gap-2">
-                <span className="text-[12px] font-bold text-glaze-n600">
-                  依赖 ({inspectPage.registryDependencies.length})
-                </span>
-                <div className="flex max-h-36 flex-wrap gap-1.5 overflow-y-auto rounded-inner bg-glaze-n25 p-3">
-                  {inspectPage.registryDependencies.map((dep) => (
-                    <code
-                      key={dep}
-                      className="rounded-full bg-glaze-n0 px-2.5 py-0.5 font-glaze-mono text-[11px] font-semibold text-glaze-sky-900"
-                    >
-                      {dep}
-                    </code>
-                  ))}
+                {inspectPage.registryDependencies.length > 0 && (
+                  <div className="flex flex-col gap-2">
+                    <span className="text-[12px] font-bold text-glaze-n600">
+                      依赖 ({inspectPage.registryDependencies.length})
+                    </span>
+                    <div className="flex max-h-36 flex-wrap gap-1.5 overflow-y-auto rounded-inner bg-glaze-n25 p-3">
+                      {inspectPage.registryDependencies.map((dep) => (
+                        <code
+                          key={dep}
+                          className="rounded-full bg-glaze-n0 px-2.5 py-0.5 font-glaze-mono text-[11px] font-semibold text-glaze-sky-900"
+                        >
+                          {dep}
+                        </code>
+                      ))}
+                    </div>
+                  </div>
+                )}
+
+                <div className="flex flex-wrap items-center justify-between gap-2 border-t border-glaze-n150 pt-4">
+                  <a
+                    href={`/r/${inspectPage.registryName}.json`}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="text-[12.5px] font-semibold text-glaze-periwinkle-700 no-underline hover:underline"
+                  >
+                    Registry JSON ↗
+                  </a>
+
+                  <a
+                    href={`/view/pages/${inspectPage.slug}`}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="no-underline"
+                  >
+                    <Button variant="primary" size="sm">
+                      <span>预览</span>
+                      <ArrowSquareOut size={14} weight="bold" />
+                    </Button>
+                  </a>
                 </div>
               </div>
             )}
-
-            <div className="flex flex-wrap items-center justify-between gap-2 border-t border-glaze-n150 pt-4">
-              <a
-                href={`/r/${inspectPage.registryName}.json`}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="text-[12.5px] font-semibold text-glaze-periwinkle-700 no-underline hover:underline"
-              >
-                Registry JSON ↗
-              </a>
-
-              <a
-                href={`/view/pages/${inspectPage.slug}`}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="no-underline"
-              >
-                <Button variant="primary" size="sm">
-                  <span>预览</span>
-                  <ArrowSquareOut size={14} weight="bold" />
-                </Button>
-              </a>
-            </div>
-          </div>
-        )}
+          </DialogBody>
+        </DialogContent>
       </Dialog>
     </div>
   )

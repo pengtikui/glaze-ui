@@ -2,7 +2,7 @@ import { Trophy } from '@phosphor-icons/react'
 import { ItemIcon } from '@/components/ui/item-icon'
 import { Tile } from '@/components/ui/tile'
 import { getSocialPlatform, SocialPlatformBadge, type SocialPlatformId } from '@/lib/social'
-import { HUE_PALETTES, TILE_THEMES, type Hue, type TileTone, glass } from '@/lib/tokens'
+import { alpha, HUE_PALETTES, TILE_THEMES, type Hue, type TileTone, glass } from '@/lib/tokens'
 
 export interface SocialMilestoneItem {
   id: string
@@ -37,7 +37,7 @@ export function SocialMilestoneFeedCard({
   const theme = TILE_THEMES[tone]
 
   const itemBg = theme.dark
-    ? 'rgba(255,255,255,0.09)'
+    ? alpha(theme.ink, 9)
     : theme.id === 'white'
       ? 'var(--glaze-n25)'
       : glass(0.72)
@@ -46,7 +46,7 @@ export function SocialMilestoneFeedCard({
     <Tile size="t" tone={tone} className="justify-between gap-4">
       <div className="flex items-center justify-between gap-2">
         <div className="flex min-w-0 items-center gap-2">
-          <ItemIcon hue="lemon" size="sm" radius="icon">
+          <ItemIcon hue="lemon" size="sm" className="rounded-icon">
             <Trophy size={15} weight="fill" />
           </ItemIcon>
           <span className="truncate font-glaze-display text-[17px] font-extrabold">{title}</span>
@@ -92,8 +92,8 @@ export function SocialMilestoneFeedCard({
               <span
                 className="shrink-0 rounded-full px-2.5 py-0.5 font-glaze-mono text-[11px] font-bold whitespace-nowrap"
                 style={{
-                  backgroundColor: theme.dark ? 'rgba(255,255,255,0.16)' : palette[100],
-                  color: theme.dark ? '#FFFFFF' : palette[700],
+                  backgroundColor: theme.dark ? alpha(theme.ink, 16) : palette[100],
+                  color: theme.dark ? theme.ink : palette[700],
                 }}
               >
                 {item.metric}

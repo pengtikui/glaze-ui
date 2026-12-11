@@ -149,7 +149,7 @@ export function PortfolioSummaryCard({
         {periods.length > 1 && (
           <SegmentedControl
             size="sm"
-            ariaLabel="统计周期"
+            aria-label="统计周期"
             className="self-end"
             dark={Boolean(theme.dark)}
             value={current.id}
@@ -169,7 +169,7 @@ export function PortfolioSummaryCard({
             `${currency}${(Number(v) + base).toLocaleString('zh-CN', { maximumFractionDigits: 2 })}`
           }
           tone={tone}
-          height={96}
+          className="h-24"
         />
       </div>
     </Tile>

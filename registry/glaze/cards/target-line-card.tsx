@@ -38,7 +38,7 @@ export function TargetLineCard({
             {currentValue}
           </span>
         </div>
-        <StatusPill status={status} label={statusLabel} size="sm" />
+        <StatusPill status={status} size="sm">{statusLabel}</StatusPill>
       </div>
       <div className="min-h-28 flex-1 w-full">
         <LineChart
@@ -49,7 +49,7 @@ export function TargetLineCard({
           showYAxis
           referenceLine={{ y: targetValue, label: targetLabel, color: 'var(--glaze-coral-500)' }}
           tone={tone}
-          height={122}
+          className="h-30.5"
         />
       </div>
     </Tile>

@@ -2,48 +2,62 @@ import * as React from 'react'
 import { OTPField as BaseOTPField } from '@base-ui/react/otp-field'
 import { cn } from 'cn'
 
-export interface OTPFieldProps
-  extends Omit<React.ComponentPropsWithoutRef<typeof BaseOTPField.Root>, 'className' | 'length'> {
-  length?: number
-  separatorAt?: number
+export interface OTPFieldProps extends React.ComponentProps<typeof BaseOTPField.Root> {
+  /** 格子底色：soft 放在白卡上，white 放在页面背景上 */
   surface?: 'soft' | 'white'
-  className?: string
 }
 
-export function OTPField({
-  length = 6,
-  separatorAt = 3,
-  surface = 'soft',
+const OTPFieldSurfaceContext = React.createContext<'soft' | 'white'>('soft')
+
+/** 验证码输入框的根部件，里面按位数放 OTPFieldInput，需要分隔时插入 OTPFieldSeparator。 */
+export function OTPField({ surface = 'soft', className, ...props }: OTPFieldProps) {
+  return (
+    <OTPFieldSurfaceContext.Provider value={surface}>
+      <BaseOTPField.Root
+        data-slot="otp-field"
+        className={cn('inline-flex items-center gap-2', className)}
+        {...props}
+      />
+    </OTPFieldSurfaceContext.Provider>
+  )
+}
+
+export function OTPFieldInput({
   className,
   ...props
-}: OTPFieldProps) {
+}: React.ComponentProps<typeof BaseOTPField.Input>) {
+  const surface = React.useContext(OTPFieldSurfaceContext)
   return (
-    <BaseOTPField.Root
-      length={length}
-      className={cn('inline-flex items-center gap-2', className)}
+    <BaseOTPField.Input
+      data-slot="otp-field-input"
+      className={cn(
+        'h-12 w-11 rounded-inner border-0 text-center font-glaze-display text-[18px] font-extrabold text-glaze-n900 tabular-nums outline-none',
+        surface === 'white'
+          ? 'bg-glaze-n0 shadow-glaze-subtle hover:bg-glaze-n25'
+          : 'bg-glaze-n25 hover:bg-glaze-n150',
+        'transition-[background-color,box-shadow,transform] duration-200 ease-[cubic-bezier(0.22,1,0.36,1)]',
+        'focus:bg-glaze-n0 focus:ring-2 focus:ring-inset focus:ring-glaze-periwinkle-500',
+        'data-filled:bg-glaze-periwinkle-100/60 data-filled:text-glaze-periwinkle-900',
+        'data-disabled:opacity-45',
+        className,
+      )}
+      {...props}
+    />
+  )
+}
+
+export function OTPFieldSeparator({
+  className,
+  children,
+  ...props
+}: React.ComponentProps<typeof BaseOTPField.Separator>) {
+  return (
+    <BaseOTPField.Separator
+      data-slot="otp-field-separator"
+      className={cn('px-0.5 text-[16px] font-bold text-glaze-n300', className)}
       {...props}
     >
-      {Array.from({ length }).map((_, index) => (
-        <React.Fragment key={index}>
-          <BaseOTPField.Input
-            className={cn(
-              'h-12 w-11 rounded-inner border-0 text-center font-glaze-display text-[18px] font-extrabold text-glaze-n900 tabular-nums outline-none',
-              surface === 'white'
-                ? 'bg-glaze-n0 shadow-[0_1px_2px_rgba(16,24,40,0.06)] hover:bg-glaze-n25'
-                : 'bg-glaze-n25 hover:bg-glaze-n150',
-              'transition-[background-color,box-shadow,transform] duration-200 ease-[cubic-bezier(0.22,1,0.36,1)]',
-              'focus:bg-glaze-n0 focus:ring-2 focus:ring-inset focus:ring-glaze-periwinkle-500',
-              'data-filled:bg-glaze-periwinkle-100/60 data-filled:text-glaze-periwinkle-900',
-              'data-disabled:opacity-45',
-            )}
-          />
-          {separatorAt > 0 && index === separatorAt - 1 && index < length - 1 && (
-            <BaseOTPField.Separator className="px-0.5 text-[16px] font-bold text-glaze-n300">
-              ·
-            </BaseOTPField.Separator>
-          )}
-        </React.Fragment>
-      ))}
-    </BaseOTPField.Root>
+      {children ?? '·'}
+    </BaseOTPField.Separator>
   )
 }

@@ -2,7 +2,7 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "fieldset",
   "type": "registry:ui",
-  "title": "Fieldset (表单分组)",
+  "title": "FieldSet (表单分组)",
   "description": "带标题的一组表单字段。",
   "dependencies": [
     "@base-ui/react",
@@ -18,7 +18,7 @@
     {
       "path": "registry/glaze/ui/fieldset.tsx",
       "type": "registry:ui",
-      "content": "import * as React from 'react'\nimport { Fieldset as BaseFieldset } from '@base-ui/react/fieldset'\nimport { cn } from 'cn'\n\nexport function Fieldset({\n  className,\n  ...props\n}: React.ComponentPropsWithoutRef<typeof BaseFieldset.Root>) {\n  return (\n    <BaseFieldset.Root\n      className={cn(\n        'flex w-full flex-col gap-4 rounded-inner bg-glaze-n25 p-5',\n        className,\n      )}\n      {...props}\n    />\n  )\n}\n\nexport function FieldsetLegend({\n  className,\n  ...props\n}: React.ComponentPropsWithoutRef<typeof BaseFieldset.Legend>) {\n  return (\n    <BaseFieldset.Legend\n      className={cn('text-[15px] font-bold text-glaze-n900', className)}\n      {...props}\n    />\n  )\n}\n"
+      "content": "import * as React from 'react'\nimport { Fieldset as BaseFieldset } from '@base-ui/react/fieldset'\nimport { cn } from 'cn'\n\nexport function FieldSet({ className, ...props }: React.ComponentProps<typeof BaseFieldset.Root>) {\n  return (\n    <BaseFieldset.Root\n      data-slot=\"field-set\"\n      className={cn('flex w-full flex-col gap-4 rounded-inner bg-glaze-n25 p-5', className)}\n      {...props}\n    />\n  )\n}\n\nexport function FieldLegend({\n  className,\n  ...props\n}: React.ComponentProps<typeof BaseFieldset.Legend>) {\n  return (\n    <BaseFieldset.Legend\n      data-slot=\"field-legend\"\n      className={cn('text-[15px] font-bold text-glaze-n900', className)}\n      {...props}\n    />\n  )\n}\n"
     }
   ]
 }

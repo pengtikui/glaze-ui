@@ -1,61 +1,118 @@
+import * as React from 'react'
 import { Meter as BaseMeter } from '@base-ui/react/meter'
 import { cn } from 'cn'
-import { HUE_PALETTES, type Hue } from '@/lib/tokens'
+import type { Hue } from '@/lib/tokens'
 
-export interface MeterProps {
-  value: number
-  min?: number
-  max?: number
-  label?: string
-  valueLabel?: string
+export interface MeterProps extends React.ComponentProps<typeof BaseMeter.Root> {
+  /** 颜色；auto 按占比变色：65% 以下薄荷、85% 以下杏桃、以上珊瑚 */
   hue?: Hue | 'auto'
-  className?: string
 }
 
+const INDICATOR_CLASSES: Record<Hue, string> = {
+  sky: 'bg-glaze-sky-500',
+  mint: 'bg-glaze-mint-500',
+  peach: 'bg-glaze-peach-500',
+  lilac: 'bg-glaze-lilac-500',
+  rose: 'bg-glaze-rose-500',
+  lemon: 'bg-glaze-lemon-500',
+  aqua: 'bg-glaze-aqua-500',
+  periwinkle: 'bg-glaze-periwinkle-500',
+  coral: 'bg-glaze-coral-500',
+}
+
+const MeterContext = React.createContext<{ hue: Hue; ratio: number }>({ hue: 'mint', ratio: 0 })
+
+/** 用量条。`MeterLabel`、`MeterValue` 作为 children 放在条的上方。 */
 export function Meter({
   value,
   min = 0,
   max = 100,
-  label,
-  valueLabel,
   hue = 'auto',
   className,
+  children,
+  ...props
 }: MeterProps) {
   const ratio = Math.min(1, Math.max(0, (value - min) / (max - min)))
-  const barColor =
-    hue !== 'auto'
-      ? HUE_PALETTES[hue][500]
-      : ratio >= 0.85
-        ? HUE_PALETTES.coral[500]
-        : ratio >= 0.65
-          ? HUE_PALETTES.peach[500]
-          : HUE_PALETTES.mint[500]
+  const resolvedHue: Hue =
+    hue !== 'auto' ? hue : ratio >= 0.85 ? 'coral' : ratio >= 0.65 ? 'peach' : 'mint'
 
   return (
-    <BaseMeter.Root
-      value={value}
-      min={min}
-      max={max}
-      className={cn('flex w-full flex-col gap-1.5', className)}
+    <MeterContext.Provider value={{ hue: resolvedHue, ratio }}>
+      <BaseMeter.Root
+        data-slot="meter"
+        value={value}
+        min={min}
+        max={max}
+        className={cn('flex w-full flex-wrap items-center gap-x-3 gap-y-1.5', className)}
+        {...props}
+      >
+        {children}
+        <MeterTrack>
+          <MeterIndicator />
+        </MeterTrack>
+      </BaseMeter.Root>
+    </MeterContext.Provider>
+  )
+}
+
+export function MeterTrack({ className, ...props }: React.ComponentProps<typeof BaseMeter.Track>) {
+  return (
+    <BaseMeter.Track
+      data-slot="meter-track"
+      className={cn('h-2.5 w-full overflow-hidden rounded-full bg-glaze-track', className)}
+      {...props}
+    />
+  )
+}
+
+export function MeterIndicator({
+  className,
+  ...props
+}: React.ComponentProps<typeof BaseMeter.Indicator>) {
+  const { hue } = React.useContext(MeterContext)
+  return (
+    <BaseMeter.Indicator
+      data-slot="meter-indicator"
+      className={cn(
+        'h-full rounded-full transition-[width] duration-200 ease-[cubic-bezier(0.22,1,0.36,1)]',
+        INDICATOR_CLASSES[hue],
+        className,
+      )}
+      {...props}
+    />
+  )
+}
+
+export function MeterLabel({ className, ...props }: React.ComponentProps<typeof BaseMeter.Label>) {
+  return (
+    <BaseMeter.Label
+      data-slot="meter-label"
+      className={cn('text-[13px] font-semibold text-glaze-n900', className)}
+      {...props}
+    />
+  )
+}
+
+export interface MeterValueProps
+  extends Omit<React.ComponentProps<typeof BaseMeter.Value>, 'children'> {
+  /** 显示的文字；不传时显示占比百分比 */
+  children?: React.ReactNode | ((formattedValue: string, value: number) => React.ReactNode)
+}
+
+export function MeterValue({ className, children, ...props }: MeterValueProps) {
+  const { ratio } = React.useContext(MeterContext)
+  return (
+    <BaseMeter.Value
+      data-slot="meter-value"
+      className={cn(
+        'ms-auto font-glaze-display text-[13px] font-bold text-glaze-n900 tabular-nums',
+        className,
+      )}
+      {...props}
     >
-      <div className="flex items-center justify-between text-[13px]">
-        {label ? (
-          <BaseMeter.Label className="font-semibold text-glaze-n900">
-            {label}
-          </BaseMeter.Label>
-        ) : (
-          <span />
-        )}
-        <BaseMeter.Value className="font-glaze-display font-bold text-glaze-n900 tabular-nums">
-          {() => valueLabel ?? `${Math.round(ratio * 100)}%`}
-        </BaseMeter.Value>
-      </div>
-      <BaseMeter.Track className="h-2.5 w-full overflow-hidden rounded-full bg-glaze-track">
-        <BaseMeter.Indicator
-          className="h-full rounded-full transition-[width] duration-200 ease-[cubic-bezier(0.22,1,0.36,1)]"
-          style={{ backgroundColor: barColor }}
-        />
-      </BaseMeter.Track>
-    </BaseMeter.Root>
+      {typeof children === 'function'
+        ? children
+        : () => children ?? `${Math.round(ratio * 100)}%`}
+    </BaseMeter.Value>
   )
 }

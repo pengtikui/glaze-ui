@@ -1,10 +1,10 @@
 import * as React from 'react'
 import { Check, LinkSimple, MapPin, Plus, SealCheck } from '@phosphor-icons/react'
-import { Avatar } from '@/components/ui/avatar'
+import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar'
 import { StatusDot } from '@/components/ui/status-dot'
 import { Tile } from '@/components/ui/tile'
 import { PRESS_CLASS } from '@/lib/motion'
-import { HUE_PALETTES, TILE_THEMES, type Hue, type Status, type TileTone, glass } from '@/lib/tokens'
+import { alpha, HUE_PALETTES, TILE_THEMES, type Hue, type Status, type TileTone, glass } from '@/lib/tokens'
 
 export interface SocialBioBannerCardProps {
   /** 创作者展示名 */
@@ -61,7 +61,7 @@ export function SocialBioBannerCard({
   const theme = TILE_THEMES[tone]
 
   const chipBg = theme.dark
-    ? 'rgba(255,255,255,0.14)'
+    ? alpha(theme.ink, 14)
     : theme.id === 'white'
       ? 'var(--glaze-n25)'
       : glass(0.68)
@@ -73,7 +73,7 @@ export function SocialBioBannerCard({
   }
 
   const handleCopyLink = () => {
-    const url = profileUrl ?? `https://glaze.bio/${handle.replace(/^@/, '')}`
+    const url = profileUrl ?? `https://example.com/${handle.replace(/^@/, '')}`
     navigator.clipboard?.writeText(url).catch(() => {})
     setCopied(true)
     onShare?.(url)
@@ -85,12 +85,12 @@ export function SocialBioBannerCard({
       <div className="flex items-start justify-between gap-4">
         <div className="flex min-w-0 items-center gap-3.5">
           <div className="relative shrink-0">
-            <Avatar src={avatarSrc} alt={name} fallback={initials} hue={avatarHue} size="lg" />
+            <Avatar hue={avatarHue} size="lg"><AvatarImage src={avatarSrc} alt={name} /><AvatarFallback>{initials}</AvatarFallback></Avatar>
             <span
               className="absolute -right-0.5 -bottom-0.5 inline-flex items-center justify-center rounded-full p-0.5"
               style={{ backgroundColor: theme.bg }}
             >
-              <StatusDot status={status} size="sm" animated={status === 'normal'} />
+              <StatusDot status={status} size="sm" mode={status === 'normal' ? 'ripple' : 'static'} />
             </span>
           </div>
 
@@ -104,7 +104,7 @@ export function SocialBioBannerCard({
                   size={17}
                   weight="fill"
                   className="shrink-0"
-                  style={{ color: theme.dark ? '#FFFFFF' : HUE_PALETTES.sky[500] }}
+                  style={{ color: theme.dark ? theme.ink : HUE_PALETTES.sky[500] }}
                 />
               )}
             </div>

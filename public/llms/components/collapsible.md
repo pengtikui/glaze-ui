@@ -10,7 +10,7 @@ npx shadcn@latest add @glaze/collapsible
 
 - **Registry JSON**: `/r/collapsible.json`
 - **Import Path**: `@/components/ui/collapsible`
-- **Exports**: `Collapsible`
+- **Exports**: `Collapsible`, `CollapsibleTrigger`, `CollapsibleContent`
 - **Base UI Primitive**: `@base-ui/react/collapsible` ([Base UI Docs](https://base-ui.com/react/components/collapsible))
 - **NPM Dependencies**: `@base-ui/react`, `@phosphor-icons/react`, `cn`
 - **Registry Dependencies**: `@glaze/style`
@@ -19,13 +19,21 @@ npx shadcn@latest add @glaze/collapsible
 
 ### Collapsible
 
-| Prop | Type | Default | Description |
-| --- | --- | --- | --- |
-| `title` | `React.ReactNode` | — | — |
-| `badge?` | `React.ReactNode` | — | — |
-| `defaultOpen?` | `boolean` | `false` | — |
-| `children` | `React.ReactNode` | — | — |
-| `className?` | `string` | — | — |
+Extends: `React.ComponentProps<typeof BaseCollapsible.Root>`
+
+Inherits standard Base UI / HTML element props.
+
+### CollapsibleTrigger
+
+Extends: `React.ComponentProps<typeof BaseCollapsible.Trigger>`
+
+Inherits standard Base UI / HTML element props.
+
+### CollapsibleContent
+
+Extends: `React.ComponentProps<typeof BaseCollapsible.Panel>`
+
+Inherits standard Base UI / HTML element props.
 
 ### Data Attributes (Base UI State)
 
@@ -47,40 +55,59 @@ import { CaretDown } from '@phosphor-icons/react'
 import { cn } from 'cn'
 
 export function Collapsible({
-  title,
-  badge,
-  defaultOpen = false,
-  children,
   className,
-}: {
-  title: React.ReactNode
-  badge?: React.ReactNode
-  defaultOpen?: boolean
-  children: React.ReactNode
-  className?: string
-}) {
+  ...props
+}: React.ComponentProps<typeof BaseCollapsible.Root>) {
   return (
     <BaseCollapsible.Root
-      defaultOpen={defaultOpen}
+      data-slot="collapsible"
       className={cn('rounded-inner bg-glaze-n25 p-4', className)}
+      {...props}
+    />
+  )
+}
+
+/** 标题行，右侧带展开箭头。 */
+export function CollapsibleTrigger({
+  className,
+  children,
+  ...props
+}: React.ComponentProps<typeof BaseCollapsible.Trigger>) {
+  return (
+    <BaseCollapsible.Trigger
+      data-slot="collapsible-trigger"
+      className={cn(
+        'group flex w-full cursor-pointer items-center justify-between gap-2 text-left text-[14px] font-bold text-glaze-n900 outline-none',
+        className,
+      )}
+      {...props}
     >
-      <BaseCollapsible.Trigger className="group flex w-full cursor-pointer items-center justify-between gap-2 text-left outline-none">
-        <div className="flex items-center gap-2">
-          <span className="text-[14px] font-bold text-glaze-n900">{title}</span>
-          {badge}
-        </div>
-        <CaretDown
-          size={16}
-          weight="bold"
-          className="text-glaze-n500 transition-[rotate] duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] group-data-panel-open:rotate-180"
-        />
-      </BaseCollapsible.Trigger>
-      <BaseCollapsible.Panel className="h-(--collapsible-panel-height) overflow-hidden transition-[height,opacity] duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] data-ending-style:h-0 data-ending-style:opacity-0 data-starting-style:h-0 data-starting-style:opacity-0">
-        <div className="pt-3 text-[13px] leading-relaxed text-glaze-n700">
-          {children}
-        </div>
-      </BaseCollapsible.Panel>
-    </BaseCollapsible.Root>
+      {children}
+      <CaretDown
+        size={16}
+        weight="bold"
+        className="shrink-0 text-glaze-n500 transition-[rotate] duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] group-data-panel-open:rotate-180"
+      />
+    </BaseCollapsible.Trigger>
+  )
+}
+
+/** 展开的内容。`className` 加在内层内容上，改间距直接写 `pt-*`。 */
+export function CollapsibleContent({
+  className,
+  children,
+  ...props
+}: React.ComponentProps<typeof BaseCollapsible.Panel>) {
+  return (
+    <BaseCollapsible.Panel
+      data-slot="collapsible-content"
+      className="h-(--collapsible-panel-height) overflow-hidden transition-[height,opacity] duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] data-ending-style:h-0 data-ending-style:opacity-0 data-starting-style:h-0 data-starting-style:opacity-0"
+      {...props}
+    >
+      <div className={cn('pt-3 text-[13px] leading-relaxed text-glaze-n700', className)}>
+        {children}
+      </div>
+    </BaseCollapsible.Panel>
   )
 }
 ```

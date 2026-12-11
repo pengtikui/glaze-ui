@@ -18,61 +18,77 @@ npx shadcn@latest add @glaze/status-dot
 
 ### StatusDot
 
-Extends: `React.HTMLAttributes<HTMLSpanElement>`
+Extends: `React.ComponentProps<'span'>`
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
 | `status?` | `Status` | `'normal'` | — |
-| `color?` | `string` | — | — |
-| `mode?` | `'static' \| 'ripple' \| 'blink'` | — | — |
-| `animated?` | `boolean` | `false` | — |
-| `size?` | `number \| 'sm' \| 'md' \| 'lg'` | `8` | — |
+| `mode?` | `'static' \| 'ripple' \| 'blink'` | `'static'` | 动效：static 静止、ripple 向外扩散、blink 闪烁 |
+| `size?` | `'sm' \| 'md' \| 'lg'` | — | 直径：sm 7px、md 9px、lg 12px；不传为 8px |
+
+### Data Attributes (Base UI State)
+
+| Attribute | Description |
+| --- | --- |
+| `data-status` | 当前状态（normal | warning | error | info | disabled） |
 
 ## Source Code
 
 ```tsx
 import * as React from 'react'
 import { cn } from 'cn'
-import { SEMANTIC_TOKENS, type Status } from '@/lib/tokens'
+import type { Status } from '@/lib/tokens'
 
-export interface StatusDotProps extends React.HTMLAttributes<HTMLSpanElement> {
+export interface StatusDotProps extends React.ComponentProps<'span'> {
   status?: Status
-  color?: string
+  /** 动效：static 静止、ripple 向外扩散、blink 闪烁 */
   mode?: 'static' | 'ripple' | 'blink'
-  animated?: boolean
-  size?: number | 'sm' | 'md' | 'lg'
+  /** 直径：sm 7px、md 9px、lg 12px；不传为 8px */
+  size?: 'sm' | 'md' | 'lg'
 }
 
+const STATUS_CLASSES: Record<Status, string> = {
+  normal: 'text-glaze-mint-500',
+  warning: 'text-glaze-peach-500',
+  error: 'text-glaze-coral-500',
+  info: 'text-glaze-sky-500',
+  disabled: 'text-glaze-n300',
+}
+
+const SIZE_CLASSES = {
+  sm: 'size-[7px]',
+  md: 'size-[9px]',
+  lg: 'size-3',
+}
+
+/** 状态圆点。颜色取自文字色，`className` 里写 `text-*` 可以换色，写 `size-*` 可以改直径。 */
 export function StatusDot({
   status = 'normal',
-  color,
-  mode,
-  animated = false,
-  size = 8,
+  mode = 'static',
+  size,
   className,
   ...props
 }: StatusDotProps) {
-  const dotColor = color ?? SEMANTIC_TOKENS[status].dot
-  const effectiveMode = mode ?? (animated ? 'ripple' : 'static')
-  const px = size === 'sm' ? 7 : size === 'md' ? 9 : size === 'lg' ? 12 : size
   return (
     <span
-      className={cn('relative inline-flex shrink-0 items-center justify-center', className)}
-      style={{ width: px, height: px }}
+      data-slot="status-dot"
+      data-status={status}
+      className={cn(
+        'relative inline-flex size-2 shrink-0',
+        size && SIZE_CLASSES[size],
+        STATUS_CLASSES[status],
+        className,
+      )}
       {...props}
     >
-      {effectiveMode === 'ripple' && (
-        <span
-          className="animate-glaze-ripple absolute inset-0 rounded-full"
-          style={{ backgroundColor: dotColor }}
-        />
+      {mode === 'ripple' && (
+        <span className="animate-glaze-ripple absolute inset-0 rounded-full bg-current" />
       )}
       <span
         className={cn(
-          'relative rounded-full',
-          effectiveMode === 'blink' && 'animate-glaze-blink',
+          'relative size-full rounded-full bg-current',
+          mode === 'blink' && 'animate-glaze-blink',
         )}
-        style={{ width: px, height: px, backgroundColor: dotColor }}
       />
     </span>
   )

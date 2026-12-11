@@ -1,7 +1,37 @@
 import * as React from 'react'
-import { AiArtifact } from '@/components/ui/ai-artifact'
-import { AiCodeBlock } from '@/components/ui/ai-code-block'
-import { AiContextMeter, AiModelSelector } from '@/components/ui/ai-context-meter'
+import {
+  AiArtifact,
+  AiArtifactActions,
+  AiArtifactContent,
+  AiArtifactCopyButton,
+  AiArtifactHeader,
+  AiArtifactHeading,
+  AiArtifactTitle,
+  AiArtifactViewToggle,
+} from '@/components/ui/ai-artifact'
+import {
+  AiCodeBlock,
+  AiCodeBlockActions,
+  AiCodeBlockContent,
+  AiCodeBlockCopyButton,
+  AiCodeBlockHeader,
+  AiCodeBlockTitle,
+  AiCodeBlockWrapButton,
+} from '@/components/ui/ai-code-block'
+import {
+  AiContextMeter,
+  AiContextMeterBreakdown,
+  AiContextMeterContent,
+  AiContextMeterDetails,
+  AiContextMeterHeader,
+  AiContextMeterTrigger,
+  AiModelSelector,
+  AiModelSelectorContent,
+  AiModelSelectorItem,
+  AiModelSelectorLabel,
+  AiModelSelectorTrigger,
+  type AiModelOption,
+} from '@/components/ui/ai-context-meter'
 import { AiSuggestion, AiSuggestions } from '@/components/ui/ai-suggestions'
 import {
   Conversation,
@@ -24,6 +54,11 @@ import {
 import { StatusPill } from '@/components/ui/status-pill'
 import { Tile } from '@/components/ui/tile'
 
+const WORKBENCH_MODELS: AiModelOption[] = [
+  { id: 'sonnet', name: 'Claude Sonnet 4.5', provider: 'Anthropic', tag: '推荐', hue: 'periwinkle' },
+  { id: 'flash', name: 'Gemini 2.5 Flash', provider: 'Google', tag: '快速', hue: 'mint' },
+]
+
 const SAMPLE_CODE = `import { MetricCard } from './metric-card'
 
 export function LiveMetricsStrip() {
@@ -36,7 +71,8 @@ export function LiveMetricsStrip() {
 }`
 
 export function AiChatWorkbenchBlock() {
-  const [model, setModel] = React.useState('glaze-pro')
+  const [model, setModel] = React.useState('sonnet')
+  const currentModel = WORKBENCH_MODELS.find((m) => m.id === model) ?? WORKBENCH_MODELS[0]
   const [input, setInput] = React.useState('')
   const [messages, setMessages] = React.useState<
     { role: 'user' | 'assistant'; text: string; reasoning?: string }[]
@@ -74,14 +110,15 @@ export function AiChatWorkbenchBlock() {
           <span className="font-glaze-display text-[17px] font-extrabold text-glaze-sky-900">
             AI 对话
           </span>
-          <AiModelSelector
-            value={model}
-            onValueChange={setModel}
-            models={[
-              { id: 'glaze-pro', name: 'Glaze Coder Pro', provider: 'Glaze', tag: '推荐', hue: 'periwinkle' },
-              { id: 'glaze-fast', name: 'Glaze Flash', provider: 'Glaze', tag: '快速', hue: 'mint' },
-            ]}
-          />
+          <AiModelSelector value={model} onValueChange={setModel}>
+            <AiModelSelectorTrigger hue={currentModel.hue}>{currentModel.name}</AiModelSelectorTrigger>
+            <AiModelSelectorContent>
+              <AiModelSelectorLabel>选择模型</AiModelSelectorLabel>
+              {WORKBENCH_MODELS.map((m) => (
+                <AiModelSelectorItem key={m.id} model={m} />
+              ))}
+            </AiModelSelectorContent>
+          </AiModelSelector>
         </div>
         <div className="flex items-center gap-2">
           <AiContextMeter
@@ -93,8 +130,15 @@ export function AiChatWorkbenchBlock() {
               outputTokens: 3800,
               estimatedCost: '$0.04',
             }}
-          />
-          <StatusPill status="normal" label="实时同步" size="sm" />
+          >
+            <AiContextMeterTrigger />
+            <AiContextMeterContent>
+              <AiContextMeterHeader />
+              <AiContextMeterBreakdown />
+              <AiContextMeterDetails />
+            </AiContextMeterContent>
+          </AiContextMeter>
+          <StatusPill status="normal" size="sm">实时同步</StatusPill>
         </div>
       </div>
 
@@ -106,7 +150,7 @@ export function AiChatWorkbenchBlock() {
                 <ConversationContent className="gap-3 px-2 py-2">
                   {messages.map((m, idx) => (
                     <Message key={idx} from={m.role}>
-                      <MessageContent from={m.role}>
+                      <MessageContent>
                         {m.reasoning && (
                           <Reasoning defaultOpen={false} duration={2} className="mb-2">
                             <ReasoningTrigger />
@@ -153,11 +197,17 @@ export function AiChatWorkbenchBlock() {
           <ResizableHandle withHandle variant="gap" hue="periwinkle" />
 
           <ResizablePanel defaultSize="48%" minSize="32%">
-            <AiArtifact
-              title="LiveMetricsStrip.tsx"
-              className="h-full"
-              copyText={SAMPLE_CODE}
-              preview={
+            <AiArtifact className="h-full">
+              <AiArtifactHeader>
+                <AiArtifactHeading>
+                  <AiArtifactTitle>LiveMetricsStrip.tsx</AiArtifactTitle>
+                </AiArtifactHeading>
+                <AiArtifactActions>
+                  <AiArtifactViewToggle />
+                  <AiArtifactCopyButton text={SAMPLE_CODE} />
+                </AiArtifactActions>
+              </AiArtifactHeader>
+              <AiArtifactContent view="preview">
                 <div className="flex h-full flex-col justify-center gap-3 p-4">
                   <div className="grid grid-cols-2 gap-3">
                     <div className="rounded-tile bg-glaze-mint-100 p-5 text-glaze-mint-900">
@@ -174,9 +224,20 @@ export function AiChatWorkbenchBlock() {
                     </div>
                   </div>
                 </div>
-              }
-              code={<AiCodeBlock code={SAMPLE_CODE} language="tsx" variant="dark" />}
-            />
+              </AiArtifactContent>
+              <AiArtifactContent view="code">
+                <AiCodeBlock code={SAMPLE_CODE} language="tsx" variant="dark">
+                  <AiCodeBlockHeader>
+                    <AiCodeBlockTitle />
+                    <AiCodeBlockActions>
+                      <AiCodeBlockWrapButton />
+                      <AiCodeBlockCopyButton />
+                    </AiCodeBlockActions>
+                  </AiCodeBlockHeader>
+                  <AiCodeBlockContent />
+                </AiCodeBlock>
+              </AiArtifactContent>
+            </AiArtifact>
           </ResizablePanel>
         </ResizablePanelGroup>
       </div>

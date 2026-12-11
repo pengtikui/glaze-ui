@@ -8,7 +8,7 @@ import {
 } from '@phosphor-icons/react'
 import { cn } from 'cn'
 import { HueTag } from '@/components/ui/hue-tag'
-import { Input } from '@/components/ui/input'
+import { InputGroup, InputGroupAddon, InputGroupInput } from '@/components/ui/input'
 import { SegmentedControl } from '@/components/ui/segmented-control'
 import { CliCommand } from '@/docs/components/CliCommand'
 import { CodeBlock } from '@/docs/components/CodeBlock'
@@ -54,7 +54,7 @@ function BlockShowcaseItem({ block }: { block: BlockSummary }) {
             size="sm"
             value={tab}
             onValueChange={setTab}
-            listClassName="bg-glaze-n100"
+            className="bg-glaze-n100"
             options={[
               { value: 'preview', label: '预览' },
               { value: 'code', label: '源码' },
@@ -181,13 +181,16 @@ export function BlocksIndexPage({ blocks, hideHeader = false }: BlocksIndexPageP
             </div>
 
             <div className="w-full sm:w-68">
-              <Input
-                value={query}
-                onChange={(e) => setQuery(e.target.value)}
-                placeholder="搜索区块"
-                leadingIcon={<MagnifyingGlass size={16} />}
-                surface="white"
-              />
+              <InputGroup surface="white">
+                <InputGroupAddon>
+                  <MagnifyingGlass size={16} />
+                </InputGroupAddon>
+                <InputGroupInput
+                  value={query}
+                  onChange={(e) => setQuery(e.target.value)}
+                  placeholder="搜索区块"
+                />
+              </InputGroup>
             </div>
           </div>
 

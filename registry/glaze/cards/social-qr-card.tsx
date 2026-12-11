@@ -3,7 +3,7 @@ import { Check, Copy } from '@phosphor-icons/react'
 import { Tile } from '@/components/ui/tile'
 import { PRESS_CLASS } from '@/lib/motion'
 import { getSocialPlatform, SocialPlatformBadge, type SocialPlatformId } from '@/lib/social'
-import { TILE_THEMES, type TileTone, glass } from '@/lib/tokens'
+import { alpha, TILE_THEMES, type TileTone, glass } from '@/lib/tokens'
 
 function buildMatrix(seed: string): boolean[][] {
   let h = 2166136261
@@ -67,10 +67,11 @@ export function SocialQrCard({
   const preset = getSocialPlatform(platform)
   const matrix = React.useMemo(() => buildMatrix(`${platform}:${handle}`), [platform, handle])
 
-  const qrPlateBg = theme.dark ? 'rgba(255,255,255,0.95)' : '#FFFFFF'
-  const qrDotColor = theme.dark ? '#1B1F27' : theme.ink
+  // Resolved inside the `.light` plate below, so n0 / n900 are white / near-black in both themes.
+  const qrPlateBg = theme.dark ? alpha('var(--glaze-n0)', 95) : 'var(--glaze-n0)'
+  const qrDotColor = theme.dark ? 'var(--glaze-n900)' : theme.ink
   const btnBg = theme.dark
-    ? 'rgba(255,255,255,0.16)'
+    ? alpha(theme.ink, 16)
     : theme.id === 'white'
       ? 'var(--glaze-n50)'
       : glass(0.72)

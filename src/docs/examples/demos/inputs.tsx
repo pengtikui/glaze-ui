@@ -27,7 +27,7 @@ import { Button } from '@/components/ui/button'
 import { Checkbox } from '@/components/ui/checkbox'
 import { CheckboxGroup } from '@/components/ui/checkbox-group'
 import { Field, FieldDescription, FieldError, FieldLabel } from '@/components/ui/field'
-import { Fieldset, FieldsetLegend } from '@/components/ui/fieldset'
+import { FieldLegend, FieldSet } from '@/components/ui/fieldset'
 import {
   Form,
   FormControl,
@@ -44,19 +44,34 @@ import {
   useForm,
 } from '@/components/ui/form'
 import { HueTag } from '@/components/ui/hue-tag'
-import { Input } from '@/components/ui/input'
+import {
+  Input,
+  InputGroup,
+  InputGroupAddon,
+  InputGroupButton,
+  InputGroupInput,
+  InputGroupText,
+} from '@/components/ui/input'
 import { NumberField } from '@/components/ui/number-field'
-import { OTPField } from '@/components/ui/otp-field'
+import { OTPField, OTPFieldInput, OTPFieldSeparator } from '@/components/ui/otp-field'
 import { Radio } from '@/components/ui/radio'
 import { RadioGroup } from '@/components/ui/radio-group'
-import { Select } from '@/components/ui/select'
-import { Slider } from '@/components/ui/slider'
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select'
+import {
+  Slider,
+  SliderControl,
+  SliderIndicator,
+  SliderLabel,
+  SliderThumb,
+  SliderTrack,
+  SliderValue,
+} from '@/components/ui/slider'
 import { StatusPill } from '@/components/ui/status-pill'
 import { Switch } from '@/components/ui/switch'
 import { ThemeToggle } from '@/components/ui/theme-toggle'
 import { Textarea } from '@/components/ui/textarea'
 import { Toggle } from '@/components/ui/toggle'
-import { ToggleGroup } from '@/components/ui/toggle-group'
+import { ToggleGroup, ToggleGroupItem } from '@/components/ui/toggle-group'
 import type { ComponentDemoGroup } from '@/docs/examples/types'
 import { useTheme } from '@/lib/theme'
 
@@ -100,49 +115,65 @@ function ButtonLoadingDemo() {
   )
 }
 
+const DEPLOY_REGIONS = [
+  { value: 'cn-sh', label: '华东 · 上海' },
+  { value: 'ap-sg', label: '亚太 · 新加坡' },
+  { value: 'us-w', label: '美西 · 硅谷' },
+]
+
+const COMPUTE_PRESET_ITEMS = [
+  { value: 'starter', label: '入门版 · 1 副本 / 关闭伸缩' },
+  { value: 'pro', label: '专业版 · 3 副本 / 开启伸缩' },
+  { value: 'enterprise', label: '企业版 · 8 副本 / 开启伸缩' },
+]
+
 function InputDecoratorsDemo() {
   const [keyword, setKeyword] = React.useState('季度报表')
   const [showPwd, setShowPwd] = React.useState(false)
   return (
     <div className="flex w-full max-w-sm flex-col gap-3">
-      <Input
-        value={keyword}
-        onChange={(e) => setKeyword(e.target.value)}
-        placeholder="搜索"
-        leadingIcon={<MagnifyingGlass size={16} />}
-        trailingElement={
-          keyword ? (
-            <button
-              type="button"
-              onClick={() => setKeyword('')}
-              aria-label="清空"
-              className="inline-flex h-6 w-6 cursor-pointer items-center justify-center rounded-full text-glaze-n500 hover:bg-glaze-n100 hover:text-glaze-n900"
-            >
+      <InputGroup>
+        <InputGroupAddon>
+          <MagnifyingGlass size={16} />
+        </InputGroupAddon>
+        <InputGroupInput
+          value={keyword}
+          onChange={(e) => setKeyword(e.target.value)}
+          placeholder="搜索"
+        />
+        {keyword && (
+          <InputGroupAddon align="inline-end">
+            <InputGroupButton onClick={() => setKeyword('')} aria-label="清空">
               <X size={13} weight="bold" />
-            </button>
-          ) : null
-        }
-      />
-      <Input
-        type={showPwd ? 'text' : 'password'}
-        defaultValue="demo-secret-2026"
-        placeholder="API 密钥"
-        trailingElement={
-          <button
-            type="button"
+            </InputGroupButton>
+          </InputGroupAddon>
+        )}
+      </InputGroup>
+      <InputGroup>
+        <InputGroupInput
+          type={showPwd ? 'text' : 'password'}
+          defaultValue="demo-secret-2026"
+          placeholder="API 密钥"
+        />
+        <InputGroupAddon align="inline-end">
+          <InputGroupButton
             onClick={() => setShowPwd((v) => !v)}
             aria-label={showPwd ? '隐藏密钥' : '显示密钥'}
-            className="inline-flex h-7 w-7 cursor-pointer items-center justify-center rounded-full text-glaze-n600 hover:bg-glaze-n100 hover:text-glaze-n900"
+            className="h-7 min-w-7"
           >
             {showPwd ? <EyeSlash size={15} /> : <Eye size={15} />}
-          </button>
-        }
-      />
-      <Input
-        defaultValue="ops-team"
-        leadingIcon={<At size={15} />}
-        trailingElement={<span className="text-[12px] font-semibold text-glaze-n600">.example.com</span>}
-      />
+          </InputGroupButton>
+        </InputGroupAddon>
+      </InputGroup>
+      <InputGroup>
+        <InputGroupAddon>
+          <At size={15} />
+        </InputGroupAddon>
+        <InputGroupInput defaultValue="ops-team" />
+        <InputGroupAddon align="inline-end">
+          <InputGroupText>.example.com</InputGroupText>
+        </InputGroupAddon>
+      </InputGroup>
     </div>
   )
 }
@@ -176,7 +207,15 @@ function OTPVerifyDemo() {
   const isValid = code === '123456'
   return (
     <div className="flex flex-col items-center gap-3">
-      <OTPField length={6} value={code} onValueChange={setCode} />
+      <OTPField length={6} value={code} onValueChange={setCode}>
+        <OTPFieldInput />
+        <OTPFieldInput />
+        <OTPFieldInput />
+        <OTPFieldSeparator />
+        <OTPFieldInput />
+        <OTPFieldInput />
+        <OTPFieldInput />
+      </OTPField>
       <div className="flex items-center gap-2 text-[12px]">
         {isComplete ? (
           isValid ? (
@@ -201,14 +240,21 @@ function CheckboxHeroDemo() {
   const [checked, setChecked] = React.useState(true)
   return (
     <div className="flex flex-col gap-3">
-      <Checkbox
-        checked={checked}
-        onCheckedChange={setChecked}
-        label="开启自动快照备份"
-        description="每日凌晨 03:00 自动归档至 NAS"
-      />
-      <Checkbox indeterminate label="全部节点" />
-      <Checkbox disabled label="异地备份" />
+      <label className="flex cursor-pointer items-start gap-2.5 select-none">
+        <Checkbox checked={checked} onCheckedChange={setChecked} />
+        <span className="flex flex-col gap-0.5">
+          <span className="text-[14px] leading-5 font-medium text-glaze-n900">开启自动快照备份</span>
+          <span className="text-[12px] leading-4 text-glaze-n600">每日凌晨 03:00 自动归档至 NAS</span>
+        </span>
+      </label>
+      <label className="flex cursor-pointer items-center gap-2.5 text-[14px] font-medium text-glaze-n900 select-none">
+        <Checkbox indeterminate />
+        全部节点
+      </label>
+      <label className="flex items-center gap-2.5 text-[14px] font-medium text-glaze-n900 select-none">
+        <Checkbox disabled />
+        异地备份
+      </label>
     </div>
   )
 }
@@ -217,12 +263,13 @@ function CheckboxControlledDemo() {
   const [agreed, setAgreed] = React.useState(false)
   return (
     <div className="flex flex-col items-start gap-3">
-      <Checkbox
-        checked={agreed}
-        onCheckedChange={setAgreed}
-        label="我已阅读并同意服务协议"
-        description="自动扩容按实际用量计费"
-      />
+      <label className="flex cursor-pointer items-start gap-2.5 select-none">
+        <Checkbox checked={agreed} onCheckedChange={setAgreed} />
+        <span className="flex flex-col gap-0.5">
+          <span className="text-[14px] leading-5 font-medium text-glaze-n900">我已阅读并同意服务协议</span>
+          <span className="text-[12px] leading-4 text-glaze-n600">自动扩容按实际用量计费</span>
+        </span>
+      </label>
       <Button size="sm" variant="primary" disabled={!agreed}>
         部署
       </Button>
@@ -235,9 +282,19 @@ function CheckboxGroupHeroDemo() {
   return (
     <div className="flex flex-col gap-3">
       <CheckboxGroup value={list} onValueChange={setList}>
-        <Checkbox name="auto" label="自动安全更新" />
-        <Checkbox name="alerts" label="异常指标告警推送" />
-        <Checkbox name="digest" label="每周运营摘要邮件" />
+        {[
+          { value: 'auto', label: '自动安全更新' },
+          { value: 'alerts', label: '异常指标告警推送' },
+          { value: 'digest', label: '每周运营摘要邮件' },
+        ].map((item) => (
+          <label
+            key={item.value}
+            className="flex cursor-pointer items-center gap-2.5 text-[14px] font-medium text-glaze-n900 select-none"
+          >
+            <Checkbox value={item.value} />
+            {item.label}
+          </label>
+        ))}
       </CheckboxGroup>
     </div>
   )
@@ -246,6 +303,12 @@ function CheckboxGroupHeroDemo() {
 function CheckboxGroupParentDemo() {
   const allPermissions = ['read', 'write', 'deploy', 'audit']
   const [selected, setSelected] = React.useState<string[]>(['read', 'write'])
+  const labels: Record<string, string> = {
+    read: '只读查看',
+    write: '配置编辑',
+    deploy: '生产发布',
+    audit: '安全审计日志',
+  }
   return (
     <div className="w-full max-w-xs rounded-[18px] bg-glaze-n25 p-4">
       <CheckboxGroup
@@ -253,12 +316,20 @@ function CheckboxGroupParentDemo() {
         onValueChange={setSelected}
         allValues={allPermissions}
       >
-        <Checkbox parent label="全部权限" />
+        <label className="flex cursor-pointer items-center gap-2.5 text-[14px] font-medium text-glaze-n900 select-none">
+          <Checkbox parent />
+          全部权限
+        </label>
         <div className="ml-6 flex flex-col gap-2.5 border-l border-glaze-n100 pl-3.5">
-          <Checkbox value="read" label="只读查看" />
-          <Checkbox value="write" label="配置编辑" />
-          <Checkbox value="deploy" label="生产发布" />
-          <Checkbox value="audit" label="安全审计日志" />
+          {allPermissions.map((value) => (
+            <label
+              key={value}
+              className="flex cursor-pointer items-center gap-2.5 text-[14px] font-medium text-glaze-n900 select-none"
+            >
+              <Checkbox value={value} />
+              {labels[value]}
+            </label>
+          ))}
         </div>
       </CheckboxGroup>
     </div>
@@ -269,9 +340,19 @@ function RadioHeroDemo() {
   const [val, setVal] = React.useState('balanced')
   return (
     <RadioGroup value={val} onValueChange={(v) => setVal(String(v))}>
-      <Radio value="eco" label="节能模式" description="夜间自动降低后台同步频率" />
-      <Radio value="balanced" label="均衡模式" description="性能与能耗自动平衡（推荐）" />
-      <Radio value="turbo" label="极速模式" description="满载算力，响应延迟最低" />
+      {[
+        { value: 'eco', label: '节能模式', description: '夜间自动降低后台同步频率' },
+        { value: 'balanced', label: '均衡模式', description: '性能与能耗自动平衡（推荐）' },
+        { value: 'turbo', label: '极速模式', description: '满载算力，响应延迟最低' },
+      ].map((item) => (
+        <label key={item.value} className="flex cursor-pointer items-start gap-2.5 select-none">
+          <Radio value={item.value} />
+          <span className="flex flex-col gap-0.5">
+            <span className="text-[14px] leading-5 font-medium text-glaze-n900">{item.label}</span>
+            <span className="text-[12px] leading-4 text-glaze-n600">{item.description}</span>
+          </span>
+        </label>
+      ))}
     </RadioGroup>
   )
 }
@@ -281,24 +362,22 @@ function RadioCardDemo() {
   return (
     <div className="flex w-full max-w-md flex-col gap-3">
       <RadioGroup value={plan} onValueChange={(v) => setPlan(String(v))}>
-        <Radio
-          card
-          value="starter"
-          label="入门版 · 免费"
-          description="3 个边缘节点"
-        />
-        <Radio
-          card
-          value="pro"
-          label="专业版 · ¥99 / 月"
-          description="不限节点，自动异地备份"
-        />
-        <Radio
-          card
-          value="enterprise"
-          label="企业版 · 私有化部署"
-          description="专属集群，7×24 小时支持"
-        />
+        {[
+          { value: 'starter', label: '入门版 · 免费', description: '3 个边缘节点' },
+          { value: 'pro', label: '专业版 · ¥99 / 月', description: '不限节点，自动异地备份' },
+          { value: 'enterprise', label: '企业版 · 私有化部署', description: '专属集群，7×24 小时支持' },
+        ].map((item) => (
+          <label
+            key={item.value}
+            className="flex w-full cursor-pointer items-start gap-2.5 rounded-inner bg-glaze-n25 px-4 py-3 select-none transition-colors duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] hover:bg-glaze-n150 has-data-checked:bg-glaze-periwinkle-100/65 has-data-checked:ring-2 has-data-checked:ring-glaze-periwinkle-500 has-data-checked:ring-inset"
+          >
+            <Radio value={item.value} />
+            <span className="flex flex-col gap-0.5">
+              <span className="text-[14px] leading-5 font-medium text-glaze-n900">{item.label}</span>
+              <span className="text-[12px] leading-4 text-glaze-n600">{item.description}</span>
+            </span>
+          </label>
+        ))}
       </RadioGroup>
     </div>
   )
@@ -308,7 +387,7 @@ function ThemeHookDemo() {
   const { theme, resolvedTheme, setTheme, toggleTheme } = useTheme()
   return (
     <div className="flex flex-col items-center gap-3">
-      <StatusPill status="info" label={`偏好 ${theme} · 当前 ${resolvedTheme}`} />
+      <StatusPill status="info">{`偏好 ${theme} · 当前 ${resolvedTheme}`}</StatusPill>
       <div className="flex items-center gap-2">
         <Button size="sm" onClick={toggleTheme}>
           切换明暗
@@ -379,14 +458,24 @@ function SliderHeroDemo() {
   const [range, setRange] = React.useState<[number, number]>([25, 78])
   return (
     <div className="flex w-full max-w-sm flex-col gap-5">
-      <Slider value={val} onValueChange={(v) => setVal(Number(v))} label="亮度" unit="%" hue="periwinkle" />
+      <Slider value={val} onValueChange={(v) => setVal(Number(v))} hue="periwinkle">
+        <div className="flex items-center justify-between">
+          <SliderLabel>亮度</SliderLabel>
+          <SliderValue>{([value]) => `${value}%`}</SliderValue>
+        </div>
+        <SliderControl />
+      </Slider>
       <Slider
         value={range}
         onValueChange={(v) => Array.isArray(v) && setRange([v[0], v[1]])}
-        label="告警阈值"
-        unit="%"
         hue="aqua"
-      />
+      >
+        <div className="flex items-center justify-between">
+          <SliderLabel>告警阈值</SliderLabel>
+          <SliderValue>{(values) => values.map((v) => `${v}%`).join(' – ')}</SliderValue>
+        </div>
+        <SliderControl />
+      </Slider>
     </div>
   )
 }
@@ -407,10 +496,14 @@ function SliderInteractiveRadiusDemo() {
         min={4}
         max={36}
         step={2}
-        label="圆角"
-        unit="px"
         hue="sky"
-      />
+      >
+        <div className="flex items-center justify-between">
+          <SliderLabel>圆角</SliderLabel>
+          <SliderValue>{([value]) => `${value}px`}</SliderValue>
+        </div>
+        <SliderControl />
+      </Slider>
     </div>
   )
 }
@@ -457,9 +550,9 @@ function ToggleGroupHeroDemo() {
   const [align, setAlign] = React.useState<string[]>(['left'])
   return (
     <ToggleGroup value={align} onValueChange={setAlign}>
-      <Toggle value="left" aria-label="左对齐"><TextAlignLeft size={16} /></Toggle>
-      <Toggle value="center" aria-label="居中"><TextAlignCenter size={16} /></Toggle>
-      <Toggle value="right" aria-label="右对齐"><TextAlignRight size={16} /></Toggle>
+      <ToggleGroupItem value="left" aria-label="左对齐"><TextAlignLeft size={16} /></ToggleGroupItem>
+      <ToggleGroupItem value="center" aria-label="居中"><TextAlignCenter size={16} /></ToggleGroupItem>
+      <ToggleGroupItem value="right" aria-label="右对齐"><TextAlignRight size={16} /></ToggleGroupItem>
     </ToggleGroup>
   )
 }
@@ -469,15 +562,15 @@ function ToggleGroupMultipleDemo() {
   return (
     <div className="flex flex-col items-center gap-3">
       <ToggleGroup multiple value={styles} onValueChange={setStyles}>
-        <Toggle value="bold" aria-label="加粗">
+        <ToggleGroupItem value="bold" aria-label="加粗">
           <TextB size={16} weight="bold" />
-        </Toggle>
-        <Toggle value="italic" aria-label="斜体">
+        </ToggleGroupItem>
+        <ToggleGroupItem value="italic" aria-label="斜体">
           <TextItalic size={16} weight="bold" />
-        </Toggle>
-        <Toggle value="underline" aria-label="下划线">
+        </ToggleGroupItem>
+        <ToggleGroupItem value="underline" aria-label="下划线">
           <TextUnderline size={16} weight="bold" />
-        </Toggle>
+        </ToggleGroupItem>
       </ToggleGroup>
     </div>
   )
@@ -672,14 +765,23 @@ function FormCompleteDemo() {
           <FormItem field={field}>
             <FormLabel>部署区域</FormLabel>
             <Select
+              items={DEPLOY_REGIONS}
               value={field.state.value}
-              onValueChange={(val) => field.handleChange(val)}
-              options={[
-                { value: 'cn-sh', label: '华东 · 上海' },
-                { value: 'ap-sg', label: '亚太 · 新加坡' },
-                { value: 'us-w', label: '美西 · 硅谷' },
-              ]}
-            />
+              onValueChange={(val) => val && field.handleChange(val)}
+            >
+              <FormControl>
+                <SelectTrigger>
+                  <SelectValue />
+                </SelectTrigger>
+              </FormControl>
+              <SelectContent>
+                {DEPLOY_REGIONS.map((item) => (
+                  <SelectItem key={item.value} value={item.value}>
+                    {item.label}
+                  </SelectItem>
+                ))}
+              </SelectContent>
+            </Select>
           </FormItem>
         )}
       </form.Field>
@@ -704,12 +806,14 @@ function FormCompleteDemo() {
 
       <form.Field name="tls">
         {(field) => (
-          <Checkbox
-            name={field.name}
-            checked={field.state.value}
-            onCheckedChange={(checked) => field.handleChange(Boolean(checked))}
-            label="强制使用 HTTPS"
-          />
+          <label className="flex cursor-pointer items-center gap-2.5 text-[14px] font-medium text-glaze-n900 select-none">
+            <Checkbox
+              name={field.name}
+              checked={field.state.value}
+              onCheckedChange={(checked) => field.handleChange(Boolean(checked))}
+            />
+            强制使用 HTTPS
+          </label>
         )}
       </form.Field>
 
@@ -788,26 +892,25 @@ function FormAsyncDebounceDemo() {
           return (
             <FormItem field={field}>
               <FormLabel required>子域名</FormLabel>
-              <FormControl>
-                <Input
-                  name={field.name}
-                  value={field.state.value}
-                  onBlur={field.handleBlur}
-                  onChange={(e) => {
-                    setClaimed(null)
-                    field.handleChange(e.target.value)
-                  }}
-                  placeholder="例如 acme"
-                  wrapperClassName={
-                    field.state.meta.isTouched && field.state.meta.errors.length > 0
-                      ? 'ring-2 ring-inset ring-glaze-coral-500'
-                      : undefined
-                  }
-                  trailingElement={
-                    <span className="font-glaze-mono text-[12px] text-glaze-n500">.example.com</span>
-                  }
-                />
-              </FormControl>
+              <InputGroup>
+                <FormControl>
+                  <InputGroupInput
+                    name={field.name}
+                    value={field.state.value}
+                    onBlur={field.handleBlur}
+                    onChange={(e) => {
+                      setClaimed(null)
+                      field.handleChange(e.target.value)
+                    }}
+                    placeholder="例如 acme"
+                  />
+                </FormControl>
+                <InputGroupAddon align="inline-end">
+                  <InputGroupText className="font-glaze-mono font-normal text-glaze-n500">
+                    .example.com
+                  </InputGroupText>
+                </InputGroupAddon>
+              </InputGroup>
               <FormMessage validatingText="检查中..." />
               {isAvailable && (
                 <span className="text-[12px] font-medium text-glaze-mint-700">
@@ -985,7 +1088,7 @@ function FormDynamicArrayDemo() {
                           <FormControl>
                             <Input
                               surface="white"
-                              inputSize="sm"
+                              size="sm"
                               name={subField.name}
                               value={subField.state.value}
                               onBlur={subField.handleBlur}
@@ -1010,7 +1113,7 @@ function FormDynamicArrayDemo() {
                           <FormControl>
                             <Input
                               surface="white"
-                              inputSize="sm"
+                              size="sm"
                               name={subField.name}
                               value={subField.state.value}
                               onBlur={subField.handleBlur}
@@ -1107,8 +1210,8 @@ function FormNestedListenersDemo() {
 
   return (
     <Form form={form} className="w-full max-w-md">
-      <Fieldset>
-        <FieldsetLegend>计算规格</FieldsetLegend>
+      <FieldSet>
+        <FieldLegend>计算规格</FieldLegend>
         <form.Field
           name="compute.preset"
           listeners={{
@@ -1124,15 +1227,23 @@ function FormNestedListenersDemo() {
             <FormItem field={field}>
               <FormLabel>规格模板</FormLabel>
               <Select
-                surface="white"
+                items={COMPUTE_PRESET_ITEMS}
                 value={field.state.value}
-                onValueChange={(val) => field.handleChange(val)}
-                options={[
-                  { value: 'starter', label: '入门版 · 1 副本 / 关闭伸缩' },
-                  { value: 'pro', label: '专业版 · 3 副本 / 开启伸缩' },
-                  { value: 'enterprise', label: '企业版 · 8 副本 / 开启伸缩' },
-                ]}
-              />
+                onValueChange={(val) => val && field.handleChange(val)}
+              >
+                <FormControl>
+                  <SelectTrigger surface="white">
+                    <SelectValue />
+                  </SelectTrigger>
+                </FormControl>
+                <SelectContent>
+                  {COMPUTE_PRESET_ITEMS.map((item) => (
+                    <SelectItem key={item.value} value={item.value}>
+                      {item.label}
+                    </SelectItem>
+                  ))}
+                </SelectContent>
+              </Select>
             </FormItem>
           )}
         </form.Field>
@@ -1167,10 +1278,10 @@ function FormNestedListenersDemo() {
             )}
           </form.Field>
         </div>
-      </Fieldset>
+      </FieldSet>
 
-      <Fieldset>
-        <FieldsetLegend>网络</FieldsetLegend>
+      <FieldSet>
+        <FieldLegend>网络</FieldLegend>
         <div className="grid grid-cols-1 gap-3 sm:grid-cols-[1fr_120px]">
           <form.Field
             name="network.host"
@@ -1220,7 +1331,7 @@ function FormNestedListenersDemo() {
             )}
           </form.Field>
         </div>
-      </Fieldset>
+      </FieldSet>
 
       <div className="flex items-center gap-2">
         <FormSubmit>应用配置</FormSubmit>
@@ -1288,8 +1399,21 @@ function FormRevalidateLogicDemo() {
               }}
               className="grid grid-cols-1 gap-2 sm:grid-cols-2"
             >
-              <Radio card value="webhook" label="Webhook" description="推送至飞书 / Slack" />
-              <Radio card value="email" label="电子邮件" description="发送至值班邮箱" />
+              {[
+                { value: 'webhook', label: 'Webhook', description: '推送至飞书 / Slack' },
+                { value: 'email', label: '电子邮件', description: '发送至值班邮箱' },
+              ].map((item) => (
+                <label
+                  key={item.value}
+                  className="flex cursor-pointer items-start gap-2.5 rounded-inner bg-glaze-n25 px-4 py-3 select-none transition-colors hover:bg-glaze-n150 has-data-checked:bg-glaze-periwinkle-100/65 has-data-checked:ring-2 has-data-checked:ring-glaze-periwinkle-500 has-data-checked:ring-inset"
+                >
+                  <Radio value={item.value} />
+                  <span className="flex flex-col gap-0.5">
+                    <span className="text-[14px] leading-5 font-medium text-glaze-n900">{item.label}</span>
+                    <span className="text-[12px] leading-4 text-glaze-n600">{item.description}</span>
+                  </span>
+                </label>
+              ))}
             </RadioGroup>
           </FormItem>
         )}
@@ -1606,17 +1730,27 @@ export function Example() {
     hero: {
       render: () => (
         <div className="flex w-full max-w-sm flex-col gap-3">
-          <Input placeholder="搜索节点" leadingIcon={<MagnifyingGlass size={16} />} />
-          <Input defaultValue="web-prod-01" surface="soft" />
+          <InputGroup>
+            <InputGroupAddon>
+              <MagnifyingGlass size={16} />
+            </InputGroupAddon>
+            <InputGroupInput placeholder="搜索节点" />
+          </InputGroup>
+          <Input defaultValue="web-prod-01" />
         </div>
       ),
       code: `import { MagnifyingGlass } from '@phosphor-icons/react'
-import { Input } from '@/components/ui/input'
+import { Input, InputGroup, InputGroupAddon, InputGroupInput } from '@/components/ui/input'
 
 export function Example() {
   return (
     <div className="flex flex-col gap-3">
-      <Input placeholder="搜索节点" leadingIcon={<MagnifyingGlass size={16} />} />
+      <InputGroup>
+        <InputGroupAddon>
+          <MagnifyingGlass size={16} />
+        </InputGroupAddon>
+        <InputGroupInput placeholder="搜索节点" />
+      </InputGroup>
       <Input defaultValue="web-prod-01" />
     </div>
   )
@@ -1628,25 +1762,50 @@ export function Example() {
         title: '图标与后缀',
         render: () => <InputDecoratorsDemo />,
         code: `import * as React from 'react'
-import { Eye, EyeSlash, MagnifyingGlass, X } from '@phosphor-icons/react'
-import { Input } from '@/components/ui/input'
+import { At, Eye, EyeSlash, MagnifyingGlass, X } from '@phosphor-icons/react'
+import {
+  InputGroup,
+  InputGroupAddon,
+  InputGroupButton,
+  InputGroupInput,
+  InputGroupText,
+} from '@/components/ui/input'
 
 export function Example() {
   const [value, setValue] = React.useState('季度报表')
   const [show, setShow] = React.useState(false)
   return (
     <div className="flex flex-col gap-3">
-      <Input
-        value={value}
-        onChange={(e) => setValue(e.target.value)}
-        leadingIcon={<MagnifyingGlass size={16} />}
-        trailingElement={value && <button type="button" onClick={() => setValue('')}><X size={13} /></button>}
-      />
-      <Input
-        type={show ? 'text' : 'password'}
-        defaultValue="secret"
-        trailingElement={<button type="button" onClick={() => setShow((v) => !v)}>{show ? <EyeSlash size={15} /> : <Eye size={15} />}</button>}
-      />
+      <InputGroup>
+        <InputGroupAddon>
+          <MagnifyingGlass size={16} />
+        </InputGroupAddon>
+        <InputGroupInput value={value} onChange={(e) => setValue(e.target.value)} />
+        {value && (
+          <InputGroupAddon align="inline-end">
+            <InputGroupButton onClick={() => setValue('')} aria-label="清空">
+              <X size={13} weight="bold" />
+            </InputGroupButton>
+          </InputGroupAddon>
+        )}
+      </InputGroup>
+      <InputGroup>
+        <InputGroupInput type={show ? 'text' : 'password'} defaultValue="secret" />
+        <InputGroupAddon align="inline-end">
+          <InputGroupButton onClick={() => setShow((v) => !v)} aria-label="显示密钥">
+            {show ? <EyeSlash size={15} /> : <Eye size={15} />}
+          </InputGroupButton>
+        </InputGroupAddon>
+      </InputGroup>
+      <InputGroup>
+        <InputGroupAddon>
+          <At size={15} />
+        </InputGroupAddon>
+        <InputGroupInput defaultValue="ops-team" />
+        <InputGroupAddon align="inline-end">
+          <InputGroupText>.example.com</InputGroupText>
+        </InputGroupAddon>
+      </InputGroup>
     </div>
   )
 }`,
@@ -1654,13 +1813,13 @@ export function Example() {
       {
         id: 'sizes-and-surface',
         title: '尺寸与背景',
-        description: 'inputSize 取 sm / md；放在页面背景上时用 surface="white"。',
+        description: 'size 取 sm / md；放在页面背景上时用 surface="white"。',
         surface: 'canvas',
         minHeight: 160,
         render: () => (
           <div className="flex w-full max-w-sm flex-col gap-3">
-            <Input inputSize="sm" surface="white" placeholder="小号" />
-            <Input inputSize="md" surface="white" placeholder="默认" />
+            <Input size="sm" surface="white" placeholder="小号" />
+            <Input size="md" surface="white" placeholder="默认" />
           </div>
         ),
         code: `import { Input } from '@/components/ui/input'
@@ -1668,8 +1827,8 @@ export function Example() {
 export function Example() {
   return (
     <div className="flex flex-col gap-3">
-      <Input inputSize="sm" surface="white" placeholder="小号" />
-      <Input inputSize="md" surface="white" placeholder="默认" />
+      <Input size="sm" surface="white" placeholder="小号" />
+      <Input size="md" surface="white" placeholder="默认" />
     </div>
   )
 }`,
@@ -1808,11 +1967,31 @@ export function Example() {
 
   'otp-field': {
     hero: {
-      render: () => <OTPField length={6} defaultValue="482" />,
-      code: `import { OTPField } from '@/components/ui/otp-field'
+      render: () => (
+        <OTPField length={6} defaultValue="482">
+          <OTPFieldInput />
+          <OTPFieldInput />
+          <OTPFieldInput />
+          <OTPFieldSeparator />
+          <OTPFieldInput />
+          <OTPFieldInput />
+          <OTPFieldInput />
+        </OTPField>
+      ),
+      code: `import { OTPField, OTPFieldInput, OTPFieldSeparator } from '@/components/ui/otp-field'
 
 export function Example() {
-  return <OTPField length={6} defaultValue="482" />
+  return (
+    <OTPField length={6} defaultValue="482">
+      <OTPFieldInput />
+      <OTPFieldInput />
+      <OTPFieldInput />
+      <OTPFieldSeparator />
+      <OTPFieldInput />
+      <OTPFieldInput />
+      <OTPFieldInput />
+    </OTPField>
+  )
 }`,
     },
     examples: [
@@ -1822,14 +2001,22 @@ export function Example() {
         render: () => <OTPVerifyDemo />,
         code: `import * as React from 'react'
 import { HueTag } from '@/components/ui/hue-tag'
-import { OTPField } from '@/components/ui/otp-field'
+import { OTPField, OTPFieldInput, OTPFieldSeparator } from '@/components/ui/otp-field'
 
 export function Example() {
   const [code, setCode] = React.useState('')
   const valid = code === '123456'
   return (
     <div className="flex flex-col items-center gap-3">
-      <OTPField length={6} value={code} onValueChange={setCode} />
+      <OTPField length={6} value={code} onValueChange={setCode}>
+        <OTPFieldInput />
+        <OTPFieldInput />
+        <OTPFieldInput />
+        <OTPFieldSeparator />
+        <OTPFieldInput />
+        <OTPFieldInput />
+        <OTPFieldInput />
+      </OTPField>
       {code.length === 6 && (
         <HueTag hue={valid ? 'mint' : 'coral'} size="sm">
           {valid ? '验证通过' : '验证码不正确'}
@@ -1842,21 +2029,44 @@ export function Example() {
       {
         id: 'length-and-separator',
         title: '长度与分隔',
-        description: 'separatorAt 设置分隔位置，传 0 不显示。',
+        description: 'length 和 OTPFieldInput 的数量一致；OTPFieldSeparator 放在哪里就在哪里分隔。',
         minHeight: 170,
         render: () => (
           <div className="flex flex-col items-center gap-4">
-            <OTPField length={4} separatorAt={0} defaultValue="2026" />
-            <OTPField length={8} separatorAt={4} defaultValue="9481" />
+            <OTPField length={4} defaultValue="2026">
+              {Array.from({ length: 4 }, (_, i) => (
+                <OTPFieldInput key={i} />
+              ))}
+            </OTPField>
+            <OTPField length={8} defaultValue="9481">
+              {Array.from({ length: 8 }, (_, i) => (
+                <React.Fragment key={i}>
+                  {i === 4 && <OTPFieldSeparator />}
+                  <OTPFieldInput />
+                </React.Fragment>
+              ))}
+            </OTPField>
           </div>
         ),
-        code: `import { OTPField } from '@/components/ui/otp-field'
+        code: `import * as React from 'react'
+import { OTPField, OTPFieldInput, OTPFieldSeparator } from '@/components/ui/otp-field'
 
 export function Example() {
   return (
     <div className="flex flex-col gap-4">
-      <OTPField length={4} separatorAt={0} />
-      <OTPField length={8} separatorAt={4} />
+      <OTPField length={4}>
+        {Array.from({ length: 4 }, (_, i) => (
+          <OTPFieldInput key={i} />
+        ))}
+      </OTPField>
+      <OTPField length={8}>
+        {Array.from({ length: 8 }, (_, i) => (
+          <React.Fragment key={i}>
+            {i === 4 && <OTPFieldSeparator />}
+            <OTPFieldInput />
+          </React.Fragment>
+        ))}
+      </OTPField>
     </div>
   )
 }`,
@@ -1867,17 +2077,33 @@ export function Example() {
         minHeight: 170,
         render: () => (
           <div className="flex flex-col items-center gap-4">
-            <OTPField length={4} separatorAt={0} mask defaultValue="7391" />
-            <OTPField length={6} disabled defaultValue="604218" />
+            <OTPField length={4} mask defaultValue="7391">
+              {Array.from({ length: 4 }, (_, i) => (
+                <OTPFieldInput key={i} />
+              ))}
+            </OTPField>
+            <OTPField length={6} disabled defaultValue="604218">
+              {Array.from({ length: 6 }, (_, i) => (
+                <OTPFieldInput key={i} />
+              ))}
+            </OTPField>
           </div>
         ),
-        code: `import { OTPField } from '@/components/ui/otp-field'
+        code: `import { OTPField, OTPFieldInput } from '@/components/ui/otp-field'
 
 export function Example() {
   return (
     <div className="flex flex-col gap-4">
-      <OTPField length={4} separatorAt={0} mask defaultValue="7391" />
-      <OTPField length={6} disabled defaultValue="604218" />
+      <OTPField length={4} mask defaultValue="7391">
+        {Array.from({ length: 4 }, (_, i) => (
+          <OTPFieldInput key={i} />
+        ))}
+      </OTPField>
+      <OTPField length={6} disabled defaultValue="604218">
+        {Array.from({ length: 6 }, (_, i) => (
+          <OTPFieldInput key={i} />
+        ))}
+      </OTPField>
     </div>
   )
 }`,
@@ -1893,9 +2119,21 @@ export function Example() {
 export function Example() {
   return (
     <div className="flex flex-col gap-3">
-      <Checkbox defaultChecked label="开启自动快照备份" description="每日 03:00 执行" />
-      <Checkbox indeterminate label="全部节点" />
-      <Checkbox disabled label="异地备份" />
+      <label className="flex items-start gap-2.5">
+        <Checkbox defaultChecked />
+        <span className="flex flex-col gap-0.5">
+          <span className="text-[14px] leading-5 font-medium">开启自动快照备份</span>
+          <span className="text-[12px] text-glaze-n600">每日 03:00 执行</span>
+        </span>
+      </label>
+      <label className="flex items-center gap-2.5 text-[14px] font-medium">
+        <Checkbox indeterminate />
+        全部节点
+      </label>
+      <label className="flex items-center gap-2.5 text-[14px] font-medium">
+        <Checkbox disabled />
+        异地备份
+      </label>
     </div>
   )
 }`,
@@ -1913,7 +2151,10 @@ export function Example() {
   const [agreed, setAgreed] = React.useState(false)
   return (
     <div className="flex flex-col items-start gap-3">
-      <Checkbox checked={agreed} onCheckedChange={setAgreed} label="我已阅读并同意服务协议" />
+      <label className="flex items-center gap-2.5 text-[14px] font-medium">
+        <Checkbox checked={agreed} onCheckedChange={setAgreed} />
+        我已阅读并同意服务协议
+      </label>
       <Button size="sm" disabled={!agreed}>部署</Button>
     </div>
   )
@@ -1925,9 +2166,19 @@ export function Example() {
         minHeight: 160,
         render: () => (
           <div className="flex flex-col gap-2.5">
-            <Checkbox disabled label="短信通知" />
-            <Checkbox disabled defaultChecked label="邮件通知" />
-            <Checkbox disabled indeterminate label="全部通知" />
+            {[
+              { label: '短信通知' },
+              { label: '邮件通知', defaultChecked: true },
+              { label: '全部通知', indeterminate: true },
+            ].map(({ label, ...state }) => (
+              <label
+                key={label}
+                className="flex items-center gap-2.5 text-[14px] font-medium text-glaze-n900 select-none"
+              >
+                <Checkbox disabled {...state} />
+                {label}
+              </label>
+            ))}
           </div>
         ),
         code: `import { Checkbox } from '@/components/ui/checkbox'
@@ -1935,9 +2186,18 @@ export function Example() {
 export function Example() {
   return (
     <div className="flex flex-col gap-2.5">
-      <Checkbox disabled label="短信通知" />
-      <Checkbox disabled defaultChecked label="邮件通知" />
-      <Checkbox disabled indeterminate label="全部通知" />
+      <label className="flex items-center gap-2.5 text-[14px] font-medium">
+        <Checkbox disabled />
+        短信通知
+      </label>
+      <label className="flex items-center gap-2.5 text-[14px] font-medium">
+        <Checkbox disabled defaultChecked />
+        邮件通知
+      </label>
+      <label className="flex items-center gap-2.5 text-[14px] font-medium">
+        <Checkbox disabled indeterminate />
+        全部通知
+      </label>
     </div>
   )
 }`,
@@ -1956,9 +2216,18 @@ export function Example() {
   const [value, setValue] = React.useState(['auto', 'alerts'])
   return (
     <CheckboxGroup value={value} onValueChange={setValue}>
-      <Checkbox name="auto" label="自动安全更新" />
-      <Checkbox name="alerts" label="异常指标告警推送" />
-      <Checkbox name="digest" label="每周运营摘要邮件" />
+      <label className="flex items-center gap-2.5 text-[14px] font-medium">
+        <Checkbox value="auto" />
+        自动安全更新
+      </label>
+      <label className="flex items-center gap-2.5 text-[14px] font-medium">
+        <Checkbox value="alerts" />
+        异常指标告警推送
+      </label>
+      <label className="flex items-center gap-2.5 text-[14px] font-medium">
+        <Checkbox value="digest" />
+        每周运营摘要邮件
+      </label>
     </CheckboxGroup>
   )
 }`,
@@ -1979,12 +2248,22 @@ export function Example() {
   const [selected, setSelected] = React.useState(['read', 'write'])
   return (
     <CheckboxGroup value={selected} onValueChange={setSelected} allValues={ALL}>
-      <Checkbox parent label="全部权限" />
+      <label className="flex items-center gap-2.5 text-[14px] font-medium">
+        <Checkbox parent />
+        全部权限
+      </label>
       <div className="ml-6 flex flex-col gap-2">
-        <Checkbox value="read" label="只读查看" />
-        <Checkbox value="write" label="配置编辑" />
-        <Checkbox value="deploy" label="生产发布" />
-        <Checkbox value="audit" label="安全审计日志" />
+        {[
+          { value: 'read', label: '只读查看' },
+          { value: 'write', label: '配置编辑' },
+          { value: 'deploy', label: '生产发布' },
+          { value: 'audit', label: '安全审计日志' },
+        ].map((item) => (
+          <label key={item.value} className="flex items-center gap-2.5 text-[14px] font-medium">
+            <Checkbox value={item.value} />
+            {item.label}
+          </label>
+        ))}
       </div>
     </CheckboxGroup>
   )
@@ -1995,28 +2274,44 @@ export function Example() {
         title: '整组禁用',
         minHeight: 170,
         render: () => (
-          <Fieldset className="w-full max-w-xs">
-            <FieldsetLegend>合规策略</FieldsetLegend>
+          <FieldSet className="w-full max-w-xs">
+            <FieldLegend>合规策略</FieldLegend>
             <CheckboxGroup defaultValue={['tls', 'audit']} disabled>
-              <Checkbox name="tls" label="强制 TLS 1.3 加密" />
-              <Checkbox name="audit" label="保留 90 天审计日志" />
-              <Checkbox name="public" label="允许匿名公网访问" />
+              {[
+                { value: 'tls', label: '强制 TLS 1.3 加密' },
+                { value: 'audit', label: '保留 90 天审计日志' },
+                { value: 'public', label: '允许匿名公网访问' },
+              ].map((item) => (
+                <label
+                  key={item.value}
+                  className="flex items-center gap-2.5 text-[14px] font-medium text-glaze-n900 select-none"
+                >
+                  <Checkbox value={item.value} />
+                  {item.label}
+                </label>
+              ))}
             </CheckboxGroup>
-          </Fieldset>
+          </FieldSet>
         ),
         code: `import { Checkbox } from '@/components/ui/checkbox'
 import { CheckboxGroup } from '@/components/ui/checkbox-group'
-import { Fieldset, FieldsetLegend } from '@/components/ui/fieldset'
+import { FieldLegend, FieldSet } from '@/components/ui/fieldset'
 
 export function Example() {
   return (
-    <Fieldset>
-      <FieldsetLegend>合规策略</FieldsetLegend>
+    <FieldSet>
+      <FieldLegend>合规策略</FieldLegend>
       <CheckboxGroup defaultValue={['tls']} disabled>
-        <Checkbox name="tls" label="强制 TLS 1.3" />
-        <Checkbox name="public" label="允许匿名访问" />
+        <label className="flex items-center gap-2.5 text-[14px] font-medium">
+          <Checkbox value="tls" />
+          强制 TLS 1.3
+        </label>
+        <label className="flex items-center gap-2.5 text-[14px] font-medium">
+          <Checkbox value="public" />
+          允许匿名访问
+        </label>
       </CheckboxGroup>
-    </Fieldset>
+    </FieldSet>
   )
 }`,
       },
@@ -2032,9 +2327,18 @@ import { RadioGroup } from '@/components/ui/radio-group'
 export function Example() {
   return (
     <RadioGroup defaultValue="balanced">
-      <Radio value="eco" label="节能模式" description="夜间自动降低后台同步频率" />
-      <Radio value="balanced" label="均衡模式" description="性能与能耗自动平衡" />
-      <Radio value="turbo" label="极速模式" description="满载算力，响应延迟最低" />
+      <label className="flex items-center gap-2.5 text-[14px] font-medium">
+        <Radio value="eco" />
+        节能模式
+      </label>
+      <label className="flex items-center gap-2.5 text-[14px] font-medium">
+        <Radio value="balanced" />
+        均衡模式
+      </label>
+      <label className="flex items-center gap-2.5 text-[14px] font-medium">
+        <Radio value="turbo" />
+        极速模式
+      </label>
     </RadioGroup>
   )
 }`,
@@ -2052,8 +2356,20 @@ export function Example() {
   const [plan, setPlan] = React.useState('pro')
   return (
     <RadioGroup value={plan} onValueChange={(v) => setPlan(String(v))}>
-      <Radio card value="starter" label="入门版 · 免费" description="3 个边缘节点" />
-      <Radio card value="pro" label="专业版 · ¥99 / 月" description="不限节点，自动异地备份" />
+      <label className="flex items-start gap-2.5 rounded-inner bg-glaze-n25 px-4 py-3 hover:bg-glaze-n150 has-data-checked:bg-glaze-periwinkle-100/65 has-data-checked:ring-2 has-data-checked:ring-glaze-periwinkle-500 has-data-checked:ring-inset">
+        <Radio value="starter" />
+        <span className="flex flex-col gap-0.5">
+          <span className="text-[14px] leading-5 font-medium">入门版 · 免费</span>
+          <span className="text-[12px] text-glaze-n600">3 个边缘节点</span>
+        </span>
+      </label>
+      <label className="flex items-start gap-2.5 rounded-inner bg-glaze-n25 px-4 py-3 hover:bg-glaze-n150 has-data-checked:bg-glaze-periwinkle-100/65 has-data-checked:ring-2 has-data-checked:ring-glaze-periwinkle-500 has-data-checked:ring-inset">
+        <Radio value="pro" />
+        <span className="flex flex-col gap-0.5">
+          <span className="text-[14px] leading-5 font-medium">专业版 · ¥99 / 月</span>
+          <span className="text-[12px] text-glaze-n600">不限节点，自动异地备份</span>
+        </span>
+      </label>
     </RadioGroup>
   )
 }`,
@@ -2064,9 +2380,19 @@ export function Example() {
         minHeight: 140,
         render: () => (
           <RadioGroup defaultValue="monthly" className="flex-row flex-wrap gap-5">
-            <Radio value="monthly" label="按月计费" />
-            <Radio value="yearly" label="按年计费（省 20%）" />
-            <Radio value="lifetime" label="买断授权（已停售）" disabled />
+            {[
+              { value: 'monthly', label: '按月计费' },
+              { value: 'yearly', label: '按年计费（省 20%）' },
+              { value: 'lifetime', label: '买断授权（已停售）', disabled: true },
+            ].map((item) => (
+              <label
+                key={item.value}
+                className="flex cursor-pointer items-center gap-2.5 text-[14px] font-medium text-glaze-n900 select-none has-data-disabled:cursor-default"
+              >
+                <Radio value={item.value} disabled={item.disabled} />
+                {item.label}
+              </label>
+            ))}
           </RadioGroup>
         ),
         code: `import { Radio } from '@/components/ui/radio'
@@ -2075,9 +2401,18 @@ import { RadioGroup } from '@/components/ui/radio-group'
 export function Example() {
   return (
     <RadioGroup defaultValue="monthly" className="flex-row gap-5">
-      <Radio value="monthly" label="按月计费" />
-      <Radio value="yearly" label="按年计费" />
-      <Radio value="lifetime" label="买断授权" disabled />
+      <label className="flex items-center gap-2.5 text-[14px] font-medium">
+        <Radio value="monthly" />
+        按月计费
+      </label>
+      <label className="flex items-center gap-2.5 text-[14px] font-medium">
+        <Radio value="yearly" />
+        按年计费
+      </label>
+      <label className="flex items-center gap-2.5 text-[14px] font-medium">
+        <Radio value="lifetime" disabled />
+        买断授权
+      </label>
     </RadioGroup>
   )
 }`,
@@ -2094,9 +2429,20 @@ import { RadioGroup } from '@/components/ui/radio-group'
 export function Example() {
   return (
     <RadioGroup defaultValue="balanced">
-      <Radio value="eco" label="节能模式" description="降低同步频率" />
-      <Radio value="balanced" label="均衡模式" description="性能与能耗平衡" />
-      <Radio value="turbo" label="极速模式" description="满载算力输出" />
+      <label className="flex items-start gap-2.5">
+        <Radio value="eco" />
+        <span className="flex flex-col gap-0.5">
+          <span className="text-[14px] leading-5 font-medium">节能模式</span>
+          <span className="text-[12px] text-glaze-n600">降低同步频率</span>
+        </span>
+      </label>
+      <label className="flex items-start gap-2.5">
+        <Radio value="balanced" />
+        <span className="flex flex-col gap-0.5">
+          <span className="text-[14px] leading-5 font-medium">均衡模式</span>
+          <span className="text-[12px] text-glaze-n600">性能与能耗平衡</span>
+        </span>
+      </label>
     </RadioGroup>
   )
 }`,
@@ -2114,8 +2460,21 @@ export function Example() {
   const [plan, setPlan] = React.useState('pro')
   return (
     <RadioGroup value={plan} onValueChange={(v) => setPlan(String(v))}>
-      <Radio card value="starter" label="入门版" description="3 个边缘节点" />
-      <Radio card value="pro" label="专业版" description="不限节点，自动异地备份" />
+      {[
+        { value: 'starter', label: '入门版', description: '3 个边缘节点' },
+        { value: 'pro', label: '专业版', description: '不限节点，自动异地备份' },
+      ].map((item) => (
+        <label
+          key={item.value}
+          className="flex items-start gap-2.5 rounded-inner bg-glaze-n25 px-4 py-3 has-data-checked:ring-2 has-data-checked:ring-glaze-periwinkle-500"
+        >
+          <Radio value={item.value} />
+          <span className="flex flex-col gap-0.5">
+            <span className="text-[14px] leading-5 font-medium">{item.label}</span>
+            <span className="text-[12px] text-glaze-n600">{item.description}</span>
+          </span>
+        </label>
+      ))}
     </RadioGroup>
   )
 }`,
@@ -2124,27 +2483,43 @@ export function Example() {
         id: 'with-fieldset',
         title: '分组标题',
         render: () => (
-          <Fieldset className="w-full max-w-sm">
-            <FieldsetLegend>更新通道</FieldsetLegend>
+          <FieldSet className="w-full max-w-sm">
+            <FieldLegend>更新通道</FieldLegend>
             <RadioGroup defaultValue="stable" name="channel">
-              <Radio value="stable" label="稳定版" description="只推送完成全量测试的版本" />
-              <Radio value="canary" label="测试版" description="最早用到新功能" />
+              {[
+                { value: 'stable', label: '稳定版', description: '只推送完成全量测试的版本' },
+                { value: 'canary', label: '测试版', description: '最早用到新功能' },
+              ].map((item) => (
+                <label key={item.value} className="flex cursor-pointer items-start gap-2.5 select-none">
+                  <Radio value={item.value} />
+                  <span className="flex flex-col gap-0.5">
+                    <span className="text-[14px] leading-5 font-medium text-glaze-n900">{item.label}</span>
+                    <span className="text-[12px] leading-4 text-glaze-n600">{item.description}</span>
+                  </span>
+                </label>
+              ))}
             </RadioGroup>
-          </Fieldset>
+          </FieldSet>
         ),
-        code: `import { Fieldset, FieldsetLegend } from '@/components/ui/fieldset'
+        code: `import { FieldLegend, FieldSet } from '@/components/ui/fieldset'
 import { Radio } from '@/components/ui/radio'
 import { RadioGroup } from '@/components/ui/radio-group'
 
 export function Example() {
   return (
-    <Fieldset>
-      <FieldsetLegend>更新通道</FieldsetLegend>
+    <FieldSet>
+      <FieldLegend>更新通道</FieldLegend>
       <RadioGroup defaultValue="stable" name="channel">
-        <Radio value="stable" label="稳定版" />
-        <Radio value="canary" label="测试版" />
+        <label className="flex items-center gap-2.5 text-[14px] font-medium">
+          <Radio value="stable" />
+          稳定版
+        </label>
+        <label className="flex items-center gap-2.5 text-[14px] font-medium">
+          <Radio value="canary" />
+          测试版
+        </label>
       </RadioGroup>
-    </Fieldset>
+    </FieldSet>
   )
 }`,
       },
@@ -2206,10 +2581,7 @@ export function Example() {
   const { theme, resolvedTheme, setTheme, toggleTheme } = useTheme()
   return (
     <div className="flex flex-col items-center gap-3">
-      <StatusPill
-        status="info"
-        label={\`偏好 \${theme} · 当前 \${resolvedTheme}\`}
-      />
+      <StatusPill status="info">{\`偏好 \${theme} · 当前 \${resolvedTheme}\`}</StatusPill>
       <div className="flex items-center gap-2">
         <Button size="sm" onClick={toggleTheme}>切换明暗</Button>
         <Button size="sm" variant="secondary" onClick={() => setTheme('system')}>
@@ -2349,15 +2721,27 @@ export function Example() {
     hero: {
       render: () => <SliderHeroDemo />,
       code: `import * as React from 'react'
-import { Slider } from '@/components/ui/slider'
+import { Slider, SliderControl, SliderLabel, SliderValue } from '@/components/ui/slider'
 
 export function Example() {
   const [val, setVal] = React.useState(68)
   const [range, setRange] = React.useState<[number, number]>([25, 78])
   return (
     <div className="flex flex-col gap-5">
-      <Slider value={val} onValueChange={(v) => setVal(Number(v))} label="亮度" unit="%" hue="periwinkle" />
-      <Slider value={range} onValueChange={(v) => Array.isArray(v) && setRange([v[0], v[1]])} label="告警阈值" unit="%" hue="aqua" />
+      <Slider value={val} onValueChange={(v) => setVal(Number(v))} hue="periwinkle">
+        <div className="flex items-center justify-between">
+          <SliderLabel>亮度</SliderLabel>
+          <SliderValue>{([value]) => \`\${value}%\`}</SliderValue>
+        </div>
+        <SliderControl />
+      </Slider>
+      <Slider value={range} onValueChange={(v) => Array.isArray(v) && setRange([v[0], v[1]])} hue="aqua">
+        <div className="flex items-center justify-between">
+          <SliderLabel>告警阈值</SliderLabel>
+          <SliderValue>{(values) => values.map((v) => \`\${v}%\`).join(' – ')}</SliderValue>
+        </div>
+        <SliderControl />
+      </Slider>
     </div>
   )
 }`,
@@ -2368,7 +2752,7 @@ export function Example() {
         title: '联动预览',
         render: () => <SliderInteractiveRadiusDemo />,
         code: `import * as React from 'react'
-import { Slider } from '@/components/ui/slider'
+import { Slider, SliderControl, SliderLabel, SliderValue } from '@/components/ui/slider'
 
 export function Example() {
   const [radius, setRadius] = React.useState(24)
@@ -2379,10 +2763,14 @@ export function Example() {
       min={4}
       max={36}
       step={2}
-      label="圆角"
-      unit="px"
       hue="sky"
-    />
+    >
+      <div className="flex items-center justify-between">
+        <SliderLabel>圆角</SliderLabel>
+        <SliderValue>{([value]) => \`\${value}px\`}</SliderValue>
+      </div>
+      <SliderControl />
+    </Slider>
   )
 }`,
       },
@@ -2391,20 +2779,95 @@ export function Example() {
         title: '颜色与禁用',
         render: () => (
           <div className="flex w-full max-w-sm flex-col gap-4">
-            <Slider defaultValue={82} label="音量" unit="%" hue="mint" />
-            <Slider defaultValue={54} label="对比度" showValue={false} hue="coral" />
-            <Slider defaultValue={40} label="配额上限" unit="%" hue="ink" disabled />
+            <Slider defaultValue={82} hue="mint">
+              <div className="flex items-center justify-between">
+                <SliderLabel>音量</SliderLabel>
+                <SliderValue>{([value]) => `${value}%`}</SliderValue>
+              </div>
+              <SliderControl />
+            </Slider>
+            <Slider defaultValue={54} hue="coral">
+              <SliderLabel>对比度</SliderLabel>
+              <SliderControl />
+            </Slider>
+            <Slider defaultValue={40} hue="ink" disabled>
+              <div className="flex items-center justify-between">
+                <SliderLabel>配额上限</SliderLabel>
+                <SliderValue>{([value]) => `${value}%`}</SliderValue>
+              </div>
+              <SliderControl />
+            </Slider>
           </div>
         ),
-        code: `import { Slider } from '@/components/ui/slider'
+        code: `import { Slider, SliderControl, SliderLabel, SliderValue } from '@/components/ui/slider'
 
 export function Example() {
   return (
     <div className="flex flex-col gap-4">
-      <Slider defaultValue={82} label="音量" unit="%" hue="mint" />
-      <Slider defaultValue={54} label="对比度" showValue={false} hue="coral" />
-      <Slider defaultValue={40} label="配额上限" unit="%" disabled />
+      <Slider defaultValue={82} hue="mint">
+        <div className="flex items-center justify-between">
+          <SliderLabel>音量</SliderLabel>
+          <SliderValue>{([value]) => \`\${value}%\`}</SliderValue>
+        </div>
+        <SliderControl />
+      </Slider>
+      <Slider defaultValue={54} hue="coral">
+        <SliderLabel>对比度</SliderLabel>
+        <SliderControl />
+      </Slider>
+      <Slider defaultValue={40} disabled>
+        <SliderLabel>配额上限</SliderLabel>
+        <SliderControl />
+      </Slider>
     </div>
+  )
+}`,
+      },
+      {
+        id: 'custom-parts',
+        title: '自定义轨道与拇指',
+        description: '给 SliderControl 传 children，各部件用 className 改样式。',
+        minHeight: 150,
+        render: () => (
+          <Slider defaultValue={[20, 65]} hue="mint" className="max-w-sm">
+            <div className="flex items-center justify-between">
+              <SliderLabel>价格区间</SliderLabel>
+              <SliderValue>{(values) => values.map((v) => `¥${v}`).join(' – ')}</SliderValue>
+            </div>
+            <SliderControl className="h-8">
+              <SliderTrack className="h-3">
+                <SliderIndicator />
+                <SliderThumb index={0} className="h-6 w-6 bg-glaze-n0 border-glaze-mint-500" />
+                <SliderThumb index={1} className="h-6 w-6 bg-glaze-n0 border-glaze-mint-500" />
+              </SliderTrack>
+            </SliderControl>
+          </Slider>
+        ),
+        code: `import {
+  Slider,
+  SliderControl,
+  SliderIndicator,
+  SliderLabel,
+  SliderThumb,
+  SliderTrack,
+  SliderValue,
+} from '@/components/ui/slider'
+
+export function Example() {
+  return (
+    <Slider defaultValue={[20, 65]} hue="mint">
+      <div className="flex items-center justify-between">
+        <SliderLabel>价格区间</SliderLabel>
+        <SliderValue>{(values) => values.map((v) => \`¥\${v}\`).join(' – ')}</SliderValue>
+      </div>
+      <SliderControl className="h-8">
+        <SliderTrack className="h-3">
+          <SliderIndicator />
+          <SliderThumb index={0} className="h-6 w-6 bg-glaze-n0 border-glaze-mint-500" />
+          <SliderThumb index={1} className="h-6 w-6 bg-glaze-n0 border-glaze-mint-500" />
+        </SliderTrack>
+      </SliderControl>
+    </Slider>
   )
 }`,
       },
@@ -2480,15 +2943,14 @@ export function Example() {
     hero: {
       render: () => <ToggleGroupHeroDemo />,
       code: `import { TextAlignCenter, TextAlignLeft, TextAlignRight } from '@phosphor-icons/react'
-import { Toggle } from '@/components/ui/toggle'
-import { ToggleGroup } from '@/components/ui/toggle-group'
+import { ToggleGroup, ToggleGroupItem } from '@/components/ui/toggle-group'
 
 export function Example() {
   return (
     <ToggleGroup defaultValue={['left']}>
-      <Toggle value="left" aria-label="左对齐"><TextAlignLeft size={16} /></Toggle>
-      <Toggle value="center" aria-label="居中"><TextAlignCenter size={16} /></Toggle>
-      <Toggle value="right" aria-label="右对齐"><TextAlignRight size={16} /></Toggle>
+      <ToggleGroupItem value="left" aria-label="左对齐"><TextAlignLeft size={16} /></ToggleGroupItem>
+      <ToggleGroupItem value="center" aria-label="居中"><TextAlignCenter size={16} /></ToggleGroupItem>
+      <ToggleGroupItem value="right" aria-label="右对齐"><TextAlignRight size={16} /></ToggleGroupItem>
     </ToggleGroup>
   )
 }`,
@@ -2501,16 +2963,15 @@ export function Example() {
         render: () => <ToggleGroupMultipleDemo />,
         code: `import * as React from 'react'
 import { TextB, TextItalic, TextUnderline } from '@phosphor-icons/react'
-import { Toggle } from '@/components/ui/toggle'
-import { ToggleGroup } from '@/components/ui/toggle-group'
+import { ToggleGroup, ToggleGroupItem } from '@/components/ui/toggle-group'
 
 export function Example() {
   const [styles, setStyles] = React.useState(['bold', 'underline'])
   return (
     <ToggleGroup multiple value={styles} onValueChange={setStyles}>
-      <Toggle value="bold"><TextB size={16} /></Toggle>
-      <Toggle value="italic"><TextItalic size={16} /></Toggle>
-      <Toggle value="underline"><TextUnderline size={16} /></Toggle>
+      <ToggleGroupItem value="bold" aria-label="加粗"><TextB size={16} /></ToggleGroupItem>
+      <ToggleGroupItem value="italic" aria-label="斜体"><TextItalic size={16} /></ToggleGroupItem>
+      <ToggleGroupItem value="underline" aria-label="下划线"><TextUnderline size={16} /></ToggleGroupItem>
     </ToggleGroup>
   )
 }`,
@@ -2521,24 +2982,23 @@ export function Example() {
         minHeight: 150,
         render: () => (
           <div className="flex flex-wrap items-center gap-4">
-            <ToggleGroup defaultValue={['7d']}>
-              <Toggle value="24h" size="sm">24 小时</Toggle>
-              <Toggle value="7d" size="sm">7 天</Toggle>
-              <Toggle value="30d" size="sm">30 天</Toggle>
-              <Toggle value="all" size="sm" disabled>全部</Toggle>
+            <ToggleGroup size="sm" defaultValue={['7d']}>
+              <ToggleGroupItem value="24h">24 小时</ToggleGroupItem>
+              <ToggleGroupItem value="7d">7 天</ToggleGroupItem>
+              <ToggleGroupItem value="30d">30 天</ToggleGroupItem>
+              <ToggleGroupItem value="all" disabled>全部</ToggleGroupItem>
             </ToggleGroup>
           </div>
         ),
-        code: `import { Toggle } from '@/components/ui/toggle'
-import { ToggleGroup } from '@/components/ui/toggle-group'
+        code: `import { ToggleGroup, ToggleGroupItem } from '@/components/ui/toggle-group'
 
 export function Example() {
   return (
-    <ToggleGroup defaultValue={['7d']}>
-      <Toggle value="24h" size="sm">24 小时</Toggle>
-      <Toggle value="7d" size="sm">7 天</Toggle>
-      <Toggle value="30d" size="sm">30 天</Toggle>
-      <Toggle value="all" size="sm" disabled>全部</Toggle>
+    <ToggleGroup size="sm" defaultValue={['7d']}>
+      <ToggleGroupItem value="24h">24 小时</ToggleGroupItem>
+      <ToggleGroupItem value="7d">7 天</ToggleGroupItem>
+      <ToggleGroupItem value="30d">30 天</ToggleGroupItem>
+      <ToggleGroupItem value="all" disabled>全部</ToggleGroupItem>
     </ToggleGroup>
   )
 }`,
@@ -2638,8 +3098,8 @@ export function Example() {
   fieldset: {
     hero: {
       render: () => (
-        <Fieldset className="w-full max-w-md">
-          <FieldsetLegend>通知设置</FieldsetLegend>
+        <FieldSet className="w-full max-w-md">
+          <FieldLegend>通知设置</FieldLegend>
           <label className="flex cursor-pointer items-center justify-between text-[14px]">
             <span>Webhook 告警</span>
             <Switch defaultChecked hue="sky" />
@@ -2648,15 +3108,15 @@ export function Example() {
             <span>邮件日报</span>
             <Switch hue="periwinkle" />
           </label>
-        </Fieldset>
+        </FieldSet>
       ),
-      code: `import { Fieldset, FieldsetLegend } from '@/components/ui/fieldset'
+      code: `import { FieldLegend, FieldSet } from '@/components/ui/fieldset'
 import { Switch } from '@/components/ui/switch'
 
 export function Example() {
   return (
-    <Fieldset>
-      <FieldsetLegend>通知设置</FieldsetLegend>
+    <FieldSet>
+      <FieldLegend>通知设置</FieldLegend>
       <label className="flex items-center justify-between">
         <span>Webhook 告警</span>
         <Switch defaultChecked hue="sky" />
@@ -2665,7 +3125,7 @@ export function Example() {
         <span>邮件日报</span>
         <Switch hue="periwinkle" />
       </label>
-    </Fieldset>
+    </FieldSet>
   )
 }`,
     },
@@ -2674,8 +3134,8 @@ export function Example() {
         id: 'multi-field-group',
         title: '字段分组',
         render: () => (
-          <Fieldset className="w-full max-w-md">
-            <FieldsetLegend>TLS 证书</FieldsetLegend>
+          <FieldSet className="w-full max-w-md">
+            <FieldLegend>TLS 证书</FieldLegend>
             <Field name="cn">
               <FieldLabel>主域名</FieldLabel>
               <Input surface="white" defaultValue="shop.example.com" />
@@ -2684,16 +3144,16 @@ export function Example() {
               <FieldLabel>续期提醒邮箱</FieldLabel>
               <Input surface="white" type="email" defaultValue="ops@example.com" />
             </Field>
-          </Fieldset>
+          </FieldSet>
         ),
         code: `import { Field, FieldLabel } from '@/components/ui/field'
-import { Fieldset, FieldsetLegend } from '@/components/ui/fieldset'
+import { FieldLegend, FieldSet } from '@/components/ui/fieldset'
 import { Input } from '@/components/ui/input'
 
 export function Example() {
   return (
-    <Fieldset>
-      <FieldsetLegend>TLS 证书</FieldsetLegend>
+    <FieldSet>
+      <FieldLegend>TLS 证书</FieldLegend>
       <Field name="cn">
         <FieldLabel>主域名</FieldLabel>
         <Input surface="white" defaultValue="shop.example.com" />
@@ -2702,7 +3162,7 @@ export function Example() {
         <FieldLabel>续期提醒邮箱</FieldLabel>
         <Input surface="white" type="email" defaultValue="ops@example.com" />
       </Field>
-    </Fieldset>
+    </FieldSet>
   )
 }`,
       },
@@ -2710,8 +3170,8 @@ export function Example() {
         id: 'disabled-fieldset',
         title: '整组禁用',
         render: () => (
-          <Fieldset disabled className="w-full max-w-md opacity-70">
-            <FieldsetLegend>企业版功能（未开通）</FieldsetLegend>
+          <FieldSet disabled className="w-full max-w-md opacity-70">
+            <FieldLegend>企业版功能（未开通）</FieldLegend>
             <Field name="ip">
               <FieldLabel>固定出口 IP</FieldLabel>
               <Input surface="white" defaultValue="103.24.18.9" />
@@ -2720,21 +3180,21 @@ export function Example() {
               <span>独享网关</span>
               <Switch defaultChecked hue="periwinkle" />
             </label>
-          </Fieldset>
+          </FieldSet>
         ),
         code: `import { Field, FieldLabel } from '@/components/ui/field'
-import { Fieldset, FieldsetLegend } from '@/components/ui/fieldset'
+import { FieldLegend, FieldSet } from '@/components/ui/fieldset'
 import { Input } from '@/components/ui/input'
 
 export function Example() {
   return (
-    <Fieldset disabled>
-      <FieldsetLegend>企业版功能（未开通）</FieldsetLegend>
+    <FieldSet disabled>
+      <FieldLegend>企业版功能（未开通）</FieldLegend>
       <Field name="ip">
         <FieldLabel>固定出口 IP</FieldLabel>
         <Input surface="white" defaultValue="103.24.18.9" />
       </Field>
-    </Fieldset>
+    </FieldSet>
   )
 }`,
       },
@@ -2812,7 +3272,7 @@ export function Example() {
   FormSubmit,
   useForm,
 } from '@/components/ui/form'
-import { Input } from '@/components/ui/input'
+import { InputGroup, InputGroupAddon, InputGroupInput, InputGroupText } from '@/components/ui/input'
 
 const RESERVED = new Set(['api', 'app', 'admin', 'www'])
 
@@ -2840,15 +3300,19 @@ export function Example() {
         {(field) => (
           <FormItem field={field}>
             <FormLabel required>子域名</FormLabel>
-            <FormControl>
-              <Input
-                name={field.name}
-                value={field.state.value}
-                onBlur={field.handleBlur}
-                onChange={(e) => field.handleChange(e.target.value)}
-                trailingElement={<span className="text-[12px] text-glaze-n500">.example.com</span>}
-              />
-            </FormControl>
+            <InputGroup>
+              <FormControl>
+                <InputGroupInput
+                  name={field.name}
+                  value={field.state.value}
+                  onBlur={field.handleBlur}
+                  onChange={(e) => field.handleChange(e.target.value)}
+                />
+              </FormControl>
+              <InputGroupAddon align="inline-end">
+                <InputGroupText>.example.com</InputGroupText>
+              </InputGroupAddon>
+            </InputGroup>
             <FormMessage validatingText="检查中..." />
           </FormItem>
         )}
@@ -3024,10 +3488,10 @@ export function Example() {
         title: '嵌套与联动',
         description: 'name 可以写嵌套路径（如 compute.preset）；listeners.onChange 用来同步其他字段。',
         render: () => <FormNestedListenersDemo />,
-        code: `import { Fieldset, FieldsetLegend } from '@/components/ui/fieldset'
-import { Form, FormItem, FormLabel, FormSubmit, useForm } from '@/components/ui/form'
+        code: `import { FieldLegend, FieldSet } from '@/components/ui/fieldset'
+import { Form, FormControl, FormItem, FormLabel, FormSubmit, useForm } from '@/components/ui/form'
 import { NumberField } from '@/components/ui/number-field'
-import { Select } from '@/components/ui/select'
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select'
 import { Switch } from '@/components/ui/switch'
 
 const PRESETS = {
@@ -3035,6 +3499,12 @@ const PRESETS = {
   pro: { replicas: 3, autoScale: true },
   enterprise: { replicas: 8, autoScale: true },
 }
+
+const TEMPLATES = [
+  { value: 'starter', label: '入门版 · 1 副本' },
+  { value: 'pro', label: '专业版 · 3 副本' },
+  { value: 'enterprise', label: '企业版 · 8 副本' },
+]
 
 export function Example() {
   const form = useForm({
@@ -3046,8 +3516,8 @@ export function Example() {
 
   return (
     <Form form={form}>
-      <Fieldset>
-        <FieldsetLegend>计算规格</FieldsetLegend>
+      <FieldSet>
+        <FieldLegend>计算规格</FieldLegend>
         <form.Field
           name="compute.preset"
           listeners={{
@@ -3063,15 +3533,23 @@ export function Example() {
             <FormItem field={field}>
               <FormLabel>规格模板</FormLabel>
               <Select
-                surface="white"
+                items={TEMPLATES}
                 value={field.state.value}
-                onValueChange={field.handleChange}
-                options={[
-                  { value: 'starter', label: '入门版 · 1 副本' },
-                  { value: 'pro', label: '专业版 · 3 副本' },
-                  { value: 'enterprise', label: '企业版 · 8 副本' },
-                ]}
-              />
+                onValueChange={(val) => val && field.handleChange(val)}
+              >
+                <FormControl>
+                  <SelectTrigger surface="white">
+                    <SelectValue />
+                  </SelectTrigger>
+                </FormControl>
+                <SelectContent>
+                  {TEMPLATES.map((item) => (
+                    <SelectItem key={item.value} value={item.value}>
+                      {item.label}
+                    </SelectItem>
+                  ))}
+                </SelectContent>
+              </Select>
             </FormItem>
           )}
         </form.Field>
@@ -3092,7 +3570,7 @@ export function Example() {
             <Switch checked={field.state.value} onCheckedChange={field.handleChange} />
           )}
         </form.Field>
-      </Fieldset>
+      </FieldSet>
       <FormSubmit>应用配置</FormSubmit>
     </Form>
   )
@@ -3144,8 +3622,14 @@ export function Example() {
             value={field.state.value}
             onValueChange={(v) => field.handleChange(v as 'webhook' | 'email')}
           >
-            <Radio card value="webhook" label="Webhook" />
-            <Radio card value="email" label="电子邮件" />
+            <label className="flex items-center gap-2.5 rounded-inner bg-glaze-n25 px-4 py-3 text-[14px] font-medium has-data-checked:ring-2 has-data-checked:ring-glaze-periwinkle-500">
+              <Radio value="webhook" />
+              Webhook
+            </label>
+            <label className="flex items-center gap-2.5 rounded-inner bg-glaze-n25 px-4 py-3 text-[14px] font-medium has-data-checked:ring-2 has-data-checked:ring-glaze-periwinkle-500">
+              <Radio value="email" />
+              电子邮件
+            </label>
           </RadioGroup>
         )}
       </form.Field>
@@ -3345,8 +3829,10 @@ import {
 } from '@/components/ui/form'
 import { HueTag } from '@/components/ui/hue-tag'
 import { Input } from '@/components/ui/input'
-import { Select } from '@/components/ui/select'
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select'
 import { Textarea } from '@/components/ui/textarea'
+
+const REGIONS = [{ value: 'cn-sh', label: '华东 · 上海' }]
 
 export function Example() {
   const form = useForm({
@@ -3385,10 +3871,23 @@ export function Example() {
           <FormItem field={field}>
             <FormLabel>部署区域</FormLabel>
             <Select
+              items={REGIONS}
               value={field.state.value}
-              onValueChange={(val) => field.handleChange(val)}
-              options={[{ value: 'cn-sh', label: '华东 · 上海' }]}
-            />
+              onValueChange={(val) => val && field.handleChange(val)}
+            >
+              <FormControl>
+                <SelectTrigger>
+                  <SelectValue />
+                </SelectTrigger>
+              </FormControl>
+              <SelectContent>
+                {REGIONS.map((item) => (
+                  <SelectItem key={item.value} value={item.value}>
+                    {item.label}
+                  </SelectItem>
+                ))}
+              </SelectContent>
+            </Select>
           </FormItem>
         )}
       </form.Field>
@@ -3410,11 +3909,13 @@ export function Example() {
       </form.Field>
       <form.Field name="tls">
         {(field) => (
-          <Checkbox
-            checked={field.state.value}
-            onCheckedChange={(checked) => field.handleChange(Boolean(checked))}
-            label="强制使用 HTTPS"
-          />
+          <label className="flex items-center gap-2.5 text-[14px] font-medium">
+            <Checkbox
+              checked={field.state.value}
+              onCheckedChange={(checked) => field.handleChange(Boolean(checked))}
+            />
+            强制使用 HTTPS
+          </label>
         )}
       </form.Field>
       <div className="flex items-center gap-2">

@@ -82,7 +82,7 @@ export function TransactionListCard({
                 aria-hidden="true"
                 className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full"
                 style={{
-                  backgroundColor: theme.dark ? 'rgba(255,255,255,0.12)' : palette[100],
+                  backgroundColor: theme.dark ? alpha(theme.ink, 12) : palette[100],
                   color: theme.dark ? theme.ink : palette[700],
                 }}
               >
@@ -127,7 +127,7 @@ export function TransactionListCard({
                   style={
                     {
                       '--tx-hover': theme.dark
-                        ? 'rgba(255,255,255,0.08)'
+                        ? alpha(theme.ink, 8)
                         : theme.id === 'white'
                           ? 'var(--glaze-n25)'
                           : alpha(theme.ink, 6),

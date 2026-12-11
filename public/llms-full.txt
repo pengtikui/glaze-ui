@@ -89,7 +89,7 @@ npx shadcn@latest add @glaze/page-mail-desk
 - Border radius scale:
   - `rounded-tile` (`28px`): `Tile`, `Dialog`, `Drawer`
   - `rounded-overlay` (`20px`): floating popups (`Menu`, `Select`, `Popover`, `Combobox`, `ContextMenu`, `Toast`)
-  - `rounded-inner` (`18px`): multiline & nested surfaces (`Textarea`, `Fieldset`, `Accordion`, `Collapsible`)
+  - `rounded-inner` (`18px`): multiline & nested surfaces (`Textarea`, `FieldSet`, `Accordion`, `Collapsible`)
   - `rounded-full`: ALL single-line controls (`Button`, `Input`, `Select`, `Combobox`, `Autocomplete`, `NumberField`, `Switch`, `Toggle`, `Tabs`, `SegmentedControl`, `Menubar`, `Toolbar`) at standard `44px` height (`h-11`), soft background `bg-glaze-n25`, borderless by default.
 
 ## Four-Layer Architecture
@@ -107,17 +107,24 @@ npx shadcn@latest add @glaze/page-mail-desk
 ## Dark Mode (class-driven, CSS variables only)
 - Toggle `.dark` on `<html>`. Inline `THEME_INIT_SCRIPT` from `@/lib/theme` in `<head>` to avoid a flash; read/write the preference (`light | dark | system`, localStorage key `glaze-theme`) with `useTheme()` or drop in `<ThemeToggle />` (`@glaze/theme-toggle`, variants `icon` / `segmented`).
 - **Mirrored scales**: neutral `n0` is always the tile surface and `n900` always body text. Hue steps `50/100/300` become deep low-chroma tints in dark, `700/900` become light text, `500` stays. So `bg-glaze-<hue>-100` + `text-glaze-<hue>-700|900` works in both themes.
-- **Inverse fills**: primary buttons, tooltips, checked states use `bg-glaze-inverse text-glaze-on-inverse` (hover `bg-glaze-inverse-hover`). Text on a solid `bg-glaze-<hue>-700|900` fill is `text-glaze-on-inverse`, not `text-white`.
+- **Inverse fills**: primary buttons, tooltips, checked states use `bg-glaze-inverse text-glaze-on-inverse` (hover `bg-glaze-inverse-hover`). Text on a solid `bg-glaze-<hue>-700|900` fill is `text-glaze-on-inverse`, not `text-white`. Text and knobs on a saturated `500` fill (switch thumb, active chip) use `text-glaze-on-accent` / `bg-glaze-on-accent`, white in both themes.
+- **Shadows**: `shadow-glaze-subtle` for small controls and raised pills, `shadow-glaze-knob` for slider / switch thumbs, `shadow-glaze-overlay` / `shadow-glaze-modal` for floating layers. Never `shadow-[…rgba(…)]`.
 - **Tracks & pills**: `bg-glaze-track` for tracks, `bg-glaze-raised` for the active pill / thumb sitting on a soft track, `bg-glaze-scrim` for modal backdrops.
-- **Always-dark surfaces** (deep tiles, code blocks, dark bubbles) add the `glaze-on-dark` class so nested scales resolve to their light values; backgrounds are `bg-glaze-ink`, `bg-glaze-sky-dark`, `bg-glaze-lilac-dark`, `bg-glaze-aqua-dark`.
+- **Always-dark surfaces** (deep tiles, code blocks, dark bubbles) add the `glaze-on-dark` class so nested scales resolve to their light values; backgrounds are `bg-glaze-ink`, `bg-glaze-sky-dark`, `bg-glaze-lilac-dark`, `bg-glaze-aqua-dark`. White text and tints inside them are `text-glaze-n0` / `bg-glaze-n0/15` (or `theme.ink` / `alpha(theme.ink, 15)` in a deep tile), never `text-white` / `rgba(255,255,255,…)`.
 - **Glass on pastel tiles**: use `glass(0.6)` from `@/lib/tokens` or the `glaze-glass-60` utility instead of `bg-white/60`. Per-tile foregrounds come from `theme.ink` / `theme.onInk`; detect the white tile with `theme.id === 'white'`; build translucent colors with `alpha(color, 25)`.
 - **Overlays** (`.glaze-popup`, Dialog, Drawer, Toast, `.glaze-elevated`) automatically use a one-step-lifted neutral scale in dark. Add `.light` / `.dark` to any container to pin a sub-tree to one theme.
 
 ## Base UI v1.9 Conventions (DO NOT USE RADIX PATTERNS)
-- **NEVER** pass `asChild` (that is Radix UI). Base UI uses the `render` prop (e.g., `<BaseDialog.Trigger render={<Button>Open</Button>} />`) or Glaze's explicit `trigger={<Button>Open</Button>}` prop.
+- **NEVER** pass `asChild` (that is Radix UI). Base UI uses the `render` prop (e.g., `<DialogTrigger render={<Button>Open</Button>} />`).
 - Import directly from single component files: `@/components/ui/button`, `@/components/cards/status-card`, `@/components/blocks/auth-login-block`, `@/lib/tokens`, `@/lib/motion`.
 - Utility class merger is `import { cn } from 'cn'` (`shadcn-ui/cn`).
 - Icons: controls, list rows and inline status use `@phosphor-icons/react` (14–20px; put them in `<ItemIcon>` when they need a tinted box). Card hero icons, app entries, empty and result states use `kubai-icons-react/duotone` inside `<FeatureIcon>` (24px and up). Only the duotone Kubai style belongs to Glaze.
+
+## Customizing Components (shadcn-style)
+- Every rendered part accepts `className` (merged last with `cn`, so it wins) and forwards the rest of its HTML / Base UI props. Do not look for style props like `maxWidth`, `width` or `xxxClassName`; they do not exist.
+- Composite components are composition-only, with shadcn names: the root keeps the plain name (`Drawer`, `Select`, `Tooltip`) and parts are `DrawerTrigger`, `DrawerContent`, `DrawerHeader`, `DrawerTitle`, `DrawerFooter`, `SelectTrigger`, `SelectItem`… There are no `title` / `footer` / `items` / `options` shortcut props. Glaze-only components (charts, AI, topology, `SegmentedControl`, `StatusPill`) take data props and also export composable parts.
+- Every part carries `data-slot="<component>-<part>"`; style descendants from a parent with `[&_[data-slot=drawer-footer]]:justify-between`.
+- Root state props (`open`, `defaultOpen`, `onOpenChange`, `value`, `onValueChange`, `disabled`…) pass straight through to Base UI.
 
 ## 4-Column Dense Bento Grid
 - Use `<Grid>` (`.glaze-grid`: 4 cols desktop, 2 cols tablet, 1 col mobile, 16px gap, `grid-auto-flow: row dense`).
@@ -375,9 +382,6 @@ Cards are specialized Bento components on the same dimension as UI components. I
 - Import: `import { Grid } from '@/components/ui/grid'`
 - Registry Deps: @glaze/style
 
-**Grid Props:**
-- `forceCols: 4 | 2 | 1` — Force preview column count (used by responsive grid demos)
-
 ## Tile (卡片) — `@glaze/tile`
 
 所有卡片的容器：14 种底色、5 种尺寸，无描边无阴影。
@@ -386,11 +390,10 @@ Cards are specialized Bento components on the same dimension as UI components. I
 - Registry Deps: @glaze/style, @glaze/tokens
 
 **Tile Props:**
-- `tone: TileTone` = 'white'
-- `size: TileSize` = 's'
-- `interactive: boolean` = false
-- `padding: 'default' | 'compact' | 'none'` = 'default'
-- `href: string`
+- `tone: TileTone` = 'white' — 底色
+- `size: TileSize` = 's' — 栅格尺寸：s 1×1、w 2×1、t 1×2、l 2×2、f 通栏
+- `interactive: boolean` = false — 悬停时轻微上浮
+- `href: string` — 点击后在新标签页打开的链接
 
 **Data Attributes:** `data-tone` (当前卡片色调（white | sky | mint | ... | ink）), `data-size` (当前卡片栅格尺寸（s | w | t | l | f）)
 
@@ -399,13 +402,14 @@ Cards are specialized Bento components on the same dimension as UI components. I
 正常、注意、异常、信息、停用 5 种状态的胶囊标签。
 - Install: `npx shadcn@latest add @glaze/status-pill`
 - Import: `import { StatusPill } from '@/components/ui/status-pill'`
-- Registry Deps: @glaze/tokens
+- Registry Deps: @glaze/style, @glaze/tokens
 
 **StatusPill Props:**
 - `status: Status` (required)
-- `label: string`
-- `showDot: boolean` = true
+- `showDot: boolean` = true — 文字前的圆点
 - `size: 'sm' | 'md'` = 'md'
+
+**Data Attributes:** `data-status` (当前状态（normal | warning | error | info | disabled）)
 
 ## HueTag (彩色标签) — `@glaze/hue-tag`
 
@@ -416,8 +420,10 @@ Cards are specialized Bento components on the same dimension as UI components. I
 
 **HueTag Props:**
 - `hue: Hue` = 'periwinkle'
-- `tone: 'soft' | 'solid' | 'neutral'` = 'soft'
+- `tone: 'soft' | 'solid' | 'neutral'` = 'soft' — soft 浅底深字、solid 实色底白字、neutral 灰底
 - `size: 'xs' | 'sm' | 'md'` = 'md'
+
+**Data Attributes:** `data-hue` (当前颜色), `data-tone` (当前样式（soft | solid | neutral）)
 
 ## StatusDot (状态点) — `@glaze/status-dot`
 
@@ -428,10 +434,10 @@ Cards are specialized Bento components on the same dimension as UI components. I
 
 **StatusDot Props:**
 - `status: Status` = 'normal'
-- `color: string`
-- `mode: 'static' | 'ripple' | 'blink'`
-- `animated: boolean` = false
-- `size: number | 'sm' | 'md' | 'lg'` = 8
+- `mode: 'static' | 'ripple' | 'blink'` = 'static' — 动效：static 静止、ripple 向外扩散、blink 闪烁
+- `size: 'sm' | 'md' | 'lg'` — 直径：sm 7px、md 9px、lg 12px；不传为 8px
+
+**Data Attributes:** `data-status` (当前状态（normal | warning | error | info | disabled）)
 
 ## CountBadge (数字角标) — `@glaze/count-badge`
 
@@ -442,7 +448,7 @@ Cards are specialized Bento components on the same dimension as UI components. I
 
 **CountBadge Props:**
 - `count: number | string` (required)
-- `hue: Hue | 'ink' | 'neutral'` = 'coral'
+- `hue: Hue | 'ink' | 'neutral'` = 'coral' — 颜色；ink 为反色，neutral 为灰底
 
 ## ItemIcon (小图标) — `@glaze/item-icon`
 
@@ -454,7 +460,6 @@ Cards are specialized Bento components on the same dimension as UI components. I
 **ItemIcon Props:**
 - `hue: Hue | 'neutral'` = 'sky' — 颜色；放在深色卡片上时自动改为半透明白底
 - `size: 'sm' | 'md'` = 'md' — 尺寸：sm 32px、md 40px（底托边长）
-- `radius: 'icon' | 'control' | 'full'` = 'control' — 圆角：icon 10px、control 14px、full 圆形
 - `onTone: TileTone` — 所在卡片底色；默认读取外层 <Tile> 的 tone
 
 **Data Attributes:** `data-item-icon` (标识 ItemIcon 根容器)
@@ -492,25 +497,24 @@ Cards are specialized Bento components on the same dimension as UI components. I
 - Registry Deps: @glaze/motion, @glaze/style
 
 **Textarea Props:**
-- `surface: 'soft' | 'white'` = 'soft'
+- `surface: 'soft' | 'white'` = 'soft' — 底色：soft 放在白卡上，white 放在页面背景上
 
 ## SegmentedControl (分段选择) — `@glaze/segmented-control`
 
 在几个选项里选一个的胶囊形切换器。
 - Install: `npx shadcn@latest add @glaze/segmented-control`
-- Import: `import { SegmentedControl } from '@/components/ui/segmented-control'`
+- Import: `import { SegmentedControl, SegmentedControlItem, SegmentedControlBadge } from '@/components/ui/segmented-control'`
 - Base UI: `@base-ui/react/tabs` (https://base-ui.com/react/components/tabs)
 - Registry Deps: @glaze/style
 
 **SegmentedControl Props:**
-- `options: SegmentedOption<T>[]` (required)
-- `value: T` (required)
-- `onValueChange: (val: T) => void` (required)
+- `options: SegmentedOption<T>[]` — 选项数据；也可以直接把 SegmentedControlItem 写成 children
+- `value: T`
+- `defaultValue: T`
+- `onValueChange: (value: T) => void`
 - `size: 'sm' | 'md'` = 'md'
-- `dark: boolean` = false
-- `ariaLabel: string`
-- `listClassName: string`
-- `className: string`
+- `dark: boolean` = false — 放在深色背景上
+- `className: string` — 加在胶囊轨道上，可改宽度、底色、圆角
 
 **Data Attributes:** `data-active` (当前选中的分段项), `data-disabled` (禁用状态的分段项)
 
@@ -525,44 +529,53 @@ Cards are specialized Bento components on the same dimension as UI components. I
 **Button Props:**
 - `variant: ButtonVariant` = 'primary'
 - `size: ButtonSize` = 'md'
-- `hue: Hue` = 'periwinkle'
-- `pressScale: boolean` = true — Enable scale(0.97) tactile press feedback. Automatically disabled when used as a popup trigger.
+- `hue: Hue` = 'periwinkle' — `soft` 样式的颜色
+- `pressScale: boolean` = true — 按下时缩小到 0.97；作为浮层触发器时自动关闭
 - `className: string`
-- `style: React.CSSProperties`
 
-**Data Attributes:** `data-disabled` (按钮处于禁用态时添加), `data-popup-open` (当按钮作为浮层触发器且浮层打开时添加)
+**Data Attributes:** `data-variant` (当前样式), `data-size` (当前尺寸（sm | md | lg | icon）), `data-disabled` (按钮处于禁用态时添加), `data-popup-open` (当按钮作为浮层触发器且浮层打开时添加)
 
 ## Input (输入框) — `@glaze/input`
 
 单行输入框，可带前后图标。
 - Install: `npx shadcn@latest add @glaze/input`
-- Import: `import { Input } from '@/components/ui/input'`
+- Import: `import { Input, InputGroup, InputGroupAddon, InputGroupInput, InputGroupText, InputGroupButton } from '@/components/ui/input'`
 - Base UI: `@base-ui/react/input` (https://base-ui.com/react/components/input)
 - Registry Deps: @glaze/motion, @glaze/style
 
 **Input Props:**
-- `leadingIcon: React.ReactNode`
-- `trailingElement: React.ReactNode`
-- `surface: 'soft' | 'white'` = 'soft'
-- `inputSize: 'sm' | 'md'` = 'md'
+- `surface: InputSurface` = 'soft' — 底色：soft 放在白卡上，white 放在页面背景上
+- `size: InputSize` = 'md' — 高度：sm 36px，md 44px
 - `className: string`
-- `wrapperClassName: string`
 
-**Data Attributes:** `data-disabled` (输入框禁用态), `data-focused` (获得焦点时添加), `data-invalid` (在 Field 校验失败时添加)
+**InputGroup Props:**
+- `surface: InputSurface` = 'soft' — 底色：soft 放在白卡上，white 放在页面背景上
+- `size: InputSize` = 'md' — 高度：sm 36px，md 44px
+
+**InputGroupAddon Props:**
+- `align: 'inline-start' | 'inline-end'` = 'inline-start' — 放在输入框前面还是后面
+
+**InputGroupInput Props:**
+- `className: string`
+
+**Data Attributes:** `data-disabled` (输入框禁用态), `data-focused` (获得焦点时添加), `data-invalid` (在 Field 校验失败时添加), `data-align` (InputGroupAddon 的位置（inline-start | inline-end）)
 
 ## NumberField (数字输入框) — `@glaze/number-field`
 
 带加减按钮的数字输入框，可设范围和单位。
 - Install: `npx shadcn@latest add @glaze/number-field`
-- Import: `import { NumberField } from '@/components/ui/number-field'`
+- Import: `import { NumberField, NumberFieldRoot, NumberFieldScrubArea, NumberFieldLabel, NumberFieldGroup, NumberFieldInput, NumberFieldUnit, NumberFieldDecrement, NumberFieldIncrement } from '@/components/ui/number-field'`
 - Base UI: `@base-ui/react/number-field` (https://base-ui.com/react/components/number-field)
 - Registry Deps: @glaze/motion, @glaze/style
 
 **NumberField Props:**
-- `label: string`
-- `unit: string`
-- `surface: 'soft' | 'white'` = 'soft'
-- `className: string`
+- `label: React.ReactNode` — 输入框上方的标签，按住左右拖动可调数值
+- `unit: React.ReactNode` — 数值后面的单位
+- `surface: 'soft' | 'white'` = 'soft' — 底色：soft 放在白卡上，white 放在页面背景上
+- `className: string` — 加在加减按钮所在的胶囊上
+
+**NumberFieldGroup Props:**
+- `surface: 'soft' | 'white'` = 'soft' — 底色：soft 放在白卡上，white 放在页面背景上
 
 **Data Attributes:** `data-disabled` (禁用态), `data-scrubbing` (正在通过指针拖动调节数值)
 
@@ -570,15 +583,12 @@ Cards are specialized Bento components on the same dimension as UI components. I
 
 分格的验证码输入框，支持粘贴。
 - Install: `npx shadcn@latest add @glaze/otp-field`
-- Import: `import { OTPField } from '@/components/ui/otp-field'`
+- Import: `import { OTPField, OTPFieldInput, OTPFieldSeparator } from '@/components/ui/otp-field'`
 - Base UI: `@base-ui/react/otp-field` (https://base-ui.com/react/components/otp-field)
 - Registry Deps: @glaze/style
 
 **OTPField Props:**
-- `length: number` = 6
-- `separatorAt: number` = 3
-- `surface: 'soft' | 'white'` = 'soft'
-- `className: string`
+- `surface: 'soft' | 'white'` = 'soft' — 格子底色：soft 放在白卡上，white 放在页面背景上
 
 **Data Attributes:** `data-filled` (该槽位已输入字符), `data-focused` (该槽位处于聚焦激活态)
 
@@ -586,14 +596,9 @@ Cards are specialized Bento components on the same dimension as UI components. I
 
 复选框，支持半选状态。
 - Install: `npx shadcn@latest add @glaze/checkbox`
-- Import: `import { Checkbox } from '@/components/ui/checkbox'`
+- Import: `import { Checkbox, CheckboxIndicator } from '@/components/ui/checkbox'`
 - Base UI: `@base-ui/react/checkbox` (https://base-ui.com/react/components/checkbox)
 - Registry Deps: @glaze/style
-
-**Checkbox Props:**
-- `label: React.ReactNode`
-- `description: string`
-- `className: string`
 
 **Data Attributes:** `data-checked` (已选中状态), `data-unchecked` (未选中状态), `data-indeterminate` (半选状态), `data-disabled` (禁用状态)
 
@@ -610,15 +615,9 @@ Cards are specialized Bento components on the same dimension as UI components. I
 
 单选项，和 RadioGroup 一起用。
 - Install: `npx shadcn@latest add @glaze/radio`
-- Import: `import { Radio } from '@/components/ui/radio'`
+- Import: `import { Radio, RadioIndicator } from '@/components/ui/radio'`
 - Base UI: `@base-ui/react/radio` (https://base-ui.com/react/components/radio)
 - Registry Deps: @glaze/style
-
-**Radio Props:**
-- `label: React.ReactNode`
-- `description: string`
-- `card: boolean` = false
-- `className: string`
 
 **Data Attributes:** `data-checked` (选中状态), `data-unchecked` (未选中状态), `data-disabled` (禁用状态)
 
@@ -639,23 +638,22 @@ Cards are specialized Bento components on the same dimension as UI components. I
 - Registry Deps: @glaze/motion, @glaze/style, @glaze/theme
 
 **ThemeToggle Props:**
-- `variant: 'icon' | 'segmented'` = 'icon' — `icon`: one-tap light ⇄ dark button. `segmented`: light / dark / system pill group.
+- `variant: 'icon' | 'segmented'` = 'icon' — icon 单个按钮在浅色、深色间切换；segmented 浅色、深色、跟随系统三选一
 - `size: 'sm' | 'md'` = 'md'
-- `showLabels: boolean` = false — Show text labels next to the icons in the `segmented` variant.
-- `onThemeChange: (theme: ThemePreference) => void` — Called after the preference changes.
+- `showLabels: boolean` = false — segmented 样式下在图标旁显示文字
+- `onThemeChange: (theme: ThemePreference) => void` — 切换后的回调
 
 ## Switch (开关) — `@glaze/switch`
 
 开关，可换颜色。
 - Install: `npx shadcn@latest add @glaze/switch`
-- Import: `import { Switch } from '@/components/ui/switch'`
+- Import: `import { Switch, SwitchThumb } from '@/components/ui/switch'`
 - Base UI: `@base-ui/react/switch` (https://base-ui.com/react/components/switch)
 - Registry Deps: @glaze/style, @glaze/tokens
 
 **Switch Props:**
-- `hue: Hue | 'ink'` = 'mint'
+- `hue: Hue | 'ink'` = 'mint' — 开启时的底色
 - `size: 'sm' | 'md'` = 'md'
-- `className: string`
 
 **Data Attributes:** `data-checked` (开启状态), `data-unchecked` (关闭状态), `data-disabled` (禁用状态)
 
@@ -663,16 +661,12 @@ Cards are specialized Bento components on the same dimension as UI components. I
 
 单值或区间滑块。
 - Install: `npx shadcn@latest add @glaze/slider`
-- Import: `import { Slider } from '@/components/ui/slider'`
+- Import: `import { Slider, SliderLabel, SliderValue, SliderControl, SliderTrack, SliderIndicator, SliderThumb } from '@/components/ui/slider'`
 - Base UI: `@base-ui/react/slider` (https://base-ui.com/react/components/slider)
 - Registry Deps: @glaze/style, @glaze/tokens
 
 **Slider Props:**
-- `hue: Hue | 'ink'` = 'periwinkle'
-- `label: string`
-- `showValue: boolean` = true
-- `unit: string` = ''
-- `className: string`
+- `hue: Hue | 'ink'` = 'periwinkle' — 已选区段的颜色
 
 **Data Attributes:** `data-dragging` (正在拖拽滑块), `data-disabled` (禁用状态)
 
@@ -686,8 +680,7 @@ Cards are specialized Bento components on the same dimension as UI components. I
 
 **Toggle Props:**
 - `size: 'sm' | 'md'` = 'md'
-- `pressScale: boolean` = true
-- `className: string`
+- `pressScale: boolean` = true — 按下时轻微缩小
 
 **Data Attributes:** `data-pressed` (按钮处于激活按下态), `data-disabled` (禁用状态)
 
@@ -695,9 +688,12 @@ Cards are specialized Bento components on the same dimension as UI components. I
 
 一组切换按钮，单选或多选。
 - Install: `npx shadcn@latest add @glaze/toggle-group`
-- Import: `import { ToggleGroup } from '@/components/ui/toggle-group'`
+- Import: `import { ToggleGroup, ToggleGroupItem } from '@/components/ui/toggle-group'`
 - Base UI: `@base-ui/react/toggle-group` (https://base-ui.com/react/components/toggle-group)
-- Registry Deps: @glaze/style
+- Registry Deps: @glaze/style, @glaze/toggle
+
+**ToggleGroup Props:**
+- `size: 'sm' | 'md'` — 组内按钮的默认尺寸
 
 **Data Attributes:** `data-multiple` (允许同时选中多项)
 
@@ -705,17 +701,20 @@ Cards are specialized Bento components on the same dimension as UI components. I
 
 把标签、输入框、说明和错误提示组合在一起。
 - Install: `npx shadcn@latest add @glaze/field`
-- Import: `import { Field, FieldLabel, FieldDescription, FieldError, FieldControl } from '@/components/ui/field'`
+- Import: `import { Field, FieldLabel, FieldDescription, FieldError, FieldControl, FieldGroup, FieldContent, FieldSeparator } from '@/components/ui/field'`
 - Base UI: `@base-ui/react/field` (https://base-ui.com/react/components/field)
 - Registry Deps: @glaze/style
 
+**Field Props:**
+- `orientation: 'vertical' | 'horizontal'` = 'vertical' — 排布：vertical 标签在上，horizontal 标签与控件同行（复选框、开关）
+
 **Data Attributes:** `data-invalid` (字段校验未通过), `data-valid` (字段校验通过), `data-dirty` (字段值已变更), `data-touched` (字段已失焦触碰)
 
-## Fieldset (表单分组) — `@glaze/fieldset`
+## FieldSet (表单分组) — `@glaze/fieldset`
 
 带标题的一组表单字段。
 - Install: `npx shadcn@latest add @glaze/fieldset`
-- Import: `import { Fieldset, FieldsetLegend } from '@/components/ui/fieldset'`
+- Import: `import { FieldSet, FieldLegend } from '@/components/ui/fieldset'`
 - Base UI: `@base-ui/react/fieldset` (https://base-ui.com/react/components/fieldset)
 - Registry Deps: @glaze/style
 
@@ -792,20 +791,16 @@ Cards are specialized Bento components on the same dimension as UI components. I
 
 下拉选择框，支持分组。
 - Install: `npx shadcn@latest add @glaze/select`
-- Import: `import { Select } from '@/components/ui/select'`
+- Import: `import { Select, SelectTrigger, SelectValue, SelectContent, SelectItem, SelectGroup, SelectLabel, SelectSeparator } from '@/components/ui/select'`
 - Base UI: `@base-ui/react/select` (https://base-ui.com/react/components/select)
 - Registry Deps: @glaze/motion, @glaze/style
 
-**Select Props:**
-- `options: SelectOption[]` (required)
-- `value: string`
-- `defaultValue: string`
-- `onValueChange: (value: string) => void`
-- `placeholder: string` = '请选择'
-- `disabled: boolean` = false
-- `size: 'sm' | 'md'` = 'md'
-- `surface: 'soft' | 'white'` = 'soft'
-- `className: string`
+**SelectTrigger Props:**
+- `size: 'sm' | 'md'` = 'md' — 高度：sm 36px，md 44px
+- `surface: 'soft' | 'white'` = 'soft' — 底色：soft 放在白卡上，white 放在页面背景上
+
+**SelectItem Props:**
+- `description: React.ReactNode` — 选项文字下方的一行补充信息
 
 **Data Attributes:** `data-popup-open` (下拉列表处于展开状态), `data-highlighted` (当前键盘/悬停高亮选项), `data-selected` (当前已选中选项), `data-starting-style` (浮层进场初始帧), `data-ending-style` (浮层退场结束帧)
 
@@ -813,26 +808,23 @@ Cards are specialized Bento components on the same dimension as UI components. I
 
 可以输入搜索的下拉选择，支持多选。
 - Install: `npx shadcn@latest add @glaze/combobox`
-- Import: `import { Combobox, MultiCombobox } from '@/components/ui/combobox'`
+- Import: `import { Combobox, ComboboxInput, ComboboxTrigger, ComboboxClear, ComboboxContent, ComboboxList, ComboboxEmpty, ComboboxItem, ComboboxGroup, ComboboxLabel, ComboboxSeparator, ComboboxCollection, ComboboxValue, ComboboxChips, ComboboxChip, ComboboxChipsInput, useComboboxAnchor } from '@/components/ui/combobox'`
 - Base UI: `@base-ui/react/combobox` (https://base-ui.com/react/components/combobox)
-- Registry Deps: @glaze/motion, @glaze/style
+- Registry Deps: @glaze/input, @glaze/motion, @glaze/style
 
-**Combobox Props:**
-- `items: ComboboxOption[]` (required)
-- `value: ComboboxOption | null`
-- `onValueChange: (val: ComboboxOption | null) => void`
-- `placeholder: string` = '搜索…'
-- `emptyText: string` = '没有匹配的结果'
-- `surface: 'soft' | 'white'` = 'soft'
-- `className: string`
+**ComboboxInput Props:**
+- `className: string` — 加在输入框外壳上
+- `surface: InputSurface` = 'soft' — 底色：soft 放在白卡上，white 放在页面背景上
+- `size: InputSize` = 'md' — 高度：sm 36px，md 44px
+- `showIcon: boolean` = true — 左侧的搜索图标
+- `showTrigger: boolean` = true — 右侧的展开按钮
+- `showClear: boolean` = true — 有值时右侧的清空按钮
 
-**MultiCombobox Props:**
-- `items: ComboboxOption[]` (required)
-- `value: ComboboxOption[]` (required)
-- `onValueChange: (val: ComboboxOption[]) => void` (required)
-- `placeholder: string` = '添加标签…'
-- `surface: 'soft' | 'white'` = 'soft'
-- `className: string`
+**ComboboxChips Props:**
+- `surface: InputSurface` = 'soft' — 底色：soft 放在白卡上，white 放在页面背景上
+
+**ComboboxChip Props:**
+- `showRemove: boolean` = true — 标签右侧的移除按钮
 
 **Data Attributes:** `data-popup-open` (选项面板展开态), `data-highlighted` (高亮选项), `data-selected` (已选选项)
 
@@ -840,17 +832,16 @@ Cards are specialized Bento components on the same dimension as UI components. I
 
 输入时给出建议的输入框。
 - Install: `npx shadcn@latest add @glaze/autocomplete`
-- Import: `import { Autocomplete } from '@/components/ui/autocomplete'`
+- Import: `import { Autocomplete, AutocompleteInput, AutocompleteClear, AutocompleteContent, AutocompleteList, AutocompleteEmpty, AutocompleteItem, AutocompleteGroup, AutocompleteLabel, AutocompleteSeparator, AutocompleteCollection } from '@/components/ui/autocomplete'`
 - Base UI: `@base-ui/react/autocomplete` (https://base-ui.com/react/components/autocomplete)
-- Registry Deps: @glaze/motion, @glaze/style
+- Registry Deps: @glaze/input, @glaze/motion, @glaze/style
 
-**Autocomplete Props:**
-- `items: string[]` (required)
-- `value: string`
-- `onValueChange: (val: string) => void`
-- `placeholder: string` = '输入关键字…'
-- `surface: 'soft' | 'white'` = 'soft'
-- `className: string`
+**AutocompleteInput Props:**
+- `className: string` — 加在输入框外壳上
+- `surface: InputSurface` = 'soft' — 底色：soft 放在白卡上，white 放在页面背景上
+- `size: InputSize` = 'md' — 高度：sm 36px，md 44px
+- `showIcon: boolean` = true — 左侧的搜索图标
+- `showClear: boolean` = false — 有内容时右侧的清空按钮
 
 **Data Attributes:** `data-popup-open` (建议列表展开态), `data-highlighted` (高亮建议项)
 
@@ -862,22 +853,14 @@ Cards are specialized Bento components on the same dimension as UI components. I
 - Registry Deps: @glaze/motion, @glaze/style
 
 **Command Props:**
-- `surface: 'white' | 'soft'` = 'white' — Surface appearance for inline usage on canvas or inside cards
+- `surface: 'white' | 'soft'` = 'white' — 底色：white 放在页面背景上，soft 放在白卡里
 
 **CommandDialog Props:**
-- `open: boolean`
-- `onOpenChange: (open: boolean) => void`
-- `title: string` = '命令面板' — Accessible title (visually hidden for screen readers)
-- `description: string` = '搜索命令、页面或操作' — Accessible description (visually hidden for screen readers)
-- `maxWidth: string` = '600px'
-- `showCloseButton: boolean` = true
-- `commandProps: Omit<CommandProps, 'children'>`
-- `className: string`
-- `children: React.ReactNode` (required)
-
-**CommandInput Props:**
-- `leadingIcon: React.ReactNode`
-- `wrapperClassName: string`
+- `title: string` = '命令面板' — 读屏用的标题，不显示
+- `description: string` = '搜索命令、页面或操作' — 读屏用的说明，不显示
+- `showCloseButton: boolean` = true — 右上角的关闭按钮
+- `className: string` — 加在弹窗面板上，可改宽度、圆角、底色
+- `children: React.ReactNode`
 
 **Data Attributes:** `data-selected` (当前键盘或鼠标高亮选中的命令项（cmdk）), `data-disabled` (不可触发的禁用命令项), `data-open` (CommandDialog 模态面板处于打开态)
 
@@ -885,30 +868,22 @@ Cards are specialized Bento components on the same dimension as UI components. I
 
 点击按钮弹出的菜单。
 - Install: `npx shadcn@latest add @glaze/menu`
-- Import: `import { Menu } from '@/components/ui/menu'`
+- Import: `import { Menu, MenuTrigger, MenuPortal, MenuContent, MenuItem, MenuLinkItem, MenuCheckboxItem, MenuRadioGroup, MenuRadioItem, MenuGroup, MenuLabel, MenuSeparator, MenuShortcut, MenuSub, MenuSubTrigger, MenuSubContent } from '@/components/ui/menu'`
 - Base UI: `@base-ui/react/menu` (https://base-ui.com/react/components/menu)
 - Registry Deps: @glaze/motion, @glaze/style
 
-**Menu Props:**
-- `trigger: React.ReactElement` (required)
-- `items: MenuItemConfig[]` (required)
-- `align: 'start' | 'center' | 'end'` = 'end'
-- `side: 'top' | 'bottom' | 'left' | 'right'` = 'bottom'
+**MenuItem Props:**
+- `variant: 'default' | 'danger'` = 'default' — `danger` 用于删除等危险操作
 
-**Data Attributes:** `data-popup-open` (菜单展开态), `data-highlighted` (当前焦点菜单项), `data-starting-style` (浮层进场帧), `data-ending-style` (浮层退场帧)
+**Data Attributes:** `data-popup-open` (菜单展开态), `data-highlighted` (当前焦点菜单项), `data-variant` (菜单项变体（default | danger）), `data-starting-style` (浮层进场帧), `data-ending-style` (浮层退场帧)
 
 ## ContextMenu (右键菜单) — `@glaze/context-menu`
 
 右键弹出的菜单。
 - Install: `npx shadcn@latest add @glaze/context-menu`
-- Import: `import { ContextMenu } from '@/components/ui/context-menu'`
+- Import: `import { ContextMenu, ContextMenuTrigger, ContextMenuContent, ContextMenuItem, ContextMenuCheckboxItem, ContextMenuRadioGroup, ContextMenuRadioItem, ContextMenuGroup, ContextMenuLabel, ContextMenuSeparator, ContextMenuShortcut, ContextMenuSub, ContextMenuSubTrigger, ContextMenuSubContent } from '@/components/ui/context-menu'`
 - Base UI: `@base-ui/react/context-menu` (https://base-ui.com/react/components/context-menu)
-- Registry Deps: @glaze/motion, @glaze/style
-
-**ContextMenu Props:**
-- `items: ContextMenuItemConfig[]` (required)
-- `children: React.ReactNode` (required)
-- `className: string`
+- Registry Deps: @glaze/menu, @glaze/motion
 
 **Data Attributes:** `data-popup-open` (上下文菜单展开态), `data-highlighted` (高亮菜单项)
 
@@ -916,25 +891,9 @@ Cards are specialized Bento components on the same dimension as UI components. I
 
 桌面应用那样的顶部菜单栏。
 - Install: `npx shadcn@latest add @glaze/menubar`
-- Import: `import { Menubar, MenubarMenu, MenubarTrigger, MenubarContent, MenubarItem } from '@/components/ui/menubar'`
+- Import: `import { Menubar, MenubarMenu, MenubarTrigger, MenubarContent, MenubarItem, MenubarCheckboxItem, MenubarRadioGroup, MenubarRadioItem, MenubarGroup, MenubarLabel, MenubarSeparator, MenubarShortcut, MenubarSub, MenubarSubTrigger, MenubarSubContent } from '@/components/ui/menubar'`
 - Base UI: `@base-ui/react/menubar` (https://base-ui.com/react/components/menubar)
-- Registry Deps: @glaze/motion, @glaze/style
-
-**Menubar Props:**
-- `className: string`
-- `children: React.ReactNode` (required)
-
-**MenubarTrigger Props:**
-- `className: string`
-- `children: React.ReactNode` (required)
-
-**MenubarContent Props:**
-- `children: React.ReactNode` (required)
-
-**MenubarItem Props:**
-- `children: React.ReactNode` (required)
-- `shortcut: string`
-- `onClick: () => void`
+- Registry Deps: @glaze/menu, @glaze/style
 
 **Data Attributes:** `data-popup-open` (当前激活菜单触发器), `data-instant` (菜单之间快速切换时消除过渡延迟)
 
@@ -942,13 +901,9 @@ Cards are specialized Bento components on the same dimension as UI components. I
 
 带下拉面板的网站导航。
 - Install: `npx shadcn@latest add @glaze/navigation-menu`
-- Import: `import { NavigationMenu } from '@/components/ui/navigation-menu'`
+- Import: `import { navigationMenuTriggerStyle, NavigationMenu, NavigationMenuList, NavigationMenuItem, NavigationMenuTrigger, NavigationMenuContent, NavigationMenuLink } from '@/components/ui/navigation-menu'`
 - Base UI: `@base-ui/react/navigation-menu` (https://base-ui.com/react/components/navigation-menu)
 - Registry Deps: @glaze/motion, @glaze/style
-
-**NavigationMenu Props:**
-- `menus: NavMenuItem[]` (required)
-- `className: string`
 
 **Data Attributes:** `data-popup-open` (导航面板展开态), `data-active` (当前激活导航链接)
 
@@ -956,19 +911,12 @@ Cards are specialized Bento components on the same dimension as UI components. I
 
 居中弹出的对话框。
 - Install: `npx shadcn@latest add @glaze/dialog`
-- Import: `import { DialogClose, Dialog } from '@/components/ui/dialog'`
+- Import: `import { Dialog, DialogTrigger, DialogClose, DialogPortal, DialogOverlay, DialogContent, DialogHeader, DialogTitle, DialogDescription, DialogBody, DialogFooter } from '@/components/ui/dialog'`
 - Base UI: `@base-ui/react/dialog` (https://base-ui.com/react/components/dialog)
 - Registry Deps: @glaze/motion, @glaze/style
 
-**Dialog Props:**
-- `open: boolean`
-- `onOpenChange: (open: boolean) => void`
-- `trigger: React.ReactElement`
-- `title: React.ReactNode` (required)
-- `description: React.ReactNode`
-- `children: React.ReactNode`
-- `footer: React.ReactNode`
-- `maxWidth: string` = '480px'
+**DialogContent Props:**
+- `showCloseButton: boolean` = true — 右上角的关闭按钮
 
 **Data Attributes:** `data-open` (对话框已打开), `data-starting-style` (进场动画起点), `data-ending-style` (退场动画终点)
 
@@ -976,20 +924,9 @@ Cards are specialized Bento components on the same dimension as UI components. I
 
 删除等不可撤销操作前的确认框，点击遮罩不会关闭。
 - Install: `npx shadcn@latest add @glaze/alert-dialog`
-- Import: `import { AlertDialog } from '@/components/ui/alert-dialog'`
+- Import: `import { AlertDialog, AlertDialogTrigger, AlertDialogPortal, AlertDialogOverlay, AlertDialogContent, AlertDialogHeader, AlertDialogFooter, AlertDialogTitle, AlertDialogDescription, AlertDialogAction, AlertDialogCancel } from '@/components/ui/alert-dialog'`
 - Base UI: `@base-ui/react/alert-dialog` (https://base-ui.com/react/components/alert-dialog)
 - Registry Deps: @glaze/button, @glaze/style
-
-**AlertDialog Props:**
-- `trigger: React.ReactElement`
-- `open: boolean`
-- `onOpenChange: (open: boolean) => void`
-- `title: string` (required)
-- `description: string` (required)
-- `confirmLabel: string` = '确认'
-- `cancelLabel: string` = '取消'
-- `danger: boolean` = true
-- `onConfirm: () => void`
 
 **Data Attributes:** `data-open` (确认框已打开), `data-starting-style` (进场动画起点), `data-ending-style` (退场动画终点)
 
@@ -997,38 +934,22 @@ Cards are specialized Bento components on the same dimension as UI components. I
 
 从侧边或底部滑出的面板。
 - Install: `npx shadcn@latest add @glaze/drawer`
-- Import: `import { Drawer } from '@/components/ui/drawer'`
+- Import: `import { Drawer, DrawerTrigger, DrawerClose, DrawerPortal, DrawerOverlay, DrawerContent, DrawerHeader, DrawerTitle, DrawerDescription, DrawerBody, DrawerFooter } from '@/components/ui/drawer'`
 - Base UI: `@base-ui/react/drawer` (https://base-ui.com/react/components/drawer)
 - Registry Deps: @glaze/motion, @glaze/style
 
-**Drawer Props:**
-- `open: boolean`
-- `onOpenChange: (open: boolean) => void`
-- `trigger: React.ReactElement`
-- `title: React.ReactNode` (required)
-- `description: React.ReactNode`
-- `side: 'right' | 'bottom'` = 'right'
-- `children: React.ReactNode`
-- `footer: React.ReactNode`
+**DrawerContent Props:**
+- `showCloseButton: boolean` = true — 右上角的关闭按钮
 
-**Data Attributes:** `data-side` (滑出方向（right | bottom）), `data-swiping` (用户正在拖动关闭抽屉), `data-starting-style` (进场初始位置), `data-ending-style` (退场目标位置)
+**Data Attributes:** `data-swipe-direction` (滑出方向（right | left | down | up）), `data-swiping` (用户正在拖动关闭抽屉), `data-starting-style` (进场初始位置), `data-ending-style` (退场目标位置)
 
 ## Popover (气泡卡片) — `@glaze/popover`
 
 点击后弹出的小面板，可以放表单和操作。
 - Install: `npx shadcn@latest add @glaze/popover`
-- Import: `import { Popover } from '@/components/ui/popover'`
+- Import: `import { Popover, PopoverTrigger, PopoverClose, PopoverContent, PopoverHeader, PopoverTitle, PopoverDescription } from '@/components/ui/popover'`
 - Base UI: `@base-ui/react/popover` (https://base-ui.com/react/components/popover)
 - Registry Deps: @glaze/motion, @glaze/style
-
-**Popover Props:**
-- `trigger: React.ReactElement` (required)
-- `title: string`
-- `description: string`
-- `children: React.ReactNode`
-- `side: 'top' | 'bottom' | 'left' | 'right'` = 'bottom'
-- `align: 'start' | 'center' | 'end'` = 'center'
-- `className: string`
 
 **Data Attributes:** `data-open` (气泡处于打开态), `data-side` (实际弹出方向（top | bottom | left | right）), `data-starting-style` (进场起点), `data-ending-style` (退场终点)
 
@@ -1036,15 +957,9 @@ Cards are specialized Bento components on the same dimension as UI components. I
 
 鼠标悬停在链接上时显示的预览卡片。
 - Install: `npx shadcn@latest add @glaze/preview-card`
-- Import: `import { PreviewCard } from '@/components/ui/preview-card'`
+- Import: `import { PreviewCard, PreviewCardTrigger, PreviewCardContent } from '@/components/ui/preview-card'`
 - Base UI: `@base-ui/react/preview-card` (https://base-ui.com/react/components/preview-card)
 - Registry Deps: @glaze/motion
-
-**PreviewCard Props:**
-- `trigger: React.ReactElement` (required)
-- `children: React.ReactNode` (required)
-- `side: 'top' | 'bottom' | 'left' | 'right'` = 'top'
-- `className: string`
 
 **Data Attributes:** `data-open` (预览卡处于展开态), `data-starting-style` (进场起点), `data-ending-style` (退场终点)
 
@@ -1052,15 +967,9 @@ Cards are specialized Bento components on the same dimension as UI components. I
 
 鼠标悬停时显示的简短提示。
 - Install: `npx shadcn@latest add @glaze/tooltip`
-- Import: `import { TooltipProvider, Tooltip } from '@/components/ui/tooltip'`
+- Import: `import { TooltipProvider, Tooltip, TooltipTrigger, TooltipContent } from '@/components/ui/tooltip'`
 - Base UI: `@base-ui/react/tooltip` (https://base-ui.com/react/components/tooltip)
 - Registry Deps: @glaze/motion, @glaze/style
-
-**Tooltip Props:**
-- `content: React.ReactNode` (required)
-- `children: React.ReactElement` (required)
-- `side: 'top' | 'bottom' | 'left' | 'right'` = 'top'
-- `delay: number` = 180
 
 **Data Attributes:** `data-open` (提示可见), `data-instant` (连续悬停切换时跳过延迟)
 
@@ -1078,45 +987,44 @@ Cards are specialized Bento components on the same dimension as UI components. I
 - `limit: number` = 4 — 同时可见的最大通知数，超出的旧通知会标记 `data-limited` 并淡出。 @default 4
 - `timeout: number` = 4200 — 默认自动关闭时长（ms），`0` 表示不自动关闭。 @default 4200
 - `swipeDirection: ToastSwipeDirection | ToastSwipeDirection[]` — 自定义滑动关闭方向，默认根据 `position` 推导（如 `top-right` → `['up', 'right']`）。
-- `toastManager: Toaster | ToastManager` — 由 `createToaster()` 创建的全局通知器（或 Base UI `createToastManager()`），用于在 React 组件外部触发通知。
-- `className: string` — 附加到通知视口（`Toast.Viewport`）的类名
+- `toastManager: GlobalToaster` — `createToaster()` 创建的全局通知器，用于在组件外部触发通知
+- `className: string` — 加在通知视口上
 
 **AnchoredToastProvider Props:**
 - `children: React.ReactNode`
 - `limit: number` = 3 — 同时可见的最大锚定通知数。 @default 3
 - `timeout: number` = 2600 — 锚定通知默认自动关闭时长（ms），`0` 表示不自动关闭。 @default 2600
-- `toastManager: Toaster | ToastManager` — 由 `createToaster()` 创建的独立锚定通知器
-- `className: string` — 附加到锚定通知视口（`Toast.Viewport`）的类名
+- `toastManager: GlobalToaster` — `createToaster()` 创建的独立锚定通知器
+- `className: string` — 加在锚定通知视口上
 
 **Data Attributes:** `data-position` (视口停靠位置（top/bottom × left/center/right）), `data-status` (当前通知语义状态（normal / warning / error / info / disabled / loading）), `data-bump` (重复触发同一 ID 或状态更新时的缩放提醒动效标记（a / b）), `data-expanded` (通知堆叠处于展开态), `data-behind` (处于非最前方的折叠内容), `data-swiping` (正在滑动关闭), `data-swipe-direction` (滑动关闭方向（up / down / left / right）), `data-limited` (超出最大显示数量被隐藏)
 
 ## Progress (进度条) — `@glaze/progress`
 
-进度条，支持多段。
+线形、环形和多段进度条。
 - Install: `npx shadcn@latest add @glaze/progress`
-- Import: `import { Progress, SegmentedProgress } from '@/components/ui/progress'`
+- Import: `import { Progress, ProgressTrack, ProgressIndicator, ProgressLabel, ProgressValue, ProgressRing, SegmentedProgress } from '@/components/ui/progress'`
 - Base UI: `@base-ui/react/progress` (https://base-ui.com/react/components/progress)
 - Registry Deps: @glaze/style, @glaze/tokens
 
 **Progress Props:**
-- `value: number | null` (required)
-- `max: number` = 100
-- `hue: Hue | 'ink'` = 'periwinkle'
-- `variant: 'linear' | 'ring'` = 'linear'
-- `height: 'sm' | 'md' | 'lg'` = 'md'
-- `size: number` = 64
-- `strokeWidth: number` = 7
-- `label: string`
-- `showValue: boolean` = false
-- `trackColor: string`
-- `barColor: string`
-- `className: string`
+- `hue: ProgressHue` — 进度条颜色；不传时跟随所在卡片的主色
+- `size: ProgressSize` = 'md' — 粗细：sm 6px、md 10px、lg 14px
+
+**ProgressValue Props:**
+- `children: React.ReactNode | ((formattedValue: string | null, value: number | null) => React.ReactNode)` — 显示的文字；不传时显示百分比，进度不确定时显示「进行中」
+
+**ProgressRing Props:**
+- `style: React.CSSProperties`
+- `hue: ProgressHue` — 圆环颜色；不传时跟随所在卡片的主色
+- `size: number` = 64 — 直径（px）
+- `strokeWidth: number` = 7 — 圆环粗细（px）
+- `showValue: boolean` = false — 在圆心显示百分比
+- `children: React.ReactNode` — 圆心内容，传了就不显示百分比
 
 **SegmentedProgress Props:**
-- `segments: { value?: number; percent?: number; color: string; label?: string }[]` (required)
-- `height: number | 'sm' | 'md' | 'lg'` = 10
-- `gap: number` = 4
-- `className: string`
+- `segments: SegmentedProgressSegment[]` (required)
+- `size: ProgressSize` = 'md' — 粗细：sm 6px、md 10px、lg 14px
 
 **Data Attributes:** `data-complete` (进度达到 100%), `data-indeterminate` (不确定进度态)
 
@@ -1124,51 +1032,39 @@ Cards are specialized Bento components on the same dimension as UI components. I
 
 显示用量或配额，超过阈值自动变色。
 - Install: `npx shadcn@latest add @glaze/meter`
-- Import: `import { Meter } from '@/components/ui/meter'`
+- Import: `import { Meter, MeterTrack, MeterIndicator, MeterLabel, MeterValue } from '@/components/ui/meter'`
 - Base UI: `@base-ui/react/meter` (https://base-ui.com/react/components/meter)
 - Registry Deps: @glaze/style, @glaze/tokens
 
 **Meter Props:**
-- `value: number` (required)
-- `min: number` = 0
-- `max: number` = 100
-- `label: string`
-- `valueLabel: string`
-- `hue: Hue | 'auto'` = 'auto'
-- `className: string`
+- `hue: Hue | 'auto'` = 'auto' — 颜色；auto 按占比变色：65% 以下薄荷、85% 以下杏桃、以上珊瑚
+
+**MeterValue Props:**
+- `children: React.ReactNode | ((formattedValue: string, value: number) => React.ReactNode)` — 显示的文字；不传时显示占比百分比
 
 ## Avatar (头像) — `@glaze/avatar`
 
 头像和头像组，图片加载失败时显示文字。
 - Install: `npx shadcn@latest add @glaze/avatar`
-- Import: `import { Avatar, AvatarGroup } from '@/components/ui/avatar'`
+- Import: `import { Avatar, AvatarImage, AvatarFallback, AvatarGroup, AvatarGroupCount } from '@/components/ui/avatar'`
 - Base UI: `@base-ui/react/avatar` (https://base-ui.com/react/components/avatar)
 - Registry Deps: @glaze/style, @glaze/tokens
 
 **Avatar Props:**
-- `src: string`
-- `alt: string` = ''
-- `fallback: string` (required)
-- `hue: Hue` = 'periwinkle'
-- `size: 'xs' | 'sm' | 'md' | 'lg'` = 'md'
-- `ringWidth: number` = 0
-- `ringColor: string` = 'var(--glaze-n0)'
+- `hue: Hue` = 'periwinkle' — 没有图片时的底色
+- `size: AvatarSize` = 'md' — 尺寸：xs 24px、sm 32px、md 40px、lg 48px
 - `className: string`
 
-**AvatarGroup Props:**
-- `items: AvatarGroupItem[]` (required)
-- `size: 'xs' | 'sm' | 'md' | 'lg'` = 'sm'
-- `ringColor: string` = 'var(--glaze-n0)'
-- `overflowBg: string` = 'var(--glaze-n50)'
-- `overflowFg: string` = 'var(--glaze-n700)'
-- `max: number`
-- `className: string`
+**AvatarGroupCount Props:**
+- `size: AvatarSize` = 'md' — 与同组头像一致的尺寸
+
+**Data Attributes:** `data-size` (当前尺寸（xs | sm | md | lg）)
 
 ## Tabs (标签页) — `@glaze/tabs`
 
 在几块内容之间切换的标签页。
 - Install: `npx shadcn@latest add @glaze/tabs`
-- Import: `import { Tabs, TabsList, TabsTrigger, TabsContent } from '@/components/ui/tabs'`
+- Import: `import { Tabs, TabsList, TabsIndicator, TabsTrigger, TabsContent } from '@/components/ui/tabs'`
 - Base UI: `@base-ui/react/tabs` (https://base-ui.com/react/components/tabs)
 - Registry Deps: @glaze/style
 
@@ -1178,16 +1074,9 @@ Cards are specialized Bento components on the same dimension as UI components. I
 
 一组可以展开收起的面板。
 - Install: `npx shadcn@latest add @glaze/accordion`
-- Import: `import { Accordion, AccordionItem } from '@/components/ui/accordion'`
+- Import: `import { Accordion, AccordionItem, AccordionTrigger, AccordionContent } from '@/components/ui/accordion'`
 - Base UI: `@base-ui/react/accordion` (https://base-ui.com/react/components/accordion)
 - Registry Deps: @glaze/style
-
-**AccordionItem Props:**
-- `value: string` (required)
-- `title: React.ReactNode` (required)
-- `subtitle: string`
-- `children: React.ReactNode` (required)
-- `className: string`
 
 **Data Attributes:** `data-open` (面板处于展开态), `data-panel-open` (触发器对应面板已展开), `data-disabled` (面板项被禁用)
 
@@ -1195,16 +1084,9 @@ Cards are specialized Bento components on the same dimension as UI components. I
 
 单个可以展开收起的区域。
 - Install: `npx shadcn@latest add @glaze/collapsible`
-- Import: `import { Collapsible } from '@/components/ui/collapsible'`
+- Import: `import { Collapsible, CollapsibleTrigger, CollapsibleContent } from '@/components/ui/collapsible'`
 - Base UI: `@base-ui/react/collapsible` (https://base-ui.com/react/components/collapsible)
 - Registry Deps: @glaze/style
-
-**Collapsible Props:**
-- `title: React.ReactNode` (required)
-- `badge: React.ReactNode`
-- `defaultOpen: boolean` = false
-- `children: React.ReactNode` (required)
-- `className: string`
 
 **Data Attributes:** `data-open` (处于展开态), `data-panel-open` (触发器关联面板已展开)
 
@@ -1212,7 +1094,7 @@ Cards are specialized Bento components on the same dimension as UI components. I
 
 一排按钮、分组和分隔线。
 - Install: `npx shadcn@latest add @glaze/toolbar`
-- Import: `import { Toolbar, ToolbarButton, ToolbarGroup, ToolbarSeparator, ToolbarLink } from '@/components/ui/toolbar'`
+- Import: `import { Toolbar, ToolbarButton, ToolbarGroup, ToolbarSeparator, ToolbarLink, ToolbarInput } from '@/components/ui/toolbar'`
 - Base UI: `@base-ui/react/toolbar` (https://base-ui.com/react/components/toolbar)
 - Registry Deps: @glaze/motion, @glaze/style
 
@@ -1222,14 +1104,9 @@ Cards are specialized Bento components on the same dimension as UI components. I
 
 带自定义滚动条的滚动容器。
 - Install: `npx shadcn@latest add @glaze/scroll-area`
-- Import: `import { ScrollArea } from '@/components/ui/scroll-area'`
+- Import: `import { ScrollArea, ScrollBar } from '@/components/ui/scroll-area'`
 - Base UI: `@base-ui/react/scroll-area` (https://base-ui.com/react/components/scroll-area)
 - Registry Deps: @glaze/style
-
-**ScrollArea Props:**
-- `className: string`
-- `viewportClassName: string`
-- `children: React.ReactNode` (required)
 
 **Data Attributes:** `data-hovering` (指针悬停在滚动区上方), `data-scrolling` (正在发生滚动)
 
@@ -1252,161 +1129,113 @@ Cards are specialized Bento components on the same dimension as UI components. I
 
 ## Table (表格) — `@glaze/table`
 
-基础表格，支持三种行高和表头吸顶。
+基础表格，有三种行高，表头可吸顶。
 - Install: `npx shadcn@latest add @glaze/table`
 - Import: `import { Table, TableHeader, TableBody, TableFooter, TableRow, TableHead, TableCell, TableCaption } from '@/components/ui/table'`
 - Registry Deps: @glaze/style
 
 **Table Props:**
-- `density: TableDensity` = 'comfortable' — Row vertical padding density
-- `stickyHeader: boolean` = false — Sticky table header when scrolled vertically
-- `containerClassName: string` — Extra classes on the scrollable container
+- `density: TableDensity` = 'comfortable' — 行高
+- `stickyHeader: boolean` = false — 表头吸顶；外层滚动容器默认最高 540px，可用 `[&_[data-slot=table-container]]:max-h-80` 改
 
-**TableRow Props:**
-- `selected: boolean` = false — Highlight row as selected
-- `interactive: boolean` = false — Show pointer cursor for clickable rows
-
-**TableHead Props:**
-- `align: 'left' | 'center' | 'right'` = 'left' — Horizontal alignment of header text
-- `sticky: boolean` = false — Stick header cell to top when scrolling vertically
-
-**TableCell Props:**
-- `align: 'left' | 'center' | 'right'` = 'left' — Horizontal alignment of cell content
-
-**Data Attributes:** `data-density` (表格密度（compact | comfortable | spacious）), `data-selected` (当前行处于选中高亮态)
+**Data Attributes:** `data-density` (表格密度（compact | comfortable | spacious）), `data-state` (行上传 selected 时显示选中底色)
 
 ## DataTable (数据表格) — `@glaze/data-table`
 
 带排序、搜索、筛选、多选和分页的表格，基于 TanStack Table。
 - Install: `npx shadcn@latest add @glaze/data-table`
-- Import: `import { createGlazeColumnHelper, DataTable } from '@/components/ui/data-table'`
-- Registry Deps: @glaze/button, @glaze/checkbox, @glaze/input, @glaze/motion, @glaze/popover, @glaze/segmented-control, @glaze/select, @glaze/style, @glaze/table, @glaze/tile, @glaze/tokens
+- Import: `import { createGlazeColumnHelper, useDataTable, createDataTableSelectColumn, createDataTableExpandColumn, DataTable, DataTableColumnHeader, DataTableEmpty, DataTableHeader, DataTableTitle, DataTableDescription, DataTableActions, DataTableToolbar, DataTableSearch, DataTableFacetFilter, DataTableResetFilters, DataTableDensityToggle, DataTableColumnToggle, DataTableSelectionBar, DataTablePagination } from '@/components/ui/data-table'`
+- Registry Deps: @glaze/button, @glaze/checkbox, @glaze/input, @glaze/motion, @glaze/popover, @glaze/segmented-control, @glaze/select, @glaze/style, @glaze/table
 
 **DataTable Props:**
-- `data: TData[]` (required) — Data array (keep memoized or state-backed for stable row models)
-- `columns: DataTableColumnDef<TData, any>[]` (required) — TanStack Table v9 column definitions
-- `getRowId: (originalRow: TData, index: number) => string` — Optional stable row ID extractor
-- `title: React.ReactNode` — Optional card title
-- `description: React.ReactNode` — Optional card subtitle / description
-- `tone: TileTone` = 'white' — Card tone when wrapped in Tile (defaults to 'white')
-- `embedded: boolean` = false — Render bare without the outer Glaze Tile wrapper
-- `density: TableDensity` — Controlled row density
-- `defaultDensity: TableDensity` = 'comfortable' — Default row density when uncontrolled
-- `onDensityChange: (density: TableDensity) => void` — Callback when density is changed via the toolbar button
-- `enableDensityToggle: boolean` = false — Show interactive density toggle button in toolbar
-- `searchable: boolean` = true — Enable global keyword search input
-- `searchPlaceholder: string` = '搜索…' — Placeholder text for global search input
-- `facetFilter: DataTableFacetFilter` — Quick segmented filter bound to a specific column
-- `enableSorting: boolean` = true — Enable sorting on sortable columns (default: true)
-- `initialSorting: SortingState` = [] — Initial sorting state
-- `enableRowSelection: boolean` = false — Enable multi-row selection with Glaze checkboxes
-- `rowSelection: RowSelectionState` — Controlled row selection state
-- `onRowSelectionChange: React.Dispatch<React.SetStateAction<RowSelectionState>>` — Controlled row selection updater
-- `bulkActions: (selectedRows: TData[], clearSelection: () => void) => React.ReactNode` — Custom bulk action controls shown when 1+ rows are selected
-- `renderSubComponent: (row: DataTableRow<TData>) => React.ReactNode` — Render an expandable detail panel below each row
-- `getRowCanExpand: (row: DataTableRow<TData>) => boolean` — Optional predicate controlling whether a specific row can expand
-- `enableColumnVisibility: boolean` = false — Enable column visibility selector popover
-- `initialColumnVisibility: Record<string, boolean>` = {} — Initial column visibility map
-- `enablePagination: boolean` = true — Enable client-side pagination footer (default: true)
-- `defaultPageSize: number` = 5 — Initial page size (default: 5)
-- `pageSizeOptions: number[]` = [5, 10, 20, 50] — Page size choices in footer select
-- `stickyHeader: boolean` = false — Sticky header inside a vertically scrollable viewport
-- `striped: boolean` = false — Show subtle alternating stripe background
-- `loading: boolean` = false — Loading skeleton state
-- `onRowClick: (row: TData) => void` — Row click handler (ignored when clicking interactive controls inside a row)
-- `toolbarActions: React.ReactNode` — Extra action buttons placed on the right side of the toolbar
-- `emptyTitle: string` = '没有匹配的数据' — Empty state heading
-- `emptyDescription: string` = '换个关键字或筛选条件试试' — Empty state description
-- `emptyAction: React.ReactNode` — Custom empty state action
-- `minTableWidth: number | string` = 680 — Minimum table width before horizontal scroll activates
-- `className: string` — Extra container classes
+- `table: DataTableInstance<TData>` (required) — useDataTable 返回的表格实例
+- `density: TableDensity` = 'comfortable' — 行高
+- `stickyHeader: boolean` = false — 表头吸顶
+- `striped: boolean` = false — 隔行底色
+- `loading: boolean` = false — 显示骨架行
+- `onRowClick: (row: TData) => void` — 点击行（点到行内按钮、链接、复选框时不触发）
+- `renderSubComponent: (row: DataTableRow<TData>) => React.ReactNode` — 行展开后的详情内容，配合 createDataTableExpandColumn 使用
+- `empty: React.ReactNode` — 没有数据时显示的内容，默认是 DataTableEmpty
 
-**Data Attributes:** `data-density` (表格密度（compact | comfortable | spacious）), `data-selected` (当前行处于勾选选中态)
+**DataTableColumnHeader Props:**
+- `column: Column<GlazeTableFeatures, TData, any>` (required)
+
+**DataTableEmpty Props:**
+- `title: React.ReactNode` = '没有匹配的数据'
+- `description: React.ReactNode` = '换个关键字或筛选条件试试'
+
+**DataTableSearch Props:**
+- `table: DataTableInstance<TData>` (required)
+- `placeholder: string` = '搜索…'
+
+**DataTableFacetFilter Props:**
+- `table: DataTableInstance<TData>` (required)
+- `columnId: string` (required) — 要筛选的列
+- `options: SegmentedOption<string>[]` (required)
+- `allLabel: React.ReactNode` = '全部' — 「全部」选项的文字
+
+**DataTableResetFilters Props:**
+- `table: DataTableInstance<TData>` (required)
+
+**DataTableDensityToggle Props:**
+- `value: TableDensity` (required)
+- `onValueChange: (density: TableDensity) => void` (required)
+
+**DataTableColumnToggle Props:**
+- `table: DataTableInstance<TData>` (required)
+
+**DataTableSelectionBar Props:**
+- `table: DataTableInstance<TData>` (required)
+
+**DataTablePagination Props:**
+- `table: DataTableInstance<TData>` (required)
+- `pageSizeOptions: number[]` = [5, 10, 20, 50] — 每页条数的选项
+
+**Data Attributes:** `data-density` (表格密度（compact | comfortable | spacious）), `data-state` (勾选的行为 selected)
 
 ## Sidebar (侧边栏) — `@glaze/sidebar`
 
 应用侧边栏，可收起成图标栏，手机上变成抽屉。
 - Install: `npx shadcn@latest add @glaze/sidebar`
-- Import: `import { useSidebar, SidebarProvider, Sidebar, SidebarInset, SidebarTrigger, SidebarRail, SidebarHeader, SidebarFooter, SidebarContent, SidebarSeparator, SidebarGroup, SidebarGroupLabel, SidebarGroupAction, SidebarGroupContent, SidebarMenu, SidebarMenuItem, SidebarMenuButton, SidebarMenuAction, SidebarMenuBadge, SidebarMenuSub, SidebarMenuSubItem, SidebarMenuSubButton, SidebarMenuCollapsible, SidebarMenuSkeleton } from '@/components/ui/sidebar'`
+- Import: `import { useSidebar, SidebarProvider, Sidebar, SidebarInset, SidebarTrigger, SidebarRail, SidebarHeader, SidebarFooter, SidebarContent, SidebarSeparator, SidebarGroup, SidebarGroupLabel, SidebarGroupAction, SidebarGroupContent, SidebarMenu, SidebarMenuItem, SidebarMenuButton, SidebarMenuAction, SidebarMenuBadge, SidebarMenuSub, SidebarMenuSubItem, SidebarMenuSubButton, SidebarMenuCollapsible, SidebarMenuCollapsibleTrigger, SidebarMenuCollapsibleContent, SidebarMenuSkeleton } from '@/components/ui/sidebar'`
 - Registry Deps: @glaze/button, @glaze/motion, @glaze/popover, @glaze/style, @glaze/tooltip
 
 **SidebarProvider Props:**
-- `defaultOpen: boolean` = true — Initial expanded state when uncontrolled (default: true)
-- `open: boolean` — Controlled expanded state
-- `onOpenChange: (open: boolean) => void` — Controlled expanded state change callback
-- `openMobile: boolean` — Controlled mobile drawer open state
-- `onOpenMobileChange: (open: boolean) => void` — Controlled mobile drawer state change callback
-- `variant: SidebarVariant` = 'floating' — Layout variant shared with Sidebar & SidebarInset (default: 'floating')
-- `shortcut: string | false` = 'b' — Keyboard shortcut letter paired with ⌘/Ctrl (default: 'b'; pass false to disable)
-- `sidebarWidth: string` = '280px' — Expanded sidebar width CSS length (default: '280px')
-- `sidebarWidthIcon: string` = '76px' — Collapsed icon-rail width CSS length (default: '76px')
-- `sidebarWidthMobile: string` = '300px' — Mobile drawer width CSS length (default: '300px')
-- `contained: boolean` = false — Render inside a bounded container (e.g. docs preview) instead of full viewport
+- `defaultOpen: boolean` = true — 非受控时的初始展开状态
+- `open: boolean` — 桌面端是否展开
+- `onOpenChange: (open: boolean) => void`
+- `openMobile: boolean` — 手机端抽屉是否打开
+- `onOpenMobileChange: (open: boolean) => void`
+- `variant: SidebarVariant` = 'floating' — 外观，Sidebar 与 SidebarInset 共用
+- `shortcut: string | false` = 'b' — 与 ⌘ / Ctrl 组合的快捷键字母，传 false 关闭
+- `contained: boolean` = false — 放在有边界的容器里（如文档预览），而不是占满视口
 
 **Sidebar Props:**
-- `side: SidebarSide` = 'left' — Which side the sidebar docks to (default: 'left')
-- `variant: SidebarVariant` — Visual surface style (inherits from SidebarProvider if omitted)
-- `collapsible: SidebarCollapsible` = 'icon' — Collapse behavior on desktop (default: 'icon')
-- `mobileTitle: React.ReactNode` = '导航菜单' — Header title displayed inside the mobile navigation Drawer
-
-**SidebarTrigger Props:**
-- `icon: React.ReactNode` — Custom icon override
-- `collapseLabel: string` = '收起侧边栏 (⌘B)' — Tooltip text when expanded
-- `expandLabel: string` = '展开侧边栏 (⌘B)' — Tooltip text when collapsed
-
-**SidebarGroupLabel Props:**
-- `collapsible: boolean` = false — Allow clicking the section label to collapse/expand the group
-- `open: boolean` = true — Current open state when collapsible=true
-- `onToggle: () => void` — Toggle handler when collapsible=true
-- `action: React.ReactNode` — Optional inline action slot (e.g. SidebarGroupAction '+' button)
-
-**SidebarGroupAction Props:**
-- `tooltip: string`
+- `side: SidebarSide` = 'left' — 停靠方向
+- `variant: SidebarVariant` — 外观，不传时跟随 SidebarProvider
+- `collapsible: SidebarCollapsible` = 'icon' — 桌面端收起方式：icon 收成图标栏，offcanvas 完全隐藏，none 不收起
 
 **SidebarMenuButton Props:**
-- `isActive: boolean` = false — Highlights the item in Glaze soft periwinkle pill state
-- `size: 'sm' | 'default' | 'lg'` = 'default' — Height size preset
-- `icon: React.ReactNode` — Leading icon element
-- `trailing: React.ReactNode` — Trailing badge, shortcut, or status pill (auto-hidden in collapsed icon-rail)
-- `tooltip: React.ReactNode` — Tooltip shown in collapsed icon-rail mode or always when provided
-- `disabled: boolean` = false — Disable interaction & show muted locked styling
-- `href: string` — Render as external or internal <a> link when provided
-- `target: string` — Link target when href is set
-- `rel: string` — Link rel when href is set
-- `forceExpanded: boolean` = false — Force expanded rendering (e.g. inside a collapsed rail flyout Popover)
-- `onClick: React.MouseEventHandler<HTMLElement>` — Click handler
-- `aria-label: string` — Accessible label
-- `className: string`
-- `children: React.ReactNode`
+- `isActive: boolean` = false — 当前页
+- `size: SidebarMenuButtonSize` = 'default'
+- `tooltip: React.ReactNode` — 收成图标栏时悬停显示的提示，一般写菜单名
 
 **SidebarMenuAction Props:**
-- `showOnHover: boolean` = false — Only reveal on parent SidebarMenuItem hover (or when popup is open)
+- `showOnHover: boolean` = false — 只在悬停菜单项时显示
 
 **SidebarMenuSubButton Props:**
 - `isActive: boolean` = false
 - `size: 'sm' | 'md'` = 'md'
-- `icon: React.ReactNode`
-- `trailing: React.ReactNode`
-- `href: string`
-- `onClick: React.MouseEventHandler<HTMLElement>`
-- `className: string`
-- `children: React.ReactNode`
 
 **SidebarMenuCollapsible Props:**
-- `icon: React.ReactNode` (required) — Leading icon
-- `label: string` (required) — Group trigger label
-- `badge: React.ReactNode` — Optional badge shown before the caret (e.g. '3级')
-- `open: boolean` — Controlled open state
-- `defaultOpen: boolean` = false — Initial open state when uncontrolled
-- `onOpenChange: (open: boolean) => void` — Open state change handler
-- `hasActiveChild: boolean` = false — Highlight trigger text & icon when a child route is active
-- `level: 0 | 1` = 0 — Nesting depth (0 = top-level group, 1 = 2nd-level nested group for 3-level trees)
-- `flyoutContent: React.ReactNode` — Popover flyout content displayed when sidebar is collapsed to icon-rail mode
-- `children: React.ReactNode` (required) — Child menu items rendered inside SidebarMenuSub
+- `className: string`
+
+**SidebarMenuCollapsibleTrigger Props:**
+- `isActive: boolean` = false — 子菜单里有当前页
+- `size: 'default' | 'sm'` = 'default'
 
 **SidebarMenuSkeleton Props:**
-- `showIcon: boolean` = true
-- `className: string`
+- `showIcon: boolean` = true — 显示图标占位
 
 **Data Attributes:** `data-state` (桌面展开或收起态（expanded | collapsed）), `data-collapsible` (收起模式（icon | offcanvas | ""）), `data-variant` (外观变体（floating | sidebar | inset）), `data-side` (停靠方向（left | right）), `data-active` (当前菜单项处于激活路由态)
 
@@ -1440,38 +1269,36 @@ Cards are specialized Bento components on the same dimension as UI components. I
 
 图表容器、提示框和图例，颜色跟随所在卡片。
 - Install: `npx shadcn@latest add @glaze/chart`
-- Import: `import { CHART_ANIMATION_DURATION, CHART_ANIMATION_EASING, getChartTheme, useChartTheme, resolveSeriesColor, useChart, ChartContainer, ChartTooltip, ChartTooltipContent, ChartLegend } from '@/components/ui/chart'`
+- Import: `import { CHART_ANIMATION_DURATION, CHART_ANIMATION_EASING, getChartTheme, useChartTheme, resolveSeriesColor, chartLegendOrder, useChart, ChartContainer, ChartTooltip, ChartTooltipContent, ChartLegend, ChartLegendContent, ChartCenter, useChartHiddenKeys } from '@/components/ui/chart'`
 - Registry Deps: @glaze/style, @glaze/tile, @glaze/tokens
 
 **ChartContainer Props:**
-- `config: ChartConfig` = {}
-- `tone: TileTone`
-- `height: number | string`
-- `minHeight: number`
-- `responsive: boolean` = true
-- `children: React.ReactElement | React.ReactNode` (required)
+- `config: ChartConfig` = {} — 各序列的名称、颜色和单位，键是 dataKey；颜色会写成 `--color-<key>` 变量
+- `tone: TileTone` — 配色跟随的卡片主题，默认继承外层 Tile
+- `children: React.ReactNode` (required) — Recharts 图表，如 `<AreaChart>`、`<BarChart>`
 
 **ChartTooltipContent Props:**
 - `active: boolean`
 - `payload: readonly TooltipPayloadEntry[]`
-- `label: string | number`
-- `indicator: 'dot' | 'line' | 'dashed'` = 'dot'
-- `surface: 'white' | 'ink'` = 'white'
-- `compact: boolean` = false
+- `label: React.ReactNode`
+- `indicator: 'dot' | 'line' | 'dashed'` = 'dot' — 序列标记的样式
+- `surface: 'white' | 'ink'` = 'white' — 浮层底色：白底或深色
+- `compact: boolean` = false — 紧凑尺寸，用在迷你图上
 - `hideLabel: boolean` = false
 - `hideIndicator: boolean` = false
-- `unit: string`
+- `unit: string` — config 没写单位时的默认单位
+- `nameKey: string` — 从数据项里取作 config 键的字段，默认用 dataKey
 - `labelFormatter: (label: React.ReactNode, payload?: readonly TooltipPayloadEntry[]) => React.ReactNode`
 - `valueFormatter: (value: number | string, name?: string, item?: unknown) => React.ReactNode`
-- `className: string`
 
-**ChartLegend Props:**
-- `items: ChartLegendItem[]` (required)
-- `hiddenKeys: ReadonlySet<string>`
-- `onToggleKey: (key: string) => void`
-- `align: 'left' | 'center' | 'right'` = 'left'
-- `tone: TileTone`
-- `className: string`
+**ChartLegendContent Props:**
+- `payload: readonly LegendPayload[]`
+- `verticalAlign: 'top' | 'middle' | 'bottom'` = 'bottom'
+- `align: 'left' | 'center' | 'right'` = 'center'
+- `layout: 'horizontal' | 'vertical'` = 'horizontal'
+- `nameKey: string` — 从数据项里取作 config 键的字段，默认用 dataKey
+- `hideIcon: boolean` = false
+- `onToggleKey: (key: string) => void` — 点击图例项时回传它的 dataKey；传了图例项就是可切换的按钮
 
 ## AreaChart (面积图) — `@glaze/area-chart`
 
@@ -1486,7 +1313,6 @@ Cards are specialized Bento components on the same dimension as UI components. I
 - `series: AreaSeries[]` (required)
 - `config: ChartConfig`
 - `tone: TileTone`
-- `height: number | string` = 220
 - `curve: 'monotone' | 'natural' | 'linear' | 'step' | 'stepAfter'` = 'monotone'
 - `stacked: boolean` = false
 - `gradient: boolean` = true
@@ -1495,7 +1321,7 @@ Cards are specialized Bento components on the same dimension as UI components. I
 - `showYAxis: boolean` = false
 - `showTooltip: boolean` = true
 - `showLegend: boolean` = false
-- `interactiveLegend: boolean` = true
+- `interactiveLegend: boolean` = true — 点图例显示 / 隐藏序列
 - `showDots: boolean` = false
 - `referenceLine: { y: number; label?: string; color?: string }`
 - `xAxisTicks: (string | number)[]`
@@ -1507,7 +1333,7 @@ Cards are specialized Bento components on the same dimension as UI components. I
 - `yAxisWidth: number | 'auto'` = 'auto'
 - `margin: { top?: number; right?: number; bottom?: number; left?: number }`
 - `animate: boolean` = true
-- `className: string`
+- `children: React.ReactNode` — 追加到 Recharts 图表里的元素，如 ReferenceArea、自定义的 ChartTooltip
 
 ## LineChart (折线图) — `@glaze/line-chart`
 
@@ -1522,14 +1348,13 @@ Cards are specialized Bento components on the same dimension as UI components. I
 - `series: LineSeries[]` (required)
 - `config: ChartConfig`
 - `tone: TileTone`
-- `height: number | string` = 220
 - `curve: 'monotone' | 'natural' | 'linear' | 'step' | 'stepAfter'` = 'monotone'
 - `showGrid: boolean` = true
 - `showXAxis: boolean` = true
 - `showYAxis: boolean` = false
 - `showTooltip: boolean` = true
 - `showLegend: boolean` = false
-- `interactiveLegend: boolean` = true
+- `interactiveLegend: boolean` = true — 点图例显示 / 隐藏序列
 - `showDots: boolean` = false
 - `connectNulls: boolean` = true
 - `referenceLine: { y: number; label?: string; color?: string }`
@@ -1542,7 +1367,7 @@ Cards are specialized Bento components on the same dimension as UI components. I
 - `yAxisWidth: number | 'auto'` = 'auto'
 - `margin: { top?: number; right?: number; bottom?: number; left?: number }`
 - `animate: boolean` = true
-- `className: string`
+- `children: React.ReactNode` — 追加到 Recharts 图表里的元素，如 ReferenceArea、自定义的 ChartTooltip
 
 ## BarChart (柱状图) — `@glaze/bar-chart`
 
@@ -1557,7 +1382,6 @@ Cards are specialized Bento components on the same dimension as UI components. I
 - `series: BarSeries[]` (required)
 - `config: ChartConfig`
 - `tone: TileTone`
-- `height: number | string` = 220
 - `orientation: 'vertical' | 'horizontal'` = 'vertical' — 'vertical' renders upright columns; 'horizontal' renders left-to-right bars
 - `stacked: boolean` = false
 - `barSize: number`
@@ -1571,7 +1395,7 @@ Cards are specialized Bento components on the same dimension as UI components. I
 - `showYAxis: boolean` = false
 - `showTooltip: boolean` = true
 - `showLegend: boolean` = false
-- `interactiveLegend: boolean` = true
+- `interactiveLegend: boolean` = true — 点图例显示 / 隐藏序列
 - `referenceLine: { value: number; label?: string; color?: string }`
 - `xTickFormatter: (value: unknown) => string`
 - `yTickFormatter: (value: unknown) => string`
@@ -1580,31 +1404,30 @@ Cards are specialized Bento components on the same dimension as UI components. I
 - `yAxisWidth: number | 'auto'` = 'auto'
 - `margin: { top?: number; right?: number; bottom?: number; left?: number }`
 - `animate: boolean` = true
-- `className: string`
+- `children: React.ReactNode` — 追加到 Recharts 图表里的元素，如 ReferenceArea、自定义的 ChartTooltip
 
 ## PieChart (饼图) — `@glaze/pie-chart`
 
 饼图和环形图。
 - Install: `npx shadcn@latest add @glaze/pie-chart`
-- Import: `import { PieChart, DonutChart } from '@/components/ui/pie-chart'`
+- Import: `import { PieChart } from '@/components/ui/pie-chart'`
 - Registry Deps: @glaze/chart, @glaze/style, @glaze/tokens
 
 **PieChart Props:**
 - `data: PieChartItem[]` (required)
-- `variant: 'donut' | 'pie'` = 'donut'
+- `variant: 'donut' | 'pie'` = 'donut' — 环形图或实心饼图
 - `tone: TileTone`
-- `height: number | string` = 220
 - `innerRadius: number | string`
 - `outerRadius: number | string` = '88%'
 - `paddingAngle: number`
 - `cornerRadius: number`
-- `centerValue: React.ReactNode`
-- `centerLabel: React.ReactNode`
+- `centerValue: React.ReactNode` — 环形图中心的主数值
+- `centerLabel: React.ReactNode` — 环形图中心数值下方的说明
 - `showTooltip: boolean` = true
 - `showLegend: boolean` = false
 - `valueFormatter: (value: number | string, name?: string) => React.ReactNode`
 - `animate: boolean` = true
-- `className: string`
+- `children: React.ReactNode` — 追加到 Recharts 图表里的元素，如自定义的 ChartTooltip
 
 ## RadarChart (雷达图) — `@glaze/radar-chart`
 
@@ -1619,7 +1442,6 @@ Cards are specialized Bento components on the same dimension as UI components. I
 - `series: RadarSeries[]` (required)
 - `config: ChartConfig`
 - `tone: TileTone`
-- `height: number | string` = 240
 - `domain: [number, number]` = [0, 100]
 - `gridType: 'polygon' | 'circle'` = 'polygon'
 - `outerRadius: number | string` = '74%'
@@ -1627,10 +1449,10 @@ Cards are specialized Bento components on the same dimension as UI components. I
 - `showRadiusAxis: boolean` = false
 - `showTooltip: boolean` = true
 - `showLegend: boolean` = false
-- `interactiveLegend: boolean` = true
+- `interactiveLegend: boolean` = true — 点图例显示 / 隐藏序列
 - `valueFormatter: (value: number | string, name?: string) => React.ReactNode`
 - `animate: boolean` = true
-- `className: string`
+- `children: React.ReactNode` — 追加到 Recharts 图表里的元素，如 ReferenceArea、自定义的 ChartTooltip
 
 ## RadialChart (环形进度与仪表盘) — `@glaze/radial-chart`
 
@@ -1641,40 +1463,36 @@ Cards are specialized Bento components on the same dimension as UI components. I
 
 **RadialChart Props:**
 - `data: RadialChartItem[]` (required)
-- `max: number` = 100
+- `max: number` = 100 — 满环对应的数值
 - `tone: TileTone`
-- `height: number | string` = 220
 - `startAngle: number` = 90
 - `endAngle: number` = -270
 - `innerRadius: number | string` = '36%'
 - `outerRadius: number | string` = '92%'
 - `barSize: number` = 12
-- `centerValue: React.ReactNode`
-- `centerLabel: React.ReactNode`
+- `centerValue: React.ReactNode` — 中心的主数值
+- `centerLabel: React.ReactNode` — 中心数值下方的说明
 - `showTooltip: boolean` = true
 - `showLegend: boolean` = false
 - `valueFormatter: (value: number | string, name?: string) => React.ReactNode`
 - `animate: boolean` = true
-- `className: string`
+- `children: React.ReactNode` — 追加到 Recharts 图表里的元素，如自定义的 ChartTooltip
 
 **GaugeChart Props:**
 - `value: number` (required)
 - `max: number` = 100
 - `label: string` = '数值'
-- `valueText: React.ReactNode`
+- `valueText: React.ReactNode` — 替换中心显示的数值文本
 - `unit: string`
-- `subLabel: React.ReactNode`
-- `variant: 'semicircle' | 'ring'` = 'semicircle'
-- `color: string`
+- `subLabel: React.ReactNode` — 数值下方的说明
+- `variant: 'semicircle' | 'ring'` = 'semicircle' — 半圆仪表或整圆进度环
+- `color: string` — 进度色，优先于 hue
 - `hue: Hue`
-- `trackColor: string`
+- `trackColor: string` — 轨道色
 - `tone: TileTone`
-- `width: number`
-- `height: number`
-- `barSize: number`
+- `barSize: number` — 环的粗细（px）
 - `showTooltip: boolean` = false
 - `animate: boolean` = true
-- `className: string`
 
 ## ScatterChart (散点图) — `@glaze/scatter-chart`
 
@@ -1694,18 +1512,17 @@ Cards are specialized Bento components on the same dimension as UI components. I
 - `yUnit: string`
 - `zRange: [number, number]` = [48, 280]
 - `tone: TileTone`
-- `height: number | string` = 220
 - `showGrid: boolean` = true
 - `showXAxis: boolean` = true
 - `showYAxis: boolean` = true
 - `showTooltip: boolean` = true
 - `showLegend: boolean` = true
-- `interactiveLegend: boolean` = true
+- `interactiveLegend: boolean` = true — 点图例显示 / 隐藏序列
 - `xTickFormatter: (value: unknown) => string`
 - `yTickFormatter: (value: unknown) => string`
 - `yAxisWidth: number | 'auto'` = 'auto'
 - `animate: boolean` = true
-- `className: string`
+- `children: React.ReactNode` — 追加到 Recharts 图表里的元素，如 ReferenceArea、自定义的 ChartTooltip
 
 ## ComposedChart (组合图) — `@glaze/composed-chart`
 
@@ -1720,14 +1537,13 @@ Cards are specialized Bento components on the same dimension as UI components. I
 - `series: ComposedSeries[]` (required)
 - `config: ChartConfig`
 - `tone: TileTone`
-- `height: number | string` = 240
 - `curve: 'monotone' | 'natural' | 'linear'` = 'monotone'
 - `showGrid: boolean` = true
 - `showXAxis: boolean` = true
 - `showYAxis: boolean` = true
 - `showTooltip: boolean` = true
 - `showLegend: boolean` = true
-- `interactiveLegend: boolean` = true
+- `interactiveLegend: boolean` = true — 点图例显示 / 隐藏序列
 - `xTickFormatter: (value: unknown) => string`
 - `leftYTickFormatter: (value: unknown) => string`
 - `rightYTickFormatter: (value: unknown) => string`
@@ -1735,7 +1551,7 @@ Cards are specialized Bento components on the same dimension as UI components. I
 - `leftYAxisWidth: number | 'auto'` = 'auto'
 - `rightYAxisWidth: number | 'auto'` = 'auto'
 - `animate: boolean` = true
-- `className: string`
+- `children: React.ReactNode` — 追加到 Recharts 图表里的元素，如 ReferenceArea、自定义的 ChartTooltip
 
 ## SparkChart (迷你图) — `@glaze/spark-chart`
 
@@ -1747,20 +1563,18 @@ Cards are specialized Bento components on the same dimension as UI components. I
 **SparkChart Props:**
 - `data: SparkChartDataItem[]` (required)
 - `variant: 'line' | 'area' | 'bar'` = 'line'
-- `color: string`
+- `color: string` — 主色，优先于 hue
 - `hue: Hue`
-- `mutedColor: string`
+- `mutedColor: string` — 柱状迷你图里非末根柱子的颜色
 - `highlightLast: boolean` = true
 - `curve: 'monotone' | 'natural' | 'linear'` = 'monotone'
 - `strokeWidth: number` = 2.4
-- `height: number | string` = 36
 - `label: string` = '数值'
 - `unit: string`
 - `showTooltip: boolean` = true
 - `valueFormatter: (value: number | string) => React.ReactNode`
 - `tone: TileTone`
 - `animate: boolean` = true
-- `className: string`
 
 ## Conversation (对话) — `@glaze/conversation`
 
@@ -1770,7 +1584,7 @@ AI 对话的消息列表和气泡。
 - Registry Deps: @glaze/feature-icon, @glaze/motion, @glaze/style, @glaze/tokens
 
 **Conversation Props:**
-- `autoScroll: boolean` = true — Automatically stick to bottom when children update and user is near bottom
+- `autoScroll: boolean` = true — 用户停在底部附近时，内容更新后自动滚到底
 
 **ConversationEmptyState Props:**
 - `icon: FeatureIconProps['icon']`
@@ -1779,61 +1593,60 @@ AI 对话的消息列表和气泡。
 - `hue: Hue` = 'periwinkle'
 
 **ConversationScrollButton Props:**
-- `forceVisible: boolean` = false — Force visibility regardless of scroll state (useful for previews)
+- `forceVisible: boolean` = false — 不论滚动位置都显示
 
 **Message Props:**
-- `from: MessageRole` (required)
+- `from: MessageRole` (required) — 发送者；MessageAvatar、MessageContent 按它取默认样式
 
 **MessageAvatar Props:**
-- `from: MessageRole` = 'assistant'
 - `hue: Hue`
-- `label: string`
+- `label: string` — 显示前两个字；也作为读屏名称
 - `icon: React.ReactNode`
 
 **MessageContent Props:**
-- `from: MessageRole` = 'assistant'
-- `variant: 'flat' | 'bubble' | 'tinted'` — Surface appearance override
+- `variant: 'flat' | 'bubble' | 'tinted'` — 默认用户消息为 bubble，其余为 flat
 - `hue: Hue` = 'periwinkle'
 
 **MessageActions Props:**
-- `alwaysVisible: boolean` = true — Always show actions instead of fading in on hover
+- `alwaysVisible: boolean` = true — 关掉后只在悬停消息时显示
 
 **MessageAction Props:**
-- `label: string` (required)
+- `label: string` (required) — 悬停提示和读屏名称
 - `active: boolean` = false
 
 **MessageQuickToolbar Props:**
-- `textToCopy: string`
+- `textToCopy: string` — 传了才显示复制按钮
 - `onRegenerate: () => void`
 - `onFeedback: (value: 'up' | 'down' | null) => void`
-- `className: string`
 
 **MessageBranch Props:**
-- `current: number` (required)
+- `current: number` (required) — 当前版本，从 1 开始
 - `total: number` (required)
 - `onChange: (nextIndex: number) => void` (required)
-- `className: string`
 
-**Data Attributes:** `data-at-bottom` (对话流滚动区当前处于底部), `data-role` (消息发送者角色（user | assistant | system）), `data-active` (消息快捷操作按钮处于激活态)
+**Data Attributes:** `data-at-bottom` (对话流滚动区当前处于底部), `data-role` (消息发送者角色（user | assistant | system）), `data-variant` (消息内容样式（flat | bubble | tinted）), `data-active` (消息快捷操作按钮处于激活态)
 
 ## PromptInput (提示词输入框) — `@glaze/prompt-input`
 
 AI 对话的输入框，支持附件、发送和停止。
 - Install: `npx shadcn@latest add @glaze/prompt-input`
-- Import: `import { PromptInput, PromptInputAttachments, PromptInputTextarea, PromptInputToolbar, PromptInputTools, PromptInputAction, PromptInputSubmit } from '@/components/ui/prompt-input'`
+- Import: `import { PromptInput, PromptInputAttachments, PromptInputAttachment, PromptInputTextarea, PromptInputToolbar, PromptInputTools, PromptInputAction, PromptInputSubmit } from '@/components/ui/prompt-input'`
 - Registry Deps: @glaze/motion, @glaze/style, @glaze/tokens
 
 **PromptInput Props:**
-- `onSubmit: (event: React.FormEvent<HTMLFormElement>) => void`
-- `surface: 'white' | 'soft'` = 'white' — Visual surface: white (on var(--glaze-canvas) canvas) or soft (inside a white Tile)
+- `onSubmit: (event: React.FormEvent<HTMLFormElement>) => void` — 已阻止默认提交，不会刷新页面
+- `surface: 'white' | 'soft'` = 'white' — white 放在页面背景上，soft 放在白色卡片里
 
-**PromptInputAttachments Props:**
-- `items: PromptAttachmentItem[]` (required)
-- `onRemove: (id: string) => void`
+**PromptInputAttachment Props:**
+- `name: string` (required)
+- `size: string` — 文件大小文字，如 `14 KB`
+- `kind: PromptAttachmentItem['kind']` = 'file'
+- `hue: Hue`
+- `onRemove: () => void` — 传了才显示移除按钮
 
 **PromptInputTextarea Props:**
-- `submitOnEnter: boolean` = true — Submit parent form on Enter (Shift+Enter inserts newline)
-- `maxRows: number` = 6
+- `submitOnEnter: boolean` = true — Enter 提交所在表单，Shift+Enter 换行
+- `maxRows: number` = 6 — 自动增高的最大行数
 
 **PromptInputAction Props:**
 - `active: boolean` = false
@@ -1842,9 +1655,9 @@ AI 对话的输入框，支持附件、发送和停止。
 
 **PromptInputSubmit Props:**
 - `status: PromptInputStatus` = 'ready'
-- `onStop: () => void`
+- `onStop: () => void` — 生成中点击按钮时调用
 
-**Data Attributes:** `data-active` (工具栏能力开关处于激活态)
+**Data Attributes:** `data-surface` (输入框底色（white | soft）), `data-active` (工具栏能力开关处于激活态), `data-status` (发送按钮状态（ready | submitted | streaming | error）)
 
 ## Reasoning (推理过程) — `@glaze/reasoning`
 
@@ -1854,19 +1667,11 @@ AI 对话的输入框，支持附件、发送和停止。
 - Registry Deps: @glaze/style, @glaze/tokens
 
 **Reasoning Props:**
-- `isStreaming: boolean` = false — Whether the model is actively streaming thoughts
-- `duration: number` — Elapsed thinking time in seconds
-- `open: boolean` — Controlled open state
-- `defaultOpen: boolean` = false — Initial open state
+- `isStreaming: boolean` = false — 模型正在输出思考内容
+- `duration: number` — 思考用时（秒）
 - `onOpenChange: (open: boolean) => void`
-- `autoCollapse: boolean` = false — Automatically open while streaming and collapse when complete
+- `autoCollapse: boolean` = false — 开始输出时展开，结束后收起
 - `hue: Hue` = 'lilac'
-- `className: string`
-- `children: React.ReactNode` (required)
-
-**ReasoningTrigger Props:**
-- `title: React.ReactNode`
-- `className: string`
 
 **Data Attributes:** `data-streaming` (推理内容正在流式输出), `data-panel-open` (推理明细面板已展开)
 
@@ -1877,17 +1682,8 @@ AI 对话的输入框，支持附件、发送和停止。
 - Import: `import { ChainOfThought, ChainOfThoughtHeader, ChainOfThoughtContent, ChainOfThoughtStep, ChainOfThoughtSearchResults, ChainOfThoughtSearchResult } from '@/components/ui/chain-of-thought'`
 - Registry Deps: @glaze/style, @glaze/tokens
 
-**ChainOfThought Props:**
-- `defaultOpen: boolean` = true
-- `open: boolean`
-- `onOpenChange: (open: boolean) => void`
-- `className: string`
-- `children: React.ReactNode` (required)
-
 **ChainOfThoughtHeader Props:**
-- `children: React.ReactNode` = '思考步骤'
-- `badge: React.ReactNode`
-- `className: string`
+- `badge: React.ReactNode` — 标题右侧的标签，如步骤数
 
 **ChainOfThoughtStep Props:**
 - `label: React.ReactNode` (required)
@@ -1908,56 +1704,36 @@ AI 对话的输入框，支持附件、发送和停止。
 - Import: `import { ToolCall, ToolCallHeader, ToolCallContent, ToolCallInput, ToolCallOutput } from '@/components/ui/tool-call'`
 - Registry Deps: @glaze/status-pill, @glaze/style, @glaze/tokens
 
-**ToolCall Props:**
-- `defaultOpen: boolean` = false
-- `open: boolean`
-- `onOpenChange: (open: boolean) => void`
-- `className: string`
-- `children: React.ReactNode` (required)
-
 **ToolCallHeader Props:**
-- `name: string` (required) — Tool function name, e.g. `query_metrics`
-- `title: string` — Optional friendly Chinese title
+- `name: string` (required) — 工具函数名，如 `query_metrics`
+- `title: string` — 工具的中文名
 - `state: ToolCallState` (required)
 - `duration: string`
 - `icon: React.ReactNode`
-- `className: string`
 
 **ToolCallInput Props:**
 - `input: unknown` (required)
-- `label: string` = '调用参数'
-- `className: string`
+- `label: React.ReactNode` = '调用参数'
 
 **ToolCallOutput Props:**
 - `output: unknown`
 - `errorText: string`
-- `label: string` = '返回结果'
-- `className: string`
+- `label: React.ReactNode` = '返回结果'
 
-**Data Attributes:** `data-panel-open` (工具入参/输出详情已展开)
+**Data Attributes:** `data-panel-open` (工具入参/输出详情已展开), `data-tool-state` (调用状态（input-streaming | input-available | approval-requested | output-available | output-error）)
 
 ## AiPlan (执行计划) — `@glaze/ai-plan`
 
 AI 拆出的任务步骤和进度。
 - Install: `npx shadcn@latest add @glaze/ai-plan`
-- Import: `import { AiPlan, AiPlanHeader, AiPlanContent, AiPlanStep, AiPlanFooter } from '@/components/ui/ai-plan'`
-- Registry Deps: @glaze/progress, @glaze/style, @glaze/tokens
+- Import: `import { AiPlan, AiPlanHeader, AiPlanTitle, AiPlanDescription, AiPlanContent, AiPlanStep, AiPlanFooter } from '@/components/ui/ai-plan'`
+- Registry Deps: @glaze/style, @glaze/tokens
 
 **AiPlan Props:**
-- `defaultOpen: boolean` = true
-- `open: boolean`
-- `onOpenChange: (open: boolean) => void`
-- `className: string`
-- `children: React.ReactNode` (required)
-
-**AiPlanHeader Props:**
-- `title: React.ReactNode` (required)
-- `description: React.ReactNode`
-- `completed: number`
+- `completed: number` — 已完成步数，和 total 一起显示计数与进度条
 - `total: number`
+- `streaming: boolean` = false — 计划仍在生成，标题显示流光
 - `hue: Hue` = 'periwinkle'
-- `streaming: boolean` = false
-- `className: string`
 
 **AiPlanStep Props:**
 - `title: React.ReactNode` (required)
@@ -1965,25 +1741,21 @@ AI 拆出的任务步骤和进度。
 - `status: AiPlanStepStatus` = 'pending'
 - `duration: string`
 
-**Data Attributes:** `data-status` (计划步骤状态（pending | running | done | skipped | error）)
+**Data Attributes:** `data-streaming` (计划仍在生成), `data-status` (计划步骤状态（pending | running | done | skipped | error）)
 
 ## AiConfirmation (操作确认) — `@glaze/ai-confirmation`
 
 AI 执行敏感操作前，请人批准或拒绝。
 - Install: `npx shadcn@latest add @glaze/ai-confirmation`
-- Import: `import { AiConfirmation } from '@/components/ui/ai-confirmation'`
+- Import: `import { AiConfirmation, AiConfirmationHeader, AiConfirmationTitle, AiConfirmationDescription, AiConfirmationCommand, AiConfirmationActions, AiConfirmationApprove, AiConfirmationReject } from '@/components/ui/ai-confirmation'`
 - Registry Deps: @glaze/button, @glaze/status-pill, @glaze/style, @glaze/tokens
 
 **AiConfirmation Props:**
 - `state: AiConfirmationState` = 'requested'
 - `risk: AiConfirmationRisk` = 'medium'
-- `title: React.ReactNode` (required)
-- `description: React.ReactNode`
-- `command: string` — Optional tool name or command preview
-- `approveLabel: string` = '批准'
-- `rejectLabel: string` = '拒绝'
-- `onApprove: () => void`
-- `onReject: () => void`
+
+**AiConfirmationHeader Props:**
+- `icon: React.ReactNode` — 替换左侧的盾牌图标
 
 **Data Attributes:** `data-state` (审批状态（requested | approved | rejected）), `data-risk` (操作风险等级（low | medium | high）)
 
@@ -1992,37 +1764,24 @@ AI 执行敏感操作前，请人批准或拒绝。
 AI 回答的参考来源列表和行内角标。
 - Install: `npx shadcn@latest add @glaze/ai-sources`
 - Import: `import { AiSources, AiSourcesTrigger, AiSourcesContent, AiSourceItem, InlineCitation } from '@/components/ui/ai-sources'`
-- Registry Deps: @glaze/preview-card, @glaze/style, @glaze/tokens
-
-**AiSources Props:**
-- `defaultOpen: boolean` = false
-- `open: boolean`
-- `onOpenChange: (open: boolean) => void`
-- `className: string`
-- `children: React.ReactNode` (required)
+- Registry Deps: @glaze/motion, @glaze/style, @glaze/tokens
 
 **AiSourcesTrigger Props:**
-- `count: number` (required)
-- `label: string`
-- `className: string`
+- `count: number` — 来源数量；不传 children 时显示为「N 个来源」
 
 **AiSourceItem Props:**
-- `title: string` (required)
-- `url: string` (required)
-- `domain: string`
-- `snippet: string`
-- `score: number`
+- `title: React.ReactNode` (required)
+- `domain: string` — 不传时取 href 的域名
+- `snippet: React.ReactNode`
+- `score: number` — 相关度，0–1
 - `hue: Hue` = 'sky'
-- `className: string`
 
 **InlineCitation Props:**
-- `index: number | string` (required) — Citation index or short label, e.g. `1` or `docs`
-- `title: string` (required)
-- `url: string` (required)
-- `domain: string`
-- `snippet: string`
+- `index: number | string` (required) — 角标文字，如 `1`
+- `title: React.ReactNode` (required)
+- `domain: string` — 不传时取 href 的域名
+- `snippet: React.ReactNode`
 - `hue: Hue` = 'periwinkle'
-- `className: string`
 
 **Data Attributes:** `data-panel-open` (引用来源列表已展开)
 
@@ -2030,27 +1789,24 @@ AI 回答的参考来源列表和行内角标。
 
 AI 输出的代码块（支持 Diff）和终端。
 - Install: `npx shadcn@latest add @glaze/ai-code-block`
-- Import: `import { AiCodeBlock, AiTerminal } from '@/components/ui/ai-code-block'`
+- Import: `import { AiCodeBlock, AiCodeBlockHeader, AiCodeBlockTitle, AiCodeBlockActions, AiCodeBlockWrapButton, AiCodeBlockCopyButton, AiCodeBlockContent, AiTerminal } from '@/components/ui/ai-code-block'`
 - Registry Deps: @glaze/motion, @glaze/status-pill, @glaze/style
 
 **AiCodeBlock Props:**
 - `code: string` (required)
 - `language: string` = 'tsx'
-- `filename: string`
 - `showLineNumbers: boolean` = true
-- `diff: boolean` = false — Highlight +/- unified diff lines
-- `variant: 'light' | 'dark'` = 'light' — Surface variant: light (inside white/pastel card) or dark (ink terminal style)
-- `maxHeight: number` = 360
+- `diff: boolean` = false — 按统一 diff 格式给 +/- 行上色
+- `variant: 'light' | 'dark'` = 'light' — light 放在白卡或柔彩卡里，dark 为深色终端风格
 
 **AiTerminal Props:**
 - `command: string`
 - `output: string` (required)
 - `status: 'running' | 'success' | 'error'` = 'success'
 - `exitCode: number`
-- `cwd: string` = '~/workspace/glaze-ui'
-- `maxHeight: number` = 260
+- `cwd: string` = '~/projects/shop-web' — 标题栏显示的工作目录
 
-**Data Attributes:** `data-variant` (代码块表面模式（light | dark）)
+**Data Attributes:** `data-variant` (代码块底色（light | dark）), `data-status` (终端运行状态（running | success | error）)
 
 ## AiSuggestions (建议与任务队列) — `@glaze/ai-suggestions`
 
@@ -2060,39 +1816,46 @@ AI 输出的代码块（支持 Diff）和终端。
 - Registry Deps: @glaze/motion, @glaze/style, @glaze/tokens
 
 **AiSuggestions Props:**
-- `layout: 'wrap' | 'scroll'` = 'wrap' — Wrap chips across lines or scroll horizontally
+- `layout: 'wrap' | 'scroll'` = 'wrap' — 换行排列，或单行横向滚动
 
 **AiSuggestion Props:**
 - `suggestion: string` (required)
-- `onSelect: (suggestion: string) => void`
+- `onSelect: (suggestion: string) => void` — 点击时收到 suggestion 文本
 - `icon: React.ReactNode`
 - `hue: Hue` = 'periwinkle'
-- `variant: 'neutral' | 'tinted'` = 'neutral' — Soft neutral or tinted pastel chip
+- `variant: 'neutral' | 'tinted'` = 'neutral'
 
 **AiQueue Props:**
 - `items: AiQueueTask[]` (required)
-- `title: string` = '任务队列'
+- `title: React.ReactNode` = '任务队列'
 - `showCompleted: boolean` = true
+
+**Data Attributes:** `data-layout` (建议排列方式（wrap | scroll）), `data-variant` (建议样式（neutral | tinted）), `data-status` (队列任务状态（pending | running | completed）)
 
 ## AiContextMeter (上下文用量与模型选择) — `@glaze/ai-context-meter`
 
 Token 用量指示和模型选择器。
 - Install: `npx shadcn@latest add @glaze/ai-context-meter`
-- Import: `import { AiContextMeter, AiModelSelector } from '@/components/ui/ai-context-meter'`
-- Registry Deps: @glaze/motion, @glaze/progress, @glaze/style, @glaze/tokens
+- Import: `import { AiContextMeter, AiContextMeterTrigger, AiContextMeterContent, AiContextMeterHeader, AiContextMeterBreakdown, AiContextMeterDetails, AiModelSelector, AiModelSelectorTrigger, AiModelSelectorContent, AiModelSelectorLabel, AiModelSelectorItem } from '@/components/ui/ai-context-meter'`
+- Registry Deps: @glaze/motion, @glaze/style, @glaze/tokens
 
 **AiContextMeter Props:**
 - `usage: AiContextUsage` (required)
-- `surface: 'soft' | 'white'` = 'soft' — Trigger button style
-- `className: string`
+
+**AiContextMeterTrigger Props:**
+- `surface: 'soft' | 'white'` = 'soft' — soft 放在白色背景上，white 放在浅灰或柔彩背景上
 
 **AiModelSelector Props:**
-- `models: AiModelOption[]` (required)
 - `value: string` (required)
 - `onValueChange: (modelId: string) => void` (required)
+- `onOpenChange: (open: boolean) => void`
+
+**AiModelSelectorTrigger Props:**
+- `hue: Hue` = 'periwinkle' — 当前模型的颜色
 - `surface: 'soft' | 'white'` = 'soft'
-- `side: 'top' | 'bottom'` = 'top'
-- `className: string`
+
+**AiModelSelectorItem Props:**
+- `model: AiModelOption` (required)
 
 **Data Attributes:** `data-popup-open` (用量明细或模型选择浮层处于打开态)
 
@@ -2100,19 +1863,29 @@ Token 用量指示和模型选择器。
 
 AI 生成内容的预览面板、文件树和检查点。
 - Install: `npx shadcn@latest add @glaze/ai-artifact`
-- Import: `import { AiArtifact, AiFileTree, AiCheckpoint } from '@/components/ui/ai-artifact'`
+- Import: `import { AiArtifact, AiArtifactHeader, AiArtifactHeading, AiArtifactTitle, AiArtifactDescription, AiArtifactActions, AiArtifactViewToggle, AiArtifactCopyButton, AiArtifactContent, AiFileTree, AiCheckpoint } from '@/components/ui/ai-artifact'`
 - Registry Deps: @glaze/motion, @glaze/segmented-control, @glaze/style, @glaze/tokens
 
 **AiArtifact Props:**
-- `title: string` (required)
-- `subtitle: string`
-- `badge: string`
 - `hue: Hue` = 'periwinkle'
-- `preview: React.ReactNode` — Dual-mode view: interactive preview and raw source code
-- `code: React.ReactNode`
-- `copyText: string`
-- `defaultView: 'preview' | 'code'` = 'preview'
-- `extraActions: React.ReactNode`
+- `view: AiArtifactView` — 当前视图（受控）
+- `defaultView: AiArtifactView` = 'preview'
+- `onViewChange: (view: AiArtifactView) => void`
+
+**AiArtifactHeading Props:**
+- `icon: React.ReactNode` — 替换左侧的文件图标
+
+**AiArtifactTitle Props:**
+- `badge: React.ReactNode` — 标题后的小标签，如文件类型
+
+**AiArtifactViewToggle Props:**
+- `className: string`
+
+**AiArtifactCopyButton Props:**
+- `text: string` (required) — 复制到剪贴板的内容
+
+**AiArtifactContent Props:**
+- `view: AiArtifactView` — 只在对应视图下显示；不传时总是显示
 
 **AiFileTree Props:**
 - `nodes: AiFileTreeNode[]` (required)
@@ -2126,11 +1899,13 @@ AI 生成内容的预览面板、文件树和检查点。
 - `onRestore: () => void`
 - `restoreLabel: string` = '恢复到这里'
 
+**Data Attributes:** `data-view` (当前视图（preview | code）), `data-selected` (文件树中选中的文件)
+
 ## TopologyCanvas (拓扑画布) — `@glaze/topology-canvas`
 
 可缩放拖动的拓扑图，自动布局，点击高亮上下游。
 - Install: `npx shadcn@latest add @glaze/topology-canvas`
-- Import: `import { TopologyCanvas, useTopology } from '@/components/ui/topology-canvas'`
+- Import: `import { TopologyCanvas } from '@/components/ui/topology-canvas'`
 - Registry Deps: @glaze/style, @glaze/tokens, @glaze/topology, @glaze/topology-edge, @glaze/topology-group, @glaze/topology-node
 
 **TopologyCanvas Props:**
@@ -2153,7 +1928,9 @@ AI 生成内容的预览面板、文件树和检查点。
 - `autoLayout: boolean` — Automatically compute collision-free compound layout with Eclipse Layout Kernel (`elkjs`)
 - `layoutOptions: Omit<TopologyLayoutOptions, 'direction' | 'density'>` — Fine-grained ELK layout spacing & algorithm options when `autoLayout` is enabled
 - `fitViewKey: string | number` — Automatically re-fit viewport when `fitViewKey` changes
-- `className: string` — Container className (must supply explicit height or flex-1)
+- `className: string` — 加在画布容器上，可改尺寸、圆角、底色；容器默认撑满父元素
+- `nodeTypes: ReactFlowProps<TopologyFlowNode, TopologyFlowEdge>['nodeTypes']` — 自定义节点类型，和内置的 `topologyNode`、`topologyGroup` 合并；同名时替换内置节点。尺寸与内置卡片不同的节点，在节点上写 `width` / `height` 供自动布局使用
+- `edgeTypes: ReactFlowProps<TopologyFlowNode, TopologyFlowEdge>['edgeTypes']` — 自定义连线类型，和内置的 `topologyEdge` 合并；同名时替换内置连线
 - `children: React.ReactNode` — Floating overlay children (`TopologyToolbar`, `TopologyLegend`, `TopologyMinimap`, etc.)
 
 **Data Attributes:** `data-surface` (画布底面模式（canvas | transparent）), `data-direction` (当前布局方向（LR | TB）)
@@ -2162,7 +1939,7 @@ AI 生成内容的预览面板、文件树和检查点。
 
 服务器、数据库、网络设备等节点。
 - Install: `npx shadcn@latest add @glaze/topology-node`
-- Import: `import { TopologyKindIcon, TopologyNodeCard, TopologyNode } from '@/components/ui/topology-node'`
+- Import: `import { TopologyKindIcon, TopologyNodeCard, TopologyNodeHeader, TopologyNodeIcon, TopologyNodeTitle, TopologyNodeDescription, TopologyNodeStatusDot, TopologyNodeMetrics, TopologyNodeMetric, TopologyNodeFooter, TopologyNodeBadge, TopologyNodeHandle, useTopologyNodeState, TopologyNode } from '@/components/ui/topology-node'`
 - Registry Deps: @glaze/hue-tag, @glaze/item-icon, @glaze/status-dot, @glaze/status-pill, @glaze/style, @glaze/tokens, @glaze/topology
 
 **TopologyKindIcon Props:**
@@ -2170,11 +1947,21 @@ AI 生成内容的预览面板、文件树和检查点。
 - `size: number` = 18
 
 **TopologyNodeCard Props:**
-- `data: TopologyNodeData` (required) — Node data payload
-- `selected: boolean` = false — Whether the node is actively selected
-- `dimmed: boolean` = false — Dim non-matching nodes when a path trace or search filter is active
-- `effectiveStatus: Status` — Override visual status (e.g. cascaded fault status)
-- `density: 'compact' | 'detailed'` — Density override ('compact' | 'detailed')
+- `kind: TopologyNodeKind` = 'service' — 节点类型，决定默认图标和颜色
+- `hue: Hue` — 图标和选中描边的颜色，默认取节点类型的颜色
+- `tone: TileTone` = 'white' — 卡片底色
+- `status: Status` = 'normal' — 健康状态
+- `selected: boolean` = false — 选中
+- `dimmed: boolean` = false — 链路追踪或筛选时弱化
+- `density: 'compact' | 'detailed'` = 'detailed' — 密度：detailed 显示指标，compact 只显示标题
+
+**TopologyNodeMetric Props:**
+- `label: React.ReactNode` (required)
+- `value: React.ReactNode` (required)
+- `status: Status` — 数值按状态着色
+
+**TopologyNodeHandle Props:**
+- `position: Position` — 默认按画布方向放在左右（LR）或上下（TB）
 
 **Data Attributes:** `data-kind` (节点语义类型（service | database | firewall | switch 等 18 种）), `data-status` (当前健康状态（normal | warning | error | info | disabled）), `data-selected` (节点处于选中高亮态), `data-dimmed` (链路追踪或过滤时弱化显示)
 
@@ -2182,23 +1969,31 @@ AI 生成内容的预览面板、文件树和检查点。
 
 把节点框成一组，如 VPC、可用区、机柜。
 - Install: `npx shadcn@latest add @glaze/topology-group`
-- Import: `import { TopologyGroupSurface, TopologyGroup } from '@/components/ui/topology-group'`
+- Import: `import { TopologyGroupSurface, TopologyGroupHeader, TopologyGroupBadge, TopologyGroupTitle, TopologyGroupDescription, TopologyGroupSummary, TopologyGroupContent, TopologyGroup } from '@/components/ui/topology-group'`
 - Registry Deps: @glaze/hue-tag, @glaze/status-dot, @glaze/style, @glaze/tokens, @glaze/topology
 
 **TopologyGroupSurface Props:**
-- `data: TopologyGroupData` (required) — Group container metadata
-- `selected: boolean` = false — Whether the group container is currently selected
-- `dimmed: boolean` = false — Dim when outside an active trace
-- `effectiveStatus: Status` — Status override (e.g. from cascading fault impact)
+- `kind: TopologyGroupKind` = 'zone' — 分组类型，决定默认颜色和标签
+- `hue: Hue` — 颜色，默认取分组类型的颜色
+- `status: Status` = 'normal' — 区域汇总状态，降级和故障时改用橙色、红色
+- `selected: boolean` = false — 选中
+- `dimmed: boolean` = false — 链路追踪或筛选时弱化
 
-**Data Attributes:** `data-kind` (分组类型（vpc | az | subnet | cluster | vlan | rack | zone）), `data-status` (区域汇总状态), `data-selected` (分组被选中高亮)
+**Data Attributes:** `data-kind` (分组类型（vpc | az | subnet | cluster | vlan | rack | zone）), `data-status` (区域汇总状态), `data-selected` (分组被选中高亮), `data-dimmed` (链路追踪或过滤时弱化显示)
 
 ## TopologyEdge (拓扑连线) — `@glaze/topology-edge`
 
 节点之间的连线，可显示状态和流量动画。
 - Install: `npx shadcn@latest add @glaze/topology-edge`
-- Import: `import { TopologyEdge } from '@/components/ui/topology-edge'`
+- Import: `import { TopologyEdgeLabel, useTopologyEdgeState, TopologyEdge } from '@/components/ui/topology-edge'`
 - Registry Deps: @glaze/style, @glaze/tokens, @glaze/topology
+
+**TopologyEdgeLabel Props:**
+- `x: number` (required) — 标签中心点的画布坐标，取 `getSmoothStepPath` 等返回的 labelX
+- `y: number` (required) — 标签中心点的画布坐标，取 labelY
+- `status: Status` = 'normal' — 链路状态
+- `selected: boolean` = false — 选中
+- `dimmed: boolean` = false — 链路追踪或筛选时弱化
 
 **Data Attributes:** `data-status` (链路健康状态（normal | warning | error | disabled）), `data-selected` (链路被选中高亮)
 
@@ -2206,51 +2001,55 @@ AI 生成内容的预览面板、文件树和检查点。
 
 拓扑图的工具栏、图例和缩略图。
 - Install: `npx shadcn@latest add @glaze/topology-controls`
-- Import: `import { TopologyToolbar, TopologyLegend, TopologyMinimap } from '@/components/ui/topology-controls'`
+- Import: `import { TopologyToolbar, TopologyToolbarGroup, TopologyToolbarSeparator, TopologyToolbarButton, TopologyToolbarSearch, TopologyToolbarStatusFilter, TopologyToolbarDirectionToggle, TopologyToolbarFlowToggle, TopologyToolbarZoom, TopologyLegend, TopologyLegendItem, TopologyMinimap } from '@/components/ui/topology-controls'`
 - Registry Deps: @glaze/button, @glaze/status-dot, @glaze/style, @glaze/tokens, @glaze/tooltip, @glaze/topology
 
-**TopologyToolbar Props:**
-- `position: PanelPosition` = 'bottom-center' — Position on the topology canvas
-- `searchQuery: string` = '' — Search query value (enables inline pill search when `onSearchChange` is provided)
-- `onSearchChange: (value: string) => void` — Search query change handler
-- `statusFilter: 'all' | Status` = 'all' — Active status filter ('all' | 'normal' | 'warning' | 'error')
-- `onStatusFilterChange: (status: 'all' | Status) => void` — Status filter change handler
-- `onDirectionChange: (direction: TopologyDirection) => void` — Layout direction toggle handler ('LR' <-> 'TB')
-- `onAnimateFlowChange: (animated: boolean) => void` — Traffic flow animation toggle handler
-- `showZoomControls: boolean` = true — Show zoom in / zoom out / fitView controls
-- `compact: boolean` = false — Compact mode hides button text labels to fit narrow embedded canvases
-- `actions: React.ReactNode` — Extra action buttons rendered at the trailing end
-- `className: string`
+**TopologyToolbarButton Props:**
+- `tooltip: React.ReactNode` — 悬停提示
 
-**TopologyLegend Props:**
-- `position: PanelPosition` = 'bottom-left' — Position on the canvas
-- `items: TopologyLegendItem[]` = DEFAULT_LEGEND_ITEMS — Custom legend items; defaults to Glaze semantic health states
-- `className: string`
+**TopologyToolbarSearch Props:**
+- `value: string` = ''
+- `onValueChange: (value: string) => void`
 
-**TopologyMinimap Props:**
-- `position: PanelPosition` = 'bottom-right' — Position on the canvas
-- `width: number` = 168 — Minimap width in px
-- `height: number` = 108 — Minimap height in px
-- `className: string`
+**TopologyToolbarStatusFilter Props:**
+- `value: 'all' | Status` = 'all'
+- `onValueChange: (value: 'all' | Status) => void`
+
+**TopologyToolbarDirectionToggle Props:**
+- `onDirectionChange: (direction: TopologyDirection) => void`
+- `size: 'sm' | 'icon'` = 'sm' — sm 带文字（中屏以上显示），icon 只有图标
+
+**TopologyToolbarFlowToggle Props:**
+- `onAnimateFlowChange: (animated: boolean) => void`
+- `size: 'sm' | 'icon'` = 'sm' — sm 带文字（中屏以上显示），icon 只有图标
+
+**TopologyLegendItem Props:**
+- `status: Status` — 用状态圆点做标记
+- `color: string` — 标记颜色，`status` 未传时生效
+- `dashed: boolean` = false — 用虚线做标记，表示备用或逻辑链路
 
 ## TopologyInspector (拓扑详情面板) — `@glaze/topology-inspector`
 
 点击节点或连线后显示的详情面板。
 - Install: `npx shadcn@latest add @glaze/topology-inspector`
-- Import: `import { TopologyInspector } from '@/components/ui/topology-inspector'`
+- Import: `import { TopologyInspectorContent, TopologyInspectorHeader, TopologyInspectorTitle, TopologyInspectorDescription, TopologyInspectorClose, TopologyInspectorBody, TopologyInspectorSection, TopologyInspectorLabel, TopologyInspectorMetrics, TopologyInspectorMetric, TopologyInspectorItem, TopologyInspectorFooter, TopologyInspector } from '@/components/ui/topology-inspector'`
 - Registry Deps: @glaze/button, @glaze/hue-tag, @glaze/item-icon, @glaze/scroll-area, @glaze/spark-chart, @glaze/status-dot, @glaze/status-pill, @glaze/style, @glaze/tokens, @glaze/topology, @glaze/topology-node
 
+**TopologyInspectorMetric Props:**
+- `label: React.ReactNode` (required)
+- `value: React.ReactNode` (required)
+- `status: Status` — 数值按状态着色
+
 **TopologyInspector Props:**
-- `nodes: TopologyFlowNode[]` (required) — All nodes in the current topology graph
-- `edges: TopologyFlowEdge[]` (required) — All edges in the current topology graph
-- `selection: TopologySelection | null` (required) — Currently selected node or edge
-- `onClose: () => void` — Close inspector callback
-- `onSelect: (selection: TopologySelection) => void` — Jump to another node or edge from upstream/downstream hops
-- `nodeStatusOverrides: Map<string, Status>` — Optional status overrides (e.g. fault simulation)
-- `edgeStatusOverrides: Map<string, Status>` — Optional edge status overrides
-- `isFaultInjected: boolean` = false — Whether the selected node is currently injected as a simulated fault
-- `onToggleFault: (nodeId: string) => void` — Optional handler to toggle fault simulation on the selected node
-- `footerActions: React.ReactNode` — Custom footer actions
-- `className: string`
+- `nodes: TopologyFlowNode[]` (required) — 画布上的全部节点
+- `edges: TopologyFlowEdge[]` (required) — 画布上的全部连线
+- `selection: TopologySelection | null` (required) — 当前选中的节点或连线，为空时不渲染
+- `onClose: () => void` — 点关闭按钮；不传则不显示关闭按钮
+- `onSelect: (selection: TopologySelection) => void` — 点上下游、端点或分组成员时跳转
+- `nodeStatusOverrides: Map<string, Status>` — 节点状态覆盖，如故障模拟
+- `edgeStatusOverrides: Map<string, Status>` — 连线状态覆盖
+- `isFaultInjected: boolean` — 选中节点正处于模拟故障
+- `onToggleFault: (nodeId: string) => void` — 传入后在节点详情底部显示「模拟故障 / 恢复节点」按钮
+- `footerActions: React.ReactNode` — 节点详情底部的其它操作
 
 **Data Attributes:** `data-kind` (当前检查对象类型（edge | group | 节点类型）), `data-status` (当前对象健康状态)

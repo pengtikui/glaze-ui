@@ -29,7 +29,7 @@ export function FileListCard({
               key={f.name}
               className="flex items-center gap-3 rounded-inner bg-glaze-n25 px-3 py-2.5"
             >
-              <ItemIcon hue={meta.hue} size="sm" radius="icon">
+              <ItemIcon hue={meta.hue} size="sm" className="rounded-icon">
                 {meta.icon}
               </ItemIcon>
               <div className="min-w-0 flex-1">

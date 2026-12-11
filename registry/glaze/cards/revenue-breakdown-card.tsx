@@ -24,7 +24,7 @@ export function RevenueBreakdownCard({
             {total}
           </div>
         </div>
-        <StatusPill status="normal" label={delta} showDot={false} />
+        <StatusPill status="normal" showDot={false}>{delta}</StatusPill>
       </div>
       <div className="flex h-3 w-full overflow-hidden rounded-full bg-glaze-n50">
         {channels.map((c) => (

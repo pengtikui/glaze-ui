@@ -1,4 +1,4 @@
-import { Avatar } from '@/components/ui/avatar'
+import { Avatar, AvatarFallback } from '@/components/ui/avatar'
 import { Tile } from '@/components/ui/tile'
 import type { Hue, TileTone } from '@/lib/tokens'
 
@@ -20,7 +20,7 @@ export function ActivityFeedCard({
             key={i}
             className="flex items-start gap-3 border-b border-glaze-n150 pb-2.5 last:border-b-0 last:pb-0"
           >
-            <Avatar fallback={f.initials} hue={f.hue} size="sm" />
+            <Avatar hue={f.hue} size="sm"><AvatarFallback>{f.initials}</AvatarFallback></Avatar>
             <div className="min-w-0 flex-1">
               <div className="text-[13px] leading-snug text-glaze-n900">
                 <strong className="font-bold">{f.user}</strong>{' '}

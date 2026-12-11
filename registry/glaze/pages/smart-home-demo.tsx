@@ -49,11 +49,11 @@ export function SmartHomeDemoPage() {
         </div>
 
         <div className="flex flex-wrap items-center gap-3">
-          <StatusPill status="normal" label="安防正常" />
+          <StatusPill status="normal">安防正常</StatusPill>
           <SegmentedControl
             value={scene}
             onValueChange={handleScene}
-            listClassName="bg-glaze-n100"
+            className="bg-glaze-n100"
             options={[
               { value: 'home', label: '回家' },
               { value: 'movie', label: '影院' },

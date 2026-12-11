@@ -118,7 +118,7 @@ export function StockQuoteCard({
           (Number(v) + base).toLocaleString('zh-CN', { maximumFractionDigits: 3 })
         }
         tone={tone}
-        height={38}
+        className="h-9.5"
       />
     </Tile>
   )

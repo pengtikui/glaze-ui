@@ -40,7 +40,6 @@ export function AreaTrendCard({
           xKey="idx"
           series={[{ dataKey: 'value', label: title, color: accentColor, strokeWidth: 2.5, fillOpacity: 0.2 }]}
           tone={tone}
-          height="100%"
           showGrid
           showXAxis={false}
           showYAxis={false}

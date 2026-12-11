@@ -18,6 +18,13 @@ import {
   TopologyLegend,
   TopologyMinimap,
   TopologyToolbar,
+  TopologyToolbarDirectionToggle,
+  TopologyToolbarFlowToggle,
+  TopologyToolbarGroup,
+  TopologyToolbarSearch,
+  TopologyToolbarSeparator,
+  TopologyToolbarStatusFilter,
+  TopologyToolbarZoom,
 } from '@/components/ui/topology-controls'
 import { TopologyInspector } from '@/components/ui/topology-inspector'
 import type { Status } from '@/lib/tokens'
@@ -78,7 +85,7 @@ const CLOUD_NODES: TopologyFlowNode[] = [
       hue: 'sky',
       status: 'normal',
       badge: 'HTTP/3',
-      address: 'edge.glaze.cloud',
+      address: 'edge.yunfan.cloud',
       location: 'Global Anycast',
       layer: '边缘接入',
       description: '全球 CDN 与 WAF，拦截异常爬虫和 DDoS 流量。',
@@ -888,12 +895,12 @@ export function NetworkTopologyDemoPage() {
         <div className="flex items-center gap-2">
           <div className="hidden items-center gap-3 rounded-full bg-glaze-n0 px-3.5 py-2 text-[12px] font-semibold lg:flex">
             <span className="inline-flex items-center gap-1.5 text-glaze-mint-700">
-              <StatusDot status="normal" size="sm" animated={false} />
+              <StatusDot status="normal" size="sm" />
               <span>{summary.normal} 正常</span>
             </span>
             {summary.warn > 0 && (
               <span className="inline-flex items-center gap-1.5 text-glaze-peach-700">
-                <StatusDot status="warning" size="sm" animated={false} />
+                <StatusDot status="warning" size="sm" />
                 <span>{summary.warn} 降级</span>
               </span>
             )}
@@ -959,15 +966,16 @@ export function NetworkTopologyDemoPage() {
             </div>
           )}
 
-          <TopologyToolbar
-            position="bottom-center"
-            searchQuery={searchQuery}
-            onSearchChange={setSearchQuery}
-            statusFilter={statusFilter}
-            onStatusFilterChange={setStatusFilter}
-            onDirectionChange={setDirection}
-            onAnimateFlowChange={setAnimateFlow}
-          />
+          <TopologyToolbar position="bottom-center">
+            <TopologyToolbarSearch value={searchQuery} onValueChange={setSearchQuery} />
+            <TopologyToolbarStatusFilter value={statusFilter} onValueChange={setStatusFilter} />
+            <TopologyToolbarGroup>
+              <TopologyToolbarDirectionToggle onDirectionChange={setDirection} />
+              <TopologyToolbarFlowToggle onAnimateFlowChange={setAnimateFlow} />
+            </TopologyToolbarGroup>
+            <TopologyToolbarSeparator />
+            <TopologyToolbarZoom />
+          </TopologyToolbar>
 
           <TopologyMinimap position="bottom-right" className="hidden md:block" />
         </TopologyCanvas>
@@ -981,7 +989,7 @@ export function NetworkTopologyDemoPage() {
                 setSelection(null)
               }
             }}
-            className="fixed inset-0 z-30 flex items-end justify-center bg-glaze-sky-dark/18 dark:bg-black/45 p-3 md:pointer-events-none md:absolute md:inset-auto md:top-3 md:right-4 md:bottom-20 md:z-20 md:w-[356px] md:items-start md:justify-end md:bg-transparent md:p-0"
+            className="fixed inset-0 z-30 flex items-end justify-center bg-glaze-sky-dark/18 dark:bg-glaze-canvas/45 p-3 md:pointer-events-none md:absolute md:inset-auto md:top-3 md:right-4 md:bottom-20 md:z-20 md:w-[356px] md:items-start md:justify-end md:bg-transparent md:p-0"
           >
             <TopologyInspector
               nodes={layoutNodes}

@@ -41,8 +41,7 @@ export function GaugeCard({
           color={accentColor ?? theme.accent}
           trackColor={theme.track}
           tone={tone}
-          width={142}
-          height={82}
+          className="h-20.5 w-35.5"
           barSize={12}
         />
       </div>

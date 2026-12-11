@@ -3,7 +3,7 @@ import { addDays, differenceInCalendarDays, format } from 'date-fns'
 import { CalendarBlank } from '@phosphor-icons/react'
 import { Button } from '@/components/ui/button'
 import { Calendar, type DateRange } from '@/components/ui/calendar'
-import { Popover } from '@/components/ui/popover'
+import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover'
 import { Tile } from '@/components/ui/tile'
 import { PRESS_CLASS } from '@/lib/motion'
 import { TILE_THEMES, type Hue, type TileTone } from '@/lib/tokens'
@@ -77,26 +77,26 @@ export function DateRangeCard({
           {range?.to ? format(range.to, 'MM/dd') : '结束日期'}
         </span>
 
-        <Popover
-          trigger={
-            <Button variant="secondary" size="sm">
-              <CalendarBlank size={15} weight="bold" />
-              <span>修改区间</span>
-            </Button>
-          }
-          side="bottom"
-          align="end"
-          className="w-auto p-3"
-        >
-          <Calendar
-            mode="range"
-            surface="embedded"
-            size="sm"
-            accent={accent}
-            selected={range}
-            onSelect={applyRange}
-            defaultMonth={range?.from ?? DEFAULT_FROM}
+        <Popover>
+          <PopoverTrigger
+            render={
+              <Button variant="secondary" size="sm">
+                <CalendarBlank size={15} weight="bold" />
+                <span>修改区间</span>
+              </Button>
+            }
           />
+          <PopoverContent side="bottom" align="end" className="w-auto p-3">
+            <Calendar
+              mode="range"
+              surface="embedded"
+              size="sm"
+              accent={accent}
+              selected={range}
+              onSelect={applyRange}
+              defaultMonth={range?.from ?? DEFAULT_FROM}
+            />
+          </PopoverContent>
         </Popover>
       </div>
 

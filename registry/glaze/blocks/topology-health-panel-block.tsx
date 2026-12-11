@@ -5,7 +5,11 @@ import { UptimeStripCard } from '@/components/cards/uptime-strip-card'
 import { Button } from '@/components/ui/button'
 import { Tile } from '@/components/ui/tile'
 import { TopologyCanvas } from '@/components/ui/topology-canvas'
-import { TopologyLegend, TopologyToolbar } from '@/components/ui/topology-controls'
+import {
+  TopologyLegend,
+  TopologyToolbar,
+  TopologyToolbarZoom,
+} from '@/components/ui/topology-controls'
 import { useToast } from '@/components/ui/toast'
 import type { Status } from '@/lib/tokens'
 import type { TopologyFlowEdge, TopologyFlowNode } from '@/lib/topology'
@@ -80,8 +84,8 @@ export function TopologyHealthPanelBlock() {
           ]}
         />
         <Tile tone="sky-dark" className="justify-between gap-3">
-          <span className="text-[13px] font-semibold text-white/75">故障演练</span>
-          <div className="font-glaze-display text-[20px] font-extrabold text-white">
+          <span className="text-[13px] font-semibold text-glaze-n0/75">故障演练</span>
+          <div className="font-glaze-display text-[20px] font-extrabold text-glaze-n0">
             {faultInjected ? 'Redis 延迟中' : '未开始'}
           </div>
           <Button
@@ -113,7 +117,9 @@ export function TopologyHealthPanelBlock() {
           surface="canvas"
           className="h-full w-full rounded-inner"
         >
-          <TopologyToolbar />
+          <TopologyToolbar>
+            <TopologyToolbarZoom />
+          </TopologyToolbar>
           <TopologyLegend />
         </TopologyCanvas>
       </Tile>

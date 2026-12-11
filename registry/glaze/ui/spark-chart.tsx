@@ -9,6 +9,7 @@ import {
   Rectangle,
   type BarShapeProps,
 } from 'recharts'
+import { cn } from 'cn'
 import { HUE_PALETTES, type Hue, type TileTone } from '@/lib/tokens'
 import {
   CHART_ANIMATION_DURATION,
@@ -20,26 +21,26 @@ import {
   type ChartConfig,
 } from '@/components/ui/chart'
 
-export type SparkChartDataItem = number | { label?: string; value: number }
-
-export interface SparkChartProps {
+export interface SparkChartProps extends Omit<React.ComponentProps<'div'>, 'children' | 'color'> {
   data: SparkChartDataItem[]
   variant?: 'line' | 'area' | 'bar'
+  /** 主色，优先于 hue */
   color?: string
   hue?: Hue
+  /** 柱状迷你图里非末根柱子的颜色 */
   mutedColor?: string
   highlightLast?: boolean
   curve?: 'monotone' | 'natural' | 'linear'
   strokeWidth?: number
-  height?: number | string
   label?: string
   unit?: string
   showTooltip?: boolean
   valueFormatter?: (value: number | string) => React.ReactNode
   tone?: TileTone
   animate?: boolean
-  className?: string
 }
+
+export type SparkChartDataItem = number | { label?: string; value: number }
 
 export function SparkChart({
   data,
@@ -50,7 +51,6 @@ export function SparkChart({
   highlightLast = true,
   curve = 'monotone',
   strokeWidth = 2.4,
-  height = 36,
   label = '数值',
   unit,
   showTooltip = true,
@@ -58,6 +58,7 @@ export function SparkChart({
   tone,
   animate = true,
   className,
+  ...props
 }: SparkChartProps) {
   const uid = React.useId().replace(/:/g, '')
   const theme = useChartTheme(tone)
@@ -88,85 +89,70 @@ export function SparkChart({
           ? { fill: theme.cursorFill, radius: 4 }
           : { stroke: theme.cursorStroke, strokeWidth: 1, strokeDasharray: '3 3' }
       }
-      content={(tooltipProps) => (
+      content={
         <ChartTooltipContent
-          active={tooltipProps.active}
-          payload={tooltipProps.payload}
-          label={tooltipProps.label}
           surface="ink"
           compact
           hideLabel={normalized.every((d, i) => d.label === `#${i + 1}`)}
           valueFormatter={valueFormatter ? (v) => valueFormatter(v) : undefined}
         />
-      )}
+      }
     />
   ) : null
 
-  if (variant === 'bar') {
-    const lastIdx = normalized.length - 1
-    return (
-      <ChartContainer config={config} tone={tone} height={height} className={className}>
-        <RechartsBarChart
-          data={normalized}
-          barCategoryGap="18%"
-          margin={{ top: 2, right: 0, bottom: 0, left: 0 }}
-        >
-          {tooltip}
-          <Bar
-            dataKey="value"
-            name={label}
-            fill={accent}
-            radius={[3, 3, 2, 2]}
-            shape={(barProps: BarShapeProps) => (
-              <Rectangle
-                {...barProps}
-                fill={!highlightLast || barProps.index === lastIdx ? accent : muted}
-              />
-            )}
-            isAnimationActive={animate}
-            animationDuration={CHART_ANIMATION_DURATION}
-            animationEasing={CHART_ANIMATION_EASING}
-          />
-        </RechartsBarChart>
-      </ChartContainer>
-    )
-  }
-
-  if (variant === 'area') {
-    return (
-      <ChartContainer config={config} tone={tone} height={height} className={className}>
-        <RechartsAreaChart
-          data={normalized}
-          margin={{ top: 3, right: 2, bottom: 2, left: 2 }}
-        >
-          <defs>
-            <linearGradient id={`glaze-spark-${uid}`} x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0%" stopColor={accent} stopOpacity={0.26} />
-              <stop offset="100%" stopColor={accent} stopOpacity={0.02} />
-            </linearGradient>
-          </defs>
-          {tooltip}
-          <Area
-            type={curve}
-            dataKey="value"
-            name={label}
-            stroke={accent}
-            strokeWidth={strokeWidth}
-            strokeLinecap="round"
-            fill={`url(#glaze-spark-${uid})`}
-            dot={false}
-            activeDot={{ r: 3.5, fill: accent, stroke: theme.tile.bg, strokeWidth: 1.5 }}
-            isAnimationActive={animate}
-            animationDuration={CHART_ANIMATION_DURATION}
-            animationEasing={CHART_ANIMATION_EASING}
-          />
-        </RechartsAreaChart>
-      </ChartContainer>
-    )
-  }
-
-  return (
-    <ChartContainer config={config} tone={tone} height={height} className={className}>
+  const lastIdx = normalized.length - 1
+  const chart =
+    variant === 'bar' ? (
+      <RechartsBarChart
+        data={normalized}
+        barCategoryGap="18%"
+        margin={{ top: 2, right: 0, bottom: 0, left: 0 }}
+      >
+        {tooltip}
+        <Bar
+          dataKey="value"
+          name={label}
+          fill={accent}
+          radius={[3, 3, 2, 2]}
+          shape={(barProps: BarShapeProps) => (
+            <Rectangle
+              {...barProps}
+              fill={!highlightLast || barProps.index === lastIdx ? accent : muted}
+            />
+          )}
+          isAnimationActive={animate}
+          animationDuration={CHART_ANIMATION_DURATION}
+          animationEasing={CHART_ANIMATION_EASING}
+        />
+      </RechartsBarChart>
+    ) : variant === 'area' ? (
+      <RechartsAreaChart
+        data={normalized}
+        margin={{ top: 3, right: 2, bottom: 2, left: 2 }}
+      >
+        <defs>
+          <linearGradient id={`glaze-spark-${uid}`} x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stopColor={accent} stopOpacity={0.26} />
+            <stop offset="100%" stopColor={accent} stopOpacity={0.02} />
+          </linearGradient>
+        </defs>
+        {tooltip}
+        <Area
+          type={curve}
+          dataKey="value"
+          name={label}
+          stroke={accent}
+          strokeWidth={strokeWidth}
+          strokeLinecap="round"
+          fill={`url(#glaze-spark-${uid})`}
+          dot={false}
+          activeDot={{ r: 3.5, fill: accent, stroke: theme.tile.bg, strokeWidth: 1.5 }}
+          isAnimationActive={animate}
+          animationDuration={CHART_ANIMATION_DURATION}
+          animationEasing={CHART_ANIMATION_EASING}
+        />
+      </RechartsAreaChart>
+    ) : (
       <RechartsLineChart
         data={normalized}
         margin={{ top: 3, right: 2, bottom: 3, left: 2 }}
@@ -187,6 +173,16 @@ export function SparkChart({
           animationEasing={CHART_ANIMATION_EASING}
         />
       </RechartsLineChart>
+    )
+
+  return (
+    <ChartContainer
+      config={config}
+      tone={tone}
+      className={cn('aspect-auto h-9', className)}
+      {...props}
+    >
+      {chart}
     </ChartContainer>
   )
 }

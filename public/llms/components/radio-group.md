@@ -18,6 +18,8 @@ npx shadcn@latest add @glaze/radio-group
 
 ### RadioGroup
 
+Extends: `React.ComponentProps<typeof BaseRadioGroup>`
+
 Inherits standard Base UI / HTML element props.
 
 ### Data Attributes (Base UI State)
@@ -33,12 +35,14 @@ import * as React from 'react'
 import { RadioGroup as BaseRadioGroup } from '@base-ui/react/radio-group'
 import { cn } from 'cn'
 
+/** 单选框组，里面放 Radio。 */
 export function RadioGroup({
   className,
   ...props
-}: React.ComponentPropsWithoutRef<typeof BaseRadioGroup>) {
+}: React.ComponentProps<typeof BaseRadioGroup>) {
   return (
     <BaseRadioGroup
+      data-slot="radio-group"
       className={cn('flex flex-col gap-2.5', className)}
       {...props}
     />

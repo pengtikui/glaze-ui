@@ -51,8 +51,6 @@ export function RingCard({
         color={theme.accent}
         trackColor={theme.track}
         tone={tone}
-        width={96}
-        height={96}
         barSize={11}
       />
     </Tile>

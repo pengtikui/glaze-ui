@@ -33,7 +33,7 @@ export function RadialScoreCard({
           <RadialChart
             data={rings}
             tone={tone}
-            height={112}
+            className="h-28"
             innerRadius="38%"
             outerRadius="96%"
             barSize={8}

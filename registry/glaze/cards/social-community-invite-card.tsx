@@ -1,11 +1,11 @@
 import * as React from 'react'
 import { Check, Plus } from '@phosphor-icons/react'
-import { AvatarGroup, type AvatarGroupItem } from '@/components/ui/avatar'
+import { Avatar, AvatarFallback, AvatarGroup, AvatarGroupCount, AvatarImage } from '@/components/ui/avatar'
 import { StatusDot } from '@/components/ui/status-dot'
 import { Tile } from '@/components/ui/tile'
 import { PRESS_CLASS } from '@/lib/motion'
 import { getSocialPlatform, SocialPlatformBadge, type SocialPlatformId } from '@/lib/social'
-import { SEMANTIC_TOKENS, TILE_THEMES, type TileTone, glass } from '@/lib/tokens'
+import { alpha, SEMANTIC_TOKENS, TILE_THEMES, type Hue, type TileTone, glass } from '@/lib/tokens'
 
 export interface SocialCommunityInviteCardProps {
   /** 社区平台（如 discord / telegram / zsxq / qq / slack / feishu / wechat） */
@@ -19,7 +19,7 @@ export interface SocialCommunityInviteCardProps {
   /** 总成员数文案，如 12.4K 成员 */
   memberCount: string
   /** 活跃成员头像组 */
-  members?: AvatarGroupItem[]
+  members?: { label: string; hue: Hue; src?: string }[]
   /** 邀请链接 */
   inviteUrl?: string
   /** 加入切换回调 */
@@ -28,7 +28,7 @@ export interface SocialCommunityInviteCardProps {
   tone?: TileTone
 }
 
-const DEFAULT_MEMBERS: AvatarGroupItem[] = [
+const DEFAULT_MEMBERS: { label: string; hue: Hue; src?: string }[] = [
   { label: '林', hue: 'sky' },
   { label: '周', hue: 'rose' },
   { label: '陈', hue: 'mint' },
@@ -51,7 +51,7 @@ export function SocialCommunityInviteCard({
   const preset = getSocialPlatform(platform)
 
   const chipBg = theme.dark
-    ? 'rgba(255,255,255,0.14)'
+    ? alpha(theme.ink, 14)
     : theme.id === 'white'
       ? 'var(--glaze-n25)'
       : glass(0.72)
@@ -72,11 +72,11 @@ export function SocialCommunityInviteCard({
         <span
           className="inline-flex items-center gap-1.5 rounded-full px-2.5 py-0.5 text-[11px] font-semibold"
           style={{
-            backgroundColor: theme.dark ? 'rgba(255,255,255,0.16)' : SEMANTIC_TOKENS.normal.pillBg,
-            color: theme.dark ? '#FFFFFF' : SEMANTIC_TOKENS.normal.ink,
+            backgroundColor: theme.dark ? alpha(theme.ink, 16) : SEMANTIC_TOKENS.normal.pillBg,
+            color: theme.dark ? theme.ink : SEMANTIC_TOKENS.normal.ink,
           }}
         >
-          <StatusDot status="normal" size="sm" animated />
+          <StatusDot status="normal" size="sm" mode="ripple" />
           <span>{onlineCount}</span>
         </span>
       </div>
@@ -92,14 +92,19 @@ export function SocialCommunityInviteCard({
       </div>
 
       <div className="flex items-center justify-between gap-2">
-        <AvatarGroup
-          items={members}
-          max={3}
-          size="xs"
-          ringColor={theme.bg}
-          overflowBg={chipBg}
-          overflowFg={theme.ink}
-        />
+        <AvatarGroup>
+          {members.slice(0, 3).map((m, idx) => (
+            <Avatar key={idx} hue={m.hue} size="xs">
+              {m.src && <AvatarImage src={m.src} alt={m.label} />}
+              <AvatarFallback>{m.label}</AvatarFallback>
+            </Avatar>
+          ))}
+          {members.length > 3 && (
+            <AvatarGroupCount size="xs" style={{ backgroundColor: chipBg, color: theme.ink }}>
+              +{members.length - 3}
+            </AvatarGroupCount>
+          )}
+        </AvatarGroup>
 
         <button
           type="button"

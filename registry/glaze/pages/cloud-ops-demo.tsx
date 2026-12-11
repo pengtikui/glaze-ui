@@ -39,7 +39,7 @@ export function CloudOpsDemoPage() {
         </div>
 
         <div className="flex items-center gap-2.5">
-          <StatusPill status="normal" label="SLA 99.98%" />
+          <StatusPill status="normal">SLA 99.98%</StatusPill>
           <Button
             variant="primary"
             onClick={() => toast({ title: '巡检已开始', description: '18 个接入点', status: 'info' })}

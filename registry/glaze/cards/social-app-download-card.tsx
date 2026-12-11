@@ -3,7 +3,7 @@ import { Check, CloudArrowDown, Sparkle, Star } from '@phosphor-icons/react'
 import { Tile } from '@/components/ui/tile'
 import { PRESS_CLASS } from '@/lib/motion'
 import { SocialPlatformBadge } from '@/lib/social'
-import { HUE_PALETTES, SEMANTIC_TOKENS, TILE_THEMES, type Hue, type TileTone, glass } from '@/lib/tokens'
+import { alpha, HUE_PALETTES, SEMANTIC_TOKENS, TILE_THEMES, type Hue, type TileTone, glass } from '@/lib/tokens'
 
 export interface SocialAppDownloadCardProps {
   /** 应用商店渠道：appstore 或 googleplay */
@@ -54,7 +54,7 @@ export function SocialAppDownloadCard({
   const palette = HUE_PALETTES[appIconHue]
 
   const chipBg = theme.dark
-    ? 'rgba(255,255,255,0.14)'
+    ? alpha(theme.ink, 14)
     : theme.id === 'white'
       ? 'var(--glaze-n25)'
       : glass(0.72)
@@ -80,7 +80,7 @@ export function SocialAppDownloadCard({
               background: appIconSrc
                 ? undefined
                 : `linear-gradient(135deg, ${palette[300]} 0%, ${palette[500]} 100%)`,
-              color: '#FFFFFF',
+              color: 'var(--glaze-on-accent)',
             }}
           >
             {appIconSrc ? (
@@ -122,7 +122,7 @@ export function SocialAppDownloadCard({
             backgroundColor:
               phase === 'done'
                 ? theme.dark
-                  ? 'rgba(255,255,255,0.18)'
+                  ? alpha(theme.ink, 18)
                   : SEMANTIC_TOKENS.normal.pillBg
                 : store === 'appstore'
                   ? HUE_PALETTES.sky[500]
@@ -130,9 +130,9 @@ export function SocialAppDownloadCard({
             color:
               phase === 'done'
                 ? theme.dark
-                  ? '#FFFFFF'
+                  ? theme.ink
                   : SEMANTIC_TOKENS.normal.ink
-                : '#FFFFFF',
+                : 'var(--glaze-on-accent)',
           }}
         >
           {phase === 'done' ? (

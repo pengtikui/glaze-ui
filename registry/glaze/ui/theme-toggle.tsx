@@ -6,12 +6,12 @@ import { useTheme, type ThemePreference } from '@/lib/theme'
 
 export interface ThemeToggleProps
   extends Omit<React.HTMLAttributes<HTMLElement>, 'onChange'> {
-  /** `icon`: one-tap light ⇄ dark button. `segmented`: light / dark / system pill group. */
+  /** icon 单个按钮在浅色、深色间切换；segmented 浅色、深色、跟随系统三选一 */
   variant?: 'icon' | 'segmented'
   size?: 'sm' | 'md'
-  /** Show text labels next to the icons in the `segmented` variant. */
+  /** segmented 样式下在图标旁显示文字 */
   showLabels?: boolean
-  /** Called after the preference changes. */
+  /** 切换后的回调 */
   onThemeChange?: (theme: ThemePreference) => void
 }
 
@@ -47,6 +47,7 @@ export function ThemeToggle({
   if (variant === 'segmented') {
     return (
       <div
+        data-slot="theme-toggle"
         role="radiogroup"
         aria-label="主题"
         className={cn(
@@ -101,6 +102,7 @@ export function ThemeToggle({
 
   return (
     <button
+      data-slot="theme-toggle"
       type="button"
       aria-label={label}
       title={label}

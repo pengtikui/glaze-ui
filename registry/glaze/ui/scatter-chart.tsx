@@ -14,22 +14,17 @@ import {
   CHART_ANIMATION_EASING,
   ChartContainer,
   ChartLegend,
+  ChartLegendContent,
   ChartTooltip,
   ChartTooltipContent,
+  chartLegendOrder,
   resolveSeriesColor,
+  useChartHiddenKeys,
   useChartTheme,
   type ChartConfig,
 } from '@/components/ui/chart'
 
-export interface ScatterSeries {
-  id?: string
-  name: string
-  data: readonly object[]
-  color?: string
-  hue?: Hue
-}
-
-export interface ScatterChartProps {
+export interface ScatterChartProps extends Omit<React.ComponentProps<'div'>, 'children'> {
   series: ScatterSeries[]
   xKey: string
   yKey: string
@@ -40,18 +35,27 @@ export interface ScatterChartProps {
   yUnit?: string
   zRange?: [number, number]
   tone?: TileTone
-  height?: number | string
   showGrid?: boolean
   showXAxis?: boolean
   showYAxis?: boolean
   showTooltip?: boolean
   showLegend?: boolean
+  /** 点图例显示 / 隐藏序列 */
   interactiveLegend?: boolean
   xTickFormatter?: (value: unknown) => string
   yTickFormatter?: (value: unknown) => string
   yAxisWidth?: number | 'auto'
   animate?: boolean
-  className?: string
+  /** 追加到 Recharts 图表里的元素，如 ReferenceArea、自定义的 ChartTooltip */
+  children?: React.ReactNode
+}
+
+export interface ScatterSeries {
+  id?: string
+  name: string
+  data: readonly object[]
+  color?: string
+  hue?: Hue
 }
 
 export function ScatterChart({
@@ -65,7 +69,6 @@ export function ScatterChart({
   yUnit,
   zRange = [48, 280],
   tone,
-  height = 220,
   showGrid = true,
   showXAxis = true,
   showYAxis = true,
@@ -77,9 +80,11 @@ export function ScatterChart({
   yAxisWidth = 'auto',
   animate = true,
   className,
+  children,
+  ...props
 }: ScatterChartProps) {
   const theme = useChartTheme(tone)
-  const [hiddenKeys, setHiddenKeys] = React.useState<Set<string>>(() => new Set())
+  const [hiddenKeys, toggleKey] = useChartHiddenKeys()
 
   const resolvedSeries = React.useMemo(
     () =>
@@ -105,94 +110,78 @@ export function ScatterChart({
     return out
   }, [resolvedSeries, xKey, yKey, xLabel, yLabel, xUnit, yUnit])
 
-  const toggleKey = React.useCallback((key: string) => {
-    setHiddenKeys((prev) => {
-      const next = new Set(prev)
-      if (next.has(key)) next.delete(key)
-      else next.add(key)
-      return next
-    })
-  }, [])
-
   return (
-    <div className={cn('flex w-full min-w-0 flex-col gap-2.5', className)}>
-      {showLegend && (
-        <ChartLegend
-          tone={tone}
-          items={resolvedSeries.map((s) => ({
-            key: s.key,
-            label: s.name,
-            color: s.resolvedColor,
-          }))}
-          hiddenKeys={interactiveLegend ? hiddenKeys : undefined}
-          onToggleKey={interactiveLegend ? toggleKey : undefined}
-        />
-      )}
-      <ChartContainer config={config} tone={tone} height={height}>
-        <RechartsScatterChart margin={{ top: 10, right: 16, bottom: 4, left: 6 }}>
-          {showGrid && (
-            <CartesianGrid stroke={theme.gridColor} strokeDasharray="3 4" />
-          )}
-          {showXAxis && (
-            <XAxis
-              type="number"
-              dataKey={xKey}
-              name={xLabel ?? xKey}
-              unit={xUnit}
-              axisLine={false}
-              tickLine={false}
-              tickMargin={8}
-              tick={{ fill: theme.axisColor }}
-              tickFormatter={xTickFormatter ? (v) => xTickFormatter(v) : undefined}
-            />
-          )}
-          {showYAxis && (
-            <YAxis
-              type="number"
-              dataKey={yKey}
-              name={yLabel ?? yKey}
-              unit={yUnit}
-              width={yAxisWidth}
-              axisLine={false}
-              tickLine={false}
-              tickMargin={6}
-              tick={{ fill: theme.axisColor }}
-              tickFormatter={yTickFormatter ? (v) => yTickFormatter(v) : undefined}
-            />
-          )}
-          {zKey && <ZAxis type="number" dataKey={zKey} range={zRange} />}
-          {showTooltip && (
-            <ChartTooltip
-              cursor={{ strokeDasharray: '3 3', stroke: theme.cursorStroke }}
-              content={(tooltipProps) => (
-                <ChartTooltipContent
-                  active={tooltipProps.active}
-                  payload={tooltipProps.payload}
-                  label={tooltipProps.label}
-                  hideLabel
-                />
-              )}
-            />
-          )}
-          {resolvedSeries.map((s) => {
-            if (hiddenKeys.has(s.key)) return null
-            return (
-              <Scatter
-                key={s.key}
-                name={s.name}
-                data={s.data}
-                fill={s.resolvedColor}
-                fillOpacity={0.78}
-                stroke={s.resolvedColor}
-                strokeWidth={1.5}
-                isAnimationActive={animate}
-                animationDuration={CHART_ANIMATION_DURATION}
-                animationEasing={CHART_ANIMATION_EASING}
-              />
-            )
-          })}
-        </RechartsScatterChart>
-      </ChartContainer>
-    </div>
+    <ChartContainer
+      config={config}
+      tone={tone}
+      className={cn('aspect-auto', showLegend ? 'h-63' : 'h-55', className)}
+      {...props}
+    >
+      <RechartsScatterChart margin={{ top: 10, right: 16, bottom: 4, left: 6 }}>
+        {showLegend && (
+          <ChartLegend
+            verticalAlign="top"
+            align="left"
+            wrapperStyle={{ top: 0, left: 0, width: '100%' }}
+            itemSorter={chartLegendOrder(series.map((s) => s.name))}
+            content={<ChartLegendContent onToggleKey={interactiveLegend ? toggleKey : undefined} />}
+          />
+        )}
+
+        {showGrid && (
+          <CartesianGrid stroke={theme.gridColor} strokeDasharray="3 4" />
+        )}
+        {showXAxis && (
+          <XAxis
+            type="number"
+            dataKey={xKey}
+            name={xLabel ?? xKey}
+            unit={xUnit}
+            axisLine={false}
+            tickLine={false}
+            tickMargin={8}
+            tick={{ fill: theme.axisColor }}
+            tickFormatter={xTickFormatter ? (v) => xTickFormatter(v) : undefined}
+          />
+        )}
+        {showYAxis && (
+          <YAxis
+            type="number"
+            dataKey={yKey}
+            name={yLabel ?? yKey}
+            unit={yUnit}
+            width={yAxisWidth}
+            axisLine={false}
+            tickLine={false}
+            tickMargin={6}
+            tick={{ fill: theme.axisColor }}
+            tickFormatter={yTickFormatter ? (v) => yTickFormatter(v) : undefined}
+          />
+        )}
+        {zKey && <ZAxis type="number" dataKey={zKey} range={zRange} />}
+        {showTooltip && (
+          <ChartTooltip
+            cursor={{ strokeDasharray: '3 3', stroke: theme.cursorStroke }}
+            content={<ChartTooltipContent hideLabel />}
+          />
+        )}
+        {resolvedSeries.map((s) => (
+          <Scatter
+            key={s.key}
+            hide={hiddenKeys.has(s.name)}
+            name={s.name}
+            data={s.data}
+            fill={s.resolvedColor}
+            fillOpacity={0.78}
+            stroke={s.resolvedColor}
+            strokeWidth={1.5}
+            isAnimationActive={animate}
+            animationDuration={CHART_ANIMATION_DURATION}
+            animationEasing={CHART_ANIMATION_EASING}
+          />
+        ))}
+        {children}
+      </RechartsScatterChart>
+    </ChartContainer>
   )
 }

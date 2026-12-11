@@ -61,7 +61,7 @@ export function StepsCard({
                       : theme.id === 'white'
                         ? 'var(--glaze-n50)'
                         : 'var(--glaze-n0)',
-                  color: done ? theme.onInk : cur ? '#FFFFFF' : doneHex,
+                  color: done ? theme.onInk : cur ? 'var(--glaze-on-accent)' : doneHex,
                   boxShadow: cur ? `0 0 0 5px ${alpha(activeHex, 25)}` : 'none',
                 }}
               >

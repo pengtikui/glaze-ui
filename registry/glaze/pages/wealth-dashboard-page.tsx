@@ -4,12 +4,21 @@ import { PortfolioOverviewBlock } from '@/components/blocks/portfolio-overview-b
 import { CurrencyConverterCard } from '@/components/cards/currency-converter-card'
 import { MarketSentimentCard } from '@/components/cards/market-sentiment-card'
 import { Button } from '@/components/ui/button'
-import { Dialog, DialogClose } from '@/components/ui/dialog'
+import {
+  Dialog,
+  DialogBody,
+  DialogClose,
+  DialogContent,
+  DialogFooter,
+  DialogHeader,
+  DialogTitle,
+  DialogTrigger,
+} from '@/components/ui/dialog'
 import { Field, FieldLabel } from '@/components/ui/field'
 import { Grid } from '@/components/ui/grid'
 import { HueTag } from '@/components/ui/hue-tag'
 import { Input } from '@/components/ui/input'
-import { Progress } from '@/components/ui/progress'
+import { Progress, ProgressRing } from '@/components/ui/progress'
 import { SegmentedControl } from '@/components/ui/segmented-control'
 import { StatusPill } from '@/components/ui/status-pill'
 import { Switch } from '@/components/ui/switch'
@@ -87,56 +96,59 @@ export function WealthDashboardPage() {
         </div>
 
         <div className="flex flex-wrap items-center gap-2.5">
-          <StatusPill status="normal" label="行情已同步 · 14:32" />
-          <Dialog
-            open={transferOpen}
-            onOpenChange={setTransferOpen}
-            trigger={
-              <Button variant="secondary">
-                <ArrowsLeftRight size={16} weight="bold" />
-                <span>银证转账</span>
-              </Button>
-            }
-            title="银证转账"
-            footer={
-              <>
+          <StatusPill status="normal">行情已同步 · 14:32</StatusPill>
+          <Dialog open={transferOpen} onOpenChange={setTransferOpen}>
+            <DialogTrigger
+              render={
+                <Button variant="secondary">
+                  <ArrowsLeftRight size={16} weight="bold" />
+                  <span>银证转账</span>
+                </Button>
+              }
+            />
+            <DialogContent>
+              <DialogHeader>
+                <DialogTitle>银证转账</DialogTitle>
+              </DialogHeader>
+              <DialogBody>
+                <form id="wealth-transfer-form" onSubmit={submitTransfer} className="flex flex-col gap-4">
+                  <SegmentedControl
+                    value={direction}
+                    onValueChange={setDirection}
+                    aria-label="划转方向"
+                    options={[
+                      { value: 'in', label: '银行卡 → 证券' },
+                      { value: 'out', label: '证券 → 银行卡' },
+                    ]}
+                  />
+                  <Field>
+                    <FieldLabel>金额（元）</FieldLabel>
+                    <Input
+                      inputMode="decimal"
+                      value={amount}
+                      onChange={(event) => setAmount(event.target.value.replace(/[^\d.]/g, ''))}
+                      placeholder="0.00"
+                    />
+                  </Field>
+                  <div className="flex flex-wrap gap-2">
+                    {QUICK_AMOUNTS.map((quick) => (
+                      <Button key={quick} type="button" size="sm" variant="soft" onClick={() => setAmount(String(quick))}>
+                        {quick.toLocaleString('zh-CN')}
+                      </Button>
+                    ))}
+                  </div>
+                  <p className="m-0 text-[12px] text-glaze-n600">
+                    {direction === 'in' ? '银行卡余额 ¥128,460.52' : '可取资金 ¥262,130.52'} · 交易日 9:00–16:00 实时到账
+                  </p>
+                </form>
+              </DialogBody>
+              <DialogFooter>
                 <DialogClose render={<Button variant="secondary">取消</Button>} />
                 <Button variant="primary" type="submit" form="wealth-transfer-form" disabled={!amountValid}>
                   确认划转
                 </Button>
-              </>
-            }
-          >
-            <form id="wealth-transfer-form" onSubmit={submitTransfer} className="flex flex-col gap-4">
-              <SegmentedControl
-                value={direction}
-                onValueChange={setDirection}
-                ariaLabel="划转方向"
-                options={[
-                  { value: 'in', label: '银行卡 → 证券' },
-                  { value: 'out', label: '证券 → 银行卡' },
-                ]}
-              />
-              <Field>
-                <FieldLabel>金额（元）</FieldLabel>
-                <Input
-                  inputMode="decimal"
-                  value={amount}
-                  onChange={(event) => setAmount(event.target.value.replace(/[^\d.]/g, ''))}
-                  placeholder="0.00"
-                />
-              </Field>
-              <div className="flex flex-wrap gap-2">
-                {QUICK_AMOUNTS.map((quick) => (
-                  <Button key={quick} type="button" size="sm" variant="soft" onClick={() => setAmount(String(quick))}>
-                    {quick.toLocaleString('zh-CN')}
-                  </Button>
-                ))}
-              </div>
-              <p className="m-0 text-[12px] text-glaze-n600">
-                {direction === 'in' ? '银行卡余额 ¥128,460.52' : '可取资金 ¥262,130.52'} · 交易日 9:00–16:00 实时到账
-              </p>
-            </form>
+              </DialogFooter>
+            </DialogContent>
           </Dialog>
           <Button
             variant="primary"
@@ -173,7 +185,7 @@ export function WealthDashboardPage() {
                         <span className="font-bold text-glaze-n900">{goal.saved}</span> / {goal.target} · {percent}% · {goal.due}
                       </span>
                     </div>
-                    <Progress value={percent} hue={goal.hue} height="md" />
+                    <Progress value={percent} hue={goal.hue} size="md" />
                   </li>
                 )
               })}
@@ -241,15 +253,13 @@ export function WealthDashboardPage() {
               </HueTag>
             </div>
             <div className="flex items-center gap-3.5">
-              <Progress
-                variant="ring"
+              <ProgressRing
                 value={62}
                 size={76}
                 strokeWidth={8}
                 hue="lilac"
-                trackColor={RISK_THEME.track}
                 showValue
-                label="权益仓位"
+                aria-label="权益仓位"
                 className="shrink-0"
               />
               <div className="flex min-w-0 flex-col gap-0.5">

@@ -1,13 +1,26 @@
 import * as React from 'react'
-import { Avatar } from '@/components/ui/avatar'
+import { Avatar, AvatarFallback } from '@/components/ui/avatar'
 import {
   createGlazeColumnHelper,
   DataTable,
+  DataTableActions,
+  DataTableColumnToggle,
+  DataTableDensityToggle,
+  DataTableFacetFilter,
+  DataTableHeader,
+  DataTablePagination,
+  DataTableResetFilters,
+  DataTableSearch,
+  DataTableTitle,
+  DataTableToolbar,
+  useDataTable,
   type DataTableColumnDef,
 } from '@/components/ui/data-table'
 import { HueTag } from '@/components/ui/hue-tag'
 import { Progress } from '@/components/ui/progress'
 import { StatusPill } from '@/components/ui/status-pill'
+import type { TableDensity } from '@/components/ui/table'
+import { Tile } from '@/components/ui/tile'
 import type { Hue, Status, TileTone } from '@/lib/tokens'
 
 export type TaskFilterState = 'all' | 'doing' | 'done' | 'risk' | 'todo'
@@ -68,12 +81,7 @@ export function DataTableCard({
           meta: { label: '负责人' },
           cell: (ctx) => (
             <span className="inline-flex items-center gap-2">
-              <Avatar
-                fallback={ctx.row.original.ownerAvatar}
-                hue={ctx.row.original.ownerHue}
-                size="xs"
-                ringWidth={0}
-              />
+              <Avatar hue={ctx.row.original.ownerHue} size="xs"><AvatarFallback>{ctx.row.original.ownerAvatar}</AvatarFallback></Avatar>
               <span>{ctx.getValue()}</span>
             </span>
           ),
@@ -86,7 +94,7 @@ export function DataTableCard({
               <Progress
                 value={ctx.getValue()}
                 hue="periwinkle"
-                height="sm"
+                size="sm"
                 className="flex-1"
               />
               <span className="w-9 text-right text-[13px] tabular-nums text-glaze-n700">
@@ -114,28 +122,37 @@ export function DataTableCard({
     [],
   )
 
+  const [density, setDensity] = React.useState<TableDensity>('comfortable')
+  const table = useDataTable({
+    data: rows,
+    columns,
+    initialState: { pagination: { pageIndex: 0, pageSize: 6 } },
+  })
+
   return (
-    <div className="glaze-size-f min-w-0">
-      <DataTable
-        title={title}
-        data={rows}
-        columns={columns}
-        tone={tone}
-        searchable
-        searchPlaceholder={`搜索 ${title}…`}
-        facetFilter={{
-          columnId: 'stateKey',
-          allLabel: filterOptions.find((o) => o.value === 'all')?.label ?? '全部',
-          options: filterOptions
+    <Tile size="f" tone={tone} className="min-w-0 justify-start gap-4 sm:px-7">
+      <DataTableHeader>
+        <DataTableTitle>{title}</DataTableTitle>
+        {headerAction && <DataTableActions>{headerAction}</DataTableActions>}
+      </DataTableHeader>
+      <DataTableToolbar>
+        <DataTableSearch table={table} placeholder={`搜索 ${title}…`} />
+        <DataTableFacetFilter
+          table={table}
+          columnId="stateKey"
+          allLabel={filterOptions.find((o) => o.value === 'all')?.label ?? '全部'}
+          options={filterOptions
             .filter((o) => o.value !== 'all')
-            .map((o) => ({ value: o.value, label: o.label })),
-        }}
-        enableColumnVisibility
-        enableDensityToggle
-        enablePagination={rows.length > 6}
-        defaultPageSize={6}
-        toolbarActions={headerAction}
-      />
-    </div>
+            .map((o) => ({ value: o.value, label: o.label }))}
+        />
+        <DataTableResetFilters table={table} />
+        <div className="ml-auto flex items-center gap-2">
+          <DataTableDensityToggle value={density} onValueChange={setDensity} />
+          <DataTableColumnToggle table={table} />
+        </div>
+      </DataTableToolbar>
+      <DataTable table={table} density={density} />
+      {rows.length > 6 && <DataTablePagination table={table} />}
+    </Tile>
   )
 }

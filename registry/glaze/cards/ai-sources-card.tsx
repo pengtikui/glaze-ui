@@ -42,7 +42,7 @@ export function AiSourcesCard({
           <AiSourceItem
             key={src.id}
             title={src.title}
-            url={src.url}
+            href={src.url}
             domain={src.domain}
             snippet={src.snippet}
             score={src.score}

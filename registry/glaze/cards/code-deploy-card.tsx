@@ -2,7 +2,7 @@ import { GitBranch } from '@phosphor-icons/react'
 import { HueTag } from '@/components/ui/hue-tag'
 import { StatusPill } from '@/components/ui/status-pill'
 import { Tile } from '@/components/ui/tile'
-import { TILE_THEMES, type Status, type TileTone, glass } from '@/lib/tokens'
+import { alpha, TILE_THEMES, type Status, type TileTone, glass } from '@/lib/tokens'
 
 export function CodeDeployCard({
   repo,
@@ -29,13 +29,13 @@ export function CodeDeployCard({
           <GitBranch size={18} weight="bold" className="shrink-0" style={{ color: theme.accent }} />
           <span className="truncate font-glaze-display text-[17px] font-extrabold">{repo}</span>
         </div>
-        <StatusPill status={status} label={statusLabel} size="sm" />
+        <StatusPill status={status} size="sm">{statusLabel}</StatusPill>
       </div>
       <div
         className="flex items-center justify-between gap-2 rounded-inner px-4 py-3 text-[12px]"
         style={{
           backgroundColor: theme.dark
-            ? 'rgba(255,255,255,0.1)'
+            ? alpha(theme.ink, 10)
             : theme.id === 'white'
               ? 'var(--glaze-n25)'
               : glass(0.65),

@@ -2,21 +2,63 @@ import * as React from 'react'
 import { Brain, Globe, Paperclip, Sparkle } from '@phosphor-icons/react'
 import {
   AiArtifact,
+  AiArtifactActions,
+  AiArtifactContent,
+  AiArtifactCopyButton,
+  AiArtifactDescription,
+  AiArtifactHeader,
+  AiArtifactHeading,
+  AiArtifactTitle,
+  AiArtifactViewToggle,
   AiCheckpoint,
   AiFileTree,
   type AiFileTreeNode,
 } from '@/components/ui/ai-artifact'
-import { AiCodeBlock, AiTerminal } from '@/components/ui/ai-code-block'
+import {
+  AiCodeBlock,
+  AiCodeBlockActions,
+  AiCodeBlockContent,
+  AiCodeBlockCopyButton,
+  AiCodeBlockHeader,
+  AiCodeBlockTitle,
+  AiCodeBlockWrapButton,
+  AiTerminal,
+} from '@/components/ui/ai-code-block'
 import {
   AiConfirmation,
+  AiConfirmationActions,
+  AiConfirmationApprove,
+  AiConfirmationCommand,
+  AiConfirmationDescription,
+  AiConfirmationHeader,
+  AiConfirmationReject,
+  AiConfirmationTitle,
+  type AiConfirmationRisk,
   type AiConfirmationState,
 } from '@/components/ui/ai-confirmation'
 import {
   AiContextMeter,
+  AiContextMeterBreakdown,
+  AiContextMeterContent,
+  AiContextMeterDetails,
+  AiContextMeterHeader,
+  AiContextMeterTrigger,
   AiModelSelector,
+  AiModelSelectorContent,
+  AiModelSelectorItem,
+  AiModelSelectorLabel,
+  AiModelSelectorTrigger,
   type AiModelOption,
 } from '@/components/ui/ai-context-meter'
-import { AiPlan, AiPlanContent, AiPlanFooter, AiPlanHeader, AiPlanStep } from '@/components/ui/ai-plan'
+import {
+  AiPlan,
+  AiPlanContent,
+  AiPlanDescription,
+  AiPlanFooter,
+  AiPlanHeader,
+  AiPlanStep,
+  AiPlanTitle,
+} from '@/components/ui/ai-plan'
 import {
   AiSourceItem,
   AiSources,
@@ -49,6 +91,7 @@ import { HueTag } from '@/components/ui/hue-tag'
 import {
   PromptInput,
   PromptInputAction,
+  PromptInputAttachment,
   PromptInputAttachments,
   PromptInputSubmit,
   PromptInputTextarea,
@@ -83,8 +126,8 @@ function ConversationBranchDemo() {
   return (
     <div className="w-full max-w-2xl">
       <Message from="assistant">
-        <MessageAvatar from="assistant" />
-        <MessageContent from="assistant">
+        <MessageAvatar />
+        <MessageContent>
           <p className="m-0">{variants[branch - 1]}</p>
           <div className="flex items-center gap-2">
             <MessageBranch current={branch} total={variants.length} onChange={setBranch} />
@@ -119,10 +162,18 @@ function PromptInputInteractiveDemo() {
   return (
     <div className="w-full max-w-2xl">
       <PromptInput surface="white" onSubmit={handleSubmit}>
-        <PromptInputAttachments
-          items={attachments}
-          onRemove={(id) => setAttachments((prev) => prev.filter((a) => a.id !== id))}
-        />
+        <PromptInputAttachments>
+          {attachments.map((a) => (
+            <PromptInputAttachment
+              key={a.id}
+              name={a.name}
+              size={a.size}
+              kind={a.kind}
+              hue={a.hue}
+              onRemove={() => setAttachments((prev) => prev.filter((x) => x.id !== a.id))}
+            />
+          ))}
+        </PromptInputAttachments>
         <PromptInputTextarea
           value={value}
           onChange={(e) => setValue(e.target.value)}
@@ -194,15 +245,21 @@ function ConfirmationInteractiveDemo() {
   const [state, setState] = React.useState<AiConfirmationState>('requested')
   return (
     <div className="flex w-full max-w-xl flex-col gap-2">
-      <AiConfirmation
-        state={state}
-        risk="high"
-        title="执行数据库索引迁移"
-        description="将在主库 orders 表创建并发索引，预计耗时 18 秒且不阻塞读写。"
-        command="CREATE INDEX CONCURRENTLY idx_orders_tenant_created ON orders (tenant_id, created_at DESC);"
-        onApprove={() => setState('approved')}
-        onReject={() => setState('rejected')}
-      />
+      <AiConfirmation state={state} risk="high">
+        <AiConfirmationHeader>
+          <AiConfirmationTitle>执行数据库索引迁移</AiConfirmationTitle>
+          <AiConfirmationDescription>
+            将在主库 orders 表创建并发索引，预计耗时 18 秒且不阻塞读写。
+          </AiConfirmationDescription>
+        </AiConfirmationHeader>
+        <AiConfirmationCommand>
+          CREATE INDEX CONCURRENTLY idx_orders_tenant_created ON orders (tenant_id, created_at DESC);
+        </AiConfirmationCommand>
+        <AiConfirmationActions>
+          <AiConfirmationReject onClick={() => setState('rejected')} />
+          <AiConfirmationApprove onClick={() => setState('approved')} />
+        </AiConfirmationActions>
+      </AiConfirmation>
       {state !== 'requested' && (
         <div className="flex justify-end">
           <Button size="sm" variant="ghost" onClick={() => setState('requested')}>
@@ -216,9 +273,18 @@ function ConfirmationInteractiveDemo() {
 
 function ContextAndModelDemo() {
   const [model, setModel] = React.useState('gemini-3-pro')
+  const current = DEMO_MODELS.find((m) => m.id === model)
   return (
     <div className="flex flex-wrap items-center gap-3">
-      <AiModelSelector models={DEMO_MODELS} value={model} onValueChange={setModel} side="bottom" />
+      <AiModelSelector value={model} onValueChange={setModel}>
+        <AiModelSelectorTrigger hue={current?.hue}>{current?.name}</AiModelSelectorTrigger>
+        <AiModelSelectorContent side="bottom">
+          <AiModelSelectorLabel>选择模型</AiModelSelectorLabel>
+          {DEMO_MODELS.map((m) => (
+            <AiModelSelectorItem key={m.id} model={m} />
+          ))}
+        </AiModelSelectorContent>
+      </AiModelSelector>
       <AiContextMeter
         usage={{
           usedTokens: 64_200,
@@ -229,7 +295,14 @@ function ContextAndModelDemo() {
           outputTokens: 4_200,
           estimatedCost: '$0.19',
         }}
-      />
+      >
+        <AiContextMeterTrigger />
+        <AiContextMeterContent>
+          <AiContextMeterHeader />
+          <AiContextMeterBreakdown />
+          <AiContextMeterDetails />
+        </AiContextMeterContent>
+      </AiContextMeter>
     </div>
   )
 }
@@ -269,14 +342,14 @@ export const AI_DEMOS: Record<string, ComponentDemoGroup> = {
         <Conversation className="h-[320px] w-full rounded-tile bg-glaze-n0">
           <ConversationContent>
             <Message from="user">
-              <MessageAvatar from="user" label="PT" />
-              <MessageContent from="user">
+              <MessageAvatar label="PT" />
+              <MessageContent>
                 帮我总结一下上周订单服务的告警。
               </MessageContent>
             </Message>
             <Message from="assistant">
-              <MessageAvatar from="assistant" />
-              <MessageContent from="assistant">
+              <MessageAvatar />
+              <MessageContent>
                 <p className="m-0">
                   上周共 12 条告警：9 条是周三发布后的延迟偏高，回滚后已恢复；另外 3 条是磁盘用量提醒，暂时不用处理。
                 </p>
@@ -301,12 +374,12 @@ export function Example() {
     <Conversation className="h-[320px] rounded-tile bg-glaze-n0">
       <ConversationContent>
         <Message from="user">
-          <MessageAvatar from="user" label="PT" />
-          <MessageContent from="user">帮我总结一下上周订单服务的告警。</MessageContent>
+          <MessageAvatar label="PT" />
+          <MessageContent>帮我总结一下上周订单服务的告警。</MessageContent>
         </Message>
         <Message from="assistant">
-          <MessageAvatar from="assistant" />
-          <MessageContent from="assistant">
+          <MessageAvatar />
+          <MessageContent>
             <p className="m-0">上周共 12 条告警：9 条是周三发布后的延迟偏高，回滚后已恢复。</p>
             <MessageQuickToolbar textToCopy="上周共 12 条告警：9 条是周三发布后的延迟偏高，回滚后已恢复。" />
           </MessageContent>
@@ -415,11 +488,11 @@ export function Example() {
         render: () => (
           <div className="flex w-full max-w-xl flex-col gap-2.5">
             <Reasoning hue="periwinkle" duration={1.9} defaultOpen={false}>
-              <ReasoningTrigger title="架构规划 · 1.9 秒" />
+              <ReasoningTrigger>架构规划 · 1.9 秒</ReasoningTrigger>
               <ReasoningContent>已拆解为 4 个独立模块并检查循环依赖。</ReasoningContent>
             </Reasoning>
             <Reasoning hue="aqua" duration={0.8} defaultOpen={false}>
-              <ReasoningTrigger title="SQL 优化 · 0.8 秒" />
+              <ReasoningTrigger>SQL 优化 · 0.8 秒</ReasoningTrigger>
               <ReasoningContent>已将全表扫描改写为覆盖索引分页查询。</ReasoningContent>
             </Reasoning>
           </div>
@@ -517,14 +590,11 @@ export function Example() {
     hero: {
       render: () => (
         <div className="w-full max-w-xl">
-          <AiPlan defaultOpen>
-            <AiPlanHeader
-              title="重构认证中间件"
-              description="预计还需 2 分钟"
-              completed={2}
-              total={4}
-              streaming
-            />
+          <AiPlan completed={2} total={4} streaming>
+            <AiPlanHeader>
+              <AiPlanTitle>重构认证中间件</AiPlanTitle>
+              <AiPlanDescription>预计还需 2 分钟</AiPlanDescription>
+            </AiPlanHeader>
             <AiPlanContent>
               <AiPlanStep title="提取 JWT 校验工具函数" status="done" duration="0.6s" />
               <AiPlanStep title="替换旧版 Cookie 解析逻辑" status="done" duration="1.1s" />
@@ -538,7 +608,37 @@ export function Example() {
           </AiPlan>
         </div>
       ),
-      code: `import { AiPlan, AiPlanHeader, AiPlanContent, AiPlanStep } from '@/components/ui/ai-plan'`,
+      code: `import { Button } from '@/components/ui/button'
+import {
+  AiPlan,
+  AiPlanContent,
+  AiPlanDescription,
+  AiPlanFooter,
+  AiPlanHeader,
+  AiPlanStep,
+  AiPlanTitle,
+} from '@/components/ui/ai-plan'
+
+export function Example() {
+  return (
+    <AiPlan completed={2} total={4} streaming>
+      <AiPlanHeader>
+        <AiPlanTitle>重构认证中间件</AiPlanTitle>
+        <AiPlanDescription>预计还需 2 分钟</AiPlanDescription>
+      </AiPlanHeader>
+      <AiPlanContent>
+        <AiPlanStep title="提取 JWT 校验工具函数" status="done" duration="0.6s" />
+        <AiPlanStep title="替换旧版 Cookie 解析逻辑" status="done" duration="1.1s" />
+        <AiPlanStep title="补充刷新令牌并发锁测试" detail="正在运行 vitest auth.spec.ts" status="running" />
+        <AiPlanStep title="更新 API 迁移文档" status="pending" />
+      </AiPlanContent>
+      <AiPlanFooter>
+        <Button size="sm" variant="secondary">暂停</Button>
+        <Button size="sm" variant="primary">查看日志</Button>
+      </AiPlanFooter>
+    </AiPlan>
+  )
+}`,
     },
     examples: [],
   },
@@ -546,19 +646,32 @@ export function Example() {
   'ai-confirmation': {
     hero: {
       render: () => <ConfirmationInteractiveDemo />,
-      code: `import { AiConfirmation } from '@/components/ui/ai-confirmation'
+      code: `import {
+  AiConfirmation,
+  AiConfirmationActions,
+  AiConfirmationApprove,
+  AiConfirmationCommand,
+  AiConfirmationDescription,
+  AiConfirmationHeader,
+  AiConfirmationReject,
+  AiConfirmationTitle,
+} from '@/components/ui/ai-confirmation'
 
 export function Example() {
   return (
-    <AiConfirmation
-      state="requested"
-      risk="high"
-      title="执行数据库索引迁移"
-      description="将在主库 orders 表创建并发索引。"
-      command="CREATE INDEX CONCURRENTLY idx_orders_tenant ON orders (tenant_id);"
-      onApprove={() => {}}
-      onReject={() => {}}
-    />
+    <AiConfirmation state="requested" risk="high">
+      <AiConfirmationHeader>
+        <AiConfirmationTitle>执行数据库索引迁移</AiConfirmationTitle>
+        <AiConfirmationDescription>将在主库 orders 表创建并发索引。</AiConfirmationDescription>
+      </AiConfirmationHeader>
+      <AiConfirmationCommand>
+        CREATE INDEX CONCURRENTLY idx_orders_tenant ON orders (tenant_id);
+      </AiConfirmationCommand>
+      <AiConfirmationActions>
+        <AiConfirmationReject onClick={() => {}} />
+        <AiConfirmationApprove onClick={() => {}} />
+      </AiConfirmationActions>
+    </AiConfirmation>
   )
 }`,
     },
@@ -569,12 +682,39 @@ export function Example() {
         description: 'risk 可选 low、medium、high。',
         render: () => (
           <div className="flex w-full max-w-xl flex-col gap-3">
-            <AiConfirmation risk="low" state="approved" title="读取只读监控指标" description="已自动放行只读 Prometheus 查询。" />
-            <AiConfirmation risk="medium" state="requested" title="更新预发环境变量" description="将新增 FEATURE_AI_TRACE=true。" />
-            <AiConfirmation risk="high" state="rejected" title="清空生产缓存分片" description="已被值班工程师拒绝。" />
+            {(
+              [
+                ['low', 'approved', '读取只读监控指标', '已自动放行只读 Prometheus 查询。'],
+                ['medium', 'requested', '更新预发环境变量', '将新增 FEATURE_AI_TRACE=true。'],
+                ['high', 'rejected', '清空生产缓存分片', '已被值班工程师拒绝。'],
+              ] as [AiConfirmationRisk, AiConfirmationState, string, string][]
+            ).map(([risk, state, title, description]) => (
+              <AiConfirmation key={risk} risk={risk} state={state}>
+                <AiConfirmationHeader>
+                  <AiConfirmationTitle>{title}</AiConfirmationTitle>
+                  <AiConfirmationDescription>{description}</AiConfirmationDescription>
+                </AiConfirmationHeader>
+              </AiConfirmation>
+            ))}
           </div>
         ),
-        code: `import { AiConfirmation } from '@/components/ui/ai-confirmation'`,
+        code: `import {
+  AiConfirmation,
+  AiConfirmationDescription,
+  AiConfirmationHeader,
+  AiConfirmationTitle,
+} from '@/components/ui/ai-confirmation'
+
+export function Example() {
+  return (
+    <AiConfirmation risk="medium" state="requested">
+      <AiConfirmationHeader>
+        <AiConfirmationTitle>更新预发环境变量</AiConfirmationTitle>
+        <AiConfirmationDescription>将新增 FEATURE_AI_TRACE=true。</AiConfirmationDescription>
+      </AiConfirmationHeader>
+    </AiConfirmation>
+  )
+}`,
       },
     ],
   },
@@ -588,7 +728,7 @@ export function Example() {
             <InlineCitation
               index={1}
               title="PostgreSQL 文档：CREATE INDEX"
-              url="https://www.postgresql.org/docs/current/sql-createindex.html"
+              href="https://www.postgresql.org/docs/current/sql-createindex.html"
               domain="postgresql.org"
               snippet="并发创建索引时不会阻塞对表的插入、更新和删除。"
             />
@@ -596,7 +736,7 @@ export function Example() {
             <InlineCitation
               index={2}
               title="PostgreSQL 文档：REINDEX"
-              url="https://www.postgresql.org/docs/current/sql-reindex.html"
+              href="https://www.postgresql.org/docs/current/sql-reindex.html"
               domain="postgresql.org"
               snippet="并发创建失败留下的无效索引可以删除后重建。"
               hue="sky"
@@ -608,7 +748,7 @@ export function Example() {
             <AiSourcesContent>
               <AiSourceItem
                 title="PostgreSQL 文档：CREATE INDEX"
-                url="https://www.postgresql.org/docs/current/sql-createindex.html"
+                href="https://www.postgresql.org/docs/current/sql-createindex.html"
                 domain="postgresql.org"
                 snippet="并发创建索引时不会阻塞对表的插入、更新和删除。"
                 score={0.97}
@@ -616,7 +756,7 @@ export function Example() {
               />
               <AiSourceItem
                 title="PostgreSQL 文档：REINDEX"
-                url="https://www.postgresql.org/docs/current/sql-reindex.html"
+                href="https://www.postgresql.org/docs/current/sql-reindex.html"
                 domain="postgresql.org"
                 snippet="并发创建失败留下的无效索引可以删除后重建。"
                 score={0.93}
@@ -636,11 +776,19 @@ export function Example() {
       render: () => (
         <div className="flex w-full max-w-2xl flex-col gap-3">
           <AiCodeBlock
-            filename="src/styles/skeleton.css"
             language="diff"
             diff
             code={`--- a/skeleton.css\n+++ b/skeleton.css\n- .skeleton { opacity: 0.5; }\n+ .skeleton {\n+   animation: shimmer 2.2s linear infinite;\n+ }`}
-          />
+          >
+            <AiCodeBlockHeader>
+              <AiCodeBlockTitle>src/styles/skeleton.css</AiCodeBlockTitle>
+              <AiCodeBlockActions>
+                <AiCodeBlockWrapButton />
+                <AiCodeBlockCopyButton />
+              </AiCodeBlockActions>
+            </AiCodeBlockHeader>
+            <AiCodeBlockContent />
+          </AiCodeBlock>
           <AiTerminal
             command="pnpm run lint && pnpm test"
             output={`✓ Lint passed (0 errors)\n✓ 18 test suites passed\n✓ Done in 12.4s`}
@@ -649,7 +797,47 @@ export function Example() {
           />
         </div>
       ),
-      code: `import { AiCodeBlock, AiTerminal } from '@/components/ui/ai-code-block'`,
+      code: `import {
+  AiCodeBlock,
+  AiCodeBlockActions,
+  AiCodeBlockContent,
+  AiCodeBlockCopyButton,
+  AiCodeBlockHeader,
+  AiCodeBlockTitle,
+  AiCodeBlockWrapButton,
+  AiTerminal,
+} from '@/components/ui/ai-code-block'
+
+const DIFF = \`--- a/skeleton.css
++++ b/skeleton.css
+- .skeleton { opacity: 0.5; }
++ .skeleton {
++   animation: shimmer 2.2s linear infinite;
++ }\`
+
+export function Example() {
+  return (
+    <>
+      <AiCodeBlock language="diff" diff code={DIFF}>
+        <AiCodeBlockHeader>
+          <AiCodeBlockTitle>src/styles/skeleton.css</AiCodeBlockTitle>
+          <AiCodeBlockActions>
+            <AiCodeBlockWrapButton />
+            <AiCodeBlockCopyButton />
+          </AiCodeBlockActions>
+        </AiCodeBlockHeader>
+        <AiCodeBlockContent className="max-h-60" />
+      </AiCodeBlock>
+      <AiTerminal
+        command="pnpm run lint && pnpm test"
+        output="✓ 18 test suites passed"
+        status="success"
+        exitCode={0}
+        className="max-h-50"
+      />
+    </>
+  )
+}`,
     },
     examples: [
       {
@@ -660,10 +848,17 @@ export function Example() {
           <div className="flex w-full max-w-2xl flex-col gap-3">
             <AiCodeBlock
               variant="dark"
-              filename="agent.ts"
               language="ts"
               code={`const result = await streamText({\n  model: google('gemini-3-pro'),\n  prompt: '总结上周的订单告警',\n})`}
-            />
+            >
+              <AiCodeBlockHeader>
+                <AiCodeBlockTitle>agent.ts</AiCodeBlockTitle>
+                <AiCodeBlockActions>
+                  <AiCodeBlockCopyButton />
+                </AiCodeBlockActions>
+              </AiCodeBlockHeader>
+              <AiCodeBlockContent />
+            </AiCodeBlock>
             <AiTerminal
               command="pnpm test --watch"
               output="Running 18 test suites..."
@@ -702,7 +897,51 @@ export function Example() {
   'ai-context-meter': {
     hero: {
       render: () => <ContextAndModelDemo />,
-      code: `import { AiContextMeter, AiModelSelector } from '@/components/ui/ai-context-meter'`,
+      code: `import {
+  AiContextMeter,
+  AiContextMeterBreakdown,
+  AiContextMeterContent,
+  AiContextMeterDetails,
+  AiContextMeterHeader,
+  AiContextMeterTrigger,
+  AiModelSelector,
+  AiModelSelectorContent,
+  AiModelSelectorItem,
+  AiModelSelectorLabel,
+  AiModelSelectorTrigger,
+  type AiModelOption,
+} from '@/components/ui/ai-context-meter'
+
+const MODELS: AiModelOption[] = [
+  { id: 'gemini-3-pro', name: 'Gemini 3 Pro', provider: 'Google', contextWindow: '1M', tag: '推理', hue: 'periwinkle' },
+  { id: 'gpt-5-mini', name: 'GPT-5 Mini', provider: 'OpenAI', contextWindow: '128k', tag: '极速', hue: 'mint' },
+]
+
+export function Example() {
+  const [model, setModel] = React.useState('gemini-3-pro')
+  const current = MODELS.find((m) => m.id === model)
+  return (
+    <>
+      <AiModelSelector value={model} onValueChange={setModel}>
+        <AiModelSelectorTrigger hue={current?.hue}>{current?.name}</AiModelSelectorTrigger>
+        <AiModelSelectorContent side="bottom">
+          <AiModelSelectorLabel>选择模型</AiModelSelectorLabel>
+          {MODELS.map((m) => (
+            <AiModelSelectorItem key={m.id} model={m} />
+          ))}
+        </AiModelSelectorContent>
+      </AiModelSelector>
+      <AiContextMeter usage={{ usedTokens: 64_200, maxTokens: 200_000, inputTokens: 24_800, outputTokens: 4_200 }}>
+        <AiContextMeterTrigger />
+        <AiContextMeterContent>
+          <AiContextMeterHeader />
+          <AiContextMeterBreakdown />
+          <AiContextMeterDetails />
+        </AiContextMeterContent>
+      </AiContextMeter>
+    </>
+  )
+}`,
     },
     examples: [],
   },
@@ -712,31 +951,78 @@ export function Example() {
       surface: 'canvas',
       render: () => (
         <div className="flex w-full max-w-2xl flex-col gap-4">
-          <AiArtifact
-            title="吞吐量卡片"
-            subtitle="2 分钟前生成"
-            badge="TSX"
-            copyText={`<Tile tone="periwinkle">48.2k tokens</Tile>`}
-            preview={
-              <Tile tone="periwinkle" padding="compact" className="min-h-28">
+          <AiArtifact>
+            <AiArtifactHeader>
+              <AiArtifactHeading>
+                <AiArtifactTitle badge="TSX">吞吐量卡片</AiArtifactTitle>
+                <AiArtifactDescription>2 分钟前生成</AiArtifactDescription>
+              </AiArtifactHeading>
+              <AiArtifactActions>
+                <AiArtifactViewToggle />
+                <AiArtifactCopyButton text={`<Tile tone="periwinkle">48.2k tokens</Tile>`} />
+              </AiArtifactActions>
+            </AiArtifactHeader>
+            <AiArtifactContent view="preview">
+              <Tile tone="periwinkle" className="p-5 min-h-28">
                 <div className="flex items-center gap-1.5 text-[12px] font-bold">
                   <Sparkle size={14} weight="duotone" />
                   <span>实时推理吞吐</span>
                 </div>
                 <span className="mt-2 font-glaze-display text-[32px] font-extrabold">118 tok/s</span>
               </Tile>
-            }
-            code={
+            </AiArtifactContent>
+            <AiArtifactContent view="code">
               <AiCodeBlock
                 language="tsx"
-                code={`<Tile tone="periwinkle" padding="compact">\n  <span>实时推理吞吐</span>\n  <strong>118 tok/s</strong>\n</Tile>`}
-              />
-            }
-          />
+                code={`<Tile tone="periwinkle" className="p-5">\n  <span>实时推理吞吐</span>\n  <strong>118 tok/s</strong>\n</Tile>`}
+              >
+                <AiCodeBlockHeader>
+                  <AiCodeBlockTitle />
+                  <AiCodeBlockActions>
+                    <AiCodeBlockCopyButton />
+                  </AiCodeBlockActions>
+                </AiCodeBlockHeader>
+                <AiCodeBlockContent />
+              </AiCodeBlock>
+            </AiArtifactContent>
+          </AiArtifact>
           <AiCheckpoint label="检查点 #2 · 已生成卡片" timestamp="11:32" onRestore={() => {}} />
         </div>
       ),
-      code: `import { AiArtifact, AiFileTree, AiCheckpoint } from '@/components/ui/ai-artifact'`,
+      code: `import {
+  AiArtifact,
+  AiArtifactActions,
+  AiArtifactContent,
+  AiArtifactCopyButton,
+  AiArtifactDescription,
+  AiArtifactHeader,
+  AiArtifactHeading,
+  AiArtifactTitle,
+  AiArtifactViewToggle,
+  AiCheckpoint,
+} from '@/components/ui/ai-artifact'
+
+export function Example() {
+  return (
+    <>
+      <AiArtifact defaultView="preview">
+        <AiArtifactHeader>
+          <AiArtifactHeading>
+            <AiArtifactTitle badge="TSX">吞吐量卡片</AiArtifactTitle>
+            <AiArtifactDescription>2 分钟前生成</AiArtifactDescription>
+          </AiArtifactHeading>
+          <AiArtifactActions>
+            <AiArtifactViewToggle />
+            <AiArtifactCopyButton text={source} />
+          </AiArtifactActions>
+        </AiArtifactHeader>
+        <AiArtifactContent view="preview">{preview}</AiArtifactContent>
+        <AiArtifactContent view="code">{code}</AiArtifactContent>
+      </AiArtifact>
+      <AiCheckpoint label="检查点 #2 · 已生成卡片" timestamp="11:32" onRestore={() => {}} />
+    </>
+  )
+}`,
     },
     examples: [
       {

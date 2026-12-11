@@ -1,6 +1,13 @@
 import * as React from 'react'
 import { CheckCircle, Lightning } from '@phosphor-icons/react'
-import { AiModelSelector, type AiModelOption } from '@/components/ui/ai-context-meter'
+import {
+  AiModelSelector,
+  AiModelSelectorContent,
+  AiModelSelectorItem,
+  AiModelSelectorLabel,
+  AiModelSelectorTrigger,
+  type AiModelOption,
+} from '@/components/ui/ai-context-meter'
 import { HueTag } from '@/components/ui/hue-tag'
 import { Progress } from '@/components/ui/progress'
 import { StatusPill } from '@/components/ui/status-pill'
@@ -50,6 +57,8 @@ export function AiModelEvalCard({
     hue: r.hue,
   }))
 
+  const activeModel = modelOptions.find((m) => m.id === activeId) ?? modelOptions[0]
+
   const handleSelect = (id: string) => {
     setActiveId(id)
     onSelectDefault?.(id)
@@ -64,12 +73,15 @@ export function AiModelEvalCard({
         </div>
         <div className="flex items-center gap-2">
           <span className="text-[12px] font-semibold text-glaze-n600">默认模型</span>
-          <AiModelSelector
-            models={modelOptions}
-            value={activeId}
-            onValueChange={handleSelect}
-            side="bottom"
-          />
+          <AiModelSelector value={activeId} onValueChange={handleSelect}>
+            <AiModelSelectorTrigger hue={activeModel?.hue}>{activeModel?.name}</AiModelSelectorTrigger>
+            <AiModelSelectorContent side="bottom">
+              <AiModelSelectorLabel>选择模型</AiModelSelectorLabel>
+              {modelOptions.map((m) => (
+                <AiModelSelectorItem key={m.id} model={m} />
+              ))}
+            </AiModelSelectorContent>
+          </AiModelSelector>
         </div>
       </div>
 
@@ -122,7 +134,7 @@ export function AiModelEvalCard({
                   <td className="px-3 py-3 font-glaze-mono text-glaze-n700">{row.throughput}</td>
                   <td className="w-36 px-3 py-3">
                     <div className="flex items-center gap-2">
-                      <Progress value={row.reasoningScore} hue={row.hue} height="sm" />
+                      <Progress value={row.reasoningScore} hue={row.hue} size="sm" />
                       <span className="w-8 font-glaze-mono text-[11.5px] font-bold">
                         {row.reasoningScore}
                       </span>
@@ -130,7 +142,7 @@ export function AiModelEvalCard({
                   </td>
                   <td className="w-36 px-3 py-3">
                     <div className="flex items-center gap-2">
-                      <Progress value={row.codingScore} hue="aqua" height="sm" />
+                      <Progress value={row.codingScore} hue="aqua" size="sm" />
                       <span className="w-8 font-glaze-mono text-[11.5px] font-bold">
                         {row.codingScore}
                       </span>
@@ -140,11 +152,7 @@ export function AiModelEvalCard({
                     {row.costPer1M}
                   </td>
                   <td className="py-3 pl-3 text-right">
-                    <StatusPill
-                      status={row.status}
-                      label={isDefault ? '默认' : '可用'}
-                      size="sm"
-                    />
+                    <StatusPill status={row.status} size="sm">{isDefault ? '默认' : '可用'}</StatusPill>
                   </td>
                 </tr>
               )

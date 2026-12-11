@@ -10,9 +10,9 @@ npx shadcn@latest add @glaze/data-table
 
 - **Registry JSON**: `/r/data-table.json`
 - **Import Path**: `@/components/ui/data-table`
-- **Exports**: `createGlazeColumnHelper`, `DataTable`
+- **Exports**: `createGlazeColumnHelper`, `useDataTable`, `createDataTableSelectColumn`, `createDataTableExpandColumn`, `DataTable`, `DataTableColumnHeader`, `DataTableEmpty`, `DataTableHeader`, `DataTableTitle`, `DataTableDescription`, `DataTableActions`, `DataTableToolbar`, `DataTableSearch`, `DataTableFacetFilter`, `DataTableResetFilters`, `DataTableDensityToggle`, `DataTableColumnToggle`, `DataTableSelectionBar`, `DataTablePagination`
 - **NPM Dependencies**: `@phosphor-icons/react`, `@tanstack/react-table`, `cn`
-- **Registry Dependencies**: `@glaze/button`, `@glaze/checkbox`, `@glaze/input`, `@glaze/motion`, `@glaze/popover`, `@glaze/segmented-control`, `@glaze/select`, `@glaze/style`, `@glaze/table`, `@glaze/tile`, `@glaze/tokens`
+- **Registry Dependencies**: `@glaze/button`, `@glaze/checkbox`, `@glaze/input`, `@glaze/motion`, `@glaze/popover`, `@glaze/segmented-control`, `@glaze/select`, `@glaze/style`, `@glaze/table`
 
 ## API Reference
 
@@ -20,47 +20,146 @@ npx shadcn@latest add @glaze/data-table
 
 Inherits standard Base UI / HTML element props.
 
+### useDataTable
+
+Extends: `DataTableOptions<TData>`
+
+Inherits standard Base UI / HTML element props.
+
+### createDataTableSelectColumn
+
+Inherits standard Base UI / HTML element props.
+
+### createDataTableExpandColumn
+
+Inherits standard Base UI / HTML element props.
+
 ### DataTable
+
+Extends: `Omit<React.ComponentProps<'table'>, 'children'>`
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
-| `data` | `TData[]` | — | Data array (keep memoized or state-backed for stable row models) |
-| `columns` | `DataTableColumnDef<TData, any>[]` | — | TanStack Table v9 column definitions |
-| `getRowId?` | `(originalRow: TData, index: number) => string` | — | Optional stable row ID extractor |
-| `title?` | `React.ReactNode` | — | Optional card title |
-| `description?` | `React.ReactNode` | — | Optional card subtitle / description |
-| `tone?` | `TileTone` | `'white'` | Card tone when wrapped in Tile (defaults to 'white') |
-| `embedded?` | `boolean` | `false` | Render bare without the outer Glaze Tile wrapper |
-| `density?` | `TableDensity` | — | Controlled row density |
-| `defaultDensity?` | `TableDensity` | `'comfortable'` | Default row density when uncontrolled |
-| `onDensityChange?` | `(density: TableDensity) => void` | — | Callback when density is changed via the toolbar button |
-| `enableDensityToggle?` | `boolean` | `false` | Show interactive density toggle button in toolbar |
-| `searchable?` | `boolean` | `true` | Enable global keyword search input |
-| `searchPlaceholder?` | `string` | `'搜索…'` | Placeholder text for global search input |
-| `facetFilter?` | `DataTableFacetFilter` | — | Quick segmented filter bound to a specific column |
-| `enableSorting?` | `boolean` | `true` | Enable sorting on sortable columns (default: true) |
-| `initialSorting?` | `SortingState` | `[]` | Initial sorting state |
-| `enableRowSelection?` | `boolean` | `false` | Enable multi-row selection with Glaze checkboxes |
-| `rowSelection?` | `RowSelectionState` | — | Controlled row selection state |
-| `onRowSelectionChange?` | `React.Dispatch<React.SetStateAction<RowSelectionState>>` | — | Controlled row selection updater |
-| `bulkActions?` | `(selectedRows: TData[], clearSelection: () => void) => React.ReactNode` | — | Custom bulk action controls shown when 1+ rows are selected |
-| `renderSubComponent?` | `(row: DataTableRow<TData>) => React.ReactNode` | — | Render an expandable detail panel below each row |
-| `getRowCanExpand?` | `(row: DataTableRow<TData>) => boolean` | — | Optional predicate controlling whether a specific row can expand |
-| `enableColumnVisibility?` | `boolean` | `false` | Enable column visibility selector popover |
-| `initialColumnVisibility?` | `Record<string, boolean>` | `{}` | Initial column visibility map |
-| `enablePagination?` | `boolean` | `true` | Enable client-side pagination footer (default: true) |
-| `defaultPageSize?` | `number` | `5` | Initial page size (default: 5) |
-| `pageSizeOptions?` | `number[]` | `[5, 10, 20, 50]` | Page size choices in footer select |
-| `stickyHeader?` | `boolean` | `false` | Sticky header inside a vertically scrollable viewport |
-| `striped?` | `boolean` | `false` | Show subtle alternating stripe background |
-| `loading?` | `boolean` | `false` | Loading skeleton state |
-| `onRowClick?` | `(row: TData) => void` | — | Row click handler (ignored when clicking interactive controls inside a row) |
-| `toolbarActions?` | `React.ReactNode` | — | Extra action buttons placed on the right side of the toolbar |
-| `emptyTitle?` | `string` | `'没有匹配的数据'` | Empty state heading |
-| `emptyDescription?` | `string` | `'换个关键字或筛选条件试试'` | Empty state description |
-| `emptyAction?` | `React.ReactNode` | — | Custom empty state action |
-| `minTableWidth?` | `number \| string` | `680` | Minimum table width before horizontal scroll activates |
-| `className?` | `string` | — | Extra container classes |
+| `table` | `DataTableInstance<TData>` | — | useDataTable 返回的表格实例 |
+| `density?` | `TableDensity` | `'comfortable'` | 行高 |
+| `stickyHeader?` | `boolean` | `false` | 表头吸顶 |
+| `striped?` | `boolean` | `false` | 隔行底色 |
+| `loading?` | `boolean` | `false` | 显示骨架行 |
+| `onRowClick?` | `(row: TData) => void` | — | 点击行（点到行内按钮、链接、复选框时不触发） |
+| `renderSubComponent?` | `(row: DataTableRow<TData>) => React.ReactNode` | — | 行展开后的详情内容，配合 createDataTableExpandColumn 使用 |
+| `empty?` | `React.ReactNode` | — | 没有数据时显示的内容，默认是 DataTableEmpty |
+
+### DataTableColumnHeader
+
+Extends: `React.ComponentProps<'button'>`
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `column` | `Column<GlazeTableFeatures, TData, any>` | — | — |
+
+### DataTableEmpty
+
+Extends: `Omit<React.ComponentProps<'div'>, 'title'>`
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `title?` | `React.ReactNode` | `'没有匹配的数据'` | — |
+| `description?` | `React.ReactNode` | `'换个关键字或筛选条件试试'` | — |
+
+### DataTableHeader
+
+Extends: `React.ComponentProps<'div'>`
+
+Inherits standard Base UI / HTML element props.
+
+### DataTableTitle
+
+Extends: `React.ComponentProps<'h2'>`
+
+Inherits standard Base UI / HTML element props.
+
+### DataTableDescription
+
+Extends: `React.ComponentProps<'p'>`
+
+Inherits standard Base UI / HTML element props.
+
+### DataTableActions
+
+Extends: `React.ComponentProps<'div'>`
+
+Inherits standard Base UI / HTML element props.
+
+### DataTableToolbar
+
+Extends: `React.ComponentProps<'div'>`
+
+Inherits standard Base UI / HTML element props.
+
+### DataTableSearch
+
+Extends: `React.ComponentProps<'div'>`
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `table` | `DataTableInstance<TData>` | — | — |
+| `placeholder?` | `string` | `'搜索…'` | — |
+
+### DataTableFacetFilter
+
+Extends: `Omit<
+    SegmentedControlProps<string>,
+    'value' | 'defaultValue' | 'onValueChange' | 'options'
+  >`
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `table` | `DataTableInstance<TData>` | — | — |
+| `columnId` | `string` | — | 要筛选的列 |
+| `options` | `SegmentedOption<string>[]` | — | — |
+| `allLabel?` | `React.ReactNode` | `'全部'` | 「全部」选项的文字 |
+
+### DataTableResetFilters
+
+Extends: `React.ComponentProps<'button'>`
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `table` | `DataTableInstance<TData>` | — | — |
+
+### DataTableDensityToggle
+
+Extends: `Omit<ButtonProps, 'value' | 'onClick'>`
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `value` | `TableDensity` | — | — |
+| `onValueChange` | `(density: TableDensity) => void` | — | — |
+
+### DataTableColumnToggle
+
+Extends: `ButtonProps`
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `table` | `DataTableInstance<TData>` | — | — |
+
+### DataTableSelectionBar
+
+Extends: `React.ComponentProps<'div'>`
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `table` | `DataTableInstance<TData>` | — | — |
+
+### DataTablePagination
+
+Extends: `React.ComponentProps<'div'>`
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `table` | `DataTableInstance<TData>` | — | — |
+| `pageSizeOptions?` | `number[]` | `[5, 10, 20, 50]` | 每页条数的选项 |
 
 ### Supporting Types
 
@@ -74,21 +173,12 @@ Inherits standard Base UI / HTML element props.
 | `cellClassName` | `string` | No |
 | `numeric` | `boolean` | No |
 
-#### `DataTableFacetFilter`
-
-| Property | Type | Required |
-| --- | --- | --- |
-| `columnId` | `string` | Yes |
-| `options` | `SegmentedOption<string>[]` | Yes |
-| `allLabel` | `string` | No |
-| `ariaLabel` | `string` | No |
-
 ### Data Attributes (Base UI State)
 
 | Attribute | Description |
 | --- | --- |
 | `data-density` | 表格密度（compact | comfortable | spacious） |
-| `data-selected` | 当前行处于勾选选中态 |
+| `data-state` | 勾选的行为 selected |
 
 ### CSS Variables
 
@@ -123,14 +213,12 @@ import {
   sortFn_text,
   tableFeatures,
   useTable,
+  type Column,
   type ColumnDef,
-  type ColumnFiltersState,
-  type ExpandedState,
-  type PaginationState,
+  type ReactTable,
   type Row,
   type RowData,
-  type RowSelectionState,
-  type SortingState,
+  type TableOptions,
 } from '@tanstack/react-table'
 import {
   CaretDoubleLeft,
@@ -147,12 +235,22 @@ import {
   X,
 } from '@phosphor-icons/react'
 import { cn } from 'cn'
-import { Button } from '@/components/ui/button'
+import { Button, type ButtonProps } from '@/components/ui/button'
 import { Checkbox } from '@/components/ui/checkbox'
 import { Input } from '@/components/ui/input'
-import { Popover } from '@/components/ui/popover'
-import { SegmentedControl, type SegmentedOption } from '@/components/ui/segmented-control'
-import { Select } from '@/components/ui/select'
+import {
+  Popover,
+  PopoverContent,
+  PopoverHeader,
+  PopoverTitle,
+  PopoverTrigger,
+} from '@/components/ui/popover'
+import {
+  SegmentedControl,
+  type SegmentedControlProps,
+  type SegmentedOption,
+} from '@/components/ui/segmented-control'
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select'
 import {
   Table,
   TableBody,
@@ -162,32 +260,46 @@ import {
   TableRow,
   type TableDensity,
 } from '@/components/ui/table'
-import { Tile } from '@/components/ui/tile'
 import { PRESS_CLASS } from '@/lib/motion'
-import { TILE_THEMES, type TileTone } from '@/lib/tokens'
+
+export interface DataTableProps<TData extends RowData>
+  extends Omit<React.ComponentProps<'table'>, 'children'> {
+  /** useDataTable 返回的表格实例 */
+  table: DataTableInstance<TData>
+  /** 行高 */
+  density?: TableDensity
+  /** 表头吸顶 */
+  stickyHeader?: boolean
+  /** 隔行底色 */
+  striped?: boolean
+  /** 显示骨架行 */
+  loading?: boolean
+  /** 点击行（点到行内按钮、链接、复选框时不触发） */
+  onRowClick?: (row: TData) => void
+  /** 行展开后的详情内容，配合 createDataTableExpandColumn 使用 */
+  renderSubComponent?: (row: DataTableRow<TData>) => React.ReactNode
+  /** 没有数据时显示的内容，默认是 DataTableEmpty */
+  empty?: React.ReactNode
+}
 
 // ============================================================================
-// TanStack Table v9 Feature Bundle & Typed Helpers
+// TanStack Table 功能集与类型
 // ============================================================================
 
 export interface GlazeColumnMeta {
-  /** Horizontal text alignment for header and cells */
+  /** 表头和单元格的对齐方式 */
   align?: 'left' | 'center' | 'right'
-  /** Human-readable column label shown in the column visibility menu */
+  /** 列设置里显示的列名 */
   label?: string
-  /** Extra classes applied to the header <th> */
+  /** 加在表头 <th> 上 */
   headerClassName?: string
-  /** Extra classes applied to each body <td> */
+  /** 加在每个 <td> 上 */
   cellClassName?: string
-  /** Apply tabular-nums & monospace-friendly alignment for numeric values */
+  /** 数字列：右对齐、等宽数字 */
   numeric?: boolean
 }
 
-/**
- * Static TanStack Table v9 feature set powering Glaze DataTable.
- * Includes sorting, global & column filtering, pagination, row selection,
- * row expansion, and column visibility with typed columnMeta.
- */
+/** DataTable 用到的 TanStack Table 功能：排序、全局与列筛选、分页、多选、展开、列显隐。 */
 export const glazeTableFeatures = tableFeatures({
   columnVisibilityFeature,
   columnFilteringFeature,
@@ -226,103 +338,553 @@ export type DataTableColumnDef<TData extends RowData, TValue = unknown> = Column
 
 export type DataTableRow<TData extends RowData> = Row<GlazeTableFeatures, TData>
 
-/**
- * Create a strongly-typed TanStack Table v9 column helper pre-bound to Glaze features.
- */
+export type DataTableInstance<TData extends RowData> = ReactTable<GlazeTableFeatures, TData>
+
+export type DataTableOptions<TData extends RowData> = Omit<
+  TableOptions<GlazeTableFeatures, TData>,
+  'features'
+>
+
+/** 绑定了 glazeTableFeatures 的列定义工具。 */
 export function createGlazeColumnHelper<TData extends RowData>() {
   return createColumnHelper<GlazeTableFeatures, TData>()
 }
 
-// ============================================================================
-// Full-Featured Glaze DataTable (Built on Table + TanStack Table v9)
-// ============================================================================
-
-export interface DataTableFacetFilter {
-  /** Target column id to filter on */
-  columnId: string
-  /** Options rendered in the SegmentedControl (include 'all' or let allLabel prepend it) */
-  options: SegmentedOption<string>[]
-  /** Label for the reset-all tab (defaults to '全部') */
-  allLabel?: string
-  /** Accessible aria-label */
-  ariaLabel?: string
+/** `useTable` 加上 glazeTableFeatures；参数和返回值都是 TanStack Table 的。 */
+export function useDataTable<TData extends RowData>(
+  options: DataTableOptions<TData>,
+): DataTableInstance<TData> {
+  return useTable<GlazeTableFeatures, TData>({ features: glazeTableFeatures, ...options })
 }
 
-export interface DataTableProps<TData extends RowData> {
-  /** Data array (keep memoized or state-backed for stable row models) */
-  data: TData[]
-  /** TanStack Table v9 column definitions */
-  columns: DataTableColumnDef<TData, any>[]
-  /** Optional stable row ID extractor */
-  getRowId?: (originalRow: TData, index: number) => string
-  /** Optional card title */
+/** 勾选列：表头全选当前页，每行一个复选框。 */
+export function createDataTableSelectColumn<TData extends RowData>(): DataTableColumnDef<
+  TData,
+  unknown
+> {
+  return {
+    id: 'select',
+    enableSorting: false,
+    enableHiding: false,
+    meta: {
+      align: 'center',
+      label: '选择行',
+      headerClassName: 'w-11 px-2.5',
+      cellClassName: 'w-11 px-2.5',
+    },
+    header: ({ table }) => (
+      <div className="flex items-center justify-center">
+        <Checkbox
+          aria-label="全选当前页"
+          checked={table.getIsAllPageRowsSelected()}
+          indeterminate={!table.getIsAllPageRowsSelected() && table.getIsSomePageRowsSelected()}
+          onCheckedChange={(checked) => table.toggleAllPageRowsSelected(Boolean(checked))}
+        />
+      </div>
+    ),
+    cell: ({ row }) => (
+      <div className="flex items-center justify-center">
+        <Checkbox
+          aria-label="选择当前行"
+          checked={row.getIsSelected()}
+          disabled={!row.getCanSelect()}
+          onCheckedChange={(checked) => row.toggleSelected(Boolean(checked))}
+        />
+      </div>
+    ),
+  }
+}
+
+/** 展开列：每行一个展开按钮。表格选项里还要传 `getRowCanExpand`。 */
+export function createDataTableExpandColumn<TData extends RowData>(): DataTableColumnDef<
+  TData,
+  unknown
+> {
+  return {
+    id: 'expand',
+    enableSorting: false,
+    enableHiding: false,
+    meta: {
+      align: 'center',
+      label: '展开详情',
+      headerClassName: 'w-10 px-2',
+      cellClassName: 'w-10 px-2',
+    },
+    header: () => null,
+    cell: ({ row }) => {
+      if (!row.getCanExpand()) return null
+      const isOpen = row.getIsExpanded()
+      return (
+        <button
+          type="button"
+          aria-label={isOpen ? '收起行详情' : '展开行详情'}
+          aria-expanded={isOpen}
+          onClick={() => row.toggleExpanded()}
+          className={cn(
+            'inline-flex h-7 w-7 cursor-pointer items-center justify-center rounded-full text-glaze-n600 transition-colors hover:bg-glaze-n150 hover:text-glaze-n900',
+            isOpen && 'bg-glaze-periwinkle-50 text-glaze-periwinkle-700',
+          )}
+        >
+          <CaretRight
+            size={13}
+            weight="bold"
+            className={cn(
+              'transition-transform duration-200 ease-[cubic-bezier(0.22,1,0.36,1)]',
+              isOpen && 'rotate-90',
+            )}
+          />
+        </button>
+      )
+    },
+  }
+}
+
+function getMeta(column: { columnDef: { meta?: unknown } }) {
+  return column.columnDef.meta as GlazeColumnMeta | undefined
+}
+
+function getAlignClass(meta: GlazeColumnMeta | undefined) {
+  const align = meta?.align ?? (meta?.numeric ? 'right' : 'left')
+  return align === 'right' ? 'text-right' : align === 'center' ? 'text-center' : undefined
+}
+
+function hasActiveFilters<TData extends RowData>(table: DataTableInstance<TData>) {
+  return (
+    Boolean(String(table.state.globalFilter ?? '').trim()) || table.state.columnFilters.length > 0
+  )
+}
+
+function resetFilters<TData extends RowData>(table: DataTableInstance<TData>) {
+  table.setGlobalFilter('')
+  table.setColumnFilters([])
+  table.setPageIndex(0)
+}
+
+// ============================================================================
+// DataTable：表头、表体、空状态
+// ============================================================================
+
+/** 表格本体：用 Table 部件渲染 `table` 的表头和当前页的行。 */
+export function DataTable<TData extends RowData>({
+  table,
+  density = 'comfortable',
+  stickyHeader = false,
+  striped = false,
+  loading = false,
+  onRowClick,
+  renderSubComponent,
+  empty,
+  className,
+  ...props
+}: DataTableProps<TData>) {
+  const rows = table.getRowModel().rows
+  const columnCount = Math.max(1, table.getVisibleLeafColumns().length)
+
+  return (
+    <Table
+      data-slot="data-table"
+      density={density}
+      stickyHeader={stickyHeader}
+      className={cn('min-w-[680px]', className)}
+      {...props}
+    >
+      <TableHeader>
+        {table.getHeaderGroups().map((headerGroup) => (
+          <TableRow key={headerGroup.id}>
+            {headerGroup.headers.map((header) => {
+              const meta = getMeta(header.column)
+              return (
+                <TableHead
+                  key={header.id}
+                  colSpan={header.colSpan}
+                  className={cn(getAlignClass(meta), meta?.headerClassName)}
+                >
+                  {header.isPlaceholder ? null : (
+                    <DataTableColumnHeader column={header.column}>
+                      <table.FlexRender header={header} />
+                    </DataTableColumnHeader>
+                  )}
+                </TableHead>
+              )
+            })}
+          </TableRow>
+        ))}
+      </TableHeader>
+
+      <TableBody>
+        {loading ? (
+          Array.from({ length: Math.min(table.state.pagination.pageSize, 5) }).map((_, rowIdx) => (
+            <TableRow key={`skeleton-${rowIdx}`} className="hover:bg-transparent">
+              {table.getVisibleLeafColumns().map((col) => (
+                <TableCell key={col.id}>
+                  <div className="h-4 w-full max-w-36 animate-pulse rounded-full bg-glaze-n150" />
+                </TableCell>
+              ))}
+            </TableRow>
+          ))
+        ) : rows.length === 0 ? (
+          <TableRow className="hover:bg-transparent">
+            <TableCell colSpan={columnCount} className="py-12 text-center">
+              {empty ?? (
+                <DataTableEmpty>
+                  {hasActiveFilters(table) && (
+                    <Button
+                      type="button"
+                      size="sm"
+                      variant="soft"
+                      hue="periwinkle"
+                      onClick={() => resetFilters(table)}
+                    >
+                      重置筛选
+                    </Button>
+                  )}
+                </DataTableEmpty>
+              )}
+            </TableCell>
+          </TableRow>
+        ) : (
+          rows.map((row, idx) => {
+            const isSelected = row.getIsSelected()
+            return (
+              <React.Fragment key={row.id}>
+                <TableRow
+                  data-state={isSelected ? 'selected' : undefined}
+                  className={cn(
+                    onRowClick && 'cursor-pointer',
+                    striped && idx % 2 === 1 && !isSelected && 'bg-glaze-n25/45',
+                  )}
+                  onClick={
+                    onRowClick
+                      ? (e) => {
+                          const target = e.target as HTMLElement
+                          if (
+                            target.closest('button, a, input, [role="checkbox"], [role="menuitem"]')
+                          ) {
+                            return
+                          }
+                          onRowClick(row.original)
+                        }
+                      : undefined
+                  }
+                >
+                  {row.getVisibleCells().map((cell) => {
+                    const meta = getMeta(cell.column)
+                    return (
+                      <TableCell
+                        key={cell.id}
+                        className={cn(
+                          getAlignClass(meta),
+                          meta?.numeric && 'font-glaze-mono',
+                          meta?.cellClassName,
+                        )}
+                      >
+                        <table.FlexRender cell={cell} />
+                      </TableCell>
+                    )
+                  })}
+                </TableRow>
+
+                {row.getIsExpanded() && renderSubComponent && (
+                  <TableRow
+                    data-slot="data-table-sub-row"
+                    className="bg-glaze-n25/65 hover:bg-glaze-n25/65"
+                  >
+                    <TableCell colSpan={row.getVisibleCells().length} className="px-4 py-3.5">
+                      <div className="rounded-inner bg-glaze-n0 p-4">{renderSubComponent(row)}</div>
+                    </TableCell>
+                  </TableRow>
+                )}
+              </React.Fragment>
+            )
+          })
+        )}
+      </TableBody>
+    </Table>
+  )
+}
+
+export interface DataTableColumnHeaderProps<TData extends RowData>
+  extends React.ComponentProps<'button'> {
+  column: Column<GlazeTableFeatures, TData, any>
+}
+
+/** 表头文字；列可排序时是一个切换排序的按钮。 */
+export function DataTableColumnHeader<TData extends RowData>({
+  column,
+  className,
+  children,
+  ...props
+}: DataTableColumnHeaderProps<TData>) {
+  if (!column.getCanSort()) {
+    return (
+      <span data-slot="data-table-column-header" className={className}>
+        {children}
+      </span>
+    )
+  }
+
+  const sorted = column.getIsSorted()
+  const alignRight = getAlignClass(getMeta(column)) === 'text-right'
+
+  return (
+    <button
+      type="button"
+      data-slot="data-table-column-header"
+      onClick={column.getToggleSortingHandler()}
+      className={cn(
+        'group inline-flex cursor-pointer items-center gap-1 rounded-full py-0.5 text-[12px] font-semibold transition-colors outline-none',
+        'focus-visible:ring-2 focus-visible:ring-glaze-periwinkle-500',
+        alignRight && 'flex-row-reverse',
+        sorted ? 'text-glaze-periwinkle-900' : 'text-glaze-n600 hover:text-glaze-n900',
+        className,
+      )}
+      {...props}
+    >
+      <span>{children}</span>
+      <span
+        className={cn(
+          'inline-flex shrink-0 transition-colors',
+          sorted ? 'text-glaze-periwinkle-700' : 'text-glaze-n300 group-hover:text-glaze-n500',
+        )}
+      >
+        {sorted === 'asc' ? (
+          <CaretUp size={12} weight="bold" />
+        ) : sorted === 'desc' ? (
+          <CaretDown size={12} weight="bold" />
+        ) : (
+          <CaretUpDown size={12} weight="bold" />
+        )}
+      </span>
+    </button>
+  )
+}
+
+export interface DataTableEmptyProps extends Omit<React.ComponentProps<'div'>, 'title'> {
   title?: React.ReactNode
-  /** Optional card subtitle / description */
   description?: React.ReactNode
-  /** Card tone when wrapped in Tile (defaults to 'white') */
-  tone?: TileTone
-  /** Render bare without the outer Glaze Tile wrapper */
-  embedded?: boolean
-  /** Controlled row density */
-  density?: TableDensity
-  /** Default row density when uncontrolled */
-  defaultDensity?: TableDensity
-  /** Callback when density is changed via the toolbar button */
-  onDensityChange?: (density: TableDensity) => void
-  /** Show interactive density toggle button in toolbar */
-  enableDensityToggle?: boolean
-  /** Enable global keyword search input */
-  searchable?: boolean
-  /** Placeholder text for global search input */
-  searchPlaceholder?: string
-  /** Quick segmented filter bound to a specific column */
-  facetFilter?: DataTableFacetFilter
-  /** Enable sorting on sortable columns (default: true) */
-  enableSorting?: boolean
-  /** Initial sorting state */
-  initialSorting?: SortingState
-  /** Enable multi-row selection with Glaze checkboxes */
-  enableRowSelection?: boolean
-  /** Controlled row selection state */
-  rowSelection?: RowSelectionState
-  /** Controlled row selection updater */
-  onRowSelectionChange?: React.Dispatch<React.SetStateAction<RowSelectionState>>
-  /** Custom bulk action controls shown when 1+ rows are selected */
-  bulkActions?: (selectedRows: TData[], clearSelection: () => void) => React.ReactNode
-  /** Render an expandable detail panel below each row */
-  renderSubComponent?: (row: DataTableRow<TData>) => React.ReactNode
-  /** Optional predicate controlling whether a specific row can expand */
-  getRowCanExpand?: (row: DataTableRow<TData>) => boolean
-  /** Enable column visibility selector popover */
-  enableColumnVisibility?: boolean
-  /** Initial column visibility map */
-  initialColumnVisibility?: Record<string, boolean>
-  /** Enable client-side pagination footer (default: true) */
-  enablePagination?: boolean
-  /** Initial page size (default: 5) */
-  defaultPageSize?: number
-  /** Page size choices in footer select */
-  pageSizeOptions?: number[]
-  /** Sticky header inside a vertically scrollable viewport */
-  stickyHeader?: boolean
-  /** Show subtle alternating stripe background */
-  striped?: boolean
-  /** Loading skeleton state */
-  loading?: boolean
-  /** Row click handler (ignored when clicking interactive controls inside a row) */
-  onRowClick?: (row: TData) => void
-  /** Extra action buttons placed on the right side of the toolbar */
-  toolbarActions?: React.ReactNode
-  /** Empty state heading */
-  emptyTitle?: string
-  /** Empty state description */
-  emptyDescription?: string
-  /** Custom empty state action */
-  emptyAction?: React.ReactNode
-  /** Minimum table width before horizontal scroll activates */
-  minTableWidth?: number | string
-  /** Extra container classes */
-  className?: string
+}
+
+/** 空状态，children 放操作按钮。 */
+export function DataTableEmpty({
+  title = '没有匹配的数据',
+  description = '换个关键字或筛选条件试试',
+  className,
+  children,
+  ...props
+}: DataTableEmptyProps) {
+  return (
+    <div
+      data-slot="data-table-empty"
+      className={cn('mx-auto flex max-w-sm flex-col items-center gap-2 text-center', className)}
+      {...props}
+    >
+      <span className="inline-flex h-10 w-10 items-center justify-center rounded-full bg-glaze-n25 text-glaze-n500">
+        <FadersHorizontal size={18} weight="duotone" />
+      </span>
+      <span className="font-glaze-display text-[15px] font-extrabold text-glaze-n900">{title}</span>
+      {description && <span className="text-[12.5px] text-glaze-n600">{description}</span>}
+      <div className="mt-1 flex items-center gap-2 empty:hidden">{children}</div>
+    </div>
+  )
+}
+
+// ============================================================================
+// 标题区
+// ============================================================================
+
+/** 标题区。DataTableActions 放在右侧。 */
+export function DataTableHeader({ className, ...props }: React.ComponentProps<'div'>) {
+  return (
+    <div
+      data-slot="data-table-header"
+      className={cn(
+        'grid auto-rows-min grid-cols-[minmax(0,1fr)_auto] items-start gap-x-3 gap-y-0.5',
+        className,
+      )}
+      {...props}
+    />
+  )
+}
+
+export function DataTableTitle({ className, ...props }: React.ComponentProps<'h2'>) {
+  return (
+    <h2
+      data-slot="data-table-title"
+      className={cn(
+        'm-0 font-glaze-display text-[20px] leading-7 font-extrabold text-glaze-n900',
+        className,
+      )}
+      {...props}
+    />
+  )
+}
+
+export function DataTableDescription({ className, ...props }: React.ComponentProps<'p'>) {
+  return (
+    <p
+      data-slot="data-table-description"
+      className={cn('m-0 text-[13px] text-glaze-n600', className)}
+      {...props}
+    />
+  )
+}
+
+export function DataTableActions({ className, ...props }: React.ComponentProps<'div'>) {
+  return (
+    <div
+      data-slot="data-table-actions"
+      className={cn(
+        'col-start-2 row-span-2 row-start-1 flex flex-wrap items-center justify-end gap-2',
+        className,
+      )}
+      {...props}
+    />
+  )
+}
+
+// ============================================================================
+// 工具栏
+// ============================================================================
+
+export function DataTableToolbar({ className, ...props }: React.ComponentProps<'div'>) {
+  return (
+    <div
+      data-slot="data-table-toolbar"
+      className={cn('flex flex-wrap items-center gap-2.5', className)}
+      {...props}
+    />
+  )
+}
+
+export interface DataTableSearchProps<TData extends RowData> extends React.ComponentProps<'div'> {
+  table: DataTableInstance<TData>
+  placeholder?: string
+}
+
+/** 全局搜索框。 */
+export function DataTableSearch<TData extends RowData>({
+  table,
+  placeholder = '搜索…',
+  className,
+  ...props
+}: DataTableSearchProps<TData>) {
+  const value = String(table.state.globalFilter ?? '')
+  return (
+    <div
+      data-slot="data-table-search"
+      className={cn('relative w-full sm:w-64', className)}
+      {...props}
+    >
+      <MagnifyingGlass
+        size={14}
+        weight="bold"
+        className="pointer-events-none absolute top-1/2 left-3.5 -translate-y-1/2 text-glaze-n500"
+      />
+      <Input
+        size="sm"
+        surface="soft"
+        value={value}
+        onChange={(e) => {
+          table.setGlobalFilter(e.target.value)
+          table.setPageIndex(0)
+        }}
+        placeholder={placeholder}
+        className="pr-9 pl-9"
+      />
+      {value && (
+        <button
+          type="button"
+          onClick={() => table.setGlobalFilter('')}
+          aria-label="清空搜索"
+          className="absolute top-1/2 right-2.5 inline-flex h-5 w-5 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full text-glaze-n500 hover:bg-glaze-n100 hover:text-glaze-n900"
+        >
+          <X size={11} weight="bold" />
+        </button>
+      )}
+    </div>
+  )
+}
+
+export interface DataTableFacetFilterProps<TData extends RowData>
+  extends Omit<
+    SegmentedControlProps<string>,
+    'value' | 'defaultValue' | 'onValueChange' | 'options'
+  > {
+  table: DataTableInstance<TData>
+  /** 要筛选的列 */
+  columnId: string
+  options: SegmentedOption<string>[]
+  /** 「全部」选项的文字 */
+  allLabel?: React.ReactNode
+}
+
+const FACET_ALL = '__all__'
+
+/** 按某一列筛选的分段选择，第一项是「全部」。 */
+export function DataTableFacetFilter<TData extends RowData>({
+  table,
+  columnId,
+  options,
+  allLabel = '全部',
+  size = 'sm',
+  'aria-label': ariaLabel = '表格筛选',
+  ...props
+}: DataTableFacetFilterProps<TData>) {
+  const found = table.state.columnFilters.find((f) => f.id === columnId)
+  const value = found && typeof found.value === 'string' ? found.value : FACET_ALL
+  return (
+    <SegmentedControl
+      size={size}
+      aria-label={ariaLabel}
+      value={value}
+      onValueChange={(next) => {
+        table.setColumnFilters((prev) => {
+          const rest = prev.filter((f) => f.id !== columnId)
+          return next === FACET_ALL ? rest : [...rest, { id: columnId, value: next }]
+        })
+        table.setPageIndex(0)
+      }}
+      options={[{ value: FACET_ALL, label: allLabel }, ...options]}
+      {...props}
+    />
+  )
+}
+
+export interface DataTableResetFiltersProps<TData extends RowData> extends React.ComponentProps<'button'> {
+  table: DataTableInstance<TData>
+}
+
+/** 有筛选条件时出现的「重置筛选」按钮。 */
+export function DataTableResetFilters<TData extends RowData>({
+  table,
+  className,
+  children,
+  onClick,
+  ...props
+}: DataTableResetFiltersProps<TData>) {
+  if (!hasActiveFilters(table)) return null
+  return (
+    <button
+      type="button"
+      data-slot="data-table-reset-filters"
+      onClick={(e) => {
+        onClick?.(e)
+        resetFilters(table)
+      }}
+      className={cn(
+        'inline-flex h-8 cursor-pointer items-center gap-1 rounded-full bg-glaze-n50 px-3 text-[12px] font-semibold text-glaze-n700 transition-colors hover:bg-glaze-n100 hover:text-glaze-n900',
+        className,
+      )}
+      {...props}
+    >
+      {children ?? (
+        <>
+          <X size={12} weight="bold" />
+          <span>重置筛选</span>
+        </>
+      )}
+    </button>
+  )
 }
 
 const DENSITY_CYCLE: TableDensity[] = ['comfortable', 'compact', 'spacious']
@@ -332,15 +894,154 @@ const DENSITY_LABEL: Record<TableDensity, string> = {
   spacious: '宽松',
 }
 
-function getColumnLabel<TData extends RowData>(col: {
-  id: string
-  columnDef: DataTableColumnDef<TData, any>
-}): string {
-  const meta = col.columnDef.meta as GlazeColumnMeta | undefined
-  if (meta?.label) return meta.label
-  if (typeof col.columnDef.header === 'string') return col.columnDef.header
-  return col.id
+export interface DataTableDensityToggleProps extends Omit<ButtonProps, 'value' | 'onClick'> {
+  value: TableDensity
+  onValueChange: (density: TableDensity) => void
 }
+
+/** 在标准、紧凑、宽松之间轮换行高。 */
+export function DataTableDensityToggle({
+  value,
+  onValueChange,
+  variant = 'secondary',
+  size = 'sm',
+  ...props
+}: DataTableDensityToggleProps) {
+  return (
+    <Button
+      type="button"
+      data-slot="data-table-density-toggle"
+      variant={variant}
+      size={size}
+      onClick={() =>
+        onValueChange(DENSITY_CYCLE[(DENSITY_CYCLE.indexOf(value) + 1) % DENSITY_CYCLE.length])
+      }
+      {...props}
+    >
+      <Rows size={14} weight="duotone" />
+      <span>密度：{DENSITY_LABEL[value]}</span>
+    </Button>
+  )
+}
+
+export interface DataTableColumnToggleProps<TData extends RowData> extends ButtonProps {
+  table: DataTableInstance<TData>
+}
+
+/** 「列设置」按钮，弹出可隐藏列的勾选列表。`className` 加在按钮上。 */
+export function DataTableColumnToggle<TData extends RowData>({
+  table,
+  variant = 'secondary',
+  size = 'sm',
+  ...props
+}: DataTableColumnToggleProps<TData>) {
+  const columns = table.getAllLeafColumns().filter((c) => c.getCanHide())
+  if (columns.length === 0) return null
+  const hiddenCount = columns.filter((c) => !c.getIsVisible()).length
+
+  return (
+    <Popover>
+      <PopoverTrigger
+        render={
+          <Button
+            type="button"
+            data-slot="data-table-column-toggle"
+            variant={variant}
+            size={size}
+            {...props}
+          />
+        }
+      >
+        <Columns size={14} weight="duotone" />
+        <span>列设置</span>
+        {hiddenCount > 0 && (
+          <span className="rounded-full bg-glaze-periwinkle-100 px-1.5 py-0.5 font-glaze-mono text-[10px] font-bold text-glaze-periwinkle-700">
+            -{hiddenCount}
+          </span>
+        )}
+      </PopoverTrigger>
+      <PopoverContent side="bottom" align="end" className="w-60 p-4">
+        <PopoverHeader>
+          <PopoverTitle>显示的列</PopoverTitle>
+        </PopoverHeader>
+        <div className="flex flex-col gap-2.5">
+          {columns.map((col) => (
+            <label
+              key={col.id}
+              className="inline-flex cursor-pointer items-center gap-2.5 text-[13px] font-medium text-glaze-n900 select-none"
+            >
+              <Checkbox
+                checked={col.getIsVisible()}
+                onCheckedChange={(checked) => col.toggleVisibility(Boolean(checked))}
+              />
+              {getMeta(col)?.label ??
+                (typeof col.columnDef.header === 'string' ? col.columnDef.header : col.id)}
+            </label>
+          ))}
+          {hiddenCount > 0 && (
+            <div className="border-t border-glaze-n50 pt-2">
+              <button
+                type="button"
+                onClick={() => table.resetColumnVisibility()}
+                className="cursor-pointer text-[12px] font-semibold text-glaze-periwinkle-700 hover:underline"
+              >
+                显示全部列
+              </button>
+            </div>
+          )}
+        </div>
+      </PopoverContent>
+    </Popover>
+  )
+}
+
+export interface DataTableSelectionBarProps<TData extends RowData> extends React.ComponentProps<'div'> {
+  table: DataTableInstance<TData>
+}
+
+/** 勾选了行时出现的批量操作条，children 放操作按钮。 */
+export function DataTableSelectionBar<TData extends RowData>({
+  table,
+  className,
+  children,
+  ...props
+}: DataTableSelectionBarProps<TData>) {
+  const count = table.getFilteredSelectedRowModel().rows.length
+  if (count === 0) return null
+  return (
+    <div
+      data-slot="data-table-selection-bar"
+      className={cn(
+        'flex flex-wrap items-center justify-between gap-2.5 rounded-inner bg-glaze-periwinkle-50 px-4 py-2.5',
+        className,
+      )}
+      {...props}
+    >
+      <div className="flex items-center gap-2.5">
+        <span className="inline-flex h-6 min-w-6 items-center justify-center rounded-full bg-glaze-periwinkle-700 px-2 font-glaze-mono text-[11px] font-bold text-glaze-on-inverse">
+          {count}
+        </span>
+        <span className="text-[13px] font-bold text-glaze-periwinkle-900">已选 {count} 条</span>
+      </div>
+      <div className="flex flex-wrap items-center gap-2">
+        {children}
+        <Button
+          type="button"
+          variant="ghost"
+          size="sm"
+          onClick={() => table.setRowSelection({})}
+          className="text-glaze-periwinkle-700 hover:bg-glaze-periwinkle-100 hover:text-glaze-periwinkle-900"
+        >
+          取消选择
+        </Button>
+      </div>
+    </div>
+  )
+}
+
+// ============================================================================
+// 分页
+// ============================================================================
 
 function getVisiblePageNumbers(pageIndex: number, pageCount: number): (number | 'ellipsis')[] {
   if (pageCount <= 5) {
@@ -356,688 +1057,138 @@ function getVisiblePageNumbers(pageIndex: number, pageCount: number): (number | 
   return pages
 }
 
-export function DataTable<TData extends RowData>({
-  data,
-  columns: userColumns,
-  getRowId,
-  title,
-  description,
-  tone = 'white',
-  embedded = false,
-  density: controlledDensity,
-  defaultDensity = 'comfortable',
-  onDensityChange,
-  enableDensityToggle = false,
-  searchable = true,
-  searchPlaceholder = '搜索…',
-  facetFilter,
-  enableSorting = true,
-  initialSorting = [],
-  enableRowSelection = false,
-  rowSelection: controlledRowSelection,
-  onRowSelectionChange: controlledOnRowSelectionChange,
-  bulkActions,
-  renderSubComponent,
-  getRowCanExpand,
-  enableColumnVisibility = false,
-  initialColumnVisibility = {},
-  enablePagination = true,
-  defaultPageSize = 5,
+const PAGE_BUTTON_CLASS = cn(
+  'inline-flex h-8 w-8 cursor-pointer items-center justify-center rounded-full bg-glaze-n25 text-glaze-n700 hover:bg-glaze-n100 hover:text-glaze-n900 disabled:pointer-events-none disabled:opacity-40',
+  PRESS_CLASS,
+)
+
+export interface DataTablePaginationProps<TData extends RowData> extends React.ComponentProps<'div'> {
+  table: DataTableInstance<TData>
+  /** 每页条数的选项 */
+  pageSizeOptions?: number[]
+}
+
+/** 分页栏：条数、每页条数、页码。 */
+export function DataTablePagination<TData extends RowData>({
+  table,
   pageSizeOptions = [5, 10, 20, 50],
-  stickyHeader = false,
-  striped = false,
-  loading = false,
-  onRowClick,
-  toolbarActions,
-  emptyTitle = '没有匹配的数据',
-  emptyDescription = '换个关键字或筛选条件试试',
-  emptyAction,
-  minTableWidth = 680,
   className,
-}: DataTableProps<TData>) {
-  const [internalDensity, setInternalDensity] = React.useState<TableDensity>(
-    controlledDensity ?? defaultDensity,
-  )
-  const density = controlledDensity ?? internalDensity
-
-  const [sorting, setSorting] = React.useState<SortingState>(initialSorting)
-  const [globalFilter, setGlobalFilter] = React.useState('')
-  const [columnFilters, setColumnFilters] = React.useState<ColumnFiltersState>([])
-  const [columnVisibility, setColumnVisibility] =
-    React.useState<Record<string, boolean>>(initialColumnVisibility)
-  const [internalRowSelection, setInternalRowSelection] = React.useState<RowSelectionState>({})
-  const [expanded, setExpanded] = React.useState<ExpandedState>({})
-  const [pagination, setPagination] = React.useState<PaginationState>({
-    pageIndex: 0,
-    pageSize: enablePagination ? defaultPageSize : Math.max(data.length, 100),
-  })
-
-  const rowSelection = controlledRowSelection ?? internalRowSelection
-  const setRowSelection = controlledOnRowSelectionChange ?? setInternalRowSelection
-
-  // Keep pageSize synced when pagination is disabled and data grows
-  React.useEffect(() => {
-    if (!enablePagination) {
-      setPagination((prev) => ({ ...prev, pageIndex: 0, pageSize: Math.max(data.length, 100) }))
-    }
-  }, [enablePagination, data.length])
-
-  // Build effective columns with optional selection & expander columns prepended
-  const columns = React.useMemo<DataTableColumnDef<TData, any>[]>(() => {
-    const prefix: DataTableColumnDef<TData, any>[] = []
-
-    if (renderSubComponent) {
-      prefix.push({
-        id: '__expand__',
-        enableSorting: false,
-        enableHiding: false,
-        meta: {
-          align: 'center',
-          label: '展开详情',
-          headerClassName: 'w-10 px-2',
-          cellClassName: 'w-10 px-2',
-        },
-        header: () => null,
-        cell: ({ row }) => {
-          if (!row.getCanExpand()) return null
-          const isOpen = row.getIsExpanded()
-          return (
-            <button
-              type="button"
-              aria-label={isOpen ? '收起行详情' : '展开行详情'}
-              aria-expanded={isOpen}
-              onClick={(e) => {
-                e.stopPropagation()
-                row.toggleExpanded()
-              }}
-              className={cn(
-                'inline-flex h-7 w-7 cursor-pointer items-center justify-center rounded-full text-glaze-n600 transition-colors hover:bg-glaze-n150 hover:text-glaze-n900',
-                isOpen && 'bg-glaze-periwinkle-50 text-glaze-periwinkle-700',
-              )}
-            >
-              <CaretRight
-                size={13}
-                weight="bold"
-                className={cn(
-                  'transition-transform duration-200 ease-[cubic-bezier(0.22,1,0.36,1)]',
-                  isOpen && 'rotate-90',
-                )}
-              />
-            </button>
-          )
-        },
-      })
-    }
-
-    if (enableRowSelection) {
-      prefix.push({
-        id: '__select__',
-        enableSorting: false,
-        enableHiding: false,
-        meta: {
-          align: 'center',
-          label: '选择行',
-          headerClassName: 'w-11 px-2.5',
-          cellClassName: 'w-11 px-2.5',
-        },
-        header: ({ table }) => (
-          <div className="flex items-center justify-center" onClick={(e) => e.stopPropagation()}>
-            <Checkbox
-              aria-label="全选当前页"
-              checked={table.getIsAllPageRowsSelected()}
-              indeterminate={
-                !table.getIsAllPageRowsSelected() && table.getIsSomePageRowsSelected()
-              }
-              onCheckedChange={(checked) => table.toggleAllPageRowsSelected(Boolean(checked))}
-            />
-          </div>
-        ),
-        cell: ({ row }) => (
-          <div className="flex items-center justify-center" onClick={(e) => e.stopPropagation()}>
-            <Checkbox
-              aria-label="选择当前行"
-              checked={row.getIsSelected()}
-              disabled={!row.getCanSelect()}
-              onCheckedChange={(checked) => row.toggleSelected(Boolean(checked))}
-            />
-          </div>
-        ),
-      })
-    }
-
-    return prefix.length > 0 ? [...prefix, ...userColumns] : userColumns
-  }, [enableRowSelection, renderSubComponent, userColumns])
-
-  const table = useTable({
-    features: glazeTableFeatures,
-    data,
-    columns,
-    getRowId,
-    enableSorting,
-    enableRowSelection,
-    getRowCanExpand: renderSubComponent
-      ? (row) => (getRowCanExpand ? getRowCanExpand(row) : true)
-      : undefined,
-    state: {
-      sorting,
-      globalFilter,
-      columnFilters,
-      columnVisibility,
-      rowSelection,
-      expanded,
-      pagination,
-    },
-    onSortingChange: setSorting,
-    onGlobalFilterChange: setGlobalFilter,
-    onColumnFiltersChange: setColumnFilters,
-    onColumnVisibilityChange: setColumnVisibility,
-    onRowSelectionChange: setRowSelection,
-    onExpandedChange: setExpanded,
-    onPaginationChange: setPagination,
-  })
-
-  // Facet filter value synced with columnFilters
-  const activeFacetValue = React.useMemo(() => {
-    if (!facetFilter) return '__all__'
-    const found = columnFilters.find((f) => f.id === facetFilter.columnId)
-    return found && typeof found.value === 'string' ? found.value : '__all__'
-  }, [facetFilter, columnFilters])
-
-  const handleFacetChange = React.useCallback(
-    (val: string) => {
-      if (!facetFilter) return
-      setColumnFilters((prev) => {
-        const rest = prev.filter((f) => f.id !== facetFilter.columnId)
-        if (val === '__all__') return rest
-        return [...rest, { id: facetFilter.columnId, value: val }]
-      })
-      setPagination((prev) => ({ ...prev, pageIndex: 0 }))
-    },
-    [facetFilter],
-  )
-
-  const facetOptions = React.useMemo<SegmentedOption<string>[]>(() => {
-    if (!facetFilter) return []
-    const hasAll = facetFilter.options.some((o) => o.value === '__all__')
-    return hasAll
-      ? facetFilter.options
-      : [{ value: '__all__', label: facetFilter.allLabel ?? '全部' }, ...facetFilter.options]
-  }, [facetFilter])
-
-  const selectedRows = table.getFilteredSelectedRowModel().rows.map((r) => r.original)
-  const selectedCount = selectedRows.length
-  const totalFilteredCount = table.getFilteredRowModel().rows.length
-  const pageRows = table.getRowModel().rows
+  ...props
+}: DataTablePaginationProps<TData>) {
+  const total = table.getCoreRowModel().rows.length
+  const filtered = table.getFilteredRowModel().rows.length
   const pageCount = Math.max(1, table.getPageCount())
-  const pageIndex = table.state.pagination.pageIndex
-  const pageSize = table.state.pagination.pageSize
-  const hasActiveFilters = Boolean(globalFilter.trim()) || columnFilters.length > 0
-  const hideableColumns = table.getAllLeafColumns().filter((c) => c.getCanHide())
-  const hiddenCount = hideableColumns.filter((c) => !c.getIsVisible()).length
-
-  const clearFilters = () => {
-    setGlobalFilter('')
-    setColumnFilters([])
-    setPagination((prev) => ({ ...prev, pageIndex: 0 }))
-  }
-
-  const clearSelection = () => setRowSelection({})
-
-  const handleCycleDensity = () => {
-    const idx = DENSITY_CYCLE.indexOf(density)
-    const next = DENSITY_CYCLE[(idx + 1) % DENSITY_CYCLE.length]
-    if (controlledDensity === undefined) setInternalDensity(next)
-    onDensityChange?.(next)
-  }
-
-  const theme = TILE_THEMES[tone]
-
-  const content = (
-    <div className={cn('flex flex-col gap-4', embedded && className)}>
-      {/* Header Row: Title / Subtitle + Right Actions */}
-      {(title || description || toolbarActions) && (
-        <div className="flex flex-wrap items-start justify-between gap-3">
-          <div className="flex min-w-0 flex-col gap-0.5">
-            {title && (
-              <h2 className="m-0 font-glaze-display text-[20px] leading-7 font-extrabold text-glaze-n900">
-                {title}
-              </h2>
-            )}
-            {description && (
-              <p className="m-0 text-[13px] text-glaze-n600">{description}</p>
-            )}
-          </div>
-          {toolbarActions && (
-            <div className="flex shrink-0 flex-wrap items-center gap-2">{toolbarActions}</div>
-          )}
-        </div>
-      )}
-
-      {/* Toolbar Row: Search + Facet SegmentedControl + Column Visibility + Density */}
-      {(searchable || facetFilter || enableColumnVisibility || enableDensityToggle) && (
-        <div className="flex flex-wrap items-center justify-between gap-2.5">
-          <div className="flex min-w-0 flex-1 flex-wrap items-center gap-2.5">
-            {searchable && (
-              <div className="w-full sm:w-64">
-                <Input
-                  inputSize="sm"
-                  surface="soft"
-                  value={globalFilter}
-                  onChange={(e) => {
-                    setGlobalFilter(e.target.value)
-                    setPagination((prev) => ({ ...prev, pageIndex: 0 }))
-                  }}
-                  placeholder={searchPlaceholder}
-                  leadingIcon={<MagnifyingGlass size={14} weight="bold" />}
-                  trailingElement={
-                    globalFilter ? (
-                      <button
-                        type="button"
-                        onClick={() => setGlobalFilter('')}
-                        aria-label="清空搜索"
-                        className="inline-flex h-5 w-5 cursor-pointer items-center justify-center rounded-full text-glaze-n500 hover:bg-glaze-n100 hover:text-glaze-n900"
-                      >
-                        <X size={11} weight="bold" />
-                      </button>
-                    ) : undefined
-                  }
-                />
-              </div>
-            )}
-
-            {facetFilter && (
-              <SegmentedControl
-                size="sm"
-                ariaLabel={facetFilter.ariaLabel ?? '表格筛选'}
-                value={activeFacetValue}
-                onValueChange={handleFacetChange}
-                options={facetOptions}
-              />
-            )}
-
-            {hasActiveFilters && (
-              <button
-                type="button"
-                onClick={clearFilters}
-                className="inline-flex h-8 cursor-pointer items-center gap-1 rounded-full bg-glaze-n50 px-3 text-[12px] font-semibold text-glaze-n700 transition-colors hover:bg-glaze-n100 hover:text-glaze-n900"
-              >
-                <X size={12} weight="bold" />
-                <span>重置筛选</span>
-              </button>
-            )}
-          </div>
-
-          <div className="flex shrink-0 items-center gap-2">
-            {enableDensityToggle && !controlledDensity && (
-              <Button
-                type="button"
-                variant="secondary"
-                size="sm"
-                onClick={handleCycleDensity}
-              >
-                <Rows size={14} weight="duotone" />
-                <span>密度：{DENSITY_LABEL[density]}</span>
-              </Button>
-            )}
-
-            {enableColumnVisibility && hideableColumns.length > 0 && (
-              <Popover
-                side="bottom"
-                align="end"
-                title="显示的列"
-                className="w-60 p-4"
-                trigger={
-                  <Button type="button" variant="secondary" size="sm">
-                    <Columns size={14} weight="duotone" />
-                    <span>列设置</span>
-                    {hiddenCount > 0 && (
-                      <span className="rounded-full bg-glaze-periwinkle-100 px-1.5 py-0.5 font-glaze-mono text-[10px] font-bold text-glaze-periwinkle-700">
-                        -{hiddenCount}
-                      </span>
-                    )}
-                  </Button>
-                }
-              >
-                <div className="flex flex-col gap-2.5">
-                  {hideableColumns.map((col) => (
-                    <Checkbox
-                      key={col.id}
-                      checked={col.getIsVisible()}
-                      onCheckedChange={(checked) => col.toggleVisibility(Boolean(checked))}
-                      label={
-                        <span className="text-[13px] font-medium text-glaze-n900">
-                          {getColumnLabel(col)}
-                        </span>
-                      }
-                    />
-                  ))}
-                  {hiddenCount > 0 && (
-                    <div className="border-t border-glaze-n50 pt-2">
-                      <button
-                        type="button"
-                        onClick={() => table.resetColumnVisibility()}
-                        className="cursor-pointer text-[12px] font-semibold text-glaze-periwinkle-700 hover:underline"
-                      >
-                        显示全部列
-                      </button>
-                    </div>
-                  )}
-                </div>
-              </Popover>
-            )}
-          </div>
-        </div>
-      )}
-
-      {/* Bulk Row Selection Bar */}
-      {enableRowSelection && selectedCount > 0 && (
-        <div className="flex flex-wrap items-center justify-between gap-2.5 rounded-inner bg-glaze-periwinkle-50 px-4 py-2.5">
-          <div className="flex items-center gap-2.5">
-            <span className="inline-flex h-6 min-w-6 items-center justify-center rounded-full bg-glaze-periwinkle-700 px-2 font-glaze-mono text-[11px] font-bold text-glaze-on-inverse">
-              {selectedCount}
-            </span>
-            <span className="text-[13px] font-bold text-glaze-periwinkle-900">
-              已选 {selectedCount} 条
-            </span>
-          </div>
-          <div className="flex flex-wrap items-center gap-2">
-            {bulkActions?.(selectedRows, clearSelection)}
-            <Button
-              type="button"
-              variant="ghost"
-              size="sm"
-              onClick={clearSelection}
-              className="text-glaze-periwinkle-700 hover:bg-glaze-periwinkle-100 hover:text-glaze-periwinkle-900"
-            >
-              取消选择
-            </Button>
-          </div>
-        </div>
-      )}
-
-      {/* Core Semantic Table */}
-      <Table
-        density={density}
-        stickyHeader={stickyHeader}
-        style={{ minWidth: typeof minTableWidth === 'number' ? `${minTableWidth}px` : minTableWidth }}
-      >
-        <TableHeader>
-          {table.getHeaderGroups().map((headerGroup) => (
-            <TableRow key={headerGroup.id}>
-              {headerGroup.headers.map((header) => {
-                const meta = header.column.columnDef.meta as GlazeColumnMeta | undefined
-                const align = meta?.align ?? (meta?.numeric ? 'right' : 'left')
-                const canSort = enableSorting && header.column.getCanSort()
-                const sorted = header.column.getIsSorted()
-
-                return (
-                  <TableHead
-                    key={header.id}
-                    colSpan={header.colSpan}
-                    align={align}
-                    sticky={stickyHeader}
-                    className={meta?.headerClassName}
-                  >
-                    {header.isPlaceholder ? null : canSort ? (
-                      <button
-                        type="button"
-                        onClick={header.column.getToggleSortingHandler()}
-                        className={cn(
-                          'group inline-flex cursor-pointer items-center gap-1 rounded-full py-0.5 text-[12px] font-semibold transition-colors outline-none',
-                          'focus-visible:ring-2 focus-visible:ring-glaze-periwinkle-500',
-                          align === 'right' && 'flex-row-reverse',
-                          sorted
-                            ? 'text-glaze-periwinkle-900'
-                            : 'text-glaze-n600 hover:text-glaze-n900',
-                        )}
-                      >
-                        <span>
-                          <table.FlexRender header={header} />
-                        </span>
-                        <span
-                          className={cn(
-                            'inline-flex shrink-0 transition-colors',
-                            sorted
-                              ? 'text-glaze-periwinkle-700'
-                              : 'text-glaze-n300 group-hover:text-glaze-n500',
-                          )}
-                        >
-                          {sorted === 'asc' ? (
-                            <CaretUp size={12} weight="bold" />
-                          ) : sorted === 'desc' ? (
-                            <CaretDown size={12} weight="bold" />
-                          ) : (
-                            <CaretUpDown size={12} weight="bold" />
-                          )}
-                        </span>
-                      </button>
-                    ) : (
-                      <table.FlexRender header={header} />
-                    )}
-                  </TableHead>
-                )
-              })}
-            </TableRow>
-          ))}
-        </TableHeader>
-
-        <TableBody>
-          {loading ? (
-            Array.from({ length: Math.min(pageSize, 5) }).map((_, rowIdx) => (
-              <TableRow key={`skeleton-${rowIdx}`} className="hover:bg-transparent">
-                {table.getVisibleLeafColumns().map((col) => (
-                  <TableCell key={col.id}>
-                    <div className="h-4 w-full max-w-36 animate-pulse rounded-full bg-glaze-n150" />
-                  </TableCell>
-                ))}
-              </TableRow>
-            ))
-          ) : pageRows.length === 0 ? (
-            <TableRow className="hover:bg-transparent">
-              <TableCell
-                colSpan={Math.max(1, table.getVisibleLeafColumns().length)}
-                className="py-12 text-center"
-              >
-                <div className="mx-auto flex max-w-sm flex-col items-center gap-2">
-                  <span className="inline-flex h-10 w-10 items-center justify-center rounded-full bg-glaze-n25 text-glaze-n500">
-                    <FadersHorizontal size={18} weight="duotone" />
-                  </span>
-                  <span className="font-glaze-display text-[15px] font-extrabold text-glaze-n900">
-                    {emptyTitle}
-                  </span>
-                  <span className="text-[12.5px] text-glaze-n600">{emptyDescription}</span>
-                  <div className="mt-1 flex items-center gap-2">
-                    {hasActiveFilters && (
-                      <Button type="button" size="sm" variant="soft" hue="periwinkle" onClick={clearFilters}>
-                        重置筛选
-                      </Button>
-                    )}
-                    {emptyAction}
-                  </div>
-                </div>
-              </TableCell>
-            </TableRow>
-          ) : (
-            pageRows.map((row, idx) => {
-              const isSelected = row.getIsSelected()
-              const isExpanded = row.getIsExpanded()
-              return (
-                <React.Fragment key={row.id}>
-                  <TableRow
-                    selected={isSelected}
-                    interactive={Boolean(onRowClick)}
-                    className={cn(striped && idx % 2 === 1 && !isSelected && 'bg-glaze-n25/45')}
-                    onClick={
-                      onRowClick
-                        ? (e) => {
-                            const target = e.target as HTMLElement
-                            if (target.closest('button, a, input, [role="checkbox"], [role="menuitem"]')) {
-                              return
-                            }
-                            onRowClick(row.original)
-                          }
-                        : undefined
-                    }
-                  >
-                    {row.getVisibleCells().map((cell) => {
-                      const meta = cell.column.columnDef.meta as GlazeColumnMeta | undefined
-                      const align = meta?.align ?? (meta?.numeric ? 'right' : 'left')
-                      return (
-                        <TableCell
-                          key={cell.id}
-                          align={align}
-                          className={cn(meta?.numeric && 'font-glaze-mono', meta?.cellClassName)}
-                        >
-                          <table.FlexRender cell={cell} />
-                        </TableCell>
-                      )
-                    })}
-                  </TableRow>
-
-                  {isExpanded && renderSubComponent && (
-                    <TableRow className="bg-glaze-n25/65 hover:bg-glaze-n25/65">
-                      <TableCell colSpan={row.getVisibleCells().length} className="px-4 py-3.5">
-                        <div className="rounded-inner bg-glaze-n0 p-4">
-                          {renderSubComponent(row)}
-                        </div>
-                      </TableCell>
-                    </TableRow>
-                  )}
-                </React.Fragment>
-              )
-            })
-          )}
-        </TableBody>
-      </Table>
-
-      {/* Pagination Footer */}
-      {enablePagination && (
-        <div className="flex flex-wrap items-center justify-between gap-3 border-t border-glaze-n50 pt-3.5 text-[12.5px] text-glaze-n600">
-          <div className="flex flex-wrap items-center gap-2">
-            <span>
-              共 <strong className="font-bold text-glaze-n900">{totalFilteredCount}</strong> 条
-              {totalFilteredCount !== data.length && (
-                <span className="text-glaze-n500">（总计 {data.length} 条）</span>
-              )}
-            </span>
-            <span className="text-glaze-n300">·</span>
-            <span>
-              第 <strong className="font-bold text-glaze-n900">{pageIndex + 1}</strong> / {pageCount} 页
-            </span>
-          </div>
-
-          <div className="flex flex-wrap items-center gap-2.5">
-            {/* Page Size Selector */}
-            <div className="flex items-center gap-1.5">
-              <span className="hidden text-[12px] text-glaze-n500 sm:inline">每页</span>
-              <div className="w-24">
-                <Select
-                  size="sm"
-                  surface="soft"
-                  value={String(pageSize)}
-                  onValueChange={(v) => {
-                    const nextSize = Number(v)
-                    if (!Number.isNaN(nextSize)) {
-                      setPagination({ pageIndex: 0, pageSize: nextSize })
-                    }
-                  }}
-                  options={pageSizeOptions.map((n) => ({ value: String(n), label: `${n} 条` }))}
-                />
-              </div>
-            </div>
-
-            {/* Page Navigation Buttons */}
-            <div className="flex items-center gap-1">
-              <button
-                type="button"
-                aria-label="首页"
-                disabled={!table.getCanPreviousPage()}
-                onClick={() => table.setPageIndex(0)}
-                className={cn(
-                  'inline-flex h-8 w-8 cursor-pointer items-center justify-center rounded-full bg-glaze-n25 text-glaze-n700 hover:bg-glaze-n100 hover:text-glaze-n900 disabled:pointer-events-none disabled:opacity-40',
-                  PRESS_CLASS,
-                )}
-              >
-                <CaretDoubleLeft size={13} weight="bold" />
-              </button>
-              <button
-                type="button"
-                aria-label="上一页"
-                disabled={!table.getCanPreviousPage()}
-                onClick={() => table.previousPage()}
-                className={cn(
-                  'inline-flex h-8 w-8 cursor-pointer items-center justify-center rounded-full bg-glaze-n25 text-glaze-n700 hover:bg-glaze-n100 hover:text-glaze-n900 disabled:pointer-events-none disabled:opacity-40',
-                  PRESS_CLASS,
-                )}
-              >
-                <CaretLeft size={13} weight="bold" />
-              </button>
-
-              {getVisiblePageNumbers(pageIndex, pageCount).map((p, i) =>
-                p === 'ellipsis' ? (
-                  <span key={`el-${i}`} className="px-1.5 text-[12px] text-glaze-n500">
-                    …
-                  </span>
-                ) : (
-                  <button
-                    key={p}
-                    type="button"
-                    aria-current={p === pageIndex ? 'page' : undefined}
-                    onClick={() => table.setPageIndex(p)}
-                    className={cn(
-                      'inline-flex h-8 min-w-8 cursor-pointer items-center justify-center rounded-full px-2 font-glaze-mono text-[12px] font-bold transition-colors',
-                      p === pageIndex
-                        ? 'bg-glaze-inverse text-glaze-on-inverse'
-                        : 'bg-transparent text-glaze-n700 hover:bg-glaze-n50 hover:text-glaze-n900',
-                    )}
-                  >
-                    {p + 1}
-                  </button>
-                ),
-              )}
-
-              <button
-                type="button"
-                aria-label="下一页"
-                disabled={!table.getCanNextPage()}
-                onClick={() => table.nextPage()}
-                className={cn(
-                  'inline-flex h-8 w-8 cursor-pointer items-center justify-center rounded-full bg-glaze-n25 text-glaze-n700 hover:bg-glaze-n100 hover:text-glaze-n900 disabled:pointer-events-none disabled:opacity-40',
-                  PRESS_CLASS,
-                )}
-              >
-                <CaretRight size={13} weight="bold" />
-              </button>
-              <button
-                type="button"
-                aria-label="末页"
-                disabled={!table.getCanNextPage()}
-                onClick={() => table.setPageIndex(pageCount - 1)}
-                className={cn(
-                  'inline-flex h-8 w-8 cursor-pointer items-center justify-center rounded-full bg-glaze-n25 text-glaze-n700 hover:bg-glaze-n100 hover:text-glaze-n900 disabled:pointer-events-none disabled:opacity-40',
-                  PRESS_CLASS,
-                )}
-              >
-                <CaretDoubleRight size={13} weight="bold" />
-              </button>
-            </div>
-          </div>
-        </div>
-      )}
-    </div>
-  )
-
-  if (embedded) return content
+  const { pageIndex, pageSize } = table.state.pagination
+  const sizeItems = pageSizeOptions.map((n) => ({ value: String(n), label: `${n} 条` }))
 
   return (
-    <Tile
-      size="f"
-      tone={tone}
-      className={cn('justify-start px-6 py-6 sm:px-7', className)}
-      style={{ backgroundColor: theme.bg, color: theme.ink }}
+    <div
+      data-slot="data-table-pagination"
+      className={cn(
+        'flex flex-wrap items-center justify-between gap-3 border-t border-glaze-n50 pt-3.5 text-[12.5px] text-glaze-n600',
+        className,
+      )}
+      {...props}
     >
-      {content}
-    </Tile>
+      <div className="flex flex-wrap items-center gap-2">
+        <span>
+          共 <strong className="font-bold text-glaze-n900">{filtered}</strong> 条
+          {filtered !== total && <span className="text-glaze-n500">（总计 {total} 条）</span>}
+        </span>
+        <span className="text-glaze-n300">·</span>
+        <span>
+          第 <strong className="font-bold text-glaze-n900">{pageIndex + 1}</strong> / {pageCount} 页
+        </span>
+      </div>
+
+      <div className="flex flex-wrap items-center gap-2.5">
+        <div className="flex items-center gap-1.5">
+          <span className="hidden text-[12px] text-glaze-n500 sm:inline">每页</span>
+          <Select
+            items={sizeItems}
+            value={String(pageSize)}
+            onValueChange={(v) => {
+              const next = Number(v)
+              if (!Number.isNaN(next)) table.setPagination({ pageIndex: 0, pageSize: next })
+            }}
+          >
+            <SelectTrigger size="sm" aria-label="每页条数" className="w-24">
+              <SelectValue />
+            </SelectTrigger>
+            <SelectContent>
+              {sizeItems.map((item) => (
+                <SelectItem key={item.value} value={item.value}>
+                  {item.label}
+                </SelectItem>
+              ))}
+            </SelectContent>
+          </Select>
+        </div>
+
+        <div className="flex items-center gap-1">
+          <button
+            type="button"
+            aria-label="首页"
+            disabled={!table.getCanPreviousPage()}
+            onClick={() => table.setPageIndex(0)}
+            className={PAGE_BUTTON_CLASS}
+          >
+            <CaretDoubleLeft size={13} weight="bold" />
+          </button>
+          <button
+            type="button"
+            aria-label="上一页"
+            disabled={!table.getCanPreviousPage()}
+            onClick={() => table.previousPage()}
+            className={PAGE_BUTTON_CLASS}
+          >
+            <CaretLeft size={13} weight="bold" />
+          </button>
+
+          {getVisiblePageNumbers(pageIndex, pageCount).map((p, i) =>
+            p === 'ellipsis' ? (
+              <span key={`el-${i}`} className="px-1.5 text-[12px] text-glaze-n500">
+                …
+              </span>
+            ) : (
+              <button
+                key={p}
+                type="button"
+                aria-current={p === pageIndex ? 'page' : undefined}
+                onClick={() => table.setPageIndex(p)}
+                className={cn(
+                  'inline-flex h-8 min-w-8 cursor-pointer items-center justify-center rounded-full px-2 font-glaze-mono text-[12px] font-bold transition-colors',
+                  p === pageIndex
+                    ? 'bg-glaze-inverse text-glaze-on-inverse'
+                    : 'bg-transparent text-glaze-n700 hover:bg-glaze-n50 hover:text-glaze-n900',
+                )}
+              >
+                {p + 1}
+              </button>
+            ),
+          )}
+
+          <button
+            type="button"
+            aria-label="下一页"
+            disabled={!table.getCanNextPage()}
+            onClick={() => table.nextPage()}
+            className={PAGE_BUTTON_CLASS}
+          >
+            <CaretRight size={13} weight="bold" />
+          </button>
+          <button
+            type="button"
+            aria-label="末页"
+            disabled={!table.getCanNextPage()}
+            onClick={() => table.setPageIndex(pageCount - 1)}
+            className={PAGE_BUTTON_CLASS}
+          >
+            <CaretDoubleRight size={13} weight="bold" />
+          </button>
+        </div>
+      </div>
+    </div>
   )
 }
 ```

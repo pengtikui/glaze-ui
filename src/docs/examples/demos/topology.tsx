@@ -4,10 +4,40 @@ import {
   TopologyLegend,
   TopologyMinimap,
   TopologyToolbar,
+  TopologyToolbarDirectionToggle,
+  TopologyToolbarFlowToggle,
+  TopologyToolbarGroup,
+  TopologyToolbarSearch,
+  TopologyToolbarSeparator,
+  TopologyToolbarStatusFilter,
+  TopologyToolbarZoom,
 } from '@/components/ui/topology-controls'
-import { TopologyGroupSurface } from '@/components/ui/topology-group'
+import {
+  TopologyGroupBadge,
+  TopologyGroupContent,
+  TopologyGroupDescription,
+  TopologyGroupHeader,
+  TopologyGroupSummary,
+  TopologyGroupSurface,
+  TopologyGroupTitle,
+} from '@/components/ui/topology-group'
 import { TopologyInspector } from '@/components/ui/topology-inspector'
-import { TopologyNodeCard } from '@/components/ui/topology-node'
+import {
+  TopologyNodeBadge,
+  TopologyNodeCard,
+  TopologyNodeDescription,
+  TopologyNodeFooter,
+  TopologyNodeHandle,
+  TopologyNodeHeader,
+  TopologyNodeIcon,
+  TopologyNodeMetric,
+  TopologyNodeMetrics,
+  TopologyNodeStatusDot,
+  TopologyNodeTitle,
+  useTopologyNodeState,
+  type TopologyNodeProps,
+} from '@/components/ui/topology-node'
+import { StatusPill } from '@/components/ui/status-pill'
 import type { Status } from '@/lib/tokens'
 import {
   type TopologyDirection,
@@ -180,17 +210,25 @@ function ControlsInteractiveDemo() {
         fitViewKey={direction}
       >
         <TopologyLegend position="top-left" />
-        <TopologyToolbar
-          position="bottom-center"
-          compact
-          searchQuery={searchQuery}
-          onSearchChange={setSearchQuery}
-          statusFilter={statusFilter}
-          onStatusFilterChange={setStatusFilter}
-          onDirectionChange={setDirection}
-          onAnimateFlowChange={setAnimateFlow}
+        <TopologyToolbar position="bottom-center">
+          <TopologyToolbarSearch
+            value={searchQuery}
+            onValueChange={setSearchQuery}
+            className="w-26 sm:w-26"
+          />
+          <TopologyToolbarStatusFilter value={statusFilter} onValueChange={setStatusFilter} />
+          <TopologyToolbarGroup>
+            <TopologyToolbarDirectionToggle size="icon" onDirectionChange={setDirection} />
+            <TopologyToolbarFlowToggle size="icon" onAnimateFlowChange={setAnimateFlow} />
+          </TopologyToolbarGroup>
+          <TopologyToolbarSeparator />
+          <TopologyToolbarZoom />
+        </TopologyToolbar>
+        <TopologyMinimap
+          position="top-right"
+          style={{ width: 128, height: 78 }}
+          className="hidden sm:block"
         />
-        <TopologyMinimap position="top-right" width={128} height={78} className="hidden sm:block" />
       </TopologyCanvas>
     </div>
   )
@@ -263,6 +301,321 @@ function InspectorInteractiveDemo() {
   )
 }
 
+function NodeCardsDemo() {
+  return (
+    <div className="flex flex-wrap items-start justify-center gap-4">
+      <TopologyNodeCard kind="gateway" tone="sky-dark" hue="sky">
+        <TopologyNodeHeader>
+          <TopologyNodeIcon />
+          <div className="min-w-0 flex-1">
+            <div className="flex items-center justify-between gap-1.5">
+              <TopologyNodeTitle>API Gateway</TopologyNodeTitle>
+              <TopologyNodeStatusDot />
+            </div>
+            <TopologyNodeDescription>10.20.0.10 · TLS 1.3</TopologyNodeDescription>
+          </div>
+        </TopologyNodeHeader>
+        <TopologyNodeMetrics>
+          <TopologyNodeMetric label="QPS" value="12.4k" />
+          <TopologyNodeMetric label="P99" value="14ms" />
+        </TopologyNodeMetrics>
+        <TopologyNodeFooter>
+          <TopologyNodeBadge>HA ×2</TopologyNodeBadge>
+        </TopologyNodeFooter>
+      </TopologyNodeCard>
+
+      <TopologyNodeCard kind="service" hue="periwinkle" status="warning" selected>
+        <TopologyNodeHeader>
+          <TopologyNodeIcon />
+          <div className="min-w-0 flex-1">
+            <div className="flex items-center justify-between gap-1.5">
+              <TopologyNodeTitle>Order Service</TopologyNodeTitle>
+              <TopologyNodeStatusDot />
+            </div>
+            <TopologyNodeDescription>k8s · 12 pods</TopologyNodeDescription>
+          </div>
+        </TopologyNodeHeader>
+        <TopologyNodeMetrics>
+          <TopologyNodeMetric label="CPU" value="76%" status="warning" />
+          <TopologyNodeMetric label="P95" value="68ms" status="warning" />
+        </TopologyNodeMetrics>
+        <TopologyNodeFooter>
+          <span />
+          <StatusPill status="warning" size="sm">
+            延迟偏高
+          </StatusPill>
+        </TopologyNodeFooter>
+      </TopologyNodeCard>
+
+      <TopologyNodeCard kind="switch" hue="aqua">
+        <TopologyNodeHeader>
+          <TopologyNodeIcon />
+          <div className="min-w-0 flex-1">
+            <div className="flex items-center justify-between gap-1.5">
+              <TopologyNodeTitle>核心万兆交换机</TopologyNodeTitle>
+              <TopologyNodeStatusDot />
+            </div>
+            <TopologyNodeDescription>192.168.10.2 · 8×SFP+</TopologyNodeDescription>
+          </div>
+        </TopologyNodeHeader>
+        <TopologyNodeMetrics>
+          <TopologyNodeMetric label="吞吐" value="11.8G" />
+          <TopologyNodeMetric label="温度" value="43°C" />
+        </TopologyNodeMetrics>
+        <TopologyNodeFooter>
+          <TopologyNodeBadge>LACP 20G</TopologyNodeBadge>
+        </TopologyNodeFooter>
+      </TopologyNodeCard>
+    </div>
+  )
+}
+
+const NODE_CARDS_CODE = `<TopologyNodeCard kind="gateway" tone="sky-dark" hue="sky">
+  <TopologyNodeHeader>
+    <TopologyNodeIcon />
+    <div className="min-w-0 flex-1">
+      <div className="flex items-center justify-between gap-1.5">
+        <TopologyNodeTitle>API Gateway</TopologyNodeTitle>
+        <TopologyNodeStatusDot />
+      </div>
+      <TopologyNodeDescription>10.20.0.10 · TLS 1.3</TopologyNodeDescription>
+    </div>
+  </TopologyNodeHeader>
+  <TopologyNodeMetrics>
+    <TopologyNodeMetric label="QPS" value="12.4k" />
+    <TopologyNodeMetric label="P99" value="14ms" />
+  </TopologyNodeMetrics>
+  <TopologyNodeFooter>
+    <TopologyNodeBadge>HA ×2</TopologyNodeBadge>
+  </TopologyNodeFooter>
+</TopologyNodeCard>
+
+<TopologyNodeCard kind="service" hue="periwinkle" status="warning" selected>
+  <TopologyNodeHeader>
+    <TopologyNodeIcon />
+    <div className="min-w-0 flex-1">
+      <div className="flex items-center justify-between gap-1.5">
+        <TopologyNodeTitle>Order Service</TopologyNodeTitle>
+        <TopologyNodeStatusDot />
+      </div>
+      <TopologyNodeDescription>k8s · 12 pods</TopologyNodeDescription>
+    </div>
+  </TopologyNodeHeader>
+  <TopologyNodeMetrics>
+    <TopologyNodeMetric label="CPU" value="76%" status="warning" />
+    <TopologyNodeMetric label="P95" value="68ms" status="warning" />
+  </TopologyNodeMetrics>
+  <TopologyNodeFooter>
+    <span />
+    <StatusPill status="warning" size="sm">延迟偏高</StatusPill>
+  </TopologyNodeFooter>
+</TopologyNodeCard>`
+
+const CUSTOM_NODES: TopologyFlowNode[] = [
+  {
+    id: 'c-web',
+    type: 'topologyNode',
+    position: { x: 0, y: 0 },
+    data: { label: '商城前端', subtitle: 'Next.js · 6 pods', kind: 'client', hue: 'sky', metrics: [{ label: 'P95', value: '180ms' }] },
+  },
+  {
+    id: 'c-order',
+    type: 'service',
+    position: { x: 0, y: 0 },
+    width: 176,
+    height: 88,
+    data: { label: '订单服务', subtitle: 'k8s · 8 pods', kind: 'service', hue: 'periwinkle', status: 'warning', metrics: [{ label: 'CPU', value: '74%', status: 'warning' }] },
+  },
+  {
+    id: 'c-pay',
+    type: 'service',
+    position: { x: 0, y: 0 },
+    width: 176,
+    height: 88,
+    data: { label: '支付服务', subtitle: 'k8s · 4 pods', kind: 'service', hue: 'mint', metrics: [{ label: '成功率', value: '99.8%' }] },
+  },
+  {
+    id: 'c-pg',
+    type: 'topologyNode',
+    position: { x: 0, y: 0 },
+    data: { label: '订单库', subtitle: 'PostgreSQL 16', kind: 'database', hue: 'peach', metrics: [{ label: '连接', value: '284/500' }] },
+  },
+]
+
+const CUSTOM_EDGES: TopologyFlowEdge[] = [
+  { id: 'ce-1', source: 'c-web', target: 'c-order', type: 'topologyEdge', data: { label: '1.2k rps' } },
+  { id: 'ce-2', source: 'c-order', target: 'c-pay', type: 'topologyEdge', data: { label: 'gRPC', status: 'normal' } },
+  { id: 'ce-3', source: 'c-order', target: 'c-pg', type: 'topologyEdge', data: { label: '11ms', status: 'warning' } },
+]
+
+function ServiceNode({ id, data, selected }: TopologyNodeProps) {
+  const state = useTopologyNodeState(id, { selected, status: data.status })
+  const metric = data.metrics?.[0]
+  return (
+    <TopologyNodeCard
+      kind={data.kind}
+      hue={data.hue}
+      status={state.status}
+      selected={state.selected}
+      dimmed={state.dimmed}
+      density="compact"
+      className="w-[176px] cursor-pointer"
+    >
+      <TopologyNodeHandle type="target" />
+      <TopologyNodeHeader className="items-center">
+        <TopologyNodeIcon />
+        <div className="min-w-0 flex-1">
+          <TopologyNodeTitle className="block">{data.label}</TopologyNodeTitle>
+          <TopologyNodeDescription>{data.subtitle}</TopologyNodeDescription>
+        </div>
+      </TopologyNodeHeader>
+      {metric && (
+        <TopologyNodeFooter>
+          <TopologyNodeBadge>
+            {metric.label} {metric.value}
+          </TopologyNodeBadge>
+          <TopologyNodeStatusDot />
+        </TopologyNodeFooter>
+      )}
+      <TopologyNodeHandle type="source" />
+    </TopologyNodeCard>
+  )
+}
+
+const CUSTOM_NODE_TYPES = { service: ServiceNode }
+
+function CustomNodeDemo() {
+  return (
+    <div className="h-[300px] w-full overflow-hidden rounded-inner">
+      <TopologyCanvas nodes={CUSTOM_NODES} edges={CUSTOM_EDGES} nodeTypes={CUSTOM_NODE_TYPES} />
+    </div>
+  )
+}
+
+const CUSTOM_NODE_CODE = `function ServiceNode({ id, data, selected }: TopologyNodeProps) {
+  const state = useTopologyNodeState(id, { selected, status: data.status })
+  const metric = data.metrics?.[0]
+  return (
+    <TopologyNodeCard
+      kind={data.kind}
+      hue={data.hue}
+      status={state.status}
+      selected={state.selected}
+      dimmed={state.dimmed}
+      density="compact"
+      className="w-[176px] cursor-pointer"
+    >
+      <TopologyNodeHandle type="target" />
+      <TopologyNodeHeader className="items-center">
+        <TopologyNodeIcon />
+        <div className="min-w-0 flex-1">
+          <TopologyNodeTitle className="block">{data.label}</TopologyNodeTitle>
+          <TopologyNodeDescription>{data.subtitle}</TopologyNodeDescription>
+        </div>
+      </TopologyNodeHeader>
+      {metric && (
+        <TopologyNodeFooter>
+          <TopologyNodeBadge>{metric.label} {metric.value}</TopologyNodeBadge>
+          <TopologyNodeStatusDot />
+        </TopologyNodeFooter>
+      )}
+      <TopologyNodeHandle type="source" />
+    </TopologyNodeCard>
+  )
+}
+
+// 放在组件外，避免每次渲染生成新对象
+const nodeTypes = { service: ServiceNode }
+
+const nodes: TopologyFlowNode[] = [
+  { id: 'web', type: 'topologyNode', position: { x: 0, y: 0 }, data: { label: '商城前端', kind: 'client' } },
+  // 尺寸和内置卡片不同，写上 width / height，自动布局按它排
+  { id: 'order', type: 'service', position: { x: 0, y: 0 }, width: 176, height: 88, data: { label: '订单服务', kind: 'service' } },
+]
+
+<TopologyCanvas nodes={nodes} edges={edges} nodeTypes={nodeTypes} />`
+
+function GroupDemo() {
+  return (
+    <div className="grid w-full max-w-2xl grid-cols-1 gap-4 sm:grid-cols-2">
+      <TopologyGroupSurface kind="az" hue="periwinkle" className="min-h-[168px]">
+        <TopologyGroupHeader>
+          <TopologyGroupBadge>AZ-A</TopologyGroupBadge>
+          <TopologyGroupTitle>可用区 AZ-A · 核心区</TopologyGroupTitle>
+          <TopologyGroupDescription>10.20.1.0/24</TopologyGroupDescription>
+          <TopologyGroupSummary>4 节点在线</TopologyGroupSummary>
+        </TopologyGroupHeader>
+        <TopologyGroupContent>
+          <TopologyNodeCard kind="service" hue="periwinkle" density="compact" className="w-full">
+            <TopologyNodeHeader>
+              <TopologyNodeIcon />
+              <div className="min-w-0 flex-1">
+                <div className="flex items-center justify-between gap-1.5">
+                  <TopologyNodeTitle>Auth Service</TopologyNodeTitle>
+                  <TopologyNodeStatusDot />
+                </div>
+                <TopologyNodeDescription>k8s · 6 pods</TopologyNodeDescription>
+              </div>
+            </TopologyNodeHeader>
+          </TopologyNodeCard>
+        </TopologyGroupContent>
+      </TopologyGroupSurface>
+
+      <TopologyGroupSurface kind="vlan" hue="peach" status="warning" className="min-h-[168px]">
+        <TopologyGroupHeader>
+          <TopologyGroupBadge>VLAN 20</TopologyGroupBadge>
+          <TopologyGroupTitle>服务器网</TopologyGroupTitle>
+          <TopologyGroupDescription>192.168.20.0/24</TopologyGroupDescription>
+          <TopologyGroupSummary>1 节点告警</TopologyGroupSummary>
+        </TopologyGroupHeader>
+        <TopologyGroupContent>
+          <TopologyNodeCard
+            kind="nas"
+            hue="peach"
+            status="warning"
+            density="compact"
+            className="w-full"
+          >
+            <TopologyNodeHeader>
+              <TopologyNodeIcon />
+              <div className="min-w-0 flex-1">
+                <div className="flex items-center justify-between gap-1.5">
+                  <TopologyNodeTitle>主存储 NAS</TopologyNodeTitle>
+                  <TopologyNodeStatusDot />
+                </div>
+                <TopologyNodeDescription>192.168.20.20 · 49°C</TopologyNodeDescription>
+              </div>
+            </TopologyNodeHeader>
+          </TopologyNodeCard>
+        </TopologyGroupContent>
+      </TopologyGroupSurface>
+    </div>
+  )
+}
+
+const GROUP_CODE = `<TopologyGroupSurface kind="az" hue="periwinkle" className="min-h-[168px]">
+  <TopologyGroupHeader>
+    <TopologyGroupBadge>AZ-A</TopologyGroupBadge>
+    <TopologyGroupTitle>可用区 AZ-A · 核心区</TopologyGroupTitle>
+    <TopologyGroupDescription>10.20.1.0/24</TopologyGroupDescription>
+    <TopologyGroupSummary>4 节点在线</TopologyGroupSummary>
+  </TopologyGroupHeader>
+  <TopologyGroupContent>
+    <TopologyNodeCard kind="service" hue="periwinkle" density="compact" className="w-full">
+      <TopologyNodeHeader>
+        <TopologyNodeIcon />
+        <div className="min-w-0 flex-1">
+          <div className="flex items-center justify-between gap-1.5">
+            <TopologyNodeTitle>Auth Service</TopologyNodeTitle>
+            <TopologyNodeStatusDot />
+          </div>
+          <TopologyNodeDescription>k8s · 6 pods</TopologyNodeDescription>
+        </div>
+      </TopologyNodeHeader>
+    </TopologyNodeCard>
+  </TopologyGroupContent>
+</TopologyGroupSurface>`
+
 export const TOPOLOGY_DEMOS: Record<string, ComponentDemoGroup> = {
   'topology-canvas': {
     hero: {
@@ -287,172 +640,29 @@ export const TOPOLOGY_DEMOS: Record<string, ComponentDemoGroup> = {
       surface: 'canvas',
       align: 'center',
       minHeight: 220,
-      code: `<div className="flex flex-wrap gap-4">
-  <TopologyNodeCard
-    data={{
-      label: 'API Gateway',
-      subtitle: '10.20.0.10 · TLS 1.3',
-      kind: 'gateway',
-      tone: 'sky-dark',
-      badge: 'HA ×2',
-      metrics: [{ label: 'QPS', value: '12.4k' }, { label: 'P99', value: '14ms' }],
-    }}
-  />
-  <TopologyNodeCard
-    selected
-    data={{
-      label: 'Order Service',
-      subtitle: 'k8s · 12 pods',
-      kind: 'service',
-      status: 'warning',
-      statusLabel: '延迟偏高',
-      metrics: [{ label: 'CPU', value: '76%', status: 'warning' }, { label: 'P95', value: '68ms' }],
-    }}
-  />
-  <TopologyNodeCard
-    data={{
-      label: '核心万兆交换机',
-      subtitle: '192.168.10.2 · 8×SFP+',
-      kind: 'switch',
-      hue: 'aqua',
-      badge: 'LACP 20G',
-      metrics: [{ label: '吞吐', value: '11.8G' }, { label: '温度', value: '43°C' }],
-    }}
-  />
-</div>`,
-      render: () => (
-        <div className="flex flex-wrap items-start justify-center gap-4">
-          <TopologyNodeCard
-            data={{
-              label: 'API Gateway',
-              subtitle: '10.20.0.10 · TLS 1.3',
-              kind: 'gateway',
-              tone: 'sky-dark',
-              hue: 'sky',
-              badge: 'HA ×2',
-              metrics: [
-                { label: 'QPS', value: '12.4k' },
-                { label: 'P99', value: '14ms' },
-              ],
-            }}
-          />
-          <TopologyNodeCard
-            selected
-            data={{
-              label: 'Order Service',
-              subtitle: 'k8s · 12 pods',
-              kind: 'service',
-              hue: 'periwinkle',
-              status: 'warning',
-              statusLabel: '延迟偏高',
-              metrics: [
-                { label: 'CPU', value: '76%', status: 'warning' },
-                { label: 'P95', value: '68ms', status: 'warning' },
-              ],
-            }}
-          />
-          <TopologyNodeCard
-            data={{
-              label: '核心万兆交换机',
-              subtitle: '192.168.10.2 · 8×SFP+',
-              kind: 'switch',
-              hue: 'aqua',
-              badge: 'LACP 20G',
-              metrics: [
-                { label: '吞吐', value: '11.8G' },
-                { label: '温度', value: '43°C' },
-              ],
-            }}
-          />
-        </div>
-      ),
+      code: NODE_CARDS_CODE,
+      render: () => <NodeCardsDemo />,
     },
-    examples: [],
+    examples: [
+      {
+        id: 'custom-node',
+        title: '自定义节点',
+        description: '用部件写节点组件，起一个新类型名在 nodeTypes 里注册，可以和内置节点混用。',
+        minHeight: 300,
+        align: 'start',
+        surface: 'canvas',
+        code: CUSTOM_NODE_CODE,
+        render: () => <CustomNodeDemo />,
+      },
+    ],
   },
   'topology-group': {
     hero: {
       surface: 'canvas',
       align: 'center',
       minHeight: 240,
-      code: `<div className="grid w-full max-w-2xl grid-cols-1 gap-4 sm:grid-cols-2">
-  <TopologyGroupSurface
-    className="min-h-[168px]"
-    data={{
-      label: '可用区 AZ-A · 核心区',
-      subtitle: '10.20.1.0/24',
-      kind: 'az',
-      badge: 'AZ-A',
-      hue: 'periwinkle',
-      summary: '4 节点在线',
-    }}
-  />
-  <TopologyGroupSurface
-    className="min-h-[168px]"
-    data={{
-      label: 'VLAN 20 · 服务器网',
-      subtitle: '192.168.20.0/24',
-      kind: 'vlan',
-      badge: 'VLAN 20',
-      hue: 'peach',
-      status: 'warning',
-      summary: '1 节点告警',
-    }}
-  />
-</div>`,
-      render: () => (
-        <div className="grid w-full max-w-2xl grid-cols-1 gap-4 sm:grid-cols-2">
-          <TopologyGroupSurface
-            className="min-h-[168px]"
-            data={{
-              label: '可用区 AZ-A · 核心区',
-              subtitle: '10.20.1.0/24',
-              kind: 'az',
-              badge: 'AZ-A',
-              hue: 'periwinkle',
-              summary: '4 节点在线',
-            }}
-          >
-            <div className="px-4 pb-4">
-              <TopologyNodeCard
-                density="compact"
-                className="w-full"
-                data={{
-                  label: 'Auth Service',
-                  subtitle: 'k8s · 6 pods',
-                  kind: 'service',
-                  hue: 'periwinkle',
-                }}
-              />
-            </div>
-          </TopologyGroupSurface>
-          <TopologyGroupSurface
-            className="min-h-[168px]"
-            data={{
-              label: 'VLAN 20 · 服务器网',
-              subtitle: '192.168.20.0/24',
-              kind: 'vlan',
-              badge: 'VLAN 20',
-              hue: 'peach',
-              status: 'warning',
-              summary: '1 节点告警',
-            }}
-          >
-            <div className="px-4 pb-4">
-              <TopologyNodeCard
-                density="compact"
-                className="w-full"
-                data={{
-                  label: '主存储 NAS',
-                  subtitle: '192.168.20.20 · 49°C',
-                  kind: 'nas',
-                  hue: 'peach',
-                  status: 'warning',
-                }}
-              />
-            </div>
-          </TopologyGroupSurface>
-        </div>
-      ),
+      code: GROUP_CODE,
+      render: () => <GroupDemo />,
     },
     examples: [],
   },
@@ -477,16 +687,17 @@ export const TOPOLOGY_DEMOS: Record<string, ComponentDemoGroup> = {
       minHeight: 460,
       code: `<TopologyCanvas nodes={nodes} edges={edges} direction={direction} animateFlow={animateFlow}>
   <TopologyLegend position="top-left" />
-  <TopologyToolbar
-    position="bottom-center"
-    searchQuery={searchQuery}
-    onSearchChange={setSearchQuery}
-    statusFilter={statusFilter}
-    onStatusFilterChange={setStatusFilter}
-    onDirectionChange={setDirection}
-    onAnimateFlowChange={setAnimateFlow}
-  />
-  <TopologyMinimap position="top-right" />
+  <TopologyToolbar position="bottom-center">
+    <TopologyToolbarSearch value={searchQuery} onValueChange={setSearchQuery} />
+    <TopologyToolbarStatusFilter value={statusFilter} onValueChange={setStatusFilter} />
+    <TopologyToolbarGroup>
+      <TopologyToolbarDirectionToggle size="icon" onDirectionChange={setDirection} />
+      <TopologyToolbarFlowToggle size="icon" onAnimateFlowChange={setAnimateFlow} />
+    </TopologyToolbarGroup>
+    <TopologyToolbarSeparator />
+    <TopologyToolbarZoom />
+  </TopologyToolbar>
+  <TopologyMinimap position="top-right" style={{ width: 128, height: 78 }} />
 </TopologyCanvas>`,
       render: () => <ControlsInteractiveDemo />,
     },

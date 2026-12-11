@@ -17,7 +17,7 @@
     {
       "path": "registry/glaze/ui/grid.tsx",
       "type": "registry:ui",
-      "content": "import * as React from 'react'\nimport { cn } from 'cn'\n\nexport interface GridProps extends React.HTMLAttributes<HTMLDivElement> {\n  /** Force preview column count (used by responsive grid demos) */\n  forceCols?: 4 | 2 | 1\n}\n\nexport function Grid({\n  forceCols,\n  className,\n  children,\n  ...props\n}: GridProps) {\n  return (\n    <div\n      className={cn(\n        'glaze-grid',\n        forceCols === 2 && 'glaze-grid-cols-2',\n        forceCols === 1 && 'glaze-grid-cols-1',\n        className,\n      )}\n      {...props}\n    >\n      {children}\n    </div>\n  )\n}\n"
+      "content": "import * as React from 'react'\nimport { cn } from 'cn'\n\nexport interface GridProps extends React.ComponentProps<'div'> {}\n\n/**\n * 4 列卡片栅格，平板 2 列、手机 1 列。\n * 固定列数加 `glaze-grid-cols-2` 或 `glaze-grid-cols-1`。\n */\nexport function Grid({ className, ...props }: GridProps) {\n  return <div data-slot=\"grid\" className={cn('glaze-grid', className)} {...props} />\n}\n"
     }
   ]
 }

@@ -1,5 +1,6 @@
 import * as React from 'react'
 import { Collapsible as BaseCollapsible } from '@base-ui/react/collapsible'
+import { Progress as BaseProgress } from '@base-ui/react/progress'
 import {
   CaretDown,
   CheckCircle,
@@ -10,10 +11,18 @@ import {
   WarningCircle,
 } from '@phosphor-icons/react'
 import { cn } from 'cn'
-import { Progress } from '@/components/ui/progress'
 import { HUE_PALETTES, SEMANTIC_TOKENS, type Hue } from '@/lib/tokens'
 
 export type AiPlanStepStatus = 'pending' | 'running' | 'done' | 'skipped' | 'error'
+
+export interface AiPlanProps extends React.ComponentProps<typeof BaseCollapsible.Root> {
+  /** 已完成步数，和 total 一起显示计数与进度条 */
+  completed?: number
+  total?: number
+  /** 计划仍在生成，标题显示流光 */
+  streaming?: boolean
+  hue?: Hue
+}
 
 export interface AiPlanStepItem {
   id: string
@@ -23,59 +32,60 @@ export interface AiPlanStepItem {
   duration?: string
 }
 
-export interface AiPlanProps {
-  defaultOpen?: boolean
-  open?: boolean
-  onOpenChange?: (open: boolean) => void
-  className?: string
-  children: React.ReactNode
+const PANEL_MOTION =
+  'h-(--collapsible-panel-height) overflow-hidden transition-[height,opacity,margin] duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] data-ending-style:mt-0 data-ending-style:h-0 data-ending-style:opacity-0 data-starting-style:mt-0 data-starting-style:h-0 data-starting-style:opacity-0'
+
+interface AiPlanContextValue {
+  completed?: number
+  total?: number
+  streaming: boolean
+  hue: Hue
 }
 
+const AiPlanContext = React.createContext<AiPlanContextValue>({
+  streaming: false,
+  hue: 'periwinkle',
+})
+
 export function AiPlan({
+  completed,
+  total,
+  streaming = false,
+  hue = 'periwinkle',
   defaultOpen = true,
-  open,
-  onOpenChange,
   className,
-  children,
+  ...props
 }: AiPlanProps) {
+  const value = React.useMemo(
+    () => ({ completed, total, streaming, hue }),
+    [completed, total, streaming, hue],
+  )
   return (
-    <BaseCollapsible.Root
-      defaultOpen={defaultOpen}
-      open={open}
-      onOpenChange={onOpenChange}
-      className={cn('w-full rounded-inner bg-glaze-n25 p-4', className)}
-    >
-      {children}
-    </BaseCollapsible.Root>
+    <AiPlanContext.Provider value={value}>
+      <BaseCollapsible.Root
+        data-slot="ai-plan"
+        data-streaming={streaming ? '' : undefined}
+        defaultOpen={defaultOpen}
+        className={cn('w-full rounded-inner bg-glaze-n25 p-4', className)}
+        {...props}
+      />
+    </AiPlanContext.Provider>
   )
 }
 
-export interface AiPlanHeaderProps {
-  title: React.ReactNode
-  description?: React.ReactNode
-  completed?: number
-  total?: number
-  hue?: Hue
-  streaming?: boolean
-  className?: string
-}
-
-export function AiPlanHeader({
-  title,
-  description,
-  completed,
-  total,
-  hue = 'periwinkle',
-  streaming = false,
-  className,
-}: AiPlanHeaderProps) {
+/** 折叠触发行和进度条；children 放 AiPlanTitle、AiPlanDescription。 */
+export function AiPlanHeader({ className, children, ...props }: React.ComponentProps<'div'>) {
+  const { completed, total, hue } = React.useContext(AiPlanContext)
   const palette = HUE_PALETTES[hue]
-  const pct =
-    completed !== undefined && total && total > 0 ? Math.round((completed / total) * 100) : null
+  const hasCount = completed !== undefined && total !== undefined
+  const pct = hasCount && total > 0 ? Math.round((completed / total) * 100) : null
 
   return (
-    <div className={cn('flex flex-col gap-2.5', className)}>
-      <BaseCollapsible.Trigger className="group flex w-full cursor-pointer items-center justify-between gap-3 text-left outline-none">
+    <div data-slot="ai-plan-header" className={cn('flex flex-col gap-2.5', className)} {...props}>
+      <BaseCollapsible.Trigger
+        data-slot="ai-plan-trigger"
+        className="group flex w-full cursor-pointer items-center justify-between gap-3 text-left outline-none"
+      >
         <div className="flex min-w-0 items-center gap-2.5">
           <span
             className="inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-icon"
@@ -83,22 +93,10 @@ export function AiPlanHeader({
           >
             <ListChecks size={15} weight="bold" />
           </span>
-          <div className="min-w-0">
-            <div
-              className={cn(
-                'truncate font-glaze-display text-[14px] font-extrabold text-glaze-n900',
-                streaming && 'animate-glaze-shimmer',
-              )}
-            >
-              {title}
-            </div>
-            {description && (
-              <div className="truncate text-[12px] text-glaze-n600">{description}</div>
-            )}
-          </div>
+          <div className="min-w-0">{children}</div>
         </div>
         <div className="flex shrink-0 items-center gap-2">
-          {completed !== undefined && total !== undefined && (
+          {hasCount && (
             <span
               className="rounded-full px-2.5 py-0.5 font-glaze-mono text-[11px] font-bold"
               style={{ backgroundColor: palette[100], color: palette[700] }}
@@ -113,25 +111,59 @@ export function AiPlanHeader({
           />
         </div>
       </BaseCollapsible.Trigger>
-      {pct !== null && <Progress value={pct} hue={hue} height="sm" />}
+      {pct !== null && (
+        <BaseProgress.Root data-slot="ai-plan-progress" value={pct}>
+          <BaseProgress.Track className="h-1.5 w-full overflow-hidden rounded-full bg-glaze-track">
+            <BaseProgress.Indicator
+              className="h-full rounded-full transition-[width] duration-200 ease-[cubic-bezier(0.22,1,0.36,1)]"
+              style={{ backgroundColor: palette[500] }}
+            />
+          </BaseProgress.Track>
+        </BaseProgress.Root>
+      )}
     </div>
   )
 }
 
-export interface AiPlanContentProps extends React.HTMLAttributes<HTMLDivElement> {}
-
-export function AiPlanContent({ className, children, ...props }: AiPlanContentProps) {
+export function AiPlanTitle({ className, ...props }: React.ComponentProps<'div'>) {
+  const { streaming } = React.useContext(AiPlanContext)
   return (
-    <BaseCollapsible.Panel className="h-(--collapsible-panel-height) overflow-hidden transition-[height,opacity] duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] data-ending-style:h-0 data-ending-style:opacity-0 data-starting-style:h-0 data-starting-style:opacity-0">
-      <div className={cn('mt-3 flex flex-col gap-1.5', className)} {...props}>
-        {children}
-      </div>
-    </BaseCollapsible.Panel>
+    <div
+      data-slot="ai-plan-title"
+      className={cn(
+        'truncate font-glaze-display text-[14px] font-extrabold text-glaze-n900',
+        streaming && 'animate-glaze-shimmer',
+        className,
+      )}
+      {...props}
+    />
   )
 }
 
-export interface AiPlanStepProps
-  extends Omit<React.HTMLAttributes<HTMLDivElement>, 'title'> {
+export function AiPlanDescription({ className, ...props }: React.ComponentProps<'div'>) {
+  return (
+    <div
+      data-slot="ai-plan-description"
+      className={cn('truncate text-[12px] text-glaze-n600', className)}
+      {...props}
+    />
+  )
+}
+
+export function AiPlanContent({
+  className,
+  ...props
+}: React.ComponentProps<typeof BaseCollapsible.Panel>) {
+  return (
+    <BaseCollapsible.Panel
+      data-slot="ai-plan-content"
+      className={cn(PANEL_MOTION, 'mt-3 flex flex-col gap-1.5', className)}
+      {...props}
+    />
+  )
+}
+
+export interface AiPlanStepProps extends Omit<React.ComponentProps<'div'>, 'title'> {
   title: React.ReactNode
   detail?: React.ReactNode
   status?: AiPlanStepStatus
@@ -166,6 +198,7 @@ export function AiPlanStep({
 
   return (
     <div
+      data-slot="ai-plan-step"
       data-status={status}
       className={cn(
         'flex items-start gap-2.5 rounded-item px-3 py-2 transition-colors',
@@ -199,11 +232,10 @@ export function AiPlanStep({
   )
 }
 
-export interface AiPlanFooterProps extends React.HTMLAttributes<HTMLDivElement> {}
-
-export function AiPlanFooter({ className, ...props }: AiPlanFooterProps) {
+export function AiPlanFooter({ className, ...props }: React.ComponentProps<'div'>) {
   return (
     <div
+      data-slot="ai-plan-footer"
       className={cn('mt-3 flex flex-wrap items-center justify-end gap-2 pt-2', className)}
       {...props}
     />

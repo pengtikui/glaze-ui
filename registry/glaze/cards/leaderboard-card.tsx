@@ -1,5 +1,5 @@
 import { Trophy } from '@phosphor-icons/react'
-import { Avatar } from '@/components/ui/avatar'
+import { Avatar, AvatarFallback } from '@/components/ui/avatar'
 import { Tile } from '@/components/ui/tile'
 import type { Hue, TileTone } from '@/lib/tokens'
 
@@ -31,7 +31,7 @@ export function LeaderboardCard({
               >
                 {idx + 1}
               </span>
-              <Avatar fallback={e.initials} hue={e.hue} size="sm" />
+              <Avatar hue={e.hue} size="sm"><AvatarFallback>{e.initials}</AvatarFallback></Avatar>
               <div className="min-w-0">
                 <div className="truncate text-[13px] font-bold text-glaze-n900">{e.name}</div>
                 {e.sub && <div className="truncate text-[11px] text-glaze-n500">{e.sub}</div>}

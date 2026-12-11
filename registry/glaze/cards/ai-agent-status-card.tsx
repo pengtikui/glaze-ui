@@ -36,7 +36,7 @@ export function AiAgentStatusCard({
             {agentName}
           </span>
         </div>
-        <StatusDot status={status} animated size="md" />
+        <StatusDot status={status} mode="ripple" size="md" />
       </div>
 
       <div className="flex flex-col gap-1">

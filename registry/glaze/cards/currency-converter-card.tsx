@@ -1,8 +1,13 @@
 import * as React from 'react'
 import { ArrowsLeftRight } from '@phosphor-icons/react'
 import { Button } from '@/components/ui/button'
-import { Input } from '@/components/ui/input'
-import { Select } from '@/components/ui/select'
+import {
+  InputGroup,
+  InputGroupAddon,
+  InputGroupInput,
+  InputGroupText,
+} from '@/components/ui/input'
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select'
 import { Tile } from '@/components/ui/tile'
 import { TILE_THEMES, type TileTone, glass } from '@/lib/tokens'
 
@@ -111,29 +116,40 @@ export function CurrencyConverterCard({
 
       <div className="flex flex-wrap items-center gap-2">
         <div className="min-w-0 flex-1 basis-36">
-          <Input
-            aria-label="兑换金额"
-            inputMode="decimal"
-            surface={surface}
-            value={amountText}
-            onChange={(e) => {
-              const [int = '', ...rest] = e.target.value.replace(/[^\d.]/g, '').split('.')
-              update(from, to, rest.length > 0 ? `${int}.${rest.join('')}` : int)
-            }}
-            className="min-w-0 font-glaze-display font-bold tabular-nums"
-            trailingElement={
-              <span className="font-glaze-mono text-[12px] font-bold text-glaze-n600">{from}</span>
-            }
-          />
+          <InputGroup surface={surface}>
+            <InputGroupInput
+              aria-label="兑换金额"
+              inputMode="decimal"
+              value={amountText}
+              onChange={(e) => {
+                const [int = '', ...rest] = e.target.value.replace(/[^\d.]/g, '').split('.')
+                update(from, to, rest.length > 0 ? `${int}.${rest.join('')}` : int)
+              }}
+              className="min-w-0 font-glaze-display font-bold tabular-nums"
+            />
+            <InputGroupAddon align="inline-end">
+              <InputGroupText className="font-glaze-mono font-bold">{from}</InputGroupText>
+            </InputGroupAddon>
+          </InputGroup>
         </div>
         <div className="flex min-w-0 flex-[2] basis-64 items-center gap-2">
           <div className="min-w-0 flex-1">
             <Select
-              options={options}
-              surface={surface}
+              items={options}
               value={from}
-              onValueChange={(code) => update(code, code === to ? from : to, amountText)}
-            />
+              onValueChange={(code) => code && update(code, code === to ? from : to, amountText)}
+            >
+              <SelectTrigger surface={surface}>
+                <SelectValue placeholder="请选择" />
+              </SelectTrigger>
+              <SelectContent>
+                {options.map((o) => (
+                  <SelectItem key={o.value} value={o.value}>
+                    {o.label}
+                  </SelectItem>
+                ))}
+              </SelectContent>
+            </Select>
           </div>
           <Button
             size="icon"
@@ -147,11 +163,21 @@ export function CurrencyConverterCard({
           </Button>
           <div className="min-w-0 flex-1">
             <Select
-              options={options}
-              surface={surface}
+              items={options}
               value={to}
-              onValueChange={(code) => update(code === from ? to : from, code, amountText)}
-            />
+              onValueChange={(code) => code && update(code === from ? to : from, code, amountText)}
+            >
+              <SelectTrigger surface={surface}>
+                <SelectValue placeholder="请选择" />
+              </SelectTrigger>
+              <SelectContent>
+                {options.map((o) => (
+                  <SelectItem key={o.value} value={o.value}>
+                    {o.label}
+                  </SelectItem>
+                ))}
+              </SelectContent>
+            </Select>
           </div>
         </div>
       </div>

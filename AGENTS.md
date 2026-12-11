@@ -143,23 +143,37 @@ src/
 ### 结构
 
 - 单文件、可独立拷贝；只依赖 §4 列出的别名和 npm 包。
-- 底层是 Base UI 1.9，**不要用 Radix API**：没有 `asChild`，组合触发器用 `render={<Button />}`，或 Glaze 封装的 `trigger` prop。
+- 底层是 Base UI 1.9，**不要用 Radix API**：没有 `asChild`，组合触发器用 `render={<Button />}`。
 - `cn` 从 `'cn'` 导入。
 - 图标按作用分两档：控件、列表行、跟在文字旁的状态用 `@phosphor-icons/react`（14–20px，需要底色时套 `<ItemIcon>`）；卡片主图标、功能入口、应用图标、空状态和结果页用 `kubai-icons-react/duotone` 配 `<FeatureIcon>`（24px 以上）。Kubai 只用双色这一种风格，缺图时给 `FeatureIcon` 传 Phosphor 元素兜底。不要引入 `lucide-react`。
 - 涨跌、盈亏、买卖、资金流向一律读 `TREND_HUES` / `TREND_STATUS`（红涨绿跌），不要直接写 `coral` / `mint` 或 `'error'` / `'normal'`。
+
+### 组件接口
+
+对照 shadcn 的做法：扩展靠 `className`、透传 props 和部件组合，不靠一个个加自定义 prop。
+
+- **每个渲染 DOM 的导出组件**都接受 `className`，用 `cn(基础类, className)` 合并到它的根元素（`className` 放最后），其余 props 用 `...props` 透传到同一个元素。类型写成 `extends React.ComponentProps<'div'>` 或 `React.ComponentProps<typeof Base.Xxx>`；React 19 里 `ref` 是普通 prop，不需要 `forwardRef`。与原生属性同名但含义不同的 prop 用 `Omit` 去掉。
+  例外照 shadcn：`AccordionContent`、`CollapsibleContent` 这类带高度动画的内容区，`className` 落在内层内容元素上，方便直接改内边距。
+- **每个部件的根元素带 `data-slot="<组件>-<部件>"`**（如 `drawer-content`、`select-trigger`），父级可以用 `[&_[data-slot=drawer-footer]]:…` 定位。
+- **复合组件只提供组合式 API**，命名照 shadcn：根组件用本名（`Drawer`、`Select`、`Tooltip`），部件叫 `XxxTrigger`、`XxxContent`、`XxxHeader`、`XxxTitle`、`XxxDescription`、`XxxBody`、`XxxFooter`、`XxxClose`、`XxxItem`、`XxxGroup`、`XxxLabel`、`XxxSeparator`……。不要再包一层 `title` / `footer` / `trigger` / `items` / `options` 之类的快捷 props。Glaze 特有、没有 shadcn 对应物的组件（图表、AI、拓扑、`SegmentedControl`、`StatusPill` 等）可以以数据驱动的 props 为主，但同样要导出可组合的部件。
+- **不留兼容代码**：改接口时直接改，同时迁移所有调用方；不保留旧 prop 名、别名、`@deprecated` 导出或兼容分支。
+- **不加样式类 prop**：不要 `xxxClassName`、`classNames={{…}}`、`width`、`maxWidth`、`color`、`bodyStyle`。`variant`、`size`、`tone`、`hue`、`surface` 这类设计语义的变体保留。
+- **基础类要能被覆盖**：用户可能改的属性（宽高、内外边距、圆角、底色）不要写成带变体前缀的基础类，`data-[side=right]:w-105` 的优先级高于用户的 `w-160`，`className` 盖不住。按变体分支时在 JS 里选类名，或者写进 `glaze.css` 的 `@layer components`（见 `.glaze-drawer-popup`）。
+- **状态 props 直接用 Base UI 的**：`open` / `defaultOpen` / `onOpenChange`、`value` / `defaultValue` / `onValueChange` 等通过 `...props` 透传到 Root，不要再包一层只转发其中几个。
 
 ### 颜色与暗色模式
 
 - **不写死颜色**：不要 `bg-[#…]`、`text-white`、`bg-white`、`bg-white/60`、`${hex}40`。用 `bg-glaze-*` / `text-glaze-*` 工具类、`var(--glaze-*)`，以及 `@/lib/tokens` 的 `HUE_PALETTES`、`TILE_THEMES`、`SEMANTIC_TOKENS`、`DATAVIZ_PALETTES`、`glass()`、`alpha()`。
 - 暗色由 `<html>` 上的 `.dark` 驱动。暗色下深浅对调：`n0` 始终是卡片表面，`n900` 始终是正文；`100` 底配 `700/900` 字在两种模式下都成立。
-- 反色填充（主按钮、Tooltip、选中态）用 `bg-glaze-inverse text-glaze-on-inverse`；轨道 `bg-glaze-track`，轨道上的浮起胶囊 `bg-glaze-raised`，遮罩 `bg-glaze-scrim`。`bg-glaze-<hue>-700/900` 上的字用 `text-glaze-on-inverse`。
-- 始终深色的区域（深色卡片、代码块、深色气泡）加 `glaze-on-dark`，底色用 `bg-glaze-ink` / `bg-glaze-{sky,lilac,aqua}-dark`。
+- 反色填充（主按钮、Tooltip、选中态）用 `bg-glaze-inverse text-glaze-on-inverse`；轨道 `bg-glaze-track`，轨道上的浮起胶囊 `bg-glaze-raised`，遮罩 `bg-glaze-scrim`。`bg-glaze-<hue>-700/900` 上的字用 `text-glaze-on-inverse`；`500` 色填充上的字、开关滑块用 `text-glaze-on-accent` / `bg-glaze-on-accent`（两种模式都是白色）。
+- 阴影只用 `shadow-glaze-subtle`（小控件、浮起胶囊）、`shadow-glaze-knob`（滑块圆点）、`shadow-glaze-overlay` / `shadow-glaze-modal`（浮层），不写 `shadow-[…rgba(…)]`。
+- 始终深色的区域（深色卡片、代码块、深色气泡、图片上的遮罩角标）加 `glaze-on-dark`，底色用 `bg-glaze-ink` / `bg-glaze-{sky,lilac,aqua}-dark`；区域内白字白底写 `text-glaze-n0`、`bg-glaze-n0/15`，深色卡片里写 `theme.ink`、`alpha(theme.ink, 15)`。
 - 柔彩卡片上的白色玻璃层用 `glass(0.6)` 或 `glaze-glass-60`；随卡片主题变化的前景色用 `theme.ink` / `theme.onInk`，判断白卡用 `theme.id === 'white'`。
 
 ### 形状与层级
 
 - 页面背景 `bg-glaze-canvas`。`<Tile>` 不加 `border`、不加 `shadow-*`，只靠底色区分层级；只有浮层（Menu、Popover、Select、Dialog、Drawer、Toast）有轻描边和阴影。
-- 圆角分层：单行控件 `rounded-full` + `h-11`（44px），默认 `bg-glaze-n25` 无描边；`rounded-inner`（18px）用于 Textarea、Fieldset、Accordion、Collapsible；`rounded-overlay`（20px）用于浮层与 Toast；`rounded-tile`（28px）用于 Tile、Dialog、Drawer。
+- 圆角分层：单行控件 `rounded-full` + `h-11`（44px），默认 `bg-glaze-n25` 无描边；`rounded-inner`（18px）用于 Textarea、FieldSet、Accordion、Collapsible；`rounded-overlay`（20px）用于浮层与 Toast；`rounded-tile`（28px）用于 Tile、Dialog、Drawer。
 - 柔彩色 `Hue` 有 9 种，`TileTone` 14 种，`Status` 5 种，类型都在 `lib/tokens.ts`，不要另造。
 - 仪表盘类示例的色彩比例：约 60% 白卡、30% 柔彩卡、10% 深色卡（最多 1–2 张）。
 

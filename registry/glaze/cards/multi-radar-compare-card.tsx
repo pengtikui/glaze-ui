@@ -53,7 +53,7 @@ export function MultiRadarCompareCard({
           gridType={gridType}
           showLegend
           tone={tone}
-          height={275}
+          className="h-[307px]"
         />
       </div>
     </Tile>

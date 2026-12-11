@@ -8,8 +8,15 @@ import {
   TerminalWindow,
 } from '@phosphor-icons/react'
 import { cn } from 'cn'
-import { Dialog } from '@/components/ui/dialog'
-import { Input } from '@/components/ui/input'
+import {
+  Dialog,
+  DialogBody,
+  DialogContent,
+  DialogDescription,
+  DialogHeader,
+  DialogTitle,
+} from '@/components/ui/dialog'
+import { InputGroup, InputGroupAddon, InputGroupInput } from '@/components/ui/input'
 import { SegmentedControl } from '@/components/ui/segmented-control'
 import { useToast } from '@/components/ui/toast'
 import { CliCommand } from '@/docs/components/CliCommand'
@@ -101,13 +108,16 @@ export function CardsIndexPage({ cards, hideHeader = false }: CardsIndexPageProp
               </div>
             </div>
             <div className="w-full sm:w-68">
-              <Input
-                value={query}
-                onChange={(e) => setQuery(e.target.value)}
-                placeholder="搜索卡片"
-                leadingIcon={<MagnifyingGlass size={16} />}
-                surface="white"
-              />
+              <InputGroup surface="white">
+                <InputGroupAddon>
+                  <MagnifyingGlass size={16} />
+                </InputGroupAddon>
+                <InputGroupInput
+                  value={query}
+                  onChange={(e) => setQuery(e.target.value)}
+                  placeholder="搜索卡片"
+                />
+              </InputGroup>
             </div>
           </div>
 
@@ -134,7 +144,7 @@ export function CardsIndexPage({ cards, hideHeader = false }: CardsIndexPageProp
               size="sm"
               value={size}
               onValueChange={setSize}
-              listClassName="bg-glaze-n100"
+              className="bg-glaze-n100"
               options={[
                 { value: 'all', label: '全部' },
                 { value: 's', label: 'S' },
@@ -210,65 +220,67 @@ export function CardsIndexPage({ cards, hideHeader = false }: CardsIndexPageProp
         </div>
       </main>
 
-      <Dialog
-        open={Boolean(inspectCard)}
-        onOpenChange={(open) => !open && setInspectCard(null)}
-        maxWidth="760px"
-        title={inspectCard ? `${inspectCard.code} ${inspectCard.cnName}` : ''}
-        description={inspectCard ? `@glaze/${inspectCard.slug}` : ''}
-      >
-        {inspectCard && (
-          <div className="flex max-h-[70vh] flex-col gap-4 overflow-y-auto pr-1">
-            <CliCommand command={`shadcn@latest add @glaze/${inspectCard.slug}`} />
+      <Dialog open={Boolean(inspectCard)} onOpenChange={(open) => !open && setInspectCard(null)}>
+        <DialogContent className="max-w-[760px]">
+          <DialogHeader>
+            <DialogTitle>{inspectCard ? `${inspectCard.code} ${inspectCard.cnName}` : ''}</DialogTitle>
+            <DialogDescription>{inspectCard ? `@glaze/${inspectCard.slug}` : ''}</DialogDescription>
+          </DialogHeader>
+          <DialogBody>
+            {inspectCard && (
+              <div className="flex max-h-[70vh] flex-col gap-4 overflow-y-auto pr-1">
+                <CliCommand command={`shadcn@latest add @glaze/${inspectCard.slug}`} />
 
-            {inspectSource && inspectSource.props.length > 0 && (
-              <div className="overflow-x-auto rounded-[16px] border border-glaze-n150">
-                <table className="w-full border-collapse text-left text-[12px]">
-                  <thead>
-                    <tr className="border-b border-glaze-n150 bg-glaze-n25 text-glaze-n600">
-                      <th className="px-3 py-2">Prop</th>
-                      <th className="px-3 py-2">Type</th>
-                      <th className="px-3 py-2">Default</th>
-                    </tr>
-                  </thead>
-                  <tbody className="divide-y divide-glaze-n50">
-                    {inspectSource.props.map((p) => (
-                      <tr key={p.name}>
-                        <td className="px-3 py-2 font-glaze-mono font-semibold text-glaze-periwinkle-700">
-                          {p.name}
-                          {p.required ? '*' : '?'}
-                        </td>
-                        <td className="px-3 py-2 font-glaze-mono text-glaze-sky-700">{p.type}</td>
-                        <td className="px-3 py-2 font-glaze-mono text-glaze-n700">
-                          {p.defaultValue || '—'}
-                        </td>
-                      </tr>
-                    ))}
-                  </tbody>
-                </table>
+                {inspectSource && inspectSource.props.length > 0 && (
+                  <div className="overflow-x-auto rounded-[16px] border border-glaze-n150">
+                    <table className="w-full border-collapse text-left text-[12px]">
+                      <thead>
+                        <tr className="border-b border-glaze-n150 bg-glaze-n25 text-glaze-n600">
+                          <th className="px-3 py-2">Prop</th>
+                          <th className="px-3 py-2">Type</th>
+                          <th className="px-3 py-2">Default</th>
+                        </tr>
+                      </thead>
+                      <tbody className="divide-y divide-glaze-n50">
+                        {inspectSource.props.map((p) => (
+                          <tr key={p.name}>
+                            <td className="px-3 py-2 font-glaze-mono font-semibold text-glaze-periwinkle-700">
+                              {p.name}
+                              {p.required ? '*' : '?'}
+                            </td>
+                            <td className="px-3 py-2 font-glaze-mono text-glaze-sky-700">{p.type}</td>
+                            <td className="px-3 py-2 font-glaze-mono text-glaze-n700">
+                              {p.defaultValue || '—'}
+                            </td>
+                          </tr>
+                        ))}
+                      </tbody>
+                    </table>
+                  </div>
+                )}
+
+                <CodeBlock
+                  highlightedHtml={inspectSource?.html}
+                  language="tsx"
+                  filename={`components/cards/${inspectCard.slug}.tsx`}
+                  maxHeight={340}
+                />
+
+                <div className="flex items-center justify-end">
+                  <a
+                    href={`/r/${inspectCard.slug}.json`}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1 text-[12px] font-semibold text-glaze-periwinkle-700 no-underline hover:underline"
+                  >
+                    <Copy size={12} />
+                    <span>Registry JSON</span>
+                  </a>
+                </div>
               </div>
             )}
-
-            <CodeBlock
-              highlightedHtml={inspectSource?.html}
-              language="tsx"
-              filename={`components/cards/${inspectCard.slug}.tsx`}
-              maxHeight={340}
-            />
-
-            <div className="flex items-center justify-end">
-              <a
-                href={`/r/${inspectCard.slug}.json`}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-1 text-[12px] font-semibold text-glaze-periwinkle-700 no-underline hover:underline"
-              >
-                <Copy size={12} />
-                <span>Registry JSON</span>
-              </a>
-            </div>
-          </div>
-        )}
+          </DialogBody>
+        </DialogContent>
       </Dialog>
     </div>
   )

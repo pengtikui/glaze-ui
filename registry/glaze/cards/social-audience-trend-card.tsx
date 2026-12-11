@@ -3,7 +3,7 @@ import { AreaChart } from '@/components/ui/area-chart'
 import { SegmentedControl } from '@/components/ui/segmented-control'
 import { Tile } from '@/components/ui/tile'
 import { getSocialPlatform, SocialPlatformBadge, type SocialPlatformId } from '@/lib/social'
-import { HUE_PALETTES, SEMANTIC_TOKENS, TILE_THEMES, type Hue, type TileTone, glass } from '@/lib/tokens'
+import { alpha, HUE_PALETTES, SEMANTIC_TOKENS, TILE_THEMES, type Hue, type TileTone, glass } from '@/lib/tokens'
 
 export interface SocialAudienceTrendSeries {
   id: string
@@ -43,10 +43,10 @@ export function SocialAudienceTrendCard({
 
   const preset = getSocialPlatform(current.platform)
   const hue: Hue = current.hue ?? preset.hue
-  const strokeColor = theme.dark ? '#FFFFFF' : HUE_PALETTES[hue][500]
+  const strokeColor = theme.dark ? theme.ink : HUE_PALETTES[hue][500]
 
   const metricBg = theme.dark
-    ? 'rgba(255,255,255,0.1)'
+    ? alpha(theme.ink, 10)
     : theme.id === 'white'
       ? 'var(--glaze-n25)'
       : glass(0.72)
@@ -64,7 +64,7 @@ export function SocialAudienceTrendCard({
             size="sm"
             value={current.id}
             onValueChange={setActiveId}
-            listClassName={theme.dark ? 'bg-white/12' : 'bg-glaze-n50'}
+            className={theme.dark ? 'bg-glaze-n0/12' : 'bg-glaze-n50'}
             options={channels.slice(0, 4).map((c) => ({
               value: c.id,
               label: c.label ?? getSocialPlatform(c.platform).label,
@@ -81,8 +81,8 @@ export function SocialAudienceTrendCard({
           <span
             className="rounded-full px-2.5 py-0.5 font-glaze-mono text-[11px] font-bold"
             style={{
-              backgroundColor: theme.dark ? 'rgba(255,255,255,0.16)' : SEMANTIC_TOKENS.normal.pillBg,
-              color: theme.dark ? '#FFFFFF' : SEMANTIC_TOKENS.normal.ink,
+              backgroundColor: theme.dark ? alpha(theme.ink, 16) : SEMANTIC_TOKENS.normal.pillBg,
+              color: theme.dark ? theme.ink : SEMANTIC_TOKENS.normal.ink,
             }}
           >
             {current.delta}
@@ -117,7 +117,7 @@ export function SocialAudienceTrendCard({
             },
           ]}
           tone={tone}
-          height={200}
+          className="h-50"
           showGrid
           showXAxis
           showYAxis={false}

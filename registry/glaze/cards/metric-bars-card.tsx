@@ -44,7 +44,7 @@ export function MetricBarsCard({
         label={label}
         unit={unit}
         tone={tone}
-        height={34}
+        className="h-8.5"
       />
     </Tile>
   )

@@ -60,7 +60,7 @@ export function ComposedOverviewCard({
         leftYTickFormatter={leftYTickFormatter}
         rightYTickFormatter={rightYTickFormatter}
         tone={tone}
-        height={265}
+        className="h-[297px]"
       />
     </Tile>
   )

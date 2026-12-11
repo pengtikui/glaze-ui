@@ -1,16 +1,30 @@
 import * as React from 'react'
 import { Collapsible as BaseCollapsible } from '@base-ui/react/collapsible'
 import { Drawer as BaseDrawer } from '@base-ui/react/drawer'
-import { CaretDown, CaretRight, List, SidebarSimple, X } from '@phosphor-icons/react'
+import { useRender } from '@base-ui/react/use-render'
+import { CaretDown, List, SidebarSimple } from '@phosphor-icons/react'
 import { cn } from 'cn'
 import { Button, type ButtonProps } from '@/components/ui/button'
-import { Popover } from '@/components/ui/popover'
-import { Tooltip } from '@/components/ui/tooltip'
+import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover'
+import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip'
 import { PRESS_CLASS } from '@/lib/motion'
 
-// ============================================================================
-// Context & Types (shadcn/ui Sidebar architecture adapted for Glaze + Base UI)
-// ============================================================================
+export interface SidebarProviderProps extends React.ComponentProps<'div'> {
+  /** 非受控时的初始展开状态 */
+  defaultOpen?: boolean
+  /** 桌面端是否展开 */
+  open?: boolean
+  onOpenChange?: (open: boolean) => void
+  /** 手机端抽屉是否打开 */
+  openMobile?: boolean
+  onOpenMobileChange?: (open: boolean) => void
+  /** 外观，Sidebar 与 SidebarInset 共用 */
+  variant?: SidebarVariant
+  /** 与 ⌘ / Ctrl 组合的快捷键字母，传 false 关闭 */
+  shortcut?: string | false
+  /** 放在有边界的容器里（如文档预览），而不是占满视口 */
+  contained?: boolean
+}
 
 export type SidebarState = 'expanded' | 'collapsed'
 export type SidebarVariant = 'floating' | 'sidebar' | 'inset'
@@ -20,27 +34,24 @@ export type SidebarSide = 'left' | 'right'
 const MOBILE_MEDIA_QUERY = '(max-width: 1023px)'
 
 export interface SidebarContextValue {
-  /** Expanded or collapsed visual state on desktop */
+  /** 桌面端展开或收起 */
   state: SidebarState
-  /** Whether desktop sidebar is expanded */
   open: boolean
-  /** Update desktop open state */
   setOpen: (open: boolean | ((prev: boolean) => boolean)) => void
-  /** Whether mobile drawer sidebar is open */
   openMobile: boolean
-  /** Update mobile drawer open state */
   setOpenMobile: (open: boolean | ((prev: boolean) => boolean)) => void
-  /** True below desktop `lg` breakpoint (<1024px) */
+  /** 视口窄于 1024px */
   isMobile: boolean
-  /** True when rendered inside a contained preview box instead of full viewport */
   contained: boolean
-  /** Active visual variant shared between Sidebar and SidebarInset */
   variant: SidebarVariant
-  /** Toggle desktop collapse or mobile drawer depending on viewport */
+  /** 桌面端切换展开，手机端切换抽屉 */
   toggleSidebar: () => void
 }
 
 const SidebarContext = React.createContext<SidebarContextValue | null>(null)
+
+/** 在侧边栏收起时弹出的子菜单里为 true，里面的菜单按钮按展开样式显示。 */
+const SidebarFlyoutContext = React.createContext(false)
 
 export function useSidebar(): SidebarContextValue {
   const ctx = React.useContext(SidebarContext)
@@ -50,237 +61,182 @@ export function useSidebar(): SidebarContextValue {
   return ctx
 }
 
+/** 当前位置是否按图标栏显示（桌面端收起、且不在弹出子菜单里）。 */
+function useIconRail() {
+  const { state, isMobile } = useSidebar()
+  const inFlyout = React.useContext(SidebarFlyoutContext)
+  return !inFlyout && !isMobile && state === 'collapsed'
+}
+
 // ============================================================================
 // SidebarProvider
 // ============================================================================
 
-export interface SidebarProviderProps extends React.HTMLAttributes<HTMLDivElement> {
-  /** Initial expanded state when uncontrolled (default: true) */
-  defaultOpen?: boolean
-  /** Controlled expanded state */
-  open?: boolean
-  /** Controlled expanded state change callback */
-  onOpenChange?: (open: boolean) => void
-  /** Controlled mobile drawer open state */
-  openMobile?: boolean
-  /** Controlled mobile drawer state change callback */
-  onOpenMobileChange?: (open: boolean) => void
-  /** Layout variant shared with Sidebar & SidebarInset (default: 'floating') */
-  variant?: SidebarVariant
-  /** Keyboard shortcut letter paired with ⌘/Ctrl (default: 'b'; pass false to disable) */
-  shortcut?: string | false
-  /** Expanded sidebar width CSS length (default: '280px') */
-  sidebarWidth?: string
-  /** Collapsed icon-rail width CSS length (default: '76px') */
-  sidebarWidthIcon?: string
-  /** Mobile drawer width CSS length (default: '300px') */
-  sidebarWidthMobile?: string
-  /** Render inside a bounded container (e.g. docs preview) instead of full viewport */
-  contained?: boolean
-}
+/**
+ * 侧边栏的状态与外层布局。宽度用 CSS 变量改：`--sidebar-width`（默认 280px）、
+ * `--sidebar-width-icon`（76px）、`--sidebar-width-mobile`（300px），
+ * 例如 `className="[--sidebar-width:240px]"`。
+ */
+export function SidebarProvider({
+  defaultOpen = true,
+  open: openProp,
+  onOpenChange: setOpenProp,
+  openMobile: openMobileProp,
+  onOpenMobileChange: setOpenMobileProp,
+  variant = 'floating',
+  shortcut = 'b',
+  contained = false,
+  className,
+  children,
+  ...props
+}: SidebarProviderProps) {
+  const [isMobile, setIsMobile] = React.useState(false)
+  const [internalOpen, setInternalOpen] = React.useState(defaultOpen)
+  const [internalOpenMobile, setInternalOpenMobile] = React.useState(false)
 
-export const SidebarProvider = React.forwardRef<HTMLDivElement, SidebarProviderProps>(
-  function SidebarProvider(
-    {
-      defaultOpen = true,
-      open: openProp,
-      onOpenChange: setOpenProp,
-      openMobile: openMobileProp,
-      onOpenMobileChange: setOpenMobileProp,
-      variant = 'floating',
-      shortcut = 'b',
-      sidebarWidth = '280px',
-      sidebarWidthIcon = '76px',
-      sidebarWidthMobile = '300px',
-      contained = false,
-      className,
-      style,
-      children,
-      ...props
-    },
-    ref,
-  ) {
-    const [isMobile, setIsMobile] = React.useState(false)
-    const [internalOpen, setInternalOpen] = React.useState(defaultOpen)
-    const [internalOpenMobile, setInternalOpenMobile] = React.useState(false)
+  React.useEffect(() => {
+    if (contained || typeof window === 'undefined') return
+    const mql = window.matchMedia(MOBILE_MEDIA_QUERY)
+    const update = () => setIsMobile(mql.matches)
+    update()
+    mql.addEventListener('change', update)
+    return () => mql.removeEventListener('change', update)
+  }, [contained])
 
-    React.useEffect(() => {
-      if (contained || typeof window === 'undefined') return
-      const mql = window.matchMedia(MOBILE_MEDIA_QUERY)
-      const update = () => setIsMobile(mql.matches)
-      update()
-      mql.addEventListener('change', update)
-      return () => mql.removeEventListener('change', update)
-    }, [contained])
-
-    const open = openProp ?? internalOpen
-    const setOpen = React.useCallback(
-      (value: boolean | ((prev: boolean) => boolean)) => {
-        const next = typeof value === 'function' ? value(open) : value
-        if (setOpenProp) {
-          setOpenProp(next)
-        } else {
-          setInternalOpen(next)
-        }
-      },
-      [open, setOpenProp],
-    )
-
-    const openMobile = openMobileProp ?? internalOpenMobile
-    const setOpenMobile = React.useCallback(
-      (value: boolean | ((prev: boolean) => boolean)) => {
-        const next = typeof value === 'function' ? value(openMobile) : value
-        if (setOpenMobileProp) {
-          setOpenMobileProp(next)
-        } else {
-          setInternalOpenMobile(next)
-        }
-      },
-      [openMobile, setOpenMobileProp],
-    )
-
-    const toggleSidebar = React.useCallback(() => {
-      if (isMobile) {
-        setOpenMobile((prev) => !prev)
+  const open = openProp ?? internalOpen
+  const setOpen = React.useCallback(
+    (value: boolean | ((prev: boolean) => boolean)) => {
+      const next = typeof value === 'function' ? value(open) : value
+      if (setOpenProp) {
+        setOpenProp(next)
       } else {
-        setOpen((prev) => !prev)
+        setInternalOpen(next)
       }
-    }, [isMobile, setOpen, setOpenMobile])
+    },
+    [open, setOpenProp],
+  )
 
-    // Keyboard shortcut: ⌘B / Ctrl+B (disabled when contained to avoid multi-demo collisions)
-    React.useEffect(() => {
-      if (contained || !shortcut) return
-      const onKeyDown = (e: KeyboardEvent) => {
-        if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === shortcut.toLowerCase()) {
-          e.preventDefault()
-          toggleSidebar()
-        }
+  const openMobile = openMobileProp ?? internalOpenMobile
+  const setOpenMobile = React.useCallback(
+    (value: boolean | ((prev: boolean) => boolean)) => {
+      const next = typeof value === 'function' ? value(openMobile) : value
+      if (setOpenMobileProp) {
+        setOpenMobileProp(next)
+      } else {
+        setInternalOpenMobile(next)
       }
-      window.addEventListener('keydown', onKeyDown)
-      return () => window.removeEventListener('keydown', onKeyDown)
-    }, [contained, shortcut, toggleSidebar])
+    },
+    [openMobile, setOpenMobileProp],
+  )
 
-    const state: SidebarState = open ? 'expanded' : 'collapsed'
+  const toggleSidebar = React.useCallback(() => {
+    if (isMobile) {
+      setOpenMobile((prev) => !prev)
+    } else {
+      setOpen((prev) => !prev)
+    }
+  }, [isMobile, setOpen, setOpenMobile])
 
-    const contextValue = React.useMemo<SidebarContextValue>(
-      () => ({
-        state,
-        open,
-        setOpen,
-        openMobile,
-        setOpenMobile,
-        isMobile,
-        contained,
-        variant,
-        toggleSidebar,
-      }),
-      [state, open, setOpen, openMobile, setOpenMobile, isMobile, contained, variant, toggleSidebar],
-    )
+  // ⌘B / Ctrl+B；contained 时关闭，避免同页多个示例互相触发
+  React.useEffect(() => {
+    if (contained || !shortcut) return
+    const onKeyDown = (e: KeyboardEvent) => {
+      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === shortcut.toLowerCase()) {
+        e.preventDefault()
+        toggleSidebar()
+      }
+    }
+    window.addEventListener('keydown', onKeyDown)
+    return () => window.removeEventListener('keydown', onKeyDown)
+  }, [contained, shortcut, toggleSidebar])
 
-    return (
-      <SidebarContext.Provider value={contextValue}>
-        <div
-          ref={ref}
-          data-sidebar-wrapper=""
-          data-variant={variant}
-          data-state={state}
-          style={
-            {
-              '--sidebar-width': sidebarWidth,
-              '--sidebar-width-icon': sidebarWidthIcon,
-              '--sidebar-width-mobile': sidebarWidthMobile,
-              ...style,
-            } as React.CSSProperties
-          }
-          className={cn(
-            'group/sidebar-wrapper flex w-full bg-glaze-canvas text-glaze-n900',
-            contained ? 'h-full overflow-hidden rounded-tile' : 'min-h-screen',
-            variant === 'floating' && (contained ? 'gap-3 p-3' : 'gap-4 p-3 sm:p-4'),
-            variant === 'inset' && (contained ? 'gap-2 p-2.5' : 'gap-3 p-3 sm:p-4'),
-            className,
-          )}
-          {...props}
-        >
-          {children}
-        </div>
-      </SidebarContext.Provider>
-    )
-  },
-)
+  const state: SidebarState = open ? 'expanded' : 'collapsed'
 
-// ============================================================================
-// Sidebar Container (Desktop Rail / Floating / Inset + Mobile Base UI Drawer)
-// ============================================================================
+  const contextValue = React.useMemo<SidebarContextValue>(
+    () => ({
+      state,
+      open,
+      setOpen,
+      openMobile,
+      setOpenMobile,
+      isMobile,
+      contained,
+      variant,
+      toggleSidebar,
+    }),
+    [state, open, setOpen, openMobile, setOpenMobile, isMobile, contained, variant, toggleSidebar],
+  )
 
-export interface SidebarProps extends React.HTMLAttributes<HTMLElement> {
-  /** Which side the sidebar docks to (default: 'left') */
-  side?: SidebarSide
-  /** Visual surface style (inherits from SidebarProvider if omitted) */
-  variant?: SidebarVariant
-  /** Collapse behavior on desktop (default: 'icon') */
-  collapsible?: SidebarCollapsible
-  /** Header title displayed inside the mobile navigation Drawer */
-  mobileTitle?: React.ReactNode
+  return (
+    <SidebarContext.Provider value={contextValue}>
+      <div
+        data-slot="sidebar-wrapper"
+        data-variant={variant}
+        data-state={state}
+        className={cn(
+          'group/sidebar-wrapper flex w-full bg-glaze-canvas text-glaze-n900',
+          contained ? 'h-full overflow-hidden rounded-tile' : 'min-h-screen',
+          variant === 'floating' && (contained ? 'gap-3 p-3' : 'gap-4 p-3 sm:p-4'),
+          variant === 'inset' && (contained ? 'gap-2 p-2.5' : 'gap-3 p-3 sm:p-4'),
+          className,
+        )}
+        {...props}
+      >
+        {children}
+      </div>
+    </SidebarContext.Provider>
+  )
 }
 
-export const Sidebar = React.forwardRef<HTMLElement, SidebarProps>(function Sidebar(
-  {
-    side = 'left',
-    variant: variantProp,
-    collapsible = 'icon',
-    mobileTitle = '导航菜单',
-    className,
-    style,
-    children,
-    ...props
-  },
-  ref,
-) {
+// ============================================================================
+// Sidebar（桌面端侧栏 / 手机端抽屉）
+// ============================================================================
+
+export interface SidebarProps extends React.ComponentProps<'aside'> {
+  /** 停靠方向 */
+  side?: SidebarSide
+  /** 外观，不传时跟随 SidebarProvider */
+  variant?: SidebarVariant
+  /** 桌面端收起方式：icon 收成图标栏，offcanvas 完全隐藏，none 不收起 */
+  collapsible?: SidebarCollapsible
+}
+
+export function Sidebar({
+  side = 'left',
+  variant: variantProp,
+  collapsible = 'icon',
+  className,
+  children,
+  ...props
+}: SidebarProps) {
   const { isMobile, state, openMobile, setOpenMobile, contained, variant: ctxVariant } =
     useSidebar()
   const variant = variantProp ?? ctxVariant
 
-  // Effective collapsed state (only applies when collapsible !== 'none')
   const isCollapsed = collapsible !== 'none' && state === 'collapsed'
   const isOffcanvasCollapsed = collapsible === 'offcanvas' && state === 'collapsed'
 
-  // Mobile Drawer Mode (Base UI Drawer, zero backdrop-blur)
   if (isMobile && !contained) {
     return (
-      <BaseDrawer.Root
-        open={openMobile}
-        onOpenChange={setOpenMobile}
-        swipeDirection={side}
-      >
+      <BaseDrawer.Root open={openMobile} onOpenChange={setOpenMobile} swipeDirection={side}>
         <BaseDrawer.Portal>
           <BaseDrawer.Backdrop className="glaze-drawer-backdrop fixed inset-0 z-50 bg-glaze-scrim" />
           <BaseDrawer.Viewport className="fixed inset-0 z-50 flex">
             <BaseDrawer.Popup
-              data-sidebar="sidebar"
+              data-slot="sidebar"
               data-mobile="true"
               data-side={side}
-              style={{ width: 'min(var(--sidebar-width-mobile, 300px), calc(100vw - 24px))' }}
               className={cn(
-                'fixed top-3 bottom-3 flex flex-col overflow-hidden rounded-tile bg-glaze-n0 shadow-glaze-modal outline-none',
+                'fixed top-3 bottom-3 flex w-[min(var(--sidebar-width-mobile,300px),calc(100vw-24px))] flex-col overflow-hidden rounded-tile bg-glaze-n0 shadow-glaze-modal outline-none',
                 side === 'left' ? 'left-3' : 'right-3',
                 className,
               )}
+              {...(props as React.ComponentProps<typeof BaseDrawer.Popup>)}
             >
-              <div className="flex shrink-0 items-center justify-between border-b border-glaze-n50 px-4 py-3">
-                <span className="font-glaze-display text-[15px] font-extrabold text-glaze-sky-900">
-                  {mobileTitle}
-                </span>
-                <BaseDrawer.Close
-                  aria-label="关闭侧边栏"
-                  className={cn(
-                    'inline-flex h-8 w-8 cursor-pointer items-center justify-center rounded-full bg-glaze-n50 text-glaze-n700 hover:bg-glaze-n100 hover:text-glaze-n900',
-                    PRESS_CLASS,
-                  )}
-                >
-                  <X size={15} weight="bold" />
-                </BaseDrawer.Close>
+              <BaseDrawer.Title className="sr-only">侧边栏</BaseDrawer.Title>
+              <div data-slot="sidebar-inner" className="flex min-h-0 flex-1 flex-col overflow-hidden">
+                {children}
               </div>
-              <div className="flex min-h-0 flex-1 flex-col overflow-hidden">{children}</div>
             </BaseDrawer.Popup>
           </BaseDrawer.Viewport>
         </BaseDrawer.Portal>
@@ -288,26 +244,20 @@ export const Sidebar = React.forwardRef<HTMLElement, SidebarProps>(function Side
     )
   }
 
-  const widthStyle: React.CSSProperties = {
-    width: isOffcanvasCollapsed
-      ? 0
-      : isCollapsed && collapsible === 'icon'
-        ? 'var(--sidebar-width-icon, 76px)'
-        : 'var(--sidebar-width, 280px)',
-    ...style,
-  }
-
   return (
     <aside
-      ref={ref}
-      data-sidebar="sidebar"
+      data-slot="sidebar"
       data-state={collapsible === 'none' ? 'expanded' : state}
       data-collapsible={isCollapsed ? collapsible : ''}
       data-variant={variant}
       data-side={side}
-      style={widthStyle}
       className={cn(
         'group/sidebar relative shrink-0 flex-col overflow-hidden transition-[width,opacity,margin] duration-200 ease-[cubic-bezier(0.22,1,0.36,1)]',
+        isOffcanvasCollapsed
+          ? 'w-0'
+          : isCollapsed && collapsible === 'icon'
+            ? 'w-[var(--sidebar-width-icon,76px)]'
+            : 'w-[var(--sidebar-width,280px)]',
         contained ? 'flex h-full' : 'hidden lg:flex',
         !contained &&
           (variant === 'floating' || variant === 'inset'
@@ -330,108 +280,87 @@ export const Sidebar = React.forwardRef<HTMLElement, SidebarProps>(function Side
       {children}
     </aside>
   )
-})
-
-// ============================================================================
-// SidebarInset (Main Content Region Paired with Sidebar)
-// ============================================================================
-
-export const SidebarInset = React.forwardRef<HTMLDivElement, React.HTMLAttributes<HTMLDivElement>>(
-  function SidebarInset({ className, ...props }, ref) {
-    const { variant, contained } = useSidebar()
-    return (
-      <div
-        ref={ref}
-        data-sidebar="inset"
-        className={cn(
-          'relative flex min-w-0 flex-1 flex-col',
-          variant === 'floating' && 'gap-4',
-          variant === 'sidebar' && 'bg-glaze-canvas',
-          variant === 'inset' &&
-            cn('overflow-hidden rounded-tile bg-glaze-n0', contained ? 'h-full' : 'min-h-[calc(100vh-32px)]'),
-          className,
-        )}
-        {...props}
-      />
-    )
-  },
-)
-
-// ============================================================================
-// SidebarTrigger & SidebarRail
-// ============================================================================
-
-export interface SidebarTriggerProps extends Omit<ButtonProps, 'children'> {
-  /** Custom icon override */
-  icon?: React.ReactNode
-  /** Tooltip text when expanded */
-  collapseLabel?: string
-  /** Tooltip text when collapsed */
-  expandLabel?: string
 }
 
-export const SidebarTrigger = React.forwardRef<HTMLButtonElement, SidebarTriggerProps>(
-  function SidebarTrigger(
-    {
-      icon,
-      collapseLabel = '收起侧边栏 (⌘B)',
-      expandLabel = '展开侧边栏 (⌘B)',
-      variant,
-      size = 'icon',
-      className,
-      onClick,
-      ...props
-    },
-    ref,
-  ) {
-    const { isMobile, state, toggleSidebar } = useSidebar()
-    const isCollapsed = state === 'collapsed'
-    const label = isMobile ? '打开导航菜单' : isCollapsed ? expandLabel : collapseLabel
+/** 与 Sidebar 并排的主内容区。 */
+export function SidebarInset({ className, ...props }: React.ComponentProps<'div'>) {
+  const { variant, contained } = useSidebar()
+  return (
+    <div
+      data-slot="sidebar-inset"
+      className={cn(
+        'relative flex min-w-0 flex-1 flex-col',
+        variant === 'floating' && 'gap-4',
+        variant === 'sidebar' && 'bg-glaze-canvas',
+        variant === 'inset' &&
+          cn(
+            'overflow-hidden rounded-tile bg-glaze-n0',
+            contained ? 'h-full' : 'min-h-[calc(100vh-32px)]',
+          ),
+        className,
+      )}
+      {...props}
+    />
+  )
+}
 
-    const btn = (
-      <Button
-        ref={ref}
-        type="button"
-        data-sidebar="trigger"
-        variant={variant ?? (isMobile ? 'secondary' : 'ghost')}
-        size={size}
-        aria-label={label}
-        onClick={(e) => {
-          onClick?.(e)
-          toggleSidebar()
-        }}
-        className={cn('h-9.5 w-9.5', className)}
-        {...props}
-      >
-        {icon ??
-          (isMobile ? (
-            <List size={18} weight="bold" />
-          ) : (
-            <SidebarSimple size={18} weight={isCollapsed ? 'fill' : 'duotone'} />
-          ))}
-      </Button>
-    )
+// ============================================================================
+// SidebarTrigger / SidebarRail
+// ============================================================================
 
-    if (isMobile) return btn
+/** 切换侧边栏的按钮。children 可替换默认图标。 */
+export function SidebarTrigger({
+  variant,
+  size = 'icon',
+  className,
+  onClick,
+  children,
+  ...props
+}: ButtonProps) {
+  const { isMobile, state, toggleSidebar } = useSidebar()
+  const isCollapsed = state === 'collapsed'
+  const label = isMobile ? '打开导航菜单' : isCollapsed ? '展开侧边栏 (⌘B)' : '收起侧边栏 (⌘B)'
 
-    return (
-      <Tooltip content={label} side="bottom">
-        {btn}
-      </Tooltip>
-    )
-  },
-)
+  const button = (
+    <Button
+      type="button"
+      data-slot="sidebar-trigger"
+      variant={variant ?? (isMobile ? 'secondary' : 'ghost')}
+      size={size}
+      aria-label={label}
+      onClick={(e) => {
+        onClick?.(e)
+        toggleSidebar()
+      }}
+      className={cn('h-9.5 w-9.5', className)}
+      {...props}
+    >
+      {children ??
+        (isMobile ? (
+          <List size={18} weight="bold" />
+        ) : (
+          <SidebarSimple size={18} weight={isCollapsed ? 'fill' : 'duotone'} />
+        ))}
+    </Button>
+  )
 
-export const SidebarRail = React.forwardRef<
-  HTMLButtonElement,
-  React.ButtonHTMLAttributes<HTMLButtonElement>
->(function SidebarRail({ className, ...props }, ref) {
+  if (isMobile) return button
+
+  return (
+    <Tooltip>
+      <TooltipTrigger render={button} />
+      <TooltipContent side="bottom">{label}</TooltipContent>
+    </Tooltip>
+  )
+}
+
+/** 贴在侧边栏边缘的细条，点击切换展开。 */
+export function SidebarRail({ className, ...props }: React.ComponentProps<'button'>) {
   const { toggleSidebar, state } = useSidebar()
   return (
     <button
-      ref={ref}
       type="button"
-      data-sidebar="rail"
+      data-slot="sidebar-rail"
       aria-label={state === 'collapsed' ? '展开侧边栏' : '收起侧边栏'}
       title={state === 'collapsed' ? '展开侧边栏 (⌘B)' : '收起侧边栏 (⌘B)'}
       tabIndex={-1}
@@ -446,440 +375,290 @@ export const SidebarRail = React.forwardRef<
       <span className="h-12 w-1 rounded-full bg-transparent transition-colors duration-150 group-hover/rail:bg-glaze-n300" />
     </button>
   )
-})
+}
 
 // ============================================================================
-// Structural Slots: Header, Footer, Content, Separator
+// 结构：Header / Content / Footer / Separator
 // ============================================================================
 
-export const SidebarHeader = React.forwardRef<HTMLDivElement, React.HTMLAttributes<HTMLDivElement>>(
-  function SidebarHeader({ className, ...props }, ref) {
-    const { state, isMobile } = useSidebar()
-    const collapsed = !isMobile && state === 'collapsed'
-    return (
-      <div
-        ref={ref}
-        data-sidebar="header"
-        className={cn(
-          'flex shrink-0 flex-col gap-2',
-          collapsed ? 'px-2 pt-3 pb-2' : 'px-3 pt-3.5 pb-2',
-          className,
-        )}
-        {...props}
-      />
-    )
-  },
-)
-
-export const SidebarFooter = React.forwardRef<HTMLDivElement, React.HTMLAttributes<HTMLDivElement>>(
-  function SidebarFooter({ className, ...props }, ref) {
-    const { state, isMobile } = useSidebar()
-    const collapsed = !isMobile && state === 'collapsed'
-    return (
-      <div
-        ref={ref}
-        data-sidebar="footer"
-        className={cn(
-          'flex shrink-0 flex-col gap-2 border-t border-glaze-n50',
-          collapsed ? 'p-2' : 'p-3',
-          className,
-        )}
-        {...props}
-      />
-    )
-  },
-)
-
-export const SidebarContent = React.forwardRef<HTMLElement, React.HTMLAttributes<HTMLElement>>(
-  function SidebarContent({ className, ...props }, ref) {
-    const { state, isMobile } = useSidebar()
-    const collapsed = !isMobile && state === 'collapsed'
-    return (
-      <nav
-        ref={ref}
-        data-sidebar="content"
-        aria-label="侧边栏导航"
-        className={cn(
-          'flex min-h-0 flex-1 flex-col gap-1 overflow-y-auto pb-3',
-          collapsed ? 'px-2' : 'px-2.5',
-          className,
-        )}
-        {...props}
-      />
-    )
-  },
-)
-
-export const SidebarSeparator = React.forwardRef<
-  HTMLDivElement,
-  React.HTMLAttributes<HTMLDivElement>
->(function SidebarSeparator({ className, ...props }, ref) {
+export function SidebarHeader({ className, ...props }: React.ComponentProps<'div'>) {
+  const iconRail = useIconRail()
   return (
     <div
-      ref={ref}
-      role="separator"
-      data-sidebar="separator"
-      className={cn('mx-2 my-1.5 h-px bg-glaze-n150', className)}
-      {...props}
-    />
-  )
-})
-
-// ============================================================================
-// Grouping: SidebarGroup, SidebarGroupLabel, SidebarGroupAction, SidebarGroupContent
-// ============================================================================
-
-export const SidebarGroup = React.forwardRef<HTMLDivElement, React.HTMLAttributes<HTMLDivElement>>(
-  function SidebarGroup({ className, ...props }, ref) {
-    return (
-      <div
-        ref={ref}
-        data-sidebar="group"
-        className={cn('relative flex w-full min-w-0 flex-col pt-3 first:pt-1', className)}
-        {...props}
-      />
-    )
-  },
-)
-
-export interface SidebarGroupLabelProps extends React.HTMLAttributes<HTMLDivElement> {
-  /** Allow clicking the section label to collapse/expand the group */
-  collapsible?: boolean
-  /** Current open state when collapsible=true */
-  open?: boolean
-  /** Toggle handler when collapsible=true */
-  onToggle?: () => void
-  /** Optional inline action slot (e.g. SidebarGroupAction '+' button) */
-  action?: React.ReactNode
-}
-
-export const SidebarGroupLabel = React.forwardRef<HTMLDivElement, SidebarGroupLabelProps>(
-  function SidebarGroupLabel(
-    { collapsible = false, open = true, onToggle, action, className, children, ...props },
-    ref,
-  ) {
-    const { state, isMobile } = useSidebar()
-    const collapsed = !isMobile && state === 'collapsed'
-
-    if (collapsed) {
-      return (
-        <div
-          ref={ref}
-          data-sidebar="group-label"
-          aria-hidden="true"
-          className="mx-auto my-1.5 h-px w-6 bg-glaze-n150"
-        />
-      )
-    }
-
-    return (
-      <div
-        ref={ref}
-        data-sidebar="group-label"
-        className={cn('mb-1 flex items-center justify-between gap-1 px-3', className)}
-        {...props}
-      >
-        {collapsible ? (
-          <button
-            type="button"
-            onClick={onToggle}
-            className="inline-flex cursor-pointer items-center gap-1 text-[11px] font-bold tracking-[0.06em] text-glaze-n500 uppercase transition-colors outline-none hover:text-glaze-n900"
-          >
-            <CaretRight
-              size={11}
-              weight="bold"
-              className={cn(
-                'transition-transform duration-200 ease-[cubic-bezier(0.22,1,0.36,1)]',
-                open && 'rotate-90',
-              )}
-            />
-            <span>{children}</span>
-          </button>
-        ) : (
-          <span className="text-[11px] font-bold tracking-[0.06em] text-glaze-n500 uppercase">
-            {children}
-          </span>
-        )}
-        {action}
-      </div>
-    )
-  },
-)
-
-export interface SidebarGroupActionProps extends React.ButtonHTMLAttributes<HTMLButtonElement> {
-  tooltip?: string
-}
-
-export const SidebarGroupAction = React.forwardRef<HTMLButtonElement, SidebarGroupActionProps>(
-  function SidebarGroupAction({ tooltip, className, ...props }, ref) {
-    const btn = (
-      <button
-        ref={ref}
-        type="button"
-        data-sidebar="group-action"
-        className={cn(
-          'inline-flex h-5.5 w-5.5 shrink-0 cursor-pointer items-center justify-center rounded-full text-glaze-n500 hover:bg-glaze-n50 hover:text-glaze-n900 outline-none focus-visible:ring-2 focus-visible:ring-glaze-periwinkle-500',
-          PRESS_CLASS,
-          className,
-        )}
-        {...props}
-      />
-    )
-    if (tooltip) {
-      return (
-        <Tooltip content={tooltip} side="top">
-          {btn}
-        </Tooltip>
-      )
-    }
-    return btn
-  },
-)
-
-export const SidebarGroupContent = React.forwardRef<
-  HTMLDivElement,
-  React.HTMLAttributes<HTMLDivElement>
->(function SidebarGroupContent({ className, ...props }, ref) {
-  return (
-    <div
-      ref={ref}
-      data-sidebar="group-content"
-      className={cn('flex w-full flex-col gap-0.5', className)}
-      {...props}
-    />
-  )
-})
-
-// ============================================================================
-// Menu & Items: SidebarMenu, SidebarMenuItem, SidebarMenuButton, Action, Badge
-// ============================================================================
-
-export const SidebarMenu = React.forwardRef<HTMLUListElement, React.HTMLAttributes<HTMLUListElement>>(
-  function SidebarMenu({ className, ...props }, ref) {
-    return (
-      <ul
-        ref={ref}
-        data-sidebar="menu"
-        className={cn('m-0 flex w-full min-w-0 list-none flex-col gap-0.5 p-0', className)}
-        {...props}
-      />
-    )
-  },
-)
-
-export const SidebarMenuItem = React.forwardRef<HTMLLIElement, React.LiHTMLAttributes<HTMLLIElement>>(
-  function SidebarMenuItem({ className, ...props }, ref) {
-    return (
-      <li
-        ref={ref}
-        data-sidebar="menu-item"
-        className={cn('group/menu-item relative', className)}
-        {...props}
-      />
-    )
-  },
-)
-
-export interface SidebarMenuButtonProps {
-  /** Highlights the item in Glaze soft periwinkle pill state */
-  isActive?: boolean
-  /** Height size preset */
-  size?: 'sm' | 'default' | 'lg'
-  /** Leading icon element */
-  icon?: React.ReactNode
-  /** Trailing badge, shortcut, or status pill (auto-hidden in collapsed icon-rail) */
-  trailing?: React.ReactNode
-  /** Tooltip shown in collapsed icon-rail mode or always when provided */
-  tooltip?: React.ReactNode
-  /** Disable interaction & show muted locked styling */
-  disabled?: boolean
-  /** Render as external or internal <a> link when provided */
-  href?: string
-  /** Link target when href is set */
-  target?: string
-  /** Link rel when href is set */
-  rel?: string
-  /** Force expanded rendering (e.g. inside a collapsed rail flyout Popover) */
-  forceExpanded?: boolean
-  /** Click handler */
-  onClick?: React.MouseEventHandler<HTMLElement>
-  /** Accessible label */
-  'aria-label'?: string
-  className?: string
-  children?: React.ReactNode
-}
-
-export const SidebarMenuButton = React.forwardRef<HTMLElement, SidebarMenuButtonProps>(
-  function SidebarMenuButton(
-    {
-      isActive = false,
-      size = 'default',
-      icon,
-      trailing,
-      tooltip,
-      disabled = false,
-      href,
-      target,
-      rel,
-      forceExpanded = false,
-      onClick,
-      'aria-label': ariaLabel,
-      className,
-      children,
-    },
-    ref,
-  ) {
-    const { state, isMobile } = useSidebar()
-    const collapsed = !forceExpanded && !isMobile && state === 'collapsed'
-
-    const baseClass = cn(
-      'group/menu-btn relative flex w-full items-center rounded-full font-semibold transition-colors duration-150 ease-[cubic-bezier(0.2,0,0,1)] select-none outline-none',
-      'focus-visible:ring-2 focus-visible:ring-glaze-periwinkle-500',
-      collapsed
-        ? 'mx-auto h-10 w-10 justify-center p-0'
-        : cn(
-            'gap-2.5 px-3',
-            size === 'sm' && 'h-8.5 text-[12.5px]',
-            size === 'default' && 'h-9.5 text-[13px]',
-            size === 'lg' && 'h-11 text-[13.5px]',
-          ),
-      disabled
-        ? 'cursor-not-allowed text-glaze-n500 opacity-60'
-        : isActive
-          ? 'cursor-pointer bg-glaze-periwinkle-50 text-glaze-periwinkle-900'
-          : 'cursor-pointer text-glaze-n700 hover:bg-glaze-n25 hover:text-glaze-n900',
-      className,
-    )
-
-    const inner = (
-      <>
-        {icon && (
-          <span
-            className={cn(
-              'inline-flex shrink-0 items-center justify-center transition-colors',
-              isActive
-                ? 'text-glaze-periwinkle-700'
-                : disabled
-                  ? 'text-glaze-n500'
-                  : 'text-glaze-n600 group-hover/menu-btn:text-glaze-n900',
-            )}
-          >
-            {icon}
-          </span>
-        )}
-        {!collapsed && <span className="min-w-0 flex-1 truncate text-left">{children}</span>}
-        {!collapsed && trailing && (
-          <span className="flex shrink-0 items-center gap-1.5">{trailing}</span>
-        )}
-      </>
-    )
-
-    const fallbackLabel =
-      ariaLabel ?? (typeof children === 'string' ? children : undefined)
-
-    const element = href ? (
-      <a
-        ref={ref as React.Ref<HTMLAnchorElement>}
-        href={href}
-        target={target}
-        rel={rel ?? (target === '_blank' ? 'noopener noreferrer' : undefined)}
-        data-sidebar="menu-button"
-        data-active={isActive ? 'true' : undefined}
-        aria-label={collapsed ? fallbackLabel : ariaLabel}
-        onClick={onClick}
-        className={cn(baseClass, 'no-underline')}
-      >
-        {inner}
-      </a>
-    ) : (
-      <button
-        ref={ref as React.Ref<HTMLButtonElement>}
-        type="button"
-        disabled={disabled}
-        data-sidebar="menu-button"
-        data-active={isActive ? 'true' : undefined}
-        aria-current={isActive ? 'page' : undefined}
-        aria-label={collapsed ? fallbackLabel : ariaLabel}
-        onClick={disabled ? undefined : onClick}
-        className={baseClass}
-      >
-        {inner}
-      </button>
-    )
-
-    const resolvedTooltip = tooltip ?? (collapsed ? children : undefined)
-
-    if (resolvedTooltip && (collapsed || tooltip)) {
-      return (
-        <Tooltip content={resolvedTooltip} side="right" delay={140}>
-          {disabled ? <span className="block w-full">{element}</span> : element}
-        </Tooltip>
-      )
-    }
-
-    return element
-  },
-)
-
-export interface SidebarMenuActionProps extends React.ButtonHTMLAttributes<HTMLButtonElement> {
-  /** Only reveal on parent SidebarMenuItem hover (or when popup is open) */
-  showOnHover?: boolean
-}
-
-export const SidebarMenuAction = React.forwardRef<HTMLButtonElement, SidebarMenuActionProps>(
-  function SidebarMenuAction({ showOnHover = false, className, ...props }, ref) {
-    const { state, isMobile } = useSidebar()
-    if (!isMobile && state === 'collapsed') return null
-
-    return (
-      <button
-        ref={ref}
-        type="button"
-        data-sidebar="menu-action"
-        className={cn(
-          'inline-flex h-6.5 w-6.5 shrink-0 cursor-pointer items-center justify-center rounded-full text-glaze-n500 transition-opacity outline-none',
-          'hover:bg-glaze-n100 hover:text-glaze-n900 data-popup-open:bg-glaze-n100 data-popup-open:text-glaze-n900 data-popup-open:opacity-100',
-          showOnHover && 'opacity-0 group-hover/menu-item:opacity-100 focus-visible:opacity-100',
-          className,
-        )}
-        {...props}
-      />
-    )
-  },
-)
-
-export const SidebarMenuBadge = React.forwardRef<
-  HTMLSpanElement,
-  React.HTMLAttributes<HTMLSpanElement>
->(function SidebarMenuBadge({ className, ...props }, ref) {
-  const { state, isMobile } = useSidebar()
-  if (!isMobile && state === 'collapsed') return null
-
-  return (
-    <span
-      ref={ref}
-      data-sidebar="menu-badge"
+      data-slot="sidebar-header"
       className={cn(
-        'inline-flex shrink-0 items-center justify-center font-glaze-mono text-[11px] font-semibold text-glaze-n500 select-none',
+        'flex shrink-0 flex-col gap-2',
+        iconRail ? 'px-2 pt-3 pb-2' : 'px-3 pt-3.5 pb-2',
         className,
       )}
       {...props}
     />
   )
-})
+}
+
+export function SidebarFooter({ className, ...props }: React.ComponentProps<'div'>) {
+  const iconRail = useIconRail()
+  return (
+    <div
+      data-slot="sidebar-footer"
+      className={cn(
+        'flex shrink-0 flex-col gap-2 border-t border-glaze-n50',
+        iconRail ? 'p-2' : 'p-3',
+        className,
+      )}
+      {...props}
+    />
+  )
+}
+
+/** 可滚动的导航区。 */
+export function SidebarContent({ className, ...props }: React.ComponentProps<'nav'>) {
+  const iconRail = useIconRail()
+  return (
+    <nav
+      data-slot="sidebar-content"
+      aria-label="侧边栏导航"
+      className={cn(
+        'flex min-h-0 flex-1 flex-col gap-1 overflow-y-auto pb-3',
+        iconRail ? 'px-2' : 'px-2.5',
+        className,
+      )}
+      {...props}
+    />
+  )
+}
+
+export function SidebarSeparator({ className, ...props }: React.ComponentProps<'div'>) {
+  return (
+    <div
+      role="separator"
+      data-slot="sidebar-separator"
+      className={cn('mx-2 my-1.5 h-px bg-glaze-n150', className)}
+      {...props}
+    />
+  )
+}
 
 // ============================================================================
-// Nested Submenus: SidebarMenuSub, SidebarMenuSubItem, SidebarMenuSubButton, Collapsible
+// 分组：Group / GroupLabel / GroupAction / GroupContent
 // ============================================================================
 
-export const SidebarMenuSub = React.forwardRef<
-  HTMLUListElement,
-  React.HTMLAttributes<HTMLUListElement>
->(function SidebarMenuSub({ className, ...props }, ref) {
+export function SidebarGroup({ className, ...props }: React.ComponentProps<'div'>) {
+  return (
+    <div
+      data-slot="sidebar-group"
+      className={cn(
+        'group/sidebar-group relative flex w-full min-w-0 flex-col pt-3 first:pt-1',
+        className,
+      )}
+      {...props}
+    />
+  )
+}
+
+export type SidebarGroupLabelProps = useRender.ComponentProps<'div'>
+
+/**
+ * 分组标题。图标栏里显示为一条短分隔线。
+ * 要做成可折叠的标题，用 `render={<button type="button" onClick={…} />}`。
+ */
+export function SidebarGroupLabel({ className, render, ...props }: SidebarGroupLabelProps) {
+  const iconRail = useIconRail()
+  const label = useRender({
+    defaultTagName: 'div',
+    render,
+    props: {
+      'data-slot': 'sidebar-group-label',
+      className: cn(
+        'mb-1 flex h-5.5 shrink-0 items-center gap-1 px-3 text-[11px] font-bold tracking-[0.06em] text-glaze-n500 uppercase outline-none transition-colors',
+        '[&:is(button)]:cursor-pointer [&:is(button)]:hover:text-glaze-n900 [&>svg]:shrink-0',
+        className,
+      ),
+      ...props,
+    },
+  })
+
+  if (iconRail) {
+    return (
+      <div
+        data-slot="sidebar-group-label"
+        aria-hidden="true"
+        className="mx-auto my-1.5 h-px w-6 bg-glaze-n150"
+      />
+    )
+  }
+
+  return label
+}
+
+/** 分组标题右侧的小按钮（如「新建」）。 */
+export function SidebarGroupAction({ className, ...props }: React.ComponentProps<'button'>) {
+  const iconRail = useIconRail()
+  if (iconRail) return null
+  return (
+    <button
+      type="button"
+      data-slot="sidebar-group-action"
+      className={cn(
+        'absolute top-3 right-3 inline-flex h-5.5 w-5.5 shrink-0 cursor-pointer items-center justify-center rounded-full text-glaze-n500 outline-none group-first/sidebar-group:top-1 hover:bg-glaze-n50 hover:text-glaze-n900 focus-visible:ring-2 focus-visible:ring-glaze-periwinkle-500',
+        PRESS_CLASS,
+        className,
+      )}
+      {...props}
+    />
+  )
+}
+
+export function SidebarGroupContent({ className, ...props }: React.ComponentProps<'div'>) {
+  return (
+    <div
+      data-slot="sidebar-group-content"
+      className={cn('flex w-full flex-col gap-0.5', className)}
+      {...props}
+    />
+  )
+}
+
+// ============================================================================
+// 菜单：Menu / MenuItem / MenuButton / MenuAction / MenuBadge
+// ============================================================================
+
+export function SidebarMenu({ className, ...props }: React.ComponentProps<'ul'>) {
   return (
     <ul
-      ref={ref}
-      data-sidebar="menu-sub"
+      data-slot="sidebar-menu"
+      className={cn('m-0 flex w-full min-w-0 list-none flex-col gap-0.5 p-0', className)}
+      {...props}
+    />
+  )
+}
+
+export function SidebarMenuItem({ className, ...props }: React.ComponentProps<'li'>) {
+  return (
+    <li
+      data-slot="sidebar-menu-item"
+      className={cn('group/menu-item relative', className)}
+      {...props}
+    />
+  )
+}
+
+type SidebarMenuButtonSize = 'sm' | 'default' | 'lg'
+
+const MENU_BUTTON_SIZE: Record<SidebarMenuButtonSize, string> = {
+  sm: 'h-8.5 text-[12.5px]',
+  default: 'h-9.5 text-[13px]',
+  lg: 'h-11 text-[13.5px]',
+}
+
+function menuButtonClass(isActive: boolean, iconRail: boolean, size: SidebarMenuButtonSize) {
+  return cn(
+    'relative flex w-full items-center rounded-full text-left font-semibold transition-colors duration-150 ease-[cubic-bezier(0.2,0,0,1)] select-none outline-none no-underline',
+    'focus-visible:ring-2 focus-visible:ring-glaze-periwinkle-500',
+    'disabled:pointer-events-none disabled:opacity-60 aria-disabled:pointer-events-none aria-disabled:opacity-60',
+    '[&>span]:min-w-0 [&>span]:truncate [&>svg]:shrink-0',
+    iconRail
+      ? 'mx-auto h-10 w-10 justify-center p-0 [&>:not(:first-child)]:sr-only'
+      : cn('gap-2.5 px-3', MENU_BUTTON_SIZE[size]),
+    isActive
+      ? 'cursor-pointer bg-glaze-periwinkle-50 text-glaze-periwinkle-900 [&>svg:first-child]:text-glaze-periwinkle-700'
+      : 'cursor-pointer text-glaze-n700 hover:bg-glaze-n25 hover:text-glaze-n900 [&>svg:first-child]:text-glaze-n600 hover:[&>svg:first-child]:text-glaze-n900',
+  )
+}
+
+export interface SidebarMenuButtonProps extends useRender.ComponentProps<'button'> {
+  /** 当前页 */
+  isActive?: boolean
+  size?: SidebarMenuButtonSize
+  /** 收成图标栏时悬停显示的提示，一般写菜单名 */
+  tooltip?: React.ReactNode
+}
+
+/**
+ * 菜单项按钮。children 写成「图标 + `<span>` 文字 + 可选 SidebarMenuBadge」，收成图标栏时只留第一个子元素。
+ * 链接用 `render={<a href="…" />}`。
+ */
+export function SidebarMenuButton({
+  isActive = false,
+  size = 'default',
+  tooltip,
+  render,
+  className,
+  ...props
+}: SidebarMenuButtonProps) {
+  const iconRail = useIconRail()
+  const element = useRender({
+    defaultTagName: 'button',
+    render,
+    props: {
+      type: render ? undefined : 'button',
+      'data-slot': 'sidebar-menu-button',
+      'data-size': size,
+      'data-active': isActive ? 'true' : undefined,
+      'aria-current': isActive ? 'page' : undefined,
+      className: cn(menuButtonClass(isActive, iconRail, size), className),
+      ...props,
+    },
+  })
+
+  if (!tooltip || !iconRail) return element
+
+  return (
+    <Tooltip>
+      <TooltipTrigger render={element} delay={140} />
+      <TooltipContent side="right">{tooltip}</TooltipContent>
+    </Tooltip>
+  )
+}
+
+export interface SidebarMenuActionProps extends React.ComponentProps<'button'> {
+  /** 只在悬停菜单项时显示 */
+  showOnHover?: boolean
+}
+
+/** 菜单项旁的操作按钮（如「更多」）。 */
+export function SidebarMenuAction({ showOnHover = false, className, ...props }: SidebarMenuActionProps) {
+  const iconRail = useIconRail()
+  if (iconRail) return null
+  return (
+    <button
+      type="button"
+      data-slot="sidebar-menu-action"
+      className={cn(
+        'inline-flex h-6.5 w-6.5 shrink-0 cursor-pointer items-center justify-center rounded-full text-glaze-n500 transition-opacity outline-none',
+        'hover:bg-glaze-n100 hover:text-glaze-n900 data-popup-open:bg-glaze-n100 data-popup-open:text-glaze-n900 data-popup-open:opacity-100',
+        showOnHover && 'opacity-0 group-hover/menu-item:opacity-100 focus-visible:opacity-100',
+        className,
+      )}
+      {...props}
+    />
+  )
+}
+
+/** 菜单项右侧的数字或标记，放在 SidebarMenuButton 里。 */
+export function SidebarMenuBadge({ className, ...props }: React.ComponentProps<'span'>) {
+  const iconRail = useIconRail()
+  if (iconRail) return null
+  return (
+    <span
+      data-slot="sidebar-menu-badge"
+      className={cn(
+        'ml-auto inline-flex shrink-0 items-center justify-center gap-1.5 font-glaze-mono text-[11px] font-semibold text-glaze-n500 select-none',
+        className,
+      )}
+      {...props}
+    />
+  )
+}
+
+// ============================================================================
+// 子菜单：MenuSub / MenuSubItem / MenuSubButton
+// ============================================================================
+
+export function SidebarMenuSub({ className, ...props }: React.ComponentProps<'ul'>) {
+  return (
+    <ul
+      data-slot="sidebar-menu-sub"
       className={cn(
         'm-0 mt-0.5 ml-4.5 flex list-none flex-col gap-0.5 border-l border-glaze-n100 p-0 pl-2.5',
         className,
@@ -887,207 +666,194 @@ export const SidebarMenuSub = React.forwardRef<
       {...props}
     />
   )
-})
-
-export const SidebarMenuSubItem = React.forwardRef<
-  HTMLLIElement,
-  React.LiHTMLAttributes<HTMLLIElement>
->(function SidebarMenuSubItem({ className, ...props }, ref) {
-  return (
-    <li
-      ref={ref}
-      data-sidebar="menu-sub-item"
-      className={cn('relative', className)}
-      {...props}
-    />
-  )
-})
-
-export interface SidebarMenuSubButtonProps {
-  isActive?: boolean
-  size?: 'sm' | 'md'
-  icon?: React.ReactNode
-  trailing?: React.ReactNode
-  href?: string
-  onClick?: React.MouseEventHandler<HTMLElement>
-  className?: string
-  children?: React.ReactNode
 }
 
-export const SidebarMenuSubButton = React.forwardRef<HTMLElement, SidebarMenuSubButtonProps>(
-  function SidebarMenuSubButton(
-    { isActive = false, size = 'md', icon, trailing, href, onClick, className, children },
-    ref,
-  ) {
-    const baseClass = cn(
-      'group/sub-btn flex w-full cursor-pointer items-center gap-2.5 rounded-full pr-2.5 pl-3 font-semibold transition-colors duration-150 select-none outline-none',
-      'focus-visible:ring-2 focus-visible:ring-glaze-periwinkle-500',
-      size === 'sm' ? 'h-8 text-[12px]' : 'h-8.5 text-[12.5px]',
-      isActive
-        ? 'bg-glaze-periwinkle-50 text-glaze-periwinkle-900'
-        : 'text-glaze-n700 hover:bg-glaze-n25 hover:text-glaze-n900',
-      className,
-    )
+export function SidebarMenuSubItem({ className, ...props }: React.ComponentProps<'li'>) {
+  return <li data-slot="sidebar-menu-sub-item" className={cn('relative', className)} {...props} />
+}
 
-    const leading = icon ?? (
-      <span
-        className={cn(
-          'h-1.5 w-1.5 shrink-0 rounded-full transition-colors',
-          isActive ? 'bg-glaze-periwinkle-700' : 'bg-glaze-n300 group-hover/sub-btn:bg-glaze-n500',
-        )}
-      />
-    )
+export interface SidebarMenuSubButtonProps extends useRender.ComponentProps<'button'> {
+  isActive?: boolean
+  size?: 'sm' | 'md'
+}
 
-    const inner = (
-      <>
-        <span
-          className={cn(
-            'inline-flex shrink-0 items-center justify-center',
-            isActive ? 'text-glaze-periwinkle-700' : 'text-glaze-n600 group-hover/sub-btn:text-glaze-n900',
-          )}
-        >
-          {leading}
-        </span>
-        <span className="min-w-0 flex-1 truncate text-left">{children}</span>
-        {trailing && <span className="flex shrink-0 items-center gap-1.5">{trailing}</span>}
-      </>
-    )
+/** 子菜单项。children 里没有图标时前面显示一个小圆点。 */
+export function SidebarMenuSubButton({
+  isActive = false,
+  size = 'md',
+  render,
+  className,
+  ...props
+}: SidebarMenuSubButtonProps) {
+  return useRender({
+    defaultTagName: 'button',
+    render,
+    props: {
+      type: render ? undefined : 'button',
+      'data-slot': 'sidebar-menu-sub-button',
+      'data-size': size,
+      'data-active': isActive ? 'true' : undefined,
+      'aria-current': isActive ? 'page' : undefined,
+      className: cn(
+        'flex w-full cursor-pointer items-center gap-2.5 rounded-full pr-2.5 pl-3 text-left font-semibold transition-colors duration-150 select-none outline-none no-underline',
+        'focus-visible:ring-2 focus-visible:ring-glaze-periwinkle-500',
+        '[&>span]:min-w-0 [&>span]:truncate [&>svg]:shrink-0',
+        'before:size-1.5 before:shrink-0 before:rounded-full before:transition-colors has-[>svg:first-child]:before:hidden',
+        size === 'sm' ? 'h-8 text-[12px]' : 'h-8.5 text-[12.5px]',
+        isActive
+          ? 'bg-glaze-periwinkle-50 text-glaze-periwinkle-900 before:bg-glaze-periwinkle-700 [&>svg:first-child]:text-glaze-periwinkle-700'
+          : 'text-glaze-n700 before:bg-glaze-n300 hover:bg-glaze-n25 hover:text-glaze-n900 hover:before:bg-glaze-n500 [&>svg:first-child]:text-glaze-n600 hover:[&>svg:first-child]:text-glaze-n900',
+        className,
+      ),
+      ...props,
+    },
+  })
+}
 
-    if (href) {
-      return (
-        <a
-          ref={ref as React.Ref<HTMLAnchorElement>}
-          href={href}
-          data-sidebar="menu-sub-button"
-          data-active={isActive ? 'true' : undefined}
-          onClick={onClick}
-          className={cn(baseClass, 'no-underline')}
-        >
-          {inner}
-        </a>
-      )
-    }
+// ============================================================================
+// 可折叠菜单：MenuCollapsible / Trigger / Content
+// 展开时是折叠面板；收成图标栏时，顶层的折叠菜单改成向右弹出的子菜单。
+// ============================================================================
 
-    return (
-      <button
-        ref={ref as React.Ref<HTMLButtonElement>}
-        type="button"
-        data-sidebar="menu-sub-button"
-        data-active={isActive ? 'true' : undefined}
-        aria-current={isActive ? 'page' : undefined}
-        onClick={onClick}
-        className={baseClass}
-      >
-        {inner}
-      </button>
-    )
-  },
-)
+const SidebarMenuCollapsibleContext = React.createContext(false)
 
-export interface SidebarMenuCollapsibleProps {
-  /** Leading icon */
-  icon: React.ReactNode
-  /** Group trigger label */
-  label: string
-  /** Optional badge shown before the caret (e.g. '3级') */
-  badge?: React.ReactNode
-  /** Controlled open state */
-  open?: boolean
-  /** Initial open state when uncontrolled */
-  defaultOpen?: boolean
-  /** Open state change handler */
-  onOpenChange?: (open: boolean) => void
-  /** Highlight trigger text & icon when a child route is active */
-  hasActiveChild?: boolean
-  /** Nesting depth (0 = top-level group, 1 = 2nd-level nested group for 3-level trees) */
-  level?: 0 | 1
-  /** Popover flyout content displayed when sidebar is collapsed to icon-rail mode */
-  flyoutContent?: React.ReactNode
-  /** Child menu items rendered inside SidebarMenuSub */
-  children: React.ReactNode
+/** 可折叠的菜单分组，放在 SidebarMenuItem 里。 */
+export interface SidebarMenuCollapsibleProps
+  extends Omit<React.ComponentProps<typeof BaseCollapsible.Root>, 'className'> {
+  className?: string
 }
 
 export function SidebarMenuCollapsible({
-  icon,
-  label,
-  badge,
-  open,
-  defaultOpen = false,
-  onOpenChange,
-  hasActiveChild = false,
-  level = 0,
-  flyoutContent,
+  className,
   children,
+  open,
+  defaultOpen,
+  onOpenChange,
+  ...props
 }: SidebarMenuCollapsibleProps) {
-  const { state, isMobile } = useSidebar()
-  const collapsed = !isMobile && state === 'collapsed'
+  const flyout = useIconRail()
 
-  // In icon-rail collapsed mode, top-level collapsible groups automatically open a right-side Popover flyout
-  if (collapsed && level === 0) {
+  if (flyout) {
     return (
-      <Popover
-        side="right"
-        align="start"
-        title={label}
-        className="w-60 p-3"
-        trigger={
-          <button
-            type="button"
-            aria-label={label}
-            data-sidebar="menu-button"
-            data-active={hasActiveChild ? 'true' : undefined}
-            className={cn(
-              'mx-auto flex h-10 w-10 cursor-pointer items-center justify-center rounded-full transition-colors duration-150 outline-none',
-              'focus-visible:ring-2 focus-visible:ring-glaze-periwinkle-500',
-              hasActiveChild
-                ? 'bg-glaze-periwinkle-50 text-glaze-periwinkle-700'
-                : 'text-glaze-n600 hover:bg-glaze-n25 hover:text-glaze-n900 data-popup-open:bg-glaze-n50 data-popup-open:text-glaze-n900',
-            )}
-          >
-            {icon}
-          </button>
-        }
-      >
-        <div className="flex flex-col gap-1">{flyoutContent ?? children}</div>
-      </Popover>
+      <SidebarMenuCollapsibleContext.Provider value>
+        <div data-slot="sidebar-menu-collapsible" className={className}>
+          <Popover>{children}</Popover>
+        </div>
+      </SidebarMenuCollapsibleContext.Provider>
     )
   }
 
   return (
-    <BaseCollapsible.Root open={open} defaultOpen={defaultOpen} onOpenChange={onOpenChange}>
-      <BaseCollapsible.Trigger
-        data-sidebar="menu-collapsible-trigger"
+    <SidebarMenuCollapsibleContext.Provider value={false}>
+      <BaseCollapsible.Root
+        data-slot="sidebar-menu-collapsible"
+        open={open}
+        defaultOpen={defaultOpen}
+        onOpenChange={onOpenChange}
+        className={className}
+        {...props}
+      >
+        {children}
+      </BaseCollapsible.Root>
+    </SidebarMenuCollapsibleContext.Provider>
+  )
+}
+
+export interface SidebarMenuCollapsibleTriggerProps
+  extends React.ComponentProps<typeof BaseCollapsible.Trigger> {
+  /** 子菜单里有当前页 */
+  isActive?: boolean
+  size?: 'default' | 'sm'
+}
+
+/** 折叠菜单的标题行。children 写法同 SidebarMenuButton，右侧自动加箭头。 */
+export function SidebarMenuCollapsibleTrigger({
+  isActive = false,
+  size = 'default',
+  className,
+  children,
+  ...props
+}: SidebarMenuCollapsibleTriggerProps) {
+  const flyout = React.useContext(SidebarMenuCollapsibleContext)
+
+  if (flyout) {
+    return (
+      <PopoverTrigger
+        data-slot="sidebar-menu-collapsible-trigger"
+        data-active={isActive ? 'true' : undefined}
         className={cn(
-          'group/collapsible flex w-full cursor-pointer items-center gap-2.5 rounded-full font-semibold transition-colors duration-150 select-none outline-none',
-          'focus-visible:ring-2 focus-visible:ring-glaze-periwinkle-500',
-          level === 0 ? 'h-9.5 px-3 text-[13px]' : 'h-8.5 px-3 text-[12.5px]',
-          hasActiveChild
-            ? 'text-glaze-periwinkle-900 hover:bg-glaze-periwinkle-50/70'
-            : 'text-glaze-n700 hover:bg-glaze-n25 hover:text-glaze-n900',
+          menuButtonClass(isActive, true, 'default'),
+          !isActive && 'data-popup-open:bg-glaze-n50 data-popup-open:text-glaze-n900',
+          className,
+        )}
+        {...(props as React.ComponentProps<typeof PopoverTrigger>)}
+      >
+        {children}
+      </PopoverTrigger>
+    )
+  }
+
+  return (
+    <BaseCollapsible.Trigger
+      data-slot="sidebar-menu-collapsible-trigger"
+      data-active={isActive ? 'true' : undefined}
+      className={cn(
+        'group/collapsible',
+        menuButtonClass(false, false, size === 'sm' ? 'sm' : 'default'),
+        isActive &&
+          'text-glaze-periwinkle-900 hover:bg-glaze-periwinkle-50/70 hover:text-glaze-periwinkle-900 [&>svg:first-child]:text-glaze-periwinkle-700 hover:[&>svg:first-child]:text-glaze-periwinkle-700',
+        '[&>[data-slot=sidebar-menu-badge]~[data-slot=sidebar-menu-collapsible-caret]]:ml-0',
+        className,
+      )}
+      {...props}
+    >
+      {children}
+      <CaretDown
+        data-slot="sidebar-menu-collapsible-caret"
+        size={13}
+        weight="bold"
+        className="ml-auto shrink-0 text-glaze-n500 transition-transform duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] group-data-panel-open/collapsible:rotate-180"
+      />
+    </BaseCollapsible.Trigger>
+  )
+}
+
+/** 折叠菜单的内容，一般放 SidebarMenuSub。 */
+export function SidebarMenuCollapsibleContent({
+  className,
+  children,
+  ...props
+}: React.ComponentProps<typeof BaseCollapsible.Panel>) {
+  const flyout = React.useContext(SidebarMenuCollapsibleContext)
+
+  if (flyout) {
+    return (
+      <PopoverContent
+        data-slot="sidebar-menu-collapsible-content"
+        side="right"
+        align="start"
+        className={cn(
+          'w-60 gap-1 p-3',
+          '[&_[data-slot=sidebar-menu-sub]]:m-0 [&_[data-slot=sidebar-menu-sub]]:border-0 [&_[data-slot=sidebar-menu-sub]]:p-0',
+          className,
         )}
       >
-        <span
-          className={cn(
-            'inline-flex shrink-0 items-center justify-center',
-            hasActiveChild
-              ? 'text-glaze-periwinkle-700'
-              : 'text-glaze-n600 group-hover/collapsible:text-glaze-n900',
-          )}
-        >
-          {icon}
-        </span>
-        <span className="min-w-0 flex-1 truncate text-left">{label}</span>
-        {badge}
-        <CaretDown
-          size={13}
-          weight="bold"
-          className="shrink-0 text-glaze-n500 transition-transform duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] group-data-panel-open/collapsible:rotate-180"
-        />
-      </BaseCollapsible.Trigger>
-      <BaseCollapsible.Panel className="h-(--collapsible-panel-height) overflow-hidden transition-[height,opacity] duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] data-ending-style:h-0 data-ending-style:opacity-0 data-starting-style:h-0 data-starting-style:opacity-0">
-        <SidebarMenuSub>{children}</SidebarMenuSub>
-      </BaseCollapsible.Panel>
-    </BaseCollapsible.Root>
+        <SidebarFlyoutContext.Provider value>{children}</SidebarFlyoutContext.Provider>
+      </PopoverContent>
+    )
+  }
+
+  return (
+    <BaseCollapsible.Panel
+      data-slot="sidebar-menu-collapsible-content"
+      className={cn(
+        'h-(--collapsible-panel-height) overflow-hidden transition-[height,opacity] duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] data-ending-style:h-0 data-ending-style:opacity-0 data-starting-style:h-0 data-starting-style:opacity-0',
+        className,
+      )}
+      {...props}
+    >
+      {children}
+    </BaseCollapsible.Panel>
   )
 }
 
@@ -1095,19 +861,21 @@ export function SidebarMenuCollapsible({
 // SidebarMenuSkeleton
 // ============================================================================
 
-export function SidebarMenuSkeleton({
-  showIcon = true,
-  className,
-}: {
+export interface SidebarMenuSkeletonProps extends React.ComponentProps<'div'> {
+  /** 显示图标占位 */
   showIcon?: boolean
-  className?: string
-}) {
+}
+
+export function SidebarMenuSkeleton({ showIcon = true, className, ...props }: SidebarMenuSkeletonProps) {
   return (
     <div
-      data-sidebar="menu-skeleton"
+      data-slot="sidebar-menu-skeleton"
       className={cn('flex h-9.5 items-center gap-2.5 px-3', className)}
+      {...props}
     >
-      {showIcon && <span className="h-4.5 w-4.5 shrink-0 animate-pulse rounded-full bg-glaze-n150" />}
+      {showIcon && (
+        <span className="h-4.5 w-4.5 shrink-0 animate-pulse rounded-full bg-glaze-n150" />
+      )}
       <span className="h-3.5 w-3/4 animate-pulse rounded-full bg-glaze-n150" />
     </div>
   )

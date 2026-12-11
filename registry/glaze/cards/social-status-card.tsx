@@ -3,7 +3,7 @@ import { ArrowUpRight } from '@phosphor-icons/react'
 import { StatusDot } from '@/components/ui/status-dot'
 import { Tile } from '@/components/ui/tile'
 import { getSocialPlatform, SocialPlatformBadge, type SocialPlatformId } from '@/lib/social'
-import { HUE_PALETTES, SEMANTIC_TOKENS, TILE_THEMES, type Status, type TileTone, glass } from '@/lib/tokens'
+import { alpha, HUE_PALETTES, SEMANTIC_TOKENS, TILE_THEMES, type Status, type TileTone, glass } from '@/lib/tokens'
 
 export interface SocialStatusCardProps {
   /** 社交平台预设（支持 65 个国内外主流平台） */
@@ -61,19 +61,14 @@ export function SocialStatusCard({
               status === 'error'
                 ? HUE_PALETTES.coral[500]
                 : theme.dark
-                  ? 'rgba(255,255,255,0.16)'
+                  ? alpha(theme.ink, 16)
                   : theme.id === 'white'
                     ? sem.pillBg
                     : glass(0.72),
-            color: status === 'error' ? '#FFFFFF' : theme.dark ? '#FFFFFF' : sem.ink,
+            color: status === 'error' ? 'var(--glaze-on-accent)' : theme.dark ? theme.ink : sem.ink,
           }}
         >
-          <StatusDot
-            status={status}
-            color={status === 'error' ? '#FFFFFF' : undefined}
-            size="sm"
-            mode={status === 'disabled' ? 'static' : status === 'error' ? 'blink' : 'ripple'}
-          />
+          <StatusDot status={status} size="sm" mode={status === 'disabled' ? 'static' : status === 'error' ? 'blink' : 'ripple'} style={{ color: status === 'error' ? 'var(--glaze-on-accent)' : undefined }} />
           <span>{statusLabel}</span>
         </span>
       </div>

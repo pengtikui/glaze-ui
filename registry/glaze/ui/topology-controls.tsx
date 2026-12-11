@@ -1,5 +1,5 @@
 import * as React from 'react'
-import { MiniMap, Panel, useReactFlow, type PanelPosition } from '@xyflow/react'
+import { MiniMap, Panel, useReactFlow, type MiniMapProps, type PanelProps } from '@xyflow/react'
 import {
   ArrowsDownUp,
   ArrowsLeftRight,
@@ -13,7 +13,7 @@ import {
 import { cn } from 'cn'
 import { Button } from '@/components/ui/button'
 import { StatusDot } from '@/components/ui/status-dot'
-import { Tooltip } from '@/components/ui/tooltip'
+import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip'
 import { HUE_PALETTES, SEMANTIC_TOKENS, type Status } from '@/lib/tokens'
 import {
   TOPOLOGY_GROUP_META,
@@ -24,28 +24,131 @@ import {
   type TopologyFlowNode,
 } from '@/lib/topology'
 
-export interface TopologyToolbarProps {
-  /** Position on the topology canvas */
-  position?: PanelPosition
-  /** Search query value (enables inline pill search when `onSearchChange` is provided) */
-  searchQuery?: string
-  /** Search query change handler */
-  onSearchChange?: (value: string) => void
-  /** Active status filter ('all' | 'normal' | 'warning' | 'error') */
-  statusFilter?: 'all' | Status
-  /** Status filter change handler */
-  onStatusFilterChange?: (status: 'all' | Status) => void
-  /** Layout direction toggle handler ('LR' <-> 'TB') */
-  onDirectionChange?: (direction: TopologyDirection) => void
-  /** Traffic flow animation toggle handler */
-  onAnimateFlowChange?: (animated: boolean) => void
-  /** Show zoom in / zoom out / fitView controls */
-  showZoomControls?: boolean
-  /** Compact mode hides button text labels to fit narrow embedded canvases */
-  compact?: boolean
-  /** Extra action buttons rendered at the trailing end */
-  actions?: React.ReactNode
-  className?: string
+export type TopologyToolbarProps = PanelProps
+
+/**
+ * 画布上的浮动工具栏，本身就是 React Flow 的 `Panel`，`position` 默认 `bottom-center`。
+ * 里面放 `TopologyToolbarSearch`、`TopologyToolbarStatusFilter`、`TopologyToolbarZoom` 等部件。
+ */
+export function TopologyToolbar({
+  position = 'bottom-center',
+  className,
+  ...props
+}: TopologyToolbarProps) {
+  return (
+    <Panel
+      data-slot="topology-toolbar"
+      position={position}
+      className={cn(
+        '!m-3 flex max-w-[calc(100%-24px)] flex-nowrap items-center gap-1.5 overflow-x-auto rounded-full border border-glaze-n100 bg-glaze-n0 px-2 py-1.5 shadow-glaze-overlay [scrollbar-width:none] [&::-webkit-scrollbar]:hidden',
+        className,
+      )}
+      {...props}
+    />
+  )
+}
+
+export function TopologyToolbarGroup({ className, ...props }: React.ComponentProps<'div'>) {
+  return (
+    <div
+      data-slot="topology-toolbar-group"
+      className={cn('flex shrink-0 items-center gap-1', className)}
+      {...props}
+    />
+  )
+}
+
+export function TopologyToolbarSeparator({ className, ...props }: React.ComponentProps<'div'>) {
+  return (
+    <div
+      data-slot="topology-toolbar-separator"
+      role="separator"
+      aria-orientation="vertical"
+      className={cn('w-px shrink-0 self-stretch bg-glaze-n150', className)}
+      {...props}
+    />
+  )
+}
+
+export interface TopologyToolbarButtonProps extends React.ComponentProps<typeof Button> {
+  /** 悬停提示 */
+  tooltip?: React.ReactNode
+}
+
+/** 工具栏里的图标按钮，默认 32px 方形、ghost 样式。 */
+export function TopologyToolbarButton({
+  tooltip,
+  className,
+  size = 'icon',
+  variant = 'ghost',
+  ...props
+}: TopologyToolbarButtonProps) {
+  const button = (
+    <Button
+      data-slot="topology-toolbar-button"
+      size={size}
+      variant={variant}
+      className={cn(
+        'h-8 shrink-0 whitespace-nowrap',
+        size === 'icon' ? 'w-8' : 'px-2.5',
+        className,
+      )}
+      {...props}
+    />
+  )
+  if (!tooltip) return button
+  return (
+    <Tooltip>
+      <TooltipTrigger render={button} />
+      <TooltipContent>{tooltip}</TooltipContent>
+    </Tooltip>
+  )
+}
+
+export interface TopologyToolbarSearchProps
+  extends Omit<React.ComponentProps<'input'>, 'value' | 'onChange'> {
+  value?: string
+  onValueChange?: (value: string) => void
+}
+
+/** 搜索框。`className` 和其余属性加在输入框上；有内容时显示清空按钮。 */
+export function TopologyToolbarSearch({
+  value = '',
+  onValueChange,
+  className,
+  placeholder = '搜索节点或 IP…',
+  ...props
+}: TopologyToolbarSearchProps) {
+  return (
+    <div
+      data-slot="topology-toolbar-search"
+      className="relative flex h-8 shrink-0 items-center rounded-full bg-glaze-n25 pr-1.5 pl-2.5"
+    >
+      <MagnifyingGlass size={14} className="shrink-0 text-glaze-n500" />
+      <input
+        type="text"
+        value={value}
+        onChange={(e) => onValueChange?.(e.target.value)}
+        placeholder={placeholder}
+        aria-label="搜索拓扑节点"
+        className={cn(
+          'w-28 bg-transparent px-1.5 text-[12.5px] text-glaze-n900 placeholder:text-glaze-n500 focus:outline-none sm:w-36',
+          className,
+        )}
+        {...props}
+      />
+      {value && (
+        <button
+          type="button"
+          onClick={() => onValueChange?.('')}
+          aria-label="清空搜索"
+          className="flex h-5 w-5 shrink-0 cursor-pointer items-center justify-center rounded-full text-glaze-n500 hover:bg-glaze-n100 hover:text-glaze-n900"
+        >
+          <X size={11} weight="bold" />
+        </button>
+      )}
+    </div>
+  )
 }
 
 const STATUS_FILTER_OPTIONS: Array<{ value: 'all' | Status; label: string }> = [
@@ -55,257 +158,244 @@ const STATUS_FILTER_OPTIONS: Array<{ value: 'all' | Status; label: string }> = [
   { value: 'error', label: '故障' },
 ]
 
-/**
- * Glaze floating pill toolbar positioned inside `TopologyCanvas`.
- * Provides zoom, fitView, search, status filter, layout direction, and flow animation controls.
- */
-export function TopologyToolbar({
-  position = 'bottom-center',
-  searchQuery = '',
-  onSearchChange,
-  statusFilter = 'all',
-  onStatusFilterChange,
-  onDirectionChange,
-  onAnimateFlowChange,
-  showZoomControls = true,
-  compact = false,
-  actions,
+export interface TopologyToolbarStatusFilterProps
+  extends Omit<React.ComponentProps<'div'>, 'onChange'> {
+  value?: 'all' | Status
+  onValueChange?: (value: 'all' | Status) => void
+}
+
+/** 按健康状态筛选：全部、正常、降级、故障。 */
+export function TopologyToolbarStatusFilter({
+  value = 'all',
+  onValueChange,
   className,
-}: TopologyToolbarProps) {
-  const { zoomIn, zoomOut, fitView } = useReactFlow()
-  const { direction, animateFlow } = useTopologyView()
-
+  ...props
+}: TopologyToolbarStatusFilterProps) {
   return (
-    <Panel position={position} className={cn('!m-3 max-w-[calc(100%-24px)]', className)}>
-      <div
-        className="flex max-w-full flex-nowrap items-center gap-1.5 overflow-x-auto rounded-full border border-glaze-n100 bg-glaze-n0 px-2 py-1.5 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
-        style={{
-          boxShadow: '0 10px 28px rgba(18, 58, 92, 0.1), 0 1px 4px rgba(18, 58, 92, 0.05)',
-        }}
-      >
-        {/* Inline Search Pill */}
-        {onSearchChange && (
-          <div className="relative flex h-8 shrink-0 items-center rounded-full bg-glaze-n25 pl-2.5 pr-1.5">
-            <MagnifyingGlass size={14} className="shrink-0 text-glaze-n500" />
-            <input
-              type="text"
-              value={searchQuery}
-              onChange={(e) => onSearchChange(e.target.value)}
-              placeholder="搜索节点或 IP…"
-              aria-label="搜索拓扑节点"
-              className={cn(
-                'bg-transparent px-1.5 text-[12.5px] text-glaze-n900 placeholder:text-glaze-n500 focus:outline-none',
-                compact ? 'w-26' : 'w-28 sm:w-36',
-              )}
-            />
-            {searchQuery && (
-              <button
-                type="button"
-                onClick={() => onSearchChange('')}
-                aria-label="清空搜索"
-                className="flex h-5 w-5 shrink-0 cursor-pointer items-center justify-center rounded-full text-glaze-n500 hover:bg-glaze-n100 hover:text-glaze-n900"
-              >
-                <X size={11} weight="bold" />
-              </button>
+    <div
+      data-slot="topology-toolbar-status-filter"
+      className={cn('flex shrink-0 items-center gap-0.5 rounded-full bg-glaze-n25 p-0.5', className)}
+      {...props}
+    >
+      {STATUS_FILTER_OPTIONS.map((opt) => {
+        const active = value === opt.value
+        return (
+          <button
+            key={opt.value}
+            type="button"
+            aria-pressed={active}
+            onClick={() => onValueChange?.(opt.value)}
+            className={cn(
+              'inline-flex h-7 shrink-0 cursor-pointer items-center gap-1 rounded-full px-2.5 text-[12px] font-semibold whitespace-nowrap transition-colors',
+              active
+                ? 'bg-glaze-raised text-glaze-n900 shadow-glaze-subtle'
+                : 'text-glaze-n700 hover:text-glaze-n900',
             )}
-          </div>
-        )}
-
-        {/* Status Filter Pills */}
-        {onStatusFilterChange && (
-          <div className="flex shrink-0 items-center gap-0.5 rounded-full bg-glaze-n25 p-0.5">
-            {STATUS_FILTER_OPTIONS.map((opt) => {
-              const active = statusFilter === opt.value
-              return (
-                <button
-                  key={opt.value}
-                  type="button"
-                  onClick={() => onStatusFilterChange(opt.value)}
-                  className={cn(
-                    'inline-flex h-7 shrink-0 cursor-pointer items-center gap-1 rounded-full px-2.5 text-[12px] font-semibold whitespace-nowrap transition-colors',
-                    active
-                      ? 'bg-glaze-raised text-glaze-n900 shadow-[0_1px_2px_rgba(16,24,40,0.08)]'
-                      : 'text-glaze-n700 hover:text-glaze-n900',
-                  )}
-                >
-                  {opt.value !== 'all' && (
-                    <span
-                      className="h-1.5 w-1.5 shrink-0 rounded-full"
-                      style={{ backgroundColor: SEMANTIC_TOKENS[opt.value].dot }}
-                    />
-                  )}
-                  <span>{opt.label}</span>
-                </button>
-              )
-            })}
-          </div>
-        )}
-
-        {/* Layout Direction & Traffic Animation */}
-        {(onDirectionChange || onAnimateFlowChange) && (
-          <div className="flex shrink-0 items-center gap-1">
-            {onDirectionChange && (
-              <Tooltip content={direction === 'LR' ? '改为纵向' : '改为横向'}>
-                <Button
-                  size={compact ? 'icon' : 'sm'}
-                  variant="ghost"
-                  className={cn('shrink-0 whitespace-nowrap', compact ? 'h-8 w-8' : 'h-8 px-2.5')}
-                  onClick={() => onDirectionChange(direction === 'LR' ? 'TB' : 'LR')}
-                  aria-label="切换布局方向"
-                >
-                  {direction === 'LR' ? <ArrowsLeftRight size={15} /> : <ArrowsDownUp size={15} />}
-                  {!compact && (
-                    <span className="hidden md:inline">{direction === 'LR' ? '横向' : '纵向'}</span>
-                  )}
-                </Button>
-              </Tooltip>
+          >
+            {opt.value !== 'all' && (
+              <span
+                className="h-1.5 w-1.5 shrink-0 rounded-full"
+                style={{ backgroundColor: SEMANTIC_TOKENS[opt.value].dot }}
+              />
             )}
-
-            {onAnimateFlowChange && (
-              <Tooltip content={animateFlow ? '暂停流量动画' : '播放流量动画'}>
-                <Button
-                  size={compact ? 'icon' : 'sm'}
-                  variant={animateFlow ? 'soft' : 'ghost'}
-                  className={cn('shrink-0 whitespace-nowrap', compact ? 'h-8 w-8' : 'h-8 px-2.5')}
-                  onClick={() => onAnimateFlowChange(!animateFlow)}
-                  aria-label="切换流量动效"
-                >
-                  <Pulse size={15} weight={animateFlow ? 'bold' : 'regular'} />
-                  {!compact && <span className="hidden md:inline">流量</span>}
-                </Button>
-              </Tooltip>
-            )}
-          </div>
-        )}
-
-        {/* Zoom & Fit Controls */}
-        {showZoomControls && (
-          <div className="flex shrink-0 items-center gap-0.5 border-l border-glaze-n150 pl-1.5">
-            <Tooltip content="缩小">
-              <Button
-                size="icon"
-                variant="ghost"
-                className="h-8 w-8 shrink-0"
-                onClick={() => void zoomOut({ duration: 180 })}
-                aria-label="缩小画布"
-              >
-                <MagnifyingGlassMinus size={15} />
-              </Button>
-            </Tooltip>
-            <Tooltip content="放大">
-              <Button
-                size="icon"
-                variant="ghost"
-                className="h-8 w-8 shrink-0"
-                onClick={() => void zoomIn({ duration: 180 })}
-                aria-label="放大画布"
-              >
-                <MagnifyingGlassPlus size={15} />
-              </Button>
-            </Tooltip>
-            <Tooltip content="适应窗口">
-              <Button
-                size="icon"
-                variant="ghost"
-                className="h-8 w-8 shrink-0"
-                onClick={() => void fitView({ padding: 0.14, duration: 240 })}
-                aria-label="适应窗口"
-              >
-                <CornersOut size={15} />
-              </Button>
-            </Tooltip>
-          </div>
-        )}
-
-        {actions && (
-          <div className="flex shrink-0 items-center gap-1 border-l border-glaze-n150 pl-1.5">
-            {actions}
-          </div>
-        )}
-      </div>
-    </Panel>
+            <span>{opt.label}</span>
+          </button>
+        )
+      })}
+    </div>
   )
 }
 
-export interface TopologyLegendItem {
-  label: string
-  status?: Status
-  color?: string
-  dashed?: boolean
+export interface TopologyToolbarDirectionToggleProps
+  extends Omit<TopologyToolbarButtonProps, 'children' | 'size'> {
+  onDirectionChange?: (direction: TopologyDirection) => void
+  /** sm 带文字（中屏以上显示），icon 只有图标 */
+  size?: 'sm' | 'icon'
 }
 
-export interface TopologyLegendProps {
-  /** Position on the canvas */
-  position?: PanelPosition
-  /** Custom legend items; defaults to Glaze semantic health states */
-  items?: TopologyLegendItem[]
-  className?: string
+/** 在横向（LR）和纵向（TB）布局之间切换，当前方向读取自画布。 */
+export function TopologyToolbarDirectionToggle({
+  onDirectionChange,
+  onClick,
+  size = 'sm',
+  ...props
+}: TopologyToolbarDirectionToggleProps) {
+  const { direction } = useTopologyView()
+  return (
+    <TopologyToolbarButton
+      data-slot="topology-toolbar-direction-toggle"
+      size={size}
+      tooltip={direction === 'LR' ? '改为纵向' : '改为横向'}
+      aria-label="切换布局方向"
+      onClick={(e) => {
+        onClick?.(e)
+        onDirectionChange?.(direction === 'LR' ? 'TB' : 'LR')
+      }}
+      {...props}
+    >
+      {direction === 'LR' ? <ArrowsLeftRight size={15} /> : <ArrowsDownUp size={15} />}
+      {size !== 'icon' && (
+        <span className="hidden md:inline">{direction === 'LR' ? '横向' : '纵向'}</span>
+      )}
+    </TopologyToolbarButton>
+  )
 }
 
-const DEFAULT_LEGEND_ITEMS: TopologyLegendItem[] = [
-  { label: '正常', status: 'normal' },
-  { label: '降级', status: 'warning' },
-  { label: '故障', status: 'error' },
-  { label: '备用线路', color: 'var(--glaze-n500)', dashed: true },
-]
+export interface TopologyToolbarFlowToggleProps
+  extends Omit<TopologyToolbarButtonProps, 'children' | 'size'> {
+  onAnimateFlowChange?: (animated: boolean) => void
+  /** sm 带文字（中屏以上显示），icon 只有图标 */
+  size?: 'sm' | 'icon'
+}
+
+/** 播放或暂停连线上的流量动画，当前状态读取自画布。 */
+export function TopologyToolbarFlowToggle({
+  onAnimateFlowChange,
+  onClick,
+  size = 'sm',
+  ...props
+}: TopologyToolbarFlowToggleProps) {
+  const { animateFlow } = useTopologyView()
+  return (
+    <TopologyToolbarButton
+      data-slot="topology-toolbar-flow-toggle"
+      size={size}
+      variant={animateFlow ? 'soft' : 'ghost'}
+      tooltip={animateFlow ? '暂停流量动画' : '播放流量动画'}
+      aria-label="切换流量动效"
+      aria-pressed={animateFlow}
+      onClick={(e) => {
+        onClick?.(e)
+        onAnimateFlowChange?.(!animateFlow)
+      }}
+      {...props}
+    >
+      <Pulse size={15} weight={animateFlow ? 'bold' : 'regular'} />
+      {size !== 'icon' && <span className="hidden md:inline">流量</span>}
+    </TopologyToolbarButton>
+  )
+}
+
+/** 缩小、放大、适应窗口三个按钮。 */
+export function TopologyToolbarZoom({ className, ...props }: React.ComponentProps<'div'>) {
+  const { zoomIn, zoomOut, fitView } = useReactFlow()
+  return (
+    <div
+      data-slot="topology-toolbar-zoom"
+      className={cn('flex shrink-0 items-center gap-0.5', className)}
+      {...props}
+    >
+      <TopologyToolbarButton
+        tooltip="缩小"
+        aria-label="缩小画布"
+        onClick={() => void zoomOut({ duration: 180 })}
+      >
+        <MagnifyingGlassMinus size={15} />
+      </TopologyToolbarButton>
+      <TopologyToolbarButton
+        tooltip="放大"
+        aria-label="放大画布"
+        onClick={() => void zoomIn({ duration: 180 })}
+      >
+        <MagnifyingGlassPlus size={15} />
+      </TopologyToolbarButton>
+      <TopologyToolbarButton
+        tooltip="适应窗口"
+        aria-label="适应窗口"
+        onClick={() => void fitView({ padding: 0.14, duration: 240 })}
+      >
+        <CornersOut size={15} />
+      </TopologyToolbarButton>
+    </div>
+  )
+}
+
+export type TopologyLegendProps = PanelProps
 
 /**
- * Compact floating legend pill for topology health and link semantics.
+ * 画布上的图例，本身就是 React Flow 的 `Panel`，`position` 默认 `bottom-left`。
+ * 不传 children 时显示正常、降级、故障和备用线路四项。
  */
 export function TopologyLegend({
   position = 'bottom-left',
-  items = DEFAULT_LEGEND_ITEMS,
   className,
+  children,
+  ...props
 }: TopologyLegendProps) {
   return (
-    <Panel position={position} className={cn('!m-3 max-w-[calc(100%-24px)]', className)}>
-      <div
-        className="flex flex-wrap items-center gap-x-3 gap-y-1 rounded-inner border border-glaze-n100 bg-glaze-n0/95 px-3 py-1.5 text-[11.5px] font-medium text-glaze-n700 sm:rounded-full sm:px-3.5 sm:py-2 sm:text-[12px]"
-        style={{
-          boxShadow: '0 8px 24px rgba(18, 58, 92, 0.08), 0 1px 3px rgba(18, 58, 92, 0.04)',
-        }}
-      >
-        {items.map((item, idx) => (
-          <span key={idx} className="inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap">
-            {item.dashed ? (
-              <span
-                className="inline-block w-3.5 shrink-0 border-t-2 border-dashed"
-                style={{ borderColor: item.color ?? 'var(--glaze-n500)' }}
-              />
-            ) : item.status ? (
-              <StatusDot status={item.status} size="sm" animated={false} />
-            ) : (
-              <span
-                className="h-2 w-2 shrink-0 rounded-full"
-                style={{ backgroundColor: item.color ?? 'var(--glaze-periwinkle-500)' }}
-              />
-            )}
-            <span>{item.label}</span>
-          </span>
-        ))}
-      </div>
+    <Panel
+      data-slot="topology-legend"
+      position={position}
+      className={cn(
+        '!m-3 flex max-w-[calc(100%-24px)] flex-wrap items-center gap-x-3 gap-y-1 rounded-inner border border-glaze-n100 bg-glaze-n0/95 px-3 py-1.5 text-[11.5px] font-medium text-glaze-n700 shadow-glaze-overlay sm:rounded-full sm:px-3.5 sm:py-2 sm:text-[12px]',
+        className,
+      )}
+      {...props}
+    >
+      {children ?? (
+        <>
+          <TopologyLegendItem status="normal">正常</TopologyLegendItem>
+          <TopologyLegendItem status="warning">降级</TopologyLegendItem>
+          <TopologyLegendItem status="error">故障</TopologyLegendItem>
+          <TopologyLegendItem dashed>备用线路</TopologyLegendItem>
+        </>
+      )}
     </Panel>
   )
 }
 
-export interface TopologyMinimapProps {
-  /** Position on the canvas */
-  position?: PanelPosition
-  /** Minimap width in px */
-  width?: number
-  /** Minimap height in px */
-  height?: number
-  className?: string
+export interface TopologyLegendItemProps extends React.ComponentProps<'span'> {
+  /** 用状态圆点做标记 */
+  status?: Status
+  /** 标记颜色，`status` 未传时生效 */
+  color?: string
+  /** 用虚线做标记，表示备用或逻辑链路 */
+  dashed?: boolean
 }
 
+export function TopologyLegendItem({
+  status,
+  color,
+  dashed = false,
+  className,
+  children,
+  ...props
+}: TopologyLegendItemProps) {
+  return (
+    <span
+      data-slot="topology-legend-item"
+      className={cn('inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap', className)}
+      {...props}
+    >
+      {dashed ? (
+        <span
+          className="inline-block w-3.5 shrink-0 border-t-2 border-dashed"
+          style={{ borderColor: color ?? 'var(--glaze-n500)' }}
+        />
+      ) : status ? (
+        <StatusDot status={status} size="sm" />
+      ) : (
+        <span
+          className="h-2 w-2 shrink-0 rounded-full"
+          style={{ backgroundColor: color ?? 'var(--glaze-periwinkle-500)' }}
+        />
+      )}
+      <span>{children}</span>
+    </span>
+  )
+}
+
+export type TopologyMinimapProps = MiniMapProps<TopologyFlowNode>
+
 /**
- * Glaze-themed interactive MiniMap colored by node health and hue family.
+ * 缩略图，按节点健康状态和颜色着色。尺寸用 `style={{ width, height }}` 设置（默认 168 × 108），
+ * 其余属性透传给 React Flow 的 `MiniMap`。
  */
 export function TopologyMinimap({
   position = 'bottom-right',
-  width = 168,
-  height = 108,
   className,
+  style,
+  ...props
 }: TopologyMinimapProps) {
   const { nodeStatusOverrides } = useTopologyView()
 
@@ -314,7 +404,7 @@ export function TopologyMinimap({
       position={position}
       pannable
       zoomable
-      style={{ width, height }}
+      style={{ width: 168, height: 108, ...style }}
       className={cn('!m-3', className)}
       nodeColor={(node) => {
         const override = nodeStatusOverrides.get(node.id)
@@ -335,6 +425,7 @@ export function TopologyMinimap({
       nodeStrokeWidth={0}
       nodeBorderRadius={6}
       maskColor="color-mix(in srgb, var(--glaze-canvas) 72%, transparent)"
+      {...props}
     />
   )
 }

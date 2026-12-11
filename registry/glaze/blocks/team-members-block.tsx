@@ -2,9 +2,15 @@ import * as React from 'react'
 import { MagnifyingGlass, UserPlus } from '@phosphor-icons/react'
 import { MembersCard } from '@/components/cards/members-card'
 import { QuotaCard } from '@/components/cards/quota-card'
-import { Avatar } from '@/components/ui/avatar'
+import { Avatar, AvatarFallback } from '@/components/ui/avatar'
 import { Button } from '@/components/ui/button'
-import { Dialog } from '@/components/ui/dialog'
+import {
+  Dialog,
+  DialogBody,
+  DialogContent,
+  DialogHeader,
+  DialogTitle,
+} from '@/components/ui/dialog'
 import {
   Form,
   FormControl,
@@ -15,8 +21,8 @@ import {
   useForm,
 } from '@/components/ui/form'
 import { HueTag } from '@/components/ui/hue-tag'
-import { Input } from '@/components/ui/input'
-import { Select } from '@/components/ui/select'
+import { Input, InputGroup, InputGroupAddon, InputGroupInput } from '@/components/ui/input'
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select'
 import { StatusPill } from '@/components/ui/status-pill'
 import {
   Table,
@@ -49,11 +55,11 @@ const ROLE_OPTIONS: { value: Exclude<TeamMember['role'], 'owner'>; label: string
 ]
 
 const INITIAL_MEMBERS: TeamMember[] = [
-  { id: 'm1', name: '林知夏', email: 'lin@glaze.design', initials: '林', hue: 'periwinkle', role: 'owner', status: 'normal', statusLabel: '在线', lastActive: '刚刚' },
-  { id: 'm2', name: '陈思远', email: 'chen@glaze.design', initials: '陈', hue: 'sky', role: 'admin', status: 'normal', statusLabel: '在线', lastActive: '5 分钟前' },
-  { id: 'm3', name: '周明哲', email: 'zhou@glaze.design', initials: '周', hue: 'mint', role: 'editor', status: 'info', statusLabel: '会议中', lastActive: '28 分钟前' },
-  { id: 'm4', name: '许清禾', email: 'xu@glaze.design', initials: '许', hue: 'rose', role: 'editor', status: 'normal', statusLabel: '在线', lastActive: '1 小时前' },
-  { id: 'm5', name: '陆远', email: 'lu@glaze.design', initials: '陆', hue: 'peach', role: 'viewer', status: 'disabled', statusLabel: '离线', lastActive: '昨天' },
+  { id: 'm1', name: '林知夏', email: 'lin@yunfan.io', initials: '林', hue: 'periwinkle', role: 'owner', status: 'normal', statusLabel: '在线', lastActive: '刚刚' },
+  { id: 'm2', name: '陈思远', email: 'chen@yunfan.io', initials: '陈', hue: 'sky', role: 'admin', status: 'normal', statusLabel: '在线', lastActive: '5 分钟前' },
+  { id: 'm3', name: '周明哲', email: 'zhou@yunfan.io', initials: '周', hue: 'mint', role: 'editor', status: 'info', statusLabel: '会议中', lastActive: '28 分钟前' },
+  { id: 'm4', name: '许清禾', email: 'xu@yunfan.io', initials: '许', hue: 'rose', role: 'editor', status: 'normal', statusLabel: '在线', lastActive: '1 小时前' },
+  { id: 'm5', name: '陆远', email: 'lu@yunfan.io', initials: '陆', hue: 'peach', role: 'viewer', status: 'disabled', statusLabel: '离线', lastActive: '昨天' },
 ]
 
 export function TeamMembersBlock() {
@@ -118,13 +124,16 @@ export function TeamMembersBlock() {
           </h3>
           <div className="flex flex-wrap items-center gap-2">
             <div className="w-56">
-              <Input
-                inputSize="sm"
-                value={query}
-                onChange={(e) => setQuery(e.target.value)}
-                placeholder="搜索姓名或邮箱…"
-                leadingIcon={<MagnifyingGlass size={14} />}
-              />
+              <InputGroup size="sm">
+                <InputGroupAddon>
+                  <MagnifyingGlass size={14} />
+                </InputGroupAddon>
+                <InputGroupInput
+                  value={query}
+                  onChange={(e) => setQuery(e.target.value)}
+                  placeholder="搜索姓名或邮箱…"
+                />
+              </InputGroup>
             </div>
             <Button variant="primary" size="sm" onClick={() => setInviteOpen(true)}>
               <UserPlus size={14} weight="bold" />
@@ -148,7 +157,7 @@ export function TeamMembersBlock() {
                 <TableRow key={m.id}>
                   <TableCell>
                     <div className="flex items-center gap-3">
-                      <Avatar fallback={m.initials} hue={m.hue} size="sm" />
+                      <Avatar hue={m.hue} size="sm"><AvatarFallback>{m.initials}</AvatarFallback></Avatar>
                       <div className="flex flex-col">
                         <span className="font-semibold text-glaze-n900">{m.name}</span>
                         <span className="text-[12px] text-glaze-n600">{m.email}</span>
@@ -161,7 +170,7 @@ export function TeamMembersBlock() {
                     ) : (
                       <div className="w-36">
                         <Select
-                          size="sm"
+                          items={ROLE_OPTIONS}
                           value={m.role}
                           onValueChange={(nextRole) => {
                             if (!nextRole) return
@@ -175,13 +184,23 @@ export function TeamMembersBlock() {
                             const roleLabel = ROLE_OPTIONS.find((o) => o.value === nextRole)?.label ?? nextRole
                             toast({ title: `已将 ${m.name} 设为${roleLabel}`, status: 'info' })
                           }}
-                          options={ROLE_OPTIONS}
-                        />
+                        >
+                          <SelectTrigger size="sm">
+                            <SelectValue placeholder="请选择" />
+                          </SelectTrigger>
+                          <SelectContent>
+                            {ROLE_OPTIONS.map((o) => (
+                              <SelectItem key={o.value} value={o.value}>
+                                {o.label}
+                              </SelectItem>
+                            ))}
+                          </SelectContent>
+                        </Select>
                       </div>
                     )}
                   </TableCell>
                   <TableCell>
-                    <StatusPill status={m.status} label={m.statusLabel} size="sm" />
+                    <StatusPill status={m.status} size="sm">{m.statusLabel}</StatusPill>
                   </TableCell>
                   <TableCell className="text-right text-[13px] text-glaze-n600">
                     {m.lastActive}
@@ -193,82 +212,96 @@ export function TeamMembersBlock() {
         </div>
       </Tile>
 
-      <Dialog
-        open={inviteOpen}
-        onOpenChange={setInviteOpen}
-        title="邀请成员"
-      >
-        <Form form={inviteForm} className="flex flex-col gap-4">
-          <inviteForm.Field
-            name="name"
-            validators={{
-              onChange: ({ value }) => (!value.trim() ? '请填写姓名' : undefined),
-            }}
-          >
-            {(field) => (
-              <FormItem field={field}>
-                <FormLabel required>姓名</FormLabel>
-                <FormControl>
-                  <Input
-                    value={field.state.value}
-                    onBlur={field.handleBlur}
-                    onChange={(e) => field.handleChange(e.target.value)}
-                    placeholder="如：高翔"
-                  />
-                </FormControl>
-                <FormMessage />
-              </FormItem>
-            )}
-          </inviteForm.Field>
+      <Dialog open={inviteOpen} onOpenChange={setInviteOpen}>
+        <DialogContent>
+          <DialogHeader>
+            <DialogTitle>邀请成员</DialogTitle>
+          </DialogHeader>
+          <DialogBody>
+            <Form form={inviteForm} className="flex flex-col gap-4">
+              <inviteForm.Field
+                name="name"
+                validators={{
+                  onChange: ({ value }) => (!value.trim() ? '请填写姓名' : undefined),
+                }}
+              >
+                {(field) => (
+                  <FormItem field={field}>
+                    <FormLabel required>姓名</FormLabel>
+                    <FormControl>
+                      <Input
+                        value={field.state.value}
+                        onBlur={field.handleBlur}
+                        onChange={(e) => field.handleChange(e.target.value)}
+                        placeholder="如：高翔"
+                      />
+                    </FormControl>
+                    <FormMessage />
+                  </FormItem>
+                )}
+              </inviteForm.Field>
 
-          <inviteForm.Field
-            name="email"
-            validators={{
-              onChange: ({ value }) =>
-                !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value) ? '邮箱格式不正确' : undefined,
-            }}
-          >
-            {(field) => (
-              <FormItem field={field}>
-                <FormLabel required>邮箱</FormLabel>
-                <FormControl>
-                  <Input
-                    type="email"
-                    value={field.state.value}
-                    onBlur={field.handleBlur}
-                    onChange={(e) => field.handleChange(e.target.value)}
-                    placeholder="member@company.com"
-                  />
-                </FormControl>
-                <FormMessage />
-              </FormItem>
-            )}
-          </inviteForm.Field>
+              <inviteForm.Field
+                name="email"
+                validators={{
+                  onChange: ({ value }) =>
+                    !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value) ? '邮箱格式不正确' : undefined,
+                }}
+              >
+                {(field) => (
+                  <FormItem field={field}>
+                    <FormLabel required>邮箱</FormLabel>
+                    <FormControl>
+                      <Input
+                        type="email"
+                        value={field.state.value}
+                        onBlur={field.handleBlur}
+                        onChange={(e) => field.handleChange(e.target.value)}
+                        placeholder="member@company.com"
+                      />
+                    </FormControl>
+                    <FormMessage />
+                  </FormItem>
+                )}
+              </inviteForm.Field>
 
-          <inviteForm.Field name="role">
-            {(field) => (
-              <FormItem field={field}>
-                <FormLabel>角色</FormLabel>
-                <FormControl>
-                  <Select
-                    value={field.state.value}
-                    onValueChange={(v) =>
-                      field.handleChange((v ?? 'editor') as TeamMember['role'])
-                    }
-                    options={ROLE_OPTIONS}
-                  />
-                </FormControl>
-              </FormItem>
-            )}
-          </inviteForm.Field>
+              <inviteForm.Field name="role">
+                {(field) => (
+                  <FormItem field={field}>
+                    <FormLabel>角色</FormLabel>
+                    <Select
+                      items={ROLE_OPTIONS}
+                      value={field.state.value}
+                      onValueChange={(v) =>
+                        field.handleChange((v ?? 'editor') as TeamMember['role'])
+                      }
+                    >
+                      <FormControl>
+                        <SelectTrigger>
+                          <SelectValue placeholder="请选择" />
+                        </SelectTrigger>
+                      </FormControl>
+                      <SelectContent>
+                        {ROLE_OPTIONS.map((o) => (
+                          <SelectItem key={o.value} value={o.value}>
+                            {o.label}
+                          </SelectItem>
+                        ))}
+                      </SelectContent>
+                    </Select>
+                  </FormItem>
+                )}
+              </inviteForm.Field>
 
-          <div className="flex justify-end gap-2 pt-2">
-            <Button type="button" variant="ghost" onClick={() => setInviteOpen(false)}>
-              取消
-            </Button>
-            <FormSubmit variant="primary">发送邀请</FormSubmit>
-          </div>
-        </Form>
+              <div className="flex justify-end gap-2 pt-2">
+                <Button type="button" variant="ghost" onClick={() => setInviteOpen(false)}>
+                  取消
+                </Button>
+                <FormSubmit variant="primary">发送邀请</FormSubmit>
+              </div>
+            </Form>
+          </DialogBody>
+        </DialogContent>
       </Dialog>
     </section>
   )

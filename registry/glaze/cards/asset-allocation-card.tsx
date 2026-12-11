@@ -1,7 +1,7 @@
 import * as React from 'react'
 import { PieChart } from '@/components/ui/pie-chart'
 import { Tile } from '@/components/ui/tile'
-import { HUE_PALETTES, TILE_THEMES, TREND_HUES, glass, type Hue, type TileTone } from '@/lib/tokens'
+import { alpha, HUE_PALETTES, TILE_THEMES, TREND_HUES, glass, type Hue, type TileTone } from '@/lib/tokens'
 
 export interface AllocationAsset {
   name: string
@@ -55,7 +55,7 @@ export function AssetAllocationCard({
   const hasDelta = assets.some((a) => a.delta !== undefined)
   const divider = theme.id === 'white' ? 'var(--glaze-n150)' : theme.divider
   const rowHover = theme.dark
-    ? 'rgba(255,255,255,0.08)'
+    ? alpha(theme.ink, 8)
     : theme.id === 'white'
       ? 'var(--glaze-n25)'
       : glass(0.6)
@@ -75,7 +75,7 @@ export function AssetAllocationCard({
             variant="donut"
             data={data}
             tone={tone}
-            height={200}
+            className="h-50"
             innerRadius="68%"
             outerRadius="94%"
             paddingAngle={3}

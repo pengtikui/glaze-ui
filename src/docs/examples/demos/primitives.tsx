@@ -32,7 +32,11 @@ import { FeatureIcon } from '@/components/ui/feature-icon'
 import { Grid } from '@/components/ui/grid'
 import { HueTag } from '@/components/ui/hue-tag'
 import { ItemIcon } from '@/components/ui/item-icon'
-import { SegmentedControl } from '@/components/ui/segmented-control'
+import {
+  SegmentedControl,
+  SegmentedControlBadge,
+  SegmentedControlItem,
+} from '@/components/ui/segmented-control'
 import { StatusDot } from '@/components/ui/status-dot'
 import { StatusPill } from '@/components/ui/status-pill'
 import { Textarea } from '@/components/ui/textarea'
@@ -116,7 +120,7 @@ function SegmentedBasicDemo() {
     <SegmentedControl
       value={v}
       onValueChange={setV}
-      ariaLabel="时间范围"
+      aria-label="时间范围"
       options={[
         { value: 'day', label: '今日' },
         { value: 'week', label: '近 7 天' },
@@ -133,7 +137,7 @@ function SegmentedIconsDemo() {
       <SegmentedControl
         value={view}
         onValueChange={setView}
-        ariaLabel="视图切换"
+        aria-label="视图切换"
         options={[
           { value: 'bento', label: '网格', icon: <SquaresFour size={15} weight="bold" /> },
           { value: 'list', label: '列表', icon: <ListBullets size={15} weight="bold" />, badge: 12 },
@@ -157,6 +161,25 @@ function SegmentedSizesDemo() {
       <SegmentedControl size="sm" value={sm} onValueChange={setSm} options={opts} />
       <SegmentedControl size="md" value={md} onValueChange={setMd} options={opts} />
     </div>
+  )
+}
+
+function SegmentedCompositionDemo() {
+  const [status, setStatus] = React.useState('open')
+  return (
+    <SegmentedControl
+      value={status}
+      onValueChange={setStatus}
+      aria-label="工单状态"
+      className="w-full max-w-96 [&_[data-slot=segmented-control-item]]:flex-1"
+    >
+      <SegmentedControlItem value="open">
+        待处理
+        <SegmentedControlBadge>8</SegmentedControlBadge>
+      </SegmentedControlItem>
+      <SegmentedControlItem value="pending">等待回复</SegmentedControlItem>
+      <SegmentedControlItem value="closed">已关闭</SegmentedControlItem>
+    </SegmentedControl>
   )
 }
 
@@ -236,7 +259,7 @@ export function Example() {
               <span className="text-[12px] font-semibold">size=&quot;s&quot; · 1×1</span>
               <span className="mt-auto font-glaze-display text-[28px] font-extrabold">18ms</span>
             </Tile>
-            <Tile size="f" tone="white" padding="compact">
+            <Tile size="f" tone="white" className="p-5">
               <div className="flex items-center justify-between">
                 <span className="text-[13px] font-bold">size=&quot;f&quot; · 整行</span>
                 <HueTag hue="periwinkle" size="sm">128 条记录</HueTag>
@@ -265,12 +288,12 @@ export function Example() {
         align: 'start',
         surface: 'canvas',
         render: () => (
-          <Grid forceCols={2}>
-            <Tile tone="white" padding="compact" className="min-h-24">
+          <Grid className="glaze-grid-cols-2">
+            <Tile tone="white" className="p-5 min-h-24">
               <span className="text-[12px] text-glaze-n600">已用</span>
               <span className="font-glaze-display text-[22px] font-extrabold">68%</span>
             </Tile>
-            <Tile tone="lilac" padding="compact" className="min-h-24">
+            <Tile tone="lilac" className="p-5 min-h-24">
               <span className="text-[12px] opacity-75">剩余</span>
               <span className="font-glaze-display text-[22px] font-extrabold">32%</span>
             </Tile>
@@ -281,9 +304,9 @@ import { Tile } from '@/components/ui/tile'
 
 export function Example() {
   return (
-    <Grid forceCols={2}>
-      <Tile tone="white" padding="compact">已用 68%</Tile>
-      <Tile tone="lilac" padding="compact">剩余 32%</Tile>
+    <Grid className="glaze-grid-cols-2">
+      <Tile tone="white" className="p-5">已用 68%</Tile>
+      <Tile tone="lilac" className="p-5">剩余 32%</Tile>
     </Grid>
   )
 }`,
@@ -325,7 +348,7 @@ export function Example() {
         render: () => (
           <div className="grid w-full grid-cols-3 gap-3">
             {ALL_HUES.map((hue) => (
-              <Tile key={hue} tone={hue} padding="compact" className="min-h-24">
+              <Tile key={hue} tone={hue} className="p-5 min-h-24">
                 <span className="font-glaze-mono text-[11px] font-bold opacity-75">{hue}</span>
               </Tile>
             ))}
@@ -339,7 +362,7 @@ export function Example() {
   return (
     <div className="grid grid-cols-3 gap-3">
       {HUES.map((hue) => (
-        <Tile key={hue} tone={hue} padding="compact">
+        <Tile key={hue} tone={hue} className="p-5">
           <span>{hue}</span>
         </Tile>
       ))}
@@ -355,7 +378,7 @@ export function Example() {
         render: () => (
           <div className="grid w-full grid-cols-2 gap-3 sm:grid-cols-4">
             {(['sky-dark', 'lilac-dark', 'aqua-dark', 'ink'] as const).map((tone) => (
-              <Tile key={tone} tone={tone} padding="compact" className="min-h-28">
+              <Tile key={tone} tone={tone} className="p-5 min-h-28">
                 <span className="font-glaze-mono text-[11px] opacity-75">{tone}</span>
                 <span className="mt-auto font-glaze-display text-[22px] font-extrabold">深色卡</span>
               </Tile>
@@ -367,10 +390,10 @@ export function Example() {
 export function Example() {
   return (
     <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
-      <Tile tone="sky-dark" padding="compact">sky-dark</Tile>
-      <Tile tone="lilac-dark" padding="compact">lilac-dark</Tile>
-      <Tile tone="aqua-dark" padding="compact">aqua-dark</Tile>
-      <Tile tone="ink" padding="compact">ink</Tile>
+      <Tile tone="sky-dark" className="p-5">sky-dark</Tile>
+      <Tile tone="lilac-dark" className="p-5">lilac-dark</Tile>
+      <Tile tone="aqua-dark" className="p-5">aqua-dark</Tile>
+      <Tile tone="ink" className="p-5">ink</Tile>
     </div>
   )
 }`,
@@ -387,7 +410,6 @@ export function Example() {
               tone="white"
               interactive
               href="#example-interactive-and-context"
-              padding="default"
               className="min-h-32"
             >
               <div className="flex items-center justify-between">
@@ -396,11 +418,11 @@ export function Example() {
               </div>
               <TileThemeReader />
             </Tile>
-            <Tile tone="periwinkle" padding="compact" className="min-h-32">
-              <span className="text-[13px] font-bold">padding=&quot;compact&quot;</span>
+            <Tile tone="periwinkle" className="p-5 min-h-32">
+              <span className="text-[13px] font-bold">className=&quot;p-5&quot;</span>
               <TileThemeReader />
             </Tile>
-            <Tile tone="aqua-dark" padding="compact" className="min-h-32">
+            <Tile tone="aqua-dark" className="p-5 min-h-32">
               <span className="text-[13px] font-bold">深色卡片</span>
               <TileThemeReader />
             </Tile>
@@ -429,11 +451,11 @@ export function Example() {
     hero: {
       render: () => (
         <div className="flex flex-wrap items-center gap-2.5">
-          <StatusPill status="normal" label="运行正常" />
-          <StatusPill status="warning" label="容量偏高" />
-          <StatusPill status="error" label="节点离线" />
-          <StatusPill status="info" label="构建部署中" />
-          <StatusPill status="disabled" label="已停用" />
+          <StatusPill status="normal">运行正常</StatusPill>
+          <StatusPill status="warning">容量偏高</StatusPill>
+          <StatusPill status="error">节点离线</StatusPill>
+          <StatusPill status="info">构建部署中</StatusPill>
+          <StatusPill status="disabled">已停用</StatusPill>
         </div>
       ),
       code: `import { StatusPill } from '@/components/ui/status-pill'
@@ -441,11 +463,11 @@ export function Example() {
 export function Example() {
   return (
     <div className="flex flex-wrap gap-2">
-      <StatusPill status="normal" label="运行正常" />
-      <StatusPill status="warning" label="容量偏高" />
-      <StatusPill status="error" label="节点离线" />
-      <StatusPill status="info" label="构建部署中" />
-      <StatusPill status="disabled" label="已停用" />
+      <StatusPill status="normal">运行正常</StatusPill>
+      <StatusPill status="warning">容量偏高</StatusPill>
+      <StatusPill status="error">节点离线</StatusPill>
+      <StatusPill status="info">构建部署中</StatusPill>
+      <StatusPill status="disabled">已停用</StatusPill>
     </div>
   )
 }`,
@@ -458,16 +480,16 @@ export function Example() {
         render: () => (
           <div className="flex flex-col items-center gap-4">
             <div className="flex flex-wrap items-center gap-2">
-              <StatusPill size="sm" status="normal" label="在线" />
-              <StatusPill size="sm" status="warning" label="排队中" />
-              <StatusPill size="sm" status="error" label="失败" />
-              <StatusPill size="sm" status="info" label="同步中" />
+              <StatusPill size="sm" status="normal">在线</StatusPill>
+              <StatusPill size="sm" status="warning">排队中</StatusPill>
+              <StatusPill size="sm" status="error">失败</StatusPill>
+              <StatusPill size="sm" status="info">同步中</StatusPill>
             </div>
             <div className="flex flex-wrap items-center gap-2">
-              <StatusPill size="md" status="normal" label="在线" />
-              <StatusPill size="md" status="warning" label="排队中" />
-              <StatusPill size="md" status="error" label="失败" />
-              <StatusPill size="md" status="info" label="同步中" />
+              <StatusPill size="md" status="normal">在线</StatusPill>
+              <StatusPill size="md" status="warning">排队中</StatusPill>
+              <StatusPill size="md" status="error">失败</StatusPill>
+              <StatusPill size="md" status="info">同步中</StatusPill>
             </div>
           </div>
         ),
@@ -476,8 +498,8 @@ export function Example() {
 export function Example() {
   return (
     <div className="flex items-center gap-2">
-      <StatusPill size="sm" status="normal" label="在线" />
-      <StatusPill size="md" status="normal" label="在线" />
+      <StatusPill size="sm" status="normal">在线</StatusPill>
+      <StatusPill size="md" status="normal">在线</StatusPill>
     </div>
   )
 }`,
@@ -489,9 +511,9 @@ export function Example() {
         minHeight: 150,
         render: () => (
           <div className="flex flex-wrap items-center gap-2.5">
-            <StatusPill status="normal" showDot={false} label="SLA 99.99%" />
-            <StatusPill status="info" showDot={false} label="v2.4.0-rc1" />
-            <StatusPill status="warning" showDot={false} label="仅剩 3 天" />
+            <StatusPill status="normal" showDot={false}>SLA 99.99%</StatusPill>
+            <StatusPill status="info" showDot={false}>v2.4.0-rc1</StatusPill>
+            <StatusPill status="warning" showDot={false}>仅剩 3 天</StatusPill>
             <StatusPill status="normal" />
             <StatusPill status="error" />
           </div>
@@ -501,8 +523,8 @@ export function Example() {
 export function Example() {
   return (
     <div className="flex flex-wrap gap-2">
-      <StatusPill status="normal" showDot={false} label="SLA 99.99%" />
-      <StatusPill status="info" showDot={false} label="v2.4.0-rc1" />
+      <StatusPill status="normal" showDot={false}>SLA 99.99%</StatusPill>
+      <StatusPill status="info" showDot={false}>v2.4.0-rc1</StatusPill>
       <StatusPill status="normal" />
     </div>
   )
@@ -602,7 +624,7 @@ export function Example() {
         <div className="flex flex-wrap items-center gap-6">
           {(['normal', 'warning', 'error', 'info', 'disabled'] as const).map((s) => (
             <div key={s} className="flex items-center gap-2">
-              <StatusDot status={s} animated size="lg" />
+              <StatusDot status={s} mode="ripple" size="lg" />
               <span className="text-[13px] font-medium text-glaze-n700">{s}</span>
             </div>
           ))}
@@ -611,7 +633,7 @@ export function Example() {
       code: `import { StatusDot } from '@/components/ui/status-dot'
 
 export function Example() {
-  return <StatusDot status="normal" animated size="lg" />
+  return <StatusDot status="normal" mode="ripple" size="lg" />
 }`,
     },
     examples: [
@@ -650,7 +672,7 @@ export function Example() {
       {
         id: 'sizes-and-color',
         title: '尺寸与颜色',
-        description: 'size 也接受像素值；color 覆盖状态色。',
+        description: 'className 里写 size-* 改直径、text-* 换颜色。',
         minHeight: 150,
         render: () => (
           <div className="flex flex-wrap items-center gap-6">
@@ -667,7 +689,7 @@ export function Example() {
               <span className="text-[12px] text-glaze-n600">lg</span>
             </div>
             <div className="flex items-center gap-2">
-              <StatusDot color="var(--glaze-periwinkle-500)" mode="ripple" size={14} />
+              <StatusDot mode="ripple" className="text-glaze-periwinkle-500 size-3.5" />
               <span className="text-[12px] text-glaze-n600">14px 自定义色</span>
             </div>
           </div>
@@ -680,7 +702,7 @@ export function Example() {
       <StatusDot status="info" size="sm" />
       <StatusDot status="info" size="md" />
       <StatusDot status="info" size="lg" />
-      <StatusDot color="var(--glaze-periwinkle-500)" mode="ripple" size={14} />
+      <StatusDot mode="ripple" className="text-glaze-periwinkle-500 size-3.5" />
     </div>
   )
 }`,
@@ -802,9 +824,9 @@ export function Example() {
               <ItemIcon hue="sky" size="md"><Cpu size={18} weight="duotone" /></ItemIcon>
             </div>
             <div className="flex items-center gap-3">
-              <ItemIcon hue="periwinkle" radius="icon"><TerminalWindow size={18} weight="duotone" /></ItemIcon>
-              <ItemIcon hue="periwinkle" radius="control"><TerminalWindow size={18} weight="duotone" /></ItemIcon>
-              <ItemIcon hue="periwinkle" radius="full"><TerminalWindow size={18} weight="duotone" /></ItemIcon>
+              <ItemIcon hue="periwinkle" className="rounded-icon"><TerminalWindow size={18} weight="duotone" /></ItemIcon>
+              <ItemIcon hue="periwinkle"><TerminalWindow size={18} weight="duotone" /></ItemIcon>
+              <ItemIcon hue="periwinkle" className="rounded-full"><TerminalWindow size={18} weight="duotone" /></ItemIcon>
             </div>
           </div>
         ),
@@ -814,9 +836,9 @@ import { ItemIcon } from '@/components/ui/item-icon'
 export function Example() {
   return (
     <div className="flex items-center gap-3">
-      <ItemIcon hue="sky" size="sm" radius="icon"><Cpu size={15} /></ItemIcon>
-      <ItemIcon hue="sky" size="md" radius="control"><Cpu size={18} /></ItemIcon>
-      <ItemIcon hue="sky" size="md" radius="full"><Cpu size={18} /></ItemIcon>
+      <ItemIcon hue="sky" size="sm" className="rounded-icon"><Cpu size={15} /></ItemIcon>
+      <ItemIcon hue="sky" size="md"><Cpu size={18} /></ItemIcon>
+      <ItemIcon hue="sky" size="md" className="rounded-full"><Cpu size={18} /></ItemIcon>
     </div>
   )
 }`,
@@ -826,14 +848,14 @@ export function Example() {
         title: '列表行',
         minHeight: 200,
         render: () => (
-          <Tile tone="white" padding="compact" className="min-h-0 w-full max-w-sm gap-3">
+          <Tile tone="white" className="p-5 min-h-0 w-full max-w-sm gap-3">
             {[
               { icon: <ShieldCheck size={16} weight="duotone" />, hue: 'mint' as const, title: '防火墙规则', meta: '12 条 · 2 分钟前同步' },
               { icon: <CloudCheck size={16} weight="duotone" />, hue: 'sky' as const, title: '异地备份', meta: '今天 03:00 完成' },
               { icon: <CalendarBlank size={16} weight="duotone" />, hue: 'peach' as const, title: '证书续签', meta: '7 天后到期' },
             ].map((row) => (
               <div key={row.title} className="flex items-center gap-3">
-                <ItemIcon hue={row.hue} size="sm" radius="icon">{row.icon}</ItemIcon>
+                <ItemIcon hue={row.hue} size="sm" className="rounded-icon">{row.icon}</ItemIcon>
                 <div className="min-w-0">
                   <div className="truncate text-[14px] font-semibold">{row.title}</div>
                   <div className="truncate text-[12px] text-glaze-n600">{row.meta}</div>
@@ -848,7 +870,7 @@ import { ItemIcon } from '@/components/ui/item-icon'
 export function Example() {
   return (
     <div className="flex items-center gap-3">
-      <ItemIcon hue="mint" size="sm" radius="icon">
+      <ItemIcon hue="mint" size="sm" className="rounded-icon">
         <ShieldCheck size={16} weight="duotone" />
       </ItemIcon>
       <div>
@@ -1028,6 +1050,38 @@ export function Example() {
   )
 }`,
       },
+      {
+        id: 'composition',
+        title: '组合写法',
+        description: '把 SegmentedControlItem 写成 children；className 加在胶囊轨道上，子项用 data-slot 定位。',
+        minHeight: 150,
+        render: () => <SegmentedCompositionDemo />,
+        code: `import * as React from 'react'
+import {
+  SegmentedControl,
+  SegmentedControlBadge,
+  SegmentedControlItem,
+} from '@/components/ui/segmented-control'
+
+export function Example() {
+  const [status, setStatus] = React.useState('open')
+  return (
+    <SegmentedControl
+      value={status}
+      onValueChange={setStatus}
+      aria-label="工单状态"
+      className="w-full max-w-96 [&_[data-slot=segmented-control-item]]:flex-1"
+    >
+      <SegmentedControlItem value="open">
+        待处理
+        <SegmentedControlBadge>8</SegmentedControlBadge>
+      </SegmentedControlItem>
+      <SegmentedControlItem value="pending">等待回复</SegmentedControlItem>
+      <SegmentedControlItem value="closed">已关闭</SegmentedControlItem>
+    </SegmentedControl>
+  )
+}`,
+      },
     ],
   },
 
@@ -1123,14 +1177,14 @@ export function Example() {
         minHeight: 180,
         render: () => (
           <div className="grid w-full max-w-xl grid-cols-1 gap-3 sm:grid-cols-2">
-            <Tile tone="ink" padding="compact" className="min-h-0 flex-row items-center gap-3">
+            <Tile tone="ink" className="p-5 min-h-0 flex-row items-center gap-3">
               <FeatureIcon icon={KubaiSparkles} hue="periwinkle" surface="soft" />
               <div>
                 <div className="text-[14px] font-bold">智能摘要</div>
                 <div className="text-[12px] opacity-70">3 条新建议</div>
               </div>
             </Tile>
-            <Tile tone="sky-dark" padding="compact" className="min-h-0 flex-row items-center gap-3">
+            <Tile tone="sky-dark" className="p-5 min-h-0 flex-row items-center gap-3">
               <FeatureIcon icon={KubaiClock} hue="sky" surface="none" size={34} />
               <div>
                 <div className="text-[14px] font-bold">专注时长</div>
@@ -1146,10 +1200,10 @@ import { Tile } from '@/components/ui/tile'
 export function Example() {
   return (
     <div className="grid grid-cols-2 gap-3">
-      <Tile tone="ink" padding="compact">
+      <Tile tone="ink" className="p-5">
         <FeatureIcon icon={Sparkles} hue="periwinkle" surface="soft" />
       </Tile>
-      <Tile tone="sky-dark" padding="compact">
+      <Tile tone="sky-dark" className="p-5">
         <FeatureIcon icon={Clock} hue="sky" surface="none" size={34} />
       </Tile>
     </div>

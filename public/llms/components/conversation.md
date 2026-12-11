@@ -22,21 +22,21 @@ Inherits standard Base UI / HTML element props.
 
 ### Conversation
 
-Extends: `React.HTMLAttributes<HTMLDivElement>`
+Extends: `React.ComponentProps<'div'>`
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
-| `autoScroll?` | `boolean` | `true` | Automatically stick to bottom when children update and user is near bottom |
+| `autoScroll?` | `boolean` | `true` | 用户停在底部附近时，内容更新后自动滚到底 |
 
 ### ConversationContent
 
-Extends: `React.HTMLAttributes<HTMLDivElement>`
+Extends: `React.ComponentProps<'div'>`
 
 Inherits standard Base UI / HTML element props.
 
 ### ConversationEmptyState
 
-Extends: `Omit<React.HTMLAttributes<HTMLDivElement>, 'title'>`
+Extends: `Omit<React.ComponentProps<'div'>, 'title'>`
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
@@ -47,75 +47,75 @@ Extends: `Omit<React.HTMLAttributes<HTMLDivElement>, 'title'>`
 
 ### ConversationScrollButton
 
-Extends: `React.ButtonHTMLAttributes<HTMLButtonElement>`
+Extends: `React.ComponentProps<'button'>`
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
-| `forceVisible?` | `boolean` | `false` | Force visibility regardless of scroll state (useful for previews) |
+| `forceVisible?` | `boolean` | `false` | 不论滚动位置都显示 |
 
 ### Message
 
-Extends: `React.HTMLAttributes<HTMLDivElement>`
+Extends: `React.ComponentProps<'div'>`
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
-| `from` | `MessageRole` | — | — |
+| `from` | `MessageRole` | — | 发送者；MessageAvatar、MessageContent 按它取默认样式 |
 
 ### MessageAvatar
 
-Extends: `React.HTMLAttributes<HTMLDivElement>`
+Extends: `React.ComponentProps<'div'>`
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
-| `from?` | `MessageRole` | `'assistant'` | — |
 | `hue?` | `Hue` | — | — |
-| `label?` | `string` | — | — |
+| `label?` | `string` | — | 显示前两个字；也作为读屏名称 |
 | `icon?` | `React.ReactNode` | — | — |
 
 ### MessageContent
 
-Extends: `React.HTMLAttributes<HTMLDivElement>`
+Extends: `React.ComponentProps<'div'>`
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
-| `from?` | `MessageRole` | `'assistant'` | — |
-| `variant?` | `'flat' \| 'bubble' \| 'tinted'` | — | Surface appearance override |
+| `variant?` | `'flat' \| 'bubble' \| 'tinted'` | — | 默认用户消息为 bubble，其余为 flat |
 | `hue?` | `Hue` | `'periwinkle'` | — |
 
 ### MessageActions
 
-Extends: `React.HTMLAttributes<HTMLDivElement>`
+Extends: `React.ComponentProps<'div'>`
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
-| `alwaysVisible?` | `boolean` | `true` | Always show actions instead of fading in on hover |
+| `alwaysVisible?` | `boolean` | `true` | 关掉后只在悬停消息时显示 |
 
 ### MessageAction
 
-Extends: `React.ButtonHTMLAttributes<HTMLButtonElement>`
+Extends: `React.ComponentProps<'button'>`
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
-| `label` | `string` | — | — |
+| `label` | `string` | — | 悬停提示和读屏名称 |
 | `active?` | `boolean` | `false` | — |
 
 ### MessageQuickToolbar
 
+Extends: `MessageActionsProps`
+
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
-| `textToCopy?` | `string` | — | — |
+| `textToCopy?` | `string` | — | 传了才显示复制按钮 |
 | `onRegenerate?` | `() => void` | — | — |
 | `onFeedback?` | `(value: 'up' \| 'down' \| null) => void` | — | — |
-| `className?` | `string` | — | — |
 
 ### MessageBranch
 
+Extends: `Omit<React.ComponentProps<'div'>, 'onChange'>`
+
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
-| `current` | `number` | — | — |
+| `current` | `number` | — | 当前版本，从 1 开始 |
 | `total` | `number` | — | — |
 | `onChange` | `(nextIndex: number) => void` | — | — |
-| `className?` | `string` | — | — |
 
 ### Supporting Types
 
@@ -133,6 +133,7 @@ Extends: `React.ButtonHTMLAttributes<HTMLButtonElement>`
 | --- | --- |
 | `data-at-bottom` | 对话流滚动区当前处于底部 |
 | `data-role` | 消息发送者角色（user | assistant | system） |
+| `data-variant` | 消息内容样式（flat | bubble | tinted） |
 | `data-active` | 消息快捷操作按钮处于激活态 |
 
 ### CSS Variables
@@ -157,9 +158,14 @@ import {
 } from '@phosphor-icons/react'
 import { Sparkles } from 'kubai-icons-react/duotone'
 import { cn } from 'cn'
-import { HUE_PALETTES, type Hue } from '@/lib/tokens'
+import type { Hue } from '@/lib/tokens'
 import { PRESS_CLASS } from '@/lib/motion'
 import { FeatureIcon, type FeatureIconProps } from '@/components/ui/feature-icon'
+
+export interface ConversationProps extends React.ComponentProps<'div'> {
+  /** 用户停在底部附近时，内容更新后自动滚到底 */
+  autoScroll?: boolean
+}
 
 interface ConversationContextValue {
   scrollRef: React.RefObject<HTMLDivElement | null>
@@ -173,9 +179,28 @@ export function useConversation() {
   return React.useContext(ConversationContext)
 }
 
-export interface ConversationProps extends React.HTMLAttributes<HTMLDivElement> {
-  /** Automatically stick to bottom when children update and user is near bottom */
-  autoScroll?: boolean
+const AVATAR_HUE: Record<Hue, string> = {
+  sky: 'bg-glaze-sky-100 text-glaze-sky-700',
+  mint: 'bg-glaze-mint-100 text-glaze-mint-700',
+  peach: 'bg-glaze-peach-100 text-glaze-peach-700',
+  lilac: 'bg-glaze-lilac-100 text-glaze-lilac-700',
+  rose: 'bg-glaze-rose-100 text-glaze-rose-700',
+  lemon: 'bg-glaze-lemon-100 text-glaze-lemon-700',
+  aqua: 'bg-glaze-aqua-100 text-glaze-aqua-700',
+  periwinkle: 'bg-glaze-periwinkle-100 text-glaze-periwinkle-700',
+  coral: 'bg-glaze-coral-100 text-glaze-coral-700',
+}
+
+const TINTED_HUE: Record<Hue, string> = {
+  sky: 'bg-glaze-sky-50 text-glaze-sky-900',
+  mint: 'bg-glaze-mint-50 text-glaze-mint-900',
+  peach: 'bg-glaze-peach-50 text-glaze-peach-900',
+  lilac: 'bg-glaze-lilac-50 text-glaze-lilac-900',
+  rose: 'bg-glaze-rose-50 text-glaze-rose-900',
+  lemon: 'bg-glaze-lemon-50 text-glaze-lemon-900',
+  aqua: 'bg-glaze-aqua-50 text-glaze-aqua-900',
+  periwinkle: 'bg-glaze-periwinkle-50 text-glaze-periwinkle-900',
+  coral: 'bg-glaze-coral-50 text-glaze-coral-900',
 }
 
 export function Conversation({
@@ -191,8 +216,7 @@ export function Conversation({
     const el = scrollRef.current
     if (!el) return
     const threshold = 48
-    const atBottom = el.scrollHeight - el.scrollTop - el.clientHeight <= threshold
-    setIsAtBottom(atBottom)
+    setIsAtBottom(el.scrollHeight - el.scrollTop - el.clientHeight <= threshold)
   }, [])
 
   const scrollToBottom = React.useCallback((behavior: ScrollBehavior = 'smooth') => {
@@ -217,12 +241,15 @@ export function Conversation({
   return (
     <ConversationContext.Provider value={value}>
       <div
+        data-slot="conversation"
         data-at-bottom={isAtBottom ? '' : undefined}
         className={cn('relative flex min-h-0 flex-1 flex-col overflow-hidden', className)}
         {...props}
       >
         <div
           ref={scrollRef}
+          role="log"
+          data-slot="conversation-viewport"
           onScroll={checkBottom}
           className="flex min-h-0 flex-1 flex-col overflow-y-auto scroll-smooth"
         >
@@ -233,18 +260,17 @@ export function Conversation({
   )
 }
 
-export interface ConversationContentProps extends React.HTMLAttributes<HTMLDivElement> {}
-
-export function ConversationContent({ className, ...props }: ConversationContentProps) {
+export function ConversationContent({ className, ...props }: React.ComponentProps<'div'>) {
   return (
     <div
+      data-slot="conversation-content"
       className={cn('mx-auto flex w-full max-w-3xl flex-col gap-5 px-4 py-5 sm:px-6', className)}
       {...props}
     />
   )
 }
 
-export interface ConversationEmptyStateProps extends Omit<React.HTMLAttributes<HTMLDivElement>, 'title'> {
+export interface ConversationEmptyStateProps extends Omit<React.ComponentProps<'div'>, 'title'> {
   icon?: FeatureIconProps['icon']
   title?: React.ReactNode
   description?: React.ReactNode
@@ -262,6 +288,7 @@ export function ConversationEmptyState({
 }: ConversationEmptyStateProps) {
   return (
     <div
+      data-slot="conversation-empty-state"
       className={cn(
         'flex flex-1 flex-col items-center justify-center gap-3 px-6 py-12 text-center',
         className,
@@ -282,9 +309,8 @@ export function ConversationEmptyState({
   )
 }
 
-export interface ConversationScrollButtonProps
-  extends React.ButtonHTMLAttributes<HTMLButtonElement> {
-  /** Force visibility regardless of scroll state (useful for previews) */
+export interface ConversationScrollButtonProps extends React.ComponentProps<'button'> {
+  /** 不论滚动位置都显示 */
   forceVisible?: boolean
 }
 
@@ -292,6 +318,7 @@ export function ConversationScrollButton({
   forceVisible = false,
   className,
   onClick,
+  children,
   ...props
 }: ConversationScrollButtonProps) {
   const ctx = useConversation()
@@ -300,6 +327,7 @@ export function ConversationScrollButton({
 
   return (
     <button
+      data-slot="conversation-scroll-button"
       type="button"
       aria-label="回到底部"
       onClick={(e) => {
@@ -313,70 +341,69 @@ export function ConversationScrollButton({
       )}
       {...props}
     >
-      <ArrowDown size={14} weight="bold" />
-      <span>回到底部</span>
+      {children ?? (
+        <>
+          <ArrowDown size={14} weight="bold" />
+          <span>回到底部</span>
+        </>
+      )}
     </button>
   )
 }
 
 export type MessageRole = 'user' | 'assistant' | 'system'
 
-export interface MessageProps extends React.HTMLAttributes<HTMLDivElement> {
+const MessageContext = React.createContext<MessageRole>('assistant')
+
+export interface MessageProps extends React.ComponentProps<'div'> {
+  /** 发送者；MessageAvatar、MessageContent 按它取默认样式 */
   from: MessageRole
 }
 
-export function Message({ from, className, children, ...props }: MessageProps) {
+export function Message({ from, className, ...props }: MessageProps) {
   return (
-    <div
-      data-role={from}
-      className={cn(
-        'group/message flex w-full gap-3',
-        from === 'user' && 'flex-row-reverse',
-        from === 'system' && 'justify-center',
-        className,
-      )}
-      {...props}
-    >
-      {children}
-    </div>
+    <MessageContext.Provider value={from}>
+      <div
+        data-slot="message"
+        data-role={from}
+        className={cn(
+          'group/message flex w-full gap-3',
+          from === 'user' && 'flex-row-reverse',
+          from === 'system' && 'justify-center',
+          className,
+        )}
+        {...props}
+      />
+    </MessageContext.Provider>
   )
 }
 
-export interface MessageAvatarProps extends React.HTMLAttributes<HTMLDivElement> {
-  from?: MessageRole
+export interface MessageAvatarProps extends React.ComponentProps<'div'> {
   hue?: Hue
+  /** 显示前两个字；也作为读屏名称 */
   label?: string
   icon?: React.ReactNode
 }
 
-export function MessageAvatar({
-  from = 'assistant',
-  hue,
-  label,
-  icon,
-  className,
-  ...props
-}: MessageAvatarProps) {
-  const resolvedHue: Hue = hue ?? (from === 'user' ? 'sky' : 'periwinkle')
-  const palette = HUE_PALETTES[resolvedHue]
+export function MessageAvatar({ hue, label, icon, className, ...props }: MessageAvatarProps) {
+  const from = React.useContext(MessageContext)
+  const isUser = from === 'user'
 
   return (
     <div
-      aria-label={label ?? (from === 'user' ? '用户' : 'AI 助手')}
+      data-slot="message-avatar"
+      aria-label={label ?? (isUser ? '用户' : 'AI 助手')}
       className={cn(
         'flex h-8 w-8 shrink-0 items-center justify-center rounded-full text-[12px] font-bold select-none',
+        isUser && !hue ? 'bg-glaze-sky-900 text-glaze-on-inverse' : AVATAR_HUE[hue ?? 'periwinkle'],
         className,
       )}
-      style={{
-        backgroundColor: from === 'user' ? 'var(--glaze-sky-900)' : palette[100],
-        color: from === 'user' ? 'var(--glaze-on-inverse)' : palette[700],
-      }}
       {...props}
     >
       {icon ??
         (label ? (
           <span>{label.slice(0, 2)}</span>
-        ) : from === 'user' ? (
+        ) : isUser ? (
           <User size={15} weight="bold" />
         ) : (
           <Robot size={16} weight="duotone" />
@@ -385,49 +412,41 @@ export function MessageAvatar({
   )
 }
 
-export interface MessageContentProps extends React.HTMLAttributes<HTMLDivElement> {
-  from?: MessageRole
-  /** Surface appearance override */
+export interface MessageContentProps extends React.ComponentProps<'div'> {
+  /** 默认用户消息为 bubble，其余为 flat */
   variant?: 'flat' | 'bubble' | 'tinted'
   hue?: Hue
 }
 
 export function MessageContent({
-  from = 'assistant',
   variant,
   hue = 'periwinkle',
   className,
-  children,
   ...props
 }: MessageContentProps) {
+  const from = React.useContext(MessageContext)
   const resolvedVariant = variant ?? (from === 'user' ? 'bubble' : 'flat')
-  const palette = HUE_PALETTES[hue]
 
   return (
     <div
+      data-slot="message-content"
+      data-variant={resolvedVariant}
       className={cn(
         'flex min-w-0 flex-col gap-2.5 text-[14px] leading-relaxed',
         from === 'user' ? 'max-w-[82%] items-end' : 'max-w-full flex-1 items-start',
         resolvedVariant === 'bubble' &&
-          'glaze-on-dark rounded-inner bg-glaze-ink px-4 py-3 text-white',
-        resolvedVariant === 'tinted' && 'rounded-inner px-4 py-3',
+          'glaze-on-dark rounded-inner bg-glaze-ink px-4 py-3 text-glaze-n0',
+        resolvedVariant === 'tinted' && cn('rounded-inner px-4 py-3', TINTED_HUE[hue]),
         resolvedVariant === 'flat' && 'text-glaze-n900',
         className,
       )}
-      style={
-        resolvedVariant === 'tinted'
-          ? { backgroundColor: palette[50], color: palette[900] }
-          : undefined
-      }
       {...props}
-    >
-      {children}
-    </div>
+    />
   )
 }
 
-export interface MessageActionsProps extends React.HTMLAttributes<HTMLDivElement> {
-  /** Always show actions instead of fading in on hover */
+export interface MessageActionsProps extends React.ComponentProps<'div'> {
+  /** 关掉后只在悬停消息时显示 */
   alwaysVisible?: boolean
 }
 
@@ -438,6 +457,7 @@ export function MessageActions({
 }: MessageActionsProps) {
   return (
     <div
+      data-slot="message-actions"
       className={cn(
         'flex flex-wrap items-center gap-1 pt-0.5 transition-opacity duration-150',
         !alwaysVisible && 'opacity-0 group-hover/message:opacity-100 focus-within:opacity-100',
@@ -448,7 +468,8 @@ export function MessageActions({
   )
 }
 
-export interface MessageActionProps extends React.ButtonHTMLAttributes<HTMLButtonElement> {
+export interface MessageActionProps extends React.ComponentProps<'button'> {
+  /** 悬停提示和读屏名称 */
   label: string
   active?: boolean
 }
@@ -457,11 +478,11 @@ export function MessageAction({
   label,
   active = false,
   className,
-  children,
   ...props
 }: MessageActionProps) {
   return (
     <button
+      data-slot="message-action"
       type="button"
       title={label}
       aria-label={label}
@@ -475,24 +496,24 @@ export function MessageAction({
         className,
       )}
       {...props}
-    >
-      {children}
-    </button>
+    />
   )
 }
 
-export interface MessageQuickToolbarProps {
+export interface MessageQuickToolbarProps extends MessageActionsProps {
+  /** 传了才显示复制按钮 */
   textToCopy?: string
   onRegenerate?: () => void
   onFeedback?: (value: 'up' | 'down' | null) => void
-  className?: string
 }
 
+/** 复制、重试、点赞点踩的常用组合；要换按钮就用 MessageActions + MessageAction。 */
 export function MessageQuickToolbar({
   textToCopy,
   onRegenerate,
   onFeedback,
-  className,
+  children,
+  ...props
 }: MessageQuickToolbarProps) {
   const [copied, setCopied] = React.useState(false)
   const [feedback, setFeedback] = React.useState<'up' | 'down' | null>(null)
@@ -512,7 +533,7 @@ export function MessageQuickToolbar({
   }
 
   return (
-    <MessageActions className={className}>
+    <MessageActions {...props}>
       {textToCopy !== undefined && (
         <MessageAction label={copied ? '已复制' : '复制回复'} active={copied} onClick={handleCopy}>
           {copied ? <Check size={13} weight="bold" /> : <Copy size={13} />}
@@ -539,25 +560,28 @@ export function MessageQuickToolbar({
       >
         <ThumbsDown size={13} weight={feedback === 'down' ? 'fill' : 'regular'} />
       </MessageAction>
+      {children}
     </MessageActions>
   )
 }
 
-export interface MessageBranchProps {
+export interface MessageBranchProps extends Omit<React.ComponentProps<'div'>, 'onChange'> {
+  /** 当前版本，从 1 开始 */
   current: number
   total: number
   onChange: (nextIndex: number) => void
-  className?: string
 }
 
-export function MessageBranch({ current, total, onChange, className }: MessageBranchProps) {
+export function MessageBranch({ current, total, onChange, className, ...props }: MessageBranchProps) {
   if (total <= 1) return null
   return (
     <div
+      data-slot="message-branch"
       className={cn(
         'inline-flex items-center gap-0.5 rounded-full bg-glaze-n25 px-1 py-0.5 text-[11px] font-semibold text-glaze-n700',
         className,
       )}
+      {...props}
     >
       <button
         type="button"

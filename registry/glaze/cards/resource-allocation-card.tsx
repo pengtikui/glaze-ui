@@ -1,4 +1,4 @@
-import { Avatar } from '@/components/ui/avatar'
+import { Avatar, AvatarFallback } from '@/components/ui/avatar'
 import { Tile } from '@/components/ui/tile'
 import { HUE_PALETTES, type Hue, type TileTone } from '@/lib/tokens'
 
@@ -45,7 +45,7 @@ export function ResourceAllocationCard({
             </div>
             <div className="flex -space-x-2">
               {t.members.map((m, idx) => (
-                <Avatar key={idx} fallback={m} hue={t.hue} size="xs" className="ring-2 ring-glaze-n0" />
+                <Avatar key={idx} hue={t.hue} size="xs" className="ring-2 ring-glaze-n0"><AvatarFallback>{m}</AvatarFallback></Avatar>
               ))}
             </div>
           </div>

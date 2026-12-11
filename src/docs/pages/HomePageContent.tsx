@@ -32,16 +32,28 @@ import { SocialFollowerCard } from '@/components/cards/social-follower-card'
 import { SocialGithubContribCard } from '@/components/cards/social-github-contrib-card'
 import { SocialStatusCard } from '@/components/cards/social-status-card'
 import { SparkAreaCard } from '@/components/cards/spark-area-card'
-import { AiContextMeter, AiModelSelector } from '@/components/ui/ai-context-meter'
+import {
+  AiContextMeter,
+  AiContextMeterBreakdown,
+  AiContextMeterContent,
+  AiContextMeterDetails,
+  AiContextMeterHeader,
+  AiContextMeterTrigger,
+  AiModelSelector,
+  AiModelSelectorContent,
+  AiModelSelectorItem,
+  AiModelSelectorLabel,
+  AiModelSelectorTrigger,
+} from '@/components/ui/ai-context-meter'
 import { AreaChart } from '@/components/ui/area-chart'
 import { Button } from '@/components/ui/button'
 import { Checkbox } from '@/components/ui/checkbox'
 import { FeatureIcon } from '@/components/ui/feature-icon'
 import { Grid } from '@/components/ui/grid'
 import { HueTag } from '@/components/ui/hue-tag'
-import { Input } from '@/components/ui/input'
+import { InputGroup, InputGroupAddon, InputGroupInput } from '@/components/ui/input'
 import { SegmentedControl } from '@/components/ui/segmented-control'
-import { Slider } from '@/components/ui/slider'
+import { Slider, SliderControl, SliderLabel, SliderValue } from '@/components/ui/slider'
 import { SparkChart } from '@/components/ui/spark-chart'
 import { StatusDot } from '@/components/ui/status-dot'
 import { StatusPill } from '@/components/ui/status-pill'
@@ -248,6 +260,7 @@ export function HomePageContent({ counts, featuredPages, featuredBlocks }: HomeP
   const [capTab, setCapTab] = React.useState<CapabilityTab>('controls')
   const [demoQuery, setDemoQuery] = React.useState('')
   const [demoModel, setDemoModel] = React.useState('glaze-pro')
+  const currentDemoModel = AI_MODELS.find((m) => m.id === demoModel)
   const [switchA, setSwitchA] = React.useState(true)
   const [switchB, setSwitchB] = React.useState(true)
   const [switchC, setSwitchC] = React.useState(false)
@@ -292,7 +305,7 @@ export function HomePageContent({ counts, featuredPages, featuredBlocks }: HomeP
             href="/docs"
             className="inline-flex items-center gap-2 rounded-full bg-glaze-n0 px-3.5 py-1.5 text-[11.5px] font-semibold whitespace-nowrap text-glaze-n700 no-underline transition-colors hover:text-glaze-sky-900 sm:px-4 sm:text-[12.5px]"
           >
-            <StatusDot status="normal" animated size="sm" />
+            <StatusDot status="normal" mode="ripple" size="sm" />
             <span>Glaze v2 · Base UI 1.9 · Tailwind v4</span>
           </a>
 
@@ -389,14 +402,14 @@ export function HomePageContent({ counts, featuredPages, featuredBlocks }: HomeP
                   value={period}
                   onValueChange={setPeriod}
                   size="sm"
-                  ariaLabel="切换时间维度"
+                  aria-label="切换时间维度"
                   options={[
                     { value: 'day', label: '日' },
                     { value: 'week', label: '周' },
                     { value: 'month', label: '月' },
                   ]}
                 />
-                <StatusPill status="normal" label="运行正常" size="sm" />
+                <StatusPill status="normal" size="sm">运行正常</StatusPill>
               </div>
 
               <div className="flex flex-col gap-3">
@@ -404,9 +417,13 @@ export function HomePageContent({ counts, featuredPages, featuredBlocks }: HomeP
                   value={intensity}
                   onValueChange={(v) => setIntensity(typeof v === 'number' ? v : v[0])}
                   hue={activeHue}
-                  label="音量"
-                  unit="%"
-                />
+                >
+                  <div className="flex items-center justify-between">
+                    <SliderLabel>音量</SliderLabel>
+                    <SliderValue>{(values) => `${values[0]}%`}</SliderValue>
+                  </div>
+                  <SliderControl />
+                </Slider>
               </div>
 
               <div className="flex flex-wrap items-center justify-between gap-3">
@@ -458,7 +475,7 @@ export function HomePageContent({ counts, featuredPages, featuredBlocks }: HomeP
                 tone={darkFocusTone}
                 color={activePalette[300]}
                 mutedColor="rgba(255,255,255,0.2)"
-                height={42}
+                className="h-10.5"
                 label="请求量"
               />
             </Tile>
@@ -467,7 +484,7 @@ export function HomePageContent({ counts, featuredPages, featuredBlocks }: HomeP
             <Tile size="s" tone="white" className="justify-between gap-3">
               <div className="flex items-center justify-between gap-2">
                 <span className="inline-flex items-center gap-2 text-[13px] font-bold text-glaze-n900">
-                  <StatusDot status="info" animated size="sm" />
+                  <StatusDot status="info" mode="ripple" size="sm" />
                   <span>AI 助手</span>
                 </span>
                 <AiContextMeter
@@ -480,7 +497,14 @@ export function HomePageContent({ counts, featuredPages, featuredBlocks }: HomeP
                     outputTokens: 3900,
                     estimatedCost: '$0.08',
                   }}
-                />
+                >
+                  <AiContextMeterTrigger />
+                  <AiContextMeterContent>
+                    <AiContextMeterHeader />
+                    <AiContextMeterBreakdown />
+                    <AiContextMeterDetails />
+                  </AiContextMeterContent>
+                </AiContextMeter>
               </div>
 
               <div className="flex flex-col gap-1.5">
@@ -565,7 +589,6 @@ export function HomePageContent({ counts, featuredPages, featuredBlocks }: HomeP
                     },
                   ]}
                   tone="white"
-                  height="100%"
                   showGrid
                   showXAxis={false}
                   showYAxis={false}
@@ -599,23 +622,25 @@ export function HomePageContent({ counts, featuredPages, featuredBlocks }: HomeP
                   { id: 'pill', label: '胶囊形控件' },
                   { id: 'a11y', label: '支持键盘操作' },
                 ].map((item) => (
-                  <Checkbox
+                  <label
                     key={item.id}
-                    checked={Boolean(heroChecks[item.id])}
-                    onCheckedChange={(v) =>
-                      setHeroChecks((prev) => ({ ...prev, [item.id]: Boolean(v) }))
-                    }
-                    label={
-                      <span
-                        className={cn(
-                          'text-[13px] font-semibold transition-opacity',
-                          !heroChecks[item.id] && 'opacity-50',
-                        )}
-                      >
-                        {item.label}
-                      </span>
-                    }
-                  />
+                    className="inline-flex cursor-pointer items-center gap-2.5 text-glaze-n900 select-none"
+                  >
+                    <Checkbox
+                      checked={Boolean(heroChecks[item.id])}
+                      onCheckedChange={(v) =>
+                        setHeroChecks((prev) => ({ ...prev, [item.id]: Boolean(v) }))
+                      }
+                    />
+                    <span
+                      className={cn(
+                        'text-[13px] font-semibold transition-opacity',
+                        !heroChecks[item.id] && 'opacity-50',
+                      )}
+                    >
+                      {item.label}
+                    </span>
+                  </label>
                 ))}
               </div>
             </Tile>
@@ -870,8 +895,8 @@ export function HomePageContent({ counts, featuredPages, featuredBlocks }: HomeP
           <SegmentedControl
             value={capTab}
             onValueChange={setCapTab}
-            ariaLabel="分类"
-            listClassName="bg-glaze-n0"
+            aria-label="分类"
+            className="bg-glaze-n0"
             options={[
               { value: 'controls', label: '控件' },
               { value: 'charts', label: '图表' },
@@ -891,12 +916,16 @@ export function HomePageContent({ counts, featuredPages, featuredBlocks }: HomeP
               </span>
 
               <div className="flex flex-col gap-3">
-                <Input
-                  value={demoQuery}
-                  onChange={(e) => setDemoQuery(e.target.value)}
-                  placeholder="搜索"
-                  leadingIcon={<MagnifyingGlass size={16} />}
-                />
+                <InputGroup>
+                  <InputGroupAddon>
+                    <MagnifyingGlass size={16} />
+                  </InputGroupAddon>
+                  <InputGroupInput
+                    value={demoQuery}
+                    onChange={(e) => setDemoQuery(e.target.value)}
+                    placeholder="搜索"
+                  />
+                </InputGroup>
                 <div className="flex flex-wrap items-center gap-2">
                   <Button
                     size="sm"
@@ -996,12 +1025,17 @@ export function HomePageContent({ counts, featuredPages, featuredBlocks }: HomeP
           <Grid>
             <Tile size="w" tone="white" className="justify-between gap-3.5">
               <div className="flex flex-wrap items-center justify-between gap-2">
-                <AiModelSelector
-                  models={AI_MODELS}
-                  value={demoModel}
-                  onValueChange={setDemoModel}
-                  side="bottom"
-                />
+                <AiModelSelector value={demoModel} onValueChange={setDemoModel}>
+                  <AiModelSelectorTrigger hue={currentDemoModel?.hue}>
+                    {currentDemoModel?.name}
+                  </AiModelSelectorTrigger>
+                  <AiModelSelectorContent side="bottom">
+                    <AiModelSelectorLabel>选择模型</AiModelSelectorLabel>
+                    {AI_MODELS.map((m) => (
+                      <AiModelSelectorItem key={m.id} model={m} />
+                    ))}
+                  </AiModelSelectorContent>
+                </AiModelSelector>
                 <AiContextMeter
                   usage={{
                     usedTokens: 48600,
@@ -1012,7 +1046,14 @@ export function HomePageContent({ counts, featuredPages, featuredBlocks }: HomeP
                     outputTokens: 4000,
                     estimatedCost: '$0.04',
                   }}
-                />
+                >
+                  <AiContextMeterTrigger />
+                  <AiContextMeterContent>
+                    <AiContextMeterHeader />
+                    <AiContextMeterBreakdown />
+                    <AiContextMeterDetails />
+                  </AiContextMeterContent>
+                </AiContextMeter>
               </div>
 
               <div className="flex items-center gap-2.5 rounded-inner bg-glaze-periwinkle-50 px-3.5 py-2.5 text-[13px] font-medium text-glaze-periwinkle-900">
@@ -1061,7 +1102,7 @@ export function HomePageContent({ counts, featuredPages, featuredBlocks }: HomeP
                 variant="area"
                 tone="ink"
                 color="var(--glaze-periwinkle-300)"
-                height={42}
+                className="h-10.5"
                 label="输出速率"
               />
             </Tile>
@@ -1307,8 +1348,8 @@ export function HomePageContent({ counts, featuredPages, featuredBlocks }: HomeP
           <SegmentedControl
             value={galleryTab}
             onValueChange={setGalleryTab}
-            ariaLabel="页面或区块"
-            listClassName="bg-glaze-n0"
+            aria-label="页面或区块"
+            className="bg-glaze-n0"
             options={[
               { value: 'pages', label: '页面' },
               { value: 'blocks', label: '区块' },

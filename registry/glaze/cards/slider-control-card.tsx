@@ -36,7 +36,6 @@ export function SliderControlCard({
         value={val}
         onValueChange={(v) => setVal(typeof v === 'number' ? v : v[0])}
         hue={hue}
-        showValue={false}
       />
     </Tile>
   )

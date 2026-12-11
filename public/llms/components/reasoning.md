@@ -18,28 +18,25 @@ npx shadcn@latest add @glaze/reasoning
 
 ### Reasoning
 
+Extends: `Omit<React.ComponentProps<typeof BaseCollapsible.Root>, 'onOpenChange'>`
+
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
-| `isStreaming?` | `boolean` | `false` | Whether the model is actively streaming thoughts |
-| `duration?` | `number` | — | Elapsed thinking time in seconds |
-| `open?` | `boolean` | — | Controlled open state |
-| `defaultOpen?` | `boolean` | `false` | Initial open state |
+| `isStreaming?` | `boolean` | `false` | 模型正在输出思考内容 |
+| `duration?` | `number` | — | 思考用时（秒） |
 | `onOpenChange?` | `(open: boolean) => void` | — | — |
-| `autoCollapse?` | `boolean` | `false` | Automatically open while streaming and collapse when complete |
+| `autoCollapse?` | `boolean` | `false` | 开始输出时展开，结束后收起 |
 | `hue?` | `Hue` | `'lilac'` | — |
-| `className?` | `string` | — | — |
-| `children` | `React.ReactNode` | — | — |
 
 ### ReasoningTrigger
 
-| Prop | Type | Default | Description |
-| --- | --- | --- | --- |
-| `title?` | `React.ReactNode` | — | — |
-| `className?` | `string` | — | — |
+Extends: `React.ComponentProps<typeof BaseCollapsible.Trigger>`
+
+Inherits standard Base UI / HTML element props.
 
 ### ReasoningContent
 
-Extends: `React.HTMLAttributes<HTMLDivElement>`
+Extends: `React.ComponentProps<typeof BaseCollapsible.Panel>`
 
 Inherits standard Base UI / HTML element props.
 
@@ -74,6 +71,45 @@ import { Brain, CaretDown } from '@phosphor-icons/react'
 import { cn } from 'cn'
 import { HUE_PALETTES, type Hue } from '@/lib/tokens'
 
+export interface ReasoningProps
+  extends Omit<React.ComponentProps<typeof BaseCollapsible.Root>, 'onOpenChange'> {
+  /** 模型正在输出思考内容 */
+  isStreaming?: boolean
+  /** 思考用时（秒） */
+  duration?: number
+  onOpenChange?: (open: boolean) => void
+  /** 开始输出时展开，结束后收起 */
+  autoCollapse?: boolean
+  hue?: Hue
+}
+
+const REASONING_SURFACE: Record<Hue, string> = {
+  sky: 'bg-glaze-sky-50',
+  mint: 'bg-glaze-mint-50',
+  peach: 'bg-glaze-peach-50',
+  lilac: 'bg-glaze-lilac-50',
+  rose: 'bg-glaze-rose-50',
+  lemon: 'bg-glaze-lemon-50',
+  aqua: 'bg-glaze-aqua-50',
+  periwinkle: 'bg-glaze-periwinkle-50',
+  coral: 'bg-glaze-coral-50',
+}
+
+const REASONING_TEXT: Record<Hue, string> = {
+  sky: 'border-glaze-sky-300 text-glaze-sky-700',
+  mint: 'border-glaze-mint-300 text-glaze-mint-700',
+  peach: 'border-glaze-peach-300 text-glaze-peach-700',
+  lilac: 'border-glaze-lilac-300 text-glaze-lilac-700',
+  rose: 'border-glaze-rose-300 text-glaze-rose-700',
+  lemon: 'border-glaze-lemon-300 text-glaze-lemon-700',
+  aqua: 'border-glaze-aqua-300 text-glaze-aqua-700',
+  periwinkle: 'border-glaze-periwinkle-300 text-glaze-periwinkle-700',
+  coral: 'border-glaze-coral-300 text-glaze-coral-700',
+}
+
+const PANEL_MOTION =
+  'h-(--collapsible-panel-height) overflow-hidden transition-[height,opacity,margin] duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] data-ending-style:mt-0 data-ending-style:h-0 data-ending-style:opacity-0 data-starting-style:mt-0 data-starting-style:h-0 data-starting-style:opacity-0'
+
 interface ReasoningContextValue {
   isStreaming: boolean
   duration?: number
@@ -85,23 +121,6 @@ const ReasoningContext = React.createContext<ReasoningContextValue>({
   hue: 'lilac',
 })
 
-export interface ReasoningProps {
-  /** Whether the model is actively streaming thoughts */
-  isStreaming?: boolean
-  /** Elapsed thinking time in seconds */
-  duration?: number
-  /** Controlled open state */
-  open?: boolean
-  /** Initial open state */
-  defaultOpen?: boolean
-  onOpenChange?: (open: boolean) => void
-  /** Automatically open while streaming and collapse when complete */
-  autoCollapse?: boolean
-  hue?: Hue
-  className?: string
-  children: React.ReactNode
-}
-
 export function Reasoning({
   isStreaming = false,
   duration,
@@ -111,7 +130,7 @@ export function Reasoning({
   autoCollapse = false,
   hue = 'lilac',
   className,
-  children,
+  ...props
 }: ReasoningProps) {
   const [uncontrolledOpen, setUncontrolledOpen] = React.useState(defaultOpen || isStreaming)
   const isControlled = controlledOpen !== undefined
@@ -135,29 +154,28 @@ export function Reasoning({
     prevStreaming.current = isStreaming
   }, [isStreaming, autoCollapse, handleOpenChange])
 
-  const palette = HUE_PALETTES[hue]
+  const value = React.useMemo(() => ({ isStreaming, duration, hue }), [isStreaming, duration, hue])
 
   return (
-    <ReasoningContext.Provider value={{ isStreaming, duration, hue }}>
+    <ReasoningContext.Provider value={value}>
       <BaseCollapsible.Root
-        open={open}
-        onOpenChange={handleOpenChange}
+        data-slot="reasoning"
         data-streaming={isStreaming ? '' : undefined}
-        className={cn('w-full rounded-inner px-3.5 py-2.5', className)}
-        style={{ backgroundColor: palette[50] }}
-      >
-        {children}
-      </BaseCollapsible.Root>
+        open={open}
+        onOpenChange={(next) => handleOpenChange(next)}
+        className={cn('w-full rounded-inner px-3.5 py-2.5', REASONING_SURFACE[hue], className)}
+        {...props}
+      />
     </ReasoningContext.Provider>
   )
 }
 
-export interface ReasoningTriggerProps {
-  title?: React.ReactNode
-  className?: string
-}
-
-export function ReasoningTrigger({ title, className }: ReasoningTriggerProps) {
+/** 默认显示「思考中…」或用时；传 children 换成自己的文字。 */
+export function ReasoningTrigger({
+  className,
+  children,
+  ...props
+}: React.ComponentProps<typeof BaseCollapsible.Trigger>) {
   const { isStreaming, duration, hue } = React.useContext(ReasoningContext)
   const palette = HUE_PALETTES[hue]
 
@@ -169,10 +187,12 @@ export function ReasoningTrigger({ title, className }: ReasoningTriggerProps) {
 
   return (
     <BaseCollapsible.Trigger
+      data-slot="reasoning-trigger"
       className={cn(
         'group flex w-full cursor-pointer items-center justify-between gap-2 text-left outline-none',
         className,
       )}
+      {...props}
     >
       <div className="flex min-w-0 items-center gap-2">
         <span
@@ -185,13 +205,10 @@ export function ReasoningTrigger({ title, className }: ReasoningTriggerProps) {
           <Brain size={14} weight="duotone" />
         </span>
         <span
-          className={cn(
-            'truncate text-[13px] font-bold',
-            isStreaming ? 'animate-glaze-shimmer' : '',
-          )}
+          className={cn('truncate text-[13px] font-bold', isStreaming && 'animate-glaze-shimmer')}
           style={isStreaming ? undefined : { color: palette[900] }}
         >
-          {title ?? defaultLabel}
+          {children ?? defaultLabel}
         </span>
       </div>
       <CaretDown
@@ -204,31 +221,33 @@ export function ReasoningTrigger({ title, className }: ReasoningTriggerProps) {
   )
 }
 
-export interface ReasoningContentProps extends React.HTMLAttributes<HTMLDivElement> {}
-
-export function ReasoningContent({ className, children, ...props }: ReasoningContentProps) {
+export function ReasoningContent({
+  className,
+  children,
+  ...props
+}: React.ComponentProps<typeof BaseCollapsible.Panel>) {
   const { isStreaming, hue } = React.useContext(ReasoningContext)
   const palette = HUE_PALETTES[hue]
 
   return (
-    <BaseCollapsible.Panel className="h-(--collapsible-panel-height) overflow-hidden transition-[height,opacity] duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] data-ending-style:h-0 data-ending-style:opacity-0 data-starting-style:h-0 data-starting-style:opacity-0">
-      <div
-        className={cn(
-          'mt-2.5 border-l-2 pl-3 text-[12.5px] leading-relaxed whitespace-pre-line',
-          className,
-        )}
-        style={{ borderColor: palette[300], color: palette[700] }}
-        {...props}
-      >
-        {children}
-        {isStreaming && (
-          <span
-            aria-hidden="true"
-            className="animate-glaze-caret ml-1 inline-block h-3.5 w-1.5 rounded-full align-middle"
-            style={{ backgroundColor: palette[500] }}
-          />
-        )}
-      </div>
+    <BaseCollapsible.Panel
+      data-slot="reasoning-content"
+      className={cn(
+        PANEL_MOTION,
+        'mt-2.5 border-l-2 pl-3 text-[12.5px] leading-relaxed whitespace-pre-line',
+        REASONING_TEXT[hue],
+        className,
+      )}
+      {...props}
+    >
+      {children}
+      {isStreaming && (
+        <span
+          aria-hidden="true"
+          className="animate-glaze-caret ml-1 inline-block h-3.5 w-1.5 rounded-full align-middle"
+          style={{ backgroundColor: palette[500] }}
+        />
+      )}
     </BaseCollapsible.Panel>
   )
 }

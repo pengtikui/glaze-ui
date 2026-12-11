@@ -171,25 +171,22 @@ const pastelTile = (id: Hue, cn: string, code: string): TileTheme => ({
   divider: alpha(glazeVar(`${id}-900`), 15),
 })
 
-/** Deep tiles keep white ink in both themes; `<Tile>` scopes them with `.glaze-on-dark`. */
-const deepTile = (
-  id: DarkTone,
-  cn: string,
-  code: string,
-  soft: string,
-  accent: string,
-): TileTheme => ({
+/**
+ * Deep tiles keep white ink in both themes: `<Tile>` scopes them with `.glaze-on-dark`,
+ * which re-applies the light scales, so `n0` is white and `n900` is near-black inside.
+ */
+const deepTile = (id: DarkTone, cn: string, code: string, accent: string): TileTheme => ({
   id,
   cn,
   code,
   bg: glazeVar(id),
-  ink: '#FFFFFF',
-  onInk: '#1B1F27',
-  soft,
-  accent,
-  mutedBar: 'rgba(255,255,255,0.24)',
-  track: 'rgba(255,255,255,0.16)',
-  divider: 'rgba(255,255,255,0.16)',
+  ink: glazeVar('n0'),
+  onInk: glazeVar('n900'),
+  soft: glazeVar(`${id}-soft`),
+  accent: glazeVar(accent),
+  mutedBar: alpha(glazeVar('n0'), 24),
+  track: alpha(glazeVar('n0'), 16),
+  divider: alpha(glazeVar('n0'), 16),
   dark: true,
 })
 
@@ -216,10 +213,10 @@ export const TILE_THEMES: Record<TileTone, TileTheme> = {
   aqua: pastelTile('aqua', '湖水', 'Aqua'),
   periwinkle: pastelTile('periwinkle', '长春花', 'Periwinkle'),
   coral: pastelTile('coral', '珊瑚', 'Coral'),
-  'sky-dark': deepTile('sky-dark', '天蓝 · 深', 'Sky 900', '#C9DDEE', '#4A9BD8'),
-  'lilac-dark': deepTile('lilac-dark', '丁香 · 深', 'Lilac 900', '#E7CDEB', '#DDB4E2'),
-  'aqua-dark': deepTile('aqua-dark', '湖水 · 深', 'Aqua 900', '#BFE8E3', '#93DAD3'),
-  ink: deepTile('ink', '墨色', 'Ink', '#C5CAD3', '#B5BAF6'),
+  'sky-dark': deepTile('sky-dark', '天蓝 · 深', 'Sky 900', 'sky-500'),
+  'lilac-dark': deepTile('lilac-dark', '丁香 · 深', 'Lilac 900', 'lilac-300'),
+  'aqua-dark': deepTile('aqua-dark', '湖水 · 深', 'Aqua 900', 'aqua-300'),
+  ink: deepTile('ink', '墨色', 'Ink', 'periwinkle-300'),
 }
 
 /** Literal backgrounds of the 4 deep tiles per theme (mirrors `glaze.css`). */

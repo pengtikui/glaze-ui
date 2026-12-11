@@ -19,7 +19,7 @@ export function KpiStripCard({
           >
             <div className="flex items-center justify-between gap-2">
               <span className="text-[13px] font-medium text-glaze-n600">{m.label}</span>
-              <StatusPill status={m.status} label={m.delta} showDot={false} size="sm" />
+              <StatusPill status={m.status} showDot={false} size="sm">{m.delta}</StatusPill>
             </div>
             <div className="mt-2 font-glaze-display text-[36px] leading-none font-extrabold tracking-[-0.03em] text-glaze-n900">
               {m.value}

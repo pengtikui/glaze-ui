@@ -3,7 +3,7 @@ import { Check, Fire, GitCommit, Plus, Star } from '@phosphor-icons/react'
 import { Tile } from '@/components/ui/tile'
 import { PRESS_CLASS } from '@/lib/motion'
 import { SocialPlatformBadge } from '@/lib/social'
-import { HUE_PALETTES, TILE_THEMES, type Hue, type TileTone, glass } from '@/lib/tokens'
+import { alpha, HUE_PALETTES, TILE_THEMES, type Hue, type TileTone, glass } from '@/lib/tokens'
 
 export interface GithubLanguageStat {
   name: string
@@ -81,9 +81,9 @@ export function SocialGithubContribCard({
 
   const levelColors = theme.dark
     ? [
-        'rgba(255,255,255,0.08)',
-        'rgba(178,222,159,0.28)',
-        'rgba(178,222,159,0.52)',
+        alpha(theme.ink, 8),
+        alpha(HUE_PALETTES.mint[300], 28),
+        alpha(HUE_PALETTES.mint[300], 52),
         HUE_PALETTES.mint[300],
         HUE_PALETTES.mint[500],
       ]
@@ -96,7 +96,7 @@ export function SocialGithubContribCard({
       ]
 
   const chipBg = theme.dark
-    ? 'rgba(255,255,255,0.14)'
+    ? alpha(theme.ink, 14)
     : theme.id === 'white'
       ? 'var(--glaze-n25)'
       : glass(0.72)

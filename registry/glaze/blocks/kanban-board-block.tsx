@@ -12,11 +12,11 @@ import {
   Plus,
 } from '@phosphor-icons/react'
 import { cn } from 'cn'
-import { Avatar } from '@/components/ui/avatar'
+import { Avatar, AvatarFallback } from '@/components/ui/avatar'
 import { Button } from '@/components/ui/button'
 import { HueTag } from '@/components/ui/hue-tag'
-import { Input } from '@/components/ui/input'
-import { Select } from '@/components/ui/select'
+import { Input, InputGroup, InputGroupAddon, InputGroupInput } from '@/components/ui/input'
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select'
 import { Tile } from '@/components/ui/tile'
 import { useToast } from '@/components/ui/toast'
 import type { Hue } from '@/lib/tokens'
@@ -97,6 +97,13 @@ function findColumn(state: KanbanBoardState, taskId: string) {
 }
 
 /** `CollisionPriority.Low`: cards win over the column they sit in when both collide. */
+const PRIORITY_FILTER_OPTIONS = [
+  { value: 'all', label: '全部优先级' },
+  { value: 'high', label: '高优先级' },
+  { value: 'medium', label: '中优先级' },
+  { value: 'low', label: '低优先级' },
+]
+
 const COLUMN_COLLISION_PRIORITY = 1
 
 function TaskCard({
@@ -174,7 +181,7 @@ function TaskCard({
             </span>
           )}
         </div>
-        <Avatar fallback={task.assignee} hue={task.assigneeHue} size="xs" />
+        <Avatar hue={task.assigneeHue} size="xs"><AvatarFallback>{task.assignee}</AvatarFallback></Avatar>
       </div>
     </div>
   )
@@ -260,7 +267,7 @@ function BoardColumn({
         <Input
           autoFocus
           surface="white"
-          inputSize="sm"
+          size="sm"
           value={draft}
           placeholder="任务标题"
           onChange={(e) => setDraft(e.target.value)}
@@ -358,26 +365,34 @@ export function KanbanBoardBlock({
         </div>
         <div className="flex flex-wrap items-center gap-2">
           <div className="w-52">
-            <Input
-              inputSize="sm"
-              value={query}
-              onChange={(e) => setQuery(e.target.value)}
-              placeholder="搜索编号、标题或标签…"
-              leadingIcon={<MagnifyingGlass size={14} />}
-            />
+            <InputGroup size="sm">
+              <InputGroupAddon>
+                <MagnifyingGlass size={14} />
+              </InputGroupAddon>
+              <InputGroupInput
+                value={query}
+                onChange={(e) => setQuery(e.target.value)}
+                placeholder="搜索编号、标题或标签…"
+              />
+            </InputGroup>
           </div>
           <div className="w-32">
             <Select
-              size="sm"
+              items={PRIORITY_FILTER_OPTIONS}
               value={priority}
-              onValueChange={setPriority}
-              options={[
-                { value: 'all', label: '全部优先级' },
-                { value: 'high', label: '高优先级' },
-                { value: 'medium', label: '中优先级' },
-                { value: 'low', label: '低优先级' },
-              ]}
-            />
+              onValueChange={(v) => v && setPriority(v)}
+            >
+              <SelectTrigger size="sm">
+                <SelectValue placeholder="请选择" />
+              </SelectTrigger>
+              <SelectContent>
+                {PRIORITY_FILTER_OPTIONS.map((o) => (
+                  <SelectItem key={o.value} value={o.value}>
+                    {o.label}
+                  </SelectItem>
+                ))}
+              </SelectContent>
+            </Select>
           </div>
           <Button size="sm" variant="primary" onClick={() => addTask(columnOrder[0], '未命名任务')}>
             <Plus size={14} weight="bold" />

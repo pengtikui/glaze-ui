@@ -45,11 +45,7 @@ export function EventTimelineCard({
                   className="absolute left-1 top-3 bottom-0 w-0.5 bg-glaze-n150"
                 />
               )}
-              <StatusDot
-                color={dotColor}
-                size="md"
-                className="relative mt-1"
-              />
+              <StatusDot size="md" className="relative mt-1" style={{ color: dotColor }} />
               <span className="flex flex-col gap-0.5 min-w-0">
                 <span className="text-[13px] font-semibold leading-5 truncate">
                   {ev.text}

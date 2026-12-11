@@ -42,7 +42,10 @@ export function Example() {
         <ShieldCheck size={16} weight="duotone" />
       </ItemIcon>
 
-      <Button leadingIcon={<Plus size={16} weight="bold" />}>新建</Button>
+      <Button>
+        <Plus size={16} weight="bold" />
+        新建
+      </Button>
     </div>
   )
 }

@@ -2,11 +2,17 @@ import * as React from 'react'
 import { format } from 'date-fns'
 import { CalendarPlus, Clock, MapPin, Users } from '@phosphor-icons/react'
 import { CalendarBookingBlock } from '@/components/blocks/calendar-booking-block'
-import { Avatar } from '@/components/ui/avatar'
+import { Avatar, AvatarFallback } from '@/components/ui/avatar'
 import { Button } from '@/components/ui/button'
 import { Calendar } from '@/components/ui/calendar'
 import { Checkbox } from '@/components/ui/checkbox'
-import { Drawer } from '@/components/ui/drawer'
+import {
+  Drawer,
+  DrawerBody,
+  DrawerContent,
+  DrawerHeader,
+  DrawerTitle,
+} from '@/components/ui/drawer'
 import {
   Form,
   FormControl,
@@ -19,7 +25,7 @@ import {
 import { HueTag } from '@/components/ui/hue-tag'
 import { Input } from '@/components/ui/input'
 import { SegmentedControl } from '@/components/ui/segmented-control'
-import { Select } from '@/components/ui/select'
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select'
 import { StatusPill } from '@/components/ui/status-pill'
 import { Tile } from '@/components/ui/tile'
 import { useToast } from '@/components/ui/toast'
@@ -52,6 +58,17 @@ const WEEK_DAYS = [
   { idx: 2, label: '周三', date: '11/25' },
   { idx: 3, label: '周四', date: '11/26' },
   { idx: 4, label: '周五', date: '11/27' },
+]
+
+const DAY_OPTIONS = WEEK_DAYS.map((d) => ({
+  value: String(d.idx),
+  label: `${d.label} (${d.date})`,
+}))
+
+const CALENDAR_OPTIONS = [
+  { value: 'design', label: '产品与设计评审' },
+  { value: 'eng', label: '研发与架构同步' },
+  { value: 'customer', label: '客户演示与商务' },
 ]
 
 export function CalendarPlannerPage() {
@@ -152,13 +169,15 @@ export function CalendarPlannerPage() {
                     { key: 'customer', label: '客户演示与商务', hue: 'mint' as Hue },
                   ].map((item) => (
                     <div key={item.key} className="flex items-center justify-between gap-2">
-                      <Checkbox
-                        checked={enabledCals[item.key]}
-                        onCheckedChange={(v) =>
-                          setEnabledCals((prev) => ({ ...prev, [item.key]: v }))
-                        }
-                        label={item.label}
-                      />
+                      <label className="inline-flex cursor-pointer items-center gap-2.5 text-[14px] font-medium text-glaze-n900 select-none">
+                        <Checkbox
+                          checked={enabledCals[item.key]}
+                          onCheckedChange={(v) =>
+                            setEnabledCals((prev) => ({ ...prev, [item.key]: v }))
+                          }
+                        />
+                        {item.label}
+                      </label>
                       <span
                         className="h-2.5 w-2.5 rounded-full"
                         style={{ backgroundColor: HUE_PALETTES[item.hue][500] }}
@@ -169,11 +188,11 @@ export function CalendarPlannerPage() {
               </Tile>
 
               <Tile tone="sky-dark" className="min-h-0 justify-start gap-1.5 p-5">
-                <span className="text-[12px] text-white/70">选中日期</span>
-                <span className="font-glaze-display text-[22px] font-extrabold text-white">
+                <span className="text-[12px] text-glaze-n0/70">选中日期</span>
+                <span className="font-glaze-display text-[22px] font-extrabold text-glaze-n0">
                   {selectedDate ? format(selectedDate, 'MM 月 dd 日') : '本周'}
                 </span>
-                <span className="text-[12.5px] text-white/80">
+                <span className="text-[12.5px] text-glaze-n0/80">
                   本周 {visibleEvents.length} 场会议
                 </span>
               </Tile>
@@ -185,7 +204,7 @@ export function CalendarPlannerPage() {
                   <span className="font-glaze-display text-[18px] font-extrabold text-glaze-sky-900">
                     2026 年 11 月第 4 周
                   </span>
-                  <StatusPill status="normal" label={`${visibleEvents.length} 项日程`} size="sm" />
+                  <StatusPill status="normal" size="sm">{`${visibleEvents.length} 项日程`}</StatusPill>
                 </div>
 
                 <div className="grid flex-1 grid-cols-1 gap-3 md:grid-cols-5">
@@ -242,7 +261,7 @@ export function CalendarPlannerPage() {
                                 <div className="flex items-center justify-between pt-1">
                                   <div className="flex -space-x-1.5">
                                     {ev.attendees.map((a) => (
-                                      <Avatar key={a} fallback={a} hue={ev.hue} size="xs" />
+                                      <Avatar key={a} hue={ev.hue} size="xs"><AvatarFallback>{a}</AvatarFallback></Avatar>
                                     ))}
                                   </div>
                                   <HueTag hue={ev.hue} size="xs">
@@ -267,103 +286,123 @@ export function CalendarPlannerPage() {
       <Drawer
         open={drawerOpen}
         onOpenChange={setDrawerOpen}
-        side="right"
-        title="新建日程"
       >
-        <Form form={form} className="flex flex-col gap-4">
-          <form.Field
-            name="title"
-            validators={{
-              onChange: ({ value }) => (!value.trim() ? '请填写主题' : undefined),
-            }}
-          >
-            {(field) => (
-              <FormItem field={field}>
-                <FormLabel required>主题</FormLabel>
-                <FormControl>
-                  <Input
-                    value={field.state.value}
-                    onBlur={field.handleBlur}
-                    onChange={(e) => field.handleChange(e.target.value)}
-                    placeholder="如：周会"
-                  />
-                </FormControl>
-                <FormMessage />
-              </FormItem>
-            )}
-          </form.Field>
+        <DrawerContent>
+          <DrawerHeader>
+            <DrawerTitle>新建日程</DrawerTitle>
+          </DrawerHeader>
+          <DrawerBody>
+            <Form form={form} className="flex flex-col gap-4">
+              <form.Field
+                name="title"
+                validators={{
+                  onChange: ({ value }) => (!value.trim() ? '请填写主题' : undefined),
+                }}
+              >
+                {(field) => (
+                  <FormItem field={field}>
+                    <FormLabel required>主题</FormLabel>
+                    <FormControl>
+                      <Input
+                        value={field.state.value}
+                        onBlur={field.handleBlur}
+                        onChange={(e) => field.handleChange(e.target.value)}
+                        placeholder="如：周会"
+                      />
+                    </FormControl>
+                    <FormMessage />
+                  </FormItem>
+                )}
+              </form.Field>
 
-          <div className="grid grid-cols-2 gap-3">
-            <form.Field name="day">
-              {(field) => (
-                <FormItem field={field}>
-                  <FormLabel>日期</FormLabel>
-                  <FormControl>
+              <div className="grid grid-cols-2 gap-3">
+                <form.Field name="day">
+                  {(field) => (
+                    <FormItem field={field}>
+                      <FormLabel>日期</FormLabel>
+                      <Select
+                        items={DAY_OPTIONS}
+                        value={field.state.value}
+                        onValueChange={(v) => field.handleChange(v ?? '3')}
+                      >
+                        <FormControl>
+                          <SelectTrigger>
+                            <SelectValue placeholder="请选择" />
+                          </SelectTrigger>
+                        </FormControl>
+                        <SelectContent>
+                          {DAY_OPTIONS.map((o) => (
+                            <SelectItem key={o.value} value={o.value}>
+                              {o.label}
+                            </SelectItem>
+                          ))}
+                        </SelectContent>
+                      </Select>
+                    </FormItem>
+                  )}
+                </form.Field>
+
+                <form.Field name="time">
+                  {(field) => (
+                    <FormItem field={field}>
+                      <FormLabel>开始时间</FormLabel>
+                      <FormControl>
+                        <Input
+                          value={field.state.value}
+                          onChange={(e) => field.handleChange(e.target.value)}
+                        />
+                      </FormControl>
+                    </FormItem>
+                  )}
+                </form.Field>
+              </div>
+
+              <form.Field name="calendar">
+                {(field) => (
+                  <FormItem field={field}>
+                    <FormLabel>所属日历</FormLabel>
                     <Select
+                      items={CALENDAR_OPTIONS}
                       value={field.state.value}
-                      onValueChange={(v) => field.handleChange(v ?? '3')}
-                      options={WEEK_DAYS.map((d) => ({
-                        value: String(d.idx),
-                        label: `${d.label} (${d.date})`,
-                      }))}
-                    />
-                  </FormControl>
-                </FormItem>
-              )}
-            </form.Field>
+                      onValueChange={(v) => field.handleChange(v ?? 'design')}
+                    >
+                      <FormControl>
+                        <SelectTrigger>
+                          <SelectValue placeholder="请选择" />
+                        </SelectTrigger>
+                      </FormControl>
+                      <SelectContent>
+                        {CALENDAR_OPTIONS.map((o) => (
+                          <SelectItem key={o.value} value={o.value}>
+                            {o.label}
+                          </SelectItem>
+                        ))}
+                      </SelectContent>
+                    </Select>
+                  </FormItem>
+                )}
+              </form.Field>
 
-            <form.Field name="time">
-              {(field) => (
-                <FormItem field={field}>
-                  <FormLabel>开始时间</FormLabel>
-                  <FormControl>
-                    <Input
-                      value={field.state.value}
-                      onChange={(e) => field.handleChange(e.target.value)}
-                    />
-                  </FormControl>
-                </FormItem>
-              )}
-            </form.Field>
-          </div>
+              <form.Field name="location">
+                {(field) => (
+                  <FormItem field={field}>
+                    <FormLabel>地点</FormLabel>
+                    <FormControl>
+                      <Input
+                        value={field.state.value}
+                        onChange={(e) => field.handleChange(e.target.value)}
+                      />
+                    </FormControl>
+                  </FormItem>
+                )}
+              </form.Field>
 
-          <form.Field name="calendar">
-            {(field) => (
-              <FormItem field={field}>
-                <FormLabel>所属日历</FormLabel>
-                <FormControl>
-                  <Select
-                    value={field.state.value}
-                    onValueChange={(v) => field.handleChange(v ?? 'design')}
-                    options={[
-                      { value: 'design', label: '产品与设计评审' },
-                      { value: 'eng', label: '研发与架构同步' },
-                      { value: 'customer', label: '客户演示与商务' },
-                    ]}
-                  />
-                </FormControl>
-              </FormItem>
-            )}
-          </form.Field>
-
-          <form.Field name="location">
-            {(field) => (
-              <FormItem field={field}>
-                <FormLabel>地点</FormLabel>
-                <FormControl>
-                  <Input
-                    value={field.state.value}
-                    onChange={(e) => field.handleChange(e.target.value)}
-                  />
-                </FormControl>
-              </FormItem>
-            )}
-          </form.Field>
-
-          <FormSubmit variant="primary" className="mt-2 w-full">
-            保存
-          </FormSubmit>
-        </Form>
+              <FormSubmit variant="primary" className="mt-2 w-full">
+                保存
+              </FormSubmit>
+            </Form>
+          </DrawerBody>
+        </DrawerContent>
       </Drawer>
     </div>
   )

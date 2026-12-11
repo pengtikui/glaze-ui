@@ -8,9 +8,17 @@ import {
 } from '@/components/blocks/kanban-board-block'
 import { ScheduleAssignBlock } from '@/components/blocks/schedule-assign-block'
 import { SortableListBlock } from '@/components/blocks/sortable-list-block'
-import { Avatar } from '@/components/ui/avatar'
+import { Avatar, AvatarFallback } from '@/components/ui/avatar'
 import { Button } from '@/components/ui/button'
-import { Drawer } from '@/components/ui/drawer'
+import {
+  Drawer,
+  DrawerBody,
+  DrawerContent,
+  DrawerDescription,
+  DrawerFooter,
+  DrawerHeader,
+  DrawerTitle,
+} from '@/components/ui/drawer'
 import { HueTag } from '@/components/ui/hue-tag'
 import { Progress } from '@/components/ui/progress'
 import { SegmentedControl } from '@/components/ui/segmented-control'
@@ -107,18 +115,10 @@ export function ProjectKanbanPage() {
           <div className="flex flex-wrap items-center gap-3">
             <div className="flex items-center pl-2">
               {TEAM.map((member) => (
-                <Avatar
-                  key={member.initials}
-                  fallback={member.initials}
-                  hue={member.hue}
-                  size="sm"
-                  ringWidth={2}
-                  ringColor="var(--glaze-canvas)"
-                  className="-ml-2"
-                />
+                <Avatar key={member.initials} hue={member.hue} size="sm" className="-ml-2 ring-2 ring-glaze-canvas"><AvatarFallback>{member.initials}</AvatarFallback></Avatar>
               ))}
             </div>
-            <StatusPill status="info" label="Sprint 24 · 剩余 6 天" />
+            <StatusPill status="info">Sprint 24 · 剩余 6 天</StatusPill>
             <SegmentedControl
               size="sm"
               value={view}
@@ -133,7 +133,7 @@ export function ProjectKanbanPage() {
         </header>
 
         <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
-          <Tile tone="sky-dark" padding="compact" className="min-h-[132px] justify-between gap-3">
+          <Tile tone="sky-dark" className="p-5 min-h-[132px] justify-between gap-3">
             <span className="text-[13px] font-medium" style={{ color: FOCUS_THEME.soft }}>
               迭代完成度
             </span>
@@ -143,10 +143,10 @@ export function ProjectKanbanPage() {
                 {donePoints} / {totalPoints} 故事点
               </span>
             </div>
-            <Progress value={progress} height="md" trackColor={FOCUS_THEME.track} barColor={FOCUS_THEME.ink} />
+            <Progress value={progress} size="md" className="**:data-[slot=progress-indicator]:bg-(--tile-ink)" />
           </Tile>
           {stats.map((stat) => (
-            <Tile key={stat.label} tone="white" padding="compact" className="min-h-[132px] justify-between gap-3">
+            <Tile key={stat.label} tone="white" className="p-5 min-h-[132px] justify-between gap-3">
               <HueTag hue={stat.hue} size="sm" className="self-start">
                 {stat.label}
               </HueTag>
@@ -172,10 +172,75 @@ export function ProjectKanbanPage() {
       <Drawer
         open={Boolean(opened)}
         onOpenChange={(open) => !open && setOpened(null)}
-        title={opened?.task.title ?? ''}
-        description={opened ? `${opened.task.id} · ${openedColumn?.title ?? ''}` : undefined}
-        footer={
-          <div className="flex items-center justify-end gap-2">
+      >
+        <DrawerContent>
+          <DrawerHeader>
+            <DrawerTitle>{opened?.task.title ?? ''}</DrawerTitle>
+            {opened && (
+              <DrawerDescription>
+                {opened.task.id} · {openedColumn?.title}
+              </DrawerDescription>
+            )}
+          </DrawerHeader>
+          <DrawerBody>
+            {opened && (
+              <div className="flex flex-col gap-5">
+                <div className="flex flex-wrap items-center gap-2">
+                  <HueTag hue={opened.task.tagHue} size="sm">
+                    {opened.task.tag}
+                  </HueTag>
+                  {openedColumn && (
+                    <HueTag hue={openedColumn.hue} size="sm">
+                      {openedColumn.title}
+                    </HueTag>
+                  )}
+                </div>
+
+                <dl className="m-0 grid grid-cols-2 gap-3 text-[13px]">
+                  <div className="flex flex-col gap-1.5 rounded-inner bg-glaze-n25 p-3.5">
+                    <dt className="text-[12px] text-glaze-n600">负责人</dt>
+                    <dd className="m-0 flex items-center gap-2 font-bold">
+                      <Avatar hue={opened.task.assigneeHue} size="xs"><AvatarFallback>{opened.task.assignee}</AvatarFallback></Avatar>
+                      {opened.task.assignee}
+                    </dd>
+                  </div>
+                  <div className="flex flex-col gap-1.5 rounded-inner bg-glaze-n25 p-3.5">
+                    <dt className="text-[12px] text-glaze-n600">优先级</dt>
+                    <dd className="m-0 flex items-center gap-1.5 font-bold">
+                      <Flag size={14} weight="fill" className="text-glaze-coral-500" />
+                      {PRIORITY_LABEL[opened.task.priority]}
+                    </dd>
+                  </div>
+                  <div className="flex flex-col gap-1.5 rounded-inner bg-glaze-n25 p-3.5">
+                    <dt className="text-[12px] text-glaze-n600">截止日期</dt>
+                    <dd className="m-0 flex items-center gap-1.5 font-bold">
+                      <CalendarBlank size={14} />
+                      {opened.task.due}
+                    </dd>
+                  </div>
+                  <div className="flex flex-col gap-1.5 rounded-inner bg-glaze-n25 p-3.5">
+                    <dt className="text-[12px] text-glaze-n600">故事点 / 评论</dt>
+                    <dd className="m-0 flex items-center gap-1.5 font-bold">
+                      {opened.task.points} pt
+                      <ChatCircle size={14} className="ml-2" />
+                      {opened.task.comments}
+                    </dd>
+                  </div>
+                </dl>
+
+                <div className="flex flex-col gap-2">
+                  <span className="text-[12px] font-bold text-glaze-n600">评论</span>
+                  <Textarea
+                    rows={4}
+                    value={comment}
+                    onChange={(e) => setComment(e.target.value)}
+                    placeholder="写评论…"
+                  />
+                </div>
+              </div>
+            )}
+          </DrawerBody>
+          <DrawerFooter>
             <Button variant="secondary" size="sm" onClick={() => setOpened(null)}>
               关闭
             </Button>
@@ -190,65 +255,8 @@ export function ProjectKanbanPage() {
             >
               发布评论
             </Button>
-          </div>
-        }
-      >
-        {opened && (
-          <div className="flex flex-col gap-5">
-            <div className="flex flex-wrap items-center gap-2">
-              <HueTag hue={opened.task.tagHue} size="sm">
-                {opened.task.tag}
-              </HueTag>
-              {openedColumn && (
-                <HueTag hue={openedColumn.hue} size="sm">
-                  {openedColumn.title}
-                </HueTag>
-              )}
-            </div>
-
-            <dl className="m-0 grid grid-cols-2 gap-3 text-[13px]">
-              <div className="flex flex-col gap-1.5 rounded-inner bg-glaze-n25 p-3.5">
-                <dt className="text-[12px] text-glaze-n600">负责人</dt>
-                <dd className="m-0 flex items-center gap-2 font-bold">
-                  <Avatar fallback={opened.task.assignee} hue={opened.task.assigneeHue} size="xs" />
-                  {opened.task.assignee}
-                </dd>
-              </div>
-              <div className="flex flex-col gap-1.5 rounded-inner bg-glaze-n25 p-3.5">
-                <dt className="text-[12px] text-glaze-n600">优先级</dt>
-                <dd className="m-0 flex items-center gap-1.5 font-bold">
-                  <Flag size={14} weight="fill" className="text-glaze-coral-500" />
-                  {PRIORITY_LABEL[opened.task.priority]}
-                </dd>
-              </div>
-              <div className="flex flex-col gap-1.5 rounded-inner bg-glaze-n25 p-3.5">
-                <dt className="text-[12px] text-glaze-n600">截止日期</dt>
-                <dd className="m-0 flex items-center gap-1.5 font-bold">
-                  <CalendarBlank size={14} />
-                  {opened.task.due}
-                </dd>
-              </div>
-              <div className="flex flex-col gap-1.5 rounded-inner bg-glaze-n25 p-3.5">
-                <dt className="text-[12px] text-glaze-n600">故事点 / 评论</dt>
-                <dd className="m-0 flex items-center gap-1.5 font-bold">
-                  {opened.task.points} pt
-                  <ChatCircle size={14} className="ml-2" />
-                  {opened.task.comments}
-                </dd>
-              </div>
-            </dl>
-
-            <div className="flex flex-col gap-2">
-              <span className="text-[12px] font-bold text-glaze-n600">评论</span>
-              <Textarea
-                rows={4}
-                value={comment}
-                onChange={(e) => setComment(e.target.value)}
-                placeholder="写评论…"
-              />
-            </div>
-          </div>
-        )}
+          </DrawerFooter>
+        </DrawerContent>
       </Drawer>
     </div>
   )

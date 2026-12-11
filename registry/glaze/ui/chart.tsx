@@ -1,12 +1,16 @@
 import * as React from 'react'
 import {
+  Legend as RechartsLegend,
   ResponsiveContainer,
   Tooltip as RechartsTooltip,
+  usePlotArea,
+  type LegendPayload,
   type TooltipPayloadEntry,
 } from 'recharts'
 import { cn } from 'cn'
 import {
   DATAVIZ_PALETTES,
+  alpha,
   HUE_PALETTES,
   TILE_THEMES,
   type Hue,
@@ -14,6 +18,15 @@ import {
   type TileTone,
 } from '@/lib/tokens'
 import { useTileTheme } from '@/components/ui/tile'
+
+export interface ChartContainerProps extends Omit<React.ComponentProps<'div'>, 'children'> {
+  /** 各序列的名称、颜色和单位，键是 dataKey；颜色会写成 `--color-<key>` 变量 */
+  config?: ChartConfig
+  /** 配色跟随的卡片主题，默认继承外层 Tile */
+  tone?: TileTone
+  /** Recharts 图表，如 `<AreaChart>`、`<BarChart>` */
+  children: React.ReactNode
+}
 
 export interface ChartSeriesConfig {
   label?: React.ReactNode
@@ -49,13 +62,13 @@ export function getChartTheme(tile: TileTheme): ChartTheme {
     tile,
     isDark,
     gridColor: isDark
-      ? 'rgba(255,255,255,0.12)'
+      ? alpha(tile.ink, 12)
       : tile.id === 'white'
         ? 'var(--glaze-n150)'
         : tile.divider,
-    axisColor: isDark ? 'rgba(255,255,255,0.68)' : tile.soft,
-    cursorFill: isDark ? 'rgba(255,255,255,0.08)' : 'rgba(27,31,39,0.045)',
-    cursorStroke: isDark ? 'rgba(255,255,255,0.28)' : 'var(--glaze-n300)',
+    axisColor: isDark ? alpha(tile.ink, 68) : tile.soft,
+    cursorFill: isDark ? alpha(tile.ink, 8) : alpha('var(--glaze-n900)', 4.5),
+    cursorStroke: isDark ? alpha(tile.ink, 28) : 'var(--glaze-n300)',
   }
 }
 
@@ -80,6 +93,15 @@ export function resolveSeriesColor(
   return DATAVIZ_PALETTES.categorical[index % DATAVIZ_PALETTES.categorical.length]
 }
 
+/** 图例按给定的 key 顺序排列（Recharts 默认按名称排序），不在列表里的排在最后 */
+export function chartLegendOrder(keys: readonly string[]) {
+  return (item: LegendPayload) => {
+    let idx = keys.indexOf(String(item.dataKey ?? item.value))
+    if (idx === -1) idx = keys.indexOf(String(item.value))
+    return idx === -1 ? keys.length : idx
+  }
+}
+
 const ChartContext = React.createContext<ChartContextValue | null>(null)
 
 export function useChart(): ChartContextValue {
@@ -94,22 +116,32 @@ export function useChart(): ChartContextValue {
   return ctx
 }
 
-export interface ChartContainerProps
-  extends Omit<React.HTMLAttributes<HTMLDivElement>, 'children'> {
-  config?: ChartConfig
-  tone?: TileTone
-  height?: number | string
-  minHeight?: number
-  responsive?: boolean
-  children: React.ReactElement | React.ReactNode
+/**
+ * Recharts 会把 Tooltip / Legend 的全部 props 克隆进 content 元素。
+ * 只把 DOM 认识的属性透传到根元素，避免 `coordinate`、`chartWidth` 之类落到 div 上。
+ */
+function pickDomProps(props: Record<string, unknown>) {
+  const out: Record<string, unknown> = {}
+  for (const key of Object.keys(props)) {
+    if (
+      key === 'id' ||
+      key === 'style' ||
+      key === 'role' ||
+      key === 'title' ||
+      key === 'ref' ||
+      key.startsWith('data-') ||
+      key.startsWith('aria-') ||
+      (/^on[A-Z]/.test(key) && key !== 'onBBoxUpdate')
+    ) {
+      out[key] = props[key]
+    }
+  }
+  return out as React.ComponentProps<'div'>
 }
 
 export function ChartContainer({
   config = {},
   tone,
-  height,
-  minHeight,
-  responsive = true,
   className,
   style,
   children,
@@ -136,31 +168,34 @@ export function ChartContainer({
   return (
     <ChartContext.Provider value={contextValue}>
       <div
-        data-glaze-chart=""
+        data-slot="chart"
         className={cn(
-          'relative w-full min-w-0 select-none font-sans tabular-nums',
+          'relative aspect-video w-full min-w-0 select-none font-sans tabular-nums',
           '[&_.recharts-surface]:outline-none [&_.recharts-wrapper]:outline-none',
           // Recharts 3 renders tick labels in a sibling `.recharts-cartesian-axis-tick-labels` layer,
           // so target the `*-tick-value` text class directly instead of `.recharts-cartesian-axis-tick text`.
-          '[&_.recharts-cartesian-axis-tick-value]:text-[11px] [&_.recharts-cartesian-axis-tick-value]:font-medium',
-          '[&_.recharts-polar-angle-axis-tick-value]:text-[11px] [&_.recharts-polar-angle-axis-tick-value]:font-semibold',
+          '[&_.recharts-cartesian-axis-tick-value]:fill-(--chart-axis) [&_.recharts-cartesian-axis-tick-value]:text-[11px] [&_.recharts-cartesian-axis-tick-value]:font-medium',
+          '[&_.recharts-polar-angle-axis-tick-value]:fill-(--chart-axis) [&_.recharts-polar-angle-axis-tick-value]:text-[11px] [&_.recharts-polar-angle-axis-tick-value]:font-semibold',
+          // Recharts defaults (#ccc) for grid and cursor follow the tile theme.
+          "[&_.recharts-cartesian-grid_line[stroke='#ccc']]:stroke-(--chart-grid) [&_.recharts-polar-grid_[stroke='#ccc']]:stroke-(--chart-grid)",
+          "[&_.recharts-tooltip-cursor[stroke='#ccc']]:stroke-(--chart-cursor) [&_.recharts-rectangle.recharts-tooltip-cursor[fill='#ccc']]:fill-(--chart-cursor-fill)",
           className,
         )}
-        style={{
-          ...(height !== undefined ? { height } : {}),
-          ...(minHeight !== undefined ? { minHeight } : {}),
-          ...(cssVars as React.CSSProperties),
-          ...style,
-        }}
+        style={
+          {
+            '--chart-grid': theme.gridColor,
+            '--chart-axis': theme.axisColor,
+            '--chart-cursor': theme.cursorStroke,
+            '--chart-cursor-fill': theme.cursorFill,
+            ...cssVars,
+            ...style,
+          } as React.CSSProperties
+        }
         {...props}
       >
-        {responsive ? (
-          <ResponsiveContainer width="100%" height="100%" minWidth={0}>
-            {children as React.ReactElement}
-          </ResponsiveContainer>
-        ) : (
-          children
-        )}
+        <ResponsiveContainer width="100%" height="100%" minWidth={0}>
+          {children as React.ReactElement}
+        </ResponsiveContainer>
       </div>
     </ChartContext.Provider>
   )
@@ -168,33 +203,42 @@ export function ChartContainer({
 
 export type ChartTooltipProps = React.ComponentProps<typeof RechartsTooltip>
 
+/** Recharts Tooltip，默认内容是 ChartTooltipContent */
 export function ChartTooltip({
   isAnimationActive = false,
   wrapperStyle,
+  content = <ChartTooltipContent />,
   ...props
 }: ChartTooltipProps) {
   return (
     <RechartsTooltip
       isAnimationActive={isAnimationActive}
       wrapperStyle={{ outline: 'none', zIndex: 30, ...wrapperStyle }}
+      content={content}
       {...props}
     />
   )
 }
 
-export interface ChartTooltipContentProps {
+export interface ChartTooltipContentProps
+  extends Omit<React.ComponentProps<'div'>, 'children' | 'content'> {
   active?: boolean
   payload?: readonly TooltipPayloadEntry[]
-  label?: string | number
+  label?: React.ReactNode
+  /** 序列标记的样式 */
   indicator?: 'dot' | 'line' | 'dashed'
+  /** 浮层底色：白底或深色 */
   surface?: 'white' | 'ink'
+  /** 紧凑尺寸，用在迷你图上 */
   compact?: boolean
   hideLabel?: boolean
   hideIndicator?: boolean
+  /** config 没写单位时的默认单位 */
   unit?: string
+  /** 从数据项里取作 config 键的字段，默认用 dataKey */
+  nameKey?: string
   labelFormatter?: (label: React.ReactNode, payload?: readonly TooltipPayloadEntry[]) => React.ReactNode
   valueFormatter?: (value: number | string, name?: string, item?: unknown) => React.ReactNode
-  className?: string
 }
 
 export function ChartTooltipContent({
@@ -207,9 +251,11 @@ export function ChartTooltipContent({
   hideLabel = false,
   hideIndicator = false,
   unit,
+  nameKey,
   labelFormatter,
   valueFormatter,
   className,
+  ...props
 }: ChartTooltipContentProps) {
   const { config } = useChart()
 
@@ -222,21 +268,24 @@ export function ChartTooltipContent({
 
   return (
     <div
+      data-slot="chart-tooltip"
       className={cn(
         'pointer-events-none tabular-nums',
         compact ? 'min-w-26 rounded-item px-2.5 py-1.5 text-[11px]' : 'min-w-36 rounded-inner px-3.5 py-2.5 text-[12px]',
         isInk
-          ? 'glaze-on-dark border border-white/10 bg-glaze-ink text-white shadow-[0_8px_24px_rgba(27,31,39,0.22)]'
+          ? 'glaze-on-dark border border-glaze-n0/10 bg-glaze-ink text-glaze-n0 shadow-glaze-overlay'
           : 'glaze-elevated border border-glaze-n100 bg-glaze-n0 text-glaze-n900 shadow-glaze-overlay',
         className,
       )}
+      {...pickDomProps(props)}
     >
       {!hideLabel && formattedLabel !== undefined && formattedLabel !== null && formattedLabel !== '' && (
         <div
+          data-slot="chart-tooltip-label"
           className={cn(
             'font-semibold',
             compact ? 'mb-1 text-[11px]' : 'mb-1.5 text-[12px]',
-            isInk ? 'text-white/70' : 'text-glaze-n700',
+            isInk ? 'text-glaze-n0/70' : 'text-glaze-n700',
           )}
         >
           {formattedLabel}
@@ -244,9 +293,11 @@ export function ChartTooltipContent({
       )}
       <div className={cn('flex flex-col', compact ? 'gap-1' : 'gap-1.5')}>
         {payload.map((entry, idx) => {
-          const dataKey = String(entry.dataKey ?? entry.name ?? idx)
-          const cfg = config[dataKey] ?? config[String(entry.name ?? '')]
           const entryPayload = entry.payload as Record<string, unknown> | undefined
+          const dataKey = String(
+            (nameKey && entryPayload?.[nameKey]) ?? entry.dataKey ?? entry.name ?? idx,
+          )
+          const cfg = config[dataKey] ?? config[String(entry.name ?? '')]
           const swatchColor =
             (entry.color && entry.color !== 'none' ? entry.color : undefined) ??
             (typeof entryPayload?.fill === 'string' ? entryPayload.fill : undefined) ??
@@ -263,45 +314,49 @@ export function ChartTooltipContent({
               : typeof rawVal === 'number'
                 ? `${rawVal.toLocaleString('en-US')}${itemUnit ? ` ${itemUnit}` : ''}`
                 : `${rawVal ?? ''}${itemUnit ? ` ${itemUnit}` : ''}`
+          const Icon = cfg?.icon
 
           return (
-            <div key={`${dataKey}-${idx}`} className="flex items-center justify-between gap-3">
+            <div
+              key={`${dataKey}-${idx}`}
+              data-slot="chart-tooltip-item"
+              className="flex items-center justify-between gap-3"
+            >
               <div className="flex min-w-0 items-center gap-1.5">
-                {!hideIndicator && (
-                  <>
-                    {indicator === 'dot' && (
-                      <span
-                        className="h-2 w-2 shrink-0 rounded-full"
-                        style={{ backgroundColor: swatchColor }}
-                      />
-                    )}
-                    {indicator === 'line' && (
-                      <span
-                        className="h-3 w-1 shrink-0 rounded-full"
-                        style={{ backgroundColor: swatchColor }}
-                      />
-                    )}
-                    {indicator === 'dashed' && (
-                      <span
-                        className="h-0 w-3 shrink-0 border-t-2 border-dashed"
-                        style={{ borderColor: swatchColor }}
-                      />
-                    )}
-                  </>
+                {Icon ? (
+                  <Icon className="size-3 shrink-0" />
+                ) : (
+                  !hideIndicator && (
+                    <>
+                      {indicator === 'dot' && (
+                        <span
+                          className="h-2 w-2 shrink-0 rounded-full"
+                          style={{ backgroundColor: swatchColor }}
+                        />
+                      )}
+                      {indicator === 'line' && (
+                        <span
+                          className="h-3 w-1 shrink-0 rounded-full"
+                          style={{ backgroundColor: swatchColor }}
+                        />
+                      )}
+                      {indicator === 'dashed' && (
+                        <span
+                          className="h-0 w-3 shrink-0 border-t-2 border-dashed"
+                          style={{ borderColor: swatchColor }}
+                        />
+                      )}
+                    </>
+                  )
                 )}
-                <span
-                  className={cn(
-                    'truncate',
-                    isInk ? 'text-white/80' : 'text-glaze-n700',
-                  )}
-                >
+                <span className={cn('truncate', isInk ? 'text-glaze-n0/80' : 'text-glaze-n700')}>
                   {displayName}
                 </span>
               </div>
               <span
                 className={cn(
                   'shrink-0 font-glaze-display font-bold whitespace-nowrap',
-                  isInk ? 'text-white' : 'text-glaze-n900',
+                  isInk ? 'text-glaze-n0' : 'text-glaze-n900',
                 )}
               >
                 {formattedVal}
@@ -314,89 +369,173 @@ export function ChartTooltipContent({
   )
 }
 
-export interface ChartLegendItem {
-  key: string
-  label: React.ReactNode
-  color: string
-  dashed?: boolean
-}
+export type ChartLegendProps = React.ComponentProps<typeof RechartsLegend>
 
-export interface ChartLegendProps {
-  items: ChartLegendItem[]
-  hiddenKeys?: ReadonlySet<string>
-  onToggleKey?: (key: string) => void
-  align?: 'left' | 'center' | 'right'
-  tone?: TileTone
-  className?: string
-}
-
+/** Recharts Legend，默认内容是 ChartLegendContent，按 config 的顺序排列 */
 export function ChartLegend({
-  items,
-  hiddenKeys,
-  onToggleKey,
-  align = 'left',
-  tone,
-  className,
+  content = <ChartLegendContent />,
+  itemSorter,
+  ...props
 }: ChartLegendProps) {
-  const theme = useChartTheme(tone)
-  const interactive = Boolean(onToggleKey)
+  const { config } = useChart()
+  const configOrder = React.useMemo(() => chartLegendOrder(Object.keys(config)), [config])
+  return (
+    <RechartsLegend
+      content={content}
+      itemSorter={itemSorter === undefined ? configOrder : itemSorter}
+      {...props}
+    />
+  )
+}
+
+export interface ChartLegendContentProps
+  extends Omit<React.ComponentProps<'div'>, 'children' | 'content'> {
+  payload?: readonly LegendPayload[]
+  verticalAlign?: 'top' | 'middle' | 'bottom'
+  align?: 'left' | 'center' | 'right'
+  layout?: 'horizontal' | 'vertical'
+  /** 从数据项里取作 config 键的字段，默认用 dataKey */
+  nameKey?: string
+  hideIcon?: boolean
+  /** 点击图例项时回传它的 dataKey；传了图例项就是可切换的按钮 */
+  onToggleKey?: (key: string) => void
+}
+
+export function ChartLegendContent({
+  payload,
+  verticalAlign = 'bottom',
+  align = 'center',
+  layout = 'horizontal',
+  nameKey,
+  hideIcon = false,
+  onToggleKey,
+  className,
+  style,
+  ...props
+}: ChartLegendContentProps) {
+  const { config, theme } = useChart()
+
+  if (!payload?.length) return null
 
   return (
     <div
+      data-slot="chart-legend"
       className={cn(
         'flex flex-wrap items-center gap-x-4 gap-y-1.5 text-[12px]',
+        layout === 'vertical' && 'flex-col items-start',
+        verticalAlign === 'top' ? 'pb-2.5' : verticalAlign === 'bottom' && 'pt-3',
         align === 'center' && 'justify-center',
         align === 'right' && 'justify-end',
         className,
       )}
+      style={{ color: theme.axisColor, ...style }}
+      {...pickDomProps(props)}
     >
-      {items.map((item) => {
-        const isHidden = Boolean(hiddenKeys?.has(item.key))
-        const content = (
-          <>
-            {item.dashed ? (
-              <span
-                className="w-3.5 shrink-0 border-t-2 border-dashed"
-                style={{ borderColor: item.color }}
-              />
-            ) : (
-              <span
-                className="h-2.5 w-2.5 shrink-0 rounded-full"
-                style={{ backgroundColor: item.color }}
-              />
-            )}
-            <span className="font-medium whitespace-nowrap">{item.label}</span>
-          </>
-        )
+      {payload
+        .filter((item) => item.type !== 'none')
+        .map((item, idx) => {
+          const itemPayload = item.payload as Record<string, unknown> | undefined
+          const key = String(
+            (nameKey && itemPayload?.[nameKey]) ?? item.dataKey ?? item.value ?? idx,
+          )
+          const cfg = config[key] ?? config[String(item.value ?? '')]
+          const color = item.color ?? cfg?.color
+          const dashed = Boolean(itemPayload?.strokeDasharray)
+          const Icon = cfg?.icon
+          const isHidden = Boolean(item.inactive)
+          const content = (
+            <>
+              {Icon ? (
+                <Icon className="size-3 shrink-0" />
+              ) : (
+                !hideIcon &&
+                (dashed ? (
+                  <span
+                    className="w-3.5 shrink-0 border-t-2 border-dashed"
+                    style={{ borderColor: color }}
+                  />
+                ) : (
+                  <span
+                    className="h-2.5 w-2.5 shrink-0 rounded-full"
+                    style={{ backgroundColor: color }}
+                  />
+                ))
+              )}
+              <span className="font-medium whitespace-nowrap">{cfg?.label ?? item.value}</span>
+            </>
+          )
 
-        if (!interactive) {
+          if (!onToggleKey) {
+            return (
+              <span
+                key={`${key}-${idx}`}
+                data-slot="chart-legend-item"
+                className="inline-flex items-center gap-1.5"
+              >
+                {content}
+              </span>
+            )
+          }
+
           return (
-            <span
-              key={item.key}
-              className="inline-flex items-center gap-1.5"
-              style={{ color: theme.axisColor }}
+            <button
+              key={`${key}-${idx}`}
+              type="button"
+              data-slot="chart-legend-item"
+              onClick={() => onToggleKey(key)}
+              aria-pressed={!isHidden}
+              className={cn(
+                'inline-flex cursor-pointer items-center gap-1.5 rounded-full border-0 bg-transparent px-2 py-0.5 text-inherit transition-opacity glaze-focus',
+                isHidden ? 'opacity-40 line-through' : 'opacity-100 hover:opacity-80',
+              )}
             >
               {content}
-            </span>
+            </button>
           )
-        }
-
-        return (
-          <button
-            key={item.key}
-            type="button"
-            onClick={() => onToggleKey?.(item.key)}
-            aria-pressed={!isHidden}
-            className={cn(
-              'inline-flex cursor-pointer items-center gap-1.5 rounded-full border-0 bg-transparent px-2 py-0.5 transition-opacity glaze-focus',
-              isHidden ? 'opacity-40 line-through' : 'opacity-100 hover:opacity-80',
-            )}
-            style={{ color: theme.axisColor }}
-          >
-            {content}
-          </button>
-        )
-      })}
+        })}
     </div>
   )
+}
+
+export type ChartCenterProps = React.ComponentProps<'div'>
+
+/** 叠在饼图、环形图中心的内容，放在 Recharts 图表内部 */
+export function ChartCenter({ className, children, ...props }: ChartCenterProps) {
+  const area = usePlotArea()
+  if (!area) return null
+  return (
+    <foreignObject
+      x={area.x}
+      y={area.y}
+      width={area.width}
+      height={area.height}
+      overflow="visible"
+      pointerEvents="none"
+    >
+      <div
+        data-slot="chart-center"
+        className={cn(
+          'pointer-events-none flex h-full w-full flex-col items-center justify-center text-center',
+          className,
+        )}
+        {...props}
+      >
+        {children}
+      </div>
+    </foreignObject>
+  )
+}
+
+/** 记录被图例隐藏的序列 */
+export function useChartHiddenKeys() {
+  const [hiddenKeys, setHiddenKeys] = React.useState<ReadonlySet<string>>(() => new Set())
+  const toggleKey = React.useCallback((key: string) => {
+    setHiddenKeys((prev) => {
+      const next = new Set(prev)
+      if (next.has(key)) next.delete(key)
+      else next.add(key)
+      return next
+    })
+  }, [])
+  return [hiddenKeys, toggleKey] as const
 }

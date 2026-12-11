@@ -1,4 +1,4 @@
-import { Meter } from '@/components/ui/meter'
+import { Meter, MeterLabel, MeterValue } from '@/components/ui/meter'
 import { Tile } from '@/components/ui/tile'
 import type { TileTone } from '@/lib/tokens'
 
@@ -17,12 +17,10 @@ export function DiskPartitionsCard({
       <div className="flex flex-1 flex-col justify-between gap-3">
         {volumes.map((v) => (
           <div key={v.name} className="flex flex-col gap-1">
-            <Meter
-              label={v.name}
-              value={v.usedGb}
-              max={v.totalGb}
-              valueLabel={`${v.usedGb}/${v.totalGb} GB`}
-            />
+            <Meter value={v.usedGb} max={v.totalGb}>
+              <MeterLabel>{v.name}</MeterLabel>
+              <MeterValue>{`${v.usedGb}/${v.totalGb} GB`}</MeterValue>
+            </Meter>
             <span className="font-glaze-mono text-[11px] text-glaze-n500">{v.mount}</span>
           </div>
         ))}

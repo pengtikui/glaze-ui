@@ -43,7 +43,7 @@ export function IncidentLogCard({
                 影响：{inc.service} · {inc.time}
               </div>
             </div>
-            <StatusPill status={inc.status} label={inc.statusLabel} size="sm" />
+            <StatusPill status={inc.status} size="sm">{inc.statusLabel}</StatusPill>
           </div>
         ))}
       </div>

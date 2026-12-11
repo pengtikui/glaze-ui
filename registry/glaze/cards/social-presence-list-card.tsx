@@ -2,7 +2,7 @@ import { StatusDot } from '@/components/ui/status-dot'
 import { StatusPill } from '@/components/ui/status-pill'
 import { Tile } from '@/components/ui/tile'
 import { getSocialPlatform, SocialPlatformBadge, type SocialPlatformId } from '@/lib/social'
-import { TILE_THEMES, type Status, type TileTone, glass } from '@/lib/tokens'
+import { alpha, TILE_THEMES, type Status, type TileTone, glass } from '@/lib/tokens'
 
 export interface SocialPresenceItem {
   id: string
@@ -41,7 +41,7 @@ export function SocialPresenceListCard({
   const theme = TILE_THEMES[tone]
 
   const rowBg = theme.dark
-    ? 'rgba(255,255,255,0.09)'
+    ? alpha(theme.ink, 9)
     : theme.id === 'white'
       ? 'var(--glaze-n25)'
       : glass(0.66)
@@ -50,7 +50,7 @@ export function SocialPresenceListCard({
     <Tile size="t" tone={tone} className="justify-between gap-4">
       <div className="flex items-center justify-between gap-2">
         <span className="truncate font-glaze-display text-[17px] font-extrabold">{title}</span>
-        <StatusPill status={overallStatus} label={overallLabel} size="sm" />
+        <StatusPill status={overallStatus} size="sm">{overallLabel}</StatusPill>
       </div>
 
       <div className="flex flex-1 flex-col justify-between gap-2">

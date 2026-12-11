@@ -1,76 +1,223 @@
+import * as React from 'react'
 import { Progress as BaseProgress } from '@base-ui/react/progress'
 import { cn } from 'cn'
-import { HUE_PALETTES, type Hue } from '@/lib/tokens'
+import type { Hue } from '@/lib/tokens'
 
-export interface ProgressProps {
-  value: number | null
-  max?: number
-  hue?: Hue | 'ink'
-  variant?: 'linear' | 'ring'
-  height?: 'sm' | 'md' | 'lg'
-  size?: number
-  strokeWidth?: number
-  label?: string
-  showValue?: boolean
-  trackColor?: string
-  barColor?: string
-  className?: string
+export type ProgressHue = Hue | 'ink'
+export type ProgressSize = 'sm' | 'md' | 'lg'
+
+export interface ProgressProps extends React.ComponentProps<typeof BaseProgress.Root> {
+  /** 进度条颜色；不传时跟随所在卡片的主色 */
+  hue?: ProgressHue
+  /** 粗细：sm 6px、md 10px、lg 14px */
+  size?: ProgressSize
 }
 
-export function Progress({
+const INDICATOR_CLASSES: Record<ProgressHue, string> = {
+  ink: 'bg-glaze-inverse',
+  sky: 'bg-glaze-sky-500',
+  mint: 'bg-glaze-mint-500',
+  peach: 'bg-glaze-peach-500',
+  lilac: 'bg-glaze-lilac-500',
+  rose: 'bg-glaze-rose-500',
+  lemon: 'bg-glaze-lemon-500',
+  aqua: 'bg-glaze-aqua-500',
+  periwinkle: 'bg-glaze-periwinkle-500',
+  coral: 'bg-glaze-coral-500',
+}
+
+const STROKE_CLASSES: Record<ProgressHue, string> = {
+  ink: 'stroke-glaze-inverse',
+  sky: 'stroke-glaze-sky-500',
+  mint: 'stroke-glaze-mint-500',
+  peach: 'stroke-glaze-peach-500',
+  lilac: 'stroke-glaze-lilac-500',
+  rose: 'stroke-glaze-rose-500',
+  lemon: 'stroke-glaze-lemon-500',
+  aqua: 'stroke-glaze-aqua-500',
+  periwinkle: 'stroke-glaze-periwinkle-500',
+  coral: 'stroke-glaze-coral-500',
+}
+
+const TRACK_SIZES: Record<ProgressSize, string> = {
+  sm: 'h-1.5',
+  md: 'h-2.5',
+  lg: 'h-3.5',
+}
+
+/** 默认颜色跟随外层 <Tile>：轨道 `--tile-track`，进度 `--tile-accent`；不在卡片里时用中性轨道和长春花色。 */
+const TILE_TRACK = 'bg-[color:var(--tile-track,var(--glaze-track))]'
+const TILE_ACCENT = 'bg-[color:var(--tile-accent,var(--glaze-periwinkle-500))]'
+
+const ProgressContext = React.createContext<{ hue?: ProgressHue; size: ProgressSize }>({
+  size: 'md',
+})
+
+/**
+ * 线形进度条。`ProgressLabel`、`ProgressValue` 作为 children 放在进度条上方；
+ * 改轨道或进度颜色可以在 `className` 里写 `*:data-[slot=progress-track]:bg-…`、`**:data-[slot=progress-indicator]:bg-…`。
+ */
+export function Progress({ hue, size = 'md', className, children, ...props }: ProgressProps) {
+  return (
+    <ProgressContext.Provider value={{ hue, size }}>
+      <BaseProgress.Root
+        data-slot="progress"
+        className={cn('flex w-full flex-wrap items-center gap-x-3 gap-y-1.5', className)}
+        {...props}
+      >
+        {children}
+        <ProgressTrack>
+          <ProgressIndicator />
+        </ProgressTrack>
+      </BaseProgress.Root>
+    </ProgressContext.Provider>
+  )
+}
+
+export function ProgressTrack({
+  className,
+  ...props
+}: React.ComponentProps<typeof BaseProgress.Track>) {
+  const { size } = React.useContext(ProgressContext)
+  return (
+    <BaseProgress.Track
+      data-slot="progress-track"
+      className={cn('w-full overflow-hidden rounded-full', TRACK_SIZES[size], TILE_TRACK, className)}
+      {...props}
+    />
+  )
+}
+
+export function ProgressIndicator({
+  className,
+  ...props
+}: React.ComponentProps<typeof BaseProgress.Indicator>) {
+  const { hue } = React.useContext(ProgressContext)
+  return (
+    <BaseProgress.Indicator
+      data-slot="progress-indicator"
+      className={cn(
+        'h-full rounded-full transition-[width] duration-200 ease-[cubic-bezier(0.22,1,0.36,1)]',
+        hue ? INDICATOR_CLASSES[hue] : TILE_ACCENT,
+        className,
+      )}
+      {...props}
+    />
+  )
+}
+
+export function ProgressLabel({
+  className,
+  ...props
+}: React.ComponentProps<typeof BaseProgress.Label>) {
+  return (
+    <BaseProgress.Label
+      data-slot="progress-label"
+      className={cn('text-[13px] font-semibold text-glaze-n900', className)}
+      {...props}
+    />
+  )
+}
+
+export interface ProgressValueProps
+  extends Omit<React.ComponentProps<typeof BaseProgress.Value>, 'children'> {
+  /** 显示的文字；不传时显示百分比，进度不确定时显示「进行中」 */
+  children?: React.ReactNode | ((formattedValue: string | null, value: number | null) => React.ReactNode)
+}
+
+export function ProgressValue({ className, children, ...props }: ProgressValueProps) {
+  return (
+    <BaseProgress.Value
+      data-slot="progress-value"
+      className={cn(
+        'ms-auto font-glaze-display text-[13px] font-bold text-glaze-n900 tabular-nums',
+        className,
+      )}
+      {...props}
+    >
+      {typeof children === 'function'
+        ? children
+        : children !== undefined
+          ? () => children
+          : (formatted) => (formatted === 'indeterminate' ? '进行中' : formatted)}
+    </BaseProgress.Value>
+  )
+}
+
+export interface ProgressRingProps
+  extends Omit<React.ComponentProps<typeof BaseProgress.Root>, 'children' | 'style'> {
+  style?: React.CSSProperties
+  /** 圆环颜色；不传时跟随所在卡片的主色 */
+  hue?: ProgressHue
+  /** 直径（px） */
+  size?: number
+  /** 圆环粗细（px） */
+  strokeWidth?: number
+  /** 在圆心显示百分比 */
+  showValue?: boolean
+  /** 圆心内容，传了就不显示百分比 */
+  children?: React.ReactNode
+}
+
+/** 环形进度。 */
+export function ProgressRing({
   value,
   max = 100,
-  hue = 'periwinkle',
-  variant = 'linear',
-  height = 'md',
+  hue,
   size = 64,
   strokeWidth = 7,
-  label,
   showValue = false,
-  trackColor,
-  barColor,
   className,
-}: ProgressProps) {
-  const accent =
-    barColor ?? (hue === 'ink' ? 'var(--glaze-inverse)' : HUE_PALETTES[hue][500])
+  style,
+  children,
+  ...props
+}: ProgressRingProps) {
   const pct = value === null ? 0 : Math.min(100, Math.max(0, (value / max) * 100))
+  const r = (size - strokeWidth) / 2
+  const circ = 2 * Math.PI * r
+  const offset = circ - (pct / 100) * circ
 
-  if (variant === 'ring') {
-    const r = (size - strokeWidth) / 2
-    const circ = 2 * Math.PI * r
-    const offset = circ - (pct / 100) * circ
-
-    return (
-      <BaseProgress.Root
-        value={value}
-        max={max}
-        className={cn('relative inline-flex items-center justify-center', className)}
-        style={{ width: size, height: size }}
-      >
-        <svg width={size} height={size} className="-rotate-90">
-          <circle
-            cx={size / 2}
-            cy={size / 2}
-            r={r}
-            fill="none"
-            stroke={trackColor ?? 'rgba(27,31,39,0.1)'}
-            strokeWidth={strokeWidth}
-          />
-          <circle
-            cx={size / 2}
-            cy={size / 2}
-            r={r}
-            fill="none"
-            stroke={accent}
-            strokeWidth={strokeWidth}
-            strokeLinecap="round"
-            strokeDasharray={circ}
-            strokeDashoffset={offset}
-            className="transition-[stroke-dashoffset] duration-200 ease-[cubic-bezier(0.22,1,0.36,1)]"
-          />
-        </svg>
-        {showValue && (
+  return (
+    <BaseProgress.Root
+      data-slot="progress-ring"
+      value={value}
+      max={max}
+      className={cn('relative inline-flex size-(--progress-ring-size) items-center justify-center', className)}
+      style={{ '--progress-ring-size': `${size}px`, ...style } as React.CSSProperties}
+      {...props}
+    >
+      <svg width={size} height={size} className="size-full -rotate-90" viewBox={`0 0 ${size} ${size}`}>
+        <circle
+          data-slot="progress-ring-track"
+          cx={size / 2}
+          cy={size / 2}
+          r={r}
+          fill="none"
+          strokeWidth={strokeWidth}
+          className="stroke-[color:var(--tile-track,var(--glaze-track))]"
+        />
+        <circle
+          data-slot="progress-ring-indicator"
+          cx={size / 2}
+          cy={size / 2}
+          r={r}
+          fill="none"
+          strokeWidth={strokeWidth}
+          strokeLinecap="round"
+          strokeDasharray={circ}
+          strokeDashoffset={offset}
+          className={cn(
+            'transition-[stroke-dashoffset] duration-200 ease-[cubic-bezier(0.22,1,0.36,1)]',
+            hue ? STROKE_CLASSES[hue] : 'stroke-[color:var(--tile-accent,var(--glaze-periwinkle-500))]',
+          )}
+        />
+      </svg>
+      {children !== undefined ? (
+        <span className="absolute inset-0 flex items-center justify-center">{children}</span>
+      ) : (
+        showValue && (
           <BaseProgress.Value
+            data-slot="progress-value"
             className={cn(
               'absolute font-glaze-display font-extrabold tabular-nums',
               size >= 84 ? 'text-[16px]' : 'text-[13px]',
@@ -78,80 +225,48 @@ export function Progress({
           >
             {() => `${Math.round(pct)}%`}
           </BaseProgress.Value>
-        )}
-      </BaseProgress.Root>
-    )
-  }
-
-  return (
-    <BaseProgress.Root
-      value={value}
-      max={max}
-      className={cn('flex w-full flex-col gap-1.5', className)}
-    >
-      {(label || showValue) && (
-        <div className="flex items-center justify-between text-[13px]">
-          {label ? (
-            <BaseProgress.Label className="font-semibold text-glaze-n900">
-              {label}
-            </BaseProgress.Label>
-          ) : (
-            <span />
-          )}
-          {showValue && (
-            <BaseProgress.Value className="font-glaze-display font-bold text-glaze-n900 tabular-nums">
-              {() => (value === null ? '进行中' : `${Math.round(pct)}%`)}
-            </BaseProgress.Value>
-          )}
-        </div>
+        )
       )}
-      <BaseProgress.Track
-        className={cn(
-          'w-full overflow-hidden rounded-full',
-          height === 'sm' && 'h-1.5',
-          height === 'md' && 'h-2.5',
-          height === 'lg' && 'h-3.5',
-        )}
-        style={{ backgroundColor: trackColor ?? 'var(--glaze-track)' }}
-      >
-        <BaseProgress.Indicator
-          className="h-full rounded-full transition-[width] duration-200 ease-[cubic-bezier(0.22,1,0.36,1)]"
-          style={{ backgroundColor: accent }}
-        />
-      </BaseProgress.Track>
     </BaseProgress.Root>
   )
 }
 
+export interface SegmentedProgressSegment {
+  value: number
+  /** 这一段的颜色，CSS 颜色值 */
+  color: string
+  label?: string
+}
+
+export interface SegmentedProgressProps extends React.ComponentProps<'div'> {
+  segments: SegmentedProgressSegment[]
+  /** 粗细：sm 6px、md 10px、lg 14px */
+  size?: ProgressSize
+}
+
+/** 多段进度条，各段按 value 占比分配宽度。 */
 export function SegmentedProgress({
   segments,
-  height = 10,
-  gap = 4,
+  size = 'md',
   className,
-}: {
-  segments: { value?: number; percent?: number; color: string; label?: string }[]
-  height?: number | 'sm' | 'md' | 'lg'
-  gap?: number
-  className?: string
-}) {
-  const total = segments.reduce((sum, s) => sum + (s.percent ?? s.value ?? 0), 0) || 100
-  const px = height === 'sm' ? 6 : height === 'md' ? 10 : height === 'lg' ? 14 : height
+  ...props
+}: SegmentedProgressProps) {
+  const total = segments.reduce((sum, s) => sum + s.value, 0) || 100
   return (
     <div
-      className={cn('flex w-full overflow-hidden rounded-full', className)}
-      style={{ height: px, gap }}
+      data-slot="segmented-progress"
+      className={cn('flex w-full gap-1 overflow-hidden rounded-full', TRACK_SIZES[size], className)}
+      {...props}
     >
-      {segments.map((seg, i) => {
-        const w = ((seg.percent ?? seg.value ?? 0) / total) * 100
-        return (
-          <div
-            key={i}
-            title={seg.label}
-            className="h-full rounded-full transition-[width] duration-200 ease-[cubic-bezier(0.22,1,0.36,1)]"
-            style={{ width: `${w}%`, backgroundColor: seg.color }}
-          />
-        )
-      })}
+      {segments.map((seg, i) => (
+        <div
+          key={i}
+          data-slot="segmented-progress-segment"
+          title={seg.label}
+          className="h-full rounded-full transition-[width] duration-200 ease-[cubic-bezier(0.22,1,0.36,1)]"
+          style={{ width: `${(seg.value / total) * 100}%`, backgroundColor: seg.color }}
+        />
+      ))}
     </div>
   )
 }

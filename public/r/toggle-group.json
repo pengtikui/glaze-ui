@@ -9,7 +9,8 @@
     "cn"
   ],
   "registryDependencies": [
-    "@glaze/style"
+    "@glaze/style",
+    "@glaze/toggle"
   ],
   "categories": [
     "inputs"
@@ -18,7 +19,7 @@
     {
       "path": "registry/glaze/ui/toggle-group.tsx",
       "type": "registry:ui",
-      "content": "import * as React from 'react'\nimport { ToggleGroup as BaseToggleGroup } from '@base-ui/react/toggle-group'\nimport { cn } from 'cn'\n\nexport function ToggleGroup({\n  className,\n  ...props\n}: React.ComponentPropsWithoutRef<typeof BaseToggleGroup>) {\n  return (\n    <BaseToggleGroup\n      className={cn(\n        'inline-flex items-center gap-1 rounded-full bg-glaze-n50 p-1',\n        className,\n      )}\n      {...props}\n    />\n  )\n}\n"
+      "content": "import * as React from 'react'\nimport { ToggleGroup as BaseToggleGroup } from '@base-ui/react/toggle-group'\nimport { cn } from 'cn'\nimport { Toggle, type ToggleProps } from '@/components/ui/toggle'\n\nexport interface ToggleGroupProps extends React.ComponentProps<typeof BaseToggleGroup> {\n  /** 组内按钮的默认尺寸 */\n  size?: 'sm' | 'md'\n}\n\nconst ToggleGroupSizeContext = React.createContext<'sm' | 'md' | undefined>(undefined)\n\nexport function ToggleGroup({ size, className, ...props }: ToggleGroupProps) {\n  return (\n    <ToggleGroupSizeContext.Provider value={size}>\n      <BaseToggleGroup\n        data-slot=\"toggle-group\"\n        data-size={size}\n        className={cn('inline-flex items-center gap-1 rounded-full bg-glaze-n50 p-1', className)}\n        {...props}\n      />\n    </ToggleGroupSizeContext.Provider>\n  )\n}\n\n/** 组内的一个按钮，`size` 默认取 ToggleGroup 的设置。 */\nexport function ToggleGroupItem({ size, ...props }: ToggleProps) {\n  const groupSize = React.useContext(ToggleGroupSizeContext)\n  return <Toggle data-slot=\"toggle-group-item\" size={size ?? groupSize} {...props} />\n}\n"
     }
   ]
 }

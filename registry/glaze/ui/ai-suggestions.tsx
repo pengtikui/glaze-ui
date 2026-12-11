@@ -4,18 +4,28 @@ import { cn } from 'cn'
 import { HUE_PALETTES, SEMANTIC_TOKENS, type Hue } from '@/lib/tokens'
 import { PRESS_CLASS } from '@/lib/motion'
 
-export interface AiSuggestionsProps extends React.HTMLAttributes<HTMLDivElement> {
-  /** Wrap chips across lines or scroll horizontally */
+export interface AiSuggestionsProps extends React.ComponentProps<'div'> {
+  /** 换行排列，或单行横向滚动 */
   layout?: 'wrap' | 'scroll'
 }
 
-export function AiSuggestions({
-  layout = 'wrap',
-  className,
-  ...props
-}: AiSuggestionsProps) {
+const TINTED: Record<Hue, string> = {
+  sky: 'bg-glaze-sky-100 text-glaze-sky-700',
+  mint: 'bg-glaze-mint-100 text-glaze-mint-700',
+  peach: 'bg-glaze-peach-100 text-glaze-peach-700',
+  lilac: 'bg-glaze-lilac-100 text-glaze-lilac-700',
+  rose: 'bg-glaze-rose-100 text-glaze-rose-700',
+  lemon: 'bg-glaze-lemon-100 text-glaze-lemon-700',
+  aqua: 'bg-glaze-aqua-100 text-glaze-aqua-700',
+  periwinkle: 'bg-glaze-periwinkle-100 text-glaze-periwinkle-700',
+  coral: 'bg-glaze-coral-100 text-glaze-coral-700',
+}
+
+export function AiSuggestions({ layout = 'wrap', className, ...props }: AiSuggestionsProps) {
   return (
     <div
+      data-slot="ai-suggestions"
+      data-layout={layout}
       className={cn(
         'flex items-center gap-2',
         layout === 'wrap' ? 'flex-wrap' : 'flex-nowrap overflow-x-auto pb-1',
@@ -26,19 +36,19 @@ export function AiSuggestions({
   )
 }
 
-export interface AiSuggestionProps
-  extends Omit<React.ButtonHTMLAttributes<HTMLButtonElement>, 'onClick' | 'onSelect'> {
+export interface AiSuggestionProps extends Omit<React.ComponentProps<'button'>, 'onSelect'> {
   suggestion: string
+  /** 点击时收到 suggestion 文本 */
   onSelect?: (suggestion: string) => void
   icon?: React.ReactNode
   hue?: Hue
-  /** Soft neutral or tinted pastel chip */
   variant?: 'neutral' | 'tinted'
 }
 
 export function AiSuggestion({
   suggestion,
   onSelect,
+  onClick,
   icon,
   hue = 'periwinkle',
   variant = 'neutral',
@@ -49,21 +59,20 @@ export function AiSuggestion({
   const palette = HUE_PALETTES[hue]
   return (
     <button
+      data-slot="ai-suggestion"
+      data-variant={variant}
       type="button"
-      onClick={() => onSelect?.(suggestion)}
+      onClick={(e) => {
+        onClick?.(e)
+        onSelect?.(suggestion)
+      }}
       className={cn(
         'inline-flex h-9 shrink-0 cursor-pointer items-center gap-1.5 rounded-full px-3.5 text-[12.5px] font-semibold outline-none',
         PRESS_CLASS,
-        variant === 'neutral' &&
-          'bg-glaze-n25 text-glaze-n900 hover:bg-glaze-n100',
-        variant === 'tinted' && 'hover:brightness-[0.96]',
+        variant === 'neutral' && 'bg-glaze-n25 text-glaze-n900 hover:bg-glaze-n100',
+        variant === 'tinted' && cn('hover:brightness-[0.96]', TINTED[hue]),
         className,
       )}
-      style={
-        variant === 'tinted'
-          ? { backgroundColor: palette[100], color: palette[700] }
-          : undefined
-      }
       {...props}
     >
       <span
@@ -84,9 +93,9 @@ export interface AiQueueTask {
   status: 'pending' | 'running' | 'completed'
 }
 
-export interface AiQueueProps extends React.HTMLAttributes<HTMLDivElement> {
+export interface AiQueueProps extends Omit<React.ComponentProps<'div'>, 'title' | 'children'> {
   items: AiQueueTask[]
-  title?: string
+  title?: React.ReactNode
   showCompleted?: boolean
 }
 
@@ -102,6 +111,7 @@ export function AiQueue({
 
   return (
     <div
+      data-slot="ai-queue"
       className={cn('flex w-full flex-col gap-3 rounded-inner bg-glaze-n25 p-3.5', className)}
       {...props}
     >
@@ -122,6 +132,8 @@ export function AiQueue({
           {remaining.map((item) => (
             <div
               key={item.id}
+              data-slot="ai-queue-item"
+              data-status={item.status}
               className={cn(
                 'flex items-center justify-between gap-2 rounded-icon px-2.5 py-1.5 text-[12.5px]',
                 item.status === 'running' ? 'bg-glaze-n0 font-semibold text-glaze-periwinkle-900' : 'text-glaze-n900',
@@ -157,6 +169,8 @@ export function AiQueue({
           {completed.map((item) => (
             <div
               key={item.id}
+              data-slot="ai-queue-item"
+              data-status={item.status}
               className="flex items-center justify-between gap-2 rounded-icon px-2.5 py-1 text-[12px] text-glaze-n600"
             >
               <div className="flex min-w-0 items-center gap-2">

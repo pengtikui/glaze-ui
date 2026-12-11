@@ -10,29 +10,80 @@ npx shadcn@latest add @glaze/dialog
 
 - **Registry JSON**: `/r/dialog.json`
 - **Import Path**: `@/components/ui/dialog`
-- **Exports**: `DialogClose`, `Dialog`
+- **Exports**: `Dialog`, `DialogTrigger`, `DialogClose`, `DialogPortal`, `DialogOverlay`, `DialogContent`, `DialogHeader`, `DialogTitle`, `DialogDescription`, `DialogBody`, `DialogFooter`
 - **Base UI Primitive**: `@base-ui/react/dialog` ([Base UI Docs](https://base-ui.com/react/components/dialog))
 - **NPM Dependencies**: `@base-ui/react`, `@phosphor-icons/react`, `cn`
 - **Registry Dependencies**: `@glaze/motion`, `@glaze/style`
 
 ## API Reference
 
-### DialogClose
+### Dialog
+
+Extends: `React.ComponentProps<typeof BaseDialog.Root>`
 
 Inherits standard Base UI / HTML element props.
 
-### Dialog
+### DialogTrigger
+
+Extends: `React.ComponentProps<typeof BaseDialog.Trigger>`
+
+Inherits standard Base UI / HTML element props.
+
+### DialogClose
+
+Extends: `React.ComponentProps<typeof BaseDialog.Close>`
+
+Inherits standard Base UI / HTML element props.
+
+### DialogPortal
+
+Extends: `React.ComponentProps<typeof BaseDialog.Portal>`
+
+Inherits standard Base UI / HTML element props.
+
+### DialogOverlay
+
+Extends: `React.ComponentProps<typeof BaseDialog.Backdrop>`
+
+Inherits standard Base UI / HTML element props.
+
+### DialogContent
+
+Extends: `React.ComponentProps<typeof BaseDialog.Popup>`
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
-| `open?` | `boolean` | — | — |
-| `onOpenChange?` | `(open: boolean) => void` | — | — |
-| `trigger?` | `React.ReactElement` | — | — |
-| `title` | `React.ReactNode` | — | — |
-| `description?` | `React.ReactNode` | — | — |
-| `children?` | `React.ReactNode` | — | — |
-| `footer?` | `React.ReactNode` | — | — |
-| `maxWidth?` | `string` | `'480px'` | — |
+| `showCloseButton?` | `boolean` | `true` | 右上角的关闭按钮 |
+
+### DialogHeader
+
+Extends: `React.ComponentProps<'div'>`
+
+Inherits standard Base UI / HTML element props.
+
+### DialogTitle
+
+Extends: `React.ComponentProps<typeof BaseDialog.Title>`
+
+Inherits standard Base UI / HTML element props.
+
+### DialogDescription
+
+Extends: `React.ComponentProps<typeof BaseDialog.Description>`
+
+Inherits standard Base UI / HTML element props.
+
+### DialogBody
+
+Extends: `React.ComponentProps<'div'>`
+
+Inherits standard Base UI / HTML element props.
+
+### DialogFooter
+
+Extends: `React.ComponentProps<'div'>`
+
+Inherits standard Base UI / HTML element props.
 
 ### Data Attributes (Base UI State)
 
@@ -57,68 +108,124 @@ import { X } from '@phosphor-icons/react'
 import { cn } from 'cn'
 import { PRESS_CLASS } from '@/lib/motion'
 
-export const DialogClose = BaseDialog.Close
-
-export interface DialogProps {
-  open?: boolean
-  onOpenChange?: (open: boolean) => void
-  trigger?: React.ReactElement
-  title: React.ReactNode
-  description?: React.ReactNode
-  children?: React.ReactNode
-  footer?: React.ReactNode
-  maxWidth?: string
+export interface DialogContentProps extends React.ComponentProps<typeof BaseDialog.Popup> {
+  /** 右上角的关闭按钮 */
+  showCloseButton?: boolean
 }
 
-export function Dialog({
-  open,
-  onOpenChange,
-  trigger,
-  title,
-  description,
-  children,
-  footer,
-  maxWidth = '480px',
-}: DialogProps) {
+export function Dialog(props: React.ComponentProps<typeof BaseDialog.Root>) {
+  return <BaseDialog.Root {...props} />
+}
+
+export function DialogTrigger(props: React.ComponentProps<typeof BaseDialog.Trigger>) {
+  return <BaseDialog.Trigger data-slot="dialog-trigger" {...props} />
+}
+
+export function DialogClose(props: React.ComponentProps<typeof BaseDialog.Close>) {
+  return <BaseDialog.Close data-slot="dialog-close" {...props} />
+}
+
+export function DialogPortal(props: React.ComponentProps<typeof BaseDialog.Portal>) {
+  return <BaseDialog.Portal data-slot="dialog-portal" {...props} />
+}
+
+export function DialogOverlay({
+  className,
+  ...props
+}: React.ComponentProps<typeof BaseDialog.Backdrop>) {
   return (
-    <BaseDialog.Root open={open} onOpenChange={onOpenChange}>
-      {trigger && <BaseDialog.Trigger render={trigger} />}
-      <BaseDialog.Portal>
-        <BaseDialog.Backdrop className="glaze-dialog-backdrop fixed inset-0 z-50 bg-glaze-scrim" />
-        <BaseDialog.Viewport className="fixed inset-0 z-50 flex flex-col overflow-y-auto p-4">
-          <BaseDialog.Popup
-            className="glaze-dialog-popup m-auto w-full shrink-0 rounded-tile bg-glaze-n0 p-6 shadow-glaze-modal outline-none"
-            style={{ maxWidth }}
-          >
-            <div className="flex items-start justify-between gap-4">
-              <div className="flex flex-col gap-1">
-                <BaseDialog.Title className="font-glaze-display text-[20px] font-extrabold text-glaze-n900">
-                  {title}
-                </BaseDialog.Title>
-                {description && (
-                  <BaseDialog.Description className="text-[14px] text-glaze-n600">
-                    {description}
-                  </BaseDialog.Description>
-                )}
-              </div>
-              <BaseDialog.Close
-                aria-label="关闭"
-                className={cn(
-                  'inline-flex h-8 w-8 shrink-0 cursor-pointer items-center justify-center rounded-full bg-glaze-n50 text-glaze-n700 hover:bg-glaze-n100 hover:text-glaze-n900',
-                  PRESS_CLASS,
-                )}
-              >
-                <X size={16} weight="bold" />
-              </BaseDialog.Close>
-            </div>
-            {children && <div className="mt-4">{children}</div>}
-            {footer && (
-              <div className="mt-6 flex items-center justify-end gap-2">{footer}</div>
-            )}
-          </BaseDialog.Popup>
-        </BaseDialog.Viewport>
-      </BaseDialog.Portal>
-    </BaseDialog.Root>
+    <BaseDialog.Backdrop
+      data-slot="dialog-overlay"
+      className={cn('glaze-dialog-backdrop fixed inset-0 z-50 bg-glaze-scrim', className)}
+      {...props}
+    />
+  )
+}
+
+/** 对话框面板，默认最大宽度 480px，`className` 可直接覆盖宽度、内边距和底色。 */
+export function DialogContent({
+  className,
+  children,
+  showCloseButton = true,
+  ...props
+}: DialogContentProps) {
+  return (
+    <DialogPortal>
+      <DialogOverlay />
+      <BaseDialog.Viewport
+        data-slot="dialog-viewport"
+        className="fixed inset-0 z-50 flex flex-col overflow-y-auto p-4"
+      >
+        <BaseDialog.Popup
+          data-slot="dialog-content"
+          className={cn(
+            'glaze-dialog-popup relative m-auto w-full max-w-[480px] shrink-0 rounded-tile bg-glaze-n0 p-6 shadow-glaze-modal outline-none',
+            className,
+          )}
+          {...props}
+        >
+          {children}
+          {showCloseButton && (
+            <DialogClose
+              aria-label="关闭"
+              className={cn(
+                'absolute top-6 right-6 inline-flex h-8 w-8 cursor-pointer items-center justify-center rounded-full bg-glaze-n50 text-glaze-n700 hover:bg-glaze-n100 hover:text-glaze-n900',
+                PRESS_CLASS,
+              )}
+            >
+              <X size={16} weight="bold" />
+            </DialogClose>
+          )}
+        </BaseDialog.Popup>
+      </BaseDialog.Viewport>
+    </DialogPortal>
+  )
+}
+
+export function DialogHeader({ className, ...props }: React.ComponentProps<'div'>) {
+  return (
+    <div
+      data-slot="dialog-header"
+      className={cn('flex min-h-8 flex-col gap-1 pr-12', className)}
+      {...props}
+    />
+  )
+}
+
+export function DialogTitle({ className, ...props }: React.ComponentProps<typeof BaseDialog.Title>) {
+  return (
+    <BaseDialog.Title
+      data-slot="dialog-title"
+      className={cn('font-glaze-display text-[20px] font-extrabold text-glaze-n900', className)}
+      {...props}
+    />
+  )
+}
+
+export function DialogDescription({
+  className,
+  ...props
+}: React.ComponentProps<typeof BaseDialog.Description>) {
+  return (
+    <BaseDialog.Description
+      data-slot="dialog-description"
+      className={cn('text-[14px] text-glaze-n600', className)}
+      {...props}
+    />
+  )
+}
+
+export function DialogBody({ className, ...props }: React.ComponentProps<'div'>) {
+  return <div data-slot="dialog-body" className={cn('mt-4', className)} {...props} />
+}
+
+export function DialogFooter({ className, ...props }: React.ComponentProps<'div'>) {
+  return (
+    <div
+      data-slot="dialog-footer"
+      className={cn('mt-6 flex items-center justify-end gap-2', className)}
+      {...props}
+    />
   )
 }
 ```

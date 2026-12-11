@@ -96,13 +96,7 @@ function SortableRow({
       <span className="shrink-0 font-glaze-mono text-[12.5px] font-bold text-glaze-n900 tabular-nums">
         {item.effort} 人日
       </span>
-      <StatusPill
-        status={committed ? 'normal' : 'disabled'}
-        label={committed ? '已排期' : '候补'}
-        showDot={false}
-        size="sm"
-        className="hidden sm:inline-flex"
-      />
+      <StatusPill status={committed ? 'normal' : 'disabled'} showDot={false} size="sm" className="hidden sm:inline-flex">{committed ? '已排期' : '候补'}</StatusPill>
     </li>
   )
 }
@@ -190,7 +184,7 @@ export function SortableListBlock({
               <span className="text-[13px] font-semibold text-glaze-periwinkle-700">/ {capacity} 人日</span>
             </div>
           </div>
-          <Progress value={used} max={capacity} hue="periwinkle" height="md" />
+          <Progress value={used} max={capacity} hue="periwinkle" size="md" />
           <dl className="m-0 grid grid-cols-2 gap-2 text-[12px]">
             <div className="rounded-control bg-glaze-n0 p-3">
               <dt className="text-glaze-n600">已排期</dt>

@@ -1,8 +1,8 @@
 import { ArrowUpRight, SealCheck } from '@phosphor-icons/react'
-import { Avatar } from '@/components/ui/avatar'
+import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar'
 import { Tile } from '@/components/ui/tile'
 import { getSocialPlatform, SocialPlatformBadge, type SocialPlatformId } from '@/lib/social'
-import { HUE_PALETTES, TILE_THEMES, type Hue, type TileTone, glass } from '@/lib/tokens'
+import { alpha, HUE_PALETTES, TILE_THEMES, type Hue, type TileTone, glass } from '@/lib/tokens'
 
 export interface SocialLinksStackItem {
   id: string
@@ -55,13 +55,13 @@ export function SocialLinksStackCard({
   const theme = TILE_THEMES[tone]
 
   const itemBg = theme.dark
-    ? 'rgba(255,255,255,0.1)'
+    ? alpha(theme.ink, 10)
     : theme.id === 'white'
       ? 'var(--glaze-n25)'
       : glass(0.72)
 
   const badgeBg = theme.dark
-    ? 'rgba(255,255,255,0.16)'
+    ? alpha(theme.ink, 16)
     : theme.id === 'white'
       ? 'var(--glaze-n0)'
       : glass(0.82)
@@ -69,7 +69,7 @@ export function SocialLinksStackCard({
   return (
     <Tile size="t" tone={tone} className="justify-between gap-4">
       <div className="flex flex-col items-center gap-2 text-center">
-        <Avatar src={avatarSrc} alt={name} fallback={initials} hue={avatarHue} size="lg" />
+        <Avatar hue={avatarHue} size="lg"><AvatarImage src={avatarSrc} alt={name} /><AvatarFallback>{initials}</AvatarFallback></Avatar>
         <div className="flex max-w-full flex-col items-center gap-0.5">
           <div className="flex max-w-full items-center gap-1">
             <span className="truncate font-glaze-display text-[17px] font-extrabold">{name}</span>
@@ -78,7 +78,7 @@ export function SocialLinksStackCard({
                 size={15}
                 weight="fill"
                 className="shrink-0"
-                style={{ color: theme.dark ? '#FFFFFF' : HUE_PALETTES.sky[500] }}
+                style={{ color: theme.dark ? theme.ink : HUE_PALETTES.sky[500] }}
               />
             )}
           </div>

@@ -46,7 +46,7 @@ export function SignalStrengthCard({
         </div>
       </div>
       <div className="flex items-center gap-1.5 text-[12px]" style={{ color: theme.soft }}>
-        <StatusDot status="normal" size={7} />
+        <StatusDot status="normal" size="sm" />
         <span>延迟 {latency}</span>
       </div>
     </Tile>

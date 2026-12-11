@@ -43,7 +43,6 @@ export function GroupedBarChartCard({
             { dataKey: 'b', label: legendB, color: colorB },
           ]}
           tone={tone}
-          height="100%"
           barSize={20}
           barGap={6}
           showYAxis

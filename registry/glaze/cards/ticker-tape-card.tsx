@@ -2,7 +2,7 @@ import * as React from 'react'
 import { CaretDown, CaretUp, Minus } from '@phosphor-icons/react'
 import { cn } from 'cn'
 import { Tile } from '@/components/ui/tile'
-import { TILE_THEMES, TREND_HUES, glass, type TileTone } from '@/lib/tokens'
+import { alpha, TILE_THEMES, TREND_HUES, glass, type TileTone } from '@/lib/tokens'
 
 export interface TickerTapeItem {
   symbol: string
@@ -44,7 +44,7 @@ export function TickerTapeCard({
   const upInk = theme.dark ? TREND_HUES.up[300] : TREND_HUES.up[700]
   const downInk = theme.dark ? TREND_HUES.down[300] : TREND_HUES.down[700]
   const chipBg = theme.dark
-    ? 'rgba(255,255,255,0.12)'
+    ? alpha(theme.ink, 12)
     : theme.id === 'white'
       ? 'var(--glaze-n25)'
       : glass(0.6)
@@ -122,8 +122,7 @@ export function TickerTapeCard({
     <Tile
       size="f"
       tone={tone}
-      padding="compact"
-      className="min-w-0 flex-row items-center justify-start gap-4 py-3.5"
+      className="min-w-0 flex-row p-5 items-center justify-start gap-4 py-3.5"
     >
       <style dangerouslySetInnerHTML={{ __html: css }} />
 

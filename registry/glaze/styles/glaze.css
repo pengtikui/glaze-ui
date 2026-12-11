@@ -34,6 +34,7 @@
   --color-glaze-inverse: var(--glaze-inverse);
   --color-glaze-inverse-hover: var(--glaze-inverse-hover);
   --color-glaze-on-inverse: var(--glaze-on-inverse);
+  --color-glaze-on-accent: var(--glaze-on-accent);
   --color-glaze-raised: var(--glaze-raised);
   --color-glaze-track: var(--glaze-track);
   --color-glaze-scrim: var(--glaze-scrim);
@@ -97,6 +98,7 @@
   --color-glaze-coral-900: var(--glaze-coral-900);
 
   --shadow-glaze-subtle: var(--glaze-shadow-subtle);
+  --shadow-glaze-knob: var(--glaze-shadow-knob);
   --shadow-glaze-overlay: var(--glaze-shadow-overlay);
   --shadow-glaze-modal: var(--glaze-shadow-modal);
 }
@@ -235,9 +237,17 @@
   --glaze-lilac-dark: #42104A;
   --glaze-aqua-dark: #0B3D38;
   --glaze-ink: #1B1F27;
+  --glaze-sky-dark-soft: #C9DDEE;
+  --glaze-lilac-dark-soft: #E7CDEB;
+  --glaze-aqua-dark-soft: #BFE8E3;
+  --glaze-ink-soft: #C5CAD3;
+
+  /* on-accent — text and knobs on saturated 500 fills (Switch, Checkbox, active chips); white in both themes */
+  --glaze-on-accent: #FFFFFF;
 
   /* Elevation */
   --glaze-shadow-subtle: 0 1px 2px rgba(16, 24, 40, 0.08);
+  --glaze-shadow-knob: 0 1px 3px rgba(16, 24, 40, 0.2);
   --glaze-shadow-overlay: 0 10px 28px rgba(18, 58, 92, 0.1), 0 1px 4px rgba(18, 58, 92, 0.05);
   --glaze-shadow-modal: 0 24px 64px rgba(18, 58, 92, 0.18);
   --glaze-shadow-toast: 0 12px 32px rgba(18, 58, 92, 0.11), 0 2px 6px rgba(18, 58, 92, 0.05);
@@ -359,6 +369,12 @@
   --glaze-lilac-dark: #4E1757;
   --glaze-aqua-dark: #0E4943;
   --glaze-ink: #2B303B;
+  --glaze-sky-dark-soft: #C9DDEE;
+  --glaze-lilac-dark-soft: #E7CDEB;
+  --glaze-aqua-dark-soft: #BFE8E3;
+  --glaze-ink-soft: #C5CAD3;
+
+  --glaze-on-accent: #FFFFFF;
 
   /* Elevated neutrals */
   --glaze-e0: #20242C;
@@ -370,6 +386,7 @@
 
   /* Elevation */
   --glaze-shadow-subtle: 0 1px 2px rgba(0, 0, 0, 0.4);
+  --glaze-shadow-knob: 0 1px 3px rgba(0, 0, 0, 0.45);
   --glaze-shadow-overlay: 0 12px 32px rgba(0, 0, 0, 0.5), 0 1px 4px rgba(0, 0, 0, 0.35);
   --glaze-shadow-modal: 0 24px 64px rgba(0, 0, 0, 0.6);
   --glaze-shadow-toast: 0 12px 32px rgba(0, 0, 0, 0.5), 0 2px 6px rgba(0, 0, 0, 0.35);
@@ -673,6 +690,37 @@ body {
   transition-duration: var(--glaze-dur-drawer-out);
 }
 
+/* Position and default size live in the components layer so a `className`
+   such as `w-[640px]` or `max-w-none` on DrawerContent always wins. */
+@layer components {
+  .glaze-drawer-popup[data-swipe-direction='right'],
+  .glaze-drawer-popup[data-swipe-direction='left'] {
+    top: 12px;
+    bottom: 12px;
+    width: min(420px, calc(100vw - 24px));
+  }
+  .glaze-drawer-popup[data-swipe-direction='right'] {
+    right: 12px;
+  }
+  .glaze-drawer-popup[data-swipe-direction='left'] {
+    left: 12px;
+  }
+  .glaze-drawer-popup[data-swipe-direction='down'],
+  .glaze-drawer-popup[data-swipe-direction='up'] {
+    left: 12px;
+    right: 12px;
+    margin-inline: auto;
+    max-width: 640px;
+    max-height: 82vh;
+  }
+  .glaze-drawer-popup[data-swipe-direction='down'] {
+    bottom: 12px;
+  }
+  .glaze-drawer-popup[data-swipe-direction='up'] {
+    top: 12px;
+  }
+}
+
 .glaze-drawer-popup {
   will-change: transform, opacity;
   transition:
@@ -680,24 +728,39 @@ body {
     opacity var(--glaze-dur-drawer-in) var(--glaze-ease-standard);
 }
 
-.glaze-drawer-popup[data-side='right'] {
+.glaze-drawer-popup[data-swipe-direction='right'],
+.glaze-drawer-popup[data-swipe-direction='left'] {
   transform: translate3d(var(--drawer-swipe-movement-x, 0px), 0, 0);
 }
 
-.glaze-drawer-popup[data-side='bottom'] {
+.glaze-drawer-popup[data-swipe-direction='down'],
+.glaze-drawer-popup[data-swipe-direction='up'] {
   transform: translate3d(0, var(--drawer-swipe-movement-y, 0px), 0);
 }
 
-.glaze-drawer-popup[data-side='right'][data-starting-style],
-.glaze-drawer-popup[data-side='right'][data-ending-style] {
+.glaze-drawer-popup[data-starting-style],
+.glaze-drawer-popup[data-ending-style] {
   opacity: 0;
+}
+
+.glaze-drawer-popup[data-swipe-direction='right'][data-starting-style],
+.glaze-drawer-popup[data-swipe-direction='right'][data-ending-style] {
   transform: translate3d(calc(100% + 20px), 0, 0);
 }
 
-.glaze-drawer-popup[data-side='bottom'][data-starting-style],
-.glaze-drawer-popup[data-side='bottom'][data-ending-style] {
-  opacity: 0;
+.glaze-drawer-popup[data-swipe-direction='left'][data-starting-style],
+.glaze-drawer-popup[data-swipe-direction='left'][data-ending-style] {
+  transform: translate3d(calc(-100% - 20px), 0, 0);
+}
+
+.glaze-drawer-popup[data-swipe-direction='down'][data-starting-style],
+.glaze-drawer-popup[data-swipe-direction='down'][data-ending-style] {
   transform: translate3d(0, calc(100% + 20px), 0);
+}
+
+.glaze-drawer-popup[data-swipe-direction='up'][data-starting-style],
+.glaze-drawer-popup[data-swipe-direction='up'][data-ending-style] {
+  transform: translate3d(0, calc(-100% - 20px), 0);
 }
 
 .glaze-drawer-popup[data-ending-style] {

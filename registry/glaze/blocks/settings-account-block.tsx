@@ -1,7 +1,16 @@
 import * as React from 'react'
 import { QuickSettingsCard } from '@/components/cards/quick-settings-card'
-import { AlertDialog } from '@/components/ui/alert-dialog'
-import { Avatar } from '@/components/ui/avatar'
+import {
+  AlertDialog,
+  AlertDialogAction,
+  AlertDialogCancel,
+  AlertDialogContent,
+  AlertDialogDescription,
+  AlertDialogFooter,
+  AlertDialogHeader,
+  AlertDialogTitle,
+} from '@/components/ui/alert-dialog'
+import { Avatar, AvatarFallback } from '@/components/ui/avatar'
 import { Button } from '@/components/ui/button'
 import {
   Form,
@@ -13,13 +22,19 @@ import {
   useForm,
 } from '@/components/ui/form'
 import { Input } from '@/components/ui/input'
-import { OTPField } from '@/components/ui/otp-field'
-import { Select } from '@/components/ui/select'
+import { OTPField, OTPFieldInput, OTPFieldSeparator } from '@/components/ui/otp-field'
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select'
 import { StatusPill } from '@/components/ui/status-pill'
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs'
 import { Textarea } from '@/components/ui/textarea'
 import { Tile } from '@/components/ui/tile'
 import { useToast } from '@/components/ui/toast'
+
+const TIMEZONE_OPTIONS = [
+  { value: 'Asia/Shanghai', label: 'UTC+8 · 上海 / 北京' },
+  { value: 'Asia/Tokyo', label: 'UTC+9 · 东京' },
+  { value: 'America/Los_Angeles', label: 'UTC-8 · 旧金山' },
+]
 
 export function SettingsAccountBlock() {
   const toast = useToast()
@@ -30,7 +45,7 @@ export function SettingsAccountBlock() {
   const profileForm = useForm({
     defaultValues: {
       displayName: '林知夏',
-      email: 'lin@glaze.design',
+      email: 'lin@yunfan.io',
       timezone: 'Asia/Shanghai',
       bio: '前端工程师，负责订单与结算。',
     },
@@ -47,15 +62,12 @@ export function SettingsAccountBlock() {
     <Tile tone="white" className="gap-6 p-7">
       <div className="flex flex-wrap items-center justify-between gap-4">
         <div className="flex items-center gap-3.5">
-          <Avatar fallback="林" hue="periwinkle" size="lg" />
+          <Avatar hue="periwinkle" size="lg"><AvatarFallback>林</AvatarFallback></Avatar>
           <h2 className="m-0 font-glaze-display text-[22px] font-extrabold text-glaze-sky-900">
             账户设置
           </h2>
         </div>
-        <StatusPill
-          status={mfaEnabled ? 'normal' : 'warning'}
-          label={mfaEnabled ? '两步验证已开启' : '未开启两步验证'}
-        />
+        <StatusPill status={mfaEnabled ? 'normal' : 'warning'}>{mfaEnabled ? '两步验证已开启' : '未开启两步验证'}</StatusPill>
       </div>
 
       <Tabs defaultValue="profile">
@@ -93,17 +105,24 @@ export function SettingsAccountBlock() {
                 {(field) => (
                   <FormItem field={field}>
                     <FormLabel>时区</FormLabel>
-                    <FormControl>
-                      <Select
-                        value={field.state.value}
-                        onValueChange={(v) => field.handleChange(v ?? 'Asia/Shanghai')}
-                        options={[
-                          { value: 'Asia/Shanghai', label: 'UTC+8 · 上海 / 北京' },
-                          { value: 'Asia/Tokyo', label: 'UTC+9 · 东京' },
-                          { value: 'America/Los_Angeles', label: 'UTC-8 · 旧金山' },
-                        ]}
-                      />
-                    </FormControl>
+                    <Select
+                      items={TIMEZONE_OPTIONS}
+                      value={field.state.value}
+                      onValueChange={(v) => field.handleChange(v ?? 'Asia/Shanghai')}
+                    >
+                      <FormControl>
+                        <SelectTrigger>
+                          <SelectValue placeholder="请选择" />
+                        </SelectTrigger>
+                      </FormControl>
+                      <SelectContent>
+                        {TIMEZONE_OPTIONS.map((o) => (
+                          <SelectItem key={o.value} value={o.value}>
+                            {o.label}
+                          </SelectItem>
+                        ))}
+                      </SelectContent>
+                    </Select>
                   </FormItem>
                 )}
               </profileForm.Field>
@@ -136,17 +155,21 @@ export function SettingsAccountBlock() {
               <span className="font-glaze-display text-[16px] font-extrabold text-glaze-n900">
                 两步验证
               </span>
-              <StatusPill
-                status={mfaEnabled ? 'normal' : 'info'}
-                label={mfaEnabled ? '已开启' : '未开启'}
-                size="sm"
-              />
+              <StatusPill status={mfaEnabled ? 'normal' : 'info'} size="sm">{mfaEnabled ? '已开启' : '未开启'}</StatusPill>
             </div>
             <p className="m-0 text-[13px] text-glaze-n700">
               验证器 App 中的 6 位验证码
             </p>
             <div className="flex flex-wrap items-center gap-3 pt-1">
-              <OTPField surface="white" value={mfaCode} onValueChange={setMfaCode} />
+              <OTPField length={6} surface="white" value={mfaCode} onValueChange={setMfaCode}>
+                <OTPFieldInput />
+                <OTPFieldInput />
+                <OTPFieldInput />
+                <OTPFieldSeparator />
+                <OTPFieldInput />
+                <OTPFieldInput />
+                <OTPFieldInput />
+              </OTPField>
               <Button
                 variant="primary"
                 size="sm"
@@ -192,19 +215,23 @@ export function SettingsAccountBlock() {
         </TabsContent>
       </Tabs>
 
-      <AlertDialog
-        open={dangerOpen}
-        onOpenChange={setDangerOpen}
-        title="让其他设备全部下线？"
-        description="这些设备需要重新登录。"
-        confirmLabel="全部下线"
-        cancelLabel="取消"
-        danger
-        onConfirm={() => {
-          setDangerOpen(false)
-          toast({ title: '4 台设备已下线', status: 'warning' })
-        }}
-      />
+      <AlertDialog open={dangerOpen} onOpenChange={setDangerOpen}>
+        <AlertDialogContent>
+          <AlertDialogHeader>
+            <AlertDialogTitle>让其他设备全部下线？</AlertDialogTitle>
+            <AlertDialogDescription>这些设备需要重新登录。</AlertDialogDescription>
+          </AlertDialogHeader>
+          <AlertDialogFooter>
+            <AlertDialogCancel>取消</AlertDialogCancel>
+            <AlertDialogAction
+              variant="danger"
+              onClick={() => toast({ title: '4 台设备已下线', status: 'warning' })}
+            >
+              全部下线
+            </AlertDialogAction>
+          </AlertDialogFooter>
+        </AlertDialogContent>
+      </AlertDialog>
     </Tile>
   )
 }

@@ -10,7 +10,7 @@ npx shadcn@latest add @glaze/pie-chart
 
 - **Registry JSON**: `/r/pie-chart.json`
 - **Import Path**: `@/components/ui/pie-chart`
-- **Exports**: `PieChart`, `DonutChart`
+- **Exports**: `PieChart`
 - **NPM Dependencies**: `cn`, `recharts`
 - **Registry Dependencies**: `@glaze/chart`, `@glaze/style`, `@glaze/tokens`
 
@@ -18,27 +18,24 @@ npx shadcn@latest add @glaze/pie-chart
 
 ### PieChart
 
+Extends: `Omit<React.ComponentProps<'div'>, 'children'>`
+
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
 | `data` | `PieChartItem[]` | — | — |
-| `variant?` | `'donut' \| 'pie'` | `'donut'` | — |
+| `variant?` | `'donut' \| 'pie'` | `'donut'` | 环形图或实心饼图 |
 | `tone?` | `TileTone` | — | — |
-| `height?` | `number \| string` | `220` | — |
 | `innerRadius?` | `number \| string` | — | — |
 | `outerRadius?` | `number \| string` | `'88%'` | — |
 | `paddingAngle?` | `number` | — | — |
 | `cornerRadius?` | `number` | — | — |
-| `centerValue?` | `React.ReactNode` | — | — |
-| `centerLabel?` | `React.ReactNode` | — | — |
+| `centerValue?` | `React.ReactNode` | — | 环形图中心的主数值 |
+| `centerLabel?` | `React.ReactNode` | — | 环形图中心数值下方的说明 |
 | `showTooltip?` | `boolean` | `true` | — |
 | `showLegend?` | `boolean` | `false` | — |
 | `valueFormatter?` | `(value: number \| string, name?: string) => React.ReactNode` | — | — |
 | `animate?` | `boolean` | `true` | — |
-| `className?` | `string` | — | — |
-
-### DonutChart
-
-Inherits standard Base UI / HTML element props.
+| `children?` | `React.ReactNode` | — | 追加到 Recharts 图表里的元素，如自定义的 ChartTooltip |
 
 ### Supporting Types
 
@@ -56,22 +53,43 @@ Inherits standard Base UI / HTML element props.
 
 ```tsx
 import * as React from 'react'
-import {
-  Pie,
-  PieChart as RechartsPieChart,
-} from 'recharts'
+import { Pie, PieChart as RechartsPieChart } from 'recharts'
 import { cn } from 'cn'
 import { DATAVIZ_PALETTES, HUE_PALETTES, type Hue, type TileTone } from '@/lib/tokens'
 import {
   CHART_ANIMATION_DURATION,
   CHART_ANIMATION_EASING,
+  ChartCenter,
   ChartContainer,
   ChartLegend,
+  ChartLegendContent,
   ChartTooltip,
   ChartTooltipContent,
+  chartLegendOrder,
   useChartTheme,
   type ChartConfig,
 } from '@/components/ui/chart'
+
+export interface PieChartProps extends Omit<React.ComponentProps<'div'>, 'children'> {
+  data: PieChartItem[]
+  /** 环形图或实心饼图 */
+  variant?: 'donut' | 'pie'
+  tone?: TileTone
+  innerRadius?: number | string
+  outerRadius?: number | string
+  paddingAngle?: number
+  cornerRadius?: number
+  /** 环形图中心的主数值 */
+  centerValue?: React.ReactNode
+  /** 环形图中心数值下方的说明 */
+  centerLabel?: React.ReactNode
+  showTooltip?: boolean
+  showLegend?: boolean
+  valueFormatter?: (value: number | string, name?: string) => React.ReactNode
+  animate?: boolean
+  /** 追加到 Recharts 图表里的元素，如自定义的 ChartTooltip */
+  children?: React.ReactNode
+}
 
 export interface PieChartItem {
   name: string
@@ -81,29 +99,10 @@ export interface PieChartItem {
   display?: string
 }
 
-export interface PieChartProps {
-  data: PieChartItem[]
-  variant?: 'donut' | 'pie'
-  tone?: TileTone
-  height?: number | string
-  innerRadius?: number | string
-  outerRadius?: number | string
-  paddingAngle?: number
-  cornerRadius?: number
-  centerValue?: React.ReactNode
-  centerLabel?: React.ReactNode
-  showTooltip?: boolean
-  showLegend?: boolean
-  valueFormatter?: (value: number | string, name?: string) => React.ReactNode
-  animate?: boolean
-  className?: string
-}
-
 export function PieChart({
   data,
   variant = 'donut',
   tone,
-  height = 220,
   innerRadius,
   outerRadius = '88%',
   paddingAngle,
@@ -115,6 +114,8 @@ export function PieChart({
   valueFormatter,
   animate = true,
   className,
+  children,
+  ...props
 }: PieChartProps) {
   const theme = useChartTheme(tone)
   const isDonut = variant === 'donut'
@@ -140,45 +141,44 @@ export function PieChart({
   }, [resolvedData])
 
   return (
-    <div className={cn('flex w-full min-w-0 flex-col gap-3', className)}>
-      <div className="relative w-full" style={{ height }}>
-        <ChartContainer config={config} tone={tone} height="100%">
-          <RechartsPieChart>
-            {showTooltip && (
-              <ChartTooltip
-                content={(tooltipProps) => (
-                  <ChartTooltipContent
-                    active={tooltipProps.active}
-                    payload={tooltipProps.payload}
-                    label={tooltipProps.label}
-                    hideLabel
-                    valueFormatter={valueFormatter}
-                  />
-                )}
-              />
-            )}
-            <Pie
-              data={resolvedData}
-              dataKey="value"
-              nameKey="name"
-              cx="50%"
-              cy="50%"
-              startAngle={90}
-              endAngle={-270}
-              innerRadius={innerRadius ?? (isDonut ? '65%' : 0)}
-              outerRadius={outerRadius}
-              paddingAngle={paddingAngle ?? (isDonut ? 3 : 1.5)}
-              cornerRadius={cornerRadius ?? (isDonut ? 6 : 3)}
-              stroke="none"
-              isAnimationActive={animate}
-              animationDuration={CHART_ANIMATION_DURATION}
-              animationEasing={CHART_ANIMATION_EASING}
-            />
-          </RechartsPieChart>
-        </ChartContainer>
-
+    <ChartContainer
+      config={config}
+      tone={tone}
+      className={cn('aspect-auto', showLegend ? 'h-62.5' : 'h-55', className)}
+      {...props}
+    >
+      <RechartsPieChart>
+        {showTooltip && (
+          <ChartTooltip content={<ChartTooltipContent hideLabel valueFormatter={valueFormatter} />} />
+        )}
+        {showLegend && (
+          <ChartLegend
+            verticalAlign="bottom"
+            align="center"
+            wrapperStyle={{ left: 0, width: '100%' }}
+            itemSorter={chartLegendOrder(data.map((d) => d.name))}
+            content={<ChartLegendContent />}
+          />
+        )}
+        <Pie
+          data={resolvedData}
+          dataKey="value"
+          nameKey="name"
+          cx="50%"
+          cy="50%"
+          startAngle={90}
+          endAngle={-270}
+          innerRadius={innerRadius ?? (isDonut ? '65%' : 0)}
+          outerRadius={outerRadius}
+          paddingAngle={paddingAngle ?? (isDonut ? 3 : 1.5)}
+          cornerRadius={cornerRadius ?? (isDonut ? 6 : 3)}
+          stroke="none"
+          isAnimationActive={animate}
+          animationDuration={CHART_ANIMATION_DURATION}
+          animationEasing={CHART_ANIMATION_EASING}
+        />
         {isDonut && (centerValue !== undefined || centerLabel !== undefined) && (
-          <div className="pointer-events-none absolute inset-0 flex flex-col items-center justify-center text-center">
+          <ChartCenter>
             {centerValue !== undefined && (
               <span
                 className="font-glaze-display text-[28px] leading-8 font-extrabold tracking-[-0.02em]"
@@ -192,26 +192,11 @@ export function PieChart({
                 {centerLabel}
               </span>
             )}
-          </div>
+          </ChartCenter>
         )}
-      </div>
-
-      {showLegend && (
-        <ChartLegend
-          tone={tone}
-          align="center"
-          items={resolvedData.map((d) => ({
-            key: d.name,
-            label: d.name,
-            color: d.fill,
-          }))}
-        />
-      )}
-    </div>
+        {children}
+      </RechartsPieChart>
+    </ChartContainer>
   )
-}
-
-export function DonutChart(props: Omit<PieChartProps, 'variant'>) {
-  return <PieChart {...props} variant="donut" />
 }
 ```

@@ -33,17 +33,17 @@ export function ChecklistCard({
           return (
             <div key={it.id} className="flex items-start justify-between gap-2">
               <div className="min-w-0 flex-1">
-                <Checkbox
-                  checked={isDone}
-                  onCheckedChange={(v) =>
-                    setCheckedMap((prev) => ({ ...prev, [it.id]: Boolean(v) }))
-                  }
-                  label={
-                    <span className={isDone ? 'text-glaze-n500 line-through' : ''}>
-                      {it.label}
-                    </span>
-                  }
-                />
+                <label className="inline-flex cursor-pointer items-center gap-2.5 text-[14px] font-medium text-glaze-n900 select-none">
+                  <Checkbox
+                    checked={isDone}
+                    onCheckedChange={(v) =>
+                      setCheckedMap((prev) => ({ ...prev, [it.id]: Boolean(v) }))
+                    }
+                  />
+                  <span className={isDone ? 'text-glaze-n500 line-through' : ''}>
+                    {it.label}
+                  </span>
+                </label>
               </div>
               {it.tag && (
                 <HueTag hue={it.hue ?? 'periwinkle'} size="sm" className="shrink-0">

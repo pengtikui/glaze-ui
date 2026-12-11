@@ -87,14 +87,12 @@ function WidgetBody({ widget }: { widget: DashboardWidget }) {
         <div className="h-1.5 w-12 rounded-full" style={{ backgroundColor: theme.accent }} />
       )}
       {widget.kind === 'spark' && widget.points && (
-        <SparkChart data={widget.points} variant="area" tone={tone} label={widget.title} height={44} />
+        <SparkChart data={widget.points} variant="area" tone={tone} label={widget.title} className="h-11" />
       )}
       {widget.kind === 'progress' && (
         <Progress
           value={widget.percent ?? 0}
-          height="md"
-          trackColor={theme.track}
-          barColor={theme.accent}
+          size="md"
         />
       )}
       {widget.kind === 'bars' && (
@@ -136,7 +134,7 @@ function SortableWidget({
   const tone = widget.tone ?? 'white'
   const theme = TILE_THEMES[tone]
   const chip = {
-    backgroundColor: theme.dark ? 'rgba(255,255,255,0.14)' : alpha(theme.ink, 8),
+    backgroundColor: alpha(theme.ink, theme.dark ? 14 : 8),
     color: theme.ink,
   }
   const chipClass =
@@ -147,10 +145,9 @@ function SortableWidget({
       ref={ref}
       tone={tone}
       size={widget.size}
-      padding="compact"
       data-dragging={isDragging || undefined}
       className={cn(
-        'min-h-[168px] transition-shadow duration-150',
+        'min-h-[168px] p-5 transition-shadow duration-150',
         'data-dragging:z-10 data-dragging:shadow-glaze-overlay',
         editing && 'outline-2 outline-offset-[-2px] outline-glaze-periwinkle-300 outline-dashed',
       )}

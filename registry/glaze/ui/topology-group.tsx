@@ -7,148 +7,213 @@ import { HUE_PALETTES, SEMANTIC_TOKENS, type Hue, type Status, alpha } from '@/l
 import {
   TOPOLOGY_GROUP_META,
   useTopologyView,
-  type TopologyGroupData,
   type TopologyGroupItem,
+  type TopologyGroupKind,
 } from '@/lib/topology'
 
-export interface TopologyGroupSurfaceProps extends React.HTMLAttributes<HTMLDivElement> {
-  /** Group container metadata */
-  data: TopologyGroupData
-  /** Whether the group container is currently selected */
+export interface TopologyGroupSurfaceProps extends React.ComponentProps<'div'> {
+  /** 分组类型，决定默认颜色和标签 */
+  kind?: TopologyGroupKind
+  /** 颜色，默认取分组类型的颜色 */
+  hue?: Hue
+  /** 区域汇总状态，降级和故障时改用橙色、红色 */
+  status?: Status
+  /** 选中 */
   selected?: boolean
-  /** Dim when outside an active trace */
+  /** 链路追踪或筛选时弱化 */
   dimmed?: boolean
-  /** Status override (e.g. from cascading fault impact) */
-  effectiveStatus?: Status
 }
 
+type CSSVars = React.CSSProperties & Record<`--${string}`, string | undefined>
+
+interface TopologyGroupContextValue {
+  kind: TopologyGroupKind
+  /** 已按状态换算过的颜色 */
+  hue: Hue
+  status: Status
+}
+
+const TopologyGroupContext = React.createContext<TopologyGroupContextValue>({
+  kind: 'zone',
+  hue: TOPOLOGY_GROUP_META.zone.defaultHue,
+  status: 'normal',
+})
+
 /**
- * Pure presentational Glaze topology group container (VPC, AZ, Subnet, VLAN, Rack).
- * Uses soft pastel background tint and subtle inner hairline rather than heavy borders.
+ * 分组区域外壳（VPC、可用区、子网、VLAN、机柜）。
+ * 底色、描边和文字色走 `--topology-group-*` 变量，`className` 可以直接覆盖。
  */
 export function TopologyGroupSurface({
-  data,
+  kind = 'zone',
+  hue: hueProp,
+  status = 'normal',
   selected = false,
   dimmed = false,
-  effectiveStatus,
   className,
   style,
   children,
   ...props
 }: TopologyGroupSurfaceProps) {
-  const kind = data.kind ?? 'zone'
-  const meta = TOPOLOGY_GROUP_META[kind]
-  const hue: Hue = data.hue ?? meta.defaultHue
-  const palette = HUE_PALETTES[hue]
-  const status: Status = effectiveStatus ?? data.status ?? 'normal'
-  const sem = SEMANTIC_TOKENS[status]
-
+  const baseHue: Hue = hueProp ?? TOPOLOGY_GROUP_META[kind].defaultHue
   const isFault = status === 'error'
   const isWarn = status === 'warning'
+  const hue: Hue = isFault ? 'coral' : isWarn ? 'peach' : baseHue
+  const palette = HUE_PALETTES[hue]
+  const basePalette = HUE_PALETTES[baseHue]
 
-  const surfaceBg = isFault
-    ? alpha('var(--glaze-coral-50)', 78)
-    : isWarn
-      ? alpha('var(--glaze-peach-50)', 78)
-      : alpha(palette[50], 80)
+  const ring = selected ? basePalette[500] : isFault || isWarn ? palette[300] : basePalette[300]
 
-  const ringColor = selected
-    ? palette[500]
-    : isFault
-      ? 'var(--glaze-coral-300)'
-      : isWarn
-        ? 'var(--glaze-peach-300)'
-        : palette[300]
+  const ctx = React.useMemo(() => ({ kind, hue, status }), [kind, hue, status])
 
   return (
+    <TopologyGroupContext.Provider value={ctx}>
+      <div
+        data-slot="topology-group"
+        data-kind={kind}
+        data-status={status}
+        data-selected={selected ? '' : undefined}
+        data-dimmed={dimmed ? '' : undefined}
+        className={cn(
+          'relative h-full w-full rounded-tile bg-(--topology-group-bg) transition-[opacity,box-shadow,background-color] duration-150 select-none',
+          selected
+            ? 'shadow-[0_0_0_2px_var(--topology-group-ring)]'
+            : 'shadow-[inset_0_0_0_1.5px_var(--topology-group-ring)]',
+          dimmed && 'opacity-35',
+          className,
+        )}
+        style={
+          {
+            '--topology-group-bg': alpha(palette[50], isFault || isWarn ? 78 : 80),
+            '--topology-group-ring': ring,
+            '--topology-group-ink': palette[900],
+            '--topology-group-soft': palette[700],
+            ...style,
+          } as CSSVars
+        }
+        {...props}
+      >
+        {children}
+      </div>
+    </TopologyGroupContext.Provider>
+  )
+}
+
+export function TopologyGroupHeader({ className, ...props }: React.ComponentProps<'div'>) {
+  return (
     <div
-      data-kind={kind}
-      data-status={status}
-      data-selected={selected ? '' : undefined}
-      data-dimmed={dimmed ? '' : undefined}
+      data-slot="topology-group-header"
+      className={cn('flex items-center gap-2 px-4 pt-3.5 pb-2', className)}
+      {...props}
+    />
+  )
+}
+
+/** 分组类型标签；不传 children 时显示类型名（如「VPC」「可用区」）。 */
+export function TopologyGroupBadge({
+  children,
+  ...props
+}: Partial<React.ComponentProps<typeof HueTag>>) {
+  const { kind, hue } = React.useContext(TopologyGroupContext)
+  return (
+    <HueTag data-slot="topology-group-badge" hue={hue} size="xs" tone="solid" {...props}>
+      {children ?? TOPOLOGY_GROUP_META[kind].label}
+    </HueTag>
+  )
+}
+
+export function TopologyGroupTitle({ className, ...props }: React.ComponentProps<'span'>) {
+  return (
+    <span
+      data-slot="topology-group-title"
       className={cn(
-        'relative h-full w-full rounded-tile transition-[opacity,box-shadow,background-color] duration-150 select-none',
-        dimmed && 'opacity-35',
+        'min-w-0 truncate font-glaze-display text-[13px] font-bold text-(--topology-group-ink)',
         className,
       )}
-      style={{
-        backgroundColor: surfaceBg,
-        boxShadow: selected
-          ? `0 0 0 2px ${ringColor}`
-          : `inset 0 0 0 1.5px ${ringColor}`,
-        ...style,
-      }}
+      {...props}
+    />
+  )
+}
+
+export function TopologyGroupDescription({ className, ...props }: React.ComponentProps<'span'>) {
+  return (
+    <span
+      data-slot="topology-group-description"
+      className={cn(
+        'hidden min-w-0 truncate font-glaze-mono text-[11px] text-(--topology-group-soft) sm:inline',
+        className,
+      )}
+      {...props}
+    />
+  )
+}
+
+/** 状态胶囊，靠右对齐；不传 children 时按状态显示「正常 / 部分降级 / 故障」。 */
+export function TopologyGroupSummary({
+  className,
+  style,
+  children,
+  ...props
+}: React.ComponentProps<'div'>) {
+  const { status } = React.useContext(TopologyGroupContext)
+  const isFault = status === 'error'
+  const isWarn = status === 'warning'
+  return (
+    <div
+      data-slot="topology-group-summary"
+      className={cn(
+        'ml-auto inline-flex shrink-0 items-center gap-1.5 rounded-full bg-glaze-n0 px-2.5 py-0.5 text-[11px] font-semibold text-(--topology-group-summary-ink)',
+        className,
+      )}
+      style={{ '--topology-group-summary-ink': SEMANTIC_TOKENS[status].ink, ...style } as CSSVars}
       {...props}
     >
-      {/* Top Group Header Strip */}
-      <div className="flex items-center justify-between gap-2 px-4 pt-3.5 pb-2">
-        <div className="flex min-w-0 items-center gap-2">
-          <HueTag hue={isFault ? 'coral' : isWarn ? 'peach' : hue} size="xs" tone="solid">
-            {data.badge ?? meta.label}
-          </HueTag>
-          <span
-            className="truncate font-glaze-display text-[13px] font-bold"
-            style={{ color: isFault ? 'var(--glaze-coral-900)' : isWarn ? 'var(--glaze-peach-900)' : palette[900] }}
-          >
-            {data.label}
-          </span>
-          {data.subtitle && (
-            <span
-              className="hidden truncate font-glaze-mono text-[11px] sm:inline"
-              style={{ color: isFault ? 'var(--glaze-coral-700)' : isWarn ? 'var(--glaze-peach-700)' : palette[700] }}
-            >
-              {data.subtitle}
-            </span>
-          )}
-        </div>
-
-        {(data.summary || isFault || isWarn) && (
-          <div
-            className="inline-flex shrink-0 items-center gap-1.5 rounded-full px-2.5 py-0.5 text-[11px] font-semibold"
-            style={{
-              backgroundColor: 'var(--glaze-n0)',
-              color: sem.ink,
-            }}
-          >
-            <StatusDot status={status} size="sm" animated={isFault || isWarn} />
-            <span>{data.summary ?? (isFault ? '故障' : isWarn ? '部分降级' : '正常')}</span>
-          </div>
-        )}
-      </div>
-
-      {children}
+      <StatusDot status={status} size="sm" mode={isFault || isWarn ? 'ripple' : 'static'} />
+      <span>{children ?? (isFault ? '故障' : isWarn ? '部分降级' : '正常')}</span>
     </div>
+  )
+}
+
+/** 分组内放节点或其它内容的区域。 */
+export function TopologyGroupContent({ className, ...props }: React.ComponentProps<'div'>) {
+  return (
+    <div data-slot="topology-group-content" className={cn('px-4 pb-4', className)} {...props} />
   )
 }
 
 export type TopologyGroupProps = NodeProps<TopologyGroupItem>
 
 /**
- * Interactive React Flow group node registered as `topologyGroup`.
+ * 注册为 `topologyGroup` 的 React Flow 分组节点，按 `data` 渲染。
  */
 export const TopologyGroup = React.memo(function TopologyGroup({
   id,
   data,
   selected,
 }: TopologyGroupProps) {
-  const {
-    hasActiveHighlight,
-    highlightedNodeIds,
-    nodeStatusOverrides,
-    selection,
-  } = useTopologyView()
+  const { hasActiveHighlight, highlightedNodeIds, nodeStatusOverrides, selection } =
+    useTopologyView()
 
-  const effectiveStatus = nodeStatusOverrides.get(id) ?? data.status ?? 'normal'
+  const status = nodeStatusOverrides.get(id) ?? data.status ?? 'normal'
   const isSelected = Boolean(selected || (selection?.type === 'node' && selection.id === id))
   const dimmed = hasActiveHighlight && !highlightedNodeIds.has(id) && !isSelected
 
   return (
     <TopologyGroupSurface
-      data={data}
+      kind={data.kind}
+      hue={data.hue}
+      status={status}
       selected={isSelected}
       dimmed={dimmed}
-      effectiveStatus={effectiveStatus}
       className="cursor-pointer"
-    />
+    >
+      <TopologyGroupHeader>
+        <TopologyGroupBadge>{data.badge}</TopologyGroupBadge>
+        <TopologyGroupTitle>{data.label}</TopologyGroupTitle>
+        {data.subtitle && <TopologyGroupDescription>{data.subtitle}</TopologyGroupDescription>}
+        {(data.summary || status === 'error' || status === 'warning') && (
+          <TopologyGroupSummary>{data.summary}</TopologyGroupSummary>
+        )}
+      </TopologyGroupHeader>
+    </TopologyGroupSurface>
   )
 })
