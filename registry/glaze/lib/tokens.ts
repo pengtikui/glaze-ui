@@ -381,77 +381,98 @@ export const SPACING_TOKENS = [
   { v: 48, use: '页面分区' },
 ] as const
 
+export const FONT_ROUNDNESS_PRESETS = {
+  sharp: 0,
+  friendly: 50,
+  round: 100,
+} as const
+
+export type FontRoundnessPreset = keyof typeof FONT_ROUNDNESS_PRESETS
+
+export const FONT_FEATURE_PRESETS = {
+  /** 单层 a（α 形态），搭配高圆角更协调 */
+  singleStoryA: 'ss01',
+  /** 易混字符区分：带衬线 I、弯尾 l、底座 1、斜线 0 */
+  disambiguate: 'ss02',
+  /** 开口数字 4 / 6 / 9 */
+  openFigures: 'ss03',
+  /** 低圆角下仍保持圆形标点 */
+  roundDots: 'ss05',
+} as const
+
+export type FontFeaturePreset = keyof typeof FONT_FEATURE_PRESETS
+
 export const TYPOGRAPHY_SCALE = [
   {
     name: '数字 XL',
     sample: '1,284',
-    family: "'Plus Jakarta Sans', 'Noto Sans SC', sans-serif",
+    family: 'var(--font-display)',
     size: '68px',
     lh: '68px',
     weight: 800,
     ls: '-0.03em',
     color: 'var(--glaze-n900)',
-    spec: 'Jakarta 800 · 68 / 68 · 字距 -3%',
+    spec: 'Allo 800 · 68 / 68 · 字距 -3%',
   },
   {
     name: '数字 L',
     sample: '72%',
-    family: "'Plus Jakarta Sans', 'Noto Sans SC', sans-serif",
+    family: 'var(--font-display)',
     size: '48px',
     lh: '50px',
     weight: 800,
     ls: '-0.03em',
     color: 'var(--glaze-n900)',
-    spec: 'Jakarta 800 · 48 / 50',
+    spec: 'Allo 800 · 48 / 50',
   },
   {
     name: '数字 M',
     sample: '36.5',
-    family: "'Plus Jakarta Sans', 'Noto Sans SC', sans-serif",
+    family: 'var(--font-display)',
     size: '32px',
     lh: '36px',
     weight: 800,
     ls: '-0.02em',
     color: 'var(--glaze-n900)',
-    spec: 'Jakarta 800 · 32 / 36',
+    spec: 'Allo 800 · 32 / 36',
   },
   {
     name: '页面标题',
     sample: '页面标题',
-    family: "'Plus Jakarta Sans', 'Noto Sans SC', sans-serif",
+    family: 'var(--font-display)',
     size: '38px',
     lh: '46px',
     weight: 800,
     ls: '-0.02em',
     color: 'var(--glaze-sky-900)',
-    spec: 'Jakarta / 思源黑体 800 · 38 / 46',
+    spec: 'Allo / 思源黑体 800 · 38 / 46',
   },
   {
     name: '卡片标题',
     sample: '卡片标题',
-    family: "'Plus Jakarta Sans', 'Noto Sans SC', sans-serif",
+    family: 'var(--font-display)',
     size: '22px',
     lh: '28px',
     weight: 800,
     ls: '0',
     color: 'var(--glaze-n900)',
-    spec: 'Jakarta / 思源黑体 800 · 22 / 28',
+    spec: 'Allo / 思源黑体 800 · 22 / 28',
   },
   {
     name: '小标题',
     sample: '小标题',
-    family: "'Inter', 'Noto Sans SC', sans-serif",
+    family: 'var(--font-sans)',
     size: '17px',
     lh: '24px',
     weight: 700,
     ls: '0',
     color: 'var(--glaze-n900)',
-    spec: 'Inter / 思源黑体 700 · 17 / 24',
+    spec: 'Allo / 思源黑体 700 · 17 / 24',
   },
   {
     name: '正文',
     sample: '本周共处理 128 个请求，平均响应 42 毫秒。',
-    family: "'Inter', 'Noto Sans SC', sans-serif",
+    family: 'var(--font-sans)',
     size: '15px',
     lh: '24px',
     weight: 400,
@@ -462,7 +483,7 @@ export const TYPOGRAPHY_SCALE = [
   {
     name: '标签',
     sample: '今日请求',
-    family: "'Inter', 'Noto Sans SC', sans-serif",
+    family: 'var(--font-sans)',
     size: '14px',
     lh: '20px',
     weight: 500,
@@ -473,7 +494,7 @@ export const TYPOGRAPHY_SCALE = [
   {
     name: '说明',
     sample: '12:30 更新',
-    family: "'Inter', 'Noto Sans SC', sans-serif",
+    family: 'var(--font-sans)',
     size: '12px',
     lh: '16px',
     weight: 400,

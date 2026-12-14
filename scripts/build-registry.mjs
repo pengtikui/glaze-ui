@@ -393,8 +393,8 @@ function buildStylePayload(glazeCss) {
   return {
     cssVars: {
       theme: {
-        'font-display': '"Plus Jakarta Sans", "Noto Sans SC", system-ui, -apple-system, sans-serif',
-        'font-sans': '"Inter", "Noto Sans SC", system-ui, -apple-system, sans-serif',
+        'font-display': '"Allo", "Noto Sans SC", system-ui, -apple-system, sans-serif',
+        'font-sans': '"Allo", "Noto Sans SC", system-ui, -apple-system, sans-serif',
         'font-mono': '"JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace',
         'radius-tile': '28px',
         'radius-overlay': '20px',
@@ -407,7 +407,11 @@ function buildStylePayload(glazeCss) {
         'shadow-glaze-overlay': 'var(--glaze-shadow-overlay)',
         'shadow-glaze-modal': 'var(--glaze-shadow-modal)',
       },
-      light,
+      light: {
+        ...light,
+        'glaze-font-roundness': '50',
+        'glaze-font-features': 'normal',
+      },
       dark,
     },
     css: {
@@ -423,8 +427,15 @@ function buildStylePayload(glazeCss) {
       '.glaze-size-t': { 'grid-column': 'span 1', 'grid-row': 'span 2', 'min-height': '416px' },
       '.glaze-size-l': { 'grid-column': 'span 2', 'grid-row': 'span 2', 'min-height': '416px' },
       '.glaze-size-f': { 'grid-column': '1 / -1', 'grid-row': 'auto' },
-      '.font-glaze-display': { 'font-family': 'var(--font-display)' },
-      '.font-glaze-mono': { 'font-family': 'var(--font-mono)' },
+      '.font-glaze-display': {
+        'font-family': 'var(--font-display)',
+        'font-variation-settings': '"ROND" var(--glaze-font-display-roundness, var(--glaze-font-roundness))',
+      },
+      '.font-glaze-mono': {
+        'font-family': 'var(--font-mono)',
+        'font-variation-settings': 'normal',
+        'font-feature-settings': 'normal',
+      },
     },
   }
 }
@@ -994,6 +1005,12 @@ const foundationsMd = `# Glaze Design Foundations & Strict Rules for AI Agents
 2. **Cards** (\`@/components/cards/*\`, URL \`/cards\`): ${cardsApiList.length} specialized Bento tile components across S/W/T/L/F sizes.
 3. **Blocks** (\`@/components/blocks/*\`, URL \`/blocks\`): ${blocksApiList.length} reusable multi-component business modules (Auth, KPI Overview, CRUD Data Management, Pricing, Calendar Booking, AI Workbench, etc.).
 4. **Pages** (\`@/components/pages/*\`, URL \`/pages\`): ${pagesApiList.length} full end-to-end application pages previewable standalone at \`/view/pages/<slug>\`.
+
+## Typography
+- \`--font-display\` and \`--font-sans\` both use **Allo** (https://allo.joshpuckett.me/, variable \`wght\` 100–900 & \`opsz\` 9–32 with \`font-optical-sizing: auto\`) + \`Noto Sans SC\` for CJK; \`--font-mono\` uses \`JetBrains Mono\`.
+- Customize roundness globally via \`--glaze-font-roundness\` (0–100, default 50) and optionally split headings/KPIs via \`--glaze-font-display-roundness\`; toggle OpenType sets via \`--glaze-font-features\` (e.g. \`"ss02" 1\`).
+- Scoped utilities: \`font-glaze-sharp\` (0), \`font-glaze-friendly\` (50), \`font-glaze-round\` (100), or arbitrary \`font-glaze-round-<0..100>\` (e.g. \`font-glaze-round-25\`).
+- Consumers keeping default roundness (50) load \`import 'allo-font/friendly'\` (385 KB); consumers customizing \`ROND\` load \`import 'allo-font'\` (953 KB full variable font).
 
 ## Color Tokens
 - **9 Pastel Hue Families** (\`Hue\`): \`sky\`, \`mint\`, \`peach\`, \`lilac\`, \`rose\`, \`lemon\`, \`aqua\`, \`periwinkle\`, \`coral\` — each with 6 shades: \`50, 100, 300, 500, 700, 900\`.

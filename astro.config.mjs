@@ -5,8 +5,9 @@ import tailwindcss from '@tailwindcss/vite'
 
 const r = (rel) => new URL(rel, import.meta.url).pathname
 
-// Latin fonts: Astro's Fonts API downloads them at build time and serves them from our own
-// origin (inlined @font-face + preload, no render-blocking request to fonts.googleapis.com).
+// Latin fonts: Allo is self-hosted from `allo-font` (Friendly variable font, ROND 50,
+// optical size 9–32, weights 100–900 + true obliques); JetBrains Mono is downloaded at
+// build time via Astro's Fonts API and served from our own origin.
 // Noto Sans SC is NOT configured here: its ~100 unicode-range slices would inline ~94 KB of
 // @font-face rules into every page. BaseLayout loads it from @fontsource-variable instead,
 // as one cacheable, non-blocking stylesheet. Stacks are composed in src/styles/docs.css, so
@@ -21,6 +22,32 @@ const latinFont = (name, cssVariable, weights) => ({
   fallbacks: [],
   optimizedFallbacks: false,
 })
+
+const alloFont = {
+  provider: fontProviders.local(),
+  name: 'Allo',
+  cssVariable: '--font-allo',
+  fallbacks: [],
+  optimizedFallbacks: false,
+  options: {
+    variants: [
+      {
+        src: ['allo-font/fonts/webfonts/AlloVariableFriendly.woff2'],
+        weight: '100 900',
+        style: 'normal',
+      },
+      { src: ['allo-font/fonts/webfonts/Allo-ThinOblique.woff2'], weight: '100', style: 'italic' },
+      { src: ['allo-font/fonts/webfonts/Allo-ExtraLightOblique.woff2'], weight: '200', style: 'italic' },
+      { src: ['allo-font/fonts/webfonts/Allo-LightOblique.woff2'], weight: '300', style: 'italic' },
+      { src: ['allo-font/fonts/webfonts/Allo-Oblique.woff2'], weight: '400', style: 'italic' },
+      { src: ['allo-font/fonts/webfonts/Allo-MediumOblique.woff2'], weight: '500', style: 'italic' },
+      { src: ['allo-font/fonts/webfonts/Allo-SemiBoldOblique.woff2'], weight: '600', style: 'italic' },
+      { src: ['allo-font/fonts/webfonts/Allo-BoldOblique.woff2'], weight: '700', style: 'italic' },
+      { src: ['allo-font/fonts/webfonts/Allo-ExtraBoldOblique.woff2'], weight: '800', style: 'italic' },
+      { src: ['allo-font/fonts/webfonts/Allo-BlackOblique.woff2'], weight: '900', style: 'italic' },
+    ],
+  },
+}
 
 export default defineConfig({
   site: 'https://github.com/pengtikui/glaze-ui',
@@ -39,8 +66,7 @@ export default defineConfig({
   // Keep the floating dev toolbar out of the docs and standalone previews.
   devToolbar: { enabled: false },
   fonts: [
-    latinFont('Inter', '--font-inter', '400 700'),
-    latinFont('Plus Jakarta Sans', '--font-jakarta', '600 800'),
+    alloFont,
     latinFont('JetBrains Mono', '--font-jetbrains-mono', '400 600'),
   ],
   // Prefetch every internal link on hover/focus (viewport prefetching would fetch all 80+

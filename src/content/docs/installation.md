@@ -52,6 +52,21 @@ import './styles/glaze.css'
 npx shadcn@latest add @glaze/typeset
 ```
 
+### 字体（可选）
+
+西文与数字使用 [Allo](https://allo.joshpuckett.me/)：
+
+```bash
+npm install allo-font
+```
+
+| 场景 | 引入方式 | 体积 |
+| --- | --- | --- |
+| 默认柔和风格（`ROND 50`） | `import 'allo-font/friendly'` | 385 KB |
+| 自定义圆角（`ROND 0–100`）或标题正文分离 | `import 'allo-font'` | 953 KB |
+
+固定为某个非 `50` 的圆角值且需要压缩体积时，可用 `fonttools varLib.instancer` 固化 `ROND` 后自托管（约 385 KB）。
+
 ## 3. 加上 Provider
 
 ```tsx

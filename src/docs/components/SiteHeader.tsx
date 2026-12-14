@@ -5,6 +5,7 @@ import { SITE_CONFIG, type SearchIndex } from '@/docs/data/site'
 import { Link, useRouter } from '@/docs/router'
 import { ThemeToggle } from '@/components/ui/theme-toggle'
 import { PRESS_CLASS } from '@/lib/motion'
+import { DocsFontTuner } from './DocsFontTuner'
 import { GlazeLogo } from './GlazeLogo'
 
 const TOP_NAV = [
@@ -153,6 +154,8 @@ export function SiteHeader({ onOpenMobileMenu, showMobileMenuButton = false }: S
                 ⌘K
               </kbd>
             </button>
+
+            <DocsFontTuner />
 
             <ThemeToggle className="h-9.5 w-9.5 bg-glaze-n0 hover:bg-glaze-n100/80" />
 

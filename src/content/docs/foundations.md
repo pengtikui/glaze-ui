@@ -9,11 +9,69 @@ interactiveWidget: foundations
 ## 在代码里使用
 
 ```tsx
-import { HUE_PALETTES, TILE_THEMES, SEMANTIC_TOKENS, DATAVIZ_PALETTES } from '@/lib/tokens'
+import {
+  HUE_PALETTES,
+  TILE_THEMES,
+  SEMANTIC_TOKENS,
+  DATAVIZ_PALETTES,
+  FONT_ROUNDNESS_PRESETS,
+  FONT_FEATURE_PRESETS,
+} from '@/lib/tokens'
 import { DURATION, EASE_STANDARD, PRESS_CLASS } from '@/lib/motion'
 ```
 
 写界面时用 Token 类（`bg-glaze-n25`、`text-glaze-n900`、`bg-glaze-sky-100`…），不要写死 Hex 或 `bg-white`，否则暗色模式不生效。
+
+## 字体自定义
+
+西文与数字默认使用 [Allo](https://allo.joshpuckett.me/)（`ROND 50`、`font-optical-sizing: auto`），中文回退思源黑体，代码使用 JetBrains Mono。修改 `ROND` 需要引入完整可变字体 `import 'allo-font'`（见 [安装](/docs/installation)）。
+
+### 全局变量
+
+在引入 `glaze.css` 之后覆盖 `:root` 变量：
+
+```css
+:root {
+  /* 0 利落 · 50 柔和（默认）· 100 圆润 */
+  --glaze-font-roundness: 25;
+
+  /* 可选：标题与大数字（.font-glaze-display / .typeset 标题）单独圆角 */
+  --glaze-font-display-roundness: 75;
+
+  /* 可选：OpenType 特性 */
+  --glaze-font-features: "ss02" 1;
+}
+```
+
+### 预设与局部覆盖
+
+用工具类挂在 `<html>` 做全局预设，或挂在单个 `<Tile>` / 区块上做局部覆盖：
+
+| 类名 | 效果 |
+| --- | --- |
+| `font-glaze-sharp` | `ROND 0`（利落） |
+| `font-glaze-friendly` | `ROND 50`（默认柔和） |
+| `font-glaze-round` | `ROND 100`（圆润） |
+| `font-glaze-round-<0..100>` | 任意整数圆角，如 `font-glaze-round-25` |
+
+### 常用 OpenType 特性
+
+| 特性 | 效果 |
+| --- | --- |
+| `"ss01" 1` | 单层 `a`（搭配高圆角更协调） |
+| `"ss02" 1` | 区分 `I`、`l`、`1`、`0` |
+| `"ss03" 1` | 开口 `4`、`6`、`9` |
+| `"ss05" 1` | 低圆角下保持圆形标点 |
+
+### 运行时切换
+
+需要按主题或用户设置动态修改时，直接写根节点 CSS 变量即可：
+
+```ts
+document.documentElement.style.setProperty('--glaze-font-roundness', '80')
+```
+
+视觉尺寸轴（`opsz` 9–32）默认随字号自动调整；如需全部锁定为正文比例，设置 `font-optical-sizing: none`。
 
 ## 暗色模式
 

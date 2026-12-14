@@ -1,8 +1,8 @@
 @import "tailwindcss";
 
 @theme {
-  --font-display: "Plus Jakarta Sans", "Noto Sans SC", system-ui, -apple-system, sans-serif;
-  --font-sans: "Inter", "Noto Sans SC", system-ui, -apple-system, sans-serif;
+  --font-display: "Allo", "Noto Sans SC", system-ui, -apple-system, sans-serif;
+  --font-sans: "Allo", "Noto Sans SC", system-ui, -apple-system, sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
 
   --radius-tile: 28px;
@@ -101,6 +101,15 @@
   --shadow-glaze-knob: var(--glaze-shadow-knob);
   --shadow-glaze-overlay: var(--glaze-shadow-overlay);
   --shadow-glaze-modal: var(--glaze-shadow-modal);
+}
+
+/* Font customization tokens (Allo ROND axis & OpenType features).
+   Kept on :root alone so `.light` / `.glaze-on-dark` subtrees never reset them.
+   `--glaze-font-display-roundness` is intentionally unset here so `.font-glaze-display`
+   inherits `--glaze-font-roundness` unless overridden separately. */
+:root {
+  --glaze-font-roundness: 50;
+  --glaze-font-features: normal;
 }
 
 /* Light values. `.glaze-on-dark` re-applies the light scales inside surfaces that stay
@@ -428,6 +437,9 @@ body {
   background-color: var(--glaze-canvas);
   color: var(--glaze-n900);
   font-family: var(--font-sans);
+  font-optical-sizing: auto;
+  font-variation-settings: "ROND" var(--glaze-font-roundness);
+  font-feature-settings: var(--glaze-font-features);
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   font-variant-numeric: tabular-nums;
@@ -577,12 +589,41 @@ body {
   animation: glaze-caret 1s step-end infinite;
 }
 
-/* Display typography helper */
+/* Display & mono typography helpers */
 .font-glaze-display {
   font-family: var(--font-display);
+  font-variation-settings: "ROND" var(--glaze-font-display-roundness, var(--glaze-font-roundness));
 }
 .font-glaze-mono {
   font-family: var(--font-mono);
+  font-variation-settings: normal;
+  font-feature-settings: normal;
+}
+
+/* Allo roundness presets & arbitrary integer utility (`font-glaze-round-0` .. `font-glaze-round-100`).
+   Sets both CSS vars and `font-variation-settings` so subtree overrides take effect immediately. */
+@utility font-glaze-sharp {
+  --glaze-font-roundness: 0;
+  --glaze-font-display-roundness: 0;
+  font-variation-settings: "ROND" 0;
+}
+
+@utility font-glaze-friendly {
+  --glaze-font-roundness: 50;
+  --glaze-font-display-roundness: 50;
+  font-variation-settings: "ROND" 50;
+}
+
+@utility font-glaze-round {
+  --glaze-font-roundness: 100;
+  --glaze-font-display-roundness: 100;
+  font-variation-settings: "ROND" 100;
+}
+
+@utility font-glaze-round-* {
+  --glaze-font-roundness: --value(integer);
+  --glaze-font-display-roundness: --value(integer);
+  font-variation-settings: "ROND" var(--glaze-font-roundness);
 }
 
 /* Crisp focus ring */
