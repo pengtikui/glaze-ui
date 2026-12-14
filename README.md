@@ -80,3 +80,9 @@ pnpm run deploy           # 构建并 wrangler deploy 到 Cloudflare Workers
 - `/cards` — 156 张卡片（单独预览 `/view/cards/:slug`）
 - `/blocks` — 17 个区块（单独预览 `/view/blocks/:slug`）
 - `/pages` — 19 个页面（单独预览 `/view/pages/:slug`）
+
+---
+
+## 协议
+
+[MIT](./LICENSE)
