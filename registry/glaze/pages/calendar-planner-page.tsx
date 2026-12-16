@@ -118,13 +118,13 @@ export function CalendarPlannerPage() {
 
   return (
     <div className="min-h-screen bg-glaze-canvas text-glaze-n900">
-      <div className="mx-auto flex max-w-[1380px] flex-col gap-6 px-4 py-8 sm:px-6">
+      <div className="mx-auto flex max-w-312 flex-col gap-8 px-4 py-8 sm:px-6 sm:py-10">
         <header className="flex flex-wrap items-end justify-between gap-4">
-          <h1 className="m-0 font-glaze-display text-[32px] leading-10 font-extrabold tracking-[-0.02em] text-glaze-sky-900">
+          <h1 className="m-0 font-glaze-display text-[32px] leading-[36px] font-extrabold tracking-[-0.02em] text-glaze-sky-900 sm:text-[38px] sm:leading-[46px]">
             团队日程
           </h1>
 
-          <div className="flex flex-wrap items-center gap-2.5">
+          <div className="flex flex-wrap items-center gap-3">
             <SegmentedControl
               size="sm"
               value={mode}
@@ -135,7 +135,7 @@ export function CalendarPlannerPage() {
               ]}
             />
             <Button variant="primary" size="sm" onClick={() => setDrawerOpen(true)}>
-              <CalendarPlus size={15} weight="bold" />
+              <CalendarPlus size={16} weight="bold" />
               <span>新建日程</span>
             </Button>
           </div>
@@ -144,7 +144,7 @@ export function CalendarPlannerPage() {
         {mode === 'booking' ? (
           <CalendarBookingBlock />
         ) : (
-          <div className="grid grid-cols-1 items-stretch gap-5 lg:grid-cols-12">
+          <div className="grid grid-cols-1 items-stretch gap-4 lg:grid-cols-12">
             <aside className="flex flex-col gap-4 lg:col-span-4 xl:col-span-3">
               <Tile tone="white" className="min-h-0 items-center justify-start p-4">
                 <Calendar
@@ -158,18 +158,18 @@ export function CalendarPlannerPage() {
                 />
               </Tile>
 
-              <Tile tone="white" className="min-h-0 justify-start gap-3.5 p-5">
-                <span className="font-glaze-display text-[15px] font-extrabold text-glaze-sky-900">
+              <Tile tone="white" className="min-h-0 justify-start gap-4">
+                <span className="text-[17px] leading-[24px] font-bold text-glaze-sky-900">
                   我的日历
                 </span>
-                <div className="flex flex-col gap-2.5">
+                <div className="flex flex-col gap-3">
                   {[
                     { key: 'design', label: '产品与设计评审', hue: 'periwinkle' as Hue },
                     { key: 'eng', label: '研发与架构同步', hue: 'sky' as Hue },
                     { key: 'customer', label: '客户演示与商务', hue: 'mint' as Hue },
                   ].map((item) => (
                     <div key={item.key} className="flex items-center justify-between gap-2">
-                      <label className="inline-flex cursor-pointer items-center gap-2.5 text-[14px] font-medium text-glaze-n900 select-none">
+                      <label className="inline-flex cursor-pointer items-center gap-2.5 text-[14px] leading-[20px] font-medium text-glaze-n900 select-none">
                         <Checkbox
                           checked={enabledCals[item.key]}
                           onCheckedChange={(v) =>
@@ -187,23 +187,23 @@ export function CalendarPlannerPage() {
                 </div>
               </Tile>
 
-              <Tile tone="sky-dark" className="min-h-0 justify-start gap-1.5 p-5">
-                <span className="text-[12px] text-glaze-n0/70">选中日期</span>
-                <span className="font-glaze-display text-[22px] font-extrabold text-glaze-n0">
+              <Tile tone="sky-dark" className="min-h-0 justify-start gap-2">
+                <span className="text-[12px] leading-[16px] text-(--tile-soft)">选中日期</span>
+                <span className="font-glaze-display text-[22px] leading-[28px] font-extrabold text-(--tile-ink)">
                   {selectedDate ? format(selectedDate, 'MM 月 dd 日') : '本周'}
                 </span>
-                <span className="text-[12.5px] text-glaze-n0/80">
+                <span className="text-[14px] leading-[20px] text-(--tile-soft)">
                   本周 {visibleEvents.length} 场会议
                 </span>
               </Tile>
             </aside>
 
             <main className="flex flex-col lg:col-span-8 xl:col-span-9">
-              <Tile tone="white" className="h-full flex-1 justify-start gap-4 p-5">
+              <Tile tone="white" className="h-full flex-1 justify-start gap-4">
                 <div className="flex items-center justify-between">
-                  <span className="font-glaze-display text-[18px] font-extrabold text-glaze-sky-900">
+                  <h2 className="m-0 font-glaze-display text-[22px] leading-[28px] font-extrabold text-glaze-sky-900">
                     2026 年 11 月第 4 周
-                  </span>
+                  </h2>
                   <StatusPill status="normal" size="sm">{`${visibleEvents.length} 项日程`}</StatusPill>
                 </div>
 
@@ -213,19 +213,19 @@ export function CalendarPlannerPage() {
                     return (
                       <div
                         key={wd.idx}
-                        className="flex min-h-[460px] flex-col gap-2.5 rounded-inner bg-glaze-n25 p-3"
+                        className="flex min-h-[460px] flex-col gap-3 rounded-inner bg-glaze-n25 p-3"
                       >
                         <div className="flex items-baseline justify-between border-b border-glaze-n100 pb-2">
-                          <span className="font-glaze-display text-[14px] font-extrabold text-glaze-sky-900">
+                          <span className="font-glaze-display text-[14px] leading-[20px] font-extrabold text-glaze-sky-900">
                             {wd.label}
                           </span>
-                          <span className="font-glaze-mono text-[11px] font-semibold text-glaze-n500">
+                          <span className="font-glaze-mono text-[12px] leading-[16px] font-semibold text-glaze-n600">
                             {wd.date}
                           </span>
                         </div>
 
                         {dayEvents.length === 0 ? (
-                          <div className="flex flex-1 items-center justify-center text-[12px] text-glaze-n500">
+                          <div className="flex flex-1 items-center justify-center text-[12px] leading-[16px] text-glaze-n500">
                             无日程
                           </div>
                         ) : (
@@ -244,18 +244,18 @@ export function CalendarPlannerPage() {
                                 className="flex cursor-pointer flex-col gap-2 rounded-inner p-3 transition-transform hover:-translate-y-0.5"
                                 style={{ backgroundColor: pal[100], color: pal[900] }}
                               >
-                                <div className="flex items-center justify-between text-[11px] font-bold">
+                                <div className="flex items-center justify-between text-[12px] leading-[16px] font-semibold">
                                   <span className="inline-flex items-center gap-1 tabular-nums">
-                                    <Clock size={12} weight="bold" />
+                                    <Clock size={14} weight="bold" />
                                     {ev.time}
                                   </span>
                                   <span>{ev.duration}</span>
                                 </div>
-                                <div className="text-[13px] leading-snug font-extrabold">
+                                <div className="text-[14px] leading-[20px] font-bold">
                                   {ev.title}
                                 </div>
-                                <div className="flex items-center gap-1 text-[11px] opacity-80">
-                                  <MapPin size={11} />
+                                <div className="flex items-center gap-1 text-[12px] leading-[16px] opacity-80">
+                                  <MapPin size={14} />
                                   <span className="truncate">{ev.location}</span>
                                 </div>
                                 <div className="flex items-center justify-between pt-1">
@@ -264,8 +264,8 @@ export function CalendarPlannerPage() {
                                       <Avatar key={a} hue={ev.hue} size="xs"><AvatarFallback>{a}</AvatarFallback></Avatar>
                                     ))}
                                   </div>
-                                  <HueTag hue={ev.hue} size="xs">
-                                    <Users size={10} />
+                                  <HueTag hue={ev.hue} size="sm">
+                                    <Users size={14} />
                                     {ev.attendees.length}
                                   </HueTag>
                                 </div>

@@ -116,13 +116,13 @@ export function PromptInputAttachment({
     >
       <span style={{ color: palette[700] }} className="shrink-0">
         {kind === 'image' ? (
-          <ImageIcon size={13} weight="duotone" />
+          <ImageIcon size={14} weight="duotone" />
         ) : (
-          <FileText size={13} weight="duotone" />
+          <FileText size={14} weight="duotone" />
         )}
       </span>
       <span className="truncate">{name}</span>
-      {size && <span className="shrink-0 text-[10.5px] opacity-65">{size}</span>}
+      {size && <span className="shrink-0 text-[12px] opacity-65">{size}</span>}
       {onRemove && (
         <button
           type="button"
@@ -130,7 +130,7 @@ export function PromptInputAttachment({
           onClick={onRemove}
           className="ml-0.5 inline-flex h-4 w-4 shrink-0 cursor-pointer items-center justify-center rounded-full hover:bg-glaze-n900/10"
         >
-          <X size={10} weight="bold" />
+          <X size={14} weight="bold" />
         </button>
       )}
     </div>

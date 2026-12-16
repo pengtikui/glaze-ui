@@ -40,10 +40,10 @@ export function SmartHomeDemoPage() {
     <div className="flex flex-col gap-8">
       <header className="flex flex-wrap items-end justify-between gap-4">
         <div className="flex flex-col gap-1.5">
-          <h1 className="m-0 font-glaze-display text-[36px] sm:text-[40px] leading-11 font-extrabold tracking-[-0.02em] text-glaze-sky-900">
+          <h1 className="m-0 font-glaze-display text-[32px] leading-[36px] font-extrabold tracking-[-0.02em] text-glaze-sky-900 sm:text-[38px] sm:leading-[46px]">
             客厅 23.4°C
           </h1>
-          <p className="m-0 text-[15px] text-glaze-n700">
+          <p className="m-0 text-[15px] leading-[24px] text-glaze-n700">
             62 台设备在线 · 当前功率 420W · PM2.5 11（优）
           </p>
         </div>
@@ -94,7 +94,7 @@ export function SmartHomeDemoPage() {
         />
 
         <FloorPlanSensorCard
-          tone="aqua"
+          tone="white"
           title="房间环境"
           rooms={[
             { name: '客厅', temp: '23.4°', humidity: '52%', lightOn: true, hue: 'peach' },
@@ -123,7 +123,7 @@ export function SmartHomeDemoPage() {
         />
 
         <ScheduleAgendaCard
-          tone="sky"
+          tone="white"
           dateLabel="今日自动化"
           events={[
             { time: '07:30', title: '主卧窗帘开启', room: '日出唤醒 · 已执行', hue: 'peach' },
@@ -148,10 +148,10 @@ export function SmartHomeDemoPage() {
           tone="white"
           label="快捷操作"
           actions={[
-            { id: 'a1', label: '全屋关灯', icon: <Lamp size={15} />, hue: 'peach', onClick: () => toast({ title: '已关闭全屋灯光', status: 'info' }) },
-            { id: 'a2', label: '新风强排', icon: <Fan size={15} />, hue: 'aqua', onClick: () => toast({ title: '新风强排已开启，15 分钟后关闭', status: 'normal' }) },
-            { id: 'a3', label: '影院模式', icon: <Television size={15} />, hue: 'lilac', onClick: () => handleScene('movie') },
-            { id: 'a4', label: '锁门', icon: <LockKey size={15} />, hue: 'mint', onClick: () => toast({ title: '入户门已反锁', status: 'normal' }) },
+            { id: 'a1', label: '全屋关灯', icon: <Lamp size={16} />, hue: 'peach', onClick: () => toast({ title: '已关闭全屋灯光', status: 'info' }) },
+            { id: 'a2', label: '新风强排', icon: <Fan size={16} />, hue: 'aqua', onClick: () => toast({ title: '新风强排已开启，15 分钟后关闭', status: 'normal' }) },
+            { id: 'a3', label: '影院模式', icon: <Television size={16} />, hue: 'lilac', onClick: () => handleScene('movie') },
+            { id: 'a4', label: '锁门', icon: <LockKey size={16} />, hue: 'mint', onClick: () => toast({ title: '入户门已反锁', status: 'normal' }) },
           ]}
         />
 
@@ -183,7 +183,7 @@ export function SmartHomeDemoPage() {
         />
 
         <WeatherForecastCard
-          tone="sky"
+          tone="white"
           location="未来五天"
           days={[
             { day: '今天', high: 22, low: 14, rain: '10%' },

@@ -18,7 +18,7 @@ export function IncidentLogCard({
       <div className="flex items-center justify-between">
         <div className="flex items-center gap-2">
           <WarningCircle size={20} weight="duotone" className="text-glaze-coral-500" />
-          <span className="font-glaze-display text-[20px] font-extrabold">{title}</span>
+          <span className="font-glaze-display text-[22px] font-extrabold">{title}</span>
         </div>
         <HueTag hue="coral" size="sm">
           近 24 小时
@@ -32,14 +32,14 @@ export function IncidentLogCard({
           >
             <div className="min-w-0 flex-1">
               <div className="flex items-center gap-2">
-                <span className="shrink-0 font-glaze-mono text-[11px] font-bold text-glaze-n500 whitespace-nowrap">
+                <span className="shrink-0 font-glaze-mono text-[12px] font-bold text-glaze-n500 whitespace-nowrap">
                   {inc.id}
                 </span>
-                <span className="truncate text-[13px] font-bold text-glaze-n900">
+                <span className="truncate text-[14px] font-bold text-glaze-n900">
                   {inc.title}
                 </span>
               </div>
-              <div className="mt-0.5 truncate text-[11px] text-glaze-n600">
+              <div className="mt-0.5 truncate text-[12px] text-glaze-n600">
                 影响：{inc.service} · {inc.time}
               </div>
             </div>

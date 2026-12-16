@@ -30,17 +30,17 @@ export function QuotaCard({
         </span>
       </div>
       <div className="flex flex-wrap items-baseline gap-1.5">
-        <span className="font-glaze-display text-[36px] leading-none font-extrabold tabular-nums">
+        <span className="font-glaze-display text-[32px] leading-none font-extrabold tabular-nums">
           {used.toLocaleString()}
         </span>
-        <span className="text-[13px] font-medium whitespace-nowrap" style={{ color: theme.soft }}>
+        <span className="text-[14px] font-medium whitespace-nowrap" style={{ color: theme.soft }}>
           / {total.toLocaleString()} {unit}
         </span>
       </div>
       <div className="flex flex-col gap-1.5">
         <Progress value={pct} />
         {resetNote && (
-          <span className="text-[11px]" style={{ color: theme.soft }}>
+          <span className="text-[12px]" style={{ color: theme.soft }}>
             {resetNote}
           </span>
         )}

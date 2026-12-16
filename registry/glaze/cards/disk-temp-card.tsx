@@ -27,7 +27,7 @@ export function DiskTempCard({
       </div>
       <div className="flex items-center justify-between">
         <div>
-          <div className="font-glaze-display text-[44px] leading-none font-extrabold">
+          <div className="font-glaze-display text-[48px] leading-none font-extrabold">
             {tempC}°
           </div>
           <div className="mt-1 text-[12px]" style={{ color: theme.soft }}>

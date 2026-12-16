@@ -13,7 +13,7 @@ export function Radio({
       data-slot="radio"
       className={cn(
         'relative box-border inline-flex h-5 w-5 shrink-0 cursor-pointer items-center justify-center rounded-full border-[1.5px] p-0 outline-none',
-        'transition-[transform,border-color,background-color] duration-150 ease-[cubic-bezier(0.2,0,0,1)] active:[transform:scale(0.95)]',
+        'transition-[transform,border-color,background-color] duration-150 ease-[cubic-bezier(0.2,0,0,1)] active:[transform:scale(0.97)]',
         'border-glaze-n300 bg-glaze-n0 hover:border-glaze-n500',
         'data-checked:border-glaze-n900 data-checked:bg-glaze-inverse',
         'focus-visible:ring-2 focus-visible:ring-glaze-periwinkle-500 focus-visible:ring-offset-2',

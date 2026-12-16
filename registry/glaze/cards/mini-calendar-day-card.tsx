@@ -19,7 +19,7 @@ export function MiniCalendarDayCard({
     <Tile size="s" tone={tone} className="justify-between">
       <div className="flex items-center justify-between">
         <span
-          className="rounded-full px-2.5 py-0.5 text-[11px] font-bold"
+          className="rounded-full px-2.5 py-0.5 text-[12px] font-bold"
           style={{ backgroundColor: theme.accent, color: 'var(--glaze-on-accent)' }}
         >
           {month}
@@ -28,7 +28,7 @@ export function MiniCalendarDayCard({
           {weekday}
         </span>
       </div>
-      <div className="font-glaze-display text-[60px] leading-none font-extrabold tracking-[-0.04em]">
+      <div className="font-glaze-display text-[68px] leading-[68px] font-extrabold tracking-[-0.04em]">
         {day}
       </div>
       <span className="text-[12px] font-medium" style={{ color: theme.soft }}>

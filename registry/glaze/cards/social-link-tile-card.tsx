@@ -73,7 +73,7 @@ export function SocialLinkTileCard({
       </div>
 
       <div className="relative flex min-w-0 flex-col gap-0.5">
-        <span className="truncate font-glaze-display text-[18px] leading-snug font-extrabold">
+        <span className="truncate font-glaze-display text-[17px] leading-snug font-extrabold">
           {title}
         </span>
         <span className="truncate font-glaze-mono text-[12px]" style={{ color: theme.soft }}>
@@ -84,7 +84,7 @@ export function SocialLinkTileCard({
       {badge && (
         <div className="relative">
           <span
-            className="inline-flex items-center rounded-full px-3 py-1 text-[11.5px] font-bold"
+            className="inline-flex items-center rounded-full px-3 py-1 text-[12px] font-bold"
             style={{
               backgroundColor: theme.dark
                 ? alpha(theme.ink, 16)

@@ -7111,6 +7111,7 @@
         "@glaze/form",
         "@glaze/hue-tag",
         "@glaze/input",
+        "@glaze/item-icon",
         "@glaze/resizable",
         "@glaze/scroll-area",
         "@glaze/sidebar",
@@ -7251,6 +7252,7 @@
         "@glaze/feature-icon",
         "@glaze/hue-tag",
         "@glaze/input",
+        "@glaze/item-icon",
         "@glaze/progress",
         "@glaze/radio",
         "@glaze/radio-group",
@@ -7345,7 +7347,8 @@
       "title": "Page 07 · AI 工作台",
       "description": "AI 对话与结果预览，可切换到运行状况看板。",
       "dependencies": [
-        "@phosphor-icons/react"
+        "@phosphor-icons/react",
+        "kubai-icons-react"
       ],
       "registryDependencies": [
         "@glaze/ai-agent-status-card",
@@ -7368,6 +7371,7 @@
         "@glaze/button",
         "@glaze/chain-of-thought",
         "@glaze/conversation",
+        "@glaze/feature-icon",
         "@glaze/grid",
         "@glaze/hue-tag",
         "@glaze/prompt-input",
@@ -7398,10 +7402,12 @@
       "title": "Page 08 · 网络拓扑",
       "description": "云架构和机房网络的拓扑图，可追踪上下游、模拟故障。",
       "dependencies": [
-        "@phosphor-icons/react"
+        "@phosphor-icons/react",
+        "kubai-icons-react"
       ],
       "registryDependencies": [
         "@glaze/button",
+        "@glaze/feature-icon",
         "@glaze/hue-tag",
         "@glaze/segmented-control",
         "@glaze/status-dot",
@@ -7432,10 +7438,12 @@
       "title": "Page 09 · 家庭网络拓扑",
       "description": "家庭网络布线和自建服务的拓扑图。",
       "dependencies": [
-        "@phosphor-icons/react"
+        "@phosphor-icons/react",
+        "kubai-icons-react"
       ],
       "registryDependencies": [
         "@glaze/button",
+        "@glaze/feature-icon",
         "@glaze/hue-tag",
         "@glaze/segmented-control",
         "@glaze/status-dot",

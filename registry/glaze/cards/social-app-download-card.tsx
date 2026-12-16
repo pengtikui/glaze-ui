@@ -75,7 +75,7 @@ export function SocialAppDownloadCard({
       <div className="flex items-start justify-between gap-3.5">
         <div className="flex min-w-0 items-center gap-3.5">
           <div
-            className="flex h-14 w-14 shrink-0 items-center justify-center overflow-hidden rounded-[18px]"
+            className="flex h-14 w-14 shrink-0 items-center justify-center overflow-hidden rounded-inner"
             style={{
               background: appIconSrc
                 ? undefined
@@ -92,19 +92,19 @@ export function SocialAppDownloadCard({
 
           <div className="min-w-0">
             <div className="flex items-center gap-2">
-              <span className="truncate font-glaze-display text-[19px] leading-tight font-extrabold">
+              <span className="truncate font-glaze-display text-[22px] leading-tight font-extrabold">
                 {appName}
               </span>
               <SocialPlatformBadge platform={store} size="xs" />
             </div>
             {tagline && (
-              <div className="truncate text-[12.5px]" style={{ color: theme.soft }}>
+              <div className="truncate text-[12px]" style={{ color: theme.soft }}>
                 {tagline}
               </div>
             )}
-            <div className="mt-1 flex items-center gap-2 font-glaze-mono text-[11px]" style={{ color: theme.soft }}>
+            <div className="mt-1 flex items-center gap-2 font-glaze-mono text-[12px]" style={{ color: theme.soft }}>
               <span className="inline-flex items-center gap-0.5 font-bold" style={{ color: theme.ink }}>
-                <Star size={12} weight="fill" style={{ color: HUE_PALETTES.peach[500] }} />
+                <Star size={14} weight="fill" style={{ color: HUE_PALETTES.peach[500] }} />
                 <span>{rating}</span>
               </span>
               <span>·</span>
@@ -117,7 +117,7 @@ export function SocialAppDownloadCard({
         <button
           type="button"
           onClick={handleGet}
-          className={`inline-flex h-9 shrink-0 cursor-pointer items-center gap-1.5 rounded-full px-4 text-[12.5px] font-extrabold whitespace-nowrap glaze-focus ${PRESS_CLASS}`}
+          className={`inline-flex h-9 shrink-0 cursor-pointer items-center gap-1.5 rounded-full px-4 text-[12px] font-extrabold whitespace-nowrap glaze-focus ${PRESS_CLASS}`}
           style={{
             backgroundColor:
               phase === 'done'
@@ -153,7 +153,7 @@ export function SocialAppDownloadCard({
 
       <div className="flex flex-wrap items-center justify-between gap-2">
         <span
-          className="rounded-full px-3 py-1 text-[11.5px] font-semibold"
+          className="rounded-full px-3 py-1 text-[12px] font-semibold"
           style={{ backgroundColor: chipBg, color: theme.soft }}
         >
           {category}
@@ -163,7 +163,7 @@ export function SocialAppDownloadCard({
           {devices.map((dev) => (
             <span
               key={dev}
-              className="rounded-full px-2.5 py-0.5 font-glaze-mono text-[10.5px] font-bold"
+              className="rounded-full px-2.5 py-0.5 font-glaze-mono text-[12px] font-bold"
               style={{ backgroundColor: chipBg, color: theme.ink }}
             >
               {dev}

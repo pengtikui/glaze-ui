@@ -76,7 +76,7 @@ const WIDGETS: BuilderWidget[] = [
     id: 'requests',
     title: '今日请求',
     size: 's',
-    render: () => <MetricCard tone="sky" label="今日请求" value="48.2" unit="k" />,
+    render: () => <MetricCard tone="sky-dark" label="今日请求" value="48.2" unit="k" />,
   },
   {
     id: 'storage',
@@ -257,9 +257,9 @@ function SortableSlot({
             aria-label={`拖拽移动「${widget.title}」`}
             className="absolute inset-0 z-10 cursor-grab touch-none rounded-tile bg-transparent outline-2 outline-offset-[-2px] outline-glaze-periwinkle-300 outline-dashed focus-visible:outline-glaze-periwinkle-500 focus-visible:outline-solid active:cursor-grabbing"
           />
-          <div className="pointer-events-none absolute top-3 right-3 z-20 flex items-center gap-1.5">
-            <span className="inline-flex h-8 items-center gap-1.5 rounded-full bg-glaze-inverse px-3 text-[11.5px] font-semibold text-glaze-on-inverse">
-              <ArrowsOutCardinal size={13} weight="bold" />
+          <div className="pointer-events-none absolute top-3 right-3 z-20 flex items-center gap-2">
+            <span className="inline-flex h-8 items-center gap-1.5 rounded-full bg-glaze-inverse px-3 text-[12px] leading-[16px] font-semibold text-glaze-on-inverse">
+              <ArrowsOutCardinal size={14} weight="bold" />
               {widget.title}
             </span>
             <button
@@ -304,12 +304,12 @@ export function DashboardBuilderPage() {
     <div className="flex flex-col gap-8">
       <header className="flex flex-wrap items-end justify-between gap-4">
         <div className="flex flex-col gap-1.5">
-          <h1 className="m-0 font-glaze-display text-[36px] leading-11 font-extrabold tracking-[-0.02em] text-glaze-sky-900 sm:text-[40px]">
+          <h1 className="m-0 font-glaze-display text-[32px] leading-[36px] font-extrabold tracking-[-0.02em] text-glaze-sky-900 sm:text-[38px] sm:leading-[46px]">
             经营看板
           </h1>
         </div>
 
-        <div className="flex flex-wrap items-center gap-2.5">
+        <div className="flex flex-wrap items-center gap-3">
           <StatusPill status={editing ? 'warning' : 'normal'}>{editing ? '编辑中' : `已显示 ${visible.length} / ${WIDGETS.length}`}</StatusPill>
           <Button variant="secondary" onClick={() => setLibraryOpen(true)}>
             <SquaresFour size={16} weight="bold" />
@@ -362,8 +362,8 @@ export function DashboardBuilderPage() {
       </DragDropProvider>
 
       {visible.length === 0 && (
-        <div className="flex flex-col items-center gap-2 rounded-tile bg-glaze-n0 py-16 text-center">
-          <span className="font-glaze-display text-[17px] font-extrabold text-glaze-sky-900">还没有卡片</span>
+        <div className="flex flex-col items-center gap-3 rounded-tile bg-glaze-n0 py-16 text-center">
+          <span className="text-[17px] leading-[24px] font-bold text-glaze-sky-900">还没有卡片</span>
           <Button variant="secondary" size="sm" onClick={() => setLibraryOpen(true)}>
             选择卡片
           </Button>
@@ -388,7 +388,7 @@ export function DashboardBuilderPage() {
                     key={widget.id}
                     className="flex cursor-pointer items-center justify-between gap-3 rounded-inner bg-glaze-n25 px-4 py-3"
                   >
-                    <span className="min-w-0 truncate text-[13.5px] font-bold text-glaze-n900">{widget.title}</span>
+                    <span className="min-w-0 truncate text-[14px] leading-[20px] font-semibold text-glaze-n900">{widget.title}</span>
                     <Switch checked={shown} onCheckedChange={(checked) => setHidden(widget.id, !checked)} />
                   </label>
                 )

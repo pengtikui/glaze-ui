@@ -68,9 +68,9 @@ export function ToolCallHeader({
     >
       <div className="flex min-w-0 items-center gap-2">
         <span className="inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-[8px] bg-glaze-n0 text-glaze-sky-900">
-          {icon ?? <Wrench size={13} weight="duotone" />}
+          {icon ?? <Wrench size={14} weight="duotone" />}
         </span>
-        <span className="truncate font-glaze-mono text-[12.5px] font-bold text-glaze-n900">
+        <span className="truncate font-glaze-mono text-[12px] font-bold text-glaze-n900">
           {name}
         </span>
         {title && (
@@ -79,7 +79,7 @@ export function ToolCallHeader({
       </div>
       <div className="flex shrink-0 items-center gap-2">
         {duration && (
-          <span className="font-glaze-mono text-[11px] text-glaze-n500">{duration}</span>
+          <span className="font-glaze-mono text-[12px] text-glaze-n500">{duration}</span>
         )}
         <StatusPill status={mapped.status} size="sm">{mapped.label}</StatusPill>
         <CaretDown
@@ -117,7 +117,7 @@ export interface ToolCallInputProps extends Omit<React.ComponentProps<'div'>, 'c
 export function ToolCallInput({ input, label = '调用参数', className, ...props }: ToolCallInputProps) {
   return (
     <div data-slot="tool-call-input" className={cn('flex flex-col gap-1', className)} {...props}>
-      <span className="text-[11px] font-bold tracking-[0.04em] text-glaze-n500 uppercase">
+      <span className="text-[12px] font-bold tracking-[0.04em] text-glaze-n500 uppercase">
         {label}
       </span>
       <pre className="m-0 overflow-x-auto rounded-item bg-glaze-n0 p-3 font-glaze-mono text-[12px] leading-relaxed text-glaze-n900">
@@ -152,7 +152,7 @@ export function ToolCallOutput({
     >
       <span
         className={cn(
-          'text-[11px] font-bold tracking-[0.04em] uppercase',
+          'text-[12px] font-bold tracking-[0.04em] uppercase',
           isError ? 'text-glaze-coral-700' : 'text-glaze-n500',
         )}
       >

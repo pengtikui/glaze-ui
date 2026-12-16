@@ -82,10 +82,10 @@ export function SocialSupportCard({
             )}
           </AvatarGroup>
           <span
-            className="inline-flex items-center gap-1 rounded-full px-2 py-0.5 font-glaze-mono text-[10.5px] font-bold"
+            className="inline-flex items-center gap-1 rounded-full px-2 py-0.5 font-glaze-mono text-[12px] font-bold"
             style={{ backgroundColor: chipBg, color: theme.ink }}
           >
-            <Heart size={10} weight="fill" style={{ color: HUE_PALETTES.rose[500] }} />
+            <Heart size={14} weight="fill" style={{ color: HUE_PALETTES.rose[500] }} />
             <span className="tabular-nums">{count}</span>
           </span>
         </div>
@@ -96,7 +96,7 @@ export function SocialSupportCard({
           {title}
         </span>
         {subtitle && (
-          <span className="truncate text-[11.5px]" style={{ color: theme.soft }}>
+          <span className="truncate text-[12px]" style={{ color: theme.soft }}>
             {subtitle}
           </span>
         )}
@@ -116,7 +116,7 @@ export function SocialSupportCard({
                 key={tier}
                 type="button"
                 onClick={() => setSelected(tier)}
-                className="h-7 cursor-pointer rounded-full px-2 text-[11px] font-semibold transition-colors glaze-focus"
+                className="h-7 cursor-pointer rounded-full px-2 text-[12px] font-semibold transition-colors glaze-focus"
                 style={{
                   backgroundColor: active ? (theme.ink) : chipBg,
                   color: active ? (theme.onInk) : theme.ink,
@@ -131,13 +131,13 @@ export function SocialSupportCard({
         <button
           type="button"
           onClick={handleSupport}
-          className={`inline-flex h-7 shrink-0 cursor-pointer items-center gap-1 rounded-full px-3 text-[11.5px] font-bold whitespace-nowrap glaze-focus ${PRESS_CLASS}`}
+          className={`inline-flex h-7 shrink-0 cursor-pointer items-center gap-1 rounded-full px-3 text-[12px] font-bold whitespace-nowrap glaze-focus ${PRESS_CLASS}`}
           style={{
             backgroundColor: theme.ink,
             color: theme.onInk,
           }}
         >
-          {done ? <Check size={12} weight="bold" /> : null}
+          {done ? <Check size={14} weight="bold" /> : null}
           <span>{done ? '感谢' : '支持'}</span>
         </button>
       </div>

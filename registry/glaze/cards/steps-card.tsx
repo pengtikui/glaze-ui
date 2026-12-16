@@ -25,7 +25,7 @@ export function StepsCard({
     <Tile size="w" tone={tone}>
       <div className="flex items-baseline justify-between gap-2">
         <span className="text-[17px] font-bold">{title}</span>
-        <span className="text-[13px]" style={{ color: theme.soft }}>
+        <span className="text-[14px]" style={{ color: theme.soft }}>
           第 {currentStep + 1} 步 / 共 {steps.length} 步
         </span>
       </div>
@@ -68,7 +68,7 @@ export function StepsCard({
                 {done ? '✓' : i + 1}
               </span>
               <span
-                className="max-w-full truncate text-center text-[13px]"
+                className="max-w-full truncate text-center text-[14px]"
                 style={{
                   fontWeight: cur ? 700 : 500,
                   color: i <= currentStep ? theme.ink : theme.soft,

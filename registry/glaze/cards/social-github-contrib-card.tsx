@@ -125,7 +125,7 @@ export function SocialGithubContribCard({
               </a>
             </div>
             {subtitle && (
-              <div className="truncate text-[11.5px]" style={{ color: theme.soft }}>
+              <div className="truncate text-[12px]" style={{ color: theme.soft }}>
                 {subtitle}
               </div>
             )}
@@ -134,10 +134,10 @@ export function SocialGithubContribCard({
 
         <div className="flex shrink-0 items-center gap-1.5">
           <span
-            className="hidden items-center gap-1 rounded-full px-2.5 py-1 font-glaze-mono text-[11px] font-bold sm:inline-flex"
+            className="hidden items-center gap-1 rounded-full px-2.5 py-1 font-glaze-mono text-[12px] font-bold sm:inline-flex"
             style={{ backgroundColor: chipBg, color: theme.ink }}
           >
-            <Star size={12} weight="fill" style={{ color: HUE_PALETTES.peach[500] }} />
+            <Star size={14} weight="fill" style={{ color: HUE_PALETTES.peach[500] }} />
             <span>{stars}</span>
           </span>
 
@@ -145,13 +145,13 @@ export function SocialGithubContribCard({
             type="button"
             onClick={handleFollow}
             aria-pressed={following}
-            className={`inline-flex h-7 cursor-pointer items-center gap-1 rounded-full px-3 text-[11.5px] font-bold whitespace-nowrap glaze-focus ${PRESS_CLASS}`}
+            className={`inline-flex h-7 cursor-pointer items-center gap-1 rounded-full px-3 text-[12px] font-bold whitespace-nowrap glaze-focus ${PRESS_CLASS}`}
             style={{
               backgroundColor: following ? chipBg : theme.ink,
               color: following ? theme.ink : theme.onInk,
             }}
           >
-            {following ? <Check size={12} weight="bold" /> : <Plus size={12} weight="bold" />}
+            {following ? <Check size={14} weight="bold" /> : <Plus size={14} weight="bold" />}
             <span>{following ? 'Following' : 'Follow'}</span>
           </button>
         </div>
@@ -172,14 +172,14 @@ export function SocialGithubContribCard({
       </div>
 
       <div className="flex flex-wrap items-center justify-between gap-2">
-        <div className="flex items-center gap-3 font-glaze-mono text-[11.5px] font-semibold">
+        <div className="flex items-center gap-3 font-glaze-mono text-[12px] font-semibold">
           <span className="inline-flex items-center gap-1" style={{ color: theme.ink }}>
             <GitCommit size={14} weight="bold" style={{ color: HUE_PALETTES.mint[500] }} />
             <span>{totalCommits} 次提交</span>
           </span>
           {streak && (
             <span className="inline-flex items-center gap-1" style={{ color: theme.soft }}>
-              <Fire size={13} weight="fill" style={{ color: HUE_PALETTES.peach[500] }} />
+              <Fire size={14} weight="fill" style={{ color: HUE_PALETTES.peach[500] }} />
               <span>{streak}</span>
             </span>
           )}
@@ -198,7 +198,7 @@ export function SocialGithubContribCard({
                 />
               ))}
             </div>
-            <span className="font-glaze-mono text-[10.5px] font-semibold" style={{ color: theme.soft }}>
+            <span className="font-glaze-mono text-[12px] font-semibold" style={{ color: theme.soft }}>
               {languages[0].name} {languages[0].percent}%
             </span>
           </div>

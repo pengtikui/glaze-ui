@@ -15,7 +15,7 @@ export function HabitTrackerCard({
     <Tile size="t" tone={tone} className="justify-start gap-4">
       <div className="flex items-center justify-between">
         <span className="font-glaze-display text-[17px] font-extrabold">{title}</span>
-        <span className="text-[11px] font-semibold" style={{ color: theme.soft }}>
+        <span className="text-[12px] font-semibold" style={{ color: theme.soft }}>
           本周
         </span>
       </div>
@@ -32,9 +32,9 @@ export function HabitTrackerCard({
                   : glass(0.65),
             }}
           >
-            <div className="flex items-center justify-between gap-2 text-[13px] font-bold" style={{ color: theme.ink }}>
+            <div className="flex items-center justify-between gap-2 text-[14px] font-bold" style={{ color: theme.ink }}>
               <span className="truncate">{h.name}</span>
-              <span className="shrink-0 text-[11px] whitespace-nowrap" style={{ color: theme.soft }}>
+              <span className="shrink-0 text-[12px] whitespace-nowrap" style={{ color: theme.soft }}>
                 {h.days.filter(Boolean).length}/7
               </span>
             </div>

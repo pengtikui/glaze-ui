@@ -19,7 +19,7 @@ export function ServerRackCard({
     <Tile size="l" tone={tone} className="justify-between gap-4">
       <div className="flex items-center justify-between">
         <div>
-          <div className="font-glaze-display text-[20px] font-extrabold">{rackName}</div>
+          <div className="font-glaze-display text-[22px] font-extrabold">{rackName}</div>
           <div className="text-[12px]" style={{ color: theme.soft }}>
             {blades.length} 个刀片
           </div>

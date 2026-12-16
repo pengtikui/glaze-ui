@@ -7,9 +7,9 @@ import {
   Plus,
   Robot,
   SidebarSimple,
-  Sparkle,
   SquaresFour,
 } from '@phosphor-icons/react'
+import { Sparkles } from 'kubai-icons-react/duotone'
 import { AiAgentStatusCard } from '@/components/cards/ai-agent-status-card'
 import { AiApprovalCard } from '@/components/cards/ai-approval-card'
 import { AiAssistantCard } from '@/components/cards/ai-assistant-card'
@@ -95,6 +95,7 @@ import {
   type AiQueueTask,
 } from '@/components/ui/ai-suggestions'
 import { Button } from '@/components/ui/button'
+import { FeatureIcon } from '@/components/ui/feature-icon'
 import {
   ChainOfThought,
   ChainOfThoughtContent,
@@ -538,10 +539,8 @@ export function AiStudioDemoPage() {
       <header className="sticky top-0 z-30 border-b border-glaze-n100/90 bg-glaze-canvas/95 px-4 py-3 sm:px-6">
         <div className="mx-auto flex max-w-[1440px] flex-wrap items-center justify-between gap-3">
           <div className="flex items-center gap-3">
-            <span className="inline-flex h-9 w-9 items-center justify-center rounded-item bg-glaze-sky-900 text-glaze-on-inverse">
-              <Sparkle size={18} weight="duotone" />
-            </span>
-            <h1 className="m-0 font-glaze-display text-[18px] leading-tight font-extrabold text-glaze-sky-900">
+            <FeatureIcon icon={Sparkles} hue="periwinkle" surface="tinted" size={22} className="size-10 rounded-control" />
+            <h1 className="m-0 font-glaze-display text-[22px] leading-[28px] font-extrabold text-glaze-sky-900">
               AI 工作台
             </h1>
           </div>
@@ -620,7 +619,7 @@ export function AiStudioDemoPage() {
               </Button>
 
               <div className="flex flex-col gap-1">
-                <span className="px-2 text-[11px] font-bold tracking-[0.04em] text-glaze-n500 uppercase">
+                <span className="px-2 text-[12px] leading-[16px] font-semibold tracking-[0.04em] text-glaze-n500 uppercase">
                   最近会话
                 </span>
                 {SESSIONS.map((s) => {
@@ -639,13 +638,13 @@ export function AiStudioDemoPage() {
                       <span
                         className={
                           selected
-                            ? 'truncate text-[13px] font-bold text-glaze-periwinkle-900'
-                            : 'truncate text-[13px] font-semibold text-glaze-n900'
+                            ? 'truncate text-[14px] leading-[20px] font-bold text-glaze-periwinkle-900'
+                            : 'truncate text-[14px] leading-[20px] font-medium text-glaze-n900'
                         }
                       >
                         {s.title}
                       </span>
-                      <span className="flex items-center justify-between text-[11px] text-glaze-n500">
+                      <span className="flex items-center justify-between text-[12px] leading-[16px] text-glaze-n500">
                         <span>{s.model}</span>
                         <span>{s.time}</span>
                       </span>
@@ -657,13 +656,13 @@ export function AiStudioDemoPage() {
 
             <div className="flex flex-col gap-2 rounded-inner bg-glaze-mint-50 p-3.5 text-glaze-mint-900">
               <div className="flex items-center justify-between">
-                <span className="inline-flex items-center gap-1.5 text-[12px] font-bold">
+                <span className="inline-flex items-center gap-1.5 text-[12px] leading-[16px] font-bold">
                   <Robot size={14} weight="duotone" />
                   <span>智能体</span>
                 </span>
                 <StatusDot status="normal" mode="ripple" size="sm" />
               </div>
-              <span className="text-[11.5px] text-glaze-mint-700">
+              <span className="text-[12px] leading-[16px] text-glaze-mint-700">
                 3 个子智能体在线 · 平均首字延迟 0.42s
               </span>
             </div>
@@ -679,12 +678,12 @@ export function AiStudioDemoPage() {
           >
             <div className="flex items-center justify-between gap-2 border-b border-glaze-n150 px-5 py-3">
               <div className="flex items-center gap-2">
-                <span className="font-glaze-display text-[15px] font-extrabold text-glaze-sky-900">
+                <span className="text-[17px] leading-[24px] font-bold text-glaze-sky-900">
                   {SESSIONS.find((s) => s.id === activeSession)?.title}
                 </span>
                 <StatusPill status={promptStatus === 'streaming' ? 'info' : 'normal'} size="sm">{promptStatus === 'streaming' ? '正在生成' : '就绪'}</StatusPill>
               </div>
-              <span className="font-glaze-mono text-[11.5px] text-glaze-n500">
+              <span className="font-glaze-mono text-[12px] leading-[16px] text-glaze-n500">
                 {STUDIO_MODELS.find((m) => m.id === model)?.name}
               </span>
             </div>
@@ -814,7 +813,7 @@ export function AiStudioDemoPage() {
                           </AiPlanContent>
                         </AiPlan>
 
-                        <p className="m-0 text-[14px] leading-relaxed text-glaze-n900">
+                        <p className="m-0 text-[15px] leading-[24px] text-glaze-n900">
                           {branchReplies[branchIdx - 1]}
                           <InlineCitation
                             index={1}
@@ -919,7 +918,7 @@ export function AiStudioDemoPage() {
                               <ReasoningContent>{turn.reasoning}</ReasoningContent>
                             </Reasoning>
                           )}
-                          {turn.text && <p className="m-0 text-[14px] leading-relaxed">{turn.text}</p>}
+                          {turn.text && <p className="m-0 text-[15px] leading-[24px]">{turn.text}</p>}
                           {turn.role === 'assistant' && !turn.streaming && (
                             <MessageQuickToolbar textToCopy={turn.text} />
                           )}
@@ -1015,7 +1014,7 @@ export function AiStudioDemoPage() {
           {inspectorOpen && (
             <aside className="flex flex-col gap-3 rounded-tile bg-glaze-n0 p-4 lg:col-span-12 xl:col-span-4">
               <div className="flex items-center justify-between gap-2">
-                <span className="font-glaze-display text-[15px] font-extrabold text-glaze-sky-900">
+                <span className="text-[17px] leading-[24px] font-bold text-glaze-sky-900">
                   工作区
                 </span>
                 <SegmentedControl
@@ -1045,30 +1044,30 @@ export function AiStudioDemoPage() {
                   </AiArtifactHeader>
                   <AiArtifactContent view="preview">
                     <div className="flex flex-col gap-3">
-                      <Tile tone="periwinkle" className="p-5 min-h-28">
+                      <Tile tone="periwinkle" className="min-h-28 p-5">
                         <div className="flex items-center justify-between">
-                          <span className="text-[12px] font-bold">订单列表 P99</span>
+                          <span className="text-[12px] leading-[16px] font-semibold">订单列表 P99</span>
                           <HueTag hue="periwinkle" size="xs" tone="solid">
                             -86%
                           </HueTag>
                         </div>
-                        <span className="mt-2 font-glaze-display text-[32px] leading-none font-extrabold">
+                        <span className="mt-2 font-glaze-display text-[32px] leading-[36px] font-extrabold tracking-[-0.02em] tabular-nums">
                           118 ms
                         </span>
-                        <span className="mt-1 text-[12px] opacity-80">
+                        <span className="mt-1 text-[12px] leading-[16px] opacity-80">
                           修复前 842 ms
                         </span>
                       </Tile>
-                      <div className="grid grid-cols-2 gap-2.5">
-                        <Tile tone="mint" className="p-5 min-h-24">
-                          <span className="text-[11px] font-bold opacity-80">缓存命中率</span>
-                          <span className="mt-auto font-glaze-display text-[20px] font-extrabold">
+                      <div className="grid grid-cols-2 gap-3">
+                        <Tile tone="mint" className="min-h-24 p-5">
+                          <span className="text-[12px] leading-[16px] font-semibold opacity-80">缓存命中率</span>
+                          <span className="mt-auto font-glaze-display text-[22px] leading-[28px] font-extrabold tabular-nums">
                             92%
                           </span>
                         </Tile>
-                        <Tile tone="sky" className="p-5 min-h-24">
-                          <span className="text-[11px] font-bold opacity-80">单次扫描行数</span>
-                          <span className="mt-auto font-glaze-display text-[20px] font-extrabold">
+                        <Tile tone="sky" className="min-h-24 p-5">
+                          <span className="text-[12px] leading-[16px] font-semibold opacity-80">单次扫描行数</span>
+                          <span className="mt-auto font-glaze-display text-[22px] leading-[28px] font-extrabold tabular-nums">
                             20
                           </span>
                         </Tile>
@@ -1153,10 +1152,10 @@ export function AiStudioDemoPage() {
         </main>
       ) : (
         /* Mode 2: 4-Column Glaze AI Ops Bento Dashboard */
-        <main className="mx-auto flex w-full max-w-312 flex-col gap-6 px-4 py-8 sm:px-6">
+        <main className="mx-auto flex w-full max-w-312 flex-col gap-8 px-4 py-8 sm:px-6 sm:py-10">
           <div className="flex flex-wrap items-end justify-between gap-4">
             <div>
-              <h2 className="m-0 font-glaze-display text-[32px] leading-10 font-extrabold tracking-[-0.02em] text-glaze-sky-900">
+              <h2 className="m-0 font-glaze-display text-[32px] leading-[36px] font-extrabold tracking-[-0.02em] text-glaze-sky-900 sm:text-[38px] sm:leading-[46px]">
                 运行概览
               </h2>
             </div>

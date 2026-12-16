@@ -30,7 +30,7 @@ export function AreaTrendCard({
     <Tile size="w" tone={tone} className="justify-start gap-2 pb-4.5">
       <div className="flex items-baseline justify-between gap-2">
         <span className="truncate text-[17px] font-bold">{title}</span>
-        <span className="shrink-0 text-[13px] whitespace-nowrap" style={{ color: theme.soft }}>
+        <span className="shrink-0 text-[14px] whitespace-nowrap" style={{ color: theme.soft }}>
           {summary}
         </span>
       </div>

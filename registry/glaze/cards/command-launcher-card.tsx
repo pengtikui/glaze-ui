@@ -38,12 +38,12 @@ export function CommandLauncherCard({
   return (
     <Tile size="w" tone={tone} className="justify-between gap-2.5 p-5">
       <div className="flex items-center justify-between gap-2 px-1">
-        <span className="text-[13px] font-bold" style={{ color: theme.soft }}>
+        <span className="text-[14px] font-bold" style={{ color: theme.soft }}>
           {title}
         </span>
         {lastTriggered && (
           <span
-            className="rounded-full px-2.5 py-0.5 text-[11px] font-semibold"
+            className="rounded-full px-2.5 py-0.5 text-[12px] font-semibold"
             style={{ backgroundColor: theme.track, color: theme.ink }}
           >
             已执行：{lastTriggered}
@@ -52,7 +52,7 @@ export function CommandLauncherCard({
       </div>
 
       <Command className="rounded-inner bg-glaze-n25/80">
-        <CommandInput placeholder={placeholder} className="h-10 text-[13px]" />
+        <CommandInput placeholder={placeholder} className="h-10 text-[14px]" />
         <CommandList className="max-h-30 p-1">
           <CommandEmpty className="py-4 text-[12px]">没有匹配的命令</CommandEmpty>
           <CommandGroup>
@@ -64,7 +64,7 @@ export function CommandLauncherCard({
                   setLastTriggered(item.label)
                   onSelect?.(item.label)
                 }}
-                className="py-1.5 text-[13px]"
+                className="py-1.5 text-[14px]"
               >
                 <span className="truncate font-medium">{item.label}</span>
                 {item.shortcut && <CommandShortcut>{item.shortcut}</CommandShortcut>}

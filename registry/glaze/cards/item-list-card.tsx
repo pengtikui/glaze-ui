@@ -34,7 +34,7 @@ export function ItemListCard({
     <Tile size="l" tone={tone} className="justify-start gap-2 py-6 px-7">
       <div className="flex items-baseline justify-between gap-2">
         <span className="text-[17px] font-bold">{title}</span>
-        <span className="text-[13px]" style={{ color: theme.soft }}>
+        <span className="text-[14px]" style={{ color: theme.soft }}>
           {summary}
         </span>
       </div>
@@ -47,7 +47,7 @@ export function ItemListCard({
             className="flex items-center gap-3 min-h-11.75 w-full border-0 bg-transparent px-1 -mx-1 rounded-item text-left transition-colors hover:bg-glaze-n25 cursor-pointer glaze-focus"
             style={{ borderTop: i === 0 ? 'none' : '1px solid var(--glaze-n50)' }}
           >
-            <ItemIcon hue={row.hue} size="sm" className="w-7.5 h-7.5 rounded-icon text-[13px]">
+            <ItemIcon hue={row.hue} size="sm" className="w-7.5 h-7.5 rounded-icon text-[14px]">
               {row.mark}
             </ItemIcon>
             <span className="flex-1 min-w-0 flex items-baseline gap-2">
@@ -58,7 +58,7 @@ export function ItemListCard({
                 {row.subtitle}
               </span>
             </span>
-            <span className="text-[13px] text-glaze-n700 shrink-0 whitespace-nowrap">{row.value}</span>
+            <span className="text-[14px] text-glaze-n700 shrink-0 whitespace-nowrap">{row.value}</span>
             <StatusPill status={row.status} size="sm">
               {row.statusLabel}
             </StatusPill>

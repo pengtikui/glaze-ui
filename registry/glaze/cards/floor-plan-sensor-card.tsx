@@ -16,7 +16,7 @@ export function FloorPlanSensorCard({
   return (
     <Tile size="l" tone={tone} className="justify-between gap-4">
       <div className="flex items-center justify-between">
-        <span className="font-glaze-display text-[20px] font-extrabold">{title}</span>
+        <span className="font-glaze-display text-[22px] font-extrabold">{title}</span>
         <span className="text-[12px] font-semibold" style={{ color: theme.soft }}>
           {rooms.length} 个房间
         </span>
@@ -39,7 +39,7 @@ export function FloorPlanSensorCard({
               <span className="truncate font-bold">{r.name}</span>
               <StatusDot status={r.lightOn ? 'normal' : 'disabled'} />
             </div>
-            <div className="font-glaze-display text-[30px] leading-none font-extrabold whitespace-nowrap">
+            <div className="font-glaze-display text-[32px] leading-none font-extrabold whitespace-nowrap">
               {r.temp}
             </div>
             <div className="flex items-center justify-between gap-2 text-[12px]" style={{ color: theme.soft }}>

@@ -119,7 +119,7 @@ export function WatchlistCard({
   return (
     <Tile size="l" tone={tone} className="justify-start gap-3.5">
       <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-2">
-        <span className="truncate font-glaze-display text-[19px] font-extrabold">{title}</span>
+        <span className="truncate font-glaze-display text-[22px] font-extrabold">{title}</span>
         {groups.length > 1 && (
           <SegmentedControl
             size="sm"
@@ -134,7 +134,7 @@ export function WatchlistCard({
 
       {items.length === 0 ? (
         <div
-          className="flex flex-1 items-center justify-center text-[13px]"
+          className="flex flex-1 items-center justify-center text-[14px]"
           style={{ color: theme.soft }}
         >
           暂无自选
@@ -176,10 +176,10 @@ export function WatchlistCard({
                   )}
                 >
                   <span className="flex min-w-0 flex-1 flex-col">
-                    <span className="truncate font-glaze-mono text-[13px] leading-5 font-bold">
+                    <span className="truncate font-glaze-mono text-[14px] leading-5 font-bold">
                       {item.symbol}
                     </span>
-                    <span className="truncate text-[11px] leading-4" style={{ color: theme.soft }}>
+                    <span className="truncate text-[12px] leading-4" style={{ color: theme.soft }}>
                       {item.name}
                     </span>
                   </span>
@@ -198,7 +198,7 @@ export function WatchlistCard({
                     {typeof item.price === 'number' ? item.price.toFixed(2) : item.price}
                   </span>
                   <span
-                    className="w-17 shrink-0 rounded-full py-0.5 text-center text-[11px] font-semibold whitespace-nowrap tabular-nums"
+                    className="w-17 shrink-0 rounded-full py-0.5 text-center text-[12px] font-semibold whitespace-nowrap tabular-nums"
                     style={{
                       backgroundColor: theme.dark ? alpha(theme.ink, 14) : token.pillBg,
                       color: theme.dark ? pctInk : token.ink,

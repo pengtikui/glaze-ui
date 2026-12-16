@@ -33,8 +33,8 @@ export function FileListCard({
                 {meta.icon}
               </ItemIcon>
               <div className="min-w-0 flex-1">
-                <div className="truncate text-[13px] font-semibold text-glaze-n900">{f.name}</div>
-                <div className="text-[11px] text-glaze-n500">
+                <div className="truncate text-[14px] font-semibold text-glaze-n900">{f.name}</div>
+                <div className="text-[12px] text-glaze-n500">
                   {f.size} · {f.updated}
                 </div>
               </div>

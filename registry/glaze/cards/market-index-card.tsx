@@ -80,14 +80,14 @@ export function MarketIndexCard({
         <div className="flex min-w-0 items-baseline gap-1.5">
           <span className="truncate text-[14px] font-semibold">{name}</span>
           <span
-            className="shrink-0 font-glaze-mono text-[10px] font-semibold whitespace-nowrap"
+            className="shrink-0 font-glaze-mono text-[12px] font-semibold whitespace-nowrap"
             style={{ color: theme.soft }}
           >
             {code}
           </span>
         </div>
         <span
-          className="shrink-0 rounded-full px-2.5 py-0.5 font-glaze-mono text-[11px] font-bold whitespace-nowrap tabular-nums"
+          className="shrink-0 rounded-full px-2.5 py-0.5 font-glaze-mono text-[12px] font-bold whitespace-nowrap tabular-nums"
           style={{ backgroundColor: colors.pillBg, color: colors.ink }}
         >
           {changePct}
@@ -120,7 +120,7 @@ export function MarketIndexCard({
       />
 
       <div
-        className="flex items-center justify-between gap-3 text-[11px] whitespace-nowrap"
+        className="flex items-center justify-between gap-3 text-[12px] whitespace-nowrap"
         style={{ color: theme.soft }}
       >
         <span className="flex min-w-0 items-baseline gap-1.5">

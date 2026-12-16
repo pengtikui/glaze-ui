@@ -315,7 +315,7 @@ export function FormLabel({
       htmlFor={htmlFor ?? item?.controlId}
       data-invalid={item?.invalid ? '' : undefined}
       className={cn(
-        'inline-flex items-center gap-1 text-[13px] font-semibold text-glaze-n900',
+        'inline-flex items-center gap-1 text-[14px] font-semibold text-glaze-n900',
         className,
       )}
       {...props}
@@ -496,7 +496,7 @@ function FormErrorsBound({
       data-slot="form-errors"
       role="alert"
       className={cn(
-        'flex flex-col gap-1 rounded-control bg-glaze-coral-100 px-3.5 py-2.5 text-[13px] font-medium text-glaze-coral-700',
+        'flex flex-col gap-1 rounded-control bg-glaze-coral-100 px-3.5 py-2.5 text-[14px] font-medium text-glaze-coral-700',
         className,
       )}
       {...props}

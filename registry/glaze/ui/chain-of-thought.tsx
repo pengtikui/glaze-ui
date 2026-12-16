@@ -67,7 +67,7 @@ export function ChainOfThoughtHeader({
         <span className="inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-glaze-periwinkle-100 text-glaze-periwinkle-700">
           <Path size={14} weight="bold" />
         </span>
-        <span className="truncate text-[13px] font-bold text-glaze-n900">{children}</span>
+        <span className="truncate text-[14px] font-bold text-glaze-n900">{children}</span>
         {badge}
       </div>
       <CaretDown
@@ -151,14 +151,14 @@ export function ChainOfThoughtStep({
         <div className="flex items-center justify-between gap-2">
           <span
             className={cn(
-              'text-[13px] font-semibold text-glaze-n900',
+              'text-[14px] font-semibold text-glaze-n900',
               status === 'active' && 'animate-glaze-shimmer',
             )}
           >
             {label}
           </span>
           {duration && (
-            <span className="shrink-0 font-glaze-mono text-[11px] text-glaze-n500">{duration}</span>
+            <span className="shrink-0 font-glaze-mono text-[12px] text-glaze-n500">{duration}</span>
           )}
         </div>
         {description && (
@@ -196,13 +196,13 @@ export function ChainOfThoughtSearchResult({
       target="_blank"
       rel="noopener noreferrer"
       className={cn(
-        'inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 text-[11.5px] font-semibold no-underline transition-opacity hover:opacity-80',
+        'inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 text-[12px] font-semibold no-underline transition-opacity hover:opacity-80',
         SEARCH_RESULT_HUE[hue],
         className,
       )}
       {...props}
     >
-      <Globe size={11} weight="bold" />
+      <Globe size={14} weight="bold" />
       <span>{children}</span>
     </a>
   )

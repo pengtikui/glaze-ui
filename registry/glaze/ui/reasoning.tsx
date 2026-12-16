@@ -138,7 +138,7 @@ export function ReasoningTrigger({
           <Brain size={14} weight="duotone" />
         </span>
         <span
-          className={cn('truncate text-[13px] font-bold', isStreaming && 'animate-glaze-shimmer')}
+          className={cn('truncate text-[14px] font-bold', isStreaming && 'animate-glaze-shimmer')}
           style={isStreaming ? undefined : { color: palette[900] }}
         >
           {children ?? defaultLabel}
@@ -167,7 +167,7 @@ export function ReasoningContent({
       data-slot="reasoning-content"
       className={cn(
         PANEL_MOTION,
-        'mt-2.5 border-l-2 pl-3 text-[12.5px] leading-relaxed whitespace-pre-line',
+        'mt-2.5 border-l-2 pl-3 text-[12px] leading-relaxed whitespace-pre-line',
         REASONING_TEXT[hue],
         className,
       )}

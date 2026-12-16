@@ -76,7 +76,7 @@ export function NumberFieldLabel({ className, ...props }: React.ComponentProps<'
   return (
     <label
       data-slot="number-field-label"
-      className={cn('text-[13px] font-semibold text-glaze-n900', className)}
+      className={cn('text-[14px] font-semibold text-glaze-n900', className)}
       {...props}
     />
   )

@@ -88,7 +88,7 @@ export function SocialQrCard({
       <div className="flex items-center justify-between gap-2">
         <div className="flex min-w-0 items-center gap-2">
           <SocialPlatformBadge platform={platform} size="sm" />
-          <span className="truncate text-[13px] font-bold">
+          <span className="truncate text-[14px] font-bold">
             {title ?? `${preset.label}名片`}
           </span>
         </div>
@@ -97,10 +97,10 @@ export function SocialQrCard({
           type="button"
           onClick={handleCopy}
           aria-label="复制账号"
-          className={`inline-flex h-7 shrink-0 cursor-pointer items-center gap-1 rounded-full px-2.5 text-[11px] font-semibold whitespace-nowrap glaze-focus ${PRESS_CLASS}`}
+          className={`inline-flex h-7 shrink-0 cursor-pointer items-center gap-1 rounded-full px-2.5 text-[12px] font-semibold whitespace-nowrap glaze-focus ${PRESS_CLASS}`}
           style={{ backgroundColor: btnBg, color: theme.ink }}
         >
-          {copied ? <Check size={12} weight="bold" /> : <Copy size={12} weight="bold" />}
+          {copied ? <Check size={14} weight="bold" /> : <Copy size={14} weight="bold" />}
           <span>{copied ? '已复制' : '复制'}</span>
         </button>
       </div>
@@ -112,7 +112,7 @@ export function SocialQrCard({
           style={{ backgroundColor: qrPlateBg }}
         >
           {qrImageSrc ? (
-            <img src={qrImageSrc} alt={`${preset.label} QR`} className="h-full w-full rounded-sm object-contain" />
+            <img src={qrImageSrc} alt={`${preset.label} QR`} className="h-full w-full rounded-icon object-contain" />
           ) : (
             <svg viewBox="0 0 90 90" className="h-full w-full" aria-hidden="true">
               {matrix.map((row, r) =>
@@ -135,11 +135,11 @@ export function SocialQrCard({
         </div>
 
         <div className="flex min-w-0 flex-1 flex-col gap-1">
-          <span className="truncate font-glaze-mono text-[13px] font-bold" style={{ color: theme.ink }}>
+          <span className="truncate font-glaze-mono text-[14px] font-bold" style={{ color: theme.ink }}>
             {handle}
           </span>
           {hint && (
-            <span className="line-clamp-2 text-[11.5px] leading-snug" style={{ color: theme.soft }}>
+            <span className="line-clamp-2 text-[12px] leading-snug" style={{ color: theme.soft }}>
               {hint}
             </span>
           )}

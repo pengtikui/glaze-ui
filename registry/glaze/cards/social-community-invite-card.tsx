@@ -70,7 +70,7 @@ export function SocialCommunityInviteCard({
       <div className="flex items-start justify-between gap-2">
         <SocialPlatformBadge platform={platform} size="md" />
         <span
-          className="inline-flex items-center gap-1.5 rounded-full px-2.5 py-0.5 text-[11px] font-semibold"
+          className="inline-flex items-center gap-1.5 rounded-full px-2.5 py-0.5 text-[12px] font-semibold"
           style={{
             backgroundColor: theme.dark ? alpha(theme.ink, 16) : SEMANTIC_TOKENS.normal.pillBg,
             color: theme.dark ? theme.ink : SEMANTIC_TOKENS.normal.ink,
@@ -110,13 +110,13 @@ export function SocialCommunityInviteCard({
           type="button"
           onClick={handleJoin}
           aria-pressed={joined}
-          className={`inline-flex h-8 shrink-0 cursor-pointer items-center gap-1 rounded-full px-3 text-[11.5px] font-bold whitespace-nowrap glaze-focus ${PRESS_CLASS}`}
+          className={`inline-flex h-8 shrink-0 cursor-pointer items-center gap-1 rounded-full px-3 text-[12px] font-bold whitespace-nowrap glaze-focus ${PRESS_CLASS}`}
           style={{
             backgroundColor: joined ? chipBg : theme.ink,
             color: joined ? theme.ink : theme.onInk,
           }}
         >
-          {joined ? <Check size={12} weight="bold" /> : <Plus size={12} weight="bold" />}
+          {joined ? <Check size={14} weight="bold" /> : <Plus size={14} weight="bold" />}
           <span>{joined ? preset.defaultActiveActionLabel : preset.defaultActionLabel}</span>
         </button>
       </div>

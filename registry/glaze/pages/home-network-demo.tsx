@@ -1,13 +1,14 @@
 import * as React from 'react'
 import {
   ArrowCounterClockwise,
-  HouseLine,
   PlugsConnected,
   Pulse,
   ShareNetwork,
   WarningCircle,
 } from '@phosphor-icons/react'
+import { Home } from 'kubai-icons-react/duotone'
 import { Button } from '@/components/ui/button'
+import { FeatureIcon } from '@/components/ui/feature-icon'
 import { HueTag } from '@/components/ui/hue-tag'
 import { SegmentedControl } from '@/components/ui/segmented-control'
 import { StatusDot } from '@/components/ui/status-dot'
@@ -856,11 +857,9 @@ export function HomeNetworkDemoPage() {
       {/* Workbench Header */}
       <header className="z-20 flex shrink-0 flex-wrap items-center justify-between gap-3 px-5 pt-4 pb-2">
         <div className="flex min-w-0 items-center gap-3">
-          <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-control bg-glaze-aqua-900 text-glaze-on-inverse">
-            <HouseLine size={22} weight="duotone" />
-          </div>
+          <FeatureIcon icon={Home} hue="aqua" surface="solid" size={24} className="size-11 rounded-control" />
           <div className="flex min-w-0 flex-wrap items-center gap-2">
-            <h1 className="m-0 font-glaze-display text-[20px] leading-6 font-extrabold tracking-[-0.02em] text-glaze-sky-900">
+            <h1 className="m-0 font-glaze-display text-[22px] leading-[28px] font-extrabold text-glaze-sky-900">
               家庭网络
             </h1>
             <HueTag hue={view === 'physical' ? 'aqua' : 'peach'} size="xs">
@@ -889,7 +888,7 @@ export function HomeNetworkDemoPage() {
 
         {/* Health Summary & Fault Drill */}
         <div className="flex items-center gap-2">
-          <div className="hidden items-center gap-3 rounded-full bg-glaze-n0 px-3.5 py-2 text-[12px] font-semibold lg:flex">
+          <div className="hidden items-center gap-3 rounded-full bg-glaze-n0 px-3.5 py-2 text-[12px] leading-[16px] font-semibold lg:flex">
             <span className="inline-flex items-center gap-1.5 text-glaze-mint-700">
               <StatusDot status="normal" size="sm" />
               <span>{summary.normal} 在线</span>
@@ -954,7 +953,7 @@ export function HomeNetworkDemoPage() {
           {faultImpact.impactedCount > 0 && (
             <div className="pointer-events-none absolute top-4 left-1/2 z-10 -translate-x-1/2">
               <StatusPill status="error">
-                <Pulse size={13} weight="bold" />
+                <Pulse size={14} weight="bold" />
                 <span>
                   {faultNodeIds.length} 处故障 · 影响 {faultImpact.impactedCount} 个下游设备或服务
                 </span>
@@ -985,7 +984,7 @@ export function HomeNetworkDemoPage() {
                 setSelection(null)
               }
             }}
-            className="fixed inset-0 z-30 flex items-end justify-center bg-glaze-sky-dark/18 dark:bg-glaze-canvas/45 p-3 md:pointer-events-none md:absolute md:inset-auto md:top-3 md:right-4 md:bottom-20 md:z-20 md:w-[356px] md:items-start md:justify-end md:bg-transparent md:p-0"
+            className="fixed inset-0 z-30 flex items-end justify-center bg-glaze-scrim p-3 md:pointer-events-none md:absolute md:inset-auto md:top-3 md:right-4 md:bottom-20 md:z-20 md:w-[356px] md:items-start md:justify-end md:bg-transparent md:p-0"
           >
             <TopologyInspector
               nodes={currentView.nodes}

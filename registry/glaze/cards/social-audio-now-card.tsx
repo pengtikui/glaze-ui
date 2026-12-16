@@ -112,13 +112,13 @@ export function SocialAudioNowCard({
         <button
           type="button"
           onClick={togglePlay}
-          className={`inline-flex h-8 cursor-pointer items-center gap-1.5 rounded-full px-3 text-[11.5px] font-bold whitespace-nowrap glaze-focus ${PRESS_CLASS}`}
+          className={`inline-flex h-8 cursor-pointer items-center gap-1.5 rounded-full px-3 text-[12px] font-bold whitespace-nowrap glaze-focus ${PRESS_CLASS}`}
           style={{
             backgroundColor: theme.ink,
             color: theme.onInk,
           }}
         >
-          {playing ? <Pause size={12} weight="fill" /> : <Play size={12} weight="fill" />}
+          {playing ? <Pause size={14} weight="fill" /> : <Play size={14} weight="fill" />}
           <span>{playing ? '暂停' : '播放'}</span>
         </button>
 

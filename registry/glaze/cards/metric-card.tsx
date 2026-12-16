@@ -31,7 +31,7 @@ export function MetricCard({
         <span className="shrink-0">{icon ?? <TrendUp size={18} weight="bold" />}</span>
       </span>
       <span className="flex items-baseline gap-1.5 whitespace-nowrap">
-        <span className="font-glaze-display text-[52px] xl:text-[56px] leading-14.5 font-extrabold tracking-[-0.03em]">
+        <span className="font-glaze-display text-[48px] leading-[50px] font-extrabold tracking-[-0.03em]">
           {value}
         </span>
         {unit && (

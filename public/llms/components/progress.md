@@ -214,7 +214,7 @@ export function ProgressLabel({
   return (
     <BaseProgress.Label
       data-slot="progress-label"
-      className={cn('text-[13px] font-semibold text-glaze-n900', className)}
+      className={cn('text-[14px] font-semibold text-glaze-n900', className)}
       {...props}
     />
   )
@@ -231,7 +231,7 @@ export function ProgressValue({ className, children, ...props }: ProgressValuePr
     <BaseProgress.Value
       data-slot="progress-value"
       className={cn(
-        'ms-auto font-glaze-display text-[13px] font-bold text-glaze-n900 tabular-nums',
+        'ms-auto font-glaze-display text-[14px] font-bold text-glaze-n900 tabular-nums',
         className,
       )}
       {...props}
@@ -321,7 +321,7 @@ export function ProgressRing({
             data-slot="progress-value"
             className={cn(
               'absolute font-glaze-display font-extrabold tabular-nums',
-              size >= 84 ? 'text-[16px]' : 'text-[13px]',
+              size >= 84 ? 'text-[17px]' : 'text-[12px]',
             )}
           >
             {() => `${Math.round(pct)}%`}

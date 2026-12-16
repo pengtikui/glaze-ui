@@ -100,7 +100,7 @@ export function DrawerTitle({
   return (
     <BaseDrawer.Title
       data-slot="drawer-title"
-      className={cn('font-glaze-display text-[20px] font-extrabold text-glaze-n900', className)}
+      className={cn('font-glaze-display text-[22px] font-extrabold text-glaze-n900', className)}
       {...props}
     />
   )
@@ -113,7 +113,7 @@ export function DrawerDescription({
   return (
     <BaseDrawer.Description
       data-slot="drawer-description"
-      className={cn('text-[13px] text-glaze-n600', className)}
+      className={cn('text-[14px] text-glaze-n600', className)}
       {...props}
     />
   )

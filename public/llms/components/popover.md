@@ -192,7 +192,7 @@ export function PopoverDescription({
   return (
     <BasePopover.Description
       data-slot="popover-description"
-      className={cn('text-[13px] leading-relaxed text-glaze-n600', className)}
+      className={cn('text-[14px] leading-relaxed text-glaze-n600', className)}
       {...props}
     />
   )

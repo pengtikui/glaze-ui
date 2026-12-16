@@ -67,15 +67,15 @@ export function PricingComparisonBlock({
     <section className="flex flex-col gap-6">
       <div className="flex flex-wrap items-end justify-between gap-4">
         <div>
-          <h2 className="m-0 font-glaze-display text-[26px] font-extrabold text-glaze-sky-900">
+          <h2 className="m-0 font-glaze-display text-[22px] leading-[28px] font-extrabold text-glaze-sky-900">
             {title}
           </h2>
-          {subtitle && <p className="m-0 mt-1 text-[14px] text-glaze-n700">{subtitle}</p>}
+          {subtitle && <p className="m-0 mt-1 text-[14px] leading-[20px] text-glaze-n700">{subtitle}</p>}
         </div>
 
         <div className="flex flex-wrap items-center gap-3">
           <div className="flex items-center gap-2">
-            <span className="shrink-0 text-[13px] font-semibold text-glaze-n700">席位</span>
+            <span className="shrink-0 text-[14px] leading-[20px] font-medium text-glaze-n700">席位</span>
             <NumberField
               surface="white"
               unit="席"
@@ -113,7 +113,7 @@ export function PricingComparisonBlock({
             <Tile key={plan.id} tone={plan.tone} size="s" className="justify-between gap-6 p-7">
               <div className="flex flex-col gap-3">
                 <div className="flex items-center justify-between gap-2">
-                  <span className="font-glaze-display text-[19px] font-extrabold">
+                  <span className="font-glaze-display text-[22px] leading-[28px] font-extrabold">
                     {plan.name}
                   </span>
                   {plan.badge && (
@@ -124,22 +124,22 @@ export function PricingComparisonBlock({
                 </div>
 
                 <div className="flex items-baseline gap-1.5">
-                  <span className="font-glaze-display text-[40px] leading-none font-extrabold tabular-nums">
+                  <span className="font-glaze-display text-[32px] leading-[36px] font-extrabold tracking-[-0.02em] tabular-nums">
                     {unitPrice === 0 ? '免费' : `¥${unitPrice}`}
                   </span>
                   {unitPrice > 0 && (
-                    <span className="text-[13px]" style={{ color: theme.soft }}>
+                    <span className="text-[14px] leading-[20px]" style={{ color: theme.soft }}>
                       / 席位 / 月
                     </span>
                   )}
                 </div>
 
-                <p className="m-0 text-[13px]" style={{ color: theme.soft }}>
+                <p className="m-0 text-[14px] leading-[20px]" style={{ color: theme.soft }}>
                   {plan.desc}
                   {unitPrice > 0 && ` · ${seatCount} 席位合计 ¥${total.toLocaleString('zh-CN')}/月`}
                 </p>
 
-                <ul className="m-0 mt-2 flex list-none flex-col gap-2.5 p-0 text-[13.5px]">
+                <ul className="m-0 mt-2 flex list-none flex-col gap-2.5 p-0 text-[14px] leading-[20px]">
                   {plan.features.map((f) => (
                     <li key={f} className="flex items-center gap-2">
                       <CheckCircle
@@ -173,7 +173,7 @@ export function PricingComparisonBlock({
       </div>
 
       <Tile tone="white" size="s" className="gap-3 p-6">
-        <span className="font-glaze-display text-[16px] font-extrabold text-glaze-sky-900">
+        <span className="text-[17px] leading-[24px] font-bold text-glaze-sky-900">
           常见问题
         </span>
         <Accordion defaultValue={['q1']}>

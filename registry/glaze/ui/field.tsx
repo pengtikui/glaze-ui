@@ -26,7 +26,7 @@ export function FieldLabel({ className, ...props }: React.ComponentProps<typeof 
   return (
     <BaseField.Label
       data-slot="field-label"
-      className={cn('text-[13px] font-semibold text-glaze-n900', className)}
+      className={cn('text-[14px] font-semibold text-glaze-n900', className)}
       {...props}
     />
   )

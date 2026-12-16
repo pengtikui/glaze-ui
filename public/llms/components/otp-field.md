@@ -80,7 +80,7 @@ export function OTPFieldInput({
     <BaseOTPField.Input
       data-slot="otp-field-input"
       className={cn(
-        'h-12 w-11 rounded-inner border-0 text-center font-glaze-display text-[18px] font-extrabold text-glaze-n900 tabular-nums outline-none',
+        'h-12 w-11 rounded-inner border-0 text-center font-glaze-display text-[17px] font-extrabold text-glaze-n900 tabular-nums outline-none',
         surface === 'white'
           ? 'bg-glaze-n0 shadow-glaze-subtle hover:bg-glaze-n25'
           : 'bg-glaze-n25 hover:bg-glaze-n150',
@@ -103,7 +103,7 @@ export function OTPFieldSeparator({
   return (
     <BaseOTPField.Separator
       data-slot="otp-field-separator"
-      className={cn('px-0.5 text-[16px] font-bold text-glaze-n300', className)}
+      className={cn('px-0.5 text-[17px] font-bold text-glaze-n300', className)}
       {...props}
     >
       {children ?? '·'}

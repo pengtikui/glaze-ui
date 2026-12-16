@@ -19,8 +19,8 @@ export function RevenueBreakdownCard({
     <Tile size="l" tone={tone} className="justify-between gap-4">
       <div className="flex items-start justify-between">
         <div>
-          <div className="text-[13px] font-semibold text-glaze-n600">{title}</div>
-          <div className="mt-1 font-glaze-display text-[40px] leading-none font-extrabold tracking-[-0.03em]">
+          <div className="text-[14px] font-semibold text-glaze-n600">{title}</div>
+          <div className="mt-1 font-glaze-display text-[48px] leading-none font-extrabold tracking-[-0.03em]">
             {total}
           </div>
         </div>
@@ -36,7 +36,7 @@ export function RevenueBreakdownCard({
       </div>
       <div className="flex flex-col gap-3">
         {channels.map((c) => (
-          <div key={c.name} className="flex items-center justify-between gap-2 text-[13px]">
+          <div key={c.name} className="flex items-center justify-between gap-2 text-[14px]">
             <div className="flex min-w-0 items-center gap-2">
               <span
                 className="h-2.5 w-2.5 shrink-0 rounded-full"

@@ -92,7 +92,7 @@ export function BankCardCard({
             style={{ backgroundColor: chipLine }}
           />
         </span>
-        <span className="min-w-0 flex-1 truncate font-glaze-mono text-[19px] font-bold tracking-[0.08em] tabular-nums">
+        <span className="min-w-0 flex-1 truncate font-glaze-mono text-[22px] font-bold tracking-[0.08em] tabular-nums">
           {display}
         </span>
         <Button
@@ -115,27 +115,27 @@ export function BankCardCard({
       <div className="relative flex flex-wrap items-end justify-between gap-x-4 gap-y-2">
         <div className="flex min-w-0 items-end gap-5">
           <div className="min-w-0">
-            <div className="text-[11px]" style={{ color: theme.soft }}>
+            <div className="text-[12px]" style={{ color: theme.soft }}>
               持卡人
             </div>
-            <div className="truncate text-[13px] font-bold">{holder}</div>
+            <div className="truncate text-[14px] font-bold">{holder}</div>
           </div>
           <div className="shrink-0">
-            <div className="text-[11px]" style={{ color: theme.soft }}>
+            <div className="text-[12px]" style={{ color: theme.soft }}>
               有效期
             </div>
-            <div className="font-glaze-mono text-[13px] font-bold tabular-nums">{expiry}</div>
+            <div className="font-glaze-mono text-[14px] font-bold tabular-nums">{expiry}</div>
           </div>
         </div>
         <div className="min-w-0 text-right">
-          <div className="text-[11px]" style={{ color: theme.soft }}>
+          <div className="text-[12px]" style={{ color: theme.soft }}>
             可用余额
           </div>
           <div className="flex min-w-0 items-baseline justify-end gap-1">
             <span className="shrink-0 text-[14px] font-bold" style={{ color: theme.soft }}>
               {currency}
             </span>
-            <span className="truncate font-glaze-display text-[26px] leading-8 font-extrabold tracking-[-0.02em] tabular-nums">
+            <span className="truncate font-glaze-display text-[32px] leading-8 font-extrabold tracking-[-0.02em] tabular-nums">
               {balance}
             </span>
           </div>

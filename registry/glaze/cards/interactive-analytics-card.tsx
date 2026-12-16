@@ -44,7 +44,7 @@ export function InteractiveAnalyticsCard({
         <div>
           <div className="font-glaze-display text-[22px] font-extrabold">{title}</div>
           {subtitle && (
-            <div className="mt-0.5 text-[13px]" style={{ color: theme.soft }}>
+            <div className="mt-0.5 text-[14px]" style={{ color: theme.soft }}>
               {subtitle}
             </div>
           )}
@@ -78,7 +78,7 @@ export function InteractiveAnalyticsCard({
               <div className="text-[12px]" style={{ color: theme.soft }}>
                 {s.label}
               </div>
-              <div className="mt-0.5 font-glaze-display text-[24px] leading-7 font-extrabold">
+              <div className="mt-0.5 font-glaze-display text-[22px] leading-7 font-extrabold">
                 {s.value}
               </div>
             </div>

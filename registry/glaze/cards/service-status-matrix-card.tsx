@@ -14,7 +14,7 @@ export function ServiceStatusMatrixCard({
   return (
     <Tile size="f" tone={tone} className="gap-4">
       <div className="flex items-center justify-between">
-        <span className="font-glaze-display text-[20px] font-extrabold">{title}</span>
+        <span className="font-glaze-display text-[22px] font-extrabold">{title}</span>
         <StatusPill status="normal">全部正常</StatusPill>
       </div>
       <div className="grid grid-cols-1 gap-3 md:grid-cols-2">

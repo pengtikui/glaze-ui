@@ -87,10 +87,10 @@ export function CalendarBookingBlock({
             </HueTag>
             <StatusPill status="normal" size="sm">本周可约</StatusPill>
           </div>
-          <h3 className="m-0 font-glaze-display text-[20px] font-extrabold text-glaze-sky-900">
+          <h3 className="m-0 font-glaze-display text-[22px] leading-[28px] font-extrabold text-glaze-sky-900">
             {meetingTitle}
           </h3>
-          <div className="flex flex-wrap items-center gap-3 text-[12.5px] text-glaze-n700">
+          <div className="flex flex-wrap items-center gap-3 text-[14px] leading-[20px] text-glaze-n700">
             <span className="inline-flex items-center gap-1">
               <VideoCamera size={14} weight="bold" />
               {durationLabel}
@@ -117,11 +117,11 @@ export function CalendarBookingBlock({
 
       <Tile tone="white" className="min-w-0 justify-start gap-4 p-6 lg:col-span-3">
         <div className="flex items-center justify-between">
-          <span className="font-glaze-display text-[16px] font-extrabold text-glaze-n900">
+          <span className="text-[17px] leading-[24px] font-bold text-glaze-n900">
             选择时段
           </span>
-          <span className="inline-flex items-center gap-1 text-[12px] text-glaze-n600">
-            <Clock size={13} />
+          <span className="inline-flex items-center gap-1 text-[12px] leading-[16px] text-glaze-n600">
+            <Clock size={14} />
             UTC+8
           </span>
         </div>
@@ -138,14 +138,14 @@ export function CalendarBookingBlock({
                     setSelectedSlot(slot)
                     setConfirmed(false)
                   }}
-                  className={`flex h-10 w-full cursor-pointer items-center justify-between rounded-full border-0 px-4 text-[13px] font-bold tabular-nums transition-colors ${PRESS_CLASS}`}
+                  className={`flex h-10 w-full cursor-pointer items-center justify-between rounded-full border-0 px-4 text-[14px] leading-[20px] font-bold tabular-nums transition-colors ${PRESS_CLASS}`}
                   style={{
                     backgroundColor: active ? 'var(--glaze-sky-900)' : 'var(--glaze-n25)',
                     color: active ? 'var(--glaze-on-inverse)' : 'var(--glaze-n900)',
                   }}
                 >
                   <span>{slot}</span>
-                  <span className="text-[11px] font-medium opacity-75">
+                  <span className="text-[12px] leading-[16px] font-medium opacity-75">
                     {active ? '已选' : '可约'}
                   </span>
                 </button>
@@ -157,22 +157,22 @@ export function CalendarBookingBlock({
 
       <Tile tone="sky" className="min-w-0 justify-between gap-4 p-6 lg:col-span-4">
         <div>
-          <span className="font-glaze-display text-[18px] font-extrabold text-glaze-sky-900">
+          <span className="font-glaze-display text-[22px] leading-[28px] font-extrabold text-glaze-sky-900">
             参会信息
           </span>
-          <p className="m-0 mt-1 text-[13px] text-glaze-sky-700">
+          <p className="m-0 mt-1 text-[14px] leading-[20px] text-glaze-sky-700">
             已选：{selectedDate ? format(selectedDate, 'yyyy 年 MM 月 dd 日') : '请选择日期'} ·{' '}
             {selectedSlot}
           </p>
         </div>
 
         {confirmed ? (
-          <div className="flex flex-1 flex-col items-center justify-center gap-3 rounded-inner bg-glaze-n0/80 p-6 text-center">
+          <div className="flex flex-1 flex-col items-center justify-center gap-3 rounded-inner glaze-glass-60 p-6 text-center">
             <FeatureIcon icon={CalendarCheck} hue="mint" surface="none" size={40} />
-            <div className="font-glaze-display text-[18px] font-extrabold text-glaze-sky-900">
+            <div className="font-glaze-display text-[22px] leading-[28px] font-extrabold text-glaze-sky-900">
               预约成功
             </div>
-            <p className="m-0 text-[13px] text-glaze-n700">
+            <p className="m-0 text-[14px] leading-[20px] text-glaze-n700">
               会议链接已发到你的邮箱
             </p>
             <Button variant="secondary" size="sm" onClick={() => setConfirmed(false)}>

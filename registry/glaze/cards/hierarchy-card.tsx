@@ -44,7 +44,7 @@ export function HierarchyCard({
   return (
     <Tile size="f" tone={tone}>
       <div className="overflow-x-auto">
-        <div className="min-w-215 flex items-start text-[13px] leading-4.5">
+        <div className="min-w-215 flex items-start text-[14px] leading-4.5">
         {/* Root Node */}
         <div className="shrink-0 w-47 h-16 px-3 flex items-center gap-2.5 glaze-on-dark rounded-inner bg-glaze-sky-dark text-glaze-n0">
           <ItemIcon onTone="sky-dark" size="sm">
@@ -131,7 +131,7 @@ export function HierarchyCard({
                           } mode={isWarn ? 'ripple' : 'static'} size="sm" className="mt-1.5" />
                         <span className="flex flex-col gap-0.75 min-w-0">
                           <span className="flex items-center gap-1.5 flex-wrap">
-                            <span className="text-[13px] font-semibold text-glaze-n900">
+                            <span className="text-[14px] font-semibold text-glaze-n900">
                               {c.name}
                             </span>
                             <HueTag hue={c.tagHue} size="xs">

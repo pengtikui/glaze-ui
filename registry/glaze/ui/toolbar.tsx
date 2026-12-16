@@ -28,7 +28,7 @@ export function ToolbarButton({
     <BaseToolbar.Button
       data-slot="toolbar-button"
       className={cn(
-        'inline-flex h-8 cursor-pointer items-center justify-center gap-1.5 rounded-full px-3 text-[13px] font-semibold outline-none',
+        'inline-flex h-8 cursor-pointer items-center justify-center gap-1.5 rounded-full px-3 text-[14px] font-semibold outline-none',
         PRESS_CLASS,
         'text-glaze-n700 hover:bg-glaze-raised hover:text-glaze-n900',
         'aria-pressed:bg-glaze-inverse aria-pressed:text-glaze-on-inverse data-pressed:bg-glaze-inverse data-pressed:text-glaze-on-inverse',
@@ -75,7 +75,7 @@ export function ToolbarLink({
     <BaseToolbar.Link
       data-slot="toolbar-link"
       className={cn(
-        'inline-flex h-8 items-center rounded-full px-3 text-[13px] font-semibold text-glaze-periwinkle-700 transition-colors duration-150 ease-[cubic-bezier(0.2,0,0,1)] hover:bg-glaze-periwinkle-100',
+        'inline-flex h-8 items-center rounded-full px-3 text-[14px] font-semibold text-glaze-periwinkle-700 transition-colors duration-150 ease-[cubic-bezier(0.2,0,0,1)] hover:bg-glaze-periwinkle-100',
         className,
       )}
       {...props}
@@ -91,7 +91,7 @@ export function ToolbarInput({
     <BaseToolbar.Input
       data-slot="toolbar-input"
       className={cn(
-        'h-8 min-w-0 rounded-full bg-glaze-n0 px-3 text-[13px] text-glaze-n900 outline-none placeholder:text-glaze-n500',
+        'h-8 min-w-0 rounded-full bg-glaze-n0 px-3 text-[14px] text-glaze-n900 outline-none placeholder:text-glaze-n500',
         'focus-visible:ring-2 focus-visible:ring-glaze-periwinkle-500',
         'data-disabled:pointer-events-none data-disabled:opacity-40',
         className,

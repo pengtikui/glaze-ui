@@ -115,7 +115,7 @@ export function AiAssistantCard({
                     <ReasoningContent>{turn.reasoning}</ReasoningContent>
                   </Reasoning>
                 )}
-                <p className="m-0 text-[13px] leading-relaxed">{turn.text}</p>
+                <p className="m-0 text-[14px] leading-relaxed">{turn.text}</p>
                 {turn.role === 'assistant' && <MessageQuickToolbar textToCopy={turn.text} />}
               </MessageContent>
             </Message>

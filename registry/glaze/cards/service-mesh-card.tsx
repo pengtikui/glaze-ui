@@ -58,7 +58,7 @@ export function ServiceMeshCard({
     <Tile size="l" tone={tone} className="gap-3.5">
       <div className="flex items-start justify-between gap-2">
         <div className="flex min-w-0 flex-wrap items-center gap-2">
-          <h3 className="m-0 font-glaze-display text-[19px] leading-6 font-extrabold text-glaze-n900">
+          <h3 className="m-0 font-glaze-display text-[22px] leading-6 font-extrabold text-glaze-n900">
             {title}
           </h3>
           {badge && (
@@ -79,7 +79,7 @@ export function ServiceMeshCard({
         >
           {metrics.slice(0, 3).map((m, idx) => (
             <div key={idx} className="rounded-control bg-glaze-n25 px-3 py-2">
-              <span className="block text-[11px] text-glaze-n500">{m.label}</span>
+              <span className="block text-[12px] text-glaze-n500">{m.label}</span>
               <span className="mt-0.5 block font-glaze-mono text-[15px] font-bold text-glaze-n900">
                 {m.value}
               </span>

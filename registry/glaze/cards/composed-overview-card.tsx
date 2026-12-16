@@ -32,7 +32,7 @@ export function ComposedOverviewCard({
         <div>
           <div className="font-glaze-display text-[22px] font-extrabold">{title}</div>
           {subtitle && (
-            <div className="mt-0.5 text-[13px]" style={{ color: theme.soft }}>
+            <div className="mt-0.5 text-[14px]" style={{ color: theme.soft }}>
               {subtitle}
             </div>
           )}
@@ -40,11 +40,11 @@ export function ComposedOverviewCard({
         <div className="flex flex-wrap items-center gap-5">
           {highlights.map((h) => (
             <div key={h.label} className="flex flex-col">
-              <span className="text-[11px] font-medium" style={{ color: theme.soft }}>
+              <span className="text-[12px] font-medium" style={{ color: theme.soft }}>
                 {h.label}
               </span>
               <span
-                className="font-glaze-display text-[20px] leading-6 font-extrabold"
+                className="font-glaze-display text-[22px] leading-6 font-extrabold"
                 style={{ color: h.hue ? HUE_PALETTES[h.hue][700] : theme.ink }}
               >
                 {h.value}

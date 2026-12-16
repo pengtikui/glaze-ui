@@ -22,7 +22,7 @@ export function GroupedBarChartCard({
   return (
     <Tile size="l" tone={tone} className="justify-between gap-4">
       <div className="flex flex-wrap items-center justify-between gap-2">
-        <span className="font-glaze-display text-[20px] font-extrabold">{title}</span>
+        <span className="font-glaze-display text-[22px] font-extrabold">{title}</span>
         <div className="flex items-center gap-4 text-[12px] text-glaze-n700">
           <span className="inline-flex items-center gap-1.5">
             <span className="h-2.5 w-2.5 rounded-full" style={{ backgroundColor: colorA }} />

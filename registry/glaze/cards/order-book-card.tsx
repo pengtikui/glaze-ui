@@ -92,7 +92,7 @@ export function OrderBookCard({
               backgroundColor: alpha(color, barPct),
             }}
           />
-          <span className="relative w-6 shrink-0 text-[11px]" style={{ color: theme.soft }}>
+          <span className="relative w-6 shrink-0 text-[12px]" style={{ color: theme.soft }}>
             {side === 'ask' ? '卖' : '买'}
             {level}
           </span>
@@ -122,7 +122,7 @@ export function OrderBookCard({
       </div>
 
       <div
-        className="flex items-center justify-between px-1.5 text-[11px]"
+        className="flex items-center justify-between px-1.5 text-[12px]"
         style={{ color: theme.soft }}
       >
         <span>档位 · 价格</span>
@@ -151,7 +151,7 @@ export function OrderBookCard({
             {lastPrice.toFixed(precision)}
           </span>
           <span
-            className="shrink-0 rounded-full px-2 py-0.5 text-[11px] font-semibold whitespace-nowrap tabular-nums"
+            className="shrink-0 rounded-full px-2 py-0.5 text-[12px] font-semibold whitespace-nowrap tabular-nums"
             style={{
               backgroundColor: theme.dark ? alpha(theme.ink, 14) : token.pillBg,
               color: theme.dark ? lastInk : token.ink,
@@ -162,7 +162,7 @@ export function OrderBookCard({
           </span>
         </div>
         {spread !== undefined && (
-          <div className="shrink-0 text-right text-[11px] leading-4" style={{ color: theme.soft }}>
+          <div className="shrink-0 text-right text-[12px] leading-4" style={{ color: theme.soft }}>
             <div>价差</div>
             <div className="font-glaze-mono font-semibold tabular-nums" style={{ color: theme.ink }}>
               {spread.toFixed(precision)}

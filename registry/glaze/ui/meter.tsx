@@ -87,7 +87,7 @@ export function MeterLabel({ className, ...props }: React.ComponentProps<typeof 
   return (
     <BaseMeter.Label
       data-slot="meter-label"
-      className={cn('text-[13px] font-semibold text-glaze-n900', className)}
+      className={cn('text-[14px] font-semibold text-glaze-n900', className)}
       {...props}
     />
   )
@@ -105,7 +105,7 @@ export function MeterValue({ className, children, ...props }: MeterValueProps) {
     <BaseMeter.Value
       data-slot="meter-value"
       className={cn(
-        'ms-auto font-glaze-display text-[13px] font-bold text-glaze-n900 tabular-nums',
+        'ms-auto font-glaze-display text-[14px] font-bold text-glaze-n900 tabular-nums',
         className,
       )}
       {...props}

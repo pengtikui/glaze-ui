@@ -204,7 +204,7 @@ export function AiPlanHeader({ className, children, ...props }: React.ComponentP
         <div className="flex shrink-0 items-center gap-2">
           {hasCount && (
             <span
-              className="rounded-full px-2.5 py-0.5 font-glaze-mono text-[11px] font-bold"
+              className="rounded-full px-2.5 py-0.5 font-glaze-mono text-[12px] font-bold"
               style={{ backgroundColor: palette[100], color: palette[700] }}
             >
               {completed}/{total}
@@ -319,7 +319,7 @@ export function AiPlanStep({
         <div className="flex items-center justify-between gap-2">
           <span
             className={cn(
-              'text-[13px] font-semibold',
+              'text-[14px] font-semibold',
               status === 'done'
                 ? 'text-glaze-n700 line-through decoration-glaze-n300'
                 : 'text-glaze-n900',
@@ -329,7 +329,7 @@ export function AiPlanStep({
             {title}
           </span>
           {duration && (
-            <span className="shrink-0 font-glaze-mono text-[11px] text-glaze-n500">{duration}</span>
+            <span className="shrink-0 font-glaze-mono text-[12px] text-glaze-n500">{duration}</span>
           )}
         </div>
         {detail && <div className="mt-0.5 text-[12px] text-glaze-n600">{detail}</div>}

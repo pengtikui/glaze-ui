@@ -183,7 +183,7 @@ export interface MenuItemProps extends React.ComponentProps<typeof BaseMenu.Item
 }
 
 const ITEM_BASE =
-  'flex cursor-pointer items-center gap-2 rounded-item px-3 py-2 text-[13px] font-medium text-glaze-n900 select-none outline-none transition-colors duration-150 ease-[cubic-bezier(0.2,0,0,1)] data-highlighted:bg-glaze-n50 data-disabled:pointer-events-none data-disabled:opacity-40 [&>svg]:shrink-0 [&>svg]:opacity-75'
+  'flex cursor-pointer items-center gap-2 rounded-item px-3 py-2 text-[14px] font-medium text-glaze-n900 select-none outline-none transition-colors duration-150 ease-[cubic-bezier(0.2,0,0,1)] data-highlighted:bg-glaze-n50 data-disabled:pointer-events-none data-disabled:opacity-40 [&>svg]:shrink-0 [&>svg]:opacity-75'
 
 const ITEM_DANGER = 'text-glaze-coral-700 data-highlighted:bg-glaze-coral-100'
 
@@ -317,7 +317,7 @@ export function MenuLabel({
   return (
     <BaseMenu.GroupLabel
       data-slot="menu-label"
-      className={cn('px-3 pt-2 pb-1 text-[11px] font-semibold text-glaze-n500', className)}
+      className={cn('px-3 pt-2 pb-1 text-[12px] font-semibold text-glaze-n500', className)}
       {...props}
     />
   )
@@ -340,7 +340,7 @@ export function MenuShortcut({ className, ...props }: React.ComponentProps<'span
   return (
     <span
       data-slot="menu-shortcut"
-      className={cn('ml-auto pl-1 font-glaze-mono text-[11px] text-glaze-n500', className)}
+      className={cn('ml-auto pl-1 font-glaze-mono text-[12px] text-glaze-n500', className)}
       {...props}
     />
   )
@@ -362,7 +362,7 @@ export function MenuSubTrigger({
       {...props}
     >
       {children}
-      <CaretRight size={12} weight="bold" className="ml-auto text-glaze-n500" />
+      <CaretRight size={14} weight="bold" className="ml-auto text-glaze-n500" />
     </BaseMenu.SubmenuTrigger>
   )
 }

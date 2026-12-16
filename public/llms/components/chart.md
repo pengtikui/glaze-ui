@@ -321,8 +321,8 @@ export function ChartContainer({
           '[&_.recharts-surface]:outline-none [&_.recharts-wrapper]:outline-none',
           // Recharts 3 renders tick labels in a sibling `.recharts-cartesian-axis-tick-labels` layer,
           // so target the `*-tick-value` text class directly instead of `.recharts-cartesian-axis-tick text`.
-          '[&_.recharts-cartesian-axis-tick-value]:fill-(--chart-axis) [&_.recharts-cartesian-axis-tick-value]:text-[11px] [&_.recharts-cartesian-axis-tick-value]:font-medium',
-          '[&_.recharts-polar-angle-axis-tick-value]:fill-(--chart-axis) [&_.recharts-polar-angle-axis-tick-value]:text-[11px] [&_.recharts-polar-angle-axis-tick-value]:font-semibold',
+          '[&_.recharts-cartesian-axis-tick-value]:fill-(--chart-axis) [&_.recharts-cartesian-axis-tick-value]:text-[12px] [&_.recharts-cartesian-axis-tick-value]:font-medium',
+          '[&_.recharts-polar-angle-axis-tick-value]:fill-(--chart-axis) [&_.recharts-polar-angle-axis-tick-value]:text-[12px] [&_.recharts-polar-angle-axis-tick-value]:font-semibold',
           // Recharts defaults (#ccc) for grid and cursor follow the tile theme.
           "[&_.recharts-cartesian-grid_line[stroke='#ccc']]:stroke-(--chart-grid) [&_.recharts-polar-grid_[stroke='#ccc']]:stroke-(--chart-grid)",
           "[&_.recharts-tooltip-cursor[stroke='#ccc']]:stroke-(--chart-cursor) [&_.recharts-rectangle.recharts-tooltip-cursor[fill='#ccc']]:fill-(--chart-cursor-fill)",
@@ -418,7 +418,7 @@ export function ChartTooltipContent({
       data-slot="chart-tooltip"
       className={cn(
         'pointer-events-none tabular-nums',
-        compact ? 'min-w-26 rounded-item px-2.5 py-1.5 text-[11px]' : 'min-w-36 rounded-inner px-3.5 py-2.5 text-[12px]',
+        compact ? 'min-w-26 rounded-item px-2.5 py-1.5 text-[12px]' : 'min-w-36 rounded-inner px-3.5 py-2.5 text-[12px]',
         isInk
           ? 'glaze-on-dark border border-glaze-n0/10 bg-glaze-ink text-glaze-n0 shadow-glaze-overlay'
           : 'glaze-elevated border border-glaze-n100 bg-glaze-n0 text-glaze-n900 shadow-glaze-overlay',
@@ -431,7 +431,7 @@ export function ChartTooltipContent({
           data-slot="chart-tooltip-label"
           className={cn(
             'font-semibold',
-            compact ? 'mb-1 text-[11px]' : 'mb-1.5 text-[12px]',
+            compact ? 'mb-1 text-[12px]' : 'mb-1.5 text-[12px]',
             isInk ? 'text-glaze-n0/70' : 'text-glaze-n700',
           )}
         >

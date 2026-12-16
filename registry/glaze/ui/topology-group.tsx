@@ -126,7 +126,7 @@ export function TopologyGroupTitle({ className, ...props }: React.ComponentProps
     <span
       data-slot="topology-group-title"
       className={cn(
-        'min-w-0 truncate font-glaze-display text-[13px] font-bold text-(--topology-group-ink)',
+        'min-w-0 truncate font-glaze-display text-[14px] font-bold text-(--topology-group-ink)',
         className,
       )}
       {...props}
@@ -139,7 +139,7 @@ export function TopologyGroupDescription({ className, ...props }: React.Componen
     <span
       data-slot="topology-group-description"
       className={cn(
-        'hidden min-w-0 truncate font-glaze-mono text-[11px] text-(--topology-group-soft) sm:inline',
+        'hidden min-w-0 truncate font-glaze-mono text-[12px] text-(--topology-group-soft) sm:inline',
         className,
       )}
       {...props}
@@ -161,7 +161,7 @@ export function TopologyGroupSummary({
     <div
       data-slot="topology-group-summary"
       className={cn(
-        'ml-auto inline-flex shrink-0 items-center gap-1.5 rounded-full bg-glaze-n0 px-2.5 py-0.5 text-[11px] font-semibold text-(--topology-group-summary-ink)',
+        'ml-auto inline-flex shrink-0 items-center gap-1.5 rounded-full bg-glaze-n0 px-2.5 py-0.5 text-[12px] font-semibold text-(--topology-group-summary-ink)',
         className,
       )}
       style={{ '--topology-group-summary-ink': SEMANTIC_TOKENS[status].ink, ...style } as CSSVars}

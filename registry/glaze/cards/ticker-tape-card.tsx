@@ -67,7 +67,7 @@ export function TickerTapeCard({
     const DirectionIcon = item.changePct > 0 ? CaretUp : item.changePct < 0 ? CaretDown : Minus
     const content = (
       <>
-        <span className="font-glaze-mono text-[13px] font-bold">{item.symbol}</span>
+        <span className="font-glaze-mono text-[14px] font-bold">{item.symbol}</span>
         <span className="text-[12px]" style={{ color: theme.soft }}>
           {item.name}
         </span>
@@ -78,7 +78,7 @@ export function TickerTapeCard({
           className="inline-flex items-center gap-0.5 text-[12px] font-semibold tabular-nums"
           style={{ color: pctInk }}
         >
-          <DirectionIcon size={11} weight="fill" aria-hidden="true" />
+          <DirectionIcon size={14} weight="fill" aria-hidden="true" />
           {item.changePct > 0 ? '+' : ''}
           {item.changePct.toFixed(2)}%
         </span>

@@ -28,6 +28,7 @@
       "@glaze/form",
       "@glaze/hue-tag",
       "@glaze/input",
+      "@glaze/item-icon",
       "@glaze/resizable",
       "@glaze/scroll-area",
       "@glaze/sidebar",
@@ -177,6 +178,7 @@
       "@glaze/feature-icon",
       "@glaze/hue-tag",
       "@glaze/input",
+      "@glaze/item-icon",
       "@glaze/progress",
       "@glaze/radio",
       "@glaze/radio-group",
@@ -275,7 +277,8 @@
       "一键切换至 4 列 AI Ops 智能体运营看板"
     ],
     "dependencies": [
-      "@phosphor-icons/react"
+      "@phosphor-icons/react",
+      "kubai-icons-react"
     ],
     "registryDependencies": [
       "@glaze/ai-agent-status-card",
@@ -298,6 +301,7 @@
       "@glaze/button",
       "@glaze/chain-of-thought",
       "@glaze/conversation",
+      "@glaze/feature-icon",
       "@glaze/grid",
       "@glaze/hue-tag",
       "@glaze/prompt-input",
@@ -330,10 +334,12 @@
       "一键注入故障演练与横纵自动排布"
     ],
     "dependencies": [
-      "@phosphor-icons/react"
+      "@phosphor-icons/react",
+      "kubai-icons-react"
     ],
     "registryDependencies": [
       "@glaze/button",
+      "@glaze/feature-icon",
       "@glaze/hue-tag",
       "@glaze/segmented-control",
       "@glaze/status-dot",
@@ -366,10 +372,12 @@
       "模拟主宽带断网与 NAS 离线排障演练"
     ],
     "dependencies": [
-      "@phosphor-icons/react"
+      "@phosphor-icons/react",
+      "kubai-icons-react"
     ],
     "registryDependencies": [
       "@glaze/button",
+      "@glaze/feature-icon",
       "@glaze/hue-tag",
       "@glaze/segmented-control",
       "@glaze/status-dot",

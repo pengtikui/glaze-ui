@@ -95,13 +95,13 @@ export function SocialFollowerCard({
             type="button"
             onClick={toggleFollow}
             aria-pressed={following}
-            className={`inline-flex h-7 cursor-pointer items-center gap-1 rounded-full px-2.5 text-[11.5px] font-bold whitespace-nowrap glaze-focus ${PRESS_CLASS}`}
+            className={`inline-flex h-7 cursor-pointer items-center gap-1 rounded-full px-2.5 text-[12px] font-bold whitespace-nowrap glaze-focus ${PRESS_CLASS}`}
             style={{
               backgroundColor: following ? softBtnBg : theme.ink,
               color: following ? theme.ink : theme.onInk,
             }}
           >
-            {following ? <Check size={12} weight="bold" /> : <Plus size={12} weight="bold" />}
+            {following ? <Check size={14} weight="bold" /> : <Plus size={14} weight="bold" />}
             <span>{actionText}</span>
           </button>
 
@@ -120,7 +120,7 @@ export function SocialFollowerCard({
                 color: bellOn ? 'var(--glaze-on-accent)' : theme.ink,
               }}
             >
-              {bellOn ? <BellRinging size={13} weight="fill" /> : <Bell size={13} weight="bold" />}
+              {bellOn ? <BellRinging size={14} weight="fill" /> : <Bell size={14} weight="bold" />}
             </button>
           )}
 
@@ -133,7 +133,7 @@ export function SocialFollowerCard({
               className={`inline-flex h-7 w-7 items-center justify-center rounded-full glaze-focus ${PRESS_CLASS}`}
               style={{ backgroundColor: softBtnBg, color: theme.ink }}
             >
-              <ArrowUpRight size={13} weight="bold" />
+              <ArrowUpRight size={14} weight="bold" />
             </a>
           )}
         </div>
@@ -142,12 +142,12 @@ export function SocialFollowerCard({
       <div className="flex items-end justify-between gap-2">
         <div className="flex min-w-0 flex-col gap-0.5">
           <div className="flex items-baseline gap-2">
-            <span className="font-glaze-display text-[36px] leading-10 font-extrabold tracking-[-0.03em] tabular-nums">
+            <span className="font-glaze-display text-[32px] leading-10 font-extrabold tracking-[-0.03em] tabular-nums">
               {followers}
             </span>
             {delta && (
               <span
-                className="rounded-full px-2 py-0.5 font-glaze-mono text-[10.5px] font-bold whitespace-nowrap"
+                className="rounded-full px-2 py-0.5 font-glaze-mono text-[12px] font-bold whitespace-nowrap"
                 style={{
                   backgroundColor: theme.dark ? alpha(theme.ink, 16) : sem.pillBg,
                   color: theme.dark ? theme.ink : sem.ink,

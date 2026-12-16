@@ -33,8 +33,8 @@ export function LeaderboardCard({
               </span>
               <Avatar hue={e.hue} size="sm"><AvatarFallback>{e.initials}</AvatarFallback></Avatar>
               <div className="min-w-0">
-                <div className="truncate text-[13px] font-bold text-glaze-n900">{e.name}</div>
-                {e.sub && <div className="truncate text-[11px] text-glaze-n500">{e.sub}</div>}
+                <div className="truncate text-[14px] font-bold text-glaze-n900">{e.name}</div>
+                {e.sub && <div className="truncate text-[12px] text-glaze-n500">{e.sub}</div>}
               </div>
             </div>
             <span className="shrink-0 font-glaze-display text-[14px] font-extrabold text-glaze-n900">

@@ -577,7 +577,7 @@ const INITIAL_API_KEYS: ApiKeyRecord[] = [
   {
     id: 'key-01',
     name: 'prod-edge-gateway',
-    prefix: 'glz_live_9a4f••••',
+    prefix: 'yf_live_9a4f••••',
     env: 'Production',
     envHue: 'mint',
     scope: 'read:metrics, write:events',
@@ -593,7 +593,7 @@ const INITIAL_API_KEYS: ApiKeyRecord[] = [
   {
     id: 'key-02',
     name: 'prod-edge-02',
-    prefix: 'glz_live_3c8e••••',
+    prefix: 'yf_live_3c8e••••',
     env: 'Production',
     envHue: 'peach',
     scope: 'read:all, write:deploy',
@@ -609,7 +609,7 @@ const INITIAL_API_KEYS: ApiKeyRecord[] = [
   {
     id: 'key-03',
     name: 'billing-sync-worker',
-    prefix: 'glz_live_7d12••••',
+    prefix: 'yf_live_7d12••••',
     env: 'Production',
     envHue: 'mint',
     scope: 'read:billing, write:invoices',
@@ -625,7 +625,7 @@ const INITIAL_API_KEYS: ApiKeyRecord[] = [
   {
     id: 'key-04',
     name: 'staging-ci-runner',
-    prefix: 'glz_test_5f21••••',
+    prefix: 'yf_test_5f21••••',
     env: 'Staging',
     envHue: 'sky',
     scope: 'read:all, write:preview',
@@ -641,7 +641,7 @@ const INITIAL_API_KEYS: ApiKeyRecord[] = [
   {
     id: 'key-05',
     name: 'legacy-webhook-2025',
-    prefix: 'glz_live_0b9a••••',
+    prefix: 'yf_live_0b9a••••',
     env: 'Sandbox',
     envHue: 'rose',
     scope: 'write:webhooks',
@@ -946,7 +946,7 @@ function AdminShellWorkspace({
           k.id === id
             ? {
                 ...k,
-                prefix: `glz_live_${suffix}••••`,
+                prefix: `yf_live_${suffix}••••`,
                 statusKey: 'active',
                 statusLabel: '活跃',
                 status: 'normal',
@@ -956,7 +956,7 @@ function AdminShellWorkspace({
             : k,
         ),
       )
-      toast({ title: '密钥已轮换', description: `新前缀 glz_live_${suffix}••••`, status: 'normal' })
+      toast({ title: '密钥已轮换', description: `新前缀 yf_live_${suffix}••••`, status: 'normal' })
     },
     [toast],
   )
@@ -986,7 +986,7 @@ function AdminShellWorkspace({
           cell: ({ row }) => (
             <div className="flex flex-col gap-0.5">
               <span className="font-bold text-glaze-n900">{row.original.name}</span>
-              <span className="font-glaze-mono text-[11px] text-glaze-n500">
+              <span className="font-glaze-mono text-[12px] leading-[16px] text-glaze-n500">
                 {row.original.id} · {row.original.pr}
               </span>
             </div>
@@ -1024,7 +1024,7 @@ function AdminShellWorkspace({
                   size="sm"
                   className="flex-1"
                 />
-                <span className="w-9 text-right font-glaze-mono text-[12px] font-bold text-glaze-n700">
+                <span className="w-9 text-right font-glaze-mono text-[12px] leading-[16px] font-bold text-glaze-n700">
                   {val}%
                 </span>
               </div>
@@ -1042,7 +1042,7 @@ function AdminShellWorkspace({
           header: '更新时间',
           meta: { label: '更新时间', align: 'right' },
           cell: ({ row }) => (
-            <span className="whitespace-nowrap text-[12.5px] text-glaze-n600">
+            <span className="whitespace-nowrap text-[12px] leading-[16px] text-glaze-n600">
               {row.original.updatedAt}
             </span>
           ),
@@ -1112,7 +1112,7 @@ function AdminShellWorkspace({
               )}
               <span
                 className={cn(
-                  'text-[13.5px]',
+                  'text-[14px] leading-[20px]',
                   row.original.unread ? 'font-bold text-glaze-n900' : 'font-medium text-glaze-n700',
                 )}
               >
@@ -1154,7 +1154,7 @@ function AdminShellWorkspace({
           header: '时间',
           meta: { label: '时间', align: 'right' },
           cell: (info) => (
-            <span className="whitespace-nowrap text-[12px] text-glaze-n500">{info.getValue()}</span>
+            <span className="whitespace-nowrap text-[12px] leading-[16px] text-glaze-n500">{info.getValue()}</span>
           ),
         }),
         inboxColHelper.display({
@@ -1177,7 +1177,7 @@ function AdminShellWorkspace({
                 标为已读
               </Button>
             ) : (
-              <span className="text-[12px] font-medium text-glaze-n500">已处理</span>
+              <span className="text-[12px] leading-[16px] font-medium text-glaze-n500">已处理</span>
             ),
         }),
       ]),
@@ -1193,7 +1193,7 @@ function AdminShellWorkspace({
           cell: ({ row }) => (
             <div className="flex flex-col gap-0.5">
               <span className="font-bold text-glaze-n900">{row.original.name}</span>
-              <code className="font-glaze-mono text-[11px] text-glaze-n600">{row.original.prefix}</code>
+              <code className="font-glaze-mono text-[12px] leading-[16px] text-glaze-n600">{row.original.prefix}</code>
             </div>
           ),
         }),
@@ -1210,7 +1210,7 @@ function AdminShellWorkspace({
           header: '权限范围',
           meta: { label: '权限范围' },
           cell: (info) => (
-            <code className="rounded-full bg-glaze-n25 px-2.5 py-0.5 font-glaze-mono text-[11px] text-glaze-n700">
+            <code className="rounded-full bg-glaze-n25 px-2.5 py-0.5 font-glaze-mono text-[12px] leading-[16px] text-glaze-n700">
               {info.getValue()}
             </code>
           ),
@@ -1233,7 +1233,7 @@ function AdminShellWorkspace({
           header: '到期日期',
           meta: { label: '到期日期', align: 'right' },
           cell: (info) => (
-            <span className="font-glaze-mono text-[12px] text-glaze-n600">{info.getValue()}</span>
+            <span className="font-glaze-mono text-[12px] leading-[16px] text-glaze-n600">{info.getValue()}</span>
           ),
         }),
         apiKeyColHelper.display({
@@ -1484,7 +1484,7 @@ function AdminShellWorkspace({
   const showWorkspaceGroup = showOverview || showLive || showInbox || showAi
 
   const analyticsChildren = [
-    { id: 'analytics/traffic', label: '实时流量', trailing: <span className="font-glaze-mono text-[10px] font-bold text-glaze-mint-700">1.4k/s</span> },
+    { id: 'analytics/traffic', label: '实时流量', trailing: <span className="font-glaze-mono text-[12px] leading-[16px] font-semibold text-glaze-mint-700">1.4k/s</span> },
     { id: 'analytics/funnel', label: '转化漏斗' },
     { id: 'analytics/retention', label: '留存分析' },
     { id: 'analytics/custom', label: '自定义报表', trailing: <HueTag hue="sky" size="xs">BETA</HueTag> },
@@ -1492,7 +1492,7 @@ function AdminShellWorkspace({
 
   const accessChildren = [
     { id: 'platform/access/roles', label: '成员与角色' },
-    { id: 'platform/access/api-keys', label: 'API 密钥', badge: <CountBadge count={activeApiKeyCount} hue="neutral" className="h-4.5 min-w-4.5 text-[10px]" /> },
+    { id: 'platform/access/api-keys', label: 'API 密钥', badge: <CountBadge count={activeApiKeyCount} hue="neutral" /> },
     { id: 'platform/access/sso', label: 'SSO 单点登录' },
   ].filter((c) => matchesFilter('平台管理', '访问控制', c.label, c.id))
 
@@ -1549,7 +1549,7 @@ function AdminShellWorkspace({
                 )}
               >
                 <span
-                  className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-item font-glaze-display text-[13px] font-extrabold"
+                  className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-item font-glaze-display text-[14px] leading-[20px] font-extrabold"
                   style={{ backgroundColor: wsPalette[100], color: wsPalette[700] }}
                 >
                   {activeWorkspace.code}
@@ -1557,10 +1557,10 @@ function AdminShellWorkspace({
                 {!isCollapsed && (
                   <>
                     <span className="flex min-w-0 flex-1 flex-col text-left">
-                      <span className="truncate font-glaze-display text-[14px] leading-tight font-extrabold text-glaze-n900">
+                      <span className="truncate font-glaze-display text-[14px] leading-[20px] font-extrabold text-glaze-n900">
                         {activeWorkspace.name}
                       </span>
-                      <span className="truncate text-[11px] font-medium text-glaze-n600">
+                      <span className="truncate text-[12px] leading-[16px] font-medium text-glaze-n600">
                         {activeWorkspace.plan}
                       </span>
                     </span>
@@ -1592,10 +1592,10 @@ function AdminShellWorkspace({
                   aria-label="清空筛选"
                   className="h-5 min-w-5"
                 >
-                  <X size={11} weight="bold" />
+                  <X size={14} weight="bold" />
                 </InputGroupButton>
               ) : (
-                <span className="rounded-full bg-glaze-n0 px-1.5 py-0.5 font-glaze-mono text-[10px] font-semibold text-glaze-n500">
+                <span className="rounded-full bg-glaze-n0 px-1.5 py-0.5 font-glaze-mono text-[12px] leading-[16px] font-semibold text-glaze-n500">
                   /
                 </span>
               )}
@@ -1608,11 +1608,11 @@ function AdminShellWorkspace({
       <SidebarContent>
         {!hasAnyResult && (
           <div className="mx-2 my-6 rounded-inner bg-glaze-n25 p-4 text-center">
-            <p className="m-0 text-[12.5px] font-semibold text-glaze-n700">没有匹配的菜单</p>
+            <p className="m-0 text-[14px] leading-[20px] font-medium text-glaze-n700">没有匹配的菜单</p>
             <button
               type="button"
               onClick={() => setSidebarFilter('')}
-              className="mt-2 cursor-pointer text-[12px] font-semibold text-glaze-periwinkle-700 hover:underline"
+              className="mt-2 cursor-pointer text-[12px] leading-[16px] font-semibold text-glaze-periwinkle-700 hover:underline"
             >
               清空筛选
             </button>
@@ -1647,7 +1647,7 @@ function AdminShellWorkspace({
                       <Broadcast size={17} weight={activeRoute === 'live-monitor' ? 'fill' : 'duotone'} />
                       <span>实时监控</span>
                       <span className="ml-auto flex shrink-0 items-center gap-1.5">
-                        <span className="inline-flex items-center gap-1.5 rounded-full bg-glaze-mint-100 px-2 py-0.5 text-[10px] font-bold text-glaze-mint-700">
+                        <span className="inline-flex items-center gap-1.5 rounded-full bg-glaze-mint-100 px-2 py-0.5 text-[12px] leading-[16px] font-semibold text-glaze-mint-700">
                           <StatusDot status="normal" mode="ripple" className="size-1.5" />
                           LIVE
                         </span>
@@ -1836,7 +1836,7 @@ function AdminShellWorkspace({
               render={<button type="button" onClick={() => setProjectsSectionOpen((o) => !o)} />}
             >
               <CaretRight
-                size={11}
+                size={14}
                 weight="bold"
                 className={cn(
                   'transition-transform duration-200 ease-[cubic-bezier(0.22,1,0.36,1)]',
@@ -1851,7 +1851,7 @@ function AdminShellWorkspace({
                   <SidebarGroupAction aria-label="新建项目" onClick={() => setNewProjectOpen(true)} />
                 }
               >
-                <Plus size={12} weight="bold" />
+                <Plus size={14} weight="bold" />
               </TooltipTrigger>
               <TooltipContent>新建项目</TooltipContent>
             </Tooltip>
@@ -1912,7 +1912,7 @@ function AdminShellWorkspace({
                           <ContextMenuTrigger>
                             <div
                               className={cn(
-                                'relative flex h-9 w-full items-center gap-2 rounded-full pr-1.5 pl-3 text-[13px] font-semibold transition-colors duration-150',
+                                'relative flex h-9 w-full items-center gap-2 rounded-full pr-1.5 pl-3 text-[14px] leading-[20px] font-medium transition-colors duration-150',
                                 isActive
                                   ? 'bg-glaze-periwinkle-50 text-glaze-periwinkle-900'
                                   : 'text-glaze-n700 hover:bg-glaze-n25 hover:text-glaze-n900',
@@ -1932,7 +1932,7 @@ function AdminShellWorkspace({
 
                               {proj.pinned && (
                                 <PushPin
-                                  size={12}
+                                  size={14}
                                   weight="fill"
                                   className="shrink-0 text-glaze-periwinkle-500 transition-opacity group-hover/menu-item:hidden"
                                 />
@@ -1996,7 +1996,7 @@ function AdminShellWorkspace({
               render={<button type="button" onClick={() => setTagsSectionOpen((o) => !o)} />}
             >
               <CaretRight
-                size={11}
+                size={14}
                 weight="bold"
                 className={cn(
                   'transition-transform duration-200 ease-[cubic-bezier(0.22,1,0.36,1)]',
@@ -2039,7 +2039,7 @@ function AdminShellWorkspace({
               <SidebarMenu>
                 {showDnd && !isCollapsed && (
                   <SidebarMenuItem>
-                    <div className="flex h-9.5 items-center justify-between gap-2 rounded-full px-3 text-[13px] font-semibold text-glaze-n700 hover:bg-glaze-n25">
+                    <div className="flex h-9.5 items-center justify-between gap-2 rounded-full px-3 text-[14px] leading-[20px] font-medium text-glaze-n700 hover:bg-glaze-n25">
                       <span className="flex min-w-0 items-center gap-2.5">
                         <BellSlash
                           size={17}
@@ -2078,7 +2078,7 @@ function AdminShellWorkspace({
 
                 {showCompact && !isCollapsed && (
                   <SidebarMenuItem>
-                    <div className="flex h-9.5 items-center justify-between gap-2 rounded-full px-3 text-[13px] font-semibold text-glaze-n700 hover:bg-glaze-n25">
+                    <div className="flex h-9.5 items-center justify-between gap-2 rounded-full px-3 text-[14px] leading-[20px] font-medium text-glaze-n700 hover:bg-glaze-n25">
                       <span className="flex min-w-0 items-center gap-2.5">
                         <SlidersHorizontal
                           size={17}
@@ -2105,7 +2105,7 @@ function AdminShellWorkspace({
 
                 {showFullWidth && !isCollapsed && (
                   <SidebarMenuItem>
-                    <div className="flex h-9.5 items-center justify-between gap-2 rounded-full px-3 text-[13px] font-semibold text-glaze-n700 hover:bg-glaze-n25">
+                    <div className="flex h-9.5 items-center justify-between gap-2 rounded-full px-3 text-[14px] leading-[20px] font-medium text-glaze-n700 hover:bg-glaze-n25">
                       <span className="flex min-w-0 items-center gap-2.5">
                         <ArrowsOutLineHorizontal
                           size={17}
@@ -2142,7 +2142,7 @@ function AdminShellWorkspace({
 
                 {showEdgeSidebar && !isCollapsed && (
                   <SidebarMenuItem>
-                    <div className="flex h-9.5 items-center justify-between gap-2 rounded-full px-3 text-[13px] font-semibold text-glaze-n700 hover:bg-glaze-n25">
+                    <div className="flex h-9.5 items-center justify-between gap-2 rounded-full px-3 text-[14px] leading-[20px] font-medium text-glaze-n700 hover:bg-glaze-n25">
                       <span className="flex min-w-0 items-center gap-2.5">
                         <Layout
                           size={17}
@@ -2182,7 +2182,7 @@ function AdminShellWorkspace({
                       <Command size={17} weight="duotone" />
                       <span>命令面板</span>
                       <span className="ml-auto flex shrink-0 items-center gap-1.5">
-                        <span className="rounded-full bg-glaze-n50 px-2 py-0.5 font-glaze-mono text-[10px] font-bold text-glaze-n600">
+                        <span className="rounded-full bg-glaze-n50 px-2 py-0.5 font-glaze-mono text-[12px] leading-[16px] font-semibold text-glaze-n600">
                           ⌘K
                         </span>
                       </span>
@@ -2212,8 +2212,8 @@ function AdminShellWorkspace({
                       <LockSimple size={17} weight="duotone" />
                       <span>合规存档</span>
                       <span className="ml-auto flex shrink-0 items-center gap-1.5">
-                        <HueTag hue="lemon" size="xs">
-                          <Crown size={10} weight="fill" />
+                        <HueTag hue="lemon" size="sm">
+                          <Crown size={14} weight="fill" />
                           PRO
                         </HueTag>
                       </span>
@@ -2232,8 +2232,8 @@ function AdminShellWorkspace({
           <div className="mb-1 rounded-inner bg-glaze-periwinkle-50 p-3.5">
             <div className="flex items-start justify-between gap-2">
               <div className="flex flex-col">
-                <span className="text-[12px] font-bold text-glaze-periwinkle-900">API 调用配额</span>
-                <span className="text-[11px] text-glaze-periwinkle-700">本月已用 760k / 1M</span>
+                <span className="text-[12px] leading-[16px] font-bold text-glaze-periwinkle-900">API 调用配额</span>
+                <span className="text-[12px] leading-[16px] text-glaze-periwinkle-700">本月已用 760k / 1M</span>
               </div>
               <button
                 type="button"
@@ -2241,7 +2241,7 @@ function AdminShellWorkspace({
                 aria-label="关闭配额提示"
                 className="inline-flex h-5 w-5 cursor-pointer items-center justify-center rounded-full text-glaze-periwinkle-700 hover:bg-glaze-periwinkle-100"
               >
-                <X size={11} weight="bold" />
+                <X size={14} weight="bold" />
               </button>
             </div>
             <Progress
@@ -2251,11 +2251,11 @@ function AdminShellWorkspace({
               className="mt-2.5 *:data-[slot=progress-track]:bg-glaze-periwinkle-900/12"
             />
             <div className="mt-2.5 flex items-center justify-between">
-              <span className="font-glaze-mono text-[11px] font-bold text-glaze-periwinkle-900">76%</span>
+              <span className="font-glaze-mono text-[12px] leading-[16px] font-bold text-glaze-periwinkle-900">76%</span>
               <button
                 type="button"
                 onClick={() => navigate('platform/billing/usage')}
-                className="cursor-pointer rounded-full bg-glaze-n0 px-2.5 py-1 text-[11px] font-bold text-glaze-periwinkle-900 transition-colors hover:bg-glaze-periwinkle-100"
+                className="cursor-pointer rounded-full bg-glaze-n0 px-2.5 py-1 text-[12px] leading-[16px] font-semibold text-glaze-periwinkle-900 transition-colors hover:bg-glaze-periwinkle-100"
               >
                 升级配额
               </button>
@@ -2286,8 +2286,8 @@ function AdminShellWorkspace({
                 {!isCollapsed && (
                   <>
                     <span className="flex min-w-0 flex-1 flex-col text-left">
-                      <span className="truncate text-[13px] font-bold text-glaze-n900">林一</span>
-                      <span className="truncate text-[11px] text-glaze-n600">
+                      <span className="truncate text-[14px] leading-[20px] font-semibold text-glaze-n900">林一</span>
+                      <span className="truncate text-[12px] leading-[16px] text-glaze-n600">
                         {PRESENCE_META[presence].label} · 管理员
                       </span>
                     </span>
@@ -2388,7 +2388,7 @@ function AdminShellWorkspace({
                 }}
                 renderSubComponent={(row) => (
                   <div className="flex flex-wrap items-center justify-between gap-3">
-                    <p className="m-0 text-[13px] leading-relaxed text-glaze-n700">
+                    <p className="m-0 text-[14px] leading-[20px] text-glaze-n700">
                       <strong className="text-glaze-n900">消息详情：</strong>
                       {row.original.preview}
                     </p>
@@ -2600,7 +2600,7 @@ function AdminShellWorkspace({
                       const created: ApiKeyRecord = {
                         id: `key-${Date.now()}`,
                         name: `custom-service-${rand}`,
-                        prefix: `glz_live_${rand}••••`,
+                        prefix: `yf_live_${rand}••••`,
                         env: 'Production',
                         envHue: 'mint',
                         scope: 'read:metrics',
@@ -2655,7 +2655,7 @@ function AdminShellWorkspace({
                 table={apiKeyTable}
                 density={compactDensity ? 'compact' : 'comfortable'}
                 renderSubComponent={(row) => (
-                  <div className="grid grid-cols-1 gap-3 text-[12.5px] sm:grid-cols-3">
+                  <div className="grid grid-cols-1 gap-3 text-[14px] leading-[20px] sm:grid-cols-3">
                     <div>
                       <span className="text-glaze-n500">创建人：</span>
                       <strong className="text-glaze-n900">{row.original.owner}</strong>
@@ -2711,12 +2711,12 @@ function AdminShellWorkspace({
                 table={deliveryTable}
                 density={compactDensity ? 'compact' : 'comfortable'}
                 renderSubComponent={(row) => (
-                  <div className="flex flex-wrap items-center justify-between gap-3 text-[13px]">
+                  <div className="flex flex-wrap items-center justify-between gap-3 text-[14px] leading-[20px]">
                     <p className="m-0 text-glaze-n700">
                       <strong className="text-glaze-n900">交付说明：</strong>
                       {row.original.summary}
                     </p>
-                    <span className="font-glaze-mono text-[12px] text-glaze-n600">
+                    <span className="font-glaze-mono text-[12px] leading-[16px] text-glaze-n600">
                       目标日：{row.original.targetDate}
                     </span>
                   </div>
@@ -2896,7 +2896,7 @@ function AdminShellWorkspace({
             table={highlightTable}
             density={compactDensity ? 'compact' : highlightDensity}
             renderSubComponent={(row) => (
-              <div className="flex flex-wrap items-center justify-between gap-4 text-[13px]">
+              <div className="flex flex-wrap items-center justify-between gap-4 text-[14px] leading-[20px]">
                 <div className="flex min-w-0 flex-1 flex-col gap-1">
                   <span className="font-bold text-glaze-n900">
                     备注 · {row.original.pr}
@@ -2938,7 +2938,7 @@ function AdminShellWorkspace({
             'flex w-full flex-1 flex-col transition-[max-width] duration-200 ease-[cubic-bezier(0.22,1,0.36,1)]',
             isEdgeSidebar
               ? 'max-w-none'
-              : cn('gap-4', isFullWidth ? 'max-w-none' : 'mx-auto max-w-[1360px]'),
+              : cn('gap-4', isFullWidth ? 'max-w-none' : 'mx-auto max-w-312'),
           )}
         >
           {/* Top Bar: Floating Pill Bar (floating mode) or Edge-Flush Sticky Bar (sidebar mode) */}
@@ -2961,7 +2961,7 @@ function AdminShellWorkspace({
             <SidebarTrigger />
 
             {/* Dynamic Breadcrumbs */}
-              <nav aria-label="面包屑导航" className="flex min-w-0 items-center gap-1.5 text-[13px]">
+              <nav aria-label="面包屑导航" className="flex min-w-0 items-center gap-1.5 text-[14px] leading-[20px]">
                 <button
                   type="button"
                   onClick={() => navigate('overview')}
@@ -2969,27 +2969,27 @@ function AdminShellWorkspace({
                 >
                   {activeWorkspace.name}
                 </button>
-                <CaretRight size={12} weight="bold" className="hidden shrink-0 text-glaze-n300 sm:inline" />
+                <CaretRight size={14} weight="bold" className="hidden shrink-0 text-glaze-n300 sm:inline" />
                 <span className="hidden truncate font-medium text-glaze-n600 md:inline">
                   {currentMeta.section}
                 </span>
                 {currentMeta.parent && currentMeta.parent !== currentMeta.section && (
                   <>
-                    <CaretRight size={12} weight="bold" className="hidden shrink-0 text-glaze-n300 md:inline" />
+                    <CaretRight size={14} weight="bold" className="hidden shrink-0 text-glaze-n300 md:inline" />
                     <span className="hidden truncate font-medium text-glaze-n600 xl:inline">
                       {currentMeta.parent}
                     </span>
                   </>
                 )}
-                <CaretRight size={12} weight="bold" className="hidden shrink-0 text-glaze-n300 md:inline" />
+                <CaretRight size={14} weight="bold" className="hidden shrink-0 text-glaze-n300 md:inline" />
                 <span className="truncate font-glaze-display font-extrabold text-glaze-sky-900">
                   {currentMeta.title}
                 </span>
               </nav>
 
               {dndMode && (
-                <HueTag hue="periwinkle" size="xs" className="hidden sm:inline-flex">
-                  <BellSlash size={11} weight="fill" />
+                <HueTag hue="periwinkle" size="sm" className="hidden sm:inline-flex">
+                  <BellSlash size={14} weight="fill" />
                   免打扰
                 </HueTag>
               )}
@@ -3001,11 +3001,11 @@ function AdminShellWorkspace({
               <button
                 type="button"
                 onClick={() => setCmdOpen(true)}
-                className="inline-flex h-9.5 cursor-pointer items-center gap-2 rounded-full bg-glaze-n25 px-3.5 text-[13px] text-glaze-n600 transition-colors hover:bg-glaze-n150 hover:text-glaze-n900 outline-none focus-visible:ring-2 focus-visible:ring-glaze-periwinkle-500"
+                className="inline-flex h-9.5 cursor-pointer items-center gap-2 rounded-full bg-glaze-n25 px-3.5 text-[14px] leading-[20px] text-glaze-n600 transition-colors hover:bg-glaze-n150 hover:text-glaze-n900 outline-none focus-visible:ring-2 focus-visible:ring-glaze-periwinkle-500"
               >
-                <MagnifyingGlass size={15} weight="bold" className="text-glaze-n500" />
+                <MagnifyingGlass size={16} weight="bold" className="text-glaze-n500" />
                 <span className="hidden md:inline">搜索页面或命令…</span>
-                <span className="hidden rounded-full bg-glaze-n0 px-2 py-0.5 font-glaze-mono text-[10px] font-bold text-glaze-n500 sm:inline">
+                <span className="hidden rounded-full bg-glaze-n0 px-2 py-0.5 font-glaze-mono text-[12px] leading-[16px] font-semibold text-glaze-n500 sm:inline">
                   ⌘K
                 </span>
               </button>
@@ -3103,12 +3103,12 @@ function AdminShellWorkspace({
                         )}
                       >
                         <div className="flex items-center justify-between gap-2">
-                          <span className="truncate text-[12.5px] font-bold text-glaze-n900">
+                          <span className="truncate text-[14px] leading-[20px] font-semibold text-glaze-n900">
                             {item.title}
                           </span>
                           {item.unread && <StatusDot status="info" className="size-1.5" />}
                         </div>
-                        <span className="text-[11px] text-glaze-n500">
+                        <span className="text-[12px] leading-[16px] text-glaze-n500">
                           {item.sender} · {item.time}
                         </span>
                       </button>
@@ -3117,7 +3117,7 @@ function AdminShellWorkspace({
                       <button
                         type="button"
                         onClick={() => navigate('inbox')}
-                        className="cursor-pointer text-[12px] font-semibold text-glaze-periwinkle-700 hover:underline"
+                        className="cursor-pointer text-[12px] leading-[16px] font-semibold text-glaze-periwinkle-700 hover:underline"
                       >
                         查看全部
                       </button>
@@ -3125,7 +3125,7 @@ function AdminShellWorkspace({
                         <button
                           type="button"
                           onClick={handleMarkAllRead}
-                          className="cursor-pointer text-[12px] font-semibold text-glaze-n600 hover:text-glaze-n900"
+                          className="cursor-pointer text-[12px] leading-[16px] font-semibold text-glaze-n600 hover:text-glaze-n900"
                         >
                           全部已读
                         </button>
@@ -3162,22 +3162,22 @@ function AdminShellWorkspace({
           {/* Main Dashboard View Header & Bento Content */}
           <main
             className={cn(
-              'flex w-full flex-1 flex-col gap-6 pb-10 transition-[max-width] duration-200 ease-[cubic-bezier(0.22,1,0.36,1)]',
+              'flex w-full flex-1 flex-col gap-8 pb-10 transition-[max-width] duration-200 ease-[cubic-bezier(0.22,1,0.36,1)]',
               isEdgeSidebar
-                ? cn('px-4 pt-5 sm:px-6', isFullWidth ? 'max-w-none' : 'mx-auto max-w-[1360px]')
+                ? cn('px-4 pt-6 sm:px-6', isFullWidth ? 'max-w-none' : 'mx-auto max-w-312')
                 : 'pt-2',
             )}
           >
             <div className="flex flex-wrap items-end justify-between gap-4 px-1">
-              <div className="flex flex-col gap-1">
+              <div className="flex flex-col gap-1.5">
                 <div className="flex flex-wrap items-center gap-2">
                   <StatusPill status={dndMode ? 'warning' : 'normal'}>{dndMode ? '免打扰中' : '系统正常'}</StatusPill>
                 </div>
-                <h1 className="m-0 font-glaze-display text-[32px] leading-10 font-extrabold tracking-[-0.02em] text-glaze-sky-900 sm:text-[36px]">
+                <h1 className="m-0 font-glaze-display text-[32px] leading-[36px] font-extrabold tracking-[-0.02em] text-glaze-sky-900 sm:text-[38px] sm:leading-[46px]">
                   {currentMeta.title}
                 </h1>
                 {currentMeta.description && (
-                  <p className="m-0 text-[14.5px] text-glaze-n700">{currentMeta.description}</p>
+                  <p className="m-0 text-[15px] leading-[24px] text-glaze-n700">{currentMeta.description}</p>
                 )}
               </div>
 
@@ -3260,8 +3260,8 @@ function AdminShellWorkspace({
                   }}
                   className="justify-between gap-3"
                 >
-                  <span className="text-[13.5px] font-bold">{entry.label}</span>
-                  <span className="rounded-full bg-glaze-n50 px-2.5 py-0.5 text-[11px] font-semibold text-glaze-n600">
+                  <span className="text-[14px] leading-[20px] font-semibold">{entry.label}</span>
+                  <span className="rounded-full bg-glaze-n50 px-2.5 py-0.5 text-[12px] leading-[16px] font-medium text-glaze-n600">
                     {entry.group}
                   </span>
                 </CommandItem>
@@ -3283,8 +3283,8 @@ function AdminShellWorkspace({
                   }}
                   className="justify-between gap-3"
                 >
-                  <span className="text-[13.5px] font-bold">{entry.label}</span>
-                  <span className="rounded-full bg-glaze-n50 px-2.5 py-0.5 text-[11px] font-semibold text-glaze-n600">
+                  <span className="text-[14px] leading-[20px] font-semibold">{entry.label}</span>
+                  <span className="rounded-full bg-glaze-n50 px-2.5 py-0.5 text-[12px] leading-[16px] font-medium text-glaze-n600">
                     {entry.group}
                   </span>
                 </CommandItem>
@@ -3306,8 +3306,8 @@ function AdminShellWorkspace({
                   }}
                   className="justify-between gap-3"
                 >
-                  <span className="text-[13.5px] font-bold">{entry.label}</span>
-                  <span className="rounded-full bg-glaze-n50 px-2.5 py-0.5 text-[11px] font-semibold text-glaze-n600">
+                  <span className="text-[14px] leading-[20px] font-semibold">{entry.label}</span>
+                  <span className="rounded-full bg-glaze-n50 px-2.5 py-0.5 text-[12px] leading-[16px] font-medium text-glaze-n600">
                     {entry.group}
                   </span>
                 </CommandItem>
@@ -3327,10 +3327,10 @@ function AdminShellWorkspace({
                 }}
                 className="justify-between gap-3"
               >
-                <span className="text-[13.5px] font-bold">
+                <span className="text-[14px] leading-[20px] font-semibold">
                   {isFullWidth ? '切换为居中布局' : '切换为全宽布局'}
                 </span>
-                <span className="rounded-full bg-glaze-n50 px-2.5 py-0.5 text-[11px] font-semibold text-glaze-n600">
+                <span className="rounded-full bg-glaze-n50 px-2.5 py-0.5 text-[12px] leading-[16px] font-medium text-glaze-n600">
                   当前：{isFullWidth ? '全宽' : '居中'}
                 </span>
               </CommandItem>
@@ -3344,10 +3344,10 @@ function AdminShellWorkspace({
                 }}
                 className="justify-between gap-3"
               >
-                <span className="text-[13.5px] font-bold">
+                <span className="text-[14px] leading-[20px] font-semibold">
                   {isEdgeSidebar ? '切换为悬浮侧栏' : '切换为贴边侧栏'}
                 </span>
-                <span className="rounded-full bg-glaze-n50 px-2.5 py-0.5 text-[11px] font-semibold text-glaze-n600">
+                <span className="rounded-full bg-glaze-n50 px-2.5 py-0.5 text-[12px] leading-[16px] font-medium text-glaze-n600">
                   当前：{isEdgeSidebar ? '贴边' : '悬浮'}
                 </span>
               </CommandItem>

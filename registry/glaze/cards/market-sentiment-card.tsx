@@ -81,7 +81,7 @@ export function MarketSentimentCard({
           {title}
         </span>
         <span
-          className="shrink-0 rounded-full px-2.5 py-0.5 text-[11px] font-bold whitespace-nowrap"
+          className="shrink-0 rounded-full px-2.5 py-0.5 text-[12px] font-bold whitespace-nowrap"
           style={{
             backgroundColor: theme.dark
               ? alpha(theme.ink, 14)
@@ -128,10 +128,10 @@ export function MarketSentimentCard({
           />
         </svg>
         <div className="pointer-events-none absolute inset-x-0 bottom-0 flex flex-col items-center">
-          <span className="font-glaze-display text-[34px] leading-9 font-extrabold tracking-[-0.03em] tabular-nums">
+          <span className="font-glaze-display text-[32px] leading-9 font-extrabold tracking-[-0.03em] tabular-nums">
             {clamped}
           </span>
-          <span className="text-[10px] leading-3 font-medium" style={{ color: theme.soft }}>
+          <span className="text-[12px] leading-4 font-medium" style={{ color: theme.soft }}>
             0 – 100
           </span>
         </div>
@@ -139,7 +139,7 @@ export function MarketSentimentCard({
 
       {compares.length > 0 && (
         <div
-          className="flex items-center justify-between gap-3 text-[11px] whitespace-nowrap"
+          className="flex items-center justify-between gap-3 text-[12px] whitespace-nowrap"
           style={{ color: theme.soft }}
         >
           {compares.map((c) => {
@@ -160,9 +160,9 @@ export function MarketSentimentCard({
                     style={{ color: theme.dark ? hue[300] : hue[700] }}
                   >
                     {diff > 0 ? (
-                      <CaretUp size={10} weight="fill" />
+                      <CaretUp size={14} weight="fill" />
                     ) : (
-                      <CaretDown size={10} weight="fill" />
+                      <CaretDown size={14} weight="fill" />
                     )}
                     {Number(Math.abs(diff).toFixed(1))}
                   </span>

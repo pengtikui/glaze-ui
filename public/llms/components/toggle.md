@@ -71,7 +71,7 @@ export function Toggle({
         'data-pressed:bg-glaze-inverse data-pressed:text-glaze-on-inverse',
         'focus-visible:ring-2 focus-visible:ring-glaze-periwinkle-500 focus-visible:ring-offset-2',
         'data-disabled:pointer-events-none data-disabled:opacity-45',
-        size === 'sm' ? 'h-8 px-3 text-[12px]' : 'h-10 px-4 text-[13px]',
+        size === 'sm' ? 'h-8 px-3 text-[12px]' : 'h-10 px-4 text-[14px]',
         className,
       )}
       {...props}

@@ -111,9 +111,9 @@ export function CalendarDayButton({
       data-outside={modifiers.outside || undefined}
       data-disabled={modifiers.disabled || undefined}
       className={cn(
-        'relative inline-flex h-[var(--cal-cell)] w-[var(--cal-cell)] cursor-pointer flex-col items-center justify-center rounded-full border-0 bg-transparent p-0 font-sans text-[13.5px] leading-none font-medium tabular-nums text-glaze-n900 select-none outline-none',
+        'relative inline-flex h-[var(--cal-cell)] w-[var(--cal-cell)] cursor-pointer flex-col items-center justify-center rounded-full border-0 bg-transparent p-0 font-sans text-[14px] leading-none font-medium tabular-nums text-glaze-n900 select-none outline-none',
         'transition-[background-color,color,transform] duration-150 ease-[cubic-bezier(0.2,0,0,1)]',
-        'hover:bg-glaze-n50 active:scale-[0.95] glaze-focus',
+        'hover:bg-glaze-n50 active:scale-[0.97] glaze-focus',
         'data-[outside=true]:text-glaze-n500/65 data-[outside=true]:hover:bg-glaze-n25',
         'data-[today=true]:bg-[var(--cal-today-bg)] data-[today=true]:font-bold data-[today=true]:text-[var(--cal-today-ink)]',
         'data-[range-middle=true]:rounded-none data-[range-middle=true]:bg-transparent data-[range-middle=true]:font-semibold data-[range-middle=true]:text-[var(--cal-range-ink)] data-[range-middle=true]:hover:bg-glaze-n900/4 dark:data-[range-middle=true]:hover:bg-glaze-n900/6',
@@ -238,7 +238,7 @@ export function Calendar({
     caption_label: cn(
       'inline-flex items-center gap-1 select-none',
       isDropdownCaption
-        ? 'h-8 rounded-full bg-glaze-n25 px-3 text-[13px] font-bold text-glaze-n900 transition-colors group-hover/dropdown:bg-glaze-n150'
+        ? 'h-8 rounded-full bg-glaze-n25 px-3 text-[14px] font-bold text-glaze-n900 transition-colors group-hover/dropdown:bg-glaze-n150'
         : 'font-glaze-display text-[15px] font-extrabold tracking-[-0.01em] text-glaze-sky-900',
     ),
     dropdowns: 'inline-flex items-center gap-1.5',
@@ -254,9 +254,9 @@ export function Calendar({
     weeks: 'mt-1 flex flex-col gap-1',
     week: 'flex w-full items-center',
     week_number_header:
-      'flex h-8 w-[var(--cal-cell)] items-center justify-center text-[11px] font-semibold text-glaze-n500 select-none',
+      'flex h-8 w-[var(--cal-cell)] items-center justify-center text-[12px] font-semibold text-glaze-n500 select-none',
     week_number:
-      'flex h-[var(--cal-cell)] w-[var(--cal-cell)] items-center justify-center font-glaze-mono text-[11px] font-medium text-glaze-n500 select-none',
+      'flex h-[var(--cal-cell)] w-[var(--cal-cell)] items-center justify-center font-glaze-mono text-[12px] font-medium text-glaze-n500 select-none',
     day: 'relative flex h-[var(--cal-cell)] w-[var(--cal-cell)] items-center justify-center p-0 text-center',
     day_button: '',
     selected: '',
@@ -268,7 +268,7 @@ export function Calendar({
     range_middle: 'bg-[var(--cal-range-bg)]',
     range_end:
       'glaze-cal-range-end rounded-r-full bg-[var(--cal-range-bg)] [&.glaze-cal-range-start]:bg-transparent',
-    footer: 'mt-3 border-t border-glaze-n150 pt-3 text-[12.5px] text-glaze-n700',
+    footer: 'mt-3 border-t border-glaze-n150 pt-3 text-[12px] text-glaze-n700',
   }
   const mergedClassNames: Partial<ClassNames> = { ...defaultClassNames }
   if (classNames) {
@@ -308,11 +308,11 @@ export function Calendar({
             return <CaretRight size={15} weight="bold" className={iconClassName} />
           }
           if (orientation === 'up') {
-            return <CaretUp size={13} weight="bold" className={iconClassName} />
+            return <CaretUp size={14} weight="bold" className={iconClassName} />
           }
           return (
             <CaretDown
-              size={13}
+              size={14}
               weight="bold"
               className={cn('text-glaze-n700', iconClassName)}
             />

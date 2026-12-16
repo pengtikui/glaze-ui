@@ -35,7 +35,7 @@ export function AiTokenBudgetCard({
       <div className="flex items-center justify-between gap-2">
         <div className="flex items-center gap-1.5">
           <Sparkle size={14} weight="duotone" style={{ color: theme.accent }} />
-          <span className="text-[13px] font-semibold" style={{ color: theme.soft }}>
+          <span className="text-[14px] font-semibold" style={{ color: theme.soft }}>
             {label}
           </span>
         </div>
@@ -51,10 +51,10 @@ export function AiTokenBudgetCard({
 
       <div className="flex flex-col gap-1">
         <div className="flex items-baseline gap-1.5">
-          <span className="font-glaze-display text-[36px] leading-none font-extrabold tracking-[-0.03em]">
+          <span className="font-glaze-display text-[32px] leading-none font-extrabold tracking-[-0.03em]">
             {(usage.usedTokens / 1000).toFixed(1)}k
           </span>
-          <span className="text-[13px] font-semibold" style={{ color: theme.soft }}>
+          <span className="text-[14px] font-semibold" style={{ color: theme.soft }}>
             / {Math.round(usage.maxTokens / 1000)}k
           </span>
         </div>

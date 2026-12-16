@@ -39,8 +39,8 @@ export function SwitchCard({
         />
       </span>
       <span className="flex flex-col gap-0.5">
-        <span className="text-[18px] font-bold">{title}</span>
-        <span className="text-[13px]" style={{ color: theme.soft }}>
+        <span className="text-[17px] font-bold">{title}</span>
+        <span className="text-[14px]" style={{ color: theme.soft }}>
           {description}
         </span>
       </span>

@@ -48,7 +48,7 @@ export function PhaseTimelineCard({
         {/* Background track */}
         <span
           aria-hidden="true"
-          className="absolute top-2.25 h-1 rounded-xs"
+          className="absolute top-2.25 h-1 rounded-full"
           style={{
             left: `${edgePct}%`,
             right: `${edgePct}%`,
@@ -58,7 +58,7 @@ export function PhaseTimelineCard({
         {/* Active progress track */}
         <span
           aria-hidden="true"
-          className="absolute top-2.25 h-1 rounded-xs transition-all duration-300"
+          className="absolute top-2.25 h-1 rounded-full transition-all duration-300"
           style={{
             left: `${edgePct}%`,
             width: `${fillPct}%`,

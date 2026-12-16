@@ -79,7 +79,7 @@ import { POPUP_SURFACE, POPUP_TRANSITION_CLASS } from '@/lib/motion'
 
 /** 顶层触发器的样式，也可以给顶层的 `NavigationMenuLink` 用。 */
 export function navigationMenuTriggerStyle() {
-  return 'group inline-flex h-8 cursor-pointer items-center justify-center gap-1.5 rounded-full px-3.5 py-0 text-[13px] font-semibold text-glaze-n900 select-none outline-none transition-[background-color,color,box-shadow] duration-150 ease-[cubic-bezier(0.2,0,0,1)] hover:bg-glaze-raised data-popup-open:bg-glaze-raised data-popup-open:shadow-glaze-subtle'
+  return 'group inline-flex h-8 cursor-pointer items-center justify-center gap-1.5 rounded-full px-3.5 py-0 text-[14px] font-semibold text-glaze-n900 select-none outline-none transition-[background-color,color,box-shadow] duration-150 ease-[cubic-bezier(0.2,0,0,1)] hover:bg-glaze-raised data-popup-open:bg-glaze-raised data-popup-open:shadow-glaze-subtle'
 }
 
 /** 导航根节点，下拉面板的弹层已包含在内。 */
@@ -130,7 +130,7 @@ export function NavigationMenuTrigger({
     >
       {children}
       <BaseNav.Icon className="transition-[rotate] duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] group-data-popup-open:rotate-180">
-        <CaretDown size={13} weight="bold" />
+        <CaretDown size={14} weight="bold" />
       </BaseNav.Icon>
     </BaseNav.Trigger>
   )

@@ -38,7 +38,7 @@ export function StreakCard({
               className="h-3.5 w-3.5 rounded-full"
               style={{ backgroundColor: done ? theme.accent : theme.track }}
             />
-            <span className="text-[10px]" style={{ color: theme.soft }}>
+            <span className="text-[12px]" style={{ color: theme.soft }}>
               {dayNames[i]}
             </span>
           </div>

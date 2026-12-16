@@ -24,7 +24,7 @@ export function WaterIntakeCard({
         <Drop size={18} weight="fill" style={{ color: theme.accent }} />
       </div>
       <div className="flex items-baseline gap-1">
-        <span className="font-glaze-display text-[44px] leading-none font-extrabold">
+        <span className="font-glaze-display text-[48px] leading-none font-extrabold">
           {cups}
         </span>
         <span className="text-[15px] font-semibold" style={{ color: theme.soft }}>

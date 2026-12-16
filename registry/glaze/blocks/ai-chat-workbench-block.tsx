@@ -157,7 +157,7 @@ export function AiChatWorkbenchBlock() {
                             <ReasoningContent>{m.reasoning}</ReasoningContent>
                           </Reasoning>
                         )}
-                        <div className="text-[13.5px] leading-relaxed">{m.text}</div>
+                        <div className="text-[15px] leading-[24px]">{m.text}</div>
                       </MessageContent>
                     </Message>
                   ))}
@@ -211,16 +211,16 @@ export function AiChatWorkbenchBlock() {
                 <div className="flex h-full flex-col justify-center gap-3 p-4">
                   <div className="grid grid-cols-2 gap-3">
                     <div className="rounded-tile bg-glaze-mint-100 p-5 text-glaze-mint-900">
-                      <div className="text-[12px] font-medium opacity-75">边缘节点</div>
-                      <div className="mt-2 font-glaze-display text-[28px] font-extrabold">在线</div>
-                      <div className="mt-1 text-[12px] opacity-80">24/24 健康</div>
+                      <div className="text-[12px] leading-[16px] font-medium opacity-75">边缘节点</div>
+                      <div className="mt-2 font-glaze-display text-[32px] leading-[36px] font-extrabold tracking-[-0.02em]">在线</div>
+                      <div className="mt-1 text-[12px] leading-[16px] opacity-80">24/24 健康</div>
                     </div>
                     <div className="rounded-tile bg-glaze-sky-100 p-5 text-glaze-sky-900">
-                      <div className="text-[12px] font-medium opacity-75">实时 QPS</div>
-                      <div className="mt-2 font-glaze-display text-[28px] font-extrabold tabular-nums">
+                      <div className="text-[12px] leading-[16px] font-medium opacity-75">实时 QPS</div>
+                      <div className="mt-2 font-glaze-display text-[32px] leading-[36px] font-extrabold tracking-[-0.02em] tabular-nums">
                         54.2k
                       </div>
-                      <div className="mt-1 text-[12px] font-semibold text-glaze-mint-700">+18% 环比</div>
+                      <div className="mt-1 text-[12px] leading-[16px] font-semibold text-glaze-mint-700">+18% 环比</div>
                     </div>
                   </div>
                 </div>

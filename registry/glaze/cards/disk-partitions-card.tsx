@@ -21,7 +21,7 @@ export function DiskPartitionsCard({
               <MeterLabel>{v.name}</MeterLabel>
               <MeterValue>{`${v.usedGb}/${v.totalGb} GB`}</MeterValue>
             </Meter>
-            <span className="font-glaze-mono text-[11px] text-glaze-n500">{v.mount}</span>
+            <span className="font-glaze-mono text-[12px] text-glaze-n500">{v.mount}</span>
           </div>
         ))}
       </div>

@@ -115,7 +115,7 @@ export function TopologyEdgeLabel({
         data-status={status}
         data-selected={selected ? '' : undefined}
         className={cn(
-          'nodrag nopan pointer-events-auto absolute inline-flex cursor-pointer items-center gap-1.5 rounded-full bg-(--topology-edge-label-bg) px-2.5 py-0.5 font-glaze-mono text-[11px] font-semibold text-(--topology-edge-label-ink) transition-[opacity,transform,box-shadow] duration-150',
+          'nodrag nopan pointer-events-auto absolute inline-flex cursor-pointer items-center gap-1.5 rounded-full bg-(--topology-edge-label-bg) px-2.5 py-0.5 font-glaze-mono text-[12px] font-semibold text-(--topology-edge-label-ink) transition-[opacity,transform,box-shadow] duration-150',
           selected
             ? 'shadow-[0_0_0_1.5px_var(--topology-edge-label-ring)]'
             : 'shadow-glaze-subtle',

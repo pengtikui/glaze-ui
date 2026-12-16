@@ -39,9 +39,9 @@ export function ScatterBubbleCard({
     <Tile size="l" tone={tone} className="justify-between gap-3">
       <div className="flex items-start justify-between gap-2">
         <div className="min-w-0">
-          <div className="truncate font-glaze-display text-[20px] font-extrabold">{title}</div>
+          <div className="truncate font-glaze-display text-[22px] font-extrabold">{title}</div>
           {subtitle && (
-            <div className="mt-0.5 truncate text-[13px]" style={{ color: theme.soft }}>
+            <div className="mt-0.5 truncate text-[14px]" style={{ color: theme.soft }}>
               {subtitle}
             </div>
           )}

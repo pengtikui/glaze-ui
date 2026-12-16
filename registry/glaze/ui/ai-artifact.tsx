@@ -150,7 +150,7 @@ export function AiArtifactTitle({ badge, className, children, ...props }: AiArti
       {badge && (
         <span
           className={cn(
-            'shrink-0 rounded-full px-2 py-0.5 font-glaze-mono text-[10.5px] font-bold',
+            'shrink-0 rounded-full px-2 py-0.5 font-glaze-mono text-[12px] font-bold',
             BADGE_HUE[hue],
           )}
         >
@@ -165,7 +165,7 @@ export function AiArtifactDescription({ className, ...props }: React.ComponentPr
   return (
     <div
       data-slot="ai-artifact-description"
-      className={cn('truncate text-[11.5px] text-glaze-n600', className)}
+      className={cn('truncate text-[12px] text-glaze-n600', className)}
       {...props}
     />
   )
@@ -227,7 +227,7 @@ export function AiArtifactCopyButton({
       )}
       {...props}
     >
-      {copied ? <Check size={13} weight="bold" /> : <Copy size={13} />}
+      {copied ? <Check size={14} weight="bold" /> : <Copy size={14} />}
       <span>{copied ? '已复制' : '复制'}</span>
     </button>
   )
@@ -306,7 +306,7 @@ export function AiFileTree({
           onClick={() => (isFolder ? toggle(node.path) : onSelectPath?.(node.path))}
           style={{ paddingLeft: 10 + depth * 14 }}
           className={cn(
-            'flex w-full cursor-pointer items-center justify-between gap-2 rounded-icon py-1.5 pr-2.5 text-left text-[12.5px] transition-colors outline-none',
+            'flex w-full cursor-pointer items-center justify-between gap-2 rounded-icon py-1.5 pr-2.5 text-left text-[12px] transition-colors outline-none',
             isSelected
               ? 'bg-glaze-periwinkle-100 font-bold text-glaze-periwinkle-900'
               : 'font-medium text-glaze-n900 hover:bg-glaze-n0',
@@ -316,7 +316,7 @@ export function AiFileTree({
             {isFolder ? (
               <>
                 <CaretRight
-                  size={11}
+                  size={14}
                   weight="bold"
                   className={cn(
                     'shrink-0 text-glaze-n500 transition-transform duration-150',
@@ -339,7 +339,7 @@ export function AiFileTree({
           </span>
           {statusBadge && (
             <span
-              className="shrink-0 rounded-full px-1.5 py-0.5 font-glaze-mono text-[10px] font-bold"
+              className="shrink-0 rounded-full px-1.5 py-0.5 font-glaze-mono text-[12px] font-bold"
               style={{ backgroundColor: statusBadge.bg, color: statusBadge.color }}
             >
               {statusBadge.label}
@@ -384,20 +384,20 @@ export function AiCheckpoint({
       {...props}
     >
       <span className="h-px flex-1 bg-glaze-n100" />
-      <div className="flex items-center gap-2 rounded-full bg-glaze-n25 py-1 pr-2 pl-3 text-[11.5px] font-semibold text-glaze-n700">
-        <FlagBanner size={13} weight="duotone" className="text-glaze-periwinkle-700" />
+      <div className="flex items-center gap-2 rounded-full bg-glaze-n25 py-1 pr-2 pl-3 text-[12px] font-semibold text-glaze-n700">
+        <FlagBanner size={14} weight="duotone" className="text-glaze-periwinkle-700" />
         <span>{label}</span>
-        {timestamp && <span className="font-glaze-mono text-[10.5px] text-glaze-n500">{timestamp}</span>}
+        {timestamp && <span className="font-glaze-mono text-[12px] text-glaze-n500">{timestamp}</span>}
         {onRestore && (
           <button
             type="button"
             onClick={onRestore}
             className={cn(
-              'ml-1 inline-flex cursor-pointer items-center gap-1 rounded-full bg-glaze-n0 px-2.5 py-0.5 text-[11px] font-bold text-glaze-sky-900 hover:bg-glaze-periwinkle-100 hover:text-glaze-periwinkle-900',
+              'ml-1 inline-flex cursor-pointer items-center gap-1 rounded-full bg-glaze-n0 px-2.5 py-0.5 text-[12px] font-bold text-glaze-sky-900 hover:bg-glaze-periwinkle-100 hover:text-glaze-periwinkle-900',
               PRESS_CLASS,
             )}
           >
-            <ArrowCounterClockwise size={11} weight="bold" />
+            <ArrowCounterClockwise size={14} weight="bold" />
             <span>{restoreLabel}</span>
           </button>
         )}

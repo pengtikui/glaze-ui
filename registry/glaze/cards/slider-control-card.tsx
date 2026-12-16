@@ -26,9 +26,9 @@ export function SliderControlCard({
       <span className="text-[14px] font-medium" style={{ color: theme.soft }}>
         {label}
       </span>
-      <div className="font-glaze-display text-[40px] leading-none font-extrabold">
+      <div className="font-glaze-display text-[48px] leading-none font-extrabold">
         {val}
-        <span className="ml-0.5 text-[18px] font-bold" style={{ color: theme.soft }}>
+        <span className="ml-0.5 text-[17px] font-bold" style={{ color: theme.soft }}>
           {unit}
         </span>
       </div>

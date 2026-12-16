@@ -702,7 +702,7 @@ export function SidebarGroupLabel({ className, render, ...props }: SidebarGroupL
     props: {
       'data-slot': 'sidebar-group-label',
       className: cn(
-        'mb-1 flex h-5.5 shrink-0 items-center gap-1 px-3 text-[11px] font-bold tracking-[0.06em] text-glaze-n500 uppercase outline-none transition-colors',
+        'mb-1 flex h-5.5 shrink-0 items-center gap-1 px-3 text-[12px] font-bold tracking-[0.06em] text-glaze-n500 uppercase outline-none transition-colors',
         '[&:is(button)]:cursor-pointer [&:is(button)]:hover:text-glaze-n900 [&>svg]:shrink-0',
         className,
       ),
@@ -778,9 +778,9 @@ export function SidebarMenuItem({ className, ...props }: React.ComponentProps<'l
 type SidebarMenuButtonSize = 'sm' | 'default' | 'lg'
 
 const MENU_BUTTON_SIZE: Record<SidebarMenuButtonSize, string> = {
-  sm: 'h-8.5 text-[12.5px]',
-  default: 'h-9.5 text-[13px]',
-  lg: 'h-11 text-[13.5px]',
+  sm: 'h-8.5 text-[12px]',
+  default: 'h-9.5 text-[14px]',
+  lg: 'h-11 text-[14px]',
 }
 
 function menuButtonClass(isActive: boolean, iconRail: boolean, size: SidebarMenuButtonSize) {
@@ -875,7 +875,7 @@ export function SidebarMenuBadge({ className, ...props }: React.ComponentProps<'
     <span
       data-slot="sidebar-menu-badge"
       className={cn(
-        'ml-auto inline-flex shrink-0 items-center justify-center gap-1.5 font-glaze-mono text-[11px] font-semibold text-glaze-n500 select-none',
+        'ml-auto inline-flex shrink-0 items-center justify-center gap-1.5 font-glaze-mono text-[12px] font-semibold text-glaze-n500 select-none',
         className,
       )}
       {...props}
@@ -931,7 +931,7 @@ export function SidebarMenuSubButton({
         'focus-visible:ring-2 focus-visible:ring-glaze-periwinkle-500',
         '[&>span]:min-w-0 [&>span]:truncate [&>svg]:shrink-0',
         'before:size-1.5 before:shrink-0 before:rounded-full before:transition-colors has-[>svg:first-child]:before:hidden',
-        size === 'sm' ? 'h-8 text-[12px]' : 'h-8.5 text-[12.5px]',
+        size === 'sm' ? 'h-8 text-[12px]' : 'h-8.5 text-[12px]',
         isActive
           ? 'bg-glaze-periwinkle-50 text-glaze-periwinkle-900 before:bg-glaze-periwinkle-700 [&>svg:first-child]:text-glaze-periwinkle-700'
           : 'text-glaze-n700 before:bg-glaze-n300 hover:bg-glaze-n25 hover:text-glaze-n900 hover:before:bg-glaze-n500 [&>svg:first-child]:text-glaze-n600 hover:[&>svg:first-child]:text-glaze-n900',
@@ -1042,7 +1042,7 @@ export function SidebarMenuCollapsibleTrigger({
       {children}
       <CaretDown
         data-slot="sidebar-menu-collapsible-caret"
-        size={13}
+        size={14}
         weight="bold"
         className="ml-auto shrink-0 text-glaze-n500 transition-transform duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] group-data-panel-open/collapsible:rotate-180"
       />

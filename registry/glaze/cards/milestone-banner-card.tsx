@@ -24,12 +24,12 @@ export function MilestoneBannerCard({
       <div className="flex items-start justify-between gap-3">
         <div className="min-w-0 flex-1">
           <span
-            className="inline-block rounded-full px-2.5 py-0.5 font-glaze-mono text-[11px] font-bold whitespace-nowrap"
+            className="inline-block rounded-full px-2.5 py-0.5 font-glaze-mono text-[12px] font-bold whitespace-nowrap"
             style={{ backgroundColor: theme.track, color: theme.ink }}
           >
             {version}
           </span>
-          <div className="mt-1.5 truncate font-glaze-display text-[20px] font-extrabold">{title}</div>
+          <div className="mt-1.5 truncate font-glaze-display text-[22px] font-extrabold">{title}</div>
         </div>
         <div className="flex shrink-0 -space-x-2">
           {owners.map((o, i) => (

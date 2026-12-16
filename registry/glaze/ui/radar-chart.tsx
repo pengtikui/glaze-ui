@@ -126,13 +126,13 @@ export function RadarChart({
         )}
         <PolarAngleAxis
           dataKey={angleKey}
-          tick={{ fill: theme.axisColor, fontSize: 11, fontWeight: 600 }}
+          tick={{ fill: theme.axisColor, fontSize: 12, fontWeight: 600 }}
         />
         <PolarRadiusAxis
           angle={90}
           domain={domain}
           axisLine={false}
-          tick={showRadiusAxis ? { fill: theme.axisColor, fontSize: 10 } : false}
+          tick={showRadiusAxis ? { fill: theme.axisColor, fontSize: 12 } : false}
         />
         {showTooltip && (
           <ChartTooltip

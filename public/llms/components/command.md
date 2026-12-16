@@ -240,7 +240,7 @@ export function CommandEmpty({
   return (
     <CommandPrimitive.Empty
       data-slot="command-empty"
-      className={cn('py-10 text-center text-[13.5px] text-glaze-n500', className)}
+      className={cn('py-10 text-center text-[14px] text-glaze-n500', className)}
       {...props}
     />
   )
@@ -253,7 +253,7 @@ export function CommandLoading({
   return (
     <CommandPrimitive.Loading
       data-slot="command-loading"
-      className={cn('py-6 text-center text-[13px] text-glaze-n500', className)}
+      className={cn('py-6 text-center text-[14px] text-glaze-n500', className)}
       {...props}
     />
   )
@@ -297,7 +297,7 @@ export function CommandGroup({
         assignRef(ref, node)
       }}
       className={cn(
-        'overflow-hidden text-glaze-n900 [&_[cmdk-group-heading]]:px-3 [&_[cmdk-group-heading]]:pt-2 [&_[cmdk-group-heading]]:pb-1.5 [&_[cmdk-group-heading]]:text-[11px] [&_[cmdk-group-heading]]:font-bold [&_[cmdk-group-heading]]:tracking-[0.04em] [&_[cmdk-group-heading]]:text-glaze-n500 [&_[cmdk-group-heading]]:uppercase',
+        'overflow-hidden text-glaze-n900 [&_[cmdk-group-heading]]:px-3 [&_[cmdk-group-heading]]:pt-2 [&_[cmdk-group-heading]]:pb-1.5 [&_[cmdk-group-heading]]:text-[12px] [&_[cmdk-group-heading]]:font-bold [&_[cmdk-group-heading]]:tracking-[0.04em] [&_[cmdk-group-heading]]:text-glaze-n500 [&_[cmdk-group-heading]]:uppercase',
         className,
       )}
       {...props}
@@ -339,7 +339,7 @@ export function CommandItem({
         assignRef(ref, node)
       }}
       className={cn(
-        'relative flex cursor-pointer items-center gap-2.5 rounded-control px-3 py-2.5 text-[13.5px] font-medium text-glaze-n900 outline-none select-none transition-colors duration-150',
+        'relative flex cursor-pointer items-center gap-2.5 rounded-control px-3 py-2.5 text-[14px] font-medium text-glaze-n900 outline-none select-none transition-colors duration-150',
         'data-[selected=true]:bg-glaze-periwinkle-50 data-[selected=true]:text-glaze-periwinkle-900',
         'data-[disabled=true]:pointer-events-none data-[disabled=true]:opacity-45',
         className,
@@ -354,7 +354,7 @@ export function CommandShortcut({ className, ...props }: React.ComponentProps<'s
     <span
       data-slot="command-shortcut"
       className={cn(
-        'ml-auto inline-flex shrink-0 items-center rounded-md bg-glaze-n50 px-1.5 py-0.5 font-glaze-mono text-[11px] font-semibold tracking-wider text-glaze-n700',
+        'ml-auto inline-flex shrink-0 items-center rounded-full bg-glaze-n50 px-2 py-0.5 font-glaze-mono text-[12px] font-semibold tracking-wider text-glaze-n700',
         className,
       )}
       {...props}
@@ -367,7 +367,7 @@ export function CommandFooter({ className, ...props }: React.ComponentProps<'div
     <div
       data-slot="command-footer"
       className={cn(
-        'flex items-center justify-between gap-2 border-t border-glaze-n150 bg-glaze-n25 px-4 py-2 text-[11px] text-glaze-n600',
+        'flex items-center justify-between gap-2 border-t border-glaze-n150 bg-glaze-n25 px-4 py-2 text-[12px] text-glaze-n600',
         className,
       )}
       {...props}

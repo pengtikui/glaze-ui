@@ -114,7 +114,7 @@ export function SplitInboxBlock() {
         <ResizablePanel defaultSize="40%" minSize="28%">
           <div className="flex h-full flex-col gap-3 rounded-inner bg-glaze-n25 p-3">
             <div className="flex items-center justify-between gap-2">
-              <span className="font-glaze-display text-[16px] font-extrabold text-glaze-sky-900">
+              <span className="text-[17px] leading-[24px] font-bold text-glaze-sky-900">
                 收件箱
               </span>
               <SegmentedControl
@@ -162,15 +162,15 @@ export function SplitInboxBlock() {
                       <div className="flex items-center justify-between gap-2">
                         <div className="flex items-center gap-2">
                           <Avatar hue={t.hue} size="xs"><AvatarFallback>{t.initials}</AvatarFallback></Avatar>
-                          <span className="text-[13px] font-bold text-glaze-n900">{t.sender}</span>
+                          <span className="text-[14px] leading-[20px] font-bold text-glaze-n900">{t.sender}</span>
                           {t.unread && <span className="h-2 w-2 rounded-full bg-glaze-sky-500" />}
                         </div>
-                        <span className="text-[11px] text-glaze-n500">{t.time}</span>
+                        <span className="text-[12px] leading-[16px] text-glaze-n500">{t.time}</span>
                       </div>
-                      <div className="truncate text-[13px] font-semibold text-glaze-sky-900">
+                      <div className="truncate text-[14px] leading-[20px] font-semibold text-glaze-sky-900">
                         {t.subject}
                       </div>
-                      <div className="line-clamp-2 text-[12px] text-glaze-n600">{t.preview}</div>
+                      <div className="line-clamp-2 text-[12px] leading-[16px] text-glaze-n600">{t.preview}</div>
                     </button>
                   )
                 })}
@@ -226,7 +226,7 @@ export function SplitInboxBlock() {
                   </div>
                 </div>
 
-                <div className="rounded-inner bg-glaze-n0 p-4 text-[13.5px] leading-relaxed whitespace-pre-line text-glaze-n900">
+                <div className="rounded-inner bg-glaze-n0 p-4 text-[15px] leading-[24px] whitespace-pre-line text-glaze-n900">
                   {active.body}
                 </div>
               </div>
@@ -254,7 +254,7 @@ export function SplitInboxBlock() {
               </div>
             </div>
           ) : (
-            <div className="flex h-full items-center justify-center rounded-inner bg-glaze-n25 text-[13px] text-glaze-n500">
+            <div className="flex h-full items-center justify-center rounded-inner bg-glaze-n25 text-[14px] leading-[20px] text-glaze-n500">
               没有消息
             </div>
           )}

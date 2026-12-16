@@ -76,12 +76,12 @@ export function SocialNewsletterCard({
           <SocialPlatformBadge platform={platform} size="md" />
           <div className="min-w-0">
             <div className="flex items-center gap-2">
-              <span className="truncate font-glaze-display text-[18px] leading-snug font-extrabold">
+              <span className="truncate font-glaze-display text-[17px] leading-snug font-extrabold">
                 {title}
               </span>
               {latestIssue && (
                 <span
-                  className="hidden shrink-0 rounded-full px-2 py-0.5 text-[10.5px] font-bold sm:inline-flex"
+                  className="hidden shrink-0 rounded-full px-2 py-0.5 text-[12px] font-bold sm:inline-flex"
                   style={{ backgroundColor: inputBg, color: theme.ink }}
                 >
                   {latestIssue}
@@ -89,7 +89,7 @@ export function SocialNewsletterCard({
               )}
             </div>
             {description && (
-              <div className="truncate text-[12.5px]" style={{ color: theme.soft }}>
+              <div className="truncate text-[12px]" style={{ color: theme.soft }}>
                 {description}
               </div>
             )}
@@ -111,11 +111,11 @@ export function SocialNewsletterCard({
                 </AvatarGroupCount>
               )}
             </AvatarGroup>
-            <span className="font-glaze-mono text-[12.5px] font-extrabold tabular-nums">
+            <span className="font-glaze-mono text-[12px] font-extrabold tabular-nums">
               {subscribers}
             </span>
           </div>
-          <span className="text-[11px] font-medium" style={{ color: theme.soft }}>
+          <span className="text-[12px] font-medium" style={{ color: theme.soft }}>
             {cadence}
           </span>
         </div>
@@ -131,7 +131,7 @@ export function SocialNewsletterCard({
           }}
           placeholder={subscribed ? '已订阅，请查收确认邮件' : placeholder}
           aria-label="订阅邮箱"
-          className="h-11 min-w-0 flex-1 rounded-full border-0 px-4 text-[13px] font-medium outline-none glaze-focus"
+          className="h-11 min-w-0 flex-1 rounded-full border-0 px-4 text-[14px] font-medium outline-none glaze-focus"
           style={{
             backgroundColor: inputBg,
             color: theme.ink,
@@ -139,7 +139,7 @@ export function SocialNewsletterCard({
         />
         <button
           type="submit"
-          className={`inline-flex h-11 shrink-0 cursor-pointer items-center gap-1.5 rounded-full px-4 text-[13px] font-bold whitespace-nowrap glaze-focus ${PRESS_CLASS}`}
+          className={`inline-flex h-11 shrink-0 cursor-pointer items-center gap-1.5 rounded-full px-4 text-[14px] font-bold whitespace-nowrap glaze-focus ${PRESS_CLASS}`}
           style={{
             backgroundColor: subscribed
               ? theme.dark

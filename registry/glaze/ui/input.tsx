@@ -16,7 +16,7 @@ export interface InputProps
 }
 
 const SIZE_CLASS: Record<InputSize, string> = {
-  sm: 'h-9 text-[13px]',
+  sm: 'h-9 text-[14px]',
   md: 'h-11 text-[14px]',
 }
 

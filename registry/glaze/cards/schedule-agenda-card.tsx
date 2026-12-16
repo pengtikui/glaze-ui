@@ -35,13 +35,13 @@ export function ScheduleAgendaCard({
               style={{ backgroundColor: HUE_PALETTES[ev.hue][500] }}
             />
             <div className="min-w-0 flex-1">
-              <div className="font-glaze-mono text-[11px] font-bold" style={{ color: theme.soft }}>
+              <div className="font-glaze-mono text-[12px] font-bold" style={{ color: theme.soft }}>
                 {ev.time}
               </div>
-              <div className="truncate text-[13px] font-bold" style={{ color: theme.ink }}>
+              <div className="truncate text-[14px] font-bold" style={{ color: theme.ink }}>
                 {ev.title}
               </div>
-              <div className="truncate text-[11px]" style={{ color: theme.soft }}>
+              <div className="truncate text-[12px]" style={{ color: theme.soft }}>
                 {ev.room}
               </div>
             </div>

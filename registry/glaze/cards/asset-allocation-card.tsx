@@ -64,7 +64,7 @@ export function AssetAllocationCard({
     <Tile size="l" tone={tone} className="justify-start gap-4">
       <div className="flex items-baseline justify-between gap-2">
         <span className="truncate text-[17px] font-bold">{title}</span>
-        <span className="shrink-0 text-[13px]" style={{ color: theme.soft }}>
+        <span className="shrink-0 text-[14px]" style={{ color: theme.soft }}>
           {subtitle ?? `${assets.length} 类资产`}
         </span>
       </div>
@@ -110,7 +110,7 @@ export function AssetAllocationCard({
                 <div
                   onMouseEnter={() => setActive(i)}
                   onMouseLeave={() => setActive(null)}
-                  className="-mx-2 flex min-h-9 items-center gap-2.5 rounded-control px-2 text-[13px] transition-[background-color,opacity] duration-150 ease-[cubic-bezier(0.2,0,0,1)] motion-reduce:transition-none"
+                  className="-mx-2 flex min-h-9 items-center gap-2.5 rounded-control px-2 text-[14px] transition-[background-color,opacity] duration-150 ease-[cubic-bezier(0.2,0,0,1)] motion-reduce:transition-none"
                   style={{
                     backgroundColor: active === i ? rowHover : 'transparent',
                     opacity: dimmed ? 0.55 : 1,

@@ -63,7 +63,7 @@ export function AiPromptBarCard({
       <div className="flex flex-wrap items-center justify-between gap-2">
         <span className="font-glaze-display text-[17px] font-extrabold">{title}</span>
         {lastSent && (
-          <span className="max-w-[240px] truncate rounded-full bg-glaze-periwinkle-100 px-2.5 py-0.5 text-[11px] font-semibold text-glaze-periwinkle-900">
+          <span className="max-w-[240px] truncate rounded-full bg-glaze-periwinkle-100 px-2.5 py-0.5 text-[12px] font-semibold text-glaze-periwinkle-900">
             已发送：{lastSent}
           </span>
         )}
@@ -90,7 +90,7 @@ export function AiPromptBarCard({
             <PromptInputAction
               active={deepThink}
               hue="lilac"
-              icon={<Brain size={13} weight="duotone" />}
+              icon={<Brain size={14} weight="duotone" />}
               onClick={() => setDeepThink((v) => !v)}
             >
               思考
@@ -98,7 +98,7 @@ export function AiPromptBarCard({
             <PromptInputAction
               active={webSearch}
               hue="sky"
-              icon={<Globe size={13} weight="bold" />}
+              icon={<Globe size={14} weight="bold" />}
               onClick={() => setWebSearch((v) => !v)}
             >
               联网

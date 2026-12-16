@@ -33,13 +33,13 @@ export function WeatherForecastCard({
                   : glass(0.6),
             }}
           >
-            <span className="text-[11px] font-semibold whitespace-nowrap" style={{ color: theme.soft }}>
+            <span className="text-[12px] font-semibold whitespace-nowrap" style={{ color: theme.soft }}>
               {d.day}
             </span>
             <span className="font-glaze-display text-[17px] font-extrabold whitespace-nowrap">
               {d.high}°
             </span>
-            <span className="text-[11px] whitespace-nowrap" style={{ color: theme.soft }}>
+            <span className="text-[12px] whitespace-nowrap" style={{ color: theme.soft }}>
               {d.low}° · {d.rain}
             </span>
           </div>

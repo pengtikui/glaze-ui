@@ -20,7 +20,7 @@ export function QuickNoteCard({
       <div className="flex items-center justify-between">
         <span className="text-[14px] font-bold">{title}</span>
         <span
-          className="rounded-full px-2.5 py-0.5 text-[11px] font-semibold"
+          className="rounded-full px-2.5 py-0.5 text-[12px] font-semibold"
           style={{ backgroundColor: theme.track, color: theme.ink }}
         >
           {tag} · {text.length} 字
@@ -30,7 +30,7 @@ export function QuickNoteCard({
         value={text}
         onChange={(e) => setText(e.target.value)}
         rows={3}
-        className="w-full resize-none rounded-control glaze-glass-55 px-3 py-2 text-[13px] leading-relaxed text-glaze-n900 outline-none focus:glaze-glass-85"
+        className="w-full resize-none rounded-control glaze-glass-55 px-3 py-2 text-[14px] leading-relaxed text-glaze-n900 outline-none focus:glaze-glass-85"
       />
     </Tile>
   )

@@ -21,8 +21,8 @@ export function ContactListCard({
             <div className="flex min-w-0 items-center gap-2.5">
               <Avatar hue={c.hue} size="sm"><AvatarFallback>{c.initials}</AvatarFallback></Avatar>
               <div className="min-w-0">
-                <div className="truncate text-[13px] font-bold text-glaze-n900">{c.name}</div>
-                <div className="truncate text-[11px] text-glaze-n600">{c.role}</div>
+                <div className="truncate text-[14px] font-bold text-glaze-n900">{c.name}</div>
+                <div className="truncate text-[12px] text-glaze-n600">{c.role}</div>
               </div>
             </div>
             <StatusDot status={c.status} mode={c.status === 'normal' ? 'ripple' : 'static'} />

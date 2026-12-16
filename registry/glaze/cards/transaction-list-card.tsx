@@ -89,19 +89,19 @@ export function TransactionListCard({
                 <TypeIcon size={16} weight="bold" />
               </span>
               <span className="flex min-w-0 flex-1 flex-col text-left">
-                <span className="truncate text-[13px] leading-5 font-semibold">{tx.title}</span>
-                <span className="truncate text-[11px] leading-4" style={{ color: theme.soft }}>
+                <span className="truncate text-[14px] leading-5 font-semibold">{tx.title}</span>
+                <span className="truncate text-[12px] leading-4" style={{ color: theme.soft }}>
                   {tx.sub}
                 </span>
               </span>
               <span className="flex shrink-0 flex-col items-end">
                 <span
-                  className="font-glaze-display text-[13px] leading-5 font-extrabold whitespace-nowrap tabular-nums"
+                  className="font-glaze-display text-[14px] leading-5 font-extrabold whitespace-nowrap tabular-nums"
                   style={{ color: inflow ? upInk : downInk }}
                 >
                   {tx.amount}
                 </span>
-                <span className="text-[11px] leading-4 whitespace-nowrap" style={{ color: theme.soft }}>
+                <span className="text-[12px] leading-4 whitespace-nowrap" style={{ color: theme.soft }}>
                   {tx.time}
                 </span>
               </span>

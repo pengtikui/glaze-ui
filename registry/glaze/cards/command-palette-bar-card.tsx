@@ -43,7 +43,7 @@ export function CommandPaletteBarCard({
               <MagnifyingGlass size={16} weight="bold" className="shrink-0 text-glaze-n500" />
               <span className="truncate">{placeholder}</span>
             </span>
-            <kbd className="shrink-0 rounded-full bg-glaze-n50 px-2.5 py-0.5 font-glaze-mono text-[11px] font-bold whitespace-nowrap text-glaze-n700">
+            <kbd className="shrink-0 rounded-full bg-glaze-n50 px-2.5 py-0.5 font-glaze-mono text-[12px] font-bold whitespace-nowrap text-glaze-n700">
               ⌘ K
             </kbd>
           </button>
@@ -65,7 +65,7 @@ export function CommandPaletteBarCard({
                 }}
               >
                 <span>{a.label}</span>
-                <span className="font-glaze-mono text-[10px]" style={{ color: theme.soft }}>
+                <span className="font-glaze-mono text-[12px]" style={{ color: theme.soft }}>
                   {a.shortcut}
                 </span>
               </button>

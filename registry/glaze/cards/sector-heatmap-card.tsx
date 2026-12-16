@@ -48,7 +48,7 @@ export function SectorHeatmapCard({
       <div className="flex items-center justify-between gap-2">
         <span className="truncate font-glaze-display text-[17px] font-extrabold">{title}</span>
         <span
-          className="flex shrink-0 items-center gap-1 text-[11px] font-medium whitespace-nowrap"
+          className="flex shrink-0 items-center gap-1 text-[12px] font-medium whitespace-nowrap"
           style={{ color: theme.soft }}
           aria-hidden
         >

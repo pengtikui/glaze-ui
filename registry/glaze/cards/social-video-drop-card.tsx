@@ -95,7 +95,7 @@ export function SocialVideoDropCard({
             <Play size={18} weight="fill" className="translate-x-0.5" />
           </span>
           <span
-            className="glaze-on-dark absolute right-2 bottom-2 rounded-full bg-glaze-ink/72 px-2 py-0.5 font-glaze-mono text-[10px] font-bold text-glaze-n0"
+            className="glaze-on-dark absolute right-2 bottom-2 rounded-full bg-glaze-ink/72 px-2 py-0.5 font-glaze-mono text-[12px] font-bold text-glaze-n0"
           >
             {duration}
           </span>
@@ -115,13 +115,13 @@ export function SocialVideoDropCard({
                 type="button"
                 onClick={toggleSubscribe}
                 aria-pressed={subscribed}
-                className={`inline-flex h-7 cursor-pointer items-center gap-1 rounded-full px-2.5 text-[11px] font-bold whitespace-nowrap glaze-focus ${PRESS_CLASS}`}
+                className={`inline-flex h-7 cursor-pointer items-center gap-1 rounded-full px-2.5 text-[12px] font-bold whitespace-nowrap glaze-focus ${PRESS_CLASS}`}
                 style={{
                   backgroundColor: subscribed ? chipBg : HUE_PALETTES[preset.hue][500],
                   color: subscribed ? theme.ink : 'var(--glaze-on-accent)',
                 }}
               >
-                {subscribed ? <Check size={11} weight="bold" /> : <Plus size={11} weight="bold" />}
+                {subscribed ? <Check size={14} weight="bold" /> : <Plus size={14} weight="bold" />}
                 <span>{subscribed ? preset.defaultActiveActionLabel : preset.defaultActionLabel}</span>
               </button>
 
@@ -136,7 +136,7 @@ export function SocialVideoDropCard({
                   color: watchLater ? HUE_PALETTES.peach[700] : theme.soft,
                 }}
               >
-                <BookmarkSimple size={13} weight={watchLater ? 'fill' : 'bold'} />
+                <BookmarkSimple size={14} weight={watchLater ? 'fill' : 'bold'} />
               </button>
             </div>
           </div>
@@ -150,14 +150,14 @@ export function SocialVideoDropCard({
             </div>
           </div>
 
-          <div className="flex items-center gap-3 font-glaze-mono text-[11.5px] font-semibold" style={{ color: theme.soft }}>
+          <div className="flex items-center gap-3 font-glaze-mono text-[12px] font-semibold" style={{ color: theme.soft }}>
             <span className="inline-flex items-center gap-1">
-              <Eye size={13} weight="bold" />
+              <Eye size={14} weight="bold" />
               <span>{views}</span>
             </span>
             {likes && (
               <span className="inline-flex items-center gap-1">
-                <Heart size={13} weight="fill" />
+                <Heart size={14} weight="fill" />
                 <span>{likes}</span>
               </span>
             )}

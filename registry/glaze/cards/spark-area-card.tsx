@@ -34,7 +34,7 @@ export function SparkAreaCard({
         </span>
         {delta && (
           <span
-            className="shrink-0 rounded-full px-2 py-0.5 text-[11px] font-semibold whitespace-nowrap"
+            className="shrink-0 rounded-full px-2 py-0.5 text-[12px] font-semibold whitespace-nowrap"
             style={{
               backgroundColor: theme.dark ? alpha(theme.ink, 14) : pill.pillBg,
               color: theme.dark ? theme.ink : pill.ink,
@@ -45,7 +45,7 @@ export function SparkAreaCard({
         )}
       </div>
       <div className="flex items-baseline gap-1.5">
-        <span className="font-glaze-display text-[42px] leading-11 font-extrabold tracking-[-0.03em]">
+        <span className="font-glaze-display text-[48px] leading-[50px] font-extrabold tracking-[-0.03em]">
           {value}
         </span>
         {unit && (

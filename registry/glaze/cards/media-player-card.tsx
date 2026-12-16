@@ -71,7 +71,7 @@ export function MediaPlayerCard({
       </div>
       <div className="flex flex-col gap-1.5">
         <Progress value={progress} />
-        <div className="flex justify-between font-glaze-mono text-[11px]" style={{ color: theme.soft }}>
+        <div className="flex justify-between font-glaze-mono text-[12px]" style={{ color: theme.soft }}>
           <span>02:21</span>
           <span>{duration}</span>
         </div>

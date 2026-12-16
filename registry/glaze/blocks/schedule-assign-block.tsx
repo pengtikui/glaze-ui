@@ -90,7 +90,7 @@ function MemberChip({
       )}
     >
       <Avatar hue={member.hue} size="xs"><AvatarFallback>{member.initials}</AvatarFallback></Avatar>
-      <span className="min-w-0 flex-1 truncate text-[12.5px] font-bold text-glaze-n900">{member.name}</span>
+      <span className="min-w-0 flex-1 truncate text-[14px] leading-[20px] font-semibold text-glaze-n900">{member.name}</span>
       {trailing}
     </div>
   )
@@ -113,7 +113,7 @@ function PoolMember({ member, count }: { member: ScheduleMember; count: number }
       <MemberChip
         member={member}
         trailing={
-          <span className="shrink-0 font-glaze-mono text-[11px] font-semibold text-glaze-n500">
+          <span className="shrink-0 font-glaze-mono text-[12px] leading-[16px] font-semibold text-glaze-n500">
             {member.role} · {count} 班
           </span>
         }
@@ -154,7 +154,7 @@ function AssignedMember({
             onClick={onRemove}
             className="inline-flex h-5 w-5 shrink-0 cursor-pointer items-center justify-center rounded-full text-glaze-n500 outline-none hover:bg-glaze-n50 hover:text-glaze-n900 focus-visible:ring-2 focus-visible:ring-glaze-periwinkle-500"
           >
-            <X size={11} weight="bold" />
+            <X size={14} weight="bold" />
           </button>
         }
       />
@@ -248,8 +248,8 @@ export function ScheduleAssignBlock({
     <Tile tone="white" size="f" className={cn('justify-start gap-4 p-5', className)}>
       <div className="flex flex-wrap items-end justify-between gap-3">
         <div className="flex flex-col gap-0.5">
-          <span className="font-glaze-display text-[18px] font-extrabold text-glaze-sky-900">{title}</span>
-          {subtitle && <span className="text-[12.5px] text-glaze-n600">{subtitle}</span>}
+          <span className="font-glaze-display text-[22px] leading-[28px] font-extrabold text-glaze-sky-900">{title}</span>
+          {subtitle && <span className="text-[14px] leading-[20px] text-glaze-n600">{subtitle}</span>}
         </div>
         <div className="flex flex-wrap items-center gap-2">
           <StatusPill status={staffed === slotIds.length ? 'normal' : 'warning'}>{`已排 ${staffed}/${slotIds.length} 个班次`}</StatusPill>
@@ -316,8 +316,8 @@ export function ScheduleAssignBlock({
               {shifts.map((shift) => (
                 <React.Fragment key={shift.id}>
                   <div className="flex flex-col justify-center gap-0.5 px-1">
-                    <span className="text-[13px] font-bold text-glaze-n900">{shift.label}</span>
-                    <span className="font-glaze-mono text-[10.5px] text-glaze-n500">{shift.time}</span>
+                    <span className="text-[14px] leading-[20px] font-bold text-glaze-n900">{shift.label}</span>
+                    <span className="font-glaze-mono text-[12px] leading-[16px] text-glaze-n500">{shift.time}</span>
                   </div>
                   {days.map((day, dayIndex) => {
                     const slotId = `${dayIndex}-${shift.id}`
@@ -341,7 +341,7 @@ export function ScheduleAssignBlock({
                           ) : null
                         })}
                         {ids.length === 0 && (
-                          <span className="m-auto text-[11.5px] text-glaze-n500">拖入成员</span>
+                          <span className="m-auto text-[12px] leading-[16px] text-glaze-n500">拖入成员</span>
                         )}
                       </SlotCell>
                     )

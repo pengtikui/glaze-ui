@@ -34,14 +34,14 @@ export function ObjectDetailCard({
           {icon ?? <Cube size={20} />}
         </ItemIcon>
         <span className="flex-1 min-w-0 flex flex-col gap-0.5">
-          <span className="text-[16px] font-bold truncate">{name}</span>
+          <span className="text-[17px] font-bold truncate">{name}</span>
           <span className="text-[12px] truncate" style={{ color: theme.soft }}>
             {subtitle}
           </span>
         </span>
         <StatusPill status={status}>{statusLabel}</StatusPill>
       </div>
-      <div className="grid grid-cols-2 gap-x-6 gap-y-2.5 text-[13px]">
+      <div className="grid grid-cols-2 gap-x-6 gap-y-2.5 text-[14px]">
         {fields.map((f, i) => (
           <span key={i} className="flex min-w-0 justify-between gap-2">
             <span className="shrink-0 whitespace-nowrap" style={{ color: theme.soft }}>

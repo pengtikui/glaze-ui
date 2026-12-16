@@ -90,7 +90,7 @@ export function StockScreenerCard({
           meta: { label: '代码 / 名称' },
           cell: (ctx) => (
             <span className="flex min-w-28 flex-col">
-              <span className="font-glaze-mono text-[13px] font-bold text-glaze-n900">
+              <span className="font-glaze-mono text-[14px] font-bold text-glaze-n900">
                 {ctx.row.original.symbol}
               </span>
               <span className="text-[12px] text-glaze-n600">{ctx.row.original.name}</span>

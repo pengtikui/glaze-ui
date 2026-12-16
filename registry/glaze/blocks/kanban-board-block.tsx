@@ -75,20 +75,20 @@ const DEFAULT_COLUMNS: KanbanColumn[] = [
 
 const DEFAULT_TASKS: KanbanBoardState = {
   backlog: [
-    { id: 'GLZ-214', title: '结算页改版视觉稿', tag: '设计', tagHue: 'lilac', priority: 'medium', assignee: '林', assigneeHue: 'periwinkle', due: '12-12', comments: 3, points: 3 },
-    { id: 'GLZ-219', title: '构建流水线提速', tag: '工程', tagHue: 'sky', priority: 'low', assignee: '周', assigneeHue: 'sky', due: '12-16', comments: 1, points: 5 },
-    { id: 'GLZ-223', title: '补充开放接口接入指南', tag: '文档', tagHue: 'aqua', priority: 'low', assignee: '许', assigneeHue: 'mint', due: '12-18', comments: 0, points: 2 },
+    { id: 'YF-214', title: '结算页改版视觉稿', tag: '设计', tagHue: 'lilac', priority: 'medium', assignee: '林', assigneeHue: 'periwinkle', due: '12-12', comments: 3, points: 3 },
+    { id: 'YF-219', title: '构建流水线提速', tag: '工程', tagHue: 'sky', priority: 'low', assignee: '周', assigneeHue: 'sky', due: '12-16', comments: 1, points: 5 },
+    { id: 'YF-223', title: '补充开放接口接入指南', tag: '文档', tagHue: 'aqua', priority: 'low', assignee: '许', assigneeHue: 'mint', due: '12-18', comments: 0, points: 2 },
   ],
   doing: [
-    { id: 'GLZ-201', title: '订单列表支持批量导出', tag: '前端', tagHue: 'periwinkle', priority: 'high', assignee: '陈', assigneeHue: 'coral', due: '12-08', comments: 8, points: 8 },
-    { id: 'GLZ-207', title: '会员中心图标重绘', tag: '设计', tagHue: 'lilac', priority: 'high', assignee: '林', assigneeHue: 'periwinkle', due: '12-09', comments: 5, points: 5 },
+    { id: 'YF-201', title: '订单列表支持批量导出', tag: '前端', tagHue: 'periwinkle', priority: 'high', assignee: '陈', assigneeHue: 'coral', due: '12-08', comments: 8, points: 8 },
+    { id: 'YF-207', title: '会员中心图标重绘', tag: '设计', tagHue: 'lilac', priority: 'high', assignee: '林', assigneeHue: 'periwinkle', due: '12-09', comments: 5, points: 5 },
   ],
   review: [
-    { id: 'GLZ-196', title: '登录页接入短信验证码', tag: '前端', tagHue: 'periwinkle', priority: 'medium', assignee: '陆', assigneeHue: 'aqua', due: '12-06', comments: 4, points: 3 },
+    { id: 'YF-196', title: '登录页接入短信验证码', tag: '前端', tagHue: 'periwinkle', priority: 'medium', assignee: '陆', assigneeHue: 'aqua', due: '12-06', comments: 4, points: 3 },
   ],
   done: [
-    { id: 'GLZ-188', title: '更新退款流程说明', tag: '文档', tagHue: 'aqua', priority: 'low', assignee: '许', assigneeHue: 'mint', due: '12-02', comments: 2, points: 2 },
-    { id: 'GLZ-190', title: '支付回调失败自动重试', tag: '工程', tagHue: 'sky', priority: 'medium', assignee: '周', assigneeHue: 'sky', due: '12-03', comments: 6, points: 5 },
+    { id: 'YF-188', title: '更新退款流程说明', tag: '文档', tagHue: 'aqua', priority: 'low', assignee: '许', assigneeHue: 'mint', due: '12-02', comments: 2, points: 2 },
+    { id: 'YF-190', title: '支付回调失败自动重试', tag: '工程', tagHue: 'sky', priority: 'medium', assignee: '周', assigneeHue: 'sky', due: '12-03', comments: 6, points: 5 },
   ],
 }
 
@@ -145,7 +145,7 @@ function TaskCard({
           <HueTag hue={task.tagHue} size="xs">
             {task.tag}
           </HueTag>
-          <span className="font-glaze-mono text-[11px] font-semibold text-glaze-n500">{task.id}</span>
+          <span className="font-glaze-mono text-[12px] leading-[16px] font-semibold text-glaze-n500">{task.id}</span>
         </div>
         {onOpen && (
           <button
@@ -162,21 +162,21 @@ function TaskCard({
         )}
       </div>
 
-      <div className="text-[13.5px] leading-snug font-bold text-glaze-n900">{task.title}</div>
+      <div className="text-[14px] leading-[20px] font-bold text-glaze-n900">{task.title}</div>
 
-      <div className="flex items-center justify-between gap-2 text-[11.5px] text-glaze-n600">
+      <div className="flex items-center justify-between gap-2 text-[12px] leading-[16px] text-glaze-n600">
         <div className="flex items-center gap-2.5">
           <span className="inline-flex items-center gap-1">
-            <Flag size={13} weight="fill" className={priority.className} />
+            <Flag size={14} weight="fill" className={priority.className} />
             {priority.label}
           </span>
           <span className="inline-flex items-center gap-1">
-            <CalendarBlank size={13} />
+            <CalendarBlank size={14} />
             {task.due}
           </span>
           {task.comments > 0 && (
             <span className="inline-flex items-center gap-1">
-              <ChatCircle size={13} />
+              <ChatCircle size={14} />
               {task.comments}
             </span>
           )}
@@ -243,7 +243,7 @@ function BoardColumn({
           </HueTag>
           <span
             className={cn(
-              'rounded-full px-2 py-0.5 font-glaze-mono text-[11px] font-bold',
+              'rounded-full px-2 py-0.5 font-glaze-mono text-[12px] leading-[16px] font-bold',
               overLimit ? 'bg-glaze-peach-100 text-glaze-peach-700' : 'text-glaze-n600',
             )}
           >
@@ -251,7 +251,7 @@ function BoardColumn({
           </span>
         </div>
         <div className="flex shrink-0 items-center gap-1">
-          <span className="font-glaze-mono text-[11px] font-semibold text-glaze-n500">{points} pt</span>
+          <span className="font-glaze-mono text-[12px] leading-[16px] font-semibold text-glaze-n500">{points} pt</span>
           <button
             type="button"
             aria-label={`在「${column.title}」添加任务`}
@@ -337,7 +337,7 @@ export function KanbanBoardBlock({
   const addTask = (columnId: string, taskTitle: string) => {
     nextId.current += 1
     const task: KanbanTask = {
-      id: `GLZ-${nextId.current}`,
+      id: `YF-${nextId.current}`,
       title: taskTitle,
       tag: '新建',
       tagHue: 'sky',
@@ -358,10 +358,10 @@ export function KanbanBoardBlock({
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div className="flex flex-col gap-0.5">
           <div className="flex items-baseline gap-2">
-            <span className="font-glaze-display text-[18px] font-extrabold text-glaze-sky-900">{title}</span>
-            <span className="font-glaze-mono text-[12px] font-semibold text-glaze-n500">{total} 项</span>
+            <span className="font-glaze-display text-[22px] leading-[28px] font-extrabold text-glaze-sky-900">{title}</span>
+            <span className="font-glaze-mono text-[12px] leading-[16px] font-semibold text-glaze-n500">{total} 项</span>
           </div>
-          {subtitle && <span className="text-[12.5px] text-glaze-n600">{subtitle}</span>}
+          {subtitle && <span className="text-[14px] leading-[20px] text-glaze-n600">{subtitle}</span>}
         </div>
         <div className="flex flex-wrap items-center gap-2">
           <div className="w-52">

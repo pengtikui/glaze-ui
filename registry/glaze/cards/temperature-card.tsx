@@ -32,7 +32,7 @@ export function TemperatureCard({
           {room}
         </span>
         <span
-          className="shrink-0 rounded-full px-2.5 py-0.5 text-[11px] font-bold whitespace-nowrap"
+          className="shrink-0 rounded-full px-2.5 py-0.5 text-[12px] font-bold whitespace-nowrap"
           style={{ backgroundColor: theme.track, color: theme.ink }}
         >
           {mode}
@@ -48,7 +48,7 @@ export function TemperatureCard({
         >
           <Minus size={14} weight="bold" />
         </button>
-        <div className="font-glaze-display text-[44px] leading-none font-extrabold tracking-[-0.03em] whitespace-nowrap">
+        <div className="font-glaze-display text-[48px] leading-none font-extrabold tracking-[-0.03em] whitespace-nowrap">
           {target}°
         </div>
         <button

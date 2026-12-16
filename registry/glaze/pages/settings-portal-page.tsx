@@ -55,9 +55,9 @@ interface ApiKeyRow {
 }
 
 const INITIAL_KEYS: ApiKeyRow[] = [
-  { id: 'k1', name: 'Production CI', prefix: 'glz_live_98f1…a4c2', scope: '读写', lastUsed: '3 分钟前' },
-  { id: 'k2', name: 'Data Sync Bot', prefix: 'glz_live_42d0…7e19', scope: '只读', lastUsed: '2 小时前' },
-  { id: 'k3', name: 'Staging Preview Worker', prefix: 'glz_test_11b7…3f08', scope: '只读', lastUsed: '昨天' },
+  { id: 'k1', name: 'Production CI', prefix: 'yf_live_98f1…a4c2', scope: '读写', lastUsed: '3 分钟前' },
+  { id: 'k2', name: 'Data Sync Bot', prefix: 'yf_live_42d0…7e19', scope: '只读', lastUsed: '2 小时前' },
+  { id: 'k3', name: 'Staging Preview Worker', prefix: 'yf_test_11b7…3f08', scope: '只读', lastUsed: '昨天' },
 ]
 
 export function SettingsPortalPage() {
@@ -81,7 +81,7 @@ export function SettingsPortalPage() {
     const next: ApiKeyRow = {
       id: `k-${Date.now()}`,
       name: newKeyName.trim(),
-      prefix: `glz_live_${rand}…9c0e`,
+      prefix: `yf_live_${rand}…9c0e`,
       scope: '读写',
       lastUsed: '未使用',
     }
@@ -93,17 +93,17 @@ export function SettingsPortalPage() {
 
   return (
     <div className="min-h-screen bg-glaze-canvas text-glaze-n900">
-      <div className="mx-auto flex max-w-[1320px] flex-col gap-6 px-4 py-8 sm:px-6">
+      <div className="mx-auto flex max-w-312 flex-col gap-8 px-4 py-8 sm:px-6 sm:py-10">
         <header className="flex flex-wrap items-end justify-between gap-4">
-          <h1 className="m-0 font-glaze-display text-[32px] leading-10 font-extrabold tracking-[-0.02em] text-glaze-sky-900">
+          <h1 className="m-0 font-glaze-display text-[32px] leading-[36px] font-extrabold tracking-[-0.02em] text-glaze-sky-900 sm:text-[38px] sm:leading-[46px]">
             设置
           </h1>
           <StatusPill status="normal">专业版 · 计费正常</StatusPill>
         </header>
 
-        <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
+        <div className="grid grid-cols-1 gap-4 lg:grid-cols-12">
           <aside className="lg:col-span-3">
-            <Tile tone="white" className="min-h-0 justify-start gap-1.5 p-3">
+            <Tile tone="white" className="min-h-0 justify-start gap-2 p-3">
               {navItems.map((item) => {
                 const Icon = item.icon
                 const active = section === item.id
@@ -113,14 +113,14 @@ export function SettingsPortalPage() {
                     type="button"
                     onClick={() => setSection(item.id)}
                     className={cn(
-                      'flex w-full cursor-pointer items-center gap-3 rounded-inner border-0 px-3.5 py-3 text-left transition-colors',
+                      'flex w-full cursor-pointer items-center gap-3 rounded-inner border-0 px-4 py-3 text-left transition-colors',
                       active
                         ? 'bg-glaze-sky-900 text-glaze-on-inverse'
                         : 'bg-transparent text-glaze-n900 hover:bg-glaze-n25',
                     )}
                   >
                     <Icon size={18} weight={active ? 'fill' : 'regular'} />
-                    <span className="min-w-0 truncate text-[13.5px] font-bold">{item.label}</span>
+                    <span className="min-w-0 truncate text-[14px] leading-[20px] font-semibold">{item.label}</span>
                   </button>
                 )
               })}
@@ -132,9 +132,9 @@ export function SettingsPortalPage() {
             {section === 'team' && <TeamMembersBlock />}
             {section === 'billing' && <PricingComparisonBlock />}
             {section === 'keys' && (
-              <Tile tone="white" className="gap-5 p-7">
+              <Tile tone="white" className="gap-5">
                 <div className="flex flex-wrap items-center justify-between gap-3">
-                  <h2 className="m-0 font-glaze-display text-[22px] font-extrabold text-glaze-sky-900">
+                  <h2 className="m-0 font-glaze-display text-[22px] leading-[28px] font-extrabold text-glaze-sky-900">
                     API 密钥
                   </h2>
                   <Button variant="primary" size="sm" onClick={() => setNewKeyOpen(true)}>
@@ -159,7 +159,7 @@ export function SettingsPortalPage() {
                         <TableRow key={k.id}>
                           <TableCell className="font-semibold text-glaze-n900">{k.name}</TableCell>
                           <TableCell>
-                            <code className="rounded-md bg-glaze-n25 px-2 py-0.5 font-glaze-mono text-[12px] text-glaze-sky-900">
+                            <code className="rounded-full bg-glaze-n25 px-2.5 py-0.5 font-glaze-mono text-[12px] leading-[16px] text-glaze-sky-900">
                               {k.prefix}
                             </code>
                           </TableCell>
@@ -168,7 +168,7 @@ export function SettingsPortalPage() {
                               {k.scope}
                             </HueTag>
                           </TableCell>
-                          <TableCell className="text-[13px] text-glaze-n600">{k.lastUsed}</TableCell>
+                          <TableCell className="text-[14px] leading-[20px] text-glaze-n600">{k.lastUsed}</TableCell>
                           <TableCell className="text-right">
                             <Button
                               size="sm"
@@ -185,7 +185,7 @@ export function SettingsPortalPage() {
                   </Table>
                 </div>
 
-                <div className="flex items-center gap-2.5 rounded-inner bg-glaze-mint-100 px-4 py-3 text-[13px] text-glaze-mint-900">
+                <div className="flex items-center gap-2.5 rounded-inner bg-glaze-mint-100 px-4 py-3 text-[14px] leading-[20px] text-glaze-mint-900">
                   <ShieldCheck size={18} weight="fill" />
                   <span>已启用 IP 白名单 · 每 90 天提醒轮换</span>
                 </div>

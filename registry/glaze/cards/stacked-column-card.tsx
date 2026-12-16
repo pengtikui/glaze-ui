@@ -28,7 +28,7 @@ export function StackedColumnCard({
         {label}
       </span>
       <span className="flex items-baseline gap-1.5">
-        <span className="font-glaze-display text-[44px] leading-11.5 font-extrabold tracking-[-0.03em]">
+        <span className="font-glaze-display text-[48px] leading-[50px].5 font-extrabold tracking-[-0.03em]">
           {totalValue}
         </span>
         {unit && (

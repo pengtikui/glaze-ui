@@ -45,7 +45,7 @@ export function GaugeCard({
           barSize={12}
         />
       </div>
-      <span className="truncate text-center text-[13px]" style={{ color: theme.soft }}>
+      <span className="truncate text-center text-[14px]" style={{ color: theme.soft }}>
         {description}
       </span>
     </Tile>

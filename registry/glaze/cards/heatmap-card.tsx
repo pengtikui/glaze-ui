@@ -73,7 +73,7 @@ export function HeatmapCard({
           )
         })}
       </div>
-      <div className="flex justify-between text-[11px] text-glaze-n600">
+      <div className="flex justify-between text-[12px] text-glaze-n600">
         {axisLabels.map((l, i) => (
           <span key={i}>{l}</span>
         ))}

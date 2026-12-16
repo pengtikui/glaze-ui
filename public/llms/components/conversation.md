@@ -297,11 +297,11 @@ export function ConversationEmptyState({
     >
       <FeatureIcon icon={icon ?? Sparkles} hue={hue} surface="tinted" size="lg" />
       <div className="flex max-w-md flex-col gap-1">
-        <h3 className="m-0 font-glaze-display text-[19px] font-extrabold text-glaze-sky-900">
+        <h3 className="m-0 font-glaze-display text-[22px] font-extrabold text-glaze-sky-900">
           {title}
         </h3>
         {description && (
-          <p className="m-0 text-[13.5px] leading-relaxed text-glaze-n600">{description}</p>
+          <p className="m-0 text-[14px] leading-relaxed text-glaze-n600">{description}</p>
         )}
       </div>
       {children && <div className="mt-2">{children}</div>}
@@ -536,13 +536,13 @@ export function MessageQuickToolbar({
     <MessageActions {...props}>
       {textToCopy !== undefined && (
         <MessageAction label={copied ? '已复制' : '复制回复'} active={copied} onClick={handleCopy}>
-          {copied ? <Check size={13} weight="bold" /> : <Copy size={13} />}
+          {copied ? <Check size={14} weight="bold" /> : <Copy size={14} />}
           <span>{copied ? '已复制' : '复制'}</span>
         </MessageAction>
       )}
       {onRegenerate && (
         <MessageAction label="重新生成" onClick={onRegenerate}>
-          <ArrowsClockwise size={13} />
+          <ArrowsClockwise size={14} />
           <span>重试</span>
         </MessageAction>
       )}
@@ -551,14 +551,14 @@ export function MessageQuickToolbar({
         active={feedback === 'up'}
         onClick={() => toggleFeedback('up')}
       >
-        <ThumbsUp size={13} weight={feedback === 'up' ? 'fill' : 'regular'} />
+        <ThumbsUp size={14} weight={feedback === 'up' ? 'fill' : 'regular'} />
       </MessageAction>
       <MessageAction
         label="没帮助"
         active={feedback === 'down'}
         onClick={() => toggleFeedback('down')}
       >
-        <ThumbsDown size={13} weight={feedback === 'down' ? 'fill' : 'regular'} />
+        <ThumbsDown size={14} weight={feedback === 'down' ? 'fill' : 'regular'} />
       </MessageAction>
       {children}
     </MessageActions>
@@ -578,7 +578,7 @@ export function MessageBranch({ current, total, onChange, className, ...props }:
     <div
       data-slot="message-branch"
       className={cn(
-        'inline-flex items-center gap-0.5 rounded-full bg-glaze-n25 px-1 py-0.5 text-[11px] font-semibold text-glaze-n700',
+        'inline-flex items-center gap-0.5 rounded-full bg-glaze-n25 px-1 py-0.5 text-[12px] font-semibold text-glaze-n700',
         className,
       )}
       {...props}
@@ -590,7 +590,7 @@ export function MessageBranch({ current, total, onChange, className, ...props }:
         aria-label="上一版本"
         className="inline-flex h-5 w-5 cursor-pointer items-center justify-center rounded-full hover:bg-glaze-raised disabled:pointer-events-none disabled:opacity-40"
       >
-        <CaretLeft size={11} weight="bold" />
+        <CaretLeft size={14} weight="bold" />
       </button>
       <span className="px-1 font-glaze-mono tabular-nums">
         {current} / {total}
@@ -602,7 +602,7 @@ export function MessageBranch({ current, total, onChange, className, ...props }:
         aria-label="下一版本"
         className="inline-flex h-5 w-5 cursor-pointer items-center justify-center rounded-full hover:bg-glaze-raised disabled:pointer-events-none disabled:opacity-40"
       >
-        <CaretRight size={11} weight="bold" />
+        <CaretRight size={14} weight="bold" />
       </button>
     </div>
   )

@@ -45,7 +45,7 @@ export function Table({
           data-slot="table"
           data-density={density}
           className={cn(
-            'w-full border-collapse text-left text-[13.5px] text-glaze-n900 tabular-nums',
+            'w-full border-collapse text-left text-[14px] text-glaze-n900 tabular-nums',
             className,
           )}
           {...props}

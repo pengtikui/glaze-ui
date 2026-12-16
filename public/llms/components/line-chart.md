@@ -265,7 +265,7 @@ export function LineChart({
                     value: referenceLine.label,
                     position: 'insideTopRight',
                     fill: referenceLine.color ?? theme.axisColor,
-                    fontSize: 11,
+                    fontSize: 12,
                     fontWeight: 600,
                   }
                 : undefined

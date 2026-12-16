@@ -29,7 +29,7 @@ export function ProfileSummaryCard({
         <div className="flex min-w-0 items-center gap-3">
           <Avatar hue={hue} size="lg"><AvatarFallback>{initials}</AvatarFallback></Avatar>
           <div className="min-w-0">
-            <div className="truncate font-glaze-display text-[18px] font-extrabold">{name}</div>
+            <div className="truncate font-glaze-display text-[17px] font-extrabold">{name}</div>
             <div className="truncate text-[12px]" style={{ color: theme.soft }}>
               {role}
             </div>
@@ -49,10 +49,10 @@ export function ProfileSummaryCard({
       >
         {stats.map((s) => (
           <div key={s.label} className="min-w-0">
-            <div className="truncate text-[11px]" style={{ color: theme.soft }}>
+            <div className="truncate text-[12px]" style={{ color: theme.soft }}>
               {s.label}
             </div>
-            <div className="truncate font-glaze-display text-[18px] font-extrabold" style={{ color: theme.ink }}>
+            <div className="truncate font-glaze-display text-[17px] font-extrabold" style={{ color: theme.ink }}>
               {s.value}
             </div>
           </div>

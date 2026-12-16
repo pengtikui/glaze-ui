@@ -349,15 +349,15 @@ export function DataManagementBlock() {
               <div className="flex flex-col gap-4">
                 <div className="flex items-center justify-between rounded-inner bg-glaze-n25 p-4">
                   <div>
-                    <div className="text-[12px] text-glaze-n600">合同金额</div>
-                    <div className="mt-1 font-glaze-display text-[26px] font-extrabold text-glaze-sky-900">
+                    <div className="text-[12px] leading-[16px] text-glaze-n600">合同金额</div>
+                    <div className="mt-1 font-glaze-display text-[22px] leading-[28px] font-extrabold text-glaze-sky-900">
                       {inspectRow.amount}
                     </div>
                   </div>
                   <StatusPill status={inspectRow.status}>{inspectRow.statusLabel}</StatusPill>
                 </div>
 
-                <div className="grid grid-cols-2 gap-3 text-[13px]">
+                <div className="grid grid-cols-2 gap-3 text-[14px] leading-[20px]">
                   <div className="rounded-inner bg-glaze-n25 p-3.5">
                     <div className="text-glaze-n600">负责人</div>
                     <div className="mt-1 font-bold text-glaze-n900">{inspectRow.owner}</div>

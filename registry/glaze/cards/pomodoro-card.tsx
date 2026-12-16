@@ -31,7 +31,7 @@ export function PomodoroCard({
   return (
     <Tile size="w" tone={tone} className="flex-row items-center justify-between gap-4">
       <div className="flex flex-col gap-1.5">
-        <div className="flex items-center gap-1.5 text-[13px] font-semibold" style={{ color: theme.soft }}>
+        <div className="flex items-center gap-1.5 text-[14px] font-semibold" style={{ color: theme.soft }}>
           <Timer size={16} weight="bold" />
           <span>番茄钟</span>
         </div>

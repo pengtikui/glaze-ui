@@ -149,7 +149,7 @@ export function SocialDesignShowcaseCard({
             color: following ? theme.ink : theme.onInk,
           }}
         >
-          {following ? <Check size={13} weight="bold" /> : <Plus size={13} weight="bold" />}
+          {following ? <Check size={14} weight="bold" /> : <Plus size={14} weight="bold" />}
           <span>{following ? preset.defaultActiveActionLabel : preset.defaultActionLabel}</span>
         </button>
       </div>
@@ -188,7 +188,7 @@ export function SocialDesignShowcaseCard({
 
                 {shot.tag && (
                   <span
-                    className="absolute top-2 left-2 rounded-full px-2 py-0.5 text-[10px] font-bold"
+                    className="absolute top-2 left-2 rounded-full px-2 py-0.5 text-[12px] font-bold"
                     style={{
                       backgroundColor: alpha('var(--glaze-n0)', 88),
                       color: palette[900],
@@ -200,7 +200,7 @@ export function SocialDesignShowcaseCard({
                 <span
                   className="glaze-on-dark absolute top-2 right-2 inline-flex h-6 w-6 items-center justify-center rounded-full bg-glaze-ink/75 text-glaze-n0 opacity-0 transition-opacity duration-150 group-hover:opacity-100"
                 >
-                  <ArrowUpRight size={12} weight="bold" />
+                  <ArrowUpRight size={14} weight="bold" />
                 </span>
               </button>
 
@@ -215,19 +215,19 @@ export function SocialDesignShowcaseCard({
                     onClick={() => setLikedIds((prev) => ({ ...prev, [shot.id]: !prev[shot.id] }))}
                     aria-pressed={isLiked}
                     aria-label="点赞作品"
-                    className="inline-flex cursor-pointer items-center gap-0.5 border-0 bg-transparent p-0 font-glaze-mono text-[10.5px] font-semibold"
+                    className="inline-flex cursor-pointer items-center gap-0.5 border-0 bg-transparent p-0 font-glaze-mono text-[12px] font-semibold"
                     style={{ color: isLiked ? HUE_PALETTES.rose[500] : theme.soft }}
                   >
-                    <Heart size={12} weight={isLiked ? 'fill' : 'bold'} />
+                    <Heart size={14} weight={isLiked ? 'fill' : 'bold'} />
                     <span className="tabular-nums">{likeCount}</span>
                   </button>
 
                   {shot.views && (
                     <span
-                      className="hidden items-center gap-0.5 font-glaze-mono text-[10.5px] sm:inline-flex"
+                      className="hidden items-center gap-0.5 font-glaze-mono text-[12px] sm:inline-flex"
                       style={{ color: theme.soft }}
                     >
-                      <Eye size={11} weight="bold" />
+                      <Eye size={14} weight="bold" />
                       <span>{shot.views}</span>
                     </span>
                   )}
@@ -240,7 +240,7 @@ export function SocialDesignShowcaseCard({
                     className="inline-flex cursor-pointer items-center border-0 bg-transparent p-0"
                     style={{ color: isSaved ? HUE_PALETTES.peach[500] : theme.soft }}
                   >
-                    <BookmarkSimple size={12} weight={isSaved ? 'fill' : 'bold'} />
+                    <BookmarkSimple size={14} weight={isSaved ? 'fill' : 'bold'} />
                   </button>
                 </div>
               </div>

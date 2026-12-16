@@ -236,7 +236,7 @@ export function createDataTableExpandColumn<TData extends RowData>(): DataTableC
           )}
         >
           <CaretRight
-            size={13}
+            size={14}
             weight="bold"
             className={cn(
               'transition-transform duration-200 ease-[cubic-bezier(0.22,1,0.36,1)]',
@@ -458,11 +458,11 @@ export function DataTableColumnHeader<TData extends RowData>({
         )}
       >
         {sorted === 'asc' ? (
-          <CaretUp size={12} weight="bold" />
+          <CaretUp size={14} weight="bold" />
         ) : sorted === 'desc' ? (
-          <CaretDown size={12} weight="bold" />
+          <CaretDown size={14} weight="bold" />
         ) : (
-          <CaretUpDown size={12} weight="bold" />
+          <CaretUpDown size={14} weight="bold" />
         )}
       </span>
     </button>
@@ -492,7 +492,7 @@ export function DataTableEmpty({
         <FadersHorizontal size={18} weight="duotone" />
       </span>
       <span className="font-glaze-display text-[15px] font-extrabold text-glaze-n900">{title}</span>
-      {description && <span className="text-[12.5px] text-glaze-n600">{description}</span>}
+      {description && <span className="text-[12px] text-glaze-n600">{description}</span>}
       <div className="mt-1 flex items-center gap-2 empty:hidden">{children}</div>
     </div>
   )
@@ -521,7 +521,7 @@ export function DataTableTitle({ className, ...props }: React.ComponentProps<'h2
     <h2
       data-slot="data-table-title"
       className={cn(
-        'm-0 font-glaze-display text-[20px] leading-7 font-extrabold text-glaze-n900',
+        'm-0 font-glaze-display text-[22px] leading-7 font-extrabold text-glaze-n900',
         className,
       )}
       {...props}
@@ -533,7 +533,7 @@ export function DataTableDescription({ className, ...props }: React.ComponentPro
   return (
     <p
       data-slot="data-table-description"
-      className={cn('m-0 text-[13px] text-glaze-n600', className)}
+      className={cn('m-0 text-[14px] text-glaze-n600', className)}
       {...props}
     />
   )
@@ -608,7 +608,7 @@ export function DataTableSearch<TData extends RowData>({
           aria-label="清空搜索"
           className="absolute top-1/2 right-2.5 inline-flex h-5 w-5 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full text-glaze-n500 hover:bg-glaze-n100 hover:text-glaze-n900"
         >
-          <X size={11} weight="bold" />
+          <X size={14} weight="bold" />
         </button>
       )}
     </div>
@@ -689,7 +689,7 @@ export function DataTableResetFilters<TData extends RowData>({
     >
       {children ?? (
         <>
-          <X size={12} weight="bold" />
+          <X size={14} weight="bold" />
           <span>重置筛选</span>
         </>
       )}
@@ -765,7 +765,7 @@ export function DataTableColumnToggle<TData extends RowData>({
         <Columns size={14} weight="duotone" />
         <span>列设置</span>
         {hiddenCount > 0 && (
-          <span className="rounded-full bg-glaze-periwinkle-100 px-1.5 py-0.5 font-glaze-mono text-[10px] font-bold text-glaze-periwinkle-700">
+          <span className="rounded-full bg-glaze-periwinkle-100 px-1.5 py-0.5 font-glaze-mono text-[12px] font-bold text-glaze-periwinkle-700">
             -{hiddenCount}
           </span>
         )}
@@ -778,7 +778,7 @@ export function DataTableColumnToggle<TData extends RowData>({
           {columns.map((col) => (
             <label
               key={col.id}
-              className="inline-flex cursor-pointer items-center gap-2.5 text-[13px] font-medium text-glaze-n900 select-none"
+              className="inline-flex cursor-pointer items-center gap-2.5 text-[14px] font-medium text-glaze-n900 select-none"
             >
               <Checkbox
                 checked={col.getIsVisible()}
@@ -828,10 +828,10 @@ export function DataTableSelectionBar<TData extends RowData>({
       {...props}
     >
       <div className="flex items-center gap-2.5">
-        <span className="inline-flex h-6 min-w-6 items-center justify-center rounded-full bg-glaze-periwinkle-700 px-2 font-glaze-mono text-[11px] font-bold text-glaze-on-inverse">
+        <span className="inline-flex h-6 min-w-6 items-center justify-center rounded-full bg-glaze-periwinkle-700 px-2 font-glaze-mono text-[12px] font-bold text-glaze-on-inverse">
           {count}
         </span>
-        <span className="text-[13px] font-bold text-glaze-periwinkle-900">已选 {count} 条</span>
+        <span className="text-[14px] font-bold text-glaze-periwinkle-900">已选 {count} 条</span>
       </div>
       <div className="flex flex-wrap items-center gap-2">
         {children}
@@ -895,7 +895,7 @@ export function DataTablePagination<TData extends RowData>({
     <div
       data-slot="data-table-pagination"
       className={cn(
-        'flex flex-wrap items-center justify-between gap-3 border-t border-glaze-n50 pt-3.5 text-[12.5px] text-glaze-n600',
+        'flex flex-wrap items-center justify-between gap-3 border-t border-glaze-n50 pt-3.5 text-[12px] text-glaze-n600',
         className,
       )}
       {...props}
@@ -943,7 +943,7 @@ export function DataTablePagination<TData extends RowData>({
             onClick={() => table.setPageIndex(0)}
             className={PAGE_BUTTON_CLASS}
           >
-            <CaretDoubleLeft size={13} weight="bold" />
+            <CaretDoubleLeft size={14} weight="bold" />
           </button>
           <button
             type="button"
@@ -952,7 +952,7 @@ export function DataTablePagination<TData extends RowData>({
             onClick={() => table.previousPage()}
             className={PAGE_BUTTON_CLASS}
           >
-            <CaretLeft size={13} weight="bold" />
+            <CaretLeft size={14} weight="bold" />
           </button>
 
           {getVisiblePageNumbers(pageIndex, pageCount).map((p, i) =>
@@ -985,7 +985,7 @@ export function DataTablePagination<TData extends RowData>({
             onClick={() => table.nextPage()}
             className={PAGE_BUTTON_CLASS}
           >
-            <CaretRight size={13} weight="bold" />
+            <CaretRight size={14} weight="bold" />
           </button>
           <button
             type="button"
@@ -994,7 +994,7 @@ export function DataTablePagination<TData extends RowData>({
             onClick={() => table.setPageIndex(pageCount - 1)}
             className={PAGE_BUTTON_CLASS}
           >
-            <CaretDoubleRight size={13} weight="bold" />
+            <CaretDoubleRight size={14} weight="bold" />
           </button>
         </div>
       </div>

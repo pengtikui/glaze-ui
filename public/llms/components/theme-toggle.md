@@ -108,7 +108,7 @@ export function ThemeToggle({
                 'inline-flex cursor-pointer items-center justify-center gap-1.5 rounded-full font-semibold whitespace-nowrap outline-none select-none',
                 'transition-[background-color,color,box-shadow] duration-200 ease-[cubic-bezier(0.22,1,0.36,1)]',
                 'focus-visible:ring-2 focus-visible:ring-glaze-periwinkle-500',
-                size === 'sm' ? 'h-7 text-[12px]' : 'h-9 text-[13px]',
+                size === 'sm' ? 'h-7 text-[12px]' : 'h-9 text-[14px]',
                 showLabels
                   ? size === 'sm'
                     ? 'px-2.5'

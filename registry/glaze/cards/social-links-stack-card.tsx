@@ -82,7 +82,7 @@ export function SocialLinksStackCard({
               />
             )}
           </div>
-          <span className="truncate font-glaze-mono text-[11.5px]" style={{ color: theme.soft }}>
+          <span className="truncate font-glaze-mono text-[12px]" style={{ color: theme.soft }}>
             {handle}
           </span>
         </div>
@@ -105,11 +105,11 @@ export function SocialLinksStackCard({
             <div className="flex min-w-0 items-center gap-2.5">
               <SocialPlatformBadge platform={item.platform ?? 'website'} size="xs" />
               <div className="min-w-0">
-                <div className="truncate text-[13px] font-bold" style={{ color: theme.ink }}>
+                <div className="truncate text-[14px] font-bold" style={{ color: theme.ink }}>
                   {item.title}
                 </div>
                 {item.subtitle && (
-                  <div className="truncate text-[10.5px]" style={{ color: theme.soft }}>
+                  <div className="truncate text-[12px]" style={{ color: theme.soft }}>
                     {item.subtitle}
                   </div>
                 )}
@@ -119,14 +119,14 @@ export function SocialLinksStackCard({
             <div className="flex shrink-0 items-center gap-1.5">
               {item.badge && (
                 <span
-                  className="rounded-full px-2 py-0.5 font-glaze-mono text-[10px] font-bold whitespace-nowrap"
+                  className="rounded-full px-2 py-0.5 font-glaze-mono text-[12px] font-bold whitespace-nowrap"
                   style={{ backgroundColor: badgeBg, color: theme.ink }}
                 >
                   {item.badge}
                 </span>
               )}
               <ArrowUpRight
-                size={13}
+                size={14}
                 weight="bold"
                 className="shrink-0 transition-transform duration-150 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
                 style={{ color: theme.soft }}

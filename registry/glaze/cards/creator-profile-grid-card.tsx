@@ -98,7 +98,7 @@ export function CreatorProfileGridCard({
             <Avatar hue={avatarHue} size="lg"><AvatarImage src={avatarSrc} alt={name} /><AvatarFallback>{initials}</AvatarFallback></Avatar>
             <div className="min-w-0">
               <div className="flex items-center gap-1.5">
-                <span className="truncate font-glaze-display text-[20px] leading-tight font-extrabold">
+                <span className="truncate font-glaze-display text-[22px] leading-tight font-extrabold">
                   {name}
                 </span>
                 {verified && (
@@ -114,7 +114,7 @@ export function CreatorProfileGridCard({
                 <span className="truncate font-glaze-mono">{handle}</span>
                 {location && (
                   <span className="inline-flex shrink-0 items-center gap-0.5">
-                    <MapPin size={12} weight="fill" />
+                    <MapPin size={14} weight="fill" />
                     <span>{location}</span>
                   </span>
                 )}
@@ -128,19 +128,19 @@ export function CreatorProfileGridCard({
               type="button"
               onClick={handleFollow}
               aria-pressed={following}
-              className={`inline-flex h-7 cursor-pointer items-center gap-1 rounded-full px-3 text-[11.5px] font-semibold whitespace-nowrap glaze-focus ${PRESS_CLASS}`}
+              className={`inline-flex h-7 cursor-pointer items-center gap-1 rounded-full px-3 text-[12px] font-semibold whitespace-nowrap glaze-focus ${PRESS_CLASS}`}
               style={{
                 backgroundColor: following ? softSurface : theme.ink,
                 color: following ? theme.ink : theme.onInk,
               }}
             >
-              {following ? <Check size={12} weight="bold" /> : <Plus size={12} weight="bold" />}
+              {following ? <Check size={14} weight="bold" /> : <Plus size={14} weight="bold" />}
               <span>{following ? '已关注' : '关注'}</span>
             </button>
           </div>
         </div>
 
-        <p className="m-0 line-clamp-2 text-[13px] leading-relaxed" style={{ color: theme.soft }}>
+        <p className="m-0 line-clamp-2 text-[14px] leading-relaxed" style={{ color: theme.soft }}>
           {bio}
         </p>
       </div>
@@ -189,18 +189,18 @@ export function CreatorProfileGridCard({
 
               <div className="relative mt-2 min-w-0">
                 <div className="flex items-baseline justify-between gap-1.5">
-                  <span className="truncate font-glaze-display text-[19px] leading-tight font-extrabold tabular-nums">
+                  <span className="truncate font-glaze-display text-[22px] leading-tight font-extrabold tabular-nums">
                     {item.followers}
                   </span>
                   <span
-                    className="truncate text-[11px] font-bold"
+                    className="truncate text-[12px] font-bold"
                     style={{ color: theme.dark ? alpha(theme.ink, 80) : palette[700] }}
                   >
                     {displayName}
                   </span>
                 </div>
                 <div
-                  className="truncate font-glaze-mono text-[10.5px]"
+                  className="truncate font-glaze-mono text-[12px]"
                   style={{ color: theme.dark ? alpha(theme.ink, 68) : palette[700] }}
                 >
                   {item.handle}
@@ -228,17 +228,17 @@ export function CreatorProfileGridCard({
               <Sparkle size={14} weight="fill" />
             </ItemIcon>
             <div className="flex min-w-0 items-baseline gap-2">
-              <span className="shrink-0 text-[11px] font-bold" style={{ color: theme.soft }}>
+              <span className="shrink-0 text-[12px] font-bold" style={{ color: theme.soft }}>
                 {featured.label}
               </span>
-              <span className="truncate text-[13px] font-bold" style={{ color: theme.ink }}>
+              <span className="truncate text-[14px] font-bold" style={{ color: theme.ink }}>
                 {featured.title}
               </span>
             </div>
           </div>
           <div className="flex shrink-0 items-center gap-2">
             {featured.meta && (
-              <span className="hidden font-glaze-mono text-[11px] font-semibold sm:inline" style={{ color: theme.soft }}>
+              <span className="hidden font-glaze-mono text-[12px] font-semibold sm:inline" style={{ color: theme.soft }}>
                 {featured.meta}
               </span>
             )}

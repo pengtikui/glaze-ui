@@ -51,10 +51,10 @@ export function ClockCard({
       <span className="text-[14px] font-medium" style={{ color: theme.soft }}>
         {displayWeekday}
       </span>
-      <span className="font-glaze-display text-[56px] xl:text-[60px] leading-15.5 font-extrabold tracking-[-0.03em]">
+      <span className="font-glaze-display text-[48px] leading-[50px] font-extrabold tracking-[-0.03em]">
         {displayTime}
       </span>
-      <span className="text-[13px]" style={{ color: theme.soft }}>
+      <span className="text-[14px]" style={{ color: theme.soft }}>
         {displayDate}
       </span>
     </Tile>

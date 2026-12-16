@@ -184,11 +184,11 @@ export function CurrencyConverterCard({
 
       <div className="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1">
         <div className="flex min-w-0 items-baseline gap-1.5">
-          <span className="truncate font-glaze-display text-[34px] leading-10 font-extrabold tracking-[-0.03em] tabular-nums">
+          <span className="truncate font-glaze-display text-[32px] leading-10 font-extrabold tracking-[-0.03em] tabular-nums">
             {formatAmount(result)}
           </span>
           <span
-            className="shrink-0 font-glaze-mono text-[13px] font-bold"
+            className="shrink-0 font-glaze-mono text-[14px] font-bold"
             style={{ color: theme.soft }}
           >
             {to}

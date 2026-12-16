@@ -63,7 +63,7 @@ export function DateRangeCard({
           {title}
         </span>
         <span
-          className="rounded-full px-2.5 py-0.5 font-glaze-mono text-[11px] font-bold tabular-nums"
+          className="rounded-full px-2.5 py-0.5 font-glaze-mono text-[12px] font-bold tabular-nums"
           style={{ backgroundColor: theme.track, color: theme.ink }}
         >
           共 {dayCount} 天

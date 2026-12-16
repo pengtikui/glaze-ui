@@ -38,7 +38,7 @@ export function CompareCard({
       </span>
       <span className="flex flex-col gap-3">
         <span className="flex flex-col gap-1.5">
-          <span className="flex justify-between gap-2 text-[13px]">
+          <span className="flex justify-between gap-2 text-[14px]">
             <span className="truncate" style={{ color: theme.soft }}>{primary.label}</span>
             <span className="shrink-0 font-bold whitespace-nowrap">
               {primary.display ?? primary.value.toLocaleString('en-US')}
@@ -46,17 +46,17 @@ export function CompareCard({
           </span>
           <span
             aria-hidden="true"
-            className="h-2.5 rounded-[5px] overflow-hidden"
+            className="h-2.5 rounded-full overflow-hidden"
             style={{ backgroundColor: theme.track }}
           >
             <span
-              className="block h-full rounded-[5px]"
+              className="block h-full rounded-full"
               style={{ width: `${pPct}%`, backgroundColor: theme.accent }}
             />
           </span>
         </span>
         <span className="flex flex-col gap-1.5">
-          <span className="flex justify-between gap-2 text-[13px]">
+          <span className="flex justify-between gap-2 text-[14px]">
             <span className="truncate" style={{ color: theme.soft }}>{secondary.label}</span>
             <span className="shrink-0 font-bold whitespace-nowrap">
               {secondary.display ?? secondary.value.toLocaleString('en-US')}
@@ -64,11 +64,11 @@ export function CompareCard({
           </span>
           <span
             aria-hidden="true"
-            className="h-2.5 rounded-[5px] overflow-hidden"
+            className="h-2.5 rounded-full overflow-hidden"
             style={{ backgroundColor: theme.track }}
           >
             <span
-              className="block h-full rounded-[5px]"
+              className="block h-full rounded-full"
               style={{ width: `${sPct}%`, backgroundColor: mutedFill }}
             />
           </span>

@@ -39,13 +39,13 @@ export function DistributionBusCard({
           {label}
         </span>
         <span className="flex items-baseline gap-1.5">
-          <span className="font-glaze-display text-[56px] leading-14.5 font-extrabold tracking-[-0.03em]">
+          <span className="font-glaze-display text-[48px] leading-[50px] font-extrabold tracking-[-0.03em]">
             {totalValue}
           </span>
-          <span className="text-[16px] font-bold">{unit}</span>
+          <span className="text-[17px] font-bold">{unit}</span>
         </span>
         {subtitle && (
-          <span className="text-[13px]" style={{ color: theme.soft }}>
+          <span className="text-[14px]" style={{ color: theme.soft }}>
             {subtitle}
           </span>
         )}
@@ -65,7 +65,7 @@ export function DistributionBusCard({
                   className="w-0.5 h-3 ml-0.5"
                   style={{ backgroundColor: theme.accent }}
                 />
-                <span className="text-[13px]" style={{ color: theme.soft }}>
+                <span className="text-[14px]" style={{ color: theme.soft }}>
                   {item.name}
                 </span>
                 <span className="font-glaze-display text-[22px] leading-6 font-extrabold">
@@ -73,7 +73,7 @@ export function DistributionBusCard({
                 </span>
                 <span
                   aria-hidden="true"
-                  className="h-1 rounded-xs overflow-hidden"
+                  className="h-1 rounded-full overflow-hidden"
                   style={{ backgroundColor: theme.track }}
                 >
                   <span
@@ -90,7 +90,7 @@ export function DistributionBusCard({
         </div>
         {footnote && (
           <span
-            className="text-[13px] leading-5"
+            className="text-[14px] leading-5"
             style={{ color: theme.soft }}
           >
             {footnote}

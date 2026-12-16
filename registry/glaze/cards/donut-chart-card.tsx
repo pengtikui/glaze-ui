@@ -40,7 +40,7 @@ export function DonutChartCard({
     <Tile size="l" tone={tone} className="justify-start gap-5">
       <div className="flex items-baseline justify-between gap-2">
         <span className="text-[17px] font-bold">{title}</span>
-        <span className="text-[13px]" style={{ color: theme.soft }}>
+        <span className="text-[14px]" style={{ color: theme.soft }}>
           {subtitle ?? `${segments.length} 类`}
         </span>
       </div>

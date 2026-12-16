@@ -222,7 +222,7 @@ export function AiCodeBlockTitle({ className, children, ...props }: React.Compon
       {children && (
         <span
           className={cn(
-            'rounded-full px-2 py-0.5 font-glaze-mono text-[10px] font-bold uppercase',
+            'rounded-full px-2 py-0.5 font-glaze-mono text-[12px] font-bold uppercase',
             isDark ? 'bg-glaze-n0/10 text-glaze-periwinkle-300' : 'bg-glaze-n0 text-glaze-n600',
           )}
         >
@@ -261,7 +261,7 @@ export function AiCodeBlockWrapButton({
         onClick?.(e)
       }}
       className={cn(
-        'inline-flex h-7 cursor-pointer items-center gap-1 rounded-full px-2 text-[11px] font-semibold outline-none',
+        'inline-flex h-7 cursor-pointer items-center gap-1 rounded-full px-2 text-[12px] font-semibold outline-none',
         PRESS_CLASS,
         isDark
           ? wrap
@@ -274,7 +274,7 @@ export function AiCodeBlockWrapButton({
       )}
       {...props}
     >
-      <TextAlignLeft size={12} weight="bold" />
+      <TextAlignLeft size={14} weight="bold" />
       <span className="hidden sm:inline">{wrap ? '不换行' : '换行'}</span>
     </button>
   )
@@ -296,7 +296,7 @@ export function AiCodeBlockCopyButton({
         onClick?.(e)
       }}
       className={cn(
-        'inline-flex h-7 cursor-pointer items-center gap-1 rounded-full px-2.5 text-[11px] font-semibold outline-none',
+        'inline-flex h-7 cursor-pointer items-center gap-1 rounded-full px-2.5 text-[12px] font-semibold outline-none',
         PRESS_CLASS,
         isDark
           ? 'bg-glaze-n0/10 text-glaze-n0 hover:bg-glaze-n0/20'
@@ -305,7 +305,7 @@ export function AiCodeBlockCopyButton({
       )}
       {...props}
     >
-      {copied ? <Check size={12} weight="bold" /> : <Copy size={12} />}
+      {copied ? <Check size={14} weight="bold" /> : <Copy size={14} />}
       <span>{copied ? '已复制' : '复制'}</span>
     </button>
   )
@@ -323,7 +323,7 @@ export function AiCodeBlockContent({
     <div
       data-slot="ai-code-block-content"
       className={cn(
-        'max-h-90 min-h-0 flex-1 overflow-auto px-3 py-3 font-glaze-mono text-[12.5px] leading-[1.6]',
+        'max-h-90 min-h-0 flex-1 overflow-auto px-3 py-3 font-glaze-mono text-[12px] leading-[1.6]',
         className,
       )}
       {...props}
@@ -351,7 +351,7 @@ export function AiCodeBlockContent({
               {showLineNumbers && (
                 <span
                   className={cn(
-                    'mr-3 inline-block w-6 shrink-0 text-right text-[11px] select-none',
+                    'mr-3 inline-block w-6 shrink-0 text-right text-[12px] select-none',
                     isDark ? 'text-glaze-n0/30' : 'text-glaze-n500',
                   )}
                 >
@@ -409,7 +409,7 @@ export function AiTerminal({
       <div className="flex shrink-0 items-center justify-between gap-2 border-b border-glaze-n0/10 px-3.5 py-2">
         <div className="flex min-w-0 items-center gap-2">
           <TerminalWindow size={14} weight="duotone" className="shrink-0 text-glaze-aqua-300" />
-          <span className="truncate font-glaze-mono text-[11.5px] font-semibold text-glaze-n300">
+          <span className="truncate font-glaze-mono text-[12px] font-semibold text-glaze-n300">
             {cwd}
           </span>
         </div>
@@ -425,11 +425,11 @@ export function AiTerminal({
             type="button"
             onClick={handleCopy}
             className={cn(
-              'inline-flex h-6 cursor-pointer items-center gap-1 rounded-full bg-glaze-n0/10 px-2 text-[11px] font-semibold text-glaze-n0 hover:bg-glaze-n0/20',
+              'inline-flex h-6 cursor-pointer items-center gap-1 rounded-full bg-glaze-n0/10 px-2 text-[12px] font-semibold text-glaze-n0 hover:bg-glaze-n0/20',
               PRESS_CLASS,
             )}
           >
-            {copied ? <Check size={11} weight="bold" /> : <Copy size={11} />}
+            {copied ? <Check size={14} weight="bold" /> : <Copy size={14} />}
             <span>{copied ? '已复制' : '复制'}</span>
           </button>
         </div>

@@ -132,7 +132,7 @@ export function TopologyToolbarSearch({
         placeholder={placeholder}
         aria-label="搜索拓扑节点"
         className={cn(
-          'w-28 bg-transparent px-1.5 text-[12.5px] text-glaze-n900 placeholder:text-glaze-n500 focus:outline-none sm:w-36',
+          'w-28 bg-transparent px-1.5 text-[12px] text-glaze-n900 placeholder:text-glaze-n500 focus:outline-none sm:w-36',
           className,
         )}
         {...props}
@@ -144,7 +144,7 @@ export function TopologyToolbarSearch({
           aria-label="清空搜索"
           className="flex h-5 w-5 shrink-0 cursor-pointer items-center justify-center rounded-full text-glaze-n500 hover:bg-glaze-n100 hover:text-glaze-n900"
         >
-          <X size={11} weight="bold" />
+          <X size={14} weight="bold" />
         </button>
       )}
     </div>
@@ -327,7 +327,7 @@ export function TopologyLegend({
       data-slot="topology-legend"
       position={position}
       className={cn(
-        '!m-3 flex max-w-[calc(100%-24px)] flex-wrap items-center gap-x-3 gap-y-1 rounded-inner border border-glaze-n100 bg-glaze-n0/95 px-3 py-1.5 text-[11.5px] font-medium text-glaze-n700 shadow-glaze-overlay sm:rounded-full sm:px-3.5 sm:py-2 sm:text-[12px]',
+        '!m-3 flex max-w-[calc(100%-24px)] flex-wrap items-center gap-x-3 gap-y-1 rounded-inner border border-glaze-n100 bg-glaze-n0/95 px-3 py-1.5 text-[12px] font-medium text-glaze-n700 shadow-glaze-overlay sm:rounded-full sm:px-3.5 sm:py-2',
         className,
       )}
       {...props}

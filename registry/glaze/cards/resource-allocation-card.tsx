@@ -14,7 +14,7 @@ export function ResourceAllocationCard({
   return (
     <Tile size="f" tone={tone} className="gap-4">
       <div className="flex items-center justify-between">
-        <span className="font-glaze-display text-[20px] font-extrabold">{title}</span>
+        <span className="font-glaze-display text-[22px] font-extrabold">{title}</span>
         <span className="text-[12px] text-glaze-n600">按配额占比</span>
       </div>
       <div className="flex h-3.5 w-full overflow-hidden rounded-full bg-glaze-n50">
@@ -32,7 +32,7 @@ export function ResourceAllocationCard({
             className="flex items-center justify-between rounded-inner bg-glaze-n25 px-4 py-3"
           >
             <div>
-              <div className="flex items-center gap-1.5 text-[13px] font-bold">
+              <div className="flex items-center gap-1.5 text-[14px] font-bold">
                 <span
                   className="h-2.5 w-2.5 rounded-full"
                   style={{ backgroundColor: HUE_PALETTES[t.hue][500] }}

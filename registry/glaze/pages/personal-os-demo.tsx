@@ -19,7 +19,7 @@ export function PersonalOsDemoPage() {
   return (
     <div className="flex flex-col gap-8">
       <header className="flex flex-col gap-1.5">
-        <h1 className="m-0 font-glaze-display text-[36px] sm:text-[40px] leading-11 font-extrabold tracking-[-0.02em] text-glaze-sky-900">
+        <h1 className="m-0 font-glaze-display text-[32px] leading-[36px] font-extrabold tracking-[-0.02em] text-glaze-sky-900 sm:text-[38px] sm:leading-[46px]">
           早安，今天有 3 件事
         </h1>
       </header>
@@ -34,7 +34,7 @@ export function PersonalOsDemoPage() {
         />
         <ClockCard tone="white" weekday="上海 · 周五" live />
         <WaterIntakeCard tone="sky" initialCups={5} goal={8} />
-        <HealthPulseCard tone="rose" bpm={64} zone="恢复良好" />
+        <HealthPulseCard tone="white" bpm={64} zone="恢复良好" />
 
         <PomodoroCard
           tone="coral"
@@ -110,7 +110,7 @@ export function PersonalOsDemoPage() {
         />
 
         <StreakCard
-          tone="peach"
+          tone="white"
           label="早起打卡"
           days={19}
           week={[true, true, true, true, true, true, false]}
@@ -134,7 +134,7 @@ export function PersonalOsDemoPage() {
         />
 
         <CountdownCard
-          tone="lilac"
+          tone="white"
           label="年假滑雪之旅"
           remaining={18}
           unit="天"
@@ -143,7 +143,7 @@ export function PersonalOsDemoPage() {
           elapsedSteps={5}
         />
         <StreakCard
-          tone="aqua"
+          tone="white"
           label="英语听力"
           days={42}
           week={[true, true, true, false, true, true, true]}

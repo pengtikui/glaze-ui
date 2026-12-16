@@ -14,9 +14,9 @@ export function MetricComparisonTableCard({
 }) {
   return (
     <Tile size="f" tone={tone} className="gap-4">
-      <span className="font-glaze-display text-[20px] font-extrabold">{title}</span>
+      <span className="font-glaze-display text-[22px] font-extrabold">{title}</span>
       <div className="overflow-x-auto">
-        <table className="w-full min-w-140 border-collapse text-left text-[13px]">
+        <table className="w-full min-w-140 border-collapse text-left text-[14px]">
           <thead>
             <tr className="border-b border-glaze-n150 text-[12px] text-glaze-n500">
               <th className="py-2.5 pr-4 font-semibold whitespace-nowrap">指标</th>

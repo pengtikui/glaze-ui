@@ -74,7 +74,7 @@ export function SocialPostHighlightCard({
           <SocialPlatformBadge platform={platform} size="sm" />
           <div className="flex min-w-0 items-baseline gap-1.5">
             <span className="truncate text-[14px] font-bold">{author}</span>
-            <span className="truncate font-glaze-mono text-[11.5px]" style={{ color: theme.soft }}>
+            <span className="truncate font-glaze-mono text-[12px]" style={{ color: theme.soft }}>
               {handle} · {timestamp}
             </span>
           </div>
@@ -83,10 +83,10 @@ export function SocialPostHighlightCard({
         <div className="flex shrink-0 items-center gap-1.5">
           {pinned && (
             <span
-              className="inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 text-[10.5px] font-semibold"
+              className="inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 text-[12px] font-semibold"
               style={{ backgroundColor: chipBg, color: theme.soft }}
             >
-              <PushPin size={11} weight="fill" />
+              <PushPin size={14} weight="fill" />
               <span>置顶</span>
             </span>
           )}
@@ -99,7 +99,7 @@ export function SocialPostHighlightCard({
               className="inline-flex h-7 w-7 items-center justify-center rounded-full glaze-focus"
               style={{ backgroundColor: chipBg, color: theme.ink }}
             >
-              <ArrowUpRight size={13} weight="bold" />
+              <ArrowUpRight size={14} weight="bold" />
             </a>
           )}
         </div>
@@ -115,7 +115,7 @@ export function SocialPostHighlightCard({
             type="button"
             onClick={toggleLike}
             aria-pressed={liked}
-            className={`inline-flex h-7 cursor-pointer items-center gap-1.5 rounded-full px-2.5 font-glaze-mono text-[11.5px] font-semibold glaze-focus ${PRESS_CLASS}`}
+            className={`inline-flex h-7 cursor-pointer items-center gap-1.5 rounded-full px-2.5 font-glaze-mono text-[12px] font-semibold glaze-focus ${PRESS_CLASS}`}
             style={{
               backgroundColor: liked
                 ? theme.dark
@@ -129,23 +129,23 @@ export function SocialPostHighlightCard({
                 : theme.soft,
             }}
           >
-            <Heart size={13} weight={liked ? 'fill' : 'bold'} />
+            <Heart size={14} weight={liked ? 'fill' : 'bold'} />
             <span className="tabular-nums">{displayLikes.toLocaleString()}</span>
           </button>
 
           <span
-            className="inline-flex h-7 items-center gap-1.5 rounded-full px-2.5 font-glaze-mono text-[11.5px] font-semibold"
+            className="inline-flex h-7 items-center gap-1.5 rounded-full px-2.5 font-glaze-mono text-[12px] font-semibold"
             style={{ backgroundColor: chipBg, color: theme.soft }}
           >
-            <ChatCircle size={13} weight="bold" />
+            <ChatCircle size={14} weight="bold" />
             <span>{replies}</span>
           </span>
 
           <span
-            className="inline-flex h-7 items-center gap-1.5 rounded-full px-2.5 font-glaze-mono text-[11.5px] font-semibold"
+            className="inline-flex h-7 items-center gap-1.5 rounded-full px-2.5 font-glaze-mono text-[12px] font-semibold"
             style={{ backgroundColor: chipBg, color: theme.soft }}
           >
-            <Repeat size={13} weight="bold" />
+            <Repeat size={14} weight="bold" />
             <span>{reposts}</span>
           </span>
 
@@ -160,16 +160,16 @@ export function SocialPostHighlightCard({
               color: saved ? HUE_PALETTES.peach[700] : theme.soft,
             }}
           >
-            <BookmarkSimple size={13} weight={saved ? 'fill' : 'bold'} />
+            <BookmarkSimple size={14} weight={saved ? 'fill' : 'bold'} />
           </button>
         </div>
 
         {views && (
           <span
-            className="inline-flex items-center gap-1 font-glaze-mono text-[11px] font-semibold"
+            className="inline-flex items-center gap-1 font-glaze-mono text-[12px] font-semibold"
             style={{ color: theme.soft }}
           >
-            <Eye size={13} weight="bold" />
+            <Eye size={14} weight="bold" />
             <span>{views}</span>
           </span>
         )}

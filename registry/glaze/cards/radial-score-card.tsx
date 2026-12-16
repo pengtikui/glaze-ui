@@ -24,7 +24,7 @@ export function RadialScoreCard({
         <span className="truncate text-[14px] font-medium" style={{ color: theme.soft }}>
           {label}
         </span>
-        <span className="text-[11px] font-semibold" style={{ color: theme.soft }}>
+        <span className="text-[12px] font-semibold" style={{ color: theme.soft }}>
           {rings.length} 维度
         </span>
       </div>

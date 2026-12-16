@@ -32,15 +32,15 @@ export function AnalyticsDemoPage() {
     <div className="flex flex-col gap-8">
       <header className="flex flex-wrap items-end justify-between gap-4">
         <div className="flex flex-col gap-1.5">
-          <h1 className="m-0 font-glaze-display text-[36px] sm:text-[40px] leading-11 font-extrabold tracking-[-0.02em] text-glaze-sky-900">
+          <h1 className="m-0 font-glaze-display text-[32px] leading-[36px] font-extrabold tracking-[-0.02em] text-glaze-sky-900 sm:text-[38px] sm:leading-[46px]">
             经营总览
           </h1>
-          <p className="m-0 text-[15px] text-glaze-n700">
+          <p className="m-0 text-[15px] leading-[24px] text-glaze-n700">
             ARR ¥1,840 万 · 净留存率 124% · 企业版续费率 96%
           </p>
         </div>
 
-        <div className="flex items-center gap-2.5">
+        <div className="flex items-center gap-3">
           <div className="w-42.5">
             <Select
               items={QUARTER_OPTIONS}
@@ -173,14 +173,14 @@ export function AnalyticsDemoPage() {
         />
 
         <DualSeriesTrendCard
-          tone="white"
+          tone="mint"
           label="月度现金流入 vs 运营成本"
           seriesA={{ name: '现金流入', color: 'var(--glaze-mint-500)', data: [82, 95, 112, 108, 134, 153], current: '¥153万' }}
           seriesB={{ name: '运营成本', color: 'var(--glaze-peach-500)', data: [64, 68, 72, 75, 79, 84], current: '¥84万' }}
         />
 
         <BudgetMeterCard
-          tone="white"
+          tone="sky"
           label="Q4 投放预算"
           spent={384000}
           budget={500000}
@@ -199,7 +199,7 @@ export function AnalyticsDemoPage() {
         />
 
         <CurrencyCard
-          tone="white"
+          tone="sky-dark"
           pair="USD / CNY"
           rate="7.214"
           change="-0.18%"

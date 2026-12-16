@@ -168,15 +168,15 @@ export function WorkspaceDemoPage() {
     <div className="flex flex-col gap-8">
       <header className="flex flex-wrap items-end justify-between gap-4">
         <div className="flex flex-col gap-1.5">
-          <h1 className="m-0 font-glaze-display text-[36px] sm:text-[40px] leading-11 font-extrabold tracking-[-0.02em] text-glaze-sky-900">
+          <h1 className="m-0 font-glaze-display text-[32px] leading-[36px] font-extrabold tracking-[-0.02em] text-glaze-sky-900 sm:text-[38px] sm:leading-[46px]">
             订单中心 2.0 迭代
           </h1>
-          <p className="m-0 text-[15px] text-glaze-n700">
+          <p className="m-0 text-[15px] leading-[24px] text-glaze-n700">
             {tasks.length} 项任务 · 6 个工作日后发版
           </p>
         </div>
 
-        <div className="flex flex-wrap items-center gap-2.5">
+        <div className="flex flex-wrap items-center gap-3">
           <div className="w-45">
             <Select
               items={SPRINT_OPTIONS}
@@ -302,7 +302,7 @@ export function WorkspaceDemoPage() {
           description="全部通过"
         />
         <MembersCard
-          tone="white"
+          tone="periwinkle"
           label="成员"
           countLabel="8 人"
           members={[

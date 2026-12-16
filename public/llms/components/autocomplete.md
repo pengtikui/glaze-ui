@@ -188,7 +188,7 @@ export function AutocompleteClear({
       )}
       {...props}
     >
-      {children ?? <X size={13} weight="bold" />}
+      {children ?? <X size={14} weight="bold" />}
     </BaseAutocomplete.Clear>
   )
 }
@@ -255,7 +255,7 @@ export function AutocompleteEmpty({
   return (
     <BaseAutocomplete.Empty
       data-slot="autocomplete-empty"
-      className={cn('px-3 py-4 text-center text-[13px] text-glaze-n500 empty:hidden', className)}
+      className={cn('px-3 py-4 text-center text-[14px] text-glaze-n500 empty:hidden', className)}
       {...props}
     />
   )
@@ -292,7 +292,7 @@ export function AutocompleteLabel({
     <BaseAutocomplete.GroupLabel
       data-slot="autocomplete-label"
       className={cn(
-        'px-3 py-1.5 text-[11px] font-bold tracking-wide text-glaze-n500 uppercase',
+        'px-3 py-1.5 text-[12px] font-bold tracking-wide text-glaze-n500 uppercase',
         className,
       )}
       {...props}

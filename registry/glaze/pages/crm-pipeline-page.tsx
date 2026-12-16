@@ -58,13 +58,13 @@ export function CrmPipelinePage() {
 
   return (
     <div className="min-h-screen bg-glaze-canvas text-glaze-n900">
-      <div className="mx-auto flex max-w-[1380px] flex-col gap-6 px-4 py-8 sm:px-6">
+      <div className="mx-auto flex max-w-312 flex-col gap-8 px-4 py-8 sm:px-6 sm:py-10">
         <header className="flex flex-wrap items-end justify-between gap-4">
-          <h1 className="m-0 font-glaze-display text-[32px] leading-10 font-extrabold tracking-[-0.02em] text-glaze-sky-900">
+          <h1 className="m-0 font-glaze-display text-[32px] leading-[36px] font-extrabold tracking-[-0.02em] text-glaze-sky-900 sm:text-[38px] sm:leading-[46px]">
             订单与商机
           </h1>
 
-          <div className="flex flex-wrap items-center gap-2.5">
+          <div className="flex flex-wrap items-center gap-3">
             <StatusPill status="normal">Q4 达成率 114%</StatusPill>
             <SegmentedControl
               size="sm"
@@ -84,31 +84,31 @@ export function CrmPipelinePage() {
         {view === 'board' && (
           <div className="grid grid-cols-1 gap-4 md:grid-cols-2 xl:grid-cols-4">
             {PIPELINE_LANES.map((lane) => (
-              <Tile key={lane.stage} tone="white" className="justify-start gap-3.5 p-5">
+              <Tile key={lane.stage} tone="white" className="justify-start gap-4">
                 <div className="flex items-center justify-between gap-2">
                   <HueTag hue={lane.hue} size="sm">
                     {lane.stage}
                   </HueTag>
-                  <span className="font-glaze-mono text-[12px] font-bold text-glaze-sky-900">
+                  <span className="font-glaze-mono text-[14px] leading-[20px] font-bold text-glaze-sky-900">
                     {lane.total}
                   </span>
                 </div>
 
-                <div className="flex flex-col gap-2.5">
+                <div className="flex flex-col gap-3">
                   {lane.deals.map((d) => (
                     <div
                       key={d.id}
                       className="flex flex-col gap-2 rounded-inner bg-glaze-n25 p-4 transition-colors hover:bg-glaze-n150"
                     >
-                      <div className="flex items-center justify-between text-[11px] text-glaze-n600">
+                      <div className="flex items-center justify-between text-[12px] leading-[16px] text-glaze-n600">
                         <span className="font-glaze-mono font-bold text-glaze-periwinkle-700">{d.id}</span>
                         <span>赢单率 {d.probability}</span>
                       </div>
-                      <div className="font-glaze-display text-[15px] font-extrabold text-glaze-n900">
+                      <div className="font-glaze-display text-[15px] leading-[24px] font-extrabold text-glaze-n900">
                         {d.company}
                       </div>
                       <div className="flex items-center justify-between pt-1">
-                        <span className="font-glaze-mono text-[14px] font-extrabold text-glaze-sky-900">
+                        <span className="font-glaze-mono text-[14px] leading-[20px] font-extrabold text-glaze-sky-900">
                           {d.amount}
                         </span>
                         <Avatar hue={lane.hue} size="xs"><AvatarFallback>{d.owner}</AvatarFallback></Avatar>

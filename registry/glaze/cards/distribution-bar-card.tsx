@@ -26,7 +26,7 @@ export function DistributionBarCard({
     <Tile size="w" tone={tone}>
       <div className="flex items-baseline justify-between gap-2">
         <span className="truncate text-[17px] font-bold">{title}</span>
-        <span className="shrink-0 text-[13px] whitespace-nowrap" style={{ color: theme.soft }}>
+        <span className="shrink-0 text-[14px] whitespace-nowrap" style={{ color: theme.soft }}>
           {summary}
         </span>
       </div>
@@ -45,7 +45,7 @@ export function DistributionBarCard({
       >
         {segments.map((g, i) => (
           <span key={i} className="flex flex-col gap-1">
-            <span className="flex items-center gap-1.5 text-[13px]" style={{ color: theme.soft }}>
+            <span className="flex items-center gap-1.5 text-[14px]" style={{ color: theme.soft }}>
               <span
                 className="w-2 h-2 rounded-full shrink-0"
                 style={{ backgroundColor: g.color }}

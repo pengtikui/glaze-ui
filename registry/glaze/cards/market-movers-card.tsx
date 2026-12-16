@@ -85,7 +85,7 @@ export function MarketMoversCard({
           const row = (
             <>
               <span
-                className="inline-flex h-5.5 w-5.5 shrink-0 items-center justify-center rounded-full font-glaze-display text-[11px] font-extrabold tabular-nums"
+                className="inline-flex h-5.5 w-5.5 shrink-0 items-center justify-center rounded-full font-glaze-display text-[12px] font-extrabold tabular-nums"
                 style={{
                   backgroundColor: idx < 3 ? theme.ink : theme.track,
                   color: idx < 3 ? theme.onInk : theme.soft,
@@ -94,22 +94,22 @@ export function MarketMoversCard({
                 {idx + 1}
               </span>
               <span className="min-w-0 flex-1">
-                <span className="block truncate font-glaze-mono text-[13px] leading-4.5 font-bold">
+                <span className="block truncate font-glaze-mono text-[14px] leading-4.5 font-bold">
                   {item.symbol}
                 </span>
                 <span
-                  className="block truncate text-[11px] leading-4"
+                  className="block truncate text-[12px] leading-4"
                   style={{ color: theme.soft }}
                 >
                   {item.name}
                 </span>
               </span>
               <span className="shrink-0 text-right">
-                <span className="block font-glaze-display text-[13px] leading-4.5 font-extrabold tabular-nums">
+                <span className="block font-glaze-display text-[14px] leading-4.5 font-extrabold tabular-nums">
                   {item.price}
                 </span>
                 <span
-                  className="block font-glaze-mono text-[11px] leading-4 font-bold tabular-nums"
+                  className="block font-glaze-mono text-[12px] leading-4 font-bold tabular-nums"
                   style={{ color: pctColor(item.changePct, theme) }}
                 >
                   {formatPct(item.changePct)}

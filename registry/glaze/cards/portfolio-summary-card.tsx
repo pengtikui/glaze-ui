@@ -101,7 +101,7 @@ export function PortfolioSummaryCard({
         </span>
 
         <div className="flex min-w-0 items-baseline gap-1">
-          <span className="shrink-0 text-[16px] font-bold" style={{ color: theme.soft }}>
+          <span className="shrink-0 text-[17px] font-bold" style={{ color: theme.soft }}>
             {currency}
           </span>
           <span className="truncate font-glaze-display text-[32px] leading-9 font-extrabold tracking-[-0.03em] tabular-nums">
@@ -111,7 +111,7 @@ export function PortfolioSummaryCard({
 
         <div className="flex min-w-0 items-center gap-2">
           <span
-            className="shrink-0 rounded-full px-2.5 py-0.5 font-glaze-mono text-[11px] font-bold whitespace-nowrap tabular-nums"
+            className="shrink-0 rounded-full px-2.5 py-0.5 font-glaze-mono text-[12px] font-bold whitespace-nowrap tabular-nums"
             style={{ backgroundColor: colors.pillBg, color: colors.ink }}
           >
             {current.pnl}
@@ -123,7 +123,7 @@ export function PortfolioSummaryCard({
             {current.pnlPct}
           </span>
           {current.pnlLabel && (
-            <span className="truncate text-[11px]" style={{ color: theme.soft }}>
+            <span className="truncate text-[12px]" style={{ color: theme.soft }}>
               {current.pnlLabel}
             </span>
           )}
@@ -133,10 +133,10 @@ export function PortfolioSummaryCard({
           <div className="grid grid-cols-2 gap-3">
             {stats.slice(0, 2).map((s) => (
               <div key={s.label} className="min-w-0">
-                <div className="truncate text-[11px]" style={{ color: theme.soft }}>
+                <div className="truncate text-[12px]" style={{ color: theme.soft }}>
                   {s.label}
                 </div>
-                <div className="truncate font-glaze-display text-[13px] font-bold tabular-nums">
+                <div className="truncate font-glaze-display text-[14px] font-bold tabular-nums">
                   {s.value}
                 </div>
               </div>

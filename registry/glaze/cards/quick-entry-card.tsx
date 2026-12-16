@@ -30,9 +30,9 @@ export function QuickEntryCard({
         <ArrowUpRight size={20} weight="bold" className="shrink-0" />
       </span>
       <span className="flex min-w-0 flex-col gap-0.5">
-        <span className="truncate text-[20px] font-bold">{title}</span>
+        <span className="truncate text-[22px] font-bold">{title}</span>
         {subtitle && (
-          <span className="truncate text-[13px]" style={{ color: theme.soft }}>
+          <span className="truncate text-[14px]" style={{ color: theme.soft }}>
             {subtitle}
           </span>
         )}

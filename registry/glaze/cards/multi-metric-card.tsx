@@ -38,15 +38,15 @@ export function MultiMetricCard({
               borderLeft: i === 0 ? 'none' : `1px solid ${theme.divider}`,
             }}
           >
-            <span className="text-[13px]" style={{ color: theme.soft }}>
+            <span className="text-[14px]" style={{ color: theme.soft }}>
               {m.label}
             </span>
             <span className="flex items-baseline gap-0.5">
-              <span className="font-glaze-display text-[36px] sm:text-[40px] leading-10.5 font-extrabold tracking-[-0.03em]">
+              <span className="font-glaze-display text-[32px] leading-[36px] font-extrabold tracking-[-0.02em]">
                 {m.value}
               </span>
               {m.unit && (
-                <span className="text-[16px] font-bold">{m.unit}</span>
+                <span className="text-[17px] font-bold">{m.unit}</span>
               )}
             </span>
           </span>

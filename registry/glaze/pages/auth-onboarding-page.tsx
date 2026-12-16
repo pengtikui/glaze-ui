@@ -6,6 +6,7 @@ import { Button } from '@/components/ui/button'
 import { FeatureIcon } from '@/components/ui/feature-icon'
 import { HueTag } from '@/components/ui/hue-tag'
 import { Input } from '@/components/ui/input'
+import { ItemIcon } from '@/components/ui/item-icon'
 import { Progress } from '@/components/ui/progress'
 import { RadioGroup } from '@/components/ui/radio-group'
 import { Radio } from '@/components/ui/radio'
@@ -38,15 +39,15 @@ export function AuthOnboardingPage() {
 
   return (
     <div className="flex min-h-screen flex-col items-center justify-center bg-glaze-canvas px-4 py-10 text-glaze-n900">
-      <div className="flex w-full max-w-[1040px] flex-col gap-6">
+      <div className="flex w-full max-w-[1040px] flex-col gap-8">
         <header className="flex flex-wrap items-center justify-between gap-4">
-          <div className="flex items-center gap-2.5">
-            <span className="inline-flex h-9 w-9 items-center justify-center rounded-item bg-glaze-sky-900 font-glaze-display text-[16px] font-extrabold text-glaze-on-inverse">
+          <div className="flex items-center gap-3">
+            <ItemIcon hue="sky" size="md" className="font-glaze-display font-extrabold">
               云
-            </span>
-            <div className="font-glaze-display text-[18px] font-extrabold text-glaze-sky-900">
+            </ItemIcon>
+            <h1 className="m-0 font-glaze-display text-[22px] leading-[28px] font-extrabold text-glaze-sky-900">
               云帆科技
-            </div>
+            </h1>
           </div>
 
           <SegmentedControl
@@ -68,13 +69,13 @@ export function AuthOnboardingPage() {
             }}
           />
         ) : (
-          <Tile tone="white" className="gap-6 p-8">
+          <Tile tone="white" className="gap-6 p-6 sm:p-8">
             <div className="flex flex-wrap items-center justify-between gap-4">
               <div>
                 <HueTag hue="periwinkle" size="sm">
                   步骤 {step} / 3
                 </HueTag>
-                <h2 className="m-0 mt-2 font-glaze-display text-[26px] font-extrabold text-glaze-sky-900">
+                <h2 className="m-0 mt-2 font-glaze-display text-[22px] leading-[28px] font-extrabold text-glaze-sky-900">
                   {step === 1
                     ? '创建工作空间'
                     : step === 2
@@ -89,16 +90,16 @@ export function AuthOnboardingPage() {
 
             {step === 1 && (
               <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-                <div className="flex flex-col gap-1.5">
-                  <label className="text-[13px] font-semibold text-glaze-n900">工作空间名称</label>
+                <div className="flex flex-col gap-2">
+                  <label className="text-[14px] leading-[20px] font-medium text-glaze-n700">工作空间名称</label>
                   <Input
                     value={workspaceName}
                     onChange={(e) => setWorkspaceName(e.target.value)}
                     placeholder="团队或产品名称"
                   />
                 </div>
-                <div className="flex flex-col gap-1.5">
-                  <label className="text-[13px] font-semibold text-glaze-n900">数据存放区域</label>
+                <div className="flex flex-col gap-2">
+                  <label className="text-[14px] leading-[20px] font-medium text-glaze-n700">数据存放区域</label>
                   <Select
                     items={REGION_OPTIONS}
                     value={region}
@@ -131,17 +132,17 @@ export function AuthOnboardingPage() {
                       key={tpl.value}
                       className="flex cursor-pointer flex-col gap-2 rounded-inner bg-glaze-n25 p-4 transition-colors hover:bg-glaze-n150"
                     >
-                      <span className="inline-flex items-center gap-2.5 text-[14px] leading-5 font-medium text-glaze-n900 select-none">
+                      <span className="inline-flex items-center gap-2.5 text-[14px] leading-[20px] font-medium text-glaze-n900 select-none">
                         <Radio value={tpl.value} />
                         {tpl.label}
                       </span>
-                      <span className="pl-7 text-[12px] text-glaze-n600">{tpl.desc}</span>
+                      <span className="pl-7 text-[12px] leading-[16px] text-glaze-n600">{tpl.desc}</span>
                     </label>
                   ))}
                 </RadioGroup>
 
-                <div className="flex flex-col gap-1.5">
-                  <label className="text-[13px] font-semibold text-glaze-n900">
+                <div className="flex flex-col gap-2">
+                  <label className="text-[14px] leading-[20px] font-medium text-glaze-n700">
                     成员邮箱
                   </label>
                   <Input
@@ -154,15 +155,15 @@ export function AuthOnboardingPage() {
             )}
 
             {step === 3 && (
-              <div className="flex flex-col items-center gap-4 rounded-inner bg-glaze-mint-100/70 p-8 text-center">
+              <div className="flex flex-col items-center gap-4 rounded-inner bg-glaze-mint-50 p-8 text-center">
                 <FeatureIcon icon={CircleCheck} hue="mint" surface="none" size={44} />
                 <div className="flex items-center gap-2">
-                  <span className="font-glaze-display text-[22px] font-extrabold text-glaze-sky-900">
+                  <span className="font-glaze-display text-[22px] leading-[28px] font-extrabold text-glaze-mint-900">
                     {workspaceName} 已就绪
                   </span>
                   <StatusPill status="normal" size="sm">已创建</StatusPill>
                 </div>
-                <p className="m-0 max-w-md text-[13.5px] text-glaze-mint-700">
+                <p className="m-0 max-w-md text-[15px] leading-[24px] text-glaze-mint-700">
                   已套用「{TEMPLATES.find((t) => t.value === template)?.label}」模板，成员邀请已发出。
                 </p>
                 <div className="flex flex-wrap items-center justify-center gap-2 pt-2">
@@ -179,7 +180,7 @@ export function AuthOnboardingPage() {
                     <span>进入控制台</span>
                   </Button>
                   <Button variant="secondary" onClick={() => setStep(1)}>
-                    <Sparkle size={15} weight="bold" />
+                    <Sparkle size={16} weight="bold" />
                     <span>重新设置</span>
                   </Button>
                 </div>

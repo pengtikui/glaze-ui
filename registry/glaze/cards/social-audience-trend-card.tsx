@@ -79,7 +79,7 @@ export function SocialAudienceTrendCard({
             {current.totalFollowers}
           </span>
           <span
-            className="rounded-full px-2.5 py-0.5 font-glaze-mono text-[11px] font-bold"
+            className="rounded-full px-2.5 py-0.5 font-glaze-mono text-[12px] font-bold"
             style={{
               backgroundColor: theme.dark ? alpha(theme.ink, 16) : SEMANTIC_TOKENS.normal.pillBg,
               color: theme.dark ? theme.ink : SEMANTIC_TOKENS.normal.ink,
@@ -91,13 +91,13 @@ export function SocialAudienceTrendCard({
 
         <div className="flex items-center gap-2">
           <span
-            className="rounded-full px-3 py-1 font-glaze-mono text-[11px] font-semibold"
+            className="rounded-full px-3 py-1 font-glaze-mono text-[12px] font-semibold"
             style={{ backgroundColor: metricBg, color: theme.soft }}
           >
             互动率 <strong style={{ color: theme.ink }}>{current.engagementRate}</strong>
           </span>
           <span
-            className="rounded-full px-3 py-1 font-glaze-mono text-[11px] font-semibold"
+            className="rounded-full px-3 py-1 font-glaze-mono text-[12px] font-semibold"
             style={{ backgroundColor: metricBg, color: theme.soft }}
           >
             日均 <strong style={{ color: theme.ink }}>{current.dailyAvg}</strong>

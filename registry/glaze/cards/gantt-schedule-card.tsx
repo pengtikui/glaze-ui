@@ -15,13 +15,13 @@ export function GanttScheduleCard({
   return (
     <Tile size="f" tone={tone} className="gap-4">
       <div className="flex items-center justify-between gap-4">
-        <span className="font-glaze-display text-[20px] font-extrabold">{title}</span>
+        <span className="font-glaze-display text-[22px] font-extrabold">{title}</span>
       </div>
       <div className="flex flex-col gap-3">
         <div className="hidden items-center gap-4 sm:flex">
-          <div className="w-36 shrink-0 text-[11px] font-semibold text-glaze-n500">任务</div>
+          <div className="w-36 shrink-0 text-[12px] font-semibold text-glaze-n500">任务</div>
           <div
-            className="grid flex-1 text-[11px] font-semibold text-glaze-n500"
+            className="grid flex-1 text-[12px] font-semibold text-glaze-n500"
             style={{ gridTemplateColumns: `repeat(${weeks.length}, minmax(0, 1fr))` }}
           >
             {weeks.map((w) => (
@@ -32,12 +32,12 @@ export function GanttScheduleCard({
         {lanes.map((lane) => (
           <div key={lane.name} className="flex items-center gap-4">
             <div className="w-36 shrink-0">
-              <div className="truncate text-[13px] font-bold text-glaze-n900">{lane.name}</div>
-              <div className="truncate text-[11px] text-glaze-n500">{lane.owner}</div>
+              <div className="truncate text-[14px] font-bold text-glaze-n900">{lane.name}</div>
+              <div className="truncate text-[12px] text-glaze-n500">{lane.owner}</div>
             </div>
             <div className="relative h-8 flex-1 overflow-hidden rounded-full bg-glaze-n25">
               <div
-                className="absolute top-1 bottom-1 flex items-center overflow-hidden rounded-full px-3 text-[11px] font-bold"
+                className="absolute top-1 bottom-1 flex items-center overflow-hidden rounded-full px-3 text-[12px] font-bold"
                 style={{
                   left: `${lane.startPct}%`,
                   width: `${lane.widthPct}%`,

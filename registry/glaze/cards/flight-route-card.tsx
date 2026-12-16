@@ -34,7 +34,7 @@ export function FlightRouteCard({
       </div>
       <div className="flex items-center justify-between gap-4">
         <div className="shrink-0">
-          <div className="font-glaze-display text-[30px] leading-none font-extrabold">
+          <div className="font-glaze-display text-[32px] leading-none font-extrabold">
             {fromCode}
           </div>
           <div className="mt-1 text-[12px] whitespace-nowrap" style={{ color: theme.soft }}>
@@ -47,7 +47,7 @@ export function FlightRouteCard({
           <div className="h-px flex-1 border-t border-dashed" style={{ borderColor: theme.divider }} />
         </div>
         <div className="shrink-0 text-right">
-          <div className="font-glaze-display text-[30px] leading-none font-extrabold">
+          <div className="font-glaze-display text-[32px] leading-none font-extrabold">
             {toCode}
           </div>
           <div className="mt-1 text-[12px] whitespace-nowrap" style={{ color: theme.soft }}>

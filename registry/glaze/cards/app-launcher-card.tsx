@@ -30,7 +30,7 @@ export function AppLauncherCard({
     <Tile size="w" tone={tone}>
       <div className="flex items-baseline justify-between gap-2">
         <span className="truncate text-[17px] font-bold">{title}</span>
-        <span className="shrink-0 text-[13px] whitespace-nowrap" style={{ color: theme.soft }}>
+        <span className="shrink-0 text-[14px] whitespace-nowrap" style={{ color: theme.soft }}>
           {summary}
         </span>
       </div>
@@ -44,7 +44,7 @@ export function AppLauncherCard({
           >
             <FeatureIcon icon={app.icon} hue={app.hue} surface="tinted" count={app.count} />
             <span
-              className="max-w-full truncate text-[11px] font-medium whitespace-nowrap"
+              className="max-w-full truncate text-[12px] font-medium whitespace-nowrap"
               style={{ color: theme.soft }}
             >
               {app.name}

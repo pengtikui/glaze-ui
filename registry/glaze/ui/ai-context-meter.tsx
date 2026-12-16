@@ -324,10 +324,10 @@ export function AiModelSelectorTrigger({
           className="inline-flex h-4 w-4 items-center justify-center rounded-full"
           style={{ backgroundColor: palette[100], color: palette[700] }}
         >
-          <Sparkle size={10} weight="fill" />
+          <Sparkle size={14} weight="fill" />
         </span>
         <span className="max-w-[140px] truncate">{children}</span>
-        <CaretDown size={12} weight="bold" className="text-glaze-n500" />
+        <CaretDown size={14} weight="bold" className="text-glaze-n500" />
       </BasePopover.Trigger>
     </PopupTriggerScope>
   )
@@ -367,7 +367,7 @@ export function AiModelSelectorLabel({ className, ...props }: React.ComponentPro
     <div
       data-slot="ai-model-selector-label"
       className={cn(
-        'px-2.5 pt-1 pb-0.5 text-[11px] font-bold tracking-[0.04em] text-glaze-n500 uppercase',
+        'px-2.5 pt-1 pb-0.5 text-[12px] font-bold tracking-[0.04em] text-glaze-n500 uppercase',
         className,
       )}
       {...props}
@@ -419,22 +419,22 @@ export function AiModelSelectorItem({
         </span>
         <div className="min-w-0">
           <div className="flex items-center gap-1.5">
-            <span className="truncate text-[13px] font-bold text-glaze-n900">{model.name}</span>
+            <span className="truncate text-[14px] font-bold text-glaze-n900">{model.name}</span>
             {model.tag && (
               <span
-                className="rounded-full px-1.5 py-0.5 text-[10px] font-bold"
+                className="rounded-full px-1.5 py-0.5 text-[12px] font-bold"
                 style={{ backgroundColor: palette[100], color: palette[700] }}
               >
                 {model.tag}
               </span>
             )}
           </div>
-          <div className="mt-0.5 flex items-center gap-1.5 text-[11px] text-glaze-n600">
+          <div className="mt-0.5 flex items-center gap-1.5 text-[12px] text-glaze-n600">
             <span>{model.provider}</span>
             {model.contextWindow && <span>· {model.contextWindow}</span>}
           </div>
           {model.description && (
-            <div className="mt-0.5 line-clamp-1 text-[11px] text-glaze-n500">
+            <div className="mt-0.5 line-clamp-1 text-[12px] text-glaze-n500">
               {model.description}
             </div>
           )}

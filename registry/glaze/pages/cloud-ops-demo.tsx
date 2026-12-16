@@ -30,15 +30,15 @@ export function CloudOpsDemoPage() {
     <div className="flex flex-col gap-8">
       <header className="flex flex-wrap items-end justify-between gap-4">
         <div className="flex flex-col gap-1.5">
-          <h1 className="m-0 font-glaze-display text-[36px] sm:text-[40px] leading-11 font-extrabold tracking-[-0.02em] text-glaze-sky-900">
+          <h1 className="m-0 font-glaze-display text-[32px] leading-[36px] font-extrabold tracking-[-0.02em] text-glaze-sky-900 sm:text-[38px] sm:leading-[46px]">
             生产集群监控
           </h1>
-          <p className="m-0 text-[15px] text-glaze-n700">
+          <p className="m-0 text-[15px] leading-[24px] text-glaze-n700">
             华东 / 华北 / 新加坡 · 142 个 Pod 运行正常 · P99 延迟 18ms
           </p>
         </div>
 
-        <div className="flex items-center gap-2.5">
+        <div className="flex items-center gap-3">
           <StatusPill status="normal">SLA 99.98%</StatusPill>
           <Button
             variant="primary"
@@ -65,7 +65,7 @@ export function CloudOpsDemoPage() {
         />
 
         <GaugeCard
-          tone="white"
+          tone="aqua"
           label="边缘网关吞吐"
           subLabel="4.8 / 10 Gbps"
           percent={48}
@@ -80,7 +80,7 @@ export function CloudOpsDemoPage() {
           resetNote="距下月重置还有 3 天"
         />
         <CodeDeployCard
-          tone="white"
+          tone="mint"
           repo="core-gateway-rs"
           branch="main"
           commit="9c41f0b"
@@ -189,7 +189,7 @@ export function CloudOpsDemoPage() {
         />
 
         <TargetLineCard
-          tone="white"
+          tone="sky"
           title="网关 P99 延迟"
           currentValue="18 ms"
           targetValue={25}

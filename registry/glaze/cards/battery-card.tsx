@@ -27,7 +27,7 @@ export function BatteryCard({
           <BatteryCharging size={18} weight="fill" style={{ color: theme.accent }} />
         )}
       </div>
-      <div className="font-glaze-display text-[44px] leading-none font-extrabold tracking-[-0.03em]">
+      <div className="font-glaze-display text-[48px] leading-none font-extrabold tracking-[-0.03em]">
         {percent}%
       </div>
       <div className="flex flex-col gap-1.5">

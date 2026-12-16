@@ -32,11 +32,11 @@ export function BarListCard({
         {label}
       </span>
       <span className="flex flex-col gap-0.5">
-        <span className="font-glaze-display text-[56px] leading-14.5 font-extrabold tracking-[-0.03em]">
+        <span className="font-glaze-display text-[48px] leading-[50px] font-extrabold tracking-[-0.03em]">
           {bigValue}
-          {bigUnit && <span className="text-[26px]">{bigUnit}</span>}
+          {bigUnit && <span className="text-[32px]">{bigUnit}</span>}
         </span>
-        <span className="text-[13px]" style={{ color: theme.soft }}>
+        <span className="text-[14px]" style={{ color: theme.soft }}>
           {subtitle}
         </span>
       </span>

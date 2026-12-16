@@ -249,7 +249,7 @@ export function ComboboxClear({
       className={cn(ICON_BUTTON, 'hover:bg-glaze-n100', className)}
       {...props}
     >
-      {children ?? <X size={13} weight="bold" />}
+      {children ?? <X size={14} weight="bold" />}
     </BaseCombobox.Clear>
   )
 }
@@ -316,7 +316,7 @@ export function ComboboxEmpty({
   return (
     <BaseCombobox.Empty
       data-slot="combobox-empty"
-      className={cn('px-3 py-5 text-center text-[13px] text-glaze-n500 empty:hidden', className)}
+      className={cn('px-3 py-5 text-center text-[14px] text-glaze-n500 empty:hidden', className)}
       {...props}
     />
   )
@@ -366,7 +366,7 @@ export function ComboboxLabel({
     <BaseCombobox.GroupLabel
       data-slot="combobox-label"
       className={cn(
-        'px-3 py-1.5 text-[11px] font-bold tracking-wide text-glaze-n500 uppercase',
+        'px-3 py-1.5 text-[12px] font-bold tracking-wide text-glaze-n500 uppercase',
         className,
       )}
       {...props}
@@ -440,9 +440,9 @@ export function ComboboxChip({
         <BaseCombobox.ChipRemove
           data-slot="combobox-chip-remove"
           aria-label="移除"
-          className="inline-flex h-4 w-4 cursor-pointer items-center justify-center rounded-full hover:bg-glaze-periwinkle-300/60"
+          className="inline-flex h-5 w-5 cursor-pointer items-center justify-center rounded-full hover:bg-glaze-periwinkle-300/60"
         >
-          <X size={10} weight="bold" />
+          <X size={14} weight="bold" />
         </BaseCombobox.ChipRemove>
       )}
     </BaseCombobox.Chip>

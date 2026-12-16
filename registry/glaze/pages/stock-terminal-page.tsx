@@ -133,10 +133,10 @@ export function StockTerminalPage() {
 
   return (
     <div className="min-h-screen bg-glaze-canvas text-glaze-n900">
-      <div className="mx-auto flex max-w-[1380px] flex-col gap-6 px-4 py-8 sm:px-6">
+      <div className="mx-auto flex max-w-312 flex-col gap-8 px-4 py-8 sm:px-6 sm:py-10">
         <header className="flex flex-wrap items-end justify-between gap-4">
-          <h1 className="m-0 font-glaze-display text-[32px] leading-10 font-extrabold tracking-[-0.02em] text-glaze-sky-900">
-            Glaze 证券
+          <h1 className="m-0 font-glaze-display text-[32px] leading-[36px] font-extrabold tracking-[-0.02em] text-glaze-sky-900 sm:text-[38px] sm:leading-[46px]">
+            云帆证券
           </h1>
 
           <div className="flex flex-wrap items-center gap-3">
@@ -149,7 +149,7 @@ export function StockTerminalPage() {
             >
               <InputGroup surface="white" size="sm">
                 <InputGroupAddon>
-                  <MagnifyingGlass size={15} weight="bold" />
+                  <MagnifyingGlass size={16} weight="bold" />
                 </InputGroupAddon>
                 <InputGroupInput
                   value={query}
@@ -176,30 +176,30 @@ export function StockTerminalPage() {
           <div className="flex min-w-0 flex-1 flex-col *:flex-1">
             <TickerTapeCard items={TICKER} label="实时行情" onSelect={openSymbol} />
           </div>
-          <Tile tone="ink" className="p-5 min-h-0 shrink-0 flex-row flex-wrap items-center justify-start gap-x-5 gap-y-3 py-3.5">
-            <div className="flex items-center gap-2.5">
+          <Tile tone="ink" className="min-h-0 shrink-0 flex-row flex-wrap items-center justify-start gap-x-5 gap-y-3 px-6 py-4">
+            <div className="flex items-center gap-3">
               <Avatar hue="periwinkle" size="sm"><AvatarFallback>林</AvatarFallback></Avatar>
               <div className="flex flex-col">
-                <span className="text-[13px] font-bold">林清野</span>
-                <span className="text-[11px]" style={{ color: ACCOUNT_THEME.soft }}>
+                <span className="text-[14px] leading-[20px] font-bold">林清野</span>
+                <span className="text-[12px] leading-[16px]" style={{ color: ACCOUNT_THEME.soft }}>
                   普通账户 · 8826
                 </span>
               </div>
             </div>
             {ACCOUNT_STATS.map((stat) => (
               <div key={stat.label} className="flex flex-col">
-                <span className="text-[11px]" style={{ color: ACCOUNT_THEME.soft }}>
+                <span className="text-[12px] leading-[16px]" style={{ color: ACCOUNT_THEME.soft }}>
                   {stat.label}
                 </span>
-                <span className="font-glaze-mono text-[13px] font-bold tabular-nums">{stat.value}</span>
+                <span className="font-glaze-mono text-[14px] leading-[20px] font-bold tabular-nums">{stat.value}</span>
               </div>
             ))}
             <div className="flex flex-col">
-              <span className="text-[11px]" style={{ color: ACCOUNT_THEME.soft }}>
+              <span className="text-[12px] leading-[16px]" style={{ color: ACCOUNT_THEME.soft }}>
                 今日盈亏
               </span>
               <span
-                className="font-glaze-mono text-[13px] font-bold tabular-nums"
+                className="font-glaze-mono text-[14px] leading-[20px] font-bold tabular-nums"
                 style={{ color: TREND_HUES.up[500] }}
               >
                 +¥12,480.36
@@ -216,7 +216,7 @@ export function StockTerminalPage() {
         {view === 'screener' && (
           <div className="flex flex-col gap-4">
             <div className="flex flex-wrap items-end justify-between gap-3">
-              <span className="font-glaze-display text-[18px] font-extrabold text-glaze-sky-900">选股</span>
+              <h2 className="m-0 font-glaze-display text-[22px] leading-[28px] font-extrabold text-glaze-sky-900">选股</h2>
               <div className="flex flex-wrap items-center gap-2">
                 <HueTag hue="periwinkle" size="sm">
                   沪深 A 股
@@ -233,7 +233,7 @@ export function StockTerminalPage() {
           </div>
         )}
 
-        <p className="m-0 text-center text-[12px] text-glaze-n500">
+        <p className="m-0 text-center text-[12px] leading-[16px] text-glaze-n500">
           模拟行情，不构成投资建议
         </p>
       </div>

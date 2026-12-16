@@ -191,7 +191,7 @@ export function CandlestickChartCard({
     <Tile size="l" tone={tone} className="justify-start gap-3">
       <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-2">
         <div className="flex min-w-0 items-baseline gap-2">
-          <span className="truncate font-glaze-display text-[19px] font-extrabold">{name}</span>
+          <span className="truncate font-glaze-display text-[22px] font-extrabold">{name}</span>
           <span
             className="shrink-0 font-glaze-mono text-[12px] font-semibold"
             style={{ color: theme.soft }}
@@ -217,13 +217,13 @@ export function CandlestickChartCard({
             <div className="min-w-0">
               <div className="flex items-baseline gap-2">
                 <span
-                  className="font-glaze-display text-[30px] leading-9 font-extrabold tracking-[-0.03em] tabular-nums"
+                  className="font-glaze-display text-[32px] leading-9 font-extrabold tracking-[-0.03em] tabular-nums"
                   style={{ color: changeInk }}
                 >
                   {fmt(active.c)}
                 </span>
                 <span
-                  className="shrink-0 rounded-full px-2 py-0.5 text-[11px] font-semibold whitespace-nowrap tabular-nums"
+                  className="shrink-0 rounded-full px-2 py-0.5 text-[12px] font-semibold whitespace-nowrap tabular-nums"
                   style={{
                     backgroundColor: theme.dark ? alpha(theme.ink, 14) : token.pillBg,
                     color: theme.dark ? changeInk : token.ink,
@@ -234,7 +234,7 @@ export function CandlestickChartCard({
                 </span>
               </div>
               <div
-                className="mt-0.5 flex items-center gap-1.5 text-[11px] whitespace-nowrap"
+                className="mt-0.5 flex items-center gap-1.5 text-[12px] whitespace-nowrap"
                 style={{ color: theme.soft }}
               >
                 <span>{active.t} 收</span>
@@ -253,7 +253,7 @@ export function CandlestickChartCard({
             <dl className="m-0 flex gap-x-4 text-right">
               {stats.map((s) => (
                 <div key={s.label} className="min-w-0">
-                  <dt className="text-[11px] leading-4" style={{ color: theme.soft }}>
+                  <dt className="text-[12px] leading-4" style={{ color: theme.soft }}>
                     {s.label}
                   </dt>
                   <dd
@@ -377,7 +377,7 @@ export function CandlestickChartCard({
               {hovered !== null && hovered < count && (
                 <span
                   aria-hidden="true"
-                  className="pointer-events-none absolute top-0 rounded-full px-2 py-0.5 text-[10px] font-semibold whitespace-nowrap tabular-nums"
+                  className="pointer-events-none absolute top-0 rounded-full px-2 py-0.5 text-[12px] font-semibold whitespace-nowrap tabular-nums"
                   style={{
                     left: `${hoverLeft}%`,
                     transform: hoverShift,
@@ -394,14 +394,14 @@ export function CandlestickChartCard({
               {plot.grid.map((g) => (
                 <span
                   key={g.y}
-                  className="absolute right-0 -translate-y-1/2 font-glaze-mono text-[10px] leading-3 whitespace-nowrap tabular-nums"
+                  className="absolute right-0 -translate-y-1/2 font-glaze-mono text-[12px] leading-4 whitespace-nowrap tabular-nums"
                   style={{ top: `${g.y}%`, color: theme.soft }}
                 >
                   {fmt(g.price)}
                 </span>
               ))}
               <span
-                className="absolute right-0 bottom-0 text-[10px] leading-3 whitespace-nowrap"
+                className="absolute right-0 bottom-0 text-[12px] leading-4 whitespace-nowrap"
                 style={{ color: theme.soft }}
               >
                 成交量
@@ -411,7 +411,7 @@ export function CandlestickChartCard({
 
           <div
             aria-hidden="true"
-            className="flex justify-between gap-2 pr-13 text-[11px] leading-4 whitespace-nowrap tabular-nums"
+            className="flex justify-between gap-2 pr-13 text-[12px] leading-4 whitespace-nowrap tabular-nums"
             style={{ color: theme.soft }}
           >
             {axisLabels.map((label, i) => (
@@ -421,7 +421,7 @@ export function CandlestickChartCard({
         </>
       ) : (
         <div
-          className="flex flex-1 items-center justify-center text-[13px]"
+          className="flex flex-1 items-center justify-center text-[14px]"
           style={{ color: theme.soft }}
         >
           暂无行情数据

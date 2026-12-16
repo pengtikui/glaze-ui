@@ -75,10 +75,10 @@ export function StockQuoteCard({
       <div className="flex items-start justify-between gap-2">
         <div className="min-w-0">
           <div className="flex items-center gap-1.5">
-            <span className="truncate font-glaze-mono text-[13px] font-bold">{symbol}</span>
+            <span className="truncate font-glaze-mono text-[14px] font-bold">{symbol}</span>
             {marketStatus && (
               <span
-                className="shrink-0 rounded-full px-2 py-0.5 text-[10px] leading-3.5 font-bold whitespace-nowrap"
+                className="shrink-0 rounded-full px-2 py-0.5 text-[12px] leading-4.5 font-bold whitespace-nowrap"
                 style={{ backgroundColor: theme.track, color: theme.soft }}
               >
                 {marketStatus}
@@ -90,7 +90,7 @@ export function StockQuoteCard({
           </div>
         </div>
         <span
-          className="shrink-0 rounded-full px-2.5 py-0.5 font-glaze-mono text-[11px] font-bold whitespace-nowrap tabular-nums"
+          className="shrink-0 rounded-full px-2.5 py-0.5 font-glaze-mono text-[12px] font-bold whitespace-nowrap tabular-nums"
           style={{ backgroundColor: colors.pillBg, color: colors.ink }}
         >
           {changePct}
@@ -98,7 +98,7 @@ export function StockQuoteCard({
       </div>
 
       <div className="flex min-w-0 items-baseline gap-2">
-        <span className="truncate font-glaze-display text-[34px] leading-10 font-extrabold tracking-[-0.03em] tabular-nums">
+        <span className="truncate font-glaze-display text-[32px] leading-10 font-extrabold tracking-[-0.03em] tabular-nums">
           {price}
         </span>
         <span

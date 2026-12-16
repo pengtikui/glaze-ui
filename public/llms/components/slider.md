@@ -130,7 +130,7 @@ export function SliderLabel({
   return (
     <BaseSlider.Label
       data-slot="slider-label"
-      className={cn('text-[13px] font-semibold text-glaze-n900', className)}
+      className={cn('text-[14px] font-semibold text-glaze-n900', className)}
       {...props}
     />
   )
@@ -145,7 +145,7 @@ export function SliderValue({
     <BaseSlider.Value
       data-slot="slider-value"
       className={cn(
-        'font-glaze-display text-[13px] font-bold text-glaze-n900 tabular-nums',
+        'font-glaze-display text-[14px] font-bold text-glaze-n900 tabular-nums',
         className,
       )}
       {...props}

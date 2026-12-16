@@ -52,7 +52,7 @@ export function SocialMilestoneFeedCard({
           <span className="truncate font-glaze-display text-[17px] font-extrabold">{title}</span>
         </div>
         {summary && (
-          <span className="shrink-0 text-[11.5px] font-semibold" style={{ color: theme.soft }}>
+          <span className="shrink-0 text-[12px] font-semibold" style={{ color: theme.soft }}>
             {summary}
           </span>
         )}
@@ -80,17 +80,17 @@ export function SocialMilestoneFeedCard({
               <div className="flex min-w-0 items-center gap-2.5">
                 <SocialPlatformBadge platform={item.platform} size="xs" />
                 <div className="min-w-0">
-                  <div className="truncate text-[13px] font-bold" style={{ color: theme.ink }}>
+                  <div className="truncate text-[14px] font-bold" style={{ color: theme.ink }}>
                     {item.title}
                   </div>
-                  <div className="truncate font-glaze-mono text-[10.5px]" style={{ color: theme.soft }}>
+                  <div className="truncate font-glaze-mono text-[12px]" style={{ color: theme.soft }}>
                     {preset.label} · {item.date}
                   </div>
                 </div>
               </div>
 
               <span
-                className="shrink-0 rounded-full px-2.5 py-0.5 font-glaze-mono text-[11px] font-bold whitespace-nowrap"
+                className="shrink-0 rounded-full px-2.5 py-0.5 font-glaze-mono text-[12px] font-bold whitespace-nowrap"
                 style={{
                   backgroundColor: theme.dark ? alpha(theme.ink, 16) : palette[100],
                   color: theme.dark ? theme.ink : palette[700],

@@ -94,7 +94,7 @@ export function SegmentedControlItem({
       className={cn(
         'relative z-10 inline-flex cursor-pointer items-center justify-center gap-1.5 rounded-full font-semibold whitespace-nowrap select-none outline-none',
         'transition-colors duration-200 ease-[cubic-bezier(0.22,1,0.36,1)]',
-        size === 'sm' ? 'h-7 px-3 text-[12px]' : 'h-8 px-4 text-[13px]',
+        size === 'sm' ? 'h-7 px-3 text-[12px]' : 'h-8 px-4 text-[14px]',
         dark
           ? 'text-glaze-n0/75 hover:text-glaze-n0 data-active:text-glaze-n900'
           : 'text-glaze-n700 hover:text-glaze-n900 data-active:text-glaze-n900',
@@ -111,7 +111,7 @@ export function SegmentedControlBadge({ className, ...props }: React.ComponentPr
     <span
       data-slot="segmented-control-badge"
       className={cn(
-        'rounded-full bg-glaze-n50 px-1.5 py-0.5 text-[10px] font-bold text-glaze-n700',
+        'rounded-full bg-glaze-n50 px-1.5 py-0.5 text-[12px] font-bold text-glaze-n700',
         className,
       )}
       {...props}

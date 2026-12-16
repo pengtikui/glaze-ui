@@ -27,10 +27,10 @@ export function CountdownCard({
         {label}
       </span>
       <span className="flex items-baseline gap-1.5">
-        <span className="font-glaze-display text-[52px] leading-13.5 font-extrabold tracking-[-0.03em]">
+        <span className="font-glaze-display text-[48px] leading-[50px] font-extrabold tracking-[-0.03em]">
           {remaining}
         </span>
-        <span className="text-[18px] font-bold">{unit}</span>
+        <span className="text-[17px] font-bold">{unit}</span>
       </span>
       <span className="flex flex-col gap-2">
         <span
@@ -41,14 +41,14 @@ export function CountdownCard({
           {Array.from({ length: totalSteps }, (_, i) => (
             <span
               key={i}
-              className="h-2 rounded-sm"
+              className="h-2 rounded-full"
               style={{
                 backgroundColor: i < elapsedSteps ? theme.accent : theme.track,
               }}
             />
           ))}
         </span>
-        <span className="text-[13px]" style={{ color: theme.soft }}>
+        <span className="text-[14px]" style={{ color: theme.soft }}>
           {deadlineText}
         </span>
       </span>

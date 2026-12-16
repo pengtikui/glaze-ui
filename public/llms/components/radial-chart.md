@@ -207,14 +207,14 @@ export function RadialChart({
           <ChartCenter>
             {centerValue !== undefined && (
               <span
-                className="font-glaze-display text-[24px] leading-7 font-extrabold"
+                className="font-glaze-display text-[22px] leading-7 font-extrabold"
                 style={{ color: theme.tile.ink }}
               >
                 {centerValue}
               </span>
             )}
             {centerLabel !== undefined && (
-              <span className="mt-0.5 text-[11px] font-medium" style={{ color: theme.axisColor }}>
+              <span className="mt-0.5 text-[12px] font-medium" style={{ color: theme.axisColor }}>
                 {centerLabel}
               </span>
             )}
@@ -395,13 +395,13 @@ export function GaugeChart({
         >
           <span>{valueText ?? (unit ? clamped : `${Math.round((clamped / max) * 100)}%`)}</span>
           {unit && (
-            <span className="text-[11px] font-semibold" style={{ color: theme.axisColor }}>
+            <span className="text-[12px] font-semibold" style={{ color: theme.axisColor }}>
               {unit}
             </span>
           )}
         </span>
         {subLabel && (
-          <span className="mt-0.5 text-[11px] font-medium" style={{ color: theme.axisColor }}>
+          <span className="mt-0.5 text-[12px] font-medium" style={{ color: theme.axisColor }}>
             {subLabel}
           </span>
         )}

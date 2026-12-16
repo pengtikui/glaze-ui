@@ -72,9 +72,9 @@ const SOLID_CLASSES: Record<Hue, string> = {
 }
 
 const SIZE_CLASSES = {
-  xs: 'px-2 py-0.5 text-[10px]',
-  sm: 'px-2.5 py-0.5 text-[11px]',
-  md: 'px-3 py-1 text-[12px]',
+  xs: 'px-2 py-0.5 text-[12px] leading-4',
+  sm: 'px-2.5 py-0.5 text-[12px] leading-4',
+  md: 'px-3 py-1 text-[14px] leading-5',
 }
 
 export function HueTag({

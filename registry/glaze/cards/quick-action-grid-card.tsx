@@ -16,7 +16,7 @@ export function QuickActionGridCard({
   const theme = TILE_THEMES[tone]
   return (
     <Tile size="s" tone={tone} className="p-5 justify-between gap-2">
-      <span className="truncate text-[13px] font-medium" style={{ color: theme.soft }}>
+      <span className="truncate text-[14px] font-medium" style={{ color: theme.soft }}>
         {label}
       </span>
       <div className="grid flex-1 grid-cols-2 grid-rows-2 gap-1.5">
@@ -25,7 +25,7 @@ export function QuickActionGridCard({
             key={a.id}
             type="button"
             onClick={a.onClick}
-            className={`flex min-w-0 cursor-pointer flex-col items-center justify-center gap-1 rounded-control px-2 py-1.5 text-[11px] font-semibold outline-none hover:brightness-95 ${PRESS_CLASS}`}
+            className={`flex min-w-0 cursor-pointer flex-col items-center justify-center gap-1 rounded-control px-2 py-1.5 text-[12px] font-semibold outline-none hover:brightness-95 ${PRESS_CLASS}`}
             style={{
               backgroundColor: theme.dark
                 ? alpha(theme.ink, 12)
@@ -33,7 +33,7 @@ export function QuickActionGridCard({
               color: theme.dark ? theme.ink : HUE_PALETTES[a.hue][700],
             }}
           >
-            <ItemIcon hue={a.hue} size="sm" className="h-6 w-6 text-[13px] rounded-icon">
+            <ItemIcon hue={a.hue} size="sm" className="h-6 w-6 text-[14px] rounded-icon">
               {a.icon}
             </ItemIcon>
             <span className="w-full truncate text-center">{a.label}</span>

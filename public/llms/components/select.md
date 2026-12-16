@@ -126,7 +126,7 @@ export function SelectTrigger({
         'inline-flex w-full cursor-pointer items-center justify-between gap-2 px-4 text-glaze-n900',
         PILL_CONTROL,
         surface === 'white' ? CONTROL_WHITE : CONTROL_SOFT,
-        size === 'sm' ? 'h-9 text-[13px]' : 'h-11 text-[14px]',
+        size === 'sm' ? 'h-9 text-[14px]' : 'h-11 text-[14px]',
         'data-disabled:cursor-not-allowed data-disabled:opacity-45',
         'data-invalid:ring-2 data-invalid:ring-inset data-invalid:ring-glaze-coral-500',
         className,
@@ -255,7 +255,7 @@ export function SelectLabel({
     <BaseSelect.GroupLabel
       data-slot="select-label"
       className={cn(
-        'px-3 py-1.5 text-[11px] font-bold tracking-wide text-glaze-n500 uppercase',
+        'px-3 py-1.5 text-[12px] font-bold tracking-wide text-glaze-n500 uppercase',
         className,
       )}
       {...props}

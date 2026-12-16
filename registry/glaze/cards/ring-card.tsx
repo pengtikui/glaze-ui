@@ -31,13 +31,13 @@ export function RingCard({
           {label}
         </span>
         <span className="flex min-w-0 flex-col gap-0.5">
-          <span className="font-glaze-display text-[30px] leading-9 font-extrabold whitespace-nowrap">
+          <span className="font-glaze-display text-[32px] leading-9 font-extrabold whitespace-nowrap">
             {numerator}
             <span className="text-[17px]" style={{ opacity: 0.55 }}>
               /{denominator}
             </span>
           </span>
-          <span className="truncate text-[13px]" style={{ color: theme.soft }}>
+          <span className="truncate text-[14px]" style={{ color: theme.soft }}>
             {description}
           </span>
         </span>

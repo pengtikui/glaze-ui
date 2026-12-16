@@ -21,10 +21,10 @@ export function PriceTickerCard({
             className="flex items-center justify-between gap-2 border-b border-glaze-n150 pb-2.5 last:border-b-0 last:pb-0"
           >
             <div>
-              <div className="font-glaze-mono text-[13px] font-bold text-glaze-n900">
+              <div className="font-glaze-mono text-[14px] font-bold text-glaze-n900">
                 {t.symbol}
               </div>
-              <div className="text-[11px] text-glaze-n500">{t.name}</div>
+              <div className="text-[12px] text-glaze-n500">{t.name}</div>
             </div>
             <div className="text-right">
               <div className="font-glaze-display text-[14px] font-extrabold">{t.price}</div>

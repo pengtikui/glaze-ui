@@ -96,7 +96,7 @@ export function SocialBioBannerCard({
 
           <div className="min-w-0">
             <div className="flex items-center gap-1.5">
-              <span className="truncate font-glaze-display text-[20px] leading-tight font-extrabold">
+              <span className="truncate font-glaze-display text-[22px] leading-tight font-extrabold">
                 {name}
               </span>
               {verified && (
@@ -125,7 +125,7 @@ export function SocialBioBannerCard({
               color: following ? theme.ink : theme.onInk,
             }}
           >
-            {following ? <Check size={13} weight="bold" /> : <Plus size={13} weight="bold" />}
+            {following ? <Check size={14} weight="bold" /> : <Plus size={14} weight="bold" />}
             <span>{following ? '已关注' : '关注'}</span>
           </button>
 
@@ -136,30 +136,30 @@ export function SocialBioBannerCard({
             className={`inline-flex h-8 cursor-pointer items-center gap-1 rounded-full px-3 text-[12px] font-semibold whitespace-nowrap glaze-focus ${PRESS_CLASS}`}
             style={{ backgroundColor: chipBg, color: theme.ink }}
           >
-            {copied ? <Check size={13} weight="bold" /> : <LinkSimple size={13} weight="bold" />}
+            {copied ? <Check size={14} weight="bold" /> : <LinkSimple size={14} weight="bold" />}
             <span>{copied ? '已复制' : '分享'}</span>
           </button>
         </div>
       </div>
 
-      <p className="m-0 line-clamp-2 text-[13.5px] leading-relaxed" style={{ color: theme.ink }}>
+      <p className="m-0 line-clamp-2 text-[14px] leading-relaxed" style={{ color: theme.ink }}>
         {bio}
       </p>
 
       <div className="flex flex-wrap items-center gap-1.5">
         {location && (
           <span
-            className="inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 text-[11.5px] font-medium"
+            className="inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 text-[12px] font-medium"
             style={{ backgroundColor: chipBg, color: theme.soft }}
           >
-            <MapPin size={12} weight="fill" />
+            <MapPin size={14} weight="fill" />
             <span>{location}</span>
           </span>
         )}
         {tags.slice(0, 3).map((tag) => (
           <span
             key={tag}
-            className="inline-flex items-center rounded-full px-2.5 py-0.5 text-[11.5px] font-semibold"
+            className="inline-flex items-center rounded-full px-2.5 py-0.5 text-[12px] font-semibold"
             style={{ backgroundColor: chipBg, color: theme.ink }}
           >
             {tag}

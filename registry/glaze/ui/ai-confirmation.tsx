@@ -127,7 +127,7 @@ export function AiConfirmationTitle({ className, children, ...props }: React.Com
     >
       <span className="font-glaze-display text-[14px] font-extrabold">{children}</span>
       <span
-        className="rounded-full px-2 py-0.5 text-[10.5px] font-bold"
+        className="rounded-full px-2 py-0.5 text-[12px] font-bold"
         style={{ backgroundColor: palette[100], color: palette[700] }}
       >
         {RISK_LABEL[risk]}
@@ -145,7 +145,7 @@ export function AiConfirmationDescription({
   return (
     <p
       data-slot="ai-confirmation-description"
-      className={cn('m-0 mt-0.5 text-[12.5px] leading-relaxed', className)}
+      className={cn('m-0 mt-0.5 text-[12px] leading-relaxed', className)}
       style={{ color: HUE_PALETTES[hue][700], ...style }}
       {...props}
     />
@@ -194,7 +194,7 @@ export function AiConfirmationApprove({ children = '批准', ...props }: ButtonP
       variant={risk === 'high' ? 'dark-on-coral' : 'primary'}
       {...props}
     >
-      <Check size={13} weight="bold" />
+      <Check size={14} weight="bold" />
       <span>{children}</span>
     </Button>
   )
@@ -203,7 +203,7 @@ export function AiConfirmationApprove({ children = '批准', ...props }: ButtonP
 export function AiConfirmationReject({ children = '拒绝', ...props }: ButtonProps) {
   return (
     <Button data-slot="ai-confirmation-reject" size="sm" variant="secondary" {...props}>
-      <X size={13} weight="bold" />
+      <X size={14} weight="bold" />
       <span>{children}</span>
     </Button>
   )

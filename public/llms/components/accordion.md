@@ -123,7 +123,7 @@ export function AccordionContent({
   return (
     <BaseAccordion.Panel
       data-slot="accordion-content"
-      className="h-(--accordion-panel-height) overflow-hidden text-[13px] leading-relaxed text-glaze-n700 transition-[height,opacity] duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] data-ending-style:h-0 data-ending-style:opacity-0 data-starting-style:h-0 data-starting-style:opacity-0"
+      className="h-(--accordion-panel-height) overflow-hidden text-[14px] leading-relaxed text-glaze-n700 transition-[height,opacity] duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] data-ending-style:h-0 data-ending-style:opacity-0 data-starting-style:h-0 data-starting-style:opacity-0"
       {...props}
     >
       <div className={cn('px-4 pb-4', className)}>{children}</div>

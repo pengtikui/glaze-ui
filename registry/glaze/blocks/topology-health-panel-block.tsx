@@ -84,8 +84,8 @@ export function TopologyHealthPanelBlock() {
           ]}
         />
         <Tile tone="sky-dark" className="justify-between gap-3">
-          <span className="text-[13px] font-semibold text-glaze-n0/75">故障演练</span>
-          <div className="font-glaze-display text-[20px] font-extrabold text-glaze-n0">
+          <span className="text-[14px] leading-[20px] font-medium text-(--tile-soft)">故障演练</span>
+          <div className="font-glaze-display text-[22px] leading-[28px] font-extrabold text-(--tile-ink)">
             {faultInjected ? 'Redis 延迟中' : '未开始'}
           </div>
           <Button

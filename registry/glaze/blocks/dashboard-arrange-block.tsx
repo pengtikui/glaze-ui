@@ -69,7 +69,7 @@ function WidgetBody({ widget }: { widget: DashboardWidget }) {
 
   return (
     <>
-      <span className="truncate pr-16 text-[13px] font-medium" style={{ color: theme.soft }}>
+      <span className="truncate pr-16 text-[14px] leading-[20px] font-medium" style={{ color: theme.soft }}>
         {widget.title}
       </span>
       <div className="flex items-baseline gap-2">
@@ -214,7 +214,7 @@ export function DashboardArrangeBlock({
   return (
     <div className={cn('flex flex-col gap-4', className)}>
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <span className="font-glaze-display text-[18px] font-extrabold text-glaze-sky-900">{title}</span>
+        <span className="font-glaze-display text-[22px] leading-[28px] font-extrabold text-glaze-sky-900">{title}</span>
         <Button size="sm" variant={editing ? 'primary' : 'secondary'} onClick={toggleEditing}>
           <PencilSimple size={14} weight="bold" />
           <span>{editing ? '完成' : '编辑布局'}</span>
@@ -261,7 +261,7 @@ export function DashboardArrangeBlock({
               onClick={() => setHidden((prev) => prev.filter((id) => id !== widget.id))}
               className="inline-flex h-8 cursor-pointer items-center gap-1.5 rounded-full bg-glaze-n25 px-3 text-[12px] font-semibold text-glaze-n900 outline-none transition-colors hover:bg-glaze-periwinkle-100 hover:text-glaze-periwinkle-900 focus-visible:ring-2 focus-visible:ring-glaze-periwinkle-500"
             >
-              <Plus size={13} weight="bold" />
+              <Plus size={14} weight="bold" />
               <span>{widget.title}</span>
             </button>
           ))}

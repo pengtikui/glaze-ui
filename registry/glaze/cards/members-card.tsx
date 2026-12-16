@@ -37,11 +37,11 @@ export function MembersCard({
         )}
       </AvatarGroup>
       <span className="flex min-w-0 items-baseline gap-1.5">
-        <span className="shrink-0 font-glaze-display text-[26px] leading-7.5 font-extrabold whitespace-nowrap">
+        <span className="shrink-0 font-glaze-display text-[32px] leading-7.5 font-extrabold whitespace-nowrap">
           {countLabel}
         </span>
         {description && (
-          <span className="truncate text-[13px]" style={{ color: theme.soft }}>
+          <span className="truncate text-[14px]" style={{ color: theme.soft }}>
             {description}
           </span>
         )}

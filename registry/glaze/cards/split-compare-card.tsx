@@ -46,8 +46,8 @@ function PaneContent({ pane }: { pane: SplitComparePane }) {
       <div className="grid grid-cols-3 gap-2">
         {pane.metrics.map((m) => (
           <div key={m.label} className="rounded-item bg-glaze-n0 px-3 py-2">
-            <div className="text-[11px] text-glaze-n600">{m.label}</div>
-            <div className="mt-0.5 font-glaze-display text-[16px] font-extrabold tabular-nums text-glaze-n900">
+            <div className="text-[12px] text-glaze-n600">{m.label}</div>
+            <div className="mt-0.5 font-glaze-display text-[17px] font-extrabold tabular-nums text-glaze-n900">
               {m.value}
             </div>
           </div>
@@ -55,7 +55,7 @@ function PaneContent({ pane }: { pane: SplitComparePane }) {
       </div>
 
       {pane.snippet && (
-        <pre className="m-0 overflow-x-auto glaze-on-dark rounded-item bg-glaze-ink px-3 py-2.5 font-glaze-mono text-[11px] leading-relaxed text-glaze-n0/90">
+        <pre className="m-0 overflow-x-auto glaze-on-dark rounded-item bg-glaze-ink px-3 py-2.5 font-glaze-mono text-[12px] leading-relaxed text-glaze-n0/90">
           {pane.snippet}
         </pre>
       )}
@@ -75,7 +75,7 @@ export function SplitCompareCard({
   return (
     <Tile size="f" tone={tone} className="gap-4">
       <div className="flex flex-wrap items-baseline justify-between gap-2">
-        <div className="font-glaze-display text-[20px] font-extrabold">{title}</div>
+        <div className="font-glaze-display text-[22px] font-extrabold">{title}</div>
         {subtitle && (
           <span className="text-[12px]" style={{ color: theme.soft }}>
             {subtitle}

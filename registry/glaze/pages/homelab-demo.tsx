@@ -111,15 +111,15 @@ export function HomelabDemoPage() {
     <div className="flex flex-col gap-8">
       <header className="flex flex-wrap items-end justify-between gap-4">
         <div className="flex flex-col gap-2">
-          <h1 className="m-0 font-glaze-display text-[36px] sm:text-[40px] leading-11 font-extrabold tracking-[-0.02em] text-glaze-sky-900">
+          <h1 className="m-0 font-glaze-display text-[32px] leading-[36px] font-extrabold tracking-[-0.02em] text-glaze-sky-900 sm:text-[38px] sm:leading-[46px]">
             晚上好，内网一切正常
           </h1>
-          <p className="m-0 text-[15px] text-glaze-n700">
+          <p className="m-0 text-[15px] leading-[24px] text-glaze-n700">
             3 台物理主机 · 14 个在线容器 · 今日广告拦截 12,480 次
           </p>
         </div>
 
-        <div className="flex flex-wrap items-center gap-2.5">
+        <div className="flex flex-wrap items-center gap-3">
           <StatusPill status="normal">WAN 1000M 已连通</StatusPill>
           <Dialog open={addOpen} onOpenChange={setAddOpen}>
             <DialogTrigger
@@ -307,7 +307,7 @@ export function HomelabDemoPage() {
         />
 
         <DotMatrixCard
-          tone="periwinkle"
+          tone="white"
           label="容器状态"
           subLabel="23 / 24 运行"
           total={24}

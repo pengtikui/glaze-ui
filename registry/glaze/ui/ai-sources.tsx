@@ -70,9 +70,9 @@ export function AiSourcesTrigger({ count, className, children, ...props }: AiSou
     >
       <div className="flex items-center gap-2">
         <span className="inline-flex h-6 w-6 items-center justify-center rounded-full bg-glaze-sky-100 text-glaze-sky-700">
-          <BookOpen size={13} weight="duotone" />
+          <BookOpen size={14} weight="duotone" />
         </span>
-        <span className="text-[12.5px] font-bold text-glaze-n900">
+        <span className="text-[12px] font-bold text-glaze-n900">
           {children ?? `${count ?? 0} 个来源`}
         </span>
       </div>
@@ -138,31 +138,31 @@ export function AiSourceItem({
             className="inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-[6px]"
             style={{ backgroundColor: palette[100], color: palette[700] }}
           >
-            <Globe size={11} weight="bold" />
+            <Globe size={14} weight="bold" />
           </span>
-          <span className="truncate font-glaze-mono text-[11px] font-semibold text-glaze-n600">
+          <span className="truncate font-glaze-mono text-[12px] font-semibold text-glaze-n600">
             {domain ?? hostnameOf(href)}
           </span>
         </div>
         <div className="flex shrink-0 items-center gap-1">
           {score !== undefined && (
             <span
-              className="rounded-full px-1.5 py-0.5 font-glaze-mono text-[10px] font-bold"
+              className="rounded-full px-1.5 py-0.5 font-glaze-mono text-[12px] font-bold"
               style={{ backgroundColor: palette[50], color: palette[700] }}
             >
               {Math.round(score * 100)}%
             </span>
           )}
           <ArrowUpRight
-            size={13}
+            size={14}
             weight="bold"
             className="text-glaze-n500 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-glaze-sky-900"
           />
         </div>
       </div>
-      <div className="line-clamp-1 text-[13px] font-bold text-glaze-n900">{title}</div>
+      <div className="line-clamp-1 text-[14px] font-bold text-glaze-n900">{title}</div>
       {snippet && (
-        <p className="m-0 line-clamp-2 text-[11.5px] leading-relaxed text-glaze-n600">{snippet}</p>
+        <p className="m-0 line-clamp-2 text-[12px] leading-relaxed text-glaze-n600">{snippet}</p>
       )}
     </a>
   )
@@ -203,7 +203,7 @@ export function InlineCitation({
           target="_blank"
           rel="noopener noreferrer"
           className={cn(
-            'mx-0.5 inline-flex h-[18px] min-w-[18px] items-center justify-center rounded-full px-1.5 align-baseline font-glaze-mono text-[10.5px] font-bold no-underline transition-opacity hover:opacity-80',
+            'mx-0.5 inline-flex h-5 min-w-5 items-center justify-center rounded-full px-1.5 align-baseline font-glaze-mono text-[12px] leading-4 font-bold no-underline transition-opacity hover:opacity-80',
             CITATION_HUE[hue],
             className,
           )}
@@ -221,7 +221,7 @@ export function InlineCitation({
             <div className="flex flex-col gap-1.5">
               <div className="flex items-center justify-between gap-2">
                 <span
-                  className="rounded-full px-2 py-0.5 font-glaze-mono text-[10.5px] font-bold"
+                  className="rounded-full px-2 py-0.5 font-glaze-mono text-[12px] font-bold"
                   style={{ backgroundColor: palette[50], color: palette[700] }}
                 >
                   {domain ?? hostnameOf(href)}
@@ -230,13 +230,13 @@ export function InlineCitation({
                   href={href}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-0.5 text-[11px] font-semibold text-glaze-periwinkle-700 no-underline hover:underline"
+                  className="inline-flex items-center gap-0.5 text-[12px] font-semibold text-glaze-periwinkle-700 no-underline hover:underline"
                 >
                   <span>查看</span>
-                  <ArrowUpRight size={11} weight="bold" />
+                  <ArrowUpRight size={14} weight="bold" />
                 </a>
               </div>
-              <div className="text-[13px] font-bold text-glaze-n900">{title}</div>
+              <div className="text-[14px] font-bold text-glaze-n900">{title}</div>
               {snippet && (
                 <p className="m-0 text-[12px] leading-relaxed text-glaze-n600">{snippet}</p>
               )}
