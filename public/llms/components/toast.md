@@ -425,6 +425,7 @@ function ToastViewport({
           const Icon = status === 'loading' ? CircleNotch : STATUS_ICON[status]
           const bump = resolveBump(toast, status)
           const { onClick: onActionClick, ...actionProps } = toast.actionProps ?? {}
+          const hasDetails = Boolean(toast.description || toast.actionProps)
 
           return (
             <BaseToast.Root
@@ -436,10 +437,19 @@ function ToastViewport({
               data-bump={bump}
               className={cn('glaze-toast-root', toast.data?.className)}
             >
-              <BaseToast.Content data-slot="toast-content" className="glaze-toast-content flex items-start gap-3">
+              <BaseToast.Content
+                data-slot="toast-content"
+                className={cn(
+                  'glaze-toast-content flex gap-3',
+                  hasDetails ? 'items-start' : 'items-center',
+                )}
+              >
                 <span
                   data-slot="toast-icon"
-                  className="mt-0.5 inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full"
+                  className={cn(
+                    'inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full',
+                    hasDetails && 'mt-0.5',
+                  )}
                   style={{ backgroundColor: token.pillBg, color: token.ink }}
                 >
                   <Icon
@@ -450,12 +460,21 @@ function ToastViewport({
                 </span>
                 <div className="min-w-0 flex-1">
                   {toast.title && (
-                    <BaseToast.Title data-slot="toast-title" className="text-[14px] font-bold text-glaze-n900">
+                    <BaseToast.Title
+                      data-slot="toast-title"
+                      className="text-[14px] font-bold leading-snug text-glaze-n900"
+                    >
                       {toast.title}
                     </BaseToast.Title>
                   )}
                   {toast.description && (
-                    <BaseToast.Description data-slot="toast-description" className="mt-0.5 text-[12px] leading-relaxed text-glaze-n600">
+                    <BaseToast.Description
+                      data-slot="toast-description"
+                      className={cn(
+                        'text-[12px] leading-relaxed text-glaze-n600',
+                        toast.title && 'mt-0.5',
+                      )}
+                    >
                       {toast.description}
                     </BaseToast.Description>
                   )}
