@@ -69,8 +69,8 @@ export function TopologyEdgeLabel({
         className={cn(
           'nodrag nopan pointer-events-auto absolute inline-flex cursor-pointer items-center gap-1.5 rounded-full bg-(--topology-edge-label-bg) px-2.5 py-0.5 font-glaze-mono text-[12px] font-semibold text-(--topology-edge-label-ink) transition-[opacity,transform,box-shadow] duration-150',
           selected
-            ? 'shadow-[0_0_0_1.5px_var(--topology-edge-label-ring)]'
-            : 'shadow-glaze-subtle',
+            ? 'z-20 shadow-[0_0_0_1.5px_var(--topology-edge-label-ring)]'
+            : 'z-10 shadow-glaze-subtle',
           dimmed ? 'opacity-20' : 'opacity-100',
           className,
         )}
@@ -185,7 +185,7 @@ export const TopologyEdge = React.memo(function TopologyEdge({
   const strokeWidth = state.selected ? 2.75 : state.highlighted || isFault || isWarn ? 2.25 : 1.75
 
   const labelText =
-    data?.label ?? [data?.bandwidth, data?.latency].filter(Boolean).join(' · ') ?? data?.protocol
+    data?.label || [data?.bandwidth, data?.latency].filter(Boolean).join(' · ') || data?.protocol
 
   return (
     <>
@@ -237,7 +237,7 @@ export const TopologyEdge = React.memo(function TopologyEdge({
           dimmed={dimmed}
           onClick={(e) => {
             e.stopPropagation()
-            selectItem({ type: 'edge', id })
+            selectItem(state.selected ? null : { type: 'edge', id })
           }}
         >
           {labelText}

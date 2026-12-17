@@ -840,18 +840,15 @@ export function NetworkTopologyDemoPage() {
   const handleToggleFault = (nodeId: string) => {
     const targetLabel =
       layoutNodes.find((n) => n.id === nodeId)?.data.label ?? nodeId
-    setFaultNodeIds((prev) => {
-      const exists = prev.includes(nodeId)
-      if (exists) {
-        toast({ title: `已恢复节点：${targetLabel}`, status: 'normal' })
-        return prev.filter((id) => id !== nodeId)
-      }
-      toast({
-        title: `已模拟故障：${targetLabel}`,
-        status: 'error',
-      })
-      return [...prev, nodeId]
-    })
+    const exists = faultNodeIds.includes(nodeId)
+    setFaultNodeIds((prev) =>
+      exists ? prev.filter((id) => id !== nodeId) : [...prev, nodeId],
+    )
+    toast(
+      exists
+        ? { title: `已恢复节点：${targetLabel}`, status: 'normal' }
+        : { title: `已模拟故障：${targetLabel}`, status: 'error' },
+    )
   }
 
   const hasQuickFault = faultNodeIds.includes(currentPreset.quickFaultNodeId)

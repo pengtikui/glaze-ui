@@ -74,7 +74,7 @@ export function TopologyGroupSurface({
         data-selected={selected ? '' : undefined}
         data-dimmed={dimmed ? '' : undefined}
         className={cn(
-          'relative h-full w-full rounded-tile bg-(--topology-group-bg) transition-[opacity,box-shadow,background-color] duration-150 select-none',
+          '@container/topology-group relative h-full w-full rounded-tile bg-(--topology-group-bg) transition-[opacity,box-shadow,background-color] duration-150 select-none',
           selected
             ? 'shadow-[0_0_0_2px_var(--topology-group-ring)]'
             : 'shadow-[inset_0_0_0_1.5px_var(--topology-group-ring)]',
@@ -102,7 +102,7 @@ export function TopologyGroupHeader({ className, ...props }: React.ComponentProp
   return (
     <div
       data-slot="topology-group-header"
-      className={cn('flex items-center gap-2 px-4 pt-3.5 pb-2', className)}
+      className={cn('flex flex-wrap items-center gap-x-2 gap-y-0.5 px-4 pt-3 pb-2', className)}
       {...props}
     />
   )
@@ -110,12 +110,20 @@ export function TopologyGroupHeader({ className, ...props }: React.ComponentProp
 
 /** 分组类型标签；不传 children 时显示类型名（如「VPC」「可用区」）。 */
 export function TopologyGroupBadge({
+  className,
   children,
   ...props
 }: Partial<React.ComponentProps<typeof HueTag>>) {
   const { kind, hue } = React.useContext(TopologyGroupContext)
   return (
-    <HueTag data-slot="topology-group-badge" hue={hue} size="xs" tone="solid" {...props}>
+    <HueTag
+      data-slot="topology-group-badge"
+      hue={hue}
+      size="xs"
+      tone="solid"
+      className={cn('order-1 shrink-0', className)}
+      {...props}
+    >
       {children ?? TOPOLOGY_GROUP_META[kind].label}
     </HueTag>
   )
@@ -126,7 +134,7 @@ export function TopologyGroupTitle({ className, ...props }: React.ComponentProps
     <span
       data-slot="topology-group-title"
       className={cn(
-        'min-w-0 truncate font-glaze-display text-[14px] font-bold text-(--topology-group-ink)',
+        'order-2 min-w-0 flex-1 truncate font-glaze-display text-[14px] font-bold text-(--topology-group-ink) @[380px]/topology-group:flex-none',
         className,
       )}
       {...props}
@@ -139,7 +147,7 @@ export function TopologyGroupDescription({ className, ...props }: React.Componen
     <span
       data-slot="topology-group-description"
       className={cn(
-        'hidden min-w-0 truncate font-glaze-mono text-[12px] text-(--topology-group-soft) sm:inline',
+        'order-4 basis-full truncate font-glaze-mono text-[12px] leading-4 text-(--topology-group-soft) @[380px]/topology-group:order-3 @[380px]/topology-group:min-w-0 @[380px]/topology-group:basis-auto',
         className,
       )}
       {...props}
@@ -161,7 +169,7 @@ export function TopologyGroupSummary({
     <div
       data-slot="topology-group-summary"
       className={cn(
-        'ml-auto inline-flex shrink-0 items-center gap-1.5 rounded-full bg-glaze-n0 px-2.5 py-0.5 text-[12px] font-semibold text-(--topology-group-summary-ink)',
+        'order-3 ml-auto inline-flex shrink-0 items-center gap-1.5 rounded-full bg-glaze-n0 px-2.5 py-0.5 text-[12px] font-semibold text-(--topology-group-summary-ink) @[380px]/topology-group:order-4',
         className,
       )}
       style={{ '--topology-group-summary-ink': SEMANTIC_TOKENS[status].ink, ...style } as CSSVars}
@@ -193,9 +201,12 @@ export const TopologyGroup = React.memo(function TopologyGroup({
   const { hasActiveHighlight, highlightedNodeIds, nodeStatusOverrides, selection } =
     useTopologyView()
 
-  const status = nodeStatusOverrides.get(id) ?? data.status ?? 'normal'
+  const statusOverride = nodeStatusOverrides.get(id)
+  const status = statusOverride ?? data.status ?? 'normal'
   const isSelected = Boolean(selected || (selection?.type === 'node' && selection.id === id))
   const dimmed = hasActiveHighlight && !highlightedNodeIds.has(id) && !isSelected
+  const summaryText =
+    statusOverride === 'error' || statusOverride === 'warning' ? undefined : data.summary
 
   return (
     <TopologyGroupSurface
@@ -208,10 +219,12 @@ export const TopologyGroup = React.memo(function TopologyGroup({
     >
       <TopologyGroupHeader>
         <TopologyGroupBadge>{data.badge}</TopologyGroupBadge>
-        <TopologyGroupTitle>{data.label}</TopologyGroupTitle>
-        {data.subtitle && <TopologyGroupDescription>{data.subtitle}</TopologyGroupDescription>}
+        <TopologyGroupTitle title={data.label}>{data.label}</TopologyGroupTitle>
+        {data.subtitle && (
+          <TopologyGroupDescription title={data.subtitle}>{data.subtitle}</TopologyGroupDescription>
+        )}
         {(data.summary || status === 'error' || status === 'warning') && (
-          <TopologyGroupSummary>{data.summary}</TopologyGroupSummary>
+          <TopologyGroupSummary>{summaryText}</TopologyGroupSummary>
         )}
       </TopologyGroupHeader>
     </TopologyGroupSurface>

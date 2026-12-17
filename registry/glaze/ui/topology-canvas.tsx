@@ -4,11 +4,12 @@ import {
   BackgroundVariant,
   ReactFlow,
   ReactFlowProvider,
-  useNodesState,
   useReactFlow,
+  useUpdateNodeInternals,
   type FitViewOptions,
   type NodeMouseHandler,
   type EdgeMouseHandler,
+  type OnNodesChange,
   type ReactFlowProps,
 } from '@xyflow/react'
 import '@xyflow/react/dist/style.css'
@@ -19,13 +20,16 @@ import { TopologyNode } from '@/components/ui/topology-node'
 import type { Status } from '@/lib/tokens'
 import {
   TopologyViewContext,
+  collectTopologyAncestorIds,
   isTopologyGroupNode,
+  sortTopologyNodesParentFirst,
   traceTopologyPath,
   useTopologyLayout,
   type TopologyDirection,
   type TopologyFlowEdge,
   type TopologyFlowNode,
   type TopologyLayoutOptions,
+  type TopologyMeasuredSize,
   type TopologySelection,
 } from '@/lib/topology'
 
@@ -88,7 +92,7 @@ export interface TopologyCanvasProps
   fitViewKey?: string | number
   /** 加在画布容器上，可改尺寸、圆角、底色；容器默认撑满父元素 */
   className?: string
-  /** 自定义节点类型，和内置的 `topologyNode`、`topologyGroup` 合并；同名时替换内置节点。尺寸与内置卡片不同的节点，在节点上写 `width` / `height` 供自动布局使用 */
+  /** 自定义节点类型，和内置的 `topologyNode`、`topologyGroup` 合并；同名时替换内置节点。自动布局会读取节点真实渲染尺寸；也可写 `width` / `height` 作为首帧估算提示 */
   nodeTypes?: ReactFlowProps<TopologyFlowNode, TopologyFlowEdge>['nodeTypes']
   /** 自定义连线类型，和内置的 `topologyEdge` 合并；同名时替换内置连线 */
   edgeTypes?: ReactFlowProps<TopologyFlowNode, TopologyFlowEdge>['edgeTypes']
@@ -119,6 +123,7 @@ function TopologyCanvasInner({
   className,
   nodeTypes,
   edgeTypes,
+  onNodesChange: externalOnNodesChange,
   onNodeClick,
   onEdgeClick,
   onPaneClick,
@@ -134,6 +139,62 @@ function TopologyCanvasInner({
     [edgeTypes],
   )
   const { fitView } = useReactFlow()
+  const updateNodeInternals = useUpdateNodeInternals()
+
+  const leafIds = React.useMemo(
+    () => nodes.filter((n) => !isTopologyGroupNode(n)).map((n) => n.id),
+    [nodes],
+  )
+  const leafIdSet = React.useMemo(() => new Set(leafIds), [leafIds])
+  const allNodeIdSet = React.useMemo(() => new Set(nodes.map((n) => n.id)), [nodes])
+  const leafIdsKey = React.useMemo(() => leafIds.join('|'), [leafIds])
+
+  // Real DOM sizes reported by React Flow's ResizeObserver (all nodes for RF reconciliation,
+  // leaf nodes only fed back into ELK auto-layout).
+  const [measuredById, setMeasuredById] = React.useState<Map<string, TopologyMeasuredSize>>(
+    () => new Map(),
+  )
+  const [leafMeasuredSizes, setLeafMeasuredSizes] = React.useState<
+    Map<string, TopologyMeasuredSize>
+  >(() => new Map())
+  const [dragPositions, setDragPositions] = React.useState<
+    Map<string, { x: number; y: number }>
+  >(() => new Map())
+
+  // Prune stale measurements & drag offsets when the node set changes
+  React.useEffect(() => {
+    setMeasuredById((prev) => {
+      let changed = false
+      for (const id of prev.keys()) {
+        if (!allNodeIdSet.has(id)) {
+          changed = true
+          break
+        }
+      }
+      if (!changed) return prev
+      const next = new Map<string, TopologyMeasuredSize>()
+      for (const [id, size] of prev) {
+        if (allNodeIdSet.has(id)) next.set(id, size)
+      }
+      return next
+    })
+    setLeafMeasuredSizes((prev) => {
+      let changed = false
+      for (const id of prev.keys()) {
+        if (!leafIdSet.has(id)) {
+          changed = true
+          break
+        }
+      }
+      if (!changed) return prev
+      const next = new Map<string, TopologyMeasuredSize>()
+      for (const [id, size] of prev) {
+        if (leafIdSet.has(id)) next.set(id, size)
+      }
+      return next
+    })
+  }, [allNodeIdSet, leafIdSet])
+
   const {
     nodes: resolvedNodes,
     isLayouting,
@@ -142,13 +203,111 @@ function TopologyCanvasInner({
     enabled: autoLayout,
     direction,
     density,
+    measuredSizes: leafMeasuredSizes,
     ...layoutOptions,
   })
-  const [interactiveNodes, setInteractiveNodes, handleNodesChange] =
-    useNodesState<TopologyFlowNode>(resolvedNodes)
+
+  // Clear temporary drag offsets whenever a new auto-layout pass completes
   React.useEffect(() => {
-    setInteractiveNodes(resolvedNodes)
-  }, [resolvedNodes, setInteractiveNodes])
+    if (!autoLayout || layoutVersion === 0) return
+    setDragPositions((prev) => (prev.size === 0 ? prev : new Map()))
+  }, [autoLayout, layoutVersion])
+
+  const allLeafNodesMeasured = React.useMemo(
+    () => leafIds.length === 0 || leafIds.every((id) => leafMeasuredSizes.has(id)),
+    [leafIds, leafMeasuredSizes],
+  )
+
+  // Safety fallback for hidden/0x0/test containers where ResizeObserver may not fire
+  const [measureFallbackReady, setMeasureFallbackReady] = React.useState(false)
+  React.useEffect(() => {
+    if (!autoLayout || allLeafNodesMeasured) {
+      setMeasureFallbackReady(false)
+      return
+    }
+    const timer = window.setTimeout(() => setMeasureFallbackReady(true), 160)
+    return () => window.clearTimeout(timer)
+  }, [autoLayout, allLeafNodesMeasured, leafIdsKey])
+
+  const isLayoutReady =
+    !autoLayout || (layoutVersion > 0 && !isLayouting && (allLeafNodesMeasured || measureFallbackReady))
+
+  const [isRevealed, setIsRevealed] = React.useState(!autoLayout)
+
+  // Controlled node list sent to React Flow: preserves real `measured` boxes + user drag overrides
+  const renderedNodes = React.useMemo(() => {
+    const base = autoLayout ? resolvedNodes : sortTopologyNodesParentFirst(nodes)
+    return base.map((n): TopologyFlowNode => {
+      const measured = measuredById.get(n.id)
+      const dragged = draggable ? dragPositions.get(n.id) : undefined
+      if (!measured && !dragged) return n
+      return {
+        ...n,
+        ...(dragged ? { position: dragged } : {}),
+        ...(measured ? { measured } : {}),
+      }
+    })
+  }, [autoLayout, resolvedNodes, nodes, measuredById, dragPositions, draggable])
+
+  const handleNodesChange: OnNodesChange<TopologyFlowNode> = React.useCallback(
+    (changes) => {
+      const dimChanges = changes.getByType('dimensions')
+      if (dimChanges.length > 0) {
+        setMeasuredById((prev) => {
+          let next: Map<string, TopologyMeasuredSize> | null = null
+          for (const ch of dimChanges) {
+            const w = ch.dimensions?.width
+            const h = ch.dimensions?.height
+            if (!w || !h || w <= 0 || h <= 0) continue
+            const width = Math.ceil(w)
+            const height = Math.ceil(h)
+            const existing = prev.get(ch.id)
+            if (existing && existing.width === width && existing.height === height) continue
+            next ??= new Map(prev)
+            next.set(ch.id, { width, height })
+          }
+          return next ?? prev
+        })
+
+        setLeafMeasuredSizes((prev) => {
+          let next: Map<string, TopologyMeasuredSize> | null = null
+          for (const ch of dimChanges) {
+            if (!leafIdSet.has(ch.id)) continue
+            const w = ch.dimensions?.width
+            const h = ch.dimensions?.height
+            if (!w || !h || w <= 0 || h <= 0) continue
+            const width = Math.ceil(w)
+            const height = Math.ceil(h)
+            const existing = prev.get(ch.id)
+            if (existing && existing.width === width && existing.height === height) continue
+            next ??= new Map(prev)
+            next.set(ch.id, { width, height })
+          }
+          return next ?? prev
+        })
+      }
+
+      if (draggable) {
+        const posChanges = changes.getByType('position')
+        if (posChanges.length > 0) {
+          setDragPositions((prev) => {
+            let next: Map<string, { x: number; y: number }> | null = null
+            for (const ch of posChanges) {
+              if (!ch.position) continue
+              const existing = prev.get(ch.id)
+              if (existing && existing.x === ch.position.x && existing.y === ch.position.y) continue
+              next ??= new Map(prev)
+              next.set(ch.id, ch.position)
+            }
+            return next ?? prev
+          })
+        }
+      }
+
+      externalOnNodesChange?.(changes)
+    },
+    [leafIdSet, draggable, externalOnNodesChange],
+  )
 
   const [uncontrolledSelection, setUncontrolledSelection] =
     React.useState<TopologySelection | null>(null)
@@ -189,21 +348,14 @@ function TopologyCanvasInner({
     [edgeStatusOverrides],
   )
 
-  // Compute highlighted node & edge sets from selection trace + search + status filter
+  // Compute highlighted node & edge sets: active search/status filter takes precedence over
+  // passive selection trace so users can always filter even when an item is selected.
   const { hasActiveHighlight, highlightedNodeIds, highlightedEdgeIds } = React.useMemo(() => {
     const trimmed = searchQuery.trim().toLowerCase()
     const hasFilter = trimmed.length > 0 || statusFilter !== 'all'
 
-    if (selection && traceOnSelect) {
-      const traced = traceTopologyPath(nodes, edges, selection, traceDirection)
-      return {
-        hasActiveHighlight: traced.nodeIds.size > 0 || traced.edgeIds.size > 0,
-        highlightedNodeIds: traced.nodeIds,
-        highlightedEdgeIds: traced.edgeIds,
-      }
-    }
-
     if (hasFilter) {
+      const nodeMap = new Map<string, TopologyFlowNode>(nodes.map((n) => [n.id, n]))
       const matchedNodes = new Set<string>()
       const matchedEdges = new Set<string>()
 
@@ -216,7 +368,9 @@ function TopologyCanvasInner({
 
         if (statusOk && queryOk) {
           matchedNodes.add(n.id)
-          if (n.parentId) matchedNodes.add(n.parentId)
+          for (const ancestorId of collectTopologyAncestorIds(n.id, nodeMap)) {
+            matchedNodes.add(ancestorId)
+          }
         }
       }
 
@@ -230,6 +384,15 @@ function TopologyCanvasInner({
         hasActiveHighlight: true,
         highlightedNodeIds: matchedNodes,
         highlightedEdgeIds: matchedEdges,
+      }
+    }
+
+    if (selection && traceOnSelect) {
+      const traced = traceTopologyPath(nodes, edges, selection, traceDirection)
+      return {
+        hasActiveHighlight: traced.nodeIds.size > 0 || traced.edgeIds.size > 0,
+        highlightedNodeIds: traced.nodeIds,
+        highlightedEdgeIds: traced.edgeIds,
       }
     }
 
@@ -249,14 +412,38 @@ function TopologyCanvasInner({
     effectiveNodeOverrides,
   ])
 
-  // Re-fit view smoothly whenever ELK layout finishes or preset/direction changes
+  // Keep React Flow's cached handle coordinates synchronized when layout direction, density,
+  // or ELK positions change (required whenever <Handle position={...} /> switches LR <-> TB).
   React.useEffect(() => {
-    if (autoLayout && isLayouting) return
-    const timer = window.setTimeout(() => {
-      void fitView(DEFAULT_FIT_VIEW_OPTIONS)
-    }, 50)
-    return () => window.clearTimeout(timer)
-  }, [fitViewKey, direction, layoutVersion, autoLayout, isLayouting, fitView])
+    if (leafIds.length === 0) return
+    const raf = window.requestAnimationFrame(() => {
+      updateNodeInternals(leafIds)
+    })
+    return () => window.cancelAnimationFrame(raf)
+  }, [direction, density, layoutVersion, leafIds, updateNodeInternals])
+
+  // Fit viewport cleanly once measured layout completes (instant on initial reveal, animated later)
+  const hasFittedOnceRef = React.useRef(false)
+  React.useEffect(() => {
+    if (!isLayoutReady) return
+    let raf2 = 0
+    const raf1 = window.requestAnimationFrame(() => {
+      raf2 = window.requestAnimationFrame(() => {
+        const isFirstFit = !hasFittedOnceRef.current
+        hasFittedOnceRef.current = true
+        void fitView(
+          isFirstFit
+            ? { ...DEFAULT_FIT_VIEW_OPTIONS, duration: 0 }
+            : DEFAULT_FIT_VIEW_OPTIONS,
+        )
+        setIsRevealed(true)
+      })
+    })
+    return () => {
+      window.cancelAnimationFrame(raf1)
+      window.cancelAnimationFrame(raf2)
+    }
+  }, [fitViewKey, direction, layoutVersion, isLayoutReady, fitView])
 
   const handleNodeClick: NodeMouseHandler<TopologyFlowNode> = React.useCallback(
     (event, node) => {
@@ -332,17 +519,18 @@ function TopologyCanvasInner({
         )}
       >
         <ReactFlow<TopologyFlowNode, TopologyFlowEdge>
-          nodes={interactiveNodes}
+          nodes={renderedNodes}
           edges={edges}
           nodeTypes={mergedNodeTypes}
           edgeTypes={mergedEdgeTypes}
-          onNodesChange={draggable ? handleNodesChange : undefined}
+          onNodesChange={handleNodesChange}
           onNodeClick={handleNodeClick}
           onEdgeClick={handleEdgeClick}
           onPaneClick={handlePaneClick}
           nodesDraggable={draggable}
           nodesConnectable={false}
           elementsSelectable
+          deleteKeyCode={null}
           fitView
           fitViewOptions={DEFAULT_FIT_VIEW_OPTIONS}
           minZoom={0.3}
@@ -350,7 +538,7 @@ function TopologyCanvasInner({
           proOptions={{ hideAttribution: true }}
           className={cn(
             'transition-opacity duration-150',
-            autoLayout && layoutVersion === 0 && isLayouting ? 'opacity-0' : 'opacity-100',
+            autoLayout && !isRevealed ? 'opacity-0' : 'opacity-100',
           )}
           {...rest}
         >

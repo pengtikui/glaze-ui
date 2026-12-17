@@ -139,6 +139,7 @@ import { SEMANTIC_TOKENS, type Hue, type Status } from '@/lib/tokens'
 import {
   TOPOLOGY_GROUP_META,
   TOPOLOGY_KIND_META,
+  collectTopologyDescendantNodes,
   isTopologyGroupNode,
   type TopologyFlowEdge,
   type TopologyFlowNode,
@@ -479,12 +480,19 @@ function GroupView({
   onSelect,
   nodeStatusOverrides,
 }: InspectorViewProps & { node: TopologyGroupItem }) {
-  const members = nodes.filter(
-    (n): n is TopologyNodeItem => !isTopologyGroupNode(n) && n.parentId === node.id,
+  const members = collectTopologyDescendantNodes(node.id, nodes).filter(
+    (n): n is TopologyNodeItem => !isTopologyGroupNode(n),
   )
-  const status: Status = nodeStatusOverrides?.get(node.id) ?? node.data.status ?? 'normal'
+  const statusOverride = nodeStatusOverrides?.get(node.id)
+  const status: Status = statusOverride ?? node.data.status ?? 'normal'
   const meta = TOPOLOGY_GROUP_META[node.data.kind ?? 'zone']
   const hue: Hue = node.data.hue ?? meta.defaultHue
+  const summaryLabel =
+    statusOverride === 'error'
+      ? '故障'
+      : statusOverride === 'warning'
+        ? '部分降级'
+        : (node.data.summary ?? SEMANTIC_TOKENS[status].label)
 
   return (
     <>
@@ -495,7 +503,7 @@ function GroupView({
               {node.data.badge ?? meta.label}
             </HueTag>
             <StatusPill status={status} size="sm">
-              {node.data.summary ?? SEMANTIC_TOKENS[status].label}
+              {summaryLabel}
             </StatusPill>
           </div>
           <TopologyInspectorTitle className="mt-2 text-[17px]">{node.data.label}</TopologyInspectorTitle>

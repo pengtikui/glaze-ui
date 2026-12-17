@@ -219,6 +219,97 @@ export function isTopologyGroupNode(node: TopologyFlowNode): node is TopologyGro
 }
 
 /**
+ * Collect all ancestor group IDs for a given node (supports multi-level nested groups).
+ */
+export function collectTopologyAncestorIds(
+  nodeId: string,
+  nodeMap: ReadonlyMap<string, TopologyFlowNode>,
+): string[] {
+  const ancestors: string[] = []
+  const visited = new Set<string>([nodeId])
+  let curr = nodeMap.get(nodeId)
+  while (curr?.parentId && !visited.has(curr.parentId)) {
+    const parent = nodeMap.get(curr.parentId)
+    if (!parent) break
+    visited.add(parent.id)
+    ancestors.push(parent.id)
+    curr = parent
+  }
+  return ancestors
+}
+
+/**
+ * Collect all descendant nodes inside a group (supports multi-level nested groups).
+ */
+export function collectTopologyDescendantNodes(
+  groupId: string,
+  nodes: readonly TopologyFlowNode[],
+): TopologyFlowNode[] {
+  const childrenByParent = new Map<string, TopologyFlowNode[]>()
+  for (const n of nodes) {
+    if (!n.parentId) continue
+    const list = childrenByParent.get(n.parentId) ?? []
+    list.push(n)
+    childrenByParent.set(n.parentId, list)
+  }
+
+  const descendants: TopologyFlowNode[] = []
+  const visited = new Set<string>([groupId])
+  const queue = [...(childrenByParent.get(groupId) ?? [])]
+  while (queue.length > 0) {
+    const curr = queue.shift()!
+    if (visited.has(curr.id)) continue
+    visited.add(curr.id)
+    descendants.push(curr)
+    for (const child of childrenByParent.get(curr.id) ?? []) {
+      if (!visited.has(child.id)) queue.push(child)
+    }
+  }
+  return descendants
+}
+
+/**
+ * Order nodes in depth-first parent-before-child order (required by React Flow for
+ * compound & multi-level nested group containers) while preserving sibling order.
+ */
+export function sortTopologyNodesParentFirst(
+  nodes: readonly TopologyFlowNode[],
+): TopologyFlowNode[] {
+  if (nodes.length <= 1) return [...nodes]
+
+  const nodeMap = new Map<string, TopologyFlowNode>(nodes.map((n) => [n.id, n]))
+  const childrenByParent = new Map<string, TopologyFlowNode[]>()
+
+  for (const n of nodes) {
+    const parentKey = n.parentId && nodeMap.has(n.parentId) ? n.parentId : '__root__'
+    const list = childrenByParent.get(parentKey) ?? []
+    list.push(n)
+    childrenByParent.set(parentKey, list)
+  }
+
+  const ordered: TopologyFlowNode[] = []
+  const visited = new Set<string>()
+  const visit = (node: TopologyFlowNode) => {
+    if (visited.has(node.id)) return
+    visited.add(node.id)
+    ordered.push(node)
+    for (const child of childrenByParent.get(node.id) ?? []) {
+      visit(child)
+    }
+  }
+
+  for (const root of childrenByParent.get('__root__') ?? []) {
+    visit(root)
+  }
+  // Fallback for any nodes caught in a malformed parent cycle
+  for (const n of nodes) {
+    if (!visited.has(n.id)) visit(n)
+  }
+
+  return ordered
+}
+
+/**
  * Trace upstream and/or downstream connected paths from a selected node or edge.
  */
 export function traceTopologyPath(
@@ -302,13 +393,15 @@ export function traceTopologyPath(
     const targetNode = nodeMap.get(focus.id)
     if (targetNode) {
       nodeIds.add(targetNode.id)
-      // If a group node is focused, include its direct child nodes and internal/boundary edges
+      // If a group node is focused, include all descendants (nested groups & leaf nodes)
       if (isTopologyGroupNode(targetNode)) {
-        const children = nodes.filter((n) => n.parentId === targetNode.id)
-        for (const child of children) {
+        const descendants = collectTopologyDescendantNodes(targetNode.id, nodes)
+        for (const child of descendants) {
           nodeIds.add(child.id)
-          if (direction === 'both' || direction === 'upstream') walkUpstream(child.id)
-          if (direction === 'both' || direction === 'downstream') walkDownstream(child.id)
+          if (!isTopologyGroupNode(child)) {
+            if (direction === 'both' || direction === 'upstream') walkUpstream(child.id)
+            if (direction === 'both' || direction === 'downstream') walkDownstream(child.id)
+          }
         }
       } else {
         if (direction === 'both' || direction === 'upstream') walkUpstream(targetNode.id)
@@ -317,10 +410,11 @@ export function traceTopologyPath(
     }
   }
 
-  // Keep parent group containers visible when any of their children are highlighted
+  // Keep all ancestor group containers visible when any descendant is highlighted
   for (const id of [...nodeIds]) {
-    const n = nodeMap.get(id)
-    if (n?.parentId) nodeIds.add(n.parentId)
+    for (const ancestorId of collectTopologyAncestorIds(id, nodeMap)) {
+      nodeIds.add(ancestorId)
+    }
   }
 
   return {
@@ -412,13 +506,15 @@ export function computeFaultImpact(
     }
   }
 
-  // Update group statuses based on child nodes
+  // Update group statuses bottom-up across all descendant leaf nodes (supports nested groups)
   for (const node of nodes) {
     if (!isTopologyGroupNode(node)) continue
-    const children = nodes.filter((n) => n.parentId === node.id)
-    if (children.some((c) => nodeStatuses.get(c.id) === 'error')) {
+    const descendants = collectTopologyDescendantNodes(node.id, nodes).filter(
+      (n) => !isTopologyGroupNode(n),
+    )
+    if (descendants.some((c) => nodeStatuses.get(c.id) === 'error')) {
       nodeStatuses.set(node.id, 'error')
-    } else if (children.some((c) => nodeStatuses.get(c.id) === 'warning')) {
+    } else if (descendants.some((c) => nodeStatuses.get(c.id) === 'warning')) {
       nodeStatuses.set(node.id, 'warning')
     }
   }
@@ -432,6 +528,11 @@ export function computeFaultImpact(
   }
 
   return { nodeStatuses, edgeStatuses, impactedCount }
+}
+
+export interface TopologyMeasuredSize {
+  width: number
+  height: number
 }
 
 export interface TopologyLayoutOptions {
@@ -463,19 +564,17 @@ function loadElk() {
 }
 
 /**
- * Estimate a node's rendered box for auto-layout. Priority: the node's own `width` /
- * `height` (set these on custom node types whose size differs from the built-in card),
- * React Flow's `measured` size, `style.width` / `style.height`, then an estimate of the
- * built-in card from its data.
+ * Resolve a leaf node's rendered box for auto-layout.
+ * Priority:
+ * 1. Real DOM measurement (`node.measured`, ground truth once mounted in React Flow)
+ * 2. Explicit `node.width` / `node.height` (pre-measurement hint for custom node types)
+ * 3. Numeric `style.width` / `style.height`
+ * 4. Built-in `TopologyNodeCard` geometry estimate matching actual CSS padding & line heights
  */
 export function estimateTopologyNodeSize(
   node: TopologyNodeItem,
   defaultDensity: 'compact' | 'detailed' = 'detailed',
-): { width: number; height: number } {
-  if (node.width && node.height) {
-    return { width: Math.ceil(node.width), height: Math.ceil(node.height) }
-  }
-
+): TopologyMeasuredSize {
   if (
     node.measured?.width &&
     node.measured?.height &&
@@ -488,17 +587,27 @@ export function estimateTopologyNodeSize(
     }
   }
 
+  if (node.width && node.height && node.width > 0 && node.height > 0) {
+    return { width: Math.ceil(node.width), height: Math.ceil(node.height) }
+  }
+
   const density = node.data.density ?? defaultDensity
   const isCompact = density === 'compact'
   const width =
-    typeof node.style?.width === 'number'
-      ? node.style.width
-      : isCompact
-        ? 200
-        : 232
+    typeof node.width === 'number' && node.width > 0
+      ? Math.ceil(node.width)
+      : typeof node.style?.width === 'number' && node.style.width > 0
+        ? Math.ceil(node.style.width)
+        : isCompact
+          ? 196
+          : 228
 
-  if (typeof node.style?.height === 'number') {
-    return { width, height: node.style.height }
+  if (typeof node.height === 'number' && node.height > 0) {
+    return { width, height: Math.ceil(node.height) }
+  }
+
+  if (typeof node.style?.height === 'number' && node.style.height > 0) {
+    return { width, height: Math.ceil(node.style.height) }
   }
 
   const hasMetrics = !isCompact && Boolean(node.data.metrics && node.data.metrics.length > 0)
@@ -510,16 +619,20 @@ export function estimateTopologyNodeSize(
       node.data.status === 'warning',
   )
 
+  // Matches TopologyNodeCard CSS box:
+  // - compact:  p-3 (24) + header (34) = 58;  footer = gap-2 (8) + pill/badge (22) = 30
+  // - detailed: p-3.5 (28) + header (40) = 68; metrics = gap-2.5 (10) + box (50) = 60;
+  //             footer = gap-2.5 (10) + pill/badge (22) = 32
   if (isCompact) {
     return {
       width,
-      height: 72 + (hasFooter ? 32 : 0),
+      height: 58 + (hasFooter ? 30 : 0),
     }
   }
 
   return {
     width,
-    height: 80 + (hasMetrics ? 68 : 0) + (hasFooter ? 36 : 0),
+    height: 68 + (hasMetrics ? 60 : 0) + (hasFooter ? 32 : 0),
   }
 }
 
@@ -540,10 +653,10 @@ export async function layoutTopologyGraph(
     direction = 'LR',
     density = 'detailed',
     algorithm = 'layered',
-    rankGap = direction === 'LR' ? 124 : 92,
-    siblingGap = direction === 'LR' ? 44 : 48,
-    edgeNodeGap = 32,
-    groupPadding = [66, 28, 28, 28],
+    rankGap = direction === 'LR' ? 140 : 88,
+    siblingGap = 24,
+    edgeNodeGap = 24,
+    groupPadding = [68, 24, 24, 24],
     elkOptions,
   } = options
 
@@ -570,8 +683,8 @@ export async function layoutTopologyGraph(
           'elk.algorithm': algorithm,
           'elk.direction': elkDirection,
           'elk.padding': groupPaddingStr,
-          'elk.spacing.nodeNode': String(Math.max(32, siblingGap - 4)),
-          'elk.layered.spacing.nodeNodeBetweenLayers': String(Math.max(76, rankGap - 16)),
+          'elk.spacing.nodeNode': String(siblingGap),
+          'elk.layered.spacing.nodeNodeBetweenLayers': String(rankGap),
           'elk.spacing.edgeNode': String(edgeNodeGap),
           'elk.spacing.edgeEdge': '20',
           'elk.layered.crossingMinimization.strategy': 'LAYER_SWEEP',
@@ -609,7 +722,7 @@ export async function layoutTopologyGraph(
       'elk.spacing.nodeNode': String(siblingGap),
       'elk.spacing.edgeNode': String(edgeNodeGap),
       'elk.spacing.edgeEdge': '20',
-      'elk.layered.spacing.edgeNodeBetweenLayers': '36',
+      'elk.layered.spacing.edgeNodeBetweenLayers': String(Math.max(24, edgeNodeGap)),
       'elk.layered.crossingMinimization.strategy': 'LAYER_SWEEP',
       'elk.layered.nodePlacement.strategy': 'NETWORK_SIMPLEX',
       'elk.layered.considerModelOrder.strategy': 'NODES_AND_EDGES',
@@ -631,16 +744,20 @@ export async function layoutTopologyGraph(
       if (!orig) continue
 
       if (isTopologyGroupNode(orig)) {
+        const width = Math.round(child.width ?? 280)
+        const height = Math.round(child.height ?? 180)
         result.push({
           ...orig,
           position: {
             x: Math.round(child.x ?? 0),
             y: Math.round(child.y ?? 0),
           },
+          width,
+          height,
           style: {
             ...orig.style,
-            width: Math.round(child.width ?? 280),
-            height: Math.round(child.height ?? 180),
+            width,
+            height,
           },
         })
         walk(child)
@@ -661,57 +778,95 @@ export async function layoutTopologyGraph(
 }
 
 /**
- * Compute a stable structural key for a topology graph so React hooks only re-run ELK
- * when nodes, parent hierarchy, edges, direction, or density actually change.
+ * Compute a stable structural + size key for a topology graph so React hooks re-run ELK
+ * whenever topology, hierarchy, edges, direction, density, or node sizes actually change.
  */
 export function getTopologyStructureKey(
   nodes: TopologyFlowNode[],
   edges: TopologyFlowEdge[],
   direction: TopologyDirection,
   density: 'compact' | 'detailed',
+  measuredSizes?: ReadonlyMap<string, TopologyMeasuredSize>,
 ): string {
   const nKey = nodes
     .map((n) => {
       if (isTopologyGroupNode(n)) return `g:${n.id}:${n.parentId ?? ''}`
-      const mCount = n.data.metrics?.length ?? 0
-      const hasFooter =
-        n.data.badge || n.data.statusLabel || n.data.tags?.length || n.data.status === 'error' || n.data.status === 'warning'
-          ? 1
-          : 0
-      return `n:${n.id}:${n.parentId ?? ''}:${n.data.density ?? density}:${mCount}:${hasFooter}`
+      const measured = measuredSizes?.get(n.id)
+      const resolved = measured
+        ? { width: Math.ceil(measured.width), height: Math.ceil(measured.height) }
+        : estimateTopologyNodeSize(n, density)
+      return `n:${n.id}:${n.type ?? ''}:${n.parentId ?? ''}:${resolved.width}x${resolved.height}`
     })
     .join('|')
   const eKey = edges.map((e) => `${e.id}:${e.source}>${e.target}`).join('|')
   return `${direction}::${density}::${nKey}::${eKey}`
 }
 
+function getLayoutOptionsKey(
+  options: Omit<TopologyLayoutOptions, 'direction' | 'density'>,
+): string {
+  const { algorithm, rankGap, siblingGap, edgeNodeGap, groupPadding, elkOptions } = options
+  return JSON.stringify({
+    algorithm: algorithm ?? 'layered',
+    rankGap: rankGap ?? null,
+    siblingGap: siblingGap ?? null,
+    edgeNodeGap: edgeNodeGap ?? null,
+    groupPadding: groupPadding ?? null,
+    elkOptions: elkOptions ?? null,
+  })
+}
+
+export interface UseTopologyLayoutOptions extends TopologyLayoutOptions {
+  /** Enable automatic ELK layout (defaults to true) */
+  enabled?: boolean
+  /** Optional map of real DOM-measured leaf node dimensions (from React Flow ResizeObserver) */
+  measuredSizes?: ReadonlyMap<string, TopologyMeasuredSize>
+}
+
 /**
  * React hook that runs `layoutTopologyGraph` (ELK) asynchronously whenever the graph
- * structure, layout direction, or node density changes, while preserving fresh node data updates.
+ * structure, layout options, direction, density, or measured node dimensions change,
+ * while preserving fresh node data updates.
  */
 export function useTopologyLayout(
   nodes: TopologyFlowNode[],
   edges: TopologyFlowEdge[],
-  options: TopologyLayoutOptions & { enabled?: boolean } = {},
-): { nodes: TopologyFlowNode[]; isLayouting: boolean; layoutVersion: number } {
-  const { enabled = true, direction = 'LR', density = 'detailed', ...restOpts } = options
-  const structureKey = React.useMemo(
-    () => getTopologyStructureKey(nodes, edges, direction, density),
-    [nodes, edges, direction, density],
-  )
+  options: UseTopologyLayoutOptions = {},
+): { nodes: TopologyFlowNode[]; isLayouting: boolean; layoutVersion: number; layoutKey: string } {
+  const {
+    enabled = true,
+    direction = 'LR',
+    density = 'detailed',
+    measuredSizes,
+    ...restOpts
+  } = options
 
-  const [positions, setPositions] = React.useState<
-    Map<string, { position: { x: number; y: number }; width?: number; height?: number }>
-  >(() => new Map())
-  const [layoutVersion, setLayoutVersion] = React.useState(0)
+  const structureKey = React.useMemo(
+    () => getTopologyStructureKey(nodes, edges, direction, density, measuredSizes),
+    [nodes, edges, direction, density, measuredSizes],
+  )
+  const optionsKey = getLayoutOptionsKey(restOpts)
+  const targetKey = `${structureKey}@@${optionsKey}`
+
+  const [layoutState, setLayoutState] = React.useState<{
+    positions: Map<string, { position: { x: number; y: number }; width?: number; height?: number }>
+    version: number
+    completedKey: string
+  }>(() => ({
+    positions: new Map(),
+    version: 0,
+    completedKey: '',
+  }))
   const [isLayouting, setIsLayouting] = React.useState(enabled)
 
   const latestNodesRef = React.useRef(nodes)
   const latestEdgesRef = React.useRef(edges)
   const latestOptsRef = React.useRef(restOpts)
+  const latestMeasuredRef = React.useRef(measuredSizes)
   latestNodesRef.current = nodes
   latestEdgesRef.current = edges
   latestOptsRef.current = restOpts
+  latestMeasuredRef.current = measuredSizes
 
   React.useEffect(() => {
     if (!enabled) {
@@ -722,7 +877,16 @@ export function useTopologyLayout(
     let cancelled = false
     setIsLayouting(true)
 
-    layoutTopologyGraph(latestNodesRef.current, latestEdgesRef.current, {
+    const measuredMap = latestMeasuredRef.current
+    const inputNodes: TopologyFlowNode[] = measuredMap?.size
+      ? latestNodesRef.current.map((n) => {
+          if (isTopologyGroupNode(n)) return n
+          const m = measuredMap.get(n.id)
+          return m ? { ...n, measured: m } : n
+        })
+      : latestNodesRef.current
+
+    layoutTopologyGraph(inputNodes, latestEdgesRef.current, {
       direction,
       density,
       ...latestOptsRef.current,
@@ -740,8 +904,11 @@ export function useTopologyLayout(
             height: typeof item.style?.height === 'number' ? item.style.height : undefined,
           })
         }
-        setPositions(nextMap)
-        setLayoutVersion((v) => v + 1)
+        setLayoutState((prev) => ({
+          positions: nextMap,
+          version: prev.version + 1,
+          completedKey: targetKey,
+        }))
         setIsLayouting(false)
       })
       .catch(() => {
@@ -751,39 +918,38 @@ export function useTopologyLayout(
     return () => {
       cancelled = true
     }
-  }, [enabled, structureKey, direction, density])
+  }, [enabled, targetKey, direction, density])
 
   const mergedNodes = React.useMemo(() => {
-    if (!enabled || positions.size === 0) return nodes
+    const ordered = sortTopologyNodesParentFirst(nodes)
+    if (!enabled || layoutState.positions.size === 0) return ordered
 
-    // Ensure groups always precede leaf nodes
-    const groups: TopologyFlowNode[] = []
-    const leaves: TopologyFlowNode[] = []
+    return ordered.map((n): TopologyFlowNode => {
+      const box = layoutState.positions.get(n.id)
+      if (!box) return n
+      if (isTopologyGroupNode(n)) {
+        return {
+          ...n,
+          position: box.position,
+          ...(box.width !== undefined ? { width: box.width } : {}),
+          ...(box.height !== undefined ? { height: box.height } : {}),
+          style: {
+            ...n.style,
+            ...(box.width !== undefined ? { width: box.width } : {}),
+            ...(box.height !== undefined ? { height: box.height } : {}),
+          },
+        }
+      }
+      return { ...n, position: box.position }
+    })
+  }, [enabled, nodes, layoutState.positions])
 
-    for (const n of nodes) {
-      const box = positions.get(n.id)
-      const updated: TopologyFlowNode = box
-        ? isTopologyGroupNode(n)
-          ? {
-              ...n,
-              position: box.position,
-              style: {
-                ...n.style,
-                ...(box.width !== undefined ? { width: box.width } : {}),
-                ...(box.height !== undefined ? { height: box.height } : {}),
-              },
-            }
-          : { ...n, position: box.position }
-        : n
-
-      if (isTopologyGroupNode(updated)) groups.push(updated)
-      else leaves.push(updated)
-    }
-
-    return [...groups, ...leaves]
-  }, [enabled, nodes, positions])
-
-  return { nodes: mergedNodes, isLayouting, layoutVersion }
+  return {
+    nodes: mergedNodes,
+    isLayouting,
+    layoutVersion: layoutState.version,
+    layoutKey: layoutState.completedKey,
+  }
 }
 
 export interface TopologySelection {

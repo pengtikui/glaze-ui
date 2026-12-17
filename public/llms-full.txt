@@ -1935,7 +1935,7 @@ AI 生成内容的预览面板、文件树和检查点。
 - `layoutOptions: Omit<TopologyLayoutOptions, 'direction' | 'density'>` — Fine-grained ELK layout spacing & algorithm options when `autoLayout` is enabled
 - `fitViewKey: string | number` — Automatically re-fit viewport when `fitViewKey` changes
 - `className: string` — 加在画布容器上，可改尺寸、圆角、底色；容器默认撑满父元素
-- `nodeTypes: ReactFlowProps<TopologyFlowNode, TopologyFlowEdge>['nodeTypes']` — 自定义节点类型，和内置的 `topologyNode`、`topologyGroup` 合并；同名时替换内置节点。尺寸与内置卡片不同的节点，在节点上写 `width` / `height` 供自动布局使用
+- `nodeTypes: ReactFlowProps<TopologyFlowNode, TopologyFlowEdge>['nodeTypes']` — 自定义节点类型，和内置的 `topologyNode`、`topologyGroup` 合并；同名时替换内置节点。自动布局会读取节点真实渲染尺寸；也可写 `width` / `height` 作为首帧估算提示
 - `edgeTypes: ReactFlowProps<TopologyFlowNode, TopologyFlowEdge>['edgeTypes']` — 自定义连线类型，和内置的 `topologyEdge` 合并；同名时替换内置连线
 - `children: React.ReactNode` — Floating overlay children (`TopologyToolbar`, `TopologyLegend`, `TopologyMinimap`, etc.)
 
