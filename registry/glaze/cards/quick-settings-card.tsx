@@ -19,7 +19,7 @@ export function QuickSettingsCard({
   )
   return (
     <Tile size="t" tone={tone} className={className ? `justify-start gap-4 ${className}` : 'justify-start gap-4'}>
-      <span className="font-glaze-display text-[17px] font-extrabold">{title}</span>
+      <span className="font-glaze-display text-[17px] font-semibold">{title}</span>
       <div className="flex flex-col gap-3.5">
         {settings.map((s) => (
           <div key={s.id} className="flex items-center justify-between gap-3">

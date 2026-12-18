@@ -95,7 +95,7 @@ export function SocialFollowerCard({
             type="button"
             onClick={toggleFollow}
             aria-pressed={following}
-            className={`inline-flex h-7 cursor-pointer items-center gap-1 rounded-full px-2.5 text-[12px] font-bold whitespace-nowrap glaze-focus ${PRESS_CLASS}`}
+            className={`inline-flex h-7 cursor-pointer items-center gap-1 rounded-full px-2.5 text-[12px] font-semibold whitespace-nowrap glaze-focus ${PRESS_CLASS}`}
             style={{
               backgroundColor: following ? softBtnBg : theme.ink,
               color: following ? theme.ink : theme.onInk,
@@ -142,12 +142,12 @@ export function SocialFollowerCard({
       <div className="flex items-end justify-between gap-2">
         <div className="flex min-w-0 flex-col gap-0.5">
           <div className="flex items-baseline gap-2">
-            <span className="font-glaze-display text-[32px] leading-10 font-extrabold tracking-[-0.03em] tabular-nums">
+            <span className="font-glaze-display text-[32px] leading-10 font-bold tracking-[-0.03em] tabular-nums">
               {followers}
             </span>
             {delta && (
               <span
-                className="rounded-full px-2 py-0.5 font-glaze-mono text-[12px] font-bold whitespace-nowrap"
+                className="rounded-full px-2 py-0.5 font-glaze-mono text-[12px] font-semibold whitespace-nowrap"
                 style={{
                   backgroundColor: theme.dark ? alpha(theme.ink, 16) : sem.pillBg,
                   color: theme.dark ? theme.ink : sem.ink,

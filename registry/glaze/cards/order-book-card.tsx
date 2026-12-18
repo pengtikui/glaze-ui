@@ -145,7 +145,7 @@ export function OrderBookCard({
       >
         <div className="flex min-w-0 items-baseline gap-2">
           <span
-            className="truncate font-glaze-display text-[22px] leading-7 font-extrabold tracking-[-0.02em] tabular-nums"
+            className="truncate font-glaze-display text-[22px] leading-7 font-semibold tracking-[-0.02em] tabular-nums"
             style={{ color: lastInk }}
           >
             {lastPrice.toFixed(precision)}

@@ -22,7 +22,7 @@ export function NotificationDigestCard({
       <div className="flex items-center justify-between">
         <div className="flex items-center gap-2">
           <Bell size={18} weight="duotone" className="text-glaze-periwinkle-500" />
-          <span className="font-glaze-display text-[17px] font-extrabold">{title}</span>
+          <span className="font-glaze-display text-[17px] font-semibold">{title}</span>
         </div>
         <CountBadge count={unreadCount} hue="coral" />
       </div>

@@ -19,7 +19,7 @@ export function RatingCard({
       <span className="text-[14px] font-medium" style={{ color: theme.soft }}>
         {label}
       </span>
-      <div className="font-glaze-display text-[48px] leading-none font-extrabold tracking-[-0.03em]">
+      <div className="font-glaze-display text-[48px] leading-none font-bold tracking-[-0.03em]">
         {score}
       </div>
       <div className="flex flex-col gap-1">

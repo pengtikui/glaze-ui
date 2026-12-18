@@ -46,7 +46,7 @@ export function SectorHeatmapCard({
   return (
     <Tile size="w" tone={tone} className="justify-start gap-3">
       <div className="flex items-center justify-between gap-2">
-        <span className="truncate font-glaze-display text-[17px] font-extrabold">{title}</span>
+        <span className="truncate font-glaze-display text-[17px] font-semibold">{title}</span>
         <span
           className="flex shrink-0 items-center gap-1 text-[12px] font-medium whitespace-nowrap"
           style={{ color: theme.soft }}
@@ -74,8 +74,8 @@ export function SectorHeatmapCard({
             )}
             style={{ backgroundColor: cellColor(s.changePct, maxPct, theme) }}
           >
-            <span className="truncate text-[12px] leading-4 font-bold">{s.name}</span>
-            <span className="truncate font-glaze-mono text-[12px] leading-4 font-bold tabular-nums">
+            <span className="truncate text-[12px] leading-4 font-semibold">{s.name}</span>
+            <span className="truncate font-glaze-mono text-[12px] leading-4 font-semibold tabular-nums">
               {formatPct(s.changePct)}
             </span>
           </div>

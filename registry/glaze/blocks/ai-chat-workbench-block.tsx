@@ -107,7 +107,7 @@ export function AiChatWorkbenchBlock() {
     <Tile tone="white" className="h-[560px] gap-3 p-4">
       <div className="flex flex-wrap items-center justify-between gap-2 px-2">
         <div className="flex items-center gap-2.5">
-          <span className="font-glaze-display text-[17px] font-extrabold text-glaze-sky-900">
+          <span className="font-glaze-display text-[17px] font-semibold text-glaze-sky-900">
             AI 对话
           </span>
           <AiModelSelector value={model} onValueChange={setModel}>
@@ -212,12 +212,12 @@ export function AiChatWorkbenchBlock() {
                   <div className="grid grid-cols-2 gap-3">
                     <div className="rounded-tile bg-glaze-mint-100 p-5 text-glaze-mint-900">
                       <div className="text-[12px] leading-[16px] font-medium opacity-75">边缘节点</div>
-                      <div className="mt-2 font-glaze-display text-[32px] leading-[36px] font-extrabold tracking-[-0.02em]">在线</div>
+                      <div className="mt-2 font-glaze-display text-[32px] leading-[36px] font-bold">在线</div>
                       <div className="mt-1 text-[12px] leading-[16px] opacity-80">24/24 健康</div>
                     </div>
                     <div className="rounded-tile bg-glaze-sky-100 p-5 text-glaze-sky-900">
                       <div className="text-[12px] leading-[16px] font-medium opacity-75">实时 QPS</div>
-                      <div className="mt-2 font-glaze-display text-[32px] leading-[36px] font-extrabold tracking-[-0.02em] tabular-nums">
+                      <div className="mt-2 font-glaze-display text-[32px] leading-[36px] font-bold tracking-[-0.02em] tabular-nums">
                         54.2k
                       </div>
                       <div className="mt-1 text-[12px] leading-[16px] font-semibold text-glaze-mint-700">+18% 环比</div>

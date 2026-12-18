@@ -234,7 +234,7 @@ function DataTableShowcaseDemo() {
         table={table}
         density={density}
         renderSubComponent={(row) => (
-          <div className="text-[12.5px] leading-relaxed text-glaze-n700">
+          <div className="text-[13px] leading-relaxed text-glaze-n700">
             <strong className="text-glaze-n900">运行备注：</strong>
             {row.original.notes}
           </div>
@@ -279,11 +279,11 @@ function SidebarHeroDemo() {
         <Sidebar>
           <SidebarHeader>
             <div className="flex items-center gap-2.5 rounded-[16px] bg-glaze-n25 px-2.5 py-2">
-              <span className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-[10px] bg-glaze-periwinkle-100 font-glaze-display text-[12px] font-extrabold text-glaze-periwinkle-700">
+              <span className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-[10px] bg-glaze-periwinkle-100 font-glaze-display text-[12px] font-semibold text-glaze-periwinkle-700">
                 云帆
               </span>
               <div className="min-w-0 flex-1 overflow-hidden group-data-[state=collapsed]/sidebar:hidden">
-                <div className="truncate font-glaze-display text-[13px] font-extrabold text-glaze-n900">
+                <div className="truncate font-glaze-display text-[13px] font-semibold text-glaze-n900">
                   云帆科技
                 </div>
                 <div className="truncate text-[11px] text-glaze-n600">企业版</div>
@@ -356,7 +356,7 @@ function SidebarHeroDemo() {
             <div className="flex items-center gap-2.5 px-1.5 py-1">
               <Avatar hue="sky" size="sm"><AvatarFallback>林</AvatarFallback></Avatar>
               <div className="min-w-0 flex-1 overflow-hidden group-data-[state=collapsed]/sidebar:hidden">
-                <div className="truncate text-[12.5px] font-bold text-glaze-n900">林一</div>
+                <div className="truncate text-[13px] font-bold text-glaze-n900">林一</div>
                 <div className="truncate text-[11px] text-glaze-n600">管理员</div>
               </div>
             </div>
@@ -367,12 +367,12 @@ function SidebarHeroDemo() {
         <SidebarInset>
           <header className="flex items-center gap-2 rounded-[18px] bg-glaze-n0 px-3.5 py-2">
             <SidebarTrigger />
-            <span className="font-glaze-display text-[14px] font-extrabold text-glaze-sky-900">
+            <span className="font-glaze-display text-[14px] font-semibold text-glaze-sky-900">
               {page.title}
             </span>
           </header>
           <div className="flex flex-1 flex-col justify-center rounded-tile bg-glaze-n0 p-6">
-            <span className="font-glaze-display text-[18px] font-extrabold text-glaze-n900">
+            <span className="font-glaze-display text-[18px] font-semibold text-glaze-n900">
               {page.summary}
             </span>
           </div>
@@ -463,7 +463,7 @@ function SidebarVariantsDemo() {
             <div className="flex h-full flex-col gap-3 p-4">
               <div className="flex items-center gap-2">
                 <SidebarTrigger />
-                <span className="font-glaze-display text-[14px] font-extrabold text-glaze-sky-900">
+                <span className="font-glaze-display text-[14px] font-semibold text-glaze-sky-900">
                   variant=&quot;{variant}&quot; · collapsible=&quot;{collapsible}&quot;
                 </span>
               </div>
@@ -1287,7 +1287,7 @@ export function Example() {
                   className="flex h-24 w-32 shrink-0 flex-col justify-between rounded-[16px] bg-glaze-n0 p-3"
                 >
                   <HueTag hue={hue} size="xs">{hue}</HueTag>
-                  <span className="font-glaze-display text-[18px] font-extrabold">0{idx + 1}</span>
+                  <span className="font-glaze-display text-[18px] font-semibold">0{idx + 1}</span>
                 </div>
               ))}
             </div>
@@ -1391,7 +1391,7 @@ export function Example() {
         render: () => (
           <Tile tone="white" className="w-full max-w-sm">
             <div className="flex items-center justify-between">
-              <span className="font-glaze-display text-[17px] font-extrabold text-glaze-sky-900">华东主集群</span>
+              <span className="font-glaze-display text-[17px] font-semibold text-glaze-sky-900">华东主集群</span>
               <HueTag hue="mint" size="xs">运行中</HueTag>
             </div>
             <p className="m-0 mt-1 text-[13px] text-glaze-n700">cn-sh-01 · Kubernetes 1.31</p>
@@ -1522,7 +1522,7 @@ export function Example() {
           <div className="grid w-full grid-cols-1 gap-4 sm:grid-cols-2">
             <DirectionProvider direction="ltr">
               <div dir="ltr" className="flex flex-col gap-3 rounded-[18px] bg-glaze-n25 p-4">
-                <span className="text-[12px] font-bold text-glaze-n600">从左到右</span>
+                <span className="text-[12px] font-semibold text-glaze-n600">从左到右</span>
                 <Slider defaultValue={70} hue="sky">
                   <div className="flex items-center justify-between">
                     <SliderLabel>进度</SliderLabel>
@@ -1534,7 +1534,7 @@ export function Example() {
             </DirectionProvider>
             <DirectionProvider direction="rtl">
               <div dir="rtl" className="flex flex-col gap-3 rounded-[18px] bg-glaze-n25 p-4">
-                <span className="text-[12px] font-bold text-glaze-n600">从右到左</span>
+                <span className="text-[12px] font-semibold text-glaze-n600">从右到左</span>
                 <Slider defaultValue={70} hue="periwinkle">
                   <div className="flex items-center justify-between">
                     <SliderLabel>التقدم</SliderLabel>

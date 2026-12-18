@@ -25,12 +25,12 @@ export function QuotaCard({
         <span className="text-[14px] font-medium" style={{ color: theme.soft }}>
           {label}
         </span>
-        <span className="text-[12px] font-bold" style={{ color: theme.accent }}>
+        <span className="text-[12px] font-semibold" style={{ color: theme.accent }}>
           {pct}%
         </span>
       </div>
       <div className="flex flex-wrap items-baseline gap-1.5">
-        <span className="font-glaze-display text-[32px] leading-none font-extrabold tabular-nums">
+        <span className="font-glaze-display text-[32px] leading-none font-bold tabular-nums">
           {used.toLocaleString()}
         </span>
         <span className="text-[14px] font-medium whitespace-nowrap" style={{ color: theme.soft }}>

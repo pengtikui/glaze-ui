@@ -498,7 +498,7 @@ function InspectorDrawerContent({
               {item.tags.slice(0, 5).map((tag) => (
                 <span
                   key={tag}
-                  className="rounded-full bg-glaze-n25 px-2 py-0.5 font-glaze-mono text-[10.5px] text-glaze-n600"
+                  className="rounded-full bg-glaze-n25 px-2 py-0.5 font-glaze-mono text-[11px] text-glaze-n600"
                 >
                   {tag}
                 </span>
@@ -727,7 +727,7 @@ export function IconsIndexPage({ hideHeader = false }: { hideHeader?: boolean } 
         <header className="flex flex-wrap items-end justify-between gap-4">
           <div className="flex flex-col gap-1.5">
             <div className="flex flex-wrap items-baseline gap-3">
-              <h1 className="m-0 font-glaze-display text-[34px] leading-10 font-extrabold tracking-[-0.02em] text-glaze-sky-900">
+              <h1 className="m-0 font-glaze-display text-[34px] leading-10 font-bold text-glaze-sky-900">
                 图标
               </h1>
               <span className="font-glaze-mono text-[13px] font-semibold text-glaze-n600 tabular-nums">
@@ -743,7 +743,7 @@ export function IconsIndexPage({ hideHeader = false }: { hideHeader?: boolean } 
               <button
                 type="button"
                 onClick={copyCli}
-                className="hidden cursor-pointer items-center gap-1.5 rounded-full bg-glaze-n0 px-3 py-1 font-glaze-mono text-[11.5px] font-medium text-glaze-n700 transition-colors hover:bg-glaze-n100 hover:text-glaze-n900 md:inline-flex"
+                className="hidden cursor-pointer items-center gap-1.5 rounded-full bg-glaze-n0 px-3 py-1 font-glaze-mono text-[12px] font-medium text-glaze-n700 transition-colors hover:bg-glaze-n100 hover:text-glaze-n900 md:inline-flex"
               >
                 {cliCopied ? (
                   <Check size={12} weight="bold" className="text-glaze-mint-500" />
@@ -801,7 +801,7 @@ export function IconsIndexPage({ hideHeader = false }: { hideHeader?: boolean } 
                 }}
                 title="按分类自动配色"
                 className={cn(
-                  'inline-flex h-7 cursor-pointer items-center gap-1 rounded-full px-2.5 text-[11.5px] font-semibold transition-colors',
+                  'inline-flex h-7 cursor-pointer items-center gap-1 rounded-full px-2.5 text-[12px] font-semibold transition-colors',
                   hueMode === 'semantic'
                     ? 'bg-glaze-inverse text-glaze-on-inverse'
                     : 'bg-glaze-n25 text-glaze-n700 hover:bg-glaze-n100',
@@ -848,7 +848,7 @@ export function IconsIndexPage({ hideHeader = false }: { hideHeader?: boolean } 
                     type="button"
                     onClick={() => setSurface(v)}
                     className={cn(
-                      'h-7 cursor-pointer rounded-full px-2.5 text-[11.5px] font-semibold transition-colors',
+                      'h-7 cursor-pointer rounded-full px-2.5 text-[12px] font-semibold transition-colors',
                       surface === v
                         ? 'bg-glaze-sky-900 text-glaze-on-inverse'
                         : 'text-glaze-n700 hover:text-glaze-n900',
@@ -897,7 +897,7 @@ export function IconsIndexPage({ hideHeader = false }: { hideHeader?: boolean } 
                   type="button"
                   onClick={() => setMotionEnabled((m) => !m)}
                   className={cn(
-                    'h-8 cursor-pointer rounded-full px-3 text-[11.5px] font-semibold transition-colors',
+                    'h-8 cursor-pointer rounded-full px-3 text-[12px] font-semibold transition-colors',
                     motionEnabled
                       ? 'bg-glaze-mint-100 text-glaze-mint-700'
                       : 'bg-glaze-n25 text-glaze-n700',

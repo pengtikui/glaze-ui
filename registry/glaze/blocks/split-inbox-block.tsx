@@ -165,7 +165,7 @@ export function SplitInboxBlock() {
                           <span className="text-[14px] leading-[20px] font-bold text-glaze-n900">{t.sender}</span>
                           {t.unread && <span className="h-2 w-2 rounded-full bg-glaze-sky-500" />}
                         </div>
-                        <span className="text-[12px] leading-[16px] text-glaze-n500">{t.time}</span>
+                        <span className="text-[12px] leading-[16px] text-glaze-n600">{t.time}</span>
                       </div>
                       <div className="truncate text-[14px] leading-[20px] font-semibold text-glaze-sky-900">
                         {t.subject}
@@ -189,7 +189,7 @@ export function SplitInboxBlock() {
                   <div className="flex items-center gap-3">
                     <Avatar hue={active.hue} size="md"><AvatarFallback>{active.initials}</AvatarFallback></Avatar>
                     <div>
-                      <h3 className="m-0 font-glaze-display text-[17px] font-extrabold text-glaze-sky-900">
+                      <h3 className="m-0 font-glaze-display text-[17px] font-semibold text-glaze-sky-900">
                         {active.subject}
                       </h3>
                       <div className="mt-1 flex items-center gap-2 text-[12px] text-glaze-n600">

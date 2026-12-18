@@ -216,9 +216,9 @@ export function AiConfirmationTitle({ className, children, ...props }: React.Com
       className={cn('flex flex-wrap items-center gap-2', className)}
       {...props}
     >
-      <span className="font-glaze-display text-[14px] font-extrabold">{children}</span>
+      <span className="font-glaze-display text-[14px] font-semibold">{children}</span>
       <span
-        className="rounded-full px-2 py-0.5 text-[12px] font-bold"
+        className="rounded-full px-2 py-0.5 text-[12px] font-semibold"
         style={{ backgroundColor: palette[100], color: palette[700] }}
       >
         {RISK_LABEL[risk]}

@@ -222,7 +222,7 @@ export function AiCodeBlockTitle({ className, children, ...props }: React.Compon
       {children && (
         <span
           className={cn(
-            'rounded-full px-2 py-0.5 font-glaze-mono text-[12px] font-bold uppercase',
+            'rounded-full px-2 py-0.5 font-glaze-mono text-[12px] font-semibold uppercase',
             isDark ? 'bg-glaze-n0/10 text-glaze-periwinkle-300' : 'bg-glaze-n0 text-glaze-n600',
           )}
         >

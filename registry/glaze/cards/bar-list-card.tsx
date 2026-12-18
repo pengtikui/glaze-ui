@@ -32,7 +32,7 @@ export function BarListCard({
         {label}
       </span>
       <span className="flex flex-col gap-0.5">
-        <span className="font-glaze-display text-[48px] leading-[50px] font-extrabold tracking-[-0.03em]">
+        <span className="font-glaze-display text-[48px] leading-[50px] font-bold tracking-[-0.03em]">
           {bigValue}
           {bigUnit && <span className="text-[32px]">{bigUnit}</span>}
         </span>

@@ -385,7 +385,7 @@ function FlowTile({ flows, unit }: { flows: MarketCapitalFlow[]; unit: string })
       <div className="flex items-baseline justify-between gap-2 rounded-control bg-glaze-n25 px-3 py-2.5">
         <span className="text-[12px] leading-[16px] text-glaze-n700">主力净流入</span>
         <span
-          className="font-glaze-display text-[17px] leading-[24px] font-extrabold tabular-nums"
+          className="font-glaze-display text-[17px] leading-[24px] font-semibold tabular-nums"
           style={{ color: net >= 0 ? TREND_HUES.up[700] : TREND_HUES.down[700] }}
         >
           {signed(net)}
@@ -419,7 +419,7 @@ export function MarketOverviewBlock({
     <div className={cn('flex flex-col gap-4', className)}>
       <div className="flex flex-wrap items-end justify-between gap-3">
         <div className="flex flex-col gap-0.5">
-          <span className="font-glaze-display text-[22px] leading-[28px] font-extrabold text-glaze-sky-900">{title}</span>
+          <span className="font-glaze-display text-[22px] leading-[28px] font-semibold text-glaze-sky-900">{title}</span>
           {subtitle && <span className="text-[14px] leading-[20px] text-glaze-n600">{subtitle}</span>}
         </div>
         <div className="flex flex-wrap items-center gap-2">

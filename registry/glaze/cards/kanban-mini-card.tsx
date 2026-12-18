@@ -17,7 +17,7 @@ export function KanbanMiniCard({
 }) {
   return (
     <Tile size="l" tone={tone} className="justify-start gap-4">
-      <span className="font-glaze-display text-[22px] font-extrabold">{title}</span>
+      <span className="font-glaze-display text-[22px] font-semibold">{title}</span>
       <div className="grid flex-1 grid-cols-2 gap-3">
         {columns.slice(0, 2).map((col) => (
           <div key={col.name} className="flex flex-col gap-2.5 rounded-overlay bg-glaze-n25 p-3.5">
@@ -25,7 +25,7 @@ export function KanbanMiniCard({
               <HueTag hue={col.hue} size="sm">
                 {col.name}
               </HueTag>
-              <span className="font-glaze-mono text-[12px] font-bold text-glaze-n500">
+              <span className="font-glaze-mono text-[12px] font-semibold text-glaze-n600">
                 {col.cards.length}
               </span>
             </div>

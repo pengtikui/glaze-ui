@@ -42,7 +42,7 @@ export function InteractiveAnalyticsCard({
     <Tile size="f" tone={tone} className="gap-5">
       <div className="flex flex-wrap items-start justify-between gap-3">
         <div>
-          <div className="font-glaze-display text-[22px] font-extrabold">{title}</div>
+          <div className="font-glaze-display text-[22px] font-semibold">{title}</div>
           {subtitle && (
             <div className="mt-0.5 text-[14px]" style={{ color: theme.soft }}>
               {subtitle}
@@ -78,7 +78,7 @@ export function InteractiveAnalyticsCard({
               <div className="text-[12px]" style={{ color: theme.soft }}>
                 {s.label}
               </div>
-              <div className="mt-0.5 font-glaze-display text-[22px] leading-7 font-extrabold">
+              <div className="mt-0.5 font-glaze-display text-[22px] leading-7 font-semibold">
                 {s.value}
               </div>
             </div>

@@ -22,8 +22,8 @@ export function ChecklistCard({
   return (
     <Tile size="t" tone={tone} className="justify-start gap-4">
       <div className="flex items-center justify-between">
-        <span className="font-glaze-display text-[17px] font-extrabold">{title}</span>
-        <span className="font-glaze-mono text-[12px] font-bold" style={{ color: theme.soft }}>
+        <span className="font-glaze-display text-[17px] font-semibold">{title}</span>
+        <span className="font-glaze-mono text-[12px] font-semibold" style={{ color: theme.soft }}>
           {doneCount}/{items.length}
         </span>
       </div>

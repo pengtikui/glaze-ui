@@ -67,7 +67,7 @@ export function PricingComparisonBlock({
     <section className="flex flex-col gap-6">
       <div className="flex flex-wrap items-end justify-between gap-4">
         <div>
-          <h2 className="m-0 font-glaze-display text-[22px] leading-[28px] font-extrabold text-glaze-sky-900">
+          <h2 className="m-0 font-glaze-display text-[22px] leading-[28px] font-semibold text-glaze-sky-900">
             {title}
           </h2>
           {subtitle && <p className="m-0 mt-1 text-[14px] leading-[20px] text-glaze-n700">{subtitle}</p>}
@@ -113,7 +113,7 @@ export function PricingComparisonBlock({
             <Tile key={plan.id} tone={plan.tone} size="s" className="justify-between gap-6 p-7">
               <div className="flex flex-col gap-3">
                 <div className="flex items-center justify-between gap-2">
-                  <span className="font-glaze-display text-[22px] leading-[28px] font-extrabold">
+                  <span className="font-glaze-display text-[22px] leading-[28px] font-semibold">
                     {plan.name}
                   </span>
                   {plan.badge && (
@@ -124,7 +124,7 @@ export function PricingComparisonBlock({
                 </div>
 
                 <div className="flex items-baseline gap-1.5">
-                  <span className="font-glaze-display text-[32px] leading-[36px] font-extrabold tracking-[-0.02em] tabular-nums">
+                  <span className="font-glaze-display text-[32px] leading-[36px] font-bold tracking-[-0.02em] tabular-nums">
                     {unitPrice === 0 ? '免费' : `¥${unitPrice}`}
                   </span>
                   {unitPrice > 0 && (

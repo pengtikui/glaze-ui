@@ -35,7 +35,7 @@ export function MediaPlayerCard({
             surface="tinted"
           />
           <div className="min-w-0 flex-1">
-            <div className="truncate font-glaze-display text-[17px] font-extrabold">{title}</div>
+            <div className="truncate font-glaze-display text-[17px] font-semibold">{title}</div>
             <div className="truncate text-[12px]" style={{ color: theme.soft }}>
               {artist}
             </div>

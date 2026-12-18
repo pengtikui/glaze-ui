@@ -57,7 +57,7 @@ function SiteHeaderShell({
               <div className="flex flex-col gap-6 pb-12">
                 {docsNav.length > 0 && (
                   <div className="flex flex-col gap-1">
-                    <span className="px-3 text-[11px] font-bold tracking-[0.06em] text-glaze-n500 uppercase">
+                    <span className="px-3 text-[11px] font-semibold tracking-[0.06em] text-glaze-n600 uppercase">
                       指南
                     </span>
                     {docsNav.map((item) => {
@@ -85,7 +85,7 @@ function SiteHeaderShell({
                   const items = cat.items
                   return (
                     <div key={cat.title} className="flex flex-col gap-0.5">
-                      <span className="mb-1 px-3 text-[11px] font-bold tracking-[0.06em] text-glaze-n500 uppercase">
+                      <span className="mb-1 px-3 text-[11px] font-semibold tracking-[0.06em] text-glaze-n600 uppercase">
                         {cat.title} ({items.length})
                       </span>
                       {items.map((c) => {
@@ -104,7 +104,7 @@ function SiteHeaderShell({
                             )}
                           >
                             <span className="truncate">{c.title}</span>
-                            <span className="shrink-0 text-[11px] text-glaze-n500">{c.cnTitle}</span>
+                            <span className="shrink-0 text-[11px] text-glaze-n600">{c.cnTitle}</span>
                           </a>
                         )
                       })}

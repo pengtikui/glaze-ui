@@ -27,7 +27,7 @@ export function CodeDeployCard({
       <div className="flex items-center justify-between gap-3">
         <div className="flex min-w-0 items-center gap-2">
           <GitBranch size={18} weight="bold" className="shrink-0" style={{ color: theme.accent }} />
-          <span className="truncate font-glaze-display text-[17px] font-extrabold">{repo}</span>
+          <span className="truncate font-glaze-display text-[17px] font-semibold">{repo}</span>
         </div>
         <StatusPill status={status} size="sm">{statusLabel}</StatusPill>
       </div>

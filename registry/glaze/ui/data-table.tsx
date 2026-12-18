@@ -491,7 +491,7 @@ export function DataTableEmpty({
       <span className="inline-flex h-10 w-10 items-center justify-center rounded-full bg-glaze-n25 text-glaze-n500">
         <FadersHorizontal size={18} weight="duotone" />
       </span>
-      <span className="font-glaze-display text-[15px] font-extrabold text-glaze-n900">{title}</span>
+      <span className="font-glaze-display text-[15px] font-semibold text-glaze-n900">{title}</span>
       {description && <span className="text-[12px] text-glaze-n600">{description}</span>}
       <div className="mt-1 flex items-center gap-2 empty:hidden">{children}</div>
     </div>
@@ -521,7 +521,7 @@ export function DataTableTitle({ className, ...props }: React.ComponentProps<'h2
     <h2
       data-slot="data-table-title"
       className={cn(
-        'm-0 font-glaze-display text-[22px] leading-7 font-extrabold text-glaze-n900',
+        'm-0 font-glaze-display text-[22px] leading-7 font-semibold text-glaze-n900',
         className,
       )}
       {...props}
@@ -765,7 +765,7 @@ export function DataTableColumnToggle<TData extends RowData>({
         <Columns size={14} weight="duotone" />
         <span>列设置</span>
         {hiddenCount > 0 && (
-          <span className="rounded-full bg-glaze-periwinkle-100 px-1.5 py-0.5 font-glaze-mono text-[12px] font-bold text-glaze-periwinkle-700">
+          <span className="rounded-full bg-glaze-periwinkle-100 px-1.5 py-0.5 font-glaze-mono text-[12px] font-semibold text-glaze-periwinkle-700">
             -{hiddenCount}
           </span>
         )}
@@ -828,7 +828,7 @@ export function DataTableSelectionBar<TData extends RowData>({
       {...props}
     >
       <div className="flex items-center gap-2.5">
-        <span className="inline-flex h-6 min-w-6 items-center justify-center rounded-full bg-glaze-periwinkle-700 px-2 font-glaze-mono text-[12px] font-bold text-glaze-on-inverse">
+        <span className="inline-flex h-6 min-w-6 items-center justify-center rounded-full bg-glaze-periwinkle-700 px-2 font-glaze-mono text-[12px] font-semibold text-glaze-on-inverse">
           {count}
         </span>
         <span className="text-[14px] font-bold text-glaze-periwinkle-900">已选 {count} 条</span>
@@ -913,7 +913,7 @@ export function DataTablePagination<TData extends RowData>({
 
       <div className="flex flex-wrap items-center gap-2.5">
         <div className="flex items-center gap-1.5">
-          <span className="hidden text-[12px] text-glaze-n500 sm:inline">每页</span>
+          <span className="hidden text-[12px] text-glaze-n600 sm:inline">每页</span>
           <Select
             items={sizeItems}
             value={String(pageSize)}
@@ -957,7 +957,7 @@ export function DataTablePagination<TData extends RowData>({
 
           {getVisiblePageNumbers(pageIndex, pageCount).map((p, i) =>
             p === 'ellipsis' ? (
-              <span key={`el-${i}`} className="px-1.5 text-[12px] text-glaze-n500">
+              <span key={`el-${i}`} className="px-1.5 text-[12px] text-glaze-n600">
                 …
               </span>
             ) : (
@@ -967,7 +967,7 @@ export function DataTablePagination<TData extends RowData>({
                 aria-current={p === pageIndex ? 'page' : undefined}
                 onClick={() => table.setPageIndex(p)}
                 className={cn(
-                  'inline-flex h-8 min-w-8 cursor-pointer items-center justify-center rounded-full px-2 font-glaze-mono text-[12px] font-bold transition-colors',
+                  'inline-flex h-8 min-w-8 cursor-pointer items-center justify-center rounded-full px-2 font-glaze-mono text-[12px] font-semibold transition-colors',
                   p === pageIndex
                     ? 'bg-glaze-inverse text-glaze-on-inverse'
                     : 'bg-transparent text-glaze-n700 hover:bg-glaze-n50 hover:text-glaze-n900',

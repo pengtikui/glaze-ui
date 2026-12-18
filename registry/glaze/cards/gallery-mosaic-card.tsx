@@ -15,7 +15,7 @@ export function GalleryMosaicCard({
   return (
     <Tile size="l" tone={tone} className="justify-between gap-4">
       <div className="flex items-center justify-between">
-        <span className="font-glaze-display text-[22px] font-extrabold">{title}</span>
+        <span className="font-glaze-display text-[22px] font-semibold">{title}</span>
         <span className="text-[12px] font-semibold text-glaze-n600">{count}</span>
       </div>
       <div className="grid flex-1 grid-cols-2 gap-3">
@@ -28,7 +28,7 @@ export function GalleryMosaicCard({
               color: HUE_PALETTES[al.hue][900],
             }}
           >
-            <div className="font-glaze-display text-[17px] font-extrabold">{al.title}</div>
+            <div className="font-glaze-display text-[17px] font-semibold">{al.title}</div>
             <div className="text-[12px]" style={{ color: HUE_PALETTES[al.hue][700] }}>
               {al.items}
             </div>

@@ -72,7 +72,7 @@ export function SocialLinksStackCard({
         <Avatar hue={avatarHue} size="lg"><AvatarImage src={avatarSrc} alt={name} /><AvatarFallback>{initials}</AvatarFallback></Avatar>
         <div className="flex max-w-full flex-col items-center gap-0.5">
           <div className="flex max-w-full items-center gap-1">
-            <span className="truncate font-glaze-display text-[17px] font-extrabold">{name}</span>
+            <span className="truncate font-glaze-display text-[17px] font-semibold">{name}</span>
             {verified && (
               <SealCheck
                 size={15}
@@ -119,7 +119,7 @@ export function SocialLinksStackCard({
             <div className="flex shrink-0 items-center gap-1.5">
               {item.badge && (
                 <span
-                  className="rounded-full px-2 py-0.5 font-glaze-mono text-[12px] font-bold whitespace-nowrap"
+                  className="rounded-full px-2 py-0.5 font-glaze-mono text-[12px] font-semibold whitespace-nowrap"
                   style={{ backgroundColor: badgeBg, color: theme.ink }}
                 >
                   {item.badge}

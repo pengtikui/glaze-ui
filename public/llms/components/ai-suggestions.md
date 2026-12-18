@@ -190,17 +190,17 @@ export function AiQueue({
       {...props}
     >
       <div className="flex items-center justify-between gap-2">
-        <span className="font-glaze-display text-[14px] font-extrabold text-glaze-n900">
+        <span className="font-glaze-display text-[14px] font-semibold text-glaze-n900">
           {title}
         </span>
-        <span className="rounded-full bg-glaze-n0 px-2.5 py-0.5 font-glaze-mono text-[12px] font-bold text-glaze-periwinkle-700">
+        <span className="rounded-full bg-glaze-n0 px-2.5 py-0.5 font-glaze-mono text-[12px] font-semibold text-glaze-periwinkle-700">
           {completed.length}/{items.length}
         </span>
       </div>
 
       {remaining.length > 0 && (
         <div className="flex flex-col gap-1">
-          <span className="px-1 text-[12px] font-bold tracking-[0.04em] text-glaze-n500 uppercase">
+          <span className="px-1 text-[12px] font-semibold tracking-[0.04em] text-glaze-n600 uppercase">
             待执行 ({remaining.length})
           </span>
           {remaining.map((item) => (
@@ -226,7 +226,7 @@ export function AiQueue({
                 <span className="truncate">{item.title}</span>
               </div>
               {item.meta && (
-                <span className="shrink-0 font-glaze-mono text-[12px] text-glaze-n500">
+                <span className="shrink-0 font-glaze-mono text-[12px] text-glaze-n600">
                   {item.meta}
                 </span>
               )}
@@ -237,7 +237,7 @@ export function AiQueue({
 
       {showCompleted && completed.length > 0 && (
         <div className="flex flex-col gap-1">
-          <span className="px-1 text-[12px] font-bold tracking-[0.04em] text-glaze-n500 uppercase">
+          <span className="px-1 text-[12px] font-semibold tracking-[0.04em] text-glaze-n600 uppercase">
             已完成 ({completed.length})
           </span>
           {completed.map((item) => (
@@ -257,7 +257,7 @@ export function AiQueue({
                 <span className="truncate line-through decoration-glaze-n300">{item.title}</span>
               </div>
               {item.meta && (
-                <span className="shrink-0 font-glaze-mono text-[12px] text-glaze-n500">
+                <span className="shrink-0 font-glaze-mono text-[12px] text-glaze-n600">
                   {item.meta}
                 </span>
               )}

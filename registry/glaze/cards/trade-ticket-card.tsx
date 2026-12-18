@@ -149,7 +149,7 @@ export function TradeTicketCard({
     <Tile size="l" tone={tone} className="justify-start gap-3">
       <div className="flex items-center justify-between gap-3">
         <div className="min-w-0">
-          <div className="truncate font-glaze-display text-[22px] leading-6 font-extrabold">
+          <div className="truncate font-glaze-display text-[22px] leading-6 font-semibold">
             {name}
           </div>
           <div className="font-glaze-mono text-[12px] font-semibold" style={{ color: theme.soft }}>
@@ -160,7 +160,7 @@ export function TradeTicketCard({
           <div className="text-[12px]" style={{ color: theme.soft }}>
             最新价
           </div>
-          <div className="font-glaze-display text-[22px] leading-7 font-extrabold tracking-[-0.02em] tabular-nums">
+          <div className="font-glaze-display text-[22px] leading-7 font-semibold tracking-[-0.02em] tabular-nums">
             {lastPrice.toFixed(precision)}
           </div>
         </div>
@@ -276,7 +276,7 @@ export function TradeTicketCard({
               <dt className="text-[12px] leading-4 whitespace-nowrap" style={{ color: theme.soft }}>
                 {s.label}
               </dt>
-              <dd className="m-0 max-w-full truncate font-glaze-display text-[14px] leading-5 font-extrabold tabular-nums">
+              <dd className="m-0 max-w-full truncate font-glaze-display text-[14px] leading-5 font-semibold tabular-nums">
                 {s.value}
               </dd>
             </div>

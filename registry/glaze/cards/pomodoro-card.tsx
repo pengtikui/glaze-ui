@@ -35,7 +35,7 @@ export function PomodoroCard({
           <Timer size={16} weight="bold" />
           <span>番茄钟</span>
         </div>
-        <div className="font-glaze-display text-[48px] leading-none font-extrabold tracking-[-0.03em]">
+        <div className="font-glaze-display text-[48px] leading-none font-bold tracking-[-0.03em]">
           {mm}:{ss}
         </div>
         <span className="text-[12px]" style={{ color: theme.soft }}>

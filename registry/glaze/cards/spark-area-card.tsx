@@ -45,7 +45,7 @@ export function SparkAreaCard({
         )}
       </div>
       <div className="flex items-baseline gap-1.5">
-        <span className="font-glaze-display text-[48px] leading-[50px] font-extrabold tracking-[-0.03em]">
+        <span className="font-glaze-display text-[48px] leading-[50px] font-bold tracking-[-0.03em]">
           {value}
         </span>
         {unit && (

@@ -216,7 +216,7 @@ export function TableCaption({ className, ...props }: React.ComponentProps<'capt
   return (
     <caption
       data-slot="table-caption"
-      className={cn('mt-3 text-[12px] text-glaze-n500', className)}
+      className={cn('mt-3 text-[12px] text-glaze-n600', className)}
       {...props}
     />
   )

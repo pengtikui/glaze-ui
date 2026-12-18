@@ -128,7 +128,7 @@ export function AssetAllocationCard({
                   >
                     {row.pct}%
                   </span>
-                  <span className="w-20 shrink-0 text-right font-glaze-display font-extrabold whitespace-nowrap tabular-nums">
+                  <span className="w-20 shrink-0 text-right font-glaze-display font-bold whitespace-nowrap tabular-nums">
                     {row.amount}
                   </span>
                   {hasDelta && (

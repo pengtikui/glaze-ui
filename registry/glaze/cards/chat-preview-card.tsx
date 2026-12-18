@@ -44,7 +44,7 @@ export function ChatPreviewCard({
   return (
     <Tile size="l" tone={tone} className="justify-between gap-3">
       <div className="flex items-center justify-between gap-2">
-        <span className="font-glaze-display text-[17px] font-extrabold">{channel}</span>
+        <span className="font-glaze-display text-[17px] font-semibold">{channel}</span>
         <StatusPill status="normal" size="sm">{onlineLabel}</StatusPill>
       </div>
 
@@ -60,7 +60,7 @@ export function ChatPreviewCard({
                   className={
                     m.mine
                       ? 'mt-1 text-right text-[12px] text-glaze-n0/65'
-                      : 'mt-1 text-[12px] text-glaze-n500'
+                      : 'mt-1 text-[12px] text-glaze-n600'
                   }
                 >
                   {m.sender} · {m.time}

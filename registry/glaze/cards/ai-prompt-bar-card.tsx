@@ -61,7 +61,7 @@ export function AiPromptBarCard({
   return (
     <Tile size="w" tone={tone} className="justify-between gap-3">
       <div className="flex flex-wrap items-center justify-between gap-2">
-        <span className="font-glaze-display text-[17px] font-extrabold">{title}</span>
+        <span className="font-glaze-display text-[17px] font-semibold">{title}</span>
         {lastSent && (
           <span className="max-w-[240px] truncate rounded-full bg-glaze-periwinkle-100 px-2.5 py-0.5 text-[12px] font-semibold text-glaze-periwinkle-900">
             已发送：{lastSent}

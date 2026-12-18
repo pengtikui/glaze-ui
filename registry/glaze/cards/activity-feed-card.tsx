@@ -13,7 +13,7 @@ export function ActivityFeedCard({
 }) {
   return (
     <Tile size="l" tone={tone} className="justify-start gap-4">
-      <span className="font-glaze-display text-[22px] font-extrabold">{title}</span>
+      <span className="font-glaze-display text-[22px] font-semibold">{title}</span>
       <div className="flex flex-1 flex-col justify-between gap-2.5">
         {feed.map((f, i) => (
           <div
@@ -27,7 +27,7 @@ export function ActivityFeedCard({
                 <span className="text-glaze-n700">{f.action}</span>{' '}
                 <span className="font-semibold text-glaze-periwinkle-700">{f.target}</span>
               </div>
-              <div className="mt-0.5 text-[12px] text-glaze-n500">{f.time}</div>
+              <div className="mt-0.5 text-[12px] text-glaze-n600">{f.time}</div>
             </div>
           </div>
         ))}

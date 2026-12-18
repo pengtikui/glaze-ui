@@ -185,7 +185,7 @@ export function AutocompleteLabel({
     <BaseAutocomplete.GroupLabel
       data-slot="autocomplete-label"
       className={cn(
-        'px-3 py-1.5 text-[12px] font-bold tracking-wide text-glaze-n500 uppercase',
+        'px-3 py-1.5 text-[12px] font-semibold tracking-wide text-glaze-n600 uppercase',
         className,
       )}
       {...props}

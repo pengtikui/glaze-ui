@@ -13,7 +13,7 @@ export function FunnelCard({
   const theme = TILE_THEMES[tone]
   return (
     <Tile size="t" tone={tone} className="justify-start gap-4">
-      <span className="font-glaze-display text-[17px] font-extrabold">{title}</span>
+      <span className="font-glaze-display text-[17px] font-semibold">{title}</span>
       <div className="flex flex-1 flex-col justify-between gap-3">
         {steps.map((s) => (
           <div key={s.label} className="flex flex-col gap-1.5">

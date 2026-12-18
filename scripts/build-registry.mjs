@@ -393,9 +393,12 @@ function buildStylePayload(glazeCss) {
   return {
     cssVars: {
       theme: {
-        'font-display': '"Allo", "Noto Sans SC", system-ui, -apple-system, sans-serif',
-        'font-sans': '"Allo", "Noto Sans SC", system-ui, -apple-system, sans-serif',
-        'font-mono': '"JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace',
+        'font-display':
+          '-apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Roboto, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei UI", "Microsoft YaHei", "PingFang TC", "Microsoft JhengHei UI", "Hiragino Sans", "Yu Gothic UI", "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans", "Noto Sans CJK SC", "Source Han Sans SC", system-ui, sans-serif',
+        'font-sans':
+          '-apple-system, BlinkMacSystemFont, "Segoe UI Variable Text", "Segoe UI", Roboto, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei UI", "Microsoft YaHei", "PingFang TC", "Microsoft JhengHei UI", "Hiragino Sans", "Yu Gothic UI", "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans", "Noto Sans CJK SC", "Source Han Sans SC", system-ui, sans-serif',
+        'font-mono':
+          'ui-monospace, "SF Mono", "Cascadia Code", "Cascadia Mono", Menlo, Monaco, Consolas, "Liberation Mono", "PingFang SC", "Microsoft YaHei UI", "Microsoft YaHei", "Noto Sans CJK SC", monospace',
         'radius-tile': '28px',
         'radius-overlay': '20px',
         'radius-inner': '18px',
@@ -407,11 +410,7 @@ function buildStylePayload(glazeCss) {
         'shadow-glaze-overlay': 'var(--glaze-shadow-overlay)',
         'shadow-glaze-modal': 'var(--glaze-shadow-modal)',
       },
-      light: {
-        ...light,
-        'glaze-font-roundness': '50',
-        'glaze-font-features': 'normal',
-      },
+      light,
       dark,
     },
     css: {
@@ -429,12 +428,9 @@ function buildStylePayload(glazeCss) {
       '.glaze-size-f': { 'grid-column': '1 / -1', 'grid-row': 'auto' },
       '.font-glaze-display': {
         'font-family': 'var(--font-display)',
-        'font-variation-settings': '"ROND" var(--glaze-font-display-roundness, var(--glaze-font-roundness))',
       },
       '.font-glaze-mono': {
         'font-family': 'var(--font-mono)',
-        'font-variation-settings': 'normal',
-        'font-feature-settings': 'normal',
       },
     },
   }
@@ -1007,10 +1003,11 @@ const foundationsMd = `# Glaze Design Foundations & Strict Rules for AI Agents
 4. **Pages** (\`@/components/pages/*\`, URL \`/pages\`): ${pagesApiList.length} full end-to-end application pages previewable standalone at \`/view/pages/<slug>\`.
 
 ## Typography
-- \`--font-display\` and \`--font-sans\` both use **Allo** (https://allo.joshpuckett.me/, variable \`wght\` 100–900 & \`opsz\` 9–32 with \`font-optical-sizing: auto\`) + \`Noto Sans SC\` for CJK; \`--font-mono\` uses \`JetBrains Mono\`.
-- Customize roundness globally via \`--glaze-font-roundness\` (0–100, default 50) and optionally split headings/KPIs via \`--glaze-font-display-roundness\`; toggle OpenType sets via \`--glaze-font-features\` (e.g. \`"ss02" 1\`).
-- Scoped utilities: \`font-glaze-sharp\` (0), \`font-glaze-friendly\` (50), \`font-glaze-round\` (100), or arbitrary \`font-glaze-round-<0..100>\` (e.g. \`font-glaze-round-25\`).
-- Consumers keeping default roundness (50) load \`import 'allo-font/friendly'\` (385 KB); consumers customizing \`ROND\` load \`import 'allo-font'\` (953 KB full variable font).
+- Zero bundled webfonts: \`--font-sans\`, \`--font-display\`, and \`--font-mono\` use native OS font stacks across macOS/iOS (SF Pro + PingFang SC/TC + Hiragino Sans + Apple SD Gothic Neo), Windows (Segoe UI Variable Text/Display + Microsoft YaHei UI + JhengHei UI + Yu Gothic UI + Malgun Gothic), Android (Roboto + Noto Sans CJK), and Linux (Noto Sans + Noto Sans CJK).
+- \`--font-mono\` pairs native monospace faces (\`SF Mono\`, \`Cascadia Code\`, \`Menlo\`, \`Consolas\`) with CJK sans-serif fallbacks so inline Chinese comments never drop to Songti/serif.
+- Global defaults: \`font-optical-sizing: auto\`, \`font-variant-numeric: tabular-nums\`, \`text-autospace: normal\`, and \`font-synthesis-style: none\` (prevents faux-italic distortion on CJK).
+- Font smoothing: native subpixel rendering is preserved on 1x displays so small CJK strokes stay crisp; grayscale \`antialiased\` is applied only on HiDPI (\`>= 2dppx\`) and dark surfaces (\`.dark\`, \`.glaze-on-dark\`).
+- Weight hierarchy: \`700\` (\`font-bold\`) for page titles and large KPI numbers; \`600\` (\`font-semibold\`) for card/section titles, small headings, and bold body emphasis (matches macOS PingFang SC Semibold without faux-bold); \`500\` for controls/labels; \`400\` for body copy. Avoid \`800\` (\`font-extrabold\`), avoid negative \`tracking\` on Chinese headings, and never use fractional font sizes or \`text-glaze-n500\` on \`12px\` body/metadata text.
 
 ## Color Tokens
 - **9 Pastel Hue Families** (\`Hue\`): \`sky\`, \`mint\`, \`peach\`, \`lilac\`, \`rose\`, \`lemon\`, \`aqua\`, \`periwinkle\`, \`coral\` — each with 6 shades: \`50, 100, 300, 500, 700, 900\`.

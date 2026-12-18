@@ -292,10 +292,10 @@ export function AiContextMeterHeader({ className, ...props }: React.ComponentPro
   return (
     <div data-slot="ai-context-meter-header" className={cn('flex flex-col gap-1', className)} {...props}>
       <div className="flex items-center justify-between gap-2">
-        <span className="font-glaze-display text-[14px] font-extrabold text-glaze-n900">
+        <span className="font-glaze-display text-[14px] font-semibold text-glaze-n900">
           上下文用量
         </span>
-        <span className="font-glaze-mono text-[12px] font-bold" style={{ color: ringColor }}>
+        <span className="font-glaze-mono text-[12px] font-semibold" style={{ color: ringColor }}>
           {pct}%
         </span>
       </div>
@@ -518,7 +518,7 @@ export function AiModelSelectorLabel({ className, ...props }: React.ComponentPro
     <div
       data-slot="ai-model-selector-label"
       className={cn(
-        'px-2.5 pt-1 pb-0.5 text-[12px] font-bold tracking-[0.04em] text-glaze-n500 uppercase',
+        'px-2.5 pt-1 pb-0.5 text-[12px] font-semibold tracking-[0.04em] text-glaze-n600 uppercase',
         className,
       )}
       {...props}
@@ -573,7 +573,7 @@ export function AiModelSelectorItem({
             <span className="truncate text-[14px] font-bold text-glaze-n900">{model.name}</span>
             {model.tag && (
               <span
-                className="rounded-full px-1.5 py-0.5 text-[12px] font-bold"
+                className="rounded-full px-1.5 py-0.5 text-[12px] font-semibold"
                 style={{ backgroundColor: palette[100], color: palette[700] }}
               >
                 {model.tag}
@@ -585,7 +585,7 @@ export function AiModelSelectorItem({
             {model.contextWindow && <span>· {model.contextWindow}</span>}
           </div>
           {model.description && (
-            <div className="mt-0.5 line-clamp-1 text-[12px] text-glaze-n500">
+            <div className="mt-0.5 line-clamp-1 text-[12px] text-glaze-n600">
               {model.description}
             </div>
           )}

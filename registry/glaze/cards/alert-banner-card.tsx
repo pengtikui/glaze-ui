@@ -31,7 +31,7 @@ export function AlertBannerCard({
     >
       <FeatureIcon icon={icon ?? TriangleAlert} hue={iconHue} surface="solid" size="xl" />
       <span className="flex-1 min-w-0 flex flex-col gap-1.5">
-        <span className="font-glaze-display text-[22px] leading-7 font-extrabold">
+        <span className="font-glaze-display text-[22px] leading-7 font-semibold">
           {title}
         </span>
         {description && (

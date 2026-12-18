@@ -61,7 +61,7 @@ export function AiWorkspaceConsoleCard({
     <Tile size="f" tone={tone} className="gap-4">
       <div className="flex flex-wrap items-center justify-between gap-2">
         <div>
-          <span className="font-glaze-display text-[22px] font-extrabold">{title}</span>
+          <span className="font-glaze-display text-[22px] font-semibold">{title}</span>
           {subtitle && <p className="m-0 mt-0.5 text-[14px] text-glaze-n600">{subtitle}</p>}
         </div>
         <div className="flex items-center gap-2">

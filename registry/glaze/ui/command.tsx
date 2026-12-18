@@ -188,7 +188,7 @@ export function CommandGroup({
         assignRef(ref, node)
       }}
       className={cn(
-        'overflow-hidden text-glaze-n900 [&_[cmdk-group-heading]]:px-3 [&_[cmdk-group-heading]]:pt-2 [&_[cmdk-group-heading]]:pb-1.5 [&_[cmdk-group-heading]]:text-[12px] [&_[cmdk-group-heading]]:font-bold [&_[cmdk-group-heading]]:tracking-[0.04em] [&_[cmdk-group-heading]]:text-glaze-n500 [&_[cmdk-group-heading]]:uppercase',
+        'overflow-hidden text-glaze-n900 [&_[cmdk-group-heading]]:px-3 [&_[cmdk-group-heading]]:pt-2 [&_[cmdk-group-heading]]:pb-1.5 [&_[cmdk-group-heading]]:text-[12px] [&_[cmdk-group-heading]]:font-semibold [&_[cmdk-group-heading]]:tracking-[0.04em] [&_[cmdk-group-heading]]:text-glaze-n500 [&_[cmdk-group-heading]]:uppercase',
         className,
       )}
       {...props}

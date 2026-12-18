@@ -19,7 +19,7 @@ export function ServerRackCard({
     <Tile size="l" tone={tone} className="justify-between gap-4">
       <div className="flex items-center justify-between">
         <div>
-          <div className="font-glaze-display text-[22px] font-extrabold">{rackName}</div>
+          <div className="font-glaze-display text-[22px] font-semibold">{rackName}</div>
           <div className="text-[12px]" style={{ color: theme.soft }}>
             {blades.length} 个刀片
           </div>
@@ -36,7 +36,7 @@ export function ServerRackCard({
             }}
           >
             <StatusDot status={b.status} mode={b.status === 'normal' ? 'ripple' : 'blink'} />
-            <span className="w-16 shrink-0 font-glaze-mono text-[12px] font-bold whitespace-nowrap">{b.id}</span>
+            <span className="w-16 shrink-0 font-glaze-mono text-[12px] font-semibold whitespace-nowrap">{b.id}</span>
             <span className="w-24 shrink-0 truncate text-[12px]" style={{ color: theme.soft }}>
               {b.role}
             </span>

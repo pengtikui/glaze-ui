@@ -236,7 +236,7 @@ export function ChainOfThoughtStep({
             {label}
           </span>
           {duration && (
-            <span className="shrink-0 font-glaze-mono text-[12px] text-glaze-n500">{duration}</span>
+            <span className="shrink-0 font-glaze-mono text-[12px] text-glaze-n600">{duration}</span>
           )}
         </div>
         {description && (

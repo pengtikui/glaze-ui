@@ -135,7 +135,7 @@ export function StockTerminalPage() {
     <div className="min-h-screen bg-glaze-canvas text-glaze-n900">
       <div className="mx-auto flex max-w-312 flex-col gap-8 px-4 py-8 sm:px-6 sm:py-10">
         <header className="flex flex-wrap items-end justify-between gap-4">
-          <h1 className="m-0 font-glaze-display text-[32px] leading-[36px] font-extrabold tracking-[-0.02em] text-glaze-sky-900 sm:text-[38px] sm:leading-[46px]">
+          <h1 className="m-0 font-glaze-display text-[32px] leading-[36px] font-bold text-glaze-sky-900 sm:text-[38px] sm:leading-[46px]">
             云帆证券
           </h1>
 
@@ -216,7 +216,7 @@ export function StockTerminalPage() {
         {view === 'screener' && (
           <div className="flex flex-col gap-4">
             <div className="flex flex-wrap items-end justify-between gap-3">
-              <h2 className="m-0 font-glaze-display text-[22px] leading-[28px] font-extrabold text-glaze-sky-900">选股</h2>
+              <h2 className="m-0 font-glaze-display text-[22px] leading-[28px] font-semibold text-glaze-sky-900">选股</h2>
               <div className="flex flex-wrap items-center gap-2">
                 <HueTag hue="periwinkle" size="sm">
                   沪深 A 股
@@ -233,7 +233,7 @@ export function StockTerminalPage() {
           </div>
         )}
 
-        <p className="m-0 text-center text-[12px] leading-[16px] text-glaze-n500">
+        <p className="m-0 text-center text-[12px] leading-[16px] text-glaze-n600">
           模拟行情，不构成投资建议
         </p>
       </div>

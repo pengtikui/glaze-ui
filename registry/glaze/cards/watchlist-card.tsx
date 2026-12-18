@@ -119,7 +119,7 @@ export function WatchlistCard({
   return (
     <Tile size="l" tone={tone} className="justify-start gap-3.5">
       <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-2">
-        <span className="truncate font-glaze-display text-[22px] font-extrabold">{title}</span>
+        <span className="truncate font-glaze-display text-[22px] font-semibold">{title}</span>
         {groups.length > 1 && (
           <SegmentedControl
             size="sm"
@@ -194,7 +194,7 @@ export function WatchlistCard({
                       tone={tone}
                     />
                   </span>
-                  <span className="w-20 shrink-0 truncate text-right font-glaze-display text-[14px] font-extrabold tabular-nums">
+                  <span className="w-20 shrink-0 truncate text-right font-glaze-display text-[14px] font-semibold tabular-nums">
                     {typeof item.price === 'number' ? item.price.toFixed(2) : item.price}
                   </span>
                   <span

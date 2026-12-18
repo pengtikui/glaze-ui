@@ -31,7 +31,7 @@ export function RingCard({
           {label}
         </span>
         <span className="flex min-w-0 flex-col gap-0.5">
-          <span className="font-glaze-display text-[32px] leading-9 font-extrabold whitespace-nowrap">
+          <span className="font-glaze-display text-[32px] leading-9 font-bold whitespace-nowrap">
             {numerator}
             <span className="text-[17px]" style={{ opacity: 0.55 }}>
               /{denominator}

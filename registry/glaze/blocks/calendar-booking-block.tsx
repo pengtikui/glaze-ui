@@ -87,7 +87,7 @@ export function CalendarBookingBlock({
             </HueTag>
             <StatusPill status="normal" size="sm">本周可约</StatusPill>
           </div>
-          <h3 className="m-0 font-glaze-display text-[22px] leading-[28px] font-extrabold text-glaze-sky-900">
+          <h3 className="m-0 font-glaze-display text-[22px] leading-[28px] font-semibold text-glaze-sky-900">
             {meetingTitle}
           </h3>
           <div className="flex flex-wrap items-center gap-3 text-[14px] leading-[20px] text-glaze-n700">
@@ -157,7 +157,7 @@ export function CalendarBookingBlock({
 
       <Tile tone="sky" className="min-w-0 justify-between gap-4 p-6 lg:col-span-4">
         <div>
-          <span className="font-glaze-display text-[22px] leading-[28px] font-extrabold text-glaze-sky-900">
+          <span className="font-glaze-display text-[22px] leading-[28px] font-semibold text-glaze-sky-900">
             参会信息
           </span>
           <p className="m-0 mt-1 text-[14px] leading-[20px] text-glaze-sky-700">
@@ -169,7 +169,7 @@ export function CalendarBookingBlock({
         {confirmed ? (
           <div className="flex flex-1 flex-col items-center justify-center gap-3 rounded-inner glaze-glass-60 p-6 text-center">
             <FeatureIcon icon={CalendarCheck} hue="mint" surface="none" size={40} />
-            <div className="font-glaze-display text-[22px] leading-[28px] font-extrabold text-glaze-sky-900">
+            <div className="font-glaze-display text-[22px] leading-[28px] font-semibold text-glaze-sky-900">
               预约成功
             </div>
             <p className="m-0 text-[14px] leading-[20px] text-glaze-n700">

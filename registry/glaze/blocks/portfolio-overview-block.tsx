@@ -209,7 +209,7 @@ function HoldingsTile({
                   </span>
                 </span>
                 <span className="hidden flex-col items-end gap-1 sm:flex">
-                  <span className="font-glaze-mono text-[12px] leading-[16px] font-bold text-glaze-n900 tabular-nums">
+                  <span className="font-glaze-mono text-[12px] leading-[16px] font-semibold text-glaze-n900 tabular-nums">
                     {holding.weight.toFixed(1)}%
                   </span>
                   <span className="h-1.5 w-full overflow-hidden rounded-full bg-glaze-n50">
@@ -250,7 +250,7 @@ export function PortfolioOverviewBlock({
     <div className={cn('flex flex-col gap-4', className)}>
       <div className="flex flex-wrap items-end justify-between gap-3">
         <div className="flex flex-col gap-0.5">
-          <span className="font-glaze-display text-[22px] leading-[28px] font-extrabold text-glaze-sky-900">{title}</span>
+          <span className="font-glaze-display text-[22px] leading-[28px] font-semibold text-glaze-sky-900">{title}</span>
           {subtitle && <span className="text-[14px] leading-[20px] text-glaze-n600">{subtitle}</span>}
         </div>
         <div className="flex flex-wrap items-center gap-2">

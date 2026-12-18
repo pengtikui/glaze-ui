@@ -30,7 +30,7 @@ export function ComposedOverviewCard({
     <Tile size="f" tone={tone} className="gap-5">
       <div className="flex flex-wrap items-end justify-between gap-4">
         <div>
-          <div className="font-glaze-display text-[22px] font-extrabold">{title}</div>
+          <div className="font-glaze-display text-[22px] font-semibold">{title}</div>
           {subtitle && (
             <div className="mt-0.5 text-[14px]" style={{ color: theme.soft }}>
               {subtitle}
@@ -44,7 +44,7 @@ export function ComposedOverviewCard({
                 {h.label}
               </span>
               <span
-                className="font-glaze-display text-[22px] leading-6 font-extrabold"
+                className="font-glaze-display text-[22px] leading-6 font-semibold"
                 style={{ color: h.hue ? HUE_PALETTES[h.hue][700] : theme.ink }}
               >
                 {h.value}

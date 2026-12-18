@@ -286,13 +286,13 @@ export function AiArtifactTitle({ badge, className, children, ...props }: AiArti
       className={cn('flex items-center gap-2', className)}
       {...props}
     >
-      <span className="truncate font-glaze-display text-[14px] font-extrabold text-glaze-n900">
+      <span className="truncate font-glaze-display text-[14px] font-semibold text-glaze-n900">
         {children}
       </span>
       {badge && (
         <span
           className={cn(
-            'shrink-0 rounded-full px-2 py-0.5 font-glaze-mono text-[12px] font-bold',
+            'shrink-0 rounded-full px-2 py-0.5 font-glaze-mono text-[12px] font-semibold',
             BADGE_HUE[hue],
           )}
         >
@@ -481,7 +481,7 @@ export function AiFileTree({
           </span>
           {statusBadge && (
             <span
-              className="shrink-0 rounded-full px-1.5 py-0.5 font-glaze-mono text-[12px] font-bold"
+              className="shrink-0 rounded-full px-1.5 py-0.5 font-glaze-mono text-[12px] font-semibold"
               style={{ backgroundColor: statusBadge.bg, color: statusBadge.color }}
             >
               {statusBadge.label}
@@ -529,13 +529,13 @@ export function AiCheckpoint({
       <div className="flex items-center gap-2 rounded-full bg-glaze-n25 py-1 pr-2 pl-3 text-[12px] font-semibold text-glaze-n700">
         <FlagBanner size={14} weight="duotone" className="text-glaze-periwinkle-700" />
         <span>{label}</span>
-        {timestamp && <span className="font-glaze-mono text-[12px] text-glaze-n500">{timestamp}</span>}
+        {timestamp && <span className="font-glaze-mono text-[12px] text-glaze-n600">{timestamp}</span>}
         {onRestore && (
           <button
             type="button"
             onClick={onRestore}
             className={cn(
-              'ml-1 inline-flex cursor-pointer items-center gap-1 rounded-full bg-glaze-n0 px-2.5 py-0.5 text-[12px] font-bold text-glaze-sky-900 hover:bg-glaze-periwinkle-100 hover:text-glaze-periwinkle-900',
+              'ml-1 inline-flex cursor-pointer items-center gap-1 rounded-full bg-glaze-n0 px-2.5 py-0.5 text-[12px] font-semibold text-glaze-sky-900 hover:bg-glaze-periwinkle-100 hover:text-glaze-periwinkle-900',
               PRESS_CLASS,
             )}
           >

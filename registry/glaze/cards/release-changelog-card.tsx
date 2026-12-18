@@ -17,7 +17,7 @@ export function ReleaseChangelogCard({
 }) {
   return (
     <Tile size="f" tone={tone} className="gap-4">
-      <span className="font-glaze-display text-[22px] font-extrabold">更新记录</span>
+      <span className="font-glaze-display text-[22px] font-semibold">更新记录</span>
       <div className="grid grid-cols-1 gap-4 md:grid-cols-3">
         {releases.slice(0, 3).map((r) => (
           <div key={r.version} className="flex flex-col gap-2.5 rounded-overlay bg-glaze-n25 p-4">
@@ -25,9 +25,9 @@ export function ReleaseChangelogCard({
               <HueTag hue={r.hue} size="sm">
                 {r.version}
               </HueTag>
-              <span className="font-glaze-mono text-[12px] text-glaze-n500">{r.date}</span>
+              <span className="font-glaze-mono text-[12px] text-glaze-n600">{r.date}</span>
             </div>
-            <div className="font-glaze-display text-[17px] font-extrabold text-glaze-n900">
+            <div className="font-glaze-display text-[17px] font-semibold text-glaze-n900">
               {r.title}
             </div>
             <ul className="flex flex-col gap-1.5 text-[12px] text-glaze-n700">

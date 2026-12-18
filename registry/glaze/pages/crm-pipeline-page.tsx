@@ -60,7 +60,7 @@ export function CrmPipelinePage() {
     <div className="min-h-screen bg-glaze-canvas text-glaze-n900">
       <div className="mx-auto flex max-w-312 flex-col gap-8 px-4 py-8 sm:px-6 sm:py-10">
         <header className="flex flex-wrap items-end justify-between gap-4">
-          <h1 className="m-0 font-glaze-display text-[32px] leading-[36px] font-extrabold tracking-[-0.02em] text-glaze-sky-900 sm:text-[38px] sm:leading-[46px]">
+          <h1 className="m-0 font-glaze-display text-[32px] leading-[36px] font-bold text-glaze-sky-900 sm:text-[38px] sm:leading-[46px]">
             订单与商机
           </h1>
 
@@ -104,11 +104,11 @@ export function CrmPipelinePage() {
                         <span className="font-glaze-mono font-bold text-glaze-periwinkle-700">{d.id}</span>
                         <span>赢单率 {d.probability}</span>
                       </div>
-                      <div className="font-glaze-display text-[15px] leading-[24px] font-extrabold text-glaze-n900">
+                      <div className="font-glaze-display text-[15px] leading-[24px] font-semibold text-glaze-n900">
                         {d.company}
                       </div>
                       <div className="flex items-center justify-between pt-1">
-                        <span className="font-glaze-mono text-[14px] leading-[20px] font-extrabold text-glaze-sky-900">
+                        <span className="font-glaze-mono text-[14px] leading-[20px] font-semibold text-glaze-sky-900">
                           {d.amount}
                         </span>
                         <Avatar hue={lane.hue} size="xs"><AvatarFallback>{d.owner}</AvatarFallback></Avatar>

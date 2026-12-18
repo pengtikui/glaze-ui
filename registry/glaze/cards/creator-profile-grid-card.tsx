@@ -98,7 +98,7 @@ export function CreatorProfileGridCard({
             <Avatar hue={avatarHue} size="lg"><AvatarImage src={avatarSrc} alt={name} /><AvatarFallback>{initials}</AvatarFallback></Avatar>
             <div className="min-w-0">
               <div className="flex items-center gap-1.5">
-                <span className="truncate font-glaze-display text-[22px] leading-tight font-extrabold">
+                <span className="truncate font-glaze-display text-[22px] leading-tight font-semibold">
                   {name}
                 </span>
                 {verified && (
@@ -189,11 +189,11 @@ export function CreatorProfileGridCard({
 
               <div className="relative mt-2 min-w-0">
                 <div className="flex items-baseline justify-between gap-1.5">
-                  <span className="truncate font-glaze-display text-[22px] leading-tight font-extrabold tabular-nums">
+                  <span className="truncate font-glaze-display text-[22px] leading-tight font-semibold tabular-nums">
                     {item.followers}
                   </span>
                   <span
-                    className="truncate text-[12px] font-bold"
+                    className="truncate text-[12px] font-semibold"
                     style={{ color: theme.dark ? alpha(theme.ink, 80) : palette[700] }}
                   >
                     {displayName}
@@ -228,7 +228,7 @@ export function CreatorProfileGridCard({
               <Sparkle size={14} weight="fill" />
             </ItemIcon>
             <div className="flex min-w-0 items-baseline gap-2">
-              <span className="shrink-0 text-[12px] font-bold" style={{ color: theme.soft }}>
+              <span className="shrink-0 text-[12px] font-semibold" style={{ color: theme.soft }}>
                 {featured.label}
               </span>
               <span className="truncate text-[14px] font-bold" style={{ color: theme.ink }}>

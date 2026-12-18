@@ -796,7 +796,7 @@ function ToastCloseDemo() {
           关闭全部（{openIds.length}）
         </Button>
       </div>
-      <div className="min-h-[20px] font-glaze-mono text-[12px] text-glaze-n500">
+      <div className="min-h-[20px] font-glaze-mono text-[12px] text-glaze-n600">
         {logs.length ? logs.join('  ·  ') : '暂无回调'}
       </div>
     </div>
@@ -1125,7 +1125,7 @@ export function Example() {
                 <DialogDescription>共 6 项更新</DialogDescription>
               </DialogHeader>
               <DialogBody>
-                <div className="flex flex-col gap-3 text-[13.5px] leading-relaxed text-glaze-n700">
+                <div className="flex flex-col gap-3 text-[14px] leading-relaxed text-glaze-n700">
                   {RELEASE_NOTES.map((note) => (
                     <div key={note.title} className="rounded-[16px] bg-glaze-n25 p-3.5">
                       <strong className="text-glaze-n900">{note.title}</strong>
@@ -1668,7 +1668,7 @@ export function Example() {
           />
           <PreviewCardContent>
             <div className="flex flex-col gap-1.5">
-              <span className="font-glaze-display text-[15px] font-extrabold text-glaze-sky-900">订单服务</span>
+              <span className="font-glaze-display text-[15px] font-semibold text-glaze-sky-900">订单服务</span>
               <p className="m-0 text-[13px] text-glaze-n700">处理下单、支付回调与退款，由交易组维护。</p>
             </div>
           </PreviewCardContent>
@@ -1737,8 +1737,8 @@ export function Example() {
               <PreviewCardContent side="top">
                 <div className="flex w-56 flex-col gap-2">
                   <div className="flex items-baseline justify-between">
-                    <span className="text-[12px] font-bold text-glaze-n900">近 6 小时吞吐</span>
-                    <span className="font-glaze-display text-[16px] font-extrabold text-glaze-sky-900">48.2k/s</span>
+                    <span className="text-[12px] font-semibold text-glaze-n900">近 6 小时吞吐</span>
+                    <span className="font-glaze-display text-[16px] font-semibold text-glaze-sky-900">48.2k/s</span>
                   </div>
                   <SparkChart data={[31, 36, 33, 42, 45, 48]} variant="area" hue="mint" className="h-10.5" showTooltip={false} />
                 </div>

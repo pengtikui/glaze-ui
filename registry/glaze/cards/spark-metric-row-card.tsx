@@ -18,7 +18,7 @@ export function SparkMetricRowCard({
             className={idx === 0 ? 'pr-4' : idx === 1 ? 'px-4' : 'pl-4'}
           >
             <div className="text-[12px] text-glaze-n600">{it.label}</div>
-            <div className="mt-1 font-glaze-display text-[32px] leading-none font-extrabold">
+            <div className="mt-1 font-glaze-display text-[32px] leading-none font-bold">
               {it.value}
             </div>
             <div className="mt-1 text-[12px] font-semibold" style={{ color: HUE_PALETTES[it.hue][700] }}>

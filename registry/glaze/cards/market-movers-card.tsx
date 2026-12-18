@@ -63,7 +63,7 @@ export function MarketMoversCard({
 
   return (
     <Tile size="t" tone={tone} className="justify-start gap-3.5">
-      <span className="truncate font-glaze-display text-[17px] font-extrabold">{title}</span>
+      <span className="truncate font-glaze-display text-[17px] font-semibold">{title}</span>
 
       {lists.length > 1 && (
         <SegmentedControl
@@ -85,7 +85,7 @@ export function MarketMoversCard({
           const row = (
             <>
               <span
-                className="inline-flex h-5.5 w-5.5 shrink-0 items-center justify-center rounded-full font-glaze-display text-[12px] font-extrabold tabular-nums"
+                className="inline-flex h-5.5 w-5.5 shrink-0 items-center justify-center rounded-full font-glaze-display text-[12px] font-semibold tabular-nums"
                 style={{
                   backgroundColor: idx < 3 ? theme.ink : theme.track,
                   color: idx < 3 ? theme.onInk : theme.soft,
@@ -105,11 +105,11 @@ export function MarketMoversCard({
                 </span>
               </span>
               <span className="shrink-0 text-right">
-                <span className="block font-glaze-display text-[14px] leading-4.5 font-extrabold tabular-nums">
+                <span className="block font-glaze-display text-[14px] leading-4.5 font-semibold tabular-nums">
                   {item.price}
                 </span>
                 <span
-                  className="block font-glaze-mono text-[12px] leading-4 font-bold tabular-nums"
+                  className="block font-glaze-mono text-[12px] leading-4 font-semibold tabular-nums"
                   style={{ color: pctColor(item.changePct, theme) }}
                 >
                   {formatPct(item.changePct)}

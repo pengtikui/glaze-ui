@@ -36,7 +36,7 @@ export function NodeHealthChainCard({
   return (
     <Tile size="w" tone={tone} className="justify-between gap-4">
       <div className="flex items-center justify-between gap-2">
-        <span className="font-glaze-display text-[17px] font-extrabold">{title}</span>
+        <span className="font-glaze-display text-[17px] font-semibold">{title}</span>
         <StatusPill status={summaryStatus} size="sm">{summaryLabel}</StatusPill>
       </div>
 
@@ -57,7 +57,7 @@ export function NodeHealthChainCard({
                 <TopologyKindIcon kind={node.kind} size={16} />
               </ItemIcon>
               <div className="flex flex-col">
-                <span className="flex items-center gap-1.5 text-[12px] font-bold whitespace-nowrap">
+                <span className="flex items-center gap-1.5 text-[12px] font-semibold whitespace-nowrap">
                   <span>{node.label}</span>
                   <StatusDot status={node.status} className="size-1.5" />
                 </span>

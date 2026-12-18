@@ -221,7 +221,7 @@ export function TopologyInspectorTitle({ className, ...props }: React.ComponentP
     <h3
       data-slot="topology-inspector-title"
       className={cn(
-        'm-0 truncate font-glaze-display text-[17px] font-extrabold text-glaze-n900',
+        'm-0 truncate font-glaze-display text-[17px] font-semibold text-glaze-n900',
         className,
       )}
       {...props}
@@ -293,7 +293,7 @@ export function TopologyInspectorLabel({ className, ...props }: React.ComponentP
   return (
     <span
       data-slot="topology-inspector-label"
-      className={cn('text-[12px] font-semibold text-glaze-n500', className)}
+      className={cn('text-[12px] font-semibold text-glaze-n600', className)}
       {...props}
     />
   )
@@ -330,7 +330,7 @@ export function TopologyInspectorMetric({
       className={cn('rounded-control bg-glaze-n25 p-3', className)}
       {...props}
     >
-      <span className="block text-[12px] font-medium text-glaze-n500">{label}</span>
+      <span className="block text-[12px] font-medium text-glaze-n600">{label}</span>
       <span
         className="mt-0.5 block font-glaze-mono text-[15px] font-bold"
         style={{ color: status ? SEMANTIC_TOKENS[status].ink : 'var(--glaze-n900)' }}
@@ -424,7 +424,7 @@ function EdgeView({
                   <ArrowRight size={14} className="shrink-0 text-glaze-sky-500" />
                   <span className="truncate">{src.data.label}</span>
                 </span>
-                <span className="shrink-0 text-[12px] text-glaze-n500">源端</span>
+                <span className="shrink-0 text-[12px] text-glaze-n600">源端</span>
               </TopologyInspectorItem>
             )}
             {tgt && (
@@ -436,7 +436,7 @@ function EdgeView({
                   <ArrowLeft size={14} className="shrink-0 text-glaze-periwinkle-500" />
                   <span className="truncate">{tgt.data.label}</span>
                 </span>
-                <span className="shrink-0 text-[12px] text-glaze-n500">目标</span>
+                <span className="shrink-0 text-[12px] text-glaze-n600">目标</span>
               </TopologyInspectorItem>
             )}
           </div>
@@ -675,7 +675,7 @@ function NodeView({
           <div className="rounded-inner bg-glaze-n25 p-3.5">
             <div className="mb-2 flex items-center justify-between text-[12px]">
               <span className="font-semibold text-glaze-n700">{d.seriesLabel ?? '负载趋势'}</span>
-              <span className="font-glaze-mono text-[12px] text-glaze-n500">
+              <span className="font-glaze-mono text-[12px] text-glaze-n600">
                 {d.series[d.series.length - 1]}
                 {d.seriesUnit ?? ''}
               </span>
@@ -726,7 +726,7 @@ function NodeView({
                   <StatusDot status={ev.status} size="sm" className="mt-1 shrink-0" />
                   <div className="min-w-0 flex-1">
                     <span className="block text-glaze-n900">{ev.message}</span>
-                    <span className="font-glaze-mono text-[12px] text-glaze-n500">{ev.time}</span>
+                    <span className="font-glaze-mono text-[12px] text-glaze-n600">{ev.time}</span>
                   </div>
                 </div>
               ))}

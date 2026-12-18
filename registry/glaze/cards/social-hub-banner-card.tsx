@@ -149,7 +149,7 @@ export function SocialHubBannerCard({
           <Avatar hue={avatarHue} size="lg"><AvatarImage src={avatarSrc} alt={name} /><AvatarFallback>{initials}</AvatarFallback></Avatar>
           <div className="flex min-w-0 flex-col gap-1.5">
             <div className="flex flex-wrap items-center gap-2">
-              <span className="font-glaze-display text-[22px] leading-tight font-extrabold">{name}</span>
+              <span className="font-glaze-display text-[22px] leading-tight font-semibold">{name}</span>
               {verified && (
                 <SealCheck
                   size={18}
@@ -198,12 +198,12 @@ export function SocialHubBannerCard({
             <span className="text-[12px] font-semibold" style={{ color: theme.soft }}>
               全网粉丝
             </span>
-            <span className="font-glaze-display text-[22px] leading-none font-extrabold tabular-nums">
+            <span className="font-glaze-display text-[22px] leading-none font-semibold tabular-nums">
               {totalAudience}
             </span>
             {audienceDelta && (
               <span
-                className="rounded-full px-2 py-0.5 font-glaze-mono text-[12px] font-bold"
+                className="rounded-full px-2 py-0.5 font-glaze-mono text-[12px] font-semibold"
                 style={{
                   backgroundColor: theme.dark ? alpha(theme.ink, 16) : SEMANTIC_TOKENS.normal.pillBg,
                   color: theme.dark ? theme.ink : SEMANTIC_TOKENS.normal.ink,
@@ -322,7 +322,7 @@ export function SocialHubBannerCard({
                     setFollowedMap((prev) => ({ ...prev, [item.id]: !prev[item.id] }))
                   }}
                   aria-pressed={isFollowed}
-                  className={`inline-flex h-6.5 shrink-0 cursor-pointer items-center gap-0.5 rounded-full px-2.5 text-[12px] font-bold whitespace-nowrap glaze-focus ${PRESS_CLASS}`}
+                  className={`inline-flex h-6.5 shrink-0 cursor-pointer items-center gap-0.5 rounded-full px-2.5 text-[12px] font-semibold whitespace-nowrap glaze-focus ${PRESS_CLASS}`}
                   style={{
                     backgroundColor: isFollowed
                       ? theme.dark
@@ -345,12 +345,12 @@ export function SocialHubBannerCard({
 
               <div className="flex items-end justify-between gap-2">
                 <div className="flex items-baseline gap-1.5">
-                  <span className="font-glaze-display text-[32px] leading-none font-extrabold tracking-[-0.02em] tabular-nums">
+                  <span className="font-glaze-display text-[32px] leading-none font-bold tracking-[-0.02em] tabular-nums">
                     {item.followers}
                   </span>
                   {item.delta && (
                     <span
-                      className="font-glaze-mono text-[12px] font-bold"
+                      className="font-glaze-mono text-[12px] font-semibold"
                       style={{ color: theme.dark ? alpha(theme.ink, 82) : SEMANTIC_TOKENS.normal.ink }}
                     >
                       {item.delta}

@@ -39,7 +39,7 @@ export function DistributionBusCard({
           {label}
         </span>
         <span className="flex items-baseline gap-1.5">
-          <span className="font-glaze-display text-[48px] leading-[50px] font-extrabold tracking-[-0.03em]">
+          <span className="font-glaze-display text-[48px] leading-[50px] font-bold tracking-[-0.03em]">
             {totalValue}
           </span>
           <span className="text-[17px] font-bold">{unit}</span>
@@ -68,7 +68,7 @@ export function DistributionBusCard({
                 <span className="text-[14px]" style={{ color: theme.soft }}>
                   {item.name}
                 </span>
-                <span className="font-glaze-display text-[22px] leading-6 font-extrabold">
+                <span className="font-glaze-display text-[22px] leading-6 font-semibold">
                   {item.display ?? item.value}
                 </span>
                 <span

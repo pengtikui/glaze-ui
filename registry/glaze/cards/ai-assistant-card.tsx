@@ -98,7 +98,7 @@ export function AiAssistantCard({
           <span className="inline-flex h-7 w-7 items-center justify-center rounded-icon bg-glaze-periwinkle-100 text-glaze-periwinkle-700">
             <Sparkle size={15} weight="duotone" />
           </span>
-          <span className="font-glaze-display text-[17px] font-extrabold">{title}</span>
+          <span className="font-glaze-display text-[17px] font-semibold">{title}</span>
         </div>
         <StatusPill status={status === 'streaming' ? 'info' : 'normal'} size="sm">{status === 'streaming' ? '思考中' : modelLabel}</StatusPill>
       </div>

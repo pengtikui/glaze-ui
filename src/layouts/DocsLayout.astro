@@ -63,7 +63,7 @@ const componentNav = COMPONENT_CATEGORIES.map((cat) => ({
       >
         <div class="flex flex-col gap-6 pt-8 pb-12">
           <div class="flex flex-col gap-1">
-            <span class="px-3 text-[11px] font-bold tracking-[0.06em] text-glaze-n500 uppercase">
+            <span class="px-3 text-[11px] font-semibold tracking-[0.06em] text-glaze-n600 uppercase">
               指南
             </span>
             {docsNav.map((item) => {
@@ -90,7 +90,7 @@ const componentNav = COMPONENT_CATEGORIES.map((cat) => ({
             const items = cat.items
             return (
               <div class="flex flex-col gap-0.5">
-                <span class="mb-1 px-3 text-[11px] font-bold tracking-[0.06em] text-glaze-n500 uppercase">
+                <span class="mb-1 px-3 text-[11px] font-semibold tracking-[0.06em] text-glaze-n600 uppercase">
                   {cat.title} ({items.length})
                 </span>
                 {items.map((c) => {
@@ -109,7 +109,7 @@ const componentNav = COMPONENT_CATEGORIES.map((cat) => ({
                       ]}
                     >
                       <span class="truncate">{c.title}</span>
-                      <span class="shrink-0 text-[11px] text-glaze-n500">{c.cnTitle}</span>
+                      <span class="shrink-0 text-[11px] text-glaze-n600">{c.cnTitle}</span>
                     </a>
                   )
                 })}
@@ -130,7 +130,7 @@ const componentNav = COMPONENT_CATEGORIES.map((cat) => ({
       {toc.length > 0 && (
         <aside class="docs-sidebar-scroll sticky top-16 hidden max-h-[calc(100vh-64px)] w-[210px] shrink-0 flex-col gap-5 overflow-y-auto pt-8 pb-12 xl:flex">
           <div class="flex flex-col gap-1.5">
-            <span class="text-[11px] font-bold tracking-[0.06em] text-glaze-n500 uppercase">
+            <span class="text-[11px] font-semibold tracking-[0.06em] text-glaze-n600 uppercase">
               本页目录
             </span>
             <nav id="docs-toc-nav" class="flex flex-col border-l border-glaze-n100">

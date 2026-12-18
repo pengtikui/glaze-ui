@@ -21,10 +21,10 @@ export function KpiStripCard({
               <span className="text-[14px] font-medium text-glaze-n600">{m.label}</span>
               <StatusPill status={m.status} showDot={false} size="sm">{m.delta}</StatusPill>
             </div>
-            <div className="mt-2 font-glaze-display text-[32px] leading-none font-extrabold tracking-[-0.03em] text-glaze-n900">
+            <div className="mt-2 font-glaze-display text-[32px] leading-none font-bold tracking-[-0.03em] text-glaze-n900">
               {m.value}
             </div>
-            {m.sub && <div className="mt-1.5 text-[12px] text-glaze-n500">{m.sub}</div>}
+            {m.sub && <div className="mt-1.5 text-[12px] text-glaze-n600">{m.sub}</div>}
           </div>
         ))}
       </div>

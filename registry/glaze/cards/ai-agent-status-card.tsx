@@ -40,7 +40,7 @@ export function AiAgentStatusCard({
       </div>
 
       <div className="flex flex-col gap-1">
-        <span className="font-glaze-display text-[32px] leading-tight font-extrabold tracking-[-0.02em]">
+        <span className="font-glaze-display text-[32px] leading-tight font-bold">
           {statusText}
         </span>
         <span className="truncate font-glaze-mono text-[12px]" style={{ color: theme.soft }}>

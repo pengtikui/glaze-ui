@@ -34,7 +34,7 @@ function PaneContent({ pane }: { pane: SplitComparePane }) {
           <HueTag hue={pane.badgeHue} size="sm">
             {pane.badge}
           </HueTag>
-          <span className="font-glaze-display text-[15px] font-extrabold text-glaze-n900">
+          <span className="font-glaze-display text-[15px] font-semibold text-glaze-n900">
             {pane.title}
           </span>
         </div>
@@ -47,7 +47,7 @@ function PaneContent({ pane }: { pane: SplitComparePane }) {
         {pane.metrics.map((m) => (
           <div key={m.label} className="rounded-item bg-glaze-n0 px-3 py-2">
             <div className="text-[12px] text-glaze-n600">{m.label}</div>
-            <div className="mt-0.5 font-glaze-display text-[17px] font-extrabold tabular-nums text-glaze-n900">
+            <div className="mt-0.5 font-glaze-display text-[17px] font-semibold tabular-nums text-glaze-n900">
               {m.value}
             </div>
           </div>
@@ -75,7 +75,7 @@ export function SplitCompareCard({
   return (
     <Tile size="f" tone={tone} className="gap-4">
       <div className="flex flex-wrap items-baseline justify-between gap-2">
-        <div className="font-glaze-display text-[22px] font-extrabold">{title}</div>
+        <div className="font-glaze-display text-[22px] font-semibold">{title}</div>
         {subtitle && (
           <span className="text-[12px]" style={{ color: theme.soft }}>
             {subtitle}

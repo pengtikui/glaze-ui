@@ -23,7 +23,7 @@ export function BudgetMeterCard({
         <span className="text-[14px] font-semibold" style={{ color: theme.soft }}>
           {label}
         </span>
-        <div className="font-glaze-display text-[22px] font-extrabold">
+        <div className="font-glaze-display text-[22px] font-semibold">
           ¥{spent.toLocaleString()}{' '}
           <span className="text-[14px] font-medium text-glaze-n500">
             / ¥{budget.toLocaleString()}

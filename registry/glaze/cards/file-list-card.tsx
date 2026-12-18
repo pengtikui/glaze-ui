@@ -20,7 +20,7 @@ export function FileListCard({
   }
   return (
     <Tile size="t" tone={tone} className="justify-start gap-4">
-      <span className="font-glaze-display text-[17px] font-extrabold">{title}</span>
+      <span className="font-glaze-display text-[17px] font-semibold">{title}</span>
       <div className="flex flex-1 flex-col justify-between gap-2.5">
         {files.map((f) => {
           const meta = iconMap[f.type]
@@ -34,7 +34,7 @@ export function FileListCard({
               </ItemIcon>
               <div className="min-w-0 flex-1">
                 <div className="truncate text-[14px] font-semibold text-glaze-n900">{f.name}</div>
-                <div className="text-[12px] text-glaze-n500">
+                <div className="text-[12px] text-glaze-n600">
                   {f.size} · {f.updated}
                 </div>
               </div>

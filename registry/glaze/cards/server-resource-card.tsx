@@ -43,7 +43,7 @@ export function ServerResourceCard({
               className="shrink-0"
             />
             <div className="flex min-w-0 flex-col gap-0.5">
-              <div className="truncate font-glaze-display text-[15px] font-extrabold">
+              <div className="truncate font-glaze-display text-[15px] font-semibold">
                 {it.label}
               </div>
               <div className="truncate text-[12px] font-medium" style={{ color: theme.soft }}>

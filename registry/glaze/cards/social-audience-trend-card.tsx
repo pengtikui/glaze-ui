@@ -56,7 +56,7 @@ export function SocialAudienceTrendCard({
       <div className="flex flex-wrap items-center justify-between gap-2">
         <div className="flex min-w-0 items-center gap-2.5">
           <SocialPlatformBadge platform={current.platform} size="sm" />
-          <span className="truncate font-glaze-display text-[17px] font-extrabold">{title}</span>
+          <span className="truncate font-glaze-display text-[17px] font-semibold">{title}</span>
         </div>
 
         {channels.length > 1 && (
@@ -75,11 +75,11 @@ export function SocialAudienceTrendCard({
 
       <div className="flex flex-wrap items-baseline justify-between gap-3">
         <div className="flex items-baseline gap-2.5">
-          <span className="font-glaze-display text-[38px] leading-none font-extrabold tracking-[-0.03em] tabular-nums">
+          <span className="font-glaze-display text-[38px] leading-none font-bold tracking-[-0.03em] tabular-nums">
             {current.totalFollowers}
           </span>
           <span
-            className="rounded-full px-2.5 py-0.5 font-glaze-mono text-[12px] font-bold"
+            className="rounded-full px-2.5 py-0.5 font-glaze-mono text-[12px] font-semibold"
             style={{
               backgroundColor: theme.dark ? alpha(theme.ink, 16) : SEMANTIC_TOKENS.normal.pillBg,
               color: theme.dark ? theme.ink : SEMANTIC_TOKENS.normal.ink,

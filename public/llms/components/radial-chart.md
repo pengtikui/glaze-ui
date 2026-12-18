@@ -207,7 +207,7 @@ export function RadialChart({
           <ChartCenter>
             {centerValue !== undefined && (
               <span
-                className="font-glaze-display text-[22px] leading-7 font-extrabold"
+                className="font-glaze-display text-[22px] leading-7 font-semibold"
                 style={{ color: theme.tile.ink }}
               >
                 {centerValue}
@@ -386,7 +386,7 @@ export function GaugeChart({
         style={isSemi ? { bottom: labelBottom } : undefined}
       >
         <span
-          className="inline-flex items-baseline gap-0.5 whitespace-nowrap font-glaze-display font-extrabold"
+          className="inline-flex items-baseline gap-0.5 whitespace-nowrap font-glaze-display font-bold"
           style={{
             color: theme.tile.ink,
             fontSize: isSemi ? 24 : 19,

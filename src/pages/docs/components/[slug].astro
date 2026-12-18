@@ -86,11 +86,11 @@ const toc: TocItem[] = [
       </div>
 
       <div class="flex flex-wrap items-baseline gap-2.5">
-        <h1 class="m-0 font-glaze-display text-[34px] leading-10 font-extrabold tracking-[-0.02em] text-glaze-sky-900">
+        <h1 class="m-0 font-glaze-display text-[34px] leading-10 font-bold text-glaze-sky-900">
           {comp.title}
         </h1>
         <span class="text-[17px] font-bold text-glaze-n600">{comp.cnTitle}</span>
-        <span class="inline-flex items-center rounded-full bg-glaze-periwinkle-100 px-2.5 py-0.5 font-glaze-mono text-[11px] font-bold text-glaze-periwinkle-900">
+        <span class="inline-flex items-center rounded-full bg-glaze-periwinkle-100 px-2.5 py-0.5 font-glaze-mono text-[11px] font-semibold text-glaze-periwinkle-900">
           @glaze/{comp.slug}
         </span>
       </div>
@@ -115,7 +115,7 @@ const toc: TocItem[] = [
     </section>
 
     <section id="installation" class="flex flex-col gap-3">
-      <h2 class="m-0 font-glaze-display text-[20px] font-extrabold text-glaze-n900">
+      <h2 class="m-0 font-glaze-display text-[20px] font-semibold text-glaze-n900">
         安装
       </h2>
       <CliCommand command={`shadcn@latest add @glaze/${comp.slug}`} />
@@ -124,10 +124,10 @@ const toc: TocItem[] = [
     {examples.length > 0 && (
       <section id="examples" class="flex flex-col gap-8">
         <div class="flex items-baseline gap-2.5">
-          <h2 class="m-0 font-glaze-display text-[20px] font-extrabold text-glaze-n900">
+          <h2 class="m-0 font-glaze-display text-[20px] font-semibold text-glaze-n900">
             示例
           </h2>
-          <span class="rounded-full bg-glaze-n0 px-2.5 py-0.5 text-[11px] font-bold text-glaze-n600">
+          <span class="rounded-full bg-glaze-n0 px-2.5 py-0.5 text-[11px] font-semibold text-glaze-n600">
             {examples.length}
           </span>
         </div>
@@ -136,11 +136,11 @@ const toc: TocItem[] = [
           {examples.map((ex) => (
             <div id={`example-${ex.id}`} class="flex scroll-mt-24 flex-col gap-3">
               <div class="flex flex-col gap-1">
-                <h3 class="m-0 font-glaze-display text-[17px] font-extrabold text-glaze-sky-900">
+                <h3 class="m-0 font-glaze-display text-[17px] font-semibold text-glaze-sky-900">
                   {ex.title}
                 </h3>
                 {ex.description && (
-                  <p class="m-0 text-[13.5px] leading-relaxed text-glaze-n700">
+                  <p class="m-0 text-[14px] leading-relaxed text-glaze-n700">
                     {ex.description}
                   </p>
                 )}
@@ -161,7 +161,7 @@ const toc: TocItem[] = [
     )}
 
     <section id="usage" class="flex flex-col gap-3">
-      <h2 class="m-0 font-glaze-display text-[20px] font-extrabold text-glaze-n900">
+      <h2 class="m-0 font-glaze-display text-[20px] font-semibold text-glaze-n900">
         源码
       </h2>
       <CodeBlock code={importCode} filename="import" />
@@ -177,7 +177,7 @@ const toc: TocItem[] = [
           class="flex items-center gap-3 rounded-[18px] bg-glaze-n0 px-4 py-3.5 no-underline transition-transform hover:-translate-y-0.5"
         >
           <span class="text-glaze-n600">←</span>
-          <span class="font-glaze-display text-[15px] font-extrabold text-glaze-sky-900">
+          <span class="font-glaze-display text-[15px] font-semibold text-glaze-sky-900">
             {prev.title}
           </span>
         </a>
@@ -189,7 +189,7 @@ const toc: TocItem[] = [
           href={`/docs/components/${next.slug}`}
           class="flex items-center justify-end gap-3 rounded-[18px] bg-glaze-n0 px-4 py-3.5 text-right no-underline transition-transform hover:-translate-y-0.5"
         >
-          <span class="font-glaze-display text-[15px] font-extrabold text-glaze-sky-900">
+          <span class="font-glaze-display text-[15px] font-semibold text-glaze-sky-900">
             {next.title}
           </span>
           <span class="text-glaze-n600">→</span>

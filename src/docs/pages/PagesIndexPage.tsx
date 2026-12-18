@@ -75,7 +75,7 @@ export function PagesIndexPage({ pages, hideHeader = false }: PagesIndexPageProp
           <div className="flex flex-wrap items-end justify-between gap-4">
             <div className="flex flex-col gap-1">
               <div className="flex items-baseline gap-3">
-                <h1 className="m-0 font-glaze-display text-[34px] leading-10 font-extrabold tracking-[-0.02em] text-glaze-sky-900">
+                <h1 className="m-0 font-glaze-display text-[34px] leading-10 font-bold text-glaze-sky-900">
                   页面
                 </h1>
                 <span className="text-[14px] text-glaze-n600">
@@ -119,7 +119,7 @@ export function PagesIndexPage({ pages, hideHeader = false }: PagesIndexPageProp
 
         {filtered.length === 0 ? (
           <div className="flex flex-col items-center justify-center gap-2 rounded-tile bg-glaze-n0 py-16 text-center">
-            <span className="font-glaze-display text-[17px] font-extrabold text-glaze-sky-900">
+            <span className="font-glaze-display text-[17px] font-semibold text-glaze-sky-900">
               没有找到页面
             </span>
           </div>
@@ -153,10 +153,10 @@ export function PagesIndexPage({ pages, hideHeader = false }: PagesIndexPageProp
                       rel="noopener noreferrer"
                       className="flex min-w-0 flex-col gap-0.5 no-underline"
                     >
-                      <h2 className="m-0 truncate font-glaze-display text-[17px] leading-snug font-extrabold text-glaze-sky-900 transition-colors group-hover:text-glaze-periwinkle-700">
+                      <h2 className="m-0 truncate font-glaze-display text-[17px] leading-snug font-semibold text-glaze-sky-900 transition-colors group-hover:text-glaze-periwinkle-700">
                         {page.title}
                       </h2>
-                      <span className="truncate font-glaze-mono text-[11.5px] font-medium text-glaze-n500">
+                      <span className="truncate font-glaze-mono text-[12px] font-medium text-glaze-n600">
                         {page.enTitle}
                       </span>
                     </a>
@@ -180,7 +180,7 @@ export function PagesIndexPage({ pages, hideHeader = false }: PagesIndexPageProp
                     >
                       <span className="flex min-w-0 items-center gap-2">
                         <TerminalWindow size={14} className="shrink-0 text-glaze-n500" />
-                        <code className="truncate font-glaze-mono text-[11.5px] font-medium text-glaze-n900">
+                        <code className="truncate font-glaze-mono text-[12px] font-medium text-glaze-n900">
                           {cliText}
                         </code>
                       </span>
@@ -223,18 +223,18 @@ export function PagesIndexPage({ pages, hideHeader = false }: PagesIndexPageProp
           <DialogBody>
             {inspectPage && (
               <div className="flex flex-col gap-5">
-                <p className="m-0 text-[13.5px] leading-relaxed text-glaze-n700">
+                <p className="m-0 text-[14px] leading-relaxed text-glaze-n700">
                   {inspectPage.description}
                 </p>
 
                 <div className="flex flex-col gap-2">
-                  <span className="text-[12px] font-bold text-glaze-n600">安装</span>
+                  <span className="text-[12px] font-semibold text-glaze-n600">安装</span>
                   <CliCommand command={`shadcn@latest add @glaze/${inspectPage.registryName}`} />
                 </div>
 
                 {inspectPage.registryDependencies.length > 0 && (
                   <div className="flex flex-col gap-2">
-                    <span className="text-[12px] font-bold text-glaze-n600">
+                    <span className="text-[12px] font-semibold text-glaze-n600">
                       依赖 ({inspectPage.registryDependencies.length})
                     </span>
                     <div className="flex max-h-36 flex-wrap gap-1.5 overflow-y-auto rounded-inner bg-glaze-n25 p-3">
@@ -255,7 +255,7 @@ export function PagesIndexPage({ pages, hideHeader = false }: PagesIndexPageProp
                     href={`/r/${inspectPage.registryName}.json`}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="text-[12.5px] font-semibold text-glaze-periwinkle-700 no-underline hover:underline"
+                    className="text-[13px] font-semibold text-glaze-periwinkle-700 no-underline hover:underline"
                   >
                     Registry JSON ↗
                   </a>

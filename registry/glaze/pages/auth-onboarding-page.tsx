@@ -42,10 +42,10 @@ export function AuthOnboardingPage() {
       <div className="flex w-full max-w-[1040px] flex-col gap-8">
         <header className="flex flex-wrap items-center justify-between gap-4">
           <div className="flex items-center gap-3">
-            <ItemIcon hue="sky" size="md" className="font-glaze-display font-extrabold">
+            <ItemIcon hue="sky" size="md" className="font-glaze-display font-bold">
               云
             </ItemIcon>
-            <h1 className="m-0 font-glaze-display text-[22px] leading-[28px] font-extrabold text-glaze-sky-900">
+            <h1 className="m-0 font-glaze-display text-[22px] leading-[28px] font-semibold text-glaze-sky-900">
               云帆科技
             </h1>
           </div>
@@ -75,7 +75,7 @@ export function AuthOnboardingPage() {
                 <HueTag hue="periwinkle" size="sm">
                   步骤 {step} / 3
                 </HueTag>
-                <h2 className="m-0 mt-2 font-glaze-display text-[22px] leading-[28px] font-extrabold text-glaze-sky-900">
+                <h2 className="m-0 mt-2 font-glaze-display text-[22px] leading-[28px] font-semibold text-glaze-sky-900">
                   {step === 1
                     ? '创建工作空间'
                     : step === 2
@@ -158,7 +158,7 @@ export function AuthOnboardingPage() {
               <div className="flex flex-col items-center gap-4 rounded-inner bg-glaze-mint-50 p-8 text-center">
                 <FeatureIcon icon={CircleCheck} hue="mint" surface="none" size={44} />
                 <div className="flex items-center gap-2">
-                  <span className="font-glaze-display text-[22px] leading-[28px] font-extrabold text-glaze-mint-900">
+                  <span className="font-glaze-display text-[22px] leading-[28px] font-semibold text-glaze-mint-900">
                     {workspaceName} 已就绪
                   </span>
                   <StatusPill status="normal" size="sm">已创建</StatusPill>

@@ -27,7 +27,7 @@ export function DotMatrixCard({
         <span className="truncate">{label}</span>
         {subLabel && <span className="shrink-0 whitespace-nowrap">{subLabel}</span>}
       </span>
-      <span className="font-glaze-display text-[48px] leading-[50px].5 font-extrabold tracking-[-0.02em] whitespace-nowrap">
+      <span className="font-glaze-display text-[48px] leading-[50px] font-bold tracking-[-0.02em] whitespace-nowrap">
         {active}
         <span style={{ opacity: 0.48 }}>/{total}</span>
       </span>

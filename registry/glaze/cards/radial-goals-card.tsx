@@ -61,7 +61,7 @@ export function RadialGoalsCard({
                     {g.detail}
                   </span>
                 )}
-                <span className="font-glaze-display font-extrabold">{g.value}%</span>
+                <span className="font-glaze-display font-bold">{g.value}%</span>
               </div>
             </div>
           )

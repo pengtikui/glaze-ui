@@ -66,7 +66,7 @@ function PlaygroundBody() {
       <Tile tone="white" size="f" className="p-5 justify-start gap-5">
         <div className="grid grid-cols-1 gap-x-6 gap-y-5 md:grid-cols-2">
           <div className="flex flex-col gap-2">
-            <span className="text-[12px] font-bold text-glaze-n600">预设</span>
+            <span className="text-[12px] font-semibold text-glaze-n600">预设</span>
             <SegmentedControl
               size="sm"
               value={preset}
@@ -79,7 +79,7 @@ function PlaygroundBody() {
           </div>
 
           <div className="flex flex-col gap-2">
-            <span className="text-[12px] font-bold text-glaze-n600">背景</span>
+            <span className="text-[12px] font-semibold text-glaze-n600">背景</span>
             <SegmentedControl
               size="sm"
               value={surface}
@@ -133,7 +133,7 @@ function PlaygroundBody() {
           </Slider>
         </div>
 
-        <pre className="m-0 overflow-x-auto rounded-control bg-glaze-n25 p-3 font-glaze-mono text-[11.5px] leading-[1.6] text-glaze-n900">
+        <pre className="m-0 overflow-x-auto rounded-control bg-glaze-n25 p-3 font-glaze-mono text-[12px] leading-[1.6] text-glaze-n900">
           {snippet}
         </pre>
       </Tile>

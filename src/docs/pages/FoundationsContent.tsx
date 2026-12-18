@@ -23,18 +23,11 @@ import {
   PopoverTitle,
   PopoverTrigger,
   SegmentedControl,
-  Slider,
-  SliderControl,
   StatusPill,
   Switch,
   Tile,
   useToast,
 } from '@/components/ui'
-import {
-  DOCS_FONT_FEATURE_OPTIONS,
-  preloadFullAlloVariable,
-  useDocsFont,
-} from '@/docs/lib/docs-font'
 import {
   DURATION,
   EASE_STANDARD,
@@ -48,6 +41,7 @@ import {
   RADII_TOKENS,
   SEMANTIC_TOKENS,
   SPACING_TOKENS,
+  SYSTEM_FONT_PLATFORMS,
   TILE_THEMES,
   TYPOGRAPHY_SCALE,
   type Status,
@@ -93,7 +87,7 @@ function SectionHeader({
 }) {
   return (
     <div className="flex flex-wrap items-baseline gap-4 pb-3 border-b border-glaze-n150">
-      <h2 className="m-0 font-glaze-display text-[24px] font-extrabold text-glaze-n900">
+      <h2 className="m-0 font-glaze-display text-[24px] font-semibold text-glaze-n900">
         {title}
       </h2>
       {subtitle && <span className="text-[14px] text-glaze-n600">{subtitle}</span>}
@@ -102,166 +96,31 @@ function SectionHeader({
 }
 
 const FoundationsTypographySection = React.memo(function FoundationsTypographySection() {
-  const toast = useToast()
-  const {
-    config: fontConfig,
-    modified: fontModified,
-    setRoundness,
-    setDisplayRoundness,
-    toggleFeature,
-    commit,
-    reset: resetFont,
-    cssSnippet: fontCssSnippet,
-  } = useDocsFont()
-  const fontPresetValue =
-    fontConfig.roundness === 0 || fontConfig.roundness === 50 || fontConfig.roundness === 100
-      ? String(fontConfig.roundness)
-      : '__custom__'
-
   return (
     <section className="flex flex-col gap-5">
       <SectionHeader
         title="字体"
-        subtitle={`Allo + 思源黑体 · ROND ${fontConfig.roundness}${fontConfig.displayRoundness !== null ? ` / ${fontConfig.displayRoundness}` : ''} · 代码 JetBrains Mono`}
+        subtitle="系统原生字体 · 4 档字重（400 / 500 / 600 / 700）"
       />
 
-      {/* Interactive Allo Roundness & OpenType Specimen */}
-      <Tile
-        tone="white"
-        className="gap-5"
-        onPointerEnter={preloadFullAlloVariable}
-      >
-        <div className="flex flex-wrap items-center justify-between gap-3">
-          <SegmentedControl
-            size="sm"
-            aria-label="字体圆角预设"
-            value={fontPresetValue}
-            onValueChange={(v) => {
-              const next = Number(v)
-              if (Number.isFinite(next)) setRoundness(next)
-            }}
-            options={[
-              { value: '0', label: '利落 0' },
-              { value: '50', label: '柔和 50' },
-              { value: '100', label: '圆润 100' },
-            ]}
-          />
-          <div className="flex flex-wrap items-center gap-2">
-            {DOCS_FONT_FEATURE_OPTIONS.map((opt) => {
-              const active = fontConfig.features.includes(opt.tag)
-              return (
-                <button
-                  key={opt.tag}
-                  type="button"
-                  aria-pressed={active}
-                  onClick={() => toggleFeature(opt.tag)}
-                  className={`inline-flex h-8 cursor-pointer items-center gap-1.5 rounded-full px-3 text-[12px] font-semibold transition-colors ${
-                    active
-                      ? 'bg-glaze-periwinkle-100 text-glaze-periwinkle-900'
-                      : 'bg-glaze-n25 text-glaze-n700 hover:bg-glaze-n50 hover:text-glaze-n900'
-                  }`}
-                >
-                  <span>{opt.label}</span>
-                  <span
-                    className="font-bold opacity-75"
-                    style={{ fontFeatureSettings: `"${opt.tag}" 1` }}
-                  >
-                    {opt.sample}
-                  </span>
-                </button>
-              )
-            })}
-            <Button
-              variant="secondary"
-              size="sm"
-              onClick={() => {
-                navigator.clipboard?.writeText(fontCssSnippet).catch(() => {})
-                toast({ title: '已复制字体 CSS', status: 'normal' })
-              }}
-            >
-              <Copy size={13} />
-              复制 CSS
-            </Button>
-            {fontModified && (
-              <Button variant="ghost" size="sm" onClick={resetFont}>
-                重置
-              </Button>
-            )}
-          </div>
+      <Tile tone="white" className="gap-4">
+        <div className="flex flex-wrap items-baseline justify-between gap-4">
+          <span className="font-glaze-display text-[28px] leading-snug font-bold text-glaze-sky-900">
+            中英混排 Specimen · 1,284.90
+          </span>
+          <span className="font-glaze-mono text-[13px] font-medium text-glaze-n600">
+            const latency = 42 // 平均响应 ms
+          </span>
         </div>
 
-        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-          <div className="flex flex-col gap-1.5">
-            <div className="flex items-center justify-between text-[12px]">
-              <span className="font-semibold text-glaze-n700">
-                {fontConfig.displayRoundness !== null ? '正文圆角' : '全局圆角'}
-              </span>
-              <span className="font-glaze-mono font-bold text-glaze-n900 tabular-nums">
-                ROND {fontConfig.roundness}
-              </span>
+        <div className="grid grid-cols-1 gap-2.5 border-t border-glaze-n50 pt-4 sm:grid-cols-2">
+          {SYSTEM_FONT_PLATFORMS.map((p) => (
+            <div key={p.os} className="flex flex-col gap-1 rounded-item bg-glaze-n25 px-3.5 py-2.5">
+              <span className="text-[12px] font-semibold text-glaze-n900">{p.os}</span>
+              <span className="text-[12px] leading-relaxed text-glaze-n700">{p.sans}</span>
+              <span className="font-glaze-mono text-[11px] text-glaze-n600">{p.mono}</span>
             </div>
-            <Slider
-              aria-label="字体圆角"
-              min={0}
-              max={100}
-              step={5}
-              value={fontConfig.roundness}
-              onValueChange={(v) => setRoundness(Array.isArray(v) ? v[0] : v, { persist: false })}
-              onValueCommitted={commit}
-            >
-              <SliderControl />
-            </Slider>
-          </div>
-
-          <div className="flex flex-col gap-1.5">
-            <div className="flex items-center justify-between gap-2 text-[12px]">
-              <span className="font-semibold text-glaze-n700">标题与数字单独圆角</span>
-              <div className="flex items-center gap-2">
-                {fontConfig.displayRoundness !== null && (
-                  <span className="font-glaze-mono font-bold text-glaze-sky-900 tabular-nums">
-                    ROND {fontConfig.displayRoundness}
-                  </span>
-                )}
-                <Switch
-                  size="sm"
-                  aria-label="标题与数字单独圆角"
-                  checked={fontConfig.displayRoundness !== null}
-                  onCheckedChange={(checked) =>
-                    setDisplayRoundness(checked ? Math.min(100, fontConfig.roundness + 25) : null)
-                  }
-                />
-              </div>
-            </div>
-            {fontConfig.displayRoundness !== null ? (
-              <Slider
-                aria-label="标题与数字圆角"
-                min={0}
-                max={100}
-                step={5}
-                hue="sky"
-                value={fontConfig.displayRoundness}
-                onValueChange={(v) =>
-                  setDisplayRoundness(Array.isArray(v) ? v[0] : v, { persist: false })
-                }
-                onValueCommitted={commit}
-              >
-                <SliderControl />
-              </Slider>
-            ) : (
-              <span className="flex h-6 items-center text-[12px] text-glaze-n500">
-                跟随全局（ROND {fontConfig.roundness}）
-              </span>
-            )}
-          </div>
-        </div>
-
-        <div className="flex flex-wrap items-baseline justify-between gap-4 border-t border-glaze-n50 pt-4">
-          <span className="font-glaze-display text-[32px] leading-tight font-extrabold tracking-[-0.02em] text-glaze-sky-900">
-            Allo Glaze · 1,284.90
-          </span>
-          <span className="text-[15px] text-glaze-n700">
-            Aa Bb Gg Il10 469 -&gt; 0123456789
-          </span>
+          ))}
         </div>
       </Tile>
 
@@ -321,7 +180,7 @@ export function FoundationsPage({ hideHeader = false }: { hideHeader?: boolean }
       {/* Header */}
       {!hideHeader && (
         <header className="flex flex-col gap-1.5">
-          <h1 className="m-0 font-glaze-display text-[34px] leading-10 font-extrabold tracking-[-0.02em] text-glaze-sky-900">
+          <h1 className="m-0 font-glaze-display text-[34px] leading-10 font-bold text-glaze-sky-900">
             设计规范
           </h1>
           <span className="text-[14px] text-glaze-n600">颜色 · 字体 · 圆角 · 间距 · 栅格 · 动效</span>
@@ -404,7 +263,7 @@ export function FoundationsPage({ hideHeader = false }: { hideHeader?: boolean }
                   <span>{t.code}</span>
                 </span>
                 <span className="flex flex-col gap-2.5">
-                  <span className="font-glaze-display text-[40px] leading-10.5 font-extrabold tracking-[-0.03em]">
+                  <span className="font-glaze-display text-[40px] leading-10.5 font-bold tracking-[-0.03em]">
                     128
                   </span>
                   <span
@@ -640,7 +499,7 @@ export function FoundationsPage({ hideHeader = false }: { hideHeader?: boolean }
       {/* Grid System Interactive Section */}
       <section className="flex flex-col gap-6">
         <div className="flex flex-wrap items-center justify-between gap-4 pb-3 border-b border-glaze-n150">
-          <h2 className="m-0 font-glaze-display text-[24px] font-extrabold text-glaze-n900">
+          <h2 className="m-0 font-glaze-display text-[24px] font-semibold text-glaze-n900">
             卡片尺寸
           </h2>
           <SegmentedControl
@@ -661,7 +520,7 @@ export function FoundationsPage({ hideHeader = false }: { hideHeader?: boolean }
           {GRID_SPECS.map((s) => (
             <div key={s.k} className="py-5 pr-5 flex flex-col gap-1">
               <span className="text-[13px] text-glaze-n600">{s.k}</span>
-              <span className="font-glaze-display text-[28px] leading-8.5 font-extrabold">
+              <span className="font-glaze-display text-[28px] leading-8.5 font-bold">
                 {s.v}
               </span>
               <span className="text-[12px] text-glaze-n600">{s.n}</span>
@@ -681,7 +540,7 @@ export function FoundationsPage({ hideHeader = false }: { hideHeader?: boolean }
         >
           <Grid className={gridCols === '2' ? 'glaze-grid-cols-2' : gridCols === '1' ? 'glaze-grid-cols-1' : undefined}>
             <Tile size="l" tone="sky">
-              <span className="font-glaze-display text-[56px] leading-14 font-extrabold">
+              <span className="font-glaze-display text-[56px] leading-14 font-bold">
                 L
               </span>
               <span className="flex flex-col gap-1">
@@ -692,7 +551,7 @@ export function FoundationsPage({ hideHeader = false }: { hideHeader?: boolean }
               </span>
             </Tile>
             <Tile size="t" tone="lilac">
-              <span className="font-glaze-display text-[48px] leading-12 font-extrabold">
+              <span className="font-glaze-display text-[48px] leading-12 font-bold">
                 T
               </span>
               <span className="flex flex-col gap-1">
@@ -703,7 +562,7 @@ export function FoundationsPage({ hideHeader = false }: { hideHeader?: boolean }
               </span>
             </Tile>
             <Tile size="s" tone="mint">
-              <span className="font-glaze-display text-[40px] leading-10 font-extrabold">
+              <span className="font-glaze-display text-[40px] leading-10 font-bold">
                 S
               </span>
               <span className="flex flex-col gap-1">
@@ -714,7 +573,7 @@ export function FoundationsPage({ hideHeader = false }: { hideHeader?: boolean }
               </span>
             </Tile>
             <Tile size="s" tone="white">
-              <span className="font-glaze-display text-[40px] leading-10 font-extrabold">
+              <span className="font-glaze-display text-[40px] leading-10 font-bold">
                 S
               </span>
               <span className="flex flex-col gap-1">
@@ -723,7 +582,7 @@ export function FoundationsPage({ hideHeader = false }: { hideHeader?: boolean }
               </span>
             </Tile>
             <Tile size="w" tone="peach">
-              <span className="font-glaze-display text-[48px] leading-12 font-extrabold">
+              <span className="font-glaze-display text-[48px] leading-12 font-bold">
                 W
               </span>
               <span className="flex flex-col gap-1">
@@ -734,7 +593,7 @@ export function FoundationsPage({ hideHeader = false }: { hideHeader?: boolean }
               </span>
             </Tile>
             <Tile size="w" tone="white">
-              <span className="font-glaze-display text-[48px] leading-12 font-extrabold">
+              <span className="font-glaze-display text-[48px] leading-12 font-bold">
                 W
               </span>
               <span className="flex flex-col gap-1">
@@ -748,7 +607,7 @@ export function FoundationsPage({ hideHeader = false }: { hideHeader?: boolean }
               className="flex-row flex-wrap items-center justify-between gap-4 min-h-30 border-2 border-dashed border-glaze-n300"
             >
               <span className="flex items-baseline gap-5">
-                <span className="font-glaze-display text-[48px] leading-12 font-extrabold">
+                <span className="font-glaze-display text-[48px] leading-12 font-bold">
                   F
                 </span>
                 <span className="flex flex-col gap-1">
@@ -774,7 +633,7 @@ export function FoundationsPage({ hideHeader = false }: { hideHeader?: boolean }
               className="flex flex-col gap-2 rounded-3xl bg-glaze-n0 p-6"
             >
               <div className="flex items-center justify-between gap-2">
-                <span className="font-glaze-display text-[17px] font-extrabold text-glaze-n900">
+                <span className="font-glaze-display text-[17px] font-semibold text-glaze-n900">
                   {m.name}
                 </span>
                 <HueTag hue="periwinkle" size="sm">

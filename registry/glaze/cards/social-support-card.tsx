@@ -82,7 +82,7 @@ export function SocialSupportCard({
             )}
           </AvatarGroup>
           <span
-            className="inline-flex items-center gap-1 rounded-full px-2 py-0.5 font-glaze-mono text-[12px] font-bold"
+            className="inline-flex items-center gap-1 rounded-full px-2 py-0.5 font-glaze-mono text-[12px] font-semibold"
             style={{ backgroundColor: chipBg, color: theme.ink }}
           >
             <Heart size={14} weight="fill" style={{ color: HUE_PALETTES.rose[500] }} />
@@ -92,7 +92,7 @@ export function SocialSupportCard({
       </div>
 
       <div className="flex min-w-0 flex-col gap-1">
-        <span className="truncate font-glaze-display text-[17px] leading-snug font-extrabold">
+        <span className="truncate font-glaze-display text-[17px] leading-snug font-semibold">
           {title}
         </span>
         {subtitle && (
@@ -131,7 +131,7 @@ export function SocialSupportCard({
         <button
           type="button"
           onClick={handleSupport}
-          className={`inline-flex h-7 shrink-0 cursor-pointer items-center gap-1 rounded-full px-3 text-[12px] font-bold whitespace-nowrap glaze-focus ${PRESS_CLASS}`}
+          className={`inline-flex h-7 shrink-0 cursor-pointer items-center gap-1 rounded-full px-3 text-[12px] font-semibold whitespace-nowrap glaze-focus ${PRESS_CLASS}`}
           style={{
             backgroundColor: theme.ink,
             color: theme.onInk,

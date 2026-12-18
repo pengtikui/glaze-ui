@@ -118,7 +118,7 @@ export function SocialGithubContribCard({
                 href={href ?? `https://github.com/${username}`}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="truncate font-glaze-mono text-[14px] font-extrabold no-underline hover:underline"
+                className="truncate font-glaze-mono text-[14px] font-semibold no-underline hover:underline"
                 style={{ color: theme.ink }}
               >
                 github.com/{username}
@@ -134,7 +134,7 @@ export function SocialGithubContribCard({
 
         <div className="flex shrink-0 items-center gap-1.5">
           <span
-            className="hidden items-center gap-1 rounded-full px-2.5 py-1 font-glaze-mono text-[12px] font-bold sm:inline-flex"
+            className="hidden items-center gap-1 rounded-full px-2.5 py-1 font-glaze-mono text-[12px] font-semibold sm:inline-flex"
             style={{ backgroundColor: chipBg, color: theme.ink }}
           >
             <Star size={14} weight="fill" style={{ color: HUE_PALETTES.peach[500] }} />
@@ -145,7 +145,7 @@ export function SocialGithubContribCard({
             type="button"
             onClick={handleFollow}
             aria-pressed={following}
-            className={`inline-flex h-7 cursor-pointer items-center gap-1 rounded-full px-3 text-[12px] font-bold whitespace-nowrap glaze-focus ${PRESS_CLASS}`}
+            className={`inline-flex h-7 cursor-pointer items-center gap-1 rounded-full px-3 text-[12px] font-semibold whitespace-nowrap glaze-focus ${PRESS_CLASS}`}
             style={{
               backgroundColor: following ? chipBg : theme.ink,
               color: following ? theme.ink : theme.onInk,

@@ -49,13 +49,13 @@ export function SocialStatusCard({
       <div className="flex items-center justify-between gap-2">
         <div className="flex min-w-0 items-center gap-2">
           <SocialPlatformBadge platform={platform} size="sm" icon={icon} />
-          <span className="truncate text-[12px] font-bold" style={{ color: theme.soft }}>
+          <span className="truncate text-[12px] font-semibold" style={{ color: theme.soft }}>
             {platformName ?? preset.label}
           </span>
         </div>
 
         <span
-          className="inline-flex shrink-0 items-center gap-1.5 rounded-full px-2.5 py-0.5 text-[12px] font-bold whitespace-nowrap"
+          className="inline-flex shrink-0 items-center gap-1.5 rounded-full px-2.5 py-0.5 text-[12px] font-semibold whitespace-nowrap"
           style={{
             backgroundColor:
               status === 'error'
@@ -74,7 +74,7 @@ export function SocialStatusCard({
       </div>
 
       <div className="flex min-w-0 flex-col gap-1">
-        <div className="line-clamp-2 font-glaze-display text-[22px] leading-snug font-extrabold tracking-[-0.02em]">
+        <div className="line-clamp-2 font-glaze-display text-[22px] leading-snug font-semibold tracking-[-0.02em]">
           {activity}
         </div>
         {detail && (

@@ -49,7 +49,7 @@ export function CalendarCard({
   return (
     <Tile size="l" tone={tone} className="justify-between gap-2 py-5 px-6">
       <div className="flex items-center justify-between gap-2">
-        <span className="font-glaze-display text-[17px] font-extrabold">
+        <span className="font-glaze-display text-[17px] font-semibold">
           日程
         </span>
         <span className="text-[12px] font-semibold" style={{ color: theme.soft }}>

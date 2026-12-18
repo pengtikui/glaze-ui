@@ -71,7 +71,7 @@ export function TickerTapeCard({
         <span className="text-[12px]" style={{ color: theme.soft }}>
           {item.name}
         </span>
-        <span className="font-glaze-display text-[14px] font-extrabold tabular-nums">
+        <span className="font-glaze-display text-[14px] font-semibold tabular-nums">
           {typeof item.price === 'number' ? item.price.toFixed(2) : item.price}
         </span>
         <span

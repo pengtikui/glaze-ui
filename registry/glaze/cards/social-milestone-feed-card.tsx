@@ -49,7 +49,7 @@ export function SocialMilestoneFeedCard({
           <ItemIcon hue="lemon" size="sm" className="rounded-icon">
             <Trophy size={15} weight="fill" />
           </ItemIcon>
-          <span className="truncate font-glaze-display text-[17px] font-extrabold">{title}</span>
+          <span className="truncate font-glaze-display text-[17px] font-semibold">{title}</span>
         </div>
         {summary && (
           <span className="shrink-0 text-[12px] font-semibold" style={{ color: theme.soft }}>
@@ -90,7 +90,7 @@ export function SocialMilestoneFeedCard({
               </div>
 
               <span
-                className="shrink-0 rounded-full px-2.5 py-0.5 font-glaze-mono text-[12px] font-bold whitespace-nowrap"
+                className="shrink-0 rounded-full px-2.5 py-0.5 font-glaze-mono text-[12px] font-semibold whitespace-nowrap"
                 style={{
                   backgroundColor: theme.dark ? alpha(theme.ink, 16) : palette[100],
                   color: theme.dark ? theme.ink : palette[700],

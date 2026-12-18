@@ -20,7 +20,7 @@ export function RevenueBreakdownCard({
       <div className="flex items-start justify-between">
         <div>
           <div className="text-[14px] font-semibold text-glaze-n600">{title}</div>
-          <div className="mt-1 font-glaze-display text-[48px] leading-none font-extrabold tracking-[-0.03em]">
+          <div className="mt-1 font-glaze-display text-[48px] leading-none font-bold tracking-[-0.03em]">
             {total}
           </div>
         </div>
@@ -45,7 +45,7 @@ export function RevenueBreakdownCard({
               <span className="truncate font-semibold text-glaze-n900">{c.name}</span>
             </div>
             <div className="flex shrink-0 items-center gap-3 whitespace-nowrap">
-              <span className="font-glaze-display font-extrabold">{c.amount}</span>
+              <span className="font-glaze-display font-semibold">{c.amount}</span>
               <span className="w-10 text-right font-glaze-mono text-[12px] text-glaze-n600">
                 {c.pct}%
               </span>

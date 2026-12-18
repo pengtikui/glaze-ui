@@ -49,7 +49,7 @@ export function SocialPresenceListCard({
   return (
     <Tile size="t" tone={tone} className="justify-between gap-4">
       <div className="flex items-center justify-between gap-2">
-        <span className="truncate font-glaze-display text-[17px] font-extrabold">{title}</span>
+        <span className="truncate font-glaze-display text-[17px] font-semibold">{title}</span>
         <StatusPill status={overallStatus} size="sm">{overallLabel}</StatusPill>
       </div>
 
@@ -92,7 +92,7 @@ export function SocialPresenceListCard({
               <div className="shrink-0 text-right">
                 {acc.followers && (
                   <div
-                    className="font-glaze-mono text-[12px] font-bold tabular-nums"
+                    className="font-glaze-mono text-[12px] font-semibold tabular-nums"
                     style={{ color: theme.ink }}
                   >
                     {acc.followers}

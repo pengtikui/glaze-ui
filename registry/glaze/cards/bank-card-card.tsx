@@ -63,10 +63,10 @@ export function BankCardCard({
       />
 
       <div className="relative flex items-center justify-between gap-3">
-        <span className="truncate font-glaze-display text-[17px] font-extrabold">{bank}</span>
+        <span className="truncate font-glaze-display text-[17px] font-semibold">{bank}</span>
         {network && (
           <span
-            className="shrink-0 font-glaze-display text-[14px] font-extrabold tracking-[0.04em] whitespace-nowrap italic"
+            className="shrink-0 font-glaze-display text-[14px] font-semibold tracking-[0.04em] whitespace-nowrap italic"
             style={{ color: theme.soft }}
           >
             {network}
@@ -135,7 +135,7 @@ export function BankCardCard({
             <span className="shrink-0 text-[14px] font-bold" style={{ color: theme.soft }}>
               {currency}
             </span>
-            <span className="truncate font-glaze-display text-[32px] leading-8 font-extrabold tracking-[-0.02em] tabular-nums">
+            <span className="truncate font-glaze-display text-[32px] leading-8 font-bold tracking-[-0.02em] tabular-nums">
               {balance}
             </span>
           </div>

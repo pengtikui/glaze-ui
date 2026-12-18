@@ -1,10 +1,6 @@
 ---
-import { Font } from 'astro:assets'
 import { ClientRouter } from 'astro:transitions'
-import notoSansScCss from '@fontsource-variable/noto-sans-sc/wght.css?url'
-import alloVariableUrl from 'allo-font/fonts/webfonts/AlloVariable.woff2?url'
 import { THEME_INIT_SCRIPT, THEME_STORAGE_KEY } from '@/lib/theme'
-import { DOCS_FONT_STORAGE_KEY } from '@/docs/lib/docs-font'
 import '../styles/docs.css'
 
 export interface Props {
@@ -16,10 +12,6 @@ export interface Props {
 // Standalone /view/* canvases have no header island: keep them in sync with the docs
 // shell (iframes, other tabs) and with OS-level changes.
 const THEME_SYNC_SCRIPT = `(function(){if(window.__glazeThemeSync)return;window.__glazeThemeSync=1;var apply=function(){${THEME_INIT_SCRIPT}};addEventListener('storage',function(e){if(!e.key||e.key==='${THEME_STORAGE_KEY}')apply()});matchMedia('(prefers-color-scheme: dark)').addEventListener('change',apply)})()`
-
-// Docs-only font tuner sync: restores saved ROND / OpenType preferences before paint,
-// lazily loads full AlloVariable.woff2 only when ROND !== 50, and syncs across /view/* iframes.
-const DOCS_FONT_SYNC_SCRIPT = `(function(){var KEY=${JSON.stringify(DOCS_FONT_STORAGE_KEY)};var URL=${JSON.stringify(alloVariableUrl)};var loadVar=function(){if(window.__glazeAlloVarPromise)return window.__glazeAlloVarPromise;if(typeof FontFace==='undefined')return Promise.resolve();var f=new FontFace('Allo Variable','url('+URL+') format("woff2")',{weight:'100 900',style:'normal',display:'swap'});window.__glazeAlloVarPromise=f.load().then(function(l){document.fonts.add(l)}).catch(function(){window.__glazeAlloVarPromise=null});return window.__glazeAlloVarPromise};var apply=function(){try{var raw=localStorage.getItem(KEY);var e=document.documentElement;if(!raw){e.style.removeProperty('--glaze-font-roundness');e.style.removeProperty('--glaze-font-display-roundness');e.style.removeProperty('--glaze-font-features');e.style.removeProperty('--font-allo-active');return}var c=JSON.parse(raw);var r=typeof c.roundness==='number'?Math.max(0,Math.min(100,Math.round(c.roundness))):50;var d=typeof c.displayRoundness==='number'?Math.max(0,Math.min(100,Math.round(c.displayRoundness))):null;var fs=Array.isArray(c.features)?c.features.filter(function(x){return x==='ss01'||x==='ss02'||x==='ss03'||x==='ss05'}):[];if(r===50)e.style.removeProperty('--glaze-font-roundness');else e.style.setProperty('--glaze-font-roundness',String(r));if(d===null)e.style.removeProperty('--glaze-font-display-roundness');else e.style.setProperty('--glaze-font-display-roundness',String(d));if(!fs.length)e.style.removeProperty('--glaze-font-features');else e.style.setProperty('--glaze-font-features',fs.map(function(t){return'"'+t+'" 1'}).join(', '));if(r!==50||(d!==null&&d!==50)){loadVar().then(function(){document.documentElement.style.setProperty('--font-allo-active',"'Allo Variable', var(--font-allo)")})}else{e.style.removeProperty('--font-allo-active')}}catch(_){}};apply();if(!window.__glazeFontSync){window.__glazeFontSync=1;addEventListener('storage',function(ev){if(!ev.key||ev.key===KEY)apply()})}})()`
 
 const {
   title = 'Glaze UI · 柔和、干净的 React 组件库',
@@ -35,40 +27,24 @@ const {
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="description" content={description} />
     <meta name="color-scheme" content="light dark" />
-    <!-- Apply the stored / system theme and docs font preferences before first paint (no flash) -->
+    <!-- Apply the stored / system theme before first paint (no flash) -->
     <script is:inline set:html={THEME_INIT_SCRIPT} />
     <script is:inline set:html={THEME_SYNC_SCRIPT} />
-    <script is:inline set:html={DOCS_FONT_SYNC_SCRIPT} />
     <script is:inline>
-      // Astro ClientRouter replaces <html> attributes on navigation: carry theme & docs font vars over.
+      // Astro ClientRouter replaces <html> attributes on navigation: carry theme over.
       document.addEventListener('astro:before-swap', (event) => {
         const cur = document.documentElement
         const next = event.newDocument.documentElement
         const dark = cur.classList.contains('dark')
         next.classList.toggle('dark', dark)
         next.style.colorScheme = dark ? 'dark' : 'light'
-        for (const prop of [
-          '--glaze-font-roundness',
-          '--glaze-font-display-roundness',
-          '--glaze-font-features',
-          '--font-allo-active',
-        ]) {
-          const val = cur.style.getPropertyValue(prop)
-          if (val) next.style.setProperty(prop, val)
-        }
       })
     </script>
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <title>{title}</title>
-    {/* Latin fonts: self-hosted via Astro's Fonts API (astro.config.mjs); stacks live in docs.css */}
-    <Font cssVariable="--font-allo" preload={[{ style: 'normal' }]} />
-    <Font cssVariable="--font-jetbrains-mono" />
-    {/* Noto Sans SC: ~100 unicode-range slices in one cacheable stylesheet, loaded without blocking first paint */}
-    <link rel="stylesheet" href={notoSansScCss} media="print" onload="this.media='all'" />
-    <noscript><link rel="stylesheet" href={notoSansScCss} /></noscript>
     {clientRouter && <ClientRouter />}
   </head>
-  <body class="min-h-screen bg-glaze-canvas text-glaze-n900 antialiased">
+  <body class="min-h-screen bg-glaze-canvas text-glaze-n900">
     <slot />
 
     <script is:inline>

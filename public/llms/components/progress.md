@@ -320,7 +320,7 @@ export function ProgressRing({
           <BaseProgress.Value
             data-slot="progress-value"
             className={cn(
-              'absolute font-glaze-display font-extrabold tabular-nums',
+              'absolute font-glaze-display font-semibold tabular-nums',
               size >= 84 ? 'text-[17px]' : 'text-[12px]',
             )}
           >

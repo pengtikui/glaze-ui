@@ -43,7 +43,7 @@ export function CommandPaletteBarCard({
               <MagnifyingGlass size={16} weight="bold" className="shrink-0 text-glaze-n500" />
               <span className="truncate">{placeholder}</span>
             </span>
-            <kbd className="shrink-0 rounded-full bg-glaze-n50 px-2.5 py-0.5 font-glaze-mono text-[12px] font-bold whitespace-nowrap text-glaze-n700">
+            <kbd className="shrink-0 rounded-full bg-glaze-n50 px-2.5 py-0.5 font-glaze-mono text-[12px] font-semibold whitespace-nowrap text-glaze-n700">
               ⌘ K
             </kbd>
           </button>

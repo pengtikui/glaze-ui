@@ -145,7 +145,7 @@ function TaskCard({
           <HueTag hue={task.tagHue} size="xs">
             {task.tag}
           </HueTag>
-          <span className="font-glaze-mono text-[12px] leading-[16px] font-semibold text-glaze-n500">{task.id}</span>
+          <span className="font-glaze-mono text-[12px] leading-[16px] font-semibold text-glaze-n600">{task.id}</span>
         </div>
         {onOpen && (
           <button
@@ -243,7 +243,7 @@ function BoardColumn({
           </HueTag>
           <span
             className={cn(
-              'rounded-full px-2 py-0.5 font-glaze-mono text-[12px] leading-[16px] font-bold',
+              'rounded-full px-2 py-0.5 font-glaze-mono text-[12px] leading-[16px] font-semibold',
               overLimit ? 'bg-glaze-peach-100 text-glaze-peach-700' : 'text-glaze-n600',
             )}
           >
@@ -251,7 +251,7 @@ function BoardColumn({
           </span>
         </div>
         <div className="flex shrink-0 items-center gap-1">
-          <span className="font-glaze-mono text-[12px] leading-[16px] font-semibold text-glaze-n500">{points} pt</span>
+          <span className="font-glaze-mono text-[12px] leading-[16px] font-semibold text-glaze-n600">{points} pt</span>
           <button
             type="button"
             aria-label={`在「${column.title}」添加任务`}
@@ -294,7 +294,7 @@ function BoardColumn({
           />
         ))}
         {tasks.length === 0 && (
-          <div className="flex flex-1 items-center justify-center rounded-control border border-dashed border-glaze-n300 text-[12px] text-glaze-n500">
+          <div className="flex flex-1 items-center justify-center rounded-control border border-dashed border-glaze-n300 text-[12px] text-glaze-n600">
             拖到这里
           </div>
         )}
@@ -358,8 +358,8 @@ export function KanbanBoardBlock({
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div className="flex flex-col gap-0.5">
           <div className="flex items-baseline gap-2">
-            <span className="font-glaze-display text-[22px] leading-[28px] font-extrabold text-glaze-sky-900">{title}</span>
-            <span className="font-glaze-mono text-[12px] leading-[16px] font-semibold text-glaze-n500">{total} 项</span>
+            <span className="font-glaze-display text-[22px] leading-[28px] font-semibold text-glaze-sky-900">{title}</span>
+            <span className="font-glaze-mono text-[12px] leading-[16px] font-semibold text-glaze-n600">{total} 项</span>
           </div>
           {subtitle && <span className="text-[14px] leading-[20px] text-glaze-n600">{subtitle}</span>}
         </div>

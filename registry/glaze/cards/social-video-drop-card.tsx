@@ -95,7 +95,7 @@ export function SocialVideoDropCard({
             <Play size={18} weight="fill" className="translate-x-0.5" />
           </span>
           <span
-            className="glaze-on-dark absolute right-2 bottom-2 rounded-full bg-glaze-ink/72 px-2 py-0.5 font-glaze-mono text-[12px] font-bold text-glaze-n0"
+            className="glaze-on-dark absolute right-2 bottom-2 rounded-full bg-glaze-ink/72 px-2 py-0.5 font-glaze-mono text-[12px] font-semibold text-glaze-n0"
           >
             {duration}
           </span>
@@ -105,7 +105,7 @@ export function SocialVideoDropCard({
           <div className="flex items-center justify-between gap-2">
             <div className="flex min-w-0 items-center gap-2">
               <SocialPlatformBadge platform={platform} size="xs" />
-              <span className="truncate text-[12px] font-bold" style={{ color: theme.soft }}>
+              <span className="truncate text-[12px] font-semibold" style={{ color: theme.soft }}>
                 {preset.label} · {publishedAt}
               </span>
             </div>
@@ -115,7 +115,7 @@ export function SocialVideoDropCard({
                 type="button"
                 onClick={toggleSubscribe}
                 aria-pressed={subscribed}
-                className={`inline-flex h-7 cursor-pointer items-center gap-1 rounded-full px-2.5 text-[12px] font-bold whitespace-nowrap glaze-focus ${PRESS_CLASS}`}
+                className={`inline-flex h-7 cursor-pointer items-center gap-1 rounded-full px-2.5 text-[12px] font-semibold whitespace-nowrap glaze-focus ${PRESS_CLASS}`}
                 style={{
                   backgroundColor: subscribed ? chipBg : HUE_PALETTES[preset.hue][500],
                   color: subscribed ? theme.ink : 'var(--glaze-on-accent)',
@@ -142,7 +142,7 @@ export function SocialVideoDropCard({
           </div>
 
           <div className="flex min-w-0 flex-col gap-1">
-            <div className="line-clamp-2 font-glaze-display text-[17px] leading-snug font-extrabold">
+            <div className="line-clamp-2 font-glaze-display text-[17px] leading-snug font-semibold">
               {title}
             </div>
             <div className="truncate text-[12px]" style={{ color: theme.soft }}>

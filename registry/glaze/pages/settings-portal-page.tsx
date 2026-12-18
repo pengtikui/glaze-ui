@@ -95,7 +95,7 @@ export function SettingsPortalPage() {
     <div className="min-h-screen bg-glaze-canvas text-glaze-n900">
       <div className="mx-auto flex max-w-312 flex-col gap-8 px-4 py-8 sm:px-6 sm:py-10">
         <header className="flex flex-wrap items-end justify-between gap-4">
-          <h1 className="m-0 font-glaze-display text-[32px] leading-[36px] font-extrabold tracking-[-0.02em] text-glaze-sky-900 sm:text-[38px] sm:leading-[46px]">
+          <h1 className="m-0 font-glaze-display text-[32px] leading-[36px] font-bold text-glaze-sky-900 sm:text-[38px] sm:leading-[46px]">
             设置
           </h1>
           <StatusPill status="normal">专业版 · 计费正常</StatusPill>
@@ -134,7 +134,7 @@ export function SettingsPortalPage() {
             {section === 'keys' && (
               <Tile tone="white" className="gap-5">
                 <div className="flex flex-wrap items-center justify-between gap-3">
-                  <h2 className="m-0 font-glaze-display text-[22px] leading-[28px] font-extrabold text-glaze-sky-900">
+                  <h2 className="m-0 font-glaze-display text-[22px] leading-[28px] font-semibold text-glaze-sky-900">
                     API 密钥
                   </h2>
                   <Button variant="primary" size="sm" onClick={() => setNewKeyOpen(true)}>

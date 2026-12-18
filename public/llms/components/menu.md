@@ -317,7 +317,7 @@ export function MenuLabel({
   return (
     <BaseMenu.GroupLabel
       data-slot="menu-label"
-      className={cn('px-3 pt-2 pb-1 text-[12px] font-semibold text-glaze-n500', className)}
+      className={cn('px-3 pt-2 pb-1 text-[12px] font-semibold text-glaze-n600', className)}
       {...props}
     />
   )
@@ -340,7 +340,7 @@ export function MenuShortcut({ className, ...props }: React.ComponentProps<'span
   return (
     <span
       data-slot="menu-shortcut"
-      className={cn('ml-auto pl-1 font-glaze-mono text-[12px] text-glaze-n500', className)}
+      className={cn('ml-auto pl-1 font-glaze-mono text-[12px] text-glaze-n600', className)}
       {...props}
     />
   )

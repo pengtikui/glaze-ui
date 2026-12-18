@@ -205,7 +205,7 @@ export function DrawerTitle({
   return (
     <BaseDrawer.Title
       data-slot="drawer-title"
-      className={cn('font-glaze-display text-[22px] font-extrabold text-glaze-n900', className)}
+      className={cn('font-glaze-display text-[22px] font-semibold text-glaze-n900', className)}
       {...props}
     />
   )

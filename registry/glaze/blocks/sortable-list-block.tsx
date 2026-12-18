@@ -75,7 +75,7 @@ function SortableRow({
 
       <span
         className={cn(
-          'inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-full font-glaze-mono text-[12px] font-bold',
+          'inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-full font-glaze-mono text-[12px] font-semibold',
           committed ? 'bg-glaze-inverse text-glaze-on-inverse' : 'bg-glaze-n100 text-glaze-n700',
         )}
       >
@@ -127,7 +127,7 @@ export function SortableListBlock({
     <Tile tone="white" size="f" className={cn('justify-start gap-4 p-5', className)}>
       <div className="flex flex-wrap items-end justify-between gap-3">
         <div className="flex flex-col gap-0.5">
-          <span className="font-glaze-display text-[22px] leading-[28px] font-extrabold text-glaze-sky-900">{title}</span>
+          <span className="font-glaze-display text-[22px] leading-[28px] font-semibold text-glaze-sky-900">{title}</span>
           {subtitle && <span className="text-[14px] leading-[20px] text-glaze-n600">{subtitle}</span>}
         </div>
         <div className="flex flex-wrap items-center gap-2">
@@ -178,7 +178,7 @@ export function SortableListBlock({
           <div className="flex flex-col gap-1">
             <span className="text-[12px] font-semibold text-glaze-periwinkle-700">季度研发容量</span>
             <div className="flex items-baseline gap-1.5">
-              <span className="font-glaze-display text-[32px] leading-[36px] font-extrabold tracking-[-0.02em] text-glaze-periwinkle-900 tabular-nums">
+              <span className="font-glaze-display text-[32px] leading-[36px] font-bold tracking-[-0.02em] text-glaze-periwinkle-900 tabular-nums">
                 {used}
               </span>
               <span className="text-[14px] leading-[20px] font-semibold text-glaze-periwinkle-700">/ {capacity} 人日</span>
@@ -188,13 +188,13 @@ export function SortableListBlock({
           <dl className="m-0 grid grid-cols-2 gap-2 text-[12px] leading-[16px]">
             <div className="rounded-control bg-glaze-n0 p-3">
               <dt className="text-glaze-n600">已排期</dt>
-              <dd className="m-0 mt-1 font-glaze-display text-[22px] leading-[28px] font-extrabold text-glaze-n900">
+              <dd className="m-0 mt-1 font-glaze-display text-[22px] leading-[28px] font-semibold text-glaze-n900">
                 {committedIds.size} 项
               </dd>
             </div>
             <div className="rounded-control bg-glaze-n0 p-3">
               <dt className="text-glaze-n600">候补</dt>
-              <dd className="m-0 mt-1 font-glaze-display text-[22px] leading-[28px] font-extrabold text-glaze-n900">
+              <dd className="m-0 mt-1 font-glaze-display text-[22px] leading-[28px] font-semibold text-glaze-n900">
                 {items.length - committedIds.size} 项
               </dd>
             </div>

@@ -303,14 +303,14 @@ export function HomePageContent({ counts, featuredPages, featuredBlocks }: HomeP
         <div className="mx-auto flex max-w-[780px] flex-col items-center gap-6 text-center">
           <a
             href="/docs"
-            className="inline-flex items-center gap-2 rounded-full bg-glaze-n0 px-3.5 py-1.5 text-[11.5px] font-semibold whitespace-nowrap text-glaze-n700 no-underline transition-colors hover:text-glaze-sky-900 sm:px-4 sm:text-[12.5px]"
+            className="inline-flex items-center gap-2 rounded-full bg-glaze-n0 px-3.5 py-1.5 text-[12px] font-semibold whitespace-nowrap text-glaze-n700 no-underline transition-colors hover:text-glaze-sky-900 sm:px-4 sm:text-[13px]"
           >
             <StatusDot status="normal" mode="ripple" size="sm" />
             <span>Glaze v2 · Base UI 1.9 · Tailwind v4</span>
           </a>
 
           <div className="flex flex-col gap-3">
-            <h1 className="m-0 font-glaze-display text-[34px] leading-[1.1] font-extrabold tracking-[-0.035em] text-glaze-sky-900 sm:text-[58px] sm:leading-[1.08]">
+            <h1 className="m-0 font-glaze-display text-[34px] leading-[1.1] font-bold text-glaze-sky-900 sm:text-[58px] sm:leading-[1.08]">
               柔和、干净、即拿即用
             </h1>
             <p className="m-0 text-[16px] leading-relaxed text-glaze-n700 sm:text-[18px]">
@@ -345,7 +345,7 @@ export function HomePageContent({ counts, featuredPages, featuredBlocks }: HomeP
               type="button"
               onClick={handleCopyHeroCli}
               className={cn(
-                'inline-flex h-12 cursor-pointer items-center gap-2.5 rounded-full glaze-on-dark bg-glaze-ink px-5 font-glaze-mono text-[12.5px] text-[#E6EAF2] hover:brightness-110',
+                'inline-flex h-12 cursor-pointer items-center gap-2.5 rounded-full glaze-on-dark bg-glaze-ink px-5 font-glaze-mono text-[13px] text-[#E6EAF2] hover:brightness-110',
                 PRESS_CLASS,
               )}
               aria-label="复制安装命令"
@@ -462,11 +462,11 @@ export function HomePageContent({ counts, featuredPages, featuredBlocks }: HomeP
             <Tile size="s" tone={darkFocusTone} className="justify-between gap-3">
               <div className="flex items-center justify-between gap-2">
                 <span className="text-[13px] font-medium text-white/70">实时请求</span>
-                <span className="rounded-full bg-white/14 px-2 py-0.5 font-glaze-mono text-[11px] font-bold text-white">
+                <span className="rounded-full bg-white/14 px-2 py-0.5 font-glaze-mono text-[11px] font-semibold text-white">
                   {currentPeriod.delta}
                 </span>
               </div>
-              <div className="font-glaze-display text-[42px] leading-none font-extrabold tracking-[-0.03em] text-white">
+              <div className="font-glaze-display text-[42px] leading-none font-bold tracking-[-0.03em] text-white">
                 {currentPeriod.metric}
               </div>
               <SparkChart
@@ -508,10 +508,10 @@ export function HomePageContent({ counts, featuredPages, featuredBlocks }: HomeP
               </div>
 
               <div className="flex flex-col gap-1.5">
-                <div className="font-glaze-display text-[22px] leading-tight font-extrabold text-glaze-n900">
+                <div className="font-glaze-display text-[22px] leading-tight font-semibold text-glaze-n900">
                   Glaze Agent
                 </div>
-                <div className="flex items-center gap-1.5 font-glaze-mono text-[11.5px] text-glaze-n600">
+                <div className="flex items-center gap-1.5 font-glaze-mono text-[12px] text-glaze-n600">
                   <Sparkle size={13} weight="fill" style={{ color: activePalette[500] }} />
                   <span>tool_call · 0.32s</span>
                 </div>
@@ -567,10 +567,10 @@ export function HomePageContent({ counts, featuredPages, featuredBlocks }: HomeP
             {/* 5. White Live Recharts Area Trend Tile (2×1) */}
             <Tile size="w" tone="white" className="justify-between gap-2 pb-4.5">
               <div className="flex items-baseline justify-between gap-2">
-                <span className="font-glaze-display text-[17px] font-extrabold text-glaze-n900">
+                <span className="font-glaze-display text-[17px] font-semibold text-glaze-n900">
                   图表
                 </span>
-                <span className="text-[12.5px] font-medium text-glaze-n600">
+                <span className="text-[13px] font-medium text-glaze-n600">
                   {currentPeriod.summary}
                 </span>
               </div>
@@ -597,7 +597,7 @@ export function HomePageContent({ counts, featuredPages, featuredBlocks }: HomeP
                 />
               </div>
 
-              <div className="flex justify-between font-glaze-mono text-[11px] text-glaze-n500">
+              <div className="flex justify-between font-glaze-mono text-[11px] text-glaze-n600">
                 {currentPeriod.trend.map((pt) => (
                   <span key={pt.label}>{pt.label}</span>
                 ))}
@@ -609,7 +609,7 @@ export function HomePageContent({ counts, featuredPages, featuredBlocks }: HomeP
               <div className="flex items-center justify-between">
                 <span className="text-[13px] font-bold">设计原则</span>
                 <span
-                  className="font-glaze-mono text-[12px] font-bold"
+                  className="font-glaze-mono text-[12px] font-semibold"
                   style={{ color: TILE_THEMES[secondaryPastel].soft }}
                 >
                   {checkedCount}/3
@@ -653,7 +653,7 @@ export function HomePageContent({ counts, featuredPages, featuredBlocks }: HomeP
           ==================================================================== */}
       <section className="flex flex-col gap-5">
         <div className="flex items-baseline justify-between gap-4">
-          <h2 className="m-0 font-glaze-display text-[22px] font-extrabold tracking-[-0.02em] text-glaze-n900 sm:text-[26px]">
+          <h2 className="m-0 font-glaze-display text-[22px] font-semibold text-glaze-n900 sm:text-[26px]">
             从组件到整页
           </h2>
         </div>
@@ -686,14 +686,14 @@ export function HomePageContent({ counts, featuredPages, featuredBlocks }: HomeP
             <div className="flex items-end justify-between gap-2">
               <div className="flex flex-col gap-0.5">
                 <div className="flex items-baseline gap-2">
-                  <span className="font-glaze-display text-[32px] leading-none font-extrabold text-glaze-sky-900">
+                  <span className="font-glaze-display text-[32px] leading-none font-bold text-glaze-sky-900">
                     {counts.components}
                   </span>
-                  <span className="font-glaze-display text-[16px] font-extrabold text-glaze-n900">
+                  <span className="font-glaze-display text-[16px] font-semibold text-glaze-n900">
                     组件
                   </span>
                 </div>
-                <span className="text-[12.5px] text-glaze-n600">表单 · 浮层 · 图表 · AI · 拓扑</span>
+                <span className="text-[13px] text-glaze-n600">表单 · 浮层 · 图表 · AI · 拓扑</span>
               </div>
               <ArrowRight
                 size={16}
@@ -718,14 +718,14 @@ export function HomePageContent({ counts, featuredPages, featuredBlocks }: HomeP
             <div className="flex items-end justify-between gap-2">
               <div className="flex flex-col gap-0.5">
                 <div className="flex items-baseline gap-2">
-                  <span className="font-glaze-display text-[32px] leading-none font-extrabold text-glaze-sky-900">
+                  <span className="font-glaze-display text-[32px] leading-none font-bold text-glaze-sky-900">
                     {counts.cards}
                   </span>
-                  <span className="font-glaze-display text-[16px] font-extrabold text-glaze-n900">
+                  <span className="font-glaze-display text-[16px] font-semibold text-glaze-n900">
                     卡片
                   </span>
                 </div>
-                <span className="text-[12.5px] text-glaze-n600">指标 · 图表 · 列表 · 社交 · 金融</span>
+                <span className="text-[13px] text-glaze-n600">指标 · 图表 · 列表 · 社交 · 金融</span>
               </div>
               <ArrowRight
                 size={16}
@@ -763,14 +763,14 @@ export function HomePageContent({ counts, featuredPages, featuredBlocks }: HomeP
             <div className="flex items-end justify-between gap-2">
               <div className="flex flex-col gap-0.5">
                 <div className="flex items-baseline gap-2">
-                  <span className="font-glaze-display text-[32px] leading-none font-extrabold text-glaze-sky-900">
+                  <span className="font-glaze-display text-[32px] leading-none font-bold text-glaze-sky-900">
                     {counts.blocks}
                   </span>
-                  <span className="font-glaze-display text-[16px] font-extrabold text-glaze-n900">
+                  <span className="font-glaze-display text-[16px] font-semibold text-glaze-n900">
                     区块
                   </span>
                 </div>
-                <span className="text-[12.5px] text-glaze-n600">登录 · 数据表 · 看板 · 定价</span>
+                <span className="text-[13px] text-glaze-n600">登录 · 数据表 · 看板 · 定价</span>
               </div>
               <ArrowRight
                 size={16}
@@ -807,14 +807,14 @@ export function HomePageContent({ counts, featuredPages, featuredBlocks }: HomeP
             <div className="flex items-end justify-between gap-2">
               <div className="flex flex-col gap-0.5">
                 <div className="flex items-baseline gap-2">
-                  <span className="font-glaze-display text-[32px] leading-none font-extrabold text-glaze-sky-900">
+                  <span className="font-glaze-display text-[32px] leading-none font-bold text-glaze-sky-900">
                     {counts.pages}
                   </span>
-                  <span className="font-glaze-display text-[16px] font-extrabold text-glaze-n900">
+                  <span className="font-glaze-display text-[16px] font-semibold text-glaze-n900">
                     页面
                   </span>
                 </div>
-                <span className="text-[12.5px] text-glaze-n600">后台 · 看板 · 邮件 · 交易</span>
+                <span className="text-[13px] text-glaze-n600">后台 · 看板 · 邮件 · 交易</span>
               </div>
               <ArrowRight
                 size={16}
@@ -833,14 +833,14 @@ export function HomePageContent({ counts, featuredPages, featuredBlocks }: HomeP
           >
             <div className="flex flex-col gap-0.5">
               <div className="flex items-baseline gap-2">
-                <span className="font-glaze-display text-[22px] font-extrabold text-glaze-sky-900">
+                <span className="font-glaze-display text-[22px] font-semibold text-glaze-sky-900">
                   802
                 </span>
-                <span className="font-glaze-display text-[16px] font-extrabold text-glaze-n900">
+                <span className="font-glaze-display text-[16px] font-semibold text-glaze-n900">
                   图标
                 </span>
               </div>
-              <span className="text-[12.5px] text-glaze-n600">Kubai 双色</span>
+              <span className="text-[13px] text-glaze-n600">Kubai 双色</span>
             </div>
 
             <div className="flex items-center gap-2">
@@ -861,7 +861,7 @@ export function HomePageContent({ counts, featuredPages, featuredBlocks }: HomeP
             href="/docs/ai-agent"
             className="group flex flex-wrap items-center justify-between gap-4 rounded-tile bg-glaze-n0 px-6 py-5 no-underline transition-transform duration-200 hover:-translate-y-0.5"
           >
-            <span className="font-glaze-display text-[17px] font-extrabold text-glaze-n900">
+            <span className="font-glaze-display text-[17px] font-semibold text-glaze-n900">
               让 AI 使用 Glaze
             </span>
 
@@ -869,7 +869,7 @@ export function HomePageContent({ counts, featuredPages, featuredBlocks }: HomeP
               {['llms.txt', 'llms-full.txt', 'registry.json'].map((ep) => (
                 <span
                   key={ep}
-                  className="rounded-full bg-glaze-periwinkle-50 px-3 py-1 font-glaze-mono text-[11.5px] font-semibold text-glaze-periwinkle-700"
+                  className="rounded-full bg-glaze-periwinkle-50 px-3 py-1 font-glaze-mono text-[12px] font-semibold text-glaze-periwinkle-700"
                 >
                   {ep}
                 </span>
@@ -889,7 +889,7 @@ export function HomePageContent({ counts, featuredPages, featuredBlocks }: HomeP
           ==================================================================== */}
       <section className="flex flex-col gap-5">
         <div className="flex flex-wrap items-center justify-between gap-4">
-          <h2 className="m-0 font-glaze-display text-[22px] font-extrabold tracking-[-0.02em] text-glaze-n900 sm:text-[26px]">
+          <h2 className="m-0 font-glaze-display text-[22px] font-semibold text-glaze-n900 sm:text-[26px]">
             试一试
           </h2>
           <SegmentedControl
@@ -911,7 +911,7 @@ export function HomePageContent({ counts, featuredPages, featuredBlocks }: HomeP
         {capTab === 'controls' && (
           <Grid>
             <Tile size="w" tone="white" className="justify-between gap-5">
-              <span className="font-glaze-display text-[17px] font-extrabold text-glaze-n900">
+              <span className="font-glaze-display text-[17px] font-semibold text-glaze-n900">
                 表单控件
               </span>
 
@@ -1089,11 +1089,11 @@ export function HomePageContent({ counts, featuredPages, featuredBlocks }: HomeP
             <Tile size="s" tone="ink" className="justify-between gap-3">
               <div className="flex items-center justify-between">
                 <span className="text-[13px] font-medium text-white/70">Token 吞吐</span>
-                <span className="rounded-full bg-white/14 px-2 py-0.5 font-glaze-mono text-[11px] font-bold text-glaze-periwinkle-300">
+                <span className="rounded-full bg-white/14 px-2 py-0.5 font-glaze-mono text-[11px] font-semibold text-glaze-periwinkle-300">
                   Live
                 </span>
               </div>
-              <div className="font-glaze-display text-[38px] leading-none font-extrabold text-white">
+              <div className="font-glaze-display text-[38px] leading-none font-bold text-white">
                 148
                 <span className="ml-1 text-[15px] font-semibold text-white/60">tok/s</span>
               </div>
@@ -1166,7 +1166,7 @@ export function HomePageContent({ counts, featuredPages, featuredBlocks }: HomeP
           ==================================================================== */}
       <section className="flex flex-col gap-5">
         <div className="flex items-baseline justify-between gap-4">
-          <h2 className="m-0 font-glaze-display text-[22px] font-extrabold tracking-[-0.02em] text-glaze-n900 sm:text-[26px]">
+          <h2 className="m-0 font-glaze-display text-[22px] font-semibold text-glaze-n900 sm:text-[26px]">
             设计规范
           </h2>
           <a
@@ -1182,10 +1182,10 @@ export function HomePageContent({ counts, featuredPages, featuredBlocks }: HomeP
           {/* Interactive 9 × 6 Pastel Palette Explorer */}
           <div className="flex flex-col justify-between gap-5 rounded-tile bg-glaze-n0 p-6 lg:col-span-7">
             <div className="flex flex-wrap items-center justify-between gap-2">
-              <span className="font-glaze-display text-[17px] font-extrabold text-glaze-n900">
+              <span className="font-glaze-display text-[17px] font-semibold text-glaze-n900">
                 9 种颜色 · 6 级深浅
               </span>
-              <span className="font-glaze-mono text-[12px] font-bold text-glaze-n700">
+              <span className="font-glaze-mono text-[12px] font-semibold text-glaze-n700">
                 {HUE_PALETTES[paletteHue].cn} · {HUE_PALETTES[paletteHue].en}
               </span>
             </div>
@@ -1237,7 +1237,7 @@ export function HomePageContent({ counts, featuredPages, featuredBlocks }: HomeP
                           : HUE_PALETTES[paletteHue][step > 500 ? 50 : 900],
                     }}
                   >
-                    <span className="font-glaze-mono text-[11px] font-bold opacity-80">{step}</span>
+                    <span className="font-glaze-mono text-[11px] font-semibold opacity-80">{step}</span>
                     <span className="flex items-center justify-between font-glaze-mono text-[11px] font-semibold">
                       {hex}
                       <Copy size={11} className="opacity-0 transition-opacity group-hover:opacity-70" />
@@ -1257,7 +1257,7 @@ export function HomePageContent({ counts, featuredPages, featuredBlocks }: HomeP
                 />
                 <span className="w-[10%] rounded-full bg-glaze-sky-900" />
               </div>
-              <div className="flex justify-between text-[11.5px] font-medium text-glaze-n600">
+              <div className="flex justify-between text-[12px] font-medium text-glaze-n600">
                 <span>白色 60%</span>
                 <span>柔彩 30%</span>
                 <span>深色 10%</span>
@@ -1267,27 +1267,27 @@ export function HomePageContent({ counts, featuredPages, featuredBlocks }: HomeP
 
           {/* Concentric Radii + 5-Size Bento Diagram */}
           <div className="flex flex-col justify-between gap-5 rounded-tile bg-glaze-n0 p-6 lg:col-span-5">
-            <span className="font-glaze-display text-[17px] font-extrabold text-glaze-n900">
+            <span className="font-glaze-display text-[17px] font-semibold text-glaze-n900">
               圆角与卡片尺寸
             </span>
 
             {/* Visual Concentric Radii Nesting */}
             <div className="rounded-tile bg-glaze-sky-50 p-3.5">
-              <div className="mb-2 flex items-center justify-between px-1 text-[11px] font-bold text-glaze-sky-700">
+              <div className="mb-2 flex items-center justify-between px-1 text-[11px] font-semibold text-glaze-sky-700">
                 <span>卡片</span>
                 <span className="font-glaze-mono">28px</span>
               </div>
               <div className="rounded-overlay bg-glaze-periwinkle-100 p-3">
-                <div className="mb-2 flex items-center justify-between px-1 text-[11px] font-bold text-glaze-periwinkle-700">
+                <div className="mb-2 flex items-center justify-between px-1 text-[11px] font-semibold text-glaze-periwinkle-700">
                   <span>浮层</span>
                   <span className="font-glaze-mono">20px</span>
                 </div>
                 <div className="rounded-inner bg-glaze-n0 p-3">
-                  <div className="mb-2 flex items-center justify-between text-[11px] font-bold text-glaze-n700">
+                  <div className="mb-2 flex items-center justify-between text-[11px] font-semibold text-glaze-n700">
                     <span>内嵌块</span>
                     <span className="font-glaze-mono">18px</span>
                   </div>
-                  <div className="flex h-9 items-center justify-between rounded-full bg-glaze-inverse px-4 text-[11.5px] font-semibold text-glaze-on-inverse">
+                  <div className="flex h-9 items-center justify-between rounded-full bg-glaze-inverse px-4 text-[12px] font-semibold text-glaze-on-inverse">
                     <span>控件</span>
                     <span className="opacity-75">胶囊</span>
                   </div>
@@ -1296,7 +1296,7 @@ export function HomePageContent({ counts, featuredPages, featuredBlocks }: HomeP
             </div>
 
             {/* 5 Bento Sizes Visual Map (True Geometric Ratios) */}
-            <div className="flex flex-col gap-1.5 font-glaze-mono text-[10.5px] font-bold">
+            <div className="flex flex-col gap-1.5 font-glaze-mono text-[11px] font-semibold">
               <div className="grid grid-cols-4 gap-1.5">
                 <div className="flex h-7 items-center justify-center rounded-[9px] bg-glaze-sky-100 text-glaze-sky-900">
                   S · 1×1
@@ -1331,7 +1331,7 @@ export function HomePageContent({ counts, featuredPages, featuredBlocks }: HomeP
       <section className="flex flex-col gap-5">
         <div className="flex flex-wrap items-center justify-between gap-4">
           <div className="flex items-center gap-3">
-            <h2 className="m-0 font-glaze-display text-[22px] font-extrabold tracking-[-0.02em] text-glaze-n900 sm:text-[26px]">
+            <h2 className="m-0 font-glaze-display text-[22px] font-semibold text-glaze-n900 sm:text-[26px]">
               页面与区块
             </h2>
             <a
@@ -1377,10 +1377,10 @@ export function HomePageContent({ counts, featuredPages, featuredBlocks }: HomeP
                   </a>
                   <div className="flex items-center justify-between gap-3 px-1 pb-1">
                     <div className="flex min-w-0 flex-col gap-0.5">
-                      <span className="truncate font-glaze-display text-[16px] font-extrabold text-glaze-n900">
+                      <span className="truncate font-glaze-display text-[16px] font-semibold text-glaze-n900">
                         {page.title}
                       </span>
-                      <span className="font-glaze-mono text-[11.5px] text-glaze-n500">
+                      <span className="font-glaze-mono text-[12px] text-glaze-n600">
                         @glaze/{page.registryName}
                       </span>
                     </div>
@@ -1421,10 +1421,10 @@ export function HomePageContent({ counts, featuredPages, featuredBlocks }: HomeP
                   </a>
                   <div className="flex items-center justify-between gap-3 px-1 pb-1">
                     <div className="flex min-w-0 flex-col gap-0.5">
-                      <span className="truncate font-glaze-display text-[16px] font-extrabold text-glaze-n900">
+                      <span className="truncate font-glaze-display text-[16px] font-semibold text-glaze-n900">
                         {block.title}
                       </span>
-                      <span className="font-glaze-mono text-[11.5px] text-glaze-n500">
+                      <span className="font-glaze-mono text-[12px] text-glaze-n600">
                         @glaze/{block.slug}
                       </span>
                     </div>
@@ -1454,7 +1454,7 @@ export function HomePageContent({ counts, featuredPages, featuredBlocks }: HomeP
       <section className="flex flex-col gap-10">
         <div className="grid grid-cols-1 items-center gap-8 rounded-tile glaze-on-dark bg-glaze-sky-dark p-7 text-white sm:p-10 lg:grid-cols-12">
           <div className="flex flex-col gap-4 lg:col-span-6">
-            <h2 className="m-0 font-glaze-display text-[28px] leading-tight font-extrabold tracking-[-0.025em] text-white sm:text-[34px]">
+            <h2 className="m-0 font-glaze-display text-[28px] leading-tight font-bold text-white sm:text-[34px]">
               一行命令，装进项目
             </h2>
             <div className="flex flex-wrap gap-2">
@@ -1475,7 +1475,7 @@ export function HomePageContent({ counts, featuredPages, featuredBlocks }: HomeP
               <a
                 href="/docs/installation"
                 className={cn(
-                  'inline-flex h-11 items-center gap-2 rounded-full bg-glaze-n0 px-5 text-[13.5px] font-semibold text-glaze-sky-900 no-underline hover:bg-glaze-sky-50',
+                  'inline-flex h-11 items-center gap-2 rounded-full bg-glaze-n0 px-5 text-[14px] font-semibold text-glaze-sky-900 no-underline hover:bg-glaze-sky-50',
                   PRESS_CLASS,
                 )}
               >
@@ -1485,7 +1485,7 @@ export function HomePageContent({ counts, featuredPages, featuredBlocks }: HomeP
               <a
                 href="/docs/ai-agent"
                 className={cn(
-                  'inline-flex h-11 items-center gap-2 rounded-full bg-white/14 px-5 text-[13.5px] font-semibold text-white no-underline hover:bg-white/22',
+                  'inline-flex h-11 items-center gap-2 rounded-full bg-white/14 px-5 text-[14px] font-semibold text-white no-underline hover:bg-white/22',
                   PRESS_CLASS,
                 )}
               >
@@ -1498,7 +1498,7 @@ export function HomePageContent({ counts, featuredPages, featuredBlocks }: HomeP
         <footer className="flex flex-wrap items-center justify-between gap-4 border-t border-glaze-n100 pt-7 text-[13px] text-glaze-n600">
           <div className="flex items-center gap-2.5">
             <GlazeLogo size={26} />
-            <span className="font-glaze-display font-extrabold text-glaze-sky-900">Glaze UI</span>
+            <span className="font-glaze-display font-bold text-glaze-sky-900">Glaze UI</span>
             <span className="text-glaze-n500">·</span>
             <span>MIT License</span>
           </div>

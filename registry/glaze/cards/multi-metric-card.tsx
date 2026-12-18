@@ -42,7 +42,7 @@ export function MultiMetricCard({
               {m.label}
             </span>
             <span className="flex items-baseline gap-0.5">
-              <span className="font-glaze-display text-[32px] leading-[36px] font-extrabold tracking-[-0.02em]">
+              <span className="font-glaze-display text-[32px] leading-[36px] font-bold tracking-[-0.02em]">
                 {m.value}
               </span>
               {m.unit && (

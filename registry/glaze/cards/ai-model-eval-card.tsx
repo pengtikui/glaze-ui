@@ -68,7 +68,7 @@ export function AiModelEvalCard({
     <Tile size="f" tone={tone} className="gap-4">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
-          <span className="font-glaze-display text-[22px] font-extrabold">{title}</span>
+          <span className="font-glaze-display text-[22px] font-semibold">{title}</span>
           {subtitle && <p className="m-0 mt-0.5 text-[14px] text-glaze-n600">{subtitle}</p>}
         </div>
         <div className="flex items-center gap-2">
@@ -88,7 +88,7 @@ export function AiModelEvalCard({
       <div className="overflow-x-auto">
         <table className="w-full border-collapse text-left text-[14px]">
           <thead>
-            <tr className="border-b border-glaze-n150 text-[12px] font-bold text-glaze-n500">
+            <tr className="border-b border-glaze-n150 text-[12px] font-semibold text-glaze-n600">
               <th className="py-2.5 pr-3">模型</th>
               <th className="px-3 py-2.5">上下文</th>
               <th className="px-3 py-2.5">首字延迟</th>
@@ -135,7 +135,7 @@ export function AiModelEvalCard({
                   <td className="w-36 px-3 py-3">
                     <div className="flex items-center gap-2">
                       <Progress value={row.reasoningScore} hue={row.hue} size="sm" />
-                      <span className="w-8 font-glaze-mono text-[12px] font-bold">
+                      <span className="w-8 font-glaze-mono text-[12px] font-semibold">
                         {row.reasoningScore}
                       </span>
                     </div>
@@ -143,7 +143,7 @@ export function AiModelEvalCard({
                   <td className="w-36 px-3 py-3">
                     <div className="flex items-center gap-2">
                       <Progress value={row.codingScore} hue="aqua" size="sm" />
-                      <span className="w-8 font-glaze-mono text-[12px] font-bold">
+                      <span className="w-8 font-glaze-mono text-[12px] font-semibold">
                         {row.codingScore}
                       </span>
                     </div>

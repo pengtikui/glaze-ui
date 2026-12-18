@@ -224,7 +224,7 @@ export function MailDeskPage() {
                 <EnvelopeSimple size={18} weight="duotone" />
               </ItemIcon>
               <div className="min-w-0 group-data-[collapsible=icon]/sidebar:hidden">
-                <div className="truncate font-glaze-display text-[15px] leading-[24px] font-extrabold text-glaze-sky-900">
+                <div className="truncate font-glaze-display text-[15px] leading-[24px] font-semibold text-glaze-sky-900">
                   团队邮箱
                 </div>
                 <div className="truncate text-[12px] leading-[16px] text-glaze-n600">desk@yunfan.io</div>
@@ -379,7 +379,7 @@ export function MailDeskPage() {
                                   <span className="h-2 w-2 rounded-full bg-glaze-sky-500" />
                                 )}
                               </div>
-                              <span className="text-[12px] leading-[16px] text-glaze-n500">{m.time}</span>
+                              <span className="text-[12px] leading-[16px] text-glaze-n600">{m.time}</span>
                             </div>
                             <div className="truncate text-[14px] leading-[20px] font-bold text-glaze-sky-900">
                               {m.subject}
@@ -410,7 +410,7 @@ export function MailDeskPage() {
                         <div className="flex items-center gap-3">
                           <Avatar hue={activeMail.hue} size="md"><AvatarFallback>{activeMail.initials}</AvatarFallback></Avatar>
                           <div>
-                            <h1 className="m-0 font-glaze-display text-[22px] leading-[28px] font-extrabold text-glaze-sky-900">
+                            <h1 className="m-0 font-glaze-display text-[22px] leading-[28px] font-semibold text-glaze-sky-900">
                               {activeMail.subject}
                             </h1>
                             <div className="mt-1 flex flex-wrap items-center gap-2 text-[12px] leading-[16px] text-glaze-n600">

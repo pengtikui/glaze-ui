@@ -27,7 +27,7 @@ export function SignalStrengthCard({
       </div>
       <div className="flex items-end justify-between gap-3">
         <div className="min-w-0 flex-1">
-          <div className="truncate font-glaze-display text-[22px] font-extrabold">{ssid}</div>
+          <div className="truncate font-glaze-display text-[22px] font-semibold">{ssid}</div>
           <div className="truncate text-[12px]" style={{ color: theme.soft }}>
             {band}
           </div>

@@ -52,7 +52,7 @@ export function DistributionBarCard({
               />
               <span className="truncate">{g.name}</span>
             </span>
-            <span className="font-glaze-display text-[22px] font-extrabold">
+            <span className="font-glaze-display text-[22px] font-semibold">
               {g.percent}%
             </span>
           </span>

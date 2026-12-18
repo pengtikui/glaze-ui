@@ -52,7 +52,7 @@ export function StepsCard({
                 />
               )}
               <span
-                className="relative flex items-center justify-center w-7 h-7 rounded-full text-[12px] font-bold"
+                className="relative flex items-center justify-center w-7 h-7 rounded-full text-[12px] font-semibold"
                 style={{
                   backgroundColor: done
                     ? doneHex

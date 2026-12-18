@@ -62,7 +62,7 @@ export function TransactionListCard({
   return (
     <Tile size="t" tone={tone} className="justify-start gap-3">
       <div className="flex items-baseline justify-between gap-2">
-        <span className="truncate font-glaze-display text-[17px] font-extrabold">{title}</span>
+        <span className="truncate font-glaze-display text-[17px] font-semibold">{title}</span>
         <span className="shrink-0 text-[12px]" style={{ color: theme.soft }}>
           {subtitle ?? `近 ${rows.length} 笔`}
         </span>
@@ -96,7 +96,7 @@ export function TransactionListCard({
               </span>
               <span className="flex shrink-0 flex-col items-end">
                 <span
-                  className="font-glaze-display text-[14px] leading-5 font-extrabold whitespace-nowrap tabular-nums"
+                  className="font-glaze-display text-[14px] leading-5 font-semibold whitespace-nowrap tabular-nums"
                   style={{ color: inflow ? upInk : downInk }}
                 >
                   {tx.amount}

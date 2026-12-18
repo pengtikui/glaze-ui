@@ -208,11 +208,11 @@ export const PRIMITIVES_DEMOS: Record<string, ComponentDemoGroup> = {
         <Grid>
           <Tile size="s" tone="sky">
             <span className="text-[13px] font-bold">在线设备</span>
-            <span className="font-glaze-display text-[32px] font-extrabold">24</span>
+            <span className="font-glaze-display text-[32px] font-bold">24</span>
           </Tile>
           <Tile size="s" tone="mint">
             <span className="text-[13px] font-bold">可用率</span>
-            <span className="font-glaze-display text-[32px] font-extrabold">99.9%</span>
+            <span className="font-glaze-display text-[32px] font-bold">99.9%</span>
           </Tile>
           <Tile size="w" tone="white">
             <span className="text-[13px] font-bold">本周订单</span>
@@ -244,7 +244,7 @@ export function Example() {
           <Grid>
             <Tile size="l" tone="sky-dark">
               <span className="text-[12px] font-semibold opacity-75">size=&quot;l&quot; · 2×2</span>
-              <span className="mt-auto font-glaze-display text-[38px] font-extrabold">42.8k</span>
+              <span className="mt-auto font-glaze-display text-[38px] font-bold">42.8k</span>
               <span className="text-[13px] opacity-80">当前在线连接</span>
             </Tile>
             <Tile size="t" tone="white">
@@ -253,11 +253,11 @@ export function Example() {
             </Tile>
             <Tile size="s" tone="mint">
               <span className="text-[12px] font-semibold">size=&quot;s&quot; · 1×1</span>
-              <span className="mt-auto font-glaze-display text-[28px] font-extrabold">14/14</span>
+              <span className="mt-auto font-glaze-display text-[28px] font-bold">14/14</span>
             </Tile>
             <Tile size="s" tone="peach">
               <span className="text-[12px] font-semibold">size=&quot;s&quot; · 1×1</span>
-              <span className="mt-auto font-glaze-display text-[28px] font-extrabold">18ms</span>
+              <span className="mt-auto font-glaze-display text-[28px] font-bold">18ms</span>
             </Tile>
             <Tile size="f" tone="white" className="p-5">
               <div className="flex items-center justify-between">
@@ -291,11 +291,11 @@ export function Example() {
           <Grid className="glaze-grid-cols-2">
             <Tile tone="white" className="p-5 min-h-24">
               <span className="text-[12px] text-glaze-n600">已用</span>
-              <span className="font-glaze-display text-[22px] font-extrabold">68%</span>
+              <span className="font-glaze-display text-[22px] font-semibold">68%</span>
             </Tile>
             <Tile tone="lilac" className="p-5 min-h-24">
               <span className="text-[12px] opacity-75">剩余</span>
-              <span className="font-glaze-display text-[22px] font-extrabold">32%</span>
+              <span className="font-glaze-display text-[22px] font-semibold">32%</span>
             </Tile>
           </Grid>
         ),
@@ -323,7 +323,7 @@ export function Example() {
           {(['white', 'sky', 'mint', 'sky-dark'] as const).map((tone) => (
             <Tile key={tone} tone={tone} interactive className="min-h-32">
               <span className="text-[12px] font-semibold opacity-75">tone=&quot;{tone}&quot;</span>
-              <span className="mt-auto font-glaze-display text-[20px] font-extrabold">卡片</span>
+              <span className="mt-auto font-glaze-display text-[20px] font-semibold">卡片</span>
             </Tile>
           ))}
         </div>
@@ -334,7 +334,7 @@ export function Example() {
   return (
     <Tile tone="sky" size="s" interactive>
       <span>活跃节点</span>
-      <strong className="font-glaze-display text-[44px] font-extrabold">14</strong>
+      <strong className="font-glaze-display text-[44px] font-bold">14</strong>
     </Tile>
   )
 }`,
@@ -349,7 +349,7 @@ export function Example() {
           <div className="grid w-full grid-cols-3 gap-3">
             {ALL_HUES.map((hue) => (
               <Tile key={hue} tone={hue} className="p-5 min-h-24">
-                <span className="font-glaze-mono text-[11px] font-bold opacity-75">{hue}</span>
+                <span className="font-glaze-mono text-[11px] font-semibold opacity-75">{hue}</span>
               </Tile>
             ))}
           </div>
@@ -380,7 +380,7 @@ export function Example() {
             {(['sky-dark', 'lilac-dark', 'aqua-dark', 'ink'] as const).map((tone) => (
               <Tile key={tone} tone={tone} className="p-5 min-h-28">
                 <span className="font-glaze-mono text-[11px] opacity-75">{tone}</span>
-                <span className="mt-auto font-glaze-display text-[22px] font-extrabold">深色卡</span>
+                <span className="mt-auto font-glaze-display text-[22px] font-semibold">深色卡</span>
               </Tile>
             ))}
           </div>

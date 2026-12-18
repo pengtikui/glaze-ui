@@ -29,7 +29,7 @@ export function StatusCard({
         {label}
       </span>
       <span className="flex min-w-0 flex-col gap-1">
-        <span className="truncate font-glaze-display text-[48px] leading-[50px] font-extrabold">
+        <span className="truncate font-glaze-display text-[48px] leading-[50px] font-bold">
           {statusText}
         </span>
         <span className="truncate text-[14px]" style={{ color: theme.soft }}>

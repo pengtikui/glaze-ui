@@ -60,7 +60,7 @@ function ResizableHeroDemo() {
           <span className="inline-flex h-7 w-7 items-center justify-center rounded-[10px] bg-glaze-periwinkle-100 text-glaze-periwinkle-700">
             <Code size={15} weight="bold" />
           </span>
-          <span className="font-glaze-display text-[14px] font-extrabold text-glaze-sky-900">
+          <span className="font-glaze-display text-[14px] font-semibold text-glaze-sky-900">
             订单服务
           </span>
         </div>
@@ -81,7 +81,7 @@ function ResizableHeroDemo() {
             onResize={(size) => setSidebarPct(size.asPercentage)}
             className="flex flex-col bg-glaze-n25 p-3.5"
           >
-            <div className="mb-2.5 flex items-center gap-1.5 px-1.5 text-[11px] font-bold tracking-wide text-glaze-n600 uppercase">
+            <div className="mb-2.5 flex items-center gap-1.5 px-1.5 text-[11px] font-semibold tracking-wide text-glaze-n600 uppercase">
               <FolderOpen size={14} weight="bold" />
               <span>src/orders</span>
             </div>
@@ -93,7 +93,7 @@ function ResizableHeroDemo() {
                     key={f.name}
                     type="button"
                     onClick={() => setActiveFile(f.name)}
-                    className={`flex w-full cursor-pointer items-center justify-between rounded-[12px] border-0 px-2.5 py-2 text-left text-[12.5px] transition-colors ${
+                    className={`flex w-full cursor-pointer items-center justify-between rounded-[12px] border-0 px-2.5 py-2 text-left text-[13px] transition-colors ${
                       active
                         ? 'bg-glaze-n0 font-bold text-glaze-sky-900'
                         : 'bg-transparent font-medium text-glaze-n700 hover:bg-glaze-n0/70 hover:text-glaze-n900'
@@ -160,14 +160,14 @@ export function OrderList({ orders }: Props) {
                 onResize={(size) => setTerminalPct(size.asPercentage)}
                 className="flex flex-col glaze-on-dark bg-glaze-ink p-3.5 text-glaze-n100"
               >
-                <div className="flex items-center justify-between text-[11px] font-semibold text-glaze-n500">
+                <div className="flex items-center justify-between text-[11px] font-semibold text-glaze-n600">
                   <span className="flex items-center gap-1.5">
                     <TerminalWindow size={14} weight="bold" className="text-glaze-periwinkle-300" />
                     <span className="text-glaze-n0">终端</span>
                   </span>
                   <span className="font-glaze-mono text-glaze-aqua-300">0 个错误 · 1.8s</span>
                 </div>
-                <div className="mt-2.5 flex flex-col gap-1 font-glaze-mono text-[11.5px] leading-relaxed">
+                <div className="mt-2.5 flex flex-col gap-1 font-glaze-mono text-[12px] leading-relaxed">
                   <div>
                     <span className="text-glaze-aqua-300">$</span> pnpm run typecheck
                   </div>
@@ -247,10 +247,10 @@ function ResizableVariantsDemo() {
                   订单
                 </HueTag>
                 <div>
-                  <div className="font-glaze-display text-[18px] font-extrabold text-glaze-sky-900">
+                  <div className="font-glaze-display text-[18px] font-semibold text-glaze-sky-900">
                     1,284
                   </div>
-                  <p className="m-0 mt-1 text-[12.5px] text-glaze-sky-700">
+                  <p className="m-0 mt-1 text-[13px] text-glaze-sky-700">
                     本周新增 · 较上周 +12%
                   </p>
                 </div>
@@ -261,10 +261,10 @@ function ResizableVariantsDemo() {
                   订单
                 </HueTag>
                 <div>
-                  <div className="font-glaze-display text-[17px] font-extrabold text-glaze-n900">
+                  <div className="font-glaze-display text-[17px] font-semibold text-glaze-n900">
                     1,284
                   </div>
-                  <p className="m-0 mt-1 text-[12.5px] text-glaze-n600">
+                  <p className="m-0 mt-1 text-[13px] text-glaze-n600">
                     本周新增 · 较上周 +12%
                   </p>
                 </div>
@@ -287,10 +287,10 @@ function ResizableVariantsDemo() {
                   <StatusPill status="normal">正常</StatusPill>
                 </div>
                 <div>
-                  <div className="font-glaze-display text-[18px] font-extrabold text-glaze-n900">
+                  <div className="font-glaze-display text-[18px] font-semibold text-glaze-n900">
                     ¥86.4 万
                   </div>
-                  <p className="m-0 mt-1 text-[12.5px] text-glaze-n700">
+                  <p className="m-0 mt-1 text-[13px] text-glaze-n700">
                     本月累计 · 完成目标 72%
                   </p>
                 </div>
@@ -301,10 +301,10 @@ function ResizableVariantsDemo() {
                   营收
                 </HueTag>
                 <div>
-                  <div className="font-glaze-display text-[17px] font-extrabold text-glaze-n900">
+                  <div className="font-glaze-display text-[17px] font-semibold text-glaze-n900">
                     ¥86.4 万
                   </div>
-                  <p className="m-0 mt-1 text-[12.5px] text-glaze-n600">
+                  <p className="m-0 mt-1 text-[13px] text-glaze-n600">
                     本月累计 · 完成目标 72%
                   </p>
                 </div>
@@ -356,10 +356,10 @@ ORDER BY active_nodes DESC;`}
         >
           <div className="mb-2.5 flex items-center justify-between">
             <span className="text-[13px] font-bold text-glaze-n900">查询结果 · 3 行</span>
-            <span className="font-glaze-mono text-[11.5px] text-glaze-mint-700">耗时 14.2 ms</span>
+            <span className="font-glaze-mono text-[12px] text-glaze-mint-700">耗时 14.2 ms</span>
           </div>
           <div className="flex-1 overflow-auto rounded-[14px] bg-glaze-n25 p-2">
-            <div className="grid grid-cols-3 border-b border-glaze-n100 px-3 py-1.5 text-[11.5px] font-bold text-glaze-n600">
+            <div className="grid grid-cols-3 border-b border-glaze-n100 px-3 py-1.5 text-[12px] font-semibold text-glaze-n600">
               <span>区域</span>
               <span className="text-right">活跃节点</span>
               <span className="text-right">平均 P99</span>
@@ -371,7 +371,7 @@ ORDER BY active_nodes DESC;`}
             ].map((row) => (
               <div
                 key={row.region}
-                className="grid grid-cols-3 rounded-[10px] px-3 py-2 text-[12.5px] text-glaze-n900 hover:bg-glaze-n0"
+                className="grid grid-cols-3 rounded-[10px] px-3 py-2 text-[13px] text-glaze-n900 hover:bg-glaze-n0"
               >
                 <span className="font-semibold">{row.region}</span>
                 <span className="text-right font-glaze-mono">{row.nodes}</span>
@@ -456,7 +456,7 @@ function ResizableCollapsibleDemo() {
                 <div
                   key={item.label}
                   title={item.label}
-                  className={`flex items-center rounded-[12px] bg-glaze-n0 px-2.5 py-2 text-[12.5px] font-semibold text-glaze-n900 ${
+                  className={`flex items-center rounded-[12px] bg-glaze-n0 px-2.5 py-2 text-[13px] font-semibold text-glaze-n900 ${
                     collapsed ? 'justify-center px-0' : 'justify-between'
                   }`}
                 >
@@ -475,7 +475,7 @@ function ResizableCollapsibleDemo() {
           <ResizableHandle withHandle hue="periwinkle" />
 
           <ResizablePanel id="content" defaultSize="72%" minSize="40%" className="p-5">
-            <h4 className="m-0 font-glaze-display text-[17px] font-extrabold text-glaze-sky-900">
+            <h4 className="m-0 font-glaze-display text-[17px] font-semibold text-glaze-sky-900">
               收件箱
             </h4>
             <p className="m-0 mt-1 text-[13px] leading-relaxed text-glaze-n700">12 封邮件 · 3 封未读</p>
@@ -514,7 +514,7 @@ function ResizableSnapDemo() {
             return (
               <span
                 key={bp.label}
-                className={`inline-flex items-center gap-1 rounded-full px-2.5 py-1 text-[11.5px] font-bold transition-colors ${
+                className={`inline-flex items-center gap-1 rounded-full px-2.5 py-1 text-[12px] font-semibold transition-colors ${
                   active
                     ? 'bg-glaze-aqua-100 text-glaze-aqua-900'
                     : 'bg-glaze-n25 text-glaze-n600'
@@ -551,7 +551,7 @@ function ResizableSnapDemo() {
             className="flex flex-col items-center justify-center bg-glaze-aqua-50 p-5 text-center"
           >
             <currentBp.icon size={28} weight="duotone" className="text-glaze-aqua-700" />
-            <div className="mt-2 font-glaze-display text-[20px] font-extrabold text-glaze-aqua-900">
+            <div className="mt-2 font-glaze-display text-[20px] font-semibold text-glaze-aqua-900">
               {currentBp.label} · {Math.round(viewportPct)}%
             </div>
           </ResizablePanel>
@@ -601,7 +601,7 @@ function ResizableDeferredPreviewDemo() {
             <HueTag hue="coral" size="xs">
               图表
             </HueTag>
-            <div className="font-glaze-display text-[24px] font-extrabold text-glaze-coral-900 tabular-nums">
+            <div className="font-glaze-display text-[24px] font-semibold text-glaze-coral-900 tabular-nums">
               {Math.round(lastLayout.left ?? 45)}%
             </div>
           </ResizablePanel>
@@ -617,7 +617,7 @@ function ResizableDeferredPreviewDemo() {
             <HueTag hue="peach" size="xs">
               表格
             </HueTag>
-            <div className="font-glaze-display text-[24px] font-extrabold text-glaze-peach-900 tabular-nums">
+            <div className="font-glaze-display text-[24px] font-semibold text-glaze-peach-900 tabular-nums">
               {Math.round(lastLayout.right ?? 55)}%
             </div>
           </ResizablePanel>
@@ -685,8 +685,8 @@ function ResizablePersistenceDemo() {
             minSize="15%"
             className="flex flex-col items-center justify-center bg-glaze-mint-50 p-4"
           >
-            <span className="text-[11px] font-bold text-glaze-mint-700">左栏</span>
-            <span className="mt-1 font-glaze-display text-[22px] font-extrabold text-glaze-mint-900 tabular-nums">
+            <span className="text-[11px] font-semibold text-glaze-mint-700">左栏</span>
+            <span className="mt-1 font-glaze-display text-[22px] font-semibold text-glaze-mint-900 tabular-nums">
               {Math.round(snapshot.colA ?? 25)}%
             </span>
           </ResizablePanel>
@@ -699,8 +699,8 @@ function ResizablePersistenceDemo() {
             minSize="25%"
             className="flex flex-col items-center justify-center bg-glaze-n0 p-4"
           >
-            <span className="text-[11px] font-bold text-glaze-n600">主栏</span>
-            <span className="mt-1 font-glaze-display text-[22px] font-extrabold text-glaze-n900 tabular-nums">
+            <span className="text-[11px] font-semibold text-glaze-n600">主栏</span>
+            <span className="mt-1 font-glaze-display text-[22px] font-semibold text-glaze-n900 tabular-nums">
               {Math.round(snapshot.colB ?? 50)}%
             </span>
           </ResizablePanel>
@@ -713,8 +713,8 @@ function ResizablePersistenceDemo() {
             minSize="15%"
             className="flex flex-col items-center justify-center bg-glaze-sky-50 p-4"
           >
-            <span className="text-[11px] font-bold text-glaze-sky-700">右栏</span>
-            <span className="mt-1 font-glaze-display text-[22px] font-extrabold text-glaze-sky-900 tabular-nums">
+            <span className="text-[11px] font-semibold text-glaze-sky-700">右栏</span>
+            <span className="mt-1 font-glaze-display text-[22px] font-semibold text-glaze-sky-900 tabular-nums">
               {Math.round(snapshot.colC ?? 25)}%
             </span>
           </ResizablePanel>
@@ -772,7 +772,7 @@ function ResizableMailWorkbenchDemo() {
           className="flex flex-col bg-glaze-n25 p-3"
         >
           <div className="mb-2 flex items-center justify-between px-2">
-            <span className="flex items-center gap-1.5 text-[12.5px] font-bold text-glaze-sky-900">
+            <span className="flex items-center gap-1.5 text-[13px] font-bold text-glaze-sky-900">
               <EnvelopeSimple size={15} weight="duotone" className="text-glaze-periwinkle-700" />
               <span>收件箱</span>
             </span>
@@ -793,10 +793,10 @@ function ResizableMailWorkbenchDemo() {
                   }`}
                 >
                   <div className="flex items-center justify-between gap-2">
-                    <span className="truncate text-[12.5px] font-bold text-glaze-n900">
+                    <span className="truncate text-[13px] font-bold text-glaze-n900">
                       {item.from}
                     </span>
-                    <span className="shrink-0 font-glaze-mono text-[11px] text-glaze-n500">
+                    <span className="shrink-0 font-glaze-mono text-[11px] text-glaze-n600">
                       {item.time}
                     </span>
                   </div>
@@ -820,15 +820,15 @@ function ResizableMailWorkbenchDemo() {
               <HueTag hue={activeMail.hue} size="sm">
                 {activeMail.tag}
               </HueTag>
-              <span className="font-glaze-mono text-[11.5px] text-glaze-n500">{activeMail.time}</span>
+              <span className="font-glaze-mono text-[12px] text-glaze-n600">{activeMail.time}</span>
             </div>
-            <h4 className="m-0 mt-3 font-glaze-display text-[17px] font-extrabold text-glaze-sky-900">
+            <h4 className="m-0 mt-3 font-glaze-display text-[17px] font-semibold text-glaze-sky-900">
               {activeMail.subject}
             </h4>
-            <div className="mt-1 text-[12.5px] font-medium text-glaze-n600">
+            <div className="mt-1 text-[13px] font-medium text-glaze-n600">
               发件人：{activeMail.from}
             </div>
-            <p className="m-0 mt-4 text-[13.5px] leading-relaxed text-glaze-n900">
+            <p className="m-0 mt-4 text-[14px] leading-relaxed text-glaze-n900">
               {activeMail.body}
             </p>
           </div>

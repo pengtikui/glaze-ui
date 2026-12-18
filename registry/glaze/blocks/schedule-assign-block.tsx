@@ -113,7 +113,7 @@ function PoolMember({ member, count }: { member: ScheduleMember; count: number }
       <MemberChip
         member={member}
         trailing={
-          <span className="shrink-0 font-glaze-mono text-[12px] leading-[16px] font-semibold text-glaze-n500">
+          <span className="shrink-0 font-glaze-mono text-[12px] leading-[16px] font-semibold text-glaze-n600">
             {member.role} · {count} 班
           </span>
         }
@@ -248,7 +248,7 @@ export function ScheduleAssignBlock({
     <Tile tone="white" size="f" className={cn('justify-start gap-4 p-5', className)}>
       <div className="flex flex-wrap items-end justify-between gap-3">
         <div className="flex flex-col gap-0.5">
-          <span className="font-glaze-display text-[22px] leading-[28px] font-extrabold text-glaze-sky-900">{title}</span>
+          <span className="font-glaze-display text-[22px] leading-[28px] font-semibold text-glaze-sky-900">{title}</span>
           {subtitle && <span className="text-[14px] leading-[20px] text-glaze-n600">{subtitle}</span>}
         </div>
         <div className="flex flex-wrap items-center gap-2">
@@ -308,7 +308,7 @@ export function ScheduleAssignBlock({
             >
               <span />
               {days.map((day) => (
-                <span key={day} className="px-1 text-center text-[12px] font-bold text-glaze-n700">
+                <span key={day} className="px-1 text-center text-[12px] font-semibold text-glaze-n700">
                   {day}
                 </span>
               ))}
@@ -317,7 +317,7 @@ export function ScheduleAssignBlock({
                 <React.Fragment key={shift.id}>
                   <div className="flex flex-col justify-center gap-0.5 px-1">
                     <span className="text-[14px] leading-[20px] font-bold text-glaze-n900">{shift.label}</span>
-                    <span className="font-glaze-mono text-[12px] leading-[16px] text-glaze-n500">{shift.time}</span>
+                    <span className="font-glaze-mono text-[12px] leading-[16px] text-glaze-n600">{shift.time}</span>
                   </div>
                   {days.map((day, dayIndex) => {
                     const slotId = `${dayIndex}-${shift.id}`
@@ -341,7 +341,7 @@ export function ScheduleAssignBlock({
                           ) : null
                         })}
                         {ids.length === 0 && (
-                          <span className="m-auto text-[12px] leading-[16px] text-glaze-n500">拖入成员</span>
+                          <span className="m-auto text-[12px] leading-[16px] text-glaze-n600">拖入成员</span>
                         )}
                       </SlotCell>
                     )

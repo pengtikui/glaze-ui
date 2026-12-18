@@ -100,7 +100,7 @@ export function SocialAudioNowCard({
       </div>
 
       <div className="flex min-w-0 flex-col gap-0.5">
-        <span className="truncate font-glaze-display text-[17px] leading-snug font-extrabold">
+        <span className="truncate font-glaze-display text-[17px] leading-snug font-semibold">
           {title}
         </span>
         <span className="truncate text-[12px]" style={{ color: theme.soft }}>
@@ -112,7 +112,7 @@ export function SocialAudioNowCard({
         <button
           type="button"
           onClick={togglePlay}
-          className={`inline-flex h-8 cursor-pointer items-center gap-1.5 rounded-full px-3 text-[12px] font-bold whitespace-nowrap glaze-focus ${PRESS_CLASS}`}
+          className={`inline-flex h-8 cursor-pointer items-center gap-1.5 rounded-full px-3 text-[12px] font-semibold whitespace-nowrap glaze-focus ${PRESS_CLASS}`}
           style={{
             backgroundColor: theme.ink,
             color: theme.onInk,

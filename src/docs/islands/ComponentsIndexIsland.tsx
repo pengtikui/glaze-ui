@@ -13,7 +13,7 @@ export function ComponentsIndexIsland({ components }: { components: ComponentSum
       <div className="flex flex-col gap-9">
         <header className="flex flex-wrap items-end justify-between gap-4">
           <div className="flex flex-col gap-1">
-            <h1 className="m-0 font-glaze-display text-[34px] leading-10 font-extrabold tracking-[-0.02em] text-glaze-sky-900">
+            <h1 className="m-0 font-glaze-display text-[34px] leading-10 font-bold text-glaze-sky-900">
               组件
             </h1>
             <span className="text-[14px] text-glaze-n600">{components.length}</span>
@@ -46,10 +46,10 @@ export function ComponentsIndexIsland({ components }: { components: ComponentSum
           return (
             <section key={cat.id} id={`cat-${cat.id}`} className="flex flex-col gap-3">
               <div className="flex items-baseline justify-between border-b border-glaze-n100 pb-2">
-                <h2 className="m-0 font-glaze-display text-[18px] font-extrabold text-glaze-n900">
+                <h2 className="m-0 font-glaze-display text-[18px] font-semibold text-glaze-n900">
                   {cat.title}
                 </h2>
-                <span className="text-[12px] font-semibold text-glaze-n500">{items.length}</span>
+                <span className="text-[12px] font-semibold text-glaze-n600">{items.length}</span>
               </div>
 
               <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2">
@@ -60,7 +60,7 @@ export function ComponentsIndexIsland({ components }: { components: ComponentSum
                     className="group flex items-center justify-between gap-3 rounded-[18px] bg-glaze-n0 px-4 py-3.5 no-underline transition-transform hover:-translate-y-0.5"
                   >
                     <div className="flex min-w-0 items-baseline gap-2">
-                      <span className="font-glaze-display text-[15px] font-extrabold text-glaze-sky-900 group-hover:text-glaze-periwinkle-700">
+                      <span className="font-glaze-display text-[15px] font-semibold text-glaze-sky-900 group-hover:text-glaze-periwinkle-700">
                         {c.title}
                       </span>
                       <span className="truncate text-[12px] text-glaze-n600">{c.cnTitle}</span>

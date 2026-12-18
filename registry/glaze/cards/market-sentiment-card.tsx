@@ -81,7 +81,7 @@ export function MarketSentimentCard({
           {title}
         </span>
         <span
-          className="shrink-0 rounded-full px-2.5 py-0.5 text-[12px] font-bold whitespace-nowrap"
+          className="shrink-0 rounded-full px-2.5 py-0.5 text-[12px] font-semibold whitespace-nowrap"
           style={{
             backgroundColor: theme.dark
               ? alpha(theme.ink, 14)
@@ -128,7 +128,7 @@ export function MarketSentimentCard({
           />
         </svg>
         <div className="pointer-events-none absolute inset-x-0 bottom-0 flex flex-col items-center">
-          <span className="font-glaze-display text-[32px] leading-9 font-extrabold tracking-[-0.03em] tabular-nums">
+          <span className="font-glaze-display text-[32px] leading-9 font-bold tracking-[-0.03em] tabular-nums">
             {clamped}
           </span>
           <span className="text-[12px] leading-4 font-medium" style={{ color: theme.soft }}>

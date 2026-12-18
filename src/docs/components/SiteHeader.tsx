@@ -5,7 +5,6 @@ import { SITE_CONFIG, type SearchIndex } from '@/docs/data/site'
 import { Link, useRouter } from '@/docs/router'
 import { ThemeToggle } from '@/components/ui/theme-toggle'
 import { PRESS_CLASS } from '@/lib/motion'
-import { DocsFontTuner } from './DocsFontTuner'
 import { GlazeLogo } from './GlazeLogo'
 
 const TOP_NAV = [
@@ -108,7 +107,7 @@ export function SiteHeader({ onOpenMobileMenu, showMobileMenuButton = false }: S
                 size={30}
                 className="shrink-0 transition-transform duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.04]"
               />
-              <span className="font-glaze-display text-[16px] font-extrabold tracking-[-0.025em] text-glaze-sky-900">
+              <span className="font-glaze-display text-[16px] font-bold tracking-[-0.02em] text-glaze-sky-900">
                 Glaze UI
               </span>
             </Link>
@@ -150,12 +149,10 @@ export function SiteHeader({ onOpenMobileMenu, showMobileMenuButton = false }: S
               <MagnifyingGlass size={15} weight="bold" />
               <span className="hidden lg:inline">搜索</span>
               <span className="lg:hidden">搜索</span>
-              <kbd className="hidden rounded-full bg-glaze-canvas px-2 py-0.5 font-glaze-mono text-[10.5px] font-bold text-glaze-n700 sm:inline">
+              <kbd className="hidden rounded-full bg-glaze-canvas px-2 py-0.5 font-glaze-mono text-[11px] font-semibold text-glaze-n700 sm:inline">
                 ⌘K
               </kbd>
             </button>
-
-            <DocsFontTuner />
 
             <ThemeToggle className="h-9.5 w-9.5 bg-glaze-n0 hover:bg-glaze-n100/80" />
 
@@ -179,7 +176,7 @@ export function SiteHeader({ onOpenMobileMenu, showMobileMenuButton = false }: S
               rel="noopener noreferrer"
               title="给 AI 读的文档目录"
               className={cn(
-                'hidden h-9.5 items-center gap-1.5 rounded-full bg-glaze-periwinkle-100 px-3.5 text-[12px] font-bold text-glaze-periwinkle-900 no-underline transition-colors hover:brightness-95 sm:inline-flex',
+                'hidden h-9.5 items-center gap-1.5 rounded-full bg-glaze-periwinkle-100 px-3.5 text-[12px] font-semibold text-glaze-periwinkle-900 no-underline transition-colors hover:brightness-95 sm:inline-flex',
                 PRESS_CLASS,
               )}
             >

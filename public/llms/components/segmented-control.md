@@ -185,7 +185,7 @@ export function SegmentedControlBadge({ className, ...props }: React.ComponentPr
     <span
       data-slot="segmented-control-badge"
       className={cn(
-        'rounded-full bg-glaze-n50 px-1.5 py-0.5 text-[12px] font-bold text-glaze-n700',
+        'rounded-full bg-glaze-n50 px-1.5 py-0.5 text-[12px] font-semibold text-glaze-n700',
         className,
       )}
       {...props}

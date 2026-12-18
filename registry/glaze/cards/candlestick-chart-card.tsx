@@ -191,7 +191,7 @@ export function CandlestickChartCard({
     <Tile size="l" tone={tone} className="justify-start gap-3">
       <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-2">
         <div className="flex min-w-0 items-baseline gap-2">
-          <span className="truncate font-glaze-display text-[22px] font-extrabold">{name}</span>
+          <span className="truncate font-glaze-display text-[22px] font-semibold">{name}</span>
           <span
             className="shrink-0 font-glaze-mono text-[12px] font-semibold"
             style={{ color: theme.soft }}
@@ -217,7 +217,7 @@ export function CandlestickChartCard({
             <div className="min-w-0">
               <div className="flex items-baseline gap-2">
                 <span
-                  className="font-glaze-display text-[32px] leading-9 font-extrabold tracking-[-0.03em] tabular-nums"
+                  className="font-glaze-display text-[32px] leading-9 font-bold tracking-[-0.03em] tabular-nums"
                   style={{ color: changeInk }}
                 >
                   {fmt(active.c)}

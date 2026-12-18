@@ -14,7 +14,7 @@ export function ApiReference({ component }: ApiReferenceProps) {
   return (
     <section id="api-reference" className="flex flex-col gap-7">
       <div className="flex flex-wrap items-center justify-between gap-3 border-b border-glaze-n100 pb-2.5">
-        <h2 className="m-0 font-glaze-display text-[20px] font-extrabold text-glaze-n900">
+        <h2 className="m-0 font-glaze-display text-[20px] font-semibold text-glaze-n900">
           API
         </h2>
         {baseUiUrl && (
@@ -54,7 +54,7 @@ export function ApiReference({ component }: ApiReferenceProps) {
               {`<${sec.name} />`}
             </h3>
             {sec.extends && (
-              <span className="font-glaze-mono text-[11px] text-glaze-n500">
+              <span className="font-glaze-mono text-[11px] text-glaze-n600">
                 extends {sec.extends}
               </span>
             )}
@@ -79,7 +79,7 @@ export function ApiReference({ component }: ApiReferenceProps) {
                           {prop.name}
                         </code>
                         {prop.required && (
-                          <span className="ml-1 text-[11px] font-bold text-glaze-coral-500">*</span>
+                          <span className="ml-1 text-[11px] font-semibold text-glaze-coral-500">*</span>
                         )}
                       </td>
                       <td className="px-4 py-2.5">
@@ -130,7 +130,7 @@ export function ApiReference({ component }: ApiReferenceProps) {
           </h3>
           {api.helperInterfaces.map((iface) => (
             <div key={iface.name} className="overflow-x-auto rounded-[18px] bg-glaze-n0">
-              <div className="border-b border-glaze-n150 px-4 py-2 font-glaze-mono text-[12px] font-bold text-glaze-sky-900">
+              <div className="border-b border-glaze-n150 px-4 py-2 font-glaze-mono text-[12px] font-semibold text-glaze-sky-900">
                 {iface.name}
               </div>
               <table className="w-full border-collapse text-left text-[13px]">
@@ -216,7 +216,7 @@ export function ApiReference({ component }: ApiReferenceProps) {
                 </HueTag>
               ))
             ) : (
-              <span className="text-[12px] text-glaze-n500">—</span>
+              <span className="text-[12px] text-glaze-n600">—</span>
             )}
           </div>
         </div>
@@ -243,7 +243,7 @@ export function ApiReference({ component }: ApiReferenceProps) {
                 )
               })
             ) : (
-              <span className="text-[12px] text-glaze-n500">—</span>
+              <span className="text-[12px] text-glaze-n600">—</span>
             )}
           </div>
         </div>

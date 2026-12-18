@@ -63,7 +63,7 @@ export function SettingsAccountBlock() {
       <div className="flex flex-wrap items-center justify-between gap-4">
         <div className="flex items-center gap-3.5">
           <Avatar hue="periwinkle" size="lg"><AvatarFallback>林</AvatarFallback></Avatar>
-          <h2 className="m-0 font-glaze-display text-[22px] font-extrabold text-glaze-sky-900">
+          <h2 className="m-0 font-glaze-display text-[22px] font-semibold text-glaze-sky-900">
             账户设置
           </h2>
         </div>
@@ -187,7 +187,7 @@ export function SettingsAccountBlock() {
 
           <div className="flex flex-wrap items-center justify-between gap-3 rounded-inner bg-glaze-coral-50 p-5">
             <div>
-              <div className="font-glaze-display text-[15px] leading-[24px] font-extrabold text-glaze-coral-700">
+              <div className="font-glaze-display text-[15px] leading-[24px] font-semibold text-glaze-coral-700">
                 其他设备
               </div>
               <div className="mt-0.5 text-[14px] leading-[20px] text-glaze-coral-700/80">

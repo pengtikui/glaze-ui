@@ -73,7 +73,7 @@ function WidgetBody({ widget }: { widget: DashboardWidget }) {
         {widget.title}
       </span>
       <div className="flex items-baseline gap-2">
-        <span className="font-glaze-display text-[32px] leading-9 font-extrabold tracking-[-0.02em] tabular-nums">
+        <span className="font-glaze-display text-[32px] leading-9 font-bold tracking-[-0.02em] tabular-nums">
           {widget.value}
         </span>
         {widget.kind !== 'bars' && widget.caption && (
@@ -214,7 +214,7 @@ export function DashboardArrangeBlock({
   return (
     <div className={cn('flex flex-col gap-4', className)}>
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <span className="font-glaze-display text-[22px] leading-[28px] font-extrabold text-glaze-sky-900">{title}</span>
+        <span className="font-glaze-display text-[22px] leading-[28px] font-semibold text-glaze-sky-900">{title}</span>
         <Button size="sm" variant={editing ? 'primary' : 'secondary'} onClick={toggleEditing}>
           <PencilSimple size={14} weight="bold" />
           <span>{editing ? '完成' : '编辑布局'}</span>
@@ -253,7 +253,7 @@ export function DashboardArrangeBlock({
       {editing && (
         <div className="flex flex-wrap items-center gap-2 rounded-inner bg-glaze-n0 p-3">
           <span className="px-1.5 text-[12px] font-semibold text-glaze-n600">已隐藏</span>
-          {tray.length === 0 && <span className="text-[12px] text-glaze-n500">无</span>}
+          {tray.length === 0 && <span className="text-[12px] text-glaze-n600">无</span>}
           {tray.map((widget) => (
             <button
               key={widget.id}

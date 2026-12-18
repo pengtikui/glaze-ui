@@ -332,7 +332,7 @@ export function TopologyNodeMetric({
       </span>
       <span
         className={cn(
-          'truncate font-glaze-mono text-[12px] leading-4.5 font-bold',
+          'truncate font-glaze-mono text-[12px] leading-4.5 font-semibold',
           status
             ? 'text-(--topology-node-metric-ink)'
             : dark

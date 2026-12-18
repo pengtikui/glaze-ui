@@ -162,7 +162,7 @@ export function AiSourcesTrigger({ count, className, children, ...props }: AiSou
         <span className="inline-flex h-6 w-6 items-center justify-center rounded-full bg-glaze-sky-100 text-glaze-sky-700">
           <BookOpen size={14} weight="duotone" />
         </span>
-        <span className="text-[12px] font-bold text-glaze-n900">
+        <span className="text-[12px] font-semibold text-glaze-n900">
           {children ?? `${count ?? 0} 个来源`}
         </span>
       </div>
@@ -237,7 +237,7 @@ export function AiSourceItem({
         <div className="flex shrink-0 items-center gap-1">
           {score !== undefined && (
             <span
-              className="rounded-full px-1.5 py-0.5 font-glaze-mono text-[12px] font-bold"
+              className="rounded-full px-1.5 py-0.5 font-glaze-mono text-[12px] font-semibold"
               style={{ backgroundColor: palette[50], color: palette[700] }}
             >
               {Math.round(score * 100)}%
@@ -293,7 +293,7 @@ export function InlineCitation({
           target="_blank"
           rel="noopener noreferrer"
           className={cn(
-            'mx-0.5 inline-flex h-5 min-w-5 items-center justify-center rounded-full px-1.5 align-baseline font-glaze-mono text-[12px] leading-4 font-bold no-underline transition-opacity hover:opacity-80',
+            'mx-0.5 inline-flex h-5 min-w-5 items-center justify-center rounded-full px-1.5 align-baseline font-glaze-mono text-[12px] leading-4 font-semibold no-underline transition-opacity hover:opacity-80',
             CITATION_HUE[hue],
             className,
           )}
@@ -311,7 +311,7 @@ export function InlineCitation({
             <div className="flex flex-col gap-1.5">
               <div className="flex items-center justify-between gap-2">
                 <span
-                  className="rounded-full px-2 py-0.5 font-glaze-mono text-[12px] font-bold"
+                  className="rounded-full px-2 py-0.5 font-glaze-mono text-[12px] font-semibold"
                   style={{ backgroundColor: palette[50], color: palette[700] }}
                 >
                   {domain ?? hostnameOf(href)}

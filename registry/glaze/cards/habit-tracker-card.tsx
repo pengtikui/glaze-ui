@@ -14,7 +14,7 @@ export function HabitTrackerCard({
   return (
     <Tile size="t" tone={tone} className="justify-start gap-4">
       <div className="flex items-center justify-between">
-        <span className="font-glaze-display text-[17px] font-extrabold">{title}</span>
+        <span className="font-glaze-display text-[17px] font-semibold">{title}</span>
         <span className="text-[12px] font-semibold" style={{ color: theme.soft }}>
           本周
         </span>

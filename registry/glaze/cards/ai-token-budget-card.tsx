@@ -51,7 +51,7 @@ export function AiTokenBudgetCard({
 
       <div className="flex flex-col gap-1">
         <div className="flex items-baseline gap-1.5">
-          <span className="font-glaze-display text-[32px] leading-none font-extrabold tracking-[-0.03em]">
+          <span className="font-glaze-display text-[32px] leading-none font-bold tracking-[-0.03em]">
             {(usage.usedTokens / 1000).toFixed(1)}k
           </span>
           <span className="text-[14px] font-semibold" style={{ color: theme.soft }}>

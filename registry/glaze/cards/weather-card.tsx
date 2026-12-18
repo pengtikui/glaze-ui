@@ -31,7 +31,7 @@ export function WeatherCard({
         />
       </div>
       <div className="min-w-0">
-        <div className="font-glaze-display text-[48px] leading-none font-extrabold tracking-[-0.03em]">
+        <div className="font-glaze-display text-[48px] leading-none font-bold tracking-[-0.03em]">
           {temp}°
         </div>
         <div className="mt-2 flex items-center justify-between gap-2 text-[12px]" style={{ color: theme.soft }}>

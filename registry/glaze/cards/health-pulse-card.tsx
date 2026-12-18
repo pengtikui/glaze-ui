@@ -26,7 +26,7 @@ export function HealthPulseCard({
         <Heart size={18} weight="fill" style={{ color: theme.accent }} />
       </div>
       <div className="flex items-baseline gap-1">
-        <span className="font-glaze-display text-[48px] leading-none font-extrabold">
+        <span className="font-glaze-display text-[48px] leading-none font-bold">
           {bpm}
         </span>
         <span className="text-[14px] font-semibold" style={{ color: theme.soft }}>

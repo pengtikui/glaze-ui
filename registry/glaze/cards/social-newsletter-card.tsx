@@ -76,12 +76,12 @@ export function SocialNewsletterCard({
           <SocialPlatformBadge platform={platform} size="md" />
           <div className="min-w-0">
             <div className="flex items-center gap-2">
-              <span className="truncate font-glaze-display text-[17px] leading-snug font-extrabold">
+              <span className="truncate font-glaze-display text-[17px] leading-snug font-semibold">
                 {title}
               </span>
               {latestIssue && (
                 <span
-                  className="hidden shrink-0 rounded-full px-2 py-0.5 text-[12px] font-bold sm:inline-flex"
+                  className="hidden shrink-0 rounded-full px-2 py-0.5 text-[12px] font-semibold sm:inline-flex"
                   style={{ backgroundColor: inputBg, color: theme.ink }}
                 >
                   {latestIssue}
@@ -111,7 +111,7 @@ export function SocialNewsletterCard({
                 </AvatarGroupCount>
               )}
             </AvatarGroup>
-            <span className="font-glaze-mono text-[12px] font-extrabold tabular-nums">
+            <span className="font-glaze-mono text-[12px] font-semibold tabular-nums">
               {subscribers}
             </span>
           </div>

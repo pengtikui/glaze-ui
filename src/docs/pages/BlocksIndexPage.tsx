@@ -41,7 +41,7 @@ function BlockShowcaseItem({ block }: { block: BlockSummary }) {
     >
       <div className="flex flex-wrap items-end justify-between gap-3">
         <div className="flex flex-wrap items-center gap-2">
-          <h2 className="m-0 font-glaze-display text-[21px] font-extrabold text-glaze-sky-900">
+          <h2 className="m-0 font-glaze-display text-[21px] font-semibold text-glaze-sky-900">
             {block.title}
           </h2>
           <HueTag hue={(block.tone as Hue) || 'periwinkle'} size="xs">
@@ -171,7 +171,7 @@ export function BlocksIndexPage({ blocks, hideHeader = false }: BlocksIndexPageP
           <div className="flex flex-wrap items-end justify-between gap-4">
             <div className="flex flex-col gap-1">
               <div className="flex items-baseline gap-3">
-                <h1 className="m-0 font-glaze-display text-[34px] leading-10 font-extrabold tracking-[-0.02em] text-glaze-sky-900">
+                <h1 className="m-0 font-glaze-display text-[34px] leading-10 font-bold text-glaze-sky-900">
                   区块
                 </h1>
                 <span className="text-[14px] text-glaze-n600">

@@ -63,7 +63,7 @@ export function QuickFormCard({
     <Tile size="l" tone={tone} className="justify-between gap-3">
       <div className="flex items-start justify-between gap-2">
         <div>
-          <div className="font-glaze-display text-[22px] font-extrabold">{title}</div>
+          <div className="font-glaze-display text-[22px] font-semibold">{title}</div>
           {subtitle && (
             <div className="mt-0.5 text-[12px]" style={{ color: theme.soft }}>
               {subtitle}

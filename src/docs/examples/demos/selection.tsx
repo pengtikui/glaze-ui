@@ -243,7 +243,7 @@ function ComboboxHeroDemo() {
             {(item: Team) => (
               <ComboboxItem key={item.value} value={item}>
                 <span className="truncate">{item.label}</span>
-                <span className="text-[12px] font-normal text-glaze-n500">{item.meta}</span>
+                <span className="text-[12px] font-normal text-glaze-n600">{item.meta}</span>
               </ComboboxItem>
             )}
           </ComboboxList>
@@ -553,7 +553,7 @@ function NavigationMenuSubLink({
       <div className="flex items-center gap-2">
         <span className="text-[13px] font-bold text-glaze-n900">{title}</span>
         {badge && (
-          <span className="rounded-full bg-glaze-periwinkle-100 px-2 py-0.5 text-[10px] font-bold text-glaze-periwinkle-700">
+          <span className="rounded-full bg-glaze-periwinkle-100 px-2 py-0.5 text-[10px] font-semibold text-glaze-periwinkle-700">
             {badge}
           </span>
         )}
@@ -982,7 +982,7 @@ export function Example() {
           {(item: Team) => (
             <ComboboxItem key={item.value} value={item}>
               <span className="truncate">{item.label}</span>
-              <span className="text-[12px] font-normal text-glaze-n500">{item.meta}</span>
+              <span className="text-[12px] font-normal text-glaze-n600">{item.meta}</span>
             </ComboboxItem>
           )}
         </ComboboxList>
@@ -1780,7 +1780,7 @@ export function Example() {
         minHeight: 160,
         render: () => (
           <div className="flex w-full max-w-xl flex-wrap items-center justify-between gap-3 rounded-[22px] bg-glaze-n0 px-5 py-3">
-            <span className="font-glaze-display text-[17px] font-extrabold text-glaze-sky-900">Acme</span>
+            <span className="font-glaze-display text-[17px] font-semibold text-glaze-sky-900">Acme</span>
             <NavigationMenu>
               <NavigationMenuList>
                 <NavigationMenuItem value="guides">

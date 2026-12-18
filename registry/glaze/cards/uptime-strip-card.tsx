@@ -20,10 +20,10 @@ export function UptimeStripCard({
       <div className="flex items-center justify-between gap-2">
         <div className="flex min-w-0 items-center gap-2">
           <StatusDot status="normal" mode="ripple" />
-          <span className="truncate font-glaze-display text-[17px] font-extrabold">{service}</span>
+          <span className="truncate font-glaze-display text-[17px] font-semibold">{service}</span>
         </div>
         <span
-          className="shrink-0 font-glaze-display text-[22px] font-extrabold whitespace-nowrap"
+          className="shrink-0 font-glaze-display text-[22px] font-semibold whitespace-nowrap"
           style={{ color: theme.dark ? 'var(--glaze-aqua-300)' : 'var(--glaze-mint-700)' }}
         >
           {uptimePct}

@@ -98,7 +98,7 @@ export function AiPlanHeader({ className, children, ...props }: React.ComponentP
         <div className="flex shrink-0 items-center gap-2">
           {hasCount && (
             <span
-              className="rounded-full px-2.5 py-0.5 font-glaze-mono text-[12px] font-bold"
+              className="rounded-full px-2.5 py-0.5 font-glaze-mono text-[12px] font-semibold"
               style={{ backgroundColor: palette[100], color: palette[700] }}
             >
               {completed}/{total}
@@ -131,7 +131,7 @@ export function AiPlanTitle({ className, ...props }: React.ComponentProps<'div'>
     <div
       data-slot="ai-plan-title"
       className={cn(
-        'truncate font-glaze-display text-[14px] font-extrabold text-glaze-n900',
+        'truncate font-glaze-display text-[14px] font-semibold text-glaze-n900',
         streaming && 'animate-glaze-shimmer',
         className,
       )}
@@ -223,7 +223,7 @@ export function AiPlanStep({
             {title}
           </span>
           {duration && (
-            <span className="shrink-0 font-glaze-mono text-[12px] text-glaze-n500">{duration}</span>
+            <span className="shrink-0 font-glaze-mono text-[12px] text-glaze-n600">{duration}</span>
           )}
         </div>
         {detail && <div className="mt-0.5 text-[12px] text-glaze-n600">{detail}</div>}

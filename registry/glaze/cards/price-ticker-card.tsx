@@ -13,7 +13,7 @@ export function PriceTickerCard({
 }) {
   return (
     <Tile size="t" tone={tone} className="justify-start gap-4">
-      <span className="font-glaze-display text-[17px] font-extrabold">{title}</span>
+      <span className="font-glaze-display text-[17px] font-semibold">{title}</span>
       <div className="flex flex-1 flex-col justify-between gap-2.5">
         {tickers.map((t) => (
           <div
@@ -24,10 +24,10 @@ export function PriceTickerCard({
               <div className="font-glaze-mono text-[14px] font-bold text-glaze-n900">
                 {t.symbol}
               </div>
-              <div className="text-[12px] text-glaze-n500">{t.name}</div>
+              <div className="text-[12px] text-glaze-n600">{t.name}</div>
             </div>
             <div className="text-right">
-              <div className="font-glaze-display text-[14px] font-extrabold">{t.price}</div>
+              <div className="font-glaze-display text-[14px] font-semibold">{t.price}</div>
               <StatusPill status={t.status} showDot={false} size="sm">{t.delta}</StatusPill>
             </div>
           </div>

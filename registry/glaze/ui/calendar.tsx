@@ -239,7 +239,7 @@ export function Calendar({
       'inline-flex items-center gap-1 select-none',
       isDropdownCaption
         ? 'h-8 rounded-full bg-glaze-n25 px-3 text-[14px] font-bold text-glaze-n900 transition-colors group-hover/dropdown:bg-glaze-n150'
-        : 'font-glaze-display text-[15px] font-extrabold tracking-[-0.01em] text-glaze-sky-900',
+        : 'font-glaze-display text-[15px] font-semibold text-glaze-sky-900',
     ),
     dropdowns: 'inline-flex items-center gap-1.5',
     dropdown_root:
@@ -254,9 +254,9 @@ export function Calendar({
     weeks: 'mt-1 flex flex-col gap-1',
     week: 'flex w-full items-center',
     week_number_header:
-      'flex h-8 w-[var(--cal-cell)] items-center justify-center text-[12px] font-semibold text-glaze-n500 select-none',
+      'flex h-8 w-[var(--cal-cell)] items-center justify-center text-[12px] font-semibold text-glaze-n600 select-none',
     week_number:
-      'flex h-[var(--cal-cell)] w-[var(--cal-cell)] items-center justify-center font-glaze-mono text-[12px] font-medium text-glaze-n500 select-none',
+      'flex h-[var(--cal-cell)] w-[var(--cal-cell)] items-center justify-center font-glaze-mono text-[12px] font-medium text-glaze-n600 select-none',
     day: 'relative flex h-[var(--cal-cell)] w-[var(--cal-cell)] items-center justify-center p-0 text-center',
     day_button: '',
     selected: '',

@@ -203,7 +203,7 @@ export function DataManagementBlock() {
           header: '编号',
           meta: { label: '编号' },
           cell: (c) => (
-            <span className="font-glaze-mono text-[12px] font-bold text-glaze-periwinkle-700">
+            <span className="font-glaze-mono text-[12px] font-semibold text-glaze-periwinkle-700">
               {c.getValue()}
             </span>
           ),
@@ -350,7 +350,7 @@ export function DataManagementBlock() {
                 <div className="flex items-center justify-between rounded-inner bg-glaze-n25 p-4">
                   <div>
                     <div className="text-[12px] leading-[16px] text-glaze-n600">合同金额</div>
-                    <div className="mt-1 font-glaze-display text-[22px] leading-[28px] font-extrabold text-glaze-sky-900">
+                    <div className="mt-1 font-glaze-display text-[22px] leading-[28px] font-semibold text-glaze-sky-900">
                       {inspectRow.amount}
                     </div>
                   </div>

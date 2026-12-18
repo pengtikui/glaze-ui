@@ -62,7 +62,7 @@ export function AuthLoginBlock({
         className="min-w-0 justify-between gap-8 p-8 lg:col-span-5"
       >
         <div className="flex items-center justify-between gap-2">
-          <span className="inline-flex items-center gap-2 font-glaze-display text-[17px] leading-[24px] font-extrabold text-glaze-n0">
+          <span className="inline-flex items-center gap-2 font-glaze-display text-[17px] leading-[24px] font-semibold text-glaze-n0">
             <span className="inline-flex h-8 w-8 items-center justify-center rounded-icon bg-glaze-n0/15">
               <Sparkle size={16} weight="fill" />
             </span>
@@ -72,7 +72,7 @@ export function AuthLoginBlock({
         </div>
 
         <div className="flex flex-col gap-3">
-          <h2 className="m-0 font-glaze-display text-[32px] leading-[36px] font-extrabold tracking-[-0.02em] text-glaze-n0">
+          <h2 className="m-0 font-glaze-display text-[32px] leading-[36px] font-bold text-glaze-n0">
             {headline}
           </h2>
           {subtitle && (
@@ -85,13 +85,13 @@ export function AuthLoginBlock({
         <div className="grid grid-cols-2 gap-3">
           <div className="rounded-inner bg-glaze-n0/10 p-3.5">
             <div className="text-[12px] leading-[16px] font-medium text-glaze-n0/65">可用性</div>
-            <div className="mt-1 font-glaze-display text-[22px] leading-[28px] font-extrabold text-glaze-n0 tabular-nums">
+            <div className="mt-1 font-glaze-display text-[22px] leading-[28px] font-semibold text-glaze-n0 tabular-nums">
               99.99%
             </div>
           </div>
           <div className="rounded-inner bg-glaze-n0/10 p-3.5">
             <div className="text-[12px] leading-[16px] font-medium text-glaze-n0/65">端到端加密</div>
-            <div className="mt-1 font-glaze-display text-[22px] leading-[28px] font-extrabold text-glaze-n0">
+            <div className="mt-1 font-glaze-display text-[22px] leading-[28px] font-semibold text-glaze-n0">
               AES-256
             </div>
           </div>
@@ -103,7 +103,7 @@ export function AuthLoginBlock({
         className="min-w-0 justify-between gap-6 p-8 lg:col-span-7"
       >
         <div className="flex flex-wrap items-center justify-between gap-3">
-          <h3 className="m-0 font-glaze-display text-[22px] font-extrabold text-glaze-sky-900">
+          <h3 className="m-0 font-glaze-display text-[22px] font-semibold text-glaze-sky-900">
             登录
           </h3>
           <SegmentedControl

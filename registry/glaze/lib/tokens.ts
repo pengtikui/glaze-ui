@@ -381,26 +381,28 @@ export const SPACING_TOKENS = [
   { v: 48, use: '页面分区' },
 ] as const
 
-export const FONT_ROUNDNESS_PRESETS = {
-  sharp: 0,
-  friendly: 50,
-  round: 100,
-} as const
-
-export type FontRoundnessPreset = keyof typeof FONT_ROUNDNESS_PRESETS
-
-export const FONT_FEATURE_PRESETS = {
-  /** 单层 a（α 形态），搭配高圆角更协调 */
-  singleStoryA: 'ss01',
-  /** 易混字符区分：带衬线 I、弯尾 l、底座 1、斜线 0 */
-  disambiguate: 'ss02',
-  /** 开口数字 4 / 6 / 9 */
-  openFigures: 'ss03',
-  /** 低圆角下仍保持圆形标点 */
-  roundDots: 'ss05',
-} as const
-
-export type FontFeaturePreset = keyof typeof FONT_FEATURE_PRESETS
+export const SYSTEM_FONT_PLATFORMS = [
+  {
+    os: 'macOS / iOS',
+    sans: 'SF Pro · 苹方 (PingFang SC / TC) · Hiragino Sans · Apple SD Gothic Neo',
+    mono: 'SF Mono / Menlo · 苹方',
+  },
+  {
+    os: 'Windows',
+    sans: 'Segoe UI Variable / Segoe UI · 微软雅黑 UI · 正黑体 UI · Yu Gothic UI · Malgun Gothic',
+    mono: 'Cascadia Code / Consolas · 微软雅黑 UI',
+  },
+  {
+    os: 'Android',
+    sans: 'Roboto · Noto Sans CJK',
+    mono: 'Roboto Mono · Noto Sans CJK',
+  },
+  {
+    os: 'Linux',
+    sans: 'Noto Sans / system-ui · Noto Sans CJK / 思源黑体',
+    mono: 'Liberation Mono / monospace · Noto Sans CJK',
+  },
+] as const
 
 export const TYPOGRAPHY_SCALE = [
   {
@@ -409,21 +411,21 @@ export const TYPOGRAPHY_SCALE = [
     family: 'var(--font-display)',
     size: '68px',
     lh: '68px',
-    weight: 800,
+    weight: 700,
     ls: '-0.03em',
     color: 'var(--glaze-n900)',
-    spec: 'Allo 800 · 68 / 68 · 字距 -3%',
+    spec: '700 · 68 / 68 · 字距 -3%',
   },
   {
     name: '数字 L',
     sample: '72%',
     family: 'var(--font-display)',
     size: '48px',
-    lh: '50px',
-    weight: 800,
-    ls: '-0.03em',
+    lh: '52px',
+    weight: 700,
+    ls: '-0.025em',
     color: 'var(--glaze-n900)',
-    spec: 'Allo 800 · 48 / 50',
+    spec: '700 · 48 / 52 · 字距 -2.5%',
   },
   {
     name: '数字 M',
@@ -431,47 +433,47 @@ export const TYPOGRAPHY_SCALE = [
     family: 'var(--font-display)',
     size: '32px',
     lh: '36px',
-    weight: 800,
+    weight: 700,
     ls: '-0.02em',
     color: 'var(--glaze-n900)',
-    spec: 'Allo 800 · 32 / 36',
+    spec: '700 · 32 / 36 · 字距 -2%',
   },
   {
     name: '页面标题',
-    sample: '页面标题',
+    sample: '页面标题 Overview',
     family: 'var(--font-display)',
-    size: '38px',
-    lh: '46px',
-    weight: 800,
-    ls: '-0.02em',
+    size: '36px',
+    lh: '44px',
+    weight: 700,
+    ls: '0',
     color: 'var(--glaze-sky-900)',
-    spec: 'Allo / 思源黑体 800 · 38 / 46',
+    spec: '700 · 36 / 44',
   },
   {
     name: '卡片标题',
-    sample: '卡片标题',
+    sample: '卡片标题 API 状态',
     family: 'var(--font-display)',
     size: '22px',
-    lh: '28px',
-    weight: 800,
+    lh: '30px',
+    weight: 600,
     ls: '0',
     color: 'var(--glaze-n900)',
-    spec: 'Allo / 思源黑体 800 · 22 / 28',
+    spec: '600 · 22 / 30',
   },
   {
     name: '小标题',
-    sample: '小标题',
+    sample: '小标题 SLA 概览',
     family: 'var(--font-sans)',
     size: '17px',
     lh: '24px',
-    weight: 700,
+    weight: 600,
     ls: '0',
     color: 'var(--glaze-n900)',
-    spec: 'Allo / 思源黑体 700 · 17 / 24',
+    spec: '600 · 17 / 24',
   },
   {
     name: '正文',
-    sample: '本周共处理 128 个请求，平均响应 42 毫秒。',
+    sample: '本周共处理 128 个请求，平均响应 42 ms。',
     family: 'var(--font-sans)',
     size: '15px',
     lh: '24px',
@@ -482,7 +484,7 @@ export const TYPOGRAPHY_SCALE = [
   },
   {
     name: '标签',
-    sample: '今日请求',
+    sample: '今日请求 · P95',
     family: 'var(--font-sans)',
     size: '14px',
     lh: '20px',
@@ -493,13 +495,13 @@ export const TYPOGRAPHY_SCALE = [
   },
   {
     name: '说明',
-    sample: '12:30 更新',
+    sample: '12:30 更新 · 3 节点在线',
     family: 'var(--font-sans)',
     size: '12px',
-    lh: '16px',
+    lh: '18px',
     weight: 400,
     ls: '0',
     color: 'var(--glaze-n600)',
-    spec: '400 · 12 / 16 · 最小字号',
+    spec: '400 · 12 / 18 · 最小正文',
   },
 ] as const

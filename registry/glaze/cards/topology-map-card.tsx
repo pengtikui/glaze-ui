@@ -81,7 +81,7 @@ export function TopologyMapCard({
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div className="flex min-w-0 flex-col gap-1">
           <div className="flex flex-wrap items-center gap-2">
-            <h3 className="m-0 font-glaze-display text-[22px] leading-6.5 font-extrabold text-glaze-n900">
+            <h3 className="m-0 font-glaze-display text-[22px] leading-6.5 font-semibold text-glaze-n900">
               {title}
             </h3>
             {tag && (

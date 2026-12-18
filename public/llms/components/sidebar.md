@@ -702,7 +702,7 @@ export function SidebarGroupLabel({ className, render, ...props }: SidebarGroupL
     props: {
       'data-slot': 'sidebar-group-label',
       className: cn(
-        'mb-1 flex h-5.5 shrink-0 items-center gap-1 px-3 text-[12px] font-bold tracking-[0.06em] text-glaze-n500 uppercase outline-none transition-colors',
+        'mb-1 flex h-5.5 shrink-0 items-center gap-1 px-3 text-[12px] font-semibold tracking-[0.06em] text-glaze-n600 uppercase outline-none transition-colors',
         '[&:is(button)]:cursor-pointer [&:is(button)]:hover:text-glaze-n900 [&>svg]:shrink-0',
         className,
       ),
@@ -875,7 +875,7 @@ export function SidebarMenuBadge({ className, ...props }: React.ComponentProps<'
     <span
       data-slot="sidebar-menu-badge"
       className={cn(
-        'ml-auto inline-flex shrink-0 items-center justify-center gap-1.5 font-glaze-mono text-[12px] font-semibold text-glaze-n500 select-none',
+        'ml-auto inline-flex shrink-0 items-center justify-center gap-1.5 font-glaze-mono text-[12px] font-semibold text-glaze-n600 select-none',
         className,
       )}
       {...props}

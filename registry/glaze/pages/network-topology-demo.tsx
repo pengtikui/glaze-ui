@@ -860,7 +860,7 @@ export function NetworkTopologyDemoPage() {
         <div className="flex min-w-0 items-center gap-3">
           <FeatureIcon icon={Network} hue="sky" surface="solid" size={24} className="size-11 rounded-control" />
           <div className="flex min-w-0 flex-wrap items-center gap-2">
-            <h1 className="m-0 font-glaze-display text-[22px] leading-[28px] font-extrabold text-glaze-sky-900">
+            <h1 className="m-0 font-glaze-display text-[22px] leading-[28px] font-semibold text-glaze-sky-900">
               网络拓扑
             </h1>
             <HueTag hue={preset === 'cloud' ? 'periwinkle' : 'sky'} size="xs">

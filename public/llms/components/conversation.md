@@ -297,7 +297,7 @@ export function ConversationEmptyState({
     >
       <FeatureIcon icon={icon ?? Sparkles} hue={hue} surface="tinted" size="lg" />
       <div className="flex max-w-md flex-col gap-1">
-        <h3 className="m-0 font-glaze-display text-[22px] font-extrabold text-glaze-sky-900">
+        <h3 className="m-0 font-glaze-display text-[22px] font-semibold text-glaze-sky-900">
           {title}
         </h3>
         {description && (
@@ -394,7 +394,7 @@ export function MessageAvatar({ hue, label, icon, className, ...props }: Message
       data-slot="message-avatar"
       aria-label={label ?? (isUser ? '用户' : 'AI 助手')}
       className={cn(
-        'flex h-8 w-8 shrink-0 items-center justify-center rounded-full text-[12px] font-bold select-none',
+        'flex h-8 w-8 shrink-0 items-center justify-center rounded-full text-[12px] font-semibold select-none',
         isUser && !hue ? 'bg-glaze-sky-900 text-glaze-on-inverse' : AVATAR_HUE[hue ?? 'periwinkle'],
         className,
       )}

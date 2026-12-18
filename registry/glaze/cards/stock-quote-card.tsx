@@ -78,7 +78,7 @@ export function StockQuoteCard({
             <span className="truncate font-glaze-mono text-[14px] font-bold">{symbol}</span>
             {marketStatus && (
               <span
-                className="shrink-0 rounded-full px-2 py-0.5 text-[12px] leading-4.5 font-bold whitespace-nowrap"
+                className="shrink-0 rounded-full px-2 py-0.5 text-[12px] leading-4.5 font-semibold whitespace-nowrap"
                 style={{ backgroundColor: theme.track, color: theme.soft }}
               >
                 {marketStatus}
@@ -90,7 +90,7 @@ export function StockQuoteCard({
           </div>
         </div>
         <span
-          className="shrink-0 rounded-full px-2.5 py-0.5 font-glaze-mono text-[12px] font-bold whitespace-nowrap tabular-nums"
+          className="shrink-0 rounded-full px-2.5 py-0.5 font-glaze-mono text-[12px] font-semibold whitespace-nowrap tabular-nums"
           style={{ backgroundColor: colors.pillBg, color: colors.ink }}
         >
           {changePct}
@@ -98,11 +98,11 @@ export function StockQuoteCard({
       </div>
 
       <div className="flex min-w-0 items-baseline gap-2">
-        <span className="truncate font-glaze-display text-[32px] leading-10 font-extrabold tracking-[-0.03em] tabular-nums">
+        <span className="truncate font-glaze-display text-[32px] leading-10 font-bold tracking-[-0.03em] tabular-nums">
           {price}
         </span>
         <span
-          className="shrink-0 font-glaze-mono text-[12px] font-bold whitespace-nowrap tabular-nums"
+          className="shrink-0 font-glaze-mono text-[12px] font-semibold whitespace-nowrap tabular-nums"
           style={{ color: colors.ink }}
         >
           {change}

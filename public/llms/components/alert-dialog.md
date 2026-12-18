@@ -175,7 +175,7 @@ export function AlertDialogTitle({
   return (
     <BaseAlertDialog.Title
       data-slot="alert-dialog-title"
-      className={cn('font-glaze-display text-[22px] font-extrabold text-glaze-n900', className)}
+      className={cn('font-glaze-display text-[22px] font-semibold text-glaze-n900', className)}
       {...props}
     />
   )

@@ -24,7 +24,7 @@ export function AiSourcesCard({
       <div className="flex items-center justify-between gap-2">
         <div className="flex items-center gap-2">
           <BookOpen size={17} weight="duotone" style={{ color: theme.accent }} />
-          <span className="font-glaze-display text-[17px] font-extrabold">{title}</span>
+          <span className="font-glaze-display text-[17px] font-semibold">{title}</span>
         </div>
         <HueTag hue="sky" size="xs">
           {sources.length} 篇

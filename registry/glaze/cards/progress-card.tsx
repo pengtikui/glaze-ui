@@ -22,7 +22,7 @@ export function ProgressCard({
         {label}
       </span>
       <span className="flex items-baseline gap-1">
-        <span className="font-glaze-display text-[48px] leading-[50px].5 font-extrabold tracking-[-0.03em]">
+        <span className="font-glaze-display text-[48px] leading-[50px] font-bold tracking-[-0.03em]">
           {percent}
         </span>
         <span className="text-[17px] font-bold">%</span>

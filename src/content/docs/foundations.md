@@ -14,64 +14,41 @@ import {
   TILE_THEMES,
   SEMANTIC_TOKENS,
   DATAVIZ_PALETTES,
-  FONT_ROUNDNESS_PRESETS,
-  FONT_FEATURE_PRESETS,
 } from '@/lib/tokens'
 import { DURATION, EASE_STANDARD, PRESS_CLASS } from '@/lib/motion'
 ```
 
 写界面时用 Token 类（`bg-glaze-n25`、`text-glaze-n900`、`bg-glaze-sky-100`…），不要写死 Hex 或 `bg-white`，否则暗色模式不生效。
 
-## 字体自定义
+## 字体
 
-西文与数字默认使用 [Allo](https://allo.joshpuckett.me/)（`ROND 50`、`font-optical-sizing: auto`），中文回退思源黑体，代码使用 JetBrains Mono。修改 `ROND` 需要引入完整可变字体 `import 'allo-font'`（见 [安装](/docs/installation)）。
+不内置字体文件，默认使用各操作系统的原生字体栈：
 
-### 全局变量
+| 系统 | 正文与标题 | 代码 |
+| --- | --- | --- |
+| macOS / iOS | SF Pro + 苹方（PingFang SC / TC）/ Hiragino Sans / Apple SD Gothic Neo | SF Mono / Menlo + 苹方 |
+| Windows | Segoe UI Variable / Segoe UI + 微软雅黑 UI / 正黑体 UI / Yu Gothic UI / Malgun Gothic | Cascadia Code / Consolas + 微软雅黑 UI |
+| Android | Roboto + Noto Sans CJK | Roboto Mono + Noto Sans CJK |
+| Linux | Noto Sans / system-ui + Noto Sans CJK / 思源黑体 | Liberation Mono + Noto Sans CJK |
 
-在引入 `glaze.css` 之后覆盖 `:root` 变量：
+### 排版规则
+
+- **清晰度**：1x 屏幕保持系统默认亚像素渲染；仅在 HiDPI（`>= 2dppx`）与深色区域（`.dark`、`.glaze-on-dark`）启用 `antialiased`。
+- **中英混排**：全局开启 `font-optical-sizing: auto`、`font-variant-numeric: tabular-nums`、`text-autospace: normal` 与 `font-synthesis-style: none`。
+- **字重**：页面标题与大号数字用 `700`，卡片标题、小标题与正文强调和表头用 `600`，标签与控件用 `500`，正文用 `400`。不用 `800`，避免中文过重或合成粗体。
+- **字距与字号**：负字距（`-0.02em` / `-0.03em`）只用于大号数字，中文标题用默认字距 `0`；字号用整数像素，最小说明文字 `12px` 至少配 `text-glaze-n600`。
+
+### 自定义字体
+
+项目有独立品牌字体时，在引入 `glaze.css` 后覆盖变量即可：
 
 ```css
-:root {
-  /* 0 利落 · 50 柔和（默认）· 100 圆润 */
-  --glaze-font-roundness: 25;
-
-  /* 可选：标题与大数字（.font-glaze-display / .typeset 标题）单独圆角 */
-  --glaze-font-display-roundness: 75;
-
-  /* 可选：OpenType 特性 */
-  --glaze-font-features: "ss02" 1;
+@theme {
+  --font-sans: "Your Brand Sans", -apple-system, "PingFang SC", "Microsoft YaHei UI", sans-serif;
+  --font-display: "Your Brand Display", var(--font-sans);
+  --font-mono: "Your Brand Mono", ui-monospace, "PingFang SC", "Microsoft YaHei UI", monospace;
 }
 ```
-
-### 预设与局部覆盖
-
-用工具类挂在 `<html>` 做全局预设，或挂在单个 `<Tile>` / 区块上做局部覆盖：
-
-| 类名 | 效果 |
-| --- | --- |
-| `font-glaze-sharp` | `ROND 0`（利落） |
-| `font-glaze-friendly` | `ROND 50`（默认柔和） |
-| `font-glaze-round` | `ROND 100`（圆润） |
-| `font-glaze-round-<0..100>` | 任意整数圆角，如 `font-glaze-round-25` |
-
-### 常用 OpenType 特性
-
-| 特性 | 效果 |
-| --- | --- |
-| `"ss01" 1` | 单层 `a`（搭配高圆角更协调） |
-| `"ss02" 1` | 区分 `I`、`l`、`1`、`0` |
-| `"ss03" 1` | 开口 `4`、`6`、`9` |
-| `"ss05" 1` | 低圆角下保持圆形标点 |
-
-### 运行时切换
-
-需要按主题或用户设置动态修改时，直接写根节点 CSS 变量即可：
-
-```ts
-document.documentElement.style.setProperty('--glaze-font-roundness', '80')
-```
-
-视觉尺寸轴（`opsz` 9–32）默认随字号自动调整；如需全部锁定为正文比例，设置 `font-optical-sizing: none`。
 
 ## 暗色模式
 

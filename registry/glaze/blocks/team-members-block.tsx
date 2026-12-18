@@ -119,7 +119,7 @@ export function TeamMembersBlock() {
 
       <Tile tone="white" className="gap-4 p-6">
         <div className="flex flex-wrap items-center justify-between gap-3">
-          <h3 className="m-0 font-glaze-display text-[22px] leading-[28px] font-extrabold text-glaze-sky-900">
+          <h3 className="m-0 font-glaze-display text-[22px] leading-[28px] font-semibold text-glaze-sky-900">
             成员
           </h3>
           <div className="flex flex-wrap items-center gap-2">

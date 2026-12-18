@@ -37,7 +37,7 @@ export function HeroMetricCard({
         {label}
       </span>
       <span className="flex flex-wrap items-center gap-3.5">
-        <span className="font-glaze-display text-[48px] leading-[50px] sm:text-[68px] sm:leading-[68px] font-extrabold tracking-[-0.03em]">
+        <span className="font-glaze-display text-[48px] leading-[50px] sm:text-[68px] sm:leading-[68px] font-bold tracking-[-0.03em]">
           {value}
         </span>
         {delta && (
@@ -74,7 +74,7 @@ export function HeroMetricCard({
             <span className="text-[14px]" style={{ color: theme.soft }}>
               {m.label}
             </span>
-            <span className="font-glaze-display text-[22px] font-extrabold">
+            <span className="font-glaze-display text-[22px] font-semibold">
               {m.value}
             </span>
           </span>

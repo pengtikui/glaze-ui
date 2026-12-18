@@ -181,7 +181,7 @@ export function PieChart({
           <ChartCenter>
             {centerValue !== undefined && (
               <span
-                className="font-glaze-display text-[32px] leading-8 font-extrabold tracking-[-0.02em]"
+                className="font-glaze-display text-[32px] leading-8 font-bold tracking-[-0.02em]"
                 style={{ color: theme.tile.ink }}
               >
                 {centerValue}

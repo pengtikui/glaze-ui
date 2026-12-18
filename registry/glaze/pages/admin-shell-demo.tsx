@@ -986,7 +986,7 @@ function AdminShellWorkspace({
           cell: ({ row }) => (
             <div className="flex flex-col gap-0.5">
               <span className="font-bold text-glaze-n900">{row.original.name}</span>
-              <span className="font-glaze-mono text-[12px] leading-[16px] text-glaze-n500">
+              <span className="font-glaze-mono text-[12px] leading-[16px] text-glaze-n600">
                 {row.original.id} · {row.original.pr}
               </span>
             </div>
@@ -1024,7 +1024,7 @@ function AdminShellWorkspace({
                   size="sm"
                   className="flex-1"
                 />
-                <span className="w-9 text-right font-glaze-mono text-[12px] leading-[16px] font-bold text-glaze-n700">
+                <span className="w-9 text-right font-glaze-mono text-[12px] leading-[16px] font-semibold text-glaze-n700">
                   {val}%
                 </span>
               </div>
@@ -1154,7 +1154,7 @@ function AdminShellWorkspace({
           header: '时间',
           meta: { label: '时间', align: 'right' },
           cell: (info) => (
-            <span className="whitespace-nowrap text-[12px] leading-[16px] text-glaze-n500">{info.getValue()}</span>
+            <span className="whitespace-nowrap text-[12px] leading-[16px] text-glaze-n600">{info.getValue()}</span>
           ),
         }),
         inboxColHelper.display({
@@ -1177,7 +1177,7 @@ function AdminShellWorkspace({
                 标为已读
               </Button>
             ) : (
-              <span className="text-[12px] leading-[16px] font-medium text-glaze-n500">已处理</span>
+              <span className="text-[12px] leading-[16px] font-medium text-glaze-n600">已处理</span>
             ),
         }),
       ]),
@@ -1549,7 +1549,7 @@ function AdminShellWorkspace({
                 )}
               >
                 <span
-                  className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-item font-glaze-display text-[14px] leading-[20px] font-extrabold"
+                  className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-item font-glaze-display text-[14px] leading-[20px] font-semibold"
                   style={{ backgroundColor: wsPalette[100], color: wsPalette[700] }}
                 >
                   {activeWorkspace.code}
@@ -1557,7 +1557,7 @@ function AdminShellWorkspace({
                 {!isCollapsed && (
                   <>
                     <span className="flex min-w-0 flex-1 flex-col text-left">
-                      <span className="truncate font-glaze-display text-[14px] leading-[20px] font-extrabold text-glaze-n900">
+                      <span className="truncate font-glaze-display text-[14px] leading-[20px] font-semibold text-glaze-n900">
                         {activeWorkspace.name}
                       </span>
                       <span className="truncate text-[12px] leading-[16px] font-medium text-glaze-n600">
@@ -1595,7 +1595,7 @@ function AdminShellWorkspace({
                   <X size={14} weight="bold" />
                 </InputGroupButton>
               ) : (
-                <span className="rounded-full bg-glaze-n0 px-1.5 py-0.5 font-glaze-mono text-[12px] leading-[16px] font-semibold text-glaze-n500">
+                <span className="rounded-full bg-glaze-n0 px-1.5 py-0.5 font-glaze-mono text-[12px] leading-[16px] font-semibold text-glaze-n600">
                   /
                 </span>
               )}
@@ -2232,7 +2232,7 @@ function AdminShellWorkspace({
           <div className="mb-1 rounded-inner bg-glaze-periwinkle-50 p-3.5">
             <div className="flex items-start justify-between gap-2">
               <div className="flex flex-col">
-                <span className="text-[12px] leading-[16px] font-bold text-glaze-periwinkle-900">API 调用配额</span>
+                <span className="text-[12px] leading-[16px] font-semibold text-glaze-periwinkle-900">API 调用配额</span>
                 <span className="text-[12px] leading-[16px] text-glaze-periwinkle-700">本月已用 760k / 1M</span>
               </div>
               <button
@@ -2251,7 +2251,7 @@ function AdminShellWorkspace({
               className="mt-2.5 *:data-[slot=progress-track]:bg-glaze-periwinkle-900/12"
             />
             <div className="mt-2.5 flex items-center justify-between">
-              <span className="font-glaze-mono text-[12px] leading-[16px] font-bold text-glaze-periwinkle-900">76%</span>
+              <span className="font-glaze-mono text-[12px] leading-[16px] font-semibold text-glaze-periwinkle-900">76%</span>
               <button
                 type="button"
                 onClick={() => navigate('platform/billing/usage')}
@@ -2982,7 +2982,7 @@ function AdminShellWorkspace({
                   </>
                 )}
                 <CaretRight size={14} weight="bold" className="hidden shrink-0 text-glaze-n300 md:inline" />
-                <span className="truncate font-glaze-display font-extrabold text-glaze-sky-900">
+                <span className="truncate font-glaze-display font-bold text-glaze-sky-900">
                   {currentMeta.title}
                 </span>
               </nav>
@@ -3005,7 +3005,7 @@ function AdminShellWorkspace({
               >
                 <MagnifyingGlass size={16} weight="bold" className="text-glaze-n500" />
                 <span className="hidden md:inline">搜索页面或命令…</span>
-                <span className="hidden rounded-full bg-glaze-n0 px-2 py-0.5 font-glaze-mono text-[12px] leading-[16px] font-semibold text-glaze-n500 sm:inline">
+                <span className="hidden rounded-full bg-glaze-n0 px-2 py-0.5 font-glaze-mono text-[12px] leading-[16px] font-semibold text-glaze-n600 sm:inline">
                   ⌘K
                 </span>
               </button>
@@ -3108,7 +3108,7 @@ function AdminShellWorkspace({
                           </span>
                           {item.unread && <StatusDot status="info" className="size-1.5" />}
                         </div>
-                        <span className="text-[12px] leading-[16px] text-glaze-n500">
+                        <span className="text-[12px] leading-[16px] text-glaze-n600">
                           {item.sender} · {item.time}
                         </span>
                       </button>
@@ -3173,7 +3173,7 @@ function AdminShellWorkspace({
                 <div className="flex flex-wrap items-center gap-2">
                   <StatusPill status={dndMode ? 'warning' : 'normal'}>{dndMode ? '免打扰中' : '系统正常'}</StatusPill>
                 </div>
-                <h1 className="m-0 font-glaze-display text-[32px] leading-[36px] font-extrabold tracking-[-0.02em] text-glaze-sky-900 sm:text-[38px] sm:leading-[46px]">
+                <h1 className="m-0 font-glaze-display text-[32px] leading-[36px] font-bold text-glaze-sky-900 sm:text-[38px] sm:leading-[46px]">
                   {currentMeta.title}
                 </h1>
                 {currentMeta.description && (

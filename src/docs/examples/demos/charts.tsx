@@ -224,7 +224,7 @@ export function Example() {
         render: () => (
           <Tile tone="sky-dark" className="w-full">
             <div className="mb-3 flex items-baseline justify-between">
-              <span className="font-glaze-display text-[17px] font-extrabold">流量趋势</span>
+              <span className="font-glaze-display text-[17px] font-semibold">流量趋势</span>
               <span className="text-[12px] opacity-75">近 6 个月</span>
             </div>
             <AreaChart
@@ -1125,17 +1125,17 @@ export function Example() {
           <div className="grid w-full grid-cols-1 gap-3 sm:grid-cols-3">
             <Tile tone="white" className="p-5 min-h-32">
               <span className="text-[12px] font-semibold text-glaze-n600">活跃用户</span>
-              <span className="font-glaze-display text-[26px] font-extrabold">12,480</span>
+              <span className="font-glaze-display text-[26px] font-semibold">12,480</span>
               <SparkChart data={[82, 91, 88, 102, 114, 124]} variant="area" hue="periwinkle" className="h-9.5" unit="k" />
             </Tile>
             <Tile tone="mint" className="p-5 min-h-32">
               <span className="text-[12px] font-semibold opacity-75">缓存命中率</span>
-              <span className="font-glaze-display text-[26px] font-extrabold">96.4%</span>
+              <span className="font-glaze-display text-[26px] font-semibold">96.4%</span>
               <SparkChart data={[91, 93, 92, 95, 94, 96.4]} variant="line" curve="linear" hue="mint" className="h-9.5" unit="%" />
             </Tile>
             <Tile tone="sky-dark" className="p-5 min-h-32">
               <span className="text-[12px] font-semibold opacity-75">每秒请求</span>
-              <span className="font-glaze-display text-[26px] font-extrabold">48.2k</span>
+              <span className="font-glaze-display text-[26px] font-semibold">48.2k</span>
               <SparkChart data={[22, 31, 28, 39, 35, 48]} variant="bar" hue="sky" className="h-9.5" unit="k/s" />
             </Tile>
           </div>
@@ -1147,7 +1147,7 @@ export function Example() {
   return (
     <Tile tone="sky-dark" className="p-5">
       <span className="text-[12px] opacity-75">每秒请求</span>
-      <span className="font-glaze-display text-[26px] font-extrabold">48.2k</span>
+      <span className="font-glaze-display text-[26px] font-semibold">48.2k</span>
       <SparkChart data={[22, 31, 28, 39, 35, 48]} variant="bar" hue="sky" className="h-9.5" unit="k/s" />
     </Tile>
   )

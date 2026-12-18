@@ -34,7 +34,7 @@ export function TargetLineCard({
       <div className="flex flex-wrap items-center justify-between gap-2">
         <div className="flex items-baseline gap-2.5 min-w-0">
           <span className="truncate text-[17px] font-bold">{title}</span>
-          <span className="shrink-0 font-glaze-display text-[17px] font-extrabold" style={{ color: theme.accent }}>
+          <span className="shrink-0 font-glaze-display text-[17px] font-semibold" style={{ color: theme.accent }}>
             {currentValue}
           </span>
         </div>

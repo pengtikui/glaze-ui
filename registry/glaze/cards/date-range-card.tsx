@@ -63,7 +63,7 @@ export function DateRangeCard({
           {title}
         </span>
         <span
-          className="rounded-full px-2.5 py-0.5 font-glaze-mono text-[12px] font-bold tabular-nums"
+          className="rounded-full px-2.5 py-0.5 font-glaze-mono text-[12px] font-semibold tabular-nums"
           style={{ backgroundColor: theme.track, color: theme.ink }}
         >
           共 {dayCount} 天
@@ -71,7 +71,7 @@ export function DateRangeCard({
       </div>
 
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <span className="font-glaze-display text-[22px] leading-tight font-extrabold tabular-nums">
+        <span className="font-glaze-display text-[22px] leading-tight font-semibold tabular-nums">
           {range?.from ? format(range.from, 'yyyy/MM/dd') : '开始日期'}
           {' — '}
           {range?.to ? format(range.to, 'MM/dd') : '结束日期'}

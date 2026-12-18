@@ -71,7 +71,7 @@ function ShotPreviewArt({ style = 'ui-grid', hue }: { style?: DesignShowcaseShot
     return (
       <div className="flex h-full w-full items-center justify-between px-4 py-2">
         <span
-          className="font-glaze-display text-[32px] leading-none font-extrabold tracking-[-0.04em]"
+          className="font-glaze-display text-[32px] leading-none font-bold tracking-[-0.04em]"
           style={{ color: p[700] }}
         >
           Aa
@@ -129,7 +129,7 @@ export function SocialDesignShowcaseCard({
           <SocialPlatformBadge platform={platform} size="md" />
           <div className="min-w-0">
             <div className="flex items-center gap-1.5">
-              <span className="truncate font-glaze-display text-[17px] font-extrabold">
+              <span className="truncate font-glaze-display text-[17px] font-semibold">
                 {author} · {preset.label}
               </span>
             </div>
@@ -143,7 +143,7 @@ export function SocialDesignShowcaseCard({
           type="button"
           onClick={toggleFollow}
           aria-pressed={following}
-          className={`inline-flex h-8 shrink-0 cursor-pointer items-center gap-1 rounded-full px-3.5 text-[12px] font-bold whitespace-nowrap glaze-focus ${PRESS_CLASS}`}
+          className={`inline-flex h-8 shrink-0 cursor-pointer items-center gap-1 rounded-full px-3.5 text-[12px] font-semibold whitespace-nowrap glaze-focus ${PRESS_CLASS}`}
           style={{
             backgroundColor: following ? softSurface : theme.ink,
             color: following ? theme.ink : theme.onInk,
@@ -188,7 +188,7 @@ export function SocialDesignShowcaseCard({
 
                 {shot.tag && (
                   <span
-                    className="absolute top-2 left-2 rounded-full px-2 py-0.5 text-[12px] font-bold"
+                    className="absolute top-2 left-2 rounded-full px-2 py-0.5 text-[12px] font-semibold"
                     style={{
                       backgroundColor: alpha('var(--glaze-n0)', 88),
                       color: palette[900],
@@ -205,7 +205,7 @@ export function SocialDesignShowcaseCard({
               </button>
 
               <div className="flex items-center justify-between gap-2 px-3 py-2">
-                <span className="truncate text-[12px] font-bold" style={{ color: theme.ink }}>
+                <span className="truncate text-[12px] font-semibold" style={{ color: theme.ink }}>
                   {shot.title}
                 </span>
 

@@ -964,11 +964,11 @@ export function Example() {
             </AiArtifactHeader>
             <AiArtifactContent view="preview">
               <Tile tone="periwinkle" className="p-5 min-h-28">
-                <div className="flex items-center gap-1.5 text-[12px] font-bold">
+                <div className="flex items-center gap-1.5 text-[12px] font-semibold">
                   <Sparkle size={14} weight="duotone" />
                   <span>实时推理吞吐</span>
                 </div>
-                <span className="mt-2 font-glaze-display text-[32px] font-extrabold">118 tok/s</span>
+                <span className="mt-2 font-glaze-display text-[32px] font-bold">118 tok/s</span>
               </Tile>
             </AiArtifactContent>
             <AiArtifactContent view="code">

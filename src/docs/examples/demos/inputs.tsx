@@ -485,7 +485,7 @@ function SliderInteractiveRadiusDemo() {
   return (
     <div className="flex w-full max-w-sm flex-col items-center gap-5">
       <div
-        className="flex h-20 w-full items-center justify-center bg-glaze-sky-50 font-glaze-display text-[15px] font-extrabold text-glaze-sky-900 transition-[border-radius] duration-150"
+        className="flex h-20 w-full items-center justify-center bg-glaze-sky-50 font-glaze-display text-[15px] font-semibold text-glaze-sky-900 transition-[border-radius] duration-150"
         style={{ borderRadius: radius }}
       >
         {radius}px

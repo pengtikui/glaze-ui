@@ -31,7 +31,7 @@ export function PhaseTimelineCard({
   return (
     <Tile size="f" tone={tone} className="justify-start gap-7">
       <div className="flex flex-wrap items-baseline justify-between gap-2">
-        <span className="font-glaze-display text-[22px] font-extrabold">
+        <span className="font-glaze-display text-[22px] font-semibold">
           {title}
         </span>
         {subtitle && (

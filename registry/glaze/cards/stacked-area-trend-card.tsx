@@ -25,7 +25,7 @@ export function StackedAreaTrendCard({
       <div className="flex flex-wrap items-baseline justify-between gap-2">
         <span className="truncate text-[17px] font-bold">{title}</span>
         {totalValue && (
-          <span className="shrink-0 font-glaze-display text-[17px] font-extrabold whitespace-nowrap" style={{ color: theme.ink }}>
+          <span className="shrink-0 font-glaze-display text-[17px] font-semibold whitespace-nowrap" style={{ color: theme.ink }}>
             {totalValue}
           </span>
         )}

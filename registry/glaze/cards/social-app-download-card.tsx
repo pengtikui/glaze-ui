@@ -92,7 +92,7 @@ export function SocialAppDownloadCard({
 
           <div className="min-w-0">
             <div className="flex items-center gap-2">
-              <span className="truncate font-glaze-display text-[22px] leading-tight font-extrabold">
+              <span className="truncate font-glaze-display text-[22px] leading-tight font-semibold">
                 {appName}
               </span>
               <SocialPlatformBadge platform={store} size="xs" />
@@ -117,7 +117,7 @@ export function SocialAppDownloadCard({
         <button
           type="button"
           onClick={handleGet}
-          className={`inline-flex h-9 shrink-0 cursor-pointer items-center gap-1.5 rounded-full px-4 text-[12px] font-extrabold whitespace-nowrap glaze-focus ${PRESS_CLASS}`}
+          className={`inline-flex h-9 shrink-0 cursor-pointer items-center gap-1.5 rounded-full px-4 text-[12px] font-semibold whitespace-nowrap glaze-focus ${PRESS_CLASS}`}
           style={{
             backgroundColor:
               phase === 'done'
@@ -163,7 +163,7 @@ export function SocialAppDownloadCard({
           {devices.map((dev) => (
             <span
               key={dev}
-              className="rounded-full px-2.5 py-0.5 font-glaze-mono text-[12px] font-bold"
+              className="rounded-full px-2.5 py-0.5 font-glaze-mono text-[12px] font-semibold"
               style={{ backgroundColor: chipBg, color: theme.ink }}
             >
               {dev}
