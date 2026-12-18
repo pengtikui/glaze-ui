@@ -16,7 +16,7 @@ export function RevenueBreakdownCard({
   tone?: TileTone
 }) {
   return (
-    <Tile size="l" tone={tone} className="justify-between gap-4">
+    <Tile size="l" tone={tone} className="justify-start gap-5">
       <div className="flex items-start justify-between">
         <div>
           <div className="text-[14px] font-semibold text-glaze-n600">{title}</div>

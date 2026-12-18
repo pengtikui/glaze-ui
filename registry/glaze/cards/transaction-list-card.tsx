@@ -68,7 +68,7 @@ export function TransactionListCard({
         </span>
       </div>
 
-      <ul className="m-0 flex flex-1 list-none flex-col justify-between p-0">
+      <ul className="m-0 flex list-none flex-col p-0">
         {rows.map((tx, i) => {
           const meta = TYPE_META[tx.type]
           const palette = HUE_PALETTES[meta.hue]

@@ -23,7 +23,7 @@ export function ScheduleAgendaCard({
         <span className="truncate font-glaze-display text-[17px] font-semibold">{dateLabel}</span>
         <CalendarBlank size={18} weight="duotone" className="shrink-0" style={{ color: theme.accent }} />
       </div>
-      <div className="flex flex-1 flex-col justify-between gap-2">
+      <div className="flex flex-col gap-2.5">
         {events.map((ev) => (
           <div
             key={`${ev.time}-${ev.title}`}

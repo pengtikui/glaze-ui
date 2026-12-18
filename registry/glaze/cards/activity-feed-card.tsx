@@ -14,7 +14,7 @@ export function ActivityFeedCard({
   return (
     <Tile size="l" tone={tone} className="justify-start gap-4">
       <span className="font-glaze-display text-[22px] font-semibold">{title}</span>
-      <div className="flex flex-1 flex-col justify-between gap-2.5">
+      <div className="flex flex-col gap-2.5">
         {feed.map((f, i) => (
           <div
             key={i}

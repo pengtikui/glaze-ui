@@ -351,7 +351,7 @@ function FlowTile({ flows, unit }: { flows: MarketCapitalFlow[]; unit: string })
         <span className="shrink-0 text-[12px] text-glaze-n600">{unit}</span>
       </div>
 
-      <ul className="m-0 flex flex-1 list-none flex-col justify-between gap-2 p-0">
+      <ul className="m-0 flex flex-1 list-none flex-col gap-3 p-0">
         {flows.map((flow) => {
           const inflow = flow.net >= 0
           const width = `${(Math.abs(flow.net) / peak) * 50}%`

@@ -14,7 +14,7 @@ export function DiskPartitionsCard({
   return (
     <Tile size="t" tone={tone} className="justify-start gap-4">
       <span className="font-glaze-display text-[17px] font-semibold">{title}</span>
-      <div className="flex flex-1 flex-col justify-between gap-3">
+      <div className="flex flex-col gap-3.5">
         {volumes.map((v) => (
           <div key={v.name} className="flex flex-col gap-1">
             <Meter value={v.usedGb} max={v.totalGb}>

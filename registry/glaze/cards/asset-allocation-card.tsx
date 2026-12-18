@@ -104,7 +104,7 @@ export function AssetAllocationCard({
             return (
               <li
                 key={row.name}
-                className="flex flex-1 flex-col justify-center py-0.5"
+                className="flex flex-col justify-center py-0.5"
                 style={{ borderTop: i === 0 ? 'none' : `1px solid ${divider}` }}
               >
                 <div

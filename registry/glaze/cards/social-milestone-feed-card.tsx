@@ -43,7 +43,7 @@ export function SocialMilestoneFeedCard({
       : glass(0.72)
 
   return (
-    <Tile size="t" tone={tone} className="justify-between gap-4">
+    <Tile size="t" tone={tone} className="justify-start gap-4">
       <div className="flex items-center justify-between gap-2">
         <div className="flex min-w-0 items-center gap-2">
           <ItemIcon hue="lemon" size="sm" className="rounded-icon">
@@ -58,7 +58,7 @@ export function SocialMilestoneFeedCard({
         )}
       </div>
 
-      <div className="flex flex-1 flex-col justify-between gap-2.5">
+      <div className="flex flex-col gap-2.5">
         {milestones.slice(0, 5).map((item) => {
           const preset = getSocialPlatform(item.platform)
           const hue = item.hue ?? preset.hue

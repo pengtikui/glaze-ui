@@ -80,7 +80,7 @@ export function MarketMoversCard({
         />
       )}
 
-      <div className="flex flex-1 flex-col justify-between gap-1">
+      <div className="flex flex-col gap-1">
         {current.items.slice(0, maxRows).map((item, idx) => {
           const row = (
             <>

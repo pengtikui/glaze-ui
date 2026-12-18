@@ -24,7 +24,7 @@ export function IncidentLogCard({
           近 24 小时
         </HueTag>
       </div>
-      <div className="flex flex-1 flex-col justify-between gap-2.5">
+      <div className="flex flex-col gap-2.5">
         {incidents.map((inc) => (
           <div
             key={inc.id}

@@ -16,7 +16,7 @@ export function ServerRackCard({
 }) {
   const theme = TILE_THEMES[tone]
   return (
-    <Tile size="l" tone={tone} className="justify-between gap-4">
+    <Tile size="l" tone={tone} className="justify-start gap-4">
       <div className="flex items-center justify-between">
         <div>
           <div className="font-glaze-display text-[22px] font-semibold">{rackName}</div>
@@ -26,7 +26,7 @@ export function ServerRackCard({
         </div>
         <StatusPill status="normal" size="sm">集群在线</StatusPill>
       </div>
-      <div className="flex flex-1 flex-col justify-between gap-2.5">
+      <div className="flex flex-col gap-2.5">
         {blades.map((b) => (
           <div
             key={b.id}

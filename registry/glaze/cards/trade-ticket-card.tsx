@@ -166,7 +166,7 @@ export function TradeTicketCard({
         </div>
       </div>
 
-      <form onSubmit={handleSubmit} className="flex flex-1 flex-col justify-between gap-3">
+      <form onSubmit={handleSubmit} className="flex flex-1 flex-col gap-3">
         <div className="grid grid-cols-1 items-center gap-3 sm:grid-cols-2">
           <SegmentedControl
             dark={theme.dark}
@@ -288,7 +288,7 @@ export function TradeTicketCard({
           variant="primary"
           disabled={!canSubmit}
           className={cn(
-            'w-full text-glaze-on-inverse hover:brightness-110',
+            'mt-auto w-full text-glaze-on-inverse hover:brightness-110',
             theme.dark ? SUBMIT_ACCENT[side].onDark : SUBMIT_ACCENT[side].solid,
           )}
         >

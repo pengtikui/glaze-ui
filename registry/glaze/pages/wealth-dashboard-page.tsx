@@ -166,7 +166,7 @@ export function WealthDashboardPage() {
         <h2 className="m-0 font-glaze-display text-[22px] leading-[28px] font-semibold text-glaze-sky-900">目标与工具</h2>
 
         <Grid>
-          <Tile tone="white" size="w" className="justify-between gap-3">
+          <Tile tone="white" size="w" className="justify-start gap-3">
             <div className="flex items-center justify-between gap-2">
               <span className="inline-flex items-center gap-2 text-[17px] leading-[24px] font-bold">
                 <Target size={18} weight="bold" className="text-glaze-periwinkle-500" />
@@ -201,7 +201,7 @@ export function WealthDashboardPage() {
             updatedAt="14:32 更新"
           />
 
-          <Tile tone="white" size="w" className="justify-between gap-3">
+          <Tile tone="white" size="w" className="justify-start gap-3">
             <div className="flex items-center justify-between gap-2">
               <span className="text-[17px] leading-[24px] font-bold">定投计划</span>
               <HueTag hue="mint" size="sm">

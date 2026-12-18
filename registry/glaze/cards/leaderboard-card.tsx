@@ -18,7 +18,7 @@ export function LeaderboardCard({
         <span className="font-glaze-display text-[17px] font-semibold">{title}</span>
         <Trophy size={18} weight="duotone" className="text-glaze-peach-500" />
       </div>
-      <div className="flex flex-1 flex-col justify-between gap-2.5">
+      <div className="flex flex-col gap-3">
         {entries.map((e, idx) => (
           <div key={e.name} className="flex items-center justify-between gap-2.5">
             <div className="flex min-w-0 items-center gap-2.5">

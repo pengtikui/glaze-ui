@@ -141,7 +141,7 @@ export function WatchlistCard({
         </div>
       ) : (
         <ul
-          className="m-0 flex flex-1 list-none flex-col gap-0.5 p-0"
+          className="m-0 flex list-none flex-col gap-0.5 p-0"
           style={{ '--watch-hover': hoverBg } as React.CSSProperties}
         >
           {items.map((item) => {
@@ -161,7 +161,7 @@ export function WatchlistCard({
             return (
               <li
                 key={item.symbol}
-                className="flex min-h-12 flex-1 items-center gap-0.5 rounded-control pr-1 transition-colors duration-150 ease-[cubic-bezier(0.2,0,0,1)] motion-reduce:transition-none"
+                className="flex min-h-12 items-center gap-0.5 rounded-control pr-1 transition-colors duration-150 ease-[cubic-bezier(0.2,0,0,1)] motion-reduce:transition-none"
                 style={{ backgroundColor: isSelected ? selectedBg : 'transparent' }}
               >
                 <button

@@ -174,7 +174,7 @@ function HoldingsTile({
         <span className="hidden text-right sm:block">仓位</span>
       </div>
 
-      <ul className="m-0 flex flex-1 list-none flex-col justify-between gap-1 p-0">
+      <ul className="m-0 flex list-none flex-col gap-1 p-0">
         {holdings.map((holding) => {
           const rising = holding.pnlPct >= 0
           const ink = rising ? TREND_HUES.up[700] : TREND_HUES.down[700]

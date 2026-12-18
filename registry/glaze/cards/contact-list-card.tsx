@@ -15,7 +15,7 @@ export function ContactListCard({
   return (
     <Tile size="t" tone={tone} className="justify-start gap-4">
       <span className="font-glaze-display text-[17px] font-semibold">{title}</span>
-      <div className="flex flex-1 flex-col justify-between gap-3">
+      <div className="flex flex-col gap-3.5">
         {contacts.map((c) => (
           <div key={c.name} className="flex items-center justify-between gap-2.5">
             <div className="flex min-w-0 items-center gap-2.5">

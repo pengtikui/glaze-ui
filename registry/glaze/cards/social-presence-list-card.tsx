@@ -47,13 +47,13 @@ export function SocialPresenceListCard({
       : glass(0.66)
 
   return (
-    <Tile size="t" tone={tone} className="justify-between gap-4">
+    <Tile size="t" tone={tone} className="justify-start gap-4">
       <div className="flex items-center justify-between gap-2">
         <span className="truncate font-glaze-display text-[17px] font-semibold">{title}</span>
         <StatusPill status={overallStatus} size="sm">{overallLabel}</StatusPill>
       </div>
 
-      <div className="flex flex-1 flex-col justify-between gap-2">
+      <div className="flex flex-col gap-2">
         {accounts.slice(0, 5).map((acc) => {
           const preset = getSocialPlatform(acc.platform)
 
