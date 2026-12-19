@@ -40,4 +40,20 @@ export const BLOCK_LOADERS: Record<string, () => Promise<React.ComponentType>> =
     import('@/components/blocks/market-overview-block').then((m) => m.MarketOverviewBlock),
   'portfolio-overview-block': () =>
     import('@/components/blocks/portfolio-overview-block').then((m) => m.PortfolioOverviewBlock),
+  'ai-agent-ops-block': () =>
+    import('@/components/blocks/ai-agent-ops-block').then((m) => m.AiAgentOpsBlock),
+  'roles-permissions-block': () =>
+    import('@/components/blocks/roles-permissions-block').then((m) => m.RolesPermissionsBlock),
+  'audit-log-block': () =>
+    import('@/components/blocks/audit-log-block').then((m) => m.AuditLogBlock),
+  'billing-usage-block': () =>
+    import('@/components/blocks/billing-usage-block').then((m) => m.BillingUsageBlock),
+  'file-browser-block': () =>
+    import('@/components/blocks/file-browser-block').then((m) => m.FileBrowserBlock),
+  'csv-import-block': () =>
+    import('@/components/blocks/csv-import-block').then((m) => m.CsvImportBlock),
+  'notifications-inbox-block': () =>
+    import('@/components/blocks/notifications-inbox-block').then((m) => m.NotificationsInboxBlock),
+  'devops-release-gate-block': () =>
+    import('@/components/blocks/devops-release-gate-block').then((m) => m.DevOpsReleaseGateBlock),
 }

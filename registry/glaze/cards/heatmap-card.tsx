@@ -1,5 +1,5 @@
+import { HeatmapChart } from '@/components/ui/heatmap-chart'
 import { Tile } from '@/components/ui/tile'
-import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip'
 import { DATAVIZ_PALETTES, type TileTone } from '@/lib/tokens'
 
 export interface HeatmapCardProps {
@@ -39,45 +39,28 @@ export function HeatmapCard({
   const levels = DATAVIZ_PALETTES.heatmapLevels
 
   return (
-    <Tile size="w" tone={tone} className="py-5.5 justify-start gap-3">
+    <Tile size="w" tone={tone} className="justify-start gap-3 py-5.5">
       <div className="flex items-center justify-between gap-2">
         <span className="text-[17px] font-bold">{title}</span>
         <span className="flex items-center gap-1 text-[12px] text-glaze-n600">
           <span>少</span>
           {levels.map((c, i) => (
-            <span
-              key={i}
-              className="w-2.5 h-2.5 rounded-[3px]"
-              style={{ backgroundColor: c }}
-            />
+            <span key={i} className="h-2.5 w-2.5 rounded-[3px]" style={{ backgroundColor: c }} />
           ))}
           <span>多</span>
         </span>
       </div>
-      <div className="flex-1 grid grid-cols-24 grid-rows-7 gap-0.75">
-        {matrix.slice(0, 168).map((lvl, idx) => {
-          const day = DAY_NAMES[Math.floor(idx / 24)]
-          const hour = String(idx % 24).padStart(2, '0')
-          return (
-            <Tooltip key={idx}>
-              <TooltipTrigger
-                render={
-                  <span
-                    className="rounded-[3px] transition-opacity hover:opacity-80"
-                    style={{ backgroundColor: levels[lvl] ?? levels[0] }}
-                  />
-                }
-              />
-              <TooltipContent>{`${day} ${hour}:00 · 活跃度 ${lvl}/4`}</TooltipContent>
-            </Tooltip>
-          )
-        })}
-      </div>
-      <div className="flex justify-between text-[12px] text-glaze-n600">
-        {axisLabels.map((l, i) => (
-          <span key={i}>{l}</span>
-        ))}
-      </div>
+      <HeatmapChart
+        values={matrix}
+        rows={7}
+        columns={24}
+        axisLabels={axisLabels}
+        tone={tone}
+        className="flex-1"
+        cellTooltip={({ row, col, level }) =>
+          `${DAY_NAMES[row]} ${String(col).padStart(2, '0')}:00 · 活跃度 ${level}/4`
+        }
+      />
     </Tile>
   )
 }

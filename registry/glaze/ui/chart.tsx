@@ -170,7 +170,7 @@ export function ChartContainer({
       <div
         data-slot="chart"
         className={cn(
-          'relative aspect-video w-full min-w-0 select-none font-sans tabular-nums',
+          'relative mx-auto aspect-video w-full min-w-0 select-none font-sans tabular-nums',
           '[&_.recharts-surface]:outline-none [&_.recharts-wrapper]:outline-none',
           // Recharts 3 renders tick labels in a sibling `.recharts-cartesian-axis-tick-labels` layer,
           // so target the `*-tick-value` text class directly instead of `.recharts-cartesian-axis-tick text`.

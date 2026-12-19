@@ -1,0 +1,318 @@
+# TreemapChart (矩形树图)
+
+> 面积占比矩形树图，适合成本、存储与板块分布。
+
+## Installation (shadcn CLI)
+
+```bash
+npx shadcn@latest add @glaze/treemap-chart
+```
+
+- **Registry JSON**: `/r/treemap-chart.json`
+- **Import Path**: `@/components/ui/treemap-chart`
+- **Exports**: `TreemapChart`
+- **NPM Dependencies**: `cn`, `recharts`
+- **Registry Dependencies**: `@glaze/chart`, `@glaze/style`, `@glaze/tokens`
+
+## API Reference
+
+### TreemapChart
+
+Extends: `Omit<React.ComponentProps<'div'>, 'children'>`
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `data` | `readonly TreemapNode[]` | — | — |
+| `dataKey?` | `string` | `'size'` | 数值键名，默认 size |
+| `tone?` | `TileTone` | — | — |
+| `showTooltip?` | `boolean` | `true` | — |
+| `valueFormatter?` | `(value: number \| string, name?: string) => React.ReactNode` | — | — |
+| `animate?` | `boolean` | `true` | — |
+
+### Supporting Types
+
+#### `TreemapNode`
+
+| Property | Type | Required |
+| --- | --- | --- |
+| `name` | `string` | Yes |
+| `size` | `number` | No |
+| `hue` | `Hue` | No |
+| `color` | `string` | No |
+| `children` | `TreemapNode[]` | No |
+
+#### `ResolvedNodeStyle`
+
+| Property | Type | Required |
+| --- | --- | --- |
+| `fill` | `string` | Yes |
+| `titleColor` | `string` | Yes |
+| `valueColor` | `string` | Yes |
+| `dotColor` | `string` | Yes |
+
+## Source Code
+
+```tsx
+import * as React from 'react'
+import { Treemap as RechartsTreemap } from 'recharts'
+import { cn } from 'cn'
+import {
+  CHART_ANIMATION_DURATION,
+  CHART_ANIMATION_EASING,
+  ChartContainer,
+  ChartTooltip,
+  useChartTheme,
+  type ChartConfig,
+} from '@/components/ui/chart'
+import { HUE_PALETTES, type Hue, type TileTone } from '@/lib/tokens'
+
+export interface TreemapNode {
+  name: string
+  size?: number
+  hue?: Hue
+  color?: string
+  children?: TreemapNode[]
+  [key: string]: unknown
+}
+
+export interface TreemapChartProps extends Omit<React.ComponentProps<'div'>, 'children'> {
+  data: readonly TreemapNode[]
+  /** 数值键名，默认 size */
+  dataKey?: string
+  tone?: TileTone
+  showTooltip?: boolean
+  valueFormatter?: (value: number | string, name?: string) => React.ReactNode
+  animate?: boolean
+}
+
+const TREEMAP_HUES: readonly Hue[] = [
+  'periwinkle',
+  'sky',
+  'aqua',
+  'mint',
+  'peach',
+  'lilac',
+  'rose',
+  'lemon',
+]
+
+interface ResolvedNodeStyle {
+  fill: string
+  titleColor: string
+  valueColor: string
+  dotColor: string
+}
+
+function resolveNodeStyle(node: TreemapNode | undefined, index: number): ResolvedNodeStyle {
+  if (node?.color) {
+    return {
+      fill: node.color,
+      titleColor: 'var(--glaze-on-accent)',
+      valueColor: 'var(--glaze-on-accent)',
+      dotColor: node.color,
+    }
+  }
+  const hue = node?.hue ?? TREEMAP_HUES[index % TREEMAP_HUES.length]!
+  const palette = HUE_PALETTES[hue]
+  return {
+    fill: palette[100],
+    titleColor: palette[900],
+    valueColor: palette[700],
+    dotColor: palette[500],
+  }
+}
+
+interface CustomCellProps {
+  x?: number
+  y?: number
+  width?: number
+  height?: number
+  index?: number
+  depth?: number
+  name?: string
+  value?: number
+  nodeMap: Map<string, { node: TreemapNode; index: number }>
+  gapColor: string
+  valueFormatter?: (value: number | string, name?: string) => React.ReactNode
+}
+
+function GlazeTreemapCell({
+  x = 0,
+  y = 0,
+  width = 0,
+  height = 0,
+  index = 0,
+  depth = 1,
+  name,
+  value,
+  nodeMap,
+  gapColor,
+  valueFormatter,
+}: CustomCellProps) {
+  if (depth === 0 || width <= 4 || height <= 4) return null
+
+  const entry = name ? nodeMap.get(name) : undefined
+  const style = resolveNodeStyle(entry?.node, entry?.index ?? index)
+  const pad = 2.5
+  const rectW = Math.max(0, width - pad * 2)
+  const rectH = Math.max(0, height - pad * 2)
+  const showLabel = rectW >= 54 && rectH >= 28
+  const showValue = rectW >= 64 && rectH >= 48 && value !== undefined
+  const maxChars = Math.max(3, Math.floor((rectW - 20) / 11))
+  const labelText = String(name ?? '')
+  const clippedLabel = labelText.length > maxChars ? `${labelText.slice(0, maxChars - 1)}…` : labelText
+
+  return (
+    <g>
+      <rect
+        x={x + pad}
+        y={y + pad}
+        width={rectW}
+        height={rectH}
+        rx={14}
+        ry={14}
+        fill={style.fill}
+        stroke={gapColor}
+        strokeWidth={2}
+      />
+      {showLabel && (
+        <text
+          x={x + pad + 11}
+          y={y + pad + 21}
+          fill={style.titleColor}
+          stroke="none"
+          fontSize={13}
+          fontWeight={700}
+          style={{ pointerEvents: 'none' }}
+        >
+          {clippedLabel}
+        </text>
+      )}
+      {showValue && (
+        <text
+          x={x + pad + 11}
+          y={y + pad + 39}
+          fill={style.valueColor}
+          stroke="none"
+          fontSize={12}
+          fontWeight={600}
+          style={{ pointerEvents: 'none', fontVariantNumeric: 'tabular-nums' }}
+        >
+          {String(valueFormatter ? valueFormatter(value, name) : value.toLocaleString())}
+        </text>
+      )}
+    </g>
+  )
+}
+
+function TreemapTooltipBox({
+  active,
+  payload,
+  nodeMap,
+  total,
+  valueFormatter,
+}: {
+  active?: boolean
+  payload?: readonly { payload?: { name?: string; value?: number; size?: number } }[]
+  nodeMap: Map<string, { node: TreemapNode; index: number }>
+  total: number
+  valueFormatter?: (value: number | string, name?: string) => React.ReactNode
+}) {
+  if (!active || !payload?.length) return null
+  const raw = payload[0]?.payload
+  if (!raw?.name) return null
+  const val = raw.value ?? raw.size ?? 0
+  const entry = nodeMap.get(raw.name)
+  const style = resolveNodeStyle(entry?.node, entry?.index ?? 0)
+  const share = total > 0 ? Math.round((val / total) * 100) : 0
+
+  return (
+    <div className="rounded-overlay border border-glaze-n100 bg-glaze-n0 px-3 py-2 text-[12px] text-glaze-n900 shadow-glaze-overlay">
+      <div className="flex items-center gap-2">
+        <span className="h-2.5 w-2.5 shrink-0 rounded-full" style={{ backgroundColor: style.dotColor }} />
+        <span className="font-semibold">{raw.name}</span>
+      </div>
+      <div className="mt-1 flex items-center justify-between gap-4 font-glaze-mono tabular-nums">
+        <span className="font-bold text-glaze-n900">
+          {valueFormatter ? valueFormatter(val, raw.name) : val.toLocaleString()}
+        </span>
+        <span className="text-glaze-n500">{share}%</span>
+      </div>
+    </div>
+  )
+}
+
+export function TreemapChart({
+  data,
+  dataKey = 'size',
+  tone,
+  showTooltip = true,
+  valueFormatter,
+  animate = true,
+  className,
+  ...props
+}: TreemapChartProps) {
+  const theme = useChartTheme(tone)
+
+  const { nodeMap, total, config } = React.useMemo(() => {
+    const map = new Map<string, { node: TreemapNode; index: number }>()
+    const cfg: ChartConfig = {}
+    let sum = 0
+    let counter = 0
+
+    const walk = (items: readonly TreemapNode[]) => {
+      for (const item of items) {
+        const idx = counter++
+        map.set(item.name, { node: item, index: idx })
+        const style = resolveNodeStyle(item, idx)
+        cfg[item.name] = { label: item.name, color: style.dotColor }
+        if (item.children?.length) {
+          walk(item.children)
+        } else {
+          sum += Number(item[dataKey] ?? item.size ?? 0)
+        }
+      }
+    }
+    walk(data)
+    return { nodeMap: map, total: sum, config: cfg }
+  }, [data, dataKey])
+
+  return (
+    <ChartContainer
+      data-slot="treemap-chart"
+      config={config}
+      tone={tone}
+      className={cn('aspect-auto h-64', className)}
+      {...props}
+    >
+      <RechartsTreemap
+        data={data as TreemapNode[]}
+        dataKey={dataKey}
+        stroke={theme.tile.bg}
+        isAnimationActive={animate}
+        animationDuration={CHART_ANIMATION_DURATION}
+        animationEasing={CHART_ANIMATION_EASING}
+        content={
+          <GlazeTreemapCell
+            nodeMap={nodeMap}
+            gapColor={theme.tile.bg}
+            valueFormatter={valueFormatter}
+          />
+        }
+      >
+        {showTooltip && (
+          <ChartTooltip
+            content={
+              <TreemapTooltipBox
+                nodeMap={nodeMap}
+                total={total}
+                valueFormatter={valueFormatter}
+              />
+            }
+          />
+        )}
+      </RechartsTreemap>
+    </ChartContainer>
+  )
+}
+```

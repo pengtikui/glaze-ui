@@ -35,9 +35,9 @@ registry/glaze/
   styles/glaze.css        核心样式：明暗两套 CSS 变量、Tailwind v4 @theme 映射、glaze-* 工具类
   styles/typeset.css      Typeset 富文本排版
   lib/*.ts                tokens / motion / theme / topology / social / social-icons
-  ui/*.tsx                109 个基础组件（每个文件一个 registry:ui 条目）
-  cards/*.tsx             156 张卡片
-  blocks/*.tsx            17 个区块
+  ui/*.tsx                115 个基础组件（每个文件一个 registry:ui 条目）
+  cards/*.tsx             160 张卡片
+  blocks/*.tsx            25 个区块
   pages/*.tsx             19 个页面
   {ui,cards,blocks}/index.ts   仅供文档站使用的 barrel，不会发布
   assets/simple-icons/    Simple Icons 原始 SVG（脚本生成）

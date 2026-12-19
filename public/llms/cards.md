@@ -1,4 +1,4 @@
-# Glaze 156 Specialized Cards Catalog
+# Glaze 160 Specialized Cards Catalog
 
 Cards are specialized Bento components on the same dimension as UI components. Install any card via `npx shadcn@latest add @glaze/<slug>` and import from `@/components/cards/<slug>`.
 
@@ -89,6 +89,10 @@ Cards are specialized Bento components on the same dimension as UI components. I
 | W41 | `SectorHeatmapCard` | `@glaze/sector-heatmap-card` | W | finance | 板块热力 — 涨跌图例条 · 板块热力网格（权重跨 2 列）· 名称 + 涨跌幅 |
 | W42 | `CurrencyConverterCard` | `@glaze/currency-converter-card` | W | finance | 汇率换算 — 金额输入 · 源/目标币种下拉 · 交换按钮 · 换算结果与单位汇率 |
 | W43 | `BankCardCard` | `@glaze/bank-card-card` | W | finance | 银行卡 — 银行名 + 卡组织 · 芯片 · 掩码卡号 + 显隐按钮 · 可用余额 |
+| W44 | `PowerFlowCard` | `@glaze/power-flow-card` | W | ops | 能源流向 — 光伏 / 储能 / 电网 / 负载四节点与动态功率流点 |
+| W45 | `SinceLastVisitCard` | `@glaze/since-last-visit-card` | W | metrics | 上次访问至今 — 增量事件胶囊 · 带上次访问标注线的趋势面积图 |
+| W46 | `ForecastAlertCard` | `@glaze/forecast-alert-card` | W | metrics | 配额预测告警 — 用量摘要 · 预警胶囊 · 虚线预测趋势与配额红线 |
+| W47 | `WebhookRetryCard` | `@glaze/webhook-retry-card` | W | ops | Webhook 重试 — 端点地址 · 退避重试轴 · 失败码与立即重试按钮 |
 | T1 | `BarListCard` | `@glaze/bar-list-card` | T | collaboration | 排行列表 — 总指标 · 进度条排行列表 |
 | T2 | `EventTimelineCard` | `@glaze/event-timeline-card` | T | collaboration | 事件时间线 — 时间戳 · 状态点 · 事件描述 |
 | T3 | `VerticalBarsCard` | `@glaze/vertical-bars-card` | T | charts | 柱状趋势 — 大数字 · 多月竖柱 |

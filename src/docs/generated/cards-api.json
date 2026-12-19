@@ -2954,10 +2954,10 @@
     "domain": "charts",
     "dependencies": [],
     "registryDependencies": [
+      "@glaze/heatmap-chart",
       "@glaze/style",
       "@glaze/tile",
-      "@glaze/tokens",
-      "@glaze/tooltip"
+      "@glaze/tokens"
     ],
     "props": [
       {
@@ -2989,7 +2989,7 @@
         "description": ""
       }
     ],
-    "sourceCode": "import { Tile } from '@/components/ui/tile'\nimport { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip'\nimport { DATAVIZ_PALETTES, type TileTone } from '@/lib/tokens'\n\nexport interface HeatmapCardProps {\n  title: string\n  /** 7 rows × 24 cols array of intensity levels 0..4 */\n  matrix?: number[]\n  axisLabels?: string[]\n  tone?: TileTone\n}\n\nconst DEFAULT_HEAT_MATRIX: number[] = (() => {\n  const out: number[] = []\n  for (let r = 0; r < 7; r++) {\n    for (let h = 0; h < 24; h++) {\n      const base =\n        (h >= 9 && h <= 11) || (h >= 19 && h <= 22)\n          ? 3\n          : h >= 7 && h <= 23\n            ? 1\n            : 0\n      const wk = r >= 5 ? (h >= 10 && h <= 22 ? 1 : -1) : 0\n      const jitter = (r * 7 + h * 3) % 5 === 0 ? 1 : 0\n      out.push(Math.max(0, Math.min(4, base + wk + jitter)))\n    }\n  }\n  return out\n})()\n\nconst DAY_NAMES = ['周一', '周二', '周三', '周四', '周五', '周六', '周日']\n\nexport function HeatmapCard({\n  title,\n  matrix = DEFAULT_HEAT_MATRIX,\n  axisLabels = ['00 时', '06 时', '12 时', '18 时', '23 时'],\n  tone = 'white',\n}: HeatmapCardProps) {\n  const levels = DATAVIZ_PALETTES.heatmapLevels\n\n  return (\n    <Tile size=\"w\" tone={tone} className=\"py-5.5 justify-start gap-3\">\n      <div className=\"flex items-center justify-between gap-2\">\n        <span className=\"text-[17px] font-bold\">{title}</span>\n        <span className=\"flex items-center gap-1 text-[12px] text-glaze-n600\">\n          <span>少</span>\n          {levels.map((c, i) => (\n            <span\n              key={i}\n              className=\"w-2.5 h-2.5 rounded-[3px]\"\n              style={{ backgroundColor: c }}\n            />\n          ))}\n          <span>多</span>\n        </span>\n      </div>\n      <div className=\"flex-1 grid grid-cols-24 grid-rows-7 gap-0.75\">\n        {matrix.slice(0, 168).map((lvl, idx) => {\n          const day = DAY_NAMES[Math.floor(idx / 24)]\n          const hour = String(idx % 24).padStart(2, '0')\n          return (\n            <Tooltip key={idx}>\n              <TooltipTrigger\n                render={\n                  <span\n                    className=\"rounded-[3px] transition-opacity hover:opacity-80\"\n                    style={{ backgroundColor: levels[lvl] ?? levels[0] }}\n                  />\n                }\n              />\n              <TooltipContent>{`${day} ${hour}:00 · 活跃度 ${lvl}/4`}</TooltipContent>\n            </Tooltip>\n          )\n        })}\n      </div>\n      <div className=\"flex justify-between text-[12px] text-glaze-n600\">\n        {axisLabels.map((l, i) => (\n          <span key={i}>{l}</span>\n        ))}\n      </div>\n    </Tile>\n  )\n}\n"
+    "sourceCode": "import { HeatmapChart } from '@/components/ui/heatmap-chart'\nimport { Tile } from '@/components/ui/tile'\nimport { DATAVIZ_PALETTES, type TileTone } from '@/lib/tokens'\n\nexport interface HeatmapCardProps {\n  title: string\n  /** 7 rows × 24 cols array of intensity levels 0..4 */\n  matrix?: number[]\n  axisLabels?: string[]\n  tone?: TileTone\n}\n\nconst DEFAULT_HEAT_MATRIX: number[] = (() => {\n  const out: number[] = []\n  for (let r = 0; r < 7; r++) {\n    for (let h = 0; h < 24; h++) {\n      const base =\n        (h >= 9 && h <= 11) || (h >= 19 && h <= 22)\n          ? 3\n          : h >= 7 && h <= 23\n            ? 1\n            : 0\n      const wk = r >= 5 ? (h >= 10 && h <= 22 ? 1 : -1) : 0\n      const jitter = (r * 7 + h * 3) % 5 === 0 ? 1 : 0\n      out.push(Math.max(0, Math.min(4, base + wk + jitter)))\n    }\n  }\n  return out\n})()\n\nconst DAY_NAMES = ['周一', '周二', '周三', '周四', '周五', '周六', '周日']\n\nexport function HeatmapCard({\n  title,\n  matrix = DEFAULT_HEAT_MATRIX,\n  axisLabels = ['00 时', '06 时', '12 时', '18 时', '23 时'],\n  tone = 'white',\n}: HeatmapCardProps) {\n  const levels = DATAVIZ_PALETTES.heatmapLevels\n\n  return (\n    <Tile size=\"w\" tone={tone} className=\"justify-start gap-3 py-5.5\">\n      <div className=\"flex items-center justify-between gap-2\">\n        <span className=\"text-[17px] font-bold\">{title}</span>\n        <span className=\"flex items-center gap-1 text-[12px] text-glaze-n600\">\n          <span>少</span>\n          {levels.map((c, i) => (\n            <span key={i} className=\"h-2.5 w-2.5 rounded-[3px]\" style={{ backgroundColor: c }} />\n          ))}\n          <span>多</span>\n        </span>\n      </div>\n      <HeatmapChart\n        values={matrix}\n        rows={7}\n        columns={24}\n        axisLabels={axisLabels}\n        tone={tone}\n        className=\"flex-1\"\n        cellTooltip={({ row, col, level }) =>\n          `${DAY_NAMES[row]} ${String(col).padStart(2, '0')}:00 · 活跃度 ${level}/4`\n        }\n      />\n    </Tile>\n  )\n}\n"
   },
   {
     "code": "W7",
@@ -5558,6 +5558,292 @@
     "sourceCode": "import * as React from 'react'\nimport { Eye, EyeSlash } from '@phosphor-icons/react'\nimport { Button } from '@/components/ui/button'\nimport { Tile } from '@/components/ui/tile'\nimport { HUE_PALETTES, TILE_THEMES, type TileTone, alpha, glass } from '@/lib/tokens'\n\nexport interface BankCardCardProps {\n  /** Issuing bank name. */\n  bank: string\n  /** Cardholder name. */\n  holder: string\n  /** Full card number (spaces optional); only the last group shows until revealed. */\n  number: string\n  /** Expiry in `MM/YY`. */\n  expiry: string\n  /** Pre-formatted available balance, without currency sign. */\n  balance: string\n  /** Currency sign or code shown before the balance. */\n  currency?: string\n  /** Card network wordmark text (e.g. `UnionPay`, `VISA`). */\n  network?: string\n  /** Show the full number initially. */\n  defaultRevealed?: boolean\n  /** Fired when the eye toggle shows / hides the full number. */\n  onRevealChange?: (revealed: boolean) => void\n  tone?: TileTone\n}\n\nexport function BankCardCard({\n  bank,\n  holder,\n  number,\n  expiry,\n  balance,\n  currency = '¥',\n  network,\n  defaultRevealed = false,\n  onRevealChange,\n  tone = 'ink',\n}: BankCardCardProps) {\n  const theme = TILE_THEMES[tone]\n  const [revealed, setRevealed] = React.useState(defaultRevealed)\n\n  const groups = number.replace(/\\s+/g, '').match(/.{1,4}/g) ?? []\n  const display = groups\n    .map((g, i) => (revealed || i === groups.length - 1 ? g : '•'.repeat(g.length)))\n    .join(' ')\n\n  const pastel = !theme.dark && theme.id !== 'white'\n  const chipLine = alpha(HUE_PALETTES.peach[900], 32)\n\n  return (\n    <Tile size=\"w\" tone={tone} className=\"gap-3\">\n      <span\n        aria-hidden\n        className=\"pointer-events-none absolute -top-24 -right-14 h-60 w-60 rounded-full\"\n        style={{ backgroundColor: alpha(theme.accent, theme.dark ? 16 : 10) }}\n      />\n      <span\n        aria-hidden\n        className=\"pointer-events-none absolute right-28 -bottom-32 h-52 w-52 rounded-full\"\n        style={{ backgroundColor: alpha(theme.accent, theme.dark ? 10 : 7) }}\n      />\n\n      <div className=\"relative flex items-center justify-between gap-3\">\n        <span className=\"truncate font-glaze-display text-[17px] font-semibold\">{bank}</span>\n        {network && (\n          <span\n            className=\"shrink-0 font-glaze-display text-[14px] font-semibold tracking-[0.04em] whitespace-nowrap italic\"\n            style={{ color: theme.soft }}\n          >\n            {network}\n          </span>\n        )}\n      </div>\n\n      <div className=\"relative flex items-center gap-3\">\n        <span\n          aria-hidden\n          className=\"relative h-7 w-9.5 shrink-0 overflow-hidden rounded-[7px]\"\n          style={{\n            backgroundImage: `linear-gradient(135deg, ${HUE_PALETTES.lemon[300]}, ${HUE_PALETTES.peach[300]})`,\n          }}\n        >\n          <span\n            className=\"absolute inset-x-0 top-1/2 h-px -translate-y-1/2\"\n            style={{ backgroundColor: chipLine }}\n          />\n          <span className=\"absolute inset-y-0 left-1/3 w-px\" style={{ backgroundColor: chipLine }} />\n          <span\n            className=\"absolute inset-y-0 right-1/3 w-px\"\n            style={{ backgroundColor: chipLine }}\n          />\n        </span>\n        <span className=\"min-w-0 flex-1 truncate font-glaze-mono text-[22px] font-bold tracking-[0.08em] tabular-nums\">\n          {display}\n        </span>\n        <Button\n          size=\"icon\"\n          variant={theme.dark ? 'dark-surface' : 'secondary'}\n          className={pastel ? 'h-8 w-8 hover:brightness-95' : 'h-8 w-8'}\n          style={pastel ? { backgroundColor: glass(0.7), color: theme.ink } : undefined}\n          aria-label={revealed ? '隐藏卡号' : '显示完整卡号'}\n          aria-pressed={revealed}\n          onClick={() => {\n            const next = !revealed\n            setRevealed(next)\n            onRevealChange?.(next)\n          }}\n        >\n          {revealed ? <EyeSlash size={16} weight=\"bold\" /> : <Eye size={16} weight=\"bold\" />}\n        </Button>\n      </div>\n\n      <div className=\"relative flex flex-wrap items-end justify-between gap-x-4 gap-y-2\">\n        <div className=\"flex min-w-0 items-end gap-5\">\n          <div className=\"min-w-0\">\n            <div className=\"text-[12px]\" style={{ color: theme.soft }}>\n              持卡人\n            </div>\n            <div className=\"truncate text-[14px] font-bold\">{holder}</div>\n          </div>\n          <div className=\"shrink-0\">\n            <div className=\"text-[12px]\" style={{ color: theme.soft }}>\n              有效期\n            </div>\n            <div className=\"font-glaze-mono text-[14px] font-bold tabular-nums\">{expiry}</div>\n          </div>\n        </div>\n        <div className=\"min-w-0 text-right\">\n          <div className=\"text-[12px]\" style={{ color: theme.soft }}>\n            可用余额\n          </div>\n          <div className=\"flex min-w-0 items-baseline justify-end gap-1\">\n            <span className=\"shrink-0 text-[14px] font-bold\" style={{ color: theme.soft }}>\n              {currency}\n            </span>\n            <span className=\"truncate font-glaze-display text-[32px] leading-8 font-bold tracking-[-0.02em] tabular-nums\">\n              {balance}\n            </span>\n          </div>\n        </div>\n      </div>\n    </Tile>\n  )\n}\n"
   },
   {
+    "code": "W44",
+    "slug": "power-flow-card",
+    "componentName": "PowerFlowCard",
+    "cnName": "能源流向",
+    "slots": "光伏 / 储能 / 电网 / 负载四节点与动态功率流点",
+    "size": "w",
+    "domain": "ops",
+    "dependencies": [
+      "@phosphor-icons/react",
+      "motion"
+    ],
+    "registryDependencies": [
+      "@glaze/style",
+      "@glaze/tile",
+      "@glaze/tokens"
+    ],
+    "props": [
+      {
+        "name": "title",
+        "type": "string",
+        "required": false,
+        "defaultValue": "'能源流向'",
+        "description": ""
+      },
+      {
+        "name": "solarKw",
+        "type": "number",
+        "required": true,
+        "defaultValue": null,
+        "description": "光伏发电功率（kW）"
+      },
+      {
+        "name": "batteryKw",
+        "type": "number",
+        "required": true,
+        "defaultValue": null,
+        "description": "储能功率（kW）：正数充电，负数放电"
+      },
+      {
+        "name": "batteryPct",
+        "type": "number",
+        "required": false,
+        "defaultValue": "78",
+        "description": "储能电量百分比"
+      },
+      {
+        "name": "gridKw",
+        "type": "number",
+        "required": true,
+        "defaultValue": null,
+        "description": "电网功率（kW）：正数取电，负数并网售电"
+      },
+      {
+        "name": "homeKw",
+        "type": "number",
+        "required": true,
+        "defaultValue": null,
+        "description": "家庭负载功率（kW）"
+      },
+      {
+        "name": "tone",
+        "type": "TileTone",
+        "required": false,
+        "defaultValue": "'white'",
+        "description": ""
+      }
+    ],
+    "sourceCode": "import * as React from 'react'\nimport { motion, useReducedMotion } from 'motion/react'\nimport { BatteryCharging, House, Lightning, Sun } from '@phosphor-icons/react'\nimport { Tile } from '@/components/ui/tile'\nimport { alpha, HUE_PALETTES, TILE_THEMES, type Hue, type TileTone } from '@/lib/tokens'\n\nexport interface PowerFlowCardProps {\n  title?: string\n  /** 光伏发电功率（kW） */\n  solarKw: number\n  /** 储能功率（kW）：正数充电，负数放电 */\n  batteryKw: number\n  /** 储能电量百分比 */\n  batteryPct?: number\n  /** 电网功率（kW）：正数取电，负数并网售电 */\n  gridKw: number\n  /** 家庭负载功率（kW） */\n  homeKw: number\n  tone?: TileTone\n}\n\nfunction FlowDot({\n  from,\n  to,\n  kw,\n  hue,\n  reduced,\n}: {\n  from: [number, number]\n  to: [number, number]\n  kw: number\n  hue: Hue\n  reduced: boolean\n}) {\n  if (Math.abs(kw) < 0.05) return null\n  const [x1, y1] = kw > 0 ? from : to\n  const [x2, y2] = kw > 0 ? to : from\n  const duration = Math.max(0.85, Math.min(2.2, 2.6 / Math.max(0.5, Math.abs(kw))))\n  const color = HUE_PALETTES[hue][500]\n\n  return (\n    <g>\n      <line\n        x1={from[0]}\n        y1={from[1]}\n        x2={to[0]}\n        y2={to[1]}\n        stroke={alpha(color, 34)}\n        strokeWidth={2}\n        strokeLinecap=\"round\"\n      />\n      {!reduced && (\n        <motion.circle\n          r={3.5}\n          fill={color}\n          initial={{ cx: x1, cy: y1, opacity: 0.25 }}\n          animate={{ cx: [x1, x2], cy: [y1, y2], opacity: [0.25, 1, 0.25] }}\n          transition={{ duration, repeat: Infinity, ease: 'linear' }}\n        />\n      )}\n    </g>\n  )\n}\n\nexport function PowerFlowCard({\n  title = '能源流向',\n  solarKw,\n  batteryKw,\n  batteryPct = 78,\n  gridKw,\n  homeKw,\n  tone = 'white',\n}: PowerFlowCardProps) {\n  const reduced = Boolean(useReducedMotion())\n  const theme = TILE_THEMES[tone]\n  const gridRef = React.useRef<HTMLDivElement>(null)\n  const [box, setBox] = React.useState({ w: 360, h: 124 })\n\n  React.useEffect(() => {\n    const el = gridRef.current\n    if (!el || typeof ResizeObserver === 'undefined') return\n    const update = () => {\n      const rect = el.getBoundingClientRect()\n      if (rect.width > 0 && rect.height > 0) {\n        setBox({ w: Math.round(rect.width), h: Math.round(rect.height) })\n      }\n    }\n    update()\n    const ro = new ResizeObserver(update)\n    ro.observe(el)\n    return () => ro.disconnect()\n  }, [])\n\n  const colGap = 40\n  const rowGap = 20\n  const cellW = Math.max(1, (box.w - colGap) / 2)\n  const cellH = Math.max(1, (box.h - rowGap) / 2)\n  const topY = cellH / 2\n  const leftX = cellW / 2\n  const rightX = box.w - cellW / 2\n\n  const nodes = [\n    {\n      id: 'solar',\n      label: '光伏',\n      value: `${solarKw.toFixed(1)} kW`,\n      hue: 'peach' as const,\n      icon: <Sun size={16} weight=\"duotone\" />,\n    },\n    {\n      id: 'home',\n      label: '家庭负载',\n      value: `${homeKw.toFixed(1)} kW`,\n      hue: 'periwinkle' as const,\n      icon: <House size={16} weight=\"duotone\" />,\n    },\n    {\n      id: 'battery',\n      label: `储能 ${batteryPct}%`,\n      value: `${batteryKw >= 0 ? '充' : '放'} ${Math.abs(batteryKw).toFixed(1)} kW`,\n      hue: 'mint' as const,\n      icon: <BatteryCharging size={16} weight=\"duotone\" />,\n    },\n    {\n      id: 'grid',\n      label: gridKw >= 0 ? '电网取电' : '余电上网',\n      value: `${Math.abs(gridKw).toFixed(1)} kW`,\n      hue: 'sky' as const,\n      icon: <Lightning size={16} weight=\"duotone\" />,\n    },\n  ]\n\n  return (\n    <Tile size=\"w\" tone={tone} className=\"justify-between gap-3\">\n      <div className=\"flex items-center justify-between gap-2\">\n        <span className=\"font-glaze-display text-[17px] font-semibold\" style={{ color: theme.ink }}>\n          {title}\n        </span>\n        <span className=\"font-glaze-mono text-[12px] font-semibold tabular-nums\" style={{ color: theme.soft }}>\n          自给率 {Math.min(100, Math.round((solarKw / Math.max(homeKw, 0.1)) * 100))}%\n        </span>\n      </div>\n\n      <div ref={gridRef} className=\"relative grid grid-cols-2 gap-x-10 gap-y-5\">\n        <svg\n          aria-hidden=\"true\"\n          viewBox={`0 0 ${box.w} ${box.h}`}\n          className=\"pointer-events-none absolute inset-0 h-full w-full\"\n        >\n          {/* 光伏 → 家庭负载 */}\n          <FlowDot from={[cellW, topY]} to={[box.w - cellW, topY]} kw={solarKw} hue=\"peach\" reduced={reduced} />\n          {/* 光伏 ↔ 储能 */}\n          <FlowDot from={[leftX, cellH]} to={[leftX, box.h - cellH]} kw={batteryKw} hue=\"mint\" reduced={reduced} />\n          {/* 电网 ↔ 家庭负载 */}\n          <FlowDot from={[rightX, box.h - cellH]} to={[rightX, cellH]} kw={gridKw} hue=\"sky\" reduced={reduced} />\n          {/* 储能放电 → 家庭负载 */}\n          <FlowDot\n            from={[cellW, box.h - cellH]}\n            to={[box.w - cellW, cellH]}\n            kw={batteryKw < 0 ? -batteryKw : 0}\n            hue=\"mint\"\n            reduced={reduced}\n          />\n        </svg>\n\n        {nodes.map((node) => {\n          const p = HUE_PALETTES[node.hue]\n          return (\n            <div\n              key={node.id}\n              className=\"relative z-10 flex items-center gap-2.5 rounded-control px-3 py-2\"\n              style={{\n                backgroundColor: theme.dark ? alpha(theme.ink, 10) : p[50],\n              }}\n            >\n              <span\n                className=\"inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-icon\"\n                style={{ backgroundColor: p[100], color: p[700] }}\n              >\n                {node.icon}\n              </span>\n              <div className=\"min-w-0\">\n                <div className=\"truncate text-[11px] font-medium\" style={{ color: theme.soft }}>\n                  {node.label}\n                </div>\n                <div\n                  className=\"truncate font-glaze-mono text-[13px] font-bold tabular-nums\"\n                  style={{ color: theme.ink }}\n                >\n                  {node.value}\n                </div>\n              </div>\n            </div>\n          )\n        })}\n      </div>\n    </Tile>\n  )\n}\n"
+  },
+  {
+    "code": "W45",
+    "slug": "since-last-visit-card",
+    "componentName": "SinceLastVisitCard",
+    "cnName": "上次访问至今",
+    "slots": "增量事件胶囊 · 带上次访问标注线的趋势面积图",
+    "size": "w",
+    "domain": "metrics",
+    "dependencies": [],
+    "registryDependencies": [
+      "@glaze/area-chart",
+      "@glaze/hue-tag",
+      "@glaze/style",
+      "@glaze/tile",
+      "@glaze/tokens"
+    ],
+    "props": [
+      {
+        "name": "title",
+        "type": "string",
+        "required": false,
+        "defaultValue": "'上次访问至今'",
+        "description": ""
+      },
+      {
+        "name": "lastVisitTime",
+        "type": "string",
+        "required": true,
+        "defaultValue": null,
+        "description": "上次访问时间文字，如 \"昨天 18:40\""
+      },
+      {
+        "name": "data",
+        "type": "{ label: string; value: number }[]",
+        "required": true,
+        "defaultValue": null,
+        "description": "趋势序列数据"
+      },
+      {
+        "name": "lastVisitPoint",
+        "type": "string",
+        "required": true,
+        "defaultValue": null,
+        "description": "与 data 中某项 label 对应的上次访问标注点"
+      },
+      {
+        "name": "highlights",
+        "type": "{ label: string; hue?: Hue }[]",
+        "required": false,
+        "defaultValue": "[]",
+        "description": "增量事件摘要标签"
+      },
+      {
+        "name": "hue",
+        "type": "Hue",
+        "required": false,
+        "defaultValue": "'periwinkle'",
+        "description": ""
+      },
+      {
+        "name": "tone",
+        "type": "TileTone",
+        "required": false,
+        "defaultValue": "'white'",
+        "description": ""
+      }
+    ],
+    "sourceCode": "import { AreaChart } from '@/components/ui/area-chart'\nimport { HueTag } from '@/components/ui/hue-tag'\nimport { Tile } from '@/components/ui/tile'\nimport { TILE_THEMES, type Hue, type TileTone } from '@/lib/tokens'\n\nexport interface SinceLastVisitCardProps {\n  title?: string\n  /** 上次访问时间文字，如 \"昨天 18:40\" */\n  lastVisitTime: string\n  /** 趋势序列数据 */\n  data: { label: string; value: number }[]\n  /** 与 data 中某项 label 对应的上次访问标注点 */\n  lastVisitPoint: string\n  /** 增量事件摘要标签 */\n  highlights?: { label: string; hue?: Hue }[]\n  hue?: Hue\n  tone?: TileTone\n}\n\nexport function SinceLastVisitCard({\n  title = '上次访问至今',\n  lastVisitTime,\n  data,\n  lastVisitPoint,\n  highlights = [],\n  hue = 'periwinkle',\n  tone = 'white',\n}: SinceLastVisitCardProps) {\n  const theme = TILE_THEMES[tone]\n\n  return (\n    <Tile size=\"w\" tone={tone} className=\"justify-between gap-2.5\">\n      <div className=\"flex flex-wrap items-center justify-between gap-2\">\n        <div className=\"flex items-baseline gap-2\">\n          <span className=\"font-glaze-display text-[17px] font-semibold\" style={{ color: theme.ink }}>\n            {title}\n          </span>\n          <span className=\"text-[12px]\" style={{ color: theme.soft }}>\n            上次 {lastVisitTime}\n          </span>\n        </div>\n        {highlights.length > 0 && (\n          <div className=\"flex flex-wrap items-center gap-1.5\">\n            {highlights.map((item) => (\n              <HueTag key={item.label} hue={item.hue ?? hue} size=\"xs\">\n                {item.label}\n              </HueTag>\n            ))}\n          </div>\n        )}\n      </div>\n\n      <AreaChart\n        data={data}\n        xKey=\"label\"\n        tone={tone}\n        series={[{ dataKey: 'value', label: '活跃请求', hue }]}\n        annotations={[{ x: lastVisitPoint, label: '上次访问', hue }]}\n        showGrid={false}\n        className=\"h-30\"\n      />\n    </Tile>\n  )\n}\n"
+  },
+  {
+    "code": "W46",
+    "slug": "forecast-alert-card",
+    "componentName": "ForecastAlertCard",
+    "cnName": "配额预测告警",
+    "slots": "用量摘要 · 预警胶囊 · 虚线预测趋势与配额红线",
+    "size": "w",
+    "domain": "metrics",
+    "dependencies": [],
+    "registryDependencies": [
+      "@glaze/line-chart",
+      "@glaze/status-pill",
+      "@glaze/style",
+      "@glaze/tile",
+      "@glaze/tokens"
+    ],
+    "props": [
+      {
+        "name": "title",
+        "type": "string",
+        "required": true,
+        "defaultValue": null,
+        "description": ""
+      },
+      {
+        "name": "usageText",
+        "type": "string",
+        "required": true,
+        "defaultValue": null,
+        "description": "当前用量摘要，如 \"82.4 / 100 GB\""
+      },
+      {
+        "name": "alertLabel",
+        "type": "string",
+        "required": true,
+        "defaultValue": null,
+        "description": "预测告警胶囊文字，如 \"预计 6 天后超限\""
+      },
+      {
+        "name": "status",
+        "type": "Status",
+        "required": false,
+        "defaultValue": "'warning'",
+        "description": ""
+      },
+      {
+        "name": "data",
+        "type": "ForecastAlertPoint[]",
+        "required": true,
+        "defaultValue": null,
+        "description": "趋势与预测序列"
+      },
+      {
+        "name": "limit",
+        "type": "number",
+        "required": true,
+        "defaultValue": null,
+        "description": "额度上限水平线"
+      },
+      {
+        "name": "todayPoint",
+        "type": "string",
+        "required": false,
+        "defaultValue": null,
+        "description": "预测起始点（与 data.label 匹配）"
+      },
+      {
+        "name": "hue",
+        "type": "Hue",
+        "required": false,
+        "defaultValue": "'peach'",
+        "description": ""
+      },
+      {
+        "name": "tone",
+        "type": "TileTone",
+        "required": false,
+        "defaultValue": "'white'",
+        "description": ""
+      }
+    ],
+    "sourceCode": "import { LineChart } from '@/components/ui/line-chart'\nimport { StatusPill } from '@/components/ui/status-pill'\nimport { Tile } from '@/components/ui/tile'\nimport { HUE_PALETTES, TILE_THEMES, type Hue, type Status, type TileTone } from '@/lib/tokens'\n\nexport interface ForecastAlertPoint {\n  label: string\n  actual?: number\n  forecast?: number\n}\n\nexport interface ForecastAlertCardProps {\n  title: string\n  /** 当前用量摘要，如 \"82.4 / 100 GB\" */\n  usageText: string\n  /** 预测告警胶囊文字，如 \"预计 6 天后超限\" */\n  alertLabel: string\n  status?: Status\n  /** 趋势与预测序列 */\n  data: ForecastAlertPoint[]\n  /** 额度上限水平线 */\n  limit: number\n  /** 预测起始点（与 data.label 匹配） */\n  todayPoint?: string\n  hue?: Hue\n  tone?: TileTone\n}\n\nexport function ForecastAlertCard({\n  title,\n  usageText,\n  alertLabel,\n  status = 'warning',\n  data,\n  limit,\n  todayPoint,\n  hue = 'peach',\n  tone = 'white',\n}: ForecastAlertCardProps) {\n  const theme = TILE_THEMES[tone]\n\n  return (\n    <Tile size=\"w\" tone={tone} className=\"justify-between gap-2.5\">\n      <div className=\"flex flex-wrap items-center justify-between gap-2\">\n        <div className=\"flex items-baseline gap-2\">\n          <span className=\"font-glaze-display text-[17px] font-semibold\" style={{ color: theme.ink }}>\n            {title}\n          </span>\n          <span className=\"font-glaze-mono text-[12px] font-semibold tabular-nums\" style={{ color: theme.soft }}>\n            {usageText}\n          </span>\n        </div>\n        <StatusPill status={status} size=\"sm\">\n          {alertLabel}\n        </StatusPill>\n      </div>\n\n      <LineChart\n        data={data}\n        xKey=\"label\"\n        tone={tone}\n        series={[\n          { dataKey: 'actual', label: '实际用量', hue: 'periwinkle' },\n          { dataKey: 'forecast', label: '预测趋势', hue, dashed: true },\n        ]}\n        referenceLine={{ y: limit, label: `配额 ${limit}`, color: HUE_PALETTES.coral[500] }}\n        annotations={todayPoint ? [{ x: todayPoint, label: '今日', hue: 'periwinkle' }] : undefined}\n        showGrid={false}\n        className=\"h-30\"\n      />\n    </Tile>\n  )\n}\n"
+  },
+  {
+    "code": "W47",
+    "slug": "webhook-retry-card",
+    "componentName": "WebhookRetryCard",
+    "cnName": "Webhook 重试",
+    "slots": "端点地址 · 退避重试轴 · 失败码与立即重试按钮",
+    "size": "w",
+    "domain": "ops",
+    "dependencies": [
+      "@phosphor-icons/react"
+    ],
+    "registryDependencies": [
+      "@glaze/button",
+      "@glaze/status-pill",
+      "@glaze/style",
+      "@glaze/tile",
+      "@glaze/tokens"
+    ],
+    "props": [
+      {
+        "name": "title",
+        "type": "string",
+        "required": false,
+        "defaultValue": "'Webhook 重试'",
+        "description": ""
+      },
+      {
+        "name": "endpoint",
+        "type": "string",
+        "required": true,
+        "defaultValue": null,
+        "description": "目标回调地址"
+      },
+      {
+        "name": "errorMessage",
+        "type": "string",
+        "required": true,
+        "defaultValue": null,
+        "description": "最近一次失败原因"
+      },
+      {
+        "name": "attempts",
+        "type": "WebhookAttempt[]",
+        "required": true,
+        "defaultValue": null,
+        "description": ""
+      },
+      {
+        "name": "onRetry",
+        "type": "() => void",
+        "required": false,
+        "defaultValue": null,
+        "description": ""
+      },
+      {
+        "name": "tone",
+        "type": "TileTone",
+        "required": false,
+        "defaultValue": "'white'",
+        "description": ""
+      }
+    ],
+    "sourceCode": "import * as React from 'react'\nimport { ArrowClockwise, Check, Clock, X } from '@phosphor-icons/react'\nimport { Button } from '@/components/ui/button'\nimport { StatusPill } from '@/components/ui/status-pill'\nimport { Tile } from '@/components/ui/tile'\nimport { alpha, HUE_PALETTES, TILE_THEMES, type TileTone } from '@/lib/tokens'\n\nexport interface WebhookAttempt {\n  /** 间隔或序号标签，如 \"1m\"、\"5m\"、\"15m\" */\n  delay: string\n  state: 'failed' | 'pending' | 'retrying' | 'succeeded'\n  code?: string\n}\n\nexport interface WebhookRetryCardProps {\n  title?: string\n  /** 目标回调地址 */\n  endpoint: string\n  /** 最近一次失败原因 */\n  errorMessage: string\n  attempts: WebhookAttempt[]\n  onRetry?: () => void\n  tone?: TileTone\n}\n\nexport function WebhookRetryCard({\n  title = 'Webhook 重试',\n  endpoint,\n  errorMessage,\n  attempts: initialAttempts,\n  onRetry,\n  tone = 'white',\n}: WebhookRetryCardProps) {\n  const theme = TILE_THEMES[tone]\n  const [attempts, setAttempts] = React.useState(initialAttempts)\n  const [retrying, setRetrying] = React.useState(false)\n\n  const handleRetry = () => {\n    onRetry?.()\n    setRetrying(true)\n    window.setTimeout(() => {\n      setRetrying(false)\n      setAttempts((prev) =>\n        prev.map((a, idx) =>\n          idx === prev.length - 1 ? { ...a, state: 'succeeded', code: '200' } : a,\n        ),\n      )\n    }, 600)\n  }\n\n  const allSucceeded = attempts.some((a) => a.state === 'succeeded')\n\n  return (\n    <Tile size=\"w\" tone={tone} className=\"justify-between gap-3\">\n      <div className=\"flex items-start justify-between gap-2\">\n        <div className=\"min-w-0\">\n          <div className=\"flex items-center gap-2\">\n            <span className=\"font-glaze-display text-[17px] font-semibold\" style={{ color: theme.ink }}>\n              {title}\n            </span>\n            <StatusPill status={allSucceeded ? 'normal' : 'error'} size=\"sm\">\n              {allSucceeded ? '已恢复' : '退避重试中'}\n            </StatusPill>\n          </div>\n          <div className=\"mt-0.5 truncate font-glaze-mono text-[12px]\" style={{ color: theme.soft }}>\n            {endpoint}\n          </div>\n        </div>\n        <Button\n          size=\"sm\"\n          variant={theme.dark ? 'dark-surface' : 'secondary'}\n          disabled={retrying}\n          onClick={handleRetry}\n        >\n          <ArrowClockwise size={14} weight=\"bold\" className={retrying ? 'animate-spin' : undefined} />\n          <span>{retrying ? '发送中' : '立即重试'}</span>\n        </Button>\n      </div>\n\n      <div className=\"flex items-start\">\n        {attempts.map((a, idx) => {\n          const isFailed = a.state === 'failed'\n          const isOk = a.state === 'succeeded'\n          const isActive = a.state === 'retrying'\n          const dotBg = isOk\n            ? HUE_PALETTES.mint[500]\n            : isFailed\n              ? HUE_PALETTES.coral[500]\n              : isActive\n                ? HUE_PALETTES.peach[500]\n                : theme.track\n\n          return (\n            <React.Fragment key={`${a.delay}-${idx}`}>\n              {idx > 0 && (\n                <span\n                  aria-hidden=\"true\"\n                  className=\"mx-1 mt-[11px] h-0.5 flex-1 rounded-full\"\n                  style={{\n                    backgroundColor: isFailed || isOk ? alpha(dotBg, 45) : theme.track,\n                  }}\n                />\n              )}\n              <div className=\"flex w-9 shrink-0 flex-col items-center gap-1.5\">\n                <span\n                  className=\"inline-flex h-6 w-6 items-center justify-center rounded-full text-glaze-on-accent\"\n                  style={{ backgroundColor: dotBg }}\n                >\n                  {isOk ? (\n                    <Check size={12} weight=\"bold\" />\n                  ) : isFailed ? (\n                    <X size={12} weight=\"bold\" />\n                  ) : (\n                    <Clock size={12} weight=\"bold\" style={{ color: isActive ? undefined : theme.soft }} />\n                  )}\n                </span>\n                <span className=\"font-glaze-mono text-[11px] leading-none whitespace-nowrap tabular-nums\" style={{ color: theme.soft }}>\n                  {a.delay}\n                </span>\n              </div>\n            </React.Fragment>\n          )\n        })}\n      </div>\n\n      <div\n        className=\"truncate rounded-control px-3 py-1.5 font-glaze-mono text-[12px]\"\n        style={{\n          backgroundColor: theme.dark\n            ? alpha(theme.ink, 10)\n            : allSucceeded\n              ? HUE_PALETTES.mint[50]\n              : HUE_PALETTES.coral[50],\n          color: allSucceeded ? HUE_PALETTES.mint[700] : HUE_PALETTES.coral[700],\n        }}\n      >\n        {allSucceeded ? 'HTTP 200 OK · 回调已确认送达' : errorMessage}\n      </div>\n    </Tile>\n  )\n}\n"
+  },
+  {
     "code": "T1",
     "slug": "bar-list-card",
     "componentName": "BarListCard",
@@ -6102,6 +6388,7 @@
     "domain": "charts",
     "dependencies": [],
     "registryDependencies": [
+      "@glaze/funnel-chart",
       "@glaze/style",
       "@glaze/tile",
       "@glaze/tokens"
@@ -6129,7 +6416,7 @@
         "description": ""
       }
     ],
-    "sourceCode": "import { Tile } from '@/components/ui/tile'\nimport { TILE_THEMES, type TileTone } from '@/lib/tokens'\n\nexport function FunnelCard({\n  title,\n  steps,\n  tone = 'periwinkle',\n}: {\n  title: string\n  steps: { label: string; count: string; pct: number }[]\n  tone?: TileTone\n}) {\n  const theme = TILE_THEMES[tone]\n  return (\n    <Tile size=\"t\" tone={tone} className=\"justify-start gap-4\">\n      <span className=\"font-glaze-display text-[17px] font-semibold\">{title}</span>\n      <div className=\"flex flex-col gap-3\">\n        {steps.map((s) => (\n          <div key={s.label} className=\"flex flex-col gap-1.5\">\n            <div className=\"flex items-center justify-between gap-2 text-[12px]\">\n              <span className=\"truncate font-semibold\" style={{ color: theme.ink }}>\n                {s.label}\n              </span>\n              <span className=\"shrink-0 font-glaze-mono font-bold whitespace-nowrap\" style={{ color: theme.soft }}>\n                {s.count} · {s.pct}%\n              </span>\n            </div>\n            <div\n              className=\"h-6 w-full overflow-hidden rounded-icon\"\n              style={{ backgroundColor: theme.track }}\n            >\n              <div\n                className=\"h-full rounded-icon\"\n                style={{ width: `${s.pct}%`, backgroundColor: theme.accent }}\n              />\n            </div>\n          </div>\n        ))}\n      </div>\n    </Tile>\n  )\n}\n"
+    "sourceCode": "import { FunnelChart } from '@/components/ui/funnel-chart'\nimport { Tile } from '@/components/ui/tile'\nimport type { TileTone } from '@/lib/tokens'\n\nexport interface FunnelCardProps {\n  title: string\n  steps: { label: string; count: string; pct: number }[]\n  tone?: TileTone\n}\n\nexport function FunnelCard({ title, steps, tone = 'periwinkle' }: FunnelCardProps) {\n  return (\n    <Tile size=\"t\" tone={tone} className=\"justify-start gap-4\">\n      <span className=\"font-glaze-display text-[17px] font-semibold\">{title}</span>\n      <FunnelChart\n        tone={tone}\n        steps={steps.map((s) => ({\n          label: s.label,\n          displayValue: s.count,\n          pct: s.pct,\n        }))}\n      />\n    </Tile>\n  )\n}\n"
   },
   {
     "code": "T14",

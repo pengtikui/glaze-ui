@@ -4,9 +4,9 @@
 
 | | 数量 | 说明 |
 | --- | --- | --- |
-| 组件 | 109 | 按钮、表单、浮层、表格、图表、AI 对话、拓扑图 |
-| 卡片 | 156 | 放进 4 列栅格的指标、图表、列表、社交和金融卡片 |
-| 区块 | 17 | 登录、数据表、看板、定价这类拼好的界面片段 |
+| 组件 | 115 | 按钮、表单、浮层、表格、图表、AI 对话、拓扑图 |
+| 卡片 | 160 | 放进 4 列栅格的指标、图表、列表、社交和金融卡片 |
+| 区块 | 25 | 登录、数据表、看板、定价这类拼好的界面片段 |
 | 页面 | 19 | 能直接运行的整页：后台、邮件、日程、交易终端等 |
 | 图标 | 802 | Kubai 双色图标（MIT），配合 `<FeatureIcon />` 使用 |
 
@@ -76,9 +76,9 @@ pnpm run deploy           # 构建并 wrangler deploy 到 Cloudflare Workers
 
 - `/` — 首页
 - `/docs`、`/docs/installation`、`/docs/foundations`、`/docs/ai-agent` — 文档
-- `/docs/components`、`/docs/components/:slug` — 109 个组件
-- `/cards` — 156 张卡片（单独预览 `/view/cards/:slug`）
-- `/blocks` — 17 个区块（单独预览 `/view/blocks/:slug`）
+- `/docs/components`、`/docs/components/:slug` — 115 个组件
+- `/cards` — 160 张卡片（单独预览 `/view/cards/:slug`）
+- `/blocks` — 25 个区块（单独预览 `/view/blocks/:slug`）
 - `/pages` — 19 个页面（单独预览 `/view/pages/:slug`）
 
 ---

@@ -1,0 +1,33 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "devops-release-gate-block",
+  "type": "registry:block",
+  "title": "发布卡点与错误预算 (DevOpsReleaseGateBlock)",
+  "description": "DORA 指标、SLO 错误预算、灰度推进、长按回滚与钩子重试。",
+  "dependencies": [
+    "@phosphor-icons/react"
+  ],
+  "registryDependencies": [
+    "@glaze/bullet-chart",
+    "@glaze/button",
+    "@glaze/hold-button",
+    "@glaze/rolling-number",
+    "@glaze/status-pill",
+    "@glaze/style",
+    "@glaze/tile",
+    "@glaze/toast",
+    "@glaze/webhook-retry-card"
+  ],
+  "categories": [
+    "blocks",
+    "ops"
+  ],
+  "files": [
+    {
+      "path": "registry/glaze/blocks/devops-release-gate-block.tsx",
+      "type": "registry:block",
+      "target": "components/blocks/devops-release-gate-block.tsx",
+      "content": "import * as React from 'react'\nimport { RocketLaunch } from '@phosphor-icons/react'\nimport { WebhookRetryCard } from '@/components/cards/webhook-retry-card'\nimport { BulletChart } from '@/components/ui/bullet-chart'\nimport { Button } from '@/components/ui/button'\nimport { HoldButton } from '@/components/ui/hold-button'\nimport { RollingNumber } from '@/components/ui/rolling-number'\nimport { StatusPill } from '@/components/ui/status-pill'\nimport { Tile } from '@/components/ui/tile'\nimport { useToast } from '@/components/ui/toast'\n\nconst STAGES = [10, 25, 50, 100] as const\n\nexport function DevOpsReleaseGateBlock() {\n  const toast = useToast()\n  const [stageIdx, setStageIdx] = React.useState(1)\n  const [rolledBack, setRolledBack] = React.useState(false)\n  const trafficPct = rolledBack ? 0 : STAGES[stageIdx] ?? 25\n\n  return (\n    <section className=\"flex w-full flex-col gap-4\">\n      <div className=\"grid grid-cols-1 gap-4 sm:grid-cols-3\">\n        <Tile size=\"s\" tone=\"aqua\" className=\"min-h-34 justify-between\">\n          <span className=\"text-[13px] font-semibold\">部署频率</span>\n          <div>\n            <div className=\"font-glaze-display text-[32px] font-bold tabular-nums\">14 / 周</div>\n            <div className=\"mt-1 text-[12px] opacity-75\">变更前置时间 22 分钟</div>\n          </div>\n        </Tile>\n        <Tile size=\"s\" tone=\"mint\" className=\"min-h-34 justify-between\">\n          <span className=\"text-[13px] font-semibold\">SLO 错误预算剩余</span>\n          <div>\n            <RollingNumber value={86.4} suffix=\"%\" className=\"font-glaze-display text-[32px] font-bold\" />\n            <div className=\"mt-1 text-[12px] opacity-75\">30 天可用率 99.96%</div>\n          </div>\n        </Tile>\n        <Tile size=\"s\" tone=\"periwinkle\" className=\"min-h-34 justify-between\">\n          <span className=\"text-[13px] font-semibold\">当前灰度流量</span>\n          <div>\n            <RollingNumber value={trafficPct} suffix=\"%\" className=\"font-glaze-display text-[32px] font-bold\" />\n            <div className=\"mt-1 text-[12px] opacity-75\">\n              {rolledBack ? '已切回 v4.11.4 稳定版' : 'gateway-edge@v4.12.0'}\n            </div>\n          </div>\n        </Tile>\n      </div>\n\n      <div className=\"grid grid-cols-1 gap-4 lg:grid-cols-12\">\n        <Tile size=\"f\" tone=\"white\" className=\"justify-between gap-4 lg:col-span-7\">\n          <div className=\"flex flex-wrap items-center justify-between gap-2\">\n            <div className=\"flex items-center gap-2\">\n              <RocketLaunch size={18} weight=\"duotone\" className=\"text-glaze-periwinkle-700\" />\n              <span className=\"font-glaze-display text-[17px] font-semibold\">发布卡点与错误预算</span>\n            </div>\n            <StatusPill status={rolledBack ? 'warning' : trafficPct === 100 ? 'normal' : 'info'} size=\"sm\">\n              {rolledBack ? '已回滚' : trafficPct === 100 ? '全量生效' : `灰度 ${trafficPct}%`}\n            </StatusPill>\n          </div>\n\n          <BulletChart\n            items={[\n              { label: '5xx 错误率', value: 0.04, target: 0.1, max: 0.3, unit: '%', hue: 'mint' },\n              { label: 'P99 延迟', value: 42, target: 50, max: 100, unit: 'ms', hue: 'sky' },\n              { label: '错误预算消耗', value: 13.6, target: 25, max: 100, unit: '%', hue: 'peach' },\n            ]}\n          />\n\n          <div className=\"flex flex-wrap items-center justify-between gap-2 border-t border-glaze-n50 pt-3\">\n            <HoldButton\n              size=\"sm\"\n              variant=\"danger\"\n              duration={1100}\n              disabled={rolledBack}\n              onConfirm={() => {\n                setRolledBack(true)\n                toast({ title: '已触发生产紧急回滚至 v4.11.4', status: 'warning' })\n              }}\n            >\n              长按回滚\n            </HoldButton>\n            <div className=\"flex items-center gap-2\">\n              {rolledBack ? (\n                <Button\n                  size=\"sm\"\n                  variant=\"primary\"\n                  onClick={() => {\n                    setRolledBack(false)\n                    setStageIdx(0)\n                  }}\n                >\n                  重新灰度\n                </Button>\n              ) : (\n                <Button\n                  size=\"sm\"\n                  variant=\"primary\"\n                  disabled={stageIdx >= STAGES.length - 1}\n                  onClick={() => {\n                    const next = Math.min(STAGES.length - 1, stageIdx + 1)\n                    setStageIdx(next)\n                    toast({ title: `灰度流量已推进至 ${STAGES[next]}%`, status: 'normal' })\n                  }}\n                >\n                  {stageIdx >= STAGES.length - 1 ? '已全量' : `推进至 ${STAGES[stageIdx + 1]}%`}\n                </Button>\n              )}\n            </div>\n          </div>\n        </Tile>\n\n        <div className=\"lg:col-span-5\">\n          <WebhookRetryCard\n            title=\"发布钩子投递\"\n            endpoint=\"POST https://ops.acme.dev/hooks/release\"\n            errorMessage=\"HTTP 502 Bad Gateway · 正在等待 15m 重试\"\n            attempts={[\n              { delay: '即时', state: 'failed', code: '502' },\n              { delay: '1m', state: 'failed', code: '502' },\n              { delay: '5m', state: 'failed', code: '502' },\n              { delay: '15m', state: 'retrying' },\n              { delay: '1h', state: 'pending' },\n            ]}\n          />\n        </div>\n      </div>\n    </section>\n  )\n}\n"
+    }
+  ]
+}

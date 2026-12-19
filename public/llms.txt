@@ -1,6 +1,6 @@
 # Glaze（釉） Design System
 
-> 基于 Base UI 1.9、Tailwind CSS v4 与 Recharts v3 的 React 组件库，用 shadcn CLI 安装. 109 single-file UI components, 156 specialized Bento cards, 17 reusable business blocks, and 19 full application pages published as a shadcn Registry.
+> 基于 Base UI 1.9、Tailwind CSS v4 与 Recharts v3 的 React 组件库，用 shadcn CLI 安装. 115 single-file UI components, 160 specialized Bento cards, 25 reusable business blocks, and 19 full application pages published as a shadcn Registry.
 
 ## Quick CLI Reference
 
@@ -15,8 +15,8 @@
 
 - [Getting Started & Registry Setup](/llms/getting-started.md): Configure `components.json`, install `@glaze/style`, and wrap providers.
 - [Design Foundations & Strict Rules](/llms/foundations.md): Canvas, shadowless cards, capsule radii, 9 pastel hues, class-driven dark mode, 4-col dense grid, Base UI v1.9 conventions, Typeset for rendered Markdown / AI output, CSS-first motion rules.
-- [156 Specialized Cards Catalog](/llms/cards.md): Complete index of S/W/T/L/F Bento cards (`/cards`).
-- [17 Reusable Business Blocks](/llms/blocks.md): Composite multi-component business modules (`/blocks`).
+- [160 Specialized Cards Catalog](/llms/cards.md): Complete index of S/W/T/L/F Bento cards (`/cards`).
+- [25 Reusable Business Blocks](/llms/blocks.md): Composite multi-component business modules (`/blocks`).
 - [19 Full Application Pages](/llms/pages.md): End-to-end pages and their standalone preview routes (`/pages`).
 
 ## Components — Primitives & Layout (布局与基础)
@@ -122,6 +122,12 @@
 - [ScatterChart (散点图)](/llms/components/scatter-chart.md): 散点图和气泡图。
 - [ComposedChart (组合图)](/llms/components/composed-chart.md): 柱、线、面积混合的图表，支持双 Y 轴。
 - [SparkChart (迷你图)](/llms/components/spark-chart.md): 放在卡片里的迷你趋势图，没有坐标轴。
+- [HeatmapChart (热力图)](/llms/components/heatmap-chart.md): 二维网格密度与活跃度热力图，带单元格提示。
+- [FunnelChart (漏斗图)](/llms/components/funnel-chart.md): 阶段转化漏斗图，可展示相邻步骤转化率。
+- [TreemapChart (矩形树图)](/llms/components/treemap-chart.md): 面积占比矩形树图，适合成本、存储与板块分布。
+- [SankeyChart (桑基图)](/llms/components/sankey-chart.md): 节点与流向宽度的桑基图，展示流量或资金流转。
+- [WaterfallChart (瀑布图)](/llms/components/waterfall-chart.md): 增减桥接与累计汇总的瀑布图，按涨跌色系着色。
+- [BulletChart (子弹图)](/llms/components/bullet-chart.md): 带三档区间与目标刻度线的子弹图，适合 SLO 与配额。
 
 ## Components — AI Elements (AI 对话)
 

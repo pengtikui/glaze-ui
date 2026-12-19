@@ -66,13 +66,13 @@ export function Providers({ children }: { children: React.ReactNode }) {
 ## 3. Install Components, Cards, Blocks, or Full Pages
 
 ```bash
-# Install UI primitives & charts (109 available)
+# Install UI primitives & charts (115 available)
 npx shadcn@latest add @glaze/button @glaze/dialog @glaze/calendar @glaze/data-table
 
-# Install Bento business cards (156 available)
+# Install Bento business cards (160 available)
 npx shadcn@latest add @glaze/status-card @glaze/area-trend-card @glaze/data-table-card
 
-# Install reusable composite Blocks (17 available)
+# Install reusable composite Blocks (25 available)
 npx shadcn@latest add @glaze/auth-login-block @glaze/data-management-block @glaze/calendar-booking-block
 
 # Install a complete application Page (19 available)
@@ -93,9 +93,9 @@ npx shadcn@latest add @glaze/page-mail-desk
   - `rounded-full`: ALL single-line controls (`Button`, `Input`, `Select`, `Combobox`, `Autocomplete`, `NumberField`, `Switch`, `Toggle`, `Tabs`, `SegmentedControl`, `Menubar`, `Toolbar`) at standard `44px` height (`h-11`), soft background `bg-glaze-n25`, borderless by default.
 
 ## Four-Layer Architecture
-1. **UI Components** (`@/components/ui/*`): 109 atomic Base UI, primitive, chart, AI, and topology components.
-2. **Cards** (`@/components/cards/*`, URL `/cards`): 156 specialized Bento tile components across S/W/T/L/F sizes.
-3. **Blocks** (`@/components/blocks/*`, URL `/blocks`): 17 reusable multi-component business modules (Auth, KPI Overview, CRUD Data Management, Pricing, Calendar Booking, AI Workbench, etc.).
+1. **UI Components** (`@/components/ui/*`): 115 atomic Base UI, primitive, chart, AI, and topology components.
+2. **Cards** (`@/components/cards/*`, URL `/cards`): 160 specialized Bento tile components across S/W/T/L/F sizes.
+3. **Blocks** (`@/components/blocks/*`, URL `/blocks`): 25 reusable multi-component business modules (Auth, KPI Overview, CRUD Data Management, Pricing, Calendar Booking, AI Workbench, etc.).
 4. **Pages** (`@/components/pages/*`, URL `/pages`): 19 full end-to-end application pages previewable standalone at `/view/pages/<slug>`.
 
 ## Typography
@@ -189,7 +189,7 @@ Each page can be viewed standalone at `/view/pages/<slug>` (outside the docs fra
 
 ---
 
-# Glaze 17 Reusable Business Blocks
+# Glaze 25 Reusable Business Blocks
 
 Blocks are multi-component composite business sections built on top of Glaze UI primitives and Cards (inspired by shadcn Blocks). View standalone at `/view/blocks/<slug>` or install via `npx shadcn@latest add @glaze/<slug>`.
 
@@ -212,10 +212,18 @@ Blocks are multi-component composite business sections built on top of Glaze UI 
 | 股票交易 | `StockTradingBlock` | finance | `npx shadcn@latest add @glaze/stock-trading-block` | 自选股、K 线、盘口和下单联动的交易界面。 |
 | 市场行情 | `MarketOverviewBlock` | finance | `npx shadcn@latest add @glaze/market-overview-block` | 指数、板块热力、涨跌榜和资金流向，可切换市场。 |
 | 投资组合 | `PortfolioOverviewBlock` | finance | `npx shadcn@latest add @glaze/portfolio-overview-block` | 多账户的资产走势、配置、持仓和流水。 |
+| 代理运营台 | `AiAgentOpsBlock` | ai | `npx shadcn@latest add @glaze/ai-agent-ops-block` | 运行中代理、审批队列、执行瀑布流与缓存命中指标。 |
+| 角色权限矩阵 | `RolesPermissionsBlock` | settings | `npx shadcn@latest add @glaze/roles-permissions-block` | 多角色切换、分组权限开关与容器底部悬浮保存条。 |
+| 审计日志 | `AuditLogBlock` | settings | `npx shadcn@latest add @glaze/audit-log-block` | 可搜索筛选的安全审计表格，点击行展开载荷抽屉。 |
+| 订阅与用量账单 | `BillingUsageBlock` | commerce | `npx shadcn@latest add @glaze/billing-usage-block` | 当前套餐、配额预测告警、资源子弹图与历史发票。 |
+| 文件管理 | `FileBrowserBlock` | workspace | `npx shadcn@latest add @glaze/file-browser-block` | 目录树、面包屑、网格列表切换、拖拽上传与批量操作。 |
+| CSV 批量导入 | `CsvImportBlock` | dashboard | `npx shadcn@latest add @glaze/csv-import-block` | 上传、字段映射与异常行校验三步导入向导。 |
+| 通知中心 | `NotificationsInboxBlock` | workspace | `npx shadcn@latest add @glaze/notifications-inbox-block` | 全部、提及与未读筛选，含行内审批与免打扰开关。 |
+| 发布卡点与错误预算 | `DevOpsReleaseGateBlock` | ops | `npx shadcn@latest add @glaze/devops-release-gate-block` | DORA 指标、SLO 错误预算、灰度推进、长按回滚与钩子重试。 |
 
 ---
 
-# Glaze 156 Specialized Cards Catalog
+# Glaze 160 Specialized Cards Catalog
 
 Cards are specialized Bento components on the same dimension as UI components. Install any card via `npx shadcn@latest add @glaze/<slug>` and import from `@/components/cards/<slug>`.
 
@@ -306,6 +314,10 @@ Cards are specialized Bento components on the same dimension as UI components. I
 | W41 | `SectorHeatmapCard` | `@glaze/sector-heatmap-card` | W | finance | 板块热力 — 涨跌图例条 · 板块热力网格（权重跨 2 列）· 名称 + 涨跌幅 |
 | W42 | `CurrencyConverterCard` | `@glaze/currency-converter-card` | W | finance | 汇率换算 — 金额输入 · 源/目标币种下拉 · 交换按钮 · 换算结果与单位汇率 |
 | W43 | `BankCardCard` | `@glaze/bank-card-card` | W | finance | 银行卡 — 银行名 + 卡组织 · 芯片 · 掩码卡号 + 显隐按钮 · 可用余额 |
+| W44 | `PowerFlowCard` | `@glaze/power-flow-card` | W | ops | 能源流向 — 光伏 / 储能 / 电网 / 负载四节点与动态功率流点 |
+| W45 | `SinceLastVisitCard` | `@glaze/since-last-visit-card` | W | metrics | 上次访问至今 — 增量事件胶囊 · 带上次访问标注线的趋势面积图 |
+| W46 | `ForecastAlertCard` | `@glaze/forecast-alert-card` | W | metrics | 配额预测告警 — 用量摘要 · 预警胶囊 · 虚线预测趋势与配额红线 |
+| W47 | `WebhookRetryCard` | `@glaze/webhook-retry-card` | W | ops | Webhook 重试 — 端点地址 · 退避重试轴 · 失败码与立即重试按钮 |
 | T1 | `BarListCard` | `@glaze/bar-list-card` | T | collaboration | 排行列表 — 总指标 · 进度条排行列表 |
 | T2 | `EventTimelineCard` | `@glaze/event-timeline-card` | T | collaboration | 事件时间线 — 时间戳 · 状态点 · 事件描述 |
 | T3 | `VerticalBarsCard` | `@glaze/vertical-bars-card` | T | charts | 柱状趋势 — 大数字 · 多月竖柱 |
@@ -380,7 +392,7 @@ Cards are specialized Bento components on the same dimension as UI components. I
 
 ---
 
-# UI Components API Reference (109 Components)
+# UI Components API Reference (115 Components)
 
 ## Grid (栅格) — `@glaze/grid`
 
@@ -1752,6 +1764,7 @@ Cards are specialized Bento components on the same dimension as UI components. I
 - `interactiveLegend: boolean` = true — 点图例显示 / 隐藏序列
 - `showDots: boolean` = false
 - `referenceLine: { y: number; label?: string; color?: string }`
+- `annotations: { x: string | number; label?: string; hue?: Hue; color?: string }[]` — 竖向事件标注线（如版本发布、上次访问、预测起点）
 - `xAxisTicks: (string | number)[]`
 - `xTickFormatter: (value: unknown) => string`
 - `yTickFormatter: (value: unknown) => string`
@@ -1786,6 +1799,7 @@ Cards are specialized Bento components on the same dimension as UI components. I
 - `showDots: boolean` = false
 - `connectNulls: boolean` = true
 - `referenceLine: { y: number; label?: string; color?: string }`
+- `annotations: { x: string | number; label?: string; hue?: Hue; color?: string }[]` — 竖向事件标注线（如版本发布、上次访问、预测起点）
 - `xAxisTicks: (string | number)[]`
 - `xTickFormatter: (value: unknown) => string`
 - `yTickFormatter: (value: unknown) => string`
@@ -2003,6 +2017,106 @@ Cards are specialized Bento components on the same dimension as UI components. I
 - `valueFormatter: (value: number | string) => React.ReactNode`
 - `tone: TileTone`
 - `animate: boolean` = true
+
+## HeatmapChart (热力图) — `@glaze/heatmap-chart`
+
+二维网格密度与活跃度热力图，带单元格提示。
+- Install: `npx shadcn@latest add @glaze/heatmap-chart`
+- Import: `import { HeatmapChart } from '@/components/ui/heatmap-chart'`
+- Registry Deps: @glaze/chart, @glaze/style, @glaze/tokens, @glaze/tooltip
+
+**HeatmapChart Props:**
+- `values: readonly number[]` (required) — 扁平化的强度数组（长度 = rows * cols），取值 0..4 或任意正数
+- `rows: number` = 7 — 行数
+- `columns: number` = 24 — 列数
+- `rowLabels: readonly string[]` — 行标签（展示在左侧，如周一..周日）
+- `axisLabels: readonly string[]` — 列刻度标签（展示在底部，如 00 时..23 时）
+- `hue: Hue` — 单色色系；不传时使用 DATAVIZ_PALETTES.heatmapLevels
+- `tone: TileTone` — 配色跟随的卡片主题
+- `showLegend: boolean` = false — 显示右上角少/多图例
+- `cellTooltip: (cell: { row: number; col: number; value: number; level: number }) => React.ReactNode` — 自定义单元格悬停提示
+
+**Data Attributes:** `data-level` (单元格强度档位（0..4）)
+
+## FunnelChart (漏斗图) — `@glaze/funnel-chart`
+
+阶段转化漏斗图，可展示相邻步骤转化率。
+- Install: `npx shadcn@latest add @glaze/funnel-chart`
+- Import: `import { FunnelChart } from '@/components/ui/funnel-chart'`
+- Registry Deps: @glaze/chart, @glaze/style, @glaze/tokens
+
+**FunnelChart Props:**
+- `steps: readonly FunnelStep[]` (required)
+- `hue: Hue` — 默认单色色系；不传时按卡片主色或分类调色板
+- `variant: 'bars' | 'centered'` = 'bars' — 条形布局：bars 左对齐进度条，centered 居中漏斗
+- `showConversion: boolean` = false — 在步骤之间展示相邻转化率
+- `tone: TileTone`
+
+**Data Attributes:** `data-variant` (布局形态（bars | centered）)
+
+## TreemapChart (矩形树图) — `@glaze/treemap-chart`
+
+面积占比矩形树图，适合成本、存储与板块分布。
+- Install: `npx shadcn@latest add @glaze/treemap-chart`
+- Import: `import { TreemapChart } from '@/components/ui/treemap-chart'`
+- Registry Deps: @glaze/chart, @glaze/style, @glaze/tokens
+
+**TreemapChart Props:**
+- `data: readonly TreemapNode[]` (required)
+- `dataKey: string` = 'size' — 数值键名，默认 size
+- `tone: TileTone`
+- `showTooltip: boolean` = true
+- `valueFormatter: (value: number | string, name?: string) => React.ReactNode`
+- `animate: boolean` = true
+
+## SankeyChart (桑基图) — `@glaze/sankey-chart`
+
+节点与流向宽度的桑基图，展示流量或资金流转。
+- Install: `npx shadcn@latest add @glaze/sankey-chart`
+- Import: `import { SankeyChart } from '@/components/ui/sankey-chart'`
+- Registry Deps: @glaze/chart, @glaze/style, @glaze/tokens
+
+**SankeyChart Props:**
+- `nodes: readonly SankeyNodeData[]` (required)
+- `links: readonly SankeyLinkData[]` (required)
+- `tone: TileTone`
+- `nodeWidth: number` = 12
+- `nodePadding: number` = 20
+- `showTooltip: boolean` = true
+- `valueFormatter: (value: number | string, name?: string) => React.ReactNode`
+
+## WaterfallChart (瀑布图) — `@glaze/waterfall-chart`
+
+增减桥接与累计汇总的瀑布图，按涨跌色系着色。
+- Install: `npx shadcn@latest add @glaze/waterfall-chart`
+- Import: `import { WaterfallChart } from '@/components/ui/waterfall-chart'`
+- Registry Deps: @glaze/chart, @glaze/style, @glaze/tokens
+
+**WaterfallChart Props:**
+- `data: readonly WaterfallItem[]` (required)
+- `totalHue: Hue` = 'periwinkle' — 汇总柱色系，默认 periwinkle
+- `tone: TileTone`
+- `showGrid: boolean` = true
+- `showXAxis: boolean` = true
+- `showYAxis: boolean` = false
+- `showLegend: boolean` = true
+- `showLabels: boolean` = true
+- `showTooltip: boolean` = true
+- `yTickFormatter: (value: unknown) => string`
+- `valueFormatter: (value: number, kind?: 'up' | 'down' | 'total') => string`
+- `animate: boolean` = true
+
+## BulletChart (子弹图) — `@glaze/bullet-chart`
+
+带三档区间与目标刻度线的子弹图，适合 SLO 与配额。
+- Install: `npx shadcn@latest add @glaze/bullet-chart`
+- Import: `import { BulletChart } from '@/components/ui/bullet-chart'`
+- Registry Deps: @glaze/chart, @glaze/style, @glaze/tokens
+
+**BulletChart Props:**
+- `items: readonly BulletItem[]` (required)
+- `hue: Hue` = 'periwinkle'
+- `tone: TileTone`
 
 ## AiConversation (AI 对话) — `@glaze/ai-conversation`
 

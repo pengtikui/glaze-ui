@@ -2502,6 +2502,148 @@
       ]
     },
     {
+      "name": "heatmap-chart",
+      "type": "registry:ui",
+      "title": "HeatmapChart (热力图)",
+      "description": "二维网格密度与活跃度热力图，带单元格提示。",
+      "dependencies": [
+        "cn"
+      ],
+      "registryDependencies": [
+        "@glaze/chart",
+        "@glaze/style",
+        "@glaze/tokens",
+        "@glaze/tooltip"
+      ],
+      "categories": [
+        "charts"
+      ],
+      "files": [
+        {
+          "path": "registry/glaze/ui/heatmap-chart.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "funnel-chart",
+      "type": "registry:ui",
+      "title": "FunnelChart (漏斗图)",
+      "description": "阶段转化漏斗图，可展示相邻步骤转化率。",
+      "dependencies": [
+        "cn"
+      ],
+      "registryDependencies": [
+        "@glaze/chart",
+        "@glaze/style",
+        "@glaze/tokens"
+      ],
+      "categories": [
+        "charts"
+      ],
+      "files": [
+        {
+          "path": "registry/glaze/ui/funnel-chart.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "treemap-chart",
+      "type": "registry:ui",
+      "title": "TreemapChart (矩形树图)",
+      "description": "面积占比矩形树图，适合成本、存储与板块分布。",
+      "dependencies": [
+        "cn",
+        "recharts"
+      ],
+      "registryDependencies": [
+        "@glaze/chart",
+        "@glaze/style",
+        "@glaze/tokens"
+      ],
+      "categories": [
+        "charts"
+      ],
+      "files": [
+        {
+          "path": "registry/glaze/ui/treemap-chart.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "sankey-chart",
+      "type": "registry:ui",
+      "title": "SankeyChart (桑基图)",
+      "description": "节点与流向宽度的桑基图，展示流量或资金流转。",
+      "dependencies": [
+        "cn",
+        "recharts"
+      ],
+      "registryDependencies": [
+        "@glaze/chart",
+        "@glaze/style",
+        "@glaze/tokens"
+      ],
+      "categories": [
+        "charts"
+      ],
+      "files": [
+        {
+          "path": "registry/glaze/ui/sankey-chart.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "waterfall-chart",
+      "type": "registry:ui",
+      "title": "WaterfallChart (瀑布图)",
+      "description": "增减桥接与累计汇总的瀑布图，按涨跌色系着色。",
+      "dependencies": [
+        "cn",
+        "recharts"
+      ],
+      "registryDependencies": [
+        "@glaze/chart",
+        "@glaze/style",
+        "@glaze/tokens"
+      ],
+      "categories": [
+        "charts"
+      ],
+      "files": [
+        {
+          "path": "registry/glaze/ui/waterfall-chart.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "bullet-chart",
+      "type": "registry:ui",
+      "title": "BulletChart (子弹图)",
+      "description": "带三档区间与目标刻度线的子弹图，适合 SLO 与配额。",
+      "dependencies": [
+        "cn"
+      ],
+      "registryDependencies": [
+        "@glaze/chart",
+        "@glaze/style",
+        "@glaze/tokens"
+      ],
+      "categories": [
+        "charts"
+      ],
+      "files": [
+        {
+          "path": "registry/glaze/ui/bullet-chart.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "ai-conversation",
       "type": "registry:ui",
       "title": "AiConversation (AI 对话)",
@@ -4284,10 +4426,10 @@
       "title": "W6 热力图 (HeatmapCard)",
       "description": "热力图（W6 · 尺寸 W）— 7×24 活跃色阶方块矩阵",
       "registryDependencies": [
+        "@glaze/heatmap-chart",
         "@glaze/style",
         "@glaze/tile",
-        "@glaze/tokens",
-        "@glaze/tooltip"
+        "@glaze/tokens"
       ],
       "categories": [
         "cards",
@@ -5282,6 +5424,111 @@
       ]
     },
     {
+      "name": "power-flow-card",
+      "type": "registry:component",
+      "title": "W44 能源流向 (PowerFlowCard)",
+      "description": "能源流向（W44 · 尺寸 W）— 光伏 / 储能 / 电网 / 负载四节点与动态功率流点",
+      "dependencies": [
+        "@phosphor-icons/react",
+        "motion"
+      ],
+      "registryDependencies": [
+        "@glaze/style",
+        "@glaze/tile",
+        "@glaze/tokens"
+      ],
+      "categories": [
+        "cards",
+        "ops",
+        "size-w"
+      ],
+      "files": [
+        {
+          "path": "registry/glaze/cards/power-flow-card.tsx",
+          "type": "registry:component",
+          "target": "components/cards/power-flow-card.tsx"
+        }
+      ]
+    },
+    {
+      "name": "since-last-visit-card",
+      "type": "registry:component",
+      "title": "W45 上次访问至今 (SinceLastVisitCard)",
+      "description": "上次访问至今（W45 · 尺寸 W）— 增量事件胶囊 · 带上次访问标注线的趋势面积图",
+      "registryDependencies": [
+        "@glaze/area-chart",
+        "@glaze/hue-tag",
+        "@glaze/style",
+        "@glaze/tile",
+        "@glaze/tokens"
+      ],
+      "categories": [
+        "cards",
+        "metrics",
+        "size-w"
+      ],
+      "files": [
+        {
+          "path": "registry/glaze/cards/since-last-visit-card.tsx",
+          "type": "registry:component",
+          "target": "components/cards/since-last-visit-card.tsx"
+        }
+      ]
+    },
+    {
+      "name": "forecast-alert-card",
+      "type": "registry:component",
+      "title": "W46 配额预测告警 (ForecastAlertCard)",
+      "description": "配额预测告警（W46 · 尺寸 W）— 用量摘要 · 预警胶囊 · 虚线预测趋势与配额红线",
+      "registryDependencies": [
+        "@glaze/line-chart",
+        "@glaze/status-pill",
+        "@glaze/style",
+        "@glaze/tile",
+        "@glaze/tokens"
+      ],
+      "categories": [
+        "cards",
+        "metrics",
+        "size-w"
+      ],
+      "files": [
+        {
+          "path": "registry/glaze/cards/forecast-alert-card.tsx",
+          "type": "registry:component",
+          "target": "components/cards/forecast-alert-card.tsx"
+        }
+      ]
+    },
+    {
+      "name": "webhook-retry-card",
+      "type": "registry:component",
+      "title": "W47 Webhook 重试 (WebhookRetryCard)",
+      "description": "Webhook 重试（W47 · 尺寸 W）— 端点地址 · 退避重试轴 · 失败码与立即重试按钮",
+      "dependencies": [
+        "@phosphor-icons/react"
+      ],
+      "registryDependencies": [
+        "@glaze/button",
+        "@glaze/status-pill",
+        "@glaze/style",
+        "@glaze/tile",
+        "@glaze/tokens"
+      ],
+      "categories": [
+        "cards",
+        "ops",
+        "size-w"
+      ],
+      "files": [
+        {
+          "path": "registry/glaze/cards/webhook-retry-card.tsx",
+          "type": "registry:component",
+          "target": "components/cards/webhook-retry-card.tsx"
+        }
+      ]
+    },
+    {
       "name": "bar-list-card",
       "type": "registry:component",
       "title": "T1 排行列表 (BarListCard)",
@@ -5584,6 +5831,7 @@
       "title": "T13 转化漏斗 (FunnelCard)",
       "description": "转化漏斗（T13 · 尺寸 T）— 4 阶段递减宽条 · 转化率",
       "registryDependencies": [
+        "@glaze/funnel-chart",
         "@glaze/style",
         "@glaze/tile",
         "@glaze/tokens"
@@ -7701,6 +7949,256 @@
           "path": "registry/glaze/blocks/portfolio-overview-block.tsx",
           "type": "registry:block",
           "target": "components/blocks/portfolio-overview-block.tsx"
+        }
+      ]
+    },
+    {
+      "name": "ai-agent-ops-block",
+      "type": "registry:block",
+      "title": "代理运营台 (AiAgentOpsBlock)",
+      "description": "运行中代理、审批队列、执行瀑布流与缓存命中指标。",
+      "dependencies": [
+        "@phosphor-icons/react"
+      ],
+      "registryDependencies": [
+        "@glaze/ai-confirmation",
+        "@glaze/ai-trace-waterfall",
+        "@glaze/bullet-chart",
+        "@glaze/hue-tag",
+        "@glaze/rolling-number",
+        "@glaze/status-pill",
+        "@glaze/style",
+        "@glaze/tile",
+        "@glaze/tokens"
+      ],
+      "categories": [
+        "blocks",
+        "ai"
+      ],
+      "files": [
+        {
+          "path": "registry/glaze/blocks/ai-agent-ops-block.tsx",
+          "type": "registry:block",
+          "target": "components/blocks/ai-agent-ops-block.tsx"
+        }
+      ]
+    },
+    {
+      "name": "roles-permissions-block",
+      "type": "registry:block",
+      "title": "角色权限矩阵 (RolesPermissionsBlock)",
+      "description": "多角色切换、分组权限开关与容器底部悬浮保存条。",
+      "dependencies": [
+        "@phosphor-icons/react"
+      ],
+      "registryDependencies": [
+        "@glaze/action-bar",
+        "@glaze/button",
+        "@glaze/hue-tag",
+        "@glaze/style",
+        "@glaze/switch",
+        "@glaze/tile",
+        "@glaze/toast",
+        "@glaze/tokens"
+      ],
+      "categories": [
+        "blocks",
+        "settings"
+      ],
+      "files": [
+        {
+          "path": "registry/glaze/blocks/roles-permissions-block.tsx",
+          "type": "registry:block",
+          "target": "components/blocks/roles-permissions-block.tsx"
+        }
+      ]
+    },
+    {
+      "name": "audit-log-block",
+      "type": "registry:block",
+      "title": "审计日志 (AuditLogBlock)",
+      "description": "可搜索筛选的安全审计表格，点击行展开载荷抽屉。",
+      "dependencies": [
+        "@phosphor-icons/react"
+      ],
+      "registryDependencies": [
+        "@glaze/button",
+        "@glaze/data-table",
+        "@glaze/drawer",
+        "@glaze/hue-tag",
+        "@glaze/json-viewer",
+        "@glaze/key-value-list",
+        "@glaze/status-pill",
+        "@glaze/style",
+        "@glaze/tile",
+        "@glaze/tokens"
+      ],
+      "categories": [
+        "blocks",
+        "settings"
+      ],
+      "files": [
+        {
+          "path": "registry/glaze/blocks/audit-log-block.tsx",
+          "type": "registry:block",
+          "target": "components/blocks/audit-log-block.tsx"
+        }
+      ]
+    },
+    {
+      "name": "billing-usage-block",
+      "type": "registry:block",
+      "title": "订阅与用量账单 (BillingUsageBlock)",
+      "description": "当前套餐、配额预测告警、资源子弹图与历史发票。",
+      "dependencies": [
+        "@phosphor-icons/react"
+      ],
+      "registryDependencies": [
+        "@glaze/bullet-chart",
+        "@glaze/button",
+        "@glaze/forecast-alert-card",
+        "@glaze/rolling-number",
+        "@glaze/status-pill",
+        "@glaze/style",
+        "@glaze/tile",
+        "@glaze/toast"
+      ],
+      "categories": [
+        "blocks",
+        "commerce"
+      ],
+      "files": [
+        {
+          "path": "registry/glaze/blocks/billing-usage-block.tsx",
+          "type": "registry:block",
+          "target": "components/blocks/billing-usage-block.tsx"
+        }
+      ]
+    },
+    {
+      "name": "file-browser-block",
+      "type": "registry:block",
+      "title": "文件管理 (FileBrowserBlock)",
+      "description": "目录树、面包屑、网格列表切换、拖拽上传与批量操作。",
+      "dependencies": [
+        "@phosphor-icons/react",
+        "kubai-icons-react"
+      ],
+      "registryDependencies": [
+        "@glaze/action-bar",
+        "@glaze/breadcrumb",
+        "@glaze/button",
+        "@glaze/checkbox",
+        "@glaze/empty-state",
+        "@glaze/file-upload",
+        "@glaze/input",
+        "@glaze/segmented-control",
+        "@glaze/style",
+        "@glaze/tile",
+        "@glaze/toast",
+        "@glaze/tree-view"
+      ],
+      "categories": [
+        "blocks",
+        "workspace"
+      ],
+      "files": [
+        {
+          "path": "registry/glaze/blocks/file-browser-block.tsx",
+          "type": "registry:block",
+          "target": "components/blocks/file-browser-block.tsx"
+        }
+      ]
+    },
+    {
+      "name": "csv-import-block",
+      "type": "registry:block",
+      "title": "CSV 批量导入 (CsvImportBlock)",
+      "description": "上传、字段映射与异常行校验三步导入向导。",
+      "registryDependencies": [
+        "@glaze/alert",
+        "@glaze/button",
+        "@glaze/file-upload",
+        "@glaze/select",
+        "@glaze/status-pill",
+        "@glaze/stepper",
+        "@glaze/style",
+        "@glaze/tile",
+        "@glaze/toast"
+      ],
+      "categories": [
+        "blocks",
+        "dashboard"
+      ],
+      "files": [
+        {
+          "path": "registry/glaze/blocks/csv-import-block.tsx",
+          "type": "registry:block",
+          "target": "components/blocks/csv-import-block.tsx"
+        }
+      ]
+    },
+    {
+      "name": "notifications-inbox-block",
+      "type": "registry:block",
+      "title": "通知中心 (NotificationsInboxBlock)",
+      "description": "全部、提及与未读筛选，含行内审批与免打扰开关。",
+      "dependencies": [
+        "@phosphor-icons/react",
+        "kubai-icons-react"
+      ],
+      "registryDependencies": [
+        "@glaze/avatar",
+        "@glaze/button",
+        "@glaze/empty-state",
+        "@glaze/segmented-control",
+        "@glaze/status-pill",
+        "@glaze/style",
+        "@glaze/switch",
+        "@glaze/tile",
+        "@glaze/toast",
+        "@glaze/tokens"
+      ],
+      "categories": [
+        "blocks",
+        "workspace"
+      ],
+      "files": [
+        {
+          "path": "registry/glaze/blocks/notifications-inbox-block.tsx",
+          "type": "registry:block",
+          "target": "components/blocks/notifications-inbox-block.tsx"
+        }
+      ]
+    },
+    {
+      "name": "devops-release-gate-block",
+      "type": "registry:block",
+      "title": "发布卡点与错误预算 (DevOpsReleaseGateBlock)",
+      "description": "DORA 指标、SLO 错误预算、灰度推进、长按回滚与钩子重试。",
+      "dependencies": [
+        "@phosphor-icons/react"
+      ],
+      "registryDependencies": [
+        "@glaze/bullet-chart",
+        "@glaze/button",
+        "@glaze/hold-button",
+        "@glaze/rolling-number",
+        "@glaze/status-pill",
+        "@glaze/style",
+        "@glaze/tile",
+        "@glaze/toast",
+        "@glaze/webhook-retry-card"
+      ],
+      "categories": [
+        "blocks",
+        "ops"
+      ],
+      "files": [
+        {
+          "path": "registry/glaze/blocks/devops-release-gate-block.tsx",
+          "type": "registry:block",
+          "target": "components/blocks/devops-release-gate-block.tsx"
         }
       ]
     },

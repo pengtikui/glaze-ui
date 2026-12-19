@@ -1,6 +1,7 @@
 import { Area, AreaChart as RechartsAreaChart, CartesianGrid, XAxis } from 'recharts'
 import { AreaChart } from '@/components/ui/area-chart'
 import { BarChart } from '@/components/ui/bar-chart'
+import { BulletChart } from '@/components/ui/bullet-chart'
 import {
   ChartContainer,
   ChartLegend,
@@ -11,13 +12,18 @@ import {
   type ChartConfig,
 } from '@/components/ui/chart'
 import { ComposedChart } from '@/components/ui/composed-chart'
+import { FunnelChart } from '@/components/ui/funnel-chart'
+import { HeatmapChart } from '@/components/ui/heatmap-chart'
 import { LineChart } from '@/components/ui/line-chart'
 import { PieChart } from '@/components/ui/pie-chart'
 import { RadarChart } from '@/components/ui/radar-chart'
 import { GaugeChart, RadialChart } from '@/components/ui/radial-chart'
+import { SankeyChart } from '@/components/ui/sankey-chart'
 import { ScatterChart } from '@/components/ui/scatter-chart'
 import { SparkChart } from '@/components/ui/spark-chart'
 import { Tile } from '@/components/ui/tile'
+import { TreemapChart } from '@/components/ui/treemap-chart'
+import { WaterfallChart } from '@/components/ui/waterfall-chart'
 import type { ComponentDemoGroup } from '@/docs/examples/types'
 
 const TRAFFIC_DATA = [
@@ -363,6 +369,32 @@ export function Example() {
   )
 }`,
       },
+      {
+        id: 'annotations',
+        title: '事件标注线',
+        description: 'annotations 在横轴关键节点画竖向虚线，标注发布或访问节点。',
+        align: 'start',
+        render: () => (
+          <AreaChart
+            data={TRAFFIC_DATA}
+            xKey="month"
+            series={[{ dataKey: 'inbound', label: '入站流量', hue: 'periwinkle', unit: 'MB/s' }]}
+            annotations={[{ x: '4月', label: 'v4.0 上线', hue: 'peach' }]}
+          />
+        ),
+        code: `import { AreaChart } from '@/components/ui/area-chart'
+
+export function Example() {
+  return (
+    <AreaChart
+      data={data}
+      xKey="month"
+      series={[{ dataKey: 'inbound', label: '入站流量', hue: 'periwinkle' }]}
+      annotations={[{ x: '4月', label: 'v4.0 上线', hue: 'peach' }]}
+    />
+  )
+}`,
+      },
     ],
   },
 
@@ -420,6 +452,54 @@ export function Example() {
       series={[
         { dataKey: 'p95', label: 'P95 延迟', hue: 'periwinkle', unit: 'ms', showDots: true },
         { dataKey: 'target', label: 'SLA 目标', hue: 'coral', unit: 'ms', dashed: true },
+      ]}
+    />
+  )
+}`,
+      },
+      {
+        id: 'forecast-and-annotations',
+        title: '预测虚线与事件标注',
+        description: '实线与 dashed 虚线拼接形成预测段，annotations 标出起点或版本发布日。',
+        align: 'start',
+        render: () => (
+          <LineChart
+            data={[
+              { day: '10日', actual: 34 },
+              { day: '15日', actual: 56 },
+              { day: '20日', actual: 78, forecast: 78 },
+              { day: '25日', forecast: 102 },
+              { day: '30日', forecast: 124 },
+            ]}
+            xKey="day"
+            showYAxis
+            showLegend
+            referenceLine={{ y: 100, label: '配额上限 100', color: 'var(--glaze-coral-500)' }}
+            annotations={[{ x: '20日', label: '今日', hue: 'periwinkle' }]}
+            series={[
+              { dataKey: 'actual', label: '实际用量', hue: 'periwinkle', unit: '万次' },
+              { dataKey: 'forecast', label: '预测趋势', hue: 'peach', unit: '万次', dashed: true },
+            ]}
+          />
+        ),
+        code: `import { LineChart } from '@/components/ui/line-chart'
+
+export function Example() {
+  return (
+    <LineChart
+      data={[
+        { day: '10日', actual: 34 },
+        { day: '15日', actual: 56 },
+        { day: '20日', actual: 78, forecast: 78 },
+        { day: '25日', forecast: 102 },
+        { day: '30日', forecast: 124 },
+      ]}
+      xKey="day"
+      referenceLine={{ y: 100, label: '配额上限 100', color: 'var(--glaze-coral-500)' }}
+      annotations={[{ x: '20日', label: '今日', hue: 'periwinkle' }]}
+      series={[
+        { dataKey: 'actual', label: '实际用量', hue: 'periwinkle' },
+        { dataKey: 'forecast', label: '预测趋势', hue: 'peach', dashed: true },
       ]}
     />
   )
@@ -741,7 +821,7 @@ export function Example() {
     hero: {
       align: 'start',
       render: () => (
-        <div className="grid w-full grid-cols-1 gap-6 sm:grid-cols-2">
+        <div className="grid w-full grid-cols-1 place-items-center gap-6 sm:grid-cols-2">
           <RadialChart
             className="h-52.5"
             centerValue="86%"
@@ -768,7 +848,7 @@ export function Example() {
         description: 'variant 可选 semicircle（半圆）、ring（整圆）。',
         align: 'start',
         render: () => (
-          <div className="grid w-full grid-cols-1 gap-4 sm:grid-cols-3">
+          <div className="grid w-full grid-cols-1 place-items-center gap-4 sm:grid-cols-3">
             <GaugeChart value={92} variant="ring" hue="mint" label="健康度" unit="%" subLabel="极佳" className="h-42.5 w-24" />
             <GaugeChart value={68} variant="ring" hue="periwinkle" label="CPU 负载" unit="%" subLabel="平稳" className="h-42.5 w-24" />
             <GaugeChart value={88} variant="semicircle" hue="coral" label="存储水位" unit="%" subLabel="建议扩容" className="h-42.5 w-37" />
@@ -1181,5 +1261,271 @@ export function Example() {
 }`,
       },
     ],
+  },
+
+  'heatmap-chart': {
+    hero: {
+      align: 'start',
+      render: () => (
+        <HeatmapChart
+          rows={5}
+          columns={14}
+          rowLabels={['周一', '周二', '周三', '周四', '周五']}
+          axisLabels={['08 时', '12 时', '16 时', '20 时']}
+          showLegend
+          hue="mint"
+          values={[
+            1, 2, 3, 4, 3, 2, 1, 2, 3, 4, 3, 2, 1, 0,
+            0, 1, 2, 3, 4, 4, 2, 1, 2, 3, 4, 2, 1, 1,
+            1, 2, 4, 4, 3, 2, 1, 3, 4, 3, 2, 1, 1, 0,
+            0, 2, 3, 3, 2, 1, 2, 3, 4, 4, 3, 2, 1, 0,
+            1, 3, 4, 3, 2, 1, 1, 2, 2, 3, 2, 1, 0, 0,
+          ]}
+        />
+      ),
+      code: `import { HeatmapChart } from '@/components/ui/heatmap-chart'
+
+export function Example() {
+  return (
+    <HeatmapChart
+      rows={5}
+      columns={14}
+      rowLabels={['周一', '周二', '周三', '周四', '周五']}
+      axisLabels={['08 时', '12 时', '16 时', '20 时']}
+      showLegend
+      hue="mint"
+      values={[1, 2, 3, 4, 3, 2, 1, 2, 3, 4, 3, 2, 1, 0]}
+    />
+  )
+}`,
+    },
+    examples: [],
+  },
+
+  'funnel-chart': {
+    hero: {
+      render: () => (
+        <div className="mx-auto w-full max-w-lg">
+          <FunnelChart
+            showConversion
+            hue="periwinkle"
+            steps={[
+              { label: '访问落地页', value: 12480 },
+              { label: '注册试用', value: 4860 },
+              { label: '完成首次部署', value: 2180 },
+              { label: '付费订阅', value: 740 },
+            ]}
+          />
+        </div>
+      ),
+      code: `import { FunnelChart } from '@/components/ui/funnel-chart'
+
+export function Example() {
+  return (
+    <FunnelChart
+      showConversion
+      hue="periwinkle"
+      steps={[
+        { label: '访问落地页', value: 12480 },
+        { label: '注册试用', value: 4860 },
+        { label: '完成首次部署', value: 2180 },
+        { label: '付费订阅', value: 740 },
+      ]}
+    />
+  )
+}`,
+    },
+    examples: [
+      {
+        id: 'centered',
+        title: '居中形态',
+        render: () => (
+          <div className="mx-auto w-full max-w-lg">
+            <FunnelChart
+              variant="centered"
+              steps={[
+                { label: '线索进入', value: 820, hue: 'sky' },
+                { label: '方案演示', value: 490, hue: 'periwinkle' },
+                { label: '商务报价', value: 240, hue: 'lilac' },
+                { label: '正式签约', value: 128, hue: 'mint' },
+              ]}
+            />
+          </div>
+        ),
+        code: `<FunnelChart variant="centered" steps={steps} />`,
+      },
+    ],
+  },
+
+  'treemap-chart': {
+    hero: {
+      align: 'start',
+      render: () => (
+        <TreemapChart
+          data={[
+            { name: 'GPU 推理集群', size: 420, hue: 'periwinkle' },
+            { name: '对象存储', size: 260, hue: 'sky' },
+            { name: '边缘带宽', size: 190, hue: 'aqua' },
+            { name: '托管数据库', size: 150, hue: 'mint' },
+            { name: '日志检索', size: 95, hue: 'peach' },
+            { name: '监控告警', size: 65, hue: 'lilac' },
+          ]}
+          valueFormatter={(v) => `¥${Number(v).toLocaleString()}`}
+        />
+      ),
+      code: `import { TreemapChart } from '@/components/ui/treemap-chart'
+
+export function Example() {
+  return (
+    <TreemapChart
+      data={[
+        { name: 'GPU 推理集群', size: 420, hue: 'periwinkle' },
+        { name: '对象存储', size: 260, hue: 'sky' },
+        { name: '边缘带宽', size: 190, hue: 'aqua' },
+      ]}
+      valueFormatter={(v) => \`¥\${v}\`}
+    />
+  )
+}`,
+    },
+    examples: [],
+  },
+
+  'sankey-chart': {
+    hero: {
+      align: 'start',
+      render: () => (
+        <SankeyChart
+          nodes={[
+            { name: '自然搜索', hue: 'sky' },
+            { name: '社区推荐', hue: 'periwinkle' },
+            { name: '付费推广', hue: 'peach' },
+            { name: '注册试用', hue: 'aqua' },
+            { name: '未注册离开', hue: 'rose' },
+            { name: '继续免费', hue: 'lilac' },
+            { name: '专业版', hue: 'mint' },
+            { name: '企业版', hue: 'periwinkle' },
+          ]}
+          links={[
+            { source: 0, target: 3, value: 360 },
+            { source: 0, target: 4, value: 160 },
+            { source: 1, target: 3, value: 240 },
+            { source: 1, target: 4, value: 80 },
+            { source: 2, target: 3, value: 100 },
+            { source: 2, target: 4, value: 60 },
+            { source: 3, target: 5, value: 490 },
+            { source: 3, target: 6, value: 150 },
+            { source: 3, target: 7, value: 60 },
+          ]}
+          valueFormatter={(v) => `${v} 人`}
+        />
+      ),
+      code: `import { SankeyChart } from '@/components/ui/sankey-chart'
+
+export function Example() {
+  return (
+    <SankeyChart
+      nodes={[
+        { name: '自然搜索', hue: 'sky' },
+        { name: '社区推荐', hue: 'periwinkle' },
+        { name: '付费推广', hue: 'peach' },
+        { name: '注册试用', hue: 'aqua' },
+        { name: '未注册离开', hue: 'rose' },
+        { name: '继续免费', hue: 'lilac' },
+        { name: '专业版', hue: 'mint' },
+        { name: '企业版', hue: 'periwinkle' },
+      ]}
+      links={[
+        { source: 0, target: 3, value: 360 },
+        { source: 0, target: 4, value: 160 },
+        { source: 1, target: 3, value: 240 },
+        { source: 1, target: 4, value: 80 },
+        { source: 2, target: 3, value: 100 },
+        { source: 2, target: 4, value: 60 },
+        { source: 3, target: 5, value: 490 },
+        { source: 3, target: 6, value: 150 },
+        { source: 3, target: 7, value: 60 },
+      ]}
+      valueFormatter={(v) => \`\${v} 人\`}
+    />
+  )
+}`,
+    },
+    examples: [],
+  },
+
+  'waterfall-chart': {
+    hero: {
+      align: 'start',
+      render: () => (
+        <WaterfallChart
+          showYAxis
+          data={[
+            { label: '期初 ARR', value: 420, isTotal: true },
+            { label: '新客签约', value: 145 },
+            { label: '增购席位', value: 68 },
+            { label: '降配缩减', value: -34 },
+            { label: '客户流失', value: -29 },
+            { label: '期末 ARR', isTotal: true },
+          ]}
+          yTickFormatter={(v) => `¥${v}万`}
+          valueFormatter={(v, kind) =>
+            kind === 'total'
+              ? `¥${v}万`
+              : `${v > 0 ? '+' : '-'}¥${Math.abs(v)}万`
+          }
+        />
+      ),
+      code: `import { WaterfallChart } from '@/components/ui/waterfall-chart'
+
+export function Example() {
+  return (
+    <WaterfallChart
+      showYAxis
+      data={[
+        { label: '期初 ARR', value: 420, isTotal: true },
+        { label: '新客签约', value: 145 },
+        { label: '增购席位', value: 68 },
+        { label: '降配缩减', value: -34 },
+        { label: '客户流失', value: -29 },
+        { label: '期末 ARR', isTotal: true },
+      ]}
+      valueFormatter={(v, kind) =>
+        kind === 'total' ? \`¥\${v}万\` : \`\${v > 0 ? '+' : '-'}¥\${Math.abs(v)}万\`
+      }
+    />
+  )
+}`,
+    },
+    examples: [],
+  },
+
+  'bullet-chart': {
+    hero: {
+      render: () => (
+        <div className="mx-auto w-full max-w-xl">
+          <BulletChart
+            items={[
+              { label: '季度营收完成', subtitle: 'Q4 累计', value: 86, target: 90, max: 100, ranges: [55, 80, 100], unit: '%', hue: 'mint' },
+              { label: '缓存命中率', subtitle: '华东边缘', value: 76, target: 80, max: 100, ranges: [50, 75, 100], unit: '%', hue: 'periwinkle' },
+              { label: 'P99 响应耗时', subtitle: '网关层', value: 42, target: 50, max: 100, ranges: [40, 70, 100], unit: 'ms', hue: 'sky' },
+            ]}
+          />
+        </div>
+      ),
+      code: `import { BulletChart } from '@/components/ui/bullet-chart'
+
+export function Example() {
+  return (
+    <BulletChart
+      items={[
+        { label: 'API 可用率', value: 99.94, target: 99.9, max: 100, unit: '%', hue: 'mint' },
+        { label: '缓存命中率', value: 76, target: 80, max: 100, unit: '%', hue: 'periwinkle' },
+      ]}
+    />
+  )
+}`,
+    },
+    examples: [],
   },
 }

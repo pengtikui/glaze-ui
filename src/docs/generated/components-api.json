@@ -10687,7 +10687,7 @@
         }
       ]
     },
-    "sourceCode": "import * as React from 'react'\nimport {\n  Legend as RechartsLegend,\n  ResponsiveContainer,\n  Tooltip as RechartsTooltip,\n  usePlotArea,\n  type LegendPayload,\n  type TooltipPayloadEntry,\n} from 'recharts'\nimport { cn } from 'cn'\nimport {\n  DATAVIZ_PALETTES,\n  alpha,\n  HUE_PALETTES,\n  TILE_THEMES,\n  type Hue,\n  type TileTheme,\n  type TileTone,\n} from '@/lib/tokens'\nimport { useTileTheme } from '@/components/ui/tile'\n\nexport interface ChartContainerProps extends Omit<React.ComponentProps<'div'>, 'children'> {\n  /** 各序列的名称、颜色和单位，键是 dataKey；颜色会写成 `--color-<key>` 变量 */\n  config?: ChartConfig\n  /** 配色跟随的卡片主题，默认继承外层 Tile */\n  tone?: TileTone\n  /** Recharts 图表，如 `<AreaChart>`、`<BarChart>` */\n  children: React.ReactNode\n}\n\nexport interface ChartSeriesConfig {\n  label?: React.ReactNode\n  color?: string\n  hue?: Hue\n  unit?: string\n  icon?: React.ComponentType<{ className?: string }>\n}\n\nexport type ChartConfig = Record<string, ChartSeriesConfig>\n\nexport interface ChartTheme {\n  tile: TileTheme\n  isDark: boolean\n  gridColor: string\n  axisColor: string\n  cursorFill: string\n  cursorStroke: string\n}\n\nexport interface ChartContextValue {\n  config: ChartConfig\n  theme: ChartTheme\n  colors: Record<string, string>\n}\n\nexport const CHART_ANIMATION_DURATION = 420\nexport const CHART_ANIMATION_EASING = 'ease-out' as const\n\nexport function getChartTheme(tile: TileTheme): ChartTheme {\n  const isDark = Boolean(tile.dark)\n  return {\n    tile,\n    isDark,\n    gridColor: isDark\n      ? alpha(tile.ink, 12)\n      : tile.id === 'white'\n        ? 'var(--glaze-n150)'\n        : tile.divider,\n    axisColor: isDark ? alpha(tile.ink, 68) : tile.soft,\n    cursorFill: isDark ? alpha(tile.ink, 8) : alpha('var(--glaze-n900)', 4.5),\n    cursorStroke: isDark ? alpha(tile.ink, 28) : 'var(--glaze-n300)',\n  }\n}\n\nexport function useChartTheme(tone?: TileTone): ChartTheme {\n  const inherited = useTileTheme()\n  const tile = tone ? TILE_THEMES[tone] : inherited\n  return React.useMemo(() => getChartTheme(tile), [tile])\n}\n\nexport function resolveSeriesColor(\n  key: string,\n  index: number,\n  config?: ChartConfig,\n  explicitColor?: string,\n  explicitHue?: Hue,\n): string {\n  if (explicitColor) return explicitColor\n  if (explicitHue) return HUE_PALETTES[explicitHue][500]\n  const entry = config?.[key]\n  if (entry?.color) return entry.color\n  if (entry?.hue) return HUE_PALETTES[entry.hue][500]\n  return DATAVIZ_PALETTES.categorical[index % DATAVIZ_PALETTES.categorical.length]\n}\n\n/** 图例按给定的 key 顺序排列（Recharts 默认按名称排序），不在列表里的排在最后 */\nexport function chartLegendOrder(keys: readonly string[]) {\n  return (item: LegendPayload) => {\n    let idx = keys.indexOf(String(item.dataKey ?? item.value))\n    if (idx === -1) idx = keys.indexOf(String(item.value))\n    return idx === -1 ? keys.length : idx\n  }\n}\n\nconst ChartContext = React.createContext<ChartContextValue | null>(null)\n\nexport function useChart(): ChartContextValue {\n  const ctx = React.useContext(ChartContext)\n  if (!ctx) {\n    return {\n      config: {},\n      theme: getChartTheme(TILE_THEMES.white),\n      colors: {},\n    }\n  }\n  return ctx\n}\n\n/**\n * Recharts 会把 Tooltip / Legend 的全部 props 克隆进 content 元素。\n * 只把 DOM 认识的属性透传到根元素，避免 `coordinate`、`chartWidth` 之类落到 div 上。\n */\nfunction pickDomProps(props: Record<string, unknown>) {\n  const out: Record<string, unknown> = {}\n  for (const key of Object.keys(props)) {\n    if (\n      key === 'id' ||\n      key === 'style' ||\n      key === 'role' ||\n      key === 'title' ||\n      key === 'ref' ||\n      key.startsWith('data-') ||\n      key.startsWith('aria-') ||\n      (/^on[A-Z]/.test(key) && key !== 'onBBoxUpdate')\n    ) {\n      out[key] = props[key]\n    }\n  }\n  return out as React.ComponentProps<'div'>\n}\n\nexport function ChartContainer({\n  config = {},\n  tone,\n  className,\n  style,\n  children,\n  ...props\n}: ChartContainerProps) {\n  const theme = useChartTheme(tone)\n\n  const { colors, cssVars } = React.useMemo(() => {\n    const map: Record<string, string> = {}\n    const vars: Record<string, string> = {}\n    Object.keys(config).forEach((key, idx) => {\n      const color = resolveSeriesColor(key, idx, config)\n      map[key] = color\n      vars[`--color-${key}`] = color\n    })\n    return { colors: map, cssVars: vars }\n  }, [config])\n\n  const contextValue = React.useMemo<ChartContextValue>(\n    () => ({ config, theme, colors }),\n    [config, theme, colors],\n  )\n\n  return (\n    <ChartContext.Provider value={contextValue}>\n      <div\n        data-slot=\"chart\"\n        className={cn(\n          'relative aspect-video w-full min-w-0 select-none font-sans tabular-nums',\n          '[&_.recharts-surface]:outline-none [&_.recharts-wrapper]:outline-none',\n          // Recharts 3 renders tick labels in a sibling `.recharts-cartesian-axis-tick-labels` layer,\n          // so target the `*-tick-value` text class directly instead of `.recharts-cartesian-axis-tick text`.\n          '[&_.recharts-cartesian-axis-tick-value]:fill-(--chart-axis) [&_.recharts-cartesian-axis-tick-value]:text-[12px] [&_.recharts-cartesian-axis-tick-value]:font-medium',\n          '[&_.recharts-polar-angle-axis-tick-value]:fill-(--chart-axis) [&_.recharts-polar-angle-axis-tick-value]:text-[12px] [&_.recharts-polar-angle-axis-tick-value]:font-semibold',\n          // Recharts defaults (#ccc) for grid and cursor follow the tile theme.\n          \"[&_.recharts-cartesian-grid_line[stroke='#ccc']]:stroke-(--chart-grid) [&_.recharts-polar-grid_[stroke='#ccc']]:stroke-(--chart-grid)\",\n          \"[&_.recharts-tooltip-cursor[stroke='#ccc']]:stroke-(--chart-cursor) [&_.recharts-rectangle.recharts-tooltip-cursor[fill='#ccc']]:fill-(--chart-cursor-fill)\",\n          className,\n        )}\n        style={\n          {\n            '--chart-grid': theme.gridColor,\n            '--chart-axis': theme.axisColor,\n            '--chart-cursor': theme.cursorStroke,\n            '--chart-cursor-fill': theme.cursorFill,\n            ...cssVars,\n            ...style,\n          } as React.CSSProperties\n        }\n        {...props}\n      >\n        <ResponsiveContainer width=\"100%\" height=\"100%\" minWidth={0}>\n          {children as React.ReactElement}\n        </ResponsiveContainer>\n      </div>\n    </ChartContext.Provider>\n  )\n}\n\nexport type ChartTooltipProps = React.ComponentProps<typeof RechartsTooltip>\n\n/** Recharts Tooltip，默认内容是 ChartTooltipContent */\nexport function ChartTooltip({\n  isAnimationActive = false,\n  wrapperStyle,\n  content = <ChartTooltipContent />,\n  ...props\n}: ChartTooltipProps) {\n  return (\n    <RechartsTooltip\n      isAnimationActive={isAnimationActive}\n      wrapperStyle={{ outline: 'none', zIndex: 30, ...wrapperStyle }}\n      content={content}\n      {...props}\n    />\n  )\n}\n\nexport interface ChartTooltipContentProps\n  extends Omit<React.ComponentProps<'div'>, 'children' | 'content'> {\n  active?: boolean\n  payload?: readonly TooltipPayloadEntry[]\n  label?: React.ReactNode\n  /** 序列标记的样式 */\n  indicator?: 'dot' | 'line' | 'dashed'\n  /** 浮层底色：白底或深色 */\n  surface?: 'white' | 'ink'\n  /** 紧凑尺寸，用在迷你图上 */\n  compact?: boolean\n  hideLabel?: boolean\n  hideIndicator?: boolean\n  /** config 没写单位时的默认单位 */\n  unit?: string\n  /** 从数据项里取作 config 键的字段，默认用 dataKey */\n  nameKey?: string\n  labelFormatter?: (label: React.ReactNode, payload?: readonly TooltipPayloadEntry[]) => React.ReactNode\n  valueFormatter?: (value: number | string, name?: string, item?: unknown) => React.ReactNode\n}\n\nexport function ChartTooltipContent({\n  active,\n  payload,\n  label,\n  indicator = 'dot',\n  surface = 'white',\n  compact = false,\n  hideLabel = false,\n  hideIndicator = false,\n  unit,\n  nameKey,\n  labelFormatter,\n  valueFormatter,\n  className,\n  ...props\n}: ChartTooltipContentProps) {\n  const { config } = useChart()\n\n  if (!active || !payload || payload.length === 0) {\n    return null\n  }\n\n  const isInk = surface === 'ink'\n  const formattedLabel = labelFormatter ? labelFormatter(label, payload) : label\n\n  return (\n    <div\n      data-slot=\"chart-tooltip\"\n      className={cn(\n        'pointer-events-none tabular-nums',\n        compact ? 'min-w-26 rounded-item px-2.5 py-1.5 text-[12px]' : 'min-w-36 rounded-inner px-3.5 py-2.5 text-[12px]',\n        isInk\n          ? 'glaze-on-dark border border-glaze-n0/10 bg-glaze-ink text-glaze-n0 shadow-glaze-overlay'\n          : 'glaze-elevated border border-glaze-n100 bg-glaze-n0 text-glaze-n900 shadow-glaze-overlay',\n        className,\n      )}\n      {...pickDomProps(props)}\n    >\n      {!hideLabel && formattedLabel !== undefined && formattedLabel !== null && formattedLabel !== '' && (\n        <div\n          data-slot=\"chart-tooltip-label\"\n          className={cn(\n            'font-semibold',\n            compact ? 'mb-1 text-[12px]' : 'mb-1.5 text-[12px]',\n            isInk ? 'text-glaze-n0/70' : 'text-glaze-n700',\n          )}\n        >\n          {formattedLabel}\n        </div>\n      )}\n      <div className={cn('flex flex-col', compact ? 'gap-1' : 'gap-1.5')}>\n        {payload.map((entry, idx) => {\n          const entryPayload = entry.payload as Record<string, unknown> | undefined\n          const dataKey = String(\n            (nameKey && entryPayload?.[nameKey]) ?? entry.dataKey ?? entry.name ?? idx,\n          )\n          const cfg = config[dataKey] ?? config[String(entry.name ?? '')]\n          const swatchColor =\n            (entry.color && entry.color !== 'none' ? entry.color : undefined) ??\n            (typeof entryPayload?.fill === 'string' ? entryPayload.fill : undefined) ??\n            cfg?.color ??\n            (cfg?.hue ? HUE_PALETTES[cfg.hue][500] : undefined) ??\n            DATAVIZ_PALETTES.categorical[idx % DATAVIZ_PALETTES.categorical.length]\n\n          const displayName = cfg?.label ?? entry.name ?? dataKey\n          const rawVal = entry.value\n          const itemUnit = cfg?.unit ?? unit\n          const formattedVal =\n            valueFormatter && rawVal !== undefined && rawVal !== null\n              ? valueFormatter(rawVal as number | string, String(displayName), entry)\n              : typeof rawVal === 'number'\n                ? `${rawVal.toLocaleString('en-US')}${itemUnit ? ` ${itemUnit}` : ''}`\n                : `${rawVal ?? ''}${itemUnit ? ` ${itemUnit}` : ''}`\n          const Icon = cfg?.icon\n\n          return (\n            <div\n              key={`${dataKey}-${idx}`}\n              data-slot=\"chart-tooltip-item\"\n              className=\"flex items-center justify-between gap-3\"\n            >\n              <div className=\"flex min-w-0 items-center gap-1.5\">\n                {Icon ? (\n                  <Icon className=\"size-3 shrink-0\" />\n                ) : (\n                  !hideIndicator && (\n                    <>\n                      {indicator === 'dot' && (\n                        <span\n                          className=\"h-2 w-2 shrink-0 rounded-full\"\n                          style={{ backgroundColor: swatchColor }}\n                        />\n                      )}\n                      {indicator === 'line' && (\n                        <span\n                          className=\"h-3 w-1 shrink-0 rounded-full\"\n                          style={{ backgroundColor: swatchColor }}\n                        />\n                      )}\n                      {indicator === 'dashed' && (\n                        <span\n                          className=\"h-0 w-3 shrink-0 border-t-2 border-dashed\"\n                          style={{ borderColor: swatchColor }}\n                        />\n                      )}\n                    </>\n                  )\n                )}\n                <span className={cn('truncate', isInk ? 'text-glaze-n0/80' : 'text-glaze-n700')}>\n                  {displayName}\n                </span>\n              </div>\n              <span\n                className={cn(\n                  'shrink-0 font-glaze-display font-bold whitespace-nowrap',\n                  isInk ? 'text-glaze-n0' : 'text-glaze-n900',\n                )}\n              >\n                {formattedVal}\n              </span>\n            </div>\n          )\n        })}\n      </div>\n    </div>\n  )\n}\n\nexport type ChartLegendProps = React.ComponentProps<typeof RechartsLegend>\n\n/** Recharts Legend，默认内容是 ChartLegendContent，按 config 的顺序排列 */\nexport function ChartLegend({\n  content = <ChartLegendContent />,\n  itemSorter,\n  ...props\n}: ChartLegendProps) {\n  const { config } = useChart()\n  const configOrder = React.useMemo(() => chartLegendOrder(Object.keys(config)), [config])\n  return (\n    <RechartsLegend\n      content={content}\n      itemSorter={itemSorter === undefined ? configOrder : itemSorter}\n      {...props}\n    />\n  )\n}\n\nexport interface ChartLegendContentProps\n  extends Omit<React.ComponentProps<'div'>, 'children' | 'content'> {\n  payload?: readonly LegendPayload[]\n  verticalAlign?: 'top' | 'middle' | 'bottom'\n  align?: 'left' | 'center' | 'right'\n  layout?: 'horizontal' | 'vertical'\n  /** 从数据项里取作 config 键的字段，默认用 dataKey */\n  nameKey?: string\n  hideIcon?: boolean\n  /** 点击图例项时回传它的 dataKey；传了图例项就是可切换的按钮 */\n  onToggleKey?: (key: string) => void\n}\n\nexport function ChartLegendContent({\n  payload,\n  verticalAlign = 'bottom',\n  align = 'center',\n  layout = 'horizontal',\n  nameKey,\n  hideIcon = false,\n  onToggleKey,\n  className,\n  style,\n  ...props\n}: ChartLegendContentProps) {\n  const { config, theme } = useChart()\n\n  if (!payload?.length) return null\n\n  return (\n    <div\n      data-slot=\"chart-legend\"\n      className={cn(\n        'flex flex-wrap items-center gap-x-4 gap-y-1.5 text-[12px]',\n        layout === 'vertical' && 'flex-col items-start',\n        verticalAlign === 'top' ? 'pb-2.5' : verticalAlign === 'bottom' && 'pt-3',\n        align === 'center' && 'justify-center',\n        align === 'right' && 'justify-end',\n        className,\n      )}\n      style={{ color: theme.axisColor, ...style }}\n      {...pickDomProps(props)}\n    >\n      {payload\n        .filter((item) => item.type !== 'none')\n        .map((item, idx) => {\n          const itemPayload = item.payload as Record<string, unknown> | undefined\n          const key = String(\n            (nameKey && itemPayload?.[nameKey]) ?? item.dataKey ?? item.value ?? idx,\n          )\n          const cfg = config[key] ?? config[String(item.value ?? '')]\n          const color = item.color ?? cfg?.color\n          const dashed = Boolean(itemPayload?.strokeDasharray)\n          const Icon = cfg?.icon\n          const isHidden = Boolean(item.inactive)\n          const content = (\n            <>\n              {Icon ? (\n                <Icon className=\"size-3 shrink-0\" />\n              ) : (\n                !hideIcon &&\n                (dashed ? (\n                  <span\n                    className=\"w-3.5 shrink-0 border-t-2 border-dashed\"\n                    style={{ borderColor: color }}\n                  />\n                ) : (\n                  <span\n                    className=\"h-2.5 w-2.5 shrink-0 rounded-full\"\n                    style={{ backgroundColor: color }}\n                  />\n                ))\n              )}\n              <span className=\"font-medium whitespace-nowrap\">{cfg?.label ?? item.value}</span>\n            </>\n          )\n\n          if (!onToggleKey) {\n            return (\n              <span\n                key={`${key}-${idx}`}\n                data-slot=\"chart-legend-item\"\n                className=\"inline-flex items-center gap-1.5\"\n              >\n                {content}\n              </span>\n            )\n          }\n\n          return (\n            <button\n              key={`${key}-${idx}`}\n              type=\"button\"\n              data-slot=\"chart-legend-item\"\n              onClick={() => onToggleKey(key)}\n              aria-pressed={!isHidden}\n              className={cn(\n                'inline-flex cursor-pointer items-center gap-1.5 rounded-full border-0 bg-transparent px-2 py-0.5 text-inherit transition-opacity glaze-focus',\n                isHidden ? 'opacity-40 line-through' : 'opacity-100 hover:opacity-80',\n              )}\n            >\n              {content}\n            </button>\n          )\n        })}\n    </div>\n  )\n}\n\nexport type ChartCenterProps = React.ComponentProps<'div'>\n\n/** 叠在饼图、环形图中心的内容，放在 Recharts 图表内部 */\nexport function ChartCenter({ className, children, ...props }: ChartCenterProps) {\n  const area = usePlotArea()\n  if (!area) return null\n  return (\n    <foreignObject\n      x={area.x}\n      y={area.y}\n      width={area.width}\n      height={area.height}\n      overflow=\"visible\"\n      pointerEvents=\"none\"\n    >\n      <div\n        data-slot=\"chart-center\"\n        className={cn(\n          'pointer-events-none flex h-full w-full flex-col items-center justify-center text-center',\n          className,\n        )}\n        {...props}\n      >\n        {children}\n      </div>\n    </foreignObject>\n  )\n}\n\n/** 记录被图例隐藏的序列 */\nexport function useChartHiddenKeys() {\n  const [hiddenKeys, setHiddenKeys] = React.useState<ReadonlySet<string>>(() => new Set())\n  const toggleKey = React.useCallback((key: string) => {\n    setHiddenKeys((prev) => {\n      const next = new Set(prev)\n      if (next.has(key)) next.delete(key)\n      else next.add(key)\n      return next\n    })\n  }, [])\n  return [hiddenKeys, toggleKey] as const\n}\n"
+    "sourceCode": "import * as React from 'react'\nimport {\n  Legend as RechartsLegend,\n  ResponsiveContainer,\n  Tooltip as RechartsTooltip,\n  usePlotArea,\n  type LegendPayload,\n  type TooltipPayloadEntry,\n} from 'recharts'\nimport { cn } from 'cn'\nimport {\n  DATAVIZ_PALETTES,\n  alpha,\n  HUE_PALETTES,\n  TILE_THEMES,\n  type Hue,\n  type TileTheme,\n  type TileTone,\n} from '@/lib/tokens'\nimport { useTileTheme } from '@/components/ui/tile'\n\nexport interface ChartContainerProps extends Omit<React.ComponentProps<'div'>, 'children'> {\n  /** 各序列的名称、颜色和单位，键是 dataKey；颜色会写成 `--color-<key>` 变量 */\n  config?: ChartConfig\n  /** 配色跟随的卡片主题，默认继承外层 Tile */\n  tone?: TileTone\n  /** Recharts 图表，如 `<AreaChart>`、`<BarChart>` */\n  children: React.ReactNode\n}\n\nexport interface ChartSeriesConfig {\n  label?: React.ReactNode\n  color?: string\n  hue?: Hue\n  unit?: string\n  icon?: React.ComponentType<{ className?: string }>\n}\n\nexport type ChartConfig = Record<string, ChartSeriesConfig>\n\nexport interface ChartTheme {\n  tile: TileTheme\n  isDark: boolean\n  gridColor: string\n  axisColor: string\n  cursorFill: string\n  cursorStroke: string\n}\n\nexport interface ChartContextValue {\n  config: ChartConfig\n  theme: ChartTheme\n  colors: Record<string, string>\n}\n\nexport const CHART_ANIMATION_DURATION = 420\nexport const CHART_ANIMATION_EASING = 'ease-out' as const\n\nexport function getChartTheme(tile: TileTheme): ChartTheme {\n  const isDark = Boolean(tile.dark)\n  return {\n    tile,\n    isDark,\n    gridColor: isDark\n      ? alpha(tile.ink, 12)\n      : tile.id === 'white'\n        ? 'var(--glaze-n150)'\n        : tile.divider,\n    axisColor: isDark ? alpha(tile.ink, 68) : tile.soft,\n    cursorFill: isDark ? alpha(tile.ink, 8) : alpha('var(--glaze-n900)', 4.5),\n    cursorStroke: isDark ? alpha(tile.ink, 28) : 'var(--glaze-n300)',\n  }\n}\n\nexport function useChartTheme(tone?: TileTone): ChartTheme {\n  const inherited = useTileTheme()\n  const tile = tone ? TILE_THEMES[tone] : inherited\n  return React.useMemo(() => getChartTheme(tile), [tile])\n}\n\nexport function resolveSeriesColor(\n  key: string,\n  index: number,\n  config?: ChartConfig,\n  explicitColor?: string,\n  explicitHue?: Hue,\n): string {\n  if (explicitColor) return explicitColor\n  if (explicitHue) return HUE_PALETTES[explicitHue][500]\n  const entry = config?.[key]\n  if (entry?.color) return entry.color\n  if (entry?.hue) return HUE_PALETTES[entry.hue][500]\n  return DATAVIZ_PALETTES.categorical[index % DATAVIZ_PALETTES.categorical.length]\n}\n\n/** 图例按给定的 key 顺序排列（Recharts 默认按名称排序），不在列表里的排在最后 */\nexport function chartLegendOrder(keys: readonly string[]) {\n  return (item: LegendPayload) => {\n    let idx = keys.indexOf(String(item.dataKey ?? item.value))\n    if (idx === -1) idx = keys.indexOf(String(item.value))\n    return idx === -1 ? keys.length : idx\n  }\n}\n\nconst ChartContext = React.createContext<ChartContextValue | null>(null)\n\nexport function useChart(): ChartContextValue {\n  const ctx = React.useContext(ChartContext)\n  if (!ctx) {\n    return {\n      config: {},\n      theme: getChartTheme(TILE_THEMES.white),\n      colors: {},\n    }\n  }\n  return ctx\n}\n\n/**\n * Recharts 会把 Tooltip / Legend 的全部 props 克隆进 content 元素。\n * 只把 DOM 认识的属性透传到根元素，避免 `coordinate`、`chartWidth` 之类落到 div 上。\n */\nfunction pickDomProps(props: Record<string, unknown>) {\n  const out: Record<string, unknown> = {}\n  for (const key of Object.keys(props)) {\n    if (\n      key === 'id' ||\n      key === 'style' ||\n      key === 'role' ||\n      key === 'title' ||\n      key === 'ref' ||\n      key.startsWith('data-') ||\n      key.startsWith('aria-') ||\n      (/^on[A-Z]/.test(key) && key !== 'onBBoxUpdate')\n    ) {\n      out[key] = props[key]\n    }\n  }\n  return out as React.ComponentProps<'div'>\n}\n\nexport function ChartContainer({\n  config = {},\n  tone,\n  className,\n  style,\n  children,\n  ...props\n}: ChartContainerProps) {\n  const theme = useChartTheme(tone)\n\n  const { colors, cssVars } = React.useMemo(() => {\n    const map: Record<string, string> = {}\n    const vars: Record<string, string> = {}\n    Object.keys(config).forEach((key, idx) => {\n      const color = resolveSeriesColor(key, idx, config)\n      map[key] = color\n      vars[`--color-${key}`] = color\n    })\n    return { colors: map, cssVars: vars }\n  }, [config])\n\n  const contextValue = React.useMemo<ChartContextValue>(\n    () => ({ config, theme, colors }),\n    [config, theme, colors],\n  )\n\n  return (\n    <ChartContext.Provider value={contextValue}>\n      <div\n        data-slot=\"chart\"\n        className={cn(\n          'relative mx-auto aspect-video w-full min-w-0 select-none font-sans tabular-nums',\n          '[&_.recharts-surface]:outline-none [&_.recharts-wrapper]:outline-none',\n          // Recharts 3 renders tick labels in a sibling `.recharts-cartesian-axis-tick-labels` layer,\n          // so target the `*-tick-value` text class directly instead of `.recharts-cartesian-axis-tick text`.\n          '[&_.recharts-cartesian-axis-tick-value]:fill-(--chart-axis) [&_.recharts-cartesian-axis-tick-value]:text-[12px] [&_.recharts-cartesian-axis-tick-value]:font-medium',\n          '[&_.recharts-polar-angle-axis-tick-value]:fill-(--chart-axis) [&_.recharts-polar-angle-axis-tick-value]:text-[12px] [&_.recharts-polar-angle-axis-tick-value]:font-semibold',\n          // Recharts defaults (#ccc) for grid and cursor follow the tile theme.\n          \"[&_.recharts-cartesian-grid_line[stroke='#ccc']]:stroke-(--chart-grid) [&_.recharts-polar-grid_[stroke='#ccc']]:stroke-(--chart-grid)\",\n          \"[&_.recharts-tooltip-cursor[stroke='#ccc']]:stroke-(--chart-cursor) [&_.recharts-rectangle.recharts-tooltip-cursor[fill='#ccc']]:fill-(--chart-cursor-fill)\",\n          className,\n        )}\n        style={\n          {\n            '--chart-grid': theme.gridColor,\n            '--chart-axis': theme.axisColor,\n            '--chart-cursor': theme.cursorStroke,\n            '--chart-cursor-fill': theme.cursorFill,\n            ...cssVars,\n            ...style,\n          } as React.CSSProperties\n        }\n        {...props}\n      >\n        <ResponsiveContainer width=\"100%\" height=\"100%\" minWidth={0}>\n          {children as React.ReactElement}\n        </ResponsiveContainer>\n      </div>\n    </ChartContext.Provider>\n  )\n}\n\nexport type ChartTooltipProps = React.ComponentProps<typeof RechartsTooltip>\n\n/** Recharts Tooltip，默认内容是 ChartTooltipContent */\nexport function ChartTooltip({\n  isAnimationActive = false,\n  wrapperStyle,\n  content = <ChartTooltipContent />,\n  ...props\n}: ChartTooltipProps) {\n  return (\n    <RechartsTooltip\n      isAnimationActive={isAnimationActive}\n      wrapperStyle={{ outline: 'none', zIndex: 30, ...wrapperStyle }}\n      content={content}\n      {...props}\n    />\n  )\n}\n\nexport interface ChartTooltipContentProps\n  extends Omit<React.ComponentProps<'div'>, 'children' | 'content'> {\n  active?: boolean\n  payload?: readonly TooltipPayloadEntry[]\n  label?: React.ReactNode\n  /** 序列标记的样式 */\n  indicator?: 'dot' | 'line' | 'dashed'\n  /** 浮层底色：白底或深色 */\n  surface?: 'white' | 'ink'\n  /** 紧凑尺寸，用在迷你图上 */\n  compact?: boolean\n  hideLabel?: boolean\n  hideIndicator?: boolean\n  /** config 没写单位时的默认单位 */\n  unit?: string\n  /** 从数据项里取作 config 键的字段，默认用 dataKey */\n  nameKey?: string\n  labelFormatter?: (label: React.ReactNode, payload?: readonly TooltipPayloadEntry[]) => React.ReactNode\n  valueFormatter?: (value: number | string, name?: string, item?: unknown) => React.ReactNode\n}\n\nexport function ChartTooltipContent({\n  active,\n  payload,\n  label,\n  indicator = 'dot',\n  surface = 'white',\n  compact = false,\n  hideLabel = false,\n  hideIndicator = false,\n  unit,\n  nameKey,\n  labelFormatter,\n  valueFormatter,\n  className,\n  ...props\n}: ChartTooltipContentProps) {\n  const { config } = useChart()\n\n  if (!active || !payload || payload.length === 0) {\n    return null\n  }\n\n  const isInk = surface === 'ink'\n  const formattedLabel = labelFormatter ? labelFormatter(label, payload) : label\n\n  return (\n    <div\n      data-slot=\"chart-tooltip\"\n      className={cn(\n        'pointer-events-none tabular-nums',\n        compact ? 'min-w-26 rounded-item px-2.5 py-1.5 text-[12px]' : 'min-w-36 rounded-inner px-3.5 py-2.5 text-[12px]',\n        isInk\n          ? 'glaze-on-dark border border-glaze-n0/10 bg-glaze-ink text-glaze-n0 shadow-glaze-overlay'\n          : 'glaze-elevated border border-glaze-n100 bg-glaze-n0 text-glaze-n900 shadow-glaze-overlay',\n        className,\n      )}\n      {...pickDomProps(props)}\n    >\n      {!hideLabel && formattedLabel !== undefined && formattedLabel !== null && formattedLabel !== '' && (\n        <div\n          data-slot=\"chart-tooltip-label\"\n          className={cn(\n            'font-semibold',\n            compact ? 'mb-1 text-[12px]' : 'mb-1.5 text-[12px]',\n            isInk ? 'text-glaze-n0/70' : 'text-glaze-n700',\n          )}\n        >\n          {formattedLabel}\n        </div>\n      )}\n      <div className={cn('flex flex-col', compact ? 'gap-1' : 'gap-1.5')}>\n        {payload.map((entry, idx) => {\n          const entryPayload = entry.payload as Record<string, unknown> | undefined\n          const dataKey = String(\n            (nameKey && entryPayload?.[nameKey]) ?? entry.dataKey ?? entry.name ?? idx,\n          )\n          const cfg = config[dataKey] ?? config[String(entry.name ?? '')]\n          const swatchColor =\n            (entry.color && entry.color !== 'none' ? entry.color : undefined) ??\n            (typeof entryPayload?.fill === 'string' ? entryPayload.fill : undefined) ??\n            cfg?.color ??\n            (cfg?.hue ? HUE_PALETTES[cfg.hue][500] : undefined) ??\n            DATAVIZ_PALETTES.categorical[idx % DATAVIZ_PALETTES.categorical.length]\n\n          const displayName = cfg?.label ?? entry.name ?? dataKey\n          const rawVal = entry.value\n          const itemUnit = cfg?.unit ?? unit\n          const formattedVal =\n            valueFormatter && rawVal !== undefined && rawVal !== null\n              ? valueFormatter(rawVal as number | string, String(displayName), entry)\n              : typeof rawVal === 'number'\n                ? `${rawVal.toLocaleString('en-US')}${itemUnit ? ` ${itemUnit}` : ''}`\n                : `${rawVal ?? ''}${itemUnit ? ` ${itemUnit}` : ''}`\n          const Icon = cfg?.icon\n\n          return (\n            <div\n              key={`${dataKey}-${idx}`}\n              data-slot=\"chart-tooltip-item\"\n              className=\"flex items-center justify-between gap-3\"\n            >\n              <div className=\"flex min-w-0 items-center gap-1.5\">\n                {Icon ? (\n                  <Icon className=\"size-3 shrink-0\" />\n                ) : (\n                  !hideIndicator && (\n                    <>\n                      {indicator === 'dot' && (\n                        <span\n                          className=\"h-2 w-2 shrink-0 rounded-full\"\n                          style={{ backgroundColor: swatchColor }}\n                        />\n                      )}\n                      {indicator === 'line' && (\n                        <span\n                          className=\"h-3 w-1 shrink-0 rounded-full\"\n                          style={{ backgroundColor: swatchColor }}\n                        />\n                      )}\n                      {indicator === 'dashed' && (\n                        <span\n                          className=\"h-0 w-3 shrink-0 border-t-2 border-dashed\"\n                          style={{ borderColor: swatchColor }}\n                        />\n                      )}\n                    </>\n                  )\n                )}\n                <span className={cn('truncate', isInk ? 'text-glaze-n0/80' : 'text-glaze-n700')}>\n                  {displayName}\n                </span>\n              </div>\n              <span\n                className={cn(\n                  'shrink-0 font-glaze-display font-bold whitespace-nowrap',\n                  isInk ? 'text-glaze-n0' : 'text-glaze-n900',\n                )}\n              >\n                {formattedVal}\n              </span>\n            </div>\n          )\n        })}\n      </div>\n    </div>\n  )\n}\n\nexport type ChartLegendProps = React.ComponentProps<typeof RechartsLegend>\n\n/** Recharts Legend，默认内容是 ChartLegendContent，按 config 的顺序排列 */\nexport function ChartLegend({\n  content = <ChartLegendContent />,\n  itemSorter,\n  ...props\n}: ChartLegendProps) {\n  const { config } = useChart()\n  const configOrder = React.useMemo(() => chartLegendOrder(Object.keys(config)), [config])\n  return (\n    <RechartsLegend\n      content={content}\n      itemSorter={itemSorter === undefined ? configOrder : itemSorter}\n      {...props}\n    />\n  )\n}\n\nexport interface ChartLegendContentProps\n  extends Omit<React.ComponentProps<'div'>, 'children' | 'content'> {\n  payload?: readonly LegendPayload[]\n  verticalAlign?: 'top' | 'middle' | 'bottom'\n  align?: 'left' | 'center' | 'right'\n  layout?: 'horizontal' | 'vertical'\n  /** 从数据项里取作 config 键的字段，默认用 dataKey */\n  nameKey?: string\n  hideIcon?: boolean\n  /** 点击图例项时回传它的 dataKey；传了图例项就是可切换的按钮 */\n  onToggleKey?: (key: string) => void\n}\n\nexport function ChartLegendContent({\n  payload,\n  verticalAlign = 'bottom',\n  align = 'center',\n  layout = 'horizontal',\n  nameKey,\n  hideIcon = false,\n  onToggleKey,\n  className,\n  style,\n  ...props\n}: ChartLegendContentProps) {\n  const { config, theme } = useChart()\n\n  if (!payload?.length) return null\n\n  return (\n    <div\n      data-slot=\"chart-legend\"\n      className={cn(\n        'flex flex-wrap items-center gap-x-4 gap-y-1.5 text-[12px]',\n        layout === 'vertical' && 'flex-col items-start',\n        verticalAlign === 'top' ? 'pb-2.5' : verticalAlign === 'bottom' && 'pt-3',\n        align === 'center' && 'justify-center',\n        align === 'right' && 'justify-end',\n        className,\n      )}\n      style={{ color: theme.axisColor, ...style }}\n      {...pickDomProps(props)}\n    >\n      {payload\n        .filter((item) => item.type !== 'none')\n        .map((item, idx) => {\n          const itemPayload = item.payload as Record<string, unknown> | undefined\n          const key = String(\n            (nameKey && itemPayload?.[nameKey]) ?? item.dataKey ?? item.value ?? idx,\n          )\n          const cfg = config[key] ?? config[String(item.value ?? '')]\n          const color = item.color ?? cfg?.color\n          const dashed = Boolean(itemPayload?.strokeDasharray)\n          const Icon = cfg?.icon\n          const isHidden = Boolean(item.inactive)\n          const content = (\n            <>\n              {Icon ? (\n                <Icon className=\"size-3 shrink-0\" />\n              ) : (\n                !hideIcon &&\n                (dashed ? (\n                  <span\n                    className=\"w-3.5 shrink-0 border-t-2 border-dashed\"\n                    style={{ borderColor: color }}\n                  />\n                ) : (\n                  <span\n                    className=\"h-2.5 w-2.5 shrink-0 rounded-full\"\n                    style={{ backgroundColor: color }}\n                  />\n                ))\n              )}\n              <span className=\"font-medium whitespace-nowrap\">{cfg?.label ?? item.value}</span>\n            </>\n          )\n\n          if (!onToggleKey) {\n            return (\n              <span\n                key={`${key}-${idx}`}\n                data-slot=\"chart-legend-item\"\n                className=\"inline-flex items-center gap-1.5\"\n              >\n                {content}\n              </span>\n            )\n          }\n\n          return (\n            <button\n              key={`${key}-${idx}`}\n              type=\"button\"\n              data-slot=\"chart-legend-item\"\n              onClick={() => onToggleKey(key)}\n              aria-pressed={!isHidden}\n              className={cn(\n                'inline-flex cursor-pointer items-center gap-1.5 rounded-full border-0 bg-transparent px-2 py-0.5 text-inherit transition-opacity glaze-focus',\n                isHidden ? 'opacity-40 line-through' : 'opacity-100 hover:opacity-80',\n              )}\n            >\n              {content}\n            </button>\n          )\n        })}\n    </div>\n  )\n}\n\nexport type ChartCenterProps = React.ComponentProps<'div'>\n\n/** 叠在饼图、环形图中心的内容，放在 Recharts 图表内部 */\nexport function ChartCenter({ className, children, ...props }: ChartCenterProps) {\n  const area = usePlotArea()\n  if (!area) return null\n  return (\n    <foreignObject\n      x={area.x}\n      y={area.y}\n      width={area.width}\n      height={area.height}\n      overflow=\"visible\"\n      pointerEvents=\"none\"\n    >\n      <div\n        data-slot=\"chart-center\"\n        className={cn(\n          'pointer-events-none flex h-full w-full flex-col items-center justify-center text-center',\n          className,\n        )}\n        {...props}\n      >\n        {children}\n      </div>\n    </foreignObject>\n  )\n}\n\n/** 记录被图例隐藏的序列 */\nexport function useChartHiddenKeys() {\n  const [hiddenKeys, setHiddenKeys] = React.useState<ReadonlySet<string>>(() => new Set())\n  const toggleKey = React.useCallback((key: string) => {\n    setHiddenKeys((prev) => {\n      const next = new Set(prev)\n      if (next.has(key)) next.delete(key)\n      else next.add(key)\n      return next\n    })\n  }, [])\n  return [hiddenKeys, toggleKey] as const\n}\n"
   },
   "area-chart": {
     "slug": "area-chart",
@@ -10832,6 +10832,13 @@
               "description": ""
             },
             {
+              "name": "annotations",
+              "type": "{ x: string | number; label?: string; hue?: Hue; color?: string }[]",
+              "required": false,
+              "defaultValue": null,
+              "description": "竖向事件标注线（如版本发布、上次访问、预测起点）"
+            },
+            {
               "name": "xAxisTicks",
               "type": "(string | number)[]",
               "required": false,
@@ -10970,7 +10977,7 @@
       ],
       "typeAliases": []
     },
-    "sourceCode": "import * as React from 'react'\nimport {\n  Area,\n  AreaChart as RechartsAreaChart,\n  CartesianGrid,\n  ReferenceLine,\n  XAxis,\n  YAxis,\n} from 'recharts'\nimport { cn } from 'cn'\nimport type { Hue, TileTone } from '@/lib/tokens'\nimport {\n  CHART_ANIMATION_DURATION,\n  CHART_ANIMATION_EASING,\n  ChartContainer,\n  ChartLegend,\n  ChartLegendContent,\n  ChartTooltip,\n  ChartTooltipContent,\n  chartLegendOrder,\n  resolveSeriesColor,\n  useChartHiddenKeys,\n  useChartTheme,\n  type ChartConfig,\n} from '@/components/ui/chart'\n\nexport interface AreaChartProps extends Omit<React.ComponentProps<'div'>, 'children'> {\n  data: readonly object[]\n  xKey: string\n  series: AreaSeries[]\n  config?: ChartConfig\n  tone?: TileTone\n  curve?: 'monotone' | 'natural' | 'linear' | 'step' | 'stepAfter'\n  stacked?: boolean\n  gradient?: boolean\n  showGrid?: boolean\n  showXAxis?: boolean\n  showYAxis?: boolean\n  showTooltip?: boolean\n  showLegend?: boolean\n  /** 点图例显示 / 隐藏序列 */\n  interactiveLegend?: boolean\n  showDots?: boolean\n  referenceLine?: { y: number; label?: string; color?: string }\n  xAxisTicks?: (string | number)[]\n  xTickFormatter?: (value: unknown) => string\n  yTickFormatter?: (value: unknown) => string\n  valueFormatter?: (value: number | string, name?: string) => React.ReactNode\n  labelFormatter?: (label: React.ReactNode) => React.ReactNode\n  yDomain?: [number | 'auto' | 'dataMin' | 'dataMax', number | 'auto' | 'dataMin' | 'dataMax']\n  yAxisWidth?: number | 'auto'\n  margin?: { top?: number; right?: number; bottom?: number; left?: number }\n  animate?: boolean\n  /** 追加到 Recharts 图表里的元素，如 ReferenceArea、自定义的 ChartTooltip */\n  children?: React.ReactNode\n}\n\nexport interface AreaSeries {\n  dataKey: string\n  label?: string\n  color?: string\n  hue?: Hue\n  unit?: string\n  fillOpacity?: number\n  strokeWidth?: number\n  dashed?: boolean\n}\n\nexport function AreaChart({\n  data,\n  xKey,\n  series,\n  config,\n  tone,\n  curve = 'monotone',\n  stacked = false,\n  gradient = true,\n  showGrid = true,\n  showXAxis = true,\n  showYAxis = false,\n  showTooltip = true,\n  showLegend = false,\n  interactiveLegend = true,\n  showDots = false,\n  referenceLine,\n  xAxisTicks,\n  xTickFormatter,\n  yTickFormatter,\n  valueFormatter,\n  labelFormatter,\n  yDomain,\n  yAxisWidth = 'auto',\n  margin,\n  animate = true,\n  className,\n  children,\n  ...props\n}: AreaChartProps) {\n  const uid = React.useId().replace(/:/g, '')\n  const theme = useChartTheme(tone)\n  const [hiddenKeys, toggleKey] = useChartHiddenKeys()\n\n  const resolvedSeries = React.useMemo(\n    () =>\n      series.map((s, idx) => ({\n        ...s,\n        resolvedColor: resolveSeriesColor(s.dataKey, idx, config, s.color, s.hue),\n        resolvedLabel: s.label ?? config?.[s.dataKey]?.label ?? s.dataKey,\n      })),\n    [series, config],\n  )\n\n  const mergedConfig = React.useMemo<ChartConfig>(() => {\n    const out: ChartConfig = { ...config }\n    resolvedSeries.forEach((s) => {\n      out[s.dataKey] = {\n        ...out[s.dataKey],\n        label: s.resolvedLabel,\n        color: s.resolvedColor,\n        unit: s.unit ?? out[s.dataKey]?.unit,\n      }\n    })\n    return out\n  }, [config, resolvedSeries])\n\n  const chartMargin = {\n    top: margin?.top ?? 8,\n    right: margin?.right ?? 12,\n    bottom: margin?.bottom ?? (showXAxis ? 0 : 4),\n    left: margin?.left ?? (showYAxis ? 4 : showXAxis ? 12 : 4),\n  }\n\n  return (\n    <ChartContainer\n      config={mergedConfig}\n      tone={tone}\n      className={cn('aspect-auto', showLegend ? 'h-63' : 'h-55', className)}\n      {...props}\n    >\n      <RechartsAreaChart data={data} margin={chartMargin}>\n        {gradient && (\n          <defs>\n            {resolvedSeries.map((s) => {\n              const topOpacity = s.fillOpacity ?? (stacked ? 0.36 : 0.24)\n              return (\n                <linearGradient\n                  key={s.dataKey}\n                  id={`glaze-area-${uid}-${s.dataKey}`}\n                  x1=\"0\"\n                  y1=\"0\"\n                  x2=\"0\"\n                  y2=\"1\"\n                >\n                  <stop offset=\"0%\" stopColor={s.resolvedColor} stopOpacity={topOpacity} />\n                  <stop offset=\"96%\" stopColor={s.resolvedColor} stopOpacity={0.01} />\n                </linearGradient>\n              )\n            })}\n          </defs>\n        )}\n\n        {showLegend && (\n          <ChartLegend\n            verticalAlign=\"top\"\n            align=\"left\"\n            wrapperStyle={{ top: 0, left: 0, width: '100%' }}\n            itemSorter={chartLegendOrder(series.map((s) => s.dataKey))}\n            content={<ChartLegendContent onToggleKey={interactiveLegend ? toggleKey : undefined} />}\n          />\n        )}\n\n        {showGrid && (\n          <CartesianGrid vertical={false} stroke={theme.gridColor} strokeDasharray=\"3 4\" />\n        )}\n\n        {showXAxis && (\n          <XAxis\n            dataKey={xKey}\n            ticks={xAxisTicks}\n            axisLine={false}\n            tickLine={false}\n            tickMargin={8}\n            padding={{ left: 6, right: 6 }}\n            tick={{ fill: theme.axisColor }}\n            tickFormatter={xTickFormatter ? (v) => xTickFormatter(v) : undefined}\n          />\n        )}\n\n        {(showYAxis || Boolean(referenceLine)) && (\n          <YAxis\n            hide={!showYAxis}\n            width={yAxisWidth}\n            domain={\n              yDomain ??\n              (referenceLine\n                ? [0, (dataMax: number) => Math.max(dataMax, Math.ceil(referenceLine.y * 1.12))]\n                : undefined)\n            }\n            axisLine={false}\n            tickLine={false}\n            tickMargin={6}\n            tick={{ fill: theme.axisColor }}\n            tickFormatter={yTickFormatter ? (v) => yTickFormatter(v) : undefined}\n          />\n        )}\n\n        {referenceLine && (\n          <ReferenceLine\n            y={referenceLine.y}\n            ifOverflow=\"extendDomain\"\n            stroke={referenceLine.color ?? theme.cursorStroke}\n            strokeDasharray=\"4 4\"\n            strokeWidth={1.5}\n            label={\n              referenceLine.label\n                ? {\n                    value: referenceLine.label,\n                    position: 'insideTopRight',\n                    fill: referenceLine.color ?? theme.axisColor,\n                    fontSize: 12,\n                    fontWeight: 600,\n                  }\n                : undefined\n            }\n          />\n        )}\n\n        {showTooltip && (\n          <ChartTooltip\n            cursor={{ stroke: theme.cursorStroke, strokeWidth: 1.25, strokeDasharray: '4 4' }}\n            content={\n              <ChartTooltipContent valueFormatter={valueFormatter} labelFormatter={labelFormatter} />\n            }\n          />\n        )}\n\n        {resolvedSeries.map((s) => (\n          <Area\n            key={s.dataKey}\n            hide={hiddenKeys.has(s.dataKey)}\n            type={curve}\n            dataKey={s.dataKey}\n            name={String(s.resolvedLabel)}\n            stackId={stacked ? 'glaze-stack' : undefined}\n            stroke={s.resolvedColor}\n            strokeWidth={s.strokeWidth ?? 2.5}\n            strokeDasharray={s.dashed ? '5 4' : undefined}\n            strokeLinecap=\"round\"\n            fill={gradient ? `url(#glaze-area-${uid}-${s.dataKey})` : s.resolvedColor}\n            fillOpacity={gradient ? 1 : (s.fillOpacity ?? 0.16)}\n            dot={\n              showDots\n                ? { r: 3.5, fill: theme.tile.bg, stroke: s.resolvedColor, strokeWidth: 2 }\n                : false\n            }\n            activeDot={{ r: 4.5, fill: s.resolvedColor, stroke: theme.tile.bg, strokeWidth: 2 }}\n            isAnimationActive={animate}\n            animationDuration={CHART_ANIMATION_DURATION}\n            animationEasing={CHART_ANIMATION_EASING}\n          />\n        ))}\n\n        {children}\n      </RechartsAreaChart>\n    </ChartContainer>\n  )\n}\n"
+    "sourceCode": "import * as React from 'react'\nimport {\n  Area,\n  AreaChart as RechartsAreaChart,\n  CartesianGrid,\n  ReferenceLine,\n  XAxis,\n  YAxis,\n} from 'recharts'\nimport { cn } from 'cn'\nimport { HUE_PALETTES, type Hue, type TileTone } from '@/lib/tokens'\nimport {\n  CHART_ANIMATION_DURATION,\n  CHART_ANIMATION_EASING,\n  ChartContainer,\n  ChartLegend,\n  ChartLegendContent,\n  ChartTooltip,\n  ChartTooltipContent,\n  chartLegendOrder,\n  resolveSeriesColor,\n  useChartHiddenKeys,\n  useChartTheme,\n  type ChartConfig,\n} from '@/components/ui/chart'\n\nexport interface AreaChartProps extends Omit<React.ComponentProps<'div'>, 'children'> {\n  data: readonly object[]\n  xKey: string\n  series: AreaSeries[]\n  config?: ChartConfig\n  tone?: TileTone\n  curve?: 'monotone' | 'natural' | 'linear' | 'step' | 'stepAfter'\n  stacked?: boolean\n  gradient?: boolean\n  showGrid?: boolean\n  showXAxis?: boolean\n  showYAxis?: boolean\n  showTooltip?: boolean\n  showLegend?: boolean\n  /** 点图例显示 / 隐藏序列 */\n  interactiveLegend?: boolean\n  showDots?: boolean\n  referenceLine?: { y: number; label?: string; color?: string }\n  /** 竖向事件标注线（如版本发布、上次访问、预测起点） */\n  annotations?: { x: string | number; label?: string; hue?: Hue; color?: string }[]\n  xAxisTicks?: (string | number)[]\n  xTickFormatter?: (value: unknown) => string\n  yTickFormatter?: (value: unknown) => string\n  valueFormatter?: (value: number | string, name?: string) => React.ReactNode\n  labelFormatter?: (label: React.ReactNode) => React.ReactNode\n  yDomain?: [number | 'auto' | 'dataMin' | 'dataMax', number | 'auto' | 'dataMin' | 'dataMax']\n  yAxisWidth?: number | 'auto'\n  margin?: { top?: number; right?: number; bottom?: number; left?: number }\n  animate?: boolean\n  /** 追加到 Recharts 图表里的元素，如 ReferenceArea、自定义的 ChartTooltip */\n  children?: React.ReactNode\n}\n\nexport interface AreaSeries {\n  dataKey: string\n  label?: string\n  color?: string\n  hue?: Hue\n  unit?: string\n  fillOpacity?: number\n  strokeWidth?: number\n  dashed?: boolean\n}\n\nexport function AreaChart({\n  data,\n  xKey,\n  series,\n  config,\n  tone,\n  curve = 'monotone',\n  stacked = false,\n  gradient = true,\n  showGrid = true,\n  showXAxis = true,\n  showYAxis = false,\n  showTooltip = true,\n  showLegend = false,\n  interactiveLegend = true,\n  showDots = false,\n  referenceLine,\n  annotations,\n  xAxisTicks,\n  xTickFormatter,\n  yTickFormatter,\n  valueFormatter,\n  labelFormatter,\n  yDomain,\n  yAxisWidth = 'auto',\n  margin,\n  animate = true,\n  className,\n  children,\n  ...props\n}: AreaChartProps) {\n  const uid = React.useId().replace(/:/g, '')\n  const theme = useChartTheme(tone)\n  const [hiddenKeys, toggleKey] = useChartHiddenKeys()\n\n  const resolvedSeries = React.useMemo(\n    () =>\n      series.map((s, idx) => ({\n        ...s,\n        resolvedColor: resolveSeriesColor(s.dataKey, idx, config, s.color, s.hue),\n        resolvedLabel: s.label ?? config?.[s.dataKey]?.label ?? s.dataKey,\n      })),\n    [series, config],\n  )\n\n  const mergedConfig = React.useMemo<ChartConfig>(() => {\n    const out: ChartConfig = { ...config }\n    resolvedSeries.forEach((s) => {\n      out[s.dataKey] = {\n        ...out[s.dataKey],\n        label: s.resolvedLabel,\n        color: s.resolvedColor,\n        unit: s.unit ?? out[s.dataKey]?.unit,\n      }\n    })\n    return out\n  }, [config, resolvedSeries])\n\n  const chartMargin = {\n    top: margin?.top ?? 8,\n    right: margin?.right ?? 12,\n    bottom: margin?.bottom ?? (showXAxis ? 0 : 4),\n    left: margin?.left ?? (showYAxis ? 4 : showXAxis ? 12 : 4),\n  }\n\n  return (\n    <ChartContainer\n      config={mergedConfig}\n      tone={tone}\n      className={cn('aspect-auto', showLegend ? 'h-63' : 'h-55', className)}\n      {...props}\n    >\n      <RechartsAreaChart data={data} margin={chartMargin}>\n        {gradient && (\n          <defs>\n            {resolvedSeries.map((s) => {\n              const topOpacity = s.fillOpacity ?? (stacked ? 0.36 : 0.24)\n              return (\n                <linearGradient\n                  key={s.dataKey}\n                  id={`glaze-area-${uid}-${s.dataKey}`}\n                  x1=\"0\"\n                  y1=\"0\"\n                  x2=\"0\"\n                  y2=\"1\"\n                >\n                  <stop offset=\"0%\" stopColor={s.resolvedColor} stopOpacity={topOpacity} />\n                  <stop offset=\"96%\" stopColor={s.resolvedColor} stopOpacity={0.01} />\n                </linearGradient>\n              )\n            })}\n          </defs>\n        )}\n\n        {showLegend && (\n          <ChartLegend\n            verticalAlign=\"top\"\n            align=\"left\"\n            wrapperStyle={{ top: 0, left: 0, width: '100%' }}\n            itemSorter={chartLegendOrder(series.map((s) => s.dataKey))}\n            content={<ChartLegendContent onToggleKey={interactiveLegend ? toggleKey : undefined} />}\n          />\n        )}\n\n        {showGrid && (\n          <CartesianGrid vertical={false} stroke={theme.gridColor} strokeDasharray=\"3 4\" />\n        )}\n\n        {showXAxis && (\n          <XAxis\n            dataKey={xKey}\n            ticks={xAxisTicks}\n            axisLine={false}\n            tickLine={false}\n            tickMargin={8}\n            padding={{ left: 6, right: 6 }}\n            tick={{ fill: theme.axisColor }}\n            tickFormatter={xTickFormatter ? (v) => xTickFormatter(v) : undefined}\n          />\n        )}\n\n        {(showYAxis || Boolean(referenceLine)) && (\n          <YAxis\n            hide={!showYAxis}\n            width={yAxisWidth}\n            domain={\n              yDomain ??\n              (referenceLine\n                ? [0, (dataMax: number) => Math.max(dataMax, Math.ceil(referenceLine.y * 1.12))]\n                : undefined)\n            }\n            axisLine={false}\n            tickLine={false}\n            tickMargin={6}\n            tick={{ fill: theme.axisColor }}\n            tickFormatter={yTickFormatter ? (v) => yTickFormatter(v) : undefined}\n          />\n        )}\n\n        {referenceLine && (\n          <ReferenceLine\n            y={referenceLine.y}\n            ifOverflow=\"extendDomain\"\n            stroke={referenceLine.color ?? theme.cursorStroke}\n            strokeDasharray=\"4 4\"\n            strokeWidth={1.5}\n            label={\n              referenceLine.label\n                ? {\n                    value: referenceLine.label,\n                    position: 'insideTopRight',\n                    fill: referenceLine.color ?? theme.axisColor,\n                    fontSize: 12,\n                    fontWeight: 600,\n                  }\n                : undefined\n            }\n          />\n        )}\n\n        {annotations?.map((ann, idx) => {\n          const stroke = ann.color ?? (ann.hue ? HUE_PALETTES[ann.hue][500] : theme.cursorStroke)\n          const labelFill = ann.color ?? (ann.hue ? HUE_PALETTES[ann.hue][700] : theme.axisColor)\n          return (\n            <ReferenceLine\n              key={`${String(ann.x)}-${idx}`}\n              x={ann.x}\n              stroke={stroke}\n              strokeDasharray=\"4 4\"\n              strokeWidth={1.5}\n              label={\n                ann.label\n                  ? {\n                      value: ann.label,\n                      position: 'insideTopRight',\n                      fill: labelFill,\n                      fontSize: 11,\n                      fontWeight: 600,\n                    }\n                  : undefined\n              }\n            />\n          )\n        })}\n\n        {showTooltip && (\n          <ChartTooltip\n            cursor={{ stroke: theme.cursorStroke, strokeWidth: 1.25, strokeDasharray: '4 4' }}\n            content={\n              <ChartTooltipContent valueFormatter={valueFormatter} labelFormatter={labelFormatter} />\n            }\n          />\n        )}\n\n        {resolvedSeries.map((s) => (\n          <Area\n            key={s.dataKey}\n            hide={hiddenKeys.has(s.dataKey)}\n            type={curve}\n            dataKey={s.dataKey}\n            name={String(s.resolvedLabel)}\n            stackId={stacked ? 'glaze-stack' : undefined}\n            stroke={s.resolvedColor}\n            strokeWidth={s.strokeWidth ?? 2.5}\n            strokeDasharray={s.dashed ? '5 4' : undefined}\n            strokeLinecap=\"round\"\n            fill={gradient ? `url(#glaze-area-${uid}-${s.dataKey})` : s.resolvedColor}\n            fillOpacity={gradient ? 1 : (s.fillOpacity ?? 0.16)}\n            dot={\n              showDots\n                ? { r: 3.5, fill: theme.tile.bg, stroke: s.resolvedColor, strokeWidth: 2 }\n                : false\n            }\n            activeDot={{ r: 4.5, fill: s.resolvedColor, stroke: theme.tile.bg, strokeWidth: 2 }}\n            isAnimationActive={animate}\n            animationDuration={CHART_ANIMATION_DURATION}\n            animationEasing={CHART_ANIMATION_EASING}\n          />\n        ))}\n\n        {children}\n      </RechartsAreaChart>\n    </ChartContainer>\n  )\n}\n"
   },
   "line-chart": {
     "slug": "line-chart",
@@ -11106,6 +11113,13 @@
               "required": false,
               "defaultValue": null,
               "description": ""
+            },
+            {
+              "name": "annotations",
+              "type": "{ x: string | number; label?: string; hue?: Hue; color?: string }[]",
+              "required": false,
+              "defaultValue": null,
+              "description": "竖向事件标注线（如版本发布、上次访问、预测起点）"
             },
             {
               "name": "xAxisTicks",
@@ -11246,7 +11260,7 @@
       ],
       "typeAliases": []
     },
-    "sourceCode": "import * as React from 'react'\nimport {\n  CartesianGrid,\n  Line,\n  LineChart as RechartsLineChart,\n  ReferenceLine,\n  XAxis,\n  YAxis,\n} from 'recharts'\nimport { cn } from 'cn'\nimport type { Hue, TileTone } from '@/lib/tokens'\nimport {\n  CHART_ANIMATION_DURATION,\n  CHART_ANIMATION_EASING,\n  ChartContainer,\n  ChartLegend,\n  ChartLegendContent,\n  ChartTooltip,\n  ChartTooltipContent,\n  chartLegendOrder,\n  resolveSeriesColor,\n  useChartHiddenKeys,\n  useChartTheme,\n  type ChartConfig,\n} from '@/components/ui/chart'\n\nexport interface LineChartProps extends Omit<React.ComponentProps<'div'>, 'children'> {\n  data: readonly object[]\n  xKey: string\n  series: LineSeries[]\n  config?: ChartConfig\n  tone?: TileTone\n  curve?: 'monotone' | 'natural' | 'linear' | 'step' | 'stepAfter'\n  showGrid?: boolean\n  showXAxis?: boolean\n  showYAxis?: boolean\n  showTooltip?: boolean\n  showLegend?: boolean\n  /** 点图例显示 / 隐藏序列 */\n  interactiveLegend?: boolean\n  showDots?: boolean\n  connectNulls?: boolean\n  referenceLine?: { y: number; label?: string; color?: string }\n  xAxisTicks?: (string | number)[]\n  xTickFormatter?: (value: unknown) => string\n  yTickFormatter?: (value: unknown) => string\n  valueFormatter?: (value: number | string, name?: string) => React.ReactNode\n  labelFormatter?: (label: React.ReactNode) => React.ReactNode\n  yDomain?: [number | 'auto' | 'dataMin' | 'dataMax', number | 'auto' | 'dataMin' | 'dataMax']\n  yAxisWidth?: number | 'auto'\n  margin?: { top?: number; right?: number; bottom?: number; left?: number }\n  animate?: boolean\n  /** 追加到 Recharts 图表里的元素，如 ReferenceArea、自定义的 ChartTooltip */\n  children?: React.ReactNode\n}\n\nexport interface LineSeries {\n  dataKey: string\n  label?: string\n  color?: string\n  hue?: Hue\n  unit?: string\n  dashed?: boolean\n  strokeWidth?: number\n  showDots?: boolean\n}\n\nexport function LineChart({\n  data,\n  xKey,\n  series,\n  config,\n  tone,\n  curve = 'monotone',\n  showGrid = true,\n  showXAxis = true,\n  showYAxis = false,\n  showTooltip = true,\n  showLegend = false,\n  interactiveLegend = true,\n  showDots = false,\n  connectNulls = true,\n  referenceLine,\n  xAxisTicks,\n  xTickFormatter,\n  yTickFormatter,\n  valueFormatter,\n  labelFormatter,\n  yDomain,\n  yAxisWidth = 'auto',\n  margin,\n  animate = true,\n  className,\n  children,\n  ...props\n}: LineChartProps) {\n  const theme = useChartTheme(tone)\n  const [hiddenKeys, toggleKey] = useChartHiddenKeys()\n\n  const resolvedSeries = React.useMemo(\n    () =>\n      series.map((s, idx) => ({\n        ...s,\n        resolvedColor: resolveSeriesColor(s.dataKey, idx, config, s.color, s.hue),\n        resolvedLabel: s.label ?? config?.[s.dataKey]?.label ?? s.dataKey,\n      })),\n    [series, config],\n  )\n\n  const mergedConfig = React.useMemo<ChartConfig>(() => {\n    const out: ChartConfig = { ...config }\n    resolvedSeries.forEach((s) => {\n      out[s.dataKey] = {\n        ...out[s.dataKey],\n        label: s.resolvedLabel,\n        color: s.resolvedColor,\n        unit: s.unit ?? out[s.dataKey]?.unit,\n      }\n    })\n    return out\n  }, [config, resolvedSeries])\n\n  const chartMargin = {\n    top: margin?.top ?? 8,\n    right: margin?.right ?? 12,\n    bottom: margin?.bottom ?? (showXAxis ? 0 : 4),\n    left: margin?.left ?? (showYAxis ? 4 : showXAxis ? 12 : 4),\n  }\n\n  return (\n    <ChartContainer\n      config={mergedConfig}\n      tone={tone}\n      className={cn('aspect-auto', showLegend ? 'h-63' : 'h-55', className)}\n      {...props}\n    >\n      <RechartsLineChart data={data} margin={chartMargin}>\n        {showLegend && (\n          <ChartLegend\n            verticalAlign=\"top\"\n            align=\"left\"\n            wrapperStyle={{ top: 0, left: 0, width: '100%' }}\n            itemSorter={chartLegendOrder(series.map((s) => s.dataKey))}\n            content={<ChartLegendContent onToggleKey={interactiveLegend ? toggleKey : undefined} />}\n          />\n        )}\n\n        {showGrid && (\n          <CartesianGrid\n            vertical={false}\n            stroke={theme.gridColor}\n            strokeDasharray=\"3 4\"\n          />\n        )}\n\n        {showXAxis && (\n          <XAxis\n            dataKey={xKey}\n            ticks={xAxisTicks}\n            axisLine={false}\n            tickLine={false}\n            tickMargin={8}\n            padding={{ left: 6, right: 6 }}\n            tick={{ fill: theme.axisColor }}\n            tickFormatter={xTickFormatter ? (v) => xTickFormatter(v) : undefined}\n          />\n        )}\n\n        {(showYAxis || Boolean(referenceLine)) && (\n          <YAxis\n            hide={!showYAxis}\n            width={yAxisWidth}\n            domain={\n              yDomain ??\n              (referenceLine\n                ? [0, (dataMax: number) => Math.max(dataMax, Math.ceil(referenceLine.y * 1.12))]\n                : undefined)\n            }\n            axisLine={false}\n            tickLine={false}\n            tickMargin={6}\n            tick={{ fill: theme.axisColor }}\n            tickFormatter={yTickFormatter ? (v) => yTickFormatter(v) : undefined}\n          />\n        )}\n\n        {referenceLine && (\n          <ReferenceLine\n            y={referenceLine.y}\n            ifOverflow=\"extendDomain\"\n            stroke={referenceLine.color ?? theme.cursorStroke}\n            strokeDasharray=\"4 4\"\n            strokeWidth={1.5}\n            label={\n              referenceLine.label\n                ? {\n                    value: referenceLine.label,\n                    position: 'insideTopRight',\n                    fill: referenceLine.color ?? theme.axisColor,\n                    fontSize: 12,\n                    fontWeight: 600,\n                  }\n                : undefined\n            }\n          />\n        )}\n\n        {showTooltip && (\n          <ChartTooltip\n            cursor={{\n              stroke: theme.cursorStroke,\n              strokeWidth: 1.25,\n              strokeDasharray: '4 4',\n            }}\n            content={<ChartTooltipContent valueFormatter={valueFormatter} labelFormatter={labelFormatter} />}\n          />\n        )}\n\n        {resolvedSeries.map((s) => {\n          const dotsEnabled = s.showDots ?? showDots\n          return (\n            <Line\n              key={s.dataKey}\n              hide={hiddenKeys.has(s.dataKey)}\n              type={curve}\n              dataKey={s.dataKey}\n              name={String(s.resolvedLabel)}\n              stroke={s.resolvedColor}\n              strokeWidth={s.strokeWidth ?? 2.5}\n              strokeDasharray={s.dashed ? '5 4' : undefined}\n              strokeLinecap=\"round\"\n              strokeLinejoin=\"round\"\n              connectNulls={connectNulls}\n              dot={\n                dotsEnabled\n                  ? { r: 3.5, fill: theme.tile.bg, stroke: s.resolvedColor, strokeWidth: 2 }\n                  : false\n              }\n              activeDot={{\n                r: 4.5,\n                fill: s.resolvedColor,\n                stroke: theme.tile.bg,\n                strokeWidth: 2,\n              }}\n              isAnimationActive={animate}\n              animationDuration={CHART_ANIMATION_DURATION}\n              animationEasing={CHART_ANIMATION_EASING}\n            />\n          )\n        })}\n        {children}\n      </RechartsLineChart>\n    </ChartContainer>\n  )\n}\n"
+    "sourceCode": "import * as React from 'react'\nimport {\n  CartesianGrid,\n  Line,\n  LineChart as RechartsLineChart,\n  ReferenceLine,\n  XAxis,\n  YAxis,\n} from 'recharts'\nimport { cn } from 'cn'\nimport { HUE_PALETTES, type Hue, type TileTone } from '@/lib/tokens'\nimport {\n  CHART_ANIMATION_DURATION,\n  CHART_ANIMATION_EASING,\n  ChartContainer,\n  ChartLegend,\n  ChartLegendContent,\n  ChartTooltip,\n  ChartTooltipContent,\n  chartLegendOrder,\n  resolveSeriesColor,\n  useChartHiddenKeys,\n  useChartTheme,\n  type ChartConfig,\n} from '@/components/ui/chart'\n\nexport interface LineChartProps extends Omit<React.ComponentProps<'div'>, 'children'> {\n  data: readonly object[]\n  xKey: string\n  series: LineSeries[]\n  config?: ChartConfig\n  tone?: TileTone\n  curve?: 'monotone' | 'natural' | 'linear' | 'step' | 'stepAfter'\n  showGrid?: boolean\n  showXAxis?: boolean\n  showYAxis?: boolean\n  showTooltip?: boolean\n  showLegend?: boolean\n  /** 点图例显示 / 隐藏序列 */\n  interactiveLegend?: boolean\n  showDots?: boolean\n  connectNulls?: boolean\n  referenceLine?: { y: number; label?: string; color?: string }\n  /** 竖向事件标注线（如版本发布、上次访问、预测起点） */\n  annotations?: { x: string | number; label?: string; hue?: Hue; color?: string }[]\n  xAxisTicks?: (string | number)[]\n  xTickFormatter?: (value: unknown) => string\n  yTickFormatter?: (value: unknown) => string\n  valueFormatter?: (value: number | string, name?: string) => React.ReactNode\n  labelFormatter?: (label: React.ReactNode) => React.ReactNode\n  yDomain?: [number | 'auto' | 'dataMin' | 'dataMax', number | 'auto' | 'dataMin' | 'dataMax']\n  yAxisWidth?: number | 'auto'\n  margin?: { top?: number; right?: number; bottom?: number; left?: number }\n  animate?: boolean\n  /** 追加到 Recharts 图表里的元素，如 ReferenceArea、自定义的 ChartTooltip */\n  children?: React.ReactNode\n}\n\nexport interface LineSeries {\n  dataKey: string\n  label?: string\n  color?: string\n  hue?: Hue\n  unit?: string\n  dashed?: boolean\n  strokeWidth?: number\n  showDots?: boolean\n}\n\nexport function LineChart({\n  data,\n  xKey,\n  series,\n  config,\n  tone,\n  curve = 'monotone',\n  showGrid = true,\n  showXAxis = true,\n  showYAxis = false,\n  showTooltip = true,\n  showLegend = false,\n  interactiveLegend = true,\n  showDots = false,\n  connectNulls = true,\n  referenceLine,\n  annotations,\n  xAxisTicks,\n  xTickFormatter,\n  yTickFormatter,\n  valueFormatter,\n  labelFormatter,\n  yDomain,\n  yAxisWidth = 'auto',\n  margin,\n  animate = true,\n  className,\n  children,\n  ...props\n}: LineChartProps) {\n  const theme = useChartTheme(tone)\n  const [hiddenKeys, toggleKey] = useChartHiddenKeys()\n\n  const resolvedSeries = React.useMemo(\n    () =>\n      series.map((s, idx) => ({\n        ...s,\n        resolvedColor: resolveSeriesColor(s.dataKey, idx, config, s.color, s.hue),\n        resolvedLabel: s.label ?? config?.[s.dataKey]?.label ?? s.dataKey,\n      })),\n    [series, config],\n  )\n\n  const mergedConfig = React.useMemo<ChartConfig>(() => {\n    const out: ChartConfig = { ...config }\n    resolvedSeries.forEach((s) => {\n      out[s.dataKey] = {\n        ...out[s.dataKey],\n        label: s.resolvedLabel,\n        color: s.resolvedColor,\n        unit: s.unit ?? out[s.dataKey]?.unit,\n      }\n    })\n    return out\n  }, [config, resolvedSeries])\n\n  const chartMargin = {\n    top: margin?.top ?? 8,\n    right: margin?.right ?? 12,\n    bottom: margin?.bottom ?? (showXAxis ? 0 : 4),\n    left: margin?.left ?? (showYAxis ? 4 : showXAxis ? 12 : 4),\n  }\n\n  return (\n    <ChartContainer\n      config={mergedConfig}\n      tone={tone}\n      className={cn('aspect-auto', showLegend ? 'h-63' : 'h-55', className)}\n      {...props}\n    >\n      <RechartsLineChart data={data} margin={chartMargin}>\n        {showLegend && (\n          <ChartLegend\n            verticalAlign=\"top\"\n            align=\"left\"\n            wrapperStyle={{ top: 0, left: 0, width: '100%' }}\n            itemSorter={chartLegendOrder(series.map((s) => s.dataKey))}\n            content={<ChartLegendContent onToggleKey={interactiveLegend ? toggleKey : undefined} />}\n          />\n        )}\n\n        {showGrid && (\n          <CartesianGrid\n            vertical={false}\n            stroke={theme.gridColor}\n            strokeDasharray=\"3 4\"\n          />\n        )}\n\n        {showXAxis && (\n          <XAxis\n            dataKey={xKey}\n            ticks={xAxisTicks}\n            axisLine={false}\n            tickLine={false}\n            tickMargin={8}\n            padding={{ left: 6, right: 6 }}\n            tick={{ fill: theme.axisColor }}\n            tickFormatter={xTickFormatter ? (v) => xTickFormatter(v) : undefined}\n          />\n        )}\n\n        {(showYAxis || Boolean(referenceLine)) && (\n          <YAxis\n            hide={!showYAxis}\n            width={yAxisWidth}\n            domain={\n              yDomain ??\n              (referenceLine\n                ? [0, (dataMax: number) => Math.max(dataMax, Math.ceil(referenceLine.y * 1.12))]\n                : undefined)\n            }\n            axisLine={false}\n            tickLine={false}\n            tickMargin={6}\n            tick={{ fill: theme.axisColor }}\n            tickFormatter={yTickFormatter ? (v) => yTickFormatter(v) : undefined}\n          />\n        )}\n\n        {referenceLine && (\n          <ReferenceLine\n            y={referenceLine.y}\n            ifOverflow=\"extendDomain\"\n            stroke={referenceLine.color ?? theme.cursorStroke}\n            strokeDasharray=\"4 4\"\n            strokeWidth={1.5}\n            label={\n              referenceLine.label\n                ? {\n                    value: referenceLine.label,\n                    position: 'insideTopRight',\n                    fill: referenceLine.color ?? theme.axisColor,\n                    fontSize: 12,\n                    fontWeight: 600,\n                  }\n                : undefined\n            }\n          />\n        )}\n\n        {annotations?.map((ann, idx) => {\n          const stroke = ann.color ?? (ann.hue ? HUE_PALETTES[ann.hue][500] : theme.cursorStroke)\n          const labelFill = ann.color ?? (ann.hue ? HUE_PALETTES[ann.hue][700] : theme.axisColor)\n          return (\n            <ReferenceLine\n              key={`${String(ann.x)}-${idx}`}\n              x={ann.x}\n              stroke={stroke}\n              strokeDasharray=\"4 4\"\n              strokeWidth={1.5}\n              label={\n                ann.label\n                  ? {\n                      value: ann.label,\n                      position: 'insideTopRight',\n                      fill: labelFill,\n                      fontSize: 11,\n                      fontWeight: 600,\n                    }\n                  : undefined\n              }\n            />\n          )\n        })}\n\n        {showTooltip && (\n          <ChartTooltip\n            cursor={{\n              stroke: theme.cursorStroke,\n              strokeWidth: 1.25,\n              strokeDasharray: '4 4',\n            }}\n            content={<ChartTooltipContent valueFormatter={valueFormatter} labelFormatter={labelFormatter} />}\n          />\n        )}\n\n        {resolvedSeries.map((s) => {\n          const dotsEnabled = s.showDots ?? showDots\n          return (\n            <Line\n              key={s.dataKey}\n              hide={hiddenKeys.has(s.dataKey)}\n              type={curve}\n              dataKey={s.dataKey}\n              name={String(s.resolvedLabel)}\n              stroke={s.resolvedColor}\n              strokeWidth={s.strokeWidth ?? 2.5}\n              strokeDasharray={s.dashed ? '5 4' : undefined}\n              strokeLinecap=\"round\"\n              strokeLinejoin=\"round\"\n              connectNulls={connectNulls}\n              dot={\n                dotsEnabled\n                  ? { r: 3.5, fill: theme.tile.bg, stroke: s.resolvedColor, strokeWidth: 2 }\n                  : false\n              }\n              activeDot={{\n                r: 4.5,\n                fill: s.resolvedColor,\n                stroke: theme.tile.bg,\n                strokeWidth: 2,\n              }}\n              isAnimationActive={animate}\n              animationDuration={CHART_ANIMATION_DURATION}\n              animationEasing={CHART_ANIMATION_EASING}\n            />\n          )\n        })}\n        {children}\n      </RechartsLineChart>\n    </ChartContainer>\n  )\n}\n"
   },
   "bar-chart": {
     "slug": "bar-chart",
@@ -12838,6 +12852,889 @@
       ]
     },
     "sourceCode": "import * as React from 'react'\nimport {\n  Area,\n  AreaChart as RechartsAreaChart,\n  Bar,\n  BarChart as RechartsBarChart,\n  Line,\n  LineChart as RechartsLineChart,\n  Rectangle,\n  type BarShapeProps,\n} from 'recharts'\nimport { cn } from 'cn'\nimport { HUE_PALETTES, type Hue, type TileTone } from '@/lib/tokens'\nimport {\n  CHART_ANIMATION_DURATION,\n  CHART_ANIMATION_EASING,\n  ChartContainer,\n  ChartTooltip,\n  ChartTooltipContent,\n  useChartTheme,\n  type ChartConfig,\n} from '@/components/ui/chart'\n\nexport interface SparkChartProps extends Omit<React.ComponentProps<'div'>, 'children' | 'color'> {\n  data: SparkChartDataItem[]\n  variant?: 'line' | 'area' | 'bar'\n  /** 主色，优先于 hue */\n  color?: string\n  hue?: Hue\n  /** 柱状迷你图里非末根柱子的颜色 */\n  mutedColor?: string\n  highlightLast?: boolean\n  curve?: 'monotone' | 'natural' | 'linear'\n  strokeWidth?: number\n  label?: string\n  unit?: string\n  showTooltip?: boolean\n  valueFormatter?: (value: number | string) => React.ReactNode\n  tone?: TileTone\n  animate?: boolean\n}\n\nexport type SparkChartDataItem = number | { label?: string; value: number }\n\nexport function SparkChart({\n  data,\n  variant = 'line',\n  color,\n  hue,\n  mutedColor,\n  highlightLast = true,\n  curve = 'monotone',\n  strokeWidth = 2.4,\n  label = '数值',\n  unit,\n  showTooltip = true,\n  valueFormatter,\n  tone,\n  animate = true,\n  className,\n  ...props\n}: SparkChartProps) {\n  const uid = React.useId().replace(/:/g, '')\n  const theme = useChartTheme(tone)\n  const accent = color ?? (hue ? HUE_PALETTES[hue][500] : theme.tile.accent)\n  const muted = mutedColor ?? (hue ? HUE_PALETTES[hue][100] : theme.tile.mutedBar)\n\n  const normalized = React.useMemo(\n    () =>\n      data.map((d, idx) =>\n        typeof d === 'number'\n          ? { label: `#${idx + 1}`, value: d }\n          : { label: d.label ?? `#${idx + 1}`, value: d.value },\n      ),\n    [data],\n  )\n\n  const config = React.useMemo<ChartConfig>(\n    () => ({ value: { label, color: accent, unit } }),\n    [label, accent, unit],\n  )\n\n  const tooltip = showTooltip ? (\n    <ChartTooltip\n      allowEscapeViewBox={{ x: false, y: true }}\n      offset={8}\n      cursor={\n        variant === 'bar'\n          ? { fill: theme.cursorFill, radius: 4 }\n          : { stroke: theme.cursorStroke, strokeWidth: 1, strokeDasharray: '3 3' }\n      }\n      content={\n        <ChartTooltipContent\n          surface=\"ink\"\n          compact\n          hideLabel={normalized.every((d, i) => d.label === `#${i + 1}`)}\n          valueFormatter={valueFormatter ? (v) => valueFormatter(v) : undefined}\n        />\n      }\n    />\n  ) : null\n\n  const lastIdx = normalized.length - 1\n  const chart =\n    variant === 'bar' ? (\n      <RechartsBarChart\n        data={normalized}\n        barCategoryGap=\"18%\"\n        margin={{ top: 2, right: 0, bottom: 0, left: 0 }}\n      >\n        {tooltip}\n        <Bar\n          dataKey=\"value\"\n          name={label}\n          fill={accent}\n          radius={[3, 3, 2, 2]}\n          shape={(barProps: BarShapeProps) => (\n            <Rectangle\n              {...barProps}\n              fill={!highlightLast || barProps.index === lastIdx ? accent : muted}\n            />\n          )}\n          isAnimationActive={animate}\n          animationDuration={CHART_ANIMATION_DURATION}\n          animationEasing={CHART_ANIMATION_EASING}\n        />\n      </RechartsBarChart>\n    ) : variant === 'area' ? (\n      <RechartsAreaChart\n        data={normalized}\n        margin={{ top: 3, right: 2, bottom: 2, left: 2 }}\n      >\n        <defs>\n          <linearGradient id={`glaze-spark-${uid}`} x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\">\n            <stop offset=\"0%\" stopColor={accent} stopOpacity={0.26} />\n            <stop offset=\"100%\" stopColor={accent} stopOpacity={0.02} />\n          </linearGradient>\n        </defs>\n        {tooltip}\n        <Area\n          type={curve}\n          dataKey=\"value\"\n          name={label}\n          stroke={accent}\n          strokeWidth={strokeWidth}\n          strokeLinecap=\"round\"\n          fill={`url(#glaze-spark-${uid})`}\n          dot={false}\n          activeDot={{ r: 3.5, fill: accent, stroke: theme.tile.bg, strokeWidth: 1.5 }}\n          isAnimationActive={animate}\n          animationDuration={CHART_ANIMATION_DURATION}\n          animationEasing={CHART_ANIMATION_EASING}\n        />\n      </RechartsAreaChart>\n    ) : (\n      <RechartsLineChart\n        data={normalized}\n        margin={{ top: 3, right: 2, bottom: 3, left: 2 }}\n      >\n        {tooltip}\n        <Line\n          type={curve}\n          dataKey=\"value\"\n          name={label}\n          stroke={accent}\n          strokeWidth={strokeWidth}\n          strokeLinecap=\"round\"\n          strokeLinejoin=\"round\"\n          dot={false}\n          activeDot={{ r: 3.5, fill: accent, stroke: theme.tile.bg, strokeWidth: 1.5 }}\n          isAnimationActive={animate}\n          animationDuration={CHART_ANIMATION_DURATION}\n          animationEasing={CHART_ANIMATION_EASING}\n        />\n      </RechartsLineChart>\n    )\n\n  return (\n    <ChartContainer\n      config={config}\n      tone={tone}\n      className={cn('aspect-auto h-9', className)}\n      {...props}\n    >\n      {chart}\n    </ChartContainer>\n  )\n}\n"
+  },
+  "heatmap-chart": {
+    "slug": "heatmap-chart",
+    "title": "HeatmapChart",
+    "cnTitle": "热力图",
+    "category": "charts",
+    "kind": "chart",
+    "description": "二维网格密度与活跃度热力图，带单元格提示。",
+    "parts": [
+      "HeatmapChart"
+    ],
+    "dataAttributes": [
+      {
+        "attr": "data-level",
+        "desc": "单元格强度档位（0..4）"
+      }
+    ],
+    "cssVars": [],
+    "baseUiUrl": null,
+    "dependencies": [
+      "cn"
+    ],
+    "registryDependencies": [
+      "@glaze/chart",
+      "@glaze/style",
+      "@glaze/tokens",
+      "@glaze/tooltip"
+    ],
+    "api": {
+      "exportedComponents": [
+        "HeatmapChart"
+      ],
+      "sections": [
+        {
+          "name": "HeatmapChart",
+          "extends": "Omit<React.ComponentProps<'div'>, 'children'>",
+          "props": [
+            {
+              "name": "values",
+              "type": "readonly number[]",
+              "required": true,
+              "defaultValue": null,
+              "description": "扁平化的强度数组（长度 = rows * cols），取值 0..4 或任意正数"
+            },
+            {
+              "name": "rows",
+              "type": "number",
+              "required": false,
+              "defaultValue": "7",
+              "description": "行数"
+            },
+            {
+              "name": "columns",
+              "type": "number",
+              "required": false,
+              "defaultValue": "24",
+              "description": "列数"
+            },
+            {
+              "name": "rowLabels",
+              "type": "readonly string[]",
+              "required": false,
+              "defaultValue": null,
+              "description": "行标签（展示在左侧，如周一..周日）"
+            },
+            {
+              "name": "axisLabels",
+              "type": "readonly string[]",
+              "required": false,
+              "defaultValue": null,
+              "description": "列刻度标签（展示在底部，如 00 时..23 时）"
+            },
+            {
+              "name": "hue",
+              "type": "Hue",
+              "required": false,
+              "defaultValue": null,
+              "description": "单色色系；不传时使用 DATAVIZ_PALETTES.heatmapLevels"
+            },
+            {
+              "name": "tone",
+              "type": "TileTone",
+              "required": false,
+              "defaultValue": null,
+              "description": "配色跟随的卡片主题"
+            },
+            {
+              "name": "showLegend",
+              "type": "boolean",
+              "required": false,
+              "defaultValue": "false",
+              "description": "显示右上角少/多图例"
+            },
+            {
+              "name": "cellTooltip",
+              "type": "(cell: { row: number; col: number; value: number; level: number }) => React.ReactNode",
+              "required": false,
+              "defaultValue": null,
+              "description": "自定义单元格悬停提示"
+            }
+          ]
+        }
+      ],
+      "helperInterfaces": [],
+      "typeAliases": []
+    },
+    "sourceCode": "import * as React from 'react'\nimport { cn } from 'cn'\nimport { useChartTheme } from '@/components/ui/chart'\nimport { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip'\nimport { alpha, DATAVIZ_PALETTES, HUE_PALETTES, type Hue, type TileTone } from '@/lib/tokens'\n\nexport interface HeatmapChartProps extends Omit<React.ComponentProps<'div'>, 'children'> {\n  /** 扁平化的强度数组（长度 = rows * cols），取值 0..4 或任意正数 */\n  values: readonly number[]\n  /** 行数 */\n  rows?: number\n  /** 列数 */\n  columns?: number\n  /** 行标签（展示在左侧，如周一..周日） */\n  rowLabels?: readonly string[]\n  /** 列刻度标签（展示在底部，如 00 时..23 时） */\n  axisLabels?: readonly string[]\n  /** 单色色系；不传时使用 DATAVIZ_PALETTES.heatmapLevels */\n  hue?: Hue\n  /** 配色跟随的卡片主题 */\n  tone?: TileTone\n  /** 显示右上角少/多图例 */\n  showLegend?: boolean\n  /** 自定义单元格悬停提示 */\n  cellTooltip?: (cell: { row: number; col: number; value: number; level: number }) => React.ReactNode\n}\n\nfunction resolveLevels(hue: Hue | undefined, isDark: boolean): readonly string[] {\n  if (!hue) return DATAVIZ_PALETTES.heatmapLevels\n  const p = HUE_PALETTES[hue]\n  return [\n    isDark ? alpha('var(--glaze-n0)', 10) : 'var(--glaze-n50)',\n    p[100],\n    p[300],\n    p[500],\n    p[700],\n  ]\n}\n\nexport function HeatmapChart({\n  values,\n  rows = 7,\n  columns = 24,\n  rowLabels,\n  axisLabels,\n  hue,\n  tone,\n  showLegend = false,\n  cellTooltip,\n  className,\n  ...props\n}: HeatmapChartProps) {\n  const theme = useChartTheme(tone)\n  const levels = React.useMemo(() => resolveLevels(hue, theme.isDark), [hue, theme.isDark])\n  const maxVal = React.useMemo(() => Math.max(4, ...values, 1), [values])\n  const total = rows * columns\n\n  const toLevel = (v: number) => {\n    if (v <= 0) return 0\n    if (maxVal <= 4) return Math.min(4, Math.round(v))\n    return Math.min(4, Math.max(1, Math.ceil((v / maxVal) * 4)))\n  }\n\n  return (\n    <div\n      data-slot=\"heatmap-chart\"\n      className={cn('mx-auto flex w-full flex-col gap-2', className)}\n      {...props}\n    >\n      {showLegend && (\n        <div className=\"flex items-center justify-end gap-1 text-[12px]\" style={{ color: theme.axisColor }}>\n          <span>少</span>\n          {levels.map((color, idx) => (\n            <span\n              key={idx}\n              className=\"h-2.5 w-2.5 rounded-[3px]\"\n              style={{ backgroundColor: color }}\n            />\n          ))}\n          <span>多</span>\n        </div>\n      )}\n\n      <div className=\"flex min-h-0 flex-1 items-stretch gap-2\">\n        {rowLabels && rowLabels.length > 0 && (\n          <div\n            className=\"grid shrink-0 gap-0.75 text-[11px]\"\n            style={{\n              gridTemplateRows: `repeat(${rows}, minmax(0, 1fr))`,\n              color: theme.axisColor,\n            }}\n          >\n            {rowLabels.slice(0, rows).map((label, r) => (\n              <span key={r} className=\"flex items-center leading-none\">\n                {label}\n              </span>\n            ))}\n          </div>\n        )}\n\n        <div\n          className=\"grid min-h-24 flex-1 gap-0.75\"\n          style={{\n            gridTemplateColumns: `repeat(${columns}, minmax(0, 1fr))`,\n            gridTemplateRows: `repeat(${rows}, minmax(0, 1fr))`,\n          }}\n        >\n          {values.slice(0, total).map((val, idx) => {\n            const row = Math.floor(idx / columns)\n            const col = idx % columns\n            const level = toLevel(val)\n            const tip = cellTooltip\n              ? cellTooltip({ row, col, value: val, level })\n              : `${rowLabels?.[row] ?? `第 ${row + 1} 行`} · 列 ${col + 1} · ${val}`\n            return (\n              <Tooltip key={idx}>\n                <TooltipTrigger\n                  render={\n                    <span\n                      data-slot=\"heatmap-cell\"\n                      data-level={level}\n                      className=\"rounded-[3px] transition-opacity hover:opacity-80\"\n                      style={{ backgroundColor: levels[level] ?? levels[0] }}\n                    />\n                  }\n                />\n                <TooltipContent>{tip}</TooltipContent>\n              </Tooltip>\n            )\n          })}\n        </div>\n      </div>\n\n      {axisLabels && axisLabels.length > 0 && (\n        <div\n          className={cn('flex justify-between text-[12px]', rowLabels && 'pl-9')}\n          style={{ color: theme.axisColor }}\n        >\n          {axisLabels.map((label, i) => (\n            <span key={i}>{label}</span>\n          ))}\n        </div>\n      )}\n    </div>\n  )\n}\n"
+  },
+  "funnel-chart": {
+    "slug": "funnel-chart",
+    "title": "FunnelChart",
+    "cnTitle": "漏斗图",
+    "category": "charts",
+    "kind": "chart",
+    "description": "阶段转化漏斗图，可展示相邻步骤转化率。",
+    "parts": [
+      "FunnelChart"
+    ],
+    "dataAttributes": [
+      {
+        "attr": "data-variant",
+        "desc": "布局形态（bars | centered）"
+      }
+    ],
+    "cssVars": [],
+    "baseUiUrl": null,
+    "dependencies": [
+      "cn"
+    ],
+    "registryDependencies": [
+      "@glaze/chart",
+      "@glaze/style",
+      "@glaze/tokens"
+    ],
+    "api": {
+      "exportedComponents": [
+        "FunnelChart"
+      ],
+      "sections": [
+        {
+          "name": "FunnelChart",
+          "extends": "Omit<React.ComponentProps<'div'>, 'children'>",
+          "props": [
+            {
+              "name": "steps",
+              "type": "readonly FunnelStep[]",
+              "required": true,
+              "defaultValue": null,
+              "description": ""
+            },
+            {
+              "name": "hue",
+              "type": "Hue",
+              "required": false,
+              "defaultValue": null,
+              "description": "默认单色色系；不传时按卡片主色或分类调色板"
+            },
+            {
+              "name": "variant",
+              "type": "'bars' | 'centered'",
+              "required": false,
+              "defaultValue": "'bars'",
+              "description": "条形布局：bars 左对齐进度条，centered 居中漏斗"
+            },
+            {
+              "name": "showConversion",
+              "type": "boolean",
+              "required": false,
+              "defaultValue": "false",
+              "description": "在步骤之间展示相邻转化率"
+            },
+            {
+              "name": "tone",
+              "type": "TileTone",
+              "required": false,
+              "defaultValue": null,
+              "description": ""
+            }
+          ]
+        }
+      ],
+      "helperInterfaces": [
+        {
+          "name": "FunnelStep",
+          "extends": "",
+          "props": [
+            {
+              "name": "label",
+              "type": "string",
+              "required": true,
+              "defaultValue": null,
+              "description": ""
+            },
+            {
+              "name": "value",
+              "type": "number",
+              "required": false,
+              "defaultValue": null,
+              "description": "原始数值；与 pct 二选一或同时传入"
+            },
+            {
+              "name": "displayValue",
+              "type": "React.ReactNode",
+              "required": false,
+              "defaultValue": null,
+              "description": "自定义展示文本（如 \"12,480\"）"
+            },
+            {
+              "name": "pct",
+              "type": "number",
+              "required": false,
+              "defaultValue": null,
+              "description": "百分比 0..100；未传时按首步 value 自动换算"
+            },
+            {
+              "name": "hue",
+              "type": "Hue",
+              "required": false,
+              "defaultValue": null,
+              "description": ""
+            },
+            {
+              "name": "color",
+              "type": "string",
+              "required": false,
+              "defaultValue": null,
+              "description": ""
+            }
+          ]
+        }
+      ],
+      "typeAliases": []
+    },
+    "sourceCode": "import * as React from 'react'\nimport { cn } from 'cn'\nimport { useChartTheme } from '@/components/ui/chart'\nimport { alpha, DATAVIZ_PALETTES, HUE_PALETTES, type Hue, type TileTone } from '@/lib/tokens'\n\nexport interface FunnelStep {\n  label: string\n  /** 原始数值；与 pct 二选一或同时传入 */\n  value?: number\n  /** 自定义展示文本（如 \"12,480\"） */\n  displayValue?: React.ReactNode\n  /** 百分比 0..100；未传时按首步 value 自动换算 */\n  pct?: number\n  hue?: Hue\n  color?: string\n}\n\nexport interface FunnelChartProps extends Omit<React.ComponentProps<'div'>, 'children'> {\n  steps: readonly FunnelStep[]\n  /** 默认单色色系；不传时按卡片主色或分类调色板 */\n  hue?: Hue\n  /** 条形布局：bars 左对齐进度条，centered 居中漏斗 */\n  variant?: 'bars' | 'centered'\n  /** 在步骤之间展示相邻转化率 */\n  showConversion?: boolean\n  tone?: TileTone\n}\n\nexport function FunnelChart({\n  steps,\n  hue,\n  variant = 'bars',\n  showConversion = false,\n  tone,\n  className,\n  ...props\n}: FunnelChartProps) {\n  const theme = useChartTheme(tone)\n  const firstValue = steps[0]?.value ?? 100\n\n  const resolved = steps.map((step, idx) => {\n    const pct =\n      step.pct !== undefined\n        ? Math.max(0, Math.min(100, step.pct))\n        : firstValue > 0 && step.value !== undefined\n          ? Math.max(0, Math.min(100, Math.round((step.value / firstValue) * 100)))\n          : 0\n    const prevPct =\n      idx > 0\n        ? (steps[idx - 1]?.pct ??\n          (firstValue > 0 && steps[idx - 1]?.value !== undefined\n            ? (steps[idx - 1]!.value! / firstValue) * 100\n            : 0))\n        : 100\n    const stepRate = idx > 0 && prevPct > 0 ? Math.round((pct / prevPct) * 100) : null\n    const fill =\n      step.color ??\n      (step.hue\n        ? HUE_PALETTES[step.hue][500]\n        : hue\n          ? HUE_PALETTES[hue][500]\n          : variant === 'centered'\n            ? DATAVIZ_PALETTES.categorical[idx % DATAVIZ_PALETTES.categorical.length]\n            : theme.tile.accent)\n    const display =\n      step.displayValue ??\n      (step.value !== undefined ? step.value.toLocaleString() : `${pct}%`)\n\n    return { ...step, pct, stepRate, fill, display }\n  })\n\n  return (\n    <div\n      data-slot=\"funnel-chart\"\n      data-variant={variant}\n      className={cn('mx-auto flex w-full flex-col gap-3', className)}\n      {...props}\n    >\n      {resolved.map((step, idx) => (\n        <div key={step.label} data-slot=\"funnel-step\" className=\"flex flex-col gap-1.5\">\n          {showConversion && step.stepRate !== null && (\n            <div\n              className=\"flex items-center justify-between text-[11px] font-medium\"\n              style={{ color: theme.axisColor }}\n            >\n              <span>↓ 转化率 {step.stepRate}%</span>\n              {idx === resolved.length - 1 && <span>总转化 {step.pct}%</span>}\n            </div>\n          )}\n          <div className=\"flex items-center justify-between gap-2 text-[12px]\">\n            <span className=\"truncate font-semibold\" style={{ color: theme.tile.ink }}>\n              {step.label}\n            </span>\n            <span\n              className=\"shrink-0 font-glaze-mono font-bold whitespace-nowrap tabular-nums\"\n              style={{ color: theme.axisColor }}\n            >\n              {step.display} · {step.pct}%\n            </span>\n          </div>\n          <div\n            className={cn(\n              'flex h-6 w-full overflow-hidden rounded-icon',\n              variant === 'centered' && 'justify-center',\n            )}\n            style={{\n              backgroundColor: theme.isDark ? alpha(theme.tile.ink, 12) : theme.tile.track,\n            }}\n          >\n            <div\n              className=\"h-full rounded-icon transition-[width] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)]\"\n              style={{\n                width: `${Math.max(step.pct, step.pct > 0 ? 4 : 0)}%`,\n                backgroundColor: step.fill,\n              }}\n            />\n          </div>\n        </div>\n      ))}\n    </div>\n  )\n}\n"
+  },
+  "treemap-chart": {
+    "slug": "treemap-chart",
+    "title": "TreemapChart",
+    "cnTitle": "矩形树图",
+    "category": "charts",
+    "kind": "chart",
+    "description": "面积占比矩形树图，适合成本、存储与板块分布。",
+    "parts": [
+      "TreemapChart"
+    ],
+    "dataAttributes": [],
+    "cssVars": [],
+    "baseUiUrl": null,
+    "dependencies": [
+      "cn",
+      "recharts"
+    ],
+    "registryDependencies": [
+      "@glaze/chart",
+      "@glaze/style",
+      "@glaze/tokens"
+    ],
+    "api": {
+      "exportedComponents": [
+        "TreemapChart"
+      ],
+      "sections": [
+        {
+          "name": "TreemapChart",
+          "extends": "Omit<React.ComponentProps<'div'>, 'children'>",
+          "props": [
+            {
+              "name": "data",
+              "type": "readonly TreemapNode[]",
+              "required": true,
+              "defaultValue": null,
+              "description": ""
+            },
+            {
+              "name": "dataKey",
+              "type": "string",
+              "required": false,
+              "defaultValue": "'size'",
+              "description": "数值键名，默认 size"
+            },
+            {
+              "name": "tone",
+              "type": "TileTone",
+              "required": false,
+              "defaultValue": null,
+              "description": ""
+            },
+            {
+              "name": "showTooltip",
+              "type": "boolean",
+              "required": false,
+              "defaultValue": "true",
+              "description": ""
+            },
+            {
+              "name": "valueFormatter",
+              "type": "(value: number | string, name?: string) => React.ReactNode",
+              "required": false,
+              "defaultValue": null,
+              "description": ""
+            },
+            {
+              "name": "animate",
+              "type": "boolean",
+              "required": false,
+              "defaultValue": "true",
+              "description": ""
+            }
+          ]
+        }
+      ],
+      "helperInterfaces": [
+        {
+          "name": "TreemapNode",
+          "extends": "",
+          "props": [
+            {
+              "name": "name",
+              "type": "string",
+              "required": true,
+              "defaultValue": null,
+              "description": ""
+            },
+            {
+              "name": "size",
+              "type": "number",
+              "required": false,
+              "defaultValue": null,
+              "description": ""
+            },
+            {
+              "name": "hue",
+              "type": "Hue",
+              "required": false,
+              "defaultValue": null,
+              "description": ""
+            },
+            {
+              "name": "color",
+              "type": "string",
+              "required": false,
+              "defaultValue": null,
+              "description": ""
+            },
+            {
+              "name": "children",
+              "type": "TreemapNode[]",
+              "required": false,
+              "defaultValue": null,
+              "description": ""
+            }
+          ]
+        },
+        {
+          "name": "ResolvedNodeStyle",
+          "extends": "",
+          "props": [
+            {
+              "name": "fill",
+              "type": "string",
+              "required": true,
+              "defaultValue": null,
+              "description": ""
+            },
+            {
+              "name": "titleColor",
+              "type": "string",
+              "required": true,
+              "defaultValue": null,
+              "description": ""
+            },
+            {
+              "name": "valueColor",
+              "type": "string",
+              "required": true,
+              "defaultValue": null,
+              "description": ""
+            },
+            {
+              "name": "dotColor",
+              "type": "string",
+              "required": true,
+              "defaultValue": null,
+              "description": ""
+            }
+          ]
+        }
+      ],
+      "typeAliases": []
+    },
+    "sourceCode": "import * as React from 'react'\nimport { Treemap as RechartsTreemap } from 'recharts'\nimport { cn } from 'cn'\nimport {\n  CHART_ANIMATION_DURATION,\n  CHART_ANIMATION_EASING,\n  ChartContainer,\n  ChartTooltip,\n  useChartTheme,\n  type ChartConfig,\n} from '@/components/ui/chart'\nimport { HUE_PALETTES, type Hue, type TileTone } from '@/lib/tokens'\n\nexport interface TreemapNode {\n  name: string\n  size?: number\n  hue?: Hue\n  color?: string\n  children?: TreemapNode[]\n  [key: string]: unknown\n}\n\nexport interface TreemapChartProps extends Omit<React.ComponentProps<'div'>, 'children'> {\n  data: readonly TreemapNode[]\n  /** 数值键名，默认 size */\n  dataKey?: string\n  tone?: TileTone\n  showTooltip?: boolean\n  valueFormatter?: (value: number | string, name?: string) => React.ReactNode\n  animate?: boolean\n}\n\nconst TREEMAP_HUES: readonly Hue[] = [\n  'periwinkle',\n  'sky',\n  'aqua',\n  'mint',\n  'peach',\n  'lilac',\n  'rose',\n  'lemon',\n]\n\ninterface ResolvedNodeStyle {\n  fill: string\n  titleColor: string\n  valueColor: string\n  dotColor: string\n}\n\nfunction resolveNodeStyle(node: TreemapNode | undefined, index: number): ResolvedNodeStyle {\n  if (node?.color) {\n    return {\n      fill: node.color,\n      titleColor: 'var(--glaze-on-accent)',\n      valueColor: 'var(--glaze-on-accent)',\n      dotColor: node.color,\n    }\n  }\n  const hue = node?.hue ?? TREEMAP_HUES[index % TREEMAP_HUES.length]!\n  const palette = HUE_PALETTES[hue]\n  return {\n    fill: palette[100],\n    titleColor: palette[900],\n    valueColor: palette[700],\n    dotColor: palette[500],\n  }\n}\n\ninterface CustomCellProps {\n  x?: number\n  y?: number\n  width?: number\n  height?: number\n  index?: number\n  depth?: number\n  name?: string\n  value?: number\n  nodeMap: Map<string, { node: TreemapNode; index: number }>\n  gapColor: string\n  valueFormatter?: (value: number | string, name?: string) => React.ReactNode\n}\n\nfunction GlazeTreemapCell({\n  x = 0,\n  y = 0,\n  width = 0,\n  height = 0,\n  index = 0,\n  depth = 1,\n  name,\n  value,\n  nodeMap,\n  gapColor,\n  valueFormatter,\n}: CustomCellProps) {\n  if (depth === 0 || width <= 4 || height <= 4) return null\n\n  const entry = name ? nodeMap.get(name) : undefined\n  const style = resolveNodeStyle(entry?.node, entry?.index ?? index)\n  const pad = 2.5\n  const rectW = Math.max(0, width - pad * 2)\n  const rectH = Math.max(0, height - pad * 2)\n  const showLabel = rectW >= 54 && rectH >= 28\n  const showValue = rectW >= 64 && rectH >= 48 && value !== undefined\n  const maxChars = Math.max(3, Math.floor((rectW - 20) / 11))\n  const labelText = String(name ?? '')\n  const clippedLabel = labelText.length > maxChars ? `${labelText.slice(0, maxChars - 1)}…` : labelText\n\n  return (\n    <g>\n      <rect\n        x={x + pad}\n        y={y + pad}\n        width={rectW}\n        height={rectH}\n        rx={14}\n        ry={14}\n        fill={style.fill}\n        stroke={gapColor}\n        strokeWidth={2}\n      />\n      {showLabel && (\n        <text\n          x={x + pad + 11}\n          y={y + pad + 21}\n          fill={style.titleColor}\n          stroke=\"none\"\n          fontSize={13}\n          fontWeight={700}\n          style={{ pointerEvents: 'none' }}\n        >\n          {clippedLabel}\n        </text>\n      )}\n      {showValue && (\n        <text\n          x={x + pad + 11}\n          y={y + pad + 39}\n          fill={style.valueColor}\n          stroke=\"none\"\n          fontSize={12}\n          fontWeight={600}\n          style={{ pointerEvents: 'none', fontVariantNumeric: 'tabular-nums' }}\n        >\n          {String(valueFormatter ? valueFormatter(value, name) : value.toLocaleString())}\n        </text>\n      )}\n    </g>\n  )\n}\n\nfunction TreemapTooltipBox({\n  active,\n  payload,\n  nodeMap,\n  total,\n  valueFormatter,\n}: {\n  active?: boolean\n  payload?: readonly { payload?: { name?: string; value?: number; size?: number } }[]\n  nodeMap: Map<string, { node: TreemapNode; index: number }>\n  total: number\n  valueFormatter?: (value: number | string, name?: string) => React.ReactNode\n}) {\n  if (!active || !payload?.length) return null\n  const raw = payload[0]?.payload\n  if (!raw?.name) return null\n  const val = raw.value ?? raw.size ?? 0\n  const entry = nodeMap.get(raw.name)\n  const style = resolveNodeStyle(entry?.node, entry?.index ?? 0)\n  const share = total > 0 ? Math.round((val / total) * 100) : 0\n\n  return (\n    <div className=\"rounded-overlay border border-glaze-n100 bg-glaze-n0 px-3 py-2 text-[12px] text-glaze-n900 shadow-glaze-overlay\">\n      <div className=\"flex items-center gap-2\">\n        <span className=\"h-2.5 w-2.5 shrink-0 rounded-full\" style={{ backgroundColor: style.dotColor }} />\n        <span className=\"font-semibold\">{raw.name}</span>\n      </div>\n      <div className=\"mt-1 flex items-center justify-between gap-4 font-glaze-mono tabular-nums\">\n        <span className=\"font-bold text-glaze-n900\">\n          {valueFormatter ? valueFormatter(val, raw.name) : val.toLocaleString()}\n        </span>\n        <span className=\"text-glaze-n500\">{share}%</span>\n      </div>\n    </div>\n  )\n}\n\nexport function TreemapChart({\n  data,\n  dataKey = 'size',\n  tone,\n  showTooltip = true,\n  valueFormatter,\n  animate = true,\n  className,\n  ...props\n}: TreemapChartProps) {\n  const theme = useChartTheme(tone)\n\n  const { nodeMap, total, config } = React.useMemo(() => {\n    const map = new Map<string, { node: TreemapNode; index: number }>()\n    const cfg: ChartConfig = {}\n    let sum = 0\n    let counter = 0\n\n    const walk = (items: readonly TreemapNode[]) => {\n      for (const item of items) {\n        const idx = counter++\n        map.set(item.name, { node: item, index: idx })\n        const style = resolveNodeStyle(item, idx)\n        cfg[item.name] = { label: item.name, color: style.dotColor }\n        if (item.children?.length) {\n          walk(item.children)\n        } else {\n          sum += Number(item[dataKey] ?? item.size ?? 0)\n        }\n      }\n    }\n    walk(data)\n    return { nodeMap: map, total: sum, config: cfg }\n  }, [data, dataKey])\n\n  return (\n    <ChartContainer\n      data-slot=\"treemap-chart\"\n      config={config}\n      tone={tone}\n      className={cn('aspect-auto h-64', className)}\n      {...props}\n    >\n      <RechartsTreemap\n        data={data as TreemapNode[]}\n        dataKey={dataKey}\n        stroke={theme.tile.bg}\n        isAnimationActive={animate}\n        animationDuration={CHART_ANIMATION_DURATION}\n        animationEasing={CHART_ANIMATION_EASING}\n        content={\n          <GlazeTreemapCell\n            nodeMap={nodeMap}\n            gapColor={theme.tile.bg}\n            valueFormatter={valueFormatter}\n          />\n        }\n      >\n        {showTooltip && (\n          <ChartTooltip\n            content={\n              <TreemapTooltipBox\n                nodeMap={nodeMap}\n                total={total}\n                valueFormatter={valueFormatter}\n              />\n            }\n          />\n        )}\n      </RechartsTreemap>\n    </ChartContainer>\n  )\n}\n"
+  },
+  "sankey-chart": {
+    "slug": "sankey-chart",
+    "title": "SankeyChart",
+    "cnTitle": "桑基图",
+    "category": "charts",
+    "kind": "chart",
+    "description": "节点与流向宽度的桑基图，展示流量或资金流转。",
+    "parts": [
+      "SankeyChart"
+    ],
+    "dataAttributes": [],
+    "cssVars": [],
+    "baseUiUrl": null,
+    "dependencies": [
+      "cn",
+      "recharts"
+    ],
+    "registryDependencies": [
+      "@glaze/chart",
+      "@glaze/style",
+      "@glaze/tokens"
+    ],
+    "api": {
+      "exportedComponents": [
+        "SankeyChart"
+      ],
+      "sections": [
+        {
+          "name": "SankeyChart",
+          "extends": "Omit<React.ComponentProps<'div'>, 'children'>",
+          "props": [
+            {
+              "name": "nodes",
+              "type": "readonly SankeyNodeData[]",
+              "required": true,
+              "defaultValue": null,
+              "description": ""
+            },
+            {
+              "name": "links",
+              "type": "readonly SankeyLinkData[]",
+              "required": true,
+              "defaultValue": null,
+              "description": ""
+            },
+            {
+              "name": "tone",
+              "type": "TileTone",
+              "required": false,
+              "defaultValue": null,
+              "description": ""
+            },
+            {
+              "name": "nodeWidth",
+              "type": "number",
+              "required": false,
+              "defaultValue": "12",
+              "description": ""
+            },
+            {
+              "name": "nodePadding",
+              "type": "number",
+              "required": false,
+              "defaultValue": "20",
+              "description": ""
+            },
+            {
+              "name": "showTooltip",
+              "type": "boolean",
+              "required": false,
+              "defaultValue": "true",
+              "description": ""
+            },
+            {
+              "name": "valueFormatter",
+              "type": "(value: number | string, name?: string) => React.ReactNode",
+              "required": false,
+              "defaultValue": null,
+              "description": ""
+            }
+          ]
+        }
+      ],
+      "helperInterfaces": [
+        {
+          "name": "SankeyNodeData",
+          "extends": "",
+          "props": [
+            {
+              "name": "name",
+              "type": "string",
+              "required": true,
+              "defaultValue": null,
+              "description": ""
+            },
+            {
+              "name": "hue",
+              "type": "Hue",
+              "required": false,
+              "defaultValue": null,
+              "description": ""
+            },
+            {
+              "name": "color",
+              "type": "string",
+              "required": false,
+              "defaultValue": null,
+              "description": ""
+            }
+          ]
+        },
+        {
+          "name": "SankeyLinkData",
+          "extends": "",
+          "props": [
+            {
+              "name": "source",
+              "type": "number",
+              "required": true,
+              "defaultValue": null,
+              "description": ""
+            },
+            {
+              "name": "target",
+              "type": "number",
+              "required": true,
+              "defaultValue": null,
+              "description": ""
+            },
+            {
+              "name": "value",
+              "type": "number",
+              "required": true,
+              "defaultValue": null,
+              "description": ""
+            }
+          ]
+        }
+      ],
+      "typeAliases": []
+    },
+    "sourceCode": "import * as React from 'react'\nimport { Sankey as RechartsSankey } from 'recharts'\nimport { cn } from 'cn'\nimport {\n  ChartContainer,\n  ChartTooltip,\n  useChartTheme,\n  type ChartConfig,\n} from '@/components/ui/chart'\nimport { alpha, DATAVIZ_PALETTES, HUE_PALETTES, type Hue, type TileTone } from '@/lib/tokens'\n\nexport interface SankeyNodeData {\n  name: string\n  hue?: Hue\n  color?: string\n}\n\nexport interface SankeyLinkData {\n  source: number\n  target: number\n  value: number\n}\n\nexport interface SankeyChartProps extends Omit<React.ComponentProps<'div'>, 'children'> {\n  nodes: readonly SankeyNodeData[]\n  links: readonly SankeyLinkData[]\n  tone?: TileTone\n  nodeWidth?: number\n  nodePadding?: number\n  showTooltip?: boolean\n  valueFormatter?: (value: number | string, name?: string) => React.ReactNode\n}\n\nfunction getNodeColor(node: SankeyNodeData | undefined, index: number): string {\n  if (node?.color) return node.color\n  if (node?.hue) return HUE_PALETTES[node.hue][500]\n  return DATAVIZ_PALETTES.categorical[index % DATAVIZ_PALETTES.categorical.length]!\n}\n\ninterface CustomSankeyNodeProps {\n  x?: number\n  y?: number\n  width?: number\n  height?: number\n  index?: number\n  payload?: SankeyNodeData & { value?: number }\n  containerWidth: number\n  inkColor: string\n  softColor: string\n  valueFormatter?: (value: number | string, name?: string) => React.ReactNode\n}\n\nfunction GlazeSankeyNode({\n  x = 0,\n  y = 0,\n  width = 0,\n  height = 0,\n  index = 0,\n  payload,\n  containerWidth,\n  inkColor,\n  softColor,\n  valueFormatter,\n}: CustomSankeyNodeProps) {\n  const fill = getNodeColor(payload, index)\n  const isRightSide = x > containerWidth * 0.62\n  const textX = isRightSide ? x - 8 : x + width + 8\n  const anchor = isRightSide ? 'end' : 'start'\n  const valText =\n    payload?.value !== undefined\n      ? String(valueFormatter ? valueFormatter(payload.value, payload.name) : payload.value.toLocaleString())\n      : null\n\n  return (\n    <g>\n      <rect\n        x={x}\n        y={y}\n        width={width}\n        height={Math.max(4, height)}\n        rx={5}\n        ry={5}\n        fill={fill}\n      />\n      {payload?.name && height >= 4 && (\n        <text\n          x={textX}\n          y={y + height / 2 + 4}\n          textAnchor={anchor}\n          stroke=\"none\"\n          fontSize={12}\n          fontWeight={600}\n          style={{ pointerEvents: 'none' }}\n        >\n          <tspan fill={inkColor}>{payload.name}</tspan>\n          {valText && (\n            <tspan fill={softColor} fontSize={11} fontWeight={500} dx={5}>\n              {valText}\n            </tspan>\n          )}\n        </text>\n      )}\n    </g>\n  )\n}\n\ninterface CustomSankeyLinkProps {\n  sourceX?: number\n  targetX?: number\n  sourceY?: number\n  targetY?: number\n  sourceControlX?: number\n  targetControlX?: number\n  linkWidth?: number\n  index?: number\n  payload?: { source?: SankeyNodeData }\n}\n\nfunction GlazeSankeyLink({\n  sourceX = 0,\n  targetX = 0,\n  sourceY = 0,\n  targetY = 0,\n  sourceControlX = 0,\n  targetControlX = 0,\n  linkWidth = 1,\n  index = 0,\n  payload,\n}: CustomSankeyLinkProps) {\n  const baseColor = getNodeColor(payload?.source, index)\n  const path = `M${sourceX},${sourceY} C${sourceControlX},${sourceY} ${targetControlX},${targetY} ${targetX},${targetY}`\n\n  return (\n    <path\n      d={path}\n      fill=\"none\"\n      stroke={alpha(baseColor, 34)}\n      strokeWidth={Math.max(2, linkWidth)}\n      className=\"transition-opacity hover:opacity-85\"\n    />\n  )\n}\n\nfunction SankeyTooltipBox({\n  active,\n  payload,\n  valueFormatter,\n}: {\n  active?: boolean\n  payload?: readonly {\n    payload?: {\n      name?: string\n      value?: number\n      payload?: {\n        source?: SankeyNodeData\n        target?: SankeyNodeData\n        value?: number\n        name?: string\n      }\n    }\n  }[]\n  valueFormatter?: (value: number | string, name?: string) => React.ReactNode\n}) {\n  if (!active || !payload?.length) return null\n  const outer = payload[0]?.payload\n  const inner = outer?.payload ?? outer\n  if (!inner) return null\n\n  const sourceName = 'source' in inner ? inner.source?.name : undefined\n  const targetName = 'target' in inner ? inner.target?.name : undefined\n  const val = inner.value ?? outer?.value ?? 0\n  const formatted = valueFormatter ? valueFormatter(val) : val.toLocaleString()\n\n  return (\n    <div className=\"rounded-overlay border border-glaze-n100 bg-glaze-n0 px-3 py-2 text-[12px] text-glaze-n900 shadow-glaze-overlay\">\n      <div className=\"font-semibold\">\n        {sourceName && targetName ? `${sourceName} → ${targetName}` : (inner.name ?? outer?.name)}\n      </div>\n      <div className=\"mt-0.5 font-glaze-mono font-bold text-glaze-n900 tabular-nums\">{formatted}</div>\n    </div>\n  )\n}\n\nexport function SankeyChart({\n  nodes,\n  links,\n  tone,\n  nodeWidth = 12,\n  nodePadding = 20,\n  showTooltip = true,\n  valueFormatter,\n  className,\n  ...props\n}: SankeyChartProps) {\n  const theme = useChartTheme(tone)\n  const containerRef = React.useRef<HTMLDivElement>(null)\n  const [width, setWidth] = React.useState(560)\n\n  React.useEffect(() => {\n    const el = containerRef.current\n    if (!el || typeof ResizeObserver === 'undefined') return\n    const ro = new ResizeObserver((entries) => {\n      const next = entries[0]?.contentRect.width\n      if (next && next > 0) setWidth(next)\n    })\n    ro.observe(el)\n    return () => ro.disconnect()\n  }, [])\n\n  const data = React.useMemo(\n    () => ({\n      nodes: nodes.map((n) => ({ ...n })),\n      links: links.map((l) => ({ ...l })),\n    }),\n    [nodes, links],\n  )\n\n  const config = React.useMemo<ChartConfig>(() => {\n    const out: ChartConfig = {}\n    nodes.forEach((n, idx) => {\n      out[n.name] = { label: n.name, color: getNodeColor(n, idx) }\n    })\n    return out\n  }, [nodes])\n\n  return (\n    <ChartContainer\n      ref={containerRef}\n      data-slot=\"sankey-chart\"\n      config={config}\n      tone={tone}\n      className={cn('aspect-auto h-68', className)}\n      {...props}\n    >\n      <RechartsSankey\n        data={data}\n        nodeWidth={nodeWidth}\n        nodePadding={nodePadding}\n        margin={{ top: 14, right: 16, bottom: 14, left: 16 }}\n        node={\n          <GlazeSankeyNode\n            containerWidth={width}\n            inkColor={theme.tile.ink}\n            softColor={theme.axisColor}\n            valueFormatter={valueFormatter}\n          />\n        }\n        link={<GlazeSankeyLink />}\n      >\n        {showTooltip && (\n          <ChartTooltip content={<SankeyTooltipBox valueFormatter={valueFormatter} />} />\n        )}\n      </RechartsSankey>\n    </ChartContainer>\n  )\n}\n"
+  },
+  "waterfall-chart": {
+    "slug": "waterfall-chart",
+    "title": "WaterfallChart",
+    "cnTitle": "瀑布图",
+    "category": "charts",
+    "kind": "chart",
+    "description": "增减桥接与累计汇总的瀑布图，按涨跌色系着色。",
+    "parts": [
+      "WaterfallChart"
+    ],
+    "dataAttributes": [],
+    "cssVars": [],
+    "baseUiUrl": null,
+    "dependencies": [
+      "cn",
+      "recharts"
+    ],
+    "registryDependencies": [
+      "@glaze/chart",
+      "@glaze/style",
+      "@glaze/tokens"
+    ],
+    "api": {
+      "exportedComponents": [
+        "WaterfallChart"
+      ],
+      "sections": [
+        {
+          "name": "WaterfallChart",
+          "extends": "Omit<React.ComponentProps<'div'>, 'children'>",
+          "props": [
+            {
+              "name": "data",
+              "type": "readonly WaterfallItem[]",
+              "required": true,
+              "defaultValue": null,
+              "description": ""
+            },
+            {
+              "name": "totalHue",
+              "type": "Hue",
+              "required": false,
+              "defaultValue": "'periwinkle'",
+              "description": "汇总柱色系，默认 periwinkle"
+            },
+            {
+              "name": "tone",
+              "type": "TileTone",
+              "required": false,
+              "defaultValue": null,
+              "description": ""
+            },
+            {
+              "name": "showGrid",
+              "type": "boolean",
+              "required": false,
+              "defaultValue": "true",
+              "description": ""
+            },
+            {
+              "name": "showXAxis",
+              "type": "boolean",
+              "required": false,
+              "defaultValue": "true",
+              "description": ""
+            },
+            {
+              "name": "showYAxis",
+              "type": "boolean",
+              "required": false,
+              "defaultValue": "false",
+              "description": ""
+            },
+            {
+              "name": "showLegend",
+              "type": "boolean",
+              "required": false,
+              "defaultValue": "true",
+              "description": ""
+            },
+            {
+              "name": "showLabels",
+              "type": "boolean",
+              "required": false,
+              "defaultValue": "true",
+              "description": ""
+            },
+            {
+              "name": "showTooltip",
+              "type": "boolean",
+              "required": false,
+              "defaultValue": "true",
+              "description": ""
+            },
+            {
+              "name": "yTickFormatter",
+              "type": "(value: unknown) => string",
+              "required": false,
+              "defaultValue": null,
+              "description": ""
+            },
+            {
+              "name": "valueFormatter",
+              "type": "(value: number, kind?: 'up' | 'down' | 'total') => string",
+              "required": false,
+              "defaultValue": null,
+              "description": ""
+            },
+            {
+              "name": "animate",
+              "type": "boolean",
+              "required": false,
+              "defaultValue": "true",
+              "description": ""
+            }
+          ]
+        }
+      ],
+      "helperInterfaces": [
+        {
+          "name": "WaterfallItem",
+          "extends": "",
+          "props": [
+            {
+              "name": "label",
+              "type": "string",
+              "required": true,
+              "defaultValue": null,
+              "description": ""
+            },
+            {
+              "name": "value",
+              "type": "number",
+              "required": false,
+              "defaultValue": null,
+              "description": "增减变化量；当 isTotal 为 true 时可省略（自动累计）或显式传入"
+            },
+            {
+              "name": "isTotal",
+              "type": "boolean",
+              "required": false,
+              "defaultValue": null,
+              "description": "标记为汇总柱（从 0 起算）"
+            },
+            {
+              "name": "hue",
+              "type": "Hue",
+              "required": false,
+              "defaultValue": null,
+              "description": ""
+            }
+          ]
+        },
+        {
+          "name": "WaterfallRow",
+          "extends": "",
+          "props": [
+            {
+              "name": "label",
+              "type": "string",
+              "required": true,
+              "defaultValue": null,
+              "description": ""
+            },
+            {
+              "name": "range",
+              "type": "[number, number]",
+              "required": true,
+              "defaultValue": null,
+              "description": ""
+            },
+            {
+              "name": "start",
+              "type": "number",
+              "required": true,
+              "defaultValue": null,
+              "description": ""
+            },
+            {
+              "name": "end",
+              "type": "number",
+              "required": true,
+              "defaultValue": null,
+              "description": ""
+            },
+            {
+              "name": "raw",
+              "type": "number",
+              "required": true,
+              "defaultValue": null,
+              "description": ""
+            },
+            {
+              "name": "kind",
+              "type": "'up' | 'down' | 'total'",
+              "required": true,
+              "defaultValue": null,
+              "description": ""
+            },
+            {
+              "name": "fill",
+              "type": "string",
+              "required": true,
+              "defaultValue": null,
+              "description": ""
+            },
+            {
+              "name": "textColor",
+              "type": "string",
+              "required": true,
+              "defaultValue": null,
+              "description": ""
+            },
+            {
+              "name": "formatted",
+              "type": "string",
+              "required": true,
+              "defaultValue": null,
+              "description": ""
+            }
+          ]
+        }
+      ],
+      "typeAliases": []
+    },
+    "sourceCode": "import * as React from 'react'\nimport {\n  Bar,\n  BarChart as RechartsBarChart,\n  CartesianGrid,\n  ReferenceLine,\n  XAxis,\n  YAxis,\n} from 'recharts'\nimport { cn } from 'cn'\nimport {\n  CHART_ANIMATION_DURATION,\n  CHART_ANIMATION_EASING,\n  ChartContainer,\n  ChartTooltip,\n  useChartTheme,\n  type ChartConfig,\n} from '@/components/ui/chart'\nimport { HUE_PALETTES, TREND_HUES, type Hue, type TileTone } from '@/lib/tokens'\n\nexport interface WaterfallItem {\n  label: string\n  /** 增减变化量；当 isTotal 为 true 时可省略（自动累计）或显式传入 */\n  value?: number\n  /** 标记为汇总柱（从 0 起算） */\n  isTotal?: boolean\n  hue?: Hue\n}\n\nexport interface WaterfallChartProps extends Omit<React.ComponentProps<'div'>, 'children'> {\n  data: readonly WaterfallItem[]\n  /** 汇总柱色系，默认 periwinkle */\n  totalHue?: Hue\n  tone?: TileTone\n  showGrid?: boolean\n  showXAxis?: boolean\n  showYAxis?: boolean\n  showLegend?: boolean\n  showLabels?: boolean\n  showTooltip?: boolean\n  yTickFormatter?: (value: unknown) => string\n  valueFormatter?: (value: number, kind?: 'up' | 'down' | 'total') => string\n  animate?: boolean\n}\n\ninterface WaterfallRow {\n  label: string\n  range: [number, number]\n  start: number\n  end: number\n  raw: number\n  kind: 'up' | 'down' | 'total'\n  fill: string\n  textColor: string\n  formatted: string\n}\n\ninterface WaterfallBarShapeProps {\n  x?: number\n  y?: number\n  width?: number\n  height?: number\n  payload?: WaterfallRow\n  showLabels: boolean\n}\n\nfunction WaterfallBarShape({\n  x = 0,\n  y = 0,\n  width = 0,\n  height = 0,\n  payload,\n  showLabels,\n}: WaterfallBarShapeProps) {\n  if (!payload || width <= 0) return null\n  const rectY = height >= 0 ? y : y + height\n  const rectH = Math.max(3, Math.abs(height))\n  const r = Math.min(8, width / 2, rectH / 2)\n\n  return (\n    <g>\n      <rect\n        x={x}\n        y={rectY}\n        width={width}\n        height={rectH}\n        rx={r}\n        ry={r}\n        fill={payload.fill}\n      />\n      {showLabels && (\n        <text\n          x={x + width / 2}\n          y={rectY - 7}\n          textAnchor=\"middle\"\n          fill={payload.textColor}\n          fontSize={11}\n          fontWeight={700}\n          style={{ pointerEvents: 'none', fontVariantNumeric: 'tabular-nums' }}\n        >\n          {payload.formatted}\n        </text>\n      )}\n    </g>\n  )\n}\n\nfunction WaterfallTooltipBox({\n  active,\n  payload,\n  valueFormatter,\n}: {\n  active?: boolean\n  payload?: readonly { payload?: WaterfallRow }[]\n  valueFormatter?: (value: number, kind?: 'up' | 'down' | 'total') => string\n}) {\n  if (!active || !payload?.length) return null\n  const row = payload[0]?.payload\n  if (!row) return null\n  const cumulative = valueFormatter ? valueFormatter(row.end, 'total') : row.end.toLocaleString()\n\n  return (\n    <div className=\"rounded-overlay border border-glaze-n100 bg-glaze-n0 px-3 py-2 text-[12px] text-glaze-n900 shadow-glaze-overlay\">\n      <div className=\"flex items-center gap-2\">\n        <span className=\"h-2.5 w-2.5 shrink-0 rounded-full\" style={{ backgroundColor: row.fill }} />\n        <span className=\"font-semibold\">{row.label}</span>\n      </div>\n      <div className=\"mt-1 flex flex-col gap-0.5 font-glaze-mono tabular-nums\">\n        <div className=\"flex items-center justify-between gap-4\">\n          <span className=\"text-glaze-n500\">{row.kind === 'total' ? '汇总' : '本期变动'}</span>\n          <span className=\"font-bold\" style={{ color: row.textColor }}>\n            {row.formatted}\n          </span>\n        </div>\n        {row.kind !== 'total' && (\n          <div className=\"flex items-center justify-between gap-4\">\n            <span className=\"text-glaze-n500\">变动后累计</span>\n            <span className=\"font-semibold text-glaze-n900\">{cumulative}</span>\n          </div>\n        )}\n      </div>\n    </div>\n  )\n}\n\nexport function WaterfallChart({\n  data,\n  totalHue = 'periwinkle',\n  tone,\n  showGrid = true,\n  showXAxis = true,\n  showYAxis = false,\n  showLegend = true,\n  showLabels = true,\n  showTooltip = true,\n  yTickFormatter,\n  valueFormatter,\n  animate = true,\n  className,\n  ...props\n}: WaterfallChartProps) {\n  const theme = useChartTheme(tone)\n\n  const formatSigned = React.useCallback(\n    (raw: number, kind: 'up' | 'down' | 'total') => {\n      if (valueFormatter) return valueFormatter(raw, kind)\n      const prefix = kind === 'total' ? '' : raw > 0 ? '+' : ''\n      return `${prefix}${raw.toLocaleString()}`\n    },\n    [valueFormatter],\n  )\n\n  const rows = React.useMemo<WaterfallRow[]>(() => {\n    let running = 0\n    return data.map((item) => {\n      if (item.isTotal) {\n        const total = item.value ?? running\n        running = total\n        const hue = item.hue ?? totalHue\n        return {\n          label: item.label,\n          range: [Math.min(0, total), Math.max(0, total)],\n          start: 0,\n          end: total,\n          raw: total,\n          kind: 'total',\n          fill: HUE_PALETTES[hue][500],\n          textColor: theme.isDark ? theme.tile.ink : HUE_PALETTES[hue][700],\n          formatted: formatSigned(total, 'total'),\n        }\n      }\n      const val = item.value ?? 0\n      const start = running\n      const end = running + val\n      running = end\n      const kind = val >= 0 ? 'up' : 'down'\n      const palette = item.hue ? HUE_PALETTES[item.hue] : kind === 'up' ? TREND_HUES.up : TREND_HUES.down\n      return {\n        label: item.label,\n        range: [Math.min(start, end), Math.max(start, end)],\n        start,\n        end,\n        raw: val,\n        kind,\n        fill: palette[500],\n        textColor: palette[700],\n        formatted: formatSigned(val, kind),\n      }\n    })\n  }, [data, totalHue, theme.isDark, theme.tile.ink, formatSigned])\n\n  const config = React.useMemo<ChartConfig>(\n    () => ({\n      range: { label: '金额', color: HUE_PALETTES[totalHue][500] },\n    }),\n    [totalHue],\n  )\n\n  const legendItems = [\n    { label: '增加', color: TREND_HUES.up[500] },\n    { label: '减少', color: TREND_HUES.down[500] },\n    { label: '汇总', color: HUE_PALETTES[totalHue][500] },\n  ]\n\n  return (\n    <div data-slot=\"waterfall-chart\" className={cn('mx-auto flex w-full flex-col gap-2', className)} {...props}>\n      {showLegend && (\n        <div className=\"flex flex-wrap items-center gap-4 text-[12px]\" style={{ color: theme.axisColor }}>\n          {legendItems.map((item) => (\n            <span key={item.label} className=\"inline-flex items-center gap-1.5\">\n              <span className=\"h-2.5 w-2.5 rounded-full\" style={{ backgroundColor: item.color }} />\n              <span>{item.label}</span>\n            </span>\n          ))}\n        </div>\n      )}\n\n      <ChartContainer config={config} tone={tone} className=\"aspect-auto h-60\">\n        <RechartsBarChart\n          data={rows}\n          margin={{ top: showLabels ? 24 : 10, right: 12, bottom: 0, left: showYAxis ? 4 : 12 }}\n        >\n          {showGrid && (\n            <CartesianGrid vertical={false} stroke={theme.gridColor} strokeDasharray=\"3 4\" />\n          )}\n          {showXAxis && (\n            <XAxis\n              dataKey=\"label\"\n              axisLine={false}\n              tickLine={false}\n              tickMargin={8}\n              tick={{ fill: theme.axisColor }}\n            />\n          )}\n          {showYAxis && (\n            <YAxis\n              axisLine={false}\n              tickLine={false}\n              tickMargin={6}\n              domain={[\n                0,\n                (dataMax: number) => {\n                  const padded = dataMax * 1.12\n                  const step = Math.pow(10, Math.max(0, Math.floor(Math.log10(Math.max(padded, 1))) - 1)) * 2\n                  return Math.ceil(padded / step) * step\n                },\n              ]}\n              tick={{ fill: theme.axisColor }}\n              tickFormatter={yTickFormatter ? (v) => yTickFormatter(v) : undefined}\n            />\n          )}\n          <ReferenceLine y={0} stroke={theme.gridColor} />\n          {showTooltip && (\n            <ChartTooltip\n              cursor={{ fill: theme.cursorFill }}\n              content={<WaterfallTooltipBox valueFormatter={valueFormatter} />}\n            />\n          )}\n          <Bar\n            dataKey=\"range\"\n            maxBarSize={38}\n            shape={<WaterfallBarShape showLabels={showLabels} />}\n            isAnimationActive={animate}\n            animationDuration={CHART_ANIMATION_DURATION}\n            animationEasing={CHART_ANIMATION_EASING}\n          />\n        </RechartsBarChart>\n      </ChartContainer>\n    </div>\n  )\n}\n"
+  },
+  "bullet-chart": {
+    "slug": "bullet-chart",
+    "title": "BulletChart",
+    "cnTitle": "子弹图",
+    "category": "charts",
+    "kind": "chart",
+    "description": "带三档区间与目标刻度线的子弹图，适合 SLO 与配额。",
+    "parts": [
+      "BulletChart"
+    ],
+    "dataAttributes": [],
+    "cssVars": [],
+    "baseUiUrl": null,
+    "dependencies": [
+      "cn"
+    ],
+    "registryDependencies": [
+      "@glaze/chart",
+      "@glaze/style",
+      "@glaze/tokens"
+    ],
+    "api": {
+      "exportedComponents": [
+        "BulletChart"
+      ],
+      "sections": [
+        {
+          "name": "BulletChart",
+          "extends": "Omit<React.ComponentProps<'div'>, 'children'>",
+          "props": [
+            {
+              "name": "items",
+              "type": "readonly BulletItem[]",
+              "required": true,
+              "defaultValue": null,
+              "description": ""
+            },
+            {
+              "name": "hue",
+              "type": "Hue",
+              "required": false,
+              "defaultValue": "'periwinkle'",
+              "description": ""
+            },
+            {
+              "name": "tone",
+              "type": "TileTone",
+              "required": false,
+              "defaultValue": null,
+              "description": ""
+            }
+          ]
+        }
+      ],
+      "helperInterfaces": [
+        {
+          "name": "BulletItem",
+          "extends": "",
+          "props": [
+            {
+              "name": "label",
+              "type": "string",
+              "required": true,
+              "defaultValue": null,
+              "description": ""
+            },
+            {
+              "name": "value",
+              "type": "number",
+              "required": true,
+              "defaultValue": null,
+              "description": "当前实际值"
+            },
+            {
+              "name": "target",
+              "type": "number",
+              "required": false,
+              "defaultValue": null,
+              "description": "目标基准值（渲染竖向刻度线）"
+            },
+            {
+              "name": "max",
+              "type": "number",
+              "required": false,
+              "defaultValue": null,
+              "description": "量程上限，默认取 max(ranges, value, target)"
+            },
+            {
+              "name": "ranges",
+              "type": "readonly [number, number, number]",
+              "required": false,
+              "defaultValue": null,
+              "description": "三段背景区间阈值 [低, 中, 高]，如 [60, 85, 100]"
+            },
+            {
+              "name": "unit",
+              "type": "string",
+              "required": false,
+              "defaultValue": null,
+              "description": "单位或后缀，如 \"%\" / \"ms\""
+            },
+            {
+              "name": "hue",
+              "type": "Hue",
+              "required": false,
+              "defaultValue": null,
+              "description": ""
+            },
+            {
+              "name": "subtitle",
+              "type": "string",
+              "required": false,
+              "defaultValue": null,
+              "description": "副标题或补充说明"
+            }
+          ]
+        }
+      ],
+      "typeAliases": []
+    },
+    "sourceCode": "import * as React from 'react'\nimport { cn } from 'cn'\nimport { useChartTheme } from '@/components/ui/chart'\nimport { alpha, HUE_PALETTES, type Hue, type TileTone } from '@/lib/tokens'\n\nexport interface BulletItem {\n  label: string\n  /** 当前实际值 */\n  value: number\n  /** 目标基准值（渲染竖向刻度线） */\n  target?: number\n  /** 量程上限，默认取 max(ranges, value, target) */\n  max?: number\n  /** 三段背景区间阈值 [低, 中, 高]，如 [60, 85, 100] */\n  ranges?: readonly [number, number, number]\n  /** 单位或后缀，如 \"%\" / \"ms\" */\n  unit?: string\n  hue?: Hue\n  /** 副标题或补充说明 */\n  subtitle?: string\n}\n\nexport interface BulletChartProps extends Omit<React.ComponentProps<'div'>, 'children'> {\n  items: readonly BulletItem[]\n  hue?: Hue\n  tone?: TileTone\n}\n\nexport function BulletChart({\n  items,\n  hue = 'periwinkle',\n  tone,\n  className,\n  ...props\n}: BulletChartProps) {\n  const theme = useChartTheme(tone)\n\n  return (\n    <div\n      data-slot=\"bullet-chart\"\n      className={cn('mx-auto flex w-full flex-col gap-3.5', className)}\n      {...props}\n    >\n      {items.map((item) => {\n        const itemHue = item.hue ?? hue\n        const palette = HUE_PALETTES[itemHue]\n        const rangeMax = item.ranges ? item.ranges[2] : 0\n        const max = Math.max(item.max ?? 0, rangeMax, item.value, item.target ?? 0, 1)\n        const toPct = (v: number) => `${Math.max(0, Math.min(100, (v / max) * 100))}%`\n        const ranges = item.ranges ?? [max * 0.5, max * 0.8, max]\n\n        return (\n          <div key={item.label} data-slot=\"bullet-item\" className=\"flex flex-col gap-1.5\">\n            <div className=\"flex items-baseline justify-between gap-2\">\n              <div className=\"flex min-w-0 items-baseline gap-2\">\n                <span className=\"truncate text-[13px] font-semibold\" style={{ color: theme.tile.ink }}>\n                  {item.label}\n                </span>\n                {item.subtitle && (\n                  <span className=\"truncate text-[12px]\" style={{ color: theme.axisColor }}>\n                    {item.subtitle}\n                  </span>\n                )}\n              </div>\n              <div className=\"flex shrink-0 items-baseline gap-2 font-glaze-mono text-[12px] tabular-nums\">\n                <span className=\"font-bold\" style={{ color: theme.tile.ink }}>\n                  {item.value.toLocaleString()}\n                  {item.unit ?? ''}\n                </span>\n                {item.target !== undefined && (\n                  <span style={{ color: theme.axisColor }}>\n                    目标 {item.target.toLocaleString()}\n                    {item.unit ?? ''}\n                  </span>\n                )}\n              </div>\n            </div>\n\n            <div className=\"relative h-5 w-full overflow-hidden rounded-full p-[3px]\">\n              {/* 三档背景区间 */}\n              <span\n                aria-hidden=\"true\"\n                className=\"pointer-events-none absolute inset-y-0 left-0\"\n                style={{\n                  width: toPct(ranges[2]),\n                  backgroundColor: theme.isDark ? alpha(theme.tile.ink, 10) : 'var(--glaze-n50)',\n                }}\n              />\n              <span\n                aria-hidden=\"true\"\n                className=\"pointer-events-none absolute inset-y-0 left-0\"\n                style={{\n                  width: toPct(ranges[1]),\n                  backgroundColor: theme.isDark ? alpha(theme.tile.ink, 16) : 'var(--glaze-n100)',\n                }}\n              />\n              <span\n                aria-hidden=\"true\"\n                className=\"pointer-events-none absolute inset-y-0 left-0\"\n                style={{\n                  width: toPct(ranges[0]),\n                  backgroundColor: theme.isDark ? alpha(theme.tile.ink, 22) : 'var(--glaze-n150)',\n                }}\n              />\n\n              {/* 四周对称内边距的进度轨，保证上下左右留白完全一致 */}\n              <div className=\"relative h-full w-full\">\n                <span\n                  className=\"block h-full rounded-full transition-[width] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)]\"\n                  style={{\n                    width: toPct(item.value),\n                    backgroundColor: palette[500],\n                  }}\n                />\n\n                {/* 目标基准刻度线 */}\n                {item.target !== undefined && (\n                  <span\n                    aria-hidden=\"true\"\n                    className=\"pointer-events-none absolute -top-0.5 -bottom-0.5 w-[2.5px] -translate-x-1/2 rounded-full\"\n                    style={{\n                      left: toPct(item.target),\n                      backgroundColor: theme.tile.ink,\n                    }}\n                  />\n                )}\n              </div>\n            </div>\n          </div>\n        )\n      })}\n    </div>\n  )\n}\n"
   },
   "ai-conversation": {
     "slug": "ai-conversation",

@@ -8,7 +8,7 @@ import {
   YAxis,
 } from 'recharts'
 import { cn } from 'cn'
-import type { Hue, TileTone } from '@/lib/tokens'
+import { HUE_PALETTES, type Hue, type TileTone } from '@/lib/tokens'
 import {
   CHART_ANIMATION_DURATION,
   CHART_ANIMATION_EASING,
@@ -41,6 +41,8 @@ export interface LineChartProps extends Omit<React.ComponentProps<'div'>, 'child
   showDots?: boolean
   connectNulls?: boolean
   referenceLine?: { y: number; label?: string; color?: string }
+  /** 竖向事件标注线（如版本发布、上次访问、预测起点） */
+  annotations?: { x: string | number; label?: string; hue?: Hue; color?: string }[]
   xAxisTicks?: (string | number)[]
   xTickFormatter?: (value: unknown) => string
   yTickFormatter?: (value: unknown) => string
@@ -81,6 +83,7 @@ export function LineChart({
   showDots = false,
   connectNulls = true,
   referenceLine,
+  annotations,
   xAxisTicks,
   xTickFormatter,
   yTickFormatter,
@@ -204,6 +207,31 @@ export function LineChart({
             }
           />
         )}
+
+        {annotations?.map((ann, idx) => {
+          const stroke = ann.color ?? (ann.hue ? HUE_PALETTES[ann.hue][500] : theme.cursorStroke)
+          const labelFill = ann.color ?? (ann.hue ? HUE_PALETTES[ann.hue][700] : theme.axisColor)
+          return (
+            <ReferenceLine
+              key={`${String(ann.x)}-${idx}`}
+              x={ann.x}
+              stroke={stroke}
+              strokeDasharray="4 4"
+              strokeWidth={1.5}
+              label={
+                ann.label
+                  ? {
+                      value: ann.label,
+                      position: 'insideTopRight',
+                      fill: labelFill,
+                      fontSize: 11,
+                      fontWeight: 600,
+                    }
+                  : undefined
+              }
+            />
+          )
+        })}
 
         {showTooltip && (
           <ChartTooltip

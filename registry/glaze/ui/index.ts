@@ -46,6 +46,12 @@ export * from './radial-chart'
 export * from './scatter-chart'
 export * from './composed-chart'
 export * from './spark-chart'
+export * from './heatmap-chart'
+export * from './funnel-chart'
+export * from './treemap-chart'
+export * from './sankey-chart'
+export * from './waterfall-chart'
+export * from './bullet-chart'
 
 // Base UI 1-to-1 Component Modules (39 modules, 1 component per file)
 export * from './accordion'

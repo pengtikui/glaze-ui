@@ -138,6 +138,10 @@ import {
   WaterIntakeCard,
   WeatherCard,
   WeatherForecastCard,
+  PowerFlowCard,
+  SinceLastVisitCard,
+  ForecastAlertCard,
+  WebhookRetryCard,
   type DataTableRow,
   CommandLauncherCard,
   DateRangeCard,
@@ -2429,6 +2433,62 @@ export const CARD_PREVIEW_RENDERERS: Record<string, (ctx: BlockPreviewContext) =
         { symbol: '00700', name: '腾讯控股', price: '412.60', changePct: 1.08 },
         { symbol: 'NVDA', name: '英伟达', price: '142.36', changePct: 3.45 },
         { symbol: 'USDCNH', name: '美元/离岸人民币', price: '7.2684', changePct: 0 },
+      ]}
+    />
+  ),
+  'power-flow-card': () => (
+    <PowerFlowCard
+      solarKw={4.8}
+      batteryKw={1.6}
+      batteryPct={82}
+      gridKw={-0.7}
+      homeKw={2.5}
+    />
+  ),
+  'since-last-visit-card': () => (
+    <SinceLastVisitCard
+      lastVisitTime="昨天 18:40"
+      lastVisitPoint="昨天 18时"
+      highlights={[
+        { label: '+14 条提交', hue: 'mint' },
+        { label: '+2 条告警', hue: 'peach' },
+      ]}
+      data={[
+        { label: '昨天 06时', value: 180 },
+        { label: '昨天 12时', value: 240 },
+        { label: '昨天 18时', value: 210 },
+        { label: '今日 00时', value: 165 },
+        { label: '今日 06时', value: 295 },
+        { label: '今日 12时', value: 368 },
+      ]}
+    />
+  ),
+  'forecast-alert-card': () => (
+    <ForecastAlertCard
+      title="API 调用配额"
+      usageText="78.4 / 100 万次"
+      alertLabel="预计 5 天后超限"
+      limit={100}
+      todayPoint="20日"
+      data={[
+        { label: '10日', actual: 32 },
+        { label: '15日', actual: 54 },
+        { label: '20日', actual: 78.4, forecast: 78.4 },
+        { label: '25日', forecast: 102 },
+        { label: '30日', forecast: 126 },
+      ]}
+    />
+  ),
+  'webhook-retry-card': () => (
+    <WebhookRetryCard
+      endpoint="POST https://hooks.acme.dev/v1/orders"
+      errorMessage="HTTP 503 Service Unavailable · 下次退避 15 分钟后"
+      attempts={[
+        { delay: '即时', state: 'failed', code: '503' },
+        { delay: '1m', state: 'failed', code: '503' },
+        { delay: '5m', state: 'failed', code: '503' },
+        { delay: '15m', state: 'retrying' },
+        { delay: '1h', state: 'pending' },
       ]}
     />
   ),
