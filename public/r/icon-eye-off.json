@@ -1,0 +1,22 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "icon-eye-off",
+  "type": "registry:component",
+  "title": "EyeOffIcon (隐藏)",
+  "description": "隐藏图标，通用界面。",
+  "registryDependencies": [
+    "@glaze/glaze-icon"
+  ],
+  "categories": [
+    "icons",
+    "interface"
+  ],
+  "files": [
+    {
+      "path": "registry/glaze/icons/eye-off.tsx",
+      "type": "registry:component",
+      "target": "components/icons/eye-off.tsx",
+      "content": "// 隐藏。由 glaze-icons/export.mjs 生成，不要手改；图形源文件在 glaze-icons/icons/。\nimport { createGlazeIcon } from '@/lib/glaze-icon'\n\nexport const EyeOffIcon = createGlazeIcon({\"name\":\"eye-off\",\"hue\":\"sky\",\"layers\":[[\"body\",\"M2 12C5 6.5 8.5 5 12 5C15.5 5 19 6.5 22 12C19 17.5 15.5 19 12 19C8.5 19 5 17.5 2 12Z\",{\"s\":1,\"k\":1}],[\"back\",\"M12 7.25C14.623 7.25 16.75 9.377 16.75 12C16.75 14.623 14.623 16.75 12 16.75C9.377 16.75 7.25 14.623 7.25 12C7.25 9.377 9.377 7.25 12 7.25Z\",{\"s\":1,\"k\":1}],[\"back\",\"M3.501 3.501C3.891 3.11 4.524 3.11 4.915 3.501L20.499 19.085C20.89 19.476 20.89 20.109 20.499 20.499L20.499 20.499C20.109 20.89 19.476 20.89 19.085 20.499L3.501 4.915C3.11 4.524 3.11 3.891 3.501 3.501Z\"]],\"knock\":\"M2.44 2.44C3.416 1.464 4.999 1.464 5.975 2.44L21.56 18.025C22.536 19.001 22.536 20.584 21.56 21.56L21.56 21.56C20.584 22.536 19.001 22.536 18.025 21.56L2.44 5.975C1.464 4.999 1.464 3.416 2.44 2.44Z\",\"knockWide\":\"M1.379 1.379C2.941 -0.183 5.474 -0.183 7.036 1.379L22.621 16.964C24.183 18.526 24.183 21.059 22.621 22.621L22.621 22.621C21.059 24.183 18.526 24.183 16.964 22.621L1.379 7.036C-0.183 5.474 -0.183 2.941 1.379 1.379Z\"})\n"
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "icon-cloud",
+  "type": "registry:component",
+  "title": "CloudIcon (云)",
+  "description": "云图标，天气。",
+  "registryDependencies": [
+    "@glaze/glaze-icon"
+  ],
+  "categories": [
+    "icons",
+    "weather"
+  ],
+  "files": [
+    {
+      "path": "registry/glaze/icons/cloud.tsx",
+      "type": "registry:component",
+      "target": "components/icons/cloud.tsx",
+      "content": "// 云。由 glaze-icons/export.mjs 生成，不要手改；图形源文件在 glaze-icons/icons/。\nimport { createGlazeIcon } from '@/lib/glaze-icon'\n\nexport const CloudIcon = createGlazeIcon({\"name\":\"cloud\",\"hue\":\"sky\",\"layers\":[[\"back\",\"M16.5 5C19.261 5 21.5 7.239 21.5 10C21.5 12.762 19.261 15 16.5 15C13.739 15 11.5 12.762 11.5 10C11.5 7.239 13.739 5 16.5 5Z\",{\"s\":1}],[\"body\",\"M10 6C13.038 6 15.5 8.462 15.5 11.5C15.5 14.538 13.038 17 10 17C6.962 17 4.5 14.538 4.5 11.5C4.5 8.462 6.962 6 10 6ZM2 15.5C2 13.567 3.567 12 5.5 12L18.5 12C20.433 12 22 13.567 22 15.5L22 15.5C22 17.433 20.433 19 18.5 19L5.5 19C3.567 19 2 17.433 2 15.5Z\",{\"s\":1}],[\"glint\",\"M6.582 10.987C6.36 10.722 6.395 10.328 6.659 10.106L7.808 9.142C8.072 8.92 8.467 8.955 8.689 9.219L8.689 9.219C8.91 9.484 8.876 9.878 8.611 10.1L7.462 11.064C7.198 11.286 6.804 11.251 6.582 10.987Z\"]]})\n"
+    }
+  ]
+}

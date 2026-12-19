@@ -1,0 +1,22 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "icon-eye",
+  "type": "registry:component",
+  "title": "EyeIcon (查看)",
+  "description": "查看图标，通用界面。",
+  "registryDependencies": [
+    "@glaze/glaze-icon"
+  ],
+  "categories": [
+    "icons",
+    "interface"
+  ],
+  "files": [
+    {
+      "path": "registry/glaze/icons/eye.tsx",
+      "type": "registry:component",
+      "target": "components/icons/eye.tsx",
+      "content": "// 查看。由 glaze-icons/export.mjs 生成，不要手改；图形源文件在 glaze-icons/icons/。\nimport { createGlazeIcon } from '@/lib/glaze-icon'\n\nexport const EyeIcon = createGlazeIcon({\"name\":\"eye\",\"hue\":\"sky\",\"layers\":[[\"body\",\"M2 12C5 6.5 8.5 5 12 5C15.5 5 19 6.5 22 12C19 17.5 15.5 19 12 19C8.5 19 5 17.5 2 12Z\",{\"s\":1}],[\"back\",\"M12 7.25C14.623 7.25 16.75 9.377 16.75 12C16.75 14.623 14.623 16.75 12 16.75C9.377 16.75 7.25 14.623 7.25 12C7.25 9.377 9.377 7.25 12 7.25Z\",{\"s\":1}],[\"deep\",\"M12 10C13.105 10 14 10.895 14 12C14 13.105 13.105 14 12 14C10.895 14 10 13.105 10 12C10 10.895 10.895 10 12 10Z\"],[\"glint\",\"M4.442 10.903C4.221 10.639 4.255 10.245 4.519 10.023L5.477 9.219C5.741 8.998 6.136 9.032 6.358 9.297L6.358 9.297C6.579 9.561 6.545 9.955 6.281 10.177L5.323 10.981C5.059 11.202 4.664 11.168 4.442 10.903Z\"]]})\n"
+    }
+  ]
+}

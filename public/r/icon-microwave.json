@@ -1,0 +1,22 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "icon-microwave",
+  "type": "registry:component",
+  "title": "MicrowaveIcon (微波炉)",
+  "description": "微波炉图标，家居与生活。",
+  "registryDependencies": [
+    "@glaze/glaze-icon"
+  ],
+  "categories": [
+    "icons",
+    "home"
+  ],
+  "files": [
+    {
+      "path": "registry/glaze/icons/microwave.tsx",
+      "type": "registry:component",
+      "target": "components/icons/microwave.tsx",
+      "content": "// 微波炉。由 glaze-icons/export.mjs 生成，不要手改；图形源文件在 glaze-icons/icons/。\nimport { createGlazeIcon } from '@/lib/glaze-icon'\n\nexport const MicrowaveIcon = createGlazeIcon({\"name\":\"microwave\",\"hue\":\"peach\",\"layers\":[[\"back\",\"M4.5 17L7.5 17L7.5 18.5C7.5 19.719 7.219 20 6 20L6 20C4.781 20 4.5 19.719 4.5 18.5ZM16.5 17L19.5 17L19.5 18.5C19.5 19.719 19.219 20 18 20L18 20C16.781 20 16.5 19.719 16.5 18.5Z\",{\"s\":1}],[\"body\",\"M2 9.25C2 4.984 2.984 4 7.25 4L16.75 4C21.017 4 22 4.984 22 9.25L22 12.75C22 17.017 21.017 18 16.75 18L7.25 18C2.984 18 2 17.017 2 12.75Z\",{\"s\":1}],[\"back\",\"M4.5 9C4.5 7.172 4.922 6.75 6.75 6.75L13.25 6.75C15.079 6.75 15.5 7.172 15.5 9L15.5 13C15.5 14.829 15.079 15.25 13.25 15.25L6.75 15.25C4.922 15.25 4.5 14.829 4.5 13Z\",{\"s\":1}],[\"deep\",\"M18.75 7.4C19.358 7.4 19.85 7.892 19.85 8.5C19.85 9.108 19.358 9.6 18.75 9.6C18.142 9.6 17.65 9.108 17.65 8.5C17.65 7.892 18.142 7.4 18.75 7.4ZM18.75 11.4C19.358 11.4 19.85 11.892 19.85 12.5C19.85 13.108 19.358 13.6 18.75 13.6C18.142 13.6 17.65 13.108 17.65 12.5C17.65 11.892 18.142 11.4 18.75 11.4Z\"],[\"glint\",\"M6 8.875C6 8.53 6.28 8.25 6.625 8.25L8.875 8.25C9.22 8.25 9.5 8.53 9.5 8.875L9.5 8.875C9.5 9.22 9.22 9.5 8.875 9.5L6.625 9.5C6.28 9.5 6 9.22 6 8.875Z\"]]})\n"
+    }
+  ]
+}

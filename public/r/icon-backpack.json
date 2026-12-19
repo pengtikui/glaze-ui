@@ -1,0 +1,22 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "icon-backpack",
+  "type": "registry:component",
+  "title": "BackpackIcon (书包)",
+  "description": "书包图标，教育与学习。",
+  "registryDependencies": [
+    "@glaze/glaze-icon"
+  ],
+  "categories": [
+    "icons",
+    "education"
+  ],
+  "files": [
+    {
+      "path": "registry/glaze/icons/backpack.tsx",
+      "type": "registry:component",
+      "target": "components/icons/backpack.tsx",
+      "content": "// 书包。由 glaze-icons/export.mjs 生成，不要手改；图形源文件在 glaze-icons/icons/。\nimport { createGlazeIcon } from '@/lib/glaze-icon'\n\nexport const BackpackIcon = createGlazeIcon({\"name\":\"backpack\",\"hue\":\"lemon\",\"layers\":[[\"back\",\"M8.75 6.25C8.75 4.455 10.205 3 12 3C13.795 3 15.25 4.455 15.25 6.25\",{\"w\":2}],[\"back\",\"M4 12.5C4 11.476 4.476 11 5.5 11L7 11L7 20.5L5.5 20.5C4.476 20.5 4 20.024 4 19ZM17 11L18.5 11C19.524 11 20 11.476 20 12.5L20 19C20 20.024 19.524 20.5 18.5 20.5L17 20.5Z\",{\"s\":1}],[\"body\",\"M5.5 12C5.5 6.848 6.848 5.5 12 5.5L12 5.5C17.152 5.5 18.5 6.848 18.5 12L18.5 17.5C18.5 21.157 17.657 22 14 22L10 22C6.343 22 5.5 21.157 5.5 17.5Z\",{\"s\":1}],[\"back\",\"M8 16.125C8 13.992 8.492 13.5 10.625 13.5L13.375 13.5C15.508 13.5 16 13.992 16 16.125L16 16.875C16 19.008 15.508 19.5 13.375 19.5L10.625 19.5C8.492 19.5 8 19.008 8 16.875Z\",{\"s\":1}],[\"glint\",\"M7.25 8.125C7.25 7.78 7.53 7.5 7.875 7.5L7.875 7.5C8.22 7.5 8.5 7.78 8.5 8.125L8.5 10.375C8.5 10.72 8.22 11 7.875 11L7.875 11C7.53 11 7.25 10.72 7.25 10.375Z\"]]})\n"
+    }
+  ]
+}

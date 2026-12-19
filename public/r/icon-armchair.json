@@ -1,0 +1,22 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "icon-armchair",
+  "type": "registry:component",
+  "title": "ArmchairIcon (扶手椅)",
+  "description": "扶手椅图标，家居与生活。",
+  "registryDependencies": [
+    "@glaze/glaze-icon"
+  ],
+  "categories": [
+    "icons",
+    "home"
+  ],
+  "files": [
+    {
+      "path": "registry/glaze/icons/armchair.tsx",
+      "type": "registry:component",
+      "target": "components/icons/armchair.tsx",
+      "content": "// 扶手椅。由 glaze-icons/export.mjs 生成，不要手改；图形源文件在 glaze-icons/icons/。\nimport { createGlazeIcon } from '@/lib/glaze-icon'\n\nexport const ArmchairIcon = createGlazeIcon({\"name\":\"armchair\",\"hue\":\"peach\",\"layers\":[[\"back\",\"M6 9C6 4.515 7.515 3 12 3L12 3C16.486 3 18 4.515 18 9L18 9.5C18 13.986 16.486 15.5 12 15.5L12 15.5C7.515 15.5 6 13.986 6 9.5Z\",{\"s\":1}],[\"body\",\"M3 12C3 10.619 4.119 9.5 5.5 9.5L5.5 9.5C6.881 9.5 8 10.619 8 12L8 18.5C8 19.881 6.881 21 5.5 21L5.5 21C4.119 21 3 19.881 3 18.5ZM16 12C16 10.619 17.119 9.5 18.5 9.5L18.5 9.5C19.881 9.5 21 10.619 21 12L21 18.5C21 19.881 19.881 21 18.5 21L18.5 21C17.119 21 16 19.881 16 18.5ZM7 14.5C7 13.281 7.281 13 8.5 13L15.5 13C16.719 13 17 13.281 17 14.5L17 17.5C17 18.719 16.719 19 15.5 19L8.5 19C7.281 19 7 18.719 7 17.5Z\",{\"s\":1}],[\"glint\",\"M4.4 11.875C4.4 11.53 4.68 11.25 5.025 11.25L5.025 11.25C5.37 11.25 5.65 11.53 5.65 11.875L5.65 14.125C5.65 14.47 5.37 14.75 5.025 14.75L5.025 14.75C4.68 14.75 4.4 14.47 4.4 14.125Z\"]]})\n"
+    }
+  ]
+}

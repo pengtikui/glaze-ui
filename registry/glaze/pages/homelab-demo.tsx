@@ -8,18 +8,16 @@ import {
   TerminalWindow,
   WifiHigh,
 } from '@phosphor-icons/react'
-import {
-  Activity,
-  Database,
-  Film,
-  HardDrive,
-  Home,
-  Images,
-  Network,
-  Router,
-  Server,
-  Shield,
-} from 'kubai-icons-react/duotone'
+import { ActivityIcon } from '@/components/icons/activity'
+import { DatabaseIcon } from '@/components/icons/database'
+import { FilmIcon } from '@/components/icons/film'
+import { HardDriveIcon } from '@/components/icons/hard-drive'
+import { HomeIcon } from '@/components/icons/home'
+import { ImagesIcon } from '@/components/icons/images'
+import { NetworkIcon } from '@/components/icons/network'
+import { RouterIcon } from '@/components/icons/router'
+import { ServerIcon } from '@/components/icons/server'
+import { ShieldIcon } from '@/components/icons/shield'
 import { AppLauncherCard } from '@/components/cards/app-launcher-card'
 import { AreaTrendCard } from '@/components/cards/area-trend-card'
 import { BarListCard } from '@/components/cards/bar-list-card'
@@ -77,14 +75,14 @@ export function HomelabDemoPage() {
   const [services, setServices] = React.useState<
     { id: string; name: string; icon: FeatureIconProps['icon']; hue: Hue; count?: number; url: string }[]
   >([
-    { id: 'dsm', name: '群晖 NAS', icon: HardDrive, hue: 'sky', url: '10.10.10.20:5000' },
-    { id: 'owrt', name: 'OpenWrt', icon: Router, hue: 'aqua', url: '10.10.10.1' },
-    { id: 'graf', name: 'Grafana', icon: Activity, hue: 'peach', count: 1, url: '10.10.10.32:3000' },
-    { id: 'ha', name: '智能家居', icon: Home, hue: 'mint', url: '10.10.10.35:8123' },
-    { id: 'immich', name: '家庭相册', icon: Images, hue: 'rose', url: '10.10.10.20:2283' },
-    { id: 'jelly', name: '影音库', icon: Film, hue: 'lilac', url: '10.10.10.20:8096' },
-    { id: 'pve', name: 'Proxmox', icon: Server, hue: 'periwinkle', url: '10.10.10.10:8006' },
-    { id: 'adg', name: 'AdGuard', icon: Shield, hue: 'lemon', url: '10.10.10.1:3001' },
+    { id: 'dsm', name: '群晖 NAS', icon: HardDriveIcon, hue: 'sky', url: '10.10.10.20:5000' },
+    { id: 'owrt', name: 'OpenWrt', icon: RouterIcon, hue: 'aqua', url: '10.10.10.1' },
+    { id: 'graf', name: 'Grafana', icon: ActivityIcon, hue: 'peach', count: 1, url: '10.10.10.32:3000' },
+    { id: 'ha', name: '智能家居', icon: HomeIcon, hue: 'mint', url: '10.10.10.35:8123' },
+    { id: 'immich', name: '家庭相册', icon: ImagesIcon, hue: 'rose', url: '10.10.10.20:2283' },
+    { id: 'jelly', name: '影音库', icon: FilmIcon, hue: 'lilac', url: '10.10.10.20:8096' },
+    { id: 'pve', name: 'Proxmox', icon: ServerIcon, hue: 'periwinkle', url: '10.10.10.10:8006' },
+    { id: 'adg', name: 'AdGuard', icon: ShieldIcon, hue: 'lemon', url: '10.10.10.1:3001' },
   ])
 
   const handleAddService = (e: React.FormEvent) => {
@@ -278,7 +276,7 @@ export function HomelabDemoPage() {
           description={autoBackup ? '每日 03:00 自动执行' : '已暂停'}
           checked={autoBackup}
           onCheckedChange={setAutoBackup}
-          icon={Database}
+          icon={DatabaseIcon}
           iconHue="aqua"
         />
         <SwitchCard
@@ -287,7 +285,7 @@ export function HomelabDemoPage() {
           description={dnsGuard ? '拦截率 24.6%' : '已关闭'}
           checked={dnsGuard}
           onCheckedChange={setDnsGuard}
-          icon={Shield}
+          icon={ShieldIcon}
           iconHue="mint"
         />
 
@@ -317,7 +315,7 @@ export function HomelabDemoPage() {
           tone="lilac"
           title="查看 VLAN 拓扑"
           subtitle="4 个子网"
-          icon={Network}
+          icon={NetworkIcon}
           onClick={() => toast({ title: 'VLAN 拓扑正常', description: '4 个子网路由表无冲突', status: 'normal' })}
         />
 

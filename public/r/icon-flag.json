@@ -1,0 +1,22 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "icon-flag",
+  "type": "registry:component",
+  "title": "FlagIcon (旗帜)",
+  "description": "旗帜图标，通用界面。",
+  "registryDependencies": [
+    "@glaze/glaze-icon"
+  ],
+  "categories": [
+    "icons",
+    "interface"
+  ],
+  "files": [
+    {
+      "path": "registry/glaze/icons/flag.tsx",
+      "type": "registry:component",
+      "target": "components/icons/flag.tsx",
+      "content": "// 旗帜。由 glaze-icons/export.mjs 生成，不要手改；图形源文件在 glaze-icons/icons/。\nimport { createGlazeIcon } from '@/lib/glaze-icon'\n\nexport const FlagIcon = createGlazeIcon({\"name\":\"flag\",\"hue\":\"sky\",\"layers\":[[\"back\",\"M3 4.375C3 3.616 3.616 3 4.375 3L4.375 3C5.134 3 5.75 3.616 5.75 4.375L5.75 19.625C5.75 20.384 5.134 21 4.375 21L4.375 21C3.616 21 3 20.384 3 19.625Z\",{\"s\":1}],[\"body\",\"M5.75 3.5L17.25 3.5C20.298 3.5 21 4.203 21 7.25L21 10.25C21 13.298 20.298 14 17.25 14L5.75 14Z\",{\"s\":1}],[\"glint\",\"M8 6.125C8 5.78 8.28 5.5 8.625 5.5L11.875 5.5C12.22 5.5 12.5 5.78 12.5 6.125L12.5 6.125C12.5 6.47 12.22 6.75 11.875 6.75L8.625 6.75C8.28 6.75 8 6.47 8 6.125Z\"]]})\n"
+    }
+  ]
+}

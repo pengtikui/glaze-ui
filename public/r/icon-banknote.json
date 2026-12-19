@@ -1,0 +1,22 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "icon-banknote",
+  "type": "registry:component",
+  "title": "BanknoteIcon (纸币)",
+  "description": "纸币图标，商业与金融。",
+  "registryDependencies": [
+    "@glaze/glaze-icon"
+  ],
+  "categories": [
+    "icons",
+    "commerce"
+  ],
+  "files": [
+    {
+      "path": "registry/glaze/icons/banknote.tsx",
+      "type": "registry:component",
+      "target": "components/icons/banknote.tsx",
+      "content": "// 纸币。由 glaze-icons/export.mjs 生成，不要手改；图形源文件在 glaze-icons/icons/。\nimport { createGlazeIcon } from '@/lib/glaze-icon'\n\nexport const BanknoteIcon = createGlazeIcon({\"name\":\"banknote\",\"hue\":\"lemon\",\"layers\":[[\"body\",\"M2 9.5C2 5.843 2.843 5 6.5 5L17.5 5C21.157 5 22 5.843 22 9.5L22 14.5C22 18.157 21.157 19 17.5 19L6.5 19C2.843 19 2 18.157 2 14.5Z\",{\"s\":1}],[\"deep\",\"M5.75 10.85C6.385 10.85 6.9 11.365 6.9 12C6.9 12.635 6.385 13.15 5.75 13.15C5.115 13.15 4.6 12.635 4.6 12C4.6 11.365 5.115 10.85 5.75 10.85ZM12 9.25C13.519 9.25 14.75 10.481 14.75 12C14.75 13.519 13.519 14.75 12 14.75C10.481 14.75 9.25 13.519 9.25 12C9.25 10.481 10.481 9.25 12 9.25ZM18.25 10.85C18.885 10.85 19.4 11.365 19.4 12C19.4 12.635 18.885 13.15 18.25 13.15C17.615 13.15 17.1 12.635 17.1 12C17.1 11.365 17.615 10.85 18.25 10.85Z\"],[\"glint\",\"M4.5 7.375C4.5 7.03 4.78 6.75 5.125 6.75L7.875 6.75C8.22 6.75 8.5 7.03 8.5 7.375L8.5 7.375C8.5 7.72 8.22 8 7.875 8L5.125 8C4.78 8 4.5 7.72 4.5 7.375Z\"]]})\n"
+    }
+  ]
+}

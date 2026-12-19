@@ -1157,3 +1157,49 @@ body {
 }
 
 
+
+/* ================================================================
+   Glaze Icons — 釉面图标的色调（glaze-icons/SPEC.md 第 3、4 节）
+   GlazeIcon 在 svg 上写 --gi-50…--gi-900 指向所选颜色的 6 级深浅，
+   这里把它们换算成 主体 / 后片 / 细节 / 纸面 和釉面过渡。
+   暗色下深浅对调；始终深色的区域（.glaze-on-dark）里沿用浅色的算法。
+   ================================================================ */
+@layer components {
+  .glaze-icon {
+    --gi-back: var(--gi-500);
+    --gi-body: color-mix(in srgb, var(--gi-300), var(--gi-500) 18%);
+    --gi-deep: var(--gi-700);
+    --gi-paper: var(--glaze-on-accent);
+    --gi-glint: color-mix(in srgb, var(--glaze-on-accent) 72%, transparent);
+    --gi-sheen-top: color-mix(in srgb, var(--glaze-on-accent) 42%, transparent);
+    --gi-sheen-bottom: color-mix(in srgb, var(--gi-700) 12%, transparent);
+    display: inline-block;
+    flex: none;
+    vertical-align: middle;
+  }
+  :where(.dark) .glaze-icon {
+    --gi-back: var(--gi-300);
+    --gi-body: var(--gi-500);
+    --gi-deep: var(--gi-50);
+    --gi-paper: var(--gi-900);
+    --gi-glint: color-mix(in srgb, var(--glaze-on-accent) 42%, transparent);
+    --gi-sheen-top: color-mix(in srgb, var(--glaze-on-accent) 24%, transparent);
+    --gi-sheen-bottom: color-mix(in srgb, var(--gi-50) 30%, transparent);
+  }
+  :where(.dark .glaze-on-dark) .glaze-icon {
+    --gi-back: var(--gi-500);
+    --gi-body: color-mix(in srgb, var(--gi-300), var(--gi-500) 18%);
+    --gi-deep: var(--gi-700);
+    --gi-paper: var(--glaze-on-accent);
+    --gi-glint: color-mix(in srgb, var(--glaze-on-accent) 72%, transparent);
+    --gi-sheen-top: color-mix(in srgb, var(--glaze-on-accent) 42%, transparent);
+    --gi-sheen-bottom: color-mix(in srgb, var(--gi-700) 12%, transparent);
+  }
+  /* 单色：用在实色底托上。主体取文字颜色，细节和纸面取底托的颜色，像是镂空 */
+  .glaze-icon[data-variant='mono'] {
+    --gi-body: currentColor;
+    --gi-back: color-mix(in srgb, currentColor 62%, transparent);
+    --gi-deep: var(--gi-mono-ink, var(--gi-500));
+    --gi-paper: var(--gi-mono-ink, var(--gi-500));
+  }
+}

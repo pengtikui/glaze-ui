@@ -1,4 +1,4 @@
-import { TriangleAlert } from 'kubai-icons-react/duotone'
+import { TriangleAlertIcon } from '@/components/icons/triangle-alert'
 import { Button } from '@/components/ui/button'
 import { FeatureIcon, type FeatureIconProps } from '@/components/ui/feature-icon'
 import { Tile } from '@/components/ui/tile'
@@ -29,7 +29,7 @@ export function AlertBannerCard({
       tone={tone}
       className="flex-row items-center gap-5 sm:gap-6 px-7"
     >
-      <FeatureIcon icon={icon ?? TriangleAlert} hue={iconHue} surface="solid" size="xl" />
+      <FeatureIcon icon={icon ?? TriangleAlertIcon} hue={iconHue} surface="solid" size="xl" />
       <span className="flex-1 min-w-0 flex flex-col gap-1.5">
         <span className="font-glaze-display text-[22px] leading-7 font-semibold">
           {title}

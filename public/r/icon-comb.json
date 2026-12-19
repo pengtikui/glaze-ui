@@ -1,0 +1,22 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "icon-comb",
+  "type": "registry:component",
+  "title": "CombIcon (梳子)",
+  "description": "梳子图标，家居与生活。",
+  "registryDependencies": [
+    "@glaze/glaze-icon"
+  ],
+  "categories": [
+    "icons",
+    "home"
+  ],
+  "files": [
+    {
+      "path": "registry/glaze/icons/comb.tsx",
+      "type": "registry:component",
+      "target": "components/icons/comb.tsx",
+      "content": "// 梳子。由 glaze-icons/export.mjs 生成，不要手改；图形源文件在 glaze-icons/icons/。\nimport { createGlazeIcon } from '@/lib/glaze-icon'\n\nexport const CombIcon = createGlazeIcon({\"name\":\"comb\",\"hue\":\"peach\",\"layers\":[[\"body\",\"M2.25 9L4.25 9L4.25 18C4.25 18.552 3.802 19 3.25 19L3.25 19C2.698 19 2.25 18.552 2.25 18ZM5.8 9L7.8 9L7.8 18C7.8 18.552 7.352 19 6.8 19L6.8 19C6.248 19 5.8 18.552 5.8 18ZM9.35 9L11.35 9L11.35 18C11.35 18.552 10.902 19 10.35 19L10.35 19C9.798 19 9.35 18.552 9.35 18ZM12.9 9L14.9 9L14.9 18C14.9 18.552 14.452 19 13.9 19L13.9 19C13.348 19 12.9 18.552 12.9 18ZM16.45 9L18.45 9L18.45 18C18.45 18.552 18.002 19 17.45 19L17.45 19C16.898 19 16.45 18.552 16.45 18ZM20 9L22 9L22 18C22 18.552 21.552 19 21 19L21 19C20.448 19 20 18.552 20 18Z\",{\"s\":1}],[\"back\",\"M2 7.75C2 6.231 3.231 5 4.75 5L19.25 5C20.769 5 22 6.231 22 7.75L22 9C22 10.219 21.719 10.5 20.5 10.5L3.5 10.5C2.281 10.5 2 10.219 2 9Z\",{\"s\":1}],[\"glint\",\"M4 7.125C4 6.78 4.28 6.5 4.625 6.5L7.375 6.5C7.72 6.5 8 6.78 8 7.125L8 7.125C8 7.47 7.72 7.75 7.375 7.75L4.625 7.75C4.28 7.75 4 7.47 4 7.125Z\"]]})\n"
+    }
+  ]
+}

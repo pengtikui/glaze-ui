@@ -1,0 +1,22 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "icon-triangle-ruler",
+  "type": "registry:component",
+  "title": "TriangleRulerIcon (三角尺)",
+  "description": "三角尺图标，工具与维修。",
+  "registryDependencies": [
+    "@glaze/glaze-icon"
+  ],
+  "categories": [
+    "icons",
+    "tools"
+  ],
+  "files": [
+    {
+      "path": "registry/glaze/icons/triangle-ruler.tsx",
+      "type": "registry:component",
+      "target": "components/icons/triangle-ruler.tsx",
+      "content": "// 三角尺。由 glaze-icons/export.mjs 生成，不要手改；图形源文件在 glaze-icons/icons/。\nimport { createGlazeIcon } from '@/lib/glaze-icon'\n\nexport const TriangleRulerIcon = createGlazeIcon({\"name\":\"triangle-ruler\",\"hue\":\"lemon\",\"layers\":[[\"body\",\"M3 4.18C3 2.571 3.262 2.462 4.4 3.6L20.4 19.6C21.538 20.738 21.429 21 19.82 21L6 21C3.562 21 3 20.438 3 18ZM7.5 14.975C7.5 12.964 7.828 12.828 9.25 14.25L11.25 16.25C12.672 17.672 12.536 18 10.525 18L8.625 18C7.711 18 7.5 17.789 7.5 16.875Z\",{\"e\":1,\"s\":1}],[\"back\",\"M3 7L5.5 7L5.5 8.75L3 8.75ZM3 10.5L4.75 10.5L4.75 12.25L3 12.25ZM3 14L5.5 14L5.5 15.75L3 15.75ZM3 17.5L4.75 17.5L4.75 19.25L3 19.25Z\"],[\"glint\",\"M7.116 9.616C7.36 9.372 7.756 9.372 8 9.616L8.884 10.5C9.128 10.744 9.128 11.14 8.884 11.384L8.884 11.384C8.64 11.628 8.244 11.628 8 11.384L7.116 10.5C6.872 10.256 6.872 9.86 7.116 9.616Z\"]]})\n"
+    }
+  ]
+}

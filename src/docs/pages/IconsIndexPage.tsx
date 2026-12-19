@@ -12,7 +12,6 @@ import {
   X,
 } from '@phosphor-icons/react'
 import { cn } from 'cn'
-import type { KubaiIconData } from 'kubai-icons'
 import { Button } from '@/components/ui/button'
 import {
   Drawer,
@@ -38,127 +37,110 @@ import { InputGroup, InputGroupAddon, InputGroupInput } from '@/components/ui/in
 import { Skeleton } from '@/components/ui/skeleton'
 import { useToast } from '@/components/ui/toast'
 import { SiteHeader } from '@/docs/components/SiteHeader'
-import { HUE_LIST, HUE_PALETTES, type Hue } from '@/lib/tokens'
+import {
+  createGlazeIcon,
+  type GlazeIconComponent,
+  type GlazeIconLayer,
+} from '@/lib/glaze-icon'
+import { HUE_HEX, HUE_LIST, HUE_PALETTES, type Hue } from '@/lib/tokens'
 
-type KubaiStyle = 'duotone'
-type CodeTab = 'jsx' | 'import' | 'svg'
+type CodeTab = 'jsx' | 'install' | 'svg'
 
-interface KubaiCategory {
+interface IconCategory {
   id: string
   en: string
   cn: string
+  hue: Hue
 }
 
-interface KubaiMeta {
-  version: string
-  license: string
-  counts: {
-    duotone: number
-  }
-  categories: KubaiCategory[]
-}
-
-interface KubaiCatalogItem {
+interface IconCatalogItem {
   name: string
   exportName: string
+  zh: string
   category: string
-  tags: string[]
-  markup: string
-  viewBox: string
-  style: KubaiStyle
-  moves?: Record<string, unknown>
-  ms?: number
-  tone?: string
-  badge?: string
+  words: string[]
   base?: string
+  badge?: string
+  layers: GlazeIconLayer[]
+  knock?: string
+  knockWide?: string
 }
 
-const CATEGORY_DEFAULT_HUE: Record<string, Hue> = {
-  files: 'sky',
-  text: 'lemon',
-  interface: 'lilac',
-  layout: 'periwinkle',
-  arrows: 'sky',
-  communication: 'mint',
-  people: 'peach',
-  security: 'lilac',
-  devices: 'periwinkle',
-  media: 'rose',
-  charts: 'aqua',
-  commerce: 'peach',
-  time: 'sky',
-  weather: 'sky',
-  nature: 'mint',
-  home: 'rose',
-  food: 'peach',
-  travel: 'aqua',
-  transport: 'coral',
-  tools: 'coral',
-  development: 'periwinkle',
-  science: 'aqua',
-  education: 'lemon',
-  health: 'mint',
-  sports: 'coral',
-  shapes: 'lilac',
+interface IconCatalog {
+  categories: IconCategory[]
+  icons: IconCatalogItem[]
 }
-
-const IMPORT_PATH = 'kubai-icons-react/duotone'
 
 const PAGE_SIZE = 120
-const styleCache = new Map<KubaiStyle, KubaiCatalogItem[]>()
+let catalogCache: IconCatalog | null = null
+const componentCache = new Map<string, GlazeIconComponent>()
 
-function resolveIconHue(category: string, hueMode: Hue | 'semantic'): Hue {
-  return hueMode === 'semantic' ? (CATEGORY_DEFAULT_HUE[category] ?? 'sky') : hueMode
+function iconComponent(item: IconCatalogItem, defaultHue: Hue): GlazeIconComponent {
+  let c = componentCache.get(item.name)
+  if (!c) {
+    c = createGlazeIcon({
+      name: item.name,
+      hue: defaultHue,
+      layers: item.layers,
+      knock: item.knock,
+      knockWide: item.knockWide,
+    })
+    componentCache.set(item.name, c)
+  }
+  return c
 }
 
-function toDuotoneData(item: KubaiCatalogItem): KubaiIconData {
-  return {
-    name: item.name,
-    markup: item.markup,
-    viewBox: item.viewBox,
-    style: 'duotone',
-    moves: item.moves,
-    ms: item.ms,
-    tone: item.tone,
-    tap: false,
-  } as unknown as KubaiIconData
+function mixHex(a: string, b: string, t: number) {
+  const ch = (h: string, i: number) => parseInt(h.slice(1 + i * 2, 3 + i * 2), 16)
+  return `#${[0, 1, 2]
+    .map((i) => Math.round(ch(a, i) + (ch(b, i) - ch(a, i)) * t).toString(16).padStart(2, '0'))
+    .join('')}`
 }
 
-function buildStaticSvg(item: KubaiCatalogItem, hue: Hue, dark: boolean, px = 32) {
-  const p = HUE_PALETTES[hue]
-  const accent = dark ? '#FFFFFF' : p[500]
-  const soft = p[300]
-  const cleanMarkup = item.markup
-    .replace(/__K__/g, `glaze-${item.name}`)
-    .replace(/var\(--kd-b,color-mix\(in srgb,currentColor 40%,#fff\)\)/g, soft)
-    .replace(/var\(--kl-light,[^)]+\)/g, soft)
-    .replace(/var\(--kl-fill,[^)]+\)/g, p[100])
-    .replace(/var\(--ki-b,\s*currentColor\)/g, accent)
-    .replace(/currentColor/g, accent)
-  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${item.viewBox}" width="${px}" height="${px}" fill="none">${cleanMarkup}</svg>`
+/** 写死颜色的独立 SVG，数值与 glaze.css 的 .glaze-icon 一致 */
+function buildStaticSvg(item: IconCatalogItem, hue: Hue, dark: boolean, px = 48) {
+  const p = HUE_HEX[dark ? 'dark' : 'light'][hue]
+  const tone: Record<string, string> = dark
+    ? { back: p[300], body: p[500], deep: p[50], paper: p[900] }
+    : { back: p[500], body: mixHex(p[300], p[500], 0.18), deep: p[700], paper: '#FFFFFF' }
+  const g = dark ? { top: 0.24, bottom: 0.3, glint: 0.42 } : { top: 0.42, bottom: 0.12, glint: 0.72 }
+  const sheenInk = dark ? p[50] : p[700]
+  const id = `gi-${item.name}`
+  const defs = [
+    `<linearGradient id="${id}-s" gradientUnits="userSpaceOnUse" x1="0" y1="2" x2="0" y2="22"><stop offset="0" stop-color="#FFFFFF" stop-opacity="${g.top}"/><stop offset="0.5" stop-color="#FFFFFF" stop-opacity="0"/><stop offset="0.6" stop-color="${sheenInk}" stop-opacity="0"/><stop offset="1" stop-color="${sheenInk}" stop-opacity="${g.bottom}"/></linearGradient>`,
+    item.knock
+      ? `<mask id="${id}-k" maskUnits="userSpaceOnUse" x="0" y="0" width="24" height="24"><rect width="24" height="24" fill="#fff"/><path d="${item.knock}" fill="#000"/></mask><mask id="${id}-w" maskUnits="userSpaceOnUse" x="0" y="0" width="24" height="24"><rect width="24" height="24" fill="#fff"/><path d="${item.knockWide ?? item.knock}" fill="#000"/></mask>`
+      : '',
+  ].join('')
+  const paths = item.layers
+    .map(([t, d, o]) => {
+      const mask = o?.k && item.knock ? ` mask="url(#${id}-${o.k === 2 ? 'w' : 'k'})"` : ''
+      const rule = o?.e ? ' fill-rule="evenodd"' : ''
+      if (o?.w) {
+        return `<path d="${d}" fill="none" stroke="${tone[t]}" stroke-width="${o.w}" stroke-linecap="round" stroke-linejoin="round"${mask}/>`
+      }
+      if (t === 'glint') return `<path d="${d}" fill="#FFFFFF" fill-opacity="${g.glint}"${mask}/>`
+      const base = `<path d="${d}" fill="${tone[t]}"${rule}${mask}/>`
+      return o?.s ? `${base}<path d="${d}" fill="url(#${id}-s)"${rule}${mask}/>` : base
+    })
+    .join('')
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="${px}" height="${px}" fill="none"><defs>${defs}</defs>${paths}</svg>`
 }
 
 function buildCodeSnippet(
   tab: CodeTab,
-  item: KubaiCatalogItem,
+  item: IconCatalogItem,
   hue: Hue,
   surface: FeatureIconSurface,
   size: FeatureIconSize,
-  motion: boolean,
   dark: boolean,
 ) {
-  const pkg = IMPORT_PATH
-  if (tab === 'import') {
-    return `import { ${item.exportName} } from '${pkg}'`
-  }
-  if (tab === 'svg') {
-    return buildStaticSvg(item, hue, dark, 32)
-  }
+  if (tab === 'install') return `npx shadcn@latest add @glaze/icon-${item.name}`
+  if (tab === 'svg') return buildStaticSvg(item, hue, dark)
   const props: string[] = [`icon={${item.exportName}}`, `hue="${hue}"`]
   if (surface !== 'soft') props.push(`surface="${surface}"`)
   if (size !== 'md') props.push(`size="${size}"`)
-  if (!motion) props.push('trigger="none"')
-  return `import { ${item.exportName} } from '${pkg}'
+  return `import { ${item.exportName} } from '@/components/icons/${item.name}'
 import { FeatureIcon } from '@/components/ui/feature-icon'
 
 <FeatureIcon ${props.join(' ')} />`
@@ -166,120 +148,48 @@ import { FeatureIcon } from '@/components/ui/feature-icon'
 
 const IconGridCell = React.memo(function IconGridCell({
   item,
+  icon,
   hue,
   surface,
   iconPx,
-  dark,
-  motion,
   selected,
   onSelect,
   onQuickCopy,
 }: {
-  item: KubaiCatalogItem
+  item: IconCatalogItem
+  icon: GlazeIconComponent
   hue: Hue
   surface: FeatureIconSurface
   iconPx: number
-  dark: boolean
-  motion: boolean
   selected: boolean
-  onSelect: (item: KubaiCatalogItem) => void
-  onQuickCopy: (item: KubaiCatalogItem, hue: Hue) => void
+  onSelect: (item: IconCatalogItem) => void
+  onQuickCopy: (item: IconCatalogItem, hue: Hue) => void
 }) {
-  const p = HUE_PALETTES[hue]
-  const uid = React.useId().replace(/[^a-zA-Z0-9_-]/g, '')
-  const useLiveDuotone = item.style === 'duotone' && motion
-
-  const iconData = React.useMemo(
-    () => (useLiveDuotone ? toDuotoneData(item) : null),
-    [item, useLiveDuotone],
-  )
-
-  const staticHtml = React.useMemo(
-    () => (useLiveDuotone ? '' : item.markup.replace(/__K__/g, `k${uid}`)),
-    [item.markup, uid, useLiveDuotone],
-  )
-
-  const boxSize = Math.round(iconPx * 1.85)
-  const boxRadius = iconPx >= 32 ? 'rounded-inner' : 'rounded-control'
-  const boxBg =
-    surface === 'none'
-      ? 'transparent'
-      : dark
-        ? 'rgba(255, 255, 255, 0.11)'
-        : surface === 'soft'
-          ? 'var(--glaze-n25)'
-          : p[50]
-
-  const accent = dark && surface === 'none' ? '#FFFFFF' : p[500]
-
   return (
     <button
       type="button"
       onClick={() => onSelect(item)}
       onDoubleClick={() => onQuickCopy(item, hue)}
-      title={item.exportName}
+      title={`${item.zh} · ${item.exportName}`}
       className={cn(
         'group relative flex cursor-pointer flex-col items-center gap-2 rounded-[20px] px-2 py-3 text-center transition-colors',
         selected
-          ? dark
-            ? 'bg-white/14 ring-2 ring-glaze-periwinkle-300/70'
-            : 'bg-glaze-periwinkle-50 ring-2 ring-glaze-periwinkle-500/60'
-          : dark
-            ? 'hover:bg-white/7'
-            : 'hover:bg-glaze-n25',
+          ? 'bg-glaze-periwinkle-50 ring-2 ring-glaze-periwinkle-500/60'
+          : 'hover:bg-glaze-n25',
       )}
     >
-      {useLiveDuotone && iconData ? (
-        <FeatureIcon
-          icon={iconData}
-          hue={hue}
-          surface={surface}
-          size={iconPx}
-          onTone={dark ? 'ink' : 'white'}
-        />
-      ) : (
-        <span
-          className={cn(
-            'inline-flex shrink-0 items-center justify-center transition-transform duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:-translate-y-0.5',
-            surface === 'circle'
-              ? 'rounded-full'
-              : surface !== 'none' && boxRadius,
-          )}
-          style={{
-            width: surface === 'none' ? iconPx : boxSize,
-            height: surface === 'none' ? iconPx : boxSize,
-            backgroundColor: boxBg,
-          }}
-        >
-          <svg
-            viewBox={item.viewBox}
-            width={iconPx}
-            height={iconPx}
-            fill="none"
-            overflow="visible"
-            aria-hidden="true"
-            style={
-              {
-                color: accent,
-                '--kd-b': p[300],
-                '--kl-light': p[300],
-                '--kl-fill': p[100],
-              } as React.CSSProperties
-            }
-            dangerouslySetInnerHTML={{ __html: staticHtml }}
-          />
-        </span>
-      )}
+      <FeatureIcon
+        icon={icon}
+        hue={hue}
+        surface={surface}
+        size={iconPx}
+        onTone="white"
+        className="transition-transform duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:-translate-y-0.5"
+      />
       <span
         className={cn(
           'w-full truncate font-glaze-mono text-[11px] leading-tight',
-          selected
-            ? dark
-              ? 'font-bold text-white'
-              : 'font-bold text-glaze-periwinkle-900'
-            : dark
-              ? 'text-white/70'
-              : 'text-glaze-n700',
+          selected ? 'font-bold text-glaze-periwinkle-900' : 'text-glaze-n700',
         )}
       >
         {item.name}
@@ -290,145 +200,58 @@ const IconGridCell = React.memo(function IconGridCell({
 
 function InspectorDrawerContent({
   item,
+  icon,
   hue,
   onChangeHue,
   surface,
-  motion,
   darkCard,
   codeTab,
   onChangeCodeTab,
   previewSize,
   onChangePreviewSize,
 }: {
-  item: KubaiCatalogItem
+  item: IconCatalogItem
+  icon: GlazeIconComponent
   hue: Hue
   onChangeHue: (h: Hue) => void
   surface: FeatureIconSurface
-  motion: boolean
   darkCard: boolean
   codeTab: CodeTab
   onChangeCodeTab: (tab: CodeTab) => void
   previewSize: FeatureIconSize
   onChangePreviewSize: (sz: FeatureIconSize) => void
 }) {
-  const [pulseHover, setPulseHover] = React.useState(false)
-
   const p = HUE_PALETTES[hue]
-  const duotoneData = React.useMemo(
-    () => (item.style === 'duotone' ? toDuotoneData(item) : null),
-    [item],
-  )
-
-  const snippet = buildCodeSnippet(
-    codeTab,
-    item,
-    hue,
-    surface,
-    previewSize,
-    motion,
-    darkCard,
-  )
-
-  const triggerReplay = () => {
-    if (item.style !== 'duotone') return
-    setPulseHover(true)
-    window.setTimeout(() => setPulseHover(false), 680)
-  }
+  const Icon = icon
+  const snippet = buildCodeSnippet(codeTab, item, hue, surface, previewSize, darkCard)
 
   return (
     <div className="flex flex-col gap-4">
-      {/* Top Row: Dual Preview + Hue/Size Controls */}
       <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
         <div className="grid grid-cols-2 gap-2.5">
-          <button
-            type="button"
-            onClick={triggerReplay}
-            title={item.style === 'duotone' ? '点击重播' : undefined}
-            className="flex cursor-pointer flex-col items-center justify-center gap-2 rounded-inner bg-glaze-n25 py-4 transition-colors hover:bg-glaze-n150"
-          >
-            {duotoneData ? (
-              <FeatureIcon
-                icon={duotoneData}
-                hue={hue}
-                surface={surface}
-                size="xl"
-                hover={pulseHover ? true : undefined}
-                className={surface === 'soft' ? 'bg-glaze-n0' : undefined}
-              />
-            ) : (
-              <span className="inline-flex h-20 w-20 items-center justify-center rounded-[22px] bg-glaze-n0">
-                <svg
-                  viewBox={item.viewBox}
-                  width={42}
-                  height={42}
-                  fill="none"
-                  overflow="visible"
-                  style={
-                    {
-                      color: p[500],
-                      '--kd-b': p[300],
-                      '--kl-light': p[300],
-                      '--kl-fill': p[100],
-                    } as React.CSSProperties
-                  }
-                  dangerouslySetInnerHTML={{
-                    __html: item.markup.replace(/__K__/g, 'ins-light'),
-                  }}
-                />
-              </span>
-            )}
+          <div className="light flex flex-col items-center justify-center gap-2 rounded-inner bg-glaze-n25 py-4">
+            <FeatureIcon icon={icon} hue={hue} surface={surface} size={previewSize} className={surface === 'soft' ? 'bg-glaze-n0' : undefined} />
+            <span className="flex items-center gap-2">
+              <Icon hue={hue} size={24} />
+              <Icon hue={hue} size={16} />
+            </span>
             <span className="text-[11px] font-medium text-glaze-n600">浅色</span>
-          </button>
-
-          <button
-            type="button"
-            onClick={triggerReplay}
-            title={item.style === 'duotone' ? '点击重播' : undefined}
-            className="flex cursor-pointer flex-col items-center justify-center gap-2 rounded-inner glaze-on-dark bg-glaze-ink py-4 text-white transition-colors hover:brightness-110"
-          >
-            {duotoneData ? (
-              <FeatureIcon
-                icon={duotoneData}
-                hue={hue}
-                surface={surface}
-                size="xl"
-                onTone="ink"
-                hover={pulseHover ? true : undefined}
-              />
-            ) : (
-              <span className="inline-flex h-20 w-20 items-center justify-center rounded-[22px] bg-white/12">
-                <svg
-                  viewBox={item.viewBox}
-                  width={42}
-                  height={42}
-                  fill="none"
-                  overflow="visible"
-                  style={
-                    {
-                      color: p[500],
-                      '--kd-b': p[300],
-                      '--kl-light': p[300],
-                      '--kl-fill': 'rgba(255,255,255,0.16)',
-                    } as React.CSSProperties
-                  }
-                  dangerouslySetInnerHTML={{
-                    __html: item.markup.replace(/__K__/g, 'ins-dark'),
-                  }}
-                />
-              </span>
-            )}
-            <span className="text-[11px] font-medium text-white/65">深色</span>
-          </button>
+          </div>
+          <div className="dark flex flex-col items-center justify-center gap-2 rounded-inner bg-glaze-n0 py-4 text-glaze-n900">
+            <FeatureIcon icon={icon} hue={hue} surface={surface} size={previewSize} />
+            <span className="flex items-center gap-2">
+              <Icon hue={hue} size={24} />
+              <Icon hue={hue} size={16} />
+            </span>
+            <span className="text-[11px] font-medium text-glaze-n600">深色</span>
+          </div>
         </div>
 
-        {/* Per-icon Hue Swatches & Size */}
         <div className="flex flex-col justify-between gap-3 rounded-inner bg-glaze-n25 p-3.5">
           <div className="flex flex-col gap-2">
             <div className="flex items-center justify-between text-[12px]">
               <span className="font-semibold text-glaze-n700">颜色 · {p.cn}</span>
-              <span className="font-glaze-mono text-[11px] text-glaze-n600">
-                {p[300]} / {p[500]}
-              </span>
+              <span className="font-glaze-mono text-[11px] text-glaze-n600">{hue}</span>
             </div>
             <div className="flex items-center justify-between gap-1">
               {HUE_LIST.map((h) => (
@@ -473,14 +296,13 @@ function InspectorDrawerContent({
         </div>
       </div>
 
-      {/* Code Tabs + Snippet */}
       <div className="flex flex-col gap-2">
         <div className="flex items-center justify-between gap-2">
           <div className="inline-flex rounded-full bg-glaze-n50 p-0.5">
             {(
               [
                 ['jsx', 'JSX'],
-                ['import', 'Import'],
+                ['install', '安装'],
                 ['svg', 'SVG'],
               ] as [CodeTab, string][]
             ).map(([t, label]) => (
@@ -500,14 +322,14 @@ function InspectorDrawerContent({
             ))}
           </div>
 
-          {item.tags.length > 0 && (
+          {item.words.length > 0 && (
             <div className="hidden flex-wrap justify-end gap-1 sm:flex">
-              {item.tags.slice(0, 5).map((tag) => (
+              {item.words.slice(0, 5).map((word) => (
                 <span
-                  key={tag}
-                  className="rounded-full bg-glaze-n25 px-2 py-0.5 font-glaze-mono text-[11px] text-glaze-n600"
+                  key={word}
+                  className="rounded-full bg-glaze-n25 px-2 py-0.5 text-[11px] text-glaze-n600"
                 >
-                  {tag}
+                  {word}
                 </span>
               ))}
             </div>
@@ -525,10 +347,9 @@ function InspectorDrawerContent({
 export function IconsIndexPage({ hideHeader = false }: { hideHeader?: boolean } = {}) {
   const toast = useToast()
 
-  const [meta, setMeta] = React.useState<KubaiMeta | null>(null)
-  const style: KubaiStyle = 'duotone'
-  const [items, setItems] = React.useState<KubaiCatalogItem[]>([])
-  const [loading, setLoading] = React.useState(true)
+  const [catalog, setCatalog] = React.useState<IconCatalog | null>(catalogCache)
+  const items = catalog?.icons ?? []
+  const loading = !catalog
   const [error, setError] = React.useState<string | null>(null)
 
   const [query, setQuery] = React.useState('')
@@ -538,10 +359,9 @@ export function IconsIndexPage({ hideHeader = false }: { hideHeader?: boolean } 
   const [surface, setSurface] = React.useState<FeatureIconSurface>('soft')
   const [iconPx, setIconPx] = React.useState<24 | 32 | 40>(32)
   const [darkCard, setDarkCard] = React.useState(false)
-  const [motionEnabled, setMotionEnabled] = React.useState(true)
   const [visibleCount, setVisibleCount] = React.useState(PAGE_SIZE)
 
-  const [selected, setSelected] = React.useState<KubaiCatalogItem | null>(null)
+  const [selected, setSelected] = React.useState<IconCatalogItem | null>(null)
   const [drawerCodeTab, setDrawerCodeTab] = React.useState<CodeTab>('jsx')
   const [drawerPreviewSize, setDrawerPreviewSize] = React.useState<FeatureIconSize>('lg')
   const [drawerCopied, setDrawerCopied] = React.useState(false)
@@ -550,16 +370,17 @@ export function IconsIndexPage({ hideHeader = false }: { hideHeader?: boolean } 
   const searchRef = React.useRef<HTMLInputElement | null>(null)
   const sentinelRef = React.useRef<HTMLDivElement | null>(null)
 
-  // Fetch meta
   React.useEffect(() => {
+    if (catalogCache) return
     let alive = true
-    fetch('/data/kubai-meta.json')
+    fetch('/data/glaze-icons.json')
       .then((r) => {
         if (!r.ok) throw new Error(`HTTP ${r.status}`)
         return r.json()
       })
-      .then((d: KubaiMeta) => {
-        if (alive) setMeta(d)
+      .then((d: IconCatalog) => {
+        catalogCache = d
+        if (alive) setCatalog(d)
       })
       .catch(() => {
         if (alive) setError('图标加载失败，请先运行 pnpm run build:registry')
@@ -569,47 +390,16 @@ export function IconsIndexPage({ hideHeader = false }: { hideHeader?: boolean } 
     }
   }, [])
 
-  // Fetch active style data
-  React.useEffect(() => {
-    let alive = true
-    const cached = styleCache.get(style)
-    if (cached) {
-      setItems(cached)
-      setLoading(false)
-      setVisibleCount(PAGE_SIZE)
-      return
-    }
-    setLoading(true)
-    setError(null)
-    fetch(`/data/kubai-${style}.json`)
-      .then((r) => {
-        if (!r.ok) throw new Error(`HTTP ${r.status}`)
-        return r.json()
-      })
-      .then((d: KubaiCatalogItem[]) => {
-        styleCache.set(style, d)
-        if (alive) {
-          setItems(d)
-          setLoading(false)
-          setVisibleCount(PAGE_SIZE)
-        }
-      })
-      .catch(() => {
-        if (alive) {
-          setError(`加载 kubai-${style}.json 失败`)
-          setLoading(false)
-        }
-      })
-    return () => {
-      alive = false
-    }
-  }, [style])
-
   const categoryMap = React.useMemo(() => {
-    const m = new Map<string, KubaiCategory>()
-    meta?.categories.forEach((c) => m.set(c.id, c))
+    const m = new Map<string, IconCategory>()
+    catalog?.categories.forEach((c) => m.set(c.id, c))
     return m
-  }, [meta])
+  }, [catalog])
+
+  const resolveIconHue = React.useCallback(
+    (cat: string): Hue => (hueMode === 'semantic' ? (categoryMap.get(cat)?.hue ?? 'sky') : hueMode),
+    [hueMode, categoryMap],
+  )
 
   const categoryCounts = React.useMemo(() => {
     const m = new Map<string, number>()
@@ -627,10 +417,11 @@ export function IconsIndexPage({ hideHeader = false }: { hideHeader?: boolean } 
       const cat = categoryMap.get(it.category)
       return (
         it.name.includes(q) ||
+        it.zh.includes(q) ||
         it.exportName.toLowerCase().includes(q) ||
         it.category.includes(q) ||
         (cat && (cat.cn.includes(q) || cat.en.toLowerCase().includes(q))) ||
-        it.tags.some((t) => t.toLowerCase().includes(q))
+        it.words.some((t) => t.toLowerCase().includes(q))
       )
     })
   }, [items, category, query, categoryMap])
@@ -684,23 +475,23 @@ export function IconsIndexPage({ hideHeader = false }: { hideHeader?: boolean } 
     [toast],
   )
 
-  const handleSelect = React.useCallback((item: KubaiCatalogItem) => {
+  const handleSelect = React.useCallback((item: IconCatalogItem) => {
     setSelected(item)
     setInspectorHueOverride(null)
     setDrawerCopied(false)
   }, [])
 
   const handleQuickCopy = React.useCallback(
-    (item: KubaiCatalogItem, hue: Hue) => {
-      const jsx = buildCodeSnippet('jsx', item, hue, surface, 'lg', motionEnabled, darkCard)
+    (item: IconCatalogItem, hue: Hue) => {
+      const jsx = buildCodeSnippet('jsx', item, hue, surface, 'lg', darkCard)
       copyText(jsx, `${item.exportName} JSX`)
     },
-    [surface, motionEnabled, darkCard, copyText],
+    [surface, darkCard, copyText],
   )
 
   const handleDownloadSvg = React.useCallback(
-    (item: KubaiCatalogItem, hue: Hue) => {
-      const svg = buildStaticSvg(item, hue, darkCard, 32)
+    (item: IconCatalogItem, hue: Hue) => {
+      const svg = buildStaticSvg(item, hue, darkCard)
       const blob = new Blob([svg], { type: 'image/svg+xml;charset=utf-8' })
       const url = URL.createObjectURL(blob)
       const a = document.createElement('a')
@@ -722,7 +513,7 @@ export function IconsIndexPage({ hideHeader = false }: { hideHeader?: boolean } 
   }
 
   const activeHue = selected
-    ? (inspectorHueOverride ?? resolveIconHue(selected.category, hueMode))
+    ? (inspectorHueOverride ?? resolveIconHue(selected.category))
     : 'sky'
 
   return (
@@ -896,26 +687,12 @@ export function IconsIndexPage({ hideHeader = false }: { hideHeader?: boolean } 
                 {darkCard ? <Moon size={14} weight="fill" /> : <Sun size={14} weight="fill" />}
               </button>
 
-              {style === 'duotone' && (
-                <button
-                  type="button"
-                  onClick={() => setMotionEnabled((m) => !m)}
-                  className={cn(
-                    'h-8 cursor-pointer rounded-full px-3 text-[12px] font-semibold transition-colors',
-                    motionEnabled
-                      ? 'bg-glaze-mint-100 text-glaze-mint-700'
-                      : 'bg-glaze-n25 text-glaze-n700',
-                  )}
-                >
-                  动效 {motionEnabled ? '开' : '关'}
-                </button>
-              )}
             </div>
           </div>
         </div>
 
         {/* Mobile Category Strip (< lg) */}
-        {meta && (
+        {catalog && (
           <div className="flex items-center gap-1.5 overflow-x-auto pb-1 lg:hidden">
             <button
               type="button"
@@ -927,7 +704,7 @@ export function IconsIndexPage({ hideHeader = false }: { hideHeader?: boolean } 
             >
               全部 ({items.length})
             </button>
-            {meta.categories.map((cat) => {
+            {catalog.categories.map((cat) => {
               const count = categoryCounts.get(cat.id) ?? 0
               if (count === 0) return null
               return (
@@ -969,7 +746,7 @@ export function IconsIndexPage({ hideHeader = false }: { hideHeader?: boolean } 
                   {items.length}
                 </span>
               </button>
-              {meta?.categories.map((cat) => {
+              {catalog?.categories.map((cat) => {
                 const count = categoryCounts.get(cat.id) ?? 0
                 if (count === 0) return null
                 const active = category === cat.id
@@ -999,7 +776,8 @@ export function IconsIndexPage({ hideHeader = false }: { hideHeader?: boolean } 
           <section
             className={cn(
               'min-w-0 flex-1 rounded-tile p-4 transition-colors sm:p-5',
-              darkCard ? 'glaze-on-dark bg-glaze-ink text-white' : 'bg-glaze-n0 text-glaze-n900',
+              darkCard ? 'dark' : 'light',
+              'bg-glaze-n0 text-glaze-n900',
             )}
           >
             {error ? (
@@ -1035,16 +813,13 @@ export function IconsIndexPage({ hideHeader = false }: { hideHeader?: boolean } 
                 <div className="grid grid-cols-3 gap-1.5 sm:grid-cols-5 md:grid-cols-6 lg:grid-cols-7 xl:grid-cols-8 2xl:grid-cols-9">
                   {filtered.slice(0, visibleCount).map((item) => (
                     <IconGridCell
-                      key={`${item.style}:${item.name}`}
+                      key={item.name}
                       item={item}
-                      hue={resolveIconHue(item.category, hueMode)}
+                      icon={iconComponent(item, categoryMap.get(item.category)?.hue ?? 'sky')}
+                      hue={resolveIconHue(item.category)}
                       surface={surface}
                       iconPx={iconPx}
-                      dark={darkCard}
-                      motion={motionEnabled}
-                      selected={
-                        selected?.name === item.name && selected?.style === item.style
-                      }
+                      selected={selected?.name === item.name}
                       onSelect={handleSelect}
                       onQuickCopy={handleQuickCopy}
                     />
@@ -1078,6 +853,19 @@ export function IconsIndexPage({ hideHeader = false }: { hideHeader?: boolean } 
             )}
           </section>
         </div>
+
+        <p className="m-0 text-center text-[12px] text-glaze-n600">
+          画法、工具和分类参考{' '}
+          <a
+            href="https://github.com/kubai087/kubai-icons"
+            target="_blank"
+            rel="noreferrer"
+            className="font-semibold text-glaze-n700 underline decoration-glaze-n300 underline-offset-2 hover:text-glaze-n900"
+          >
+            Kubai Icons
+          </a>
+          （MIT License，© 2026 Kubai087 and the Kubai Icons contributors）
+        </p>
       </main>
 
       {/* Bottom Inspector Drawer */}
@@ -1090,7 +878,7 @@ export function IconsIndexPage({ hideHeader = false }: { hideHeader?: boolean } 
       >
         <DrawerContent>
           <DrawerHeader>
-            <DrawerTitle>{selected?.exportName ?? '图标详情'}</DrawerTitle>
+            <DrawerTitle>{selected ? `${selected.zh} · ${selected.exportName}` : '图标详情'}</DrawerTitle>
             {selected && (
               <DrawerDescription>
                 {selected.name} · {categoryMap.get(selected.category)?.cn ?? selected.category}
@@ -1101,10 +889,10 @@ export function IconsIndexPage({ hideHeader = false }: { hideHeader?: boolean } 
             {selected && (
               <InspectorDrawerContent
                 item={selected}
+                icon={iconComponent(selected, categoryMap.get(selected.category)?.hue ?? 'sky')}
                 hue={activeHue}
                 onChangeHue={setInspectorHueOverride}
                 surface={surface}
-                motion={motionEnabled}
                 darkCard={darkCard}
                 codeTab={drawerCodeTab}
                 onChangeCodeTab={setDrawerCodeTab}
@@ -1132,16 +920,15 @@ export function IconsIndexPage({ hideHeader = false }: { hideHeader?: boolean } 
                     activeHue,
                     surface,
                     drawerPreviewSize,
-                    motionEnabled,
                     darkCard,
                   )
-                  copyText(text, `${selected.exportName} ${drawerCodeTab.toUpperCase()}`)
+                  copyText(text, `${selected.exportName} ${drawerCodeTab === 'install' ? '安装命令' : drawerCodeTab.toUpperCase()}`)
                   setDrawerCopied(true)
                   window.setTimeout(() => setDrawerCopied(false), 1400)
                 }}
               >
                 {drawerCopied ? <Check size={14} weight="bold" /> : <Copy size={14} weight="bold" />}
-                {drawerCopied ? '已复制' : `复制 ${drawerCodeTab.toUpperCase()}`}
+                {drawerCopied ? '已复制' : drawerCodeTab === 'install' ? '复制命令' : `复制 ${drawerCodeTab.toUpperCase()}`}
               </Button>
             </DrawerFooter>
           )}

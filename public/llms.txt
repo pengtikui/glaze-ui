@@ -18,6 +18,7 @@
 - [160 Specialized Cards Catalog](/llms/cards.md): Complete index of S/W/T/L/F Bento cards (`/cards`).
 - [25 Reusable Business Blocks](/llms/blocks.md): Composite multi-component business modules (`/blocks`).
 - [19 Full Application Pages](/llms/pages.md): End-to-end pages and their standalone preview routes (`/pages`).
+- [802 Glaze Icons](/llms/icons.md): Every icon name for `<FeatureIcon>`, grouped by category (`/icons`).
 
 ## Components — Primitives & Layout (布局与基础)
 
@@ -28,7 +29,7 @@
 - [StatusDot (状态点)](/llms/components/status-dot.md): 表示在线、告警等状态的圆点，可带动画。
 - [CountBadge (数字角标)](/llms/components/count-badge.md): 显示数量的小徽标。
 - [ItemIcon (小图标)](/llms/components/item-icon.md): 列表行和标题旁带底色的小图标。
-- [FeatureIcon (大图标)](/llms/components/feature-icon.md): 卡片主图标和功能入口用的 Kubai 双色图标。
+- [FeatureIcon (大图标)](/llms/components/feature-icon.md): 卡片主图标和功能入口用的釉面图标。
 - [Textarea (多行输入框)](/llms/components/textarea.md): 多行文本输入框。
 - [SegmentedControl (分段选择)](/llms/components/segmented-control.md): 在几个选项里选一个的胶囊形切换器。
 - [Skeleton (骨架屏)](/llms/components/skeleton.md): 内容加载时的占位块，自动适配卡片底色。

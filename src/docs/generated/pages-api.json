@@ -169,14 +169,14 @@
       "全屏登录页"
     ],
     "dependencies": [
-      "@phosphor-icons/react",
-      "kubai-icons-react"
+      "@phosphor-icons/react"
     ],
     "registryDependencies": [
       "@glaze/auth-login-block",
       "@glaze/button",
       "@glaze/feature-icon",
       "@glaze/hue-tag",
+      "@glaze/icon-circle-check",
       "@glaze/input",
       "@glaze/item-icon",
       "@glaze/progress",
@@ -280,8 +280,7 @@
       "一键切换至 4 列 AI Ops 智能体运营看板"
     ],
     "dependencies": [
-      "@phosphor-icons/react",
-      "kubai-icons-react"
+      "@phosphor-icons/react"
     ],
     "registryDependencies": [
       "@glaze/ai-agent-status-card",
@@ -312,6 +311,7 @@
       "@glaze/feature-icon",
       "@glaze/grid",
       "@glaze/hue-tag",
+      "@glaze/icon-sparkles",
       "@glaze/segmented-control",
       "@glaze/status-dot",
       "@glaze/status-pill",
@@ -340,13 +340,13 @@
       "一键注入故障演练与横纵自动排布"
     ],
     "dependencies": [
-      "@phosphor-icons/react",
-      "kubai-icons-react"
+      "@phosphor-icons/react"
     ],
     "registryDependencies": [
       "@glaze/button",
       "@glaze/feature-icon",
       "@glaze/hue-tag",
+      "@glaze/icon-network",
       "@glaze/segmented-control",
       "@glaze/status-dot",
       "@glaze/status-pill",
@@ -378,13 +378,13 @@
       "模拟主宽带断网与 NAS 离线排障演练"
     ],
     "dependencies": [
-      "@phosphor-icons/react",
-      "kubai-icons-react"
+      "@phosphor-icons/react"
     ],
     "registryDependencies": [
       "@glaze/button",
       "@glaze/feature-icon",
       "@glaze/hue-tag",
+      "@glaze/icon-home",
       "@glaze/segmented-control",
       "@glaze/status-dot",
       "@glaze/status-pill",
@@ -416,8 +416,7 @@
       "机架刀片与内网拓扑视图"
     ],
     "dependencies": [
-      "@phosphor-icons/react",
-      "kubai-icons-react"
+      "@phosphor-icons/react"
     ],
     "registryDependencies": [
       "@glaze/app-launcher-card",
@@ -433,6 +432,16 @@
       "@glaze/gauge-card",
       "@glaze/grid",
       "@glaze/hierarchy-card",
+      "@glaze/icon-activity",
+      "@glaze/icon-database",
+      "@glaze/icon-film",
+      "@glaze/icon-hard-drive",
+      "@glaze/icon-home",
+      "@glaze/icon-images",
+      "@glaze/icon-network",
+      "@glaze/icon-router",
+      "@glaze/icon-server",
+      "@glaze/icon-shield",
       "@glaze/input",
       "@glaze/menu",
       "@glaze/metric-card",
@@ -517,8 +526,7 @@
       "房间传感器 4 宫格"
     ],
     "dependencies": [
-      "@phosphor-icons/react",
-      "kubai-icons-react"
+      "@phosphor-icons/react"
     ],
     "registryDependencies": [
       "@glaze/area-trend-card",
@@ -527,6 +535,9 @@
       "@glaze/device-control-strip-card",
       "@glaze/floor-plan-sensor-card",
       "@glaze/grid",
+      "@glaze/icon-moon",
+      "@glaze/icon-shield",
+      "@glaze/icon-sun",
       "@glaze/media-player-card",
       "@glaze/metric-card",
       "@glaze/quick-action-grid-card",

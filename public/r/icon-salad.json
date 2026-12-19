@@ -1,0 +1,22 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "icon-salad",
+  "type": "registry:component",
+  "title": "SaladIcon (沙拉)",
+  "description": "沙拉图标，餐饮。",
+  "registryDependencies": [
+    "@glaze/glaze-icon"
+  ],
+  "categories": [
+    "icons",
+    "food"
+  ],
+  "files": [
+    {
+      "path": "registry/glaze/icons/salad.tsx",
+      "type": "registry:component",
+      "target": "components/icons/salad.tsx",
+      "content": "// 沙拉。由 glaze-icons/export.mjs 生成，不要手改；图形源文件在 glaze-icons/icons/。\nimport { createGlazeIcon } from '@/lib/glaze-icon'\n\nexport const SaladIcon = createGlazeIcon({\"name\":\"salad\",\"hue\":\"coral\",\"layers\":[[\"body\",\"M3.198 9.984C2.687 9.083 2.808 8.873 3.844 8.865L5.515 8.851C7.128 8.838 7.683 9.159 8.479 10.562L9.302 12.016C9.813 12.917 9.692 13.127 8.656 13.135L6.985 13.149C5.372 13.162 4.817 12.841 4.021 11.438ZM11.392 4.842C11.886 4.158 12.114 4.158 12.608 4.842L13.625 6.25C14.826 7.912 14.826 9.088 13.625 10.75L12.608 12.158C12.114 12.842 11.886 12.842 11.392 12.158L10.375 10.75C9.174 9.088 9.174 7.912 10.375 6.25ZM20.156 8.865C21.192 8.873 21.313 9.083 20.802 9.984L19.979 11.438C19.183 12.841 18.628 13.162 17.015 13.149L15.344 13.135C14.308 13.127 14.187 12.917 14.698 12.016L15.521 10.562C16.317 9.159 16.872 8.838 18.485 8.851Z\",{\"s\":1}],[\"back\",\"M2 12.5L22 12.5C22 17.25 17.5 20 12 20C6.5 20 2 17.25 2 12.5Z\",{\"s\":1}],[\"glint\",\"M10.75 7.375C10.75 7.03 11.03 6.75 11.375 6.75L11.375 6.75C11.72 6.75 12 7.03 12 7.375L12 8.625C12 8.97 11.72 9.25 11.375 9.25L11.375 9.25C11.03 9.25 10.75 8.97 10.75 8.625Z\"]]})\n"
+    }
+  ]
+}

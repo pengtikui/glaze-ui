@@ -42,7 +42,7 @@
 - **NEVER** pass `asChild` (that is Radix UI). Base UI uses the `render` prop (e.g., `<DialogTrigger render={<Button>Open</Button>} />`).
 - Import directly from single component files: `@/components/ui/button`, `@/components/cards/status-card`, `@/components/blocks/auth-login-block`, `@/lib/tokens`, `@/lib/motion`.
 - Utility class merger is `import { cn } from 'cn'` (`shadcn-ui/cn`).
-- Icons: controls, list rows and inline status use `@phosphor-icons/react` (14–20px; put them in `<ItemIcon>` when they need a tinted box). Card hero icons, app entries, empty and result states use `kubai-icons-react/duotone` inside `<FeatureIcon>` (24px and up). Only the duotone Kubai style belongs to Glaze.
+- Icons: controls, list rows and inline status use `@phosphor-icons/react` (14–20px; put them in `<ItemIcon>` when they need a tinted box). Card hero icons, app entries, empty and result states use Glaze Icons inside `<FeatureIcon>` (24px and up): install `@glaze/icon-<name>`, import `{ XxxIcon } from '@/components/icons/<name>'`, pass the component (`icon={WalletIcon}`). See [/llms/icons.md](/llms/icons.md) for every name.
 
 ## Customizing Components (shadcn-style)
 - Every rendered part accepts `className` (merged last with `cn`, so it wins) and forwards the rest of its HTML / Base UI props. Do not look for style props like `maxWidth`, `width` or `xxxClassName`; they do not exist.

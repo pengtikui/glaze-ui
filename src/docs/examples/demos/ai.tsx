@@ -11,7 +11,7 @@ import {
   PlugsConnected,
   Sparkle,
 } from '@phosphor-icons/react'
-import { Sparkles } from 'kubai-icons-react/duotone'
+import { SparklesIcon } from '@/components/icons/sparkles'
 import { useReducedMotion } from 'motion/react'
 import {
   AiArtifact,
@@ -829,7 +829,7 @@ export function Example() {
         title: '空状态',
         render: () => (
           <EmptyState size="lg">
-            <EmptyStateIcon icon={Sparkles} hue="periwinkle" />
+            <EmptyStateIcon icon={SparklesIcon} hue="periwinkle" />
             <EmptyStateTitle>今天想聊点什么？</EmptyStateTitle>
             <EmptyStateActions>
               <AiSuggestions>
@@ -839,7 +839,7 @@ export function Example() {
             </EmptyStateActions>
           </EmptyState>
         ),
-        code: `import { Sparkles } from 'kubai-icons-react/duotone'
+        code: `import { SparklesIcon } from '@/components/icons/sparkles'
 import { AiSuggestion, AiSuggestions } from '@/components/ui/ai-suggestions'
 import {
   EmptyState,
@@ -851,7 +851,7 @@ import {
 export function Example() {
   return (
     <EmptyState size="lg">
-      <EmptyStateIcon icon={Sparkles} hue="periwinkle" />
+      <EmptyStateIcon icon={SparklesIcon} hue="periwinkle" />
       <EmptyStateTitle>今天想聊点什么？</EmptyStateTitle>
       <EmptyStateActions>
         <AiSuggestions>

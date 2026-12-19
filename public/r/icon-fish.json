@@ -1,0 +1,22 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "icon-fish",
+  "type": "registry:component",
+  "title": "FishIcon (鱼)",
+  "description": "鱼图标，自然与植物。",
+  "registryDependencies": [
+    "@glaze/glaze-icon"
+  ],
+  "categories": [
+    "icons",
+    "nature"
+  ],
+  "files": [
+    {
+      "path": "registry/glaze/icons/fish.tsx",
+      "type": "registry:component",
+      "target": "components/icons/fish.tsx",
+      "content": "// 鱼。由 glaze-icons/export.mjs 生成，不要手改；图形源文件在 glaze-icons/icons/。\nimport { createGlazeIcon } from '@/lib/glaze-icon'\n\nexport const FishIcon = createGlazeIcon({\"name\":\"fish\",\"hue\":\"mint\",\"layers\":[[\"back\",\"M15.904 12.482C15.576 12.09 15.576 11.91 15.904 11.518L19.349 7.411C21.503 4.842 22 5.023 22 8.375L22 15.625C22 18.977 21.503 19.158 19.349 16.589Z\",{\"s\":1}],[\"body\",\"M10.5 5.25C15.195 5.25 19 8.272 19 12C19 15.728 15.195 18.75 10.5 18.75C5.805 18.75 2 15.728 2 12C2 8.272 5.805 5.25 10.5 5.25Z\",{\"s\":1}],[\"deep\",\"M6.75 9.6C7.385 9.6 7.9 10.115 7.9 10.75C7.9 11.385 7.385 11.9 6.75 11.9C6.115 11.9 5.6 11.385 5.6 10.75C5.6 10.115 6.115 9.6 6.75 9.6Z\"],[\"deep\",\"M11.25 9.5L11.25 14.5\",{\"w\":1.75}],[\"glint\",\"M6.5 8.125C6.5 7.78 6.78 7.5 7.125 7.5L9.375 7.5C9.72 7.5 10 7.78 10 8.125L10 8.125C10 8.47 9.72 8.75 9.375 8.75L7.125 8.75C6.78 8.75 6.5 8.47 6.5 8.125Z\"]]})\n"
+    }
+  ]
+}

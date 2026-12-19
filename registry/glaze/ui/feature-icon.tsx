@@ -1,20 +1,7 @@
 import * as React from 'react'
 import { cn } from 'cn'
-import type { KubaiIconData } from 'kubai-icons'
-import {
-  KubaiIcon,
-  type KubaiIconComponent,
-  type KubaiIconProps,
-} from 'kubai-icons-react'
-import {
-  HUE_PALETTES,
-  SEMANTIC_TOKENS,
-  TILE_THEMES,
-  type Hue,
-  type Status,
-  type TileTone,
-  glass,
-} from '@/lib/tokens'
+import type { GlazeIconComponent } from '@/lib/glaze-icon'
+import { HUE_PALETTES, TILE_THEMES, type Hue, type TileTone, glass } from '@/lib/tokens'
 import { useTileTheme } from '@/components/ui/tile'
 
 export type FeatureIconSurface = 'none' | 'soft' | 'tinted' | 'solid' | 'circle'
@@ -23,11 +10,11 @@ export type FeatureIconSize = 'md' | 'lg' | 'xl'
 export interface FeatureIconProps
   extends Omit<React.ComponentProps<'span'>, 'color' | 'title'> {
   /**
-   * `kubai-icons-react/duotone` 的图标组件或 `KubaiIconData`。
-   * Kubai 里没有合适的图标时，可以传 Phosphor 图标元素（建议 `weight="duotone"`）
+   * `@/components/icons/<名字>` 导出的图标组件，例如 `WalletIcon`。
+   * 没有合适的图标时，可以传 Phosphor 图标元素（建议 `weight="duotone"`）
    * 或一两个字，底托、颜色和尺寸照常处理。
    */
-  icon: KubaiIconComponent | KubaiIconData | React.ReactElement | string
+  icon: GlazeIconComponent | React.ReactElement | string
   /** 9 组颜色之一 */
   hue?: Hue
   /** 底托样式：`solid` 为实色底配白色图标，用于需要强调的提醒 */
@@ -36,20 +23,6 @@ export interface FeatureIconProps
   size?: FeatureIconSize | number
   /** 右上角数字，例如未读数；0 或不传时不显示 */
   count?: number
-  /** 图标自带角标的语义配色（适用于带 +/-/check/alert 角标的图标） */
-  badgeStatus?: Status
-  /** 图标自带角标的颜色，或 'semantic' */
-  badgeColor?: KubaiIconProps['badgeColor']
-  /** 动效触发方式：带底托时默认 'parent'（悬停整个底托触发），传 'none' 关闭动效 */
-  trigger?: KubaiIconProps['trigger']
-  /** 受控悬停动效状态 */
-  hover?: boolean
-  /** 受控激活态（适用于 bookmark / heart 等可切换图标） */
-  active?: boolean
-  /** 非受控初始激活态 */
-  defaultActive?: boolean
-  /** 激活态变化回调 */
-  onActiveChange?: (active: boolean) => void
   /** 无障碍标题；不传时图标自动 aria-hidden */
   title?: string
   /** 所在卡片底色；默认读取外层 <Tile> 的 tone */
@@ -62,22 +35,11 @@ const SIZE_MAP: Record<FeatureIconSize, { icon: number; box: number; radius: str
   xl: { icon: 42, box: 80, radius: 'rounded-[22px]' },
 }
 
-function isKubaiIconData(
-  value: KubaiIconComponent | KubaiIconData,
-): value is KubaiIconData {
-  return (
-    typeof value === 'object' &&
-    value !== null &&
-    'markup' in value &&
-    typeof (value as KubaiIconData).markup === 'string'
-  )
-}
-
 interface ResolvedColors {
+  /** Phosphor 图标和文字的颜色 */
   accent: string
-  soft: string
   surfaceBg: string
-  /** 图标落在深色底上：根节点加 `glaze-on-dark`，让 n0 在两种模式下都是白色 */
+  /** 图标落在深色底上：根节点加 `glaze-on-dark`，图标和文字按浅色的算法着色 */
   onDark: boolean
 }
 
@@ -86,18 +48,12 @@ function resolveColors(hue: Hue, tone: TileTone, surface: FeatureIconSurface): R
   const theme = TILE_THEMES[tone]
 
   if (surface === 'solid') {
-    return {
-      accent: 'var(--glaze-n0)',
-      soft: glass(0.5),
-      surfaceBg: palette[500],
-      onDark: true,
-    }
+    return { accent: 'var(--glaze-n0)', surfaceBg: palette[500], onDark: true }
   }
 
   if (theme.dark) {
     return {
       accent: surface === 'none' ? 'var(--glaze-n0)' : palette[500],
-      soft: palette[300],
       surfaceBg: surface === 'none' ? 'transparent' : glass(0.12),
       onDark: true,
     }
@@ -109,7 +65,6 @@ function resolveColors(hue: Hue, tone: TileTone, surface: FeatureIconSurface): R
   return {
     // 柔彩卡片上无底托时加深主色，保证对比度
     accent: isPastelTile && surface === 'none' ? palette[700] : palette[500],
-    soft: palette[300],
     surfaceBg:
       surface === 'none'
         ? 'transparent'
@@ -125,7 +80,7 @@ function resolveColors(hue: Hue, tone: TileTone, surface: FeatureIconSurface): R
 }
 
 /**
- * 卡片主图标、功能入口、应用图标、空状态和结果页上的大图标（Kubai 双色）。
+ * 卡片主图标、功能入口、应用图标、空状态和结果页上的大图标（Glaze 釉面图标）。
  * 底托的边长和底色用 `--feature-icon-box`、`--feature-icon-bg` 设置，`className` 里的 `size-*`、`bg-*` 可以直接覆盖。
  * 20px 以下的小图标用 Phosphor，需要底托时用 ItemIcon。
  */
@@ -135,13 +90,6 @@ export function FeatureIcon({
   surface = 'soft',
   size = 'md',
   count,
-  badgeStatus,
-  badgeColor,
-  trigger,
-  hover,
-  active,
-  defaultActive,
-  onActiveChange,
   title,
   onTone,
   className,
@@ -162,9 +110,6 @@ export function FeatureIcon({
         }
       : SIZE_MAP[size]
 
-  const effectiveTrigger = trigger ?? (surface === 'none' ? 'hover' : 'parent')
-  const resolvedBadgeColor = badgeStatus ? SEMANTIC_TOKENS[badgeStatus].dot : badgeColor
-
   let glyph: React.ReactNode
   if (typeof icon === 'string' || React.isValidElement(icon)) {
     // Phosphor 图标与文字都跟随这里的字号和颜色，svg 统一撑到图标尺寸
@@ -183,30 +128,26 @@ export function FeatureIcon({
       </span>
     )
   } else {
-    const kubaiProps: KubaiIconProps = {
-      size: metrics.icon,
-      color: colors.accent,
-      badgeColor: resolvedBadgeColor,
-      trigger: effectiveTrigger,
-      hover,
-      active,
-      defaultActive,
-      onActiveChange,
-      title,
-      style: { '--kd-b': colors.soft } as React.CSSProperties,
-    }
-    glyph = isKubaiIconData(icon) ? (
-      <KubaiIcon icon={icon} {...kubaiProps} />
-    ) : (
-      React.createElement(icon, kubaiProps)
-    )
+    const Icon = icon
+    glyph =
+      surface === 'solid' ? (
+        <Icon
+          hue={hue}
+          size={metrics.icon}
+          title={title}
+          variant="mono"
+          className="text-glaze-on-accent"
+          style={{ '--gi-mono-ink': HUE_PALETTES[hue][500] } as React.CSSProperties}
+        />
+      ) : (
+        <Icon hue={hue} size={metrics.icon} title={title} />
+      )
   }
 
   return (
     <span
       data-slot="feature-icon"
       data-feature-icon=""
-      data-kubai-trigger={effectiveTrigger === 'parent' ? '' : undefined}
       data-hue={hue}
       data-surface={surface}
       className={cn(

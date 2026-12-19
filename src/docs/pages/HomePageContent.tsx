@@ -10,17 +10,15 @@ import {
   TerminalWindow,
 } from '@phosphor-icons/react'
 import { cn } from 'cn'
-import {
-  Blocks as KubaiBlocks,
-  Bot as KubaiBot,
-  Calendar as KubaiCalendar,
-  ChartDonut as KubaiChartDonut,
-  ChartPie as KubaiChartPie,
-  Network as KubaiNetwork,
-  Rocket as KubaiRocket,
-  Sliders as KubaiSliders,
-  Sparkles as KubaiSparkles,
-} from 'kubai-icons-react/duotone'
+import { BlocksIcon } from '@/components/icons/blocks'
+import { BotIcon } from '@/components/icons/bot'
+import { CalendarIcon } from '@/components/icons/calendar'
+import { ChartDonutIcon } from '@/components/icons/chart-donut'
+import { ChartPieIcon } from '@/components/icons/chart-pie'
+import { NetworkIcon } from '@/components/icons/network'
+import { RocketIcon } from '@/components/icons/rocket'
+import { SlidersIcon } from '@/components/icons/sliders'
+import { SparklesIcon } from '@/components/icons/sparkles'
 import { AiAgentStatusCard } from '@/components/cards/ai-agent-status-card'
 import { AreaTrendCard } from '@/components/cards/area-trend-card'
 import { DonutChartCard } from '@/components/cards/donut-chart-card'
@@ -174,12 +172,12 @@ const DARK_TONE_FOR_HUE: Record<Hue, DarkTone> = {
 }
 
 const HERO_ICONS = [
-  { icon: KubaiSparkles, hue: 'periwinkle' as Hue, label: 'AI' },
-  { icon: KubaiChartDonut, hue: 'sky' as Hue, label: '图表' },
-  { icon: KubaiBot, hue: 'mint' as Hue, label: '智能体' },
-  { icon: KubaiNetwork, hue: 'aqua' as Hue, label: '拓扑' },
-  { icon: KubaiCalendar, hue: 'peach' as Hue, label: '日程' },
-  { icon: KubaiRocket, hue: 'coral' as Hue, label: '页面' },
+  { icon: SparklesIcon, hue: 'periwinkle' as Hue, label: 'AI' },
+  { icon: ChartDonutIcon, hue: 'sky' as Hue, label: '图表' },
+  { icon: BotIcon, hue: 'mint' as Hue, label: '智能体' },
+  { icon: NetworkIcon, hue: 'aqua' as Hue, label: '拓扑' },
+  { icon: CalendarIcon, hue: 'peach' as Hue, label: '日程' },
+  { icon: RocketIcon, hue: 'coral' as Hue, label: '页面' },
 ]
 
 const AI_MODELS = [
@@ -840,15 +838,15 @@ export function HomePageContent({ counts, featuredPages, featuredBlocks }: HomeP
                   图标
                 </span>
               </div>
-              <span className="text-[13px] text-glaze-n600">Kubai 双色</span>
+              <span className="text-[13px] text-glaze-n600">釉面双色</span>
             </div>
 
             <div className="flex items-center gap-2">
-              <FeatureIcon icon={KubaiBlocks} hue="sky" surface="tinted" size={20} />
-              <FeatureIcon icon={KubaiChartPie} hue="mint" surface="tinted" size={20} />
-              <FeatureIcon icon={KubaiBot} hue="periwinkle" surface="tinted" size={20} />
-              <FeatureIcon icon={KubaiNetwork} hue="aqua" surface="tinted" size={20} />
-              <FeatureIcon icon={KubaiSliders} hue="peach" surface="tinted" size={20} />
+              <FeatureIcon icon={BlocksIcon} hue="sky" surface="tinted" size={20} />
+              <FeatureIcon icon={ChartPieIcon} hue="mint" surface="tinted" size={20} />
+              <FeatureIcon icon={BotIcon} hue="periwinkle" surface="tinted" size={20} />
+              <FeatureIcon icon={NetworkIcon} hue="aqua" surface="tinted" size={20} />
+              <FeatureIcon icon={SlidersIcon} hue="peach" surface="tinted" size={20} />
               <ArrowRight
                 size={16}
                 weight="bold"

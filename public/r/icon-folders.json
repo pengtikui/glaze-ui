@@ -1,0 +1,22 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "icon-folders",
+  "type": "registry:component",
+  "title": "FoldersIcon (多个文件夹)",
+  "description": "多个文件夹图标，文件与文档。",
+  "registryDependencies": [
+    "@glaze/glaze-icon"
+  ],
+  "categories": [
+    "icons",
+    "files"
+  ],
+  "files": [
+    {
+      "path": "registry/glaze/icons/folders.tsx",
+      "type": "registry:component",
+      "target": "components/icons/folders.tsx",
+      "content": "// 多个文件夹。由 glaze-icons/export.mjs 生成，不要手改；图形源文件在 glaze-icons/icons/。\nimport { createGlazeIcon } from '@/lib/glaze-icon'\n\nexport const FoldersIcon = createGlazeIcon({\"name\":\"folders\",\"hue\":\"sky\",\"layers\":[[\"back\",\"M5 6.5C5 4.729 5.729 4 7.5 4L11 4C12.771 4 13.5 4.729 13.5 6.5L13.5 9L5 9ZM5 10.5C5 6.843 5.843 6 9.5 6L17.5 6C21.157 6 22 6.843 22 10.5L22 12.5C22 16.157 21.157 17 17.5 17L9.5 17C5.843 17 5 16.157 5 12.5Z\",{\"s\":1}],[\"body\",\"M2 10C2 8.7 2.7 8 4 8L7 8C8.3 8 9 8.7 9 10L9 12L2 12ZM2 10L14.5 10C18.157 10 19 10.843 19 14.5L19 15.5C19 19.157 18.157 20 14.5 20L6.5 20C2.843 20 2 19.157 2 15.5Z\",{\"s\":1}],[\"glint\",\"M4 12.875C4 12.53 4.28 12.25 4.625 12.25L6.875 12.25C7.22 12.25 7.5 12.53 7.5 12.875L7.5 12.875C7.5 13.22 7.22 13.5 6.875 13.5L4.625 13.5C4.28 13.5 4 13.22 4 12.875Z\"]]})\n"
+    }
+  ]
+}

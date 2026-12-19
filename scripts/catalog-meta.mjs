@@ -119,14 +119,14 @@ export const COMPONENTS_CATALOG = [
     cnTitle: '大图标',
     category: 'primitives',
     kind: 'primitive',
-    description: '卡片主图标和功能入口用的 Kubai 双色图标。',
+    description: '卡片主图标和功能入口用的釉面图标。',
     parts: ['FeatureIcon'],
     dataAttributes: [
       { attr: 'data-feature-icon', desc: '标识 FeatureIcon 根容器' },
       { attr: 'data-hue', desc: '当前颜色（sky | mint | peach | ... | coral）' },
       { attr: 'data-surface', desc: '当前底托样式（none | soft | tinted | solid | circle）' },
     ],
-    cssVars: ['--kd-b', '--feature-icon-box', '--feature-icon-bg'],
+    cssVars: ['--feature-icon-box', '--feature-icon-bg'],
   },
   {
     slug: 'textarea',

@@ -1,0 +1,22 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "icon-remote",
+  "type": "registry:component",
+  "title": "RemoteIcon (遥控器)",
+  "description": "遥控器图标，设备与硬件。",
+  "registryDependencies": [
+    "@glaze/glaze-icon"
+  ],
+  "categories": [
+    "icons",
+    "devices"
+  ],
+  "files": [
+    {
+      "path": "registry/glaze/icons/remote.tsx",
+      "type": "registry:component",
+      "target": "components/icons/remote.tsx",
+      "content": "// 遥控器。由 glaze-icons/export.mjs 生成，不要手改；图形源文件在 glaze-icons/icons/。\nimport { createGlazeIcon } from '@/lib/glaze-icon'\n\nexport const RemoteIcon = createGlazeIcon({\"name\":\"remote\",\"hue\":\"sky\",\"layers\":[[\"body\",\"M13.591 4.399C15.527 2.463 17.665 2.463 19.601 4.399L19.601 4.399C21.537 6.335 21.537 8.473 19.601 10.409L10.409 19.601C8.473 21.537 6.335 21.537 4.399 19.601L4.399 19.601C2.463 17.665 2.463 15.527 4.399 13.591Z\",{\"s\":1}],[\"back\",\"M17.834 6.166C18.81 7.143 18.81 8.726 17.834 9.702C16.857 10.678 15.274 10.678 14.298 9.702C13.322 8.726 13.322 7.143 14.298 6.166C15.274 5.19 16.857 5.19 17.834 6.166Z\",{\"s\":1}],[\"deep\",\"M10.409 12.53L12.53 14.652M8.288 14.652L10.409 16.773\",{\"w\":1.75}],[\"glint\",\"M11.205 8.199C11.449 7.955 11.844 7.955 12.088 8.199L12.088 8.199C12.332 8.443 12.332 8.839 12.088 9.083L11.028 10.144C10.784 10.388 10.388 10.388 10.144 10.144L10.144 10.144C9.9 9.9 9.9 9.504 10.144 9.26Z\"]]})\n"
+    }
+  ]
+}

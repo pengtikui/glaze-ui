@@ -1,0 +1,22 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "icon-image",
+  "type": "registry:component",
+  "title": "ImageIcon (图片)",
+  "description": "图片图标，影音与媒体。",
+  "registryDependencies": [
+    "@glaze/glaze-icon"
+  ],
+  "categories": [
+    "icons",
+    "media"
+  ],
+  "files": [
+    {
+      "path": "registry/glaze/icons/image.tsx",
+      "type": "registry:component",
+      "target": "components/icons/image.tsx",
+      "content": "// 图片。由 glaze-icons/export.mjs 生成，不要手改；图形源文件在 glaze-icons/icons/。\nimport { createGlazeIcon } from '@/lib/glaze-icon'\n\nexport const ImageIcon = createGlazeIcon({\"name\":\"image\",\"hue\":\"rose\",\"layers\":[[\"body\",\"M2 9.25C2 4.984 2.984 4 7.25 4L16.75 4C21.017 4 22 4.984 22 9.25L22 14.75C22 19.017 21.017 20 16.75 20L7.25 20C2.984 20 2 19.017 2 14.75Z\",{\"s\":1}],[\"back\",\"M4.75 9C4.75 7.172 5.172 6.75 7 6.75L17 6.75C18.829 6.75 19.25 7.172 19.25 9L19.25 15C19.25 16.829 18.829 17.25 17 17.25L7 17.25C5.172 17.25 4.75 16.829 4.75 15Z\",{\"s\":1}],[\"body\",\"M4.75 17.25L7.919 12.694C8.594 11.724 8.927 11.707 9.697 12.605L10.959 14.078C11.602 14.827 11.911 14.839 12.609 14.141L12.835 13.915C13.375 13.375 13.645 13.351 14.273 13.787L19.25 17.25Z\"],[\"paper\",\"M15.75 8.25C16.578 8.25 17.25 8.922 17.25 9.75C17.25 10.578 16.578 11.25 15.75 11.25C14.922 11.25 14.25 10.578 14.25 9.75C14.25 8.922 14.922 8.25 15.75 8.25Z\"],[\"glint\",\"M4.1 5.725C4.1 5.38 4.38 5.1 4.725 5.1L6.975 5.1C7.32 5.1 7.6 5.38 7.6 5.725L7.6 5.725C7.6 6.07 7.32 6.35 6.975 6.35L4.725 6.35C4.38 6.35 4.1 6.07 4.1 5.725Z\"]]})\n"
+    }
+  ]
+}

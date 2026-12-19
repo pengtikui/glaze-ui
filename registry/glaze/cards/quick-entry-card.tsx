@@ -1,5 +1,5 @@
 import { ArrowUpRight } from '@phosphor-icons/react'
-import { Terminal } from 'kubai-icons-react/duotone'
+import { TerminalIcon } from '@/components/icons/terminal'
 import { FeatureIcon, type FeatureIconProps } from '@/components/ui/feature-icon'
 import { Tile } from '@/components/ui/tile'
 import { HUE_PALETTES, TILE_THEMES, type Hue, type TileTone } from '@/lib/tokens'
@@ -26,7 +26,7 @@ export function QuickEntryCard({
   return (
     <Tile size="s" tone={tone} href={href} onClick={onClick} interactive>
       <span className="flex items-start justify-between gap-2">
-        <FeatureIcon icon={icon ?? Terminal} hue={iconHue} surface="tinted" />
+        <FeatureIcon icon={icon ?? TerminalIcon} hue={iconHue} surface="tinted" />
         <ArrowUpRight size={20} weight="bold" className="shrink-0" />
       </span>
       <span className="flex min-w-0 flex-col gap-0.5">

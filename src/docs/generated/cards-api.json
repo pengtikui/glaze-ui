@@ -413,11 +413,11 @@
     "size": "s",
     "domain": "controls",
     "dependencies": [
-      "@phosphor-icons/react",
-      "kubai-icons-react"
+      "@phosphor-icons/react"
     ],
     "registryDependencies": [
       "@glaze/feature-icon",
+      "@glaze/icon-terminal",
       "@glaze/tile",
       "@glaze/tokens"
     ],
@@ -465,7 +465,7 @@
         "description": ""
       }
     ],
-    "sourceCode": "import { ArrowUpRight } from '@phosphor-icons/react'\nimport { Terminal } from 'kubai-icons-react/duotone'\nimport { FeatureIcon, type FeatureIconProps } from '@/components/ui/feature-icon'\nimport { Tile } from '@/components/ui/tile'\nimport { HUE_PALETTES, TILE_THEMES, type Hue, type TileTone } from '@/lib/tokens'\n\nexport interface QuickEntryCardProps {\n  title: string\n  subtitle?: string\n  icon?: FeatureIconProps['icon']\n  tone?: TileTone\n  href?: string\n  onClick?: () => void\n}\n\nexport function QuickEntryCard({\n  title,\n  subtitle,\n  icon,\n  tone = 'sky-dark',\n  href,\n  onClick,\n}: QuickEntryCardProps) {\n  const theme = TILE_THEMES[tone]\n  const iconHue: Hue = tone in HUE_PALETTES ? (tone as Hue) : 'sky'\n  return (\n    <Tile size=\"s\" tone={tone} href={href} onClick={onClick} interactive>\n      <span className=\"flex items-start justify-between gap-2\">\n        <FeatureIcon icon={icon ?? Terminal} hue={iconHue} surface=\"tinted\" />\n        <ArrowUpRight size={20} weight=\"bold\" className=\"shrink-0\" />\n      </span>\n      <span className=\"flex min-w-0 flex-col gap-0.5\">\n        <span className=\"truncate text-[22px] font-bold\">{title}</span>\n        {subtitle && (\n          <span className=\"truncate text-[14px]\" style={{ color: theme.soft }}>\n            {subtitle}\n          </span>\n        )}\n      </span>\n    </Tile>\n  )\n}\n"
+    "sourceCode": "import { ArrowUpRight } from '@phosphor-icons/react'\nimport { TerminalIcon } from '@/components/icons/terminal'\nimport { FeatureIcon, type FeatureIconProps } from '@/components/ui/feature-icon'\nimport { Tile } from '@/components/ui/tile'\nimport { HUE_PALETTES, TILE_THEMES, type Hue, type TileTone } from '@/lib/tokens'\n\nexport interface QuickEntryCardProps {\n  title: string\n  subtitle?: string\n  icon?: FeatureIconProps['icon']\n  tone?: TileTone\n  href?: string\n  onClick?: () => void\n}\n\nexport function QuickEntryCard({\n  title,\n  subtitle,\n  icon,\n  tone = 'sky-dark',\n  href,\n  onClick,\n}: QuickEntryCardProps) {\n  const theme = TILE_THEMES[tone]\n  const iconHue: Hue = tone in HUE_PALETTES ? (tone as Hue) : 'sky'\n  return (\n    <Tile size=\"s\" tone={tone} href={href} onClick={onClick} interactive>\n      <span className=\"flex items-start justify-between gap-2\">\n        <FeatureIcon icon={icon ?? TerminalIcon} hue={iconHue} surface=\"tinted\" />\n        <ArrowUpRight size={20} weight=\"bold\" className=\"shrink-0\" />\n      </span>\n      <span className=\"flex min-w-0 flex-col gap-0.5\">\n        <span className=\"truncate text-[22px] font-bold\">{title}</span>\n        {subtitle && (\n          <span className=\"truncate text-[14px]\" style={{ color: theme.soft }}>\n            {subtitle}\n          </span>\n        )}\n      </span>\n    </Tile>\n  )\n}\n"
   },
   {
     "code": "S9",
@@ -595,11 +595,10 @@
     "slots": "图标 · 实时 Switch 开关",
     "size": "s",
     "domain": "controls",
-    "dependencies": [
-      "kubai-icons-react"
-    ],
+    "dependencies": [],
     "registryDependencies": [
       "@glaze/feature-icon",
+      "@glaze/icon-rotate-cw",
       "@glaze/switch",
       "@glaze/tile",
       "@glaze/tokens"
@@ -662,7 +661,7 @@
         "description": ""
       }
     ],
-    "sourceCode": "import { RotateCw } from 'kubai-icons-react/duotone'\nimport { FeatureIcon, type FeatureIconProps } from '@/components/ui/feature-icon'\nimport { Switch } from '@/components/ui/switch'\nimport { Tile } from '@/components/ui/tile'\nimport { TILE_THEMES, type Hue, type TileTone } from '@/lib/tokens'\n\nexport interface SwitchCardProps {\n  title: string\n  description: string\n  checked?: boolean\n  defaultChecked?: boolean\n  onCheckedChange?: (checked: boolean) => void\n  icon?: FeatureIconProps['icon']\n  iconHue?: Hue\n  tone?: TileTone\n}\n\nexport function SwitchCard({\n  title,\n  description,\n  checked,\n  defaultChecked = true,\n  onCheckedChange,\n  icon,\n  iconHue = 'mint',\n  tone = 'white',\n}: SwitchCardProps) {\n  const theme = TILE_THEMES[tone]\n  return (\n    <Tile size=\"s\" tone={tone}>\n      <span className=\"flex items-start justify-between\">\n        <FeatureIcon icon={icon ?? RotateCw} hue={iconHue} surface=\"tinted\" />\n        <Switch\n          hue={iconHue}\n          checked={checked}\n          defaultChecked={defaultChecked}\n          onCheckedChange={onCheckedChange}\n          aria-label={title}\n        />\n      </span>\n      <span className=\"flex flex-col gap-0.5\">\n        <span className=\"text-[17px] font-bold\">{title}</span>\n        <span className=\"text-[14px]\" style={{ color: theme.soft }}>\n          {description}\n        </span>\n      </span>\n    </Tile>\n  )\n}\n"
+    "sourceCode": "import { RotateCwIcon } from '@/components/icons/rotate-cw'\nimport { FeatureIcon, type FeatureIconProps } from '@/components/ui/feature-icon'\nimport { Switch } from '@/components/ui/switch'\nimport { Tile } from '@/components/ui/tile'\nimport { TILE_THEMES, type Hue, type TileTone } from '@/lib/tokens'\n\nexport interface SwitchCardProps {\n  title: string\n  description: string\n  checked?: boolean\n  defaultChecked?: boolean\n  onCheckedChange?: (checked: boolean) => void\n  icon?: FeatureIconProps['icon']\n  iconHue?: Hue\n  tone?: TileTone\n}\n\nexport function SwitchCard({\n  title,\n  description,\n  checked,\n  defaultChecked = true,\n  onCheckedChange,\n  icon,\n  iconHue = 'mint',\n  tone = 'white',\n}: SwitchCardProps) {\n  const theme = TILE_THEMES[tone]\n  return (\n    <Tile size=\"s\" tone={tone}>\n      <span className=\"flex items-start justify-between\">\n        <FeatureIcon icon={icon ?? RotateCwIcon} hue={iconHue} surface=\"tinted\" />\n        <Switch\n          hue={iconHue}\n          checked={checked}\n          defaultChecked={defaultChecked}\n          onCheckedChange={onCheckedChange}\n          aria-label={title}\n        />\n      </span>\n      <span className=\"flex flex-col gap-0.5\">\n        <span className=\"text-[17px] font-bold\">{title}</span>\n        <span className=\"text-[14px]\" style={{ color: theme.soft }}>\n          {description}\n        </span>\n      </span>\n    </Tile>\n  )\n}\n"
   },
   {
     "code": "S12",
@@ -779,11 +778,10 @@
     "slots": "城市 · 温度 · 体感湿度",
     "size": "s",
     "domain": "ops",
-    "dependencies": [
-      "kubai-icons-react"
-    ],
+    "dependencies": [],
     "registryDependencies": [
       "@glaze/feature-icon",
+      "@glaze/icon-cloud-sun",
       "@glaze/style",
       "@glaze/tile",
       "@glaze/tokens"
@@ -825,7 +823,7 @@
         "description": ""
       }
     ],
-    "sourceCode": "import { CloudSun } from 'kubai-icons-react/duotone'\nimport { FeatureIcon } from '@/components/ui/feature-icon'\nimport { Tile } from '@/components/ui/tile'\nimport { HUE_PALETTES, TILE_THEMES, type Hue, type TileTone } from '@/lib/tokens'\n\nexport function WeatherCard({\n  city,\n  temp,\n  condition,\n  feelsLike,\n  tone = 'sky',\n}: {\n  city: string\n  temp: number\n  condition: string\n  feelsLike: string\n  tone?: TileTone\n}) {\n  const theme = TILE_THEMES[tone]\n  return (\n    <Tile size=\"s\" tone={tone} className=\"justify-between\">\n      <div className=\"flex items-center justify-between gap-2\">\n        <span className=\"truncate text-[14px] font-medium\" style={{ color: theme.soft }}>\n          {city}\n        </span>\n        <FeatureIcon\n          icon={CloudSun}\n          hue={tone in HUE_PALETTES ? (tone as Hue) : 'sky'}\n          surface=\"none\"\n          size={28}\n        />\n      </div>\n      <div className=\"min-w-0\">\n        <div className=\"font-glaze-display text-[48px] leading-none font-bold tracking-[-0.03em]\">\n          {temp}°\n        </div>\n        <div className=\"mt-2 flex items-center justify-between gap-2 text-[12px]\" style={{ color: theme.soft }}>\n          <span className=\"shrink-0 font-semibold whitespace-nowrap\" style={{ color: theme.ink }}>\n            {condition}\n          </span>\n          <span className=\"truncate\">{feelsLike}</span>\n        </div>\n      </div>\n    </Tile>\n  )\n}\n"
+    "sourceCode": "import { CloudSunIcon } from '@/components/icons/cloud-sun'\nimport { FeatureIcon } from '@/components/ui/feature-icon'\nimport { Tile } from '@/components/ui/tile'\nimport { HUE_PALETTES, TILE_THEMES, type Hue, type TileTone } from '@/lib/tokens'\n\nexport function WeatherCard({\n  city,\n  temp,\n  condition,\n  feelsLike,\n  tone = 'sky',\n}: {\n  city: string\n  temp: number\n  condition: string\n  feelsLike: string\n  tone?: TileTone\n}) {\n  const theme = TILE_THEMES[tone]\n  return (\n    <Tile size=\"s\" tone={tone} className=\"justify-between\">\n      <div className=\"flex items-center justify-between gap-2\">\n        <span className=\"truncate text-[14px] font-medium\" style={{ color: theme.soft }}>\n          {city}\n        </span>\n        <FeatureIcon\n          icon={CloudSunIcon}\n          hue={tone in HUE_PALETTES ? (tone as Hue) : 'sky'}\n          surface=\"none\"\n          size={28}\n        />\n      </div>\n      <div className=\"min-w-0\">\n        <div className=\"font-glaze-display text-[48px] leading-none font-bold tracking-[-0.03em]\">\n          {temp}°\n        </div>\n        <div className=\"mt-2 flex items-center justify-between gap-2 text-[12px]\" style={{ color: theme.soft }}>\n          <span className=\"shrink-0 font-semibold whitespace-nowrap\" style={{ color: theme.ink }}>\n            {condition}\n          </span>\n          <span className=\"truncate\">{feelsLike}</span>\n        </div>\n      </div>\n    </Tile>\n  )\n}\n"
   },
   {
     "code": "S15",
@@ -2999,12 +2997,11 @@
     "slots": "标题 · 说明 · 动作按钮",
     "size": "w",
     "domain": "ops",
-    "dependencies": [
-      "kubai-icons-react"
-    ],
+    "dependencies": [],
     "registryDependencies": [
       "@glaze/button",
       "@glaze/feature-icon",
+      "@glaze/icon-triangle-alert",
       "@glaze/style",
       "@glaze/tile",
       "@glaze/tokens"
@@ -3053,7 +3050,7 @@
         "description": ""
       }
     ],
-    "sourceCode": "import { TriangleAlert } from 'kubai-icons-react/duotone'\nimport { Button } from '@/components/ui/button'\nimport { FeatureIcon, type FeatureIconProps } from '@/components/ui/feature-icon'\nimport { Tile } from '@/components/ui/tile'\nimport { HUE_PALETTES, TILE_THEMES, type Hue, type TileTone } from '@/lib/tokens'\n\nexport interface AlertBannerCardProps {\n  title: string\n  description?: string\n  actionLabel: string\n  onAction?: () => void\n  icon?: FeatureIconProps['icon']\n  tone?: TileTone\n}\n\nexport function AlertBannerCard({\n  title,\n  description,\n  actionLabel,\n  onAction,\n  icon,\n  tone = 'coral',\n}: AlertBannerCardProps) {\n  const theme = TILE_THEMES[tone]\n  const iconHue: Hue = tone in HUE_PALETTES ? (tone as Hue) : 'coral'\n  return (\n    <Tile\n      size=\"w\"\n      tone={tone}\n      className=\"flex-row items-center gap-5 sm:gap-6 px-7\"\n    >\n      <FeatureIcon icon={icon ?? TriangleAlert} hue={iconHue} surface=\"solid\" size=\"xl\" />\n      <span className=\"flex-1 min-w-0 flex flex-col gap-1.5\">\n        <span className=\"font-glaze-display text-[22px] leading-7 font-semibold\">\n          {title}\n        </span>\n        {description && (\n          <span className=\"text-[14px] leading-5.5\" style={{ color: theme.soft }}>\n            {description}\n          </span>\n        )}\n      </span>\n      <Button\n        variant=\"dark-on-coral\"\n        onClick={onAction}\n        style={{ backgroundColor: theme.ink, color: theme.dark ? theme.bg : theme.onInk }}\n        className=\"shrink-0\"\n      >\n        {actionLabel}\n      </Button>\n    </Tile>\n  )\n}\n"
+    "sourceCode": "import { TriangleAlertIcon } from '@/components/icons/triangle-alert'\nimport { Button } from '@/components/ui/button'\nimport { FeatureIcon, type FeatureIconProps } from '@/components/ui/feature-icon'\nimport { Tile } from '@/components/ui/tile'\nimport { HUE_PALETTES, TILE_THEMES, type Hue, type TileTone } from '@/lib/tokens'\n\nexport interface AlertBannerCardProps {\n  title: string\n  description?: string\n  actionLabel: string\n  onAction?: () => void\n  icon?: FeatureIconProps['icon']\n  tone?: TileTone\n}\n\nexport function AlertBannerCard({\n  title,\n  description,\n  actionLabel,\n  onAction,\n  icon,\n  tone = 'coral',\n}: AlertBannerCardProps) {\n  const theme = TILE_THEMES[tone]\n  const iconHue: Hue = tone in HUE_PALETTES ? (tone as Hue) : 'coral'\n  return (\n    <Tile\n      size=\"w\"\n      tone={tone}\n      className=\"flex-row items-center gap-5 sm:gap-6 px-7\"\n    >\n      <FeatureIcon icon={icon ?? TriangleAlertIcon} hue={iconHue} surface=\"solid\" size=\"xl\" />\n      <span className=\"flex-1 min-w-0 flex flex-col gap-1.5\">\n        <span className=\"font-glaze-display text-[22px] leading-7 font-semibold\">\n          {title}\n        </span>\n        {description && (\n          <span className=\"text-[14px] leading-5.5\" style={{ color: theme.soft }}>\n            {description}\n          </span>\n        )}\n      </span>\n      <Button\n        variant=\"dark-on-coral\"\n        onClick={onAction}\n        style={{ backgroundColor: theme.ink, color: theme.dark ? theme.bg : theme.onInk }}\n        className=\"shrink-0\"\n      >\n        {actionLabel}\n      </Button>\n    </Tile>\n  )\n}\n"
   },
   {
     "code": "W8",
@@ -3111,11 +3108,11 @@
     "size": "w",
     "domain": "controls",
     "dependencies": [
-      "@phosphor-icons/react",
-      "kubai-icons-react"
+      "@phosphor-icons/react"
     ],
     "registryDependencies": [
       "@glaze/feature-icon",
+      "@glaze/icon-music",
       "@glaze/motion",
       "@glaze/progress",
       "@glaze/style",
@@ -3159,7 +3156,7 @@
         "description": ""
       }
     ],
-    "sourceCode": "import * as React from 'react'\nimport { Pause, Play, SkipBack, SkipForward } from '@phosphor-icons/react'\nimport { Music } from 'kubai-icons-react/duotone'\nimport { FeatureIcon } from '@/components/ui/feature-icon'\nimport { Progress } from '@/components/ui/progress'\nimport { Tile } from '@/components/ui/tile'\nimport { PRESS_CLASS } from '@/lib/motion'\nimport { alpha, HUE_PALETTES, TILE_THEMES, type Hue, type TileTone, glass } from '@/lib/tokens'\n\nexport function MediaPlayerCard({\n  title,\n  artist,\n  duration = '03:42',\n  progress = 64,\n  tone = 'lilac-dark',\n}: {\n  title: string\n  artist: string\n  duration?: string\n  progress?: number\n  tone?: TileTone\n}) {\n  const [playing, setPlaying] = React.useState(true)\n  const theme = TILE_THEMES[tone]\n  const ctrlBg = theme.dark ? alpha(theme.ink, 14) : theme.id === 'white' ? 'var(--glaze-n50)' : glass(0.72)\n  const playBg = theme.ink\n  const playFg = theme.onInk\n  return (\n    <Tile size=\"w\" tone={tone} className=\"justify-between\">\n      <div className=\"flex items-center justify-between gap-4\">\n        <div className=\"flex min-w-0 flex-1 items-center gap-3.5\">\n          <FeatureIcon\n            icon={Music}\n            hue={tone in HUE_PALETTES ? (tone as Hue) : 'lilac'}\n            surface=\"tinted\"\n          />\n          <div className=\"min-w-0 flex-1\">\n            <div className=\"truncate font-glaze-display text-[17px] font-semibold\">{title}</div>\n            <div className=\"truncate text-[12px]\" style={{ color: theme.soft }}>\n              {artist}\n            </div>\n          </div>\n        </div>\n        <div className=\"flex shrink-0 items-center gap-1.5\">\n          <button\n            type=\"button\"\n            aria-label=\"上一首\"\n            className={`inline-flex h-8 w-8 cursor-pointer items-center justify-center rounded-full hover:brightness-95 ${PRESS_CLASS}`}\n            style={{ backgroundColor: ctrlBg, color: theme.ink }}\n          >\n            <SkipBack size={14} weight=\"fill\" />\n          </button>\n          <button\n            type=\"button\"\n            aria-label={playing ? '暂停' : '播放'}\n            onClick={() => setPlaying((p) => !p)}\n            className={`inline-flex h-9 w-9 cursor-pointer items-center justify-center rounded-full hover:opacity-90 ${PRESS_CLASS}`}\n            style={{ backgroundColor: playBg, color: playFg }}\n          >\n            {playing ? <Pause size={15} weight=\"fill\" /> : <Play size={15} weight=\"fill\" />}\n          </button>\n          <button\n            type=\"button\"\n            aria-label=\"下一首\"\n            className={`inline-flex h-8 w-8 cursor-pointer items-center justify-center rounded-full hover:brightness-95 ${PRESS_CLASS}`}\n            style={{ backgroundColor: ctrlBg, color: theme.ink }}\n          >\n            <SkipForward size={14} weight=\"fill\" />\n          </button>\n        </div>\n      </div>\n      <div className=\"flex flex-col gap-1.5\">\n        <Progress value={progress} />\n        <div className=\"flex justify-between font-glaze-mono text-[12px]\" style={{ color: theme.soft }}>\n          <span>02:21</span>\n          <span>{duration}</span>\n        </div>\n      </div>\n    </Tile>\n  )\n}\n"
+    "sourceCode": "import * as React from 'react'\nimport { Pause, Play, SkipBack, SkipForward } from '@phosphor-icons/react'\nimport { MusicIcon } from '@/components/icons/music'\nimport { FeatureIcon } from '@/components/ui/feature-icon'\nimport { Progress } from '@/components/ui/progress'\nimport { Tile } from '@/components/ui/tile'\nimport { PRESS_CLASS } from '@/lib/motion'\nimport { alpha, HUE_PALETTES, TILE_THEMES, type Hue, type TileTone, glass } from '@/lib/tokens'\n\nexport function MediaPlayerCard({\n  title,\n  artist,\n  duration = '03:42',\n  progress = 64,\n  tone = 'lilac-dark',\n}: {\n  title: string\n  artist: string\n  duration?: string\n  progress?: number\n  tone?: TileTone\n}) {\n  const [playing, setPlaying] = React.useState(true)\n  const theme = TILE_THEMES[tone]\n  const ctrlBg = theme.dark ? alpha(theme.ink, 14) : theme.id === 'white' ? 'var(--glaze-n50)' : glass(0.72)\n  const playBg = theme.ink\n  const playFg = theme.onInk\n  return (\n    <Tile size=\"w\" tone={tone} className=\"justify-between\">\n      <div className=\"flex items-center justify-between gap-4\">\n        <div className=\"flex min-w-0 flex-1 items-center gap-3.5\">\n          <FeatureIcon\n            icon={MusicIcon}\n            hue={tone in HUE_PALETTES ? (tone as Hue) : 'lilac'}\n            surface=\"tinted\"\n          />\n          <div className=\"min-w-0 flex-1\">\n            <div className=\"truncate font-glaze-display text-[17px] font-semibold\">{title}</div>\n            <div className=\"truncate text-[12px]\" style={{ color: theme.soft }}>\n              {artist}\n            </div>\n          </div>\n        </div>\n        <div className=\"flex shrink-0 items-center gap-1.5\">\n          <button\n            type=\"button\"\n            aria-label=\"上一首\"\n            className={`inline-flex h-8 w-8 cursor-pointer items-center justify-center rounded-full hover:brightness-95 ${PRESS_CLASS}`}\n            style={{ backgroundColor: ctrlBg, color: theme.ink }}\n          >\n            <SkipBack size={14} weight=\"fill\" />\n          </button>\n          <button\n            type=\"button\"\n            aria-label={playing ? '暂停' : '播放'}\n            onClick={() => setPlaying((p) => !p)}\n            className={`inline-flex h-9 w-9 cursor-pointer items-center justify-center rounded-full hover:opacity-90 ${PRESS_CLASS}`}\n            style={{ backgroundColor: playBg, color: playFg }}\n          >\n            {playing ? <Pause size={15} weight=\"fill\" /> : <Play size={15} weight=\"fill\" />}\n          </button>\n          <button\n            type=\"button\"\n            aria-label=\"下一首\"\n            className={`inline-flex h-8 w-8 cursor-pointer items-center justify-center rounded-full hover:brightness-95 ${PRESS_CLASS}`}\n            style={{ backgroundColor: ctrlBg, color: theme.ink }}\n          >\n            <SkipForward size={14} weight=\"fill\" />\n          </button>\n        </div>\n      </div>\n      <div className=\"flex flex-col gap-1.5\">\n        <Progress value={progress} />\n        <div className=\"flex justify-between font-glaze-mono text-[12px]\" style={{ color: theme.soft }}>\n          <span>02:21</span>\n          <span>{duration}</span>\n        </div>\n      </div>\n    </Tile>\n  )\n}\n"
   },
   {
     "code": "W10",

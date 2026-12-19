@@ -1,0 +1,22 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "icon-vote",
+  "type": "registry:component",
+  "title": "VoteIcon (投票)",
+  "description": "投票图标，沟通与消息。",
+  "registryDependencies": [
+    "@glaze/glaze-icon"
+  ],
+  "categories": [
+    "icons",
+    "communication"
+  ],
+  "files": [
+    {
+      "path": "registry/glaze/icons/vote.tsx",
+      "type": "registry:component",
+      "target": "components/icons/vote.tsx",
+      "content": "// 投票。由 glaze-icons/export.mjs 生成，不要手改；图形源文件在 glaze-icons/icons/。\nimport { createGlazeIcon } from '@/lib/glaze-icon'\n\nexport const VoteIcon = createGlazeIcon({\"name\":\"vote\",\"hue\":\"lilac\",\"layers\":[[\"back\",\"M7 5.625C7 3.492 7.492 3 9.625 3L14.375 3C16.508 3 17 3.492 17 5.625L17 11.375C17 13.508 16.508 14 14.375 14L9.625 14C7.492 14 7 13.508 7 11.375Z\",{\"s\":1}],[\"deep\",\"M9.75 7.25L11.5 9L14.5 5.5\",{\"w\":1.75}],[\"body\",\"M3 15C3 12.562 3.562 12 6 12L18 12C20.438 12 21 12.562 21 15L21 16.5C21 19.767 19.767 21 16.5 21L7.5 21C4.234 21 3 19.767 3 16.5Z\",{\"s\":1}],[\"glint\",\"M4.75 14.625C4.75 14.28 5.03 14 5.375 14L8.125 14C8.47 14 8.75 14.28 8.75 14.625L8.75 14.625C8.75 14.97 8.47 15.25 8.125 15.25L5.375 15.25C5.03 15.25 4.75 14.97 4.75 14.625Z\"]]})\n"
+    }
+  ]
+}

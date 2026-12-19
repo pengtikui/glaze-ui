@@ -6,7 +6,7 @@ import {
   ShareNetwork,
   WarningCircle,
 } from '@phosphor-icons/react'
-import { Home } from 'kubai-icons-react/duotone'
+import { HomeIcon } from '@/components/icons/home'
 import { Button } from '@/components/ui/button'
 import { FeatureIcon } from '@/components/ui/feature-icon'
 import { HueTag } from '@/components/ui/hue-tag'
@@ -854,7 +854,7 @@ export function HomeNetworkDemoPage() {
       {/* Workbench Header */}
       <header className="z-20 flex shrink-0 flex-wrap items-center justify-between gap-3 px-5 pt-4 pb-2">
         <div className="flex min-w-0 items-center gap-3">
-          <FeatureIcon icon={Home} hue="aqua" surface="solid" size={24} className="size-11 rounded-control" />
+          <FeatureIcon icon={HomeIcon} hue="aqua" surface="solid" size={24} className="size-11 rounded-control" />
           <div className="flex min-w-0 flex-wrap items-center gap-2">
             <h1 className="m-0 font-glaze-display text-[22px] leading-[28px] font-semibold text-glaze-sky-900">
               家庭网络

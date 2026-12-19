@@ -1,0 +1,22 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "icon-cherry",
+  "type": "registry:component",
+  "title": "CherryIcon (樱桃)",
+  "description": "樱桃图标，餐饮。",
+  "registryDependencies": [
+    "@glaze/glaze-icon"
+  ],
+  "categories": [
+    "icons",
+    "food"
+  ],
+  "files": [
+    {
+      "path": "registry/glaze/icons/cherry.tsx",
+      "type": "registry:component",
+      "target": "components/icons/cherry.tsx",
+      "content": "// 樱桃。由 glaze-icons/export.mjs 生成，不要手改；图形源文件在 glaze-icons/icons/。\nimport { createGlazeIcon } from '@/lib/glaze-icon'\n\nexport const CherryIcon = createGlazeIcon({\"name\":\"cherry\",\"hue\":\"coral\",\"layers\":[[\"back\",\"M8 12L13.75 4.5M16.5 11L13.75 4.5\",{\"w\":1.75}],[\"body\",\"M16.651 3.356C18.338 2.742 19.973 2.98 20.304 3.888C20.635 4.797 19.535 6.031 17.849 6.644C16.162 7.258 14.527 7.02 14.196 6.112C13.865 5.203 14.965 3.969 16.651 3.356Z\"],[\"back\",\"M16.25 11C18.873 11 21 13.127 21 15.75C21 18.373 18.873 20.5 16.25 20.5C13.627 20.5 11.5 18.373 11.5 15.75C11.5 13.127 13.627 11 16.25 11Z\",{\"s\":1}],[\"body\",\"M7.75 11.5C10.373 11.5 12.5 13.627 12.5 16.25C12.5 18.873 10.373 21 7.75 21C5.127 21 3 18.873 3 16.25C3 13.627 5.127 11.5 7.75 11.5Z\",{\"s\":1}],[\"glint\",\"M4.9 15.625C4.9 15.28 5.18 15 5.525 15L5.525 15C5.87 15 6.15 15.28 6.15 15.625L6.15 16.875C6.15 17.22 5.87 17.5 5.525 17.5L5.525 17.5C5.18 17.5 4.9 17.22 4.9 16.875Z\"]]})\n"
+    }
+  ]
+}

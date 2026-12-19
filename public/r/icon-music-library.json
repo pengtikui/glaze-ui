@@ -1,0 +1,22 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "icon-music-library",
+  "type": "registry:component",
+  "title": "MusicLibraryIcon (音乐库)",
+  "description": "音乐库图标，影音与媒体。",
+  "registryDependencies": [
+    "@glaze/glaze-icon"
+  ],
+  "categories": [
+    "icons",
+    "media"
+  ],
+  "files": [
+    {
+      "path": "registry/glaze/icons/music-library.tsx",
+      "type": "registry:component",
+      "target": "components/icons/music-library.tsx",
+      "content": "// 音乐库。由 glaze-icons/export.mjs 生成，不要手改；图形源文件在 glaze-icons/icons/。\nimport { createGlazeIcon } from '@/lib/glaze-icon'\n\nexport const MusicLibraryIcon = createGlazeIcon({\"name\":\"music-library\",\"hue\":\"rose\",\"layers\":[[\"back\",\"M7.337 6.589C7.862 3.278 8.746 2.636 12.057 3.16L17.242 3.981C20.553 4.506 21.196 5.39 20.671 8.701L20.163 11.911C19.638 15.222 18.754 15.864 15.443 15.34L10.258 14.519C6.947 13.994 6.304 13.11 6.829 9.799Z\",{\"s\":1}],[\"body\",\"M3 12.5C3 8.843 3.843 8 7.5 8L13.5 8C17.157 8 18 8.843 18 12.5L18 16.5C18 20.157 17.157 21 13.5 21L7.5 21C3.843 21 3 20.157 3 16.5Z\",{\"s\":1}],[\"paper\",\"M9.25 15.1C10.299 15.1 11.15 15.951 11.15 17C11.15 18.049 10.299 18.9 9.25 18.9C8.201 18.9 7.35 18.049 7.35 17C7.35 15.951 8.201 15.1 9.25 15.1ZM9.4 10.75L11.15 10.75L11.15 17L9.4 17ZM9.4 10.75L13.025 10.75C13.508 10.75 13.9 11.142 13.9 11.625L13.9 11.625C13.9 12.108 13.508 12.5 13.025 12.5L9.4 12.5Z\"],[\"glint\",\"M4.5 9.875C4.5 9.53 4.78 9.25 5.125 9.25L6.375 9.25C6.72 9.25 7 9.53 7 9.875L7 9.875C7 10.22 6.72 10.5 6.375 10.5L5.125 10.5C4.78 10.5 4.5 10.22 4.5 9.875Z\"]]})\n"
+    }
+  ]
+}

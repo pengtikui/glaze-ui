@@ -1,0 +1,22 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "icon-superscript",
+  "type": "registry:component",
+  "title": "SuperscriptIcon (上标)",
+  "description": "上标图标，文本与编辑。",
+  "registryDependencies": [
+    "@glaze/glaze-icon"
+  ],
+  "categories": [
+    "icons",
+    "text"
+  ],
+  "files": [
+    {
+      "path": "registry/glaze/icons/superscript.tsx",
+      "type": "registry:component",
+      "target": "components/icons/superscript.tsx",
+      "content": "// 上标。由 glaze-icons/export.mjs 生成，不要手改；图形源文件在 glaze-icons/icons/。\nimport { createGlazeIcon } from '@/lib/glaze-icon'\n\nexport const SuperscriptIcon = createGlazeIcon({\"name\":\"superscript\",\"hue\":\"periwinkle\",\"layers\":[[\"body\",\"M3.767 9.767C4.5 9.035 5.687 9.035 6.419 9.767L14.233 17.581C14.965 18.313 14.965 19.5 14.233 20.233L14.233 20.233C13.5 20.965 12.313 20.965 11.581 20.233L3.767 12.419C3.035 11.687 3.035 10.5 3.767 9.767ZM3.767 20.233C3.035 19.5 3.035 18.313 3.767 17.581L11.581 9.767C12.313 9.035 13.5 9.035 14.233 9.767L14.233 9.767C14.965 10.5 14.965 11.687 14.233 12.419L6.419 20.233C5.687 20.965 4.5 20.965 3.767 20.233Z\",{\"s\":1}],[\"back\",\"M16.465 5.25C16.759 4.442 17.559 3.932 18.416 4.007C19.272 4.082 19.972 4.723 20.121 5.57M20.12 5.57L16.5 9.75L20 9.75\",{\"w\":2}],[\"glint\",\"M4.939 11.823C4.695 11.579 4.695 11.183 4.939 10.939L4.939 10.939C5.183 10.695 5.579 10.695 5.823 10.939L7.061 12.177C7.305 12.421 7.305 12.817 7.061 13.061L7.061 13.061C6.817 13.305 6.421 13.305 6.177 13.061Z\"]]})\n"
+    }
+  ]
+}

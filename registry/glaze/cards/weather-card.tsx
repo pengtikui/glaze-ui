@@ -1,4 +1,4 @@
-import { CloudSun } from 'kubai-icons-react/duotone'
+import { CloudSunIcon } from '@/components/icons/cloud-sun'
 import { FeatureIcon } from '@/components/ui/feature-icon'
 import { Tile } from '@/components/ui/tile'
 import { HUE_PALETTES, TILE_THEMES, type Hue, type TileTone } from '@/lib/tokens'
@@ -24,7 +24,7 @@ export function WeatherCard({
           {city}
         </span>
         <FeatureIcon
-          icon={CloudSun}
+          icon={CloudSunIcon}
           hue={tone in HUE_PALETTES ? (tone as Hue) : 'sky'}
           surface="none"
           size={28}

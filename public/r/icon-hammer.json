@@ -1,0 +1,22 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "icon-hammer",
+  "type": "registry:component",
+  "title": "HammerIcon (锤子)",
+  "description": "锤子图标，工具与维修。",
+  "registryDependencies": [
+    "@glaze/glaze-icon"
+  ],
+  "categories": [
+    "icons",
+    "tools"
+  ],
+  "files": [
+    {
+      "path": "registry/glaze/icons/hammer.tsx",
+      "type": "registry:component",
+      "target": "components/icons/hammer.tsx",
+      "content": "// 锤子。由 glaze-icons/export.mjs 生成，不要手改；图形源文件在 glaze-icons/icons/。\nimport { createGlazeIcon } from '@/lib/glaze-icon'\n\nexport const HammerIcon = createGlazeIcon({\"name\":\"hammer\",\"hue\":\"lemon\",\"layers\":[[\"back\",\"M12.277 9.948L14.752 12.423L6.443 20.732C5.76 21.415 4.652 21.415 3.968 20.732L3.968 20.732C3.285 20.048 3.285 18.94 3.968 18.257Z\",{\"s\":1}],[\"body\",\"M10.774 3.673C11.852 2.595 12.348 2.595 13.426 3.673L14.663 4.91C15.741 5.988 15.741 6.484 14.663 7.562L12.719 9.506C11.641 10.584 11.145 10.584 10.067 9.506L8.83 8.269C7.752 7.192 7.752 6.695 8.83 5.617ZM15.105 6.413L20.143 11.451C21.071 12.379 21.071 13.882 20.143 14.81L19.525 15.428C18.663 16.29 18.265 16.29 17.403 15.428L11.746 9.772Z\",{\"s\":1}],[\"glint\",\"M10.763 7.263C11.007 7.018 11.402 7.018 11.646 7.263L13.237 8.854C13.482 9.098 13.482 9.493 13.237 9.737L13.237 9.737C12.993 9.982 12.598 9.982 12.354 9.737L10.763 8.146C10.518 7.902 10.518 7.507 10.763 7.263Z\"]]})\n"
+    }
+  ]
+}

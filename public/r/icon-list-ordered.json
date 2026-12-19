@@ -1,0 +1,22 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "icon-list-ordered",
+  "type": "registry:component",
+  "title": "ListOrderedIcon (有序列表)",
+  "description": "有序列表图标，文本与编辑。",
+  "registryDependencies": [
+    "@glaze/glaze-icon"
+  ],
+  "categories": [
+    "icons",
+    "text"
+  ],
+  "files": [
+    {
+      "path": "registry/glaze/icons/list-ordered.tsx",
+      "type": "registry:component",
+      "target": "components/icons/list-ordered.tsx",
+      "content": "// 有序列表。由 glaze-icons/export.mjs 生成，不要手改；图形源文件在 glaze-icons/icons/。\nimport { createGlazeIcon } from '@/lib/glaze-icon'\n\nexport const ListOrderedIcon = createGlazeIcon({\"name\":\"list-ordered\",\"hue\":\"periwinkle\",\"layers\":[[\"body\",\"M11 4.5C11 3.672 11.672 3 12.5 3L19.5 3C20.329 3 21 3.672 21 4.5L21 4.5C21 5.329 20.329 6 19.5 6L12.5 6C11.672 6 11 5.329 11 4.5ZM11 9C11 8.172 11.672 7.5 12.5 7.5L16.5 7.5C17.329 7.5 18 8.172 18 9L18 9C18 9.829 17.329 10.5 16.5 10.5L12.5 10.5C11.672 10.5 11 9.829 11 9ZM11 15C11 14.172 11.672 13.5 12.5 13.5L19.5 13.5C20.329 13.5 21 14.172 21 15L21 15C21 15.829 20.329 16.5 19.5 16.5L12.5 16.5C11.672 16.5 11 15.829 11 15ZM11 19.5C11 18.672 11.672 18 12.5 18L16.5 18C17.329 18 18 18.672 18 19.5L18 19.5C18 20.329 17.329 21 16.5 21L12.5 21C11.672 21 11 20.329 11 19.5Z\",{\"s\":1}],[\"back\",\"M4 5.5L6.25 4L6.25 9.5\",{\"w\":2}],[\"back\",\"M3.871 15.816C4.18 14.965 5.023 14.429 5.924 14.508C6.826 14.587 7.562 15.261 7.72 16.153M7.72 16.15L4 20L8 20\",{\"w\":2}],[\"glint\",\"M12.5 4.5C12.5 4.155 12.78 3.875 13.125 3.875L16.375 3.875C16.72 3.875 17 4.155 17 4.5L17 4.5C17 4.845 16.72 5.125 16.375 5.125L13.125 5.125C12.78 5.125 12.5 4.845 12.5 4.5Z\"]]})\n"
+    }
+  ]
+}

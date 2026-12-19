@@ -1,0 +1,22 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "icon-circle-help",
+  "type": "registry:component",
+  "title": "CircleHelpIcon (帮助)",
+  "description": "帮助图标，通用界面。",
+  "registryDependencies": [
+    "@glaze/glaze-icon"
+  ],
+  "categories": [
+    "icons",
+    "interface"
+  ],
+  "files": [
+    {
+      "path": "registry/glaze/icons/circle-help.tsx",
+      "type": "registry:component",
+      "target": "components/icons/circle-help.tsx",
+      "content": "// 帮助。由 glaze-icons/export.mjs 生成，不要手改；图形源文件在 glaze-icons/icons/。\nimport { createGlazeIcon } from '@/lib/glaze-icon'\n\nexport const CircleHelpIcon = createGlazeIcon({\"name\":\"circle-help\",\"hue\":\"sky\",\"layers\":[[\"back\",\"M12 2C17.523 2 22 6.477 22 12C22 17.523 17.523 22 12 22C6.477 22 2 17.523 2 12C2 6.477 6.477 2 12 2Z\",{\"s\":1}],[\"body\",\"M12 2C16.833 2 20.75 5.917 20.75 10.75C20.75 15.583 16.833 19.5 12 19.5C7.167 19.5 3.25 15.583 3.25 10.75C3.25 5.917 7.167 2 12 2Z\",{\"s\":1}],[\"glint\",\"M5.689 6.661C5.445 6.417 5.445 6.021 5.689 5.777L6.927 4.539C7.171 4.295 7.567 4.295 7.811 4.539L7.811 4.539C8.055 4.783 8.055 5.179 7.811 5.423L6.573 6.661C6.329 6.905 5.933 6.905 5.689 6.661Z\"],[\"paper\",\"M9.4 8.5C9.4 7.323 10.19 6.293 11.327 5.989C12.464 5.684 13.663 6.181 14.252 7.2C14.84 8.219 14.671 9.506 13.838 10.338M13.84 10.34L12 12.1L12 12.75\",{\"w\":2.5}],[\"paper\",\"M12 14.45C12.801 14.45 13.45 15.099 13.45 15.9C13.45 16.701 12.801 17.35 12 17.35C11.199 17.35 10.55 16.701 10.55 15.9C10.55 15.099 11.199 14.45 12 14.45Z\"]]})\n"
+    }
+  ]
+}

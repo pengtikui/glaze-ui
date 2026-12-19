@@ -1,0 +1,22 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "icon-volume",
+  "type": "registry:component",
+  "title": "VolumeIcon (音量)",
+  "description": "音量图标，影音与媒体。",
+  "registryDependencies": [
+    "@glaze/glaze-icon"
+  ],
+  "categories": [
+    "icons",
+    "media"
+  ],
+  "files": [
+    {
+      "path": "registry/glaze/icons/volume.tsx",
+      "type": "registry:component",
+      "target": "components/icons/volume.tsx",
+      "content": "// 音量。由 glaze-icons/export.mjs 生成，不要手改；图形源文件在 glaze-icons/icons/。\nimport { createGlazeIcon } from '@/lib/glaze-icon'\n\nexport const VolumeIcon = createGlazeIcon({\"name\":\"volume\",\"hue\":\"rose\",\"layers\":[[\"back\",\"M14.982 8.744C15.944 9.552 16.5 10.744 16.5 12C16.5 13.256 15.944 14.448 14.982 15.256M17.483 5.302C19.545 6.913 20.75 9.383 20.75 12C20.75 14.617 19.545 17.087 17.483 18.698\",{\"w\":2.5}],[\"body\",\"M2 10.875C2 9.27 2.77 8.5 4.375 8.5L6.309 8.5C6.667 8.5 6.811 8.444 7.074 8.2L9.5 5.95C11.277 4.302 12.25 4.727 12.25 7.15L12.25 16.85C12.25 19.273 11.277 19.698 9.5 18.05L7.074 15.8C6.811 15.556 6.667 15.5 6.309 15.5L4.375 15.5C2.77 15.5 2 14.73 2 13.125Z\",{\"s\":1}],[\"glint\",\"M3.5 10.625C3.5 10.28 3.78 10 4.125 10L5.375 10C5.72 10 6 10.28 6 10.625L6 10.625C6 10.97 5.72 11.25 5.375 11.25L4.125 11.25C3.78 11.25 3.5 10.97 3.5 10.625Z\"]]})\n"
+    }
+  ]
+}

@@ -7,3 +7,4 @@ dist/
 *.log
 .env
 .env.*
+glaze-icons/check-out/

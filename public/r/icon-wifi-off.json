@@ -1,0 +1,22 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "icon-wifi-off",
+  "type": "registry:component",
+  "title": "WifiOffIcon (断网)",
+  "description": "断网图标，设备与硬件。",
+  "registryDependencies": [
+    "@glaze/glaze-icon"
+  ],
+  "categories": [
+    "icons",
+    "devices"
+  ],
+  "files": [
+    {
+      "path": "registry/glaze/icons/wifi-off.tsx",
+      "type": "registry:component",
+      "target": "components/icons/wifi-off.tsx",
+      "content": "// 断网。由 glaze-icons/export.mjs 生成，不要手改；图形源文件在 glaze-icons/icons/。\nimport { createGlazeIcon } from '@/lib/glaze-icon'\n\nexport const WifiOffIcon = createGlazeIcon({\"name\":\"wifi-off\",\"hue\":\"sky\",\"layers\":[[\"body\",\"M3.868 8.868C8.359 4.377 15.641 4.377 20.132 8.868\",{\"w\":3,\"k\":1}],[\"back\",\"M7.404 12.404C9.942 9.865 14.058 9.865 16.596 12.404\",{\"w\":3,\"k\":1}],[\"body\",\"M12 14.25C13.519 14.25 14.75 15.481 14.75 17C14.75 18.519 13.519 19.75 12 19.75C10.481 19.75 9.25 18.519 9.25 17C9.25 15.481 10.481 14.25 12 14.25Z\",{\"s\":1,\"k\":1}],[\"back\",\"M3.501 3.501C3.891 3.11 4.524 3.11 4.915 3.501L20.499 19.085C20.89 19.476 20.89 20.109 20.499 20.499L20.499 20.499C20.109 20.89 19.476 20.89 19.085 20.499L3.501 4.915C3.11 4.524 3.11 3.891 3.501 3.501Z\"]],\"knock\":\"M2.44 2.44C3.416 1.464 4.999 1.464 5.975 2.44L21.56 18.025C22.536 19.001 22.536 20.584 21.56 21.56L21.56 21.56C20.584 22.536 19.001 22.536 18.025 21.56L2.44 5.975C1.464 4.999 1.464 3.416 2.44 2.44Z\",\"knockWide\":\"M1.379 1.379C2.941 -0.183 5.474 -0.183 7.036 1.379L22.621 16.964C24.183 18.526 24.183 21.059 22.621 22.621L22.621 22.621C21.059 24.183 18.526 24.183 16.964 22.621L1.379 7.036C-0.183 5.474 -0.183 2.941 1.379 1.379Z\"})\n"
+    }
+  ]
+}

@@ -11,8 +11,8 @@ npx shadcn@latest add @glaze/empty-state
 - **Registry JSON**: `/r/empty-state.json`
 - **Import Path**: `@/components/ui/empty-state`
 - **Exports**: `EmptyState`, `EmptyStateIcon`, `EmptyStateTitle`, `EmptyStateDescription`, `EmptyStateActions`
-- **NPM Dependencies**: `cn`, `kubai-icons-react`
-- **Registry Dependencies**: `@glaze/feature-icon`, `@glaze/style`, `@glaze/tile`, `@glaze/tokens`
+- **NPM Dependencies**: `cn`
+- **Registry Dependencies**: `@glaze/feature-icon`, `@glaze/icon-inbox`, `@glaze/style`, `@glaze/tile`, `@glaze/tokens`
 
 ## API Reference
 
@@ -31,7 +31,7 @@ Extends: `React.ComponentProps<'div'>`
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
-| `icon?` | `FeatureIconProps['icon']` | — | Kubai 双色图标组件，或 Phosphor 图标元素；不传且无 children 时使用默认图标 |
+| `icon?` | `FeatureIconProps['icon']` | — | `@/components/icons/*` 的图标组件，或 Phosphor 图标元素；不传且无 children 时使用默认图标 |
 | `hue?` | `Hue` | `'periwinkle'` | 图标颜色 |
 | `surface?` | `FeatureIconProps['surface']` | `'tinted'` | 底托样式 |
 
@@ -68,8 +68,8 @@ Inherits standard Base UI / HTML element props.
 
 ```tsx
 import * as React from 'react'
-import { Inbox } from 'kubai-icons-react/duotone'
 import { cn } from 'cn'
+import { InboxIcon } from '@/components/icons/inbox'
 import { FeatureIcon, type FeatureIconProps, type FeatureIconSize } from '@/components/ui/feature-icon'
 import { useTileTheme } from '@/components/ui/tile'
 import { HUE_PALETTES, type Hue } from '@/lib/tokens'
@@ -117,7 +117,7 @@ export function EmptyState({
 }
 
 export interface EmptyStateIconProps extends React.ComponentProps<'div'> {
-  /** Kubai 双色图标组件，或 Phosphor 图标元素；不传且无 children 时使用默认图标 */
+  /** `@/components/icons/*` 的图标组件，或 Phosphor 图标元素；不传且无 children 时使用默认图标 */
   icon?: FeatureIconProps['icon']
   /** 图标颜色 */
   hue?: Hue
@@ -172,7 +172,7 @@ export function EmptyStateIcon({
       {...props}
     >
       <FeatureIcon
-        icon={icon ?? Inbox}
+        icon={icon ?? InboxIcon}
         hue={hue}
         surface={surface}
         size={FEATURE_ICON_SIZE[size]}

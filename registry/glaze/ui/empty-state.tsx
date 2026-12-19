@@ -1,6 +1,6 @@
 import * as React from 'react'
-import { Inbox } from 'kubai-icons-react/duotone'
 import { cn } from 'cn'
+import { InboxIcon } from '@/components/icons/inbox'
 import { FeatureIcon, type FeatureIconProps, type FeatureIconSize } from '@/components/ui/feature-icon'
 import { useTileTheme } from '@/components/ui/tile'
 import { HUE_PALETTES, type Hue } from '@/lib/tokens'
@@ -48,7 +48,7 @@ export function EmptyState({
 }
 
 export interface EmptyStateIconProps extends React.ComponentProps<'div'> {
-  /** Kubai 双色图标组件，或 Phosphor 图标元素；不传且无 children 时使用默认图标 */
+  /** `@/components/icons/*` 的图标组件，或 Phosphor 图标元素；不传且无 children 时使用默认图标 */
   icon?: FeatureIconProps['icon']
   /** 图标颜色 */
   hue?: Hue
@@ -103,7 +103,7 @@ export function EmptyStateIcon({
       {...props}
     >
       <FeatureIcon
-        icon={icon ?? Inbox}
+        icon={icon ?? InboxIcon}
         hue={hue}
         surface={surface}
         size={FEATURE_ICON_SIZE[size]}

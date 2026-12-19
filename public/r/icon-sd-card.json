@@ -1,0 +1,22 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "icon-sd-card",
+  "type": "registry:component",
+  "title": "SdCardIcon (存储卡)",
+  "description": "存储卡图标，设备与硬件。",
+  "registryDependencies": [
+    "@glaze/glaze-icon"
+  ],
+  "categories": [
+    "icons",
+    "devices"
+  ],
+  "files": [
+    {
+      "path": "registry/glaze/icons/sd-card.tsx",
+      "type": "registry:component",
+      "target": "components/icons/sd-card.tsx",
+      "content": "// 存储卡。由 glaze-icons/export.mjs 生成，不要手改；图形源文件在 glaze-icons/icons/。\nimport { createGlazeIcon } from '@/lib/glaze-icon'\n\nexport const SdCardIcon = createGlazeIcon({\"name\":\"sd-card\",\"hue\":\"sky\",\"layers\":[[\"body\",\"M4 6.5C4 2.843 4.843 2 8.5 2L13.568 2C14.325 2 14.623 2.123 15.159 2.659L19.341 6.841C19.877 7.377 20 7.675 20 8.432L20 17.5C20 21.157 19.157 22 15.5 22L8.5 22C4.843 22 4 21.157 4 17.5Z\",{\"s\":1}],[\"deep\",\"M8 5.375C8 4.677 8.177 4.5 8.875 4.5L8.875 4.5C9.573 4.5 9.75 4.677 9.75 5.375L9.75 8.125C9.75 8.823 9.573 9 8.875 9L8.875 9C8.177 9 8 8.823 8 8.125ZM11.25 5.375C11.25 4.677 11.427 4.5 12.125 4.5L12.125 4.5C12.823 4.5 13 4.677 13 5.375L13 8.125C13 8.823 12.823 9 12.125 9L12.125 9C11.427 9 11.25 8.823 11.25 8.125ZM14.5 6.875C14.5 6.177 14.677 6 15.375 6L15.375 6C16.073 6 16.25 6.177 16.25 6.875L16.25 8.125C16.25 8.823 16.073 9 15.375 9L15.375 9C14.677 9 14.5 8.823 14.5 8.125Z\"],[\"paper\",\"M7 15.125C7 12.992 7.492 12.5 9.625 12.5L14.375 12.5C16.508 12.5 17 12.992 17 15.125L17 16.875C17 19.008 16.508 19.5 14.375 19.5L9.625 19.5C7.492 19.5 7 19.008 7 16.875Z\"],[\"glint\",\"M5.25 5.125C5.25 4.78 5.53 4.5 5.875 4.5L5.875 4.5C6.22 4.5 6.5 4.78 6.5 5.125L6.5 7.875C6.5 8.22 6.22 8.5 5.875 8.5L5.875 8.5C5.53 8.5 5.25 8.22 5.25 7.875Z\"]]})\n"
+    }
+  ]
+}

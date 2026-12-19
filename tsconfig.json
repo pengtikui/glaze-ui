@@ -13,6 +13,7 @@
       "@/components/cards/*": ["./registry/glaze/cards/*"],
       "@/components/blocks": ["./registry/glaze/blocks/index.ts"],
       "@/components/blocks/*": ["./registry/glaze/blocks/*"],
+      "@/components/icons/*": ["./registry/glaze/icons/*"],
       "@/lib/*": ["./registry/glaze/lib/*"],
       "@/styles/*": ["./registry/glaze/styles/*"],
       "@/registry/*": ["./registry/*"],

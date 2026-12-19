@@ -1,0 +1,22 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "icon-gem",
+  "type": "registry:component",
+  "title": "GemIcon (钻石)",
+  "description": "钻石图标，商业与金融。",
+  "registryDependencies": [
+    "@glaze/glaze-icon"
+  ],
+  "categories": [
+    "icons",
+    "commerce"
+  ],
+  "files": [
+    {
+      "path": "registry/glaze/icons/gem.tsx",
+      "type": "registry:component",
+      "target": "components/icons/gem.tsx",
+      "content": "// 钻石。由 glaze-icons/export.mjs 生成，不要手改；图形源文件在 glaze-icons/icons/。\nimport { createGlazeIcon } from '@/lib/glaze-icon'\n\nexport const GemIcon = createGlazeIcon({\"name\":\"gem\",\"hue\":\"lemon\",\"layers\":[[\"body\",\"M5.825 4.825C6.374 4.155 6.7 4 7.566 4L16.434 4C17.3 4 17.626 4.155 18.175 4.825L21.184 8.503C21.847 9.313 21.838 9.679 21.138 10.457L13.672 18.744C12.313 20.252 11.687 20.252 10.328 18.744L2.862 10.457C2.162 9.679 2.153 9.313 2.816 8.503Z\",{\"s\":1}],[\"back\",\"M12 9.5L18.7 9.5C21.382 9.5 21.586 9.959 19.791 11.952L15.313 16.922C12.621 19.911 12 19.673 12 15.65Z\",{\"s\":1}],[\"back\",\"M14.5 4L16.434 4C17.3 4 17.626 4.155 18.175 4.825L20.417 7.565C21.484 8.869 21.185 9.5 19.5 9.5L17 9.5Z\",{\"s\":1}],[\"glint\",\"M6.5 6.625C6.5 6.28 6.78 6 7.125 6L9.375 6C9.72 6 10 6.28 10 6.625L10 6.625C10 6.97 9.72 7.25 9.375 7.25L7.125 7.25C6.78 7.25 6.5 6.97 6.5 6.625Z\"]]})\n"
+    }
+  ]
+}

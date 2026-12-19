@@ -1,0 +1,22 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "icon-nut-bolt",
+  "type": "registry:component",
+  "title": "NutBoltIcon (螺栓螺母)",
+  "description": "螺栓螺母图标，工具与维修。",
+  "registryDependencies": [
+    "@glaze/glaze-icon"
+  ],
+  "categories": [
+    "icons",
+    "tools"
+  ],
+  "files": [
+    {
+      "path": "registry/glaze/icons/nut-bolt.tsx",
+      "type": "registry:component",
+      "target": "components/icons/nut-bolt.tsx",
+      "content": "// 螺栓螺母。由 glaze-icons/export.mjs 生成，不要手改；图形源文件在 glaze-icons/icons/。\nimport { createGlazeIcon } from '@/lib/glaze-icon'\n\nexport const NutBoltIcon = createGlazeIcon({\"name\":\"nut-bolt\",\"hue\":\"lemon\",\"layers\":[[\"back\",\"M3 4.875C3 3.351 3.351 3 4.875 3L7.625 3C9.149 3 9.5 3.351 9.5 4.875L9.5 5.625C9.5 7.149 9.149 7.5 7.625 7.5L4.875 7.5C3.351 7.5 3 7.149 3 5.625ZM4.5 7L8 7L8 19.25C8 20.607 7.607 21 6.25 21L6.25 21C4.893 21 4.5 20.607 4.5 19.25Z\",{\"s\":1}],[\"body\",\"M10.041 14.937C9.601 14.176 9.601 13.824 10.041 13.063L11.834 9.958C12.274 9.196 12.578 9.02 13.458 9.02L17.042 9.02C17.922 9.02 18.226 9.196 18.666 9.958L20.459 13.063C20.899 13.824 20.899 14.176 20.459 14.937L18.666 18.042C18.226 18.804 17.922 18.98 17.042 18.98L13.458 18.98C12.578 18.98 12.274 18.804 11.834 18.042ZM15.25 11.75C16.493 11.75 17.5 12.757 17.5 14C17.5 15.243 16.493 16.25 15.25 16.25C14.007 16.25 13 15.243 13 14C13 12.757 14.007 11.75 15.25 11.75Z\",{\"e\":1,\"s\":1}],[\"glint\",\"M4.5 4.875C4.5 4.53 4.78 4.25 5.125 4.25L6.875 4.25C7.22 4.25 7.5 4.53 7.5 4.875L7.5 4.875C7.5 5.22 7.22 5.5 6.875 5.5L5.125 5.5C4.78 5.5 4.5 5.22 4.5 4.875Z\"]]})\n"
+    }
+  ]
+}

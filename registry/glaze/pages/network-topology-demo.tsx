@@ -6,7 +6,7 @@ import {
   Pulse,
   WarningCircle,
 } from '@phosphor-icons/react'
-import { Network } from 'kubai-icons-react/duotone'
+import { NetworkIcon } from '@/components/icons/network'
 import { Button } from '@/components/ui/button'
 import { FeatureIcon } from '@/components/ui/feature-icon'
 import { HueTag } from '@/components/ui/hue-tag'
@@ -858,7 +858,7 @@ export function NetworkTopologyDemoPage() {
       {/* Top Floating Workbench Header */}
       <header className="z-20 flex shrink-0 flex-wrap items-center justify-between gap-3 px-5 pt-4 pb-2">
         <div className="flex min-w-0 items-center gap-3">
-          <FeatureIcon icon={Network} hue="sky" surface="solid" size={24} className="size-11 rounded-control" />
+          <FeatureIcon icon={NetworkIcon} hue="sky" surface="solid" size={24} className="size-11 rounded-control" />
           <div className="flex min-w-0 flex-wrap items-center gap-2">
             <h1 className="m-0 font-glaze-display text-[22px] leading-[28px] font-semibold text-glaze-sky-900">
               网络拓扑

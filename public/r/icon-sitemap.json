@@ -1,0 +1,22 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "icon-sitemap",
+  "type": "registry:component",
+  "title": "SitemapIcon (站点地图)",
+  "description": "站点地图图标，开发与代码。",
+  "registryDependencies": [
+    "@glaze/glaze-icon"
+  ],
+  "categories": [
+    "icons",
+    "development"
+  ],
+  "files": [
+    {
+      "path": "registry/glaze/icons/sitemap.tsx",
+      "type": "registry:component",
+      "target": "components/icons/sitemap.tsx",
+      "content": "// 站点地图。由 glaze-icons/export.mjs 生成，不要手改；图形源文件在 glaze-icons/icons/。\nimport { createGlazeIcon } from '@/lib/glaze-icon'\n\nexport const SitemapIcon = createGlazeIcon({\"name\":\"sitemap\",\"hue\":\"lilac\",\"layers\":[[\"back\",\"M12 8L12 16M5.5 16L5.5 12.5L18.5 12.5L18.5 16\",{\"w\":2.25}],[\"body\",\"M7.5 6C7.5 3.562 8.062 3 10.5 3L13.5 3C15.938 3 16.5 3.562 16.5 6L16.5 6C16.5 8.438 15.938 9 13.5 9L10.5 9C8.062 9 7.5 8.438 7.5 6ZM3 17.25C3 15.422 3.422 15 5.25 15L5.75 15C7.579 15 8 15.422 8 17.25L8 18.75C8 20.579 7.579 21 5.75 21L5.25 21C3.422 21 3 20.579 3 18.75ZM9.5 17.25C9.5 15.422 9.922 15 11.75 15L12.25 15C14.079 15 14.5 15.422 14.5 17.25L14.5 18.75C14.5 20.579 14.079 21 12.25 21L11.75 21C9.922 21 9.5 20.579 9.5 18.75ZM16 17.25C16 15.422 16.422 15 18.25 15L18.75 15C20.579 15 21 15.422 21 17.25L21 18.75C21 20.579 20.579 21 18.75 21L18.25 21C16.422 21 16 20.579 16 18.75Z\",{\"s\":1}],[\"glint\",\"M9.25 5.125C9.25 4.78 9.53 4.5 9.875 4.5L11.625 4.5C11.97 4.5 12.25 4.78 12.25 5.125L12.25 5.125C12.25 5.47 11.97 5.75 11.625 5.75L9.875 5.75C9.53 5.75 9.25 5.47 9.25 5.125Z\"]]})\n"
+    }
+  ]
+}

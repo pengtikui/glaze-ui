@@ -1,0 +1,22 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "icon-birdhouse",
+  "type": "registry:component",
+  "title": "BirdhouseIcon (鸟屋)",
+  "description": "鸟屋图标，自然与植物。",
+  "registryDependencies": [
+    "@glaze/glaze-icon"
+  ],
+  "categories": [
+    "icons",
+    "nature"
+  ],
+  "files": [
+    {
+      "path": "registry/glaze/icons/birdhouse.tsx",
+      "type": "registry:component",
+      "target": "components/icons/birdhouse.tsx",
+      "content": "// 鸟屋。由 glaze-icons/export.mjs 生成，不要手改；图形源文件在 glaze-icons/icons/。\nimport { createGlazeIcon } from '@/lib/glaze-icon'\n\nexport const BirdhouseIcon = createGlazeIcon({\"name\":\"birdhouse\",\"hue\":\"mint\",\"layers\":[[\"back\",\"M11 17L13 17L13 22L11 22Z\",{\"s\":1}],[\"body\",\"M6 8.5L18 8.5L18 14.75C18 17.798 17.298 18.5 14.25 18.5L9.75 18.5C6.703 18.5 6 17.798 6 14.75Z\",{\"s\":1}],[\"deep\",\"M12 11C13.243 11 14.25 12.007 14.25 13.25C14.25 14.493 13.243 15.5 12 15.5C10.757 15.5 9.75 14.493 9.75 13.25C9.75 12.007 10.757 11 12 11Z\"],[\"back\",\"M10.754 3.107C11.767 2.207 12.233 2.207 13.246 3.107L18.534 7.808C20.538 9.589 20.382 10 17.7 10L6.3 10C3.618 10 3.462 9.589 5.466 7.808Z\",{\"s\":1}],[\"glint\",\"M7.6 11.875C7.6 11.53 7.88 11.25 8.225 11.25L8.225 11.25C8.57 11.25 8.85 11.53 8.85 11.875L8.85 13.625C8.85 13.97 8.57 14.25 8.225 14.25L8.225 14.25C7.88 14.25 7.6 13.97 7.6 13.625Z\"]]})\n"
+    }
+  ]
+}

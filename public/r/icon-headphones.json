@@ -1,0 +1,22 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "icon-headphones",
+  "type": "registry:component",
+  "title": "HeadphonesIcon (耳机)",
+  "description": "耳机图标，影音与媒体。",
+  "registryDependencies": [
+    "@glaze/glaze-icon"
+  ],
+  "categories": [
+    "icons",
+    "media"
+  ],
+  "files": [
+    {
+      "path": "registry/glaze/icons/headphones.tsx",
+      "type": "registry:component",
+      "target": "components/icons/headphones.tsx",
+      "content": "// 耳机。由 glaze-icons/export.mjs 生成，不要手改；图形源文件在 glaze-icons/icons/。\nimport { createGlazeIcon } from '@/lib/glaze-icon'\n\nexport const HeadphonesIcon = createGlazeIcon({\"name\":\"headphones\",\"hue\":\"rose\",\"layers\":[[\"back\",\"M4.368 13.596C3.831 10.549 5.157 7.475 7.741 5.775C10.326 4.075 13.674 4.075 16.259 5.775C18.843 7.475 20.169 10.549 19.632 13.596\",{\"w\":2.5}],[\"body\",\"M3 13.75C3 11.841 3.841 11 5.75 11L5.75 11C7.659 11 8.5 11.841 8.5 13.75L8.5 18.25C8.5 20.159 7.659 21 5.75 21L5.75 21C3.841 21 3 20.159 3 18.25ZM15.5 13.75C15.5 11.841 16.341 11 18.25 11L18.25 11C20.159 11 21 11.841 21 13.75L21 18.25C21 20.159 20.159 21 18.25 21L18.25 21C16.341 21 15.5 20.159 15.5 18.25Z\",{\"s\":1}],[\"glint\",\"M4.5 13.625C4.5 13.28 4.78 13 5.125 13L5.125 13C5.47 13 5.75 13.28 5.75 13.625L5.75 15.875C5.75 16.22 5.47 16.5 5.125 16.5L5.125 16.5C4.78 16.5 4.5 16.22 4.5 15.875Z\"]]})\n"
+    }
+  ]
+}

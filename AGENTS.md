@@ -10,7 +10,7 @@ Glaze（釉）是一个以 shadcn Registry 形式分发的 React 界面库，同
 - **Registry 源码** `registry/glaze/`：组件、卡片、区块、页面、Token、样式。用户通过 `npx shadcn add @glaze/<name>` 把这些文件拷进自己的项目，所以这里的每个文件都必须能**单独**拷出去用。
 - **文档站** `src/`：Astro 7 + React 19 Islands，全部预渲染，部署在 Cloudflare Workers。
 
-技术栈：`@base-ui/react` 1.9、Tailwind CSS v4、Recharts 3、`@tanstack/react-form` / `react-table`、`@xyflow/react` + `elkjs`、`@dnd-kit/react`、`motion`、`@phosphor-icons/react`、`kubai-icons-react`。包管理器是 pnpm。
+技术栈：`@base-ui/react` 1.9、Tailwind CSS v4、Recharts 3、`@tanstack/react-form` / `react-table`、`@xyflow/react` + `elkjs`、`@dnd-kit/react`、`motion`、`@phosphor-icons/react`，以及仓库自带的 Glaze Icons（`glaze-icons/`）。包管理器是 pnpm。
 
 ## 2. 命令
 
@@ -35,6 +35,8 @@ registry/glaze/
   styles/glaze.css        核心样式：明暗两套 CSS 变量、Tailwind v4 @theme 映射、glaze-* 工具类
   styles/typeset.css      Typeset 富文本排版
   lib/*.ts                tokens / motion / theme / topology / social / social-icons
+  lib/glaze-icon.tsx      釉面图标的运行时（GlazeIcon、createGlazeIcon）
+  icons/*.tsx             802 个釉面图标组件（glaze-icons/export.mjs 生成，每个文件一个 icon-<名字> 条目）
   ui/*.tsx                115 个基础组件（每个文件一个 registry:ui 条目）
   cards/*.tsx             160 张卡片
   blocks/*.tsx            25 个区块
@@ -42,10 +44,12 @@ registry/glaze/
   {ui,cards,blocks}/index.ts   仅供文档站使用的 barrel，不会发布
   assets/simple-icons/    Simple Icons 原始 SVG（脚本生成）
 
+glaze-icons/              釉面图标的规范与生产工具（SPEC.md、SKILL.md、kit.mjs、check.mjs、export.mjs），
+                          图标源文件在 glaze-icons/icons/*.mjs，无 npm 依赖
+
 scripts/
   catalog-meta.mjs        所有条目的元数据：名称、分类、简介、Base UI 映射、卡片编号……
   build-registry.mjs      Registry 编译器 + TS AST 提取 Props + llms 文档生成器
-  build-kubai-data.mjs    从 node_modules/kubai-icons 生成图标库数据
   sync-simple-icons.mjs   同步 Simple Icons（联网）
 
 src/
@@ -67,6 +71,7 @@ src/
 | 别名 | 指向 |
 | --- | --- |
 | `@/components/ui/*`、`@/components/cards/*`、`@/components/blocks/*` | `registry/glaze/{ui,cards,blocks}/*` |
+| `@/components/icons/*` | `registry/glaze/icons/*` |
 | `@/lib/*`、`@/styles/*` | `registry/glaze/{lib,styles}/*` |
 | `@/registry/*` | `registry/*`（文档站引用页面用 `@/registry/glaze/pages/...`） |
 | `@/*` | `src/*`（文档站代码） |
@@ -78,13 +83,13 @@ src/
 - `registry.json`、`public/r/*.json`（shadcn item，用户安装时读取）
 - `src/docs/generated/{components,cards,blocks,pages}-api.json`（文档站 API 表与源码）
 - `public/llms.txt`、`public/llms-full.txt`、`public/llms/**`
-- `public/data/kubai-{meta,duotone}.json`
+- `registry/glaze/icons/*.tsx`、`public/data/glaze-icons.json`（由 `glaze-icons/export.mjs` 从 `glaze-icons/icons/` 生成）
 
 要改这些内容，改源头：组件源码、`scripts/catalog-meta.mjs`，或 `scripts/build-registry.mjs` 里的模板文字。
 
 构建器的几个隐含约定：
 
-- **依赖是从 import 语句自动分析的**（`analyzeFileDependencies`）。npm 依赖取包名；`@/components/{ui,cards,blocks}/<slug>` 与 `@/lib/<name>` 转成 `registryDependencies`；用到 `glaze-*` 类名、`var(--glaze-*)` 或 `rounded-tile` 等圆角类会自动依赖 `@glaze/style`。所以 registry 代码里**只能**用这些别名导入彼此，不要用相对路径、不要从 `index.ts` barrel 导入、不要导入 `src/` 下的任何东西。新增 npm 依赖要同时加到 `package.json`。
+- **依赖是从 import 语句自动分析的**（`analyzeFileDependencies`）。npm 依赖取包名；`@/components/{ui,cards,blocks}/<slug>` 与 `@/lib/<name>` 转成 `registryDependencies`，`@/components/icons/<名字>` 转成 `icon-<名字>`；用到 `glaze-*` 类名、`var(--glaze-*)` 或 `rounded-tile` 等圆角类会自动依赖 `@glaze/style`。所以 registry 代码里**只能**用这些别名导入彼此，不要用相对路径、不要从 `index.ts` barrel 导入、不要导入 `src/` 下的任何东西。新增 npm 依赖要同时加到 `package.json`。
 - 新增 `lib/*.ts` 时，要在 `build-registry.mjs` 里手动加条目，并在 `analyzeFileDependencies` 里加别名映射。
 - **Props 表来自文件中第一个导出的 interface**，属性上的 JSDoc 会成为说明列。把 `XxxProps` 放在文件靠前位置。
 - `glaze.css` 中 `:root` 里的颜色变量必须在 `.dark` 里有对应值，缺了构建直接报错。
@@ -127,6 +132,13 @@ src/
 2. `PAGES_CATALOG` 加条目（`slug`、`registryName`、`file`、`exportName`、`index`、`title`、`tone`、`category`、`fullBleed`、`description`……）。
 3. `src/docs/examples/page-loaders.ts` → `PAGE_LOADERS`；`src/docs/components/MiniThumb.tsx` 加页面索引用的缩略图。
 
+### 新增或修改图标
+
+1. 按 `glaze-icons/SKILL.md` 的流程：在 `glaze-icons/manifest.json` 加名字，在 `glaze-icons/icons/<分类>.mjs` 里用 `kit.mjs` 的几何函数写图标，`node glaze-icons/check.mjs --only <名字>` 自检到 0 问题并看过对照图。
+2. 带角标的变体（`file-plus`、`bell-off`）不单独画，写进 `glaze-icons/icons/badged.mjs`。
+3. `pnpm run build:registry`（先跑 `glaze-icons/export.mjs`），把 `registry/glaze/icons/*.tsx`、`public/r/icon-*.json`、`public/data/glaze-icons.json` 一起提交。不要手改 `registry/glaze/icons/` 里的文件。
+4. 改了 `glaze.css` 的颜色后运行 `node glaze-icons/tools/sync-tokens.mjs`；改了图标色调的算法，要同时改 `kit.mjs` 的 `BODY_MIX` / `GLAZE` 和 `glaze.css` 里的 `.glaze-icon`。
+
 ### 改 Token 或样式
 
 - 颜色只在 `registry/glaze/styles/glaze.css` 定义，明暗两份都要改；`lib/tokens.ts` 里的值都是 `var(--glaze-*)` 引用，字面 Hex 只放在 `HUE_HEX`。
@@ -145,7 +157,7 @@ src/
 - 单文件、可独立拷贝；只依赖 §4 列出的别名和 npm 包。
 - 底层是 Base UI 1.9，**不要用 Radix API**：没有 `asChild`，组合触发器用 `render={<Button />}`。
 - `cn` 从 `'cn'` 导入。
-- 图标按作用分两档：控件、列表行、跟在文字旁的状态用 `@phosphor-icons/react`（14–20px，需要底色时套 `<ItemIcon>`）；卡片主图标、功能入口、应用图标、空状态和结果页用 `kubai-icons-react/duotone` 配 `<FeatureIcon>`（24px 以上）。Kubai 只用双色这一种风格，缺图时给 `FeatureIcon` 传 Phosphor 元素兜底。不要引入 `lucide-react`。
+- 图标按作用分两档：控件、列表行、跟在文字旁的状态用 `@phosphor-icons/react`（14–20px，需要底色时套 `<ItemIcon>`）；卡片主图标、功能入口、应用图标、空状态和结果页用 Glaze 釉面图标配 `<FeatureIcon>`（24px 以上）：`import { WalletIcon } from '@/components/icons/wallet'`，传组件 `icon={WalletIcon}`。缺图时给 `FeatureIcon` 传 Phosphor 元素兜底，或按 `glaze-icons/SKILL.md` 新画一个。不要引入 `lucide-react`。
 - 涨跌、盈亏、买卖、资金流向一律读 `TREND_HUES` / `TREND_STATUS`（红涨绿跌），不要直接写 `coral` / `mint` 或 `'error'` / `'normal'`。
 
 ### 组件接口

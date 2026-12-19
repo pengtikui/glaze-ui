@@ -1,0 +1,22 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "icon-drawing-tablet",
+  "type": "registry:component",
+  "title": "DrawingTabletIcon (数位板)",
+  "description": "数位板图标，设备与硬件。",
+  "registryDependencies": [
+    "@glaze/glaze-icon"
+  ],
+  "categories": [
+    "icons",
+    "devices"
+  ],
+  "files": [
+    {
+      "path": "registry/glaze/icons/drawing-tablet.tsx",
+      "type": "registry:component",
+      "target": "components/icons/drawing-tablet.tsx",
+      "content": "// 数位板。由 glaze-icons/export.mjs 生成，不要手改；图形源文件在 glaze-icons/icons/。\nimport { createGlazeIcon } from '@/lib/glaze-icon'\n\nexport const DrawingTabletIcon = createGlazeIcon({\"name\":\"drawing-tablet\",\"hue\":\"sky\",\"layers\":[[\"body\",\"M2 9.25C2 4.984 2.984 4 7.25 4L16.75 4C21.017 4 22 4.984 22 9.25L22 14.75C22 19.017 21.017 20 16.75 20L7.25 20C2.984 20 2 19.017 2 14.75Z\",{\"s\":1}],[\"back\",\"M7 9.125C7 6.992 7.492 6.5 9.625 6.5L16.875 6.5C19.008 6.5 19.5 6.992 19.5 9.125L19.5 14.875C19.5 17.008 19.008 17.5 16.875 17.5L9.625 17.5C7.492 17.5 7 17.008 7 14.875Z\",{\"s\":1}],[\"deep\",\"M4 8.875C4 8.392 4.392 8 4.875 8L4.875 8C5.358 8 5.75 8.392 5.75 8.875L5.75 10.125C5.75 10.608 5.358 11 4.875 11L4.875 11C4.392 11 4 10.608 4 10.125ZM4 13.375C4 12.892 4.392 12.5 4.875 12.5L4.875 12.5C5.358 12.5 5.75 12.892 5.75 13.375L5.75 14.625C5.75 15.108 5.358 15.5 4.875 15.5L4.875 15.5C4.392 15.5 4 15.108 4 14.625Z\"],[\"paper\",\"M13.343 7.945C13.699 7.436 14.401 7.312 14.91 7.669L14.91 7.669C15.419 8.025 15.542 8.726 15.186 9.235L11.816 14.048L9.973 12.757ZM9.973 12.757L11.816 14.048L10.71 14.647C9.922 15.073 9.657 14.888 9.788 14.002Z\"],[\"glint\",\"M4 6.125C4 5.78 4.28 5.5 4.625 5.5L6.375 5.5C6.72 5.5 7 5.78 7 6.125L7 6.125C7 6.47 6.72 6.75 6.375 6.75L4.625 6.75C4.28 6.75 4 6.47 4 6.125Z\"]]})\n"
+    }
+  ]
+}

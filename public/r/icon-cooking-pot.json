@@ -1,0 +1,22 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "icon-cooking-pot",
+  "type": "registry:component",
+  "title": "CookingPotIcon (锅)",
+  "description": "锅图标，家居与生活。",
+  "registryDependencies": [
+    "@glaze/glaze-icon"
+  ],
+  "categories": [
+    "icons",
+    "home"
+  ],
+  "files": [
+    {
+      "path": "registry/glaze/icons/cooking-pot.tsx",
+      "type": "registry:component",
+      "target": "components/icons/cooking-pot.tsx",
+      "content": "// 锅。由 glaze-icons/export.mjs 生成，不要手改；图形源文件在 glaze-icons/icons/。\nimport { createGlazeIcon } from '@/lib/glaze-icon'\n\nexport const CookingPotIcon = createGlazeIcon({\"name\":\"cooking-pot\",\"hue\":\"peach\",\"layers\":[[\"back\",\"M2 13C2 11.838 2.588 11.25 3.75 11.25L4.25 11.25C5.412 11.25 6 11.838 6 13L6 13C6 14.162 5.412 14.75 4.25 14.75L3.75 14.75C2.588 14.75 2 14.162 2 13ZM18 13C18 11.838 18.588 11.25 19.75 11.25L20.25 11.25C21.412 11.25 22 11.838 22 13L22 13C22 14.162 21.412 14.75 20.25 14.75L19.75 14.75C18.588 14.75 18 14.162 18 13Z\",{\"s\":1}],[\"back\",\"M10 5.75C10 4.393 10.393 4 11.75 4L12.25 4C13.607 4 14 4.393 14 5.75L14 5.75C14 7.107 13.607 7.5 12.25 7.5L11.75 7.5C10.393 7.5 10 7.107 10 5.75ZM4.5 8.375C4.5 7.38 5.13 6.75 6.125 6.75L17.875 6.75C18.87 6.75 19.5 7.38 19.5 8.375L19.5 8.375C19.5 9.37 18.87 10 17.875 10L6.125 10C5.13 10 4.5 9.37 4.5 8.375Z\",{\"s\":1}],[\"body\",\"M4 10.75C4 10.141 4.141 10 4.75 10L19.25 10C19.86 10 20 10.141 20 10.75L20 15C20 18.152 18.152 20 15 20L9 20C5.848 20 4 18.152 4 15Z\",{\"s\":1}],[\"glint\",\"M6 12.625C6 12.28 6.28 12 6.625 12L6.625 12C6.97 12 7.25 12.28 7.25 12.625L7.25 15.375C7.25 15.72 6.97 16 6.625 16L6.625 16C6.28 16 6 15.72 6 15.375Z\"]]})\n"
+    }
+  ]
+}

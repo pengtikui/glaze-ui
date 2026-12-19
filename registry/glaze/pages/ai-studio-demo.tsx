@@ -9,7 +9,7 @@ import {
   SidebarSimple,
   SquaresFour,
 } from '@phosphor-icons/react'
-import { Sparkles } from 'kubai-icons-react/duotone'
+import { SparklesIcon } from '@/components/icons/sparkles'
 import { AiAgentStatusCard } from '@/components/cards/ai-agent-status-card'
 import { AiApprovalCard } from '@/components/cards/ai-approval-card'
 import { AiAssistantCard } from '@/components/cards/ai-assistant-card'
@@ -549,7 +549,7 @@ export function AiStudioDemoPage() {
       <header className="sticky top-0 z-30 border-b border-glaze-n100/90 bg-glaze-canvas/95 px-4 py-3 sm:px-6">
         <div className="mx-auto flex max-w-[1440px] flex-wrap items-center justify-between gap-3">
           <div className="flex items-center gap-3">
-            <FeatureIcon icon={Sparkles} hue="periwinkle" surface="tinted" size={22} className="size-10 rounded-control" />
+            <FeatureIcon icon={SparklesIcon} hue="periwinkle" surface="tinted" size={22} className="size-10 rounded-control" />
             <h1 className="m-0 font-glaze-display text-[22px] leading-[28px] font-semibold text-glaze-sky-900">
               AI 工作台
             </h1>
@@ -702,7 +702,7 @@ export function AiStudioDemoPage() {
               <AiConversationContent>
                 {activeSession !== 's-1' && dynamicTurns.length === 0 ? (
                   <EmptyState size="lg" className="flex-1">
-                    <EmptyStateIcon icon={Sparkles} hue="periwinkle" />
+                    <EmptyStateIcon icon={SparklesIcon} hue="periwinkle" />
                     <EmptyStateTitle>
                       {SESSIONS.find((s) => s.id === activeSession)?.title ?? '开始新对话'}
                     </EmptyStateTitle>

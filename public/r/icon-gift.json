@@ -1,0 +1,22 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "icon-gift",
+  "type": "registry:component",
+  "title": "GiftIcon (礼物)",
+  "description": "礼物图标，商业与金融。",
+  "registryDependencies": [
+    "@glaze/glaze-icon"
+  ],
+  "categories": [
+    "icons",
+    "commerce"
+  ],
+  "files": [
+    {
+      "path": "registry/glaze/icons/gift.tsx",
+      "type": "registry:component",
+      "target": "components/icons/gift.tsx",
+      "content": "// 礼物。由 glaze-icons/export.mjs 生成，不要手改；图形源文件在 glaze-icons/icons/。\nimport { createGlazeIcon } from '@/lib/glaze-icon'\n\nexport const GiftIcon = createGlazeIcon({\"name\":\"gift\",\"hue\":\"lemon\",\"layers\":[[\"body\",\"M7.905 3.937C9.532 3.179 11.229 3.375 11.696 4.376C12.162 5.378 11.222 6.804 9.595 7.563C7.968 8.321 6.271 8.125 5.804 7.124C5.338 6.122 6.278 4.696 7.905 3.937ZM16.095 3.937C17.722 4.696 18.662 6.122 18.196 7.124C17.729 8.125 16.032 8.321 14.405 7.563C12.778 6.804 11.838 5.378 12.304 4.376C12.771 3.375 14.468 3.179 16.095 3.937Z\",{\"s\":1}],[\"back\",\"M3 9.375C3 7.851 3.351 7.5 4.875 7.5L19.125 7.5C20.649 7.5 21 7.851 21 9.375L21 10.125C21 11.649 20.649 12 19.125 12L4.875 12C3.351 12 3 11.649 3 10.125ZM12 4.5C12.967 4.5 13.75 5.283 13.75 6.25C13.75 7.217 12.967 8 12 8C11.033 8 10.25 7.217 10.25 6.25C10.25 5.283 11.033 4.5 12 4.5Z\",{\"s\":1}],[\"body\",\"M4 11.5L20 11.5L20 16.5C20 20.157 19.157 21 15.5 21L8.5 21C4.843 21 4 20.157 4 16.5Z\",{\"s\":1}],[\"back\",\"M10.5 11.5L13.5 11.5L13.5 21L10.5 21Z\",{\"s\":1}],[\"glint\",\"M5.75 13.625C5.75 13.28 6.03 13 6.375 13L6.375 13C6.72 13 7 13.28 7 13.625L7 15.875C7 16.22 6.72 16.5 6.375 16.5L6.375 16.5C6.03 16.5 5.75 16.22 5.75 15.875Z\"]]})\n"
+    }
+  ]
+}

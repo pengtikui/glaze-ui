@@ -1,4 +1,4 @@
-import { RotateCw } from 'kubai-icons-react/duotone'
+import { RotateCwIcon } from '@/components/icons/rotate-cw'
 import { FeatureIcon, type FeatureIconProps } from '@/components/ui/feature-icon'
 import { Switch } from '@/components/ui/switch'
 import { Tile } from '@/components/ui/tile'
@@ -29,7 +29,7 @@ export function SwitchCard({
   return (
     <Tile size="s" tone={tone}>
       <span className="flex items-start justify-between">
-        <FeatureIcon icon={icon ?? RotateCw} hue={iconHue} surface="tinted" />
+        <FeatureIcon icon={icon ?? RotateCwIcon} hue={iconHue} surface="tinted" />
         <Switch
           hue={iconHue}
           checked={checked}

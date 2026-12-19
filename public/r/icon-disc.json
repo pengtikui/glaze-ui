@@ -1,0 +1,22 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "icon-disc",
+  "type": "registry:component",
+  "title": "DiscIcon (光盘)",
+  "description": "光盘图标，设备与硬件。",
+  "registryDependencies": [
+    "@glaze/glaze-icon"
+  ],
+  "categories": [
+    "icons",
+    "devices"
+  ],
+  "files": [
+    {
+      "path": "registry/glaze/icons/disc.tsx",
+      "type": "registry:component",
+      "target": "components/icons/disc.tsx",
+      "content": "// 光盘。由 glaze-icons/export.mjs 生成，不要手改；图形源文件在 glaze-icons/icons/。\nimport { createGlazeIcon } from '@/lib/glaze-icon'\n\nexport const DiscIcon = createGlazeIcon({\"name\":\"disc\",\"hue\":\"sky\",\"layers\":[[\"body\",\"M12 2C17.523 2 22 6.477 22 12C22 17.523 17.523 22 12 22C6.477 22 2 17.523 2 12C2 6.477 6.477 2 12 2Z\",{\"s\":1}],[\"deep\",\"M9.606 18.578C7.861 17.943 6.44 16.641 5.656 14.958M14.394 5.422C16.139 6.057 17.56 7.359 18.344 9.042\",{\"w\":1.75}],[\"back\",\"M12 8.5C13.933 8.5 15.5 10.067 15.5 12C15.5 13.933 13.933 15.5 12 15.5C10.067 15.5 8.5 13.933 8.5 12C8.5 10.067 10.067 8.5 12 8.5Z\",{\"s\":1}],[\"paper\",\"M12 10.9C12.608 10.9 13.1 11.392 13.1 12C13.1 12.608 12.608 13.1 12 13.1C11.392 13.1 10.9 12.608 10.9 12C10.9 11.392 11.392 10.9 12 10.9Z\"],[\"glint\",\"M5.25 9.125C5.25 8.78 5.53 8.5 5.875 8.5L5.875 8.5C6.22 8.5 6.5 8.78 6.5 9.125L6.5 10.375C6.5 10.72 6.22 11 5.875 11L5.875 11C5.53 11 5.25 10.72 5.25 10.375Z\"]]})\n"
+    }
+  ]
+}

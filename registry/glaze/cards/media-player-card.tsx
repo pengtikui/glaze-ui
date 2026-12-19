@@ -1,6 +1,6 @@
 import * as React from 'react'
 import { Pause, Play, SkipBack, SkipForward } from '@phosphor-icons/react'
-import { Music } from 'kubai-icons-react/duotone'
+import { MusicIcon } from '@/components/icons/music'
 import { FeatureIcon } from '@/components/ui/feature-icon'
 import { Progress } from '@/components/ui/progress'
 import { Tile } from '@/components/ui/tile'
@@ -30,7 +30,7 @@ export function MediaPlayerCard({
       <div className="flex items-center justify-between gap-4">
         <div className="flex min-w-0 flex-1 items-center gap-3.5">
           <FeatureIcon
-            icon={Music}
+            icon={MusicIcon}
             hue={tone in HUE_PALETTES ? (tone as Hue) : 'lilac'}
             surface="tinted"
           />
