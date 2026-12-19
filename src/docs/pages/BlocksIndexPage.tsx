@@ -174,9 +174,6 @@ export function BlocksIndexPage({ blocks, hideHeader = false }: BlocksIndexPageP
                 <h1 className="m-0 font-glaze-display text-[34px] leading-10 font-bold text-glaze-sky-900">
                   区块
                 </h1>
-                <span className="text-[14px] text-glaze-n600">
-                  {filtered.length} / {blocks.length}
-                </span>
               </div>
             </div>
 

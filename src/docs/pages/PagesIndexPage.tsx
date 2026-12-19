@@ -78,9 +78,6 @@ export function PagesIndexPage({ pages, hideHeader = false }: PagesIndexPageProp
                 <h1 className="m-0 font-glaze-display text-[34px] leading-10 font-bold text-glaze-sky-900">
                   页面
                 </h1>
-                <span className="text-[14px] text-glaze-n600">
-                  {filtered.length} / {pages.length}
-                </span>
               </div>
             </div>
 

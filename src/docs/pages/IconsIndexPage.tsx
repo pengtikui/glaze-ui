@@ -737,9 +737,6 @@ export function IconsIndexPage({ hideHeader = false }: { hideHeader?: boolean } 
               <h1 className="m-0 font-glaze-display text-[34px] leading-10 font-bold text-glaze-sky-900">
                 图标
               </h1>
-              <span className="font-glaze-mono text-[13px] font-semibold text-glaze-n600 tabular-nums">
-                {filtered.length} / {meta?.counts.duotone ?? 802}
-              </span>
               <a
                 href="/docs/icons"
                 className="inline-flex items-center gap-1 rounded-full bg-glaze-n0 px-3 py-1 text-[12px] font-semibold text-glaze-periwinkle-700 no-underline transition-colors hover:bg-glaze-periwinkle-100"
