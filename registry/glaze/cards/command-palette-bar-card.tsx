@@ -11,6 +11,7 @@ import {
   CommandList,
   CommandShortcut,
 } from '@/components/ui/command'
+import { Kbd } from '@/components/ui/kbd'
 import { Tile } from '@/components/ui/tile'
 import { PRESS_CLASS } from '@/lib/motion'
 import { alpha, TILE_THEMES, type TileTone, glass } from '@/lib/tokens'
@@ -43,9 +44,9 @@ export function CommandPaletteBarCard({
               <MagnifyingGlass size={16} weight="bold" className="shrink-0 text-glaze-n500" />
               <span className="truncate">{placeholder}</span>
             </span>
-            <kbd className="shrink-0 rounded-full bg-glaze-n50 px-2.5 py-0.5 font-glaze-mono text-[12px] font-semibold whitespace-nowrap text-glaze-n700">
-              ⌘ K
-            </kbd>
+            <Kbd size="md" className="px-2.5">
+              ⌘K
+            </Kbd>
           </button>
 
           <div className="flex flex-wrap gap-2">

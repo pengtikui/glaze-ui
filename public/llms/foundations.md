@@ -10,7 +10,7 @@
   - `rounded-full`: ALL single-line controls (`Button`, `Input`, `Select`, `Combobox`, `Autocomplete`, `NumberField`, `Switch`, `Toggle`, `Tabs`, `SegmentedControl`, `Menubar`, `Toolbar`) at standard `44px` height (`h-11`), soft background `bg-glaze-n25`, borderless by default.
 
 ## Four-Layer Architecture
-1. **UI Components** (`@/components/ui/*`): 84 atomic Base UI, primitive, chart, AI, and topology components.
+1. **UI Components** (`@/components/ui/*`): 94 atomic Base UI, primitive, chart, AI, and topology components.
 2. **Cards** (`@/components/cards/*`, URL `/cards`): 156 specialized Bento tile components across S/W/T/L/F sizes.
 3. **Blocks** (`@/components/blocks/*`, URL `/blocks`): 17 reusable multi-component business modules (Auth, KPI Overview, CRUD Data Management, Pricing, Calendar Booking, AI Workbench, etc.).
 4. **Pages** (`@/components/pages/*`, URL `/pages`): 19 full end-to-end application pages previewable standalone at `/view/pages/<slug>`.

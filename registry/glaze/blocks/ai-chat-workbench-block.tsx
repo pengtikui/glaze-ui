@@ -3,12 +3,12 @@ import {
   AiArtifact,
   AiArtifactActions,
   AiArtifactContent,
-  AiArtifactCopyButton,
   AiArtifactHeader,
   AiArtifactHeading,
   AiArtifactTitle,
   AiArtifactViewToggle,
 } from '@/components/ui/ai-artifact'
+import { CopyButton } from '@/components/ui/copy-button'
 import {
   AiCodeBlock,
   AiCodeBlockActions,
@@ -204,7 +204,7 @@ export function AiChatWorkbenchBlock() {
                 </AiArtifactHeading>
                 <AiArtifactActions>
                   <AiArtifactViewToggle />
-                  <AiArtifactCopyButton text={SAMPLE_CODE} />
+                  <CopyButton value={SAMPLE_CODE} />
                 </AiArtifactActions>
               </AiArtifactHeader>
               <AiArtifactContent view="preview">

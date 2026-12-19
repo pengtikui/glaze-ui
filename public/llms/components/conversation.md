@@ -10,9 +10,9 @@ npx shadcn@latest add @glaze/conversation
 
 - **Registry JSON**: `/r/conversation.json`
 - **Import Path**: `@/components/ui/conversation`
-- **Exports**: `useConversation`, `Conversation`, `ConversationContent`, `ConversationEmptyState`, `ConversationScrollButton`, `Message`, `MessageAvatar`, `MessageContent`, `MessageActions`, `MessageAction`, `MessageQuickToolbar`, `MessageBranch`
-- **NPM Dependencies**: `@phosphor-icons/react`, `cn`, `kubai-icons-react`
-- **Registry Dependencies**: `@glaze/feature-icon`, `@glaze/motion`, `@glaze/style`, `@glaze/tokens`
+- **Exports**: `useConversation`, `Conversation`, `ConversationContent`, `ConversationScrollButton`, `Message`, `MessageAvatar`, `MessageContent`, `MessageActions`, `MessageAction`, `MessageQuickToolbar`, `MessageBranch`
+- **NPM Dependencies**: `@phosphor-icons/react`, `cn`
+- **Registry Dependencies**: `@glaze/copy-button`, `@glaze/motion`, `@glaze/style`, `@glaze/tokens`
 
 ## API Reference
 
@@ -33,17 +33,6 @@ Extends: `React.ComponentProps<'div'>`
 Extends: `React.ComponentProps<'div'>`
 
 Inherits standard Base UI / HTML element props.
-
-### ConversationEmptyState
-
-Extends: `Omit<React.ComponentProps<'div'>, 'title'>`
-
-| Prop | Type | Default | Description |
-| --- | --- | --- | --- |
-| `icon?` | `FeatureIconProps['icon']` | — | — |
-| `title?` | `React.ReactNode` | `'开始新对话'` | — |
-| `description?` | `React.ReactNode` | — | — |
-| `hue?` | `Hue` | `'periwinkle'` | — |
 
 ### ConversationScrollButton
 
@@ -149,18 +138,15 @@ import {
   ArrowsClockwise,
   CaretLeft,
   CaretRight,
-  Check,
-  Copy,
   Robot,
   ThumbsDown,
   ThumbsUp,
   User,
 } from '@phosphor-icons/react'
-import { Sparkles } from 'kubai-icons-react/duotone'
 import { cn } from 'cn'
+import { CopyButton } from '@/components/ui/copy-button'
 import type { Hue } from '@/lib/tokens'
 import { PRESS_CLASS } from '@/lib/motion'
-import { FeatureIcon, type FeatureIconProps } from '@/components/ui/feature-icon'
 
 export interface ConversationProps extends React.ComponentProps<'div'> {
   /** 用户停在底部附近时，内容更新后自动滚到底 */
@@ -267,45 +253,6 @@ export function ConversationContent({ className, ...props }: React.ComponentProp
       className={cn('mx-auto flex w-full max-w-3xl flex-col gap-5 px-4 py-5 sm:px-6', className)}
       {...props}
     />
-  )
-}
-
-export interface ConversationEmptyStateProps extends Omit<React.ComponentProps<'div'>, 'title'> {
-  icon?: FeatureIconProps['icon']
-  title?: React.ReactNode
-  description?: React.ReactNode
-  hue?: Hue
-}
-
-export function ConversationEmptyState({
-  icon,
-  title = '开始新对话',
-  description,
-  hue = 'periwinkle',
-  className,
-  children,
-  ...props
-}: ConversationEmptyStateProps) {
-  return (
-    <div
-      data-slot="conversation-empty-state"
-      className={cn(
-        'flex flex-1 flex-col items-center justify-center gap-3 px-6 py-12 text-center',
-        className,
-      )}
-      {...props}
-    >
-      <FeatureIcon icon={icon ?? Sparkles} hue={hue} surface="tinted" size="lg" />
-      <div className="flex max-w-md flex-col gap-1">
-        <h3 className="m-0 font-glaze-display text-[22px] font-semibold text-glaze-sky-900">
-          {title}
-        </h3>
-        {description && (
-          <p className="m-0 text-[14px] leading-relaxed text-glaze-n600">{description}</p>
-        )}
-      </div>
-      {children && <div className="mt-2">{children}</div>}
-    </div>
   )
 }
 
@@ -515,16 +462,7 @@ export function MessageQuickToolbar({
   children,
   ...props
 }: MessageQuickToolbarProps) {
-  const [copied, setCopied] = React.useState(false)
   const [feedback, setFeedback] = React.useState<'up' | 'down' | null>(null)
-
-  const handleCopy = () => {
-    if (textToCopy) {
-      navigator.clipboard?.writeText(textToCopy).catch(() => {})
-    }
-    setCopied(true)
-    window.setTimeout(() => setCopied(false), 1600)
-  }
 
   const toggleFeedback = (next: 'up' | 'down') => {
     const value = feedback === next ? null : next
@@ -535,10 +473,12 @@ export function MessageQuickToolbar({
   return (
     <MessageActions {...props}>
       {textToCopy !== undefined && (
-        <MessageAction label={copied ? '已复制' : '复制回复'} active={copied} onClick={handleCopy}>
-          {copied ? <Check size={14} weight="bold" /> : <Copy size={14} />}
-          <span>{copied ? '已复制' : '复制'}</span>
-        </MessageAction>
+        <CopyButton
+          value={textToCopy}
+          variant="ghost"
+          size="sm"
+          className="h-7 gap-1 px-2 text-[12px] font-medium text-glaze-n600 data-copied:bg-glaze-periwinkle-100 data-copied:text-glaze-periwinkle-900"
+        />
       )}
       {onRegenerate && (
         <MessageAction label="重新生成" onClick={onRegenerate}>

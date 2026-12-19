@@ -12,7 +12,7 @@ npx shadcn@latest add @glaze/command
 - **Import Path**: `@/components/ui/command`
 - **Exports**: `Command`, `CommandDialog`, `CommandInput`, `CommandList`, `CommandEmpty`, `CommandLoading`, `CommandGroup`, `CommandSeparator`, `CommandItem`, `CommandShortcut`, `CommandFooter`
 - **NPM Dependencies**: `@base-ui/react`, `@phosphor-icons/react`, `cmdk`, `cn`
-- **Registry Dependencies**: `@glaze/motion`, `@glaze/style`
+- **Registry Dependencies**: `@glaze/kbd`, `@glaze/motion`, `@glaze/style`
 
 ## API Reference
 
@@ -80,8 +80,6 @@ Inherits standard Base UI / HTML element props.
 
 ### CommandShortcut
 
-Extends: `React.ComponentProps<'span'>`
-
 Inherits standard Base UI / HTML element props.
 
 ### CommandFooter
@@ -112,6 +110,7 @@ import { Dialog as BaseDialog } from '@base-ui/react/dialog'
 import { MagnifyingGlass, X } from '@phosphor-icons/react'
 import { cn } from 'cn'
 import { Command as CommandPrimitive } from 'cmdk'
+import { Kbd, type KbdProps } from '@/components/ui/kbd'
 import { PRESS_CLASS } from '@/lib/motion'
 
 export interface CommandProps extends React.ComponentProps<typeof CommandPrimitive> {
@@ -349,14 +348,12 @@ export function CommandItem({
   )
 }
 
-export function CommandShortcut({ className, ...props }: React.ComponentProps<'span'>) {
+export function CommandShortcut({ className, ...props }: KbdProps) {
   return (
-    <span
+    <Kbd
       data-slot="command-shortcut"
-      className={cn(
-        'ml-auto inline-flex shrink-0 items-center rounded-full bg-glaze-n50 px-2 py-0.5 font-glaze-mono text-[12px] font-semibold tracking-wider text-glaze-n700',
-        className,
-      )}
+      size="md"
+      className={cn('ml-auto', className)}
       {...props}
     />
   )

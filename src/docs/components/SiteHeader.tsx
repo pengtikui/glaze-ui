@@ -3,6 +3,7 @@ import { GithubLogo, List, MagnifyingGlass, Robot } from '@phosphor-icons/react'
 import { cn } from 'cn'
 import { SITE_CONFIG, type SearchIndex } from '@/docs/data/site'
 import { Link, useRouter } from '@/docs/router'
+import { Kbd } from '@/components/ui/kbd'
 import { ThemeToggle } from '@/components/ui/theme-toggle'
 import { PRESS_CLASS } from '@/lib/motion'
 import { GlazeLogo } from './GlazeLogo'
@@ -149,9 +150,7 @@ export function SiteHeader({ onOpenMobileMenu, showMobileMenuButton = false }: S
               <MagnifyingGlass size={15} weight="bold" />
               <span className="hidden lg:inline">搜索</span>
               <span className="lg:hidden">搜索</span>
-              <kbd className="hidden rounded-full bg-glaze-canvas px-2 py-0.5 font-glaze-mono text-[11px] font-semibold text-glaze-n700 sm:inline">
-                ⌘K
-              </kbd>
+              <Kbd className="hidden bg-glaze-canvas px-2 sm:inline-flex">⌘K</Kbd>
             </button>
 
             <ThemeToggle className="h-9.5 w-9.5 bg-glaze-n0 hover:bg-glaze-n100/80" />

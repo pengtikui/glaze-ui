@@ -24,11 +24,18 @@ import {
   DrawerTitle,
 } from '@/components/ui/drawer'
 import {
+  EmptyState,
+  EmptyStateActions,
+  EmptyStateIcon,
+  EmptyStateTitle,
+} from '@/components/ui/empty-state'
+import {
   FeatureIcon,
   type FeatureIconSize,
   type FeatureIconSurface,
 } from '@/components/ui/feature-icon'
 import { InputGroup, InputGroupAddon, InputGroupInput } from '@/components/ui/input'
+import { Skeleton } from '@/components/ui/skeleton'
 import { useToast } from '@/components/ui/toast'
 import { SiteHeader } from '@/docs/components/SiteHeader'
 import { HUE_LIST, HUE_PALETTES, type Hue } from '@/lib/tokens'
@@ -1004,25 +1011,28 @@ export function IconsIndexPage({ hideHeader = false }: { hideHeader?: boolean } 
               <div className="grid grid-cols-3 gap-2 sm:grid-cols-5 md:grid-cols-6 lg:grid-cols-7 xl:grid-cols-8 2xl:grid-cols-9">
                 {Array.from({ length: 45 }).map((_, i) => (
                   <div key={i} className="flex flex-col items-center gap-2 py-3">
-                    <div className="h-14 w-14 animate-pulse rounded-inner bg-glaze-n50" />
-                    <div className="h-2.5 w-12 animate-pulse rounded-full bg-glaze-n50" />
+                    <Skeleton shape="box" className="h-14 w-14" />
+                    <Skeleton className="h-2.5 w-12" />
                   </div>
                 ))}
               </div>
             ) : filtered.length === 0 ? (
-              <div className="flex flex-col items-center gap-3 py-20 text-center">
-                <p className="m-0 text-[15px] font-semibold">没有找到图标</p>
-                <Button
-                  size="sm"
-                  variant="secondary"
-                  onClick={() => {
-                    setQuery('')
-                    setCategory('all')
-                  }}
-                >
-                  重置筛选
-                </Button>
-              </div>
+              <EmptyState className="py-20">
+                <EmptyStateIcon hue="periwinkle" />
+                <EmptyStateTitle>没有找到图标</EmptyStateTitle>
+                <EmptyStateActions>
+                  <Button
+                    size="sm"
+                    variant="secondary"
+                    onClick={() => {
+                      setQuery('')
+                      setCategory('all')
+                    }}
+                  >
+                    重置筛选
+                  </Button>
+                </EmptyStateActions>
+              </EmptyState>
             ) : (
               <>
                 <div className="grid grid-cols-3 gap-1.5 sm:grid-cols-5 md:grid-cols-6 lg:grid-cols-7 xl:grid-cols-8 2xl:grid-cols-9">

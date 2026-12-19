@@ -1,6 +1,7 @@
 import * as React from 'react'
 import { Star } from '@phosphor-icons/react'
 import { cn } from 'cn'
+import { EmptyState, EmptyStateDescription } from '@/components/ui/empty-state'
 import { SegmentedControl } from '@/components/ui/segmented-control'
 import { SparkChart } from '@/components/ui/spark-chart'
 import { Tile } from '@/components/ui/tile'
@@ -133,12 +134,9 @@ export function WatchlistCard({
       </div>
 
       {items.length === 0 ? (
-        <div
-          className="flex flex-1 items-center justify-center text-[14px]"
-          style={{ color: theme.soft }}
-        >
-          暂无自选
-        </div>
+        <EmptyState size="sm" className="flex-1">
+          <EmptyStateDescription>暂无自选</EmptyStateDescription>
+        </EmptyState>
       ) : (
         <ul
           className="m-0 flex list-none flex-col gap-0.5 p-0"

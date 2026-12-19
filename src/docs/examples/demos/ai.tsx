@@ -1,10 +1,10 @@
 import * as React from 'react'
 import { Brain, Globe, Paperclip, Sparkle } from '@phosphor-icons/react'
+import { Sparkles } from 'kubai-icons-react/duotone'
 import {
   AiArtifact,
   AiArtifactActions,
   AiArtifactContent,
-  AiArtifactCopyButton,
   AiArtifactDescription,
   AiArtifactHeader,
   AiArtifactHeading,
@@ -79,7 +79,6 @@ import {
 import {
   Conversation,
   ConversationContent,
-  ConversationEmptyState,
   ConversationScrollButton,
   Message,
   MessageAvatar,
@@ -87,6 +86,13 @@ import {
   MessageContent,
   MessageQuickToolbar,
 } from '@/components/ui/conversation'
+import { CopyButton } from '@/components/ui/copy-button'
+import {
+  EmptyState,
+  EmptyStateActions,
+  EmptyStateIcon,
+  EmptyStateTitle,
+} from '@/components/ui/empty-state'
 import { HueTag } from '@/components/ui/hue-tag'
 import {
   PromptInput,
@@ -401,17 +407,19 @@ export function Example() {
         id: 'empty-state',
         title: '空状态',
         render: () => (
-          <ConversationEmptyState
-            title="今天想聊点什么？"
-            hue="periwinkle"
-          >
-            <AiSuggestions>
-              <AiSuggestion suggestion="总结今天的告警" variant="tinted" hue="sky" />
-              <AiSuggestion suggestion="排查订单接口变慢" variant="tinted" hue="mint" />
-            </AiSuggestions>
-          </ConversationEmptyState>
+          <EmptyState size="lg">
+            <EmptyStateIcon icon={Sparkles} hue="periwinkle" />
+            <EmptyStateTitle>今天想聊点什么？</EmptyStateTitle>
+            <EmptyStateActions>
+              <AiSuggestions>
+                <AiSuggestion suggestion="总结今天的告警" variant="tinted" hue="sky" />
+                <AiSuggestion suggestion="排查订单接口变慢" variant="tinted" hue="mint" />
+              </AiSuggestions>
+            </EmptyStateActions>
+          </EmptyState>
         ),
-        code: `import { ConversationEmptyState } from '@/components/ui/conversation'`,
+        code: `import { Sparkles } from 'kubai-icons-react/duotone'
+import { EmptyState, EmptyStateActions, EmptyStateIcon, EmptyStateTitle } from '@/components/ui/empty-state'`,
       },
     ],
   },
@@ -959,7 +967,7 @@ export function Example() {
               </AiArtifactHeading>
               <AiArtifactActions>
                 <AiArtifactViewToggle />
-                <AiArtifactCopyButton text={`<Tile tone="periwinkle">48.2k tokens</Tile>`} />
+                <CopyButton value={`<Tile tone="periwinkle">48.2k tokens</Tile>`} />
               </AiArtifactActions>
             </AiArtifactHeader>
             <AiArtifactContent view="preview">
@@ -993,7 +1001,6 @@ export function Example() {
   AiArtifact,
   AiArtifactActions,
   AiArtifactContent,
-  AiArtifactCopyButton,
   AiArtifactDescription,
   AiArtifactHeader,
   AiArtifactHeading,
@@ -1001,6 +1008,7 @@ export function Example() {
   AiArtifactViewToggle,
   AiCheckpoint,
 } from '@/components/ui/ai-artifact'
+import { CopyButton } from '@/components/ui/copy-button'
 
 export function Example() {
   return (
@@ -1013,7 +1021,7 @@ export function Example() {
           </AiArtifactHeading>
           <AiArtifactActions>
             <AiArtifactViewToggle />
-            <AiArtifactCopyButton text={source} />
+            <CopyButton value={source} />
           </AiArtifactActions>
         </AiArtifactHeader>
         <AiArtifactContent view="preview">{preview}</AiArtifactContent>

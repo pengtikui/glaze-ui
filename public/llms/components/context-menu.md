@@ -80,7 +80,7 @@ Inherits standard Base UI / HTML element props.
 
 ### ContextMenuShortcut
 
-Extends: `React.ComponentProps<'span'>`
+Extends: `React.ComponentProps<typeof MenuShortcut>`
 
 Inherits standard Base UI / HTML element props.
 
@@ -220,7 +220,7 @@ export function ContextMenuSeparator(props: React.ComponentProps<typeof MenuSepa
   return <MenuSeparator data-slot="context-menu-separator" {...props} />
 }
 
-export function ContextMenuShortcut(props: React.ComponentProps<'span'>) {
+export function ContextMenuShortcut(props: React.ComponentProps<typeof MenuShortcut>) {
   return <MenuShortcut data-slot="context-menu-shortcut" {...props} />
 }
 

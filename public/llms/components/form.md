@@ -12,7 +12,7 @@ npx shadcn@latest add @glaze/form
 - **Import Path**: `@/components/ui/form`
 - **Exports**: `createFormHook`, `createFormHookContexts`, `formOptions`, `revalidateLogic`, `useField`, `useForm`, `useStore`, `formatFormError`, `getFieldErrors`, `isFieldInvalid`, `useFormContext`, `useFormField`, `Form`, `FormItem`, `FormLabel`, `FormControl`, `FormDescription`, `FormMessage`, `FormErrors`, `FormSubscribe`, `FormSubmit`, `FormReset`
 - **NPM Dependencies**: `@tanstack/react-form`, `cn`
-- **Registry Dependencies**: `@glaze/button`, `@glaze/style`
+- **Registry Dependencies**: `@glaze/alert`, `@glaze/button`, `@glaze/style`
 
 ## API Reference
 
@@ -202,6 +202,7 @@ import {
   type ReactFormExtendedApi,
 } from '@tanstack/react-form'
 import { cn } from 'cn'
+import { Alert } from '@/components/ui/alert'
 import { Button, type ButtonProps } from '@/components/ui/button'
 
 export {
@@ -678,13 +679,11 @@ function FormErrorsBound({
   if (children == null && messages.length === 0) return null
 
   return (
-    <div
+    <Alert
       data-slot="form-errors"
-      role="alert"
-      className={cn(
-        'flex flex-col gap-1 rounded-control bg-glaze-coral-100 px-3.5 py-2.5 text-[14px] font-medium text-glaze-coral-700',
-        className,
-      )}
+      status="error"
+      variant="tinted"
+      className={cn('flex-col gap-1 rounded-control px-3.5 py-2.5 text-[14px] font-medium text-glaze-coral-700', className)}
       {...props}
     >
       {children ??
@@ -693,7 +692,7 @@ function FormErrorsBound({
             {msg}
           </p>
         ))}
-    </div>
+    </Alert>
   )
 }
 

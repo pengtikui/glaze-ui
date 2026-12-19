@@ -1,6 +1,7 @@
 import * as React from 'react'
 import { Check, LinkSimple, MapPin, Plus, SealCheck } from '@phosphor-icons/react'
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar'
+import { CopyButton } from '@/components/ui/copy-button'
 import { StatusDot } from '@/components/ui/status-dot'
 import { StatusPill } from '@/components/ui/status-pill'
 import { Tile } from '@/components/ui/tile'
@@ -102,9 +103,9 @@ export function SocialHubBannerCard({
 }: SocialHubBannerCardProps) {
   const [followingAll, setFollowingAll] = React.useState(false)
   const [followedMap, setFollowedMap] = React.useState<Record<string, boolean>>({})
-  const [copied, setCopied] = React.useState(false)
   const [activeCategory, setActiveCategory] = React.useState<'all' | SocialPlatformCategory>('all')
   const theme = TILE_THEMES[tone]
+  const shareUrl = profileUrl ?? `https://example.com/${handle.replace(/^@/, '')}`
 
   const availableCategories = React.useMemo(() => {
     const set = new Set<SocialPlatformCategory>()
@@ -132,14 +133,6 @@ export function SocialHubBannerCard({
     for (const p of platforms) nextMap[p.id] = next
     setFollowedMap(nextMap)
     onFollowChange?.(next)
-  }
-
-  const handleShare = () => {
-    const url = profileUrl ?? `https://example.com/${handle.replace(/^@/, '')}`
-    navigator.clipboard?.writeText(url).catch(() => {})
-    setCopied(true)
-    onShare?.(url)
-    window.setTimeout(() => setCopied(false), 1600)
   }
 
   return (
@@ -229,15 +222,15 @@ export function SocialHubBannerCard({
               <span>{followingAll ? '已关注' : '全部关注'}</span>
             </button>
 
-            <button
-              type="button"
-              onClick={handleShare}
-              className={`inline-flex h-10 cursor-pointer items-center gap-1.5 rounded-full px-4 text-[14px] font-semibold whitespace-nowrap glaze-focus ${PRESS_CLASS}`}
+            <CopyButton
+              value={shareUrl}
+              label="分享"
+              icon={<LinkSimple size={14} weight="bold" />}
+              onCopied={onShare}
+              size="md"
+              className="h-10 gap-1.5 px-4 text-[14px]"
               style={{ backgroundColor: surfaceBg, color: theme.ink }}
-            >
-              {copied ? <Check size={14} weight="bold" /> : <LinkSimple size={14} weight="bold" />}
-              <span>{copied ? '已复制' : '分享'}</span>
-            </button>
+            />
           </div>
         </div>
       </div>

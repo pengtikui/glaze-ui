@@ -12,7 +12,7 @@ npx shadcn@latest add @glaze/sidebar
 - **Import Path**: `@/components/ui/sidebar`
 - **Exports**: `useSidebar`, `SidebarProvider`, `Sidebar`, `SidebarInset`, `SidebarTrigger`, `SidebarRail`, `SidebarHeader`, `SidebarFooter`, `SidebarContent`, `SidebarSeparator`, `SidebarGroup`, `SidebarGroupLabel`, `SidebarGroupAction`, `SidebarGroupContent`, `SidebarMenu`, `SidebarMenuItem`, `SidebarMenuButton`, `SidebarMenuAction`, `SidebarMenuBadge`, `SidebarMenuSub`, `SidebarMenuSubItem`, `SidebarMenuSubButton`, `SidebarMenuCollapsible`, `SidebarMenuCollapsibleTrigger`, `SidebarMenuCollapsibleContent`, `SidebarMenuSkeleton`
 - **NPM Dependencies**: `@base-ui/react`, `@phosphor-icons/react`, `cn`
-- **Registry Dependencies**: `@glaze/button`, `@glaze/motion`, `@glaze/popover`, `@glaze/style`, `@glaze/tooltip`
+- **Registry Dependencies**: `@glaze/button`, `@glaze/motion`, `@glaze/popover`, `@glaze/skeleton`, `@glaze/style`, `@glaze/tooltip`
 
 ## API Reference
 
@@ -238,6 +238,7 @@ import { CaretDown, List, SidebarSimple } from '@phosphor-icons/react'
 import { cn } from 'cn'
 import { Button, type ButtonProps } from '@/components/ui/button'
 import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover'
+import { Skeleton } from '@/components/ui/skeleton'
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip'
 import { PRESS_CLASS } from '@/lib/motion'
 
@@ -1105,10 +1106,8 @@ export function SidebarMenuSkeleton({ showIcon = true, className, ...props }: Si
       className={cn('flex h-9.5 items-center gap-2.5 px-3', className)}
       {...props}
     >
-      {showIcon && (
-        <span className="h-4.5 w-4.5 shrink-0 animate-pulse rounded-full bg-glaze-n150" />
-      )}
-      <span className="h-3.5 w-3/4 animate-pulse rounded-full bg-glaze-n150" />
+      {showIcon && <Skeleton shape="circle" className="h-4.5 w-4.5 shrink-0" />}
+      <Skeleton className="h-3.5 w-3/4" />
     </div>
   )
 }

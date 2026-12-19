@@ -26,10 +26,10 @@ export const COMPONENT_CATEGORIES = [
 ]
 
 /**
- * All 58 UI components with Base UI mapping, API metadata (data attributes, CSS vars, parts).
+ * All 94 UI components with Base UI mapping, API metadata (data attributes, CSS vars, parts).
  */
 export const COMPONENTS_CATALOG = [
-  // 1. Primitives & Layout (9)
+  // 1. Primitives & Layout (14)
   {
     slug: 'grid',
     title: 'Grid',
@@ -155,8 +155,67 @@ export const COMPONENTS_CATALOG = [
     ],
     cssVars: ['--active-tab-left', '--active-tab-width'],
   },
+  {
+    slug: 'skeleton',
+    title: 'Skeleton',
+    cnTitle: '骨架屏',
+    category: 'primitives',
+    kind: 'primitive',
+    description: '内容加载时的占位块，自动适配卡片底色。',
+    parts: ['Skeleton', 'SkeletonText'],
+    dataAttributes: [
+      { attr: 'data-variant', desc: '动效方式（pulse | shimmer）' },
+      { attr: 'data-shape', desc: '形状圆角（pill | box | circle | tile）' },
+    ],
+    cssVars: [],
+  },
+  {
+    slug: 'empty-state',
+    title: 'EmptyState',
+    cnTitle: '空状态',
+    category: 'primitives',
+    kind: 'primitive',
+    description: '列表、表格或对话无内容时的占位提示与操作入口。',
+    parts: [
+      'EmptyState',
+      'EmptyStateIcon',
+      'EmptyStateTitle',
+      'EmptyStateDescription',
+      'EmptyStateActions',
+    ],
+    dataAttributes: [
+      { attr: 'data-size', desc: '尺寸（sm | md | lg）' },
+      { attr: 'data-surface', desc: '底面（transparent | soft）' },
+    ],
+    cssVars: ['--radius-inner'],
+  },
+  {
+    slug: 'kbd',
+    title: 'Kbd',
+    cnTitle: '快捷键',
+    category: 'primitives',
+    kind: 'primitive',
+    description: '展示键盘按键与组合快捷键的标签。',
+    parts: ['Kbd', 'KbdGroup'],
+    dataAttributes: [
+      { attr: 'data-variant', desc: '外观（soft | raised | ghost）' },
+      { attr: 'data-size', desc: '尺寸（sm | md）' },
+    ],
+    cssVars: ['--glaze-shadow-subtle'],
+  },
+  {
+    slug: 'rolling-number',
+    title: 'RollingNumber',
+    cnTitle: '滚动数字',
+    category: 'primitives',
+    kind: 'primitive',
+    description: '数值变化时平滑过渡的等宽数字显示。',
+    parts: ['RollingNumber'],
+    dataAttributes: [{ attr: 'data-trend', desc: '变化方向（up | down | flat）' }],
+    cssVars: [],
+  },
 
-  // 2. Forms & Inputs (15)
+  // 2. Forms & Inputs (20)
   {
     slug: 'button',
     title: 'Button',
@@ -489,8 +548,70 @@ export const COMPONENTS_CATALOG = [
       '--cal-today-dot',
     ],
   },
+  {
+    slug: 'copy-button',
+    title: 'CopyButton',
+    cnTitle: '复制按钮',
+    category: 'inputs',
+    kind: 'primitive',
+    description: '点击复制文本并显示已复制反馈。',
+    parts: ['CopyButton', 'useCopyToClipboard'],
+    dataAttributes: [{ attr: 'data-copied', desc: '刚刚完成复制时添加' }],
+    cssVars: ['--glaze-dur-fast'],
+  },
+  {
+    slug: 'file-upload',
+    title: 'FileUpload',
+    cnTitle: '文件上传',
+    category: 'inputs',
+    kind: 'primitive',
+    description: '支持拖拽、类型体积校验与进度列表的文件上传。',
+    parts: [
+      'FileUpload',
+      'FileUploadDropzone',
+      'FileUploadTrigger',
+      'FileUploadList',
+      'FileUploadItem',
+      'FileUploadItemPreview',
+      'FileUploadItemMetadata',
+      'FileUploadItemProgress',
+      'FileUploadItemDelete',
+      'FileUploadClear',
+      'formatFileSize',
+    ],
+    dataAttributes: [
+      { attr: 'data-dragging', desc: '文件拖到投放区上方时添加' },
+      { attr: 'data-status', desc: '上传项状态（idle | uploading | done | error）' },
+      { attr: 'data-disabled', desc: '上传被禁用' },
+    ],
+    cssVars: ['--radius-inner'],
+  },
+  {
+    slug: 'date-picker',
+    title: 'DatePicker',
+    cnTitle: '日期选择',
+    category: 'inputs',
+    kind: 'primitive',
+    description: '点击弹出日历的日期与区间选择器，支持快捷预设。',
+    parts: [
+      'DatePicker',
+      'DateRangePicker',
+      'DatePickerTrigger',
+      'DatePickerValue',
+      'DatePickerContent',
+      'DatePickerCalendar',
+      'DatePickerPresets',
+      'DatePickerPreset',
+      'DatePickerClear',
+    ],
+    dataAttributes: [
+      { attr: 'data-popup-open', desc: '日历浮层处于打开态' },
+      { attr: 'data-placeholder', desc: '当前尚未选择日期' },
+    ],
+    cssVars: ['--transform-origin'],
+  },
 
-  // 3. Selection & Menus (7)
+  // 3. Selection & Menus (8)
   {
     slug: 'select',
     title: 'Select',
@@ -960,8 +1081,30 @@ export const COMPONENTS_CATALOG = [
     dataAttributes: [{ attr: 'data-size', desc: '当前尺寸（xs | sm | md | lg）' }],
     cssVars: [],
   },
+  {
+    slug: 'alert',
+    title: 'Alert',
+    cnTitle: '提示横幅',
+    category: 'overlays',
+    kind: 'primitive',
+    description: '行内状态提示条，支持 5 种语义状态与操作按钮。',
+    parts: [
+      'Alert',
+      'AlertIcon',
+      'AlertContent',
+      'AlertTitle',
+      'AlertDescription',
+      'AlertAction',
+      'AlertClose',
+    ],
+    dataAttributes: [
+      { attr: 'data-status', desc: '语义状态（normal | warning | error | info | disabled）' },
+      { attr: 'data-variant', desc: '表面浓度（soft | tinted）' },
+    ],
+    cssVars: ['--radius-inner'],
+  },
 
-  // 5. Navigation & Structure (7)
+  // 5. Navigation & Structure (13)
   {
     slug: 'tabs',
     title: 'Tabs',
@@ -1117,7 +1260,6 @@ export const COMPONENTS_CATALOG = [
       'DataTableColumnToggle',
       'DataTableSelectionBar',
       'DataTableColumnHeader',
-      'DataTableEmpty',
       'DataTablePagination',
       'useDataTable',
       'createGlazeColumnHelper',
@@ -1205,6 +1347,50 @@ export const COMPONENTS_CATALOG = [
       '--glaze-resize-active',
       '--glaze-resize-ink',
     ],
+  },
+  {
+    slug: 'breadcrumb',
+    title: 'Breadcrumb',
+    cnTitle: '面包屑',
+    category: 'navigation',
+    kind: 'primitive',
+    description: '展示当前页面层级路径的导航条。',
+    parts: [
+      'Breadcrumb',
+      'BreadcrumbList',
+      'BreadcrumbItem',
+      'BreadcrumbLink',
+      'BreadcrumbPage',
+      'BreadcrumbSeparator',
+      'BreadcrumbEllipsis',
+    ],
+    dataAttributes: [],
+    cssVars: [],
+  },
+  {
+    slug: 'pagination',
+    title: 'Pagination',
+    cnTitle: '分页',
+    category: 'navigation',
+    kind: 'primitive',
+    description: '独立的胶囊页码导航，支持首页、末页与省略折叠。',
+    parts: [
+      'Pagination',
+      'PaginationContent',
+      'PaginationItem',
+      'PaginationLink',
+      'PaginationPrevious',
+      'PaginationNext',
+      'PaginationFirst',
+      'PaginationLast',
+      'PaginationEllipsis',
+      'getPaginationRange',
+    ],
+    dataAttributes: [
+      { attr: 'data-size', desc: '页码尺寸（sm | md）' },
+      { attr: 'data-active', desc: '当前激活页码' },
+    ],
+    cssVars: [],
   },
 
   // 6. Data Visualization & Charts (10)
@@ -1340,7 +1526,6 @@ export const COMPONENTS_CATALOG = [
     parts: [
       'Conversation',
       'ConversationContent',
-      'ConversationEmptyState',
       'ConversationScrollButton',
       'Message',
       'MessageAvatar',
@@ -1563,7 +1748,6 @@ export const COMPONENTS_CATALOG = [
       'AiArtifactDescription',
       'AiArtifactActions',
       'AiArtifactViewToggle',
-      'AiArtifactCopyButton',
       'AiArtifactContent',
       'AiFileTree',
       'AiCheckpoint',

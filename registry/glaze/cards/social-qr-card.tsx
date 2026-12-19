@@ -1,7 +1,6 @@
 import * as React from 'react'
-import { Check, Copy } from '@phosphor-icons/react'
+import { CopyButton } from '@/components/ui/copy-button'
 import { Tile } from '@/components/ui/tile'
-import { PRESS_CLASS } from '@/lib/motion'
 import { getSocialPlatform, SocialPlatformBadge, type SocialPlatformId } from '@/lib/social'
 import { alpha, TILE_THEMES, type TileTone, glass } from '@/lib/tokens'
 
@@ -62,7 +61,6 @@ export function SocialQrCard({
   onCopy,
   tone = 'mint',
 }: SocialQrCardProps) {
-  const [copied, setCopied] = React.useState(false)
   const theme = TILE_THEMES[tone]
   const preset = getSocialPlatform(platform)
   const matrix = React.useMemo(() => buildMatrix(`${platform}:${handle}`), [platform, handle])
@@ -76,13 +74,6 @@ export function SocialQrCard({
       ? 'var(--glaze-n50)'
       : glass(0.72)
 
-  const handleCopy = () => {
-    navigator.clipboard?.writeText(handle).catch(() => {})
-    setCopied(true)
-    onCopy?.(handle)
-    window.setTimeout(() => setCopied(false), 1600)
-  }
-
   return (
     <Tile size="s" tone={tone} className="justify-between gap-3">
       <div className="flex items-center justify-between gap-2">
@@ -93,16 +84,13 @@ export function SocialQrCard({
           </span>
         </div>
 
-        <button
-          type="button"
-          onClick={handleCopy}
+        <CopyButton
+          value={handle}
+          onCopied={onCopy}
           aria-label="复制账号"
-          className={`inline-flex h-7 shrink-0 cursor-pointer items-center gap-1 rounded-full px-2.5 text-[12px] font-semibold whitespace-nowrap glaze-focus ${PRESS_CLASS}`}
+          className="h-7 gap-1 px-2.5 text-[12px]"
           style={{ backgroundColor: btnBg, color: theme.ink }}
-        >
-          {copied ? <Check size={14} weight="bold" /> : <Copy size={14} weight="bold" />}
-          <span>{copied ? '已复制' : '复制'}</span>
-        </button>
+        />
       </div>
 
       <div className="flex items-center gap-3.5">

@@ -66,7 +66,7 @@ export function Providers({ children }: { children: React.ReactNode }) {
 ## 3. Install Components, Cards, Blocks, or Full Pages
 
 ```bash
-# Install UI primitives & charts (84 available)
+# Install UI primitives & charts (94 available)
 npx shadcn@latest add @glaze/button @glaze/dialog @glaze/calendar @glaze/data-table
 
 # Install Bento business cards (156 available)
@@ -93,7 +93,7 @@ npx shadcn@latest add @glaze/page-mail-desk
   - `rounded-full`: ALL single-line controls (`Button`, `Input`, `Select`, `Combobox`, `Autocomplete`, `NumberField`, `Switch`, `Toggle`, `Tabs`, `SegmentedControl`, `Menubar`, `Toolbar`) at standard `44px` height (`h-11`), soft background `bg-glaze-n25`, borderless by default.
 
 ## Four-Layer Architecture
-1. **UI Components** (`@/components/ui/*`): 84 atomic Base UI, primitive, chart, AI, and topology components.
+1. **UI Components** (`@/components/ui/*`): 94 atomic Base UI, primitive, chart, AI, and topology components.
 2. **Cards** (`@/components/cards/*`, URL `/cards`): 156 specialized Bento tile components across S/W/T/L/F sizes.
 3. **Blocks** (`@/components/blocks/*`, URL `/blocks`): 17 reusable multi-component business modules (Auth, KPI Overview, CRUD Data Management, Pricing, Calendar Booking, AI Workbench, etc.).
 4. **Pages** (`@/components/pages/*`, URL `/pages`): 19 full end-to-end application pages previewable standalone at `/view/pages/<slug>`.
@@ -380,7 +380,7 @@ Cards are specialized Bento components on the same dimension as UI components. I
 
 ---
 
-# UI Components API Reference (84 Components)
+# UI Components API Reference (94 Components)
 
 ## Grid (栅格) — `@glaze/grid`
 
@@ -524,6 +524,72 @@ Cards are specialized Bento components on the same dimension as UI components. I
 - `className: string` — 加在胶囊轨道上，可改宽度、底色、圆角
 
 **Data Attributes:** `data-active` (当前选中的分段项), `data-disabled` (禁用状态的分段项)
+
+## Skeleton (骨架屏) — `@glaze/skeleton`
+
+内容加载时的占位块，自动适配卡片底色。
+- Install: `npx shadcn@latest add @glaze/skeleton`
+- Import: `import { Skeleton, SkeletonText } from '@/components/ui/skeleton'`
+- Registry Deps: @glaze/style, @glaze/tile, @glaze/tokens
+
+**Skeleton Props:**
+- `variant: SkeletonVariant` = 'pulse' — 动效方式：pulse 呼吸闪烁，shimmer 扫光
+- `shape: SkeletonShape` = 'pill' — 形状圆角：pill 胶囊、box 内圆角、circle 正圆、tile 卡片圆角
+
+**SkeletonText Props:**
+- `lines: number` = 3 — 占位行数
+- `variant: SkeletonVariant` = 'pulse' — 动效方式
+
+**Data Attributes:** `data-variant` (动效方式（pulse | shimmer）), `data-shape` (形状圆角（pill | box | circle | tile）)
+
+## EmptyState (空状态) — `@glaze/empty-state`
+
+列表、表格或对话无内容时的占位提示与操作入口。
+- Install: `npx shadcn@latest add @glaze/empty-state`
+- Import: `import { EmptyState, EmptyStateIcon, EmptyStateTitle, EmptyStateDescription, EmptyStateActions } from '@/components/ui/empty-state'`
+- Registry Deps: @glaze/feature-icon, @glaze/style, @glaze/tile, @glaze/tokens
+
+**EmptyState Props:**
+- `size: EmptyStateSize` = 'md' — 尺寸：sm 适合表格或紧凑卡片，md 为默认，lg 适合整页
+- `surface: EmptyStateSurface` = 'transparent' — 底面：transparent 融入容器，soft 带柔灰背景
+
+**EmptyStateIcon Props:**
+- `icon: FeatureIconProps['icon']` — Kubai 双色图标组件，或 Phosphor 图标元素；不传且无 children 时使用默认图标
+- `hue: Hue` = 'periwinkle' — 图标颜色
+- `surface: FeatureIconProps['surface']` = 'tinted' — 底托样式
+
+**Data Attributes:** `data-size` (尺寸（sm | md | lg）), `data-surface` (底面（transparent | soft）)
+
+## Kbd (快捷键) — `@glaze/kbd`
+
+展示键盘按键与组合快捷键的标签。
+- Install: `npx shadcn@latest add @glaze/kbd`
+- Import: `import { Kbd, KbdGroup } from '@/components/ui/kbd'`
+- Registry Deps: @glaze/style, @glaze/tile, @glaze/tokens
+
+**Kbd Props:**
+- `variant: KbdVariant` = 'soft' — 外观：soft 柔底，raised 轻浮起按键，ghost 无底色
+- `size: KbdSize` = 'sm' — 尺寸
+
+**Data Attributes:** `data-variant` (外观（soft | raised | ghost）), `data-size` (尺寸（sm | md）)
+
+## RollingNumber (滚动数字) — `@glaze/rolling-number`
+
+数值变化时平滑过渡的等宽数字显示。
+- Install: `npx shadcn@latest add @glaze/rolling-number`
+- Import: `import { RollingNumber } from '@/components/ui/rolling-number'`
+- Registry Deps: @glaze/tokens
+
+**RollingNumber Props:**
+- `value: number` (required) — 要展示的数值，变化时平滑滚动过渡
+- `format: Intl.NumberFormatOptions` — Intl.NumberFormat 格式化选项
+- `locale: string` = 'zh-CN' — 地区格式，默认 zh-CN
+- `prefix: React.ReactNode` — 数值前缀，如 ¥、+
+- `suffix: React.ReactNode` — 数值后缀，如 %、ms
+- `colorByTrend: boolean` = false — 按涨跌方向着色（遵循红涨绿跌 TREND_HUES）
+- `animateOnMount: boolean` = false — 首次挂载时从 0 滚动到目标值
+
+**Data Attributes:** `data-trend` (变化方向（up | down | flat）)
 
 ## Button (按钮) — `@glaze/button`
 
@@ -732,7 +798,7 @@ Cards are specialized Bento components on the same dimension as UI components. I
 基于 TanStack Form 的表单，带校验和错误提示。
 - Install: `npx shadcn@latest add @glaze/form`
 - Import: `import { createFormHook, createFormHookContexts, formOptions, revalidateLogic, useField, useForm, useStore, formatFormError, getFieldErrors, isFieldInvalid, useFormContext, useFormField, Form, FormItem, FormLabel, FormControl, FormDescription, FormMessage, FormErrors, FormSubscribe, FormSubmit, FormReset } from '@/components/ui/form'`
-- Registry Deps: @glaze/button, @glaze/style
+- Registry Deps: @glaze/alert, @glaze/button, @glaze/style
 
 **Form Props:**
 - `form: AnyFormApi` — TanStack Form instance created with `useForm()`
@@ -793,6 +859,108 @@ Cards are specialized Bento components on the same dimension as UI components. I
 - `showTodayDot: boolean` = true — 是否在“今日”数字下方显示圆点提示（仅未选中今日时显示）
 
 **Data Attributes:** `data-accent` (当前强调色主题（ink | sky | mint | peach | lilac | rose | lemon | aqua | periwinkle | coral）), `data-surface` (外层表面形态（card | soft | embedded）), `data-size` (日期格子尺寸密度（sm | md | lg）), `data-selected-single` (单选/多选模式下处于选中态的日期按钮), `data-range-start` (范围选择起始日期按钮), `data-range-middle` (范围选择中间连续区间日期按钮), `data-range-end` (范围选择结束日期按钮), `data-today` (今日高亮标记), `data-outside` (属于上月或下月的补齐日期), `data-disabled` (不可选择的禁用日期)
+
+## CopyButton (复制按钮) — `@glaze/copy-button`
+
+点击复制文本并显示已复制反馈。
+- Install: `npx shadcn@latest add @glaze/copy-button`
+- Import: `import { useCopyToClipboard, CopyButton } from '@/components/ui/copy-button'`
+- Registry Deps: @glaze/button
+
+**CopyButton Props:**
+- `value: string` (required) — 要复制到剪贴板的文本
+- `label: React.ReactNode` = '复制' — 默认按钮文案（size="icon" 时自动隐藏文字）
+- `copiedLabel: React.ReactNode` = '已复制' — 复制成功后的文案
+- `timeout: number` = 1600 — 复制状态的保持时长（毫秒）
+- `icon: React.ReactNode` — 自定义复制前图标
+- `onCopied: (value: string) => void` — 复制成功后回调
+
+**Data Attributes:** `data-copied` (刚刚完成复制时添加)
+
+## FileUpload (文件上传) — `@glaze/file-upload`
+
+支持拖拽、类型体积校验与进度列表的文件上传。
+- Install: `npx shadcn@latest add @glaze/file-upload`
+- Import: `import { formatFileSize, FileUpload, FileUploadDropzone, FileUploadTrigger, FileUploadList, FileUploadItem, FileUploadItemPreview, FileUploadItemMetadata, FileUploadItemProgress, FileUploadItemDelete, FileUploadClear } from '@/components/ui/file-upload'`
+- Registry Deps: @glaze/button, @glaze/item-icon, @glaze/motion, @glaze/progress, @glaze/style, @glaze/tokens
+
+**FileUpload Props:**
+- `value: File[]` — 已选文件列表（受控）
+- `defaultValue: File[]` = [] — 默认已选文件列表（非受控）
+- `onValueChange: (files: File[]) => void` — 文件列表变更回调
+- `onFilesAccept: (files: File[]) => void` — 新文件通过校验时触发
+- `onFilesReject: (rejections: FileRejection[]) => void` — 文件未通过校验时触发
+- `accept: string` — 允许的文件类型，同 input[accept]
+- `multiple: boolean` = true — 允许选择多个文件
+- `maxFiles: number` — 最大文件数量
+- `maxSize: number` — 单文件最大字节数
+- `disabled: boolean` = false — 禁用上传
+
+**FileUploadItem Props:**
+- `value: File` (required) — 对应的 File 对象
+- `status: FileUploadItemStatus` = 'idle' — 上传状态
+- `progress: number` — 上传进度（0–100）
+- `error: string` — 错误提示文案
+
+**Data Attributes:** `data-dragging` (文件拖到投放区上方时添加), `data-status` (上传项状态（idle | uploading | done | error）), `data-disabled` (上传被禁用)
+
+## DatePicker (日期选择) — `@glaze/date-picker`
+
+点击弹出日历的日期与区间选择器，支持快捷预设。
+- Install: `npx shadcn@latest add @glaze/date-picker`
+- Import: `import { DatePicker, DateRangePicker, DatePickerTrigger, DatePickerValue, DatePickerContent, DatePickerCalendar, DatePickerPresets, DatePickerPreset, DatePickerClear } from '@/components/ui/date-picker'`
+- Registry Deps: @glaze/calendar, @glaze/motion, @glaze/popover, @glaze/style
+
+**DatePicker Props:**
+- `value: Date` — 选中日期（受控）
+- `defaultValue: Date` — 默认选中日期（非受控）
+- `onValueChange: (date: Date | undefined) => void` — 选中日期变化回调
+- `open: boolean` — 浮层打开状态（受控）
+- `defaultOpen: boolean` = false
+- `onOpenChange: (open: boolean) => void`
+- `closeOnSelect: boolean` = true — 选中日期后自动收起浮层
+- `formatStr: string` = 'yyyy/MM/dd' — 展示格式，默认 yyyy/MM/dd
+- `locale: Locale` = zhCN — date-fns 语言包
+- `accent: CalendarAccent` = 'periwinkle' — 日历高亮色
+- `disabled: boolean` = false — 禁用选择
+- `children: React.ReactNode`
+
+**DateRangePicker Props:**
+- `value: DateRange` — 选中日期区间（受控）
+- `defaultValue: DateRange` — 默认选中区间（非受控）
+- `onValueChange: (range: DateRange | undefined) => void` — 选中区间变化回调
+- `open: boolean` — 浮层打开状态（受控）
+- `defaultOpen: boolean` = false
+- `onOpenChange: (open: boolean) => void`
+- `formatStr: string` = 'yyyy/MM/dd' — 展示格式，默认 yyyy/MM/dd
+- `locale: Locale` = zhCN — date-fns 语言包
+- `accent: CalendarAccent` = 'periwinkle' — 日历高亮色
+- `disabled: boolean` = false — 禁用选择
+- `children: React.ReactNode`
+
+**DatePickerTrigger Props:**
+- `surface: DatePickerSurface` = 'soft' — 底色：soft 放在白卡上，white 放在页面背景上
+- `size: DatePickerSize` = 'md' — 高度：sm 36px，md 44px
+- `className: string`
+
+**DatePickerValue Props:**
+- `placeholder: string` — 未选择时的占位文案
+- `formatStr: string` — 覆盖父级格式化串
+
+**DatePickerCalendar Props:**
+- `numberOfMonths: number` — 同时显示的月份数
+- `defaultMonth: Date` — 默认展示的月份
+- `disabled: Matcher | Matcher[]` — 禁用日期规则
+- `showOutsideDays: boolean` — 是否显示上/下月补齐日期
+- `locale: Locale` — 覆盖语言包
+- `size: CalendarSize` = 'sm' — 单元格密度
+- `className: string`
+
+**DatePickerPreset Props:**
+- `value: Date | DateRange` (required) — 点击后设置的日期或区间
+- `closeOnSelect: boolean` = true — 选中后关闭浮层
+
+**Data Attributes:** `data-popup-open` (日历浮层处于打开态), `data-placeholder` (当前尚未选择日期)
 
 ## Select (下拉选择) — `@glaze/select`
 
@@ -857,7 +1025,7 @@ Cards are specialized Bento components on the same dimension as UI components. I
 ⌘K 搜索与命令面板。
 - Install: `npx shadcn@latest add @glaze/command`
 - Import: `import { Command, CommandDialog, CommandInput, CommandList, CommandEmpty, CommandLoading, CommandGroup, CommandSeparator, CommandItem, CommandShortcut, CommandFooter } from '@/components/ui/command'`
-- Registry Deps: @glaze/motion, @glaze/style
+- Registry Deps: @glaze/kbd, @glaze/motion, @glaze/style
 
 **Command Props:**
 - `surface: 'white' | 'soft'` = 'white' — 底色：white 放在页面背景上，soft 放在白卡里
@@ -877,7 +1045,7 @@ Cards are specialized Bento components on the same dimension as UI components. I
 - Install: `npx shadcn@latest add @glaze/menu`
 - Import: `import { Menu, MenuTrigger, MenuPortal, MenuContent, MenuItem, MenuLinkItem, MenuCheckboxItem, MenuRadioGroup, MenuRadioItem, MenuGroup, MenuLabel, MenuSeparator, MenuShortcut, MenuSub, MenuSubTrigger, MenuSubContent } from '@/components/ui/menu'`
 - Base UI: `@base-ui/react/menu` (https://base-ui.com/react/components/menu)
-- Registry Deps: @glaze/motion, @glaze/style
+- Registry Deps: @glaze/kbd, @glaze/motion, @glaze/style
 
 **MenuItem Props:**
 - `variant: 'default' | 'danger'` = 'default' — `danger` 用于删除等危险操作
@@ -1067,6 +1235,20 @@ Cards are specialized Bento components on the same dimension as UI components. I
 
 **Data Attributes:** `data-size` (当前尺寸（xs | sm | md | lg）)
 
+## Alert (提示横幅) — `@glaze/alert`
+
+行内状态提示条，支持 5 种语义状态与操作按钮。
+- Install: `npx shadcn@latest add @glaze/alert`
+- Import: `import { Alert, AlertIcon, AlertContent, AlertTitle, AlertDescription, AlertAction, AlertClose } from '@/components/ui/alert'`
+- Registry Deps: @glaze/motion, @glaze/style, @glaze/tokens
+
+**Alert Props:**
+- `status: Status` = 'info' — 语义状态，决定默认颜色和图标
+- `hue: Hue` — 覆盖默认颜色
+- `variant: AlertVariant` = 'soft' — 表面浓度：soft 浅柔彩底，tinted 稍深柔彩底
+
+**Data Attributes:** `data-status` (语义状态（normal | warning | error | info | disabled）), `data-variant` (表面浓度（soft | tinted）)
+
 ## Tabs (标签页) — `@glaze/tabs`
 
 在几块内容之间切换的标签页。
@@ -1151,8 +1333,8 @@ Cards are specialized Bento components on the same dimension as UI components. I
 
 带排序、搜索、筛选、多选和分页的表格，基于 TanStack Table。
 - Install: `npx shadcn@latest add @glaze/data-table`
-- Import: `import { createGlazeColumnHelper, useDataTable, createDataTableSelectColumn, createDataTableExpandColumn, DataTable, DataTableColumnHeader, DataTableEmpty, DataTableHeader, DataTableTitle, DataTableDescription, DataTableActions, DataTableToolbar, DataTableSearch, DataTableFacetFilter, DataTableResetFilters, DataTableDensityToggle, DataTableColumnToggle, DataTableSelectionBar, DataTablePagination } from '@/components/ui/data-table'`
-- Registry Deps: @glaze/button, @glaze/checkbox, @glaze/input, @glaze/motion, @glaze/popover, @glaze/segmented-control, @glaze/select, @glaze/style, @glaze/table
+- Import: `import { createGlazeColumnHelper, useDataTable, createDataTableSelectColumn, createDataTableExpandColumn, DataTable, DataTableColumnHeader, DataTableHeader, DataTableTitle, DataTableDescription, DataTableActions, DataTableToolbar, DataTableSearch, DataTableFacetFilter, DataTableResetFilters, DataTableDensityToggle, DataTableColumnToggle, DataTableSelectionBar, DataTablePagination } from '@/components/ui/data-table'`
+- Registry Deps: @glaze/button, @glaze/checkbox, @glaze/empty-state, @glaze/input, @glaze/pagination, @glaze/popover, @glaze/segmented-control, @glaze/select, @glaze/skeleton, @glaze/style, @glaze/table
 
 **DataTable Props:**
 - `table: DataTableInstance<TData>` (required) — useDataTable 返回的表格实例
@@ -1162,14 +1344,10 @@ Cards are specialized Bento components on the same dimension as UI components. I
 - `loading: boolean` = false — 显示骨架行
 - `onRowClick: (row: TData) => void` — 点击行（点到行内按钮、链接、复选框时不触发）
 - `renderSubComponent: (row: DataTableRow<TData>) => React.ReactNode` — 行展开后的详情内容，配合 createDataTableExpandColumn 使用
-- `empty: React.ReactNode` — 没有数据时显示的内容，默认是 DataTableEmpty
+- `empty: React.ReactNode` — 没有数据时显示的内容，默认使用 EmptyState
 
 **DataTableColumnHeader Props:**
 - `column: Column<GlazeTableFeatures, TData, any>` (required)
-
-**DataTableEmpty Props:**
-- `title: React.ReactNode` = '没有匹配的数据'
-- `description: React.ReactNode` = '换个关键字或筛选条件试试'
 
 **DataTableSearch Props:**
 - `table: DataTableInstance<TData>` (required)
@@ -1205,7 +1383,7 @@ Cards are specialized Bento components on the same dimension as UI components. I
 应用侧边栏，可收起成图标栏，手机上变成抽屉。
 - Install: `npx shadcn@latest add @glaze/sidebar`
 - Import: `import { useSidebar, SidebarProvider, Sidebar, SidebarInset, SidebarTrigger, SidebarRail, SidebarHeader, SidebarFooter, SidebarContent, SidebarSeparator, SidebarGroup, SidebarGroupLabel, SidebarGroupAction, SidebarGroupContent, SidebarMenu, SidebarMenuItem, SidebarMenuButton, SidebarMenuAction, SidebarMenuBadge, SidebarMenuSub, SidebarMenuSubItem, SidebarMenuSubButton, SidebarMenuCollapsible, SidebarMenuCollapsibleTrigger, SidebarMenuCollapsibleContent, SidebarMenuSkeleton } from '@/components/ui/sidebar'`
-- Registry Deps: @glaze/button, @glaze/motion, @glaze/popover, @glaze/style, @glaze/tooltip
+- Registry Deps: @glaze/button, @glaze/motion, @glaze/popover, @glaze/skeleton, @glaze/style, @glaze/tooltip
 
 **SidebarProvider Props:**
 - `defaultOpen: boolean` = true — 非受控时的初始展开状态
@@ -1271,6 +1449,44 @@ Cards are specialized Bento components on the same dimension as UI components. I
 - `className: string` — 自定义预览线类名
 
 **Data Attributes:** `data-orientation` (面板分组排列方向（horizontal | vertical）), `data-variant` (分隔把手外观变体（line | pill | gap）), `data-separator` (分隔把手交互状态（inactive | hover | focus | active | disabled）), `data-separator-overlay` (延迟预览线激活状态（active | inactive）)
+
+## Breadcrumb (面包屑) — `@glaze/breadcrumb`
+
+展示当前页面层级路径的导航条。
+- Install: `npx shadcn@latest add @glaze/breadcrumb`
+- Import: `import { Breadcrumb, BreadcrumbList, BreadcrumbItem, BreadcrumbLink, BreadcrumbPage, BreadcrumbSeparator, BreadcrumbEllipsis } from '@/components/ui/breadcrumb'`
+- Registry Deps: @glaze/style
+
+**Breadcrumb Props:**
+- `aria-label: string` — 屏幕阅读器标签
+
+## Pagination (分页) — `@glaze/pagination`
+
+独立的胶囊页码导航，支持首页、末页与省略折叠。
+- Install: `npx shadcn@latest add @glaze/pagination`
+- Import: `import { Pagination, PaginationContent, PaginationItem, PaginationLink, PaginationPrevious, PaginationNext, PaginationFirst, PaginationLast, PaginationEllipsis, getPaginationRange } from '@/components/ui/pagination'`
+- Registry Deps: @glaze/motion, @glaze/style
+
+**Pagination Props:**
+- `size: PaginationSize` = 'sm' — 页码按钮尺寸
+
+**PaginationLink Props:**
+- `isActive: boolean` = false — 是否为当前页
+- `size: PaginationSize` — 覆盖父级 Pagination 的尺寸
+
+**PaginationPrevious Props:**
+- `size: PaginationSize`
+
+**PaginationNext Props:**
+- `size: PaginationSize`
+
+**PaginationFirst Props:**
+- `size: PaginationSize`
+
+**PaginationLast Props:**
+- `size: PaginationSize`
+
+**Data Attributes:** `data-size` (页码尺寸（sm | md）), `data-active` (当前激活页码)
 
 ## Chart (图表基础) — `@glaze/chart`
 
@@ -1587,17 +1803,11 @@ Cards are specialized Bento components on the same dimension as UI components. I
 
 AI 对话的消息列表和气泡。
 - Install: `npx shadcn@latest add @glaze/conversation`
-- Import: `import { useConversation, Conversation, ConversationContent, ConversationEmptyState, ConversationScrollButton, Message, MessageAvatar, MessageContent, MessageActions, MessageAction, MessageQuickToolbar, MessageBranch } from '@/components/ui/conversation'`
-- Registry Deps: @glaze/feature-icon, @glaze/motion, @glaze/style, @glaze/tokens
+- Import: `import { useConversation, Conversation, ConversationContent, ConversationScrollButton, Message, MessageAvatar, MessageContent, MessageActions, MessageAction, MessageQuickToolbar, MessageBranch } from '@/components/ui/conversation'`
+- Registry Deps: @glaze/copy-button, @glaze/motion, @glaze/style, @glaze/tokens
 
 **Conversation Props:**
 - `autoScroll: boolean` = true — 用户停在底部附近时，内容更新后自动滚到底
-
-**ConversationEmptyState Props:**
-- `icon: FeatureIconProps['icon']`
-- `title: React.ReactNode` = '开始新对话'
-- `description: React.ReactNode`
-- `hue: Hue` = 'periwinkle'
 
 **ConversationScrollButton Props:**
 - `forceVisible: boolean` = false — 不论滚动位置都显示
@@ -1797,7 +2007,7 @@ AI 回答的参考来源列表和行内角标。
 AI 输出的代码块（支持 Diff）和终端。
 - Install: `npx shadcn@latest add @glaze/ai-code-block`
 - Import: `import { AiCodeBlock, AiCodeBlockHeader, AiCodeBlockTitle, AiCodeBlockActions, AiCodeBlockWrapButton, AiCodeBlockCopyButton, AiCodeBlockContent, AiTerminal } from '@/components/ui/ai-code-block'`
-- Registry Deps: @glaze/motion, @glaze/status-pill, @glaze/style
+- Registry Deps: @glaze/copy-button, @glaze/motion, @glaze/status-pill, @glaze/style
 
 **AiCodeBlock Props:**
 - `code: string` (required)
@@ -1870,7 +2080,7 @@ Token 用量指示和模型选择器。
 
 AI 生成内容的预览面板、文件树和检查点。
 - Install: `npx shadcn@latest add @glaze/ai-artifact`
-- Import: `import { AiArtifact, AiArtifactHeader, AiArtifactHeading, AiArtifactTitle, AiArtifactDescription, AiArtifactActions, AiArtifactViewToggle, AiArtifactCopyButton, AiArtifactContent, AiFileTree, AiCheckpoint } from '@/components/ui/ai-artifact'`
+- Import: `import { AiArtifact, AiArtifactHeader, AiArtifactHeading, AiArtifactTitle, AiArtifactDescription, AiArtifactActions, AiArtifactViewToggle, AiArtifactContent, AiFileTree, AiCheckpoint } from '@/components/ui/ai-artifact'`
 - Registry Deps: @glaze/motion, @glaze/segmented-control, @glaze/style, @glaze/tokens
 
 **AiArtifact Props:**
@@ -1887,9 +2097,6 @@ AI 生成内容的预览面板、文件树和检查点。
 
 **AiArtifactViewToggle Props:**
 - `className: string`
-
-**AiArtifactCopyButton Props:**
-- `text: string` (required) — 复制到剪贴板的内容
 
 **AiArtifactContent Props:**
 - `view: AiArtifactView` — 只在对应视图下显示；不传时总是显示

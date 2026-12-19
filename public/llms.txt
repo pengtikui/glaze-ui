@@ -1,6 +1,6 @@
 # Glaze（釉） Design System
 
-> 基于 Base UI 1.9、Tailwind CSS v4 与 Recharts v3 的 React 组件库，用 shadcn CLI 安装. 84 single-file UI components, 156 specialized Bento cards, 17 reusable business blocks, and 19 full application pages published as a shadcn Registry.
+> 基于 Base UI 1.9、Tailwind CSS v4 与 Recharts v3 的 React 组件库，用 shadcn CLI 安装. 94 single-file UI components, 156 specialized Bento cards, 17 reusable business blocks, and 19 full application pages published as a shadcn Registry.
 
 ## Quick CLI Reference
 
@@ -31,6 +31,10 @@
 - [FeatureIcon (大图标)](/llms/components/feature-icon.md): 卡片主图标和功能入口用的 Kubai 双色图标。
 - [Textarea (多行输入框)](/llms/components/textarea.md): 多行文本输入框。
 - [SegmentedControl (分段选择)](/llms/components/segmented-control.md): 在几个选项里选一个的胶囊形切换器。
+- [Skeleton (骨架屏)](/llms/components/skeleton.md): 内容加载时的占位块，自动适配卡片底色。
+- [EmptyState (空状态)](/llms/components/empty-state.md): 列表、表格或对话无内容时的占位提示与操作入口。
+- [Kbd (快捷键)](/llms/components/kbd.md): 展示键盘按键与组合快捷键的标签。
+- [RollingNumber (滚动数字)](/llms/components/rolling-number.md): 数值变化时平滑过渡的等宽数字显示。
 
 ## Components — Forms & Inputs (表单与输入)
 
@@ -51,6 +55,9 @@
 - [FieldSet (表单分组)](/llms/components/fieldset.md): 带标题的一组表单字段。
 - [Form (表单)](/llms/components/form.md): 基于 TanStack Form 的表单，带校验和错误提示。
 - [Calendar (日历)](/llms/components/calendar.md): 日期选择日历，支持单选、多选和区间。
+- [CopyButton (复制按钮)](/llms/components/copy-button.md): 点击复制文本并显示已复制反馈。
+- [FileUpload (文件上传)](/llms/components/file-upload.md): 支持拖拽、类型体积校验与进度列表的文件上传。
+- [DatePicker (日期选择)](/llms/components/date-picker.md): 点击弹出日历的日期与区间选择器，支持快捷预设。
 
 ## Components — Selection & Menus (选择与菜单)
 
@@ -75,6 +82,7 @@
 - [Progress (进度条)](/llms/components/progress.md): 线形、环形和多段进度条。
 - [Meter (计量条)](/llms/components/meter.md): 显示用量或配额，超过阈值自动变色。
 - [Avatar (头像)](/llms/components/avatar.md): 头像和头像组，图片加载失败时显示文字。
+- [Alert (提示横幅)](/llms/components/alert.md): 行内状态提示条，支持 5 种语义状态与操作按钮。
 
 ## Components — Navigation & Structure (导航与结构)
 
@@ -89,6 +97,8 @@
 - [DataTable (数据表格)](/llms/components/data-table.md): 带排序、搜索、筛选、多选和分页的表格，基于 TanStack Table。
 - [Sidebar (侧边栏)](/llms/components/sidebar.md): 应用侧边栏，可收起成图标栏，手机上变成抽屉。
 - [Resizable (可调分栏)](/llms/components/resizable.md): 可以拖动调整大小的分栏布局。
+- [Breadcrumb (面包屑)](/llms/components/breadcrumb.md): 展示当前页面层级路径的导航条。
+- [Pagination (分页)](/llms/components/pagination.md): 独立的胶囊页码导航，支持首页、末页与省略折叠。
 
 ## Components — Charts & DataViz (图表)
 

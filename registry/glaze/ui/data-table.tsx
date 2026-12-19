@@ -31,10 +31,7 @@ import {
   type TableOptions,
 } from '@tanstack/react-table'
 import {
-  CaretDoubleLeft,
-  CaretDoubleRight,
   CaretDown,
-  CaretLeft,
   CaretRight,
   CaretUp,
   CaretUpDown,
@@ -47,7 +44,26 @@ import {
 import { cn } from 'cn'
 import { Button, type ButtonProps } from '@/components/ui/button'
 import { Checkbox } from '@/components/ui/checkbox'
+import {
+  EmptyState,
+  EmptyStateActions,
+  EmptyStateDescription,
+  EmptyStateIcon,
+  EmptyStateTitle,
+} from '@/components/ui/empty-state'
 import { Input } from '@/components/ui/input'
+import {
+  getPaginationRange,
+  Pagination,
+  PaginationContent,
+  PaginationEllipsis,
+  PaginationFirst,
+  PaginationItem,
+  PaginationLast,
+  PaginationLink,
+  PaginationNext,
+  PaginationPrevious,
+} from '@/components/ui/pagination'
 import {
   Popover,
   PopoverContent,
@@ -61,6 +77,7 @@ import {
   type SegmentedOption,
 } from '@/components/ui/segmented-control'
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select'
+import { Skeleton } from '@/components/ui/skeleton'
 import {
   Table,
   TableBody,
@@ -70,7 +87,6 @@ import {
   TableRow,
   type TableDensity,
 } from '@/components/ui/table'
-import { PRESS_CLASS } from '@/lib/motion'
 
 export interface DataTableProps<TData extends RowData>
   extends Omit<React.ComponentProps<'table'>, 'children'> {
@@ -88,7 +104,7 @@ export interface DataTableProps<TData extends RowData>
   onRowClick?: (row: TData) => void
   /** 行展开后的详情内容，配合 createDataTableExpandColumn 使用 */
   renderSubComponent?: (row: DataTableRow<TData>) => React.ReactNode
-  /** 没有数据时显示的内容，默认是 DataTableEmpty */
+  /** 没有数据时显示的内容，默认使用 EmptyState */
   empty?: React.ReactNode
 }
 
@@ -327,28 +343,35 @@ export function DataTable<TData extends RowData>({
             <TableRow key={`skeleton-${rowIdx}`} className="hover:bg-transparent">
               {table.getVisibleLeafColumns().map((col) => (
                 <TableCell key={col.id}>
-                  <div className="h-4 w-full max-w-36 animate-pulse rounded-full bg-glaze-n150" />
+                  <Skeleton className="h-4 w-full max-w-36" />
                 </TableCell>
               ))}
             </TableRow>
           ))
         ) : rows.length === 0 ? (
           <TableRow className="hover:bg-transparent">
-            <TableCell colSpan={columnCount} className="py-12 text-center">
+            <TableCell colSpan={columnCount} className="py-6 text-center">
               {empty ?? (
-                <DataTableEmpty>
+                <EmptyState size="sm">
+                  <EmptyStateIcon hue="periwinkle">
+                    <FadersHorizontal size={18} weight="duotone" />
+                  </EmptyStateIcon>
+                  <EmptyStateTitle>没有匹配的数据</EmptyStateTitle>
+                  <EmptyStateDescription>换个关键字或筛选条件试试</EmptyStateDescription>
                   {hasActiveFilters(table) && (
-                    <Button
-                      type="button"
-                      size="sm"
-                      variant="soft"
-                      hue="periwinkle"
-                      onClick={() => resetFilters(table)}
-                    >
-                      重置筛选
-                    </Button>
+                    <EmptyStateActions>
+                      <Button
+                        type="button"
+                        size="sm"
+                        variant="soft"
+                        hue="periwinkle"
+                        onClick={() => resetFilters(table)}
+                      >
+                        重置筛选
+                      </Button>
+                    </EmptyStateActions>
                   )}
-                </DataTableEmpty>
+                </EmptyState>
               )}
             </TableCell>
           </TableRow>
@@ -466,35 +489,6 @@ export function DataTableColumnHeader<TData extends RowData>({
         )}
       </span>
     </button>
-  )
-}
-
-export interface DataTableEmptyProps extends Omit<React.ComponentProps<'div'>, 'title'> {
-  title?: React.ReactNode
-  description?: React.ReactNode
-}
-
-/** 空状态，children 放操作按钮。 */
-export function DataTableEmpty({
-  title = '没有匹配的数据',
-  description = '换个关键字或筛选条件试试',
-  className,
-  children,
-  ...props
-}: DataTableEmptyProps) {
-  return (
-    <div
-      data-slot="data-table-empty"
-      className={cn('mx-auto flex max-w-sm flex-col items-center gap-2 text-center', className)}
-      {...props}
-    >
-      <span className="inline-flex h-10 w-10 items-center justify-center rounded-full bg-glaze-n25 text-glaze-n500">
-        <FadersHorizontal size={18} weight="duotone" />
-      </span>
-      <span className="font-glaze-display text-[15px] font-semibold text-glaze-n900">{title}</span>
-      {description && <span className="text-[12px] text-glaze-n600">{description}</span>}
-      <div className="mt-1 flex items-center gap-2 empty:hidden">{children}</div>
-    </div>
   )
 }
 
@@ -853,25 +847,6 @@ export function DataTableSelectionBar<TData extends RowData>({
 // 分页
 // ============================================================================
 
-function getVisiblePageNumbers(pageIndex: number, pageCount: number): (number | 'ellipsis')[] {
-  if (pageCount <= 5) {
-    return Array.from({ length: pageCount }, (_, i) => i)
-  }
-  const pages: (number | 'ellipsis')[] = [0]
-  if (pageIndex > 2) pages.push('ellipsis')
-  const start = Math.max(1, pageIndex - 1)
-  const end = Math.min(pageCount - 2, pageIndex + 1)
-  for (let i = start; i <= end; i++) pages.push(i)
-  if (pageIndex < pageCount - 3) pages.push('ellipsis')
-  pages.push(pageCount - 1)
-  return pages
-}
-
-const PAGE_BUTTON_CLASS = cn(
-  'inline-flex h-8 w-8 cursor-pointer items-center justify-center rounded-full bg-glaze-n25 text-glaze-n700 hover:bg-glaze-n100 hover:text-glaze-n900 disabled:pointer-events-none disabled:opacity-40',
-  PRESS_CLASS,
-)
-
 export interface DataTablePaginationProps<TData extends RowData> extends React.ComponentProps<'div'> {
   table: DataTableInstance<TData>
   /** 每页条数的选项 */
@@ -889,6 +864,7 @@ export function DataTablePagination<TData extends RowData>({
   const filtered = table.getFilteredRowModel().rows.length
   const pageCount = Math.max(1, table.getPageCount())
   const { pageIndex, pageSize } = table.state.pagination
+  const currentPage = pageIndex + 1
   const sizeItems = pageSizeOptions.map((n) => ({ value: String(n), label: `${n} 条` }))
 
   return (
@@ -907,7 +883,7 @@ export function DataTablePagination<TData extends RowData>({
         </span>
         <span className="text-glaze-n300">·</span>
         <span>
-          第 <strong className="font-bold text-glaze-n900">{pageIndex + 1}</strong> / {pageCount} 页
+          第 <strong className="font-bold text-glaze-n900">{currentPage}</strong> / {pageCount} 页
         </span>
       </div>
 
@@ -935,68 +911,50 @@ export function DataTablePagination<TData extends RowData>({
           </Select>
         </div>
 
-        <div className="flex items-center gap-1">
-          <button
-            type="button"
-            aria-label="首页"
-            disabled={!table.getCanPreviousPage()}
-            onClick={() => table.setPageIndex(0)}
-            className={PAGE_BUTTON_CLASS}
-          >
-            <CaretDoubleLeft size={14} weight="bold" />
-          </button>
-          <button
-            type="button"
-            aria-label="上一页"
-            disabled={!table.getCanPreviousPage()}
-            onClick={() => table.previousPage()}
-            className={PAGE_BUTTON_CLASS}
-          >
-            <CaretLeft size={14} weight="bold" />
-          </button>
+        <Pagination size="sm">
+          <PaginationContent>
+            <PaginationItem>
+              <PaginationFirst
+                disabled={!table.getCanPreviousPage()}
+                onClick={() => table.setPageIndex(0)}
+              />
+            </PaginationItem>
+            <PaginationItem>
+              <PaginationPrevious
+                disabled={!table.getCanPreviousPage()}
+                onClick={() => table.previousPage()}
+              />
+            </PaginationItem>
 
-          {getVisiblePageNumbers(pageIndex, pageCount).map((p, i) =>
-            p === 'ellipsis' ? (
-              <span key={`el-${i}`} className="px-1.5 text-[12px] text-glaze-n600">
-                …
-              </span>
-            ) : (
-              <button
-                key={p}
-                type="button"
-                aria-current={p === pageIndex ? 'page' : undefined}
-                onClick={() => table.setPageIndex(p)}
-                className={cn(
-                  'inline-flex h-8 min-w-8 cursor-pointer items-center justify-center rounded-full px-2 font-glaze-mono text-[12px] font-semibold transition-colors',
-                  p === pageIndex
-                    ? 'bg-glaze-inverse text-glaze-on-inverse'
-                    : 'bg-transparent text-glaze-n700 hover:bg-glaze-n50 hover:text-glaze-n900',
+            {getPaginationRange(currentPage, pageCount).map((p, i) => (
+              <PaginationItem key={p === 'ellipsis' ? `el-${i}` : p}>
+                {p === 'ellipsis' ? (
+                  <PaginationEllipsis />
+                ) : (
+                  <PaginationLink
+                    isActive={p === currentPage}
+                    onClick={() => table.setPageIndex(p - 1)}
+                  >
+                    {p}
+                  </PaginationLink>
                 )}
-              >
-                {p + 1}
-              </button>
-            ),
-          )}
+              </PaginationItem>
+            ))}
 
-          <button
-            type="button"
-            aria-label="下一页"
-            disabled={!table.getCanNextPage()}
-            onClick={() => table.nextPage()}
-            className={PAGE_BUTTON_CLASS}
-          >
-            <CaretRight size={14} weight="bold" />
-          </button>
-          <button
-            type="button"
-            aria-label="末页"
-            disabled={!table.getCanNextPage()}
-            onClick={() => table.setPageIndex(pageCount - 1)}
-            className={PAGE_BUTTON_CLASS}
-          >
-            <CaretDoubleRight size={14} weight="bold" />
-          </button>
-        </div>
+            <PaginationItem>
+              <PaginationNext
+                disabled={!table.getCanNextPage()}
+                onClick={() => table.nextPage()}
+              />
+            </PaginationItem>
+            <PaginationItem>
+              <PaginationLast
+                disabled={!table.getCanNextPage()}
+                onClick={() => table.setPageIndex(pageCount - 1)}
+              />
+            </PaginationItem>
+          </PaginationContent>
+        </Pagination>
       </div>
     </div>
   )

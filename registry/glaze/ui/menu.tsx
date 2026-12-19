@@ -2,6 +2,7 @@ import * as React from 'react'
 import { Menu as BaseMenu } from '@base-ui/react/menu'
 import { CaretRight, Check } from '@phosphor-icons/react'
 import { cn } from 'cn'
+import { Kbd, type KbdProps } from '@/components/ui/kbd'
 import { POPUP_SURFACE, POPUP_TRANSITION_CLASS, PopupTriggerScope } from '@/lib/motion'
 
 type MenuPositionerProps = React.ComponentProps<typeof BaseMenu.Positioner>
@@ -180,11 +181,12 @@ export function MenuSeparator({
   )
 }
 
-export function MenuShortcut({ className, ...props }: React.ComponentProps<'span'>) {
+export function MenuShortcut({ className, ...props }: KbdProps) {
   return (
-    <span
+    <Kbd
       data-slot="menu-shortcut"
-      className={cn('ml-auto pl-1 font-glaze-mono text-[12px] text-glaze-n600', className)}
+      variant="ghost"
+      className={cn('ml-auto pl-1 font-medium', className)}
       {...props}
     />
   )

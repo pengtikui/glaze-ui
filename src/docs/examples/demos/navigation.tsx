@@ -19,12 +19,33 @@ import {
 } from '@phosphor-icons/react'
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '@/components/ui/accordion'
 import { Avatar, AvatarFallback } from '@/components/ui/avatar'
+import {
+  Breadcrumb,
+  BreadcrumbEllipsis,
+  BreadcrumbItem,
+  BreadcrumbLink,
+  BreadcrumbList,
+  BreadcrumbPage,
+  BreadcrumbSeparator,
+} from '@/components/ui/breadcrumb'
 import { Button } from '@/components/ui/button'
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from '@/components/ui/collapsible'
 import { CountBadge } from '@/components/ui/count-badge'
 import { DirectionProvider } from '@/components/ui/direction-provider'
 import { HueTag } from '@/components/ui/hue-tag'
 import { Input } from '@/components/ui/input'
+import {
+  getPaginationRange,
+  Pagination,
+  PaginationContent,
+  PaginationEllipsis,
+  PaginationFirst,
+  PaginationItem,
+  PaginationLast,
+  PaginationLink,
+  PaginationNext,
+  PaginationPrevious,
+} from '@/components/ui/pagination'
 import { Progress, ProgressLabel, ProgressValue } from '@/components/ui/progress'
 import { ScrollArea, ScrollBar } from '@/components/ui/scroll-area'
 import { SegmentedControl } from '@/components/ui/segmented-control'
@@ -669,6 +690,48 @@ function DirectionMultiComponentsDemo() {
           </Progress>
         </div>
       </DirectionProvider>
+    </div>
+  )
+}
+
+function PaginationInteractiveDemo() {
+  const [page, setPage] = React.useState(4)
+  const totalPages = 12
+  return (
+    <div className="flex flex-col items-center gap-3">
+      <Pagination>
+        <PaginationContent>
+          <PaginationItem>
+            <PaginationFirst disabled={page <= 1} onClick={() => setPage(1)} />
+          </PaginationItem>
+          <PaginationItem>
+            <PaginationPrevious disabled={page <= 1} onClick={() => setPage((p) => Math.max(1, p - 1))} />
+          </PaginationItem>
+          {getPaginationRange(page, totalPages).map((item, idx) => (
+            <PaginationItem key={item === 'ellipsis' ? `el-${idx}` : item}>
+              {item === 'ellipsis' ? (
+                <PaginationEllipsis />
+              ) : (
+                <PaginationLink isActive={item === page} onClick={() => setPage(item)}>
+                  {item}
+                </PaginationLink>
+              )}
+            </PaginationItem>
+          ))}
+          <PaginationItem>
+            <PaginationNext
+              disabled={page >= totalPages}
+              onClick={() => setPage((p) => Math.min(totalPages, p + 1))}
+            />
+          </PaginationItem>
+          <PaginationItem>
+            <PaginationLast disabled={page >= totalPages} onClick={() => setPage(totalPages)} />
+          </PaginationItem>
+        </PaginationContent>
+      </Pagination>
+      <span className="text-[12px] text-glaze-n600 tabular-nums">
+        第 {page} / {totalPages} 页
+      </span>
     </div>
   )
 }
@@ -1905,6 +1968,180 @@ export function AppShell() {
   <Sidebar collapsible="offcanvas">...</Sidebar>
   <SidebarInset>...</SidebarInset>
 </SidebarProvider>`,
+      },
+    ],
+  },
+
+  breadcrumb: {
+    hero: {
+      render: () => (
+        <Breadcrumb>
+          <BreadcrumbList>
+            <BreadcrumbItem>
+              <BreadcrumbLink href="#home">工作空间</BreadcrumbLink>
+            </BreadcrumbItem>
+            <BreadcrumbSeparator />
+            <BreadcrumbItem>
+              <BreadcrumbLink href="#clusters">集群管理</BreadcrumbLink>
+            </BreadcrumbItem>
+            <BreadcrumbSeparator />
+            <BreadcrumbItem>
+              <BreadcrumbPage>华东主节点</BreadcrumbPage>
+            </BreadcrumbItem>
+          </BreadcrumbList>
+        </Breadcrumb>
+      ),
+      code: `import {
+  Breadcrumb,
+  BreadcrumbItem,
+  BreadcrumbLink,
+  BreadcrumbList,
+  BreadcrumbPage,
+  BreadcrumbSeparator,
+} from '@/components/ui/breadcrumb'
+
+export function Example() {
+  return (
+    <Breadcrumb>
+      <BreadcrumbList>
+        <BreadcrumbItem>
+          <BreadcrumbLink href="#home">工作空间</BreadcrumbLink>
+        </BreadcrumbItem>
+        <BreadcrumbSeparator />
+        <BreadcrumbItem>
+          <BreadcrumbLink href="#clusters">集群管理</BreadcrumbLink>
+        </BreadcrumbItem>
+        <BreadcrumbSeparator />
+        <BreadcrumbItem>
+          <BreadcrumbPage>华东主节点</BreadcrumbPage>
+        </BreadcrumbItem>
+      </BreadcrumbList>
+    </Breadcrumb>
+  )
+}`,
+    },
+    examples: [
+      {
+        id: 'collapsed',
+        title: '折叠中间层级',
+        render: () => (
+          <Breadcrumb>
+            <BreadcrumbList>
+              <BreadcrumbItem>
+                <BreadcrumbLink href="#root">
+                  <House size={14} weight="bold" />
+                  <span>首页</span>
+                </BreadcrumbLink>
+              </BreadcrumbItem>
+              <BreadcrumbSeparator />
+              <BreadcrumbItem>
+                <BreadcrumbEllipsis />
+              </BreadcrumbItem>
+              <BreadcrumbSeparator />
+              <BreadcrumbItem>
+                <BreadcrumbLink href="#settings">设置</BreadcrumbLink>
+              </BreadcrumbItem>
+              <BreadcrumbSeparator />
+              <BreadcrumbItem>
+                <BreadcrumbPage>访问密钥</BreadcrumbPage>
+              </BreadcrumbItem>
+            </BreadcrumbList>
+          </Breadcrumb>
+        ),
+        code: `<Breadcrumb>
+  <BreadcrumbList>
+    <BreadcrumbItem><BreadcrumbLink href="#root">首页</BreadcrumbLink></BreadcrumbItem>
+    <BreadcrumbSeparator />
+    <BreadcrumbItem><BreadcrumbEllipsis /></BreadcrumbItem>
+    <BreadcrumbSeparator />
+    <BreadcrumbItem><BreadcrumbPage>访问密钥</BreadcrumbPage></BreadcrumbItem>
+  </BreadcrumbList>
+</Breadcrumb>`,
+      },
+    ],
+  },
+
+  pagination: {
+    hero: {
+      render: () => <PaginationInteractiveDemo />,
+      code: `import * as React from 'react'
+import {
+  getPaginationRange,
+  Pagination,
+  PaginationContent,
+  PaginationEllipsis,
+  PaginationItem,
+  PaginationLink,
+  PaginationNext,
+  PaginationPrevious,
+} from '@/components/ui/pagination'
+
+export function Example() {
+  const [page, setPage] = React.useState(4)
+  const totalPages = 12
+  return (
+    <Pagination>
+      <PaginationContent>
+        <PaginationItem>
+          <PaginationPrevious disabled={page <= 1} onClick={() => setPage(page - 1)} />
+        </PaginationItem>
+        {getPaginationRange(page, totalPages).map((item, i) => (
+          <PaginationItem key={item === 'ellipsis' ? \`el-\${i}\` : item}>
+            {item === 'ellipsis' ? (
+              <PaginationEllipsis />
+            ) : (
+              <PaginationLink isActive={item === page} onClick={() => setPage(item)}>
+                {item}
+              </PaginationLink>
+            )}
+          </PaginationItem>
+        ))}
+        <PaginationItem>
+          <PaginationNext disabled={page >= totalPages} onClick={() => setPage(page + 1)} />
+        </PaginationItem>
+      </PaginationContent>
+    </Pagination>
+  )
+}`,
+    },
+    examples: [
+      {
+        id: 'labeled-nav',
+        title: '带文字的上下页',
+        render: () => {
+          const [page, setPage] = React.useState(2)
+          return (
+            <Pagination size="md">
+              <PaginationContent>
+                <PaginationItem>
+                  <PaginationPrevious disabled={page <= 1} onClick={() => setPage((p) => p - 1)}>
+                    上一页
+                  </PaginationPrevious>
+                </PaginationItem>
+                {[1, 2, 3, 4].map((p) => (
+                  <PaginationItem key={p}>
+                    <PaginationLink isActive={p === page} onClick={() => setPage(p)}>
+                      {p}
+                    </PaginationLink>
+                  </PaginationItem>
+                ))}
+                <PaginationItem>
+                  <PaginationNext disabled={page >= 4} onClick={() => setPage((p) => p + 1)}>
+                    下一页
+                  </PaginationNext>
+                </PaginationItem>
+              </PaginationContent>
+            </Pagination>
+          )
+        },
+        code: `<Pagination size="md">
+  <PaginationContent>
+    <PaginationItem><PaginationPrevious>上一页</PaginationPrevious></PaginationItem>
+    <PaginationItem><PaginationLink isActive>1</PaginationLink></PaginationItem>
+    <PaginationItem><PaginationLink>2</PaginationLink></PaginationItem>
+    <PaginationItem><PaginationNext>下一页</PaginationNext></PaginationItem>
+  </PaginationContent>
+</Pagination>`,
       },
     ],
   },

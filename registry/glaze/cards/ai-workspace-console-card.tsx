@@ -3,7 +3,6 @@ import {
   AiArtifact,
   AiArtifactActions,
   AiArtifactContent,
-  AiArtifactCopyButton,
   AiArtifactDescription,
   AiArtifactHeader,
   AiArtifactHeading,
@@ -21,6 +20,7 @@ import {
   AiCodeBlockWrapButton,
   AiTerminal,
 } from '@/components/ui/ai-code-block'
+import { CopyButton } from '@/components/ui/copy-button'
 import { HueTag } from '@/components/ui/hue-tag'
 import { StatusPill } from '@/components/ui/status-pill'
 import { Tile } from '@/components/ui/tile'
@@ -105,7 +105,7 @@ export function AiWorkspaceConsoleCard({
                   <AiArtifactDescription>{activeFile.path}</AiArtifactDescription>
                 </AiArtifactHeading>
                 <AiArtifactActions>
-                  <AiArtifactCopyButton text={activeFile.code} />
+                  <CopyButton value={activeFile.code} />
                 </AiArtifactActions>
               </AiArtifactHeader>
               <AiArtifactContent>

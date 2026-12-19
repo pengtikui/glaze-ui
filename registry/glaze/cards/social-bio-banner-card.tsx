@@ -1,6 +1,7 @@
 import * as React from 'react'
 import { Check, LinkSimple, MapPin, Plus, SealCheck } from '@phosphor-icons/react'
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar'
+import { CopyButton } from '@/components/ui/copy-button'
 import { StatusDot } from '@/components/ui/status-dot'
 import { Tile } from '@/components/ui/tile'
 import { PRESS_CLASS } from '@/lib/motion'
@@ -57,8 +58,8 @@ export function SocialBioBannerCard({
   tone = 'white',
 }: SocialBioBannerCardProps) {
   const [following, setFollowing] = React.useState(defaultFollowing)
-  const [copied, setCopied] = React.useState(false)
   const theme = TILE_THEMES[tone]
+  const shareUrl = profileUrl ?? `https://example.com/${handle.replace(/^@/, '')}`
 
   const chipBg = theme.dark
     ? alpha(theme.ink, 14)
@@ -70,14 +71,6 @@ export function SocialBioBannerCard({
     const next = !following
     setFollowing(next)
     onFollowChange?.(next)
-  }
-
-  const handleCopyLink = () => {
-    const url = profileUrl ?? `https://example.com/${handle.replace(/^@/, '')}`
-    navigator.clipboard?.writeText(url).catch(() => {})
-    setCopied(true)
-    onShare?.(url)
-    window.setTimeout(() => setCopied(false), 1600)
   }
 
   return (
@@ -129,16 +122,15 @@ export function SocialBioBannerCard({
             <span>{following ? '已关注' : '关注'}</span>
           </button>
 
-          <button
-            type="button"
-            onClick={handleCopyLink}
+          <CopyButton
+            value={shareUrl}
+            label="分享"
+            icon={<LinkSimple size={14} weight="bold" />}
+            onCopied={onShare}
             aria-label="复制主页链接"
-            className={`inline-flex h-8 cursor-pointer items-center gap-1 rounded-full px-3 text-[12px] font-semibold whitespace-nowrap glaze-focus ${PRESS_CLASS}`}
+            className="gap-1 px-3"
             style={{ backgroundColor: chipBg, color: theme.ink }}
-          >
-            {copied ? <Check size={14} weight="bold" /> : <LinkSimple size={14} weight="bold" />}
-            <span>{copied ? '已复制' : '分享'}</span>
-          </button>
+          />
         </div>
       </div>
 

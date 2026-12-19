@@ -2,8 +2,13 @@ import * as React from 'react'
 import { addDays, differenceInCalendarDays, format } from 'date-fns'
 import { CalendarBlank } from '@phosphor-icons/react'
 import { Button } from '@/components/ui/button'
-import { Calendar, type DateRange } from '@/components/ui/calendar'
-import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover'
+import {
+  DatePickerCalendar,
+  DatePickerContent,
+  DatePickerTrigger,
+  DateRangePicker,
+  type DateRange,
+} from '@/components/ui/date-picker'
 import { Tile } from '@/components/ui/tile'
 import { PRESS_CLASS } from '@/lib/motion'
 import { TILE_THEMES, type Hue, type TileTone } from '@/lib/tokens'
@@ -77,8 +82,8 @@ export function DateRangeCard({
           {range?.to ? format(range.to, 'MM/dd') : '结束日期'}
         </span>
 
-        <Popover>
-          <PopoverTrigger
+        <DateRangePicker value={range} onValueChange={applyRange} accent={accent}>
+          <DatePickerTrigger
             render={
               <Button variant="secondary" size="sm">
                 <CalendarBlank size={15} weight="bold" />
@@ -86,18 +91,10 @@ export function DateRangeCard({
               </Button>
             }
           />
-          <PopoverContent side="bottom" align="end" className="w-auto p-3">
-            <Calendar
-              mode="range"
-              surface="embedded"
-              size="sm"
-              accent={accent}
-              selected={range}
-              onSelect={applyRange}
-              defaultMonth={range?.from ?? DEFAULT_FROM}
-            />
-          </PopoverContent>
-        </Popover>
+          <DatePickerContent side="bottom" align="end">
+            <DatePickerCalendar defaultMonth={range?.from ?? DEFAULT_FROM} />
+          </DatePickerContent>
+        </DateRangePicker>
       </div>
 
       <div className="flex flex-wrap items-center gap-1.5">

@@ -2,8 +2,6 @@ import * as React from 'react'
 import {
   ArrowCounterClockwise,
   CaretRight,
-  Check,
-  Copy,
   FileCode,
   FlagBanner,
   Folder,
@@ -195,41 +193,6 @@ export function AiArtifactViewToggle({ className }: { className?: string }) {
         { value: 'code', label: '源码' },
       ]}
     />
-  )
-}
-
-export interface AiArtifactCopyButtonProps extends React.ComponentProps<'button'> {
-  /** 复制到剪贴板的内容 */
-  text: string
-}
-
-export function AiArtifactCopyButton({
-  text,
-  className,
-  onClick,
-  ...props
-}: AiArtifactCopyButtonProps) {
-  const [copied, setCopied] = React.useState(false)
-  return (
-    <button
-      data-slot="ai-artifact-copy-button"
-      type="button"
-      onClick={(e) => {
-        navigator.clipboard?.writeText(text).catch(() => {})
-        setCopied(true)
-        window.setTimeout(() => setCopied(false), 1600)
-        onClick?.(e)
-      }}
-      className={cn(
-        'inline-flex h-8 cursor-pointer items-center gap-1 rounded-full bg-glaze-n50 px-3 text-[12px] font-semibold text-glaze-n900 hover:bg-glaze-n100',
-        PRESS_CLASS,
-        className,
-      )}
-      {...props}
-    >
-      {copied ? <Check size={14} weight="bold" /> : <Copy size={14} />}
-      <span>{copied ? '已复制' : '复制'}</span>
-    </button>
   )
 }
 

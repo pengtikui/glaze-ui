@@ -3,6 +3,7 @@ import { Dialog as BaseDialog } from '@base-ui/react/dialog'
 import { MagnifyingGlass, X } from '@phosphor-icons/react'
 import { cn } from 'cn'
 import { Command as CommandPrimitive } from 'cmdk'
+import { Kbd, type KbdProps } from '@/components/ui/kbd'
 import { PRESS_CLASS } from '@/lib/motion'
 
 export interface CommandProps extends React.ComponentProps<typeof CommandPrimitive> {
@@ -240,14 +241,12 @@ export function CommandItem({
   )
 }
 
-export function CommandShortcut({ className, ...props }: React.ComponentProps<'span'>) {
+export function CommandShortcut({ className, ...props }: KbdProps) {
   return (
-    <span
+    <Kbd
       data-slot="command-shortcut"
-      className={cn(
-        'ml-auto inline-flex shrink-0 items-center rounded-full bg-glaze-n50 px-2 py-0.5 font-glaze-mono text-[12px] font-semibold tracking-wider text-glaze-n700',
-        className,
-      )}
+      size="md"
+      className={cn('ml-auto', className)}
       {...props}
     />
   )

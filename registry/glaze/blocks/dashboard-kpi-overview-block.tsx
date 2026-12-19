@@ -1,14 +1,19 @@
 import * as React from 'react'
-import { CalendarBlank, DownloadSimple } from '@phosphor-icons/react'
-import { format } from 'date-fns'
+import { DownloadSimple } from '@phosphor-icons/react'
 import { AreaTrendCard } from '@/components/cards/area-trend-card'
 import { MetricCard } from '@/components/cards/metric-card'
 import { SparkAreaCard } from '@/components/cards/spark-area-card'
 import { StatusCard } from '@/components/cards/status-card'
 import { Button } from '@/components/ui/button'
-import { Calendar, type DateRange } from '@/components/ui/calendar'
+import {
+  DatePickerCalendar,
+  DatePickerContent,
+  DatePickerTrigger,
+  DatePickerValue,
+  DateRangePicker,
+  type DateRange,
+} from '@/components/ui/date-picker'
 import { Grid } from '@/components/ui/grid'
-import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover'
 import { SegmentedControl } from '@/components/ui/segmented-control'
 import { useToast } from '@/components/ui/toast'
 
@@ -103,30 +108,19 @@ export function DashboardKpiOverviewBlock({
             ]}
           />
 
-          <Popover>
-            <PopoverTrigger
-              render={
-                <Button variant="secondary" size="sm">
-                  <CalendarBlank size={15} weight="bold" />
-                  <span className="tabular-nums">
-                    {dateRange?.from ? format(dateRange.from, 'MM/dd') : '起'} –{' '}
-                    {dateRange?.to ? format(dateRange.to, 'MM/dd') : '止'}
-                  </span>
-                </Button>
-              }
-            />
-            <PopoverContent align="end" className="w-auto p-3">
-              <Calendar
-                mode="range"
-                surface="embedded"
-                size="sm"
-                accent="periwinkle"
-                selected={dateRange}
-                onSelect={setDateRange}
-                defaultMonth={dateRange?.from}
-              />
-            </PopoverContent>
-          </Popover>
+          <DateRangePicker
+            value={dateRange}
+            onValueChange={setDateRange}
+            formatStr="MM/dd"
+            accent="periwinkle"
+          >
+            <DatePickerTrigger surface="white" size="sm">
+              <DatePickerValue placeholder="选择区间" />
+            </DatePickerTrigger>
+            <DatePickerContent align="end">
+              <DatePickerCalendar />
+            </DatePickerContent>
+          </DateRangePicker>
 
           <Button
             variant="primary"

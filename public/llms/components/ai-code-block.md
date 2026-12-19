@@ -12,7 +12,7 @@ npx shadcn@latest add @glaze/ai-code-block
 - **Import Path**: `@/components/ui/ai-code-block`
 - **Exports**: `AiCodeBlock`, `AiCodeBlockHeader`, `AiCodeBlockTitle`, `AiCodeBlockActions`, `AiCodeBlockWrapButton`, `AiCodeBlockCopyButton`, `AiCodeBlockContent`, `AiTerminal`
 - **NPM Dependencies**: `@phosphor-icons/react`, `cn`
-- **Registry Dependencies**: `@glaze/motion`, `@glaze/status-pill`, `@glaze/style`
+- **Registry Dependencies**: `@glaze/copy-button`, `@glaze/motion`, `@glaze/status-pill`, `@glaze/style`
 
 ## API Reference
 
@@ -54,7 +54,7 @@ Inherits standard Base UI / HTML element props.
 
 ### AiCodeBlockCopyButton
 
-Extends: `React.ComponentProps<'button'>`
+Extends: `Omit<CopyButtonProps, 'value'>`
 
 Inherits standard Base UI / HTML element props.
 
@@ -105,8 +105,9 @@ Extends: `Omit<React.ComponentProps<'div'>, 'children'>`
 
 ```tsx
 import * as React from 'react'
-import { Check, Code, Copy, TerminalWindow, TextAlignLeft } from '@phosphor-icons/react'
+import { Code, TerminalWindow, TextAlignLeft } from '@phosphor-icons/react'
 import { cn } from 'cn'
+import { CopyButton, type CopyButtonProps } from '@/components/ui/copy-button'
 import { StatusPill } from '@/components/ui/status-pill'
 import { PRESS_CLASS } from '@/lib/motion'
 
@@ -139,16 +140,6 @@ const AiCodeBlockContext = React.createContext<AiCodeBlockContextValue>({
   wrap: false,
   setWrap: () => {},
 })
-
-function useCopy(text: string) {
-  const [copied, setCopied] = React.useState(false)
-  const copy = () => {
-    navigator.clipboard?.writeText(text).catch(() => {})
-    setCopied(true)
-    window.setTimeout(() => setCopied(false), 1600)
-  }
-  return [copied, copy] as const
-}
 
 export function AiCodeBlock({
   code,
@@ -282,32 +273,22 @@ export function AiCodeBlockWrapButton({
 
 export function AiCodeBlockCopyButton({
   className,
-  onClick,
   ...props
-}: React.ComponentProps<'button'>) {
+}: Omit<CopyButtonProps, 'value'>) {
   const { code, isDark } = React.useContext(AiCodeBlockContext)
-  const [copied, copy] = useCopy(code)
   return (
-    <button
+    <CopyButton
       data-slot="ai-code-block-copy-button"
-      type="button"
-      onClick={(e) => {
-        copy()
-        onClick?.(e)
-      }}
+      value={code}
+      variant={isDark ? 'dark-surface' : 'secondary'}
+      size="sm"
       className={cn(
-        'inline-flex h-7 cursor-pointer items-center gap-1 rounded-full px-2.5 text-[12px] font-semibold outline-none',
-        PRESS_CLASS,
-        isDark
-          ? 'bg-glaze-n0/10 text-glaze-n0 hover:bg-glaze-n0/20'
-          : 'bg-glaze-n0 text-glaze-n900 hover:bg-glaze-n100',
+        'h-7 gap-1 px-2.5 text-[12px]',
+        !isDark && 'bg-glaze-n0 hover:bg-glaze-n100',
         className,
       )}
       {...props}
-    >
-      {copied ? <Check size={14} weight="bold" /> : <Copy size={14} />}
-      <span>{copied ? '已复制' : '复制'}</span>
-    </button>
+    />
   )
 }
 
@@ -387,14 +368,7 @@ export function AiTerminal({
   className,
   ...props
 }: AiTerminalProps) {
-  const [copied, setCopied] = React.useState(false)
-
-  const handleCopy = () => {
-    const text = command ? `$ ${command}\n${output}` : output
-    navigator.clipboard?.writeText(text).catch(() => {})
-    setCopied(true)
-    window.setTimeout(() => setCopied(false), 1600)
-  }
+  const copyText = command ? `$ ${command}\n${output}` : output
 
   return (
     <div
@@ -421,17 +395,12 @@ export function AiTerminal({
           {status === 'error' && (
             <StatusPill status="error" size="sm">{exitCode !== undefined ? `exit ${exitCode}` : '失败'}</StatusPill>
           )}
-          <button
-            type="button"
-            onClick={handleCopy}
-            className={cn(
-              'inline-flex h-6 cursor-pointer items-center gap-1 rounded-full bg-glaze-n0/10 px-2 text-[12px] font-semibold text-glaze-n0 hover:bg-glaze-n0/20',
-              PRESS_CLASS,
-            )}
-          >
-            {copied ? <Check size={14} weight="bold" /> : <Copy size={14} />}
-            <span>{copied ? '已复制' : '复制'}</span>
-          </button>
+          <CopyButton
+            value={copyText}
+            variant="dark-surface"
+            size="sm"
+            className="h-6 gap-1 px-2 text-[12px]"
+          />
         </div>
       </div>
 

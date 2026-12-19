@@ -13,7 +13,7 @@ npx shadcn@latest add @glaze/menu
 - **Exports**: `Menu`, `MenuTrigger`, `MenuPortal`, `MenuContent`, `MenuItem`, `MenuLinkItem`, `MenuCheckboxItem`, `MenuRadioGroup`, `MenuRadioItem`, `MenuGroup`, `MenuLabel`, `MenuSeparator`, `MenuShortcut`, `MenuSub`, `MenuSubTrigger`, `MenuSubContent`
 - **Base UI Primitive**: `@base-ui/react/menu` ([Base UI Docs](https://base-ui.com/react/components/menu))
 - **NPM Dependencies**: `@base-ui/react`, `@phosphor-icons/react`, `cn`
-- **Registry Dependencies**: `@glaze/motion`, `@glaze/style`
+- **Registry Dependencies**: `@glaze/kbd`, `@glaze/motion`, `@glaze/style`
 
 ## API Reference
 
@@ -104,8 +104,6 @@ Inherits standard Base UI / HTML element props.
 
 ### MenuShortcut
 
-Extends: `React.ComponentProps<'span'>`
-
 Inherits standard Base UI / HTML element props.
 
 ### MenuSub
@@ -158,6 +156,7 @@ import * as React from 'react'
 import { Menu as BaseMenu } from '@base-ui/react/menu'
 import { CaretRight, Check } from '@phosphor-icons/react'
 import { cn } from 'cn'
+import { Kbd, type KbdProps } from '@/components/ui/kbd'
 import { POPUP_SURFACE, POPUP_TRANSITION_CLASS, PopupTriggerScope } from '@/lib/motion'
 
 type MenuPositionerProps = React.ComponentProps<typeof BaseMenu.Positioner>
@@ -336,11 +335,12 @@ export function MenuSeparator({
   )
 }
 
-export function MenuShortcut({ className, ...props }: React.ComponentProps<'span'>) {
+export function MenuShortcut({ className, ...props }: KbdProps) {
   return (
-    <span
+    <Kbd
       data-slot="menu-shortcut"
-      className={cn('ml-auto pl-1 font-glaze-mono text-[12px] text-glaze-n600', className)}
+      variant="ghost"
+      className={cn('ml-auto pl-1 font-medium', className)}
       {...props}
     />
   )

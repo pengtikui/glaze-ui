@@ -65,6 +65,14 @@ import { QuotaCard } from '@/components/cards/quota-card'
 import { ResourceAllocationCard } from '@/components/cards/resource-allocation-card'
 import { StatusCard } from '@/components/cards/status-card'
 import { Avatar, AvatarFallback } from '@/components/ui/avatar'
+import {
+  Breadcrumb,
+  BreadcrumbItem,
+  BreadcrumbLink,
+  BreadcrumbList,
+  BreadcrumbPage,
+  BreadcrumbSeparator,
+} from '@/components/ui/breadcrumb'
 import { Button } from '@/components/ui/button'
 import {
   Command as CommandMenu,
@@ -99,6 +107,7 @@ import { Field, FieldLabel } from '@/components/ui/field'
 import { Grid } from '@/components/ui/grid'
 import { Tile } from '@/components/ui/tile'
 import { HueTag } from '@/components/ui/hue-tag'
+import { Kbd } from '@/components/ui/kbd'
 import {
   Input,
   InputGroup,
@@ -2961,31 +2970,31 @@ function AdminShellWorkspace({
             <SidebarTrigger />
 
             {/* Dynamic Breadcrumbs */}
-              <nav aria-label="面包屑导航" className="flex min-w-0 items-center gap-1.5 text-[14px] leading-[20px]">
-                <button
-                  type="button"
-                  onClick={() => navigate('overview')}
-                  className="hidden cursor-pointer truncate font-medium text-glaze-n500 hover:text-glaze-n900 sm:inline"
-                >
-                  {activeWorkspace.name}
-                </button>
-                <CaretRight size={14} weight="bold" className="hidden shrink-0 text-glaze-n300 sm:inline" />
-                <span className="hidden truncate font-medium text-glaze-n600 md:inline">
-                  {currentMeta.section}
-                </span>
-                {currentMeta.parent && currentMeta.parent !== currentMeta.section && (
-                  <>
-                    <CaretRight size={14} weight="bold" className="hidden shrink-0 text-glaze-n300 md:inline" />
-                    <span className="hidden truncate font-medium text-glaze-n600 xl:inline">
-                      {currentMeta.parent}
-                    </span>
-                  </>
-                )}
-                <CaretRight size={14} weight="bold" className="hidden shrink-0 text-glaze-n300 md:inline" />
-                <span className="truncate font-glaze-display font-bold text-glaze-sky-900">
-                  {currentMeta.title}
-                </span>
-              </nav>
+              <Breadcrumb className="min-w-0">
+                <BreadcrumbList className="flex-nowrap">
+                  <BreadcrumbItem className="hidden sm:inline-flex">
+                    <BreadcrumbLink render={<button type="button" onClick={() => navigate('overview')} />}>
+                      {activeWorkspace.name}
+                    </BreadcrumbLink>
+                  </BreadcrumbItem>
+                  <BreadcrumbSeparator className="hidden sm:inline-flex" />
+                  <BreadcrumbItem className="hidden md:inline-flex">
+                    <span className="truncate font-medium text-glaze-n600">{currentMeta.section}</span>
+                  </BreadcrumbItem>
+                  {currentMeta.parent && currentMeta.parent !== currentMeta.section && (
+                    <>
+                      <BreadcrumbSeparator className="hidden md:inline-flex" />
+                      <BreadcrumbItem className="hidden xl:inline-flex">
+                        <span className="truncate font-medium text-glaze-n600">{currentMeta.parent}</span>
+                      </BreadcrumbItem>
+                    </>
+                  )}
+                  <BreadcrumbSeparator className="hidden md:inline-flex" />
+                  <BreadcrumbItem>
+                    <BreadcrumbPage className="text-glaze-sky-900">{currentMeta.title}</BreadcrumbPage>
+                  </BreadcrumbItem>
+                </BreadcrumbList>
+              </Breadcrumb>
 
               {dndMode && (
                 <HueTag hue="periwinkle" size="sm" className="hidden sm:inline-flex">
@@ -3005,9 +3014,9 @@ function AdminShellWorkspace({
               >
                 <MagnifyingGlass size={16} weight="bold" className="text-glaze-n500" />
                 <span className="hidden md:inline">搜索页面或命令…</span>
-                <span className="hidden rounded-full bg-glaze-n0 px-2 py-0.5 font-glaze-mono text-[12px] leading-[16px] font-semibold text-glaze-n600 sm:inline">
+                <Kbd variant="raised" className="hidden sm:inline-flex">
                   ⌘K
-                </span>
+                </Kbd>
               </button>
 
               {/* Time Range Segmented Control */}

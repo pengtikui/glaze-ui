@@ -1,0 +1,24 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "copy-button",
+  "type": "registry:ui",
+  "title": "CopyButton (复制按钮)",
+  "description": "点击复制文本并显示已复制反馈。",
+  "dependencies": [
+    "@phosphor-icons/react",
+    "cn"
+  ],
+  "registryDependencies": [
+    "@glaze/button"
+  ],
+  "categories": [
+    "inputs"
+  ],
+  "files": [
+    {
+      "path": "registry/glaze/ui/copy-button.tsx",
+      "type": "registry:ui",
+      "content": "import * as React from 'react'\nimport { Check, Copy } from '@phosphor-icons/react'\nimport { cn } from 'cn'\nimport { Button, type ButtonProps } from '@/components/ui/button'\n\nasync function writeClipboardText(text: string): Promise<boolean> {\n  if (typeof navigator !== 'undefined' && navigator.clipboard?.writeText) {\n    try {\n      await navigator.clipboard.writeText(text)\n      return true\n    } catch {\n      // Fallback below when Permissions API or insecure context blocks clipboard\n    }\n  }\n  if (typeof document === 'undefined') return false\n  try {\n    const textarea = document.createElement('textarea')\n    textarea.value = text\n    textarea.setAttribute('readonly', '')\n    textarea.style.position = 'fixed'\n    textarea.style.opacity = '0'\n    document.body.appendChild(textarea)\n    textarea.select()\n    const ok = document.execCommand('copy')\n    document.body.removeChild(textarea)\n    return ok\n  } catch {\n    return false\n  }\n}\n\nexport function useCopyToClipboard(timeout = 1600) {\n  const [copied, setCopied] = React.useState(false)\n  const timerRef = React.useRef<number | null>(null)\n\n  React.useEffect(() => {\n    return () => {\n      if (timerRef.current !== null) window.clearTimeout(timerRef.current)\n    }\n  }, [])\n\n  const copy = React.useCallback(\n    async (text: string) => {\n      await writeClipboardText(text)\n      setCopied(true)\n      if (timerRef.current !== null) window.clearTimeout(timerRef.current)\n      timerRef.current = window.setTimeout(() => {\n        setCopied(false)\n        timerRef.current = null\n      }, timeout)\n    },\n    [timeout],\n  )\n\n  return { copied, copy }\n}\n\nexport interface CopyButtonProps extends Omit<ButtonProps, 'value' | 'children'> {\n  /** 要复制到剪贴板的文本 */\n  value: string\n  /** 默认按钮文案（size=\"icon\" 时自动隐藏文字） */\n  label?: React.ReactNode\n  /** 复制成功后的文案 */\n  copiedLabel?: React.ReactNode\n  /** 复制状态的保持时长（毫秒） */\n  timeout?: number\n  /** 自定义复制前图标 */\n  icon?: React.ReactNode\n  /** 复制成功后回调 */\n  onCopied?: (value: string) => void\n}\n\nexport function CopyButton({\n  value,\n  label = '复制',\n  copiedLabel = '已复制',\n  timeout = 1600,\n  icon,\n  onCopied,\n  variant = 'secondary',\n  size = 'sm',\n  onClick,\n  className,\n  'aria-label': ariaLabel,\n  ...props\n}: CopyButtonProps) {\n  const { copied, copy } = useCopyToClipboard(timeout)\n  const isIconOnly = size === 'icon'\n  const iconSize = size === 'lg' ? 16 : 14\n\n  return (\n    <Button\n      data-slot=\"copy-button\"\n      data-copied={copied ? '' : undefined}\n      variant={variant}\n      size={size}\n      aria-label={ariaLabel ?? (isIconOnly ? (copied ? '已复制' : '复制') : undefined)}\n      onClick={(e) => {\n        void copy(value)\n        onCopied?.(value)\n        onClick?.(e)\n      }}\n      className={cn(className)}\n      {...props}\n    >\n      {copied ? (\n        <Check size={iconSize} weight=\"bold\" />\n      ) : (\n        (icon ?? <Copy size={iconSize} weight=\"bold\" />)\n      )}\n      {!isIconOnly && <span>{copied ? copiedLabel : label}</span>}\n    </Button>\n  )\n}\n"
+    }
+  ]
+}

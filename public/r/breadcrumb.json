@@ -1,0 +1,25 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "breadcrumb",
+  "type": "registry:ui",
+  "title": "Breadcrumb (面包屑)",
+  "description": "展示当前页面层级路径的导航条。",
+  "dependencies": [
+    "@base-ui/react",
+    "@phosphor-icons/react",
+    "cn"
+  ],
+  "registryDependencies": [
+    "@glaze/style"
+  ],
+  "categories": [
+    "navigation"
+  ],
+  "files": [
+    {
+      "path": "registry/glaze/ui/breadcrumb.tsx",
+      "type": "registry:ui",
+      "content": "import * as React from 'react'\nimport { useRender } from '@base-ui/react/use-render'\nimport { CaretRight, DotsThree } from '@phosphor-icons/react'\nimport { cn } from 'cn'\n\nexport interface BreadcrumbProps extends React.ComponentProps<'nav'> {\n  /** 屏幕阅读器标签 */\n  'aria-label'?: string\n}\n\nexport function Breadcrumb({ 'aria-label': ariaLabel = '面包屑导航', ...props }: BreadcrumbProps) {\n  return <nav data-slot=\"breadcrumb\" aria-label={ariaLabel} {...props} />\n}\n\nexport function BreadcrumbList({ className, ...props }: React.ComponentProps<'ol'>) {\n  return (\n    <ol\n      data-slot=\"breadcrumb-list\"\n      className={cn(\n        'm-0 flex flex-wrap items-center gap-1.5 p-0 text-[14px] leading-5 text-glaze-n600 list-none',\n        className,\n      )}\n      {...props}\n    />\n  )\n}\n\nexport function BreadcrumbItem({ className, ...props }: React.ComponentProps<'li'>) {\n  return (\n    <li\n      data-slot=\"breadcrumb-item\"\n      className={cn('inline-flex min-w-0 items-center gap-1.5', className)}\n      {...props}\n    />\n  )\n}\n\nexport interface BreadcrumbLinkProps extends useRender.ComponentProps<'a'> {}\n\n/** 面包屑可点击项；搭配路由或按钮用 `render={<button onClick={…} />}`。 */\nexport function BreadcrumbLink({ render, className, ...props }: BreadcrumbLinkProps) {\n  return useRender({\n    defaultTagName: 'a',\n    render,\n    props: {\n      'data-slot': 'breadcrumb-link',\n      className: cn(\n        'inline-flex cursor-pointer items-center gap-1.5 truncate font-medium text-glaze-n600 no-underline transition-colors duration-150 outline-none hover:text-glaze-n900 focus-visible:rounded-full focus-visible:ring-2 focus-visible:ring-glaze-periwinkle-500',\n        className,\n      ),\n      ...props,\n    },\n  })\n}\n\nexport function BreadcrumbPage({ className, ...props }: React.ComponentProps<'span'>) {\n  return (\n    <span\n      data-slot=\"breadcrumb-page\"\n      role=\"link\"\n      aria-disabled=\"true\"\n      aria-current=\"page\"\n      className={cn(\n        'inline-flex min-w-0 items-center gap-1.5 truncate font-glaze-display font-semibold text-glaze-n900',\n        className,\n      )}\n      {...props}\n    />\n  )\n}\n\nexport function BreadcrumbSeparator({\n  children,\n  className,\n  ...props\n}: React.ComponentProps<'li'>) {\n  return (\n    <li\n      data-slot=\"breadcrumb-separator\"\n      role=\"presentation\"\n      aria-hidden=\"true\"\n      className={cn('inline-flex shrink-0 items-center text-glaze-n300', className)}\n      {...props}\n    >\n      {children ?? <CaretRight size={14} weight=\"bold\" />}\n    </li>\n  )\n}\n\nexport function BreadcrumbEllipsis({ className, ...props }: React.ComponentProps<'span'>) {\n  return (\n    <span\n      data-slot=\"breadcrumb-ellipsis\"\n      role=\"presentation\"\n      aria-hidden=\"true\"\n      className={cn(\n        'inline-flex h-6 w-6 items-center justify-center rounded-full text-glaze-n500',\n        className,\n      )}\n      {...props}\n    >\n      <DotsThree size={16} weight=\"bold\" />\n      <span className=\"sr-only\">更多层级</span>\n    </span>\n  )\n}\n"
+    }
+  ]
+}

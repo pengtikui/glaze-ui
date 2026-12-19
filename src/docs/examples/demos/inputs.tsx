@@ -23,11 +23,37 @@ import {
   Trash,
   X,
 } from '@phosphor-icons/react'
+import { addDays } from 'date-fns'
 import { Button } from '@/components/ui/button'
 import { Checkbox } from '@/components/ui/checkbox'
 import { CheckboxGroup } from '@/components/ui/checkbox-group'
+import { CopyButton } from '@/components/ui/copy-button'
+import {
+  DatePicker,
+  DatePickerCalendar,
+  DatePickerClear,
+  DatePickerContent,
+  DatePickerPreset,
+  DatePickerPresets,
+  DatePickerTrigger,
+  DatePickerValue,
+  DateRangePicker,
+  type DateRange,
+} from '@/components/ui/date-picker'
 import { Field, FieldDescription, FieldError, FieldLabel } from '@/components/ui/field'
 import { FieldLegend, FieldSet } from '@/components/ui/fieldset'
+import {
+  FileUpload,
+  FileUploadClear,
+  FileUploadDropzone,
+  FileUploadItem,
+  FileUploadItemDelete,
+  FileUploadItemMetadata,
+  FileUploadItemPreview,
+  FileUploadItemProgress,
+  FileUploadList,
+  FileUploadTrigger,
+} from '@/components/ui/file-upload'
 import {
   Form,
   FormControl,
@@ -1585,6 +1611,87 @@ function FormSubmitMetaDemo() {
         )}
       </div>
     </Form>
+  )
+}
+
+function FileUploadInteractiveDemo() {
+  const [files, setFiles] = React.useState<File[]>(() => [
+    new File(['quarterly-report'], 'Q4-运营报表.pdf', { type: 'application/pdf' }),
+    new File(['schema'], 'orders-migration.sql', { type: 'text/plain' }),
+  ])
+
+  return (
+    <FileUpload
+      value={files}
+      onValueChange={setFiles}
+      maxFiles={5}
+      className="w-full max-w-md"
+    >
+      <FileUploadDropzone />
+      <FileUploadList>
+        {files.map((file, idx) => (
+          <FileUploadItem
+            key={`${file.name}-${idx}`}
+            value={file}
+            status={idx === 0 ? 'done' : 'uploading'}
+            progress={idx === 0 ? 100 : 64}
+          >
+            <FileUploadItemPreview />
+            <div className="flex min-w-0 flex-1 flex-col">
+              <FileUploadItemMetadata />
+              {idx === 1 && <FileUploadItemProgress />}
+            </div>
+            <FileUploadItemDelete />
+          </FileUploadItem>
+        ))}
+      </FileUploadList>
+      <div className="flex items-center justify-between">
+        <FileUploadTrigger>选择文件</FileUploadTrigger>
+        <FileUploadClear />
+      </div>
+    </FileUpload>
+  )
+}
+
+function DatePickerSingleDemo() {
+  const [date, setDate] = React.useState<Date | undefined>(new Date(2026, 10, 18))
+  return (
+    <DatePicker value={date} onValueChange={setDate}>
+      <DatePickerTrigger className="w-56">
+        <DatePickerValue placeholder="选择发布日期" />
+      </DatePickerTrigger>
+      <DatePickerContent>
+        <DatePickerCalendar />
+        <DatePickerPresets>
+          <DatePickerPreset value={new Date(2026, 10, 18)}>今天</DatePickerPreset>
+          <DatePickerPreset value={addDays(new Date(2026, 10, 18), 7)}>一周后</DatePickerPreset>
+          <DatePickerClear className="ml-auto" />
+        </DatePickerPresets>
+      </DatePickerContent>
+    </DatePicker>
+  )
+}
+
+function DateRangePickerDemo() {
+  const [range, setRange] = React.useState<DateRange | undefined>({
+    from: new Date(2026, 10, 10),
+    to: new Date(2026, 10, 24),
+  })
+  const anchor = new Date(2026, 10, 29)
+  return (
+    <DateRangePicker value={range} onValueChange={setRange} accent="sky">
+      <DatePickerTrigger className="w-72">
+        <DatePickerValue placeholder="选择统计区间" />
+      </DatePickerTrigger>
+      <DatePickerContent>
+        <DatePickerCalendar />
+        <DatePickerPresets>
+          <DatePickerPreset value={{ from: addDays(anchor, -6), to: anchor }}>近 7 天</DatePickerPreset>
+          <DatePickerPreset value={{ from: addDays(anchor, -29), to: anchor }}>近 30 天</DatePickerPreset>
+          <DatePickerClear className="ml-auto" />
+        </DatePickerPresets>
+      </DatePickerContent>
+    </DateRangePicker>
   )
 }
 
@@ -3926,6 +4033,163 @@ export function Example() {
         </FormSubscribe>
       </div>
     </Form>
+  )
+}`,
+      },
+    ],
+  },
+
+  'copy-button': {
+    hero: {
+      render: () => (
+        <div className="flex flex-wrap items-center gap-3">
+          <CopyButton value="pnpm dlx shadcn@latest add @glaze/copy-button" />
+          <CopyButton value="glaze_live_9f2a8c" variant="primary" label="复制密钥" />
+          <CopyButton value="https://glaze.dev" size="icon" variant="soft" hue="periwinkle" />
+        </div>
+      ),
+      code: `import { CopyButton } from '@/components/ui/copy-button'
+
+export function Example() {
+  return (
+    <div className="flex items-center gap-3">
+      <CopyButton value="pnpm dlx shadcn@latest add @glaze/copy-button" />
+      <CopyButton value="glaze_live_9f2a8c" variant="primary" label="复制密钥" />
+      <CopyButton value="https://glaze.dev" size="icon" variant="soft" hue="periwinkle" />
+    </div>
+  )
+}`,
+    },
+    examples: [
+      {
+        id: 'copy-field',
+        title: '搭配 InputGroup 做复制框',
+        render: () => (
+          <InputGroup className="max-w-md pr-1.5">
+            <InputGroupInput readOnly value="https://api.example.com/webhooks/v1/orders" />
+            <InputGroupAddon align="inline-end">
+              <CopyButton value="https://api.example.com/webhooks/v1/orders" size="sm" />
+            </InputGroupAddon>
+          </InputGroup>
+        ),
+        code: `import { CopyButton } from '@/components/ui/copy-button'
+import { InputGroup, InputGroupAddon, InputGroupInput } from '@/components/ui/input'
+
+export function Example() {
+  return (
+    <InputGroup className="max-w-md pr-1.5">
+      <InputGroupInput readOnly value="https://api.example.com/webhooks/v1/orders" />
+      <InputGroupAddon align="inline-end">
+        <CopyButton value="https://api.example.com/webhooks/v1/orders" size="sm" />
+      </InputGroupAddon>
+    </InputGroup>
+  )
+}`,
+      },
+    ],
+  },
+
+  'file-upload': {
+    hero: {
+      render: () => <FileUploadInteractiveDemo />,
+      code: `import * as React from 'react'
+import {
+  FileUpload,
+  FileUploadClear,
+  FileUploadDropzone,
+  FileUploadItem,
+  FileUploadItemDelete,
+  FileUploadItemMetadata,
+  FileUploadItemPreview,
+  FileUploadList,
+  FileUploadTrigger,
+} from '@/components/ui/file-upload'
+
+export function Example() {
+  const [files, setFiles] = React.useState<File[]>([])
+  return (
+    <FileUpload value={files} onValueChange={setFiles} maxFiles={5}>
+      <FileUploadDropzone />
+      <FileUploadList>
+        {files.map((file, i) => (
+          <FileUploadItem key={i} value={file}>
+            <FileUploadItemPreview />
+            <FileUploadItemMetadata />
+            <FileUploadItemDelete />
+          </FileUploadItem>
+        ))}
+      </FileUploadList>
+      <div className="flex items-center justify-between">
+        <FileUploadTrigger>选择文件</FileUploadTrigger>
+        <FileUploadClear />
+      </div>
+    </FileUpload>
+  )
+}`,
+    },
+    examples: [],
+  },
+
+  'date-picker': {
+    hero: {
+      render: () => <DatePickerSingleDemo />,
+      code: `import * as React from 'react'
+import {
+  DatePicker,
+  DatePickerCalendar,
+  DatePickerContent,
+  DatePickerTrigger,
+  DatePickerValue,
+} from '@/components/ui/date-picker'
+
+export function Example() {
+  const [date, setDate] = React.useState<Date | undefined>(new Date())
+  return (
+    <DatePicker value={date} onValueChange={setDate}>
+      <DatePickerTrigger className="w-56">
+        <DatePickerValue placeholder="选择发布日期" />
+      </DatePickerTrigger>
+      <DatePickerContent>
+        <DatePickerCalendar />
+      </DatePickerContent>
+    </DatePicker>
+  )
+}`,
+    },
+    examples: [
+      {
+        id: 'date-range',
+        title: '日期区间与预设',
+        render: () => <DateRangePickerDemo />,
+        code: `import * as React from 'react'
+import { addDays } from 'date-fns'
+import {
+  DatePickerCalendar,
+  DatePickerContent,
+  DatePickerPreset,
+  DatePickerPresets,
+  DatePickerTrigger,
+  DatePickerValue,
+  DateRangePicker,
+  type DateRange,
+} from '@/components/ui/date-picker'
+
+export function Example() {
+  const [range, setRange] = React.useState<DateRange | undefined>()
+  const today = new Date()
+  return (
+    <DateRangePicker value={range} onValueChange={setRange} accent="sky">
+      <DatePickerTrigger className="w-72">
+        <DatePickerValue placeholder="选择统计区间" />
+      </DatePickerTrigger>
+      <DatePickerContent>
+        <DatePickerCalendar />
+        <DatePickerPresets>
+          <DatePickerPreset value={{ from: addDays(today, -6), to: today }}>近 7 天</DatePickerPreset>
+          <DatePickerPreset value={{ from: addDays(today, -29), to: today }}>近 30 天</DatePickerPreset>
+        </DatePickerPresets>
+      </DatePickerContent>
+    </DateRangePicker>
   )
 }`,
       },

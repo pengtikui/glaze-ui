@@ -27,7 +27,6 @@ import {
   AiArtifact,
   AiArtifactActions,
   AiArtifactContent,
-  AiArtifactCopyButton,
   AiArtifactHeader,
   AiArtifactHeading,
   AiArtifactTitle,
@@ -107,7 +106,6 @@ import {
 import {
   Conversation,
   ConversationContent,
-  ConversationEmptyState,
   ConversationScrollButton,
   Message,
   MessageAvatar,
@@ -115,6 +113,13 @@ import {
   MessageContent,
   MessageQuickToolbar,
 } from '@/components/ui/conversation'
+import { CopyButton } from '@/components/ui/copy-button'
+import {
+  EmptyState,
+  EmptyStateActions,
+  EmptyStateIcon,
+  EmptyStateTitle,
+} from '@/components/ui/empty-state'
 import { Grid } from '@/components/ui/grid'
 import { HueTag } from '@/components/ui/hue-tag'
 import {
@@ -691,24 +696,28 @@ export function AiStudioDemoPage() {
             <Conversation className="min-h-0 flex-1">
               <ConversationContent>
                 {activeSession !== 's-1' && dynamicTurns.length === 0 ? (
-                  <ConversationEmptyState
-                    title={SESSIONS.find((s) => s.id === activeSession)?.title}
-                  >
-                    <AiSuggestions>
-                      <AiSuggestion
-                        suggestion="生成延迟诊断报告"
-                        variant="tinted"
-                        hue="sky"
-                        onSelect={(s) => handleSend(s)}
-                      />
-                      <AiSuggestion
-                        suggestion="写一条查本周订单量的 SQL"
-                        variant="tinted"
-                        hue="periwinkle"
-                        onSelect={(s) => handleSend(s)}
-                      />
-                    </AiSuggestions>
-                  </ConversationEmptyState>
+                  <EmptyState size="lg" className="flex-1">
+                    <EmptyStateIcon icon={Sparkles} hue="periwinkle" />
+                    <EmptyStateTitle>
+                      {SESSIONS.find((s) => s.id === activeSession)?.title ?? '开始新对话'}
+                    </EmptyStateTitle>
+                    <EmptyStateActions>
+                      <AiSuggestions>
+                        <AiSuggestion
+                          suggestion="生成延迟诊断报告"
+                          variant="tinted"
+                          hue="sky"
+                          onSelect={(s) => handleSend(s)}
+                        />
+                        <AiSuggestion
+                          suggestion="写一条查本周订单量的 SQL"
+                          variant="tinted"
+                          hue="periwinkle"
+                          onSelect={(s) => handleSend(s)}
+                        />
+                      </AiSuggestions>
+                    </EmptyStateActions>
+                  </EmptyState>
                 ) : (
                   <>
                     {/* Turn 1: User */}
@@ -1037,8 +1046,8 @@ export function AiStudioDemoPage() {
                     </AiArtifactHeading>
                     <AiArtifactActions>
                       <AiArtifactViewToggle />
-                      <AiArtifactCopyButton
-                        text={STUDIO_FILES['order-api/migrations/add_orders_index.sql'].code}
+                      <CopyButton
+                        value={STUDIO_FILES['order-api/migrations/add_orders_index.sql'].code}
                       />
                     </AiArtifactActions>
                   </AiArtifactHeader>

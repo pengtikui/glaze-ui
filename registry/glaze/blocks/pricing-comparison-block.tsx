@@ -4,6 +4,7 @@ import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '@/
 import { Button } from '@/components/ui/button'
 import { HueTag } from '@/components/ui/hue-tag'
 import { NumberField } from '@/components/ui/number-field'
+import { RollingNumber } from '@/components/ui/rolling-number'
 import { SegmentedControl } from '@/components/ui/segmented-control'
 import { Tile } from '@/components/ui/tile'
 import { useToast } from '@/components/ui/toast'
@@ -125,7 +126,11 @@ export function PricingComparisonBlock({
 
                 <div className="flex items-baseline gap-1.5">
                   <span className="font-glaze-display text-[32px] leading-[36px] font-bold tracking-[-0.02em] tabular-nums">
-                    {unitPrice === 0 ? '免费' : `¥${unitPrice}`}
+                    {unitPrice === 0 ? (
+                      '免费'
+                    ) : (
+                      <RollingNumber value={unitPrice} prefix="¥" />
+                    )}
                   </span>
                   {unitPrice > 0 && (
                     <span className="text-[14px] leading-[20px]" style={{ color: theme.soft }}>
@@ -136,7 +141,13 @@ export function PricingComparisonBlock({
 
                 <p className="m-0 text-[14px] leading-[20px]" style={{ color: theme.soft }}>
                   {plan.desc}
-                  {unitPrice > 0 && ` · ${seatCount} 席位合计 ¥${total.toLocaleString('zh-CN')}/月`}
+                  {unitPrice > 0 && (
+                    <>
+                      {' · '}
+                      {seatCount} 席位合计 <RollingNumber value={total} prefix="¥" />
+                      /月
+                    </>
+                  )}
                 </p>
 
                 <ul className="m-0 mt-2 flex list-none flex-col gap-2.5 p-0 text-[14px] leading-[20px]">

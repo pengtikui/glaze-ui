@@ -719,6 +719,99 @@
       ]
     },
     {
+      "name": "skeleton",
+      "type": "registry:ui",
+      "title": "Skeleton (骨架屏)",
+      "description": "内容加载时的占位块，自动适配卡片底色。",
+      "dependencies": [
+        "cn"
+      ],
+      "registryDependencies": [
+        "@glaze/style",
+        "@glaze/tile",
+        "@glaze/tokens"
+      ],
+      "categories": [
+        "primitives"
+      ],
+      "files": [
+        {
+          "path": "registry/glaze/ui/skeleton.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "empty-state",
+      "type": "registry:ui",
+      "title": "EmptyState (空状态)",
+      "description": "列表、表格或对话无内容时的占位提示与操作入口。",
+      "dependencies": [
+        "cn",
+        "kubai-icons-react"
+      ],
+      "registryDependencies": [
+        "@glaze/feature-icon",
+        "@glaze/style",
+        "@glaze/tile",
+        "@glaze/tokens"
+      ],
+      "categories": [
+        "primitives"
+      ],
+      "files": [
+        {
+          "path": "registry/glaze/ui/empty-state.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "kbd",
+      "type": "registry:ui",
+      "title": "Kbd (快捷键)",
+      "description": "展示键盘按键与组合快捷键的标签。",
+      "dependencies": [
+        "cn"
+      ],
+      "registryDependencies": [
+        "@glaze/style",
+        "@glaze/tile",
+        "@glaze/tokens"
+      ],
+      "categories": [
+        "primitives"
+      ],
+      "files": [
+        {
+          "path": "registry/glaze/ui/kbd.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "rolling-number",
+      "type": "registry:ui",
+      "title": "RollingNumber (滚动数字)",
+      "description": "数值变化时平滑过渡的等宽数字显示。",
+      "dependencies": [
+        "cn",
+        "motion"
+      ],
+      "registryDependencies": [
+        "@glaze/tokens"
+      ],
+      "categories": [
+        "primitives"
+      ],
+      "files": [
+        {
+          "path": "registry/glaze/ui/rolling-number.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "button",
       "type": "registry:ui",
       "title": "Button (按钮)",
@@ -1064,6 +1157,7 @@
         "cn"
       ],
       "registryDependencies": [
+        "@glaze/alert",
         "@glaze/button",
         "@glaze/style"
       ],
@@ -1099,6 +1193,82 @@
       "files": [
         {
           "path": "registry/glaze/ui/calendar.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "copy-button",
+      "type": "registry:ui",
+      "title": "CopyButton (复制按钮)",
+      "description": "点击复制文本并显示已复制反馈。",
+      "dependencies": [
+        "@phosphor-icons/react",
+        "cn"
+      ],
+      "registryDependencies": [
+        "@glaze/button"
+      ],
+      "categories": [
+        "inputs"
+      ],
+      "files": [
+        {
+          "path": "registry/glaze/ui/copy-button.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "file-upload",
+      "type": "registry:ui",
+      "title": "FileUpload (文件上传)",
+      "description": "支持拖拽、类型体积校验与进度列表的文件上传。",
+      "dependencies": [
+        "@base-ui/react",
+        "@phosphor-icons/react",
+        "cn"
+      ],
+      "registryDependencies": [
+        "@glaze/button",
+        "@glaze/item-icon",
+        "@glaze/motion",
+        "@glaze/progress",
+        "@glaze/style",
+        "@glaze/tokens"
+      ],
+      "categories": [
+        "inputs"
+      ],
+      "files": [
+        {
+          "path": "registry/glaze/ui/file-upload.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "date-picker",
+      "type": "registry:ui",
+      "title": "DatePicker (日期选择)",
+      "description": "点击弹出日历的日期与区间选择器，支持快捷预设。",
+      "dependencies": [
+        "@phosphor-icons/react",
+        "cn",
+        "date-fns"
+      ],
+      "registryDependencies": [
+        "@glaze/calendar",
+        "@glaze/motion",
+        "@glaze/popover",
+        "@glaze/style"
+      ],
+      "categories": [
+        "inputs"
+      ],
+      "files": [
+        {
+          "path": "registry/glaze/ui/date-picker.tsx",
           "type": "registry:ui"
         }
       ]
@@ -1189,6 +1359,7 @@
         "cn"
       ],
       "registryDependencies": [
+        "@glaze/kbd",
         "@glaze/motion",
         "@glaze/style"
       ],
@@ -1213,6 +1384,7 @@
         "cn"
       ],
       "registryDependencies": [
+        "@glaze/kbd",
         "@glaze/motion",
         "@glaze/style"
       ],
@@ -1530,6 +1702,30 @@
       ]
     },
     {
+      "name": "alert",
+      "type": "registry:ui",
+      "title": "Alert (提示横幅)",
+      "description": "行内状态提示条，支持 5 种语义状态与操作按钮。",
+      "dependencies": [
+        "@phosphor-icons/react",
+        "cn"
+      ],
+      "registryDependencies": [
+        "@glaze/motion",
+        "@glaze/style",
+        "@glaze/tokens"
+      ],
+      "categories": [
+        "overlays"
+      ],
+      "files": [
+        {
+          "path": "registry/glaze/ui/alert.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "tabs",
       "type": "registry:ui",
       "title": "Tabs (标签页)",
@@ -1716,11 +1912,13 @@
       "registryDependencies": [
         "@glaze/button",
         "@glaze/checkbox",
+        "@glaze/empty-state",
         "@glaze/input",
-        "@glaze/motion",
+        "@glaze/pagination",
         "@glaze/popover",
         "@glaze/segmented-control",
         "@glaze/select",
+        "@glaze/skeleton",
         "@glaze/style",
         "@glaze/table"
       ],
@@ -1748,6 +1946,7 @@
         "@glaze/button",
         "@glaze/motion",
         "@glaze/popover",
+        "@glaze/skeleton",
         "@glaze/style",
         "@glaze/tooltip"
       ],
@@ -1781,6 +1980,53 @@
       "files": [
         {
           "path": "registry/glaze/ui/resizable.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "breadcrumb",
+      "type": "registry:ui",
+      "title": "Breadcrumb (面包屑)",
+      "description": "展示当前页面层级路径的导航条。",
+      "dependencies": [
+        "@base-ui/react",
+        "@phosphor-icons/react",
+        "cn"
+      ],
+      "registryDependencies": [
+        "@glaze/style"
+      ],
+      "categories": [
+        "navigation"
+      ],
+      "files": [
+        {
+          "path": "registry/glaze/ui/breadcrumb.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "pagination",
+      "type": "registry:ui",
+      "title": "Pagination (分页)",
+      "description": "独立的胶囊页码导航，支持首页、末页与省略折叠。",
+      "dependencies": [
+        "@base-ui/react",
+        "@phosphor-icons/react",
+        "cn"
+      ],
+      "registryDependencies": [
+        "@glaze/motion",
+        "@glaze/style"
+      ],
+      "categories": [
+        "navigation"
+      ],
+      "files": [
+        {
+          "path": "registry/glaze/ui/pagination.tsx",
           "type": "registry:ui"
         }
       ]
@@ -2025,11 +2271,10 @@
       "description": "AI 对话的消息列表和气泡。",
       "dependencies": [
         "@phosphor-icons/react",
-        "cn",
-        "kubai-icons-react"
+        "cn"
       ],
       "registryDependencies": [
-        "@glaze/feature-icon",
+        "@glaze/copy-button",
         "@glaze/motion",
         "@glaze/style",
         "@glaze/tokens"
@@ -2225,6 +2470,7 @@
         "cn"
       ],
       "registryDependencies": [
+        "@glaze/copy-button",
         "@glaze/motion",
         "@glaze/status-pill",
         "@glaze/style"
@@ -3368,11 +3614,8 @@
       "type": "registry:component",
       "title": "S36 二维码名片 (SocialQrCard)",
       "description": "二维码名片（S36 · 尺寸 S）— 品牌徽章 · 自适应点阵码 · 账号一键复制",
-      "dependencies": [
-        "@phosphor-icons/react"
-      ],
       "registryDependencies": [
-        "@glaze/motion",
+        "@glaze/copy-button",
         "@glaze/social",
         "@glaze/style",
         "@glaze/tile",
@@ -4296,9 +4539,8 @@
       ],
       "registryDependencies": [
         "@glaze/button",
-        "@glaze/calendar",
+        "@glaze/date-picker",
         "@glaze/motion",
-        "@glaze/popover",
         "@glaze/style",
         "@glaze/tile",
         "@glaze/tokens"
@@ -4387,6 +4629,7 @@
       ],
       "registryDependencies": [
         "@glaze/avatar",
+        "@glaze/copy-button",
         "@glaze/motion",
         "@glaze/status-dot",
         "@glaze/style",
@@ -5861,6 +6104,7 @@
       "title": "L24 K 线 (CandlestickChartCard)",
       "description": "K 线（L24 · 尺寸 L）— 周期分段切换 · 开/高/低/量 · 蜡烛图 + MA5 + 成交量条 · 悬停十字线",
       "registryDependencies": [
+        "@glaze/empty-state",
         "@glaze/segmented-control",
         "@glaze/style",
         "@glaze/tile",
@@ -5913,6 +6157,7 @@
         "cn"
       ],
       "registryDependencies": [
+        "@glaze/empty-state",
         "@glaze/segmented-control",
         "@glaze/spark-chart",
         "@glaze/style",
@@ -6225,6 +6470,7 @@
       ],
       "registryDependencies": [
         "@glaze/command",
+        "@glaze/kbd",
         "@glaze/motion",
         "@glaze/style",
         "@glaze/tile",
@@ -6326,6 +6572,7 @@
       "registryDependencies": [
         "@glaze/ai-artifact",
         "@glaze/ai-code-block",
+        "@glaze/copy-button",
         "@glaze/hue-tag",
         "@glaze/status-pill",
         "@glaze/style",
@@ -6443,6 +6690,7 @@
       ],
       "registryDependencies": [
         "@glaze/avatar",
+        "@glaze/copy-button",
         "@glaze/motion",
         "@glaze/social",
         "@glaze/status-dot",
@@ -6471,6 +6719,7 @@
       "description": "行情筛选（F20 · 尺寸 F）— 搜索 + 板块筛选 · 现价/涨跌幅/成交量/市值/市盈率 · 近 7 日走势 · 分页",
       "registryDependencies": [
         "@glaze/data-table",
+        "@glaze/empty-state",
         "@glaze/hue-tag",
         "@glaze/spark-chart",
         "@glaze/status-pill",
@@ -6556,16 +6805,14 @@
       "title": "指标总览 (DashboardKpiOverviewBlock)",
       "description": "仪表盘顶部的一组指标卡，带时间范围切换。",
       "dependencies": [
-        "@phosphor-icons/react",
-        "date-fns"
+        "@phosphor-icons/react"
       ],
       "registryDependencies": [
         "@glaze/area-trend-card",
         "@glaze/button",
-        "@glaze/calendar",
+        "@glaze/date-picker",
         "@glaze/grid",
         "@glaze/metric-card",
-        "@glaze/popover",
         "@glaze/segmented-control",
         "@glaze/spark-area-card",
         "@glaze/status-card",
@@ -6636,6 +6883,7 @@
         "@glaze/button",
         "@glaze/hue-tag",
         "@glaze/number-field",
+        "@glaze/rolling-number",
         "@glaze/segmented-control",
         "@glaze/style",
         "@glaze/tile",
@@ -6735,6 +6983,7 @@
         "@glaze/ai-context-meter",
         "@glaze/ai-suggestions",
         "@glaze/conversation",
+        "@glaze/copy-button",
         "@glaze/prompt-input",
         "@glaze/reasoning",
         "@glaze/resizable",
@@ -7283,6 +7532,7 @@
         "@glaze/alert-banner-card",
         "@glaze/area-trend-card",
         "@glaze/avatar",
+        "@glaze/breadcrumb",
         "@glaze/button",
         "@glaze/checklist-card",
         "@glaze/code-deploy-card",
@@ -7301,6 +7551,7 @@
         "@glaze/input",
         "@glaze/interactive-analytics-card",
         "@glaze/kanban-mini-card",
+        "@glaze/kbd",
         "@glaze/kpi-strip-card",
         "@glaze/leaderboard-card",
         "@glaze/members-card",
@@ -7366,6 +7617,8 @@
         "@glaze/button",
         "@glaze/chain-of-thought",
         "@glaze/conversation",
+        "@glaze/copy-button",
+        "@glaze/empty-state",
         "@glaze/feature-icon",
         "@glaze/grid",
         "@glaze/hue-tag",

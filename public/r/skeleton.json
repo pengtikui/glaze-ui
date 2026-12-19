@@ -1,0 +1,25 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "skeleton",
+  "type": "registry:ui",
+  "title": "Skeleton (骨架屏)",
+  "description": "内容加载时的占位块，自动适配卡片底色。",
+  "dependencies": [
+    "cn"
+  ],
+  "registryDependencies": [
+    "@glaze/style",
+    "@glaze/tile",
+    "@glaze/tokens"
+  ],
+  "categories": [
+    "primitives"
+  ],
+  "files": [
+    {
+      "path": "registry/glaze/ui/skeleton.tsx",
+      "type": "registry:ui",
+      "content": "import * as React from 'react'\nimport { cn } from 'cn'\nimport { useTileTheme } from '@/components/ui/tile'\nimport { alpha } from '@/lib/tokens'\n\nexport type SkeletonVariant = 'pulse' | 'shimmer'\nexport type SkeletonShape = 'pill' | 'box' | 'circle' | 'tile'\n\nexport interface SkeletonProps extends React.ComponentProps<'div'> {\n  /** 动效方式：pulse 呼吸闪烁，shimmer 扫光 */\n  variant?: SkeletonVariant\n  /** 形状圆角：pill 胶囊、box 内圆角、circle 正圆、tile 卡片圆角 */\n  shape?: SkeletonShape\n}\n\nconst SHAPE_CLASSES: Record<SkeletonShape, string> = {\n  pill: 'rounded-full',\n  box: 'rounded-inner',\n  circle: 'aspect-square rounded-full',\n  tile: 'rounded-tile',\n}\n\nexport function Skeleton({\n  variant = 'pulse',\n  shape = 'pill',\n  className,\n  style,\n  ...props\n}: SkeletonProps) {\n  const theme = useTileTheme()\n  const isTintedTile = theme.id !== 'white'\n\n  return (\n    <div\n      data-slot=\"skeleton\"\n      data-variant={variant}\n      data-shape={shape}\n      aria-hidden=\"true\"\n      className={cn(\n        'relative overflow-hidden',\n        !isTintedTile && 'bg-glaze-n100',\n        variant === 'pulse' ? 'animate-pulse' : 'animate-glaze-skeleton',\n        SHAPE_CLASSES[shape],\n        className,\n      )}\n      style={\n        isTintedTile\n          ? { backgroundColor: alpha(theme.ink, theme.dark ? 14 : 10), ...style }\n          : style\n      }\n      {...props}\n    />\n  )\n}\n\nexport interface SkeletonTextProps extends React.ComponentProps<'div'> {\n  /** 占位行数 */\n  lines?: number\n  /** 动效方式 */\n  variant?: SkeletonVariant\n}\n\n/** 多行文字骨架占位，最后一行自动缩短。 */\nexport function SkeletonText({\n  lines = 3,\n  variant = 'pulse',\n  className,\n  ...props\n}: SkeletonTextProps) {\n  const count = Math.max(1, lines)\n  return (\n    <div\n      data-slot=\"skeleton-text\"\n      aria-hidden=\"true\"\n      className={cn('flex w-full flex-col gap-2.5', className)}\n      {...props}\n    >\n      {Array.from({ length: count }).map((_, index) => (\n        <Skeleton\n          key={index}\n          variant={variant}\n          className={cn('h-3.5', count > 1 && index === count - 1 ? 'w-3/5' : 'w-full')}\n        />\n      ))}\n    </div>\n  )\n}\n"
+    }
+  ]
+}

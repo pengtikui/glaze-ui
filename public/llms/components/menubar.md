@@ -81,7 +81,7 @@ Inherits standard Base UI / HTML element props.
 
 ### MenubarShortcut
 
-Extends: `React.ComponentProps<'span'>`
+Extends: `React.ComponentProps<typeof MenuShortcut>`
 
 Inherits standard Base UI / HTML element props.
 
@@ -205,7 +205,7 @@ export function MenubarSeparator(props: React.ComponentProps<typeof MenuSeparato
   return <MenuSeparator data-slot="menubar-separator" {...props} />
 }
 
-export function MenubarShortcut(props: React.ComponentProps<'span'>) {
+export function MenubarShortcut(props: React.ComponentProps<typeof MenuShortcut>) {
   return <MenuShortcut data-slot="menubar-shortcut" {...props} />
 }
 

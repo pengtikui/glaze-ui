@@ -1,4 +1,5 @@
 import * as React from 'react'
+import { EmptyState, EmptyStateDescription } from '@/components/ui/empty-state'
 import { SegmentedControl } from '@/components/ui/segmented-control'
 import { Tile } from '@/components/ui/tile'
 import {
@@ -420,12 +421,9 @@ export function CandlestickChartCard({
           </div>
         </>
       ) : (
-        <div
-          className="flex flex-1 items-center justify-center text-[14px]"
-          style={{ color: theme.soft }}
-        >
-          暂无行情数据
-        </div>
+        <EmptyState size="sm" className="flex-1">
+          <EmptyStateDescription>暂无行情数据</EmptyStateDescription>
+        </EmptyState>
       )}
     </Tile>
   )

@@ -4,7 +4,6 @@ import {
   DataTable,
   DataTableColumnToggle,
   DataTableDescription,
-  DataTableEmpty,
   DataTableFacetFilter,
   DataTableHeader,
   DataTablePagination,
@@ -15,6 +14,13 @@ import {
   useDataTable,
   type DataTableColumnDef,
 } from '@/components/ui/data-table'
+import {
+  EmptyState,
+  EmptyStateActions,
+  EmptyStateDescription,
+  EmptyStateIcon,
+  EmptyStateTitle,
+} from '@/components/ui/empty-state'
 import { HueTag } from '@/components/ui/hue-tag'
 import { SparkChart } from '@/components/ui/spark-chart'
 import { StatusPill } from '@/components/ui/status-pill'
@@ -228,9 +234,14 @@ export function StockScreenerCard({
         className="min-w-[860px]"
         onRowClick={onSelect ? (row) => onSelect(row.symbol) : undefined}
         empty={
-          <DataTableEmpty title="没有匹配的股票" description="换个代码、名称或板块再试试。">
-            <DataTableResetFilters table={table} />
-          </DataTableEmpty>
+          <EmptyState size="sm">
+            <EmptyStateIcon hue="periwinkle" />
+            <EmptyStateTitle>没有匹配的股票</EmptyStateTitle>
+            <EmptyStateDescription>换个代码、名称或板块再试试。</EmptyStateDescription>
+            <EmptyStateActions>
+              <DataTableResetFilters table={table} />
+            </EmptyStateActions>
+          </EmptyState>
         }
       />
       {stocks.length > pageSize && <DataTablePagination table={table} />}

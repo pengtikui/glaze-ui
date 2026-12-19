@@ -28,15 +28,25 @@ import {
 } from 'kubai-icons-react/duotone'
 import { Button } from '@/components/ui/button'
 import { CountBadge } from '@/components/ui/count-badge'
+import {
+  EmptyState,
+  EmptyStateActions,
+  EmptyStateDescription,
+  EmptyStateIcon,
+  EmptyStateTitle,
+} from '@/components/ui/empty-state'
 import { FeatureIcon } from '@/components/ui/feature-icon'
 import { Grid } from '@/components/ui/grid'
 import { HueTag } from '@/components/ui/hue-tag'
 import { ItemIcon } from '@/components/ui/item-icon'
+import { Kbd, KbdGroup } from '@/components/ui/kbd'
+import { RollingNumber } from '@/components/ui/rolling-number'
 import {
   SegmentedControl,
   SegmentedControlBadge,
   SegmentedControlItem,
 } from '@/components/ui/segmented-control'
+import { Skeleton, SkeletonText } from '@/components/ui/skeleton'
 import { StatusDot } from '@/components/ui/status-dot'
 import { StatusPill } from '@/components/ui/status-pill'
 import { Textarea } from '@/components/ui/textarea'
@@ -196,6 +206,30 @@ function SegmentedDarkDemo() {
         { value: 'forecast', label: '容量预测', badge: 'AI' },
       ]}
     />
+  )
+}
+
+function RollingNumberInteractiveDemo() {
+  const [amount, setAmount] = React.useState(12840)
+  return (
+    <div className="flex flex-col items-center gap-4">
+      <RollingNumber
+        value={amount}
+        prefix="¥"
+        className="font-glaze-display text-[36px] font-bold tracking-tight text-glaze-n900"
+      />
+      <div className="flex flex-wrap items-center gap-2">
+        <Button size="sm" variant="secondary" onClick={() => setAmount((v) => Math.max(0, v - 1250))}>
+          -1,250
+        </Button>
+        <Button size="sm" variant="secondary" onClick={() => setAmount((v) => v + 2400)}>
+          +2,400
+        </Button>
+        <Button size="sm" variant="soft" hue="periwinkle" onClick={() => setAmount(89600)}>
+          设为 89,600
+        </Button>
+      </div>
+    </div>
   )
 }
 
@@ -1232,6 +1266,233 @@ export function Example() {
     </div>
   )
 }`,
+      },
+    ],
+  },
+
+  skeleton: {
+    hero: {
+      render: () => (
+        <div className="flex w-full max-w-sm items-center gap-3.5">
+          <Skeleton shape="circle" className="h-11 w-11 shrink-0" />
+          <div className="flex flex-1 flex-col gap-2">
+            <Skeleton className="h-4 w-2/3" />
+            <Skeleton className="h-3.5 w-full" />
+          </div>
+        </div>
+      ),
+      code: `import { Skeleton } from '@/components/ui/skeleton'
+
+export function Example() {
+  return (
+    <div className="flex items-center gap-3.5">
+      <Skeleton shape="circle" className="h-11 w-11 shrink-0" />
+      <div className="flex flex-1 flex-col gap-2">
+        <Skeleton className="h-4 w-2/3" />
+        <Skeleton className="h-3.5 w-full" />
+      </div>
+    </div>
+  )
+}`,
+    },
+    examples: [
+      {
+        id: 'shimmer-and-tiles',
+        title: '扫光与卡片适配',
+        description: 'variant="shimmer" 开启扫光；放在柔彩或深色 Tile 内自动跟随卡片配色。',
+        surface: 'canvas',
+        render: () => (
+          <div className="grid w-full max-w-xl grid-cols-1 gap-3 sm:grid-cols-2">
+            <Tile size="s" tone="sky" className="justify-between gap-3">
+              <Skeleton variant="shimmer" className="h-4 w-20" />
+              <SkeletonText variant="shimmer" lines={2} />
+            </Tile>
+            <Tile size="s" tone="ink" className="justify-between gap-3">
+              <Skeleton variant="shimmer" className="h-4 w-20" />
+              <SkeletonText variant="shimmer" lines={2} />
+            </Tile>
+          </div>
+        ),
+        code: `import { Skeleton, SkeletonText } from '@/components/ui/skeleton'
+import { Tile } from '@/components/ui/tile'
+
+export function Example() {
+  return (
+    <Tile size="s" tone="sky" className="gap-3">
+      <Skeleton variant="shimmer" className="h-4 w-20" />
+      <SkeletonText variant="shimmer" lines={2} />
+    </Tile>
+  )
+}`,
+      },
+    ],
+  },
+
+  'empty-state': {
+    hero: {
+      render: () => (
+        <EmptyState>
+          <EmptyStateIcon icon={KubaiFolder} hue="sky" />
+          <EmptyStateTitle>还没有文件</EmptyStateTitle>
+          <EmptyStateDescription>上传设计稿或新建文件夹开始整理</EmptyStateDescription>
+          <EmptyStateActions>
+            <Button size="sm">上传文件</Button>
+            <Button size="sm" variant="secondary">新建文件夹</Button>
+          </EmptyStateActions>
+        </EmptyState>
+      ),
+      code: `import { Folder } from 'kubai-icons-react/duotone'
+import { Button } from '@/components/ui/button'
+import {
+  EmptyState,
+  EmptyStateActions,
+  EmptyStateDescription,
+  EmptyStateIcon,
+  EmptyStateTitle,
+} from '@/components/ui/empty-state'
+
+export function Example() {
+  return (
+    <EmptyState>
+      <EmptyStateIcon icon={Folder} hue="sky" />
+      <EmptyStateTitle>还没有文件</EmptyStateTitle>
+      <EmptyStateDescription>上传设计稿或新建文件夹开始整理</EmptyStateDescription>
+      <EmptyStateActions>
+        <Button size="sm">上传文件</Button>
+        <Button size="sm" variant="secondary">新建文件夹</Button>
+      </EmptyStateActions>
+    </EmptyState>
+  )
+}`,
+    },
+    examples: [
+      {
+        id: 'compact-soft',
+        title: '紧凑与浅底',
+        description: 'size="sm" 适合卡片或表格内；surface="soft" 带柔灰底面。',
+        render: () => (
+          <EmptyState size="sm" surface="soft" className="max-w-sm">
+            <EmptyStateIcon icon={KubaiSparkles} hue="periwinkle" />
+            <EmptyStateTitle>没有匹配的结果</EmptyStateTitle>
+            <EmptyStateDescription>换个关键词试试</EmptyStateDescription>
+          </EmptyState>
+        ),
+        code: `<EmptyState size="sm" surface="soft">
+  <EmptyStateIcon icon={Sparkles} hue="periwinkle" />
+  <EmptyStateTitle>没有匹配的结果</EmptyStateTitle>
+  <EmptyStateDescription>换个关键词试试</EmptyStateDescription>
+</EmptyState>`,
+      },
+    ],
+  },
+
+  kbd: {
+    hero: {
+      render: () => (
+        <div className="flex flex-wrap items-center gap-4">
+          <KbdGroup>
+            <Kbd>⌘</Kbd>
+            <Kbd>K</Kbd>
+          </KbdGroup>
+          <KbdGroup>
+            <Kbd variant="raised">Shift</Kbd>
+            <Kbd variant="raised">P</Kbd>
+          </KbdGroup>
+          <Kbd size="md">Esc</Kbd>
+        </div>
+      ),
+      code: `import { Kbd, KbdGroup } from '@/components/ui/kbd'
+
+export function Example() {
+  return (
+    <div className="flex items-center gap-4">
+      <KbdGroup>
+        <Kbd>⌘</Kbd>
+        <Kbd>K</Kbd>
+      </KbdGroup>
+      <KbdGroup>
+        <Kbd variant="raised">Shift</Kbd>
+        <Kbd variant="raised">P</Kbd>
+      </KbdGroup>
+    </div>
+  )
+}`,
+    },
+    examples: [
+      {
+        id: 'in-tile',
+        title: '卡片内自动适配',
+        surface: 'canvas',
+        render: () => (
+          <Tile size="w" tone="ink" className="min-h-0 flex-row items-center justify-between py-4">
+            <span className="text-[14px] font-semibold">快速打开命令面板</span>
+            <KbdGroup>
+              <Kbd size="md">⌘</Kbd>
+              <Kbd size="md">K</Kbd>
+            </KbdGroup>
+          </Tile>
+        ),
+        code: `<Tile size="w" tone="ink">
+  <span>快速打开命令面板</span>
+  <KbdGroup>
+    <Kbd size="md">⌘</Kbd>
+    <Kbd size="md">K</Kbd>
+  </KbdGroup>
+</Tile>`,
+      },
+    ],
+  },
+
+  'rolling-number': {
+    hero: {
+      render: () => <RollingNumberInteractiveDemo />,
+      code: `import * as React from 'react'
+import { Button } from '@/components/ui/button'
+import { RollingNumber } from '@/components/ui/rolling-number'
+
+export function Example() {
+  const [amount, setAmount] = React.useState(12840)
+  return (
+    <div className="flex flex-col items-center gap-4">
+      <RollingNumber value={amount} prefix="¥" className="font-glaze-display text-[36px] font-bold" />
+      <Button size="sm" variant="secondary" onClick={() => setAmount((v) => v + 2400)}>
+        +2,400
+      </Button>
+    </div>
+  )
+}`,
+    },
+    examples: [
+      {
+        id: 'decimal-and-trend',
+        title: '小数格式与涨跌色',
+        description: '传 format 控制小数位，colorByTrend 按增减自动切换涨跌色。',
+        render: () => {
+          const [rate, setRate] = React.useState(99.82)
+          return (
+            <div className="flex flex-wrap items-center gap-4">
+              <RollingNumber
+                value={rate}
+                suffix="%"
+                colorByTrend
+                format={{ minimumFractionDigits: 2, maximumFractionDigits: 2 }}
+                className="font-glaze-display text-[28px] font-bold"
+              />
+              <Button size="sm" variant="secondary" onClick={() => setRate((v) => Number((v + 0.12).toFixed(2)))}>
+                +0.12%
+              </Button>
+              <Button size="sm" variant="secondary" onClick={() => setRate((v) => Number((v - 0.18).toFixed(2)))}>
+                -0.18%
+              </Button>
+            </div>
+          )
+        },
+        code: `<RollingNumber
+  value={rate}
+  suffix="%"
+  colorByTrend
+  format={{ minimumFractionDigits: 2, maximumFractionDigits: 2 }}
+/>`,
       },
     ],
   },
