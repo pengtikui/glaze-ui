@@ -35,7 +35,7 @@ registry/glaze/
   styles/glaze.css        核心样式：明暗两套 CSS 变量、Tailwind v4 @theme 映射、glaze-* 工具类
   styles/typeset.css      Typeset 富文本排版
   lib/*.ts                tokens / motion / theme / topology / social / social-icons
-  ui/*.tsx                94 个基础组件（每个文件一个 registry:ui 条目）
+  ui/*.tsx                109 个基础组件（每个文件一个 registry:ui 条目）
   cards/*.tsx             156 张卡片
   blocks/*.tsx            17 个区块
   pages/*.tsx             19 个页面

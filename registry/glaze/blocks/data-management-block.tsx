@@ -2,6 +2,12 @@ import * as React from 'react'
 import { Eye, Plus, Trash } from '@phosphor-icons/react'
 import { KpiStripCard } from '@/components/cards/kpi-strip-card'
 import {
+  ActionBar,
+  ActionBarActions,
+  ActionBarCount,
+  ActionBarDismiss,
+} from '@/components/ui/action-bar'
+import {
   AlertDialog,
   AlertDialogAction,
   AlertDialogCancel,
@@ -25,7 +31,6 @@ import {
   DataTablePagination,
   DataTableResetFilters,
   DataTableSearch,
-  DataTableSelectionBar,
   DataTableTitle,
   DataTableToolbar,
   useDataTable,
@@ -331,8 +336,21 @@ export function DataManagementBlock() {
             <DataTableColumnToggle table={table} />
           </div>
         </DataTableToolbar>
-        <DataTableSelectionBar table={table} />
-        <DataTable table={table} density={density} />
+        <div className="relative">
+          <DataTable table={table} density={density} />
+          <ActionBar
+            position="floating"
+            scope="container"
+            open={table.getFilteredSelectedRowModel().rows.length > 0}
+          >
+            <ActionBarCount count={table.getFilteredSelectedRowModel().rows.length}>
+              已选 {table.getFilteredSelectedRowModel().rows.length} 条
+            </ActionBarCount>
+            <ActionBarActions>
+              <ActionBarDismiss onClick={() => table.setRowSelection({})}>取消选择</ActionBarDismiss>
+            </ActionBarActions>
+          </ActionBar>
+        </div>
         <DataTablePagination table={table} />
       </Tile>
 

@@ -10,7 +10,7 @@ npx shadcn@latest add @glaze/data-table
 
 - **Registry JSON**: `/r/data-table.json`
 - **Import Path**: `@/components/ui/data-table`
-- **Exports**: `createGlazeColumnHelper`, `useDataTable`, `createDataTableSelectColumn`, `createDataTableExpandColumn`, `DataTable`, `DataTableColumnHeader`, `DataTableHeader`, `DataTableTitle`, `DataTableDescription`, `DataTableActions`, `DataTableToolbar`, `DataTableSearch`, `DataTableFacetFilter`, `DataTableResetFilters`, `DataTableDensityToggle`, `DataTableColumnToggle`, `DataTableSelectionBar`, `DataTablePagination`
+- **Exports**: `createGlazeColumnHelper`, `useDataTable`, `createDataTableSelectColumn`, `createDataTableExpandColumn`, `DataTable`, `DataTableColumnHeader`, `DataTableHeader`, `DataTableTitle`, `DataTableDescription`, `DataTableActions`, `DataTableToolbar`, `DataTableSearch`, `DataTableFacetFilter`, `DataTableResetFilters`, `DataTableDensityToggle`, `DataTableColumnToggle`, `DataTablePagination`
 - **NPM Dependencies**: `@phosphor-icons/react`, `@tanstack/react-table`, `cn`
 - **Registry Dependencies**: `@glaze/button`, `@glaze/checkbox`, `@glaze/empty-state`, `@glaze/input`, `@glaze/pagination`, `@glaze/popover`, `@glaze/segmented-control`, `@glaze/select`, `@glaze/skeleton`, `@glaze/style`, `@glaze/table`
 
@@ -130,14 +130,6 @@ Extends: `Omit<ButtonProps, 'value' | 'onClick'>`
 ### DataTableColumnToggle
 
 Extends: `ButtonProps`
-
-| Prop | Type | Default | Description |
-| --- | --- | --- | --- |
-| `table` | `DataTableInstance<TData>` | — | — |
-
-### DataTableSelectionBar
-
-Extends: `React.ComponentProps<'div'>`
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
@@ -977,50 +969,6 @@ export function DataTableColumnToggle<TData extends RowData>({
         </div>
       </PopoverContent>
     </Popover>
-  )
-}
-
-export interface DataTableSelectionBarProps<TData extends RowData> extends React.ComponentProps<'div'> {
-  table: DataTableInstance<TData>
-}
-
-/** 勾选了行时出现的批量操作条，children 放操作按钮。 */
-export function DataTableSelectionBar<TData extends RowData>({
-  table,
-  className,
-  children,
-  ...props
-}: DataTableSelectionBarProps<TData>) {
-  const count = table.getFilteredSelectedRowModel().rows.length
-  if (count === 0) return null
-  return (
-    <div
-      data-slot="data-table-selection-bar"
-      className={cn(
-        'flex flex-wrap items-center justify-between gap-2.5 rounded-inner bg-glaze-periwinkle-50 px-4 py-2.5',
-        className,
-      )}
-      {...props}
-    >
-      <div className="flex items-center gap-2.5">
-        <span className="inline-flex h-6 min-w-6 items-center justify-center rounded-full bg-glaze-periwinkle-700 px-2 font-glaze-mono text-[12px] font-semibold text-glaze-on-inverse">
-          {count}
-        </span>
-        <span className="text-[14px] font-bold text-glaze-periwinkle-900">已选 {count} 条</span>
-      </div>
-      <div className="flex flex-wrap items-center gap-2">
-        {children}
-        <Button
-          type="button"
-          variant="ghost"
-          size="sm"
-          onClick={() => table.setRowSelection({})}
-          className="text-glaze-periwinkle-700 hover:bg-glaze-periwinkle-100 hover:text-glaze-periwinkle-900"
-        >
-          取消选择
-        </Button>
-      </div>
-    </div>
   )
 }
 

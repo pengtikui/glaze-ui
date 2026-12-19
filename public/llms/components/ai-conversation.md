@@ -1,26 +1,26 @@
-# Conversation (对话)
+# AiConversation (AI 对话)
 
-> AI 对话的消息列表和气泡。
+> AI 对话的消息列表、气泡、引用与排队续问。
 
 ## Installation (shadcn CLI)
 
 ```bash
-npx shadcn@latest add @glaze/conversation
+npx shadcn@latest add @glaze/ai-conversation
 ```
 
-- **Registry JSON**: `/r/conversation.json`
-- **Import Path**: `@/components/ui/conversation`
-- **Exports**: `useConversation`, `Conversation`, `ConversationContent`, `ConversationScrollButton`, `Message`, `MessageAvatar`, `MessageContent`, `MessageActions`, `MessageAction`, `MessageQuickToolbar`, `MessageBranch`
+- **Registry JSON**: `/r/ai-conversation.json`
+- **Import Path**: `@/components/ui/ai-conversation`
+- **Exports**: `useAiConversation`, `AiConversation`, `AiConversationContent`, `AiConversationDivider`, `AiConversationScrollButton`, `AiMessage`, `AiMessageAvatar`, `AiMessageContent`, `AiMessageQuote`, `AiMessageActions`, `AiMessageAction`, `AiMessageQuickToolbar`, `AiMessageBranch`, `AiQueuedMessages`, `AiQueuedMessage`
 - **NPM Dependencies**: `@phosphor-icons/react`, `cn`
 - **Registry Dependencies**: `@glaze/copy-button`, `@glaze/motion`, `@glaze/style`, `@glaze/tokens`
 
 ## API Reference
 
-### useConversation
+### useAiConversation
 
 Inherits standard Base UI / HTML element props.
 
-### Conversation
+### AiConversation
 
 Extends: `React.ComponentProps<'div'>`
 
@@ -28,13 +28,19 @@ Extends: `React.ComponentProps<'div'>`
 | --- | --- | --- | --- |
 | `autoScroll?` | `boolean` | `true` | 用户停在底部附近时，内容更新后自动滚到底 |
 
-### ConversationContent
+### AiConversationContent
 
 Extends: `React.ComponentProps<'div'>`
 
 Inherits standard Base UI / HTML element props.
 
-### ConversationScrollButton
+### AiConversationDivider
+
+Extends: `React.ComponentProps<'div'>`
+
+Inherits standard Base UI / HTML element props.
+
+### AiConversationScrollButton
 
 Extends: `React.ComponentProps<'button'>`
 
@@ -42,15 +48,15 @@ Extends: `React.ComponentProps<'button'>`
 | --- | --- | --- | --- |
 | `forceVisible?` | `boolean` | `false` | 不论滚动位置都显示 |
 
-### Message
+### AiMessage
 
 Extends: `React.ComponentProps<'div'>`
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
-| `from` | `MessageRole` | — | 发送者；MessageAvatar、MessageContent 按它取默认样式 |
+| `from` | `AiMessageRole` | — | 发送者；AiMessageAvatar、AiMessageContent 按它取默认样式 |
 
-### MessageAvatar
+### AiMessageAvatar
 
 Extends: `React.ComponentProps<'div'>`
 
@@ -60,7 +66,7 @@ Extends: `React.ComponentProps<'div'>`
 | `label?` | `string` | — | 显示前两个字；也作为读屏名称 |
 | `icon?` | `React.ReactNode` | — | — |
 
-### MessageContent
+### AiMessageContent
 
 Extends: `React.ComponentProps<'div'>`
 
@@ -69,7 +75,13 @@ Extends: `React.ComponentProps<'div'>`
 | `variant?` | `'flat' \| 'bubble' \| 'tinted'` | — | 默认用户消息为 bubble，其余为 flat |
 | `hue?` | `Hue` | `'periwinkle'` | — |
 
-### MessageActions
+### AiMessageQuote
+
+Extends: `React.ComponentProps<'blockquote'>`
+
+Inherits standard Base UI / HTML element props.
+
+### AiMessageActions
 
 Extends: `React.ComponentProps<'div'>`
 
@@ -77,7 +89,7 @@ Extends: `React.ComponentProps<'div'>`
 | --- | --- | --- | --- |
 | `alwaysVisible?` | `boolean` | `true` | 关掉后只在悬停消息时显示 |
 
-### MessageAction
+### AiMessageAction
 
 Extends: `React.ComponentProps<'button'>`
 
@@ -86,9 +98,9 @@ Extends: `React.ComponentProps<'button'>`
 | `label` | `string` | — | 悬停提示和读屏名称 |
 | `active?` | `boolean` | `false` | — |
 
-### MessageQuickToolbar
+### AiMessageQuickToolbar
 
-Extends: `MessageActionsProps`
+Extends: `AiMessageActionsProps`
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
@@ -96,7 +108,7 @@ Extends: `MessageActionsProps`
 | `onRegenerate?` | `() => void` | — | — |
 | `onFeedback?` | `(value: 'up' \| 'down' \| null) => void` | — | — |
 
-### MessageBranch
+### AiMessageBranch
 
 Extends: `Omit<React.ComponentProps<'div'>, 'onChange'>`
 
@@ -106,9 +118,23 @@ Extends: `Omit<React.ComponentProps<'div'>, 'onChange'>`
 | `total` | `number` | — | — |
 | `onChange` | `(nextIndex: number) => void` | — | — |
 
+### AiQueuedMessages
+
+Extends: `React.ComponentProps<'div'>`
+
+Inherits standard Base UI / HTML element props.
+
+### AiQueuedMessage
+
+Extends: `React.ComponentProps<'div'>`
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `onRemove?` | `() => void` | — | — |
+
 ### Supporting Types
 
-#### `ConversationContextValue`
+#### `AiConversationContextValue`
 
 | Property | Type | Required |
 | --- | --- | --- |
@@ -138,31 +164,33 @@ import {
   ArrowsClockwise,
   CaretLeft,
   CaretRight,
+  Quotes,
   Robot,
   ThumbsDown,
   ThumbsUp,
   User,
+  X,
 } from '@phosphor-icons/react'
 import { cn } from 'cn'
 import { CopyButton } from '@/components/ui/copy-button'
 import type { Hue } from '@/lib/tokens'
 import { PRESS_CLASS } from '@/lib/motion'
 
-export interface ConversationProps extends React.ComponentProps<'div'> {
+export interface AiConversationProps extends React.ComponentProps<'div'> {
   /** 用户停在底部附近时，内容更新后自动滚到底 */
   autoScroll?: boolean
 }
 
-interface ConversationContextValue {
+interface AiConversationContextValue {
   scrollRef: React.RefObject<HTMLDivElement | null>
   isAtBottom: boolean
   scrollToBottom: (behavior?: ScrollBehavior) => void
 }
 
-const ConversationContext = React.createContext<ConversationContextValue | null>(null)
+const AiConversationContext = React.createContext<AiConversationContextValue | null>(null)
 
-export function useConversation() {
-  return React.useContext(ConversationContext)
+export function useAiConversation() {
+  return React.useContext(AiConversationContext)
 }
 
 const AVATAR_HUE: Record<Hue, string> = {
@@ -189,12 +217,12 @@ const TINTED_HUE: Record<Hue, string> = {
   coral: 'bg-glaze-coral-50 text-glaze-coral-900',
 }
 
-export function Conversation({
+export function AiConversation({
   autoScroll = true,
   className,
   children,
   ...props
-}: ConversationProps) {
+}: AiConversationProps) {
   const scrollRef = React.useRef<HTMLDivElement>(null)
   const [isAtBottom, setIsAtBottom] = React.useState(true)
 
@@ -225,9 +253,9 @@ export function Conversation({
   )
 
   return (
-    <ConversationContext.Provider value={value}>
+    <AiConversationContext.Provider value={value}>
       <div
-        data-slot="conversation"
+        data-slot="ai-conversation"
         data-at-bottom={isAtBottom ? '' : undefined}
         className={cn('relative flex min-h-0 flex-1 flex-col overflow-hidden', className)}
         {...props}
@@ -235,46 +263,67 @@ export function Conversation({
         <div
           ref={scrollRef}
           role="log"
-          data-slot="conversation-viewport"
+          data-slot="ai-conversation-viewport"
           onScroll={checkBottom}
           className="flex min-h-0 flex-1 flex-col overflow-y-auto scroll-smooth"
         >
           {children}
         </div>
       </div>
-    </ConversationContext.Provider>
+    </AiConversationContext.Provider>
   )
 }
 
-export function ConversationContent({ className, ...props }: React.ComponentProps<'div'>) {
+export function AiConversationContent({ className, ...props }: React.ComponentProps<'div'>) {
   return (
     <div
-      data-slot="conversation-content"
+      data-slot="ai-conversation-content"
       className={cn('mx-auto flex w-full max-w-3xl flex-col gap-5 px-4 py-5 sm:px-6', className)}
       {...props}
     />
   )
 }
 
-export interface ConversationScrollButtonProps extends React.ComponentProps<'button'> {
+/** 对话流内的上下文压缩或阶段分隔线。 */
+export function AiConversationDivider({
+  className,
+  children,
+  ...props
+}: React.ComponentProps<'div'>) {
+  return (
+    <div
+      data-slot="ai-conversation-divider"
+      className={cn('flex w-full items-center gap-3 py-1', className)}
+      {...props}
+    >
+      <span className="h-px flex-1 bg-glaze-n100" />
+      <span className="inline-flex items-center gap-1.5 rounded-full bg-glaze-n25 px-3 py-1 text-[12px] font-semibold text-glaze-n600">
+        {children}
+      </span>
+      <span className="h-px flex-1 bg-glaze-n100" />
+    </div>
+  )
+}
+
+export interface AiConversationScrollButtonProps extends React.ComponentProps<'button'> {
   /** 不论滚动位置都显示 */
   forceVisible?: boolean
 }
 
-export function ConversationScrollButton({
+export function AiConversationScrollButton({
   forceVisible = false,
   className,
   onClick,
   children,
   ...props
-}: ConversationScrollButtonProps) {
-  const ctx = useConversation()
+}: AiConversationScrollButtonProps) {
+  const ctx = useAiConversation()
   const visible = forceVisible || (ctx ? !ctx.isAtBottom : false)
   if (!visible) return null
 
   return (
     <button
-      data-slot="conversation-scroll-button"
+      data-slot="ai-conversation-scroll-button"
       type="button"
       aria-label="回到底部"
       onClick={(e) => {
@@ -298,20 +347,20 @@ export function ConversationScrollButton({
   )
 }
 
-export type MessageRole = 'user' | 'assistant' | 'system'
+export type AiMessageRole = 'user' | 'assistant' | 'system'
 
-const MessageContext = React.createContext<MessageRole>('assistant')
+const AiMessageContext = React.createContext<AiMessageRole>('assistant')
 
-export interface MessageProps extends React.ComponentProps<'div'> {
-  /** 发送者；MessageAvatar、MessageContent 按它取默认样式 */
-  from: MessageRole
+export interface AiMessageProps extends React.ComponentProps<'div'> {
+  /** 发送者；AiMessageAvatar、AiMessageContent 按它取默认样式 */
+  from: AiMessageRole
 }
 
-export function Message({ from, className, ...props }: MessageProps) {
+export function AiMessage({ from, className, ...props }: AiMessageProps) {
   return (
-    <MessageContext.Provider value={from}>
+    <AiMessageContext.Provider value={from}>
       <div
-        data-slot="message"
+        data-slot="ai-message"
         data-role={from}
         className={cn(
           'group/message flex w-full gap-3',
@@ -321,24 +370,24 @@ export function Message({ from, className, ...props }: MessageProps) {
         )}
         {...props}
       />
-    </MessageContext.Provider>
+    </AiMessageContext.Provider>
   )
 }
 
-export interface MessageAvatarProps extends React.ComponentProps<'div'> {
+export interface AiMessageAvatarProps extends React.ComponentProps<'div'> {
   hue?: Hue
   /** 显示前两个字；也作为读屏名称 */
   label?: string
   icon?: React.ReactNode
 }
 
-export function MessageAvatar({ hue, label, icon, className, ...props }: MessageAvatarProps) {
-  const from = React.useContext(MessageContext)
+export function AiMessageAvatar({ hue, label, icon, className, ...props }: AiMessageAvatarProps) {
+  const from = React.useContext(AiMessageContext)
   const isUser = from === 'user'
 
   return (
     <div
-      data-slot="message-avatar"
+      data-slot="ai-message-avatar"
       aria-label={label ?? (isUser ? '用户' : 'AI 助手')}
       className={cn(
         'flex h-8 w-8 shrink-0 items-center justify-center rounded-full text-[12px] font-semibold select-none',
@@ -359,24 +408,24 @@ export function MessageAvatar({ hue, label, icon, className, ...props }: Message
   )
 }
 
-export interface MessageContentProps extends React.ComponentProps<'div'> {
+export interface AiMessageContentProps extends React.ComponentProps<'div'> {
   /** 默认用户消息为 bubble，其余为 flat */
   variant?: 'flat' | 'bubble' | 'tinted'
   hue?: Hue
 }
 
-export function MessageContent({
+export function AiMessageContent({
   variant,
   hue = 'periwinkle',
   className,
   ...props
-}: MessageContentProps) {
-  const from = React.useContext(MessageContext)
+}: AiMessageContentProps) {
+  const from = React.useContext(AiMessageContext)
   const resolvedVariant = variant ?? (from === 'user' ? 'bubble' : 'flat')
 
   return (
     <div
-      data-slot="message-content"
+      data-slot="ai-message-content"
       data-variant={resolvedVariant}
       className={cn(
         'flex min-w-0 flex-col gap-2.5 text-[14px] leading-relaxed',
@@ -392,19 +441,40 @@ export function MessageContent({
   )
 }
 
-export interface MessageActionsProps extends React.ComponentProps<'div'> {
+/** 划词引用回复时附带在消息顶部的原文摘录。 */
+export function AiMessageQuote({ className, children, ...props }: React.ComponentProps<'blockquote'>) {
+  const from = React.useContext(AiMessageContext)
+  return (
+    <blockquote
+      data-slot="ai-message-quote"
+      className={cn(
+        'm-0 flex items-start gap-2 rounded-control px-3 py-1.5 text-[12px] leading-relaxed',
+        from === 'user'
+          ? 'bg-glaze-n0/12 text-glaze-n0/85'
+          : 'bg-glaze-n50 text-glaze-n700',
+        className,
+      )}
+      {...props}
+    >
+      <Quotes size={13} weight="fill" className="mt-0.5 shrink-0 opacity-65" />
+      <span className="line-clamp-2 min-w-0">{children}</span>
+    </blockquote>
+  )
+}
+
+export interface AiMessageActionsProps extends React.ComponentProps<'div'> {
   /** 关掉后只在悬停消息时显示 */
   alwaysVisible?: boolean
 }
 
-export function MessageActions({
+export function AiMessageActions({
   alwaysVisible = true,
   className,
   ...props
-}: MessageActionsProps) {
+}: AiMessageActionsProps) {
   return (
     <div
-      data-slot="message-actions"
+      data-slot="ai-message-actions"
       className={cn(
         'flex flex-wrap items-center gap-1 pt-0.5 transition-opacity duration-150',
         !alwaysVisible && 'opacity-0 group-hover/message:opacity-100 focus-within:opacity-100',
@@ -415,21 +485,21 @@ export function MessageActions({
   )
 }
 
-export interface MessageActionProps extends React.ComponentProps<'button'> {
+export interface AiMessageActionProps extends React.ComponentProps<'button'> {
   /** 悬停提示和读屏名称 */
   label: string
   active?: boolean
 }
 
-export function MessageAction({
+export function AiMessageAction({
   label,
   active = false,
   className,
   ...props
-}: MessageActionProps) {
+}: AiMessageActionProps) {
   return (
     <button
-      data-slot="message-action"
+      data-slot="ai-message-action"
       type="button"
       title={label}
       aria-label={label}
@@ -447,21 +517,21 @@ export function MessageAction({
   )
 }
 
-export interface MessageQuickToolbarProps extends MessageActionsProps {
+export interface AiMessageQuickToolbarProps extends AiMessageActionsProps {
   /** 传了才显示复制按钮 */
   textToCopy?: string
   onRegenerate?: () => void
   onFeedback?: (value: 'up' | 'down' | null) => void
 }
 
-/** 复制、重试、点赞点踩的常用组合；要换按钮就用 MessageActions + MessageAction。 */
-export function MessageQuickToolbar({
+/** 复制、重试、点赞点踩的常用组合；要换按钮就用 AiMessageActions + AiMessageAction。 */
+export function AiMessageQuickToolbar({
   textToCopy,
   onRegenerate,
   onFeedback,
   children,
   ...props
-}: MessageQuickToolbarProps) {
+}: AiMessageQuickToolbarProps) {
   const [feedback, setFeedback] = React.useState<'up' | 'down' | null>(null)
 
   const toggleFeedback = (next: 'up' | 'down') => {
@@ -471,7 +541,7 @@ export function MessageQuickToolbar({
   }
 
   return (
-    <MessageActions {...props}>
+    <AiMessageActions {...props}>
       {textToCopy !== undefined && (
         <CopyButton
           value={textToCopy}
@@ -481,42 +551,48 @@ export function MessageQuickToolbar({
         />
       )}
       {onRegenerate && (
-        <MessageAction label="重新生成" onClick={onRegenerate}>
+        <AiMessageAction label="重新生成" onClick={onRegenerate}>
           <ArrowsClockwise size={14} />
           <span>重试</span>
-        </MessageAction>
+        </AiMessageAction>
       )}
-      <MessageAction
+      <AiMessageAction
         label="有帮助"
         active={feedback === 'up'}
         onClick={() => toggleFeedback('up')}
       >
         <ThumbsUp size={14} weight={feedback === 'up' ? 'fill' : 'regular'} />
-      </MessageAction>
-      <MessageAction
+      </AiMessageAction>
+      <AiMessageAction
         label="没帮助"
         active={feedback === 'down'}
         onClick={() => toggleFeedback('down')}
       >
         <ThumbsDown size={14} weight={feedback === 'down' ? 'fill' : 'regular'} />
-      </MessageAction>
+      </AiMessageAction>
       {children}
-    </MessageActions>
+    </AiMessageActions>
   )
 }
 
-export interface MessageBranchProps extends Omit<React.ComponentProps<'div'>, 'onChange'> {
+export interface AiMessageBranchProps extends Omit<React.ComponentProps<'div'>, 'onChange'> {
   /** 当前版本，从 1 开始 */
   current: number
   total: number
   onChange: (nextIndex: number) => void
 }
 
-export function MessageBranch({ current, total, onChange, className, ...props }: MessageBranchProps) {
+export function AiMessageBranch({
+  current,
+  total,
+  onChange,
+  className,
+  ...props
+}: AiMessageBranchProps) {
   if (total <= 1) return null
   return (
     <div
-      data-slot="message-branch"
+      data-slot="ai-message-branch"
       className={cn(
         'inline-flex items-center gap-0.5 rounded-full bg-glaze-n25 px-1 py-0.5 text-[12px] font-semibold text-glaze-n700',
         className,
@@ -544,6 +620,51 @@ export function MessageBranch({ current, total, onChange, className, ...props }:
       >
         <CaretRight size={14} weight="bold" />
       </button>
+    </div>
+  )
+}
+
+/** 流式回答期间待发送的后续提问队列容器。 */
+export function AiQueuedMessages({ className, ...props }: React.ComponentProps<'div'>) {
+  return (
+    <div
+      data-slot="ai-queued-messages"
+      className={cn('flex w-full flex-col gap-1.5 empty:hidden', className)}
+      {...props}
+    />
+  )
+}
+
+export interface AiQueuedMessageProps extends React.ComponentProps<'div'> {
+  onRemove?: () => void
+}
+
+export function AiQueuedMessage({
+  onRemove,
+  className,
+  children,
+  ...props
+}: AiQueuedMessageProps) {
+  return (
+    <div
+      data-slot="ai-queued-message"
+      className={cn(
+        'flex items-center justify-between gap-2 rounded-control bg-glaze-periwinkle-50 px-3 py-1.5 text-[12px] font-medium text-glaze-periwinkle-900',
+        className,
+      )}
+      {...props}
+    >
+      <span className="min-w-0 truncate">{children}</span>
+      {onRemove && (
+        <button
+          type="button"
+          aria-label="移除排队消息"
+          onClick={onRemove}
+          className="inline-flex h-5 w-5 shrink-0 cursor-pointer items-center justify-center rounded-full text-glaze-periwinkle-700 hover:bg-glaze-periwinkle-100"
+        >
+          <X size={12} weight="bold" />
+        </button>
+      )}
     </div>
   )
 }

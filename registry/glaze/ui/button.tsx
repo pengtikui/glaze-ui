@@ -93,3 +93,31 @@ export function Button({
     />
   )
 }
+
+export interface ButtonGroupProps extends React.ComponentProps<'div'> {
+  /** 排列方向：horizontal 水平拼接（可用于分段下拉按钮），vertical 垂直堆叠 */
+  orientation?: 'horizontal' | 'vertical'
+}
+
+/** 拼接一组相邻按钮；搭配 MenuTrigger 即可构成主按钮加下拉菜单的组合按钮。 */
+export function ButtonGroup({
+  orientation = 'horizontal',
+  className,
+  ...props
+}: ButtonGroupProps) {
+  return (
+    <div
+      data-slot="button-group"
+      data-orientation={orientation}
+      role="group"
+      className={cn(
+        'inline-flex items-stretch',
+        orientation === 'horizontal'
+          ? 'flex-row [&>*:not(:first-child)]:rounded-l-none [&>*:not(:last-child)]:rounded-r-none [&>*:not(:first-child)]:border-l [&>*:not(:first-child)]:border-glaze-n0/25'
+          : 'flex-col [&>*:not(:first-child)]:rounded-t-none [&>*:not(:last-child)]:rounded-b-none [&>*:not(:first-child)]:border-t [&>*:not(:first-child)]:border-glaze-n0/25',
+        className,
+      )}
+      {...props}
+    />
+  )
+}

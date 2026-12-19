@@ -1,28 +1,28 @@
-# ToolCall (工具调用)
+# AiToolCall (AI 工具调用)
 
-> 显示一次工具调用的状态、参数和结果。
+> 显示一次工具调用的状态、结构化参数和结果。
 
 ## Installation (shadcn CLI)
 
 ```bash
-npx shadcn@latest add @glaze/tool-call
+npx shadcn@latest add @glaze/ai-tool-call
 ```
 
-- **Registry JSON**: `/r/tool-call.json`
-- **Import Path**: `@/components/ui/tool-call`
-- **Exports**: `ToolCall`, `ToolCallHeader`, `ToolCallContent`, `ToolCallInput`, `ToolCallOutput`
+- **Registry JSON**: `/r/ai-tool-call.json`
+- **Import Path**: `@/components/ui/ai-tool-call`
+- **Exports**: `AiToolCall`, `AiToolCallHeader`, `AiToolCallContent`, `AiToolCallInput`, `AiToolCallOutput`
 - **NPM Dependencies**: `@base-ui/react`, `@phosphor-icons/react`, `cn`
-- **Registry Dependencies**: `@glaze/status-pill`, `@glaze/style`, `@glaze/tokens`
+- **Registry Dependencies**: `@glaze/json-viewer`, `@glaze/status-pill`, `@glaze/style`, `@glaze/tokens`
 
 ## API Reference
 
-### ToolCall
+### AiToolCall
 
 Extends: `React.ComponentProps<typeof BaseCollapsible.Root>`
 
 Inherits standard Base UI / HTML element props.
 
-### ToolCallHeader
+### AiToolCallHeader
 
 Extends: `Omit<React.ComponentProps<typeof BaseCollapsible.Trigger>, 'name' | 'title'>`
 
@@ -30,17 +30,17 @@ Extends: `Omit<React.ComponentProps<typeof BaseCollapsible.Trigger>, 'name' | 't
 | --- | --- | --- | --- |
 | `name` | `string` | — | 工具函数名，如 `query_metrics` |
 | `title?` | `string` | — | 工具的中文名 |
-| `state` | `ToolCallState` | — | — |
+| `state` | `AiToolCallState` | — | — |
 | `duration?` | `string` | — | — |
 | `icon?` | `React.ReactNode` | — | — |
 
-### ToolCallContent
+### AiToolCallContent
 
 Extends: `React.ComponentProps<typeof BaseCollapsible.Panel>`
 
 Inherits standard Base UI / HTML element props.
 
-### ToolCallInput
+### AiToolCallInput
 
 Extends: `Omit<React.ComponentProps<'div'>, 'children'>`
 
@@ -49,7 +49,7 @@ Extends: `Omit<React.ComponentProps<'div'>, 'children'>`
 | `input` | `unknown` | — | — |
 | `label?` | `React.ReactNode` | `'调用参数'` | — |
 
-### ToolCallOutput
+### AiToolCallOutput
 
 Extends: `Omit<React.ComponentProps<'div'>, 'children'>`
 
@@ -78,19 +78,20 @@ import * as React from 'react'
 import { Collapsible as BaseCollapsible } from '@base-ui/react/collapsible'
 import { CaretDown, Wrench } from '@phosphor-icons/react'
 import { cn } from 'cn'
+import { JsonViewer } from '@/components/ui/json-viewer'
 import { StatusPill } from '@/components/ui/status-pill'
 import type { Status } from '@/lib/tokens'
 
-export type ToolCallState =
+export type AiToolCallState =
   | 'input-streaming'
   | 'input-available'
   | 'approval-requested'
   | 'output-available'
   | 'output-error'
 
-export interface ToolCallProps extends React.ComponentProps<typeof BaseCollapsible.Root> {}
+export interface AiToolCallProps extends React.ComponentProps<typeof BaseCollapsible.Root> {}
 
-const TOOL_STATE_MAP: Record<ToolCallState, { status: Status; label: string }> = {
+const TOOL_STATE_MAP: Record<AiToolCallState, { status: Status; label: string }> = {
   'input-streaming': { status: 'info', label: '生成参数' },
   'input-available': { status: 'info', label: '执行中' },
   'approval-requested': { status: 'warning', label: '待审批' },
@@ -101,28 +102,28 @@ const TOOL_STATE_MAP: Record<ToolCallState, { status: Status; label: string }> =
 const PANEL_MOTION =
   'h-(--collapsible-panel-height) overflow-hidden transition-[height,opacity,margin] duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] data-ending-style:mt-0 data-ending-style:h-0 data-ending-style:opacity-0 data-starting-style:mt-0 data-starting-style:h-0 data-starting-style:opacity-0'
 
-export function ToolCall({ className, ...props }: ToolCallProps) {
+export function AiToolCall({ className, ...props }: AiToolCallProps) {
   return (
     <BaseCollapsible.Root
-      data-slot="tool-call"
+      data-slot="ai-tool-call"
       className={cn('w-full rounded-inner bg-glaze-n25 px-4 py-3', className)}
       {...props}
     />
   )
 }
 
-export interface ToolCallHeaderProps
+export interface AiToolCallHeaderProps
   extends Omit<React.ComponentProps<typeof BaseCollapsible.Trigger>, 'name' | 'title'> {
   /** 工具函数名，如 `query_metrics` */
   name: string
   /** 工具的中文名 */
   title?: string
-  state: ToolCallState
+  state: AiToolCallState
   duration?: string
   icon?: React.ReactNode
 }
 
-export function ToolCallHeader({
+export function AiToolCallHeader({
   name,
   title,
   state,
@@ -130,11 +131,11 @@ export function ToolCallHeader({
   icon,
   className,
   ...props
-}: ToolCallHeaderProps) {
+}: AiToolCallHeaderProps) {
   const mapped = TOOL_STATE_MAP[state]
   return (
     <BaseCollapsible.Trigger
-      data-slot="tool-call-header"
+      data-slot="ai-tool-call-header"
       data-tool-state={state}
       className={cn(
         'group flex w-full cursor-pointer items-center justify-between gap-2 text-left outline-none',
@@ -157,7 +158,9 @@ export function ToolCallHeader({
         {duration && (
           <span className="font-glaze-mono text-[12px] text-glaze-n600">{duration}</span>
         )}
-        <StatusPill status={mapped.status} size="sm">{mapped.label}</StatusPill>
+        <StatusPill status={mapped.status} size="sm">
+          {mapped.label}
+        </StatusPill>
         <CaretDown
           size={14}
           weight="bold"
@@ -168,60 +171,65 @@ export function ToolCallHeader({
   )
 }
 
-export function ToolCallContent({
+export function AiToolCallContent({
   className,
   ...props
 }: React.ComponentProps<typeof BaseCollapsible.Panel>) {
   return (
     <BaseCollapsible.Panel
-      data-slot="tool-call-content"
+      data-slot="ai-tool-call-content"
       className={cn(PANEL_MOTION, 'mt-3 flex flex-col gap-2.5', className)}
       {...props}
     />
   )
 }
 
-function formatPayload(value: unknown) {
-  return typeof value === 'string' ? value : JSON.stringify(value, null, 2)
-}
-
-export interface ToolCallInputProps extends Omit<React.ComponentProps<'div'>, 'children'> {
+export interface AiToolCallInputProps extends Omit<React.ComponentProps<'div'>, 'children'> {
   input: unknown
   label?: React.ReactNode
 }
 
-export function ToolCallInput({ input, label = '调用参数', className, ...props }: ToolCallInputProps) {
+export function AiToolCallInput({
+  input,
+  label = '调用参数',
+  className,
+  ...props
+}: AiToolCallInputProps) {
   return (
-    <div data-slot="tool-call-input" className={cn('flex flex-col gap-1', className)} {...props}>
+    <div data-slot="ai-tool-call-input" className={cn('flex flex-col gap-1', className)} {...props}>
       <span className="text-[12px] font-semibold tracking-[0.04em] text-glaze-n600 uppercase">
         {label}
       </span>
-      <pre className="m-0 overflow-x-auto rounded-item bg-glaze-n0 p-3 font-glaze-mono text-[12px] leading-relaxed text-glaze-n900">
-        <code>{formatPayload(input)}</code>
-      </pre>
+      {typeof input === 'string' ? (
+        <pre className="m-0 overflow-x-auto rounded-item bg-glaze-n0 p-3 font-glaze-mono text-[12px] leading-relaxed text-glaze-n900">
+          <code>{input}</code>
+        </pre>
+      ) : (
+        <JsonViewer data={input} surface="white" />
+      )}
     </div>
   )
 }
 
-export interface ToolCallOutputProps extends Omit<React.ComponentProps<'div'>, 'children'> {
+export interface AiToolCallOutputProps extends Omit<React.ComponentProps<'div'>, 'children'> {
   output?: unknown
   errorText?: string
   label?: React.ReactNode
 }
 
-export function ToolCallOutput({
+export function AiToolCallOutput({
   output,
   errorText,
   label = '返回结果',
   className,
   ...props
-}: ToolCallOutputProps) {
+}: AiToolCallOutputProps) {
   if (!output && !errorText) return null
   const isError = Boolean(errorText)
 
   return (
     <div
-      data-slot="tool-call-output"
+      data-slot="ai-tool-call-output"
       data-error={isError ? '' : undefined}
       className={cn('flex flex-col gap-1', className)}
       {...props}
@@ -234,14 +242,17 @@ export function ToolCallOutput({
       >
         {isError ? '错误信息' : label}
       </span>
-      <pre
-        className={cn(
-          'm-0 overflow-x-auto rounded-item p-3 font-glaze-mono text-[12px] leading-relaxed',
-          isError ? 'bg-glaze-coral-50 text-glaze-coral-700' : 'bg-glaze-n0 text-glaze-n900',
-        )}
-      >
-        <code>{errorText ?? formatPayload(output)}</code>
-      </pre>
+      {isError ? (
+        <pre className="m-0 overflow-x-auto rounded-item bg-glaze-coral-50 p-3 font-glaze-mono text-[12px] leading-relaxed text-glaze-coral-900">
+          <code>{errorText}</code>
+        </pre>
+      ) : typeof output === 'string' ? (
+        <pre className="m-0 overflow-x-auto rounded-item bg-glaze-n0 p-3 font-glaze-mono text-[12px] leading-relaxed text-glaze-n900">
+          <code>{output}</code>
+        </pre>
+      ) : (
+        <JsonViewer data={output} surface="white" />
+      )}
     </div>
   )
 }

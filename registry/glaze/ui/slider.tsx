@@ -147,3 +147,38 @@ export function SliderThumb({
     />
   )
 }
+
+export function SliderMarks({ className, ...props }: React.ComponentProps<'div'>) {
+  return (
+    <div
+      data-slot="slider-marks"
+      className={cn(
+        'flex items-center justify-between gap-2 pt-0.5 text-[12px] text-glaze-n600',
+        className,
+      )}
+      {...props}
+    />
+  )
+}
+
+export interface SliderMarkProps extends React.ComponentProps<'button'> {
+  /** 是否为当前激活刻度 */
+  active?: boolean
+}
+
+/** 滑块下方的离散档位标签（如思考深度：快速 / 均衡 / 深度）。 */
+export function SliderMark({ active = false, className, ...props }: SliderMarkProps) {
+  return (
+    <button
+      type="button"
+      data-slot="slider-mark"
+      data-active={active ? '' : undefined}
+      className={cn(
+        'cursor-pointer rounded-full px-1.5 py-0.5 text-[12px] transition-colors outline-none focus-visible:ring-2 focus-visible:ring-glaze-periwinkle-500',
+        active ? 'font-bold text-glaze-n900' : 'font-medium text-glaze-n600 hover:text-glaze-n900',
+        className,
+      )}
+      {...props}
+    />
+  )
+}

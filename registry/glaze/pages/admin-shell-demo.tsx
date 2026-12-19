@@ -165,6 +165,12 @@ import { StatusDot } from '@/components/ui/status-dot'
 import { StatusPill } from '@/components/ui/status-pill'
 import { Switch } from '@/components/ui/switch'
 import {
+  ActionBar,
+  ActionBarActions,
+  ActionBarCount,
+  ActionBarDismiss,
+} from '@/components/ui/action-bar'
+import {
   createDataTableExpandColumn,
   createDataTableSelectColumn,
   createGlazeColumnHelper,
@@ -177,7 +183,6 @@ import {
   DataTablePagination,
   DataTableResetFilters,
   DataTableSearch,
-  DataTableSelectionBar,
   DataTableTitle,
   DataTableToolbar,
   useDataTable,
@@ -2373,47 +2378,55 @@ function AdminShellWorkspace({
                   <DataTableColumnToggle table={inboxTable} />
                 </div>
               </DataTableToolbar>
-              <DataTableSelectionBar table={inboxTable}>
-                <Button
-                  size="sm"
-                  variant="primary"
-                  onClick={() => {
-                    const idSet = new Set(inboxTableSelected.map((r) => r.id))
-                    setInbox((prev) =>
-                      prev.map((m) => (idSet.has(m.id) ? { ...m, unread: false } : m)),
-                    )
-                    inboxTable.setRowSelection({})
-                    toast({ title: `已将 ${inboxTableSelected.length} 条标为已读`, status: 'normal' })
+              <div className="relative">
+                <DataTable
+                  table={inboxTable}
+                  density={compactDensity ? 'compact' : 'comfortable'}
+                  onRowClick={(item) => {
+                    if (item.unread) handleMarkRead(item.id)
                   }}
-                >
-                  标为已读
-                </Button>
-              </DataTableSelectionBar>
-              <DataTable
-                table={inboxTable}
-                density={compactDensity ? 'compact' : 'comfortable'}
-                onRowClick={(item) => {
-                  if (item.unread) handleMarkRead(item.id)
-                }}
-                renderSubComponent={(row) => (
-                  <div className="flex flex-wrap items-center justify-between gap-3">
-                    <p className="m-0 text-[14px] leading-[20px] text-glaze-n700">
-                      <strong className="text-glaze-n900">消息详情：</strong>
-                      {row.original.preview}
-                    </p>
-                    {row.original.unread && (
-                      <Button
-                        size="sm"
-                        variant="soft"
-                        hue="periwinkle"
-                        onClick={() => handleMarkRead(row.original.id)}
-                      >
-                        标为已读
-                      </Button>
-                    )}
-                  </div>
-                )}
-              />
+                  renderSubComponent={(row) => (
+                    <div className="flex flex-wrap items-center justify-between gap-3">
+                      <p className="m-0 text-[14px] leading-[20px] text-glaze-n700">
+                        <strong className="text-glaze-n900">消息详情：</strong>
+                        {row.original.preview}
+                      </p>
+                      {row.original.unread && (
+                        <Button
+                          size="sm"
+                          variant="soft"
+                          hue="periwinkle"
+                          onClick={() => handleMarkRead(row.original.id)}
+                        >
+                          标为已读
+                        </Button>
+                      )}
+                    </div>
+                  )}
+                />
+                <ActionBar position="floating" scope="container" open={inboxTableSelected.length > 0}>
+                  <ActionBarCount count={inboxTableSelected.length}>
+                    已选 {inboxTableSelected.length} 条
+                  </ActionBarCount>
+                  <ActionBarActions>
+                    <Button
+                      size="sm"
+                      variant="dark-surface"
+                      onClick={() => {
+                        const idSet = new Set(inboxTableSelected.map((r) => r.id))
+                        setInbox((prev) =>
+                          prev.map((m) => (idSet.has(m.id) ? { ...m, unread: false } : m)),
+                        )
+                        inboxTable.setRowSelection({})
+                        toast({ title: `已将 ${inboxTableSelected.length} 条标为已读`, status: 'normal' })
+                      }}
+                    >
+                      标为已读
+                    </Button>
+                    <ActionBarDismiss onClick={() => inboxTable.setRowSelection({})}>取消选择</ActionBarDismiss>
+                  </ActionBarActions>
+                </ActionBar>
+              </div>
               <DataTablePagination table={inboxTable} />
             </Tile>
           </Grid>
@@ -2648,38 +2661,46 @@ function AdminShellWorkspace({
                   <DataTableColumnToggle table={apiKeyTable} />
                 </div>
               </DataTableToolbar>
-              <DataTableSelectionBar table={apiKeyTable}>
-                <Button
-                  size="sm"
-                  variant="danger"
-                  onClick={() => {
-                    handleRevokeApiKeys(apiKeyTableSelected.map((r) => r.id))
-                    apiKeyTable.setRowSelection({})
-                  }}
-                >
-                  批量吊销 ({apiKeyTableSelected.length})
-                </Button>
-              </DataTableSelectionBar>
-              <DataTable
-                table={apiKeyTable}
-                density={compactDensity ? 'compact' : 'comfortable'}
-                renderSubComponent={(row) => (
-                  <div className="grid grid-cols-1 gap-3 text-[14px] leading-[20px] sm:grid-cols-3">
-                    <div>
-                      <span className="text-glaze-n500">创建人：</span>
-                      <strong className="text-glaze-n900">{row.original.owner}</strong>
+              <div className="relative">
+                <DataTable
+                  table={apiKeyTable}
+                  density={compactDensity ? 'compact' : 'comfortable'}
+                  renderSubComponent={(row) => (
+                    <div className="grid grid-cols-1 gap-3 text-[14px] leading-[20px] sm:grid-cols-3">
+                      <div>
+                        <span className="text-glaze-n500">创建人：</span>
+                        <strong className="text-glaze-n900">{row.original.owner}</strong>
+                      </div>
+                      <div>
+                        <span className="text-glaze-n500">最近调用：</span>
+                        <strong className="text-glaze-n900">{row.original.lastUsed}</strong>
+                      </div>
+                      <div>
+                        <span className="text-glaze-n500">IP 白名单：</span>
+                        <code className="font-glaze-mono text-glaze-sky-900">{row.original.ipAllowlist}</code>
+                      </div>
                     </div>
-                    <div>
-                      <span className="text-glaze-n500">最近调用：</span>
-                      <strong className="text-glaze-n900">{row.original.lastUsed}</strong>
-                    </div>
-                    <div>
-                      <span className="text-glaze-n500">IP 白名单：</span>
-                      <code className="font-glaze-mono text-glaze-sky-900">{row.original.ipAllowlist}</code>
-                    </div>
-                  </div>
-                )}
-              />
+                  )}
+                />
+                <ActionBar position="floating" scope="container" open={apiKeyTableSelected.length > 0}>
+                  <ActionBarCount count={apiKeyTableSelected.length}>
+                    已选 {apiKeyTableSelected.length} 条
+                  </ActionBarCount>
+                  <ActionBarActions>
+                    <Button
+                      size="sm"
+                      variant="dark-on-coral"
+                      onClick={() => {
+                        handleRevokeApiKeys(apiKeyTableSelected.map((r) => r.id))
+                        apiKeyTable.setRowSelection({})
+                      }}
+                    >
+                      批量吊销 ({apiKeyTableSelected.length})
+                    </Button>
+                    <ActionBarDismiss onClick={() => apiKeyTable.setRowSelection({})}>取消选择</ActionBarDismiss>
+                  </ActionBarActions>
+                </ActionBar>
+              </div>
               <DataTablePagination table={apiKeyTable} />
             </Tile>
           ) : (
@@ -2704,33 +2725,41 @@ function AdminShellWorkspace({
                   <DataTableColumnToggle table={deliveryTable} />
                 </div>
               </DataTableToolbar>
-              <DataTableSelectionBar table={deliveryTable}>
-                <Button
-                  size="sm"
-                  variant="primary"
-                  onClick={() => {
-                    handleMarkDeliveriesDone(deliveryTableSelected.map((r) => r.id))
-                    deliveryTable.setRowSelection({})
-                  }}
-                >
-                  标为完成
-                </Button>
-              </DataTableSelectionBar>
-              <DataTable
-                table={deliveryTable}
-                density={compactDensity ? 'compact' : 'comfortable'}
-                renderSubComponent={(row) => (
-                  <div className="flex flex-wrap items-center justify-between gap-3 text-[14px] leading-[20px]">
-                    <p className="m-0 text-glaze-n700">
-                      <strong className="text-glaze-n900">交付说明：</strong>
-                      {row.original.summary}
-                    </p>
-                    <span className="font-glaze-mono text-[12px] leading-[16px] text-glaze-n600">
-                      目标日：{row.original.targetDate}
-                    </span>
-                  </div>
-                )}
-              />
+              <div className="relative">
+                <DataTable
+                  table={deliveryTable}
+                  density={compactDensity ? 'compact' : 'comfortable'}
+                  renderSubComponent={(row) => (
+                    <div className="flex flex-wrap items-center justify-between gap-3 text-[14px] leading-[20px]">
+                      <p className="m-0 text-glaze-n700">
+                        <strong className="text-glaze-n900">交付说明：</strong>
+                        {row.original.summary}
+                      </p>
+                      <span className="font-glaze-mono text-[12px] leading-[16px] text-glaze-n600">
+                        目标日：{row.original.targetDate}
+                      </span>
+                    </div>
+                  )}
+                />
+                <ActionBar position="floating" scope="container" open={deliveryTableSelected.length > 0}>
+                  <ActionBarCount count={deliveryTableSelected.length}>
+                    已选 {deliveryTableSelected.length} 条
+                  </ActionBarCount>
+                  <ActionBarActions>
+                    <Button
+                      size="sm"
+                      variant="dark-surface"
+                      onClick={() => {
+                        handleMarkDeliveriesDone(deliveryTableSelected.map((r) => r.id))
+                        deliveryTable.setRowSelection({})
+                      }}
+                    >
+                      标为完成
+                    </Button>
+                    <ActionBarDismiss onClick={() => deliveryTable.setRowSelection({})}>取消选择</ActionBarDismiss>
+                  </ActionBarActions>
+                </ActionBar>
+              </div>
               <DataTablePagination table={deliveryTable} />
             </Tile>
           )}
@@ -2874,62 +2903,68 @@ function AdminShellWorkspace({
               <DataTableColumnToggle table={highlightTable} />
             </div>
           </DataTableToolbar>
-          <DataTableSelectionBar table={highlightTable}>
-            <>
-              <Button
-                size="sm"
-                variant="primary"
-                onClick={() => {
-                  handleMarkDeliveriesDone(highlightTableSelected.map((r) => r.id))
-                  highlightTable.setRowSelection({})
-                }}
-              >
-                标为完成
-              </Button>
-              <Button
-                size="sm"
-                variant="secondary"
-                onClick={() => {
-                  toast({
-                    title: `已导出 ${highlightTableSelected.length} 条`,
-                    status: 'info',
-                  })
-                  highlightTable.setRowSelection({})
-                }}
-              >
-                导出选中
-              </Button>
-            </>
-          </DataTableSelectionBar>
-          <DataTable
-            table={highlightTable}
-            density={compactDensity ? 'compact' : highlightDensity}
-            renderSubComponent={(row) => (
-              <div className="flex flex-wrap items-center justify-between gap-4 text-[14px] leading-[20px]">
-                <div className="flex min-w-0 flex-1 flex-col gap-1">
-                  <span className="font-bold text-glaze-n900">
-                    备注 · {row.original.pr}
-                  </span>
-                  <p className="m-0 leading-relaxed text-glaze-n700">{row.original.summary}</p>
+          <div className="relative">
+            <DataTable
+              table={highlightTable}
+              density={compactDensity ? 'compact' : highlightDensity}
+              renderSubComponent={(row) => (
+                <div className="flex flex-wrap items-center justify-between gap-4 text-[14px] leading-[20px]">
+                  <div className="flex min-w-0 flex-1 flex-col gap-1">
+                    <span className="font-bold text-glaze-n900">
+                      备注 · {row.original.pr}
+                    </span>
+                    <p className="m-0 leading-relaxed text-glaze-n700">{row.original.summary}</p>
+                  </div>
+                  <div className="flex shrink-0 items-center gap-2">
+                    <HueTag hue={row.original.groupHue} size="sm">
+                      目标日 {row.original.targetDate}
+                    </HueTag>
+                    {row.original.stateKey !== 'done' && (
+                      <Button
+                        size="sm"
+                        variant="soft"
+                        hue="mint"
+                        onClick={() => handleMarkDeliveriesDone([row.original.id])}
+                      >
+                        标为完成
+                      </Button>
+                    )}
+                  </div>
                 </div>
-                <div className="flex shrink-0 items-center gap-2">
-                  <HueTag hue={row.original.groupHue} size="sm">
-                    目标日 {row.original.targetDate}
-                  </HueTag>
-                  {row.original.stateKey !== 'done' && (
-                    <Button
-            size="sm"
-            variant="soft"
-            hue="mint"
-            onClick={() => handleMarkDeliveriesDone([row.original.id])}
-          >
-            标为完成
-          </Button>
-        )}
-      </div>
-    </div>
-  )}
-          />
+              )}
+            />
+            <ActionBar position="floating" scope="container" open={highlightTableSelected.length > 0}>
+              <ActionBarCount count={highlightTableSelected.length}>
+                已选 {highlightTableSelected.length} 条
+              </ActionBarCount>
+              <ActionBarActions>
+                <Button
+                  size="sm"
+                  variant="dark-surface"
+                  onClick={() => {
+                    handleMarkDeliveriesDone(highlightTableSelected.map((r) => r.id))
+                    highlightTable.setRowSelection({})
+                  }}
+                >
+                  标为完成
+                </Button>
+                <Button
+                  size="sm"
+                  variant="dark-surface"
+                  onClick={() => {
+                    toast({
+                      title: `已导出 ${highlightTableSelected.length} 条`,
+                      status: 'info',
+                    })
+                    highlightTable.setRowSelection({})
+                  }}
+                >
+                  导出选中
+                </Button>
+                <ActionBarDismiss onClick={() => highlightTable.setRowSelection({})}>取消选择</ActionBarDismiss>
+              </ActionBarActions>
+            </ActionBar>
+          </div>
           <DataTablePagination table={highlightTable} pageSizeOptions={[5, 8, 15]} />
         </Tile>
       </Grid>

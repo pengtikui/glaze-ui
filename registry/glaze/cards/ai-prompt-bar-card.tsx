@@ -10,13 +10,13 @@ import {
 } from '@/components/ui/ai-context-meter'
 import { AiSuggestion, AiSuggestions } from '@/components/ui/ai-suggestions'
 import {
-  PromptInput,
-  PromptInputAction,
-  PromptInputSubmit,
-  PromptInputTextarea,
-  PromptInputToolbar,
-  PromptInputTools,
-} from '@/components/ui/prompt-input'
+  AiPromptInput,
+  AiPromptInputAction,
+  AiPromptInputSubmit,
+  AiPromptInputTextarea,
+  AiPromptInputToolbar,
+  AiPromptInputTools,
+} from '@/components/ui/ai-prompt-input'
 import { Tile } from '@/components/ui/tile'
 import type { TileTone } from '@/lib/tokens'
 
@@ -69,15 +69,15 @@ export function AiPromptBarCard({
         )}
       </div>
 
-      <PromptInput surface={tone === 'white' ? 'soft' : 'white'} onSubmit={() => submit(value)}>
-        <PromptInputTextarea
+      <AiPromptInput surface={tone === 'white' ? 'soft' : 'white'} onSubmit={() => submit(value)}>
+        <AiPromptInputTextarea
           value={value}
           onChange={(e) => setValue(e.target.value)}
           placeholder={placeholder}
           maxRows={3}
         />
-        <PromptInputToolbar>
-          <PromptInputTools>
+        <AiPromptInputToolbar>
+          <AiPromptInputTools>
             <AiModelSelector value={model} onValueChange={setModel}>
               <AiModelSelectorTrigger hue={currentModel?.hue} surface={tone === 'white' ? 'white' : 'soft'}>{currentModel?.name}</AiModelSelectorTrigger>
               <AiModelSelectorContent>
@@ -87,26 +87,26 @@ export function AiPromptBarCard({
                 ))}
               </AiModelSelectorContent>
             </AiModelSelector>
-            <PromptInputAction
+            <AiPromptInputAction
               active={deepThink}
               hue="lilac"
               icon={<Brain size={14} weight="duotone" />}
               onClick={() => setDeepThink((v) => !v)}
             >
               思考
-            </PromptInputAction>
-            <PromptInputAction
+            </AiPromptInputAction>
+            <AiPromptInputAction
               active={webSearch}
               hue="sky"
               icon={<Globe size={14} weight="bold" />}
               onClick={() => setWebSearch((v) => !v)}
             >
               联网
-            </PromptInputAction>
-          </PromptInputTools>
-          <PromptInputSubmit disabled={!value.trim()} />
-        </PromptInputToolbar>
-      </PromptInput>
+            </AiPromptInputAction>
+          </AiPromptInputTools>
+          <AiPromptInputSubmit disabled={!value.trim()} />
+        </AiPromptInputToolbar>
+      </AiPromptInput>
 
       <AiSuggestions layout="scroll">
         {suggestions.map((s) => (

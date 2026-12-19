@@ -2,13 +2,14 @@ import * as React from 'react'
 import { Collapsible as BaseCollapsible } from '@base-ui/react/collapsible'
 import { Brain, CaretDown } from '@phosphor-icons/react'
 import { cn } from 'cn'
+import { PRESS_CLASS } from '@/lib/motion'
 import { HUE_PALETTES, type Hue } from '@/lib/tokens'
 
-export interface ReasoningProps
+export interface AiReasoningProps
   extends Omit<React.ComponentProps<typeof BaseCollapsible.Root>, 'onOpenChange'> {
   /** 模型正在输出思考内容 */
   isStreaming?: boolean
-  /** 思考用时（秒） */
+  /** 思考用时（秒）；流式期间不传时自动实时计时 */
   duration?: number
   onOpenChange?: (open: boolean) => void
   /** 开始输出时展开，结束后收起 */
@@ -43,18 +44,19 @@ const REASONING_TEXT: Record<Hue, string> = {
 const PANEL_MOTION =
   'h-(--collapsible-panel-height) overflow-hidden transition-[height,opacity,margin] duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] data-ending-style:mt-0 data-ending-style:h-0 data-ending-style:opacity-0 data-starting-style:mt-0 data-starting-style:h-0 data-starting-style:opacity-0'
 
-interface ReasoningContextValue {
+interface AiReasoningContextValue {
   isStreaming: boolean
   duration?: number
+  elapsed?: number
   hue: Hue
 }
 
-const ReasoningContext = React.createContext<ReasoningContextValue>({
+const AiReasoningContext = React.createContext<AiReasoningContextValue>({
   isStreaming: false,
   hue: 'lilac',
 })
 
-export function Reasoning({
+export function AiReasoning({
   isStreaming = false,
   duration,
   open: controlledOpen,
@@ -64,8 +66,9 @@ export function Reasoning({
   hue = 'lilac',
   className,
   ...props
-}: ReasoningProps) {
+}: AiReasoningProps) {
   const [uncontrolledOpen, setUncontrolledOpen] = React.useState(defaultOpen || isStreaming)
+  const [elapsed, setElapsed] = React.useState<number | undefined>(undefined)
   const isControlled = controlledOpen !== undefined
   const open = isControlled ? controlledOpen : uncontrolledOpen
 
@@ -87,40 +90,56 @@ export function Reasoning({
     prevStreaming.current = isStreaming
   }, [isStreaming, autoCollapse, handleOpenChange])
 
-  const value = React.useMemo(() => ({ isStreaming, duration, hue }), [isStreaming, duration, hue])
+  React.useEffect(() => {
+    if (!isStreaming || duration !== undefined) return
+    const started = Date.now()
+    setElapsed(0)
+    const id = window.setInterval(() => {
+      setElapsed(Number(((Date.now() - started) / 1000).toFixed(1)))
+    }, 100)
+    return () => window.clearInterval(id)
+  }, [isStreaming, duration])
+
+  const value = React.useMemo(
+    () => ({ isStreaming, duration, elapsed, hue }),
+    [isStreaming, duration, elapsed, hue],
+  )
 
   return (
-    <ReasoningContext.Provider value={value}>
+    <AiReasoningContext.Provider value={value}>
       <BaseCollapsible.Root
-        data-slot="reasoning"
+        data-slot="ai-reasoning"
         data-streaming={isStreaming ? '' : undefined}
         open={open}
         onOpenChange={(next) => handleOpenChange(next)}
         className={cn('w-full rounded-inner px-3.5 py-2.5', REASONING_SURFACE[hue], className)}
         {...props}
       />
-    </ReasoningContext.Provider>
+    </AiReasoningContext.Provider>
   )
 }
 
 /** 默认显示「思考中…」或用时；传 children 换成自己的文字。 */
-export function ReasoningTrigger({
+export function AiReasoningTrigger({
   className,
   children,
   ...props
 }: React.ComponentProps<typeof BaseCollapsible.Trigger>) {
-  const { isStreaming, duration, hue } = React.useContext(ReasoningContext)
+  const { isStreaming, duration, elapsed, hue } = React.useContext(AiReasoningContext)
   const palette = HUE_PALETTES[hue]
+  const resolvedDuration = duration ?? elapsed
 
   const defaultLabel = isStreaming
-    ? '思考中…'
-    : duration !== undefined
-      ? `已思考 ${duration.toFixed(duration % 1 === 0 ? 0 : 1)} 秒`
+    ? resolvedDuration !== undefined && resolvedDuration > 0
+      ? `思考中 ${resolvedDuration.toFixed(1)}s`
+      : '思考中…'
+    : resolvedDuration !== undefined
+      ? `已思考 ${resolvedDuration.toFixed(resolvedDuration % 1 === 0 ? 0 : 1)} 秒`
       : '推理过程'
 
   return (
     <BaseCollapsible.Trigger
-      data-slot="reasoning-trigger"
+      data-slot="ai-reasoning-trigger"
       className={cn(
         'group flex w-full cursor-pointer items-center justify-between gap-2 text-left outline-none',
         className,
@@ -138,7 +157,10 @@ export function ReasoningTrigger({
           <Brain size={14} weight="duotone" />
         </span>
         <span
-          className={cn('truncate text-[14px] font-bold', isStreaming && 'animate-glaze-shimmer')}
+          className={cn(
+            'truncate text-[14px] font-bold tabular-nums',
+            isStreaming && 'animate-glaze-shimmer',
+          )}
           style={isStreaming ? undefined : { color: palette[900] }}
         >
           {children ?? defaultLabel}
@@ -154,33 +176,60 @@ export function ReasoningTrigger({
   )
 }
 
-export function ReasoningContent({
+/** 流式推理期间的操作按钮（如「立即回答」打断深度思考）。 */
+export function AiReasoningAction({
+  className,
+  children = '立即回答',
+  ...props
+}: React.ComponentProps<'button'>) {
+  const { isStreaming, hue } = React.useContext(AiReasoningContext)
+  if (!isStreaming) return null
+  const palette = HUE_PALETTES[hue]
+
+  return (
+    <button
+      type="button"
+      data-slot="ai-reasoning-action"
+      className={cn(
+        'mt-2 inline-flex h-7 cursor-pointer items-center gap-1 rounded-full px-3 text-[12px] font-semibold outline-none hover:brightness-95 focus-visible:ring-2 focus-visible:ring-glaze-periwinkle-500',
+        PRESS_CLASS,
+        className,
+      )}
+      style={{ backgroundColor: palette[100], color: palette[900] }}
+      {...props}
+    >
+      {children}
+    </button>
+  )
+}
+
+export function AiReasoningContent({
   className,
   children,
   ...props
 }: React.ComponentProps<typeof BaseCollapsible.Panel>) {
-  const { isStreaming, hue } = React.useContext(ReasoningContext)
-  const palette = HUE_PALETTES[hue]
+  const { isStreaming, hue } = React.useContext(AiReasoningContext)
 
   return (
     <BaseCollapsible.Panel
-      data-slot="reasoning-content"
-      className={cn(
-        PANEL_MOTION,
-        'mt-2.5 border-l-2 pl-3 text-[12px] leading-relaxed whitespace-pre-line',
-        REASONING_TEXT[hue],
-        className,
-      )}
+      data-slot="ai-reasoning-content"
+      className={cn(PANEL_MOTION, 'mt-2.5', className)}
       {...props}
     >
-      {children}
-      {isStreaming && (
-        <span
-          aria-hidden="true"
-          className="animate-glaze-caret ml-1 inline-block h-3.5 w-1.5 rounded-full align-middle"
-          style={{ backgroundColor: palette[500] }}
-        />
-      )}
+      <div
+        className={cn(
+          'border-l-2 pl-3 text-[12px] leading-relaxed whitespace-pre-wrap',
+          REASONING_TEXT[hue],
+        )}
+      >
+        {children}
+        {isStreaming && (
+          <span
+            aria-hidden="true"
+            className="animate-glaze-caret ml-0.5 inline-block h-3.5 w-1.5 rounded-[1px] bg-current align-middle"
+          />
+        )}
+      </div>
     </BaseCollapsible.Panel>
   )
 }

@@ -1,6 +1,6 @@
 # AiArtifact (产物预览)
 
-> AI 生成内容的预览面板、文件树和检查点。
+> AI 生成内容的预览面板与检查点。
 
 ## Installation (shadcn CLI)
 
@@ -10,7 +10,7 @@ npx shadcn@latest add @glaze/ai-artifact
 
 - **Registry JSON**: `/r/ai-artifact.json`
 - **Import Path**: `@/components/ui/ai-artifact`
-- **Exports**: `AiArtifact`, `AiArtifactHeader`, `AiArtifactHeading`, `AiArtifactTitle`, `AiArtifactDescription`, `AiArtifactActions`, `AiArtifactViewToggle`, `AiArtifactContent`, `AiFileTree`, `AiCheckpoint`
+- **Exports**: `AiArtifact`, `AiArtifactHeader`, `AiArtifactHeading`, `AiArtifactTitle`, `AiArtifactDescription`, `AiArtifactActions`, `AiArtifactViewToggle`, `AiArtifactContent`, `AiCheckpoint`
 - **NPM Dependencies**: `@phosphor-icons/react`, `cn`
 - **Registry Dependencies**: `@glaze/motion`, `@glaze/segmented-control`, `@glaze/style`, `@glaze/tokens`
 
@@ -75,17 +75,6 @@ Extends: `React.ComponentProps<'div'>`
 | --- | --- | --- | --- |
 | `view?` | `AiArtifactView` | — | 只在对应视图下显示；不传时总是显示 |
 
-### AiFileTree
-
-Extends: `React.ComponentProps<'div'>`
-
-| Prop | Type | Default | Description |
-| --- | --- | --- | --- |
-| `nodes` | `AiFileTreeNode[]` | — | — |
-| `selectedPath?` | `string` | — | — |
-| `onSelectPath?` | `(path: string) => void` | — | — |
-| `defaultExpanded?` | `string[]` | `[]` | — |
-
 ### AiCheckpoint
 
 Extends: `React.ComponentProps<'div'>`
@@ -107,22 +96,11 @@ Extends: `React.ComponentProps<'div'>`
 | `view` | `AiArtifactView` | Yes |
 | `setView` | `(view: AiArtifactView) => void` | Yes |
 
-#### `AiFileTreeNode`
-
-| Property | Type | Required |
-| --- | --- | --- |
-| `path` | `string` | Yes |
-| `name` | `string` | Yes |
-| `type` | `'file' \| 'folder'` | Yes |
-| `status` | `'added' \| 'modified' \| 'deleted'` | No |
-| `children` | `AiFileTreeNode[]` | No |
-
 ### Data Attributes (Base UI State)
 
 | Attribute | Description |
 | --- | --- |
 | `data-view` | 当前视图（preview | code） |
-| `data-selected` | 文件树中选中的文件 |
 
 ### CSS Variables
 
@@ -133,17 +111,10 @@ Extends: `React.ComponentProps<'div'>`
 
 ```tsx
 import * as React from 'react'
-import {
-  ArrowCounterClockwise,
-  CaretRight,
-  FileCode,
-  FlagBanner,
-  Folder,
-  FolderOpen,
-} from '@phosphor-icons/react'
+import { ArrowCounterClockwise, FileCode, FlagBanner } from '@phosphor-icons/react'
 import { cn } from 'cn'
 import { SegmentedControl } from '@/components/ui/segmented-control'
-import { SEMANTIC_TOKENS, type Hue } from '@/lib/tokens'
+import type { Hue } from '@/lib/tokens'
 import { PRESS_CLASS } from '@/lib/motion'
 
 export type AiArtifactView = 'preview' | 'code'
@@ -344,118 +315,6 @@ export function AiArtifactContent({ view, className, ...props }: AiArtifactConte
       className={cn('min-h-0 flex-1 p-4', className)}
       {...props}
     />
-  )
-}
-
-export interface AiFileTreeNode {
-  path: string
-  name: string
-  type: 'file' | 'folder'
-  status?: 'added' | 'modified' | 'deleted'
-  children?: AiFileTreeNode[]
-}
-
-export interface AiFileTreeProps extends React.ComponentProps<'div'> {
-  nodes: AiFileTreeNode[]
-  selectedPath?: string
-  onSelectPath?: (path: string) => void
-  defaultExpanded?: string[]
-}
-
-export function AiFileTree({
-  nodes,
-  selectedPath,
-  onSelectPath,
-  defaultExpanded = [],
-  className,
-  ...props
-}: AiFileTreeProps) {
-  const [expanded, setExpanded] = React.useState<Set<string>>(() => new Set(defaultExpanded))
-
-  const toggle = (p: string) => {
-    setExpanded((prev) => {
-      const next = new Set(prev)
-      if (next.has(p)) next.delete(p)
-      else next.add(p)
-      return next
-    })
-  }
-
-  const renderNode = (node: AiFileTreeNode, depth: number) => {
-    const isFolder = node.type === 'folder'
-    const isOpen = expanded.has(node.path)
-    const isSelected = selectedPath === node.path
-    const statusBadge =
-      node.status === 'added'
-        ? { label: 'A', color: SEMANTIC_TOKENS.normal.ink, bg: SEMANTIC_TOKENS.normal.pillBg }
-        : node.status === 'modified'
-          ? { label: 'M', color: SEMANTIC_TOKENS.warning.ink, bg: SEMANTIC_TOKENS.warning.pillBg }
-          : node.status === 'deleted'
-            ? { label: 'D', color: SEMANTIC_TOKENS.error.ink, bg: SEMANTIC_TOKENS.error.pillBg }
-            : null
-
-    return (
-      <div key={node.path}>
-        <button
-          type="button"
-          data-slot="ai-file-tree-item"
-          data-selected={isSelected ? '' : undefined}
-          onClick={() => (isFolder ? toggle(node.path) : onSelectPath?.(node.path))}
-          style={{ paddingLeft: 10 + depth * 14 }}
-          className={cn(
-            'flex w-full cursor-pointer items-center justify-between gap-2 rounded-icon py-1.5 pr-2.5 text-left text-[12px] transition-colors outline-none',
-            isSelected
-              ? 'bg-glaze-periwinkle-100 font-bold text-glaze-periwinkle-900'
-              : 'font-medium text-glaze-n900 hover:bg-glaze-n0',
-          )}
-        >
-          <span className="flex min-w-0 items-center gap-1.5">
-            {isFolder ? (
-              <>
-                <CaretRight
-                  size={14}
-                  weight="bold"
-                  className={cn(
-                    'shrink-0 text-glaze-n500 transition-transform duration-150',
-                    isOpen && 'rotate-90',
-                  )}
-                />
-                {isOpen ? (
-                  <FolderOpen size={14} weight="duotone" className="shrink-0 text-glaze-sky-500" />
-                ) : (
-                  <Folder size={14} weight="duotone" className="shrink-0 text-glaze-sky-500" />
-                )}
-              </>
-            ) : (
-              <>
-                <span className="w-[11px] shrink-0" />
-                <FileCode size={14} weight="duotone" className="shrink-0 text-glaze-periwinkle-500" />
-              </>
-            )}
-            <span className="truncate font-glaze-mono">{node.name}</span>
-          </span>
-          {statusBadge && (
-            <span
-              className="shrink-0 rounded-full px-1.5 py-0.5 font-glaze-mono text-[12px] font-semibold"
-              style={{ backgroundColor: statusBadge.bg, color: statusBadge.color }}
-            >
-              {statusBadge.label}
-            </span>
-          )}
-        </button>
-        {isFolder && isOpen && node.children?.map((child) => renderNode(child, depth + 1))}
-      </div>
-    )
-  }
-
-  return (
-    <div
-      data-slot="ai-file-tree"
-      className={cn('flex w-full flex-col gap-0.5 rounded-inner bg-glaze-n25 p-2', className)}
-      {...props}
-    >
-      {nodes.map((n) => renderNode(n, 0))}
-    </div>
   )
 }
 

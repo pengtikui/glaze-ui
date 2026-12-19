@@ -1,6 +1,6 @@
 # Button (按钮)
 
-> 胶囊形按钮，7 种样式。
+> 胶囊形按钮，7 种样式，支持 ButtonGroup 拼接。
 
 ## Installation (shadcn CLI)
 
@@ -10,7 +10,7 @@ npx shadcn@latest add @glaze/button
 
 - **Registry JSON**: `/r/button.json`
 - **Import Path**: `@/components/ui/button`
-- **Exports**: `Button`
+- **Exports**: `Button`, `ButtonGroup`
 - **Base UI Primitive**: `@base-ui/react/button` ([Base UI Docs](https://base-ui.com/react/components/button))
 - **NPM Dependencies**: `@base-ui/react`, `cn`
 - **Registry Dependencies**: `@glaze/motion`, `@glaze/style`, `@glaze/tokens`
@@ -28,6 +28,14 @@ Extends: `Omit<React.ComponentProps<typeof BaseButton>, 'className'>`
 | `hue?` | `Hue` | `'periwinkle'` | `soft` 样式的颜色 |
 | `pressScale?` | `boolean` | `true` | 按下时缩小到 0.97；作为浮层触发器时自动关闭 |
 | `className?` | `string` | — | — |
+
+### ButtonGroup
+
+Extends: `React.ComponentProps<'div'>`
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `orientation?` | `'horizontal' \| 'vertical'` | `'horizontal'` | 排列方向：horizontal 水平拼接（可用于分段下拉按钮），vertical 垂直堆叠 |
 
 ### Data Attributes (Base UI State)
 
@@ -134,6 +142,34 @@ export function Button({
         variant === 'soft'
           ? cn(SOFT_CLASSES[hue], 'hover:brightness-[0.96] data-popup-open:brightness-[0.96]')
           : VARIANT_CLASSES[variant],
+        className,
+      )}
+      {...props}
+    />
+  )
+}
+
+export interface ButtonGroupProps extends React.ComponentProps<'div'> {
+  /** 排列方向：horizontal 水平拼接（可用于分段下拉按钮），vertical 垂直堆叠 */
+  orientation?: 'horizontal' | 'vertical'
+}
+
+/** 拼接一组相邻按钮；搭配 MenuTrigger 即可构成主按钮加下拉菜单的组合按钮。 */
+export function ButtonGroup({
+  orientation = 'horizontal',
+  className,
+  ...props
+}: ButtonGroupProps) {
+  return (
+    <div
+      data-slot="button-group"
+      data-orientation={orientation}
+      role="group"
+      className={cn(
+        'inline-flex items-stretch',
+        orientation === 'horizontal'
+          ? 'flex-row [&>*:not(:first-child)]:rounded-l-none [&>*:not(:last-child)]:rounded-r-none [&>*:not(:first-child)]:border-l [&>*:not(:first-child)]:border-glaze-n0/25'
+          : 'flex-col [&>*:not(:first-child)]:rounded-t-none [&>*:not(:last-child)]:rounded-b-none [&>*:not(:first-child)]:border-t [&>*:not(:first-child)]:border-glaze-n0/25',
         className,
       )}
       {...props}

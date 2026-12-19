@@ -1,29 +1,29 @@
 import {
-  ChainOfThought,
-  ChainOfThoughtContent,
-  ChainOfThoughtHeader,
-  ChainOfThoughtSearchResult,
-  ChainOfThoughtSearchResults,
-  ChainOfThoughtStep,
-  type ChainStepStatus,
-} from '@/components/ui/chain-of-thought'
+  AiChainOfThought,
+  AiChainOfThoughtContent,
+  AiChainOfThoughtHeader,
+  AiChainOfThoughtSearchResult,
+  AiChainOfThoughtSearchResults,
+  AiChainOfThoughtStep,
+  type AiChainStepStatus,
+} from '@/components/ui/ai-chain-of-thought'
 import { HueTag } from '@/components/ui/hue-tag'
 import { Tile } from '@/components/ui/tile'
 import {
-  ToolCall,
-  ToolCallContent,
-  ToolCallHeader,
-  ToolCallInput,
-  ToolCallOutput,
-  type ToolCallState,
-} from '@/components/ui/tool-call'
+  AiToolCall,
+  AiToolCallContent,
+  AiToolCallHeader,
+  AiToolCallInput,
+  AiToolCallOutput,
+  type AiToolCallState,
+} from '@/components/ui/ai-tool-call'
 import type { TileTone } from '@/lib/tokens'
 
 export interface AiTraceStepItem {
   id: string
   label: string
   description?: string
-  status: ChainStepStatus
+  status: AiChainStepStatus
   duration?: string
   links?: { label: string; href: string }[]
 }
@@ -31,7 +31,7 @@ export interface AiTraceStepItem {
 export interface AiTraceToolItem {
   name: string
   title?: string
-  state: ToolCallState
+  state: AiToolCallState
   duration?: string
   input: unknown
   output?: unknown
@@ -57,8 +57,8 @@ export function AiTraceInspectorCard({
     <Tile size="l" tone={tone} className="justify-start gap-3">
       <span className="font-glaze-display text-[17px] font-semibold">{title}</span>
 
-      <ChainOfThought defaultOpen>
-        <ChainOfThoughtHeader
+      <AiChainOfThought defaultOpen>
+        <AiChainOfThoughtHeader
           badge={
             <HueTag hue="mint" size="xs">
               {steps.length} 步
@@ -66,10 +66,10 @@ export function AiTraceInspectorCard({
           }
         >
           {summary}
-        </ChainOfThoughtHeader>
-        <ChainOfThoughtContent>
+        </AiChainOfThoughtHeader>
+        <AiChainOfThoughtContent>
           {steps.map((step) => (
-            <ChainOfThoughtStep
+            <AiChainOfThoughtStep
               key={step.id}
               label={step.label}
               description={step.description}
@@ -77,32 +77,32 @@ export function AiTraceInspectorCard({
               duration={step.duration}
             >
               {step.links && step.links.length > 0 && (
-                <ChainOfThoughtSearchResults>
+                <AiChainOfThoughtSearchResults>
                   {step.links.map((link) => (
-                    <ChainOfThoughtSearchResult key={link.label} href={link.href}>
+                    <AiChainOfThoughtSearchResult key={link.label} href={link.href}>
                       {link.label}
-                    </ChainOfThoughtSearchResult>
+                    </AiChainOfThoughtSearchResult>
                   ))}
-                </ChainOfThoughtSearchResults>
+                </AiChainOfThoughtSearchResults>
               )}
-            </ChainOfThoughtStep>
+            </AiChainOfThoughtStep>
           ))}
-        </ChainOfThoughtContent>
-      </ChainOfThought>
+        </AiChainOfThoughtContent>
+      </AiChainOfThought>
 
       {toolCall && (
-        <ToolCall defaultOpen={false}>
-          <ToolCallHeader
+        <AiToolCall defaultOpen={false}>
+          <AiToolCallHeader
             name={toolCall.name}
             title={toolCall.title}
             state={toolCall.state}
             duration={toolCall.duration}
           />
-          <ToolCallContent>
-            <ToolCallInput input={toolCall.input} />
-            <ToolCallOutput output={toolCall.output} errorText={toolCall.errorText} />
-          </ToolCallContent>
-        </ToolCall>
+          <AiToolCallContent>
+            <AiToolCallInput input={toolCall.input} />
+            <AiToolCallOutput output={toolCall.output} errorText={toolCall.errorText} />
+          </AiToolCallContent>
+        </AiToolCall>
       )}
     </Tile>
   )

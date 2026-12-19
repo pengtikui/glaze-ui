@@ -22,6 +22,7 @@ import { AiTraceInspectorCard } from '@/components/cards/ai-trace-inspector-card
 import {
   AiWorkspaceConsoleCard,
   type AiWorkspaceFileEntry,
+  type AiWorkspaceTreeNode,
 } from '@/components/cards/ai-workspace-console-card'
 import {
   AiArtifact,
@@ -32,9 +33,13 @@ import {
   AiArtifactTitle,
   AiArtifactViewToggle,
   AiCheckpoint,
-  AiFileTree,
-  type AiFileTreeNode,
 } from '@/components/ui/ai-artifact'
+import {
+  TreeView,
+  TreeViewItem,
+  TreeViewItemContent,
+  TreeViewItemTrigger,
+} from '@/components/ui/tree-view'
 import {
   AiCodeBlock,
   AiCodeBlockActions,
@@ -84,7 +89,7 @@ import {
   AiSources,
   AiSourcesContent,
   AiSourcesTrigger,
-  InlineCitation,
+  AiInlineCitation,
   type AiSourceEntry,
 } from '@/components/ui/ai-sources'
 import {
@@ -96,23 +101,23 @@ import {
 import { Button } from '@/components/ui/button'
 import { FeatureIcon } from '@/components/ui/feature-icon'
 import {
-  ChainOfThought,
-  ChainOfThoughtContent,
-  ChainOfThoughtHeader,
-  ChainOfThoughtSearchResult,
-  ChainOfThoughtSearchResults,
-  ChainOfThoughtStep,
-} from '@/components/ui/chain-of-thought'
+  AiChainOfThought,
+  AiChainOfThoughtContent,
+  AiChainOfThoughtHeader,
+  AiChainOfThoughtSearchResult,
+  AiChainOfThoughtSearchResults,
+  AiChainOfThoughtStep,
+} from '@/components/ui/ai-chain-of-thought'
 import {
-  Conversation,
-  ConversationContent,
-  ConversationScrollButton,
-  Message,
-  MessageAvatar,
-  MessageBranch,
-  MessageContent,
-  MessageQuickToolbar,
-} from '@/components/ui/conversation'
+  AiConversation,
+  AiConversationContent,
+  AiConversationScrollButton,
+  AiMessage,
+  AiMessageAvatar,
+  AiMessageBranch,
+  AiMessageContent,
+  AiMessageQuickToolbar,
+} from '@/components/ui/ai-conversation'
 import { CopyButton } from '@/components/ui/copy-button'
 import {
   EmptyState,
@@ -123,30 +128,30 @@ import {
 import { Grid } from '@/components/ui/grid'
 import { HueTag } from '@/components/ui/hue-tag'
 import {
-  PromptInput,
-  PromptInputAction,
-  PromptInputAttachment,
-  PromptInputAttachments,
-  PromptInputSubmit,
-  PromptInputTextarea,
-  PromptInputToolbar,
-  PromptInputTools,
-  type PromptAttachmentItem,
-  type PromptInputStatus,
-} from '@/components/ui/prompt-input'
-import { Reasoning, ReasoningContent, ReasoningTrigger } from '@/components/ui/reasoning'
+  AiPromptInput,
+  AiPromptInputAction,
+  AiPromptInputAttachment,
+  AiPromptInputAttachments,
+  AiPromptInputSubmit,
+  AiPromptInputTextarea,
+  AiPromptInputToolbar,
+  AiPromptInputTools,
+  type AiPromptAttachmentItem,
+  type AiPromptInputStatus,
+} from '@/components/ui/ai-prompt-input'
+import { AiReasoning, AiReasoningContent, AiReasoningTrigger } from '@/components/ui/ai-reasoning'
 import { SegmentedControl } from '@/components/ui/segmented-control'
 import { StatusDot } from '@/components/ui/status-dot'
 import { StatusPill } from '@/components/ui/status-pill'
 import { Tile } from '@/components/ui/tile'
 import { useToast } from '@/components/ui/toast'
 import {
-  ToolCall,
-  ToolCallContent,
-  ToolCallHeader,
-  ToolCallInput,
-  ToolCallOutput,
-} from '@/components/ui/tool-call'
+  AiToolCall,
+  AiToolCallContent,
+  AiToolCallHeader,
+  AiToolCallInput,
+  AiToolCallOutput,
+} from '@/components/ui/ai-tool-call'
 
 const STUDIO_MODELS: AiModelOption[] = [
   {
@@ -217,7 +222,7 @@ const STUDIO_SOURCES: AiSourceEntry[] = [
   },
 ]
 
-const STUDIO_TREE: AiFileTreeNode[] = [
+const STUDIO_TREE: AiWorkspaceTreeNode[] = [
   {
     path: 'order-api',
     name: 'order-api',
@@ -411,8 +416,8 @@ export function AiStudioDemoPage() {
   const [deepThink, setDeepThink] = React.useState(true)
   const [webSearch, setWebSearch] = React.useState(true)
   const [draft, setDraft] = React.useState('')
-  const [promptStatus, setPromptStatus] = React.useState<PromptInputStatus>('ready')
-  const [attachments, setAttachments] = React.useState<PromptAttachmentItem[]>([
+  const [promptStatus, setPromptStatus] = React.useState<AiPromptInputStatus>('ready')
+  const [attachments, setAttachments] = React.useState<AiPromptAttachmentItem[]>([
     { id: 'att-1', name: 'slow-query.log', size: '14 KB', kind: 'file', hue: 'periwinkle' },
   ])
 
@@ -673,7 +678,7 @@ export function AiStudioDemoPage() {
             </div>
           </aside>
 
-          {/* Center Conversation Canvas */}
+          {/* Center AiConversation Canvas */}
           <section
             className={
               inspectorOpen
@@ -693,8 +698,8 @@ export function AiStudioDemoPage() {
               </span>
             </div>
 
-            <Conversation className="min-h-0 flex-1">
-              <ConversationContent>
+            <AiConversation className="min-h-0 flex-1">
+              <AiConversationContent>
                 {activeSession !== 's-1' && dynamicTurns.length === 0 ? (
                   <EmptyState size="lg" className="flex-1">
                     <EmptyStateIcon icon={Sparkles} hue="periwinkle" />
@@ -721,28 +726,28 @@ export function AiStudioDemoPage() {
                 ) : (
                   <>
                     {/* Turn 1: User */}
-                    <Message from="user">
-                      <MessageAvatar label="PT" />
-                      <MessageContent>
+                    <AiMessage from="user">
+                      <AiMessageAvatar label="PT" />
+                      <AiMessageContent>
                         订单列表接口这两天 P99 超过 800ms，帮我查一下原因并修掉。
-                      </MessageContent>
-                    </Message>
+                      </AiMessageContent>
+                    </AiMessage>
 
-                    {/* Turn 2: Rich Assistant with Reasoning + CoT + Tool + Plan + Citations + Sources */}
-                    <Message from="assistant">
-                      <MessageAvatar />
-                      <MessageContent>
-                        <Reasoning duration={3.6} defaultOpen={false}>
-                          <ReasoningTrigger />
-                          <ReasoningContent>
+                    {/* Turn 2: Rich Assistant with AiReasoning + CoT + Tool + Plan + Citations + Sources */}
+                    <AiMessage from="assistant">
+                      <AiMessageAvatar />
+                      <AiMessageContent>
+                        <AiReasoning duration={3.6} defaultOpen={false}>
+                          <AiReasoningTrigger />
+                          <AiReasoningContent>
                             1. 先看网关延迟曲线和最近的发布记录，确定从什么时候开始变慢。{'\n'}
                             2. 对照慢查询日志，看是哪条 SQL 拖慢了接口。{'\n'}
                             3. 改动数据库前先跑测试，迁移需要人工确认。
-                          </ReasoningContent>
-                        </Reasoning>
+                          </AiReasoningContent>
+                        </AiReasoning>
 
-                        <ChainOfThought defaultOpen={false}>
-                          <ChainOfThoughtHeader
+                        <AiChainOfThought defaultOpen={false}>
+                          <AiChainOfThoughtHeader
                             badge={
                               <HueTag hue="mint" size="xs">
                                 3 步完成
@@ -750,47 +755,47 @@ export function AiStudioDemoPage() {
                             }
                           >
                             已完成 3 步排查
-                          </ChainOfThoughtHeader>
-                          <ChainOfThoughtContent>
-                            <ChainOfThoughtStep
+                          </AiChainOfThoughtHeader>
+                          <AiChainOfThoughtContent>
+                            <AiChainOfThoughtStep
                               label="查询网关 P99 延迟"
                               description="周二 14:20 起从 112ms 升到 842ms"
                               duration="180ms"
                               status="complete"
                             />
-                            <ChainOfThoughtStep
+                            <AiChainOfThoughtStep
                               label="查找复合索引的写法"
                               description="筛选字段在前，排序字段在后"
                               duration="420ms"
                               status="complete"
                             >
-                              <ChainOfThoughtSearchResults>
-                                <ChainOfThoughtSearchResult href="https://dev.mysql.com/doc/refman/8.0/en/multiple-column-indexes.html" hue="periwinkle">
+                              <AiChainOfThoughtSearchResults>
+                                <AiChainOfThoughtSearchResult href="https://dev.mysql.com/doc/refman/8.0/en/multiple-column-indexes.html" hue="periwinkle">
                                   dev.mysql.com/doc/refman
-                                </ChainOfThoughtSearchResult>
-                                <ChainOfThoughtSearchResult href="https://redis.io/docs/latest/develop/use/client-side-caching/" hue="sky">
+                                </AiChainOfThoughtSearchResult>
+                                <AiChainOfThoughtSearchResult href="https://redis.io/docs/latest/develop/use/client-side-caching/" hue="sky">
                                   redis.io/docs
-                                </ChainOfThoughtSearchResult>
-                              </ChainOfThoughtSearchResults>
-                            </ChainOfThoughtStep>
-                            <ChainOfThoughtStep
+                                </AiChainOfThoughtSearchResult>
+                              </AiChainOfThoughtSearchResults>
+                            </AiChainOfThoughtStep>
+                            <AiChainOfThoughtStep
                               label="编写索引迁移和缓存代码"
                               duration="310ms"
                               status="complete"
                             />
-                          </ChainOfThoughtContent>
-                        </ChainOfThought>
+                          </AiChainOfThoughtContent>
+                        </AiChainOfThought>
 
-                        <ToolCall defaultOpen={false}>
-                          <ToolCallHeader
+                        <AiToolCall defaultOpen={false}>
+                          <AiToolCallHeader
                             name="query_slow_log"
                             title="查询慢查询日志"
                             state="output-available"
                             duration="240ms"
                           />
-                          <ToolCallContent>
-                            <ToolCallInput input={{ service: 'order-api', window: '4h' }} />
-                            <ToolCallOutput
+                          <AiToolCallContent>
+                            <AiToolCallInput input={{ service: 'order-api', window: '4h' }} />
+                            <AiToolCallOutput
                               output={{
                                 slowQueries: 1284,
                                 table: 'orders',
@@ -798,8 +803,8 @@ export function AiStudioDemoPage() {
                                 rowsScanned: 2400000,
                               }}
                             />
-                          </ToolCallContent>
-                        </ToolCall>
+                          </AiToolCallContent>
+                        </AiToolCall>
 
                         <AiPlan
                           completed={planSteps.filter((s) => s.status === 'done').length}
@@ -824,14 +829,14 @@ export function AiStudioDemoPage() {
 
                         <p className="m-0 text-[15px] leading-[24px] text-glaze-n900">
                           {branchReplies[branchIdx - 1]}
-                          <InlineCitation
+                          <AiInlineCitation
                             index={1}
                             title={STUDIO_SOURCES[0].title}
                             href={STUDIO_SOURCES[0].url}
                             domain={STUDIO_SOURCES[0].domain}
                             snippet={STUDIO_SOURCES[0].snippet}
                           />
-                          <InlineCitation
+                          <AiInlineCitation
                             index={2}
                             title={STUDIO_SOURCES[2].title}
                             href={STUDIO_SOURCES[2].url}
@@ -859,12 +864,12 @@ export function AiStudioDemoPage() {
                         </AiSources>
 
                         <div className="flex flex-wrap items-center gap-2">
-                          <MessageBranch
+                          <AiMessageBranch
                             current={branchIdx}
                             total={branchReplies.length}
                             onChange={setBranchIdx}
                           />
-                          <MessageQuickToolbar
+                          <AiMessageQuickToolbar
                             textToCopy={branchReplies[branchIdx - 1]}
                             onRegenerate={() =>
                               setBranchIdx((i) => (i === 1 ? 2 : 1))
@@ -878,8 +883,8 @@ export function AiStudioDemoPage() {
                             }
                           />
                         </div>
-                      </MessageContent>
-                    </Message>
+                      </AiMessageContent>
+                    </AiMessage>
 
                     <AiCheckpoint
                       label="检查点 #1 · 代码已修改"
@@ -893,9 +898,9 @@ export function AiStudioDemoPage() {
                     />
 
                     {/* Turn 3: Human-in-the-loop Confirmation */}
-                    <Message from="assistant">
-                      <MessageAvatar />
-                      <MessageContent>
+                    <AiMessage from="assistant">
+                      <AiMessageAvatar />
+                      <AiMessageContent>
                         <AiConfirmation state={approvalState} risk="medium">
                           <AiConfirmationHeader>
                             <AiConfirmationTitle>运行测试并执行索引迁移</AiConfirmationTitle>
@@ -909,36 +914,36 @@ export function AiStudioDemoPage() {
                             <AiConfirmationApprove onClick={handleApprove} />
                           </AiConfirmationActions>
                         </AiConfirmation>
-                      </MessageContent>
-                    </Message>
+                      </AiMessageContent>
+                    </AiMessage>
 
                     {/* Dynamic user-submitted turns */}
                     {dynamicTurns.map((turn) => (
-                      <Message key={turn.id} from={turn.role}>
-                        <MessageAvatar label={turn.role === 'user' ? 'PT' : undefined} />
-                        <MessageContent>
+                      <AiMessage key={turn.id} from={turn.role}>
+                        <AiMessageAvatar label={turn.role === 'user' ? 'PT' : undefined} />
+                        <AiMessageContent>
                           {turn.reasoning && (
-                            <Reasoning
+                            <AiReasoning
                               isStreaming={turn.streaming}
                               duration={turn.duration}
                               defaultOpen={Boolean(turn.streaming)}
                             >
-                              <ReasoningTrigger />
-                              <ReasoningContent>{turn.reasoning}</ReasoningContent>
-                            </Reasoning>
+                              <AiReasoningTrigger />
+                              <AiReasoningContent>{turn.reasoning}</AiReasoningContent>
+                            </AiReasoning>
                           )}
                           {turn.text && <p className="m-0 text-[15px] leading-[24px]">{turn.text}</p>}
                           {turn.role === 'assistant' && !turn.streaming && (
-                            <MessageQuickToolbar textToCopy={turn.text} />
+                            <AiMessageQuickToolbar textToCopy={turn.text} />
                           )}
-                        </MessageContent>
-                      </Message>
+                        </AiMessageContent>
+                      </AiMessage>
                     ))}
                   </>
                 )}
-              </ConversationContent>
-              <ConversationScrollButton />
-            </Conversation>
+              </AiConversationContent>
+              <AiConversationScrollButton />
+            </AiConversation>
 
             {/* Bottom Suggestions + Prompt Composer */}
             <div className="flex flex-col gap-2.5 border-t border-glaze-n150 p-4">
@@ -952,10 +957,10 @@ export function AiStudioDemoPage() {
                 ))}
               </AiSuggestions>
 
-              <PromptInput surface="soft" onSubmit={() => handleSend()}>
-                <PromptInputAttachments>
+              <AiPromptInput surface="soft" onSubmit={() => handleSend()}>
+                <AiPromptInputAttachments>
                   {attachments.map((a) => (
-                    <PromptInputAttachment
+                    <AiPromptInputAttachment
                       key={a.id}
                       name={a.name}
                       size={a.size}
@@ -964,37 +969,37 @@ export function AiStudioDemoPage() {
                       onRemove={() => setAttachments((prev) => prev.filter((x) => x.id !== a.id))}
                     />
                   ))}
-                </PromptInputAttachments>
-                <PromptInputTextarea
+                </AiPromptInputAttachments>
+                <AiPromptInputTextarea
                   value={draft}
                   onChange={(e) => setDraft(e.target.value)}
                   placeholder="继续提问…"
                 />
-                <PromptInputToolbar>
-                  <PromptInputTools>
-                    <PromptInputAction
+                <AiPromptInputToolbar>
+                  <AiPromptInputTools>
+                    <AiPromptInputAction
                       icon={<Paperclip size={14} weight="bold" />}
                       onClick={handleAddMockAttachment}
                     >
                       附件
-                    </PromptInputAction>
-                    <PromptInputAction
+                    </AiPromptInputAction>
+                    <AiPromptInputAction
                       active={deepThink}
                       hue="lilac"
                       icon={<Brain size={14} weight="duotone" />}
                       onClick={() => setDeepThink((v) => !v)}
                     >
                       深度思考
-                    </PromptInputAction>
-                    <PromptInputAction
+                    </AiPromptInputAction>
+                    <AiPromptInputAction
                       active={webSearch}
                       hue="sky"
                       icon={<Globe size={14} weight="bold" />}
                       onClick={() => setWebSearch((v) => !v)}
                     >
                       联网检索
-                    </PromptInputAction>
-                  </PromptInputTools>
+                    </AiPromptInputAction>
+                  </AiPromptInputTools>
 
                   <div className="flex items-center gap-2">
                     <AiContextMeter usage={usage}>
@@ -1005,7 +1010,7 @@ export function AiStudioDemoPage() {
                         <AiContextMeterDetails />
                       </AiContextMeterContent>
                     </AiContextMeter>
-                    <PromptInputSubmit
+                    <AiPromptInputSubmit
                       status={promptStatus}
                       disabled={!draft.trim()}
                       onStop={() => {
@@ -1014,8 +1019,8 @@ export function AiStudioDemoPage() {
                       }}
                     />
                   </div>
-                </PromptInputToolbar>
-              </PromptInput>
+                </AiPromptInputToolbar>
+              </AiPromptInput>
             </div>
           </section>
 
@@ -1130,14 +1135,58 @@ export function AiStudioDemoPage() {
 
               {inspectorTab === 'files' && (
                 <div className="flex flex-1 flex-col gap-3">
-                  <AiFileTree
-                    nodes={STUDIO_TREE}
-                    selectedPath={selectedFile}
-                    onSelectPath={(p) => {
+                  <TreeView
+                    selectedId={selectedFile}
+                    onSelectedChange={(p) => {
                       if (STUDIO_FILES[p]) setSelectedFile(p)
                     }}
-                    defaultExpanded={['order-api', 'order-api/src']}
-                  />
+                    defaultExpandedIds={['order-api', 'order-api/src']}
+                  >
+                    <TreeViewItem id="order-api" branch>
+                      <TreeViewItemTrigger className="text-[12px]">
+                        <span className="truncate font-glaze-mono">order-api</span>
+                      </TreeViewItemTrigger>
+                      <TreeViewItemContent>
+                        <TreeViewItem id="order-api/src" branch>
+                          <TreeViewItemTrigger className="text-[12px]">
+                            <span className="truncate font-glaze-mono">src</span>
+                          </TreeViewItemTrigger>
+                          <TreeViewItemContent>
+                            <TreeViewItem id="order-api/src/orders.cache.ts">
+                              <TreeViewItemTrigger className="text-[12px]">
+                                <span className="truncate font-glaze-mono">orders.cache.ts</span>
+                                <HueTag hue="mint" size="xs" className="ml-auto">A</HueTag>
+                              </TreeViewItemTrigger>
+                            </TreeViewItem>
+                            <TreeViewItem id="order-api/src/orders.repository.ts">
+                              <TreeViewItemTrigger className="text-[12px]">
+                                <span className="truncate font-glaze-mono">orders.repository.ts</span>
+                                <HueTag hue="peach" size="xs" className="ml-auto">M</HueTag>
+                              </TreeViewItemTrigger>
+                            </TreeViewItem>
+                            <TreeViewItem id="order-api/src/orders.service.ts">
+                              <TreeViewItemTrigger className="text-[12px]">
+                                <span className="truncate font-glaze-mono">orders.service.ts</span>
+                                <HueTag hue="peach" size="xs" className="ml-auto">M</HueTag>
+                              </TreeViewItemTrigger>
+                            </TreeViewItem>
+                            <TreeViewItem id="order-api/src/orders.test.ts">
+                              <TreeViewItemTrigger className="text-[12px]">
+                                <span className="truncate font-glaze-mono">orders.test.ts</span>
+                                <HueTag hue="mint" size="xs" className="ml-auto">A</HueTag>
+                              </TreeViewItemTrigger>
+                            </TreeViewItem>
+                          </TreeViewItemContent>
+                        </TreeViewItem>
+                        <TreeViewItem id="order-api/migrations/add_orders_index.sql">
+                          <TreeViewItemTrigger className="text-[12px]">
+                            <span className="truncate font-glaze-mono">add_orders_index.sql</span>
+                            <HueTag hue="mint" size="xs" className="ml-auto">A</HueTag>
+                          </TreeViewItemTrigger>
+                        </TreeViewItem>
+                      </TreeViewItemContent>
+                    </TreeViewItem>
+                  </TreeView>
                   {STUDIO_FILES[selectedFile] && (
                     <AiCodeBlock
                       code={STUDIO_FILES[selectedFile].code}

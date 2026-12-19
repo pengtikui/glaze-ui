@@ -34,18 +34,18 @@ import {
 } from '@/components/ui/ai-context-meter'
 import { AiSuggestion, AiSuggestions } from '@/components/ui/ai-suggestions'
 import {
-  Conversation,
-  ConversationContent,
-  Message,
-  MessageContent,
-} from '@/components/ui/conversation'
+  AiConversation,
+  AiConversationContent,
+  AiMessage,
+  AiMessageContent,
+} from '@/components/ui/ai-conversation'
 import {
-  PromptInput,
-  PromptInputSubmit,
-  PromptInputTextarea,
-  PromptInputToolbar,
-} from '@/components/ui/prompt-input'
-import { Reasoning, ReasoningContent, ReasoningTrigger } from '@/components/ui/reasoning'
+  AiPromptInput,
+  AiPromptInputSubmit,
+  AiPromptInputTextarea,
+  AiPromptInputToolbar,
+} from '@/components/ui/ai-prompt-input'
+import { AiReasoning, AiReasoningContent, AiReasoningTrigger } from '@/components/ui/ai-reasoning'
 import {
   ResizableHandle,
   ResizablePanel,
@@ -146,23 +146,23 @@ export function AiChatWorkbenchBlock() {
         <ResizablePanelGroup orientation="horizontal">
           <ResizablePanel defaultSize="52%" minSize="34%">
             <div className="flex h-full flex-col justify-between gap-3 rounded-inner bg-glaze-n25 p-3">
-              <Conversation className="min-h-0 flex-1">
-                <ConversationContent className="gap-3 px-2 py-2">
+              <AiConversation className="min-h-0 flex-1">
+                <AiConversationContent className="gap-3 px-2 py-2">
                   {messages.map((m, idx) => (
-                    <Message key={idx} from={m.role}>
-                      <MessageContent>
+                    <AiMessage key={idx} from={m.role}>
+                      <AiMessageContent>
                         {m.reasoning && (
-                          <Reasoning defaultOpen={false} duration={2} className="mb-2">
-                            <ReasoningTrigger />
-                            <ReasoningContent>{m.reasoning}</ReasoningContent>
-                          </Reasoning>
+                          <AiReasoning defaultOpen={false} duration={2} className="mb-2">
+                            <AiReasoningTrigger />
+                            <AiReasoningContent>{m.reasoning}</AiReasoningContent>
+                          </AiReasoning>
                         )}
                         <div className="text-[15px] leading-[24px]">{m.text}</div>
-                      </MessageContent>
-                    </Message>
+                      </AiMessageContent>
+                    </AiMessage>
                   ))}
-                </ConversationContent>
-              </Conversation>
+                </AiConversationContent>
+              </AiConversation>
 
               <div className="flex flex-col gap-2">
                 <AiSuggestions>
@@ -180,16 +180,16 @@ export function AiChatWorkbenchBlock() {
                   </AiSuggestion>
                 </AiSuggestions>
 
-                <PromptInput onSubmit={() => sendMessage(input)}>
-                  <PromptInputTextarea
+                <AiPromptInput onSubmit={() => sendMessage(input)}>
+                  <AiPromptInputTextarea
                     value={input}
                     onChange={(e) => setInput(e.target.value)}
                     placeholder="描述要改的地方…"
                   />
-                  <PromptInputToolbar>
-                    <PromptInputSubmit className="ml-auto" disabled={!input.trim()} />
-                  </PromptInputToolbar>
-                </PromptInput>
+                  <AiPromptInputToolbar>
+                    <AiPromptInputSubmit className="ml-auto" disabled={!input.trim()} />
+                  </AiPromptInputToolbar>
+                </AiPromptInput>
               </div>
             </div>
           </ResizablePanel>

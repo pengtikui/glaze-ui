@@ -1,0 +1,170 @@
+import * as React from 'react'
+import { AnimatePresence, motion, useReducedMotion } from 'motion/react'
+import { X } from '@phosphor-icons/react'
+import { cn } from 'cn'
+import { PRESS_CLASS } from '@/lib/motion'
+
+export type ActionBarPosition = 'inline' | 'floating'
+export type ActionBarScope = 'page' | 'container'
+
+export interface ActionBarProps extends React.ComponentProps<'div'> {
+  /** 是否展示操作栏 */
+  open?: boolean
+  /** 位置：floating 底部悬浮胶囊，inline 嵌入文档流 */
+  position?: ActionBarPosition
+  /** 悬浮范围（仅 position="floating" 生效）：page 固定在页面底部，container 悬浮在当前 relative 容器底部 */
+  scope?: ActionBarScope
+}
+
+const ActionBarContext = React.createContext<ActionBarPosition>('floating')
+
+const FLOAT_EASE = [0.22, 1, 0.36, 1] as const
+
+export function ActionBar({
+  open = true,
+  position = 'floating',
+  scope = 'page',
+  className,
+  ...props
+}: ActionBarProps) {
+  const reducedMotion = useReducedMotion()
+
+  const bar = (
+    <div
+      data-slot="action-bar"
+      data-position={position}
+      data-scope={position === 'floating' ? scope : undefined}
+      role="toolbar"
+      aria-label="批量操作"
+      className={cn(
+        'flex flex-wrap items-center justify-between gap-2.5',
+        position === 'floating'
+          ? 'glaze-on-dark rounded-full bg-glaze-ink px-4 py-2 text-glaze-n0 shadow-glaze-overlay'
+          : 'w-full rounded-inner bg-glaze-periwinkle-50 px-4 py-2.5 text-glaze-periwinkle-900',
+        className,
+      )}
+      {...props}
+    />
+  )
+
+  return (
+    <ActionBarContext.Provider value={position}>
+      <AnimatePresence>
+        {open &&
+          (position === 'inline' ? (
+            <motion.div
+              key="action-bar-inline"
+              initial={reducedMotion ? false : { opacity: 0, y: -4 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={reducedMotion ? undefined : { opacity: 0, y: -4 }}
+              transition={{ duration: 0.16, ease: FLOAT_EASE }}
+              className="w-full"
+            >
+              {bar}
+            </motion.div>
+          ) : scope === 'container' ? (
+            <motion.div
+              key="action-bar-container"
+              initial={reducedMotion ? false : { opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={reducedMotion ? undefined : { opacity: 0 }}
+              transition={{ duration: 0.18, ease: FLOAT_EASE }}
+              className="pointer-events-none absolute inset-0 z-30 flex items-end justify-center p-4"
+            >
+              <motion.div
+                initial={reducedMotion ? false : { y: 10, scale: 0.96 }}
+                animate={{ y: 0, scale: 1 }}
+                exit={reducedMotion ? undefined : { y: 8, scale: 0.96 }}
+                transition={{ duration: 0.18, ease: FLOAT_EASE }}
+                className="pointer-events-auto sticky bottom-4 max-w-full"
+              >
+                {bar}
+              </motion.div>
+            </motion.div>
+          ) : (
+            <motion.div
+              key="action-bar-page"
+              initial={reducedMotion ? false : { opacity: 0, y: 12, scale: 0.96 }}
+              animate={{ opacity: 1, y: 0, scale: 1 }}
+              exit={reducedMotion ? undefined : { opacity: 0, y: 8, scale: 0.96 }}
+              transition={{ duration: 0.18, ease: FLOAT_EASE }}
+              className="pointer-events-none fixed inset-x-0 bottom-6 z-50 flex justify-center px-4"
+            >
+              <div className="pointer-events-auto max-w-full">{bar}</div>
+            </motion.div>
+          ))}
+      </AnimatePresence>
+    </ActionBarContext.Provider>
+  )
+}
+
+export interface ActionBarCountProps extends React.ComponentProps<'div'> {
+  /** 已选条数 */
+  count: number
+}
+
+export function ActionBarCount({ count, className, children, ...props }: ActionBarCountProps) {
+  const position = React.useContext(ActionBarContext)
+  return (
+    <div
+      data-slot="action-bar-count"
+      className={cn('flex items-center gap-2', className)}
+      {...props}
+    >
+      <span
+        className={cn(
+          'inline-flex h-6 min-w-6 items-center justify-center rounded-full px-2 font-glaze-mono text-[12px] font-semibold tabular-nums',
+          position === 'floating'
+            ? 'bg-glaze-periwinkle-500 text-glaze-on-accent'
+            : 'bg-glaze-periwinkle-700 text-glaze-on-inverse',
+        )}
+      >
+        {count}
+      </span>
+      <span className="text-[13px] font-semibold whitespace-nowrap">
+        {children ?? `已选 ${count} 项`}
+      </span>
+    </div>
+  )
+}
+
+export function ActionBarActions({ className, ...props }: React.ComponentProps<'div'>) {
+  return (
+    <div
+      data-slot="action-bar-actions"
+      className={cn('flex flex-wrap items-center gap-1.5', className)}
+      {...props}
+    />
+  )
+}
+
+export function ActionBarDismiss({
+  className,
+  children,
+  ...props
+}: React.ComponentProps<'button'>) {
+  const position = React.useContext(ActionBarContext)
+  return (
+    <button
+      type="button"
+      data-slot="action-bar-dismiss"
+      aria-label="取消选择"
+      className={cn(
+        'inline-flex h-8 cursor-pointer items-center justify-center gap-1 rounded-full px-2.5 text-[12px] font-semibold outline-none focus-visible:ring-2 focus-visible:ring-glaze-periwinkle-500',
+        PRESS_CLASS,
+        position === 'floating'
+          ? 'text-glaze-n300 hover:bg-glaze-n0/15 hover:text-glaze-n0'
+          : 'text-glaze-periwinkle-700 hover:bg-glaze-periwinkle-100 hover:text-glaze-periwinkle-900',
+        className,
+      )}
+      {...props}
+    >
+      {children ?? (
+        <>
+          <X size={14} weight="bold" />
+          <span>取消</span>
+        </>
+      )}
+    </button>
+  )
+}

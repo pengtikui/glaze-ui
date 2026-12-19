@@ -1,21 +1,21 @@
 import * as React from 'react'
 import { Sparkle } from '@phosphor-icons/react'
 import {
-  Conversation,
-  ConversationContent,
-  Message,
-  MessageAvatar,
-  MessageContent,
-  MessageQuickToolbar,
-} from '@/components/ui/conversation'
+  AiConversation,
+  AiConversationContent,
+  AiMessage,
+  AiMessageAvatar,
+  AiMessageContent,
+  AiMessageQuickToolbar,
+} from '@/components/ui/ai-conversation'
 import {
-  PromptInput,
-  PromptInputSubmit,
-  PromptInputTextarea,
-  PromptInputToolbar,
-  type PromptInputStatus,
-} from '@/components/ui/prompt-input'
-import { Reasoning, ReasoningContent, ReasoningTrigger } from '@/components/ui/reasoning'
+  AiPromptInput,
+  AiPromptInputSubmit,
+  AiPromptInputTextarea,
+  AiPromptInputToolbar,
+  type AiPromptInputStatus,
+} from '@/components/ui/ai-prompt-input'
+import { AiReasoning, AiReasoningContent, AiReasoningTrigger } from '@/components/ui/ai-reasoning'
 import { StatusPill } from '@/components/ui/status-pill'
 import { Tile } from '@/components/ui/tile'
 import type { TileTone } from '@/lib/tokens'
@@ -59,7 +59,7 @@ export function AiAssistantCard({
 }: AiAssistantCardProps) {
   const [turns, setTurns] = React.useState<AiAssistantTurn[]>(initialTurns)
   const [draft, setDraft] = React.useState('')
-  const [status, setStatus] = React.useState<PromptInputStatus>('ready')
+  const [status, setStatus] = React.useState<AiPromptInputStatus>('ready')
   const timerRef = React.useRef<number | null>(null)
 
   React.useEffect(() => {
@@ -103,35 +103,35 @@ export function AiAssistantCard({
         <StatusPill status={status === 'streaming' ? 'info' : 'normal'} size="sm">{status === 'streaming' ? '思考中' : modelLabel}</StatusPill>
       </div>
 
-      <Conversation className="max-h-[260px] min-h-[200px] rounded-inner bg-glaze-n25/60">
-        <ConversationContent className="gap-3.5 px-3 py-3">
+      <AiConversation className="max-h-[260px] min-h-[200px] rounded-inner bg-glaze-n25/60">
+        <AiConversationContent className="gap-3.5 px-3 py-3">
           {turns.map((turn) => (
-            <Message key={turn.id} from={turn.role}>
-              <MessageAvatar />
-              <MessageContent>
+            <AiMessage key={turn.id} from={turn.role}>
+              <AiMessageAvatar />
+              <AiMessageContent>
                 {turn.reasoning && (
-                  <Reasoning duration={turn.duration} defaultOpen={false}>
-                    <ReasoningTrigger />
-                    <ReasoningContent>{turn.reasoning}</ReasoningContent>
-                  </Reasoning>
+                  <AiReasoning duration={turn.duration} defaultOpen={false}>
+                    <AiReasoningTrigger />
+                    <AiReasoningContent>{turn.reasoning}</AiReasoningContent>
+                  </AiReasoning>
                 )}
                 <p className="m-0 text-[14px] leading-relaxed">{turn.text}</p>
-                {turn.role === 'assistant' && <MessageQuickToolbar textToCopy={turn.text} />}
-              </MessageContent>
-            </Message>
+                {turn.role === 'assistant' && <AiMessageQuickToolbar textToCopy={turn.text} />}
+              </AiMessageContent>
+            </AiMessage>
           ))}
-        </ConversationContent>
-      </Conversation>
+        </AiConversationContent>
+      </AiConversation>
 
-      <PromptInput surface="soft" onSubmit={handleSend}>
-        <PromptInputTextarea
+      <AiPromptInput surface="soft" onSubmit={handleSend}>
+        <AiPromptInputTextarea
           value={draft}
           onChange={(e) => setDraft(e.target.value)}
           placeholder="继续提问…"
           maxRows={2}
         />
-        <PromptInputToolbar className="justify-end">
-          <PromptInputSubmit
+        <AiPromptInputToolbar className="justify-end">
+          <AiPromptInputSubmit
             status={status}
             disabled={!draft.trim()}
             onStop={() => {
@@ -139,8 +139,8 @@ export function AiAssistantCard({
               setStatus('ready')
             }}
           />
-        </PromptInputToolbar>
-      </PromptInput>
+        </AiPromptInputToolbar>
+      </AiPromptInput>
     </Tile>
   )
 }

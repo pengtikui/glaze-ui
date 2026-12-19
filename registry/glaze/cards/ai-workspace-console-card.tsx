@@ -1,4 +1,5 @@
 import * as React from 'react'
+import { FileCode } from '@phosphor-icons/react'
 import {
   AiArtifact,
   AiArtifactActions,
@@ -7,8 +8,6 @@ import {
   AiArtifactHeader,
   AiArtifactHeading,
   AiArtifactTitle,
-  AiFileTree,
-  type AiFileTreeNode,
 } from '@/components/ui/ai-artifact'
 import {
   AiCodeBlock,
@@ -24,7 +23,21 @@ import { CopyButton } from '@/components/ui/copy-button'
 import { HueTag } from '@/components/ui/hue-tag'
 import { StatusPill } from '@/components/ui/status-pill'
 import { Tile } from '@/components/ui/tile'
-import type { TileTone } from '@/lib/tokens'
+import {
+  TreeView,
+  TreeViewItem,
+  TreeViewItemContent,
+  TreeViewItemTrigger,
+} from '@/components/ui/tree-view'
+import { SEMANTIC_TOKENS, type TileTone } from '@/lib/tokens'
+
+export interface AiWorkspaceTreeNode {
+  path: string
+  name: string
+  type: 'file' | 'folder'
+  status?: 'added' | 'modified' | 'deleted'
+  children?: AiWorkspaceTreeNode[]
+}
 
 export interface AiWorkspaceFileEntry {
   path: string
@@ -36,7 +49,7 @@ export interface AiWorkspaceFileEntry {
 export interface AiWorkspaceConsoleCardProps {
   title?: string
   subtitle?: string
-  tree: AiFileTreeNode[]
+  tree: AiWorkspaceTreeNode[]
   files: Record<string, AiWorkspaceFileEntry>
   defaultPath: string
   terminalCommand?: string
@@ -56,6 +69,44 @@ export function AiWorkspaceConsoleCard({
 }: AiWorkspaceConsoleCardProps) {
   const [selectedPath, setSelectedPath] = React.useState(defaultPath)
   const activeFile = files[selectedPath] ?? Object.values(files)[0]
+
+  const renderTreeNode = (node: AiWorkspaceTreeNode) => {
+    const isFolder = node.type === 'folder'
+    const badge =
+      node.status === 'added'
+        ? { label: 'A', color: SEMANTIC_TOKENS.normal.ink, bg: SEMANTIC_TOKENS.normal.pillBg }
+        : node.status === 'modified'
+          ? { label: 'M', color: SEMANTIC_TOKENS.warning.ink, bg: SEMANTIC_TOKENS.warning.pillBg }
+          : node.status === 'deleted'
+            ? { label: 'D', color: SEMANTIC_TOKENS.error.ink, bg: SEMANTIC_TOKENS.error.pillBg }
+            : null
+
+    return (
+      <TreeViewItem key={node.path} id={node.path} branch={isFolder}>
+        <TreeViewItemTrigger
+          icon={
+            isFolder ? undefined : (
+              <FileCode size={14} weight="duotone" className="shrink-0 text-glaze-periwinkle-500" />
+            )
+          }
+          className="text-[12px]"
+        >
+          <span className="truncate font-glaze-mono">{node.name}</span>
+          {badge && (
+            <span
+              className="ml-auto shrink-0 rounded-full px-1.5 py-0.5 font-glaze-mono text-[12px] font-semibold"
+              style={{ backgroundColor: badge.bg, color: badge.color }}
+            >
+              {badge.label}
+            </span>
+          )}
+        </TreeViewItemTrigger>
+        {isFolder && node.children && (
+          <TreeViewItemContent>{node.children.map(renderTreeNode)}</TreeViewItemContent>
+        )}
+      </TreeViewItem>
+    )
+  }
 
   return (
     <Tile size="f" tone={tone} className="gap-4">
@@ -77,14 +128,15 @@ export function AiWorkspaceConsoleCard({
 
       <div className="grid grid-cols-1 gap-4 lg:grid-cols-12">
         <div className="flex flex-col gap-3 lg:col-span-4">
-          <AiFileTree
-            nodes={tree}
-            selectedPath={selectedPath}
-            onSelectPath={(p) => {
+          <TreeView
+            selectedId={selectedPath}
+            onSelectedChange={(p) => {
               if (files[p]) setSelectedPath(p)
             }}
-            defaultExpanded={['registry', 'registry/ai']}
-          />
+            defaultExpandedIds={['registry', 'registry/ai']}
+          >
+            {tree.map(renderTreeNode)}
+          </TreeView>
           <AiTerminal
             command={terminalCommand}
             output={terminalOutput}

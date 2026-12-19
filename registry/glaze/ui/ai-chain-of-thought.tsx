@@ -1,81 +1,3 @@
-# ChainOfThought (思考步骤)
-
-> 把 AI 的多步检索和分析显示成时间线。
-
-## Installation (shadcn CLI)
-
-```bash
-npx shadcn@latest add @glaze/chain-of-thought
-```
-
-- **Registry JSON**: `/r/chain-of-thought.json`
-- **Import Path**: `@/components/ui/chain-of-thought`
-- **Exports**: `ChainOfThought`, `ChainOfThoughtHeader`, `ChainOfThoughtContent`, `ChainOfThoughtStep`, `ChainOfThoughtSearchResults`, `ChainOfThoughtSearchResult`
-- **NPM Dependencies**: `@base-ui/react`, `@phosphor-icons/react`, `cn`
-- **Registry Dependencies**: `@glaze/style`, `@glaze/tokens`
-
-## API Reference
-
-### ChainOfThought
-
-Extends: `React.ComponentProps<typeof BaseCollapsible.Root>`
-
-Inherits standard Base UI / HTML element props.
-
-### ChainOfThoughtHeader
-
-Extends: `React.ComponentProps<typeof BaseCollapsible.Trigger>`
-
-| Prop | Type | Default | Description |
-| --- | --- | --- | --- |
-| `badge?` | `React.ReactNode` | — | 标题右侧的标签，如步骤数 |
-
-### ChainOfThoughtContent
-
-Extends: `React.ComponentProps<typeof BaseCollapsible.Panel>`
-
-Inherits standard Base UI / HTML element props.
-
-### ChainOfThoughtStep
-
-Extends: `React.ComponentProps<'div'>`
-
-| Prop | Type | Default | Description |
-| --- | --- | --- | --- |
-| `label` | `React.ReactNode` | — | — |
-| `description?` | `React.ReactNode` | — | — |
-| `status?` | `ChainStepStatus` | `'complete'` | — |
-| `icon?` | `React.ReactNode` | — | — |
-| `duration?` | `string` | — | — |
-
-### ChainOfThoughtSearchResults
-
-Extends: `React.ComponentProps<'div'>`
-
-Inherits standard Base UI / HTML element props.
-
-### ChainOfThoughtSearchResult
-
-Extends: `React.ComponentProps<'a'>`
-
-| Prop | Type | Default | Description |
-| --- | --- | --- | --- |
-| `hue?` | `Hue` | `'sky'` | — |
-
-### Data Attributes (Base UI State)
-
-| Attribute | Description |
-| --- | --- |
-| `data-status` | 步骤状态（complete | active | pending | error） |
-
-### CSS Variables
-
-- `--collapsible-panel-height`
-- `--radius-inner`
-
-## Source Code
-
-```tsx
 import * as React from 'react'
 import { Collapsible as BaseCollapsible } from '@base-ui/react/collapsible'
 import {
@@ -90,9 +12,9 @@ import {
 import { cn } from 'cn'
 import { HUE_PALETTES, SEMANTIC_TOKENS, type Hue } from '@/lib/tokens'
 
-export type ChainStepStatus = 'complete' | 'active' | 'pending' | 'error'
+export type AiChainStepStatus = 'complete' | 'active' | 'pending' | 'error'
 
-export interface ChainOfThoughtProps extends React.ComponentProps<typeof BaseCollapsible.Root> {}
+export interface AiChainOfThoughtProps extends React.ComponentProps<typeof BaseCollapsible.Root> {}
 
 const PANEL_MOTION =
   'h-(--collapsible-panel-height) overflow-hidden transition-[height,opacity,margin] duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] data-ending-style:mt-0 data-ending-style:h-0 data-ending-style:opacity-0 data-starting-style:mt-0 data-starting-style:h-0 data-starting-style:opacity-0'
@@ -109,10 +31,14 @@ const SEARCH_RESULT_HUE: Record<Hue, string> = {
   coral: 'bg-glaze-coral-100 text-glaze-coral-700',
 }
 
-export function ChainOfThought({ defaultOpen = true, className, ...props }: ChainOfThoughtProps) {
+export function AiChainOfThought({
+  defaultOpen = true,
+  className,
+  ...props
+}: AiChainOfThoughtProps) {
   return (
     <BaseCollapsible.Root
-      data-slot="chain-of-thought"
+      data-slot="ai-chain-of-thought"
       defaultOpen={defaultOpen}
       className={cn('w-full rounded-inner bg-glaze-n25 px-4 py-3', className)}
       {...props}
@@ -120,21 +46,21 @@ export function ChainOfThought({ defaultOpen = true, className, ...props }: Chai
   )
 }
 
-export interface ChainOfThoughtHeaderProps
+export interface AiChainOfThoughtHeaderProps
   extends React.ComponentProps<typeof BaseCollapsible.Trigger> {
   /** 标题右侧的标签，如步骤数 */
   badge?: React.ReactNode
 }
 
-export function ChainOfThoughtHeader({
+export function AiChainOfThoughtHeader({
   children = '思考步骤',
   badge,
   className,
   ...props
-}: ChainOfThoughtHeaderProps) {
+}: AiChainOfThoughtHeaderProps) {
   return (
     <BaseCollapsible.Trigger
-      data-slot="chain-of-thought-header"
+      data-slot="ai-chain-of-thought-header"
       className={cn(
         'group flex w-full cursor-pointer items-center justify-between gap-2 text-left outline-none',
         className,
@@ -157,28 +83,28 @@ export function ChainOfThoughtHeader({
   )
 }
 
-export function ChainOfThoughtContent({
+export function AiChainOfThoughtContent({
   className,
   ...props
 }: React.ComponentProps<typeof BaseCollapsible.Panel>) {
   return (
     <BaseCollapsible.Panel
-      data-slot="chain-of-thought-content"
+      data-slot="ai-chain-of-thought-content"
       className={cn(PANEL_MOTION, 'mt-3 flex flex-col gap-3', className)}
       {...props}
     />
   )
 }
 
-export interface ChainOfThoughtStepProps extends React.ComponentProps<'div'> {
+export interface AiChainOfThoughtStepProps extends React.ComponentProps<'div'> {
   label: React.ReactNode
   description?: React.ReactNode
-  status?: ChainStepStatus
+  status?: AiChainStepStatus
   icon?: React.ReactNode
   duration?: string
 }
 
-export function ChainOfThoughtStep({
+export function AiChainOfThoughtStep({
   label,
   description,
   status = 'complete',
@@ -187,7 +113,7 @@ export function ChainOfThoughtStep({
   className,
   children,
   ...props
-}: ChainOfThoughtStepProps) {
+}: AiChainOfThoughtStepProps) {
   const statusIcon =
     icon ??
     (status === 'complete' ? (
@@ -207,7 +133,7 @@ export function ChainOfThoughtStep({
 
   return (
     <div
-      data-slot="chain-of-thought-step"
+      data-slot="ai-chain-of-thought-step"
       data-status={status}
       className={cn(
         'relative flex gap-2.5 pl-0.5',
@@ -248,29 +174,32 @@ export function ChainOfThoughtStep({
   )
 }
 
-export function ChainOfThoughtSearchResults({ className, ...props }: React.ComponentProps<'div'>) {
+export function AiChainOfThoughtSearchResults({
+  className,
+  ...props
+}: React.ComponentProps<'div'>) {
   return (
     <div
-      data-slot="chain-of-thought-search-results"
+      data-slot="ai-chain-of-thought-search-results"
       className={cn('flex flex-wrap items-center gap-1.5', className)}
       {...props}
     />
   )
 }
 
-export interface ChainOfThoughtSearchResultProps extends React.ComponentProps<'a'> {
+export interface AiChainOfThoughtSearchResultProps extends React.ComponentProps<'a'> {
   hue?: Hue
 }
 
-export function ChainOfThoughtSearchResult({
+export function AiChainOfThoughtSearchResult({
   hue = 'sky',
   className,
   children,
   ...props
-}: ChainOfThoughtSearchResultProps) {
+}: AiChainOfThoughtSearchResultProps) {
   return (
     <a
-      data-slot="chain-of-thought-search-result"
+      data-slot="ai-chain-of-thought-search-result"
       target="_blank"
       rel="noopener noreferrer"
       className={cn(
@@ -285,4 +214,3 @@ export function ChainOfThoughtSearchResult({
     </a>
   )
 }
-```

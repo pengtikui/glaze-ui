@@ -10,7 +10,7 @@ npx shadcn@latest add @glaze/slider
 
 - **Registry JSON**: `/r/slider.json`
 - **Import Path**: `@/components/ui/slider`
-- **Exports**: `Slider`, `SliderLabel`, `SliderValue`, `SliderControl`, `SliderTrack`, `SliderIndicator`, `SliderThumb`
+- **Exports**: `Slider`, `SliderLabel`, `SliderValue`, `SliderControl`, `SliderTrack`, `SliderIndicator`, `SliderThumb`, `SliderMarks`, `SliderMark`
 - **Base UI Primitive**: `@base-ui/react/slider` ([Base UI Docs](https://base-ui.com/react/components/slider))
 - **NPM Dependencies**: `@base-ui/react`, `cn`
 - **Registry Dependencies**: `@glaze/style`, `@glaze/tokens`
@@ -60,6 +60,20 @@ Inherits standard Base UI / HTML element props.
 Extends: `React.ComponentProps<typeof BaseSlider.Thumb>`
 
 Inherits standard Base UI / HTML element props.
+
+### SliderMarks
+
+Extends: `React.ComponentProps<'div'>`
+
+Inherits standard Base UI / HTML element props.
+
+### SliderMark
+
+Extends: `React.ComponentProps<'button'>`
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `active?` | `boolean` | `false` | 是否为当前激活刻度 |
 
 ### Data Attributes (Base UI State)
 
@@ -218,6 +232,41 @@ export function SliderThumb({
       data-slot="slider-thumb"
       className={cn(
         'h-5 w-5 cursor-grab rounded-full border-2 border-glaze-n0 bg-glaze-inverse shadow-glaze-knob outline-none transition-[scale] duration-150 ease-[cubic-bezier(0.2,0,0,1)] hover:scale-110 active:scale-95 active:cursor-grabbing focus-visible:ring-2 focus-visible:ring-glaze-periwinkle-500',
+        className,
+      )}
+      {...props}
+    />
+  )
+}
+
+export function SliderMarks({ className, ...props }: React.ComponentProps<'div'>) {
+  return (
+    <div
+      data-slot="slider-marks"
+      className={cn(
+        'flex items-center justify-between gap-2 pt-0.5 text-[12px] text-glaze-n600',
+        className,
+      )}
+      {...props}
+    />
+  )
+}
+
+export interface SliderMarkProps extends React.ComponentProps<'button'> {
+  /** 是否为当前激活刻度 */
+  active?: boolean
+}
+
+/** 滑块下方的离散档位标签（如思考深度：快速 / 均衡 / 深度）。 */
+export function SliderMark({ active = false, className, ...props }: SliderMarkProps) {
+  return (
+    <button
+      type="button"
+      data-slot="slider-mark"
+      data-active={active ? '' : undefined}
+      className={cn(
+        'cursor-pointer rounded-full px-1.5 py-0.5 text-[12px] transition-colors outline-none focus-visible:ring-2 focus-visible:ring-glaze-periwinkle-500',
+        active ? 'font-bold text-glaze-n900' : 'font-medium text-glaze-n600 hover:text-glaze-n900',
         className,
       )}
       {...props}

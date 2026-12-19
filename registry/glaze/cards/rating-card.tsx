@@ -1,4 +1,4 @@
-import { Star } from '@phosphor-icons/react'
+import { Rating } from '@/components/ui/rating'
 import { Tile } from '@/components/ui/tile'
 import { TILE_THEMES, type TileTone } from '@/lib/tokens'
 
@@ -14,6 +14,7 @@ export function RatingCard({
   tone?: TileTone
 }) {
   const theme = TILE_THEMES[tone]
+  const numericScore = Number.parseFloat(score)
   return (
     <Tile size="s" tone={tone} className="justify-between">
       <span className="text-[14px] font-medium" style={{ color: theme.soft }}>
@@ -23,11 +24,12 @@ export function RatingCard({
         {score}
       </div>
       <div className="flex flex-col gap-1">
-        <div className="flex items-center gap-0.5">
-          {[0, 1, 2, 3, 4].map((i) => (
-            <Star key={i} size={15} weight="fill" style={{ color: theme.accent }} />
-          ))}
-        </div>
+        <Rating
+          value={Number.isFinite(numericScore) ? numericScore : 5}
+          allowHalf
+          readOnly
+          size="sm"
+        />
         <span className="text-[12px]" style={{ color: theme.soft }}>
           {reviews}
         </span>

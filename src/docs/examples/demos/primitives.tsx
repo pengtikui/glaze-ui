@@ -40,6 +40,14 @@ import { Grid } from '@/components/ui/grid'
 import { HueTag } from '@/components/ui/hue-tag'
 import { ItemIcon } from '@/components/ui/item-icon'
 import { Kbd, KbdGroup } from '@/components/ui/kbd'
+import { JsonViewer } from '@/components/ui/json-viewer'
+import {
+  KeyValueItem,
+  KeyValueLabel,
+  KeyValueList,
+  KeyValueSecret,
+  KeyValueValue,
+} from '@/components/ui/key-value-list'
 import { RollingNumber } from '@/components/ui/rolling-number'
 import {
   SegmentedControl,
@@ -1495,6 +1503,85 @@ export function Example() {
 />`,
       },
     ],
+  },
+
+  'key-value-list': {
+    hero: {
+      render: () => (
+        <KeyValueList className="max-w-md">
+          <KeyValueItem>
+            <KeyValueLabel>集群区域</KeyValueLabel>
+            <KeyValueValue>cn-shanghai-a</KeyValueValue>
+          </KeyValueItem>
+          <KeyValueItem>
+            <KeyValueLabel>Webhook 地址</KeyValueLabel>
+            <KeyValueValue mono copyValue="https://api.example.com/hooks/orders">
+              https://api.example.com/hooks/orders
+            </KeyValueValue>
+          </KeyValueItem>
+          <KeyValueItem>
+            <KeyValueLabel>签名密钥</KeyValueLabel>
+            <KeyValueSecret value="whsec_9f2a8c4e1b7d036a5c" />
+          </KeyValueItem>
+        </KeyValueList>
+      ),
+      code: `import {
+  KeyValueItem,
+  KeyValueLabel,
+  KeyValueList,
+  KeyValueSecret,
+  KeyValueValue,
+} from '@/components/ui/key-value-list'
+
+export function Example() {
+  return (
+    <KeyValueList>
+      <KeyValueItem>
+        <KeyValueLabel>Webhook 地址</KeyValueLabel>
+        <KeyValueValue mono copyValue="https://api.example.com/hooks/orders">
+          https://api.example.com/hooks/orders
+        </KeyValueValue>
+      </KeyValueItem>
+      <KeyValueItem>
+        <KeyValueLabel>签名密钥</KeyValueLabel>
+        <KeyValueSecret value="whsec_9f2a8c4e1b7d036a5c" />
+      </KeyValueItem>
+    </KeyValueList>
+  )
+}`,
+    },
+    examples: [],
+  },
+
+  'json-viewer': {
+    hero: {
+      render: () => (
+        <JsonViewer
+          className="max-w-lg"
+          data={{
+            service: 'order-api',
+            healthy: true,
+            latencyMs: { p50: 14, p95: 42, p99: 118 },
+            nodes: ['edge-sh-01', 'edge-sh-02'],
+            error: null,
+          }}
+        />
+      ),
+      code: `import { JsonViewer } from '@/components/ui/json-viewer'
+
+export function Example() {
+  return (
+    <JsonViewer
+      data={{
+        service: 'order-api',
+        healthy: true,
+        latencyMs: { p50: 14, p95: 42, p99: 118 },
+      }}
+    />
+  )
+}`,
+    },
+    examples: [],
   },
 
 }

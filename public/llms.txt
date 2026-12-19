@@ -1,6 +1,6 @@
 # Glaze（釉） Design System
 
-> 基于 Base UI 1.9、Tailwind CSS v4 与 Recharts v3 的 React 组件库，用 shadcn CLI 安装. 94 single-file UI components, 156 specialized Bento cards, 17 reusable business blocks, and 19 full application pages published as a shadcn Registry.
+> 基于 Base UI 1.9、Tailwind CSS v4 与 Recharts v3 的 React 组件库，用 shadcn CLI 安装. 109 single-file UI components, 156 specialized Bento cards, 17 reusable business blocks, and 19 full application pages published as a shadcn Registry.
 
 ## Quick CLI Reference
 
@@ -35,10 +35,12 @@
 - [EmptyState (空状态)](/llms/components/empty-state.md): 列表、表格或对话无内容时的占位提示与操作入口。
 - [Kbd (快捷键)](/llms/components/kbd.md): 展示键盘按键与组合快捷键的标签。
 - [RollingNumber (滚动数字)](/llms/components/rolling-number.md): 数值变化时平滑过渡的等宽数字显示。
+- [KeyValueList (属性列表)](/llms/components/key-value-list.md): 键值属性列表，支持复制与脱敏密钥显隐。
+- [JsonViewer (JSON 查看器)](/llms/components/json-viewer.md): 带类型着色、折叠计数与 JSONPath 复制的数据查看器。
 
 ## Components — Forms & Inputs (表单与输入)
 
-- [Button (按钮)](/llms/components/button.md): 胶囊形按钮，7 种样式。
+- [Button (按钮)](/llms/components/button.md): 胶囊形按钮，7 种样式，支持 ButtonGroup 拼接。
 - [Input (输入框)](/llms/components/input.md): 单行输入框，可带前后图标。
 - [NumberField (数字输入框)](/llms/components/number-field.md): 带加减按钮的数字输入框，可设范围和单位。
 - [OTPField (验证码输入框)](/llms/components/otp-field.md): 分格的验证码输入框，支持粘贴。
@@ -58,6 +60,10 @@
 - [CopyButton (复制按钮)](/llms/components/copy-button.md): 点击复制文本并显示已复制反馈。
 - [FileUpload (文件上传)](/llms/components/file-upload.md): 支持拖拽、类型体积校验与进度列表的文件上传。
 - [DatePicker (日期选择)](/llms/components/date-picker.md): 点击弹出日历的日期与区间选择器，支持快捷预设。
+- [HoldButton (长按确认按钮)](/llms/components/hold-button.md): 需要按住一段时间的确认按钮，防误触高危操作。
+- [InlineEdit (行内编辑)](/llms/components/inline-edit.md): 点击或回车原地编辑文本，保存不引起布局跳动。
+- [Rating (星级评分)](/llms/components/rating.md): 支持整星、半星、只读与键盘调节的评分控件。
+- [ColorSwatch (色板选择)](/llms/components/color-swatch.md): 紧凑的圆点色板单选器，默认内置 9 种柔彩色系。
 
 ## Components — Selection & Menus (选择与菜单)
 
@@ -83,6 +89,7 @@
 - [Meter (计量条)](/llms/components/meter.md): 显示用量或配额，超过阈值自动变色。
 - [Avatar (头像)](/llms/components/avatar.md): 头像和头像组，图片加载失败时显示文字。
 - [Alert (提示横幅)](/llms/components/alert.md): 行内状态提示条，支持 5 种语义状态与操作按钮。
+- [ActionBar (批量操作栏)](/llms/components/action-bar.md): 多选后浮起或行内呈现的批量操作条。
 
 ## Components — Navigation & Structure (导航与结构)
 
@@ -99,6 +106,9 @@
 - [Resizable (可调分栏)](/llms/components/resizable.md): 可以拖动调整大小的分栏布局。
 - [Breadcrumb (面包屑)](/llms/components/breadcrumb.md): 展示当前页面层级路径的导航条。
 - [Pagination (分页)](/llms/components/pagination.md): 独立的胶囊页码导航，支持首页、末页与省略折叠。
+- [Timeline (时间轴)](/llms/components/timeline.md): 按时间顺序排列的垂直事件轴。
+- [Stepper (步骤条)](/llms/components/stepper.md): 横向或纵向步骤流程，已完成步骤可展示摘要。
+- [TreeView (树形视图)](/llms/components/tree-view.md): 支持折叠展开、缩进引导线与复选框的层级树。
 
 ## Components — Charts & DataViz (图表)
 
@@ -115,18 +125,23 @@
 
 ## Components — AI Elements (AI 对话)
 
-- [Conversation (对话)](/llms/components/conversation.md): AI 对话的消息列表和气泡。
-- [PromptInput (提示词输入框)](/llms/components/prompt-input.md): AI 对话的输入框，支持附件、发送和停止。
-- [Reasoning (推理过程)](/llms/components/reasoning.md): 可折叠的 AI 思考过程。
-- [ChainOfThought (思考步骤)](/llms/components/chain-of-thought.md): 把 AI 的多步检索和分析显示成时间线。
-- [ToolCall (工具调用)](/llms/components/tool-call.md): 显示一次工具调用的状态、参数和结果。
+- [AiConversation (AI 对话)](/llms/components/ai-conversation.md): AI 对话的消息列表、气泡、引用与排队续问。
+- [AiPromptInput (AI 输入框)](/llms/components/ai-prompt-input.md): AI 对话输入框，支持附件、连接器状态栏、发送和停止。
+- [AiReasoning (AI 推理过程)](/llms/components/ai-reasoning.md): 可折叠的 AI 思考过程，支持实时计时与立即回答。
+- [AiChainOfThought (AI 思考步骤)](/llms/components/ai-chain-of-thought.md): 把 AI 的多步检索和分析显示成时间线。
+- [AiToolCall (AI 工具调用)](/llms/components/ai-tool-call.md): 显示一次工具调用的状态、结构化参数和结果。
 - [AiPlan (执行计划)](/llms/components/ai-plan.md): AI 拆出的任务步骤和进度。
 - [AiConfirmation (操作确认)](/llms/components/ai-confirmation.md): AI 执行敏感操作前，请人批准或拒绝。
 - [AiSources (引用来源)](/llms/components/ai-sources.md): AI 回答的参考来源列表和行内角标。
 - [AiCodeBlock (代码块与终端)](/llms/components/ai-code-block.md): AI 输出的代码块（支持 Diff）和终端。
 - [AiSuggestions (建议与任务队列)](/llms/components/ai-suggestions.md): 快捷提问建议和任务队列。
 - [AiContextMeter (上下文用量与模型选择)](/llms/components/ai-context-meter.md): Token 用量指示和模型选择器。
-- [AiArtifact (产物预览)](/llms/components/ai-artifact.md): AI 生成内容的预览面板、文件树和检查点。
+- [AiArtifact (产物预览)](/llms/components/ai-artifact.md): AI 生成内容的预览面板与检查点。
+- [AiTraceWaterfall (AI 执行瀑布流)](/llms/components/ai-trace-waterfall.md): 展示多智能体与工具并行调用的耗时跨度与费用。
+- [AiClarifyingQuestion (AI 澄清提问)](/llms/components/ai-clarifying-question.md): AI 追问时提供快捷选项与自定义输入，答完折叠为摘要。
+- [AiDiffReview (AI 补丁审查)](/llms/components/ai-diff-review.md): 按变更区块逐条采纳或拒绝 AI 生成的代码补丁。
+- [AiVoice (AI 语音交互)](/llms/components/ai-voice.md): 五态形变语音球体、实时声波条与语音字幕。
+- [AiGuardrail (AI 安全护栏)](/llms/components/ai-guardrail.md): 策略拦截、提示词注入告警与等宽敏感信息脱敏。
 
 ## Components — Topology & Architecture (拓扑图)
 

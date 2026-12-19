@@ -5,6 +5,7 @@ import {
   ArrowUp,
   At,
   BookmarkSimple,
+  CaretDown,
   CircleNotch,
   Eye,
   EyeSlash,
@@ -24,9 +25,10 @@ import {
   X,
 } from '@phosphor-icons/react'
 import { addDays } from 'date-fns'
-import { Button } from '@/components/ui/button'
+import { Button, ButtonGroup } from '@/components/ui/button'
 import { Checkbox } from '@/components/ui/checkbox'
 import { CheckboxGroup } from '@/components/ui/checkbox-group'
+import { ColorSwatchGroup } from '@/components/ui/color-swatch'
 import { CopyButton } from '@/components/ui/copy-button'
 import {
   DatePicker,
@@ -69,7 +71,14 @@ import {
   revalidateLogic,
   useForm,
 } from '@/components/ui/form'
+import { HoldButton } from '@/components/ui/hold-button'
 import { HueTag } from '@/components/ui/hue-tag'
+import {
+  InlineEdit,
+  InlineEditControls,
+  InlineEditInput,
+  InlineEditPreview,
+} from '@/components/ui/inline-edit'
 import {
   Input,
   InputGroup,
@@ -78,16 +87,20 @@ import {
   InputGroupInput,
   InputGroupText,
 } from '@/components/ui/input'
+import { Menu, MenuContent, MenuItem, MenuTrigger } from '@/components/ui/menu'
 import { NumberField } from '@/components/ui/number-field'
 import { OTPField, OTPFieldInput, OTPFieldSeparator } from '@/components/ui/otp-field'
 import { Radio } from '@/components/ui/radio'
 import { RadioGroup } from '@/components/ui/radio-group'
+import { Rating } from '@/components/ui/rating'
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select'
 import {
   Slider,
   SliderControl,
   SliderIndicator,
   SliderLabel,
+  SliderMark,
+  SliderMarks,
   SliderThumb,
   SliderTrack,
   SliderValue,
@@ -137,6 +150,87 @@ function ButtonLoadingDemo() {
         <span>查看文档</span>
         <ArrowRight size={15} weight="bold" />
       </Button>
+    </div>
+  )
+}
+
+function ButtonGroupDemo() {
+  const [action, setAction] = React.useState('立即发布')
+  return (
+    <div className="flex flex-wrap items-center gap-4">
+      <ButtonGroup>
+        <Button>{action}</Button>
+        <Menu>
+          <MenuTrigger
+            render={
+              <Button size="icon" aria-label="更多发布方式">
+                <CaretDown size={15} weight="bold" />
+              </Button>
+            }
+          />
+          <MenuContent align="end">
+            <MenuItem onClick={() => setAction('立即发布')}>立即发布</MenuItem>
+            <MenuItem onClick={() => setAction('灰度 10%')}>灰度 10%</MenuItem>
+            <MenuItem onClick={() => setAction('定时 02:00')}>定时 02:00</MenuItem>
+          </MenuContent>
+        </Menu>
+      </ButtonGroup>
+      <ButtonGroup>
+        <Button variant="secondary" size="sm">日</Button>
+        <Button variant="secondary" size="sm">周</Button>
+        <Button variant="secondary" size="sm">月</Button>
+      </ButtonGroup>
+      <ButtonGroup orientation="vertical">
+        <Button variant="secondary" size="sm">置顶</Button>
+        <Button variant="secondary" size="sm">归档</Button>
+      </ButtonGroup>
+    </div>
+  )
+}
+
+const EFFORT_MARKS = [
+  { value: 0, label: '快速' },
+  { value: 1, label: '均衡' },
+  { value: 2, label: '深度' },
+  { value: 3, label: '极限' },
+] as const
+
+function SliderMarksDemo() {
+  const [level, setLevel] = React.useState(1)
+  return (
+    <div className="w-full max-w-sm">
+      <Slider
+        value={level}
+        onValueChange={(v) => setLevel(typeof v === 'number' ? v : (v[0] ?? 1))}
+        min={0}
+        max={3}
+        step={1}
+        hue="periwinkle"
+      >
+        <div className="flex items-center justify-between">
+          <SliderLabel>推理强度</SliderLabel>
+          <span className="font-glaze-mono text-[13px] font-semibold text-glaze-n900">
+            {EFFORT_MARKS[level]?.label}
+          </span>
+        </div>
+        <SliderControl>
+          <SliderTrack>
+            <SliderIndicator />
+            <SliderThumb />
+          </SliderTrack>
+        </SliderControl>
+        <SliderMarks>
+          {EFFORT_MARKS.map((mark) => (
+            <SliderMark
+              key={mark.value}
+              active={level === mark.value}
+              onClick={() => setLevel(mark.value)}
+            >
+              {mark.label}
+            </SliderMark>
+          ))}
+        </SliderMarks>
+      </Slider>
     </div>
   )
 }
@@ -1695,6 +1789,59 @@ function DateRangePickerDemo() {
   )
 }
 
+function HoldButtonDemo() {
+  const [count, setCount] = React.useState(0)
+  return (
+    <div className="flex flex-wrap items-center gap-3">
+      <HoldButton variant="danger" duration={900} onConfirm={() => setCount((c) => c + 1)}>
+        长按销毁节点
+      </HoldButton>
+      <HoldButton variant="primary" duration={800} holdingLabel="继续按住…" onConfirm={() => setCount((c) => c + 1)}>
+        长按提交发布
+      </HoldButton>
+      {count > 0 && <HueTag hue="mint" size="sm">已确认 {count} 次</HueTag>}
+    </div>
+  )
+}
+
+function InlineEditDemo() {
+  const [title, setTitle] = React.useState('华东主集群 · 边缘网关')
+  return (
+    <div className="flex flex-col items-start gap-2">
+      <InlineEdit value={title} onValueCommit={setTitle} className="font-glaze-display text-[20px] font-semibold">
+        <InlineEditPreview />
+        <InlineEditInput />
+        <InlineEditControls />
+      </InlineEdit>
+      <span className="text-[12px] text-glaze-n600">当前值：{title}</span>
+    </div>
+  )
+}
+
+function RatingDemo() {
+  const [score, setScore] = React.useState(4.5)
+  return (
+    <div className="flex items-center gap-3">
+      <Rating value={score} onValueChange={setScore} allowHalf size="lg" />
+      <span className="font-glaze-mono text-[14px] font-semibold text-glaze-n700 tabular-nums">
+        {score.toFixed(1)}
+      </span>
+    </div>
+  )
+}
+
+function ColorSwatchDemo() {
+  const [hue, setHue] = React.useState('periwinkle')
+  return (
+    <div className="flex flex-col items-center gap-3">
+      <ColorSwatchGroup value={hue} onValueChange={setHue} />
+      <HueTag hue={hue as Parameters<typeof HueTag>[0]['hue']} size="sm">
+        {hue}
+      </HueTag>
+    </div>
+  )
+}
+
 export const INPUTS_DEMOS: Record<string, ComponentDemoGroup> = {
   button: {
     hero: {
@@ -1826,6 +1973,45 @@ export function Example() {
         <span>查看文档</span>
         <ArrowRight size={15} />
       </Button>
+    </div>
+  )
+}`,
+      },
+      {
+        id: 'button-group',
+        title: '按钮组与下拉组合',
+        description: 'ButtonGroup 拼接相邻按钮，搭配 MenuTrigger 构成主按钮加下拉菜单。',
+        minHeight: 160,
+        render: () => <ButtonGroupDemo />,
+        code: `import { CaretDown } from '@phosphor-icons/react'
+import { Button, ButtonGroup } from '@/components/ui/button'
+import { Menu, MenuContent, MenuItem, MenuTrigger } from '@/components/ui/menu'
+
+export function Example() {
+  return (
+    <div className="flex flex-wrap items-center gap-4">
+      <ButtonGroup>
+        <Button>立即发布</Button>
+        <Menu>
+          <MenuTrigger
+            render={
+              <Button size="icon" aria-label="更多发布方式">
+                <CaretDown size={15} weight="bold" />
+              </Button>
+            }
+          />
+          <MenuContent align="end">
+            <MenuItem>立即发布</MenuItem>
+            <MenuItem>灰度 10%</MenuItem>
+            <MenuItem>定时 02:00</MenuItem>
+          </MenuContent>
+        </Menu>
+      </ButtonGroup>
+      <ButtonGroup>
+        <Button variant="secondary" size="sm">日</Button>
+        <Button variant="secondary" size="sm">周</Button>
+        <Button variant="secondary" size="sm">月</Button>
+      </ButtonGroup>
     </div>
   )
 }`,
@@ -2974,6 +3160,48 @@ export function Example() {
           <SliderThumb index={1} className="h-6 w-6 bg-glaze-n0 border-glaze-mint-500" />
         </SliderTrack>
       </SliderControl>
+    </Slider>
+  )
+}`,
+      },
+      {
+        id: 'slider-marks',
+        title: '档位刻度',
+        description: 'SliderMarks 与 SliderMark 在轨道下方放离散档位，点击直接切换。',
+        minHeight: 160,
+        render: () => <SliderMarksDemo />,
+        code: `import * as React from 'react'
+import {
+  Slider,
+  SliderControl,
+  SliderIndicator,
+  SliderLabel,
+  SliderMark,
+  SliderMarks,
+  SliderThumb,
+  SliderTrack,
+} from '@/components/ui/slider'
+
+const MARKS = ['快速', '均衡', '深度', '极限']
+
+export function Example() {
+  const [level, setLevel] = React.useState(1)
+  return (
+    <Slider value={level} onValueChange={(v) => setLevel(Number(v))} min={0} max={3} step={1} hue="periwinkle">
+      <SliderLabel>推理强度</SliderLabel>
+      <SliderControl>
+        <SliderTrack>
+          <SliderIndicator />
+          <SliderThumb />
+        </SliderTrack>
+      </SliderControl>
+      <SliderMarks>
+        {MARKS.map((label, i) => (
+          <SliderMark key={label} active={level === i} onClick={() => setLevel(i)}>
+            {label}
+          </SliderMark>
+        ))}
+      </SliderMarks>
     </Slider>
   )
 }`,
@@ -4194,5 +4422,91 @@ export function Example() {
 }`,
       },
     ],
+  },
+
+  'hold-button': {
+    hero: {
+      render: () => <HoldButtonDemo />,
+      code: `import { HoldButton } from '@/components/ui/hold-button'
+
+export function Example() {
+  return (
+    <HoldButton variant="danger" duration={900} onConfirm={() => console.log('confirmed')}>
+      长按销毁节点
+    </HoldButton>
+  )
+}`,
+    },
+    examples: [],
+  },
+
+  'inline-edit': {
+    hero: {
+      render: () => <InlineEditDemo />,
+      code: `import * as React from 'react'
+import {
+  InlineEdit,
+  InlineEditControls,
+  InlineEditInput,
+  InlineEditPreview,
+} from '@/components/ui/inline-edit'
+
+export function Example() {
+  const [title, setTitle] = React.useState('华东主集群 · 边缘网关')
+  return (
+    <InlineEdit value={title} onValueCommit={setTitle} className="font-glaze-display text-[20px] font-semibold">
+      <InlineEditPreview />
+      <InlineEditInput />
+      <InlineEditControls />
+    </InlineEdit>
+  )
+}`,
+    },
+    examples: [],
+  },
+
+  rating: {
+    hero: {
+      render: () => <RatingDemo />,
+      code: `import * as React from 'react'
+import { Rating } from '@/components/ui/rating'
+
+export function Example() {
+  const [score, setScore] = React.useState(4.5)
+  return <Rating value={score} onValueChange={setScore} allowHalf size="lg" />
+}`,
+    },
+    examples: [
+      {
+        id: 'readonly-and-hues',
+        title: '只读与不同色系',
+        render: () => (
+          <div className="flex flex-wrap items-center gap-6">
+            <Rating value={5} readOnly size="sm" hue="peach" />
+            <Rating value={3.5} allowHalf readOnly size="md" hue="rose" />
+            <Rating value={4} readOnly size="lg" hue="periwinkle" />
+          </div>
+        ),
+        code: `<div className="flex flex-wrap items-center gap-6">
+  <Rating value={5} readOnly size="sm" hue="peach" />
+  <Rating value={3.5} allowHalf readOnly size="md" hue="rose" />
+  <Rating value={4} readOnly size="lg" hue="periwinkle" />
+</div>`,
+      },
+    ],
+  },
+
+  'color-swatch': {
+    hero: {
+      render: () => <ColorSwatchDemo />,
+      code: `import * as React from 'react'
+import { ColorSwatchGroup } from '@/components/ui/color-swatch'
+
+export function Example() {
+  const [hue, setHue] = React.useState('periwinkle')
+  return <ColorSwatchGroup value={hue} onValueChange={setHue} />
+}`,
+    },
+    examples: [],
   },
 }

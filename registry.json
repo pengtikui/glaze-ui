@@ -812,10 +812,58 @@
       ]
     },
     {
+      "name": "key-value-list",
+      "type": "registry:ui",
+      "title": "KeyValueList (属性列表)",
+      "description": "键值属性列表，支持复制与脱敏密钥显隐。",
+      "dependencies": [
+        "@phosphor-icons/react",
+        "cn"
+      ],
+      "registryDependencies": [
+        "@glaze/copy-button",
+        "@glaze/motion",
+        "@glaze/style",
+        "@glaze/tile"
+      ],
+      "categories": [
+        "primitives"
+      ],
+      "files": [
+        {
+          "path": "registry/glaze/ui/key-value-list.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "json-viewer",
+      "type": "registry:ui",
+      "title": "JsonViewer (JSON 查看器)",
+      "description": "带类型着色、折叠计数与 JSONPath 复制的数据查看器。",
+      "dependencies": [
+        "@phosphor-icons/react",
+        "cn"
+      ],
+      "registryDependencies": [
+        "@glaze/copy-button",
+        "@glaze/style"
+      ],
+      "categories": [
+        "primitives"
+      ],
+      "files": [
+        {
+          "path": "registry/glaze/ui/json-viewer.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "button",
       "type": "registry:ui",
       "title": "Button (按钮)",
-      "description": "胶囊形按钮，7 种样式。",
+      "description": "胶囊形按钮，7 种样式，支持 ButtonGroup 拼接。",
       "dependencies": [
         "@base-ui/react",
         "cn"
@@ -1274,6 +1322,100 @@
       ]
     },
     {
+      "name": "hold-button",
+      "type": "registry:ui",
+      "title": "HoldButton (长按确认按钮)",
+      "description": "需要按住一段时间的确认按钮，防误触高危操作。",
+      "dependencies": [
+        "@phosphor-icons/react",
+        "cn"
+      ],
+      "registryDependencies": [
+        "@glaze/motion",
+        "@glaze/style"
+      ],
+      "categories": [
+        "inputs"
+      ],
+      "files": [
+        {
+          "path": "registry/glaze/ui/hold-button.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "inline-edit",
+      "type": "registry:ui",
+      "title": "InlineEdit (行内编辑)",
+      "description": "点击或回车原地编辑文本，保存不引起布局跳动。",
+      "dependencies": [
+        "@phosphor-icons/react",
+        "cn"
+      ],
+      "registryDependencies": [
+        "@glaze/motion",
+        "@glaze/style"
+      ],
+      "categories": [
+        "inputs"
+      ],
+      "files": [
+        {
+          "path": "registry/glaze/ui/inline-edit.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "rating",
+      "type": "registry:ui",
+      "title": "Rating (星级评分)",
+      "description": "支持整星、半星、只读与键盘调节的评分控件。",
+      "dependencies": [
+        "@phosphor-icons/react",
+        "cn"
+      ],
+      "registryDependencies": [
+        "@glaze/style",
+        "@glaze/tile",
+        "@glaze/tokens"
+      ],
+      "categories": [
+        "inputs"
+      ],
+      "files": [
+        {
+          "path": "registry/glaze/ui/rating.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "color-swatch",
+      "type": "registry:ui",
+      "title": "ColorSwatch (色板选择)",
+      "description": "紧凑的圆点色板单选器，默认内置 9 种柔彩色系。",
+      "dependencies": [
+        "@phosphor-icons/react",
+        "cn"
+      ],
+      "registryDependencies": [
+        "@glaze/motion",
+        "@glaze/style",
+        "@glaze/tokens"
+      ],
+      "categories": [
+        "inputs"
+      ],
+      "files": [
+        {
+          "path": "registry/glaze/ui/color-swatch.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "select",
       "type": "registry:ui",
       "title": "Select (下拉选择)",
@@ -1726,6 +1868,30 @@
       ]
     },
     {
+      "name": "action-bar",
+      "type": "registry:ui",
+      "title": "ActionBar (批量操作栏)",
+      "description": "多选后浮起或行内呈现的批量操作条。",
+      "dependencies": [
+        "@phosphor-icons/react",
+        "cn",
+        "motion"
+      ],
+      "registryDependencies": [
+        "@glaze/motion",
+        "@glaze/style"
+      ],
+      "categories": [
+        "overlays"
+      ],
+      "files": [
+        {
+          "path": "registry/glaze/ui/action-bar.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "tabs",
       "type": "registry:ui",
       "title": "Tabs (标签页)",
@@ -2032,6 +2198,77 @@
       ]
     },
     {
+      "name": "timeline",
+      "type": "registry:ui",
+      "title": "Timeline (时间轴)",
+      "description": "按时间顺序排列的垂直事件轴。",
+      "dependencies": [
+        "cn"
+      ],
+      "registryDependencies": [
+        "@glaze/status-dot",
+        "@glaze/style",
+        "@glaze/tile",
+        "@glaze/tokens"
+      ],
+      "categories": [
+        "navigation"
+      ],
+      "files": [
+        {
+          "path": "registry/glaze/ui/timeline.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "stepper",
+      "type": "registry:ui",
+      "title": "Stepper (步骤条)",
+      "description": "横向或纵向步骤流程，已完成步骤可展示摘要。",
+      "dependencies": [
+        "@phosphor-icons/react",
+        "cn"
+      ],
+      "registryDependencies": [
+        "@glaze/style",
+        "@glaze/tile",
+        "@glaze/tokens"
+      ],
+      "categories": [
+        "navigation"
+      ],
+      "files": [
+        {
+          "path": "registry/glaze/ui/stepper.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "tree-view",
+      "type": "registry:ui",
+      "title": "TreeView (树形视图)",
+      "description": "支持折叠展开、缩进引导线与复选框的层级树。",
+      "dependencies": [
+        "@phosphor-icons/react",
+        "cn"
+      ],
+      "registryDependencies": [
+        "@glaze/checkbox",
+        "@glaze/style"
+      ],
+      "categories": [
+        "navigation"
+      ],
+      "files": [
+        {
+          "path": "registry/glaze/ui/tree-view.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "chart",
       "type": "registry:ui",
       "title": "Chart (图表基础)",
@@ -2265,10 +2502,10 @@
       ]
     },
     {
-      "name": "conversation",
+      "name": "ai-conversation",
       "type": "registry:ui",
-      "title": "Conversation (对话)",
-      "description": "AI 对话的消息列表和气泡。",
+      "title": "AiConversation (AI 对话)",
+      "description": "AI 对话的消息列表、气泡、引用与排队续问。",
       "dependencies": [
         "@phosphor-icons/react",
         "cn"
@@ -2284,16 +2521,16 @@
       ],
       "files": [
         {
-          "path": "registry/glaze/ui/conversation.tsx",
+          "path": "registry/glaze/ui/ai-conversation.tsx",
           "type": "registry:ui"
         }
       ]
     },
     {
-      "name": "prompt-input",
+      "name": "ai-prompt-input",
       "type": "registry:ui",
-      "title": "PromptInput (提示词输入框)",
-      "description": "AI 对话的输入框，支持附件、发送和停止。",
+      "title": "AiPromptInput (AI 输入框)",
+      "description": "AI 对话输入框，支持附件、连接器状态栏、发送和停止。",
       "dependencies": [
         "@phosphor-icons/react",
         "cn"
@@ -2308,22 +2545,23 @@
       ],
       "files": [
         {
-          "path": "registry/glaze/ui/prompt-input.tsx",
+          "path": "registry/glaze/ui/ai-prompt-input.tsx",
           "type": "registry:ui"
         }
       ]
     },
     {
-      "name": "reasoning",
+      "name": "ai-reasoning",
       "type": "registry:ui",
-      "title": "Reasoning (推理过程)",
-      "description": "可折叠的 AI 思考过程。",
+      "title": "AiReasoning (AI 推理过程)",
+      "description": "可折叠的 AI 思考过程，支持实时计时与立即回答。",
       "dependencies": [
         "@base-ui/react",
         "@phosphor-icons/react",
         "cn"
       ],
       "registryDependencies": [
+        "@glaze/motion",
         "@glaze/style",
         "@glaze/tokens"
       ],
@@ -2332,15 +2570,15 @@
       ],
       "files": [
         {
-          "path": "registry/glaze/ui/reasoning.tsx",
+          "path": "registry/glaze/ui/ai-reasoning.tsx",
           "type": "registry:ui"
         }
       ]
     },
     {
-      "name": "chain-of-thought",
+      "name": "ai-chain-of-thought",
       "type": "registry:ui",
-      "title": "ChainOfThought (思考步骤)",
+      "title": "AiChainOfThought (AI 思考步骤)",
       "description": "把 AI 的多步检索和分析显示成时间线。",
       "dependencies": [
         "@base-ui/react",
@@ -2356,22 +2594,23 @@
       ],
       "files": [
         {
-          "path": "registry/glaze/ui/chain-of-thought.tsx",
+          "path": "registry/glaze/ui/ai-chain-of-thought.tsx",
           "type": "registry:ui"
         }
       ]
     },
     {
-      "name": "tool-call",
+      "name": "ai-tool-call",
       "type": "registry:ui",
-      "title": "ToolCall (工具调用)",
-      "description": "显示一次工具调用的状态、参数和结果。",
+      "title": "AiToolCall (AI 工具调用)",
+      "description": "显示一次工具调用的状态、结构化参数和结果。",
       "dependencies": [
         "@base-ui/react",
         "@phosphor-icons/react",
         "cn"
       ],
       "registryDependencies": [
+        "@glaze/json-viewer",
         "@glaze/status-pill",
         "@glaze/style",
         "@glaze/tokens"
@@ -2381,7 +2620,7 @@
       ],
       "files": [
         {
-          "path": "registry/glaze/ui/tool-call.tsx",
+          "path": "registry/glaze/ui/ai-tool-call.tsx",
           "type": "registry:ui"
         }
       ]
@@ -2538,7 +2777,7 @@
       "name": "ai-artifact",
       "type": "registry:ui",
       "title": "AiArtifact (产物预览)",
-      "description": "AI 生成内容的预览面板、文件树和检查点。",
+      "description": "AI 生成内容的预览面板与检查点。",
       "dependencies": [
         "@phosphor-icons/react",
         "cn"
@@ -2555,6 +2794,128 @@
       "files": [
         {
           "path": "registry/glaze/ui/ai-artifact.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "ai-trace-waterfall",
+      "type": "registry:ui",
+      "title": "AiTraceWaterfall (AI 执行瀑布流)",
+      "description": "展示多智能体与工具并行调用的耗时跨度与费用。",
+      "dependencies": [
+        "cn",
+        "motion"
+      ],
+      "registryDependencies": [
+        "@glaze/style",
+        "@glaze/tokens"
+      ],
+      "categories": [
+        "ai"
+      ],
+      "files": [
+        {
+          "path": "registry/glaze/ui/ai-trace-waterfall.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "ai-clarifying-question",
+      "type": "registry:ui",
+      "title": "AiClarifyingQuestion (AI 澄清提问)",
+      "description": "AI 追问时提供快捷选项与自定义输入，答完折叠为摘要。",
+      "dependencies": [
+        "@phosphor-icons/react",
+        "cn"
+      ],
+      "registryDependencies": [
+        "@glaze/button",
+        "@glaze/input",
+        "@glaze/kbd",
+        "@glaze/motion",
+        "@glaze/style"
+      ],
+      "categories": [
+        "ai"
+      ],
+      "files": [
+        {
+          "path": "registry/glaze/ui/ai-clarifying-question.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "ai-diff-review",
+      "type": "registry:ui",
+      "title": "AiDiffReview (AI 补丁审查)",
+      "description": "按变更区块逐条采纳或拒绝 AI 生成的代码补丁。",
+      "dependencies": [
+        "@phosphor-icons/react",
+        "cn"
+      ],
+      "registryDependencies": [
+        "@glaze/button",
+        "@glaze/status-pill",
+        "@glaze/style"
+      ],
+      "categories": [
+        "ai"
+      ],
+      "files": [
+        {
+          "path": "registry/glaze/ui/ai-diff-review.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "ai-voice",
+      "type": "registry:ui",
+      "title": "AiVoice (AI 语音交互)",
+      "description": "五态形变语音球体、实时声波条与语音字幕。",
+      "dependencies": [
+        "@phosphor-icons/react",
+        "cn",
+        "motion"
+      ],
+      "registryDependencies": [
+        "@glaze/motion",
+        "@glaze/style",
+        "@glaze/tokens"
+      ],
+      "categories": [
+        "ai"
+      ],
+      "files": [
+        {
+          "path": "registry/glaze/ui/ai-voice.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "ai-guardrail",
+      "type": "registry:ui",
+      "title": "AiGuardrail (AI 安全护栏)",
+      "description": "策略拦截、提示词注入告警与等宽敏感信息脱敏。",
+      "dependencies": [
+        "@phosphor-icons/react",
+        "cn"
+      ],
+      "registryDependencies": [
+        "@glaze/status-pill",
+        "@glaze/style",
+        "@glaze/tokens"
+      ],
+      "categories": [
+        "ai"
+      ],
+      "files": [
+        {
+          "path": "registry/glaze/ui/ai-guardrail.tsx",
           "type": "registry:ui"
         }
       ]
@@ -3175,10 +3536,8 @@
       "type": "registry:component",
       "title": "S19 评分 (RatingCard)",
       "description": "评分（S19 · 尺寸 S）— 大数字评分 · 五星 · 评价数",
-      "dependencies": [
-        "@phosphor-icons/react"
-      ],
       "registryDependencies": [
+        "@glaze/rating",
         "@glaze/style",
         "@glaze/tile",
         "@glaze/tokens"
@@ -3850,7 +4209,7 @@
       "title": "W3 步骤流程 (StepsCard)",
       "description": "步骤流程（W3 · 尺寸 W）— 编号进度 · 当前激活步骤",
       "registryDependencies": [
-        "@glaze/style",
+        "@glaze/stepper",
         "@glaze/tile",
         "@glaze/tokens"
       ],
@@ -3877,6 +4236,7 @@
       ],
       "registryDependencies": [
         "@glaze/item-icon",
+        "@glaze/key-value-list",
         "@glaze/status-pill",
         "@glaze/style",
         "@glaze/tile",
@@ -4485,8 +4845,8 @@
       ],
       "registryDependencies": [
         "@glaze/ai-context-meter",
+        "@glaze/ai-prompt-input",
         "@glaze/ai-suggestions",
-        "@glaze/prompt-input",
         "@glaze/style",
         "@glaze/tile",
         "@glaze/tokens"
@@ -4951,9 +5311,9 @@
       "title": "T2 事件时间线 (EventTimelineCard)",
       "description": "事件时间线（T2 · 尺寸 T）— 时间戳 · 状态点 · 事件描述",
       "registryDependencies": [
-        "@glaze/status-dot",
         "@glaze/style",
         "@glaze/tile",
+        "@glaze/timeline",
         "@glaze/tokens"
       ],
       "categories": [
@@ -5755,8 +6115,8 @@
         "@phosphor-icons/react"
       ],
       "registryDependencies": [
+        "@glaze/ai-conversation",
         "@glaze/button",
-        "@glaze/conversation",
         "@glaze/input",
         "@glaze/status-pill",
         "@glaze/style",
@@ -5911,9 +6271,9 @@
         "@phosphor-icons/react"
       ],
       "registryDependencies": [
-        "@glaze/conversation",
-        "@glaze/prompt-input",
-        "@glaze/reasoning",
+        "@glaze/ai-conversation",
+        "@glaze/ai-prompt-input",
+        "@glaze/ai-reasoning",
         "@glaze/status-pill",
         "@glaze/style",
         "@glaze/tile",
@@ -5938,12 +6298,12 @@
       "title": "L18 AI 执行过程 (AiTraceInspectorCard)",
       "description": "AI 执行过程（L18 · 尺寸 L）— 思维链步骤 · 检索胶囊 · 工具入参输出",
       "registryDependencies": [
-        "@glaze/chain-of-thought",
+        "@glaze/ai-chain-of-thought",
+        "@glaze/ai-tool-call",
         "@glaze/hue-tag",
         "@glaze/style",
         "@glaze/tile",
-        "@glaze/tokens",
-        "@glaze/tool-call"
+        "@glaze/tokens"
       ],
       "categories": [
         "cards",
@@ -6569,6 +6929,9 @@
       "type": "registry:component",
       "title": "F15 AI 代码工作区 (AiWorkspaceConsoleCard)",
       "description": "AI 代码工作区（F15 · 尺寸 F）— 变更文件树 · 代码/Diff 审查 · 终端输出",
+      "dependencies": [
+        "@phosphor-icons/react"
+      ],
       "registryDependencies": [
         "@glaze/ai-artifact",
         "@glaze/ai-code-block",
@@ -6577,7 +6940,8 @@
         "@glaze/status-pill",
         "@glaze/style",
         "@glaze/tile",
-        "@glaze/tokens"
+        "@glaze/tokens",
+        "@glaze/tree-view"
       ],
       "categories": [
         "cards",
@@ -6840,6 +7204,7 @@
         "@phosphor-icons/react"
       ],
       "registryDependencies": [
+        "@glaze/action-bar",
         "@glaze/alert-dialog",
         "@glaze/avatar",
         "@glaze/button",
@@ -6981,11 +7346,11 @@
         "@glaze/ai-artifact",
         "@glaze/ai-code-block",
         "@glaze/ai-context-meter",
+        "@glaze/ai-conversation",
+        "@glaze/ai-prompt-input",
+        "@glaze/ai-reasoning",
         "@glaze/ai-suggestions",
-        "@glaze/conversation",
         "@glaze/copy-button",
-        "@glaze/prompt-input",
-        "@glaze/reasoning",
         "@glaze/resizable",
         "@glaze/status-pill",
         "@glaze/style",
@@ -7529,6 +7894,7 @@
         "cn"
       ],
       "registryDependencies": [
+        "@glaze/action-bar",
         "@glaze/alert-banner-card",
         "@glaze/area-trend-card",
         "@glaze/avatar",
@@ -7601,36 +7967,37 @@
         "@glaze/ai-approval-card",
         "@glaze/ai-artifact",
         "@glaze/ai-assistant-card",
+        "@glaze/ai-chain-of-thought",
         "@glaze/ai-code-block",
         "@glaze/ai-confirmation",
         "@glaze/ai-context-meter",
+        "@glaze/ai-conversation",
         "@glaze/ai-model-eval-card",
         "@glaze/ai-plan",
         "@glaze/ai-plan-queue-card",
         "@glaze/ai-prompt-bar-card",
+        "@glaze/ai-prompt-input",
+        "@glaze/ai-reasoning",
         "@glaze/ai-sources",
         "@glaze/ai-sources-card",
         "@glaze/ai-suggestions",
         "@glaze/ai-token-budget-card",
+        "@glaze/ai-tool-call",
         "@glaze/ai-trace-inspector-card",
         "@glaze/ai-workspace-console-card",
         "@glaze/button",
-        "@glaze/chain-of-thought",
-        "@glaze/conversation",
         "@glaze/copy-button",
         "@glaze/empty-state",
         "@glaze/feature-icon",
         "@glaze/grid",
         "@glaze/hue-tag",
-        "@glaze/prompt-input",
-        "@glaze/reasoning",
         "@glaze/segmented-control",
         "@glaze/status-dot",
         "@glaze/status-pill",
         "@glaze/style",
         "@glaze/tile",
         "@glaze/toast",
-        "@glaze/tool-call"
+        "@glaze/tree-view"
       ],
       "categories": [
         "pages",

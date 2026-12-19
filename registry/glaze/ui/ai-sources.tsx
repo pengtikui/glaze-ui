@@ -168,7 +168,7 @@ export function AiSourceItem({
   )
 }
 
-export interface InlineCitationProps
+export interface AiInlineCitationProps
   extends Omit<React.ComponentProps<'a'>, 'title' | 'children'> {
   /** 角标文字，如 `1` */
   index: number | string
@@ -180,7 +180,7 @@ export interface InlineCitationProps
 }
 
 /** 正文里的引用角标，悬停显示来源。`className` 加在角标上。 */
-export function InlineCitation({
+export function AiInlineCitation({
   index,
   title,
   href,
@@ -189,14 +189,14 @@ export function InlineCitation({
   hue = 'periwinkle',
   className,
   ...props
-}: InlineCitationProps) {
+}: AiInlineCitationProps) {
   const palette = HUE_PALETTES[hue]
 
   return (
     <BasePreviewCard.Root>
       <PopupTriggerScope>
         <BasePreviewCard.Trigger
-          data-slot="inline-citation"
+          data-slot="ai-inline-citation"
           delay={240}
           closeDelay={120}
           href={href}
@@ -215,7 +215,7 @@ export function InlineCitation({
       <BasePreviewCard.Portal>
         <BasePreviewCard.Positioner side="top" sideOffset={8} className="z-50">
           <BasePreviewCard.Popup
-            data-slot="inline-citation-content"
+            data-slot="ai-inline-citation-content"
             className={cn(POPUP_SURFACE, POPUP_TRANSITION_CLASS, 'w-72 p-5')}
           >
             <div className="flex flex-col gap-1.5">

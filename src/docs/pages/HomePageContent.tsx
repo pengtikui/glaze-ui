@@ -61,12 +61,12 @@ import { Switch } from '@/components/ui/switch'
 import { Tile } from '@/components/ui/tile'
 import { useToast } from '@/components/ui/toast'
 import {
-  ToolCall,
-  ToolCallContent,
-  ToolCallHeader,
-  ToolCallInput,
-  ToolCallOutput,
-} from '@/components/ui/tool-call'
+  AiToolCall,
+  AiToolCallContent,
+  AiToolCallHeader,
+  AiToolCallInput,
+  AiToolCallOutput,
+} from '@/components/ui/ai-tool-call'
 import { CliCommand } from '@/docs/components/CliCommand'
 import { GlazeLogo } from '@/docs/components/GlazeLogo'
 import { MiniThumb } from '@/docs/components/MiniThumb'
@@ -522,7 +522,7 @@ export function HomePageContent({ counts, featuredPages, featuredBlocks }: HomeP
                   12 AI 组件
                 </HueTag>
                 <a
-                  href="/docs/components/conversation"
+                  href="/docs/components/ai-conversation"
                   className="inline-flex items-center gap-1 text-[12px] font-semibold text-glaze-n700 no-underline hover:text-glaze-sky-900"
                 >
                   <span>查看</span>
@@ -1061,18 +1061,18 @@ export function HomePageContent({ counts, featuredPages, featuredBlocks }: HomeP
                 <span className="truncate">找到 3 笔本周已付款订单，合计 ¥12,480。</span>
               </div>
 
-              <ToolCall defaultOpen={false}>
-                <ToolCallHeader
+              <AiToolCall defaultOpen={false}>
+                <AiToolCallHeader
                   name="search_orders"
                   title="查询订单"
                   state="output-available"
                   duration="0.28s"
                 />
-                <ToolCallContent>
-                  <ToolCallInput input={{ status: 'paid', days: 7 }} />
-                  <ToolCallOutput output={{ count: 3, total: 12480 }} />
-                </ToolCallContent>
-              </ToolCall>
+                <AiToolCallContent>
+                  <AiToolCallInput input={{ status: 'paid', days: 7 }} />
+                  <AiToolCallOutput output={{ count: 3, total: 12480 }} />
+                </AiToolCallContent>
+              </AiToolCall>
             </Tile>
 
             <AiAgentStatusCard

@@ -1,6 +1,12 @@
 import * as React from 'react'
 import { Cube } from '@phosphor-icons/react'
 import { ItemIcon } from '@/components/ui/item-icon'
+import {
+  KeyValueItem,
+  KeyValueLabel,
+  KeyValueList,
+  KeyValueValue,
+} from '@/components/ui/key-value-list'
 import { StatusPill } from '@/components/ui/status-pill'
 import { Tile } from '@/components/ui/tile'
 import { TILE_THEMES, type Hue, type Status, type TileTone } from '@/lib/tokens'
@@ -41,16 +47,14 @@ export function ObjectDetailCard({
         </span>
         <StatusPill status={status}>{statusLabel}</StatusPill>
       </div>
-      <div className="grid grid-cols-2 gap-x-6 gap-y-2.5 text-[14px]">
+      <KeyValueList layout="grid">
         {fields.map((f, i) => (
-          <span key={i} className="flex min-w-0 justify-between gap-2">
-            <span className="shrink-0 whitespace-nowrap" style={{ color: theme.soft }}>
-              {f.label}
-            </span>
-            <span className="font-medium truncate">{f.value}</span>
-          </span>
+          <KeyValueItem key={i}>
+            <KeyValueLabel>{f.label}</KeyValueLabel>
+            <KeyValueValue>{f.value}</KeyValueValue>
+          </KeyValueItem>
         ))}
-      </div>
+      </KeyValueList>
     </Tile>
   )
 }

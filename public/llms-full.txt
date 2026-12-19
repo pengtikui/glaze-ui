@@ -66,7 +66,7 @@ export function Providers({ children }: { children: React.ReactNode }) {
 ## 3. Install Components, Cards, Blocks, or Full Pages
 
 ```bash
-# Install UI primitives & charts (94 available)
+# Install UI primitives & charts (109 available)
 npx shadcn@latest add @glaze/button @glaze/dialog @glaze/calendar @glaze/data-table
 
 # Install Bento business cards (156 available)
@@ -93,7 +93,7 @@ npx shadcn@latest add @glaze/page-mail-desk
   - `rounded-full`: ALL single-line controls (`Button`, `Input`, `Select`, `Combobox`, `Autocomplete`, `NumberField`, `Switch`, `Toggle`, `Tabs`, `SegmentedControl`, `Menubar`, `Toolbar`) at standard `44px` height (`h-11`), soft background `bg-glaze-n25`, borderless by default.
 
 ## Four-Layer Architecture
-1. **UI Components** (`@/components/ui/*`): 94 atomic Base UI, primitive, chart, AI, and topology components.
+1. **UI Components** (`@/components/ui/*`): 109 atomic Base UI, primitive, chart, AI, and topology components.
 2. **Cards** (`@/components/cards/*`, URL `/cards`): 156 specialized Bento tile components across S/W/T/L/F sizes.
 3. **Blocks** (`@/components/blocks/*`, URL `/blocks`): 17 reusable multi-component business modules (Auth, KPI Overview, CRUD Data Management, Pricing, Calendar Booking, AI Workbench, etc.).
 4. **Pages** (`@/components/pages/*`, URL `/pages`): 19 full end-to-end application pages previewable standalone at `/view/pages/<slug>`.
@@ -380,7 +380,7 @@ Cards are specialized Bento components on the same dimension as UI components. I
 
 ---
 
-# UI Components API Reference (94 Components)
+# UI Components API Reference (109 Components)
 
 ## Grid (栅格) — `@glaze/grid`
 
@@ -591,11 +591,47 @@ Cards are specialized Bento components on the same dimension as UI components. I
 
 **Data Attributes:** `data-trend` (变化方向（up | down | flat）)
 
+## KeyValueList (属性列表) — `@glaze/key-value-list`
+
+键值属性列表，支持复制与脱敏密钥显隐。
+- Install: `npx shadcn@latest add @glaze/key-value-list`
+- Import: `import { KeyValueList, KeyValueItem, KeyValueLabel, KeyValueValue, KeyValueSecret } from '@/components/ui/key-value-list'`
+- Registry Deps: @glaze/copy-button, @glaze/motion, @glaze/style, @glaze/tile
+
+**KeyValueList Props:**
+- `layout: KeyValueLayout` = 'list' — 布局方式：list 逐行分隔，grid 两列紧凑排列
+
+**KeyValueValue Props:**
+- `copyValue: string` — 传值时右侧自动显示一键复制按钮
+- `mono: boolean` = false — 使用等宽字体
+
+**KeyValueSecret Props:**
+- `value: string` (required) — 完整密钥值
+- `visiblePrefix: number` = 8 — 保留显示的明文前缀长度
+- `copyable: boolean` = true — 允许复制
+
+**Data Attributes:** `data-layout` (布局方式（list | grid）), `data-revealed` (脱敏密钥已展开显示)
+
+## JsonViewer (JSON 查看器) — `@glaze/json-viewer`
+
+带类型着色、折叠计数与 JSONPath 复制的数据查看器。
+- Install: `npx shadcn@latest add @glaze/json-viewer`
+- Import: `import { JsonViewer } from '@/components/ui/json-viewer'`
+- Registry Deps: @glaze/copy-button, @glaze/style
+
+**JsonViewer Props:**
+- `data: unknown` (required) — 要展示的任意 JSON 数据
+- `defaultExpandDepth: number` = 2 — 默认展开深度
+- `rootName: string` — 根节点名称（不传则不显示键名）
+- `surface: 'soft' | 'white'` = 'soft' — 底面风格：soft 柔灰块，white 纯白块
+
+**Data Attributes:** `data-surface` (底面（soft | white）)
+
 ## Button (按钮) — `@glaze/button`
 
-胶囊形按钮，7 种样式。
+胶囊形按钮，7 种样式，支持 ButtonGroup 拼接。
 - Install: `npx shadcn@latest add @glaze/button`
-- Import: `import { Button } from '@/components/ui/button'`
+- Import: `import { Button, ButtonGroup } from '@/components/ui/button'`
 - Base UI: `@base-ui/react/button` (https://base-ui.com/react/components/button)
 - Registry Deps: @glaze/motion, @glaze/style, @glaze/tokens
 
@@ -605,6 +641,9 @@ Cards are specialized Bento components on the same dimension as UI components. I
 - `hue: Hue` = 'periwinkle' — `soft` 样式的颜色
 - `pressScale: boolean` = true — 按下时缩小到 0.97；作为浮层触发器时自动关闭
 - `className: string`
+
+**ButtonGroup Props:**
+- `orientation: 'horizontal' | 'vertical'` = 'horizontal' — 排列方向：horizontal 水平拼接（可用于分段下拉按钮），vertical 垂直堆叠
 
 **Data Attributes:** `data-variant` (当前样式), `data-size` (当前尺寸（sm | md | lg | icon）), `data-disabled` (按钮处于禁用态时添加), `data-popup-open` (当按钮作为浮层触发器且浮层打开时添加)
 
@@ -734,12 +773,15 @@ Cards are specialized Bento components on the same dimension as UI components. I
 
 单值或区间滑块。
 - Install: `npx shadcn@latest add @glaze/slider`
-- Import: `import { Slider, SliderLabel, SliderValue, SliderControl, SliderTrack, SliderIndicator, SliderThumb } from '@/components/ui/slider'`
+- Import: `import { Slider, SliderLabel, SliderValue, SliderControl, SliderTrack, SliderIndicator, SliderThumb, SliderMarks, SliderMark } from '@/components/ui/slider'`
 - Base UI: `@base-ui/react/slider` (https://base-ui.com/react/components/slider)
 - Registry Deps: @glaze/style, @glaze/tokens
 
 **Slider Props:**
 - `hue: Hue | 'ink'` = 'periwinkle' — 已选区段的颜色
+
+**SliderMark Props:**
+- `active: boolean` = false — 是否为当前激活刻度
 
 **Data Attributes:** `data-dragging` (正在拖拽滑块), `data-disabled` (禁用状态)
 
@@ -962,6 +1004,85 @@ Cards are specialized Bento components on the same dimension as UI components. I
 
 **Data Attributes:** `data-popup-open` (日历浮层处于打开态), `data-placeholder` (当前尚未选择日期)
 
+## HoldButton (长按确认按钮) — `@glaze/hold-button`
+
+需要按住一段时间的确认按钮，防误触高危操作。
+- Install: `npx shadcn@latest add @glaze/hold-button`
+- Import: `import { HoldButton } from '@/components/ui/hold-button'`
+- Registry Deps: @glaze/motion, @glaze/style
+
+**HoldButton Props:**
+- `duration: number` = 1000 — 长按时长（毫秒）
+- `onConfirm: () => void` — 长按完成后触发
+- `holdingLabel: React.ReactNode` — 长按过程中的提示文案
+- `confirmedLabel: React.ReactNode` = '已确认' — 触发完成后的短暂提示文案
+- `variant: HoldButtonVariant` = 'danger'
+- `size: HoldButtonSize` = 'md'
+
+**Data Attributes:** `data-holding` (正在长按充能), `data-confirmed` (已触发确认)
+
+## InlineEdit (行内编辑) — `@glaze/inline-edit`
+
+点击或回车原地编辑文本，保存不引起布局跳动。
+- Install: `npx shadcn@latest add @glaze/inline-edit`
+- Import: `import { InlineEdit, InlineEditPreview, InlineEditInput, InlineEditControls } from '@/components/ui/inline-edit'`
+- Registry Deps: @glaze/motion, @glaze/style
+
+**InlineEdit Props:**
+- `value: string` — 当前文本值（受控）
+- `defaultValue: string` = '' — 初始文本值（非受控）
+- `onValueCommit: (value: string) => void` — 确认保存后回调
+- `editing: boolean` — 是否处于编辑态（受控）
+- `onEditingChange: (editing: boolean) => void`
+- `placeholder: string` = '点击编辑…' — 文本为空时的占位文案
+- `submitOnBlur: boolean` = true — 失焦时自动保存，否则还原
+- `disabled: boolean` = false
+
+**InlineEditPreview Props:**
+- `showIcon: boolean` = true — 悬停时显示编辑图标
+
+**Data Attributes:** `data-editing` (处于编辑态), `data-disabled` (禁用状态)
+
+## Rating (星级评分) — `@glaze/rating`
+
+支持整星、半星、只读与键盘调节的评分控件。
+- Install: `npx shadcn@latest add @glaze/rating`
+- Import: `import { Rating } from '@/components/ui/rating'`
+- Registry Deps: @glaze/style, @glaze/tile, @glaze/tokens
+
+**Rating Props:**
+- `value: number` — 当前分值（受控）
+- `defaultValue: number` = 0 — 默认分值（非受控）
+- `onValueChange: (value: number) => void` — 分值变化回调
+- `max: number` = 5 — 总星数
+- `allowHalf: boolean` = false — 允许多选半星（0.5 步长）
+- `readOnly: boolean` = false — 只读展示模式
+- `disabled: boolean` = false — 禁用交互
+- `hue: Hue` = 'lemon' — 星标颜色
+- `size: RatingSize` = 'md'
+
+**Data Attributes:** `data-readonly` (只读展示模式), `data-disabled` (禁用状态)
+
+## ColorSwatch (色板选择) — `@glaze/color-swatch`
+
+紧凑的圆点色板单选器，默认内置 9 种柔彩色系。
+- Install: `npx shadcn@latest add @glaze/color-swatch`
+- Import: `import { ColorSwatchGroup, ColorSwatch } from '@/components/ui/color-swatch'`
+- Registry Deps: @glaze/motion, @glaze/style, @glaze/tokens
+
+**ColorSwatchGroup Props:**
+- `value: string` — 当前选中的色值或色系名（受控）
+- `defaultValue: string` — 默认选中值（非受控）
+- `onValueChange: (value: string) => void` — 变更回调
+- `size: ColorSwatchSize` = 'md' — 色块尺寸
+- `hues: readonly Hue[]` = DEFAULT_HUES — 不传 children 时渲染 Glaze 9 种预设柔彩
+
+**ColorSwatch Props:**
+- `value: string` (required) — 选项值（如 Hue 名称或 CSS 颜色）
+- `color: string` — 色块背景色，默认取 value 对应的 Glaze 500 强调色
+
+**Data Attributes:** `data-checked` (当前选中色块)
+
 ## Select (下拉选择) — `@glaze/select`
 
 下拉选择框，支持分组。
@@ -983,7 +1104,7 @@ Cards are specialized Bento components on the same dimension as UI components. I
 
 可以输入搜索的下拉选择，支持多选。
 - Install: `npx shadcn@latest add @glaze/combobox`
-- Import: `import { Combobox, ComboboxInput, ComboboxTrigger, ComboboxClear, ComboboxContent, ComboboxList, ComboboxEmpty, ComboboxItem, ComboboxGroup, ComboboxLabel, ComboboxSeparator, ComboboxCollection, ComboboxValue, ComboboxChips, ComboboxChip, ComboboxChipsInput, useComboboxAnchor } from '@/components/ui/combobox'`
+- Import: `import { Combobox, ComboboxInput, ComboboxTrigger, ComboboxClear, ComboboxContent, ComboboxList, ComboboxEmpty, ComboboxItem, ComboboxGroup, ComboboxLabel, ComboboxSeparator, ComboboxCollection, ComboboxValue, ComboboxChips, ComboboxChip, ComboboxChipsInput, ComboboxTagInput, useComboboxAnchor } from '@/components/ui/combobox'`
 - Base UI: `@base-ui/react/combobox` (https://base-ui.com/react/components/combobox)
 - Registry Deps: @glaze/input, @glaze/motion, @glaze/style
 
@@ -1000,6 +1121,18 @@ Cards are specialized Bento components on the same dimension as UI components. I
 
 **ComboboxChip Props:**
 - `showRemove: boolean` = true — 标签右侧的移除按钮
+
+**ComboboxTagInput Props:**
+- `value: string[]` — 已输入的标签列表（受控）
+- `defaultValue: string[]` = [] — 默认标签列表（非受控）
+- `onValueChange: (tags: string[]) => void` — 标签变更回调
+- `surface: InputSurface` = 'soft' — 底色：soft 放在白卡上，white 放在页面背景上
+- `placeholder: string` = '输入后按回车添加…' — 输入占位提示
+- `delimiters: RegExp` = /[,，;\n]+/ — 分隔符，粘贴或键入时自动拆分；默认逗号、分号与换行
+- `validate: (tag: string) => boolean` — 自定义校验函数，返回 false 时忽略该项
+- `maxTags: number` — 最大标签数量
+- `allowDuplicates: boolean` = false — 允许重复值
+- `disabled: boolean` = false
 
 **Data Attributes:** `data-popup-open` (选项面板展开态), `data-highlighted` (高亮选项), `data-selected` (已选选项)
 
@@ -1249,6 +1382,23 @@ Cards are specialized Bento components on the same dimension as UI components. I
 
 **Data Attributes:** `data-status` (语义状态（normal | warning | error | info | disabled）), `data-variant` (表面浓度（soft | tinted）)
 
+## ActionBar (批量操作栏) — `@glaze/action-bar`
+
+多选后浮起或行内呈现的批量操作条。
+- Install: `npx shadcn@latest add @glaze/action-bar`
+- Import: `import { ActionBar, ActionBarCount, ActionBarActions, ActionBarDismiss } from '@/components/ui/action-bar'`
+- Registry Deps: @glaze/motion, @glaze/style
+
+**ActionBar Props:**
+- `open: boolean` = true — 是否展示操作栏
+- `position: ActionBarPosition` = 'floating' — 位置：floating 底部悬浮胶囊，inline 嵌入文档流
+- `scope: ActionBarScope` = 'page' — 悬浮范围（仅 position="floating" 生效）：page 固定在页面底部，container 悬浮在当前 relative 容器底部
+
+**ActionBarCount Props:**
+- `count: number` (required) — 已选条数
+
+**Data Attributes:** `data-position` (位置形态（floating | inline）), `data-scope` (悬浮范围（page | container，仅 floating 生效）)
+
 ## Tabs (标签页) — `@glaze/tabs`
 
 在几块内容之间切换的标签页。
@@ -1333,7 +1483,7 @@ Cards are specialized Bento components on the same dimension as UI components. I
 
 带排序、搜索、筛选、多选和分页的表格，基于 TanStack Table。
 - Install: `npx shadcn@latest add @glaze/data-table`
-- Import: `import { createGlazeColumnHelper, useDataTable, createDataTableSelectColumn, createDataTableExpandColumn, DataTable, DataTableColumnHeader, DataTableHeader, DataTableTitle, DataTableDescription, DataTableActions, DataTableToolbar, DataTableSearch, DataTableFacetFilter, DataTableResetFilters, DataTableDensityToggle, DataTableColumnToggle, DataTableSelectionBar, DataTablePagination } from '@/components/ui/data-table'`
+- Import: `import { createGlazeColumnHelper, useDataTable, createDataTableSelectColumn, createDataTableExpandColumn, DataTable, DataTableColumnHeader, DataTableHeader, DataTableTitle, DataTableDescription, DataTableActions, DataTableToolbar, DataTableSearch, DataTableFacetFilter, DataTableResetFilters, DataTableDensityToggle, DataTableColumnToggle, DataTablePagination } from '@/components/ui/data-table'`
 - Registry Deps: @glaze/button, @glaze/checkbox, @glaze/empty-state, @glaze/input, @glaze/pagination, @glaze/popover, @glaze/segmented-control, @glaze/select, @glaze/skeleton, @glaze/style, @glaze/table
 
 **DataTable Props:**
@@ -1367,9 +1517,6 @@ Cards are specialized Bento components on the same dimension as UI components. I
 - `onValueChange: (density: TableDensity) => void` (required)
 
 **DataTableColumnToggle Props:**
-- `table: DataTableInstance<TData>` (required)
-
-**DataTableSelectionBar Props:**
 - `table: DataTableInstance<TData>` (required)
 
 **DataTablePagination Props:**
@@ -1487,6 +1634,64 @@ Cards are specialized Bento components on the same dimension as UI components. I
 - `size: PaginationSize`
 
 **Data Attributes:** `data-size` (页码尺寸（sm | md）), `data-active` (当前激活页码)
+
+## Timeline (时间轴) — `@glaze/timeline`
+
+按时间顺序排列的垂直事件轴。
+- Install: `npx shadcn@latest add @glaze/timeline`
+- Import: `import { Timeline, TimelineItem, TimelineConnector, TimelineDot, TimelineContent, TimelineTitle, TimelineDescription, TimelineTime } from '@/components/ui/timeline'`
+- Registry Deps: @glaze/status-dot, @glaze/style, @glaze/tile, @glaze/tokens
+
+**TimelineItem Props:**
+- `status: Status` = 'normal' — 语义状态，传给默认圆点颜色
+
+**TimelineDot Props:**
+- `status: Status` — 覆盖父级 TimelineItem 的语义状态
+- `color: string` — 覆盖圆点颜色（CSS 颜色或变量）
+
+**Data Attributes:** `data-status` (节点状态（normal | warning | error | info | disabled）)
+
+## Stepper (步骤条) — `@glaze/stepper`
+
+横向或纵向步骤流程，已完成步骤可展示摘要。
+- Install: `npx shadcn@latest add @glaze/stepper`
+- Import: `import { Stepper, StepperItem, StepperSeparator, StepperIndicator, StepperContent, StepperTitle, StepperDescription, StepperSummary } from '@/components/ui/stepper'`
+- Registry Deps: @glaze/style, @glaze/tile, @glaze/tokens
+
+**Stepper Props:**
+- `activeStep: number` (required) — 当前步骤索引（0-based）
+- `orientation: StepperOrientation` = 'horizontal' — 排列方向
+- `hue: Hue` — 强调色
+
+**StepperItem Props:**
+- `step: number` (required) — 步骤索引（0-based）
+
+**Data Attributes:** `data-orientation` (排列方向（horizontal | vertical）), `data-status` (步骤状态（complete | active | pending）)
+
+## TreeView (树形视图) — `@glaze/tree-view`
+
+支持折叠展开、缩进引导线与复选框的层级树。
+- Install: `npx shadcn@latest add @glaze/tree-view`
+- Import: `import { TreeView, TreeViewItem, TreeViewItemTrigger, TreeViewItemContent, TreeViewCheckbox } from '@/components/ui/tree-view'`
+- Registry Deps: @glaze/checkbox, @glaze/style
+
+**TreeView Props:**
+- `selectedId: string` — 当前选中节点 ID（受控）
+- `defaultSelectedId: string`
+- `onSelectedChange: (id: string) => void`
+- `expandedIds: string[]` — 展开的节点 ID 列表（受控）
+- `defaultExpandedIds: string[]` = []
+- `onExpandedChange: (ids: string[]) => void`
+
+**TreeViewItem Props:**
+- `id: string` (required) — 节点唯一 ID
+- `branch: boolean` = false — 是否包含子节点（可展开/收起）
+
+**TreeViewItemTrigger Props:**
+- `icon: React.ReactNode` — 自定义节点图标；不传时按是否分支显示文件夹/文件图标
+- `hideIcon: boolean` = false — 隐藏默认图标
+
+**Data Attributes:** `data-open` (分支节点已展开), `data-selected` (当前选中节点)
 
 ## Chart (图表基础) — `@glaze/chart`
 
@@ -1799,140 +2004,143 @@ Cards are specialized Bento components on the same dimension as UI components. I
 - `tone: TileTone`
 - `animate: boolean` = true
 
-## Conversation (对话) — `@glaze/conversation`
+## AiConversation (AI 对话) — `@glaze/ai-conversation`
 
-AI 对话的消息列表和气泡。
-- Install: `npx shadcn@latest add @glaze/conversation`
-- Import: `import { useConversation, Conversation, ConversationContent, ConversationScrollButton, Message, MessageAvatar, MessageContent, MessageActions, MessageAction, MessageQuickToolbar, MessageBranch } from '@/components/ui/conversation'`
+AI 对话的消息列表、气泡、引用与排队续问。
+- Install: `npx shadcn@latest add @glaze/ai-conversation`
+- Import: `import { useAiConversation, AiConversation, AiConversationContent, AiConversationDivider, AiConversationScrollButton, AiMessage, AiMessageAvatar, AiMessageContent, AiMessageQuote, AiMessageActions, AiMessageAction, AiMessageQuickToolbar, AiMessageBranch, AiQueuedMessages, AiQueuedMessage } from '@/components/ui/ai-conversation'`
 - Registry Deps: @glaze/copy-button, @glaze/motion, @glaze/style, @glaze/tokens
 
-**Conversation Props:**
+**AiConversation Props:**
 - `autoScroll: boolean` = true — 用户停在底部附近时，内容更新后自动滚到底
 
-**ConversationScrollButton Props:**
+**AiConversationScrollButton Props:**
 - `forceVisible: boolean` = false — 不论滚动位置都显示
 
-**Message Props:**
-- `from: MessageRole` (required) — 发送者；MessageAvatar、MessageContent 按它取默认样式
+**AiMessage Props:**
+- `from: AiMessageRole` (required) — 发送者；AiMessageAvatar、AiMessageContent 按它取默认样式
 
-**MessageAvatar Props:**
+**AiMessageAvatar Props:**
 - `hue: Hue`
 - `label: string` — 显示前两个字；也作为读屏名称
 - `icon: React.ReactNode`
 
-**MessageContent Props:**
+**AiMessageContent Props:**
 - `variant: 'flat' | 'bubble' | 'tinted'` — 默认用户消息为 bubble，其余为 flat
 - `hue: Hue` = 'periwinkle'
 
-**MessageActions Props:**
+**AiMessageActions Props:**
 - `alwaysVisible: boolean` = true — 关掉后只在悬停消息时显示
 
-**MessageAction Props:**
+**AiMessageAction Props:**
 - `label: string` (required) — 悬停提示和读屏名称
 - `active: boolean` = false
 
-**MessageQuickToolbar Props:**
+**AiMessageQuickToolbar Props:**
 - `textToCopy: string` — 传了才显示复制按钮
 - `onRegenerate: () => void`
 - `onFeedback: (value: 'up' | 'down' | null) => void`
 
-**MessageBranch Props:**
+**AiMessageBranch Props:**
 - `current: number` (required) — 当前版本，从 1 开始
 - `total: number` (required)
 - `onChange: (nextIndex: number) => void` (required)
 
+**AiQueuedMessage Props:**
+- `onRemove: () => void`
+
 **Data Attributes:** `data-at-bottom` (对话流滚动区当前处于底部), `data-role` (消息发送者角色（user | assistant | system）), `data-variant` (消息内容样式（flat | bubble | tinted）), `data-active` (消息快捷操作按钮处于激活态)
 
-## PromptInput (提示词输入框) — `@glaze/prompt-input`
+## AiPromptInput (AI 输入框) — `@glaze/ai-prompt-input`
 
-AI 对话的输入框，支持附件、发送和停止。
-- Install: `npx shadcn@latest add @glaze/prompt-input`
-- Import: `import { PromptInput, PromptInputAttachments, PromptInputAttachment, PromptInputTextarea, PromptInputToolbar, PromptInputTools, PromptInputAction, PromptInputSubmit } from '@/components/ui/prompt-input'`
+AI 对话输入框，支持附件、连接器状态栏、发送和停止。
+- Install: `npx shadcn@latest add @glaze/ai-prompt-input`
+- Import: `import { AiPromptInput, AiPromptInputAttachments, AiPromptInputAttachment, AiPromptInputTextarea, AiPromptInputToolbar, AiPromptInputTools, AiPromptInputAction, AiPromptInputSubmit, AiPromptInputFooter } from '@/components/ui/ai-prompt-input'`
 - Registry Deps: @glaze/motion, @glaze/style, @glaze/tokens
 
-**PromptInput Props:**
+**AiPromptInput Props:**
 - `onSubmit: (event: React.FormEvent<HTMLFormElement>) => void` — 已阻止默认提交，不会刷新页面
 - `surface: 'white' | 'soft'` = 'white' — white 放在页面背景上，soft 放在白色卡片里
 
-**PromptInputAttachment Props:**
+**AiPromptInputAttachment Props:**
 - `name: string` (required)
 - `size: string` — 文件大小文字，如 `14 KB`
-- `kind: PromptAttachmentItem['kind']` = 'file'
+- `kind: AiPromptAttachmentItem['kind']` = 'file'
 - `hue: Hue`
 - `onRemove: () => void` — 传了才显示移除按钮
 
-**PromptInputTextarea Props:**
+**AiPromptInputTextarea Props:**
 - `submitOnEnter: boolean` = true — Enter 提交所在表单，Shift+Enter 换行
 - `maxRows: number` = 6 — 自动增高的最大行数
 
-**PromptInputAction Props:**
+**AiPromptInputAction Props:**
 - `active: boolean` = false
 - `hue: Hue` = 'periwinkle'
 - `icon: React.ReactNode`
 
-**PromptInputSubmit Props:**
-- `status: PromptInputStatus` = 'ready'
+**AiPromptInputSubmit Props:**
+- `status: AiPromptInputStatus` = 'ready'
 - `onStop: () => void` — 生成中点击按钮时调用
 
 **Data Attributes:** `data-surface` (输入框底色（white | soft）), `data-active` (工具栏能力开关处于激活态), `data-status` (发送按钮状态（ready | submitted | streaming | error）)
 
-## Reasoning (推理过程) — `@glaze/reasoning`
+## AiReasoning (AI 推理过程) — `@glaze/ai-reasoning`
 
-可折叠的 AI 思考过程。
-- Install: `npx shadcn@latest add @glaze/reasoning`
-- Import: `import { Reasoning, ReasoningTrigger, ReasoningContent } from '@/components/ui/reasoning'`
-- Registry Deps: @glaze/style, @glaze/tokens
+可折叠的 AI 思考过程，支持实时计时与立即回答。
+- Install: `npx shadcn@latest add @glaze/ai-reasoning`
+- Import: `import { AiReasoning, AiReasoningTrigger, AiReasoningAction, AiReasoningContent } from '@/components/ui/ai-reasoning'`
+- Registry Deps: @glaze/motion, @glaze/style, @glaze/tokens
 
-**Reasoning Props:**
+**AiReasoning Props:**
 - `isStreaming: boolean` = false — 模型正在输出思考内容
-- `duration: number` — 思考用时（秒）
+- `duration: number` — 思考用时（秒）；流式期间不传时自动实时计时
 - `onOpenChange: (open: boolean) => void`
 - `autoCollapse: boolean` = false — 开始输出时展开，结束后收起
 - `hue: Hue` = 'lilac'
 
 **Data Attributes:** `data-streaming` (推理内容正在流式输出), `data-panel-open` (推理明细面板已展开)
 
-## ChainOfThought (思考步骤) — `@glaze/chain-of-thought`
+## AiChainOfThought (AI 思考步骤) — `@glaze/ai-chain-of-thought`
 
 把 AI 的多步检索和分析显示成时间线。
-- Install: `npx shadcn@latest add @glaze/chain-of-thought`
-- Import: `import { ChainOfThought, ChainOfThoughtHeader, ChainOfThoughtContent, ChainOfThoughtStep, ChainOfThoughtSearchResults, ChainOfThoughtSearchResult } from '@/components/ui/chain-of-thought'`
+- Install: `npx shadcn@latest add @glaze/ai-chain-of-thought`
+- Import: `import { AiChainOfThought, AiChainOfThoughtHeader, AiChainOfThoughtContent, AiChainOfThoughtStep, AiChainOfThoughtSearchResults, AiChainOfThoughtSearchResult } from '@/components/ui/ai-chain-of-thought'`
 - Registry Deps: @glaze/style, @glaze/tokens
 
-**ChainOfThoughtHeader Props:**
+**AiChainOfThoughtHeader Props:**
 - `badge: React.ReactNode` — 标题右侧的标签，如步骤数
 
-**ChainOfThoughtStep Props:**
+**AiChainOfThoughtStep Props:**
 - `label: React.ReactNode` (required)
 - `description: React.ReactNode`
-- `status: ChainStepStatus` = 'complete'
+- `status: AiChainStepStatus` = 'complete'
 - `icon: React.ReactNode`
 - `duration: string`
 
-**ChainOfThoughtSearchResult Props:**
+**AiChainOfThoughtSearchResult Props:**
 - `hue: Hue` = 'sky'
 
 **Data Attributes:** `data-status` (步骤状态（complete | active | pending | error）)
 
-## ToolCall (工具调用) — `@glaze/tool-call`
+## AiToolCall (AI 工具调用) — `@glaze/ai-tool-call`
 
-显示一次工具调用的状态、参数和结果。
-- Install: `npx shadcn@latest add @glaze/tool-call`
-- Import: `import { ToolCall, ToolCallHeader, ToolCallContent, ToolCallInput, ToolCallOutput } from '@/components/ui/tool-call'`
-- Registry Deps: @glaze/status-pill, @glaze/style, @glaze/tokens
+显示一次工具调用的状态、结构化参数和结果。
+- Install: `npx shadcn@latest add @glaze/ai-tool-call`
+- Import: `import { AiToolCall, AiToolCallHeader, AiToolCallContent, AiToolCallInput, AiToolCallOutput } from '@/components/ui/ai-tool-call'`
+- Registry Deps: @glaze/json-viewer, @glaze/status-pill, @glaze/style, @glaze/tokens
 
-**ToolCallHeader Props:**
+**AiToolCallHeader Props:**
 - `name: string` (required) — 工具函数名，如 `query_metrics`
 - `title: string` — 工具的中文名
-- `state: ToolCallState` (required)
+- `state: AiToolCallState` (required)
 - `duration: string`
 - `icon: React.ReactNode`
 
-**ToolCallInput Props:**
+**AiToolCallInput Props:**
 - `input: unknown` (required)
 - `label: React.ReactNode` = '调用参数'
 
-**ToolCallOutput Props:**
+**AiToolCallOutput Props:**
 - `output: unknown`
 - `errorText: string`
 - `label: React.ReactNode` = '返回结果'
@@ -1964,15 +2172,20 @@ AI 拆出的任务步骤和进度。
 
 AI 执行敏感操作前，请人批准或拒绝。
 - Install: `npx shadcn@latest add @glaze/ai-confirmation`
-- Import: `import { AiConfirmation, AiConfirmationHeader, AiConfirmationTitle, AiConfirmationDescription, AiConfirmationCommand, AiConfirmationActions, AiConfirmationApprove, AiConfirmationReject } from '@/components/ui/ai-confirmation'`
+- Import: `import { AiConfirmation, AiConfirmationHeader, AiConfirmationTitle, AiConfirmationDescription, AiConfirmationCommand, AiConfirmationDetails, AiConfirmationDetail, AiConfirmationActions, AiConfirmationApprove, AiConfirmationApproveAlways, AiConfirmationReject, AiConfirmationResult } from '@/components/ui/ai-confirmation'`
 - Registry Deps: @glaze/button, @glaze/status-pill, @glaze/style, @glaze/tokens
 
 **AiConfirmation Props:**
 - `state: AiConfirmationState` = 'requested'
 - `risk: AiConfirmationRisk` = 'medium'
+- `expiresIn: string` — 审批过期提示，如 `5 分钟后超时`
 
 **AiConfirmationHeader Props:**
 - `icon: React.ReactNode` — 替换左侧的盾牌图标
+
+**AiConfirmationDetail Props:**
+- `label: React.ReactNode` (required)
+- `mono: boolean` = false
 
 **Data Attributes:** `data-state` (审批状态（requested | approved | rejected）), `data-risk` (操作风险等级（low | medium | high）)
 
@@ -1980,7 +2193,7 @@ AI 执行敏感操作前，请人批准或拒绝。
 
 AI 回答的参考来源列表和行内角标。
 - Install: `npx shadcn@latest add @glaze/ai-sources`
-- Import: `import { AiSources, AiSourcesTrigger, AiSourcesContent, AiSourceItem, InlineCitation } from '@/components/ui/ai-sources'`
+- Import: `import { AiSources, AiSourcesTrigger, AiSourcesContent, AiSourceItem, AiInlineCitation } from '@/components/ui/ai-sources'`
 - Registry Deps: @glaze/motion, @glaze/style, @glaze/tokens
 
 **AiSourcesTrigger Props:**
@@ -1993,7 +2206,7 @@ AI 回答的参考来源列表和行内角标。
 - `score: number` — 相关度，0–1
 - `hue: Hue` = 'sky'
 
-**InlineCitation Props:**
+**AiInlineCitation Props:**
 - `index: number | string` (required) — 角标文字，如 `1`
 - `title: React.ReactNode` (required)
 - `domain: string` — 不传时取 href 的域名
@@ -2078,9 +2291,9 @@ Token 用量指示和模型选择器。
 
 ## AiArtifact (产物预览) — `@glaze/ai-artifact`
 
-AI 生成内容的预览面板、文件树和检查点。
+AI 生成内容的预览面板与检查点。
 - Install: `npx shadcn@latest add @glaze/ai-artifact`
-- Import: `import { AiArtifact, AiArtifactHeader, AiArtifactHeading, AiArtifactTitle, AiArtifactDescription, AiArtifactActions, AiArtifactViewToggle, AiArtifactContent, AiFileTree, AiCheckpoint } from '@/components/ui/ai-artifact'`
+- Import: `import { AiArtifact, AiArtifactHeader, AiArtifactHeading, AiArtifactTitle, AiArtifactDescription, AiArtifactActions, AiArtifactViewToggle, AiArtifactContent, AiCheckpoint } from '@/components/ui/ai-artifact'`
 - Registry Deps: @glaze/motion, @glaze/segmented-control, @glaze/style, @glaze/tokens
 
 **AiArtifact Props:**
@@ -2101,19 +2314,132 @@ AI 生成内容的预览面板、文件树和检查点。
 **AiArtifactContent Props:**
 - `view: AiArtifactView` — 只在对应视图下显示；不传时总是显示
 
-**AiFileTree Props:**
-- `nodes: AiFileTreeNode[]` (required)
-- `selectedPath: string`
-- `onSelectPath: (path: string) => void`
-- `defaultExpanded: string[]` = []
-
 **AiCheckpoint Props:**
 - `label: string` = '检查点已保存'
 - `timestamp: string`
 - `onRestore: () => void`
 - `restoreLabel: string` = '恢复到这里'
 
-**Data Attributes:** `data-view` (当前视图（preview | code）), `data-selected` (文件树中选中的文件)
+**Data Attributes:** `data-view` (当前视图（preview | code）)
+
+## AiTraceWaterfall (AI 执行瀑布流) — `@glaze/ai-trace-waterfall`
+
+展示多智能体与工具并行调用的耗时跨度与费用。
+- Install: `npx shadcn@latest add @glaze/ai-trace-waterfall`
+- Import: `import { AiTraceWaterfall, AiTraceHeader, AiTraceAxis, AiTraceSpan, AiTraceInspector, AiTraceLegend } from '@/components/ui/ai-trace-waterfall'`
+- Registry Deps: @glaze/style, @glaze/tokens
+
+**AiTraceWaterfall Props:**
+- `totalMs: number` (required) — 本次运行总时长标尺（毫秒）
+- `elapsedMs: number` — 实时回放或流式推进时的当前游标位置（毫秒）
+- `selectedSpanId: string` — 当前选中的 Span ID
+- `onSelectSpan: (id: string) => void`
+
+**AiTraceHeader Props:**
+- `title: React.ReactNode` = '执行追踪'
+- `duration: React.ReactNode` — 总耗时文字，不传则按 elapsedMs / totalMs 格式化
+- `meta: React.ReactNode` — 总费用或 Token 摘要
+- `actions: React.ReactNode` — 右侧附加操作（如重播按钮）
+
+**AiTraceSpan Props:**
+- `id: string` (required)
+- `label: React.ReactNode` (required) — 跨度名称
+- `kind: AiTraceSpanKind` = 'tool' — 跨度类型，决定条形颜色
+- `depth: number` = 0 — 嵌套层级（0 为顶层）
+- `startMs: number` (required) — 起始偏移（毫秒）
+- `durationMs: number` (required) — 持续耗时（毫秒）
+- `gapBeforeMs: number` — 前置未追踪等待间隙（毫秒），渲染斜纹占位
+- `status: AiTraceSpanStatus` = 'complete'
+- `meta: React.ReactNode` — 右侧附加指标，如 Token 或费用
+
+**Data Attributes:** `data-kind` (跨度类型（agent | llm | tool | retrieval）), `data-status` (执行状态（running | complete | error）), `data-selected` (当前选中跨度)
+
+## AiClarifyingQuestion (AI 澄清提问) — `@glaze/ai-clarifying-question`
+
+AI 追问时提供快捷选项与自定义输入，答完折叠为摘要。
+- Install: `npx shadcn@latest add @glaze/ai-clarifying-question`
+- Import: `import { AiClarifyingQuestion, AiClarifyingQuestionHeader, AiClarifyingQuestionOptions, AiClarifyingQuestionOption, AiClarifyingQuestionInput } from '@/components/ui/ai-clarifying-question'`
+- Registry Deps: @glaze/button, @glaze/input, @glaze/kbd, @glaze/motion, @glaze/style
+
+**AiClarifyingQuestion Props:**
+- `value: string` — 已选或已输入的答案（受控）
+- `defaultValue: string`
+- `onValueChange: (answer: string) => void`
+- `collapsible: boolean` = true — 提交回答后自动折叠为摘要
+
+**AiClarifyingQuestionHeader Props:**
+- `title: React.ReactNode` (required)
+- `description: React.ReactNode`
+
+**AiClarifyingQuestionOption Props:**
+- `value: string` (required) — 选项值（提交时作为回答）
+- `shortcut: string` — 快捷数字键，如 `1`、`2`、`3`、`4`
+- `description: React.ReactNode`
+
+**AiClarifyingQuestionInput Props:**
+- `placeholder: string` = '输入其他要求…'
+- `submitLabel: string` = '确认'
+
+**Data Attributes:** `data-answered` (已完成作答并折叠), `data-selected` (当前选中选项)
+
+## AiDiffReview (AI 补丁审查) — `@glaze/ai-diff-review`
+
+按变更区块逐条采纳或拒绝 AI 生成的代码补丁。
+- Install: `npx shadcn@latest add @glaze/ai-diff-review`
+- Import: `import { AiDiffReview, AiDiffReviewHeader, AiDiffReviewHunk, AiDiffReviewActions } from '@/components/ui/ai-diff-review'`
+- Registry Deps: @glaze/button, @glaze/status-pill, @glaze/style
+
+**AiDiffReview Props:**
+- `filePath: string` (required) — 变更文件路径
+- `additions: number` — 新增行数
+- `deletions: number` — 删除行数
+
+**AiDiffReviewHunk Props:**
+- `header: React.ReactNode` — 区块头部位置或修改说明，如 `@@ -24,6 +24,9 @@`
+- `diff: string` (required) — 统一 diff 格式代码文本（以 `+` / `-` 开头）
+- `decision: AiDiffDecision` — 当前审批状态（受控）
+- `defaultDecision: AiDiffDecision` = 'pending'
+- `onDecisionChange: (decision: AiDiffDecision) => void`
+
+**Data Attributes:** `data-decision` (区块审批态（pending | accepted | rejected）)
+
+## AiVoice (AI 语音交互) — `@glaze/ai-voice`
+
+五态形变语音球体、实时声波条与语音字幕。
+- Install: `npx shadcn@latest add @glaze/ai-voice`
+- Import: `import { AiVoiceOrb, AiVoiceBar, AiVoiceCaption } from '@/components/ui/ai-voice'`
+- Registry Deps: @glaze/motion, @glaze/style, @glaze/tokens
+
+**AiVoiceOrb Props:**
+- `state: AiVoiceState` = 'idle' — 当前语音交互状态
+- `level: number` = 0 — 实时音量强度（0–1），用于驱动球体呼吸幅度
+- `hue: Hue` = 'periwinkle' — 主题色
+- `size: number` = 96 — 球体直径（px）
+
+**AiVoiceBar Props:**
+- `state: AiVoiceState` = 'listening' — 当前状态
+- `bars: number[]` = DEFAULT_BARS — 音量条数组（每项 0–1）
+- `duration: string` — 计时文案，如 `00:14`
+- `hue: Hue` = 'periwinkle'
+- `onStop: () => void`
+
+**Data Attributes:** `data-state` (语音状态（idle | connecting | listening | thinking | speaking）)
+
+## AiGuardrail (AI 安全护栏) — `@glaze/ai-guardrail`
+
+策略拦截、提示词注入告警与等宽敏感信息脱敏。
+- Install: `npx shadcn@latest add @glaze/ai-guardrail`
+- Import: `import { AiGuardrail, AiGuardrailHeader, AiGuardrailTitle, AiGuardrailDescription, AiGuardrailExcerpt, AiGuardrailActions, AiRedactedText } from '@/components/ui/ai-guardrail'`
+- Registry Deps: @glaze/status-pill, @glaze/style, @glaze/tokens
+
+**AiGuardrail Props:**
+- `kind: AiGuardrailKind` = 'policy' — 拦截类型：policy 规则阻断、injection 注入告警、pii 隐私脱敏
+
+**AiRedactedText Props:**
+- `label: string` = '敏感信息' — 脱敏分类标签，如 手机号、身份证、密钥
+- `revealable: boolean` = false — 允许点击临时查看原文
+
+**Data Attributes:** `data-kind` (拦截类型（policy | injection | pii）), `data-revealed` (脱敏文本已临时显示)
 
 ## TopologyCanvas (拓扑画布) — `@glaze/topology-canvas`
 

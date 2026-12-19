@@ -1,115 +1,3 @@
-# PromptInput (提示词输入框)
-
-> AI 对话的输入框，支持附件、发送和停止。
-
-## Installation (shadcn CLI)
-
-```bash
-npx shadcn@latest add @glaze/prompt-input
-```
-
-- **Registry JSON**: `/r/prompt-input.json`
-- **Import Path**: `@/components/ui/prompt-input`
-- **Exports**: `PromptInput`, `PromptInputAttachments`, `PromptInputAttachment`, `PromptInputTextarea`, `PromptInputToolbar`, `PromptInputTools`, `PromptInputAction`, `PromptInputSubmit`
-- **NPM Dependencies**: `@phosphor-icons/react`, `cn`
-- **Registry Dependencies**: `@glaze/motion`, `@glaze/style`, `@glaze/tokens`
-
-## API Reference
-
-### PromptInput
-
-Extends: `Omit<React.ComponentProps<'form'>, 'onSubmit'>`
-
-| Prop | Type | Default | Description |
-| --- | --- | --- | --- |
-| `onSubmit?` | `(event: React.FormEvent<HTMLFormElement>) => void` | — | 已阻止默认提交，不会刷新页面 |
-| `surface?` | `'white' \| 'soft'` | `'white'` | white 放在页面背景上，soft 放在白色卡片里 |
-
-### PromptInputAttachments
-
-Extends: `React.ComponentProps<'div'>`
-
-Inherits standard Base UI / HTML element props.
-
-### PromptInputAttachment
-
-Extends: `Omit<React.ComponentProps<'div'>, 'children'>`
-
-| Prop | Type | Default | Description |
-| --- | --- | --- | --- |
-| `name` | `string` | — | — |
-| `size?` | `string` | — | 文件大小文字，如 `14 KB` |
-| `kind?` | `PromptAttachmentItem['kind']` | `'file'` | — |
-| `hue?` | `Hue` | — | — |
-| `onRemove?` | `() => void` | — | 传了才显示移除按钮 |
-
-### PromptInputTextarea
-
-Extends: `React.ComponentProps<'textarea'>`
-
-| Prop | Type | Default | Description |
-| --- | --- | --- | --- |
-| `submitOnEnter?` | `boolean` | `true` | Enter 提交所在表单，Shift+Enter 换行 |
-| `maxRows?` | `number` | `6` | 自动增高的最大行数 |
-
-### PromptInputToolbar
-
-Extends: `React.ComponentProps<'div'>`
-
-Inherits standard Base UI / HTML element props.
-
-### PromptInputTools
-
-Extends: `React.ComponentProps<'div'>`
-
-Inherits standard Base UI / HTML element props.
-
-### PromptInputAction
-
-Extends: `React.ComponentProps<'button'>`
-
-| Prop | Type | Default | Description |
-| --- | --- | --- | --- |
-| `active?` | `boolean` | `false` | — |
-| `hue?` | `Hue` | `'periwinkle'` | — |
-| `icon?` | `React.ReactNode` | — | — |
-
-### PromptInputSubmit
-
-Extends: `React.ComponentProps<'button'>`
-
-| Prop | Type | Default | Description |
-| --- | --- | --- | --- |
-| `status?` | `PromptInputStatus` | `'ready'` | — |
-| `onStop?` | `() => void` | — | 生成中点击按钮时调用 |
-
-### Supporting Types
-
-#### `PromptAttachmentItem`
-
-| Property | Type | Required |
-| --- | --- | --- |
-| `id` | `string` | Yes |
-| `name` | `string` | Yes |
-| `size` | `string` | No |
-| `kind` | `'file' \| 'image' \| 'code'` | No |
-| `hue` | `Hue` | No |
-
-### Data Attributes (Base UI State)
-
-| Attribute | Description |
-| --- | --- |
-| `data-surface` | 输入框底色（white | soft） |
-| `data-active` | 工具栏能力开关处于激活态 |
-| `data-status` | 发送按钮状态（ready | submitted | streaming | error） |
-
-### CSS Variables
-
-- `--radius-tile`
-
-## Source Code
-
-```tsx
 import * as React from 'react'
 import {
   ArrowUp,
@@ -124,16 +12,16 @@ import { cn } from 'cn'
 import { HUE_PALETTES, type Hue } from '@/lib/tokens'
 import { PRESS_CLASS } from '@/lib/motion'
 
-export type PromptInputStatus = 'ready' | 'submitted' | 'streaming' | 'error'
+export type AiPromptInputStatus = 'ready' | 'submitted' | 'streaming' | 'error'
 
-export interface PromptInputProps extends Omit<React.ComponentProps<'form'>, 'onSubmit'> {
+export interface AiPromptInputProps extends Omit<React.ComponentProps<'form'>, 'onSubmit'> {
   /** 已阻止默认提交，不会刷新页面 */
   onSubmit?: (event: React.FormEvent<HTMLFormElement>) => void
   /** white 放在页面背景上，soft 放在白色卡片里 */
   surface?: 'white' | 'soft'
 }
 
-export interface PromptAttachmentItem {
+export interface AiPromptAttachmentItem {
   id: string
   name: string
   size?: string
@@ -165,10 +53,15 @@ const ATTACHMENT_HUE: Record<Hue, string> = {
   coral: 'bg-glaze-coral-50 text-glaze-coral-900',
 }
 
-export function PromptInput({ onSubmit, surface = 'white', className, ...props }: PromptInputProps) {
+export function AiPromptInput({
+  onSubmit,
+  surface = 'white',
+  className,
+  ...props
+}: AiPromptInputProps) {
   return (
     <form
-      data-slot="prompt-input"
+      data-slot="ai-prompt-input"
       data-surface={surface}
       onSubmit={(e) => {
         e.preventDefault()
@@ -184,27 +77,28 @@ export function PromptInput({ onSubmit, surface = 'white', className, ...props }
   )
 }
 
-export function PromptInputAttachments({ className, ...props }: React.ComponentProps<'div'>) {
+export function AiPromptInputAttachments({ className, ...props }: React.ComponentProps<'div'>) {
   return (
     <div
-      data-slot="prompt-input-attachments"
+      data-slot="ai-prompt-input-attachments"
       className={cn('flex flex-wrap items-center gap-1.5 px-1.5 pt-0.5 empty:hidden', className)}
       {...props}
     />
   )
 }
 
-export interface PromptInputAttachmentProps extends Omit<React.ComponentProps<'div'>, 'children'> {
+export interface AiPromptInputAttachmentProps
+  extends Omit<React.ComponentProps<'div'>, 'children'> {
   name: string
   /** 文件大小文字，如 `14 KB` */
   size?: string
-  kind?: PromptAttachmentItem['kind']
+  kind?: AiPromptAttachmentItem['kind']
   hue?: Hue
   /** 传了才显示移除按钮 */
   onRemove?: () => void
 }
 
-export function PromptInputAttachment({
+export function AiPromptInputAttachment({
   name,
   size,
   kind = 'file',
@@ -212,12 +106,12 @@ export function PromptInputAttachment({
   onRemove,
   className,
   ...props
-}: PromptInputAttachmentProps) {
+}: AiPromptInputAttachmentProps) {
   const resolvedHue = hue ?? (kind === 'image' ? 'lilac' : 'sky')
   const palette = HUE_PALETTES[resolvedHue]
   return (
     <div
-      data-slot="prompt-input-attachment"
+      data-slot="ai-prompt-input-attachment"
       data-kind={kind}
       className={cn(
         'inline-flex max-w-[220px] items-center gap-1.5 rounded-full py-1 pr-2 pl-2.5 text-[12px] font-semibold',
@@ -249,14 +143,14 @@ export function PromptInputAttachment({
   )
 }
 
-export interface PromptInputTextareaProps extends React.ComponentProps<'textarea'> {
+export interface AiPromptInputTextareaProps extends React.ComponentProps<'textarea'> {
   /** Enter 提交所在表单，Shift+Enter 换行 */
   submitOnEnter?: boolean
   /** 自动增高的最大行数 */
   maxRows?: number
 }
 
-export function PromptInputTextarea({
+export function AiPromptInputTextarea({
   ref,
   submitOnEnter = true,
   maxRows = 6,
@@ -267,7 +161,7 @@ export function PromptInputTextarea({
   value,
   placeholder = '输入消息…',
   ...props
-}: PromptInputTextareaProps) {
+}: AiPromptInputTextareaProps) {
   const innerRef = React.useRef<HTMLTextAreaElement | null>(null)
   const setRefs = React.useCallback(
     (node: HTMLTextAreaElement | null) => {
@@ -293,7 +187,7 @@ export function PromptInputTextarea({
 
   return (
     <textarea
-      data-slot="prompt-input-textarea"
+      data-slot="ai-prompt-input-textarea"
       ref={setRefs}
       rows={rows}
       value={value}
@@ -318,43 +212,43 @@ export function PromptInputTextarea({
   )
 }
 
-export function PromptInputToolbar({ className, ...props }: React.ComponentProps<'div'>) {
+export function AiPromptInputToolbar({ className, ...props }: React.ComponentProps<'div'>) {
   return (
     <div
-      data-slot="prompt-input-toolbar"
+      data-slot="ai-prompt-input-toolbar"
       className={cn('flex flex-wrap items-center justify-between gap-2 px-1', className)}
       {...props}
     />
   )
 }
 
-export function PromptInputTools({ className, ...props }: React.ComponentProps<'div'>) {
+export function AiPromptInputTools({ className, ...props }: React.ComponentProps<'div'>) {
   return (
     <div
-      data-slot="prompt-input-tools"
+      data-slot="ai-prompt-input-tools"
       className={cn('flex flex-wrap items-center gap-1.5', className)}
       {...props}
     />
   )
 }
 
-export interface PromptInputActionProps extends React.ComponentProps<'button'> {
+export interface AiPromptInputActionProps extends React.ComponentProps<'button'> {
   active?: boolean
   hue?: Hue
   icon?: React.ReactNode
 }
 
-export function PromptInputAction({
+export function AiPromptInputAction({
   active = false,
   hue = 'periwinkle',
   icon,
   className,
   children,
   ...props
-}: PromptInputActionProps) {
+}: AiPromptInputActionProps) {
   return (
     <button
-      data-slot="prompt-input-action"
+      data-slot="ai-prompt-input-action"
       type="button"
       data-active={active ? '' : undefined}
       className={cn(
@@ -373,13 +267,13 @@ export function PromptInputAction({
   )
 }
 
-export interface PromptInputSubmitProps extends React.ComponentProps<'button'> {
-  status?: PromptInputStatus
+export interface AiPromptInputSubmitProps extends React.ComponentProps<'button'> {
+  status?: AiPromptInputStatus
   /** 生成中点击按钮时调用 */
   onStop?: () => void
 }
 
-export function PromptInputSubmit({
+export function AiPromptInputSubmit({
   status = 'ready',
   onStop,
   disabled,
@@ -387,13 +281,13 @@ export function PromptInputSubmit({
   onClick,
   children,
   ...props
-}: PromptInputSubmitProps) {
+}: AiPromptInputSubmitProps) {
   const isRunning = status === 'streaming' || status === 'submitted'
   const isError = status === 'error'
 
   return (
     <button
-      data-slot="prompt-input-submit"
+      data-slot="ai-prompt-input-submit"
       data-status={status}
       type={isRunning ? 'button' : 'submit'}
       disabled={!isRunning && disabled}
@@ -411,7 +305,9 @@ export function PromptInputSubmit({
         PRESS_CLASS,
         isRunning && 'bg-glaze-sky-900 text-glaze-on-inverse hover:brightness-110',
         isError && 'bg-glaze-coral-100 text-glaze-coral-700 hover:bg-glaze-coral-300/70',
-        !isRunning && !isError && 'bg-glaze-inverse text-glaze-on-inverse hover:bg-glaze-inverse-hover',
+        !isRunning &&
+          !isError &&
+          'bg-glaze-inverse text-glaze-on-inverse hover:bg-glaze-inverse-hover',
         className,
       )}
       {...props}
@@ -427,4 +323,17 @@ export function PromptInputSubmit({
     </button>
   )
 }
-```
+
+/** 输入框底部轻量信息栏，适合放置已连接的工具/MCP 状态条。 */
+export function AiPromptInputFooter({ className, ...props }: React.ComponentProps<'div'>) {
+  return (
+    <div
+      data-slot="ai-prompt-input-footer"
+      className={cn(
+        'flex flex-wrap items-center justify-between gap-2 border-t border-glaze-n100 px-2 pt-2 text-[12px] text-glaze-n600',
+        className,
+      )}
+      {...props}
+    />
+  )
+}

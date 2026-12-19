@@ -30,6 +30,7 @@ import {
   ComboboxInput,
   ComboboxItem,
   ComboboxList,
+  ComboboxTagInput,
   ComboboxValue,
   useComboboxAnchor,
 } from '@/components/ui/combobox'
@@ -140,6 +141,23 @@ const CLI_COMMANDS = [
   'inspect --cluster=k3s-edge',
   'prune --images --force',
 ]
+
+function ComboboxTagInputDemo() {
+  const [emails, setEmails] = React.useState(['lin@acme.dev', 'ops@acme.dev'])
+  return (
+    <div className="flex w-full max-w-md flex-col gap-2">
+      <ComboboxTagInput
+        value={emails}
+        onValueChange={setEmails}
+        validate={(tag) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(tag)}
+        placeholder="输入邮箱回车，或粘贴逗号分隔列表…"
+      />
+      <p className="m-0 text-[12px] text-glaze-n600">
+        当前 {emails.length} 个收件人；空输入时连按两次 Backspace 可删掉最后一个。
+      </p>
+    </div>
+  )
+}
 
 function SelectHeroDemo() {
   const [val, setVal] = React.useState('cn-sh')
@@ -1091,6 +1109,27 @@ export function Example() {
         </ComboboxList>
       </ComboboxContent>
     </Combobox>
+  )
+}`,
+      },
+      {
+        id: 'tag-input',
+        title: '自由标签输入',
+        description: 'ComboboxTagInput 无需预设选项，回车或粘贴逗号自动拆成标签，可配 validate 校验。',
+        minHeight: 160,
+        render: () => <ComboboxTagInputDemo />,
+        code: `import * as React from 'react'
+import { ComboboxTagInput } from '@/components/ui/combobox'
+
+export function Example() {
+  const [emails, setEmails] = React.useState(['lin@acme.dev', 'ops@acme.dev'])
+  return (
+    <ComboboxTagInput
+      value={emails}
+      onValueChange={setEmails}
+      validate={(tag) => /^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test(tag)}
+      placeholder="输入邮箱回车，或粘贴逗号分隔列表…"
+    />
   )
 }`,
       },

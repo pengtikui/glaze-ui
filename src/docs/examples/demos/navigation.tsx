@@ -18,6 +18,12 @@ import {
   Tray,
 } from '@phosphor-icons/react'
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '@/components/ui/accordion'
+import {
+  ActionBar,
+  ActionBarActions,
+  ActionBarCount,
+  ActionBarDismiss,
+} from '@/components/ui/action-bar'
 import { Avatar, AvatarFallback } from '@/components/ui/avatar'
 import {
   Breadcrumb,
@@ -78,7 +84,33 @@ import {
 } from '@/components/ui/sidebar'
 import { Slider, SliderControl, SliderLabel, SliderValue } from '@/components/ui/slider'
 import { StatusPill } from '@/components/ui/status-pill'
+import {
+  Stepper,
+  StepperContent,
+  StepperDescription,
+  StepperIndicator,
+  StepperItem,
+  StepperSeparator,
+  StepperSummary,
+  StepperTitle,
+} from '@/components/ui/stepper'
 import { Switch } from '@/components/ui/switch'
+import {
+  Timeline,
+  TimelineConnector,
+  TimelineContent,
+  TimelineDescription,
+  TimelineDot,
+  TimelineItem,
+  TimelineTime,
+  TimelineTitle,
+} from '@/components/ui/timeline'
+import {
+  TreeView,
+  TreeViewItem,
+  TreeViewItemContent,
+  TreeViewItemTrigger,
+} from '@/components/ui/tree-view'
 import {
   createDataTableExpandColumn,
   createDataTableSelectColumn,
@@ -90,7 +122,6 @@ import {
   DataTablePagination,
   DataTableResetFilters,
   DataTableSearch,
-  DataTableSelectionBar,
   DataTableToolbar,
   useDataTable,
 } from '@/components/ui/data-table'
@@ -224,11 +255,15 @@ function DataTableShowcaseDemo() {
     columns: TABLE_DEMO_SHOWCASE_COLUMNS,
     getRowId: (r) => r.id,
     getRowCanExpand: () => true,
-    initialState: { pagination: { pageIndex: 0, pageSize: 4 } },
+    initialState: {
+      pagination: { pageIndex: 0, pageSize: 4 },
+      rowSelection: { s1: true, s2: true },
+    },
   })
+  const selectedCount = table.getFilteredSelectedRowModel().rows.length
 
   return (
-    <div className="flex w-full flex-col gap-4">
+    <div className="relative flex w-full flex-col gap-4">
       <DataTableToolbar>
         <DataTableSearch table={table} placeholder="搜索服务或区域…" />
         <DataTableFacetFilter
@@ -246,11 +281,6 @@ function DataTableShowcaseDemo() {
           <DataTableColumnToggle table={table} />
         </div>
       </DataTableToolbar>
-      <DataTableSelectionBar table={table}>
-        <Button size="sm" variant="primary" onClick={() => table.setRowSelection({})}>
-          巡检
-        </Button>
-      </DataTableSelectionBar>
       <DataTable
         table={table}
         density={density}
@@ -262,6 +292,15 @@ function DataTableShowcaseDemo() {
         )}
       />
       <DataTablePagination table={table} pageSizeOptions={[4, 6]} />
+      <ActionBar position="floating" scope="container" open={selectedCount > 0}>
+        <ActionBarCount count={selectedCount}>已选 {selectedCount} 条</ActionBarCount>
+        <ActionBarActions>
+          <Button size="sm" variant="dark-surface" onClick={() => table.setRowSelection({})}>
+            巡检
+          </Button>
+          <ActionBarDismiss onClick={() => table.setRowSelection({})}>取消选择</ActionBarDismiss>
+        </ActionBarActions>
+      </ActionBar>
     </div>
   )
 }
@@ -732,6 +771,49 @@ function PaginationInteractiveDemo() {
       <span className="text-[12px] text-glaze-n600 tabular-nums">
         第 {page} / {totalPages} 页
       </span>
+    </div>
+  )
+}
+
+function StepperInteractiveDemo() {
+  const [step, setStep] = React.useState(1)
+  return (
+    <div className="flex w-full max-w-md flex-col gap-4">
+      <Stepper activeStep={step} orientation="vertical">
+        <StepperItem step={0}>
+          <StepperSeparator />
+          <StepperIndicator />
+          <StepperContent>
+            <StepperTitle>选择区域</StepperTitle>
+            <StepperSummary>华东 · 上海（cn-shanghai）</StepperSummary>
+          </StepperContent>
+        </StepperItem>
+        <StepperItem step={1}>
+          <StepperSeparator />
+          <StepperIndicator />
+          <StepperContent>
+            <StepperTitle>配置规格</StepperTitle>
+            <StepperDescription>选择节点数量与内存配额</StepperDescription>
+            <StepperSummary>4 节点 · 16 GB</StepperSummary>
+          </StepperContent>
+        </StepperItem>
+        <StepperItem step={2}>
+          <StepperSeparator />
+          <StepperIndicator />
+          <StepperContent>
+            <StepperTitle>确认创建</StepperTitle>
+            <StepperDescription>核对费用并启动集群</StepperDescription>
+          </StepperContent>
+        </StepperItem>
+      </Stepper>
+      <div className="flex items-center gap-2">
+        <Button size="sm" variant="secondary" disabled={step <= 0} onClick={() => setStep((s) => s - 1)}>
+          上一步
+        </Button>
+        <Button size="sm" disabled={step >= 3} onClick={() => setStep((s) => s + 1)}>
+          {step >= 2 ? '完成' : '下一步'}
+        </Button>
+      </div>
     </div>
   )
 }
@@ -1781,6 +1863,12 @@ export function Example() {
       render: () => <DataTableShowcaseDemo />,
       code: `import * as React from 'react'
 import {
+  ActionBar,
+  ActionBarActions,
+  ActionBarCount,
+  ActionBarDismiss,
+} from '@/components/ui/action-bar'
+import {
   createDataTableExpandColumn,
   createDataTableSelectColumn,
   createGlazeColumnHelper,
@@ -1791,7 +1879,6 @@ import {
   DataTablePagination,
   DataTableResetFilters,
   DataTableSearch,
-  DataTableSelectionBar,
   DataTableToolbar,
   useDataTable,
 } from '@/components/ui/data-table'
@@ -1831,9 +1918,10 @@ export function Example() {
     getRowCanExpand: () => true,
     initialState: { pagination: { pageIndex: 0, pageSize: 4 } },
   })
+  const selectedCount = table.getFilteredSelectedRowModel().rows.length
 
   return (
-    <div className="flex flex-col gap-4">
+    <div className="relative flex flex-col gap-4">
       <DataTableToolbar>
         <DataTableSearch table={table} placeholder="搜索服务或区域…" />
         <DataTableFacetFilter
@@ -1850,15 +1938,21 @@ export function Example() {
           <DataTableColumnToggle table={table} />
         </div>
       </DataTableToolbar>
-      <DataTableSelectionBar table={table}>
-        <Button size="sm" variant="primary">巡检</Button>
-      </DataTableSelectionBar>
       <DataTable
         table={table}
         density={density}
         renderSubComponent={(row) => <div>{row.original.notes}</div>}
       />
       <DataTablePagination table={table} pageSizeOptions={[4, 6]} />
+      <ActionBar position="floating" scope="container" open={selectedCount > 0}>
+        <ActionBarCount count={selectedCount}>已选 {selectedCount} 条</ActionBarCount>
+        <ActionBarActions>
+          <Button size="sm" variant="dark-surface" onClick={() => table.setRowSelection({})}>
+            巡检
+          </Button>
+          <ActionBarDismiss onClick={() => table.setRowSelection({})}>取消选择</ActionBarDismiss>
+        </ActionBarActions>
+      </ActionBar>
     </div>
   )
 }`,
@@ -2144,5 +2238,158 @@ export function Example() {
 </Pagination>`,
       },
     ],
+  },
+
+  timeline: {
+    hero: {
+      render: () => (
+        <Timeline className="max-w-md">
+          <TimelineItem status="normal">
+            <TimelineConnector />
+            <TimelineDot />
+            <TimelineContent>
+              <TimelineTitle>生产环境发布完成</TimelineTitle>
+              <TimelineDescription>14 个边缘节点已切换至 v2.5.0</TimelineDescription>
+              <TimelineTime>10:24</TimelineTime>
+            </TimelineContent>
+          </TimelineItem>
+          <TimelineItem status="info">
+            <TimelineConnector />
+            <TimelineDot />
+            <TimelineContent>
+              <TimelineTitle>灰度验证通过</TimelineTitle>
+              <TimelineTime>10:12</TimelineTime>
+            </TimelineContent>
+          </TimelineItem>
+          <TimelineItem status="warning">
+            <TimelineConnector />
+            <TimelineDot />
+            <TimelineContent>
+              <TimelineTitle>触发自动扩容</TimelineTitle>
+              <TimelineTime>09:48</TimelineTime>
+            </TimelineContent>
+          </TimelineItem>
+        </Timeline>
+      ),
+      code: `import {
+  Timeline,
+  TimelineConnector,
+  TimelineContent,
+  TimelineDescription,
+  TimelineDot,
+  TimelineItem,
+  TimelineTime,
+  TimelineTitle,
+} from '@/components/ui/timeline'
+
+export function Example() {
+  return (
+    <Timeline>
+      <TimelineItem status="normal">
+        <TimelineConnector />
+        <TimelineDot />
+        <TimelineContent>
+          <TimelineTitle>生产环境发布完成</TimelineTitle>
+          <TimelineDescription>14 个边缘节点已切换至 v2.5.0</TimelineDescription>
+          <TimelineTime>10:24</TimelineTime>
+        </TimelineContent>
+      </TimelineItem>
+    </Timeline>
+  )
+}`,
+    },
+    examples: [],
+  },
+
+  stepper: {
+    hero: {
+      render: () => <StepperInteractiveDemo />,
+      code: `import {
+  Stepper,
+  StepperContent,
+  StepperIndicator,
+  StepperItem,
+  StepperSeparator,
+  StepperSummary,
+  StepperTitle,
+} from '@/components/ui/stepper'
+
+export function Example() {
+  return (
+    <Stepper activeStep={1} orientation="vertical">
+      <StepperItem step={0}>
+        <StepperSeparator />
+        <StepperIndicator />
+        <StepperContent>
+          <StepperTitle>选择区域</StepperTitle>
+          <StepperSummary>华东 · 上海</StepperSummary>
+        </StepperContent>
+      </StepperItem>
+      <StepperItem step={1}>
+        <StepperSeparator />
+        <StepperIndicator />
+        <StepperContent>
+          <StepperTitle>配置规格</StepperTitle>
+        </StepperContent>
+      </StepperItem>
+    </Stepper>
+  )
+}`,
+    },
+    examples: [],
+  },
+
+  'tree-view': {
+    hero: {
+      render: () => (
+        <TreeView
+          defaultSelectedId="src/button.tsx"
+          defaultExpandedIds={['src', 'src/ui']}
+          className="max-w-xs"
+        >
+          <TreeViewItem id="src" branch>
+            <TreeViewItemTrigger>src</TreeViewItemTrigger>
+            <TreeViewItemContent>
+              <TreeViewItem id="src/ui" branch>
+                <TreeViewItemTrigger>ui</TreeViewItemTrigger>
+                <TreeViewItemContent>
+                  <TreeViewItem id="src/button.tsx">
+                    <TreeViewItemTrigger>button.tsx</TreeViewItemTrigger>
+                  </TreeViewItem>
+                  <TreeViewItem id="src/tree-view.tsx">
+                    <TreeViewItemTrigger>tree-view.tsx</TreeViewItemTrigger>
+                  </TreeViewItem>
+                </TreeViewItemContent>
+              </TreeViewItem>
+              <TreeViewItem id="src/index.ts">
+                <TreeViewItemTrigger>index.ts</TreeViewItemTrigger>
+              </TreeViewItem>
+            </TreeViewItemContent>
+          </TreeViewItem>
+        </TreeView>
+      ),
+      code: `import {
+  TreeView,
+  TreeViewItem,
+  TreeViewItemContent,
+  TreeViewItemTrigger,
+} from '@/components/ui/tree-view'
+
+export function Example() {
+  return (
+    <TreeView defaultSelectedId="src/button.tsx" defaultExpandedIds={['src']}>
+      <TreeViewItem id="src" branch>
+        <TreeViewItemTrigger>src</TreeViewItemTrigger>
+        <TreeViewItemContent>
+          <TreeViewItem id="src/button.tsx">
+            <TreeViewItemTrigger>button.tsx</TreeViewItemTrigger>
+          </TreeViewItem>
+        </TreeViewItemContent>
+      </TreeViewItem>
+    </TreeView>
+  )
+}`,
+    },
+    examples: [],
   },
 }

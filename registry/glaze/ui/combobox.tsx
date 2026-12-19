@@ -318,6 +318,181 @@ export function ComboboxChipsInput({
   )
 }
 
+export interface ComboboxTagInputProps
+  extends Omit<React.ComponentProps<'div'>, 'defaultValue' | 'onChange'> {
+  /** 已输入的标签列表（受控） */
+  value?: string[]
+  /** 默认标签列表（非受控） */
+  defaultValue?: string[]
+  /** 标签变更回调 */
+  onValueChange?: (tags: string[]) => void
+  /** 底色：soft 放在白卡上，white 放在页面背景上 */
+  surface?: InputSurface
+  /** 输入占位提示 */
+  placeholder?: string
+  /** 分隔符，粘贴或键入时自动拆分；默认逗号、分号与换行 */
+  delimiters?: RegExp
+  /** 自定义校验函数，返回 false 时忽略该项 */
+  validate?: (tag: string) => boolean
+  /** 最大标签数量 */
+  maxTags?: number
+  /** 允许重复值 */
+  allowDuplicates?: boolean
+  disabled?: boolean
+}
+
+/** 自由标签/邮箱芯片输入，沿用 ComboboxChips 外观，支持回车创建、批量粘贴拆分与两次 Backspace 删除。 */
+export function ComboboxTagInput({
+  value: controlledValue,
+  defaultValue = [],
+  onValueChange,
+  surface = 'soft',
+  placeholder = '输入后按回车添加…',
+  delimiters = /[,，;\n]+/,
+  validate,
+  maxTags,
+  allowDuplicates = false,
+  disabled = false,
+  className,
+  ...props
+}: ComboboxTagInputProps) {
+  const [uncontrolled, setUncontrolled] = React.useState<string[]>(defaultValue)
+  const [draft, setDraft] = React.useState('')
+  const [pendingDelete, setPendingDelete] = React.useState(false)
+  const inputRef = React.useRef<HTMLInputElement>(null)
+
+  const tags = controlledValue ?? uncontrolled
+
+  const commitTags = React.useCallback(
+    (next: string[]) => {
+      if (controlledValue === undefined) setUncontrolled(next)
+      onValueChange?.(next)
+    },
+    [controlledValue, onValueChange],
+  )
+
+  const addRaw = React.useCallback(
+    (raw: string) => {
+      const parts = raw
+        .split(delimiters)
+        .map((s) => s.trim())
+        .filter(Boolean)
+      if (parts.length === 0) return
+
+      const next = [...tags]
+      for (const item of parts) {
+        if (maxTags !== undefined && next.length >= maxTags) break
+        if (!allowDuplicates && next.includes(item)) continue
+        if (validate && !validate(item)) continue
+        next.push(item)
+      }
+      if (next.length !== tags.length) {
+        commitTags(next)
+      }
+      setDraft('')
+      setPendingDelete(false)
+    },
+    [delimiters, tags, maxTags, allowDuplicates, validate, commitTags],
+  )
+
+  const removeAt = (index: number) => {
+    if (disabled) return
+    commitTags(tags.filter((_, i) => i !== index))
+    setPendingDelete(false)
+  }
+
+  return (
+    <div
+      data-slot="combobox-tag-input"
+      data-disabled={disabled ? '' : undefined}
+      onClick={() => inputRef.current?.focus()}
+      className={cn(
+        'flex min-h-11 w-full cursor-text flex-wrap items-center gap-1.5 rounded-[22px] border-0 px-3 py-1.5 outline-none transition-[background-color,box-shadow] duration-200 ease-[cubic-bezier(0.22,1,0.36,1)]',
+        surface === 'white' ? CONTROL_WHITE : CONTROL_SOFT,
+        disabled && 'pointer-events-none opacity-50',
+        className,
+      )}
+      {...props}
+    >
+      {tags.map((tag, index) => {
+        const isArmed = pendingDelete && index === tags.length - 1
+        return (
+          <span
+            key={`${tag}-${index}`}
+            data-slot="combobox-chip"
+            data-armed={isArmed ? '' : undefined}
+            className={cn(
+              'inline-flex items-center gap-1 rounded-full py-1 pr-1.5 pl-2.5 text-[12px] font-semibold transition-colors',
+              isArmed
+                ? 'bg-glaze-coral-100 text-glaze-coral-900'
+                : 'bg-glaze-periwinkle-100 text-glaze-periwinkle-900',
+            )}
+          >
+            <span>{tag}</span>
+            <button
+              type="button"
+              aria-label={`移除 ${tag}`}
+              disabled={disabled}
+              onClick={(e) => {
+                e.stopPropagation()
+                removeAt(index)
+              }}
+              className="inline-flex h-5 w-5 cursor-pointer items-center justify-center rounded-full hover:bg-glaze-n900/10"
+            >
+              <X size={13} weight="bold" />
+            </button>
+          </span>
+        )
+      })}
+      <input
+        ref={inputRef}
+        type="text"
+        value={draft}
+        disabled={disabled || (maxTags !== undefined && tags.length >= maxTags)}
+        placeholder={tags.length === 0 ? placeholder : undefined}
+        onChange={(e) => {
+          const val = e.target.value
+          setPendingDelete(false)
+          if (delimiters.test(val)) {
+            addRaw(val)
+          } else {
+            setDraft(val)
+          }
+        }}
+        onKeyDown={(e) => {
+          if (e.key === 'Enter' && !e.nativeEvent.isComposing) {
+            if (draft.trim()) {
+              e.preventDefault()
+              addRaw(draft)
+            }
+          } else if (e.key === 'Backspace' && draft === '' && tags.length > 0) {
+            e.preventDefault()
+            if (pendingDelete) {
+              removeAt(tags.length - 1)
+            } else {
+              setPendingDelete(true)
+            }
+          } else {
+            setPendingDelete(false)
+          }
+        }}
+        onPaste={(e) => {
+          const pasted = e.clipboardData.getData('text')
+          if (delimiters.test(pasted)) {
+            e.preventDefault()
+            addRaw(pasted)
+          }
+        }}
+        onBlur={() => {
+          setPendingDelete(false)
+          if (draft.trim()) addRaw(draft)
+        }}
+        className="min-w-20 flex-1 bg-transparent px-1 text-[14px] text-glaze-n900 outline-none placeholder:text-glaze-n500"
+      />
+    </div>
+  )
+}
+
 /** 多选标签外壳的 ref，传给 ComboboxChips 和 ComboboxContent 的 anchor。 */
 export function useComboboxAnchor() {
   return React.useRef<HTMLDivElement | null>(null)

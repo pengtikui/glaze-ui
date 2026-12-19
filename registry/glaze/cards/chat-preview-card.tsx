@@ -2,11 +2,11 @@ import * as React from 'react'
 import { PaperPlaneTilt } from '@phosphor-icons/react'
 import { Button } from '@/components/ui/button'
 import {
-  Conversation,
-  ConversationContent,
-  Message,
-  MessageContent,
-} from '@/components/ui/conversation'
+  AiConversation,
+  AiConversationContent,
+  AiMessage,
+  AiMessageContent,
+} from '@/components/ui/ai-conversation'
 import { Input } from '@/components/ui/input'
 import { StatusPill } from '@/components/ui/status-pill'
 import { Tile } from '@/components/ui/tile'
@@ -48,11 +48,11 @@ export function ChatPreviewCard({
         <StatusPill status="normal" size="sm">{onlineLabel}</StatusPill>
       </div>
 
-      <Conversation className="min-h-0 flex-1 rounded-inner bg-glaze-n25/75">
-        <ConversationContent className="gap-3 px-3.5 py-3">
+      <AiConversation className="min-h-0 flex-1 rounded-inner bg-glaze-n25/75">
+        <AiConversationContent className="gap-3 px-3.5 py-3">
           {list.slice(-6).map((m, i) => (
-            <Message key={i} from={m.mine ? 'user' : 'assistant'}>
-              <MessageContent
+            <AiMessage key={i} from={m.mine ? 'user' : 'assistant'}>
+              <AiMessageContent
                 className="px-3.5 py-2 text-[14px] leading-snug"
               >
                 <div>{m.text}</div>
@@ -65,11 +65,11 @@ export function ChatPreviewCard({
                 >
                   {m.sender} · {m.time}
                 </div>
-              </MessageContent>
-            </Message>
+              </AiMessageContent>
+            </AiMessage>
           ))}
-        </ConversationContent>
-      </Conversation>
+        </AiConversationContent>
+      </AiConversation>
 
       <div className="flex items-center gap-2">
         <Input
