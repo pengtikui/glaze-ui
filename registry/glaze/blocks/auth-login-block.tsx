@@ -273,7 +273,7 @@ export function AuthLoginBlock({
           </div>
 
           <div className="flex flex-col gap-2.5 pt-2 sm:flex-row">
-            <FormSubmit variant="primary" className="flex-1">
+            <FormSubmit variant="primary" className="sm:flex-1">
               <ShieldCheck size={16} weight="bold" />
               <span>登录</span>
             </FormSubmit>

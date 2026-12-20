@@ -435,7 +435,7 @@ export function AiKnowledgeRagBlock({
           }}
           className="flex flex-col gap-2.5 sm:flex-row sm:items-center"
         >
-          <InputGroup surface="white" className="flex-1">
+          <InputGroup surface="white" className="sm:flex-1">
             <InputGroupAddon>
               <MagnifyingGlass size={16} />
             </InputGroupAddon>
