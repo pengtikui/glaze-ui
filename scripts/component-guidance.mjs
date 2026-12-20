@@ -1296,6 +1296,7 @@ export const COMPONENT_GUIDANCE = {
  */
 export const SELECTION_GROUPS = [
   {
+    id: 'selection-menus',
     title: '选择与菜单',
     enTitle: 'Selection & Menus',
     items: [
@@ -1310,6 +1311,7 @@ export const SELECTION_GROUPS = [
     ],
   },
   {
+    id: 'overlays-popups',
     title: '浮层与遮罩',
     enTitle: 'Overlays & Popups',
     items: [
@@ -1322,6 +1324,7 @@ export const SELECTION_GROUPS = [
     ],
   },
   {
+    id: 'feedback-status',
     title: '提示、状态与批量反馈',
     enTitle: 'Feedback, Status & Bulk Actions',
     items: [
@@ -1337,6 +1340,7 @@ export const SELECTION_GROUPS = [
     ],
   },
   {
+    id: 'buttons-pickers',
     title: '按钮、开关与选项切换',
     enTitle: 'Buttons, Booleans & Pickers',
     items: [
@@ -1351,6 +1355,7 @@ export const SELECTION_GROUPS = [
     ],
   },
   {
+    id: 'inputs-forms',
     title: '输入与表单控件',
     enTitle: 'Inputs & Form Controls',
     items: [
@@ -1366,6 +1371,7 @@ export const SELECTION_GROUPS = [
     ],
   },
   {
+    id: 'navigation-data',
     title: '导航、层级与结构化数据',
     enTitle: 'Navigation, Flows & Structured Data',
     items: [
@@ -1382,6 +1388,7 @@ export const SELECTION_GROUPS = [
     ],
   },
   {
+    id: 'charts-dataviz',
     title: '图表选型',
     enTitle: 'Charts & DataViz',
     items: [
@@ -1403,6 +1410,7 @@ export const SELECTION_GROUPS = [
     ],
   },
   {
+    id: 'ai-conversation',
     title: 'AI 对话、推理与可观测性',
     enTitle: 'AI Conversation, Reasoning & Observability',
     items: [
@@ -1420,6 +1428,7 @@ export const SELECTION_GROUPS = [
     ],
   },
   {
+    id: 'ai-approval-artifacts',
     title: 'AI 审批、产物与安全护栏',
     enTitle: 'AI Approval, Artifacts & Guardrails',
     items: [
@@ -1430,5 +1439,57 @@ export const SELECTION_GROUPS = [
       { slug: 'ai-code-block', bestFor: '代码片段与命令行终端输出块', avoidWhen: '需要折叠检索的 JSON 载荷（用 JsonViewer）' },
       { slug: 'ai-guardrail', bestFor: '内容安全、PII 脱敏、越权拦截与合规审查标记', avoidWhen: '普通系统通知横幅（用 Alert）' },
     ],
+  },
+]
+
+/**
+ * Runtime accessibility & reduced-motion contracts shared between
+ * /docs/selection-guide and public/llms/selection-guide.md.
+ */
+export const RUNTIME_CONTRACTS = [
+  {
+    id: 'base-ui-overlays',
+    surface: 'Base UI 浮层与选择控件',
+    enSurface: 'Base UI Overlays (`Dialog`, `AlertDialog`, `Drawer`, `Popover`, `Menu`, `Select`, `Combobox`)',
+    components: ['dialog', 'alert-dialog', 'drawer', 'popover', 'menu', 'select', 'combobox'],
+    keys: ['Tab', '↑ / ↓', 'Enter', 'Esc'],
+    keyboard: '焦点闭环、方向键导航、Esc 关闭并归还焦点至触发器',
+    enKeyboard: 'Focus trap, arrow navigation, `Esc` dismiss & focus restore',
+    reducedMotion: 'prefers-reduced-motion: reduce 时自动关闭过渡动画',
+    enReducedMotion: 'CSS transitions disabled under `prefers-reduced-motion: reduce`',
+  },
+  {
+    id: 'recharts-charts',
+    surface: 'Recharts 图表',
+    enSurface: 'Recharts Charts (`LineChart`, `AreaChart`, `BarChart`, `PieChart`, `RadarChart`, `ComposedChart`, `WaterfallChart`)',
+    components: ['line-chart', 'area-chart', 'bar-chart', 'pie-chart', 'radar-chart', 'composed-chart', 'waterfall-chart'],
+    keys: ['← / →', 'Home / End', 'Esc'],
+    keyboard: '聚焦图表后按数据点逐步读取并跳至首尾，Esc 清除读取焦点',
+    enKeyboard: 'Focus chart → `←` / `→` step points, `Home` / `End` jump, `Esc` clear',
+    reducedMotion: 'useChartAnimate 自动关闭 Recharts 动画；aria-live="polite" 播报当前数据点',
+    enReducedMotion: '`useChartAnimate` turns off Recharts animation; `aria-live="polite"` narrates focused point',
+  },
+  {
+    id: 'dnd-blocks',
+    surface: '拖拽排序与看板区块',
+    enSurface: 'Drag & Drop Blocks (`SortableListBlock`, `KanbanBoardBlock`)',
+    components: [],
+    blockSlugs: ['sortable-list-block', 'kanban-board-block'],
+    keys: ['Space', '↑ / ↓', '← / →', 'Esc'],
+    keyboard: 'Space 抓起与确认、上下键排序、左右键跨列移动（看板）、Esc 取消复原',
+    enKeyboard: '`Space` pick up / drop, `↑` / `↓` reorder, `←` / `→` cross-column (Kanban), `Esc` cancel',
+    reducedMotion: 'aria-live="polite" 实时播报抓起、移动、放下与取消状态',
+    enReducedMotion: '`aria-live="polite"` announces pick-up, move, drop, and cancel',
+  },
+  {
+    id: 'motion-components',
+    surface: 'Motion 动效组件',
+    enSurface: 'Motion Components (`ActionBar`, `RollingNumber`, `AiTraceWaterfall`, `AiVoice`, `PowerFlowCard`)',
+    components: ['action-bar', 'rolling-number', 'ai-trace-waterfall', 'ai-voice'],
+    keys: ['Tab', 'Enter / Space'],
+    keyboard: '遵循标准焦点与按键触发，不依赖悬停才能访问核心操作',
+    enKeyboard: 'Standard focus & button/key activation',
+    reducedMotion: 'useReducedMotion() 自动切为瞬时显隐或静态帧',
+    enReducedMotion: '`useReducedMotion()` switches to instant transitions or static frames',
   },
 ]

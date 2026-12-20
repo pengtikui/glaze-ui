@@ -1,0 +1,774 @@
+{
+  "groups": [
+    {
+      "id": "selection-menus",
+      "title": "选择与菜单",
+      "enTitle": "Selection & Menus",
+      "items": [
+        {
+          "slug": "select",
+          "title": "Select",
+          "cnTitle": "下拉选择",
+          "bestFor": "5–15 个固定表单单选项，无需搜索",
+          "avoidWhen": "选项超 15 个需要过滤，或需要多选标签（用 Combobox）"
+        },
+        {
+          "slug": "combobox",
+          "title": "Combobox",
+          "cnTitle": "可搜索下拉",
+          "bestFor": "大列表搜索单选，或芯片多选标签（ComboboxTagInput）",
+          "avoidWhen": "允许用户输入列表外的任意自由文本（用 Autocomplete）"
+        },
+        {
+          "slug": "autocomplete",
+          "title": "Autocomplete",
+          "cnTitle": "自动补全",
+          "bestFor": "自由文本输入 + 联想建议",
+          "avoidWhen": "必须限定在固定候选项内（用 Combobox / Select）"
+        },
+        {
+          "slug": "menu",
+          "title": "Menu",
+          "cnTitle": "下拉菜单",
+          "bestFor": "点击按钮展开操作命令与子菜单",
+          "avoidWhen": "作为表单取值字段回显当前选中值（用 Select）"
+        },
+        {
+          "slug": "context-menu",
+          "title": "ContextMenu",
+          "cnTitle": "右键菜单",
+          "bestFor": "表格行、节点、画布的右键操作",
+          "avoidWhen": "需要页面可见按钮方便触屏点击（用 Menu）"
+        },
+        {
+          "slug": "command",
+          "title": "Command",
+          "cnTitle": "命令面板",
+          "bestFor": "⌘K 全局搜索、跳转与命令执行面板",
+          "avoidWhen": "表单里单个字段的下拉筛选（用 Combobox）"
+        },
+        {
+          "slug": "menubar",
+          "title": "Menubar",
+          "cnTitle": "菜单栏",
+          "bestFor": "桌面工作台顶部的多组水平命令菜单栏",
+          "avoidWhen": "营销/文档站的多列站点导航（用 NavigationMenu）"
+        },
+        {
+          "slug": "navigation-menu",
+          "title": "NavigationMenu",
+          "cnTitle": "导航菜单",
+          "bestFor": "站点顶部横向导航与多列下拉面板",
+          "avoidWhen": "应用左侧持久展开目录（用 Sidebar）"
+        }
+      ]
+    },
+    {
+      "id": "overlays-popups",
+      "title": "浮层与遮罩",
+      "enTitle": "Overlays & Popups",
+      "items": [
+        {
+          "slug": "dialog",
+          "title": "Dialog",
+          "cnTitle": "对话框",
+          "bestFor": "居中专注表单或短任务，允许点遮罩/Esc 取消",
+          "avoidWhen": "高风险不可逆删除确认（用 AlertDialog）"
+        },
+        {
+          "slug": "alert-dialog",
+          "title": "AlertDialog",
+          "cnTitle": "确认对话框",
+          "bestFor": "破坏性确认，禁止点遮罩关闭",
+          "avoidWhen": "普通可取消表单弹窗（用 Dialog）"
+        },
+        {
+          "slug": "drawer",
+          "title": "Drawer",
+          "cnTitle": "抽屉",
+          "bestFor": "详情侧栏、长筛选器或移动端底部面板",
+          "avoidWhen": "常驻左侧不遮挡主画布的导航（用 Sidebar）"
+        },
+        {
+          "slug": "popover",
+          "title": "Popover",
+          "cnTitle": "气泡卡片",
+          "bestFor": "就近弹出含表单、滑块或按钮的交互卡片",
+          "avoidWhen": "只有一行只读文字说明（用 Tooltip）"
+        },
+        {
+          "slug": "preview-card",
+          "title": "PreviewCard",
+          "cnTitle": "悬停预览",
+          "bestFor": "悬停链接/用户名预览只读摘要卡片",
+          "avoidWhen": "弹层内有按钮或输入框（用 Popover）"
+        },
+        {
+          "slug": "tooltip",
+          "title": "Tooltip",
+          "cnTitle": "文字提示",
+          "bestFor": "图标按钮或截断文本的一行纯文字解释",
+          "avoidWhen": "包含链接、按钮或多段内容（用 Popover / PreviewCard）"
+        }
+      ]
+    },
+    {
+      "id": "feedback-status",
+      "title": "提示、状态与批量反馈",
+      "enTitle": "Feedback, Status & Bulk Actions",
+      "items": [
+        {
+          "slug": "alert",
+          "title": "Alert",
+          "cnTitle": "提示横幅",
+          "bestFor": "页面或区块内持久展示的系统通知、告警与校验摘要",
+          "avoidWhen": "几秒自动消失的操作成功反馈（用 Toast）"
+        },
+        {
+          "slug": "toast",
+          "title": "Toast",
+          "cnTitle": "通知",
+          "bestFor": "操作完成后的轻量浮层通知与撤回动作",
+          "avoidWhen": "必须停留在页面里持续提醒（用 Alert）"
+        },
+        {
+          "slug": "action-bar",
+          "title": "ActionBar",
+          "cnTitle": "批量操作栏",
+          "bestFor": "多选表格/列表后的底部悬浮批量操作条（支持页面/容器级）",
+          "avoidWhen": "顶部常驻工具栏（用 Toolbar）"
+        },
+        {
+          "slug": "empty-state",
+          "title": "EmptyState",
+          "cnTitle": "空状态",
+          "bestFor": "列表、搜索、对话无数据时的统一占位与引导动作",
+          "avoidWhen": "数据尚未加载完成（用 Skeleton）"
+        },
+        {
+          "slug": "skeleton",
+          "title": "Skeleton",
+          "cnTitle": "骨架屏",
+          "bestFor": "异步加载期间按真实布局占位",
+          "avoidWhen": "可显示具体百分比的任务进度（用 Progress）"
+        },
+        {
+          "slug": "progress",
+          "title": "Progress",
+          "cnTitle": "进度条",
+          "bestFor": "有起止点的进行中任务进度（上传、构建、同步）",
+          "avoidWhen": "静态配额、容量占用或评分（用 Meter）"
+        },
+        {
+          "slug": "meter",
+          "title": "Meter",
+          "cnTitle": "计量条",
+          "bestFor": "静态区间占用比例与水位（磁盘、配额、CPU）",
+          "avoidWhen": "动态推进直到 100% 的任务（用 Progress）"
+        },
+        {
+          "slug": "status-pill",
+          "title": "StatusPill",
+          "cnTitle": "状态标签",
+          "bestFor": "5 种语义状态胶囊（正常/注意/异常/信息/停用）",
+          "avoidWhen": "无状态语义的分类标签（用 HueTag）"
+        },
+        {
+          "slug": "hue-tag",
+          "title": "HueTag",
+          "cnTitle": "彩色标签",
+          "bestFor": "9 色系分类、部门或内容标签",
+          "avoidWhen": "表达告警/成功/失败状态（用 StatusPill）"
+        }
+      ]
+    },
+    {
+      "id": "buttons-pickers",
+      "title": "按钮、开关与选项切换",
+      "enTitle": "Buttons, Booleans & Pickers",
+      "items": [
+        {
+          "slug": "button",
+          "title": "Button",
+          "cnTitle": "按钮",
+          "bestFor": "常规触发动作与 ButtonGroup 拼接组",
+          "avoidWhen": "高风险防误触操作（用 HoldButton）或纯复制（用 CopyButton）"
+        },
+        {
+          "slug": "hold-button",
+          "title": "HoldButton",
+          "cnTitle": "长按确认按钮",
+          "bestFor": "高危不可逆操作的原地长按确认",
+          "avoidWhen": "需要展示详细风险说明或输入确认词（用 AlertDialog）"
+        },
+        {
+          "slug": "copy-button",
+          "title": "CopyButton",
+          "cnTitle": "复制按钮",
+          "bestFor": "一键复制文本并带已复制状态反馈",
+          "avoidWhen": "普通提交或跳转操作（用 Button）"
+        },
+        {
+          "slug": "switch",
+          "title": "Switch",
+          "cnTitle": "开关",
+          "bestFor": "拨动即生效的二态设置项",
+          "avoidWhen": "需提交表单生效或列表多选（用 Checkbox）"
+        },
+        {
+          "slug": "checkbox",
+          "title": "Checkbox",
+          "cnTitle": "复选框",
+          "bestFor": "表单单项勾选、表格多选行与父子半选态",
+          "avoidWhen": "即时生效的系统设置开关（用 Switch）"
+        },
+        {
+          "slug": "radio-group",
+          "title": "RadioGroup",
+          "cnTitle": "单选框组",
+          "bestFor": "2–6 个平铺可见的表单互斥单选项",
+          "avoidWhen": "卡片头部紧凑切换（用 SegmentedControl）或选项过多（用 Select）"
+        },
+        {
+          "slug": "segmented-control",
+          "title": "SegmentedControl",
+          "cnTitle": "分段选择",
+          "bestFor": "2–5 个短标签的胶囊式即时视图/周期切换",
+          "avoidWhen": "每个选项对应独立内容面板（用 Tabs）"
+        },
+        {
+          "slug": "toggle-group",
+          "title": "ToggleGroup",
+          "cnTitle": "切换按钮组",
+          "bestFor": "工具栏内一组紧凑图标/文字状态切换",
+          "avoidWhen": "表单文字多选列表（用 CheckboxGroup）"
+        }
+      ]
+    },
+    {
+      "id": "inputs-forms",
+      "title": "输入与表单控件",
+      "enTitle": "Inputs & Form Controls",
+      "items": [
+        {
+          "slug": "input",
+          "title": "Input",
+          "cnTitle": "输入框",
+          "bestFor": "单行文本、搜索框与前后缀组合（InputGroup）",
+          "avoidWhen": "多行文本（用 Textarea）或有步长边界的数值（用 NumberField）"
+        },
+        {
+          "slug": "textarea",
+          "title": "Textarea",
+          "cnTitle": "多行输入框",
+          "bestFor": "多行备注与长文本表单字段",
+          "avoidWhen": "AI 聊天底部复合输入区（用 AiPromptInput）"
+        },
+        {
+          "slug": "number-field",
+          "title": "NumberField",
+          "cnTitle": "数字输入框",
+          "bestFor": "带步长、范围限制和微调按钮的精确数值",
+          "avoidWhen": "区间直觉拖动（用 Slider）或纯数字字符串如手机号（用 Input）"
+        },
+        {
+          "slug": "otp-field",
+          "title": "OTPField",
+          "cnTitle": "验证码输入框",
+          "bestFor": "固定位数的验证码 / 动态口令分格输入",
+          "avoidWhen": "非定长文本或密码（用 Input）"
+        },
+        {
+          "slug": "inline-edit",
+          "title": "InlineEdit",
+          "cnTitle": "行内编辑",
+          "bestFor": "阅读为主、点击原地修改的标题或备注",
+          "avoidWhen": "常规始终可编辑的表单页（用 Input）"
+        },
+        {
+          "slug": "slider",
+          "title": "Slider",
+          "cnTitle": "滑块",
+          "bestFor": "连续范围或刻度（SliderMarks）的单点/区间拖动",
+          "avoidWhen": "需精确逐位输入大跨度数字（用 NumberField）"
+        },
+        {
+          "slug": "date-picker",
+          "title": "DatePicker",
+          "cnTitle": "日期选择",
+          "bestFor": "表单里点击弹出的单日或日期区间选择",
+          "avoidWhen": "日历需常驻平铺在页面内（用 Calendar）"
+        },
+        {
+          "slug": "calendar",
+          "title": "Calendar",
+          "cnTitle": "日历",
+          "bestFor": "预约页或日程侧栏直接展示月历网格",
+          "avoidWhen": "普通表单字段输入日期（用 DatePicker）"
+        },
+        {
+          "slug": "file-upload",
+          "title": "FileUpload",
+          "cnTitle": "文件上传",
+          "bestFor": "拖拽上传、类型大小校验与文件队列管理",
+          "avoidWhen": "AI 聊天框内随消息附加文件（用 AiPromptInput）"
+        }
+      ]
+    },
+    {
+      "id": "navigation-data",
+      "title": "导航、层级与结构化数据",
+      "enTitle": "Navigation, Flows & Structured Data",
+      "items": [
+        {
+          "slug": "tabs",
+          "title": "Tabs",
+          "cnTitle": "标签页",
+          "bestFor": "同页面内切换互斥的独立内容面板",
+          "avoidWhen": "父子路径导航（用 Breadcrumb）或可同时展开多项（用 Accordion）"
+        },
+        {
+          "slug": "accordion",
+          "title": "Accordion",
+          "cnTitle": "折叠面板",
+          "bestFor": "多组平级可展开/收起的分段内容",
+          "avoidWhen": "单个独立折叠区（用 Collapsible）"
+        },
+        {
+          "slug": "collapsible",
+          "title": "Collapsible",
+          "cnTitle": "折叠区",
+          "bestFor": "单个「高级选项 / 展开更多」控制",
+          "avoidWhen": "多组手风琴联动（用 Accordion）"
+        },
+        {
+          "slug": "stepper",
+          "title": "Stepper",
+          "cnTitle": "步骤条",
+          "bestFor": "有先后顺序的向导、导入或审批进度步骤",
+          "avoidWhen": "记录已发生的动态日志（用 Timeline）"
+        },
+        {
+          "slug": "timeline",
+          "title": "Timeline",
+          "cnTitle": "时间轴",
+          "bestFor": "按时间排列的发布记录、物流轨迹或审计流",
+          "avoidWhen": "引导用户逐步完成的线性流程（用 Stepper）"
+        },
+        {
+          "slug": "table",
+          "title": "Table",
+          "cnTitle": "表格",
+          "bestFor": "轻量静态二维表格展示",
+          "avoidWhen": "需排序、筛选、分页与多选批量操作（用 DataTable）"
+        },
+        {
+          "slug": "data-table",
+          "title": "DataTable",
+          "cnTitle": "数据表格",
+          "bestFor": "中后台完整列表（排序/过滤/分页/列开关/ActionBar）",
+          "avoidWhen": "简单无交互展示表（用 Table）"
+        },
+        {
+          "slug": "key-value-list",
+          "title": "KeyValueList",
+          "cnTitle": "属性列表",
+          "bestFor": "单对象属性列表，内置复制与脱敏密钥显隐",
+          "avoidWhen": "嵌套未知结构的原始 JSON 调试（用 JsonViewer）"
+        },
+        {
+          "slug": "json-viewer",
+          "title": "JsonViewer",
+          "cnTitle": "JSON 查看器",
+          "bestFor": "带类型着色、折叠计数与 JSONPath 复制的载荷调试",
+          "avoidWhen": "面向业务用户的扁平属性展示（用 KeyValueList）"
+        },
+        {
+          "slug": "tree-view",
+          "title": "TreeView",
+          "cnTitle": "树形视图",
+          "bestFor": "文件树、组织树等多级不规则层级浏览",
+          "avoidWhen": "固定一两级应用导航（用 Sidebar）"
+        }
+      ]
+    },
+    {
+      "id": "charts-dataviz",
+      "title": "图表选型",
+      "enTitle": "Charts & DataViz",
+      "items": [
+        {
+          "slug": "line-chart",
+          "title": "LineChart",
+          "cnTitle": "折线图",
+          "bestFor": "连续时间趋势、多线对比与事件标注（annotations）",
+          "avoidWhen": "离散分类对比（用 BarChart）或极简卡片缩略线（用 SparkChart）"
+        },
+        {
+          "slug": "area-chart",
+          "title": "AreaChart",
+          "cnTitle": "面积图",
+          "bestFor": "累计规模、流量体量或堆叠面积趋势",
+          "avoidWhen": "多条线频繁交叉导致视觉遮挡（用 LineChart）"
+        },
+        {
+          "slug": "bar-chart",
+          "title": "BarChart",
+          "cnTitle": "柱状图",
+          "bestFor": "离散分类、分组/堆叠与横向排行榜",
+          "avoidWhen": "展示期初到期末的正负增减桥（用 WaterfallChart）"
+        },
+        {
+          "slug": "composed-chart",
+          "title": "ComposedChart",
+          "cnTitle": "组合图",
+          "bestFor": "柱状 + 折线等混合类型或双轴指标同图对比",
+          "avoidWhen": "所有指标同类型同量纲（用 BarChart / LineChart）"
+        },
+        {
+          "slug": "pie-chart",
+          "title": "PieChart",
+          "cnTitle": "饼图",
+          "bestFor": "2–6 个分类占整体的比例构成（推荐 Donut）",
+          "avoidWhen": "分类超 6 个（用 BarChart / TreemapChart）"
+        },
+        {
+          "slug": "radial-chart",
+          "title": "RadialChart",
+          "cnTitle": "环形进度与仪表盘",
+          "bestFor": "单/多目标完成百分比环形进度或半圆仪表盘",
+          "avoidWhen": "紧凑一行对比目标线与多段区间（用 BulletChart）"
+        },
+        {
+          "slug": "bullet-chart",
+          "title": "BulletChart",
+          "cnTitle": "子弹图",
+          "bestFor": "紧凑一行内同时对比实际值、目标线与优/良/差阈值",
+          "avoidWhen": "无目标线的简单进度（用 Meter / Progress）"
+        },
+        {
+          "slug": "waterfall-chart",
+          "title": "WaterfallChart",
+          "cnTitle": "瀑布图",
+          "bestFor": "利润桥、ARR 变动或预算正负增减拆解",
+          "avoidWhen": "无累计关系的普通并列分类（用 BarChart）"
+        },
+        {
+          "slug": "funnel-chart",
+          "title": "FunnelChart",
+          "cnTitle": "漏斗图",
+          "bestFor": "单链条严格递减的阶段转化与步进转化率",
+          "avoidWhen": "多来源汇聚与多分支分流（用 SankeyChart）"
+        },
+        {
+          "slug": "sankey-chart",
+          "title": "SankeyChart",
+          "cnTitle": "桑基图",
+          "bestFor": "多阶段多分支的流量、资金或能耗流向占比",
+          "avoidWhen": "交互式系统架构节点拓扑（用 TopologyCanvas）"
+        },
+        {
+          "slug": "treemap-chart",
+          "title": "TreemapChart",
+          "cnTitle": "矩形树图",
+          "bestFor": "在矩形内展示大量分类或层级占比体量",
+          "avoidWhen": "分类很少（用 PieChart）或强调精确排名（用 BarChart）"
+        },
+        {
+          "slug": "heatmap-chart",
+          "title": "HeatmapChart",
+          "cnTitle": "热力图",
+          "bestFor": "日历活跃度、星期×时段负载或相关性矩阵",
+          "avoidWhen": "横纵轴为连续实数散点（用 ScatterChart）"
+        },
+        {
+          "slug": "scatter-chart",
+          "title": "ScatterChart",
+          "cnTitle": "散点图",
+          "bestFor": "双连续变量相关性、聚类与三维气泡大小",
+          "avoidWhen": "离散网格密度热点（用 HeatmapChart）"
+        },
+        {
+          "slug": "radar-chart",
+          "title": "RadarChart",
+          "cnTitle": "雷达图",
+          "bestFor": "3–8 维综合能力画像与多对象对比",
+          "avoidWhen": "维度超过 8 个（用 BarChart）"
+        },
+        {
+          "slug": "spark-chart",
+          "title": "SparkChart",
+          "cnTitle": "迷你图",
+          "bestFor": "KPI 卡片或表格行内的极简无轴趋势线",
+          "avoidWhen": "需要坐标轴与交互 Tooltip（用 LineChart / AreaChart）"
+        }
+      ]
+    },
+    {
+      "id": "ai-conversation",
+      "title": "AI 对话、推理与可观测性",
+      "enTitle": "AI Conversation, Reasoning & Observability",
+      "items": [
+        {
+          "slug": "ai-conversation",
+          "title": "AiConversation",
+          "cnTitle": "AI 对话",
+          "bestFor": "AI 对话消息流、自动贴底滚动与多分支切换",
+          "avoidWhen": "工程视角的嵌套调用耗时分析（用 AiTraceWaterfall）"
+        },
+        {
+          "slug": "ai-prompt-input",
+          "title": "AiPromptInput",
+          "cnTitle": "AI 输入框",
+          "bestFor": "对话底部复合输入（多行/附件/模式/发送停止）",
+          "avoidWhen": "普通表单多行文本（用 Textarea）"
+        },
+        {
+          "slug": "ai-reasoning",
+          "title": "AiReasoning",
+          "cnTitle": "AI 推理过程",
+          "bestFor": "单段流式思考文本，结束后自动折叠",
+          "avoidWhen": "结构化多阶段步骤（用 AiChainOfThought）"
+        },
+        {
+          "slug": "ai-chain-of-thought",
+          "title": "AiChainOfThought",
+          "cnTitle": "AI 思考步骤",
+          "bestFor": "面向用户的有序思考与检索步骤清单",
+          "avoidWhen": "精确到毫秒的父子 Span 耗时瀑布流（用 AiTraceWaterfall）"
+        },
+        {
+          "slug": "ai-trace-waterfall",
+          "title": "AiTraceWaterfall",
+          "cnTitle": "AI 执行瀑布流",
+          "bestFor": "Agent 调试瀑布流：嵌套层级、偏移耗时条与状态",
+          "avoidWhen": "对话里单次工具入参/出参展示（用 AiToolCall）"
+        },
+        {
+          "slug": "ai-tool-call",
+          "title": "AiToolCall",
+          "cnTitle": "AI 工具调用",
+          "bestFor": "对话流中单次工具调用的状态、入参与返回结果",
+          "avoidWhen": "执行前需等待人类审批（用 AiConfirmation）"
+        },
+        {
+          "slug": "ai-plan",
+          "title": "AiPlan",
+          "cnTitle": "执行计划",
+          "bestFor": "Agent 执行前给出可勾选进度的分步计划",
+          "avoidWhen": "事后回放思考轨迹（用 AiChainOfThought）"
+        },
+        {
+          "slug": "ai-sources",
+          "title": "AiSources",
+          "cnTitle": "引用来源",
+          "bestFor": "RAG 与搜索回答的行内角标与来源引用列表",
+          "avoidWhen": "普通外链悬停卡片（用 PreviewCard）"
+        },
+        {
+          "slug": "ai-suggestions",
+          "title": "AiSuggestions",
+          "cnTitle": "建议与任务队列",
+          "bestFor": "开场引导词、快捷追问与任务队列条",
+          "avoidWhen": "阻塞式多选需求澄清（用 AiClarifyingQuestion）"
+        },
+        {
+          "slug": "ai-context-meter",
+          "title": "AiContextMeter",
+          "cnTitle": "上下文用量与模型选择",
+          "bestFor": "上下文 Token 占用明细与模型选择器",
+          "avoidWhen": "普通数值占比条（用 Meter）"
+        },
+        {
+          "slug": "ai-voice",
+          "title": "AiVoice",
+          "cnTitle": "AI 语音交互",
+          "bestFor": "实时语音录音波形、状态与麦克风控制",
+          "avoidWhen": "纯文本对话输入（用 AiPromptInput）"
+        }
+      ]
+    },
+    {
+      "id": "ai-approval-artifacts",
+      "title": "AI 审批、产物与安全护栏",
+      "enTitle": "AI Approval, Artifacts & Guardrails",
+      "items": [
+        {
+          "slug": "ai-confirmation",
+          "title": "AiConfirmation",
+          "cnTitle": "操作确认",
+          "bestFor": "对话内高风险命令或外发操作的批准/拒绝审批",
+          "avoidWhen": "多文件代码补丁逐行审查（用 AiDiffReview）"
+        },
+        {
+          "slug": "ai-clarifying-question",
+          "title": "AiClarifyingQuestion",
+          "cnTitle": "AI 澄清提问",
+          "bestFor": "信息不足时结构化追问用户单选/多选/补充偏好",
+          "avoidWhen": "方案已定只需批准或拒绝（用 AiConfirmation）"
+        },
+        {
+          "slug": "ai-diff-review",
+          "title": "AiDiffReview",
+          "cnTitle": "AI 补丁审查",
+          "bestFor": "AI 编程补丁的逐行增删 diff 与按文件接受/拒绝",
+          "avoidWhen": "展示单段只读代码或终端输出（用 AiCodeBlock）"
+        },
+        {
+          "slug": "ai-artifact",
+          "title": "AiArtifact",
+          "cnTitle": "产物预览",
+          "bestFor": "带独立头部、预览/源码切换与复制的生成产物面板",
+          "avoidWhen": "消息内嵌的一小段代码（用 AiCodeBlock）"
+        },
+        {
+          "slug": "ai-code-block",
+          "title": "AiCodeBlock",
+          "cnTitle": "代码块与终端",
+          "bestFor": "代码片段与命令行终端输出块",
+          "avoidWhen": "需要折叠检索的 JSON 载荷（用 JsonViewer）"
+        },
+        {
+          "slug": "ai-guardrail",
+          "title": "AiGuardrail",
+          "cnTitle": "AI 安全护栏",
+          "bestFor": "内容安全、PII 脱敏、越权拦截与合规审查标记",
+          "avoidWhen": "普通系统通知横幅（用 Alert）"
+        }
+      ]
+    }
+  ],
+  "contracts": [
+    {
+      "id": "base-ui-overlays",
+      "surface": "Base UI 浮层与选择控件",
+      "components": [
+        {
+          "slug": "dialog",
+          "title": "Dialog"
+        },
+        {
+          "slug": "alert-dialog",
+          "title": "AlertDialog"
+        },
+        {
+          "slug": "drawer",
+          "title": "Drawer"
+        },
+        {
+          "slug": "popover",
+          "title": "Popover"
+        },
+        {
+          "slug": "menu",
+          "title": "Menu"
+        },
+        {
+          "slug": "select",
+          "title": "Select"
+        },
+        {
+          "slug": "combobox",
+          "title": "Combobox"
+        }
+      ],
+      "blockSlugs": [],
+      "keys": [
+        "Tab",
+        "↑ / ↓",
+        "Enter",
+        "Esc"
+      ],
+      "keyboard": "焦点闭环、方向键导航、Esc 关闭并归还焦点至触发器",
+      "reducedMotion": "prefers-reduced-motion: reduce 时自动关闭过渡动画"
+    },
+    {
+      "id": "recharts-charts",
+      "surface": "Recharts 图表",
+      "components": [
+        {
+          "slug": "line-chart",
+          "title": "LineChart"
+        },
+        {
+          "slug": "area-chart",
+          "title": "AreaChart"
+        },
+        {
+          "slug": "bar-chart",
+          "title": "BarChart"
+        },
+        {
+          "slug": "pie-chart",
+          "title": "PieChart"
+        },
+        {
+          "slug": "radar-chart",
+          "title": "RadarChart"
+        },
+        {
+          "slug": "composed-chart",
+          "title": "ComposedChart"
+        },
+        {
+          "slug": "waterfall-chart",
+          "title": "WaterfallChart"
+        }
+      ],
+      "blockSlugs": [],
+      "keys": [
+        "← / →",
+        "Home / End",
+        "Esc"
+      ],
+      "keyboard": "聚焦图表后按数据点逐步读取并跳至首尾，Esc 清除读取焦点",
+      "reducedMotion": "useChartAnimate 自动关闭 Recharts 动画；aria-live=\"polite\" 播报当前数据点"
+    },
+    {
+      "id": "dnd-blocks",
+      "surface": "拖拽排序与看板区块",
+      "components": [],
+      "blockSlugs": [
+        "sortable-list-block",
+        "kanban-board-block"
+      ],
+      "keys": [
+        "Space",
+        "↑ / ↓",
+        "← / →",
+        "Esc"
+      ],
+      "keyboard": "Space 抓起与确认、上下键排序、左右键跨列移动（看板）、Esc 取消复原",
+      "reducedMotion": "aria-live=\"polite\" 实时播报抓起、移动、放下与取消状态"
+    },
+    {
+      "id": "motion-components",
+      "surface": "Motion 动效组件",
+      "components": [
+        {
+          "slug": "action-bar",
+          "title": "ActionBar"
+        },
+        {
+          "slug": "rolling-number",
+          "title": "RollingNumber"
+        },
+        {
+          "slug": "ai-trace-waterfall",
+          "title": "AiTraceWaterfall"
+        },
+        {
+          "slug": "ai-voice",
+          "title": "AiVoice"
+        }
+      ],
+      "blockSlugs": [],
+      "keys": [
+        "Tab",
+        "Enter / Space"
+      ],
+      "keyboard": "遵循标准焦点与按键触发，不依赖悬停才能访问核心操作",
+      "reducedMotion": "useReducedMotion() 自动切为瞬时显隐或静态帧"
+    }
+  ]
+}

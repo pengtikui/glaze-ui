@@ -63,6 +63,14 @@ const DOC_ITEMS: SearchIndexItem[] = [
     keywords: ['icons', 'glaze-icons', 'gallery', 'svg', '图标库', '釉面'],
   },
   {
+    id: 'doc-selection-guide',
+    group: '文档',
+    title: '选型对照',
+    subtitle: '相近组件选型、键盘操作与减动效约定',
+    to: '/docs/selection-guide',
+    keywords: ['selection', 'guide', 'compare', 'a11y', 'keyboard', '选型', '对照', '区别', '对比', '何时选用', '键盘', '减动效'],
+  },
+  {
     id: 'doc-ai',
     group: '文档',
     title: 'AI Agent',

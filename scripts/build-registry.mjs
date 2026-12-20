@@ -12,7 +12,7 @@ import {
   PAGE_CATEGORIES,
   PAGES_CATALOG,
 } from './catalog-meta.mjs'
-import { COMPONENT_GUIDANCE, SELECTION_GROUPS } from './component-guidance.mjs'
+import { COMPONENT_GUIDANCE, SELECTION_GROUPS, RUNTIME_CONTRACTS } from './component-guidance.mjs'
 
 const require = createRequire(import.meta.url)
 const ts = require('../node_modules/typescript')
@@ -1191,6 +1191,43 @@ const foundationsMd = `# Glaze Design Foundations & Strict Rules for AI Agents
 `
 fs.writeFileSync(path.join(PUBLIC_LLMS_DIR, 'foundations.md'), foundationsMd, 'utf8')
 
+// Write selection-guide.json for human docs (/docs/selection-guide)
+const selectionGuideData = {
+  groups: SELECTION_GROUPS.map((group) => ({
+    id: group.id,
+    title: group.title,
+    enTitle: group.enTitle,
+    items: group.items.map((item) => {
+      const meta = componentCatalogBySlug.get(item.slug)
+      return {
+        slug: item.slug,
+        title: meta.title,
+        cnTitle: meta.cnTitle,
+        bestFor: item.bestFor,
+        avoidWhen: item.avoidWhen,
+      }
+    }),
+  })),
+  contracts: RUNTIME_CONTRACTS.map((c) => ({
+    id: c.id,
+    surface: c.surface,
+    components: (c.components ?? []).map((slug) => {
+      const meta = componentCatalogBySlug.get(slug)
+      if (!meta) throw new Error(`Unknown component slug "${slug}" in RUNTIME_CONTRACTS`)
+      return { slug, title: meta.title }
+    }),
+    blockSlugs: c.blockSlugs ?? [],
+    keys: c.keys,
+    keyboard: c.keyboard,
+    reducedMotion: c.reducedMotion,
+  })),
+}
+fs.writeFileSync(
+  path.join(GENERATED_DIR, 'selection-guide.json'),
+  JSON.stringify(selectionGuideData, null, 2) + '\n',
+  'utf8',
+)
+
 // Write selection-guide.md (Decision matrices + accessibility runtime contract)
 const selectionGuideLines = [
   '# Glaze Component Selection Guide & Keyboard Contract',
@@ -1216,10 +1253,9 @@ selectionGuideLines.push(
   '',
   '| Surface | Keyboard Interaction | Reduced Motion & Live Region |',
   '| --- | --- | --- |',
-  '| Base UI Overlays (`Dialog`, `AlertDialog`, `Drawer`, `Popover`, `Menu`, `Select`, `Combobox`) | Focus trap, arrow navigation, `Esc` dismiss & focus restore | CSS transitions disabled under `prefers-reduced-motion: reduce` |',
-  '| Recharts Charts (`LineChart`, `AreaChart`, `BarChart`, `PieChart`, `RadarChart`, `ComposedChart`, `WaterfallChart`) | Focus chart → `←` / `→` step points, `Home` / `End` jump, `Esc` clear | `useChartAnimate` turns off Recharts animation; `aria-live="polite"` narrates focused point |',
-  '| Drag & Drop Blocks (`SortableListBlock`, `KanbanBoardBlock`) | `Space` pick up / drop, `↑` / `↓` reorder, `←` / `→` cross-column (Kanban), `Esc` cancel | `aria-live="polite"` announces pick-up, move, drop, and cancel |',
-  '| Motion Components (`ActionBar`, `RollingNumber`, `AiTraceWaterfall`, `AiVoice`, `PowerFlowCard`) | Standard focus & button/key activation | `useReducedMotion()` switches to instant transitions or static frames |',
+  ...RUNTIME_CONTRACTS.map(
+    (c) => `| ${c.enSurface} | ${c.enKeyboard} | ${c.enReducedMotion} |`,
+  ),
   '',
 )
 const selectionGuideMd = selectionGuideLines.join('\n')

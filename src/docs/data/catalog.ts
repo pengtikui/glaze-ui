@@ -9,6 +9,7 @@ import blocksApiRaw from '@/docs/generated/blocks-api.json'
 import cardsApiRaw from '@/docs/generated/cards-api.json'
 import componentsApiRaw from '@/docs/generated/components-api.json'
 import pagesApiRaw from '@/docs/generated/pages-api.json'
+import selectionGuideRaw from '@/docs/generated/selection-guide.json'
 
 import {
   COMPONENT_CATEGORIES,
@@ -20,6 +21,7 @@ import {
   type ComponentDocMeta,
   type ComponentSummary,
   type PageDocMeta,
+  type SelectionGuideDoc,
 } from './site'
 
 export * from './site'
@@ -72,3 +74,5 @@ export const CARD_SUMMARIES: CardSummary[] = CARDS_LIST.map(
 export const BLOCK_SUMMARIES: BlockSummary[] = BLOCKS_LIST.map(
   ({ sourceCode: _source, props: _props, ...summary }) => summary,
 )
+
+export const SELECTION_GUIDE = selectionGuideRaw as unknown as SelectionGuideDoc

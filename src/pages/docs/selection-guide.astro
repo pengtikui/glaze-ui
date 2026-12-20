@@ -1,0 +1,44 @@
+---
+import DocsLayout, { type TocItem } from '@/layouts/DocsLayout.astro'
+import { COMPONENTS_LIST, SELECTION_GUIDE } from '@/docs/data/catalog'
+import { SelectionGuideIsland } from '@/docs/islands/SelectionGuideIsland'
+
+const titleToSlug: Record<string, string> = Object.fromEntries(
+  COMPONENTS_LIST.map((c) => [c.title, c.slug]),
+)
+
+const toc: TocItem[] = [
+  ...SELECTION_GUIDE.groups.map((g) => ({
+    id: g.id,
+    label: g.title,
+  })),
+  { id: 'runtime-contracts', label: '键盘与减动效约定' },
+]
+
+const totalItems = SELECTION_GUIDE.groups.reduce((sum, g) => sum + g.items.length, 0)
+---
+
+<DocsLayout
+  title="选型对照 · Glaze UI"
+  description={`${SELECTION_GUIDE.groups.length} 组、${totalItems} 个相近组件的选型对照，以及键盘与减动效运行时约定`}
+  toc={toc}
+>
+  <SelectionGuideIsland guide={SELECTION_GUIDE} titleToSlug={titleToSlug} client:load />
+
+  <div slot="toc-footer" class="flex flex-col gap-1 border-t border-glaze-n100 pt-3">
+    <a
+      href="/llms/selection-guide.md"
+      target="_blank"
+      rel="noopener noreferrer"
+      class="flex items-center gap-1.5 py-1 text-[12px] font-medium text-glaze-n700 no-underline hover:text-glaze-sky-900"
+    >
+      <span>打开 .md ↗</span>
+    </a>
+    <a
+      href="/docs/components"
+      class="flex items-center gap-1.5 py-1 text-[12px] font-medium text-glaze-n700 no-underline hover:text-glaze-sky-900"
+    >
+      <span>全部组件 →</span>
+    </a>
+  </div>
+</DocsLayout>

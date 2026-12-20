@@ -52,6 +52,36 @@ export interface ComponentGuidanceDoc {
   }
 }
 
+export interface SelectionGuideItemDoc {
+  slug: string
+  title: string
+  cnTitle: string
+  bestFor: string
+  avoidWhen: string
+}
+
+export interface SelectionGuideGroupDoc {
+  id: string
+  title: string
+  enTitle: string
+  items: SelectionGuideItemDoc[]
+}
+
+export interface RuntimeContractDoc {
+  id: string
+  surface: string
+  components: { slug: string; title: string }[]
+  blockSlugs: string[]
+  keys: string[]
+  keyboard: string
+  reducedMotion: string
+}
+
+export interface SelectionGuideDoc {
+  groups: SelectionGuideGroupDoc[]
+  contracts: RuntimeContractDoc[]
+}
+
 export interface ComponentDocMeta {
   slug: string
   title: string
