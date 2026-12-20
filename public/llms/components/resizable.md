@@ -14,6 +14,21 @@ npx shadcn@latest add @glaze/resizable
 - **NPM Dependencies**: `@phosphor-icons/react`, `cn`, `react-resizable-panels`
 - **Registry Dependencies**: `@glaze/style`, `@glaze/tokens`
 
+## When to Use & Alternatives
+
+- 工作台、IDE、邮件双栏或日志查看器，需要用户拖动分隔手柄调节面板比例
+
+| Alternative | When to Choose It Instead |
+| --- | --- |
+| [Grid (栅格)](/llms/components/grid.md) | 响应式 Bento 卡片网格，无需手动拖拽改宽 |
+
+## Keyboard & Reduced Motion
+
+| Key | Action |
+| --- | --- |
+| `← / → / ↑ / ↓` | 键盘微调分隔手柄位置 |
+| `Home / End` | 折叠或展开至边界尺寸 |
+
 ## API Reference
 
 ### ResizablePanelGroup

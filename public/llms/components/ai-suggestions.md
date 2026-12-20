@@ -14,6 +14,14 @@ npx shadcn@latest add @glaze/ai-suggestions
 - **NPM Dependencies**: `@phosphor-icons/react`, `cn`
 - **Registry Dependencies**: `@glaze/motion`, `@glaze/style`, `@glaze/tokens`
 
+## When to Use & Alternatives
+
+- 空对话开场引导、回答后的下一步快捷追问，或排队中的待执行任务条
+
+| Alternative | When to Choose It Instead |
+| --- | --- |
+| [AiClarifyingQuestion (AI 澄清提问)](/llms/components/ai-clarifying-question.md) | 需要用户在多个明确约束项里做出选择后才能继续 |
+
 ## API Reference
 
 ### AiSuggestions

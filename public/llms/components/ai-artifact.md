@@ -14,6 +14,14 @@ npx shadcn@latest add @glaze/ai-artifact
 - **NPM Dependencies**: `@phosphor-icons/react`, `cn`
 - **Registry Dependencies**: `@glaze/motion`, `@glaze/segmented-control`, `@glaze/style`, `@glaze/tokens`
 
+## When to Use & Alternatives
+
+- 在对话旁或卡片内承载可独立预览、复制与切换源码/渲染态的生成产物（文档、组件、HTML）
+
+| Alternative | When to Choose It Instead |
+| --- | --- |
+| [AiCodeBlock (代码块与终端)](/llms/components/ai-code-block.md) | 对话流里内联展示单段代码，无需独立产物头部和预览切换 |
+
 ## API Reference
 
 ### AiArtifact

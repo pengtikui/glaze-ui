@@ -15,6 +15,22 @@ npx shadcn@latest add @glaze/otp-field
 - **NPM Dependencies**: `@base-ui/react`, `cn`
 - **Registry Dependencies**: `@glaze/style`
 
+## When to Use & Alternatives
+
+- 短信验证码、TOTP 动态口令、邀请码等固定位数的分格输入
+
+| Alternative | When to Choose It Instead |
+| --- | --- |
+| [Input (输入框)](/llms/components/input.md) | 长度不固定或普通密码输入 |
+
+## Keyboard & Reduced Motion
+
+| Key | Action |
+| --- | --- |
+| `← / →` | 在输入格间移动光标 |
+| `Backspace` | 清空当前格并回退上一格 |
+| `⌘V / Ctrl+V` | 整段粘贴自动分发到各格 |
+
 ## API Reference
 
 ### OTPField

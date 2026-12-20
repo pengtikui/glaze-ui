@@ -14,6 +14,18 @@ npx shadcn@latest add @glaze/ai-voice
 - **NPM Dependencies**: `@phosphor-icons/react`, `cn`, `motion`
 - **Registry Dependencies**: `@glaze/motion`, `@glaze/style`, `@glaze/tokens`
 
+## When to Use & Alternatives
+
+- 语音输入/实时语音对话的录音波形条、状态徽章与麦克风控制
+
+| Alternative | When to Choose It Instead |
+| --- | --- |
+| [AiPromptInput (AI 输入框)](/llms/components/ai-prompt-input.md) | 以键盘文字与附件输入为主的对话框 |
+
+## Keyboard & Reduced Motion
+
+- **Reduced Motion**: useReducedMotion 开启时停止波形跳动与脉冲环，保持静态电平条
+
 ## API Reference
 
 ### AiVoiceOrb

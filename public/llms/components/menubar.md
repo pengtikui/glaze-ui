@@ -15,6 +15,23 @@ npx shadcn@latest add @glaze/menubar
 - **NPM Dependencies**: `@base-ui/react`, `cn`
 - **Registry Dependencies**: `@glaze/menu`, `@glaze/style`
 
+## When to Use & Alternatives
+
+- 桌面端编辑器、IDE 或工作台顶部的多组水平菜单栏（文件 / 编辑 / 视图）
+
+| Alternative | When to Choose It Instead |
+| --- | --- |
+| [NavigationMenu (导航菜单)](/llms/components/navigation-menu.md) | 营销站或文档站顶部带富内容下拉的站点导航 |
+| [Toolbar (工具栏)](/llms/components/toolbar.md) | 以单点图标按钮、切换键为主的操作工具条 |
+
+## Keyboard & Reduced Motion
+
+| Key | Action |
+| --- | --- |
+| `← / →` | 在顶层菜单组间切换 |
+| `↑ / ↓` | 在展开菜单项间移动 |
+| `Esc` | 关闭当前菜单 |
+
 ## API Reference
 
 ### Menubar

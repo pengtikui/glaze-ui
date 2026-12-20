@@ -14,6 +14,16 @@ npx shadcn@latest add @glaze/ai-confirmation
 - **NPM Dependencies**: `@phosphor-icons/react`, `cn`
 - **Registry Dependencies**: `@glaze/button`, `@glaze/status-pill`, `@glaze/style`, `@glaze/tokens`
 
+## When to Use & Alternatives
+
+- Human-in-the-loop 审批卡：Agent 执行写操作、命令或外发前在对话流内请求批准或拒绝
+
+| Alternative | When to Choose It Instead |
+| --- | --- |
+| [AiDiffReview (AI 补丁审查)](/llms/components/ai-diff-review.md) | 审批对象是代码/文件补丁，需要逐行 diff 与按文件接受/拒绝 |
+| [AiClarifyingQuestion (AI 澄清提问)](/llms/components/ai-clarifying-question.md) | 信息不足需要向用户收集选项或补充说明，而非批不批准 |
+| [AlertDialog (确认对话框)](/llms/components/alert-dialog.md) | 非对话流里的常规页面删除确认弹窗 |
+
 ## API Reference
 
 ### AiConfirmation

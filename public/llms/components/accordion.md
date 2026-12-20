@@ -15,6 +15,24 @@ npx shadcn@latest add @glaze/accordion
 - **NPM Dependencies**: `@base-ui/react`, `@phosphor-icons/react`, `cn`
 - **Registry Dependencies**: `@glaze/style`
 
+## When to Use & Alternatives
+
+- 一组结构相同的 FAQ、配置分类或详情分段，支持单项或多项同时展开
+
+| Alternative | When to Choose It Instead |
+| --- | --- |
+| [Collapsible (折叠区)](/llms/components/collapsible.md) | 只有一个独立的展开/收起区域 |
+| [Tabs (标签页)](/llms/components/tabs.md) | 各区块地位平等且每次只看其中一个 |
+
+## Keyboard & Reduced Motion
+
+| Key | Action |
+| --- | --- |
+| `Enter / Space` | 展开或收起当前面板 |
+| `↑ / ↓` | 在折叠标题间移动焦点 |
+
+- **Reduced Motion**: 系统开启减动效时自动取消过渡与脉冲动画
+
 ## API Reference
 
 ### Accordion

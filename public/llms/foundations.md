@@ -75,3 +75,8 @@
 - NEVER use `backdrop-blur` on modal/drawer backdrops.
 - `PRESS_SCALE` (`0.97`) is ONLY for standalone compact actions (`Button`, `Toggle`, `Checkbox`, `Radio`, `ToolbarButton`). NEVER scale popup triggers, `Select`, `Tabs`, `Switch`, or `Tile`.
 - Duration tiers: Fast `150ms/120ms` (popups & press), Base `200ms/150ms` (tabs, switch, dialog, accordion), Emphasized `300ms/220ms` (drawer) & `360ms` (3D stacked toast).
+
+## Accessibility & Reduced Motion Contract
+- **Reduced Motion**: CSS transitions/keyframes disable under `@media (prefers-reduced-motion: reduce)`; `motion/react` components check `useReducedMotion()`; Recharts charts check `useChartAnimate(animate)` from `@/components/ui/chart` so SVG animations turn off automatically.
+- **Chart Keyboard Reading**: `ChartContainer` accepts `a11ySummary` (wired into `LineChart`, `AreaChart`, `BarChart`, `PieChart`, `RadarChart`, `ComposedChart`, `WaterfallChart`) so keyboard users can focus a chart and step through data points with `←` / `→` / `Home` / `End` / `Esc`, announced via `aria-live="polite"`.
+- **Drag-and-Drop Keyboard Reordering**: `SortableListBlock` and `KanbanBoardBlock` support `Space` to pick up / confirm, `↑` / `↓` to reorder, `←` / `→` to move across columns (Kanban), and `Esc` to cancel, with `aria-live="polite"` status announcements.

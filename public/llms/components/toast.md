@@ -15,6 +15,23 @@ npx shadcn@latest add @glaze/toast
 - **NPM Dependencies**: `@base-ui/react`, `@phosphor-icons/react`, `cn`
 - **Registry Dependencies**: `@glaze/motion`, `@glaze/style`, `@glaze/tokens`
 
+## When to Use & Alternatives
+
+- 操作完成后的轻量异步反馈（已保存、已发送、已复制、撤回动作），几秒后自动消失
+
+| Alternative | When to Choose It Instead |
+| --- | --- |
+| [Alert (提示横幅)](/llms/components/alert.md) | 需要持续停留在页面内容中让用户阅读或处理 |
+| [AlertDialog (确认对话框)](/llms/components/alert-dialog.md) | 必须阻断流程并等待用户确认 |
+
+## Keyboard & Reduced Motion
+
+| Key | Action |
+| --- | --- |
+| `Esc` | 关闭当前聚焦的通知 |
+
+- **Reduced Motion**: 系统开启减动效时自动取消过渡与脉冲动画
+
 ## API Reference
 
 ### TOAST_POSITIONS

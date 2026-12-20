@@ -15,6 +15,23 @@ npx shadcn@latest add @glaze/switch
 - **NPM Dependencies**: `@base-ui/react`, `cn`
 - **Registry Dependencies**: `@glaze/style`, `@glaze/tokens`
 
+## When to Use & Alternatives
+
+- 即时生效的二态设置（通知开关、暗色模式、功能启用）
+
+| Alternative | When to Choose It Instead |
+| --- | --- |
+| [Checkbox (复选框)](/llms/components/checkbox.md) | 需点击「保存/提交」才生效，或用于列表多选 |
+| [Toggle (切换按钮)](/llms/components/toggle.md) | 工具栏里的图标/文字状态按钮（加粗、置顶） |
+
+## Keyboard & Reduced Motion
+
+| Key | Action |
+| --- | --- |
+| `Space / Enter` | 切换开关状态 |
+
+- **Reduced Motion**: 系统开启减动效时自动取消过渡与脉冲动画
+
 ## API Reference
 
 ### Switch

@@ -14,6 +14,25 @@ npx shadcn@latest add @glaze/composed-chart
 - **NPM Dependencies**: `cn`, `recharts`
 - **Registry Dependencies**: `@glaze/chart`, `@glaze/tokens`
 
+## When to Use & Alternatives
+
+- 同图展示量级或类型不同的混合指标（如柱状营收 + 折线毛利率双轴）
+
+| Alternative | When to Choose It Instead |
+| --- | --- |
+| [BarChart (柱状图)](/llms/components/bar-chart.md) | 所有系列量纲一致，纯柱状更清晰 |
+| [LineChart (折线图)](/llms/components/line-chart.md) | 所有系列均为同量纲趋势线 |
+
+## Keyboard & Reduced Motion
+
+| Key | Action |
+| --- | --- |
+| `← / →` | 按数据点依次读取并播报 |
+| `Home / End` | 跳到首尾数据点 |
+| `Esc` | 清除当前读取焦点 |
+
+- **Reduced Motion**: useChartAnimate 在系统减动效时关闭 Recharts 过渡动画
+
 ## API Reference
 
 ### ComposedChart
@@ -87,6 +106,7 @@ import {
   ChartTooltipContent,
   chartLegendOrder,
   resolveSeriesColor,
+  useChartAnimate,
   useChartHiddenKeys,
   useChartTheme,
   type ChartConfig,
@@ -158,6 +178,7 @@ export function ComposedChart({
 }: ComposedChartProps) {
   const uid = React.useId().replace(/:/g, '')
   const theme = useChartTheme(tone)
+  const shouldAnimate = useChartAnimate(animate)
   const [hiddenKeys, toggleKey] = useChartHiddenKeys()
 
   const hasRightAxis = series.some((s) => s.yAxisId === 'right')
@@ -185,10 +206,24 @@ export function ComposedChart({
     return out
   }, [config, resolvedSeries])
 
+  const a11ySummary = React.useMemo(
+    () =>
+      data.map((row) => {
+        const record = row as Record<string, unknown>
+        const label = String(record[xKey] ?? '')
+        const parts = resolvedSeries
+          .filter((s) => !hiddenKeys.has(s.dataKey) && record[s.dataKey] !== undefined)
+          .map((s) => `${s.resolvedLabel} ${String(record[s.dataKey])}${s.unit ? ` ${s.unit}` : ''}`)
+        return `${label}：${parts.join('，')}`
+      }),
+    [data, xKey, resolvedSeries, hiddenKeys],
+  )
+
   return (
     <ChartContainer
       config={mergedConfig}
       tone={tone}
+      a11ySummary={a11ySummary}
       className={cn('aspect-auto', showLegend ? 'h-68' : 'h-60', className)}
       {...props}
     >
@@ -290,7 +325,7 @@ export function ComposedChart({
                 fill={s.resolvedColor}
                 barSize={s.barSize ?? 20}
                 radius={[7, 7, 3, 3]}
-                isAnimationActive={animate}
+                isAnimationActive={shouldAnimate}
                 animationDuration={CHART_ANIMATION_DURATION}
                 animationEasing={CHART_ANIMATION_EASING}
               />
@@ -312,7 +347,7 @@ export function ComposedChart({
                 fill={`url(#glaze-composed-${uid}-${s.dataKey})`}
                 dot={false}
                 activeDot={{ r: 4, fill: s.resolvedColor, stroke: theme.tile.bg, strokeWidth: 2 }}
-                isAnimationActive={animate}
+                isAnimationActive={shouldAnimate}
                 animationDuration={CHART_ANIMATION_DURATION}
                 animationEasing={CHART_ANIMATION_EASING}
               />
@@ -332,7 +367,7 @@ export function ComposedChart({
               strokeLinecap="round"
               dot={{ r: 3.5, fill: theme.tile.bg, stroke: s.resolvedColor, strokeWidth: 2 }}
               activeDot={{ r: 4.5, fill: s.resolvedColor, stroke: theme.tile.bg, strokeWidth: 2 }}
-              isAnimationActive={animate}
+              isAnimationActive={shouldAnimate}
               animationDuration={CHART_ANIMATION_DURATION}
               animationEasing={CHART_ANIMATION_EASING}
             />

@@ -14,6 +14,23 @@ npx shadcn@latest add @glaze/date-picker
 - **NPM Dependencies**: `@phosphor-icons/react`, `cn`, `date-fns`
 - **Registry Dependencies**: `@glaze/calendar`, `@glaze/motion`, `@glaze/popover`, `@glaze/style`
 
+## When to Use & Alternatives
+
+- 表单内需要弹出日历选择单个日期或日期区间（range）
+
+| Alternative | When to Choose It Instead |
+| --- | --- |
+| [Calendar (日历)](/llms/components/calendar.md) | 日历需要直接平铺在页面或卡片内常驻显示 |
+| [Select (下拉选择)](/llms/components/select.md) | 只需在固定预设区间里挑（近 7 天 / 近 30 天） |
+
+## Keyboard & Reduced Motion
+
+| Key | Action |
+| --- | --- |
+| `↑ / ↓ / ← / →` | 在日期格间移动焦点 |
+| `Enter / Space` | 选中日期 |
+| `Esc` | 关闭日期弹层 |
+
 ## API Reference
 
 ### DatePicker

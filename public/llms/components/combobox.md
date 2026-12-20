@@ -15,6 +15,28 @@ npx shadcn@latest add @glaze/combobox
 - **NPM Dependencies**: `@base-ui/react`, `@phosphor-icons/react`, `cn`
 - **Registry Dependencies**: `@glaze/input`, `@glaze/motion`, `@glaze/style`
 
+## When to Use & Alternatives
+
+- 选项数量多（> 15）需要边输入边筛选，但结果仍受限于候选项
+- 需要芯片式多选标签输入（ComboboxTagInput）
+
+| Alternative | When to Choose It Instead |
+| --- | --- |
+| [Select (下拉选择)](/llms/components/select.md) | 选项很少（≤ 10）且无需搜索过滤 |
+| [Autocomplete (自动补全)](/llms/components/autocomplete.md) | 允许自由文本输入，候选仅作补全提示 |
+| [Command (命令面板)](/llms/components/command.md) | 全局快捷跳转或混合执行命令（⌘K 面板） |
+
+## Keyboard & Reduced Motion
+
+| Key | Action |
+| --- | --- |
+| `↑ / ↓` | 在过滤结果中移动高亮项 |
+| `Enter` | 选中高亮项（多选模式追加标签） |
+| `Backspace` | 输入为空时删除最后一个已选标签 |
+| `Esc` | 关闭下拉列表 |
+
+- **Reduced Motion**: 系统开启减动效时自动取消过渡与脉冲动画
+
 ## API Reference
 
 ### Combobox

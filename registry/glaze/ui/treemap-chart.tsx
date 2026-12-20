@@ -6,6 +6,7 @@ import {
   CHART_ANIMATION_EASING,
   ChartContainer,
   ChartTooltip,
+  useChartAnimate,
   useChartTheme,
   type ChartConfig,
 } from '@/components/ui/chart'
@@ -198,6 +199,7 @@ export function TreemapChart({
   ...props
 }: TreemapChartProps) {
   const theme = useChartTheme(tone)
+  const shouldAnimate = useChartAnimate(animate)
 
   const { nodeMap, total, config } = React.useMemo(() => {
     const map = new Map<string, { node: TreemapNode; index: number }>()
@@ -234,7 +236,7 @@ export function TreemapChart({
         data={data as TreemapNode[]}
         dataKey={dataKey}
         stroke={theme.tile.bg}
-        isAnimationActive={animate}
+        isAnimationActive={shouldAnimate}
         animationDuration={CHART_ANIMATION_DURATION}
         animationEasing={CHART_ANIMATION_EASING}
         content={

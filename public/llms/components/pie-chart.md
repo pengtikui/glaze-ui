@@ -14,6 +14,26 @@ npx shadcn@latest add @glaze/pie-chart
 - **NPM Dependencies**: `cn`, `recharts`
 - **Registry Dependencies**: `@glaze/chart`, `@glaze/style`, `@glaze/tokens`
 
+## When to Use & Alternatives
+
+- 2–6 个部分占整体的比例构成（推荐使用环形 Donut + 中心总数）
+
+| Alternative | When to Choose It Instead |
+| --- | --- |
+| [BarChart (柱状图)](/llms/components/bar-chart.md) | 分类超过 6 个或需要精确比较相近数值大小 |
+| [TreemapChart (矩形树图)](/llms/components/treemap-chart.md) | 分类数量多或存在分层占比结构 |
+| [RadialChart (环形进度与仪表盘)](/llms/components/radial-chart.md) | 表达单一目标的完成百分比而非多分类拆分 |
+
+## Keyboard & Reduced Motion
+
+| Key | Action |
+| --- | --- |
+| `← / →` | 按数据点依次读取并播报 |
+| `Home / End` | 跳到首尾数据点 |
+| `Esc` | 清除当前读取焦点 |
+
+- **Reduced Motion**: useChartAnimate 在系统减动效时关闭 Recharts 过渡动画
+
 ## API Reference
 
 ### PieChart
@@ -66,6 +86,7 @@ import {
   ChartTooltip,
   ChartTooltipContent,
   chartLegendOrder,
+  useChartAnimate,
   useChartTheme,
   type ChartConfig,
 } from '@/components/ui/chart'
@@ -118,6 +139,7 @@ export function PieChart({
   ...props
 }: PieChartProps) {
   const theme = useChartTheme(tone)
+  const shouldAnimate = useChartAnimate(animate)
   const isDonut = variant === 'donut'
 
   const resolvedData = React.useMemo(
@@ -140,10 +162,19 @@ export function PieChart({
     return out
   }, [resolvedData])
 
+  const a11ySummary = React.useMemo(() => {
+    const total = resolvedData.reduce((s, d) => s + d.value, 0)
+    return resolvedData.map((d) => {
+      const pct = total > 0 ? Math.round((d.value / total) * 100) : 0
+      return `${d.name}：${d.display ?? d.value.toLocaleString()}（${pct}%）`
+    })
+  }, [resolvedData])
+
   return (
     <ChartContainer
       config={config}
       tone={tone}
+      a11ySummary={a11ySummary}
       className={cn('aspect-auto', showLegend ? 'h-62.5' : 'h-55', className)}
       {...props}
     >
@@ -173,7 +204,7 @@ export function PieChart({
           paddingAngle={paddingAngle ?? (isDonut ? 3 : 1.5)}
           cornerRadius={cornerRadius ?? (isDonut ? 6 : 3)}
           stroke="none"
-          isAnimationActive={animate}
+          isAnimationActive={shouldAnimate}
           animationDuration={CHART_ANIMATION_DURATION}
           animationEasing={CHART_ANIMATION_EASING}
         />

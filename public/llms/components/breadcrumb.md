@@ -14,6 +14,15 @@ npx shadcn@latest add @glaze/breadcrumb
 - **NPM Dependencies**: `@base-ui/react`, `@phosphor-icons/react`, `cn`
 - **Registry Dependencies**: `@glaze/style`
 
+## When to Use & Alternatives
+
+- 3 层及以上的深层目录、文件浏览器或设置子页，标明当前位置并支持快速回溯
+
+| Alternative | When to Choose It Instead |
+| --- | --- |
+| [Tabs (标签页)](/llms/components/tabs.md) | 同层级视图切换，而非父子层级路径 |
+| [Stepper (步骤条)](/llms/components/stepper.md) | 有先后顺序的线性流程步骤 |
+
 ## API Reference
 
 ### Breadcrumb

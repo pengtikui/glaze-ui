@@ -15,6 +15,16 @@ npx shadcn@latest add @glaze/meter
 - **NPM Dependencies**: `@base-ui/react`, `cn`
 - **Registry Dependencies**: `@glaze/style`, `@glaze/tokens`
 
+## When to Use & Alternatives
+
+- 表达静态区间内的占用比例或读数（存储空间、CPU 水位、Token 配额、风险分）
+
+| Alternative | When to Choose It Instead |
+| --- | --- |
+| [Progress (进度条)](/llms/components/progress.md) | 表达正在推进并最终完成的异步任务进度 |
+| [BulletChart (子弹图)](/llms/components/bullet-chart.md) | 需要同时对比目标线与多段阈值背景 |
+| [AiContextMeter (上下文用量与模型选择)](/llms/components/ai-context-meter.md) | AI 对话里带模型切换和分项明细的上下文窗口仪表 |
+
 ## API Reference
 
 ### Meter

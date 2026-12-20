@@ -19,6 +19,7 @@ import {
   ChartTooltipContent,
   chartLegendOrder,
   resolveSeriesColor,
+  useChartAnimate,
   useChartHiddenKeys,
   useChartTheme,
   type ChartConfig,
@@ -101,6 +102,7 @@ export function AreaChart({
 }: AreaChartProps) {
   const uid = React.useId().replace(/:/g, '')
   const theme = useChartTheme(tone)
+  const shouldAnimate = useChartAnimate(animate)
   const [hiddenKeys, toggleKey] = useChartHiddenKeys()
 
   const resolvedSeries = React.useMemo(
@@ -133,10 +135,24 @@ export function AreaChart({
     left: margin?.left ?? (showYAxis ? 4 : showXAxis ? 12 : 4),
   }
 
+  const a11ySummary = React.useMemo(
+    () =>
+      data.map((row) => {
+        const record = row as Record<string, unknown>
+        const label = String(record[xKey] ?? '')
+        const parts = resolvedSeries
+          .filter((s) => !hiddenKeys.has(s.dataKey) && record[s.dataKey] !== undefined && record[s.dataKey] !== null)
+          .map((s) => `${s.resolvedLabel} ${String(record[s.dataKey])}${s.unit ? ` ${s.unit}` : ''}`)
+        return `${label}：${parts.join('，')}`
+      }),
+    [data, xKey, resolvedSeries, hiddenKeys],
+  )
+
   return (
     <ChartContainer
       config={mergedConfig}
       tone={tone}
+      a11ySummary={a11ySummary}
       className={cn('aspect-auto', showLegend ? 'h-63' : 'h-55', className)}
       {...props}
     >
@@ -282,7 +298,7 @@ export function AreaChart({
                 : false
             }
             activeDot={{ r: 4.5, fill: s.resolvedColor, stroke: theme.tile.bg, strokeWidth: 2 }}
-            isAnimationActive={animate}
+            isAnimationActive={shouldAnimate}
             animationDuration={CHART_ANIMATION_DURATION}
             animationEasing={CHART_ANIMATION_EASING}
           />

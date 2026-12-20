@@ -15,6 +15,26 @@ npx shadcn@latest add @glaze/tabs
 - **NPM Dependencies**: `@base-ui/react`, `cn`
 - **Registry Dependencies**: `@glaze/style`
 
+## When to Use & Alternatives
+
+- 同一页面内切换多块互斥的内容面板（TabPanel）
+
+| Alternative | When to Choose It Instead |
+| --- | --- |
+| [SegmentedControl (分段选择)](/llms/components/segmented-control.md) | 只需切换筛选条件或图表周期，没有独立 TabPanel |
+| [Accordion (折叠面板)](/llms/components/accordion.md) | 内容块需要垂直依次展开对比，不互斥隐藏 |
+| [Sidebar (侧边栏)](/llms/components/sidebar.md) | 应用级多页面路由导航 |
+
+## Keyboard & Reduced Motion
+
+| Key | Action |
+| --- | --- |
+| `← / →` | 水平标签页间移动焦点 |
+| `Home / End` | 跳到首尾标签页 |
+| `Enter / Space` | 激活标签页（手动激活模式下） |
+
+- **Reduced Motion**: 系统开启减动效时自动取消过渡与脉冲动画
+
 ## API Reference
 
 ### Tabs

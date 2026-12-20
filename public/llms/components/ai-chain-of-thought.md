@@ -14,6 +14,16 @@ npx shadcn@latest add @glaze/ai-chain-of-thought
 - **NPM Dependencies**: `@base-ui/react`, `@phosphor-icons/react`, `cn`
 - **Registry Dependencies**: `@glaze/style`, `@glaze/tokens`
 
+## When to Use & Alternatives
+
+- 以有序步骤清单展示 Agent 的检索、工具与总结阶段及每步状态
+
+| Alternative | When to Choose It Instead |
+| --- | --- |
+| [AiReasoning (AI 推理过程)](/llms/components/ai-reasoning.md) | 模型输出的是单段连续思考文本 |
+| [AiPlan (执行计划)](/llms/components/ai-plan.md) | 执行前先向用户展示待办计划清单并逐项勾选完成 |
+| [AiTraceWaterfall (AI 执行瀑布流)](/llms/components/ai-trace-waterfall.md) | 面向工程调试的完整 Span 耗时瀑布流 |
+
 ## API Reference
 
 ### AiChainOfThought

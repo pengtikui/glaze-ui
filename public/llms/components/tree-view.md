@@ -14,6 +14,23 @@ npx shadcn@latest add @glaze/tree-view
 - **NPM Dependencies**: `@phosphor-icons/react`, `cn`
 - **Registry Dependencies**: `@glaze/checkbox`, `@glaze/style`
 
+## When to Use & Alternatives
+
+- 文件目录、组织架构、多级分类或代码仓库结构的展开与选中
+
+| Alternative | When to Choose It Instead |
+| --- | --- |
+| [Sidebar (侧边栏)](/llms/components/sidebar.md) | 一级或两级固定的应用侧栏导航 |
+| [JsonViewer (JSON 查看器)](/llms/components/json-viewer.md) | 展示带数据类型着色的只读 JSON 对象 |
+
+## Keyboard & Reduced Motion
+
+| Key | Action |
+| --- | --- |
+| `↑ / ↓` | 在可见树节点间移动 |
+| `→ / ←` | 展开目录或收起 / 回到父节点 |
+| `Enter / Space` | 选中节点或切换展开 |
+
 ## API Reference
 
 ### TreeView

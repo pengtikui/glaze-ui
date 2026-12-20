@@ -14,6 +14,17 @@ npx shadcn@latest add @glaze/status-pill
 - **NPM Dependencies**: `cn`
 - **Registry Dependencies**: `@glaze/style`, `@glaze/tokens`
 
+## When to Use & Alternatives
+
+- 表达 5 种固定业务状态：正常、注意、异常、信息、停用
+- 列表行、表格状态列或卡片标题旁的语义状态标记
+
+| Alternative | When to Choose It Instead |
+| --- | --- |
+| [HueTag (彩色标签)](/llms/components/hue-tag.md) | 分类、标签或品牌主题，不带告警/成功语义 |
+| [StatusDot (状态点)](/llms/components/status-dot.md) | 空间紧凑，仅用圆点表示在线或告警状态 |
+| [CountBadge (数字角标)](/llms/components/count-badge.md) | 只需展示数字角标或未读数 |
+
 ## API Reference
 
 ### StatusPill

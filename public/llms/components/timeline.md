@@ -14,6 +14,15 @@ npx shadcn@latest add @glaze/timeline
 - **NPM Dependencies**: `cn`
 - **Registry Dependencies**: `@glaze/status-dot`, `@glaze/style`, `@glaze/tile`, `@glaze/tokens`
 
+## When to Use & Alternatives
+
+- 按时间顺序记录已发生的事件流：物流轨迹、发布记录、工单动态、审计流
+
+| Alternative | When to Choose It Instead |
+| --- | --- |
+| [Stepper (步骤条)](/llms/components/stepper.md) | 引导用户按顺序完成待办步骤（向导、结账、导入流程） |
+| [AiTraceWaterfall (AI 执行瀑布流)](/llms/components/ai-trace-waterfall.md) | 需要按毫秒级时间轴和耗时条展示嵌套 Span 调用链 |
+
 ## API Reference
 
 ### Timeline

@@ -14,6 +14,21 @@ npx shadcn@latest add @glaze/inline-edit
 - **NPM Dependencies**: `@phosphor-icons/react`, `cn`
 - **Registry Dependencies**: `@glaze/motion`, `@glaze/style`
 
+## When to Use & Alternatives
+
+- 标题、标签、备注等以阅读为主、偶尔就地修改的字段
+
+| Alternative | When to Choose It Instead |
+| --- | --- |
+| [Input (输入框)](/llms/components/input.md) | 始终处于表单填写态，直接展示输入框 |
+
+## Keyboard & Reduced Motion
+
+| Key | Action |
+| --- | --- |
+| `Enter` | 进入编辑或提交当前修改 |
+| `Esc` | 放弃修改并恢复原值 |
+
 ## API Reference
 
 ### InlineEdit

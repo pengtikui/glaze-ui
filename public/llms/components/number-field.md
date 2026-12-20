@@ -15,6 +15,24 @@ npx shadcn@latest add @glaze/number-field
 - **NPM Dependencies**: `@base-ui/react`, `@phosphor-icons/react`, `cn`
 - **Registry Dependencies**: `@glaze/motion`, `@glaze/style`
 
+## When to Use & Alternatives
+
+- 数量、配额、阈值或金额等有步长与边界约束的数值输入
+- 需要键盘上下键微调、加减按钮或指针拖动调值（ScrubArea）
+
+| Alternative | When to Choose It Instead |
+| --- | --- |
+| [Slider (滑块)](/llms/components/slider.md) | 关注相对区间拖动，不要求逐位精确输入 |
+| [Input (输入框)](/llms/components/input.md) | 手机号、邮编、卡号等只是数字字符的文本 |
+
+## Keyboard & Reduced Motion
+
+| Key | Action |
+| --- | --- |
+| `↑ / ↓` | 按步长增减数值 |
+| `PageUp / PageDown` | 按大步长快速增减 |
+| `Home / End` | 跳到最小值 / 最大值 |
+
 ## API Reference
 
 ### NumberField

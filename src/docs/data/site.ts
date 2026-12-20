@@ -31,6 +31,27 @@ export interface TypeAliasDoc {
   description: string
 }
 
+export interface ComponentAlternativeDoc {
+  slug: string
+  title: string
+  cnTitle: string
+  when: string
+}
+
+export interface ComponentKeyBindingDoc {
+  key: string
+  desc: string
+}
+
+export interface ComponentGuidanceDoc {
+  whenToUse?: string[]
+  alternatives?: ComponentAlternativeDoc[]
+  accessibility?: {
+    keys?: ComponentKeyBindingDoc[]
+    reducedMotion?: string
+  }
+}
+
 export interface ComponentDocMeta {
   slug: string
   title: string
@@ -47,6 +68,7 @@ export interface ComponentDocMeta {
   dependencies: string[]
   registryDependencies: string[]
   sourceCode: string
+  guidance?: ComponentGuidanceDoc | null
   api: {
     exportedComponents: string[]
     sections: ApiSectionDoc[]

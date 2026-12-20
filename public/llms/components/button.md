@@ -15,6 +15,25 @@ npx shadcn@latest add @glaze/button
 - **NPM Dependencies**: `@base-ui/react`, `cn`
 - **Registry Dependencies**: `@glaze/motion`, `@glaze/style`, `@glaze/tokens`
 
+## When to Use & Alternatives
+
+- 触发页面动作、表单提交或打开浮层
+- 相邻一组关联操作用 ButtonGroup 拼接
+
+| Alternative | When to Choose It Instead |
+| --- | --- |
+| [HoldButton (长按确认按钮)](/llms/components/hold-button.md) | 高风险不可逆操作（删除生产库、重置密钥），需长按防误触 |
+| [CopyButton (复制按钮)](/llms/components/copy-button.md) | 一键复制文本并带已复制反馈 |
+| [Toggle (切换按钮)](/llms/components/toggle.md) | 按钮需要保持按下/抬起两种切换状态 |
+
+## Keyboard & Reduced Motion
+
+| Key | Action |
+| --- | --- |
+| `Enter / Space` | 触发按钮点击 |
+
+- **Reduced Motion**: 系统开启减动效时自动取消过渡与脉冲动画
+
 ## API Reference
 
 ### Button

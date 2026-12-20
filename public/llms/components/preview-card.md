@@ -15,6 +15,23 @@ npx shadcn@latest add @glaze/preview-card
 - **NPM Dependencies**: `@base-ui/react`, `cn`
 - **Registry Dependencies**: `@glaze/motion`
 
+## When to Use & Alternatives
+
+- 悬停或聚焦链接、用户名、工单号时展示只读摘要卡片
+
+| Alternative | When to Choose It Instead |
+| --- | --- |
+| [Popover (气泡卡片)](/llms/components/popover.md) | 需要点击打开并在内部操作按钮或表单 |
+| [Tooltip (文字提示)](/llms/components/tooltip.md) | 只需一行简短文字说明 |
+
+## Keyboard & Reduced Motion
+
+| Key | Action |
+| --- | --- |
+| `Esc` | 收起悬停预览卡片 |
+
+- **Reduced Motion**: 系统开启减动效时自动取消过渡与脉冲动画
+
 ## API Reference
 
 ### PreviewCard

@@ -15,6 +15,29 @@ npx shadcn@latest add @glaze/select
 - **NPM Dependencies**: `@base-ui/react`, `@phosphor-icons/react`, `cn`
 - **Registry Dependencies**: `@glaze/motion`, `@glaze/style`
 
+## When to Use & Alternatives
+
+- 从 5–15 个固定预定义选项中单选，不需要输入关键字过滤
+- 表单提交字段（状态、国家、角色、排序方式）
+
+| Alternative | When to Choose It Instead |
+| --- | --- |
+| [Combobox (可搜索下拉)](/llms/components/combobox.md) | 选项超过 15 个需要输入筛选，或需要多选标签（ComboboxTagInput） |
+| [Autocomplete (自动补全)](/llms/components/autocomplete.md) | 允许用户输入列表里不存在的自由值，仅提供联想 |
+| [SegmentedControl (分段选择)](/llms/components/segmented-control.md) | 只有 2–4 个短选项，直接平铺点击更高效 |
+| [Menu (下拉菜单)](/llms/components/menu.md) | 点击列表项执行的是动作/命令，而不是选中并保留一个表单值 |
+
+## Keyboard & Reduced Motion
+
+| Key | Action |
+| --- | --- |
+| `Space / Enter / ↓` | 展开选项列表 |
+| `↑ / ↓` | 高亮上下选项 |
+| `Enter` | 确认选择并关闭 |
+| `Esc` | 关闭列表不改动当前值 |
+
+- **Reduced Motion**: 系统开启减动效时自动取消过渡与脉冲动画
+
 ## API Reference
 
 ### Select

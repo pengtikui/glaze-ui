@@ -14,6 +14,15 @@ npx shadcn@latest add @glaze/ai-code-block
 - **NPM Dependencies**: `@phosphor-icons/react`, `cn`
 - **Registry Dependencies**: `@glaze/copy-button`, `@glaze/motion`, `@glaze/status-pill`, `@glaze/style`
 
+## When to Use & Alternatives
+
+- 带语言标签、一键复制和终端输出样式的代码与命令行展示
+
+| Alternative | When to Choose It Instead |
+| --- | --- |
+| [AiDiffReview (AI 补丁审查)](/llms/components/ai-diff-review.md) | 需要展示增删行 diff 并审批代码改动 |
+| [JsonViewer (JSON 查看器)](/llms/components/json-viewer.md) | 需要树形折叠节点和复制 JSONPath |
+
 ## API Reference
 
 ### AiCodeBlock

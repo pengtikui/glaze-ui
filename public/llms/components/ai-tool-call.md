@@ -14,6 +14,15 @@ npx shadcn@latest add @glaze/ai-tool-call
 - **NPM Dependencies**: `@base-ui/react`, `@phosphor-icons/react`, `cn`
 - **Registry Dependencies**: `@glaze/json-viewer`, `@glaze/status-pill`, `@glaze/style`, `@glaze/tokens`
 
+## When to Use & Alternatives
+
+- 在对话气泡内展示单次工具/MCP 调用的状态、入参 JSON 与返回输出
+
+| Alternative | When to Choose It Instead |
+| --- | --- |
+| [AiTraceWaterfall (AI 执行瀑布流)](/llms/components/ai-trace-waterfall.md) | 同时审视一整条嵌套调用链的时间轴与耗时分布 |
+| [AiConfirmation (操作确认)](/llms/components/ai-confirmation.md) | 高风险工具执行前需要先暂停并请用户批准 |
+
 ## API Reference
 
 ### AiToolCall

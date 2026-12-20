@@ -14,6 +14,16 @@ npx shadcn@latest add @glaze/alert
 - **NPM Dependencies**: `@phosphor-icons/react`, `cn`
 - **Registry Dependencies**: `@glaze/motion`, `@glaze/style`, `@glaze/tokens`
 
+## When to Use & Alternatives
+
+- 页面顶部或区块内持久展示的系统通知、配额告警、校验摘要或升级提示
+
+| Alternative | When to Choose It Instead |
+| --- | --- |
+| [Toast (通知)](/llms/components/toast.md) | 操作结果的短暂浮层提示，无需占页面版面 |
+| [StatusPill (状态标签)](/llms/components/status-pill.md) | 行内紧凑的单词级状态标记 |
+| [EmptyState (空状态)](/llms/components/empty-state.md) | 整个区域没有数据时的大面积占位提示 |
+
 ## API Reference
 
 ### Alert

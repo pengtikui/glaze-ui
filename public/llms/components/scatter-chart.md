@@ -14,6 +14,19 @@ npx shadcn@latest add @glaze/scatter-chart
 - **NPM Dependencies**: `cn`, `recharts`
 - **Registry Dependencies**: `@glaze/chart`, `@glaze/tokens`
 
+## When to Use & Alternatives
+
+- 分析两个连续变量之间的相关性、聚类分布或气泡大小（第三维 zKey）
+
+| Alternative | When to Choose It Instead |
+| --- | --- |
+| [HeatmapChart (热力图)](/llms/components/heatmap-chart.md) | 两个维度是离散网格（星期 × 小时）且重点看密度热点 |
+| [LineChart (折线图)](/llms/components/line-chart.md) | 数据按时间严格递增并需要连线表达变化过程 |
+
+## Keyboard & Reduced Motion
+
+- **Reduced Motion**: useChartAnimate 在系统减动效时关闭 Recharts 过渡动画
+
 ## API Reference
 
 ### ScatterChart
@@ -80,6 +93,7 @@ import {
   ChartTooltipContent,
   chartLegendOrder,
   resolveSeriesColor,
+  useChartAnimate,
   useChartHiddenKeys,
   useChartTheme,
   type ChartConfig,
@@ -145,6 +159,7 @@ export function ScatterChart({
   ...props
 }: ScatterChartProps) {
   const theme = useChartTheme(tone)
+  const shouldAnimate = useChartAnimate(animate)
   const [hiddenKeys, toggleKey] = useChartHiddenKeys()
 
   const resolvedSeries = React.useMemo(
@@ -236,7 +251,7 @@ export function ScatterChart({
             fillOpacity={0.78}
             stroke={s.resolvedColor}
             strokeWidth={1.5}
-            isAnimationActive={animate}
+            isAnimationActive={shouldAnimate}
             animationDuration={CHART_ANIMATION_DURATION}
             animationEasing={CHART_ANIMATION_EASING}
           />

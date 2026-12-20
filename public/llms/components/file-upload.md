@@ -14,6 +14,20 @@ npx shadcn@latest add @glaze/file-upload
 - **NPM Dependencies**: `@base-ui/react`, `@phosphor-icons/react`, `cn`
 - **Registry Dependencies**: `@glaze/button`, `@glaze/item-icon`, `@glaze/motion`, `@glaze/progress`, `@glaze/style`, `@glaze/tokens`
 
+## When to Use & Alternatives
+
+- 表单或导入流程中的文件拖拽上传、类型大小校验与队列展示
+
+| Alternative | When to Choose It Instead |
+| --- | --- |
+| [AiPromptInput (AI 输入框)](/llms/components/ai-prompt-input.md) | AI 对话里随消息附带上下文附件 |
+
+## Keyboard & Reduced Motion
+
+| Key | Action |
+| --- | --- |
+| `Enter / Space` | 打开系统文件选择器 |
+
 ## API Reference
 
 ### formatFileSize

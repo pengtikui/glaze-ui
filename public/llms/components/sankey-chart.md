@@ -14,6 +14,19 @@ npx shadcn@latest add @glaze/sankey-chart
 - **NPM Dependencies**: `cn`, `recharts`
 - **Registry Dependencies**: `@glaze/chart`, `@glaze/style`, `@glaze/tokens`
 
+## When to Use & Alternatives
+
+- 多阶段、多分支的流量来源去向、资金流转或能耗分配（节点流向守恒）
+
+| Alternative | When to Choose It Instead |
+| --- | --- |
+| [FunnelChart (漏斗图)](/llms/components/funnel-chart.md) | 单链条线性转化，无需展示分流去向 |
+| [TopologyCanvas (拓扑画布)](/llms/components/topology-canvas.md) | 表达可缩放拖拽的系统架构拓扑而非流量占比 |
+
+## Keyboard & Reduced Motion
+
+- **Reduced Motion**: 系统开启减动效时自动取消过渡与脉冲动画
+
 ## API Reference
 
 ### SankeyChart

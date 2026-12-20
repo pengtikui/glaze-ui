@@ -12,6 +12,7 @@ import {
   PAGE_CATEGORIES,
   PAGES_CATALOG,
 } from './catalog-meta.mjs'
+import { COMPONENT_GUIDANCE, SELECTION_GROUPS } from './component-guidance.mjs'
 
 const require = createRequire(import.meta.url)
 const ts = require('../node_modules/typescript')
@@ -648,7 +649,50 @@ for (const icon of glazeIconsData.icons) {
   )
 }
 
-// 2. All 58 UI components
+// 2. All UI components
+const componentCatalogBySlug = new Map(COMPONENTS_CATALOG.map((c) => [c.slug, c]))
+
+// Validate every guidance slug and alternative reference up front
+for (const [slug, g] of Object.entries(COMPONENT_GUIDANCE)) {
+  if (!componentCatalogBySlug.has(slug)) {
+    throw new Error(`Unknown component slug in COMPONENT_GUIDANCE: "${slug}"`)
+  }
+  for (const alt of g.alternatives ?? []) {
+    if (!componentCatalogBySlug.has(alt.slug)) {
+      throw new Error(`Unknown alternative slug "${alt.slug}" referenced by "${slug}" in COMPONENT_GUIDANCE`)
+    }
+  }
+}
+for (const group of SELECTION_GROUPS) {
+  for (const item of group.items) {
+    if (!componentCatalogBySlug.has(item.slug)) {
+      throw new Error(`Unknown component slug "${item.slug}" in SELECTION_GROUPS ("${group.title}")`)
+    }
+  }
+}
+
+function resolveGuidance(slug) {
+  const raw = COMPONENT_GUIDANCE[slug]
+  if (!raw) return null
+  return {
+    ...(raw.whenToUse?.length ? { whenToUse: raw.whenToUse } : {}),
+    ...(raw.alternatives?.length
+      ? {
+          alternatives: raw.alternatives.map((alt) => {
+            const target = componentCatalogBySlug.get(alt.slug)
+            return {
+              slug: alt.slug,
+              title: target.title,
+              cnTitle: target.cnTitle,
+              when: alt.when,
+            }
+          }),
+        }
+      : {}),
+    ...(raw.accessibility ? { accessibility: raw.accessibility } : {}),
+  }
+}
+
 const componentsApiMap = {}
 
 for (const meta of COMPONENTS_CATALOG) {
@@ -677,6 +721,7 @@ for (const meta of COMPONENTS_CATALOG) {
     baseUiUrl: meta.baseUiSlug ? `${SITE_META.baseUiDocsBase}/${meta.baseUiSlug}` : null,
     dependencies: deps.dependencies,
     registryDependencies: deps.registryDependencies,
+    guidance: resolveGuidance(meta.slug),
     api,
     sourceCode: content,
   }
@@ -860,6 +905,42 @@ function renderComponentMarkdown(comp) {
     lines.push(`- **Registry Dependencies**: ${comp.registryDependencies.map((d) => `\`${d}\``).join(', ')}`)
   }
   lines.push('')
+
+  if (comp.guidance?.whenToUse?.length || comp.guidance?.alternatives?.length) {
+    lines.push('## When to Use & Alternatives')
+    lines.push('')
+    if (comp.guidance.whenToUse?.length) {
+      for (const item of comp.guidance.whenToUse) {
+        lines.push(`- ${item}`)
+      }
+      lines.push('')
+    }
+    if (comp.guidance.alternatives?.length) {
+      lines.push('| Alternative | When to Choose It Instead |')
+      lines.push('| --- | --- |')
+      for (const alt of comp.guidance.alternatives) {
+        lines.push(`| [${alt.title} (${alt.cnTitle})](/llms/components/${alt.slug}.md) | ${alt.when} |`)
+      }
+      lines.push('')
+    }
+  }
+
+  if (comp.guidance?.accessibility) {
+    lines.push('## Keyboard & Reduced Motion')
+    lines.push('')
+    if (comp.guidance.accessibility.keys?.length) {
+      lines.push('| Key | Action |')
+      lines.push('| --- | --- |')
+      for (const kb of comp.guidance.accessibility.keys) {
+        lines.push(`| \`${kb.key}\` | ${kb.desc} |`)
+      }
+      lines.push('')
+    }
+    if (comp.guidance.accessibility.reducedMotion) {
+      lines.push(`- **Reduced Motion**: ${comp.guidance.accessibility.reducedMotion}`)
+      lines.push('')
+    }
+  }
 
   // API Reference (Base UI style)
   lines.push('## API Reference')
@@ -1102,8 +1183,47 @@ const foundationsMd = `# Glaze Design Foundations & Strict Rules for AI Agents
 - NEVER use \`backdrop-blur\` on modal/drawer backdrops.
 - \`PRESS_SCALE\` (\`0.97\`) is ONLY for standalone compact actions (\`Button\`, \`Toggle\`, \`Checkbox\`, \`Radio\`, \`ToolbarButton\`). NEVER scale popup triggers, \`Select\`, \`Tabs\`, \`Switch\`, or \`Tile\`.
 - Duration tiers: Fast \`150ms/120ms\` (popups & press), Base \`200ms/150ms\` (tabs, switch, dialog, accordion), Emphasized \`300ms/220ms\` (drawer) & \`360ms\` (3D stacked toast).
+
+## Accessibility & Reduced Motion Contract
+- **Reduced Motion**: CSS transitions/keyframes disable under \`@media (prefers-reduced-motion: reduce)\`; \`motion/react\` components check \`useReducedMotion()\`; Recharts charts check \`useChartAnimate(animate)\` from \`@/components/ui/chart\` so SVG animations turn off automatically.
+- **Chart Keyboard Reading**: \`ChartContainer\` accepts \`a11ySummary\` (wired into \`LineChart\`, \`AreaChart\`, \`BarChart\`, \`PieChart\`, \`RadarChart\`, \`ComposedChart\`, \`WaterfallChart\`) so keyboard users can focus a chart and step through data points with \`←\` / \`→\` / \`Home\` / \`End\` / \`Esc\`, announced via \`aria-live="polite"\`.
+- **Drag-and-Drop Keyboard Reordering**: \`SortableListBlock\` and \`KanbanBoardBlock\` support \`Space\` to pick up / confirm, \`↑\` / \`↓\` to reorder, \`←\` / \`→\` to move across columns (Kanban), and \`Esc\` to cancel, with \`aria-live="polite"\` status announcements.
 `
 fs.writeFileSync(path.join(PUBLIC_LLMS_DIR, 'foundations.md'), foundationsMd, 'utf8')
+
+// Write selection-guide.md (Decision matrices + accessibility runtime contract)
+const selectionGuideLines = [
+  '# Glaze Component Selection Guide & Keyboard Contract',
+  '',
+  '> Quick decision tables for choosing between similar Glaze components, plus runtime keyboard and reduced-motion guarantees.',
+  '',
+]
+for (const group of SELECTION_GROUPS) {
+  selectionGuideLines.push(`## ${group.enTitle} (${group.title})`)
+  selectionGuideLines.push('')
+  selectionGuideLines.push('| Component | Best For | Avoid / Pick Instead |')
+  selectionGuideLines.push('| --- | --- | --- |')
+  for (const item of group.items) {
+    const meta = componentCatalogBySlug.get(item.slug)
+    selectionGuideLines.push(
+      `| [${meta.title} (${meta.cnTitle})](/llms/components/${item.slug}.md) | ${item.bestFor} | ${item.avoidWhen} |`,
+    )
+  }
+  selectionGuideLines.push('')
+}
+selectionGuideLines.push(
+  '## Keyboard & Reduced-Motion Runtime Contract',
+  '',
+  '| Surface | Keyboard Interaction | Reduced Motion & Live Region |',
+  '| --- | --- | --- |',
+  '| Base UI Overlays (`Dialog`, `AlertDialog`, `Drawer`, `Popover`, `Menu`, `Select`, `Combobox`) | Focus trap, arrow navigation, `Esc` dismiss & focus restore | CSS transitions disabled under `prefers-reduced-motion: reduce` |',
+  '| Recharts Charts (`LineChart`, `AreaChart`, `BarChart`, `PieChart`, `RadarChart`, `ComposedChart`, `WaterfallChart`) | Focus chart → `←` / `→` step points, `Home` / `End` jump, `Esc` clear | `useChartAnimate` turns off Recharts animation; `aria-live="polite"` narrates focused point |',
+  '| Drag & Drop Blocks (`SortableListBlock`, `KanbanBoardBlock`) | `Space` pick up / drop, `↑` / `↓` reorder, `←` / `→` cross-column (Kanban), `Esc` cancel | `aria-live="polite"` announces pick-up, move, drop, and cancel |',
+  '| Motion Components (`ActionBar`, `RollingNumber`, `AiTraceWaterfall`, `AiVoice`, `PowerFlowCard`) | Standard focus & button/key activation | `useReducedMotion()` switches to instant transitions or static frames |',
+  '',
+)
+const selectionGuideMd = selectionGuideLines.join('\n')
+fs.writeFileSync(path.join(PUBLIC_LLMS_DIR, 'selection-guide.md'), selectionGuideMd, 'utf8')
 
 // Write cards.md
 const cardsMdLines = [
@@ -1189,7 +1309,8 @@ const llmsTxtLines = [
   '## Core Documentation',
   '',
   '- [Getting Started & Registry Setup](/llms/getting-started.md): Configure `components.json`, install `@glaze/style`, and wrap providers.',
-  '- [Design Foundations & Strict Rules](/llms/foundations.md): Canvas, shadowless cards, capsule radii, 9 pastel hues, class-driven dark mode, 4-col dense grid, Base UI v1.9 conventions, Typeset for rendered Markdown / AI output, CSS-first motion rules.',
+  '- [Design Foundations & Strict Rules](/llms/foundations.md): Canvas, shadowless cards, capsule radii, 9 pastel hues, class-driven dark mode, 4-col dense grid, Base UI v1.9 conventions, Typeset for rendered Markdown / AI output, CSS-first motion & accessibility rules.',
+  '- [Component Selection Guide & Keyboard Contract](/llms/selection-guide.md): Decision tables for choosing between similar components (Select vs Combobox vs Menu, Dialog vs AlertDialog vs Drawer, charts, AI elements) plus keyboard & reduced-motion guarantees.',
   `- [${cardsApiList.length} Specialized Cards Catalog](/llms/cards.md): Complete index of S/W/T/L/F Bento cards (\`/cards\`).`,
   `- [${blocksApiList.length} Reusable Business Blocks](/llms/blocks.md): Composite multi-component business modules (\`/blocks\`).`,
   `- [${pagesApiList.length} Full Application Pages](/llms/pages.md): End-to-end pages and their standalone preview routes (\`/pages\`).`,
@@ -1217,6 +1338,9 @@ const llmsFullParts = [
   foundationsMd,
   '---',
   '',
+  selectionGuideMd,
+  '---',
+  '',
   pagesMdLines.join('\n'),
   '---',
   '',
@@ -1240,6 +1364,19 @@ for (const meta of COMPONENTS_CATALOG) {
   if (comp.baseUiUrl) lines.push(`- Base UI: \`${comp.baseUiPackage}\` (${comp.baseUiUrl})`)
   if (comp.registryDependencies.length) {
     lines.push(`- Registry Deps: ${comp.registryDependencies.join(', ')}`)
+  }
+  if (comp.guidance?.whenToUse?.length) {
+    lines.push(`- When to use: ${comp.guidance.whenToUse.join('；')}`)
+  }
+  if (comp.guidance?.alternatives?.length) {
+    lines.push(
+      `- Alternatives: ${comp.guidance.alternatives.map((a) => `${a.title} (${a.when})`).join('；')}`,
+    )
+  }
+  if (comp.guidance?.accessibility?.keys?.length) {
+    lines.push(
+      `- Keys: ${comp.guidance.accessibility.keys.map((k) => `\`${k.key}\` ${k.desc}`).join(' · ')}`,
+    )
   }
   for (const sec of comp.api.sections) {
     if (sec.props.length > 0) {
@@ -1269,5 +1406,5 @@ console.log(
   `Generated API metadata -> src/docs/generated/{components,cards,blocks,pages}-api.json`,
 )
 console.log(
-  `Generated AI Agent docs -> public/llms.txt, public/llms-full.txt & ${COMPONENTS_CATALOG.length + 6} markdown files under public/llms/`,
+  `Generated AI Agent docs -> public/llms.txt, public/llms-full.txt & ${COMPONENTS_CATALOG.length + 7} markdown files under public/llms/`,
 )

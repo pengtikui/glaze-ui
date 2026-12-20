@@ -11,8 +11,10 @@ interactiveWidget: ai-endpoints
 | 文件 | URL（GitHub Raw） | 内容 |
 | --- | --- | --- |
 | `llms.txt` | `https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/llms.txt` | 目录 |
-| `llms-full.txt` | `https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/llms-full.txt` | 规范和全部组件 API |
-| `registry.json` | `https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/r/registry.json` | 全部 327 个可安装条目 |
+| `llms-full.txt` | `https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/llms-full.txt` | 规范、选型和全部组件 API |
+| `foundations.md` | `https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/llms/foundations.md` | 视觉、暗色模式、动效与无障碍规范 |
+| `selection-guide.md` | `https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/llms/selection-guide.md` | 相近组件选型对照与键盘/减动效约定 |
+| `registry.json` | `https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/r/registry.json` | 全部可安装条目 |
 | `cards.md` | `https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/llms/cards.md` | 160 张卡片 |
 | `blocks.md` | `https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/llms/blocks.md` | 25 个区块 |
 | `pages.md` | `https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/llms/pages.md` | 19 个页面 |
@@ -26,7 +28,7 @@ interactiveWidget: ai-endpoints
 - Registry: "@glaze": "https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/r/{name}.json"
 - Init: npx shadcn@latest add @glaze/style
 - Add: npx shadcn@latest add @glaze/<slug>
-- Docs: https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/{llms.txt,llms-full.txt,llms/components/<slug>.md}
+- Docs: https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/{llms.txt,llms-full.txt,llms/selection-guide.md,llms/components/<slug>.md}
 - Visual:
   1. Canvas `bg-glaze-canvas`. <Tile> cards: NO border, NO shadow.
   2. Single-line controls: rounded-full, h-11, `bg-glaze-n25`.
@@ -39,6 +41,7 @@ interactiveWidget: ai-endpoints
   3. Icons: controls, list rows and inline status use `@phosphor-icons/react` (14–20px; boxed: `<ItemIcon>`). Card hero icons, app entries, empty and result states use Glaze Icons in `<FeatureIcon>` (24px+): `npx shadcn@latest add @glaze/icon-<name>`, `import { WalletIcon } from '@/components/icons/wallet'`, `icon={WalletIcon}`; names in `/llms/icons.md`. Class merge: `import { cn } from 'cn'`.
   4. No `backdrop-blur` on backdrops. Root providers: `<TooltipProvider>` + `<ToastProvider>`.
   5. Composition API like shadcn: `<Drawer>` + `DrawerTrigger` / `DrawerContent` / `DrawerHeader` …; no `title` / `footer` / `items` / `options` shortcut props. Customize with `className` on the part (merged last); there are no style props like `maxWidth` or `xxxClassName`.
+  6. Selection & A11y: check `/llms/selection-guide.md` before picking between similar controls (Select vs Combobox vs Menu, Dialog vs AlertDialog vs Drawer, etc.). Charts respect `prefers-reduced-motion` via `useChartAnimate` and support keyboard reading (`←/→/Home/End/Esc`) via `ChartContainer`'s `a11ySummary`; DnD blocks support `Space` + arrow keys + `Esc` with `aria-live`.
 ```
 
 ## shadcn MCP

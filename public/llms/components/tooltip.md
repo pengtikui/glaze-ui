@@ -15,6 +15,25 @@ npx shadcn@latest add @glaze/tooltip
 - **NPM Dependencies**: `@base-ui/react`, `cn`
 - **Registry Dependencies**: `@glaze/motion`, `@glaze/style`
 
+## When to Use & Alternatives
+
+- 为纯图标按钮、截断文本或快捷键补充一行简短说明
+- 内容只读，绝不在内部放链接或按钮
+
+| Alternative | When to Choose It Instead |
+| --- | --- |
+| [Popover (气泡卡片)](/llms/components/popover.md) | 需要包含按钮、链接或表单控件 |
+| [PreviewCard (悬停预览)](/llms/components/preview-card.md) | 悬停展示富媒体预览卡片 |
+
+## Keyboard & Reduced Motion
+
+| Key | Action |
+| --- | --- |
+| `Tab` | 聚焦触发器时自动显示提示 |
+| `Esc` | 立即隐藏提示 |
+
+- **Reduced Motion**: 系统开启减动效时自动取消过渡与脉冲动画
+
 ## API Reference
 
 ### TooltipProvider

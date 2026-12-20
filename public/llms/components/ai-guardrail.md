@@ -14,6 +14,14 @@ npx shadcn@latest add @glaze/ai-guardrail
 - **NPM Dependencies**: `@phosphor-icons/react`, `cn`
 - **Registry Dependencies**: `@glaze/status-pill`, `@glaze/style`, `@glaze/tokens`
 
+## When to Use & Alternatives
+
+- 标记输入/输出触发的内容安全、PII 脱敏、越权拦截或合规审查结果
+
+| Alternative | When to Choose It Instead |
+| --- | --- |
+| [Alert (提示横幅)](/llms/components/alert.md) | 普通业务提示或系统告警横幅 |
+
 ## API Reference
 
 ### AiGuardrail

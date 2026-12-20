@@ -14,6 +14,23 @@ npx shadcn@latest add @glaze/ai-reasoning
 - **NPM Dependencies**: `@base-ui/react`, `@phosphor-icons/react`, `cn`
 - **Registry Dependencies**: `@glaze/motion`, `@glaze/style`, `@glaze/tokens`
 
+## When to Use & Alternatives
+
+- 展示模型单段流式思考过程（如 DeepSeek / Claude Thinking），完成后自动折叠并显示耗时
+
+| Alternative | When to Choose It Instead |
+| --- | --- |
+| [AiChainOfThought (AI 思考步骤)](/llms/components/ai-chain-of-thought.md) | 思考过程是结构化的多步阶段（搜索、分析、结论） |
+| [AiTraceWaterfall (AI 执行瀑布流)](/llms/components/ai-trace-waterfall.md) | 需要精确时间轴与父子 Span 耗时对比 |
+
+## Keyboard & Reduced Motion
+
+| Key | Action |
+| --- | --- |
+| `Enter / Space` | 展开或折叠推理详情 |
+
+- **Reduced Motion**: 系统开启减动效时自动取消过渡与脉冲动画
+
 ## API Reference
 
 ### AiReasoning

@@ -19,6 +19,7 @@ import {
   ChartTooltipContent,
   chartLegendOrder,
   resolveSeriesColor,
+  useChartAnimate,
   useChartHiddenKeys,
   useChartTheme,
   type ChartConfig,
@@ -84,6 +85,7 @@ export function ScatterChart({
   ...props
 }: ScatterChartProps) {
   const theme = useChartTheme(tone)
+  const shouldAnimate = useChartAnimate(animate)
   const [hiddenKeys, toggleKey] = useChartHiddenKeys()
 
   const resolvedSeries = React.useMemo(
@@ -175,7 +177,7 @@ export function ScatterChart({
             fillOpacity={0.78}
             stroke={s.resolvedColor}
             strokeWidth={1.5}
-            isAnimationActive={animate}
+            isAnimationActive={shouldAnimate}
             animationDuration={CHART_ANIMATION_DURATION}
             animationEasing={CHART_ANIMATION_EASING}
           />

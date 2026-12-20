@@ -24,6 +24,8 @@ export interface ChartContainerProps extends Omit<React.ComponentProps<'div'>, '
   config?: ChartConfig
   /** 配色跟随的卡片主题，默认继承外层 Tile */
   tone?: TileTone
+  /** 键盘方向键（← / → / Home / End）逐点读取的数据摘要；传入后图表自动支持聚焦与 aria-live 播报 */
+  a11ySummary?: readonly string[]
   /** Recharts 图表，如 `<AreaChart>`、`<BarChart>` */
   children: React.ReactNode
 }
@@ -55,6 +57,28 @@ export interface ChartContextValue {
 
 export const CHART_ANIMATION_DURATION = 420
 export const CHART_ANIMATION_EASING = 'ease-out' as const
+
+/** 读取系统 `prefers-reduced-motion: reduce` 偏好（SSR 安全）。 */
+export function usePrefersReducedMotion(): boolean {
+  const [reduced, setReduced] = React.useState(false)
+
+  React.useEffect(() => {
+    if (typeof window === 'undefined' || !window.matchMedia) return
+    const mq = window.matchMedia('(prefers-reduced-motion: reduce)')
+    setReduced(mq.matches)
+    const onChange = (e: MediaQueryListEvent) => setReduced(e.matches)
+    mq.addEventListener('change', onChange)
+    return () => mq.removeEventListener('change', onChange)
+  }, [])
+
+  return reduced
+}
+
+/** 结合 `animate` 属性与系统减动效偏好，决定 Recharts 是否开启动画。 */
+export function useChartAnimate(animate = true): boolean {
+  const reduced = usePrefersReducedMotion()
+  return animate && !reduced
+}
 
 export function getChartTheme(tile: TileTheme): ChartTheme {
   const isDark = Boolean(tile.dark)
@@ -142,12 +166,22 @@ function pickDomProps(props: Record<string, unknown>) {
 export function ChartContainer({
   config = {},
   tone,
+  a11ySummary,
   className,
   style,
   children,
+  onKeyDown,
+  onBlur,
   ...props
 }: ChartContainerProps) {
   const theme = useChartTheme(tone)
+  const [activeIdx, setActiveIdx] = React.useState<number | null>(null)
+  const summaryCount = a11ySummary?.length ?? 0
+  const hasKeyboardNav = summaryCount > 0
+  const activeText =
+    activeIdx !== null && a11ySummary && a11ySummary[activeIdx]
+      ? a11ySummary[activeIdx]
+      : null
 
   const { colors, cssVars } = React.useMemo(() => {
     const map: Record<string, string> = {}
@@ -165,12 +199,42 @@ export function ChartContainer({
     [config, theme, colors],
   )
 
+  const handleKeyDown = (e: React.KeyboardEvent<HTMLDivElement>) => {
+    onKeyDown?.(e)
+    if (!hasKeyboardNav || e.defaultPrevented) return
+    if (e.key === 'ArrowRight' || e.key === 'ArrowDown') {
+      e.preventDefault()
+      setActiveIdx((prev) => (prev === null ? 0 : (prev + 1) % summaryCount))
+    } else if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') {
+      e.preventDefault()
+      setActiveIdx((prev) => (prev === null ? summaryCount - 1 : (prev - 1 + summaryCount) % summaryCount))
+    } else if (e.key === 'Home') {
+      e.preventDefault()
+      setActiveIdx(0)
+    } else if (e.key === 'End') {
+      e.preventDefault()
+      setActiveIdx(summaryCount - 1)
+    } else if (e.key === 'Escape' && activeIdx !== null) {
+      e.preventDefault()
+      setActiveIdx(null)
+    }
+  }
+
   return (
     <ChartContext.Provider value={contextValue}>
       <div
         data-slot="chart"
+        tabIndex={hasKeyboardNav ? 0 : props.tabIndex}
+        role={hasKeyboardNav ? 'region' : props.role}
+        aria-roledescription={hasKeyboardNav ? '图表，按左右方向键逐点读取' : props['aria-roledescription']}
+        onKeyDown={handleKeyDown}
+        onBlur={(e) => {
+          onBlur?.(e)
+          if (activeIdx !== null) setActiveIdx(null)
+        }}
         className={cn(
           'relative mx-auto aspect-video w-full min-w-0 select-none font-sans tabular-nums',
+          hasKeyboardNav && 'rounded-item outline-none focus-visible:ring-2 focus-visible:ring-glaze-periwinkle-500',
           '[&_.recharts-surface]:outline-none [&_.recharts-wrapper]:outline-none',
           // Recharts 3 renders tick labels in a sibling `.recharts-cartesian-axis-tick-labels` layer,
           // so target the `*-tick-value` text class directly instead of `.recharts-cartesian-axis-tick text`.
@@ -193,6 +257,24 @@ export function ChartContainer({
         }
         {...props}
       >
+        {hasKeyboardNav && (
+          <>
+            <span className="sr-only" aria-live="polite" aria-atomic="true">
+              {activeText ? `${activeIdx! + 1}/${summaryCount}：${activeText}` : ''}
+            </span>
+            {activeText && (
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute top-1.5 right-1.5 z-20 max-w-[85%] truncate rounded-full bg-glaze-inverse px-3 py-1 text-[12px] font-semibold text-glaze-on-inverse shadow-glaze-overlay"
+              >
+                <span className="mr-1.5 font-glaze-mono opacity-75">
+                  {activeIdx! + 1}/{summaryCount}
+                </span>
+                <span>{activeText}</span>
+              </div>
+            )}
+          </>
+        )}
         <ResponsiveContainer width="100%" height="100%" minWidth={0}>
           {children as React.ReactElement}
         </ResponsiveContainer>

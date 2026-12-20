@@ -14,6 +14,20 @@ npx shadcn@latest add @glaze/radial-chart
 - **NPM Dependencies**: `cn`, `recharts`
 - **Registry Dependencies**: `@glaze/chart`, `@glaze/style`, `@glaze/tokens`
 
+## When to Use & Alternatives
+
+- 单个或多个目标的完成度环形条、半圆仪表盘（GaugeChart）
+
+| Alternative | When to Choose It Instead |
+| --- | --- |
+| [PieChart (饼图)](/llms/components/pie-chart.md) | 展示各分类加总为 100% 的占比拆分 |
+| [Progress (进度条)](/llms/components/progress.md) | 列表或表单内简洁的线性进度条 |
+| [BulletChart (子弹图)](/llms/components/bullet-chart.md) | 空间紧凑且需要标出目标线与优/良/差区间 |
+
+## Keyboard & Reduced Motion
+
+- **Reduced Motion**: useChartAnimate 在系统减动效时关闭 Recharts 过渡动画
+
 ## API Reference
 
 ### RadialChart
@@ -91,6 +105,7 @@ import {
   ChartTooltip,
   ChartTooltipContent,
   chartLegendOrder,
+  useChartAnimate,
   useChartTheme,
   type ChartConfig,
 } from '@/components/ui/chart'
@@ -144,6 +159,7 @@ export function RadialChart({
   ...props
 }: RadialChartProps) {
   const theme = useChartTheme(tone)
+  const shouldAnimate = useChartAnimate(animate)
 
   const resolvedData = React.useMemo(
     () =>
@@ -199,7 +215,7 @@ export function RadialChart({
           dataKey="value"
           cornerRadius={999}
           background={{ fill: theme.tile.track }}
-          isAnimationActive={animate}
+          isAnimationActive={shouldAnimate}
           animationDuration={CHART_ANIMATION_DURATION}
           animationEasing={CHART_ANIMATION_EASING}
         />
@@ -296,6 +312,7 @@ export function GaugeChart({
   ...props
 }: GaugeChartProps) {
   const theme = useChartTheme(tone)
+  const shouldAnimate = useChartAnimate(animate)
   const clamped = Math.max(0, Math.min(max, value))
   const accent = color ?? (hue ? HUE_PALETTES[hue][500] : theme.tile.accent)
   const track = trackColor ?? theme.tile.track
@@ -371,7 +388,7 @@ export function GaugeChart({
             dataKey="value"
             cornerRadius={999}
             background={{ fill: track }}
-            isAnimationActive={animate}
+            isAnimationActive={shouldAnimate}
             animationDuration={CHART_ANIMATION_DURATION}
             animationEasing={CHART_ANIMATION_EASING}
           />

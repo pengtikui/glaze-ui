@@ -14,6 +14,15 @@ npx shadcn@latest add @glaze/ai-plan
 - **NPM Dependencies**: `@base-ui/react`, `@phosphor-icons/react`, `cn`
 - **Registry Dependencies**: `@glaze/style`, `@glaze/tokens`
 
+## When to Use & Alternatives
+
+- Agent 动手前先给出分步执行计划，并在执行中实时更新每项完成进度
+
+| Alternative | When to Choose It Instead |
+| --- | --- |
+| [Stepper (步骤条)](/llms/components/stepper.md) | 普通业务表单或向导页面的固定流程条 |
+| [AiChainOfThought (AI 思考步骤)](/llms/components/ai-chain-of-thought.md) | 事后或实时回放模型的思考检索轨迹 |
+
 ## API Reference
 
 ### AiPlan

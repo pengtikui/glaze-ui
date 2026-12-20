@@ -15,6 +15,25 @@ npx shadcn@latest add @glaze/alert-dialog
 - **NPM Dependencies**: `@base-ui/react`, `cn`
 - **Registry Dependencies**: `@glaze/button`, `@glaze/style`
 
+## When to Use & Alternatives
+
+- 破坏性操作或必须明确表态的二次确认（删除数据、停用账号、放弃未保存改动）
+- 点击外部遮罩不会关闭，强制点击确认或取消按钮
+
+| Alternative | When to Choose It Instead |
+| --- | --- |
+| [Dialog (对话框)](/llms/components/dialog.md) | 常规表单或信息展示弹窗 |
+| [HoldButton (长按确认按钮)](/llms/components/hold-button.md) | 希望原地长按防误触，避免弹窗打断节奏 |
+
+## Keyboard & Reduced Motion
+
+| Key | Action |
+| --- | --- |
+| `Tab` | 在取消与确认按钮间切换 |
+| `Esc` | 按取消路径退出 |
+
+- **Reduced Motion**: 系统开启减动效时自动取消过渡与脉冲动画
+
 ## API Reference
 
 ### AlertDialog

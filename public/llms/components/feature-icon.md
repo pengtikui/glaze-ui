@@ -14,6 +14,16 @@ npx shadcn@latest add @glaze/feature-icon
 - **NPM Dependencies**: `cn`
 - **Registry Dependencies**: `@glaze/glaze-icon`, `@glaze/style`, `@glaze/tile`, `@glaze/tokens`
 
+## When to Use & Alternatives
+
+- 卡片主视觉、功能入口、应用图标或空状态 / 结果页（24px 以上）
+- 配合 @glaze/icon-<name> 釉面图标并跟随 9 种柔彩色
+
+| Alternative | When to Choose It Instead |
+| --- | --- |
+| [ItemIcon (小图标)](/llms/components/item-icon.md) | 控件内或列表行的 14–20px 小图标 |
+| [Avatar (头像)](/llms/components/avatar.md) | 展示真实用户或组织头像 |
+
 ## API Reference
 
 ### FeatureIcon

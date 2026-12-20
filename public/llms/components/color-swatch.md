@@ -14,6 +14,21 @@ npx shadcn@latest add @glaze/color-swatch
 - **NPM Dependencies**: `@phosphor-icons/react`, `cn`
 - **Registry Dependencies**: `@glaze/motion`, `@glaze/style`, `@glaze/tokens`
 
+## When to Use & Alternatives
+
+- 从预设色板（默认 Glaze 9 色系或自定义色值）中选择主题色或标签色
+
+| Alternative | When to Choose It Instead |
+| --- | --- |
+| [RadioGroup (单选框组)](/llms/components/radio-group.md) | 选项以文字说明为主而非直观色块 |
+
+## Keyboard & Reduced Motion
+
+| Key | Action |
+| --- | --- |
+| `← / →` | 在色块间切换选择 |
+| `Space / Enter` | 确认当前色块 |
+
 ## API Reference
 
 ### ColorSwatchGroup

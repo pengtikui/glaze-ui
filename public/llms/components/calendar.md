@@ -14,6 +14,21 @@ npx shadcn@latest add @glaze/calendar
 - **NPM Dependencies**: `@phosphor-icons/react`, `cn`, `date-fns`, `react-day-picker`
 - **Registry Dependencies**: `@glaze/motion`, `@glaze/style`, `@glaze/tokens`
 
+## When to Use & Alternatives
+
+- 预约页、日程面板或侧栏里需要直接展示月历网格
+
+| Alternative | When to Choose It Instead |
+| --- | --- |
+| [DatePicker (日期选择)](/llms/components/date-picker.md) | 作为表单字段，点击输入框再弹出日历 |
+
+## Keyboard & Reduced Motion
+
+| Key | Action |
+| --- | --- |
+| `↑ / ↓ / ← / →` | 按天 / 周移动日期焦点 |
+| `PageUp / PageDown` | 切换上一月 / 下一月 |
+
 ## API Reference
 
 ### CalendarDayButton

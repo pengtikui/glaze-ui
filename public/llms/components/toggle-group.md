@@ -15,6 +15,22 @@ npx shadcn@latest add @glaze/toggle-group
 - **NPM Dependencies**: `@base-ui/react`, `cn`
 - **Registry Dependencies**: `@glaze/style`, `@glaze/toggle`
 
+## When to Use & Alternatives
+
+- 工具栏里一组紧密排列的图标或短文字切换（左/中/右对齐、粗体/斜体/下划线）
+
+| Alternative | When to Choose It Instead |
+| --- | --- |
+| [SegmentedControl (分段选择)](/llms/components/segmented-control.md) | 带胶囊滑块的单选视图切换 |
+| [CheckboxGroup (复选框组)](/llms/components/checkbox-group.md) | 表单里的文字多选列表 |
+
+## Keyboard & Reduced Motion
+
+| Key | Action |
+| --- | --- |
+| `← / →` | 在组内按钮间移动焦点 |
+| `Space / Enter` | 切换当前项状态 |
+
 ## API Reference
 
 ### ToggleGroup

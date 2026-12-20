@@ -20,6 +20,7 @@ import {
   ChartTooltipContent,
   chartLegendOrder,
   resolveSeriesColor,
+  useChartAnimate,
   useChartHiddenKeys,
   useChartTheme,
   type ChartConfig,
@@ -91,6 +92,7 @@ export function ComposedChart({
 }: ComposedChartProps) {
   const uid = React.useId().replace(/:/g, '')
   const theme = useChartTheme(tone)
+  const shouldAnimate = useChartAnimate(animate)
   const [hiddenKeys, toggleKey] = useChartHiddenKeys()
 
   const hasRightAxis = series.some((s) => s.yAxisId === 'right')
@@ -118,10 +120,24 @@ export function ComposedChart({
     return out
   }, [config, resolvedSeries])
 
+  const a11ySummary = React.useMemo(
+    () =>
+      data.map((row) => {
+        const record = row as Record<string, unknown>
+        const label = String(record[xKey] ?? '')
+        const parts = resolvedSeries
+          .filter((s) => !hiddenKeys.has(s.dataKey) && record[s.dataKey] !== undefined)
+          .map((s) => `${s.resolvedLabel} ${String(record[s.dataKey])}${s.unit ? ` ${s.unit}` : ''}`)
+        return `${label}：${parts.join('，')}`
+      }),
+    [data, xKey, resolvedSeries, hiddenKeys],
+  )
+
   return (
     <ChartContainer
       config={mergedConfig}
       tone={tone}
+      a11ySummary={a11ySummary}
       className={cn('aspect-auto', showLegend ? 'h-68' : 'h-60', className)}
       {...props}
     >
@@ -223,7 +239,7 @@ export function ComposedChart({
                 fill={s.resolvedColor}
                 barSize={s.barSize ?? 20}
                 radius={[7, 7, 3, 3]}
-                isAnimationActive={animate}
+                isAnimationActive={shouldAnimate}
                 animationDuration={CHART_ANIMATION_DURATION}
                 animationEasing={CHART_ANIMATION_EASING}
               />
@@ -245,7 +261,7 @@ export function ComposedChart({
                 fill={`url(#glaze-composed-${uid}-${s.dataKey})`}
                 dot={false}
                 activeDot={{ r: 4, fill: s.resolvedColor, stroke: theme.tile.bg, strokeWidth: 2 }}
-                isAnimationActive={animate}
+                isAnimationActive={shouldAnimate}
                 animationDuration={CHART_ANIMATION_DURATION}
                 animationEasing={CHART_ANIMATION_EASING}
               />
@@ -265,7 +281,7 @@ export function ComposedChart({
               strokeLinecap="round"
               dot={{ r: 3.5, fill: theme.tile.bg, stroke: s.resolvedColor, strokeWidth: 2 }}
               activeDot={{ r: 4.5, fill: s.resolvedColor, stroke: theme.tile.bg, strokeWidth: 2 }}
-              isAnimationActive={animate}
+              isAnimationActive={shouldAnimate}
               animationDuration={CHART_ANIMATION_DURATION}
               animationEasing={CHART_ANIMATION_EASING}
             />

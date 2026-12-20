@@ -14,6 +14,23 @@ npx shadcn@latest add @glaze/ai-trace-waterfall
 - **NPM Dependencies**: `cn`, `motion`
 - **Registry Dependencies**: `@glaze/style`, `@glaze/tokens`
 
+## When to Use & Alternatives
+
+- Agent 可观测性与调试面板：按父子层级、时间偏移条和 Token/状态展示完整执行链路
+
+| Alternative | When to Choose It Instead |
+| --- | --- |
+| [AiChainOfThought (AI 思考步骤)](/llms/components/ai-chain-of-thought.md) | 面向终端用户的简化思考步骤展示 |
+| [AiToolCall (AI 工具调用)](/llms/components/ai-tool-call.md) | 对话流中展示单次工具调用的入参和返回结果 |
+
+## Keyboard & Reduced Motion
+
+| Key | Action |
+| --- | --- |
+| `Enter / Space` | 展开或折叠子 Span 节点 |
+
+- **Reduced Motion**: useReducedMotion 开启时关闭新增行弹簧动画，直接渲染位置
+
 ## API Reference
 
 ### AiTraceWaterfall

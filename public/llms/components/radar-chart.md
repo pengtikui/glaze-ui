@@ -14,6 +14,24 @@ npx shadcn@latest add @glaze/radar-chart
 - **NPM Dependencies**: `cn`, `recharts`
 - **Registry Dependencies**: `@glaze/chart`, `@glaze/tokens`
 
+## When to Use & Alternatives
+
+- 3–8 个固定维度的综合能力画像或多对象能力对比（模型评测、岗位画像）
+
+| Alternative | When to Choose It Instead |
+| --- | --- |
+| [BarChart (柱状图)](/llms/components/bar-chart.md) | 维度超过 8 个或需要精确读取每个维度数值 |
+
+## Keyboard & Reduced Motion
+
+| Key | Action |
+| --- | --- |
+| `← / →` | 按数据点依次读取并播报 |
+| `Home / End` | 跳到首尾数据点 |
+| `Esc` | 清除当前读取焦点 |
+
+- **Reduced Motion**: useChartAnimate 在系统减动效时关闭 Recharts 过渡动画
+
 ## API Reference
 
 ### RadarChart
@@ -76,6 +94,7 @@ import {
   ChartTooltipContent,
   chartLegendOrder,
   resolveSeriesColor,
+  useChartAnimate,
   useChartHiddenKeys,
   useChartTheme,
   type ChartConfig,
@@ -133,6 +152,7 @@ export function RadarChart({
   ...props
 }: RadarChartProps) {
   const theme = useChartTheme(tone)
+  const shouldAnimate = useChartAnimate(animate)
   const [hiddenKeys, toggleKey] = useChartHiddenKeys()
 
   const resolvedSeries = React.useMemo(
@@ -158,10 +178,24 @@ export function RadarChart({
     return out
   }, [config, resolvedSeries])
 
+  const a11ySummary = React.useMemo(
+    () =>
+      data.map((row) => {
+        const record = row as Record<string, unknown>
+        const label = String(record[angleKey] ?? '')
+        const parts = resolvedSeries
+          .filter((s) => !hiddenKeys.has(s.dataKey) && record[s.dataKey] !== undefined)
+          .map((s) => `${s.resolvedLabel} ${String(record[s.dataKey])}${s.unit ? ` ${s.unit}` : ''}`)
+        return `${label}：${parts.join('，')}`
+      }),
+    [data, angleKey, resolvedSeries, hiddenKeys],
+  )
+
   return (
     <ChartContainer
       config={mergedConfig}
       tone={tone}
+      a11ySummary={a11ySummary}
       className={cn('aspect-auto', showLegend ? 'h-68' : 'h-60', className)}
       {...props}
     >
@@ -209,7 +243,7 @@ export function RadarChart({
             fillOpacity={s.fillOpacity ?? 0.22}
             dot={{ r: 3, fill: s.resolvedColor, strokeWidth: 0 }}
             activeDot={{ r: 4.5, fill: s.resolvedColor, stroke: theme.tile.bg, strokeWidth: 2 }}
-            isAnimationActive={animate}
+            isAnimationActive={shouldAnimate}
             animationDuration={CHART_ANIMATION_DURATION}
             animationEasing={CHART_ANIMATION_EASING}
           />

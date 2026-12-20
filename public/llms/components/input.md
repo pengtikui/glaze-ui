@@ -15,6 +15,17 @@ npx shadcn@latest add @glaze/input
 - **NPM Dependencies**: `@base-ui/react`, `cn`
 - **Registry Dependencies**: `@glaze/motion`, `@glaze/style`
 
+## When to Use & Alternatives
+
+- 单行文本、邮箱、搜索词或带前后缀的输入（InputGroup）
+
+| Alternative | When to Choose It Instead |
+| --- | --- |
+| [Textarea (多行输入框)](/llms/components/textarea.md) | 多行备注、长描述或需要换行 |
+| [NumberField (数字输入框)](/llms/components/number-field.md) | 带上下限、步长或加减步进的数值输入 |
+| [InlineEdit (行内编辑)](/llms/components/inline-edit.md) | 阅读态展示文本，点击后原地进入编辑 |
+| [Autocomplete (自动补全)](/llms/components/autocomplete.md) | 允许自由输入同时给出联想建议 |
+
 ## API Reference
 
 ### Input

@@ -14,6 +14,15 @@ npx shadcn@latest add @glaze/textarea
 - **NPM Dependencies**: `cn`
 - **Registry Dependencies**: `@glaze/motion`, `@glaze/style`
 
+## When to Use & Alternatives
+
+- 多行说明、评论、原因填写或长文本表单字段
+
+| Alternative | When to Choose It Instead |
+| --- | --- |
+| [Input (输入框)](/llms/components/input.md) | 单行文本输入 |
+| [AiPromptInput (AI 输入框)](/llms/components/ai-prompt-input.md) | AI 对话底部带附件、模式和发送键的复合输入框 |
+
 ## API Reference
 
 ### Textarea

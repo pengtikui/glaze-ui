@@ -14,6 +14,15 @@ npx shadcn@latest add @glaze/count-badge
 - **NPM Dependencies**: `cn`
 - **Registry Dependencies**: `@glaze/style`, `@glaze/tokens`
 
+## When to Use & Alternatives
+
+- 菜单项、标签页或消息入口旁展示未读数与条目数
+
+| Alternative | When to Choose It Instead |
+| --- | --- |
+| [StatusPill (状态标签)](/llms/components/status-pill.md) | 表达状态文字而非纯数字 |
+| [RollingNumber (滚动数字)](/llms/components/rolling-number.md) | 大号 KPI 数字变化时需要平滑滚动过渡 |
+
 ## API Reference
 
 ### CountBadge

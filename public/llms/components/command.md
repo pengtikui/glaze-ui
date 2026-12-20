@@ -14,6 +14,24 @@ npx shadcn@latest add @glaze/command
 - **NPM Dependencies**: `@base-ui/react`, `@phosphor-icons/react`, `cmdk`, `cn`
 - **Registry Dependencies**: `@glaze/kbd`, `@glaze/motion`, `@glaze/style`
 
+## When to Use & Alternatives
+
+- 全局 ⌘K 搜索跳转、跨页面快速执行命令或统一检索多类实体
+
+| Alternative | When to Choose It Instead |
+| --- | --- |
+| [Combobox (可搜索下拉)](/llms/components/combobox.md) | 表单内针对单一字段的下拉搜索选择 |
+| [Menu (下拉菜单)](/llms/components/menu.md) | 固定少量操作项，无需关键字检索 |
+
+## Keyboard & Reduced Motion
+
+| Key | Action |
+| --- | --- |
+| `⌘ K / Ctrl + K` | 常用快捷键唤起命令面板 |
+| `↑ / ↓` | 在匹配命令间移动 |
+| `Enter` | 执行当前高亮命令 |
+| `Esc` | 关闭命令面板 |
+
 ## API Reference
 
 ### Command

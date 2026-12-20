@@ -14,6 +14,23 @@ npx shadcn@latest add @glaze/action-bar
 - **NPM Dependencies**: `@phosphor-icons/react`, `cn`, `motion`
 - **Registry Dependencies**: `@glaze/motion`, `@glaze/style`
 
+## When to Use & Alternatives
+
+- 表格、文件列表或卡片墙多选后的底部悬浮批量操作栏（支持页面底部和容器内底部两种定位）
+
+| Alternative | When to Choose It Instead |
+| --- | --- |
+| [Toolbar (工具栏)](/llms/components/toolbar.md) | 固定在区域顶部常驻的工具栏 |
+| [ContextMenu (右键菜单)](/llms/components/context-menu.md) | 针对单条记录的右键快捷操作 |
+
+## Keyboard & Reduced Motion
+
+| Key | Action |
+| --- | --- |
+| `Esc` | 由业务绑定清空已选并收起操作栏 |
+
+- **Reduced Motion**: useReducedMotion 开启时直接显隐，关闭位移动效
+
 ## API Reference
 
 ### ActionBar

@@ -14,6 +14,14 @@ npx shadcn@latest add @glaze/form
 - **NPM Dependencies**: `@tanstack/react-form`, `cn`
 - **Registry Dependencies**: `@glaze/alert`, `@glaze/button`, `@glaze/style`
 
+## When to Use & Alternatives
+
+- 配合 Field / FieldSet 统一处理表单提交、字段级错误汇总与校验状态
+
+| Alternative | When to Choose It Instead |
+| --- | --- |
+| [Field (表单字段)](/llms/components/field.md) | 只需单个带标签与错误提示的控件包装 |
+
 ## API Reference
 
 ### createFormHook

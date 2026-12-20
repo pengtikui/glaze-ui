@@ -15,6 +15,23 @@ npx shadcn@latest add @glaze/checkbox
 - **NPM Dependencies**: `@base-ui/react`, `@phosphor-icons/react`, `cn`
 - **Registry Dependencies**: `@glaze/style`
 
+## When to Use & Alternatives
+
+- 表单里的单条勾选（同意条款）或表格/列表的多选行
+- 父子级联需要半选（indeterminate）状态
+
+| Alternative | When to Choose It Instead |
+| --- | --- |
+| [Switch (开关)](/llms/components/switch.md) | 拨动后立即生效的系统设置开关 |
+| [CheckboxGroup (复选框组)](/llms/components/checkbox-group.md) | 一组关联多选项需要统一状态与全选联动 |
+| [RadioGroup (单选框组)](/llms/components/radio-group.md) | 只能从多个选项里选一个 |
+
+## Keyboard & Reduced Motion
+
+| Key | Action |
+| --- | --- |
+| `Space` | 切换选中 / 未选中状态 |
+
 ## API Reference
 
 ### Checkbox

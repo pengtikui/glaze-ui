@@ -14,6 +14,18 @@ npx shadcn@latest add @glaze/spark-chart
 - **NPM Dependencies**: `cn`, `recharts`
 - **Registry Dependencies**: `@glaze/chart`, `@glaze/tokens`
 
+## When to Use & Alternatives
+
+- 指标卡片、表格行或列表里无坐标轴的极简趋势缩略图
+
+| Alternative | When to Choose It Instead |
+| --- | --- |
+| [LineChart (折线图)](/llms/components/line-chart.md) | 需要坐标轴刻度、图例与逐点交互 Tooltip |
+
+## Keyboard & Reduced Motion
+
+- **Reduced Motion**: useChartAnimate 在系统减动效时关闭 Recharts 过渡动画
+
 ## API Reference
 
 ### SparkChart
@@ -59,6 +71,7 @@ import {
   ChartContainer,
   ChartTooltip,
   ChartTooltipContent,
+  useChartAnimate,
   useChartTheme,
   type ChartConfig,
 } from '@/components/ui/chart'
@@ -104,6 +117,7 @@ export function SparkChart({
 }: SparkChartProps) {
   const uid = React.useId().replace(/:/g, '')
   const theme = useChartTheme(tone)
+  const shouldAnimate = useChartAnimate(animate)
   const accent = color ?? (hue ? HUE_PALETTES[hue][500] : theme.tile.accent)
   const muted = mutedColor ?? (hue ? HUE_PALETTES[hue][100] : theme.tile.mutedBar)
 
@@ -162,7 +176,7 @@ export function SparkChart({
               fill={!highlightLast || barProps.index === lastIdx ? accent : muted}
             />
           )}
-          isAnimationActive={animate}
+          isAnimationActive={shouldAnimate}
           animationDuration={CHART_ANIMATION_DURATION}
           animationEasing={CHART_ANIMATION_EASING}
         />
@@ -189,7 +203,7 @@ export function SparkChart({
           fill={`url(#glaze-spark-${uid})`}
           dot={false}
           activeDot={{ r: 3.5, fill: accent, stroke: theme.tile.bg, strokeWidth: 1.5 }}
-          isAnimationActive={animate}
+          isAnimationActive={shouldAnimate}
           animationDuration={CHART_ANIMATION_DURATION}
           animationEasing={CHART_ANIMATION_EASING}
         />
@@ -210,7 +224,7 @@ export function SparkChart({
           strokeLinejoin="round"
           dot={false}
           activeDot={{ r: 3.5, fill: accent, stroke: theme.tile.bg, strokeWidth: 1.5 }}
-          isAnimationActive={animate}
+          isAnimationActive={shouldAnimate}
           animationDuration={CHART_ANIMATION_DURATION}
           animationEasing={CHART_ANIMATION_EASING}
         />

@@ -14,6 +14,14 @@ npx shadcn@latest add @glaze/ai-sources
 - **NPM Dependencies**: `@base-ui/react`, `@phosphor-icons/react`, `cn`
 - **Registry Dependencies**: `@glaze/motion`, `@glaze/style`, `@glaze/tokens`
 
+## When to Use & Alternatives
+
+- RAG 或联网搜索回答中的行内角标引用与底部来源列表
+
+| Alternative | When to Choose It Instead |
+| --- | --- |
+| [PreviewCard (悬停预览)](/llms/components/preview-card.md) | 通用页面链接的悬停预览卡片 |
+
 ## API Reference
 
 ### AiSources

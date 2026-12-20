@@ -46,28 +46,37 @@ const DEFAULT_ITEMS: SortableListItem[] = [
 function SortableRow({
   item,
   index,
+  total,
   committed,
+  grabbed,
+  onKeyboardAction,
 }: {
   item: SortableListItem
   index: number
+  total: number
   committed: boolean
+  grabbed: boolean
+  onKeyboardAction: (e: React.KeyboardEvent<HTMLButtonElement>, item: SortableListItem, index: number) => void
 }) {
   const { ref, handleRef, isDragging } = useSortable({ id: item.id, index })
+  const active = isDragging || grabbed
 
   return (
     <li
       ref={ref}
-      data-dragging={isDragging || undefined}
+      data-dragging={active || undefined}
       className={cn(
         'flex items-center gap-3 rounded-inner bg-glaze-n25 py-2.5 pr-4 pl-2 transition-[opacity,box-shadow] duration-150',
         'data-dragging:bg-glaze-n0 data-dragging:shadow-glaze-overlay data-dragging:ring-2 data-dragging:ring-glaze-periwinkle-300',
-        !committed && !isDragging && 'opacity-60',
+        !committed && !active && 'opacity-60',
       )}
     >
       <button
         ref={handleRef}
         type="button"
-        aria-label={`拖拽调整「${item.title}」的优先级`}
+        aria-pressed={grabbed}
+        aria-label={`拖拽或按空格调整「${item.title}」顺序，当前第 ${index + 1} / ${total} 位`}
+        onKeyDown={(e) => onKeyboardAction(e, item, index)}
         className="inline-flex h-9 w-7 shrink-0 cursor-grab touch-none items-center justify-center rounded-full text-glaze-n500 outline-none hover:text-glaze-n900 focus-visible:ring-2 focus-visible:ring-glaze-periwinkle-500 active:cursor-grabbing"
       >
         <DotsSixVertical size={18} weight="bold" />
@@ -111,7 +120,48 @@ export function SortableListBlock({
 }: SortableListBlockProps) {
   const toast = useToast()
   const [items, setItems] = React.useState(initialItems)
+  const [grabbedId, setGrabbedId] = React.useState<string | null>(null)
+  const [liveMessage, setLiveMessage] = React.useState('')
   const snapshot = React.useRef(items)
+
+  const handleKeyboardAction = React.useCallback(
+    (e: React.KeyboardEvent<HTMLButtonElement>, item: SortableListItem, index: number) => {
+      if (e.key === ' ' || e.key === 'Enter') {
+        e.preventDefault()
+        if (grabbedId === item.id) {
+          setGrabbedId(null)
+          setLiveMessage(`已放置「${item.title}」在第 ${index + 1} / ${items.length} 位`)
+        } else {
+          snapshot.current = items
+          setGrabbedId(item.id)
+          setLiveMessage(`已抓起「${item.title}」，按上下方向键移动，空格确认，Esc 取消`)
+        }
+        return
+      }
+      if (grabbedId !== item.id) return
+      if (e.key === 'Escape') {
+        e.preventDefault()
+        setItems(snapshot.current)
+        setGrabbedId(null)
+        setLiveMessage(`已取消移动「${item.title}」`)
+        return
+      }
+      if (e.key === 'ArrowUp' || e.key === 'ArrowDown') {
+        e.preventDefault()
+        const delta = e.key === 'ArrowUp' ? -1 : 1
+        const nextIndex = index + delta
+        if (nextIndex < 0 || nextIndex >= items.length) return
+        setItems((prev) => {
+          const copy = [...prev]
+          const [moved] = copy.splice(index, 1)
+          if (moved) copy.splice(nextIndex, 0, moved)
+          return copy
+        })
+        setLiveMessage(`「${item.title}」已移至第 ${nextIndex + 1} / ${items.length} 位`)
+      }
+    },
+    [grabbedId, items],
+  )
 
   // Walk the ranking top-down: an item is committed while the running total still fits.
   let used = 0
@@ -167,9 +217,20 @@ export function SortableListBlock({
             if (event.canceled) setItems(snapshot.current)
           }}
         >
+          <span className="sr-only" aria-live="polite" aria-atomic="true">
+            {liveMessage}
+          </span>
           <ol className="m-0 flex list-none flex-col gap-2 p-0">
             {items.map((item, index) => (
-              <SortableRow key={item.id} item={item} index={index} committed={committedIds.has(item.id)} />
+              <SortableRow
+                key={item.id}
+                item={item}
+                index={index}
+                total={items.length}
+                committed={committedIds.has(item.id)}
+                grabbed={grabbedId === item.id}
+                onKeyboardAction={handleKeyboardAction}
+              />
             ))}
           </ol>
         </DragDropProvider>

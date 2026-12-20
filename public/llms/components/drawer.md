@@ -15,6 +15,25 @@ npx shadcn@latest add @glaze/drawer
 - **NPM Dependencies**: `@base-ui/react`, `@phosphor-icons/react`, `cn`
 - **Registry Dependencies**: `@glaze/motion`, `@glaze/style`
 
+## When to Use & Alternatives
+
+- 承载详情侧栏、多条件筛选面板、配置表单或移动端底部操作面板
+- 通过 side（right / left / bottom / top）和 DrawerContent 的 className 控制尺寸
+
+| Alternative | When to Choose It Instead |
+| --- | --- |
+| [Dialog (对话框)](/llms/components/dialog.md) | 短平快的居中焦点任务 |
+| [Sidebar (侧边栏)](/llms/components/sidebar.md) | 需要常驻页面一侧、不遮挡主画布的导航栏 |
+
+## Keyboard & Reduced Motion
+
+| Key | Action |
+| --- | --- |
+| `Tab / Shift + Tab` | 焦点保持在抽屉内部 |
+| `Esc` | 关闭抽屉并归还焦点 |
+
+- **Reduced Motion**: 系统开启减动效时自动取消过渡与脉冲动画
+
 ## API Reference
 
 ### Drawer

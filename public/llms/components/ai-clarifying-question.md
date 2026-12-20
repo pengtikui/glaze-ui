@@ -14,6 +14,15 @@ npx shadcn@latest add @glaze/ai-clarifying-question
 - **NPM Dependencies**: `@phosphor-icons/react`, `cn`
 - **Registry Dependencies**: `@glaze/button`, `@glaze/input`, `@glaze/kbd`, `@glaze/motion`, `@glaze/style`
 
+## When to Use & Alternatives
+
+- Agent 执行前需求不明确时，在对话中给出结构化单选/多选/补充输入卡片让用户澄清
+
+| Alternative | When to Choose It Instead |
+| --- | --- |
+| [AiConfirmation (操作确认)](/llms/components/ai-confirmation.md) | 方案已确定，只需用户点击批准或拒绝 |
+| [AiSuggestions (建议与任务队列)](/llms/components/ai-suggestions.md) | 非阻塞的快捷追问气泡，点一下直接发消息 |
+
 ## API Reference
 
 ### AiClarifyingQuestion

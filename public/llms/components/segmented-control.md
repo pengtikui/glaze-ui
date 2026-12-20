@@ -15,6 +15,26 @@ npx shadcn@latest add @glaze/segmented-control
 - **NPM Dependencies**: `@base-ui/react`, `cn`
 - **Registry Dependencies**: `@glaze/style`
 
+## When to Use & Alternatives
+
+- 2–5 个互斥视图、周期或筛选条件的即时切换（如 日 / 周 / 月）
+- 作为工具栏或卡片头部的紧凑状态切换器
+
+| Alternative | When to Choose It Instead |
+| --- | --- |
+| [Tabs (标签页)](/llms/components/tabs.md) | 每个选项对应一块独立的内容面板（TabPanel） |
+| [RadioGroup (单选框组)](/llms/components/radio-group.md) | 表单内提交单选值，且选项带多行说明 |
+| [Select (下拉选择)](/llms/components/select.md) | 选项超过 5 个或文字较长，放不下横排胶囊 |
+
+## Keyboard & Reduced Motion
+
+| Key | Action |
+| --- | --- |
+| `← / →` | 在相邻分段间移动焦点并切换 |
+| `Home / End` | 跳到首尾分段 |
+
+- **Reduced Motion**: 系统开启减动效时自动取消过渡与脉冲动画
+
 ## API Reference
 
 ### SegmentedControl

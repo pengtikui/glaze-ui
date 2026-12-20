@@ -14,6 +14,15 @@ npx shadcn@latest add @glaze/sidebar
 - **NPM Dependencies**: `@base-ui/react`, `@phosphor-icons/react`, `cn`
 - **Registry Dependencies**: `@glaze/button`, `@glaze/motion`, `@glaze/popover`, `@glaze/skeleton`, `@glaze/style`, `@glaze/tooltip`
 
+## When to Use & Alternatives
+
+- 应用级持久左侧导航栏，支持折叠收起与移动端自动切换为抽屉
+
+| Alternative | When to Choose It Instead |
+| --- | --- |
+| [Drawer (抽屉)](/llms/components/drawer.md) | 临时打开、用完即关的详情或筛选侧栏 |
+| [NavigationMenu (导航菜单)](/llms/components/navigation-menu.md) | 页面顶部的横向站点导航 |
+
 ## API Reference
 
 ### useSidebar

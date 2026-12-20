@@ -15,6 +15,22 @@ npx shadcn@latest add @glaze/collapsible
 - **NPM Dependencies**: `@base-ui/react`, `@phosphor-icons/react`, `cn`
 - **Registry Dependencies**: `@glaze/style`
 
+## When to Use & Alternatives
+
+- 单个「高级设置」「更多筛选」「展开详情」的局部显隐控制
+
+| Alternative | When to Choose It Instead |
+| --- | --- |
+| [Accordion (折叠面板)](/llms/components/accordion.md) | 多组平级折叠项需要统一编排或手风琴互斥 |
+
+## Keyboard & Reduced Motion
+
+| Key | Action |
+| --- | --- |
+| `Enter / Space` | 切换展开 / 收起状态 |
+
+- **Reduced Motion**: 系统开启减动效时自动取消过渡与脉冲动画
+
 ## API Reference
 
 ### Collapsible

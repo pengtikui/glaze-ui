@@ -14,6 +14,15 @@ npx shadcn@latest add @glaze/stepper
 - **NPM Dependencies**: `@phosphor-icons/react`, `cn`
 - **Registry Dependencies**: `@glaze/style`, `@glaze/tile`, `@glaze/tokens`
 
+## When to Use & Alternatives
+
+- 多步骤向导、审批节点或导入流程，明确当前所处步骤与完成状态
+
+| Alternative | When to Choose It Instead |
+| --- | --- |
+| [Timeline (时间轴)](/llms/components/timeline.md) | 展示已发生的日志事件流而非流程进度 |
+| [Tabs (标签页)](/llms/components/tabs.md) | 各个面板无先后依赖，可任意自由跳转 |
+
 ## API Reference
 
 ### Stepper

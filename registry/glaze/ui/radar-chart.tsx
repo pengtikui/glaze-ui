@@ -18,6 +18,7 @@ import {
   ChartTooltipContent,
   chartLegendOrder,
   resolveSeriesColor,
+  useChartAnimate,
   useChartHiddenKeys,
   useChartTheme,
   type ChartConfig,
@@ -75,6 +76,7 @@ export function RadarChart({
   ...props
 }: RadarChartProps) {
   const theme = useChartTheme(tone)
+  const shouldAnimate = useChartAnimate(animate)
   const [hiddenKeys, toggleKey] = useChartHiddenKeys()
 
   const resolvedSeries = React.useMemo(
@@ -100,10 +102,24 @@ export function RadarChart({
     return out
   }, [config, resolvedSeries])
 
+  const a11ySummary = React.useMemo(
+    () =>
+      data.map((row) => {
+        const record = row as Record<string, unknown>
+        const label = String(record[angleKey] ?? '')
+        const parts = resolvedSeries
+          .filter((s) => !hiddenKeys.has(s.dataKey) && record[s.dataKey] !== undefined)
+          .map((s) => `${s.resolvedLabel} ${String(record[s.dataKey])}${s.unit ? ` ${s.unit}` : ''}`)
+        return `${label}：${parts.join('，')}`
+      }),
+    [data, angleKey, resolvedSeries, hiddenKeys],
+  )
+
   return (
     <ChartContainer
       config={mergedConfig}
       tone={tone}
+      a11ySummary={a11ySummary}
       className={cn('aspect-auto', showLegend ? 'h-68' : 'h-60', className)}
       {...props}
     >
@@ -151,7 +167,7 @@ export function RadarChart({
             fillOpacity={s.fillOpacity ?? 0.22}
             dot={{ r: 3, fill: s.resolvedColor, strokeWidth: 0 }}
             activeDot={{ r: 4.5, fill: s.resolvedColor, stroke: theme.tile.bg, strokeWidth: 2 }}
-            isAnimationActive={animate}
+            isAnimationActive={shouldAnimate}
             animationDuration={CHART_ANIMATION_DURATION}
             animationEasing={CHART_ANIMATION_EASING}
           />

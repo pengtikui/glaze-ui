@@ -159,6 +159,153 @@ npx shadcn@latest add @glaze/page-mail-desk
 - `PRESS_SCALE` (`0.97`) is ONLY for standalone compact actions (`Button`, `Toggle`, `Checkbox`, `Radio`, `ToolbarButton`). NEVER scale popup triggers, `Select`, `Tabs`, `Switch`, or `Tile`.
 - Duration tiers: Fast `150ms/120ms` (popups & press), Base `200ms/150ms` (tabs, switch, dialog, accordion), Emphasized `300ms/220ms` (drawer) & `360ms` (3D stacked toast).
 
+## Accessibility & Reduced Motion Contract
+- **Reduced Motion**: CSS transitions/keyframes disable under `@media (prefers-reduced-motion: reduce)`; `motion/react` components check `useReducedMotion()`; Recharts charts check `useChartAnimate(animate)` from `@/components/ui/chart` so SVG animations turn off automatically.
+- **Chart Keyboard Reading**: `ChartContainer` accepts `a11ySummary` (wired into `LineChart`, `AreaChart`, `BarChart`, `PieChart`, `RadarChart`, `ComposedChart`, `WaterfallChart`) so keyboard users can focus a chart and step through data points with `←` / `→` / `Home` / `End` / `Esc`, announced via `aria-live="polite"`.
+- **Drag-and-Drop Keyboard Reordering**: `SortableListBlock` and `KanbanBoardBlock` support `Space` to pick up / confirm, `↑` / `↓` to reorder, `←` / `→` to move across columns (Kanban), and `Esc` to cancel, with `aria-live="polite"` status announcements.
+
+---
+
+# Glaze Component Selection Guide & Keyboard Contract
+
+> Quick decision tables for choosing between similar Glaze components, plus runtime keyboard and reduced-motion guarantees.
+
+## Selection & Menus (选择与菜单)
+
+| Component | Best For | Avoid / Pick Instead |
+| --- | --- | --- |
+| [Select (下拉选择)](/llms/components/select.md) | 5–15 个固定表单单选项，无需搜索 | 选项超 15 个需要过滤，或需要多选标签（用 Combobox） |
+| [Combobox (可搜索下拉)](/llms/components/combobox.md) | 大列表搜索单选，或芯片多选标签（ComboboxTagInput） | 允许用户输入列表外的任意自由文本（用 Autocomplete） |
+| [Autocomplete (自动补全)](/llms/components/autocomplete.md) | 自由文本输入 + 联想建议 | 必须限定在固定候选项内（用 Combobox / Select） |
+| [Menu (下拉菜单)](/llms/components/menu.md) | 点击按钮展开操作命令与子菜单 | 作为表单取值字段回显当前选中值（用 Select） |
+| [ContextMenu (右键菜单)](/llms/components/context-menu.md) | 表格行、节点、画布的右键操作 | 需要页面可见按钮方便触屏点击（用 Menu） |
+| [Command (命令面板)](/llms/components/command.md) | ⌘K 全局搜索、跳转与命令执行面板 | 表单里单个字段的下拉筛选（用 Combobox） |
+| [Menubar (菜单栏)](/llms/components/menubar.md) | 桌面工作台顶部的多组水平命令菜单栏 | 营销/文档站的多列站点导航（用 NavigationMenu） |
+| [NavigationMenu (导航菜单)](/llms/components/navigation-menu.md) | 站点顶部横向导航与多列下拉面板 | 应用左侧持久展开目录（用 Sidebar） |
+
+## Overlays & Popups (浮层与遮罩)
+
+| Component | Best For | Avoid / Pick Instead |
+| --- | --- | --- |
+| [Dialog (对话框)](/llms/components/dialog.md) | 居中专注表单或短任务，允许点遮罩/Esc 取消 | 高风险不可逆删除确认（用 AlertDialog） |
+| [AlertDialog (确认对话框)](/llms/components/alert-dialog.md) | 破坏性确认，禁止点遮罩关闭 | 普通可取消表单弹窗（用 Dialog） |
+| [Drawer (抽屉)](/llms/components/drawer.md) | 详情侧栏、长筛选器或移动端底部面板 | 常驻左侧不遮挡主画布的导航（用 Sidebar） |
+| [Popover (气泡卡片)](/llms/components/popover.md) | 就近弹出含表单、滑块或按钮的交互卡片 | 只有一行只读文字说明（用 Tooltip） |
+| [PreviewCard (悬停预览)](/llms/components/preview-card.md) | 悬停链接/用户名预览只读摘要卡片 | 弹层内有按钮或输入框（用 Popover） |
+| [Tooltip (文字提示)](/llms/components/tooltip.md) | 图标按钮或截断文本的一行纯文字解释 | 包含链接、按钮或多段内容（用 Popover / PreviewCard） |
+
+## Feedback, Status & Bulk Actions (提示、状态与批量反馈)
+
+| Component | Best For | Avoid / Pick Instead |
+| --- | --- | --- |
+| [Alert (提示横幅)](/llms/components/alert.md) | 页面或区块内持久展示的系统通知、告警与校验摘要 | 几秒自动消失的操作成功反馈（用 Toast） |
+| [Toast (通知)](/llms/components/toast.md) | 操作完成后的轻量浮层通知与撤回动作 | 必须停留在页面里持续提醒（用 Alert） |
+| [ActionBar (批量操作栏)](/llms/components/action-bar.md) | 多选表格/列表后的底部悬浮批量操作条（支持页面/容器级） | 顶部常驻工具栏（用 Toolbar） |
+| [EmptyState (空状态)](/llms/components/empty-state.md) | 列表、搜索、对话无数据时的统一占位与引导动作 | 数据尚未加载完成（用 Skeleton） |
+| [Skeleton (骨架屏)](/llms/components/skeleton.md) | 异步加载期间按真实布局占位 | 可显示具体百分比的任务进度（用 Progress） |
+| [Progress (进度条)](/llms/components/progress.md) | 有起止点的进行中任务进度（上传、构建、同步） | 静态配额、容量占用或评分（用 Meter） |
+| [Meter (计量条)](/llms/components/meter.md) | 静态区间占用比例与水位（磁盘、配额、CPU） | 动态推进直到 100% 的任务（用 Progress） |
+| [StatusPill (状态标签)](/llms/components/status-pill.md) | 5 种语义状态胶囊（正常/注意/异常/信息/停用） | 无状态语义的分类标签（用 HueTag） |
+| [HueTag (彩色标签)](/llms/components/hue-tag.md) | 9 色系分类、部门或内容标签 | 表达告警/成功/失败状态（用 StatusPill） |
+
+## Buttons, Booleans & Pickers (按钮、开关与选项切换)
+
+| Component | Best For | Avoid / Pick Instead |
+| --- | --- | --- |
+| [Button (按钮)](/llms/components/button.md) | 常规触发动作与 ButtonGroup 拼接组 | 高风险防误触操作（用 HoldButton）或纯复制（用 CopyButton） |
+| [HoldButton (长按确认按钮)](/llms/components/hold-button.md) | 高危不可逆操作的原地长按确认 | 需要展示详细风险说明或输入确认词（用 AlertDialog） |
+| [CopyButton (复制按钮)](/llms/components/copy-button.md) | 一键复制文本并带已复制状态反馈 | 普通提交或跳转操作（用 Button） |
+| [Switch (开关)](/llms/components/switch.md) | 拨动即生效的二态设置项 | 需提交表单生效或列表多选（用 Checkbox） |
+| [Checkbox (复选框)](/llms/components/checkbox.md) | 表单单项勾选、表格多选行与父子半选态 | 即时生效的系统设置开关（用 Switch） |
+| [RadioGroup (单选框组)](/llms/components/radio-group.md) | 2–6 个平铺可见的表单互斥单选项 | 卡片头部紧凑切换（用 SegmentedControl）或选项过多（用 Select） |
+| [SegmentedControl (分段选择)](/llms/components/segmented-control.md) | 2–5 个短标签的胶囊式即时视图/周期切换 | 每个选项对应独立内容面板（用 Tabs） |
+| [ToggleGroup (切换按钮组)](/llms/components/toggle-group.md) | 工具栏内一组紧凑图标/文字状态切换 | 表单文字多选列表（用 CheckboxGroup） |
+
+## Inputs & Form Controls (输入与表单控件)
+
+| Component | Best For | Avoid / Pick Instead |
+| --- | --- | --- |
+| [Input (输入框)](/llms/components/input.md) | 单行文本、搜索框与前后缀组合（InputGroup） | 多行文本（用 Textarea）或有步长边界的数值（用 NumberField） |
+| [Textarea (多行输入框)](/llms/components/textarea.md) | 多行备注与长文本表单字段 | AI 聊天底部复合输入区（用 AiPromptInput） |
+| [NumberField (数字输入框)](/llms/components/number-field.md) | 带步长、范围限制和微调按钮的精确数值 | 区间直觉拖动（用 Slider）或纯数字字符串如手机号（用 Input） |
+| [OTPField (验证码输入框)](/llms/components/otp-field.md) | 固定位数的验证码 / 动态口令分格输入 | 非定长文本或密码（用 Input） |
+| [InlineEdit (行内编辑)](/llms/components/inline-edit.md) | 阅读为主、点击原地修改的标题或备注 | 常规始终可编辑的表单页（用 Input） |
+| [Slider (滑块)](/llms/components/slider.md) | 连续范围或刻度（SliderMarks）的单点/区间拖动 | 需精确逐位输入大跨度数字（用 NumberField） |
+| [DatePicker (日期选择)](/llms/components/date-picker.md) | 表单里点击弹出的单日或日期区间选择 | 日历需常驻平铺在页面内（用 Calendar） |
+| [Calendar (日历)](/llms/components/calendar.md) | 预约页或日程侧栏直接展示月历网格 | 普通表单字段输入日期（用 DatePicker） |
+| [FileUpload (文件上传)](/llms/components/file-upload.md) | 拖拽上传、类型大小校验与文件队列管理 | AI 聊天框内随消息附加文件（用 AiPromptInput） |
+
+## Navigation, Flows & Structured Data (导航、层级与结构化数据)
+
+| Component | Best For | Avoid / Pick Instead |
+| --- | --- | --- |
+| [Tabs (标签页)](/llms/components/tabs.md) | 同页面内切换互斥的独立内容面板 | 父子路径导航（用 Breadcrumb）或可同时展开多项（用 Accordion） |
+| [Accordion (折叠面板)](/llms/components/accordion.md) | 多组平级可展开/收起的分段内容 | 单个独立折叠区（用 Collapsible） |
+| [Collapsible (折叠区)](/llms/components/collapsible.md) | 单个「高级选项 / 展开更多」控制 | 多组手风琴联动（用 Accordion） |
+| [Stepper (步骤条)](/llms/components/stepper.md) | 有先后顺序的向导、导入或审批进度步骤 | 记录已发生的动态日志（用 Timeline） |
+| [Timeline (时间轴)](/llms/components/timeline.md) | 按时间排列的发布记录、物流轨迹或审计流 | 引导用户逐步完成的线性流程（用 Stepper） |
+| [Table (表格)](/llms/components/table.md) | 轻量静态二维表格展示 | 需排序、筛选、分页与多选批量操作（用 DataTable） |
+| [DataTable (数据表格)](/llms/components/data-table.md) | 中后台完整列表（排序/过滤/分页/列开关/ActionBar） | 简单无交互展示表（用 Table） |
+| [KeyValueList (属性列表)](/llms/components/key-value-list.md) | 单对象属性列表，内置复制与脱敏密钥显隐 | 嵌套未知结构的原始 JSON 调试（用 JsonViewer） |
+| [JsonViewer (JSON 查看器)](/llms/components/json-viewer.md) | 带类型着色、折叠计数与 JSONPath 复制的载荷调试 | 面向业务用户的扁平属性展示（用 KeyValueList） |
+| [TreeView (树形视图)](/llms/components/tree-view.md) | 文件树、组织树等多级不规则层级浏览 | 固定一两级应用导航（用 Sidebar） |
+
+## Charts & DataViz (图表选型)
+
+| Component | Best For | Avoid / Pick Instead |
+| --- | --- | --- |
+| [LineChart (折线图)](/llms/components/line-chart.md) | 连续时间趋势、多线对比与事件标注（annotations） | 离散分类对比（用 BarChart）或极简卡片缩略线（用 SparkChart） |
+| [AreaChart (面积图)](/llms/components/area-chart.md) | 累计规模、流量体量或堆叠面积趋势 | 多条线频繁交叉导致视觉遮挡（用 LineChart） |
+| [BarChart (柱状图)](/llms/components/bar-chart.md) | 离散分类、分组/堆叠与横向排行榜 | 展示期初到期末的正负增减桥（用 WaterfallChart） |
+| [ComposedChart (组合图)](/llms/components/composed-chart.md) | 柱状 + 折线等混合类型或双轴指标同图对比 | 所有指标同类型同量纲（用 BarChart / LineChart） |
+| [PieChart (饼图)](/llms/components/pie-chart.md) | 2–6 个分类占整体的比例构成（推荐 Donut） | 分类超 6 个（用 BarChart / TreemapChart） |
+| [RadialChart (环形进度与仪表盘)](/llms/components/radial-chart.md) | 单/多目标完成百分比环形进度或半圆仪表盘 | 紧凑一行对比目标线与多段区间（用 BulletChart） |
+| [BulletChart (子弹图)](/llms/components/bullet-chart.md) | 紧凑一行内同时对比实际值、目标线与优/良/差阈值 | 无目标线的简单进度（用 Meter / Progress） |
+| [WaterfallChart (瀑布图)](/llms/components/waterfall-chart.md) | 利润桥、ARR 变动或预算正负增减拆解 | 无累计关系的普通并列分类（用 BarChart） |
+| [FunnelChart (漏斗图)](/llms/components/funnel-chart.md) | 单链条严格递减的阶段转化与步进转化率 | 多来源汇聚与多分支分流（用 SankeyChart） |
+| [SankeyChart (桑基图)](/llms/components/sankey-chart.md) | 多阶段多分支的流量、资金或能耗流向占比 | 交互式系统架构节点拓扑（用 TopologyCanvas） |
+| [TreemapChart (矩形树图)](/llms/components/treemap-chart.md) | 在矩形内展示大量分类或层级占比体量 | 分类很少（用 PieChart）或强调精确排名（用 BarChart） |
+| [HeatmapChart (热力图)](/llms/components/heatmap-chart.md) | 日历活跃度、星期×时段负载或相关性矩阵 | 横纵轴为连续实数散点（用 ScatterChart） |
+| [ScatterChart (散点图)](/llms/components/scatter-chart.md) | 双连续变量相关性、聚类与三维气泡大小 | 离散网格密度热点（用 HeatmapChart） |
+| [RadarChart (雷达图)](/llms/components/radar-chart.md) | 3–8 维综合能力画像与多对象对比 | 维度超过 8 个（用 BarChart） |
+| [SparkChart (迷你图)](/llms/components/spark-chart.md) | KPI 卡片或表格行内的极简无轴趋势线 | 需要坐标轴与交互 Tooltip（用 LineChart / AreaChart） |
+
+## AI Conversation, Reasoning & Observability (AI 对话、推理与可观测性)
+
+| Component | Best For | Avoid / Pick Instead |
+| --- | --- | --- |
+| [AiConversation (AI 对话)](/llms/components/ai-conversation.md) | AI 对话消息流、自动贴底滚动与多分支切换 | 工程视角的嵌套调用耗时分析（用 AiTraceWaterfall） |
+| [AiPromptInput (AI 输入框)](/llms/components/ai-prompt-input.md) | 对话底部复合输入（多行/附件/模式/发送停止） | 普通表单多行文本（用 Textarea） |
+| [AiReasoning (AI 推理过程)](/llms/components/ai-reasoning.md) | 单段流式思考文本，结束后自动折叠 | 结构化多阶段步骤（用 AiChainOfThought） |
+| [AiChainOfThought (AI 思考步骤)](/llms/components/ai-chain-of-thought.md) | 面向用户的有序思考与检索步骤清单 | 精确到毫秒的父子 Span 耗时瀑布流（用 AiTraceWaterfall） |
+| [AiTraceWaterfall (AI 执行瀑布流)](/llms/components/ai-trace-waterfall.md) | Agent 调试瀑布流：嵌套层级、偏移耗时条与状态 | 对话里单次工具入参/出参展示（用 AiToolCall） |
+| [AiToolCall (AI 工具调用)](/llms/components/ai-tool-call.md) | 对话流中单次工具调用的状态、入参与返回结果 | 执行前需等待人类审批（用 AiConfirmation） |
+| [AiPlan (执行计划)](/llms/components/ai-plan.md) | Agent 执行前给出可勾选进度的分步计划 | 事后回放思考轨迹（用 AiChainOfThought） |
+| [AiSources (引用来源)](/llms/components/ai-sources.md) | RAG 与搜索回答的行内角标与来源引用列表 | 普通外链悬停卡片（用 PreviewCard） |
+| [AiSuggestions (建议与任务队列)](/llms/components/ai-suggestions.md) | 开场引导词、快捷追问与任务队列条 | 阻塞式多选需求澄清（用 AiClarifyingQuestion） |
+| [AiContextMeter (上下文用量与模型选择)](/llms/components/ai-context-meter.md) | 上下文 Token 占用明细与模型选择器 | 普通数值占比条（用 Meter） |
+| [AiVoice (AI 语音交互)](/llms/components/ai-voice.md) | 实时语音录音波形、状态与麦克风控制 | 纯文本对话输入（用 AiPromptInput） |
+
+## AI Approval, Artifacts & Guardrails (AI 审批、产物与安全护栏)
+
+| Component | Best For | Avoid / Pick Instead |
+| --- | --- | --- |
+| [AiConfirmation (操作确认)](/llms/components/ai-confirmation.md) | 对话内高风险命令或外发操作的批准/拒绝审批 | 多文件代码补丁逐行审查（用 AiDiffReview） |
+| [AiClarifyingQuestion (AI 澄清提问)](/llms/components/ai-clarifying-question.md) | 信息不足时结构化追问用户单选/多选/补充偏好 | 方案已定只需批准或拒绝（用 AiConfirmation） |
+| [AiDiffReview (AI 补丁审查)](/llms/components/ai-diff-review.md) | AI 编程补丁的逐行增删 diff 与按文件接受/拒绝 | 展示单段只读代码或终端输出（用 AiCodeBlock） |
+| [AiArtifact (产物预览)](/llms/components/ai-artifact.md) | 带独立头部、预览/源码切换与复制的生成产物面板 | 消息内嵌的一小段代码（用 AiCodeBlock） |
+| [AiCodeBlock (代码块与终端)](/llms/components/ai-code-block.md) | 代码片段与命令行终端输出块 | 需要折叠检索的 JSON 载荷（用 JsonViewer） |
+| [AiGuardrail (AI 安全护栏)](/llms/components/ai-guardrail.md) | 内容安全、PII 脱敏、越权拦截与合规审查标记 | 普通系统通知横幅（用 Alert） |
+
+## Keyboard & Reduced-Motion Runtime Contract
+
+| Surface | Keyboard Interaction | Reduced Motion & Live Region |
+| --- | --- | --- |
+| Base UI Overlays (`Dialog`, `AlertDialog`, `Drawer`, `Popover`, `Menu`, `Select`, `Combobox`) | Focus trap, arrow navigation, `Esc` dismiss & focus restore | CSS transitions disabled under `prefers-reduced-motion: reduce` |
+| Recharts Charts (`LineChart`, `AreaChart`, `BarChart`, `PieChart`, `RadarChart`, `ComposedChart`, `WaterfallChart`) | Focus chart → `←` / `→` step points, `Home` / `End` jump, `Esc` clear | `useChartAnimate` turns off Recharts animation; `aria-live="polite"` narrates focused point |
+| Drag & Drop Blocks (`SortableListBlock`, `KanbanBoardBlock`) | `Space` pick up / drop, `↑` / `↓` reorder, `←` / `→` cross-column (Kanban), `Esc` cancel | `aria-live="polite"` announces pick-up, move, drop, and cancel |
+| Motion Components (`ActionBar`, `RollingNumber`, `AiTraceWaterfall`, `AiVoice`, `PowerFlowCard`) | Standard focus & button/key activation | `useReducedMotion()` switches to instant transitions or static frames |
+
 ---
 
 # Glaze 19 Full Application Pages
@@ -407,6 +554,8 @@ Cards are specialized Bento components on the same dimension as UI components. I
 - Install: `npx shadcn@latest add @glaze/tile`
 - Import: `import { useTileTheme, Tile } from '@/components/ui/tile'`
 - Registry Deps: @glaze/style, @glaze/tokens
+- When to use: 作为仪表盘或业务页面的卡片容器，靠底色与页面背景区分层级；需要随底色自动适配内部文字与玻璃层对比度（useTileTheme）
+- Alternatives: Grid (需要 4 列自适应密排栅格来摆放多张 Tile)；Dialog (需要中断当前流程的居中浮层)；Popover (需要贴着触发按钮弹出的局部浮层)
 
 **Tile Props:**
 - `tone: TileTone` = 'white' — 底色
@@ -422,6 +571,8 @@ Cards are specialized Bento components on the same dimension as UI components. I
 - Install: `npx shadcn@latest add @glaze/status-pill`
 - Import: `import { StatusPill } from '@/components/ui/status-pill'`
 - Registry Deps: @glaze/style, @glaze/tokens
+- When to use: 表达 5 种固定业务状态：正常、注意、异常、信息、停用；列表行、表格状态列或卡片标题旁的语义状态标记
+- Alternatives: HueTag (分类、标签或品牌主题，不带告警/成功语义)；StatusDot (空间紧凑，仅用圆点表示在线或告警状态)；CountBadge (只需展示数字角标或未读数)
 
 **StatusPill Props:**
 - `status: Status` (required)
@@ -436,6 +587,8 @@ Cards are specialized Bento components on the same dimension as UI components. I
 - Install: `npx shadcn@latest add @glaze/hue-tag`
 - Import: `import { HueTag } from '@/components/ui/hue-tag'`
 - Registry Deps: @glaze/style, @glaze/tokens
+- When to use: 按 9 种柔彩色区分分类、部门、环境或内容标签；展示非状态语义的只读元信息
+- Alternatives: StatusPill (表达正常/警告/错误/信息/停用语义)；Toggle (标签需要点击切换筛选选中态)；Combobox (需要输入并增删多个标签（ComboboxTagInput）)
 
 **HueTag Props:**
 - `hue: Hue` = 'periwinkle'
@@ -450,6 +603,8 @@ Cards are specialized Bento components on the same dimension as UI components. I
 - Install: `npx shadcn@latest add @glaze/status-dot`
 - Import: `import { StatusDot } from '@/components/ui/status-dot'`
 - Registry Deps: @glaze/style, @glaze/tokens
+- When to use: 头像、节点或设备名旁紧凑表示在线、告警、离线状态；需要轻量呼吸动画提示实时运行中
+- Alternatives: StatusPill (需要文字直接说明状态含义)；CountBadge (需要表达具体数量)
 
 **StatusDot Props:**
 - `status: Status` = 'normal'
@@ -464,6 +619,8 @@ Cards are specialized Bento components on the same dimension as UI components. I
 - Install: `npx shadcn@latest add @glaze/count-badge`
 - Import: `import { CountBadge } from '@/components/ui/count-badge'`
 - Registry Deps: @glaze/style, @glaze/tokens
+- When to use: 菜单项、标签页或消息入口旁展示未读数与条目数
+- Alternatives: StatusPill (表达状态文字而非纯数字)；RollingNumber (大号 KPI 数字变化时需要平滑滚动过渡)
 
 **CountBadge Props:**
 - `count: number | string` (required)
@@ -475,6 +632,8 @@ Cards are specialized Bento components on the same dimension as UI components. I
 - Install: `npx shadcn@latest add @glaze/item-icon`
 - Import: `import { ItemIcon } from '@/components/ui/item-icon'`
 - Registry Deps: @glaze/style, @glaze/tile, @glaze/tokens
+- When to use: 列表行、设置项或卡片次级标题旁的 14–20px 小图标容器（配 Phosphor 图标）
+- Alternatives: FeatureIcon (24px 以上卡片主图标、功能入口或空状态（配 Glaze 釉面图标）)；Avatar (展示人物头像或团队徽标)
 
 **ItemIcon Props:**
 - `hue: Hue | 'neutral'` = 'sky' — 颜色；放在深色卡片上时自动改为半透明白底
@@ -489,6 +648,8 @@ Cards are specialized Bento components on the same dimension as UI components. I
 - Install: `npx shadcn@latest add @glaze/feature-icon`
 - Import: `import { FeatureIcon } from '@/components/ui/feature-icon'`
 - Registry Deps: @glaze/glaze-icon, @glaze/style, @glaze/tile, @glaze/tokens
+- When to use: 卡片主视觉、功能入口、应用图标或空状态 / 结果页（24px 以上）；配合 @glaze/icon-<name> 釉面图标并跟随 9 种柔彩色
+- Alternatives: ItemIcon (控件内或列表行的 14–20px 小图标)；Avatar (展示真实用户或组织头像)
 
 **FeatureIcon Props:**
 - `icon: GlazeIconComponent | React.ReactElement | string` (required) — `@/components/icons/<名字>` 导出的图标组件，例如 `WalletIcon`。 没有合适的图标时，可以传 Phosphor 图标元素（建议 `weight="duotone"`） 或一两个字，底托、颜色和尺寸照常处理。
@@ -507,6 +668,8 @@ Cards are specialized Bento components on the same dimension as UI components. I
 - Install: `npx shadcn@latest add @glaze/textarea`
 - Import: `import { Textarea } from '@/components/ui/textarea'`
 - Registry Deps: @glaze/motion, @glaze/style
+- When to use: 多行说明、评论、原因填写或长文本表单字段
+- Alternatives: Input (单行文本输入)；AiPromptInput (AI 对话底部带附件、模式和发送键的复合输入框)
 
 **Textarea Props:**
 - `surface: 'soft' | 'white'` = 'soft' — 底色：soft 放在白卡上，white 放在页面背景上
@@ -518,6 +681,9 @@ Cards are specialized Bento components on the same dimension as UI components. I
 - Import: `import { SegmentedControl, SegmentedControlItem, SegmentedControlBadge } from '@/components/ui/segmented-control'`
 - Base UI: `@base-ui/react/tabs` (https://base-ui.com/react/components/tabs)
 - Registry Deps: @glaze/style
+- When to use: 2–5 个互斥视图、周期或筛选条件的即时切换（如 日 / 周 / 月）；作为工具栏或卡片头部的紧凑状态切换器
+- Alternatives: Tabs (每个选项对应一块独立的内容面板（TabPanel）)；RadioGroup (表单内提交单选值，且选项带多行说明)；Select (选项超过 5 个或文字较长，放不下横排胶囊)
+- Keys: `← / →` 在相邻分段间移动焦点并切换 · `Home / End` 跳到首尾分段
 
 **SegmentedControl Props:**
 - `options: SegmentedOption<T>[]` — 选项数据；也可以直接把 SegmentedControlItem 写成 children
@@ -536,6 +702,8 @@ Cards are specialized Bento components on the same dimension as UI components. I
 - Install: `npx shadcn@latest add @glaze/skeleton`
 - Import: `import { Skeleton, SkeletonText } from '@/components/ui/skeleton'`
 - Registry Deps: @glaze/style, @glaze/tile, @glaze/tokens
+- When to use: 已知目标布局结构的异步加载占位，减少内容到达后的抖动；放在任意柔彩或深色 Tile 内自动适配占位底色
+- Alternatives: Progress (可量化完成百分比的任务（上传、导入、导出）)；EmptyState (加载已完成但结果为空)
 
 **Skeleton Props:**
 - `variant: SkeletonVariant` = 'pulse' — 动效方式：pulse 呼吸闪烁，shimmer 扫光
@@ -553,6 +721,8 @@ Cards are specialized Bento components on the same dimension as UI components. I
 - Install: `npx shadcn@latest add @glaze/empty-state`
 - Import: `import { EmptyState, EmptyStateIcon, EmptyStateTitle, EmptyStateDescription, EmptyStateActions } from '@/components/ui/empty-state'`
 - Registry Deps: @glaze/feature-icon, @glaze/icon-inbox, @glaze/style, @glaze/tile, @glaze/tokens
+- When to use: 列表、表格、搜索结果或对话无内容时的占位提示与下一步操作；统一替代手写的居中空态块
+- Alternatives: Alert (页面已有主内容，只需顶部提示警告或错误信息)；Skeleton (数据仍在加载中，尚未确定为空)
 
 **EmptyState Props:**
 - `size: EmptyStateSize` = 'md' — 尺寸：sm 适合表格或紧凑卡片，md 为默认，lg 适合整页
@@ -584,6 +754,8 @@ Cards are specialized Bento components on the same dimension as UI components. I
 - Install: `npx shadcn@latest add @glaze/rolling-number`
 - Import: `import { RollingNumber } from '@/components/ui/rolling-number'`
 - Registry Deps: @glaze/tokens
+- When to use: 实时看板、价格、计数器或 KPI 数值变化时的平滑数字过渡；自动按当前值推断小数位数并保持等宽不抖动
+- Alternatives: CountBadge (导航或标签旁的小号静态角标数)
 
 **RollingNumber Props:**
 - `value: number` (required) — 要展示的数值，变化时平滑滚动过渡
@@ -602,6 +774,8 @@ Cards are specialized Bento components on the same dimension as UI components. I
 - Install: `npx shadcn@latest add @glaze/key-value-list`
 - Import: `import { KeyValueList, KeyValueItem, KeyValueLabel, KeyValueValue, KeyValueSecret } from '@/components/ui/key-value-list'`
 - Registry Deps: @glaze/copy-button, @glaze/motion, @glaze/style, @glaze/tile
+- When to use: 展示对象详情、工单属性、环境配置或含密钥的只读键值对；内置复制与脱敏密钥显隐（KeyValueSecret）
+- Alternatives: Table (展示多行同构记录的二维对比)；JsonViewer (展示嵌套层级未知的原始 JSON 载荷)
 
 **KeyValueList Props:**
 - `layout: KeyValueLayout` = 'list' — 布局方式：list 逐行分隔，grid 两列紧凑排列
@@ -623,6 +797,8 @@ Cards are specialized Bento components on the same dimension as UI components. I
 - Install: `npx shadcn@latest add @glaze/json-viewer`
 - Import: `import { JsonViewer } from '@/components/ui/json-viewer'`
 - Registry Deps: @glaze/copy-button, @glaze/style
+- When to use: 调试面板、Webhook 载荷、API 响应或工具调用原始参数查看；需要按节点折叠与复制 JSONPath
+- Alternatives: KeyValueList (扁平、面向业务用户的属性列表)；AiCodeBlock (展示整段源码或命令行输出)
 
 **JsonViewer Props:**
 - `data: unknown` (required) — 要展示的任意 JSON 数据
@@ -639,6 +815,9 @@ Cards are specialized Bento components on the same dimension as UI components. I
 - Import: `import { Button, ButtonGroup } from '@/components/ui/button'`
 - Base UI: `@base-ui/react/button` (https://base-ui.com/react/components/button)
 - Registry Deps: @glaze/motion, @glaze/style, @glaze/tokens
+- When to use: 触发页面动作、表单提交或打开浮层；相邻一组关联操作用 ButtonGroup 拼接
+- Alternatives: HoldButton (高风险不可逆操作（删除生产库、重置密钥），需长按防误触)；CopyButton (一键复制文本并带已复制反馈)；Toggle (按钮需要保持按下/抬起两种切换状态)
+- Keys: `Enter / Space` 触发按钮点击
 
 **Button Props:**
 - `variant: ButtonVariant` = 'primary'
@@ -659,6 +838,8 @@ Cards are specialized Bento components on the same dimension as UI components. I
 - Import: `import { Input, InputGroup, InputGroupAddon, InputGroupInput, InputGroupText, InputGroupButton } from '@/components/ui/input'`
 - Base UI: `@base-ui/react/input` (https://base-ui.com/react/components/input)
 - Registry Deps: @glaze/motion, @glaze/style
+- When to use: 单行文本、邮箱、搜索词或带前后缀的输入（InputGroup）
+- Alternatives: Textarea (多行备注、长描述或需要换行)；NumberField (带上下限、步长或加减步进的数值输入)；InlineEdit (阅读态展示文本，点击后原地进入编辑)；Autocomplete (允许自由输入同时给出联想建议)
 
 **Input Props:**
 - `surface: InputSurface` = 'soft' — 底色：soft 放在白卡上，white 放在页面背景上
@@ -684,6 +865,9 @@ Cards are specialized Bento components on the same dimension as UI components. I
 - Import: `import { NumberField, NumberFieldRoot, NumberFieldScrubArea, NumberFieldLabel, NumberFieldGroup, NumberFieldInput, NumberFieldUnit, NumberFieldDecrement, NumberFieldIncrement } from '@/components/ui/number-field'`
 - Base UI: `@base-ui/react/number-field` (https://base-ui.com/react/components/number-field)
 - Registry Deps: @glaze/motion, @glaze/style
+- When to use: 数量、配额、阈值或金额等有步长与边界约束的数值输入；需要键盘上下键微调、加减按钮或指针拖动调值（ScrubArea）
+- Alternatives: Slider (关注相对区间拖动，不要求逐位精确输入)；Input (手机号、邮编、卡号等只是数字字符的文本)
+- Keys: `↑ / ↓` 按步长增减数值 · `PageUp / PageDown` 按大步长快速增减 · `Home / End` 跳到最小值 / 最大值
 
 **NumberField Props:**
 - `label: React.ReactNode` — 输入框上方的标签，按住左右拖动可调数值
@@ -703,6 +887,9 @@ Cards are specialized Bento components on the same dimension as UI components. I
 - Import: `import { OTPField, OTPFieldInput, OTPFieldSeparator } from '@/components/ui/otp-field'`
 - Base UI: `@base-ui/react/otp-field` (https://base-ui.com/react/components/otp-field)
 - Registry Deps: @glaze/style
+- When to use: 短信验证码、TOTP 动态口令、邀请码等固定位数的分格输入
+- Alternatives: Input (长度不固定或普通密码输入)
+- Keys: `← / →` 在输入格间移动光标 · `Backspace` 清空当前格并回退上一格 · `⌘V / Ctrl+V` 整段粘贴自动分发到各格
 
 **OTPField Props:**
 - `surface: 'soft' | 'white'` = 'soft' — 格子底色：soft 放在白卡上，white 放在页面背景上
@@ -716,6 +903,9 @@ Cards are specialized Bento components on the same dimension as UI components. I
 - Import: `import { Checkbox, CheckboxIndicator } from '@/components/ui/checkbox'`
 - Base UI: `@base-ui/react/checkbox` (https://base-ui.com/react/components/checkbox)
 - Registry Deps: @glaze/style
+- When to use: 表单里的单条勾选（同意条款）或表格/列表的多选行；父子级联需要半选（indeterminate）状态
+- Alternatives: Switch (拨动后立即生效的系统设置开关)；CheckboxGroup (一组关联多选项需要统一状态与全选联动)；RadioGroup (只能从多个选项里选一个)
+- Keys: `Space` 切换选中 / 未选中状态
 
 **Data Attributes:** `data-checked` (已选中状态), `data-unchecked` (未选中状态), `data-indeterminate` (半选状态), `data-disabled` (禁用状态)
 
@@ -725,6 +915,8 @@ Cards are specialized Bento components on the same dimension as UI components. I
 - Install: `npx shadcn@latest add @glaze/checkbox-group`
 - Import: `import { CheckboxGroup } from '@/components/ui/checkbox-group'`
 - Base UI: `@base-ui/react/checkbox-group` (https://base-ui.com/react/components/checkbox-group)
+- When to use: 多个可同时勾选的偏好、权限或筛选项，含父级全选/半选联动
+- Alternatives: RadioGroup (选项之间互斥，仅能选一项)；Combobox (多选项超过 8 个，需要搜索过滤或标签收纳)
 
 **Data Attributes:** `data-disabled` (整组禁用状态)
 
@@ -744,6 +936,9 @@ Cards are specialized Bento components on the same dimension as UI components. I
 - Install: `npx shadcn@latest add @glaze/radio-group`
 - Import: `import { RadioGroup } from '@/components/ui/radio-group'`
 - Base UI: `@base-ui/react/radio-group` (https://base-ui.com/react/components/radio-group)
+- When to use: 2–6 个互斥表单选项，希望全部平铺可见并可附带说明
+- Alternatives: Select (选项超过 6 个，需要收进下拉列表节省空间)；SegmentedControl (工具栏或卡片头部的紧凑即时切换)；CheckboxGroup (允许同时勾选多项)
+- Keys: `↑ / ↓ / ← / →` 在组内切换单选项 · `Space` 选中当前聚焦项
 
 **Data Attributes:** `data-disabled` (整组禁用状态)
 
@@ -767,6 +962,9 @@ Cards are specialized Bento components on the same dimension as UI components. I
 - Import: `import { Switch, SwitchThumb } from '@/components/ui/switch'`
 - Base UI: `@base-ui/react/switch` (https://base-ui.com/react/components/switch)
 - Registry Deps: @glaze/style, @glaze/tokens
+- When to use: 即时生效的二态设置（通知开关、暗色模式、功能启用）
+- Alternatives: Checkbox (需点击「保存/提交」才生效，或用于列表多选)；Toggle (工具栏里的图标/文字状态按钮（加粗、置顶）)
+- Keys: `Space / Enter` 切换开关状态
 
 **Switch Props:**
 - `hue: Hue | 'ink'` = 'mint' — 开启时的底色
@@ -781,6 +979,9 @@ Cards are specialized Bento components on the same dimension as UI components. I
 - Import: `import { Slider, SliderLabel, SliderValue, SliderControl, SliderTrack, SliderIndicator, SliderThumb, SliderMarks, SliderMark } from '@/components/ui/slider'`
 - Base UI: `@base-ui/react/slider` (https://base-ui.com/react/components/slider)
 - Registry Deps: @glaze/style, @glaze/tokens
+- When to use: 在连续范围或刻度点（SliderMarks）内直观调节音量、预算、温度、阈值；支持单点或双滑块区间选择
+- Alternatives: NumberField (需要精确输入具体数值或大范围数值)；Rating (离散的 1–5 星评分)
+- Keys: `← / → / ↑ / ↓` 按步长调节滑块值 · `PageUp / PageDown` 按大步长调节 · `Home / End` 跳到范围最小值 / 最大值
 
 **Slider Props:**
 - `hue: Hue | 'ink'` = 'periwinkle' — 已选区段的颜色
@@ -797,6 +998,9 @@ Cards are specialized Bento components on the same dimension as UI components. I
 - Import: `import { Toggle } from '@/components/ui/toggle'`
 - Base UI: `@base-ui/react/toggle` (https://base-ui.com/react/components/toggle)
 - Registry Deps: @glaze/motion, @glaze/style
+- When to use: 工具栏或卡片内的独立二态切换按钮（收藏、静音、筛选启用）
+- Alternatives: Switch (设置页里的开启/关闭滑块)；ToggleGroup (多个切换按钮组成一组（如对齐方式、格式开关）)；Button (一次性触发动作，不需要持久按下态)
+- Keys: `Space / Enter` 切换按下 / 抬起状态
 
 **Toggle Props:**
 - `size: 'sm' | 'md'` = 'md'
@@ -811,6 +1015,9 @@ Cards are specialized Bento components on the same dimension as UI components. I
 - Import: `import { ToggleGroup, ToggleGroupItem } from '@/components/ui/toggle-group'`
 - Base UI: `@base-ui/react/toggle-group` (https://base-ui.com/react/components/toggle-group)
 - Registry Deps: @glaze/style, @glaze/toggle
+- When to use: 工具栏里一组紧密排列的图标或短文字切换（左/中/右对齐、粗体/斜体/下划线）
+- Alternatives: SegmentedControl (带胶囊滑块的单选视图切换)；CheckboxGroup (表单里的文字多选列表)
+- Keys: `← / →` 在组内按钮间移动焦点 · `Space / Enter` 切换当前项状态
 
 **ToggleGroup Props:**
 - `size: 'sm' | 'md'` — 组内按钮的默认尺寸
@@ -846,6 +1053,8 @@ Cards are specialized Bento components on the same dimension as UI components. I
 - Install: `npx shadcn@latest add @glaze/form`
 - Import: `import { createFormHook, createFormHookContexts, formOptions, revalidateLogic, useField, useForm, useStore, formatFormError, getFieldErrors, isFieldInvalid, useFormContext, useFormField, Form, FormItem, FormLabel, FormControl, FormDescription, FormMessage, FormErrors, FormSubscribe, FormSubmit, FormReset } from '@/components/ui/form'`
 - Registry Deps: @glaze/alert, @glaze/button, @glaze/style
+- When to use: 配合 Field / FieldSet 统一处理表单提交、字段级错误汇总与校验状态
+- Alternatives: Field (只需单个带标签与错误提示的控件包装)
 
 **Form Props:**
 - `form: AnyFormApi` — TanStack Form instance created with `useForm()`
@@ -895,6 +1104,9 @@ Cards are specialized Bento components on the same dimension as UI components. I
 - Install: `npx shadcn@latest add @glaze/calendar`
 - Import: `import { CalendarDayButton, Calendar } from '@/components/ui/calendar'`
 - Registry Deps: @glaze/motion, @glaze/style, @glaze/tokens
+- When to use: 预约页、日程面板或侧栏里需要直接展示月历网格
+- Alternatives: DatePicker (作为表单字段，点击输入框再弹出日历)
+- Keys: `↑ / ↓ / ← / →` 按天 / 周移动日期焦点 · `PageUp / PageDown` 切换上一月 / 下一月
 
 **CalendarDayButton Props:**
 - `showTodayDot: boolean` = true — 是否在未选中的“今日”下方展示圆点指示
@@ -913,6 +1125,8 @@ Cards are specialized Bento components on the same dimension as UI components. I
 - Install: `npx shadcn@latest add @glaze/copy-button`
 - Import: `import { useCopyToClipboard, CopyButton } from '@/components/ui/copy-button'`
 - Registry Deps: @glaze/button
+- When to use: 复制代码、Token、邀请链接或单条 ID，自动切换已复制状态
+- Alternatives: Button (非复制类动作)；KeyValueList (多组属性都需要展示并复制)
 
 **CopyButton Props:**
 - `value: string` (required) — 要复制到剪贴板的文本
@@ -930,6 +1144,9 @@ Cards are specialized Bento components on the same dimension as UI components. I
 - Install: `npx shadcn@latest add @glaze/file-upload`
 - Import: `import { formatFileSize, FileUpload, FileUploadDropzone, FileUploadTrigger, FileUploadList, FileUploadItem, FileUploadItemPreview, FileUploadItemMetadata, FileUploadItemProgress, FileUploadItemDelete, FileUploadClear } from '@/components/ui/file-upload'`
 - Registry Deps: @glaze/button, @glaze/item-icon, @glaze/motion, @glaze/progress, @glaze/style, @glaze/tokens
+- When to use: 表单或导入流程中的文件拖拽上传、类型大小校验与队列展示
+- Alternatives: AiPromptInput (AI 对话里随消息附带上下文附件)
+- Keys: `Enter / Space` 打开系统文件选择器
 
 **FileUpload Props:**
 - `value: File[]` — 已选文件列表（受控）
@@ -957,6 +1174,9 @@ Cards are specialized Bento components on the same dimension as UI components. I
 - Install: `npx shadcn@latest add @glaze/date-picker`
 - Import: `import { DatePicker, DateRangePicker, DatePickerTrigger, DatePickerValue, DatePickerContent, DatePickerCalendar, DatePickerPresets, DatePickerPreset, DatePickerClear } from '@/components/ui/date-picker'`
 - Registry Deps: @glaze/calendar, @glaze/motion, @glaze/popover, @glaze/style
+- When to use: 表单内需要弹出日历选择单个日期或日期区间（range）
+- Alternatives: Calendar (日历需要直接平铺在页面或卡片内常驻显示)；Select (只需在固定预设区间里挑（近 7 天 / 近 30 天）)
+- Keys: `↑ / ↓ / ← / →` 在日期格间移动焦点 · `Enter / Space` 选中日期 · `Esc` 关闭日期弹层
 
 **DatePicker Props:**
 - `value: Date` — 选中日期（受控）
@@ -1015,6 +1235,9 @@ Cards are specialized Bento components on the same dimension as UI components. I
 - Install: `npx shadcn@latest add @glaze/hold-button`
 - Import: `import { HoldButton } from '@/components/ui/hold-button'`
 - Registry Deps: @glaze/motion, @glaze/style
+- When to use: 高风险或不可逆操作（清空环境、回滚生产、撤销密钥），用按住进度防误触；无需额外弹窗打断时替代二次确认
+- Alternatives: AlertDialog (需要详细说明后果或让用户输入确认词)；Button (普通可撤销操作)
+- Keys: `长按 Space / Enter` 推进确认进度直至触发，松手即取消
 
 **HoldButton Props:**
 - `duration: number` = 1000 — 长按时长（毫秒）
@@ -1032,6 +1255,9 @@ Cards are specialized Bento components on the same dimension as UI components. I
 - Install: `npx shadcn@latest add @glaze/inline-edit`
 - Import: `import { InlineEdit, InlineEditPreview, InlineEditInput, InlineEditControls } from '@/components/ui/inline-edit'`
 - Registry Deps: @glaze/motion, @glaze/style
+- When to use: 标题、标签、备注等以阅读为主、偶尔就地修改的字段
+- Alternatives: Input (始终处于表单填写态，直接展示输入框)
+- Keys: `Enter` 进入编辑或提交当前修改 · `Esc` 放弃修改并恢复原值
 
 **InlineEdit Props:**
 - `value: string` — 当前文本值（受控）
@@ -1054,6 +1280,9 @@ Cards are specialized Bento components on the same dimension as UI components. I
 - Install: `npx shadcn@latest add @glaze/rating`
 - Import: `import { Rating } from '@/components/ui/rating'`
 - Registry Deps: @glaze/style, @glaze/tile, @glaze/tokens
+- When to use: 评价、满意度或优先级打分（支持半星与只读展示）
+- Alternatives: Slider (连续数值或大刻度打分（如 0–100）)；RadioGroup (每个档位需要独立文字标签)
+- Keys: `← / →` 增减星级分数 · `Home / End` 跳到最低 / 最高分
 
 **Rating Props:**
 - `value: number` — 当前分值（受控）
@@ -1074,6 +1303,9 @@ Cards are specialized Bento components on the same dimension as UI components. I
 - Install: `npx shadcn@latest add @glaze/color-swatch`
 - Import: `import { ColorSwatchGroup, ColorSwatch } from '@/components/ui/color-swatch'`
 - Registry Deps: @glaze/motion, @glaze/style, @glaze/tokens
+- When to use: 从预设色板（默认 Glaze 9 色系或自定义色值）中选择主题色或标签色
+- Alternatives: RadioGroup (选项以文字说明为主而非直观色块)
+- Keys: `← / →` 在色块间切换选择 · `Space / Enter` 确认当前色块
 
 **ColorSwatchGroup Props:**
 - `value: string` — 当前选中的色值或色系名（受控）
@@ -1095,6 +1327,9 @@ Cards are specialized Bento components on the same dimension as UI components. I
 - Import: `import { Select, SelectTrigger, SelectValue, SelectContent, SelectItem, SelectGroup, SelectLabel, SelectSeparator } from '@/components/ui/select'`
 - Base UI: `@base-ui/react/select` (https://base-ui.com/react/components/select)
 - Registry Deps: @glaze/motion, @glaze/style
+- When to use: 从 5–15 个固定预定义选项中单选，不需要输入关键字过滤；表单提交字段（状态、国家、角色、排序方式）
+- Alternatives: Combobox (选项超过 15 个需要输入筛选，或需要多选标签（ComboboxTagInput）)；Autocomplete (允许用户输入列表里不存在的自由值，仅提供联想)；SegmentedControl (只有 2–4 个短选项，直接平铺点击更高效)；Menu (点击列表项执行的是动作/命令，而不是选中并保留一个表单值)
+- Keys: `Space / Enter / ↓` 展开选项列表 · `↑ / ↓` 高亮上下选项 · `Enter` 确认选择并关闭 · `Esc` 关闭列表不改动当前值
 
 **SelectTrigger Props:**
 - `size: 'sm' | 'md'` = 'md' — 高度：sm 36px，md 44px
@@ -1112,6 +1347,9 @@ Cards are specialized Bento components on the same dimension as UI components. I
 - Import: `import { Combobox, ComboboxInput, ComboboxTrigger, ComboboxClear, ComboboxContent, ComboboxList, ComboboxEmpty, ComboboxItem, ComboboxGroup, ComboboxLabel, ComboboxSeparator, ComboboxCollection, ComboboxValue, ComboboxChips, ComboboxChip, ComboboxChipsInput, ComboboxTagInput, useComboboxAnchor } from '@/components/ui/combobox'`
 - Base UI: `@base-ui/react/combobox` (https://base-ui.com/react/components/combobox)
 - Registry Deps: @glaze/input, @glaze/motion, @glaze/style
+- When to use: 选项数量多（> 15）需要边输入边筛选，但结果仍受限于候选项；需要芯片式多选标签输入（ComboboxTagInput）
+- Alternatives: Select (选项很少（≤ 10）且无需搜索过滤)；Autocomplete (允许自由文本输入，候选仅作补全提示)；Command (全局快捷跳转或混合执行命令（⌘K 面板）)
+- Keys: `↑ / ↓` 在过滤结果中移动高亮项 · `Enter` 选中高亮项（多选模式追加标签） · `Backspace` 输入为空时删除最后一个已选标签 · `Esc` 关闭下拉列表
 
 **ComboboxInput Props:**
 - `className: string` — 加在输入框外壳上
@@ -1148,6 +1386,9 @@ Cards are specialized Bento components on the same dimension as UI components. I
 - Import: `import { Autocomplete, AutocompleteInput, AutocompleteClear, AutocompleteContent, AutocompleteList, AutocompleteEmpty, AutocompleteItem, AutocompleteGroup, AutocompleteLabel, AutocompleteSeparator, AutocompleteCollection } from '@/components/ui/autocomplete'`
 - Base UI: `@base-ui/react/autocomplete` (https://base-ui.com/react/components/autocomplete)
 - Registry Deps: @glaze/input, @glaze/motion, @glaze/style
+- When to use: 搜索框、邮箱地址或自定义标签，允许用户保留自己输入的任意文本；下拉建议只是输入辅助，不强制限制在列表范围内
+- Alternatives: Combobox (必须从给定集合里选值，不允许任意文本)；Select (选项少且不需要键盘打字过滤)
+- Keys: `↑ / ↓` 在建议列表间移动 · `Enter` 采纳建议填入输入框 · `Esc` 收起建议列表
 
 **AutocompleteInput Props:**
 - `className: string` — 加在输入框外壳上
@@ -1164,6 +1405,9 @@ Cards are specialized Bento components on the same dimension as UI components. I
 - Install: `npx shadcn@latest add @glaze/command`
 - Import: `import { Command, CommandDialog, CommandInput, CommandList, CommandEmpty, CommandLoading, CommandGroup, CommandSeparator, CommandItem, CommandShortcut, CommandFooter } from '@/components/ui/command'`
 - Registry Deps: @glaze/kbd, @glaze/motion, @glaze/style
+- When to use: 全局 ⌘K 搜索跳转、跨页面快速执行命令或统一检索多类实体
+- Alternatives: Combobox (表单内针对单一字段的下拉搜索选择)；Menu (固定少量操作项，无需关键字检索)
+- Keys: `⌘ K / Ctrl + K` 常用快捷键唤起命令面板 · `↑ / ↓` 在匹配命令间移动 · `Enter` 执行当前高亮命令 · `Esc` 关闭命令面板
 
 **Command Props:**
 - `surface: 'white' | 'soft'` = 'white' — 底色：white 放在页面背景上，soft 放在白卡里
@@ -1184,6 +1428,9 @@ Cards are specialized Bento components on the same dimension as UI components. I
 - Import: `import { Menu, MenuTrigger, MenuPortal, MenuContent, MenuItem, MenuLinkItem, MenuCheckboxItem, MenuRadioGroup, MenuRadioItem, MenuGroup, MenuLabel, MenuSeparator, MenuShortcut, MenuSub, MenuSubTrigger, MenuSubContent } from '@/components/ui/menu'`
 - Base UI: `@base-ui/react/menu` (https://base-ui.com/react/components/menu)
 - Registry Deps: @glaze/kbd, @glaze/motion, @glaze/style
+- When to use: 点击按钮展开一组操作命令（编辑、复制、导出、删除）或子菜单；菜单项触发动作或勾选设置，不充当表单取值控件
+- Alternatives: Select (需要选定一个值并回显在触发按钮上)；ContextMenu (在画布、行或卡片上右键唤起操作菜单)；Popover (弹层内放表单、滑块或自定义图文内容而非纯命令列表)
+- Keys: `Enter / Space / ↓` 打开菜单 · `↑ / ↓` 在菜单项间移动 · `→ / ←` 展开或收起子菜单 · `Esc` 关闭菜单并归还焦点
 
 **MenuItem Props:**
 - `variant: 'default' | 'danger'` = 'default' — `danger` 用于删除等危险操作
@@ -1197,6 +1444,9 @@ Cards are specialized Bento components on the same dimension as UI components. I
 - Import: `import { ContextMenu, ContextMenuTrigger, ContextMenuContent, ContextMenuItem, ContextMenuCheckboxItem, ContextMenuRadioGroup, ContextMenuRadioItem, ContextMenuGroup, ContextMenuLabel, ContextMenuSeparator, ContextMenuShortcut, ContextMenuSub, ContextMenuSubTrigger, ContextMenuSubContent } from '@/components/ui/context-menu'`
 - Base UI: `@base-ui/react/context-menu` (https://base-ui.com/react/components/context-menu)
 - Registry Deps: @glaze/menu, @glaze/motion
+- When to use: 表格行、文件树节点、画布元素或聊天消息的右键快捷操作；把高频次级操作藏进右键，避免每个节点堆满图标按钮
+- Alternatives: Menu (需要页面上可见的「更多」触发按钮（对触屏用户更友好）)；ActionBar (同时勾选多条记录进行批量操作)
+- Keys: `Shift + F10 / Menu` 键盘打开当前焦点区域的右键菜单 · `↑ / ↓ / Enter` 导航并执行菜单项 · `Esc` 关闭右键菜单
 
 **Data Attributes:** `data-popup-open` (上下文菜单展开态), `data-highlighted` (高亮菜单项)
 
@@ -1207,6 +1457,9 @@ Cards are specialized Bento components on the same dimension as UI components. I
 - Import: `import { Menubar, MenubarMenu, MenubarTrigger, MenubarContent, MenubarItem, MenubarCheckboxItem, MenubarRadioGroup, MenubarRadioItem, MenubarGroup, MenubarLabel, MenubarSeparator, MenubarShortcut, MenubarSub, MenubarSubTrigger, MenubarSubContent } from '@/components/ui/menubar'`
 - Base UI: `@base-ui/react/menubar` (https://base-ui.com/react/components/menubar)
 - Registry Deps: @glaze/menu, @glaze/style
+- When to use: 桌面端编辑器、IDE 或工作台顶部的多组水平菜单栏（文件 / 编辑 / 视图）
+- Alternatives: NavigationMenu (营销站或文档站顶部带富内容下拉的站点导航)；Toolbar (以单点图标按钮、切换键为主的操作工具条)
+- Keys: `← / →` 在顶层菜单组间切换 · `↑ / ↓` 在展开菜单项间移动 · `Esc` 关闭当前菜单
 
 **Data Attributes:** `data-popup-open` (当前激活菜单触发器), `data-instant` (菜单之间快速切换时消除过渡延迟)
 
@@ -1217,6 +1470,9 @@ Cards are specialized Bento components on the same dimension as UI components. I
 - Import: `import { navigationMenuTriggerStyle, NavigationMenu, NavigationMenuList, NavigationMenuItem, NavigationMenuTrigger, NavigationMenuContent, NavigationMenuLink } from '@/components/ui/navigation-menu'`
 - Base UI: `@base-ui/react/navigation-menu` (https://base-ui.com/react/components/navigation-menu)
 - Registry Deps: @glaze/motion, @glaze/style
+- When to use: 站点顶部导航栏，悬停或点击展开多列分组链接与产品入口
+- Alternatives: Sidebar (应用左侧持久展开的多级导航目录)；Tabs (同一页面内的内容视图切换)；Menubar (应用内命令式下拉菜单栏)
+- Keys: `Tab / ← / →` 在顶级导航项间移动 · `Enter / Space` 展开导航面板或跳转链接 · `Esc` 收起导航面板
 
 **Data Attributes:** `data-popup-open` (导航面板展开态), `data-active` (当前激活导航链接)
 
@@ -1227,6 +1483,9 @@ Cards are specialized Bento components on the same dimension as UI components. I
 - Import: `import { Dialog, DialogTrigger, DialogClose, DialogPortal, DialogOverlay, DialogContent, DialogHeader, DialogTitle, DialogDescription, DialogBody, DialogFooter } from '@/components/ui/dialog'`
 - Base UI: `@base-ui/react/dialog` (https://base-ui.com/react/components/dialog)
 - Registry Deps: @glaze/motion, @glaze/style
+- When to use: 需要用户专注完成一个独立任务（新建项目、编辑表单、查看详情）；允许点击遮罩或按 Esc 随时取消退出
+- Alternatives: AlertDialog (不可逆删除或关键确认，禁止点遮罩误关)；Drawer (内容较长（日志、审批详情、筛选器）或希望保留主页面上下文)；Popover (轻量设置或就地编辑，不需要整页遮罩打断)
+- Keys: `Tab / Shift + Tab` 焦点限制在对话框内循环 · `Esc` 关闭对话框并将焦点归还触发器
 
 **DialogContent Props:**
 - `showCloseButton: boolean` = true — 右上角的关闭按钮
@@ -1240,6 +1499,9 @@ Cards are specialized Bento components on the same dimension as UI components. I
 - Import: `import { AlertDialog, AlertDialogTrigger, AlertDialogPortal, AlertDialogOverlay, AlertDialogContent, AlertDialogHeader, AlertDialogFooter, AlertDialogTitle, AlertDialogDescription, AlertDialogAction, AlertDialogCancel } from '@/components/ui/alert-dialog'`
 - Base UI: `@base-ui/react/alert-dialog` (https://base-ui.com/react/components/alert-dialog)
 - Registry Deps: @glaze/button, @glaze/style
+- When to use: 破坏性操作或必须明确表态的二次确认（删除数据、停用账号、放弃未保存改动）；点击外部遮罩不会关闭，强制点击确认或取消按钮
+- Alternatives: Dialog (常规表单或信息展示弹窗)；HoldButton (希望原地长按防误触，避免弹窗打断节奏)
+- Keys: `Tab` 在取消与确认按钮间切换 · `Esc` 按取消路径退出
 
 **Data Attributes:** `data-open` (确认框已打开), `data-starting-style` (进场动画起点), `data-ending-style` (退场动画终点)
 
@@ -1250,6 +1512,9 @@ Cards are specialized Bento components on the same dimension as UI components. I
 - Import: `import { Drawer, DrawerTrigger, DrawerClose, DrawerPortal, DrawerOverlay, DrawerContent, DrawerHeader, DrawerTitle, DrawerDescription, DrawerBody, DrawerFooter } from '@/components/ui/drawer'`
 - Base UI: `@base-ui/react/drawer` (https://base-ui.com/react/components/drawer)
 - Registry Deps: @glaze/motion, @glaze/style
+- When to use: 承载详情侧栏、多条件筛选面板、配置表单或移动端底部操作面板；通过 side（right / left / bottom / top）和 DrawerContent 的 className 控制尺寸
+- Alternatives: Dialog (短平快的居中焦点任务)；Sidebar (需要常驻页面一侧、不遮挡主画布的导航栏)
+- Keys: `Tab / Shift + Tab` 焦点保持在抽屉内部 · `Esc` 关闭抽屉并归还焦点
 
 **DrawerContent Props:**
 - `showCloseButton: boolean` = true — 右上角的关闭按钮
@@ -1263,6 +1528,9 @@ Cards are specialized Bento components on the same dimension as UI components. I
 - Import: `import { Popover, PopoverTrigger, PopoverClose, PopoverContent, PopoverHeader, PopoverTitle, PopoverDescription } from '@/components/ui/popover'`
 - Base UI: `@base-ui/react/popover` (https://base-ui.com/react/components/popover)
 - Registry Deps: @glaze/motion, @glaze/style
+- When to use: 点击触发器后在就近位置展开表单、筛选器、快捷设置或复杂交互内容
+- Alternatives: Tooltip (仅展示简短纯文字提示，里面没有任何可点击控件)；PreviewCard (鼠标悬停在链接/用户名上预览卡片信息)；Menu (弹层里只是垂直排列的命令项)
+- Keys: `Enter / Space` 打开或关闭气泡卡片 · `Esc` 关闭并将焦点归还触发器
 
 **Data Attributes:** `data-open` (气泡处于打开态), `data-side` (实际弹出方向（top | bottom | left | right）), `data-starting-style` (进场起点), `data-ending-style` (退场终点)
 
@@ -1273,6 +1541,9 @@ Cards are specialized Bento components on the same dimension as UI components. I
 - Import: `import { PreviewCard, PreviewCardTrigger, PreviewCardContent } from '@/components/ui/preview-card'`
 - Base UI: `@base-ui/react/preview-card` (https://base-ui.com/react/components/preview-card)
 - Registry Deps: @glaze/motion
+- When to use: 悬停或聚焦链接、用户名、工单号时展示只读摘要卡片
+- Alternatives: Popover (需要点击打开并在内部操作按钮或表单)；Tooltip (只需一行简短文字说明)
+- Keys: `Esc` 收起悬停预览卡片
 
 **Data Attributes:** `data-open` (预览卡处于展开态), `data-starting-style` (进场起点), `data-ending-style` (退场终点)
 
@@ -1283,6 +1554,9 @@ Cards are specialized Bento components on the same dimension as UI components. I
 - Import: `import { TooltipProvider, Tooltip, TooltipTrigger, TooltipContent } from '@/components/ui/tooltip'`
 - Base UI: `@base-ui/react/tooltip` (https://base-ui.com/react/components/tooltip)
 - Registry Deps: @glaze/motion, @glaze/style
+- When to use: 为纯图标按钮、截断文本或快捷键补充一行简短说明；内容只读，绝不在内部放链接或按钮
+- Alternatives: Popover (需要包含按钮、链接或表单控件)；PreviewCard (悬停展示富媒体预览卡片)
+- Keys: `Tab` 聚焦触发器时自动显示提示 · `Esc` 立即隐藏提示
 
 **Data Attributes:** `data-open` (提示可见), `data-instant` (连续悬停切换时跳过延迟)
 
@@ -1293,6 +1567,9 @@ Cards are specialized Bento components on the same dimension as UI components. I
 - Import: `import { TOAST_POSITIONS, ToastProvider, AnchoredToastProvider, createToaster, useToast, useAnchoredToast } from '@/components/ui/toast'`
 - Base UI: `@base-ui/react/toast` (https://base-ui.com/react/components/toast)
 - Registry Deps: @glaze/motion, @glaze/style, @glaze/tokens
+- When to use: 操作完成后的轻量异步反馈（已保存、已发送、已复制、撤回动作），几秒后自动消失
+- Alternatives: Alert (需要持续停留在页面内容中让用户阅读或处理)；AlertDialog (必须阻断流程并等待用户确认)
+- Keys: `Esc` 关闭当前聚焦的通知
 
 **ToastProvider Props:**
 - `children: React.ReactNode`
@@ -1319,6 +1596,8 @@ Cards are specialized Bento components on the same dimension as UI components. I
 - Import: `import { Progress, ProgressTrack, ProgressIndicator, ProgressLabel, ProgressValue, ProgressRing, SegmentedProgress } from '@/components/ui/progress'`
 - Base UI: `@base-ui/react/progress` (https://base-ui.com/react/components/progress)
 - Registry Deps: @glaze/style, @glaze/tokens
+- When to use: 展示有明确起点和终点的任务进度（上传、构建、同步、导出），支持不确定加载态
+- Alternatives: Meter (展示静态配额、容量占用或健康评分而非进行中任务)；RadialChart (需要环形进度或仪表盘视觉表现)；Skeleton (页面内容首次加载占位，不强调百分比)
 
 **Progress Props:**
 - `hue: ProgressHue` — 进度条颜色；不传时跟随所在卡片的主色
@@ -1348,6 +1627,8 @@ Cards are specialized Bento components on the same dimension as UI components. I
 - Import: `import { Meter, MeterTrack, MeterIndicator, MeterLabel, MeterValue } from '@/components/ui/meter'`
 - Base UI: `@base-ui/react/meter` (https://base-ui.com/react/components/meter)
 - Registry Deps: @glaze/style, @glaze/tokens
+- When to use: 表达静态区间内的占用比例或读数（存储空间、CPU 水位、Token 配额、风险分）
+- Alternatives: Progress (表达正在推进并最终完成的异步任务进度)；BulletChart (需要同时对比目标线与多段阈值背景)；AiContextMeter (AI 对话里带模型切换和分项明细的上下文窗口仪表)
 
 **Meter Props:**
 - `hue: Hue | 'auto'` = 'auto' — 颜色；auto 按占比变色：65% 以下薄荷、85% 以下杏桃、以上珊瑚
@@ -1379,6 +1660,8 @@ Cards are specialized Bento components on the same dimension as UI components. I
 - Install: `npx shadcn@latest add @glaze/alert`
 - Import: `import { Alert, AlertIcon, AlertContent, AlertTitle, AlertDescription, AlertAction, AlertClose } from '@/components/ui/alert'`
 - Registry Deps: @glaze/motion, @glaze/style, @glaze/tokens
+- When to use: 页面顶部或区块内持久展示的系统通知、配额告警、校验摘要或升级提示
+- Alternatives: Toast (操作结果的短暂浮层提示，无需占页面版面)；StatusPill (行内紧凑的单词级状态标记)；EmptyState (整个区域没有数据时的大面积占位提示)
 
 **Alert Props:**
 - `status: Status` = 'info' — 语义状态，决定默认颜色和图标
@@ -1393,6 +1676,9 @@ Cards are specialized Bento components on the same dimension as UI components. I
 - Install: `npx shadcn@latest add @glaze/action-bar`
 - Import: `import { ActionBar, ActionBarCount, ActionBarActions, ActionBarDismiss } from '@/components/ui/action-bar'`
 - Registry Deps: @glaze/motion, @glaze/style
+- When to use: 表格、文件列表或卡片墙多选后的底部悬浮批量操作栏（支持页面底部和容器内底部两种定位）
+- Alternatives: Toolbar (固定在区域顶部常驻的工具栏)；ContextMenu (针对单条记录的右键快捷操作)
+- Keys: `Esc` 由业务绑定清空已选并收起操作栏
 
 **ActionBar Props:**
 - `open: boolean` = true — 是否展示操作栏
@@ -1411,6 +1697,9 @@ Cards are specialized Bento components on the same dimension as UI components. I
 - Import: `import { Tabs, TabsList, TabsIndicator, TabsTrigger, TabsContent } from '@/components/ui/tabs'`
 - Base UI: `@base-ui/react/tabs` (https://base-ui.com/react/components/tabs)
 - Registry Deps: @glaze/style
+- When to use: 同一页面内切换多块互斥的内容面板（TabPanel）
+- Alternatives: SegmentedControl (只需切换筛选条件或图表周期，没有独立 TabPanel)；Accordion (内容块需要垂直依次展开对比，不互斥隐藏)；Sidebar (应用级多页面路由导航)
+- Keys: `← / →` 水平标签页间移动焦点 · `Home / End` 跳到首尾标签页 · `Enter / Space` 激活标签页（手动激活模式下）
 
 **Data Attributes:** `data-active` (当前激活的标签触发器), `data-orientation` (排列方向（horizontal | vertical）)
 
@@ -1421,6 +1710,9 @@ Cards are specialized Bento components on the same dimension as UI components. I
 - Import: `import { Accordion, AccordionItem, AccordionTrigger, AccordionContent } from '@/components/ui/accordion'`
 - Base UI: `@base-ui/react/accordion` (https://base-ui.com/react/components/accordion)
 - Registry Deps: @glaze/style
+- When to use: 一组结构相同的 FAQ、配置分类或详情分段，支持单项或多项同时展开
+- Alternatives: Collapsible (只有一个独立的展开/收起区域)；Tabs (各区块地位平等且每次只看其中一个)
+- Keys: `Enter / Space` 展开或收起当前面板 · `↑ / ↓` 在折叠标题间移动焦点
 
 **Data Attributes:** `data-open` (面板处于展开态), `data-panel-open` (触发器对应面板已展开), `data-disabled` (面板项被禁用)
 
@@ -1431,6 +1723,9 @@ Cards are specialized Bento components on the same dimension as UI components. I
 - Import: `import { Collapsible, CollapsibleTrigger, CollapsibleContent } from '@/components/ui/collapsible'`
 - Base UI: `@base-ui/react/collapsible` (https://base-ui.com/react/components/collapsible)
 - Registry Deps: @glaze/style
+- When to use: 单个「高级设置」「更多筛选」「展开详情」的局部显隐控制
+- Alternatives: Accordion (多组平级折叠项需要统一编排或手风琴互斥)
+- Keys: `Enter / Space` 切换展开 / 收起状态
 
 **Data Attributes:** `data-open` (处于展开态), `data-panel-open` (触发器关联面板已展开)
 
@@ -1477,6 +1772,8 @@ Cards are specialized Bento components on the same dimension as UI components. I
 - Install: `npx shadcn@latest add @glaze/table`
 - Import: `import { Table, TableHeader, TableBody, TableFooter, TableRow, TableHead, TableCell, TableCaption } from '@/components/ui/table'`
 - Registry Deps: @glaze/style
+- When to use: 轻量静态数据展示、键值对比或已由外部控制好数据的简单表格
+- Alternatives: DataTable (需要列排序、搜索过滤、列显隐、分页或勾选批量操作)；KeyValueList (只展示单条对象的属性名与值)
 
 **Table Props:**
 - `density: TableDensity` = 'comfortable' — 行高
@@ -1490,6 +1787,8 @@ Cards are specialized Bento components on the same dimension as UI components. I
 - Install: `npx shadcn@latest add @glaze/data-table`
 - Import: `import { createGlazeColumnHelper, useDataTable, createDataTableSelectColumn, createDataTableExpandColumn, DataTable, DataTableColumnHeader, DataTableHeader, DataTableTitle, DataTableDescription, DataTableActions, DataTableToolbar, DataTableSearch, DataTableFacetFilter, DataTableResetFilters, DataTableDensityToggle, DataTableColumnToggle, DataTablePagination } from '@/components/ui/data-table'`
 - Registry Deps: @glaze/button, @glaze/checkbox, @glaze/empty-state, @glaze/input, @glaze/pagination, @glaze/popover, @glaze/segmented-control, @glaze/select, @glaze/skeleton, @glaze/style, @glaze/table
+- When to use: 中后台管理列表：内置 TanStack Table 排序、搜索过滤、列显示切换、分页与多选 ActionBar
+- Alternatives: Table (无交互的简单静态表格，不需要引入 TanStack Table)；TreeView (数据为不规则深度的父子层级树)
 
 **DataTable Props:**
 - `table: DataTableInstance<TData>` (required) — useDataTable 返回的表格实例
@@ -1536,6 +1835,8 @@ Cards are specialized Bento components on the same dimension as UI components. I
 - Install: `npx shadcn@latest add @glaze/sidebar`
 - Import: `import { useSidebar, SidebarProvider, Sidebar, SidebarInset, SidebarTrigger, SidebarRail, SidebarHeader, SidebarFooter, SidebarContent, SidebarSeparator, SidebarGroup, SidebarGroupLabel, SidebarGroupAction, SidebarGroupContent, SidebarMenu, SidebarMenuItem, SidebarMenuButton, SidebarMenuAction, SidebarMenuBadge, SidebarMenuSub, SidebarMenuSubItem, SidebarMenuSubButton, SidebarMenuCollapsible, SidebarMenuCollapsibleTrigger, SidebarMenuCollapsibleContent, SidebarMenuSkeleton } from '@/components/ui/sidebar'`
 - Registry Deps: @glaze/button, @glaze/motion, @glaze/popover, @glaze/skeleton, @glaze/style, @glaze/tooltip
+- When to use: 应用级持久左侧导航栏，支持折叠收起与移动端自动切换为抽屉
+- Alternatives: Drawer (临时打开、用完即关的详情或筛选侧栏)；NavigationMenu (页面顶部的横向站点导航)
 
 **SidebarProvider Props:**
 - `defaultOpen: boolean` = true — 非受控时的初始展开状态
@@ -1582,6 +1883,9 @@ Cards are specialized Bento components on the same dimension as UI components. I
 - Install: `npx shadcn@latest add @glaze/resizable`
 - Import: `import { ResizablePanelGroup, ResizablePanel, ResizableHandle, ResizableSeparatorOverlay, useDefaultLayout, useGroupRef, usePanelRef, useParentGroup, useParentPanel } from '@/components/ui/resizable'`
 - Registry Deps: @glaze/style, @glaze/tokens
+- When to use: 工作台、IDE、邮件双栏或日志查看器，需要用户拖动分隔手柄调节面板比例
+- Alternatives: Grid (响应式 Bento 卡片网格，无需手动拖拽改宽)
+- Keys: `← / → / ↑ / ↓` 键盘微调分隔手柄位置 · `Home / End` 折叠或展开至边界尺寸
 
 **ResizablePanelGroup Props:**
 - `orientation: ResizableOrientation` = 'horizontal' — 面板排列方向：horizontal（左右分栏）或 vertical（上下分栏）
@@ -1608,6 +1912,8 @@ Cards are specialized Bento components on the same dimension as UI components. I
 - Install: `npx shadcn@latest add @glaze/breadcrumb`
 - Import: `import { Breadcrumb, BreadcrumbList, BreadcrumbItem, BreadcrumbLink, BreadcrumbPage, BreadcrumbSeparator, BreadcrumbEllipsis } from '@/components/ui/breadcrumb'`
 - Registry Deps: @glaze/style
+- When to use: 3 层及以上的深层目录、文件浏览器或设置子页，标明当前位置并支持快速回溯
+- Alternatives: Tabs (同层级视图切换，而非父子层级路径)；Stepper (有先后顺序的线性流程步骤)
 
 **Breadcrumb Props:**
 - `aria-label: string` — 屏幕阅读器标签
@@ -1618,6 +1924,8 @@ Cards are specialized Bento components on the same dimension as UI components. I
 - Install: `npx shadcn@latest add @glaze/pagination`
 - Import: `import { Pagination, PaginationContent, PaginationItem, PaginationLink, PaginationPrevious, PaginationNext, PaginationFirst, PaginationLast, PaginationEllipsis, getPaginationRange } from '@/components/ui/pagination'`
 - Registry Deps: @glaze/motion, @glaze/style
+- When to use: 后端分页的列表、搜索结果或商品卡片墙，明确展示页码与跳转
+- Alternatives: DataTable (内置排序、筛选、分页和批量操作的完整数据表格)
 
 **Pagination Props:**
 - `size: PaginationSize` = 'sm' — 页码按钮尺寸
@@ -1646,6 +1954,8 @@ Cards are specialized Bento components on the same dimension as UI components. I
 - Install: `npx shadcn@latest add @glaze/timeline`
 - Import: `import { Timeline, TimelineItem, TimelineConnector, TimelineDot, TimelineContent, TimelineTitle, TimelineDescription, TimelineTime } from '@/components/ui/timeline'`
 - Registry Deps: @glaze/status-dot, @glaze/style, @glaze/tile, @glaze/tokens
+- When to use: 按时间顺序记录已发生的事件流：物流轨迹、发布记录、工单动态、审计流
+- Alternatives: Stepper (引导用户按顺序完成待办步骤（向导、结账、导入流程）)；AiTraceWaterfall (需要按毫秒级时间轴和耗时条展示嵌套 Span 调用链)
 
 **TimelineItem Props:**
 - `status: Status` = 'normal' — 语义状态，传给默认圆点颜色
@@ -1662,6 +1972,8 @@ Cards are specialized Bento components on the same dimension as UI components. I
 - Install: `npx shadcn@latest add @glaze/stepper`
 - Import: `import { Stepper, StepperItem, StepperSeparator, StepperIndicator, StepperContent, StepperTitle, StepperDescription, StepperSummary } from '@/components/ui/stepper'`
 - Registry Deps: @glaze/style, @glaze/tile, @glaze/tokens
+- When to use: 多步骤向导、审批节点或导入流程，明确当前所处步骤与完成状态
+- Alternatives: Timeline (展示已发生的日志事件流而非流程进度)；Tabs (各个面板无先后依赖，可任意自由跳转)
 
 **Stepper Props:**
 - `activeStep: number` (required) — 当前步骤索引（0-based）
@@ -1679,6 +1991,9 @@ Cards are specialized Bento components on the same dimension as UI components. I
 - Install: `npx shadcn@latest add @glaze/tree-view`
 - Import: `import { TreeView, TreeViewItem, TreeViewItemTrigger, TreeViewItemContent, TreeViewCheckbox } from '@/components/ui/tree-view'`
 - Registry Deps: @glaze/checkbox, @glaze/style
+- When to use: 文件目录、组织架构、多级分类或代码仓库结构的展开与选中
+- Alternatives: Sidebar (一级或两级固定的应用侧栏导航)；JsonViewer (展示带数据类型着色的只读 JSON 对象)
+- Keys: `↑ / ↓` 在可见树节点间移动 · `→ / ←` 展开目录或收起 / 回到父节点 · `Enter / Space` 选中节点或切换展开
 
 **TreeView Props:**
 - `selectedId: string` — 当前选中节点 ID（受控）
@@ -1702,12 +2017,16 @@ Cards are specialized Bento components on the same dimension as UI components. I
 
 图表容器、提示框和图例，颜色跟随所在卡片。
 - Install: `npx shadcn@latest add @glaze/chart`
-- Import: `import { CHART_ANIMATION_DURATION, CHART_ANIMATION_EASING, getChartTheme, useChartTheme, resolveSeriesColor, chartLegendOrder, useChart, ChartContainer, ChartTooltip, ChartTooltipContent, ChartLegend, ChartLegendContent, ChartCenter, useChartHiddenKeys } from '@/components/ui/chart'`
+- Import: `import { CHART_ANIMATION_DURATION, CHART_ANIMATION_EASING, usePrefersReducedMotion, useChartAnimate, getChartTheme, useChartTheme, resolveSeriesColor, chartLegendOrder, useChart, ChartContainer, ChartTooltip, ChartTooltipContent, ChartLegend, ChartLegendContent, ChartCenter, useChartHiddenKeys } from '@/components/ui/chart'`
 - Registry Deps: @glaze/style, @glaze/tile, @glaze/tokens
+- When to use: 所有 Recharts 图表的统一容器（ChartContainer）、色板映射、图例与浮层 Tooltip；传 a11ySummary 自动开启键盘逐点读取和 aria-live 播报；内部用 useChartAnimate 响应减动效
+- Alternatives: LineChart (直接绘制时间序列折线图，无需手写 Recharts 容器)；BarChart (直接绘制分类对比柱状图)
+- Keys: `← / →` 按数据点依次读取并播报 · `Home / End` 跳到首尾数据点 · `Esc` 清除当前读取焦点
 
 **ChartContainer Props:**
 - `config: ChartConfig` = {} — 各序列的名称、颜色和单位，键是 dataKey；颜色会写成 `--color-<key>` 变量
 - `tone: TileTone` — 配色跟随的卡片主题，默认继承外层 Tile
+- `a11ySummary: readonly string[]` — 键盘方向键（← / → / Home / End）逐点读取的数据摘要；传入后图表自动支持聚焦与 aria-live 播报
 - `children: React.ReactNode` (required) — Recharts 图表，如 `<AreaChart>`、`<BarChart>`
 
 **ChartTooltipContent Props:**
@@ -1739,6 +2058,9 @@ Cards are specialized Bento components on the same dimension as UI components. I
 - Install: `npx shadcn@latest add @glaze/area-chart`
 - Import: `import { AreaChart } from '@/components/ui/area-chart'`
 - Registry Deps: @glaze/chart, @glaze/tokens
+- When to use: 展示随时间变化的累计量、流量规模或堆叠构成趋势，支持事件标注线（annotations）
+- Alternatives: LineChart (多条指标线交叉频繁，填充面积会造成遮挡)；BarChart (强调每个离散周期的独立数值高低)
+- Keys: `← / →` 按数据点依次读取并播报 · `Home / End` 跳到首尾数据点 · `Esc` 清除当前读取焦点
 
 **AreaChart Props:**
 - `data: readonly object[]` (required)
@@ -1775,6 +2097,9 @@ Cards are specialized Bento components on the same dimension as UI components. I
 - Install: `npx shadcn@latest add @glaze/line-chart`
 - Import: `import { LineChart } from '@/components/ui/line-chart'`
 - Registry Deps: @glaze/chart, @glaze/tokens
+- When to use: 展示连续时间序列的趋势走向、多条指标曲线对比，以及关键事件标注（annotations）
+- Alternatives: AreaChart (强调总量规模或需要堆叠面积展示占比构成)；BarChart (横轴是离散分类而非连续时间)；SparkChart (KPI 卡片内无坐标轴的极简趋势缩略线)
+- Keys: `← / →` 按数据点依次读取并播报 · `Home / End` 跳到首尾数据点 · `Esc` 清除当前读取焦点
 
 **LineChart Props:**
 - `data: readonly object[]` (required)
@@ -1810,6 +2135,9 @@ Cards are specialized Bento components on the same dimension as UI components. I
 - Install: `npx shadcn@latest add @glaze/bar-chart`
 - Import: `import { BarChart } from '@/components/ui/bar-chart'`
 - Registry Deps: @glaze/chart, @glaze/tokens
+- When to use: 离散分类对比、分组/堆叠对比或横向排行榜（layout="vertical"）
+- Alternatives: LineChart (时间点密集（> 20）且重点看连续趋势斜率)；WaterfallChart (展示从期初到期末的正负增减拆解)；BulletChart (单指标对比实际值、目标线与区间阈值)
+- Keys: `← / →` 按数据点依次读取并播报 · `Home / End` 跳到首尾数据点 · `Esc` 清除当前读取焦点
 
 **BarChart Props:**
 - `data: readonly object[]` (required)
@@ -1847,6 +2175,9 @@ Cards are specialized Bento components on the same dimension as UI components. I
 - Install: `npx shadcn@latest add @glaze/pie-chart`
 - Import: `import { PieChart } from '@/components/ui/pie-chart'`
 - Registry Deps: @glaze/chart, @glaze/style, @glaze/tokens
+- When to use: 2–6 个部分占整体的比例构成（推荐使用环形 Donut + 中心总数）
+- Alternatives: BarChart (分类超过 6 个或需要精确比较相近数值大小)；TreemapChart (分类数量多或存在分层占比结构)；RadialChart (表达单一目标的完成百分比而非多分类拆分)
+- Keys: `← / →` 按数据点依次读取并播报 · `Home / End` 跳到首尾数据点 · `Esc` 清除当前读取焦点
 
 **PieChart Props:**
 - `data: PieChartItem[]` (required)
@@ -1870,6 +2201,9 @@ Cards are specialized Bento components on the same dimension as UI components. I
 - Install: `npx shadcn@latest add @glaze/radar-chart`
 - Import: `import { RadarChart } from '@/components/ui/radar-chart'`
 - Registry Deps: @glaze/chart, @glaze/tokens
+- When to use: 3–8 个固定维度的综合能力画像或多对象能力对比（模型评测、岗位画像）
+- Alternatives: BarChart (维度超过 8 个或需要精确读取每个维度数值)
+- Keys: `← / →` 按数据点依次读取并播报 · `Home / End` 跳到首尾数据点 · `Esc` 清除当前读取焦点
 
 **RadarChart Props:**
 - `data: readonly object[]` (required)
@@ -1895,6 +2229,8 @@ Cards are specialized Bento components on the same dimension as UI components. I
 - Install: `npx shadcn@latest add @glaze/radial-chart`
 - Import: `import { RadialChart, GaugeChart } from '@/components/ui/radial-chart'`
 - Registry Deps: @glaze/chart, @glaze/style, @glaze/tokens
+- When to use: 单个或多个目标的完成度环形条、半圆仪表盘（GaugeChart）
+- Alternatives: PieChart (展示各分类加总为 100% 的占比拆分)；Progress (列表或表单内简洁的线性进度条)；BulletChart (空间紧凑且需要标出目标线与优/良/差区间)
 
 **RadialChart Props:**
 - `data: RadialChartItem[]` (required)
@@ -1935,6 +2271,8 @@ Cards are specialized Bento components on the same dimension as UI components. I
 - Install: `npx shadcn@latest add @glaze/scatter-chart`
 - Import: `import { ScatterChart } from '@/components/ui/scatter-chart'`
 - Registry Deps: @glaze/chart, @glaze/tokens
+- When to use: 分析两个连续变量之间的相关性、聚类分布或气泡大小（第三维 zKey）
+- Alternatives: HeatmapChart (两个维度是离散网格（星期 × 小时）且重点看密度热点)；LineChart (数据按时间严格递增并需要连线表达变化过程)
 
 **ScatterChart Props:**
 - `series: ScatterSeries[]` (required)
@@ -1965,6 +2303,9 @@ Cards are specialized Bento components on the same dimension as UI components. I
 - Install: `npx shadcn@latest add @glaze/composed-chart`
 - Import: `import { ComposedChart } from '@/components/ui/composed-chart'`
 - Registry Deps: @glaze/chart, @glaze/tokens
+- When to use: 同图展示量级或类型不同的混合指标（如柱状营收 + 折线毛利率双轴）
+- Alternatives: BarChart (所有系列量纲一致，纯柱状更清晰)；LineChart (所有系列均为同量纲趋势线)
+- Keys: `← / →` 按数据点依次读取并播报 · `Home / End` 跳到首尾数据点 · `Esc` 清除当前读取焦点
 
 **ComposedChart Props:**
 - `data: readonly object[]` (required)
@@ -1994,6 +2335,8 @@ Cards are specialized Bento components on the same dimension as UI components. I
 - Install: `npx shadcn@latest add @glaze/spark-chart`
 - Import: `import { SparkChart } from '@/components/ui/spark-chart'`
 - Registry Deps: @glaze/chart, @glaze/tokens
+- When to use: 指标卡片、表格行或列表里无坐标轴的极简趋势缩略图
+- Alternatives: LineChart (需要坐标轴刻度、图例与逐点交互 Tooltip)
 
 **SparkChart Props:**
 - `data: SparkChartDataItem[]` (required)
@@ -2017,6 +2360,8 @@ Cards are specialized Bento components on the same dimension as UI components. I
 - Install: `npx shadcn@latest add @glaze/heatmap-chart`
 - Import: `import { HeatmapChart } from '@/components/ui/heatmap-chart'`
 - Registry Deps: @glaze/chart, @glaze/style, @glaze/tokens, @glaze/tooltip
+- When to use: 活跃日历、时段负载矩阵或相关性矩阵，用颜色深浅直观暴露高峰与低谷
+- Alternatives: ScatterChart (横纵轴为连续实数坐标而非离散格子)；BarChart (只需对比一维分类大小)
 
 **HeatmapChart Props:**
 - `values: readonly number[]` (required) — 扁平化的强度数组（长度 = rows * cols），取值 0..4 或任意正数
@@ -2037,6 +2382,8 @@ Cards are specialized Bento components on the same dimension as UI components. I
 - Install: `npx shadcn@latest add @glaze/funnel-chart`
 - Import: `import { FunnelChart } from '@/components/ui/funnel-chart'`
 - Registry Deps: @glaze/chart, @glaze/style, @glaze/tokens
+- When to use: 严格单向递减的阶段转化分析（访问 → 注册 → 试用 → 付费），自动计算步进转化率
+- Alternatives: SankeyChart (路径存在多分支分流、回流或多来源汇聚)；BarChart (各阶段无先后转化关系，只是普通分类对比)
 
 **FunnelChart Props:**
 - `steps: readonly FunnelStep[]` (required)
@@ -2053,6 +2400,8 @@ Cards are specialized Bento components on the same dimension as UI components. I
 - Install: `npx shadcn@latest add @glaze/treemap-chart`
 - Import: `import { TreemapChart } from '@/components/ui/treemap-chart'`
 - Registry Deps: @glaze/chart, @glaze/style, @glaze/tokens
+- When to use: 在有限矩形区域内展示大量分类的体量占比（磁盘占用、预算分布、品类营收）
+- Alternatives: PieChart (分类不超过 6 个，环形图更易读)；BarChart (需要按精确排名和数值长度对比)
 
 **TreemapChart Props:**
 - `data: readonly TreemapNode[]` (required)
@@ -2068,6 +2417,8 @@ Cards are specialized Bento components on the same dimension as UI components. I
 - Install: `npx shadcn@latest add @glaze/sankey-chart`
 - Import: `import { SankeyChart } from '@/components/ui/sankey-chart'`
 - Registry Deps: @glaze/chart, @glaze/style, @glaze/tokens
+- When to use: 多阶段、多分支的流量来源去向、资金流转或能耗分配（节点流向守恒）
+- Alternatives: FunnelChart (单链条线性转化，无需展示分流去向)；TopologyCanvas (表达可缩放拖拽的系统架构拓扑而非流量占比)
 
 **SankeyChart Props:**
 - `nodes: readonly SankeyNodeData[]` (required)
@@ -2084,6 +2435,9 @@ Cards are specialized Bento components on the same dimension as UI components. I
 - Install: `npx shadcn@latest add @glaze/waterfall-chart`
 - Import: `import { WaterfallChart } from '@/components/ui/waterfall-chart'`
 - Registry Deps: @glaze/chart, @glaze/style, @glaze/tokens
+- When to use: 财务利润桥、ARR 变动或预算拆解：清晰展示期初、各项正负增减与期末合计
+- Alternatives: BarChart (各项独立并行，不存在累计桥接关系)
+- Keys: `← / →` 按数据点依次读取并播报 · `Home / End` 跳到首尾数据点 · `Esc` 清除当前读取焦点
 
 **WaterfallChart Props:**
 - `data: readonly WaterfallItem[]` (required)
@@ -2105,6 +2459,8 @@ Cards are specialized Bento components on the same dimension as UI components. I
 - Install: `npx shadcn@latest add @glaze/bullet-chart`
 - Import: `import { BulletChart } from '@/components/ui/bullet-chart'`
 - Registry Deps: @glaze/chart, @glaze/style, @glaze/tokens
+- When to use: KPI 达成监控：在一行紧凑空间内同时呈现实际值、目标基准线与多段区间阈值
+- Alternatives: Meter (只需展示单一占用率，无目标线和多段背景区间)；RadialChart (需要占据独立小卡的大号仪表盘视觉)
 
 **BulletChart Props:**
 - `items: readonly BulletItem[]` (required)
@@ -2117,6 +2473,8 @@ AI 对话的消息列表、气泡、引用与排队续问。
 - Install: `npx shadcn@latest add @glaze/ai-conversation`
 - Import: `import { useAiConversation, AiConversation, AiConversationContent, AiConversationDivider, AiConversationScrollButton, AiMessage, AiMessageAvatar, AiMessageContent, AiMessageQuote, AiMessageActions, AiMessageAction, AiMessageQuickToolbar, AiMessageBranch, AiQueuedMessages, AiQueuedMessage } from '@/components/ui/ai-conversation'`
 - Registry Deps: @glaze/copy-button, @glaze/motion, @glaze/style, @glaze/tokens
+- When to use: AI 问答或 Agent 工作台的主消息流，内置自动贴底滚动、回到底部按钮与分支切换
+- Alternatives: AiTraceWaterfall (排查多 Agent / 工具调用的毫秒级耗时瀑布流)
 
 **AiConversation Props:**
 - `autoScroll: boolean` = true — 用户停在底部附近时，内容更新后自动滚到底
@@ -2164,6 +2522,9 @@ AI 对话输入框，支持附件、连接器状态栏、发送和停止。
 - Install: `npx shadcn@latest add @glaze/ai-prompt-input`
 - Import: `import { AiPromptInput, AiPromptInputAttachments, AiPromptInputAttachment, AiPromptInputTextarea, AiPromptInputToolbar, AiPromptInputTools, AiPromptInputAction, AiPromptInputSubmit, AiPromptInputFooter } from '@/components/ui/ai-prompt-input'`
 - Registry Deps: @glaze/motion, @glaze/style, @glaze/tokens
+- When to use: AI 对话底部的复合输入区，集合多行输入、附件、模式切换和发送/停止按钮
+- Alternatives: Textarea (普通表单里的纯多行文本输入框)
+- Keys: `Enter` 发送消息 · `Shift + Enter` 换行
 
 **AiPromptInput Props:**
 - `onSubmit: (event: React.FormEvent<HTMLFormElement>) => void` — 已阻止默认提交，不会刷新页面
@@ -2197,6 +2558,9 @@ AI 对话输入框，支持附件、连接器状态栏、发送和停止。
 - Install: `npx shadcn@latest add @glaze/ai-reasoning`
 - Import: `import { AiReasoning, AiReasoningTrigger, AiReasoningAction, AiReasoningContent } from '@/components/ui/ai-reasoning'`
 - Registry Deps: @glaze/motion, @glaze/style, @glaze/tokens
+- When to use: 展示模型单段流式思考过程（如 DeepSeek / Claude Thinking），完成后自动折叠并显示耗时
+- Alternatives: AiChainOfThought (思考过程是结构化的多步阶段（搜索、分析、结论）)；AiTraceWaterfall (需要精确时间轴与父子 Span 耗时对比)
+- Keys: `Enter / Space` 展开或折叠推理详情
 
 **AiReasoning Props:**
 - `isStreaming: boolean` = false — 模型正在输出思考内容
@@ -2213,6 +2577,8 @@ AI 对话输入框，支持附件、连接器状态栏、发送和停止。
 - Install: `npx shadcn@latest add @glaze/ai-chain-of-thought`
 - Import: `import { AiChainOfThought, AiChainOfThoughtHeader, AiChainOfThoughtContent, AiChainOfThoughtStep, AiChainOfThoughtSearchResults, AiChainOfThoughtSearchResult } from '@/components/ui/ai-chain-of-thought'`
 - Registry Deps: @glaze/style, @glaze/tokens
+- When to use: 以有序步骤清单展示 Agent 的检索、工具与总结阶段及每步状态
+- Alternatives: AiReasoning (模型输出的是单段连续思考文本)；AiPlan (执行前先向用户展示待办计划清单并逐项勾选完成)；AiTraceWaterfall (面向工程调试的完整 Span 耗时瀑布流)
 
 **AiChainOfThoughtHeader Props:**
 - `badge: React.ReactNode` — 标题右侧的标签，如步骤数
@@ -2235,6 +2601,8 @@ AI 对话输入框，支持附件、连接器状态栏、发送和停止。
 - Install: `npx shadcn@latest add @glaze/ai-tool-call`
 - Import: `import { AiToolCall, AiToolCallHeader, AiToolCallContent, AiToolCallInput, AiToolCallOutput } from '@/components/ui/ai-tool-call'`
 - Registry Deps: @glaze/json-viewer, @glaze/status-pill, @glaze/style, @glaze/tokens
+- When to use: 在对话气泡内展示单次工具/MCP 调用的状态、入参 JSON 与返回输出
+- Alternatives: AiTraceWaterfall (同时审视一整条嵌套调用链的时间轴与耗时分布)；AiConfirmation (高风险工具执行前需要先暂停并请用户批准)
 
 **AiToolCallHeader Props:**
 - `name: string` (required) — 工具函数名，如 `query_metrics`
@@ -2260,6 +2628,8 @@ AI 拆出的任务步骤和进度。
 - Install: `npx shadcn@latest add @glaze/ai-plan`
 - Import: `import { AiPlan, AiPlanHeader, AiPlanTitle, AiPlanDescription, AiPlanContent, AiPlanStep, AiPlanFooter } from '@/components/ui/ai-plan'`
 - Registry Deps: @glaze/style, @glaze/tokens
+- When to use: Agent 动手前先给出分步执行计划，并在执行中实时更新每项完成进度
+- Alternatives: Stepper (普通业务表单或向导页面的固定流程条)；AiChainOfThought (事后或实时回放模型的思考检索轨迹)
 
 **AiPlan Props:**
 - `completed: number` — 已完成步数，和 total 一起显示计数与进度条
@@ -2281,6 +2651,8 @@ AI 执行敏感操作前，请人批准或拒绝。
 - Install: `npx shadcn@latest add @glaze/ai-confirmation`
 - Import: `import { AiConfirmation, AiConfirmationHeader, AiConfirmationTitle, AiConfirmationDescription, AiConfirmationCommand, AiConfirmationDetails, AiConfirmationDetail, AiConfirmationActions, AiConfirmationApprove, AiConfirmationApproveAlways, AiConfirmationReject, AiConfirmationResult } from '@/components/ui/ai-confirmation'`
 - Registry Deps: @glaze/button, @glaze/status-pill, @glaze/style, @glaze/tokens
+- When to use: Human-in-the-loop 审批卡：Agent 执行写操作、命令或外发前在对话流内请求批准或拒绝
+- Alternatives: AiDiffReview (审批对象是代码/文件补丁，需要逐行 diff 与按文件接受/拒绝)；AiClarifyingQuestion (信息不足需要向用户收集选项或补充说明，而非批不批准)；AlertDialog (非对话流里的常规页面删除确认弹窗)
 
 **AiConfirmation Props:**
 - `state: AiConfirmationState` = 'requested'
@@ -2302,6 +2674,8 @@ AI 回答的参考来源列表和行内角标。
 - Install: `npx shadcn@latest add @glaze/ai-sources`
 - Import: `import { AiSources, AiSourcesTrigger, AiSourcesContent, AiSourceItem, AiInlineCitation } from '@/components/ui/ai-sources'`
 - Registry Deps: @glaze/motion, @glaze/style, @glaze/tokens
+- When to use: RAG 或联网搜索回答中的行内角标引用与底部来源列表
+- Alternatives: PreviewCard (通用页面链接的悬停预览卡片)
 
 **AiSourcesTrigger Props:**
 - `count: number` — 来源数量；不传 children 时显示为「N 个来源」
@@ -2328,6 +2702,8 @@ AI 输出的代码块（支持 Diff）和终端。
 - Install: `npx shadcn@latest add @glaze/ai-code-block`
 - Import: `import { AiCodeBlock, AiCodeBlockHeader, AiCodeBlockTitle, AiCodeBlockActions, AiCodeBlockWrapButton, AiCodeBlockCopyButton, AiCodeBlockContent, AiTerminal } from '@/components/ui/ai-code-block'`
 - Registry Deps: @glaze/copy-button, @glaze/motion, @glaze/status-pill, @glaze/style
+- When to use: 带语言标签、一键复制和终端输出样式的代码与命令行展示
+- Alternatives: AiDiffReview (需要展示增删行 diff 并审批代码改动)；JsonViewer (需要树形折叠节点和复制 JSONPath)
 
 **AiCodeBlock Props:**
 - `code: string` (required)
@@ -2351,6 +2727,8 @@ AI 输出的代码块（支持 Diff）和终端。
 - Install: `npx shadcn@latest add @glaze/ai-suggestions`
 - Import: `import { AiSuggestions, AiSuggestion, AiQueue } from '@/components/ui/ai-suggestions'`
 - Registry Deps: @glaze/motion, @glaze/style, @glaze/tokens
+- When to use: 空对话开场引导、回答后的下一步快捷追问，或排队中的待执行任务条
+- Alternatives: AiClarifyingQuestion (需要用户在多个明确约束项里做出选择后才能继续)
 
 **AiSuggestions Props:**
 - `layout: 'wrap' | 'scroll'` = 'wrap' — 换行排列，或单行横向滚动
@@ -2375,6 +2753,8 @@ Token 用量指示和模型选择器。
 - Install: `npx shadcn@latest add @glaze/ai-context-meter`
 - Import: `import { AiContextMeter, AiContextMeterTrigger, AiContextMeterContent, AiContextMeterHeader, AiContextMeterBreakdown, AiContextMeterDetails, AiModelSelector, AiModelSelectorTrigger, AiModelSelectorContent, AiModelSelectorLabel, AiModelSelectorItem } from '@/components/ui/ai-context-meter'`
 - Registry Deps: @glaze/motion, @glaze/style, @glaze/tokens
+- When to use: 展示当前对话的上下文 Token 占用明细、费用估算与模型切换器
+- Alternatives: Meter (普通存储或资源占用条，不涉及 Token 分项与模型选择)
 
 **AiContextMeter Props:**
 - `usage: AiContextUsage` (required)
@@ -2402,6 +2782,8 @@ AI 生成内容的预览面板与检查点。
 - Install: `npx shadcn@latest add @glaze/ai-artifact`
 - Import: `import { AiArtifact, AiArtifactHeader, AiArtifactHeading, AiArtifactTitle, AiArtifactDescription, AiArtifactActions, AiArtifactViewToggle, AiArtifactContent, AiCheckpoint } from '@/components/ui/ai-artifact'`
 - Registry Deps: @glaze/motion, @glaze/segmented-control, @glaze/style, @glaze/tokens
+- When to use: 在对话旁或卡片内承载可独立预览、复制与切换源码/渲染态的生成产物（文档、组件、HTML）
+- Alternatives: AiCodeBlock (对话流里内联展示单段代码，无需独立产物头部和预览切换)
 
 **AiArtifact Props:**
 - `hue: Hue` = 'periwinkle'
@@ -2435,6 +2817,9 @@ AI 生成内容的预览面板与检查点。
 - Install: `npx shadcn@latest add @glaze/ai-trace-waterfall`
 - Import: `import { AiTraceWaterfall, AiTraceHeader, AiTraceAxis, AiTraceSpan, AiTraceInspector, AiTraceLegend } from '@/components/ui/ai-trace-waterfall'`
 - Registry Deps: @glaze/style, @glaze/tokens
+- When to use: Agent 可观测性与调试面板：按父子层级、时间偏移条和 Token/状态展示完整执行链路
+- Alternatives: AiChainOfThought (面向终端用户的简化思考步骤展示)；AiToolCall (对话流中展示单次工具调用的入参和返回结果)
+- Keys: `Enter / Space` 展开或折叠子 Span 节点
 
 **AiTraceWaterfall Props:**
 - `totalMs: number` (required) — 本次运行总时长标尺（毫秒）
@@ -2467,6 +2852,8 @@ AI 追问时提供快捷选项与自定义输入，答完折叠为摘要。
 - Install: `npx shadcn@latest add @glaze/ai-clarifying-question`
 - Import: `import { AiClarifyingQuestion, AiClarifyingQuestionHeader, AiClarifyingQuestionOptions, AiClarifyingQuestionOption, AiClarifyingQuestionInput } from '@/components/ui/ai-clarifying-question'`
 - Registry Deps: @glaze/button, @glaze/input, @glaze/kbd, @glaze/motion, @glaze/style
+- When to use: Agent 执行前需求不明确时，在对话中给出结构化单选/多选/补充输入卡片让用户澄清
+- Alternatives: AiConfirmation (方案已确定，只需用户点击批准或拒绝)；AiSuggestions (非阻塞的快捷追问气泡，点一下直接发消息)
 
 **AiClarifyingQuestion Props:**
 - `value: string` — 已选或已输入的答案（受控）
@@ -2495,6 +2882,8 @@ AI 追问时提供快捷选项与自定义输入，答完折叠为摘要。
 - Install: `npx shadcn@latest add @glaze/ai-diff-review`
 - Import: `import { AiDiffReview, AiDiffReviewHeader, AiDiffReviewHunk, AiDiffReviewActions } from '@/components/ui/ai-diff-review'`
 - Registry Deps: @glaze/button, @glaze/status-pill, @glaze/style
+- When to use: AI 编程助手生成多文件修改时，展示行级增删差异并支持按文件或全局接受/拒绝
+- Alternatives: AiCodeBlock (展示完整代码片段或终端日志，不涉及前后对比审批)；AiConfirmation (审批命令行或 API 调用而非代码文件补丁)
 
 **AiDiffReview Props:**
 - `filePath: string` (required) — 变更文件路径
@@ -2516,6 +2905,8 @@ AI 追问时提供快捷选项与自定义输入，答完折叠为摘要。
 - Install: `npx shadcn@latest add @glaze/ai-voice`
 - Import: `import { AiVoiceOrb, AiVoiceBar, AiVoiceCaption } from '@/components/ui/ai-voice'`
 - Registry Deps: @glaze/motion, @glaze/style, @glaze/tokens
+- When to use: 语音输入/实时语音对话的录音波形条、状态徽章与麦克风控制
+- Alternatives: AiPromptInput (以键盘文字与附件输入为主的对话框)
 
 **AiVoiceOrb Props:**
 - `state: AiVoiceState` = 'idle' — 当前语音交互状态
@@ -2538,6 +2929,8 @@ AI 追问时提供快捷选项与自定义输入，答完折叠为摘要。
 - Install: `npx shadcn@latest add @glaze/ai-guardrail`
 - Import: `import { AiGuardrail, AiGuardrailHeader, AiGuardrailTitle, AiGuardrailDescription, AiGuardrailExcerpt, AiGuardrailActions, AiRedactedText } from '@/components/ui/ai-guardrail'`
 - Registry Deps: @glaze/status-pill, @glaze/style, @glaze/tokens
+- When to use: 标记输入/输出触发的内容安全、PII 脱敏、越权拦截或合规审查结果
+- Alternatives: Alert (普通业务提示或系统告警横幅)
 
 **AiGuardrail Props:**
 - `kind: AiGuardrailKind` = 'policy' — 拦截类型：policy 规则阻断、injection 注入告警、pii 隐私脱敏
@@ -2554,6 +2947,9 @@ AI 追问时提供快捷选项与自定义输入，答完折叠为摘要。
 - Install: `npx shadcn@latest add @glaze/topology-canvas`
 - Import: `import { TopologyCanvas } from '@/components/ui/topology-canvas'`
 - Registry Deps: @glaze/style, @glaze/tokens, @glaze/topology, @glaze/topology-edge, @glaze/topology-group, @glaze/topology-node
+- When to use: 微服务依赖、云架构、数据管道等可平移缩放的交互式节点拓扑画布（配合 elkjs 自动布局）
+- Alternatives: SankeyChart (重点表达阶段之间的流量大小占比而非节点拓扑结构)；TreeView (纯树状层级列表，无需二维连线画布)
+- Keys: `Tab` 在拓扑节点与控制按钮间切换焦点 · `+ / - / 0` 缩放画布或重置视角
 
 **TopologyCanvas Props:**
 - `nodes: TopologyFlowNode[]` (required) — Topology nodes (including optional `topologyGroup` parent containers)

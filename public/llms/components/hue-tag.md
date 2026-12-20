@@ -14,6 +14,17 @@ npx shadcn@latest add @glaze/hue-tag
 - **NPM Dependencies**: `cn`
 - **Registry Dependencies**: `@glaze/style`, `@glaze/tokens`
 
+## When to Use & Alternatives
+
+- 按 9 种柔彩色区分分类、部门、环境或内容标签
+- 展示非状态语义的只读元信息
+
+| Alternative | When to Choose It Instead |
+| --- | --- |
+| [StatusPill (状态标签)](/llms/components/status-pill.md) | 表达正常/警告/错误/信息/停用语义 |
+| [Toggle (切换按钮)](/llms/components/toggle.md) | 标签需要点击切换筛选选中态 |
+| [Combobox (可搜索下拉)](/llms/components/combobox.md) | 需要输入并增删多个标签（ComboboxTagInput） |
+
 ## API Reference
 
 ### HueTag

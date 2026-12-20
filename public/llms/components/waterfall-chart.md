@@ -14,6 +14,24 @@ npx shadcn@latest add @glaze/waterfall-chart
 - **NPM Dependencies**: `cn`, `recharts`
 - **Registry Dependencies**: `@glaze/chart`, `@glaze/style`, `@glaze/tokens`
 
+## When to Use & Alternatives
+
+- 财务利润桥、ARR 变动或预算拆解：清晰展示期初、各项正负增减与期末合计
+
+| Alternative | When to Choose It Instead |
+| --- | --- |
+| [BarChart (柱状图)](/llms/components/bar-chart.md) | 各项独立并行，不存在累计桥接关系 |
+
+## Keyboard & Reduced Motion
+
+| Key | Action |
+| --- | --- |
+| `← / →` | 按数据点依次读取并播报 |
+| `Home / End` | 跳到首尾数据点 |
+| `Esc` | 清除当前读取焦点 |
+
+- **Reduced Motion**: useChartAnimate 在系统减动效时关闭 Recharts 过渡动画
+
 ## API Reference
 
 ### WaterfallChart
@@ -78,6 +96,7 @@ import {
   CHART_ANIMATION_EASING,
   ChartContainer,
   ChartTooltip,
+  useChartAnimate,
   useChartTheme,
   type ChartConfig,
 } from '@/components/ui/chart'
@@ -225,6 +244,7 @@ export function WaterfallChart({
   ...props
 }: WaterfallChartProps) {
   const theme = useChartTheme(tone)
+  const shouldAnimate = useChartAnimate(animate)
 
   const formatSigned = React.useCallback(
     (raw: number, kind: 'up' | 'down' | 'total') => {
@@ -287,6 +307,16 @@ export function WaterfallChart({
     { label: '汇总', color: HUE_PALETTES[totalHue][500] },
   ]
 
+  const a11ySummary = React.useMemo(
+    () =>
+      rows.map((r) =>
+        r.kind === 'total'
+          ? `${r.label}：汇总 ${r.formatted}`
+          : `${r.label}：${r.formatted}（累计 ${formatSigned(r.end, 'total')}）`,
+      ),
+    [rows, formatSigned],
+  )
+
   return (
     <div data-slot="waterfall-chart" className={cn('mx-auto flex w-full flex-col gap-2', className)} {...props}>
       {showLegend && (
@@ -300,7 +330,7 @@ export function WaterfallChart({
         </div>
       )}
 
-      <ChartContainer config={config} tone={tone} className="aspect-auto h-60">
+      <ChartContainer config={config} tone={tone} a11ySummary={a11ySummary} className="aspect-auto h-60">
         <RechartsBarChart
           data={rows}
           margin={{ top: showLabels ? 24 : 10, right: 12, bottom: 0, left: showYAxis ? 4 : 12 }}
@@ -345,7 +375,7 @@ export function WaterfallChart({
             dataKey="range"
             maxBarSize={38}
             shape={<WaterfallBarShape showLabels={showLabels} />}
-            isAnimationActive={animate}
+            isAnimationActive={shouldAnimate}
             animationDuration={CHART_ANIMATION_DURATION}
             animationEasing={CHART_ANIMATION_EASING}
           />

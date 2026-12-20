@@ -15,6 +15,20 @@ npx shadcn@latest add @glaze/progress
 - **NPM Dependencies**: `@base-ui/react`, `cn`
 - **Registry Dependencies**: `@glaze/style`, `@glaze/tokens`
 
+## When to Use & Alternatives
+
+- 展示有明确起点和终点的任务进度（上传、构建、同步、导出），支持不确定加载态
+
+| Alternative | When to Choose It Instead |
+| --- | --- |
+| [Meter (计量条)](/llms/components/meter.md) | 展示静态配额、容量占用或健康评分而非进行中任务 |
+| [RadialChart (环形进度与仪表盘)](/llms/components/radial-chart.md) | 需要环形进度或仪表盘视觉表现 |
+| [Skeleton (骨架屏)](/llms/components/skeleton.md) | 页面内容首次加载占位，不强调百分比 |
+
+## Keyboard & Reduced Motion
+
+- **Reduced Motion**: 系统开启减动效时自动取消过渡与脉冲动画
+
 ## API Reference
 
 ### Progress

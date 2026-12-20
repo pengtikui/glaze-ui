@@ -15,6 +15,25 @@ npx shadcn@latest add @glaze/popover
 - **NPM Dependencies**: `@base-ui/react`, `cn`
 - **Registry Dependencies**: `@glaze/motion`, `@glaze/style`
 
+## When to Use & Alternatives
+
+- 点击触发器后在就近位置展开表单、筛选器、快捷设置或复杂交互内容
+
+| Alternative | When to Choose It Instead |
+| --- | --- |
+| [Tooltip (文字提示)](/llms/components/tooltip.md) | 仅展示简短纯文字提示，里面没有任何可点击控件 |
+| [PreviewCard (悬停预览)](/llms/components/preview-card.md) | 鼠标悬停在链接/用户名上预览卡片信息 |
+| [Menu (下拉菜单)](/llms/components/menu.md) | 弹层里只是垂直排列的命令项 |
+
+## Keyboard & Reduced Motion
+
+| Key | Action |
+| --- | --- |
+| `Enter / Space` | 打开或关闭气泡卡片 |
+| `Esc` | 关闭并将焦点归还触发器 |
+
+- **Reduced Motion**: 系统开启减动效时自动取消过渡与脉冲动画
+
 ## API Reference
 
 ### Popover

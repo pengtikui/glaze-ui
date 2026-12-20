@@ -14,6 +14,24 @@ npx shadcn@latest add @glaze/hold-button
 - **NPM Dependencies**: `@phosphor-icons/react`, `cn`
 - **Registry Dependencies**: `@glaze/motion`, `@glaze/style`
 
+## When to Use & Alternatives
+
+- 高风险或不可逆操作（清空环境、回滚生产、撤销密钥），用按住进度防误触
+- 无需额外弹窗打断时替代二次确认
+
+| Alternative | When to Choose It Instead |
+| --- | --- |
+| [AlertDialog (确认对话框)](/llms/components/alert-dialog.md) | 需要详细说明后果或让用户输入确认词 |
+| [Button (按钮)](/llms/components/button.md) | 普通可撤销操作 |
+
+## Keyboard & Reduced Motion
+
+| Key | Action |
+| --- | --- |
+| `长按 Space / Enter` | 推进确认进度直至触发，松手即取消 |
+
+- **Reduced Motion**: 系统开启减动效时自动取消过渡与脉冲动画
+
 ## API Reference
 
 ### HoldButton

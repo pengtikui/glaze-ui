@@ -14,6 +14,14 @@ npx shadcn@latest add @glaze/ai-conversation
 - **NPM Dependencies**: `@phosphor-icons/react`, `cn`
 - **Registry Dependencies**: `@glaze/copy-button`, `@glaze/motion`, `@glaze/style`, `@glaze/tokens`
 
+## When to Use & Alternatives
+
+- AI 问答或 Agent 工作台的主消息流，内置自动贴底滚动、回到底部按钮与分支切换
+
+| Alternative | When to Choose It Instead |
+| --- | --- |
+| [AiTraceWaterfall (AI 执行瀑布流)](/llms/components/ai-trace-waterfall.md) | 排查多 Agent / 工具调用的毫秒级耗时瀑布流 |
+
 ## API Reference
 
 ### useAiConversation

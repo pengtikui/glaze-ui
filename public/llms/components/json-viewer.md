@@ -14,6 +14,16 @@ npx shadcn@latest add @glaze/json-viewer
 - **NPM Dependencies**: `@phosphor-icons/react`, `cn`
 - **Registry Dependencies**: `@glaze/copy-button`, `@glaze/style`
 
+## When to Use & Alternatives
+
+- 调试面板、Webhook 载荷、API 响应或工具调用原始参数查看
+- 需要按节点折叠与复制 JSONPath
+
+| Alternative | When to Choose It Instead |
+| --- | --- |
+| [KeyValueList (属性列表)](/llms/components/key-value-list.md) | 扁平、面向业务用户的属性列表 |
+| [AiCodeBlock (代码块与终端)](/llms/components/ai-code-block.md) | 展示整段源码或命令行输出 |
+
 ## API Reference
 
 ### JsonViewer

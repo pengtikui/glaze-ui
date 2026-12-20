@@ -14,6 +14,19 @@ npx shadcn@latest add @glaze/heatmap-chart
 - **NPM Dependencies**: `cn`
 - **Registry Dependencies**: `@glaze/chart`, `@glaze/style`, `@glaze/tokens`, `@glaze/tooltip`
 
+## When to Use & Alternatives
+
+- 活跃日历、时段负载矩阵或相关性矩阵，用颜色深浅直观暴露高峰与低谷
+
+| Alternative | When to Choose It Instead |
+| --- | --- |
+| [ScatterChart (散点图)](/llms/components/scatter-chart.md) | 横纵轴为连续实数坐标而非离散格子 |
+| [BarChart (柱状图)](/llms/components/bar-chart.md) | 只需对比一维分类大小 |
+
+## Keyboard & Reduced Motion
+
+- **Reduced Motion**: 系统开启减动效时自动取消过渡与脉冲动画
+
 ## API Reference
 
 ### HeatmapChart

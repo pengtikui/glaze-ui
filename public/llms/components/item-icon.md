@@ -14,6 +14,15 @@ npx shadcn@latest add @glaze/item-icon
 - **NPM Dependencies**: `cn`
 - **Registry Dependencies**: `@glaze/style`, `@glaze/tile`, `@glaze/tokens`
 
+## When to Use & Alternatives
+
+- 列表行、设置项或卡片次级标题旁的 14–20px 小图标容器（配 Phosphor 图标）
+
+| Alternative | When to Choose It Instead |
+| --- | --- |
+| [FeatureIcon (大图标)](/llms/components/feature-icon.md) | 24px 以上卡片主图标、功能入口或空状态（配 Glaze 釉面图标） |
+| [Avatar (头像)](/llms/components/avatar.md) | 展示人物头像或团队徽标 |
+
 ## API Reference
 
 ### ItemIcon

@@ -15,6 +15,24 @@ npx shadcn@latest add @glaze/context-menu
 - **NPM Dependencies**: `@base-ui/react`, `cn`
 - **Registry Dependencies**: `@glaze/menu`, `@glaze/motion`
 
+## When to Use & Alternatives
+
+- 表格行、文件树节点、画布元素或聊天消息的右键快捷操作
+- 把高频次级操作藏进右键，避免每个节点堆满图标按钮
+
+| Alternative | When to Choose It Instead |
+| --- | --- |
+| [Menu (下拉菜单)](/llms/components/menu.md) | 需要页面上可见的「更多」触发按钮（对触屏用户更友好） |
+| [ActionBar (批量操作栏)](/llms/components/action-bar.md) | 同时勾选多条记录进行批量操作 |
+
+## Keyboard & Reduced Motion
+
+| Key | Action |
+| --- | --- |
+| `Shift + F10 / Menu` | 键盘打开当前焦点区域的右键菜单 |
+| `↑ / ↓ / Enter` | 导航并执行菜单项 |
+| `Esc` | 关闭右键菜单 |
+
 ## API Reference
 
 ### ContextMenu

@@ -15,6 +15,28 @@ npx shadcn@latest add @glaze/menu
 - **NPM Dependencies**: `@base-ui/react`, `@phosphor-icons/react`, `cn`
 - **Registry Dependencies**: `@glaze/kbd`, `@glaze/motion`, `@glaze/style`
 
+## When to Use & Alternatives
+
+- 点击按钮展开一组操作命令（编辑、复制、导出、删除）或子菜单
+- 菜单项触发动作或勾选设置，不充当表单取值控件
+
+| Alternative | When to Choose It Instead |
+| --- | --- |
+| [Select (下拉选择)](/llms/components/select.md) | 需要选定一个值并回显在触发按钮上 |
+| [ContextMenu (右键菜单)](/llms/components/context-menu.md) | 在画布、行或卡片上右键唤起操作菜单 |
+| [Popover (气泡卡片)](/llms/components/popover.md) | 弹层内放表单、滑块或自定义图文内容而非纯命令列表 |
+
+## Keyboard & Reduced Motion
+
+| Key | Action |
+| --- | --- |
+| `Enter / Space / ↓` | 打开菜单 |
+| `↑ / ↓` | 在菜单项间移动 |
+| `→ / ←` | 展开或收起子菜单 |
+| `Esc` | 关闭菜单并归还焦点 |
+
+- **Reduced Motion**: 系统开启减动效时自动取消过渡与脉冲动画
+
 ## API Reference
 
 ### Menu

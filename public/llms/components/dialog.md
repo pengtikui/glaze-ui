@@ -15,6 +15,26 @@ npx shadcn@latest add @glaze/dialog
 - **NPM Dependencies**: `@base-ui/react`, `@phosphor-icons/react`, `cn`
 - **Registry Dependencies**: `@glaze/motion`, `@glaze/style`
 
+## When to Use & Alternatives
+
+- 需要用户专注完成一个独立任务（新建项目、编辑表单、查看详情）
+- 允许点击遮罩或按 Esc 随时取消退出
+
+| Alternative | When to Choose It Instead |
+| --- | --- |
+| [AlertDialog (确认对话框)](/llms/components/alert-dialog.md) | 不可逆删除或关键确认，禁止点遮罩误关 |
+| [Drawer (抽屉)](/llms/components/drawer.md) | 内容较长（日志、审批详情、筛选器）或希望保留主页面上下文 |
+| [Popover (气泡卡片)](/llms/components/popover.md) | 轻量设置或就地编辑，不需要整页遮罩打断 |
+
+## Keyboard & Reduced Motion
+
+| Key | Action |
+| --- | --- |
+| `Tab / Shift + Tab` | 焦点限制在对话框内循环 |
+| `Esc` | 关闭对话框并将焦点归还触发器 |
+
+- **Reduced Motion**: 系统开启减动效时自动取消过渡与脉冲动画
+
 ## API Reference
 
 ### Dialog

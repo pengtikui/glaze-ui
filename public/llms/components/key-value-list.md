@@ -14,6 +14,16 @@ npx shadcn@latest add @glaze/key-value-list
 - **NPM Dependencies**: `@phosphor-icons/react`, `cn`
 - **Registry Dependencies**: `@glaze/copy-button`, `@glaze/motion`, `@glaze/style`, `@glaze/tile`
 
+## When to Use & Alternatives
+
+- 展示对象详情、工单属性、环境配置或含密钥的只读键值对
+- 内置复制与脱敏密钥显隐（KeyValueSecret）
+
+| Alternative | When to Choose It Instead |
+| --- | --- |
+| [Table (表格)](/llms/components/table.md) | 展示多行同构记录的二维对比 |
+| [JsonViewer (JSON 查看器)](/llms/components/json-viewer.md) | 展示嵌套层级未知的原始 JSON 载荷 |
+
 ## API Reference
 
 ### KeyValueList

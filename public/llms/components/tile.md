@@ -14,6 +14,17 @@ npx shadcn@latest add @glaze/tile
 - **NPM Dependencies**: `cn`
 - **Registry Dependencies**: `@glaze/style`, `@glaze/tokens`
 
+## When to Use & Alternatives
+
+- 作为仪表盘或业务页面的卡片容器，靠底色与页面背景区分层级
+- 需要随底色自动适配内部文字与玻璃层对比度（useTileTheme）
+
+| Alternative | When to Choose It Instead |
+| --- | --- |
+| [Grid (栅格)](/llms/components/grid.md) | 需要 4 列自适应密排栅格来摆放多张 Tile |
+| [Dialog (对话框)](/llms/components/dialog.md) | 需要中断当前流程的居中浮层 |
+| [Popover (气泡卡片)](/llms/components/popover.md) | 需要贴着触发按钮弹出的局部浮层 |
+
 ## API Reference
 
 ### useTileTheme

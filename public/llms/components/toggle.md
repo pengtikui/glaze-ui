@@ -15,6 +15,22 @@ npx shadcn@latest add @glaze/toggle
 - **NPM Dependencies**: `@base-ui/react`, `cn`
 - **Registry Dependencies**: `@glaze/motion`, `@glaze/style`
 
+## When to Use & Alternatives
+
+- 工具栏或卡片内的独立二态切换按钮（收藏、静音、筛选启用）
+
+| Alternative | When to Choose It Instead |
+| --- | --- |
+| [Switch (开关)](/llms/components/switch.md) | 设置页里的开启/关闭滑块 |
+| [ToggleGroup (切换按钮组)](/llms/components/toggle-group.md) | 多个切换按钮组成一组（如对齐方式、格式开关） |
+| [Button (按钮)](/llms/components/button.md) | 一次性触发动作，不需要持久按下态 |
+
+## Keyboard & Reduced Motion
+
+| Key | Action |
+| --- | --- |
+| `Space / Enter` | 切换按下 / 抬起状态 |
+
 ## API Reference
 
 ### Toggle

@@ -14,6 +14,19 @@ npx shadcn@latest add @glaze/treemap-chart
 - **NPM Dependencies**: `cn`, `recharts`
 - **Registry Dependencies**: `@glaze/chart`, `@glaze/style`, `@glaze/tokens`
 
+## When to Use & Alternatives
+
+- 在有限矩形区域内展示大量分类的体量占比（磁盘占用、预算分布、品类营收）
+
+| Alternative | When to Choose It Instead |
+| --- | --- |
+| [PieChart (饼图)](/llms/components/pie-chart.md) | 分类不超过 6 个，环形图更易读 |
+| [BarChart (柱状图)](/llms/components/bar-chart.md) | 需要按精确排名和数值长度对比 |
+
+## Keyboard & Reduced Motion
+
+- **Reduced Motion**: useChartAnimate 在系统减动效时关闭 Recharts 过渡动画
+
 ## API Reference
 
 ### TreemapChart
@@ -61,6 +74,7 @@ import {
   CHART_ANIMATION_EASING,
   ChartContainer,
   ChartTooltip,
+  useChartAnimate,
   useChartTheme,
   type ChartConfig,
 } from '@/components/ui/chart'
@@ -253,6 +267,7 @@ export function TreemapChart({
   ...props
 }: TreemapChartProps) {
   const theme = useChartTheme(tone)
+  const shouldAnimate = useChartAnimate(animate)
 
   const { nodeMap, total, config } = React.useMemo(() => {
     const map = new Map<string, { node: TreemapNode; index: number }>()
@@ -289,7 +304,7 @@ export function TreemapChart({
         data={data as TreemapNode[]}
         dataKey={dataKey}
         stroke={theme.tile.bg}
-        isAnimationActive={animate}
+        isAnimationActive={shouldAnimate}
         animationDuration={CHART_ANIMATION_DURATION}
         animationEasing={CHART_ANIMATION_EASING}
         content={

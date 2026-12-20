@@ -14,6 +14,22 @@ npx shadcn@latest add @glaze/rating
 - **NPM Dependencies**: `@phosphor-icons/react`, `cn`
 - **Registry Dependencies**: `@glaze/style`, `@glaze/tile`, `@glaze/tokens`
 
+## When to Use & Alternatives
+
+- 评价、满意度或优先级打分（支持半星与只读展示）
+
+| Alternative | When to Choose It Instead |
+| --- | --- |
+| [Slider (滑块)](/llms/components/slider.md) | 连续数值或大刻度打分（如 0–100） |
+| [RadioGroup (单选框组)](/llms/components/radio-group.md) | 每个档位需要独立文字标签 |
+
+## Keyboard & Reduced Motion
+
+| Key | Action |
+| --- | --- |
+| `← / →` | 增减星级分数 |
+| `Home / End` | 跳到最低 / 最高分 |
+
 ## API Reference
 
 ### Rating

@@ -12,6 +12,7 @@ import {
   ChartTooltip,
   ChartTooltipContent,
   chartLegendOrder,
+  useChartAnimate,
   useChartTheme,
   type ChartConfig,
 } from '@/components/ui/chart'
@@ -64,6 +65,7 @@ export function PieChart({
   ...props
 }: PieChartProps) {
   const theme = useChartTheme(tone)
+  const shouldAnimate = useChartAnimate(animate)
   const isDonut = variant === 'donut'
 
   const resolvedData = React.useMemo(
@@ -86,10 +88,19 @@ export function PieChart({
     return out
   }, [resolvedData])
 
+  const a11ySummary = React.useMemo(() => {
+    const total = resolvedData.reduce((s, d) => s + d.value, 0)
+    return resolvedData.map((d) => {
+      const pct = total > 0 ? Math.round((d.value / total) * 100) : 0
+      return `${d.name}：${d.display ?? d.value.toLocaleString()}（${pct}%）`
+    })
+  }, [resolvedData])
+
   return (
     <ChartContainer
       config={config}
       tone={tone}
+      a11ySummary={a11ySummary}
       className={cn('aspect-auto', showLegend ? 'h-62.5' : 'h-55', className)}
       {...props}
     >
@@ -119,7 +130,7 @@ export function PieChart({
           paddingAngle={paddingAngle ?? (isDonut ? 3 : 1.5)}
           cornerRadius={cornerRadius ?? (isDonut ? 6 : 3)}
           stroke="none"
-          isAnimationActive={animate}
+          isAnimationActive={shouldAnimate}
           animationDuration={CHART_ANIMATION_DURATION}
           animationEasing={CHART_ANIMATION_EASING}
         />

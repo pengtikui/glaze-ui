@@ -14,6 +14,20 @@ npx shadcn@latest add @glaze/skeleton
 - **NPM Dependencies**: `cn`
 - **Registry Dependencies**: `@glaze/style`, `@glaze/tile`, `@glaze/tokens`
 
+## When to Use & Alternatives
+
+- 已知目标布局结构的异步加载占位，减少内容到达后的抖动
+- 放在任意柔彩或深色 Tile 内自动适配占位底色
+
+| Alternative | When to Choose It Instead |
+| --- | --- |
+| [Progress (进度条)](/llms/components/progress.md) | 可量化完成百分比的任务（上传、导入、导出） |
+| [EmptyState (空状态)](/llms/components/empty-state.md) | 加载已完成但结果为空 |
+
+## Keyboard & Reduced Motion
+
+- **Reduced Motion**: 开启减动效时关闭 shimmer / pulse 闪烁，保持静态占位块
+
 ## API Reference
 
 ### Skeleton

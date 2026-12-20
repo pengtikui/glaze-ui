@@ -21,6 +21,7 @@ import {
   ChartTooltipContent,
   chartLegendOrder,
   resolveSeriesColor,
+  useChartAnimate,
   useChartHiddenKeys,
   useChartTheme,
   type ChartConfig,
@@ -105,6 +106,7 @@ export function BarChart({
   ...props
 }: BarChartProps) {
   const theme = useChartTheme(tone)
+  const shouldAnimate = useChartAnimate(animate)
   const [hiddenKeys, toggleKey] = useChartHiddenKeys()
   const isHorizontal = orientation === 'horizontal'
 
@@ -140,10 +142,24 @@ export function BarChart({
     left: margin?.left ?? 4,
   }
 
+  const a11ySummary = React.useMemo(
+    () =>
+      data.map((row) => {
+        const record = row as Record<string, unknown>
+        const label = String(record[xKey] ?? '')
+        const parts = visibleSeries
+          .filter((s) => record[s.dataKey] !== undefined && record[s.dataKey] !== null)
+          .map((s) => `${s.resolvedLabel} ${String(record[s.dataKey])}${s.unit ? ` ${s.unit}` : ''}`)
+        return `${label}：${parts.join('，')}`
+      }),
+    [data, xKey, visibleSeries],
+  )
+
   return (
     <ChartContainer
       config={mergedConfig}
       tone={tone}
+      a11ySummary={a11ySummary}
       className={cn('aspect-auto', showLegend ? 'h-63' : 'h-55', className)}
       {...props}
     >
@@ -313,7 +329,7 @@ export function BarChart({
                     }
                   : undefined
               }
-              isAnimationActive={animate}
+              isAnimationActive={shouldAnimate}
               animationDuration={CHART_ANIMATION_DURATION}
               animationEasing={CHART_ANIMATION_EASING}
             />

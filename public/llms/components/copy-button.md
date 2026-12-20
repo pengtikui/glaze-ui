@@ -14,6 +14,15 @@ npx shadcn@latest add @glaze/copy-button
 - **NPM Dependencies**: `@phosphor-icons/react`, `cn`
 - **Registry Dependencies**: `@glaze/button`
 
+## When to Use & Alternatives
+
+- 复制代码、Token、邀请链接或单条 ID，自动切换已复制状态
+
+| Alternative | When to Choose It Instead |
+| --- | --- |
+| [Button (按钮)](/llms/components/button.md) | 非复制类动作 |
+| [KeyValueList (属性列表)](/llms/components/key-value-list.md) | 多组属性都需要展示并复制 |
+
 ## API Reference
 
 ### useCopyToClipboard

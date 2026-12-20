@@ -14,6 +14,15 @@ npx shadcn@latest add @glaze/checkbox-group
 - **Base UI Primitive**: `@base-ui/react/checkbox-group` ([Base UI Docs](https://base-ui.com/react/components/checkbox-group))
 - **NPM Dependencies**: `@base-ui/react`, `cn`
 
+## When to Use & Alternatives
+
+- 多个可同时勾选的偏好、权限或筛选项，含父级全选/半选联动
+
+| Alternative | When to Choose It Instead |
+| --- | --- |
+| [RadioGroup (单选框组)](/llms/components/radio-group.md) | 选项之间互斥，仅能选一项 |
+| [Combobox (可搜索下拉)](/llms/components/combobox.md) | 多选项超过 8 个，需要搜索过滤或标签收纳 |
+
 ## API Reference
 
 ### CheckboxGroup

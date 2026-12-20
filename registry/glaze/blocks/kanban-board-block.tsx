@@ -111,13 +111,17 @@ function TaskCard({
   index,
   columnId,
   dimmed,
+  grabbed,
   onOpen,
+  onKeyboardMove,
 }: {
   task: KanbanTask
   index: number
   columnId: string
   dimmed: boolean
+  grabbed: boolean
   onOpen?: () => void
+  onKeyboardMove: (e: React.KeyboardEvent<HTMLDivElement>, task: KanbanTask, columnId: string, index: number) => void
 }) {
   const { ref, isDragging } = useSortable({
     id: task.id,
@@ -127,12 +131,17 @@ function TaskCard({
     accept: 'task',
   })
   const priority = PRIORITY_META[task.priority]
+  const active = isDragging || grabbed
 
   return (
     <div
       ref={ref}
-      data-dragging={isDragging || undefined}
+      tabIndex={0}
+      role="listitem"
+      aria-label={`${task.title}，按空格键抓起并用方向键移动`}
+      data-dragging={active || undefined}
       onClick={onOpen}
+      onKeyDown={(e) => onKeyboardMove(e, task, columnId, index)}
       className={cn(
         'group/task flex cursor-grab flex-col gap-2.5 rounded-control bg-glaze-n0 p-3.5 outline-none select-none',
         'transition-[opacity,box-shadow] duration-150 focus-visible:ring-2 focus-visible:ring-glaze-periwinkle-500',
@@ -191,16 +200,20 @@ function BoardColumn({
   column,
   index,
   tasks,
+  grabbedTaskId,
   isDimmed,
   onAdd,
   onOpen,
+  onKeyboardMove,
 }: {
   column: KanbanColumn
   index: number
   tasks: KanbanTask[]
+  grabbedTaskId: string | null
   isDimmed: (task: KanbanTask) => boolean
   onAdd: (columnId: string, title: string) => void
   onOpen?: (task: KanbanTask, columnId: string) => void
+  onKeyboardMove: (e: React.KeyboardEvent<HTMLDivElement>, task: KanbanTask, columnId: string, index: number) => void
 }) {
   const { ref, handleRef, isDragging } = useSortable({
     id: column.id,
@@ -282,7 +295,7 @@ function BoardColumn({
         />
       )}
 
-      <div className="flex min-h-28 flex-1 flex-col gap-2">
+      <div role="list" className="flex min-h-28 flex-1 flex-col gap-2">
         {tasks.map((task, taskIndex) => (
           <TaskCard
             key={task.id}
@@ -290,7 +303,9 @@ function BoardColumn({
             index={taskIndex}
             columnId={column.id}
             dimmed={isDimmed(task)}
+            grabbed={grabbedTaskId === task.id}
             onOpen={onOpen ? () => onOpen(task, column.id) : undefined}
+            onKeyboardMove={onKeyboardMove}
           />
         ))}
         {tasks.length === 0 && (
@@ -315,6 +330,8 @@ export function KanbanBoardBlock({
   const toast = useToast()
   const [tasks, setTasks] = React.useState<KanbanBoardState>(defaultTasks)
   const [columnOrder, setColumnOrder] = React.useState(() => columns.map((c) => c.id))
+  const [grabbedTaskId, setGrabbedTaskId] = React.useState<string | null>(null)
+  const [liveMessage, setLiveMessage] = React.useState('')
   const [query, setQuery] = React.useState('')
   const [priority, setPriority] = React.useState('all')
   const snapshot = React.useRef(tasks)
@@ -353,8 +370,66 @@ export function KanbanBoardBlock({
     onTasksChange?.(next)
   }
 
+  const handleKeyboardMove = React.useCallback(
+    (e: React.KeyboardEvent<HTMLDivElement>, task: KanbanTask, columnId: string, index: number) => {
+      if (e.key === ' ') {
+        e.preventDefault()
+        if (grabbedTaskId === task.id) {
+          setGrabbedTaskId(null)
+          const colTitle = columnMap.get(columnId)?.title ?? columnId
+          setLiveMessage(`已放置「${task.title}」在「${colTitle}」第 ${index + 1} 位`)
+          onTasksChange?.(latest.current)
+        } else {
+          snapshot.current = latest.current
+          setGrabbedTaskId(task.id)
+          setLiveMessage(`已抓起「${task.title}」，方向键跨列或上下移动，空格确认，Esc 取消`)
+        }
+        return
+      }
+      if (grabbedTaskId !== task.id) return
+      if (e.key === 'Escape') {
+        e.preventDefault()
+        setTasks(snapshot.current)
+        setGrabbedTaskId(null)
+        setLiveMessage(`已取消移动「${task.title}」`)
+        return
+      }
+      if (e.key === 'ArrowUp' || e.key === 'ArrowDown') {
+        e.preventDefault()
+        const list = latest.current[columnId] ?? []
+        const nextIndex = index + (e.key === 'ArrowUp' ? -1 : 1)
+        if (nextIndex < 0 || nextIndex >= list.length) return
+        const copy = [...list]
+        const [moved] = copy.splice(index, 1)
+        if (!moved) return
+        copy.splice(nextIndex, 0, moved)
+        const next = { ...latest.current, [columnId]: copy }
+        setTasks(next)
+        const colTitle = columnMap.get(columnId)?.title ?? columnId
+        setLiveMessage(`「${task.title}」已移至「${colTitle}」第 ${nextIndex + 1} 位`)
+        return
+      }
+      if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') {
+        e.preventDefault()
+        const colIdx = columnOrder.indexOf(columnId)
+        const nextColId = columnOrder[colIdx + (e.key === 'ArrowLeft' ? -1 : 1)]
+        if (!nextColId) return
+        const srcList = (latest.current[columnId] ?? []).filter((t) => t.id !== task.id)
+        const dstList = [task, ...(latest.current[nextColId] ?? [])]
+        const next = { ...latest.current, [columnId]: srcList, [nextColId]: dstList }
+        setTasks(next)
+        const colTitle = columnMap.get(nextColId)?.title ?? nextColId
+        setLiveMessage(`「${task.title}」已移至「${colTitle}」第 1 位`)
+      }
+    },
+    [grabbedTaskId, columnOrder, columnMap, onTasksChange],
+  )
+
   return (
     <Tile tone="white" size="f" className={cn('justify-start gap-4 p-5', className)}>
+      <span className="sr-only" aria-live="polite" aria-atomic="true">
+        {liveMessage}
+      </span>
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div className="flex flex-col gap-0.5">
           <div className="flex items-baseline gap-2">
@@ -442,9 +517,11 @@ export function KanbanBoardBlock({
                   column={column}
                   index={columnIndex}
                   tasks={tasks[column.id] ?? []}
+                  grabbedTaskId={grabbedTaskId}
                   isDimmed={isDimmed}
                   onAdd={addTask}
                   onOpen={onTaskOpen}
+                  onKeyboardMove={handleKeyboardMove}
                 />
               )
             })}

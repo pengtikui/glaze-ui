@@ -14,6 +14,21 @@ npx shadcn@latest add @glaze/ai-prompt-input
 - **NPM Dependencies**: `@phosphor-icons/react`, `cn`
 - **Registry Dependencies**: `@glaze/motion`, `@glaze/style`, `@glaze/tokens`
 
+## When to Use & Alternatives
+
+- AI 对话底部的复合输入区，集合多行输入、附件、模式切换和发送/停止按钮
+
+| Alternative | When to Choose It Instead |
+| --- | --- |
+| [Textarea (多行输入框)](/llms/components/textarea.md) | 普通表单里的纯多行文本输入框 |
+
+## Keyboard & Reduced Motion
+
+| Key | Action |
+| --- | --- |
+| `Enter` | 发送消息 |
+| `Shift + Enter` | 换行 |
+
 ## API Reference
 
 ### AiPromptInput

@@ -14,6 +14,15 @@ npx shadcn@latest add @glaze/ai-diff-review
 - **NPM Dependencies**: `@phosphor-icons/react`, `cn`
 - **Registry Dependencies**: `@glaze/button`, `@glaze/status-pill`, `@glaze/style`
 
+## When to Use & Alternatives
+
+- AI 编程助手生成多文件修改时，展示行级增删差异并支持按文件或全局接受/拒绝
+
+| Alternative | When to Choose It Instead |
+| --- | --- |
+| [AiCodeBlock (代码块与终端)](/llms/components/ai-code-block.md) | 展示完整代码片段或终端日志，不涉及前后对比审批 |
+| [AiConfirmation (操作确认)](/llms/components/ai-confirmation.md) | 审批命令行或 API 调用而非代码文件补丁 |
+
 ## API Reference
 
 ### AiDiffReview

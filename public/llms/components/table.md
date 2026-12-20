@@ -14,6 +14,15 @@ npx shadcn@latest add @glaze/table
 - **NPM Dependencies**: `cn`
 - **Registry Dependencies**: `@glaze/style`
 
+## When to Use & Alternatives
+
+- 轻量静态数据展示、键值对比或已由外部控制好数据的简单表格
+
+| Alternative | When to Choose It Instead |
+| --- | --- |
+| [DataTable (数据表格)](/llms/components/data-table.md) | 需要列排序、搜索过滤、列显隐、分页或勾选批量操作 |
+| [KeyValueList (属性列表)](/llms/components/key-value-list.md) | 只展示单条对象的属性名与值 |
+
 ## API Reference
 
 ### Table

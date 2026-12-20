@@ -16,6 +16,7 @@ import {
   ChartTooltip,
   ChartTooltipContent,
   chartLegendOrder,
+  useChartAnimate,
   useChartTheme,
   type ChartConfig,
 } from '@/components/ui/chart'
@@ -69,6 +70,7 @@ export function RadialChart({
   ...props
 }: RadialChartProps) {
   const theme = useChartTheme(tone)
+  const shouldAnimate = useChartAnimate(animate)
 
   const resolvedData = React.useMemo(
     () =>
@@ -124,7 +126,7 @@ export function RadialChart({
           dataKey="value"
           cornerRadius={999}
           background={{ fill: theme.tile.track }}
-          isAnimationActive={animate}
+          isAnimationActive={shouldAnimate}
           animationDuration={CHART_ANIMATION_DURATION}
           animationEasing={CHART_ANIMATION_EASING}
         />
@@ -221,6 +223,7 @@ export function GaugeChart({
   ...props
 }: GaugeChartProps) {
   const theme = useChartTheme(tone)
+  const shouldAnimate = useChartAnimate(animate)
   const clamped = Math.max(0, Math.min(max, value))
   const accent = color ?? (hue ? HUE_PALETTES[hue][500] : theme.tile.accent)
   const track = trackColor ?? theme.tile.track
@@ -296,7 +299,7 @@ export function GaugeChart({
             dataKey="value"
             cornerRadius={999}
             background={{ fill: track }}
-            isAnimationActive={animate}
+            isAnimationActive={shouldAnimate}
             animationDuration={CHART_ANIMATION_DURATION}
             animationEasing={CHART_ANIMATION_EASING}
           />

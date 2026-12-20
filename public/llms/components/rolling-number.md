@@ -14,6 +14,19 @@ npx shadcn@latest add @glaze/rolling-number
 - **NPM Dependencies**: `cn`, `motion`
 - **Registry Dependencies**: `@glaze/tokens`
 
+## When to Use & Alternatives
+
+- 实时看板、价格、计数器或 KPI 数值变化时的平滑数字过渡
+- 自动按当前值推断小数位数并保持等宽不抖动
+
+| Alternative | When to Choose It Instead |
+| --- | --- |
+| [CountBadge (数字角标)](/llms/components/count-badge.md) | 导航或标签旁的小号静态角标数 |
+
+## Keyboard & Reduced Motion
+
+- **Reduced Motion**: useReducedMotion 开启时直接跳到目标数值，不做中间帧插值
+
 ## API Reference
 
 ### RollingNumber

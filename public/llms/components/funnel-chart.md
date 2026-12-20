@@ -14,6 +14,19 @@ npx shadcn@latest add @glaze/funnel-chart
 - **NPM Dependencies**: `cn`
 - **Registry Dependencies**: `@glaze/chart`, `@glaze/style`, `@glaze/tokens`
 
+## When to Use & Alternatives
+
+- 严格单向递减的阶段转化分析（访问 → 注册 → 试用 → 付费），自动计算步进转化率
+
+| Alternative | When to Choose It Instead |
+| --- | --- |
+| [SankeyChart (桑基图)](/llms/components/sankey-chart.md) | 路径存在多分支分流、回流或多来源汇聚 |
+| [BarChart (柱状图)](/llms/components/bar-chart.md) | 各阶段无先后转化关系，只是普通分类对比 |
+
+## Keyboard & Reduced Motion
+
+- **Reduced Motion**: 系统开启减动效时自动取消过渡与脉冲动画
+
 ## API Reference
 
 ### FunnelChart

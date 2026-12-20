@@ -14,6 +14,14 @@ npx shadcn@latest add @glaze/pagination
 - **NPM Dependencies**: `@base-ui/react`, `@phosphor-icons/react`, `cn`
 - **Registry Dependencies**: `@glaze/motion`, `@glaze/style`
 
+## When to Use & Alternatives
+
+- 后端分页的列表、搜索结果或商品卡片墙，明确展示页码与跳转
+
+| Alternative | When to Choose It Instead |
+| --- | --- |
+| [DataTable (数据表格)](/llms/components/data-table.md) | 内置排序、筛选、分页和批量操作的完整数据表格 |
+
 ## API Reference
 
 ### Pagination

@@ -14,6 +14,16 @@ npx shadcn@latest add @glaze/empty-state
 - **NPM Dependencies**: `cn`
 - **Registry Dependencies**: `@glaze/feature-icon`, `@glaze/icon-inbox`, `@glaze/style`, `@glaze/tile`, `@glaze/tokens`
 
+## When to Use & Alternatives
+
+- 列表、表格、搜索结果或对话无内容时的占位提示与下一步操作
+- 统一替代手写的居中空态块
+
+| Alternative | When to Choose It Instead |
+| --- | --- |
+| [Alert (提示横幅)](/llms/components/alert.md) | 页面已有主内容，只需顶部提示警告或错误信息 |
+| [Skeleton (骨架屏)](/llms/components/skeleton.md) | 数据仍在加载中，尚未确定为空 |
+
 ## API Reference
 
 ### EmptyState

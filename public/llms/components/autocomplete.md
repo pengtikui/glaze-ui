@@ -15,6 +15,24 @@ npx shadcn@latest add @glaze/autocomplete
 - **NPM Dependencies**: `@base-ui/react`, `@phosphor-icons/react`, `cn`
 - **Registry Dependencies**: `@glaze/input`, `@glaze/motion`, `@glaze/style`
 
+## When to Use & Alternatives
+
+- 搜索框、邮箱地址或自定义标签，允许用户保留自己输入的任意文本
+- 下拉建议只是输入辅助，不强制限制在列表范围内
+
+| Alternative | When to Choose It Instead |
+| --- | --- |
+| [Combobox (可搜索下拉)](/llms/components/combobox.md) | 必须从给定集合里选值，不允许任意文本 |
+| [Select (下拉选择)](/llms/components/select.md) | 选项少且不需要键盘打字过滤 |
+
+## Keyboard & Reduced Motion
+
+| Key | Action |
+| --- | --- |
+| `↑ / ↓` | 在建议列表间移动 |
+| `Enter` | 采纳建议填入输入框 |
+| `Esc` | 收起建议列表 |
+
 ## API Reference
 
 ### Autocomplete

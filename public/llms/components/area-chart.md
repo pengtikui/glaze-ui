@@ -14,6 +14,25 @@ npx shadcn@latest add @glaze/area-chart
 - **NPM Dependencies**: `cn`, `recharts`
 - **Registry Dependencies**: `@glaze/chart`, `@glaze/tokens`
 
+## When to Use & Alternatives
+
+- 展示随时间变化的累计量、流量规模或堆叠构成趋势，支持事件标注线（annotations）
+
+| Alternative | When to Choose It Instead |
+| --- | --- |
+| [LineChart (折线图)](/llms/components/line-chart.md) | 多条指标线交叉频繁，填充面积会造成遮挡 |
+| [BarChart (柱状图)](/llms/components/bar-chart.md) | 强调每个离散周期的独立数值高低 |
+
+## Keyboard & Reduced Motion
+
+| Key | Action |
+| --- | --- |
+| `← / →` | 按数据点依次读取并播报 |
+| `Home / End` | 跳到首尾数据点 |
+| `Esc` | 清除当前读取焦点 |
+
+- **Reduced Motion**: useChartAnimate 在系统减动效时关闭 Recharts 过渡动画
+
 ## API Reference
 
 ### AreaChart
@@ -89,6 +108,7 @@ import {
   ChartTooltipContent,
   chartLegendOrder,
   resolveSeriesColor,
+  useChartAnimate,
   useChartHiddenKeys,
   useChartTheme,
   type ChartConfig,
@@ -171,6 +191,7 @@ export function AreaChart({
 }: AreaChartProps) {
   const uid = React.useId().replace(/:/g, '')
   const theme = useChartTheme(tone)
+  const shouldAnimate = useChartAnimate(animate)
   const [hiddenKeys, toggleKey] = useChartHiddenKeys()
 
   const resolvedSeries = React.useMemo(
@@ -203,10 +224,24 @@ export function AreaChart({
     left: margin?.left ?? (showYAxis ? 4 : showXAxis ? 12 : 4),
   }
 
+  const a11ySummary = React.useMemo(
+    () =>
+      data.map((row) => {
+        const record = row as Record<string, unknown>
+        const label = String(record[xKey] ?? '')
+        const parts = resolvedSeries
+          .filter((s) => !hiddenKeys.has(s.dataKey) && record[s.dataKey] !== undefined && record[s.dataKey] !== null)
+          .map((s) => `${s.resolvedLabel} ${String(record[s.dataKey])}${s.unit ? ` ${s.unit}` : ''}`)
+        return `${label}：${parts.join('，')}`
+      }),
+    [data, xKey, resolvedSeries, hiddenKeys],
+  )
+
   return (
     <ChartContainer
       config={mergedConfig}
       tone={tone}
+      a11ySummary={a11ySummary}
       className={cn('aspect-auto', showLegend ? 'h-63' : 'h-55', className)}
       {...props}
     >
@@ -352,7 +387,7 @@ export function AreaChart({
                 : false
             }
             activeDot={{ r: 4.5, fill: s.resolvedColor, stroke: theme.tile.bg, strokeWidth: 2 }}
-            isAnimationActive={animate}
+            isAnimationActive={shouldAnimate}
             animationDuration={CHART_ANIMATION_DURATION}
             animationEasing={CHART_ANIMATION_EASING}
           />

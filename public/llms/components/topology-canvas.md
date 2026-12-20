@@ -14,6 +14,22 @@ npx shadcn@latest add @glaze/topology-canvas
 - **NPM Dependencies**: `@xyflow/react`, `cn`
 - **Registry Dependencies**: `@glaze/style`, `@glaze/tokens`, `@glaze/topology`, `@glaze/topology-edge`, `@glaze/topology-group`, `@glaze/topology-node`
 
+## When to Use & Alternatives
+
+- 微服务依赖、云架构、数据管道等可平移缩放的交互式节点拓扑画布（配合 elkjs 自动布局）
+
+| Alternative | When to Choose It Instead |
+| --- | --- |
+| [SankeyChart (桑基图)](/llms/components/sankey-chart.md) | 重点表达阶段之间的流量大小占比而非节点拓扑结构 |
+| [TreeView (树形视图)](/llms/components/tree-view.md) | 纯树状层级列表，无需二维连线画布 |
+
+## Keyboard & Reduced Motion
+
+| Key | Action |
+| --- | --- |
+| `Tab` | 在拓扑节点与控制按钮间切换焦点 |
+| `+ / - / 0` | 缩放画布或重置视角 |
+
 ## API Reference
 
 ### TopologyCanvas

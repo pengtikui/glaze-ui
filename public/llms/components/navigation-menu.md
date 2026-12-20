@@ -15,6 +15,24 @@ npx shadcn@latest add @glaze/navigation-menu
 - **NPM Dependencies**: `@base-ui/react`, `@phosphor-icons/react`, `cn`
 - **Registry Dependencies**: `@glaze/motion`, `@glaze/style`
 
+## When to Use & Alternatives
+
+- 站点顶部导航栏，悬停或点击展开多列分组链接与产品入口
+
+| Alternative | When to Choose It Instead |
+| --- | --- |
+| [Sidebar (侧边栏)](/llms/components/sidebar.md) | 应用左侧持久展开的多级导航目录 |
+| [Tabs (标签页)](/llms/components/tabs.md) | 同一页面内的内容视图切换 |
+| [Menubar (菜单栏)](/llms/components/menubar.md) | 应用内命令式下拉菜单栏 |
+
+## Keyboard & Reduced Motion
+
+| Key | Action |
+| --- | --- |
+| `Tab / ← / →` | 在顶级导航项间移动 |
+| `Enter / Space` | 展开导航面板或跳转链接 |
+| `Esc` | 收起导航面板 |
+
 ## API Reference
 
 ### navigationMenuTriggerStyle

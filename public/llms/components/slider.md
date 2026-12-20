@@ -15,6 +15,24 @@ npx shadcn@latest add @glaze/slider
 - **NPM Dependencies**: `@base-ui/react`, `cn`
 - **Registry Dependencies**: `@glaze/style`, `@glaze/tokens`
 
+## When to Use & Alternatives
+
+- 在连续范围或刻度点（SliderMarks）内直观调节音量、预算、温度、阈值
+- 支持单点或双滑块区间选择
+
+| Alternative | When to Choose It Instead |
+| --- | --- |
+| [NumberField (数字输入框)](/llms/components/number-field.md) | 需要精确输入具体数值或大范围数值 |
+| [Rating (星级评分)](/llms/components/rating.md) | 离散的 1–5 星评分 |
+
+## Keyboard & Reduced Motion
+
+| Key | Action |
+| --- | --- |
+| `← / → / ↑ / ↓` | 按步长调节滑块值 |
+| `PageUp / PageDown` | 按大步长调节 |
+| `Home / End` | 跳到范围最小值 / 最大值 |
+
 ## API Reference
 
 ### Slider

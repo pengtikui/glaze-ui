@@ -14,6 +14,14 @@ npx shadcn@latest add @glaze/ai-context-meter
 - **NPM Dependencies**: `@base-ui/react`, `@phosphor-icons/react`, `cn`
 - **Registry Dependencies**: `@glaze/motion`, `@glaze/style`, `@glaze/tokens`
 
+## When to Use & Alternatives
+
+- 展示当前对话的上下文 Token 占用明细、费用估算与模型切换器
+
+| Alternative | When to Choose It Instead |
+| --- | --- |
+| [Meter (计量条)](/llms/components/meter.md) | 普通存储或资源占用条，不涉及 Token 分项与模型选择 |
+
 ## API Reference
 
 ### AiContextMeter

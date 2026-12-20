@@ -14,6 +14,15 @@ npx shadcn@latest add @glaze/data-table
 - **NPM Dependencies**: `@phosphor-icons/react`, `@tanstack/react-table`, `cn`
 - **Registry Dependencies**: `@glaze/button`, `@glaze/checkbox`, `@glaze/empty-state`, `@glaze/input`, `@glaze/pagination`, `@glaze/popover`, `@glaze/segmented-control`, `@glaze/select`, `@glaze/skeleton`, `@glaze/style`, `@glaze/table`
 
+## When to Use & Alternatives
+
+- 中后台管理列表：内置 TanStack Table 排序、搜索过滤、列显示切换、分页与多选 ActionBar
+
+| Alternative | When to Choose It Instead |
+| --- | --- |
+| [Table (表格)](/llms/components/table.md) | 无交互的简单静态表格，不需要引入 TanStack Table |
+| [TreeView (树形视图)](/llms/components/tree-view.md) | 数据为不规则深度的父子层级树 |
+
 ## API Reference
 
 ### createGlazeColumnHelper

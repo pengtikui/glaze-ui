@@ -14,6 +14,19 @@ npx shadcn@latest add @glaze/bullet-chart
 - **NPM Dependencies**: `cn`
 - **Registry Dependencies**: `@glaze/chart`, `@glaze/style`, `@glaze/tokens`
 
+## When to Use & Alternatives
+
+- KPI 达成监控：在一行紧凑空间内同时呈现实际值、目标基准线与多段区间阈值
+
+| Alternative | When to Choose It Instead |
+| --- | --- |
+| [Meter (计量条)](/llms/components/meter.md) | 只需展示单一占用率，无目标线和多段背景区间 |
+| [RadialChart (环形进度与仪表盘)](/llms/components/radial-chart.md) | 需要占据独立小卡的大号仪表盘视觉 |
+
+## Keyboard & Reduced Motion
+
+- **Reduced Motion**: 系统开启减动效时自动取消过渡与脉冲动画
+
 ## API Reference
 
 ### BulletChart

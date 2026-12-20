@@ -14,6 +14,20 @@ npx shadcn@latest add @glaze/status-dot
 - **NPM Dependencies**: `cn`
 - **Registry Dependencies**: `@glaze/style`, `@glaze/tokens`
 
+## When to Use & Alternatives
+
+- 头像、节点或设备名旁紧凑表示在线、告警、离线状态
+- 需要轻量呼吸动画提示实时运行中
+
+| Alternative | When to Choose It Instead |
+| --- | --- |
+| [StatusPill (状态标签)](/llms/components/status-pill.md) | 需要文字直接说明状态含义 |
+| [CountBadge (数字角标)](/llms/components/count-badge.md) | 需要表达具体数量 |
+
+## Keyboard & Reduced Motion
+
+- **Reduced Motion**: 开启减动效时停止呼吸脉冲动画
+
 ## API Reference
 
 ### StatusDot
