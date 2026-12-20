@@ -1,7 +1,7 @@
 // 建筑与场所、教育与学习（补充）。规范见 SPEC.md。
 // 建筑沿用 home.mjs / travel.mjs 里已有建筑的画法：主体是立面，屋顶、檐口、门用后片，窗用纸面；
 // 每座建筑只加一处能认出它的特征（尖塔、圆顶、飞檐、徽记……）。
-import { L, S, rr, pill, circ, ellipse, poly, raw, rot, move, flip, join, line, arc, glint } from '../kit.mjs';
+import { L, S, rr, pill, circ, ellipse, poly, raw, rot, move, scale, flip, join, line, arc, glint } from '../kit.mjs';
 
 const wheels = (xs, y = 16.25, r = 2.75, hub = 1.1) => [
   L(join(...xs.map((x) => circ(x, y, r))), 'back'),
@@ -132,16 +132,20 @@ export default {
     ],
   },
   'shopping-mall': {
-    zh: '商场', key: 'landscape', cat: 'buildings', words: ['商场', '购物中心', '百货', '商城', 'shopping mall'],
+    zh: '商场', key: 'square', cat: 'buildings', words: ['商场', '购物中心', '百货', '商城', 'shopping mall'],
     layers: [
-      L(rr(3, 6.5, 18, 13.5, 0), 'body'),
-      L(rr(2, 4, 20, 3, 1.5), 'back'),
-      S(line([10.75, 11], [11, 8.75], [13, 8.75], [13.25, 11]), 'deep'),
-      L(poly([[9.25, 10.75], [14.75, 10.75], [16.75, 15], [7.25, 15]], [0.75, 0.75, 1.25, 1.25]), 'paper'),
-      L(rr(7, 16, 10, 4, [1.25, 1.25, 0, 0]), 'back'),
-      glint(3.75, 8, 4),
+      L(rr(4, 5, 16, 16, [0, 0, 1.5, 1.5]), 'body'),
+      L(rr(3, 3, 18, 3, 1.5), 'back'),
+      L(join(rr(6.75, 7.75, 2.75, 3, 0.75), rr(10.75, 7.75, 2.75, 3, 0.75), rr(14.75, 7.75, 2.75, 3, 0.75)), 'paper'),
+      L(join(rr(3, 12.5, 18, 1.5, [0.75, 0.75, 0, 0]), ...[4.5, 7.5, 10.5, 13.5, 16.5, 19.5].map((x) => circ(x, 14, 1.5))), 'back'),
+      L(rr(9.5, 17, 5, 4, [1, 1, 0, 0]), 'back'),
+      glint(4.75, 6.75, 3.5),
     ],
   },
+
+
+
+
   cinema: {
     zh: '电影院', key: 'square', cat: 'buildings', words: ['电影院', '影院', '影城', '看电影', 'cinema'],
     layers: [
@@ -193,14 +197,22 @@ export default {
   fountain: {
     zh: '喷泉', key: 'square', cat: 'buildings', words: ['喷泉', '水池', '广场', '景观', 'fountain'],
     layers: [
-      S(join(arc(8, 13, 4, 185, 262), arc(16, 13, 4, 278, 355)), 'back', 1.5),
-      L(join(pill(11.25, 3, 1.5, 5.5), rr(10.75, 9.5, 2.5, 4, 0)), 'back'),
-      L(poly([[7.75, 7.5], [16.25, 7.5], [14.75, 10], [9.25, 10]], [0.75, 0.75, 1, 1]), 'body'),
-      L(rr(4, 14.25, 16, 6.75, [0, 0, 3, 3]), 'body'),
-      L(pill(3, 13, 18, 2.5), 'back'),
-      glint(6, 16.5, 4, false),
+      S(join(arc(8.75, 8.5, 3.5, -180, -55), arc(15.25, 8.5, 3.5, -125, 0)), 'back', 1.75),
+      L(join(...[[5.25, 12.6], [18.75, 12.6]].map(([x, y]) => rot(rr(x - 1.25, y - 1.25, 2.5, 2.5, [0, 1.25, 1.25, 1.25]), 45, x, y))), 'back', { sheen: false }),
+      L(join(pill(10.75, 3, 2.5, 6), rr(10.75, 9, 2.5, 7.5, 0)), 'back'),
+      L(poly([[7, 8.75], [17, 8.75], [15, 11.5], [9, 11.5]], [0.75, 0.75, 1.5, 1.5]), 'body'),
+      L(poly([[3, 16], [21, 16], [18.75, 21], [5.25, 21]], [1, 1, 2.25, 2.25]), 'body'),
+      glint(6, 17.5, 4, false),
     ],
   },
+
+
+
+
+
+
+
+
   monument: {
     zh: '纪念碑', key: 'tall', cat: 'buildings', words: ['纪念碑', '方尖碑', '纪念', '广场', 'monument'],
     layers: [
@@ -274,14 +286,18 @@ export default {
   lectern: {
     zh: '讲台', key: 'portrait', cat: 'education', words: ['讲台', '演讲台', '讲桌', '发言', 'lectern', 'podium'],
     layers: [
-      L(join(pill(14.5, 2, 2.5, 3.75), rr(15, 5, 1.5, 2, 0)), 'back'),
-      L(rr(7, 9, 10, 11, 0), 'body'),
-      L(poly([[4, 7], [20, 5.75], [20, 8.75], [4, 10]], [1, 1, 1, 1]), 'back'),
-      L(rr(4.5, 19.75, 15, 2.25, [1, 1, 1, 1]), 'back'),
-      L(rr(10.5, 12.5, 4.5, 3, 1), 'paper'),
-      glint(7.75, 12, 3),
+      S(join(line([15.5, 8], [15.5, 6.5]), arc(13.25, 6.5, 2.25, 0, -80)), 'back', 1.5),
+      L(rot(rr(9, 2.5, 5, 3, 1.5), -20, 11.5, 4), 'back'),
+      L(rr(6, 10, 12, 10, 0), 'body'),
+      L(poly([[4, 7.5], [20, 7.5], [19, 10.5], [5, 10.5]], [1, 1, 0.75, 0.75]), 'back'),
+      L(rr(4.5, 19.75, 15, 2.25, 1.125), 'back'),
+      glint(7.75, 12, 4),
     ],
   },
+
+
+
+
   'desk-globe': {
     zh: '地球仪', key: 'portrait', cat: 'education', words: ['地球仪', '地理', '世界', '教具', 'desk globe'],
     layers: [

@@ -2,7 +2,7 @@
 // 文本类沿用 text.mjs：横线是高 3 的胶囊，文字用主体，标记（箭头、加号、连线）用后片。
 // 符号做成填充的面：笔画粗 3 到 4.5，主体是最重要的一笔，后片做背后或次要的一笔。
 // 天生窄长的字形（!、§）填不满任何关键形状，按字形本身的比例画，用 allow 说明。
-import { L, S, rr, pill, circ, poly, raw, rot, flip, join, line, arc, glint } from '../kit.mjs';
+import { L, S, rr, pill, circ, poly, raw, rot, move, scale, flip, join, line, arc, glint } from '../kit.mjs';
 
 const tilt = (layer, deg, cx = 12, cy = 12) => ({ ...layer, shape: rot(layer.shape, deg, cx, cy) });
 // 以 (cx, cy) 为中心的釉光，deg 为倾斜角度
@@ -76,12 +76,30 @@ const vArrow = (y0, y1, cx, shaft = 2.5, head = 4.5, half = 3) => join(
 );
 
 const A_SPACING = { x0: 6, y0: 3, w: 12, h: 11, s: 3, a: 3, bar: 7.25, t: 2 };
-const A_BASE = { x0: 5.5, y0: 3, w: 13, h: 15.5, s: 3.75, a: 3.5, bar: 10, t: 3 };
+const A_BASE = { x0: 6, y0: 3, w: 12, h: 15.75, s: 3.25, a: 3, bar: 10.5, t: 2.25 };
 const A_CASE = { x0: 3, y0: 3, w: 10.5, h: 18, s: 3, a: 3, bar: 11.7, t: 2.75 };
 const A_DROP = { x0: 3, y0: 3, w: 9.5, h: 13, s: 3, a: 2.5, bar: 9.5, t: 2.25 };
-const A_COLOR = { x0: 4.5, y0: 3, w: 15, h: 12.5, s: 4, a: 4, bar: 7.55, t: 2.5 };
+const A_COLOR = { x0: 3, y0: 3, w: 11, h: 13.5, s: 3.25, a: 3, bar: 8.75, t: 2.25 };
 
 // ---- 符号
+// 积分号：先画竖直的 ∫（竖干 x=12，上钩圆心在右上、下钩是它的中心对称），再整体右倾，最后缩放进 tall
+const INT = { w: 3.25, r: 3, half: 4.5, ball: 2.1, lean: 14, sx: 0.78, sy: 1.22 };
+const integralLayers = () => {
+  const { w, r, half, ball, lean, sx, sy } = INT;
+  const fit = (shape) => scale(rot(shape, lean), sx, 12, 12, sy);
+  const hookT = arc(12 + r, 12 - half, r, 180, 330), endT = pt([12 + r, 12 - half], r, 330);
+  const stroke = join(line([12, 12 + half], [12, 12 - half]), hookT, rot(hookT, 180));
+  const balls = join(circ(...endT, ball), circ(24 - endT[0], 24 - endT[1], ball));
+  return [
+    S(fit(stroke), 'body', w),
+    L(fit(balls), 'back'),
+    // 釉光顺着竖干，取竖干上 y=10.25 的点
+    (() => {
+      const dx = Math.sin((lean * Math.PI) / 180) * sx, dy = Math.cos((lean * Math.PI) / 180) * sy, t = 1.75 / dy;
+      return gV(12 + dx * t, 12 - 1.75, 3.5, deg(Math.atan2(dx, dy)));
+    })(),
+  ];
+};
 // 无穷：两个圆环，中间交叉。主体是一笔连下来的环与一条斜线，后片是压在下面的另一条斜线
 const INF = { w: 3, r: 3.4, h: 0 }; // 线宽、环半径、环直边的一半
 const infinity = () => {
@@ -161,11 +179,12 @@ export default {
       gH(15, 5.5, 4),
     ],
   },
+  // 基线：A 站在一条通栏的虚线上（排版参考线），和文字颜色的实心色块区分
   baseline: {
     zh: '基线', key: 'square', cat: 'text', words: ['基线', '文字基线', '对齐', '排版', 'baseline'],
     layers: [
+      L(join(pill(3, 18.75, 4.75, 2.25), pill(9.625, 18.75, 4.75, 2.25), pill(16.25, 18.75, 4.75, 2.25)), 'back'),
       aGlyph(A_BASE),
-      L(pill(3, 18.5, 18, 2.5), 'back'),
       aGlint(A_BASE, 3.5),
     ],
   },
@@ -228,12 +247,18 @@ export default {
       gH(16.5, 4.5, 2.5),
     ],
   },
+  // 文字颜色：左上一个 A，压在右下一块横放的调色板上（腰子形，右下有拇指缺口），板上露出三团颜料。
+  // 颜色靠调色板表达，不画笔和刷子（会认成编辑、签字）
   'text-color': {
     zh: '文字颜色', key: 'square', cat: 'text', words: ['文字颜色', '字体颜色', '颜色', '着色', 'text color', 'font color'],
     layers: [
+      L(raw(['M', 14.25, 10], ['C', 18.3, 10, 21, 12.2, 21, 14.6], ['C', 21, 16.1, 20, 16.7, 18.9, 16.7],
+        ['C', 17.6, 16.7, 17.1, 17.7, 17.5, 18.7], ['C', 17.9, 19.9, 16.9, 21, 13.75, 21], ['C', 8.4, 21, 5, 19, 5, 16.25],
+        ['C', 5, 14, 7.5, 12.6, 10, 12.4], ['C', 11, 11, 12.4, 10, 14.25, 10]), 'back'),
       aGlyph(A_COLOR),
-      L(rr(3, 17, 18, 4, 1.5), 'back'),
-      aGlint(A_COLOR, 3),
+      L(join(circ(15.6, 13, 1.25), circ(12.5, 18.4, 1.2)), 'paper'),
+      L(circ(18.6, 13.9, 1.2), 'deep'),
+      aGlint(A_COLOR, 3.5),
     ],
   },
 
@@ -397,14 +422,10 @@ export default {
       gV(12 - SEC_R, 2 + SEC.w / 2 + SEC_R, 2, 0),
     ],
   },
+  // 积分 ∫：斜着的一笔，上钩向右、下钩向左，两头收成圆点，整体中心对称（转 180° 不变），和字母 J、拐杖区分
   integral: {
     zh: '积分', key: 'tall', cat: 'symbols', words: ['积分', '微积分', '数学', '求积', 'integral'],
-    layers: [
-      S(join(arc(14.75, 6.5, 2.75, 30, -180)), 'back', 3),
-      S(arc(9.25, 17.5, 2.75, 0, 210), 'back', 3),
-      S(line([12, 6.5], [12, 17.5]), 'body', 3),
-      gV(12, 10.5, 3),
-    ],
+    layers: integralLayers(),
   },
   peace: {
     zh: '和平', key: 'circle', cat: 'symbols', words: ['和平', '反战', '和平标志', '友爱', 'peace'],

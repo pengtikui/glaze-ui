@@ -1,5 +1,5 @@
 // 餐饮（补充）：水果蔬菜、中式餐点、饮品。规范见 SPEC.md。
-import { L, S, rr, pill, circ, ellipse, poly, raw, rot, move, flip, join, line, arc, glint } from '../kit.mjs';
+import { L, S, rr, pill, circ, ellipse, poly, raw, rot, move, flip, join, line, arc, glint, scale } from '../kit.mjs';
 
 // 叶片：两头尖的菱形，绕中心旋转
 const leaf = (cx, cy, len, wid, deg) => rot(poly([[cx, cy - len / 2], [cx + wid / 2, cy], [cx, cy + len / 2], [cx - wid / 2, cy]], [0.5, wid * 0.45, 0.5, wid * 0.45]), deg, cx, cy);
@@ -62,6 +62,48 @@ const pearShape = (cx, top, bottom, hw) => {
     ['C', cx - nw, top + h * 0.12, cx - nw * 0.9, top, cx, top]);
 };
 
+// 火锅（重画）：锅面左半边的清汤，右侧边界是一条 S 形分隔
+const brothHalf = (cx, cy, rx, ry, amp = 1, n = 12) => poly([
+  ...Array.from({ length: n + 1 }, (_, i) => { const t = (90 + (180 * i) / n) * Math.PI / 180; return [cx + rx * Math.cos(t), cy + ry * Math.sin(t)]; }),
+  ...Array.from({ length: n - 1 }, (_, i) => { const t = (i + 1) / n; return [cx + amp * Math.sin(2 * Math.PI * t), cy - ry + 2 * ry * t]; }),
+], 0);
+// 柠檬（重画）：椭圆两头各鼓出一个小尖，tip 为尖伸出的长度，先横向画在 (cx, cy) 再转 deg 度
+const lemonBody = (cx, cy, rx, ry, tip, deg, n = 72) => rot(poly(Array.from({ length: n }, (_, i) => {
+  const t = (2 * Math.PI * i) / n, c = Math.cos(t), s = Math.sin(t);
+  return [cx + (rx + tip * Math.exp(-(s * s) / 0.035)) * c, cy + ry * s];
+}), 0), deg, cx, cy);
+// 三明治（第三版）：斜放、略压扁的一份吐司三明治，三层同一外形往下错开（顶片、生菜、底片）
+// 吐司外形（上宽下窄、上角圆鼓）按弧长均匀采样，顺时针
+const toastPts = (x, y, w, h, rTop, rBot, ear, step = 0.35) => {
+  const arcs = (cx, cy, r, a0, a1) => Array.from({ length: 9 }, (_, i) => { const a = ((a0 + ((a1 - a0) * i) / 8) * Math.PI) / 180; return [cx + r * Math.cos(a), cy + r * Math.sin(a)]; });
+  const yEar = y + rTop * 2;
+  const raw = [
+    ...arcs(x + rTop, y + rTop, rTop, 180, 270), ...arcs(x + w - rTop, y + rTop, rTop, 270, 360),
+    [x + w, yEar - 0.75], [x + w - ear, yEar + 0.25],
+    ...arcs(x + w - ear - rBot, y + h - rBot, rBot, 0, 90), ...arcs(x + ear + rBot, y + h - rBot, rBot, 90, 180),
+    [x + ear, yEar + 0.25], [x, yEar - 0.75],
+  ];
+  const out = [];
+  for (let i = 0; i < raw.length; i++) {
+    const p = raw[i], q = raw[(i + 1) % raw.length], n = Math.max(1, Math.ceil(Math.hypot(q[0] - p[0], q[1] - p[1]) / step));
+    for (let k = 0; k < n; k++) out.push([p[0] + ((q[0] - p[0]) * k) / n, p[1] + ((q[1] - p[1]) * k) / n]);
+  }
+  return out;
+};
+// 沿外法线外扩 d，并叠加波长 wave 的起伏（生菜边）
+const grow = (pts, d, amp = 0, wave = 3) => {
+  let s = 0;
+  return pts.map((p, i) => {
+    const a = pts[(i - 1 + pts.length) % pts.length], b = pts[(i + 1) % pts.length];
+    const tx = b[0] - a[0], ty = b[1] - a[1], l = Math.hypot(tx, ty) || 1;
+    if (i) s += Math.hypot(p[0] - a[0], p[1] - a[1]);
+    const k = d + amp * Math.cos((2 * Math.PI * s) / wave);
+    return [p[0] - (ty / l) * k, p[1] + (tx / l) * k];
+  });
+};
+// 斜放压扁：绕 (12, 12) 转 deg，再缩放 kx、ky，最后右移 0.4、下移 dy
+const lay = (pts, dy = 0, deg = -12, kx = 1.12, ky = 0.66) => move(scale(rot(poly(pts, 0), deg), kx, 12, 12, ky), 0.4, dy);
+
 export default {
   banana: {
     zh: '香蕉', key: 'landscape', cat: 'food', words: ['香蕉', '水果', '芭蕉', '健康', 'banana'],
@@ -85,11 +127,14 @@ export default {
     ],
   },
   lemon: {
-    zh: '柠檬', key: 'wide', cat: 'food', words: ['柠檬', '水果', '酸', '柠檬水', 'lemon'],
+    zh: '柠檬', key: 'landscape', cat: 'food', hue: 'lemon', words: ['柠檬', '柠檬片', '水果', '酸', '柠檬水', 'lemon'],
     layers: [
-      L(fit(rot(join(ellipse(12, 12, 8.75, 7), ellipse(2.75, 12, 1.75, 1.3), ellipse(21.25, 12, 1.75, 1.3)), -18), 0.95, 12, 12), 'back'),
-      L(fit(rot(ellipse(11.4, 11.4, 7.5, 5.6), -18), 0.95, 12, 12), 'body'),
-      tilt(glint(6.5, 10.25, 4, false), -18, 6.5, 10.25),
+      L(leaf(18.75, 4.75, 5.25, 2.75, 65), 'back', { sheen: false }),
+      L(lemonBody(14.9, 10, 6.5, 4.75, 1.25, -25), 'body'),
+      L(circ(9, 13, 7), 'back'),
+      L(circ(9, 13, 6), 'paper'),
+      L(join(...Array.from({ length: 8 }, (_, i) => segment(9, 13, 5.5, i * 45 - 90, i * 45 - 45, 0.9, 4))), 'body'),
+      tilt(glint(16.5, 7.5, 2.5, false), -25, 16.5, 7.5),
     ],
   },
   peach: {
@@ -188,10 +233,11 @@ export default {
   sandwich: {
     zh: '三明治', key: 'square', cat: 'food', words: ['三明治', '吐司', '早餐', '轻食', 'sandwich'],
     layers: [
-      L(rr(4.25, 15.5, 15.5, 5.5, [0, 0, 2.5, 2.5]), 'body'),
-      L(join(rr(3, 12.5, 18, 3.5, 1.5), circ(5.25, 15.5, 1.75), circ(9.75, 16, 1.75), circ(14.25, 15.5, 1.75), circ(18.75, 16, 1.75)), 'back'),
-      L(join(rr(3, 3, 18, 6.5, 3.25), rr(4.25, 6, 15.5, 7, [0, 0, 1.5, 1.5])), 'body'),
-      glint(5.25, 4.75, 3, false),
+      L(lay(toastPts(4, 4, 16, 16, 4, 2.5, 1.5), 2.75), 'back'),
+      L(lay(grow(toastPts(4, 4, 16, 16, 4, 2.5, 1.5), 1.2, 1, 3.6), -0.25), 'body'),
+      L(lay(toastPts(4, 4, 16, 16, 4, 2.5, 1.5), -3.5), 'back'),
+      L(lay(toastPts(6, 6, 12, 12, 2.75, 1.25, 1.25), -3.5), 'body'),
+      tilt(glint(6.75, 6.5, 3, false), -12, 6.75, 6.5),
     ],
   },
   sushi: {
@@ -273,11 +319,12 @@ export default {
   'hot-pot': {
     zh: '火锅', key: 'landscape', cat: 'food', words: ['火锅', '鸳鸯锅', '涮锅', '麻辣', '中餐', 'hot pot'],
     layers: [
-      L(join(rr(2, 10.25, 5, 3.5, 1.5), rr(17, 10.25, 5, 3.5, 1.5)), 'body'),
-      L(circ(12, 12, 8), 'back'),
-      L(circ(12, 12, 6.25), 'paper'),
-      L(raw(['M', 12, 5.75], ['C', 15.45, 5.75, 18.25, 8.55, 18.25, 12], ['C', 18.25, 15.45, 15.45, 18.25, 12, 18.25], ['C', 10.28, 18.25, 8.875, 16.85, 8.875, 15.125], ['C', 8.875, 13.4, 10.28, 12, 12, 12], ['C', 13.72, 12, 15.125, 10.6, 15.125, 8.875], ['C', 15.125, 7.15, 13.72, 5.75, 12, 5.75]), 'body'),
-      glint(16.25, 9.5, 2.5),
+      S(join(steam(9.25, 8.5, 4.875), steam(14.75, 8.5, 4.875)), 'back', 1.75),
+      L(join(rr(2, 12.5, 4, 3.25, 1.25), rr(18, 12.5, 4, 3.25, 1.25)), 'back'),
+      L(join(rr(4, 12, 16, 8, [0, 0, 4, 4]), ellipse(12, 12, 8, 4)), 'body'),
+      L(ellipse(12, 11.75, 6.5, 2.75), 'back'),
+      L(brothHalf(12, 11.75, 6.5, 2.75, 1.5), 'paper'),
+      glint(5.5, 15.75, 2.5),
     ],
   },
   'bubble-tea': {

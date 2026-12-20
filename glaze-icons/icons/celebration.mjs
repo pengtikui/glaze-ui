@@ -85,6 +85,14 @@ const sag = (x) => 5.875 + (x - 2.875) * 0.25 + 1.5 * (1 - ((x - 12) / 9.125) **
 const flag = (c, w, len) => poly([[c - w / 2, sag(c - w / 2)], [c + w / 2, sag(c + w / 2)], [c, sag(c) + len]], [0, 0, 0.75]);
 // 锯齿线
 const zigzag = (x0, x1, y, h, n) => line(...Array.from({ length: n + 1 }, (_, i) => [x0 + ((x1 - x0) * i) / n, y + (i % 2 ? -h / 2 : h / 2)]));
+// 鞭炮（第三版）：挂在中线上的一节炮仗，side 为 -1（向左）或 1（向右），外端下垂 deg 度；(x, y) 为靠绳的一端
+// cap > 0 时只画外端长 cap 的一段（纸封）
+const cracker = (x, y, side, len, w, deg, cap = 0) => {
+  const r = side < 0 ? [1.25, 0, 0, 1.25] : [0, 1.25, 1.25, 0], l = cap || len;
+  return rot(rr(side < 0 ? x - len : x + len - l, y - w / 2, l, w, r), side * deg, x, y);
+};
+// 鞭炮：引线头上的火花
+const fuseSpark = (cx, cy, R, r, n = 4) => poly(Array.from({ length: n * 2 }, (_, i) => pt(cx, cy, i % 2 ? r : R, -90 + (180 / n) * i)), 0.5);
 
 export default {
   // ================= 节日与庆祝 =================
@@ -127,12 +135,15 @@ export default {
     ],
   },
   firecracker: {
-    zh: '鞭炮', key: 'portrait', cat: 'celebration', words: ['鞭炮', '爆竹', '春节', '过年', 'firecracker'],
+    zh: '鞭炮', key: 'tall', cat: 'celebration', words: ['鞭炮', '爆竹', '挂鞭', '春节', '过年', 'firecracker'],
     layers: [
-      L(rr(11, 2, 2, 19, 1), 'back', { sheen: false }),
-      L(join(...[7.75, 12.75, 17.75].map((y) => rot(rr(12, y - 1.5, 8, 3, 0.75), 22, 12, y))), 'back'),
-      L(join(...[5, 10, 15].map((y) => rot(rr(4, y - 1.5, 8, 3, 0.75), -22, 12, y))), 'body'),
-      tilt(glint(5.5, 4.25, 3, false), -22, 12, 5),
+      S(raw(['M', 12, 16.5], ['C', 12, 18.5, 13, 19.5, 14.5, 19.75]), 'back', 1.5),
+      L(fuseSpark(16, 19.75, 2.5, 1.05, 6), 'back', { sheen: false }),
+      L(join(...[4, 9.75, 15.5].map((y) => cracker(12.75, y, -1, 7.25, 4, 16))), 'body'),
+      L(join(...[6.875, 12.625].map((y) => cracker(11.25, y, 1, 7.25, 4, 16))), 'back'),
+      L(join(...[4, 9.75, 15.5].map((y) => cracker(12.75, y, -1, 7.25, 4, 16, 1.75))), 'back'),
+      L(join(...[6.875, 12.625].map((y) => cracker(11.25, y, 1, 7.25, 4, 16, 1.75))), 'body'),
+      tilt(glint(8.25, 4.5, 2.5, false), -16, 8.25, 4.5),
     ],
   },
   mooncake: {
@@ -145,13 +156,15 @@ export default {
     ],
   },
   zongzi: {
-    zh: '粽子', key: 'square', cat: 'celebration', words: ['粽子', '端午', '端午节', '粽叶', 'zongzi'],
+    zh: '粽子', key: 'square', cat: 'celebration', hue: 'mint', words: ['粽子', '端午', '端午节', '粽叶', 'zongzi'],
     layers: [
-      L(poly([[12, 0.4], [22.6, 21], [1.4, 21]], [2.5, 3, 3]), 'back'),
-      L(poly([[12, 0.4], [14.5, 21], [1.4, 21]], [2.5, 0, 3]), 'body'),
-      L(band([12, 0.4], [1.4, 21], [14.5, 21], 13.25, 15.75), 'back'),
-      L(band([12, 0.4], [14.5, 21], [22.6, 21], 14.25, 16.75), 'body', { sheen: false }),
-      tilt(glint(9.125, 8.75, 2.5), 27, 9.75, 10),
+      L(poly([[10.75, 8], [12.5, 4.5], [16.5, 3], [14.25, 7.5]], [0.5, 1, 0.5, 0.5]), 'back'),
+      L(poly([[11.75, 5.75], [22.25, 15.5], [14.5, 22]], [1.25, 2.5, 2.5]), 'back'),
+      L(poly([[11.75, 5.75], [14.5, 22], [1.5, 18.75]], [1.25, 2.5, 2.5]), 'body'),
+      L(poly([[8.75, 9.25], [12.2, 7.6], [12.65, 10.25], [7.1, 11.6]], 0), 'back'),
+      L(poly([[14, 17.5], [20.3, 13.75], [21.35, 14.75], [14.25, 19.25]], 0), 'body'),
+      S(line([7, 14], [13.3, 15.25], [17.5, 12.75]), 'paper', 1.75),
+      tilt(glint(6.25, 17, 2.5, false), 14, 6.25, 17),
     ],
   },
   'dragon-boat': {

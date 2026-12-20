@@ -1,5 +1,5 @@
 // 动物（第二批）与科学。动物只画剪影，脸上最多眼睛和鼻子。
-import { L, S, rr, pill, circ, ellipse, poly, raw, rot, move, flip, join, line, arc, glint } from '../kit.mjs';
+import { L, S, rr, pill, circ, ellipse, poly, raw, rot, move, flip, join, line, arc, glint, scale } from '../kit.mjs';
 
 // 倾斜一层（釉光跟着物体倾斜时用）
 const tilt = (layer, deg, cx = 12, cy = 12) => ({ ...layer, shape: rot(layer.shape, deg, cx, cy) });
@@ -21,16 +21,6 @@ const spiral = (cx, cy, r0, r1, a0, a1, n = 28, sy = 1) => Array.from({ length: 
   const t = i / n, r = r0 + (r1 - r0) * t, a = ((a0 + (a1 - a0) * t) * Math.PI) / 180;
   return [cx + r * Math.cos(a), cy + r * Math.sin(a) * sy];
 });
-
-// 弯月：圆 (o, r) 减去圆 (i, ri)，沿 u 方向排布，返回顺时针的点
-const crescent = (cx, cy, deg, d, r, d2, r2) => {
-  const e = d2 - d, phi = Math.acos((r * r + e * e - r2 * r2) / (2 * r * e)), psi = Math.acos((r2 * r2 + e * e - r * r) / (2 * r2 * e));
-  const u = (deg * Math.PI) / 180, pts = [], rs = [], n = 18;
-  const ox = cx + d * Math.cos(u), oy = cy + d * Math.sin(u), ix = cx + d2 * Math.cos(u), iy = cy + d2 * Math.sin(u);
-  for (let k = 0; k <= n; k++) { const a = u + phi + ((2 * Math.PI - 2 * phi) * k) / n; pts.push([ox + r * Math.cos(a), oy + r * Math.sin(a)]); rs.push(k === 0 || k === n ? 0.5 : 0); }
-  for (let k = 1; k < n; k++) { const a = u + Math.PI + psi - ((2 * Math.PI - 2 * psi) * k) / n + 2 * Math.PI; pts.push([ix + r2 * Math.cos(a), iy + r2 * Math.sin(a)]); rs.push(0); }
-  return poly(pts, rs);
-};
 
 // 宠物骨头：沿 x 轴的骨头，两端各两个圆
 const boneShape = (cx, cy, half, d, r, w) => join(
@@ -55,12 +45,55 @@ const galaxyArm = (a0) => line(...spiral(0, 0, 2.5, 10, a0, a0 + 250, 30).map(([
 
 const cometAt = local(8, 16, -45);
 
-// 吸积盘的半圈：外椭圆 a0→a0+180，再沿内椭圆走回来（顺时针）
-const halfDisk = (a0) => {
-  const pts = [], k = 16;
-  for (let i = 0; i <= k; i++) { const t = ((a0 + (180 * i) / k) * Math.PI) / 180; pts.push([12 + 10 * Math.cos(t), 12 + 3 * Math.sin(t)]); }
-  for (let i = k; i >= 0; i--) { const t = ((a0 + (180 * i) / k) * Math.PI) / 180; pts.push([12 + 8.5 * Math.cos(t), 12 + 1.4 * Math.sin(t)]); }
-  return rot(poly(pts), -15);
+// 龙（第三版）：蝙蝠翼。从肩点 s 出发，经过几个翼尖 tips，回到翼根 root；相邻翼尖之间是向内凹的弧（翼膜），sag 为凹进的深度
+const wingPts = (s, tips, root, sag, n = 6) => {
+  const pts = [s, tips[0]], rs = [0.5, 0.75];
+  const chain = [...tips, root];
+  for (let i = 0; i < chain.length - 1; i++) {
+    const [ax, ay] = chain[i], [bx, by] = chain[i + 1], mx = (ax + bx) / 2, my = (ay + by) / 2;
+    // 翼膜向肩点方向凹进
+    const dx = s[0] - mx, dy = s[1] - my, l = Math.hypot(dx, dy);
+    for (let k = 1; k < n; k++) {
+      const t = k / n, bow = Math.sin(Math.PI * t) * sag;
+      pts.push([ax + (bx - ax) * t + (dx / l) * bow, ay + (by - ay) * t + (dy / l) * bow]); rs.push(0);
+    }
+    pts.push(chain[i + 1]); rs.push(i + 1 < chain.length - 1 ? 0.5 : 0);
+  }
+  return poly(pts, rs);
+};
+// 龙：三次贝塞尔上的采样点（龙尾）
+const bez = (p0, p1, p2, p3, n = 12, skip = 0) => Array.from({ length: n + 1 - skip }, (_, k) => {
+  const t = (k + skip) / n, u = 1 - t;
+  return [0, 1].map((d) => u * u * u * p0[d] + 3 * u * u * t * p1[d] + 3 * u * t * t * p2[d] + t * t * t * p3[d]);
+});
+// 黑洞（重画）：向中心卷入的一条旋臂，从外半径 r0 转到内半径 r1，宽度由 w0 变到 w1；点按顺时针排
+const swirlArm = (cx, cy, a0, sweep, r0, r1, w0, w1, n = 24) => {
+  const at = (t, side) => { const a = ((a0 + sweep * t) * Math.PI) / 180, r = r0 + (r1 - r0) * t + side * (w0 + (w1 - w0) * t) / 2; return [cx + r * Math.cos(a), cy + r * Math.sin(a)]; };
+  const pts = [...Array.from({ length: n + 1 }, (_, i) => at(i / n, 1)), ...Array.from({ length: n + 1 }, (_, i) => at(1 - i / n, -1))];
+  let a = 0; for (let i = 0; i < pts.length; i++) { const [x0, y0] = pts[i], [x1, y1] = pts[(i + 1) % pts.length]; a += x0 * y1 - x1 * y0; }
+  return poly(a >= 0 ? pts : pts.reverse(), 0);
+};
+// 黑洞：三条旋臂的外框不居中，缩放并移到画布中心
+const bhFit = (sh) => move(scale(sh, 1.09, 12.1, 10.9), -0.1, 1.1);
+// 生物危害（重画）：圆 (d, r) 减去圆 (d2, r2) 的弯月，沿 deg 方向排布，开口朝外；点按顺时针排
+const bioCrescent = (cx, cy, deg, d, r, d2, r2, n = 36) => {
+  const x = (r * r - r2 * r2) / (2 * (d2 - d)) + (d + d2) / 2, y = Math.sqrt(r * r - (x - d) ** 2);
+  const a = Math.atan2(y, x - d), b = Math.atan2(y, x - d2), u = (deg * Math.PI) / 180;
+  const P = (px, py) => [cx + px * Math.cos(u) - py * Math.sin(u), cy + px * Math.sin(u) + py * Math.cos(u)];
+  const outer = Array.from({ length: n + 1 }, (_, i) => { const t = a + ((2 * Math.PI - 2 * a) * i) / n; return P(d + r * Math.cos(t), r * Math.sin(t)); });
+  const inner = Array.from({ length: n - 1 }, (_, i) => { const t = 2 * Math.PI - b - ((2 * Math.PI - 2 * b) * (i + 1)) / n; return P(d2 + r2 * Math.cos(t), r2 * Math.sin(t)); });
+  return poly([...outer, ...inner], [0.5, ...Array(n - 1).fill(0), 0.5, ...Array(n - 1).fill(0)]);
+};
+// 生物危害：三瓣弯月的外框比高宽，横纵分开缩放填满圆形关键形状
+const bioFit = (sh) => move(scale(sh, 1.17, 12, 12.125, 1.24), 0, -0.125);
+// 太阳系（重画）：太阳的光芒（圆角三角）
+const sunRays = (cx, cy, rIn, rOut, w, n = 8) => join(...Array.from({ length: n }, (_, i) => rot(poly([[cx + rIn, cy - w / 2], [cx + rOut, cy], [cx + rIn, cy + w / 2]], [0.4, 0.6, 0.4]), (360 / n) * i, cx, cy)));
+// 太阳系：整体外框偏上，放大并下移到画布中心
+const ssFit = (sh) => move(scale(sh, 1.035, 12, 11.69), 0, 0.31);
+// 太阳系：倾斜 tilt 度的椭圆轨道上，参数角 th 处的点
+const orbitAt = (rx, ry, tilt, th, cx = 12, cy = 12) => {
+  const t = (th * Math.PI) / 180, a = (tilt * Math.PI) / 180, x = rx * Math.cos(t), y = ry * Math.sin(t);
+  return [cx + x * Math.cos(a) - y * Math.sin(a), cy + x * Math.sin(a) + y * Math.cos(a)];
 };
 
 export default {
@@ -203,15 +236,16 @@ export default {
     ],
   },
   dragon: {
-    zh: '龙', key: 'square', cat: 'animals', words: ['龙', '神龙', '属龙', '传说', 'dragon'],
+    zh: '龙', key: 'wide', cat: 'animals', words: ['龙', '飞龙', '属龙', '神龙', 'dragon'],
     layers: [
-      L(join(poly([[7.25, 12], [9.75, 3], [15.75, 10], [12.75, 11.75], [10.25, 10.75]], [0.5, 0.75, 0.75, 0.5, 0.5]), poly([[17.25, 5.5], [15.25, 3], [19, 4.75]], [0.5, 0.5, 0.5])), 'back'),
-      L(join(
-        ellipse(10.5, 14.5, 5.5, 3.75), seg(14, 12.5, 16.75, 7.5, 3), ellipse(18.25, 6.75, 2.75, 2),
-        poly([[5.5, 13], [6.5, 16.5], [2.5, 19.5]], [0, 0, 0.75]),
-        rr(6.75, 16, 2.75, 5, [0, 0, 1.25, 1.25]), rr(12, 16, 2.75, 5, [0, 0, 1.25, 1.25]),
-      ), 'body'),
-      tilt(glint(7.25, 13, 2.5, false), -15, 8.5, 13.6),
+      L(wingPts([12.75, 12], [[11.75, 5], [7.5, 5.5], [4.25, 8.75]], [7.75, 12.75], 1.2), 'back'),
+      L(poly([[16.25, 7.5], [13.25, 5], [17.5, 6.5]], [0.5, 0.5, 0.5]), 'back'),
+      S(line(...bez([6.5, 15.5], [4.25, 16.75], [2.5, 15.25], [3, 12.5], 10)), 'body', 2),
+      S(line([13.25, 13], [16.75, 9]), 'body', 3.75),
+      L(join(ellipse(10.5, 14.25, 5, 3.25), rr(8, 15.5, 2.25, 3.5, [0, 0, 1, 1]), rr(12.25, 15.5, 2.25, 3.5, [0, 0, 1, 1]),
+        ellipse(17.5, 8.5, 2.5, 2.25), rr(17.5, 7.25, 4.5, 3, [0.5, 1.5, 1.5, 0]), poly([[3, 10.25], [4.75, 13.25], [1.75, 13.5]], [0.5, 0.5, 0.5])), 'body'),
+      L(circ(18, 8.25, 0.9), 'deep'),
+      glint(8, 13, 2.5, false),
     ],
   },
   dinosaur: {
@@ -330,9 +364,11 @@ export default {
   'solar-system': {
     zh: '太阳系', key: 'circle', cat: 'science', words: ['太阳系', '行星', '轨道', '宇宙', 'solar system'],
     layers: [
-      S(join(circ(12, 12, 9.25), circ(12, 12, 5.5)), 'body', 1.5),
-      L(join(circ(12, 12, 2.5), circ(12 + 9.25 * Math.SQRT1_2, 12 - 9.25 * Math.SQRT1_2, 1.75), circ(12 + 5.5 * Math.cos(2.6), 12 + 5.5 * Math.sin(2.6), 1.5)), 'back'),
-      tilt(glint(10.75, 10.4, 1.5, false), -45, 11.5, 11),
+      S(ssFit(rot(ellipse(12, 12, 9, 7.25), -25)), 'body', 1.75),
+      L(ssFit(sunRays(12, 12, 2.25, 5.25, 2.25)), 'back'),
+      L(ssFit(circ(12, 12, 3)), 'body'),
+      L(ssFit(join(circ(...orbitAt(9, 7.25, -25, -70), 2), circ(...orbitAt(9, 7.25, -25, 150), 2.25), circ(...orbitAt(9, 7.25, -25, 60), 1.75))), 'back'),
+      glint(10.25, 10.5, 1.5, false),
     ],
   },
   prism: {
@@ -365,19 +401,18 @@ export default {
   biohazard: {
     zh: '生物危害', key: 'circle', cat: 'science', words: ['生物危害', '生化', '感染', '危险', 'biohazard'],
     layers: [
-      L(circ(12, 12, 10), 'back'),
-      L(join(...[-90, 30, 150].map((a) => crescent(12, 12.6, a, 3.6, 5.45, 5.45, 3.83))), 'body', { cut: [circ(12, 12.6, 1.35)] }),
-      tilt(glint(3.55, 7.225, 2.5, false), -60, 4.8, 7.85),
+      S(bioFit(circ(12, 12.75, 6.25)), 'body', 1.5),
+      L(bioFit(join(...[-90, 30, 150].map((a) => bioCrescent(12, 12.75, a, 3.6, 5.45, 5.45, 3.83)))), 'body'),
+      L(circ(12, 12.75, 1.75), 'paper'),
+      tilt(glint(7.1, 10.4, 2, false), -70, 7.7, 11),
     ],
   },
   'black-hole': {
-    zh: '黑洞', key: 'wide', cat: 'science', words: ['黑洞', '宇宙', '引力', '天文', 'black hole'],
+    zh: '黑洞', key: 'circle', cat: 'science', words: ['黑洞', '宇宙', '引力', '天文', 'black hole'],
     layers: [
-      L(halfDisk(180), 'back'),
-      L(circ(12, 12, 7), 'body'),
-      L(circ(12, 12, 4), 'deep'),
-      L(halfDisk(0), 'back'),
-      tilt(glint(6.86, 7.49, 2.5, false), -45, 8.11, 8.11),
+      L(bhFit(join(circ(12, 12, 5.5), ...[25, 145, 265].map((a) => swirlArm(12, 12, a, 115, 9.75, 3, 1, 5)))), 'body'),
+      L(bhFit(circ(12, 12, 3.5)), 'deep'),
+      tilt(glint(5.5, 9, 2.5, false), -60, 6.75, 9.6),
     ],
   },
   cell: {

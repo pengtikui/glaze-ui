@@ -64,6 +64,13 @@ const nodeGlint = glint(4.25, 5, 2.5);
 // 云：一大两小三个圆坐在胶囊上
 const cloudShape = join(circ(12.5, 8.5, 5), circ(7, 10.75, 3.75), circ(17.25, 10.75, 3.75), pill(3, 9.5, 18, 5));
 
+// webhook：钩子右上的闪电
+const hookBolt = poly([[1.1, -5.1], [-3, 0.65], [-0.4, 0.65], [-1.1, 5.15], [3, -0.7], [0.4, -0.7]].map(([x, y]) => [16.9 + x * 0.6, 5.1 + y * 0.6]), 0.3);
+// api：两个接头横向画好，再整体转 -45° 缩进方框
+const apiT = (shape) => { const r = rot(shape, -45, 12, 12); return { ...r, subs: r.subs.map((seg) => seg.map((c) => [c[0], ...c.slice(1).map((v) => 12 + (v - 12) * 0.94)])) }; };
+// 四角星
+const spark = (cx, cy, r) => poly([[0, -1], [0.27, -0.27], [1, 0], [0.27, 0.27], [0, 1], [-0.27, 0.27], [-1, 0], [-0.27, -0.27]].map(([x, y]) => [cx + x * r, cy + y * r]), [r * 0.12, 0, r * 0.12, 0, r * 0.12, 0, r * 0.12, 0]);
+
 export default {
   // ---------- 文件 ----------
   paperclip: {
@@ -75,13 +82,13 @@ export default {
     ],
   },
   binder: {
-    zh: '活页夹', key: 'tall', cat: 'files', words: ['活页夹', '文件夹', '档案夹', '资料夹', 'binder'],
+    zh: '活页夹', key: 'square', cat: 'files', words: ['活页夹', '文件夹', '档案夹', '资料夹', 'binder'],
     layers: [
-      L(rr(5, 2, 14, 20, 3.25), 'body'),
-      L(join(rr(5, 2, 14, 3.5, [3.25, 3.25, 0, 0]), rr(5, 18.5, 14, 3.5, [0, 0, 3.25, 3.25])), 'back'),
-      L(rr(8.75, 7, 6.5, 4.5, 1.5), 'paper'),
-      L(circ(12, 14.75, 2.25), 'back', { cut: [circ(12, 14.75, 0.9)] }),
-      glint(6.75, 7, 3.5),
+      L(rot(rr(15.5, 5, 5.5, 15.75, [1.5, 1.5, 1, 1]), -6, 21, 20.75), 'back', { cut: [rot(circ(18.25, 16.75, 1.5), -6, 21, 20.75)] }),
+      L(rr(3, 6, 5.75, 15, [1.5, 1.5, 1, 1]), 'back', { cut: [circ(5.875, 17, 1.5)] }),
+      L(rr(8.75, 3, 6.75, 18, [2, 2, 1.5, 1.5]), 'body', { cut: [circ(12.125, 16.75, 1.75)] }),
+      L(rr(10.25, 6.25, 3.75, 5.25, 1.25), 'paper'),
+      glint(10.25, 4, 2.75, false),
     ],
   },
   'file-stack': {
@@ -280,21 +287,23 @@ export default {
     ],
   },
   webhook: {
-    zh: 'Webhook', key: 'square', cat: 'development', words: ['回调', '钩子', '事件推送', '集成', 'webhook'],
+    zh: 'Webhook', key: 'tall', cat: 'development', words: ['回调', '钩子', '事件推送', '集成', 'webhook'],
     layers: [
-      S(circ(12, 13, 6.9), 'back', 2.5),
-      nodes([12, 6.25], [6.25, 17.75], [17.75, 17.75]),
-      glint(10.25, 4.5, 2.5),
+      L(hookBolt, 'back'),
+      L(circ(8, 4.75, 2.75), 'back', { cut: [circ(8, 4.75, 1.1)] }),
+      S(join(line([8, 8.5], [8, 16.625]), arc(11.75, 16.625, 3.75, 180, 0), line([15.5, 16.625], [15.5, 14.5])), 'body', 3.25),
+      L(poly([[13.25, 15], [15.5, 11.5], [17.75, 15]], [0.5, 0.75, 0.5]), 'back'),
+      glint(7.25, 9.5, 4),
     ],
   },
   api: {
-    zh: 'API 接口', key: 'wide', cat: 'development', words: ['接口', 'API', '对接', '连接', 'api'],
+    zh: 'API 接口', key: 'square', cat: 'development', words: ['接口', 'API', '对接', '连接', '集成', 'api'],
     layers: [
-      L(join(pill(2, 10.75, 5, 2.5), pill(17, 10.75, 5, 2.5)), 'back'),
-      L(join(pill(10, 8.25, 4, 2.25), pill(10, 13.5, 4, 2.25)), 'back'),
-      L(rr(4.5, 5, 7, 14, [2.5, 1.5, 1.5, 2.5]), 'body'),
-      L(rr(15.5, 5, 4.5, 14, [1.5, 2.25, 2.25, 1.5]), 'body'),
-      glint(6, 7, 4),
+      L(apiT(join(pill(-0.5, 10.875, 6, 2.25), pill(20.5, 10.875, 4, 2.25))), 'back'),
+      L(apiT(join(pill(9.5, 9, 4, 1.75), pill(9.5, 13.25, 4, 1.75))), 'back'),
+      L(apiT(rr(4.5, 7.75, 6.5, 8.5, [2.5, 0.75, 0.75, 2.5])), 'body'),
+      L(apiT(rr(15, 7.75, 6.5, 8.5, [0.75, 2.5, 2.5, 0.75])), 'body'),
+      { ...glint(0, 0, 1), shape: apiT(pill(5.75, 9.5, 1.25, 4)) },
     ],
   },
   container: {
@@ -315,13 +324,16 @@ export default {
     ],
   },
   'brain-circuit': {
-    zh: 'AI 模型', key: 'landscape', cat: 'development', words: ['AI', '人工智能', '模型', '神经网络', 'brain circuit'],
+    zh: 'AI 模型', key: 'square', cat: 'development', words: ['AI', '人工智能', '模型', '芯片', '神经网络', 'brain circuit'],
     layers: [
-      L(join(circ(15.5, 15.75, 3.75), rr(10, 13, 3, 7, [0, 0, 1.5, 1.5])), 'back'),
-      L(join(circ(6.75, 10.75, 4.75), circ(12, 9, 5), circ(17.25, 10.5, 4.75), rr(2.5, 10.5, 19, 6, [0, 0, 3, 3])), 'body'),
-      S(join(line([6.75, 13], [17.25, 13]), line([12, 13], [12, 9.5])), 'deep'),
-      L(join(circ(6.75, 13, 1.4), circ(17.25, 13, 1.4), circ(12, 9, 1.4)), 'deep'),
-      glint(9.5, 5.75, 3, false),
+      L(join(
+        pill(3, 8.25, 4, 2), pill(3, 13.75, 4, 2), pill(17, 8.25, 4, 2), pill(17, 13.75, 4, 2),
+        pill(8.25, 3, 2, 4), pill(13.75, 3, 2, 4), pill(8.25, 17, 2, 4), pill(13.75, 17, 2, 4),
+      ), 'back'),
+      L(rr(5, 5, 14, 14, 3.5), 'body'),
+      L(spark(11.25, 12.75, 4.75), 'paper'),
+      L(spark(15.5, 8.25, 1.75), 'paper'),
+      glint(7, 6, 3, false),
     ],
   },
   logs: {

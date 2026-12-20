@@ -1,5 +1,5 @@
 // 健康与医疗（续）。器官画成圆润的剪影，不画写实的结构；斜放的器械和 pill 一样转 -45°。
-import { L, S, rr, pill, circ, ellipse, poly, raw, rot, move, join, line, arc, glint } from '../kit.mjs';
+import { L, S, rr, pill, circ, ellipse, poly, raw, rot, move, flip, join, line, arc, glint, scale as kscale } from '../kit.mjs';
 
 const tilt = (layer, deg, cx = 12, cy = 12) => ({ ...layer, shape: rot(layer.shape, deg, cx, cy) });
 const tiltAll = (layers, deg, cx = 12, cy = 12) => layers.map((l) => tilt(l, deg, cx, cy));
@@ -217,15 +217,24 @@ export default {
   },
   'hand-wash': {
     zh: '洗手', key: 'square', cat: 'health', words: ['洗手', '卫生', '清洁', '消毒', 'hand wash'],
-    layers: [
-      L(join(circ(5.5, 5.5, 2.5), circ(5, 10.5, 1.5)), 'back', { sheen: false }),
-      L(join(
-        pill(9, 5, 3, 9), pill(12, 3, 3, 10), pill(15, 4, 3, 9), pill(18, 6.5, 3, 7),
-        rr(9, 10, 12, 11, [1, 1, 4.5, 4]),
-        rot(pill(4.5, 12.5, 8, 3), 35, 8.5, 14),
-      ), 'body'),
-      glint(10.25, 12.5, 3),
-    ],
+    // 左上是水龙头，下面两只张开的手交叠着搓（后面一只用后片），右上飘着泡泡；两只手 + 泡泡，和单手的举手区分
+    layers: (() => {
+      // 张开的手：四指分开、拇指在左，外框约 (4, 3)–(21, 21)
+      const hand = () => join(
+        pill(6.5, 4.75, 2.5, 9), pill(10.5, 3, 2.5, 10), pill(14.5, 3.75, 2.5, 9), pill(18.5, 6.5, 2.5, 7),
+        rot(pill(4.4, 10, 3, 8), -35, 5.9, 14), rr(6.5, 11, 14.5, 10, [1.5, 1.5, 5, 5]),
+      );
+      const pose = (shape, k, deg, x, y) => move(rot(kscale(shape, k, 12.5, 12), deg, 12.5, 12), x - 12.5, y - 12);
+      const bubble = (cx, cy, r, hole = true) => L(circ(cx, cy, r), 'back', { cut: hole ? [circ(cx + r * 0.2, cy - r * 0.2, r * 0.45)] : undefined, sheen: false });
+      return [
+        L(join(rr(3, 3, 2.25, 5.5, [1.125, 0, 0, 1.125]), pill(5.5, 2.75, 4.5, 1.75), rr(5.25, 4.25, 7.25, 2.5, [0, 1.25, 0, 0]), rr(10, 4.25, 2.5, 4, [0, 1.25, 1, 1])), 'back'),
+        L(pose(flip(hand(), 12.5), 0.66, -26, 9.25, 14.25), 'back'),
+        L(pose(hand(), 0.66, 16, 15, 14.25), 'body'),
+        bubble(18.5, 5.25, 2.5),
+        bubble(15.25, 3.75, 1.25, false),
+        glint(11.25, 14.5, 2.5),
+      ];
+    })(),
   },
   sanitizer: {
     zh: '消毒液', key: 'tall', cat: 'health', words: ['消毒液', '洗手液', '免洗', '消毒', 'sanitizer'],

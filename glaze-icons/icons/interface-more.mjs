@@ -1,5 +1,5 @@
 // 通用界面与布局的补充：基础符号、选择与指针、面板与视图。规范见 SPEC.md 第 1.1 节。
-import { L, S, rr, pill, circ, ellipse, poly, rot, join, line, arc, glint } from '../kit.mjs';
+import { L, S, rr, pill, circ, ellipse, poly, rot, scale, join, line, arc, glint } from '../kit.mjs';
 
 const tilt = (layer, deg, cx = 12, cy = 12) => ({ ...layer, shape: rot(layer.shape, deg, cx, cy) });
 // 沿某个角度摆放的釉光，(cx, cy) 为中心
@@ -18,6 +18,24 @@ const WIN = () => L(rr(3, 3, 18, 18, 4), 'body');
 const tiles = (...shapes) => L(join(...shapes), 'back');
 const T = (x, y, w, h, r = 1.75) => rr(x, y, w, h, r);
 const win = (zh, words, parts) => ({ zh, key: 'square', cat: 'layout', words, layers: [WIN(), ...parts] });
+
+// 套索的虚线圈：椭圆 (cx, cy) 半轴 rx×ry，按弧长均分成 n 段虚线，gap 为每段空隙的弧长（不含圆头），start 为起点参数角
+const ellipseDashes = (cx, cy, rx, ry, n, gap, start) => {
+  const N = 720, pts = [];
+  for (let i = 0; i <= N; i++) {
+    const t = ((start + (360 * i) / N) * Math.PI) / 180;
+    pts.push([cx + rx * Math.cos(t), cy + ry * Math.sin(t)]);
+  }
+  const acc = [0];
+  for (let i = 1; i <= N; i++) acc.push(acc[i - 1] + Math.hypot(pts[i][0] - pts[i - 1][0], pts[i][1] - pts[i - 1][1]));
+  const per = acc[N] / n, out = [];
+  for (let k = 0; k < n; k++) {
+    const a = k * per, b = a + per - gap;
+    const seg = pts.filter((_, i) => acc[i] >= a && acc[i] <= b);
+    out.push(line(...seg.filter((_, i) => i % 6 === 0 || i === seg.length - 1)));
+  }
+  return join(...out);
+};
 
 // 排序：右侧一根箭头（头部主体、箭杆后片），左侧三根长短不一的横条（主体）
 const sortIcon = (zh, words, up) => {
@@ -122,13 +140,14 @@ export default {
   },
   'sort-ascending': sortIcon('升序', ['升序', '从小到大', '排序', '递增', 'sort ascending', 'ascending'], true),
   'sort-descending': sortIcon('降序', ['降序', '从大到小', '排序', '递减', 'sort descending', 'descending'], false),
+  // 套索：虚线圈出的选区，左下垂下一截打结的绳头。虚线说明“选区”，避免实心环加尾巴读成龙卷风
   lasso: {
     zh: '套索', key: 'square', cat: 'interface', words: ['套索', '套索选择', '自由选择', '圈选', 'lasso', 'select'],
     layers: [
-      S(arc(10.5, 16.25, 3.5, 180, 90), 'back', 2.5),
-      L(circ(8.25, 14.75, 2.25), 'back'),
-      L(ellipse(12, 9, 9, 6), 'body', { cut: [ellipse(12, 9, 6, 3)] }),
-      glint(10, 3.875, 2.5, false),
+      S(ellipseDashes(12, 9.25, 7.625, 4.875, 6, 4.25, 264), 'body', 2.75),
+      S(line([6.25, 13.5], [7.25, 17], [4.5, 19.75]), 'back', 2.5),
+      L(circ(6.15, 12.4, 2.25), 'back'),
+      glint(11, 3.875, 2, false),
     ],
   },
   resize: win('调整大小', ['调整大小', '缩放', '拉伸', '尺寸', 'resize', 'scale'], [
@@ -172,13 +191,21 @@ export default {
     S(line([13.75, 9], [16.75, 12], [13.75, 15]), 'deep', 2.25),
     glint(6.25, 6.5, 4),
   ]),
+  // 标签页：横向的浏览器窗口。顶上一条后片标签栏，栏里一排三个页签：中间的当前页签用主体、和下面的页面连成一块，
+  // 两侧没选中的页签用细节色压在它后面；页签后面跟一个新建页签的加号。页面里只放一条地址栏。
+  // 页签不伸出窗口轮廓，一排多个、带加号，和文件夹、收纳盒区分
   tabs: {
-    zh: '标签页', key: 'square', cat: 'layout', words: ['标签页', '选项卡', '页签', '切换', 'tabs'],
+    zh: '标签页', key: 'landscape', cat: 'layout', words: ['标签页', '选项卡', '页签', '切换', 'tabs'],
     layers: [
-      L(rr(12.75, 4, 7.5, 6, [2.25, 2.25, 0, 0]), 'back'),
-      L(join(rr(3, 3, 8.5, 6, [2.5, 2.5, 0, 0]), rr(3, 8, 18, 13, [0, 4, 4, 4])), 'body'),
-      L(pill(5.75, 11.25, 7.5, 2.5), 'paper'),
-      glint(5, 5, 3),
+      L(rr(2, 4, 20, 7.5, [3.5, 3.5, 0, 0]), 'back'),
+      L(join(
+        poly([[3.5, 11.5], [4.75, 6.25], [8.25, 6.25], [9.5, 11.5]], [0, 1, 1, 0]),
+        poly([[11, 11.5], [12.25, 6.25], [15.75, 6.25], [17, 11.5]], [0, 1, 1, 0]),
+      ), 'deep'),
+      L(join(poly([[6.5, 11.5], [8, 5.75], [12.5, 5.75], [14, 11.5]], [0, 1.25, 1.25, 0]), rr(2, 11, 20, 9, [0, 0, 3.5, 3.5])), 'body'),
+      S(join(line([19, 7.5], [19, 10]), line([17.75, 8.75], [20.25, 8.75])), 'deep', 1.75),
+      L(pill(4, 14.25, 16, 2.75), 'paper'),
+      glint(8.5, 7, 3.5, false),
     ],
   },
   browser: win('浏览器', ['浏览器', '网页', '网站', '地址栏', 'browser', 'web'], [
@@ -186,9 +213,10 @@ export default {
     tiles(T(5, 10.25, 14, 8.75, 2)),
     glint(6.75, 11.625, 4.5, false),
   ]),
+  // 三栏：顶上一条通栏页头，下面左中右三栏（中间宽），读作页面布局而不是三扇柜门
   'columns-3': win('三栏', ['三栏', '三栏布局', '左中右', '多列', 'columns 3', 'three columns'], [
-    tiles(T(5, 5, 2.75, 14, 1.25), T(9.25, 5, 5.5, 14, 1.5), T(16.25, 5, 2.75, 14, 1.25)),
-    glint(10.5, 6.5, 4),
+    tiles(T(5, 5, 14, 3.5, 1.5), T(5, 10, 3.25, 9, 1.25), T(9.75, 10, 4.5, 9, 1.25), T(15.75, 10, 3.25, 9, 1.25)),
+    glint(10.875, 11.5, 4),
   ]),
   carousel: {
     zh: '轮播', key: 'landscape', cat: 'layout', words: ['轮播', '幻灯片', '轮播图', '横幅', 'carousel', 'slider'],

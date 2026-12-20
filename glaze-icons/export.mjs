@@ -59,6 +59,7 @@ const gallery = {
     const i = ICONS[name];
     return {
       name, exportName: exportNameOf(name), zh: i.zh, category: i.cat, words: i.words,
+      ...(i.hue ? { hue: i.hue } : {}),
       ...(i.badge ? { base: i.base, badge: i.badge } : {}),
       layers: i.layers.map(packLayer),
       ...knockData(i),

@@ -1,5 +1,5 @@
 // 运动与健身（补充）。规范见 SPEC.md。球类与 sports.mjs 的篮球、足球、网球同一画法。
-import { L, S, rr, pill, circ, poly, raw, rot, move, join, line, arc, glint } from '../kit.mjs';
+import { L, S, rr, pill, circ, poly, raw, rot, move, scale, join, line, arc, glint } from '../kit.mjs';
 
 const tilt = (layer, deg, cx = 12, cy = 12) => ({ ...layer, shape: rot(layer.shape, deg, cx, cy) });
 
@@ -142,12 +142,20 @@ export default {
   },
   'jump-rope': {
     zh: '跳绳', key: 'square', cat: 'sports', words: ['跳绳', '绳子', '有氧', '健身', 'jump rope'],
-    layers: [
-      S(arc(12, 13.9, 6.6, -12, 192), 'back', 1.75),
-      L(join(rot(rr(4.25, 11.5, 2, 2.25, [0, 0, 1, 1]), -12, 5.25, 8), rot(rr(17.75, 11.5, 2, 2.25, [0, 0, 1, 1]), 12, 18.75, 8)), 'back'),
-      L(join(rot(pill(3.75, 3, 3, 9.5), -12, 5.25, 8), rot(pill(17.25, 3, 3, 9.5), 12, 18.75, 8)), 'body'),
-      tilt(glint(4.65, 5, 3), -12, 5.25, 8),
-    ],
+    layers: (() => {
+      // 和 running、yoga 同一种小人：双手在腰侧握柄，绳甩过头顶
+      const cy = 12.75, r = 9, k = 0.92;
+      const at = (a) => [12 + k * r * Math.cos((a * Math.PI) / 180), cy + r * Math.sin((a * Math.PI) / 180)];
+      const [lx, ly] = at(162), [rx, ry] = at(18);
+      return [
+        S(scale(arc(12, cy, r, 162, 378), k, 12, cy, 1), 'body', 1.5),
+        S(join(line([10.25, 11.25], [7.5, 13], [lx + 0.25, ly]), line([13.75, 11.25], [16.5, 13], [rx - 0.25, ry])), 'back', 2.25),
+        S(join(line([10.4, 15.5], [10.15, 20]), line([13.6, 15.5], [13.85, 20])), 'back', 2),
+        L(rr(9.5, 10, 5, 6.25, [2.5, 2.5, 1.5, 1.5]), 'body'),
+        L(circ(12, 6.75, 2.25), 'body'),
+        glint(10.75, 11.5, 2.5),
+      ];
+    })(),
   },
   whistle: {
     zh: '哨子', key: 'wide', cat: 'sports', words: ['哨子', '口哨', '裁判', '吹哨', 'whistle'],
@@ -181,12 +189,11 @@ export default {
   'punching-bag': {
     zh: '沙袋', key: 'tall', cat: 'sports', words: ['沙袋', '拳击', '格斗', '搏击训练', 'punching bag'],
     layers: [
-      S(join(line([12, 3.5], [7.5, 7.75]), line([12, 3.5], [16.5, 7.75])), 'back', 1.5),
-      L(circ(12, 3.25, 1.25), 'back'),
-      L(rr(5, 7.5, 14, 3, [1.75, 1.75, 0, 0]), 'back'),
-      L(rr(5, 10.5, 14, 11.5, [0, 0, 3.5, 3.5]), 'body'),
-      L(rr(5, 15.25, 14, 2.5, 0), 'back'),
-      glint(6.5, 11.5, 2.5),
+      L(pill(5, 2, 14, 2.5), 'back'),
+      S(line([12, 4], [12, 7]), 'back', 1.75),
+      L(rr(7, 6.5, 10, 3, [1.5, 1.5, 0, 0]), 'back'),
+      L(rr(7, 9.5, 10, 12.5, [0, 0, 4, 4]), 'body'),
+      glint(8.5, 11, 4),
     ],
   },
   scoreboard: {

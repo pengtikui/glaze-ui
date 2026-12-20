@@ -9,7 +9,7 @@
 // 可以在任意目录运行，路径相对于当前目录。
 import { mkdirSync, writeFileSync } from 'node:fs';
 import { resolve } from 'node:path';
-import { render, KEYLINES, tonesFor } from './kit.mjs';
+import { render, KEYLINES, tonesFor, HUES } from './kit.mjs';
 import { ICONS, SOURCE } from './icons/index.mjs';
 import { CATEGORIES, hueOf } from './categories.mjs';
 import { measure } from './lib/measure.mjs';
@@ -38,6 +38,7 @@ for (const name of targets) {
   if (!icon.words?.length) found.push({ rule: 'meta', text: '缺少匹配关键词 words' });
   if (!icon.cat) found.push({ rule: 'meta', text: '缺少分类 cat' });
   else if (!CATEGORIES[icon.cat]) found.push({ rule: 'meta', text: `分类 ${icon.cat} 不存在，可选：${Object.keys(CATEGORIES).join('、')}` });
+  if (icon.hue && !HUES.includes(icon.hue)) found.push({ rule: 'meta', text: `颜色 ${icon.hue} 不存在，可选：${HUES.join('、')}` });
   for (const [rule, why] of Object.entries(icon.allow || {})) allowed.push(`- \`${name}\` · ${rule}：${why}`);
   if (!found.length) continue;
   count += found.length;

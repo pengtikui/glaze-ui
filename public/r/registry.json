@@ -2181,8 +2181,8 @@
     {
       "name": "icon-barcode-scanner",
       "type": "registry:component",
-      "title": "BarcodeScannerIcon (扫码枪)",
-      "description": "扫码枪图标，商业与金融。",
+      "title": "BarcodeScannerIcon (扫码)",
+      "description": "扫码图标，商业与金融。",
       "registryDependencies": [
         "@glaze/glaze-icon"
       ],
@@ -26941,8 +26941,8 @@
     {
       "name": "icon-trending-up-down",
       "type": "registry:component",
-      "title": "TrendingUpDownIcon (波动)",
-      "description": "波动图标，图表与数据。",
+      "title": "TrendingUpDownIcon (涨跌波动)",
+      "description": "涨跌波动图标，图表与数据。",
       "registryDependencies": [
         "@glaze/glaze-icon"
       ],

@@ -35,4 +35,5 @@ export const CATEGORIES = {
   games: { zh: '游戏与娱乐', en: 'Games & Toys', hue: 'coral' },
   shapes: { zh: '基础几何', en: 'Shapes', hue: 'lilac' },
 };
-export const hueOf = (icon) => (CATEGORIES[icon.cat] || {}).hue || 'sky';
+// 颜色本身就是识别特征的物体（柠檬、粽叶、水）可以在图标里写 hue，覆盖分类的默认色。
+export const hueOf = (icon) => icon.hue || (CATEGORIES[icon.cat] || {}).hue || 'sky';

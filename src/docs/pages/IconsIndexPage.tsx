@@ -58,6 +58,8 @@ interface IconCatalogItem {
   exportName: string
   zh: string
   category: string
+  /** 图标自己的默认颜色，没有时用分类的颜色 */
+  hue?: Hue
   words: string[]
   base?: string
   badge?: string
@@ -397,7 +399,8 @@ export function IconsIndexPage({ hideHeader = false }: { hideHeader?: boolean } 
   }, [catalog])
 
   const resolveIconHue = React.useCallback(
-    (cat: string): Hue => (hueMode === 'semantic' ? (categoryMap.get(cat)?.hue ?? 'sky') : hueMode),
+    (item: IconCatalogItem): Hue =>
+      hueMode === 'semantic' ? (item.hue ?? categoryMap.get(item.category)?.hue ?? 'sky') : hueMode,
     [hueMode, categoryMap],
   )
 
@@ -513,7 +516,7 @@ export function IconsIndexPage({ hideHeader = false }: { hideHeader?: boolean } 
   }
 
   const activeHue = selected
-    ? (inspectorHueOverride ?? resolveIconHue(selected.category))
+    ? (inspectorHueOverride ?? resolveIconHue(selected))
     : 'sky'
 
   return (
@@ -816,7 +819,7 @@ export function IconsIndexPage({ hideHeader = false }: { hideHeader?: boolean } 
                       key={item.name}
                       item={item}
                       icon={iconComponent(item, categoryMap.get(item.category)?.hue ?? 'sky')}
-                      hue={resolveIconHue(item.category)}
+                      hue={resolveIconHue(item)}
                       surface={surface}
                       iconPx={iconPx}
                       selected={selected?.name === item.name}
