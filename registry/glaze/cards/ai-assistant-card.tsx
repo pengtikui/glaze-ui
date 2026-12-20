@@ -1,4 +1,5 @@
 import * as React from 'react'
+import { cn } from 'cn'
 import { Sparkle } from '@phosphor-icons/react'
 import {
   AiConversation,
@@ -17,7 +18,7 @@ import {
 } from '@/components/ui/ai-prompt-input'
 import { AiReasoning, AiReasoningContent, AiReasoningTrigger } from '@/components/ui/ai-reasoning'
 import { StatusPill } from '@/components/ui/status-pill'
-import { Tile } from '@/components/ui/tile'
+import { Tile, type CardTileProps } from '@/components/ui/tile'
 import type { TileTone } from '@/lib/tokens'
 
 export interface AiAssistantTurn {
@@ -28,11 +29,15 @@ export interface AiAssistantTurn {
   duration?: number
 }
 
-export interface AiAssistantCardProps {
+export interface AiAssistantCardProps extends CardTileProps {
+  /** 助手卡片标题 */
   title?: string
+  /** 当前模型标签 */
   modelLabel?: string
-  initialTurns?: AiAssistantTurn[]
-  tone?: TileTone
+  /** 默认对话轮次 */
+  defaultTurns?: AiAssistantTurn[]
+  /** 发送消息回调 */
+  onSend?: (text: string) => void
 }
 
 const DEFAULT_TURNS: AiAssistantTurn[] = [
@@ -54,10 +59,14 @@ const DEFAULT_TURNS: AiAssistantTurn[] = [
 export function AiAssistantCard({
   title = '运维助手',
   modelLabel = 'Gemini 3 Pro',
-  initialTurns = DEFAULT_TURNS,
+  defaultTurns = DEFAULT_TURNS,
+  onSend,
   tone = 'white',
+  size = 'l',
+  className,
+  ...props
 }: AiAssistantCardProps) {
-  const [turns, setTurns] = React.useState<AiAssistantTurn[]>(initialTurns)
+  const [turns, setTurns] = React.useState<AiAssistantTurn[]>(defaultTurns)
   const [draft, setDraft] = React.useState('')
   const [status, setStatus] = React.useState<AiPromptInputStatus>('ready')
   const timerRef = React.useRef<number | null>(null)
@@ -75,6 +84,7 @@ export function AiAssistantCard({
     setTurns((prev) => [...prev, { id: userId, role: 'user', text }])
     setDraft('')
     setStatus('streaming')
+    onSend?.(text)
 
     timerRef.current = window.setTimeout(() => {
       setTurns((prev) => [
@@ -92,7 +102,7 @@ export function AiAssistantCard({
   }
 
   return (
-    <Tile size="l" tone={tone} className="justify-between gap-3">
+    <Tile size={size} tone={tone} className={cn('justify-between gap-3', className)} data-slot="ai-assistant-card" {...props}>
       <div className="flex items-center justify-between gap-2">
         <div className="flex items-center gap-2">
           <span className="inline-flex h-7 w-7 items-center justify-center rounded-icon bg-glaze-periwinkle-100 text-glaze-periwinkle-700">

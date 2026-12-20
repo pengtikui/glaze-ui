@@ -3,7 +3,10 @@
   "name": "checklist-card",
   "type": "registry:component",
   "title": "T4 待办清单 (ChecklistCard)",
-  "description": "待办清单（T4 · 尺寸 T）— 真实 Checkbox · 完成统计",
+  "description": "待办清单（T4 · 尺寸 T）— 复选框 · 完成统计 · 分类标签",
+  "dependencies": [
+    "cn"
+  ],
   "registryDependencies": [
     "@glaze/checkbox",
     "@glaze/hue-tag",
@@ -13,7 +16,7 @@
   ],
   "categories": [
     "cards",
-    "collaboration",
+    "workspace",
     "size-t"
   ],
   "files": [
@@ -21,7 +24,7 @@
       "path": "registry/glaze/cards/checklist-card.tsx",
       "type": "registry:component",
       "target": "components/cards/checklist-card.tsx",
-      "content": "import * as React from 'react'\nimport { Checkbox } from '@/components/ui/checkbox'\nimport { HueTag } from '@/components/ui/hue-tag'\nimport { Tile } from '@/components/ui/tile'\nimport { TILE_THEMES, type Hue, type TileTone } from '@/lib/tokens'\n\nexport function ChecklistCard({\n  title,\n  items,\n  tone = 'white',\n}: {\n  title: string\n  items: { id: string; label: string; checked?: boolean; tag?: string; hue?: Hue }[]\n  tone?: TileTone\n}) {\n  const [checkedMap, setCheckedMap] = React.useState<Record<string, boolean>>(() =>\n    Object.fromEntries(items.map((it) => [it.id, Boolean(it.checked)])),\n  )\n  const doneCount = Object.values(checkedMap).filter(Boolean).length\n  const theme = TILE_THEMES[tone]\n\n  return (\n    <Tile size=\"t\" tone={tone} className=\"justify-start gap-4\">\n      <div className=\"flex items-center justify-between\">\n        <span className=\"font-glaze-display text-[17px] font-semibold\">{title}</span>\n        <span className=\"font-glaze-mono text-[12px] font-semibold\" style={{ color: theme.soft }}>\n          {doneCount}/{items.length}\n        </span>\n      </div>\n      <div className=\"flex flex-1 flex-col gap-3\">\n        {items.map((it) => {\n          const isDone = Boolean(checkedMap[it.id])\n          return (\n            <div key={it.id} className=\"flex items-start justify-between gap-2\">\n              <div className=\"min-w-0 flex-1\">\n                <label className=\"inline-flex cursor-pointer items-center gap-2.5 text-[14px] font-medium text-glaze-n900 select-none\">\n                  <Checkbox\n                    checked={isDone}\n                    onCheckedChange={(v) =>\n                      setCheckedMap((prev) => ({ ...prev, [it.id]: Boolean(v) }))\n                    }\n                  />\n                  <span className={isDone ? 'text-glaze-n500 line-through' : ''}>\n                    {it.label}\n                  </span>\n                </label>\n              </div>\n              {it.tag && (\n                <HueTag hue={it.hue ?? 'periwinkle'} size=\"sm\" className=\"shrink-0\">\n                  {it.tag}\n                </HueTag>\n              )}\n            </div>\n          )\n        })}\n      </div>\n    </Tile>\n  )\n}\n"
+      "content": "import * as React from 'react'\nimport { cn } from 'cn'\nimport { Checkbox } from '@/components/ui/checkbox'\nimport { HueTag } from '@/components/ui/hue-tag'\nimport { Tile, type CardTileProps } from '@/components/ui/tile'\nimport { TILE_THEMES, type Hue, type TileTone } from '@/lib/tokens'\n\nexport interface ChecklistItem {\n  /** 任务唯一标识 */\n  id: string\n  /** 任务标题 */\n  label: string\n  /** 是否已完成 */\n  checked?: boolean\n  /** 可选分类标签 */\n  tag?: string\n  /** 标签色系 */\n  hue?: Hue\n}\n\nexport interface ChecklistCardProps extends CardTileProps {\n  /** 卡片标题 */\n  title: string\n  /** 待办任务列表 */\n  items: ChecklistItem[]\n  /** 勾选状态变更回调 */\n  onCheckedChange?: (id: string, checked: boolean) => void\n}\n\nexport function ChecklistCard({\n  title,\n  items,\n  onCheckedChange,\n  tone = 'white',\n  size = 't',\n  className,\n  ...props\n}: ChecklistCardProps) {\n  const [checkedMap, setCheckedMap] = React.useState<Record<string, boolean>>(() =>\n    Object.fromEntries(items.map((it) => [it.id, Boolean(it.checked)])),\n  )\n  const doneCount = Object.values(checkedMap).filter(Boolean).length\n  const theme = TILE_THEMES[tone]\n\n  return (\n    <Tile size={size} tone={tone} className={cn('justify-start gap-4', className)} data-slot=\"checklist-card\" {...props}>\n      <div className=\"flex items-center justify-between\">\n        <span className=\"font-glaze-display text-[17px] font-semibold\">{title}</span>\n        <span className=\"font-glaze-mono text-[12px] font-semibold tabular-nums\" style={{ color: theme.soft }}>\n          {doneCount}/{items.length}\n        </span>\n      </div>\n      <div className=\"flex flex-1 flex-col gap-3\">\n        {items.map((it) => {\n          const isDone = Boolean(checkedMap[it.id])\n          return (\n            <div key={it.id} className=\"flex items-start justify-between gap-2\">\n              <div className=\"min-w-0 flex-1\">\n                <label className=\"inline-flex cursor-pointer items-center gap-2.5 text-[14px] font-medium select-none\">\n                  <Checkbox\n                    checked={isDone}\n                    onCheckedChange={(v) => {\n                      const next = Boolean(v)\n                      setCheckedMap((prev) => ({ ...prev, [it.id]: next }))\n                      onCheckedChange?.(it.id, next)\n                    }}\n                  />\n                  <span\n                    className={isDone ? 'line-through' : undefined}\n                    style={isDone ? { color: theme.soft } : undefined}\n                  >\n                    {it.label}\n                  </span>\n                </label>\n              </div>\n              {it.tag && (\n                <HueTag hue={it.hue ?? 'periwinkle'} size=\"sm\" className=\"shrink-0\">\n                  {it.tag}\n                </HueTag>\n              )}\n            </div>\n          )\n        })}\n      </div>\n    </Tile>\n  )\n}\n"
     }
   ]
 }

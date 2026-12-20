@@ -1,7 +1,8 @@
 import * as React from 'react'
+import { cn } from 'cn'
 import { EmptyState, EmptyStateDescription } from '@/components/ui/empty-state'
 import { SegmentedControl } from '@/components/ui/segmented-control'
-import { Tile } from '@/components/ui/tile'
+import { Tile, type CardTileProps } from '@/components/ui/tile'
 import {
   SEMANTIC_TOKENS,
   TILE_THEMES,
@@ -29,7 +30,7 @@ export interface CandlestickPeriod {
   candles: Candle[]
 }
 
-export interface CandlestickChartCardProps {
+export interface CandlestickChartCardProps extends CardTileProps {
   symbol: string
   name: string
   /** One entry per switchable period (日K / 周K / 月K …). */
@@ -66,6 +67,9 @@ export function CandlestickChartCard({
   precision = 2,
   onPeriodChange,
   tone = 'white',
+  size = 'l',
+  className,
+  ...props
 }: CandlestickChartCardProps) {
   const theme = TILE_THEMES[tone]
   const [periodId, setPeriodId] = React.useState(defaultPeriod ?? periods[0]?.id ?? '')
@@ -189,7 +193,7 @@ export function CandlestickChartCard({
       : candles.map((k) => k.t)
 
   return (
-    <Tile size="l" tone={tone} className="justify-start gap-3">
+    <Tile size={size} tone={tone} className={cn('justify-start gap-3', className)} data-slot="candlestick-chart-card" {...props}>
       <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-2">
         <div className="flex min-w-0 items-baseline gap-2">
           <span className="truncate font-glaze-display text-[22px] font-semibold">{name}</span>

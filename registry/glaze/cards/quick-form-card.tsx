@@ -1,4 +1,5 @@
 import * as React from 'react'
+import { cn } from 'cn'
 import {
   Form,
   FormControl,
@@ -13,7 +14,7 @@ import { Input } from '@/components/ui/input'
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select'
 import { StatusPill } from '@/components/ui/status-pill'
 import { Textarea } from '@/components/ui/textarea'
-import { Tile } from '@/components/ui/tile'
+import { Tile, type CardTileProps } from '@/components/ui/tile'
 import { TILE_THEMES, type TileTone } from '@/lib/tokens'
 
 export interface QuickFormValues {
@@ -22,7 +23,7 @@ export interface QuickFormValues {
   notes: string
 }
 
-export interface QuickFormCardProps {
+export interface QuickFormCardProps extends CardTileProps {
   title?: string
   subtitle?: string
   submitLabel?: string
@@ -42,6 +43,9 @@ export function QuickFormCard({
   submitLabel = '提交',
   tone = 'white',
   onSubmitValues,
+  size = 'l',
+  className,
+  ...props
 }: QuickFormCardProps) {
   const theme = TILE_THEMES[tone]
   const [submittedTitle, setSubmittedTitle] = React.useState<string | null>(null)
@@ -60,7 +64,7 @@ export function QuickFormCard({
   })
 
   return (
-    <Tile size="l" tone={tone} className="justify-between gap-3">
+    <Tile size={size} tone={tone} className={cn('justify-between gap-3', className)} data-slot="quick-form-card" {...props}>
       <div className="flex items-start justify-between gap-2">
         <div>
           <div className="font-glaze-display text-[22px] font-semibold">{title}</div>

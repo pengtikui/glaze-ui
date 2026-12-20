@@ -51,7 +51,6 @@ import { AlertBannerCard } from '@/components/cards/alert-banner-card'
 import { AreaTrendCard } from '@/components/cards/area-trend-card'
 import { ChecklistCard } from '@/components/cards/checklist-card'
 import { CodeDeployCard } from '@/components/cards/code-deploy-card'
-import { DualSeriesTrendCard } from '@/components/cards/dual-series-trend-card'
 import { EventTimelineCard } from '@/components/cards/event-timeline-card'
 import { FunnelCard } from '@/components/cards/funnel-card'
 import { HeroMetricCard } from '@/components/cards/hero-metric-card'
@@ -59,9 +58,10 @@ import { InteractiveAnalyticsCard } from '@/components/cards/interactive-analyti
 import { KanbanMiniCard } from '@/components/cards/kanban-mini-card'
 import { KpiStripCard } from '@/components/cards/kpi-strip-card'
 import { LeaderboardCard } from '@/components/cards/leaderboard-card'
+import { LineTrendCard } from '@/components/cards/line-trend-card'
 import { MembersCard } from '@/components/cards/members-card'
 import { MetricCard } from '@/components/cards/metric-card'
-import { QuotaCard } from '@/components/cards/quota-card'
+import { ProgressCard } from '@/components/cards/progress-card'
 import { ResourceAllocationCard } from '@/components/cards/resource-allocation-card'
 import { StatusCard } from '@/components/cards/status-card'
 import { Avatar, AvatarFallback } from '@/components/ui/avatar'
@@ -2491,11 +2491,26 @@ function AdminShellWorkspace({
               { name: '极光物流', initials: '极', hue: 'peach', score: '87.9', sub: '专业版' },
             ]}
           />
-          <DualSeriesTrendCard
+          <LineTrendCard
             tone="white"
-            label="新增用户 vs 活跃回访"
-            seriesA={{ name: '新增注册', color: 'var(--glaze-periwinkle-500)', data: [42, 48, 55, 52, 68, 76], current: '760' }}
-            seriesB={{ name: '活跃回访', color: 'var(--glaze-aqua-500)', data: [64, 68, 72, 75, 81, 88], current: '88%' }}
+            title="新增用户 vs 活跃回访"
+            xKey="m"
+            data={[
+              { m: '1月', signup: 42, active: 64 },
+              { m: '2月', signup: 48, active: 68 },
+              { m: '3月', signup: 55, active: 72 },
+              { m: '4月', signup: 52, active: 75 },
+              { m: '5月', signup: 68, active: 81 },
+              { m: '6月', signup: 76, active: 88 },
+            ]}
+            legends={[
+              { name: '新增注册', current: '760', hue: 'periwinkle' },
+              { name: '活跃回访', current: '88%', hue: 'aqua' },
+            ]}
+            series={[
+              { dataKey: 'signup', label: '新增注册', hue: 'periwinkle', strokeWidth: 2.5 },
+              { dataKey: 'active', label: '活跃回访', hue: 'aqua', strokeWidth: 2.5, dashed: true },
+            ]}
           />
         </Grid>
       )
@@ -2573,13 +2588,13 @@ function AdminShellWorkspace({
     if (activeRoute.startsWith('platform/')) {
       return (
         <Grid>
-          <QuotaCard
+          <ProgressCard
             tone="periwinkle"
             label="本月 API 调用"
             used={760000}
             total={1000000}
             unit="次"
-            resetNote="3 天后重置"
+            description="3 天后重置"
           />
           <StatusCard
             tone="mint"
@@ -2805,7 +2820,7 @@ function AdminShellWorkspace({
           summary={rangeData.trendSummary}
           points={rangeData.trendPoints}
           axisLabels={rangeData.axisLabels}
-          accentColor="var(--glaze-periwinkle-500)"
+          hue="periwinkle"
         />
 
         <InteractiveAnalyticsCard

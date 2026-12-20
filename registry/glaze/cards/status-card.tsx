@@ -1,8 +1,9 @@
 import { StatusDot } from '@/components/ui/status-dot'
-import { Tile } from '@/components/ui/tile'
+import { cn } from 'cn'
+import { Tile, type CardTileProps } from '@/components/ui/tile'
 import { TILE_THEMES, type Status, type TileTone } from '@/lib/tokens'
 
-export interface StatusCardProps {
+export interface StatusCardProps extends CardTileProps {
   label: string
   statusText: string
   description: string
@@ -20,10 +21,13 @@ export function StatusCard({
   tone = 'mint',
   animated = true,
   onClick,
+  size = 's',
+  className,
+  ...props
 }: StatusCardProps) {
   const theme = TILE_THEMES[tone]
   return (
-    <Tile size="s" tone={tone} onClick={onClick} interactive={Boolean(onClick)}>
+    <Tile size={size} tone={tone} onClick={onClick} interactive={Boolean(onClick)} data-slot="status-card" className={className} {...props}>
       <StatusDot status={status} mode={animated ? 'ripple' : 'static'} size="lg" className="absolute right-6.5 top-7" />
       <span className="truncate pr-6 text-[14px] font-medium" style={{ color: theme.soft }}>
         {label}

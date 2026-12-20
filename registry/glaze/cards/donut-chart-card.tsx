@@ -1,5 +1,6 @@
 import { PieChart } from '@/components/ui/pie-chart'
-import { Tile } from '@/components/ui/tile'
+import { cn } from 'cn'
+import { Tile, type CardTileProps } from '@/components/ui/tile'
 import { TILE_THEMES, type TileTone } from '@/lib/tokens'
 
 export interface DonutSegment {
@@ -9,7 +10,7 @@ export interface DonutSegment {
   display?: string
 }
 
-export interface DonutChartCardProps {
+export interface DonutChartCardProps extends CardTileProps {
   title: string
   subtitle?: string
   totalLabel?: string
@@ -25,6 +26,9 @@ export function DonutChartCard({
   totalValue,
   segments,
   tone = 'white',
+  size = 'l',
+  className,
+  ...props
 }: DonutChartCardProps) {
   const theme = TILE_THEMES[tone]
   const total = segments.reduce((s, x) => s + x.value, 0)
@@ -37,7 +41,7 @@ export function DonutChartCard({
   })
 
   return (
-    <Tile size="l" tone={tone} className="justify-start gap-5">
+    <Tile size={size} tone={tone} className={cn('justify-start gap-5', className)} data-slot="donut-chart-card" {...props}>
       <div className="flex items-baseline justify-between gap-2">
         <span className="text-[17px] font-bold">{title}</span>
         <span className="text-[14px]" style={{ color: theme.soft }}>

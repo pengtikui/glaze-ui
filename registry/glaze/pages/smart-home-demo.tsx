@@ -77,7 +77,7 @@ export function SmartHomeDemoPage() {
         <TemperatureCard
           tone="aqua"
           room="客厅空调"
-          initialTemp={23}
+          defaultValue={23}
           mode={scene === 'sleep' ? '静音' : '舒适'}
         />
         <SliderControlCard
@@ -110,9 +110,9 @@ export function SmartHomeDemoPage() {
           tone="white"
           title="客厅设备"
           devices={[
-            { id: 'd1', name: '氛围灯带', sub: '暖光 2700K', hue: 'peach', defaultOn: true },
-            { id: 'd2', name: '空气净化', sub: '自动低风', hue: 'mint', defaultOn: true },
-            { id: 'd3', name: '加湿器', sub: '目标 55%', hue: 'sky', defaultOn: false },
+            { id: 'd1', label: '氛围灯带', description: '暖光 2700K', hue: 'peach', defaultChecked: true },
+            { id: 'd2', label: '空气净化', description: '自动低风', hue: 'mint', defaultChecked: true },
+            { id: 'd3', label: '加湿器', description: '目标 55%', hue: 'sky', defaultChecked: false },
           ]}
         />
 
@@ -202,7 +202,7 @@ export function SmartHomeDemoPage() {
           summary="峰值 680W"
           points={[260, 290, 340, 520, 680, 590, 440, 420]}
           axisLabels={['00:00', '06:00', '12:00', '18:00', '23:59']}
-          accentColor="var(--glaze-aqua-500)"
+          hue="aqua"
         />
 
         <CommandPaletteBarCard

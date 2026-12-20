@@ -2,10 +2,11 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "notification-digest-card",
   "type": "registry:component",
-  "title": "W24 消息摘要 (NotificationDigestCard)",
-  "description": "消息摘要（W24 · 尺寸 W）— 未读数 · 分类标签 · 最新预览",
+  "title": "W23 消息摘要 (NotificationDigestCard)",
+  "description": "消息摘要（W23 · 尺寸 W）— 未读数 · 分类标签 · 最新预览",
   "dependencies": [
-    "@phosphor-icons/react"
+    "@phosphor-icons/react",
+    "cn"
   ],
   "registryDependencies": [
     "@glaze/count-badge",
@@ -16,7 +17,7 @@
   ],
   "categories": [
     "cards",
-    "collaboration",
+    "workspace",
     "size-w"
   ],
   "files": [
@@ -24,7 +25,7 @@
       "path": "registry/glaze/cards/notification-digest-card.tsx",
       "type": "registry:component",
       "target": "components/cards/notification-digest-card.tsx",
-      "content": "import { Bell } from '@phosphor-icons/react'\nimport { CountBadge } from '@/components/ui/count-badge'\nimport { HueTag } from '@/components/ui/hue-tag'\nimport { Tile } from '@/components/ui/tile'\nimport type { Hue, TileTone } from '@/lib/tokens'\n\nexport function NotificationDigestCard({\n  title = '消息摘要',\n  unreadCount,\n  categories,\n  latest,\n  tone = 'white',\n}: {\n  title?: string\n  unreadCount: number\n  categories: { label: string; count: number; hue: Hue }[]\n  latest: string\n  tone?: TileTone\n}) {\n  return (\n    <Tile size=\"w\" tone={tone} className=\"justify-between\">\n      <div className=\"flex items-center justify-between\">\n        <div className=\"flex items-center gap-2\">\n          <Bell size={18} weight=\"duotone\" className=\"text-glaze-periwinkle-500\" />\n          <span className=\"font-glaze-display text-[17px] font-semibold\">{title}</span>\n        </div>\n        <CountBadge count={unreadCount} hue=\"coral\" />\n      </div>\n      <div className=\"flex flex-wrap gap-2\">\n        {categories.map((c) => (\n          <HueTag key={c.label} hue={c.hue} size=\"sm\">\n            {c.label} · {c.count}\n          </HueTag>\n        ))}\n      </div>\n      <p className=\"truncate rounded-item bg-glaze-n25 px-3 py-2 text-[12px] text-glaze-n700\">\n        最新：{latest}\n      </p>\n    </Tile>\n  )\n}\n"
+      "content": "import { Bell } from '@phosphor-icons/react'\nimport { cn } from 'cn'\nimport { CountBadge } from '@/components/ui/count-badge'\nimport { HueTag } from '@/components/ui/hue-tag'\nimport { Tile, type CardTileProps } from '@/components/ui/tile'\nimport type { Hue, TileTone } from '@/lib/tokens'\n\nexport interface NotificationDigestCardProps extends CardTileProps {\n  title?: string\n  unreadCount: number\n  categories: { label: string; count: number; hue: Hue }[]\n  latest: string\n  tone?: TileTone\n}\n\nexport function NotificationDigestCard({\n  title = '消息摘要',\n  unreadCount,\n  categories,\n  latest,\n  tone = 'white',\n  size = 'w',\n  className,\n  ...props\n}: NotificationDigestCardProps) {\n  return (\n    <Tile size={size} tone={tone} className={cn('justify-between', className)} data-slot=\"notification-digest-card\" {...props}>\n      <div className=\"flex items-center justify-between\">\n        <div className=\"flex items-center gap-2\">\n          <Bell size={18} weight=\"duotone\" className=\"text-glaze-periwinkle-500\" />\n          <span className=\"font-glaze-display text-[17px] font-semibold\">{title}</span>\n        </div>\n        <CountBadge count={unreadCount} hue=\"coral\" />\n      </div>\n      <div className=\"flex flex-wrap gap-2\">\n        {categories.map((c) => (\n          <HueTag key={c.label} hue={c.hue} size=\"sm\">\n            {c.label} · {c.count}\n          </HueTag>\n        ))}\n      </div>\n      <p className=\"truncate rounded-item bg-glaze-n25 px-3 py-2 text-[12px] text-(--tile-soft)\">\n        最新：{latest}\n      </p>\n    </Tile>\n  )\n}\n"
     }
   ]
 }

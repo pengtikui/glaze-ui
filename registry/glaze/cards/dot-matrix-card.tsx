@@ -1,7 +1,8 @@
-import { Tile } from '@/components/ui/tile'
+import { Tile, type CardTileProps } from '@/components/ui/tile'
+import { cn } from 'cn'
 import { TILE_THEMES, type TileTone } from '@/lib/tokens'
 
-export interface DotMatrixCardProps {
+export interface DotMatrixCardProps extends CardTileProps {
   label: string
   subLabel?: string
   active: number
@@ -15,11 +16,14 @@ export function DotMatrixCard({
   active,
   total,
   tone = 'lilac',
+  size = 's',
+  className,
+  ...props
 }: DotMatrixCardProps) {
   const theme = TILE_THEMES[tone]
   const cols = total > 10 ? 10 : Math.max(total, 5)
   return (
-    <Tile size="s" tone={tone}>
+    <Tile size={size} tone={tone} data-slot="dot-matrix-card" className={className} {...props}>
       <span
         className="flex items-center justify-between gap-2 text-[14px] font-medium"
         style={{ color: theme.soft }}

@@ -1,11 +1,12 @@
 import * as React from 'react'
+import { cn } from 'cn'
 import { ArrowUpRight } from '@phosphor-icons/react'
 import { StatusDot } from '@/components/ui/status-dot'
-import { Tile } from '@/components/ui/tile'
+import { Tile, type CardTileProps } from '@/components/ui/tile'
 import { getSocialPlatform, SocialPlatformBadge, type SocialPlatformId } from '@/lib/social'
 import { alpha, HUE_PALETTES, SEMANTIC_TOKENS, TILE_THEMES, type Status, type TileTone, glass } from '@/lib/tokens'
 
-export interface SocialStatusCardProps {
+export interface SocialStatusCardProps extends CardTileProps {
   /** 社交平台预设（支持 65 个国内外主流平台） */
   platform?: SocialPlatformId
   /** 平台名称覆盖 */
@@ -39,13 +40,16 @@ export function SocialStatusCard({
   icon,
   href,
   tone = 'mint',
+  size = 's',
+  className,
+  ...props
 }: SocialStatusCardProps) {
   const theme = TILE_THEMES[tone]
   const preset = getSocialPlatform(platform)
   const sem = SEMANTIC_TOKENS[status]
 
   return (
-    <Tile size="s" tone={tone} href={href} interactive={Boolean(href)} className="justify-between gap-3">
+    <Tile size={size} tone={tone} href={href} interactive={Boolean(href)} className={cn('justify-between gap-3', className)} data-slot="social-status-card" {...props}>
       <div className="flex items-center justify-between gap-2">
         <div className="flex min-w-0 items-center gap-2">
           <SocialPlatformBadge platform={platform} size="sm" icon={icon} />

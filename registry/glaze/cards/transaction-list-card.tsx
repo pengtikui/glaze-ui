@@ -8,7 +8,7 @@ import {
   type Icon,
 } from '@phosphor-icons/react'
 import { cn } from 'cn'
-import { Tile } from '@/components/ui/tile'
+import { Tile, type CardTileProps } from '@/components/ui/tile'
 import { HUE_PALETTES, TILE_THEMES, TREND_HUES, alpha, type Hue, type TileTone } from '@/lib/tokens'
 
 export type TransactionType = 'buy' | 'sell' | 'dividend' | 'deposit' | 'withdraw'
@@ -25,7 +25,7 @@ export interface TransactionItem {
   time: string
 }
 
-export interface TransactionListCardProps {
+export interface TransactionListCardProps extends CardTileProps {
   title: string
   /** Small caption on the right of the header (defaults to `近 N 笔`). */
   subtitle?: string
@@ -52,6 +52,9 @@ export function TransactionListCard({
   maxItems = 6,
   onSelect,
   tone = 'white',
+  size = 't',
+  className,
+  ...props
 }: TransactionListCardProps) {
   const theme = TILE_THEMES[tone]
   const rows = transactions.slice(0, maxItems)
@@ -60,7 +63,7 @@ export function TransactionListCard({
   const downInk = theme.dark ? TREND_HUES.down[300] : TREND_HUES.down[700]
 
   return (
-    <Tile size="t" tone={tone} className="justify-start gap-3">
+    <Tile size={size} tone={tone} className={cn('justify-start gap-3', className)} data-slot="transaction-list-card" {...props}>
       <div className="flex items-baseline justify-between gap-2">
         <span className="truncate font-glaze-display text-[17px] font-semibold">{title}</span>
         <span className="shrink-0 text-[12px]" style={{ color: theme.soft }}>

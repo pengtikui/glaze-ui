@@ -1,5 +1,6 @@
 import { cn } from 'cn'
-import { Tile } from '@/components/ui/tile'
+import { Tile, type CardTileProps } from '@/components/ui/tile'
+import { formatSignedPct } from '@/lib/finance'
 import { TILE_THEMES, TREND_HUES, type TileTheme, type TileTone, alpha } from '@/lib/tokens'
 
 export interface SectorHeatmapItem {
@@ -10,7 +11,7 @@ export interface SectorHeatmapItem {
   weight?: number
 }
 
-export interface SectorHeatmapCardProps {
+export interface SectorHeatmapCardProps extends CardTileProps {
   title: string
   /** Cells flow into a 6-column grid; 12 column units (two rows) fit the default height. */
   sectors: SectorHeatmapItem[]
@@ -30,21 +31,20 @@ function cellColor(pct: number, maxPct: number, theme: TileTheme) {
   return alpha(hue[500], Math.round(MIN_ALPHA + (MAX_ALPHA - MIN_ALPHA) * ratio))
 }
 
-function formatPct(pct: number) {
-  return `${pct > 0 ? '+' : ''}${pct.toFixed(2)}%`
-}
-
 export function SectorHeatmapCard({
   title,
   sectors,
   maxPct = 3,
   tone = 'white',
+  size = 'w',
+  className,
+  ...props
 }: SectorHeatmapCardProps) {
   const theme = TILE_THEMES[tone]
   const legend = [-maxPct, -maxPct / 2, 0, maxPct / 2, maxPct]
 
   return (
-    <Tile size="w" tone={tone} className="justify-start gap-3">
+    <Tile size={size} tone={tone} className={cn('justify-start gap-3', className)} data-slot="sector-heatmap-card" {...props}>
       <div className="flex items-center justify-between gap-2">
         <span className="truncate font-glaze-display text-[17px] font-semibold">{title}</span>
         <span
@@ -76,7 +76,7 @@ export function SectorHeatmapCard({
           >
             <span className="truncate text-[12px] leading-4 font-semibold">{s.name}</span>
             <span className="truncate font-glaze-mono text-[12px] leading-4 font-semibold tabular-nums">
-              {formatPct(s.changePct)}
+              {formatSignedPct(s.changePct)}
             </span>
           </div>
         ))}

@@ -1,4 +1,5 @@
 import * as React from 'react'
+import { cn } from 'cn'
 import { addDays, differenceInCalendarDays, format } from 'date-fns'
 import { CalendarBlank } from '@phosphor-icons/react'
 import { Button } from '@/components/ui/button'
@@ -9,17 +10,22 @@ import {
   DateRangePicker,
   type DateRange,
 } from '@/components/ui/date-picker'
-import { Tile } from '@/components/ui/tile'
+import { Tile, type CardTileProps } from '@/components/ui/tile'
 import { PRESS_CLASS } from '@/lib/motion'
 import { TILE_THEMES, type Hue, type TileTone } from '@/lib/tokens'
 
-export interface DateRangeCardProps {
+export interface DateRangeCardProps extends CardTileProps {
+  /** 卡片标题 */
   title?: string
-  initialFrom?: Date
-  initialTo?: Date
+  /** 默认起始日期 */
+  defaultFrom?: Date
+  /** 默认结束日期 */
+  defaultTo?: Date
+  /** 快捷天数预设列表 */
   presets?: { label: string; days: number }[]
-  tone?: TileTone
+  /** 日历强调色 */
   accent?: Hue | 'ink'
+  /** 日期区间变更回调 */
   onChange?: (range: DateRange | undefined) => void
 }
 
@@ -28,8 +34,8 @@ const DEFAULT_TO = new Date(2026, 10, 26)
 
 export function DateRangeCard({
   title = '统计周期',
-  initialFrom = DEFAULT_FROM,
-  initialTo = DEFAULT_TO,
+  defaultFrom = DEFAULT_FROM,
+  defaultTo = DEFAULT_TO,
   presets = [
     { label: '近 7 天', days: 6 },
     { label: '近 14 天', days: 13 },
@@ -38,11 +44,14 @@ export function DateRangeCard({
   tone = 'white',
   accent = 'periwinkle',
   onChange,
+  size = 'w',
+  className,
+  ...props
 }: DateRangeCardProps) {
   const theme = TILE_THEMES[tone]
   const [range, setRange] = React.useState<DateRange | undefined>({
-    from: initialFrom,
-    to: initialTo,
+    from: defaultFrom,
+    to: defaultTo,
   })
 
   const dayCount = React.useMemo(() => {
@@ -62,7 +71,7 @@ export function DateRangeCard({
   }
 
   return (
-    <Tile size="w" tone={tone} className="justify-between gap-3">
+    <Tile size={size} tone={tone} className={cn('justify-between gap-3', className)} data-slot="date-range-card" {...props}>
       <div className="flex items-center justify-between gap-2">
         <span className="text-[14px] font-semibold" style={{ color: theme.soft }}>
           {title}

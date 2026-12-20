@@ -29,7 +29,7 @@ import { SliderControlCard } from '@/components/cards/slider-control-card'
 import { SocialFollowerCard } from '@/components/cards/social-follower-card'
 import { SocialGithubContribCard } from '@/components/cards/social-github-contrib-card'
 import { SocialStatusCard } from '@/components/cards/social-status-card'
-import { SparkAreaCard } from '@/components/cards/spark-area-card'
+import { SparkMetricCard } from '@/components/cards/spark-metric-card'
 import {
   AiContextMeter,
   AiContextMeterBreakdown,
@@ -995,7 +995,7 @@ export function HomePageContent({ counts, featuredPages, featuredBlocks }: HomeP
               title="周活跃趋势"
               summary="+28.4%"
               tone="sky"
-              accentColor={HUE_PALETTES.sky[700]}
+              hue="sky"
               points={[28, 36, 32, 48, 54, 62, 58, 76, 84, 92]}
               axisLabels={['周一', '周三', '周五', '周日']}
             />
@@ -1005,9 +1005,9 @@ export function HomePageContent({ counts, featuredPages, featuredBlocks }: HomeP
               percent={94}
               description="所有节点响应正常"
               tone="white"
-              accentColor={HUE_PALETTES.mint[500]}
+              hue="mint"
             />
-            <SparkAreaCard
+            <SparkMetricCard
               label="响应耗时"
               value="42"
               unit="ms"

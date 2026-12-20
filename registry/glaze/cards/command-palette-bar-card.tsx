@@ -1,4 +1,5 @@
 import * as React from 'react'
+import { cn } from 'cn'
 import { MagnifyingGlass } from '@phosphor-icons/react'
 import {
   Command,
@@ -12,28 +13,33 @@ import {
   CommandShortcut,
 } from '@/components/ui/command'
 import { Kbd } from '@/components/ui/kbd'
-import { Tile } from '@/components/ui/tile'
+import { Tile, type CardTileProps } from '@/components/ui/tile'
 import { PRESS_CLASS } from '@/lib/motion'
 import { alpha, TILE_THEMES, type TileTone, glass } from '@/lib/tokens'
+
+export interface CommandPaletteBarCardProps extends CardTileProps {
+  placeholder?: string
+  quickActions: { label: string; shortcut: string }[]
+  onAction?: (label: string) => void
+  tone?: TileTone
+}
 
 export function CommandPaletteBarCard({
   placeholder = '搜索命令…',
   quickActions,
   onAction,
   tone = 'ink',
-}: {
-  placeholder?: string
-  quickActions: { label: string; shortcut: string }[]
-  onAction?: (label: string) => void
-  tone?: TileTone
-}) {
+  size = 'f',
+  className,
+  ...props
+}: CommandPaletteBarCardProps) {
   const [open, setOpen] = React.useState(false)
   const [query, setQuery] = React.useState('')
   const theme = TILE_THEMES[tone]
 
   return (
     <>
-      <Tile size="f" tone={tone} className="p-5 justify-center gap-4">
+      <Tile size={size} tone={tone} className={cn('p-5 justify-center gap-4', className)} data-slot="command-palette-bar-card" {...props}>
         <div className="flex flex-col gap-3 md:flex-row md:items-center">
           <button
             type="button"

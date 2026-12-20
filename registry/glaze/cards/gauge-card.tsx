@@ -1,14 +1,19 @@
+import { cn } from 'cn'
 import { GaugeChart } from '@/components/ui/radial-chart'
-import { Tile } from '@/components/ui/tile'
-import { TILE_THEMES, type TileTone } from '@/lib/tokens'
+import { Tile, type CardTileProps } from '@/components/ui/tile'
+import { HUE_PALETTES, TILE_THEMES, type Hue } from '@/lib/tokens'
 
-export interface GaugeCardProps {
+export interface GaugeCardProps extends CardTileProps {
+  /** 指标标签 */
   label: string
+  /** 右上角辅助标签 */
   subLabel?: string
+  /** 当前百分比（0–100） */
   percent: number
-  description: string
-  tone?: TileTone
-  accentColor?: string
+  /** 底部说明文字 */
+  description?: string
+  /** 仪表盘强调色系（默认跟随卡片强调色） */
+  hue?: Hue
 }
 
 export function GaugeCard({
@@ -16,14 +21,22 @@ export function GaugeCard({
   subLabel,
   percent,
   description,
+  hue,
   tone = 'white',
-  accentColor,
+  size = 's',
+  className,
+  ...props
 }: GaugeCardProps) {
   const theme = TILE_THEMES[tone]
   const clamped = Math.max(0, Math.min(100, percent))
+  const gaugeColor = hue
+    ? theme.dark
+      ? HUE_PALETTES[hue][300]
+      : HUE_PALETTES[hue][500]
+    : theme.accent
 
   return (
-    <Tile size="s" tone={tone}>
+    <Tile size={size} tone={tone} data-slot="gauge-card" className={className} {...props}>
       <span
         className="flex items-center justify-between gap-2 text-[14px] font-medium"
         style={{ color: theme.soft }}
@@ -38,16 +51,18 @@ export function GaugeCard({
           label={label}
           valueText={`${clamped}%`}
           variant="semicircle"
-          color={accentColor ?? theme.accent}
+          color={gaugeColor}
           trackColor={theme.track}
           tone={tone}
           className="h-20.5 w-35.5"
           barSize={12}
         />
       </div>
-      <span className="truncate text-center text-[14px]" style={{ color: theme.soft }}>
-        {description}
-      </span>
+      {description && (
+        <span className="truncate text-center text-[14px]" style={{ color: theme.soft }}>
+          {description}
+        </span>
+      )}
     </Tile>
   )
 }

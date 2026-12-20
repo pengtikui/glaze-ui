@@ -7,8 +7,9 @@ import {
   AiChainOfThoughtStep,
   type AiChainStepStatus,
 } from '@/components/ui/ai-chain-of-thought'
+import { cn } from 'cn'
 import { HueTag } from '@/components/ui/hue-tag'
-import { Tile } from '@/components/ui/tile'
+import { Tile, type CardTileProps } from '@/components/ui/tile'
 import {
   AiToolCall,
   AiToolCallContent,
@@ -38,7 +39,7 @@ export interface AiTraceToolItem {
   errorText?: string
 }
 
-export interface AiTraceInspectorCardProps {
+export interface AiTraceInspectorCardProps extends CardTileProps {
   title?: string
   summary?: string
   steps: AiTraceStepItem[]
@@ -52,9 +53,12 @@ export function AiTraceInspectorCard({
   steps,
   toolCall,
   tone = 'white',
+  size = 'l',
+  className,
+  ...props
 }: AiTraceInspectorCardProps) {
   return (
-    <Tile size="l" tone={tone} className="justify-start gap-3">
+    <Tile size={size} tone={tone} className={cn('justify-start gap-3', className)} data-slot="ai-trace-inspector-card" {...props}>
       <span className="font-glaze-display text-[17px] font-semibold">{title}</span>
 
       <AiChainOfThought defaultOpen>

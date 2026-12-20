@@ -1,18 +1,24 @@
 import { StatusPill } from '@/components/ui/status-pill'
-import { Tile } from '@/components/ui/tile'
+import { cn } from 'cn'
+import { Tile, type CardTileProps } from '@/components/ui/tile'
 import type { Status, TileTone } from '@/lib/tokens'
+
+export interface ServiceStatusMatrixCardProps extends CardTileProps {
+  title: string
+  services: { name: string; region: string; uptime: string; status: Status; bars: number[] }[]
+  tone?: TileTone
+}
 
 export function ServiceStatusMatrixCard({
   title,
   services,
   tone = 'white',
-}: {
-  title: string
-  services: { name: string; region: string; uptime: string; status: Status; bars: number[] }[]
-  tone?: TileTone
-}) {
+  size = 'f',
+  className,
+  ...props
+}: ServiceStatusMatrixCardProps) {
   return (
-    <Tile size="f" tone={tone} className="gap-4">
+    <Tile size={size} tone={tone} className={cn('gap-4', className)} data-slot="service-status-matrix-card" {...props}>
       <div className="flex items-center justify-between">
         <span className="font-glaze-display text-[22px] font-semibold">{title}</span>
         <StatusPill status="normal">全部正常</StatusPill>
@@ -25,8 +31,8 @@ export function ServiceStatusMatrixCard({
           >
             <div className="flex items-center justify-between">
               <div>
-                <span className="text-[14px] font-bold text-glaze-n900">{s.name}</span>
-                <span className="ml-2 text-[12px] text-glaze-n600">{s.region}</span>
+                <span className="text-[14px] font-bold text-(--tile-ink)">{s.name}</span>
+                <span className="ml-2 text-[12px] text-(--tile-soft)">{s.region}</span>
               </div>
               <div className="flex items-center gap-2">
                 <span className="font-glaze-mono text-[12px] font-semibold text-glaze-mint-700">

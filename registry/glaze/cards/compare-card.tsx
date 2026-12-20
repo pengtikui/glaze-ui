@@ -1,7 +1,8 @@
-import { Tile } from '@/components/ui/tile'
+import { Tile, type CardTileProps } from '@/components/ui/tile'
+import { cn } from 'cn'
 import { HUE_PALETTES, TILE_THEMES, type Hue, type TileTone } from '@/lib/tokens'
 
-export interface CompareCardProps {
+export interface CompareCardProps extends CardTileProps {
   label: string
   delta: string
   primary: { label: string; value: number; display?: string }
@@ -15,20 +16,23 @@ export function CompareCard({
   primary,
   secondary,
   tone = 'mint',
+  size = 's',
+  className,
+  ...props
 }: CompareCardProps) {
   const theme = TILE_THEMES[tone]
   const maxVal = Math.max(primary.value, secondary.value, 1)
   const pPct = Math.round((primary.value / maxVal) * 100)
   const sPct = Math.round((secondary.value / maxVal) * 100)
   const mutedFill =
-    tone === 'white'
+    theme.id === 'white'
       ? 'var(--glaze-n300)'
       : tone in HUE_PALETTES
         ? HUE_PALETTES[tone as Hue][300]
         : theme.mutedBar
 
   return (
-    <Tile size="s" tone={tone}>
+    <Tile size={size} tone={tone} data-slot="compare-card" className={className} {...props}>
       <span
         className="flex items-center justify-between gap-2 text-[14px] font-medium"
         style={{ color: theme.soft }}

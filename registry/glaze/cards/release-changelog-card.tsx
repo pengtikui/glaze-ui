@@ -1,11 +1,9 @@
 import { HueTag } from '@/components/ui/hue-tag'
-import { Tile } from '@/components/ui/tile'
+import { cn } from 'cn'
+import { Tile, type CardTileProps } from '@/components/ui/tile'
 import type { Hue, TileTone } from '@/lib/tokens'
 
-export function ReleaseChangelogCard({
-  releases,
-  tone = 'white',
-}: {
+export interface ReleaseChangelogCardProps extends CardTileProps {
   releases: {
     version: string
     date: string
@@ -14,9 +12,17 @@ export function ReleaseChangelogCard({
     highlights: string[]
   }[]
   tone?: TileTone
-}) {
+}
+
+export function ReleaseChangelogCard({
+  releases,
+  tone = 'white',
+  size = 'f',
+  className,
+  ...props
+}: ReleaseChangelogCardProps) {
   return (
-    <Tile size="f" tone={tone} className="gap-4">
+    <Tile size={size} tone={tone} className={cn('gap-4', className)} data-slot="release-changelog-card" {...props}>
       <span className="font-glaze-display text-[22px] font-semibold">更新记录</span>
       <div className="grid grid-cols-1 gap-4 md:grid-cols-3">
         {releases.slice(0, 3).map((r) => (
@@ -25,12 +31,12 @@ export function ReleaseChangelogCard({
               <HueTag hue={r.hue} size="sm">
                 {r.version}
               </HueTag>
-              <span className="font-glaze-mono text-[12px] text-glaze-n600">{r.date}</span>
+              <span className="font-glaze-mono text-[12px] text-(--tile-soft)">{r.date}</span>
             </div>
-            <div className="font-glaze-display text-[17px] font-semibold text-glaze-n900">
+            <div className="font-glaze-display text-[17px] font-semibold text-(--tile-ink)">
               {r.title}
             </div>
-            <ul className="flex flex-col gap-1.5 text-[12px] text-glaze-n700">
+            <ul className="flex flex-col gap-1.5 text-[12px] text-(--tile-soft)">
               {r.highlights.map((h) => (
                 <li key={h}>· {h}</li>
               ))}

@@ -1,12 +1,9 @@
 import { HueTag } from '@/components/ui/hue-tag'
-import { Tile } from '@/components/ui/tile'
+import { cn } from 'cn'
+import { Tile, type CardTileProps } from '@/components/ui/tile'
 import type { Hue, TileTone } from '@/lib/tokens'
 
-export function KanbanMiniCard({
-  title,
-  columns,
-  tone = 'white',
-}: {
+export interface KanbanMiniCardProps extends CardTileProps {
   title: string
   columns: {
     name: string
@@ -14,9 +11,18 @@ export function KanbanMiniCard({
     cards: { title: string; tag: string; owner: string }[]
   }[]
   tone?: TileTone
-}) {
+}
+
+export function KanbanMiniCard({
+  title,
+  columns,
+  tone = 'white',
+  size = 'l',
+  className,
+  ...props
+}: KanbanMiniCardProps) {
   return (
-    <Tile size="l" tone={tone} className="justify-start gap-4">
+    <Tile size={size} tone={tone} className={cn('justify-start gap-4', className)} data-slot="kanban-mini-card" {...props}>
       <span className="font-glaze-display text-[22px] font-semibold">{title}</span>
       <div className="grid flex-1 grid-cols-2 gap-3">
         {columns.slice(0, 2).map((col) => (
@@ -25,17 +31,17 @@ export function KanbanMiniCard({
               <HueTag hue={col.hue} size="sm">
                 {col.name}
               </HueTag>
-              <span className="font-glaze-mono text-[12px] font-semibold text-glaze-n600">
+              <span className="font-glaze-mono text-[12px] font-semibold text-(--tile-soft)">
                 {col.cards.length}
               </span>
             </div>
             <div className="flex flex-col gap-2">
               {col.cards.map((c) => (
                 <div key={c.title} className="rounded-control bg-glaze-n0 p-3">
-                  <div className="text-[14px] font-bold text-glaze-n900">{c.title}</div>
-                  <div className="mt-2 flex items-center justify-between text-[12px] text-glaze-n600">
+                  <div className="text-[14px] font-bold text-(--tile-ink)">{c.title}</div>
+                  <div className="mt-2 flex items-center justify-between text-[12px] text-(--tile-soft)">
                     <span>{c.tag}</span>
-                    <span className="font-semibold text-glaze-n900">{c.owner}</span>
+                    <span className="font-semibold text-(--tile-ink)">{c.owner}</span>
                   </div>
                 </div>
               ))}

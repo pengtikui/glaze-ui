@@ -1,0 +1,29 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "savings-goal-card",
+  "type": "registry:component",
+  "title": "S38 储蓄目标 (SavingsGoalCard)",
+  "description": "储蓄目标（S38 · 尺寸 S）— 已存金额 · 目标占比 · 进度条 · 每月定投计划",
+  "dependencies": [
+    "cn"
+  ],
+  "registryDependencies": [
+    "@glaze/progress",
+    "@glaze/style",
+    "@glaze/tile",
+    "@glaze/tokens"
+  ],
+  "categories": [
+    "cards",
+    "finance",
+    "size-s"
+  ],
+  "files": [
+    {
+      "path": "registry/glaze/cards/savings-goal-card.tsx",
+      "type": "registry:component",
+      "target": "components/cards/savings-goal-card.tsx",
+      "content": "import { cn } from 'cn'\nimport { Progress } from '@/components/ui/progress'\nimport { Tile, type CardTileProps } from '@/components/ui/tile'\nimport { HUE_PALETTES, TILE_THEMES, alpha, glass, type Hue } from '@/lib/tokens'\n\nexport interface SavingsGoalCardProps extends CardTileProps {\n  /** 储蓄目标名称 */\n  title: string\n  /** 已存金额 */\n  saved: number\n  /** 目标总金额 */\n  target: number\n  /** 币种符号（默认 `¥`） */\n  currency?: string\n  /** 每月定投或存入计划（如 `每月定投 ¥2,500`） */\n  monthlyPlan?: string\n  /** 预计达成时间（如 `预计 6 个月达成`） */\n  eta?: string\n  /** 进度条与进度标签强调色 */\n  hue?: Hue\n}\n\nexport function SavingsGoalCard({\n  title,\n  saved,\n  target,\n  currency = '¥',\n  monthlyPlan,\n  eta,\n  hue,\n  size = 's',\n  tone = 'white',\n  className,\n  ...props\n}: SavingsGoalCardProps) {\n  const theme = TILE_THEMES[tone]\n  const pct = target > 0 ? Math.min(100, Math.max(0, Math.round((saved / target) * 100))) : 0\n  const palette = hue ? HUE_PALETTES[hue] : undefined\n\n  const pillBg = theme.dark\n    ? alpha(palette ? palette[500] : theme.ink, 20)\n    : theme.id === 'white'\n      ? (palette ? palette[100] : theme.track)\n      : glass(0.68)\n\n  const pillColor = theme.dark\n    ? (palette ? palette[300] : theme.ink)\n    : palette\n      ? palette[700]\n      : theme.accent\n\n  return (\n    <Tile\n      size={size}\n      tone={tone}\n      data-slot=\"savings-goal-card\"\n      className={cn('justify-between gap-3', className)}\n      {...props}\n    >\n      <div className=\"flex items-center justify-between gap-2\">\n        <span className=\"truncate text-[14px] font-medium\" style={{ color: theme.soft }}>\n          {title}\n        </span>\n        <span\n          className=\"shrink-0 rounded-full px-2.5 py-0.5 font-glaze-mono text-[12px] font-bold tabular-nums\"\n          style={{ backgroundColor: pillBg, color: pillColor }}\n        >\n          {pct}%\n        </span>\n      </div>\n\n      <div className=\"flex flex-col gap-0.5\">\n        <div className=\"flex min-w-0 items-baseline gap-0.5\">\n          <span className=\"shrink-0 text-[16px] font-bold\" style={{ color: theme.soft }}>\n            {currency}\n          </span>\n          <span className=\"truncate font-glaze-display text-[32px] leading-9 font-bold tracking-[-0.03em] tabular-nums\">\n            {saved.toLocaleString('zh-CN')}\n          </span>\n        </div>\n        <span className=\"truncate font-glaze-mono text-[12px] tabular-nums\" style={{ color: theme.soft }}>\n          目标 {currency}\n          {target.toLocaleString('zh-CN')}\n        </span>\n      </div>\n\n      <div className=\"flex flex-col gap-2\">\n        <Progress value={pct} max={100} hue={hue} size=\"md\" />\n        {(monthlyPlan || eta) && (\n          <div\n            className=\"flex items-center justify-between gap-2 text-[12px]\"\n            style={{ color: theme.soft }}\n          >\n            {monthlyPlan && <span className=\"truncate\">{monthlyPlan}</span>}\n            {eta && <span className=\"shrink-0 whitespace-nowrap\">{eta}</span>}\n          </div>\n        )}\n      </div>\n    </Tile>\n  )\n}\n"
+    }
+  ]
+}

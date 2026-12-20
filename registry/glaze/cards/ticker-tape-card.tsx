@@ -1,7 +1,7 @@
 import * as React from 'react'
 import { CaretDown, CaretUp, Minus } from '@phosphor-icons/react'
 import { cn } from 'cn'
-import { Tile } from '@/components/ui/tile'
+import { Tile, type CardTileProps } from '@/components/ui/tile'
 import { alpha, TILE_THEMES, TREND_HUES, glass, type TileTone } from '@/lib/tokens'
 
 export interface TickerTapeItem {
@@ -13,7 +13,7 @@ export interface TickerTapeItem {
   changePct: number
 }
 
-export interface TickerTapeCardProps {
+export interface TickerTapeCardProps extends CardTileProps {
   items: TickerTapeItem[]
   /** Seconds for one full loop of the tape (default 40). */
   speedSeconds?: number
@@ -35,6 +35,9 @@ export function TickerTapeCard({
   label,
   onSelect,
   tone = 'ink',
+  size = 'f',
+  className,
+  ...props
 }: TickerTapeCardProps) {
   const theme = TILE_THEMES[tone]
   const scope = `glaze-ticker-${React.useId().replace(/[^a-zA-Z0-9_-]/g, '')}`
@@ -120,10 +123,10 @@ export function TickerTapeCard({
 
   return (
     <Tile
-      size="f"
+      size={size}
       tone={tone}
-      className="min-w-0 flex-row p-5 items-center justify-start gap-4 py-3.5"
-    >
+      className={cn('min-w-0 flex-row p-5 items-center justify-start gap-4 py-3.5', className)}
+     data-slot="ticker-tape-card" {...props}>
       <style dangerouslySetInnerHTML={{ __html: css }} />
 
       {label && (

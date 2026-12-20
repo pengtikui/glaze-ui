@@ -1,18 +1,24 @@
-import { Tile } from '@/components/ui/tile'
+import { Tile, type CardTileProps } from '@/components/ui/tile'
+import { cn } from 'cn'
 import { alpha, HUE_PALETTES, TILE_THEMES, type Hue, type TileTone, glass } from '@/lib/tokens'
+
+export interface HabitTrackerCardProps extends CardTileProps {
+  title: string
+  habits: { name: string; hue: Hue; days: boolean[] }[]
+  tone?: TileTone
+}
 
 export function HabitTrackerCard({
   title,
   habits,
   tone = 'mint',
-}: {
-  title: string
-  habits: { name: string; hue: Hue; days: boolean[] }[]
-  tone?: TileTone
-}) {
+  size = 't',
+  className,
+  ...props
+}: HabitTrackerCardProps) {
   const theme = TILE_THEMES[tone]
   return (
-    <Tile size="t" tone={tone} className="justify-start gap-4">
+    <Tile size={size} tone={tone} className={cn('justify-start gap-4', className)} data-slot="habit-tracker-card" {...props}>
       <div className="flex items-center justify-between">
         <span className="font-glaze-display text-[17px] font-semibold">{title}</span>
         <span className="text-[12px] font-semibold" style={{ color: theme.soft }}>

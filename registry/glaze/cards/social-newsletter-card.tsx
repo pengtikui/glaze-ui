@@ -1,12 +1,13 @@
 import * as React from 'react'
+import { cn } from 'cn'
 import { ArrowRight, Check } from '@phosphor-icons/react'
 import { Avatar, AvatarFallback, AvatarGroup, AvatarGroupCount, AvatarImage } from '@/components/ui/avatar'
-import { Tile } from '@/components/ui/tile'
+import { Tile, type CardTileProps } from '@/components/ui/tile'
 import { PRESS_CLASS } from '@/lib/motion'
 import { SocialPlatformBadge, type SocialPlatformId } from '@/lib/social'
 import { alpha, SEMANTIC_TOKENS, TILE_THEMES, type Hue, type TileTone, glass } from '@/lib/tokens'
 
-export interface SocialNewsletterCardProps {
+export interface SocialNewsletterCardProps extends CardTileProps {
   /** 平台预设（默认 newsletter，也支持 substack / wechat-mp / medium / rss） */
   platform?: SocialPlatformId
   /** 专栏 / 周刊标题 */
@@ -49,6 +50,9 @@ export function SocialNewsletterCard({
   submitLabel = '订阅',
   onSubscribe,
   tone = 'sky',
+  size = 'w',
+  className,
+  ...props
 }: SocialNewsletterCardProps) {
   const [email, setEmail] = React.useState('')
   const [subscribed, setSubscribed] = React.useState(false)
@@ -70,7 +74,7 @@ export function SocialNewsletterCard({
   }
 
   return (
-    <Tile size="w" tone={tone} className="justify-between gap-4">
+    <Tile size={size} tone={tone} className={cn('justify-between gap-4', className)} data-slot="social-newsletter-card" {...props}>
       <div className="flex items-start justify-between gap-3">
         <div className="flex min-w-0 items-center gap-3">
           <SocialPlatformBadge platform={platform} size="md" />

@@ -1,5 +1,6 @@
 import { Progress } from '@/components/ui/progress'
-import { Tile } from '@/components/ui/tile'
+import { cn } from 'cn'
+import { Tile, type CardTileProps } from '@/components/ui/tile'
 import { TILE_THEMES, type TileTone } from '@/lib/tokens'
 
 export interface BarListItem {
@@ -8,7 +9,7 @@ export interface BarListItem {
   percent: number
 }
 
-export interface BarListCardProps {
+export interface BarListCardProps extends CardTileProps {
   label: string
   bigValue: string | number
   bigUnit?: string
@@ -24,10 +25,13 @@ export function BarListCard({
   subtitle,
   items,
   tone = 'lilac',
+  size = 't',
+  className,
+  ...props
 }: BarListCardProps) {
   const theme = TILE_THEMES[tone]
   return (
-    <Tile size="t" tone={tone} className="justify-start gap-4">
+    <Tile size={size} tone={tone} className={cn('justify-start gap-4', className)} data-slot="bar-list-card" {...props}>
       <span className="text-[14px] font-medium" style={{ color: theme.soft }}>
         {label}
       </span>

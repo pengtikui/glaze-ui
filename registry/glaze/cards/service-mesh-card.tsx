@@ -1,7 +1,8 @@
 import * as React from 'react'
+import { cn } from 'cn'
 import { HueTag } from '@/components/ui/hue-tag'
 import { StatusPill } from '@/components/ui/status-pill'
-import { Tile } from '@/components/ui/tile'
+import { Tile, type CardTileProps } from '@/components/ui/tile'
 import { TopologyCanvas } from '@/components/ui/topology-canvas'
 import type { Hue, Status, TileTone } from '@/lib/tokens'
 import type {
@@ -16,7 +17,7 @@ export interface ServiceMeshCardMetric {
   status?: Status
 }
 
-export interface ServiceMeshCardProps {
+export interface ServiceMeshCardProps extends CardTileProps {
   /** Card title */
   title: string
   /** Optional badge text */
@@ -51,14 +52,17 @@ export function ServiceMeshCard({
   nodes,
   edges,
   tone = 'white',
+  size = 'l',
+  className,
+  ...props
 }: ServiceMeshCardProps) {
   const [selection, setSelection] = React.useState<TopologySelection | null>(null)
 
   return (
-    <Tile size="l" tone={tone} className="gap-3.5">
+    <Tile size={size} tone={tone} className={cn('gap-3.5', className)} data-slot="service-mesh-card" {...props}>
       <div className="flex items-start justify-between gap-2">
         <div className="flex min-w-0 flex-wrap items-center gap-2">
-          <h3 className="m-0 font-glaze-display text-[22px] leading-6 font-semibold text-glaze-n900">
+          <h3 className="m-0 font-glaze-display text-[22px] leading-6 font-semibold text-(--tile-ink)">
             {title}
           </h3>
           {badge && (
@@ -79,8 +83,8 @@ export function ServiceMeshCard({
         >
           {metrics.slice(0, 3).map((m, idx) => (
             <div key={idx} className="rounded-control bg-glaze-n25 px-3 py-2">
-              <span className="block text-[12px] text-glaze-n600">{m.label}</span>
-              <span className="mt-0.5 block font-glaze-mono text-[15px] font-bold text-glaze-n900">
+              <span className="block text-[12px] text-(--tile-soft)">{m.label}</span>
+              <span className="mt-0.5 block font-glaze-mono text-[15px] font-bold text-(--tile-ink)">
                 {m.value}
               </span>
             </div>

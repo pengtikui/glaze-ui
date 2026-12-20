@@ -1,19 +1,25 @@
 import { Trophy } from '@phosphor-icons/react'
+import { cn } from 'cn'
 import { Avatar, AvatarFallback } from '@/components/ui/avatar'
-import { Tile } from '@/components/ui/tile'
+import { Tile, type CardTileProps } from '@/components/ui/tile'
 import type { Hue, TileTone } from '@/lib/tokens'
+
+export interface LeaderboardCardProps extends CardTileProps {
+  title: string
+  entries: { name: string; initials: string; hue: Hue; score: string; sub?: string }[]
+  tone?: TileTone
+}
 
 export function LeaderboardCard({
   title,
   entries,
   tone = 'white',
-}: {
-  title: string
-  entries: { name: string; initials: string; hue: Hue; score: string; sub?: string }[]
-  tone?: TileTone
-}) {
+  size = 't',
+  className,
+  ...props
+}: LeaderboardCardProps) {
   return (
-    <Tile size="t" tone={tone} className="justify-start gap-4">
+    <Tile size={size} tone={tone} className={cn('justify-start gap-4', className)} data-slot="leaderboard-card" {...props}>
       <div className="flex items-center justify-between">
         <span className="font-glaze-display text-[17px] font-semibold">{title}</span>
         <Trophy size={18} weight="duotone" className="text-glaze-peach-500" />
@@ -33,11 +39,11 @@ export function LeaderboardCard({
               </span>
               <Avatar hue={e.hue} size="sm"><AvatarFallback>{e.initials}</AvatarFallback></Avatar>
               <div className="min-w-0">
-                <div className="truncate text-[14px] font-bold text-glaze-n900">{e.name}</div>
-                {e.sub && <div className="truncate text-[12px] text-glaze-n600">{e.sub}</div>}
+                <div className="truncate text-[14px] font-bold text-(--tile-ink)">{e.name}</div>
+                {e.sub && <div className="truncate text-[12px] text-(--tile-soft)">{e.sub}</div>}
               </div>
             </div>
-            <span className="shrink-0 font-glaze-display text-[14px] font-semibold text-glaze-n900">
+            <span className="shrink-0 font-glaze-display text-[14px] font-semibold text-(--tile-ink)">
               {e.score}
             </span>
           </div>

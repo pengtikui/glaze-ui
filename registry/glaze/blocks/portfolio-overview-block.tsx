@@ -3,13 +3,12 @@ import { DownloadSimple } from '@phosphor-icons/react'
 import { cn } from 'cn'
 import { AssetAllocationCard, type AllocationAsset } from '@/components/cards/asset-allocation-card'
 import { BankCardCard, type BankCardCardProps } from '@/components/cards/bank-card-card'
-import { MarketIndexCard, type MarketIndexCardProps } from '@/components/cards/market-index-card'
 import {
   PortfolioSummaryCard,
   type PortfolioSummaryPeriod,
   type PortfolioSummaryStat,
 } from '@/components/cards/portfolio-summary-card'
-import { StockQuoteCard, type StockQuoteCardProps } from '@/components/cards/stock-quote-card'
+import { QuoteCard, type QuoteCardProps } from '@/components/cards/quote-card'
 import { TransactionListCard, type TransactionItem } from '@/components/cards/transaction-list-card'
 import { Button } from '@/components/ui/button'
 import { Grid } from '@/components/ui/grid'
@@ -45,8 +44,8 @@ export interface PortfolioAccount {
   holdings: PortfolioHolding[]
   transactions: TransactionItem[]
   /** Best performing position of the day. */
-  topHolding: Omit<StockQuoteCardProps, 'tone'>
-  benchmark: Omit<MarketIndexCardProps, 'tone'>
+  topHolding: Omit<QuoteCardProps, 'tone'>
+  benchmark: Omit<QuoteCardProps, 'tone'>
   card: Omit<BankCardCardProps, 'tone'>
 }
 
@@ -102,7 +101,7 @@ const DEFAULT_ACCOUNTS: PortfolioAccount[] = [
       { id: 'cny-6', type: 'withdraw', title: '银证转出', sub: '招商银行储蓄卡 · 尾号 4821', amount: '-¥20,000.00', time: '11-28 15:06' },
     ],
     topHolding: { symbol: '300750', name: '宁德时代', price: '268.50', change: '+7.47', changePct: '+2.86%', trend: 'up', marketStatus: '今日最佳', points: [261.0, 262.4, 261.8, 263.5, 264.9, 264.2, 266.1, 267.3, 266.8, 268.5] },
-    benchmark: { name: '沪深 300', code: '000300', value: '3,942.18', change: '+28.64', changePct: '+0.73%', trend: 'up', high: '3,948.52', low: '3,908.30', points: [3913, 3908, 3917, 3922, 3919, 3928, 3925, 3934, 3939, 3936, 3942] },
+    benchmark: { name: '沪深 300', symbol: '000300', price: '3,942.18', change: '+28.64', changePct: '+0.73%', trend: 'up', sparkVariant: 'area', high: '3,948.52', low: '3,908.30', points: [3913, 3908, 3917, 3922, 3919, 3928, 3925, 3934, 3939, 3936, 3942] },
     card: { bank: '招商银行 · 一卡通', network: 'UnionPay', holder: '林清野', number: '6225 8801 3672 4821', expiry: '09/29', balance: '128,460.52', currency: '¥' },
   },
   {
@@ -144,7 +143,7 @@ const DEFAULT_ACCOUNTS: PortfolioAccount[] = [
       { id: 'gl-6', type: 'sell', title: '卖出 阿里巴巴-W', sub: '09988 · 300 股 @ HK$87.10', amount: '+HK$26,130.00', time: '11-27 14:52' },
     ],
     topHolding: { symbol: 'NVDA', name: '英伟达', price: '142.36', change: '+4.75', changePct: '+3.45%', trend: 'up', marketStatus: '今日最佳', points: [137.6, 138.2, 137.9, 139.1, 140.0, 139.6, 140.8, 141.5, 141.1, 142.36] },
-    benchmark: { name: '恒生指数', code: 'HSI', value: '19,864.55', change: '-152.38', changePct: '-0.76%', trend: 'down', high: '20,048.16', low: '19,802.41', points: [20017, 20048, 20022, 19987, 19963, 19978, 19932, 19904, 19876, 19843, 19865] },
+    benchmark: { name: '恒生指数', symbol: 'HSI', price: '19,864.55', change: '-152.38', changePct: '-0.76%', trend: 'down', sparkVariant: 'area', high: '20,048.16', low: '19,802.41', points: [20017, 20048, 20022, 19987, 19963, 19978, 19932, 19904, 19876, 19843, 19865] },
     card: { bank: '中银香港 · 综合理财', network: 'VISA', holder: 'LIN QINGYE', number: '4563 9102 5548 7306', expiry: '03/30', balance: '121,335.80', currency: 'HK$' },
   },
 ]
@@ -313,8 +312,8 @@ export function PortfolioOverviewBlock({
           subtitle={`近 ${account.transactions.length} 笔`}
           transactions={account.transactions}
         />
-        <StockQuoteCard key={`top-${account.id}`} {...account.topHolding} />
-        <MarketIndexCard key={`bench-${account.id}`} {...account.benchmark} />
+        <QuoteCard key={`top-${account.id}`} {...account.topHolding} />
+        <QuoteCard key={`bench-${account.id}`} {...account.benchmark} />
       </Grid>
     </div>
   )

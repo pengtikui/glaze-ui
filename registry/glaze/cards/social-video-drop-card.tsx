@@ -1,11 +1,12 @@
 import * as React from 'react'
+import { cn } from 'cn'
 import { BookmarkSimple, Check, Eye, Heart, Play, Plus } from '@phosphor-icons/react'
-import { Tile } from '@/components/ui/tile'
+import { Tile, type CardTileProps } from '@/components/ui/tile'
 import { PRESS_CLASS } from '@/lib/motion'
 import { getSocialPlatform, SocialPlatformBadge, type SocialPlatformId } from '@/lib/social'
 import { alpha, HUE_PALETTES, TILE_THEMES, type Hue, type TileTone, glass } from '@/lib/tokens'
 
-export interface SocialVideoDropCardProps {
+export interface SocialVideoDropCardProps extends CardTileProps {
   /** 平台预设（如 bilibili / youtube / douyin / tiktok / xiaoyuzhou / apple-podcasts / spotify） */
   platform?: SocialPlatformId
   /** 视频或播客标题 */
@@ -48,6 +49,9 @@ export function SocialVideoDropCard({
   onPlay,
   onSubscribeChange,
   tone = 'white',
+  size = 'w',
+  className,
+  ...props
 }: SocialVideoDropCardProps) {
   const [subscribed, setSubscribed] = React.useState(false)
   const [watchLater, setWatchLater] = React.useState(false)
@@ -70,7 +74,7 @@ export function SocialVideoDropCard({
   }
 
   return (
-    <Tile size="w" tone={tone} className="justify-between gap-4">
+    <Tile size={size} tone={tone} className={cn('justify-between gap-4', className)} data-slot="social-video-drop-card" {...props}>
       <div className="flex flex-1 items-stretch gap-4">
         <button
           type="button"

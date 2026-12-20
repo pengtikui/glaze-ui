@@ -1,6 +1,7 @@
 import * as React from 'react'
+import { cn } from 'cn'
 import { PieChart } from '@/components/ui/pie-chart'
-import { Tile } from '@/components/ui/tile'
+import { Tile, type CardTileProps } from '@/components/ui/tile'
 import { alpha, HUE_PALETTES, TILE_THEMES, TREND_HUES, glass, type Hue, type TileTone } from '@/lib/tokens'
 
 export interface AllocationAsset {
@@ -14,7 +15,7 @@ export interface AllocationAsset {
   delta?: string
 }
 
-export interface AssetAllocationCardProps {
+export interface AssetAllocationCardProps extends CardTileProps {
   title: string
   /** Pre-formatted total shown in the donut centre, e.g. `128.64万`. */
   total: string
@@ -33,6 +34,9 @@ export function AssetAllocationCard({
   subtitle,
   assets,
   tone = 'white',
+  size = 'l',
+  className,
+  ...props
 }: AssetAllocationCardProps) {
   const theme = TILE_THEMES[tone]
   const [active, setActive] = React.useState<number | null>(null)
@@ -61,7 +65,7 @@ export function AssetAllocationCard({
       : glass(0.6)
 
   return (
-    <Tile size="l" tone={tone} className="justify-start gap-4">
+    <Tile size={size} tone={tone} className={cn('justify-start gap-4', className)} data-slot="asset-allocation-card" {...props}>
       <div className="flex items-baseline justify-between gap-2">
         <span className="truncate text-[17px] font-bold">{title}</span>
         <span className="shrink-0 text-[14px]" style={{ color: theme.soft }}>

@@ -1,9 +1,10 @@
 import { HueTag } from '@/components/ui/hue-tag'
+import { cn } from 'cn'
 import { ScatterChart, type ScatterSeries } from '@/components/ui/scatter-chart'
-import { Tile } from '@/components/ui/tile'
+import { Tile, type CardTileProps } from '@/components/ui/tile'
 import { TILE_THEMES, type Hue, type TileTone } from '@/lib/tokens'
 
-export interface ScatterBubbleCardProps {
+export interface ScatterBubbleCardProps extends CardTileProps {
   title: string
   subtitle?: string
   badge?: string
@@ -33,10 +34,13 @@ export function ScatterBubbleCard({
   xUnit,
   yUnit,
   tone = 'white',
+  size = 'l',
+  className,
+  ...props
 }: ScatterBubbleCardProps) {
   const theme = TILE_THEMES[tone]
   return (
-    <Tile size="l" tone={tone} className="justify-between gap-3">
+    <Tile size={size} tone={tone} className={cn('justify-between gap-3', className)} data-slot="scatter-bubble-card" {...props}>
       <div className="flex items-start justify-between gap-2">
         <div className="min-w-0">
           <div className="truncate font-glaze-display text-[22px] font-semibold">{title}</div>

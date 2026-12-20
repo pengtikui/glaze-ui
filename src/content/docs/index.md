@@ -10,7 +10,7 @@ order: 1
 | | 数量 | 安装到 | 内容 |
 | --- | --- | --- | --- |
 | [组件](/docs/components) | 115 | `components/ui/` | 按钮、表单、浮层、表格、图表、AI 对话、拓扑图 |
-| [卡片](/cards) | 160 | `components/cards/` | 放进 4 列栅格的指标、图表、列表卡片 |
+| [卡片](/cards) | 171 | `components/cards/` | 放进 4 列栅格的指标、图表、协作、金融与生活卡片 |
 | [区块](/blocks) | 25 | `components/blocks/` | 登录、数据表、看板这类拼好的界面片段 |
 | [页面](/pages) | 19 | `components/pages/` | 能直接运行的整页 |
 | [图标](/icons) | 1430 | — | 釉面图标，配合 `<FeatureIcon />` 使用 |

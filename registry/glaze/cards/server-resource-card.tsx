@@ -1,7 +1,16 @@
 import { ProgressRing } from '@/components/ui/progress'
+import { cn } from 'cn'
 import { StatusPill } from '@/components/ui/status-pill'
-import { Tile } from '@/components/ui/tile'
+import { Tile, type CardTileProps } from '@/components/ui/tile'
 import { TILE_THEMES, type Hue, type TileTone } from '@/lib/tokens'
+
+export interface ServerResourceCardProps extends CardTileProps {
+  nodeName: string
+  cpu: number
+  ram: number
+  disk: number
+  tone?: TileTone
+}
 
 export function ServerResourceCard({
   nodeName,
@@ -9,13 +18,10 @@ export function ServerResourceCard({
   ram,
   disk,
   tone = 'white',
-}: {
-  nodeName: string
-  cpu: number
-  ram: number
-  disk: number
-  tone?: TileTone
-}) {
+  size = 'w',
+  className,
+  ...props
+}: ServerResourceCardProps) {
   const theme = TILE_THEMES[tone]
   const items: { label: string; val: number; hue: Hue }[] = [
     { label: 'CPU', val: cpu, hue: 'periwinkle' },
@@ -23,7 +29,7 @@ export function ServerResourceCard({
     { label: '磁盘', val: disk, hue: 'peach' },
   ]
   return (
-    <Tile size="w" tone={tone} className="justify-between gap-4">
+    <Tile size={size} tone={tone} className={cn('justify-between gap-4', className)} data-slot="server-resource-card" {...props}>
       <div className="flex items-center justify-between gap-2">
         <span className="truncate text-[14px] font-semibold" style={{ color: theme.soft }}>
           {nodeName}

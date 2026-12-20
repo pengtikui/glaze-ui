@@ -5,7 +5,8 @@
   "title": "T7 今日日程 (ScheduleAgendaCard)",
   "description": "今日日程（T7 · 尺寸 T）— 色条 · 时间 · 会议地点",
   "dependencies": [
-    "@phosphor-icons/react"
+    "@phosphor-icons/react",
+    "cn"
   ],
   "registryDependencies": [
     "@glaze/style",
@@ -14,7 +15,7 @@
   ],
   "categories": [
     "cards",
-    "collaboration",
+    "workspace",
     "size-t"
   ],
   "files": [
@@ -22,7 +23,7 @@
       "path": "registry/glaze/cards/schedule-agenda-card.tsx",
       "type": "registry:component",
       "target": "components/cards/schedule-agenda-card.tsx",
-      "content": "import { CalendarBlank } from '@phosphor-icons/react'\nimport { Tile } from '@/components/ui/tile'\nimport { alpha, HUE_PALETTES, TILE_THEMES, type Hue, type TileTone, glass } from '@/lib/tokens'\n\nexport function ScheduleAgendaCard({\n  dateLabel,\n  events,\n  tone = 'sky',\n}: {\n  dateLabel: string\n  events: { time: string; title: string; room: string; hue: Hue }[]\n  tone?: TileTone\n}) {\n  const theme = TILE_THEMES[tone]\n  const cardBg = theme.dark\n    ? alpha(theme.ink, 10)\n    : theme.id === 'white'\n      ? 'var(--glaze-n25)'\n      : glass(0.75)\n  return (\n    <Tile size=\"t\" tone={tone} className=\"p-5 justify-start gap-3\">\n      <div className=\"flex items-center justify-between gap-2\">\n        <span className=\"truncate font-glaze-display text-[17px] font-semibold\">{dateLabel}</span>\n        <CalendarBlank size={18} weight=\"duotone\" className=\"shrink-0\" style={{ color: theme.accent }} />\n      </div>\n      <div className=\"flex flex-col gap-2.5\">\n        {events.map((ev) => (\n          <div\n            key={`${ev.time}-${ev.title}`}\n            className=\"flex gap-2.5 rounded-inner px-3 py-2\"\n            style={{ backgroundColor: cardBg }}\n          >\n            <span\n              className=\"w-1 shrink-0 rounded-full\"\n              style={{ backgroundColor: HUE_PALETTES[ev.hue][500] }}\n            />\n            <div className=\"min-w-0 flex-1\">\n              <div className=\"font-glaze-mono text-[12px] font-semibold\" style={{ color: theme.soft }}>\n                {ev.time}\n              </div>\n              <div className=\"truncate text-[14px] font-bold\" style={{ color: theme.ink }}>\n                {ev.title}\n              </div>\n              <div className=\"truncate text-[12px]\" style={{ color: theme.soft }}>\n                {ev.room}\n              </div>\n            </div>\n          </div>\n        ))}\n      </div>\n    </Tile>\n  )\n}\n"
+      "content": "import { CalendarBlank } from '@phosphor-icons/react'\nimport { cn } from 'cn'\nimport { Tile, type CardTileProps } from '@/components/ui/tile'\nimport { alpha, HUE_PALETTES, TILE_THEMES, type Hue, type TileTone, glass } from '@/lib/tokens'\n\nexport interface ScheduleAgendaCardProps extends CardTileProps {\n  dateLabel: string\n  events: { time: string; title: string; room: string; hue: Hue }[]\n  tone?: TileTone\n}\n\nexport function ScheduleAgendaCard({\n  dateLabel,\n  events,\n  tone = 'sky',\n  size = 't',\n  className,\n  ...props\n}: ScheduleAgendaCardProps) {\n  const theme = TILE_THEMES[tone]\n  const cardBg = theme.dark\n    ? alpha(theme.ink, 10)\n    : theme.id === 'white'\n      ? 'var(--glaze-n25)'\n      : glass(0.75)\n  return (\n    <Tile size={size} tone={tone} className={cn('p-5 justify-start gap-3', className)} data-slot=\"schedule-agenda-card\" {...props}>\n      <div className=\"flex items-center justify-between gap-2\">\n        <span className=\"truncate font-glaze-display text-[17px] font-semibold\">{dateLabel}</span>\n        <CalendarBlank size={18} weight=\"duotone\" className=\"shrink-0\" style={{ color: theme.accent }} />\n      </div>\n      <div className=\"flex flex-col gap-2.5\">\n        {events.map((ev) => (\n          <div\n            key={`${ev.time}-${ev.title}`}\n            className=\"flex gap-2.5 rounded-inner px-3 py-2\"\n            style={{ backgroundColor: cardBg }}\n          >\n            <span\n              className=\"w-1 shrink-0 rounded-full\"\n              style={{ backgroundColor: HUE_PALETTES[ev.hue][500] }}\n            />\n            <div className=\"min-w-0 flex-1\">\n              <div className=\"font-glaze-mono text-[12px] font-semibold\" style={{ color: theme.soft }}>\n                {ev.time}\n              </div>\n              <div className=\"truncate text-[14px] font-bold\" style={{ color: theme.ink }}>\n                {ev.title}\n              </div>\n              <div className=\"truncate text-[12px]\" style={{ color: theme.soft }}>\n                {ev.room}\n              </div>\n            </div>\n          </div>\n        ))}\n      </div>\n    </Tile>\n  )\n}\n"
     }
   ]
 }

@@ -1,9 +1,10 @@
 import { AreaChart } from '@/components/ui/area-chart'
+import { cn } from 'cn'
 import { HueTag } from '@/components/ui/hue-tag'
-import { Tile } from '@/components/ui/tile'
+import { Tile, type CardTileProps } from '@/components/ui/tile'
 import { TILE_THEMES, type Hue, type TileTone } from '@/lib/tokens'
 
-export interface SinceLastVisitCardProps {
+export interface SinceLastVisitCardProps extends CardTileProps {
   title?: string
   /** 上次访问时间文字，如 "昨天 18:40" */
   lastVisitTime: string
@@ -25,11 +26,14 @@ export function SinceLastVisitCard({
   highlights = [],
   hue = 'periwinkle',
   tone = 'white',
+  size = 'w',
+  className,
+  ...props
 }: SinceLastVisitCardProps) {
   const theme = TILE_THEMES[tone]
 
   return (
-    <Tile size="w" tone={tone} className="justify-between gap-2.5">
+    <Tile size={size} tone={tone} className={cn('justify-between gap-2.5', className)} data-slot="since-last-visit-card" {...props}>
       <div className="flex flex-wrap items-center justify-between gap-2">
         <div className="flex items-baseline gap-2">
           <span className="font-glaze-display text-[17px] font-semibold" style={{ color: theme.ink }}>

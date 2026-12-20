@@ -88,6 +88,8 @@ function analyzeFileDependencies(code, selfName) {
       regDeps.add(depRef('social'))
     } else if (spec === '@/lib/social-icons') {
       regDeps.add(depRef('social-icons'))
+    } else if (spec === '@/lib/finance') {
+      regDeps.add(depRef('finance'))
     } else if (spec === '@/lib/glaze-icon') {
       regDeps.add(depRef('glaze-icon'))
     } else if (spec.startsWith('@/components/icons/')) {
@@ -611,6 +613,21 @@ addRegistryItem(
     files: [{ path: socialLibPath, type: 'registry:lib', target: 'lib/social.ts' }],
   },
   new Map([[socialLibPath, socialLibContent]]),
+)
+
+const financeLibPath = 'registry/glaze/lib/finance.ts'
+const financeLibContent = fs.readFileSync(path.join(ROOT, financeLibPath), 'utf8')
+addRegistryItem(
+  {
+    name: 'finance',
+    type: 'registry:lib',
+    title: 'Glaze Finance & Market Helpers',
+    description: '金融卡片通用的涨跌配色、分时序列重基准与百分比格式化工具。',
+    registryDependencies: [depRef('tokens')],
+    categories: ['finance'],
+    files: [{ path: financeLibPath, type: 'registry:lib', target: 'lib/finance.ts' }],
+  },
+  new Map([[financeLibPath, financeLibContent]]),
 )
 
 const glazeIconLibPath = 'registry/glaze/lib/glaze-icon.tsx'

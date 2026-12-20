@@ -1,5 +1,6 @@
 import { FeatureIcon, type FeatureIconProps } from '@/components/ui/feature-icon'
-import { Tile } from '@/components/ui/tile'
+import { cn } from 'cn'
+import { Tile, type CardTileProps } from '@/components/ui/tile'
 import { TILE_THEMES, type Hue, type TileTone } from '@/lib/tokens'
 
 export interface AppLauncherItem {
@@ -12,7 +13,7 @@ export interface AppLauncherItem {
   onClick?: () => void
 }
 
-export interface AppLauncherCardProps {
+export interface AppLauncherCardProps extends CardTileProps {
   title: string
   summary: string
   apps: AppLauncherItem[]
@@ -24,10 +25,13 @@ export function AppLauncherCard({
   summary,
   apps,
   tone = 'white',
+  size = 'w',
+  className,
+  ...props
 }: AppLauncherCardProps) {
   const theme = TILE_THEMES[tone]
   return (
-    <Tile size="w" tone={tone}>
+    <Tile size={size} tone={tone} data-slot="app-launcher-card" className={className} {...props}>
       <div className="flex items-baseline justify-between gap-2">
         <span className="truncate text-[17px] font-bold">{title}</span>
         <span className="shrink-0 text-[14px] whitespace-nowrap" style={{ color: theme.soft }}>

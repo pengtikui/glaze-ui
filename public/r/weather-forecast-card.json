@@ -5,7 +5,8 @@
   "title": "W15 天气预报 (WeatherForecastCard)",
   "description": "天气预报（W15 · 尺寸 W）— 5 天最高/最低温与降水率",
   "dependencies": [
-    "@phosphor-icons/react"
+    "@phosphor-icons/react",
+    "cn"
   ],
   "registryDependencies": [
     "@glaze/style",
@@ -14,7 +15,7 @@
   ],
   "categories": [
     "cards",
-    "ops",
+    "life",
     "size-w"
   ],
   "files": [
@@ -22,7 +23,7 @@
       "path": "registry/glaze/cards/weather-forecast-card.tsx",
       "type": "registry:component",
       "target": "components/cards/weather-forecast-card.tsx",
-      "content": "import { CloudSun } from '@phosphor-icons/react'\nimport { Tile } from '@/components/ui/tile'\nimport { alpha, TILE_THEMES, type TileTone, glass } from '@/lib/tokens'\n\nexport function WeatherForecastCard({\n  location,\n  days,\n  tone = 'sky',\n}: {\n  location: string\n  days: { day: string; low: number; high: number; rain: string }[]\n  tone?: TileTone\n}) {\n  const theme = TILE_THEMES[tone]\n  return (\n    <Tile size=\"w\" tone={tone} className=\"justify-between\">\n      <div className=\"flex items-center justify-between\">\n        <span className=\"text-[14px] font-semibold\" style={{ color: theme.soft }}>\n          {location} · 5 日预报\n        </span>\n        <CloudSun size={18} weight=\"duotone\" style={{ color: theme.accent }} />\n      </div>\n      <div className=\"grid grid-cols-5 gap-2\">\n        {days.slice(0, 5).map((d) => (\n          <div\n            key={d.day}\n            className=\"flex min-w-0 flex-col items-center gap-1 rounded-inner px-1.5 py-2.5\"\n            style={{\n              backgroundColor: theme.dark\n                ? alpha(theme.ink, 10)\n                : theme.id === 'white'\n                  ? 'var(--glaze-n25)'\n                  : glass(0.6),\n            }}\n          >\n            <span className=\"text-[12px] font-semibold whitespace-nowrap\" style={{ color: theme.soft }}>\n              {d.day}\n            </span>\n            <span className=\"font-glaze-display text-[17px] font-semibold whitespace-nowrap\">\n              {d.high}°\n            </span>\n            <span className=\"text-[12px] whitespace-nowrap\" style={{ color: theme.soft }}>\n              {d.low}° · {d.rain}\n            </span>\n          </div>\n        ))}\n      </div>\n    </Tile>\n  )\n}\n"
+      "content": "import { CloudSun } from '@phosphor-icons/react'\nimport { cn } from 'cn'\nimport { Tile, type CardTileProps } from '@/components/ui/tile'\nimport { alpha, TILE_THEMES, type TileTone, glass } from '@/lib/tokens'\n\nexport interface WeatherForecastCardProps extends CardTileProps {\n  location: string\n  days: { day: string; low: number; high: number; rain: string }[]\n  tone?: TileTone\n}\n\nexport function WeatherForecastCard({\n  location,\n  days,\n  tone = 'sky',\n  size = 'w',\n  className,\n  ...props\n}: WeatherForecastCardProps) {\n  const theme = TILE_THEMES[tone]\n  return (\n    <Tile size={size} tone={tone} className={cn('justify-between', className)} data-slot=\"weather-forecast-card\" {...props}>\n      <div className=\"flex items-center justify-between\">\n        <span className=\"text-[14px] font-semibold\" style={{ color: theme.soft }}>\n          {location} · 5 日预报\n        </span>\n        <CloudSun size={18} weight=\"duotone\" style={{ color: theme.accent }} />\n      </div>\n      <div className=\"grid grid-cols-5 gap-2\">\n        {days.slice(0, 5).map((d) => (\n          <div\n            key={d.day}\n            className=\"flex min-w-0 flex-col items-center gap-1 rounded-inner px-1.5 py-2.5\"\n            style={{\n              backgroundColor: theme.dark\n                ? alpha(theme.ink, 10)\n                : theme.id === 'white'\n                  ? 'var(--glaze-n25)'\n                  : glass(0.6),\n            }}\n          >\n            <span className=\"text-[12px] font-semibold whitespace-nowrap\" style={{ color: theme.soft }}>\n              {d.day}\n            </span>\n            <span className=\"font-glaze-display text-[17px] font-semibold whitespace-nowrap\">\n              {d.high}°\n            </span>\n            <span className=\"text-[12px] whitespace-nowrap\" style={{ color: theme.soft }}>\n              {d.low}° · {d.rain}\n            </span>\n          </div>\n        ))}\n      </div>\n    </Tile>\n  )\n}\n"
     }
   ]
 }

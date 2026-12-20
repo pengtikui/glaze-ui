@@ -2,21 +2,26 @@ import { cn } from 'cn'
 import { Progress } from '@/components/ui/progress'
 import { StatusDot } from '@/components/ui/status-dot'
 import { StatusPill } from '@/components/ui/status-pill'
-import { Tile } from '@/components/ui/tile'
+import { Tile, type CardTileProps } from '@/components/ui/tile'
 import { alpha, TILE_THEMES, type Status, type TileTone } from '@/lib/tokens'
+
+export interface ServerRackCardProps extends CardTileProps {
+  rackName: string
+  blades: { id: string; role: string; load: number; status: Status; temp: string }[]
+  tone?: TileTone
+}
 
 export function ServerRackCard({
   rackName,
   blades,
   tone = 'ink',
-}: {
-  rackName: string
-  blades: { id: string; role: string; load: number; status: Status; temp: string }[]
-  tone?: TileTone
-}) {
+  size = 'l',
+  className,
+  ...props
+}: ServerRackCardProps) {
   const theme = TILE_THEMES[tone]
   return (
-    <Tile size="l" tone={tone} className="justify-start gap-4">
+    <Tile size={size} tone={tone} className={cn('justify-start gap-4', className)} data-slot="server-rack-card" {...props}>
       <div className="flex items-center justify-between">
         <div>
           <div className="font-glaze-display text-[22px] font-semibold">{rackName}</div>

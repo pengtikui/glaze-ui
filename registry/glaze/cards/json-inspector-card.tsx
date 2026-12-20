@@ -1,0 +1,92 @@
+import * as React from 'react'
+import { cn } from 'cn'
+import { CopyButton } from '@/components/ui/copy-button'
+import { HueTag } from '@/components/ui/hue-tag'
+import { JsonViewer } from '@/components/ui/json-viewer'
+import { Tile, type CardTileProps } from '@/components/ui/tile'
+import { TILE_THEMES } from '@/lib/tokens'
+
+export interface JsonInspectorCardProps extends CardTileProps {
+  /** 卡片标题 */
+  title: string
+  /** 副标题（如接口路径或响应耗时） */
+  subtitle?: string
+  /** 右上角状态或格式徽标（如 200 OK） */
+  badge?: string
+  /** 要展示的任意 JSON 数据 */
+  data: unknown
+  /** 根节点键名 */
+  rootName?: string
+  /** 默认展开深度 */
+  defaultExpandDepth?: number
+}
+
+export function JsonInspectorCard({
+  title,
+  subtitle,
+  badge,
+  data,
+  rootName,
+  defaultExpandDepth = 2,
+  size = 'l',
+  tone = 'white',
+  className,
+  ...props
+}: JsonInspectorCardProps) {
+  const theme = TILE_THEMES[tone]
+
+  const serialized = React.useMemo(() => {
+    try {
+      return JSON.stringify(data, null, 2) ?? String(data)
+    } catch {
+      return String(data)
+    }
+  }, [data])
+
+  return (
+    <Tile
+      size={size}
+      tone={tone}
+      data-slot="json-inspector-card"
+      className={cn('justify-between gap-3.5', className)}
+      {...props}
+    >
+      <div className="flex flex-wrap items-start justify-between gap-3">
+        <div className="min-w-0">
+          <div className="flex flex-wrap items-center gap-2">
+            <span className="truncate font-glaze-display text-[17px] font-semibold">{title}</span>
+            {badge && (
+              <HueTag hue="sky" size="xs" tone={theme.dark ? 'solid' : 'soft'}>
+                {badge}
+              </HueTag>
+            )}
+          </div>
+          {subtitle && (
+            <div
+              className="mt-0.5 truncate font-glaze-mono text-[12px]"
+              style={{ color: theme.soft }}
+            >
+              {subtitle}
+            </div>
+          )}
+        </div>
+
+        <CopyButton
+          value={serialized}
+          label="复制 JSON"
+          copiedLabel="已复制"
+          size="sm"
+          variant={theme.dark ? 'dark-surface' : 'secondary'}
+        />
+      </div>
+
+      <JsonViewer
+        data={data}
+        rootName={rootName}
+        defaultExpandDepth={defaultExpandDepth}
+        surface={theme.id === 'white' ? 'soft' : 'white'}
+        className="min-h-60 flex-1 overflow-y-auto"
+      />
+    </Tile>
+  )
+}

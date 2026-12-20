@@ -1,6 +1,7 @@
 import { LineChart } from '@/components/ui/line-chart'
+import { cn } from 'cn'
 import { StatusPill } from '@/components/ui/status-pill'
-import { Tile } from '@/components/ui/tile'
+import { Tile, type CardTileProps } from '@/components/ui/tile'
 import { HUE_PALETTES, TILE_THEMES, type Hue, type Status, type TileTone } from '@/lib/tokens'
 
 export interface ForecastAlertPoint {
@@ -9,7 +10,7 @@ export interface ForecastAlertPoint {
   forecast?: number
 }
 
-export interface ForecastAlertCardProps {
+export interface ForecastAlertCardProps extends CardTileProps {
   title: string
   /** 当前用量摘要，如 "82.4 / 100 GB" */
   usageText: string
@@ -36,11 +37,14 @@ export function ForecastAlertCard({
   todayPoint,
   hue = 'peach',
   tone = 'white',
+  size = 'w',
+  className,
+  ...props
 }: ForecastAlertCardProps) {
   const theme = TILE_THEMES[tone]
 
   return (
-    <Tile size="w" tone={tone} className="justify-between gap-2.5">
+    <Tile size={size} tone={tone} className={cn('justify-between gap-2.5', className)} data-slot="forecast-alert-card" {...props}>
       <div className="flex flex-wrap items-center justify-between gap-2">
         <div className="flex items-baseline gap-2">
           <span className="font-glaze-display text-[17px] font-semibold" style={{ color: theme.ink }}>

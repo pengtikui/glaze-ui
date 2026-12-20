@@ -6,10 +6,11 @@ import {
   StepperSeparator,
   StepperTitle,
 } from '@/components/ui/stepper'
-import { Tile } from '@/components/ui/tile'
+import { cn } from 'cn'
+import { Tile, type CardTileProps } from '@/components/ui/tile'
 import { TILE_THEMES, type TileTone } from '@/lib/tokens'
 
-export interface StepsCardProps {
+export interface StepsCardProps extends CardTileProps {
   title: string
   steps: string[]
   /** 0-based index of the current active step */
@@ -22,11 +23,14 @@ export function StepsCard({
   steps,
   currentStep,
   tone = 'aqua',
+  size = 'w',
+  className,
+  ...props
 }: StepsCardProps) {
   const theme = TILE_THEMES[tone]
 
   return (
-    <Tile size="w" tone={tone}>
+    <Tile size={size} tone={tone} data-slot="steps-card" className={className} {...props}>
       <div className="flex items-baseline justify-between gap-2">
         <span className="text-[17px] font-bold">{title}</span>
         <span className="text-[14px]" style={{ color: theme.soft }}>

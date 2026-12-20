@@ -7,11 +7,12 @@ import {
   AiPlanTitle,
   type AiPlanStepItem,
 } from '@/components/ui/ai-plan'
+import { cn } from 'cn'
 import { AiQueue, type AiQueueTask } from '@/components/ui/ai-suggestions'
-import { Tile } from '@/components/ui/tile'
+import { Tile, type CardTileProps } from '@/components/ui/tile'
 import type { Hue, TileTone } from '@/lib/tokens'
 
-export interface AiPlanQueueCardProps {
+export interface AiPlanQueueCardProps extends CardTileProps {
   planTitle?: string
   planDescription?: string
   steps: AiPlanStepItem[]
@@ -27,11 +28,14 @@ export function AiPlanQueueCard({
   queueItems = [],
   hue = 'periwinkle',
   tone = 'white',
+  size = 't',
+  className,
+  ...props
 }: AiPlanQueueCardProps) {
   const completed = steps.filter((s) => s.status === 'done').length
 
   return (
-    <Tile size="t" tone={tone} className="justify-start gap-3">
+    <Tile size={size} tone={tone} className={cn('justify-start gap-3', className)} data-slot="ai-plan-queue-card" {...props}>
       <AiPlan
         completed={completed}
         total={steps.length}

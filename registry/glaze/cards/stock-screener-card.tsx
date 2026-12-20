@@ -1,4 +1,5 @@
 import * as React from 'react'
+import { cn } from 'cn'
 import {
   createGlazeColumnHelper,
   DataTable,
@@ -24,7 +25,8 @@ import {
 import { HueTag } from '@/components/ui/hue-tag'
 import { SparkChart } from '@/components/ui/spark-chart'
 import { StatusPill } from '@/components/ui/status-pill'
-import { Tile } from '@/components/ui/tile'
+import { rebaseSeries } from '@/lib/finance'
+import { Tile, type CardTileProps } from '@/components/ui/tile'
 import { TREND_HUES, TREND_STATUS, type Hue, type TileTone } from '@/lib/tokens'
 
 export interface ScreenerStock {
@@ -45,7 +47,7 @@ export interface ScreenerStock {
   points: number[]
 }
 
-export interface StockScreenerCardProps {
+export interface StockScreenerCardProps extends CardTileProps {
   title: string
   subtitle?: string
   stocks: ScreenerStock[]
@@ -65,14 +67,6 @@ const MAX_SECTOR_TABS = 6
 
 const columnHelper = createGlazeColumnHelper<ScreenerStock>()
 
-/** SparkChart's value axis starts at zero; rebase to the series' own range so the trend stays readable. */
-function rebase(points: number[]) {
-  if (points.length === 0) return points
-  const min = Math.min(...points)
-  const pad = (Math.max(...points) - min) * 0.08
-  return points.map((p) => p - min + pad)
-}
-
 export function StockScreenerCard({
   title,
   subtitle,
@@ -81,6 +75,9 @@ export function StockScreenerCard({
   pageSize = 8,
   precision = 2,
   tone = 'white',
+  size = 'f',
+  className,
+  ...props
 }: StockScreenerCardProps) {
   const sectors = React.useMemo(
     () => Array.from(new Set(stocks.map((s) => s.sector))),
@@ -96,10 +93,10 @@ export function StockScreenerCard({
           meta: { label: '代码 / 名称' },
           cell: (ctx) => (
             <span className="flex min-w-28 flex-col">
-              <span className="font-glaze-mono text-[14px] font-bold text-glaze-n900">
+              <span className="font-glaze-mono text-[14px] font-bold text-(--tile-ink)">
                 {ctx.row.original.symbol}
               </span>
-              <span className="text-[12px] text-glaze-n600">{ctx.row.original.name}</span>
+              <span className="text-[12px] text-(--tile-soft)">{ctx.row.original.name}</span>
             </span>
           ),
         }),
@@ -122,7 +119,7 @@ export function StockScreenerCard({
           meta: { label: '现价', numeric: true },
           enableGlobalFilter: false,
           cell: (ctx) => (
-            <span className="font-semibold text-glaze-n900">
+            <span className="font-semibold text-(--tile-ink)">
               {ctx.getValue().toLocaleString('en-US', {
                 minimumFractionDigits: precision,
                 maximumFractionDigits: precision,
@@ -146,14 +143,14 @@ export function StockScreenerCard({
           meta: { label: '成交量', align: 'right' },
           enableSorting: false,
           enableGlobalFilter: false,
-          cell: (ctx) => <span className="whitespace-nowrap text-glaze-n700">{ctx.getValue()}</span>,
+          cell: (ctx) => <span className="whitespace-nowrap text-(--tile-soft)">{ctx.getValue()}</span>,
         }),
         columnHelper.accessor('marketCap', {
           header: '总市值',
           meta: { label: '总市值', align: 'right' },
           enableSorting: false,
           enableGlobalFilter: false,
-          cell: (ctx) => <span className="whitespace-nowrap text-glaze-n700">{ctx.getValue()}</span>,
+          cell: (ctx) => <span className="whitespace-nowrap text-(--tile-soft)">{ctx.getValue()}</span>,
         }),
         columnHelper.accessor('pe', {
           header: '市盈率',
@@ -163,9 +160,9 @@ export function StockScreenerCard({
           cell: (ctx) => {
             const pe = ctx.getValue()
             return pe === null ? (
-              <span className="text-glaze-n500">—</span>
+              <span className="text-(--tile-soft)">—</span>
             ) : (
-              <span className="text-glaze-n700">{pe.toFixed(1)}</span>
+              <span className="text-(--tile-soft)">{pe.toFixed(1)}</span>
             )
           },
         }),
@@ -179,7 +176,7 @@ export function StockScreenerCard({
             return (
               <span aria-hidden="true" className="ml-auto block w-24">
                 <SparkChart
-                  data={rebase(points)}
+                  data={rebaseSeries(points).data}
                   variant="line"
                   color={rising ? TREND_HUES.up[500] : TREND_HUES.down[500]}
                   strokeWidth={2}
@@ -206,7 +203,7 @@ export function StockScreenerCard({
   })
 
   return (
-    <Tile size="f" tone={tone} className="min-w-0 justify-start gap-4 sm:px-7">
+    <Tile size={size} tone={tone} className={cn('min-w-0 justify-start gap-4 sm:px-7', className)} data-slot="stock-screener-card" {...props}>
       <DataTableHeader>
         <DataTableTitle>{title}</DataTableTitle>
         {subtitle && <DataTableDescription>{subtitle}</DataTableDescription>}

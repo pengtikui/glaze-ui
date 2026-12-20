@@ -179,13 +179,14 @@ export const CARD_DOMAIN_CATEGORIES = [
   { id: 'all', title: '全部', en: 'All' },
   { id: 'metrics', title: '指标', en: 'Metrics & KPI' },
   { id: 'charts', title: '图表', en: 'Charts & Analytics' },
-  { id: 'ops', title: '运维与设备', en: 'Ops, Topology & IoT' },
+  { id: 'workspace', title: '协作与项目', en: 'Workspace & Projects' },
+  { id: 'controls', title: '控制与表单', en: 'Controls & Forms' },
   { id: 'ai', title: 'AI', en: 'AI & Agents' },
-  { id: 'social', title: '社交', en: 'Social & Creator Bio' },
+  { id: 'ops', title: '运维与拓扑', en: 'Ops & Topology' },
   { id: 'finance', title: '金融', en: 'Finance & Markets' },
-  { id: 'collaboration', title: '列表与日程', en: 'Lists, Schedule & Tasks' },
-  { id: 'controls', title: '表单与控制', en: 'Forms, Controls & Actions' },
-  { id: 'data-views', title: '表格', en: 'Tables & Full-Width' },
+  { id: 'social', title: '社交与主页', en: 'Social & Creator' },
+  { id: 'life', title: '生活与家居', en: 'Life & Smart Home' },
+  { id: 'commerce', title: '商业与账单', en: 'Commerce & Billing' },
 ] as const
 
 export const BLOCK_CATEGORIES = [

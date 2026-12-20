@@ -1,0 +1,31 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "json-inspector-card",
+  "type": "registry:component",
+  "title": "L29 JSON 检视 (JsonInspectorCard)",
+  "description": "JSON 检视（L29 · 尺寸 L）— 结构化可折叠 JSON 树 · 一键复制载荷",
+  "dependencies": [
+    "cn"
+  ],
+  "registryDependencies": [
+    "@glaze/copy-button",
+    "@glaze/hue-tag",
+    "@glaze/json-viewer",
+    "@glaze/style",
+    "@glaze/tile",
+    "@glaze/tokens"
+  ],
+  "categories": [
+    "cards",
+    "ops",
+    "size-l"
+  ],
+  "files": [
+    {
+      "path": "registry/glaze/cards/json-inspector-card.tsx",
+      "type": "registry:component",
+      "target": "components/cards/json-inspector-card.tsx",
+      "content": "import * as React from 'react'\nimport { cn } from 'cn'\nimport { CopyButton } from '@/components/ui/copy-button'\nimport { HueTag } from '@/components/ui/hue-tag'\nimport { JsonViewer } from '@/components/ui/json-viewer'\nimport { Tile, type CardTileProps } from '@/components/ui/tile'\nimport { TILE_THEMES } from '@/lib/tokens'\n\nexport interface JsonInspectorCardProps extends CardTileProps {\n  /** 卡片标题 */\n  title: string\n  /** 副标题（如接口路径或响应耗时） */\n  subtitle?: string\n  /** 右上角状态或格式徽标（如 200 OK） */\n  badge?: string\n  /** 要展示的任意 JSON 数据 */\n  data: unknown\n  /** 根节点键名 */\n  rootName?: string\n  /** 默认展开深度 */\n  defaultExpandDepth?: number\n}\n\nexport function JsonInspectorCard({\n  title,\n  subtitle,\n  badge,\n  data,\n  rootName,\n  defaultExpandDepth = 2,\n  size = 'l',\n  tone = 'white',\n  className,\n  ...props\n}: JsonInspectorCardProps) {\n  const theme = TILE_THEMES[tone]\n\n  const serialized = React.useMemo(() => {\n    try {\n      return JSON.stringify(data, null, 2) ?? String(data)\n    } catch {\n      return String(data)\n    }\n  }, [data])\n\n  return (\n    <Tile\n      size={size}\n      tone={tone}\n      data-slot=\"json-inspector-card\"\n      className={cn('justify-between gap-3.5', className)}\n      {...props}\n    >\n      <div className=\"flex flex-wrap items-start justify-between gap-3\">\n        <div className=\"min-w-0\">\n          <div className=\"flex flex-wrap items-center gap-2\">\n            <span className=\"truncate font-glaze-display text-[17px] font-semibold\">{title}</span>\n            {badge && (\n              <HueTag hue=\"sky\" size=\"xs\" tone={theme.dark ? 'solid' : 'soft'}>\n                {badge}\n              </HueTag>\n            )}\n          </div>\n          {subtitle && (\n            <div\n              className=\"mt-0.5 truncate font-glaze-mono text-[12px]\"\n              style={{ color: theme.soft }}\n            >\n              {subtitle}\n            </div>\n          )}\n        </div>\n\n        <CopyButton\n          value={serialized}\n          label=\"复制 JSON\"\n          copiedLabel=\"已复制\"\n          size=\"sm\"\n          variant={theme.dark ? 'dark-surface' : 'secondary'}\n        />\n      </div>\n\n      <JsonViewer\n        data={data}\n        rootName={rootName}\n        defaultExpandDepth={defaultExpandDepth}\n        surface={theme.id === 'white' ? 'soft' : 'white'}\n        className=\"min-h-60 flex-1 overflow-y-auto\"\n      />\n    </Tile>\n  )\n}\n"
+    }
+  ]
+}

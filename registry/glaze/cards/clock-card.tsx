@@ -1,8 +1,9 @@
 import * as React from 'react'
-import { Tile } from '@/components/ui/tile'
+import { cn } from 'cn'
+import { Tile, type CardTileProps } from '@/components/ui/tile'
 import { TILE_THEMES, type TileTone } from '@/lib/tokens'
 
-export interface ClockCardProps {
+export interface ClockCardProps extends CardTileProps {
   weekday?: string
   time?: string
   dateText?: string
@@ -19,6 +20,9 @@ export function ClockCard({
   dateText,
   live = false,
   tone = 'periwinkle',
+  size = 's',
+  className,
+  ...props
 }: ClockCardProps) {
   const theme = TILE_THEMES[tone]
   // `null` until mounted: only the browser knows the viewer's clock. Reading it during render
@@ -47,7 +51,7 @@ export function ClockCard({
     (now ? `${now.getFullYear()} 年 ${now.getMonth() + 1} 月 ${now.getDate()} 日` : '\u00A0')
 
   return (
-    <Tile size="s" tone={tone}>
+    <Tile size={size} tone={tone} data-slot="clock-card" className={className} {...props}>
       <span className="text-[14px] font-medium" style={{ color: theme.soft }}>
         {displayWeekday}
       </span>

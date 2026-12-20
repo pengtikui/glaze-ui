@@ -1,10 +1,11 @@
 import { RotateCwIcon } from '@/components/icons/rotate-cw'
+import { cn } from 'cn'
 import { FeatureIcon, type FeatureIconProps } from '@/components/ui/feature-icon'
 import { Switch } from '@/components/ui/switch'
-import { Tile } from '@/components/ui/tile'
+import { Tile, type CardTileProps } from '@/components/ui/tile'
 import { TILE_THEMES, type Hue, type TileTone } from '@/lib/tokens'
 
-export interface SwitchCardProps {
+export interface SwitchCardProps extends CardTileProps {
   title: string
   description: string
   checked?: boolean
@@ -24,10 +25,13 @@ export function SwitchCard({
   icon,
   iconHue = 'mint',
   tone = 'white',
+  size = 's',
+  className,
+  ...props
 }: SwitchCardProps) {
   const theme = TILE_THEMES[tone]
   return (
-    <Tile size="s" tone={tone}>
+    <Tile size={size} tone={tone} data-slot="switch-card" className={className} {...props}>
       <span className="flex items-start justify-between">
         <FeatureIcon icon={icon ?? RotateCwIcon} hue={iconHue} surface="tinted" />
         <Switch

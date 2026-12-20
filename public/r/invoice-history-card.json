@@ -1,0 +1,31 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "invoice-history-card",
+  "type": "registry:component",
+  "title": "T22 账单发票 (InvoiceHistoryCard)",
+  "description": "账单发票（T22 · 尺寸 T）— 账期 · 金额 · 支付状态胶囊 · 下载发票",
+  "dependencies": [
+    "@phosphor-icons/react",
+    "cn"
+  ],
+  "registryDependencies": [
+    "@glaze/button",
+    "@glaze/status-pill",
+    "@glaze/style",
+    "@glaze/tile",
+    "@glaze/tokens"
+  ],
+  "categories": [
+    "cards",
+    "commerce",
+    "size-t"
+  ],
+  "files": [
+    {
+      "path": "registry/glaze/cards/invoice-history-card.tsx",
+      "type": "registry:component",
+      "target": "components/cards/invoice-history-card.tsx",
+      "content": "import * as React from 'react'\nimport { DownloadSimple } from '@phosphor-icons/react'\nimport { cn } from 'cn'\nimport { Button } from '@/components/ui/button'\nimport { StatusPill } from '@/components/ui/status-pill'\nimport { Tile, type CardTileProps } from '@/components/ui/tile'\nimport { alpha, glass, TILE_THEMES, type Status, type TileTone } from '@/lib/tokens'\n\nexport interface InvoiceItem {\n  /** 账单唯一标识 */\n  id: string\n  /** 账期名称（如 \"2026 年 3 月\"） */\n  period: string\n  /** 账单金额（如 \"¥2,980.00\"） */\n  amount: string\n  /** 支付状态 */\n  status: Status\n  /** 状态文案 */\n  statusLabel: string\n  /** 开票日期 */\n  date: string\n}\n\nexport interface InvoiceHistoryCardProps extends CardTileProps {\n  /** 卡片标题 */\n  title?: string\n  /** 副标题（展示笔数或周期汇总） */\n  subtitle?: string\n  /** 账单列表 */\n  invoices: InvoiceItem[]\n  /** 点击下载单条账单时触发 */\n  onDownload?: (id: string) => void\n  /** 卡片底色 */\n  tone?: TileTone\n}\n\nexport function InvoiceHistoryCard({\n  title = '账单记录',\n  subtitle,\n  invoices,\n  onDownload,\n  tone = 'white',\n  size = 't',\n  className,\n  ...props\n}: InvoiceHistoryCardProps) {\n  const theme = TILE_THEMES[tone]\n  const actionBg = theme.dark\n    ? alpha(theme.ink, 12)\n    : theme.id === 'white'\n      ? 'var(--glaze-n50)'\n      : glass(0.65)\n\n  return (\n    <Tile\n      size={size}\n      tone={tone}\n      data-slot=\"invoice-history-card\"\n      className={cn('justify-start gap-4', className)}\n      {...props}\n    >\n      <div className=\"flex flex-col gap-0.5\">\n        <span className=\"font-glaze-display text-[20px] font-semibold text-(--tile-ink)\">\n          {title}\n        </span>\n        {subtitle && (\n          <span className=\"text-[12px] text-(--tile-soft)\">{subtitle}</span>\n        )}\n      </div>\n\n      <div className=\"flex min-h-0 flex-1 flex-col\">\n        {invoices.map((item, idx) => (\n          <div\n            key={item.id}\n            className=\"flex items-center justify-between gap-3 py-3 first:pt-0 last:pb-0\"\n            style={{\n              borderTop: idx > 0 ? `1px solid ${theme.divider}` : undefined,\n            }}\n          >\n            <div className=\"min-w-0 flex-1\">\n              <div className=\"flex items-center gap-2\">\n                <span className=\"truncate text-[14px] font-semibold text-(--tile-ink)\">\n                  {item.period}\n                </span>\n                <StatusPill status={item.status} size=\"sm\" showDot={false}>\n                  {item.statusLabel}\n                </StatusPill>\n              </div>\n              <div className=\"mt-1 font-glaze-mono text-[12px] tabular-nums text-(--tile-soft)\">\n                {item.date}\n              </div>\n            </div>\n\n            <div className=\"flex shrink-0 items-center gap-2.5\">\n              <span className=\"font-glaze-display text-[15px] font-semibold tabular-nums text-(--tile-ink)\">\n                {item.amount}\n              </span>\n              <Button\n                size=\"icon\"\n                variant={theme.dark ? 'dark-surface' : 'ghost'}\n                aria-label={`下载 ${item.period} 账单`}\n                className=\"h-8 w-8\"\n                style={\n                  theme.dark\n                    ? undefined\n                    : { backgroundColor: actionBg, color: theme.ink }\n                }\n                onClick={() => onDownload?.(item.id)}\n              >\n                <DownloadSimple size={15} weight=\"bold\" />\n              </Button>\n            </div>\n          </div>\n        ))}\n      </div>\n    </Tile>\n  )\n}\n"
+    }
+  ]
+}

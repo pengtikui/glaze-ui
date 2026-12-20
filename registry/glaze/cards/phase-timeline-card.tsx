@@ -1,4 +1,5 @@
-import { Tile } from '@/components/ui/tile'
+import { Tile, type CardTileProps } from '@/components/ui/tile'
+import { cn } from 'cn'
 import { TILE_THEMES, type TileTone, alpha } from '@/lib/tokens'
 
 export interface PhaseItem {
@@ -7,7 +8,7 @@ export interface PhaseItem {
   state: 'done' | 'cur' | 'todo'
 }
 
-export interface PhaseTimelineCardProps {
+export interface PhaseTimelineCardProps extends CardTileProps {
   title: string
   subtitle?: string
   phases: PhaseItem[]
@@ -19,6 +20,9 @@ export function PhaseTimelineCard({
   subtitle,
   phases,
   tone = 'mint',
+  size = 'f',
+  className,
+  ...props
 }: PhaseTimelineCardProps) {
   const theme = TILE_THEMES[tone]
   const curIdx = phases.findIndex((p) => p.state === 'cur')
@@ -29,7 +33,7 @@ export function PhaseTimelineCard({
   const fillPct = ((100 - edgePct * 2) * progressSteps) / totalGaps
 
   return (
-    <Tile size="f" tone={tone} className="justify-start gap-7">
+    <Tile size={size} tone={tone} className={cn('justify-start gap-7', className)} data-slot="phase-timeline-card" {...props}>
       <div className="flex flex-wrap items-baseline justify-between gap-2">
         <span className="font-glaze-display text-[22px] font-semibold">
           {title}

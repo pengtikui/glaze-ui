@@ -1,29 +1,44 @@
+import { cn } from 'cn'
 import { BarChart } from '@/components/ui/bar-chart'
-import { Tile } from '@/components/ui/tile'
-import type { TileTone } from '@/lib/tokens'
+import { Tile, type CardTileProps } from '@/components/ui/tile'
+import { HUE_PALETTES, TILE_THEMES, type Hue } from '@/lib/tokens'
+
+export interface GroupedBarChartCardProps extends CardTileProps {
+  /** 卡片标题 */
+  title: string
+  /** 序列 A 图例名 */
+  legendA: string
+  /** 序列 B 图例名 */
+  legendB: string
+  /** 序列 A 色系 */
+  hueA?: Hue
+  /** 序列 B 色系 */
+  hueB?: Hue
+  /** 分组数据列表 */
+  groups: { label: string; a: number; b: number }[]
+}
 
 export function GroupedBarChartCard({
   title,
   legendA,
   legendB,
-  colorA = 'var(--glaze-periwinkle-500)',
-  colorB = 'var(--glaze-aqua-500)',
+  hueA = 'periwinkle',
+  hueB = 'aqua',
   groups,
   tone = 'white',
-}: {
-  title: string
-  legendA: string
-  legendB: string
-  colorA?: string
-  colorB?: string
-  groups: { label: string; a: number; b: number }[]
-  tone?: TileTone
-}) {
+  size = 'l',
+  className,
+  ...props
+}: GroupedBarChartCardProps) {
+  const theme = TILE_THEMES[tone]
+  const colorA = HUE_PALETTES[hueA][500]
+  const colorB = HUE_PALETTES[hueB][500]
+
   return (
-    <Tile size="l" tone={tone} className="justify-between gap-4">
+    <Tile size={size} tone={tone} className={cn('justify-between gap-4', className)} data-slot="grouped-bar-chart-card" {...props}>
       <div className="flex flex-wrap items-center justify-between gap-2">
         <span className="font-glaze-display text-[22px] font-semibold">{title}</span>
-        <div className="flex items-center gap-4 text-[12px] text-glaze-n700">
+        <div className="flex items-center gap-4 text-[12px]" style={{ color: theme.soft }}>
           <span className="inline-flex items-center gap-1.5">
             <span className="h-2.5 w-2.5 rounded-full" style={{ backgroundColor: colorA }} />
             {legendA}

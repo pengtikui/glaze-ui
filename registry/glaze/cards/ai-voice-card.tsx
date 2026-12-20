@@ -1,0 +1,167 @@
+import * as React from 'react'
+import { Microphone, MicrophoneSlash } from '@phosphor-icons/react'
+import { cn } from 'cn'
+import {
+  AiVoiceBar,
+  AiVoiceCaption,
+  AiVoiceOrb,
+  type AiVoiceState,
+} from '@/components/ui/ai-voice'
+import { Tile, type CardTileProps } from '@/components/ui/tile'
+import { PRESS_CLASS } from '@/lib/motion'
+import { TILE_THEMES, alpha, glass, type Hue } from '@/lib/tokens'
+
+export interface AiVoiceCardProps extends CardTileProps {
+  /** 卡片标题 */
+  title?: string
+  /** 模型或会话标识（如 Realtime · 4o） */
+  modelLabel?: string
+  /** 实时字幕或当前回复文本 */
+  caption?: string
+  /** 当前语音交互状态（受控） */
+  state?: AiVoiceState
+  /** 默认语音交互状态（非受控） */
+  defaultState?: AiVoiceState
+  /** 语音状态切换回调 */
+  onStateChange?: (state: AiVoiceState) => void
+  /** 通话计时文案（如 00:18） */
+  duration?: string
+  /** 声波球与音量条主题色 */
+  hue?: Hue
+}
+
+const STATE_CYCLE: Record<AiVoiceState, AiVoiceState> = {
+  idle: 'listening',
+  connecting: 'listening',
+  listening: 'thinking',
+  thinking: 'speaking',
+  speaking: 'idle',
+}
+
+const DEFAULT_CAPTIONS: Record<AiVoiceState, string> = {
+  idle: '点击声波球开始语音',
+  connecting: '正在建立语音连接…',
+  listening: '正在聆听…',
+  thinking: '正在整理回答…',
+  speaking: '正在播报回答…',
+}
+
+export function AiVoiceCard({
+  title = '语音对话',
+  modelLabel,
+  caption,
+  state: controlledState,
+  defaultState = 'idle',
+  onStateChange,
+  duration,
+  hue = 'periwinkle',
+  size = 'w',
+  tone = 'white',
+  className,
+  ...props
+}: AiVoiceCardProps) {
+  const theme = TILE_THEMES[tone]
+  const [uncontrolledState, setUncontrolledState] = React.useState<AiVoiceState>(defaultState)
+  const currentState = controlledState !== undefined ? controlledState : uncontrolledState
+
+  const setVoiceState = React.useCallback(
+    (next: AiVoiceState) => {
+      if (controlledState === undefined) setUncontrolledState(next)
+      onStateChange?.(next)
+    },
+    [controlledState, onStateChange],
+  )
+
+  const handleOrbClick = () => {
+    setVoiceState(STATE_CYCLE[currentState])
+  }
+
+  const handleMuteToggle = () => {
+    setVoiceState(currentState === 'idle' ? 'listening' : 'idle')
+  }
+
+  const isMuted = currentState === 'idle'
+  const level = currentState === 'listening' ? 0.65 : currentState === 'speaking' ? 0.8 : 0
+
+  const pillBg = theme.dark
+    ? alpha(theme.ink, 14)
+    : theme.id === 'white'
+      ? theme.track
+      : glass(0.65)
+
+  return (
+    <Tile
+      size={size}
+      tone={tone}
+      data-slot="ai-voice-card"
+      className={cn('justify-between gap-4', className)}
+      {...props}
+    >
+      <div className="flex items-center justify-between gap-3">
+        <div className="flex min-w-0 items-center gap-2">
+          <span className="truncate font-glaze-display text-[17px] font-semibold">{title}</span>
+          {modelLabel && (
+            <span
+              className="shrink-0 rounded-full px-2.5 py-0.5 font-glaze-mono text-[12px] font-medium"
+              style={{ backgroundColor: pillBg, color: theme.soft }}
+            >
+              {modelLabel}
+            </span>
+          )}
+        </div>
+
+        <button
+          type="button"
+          aria-label={isMuted ? '开启麦克风' : '静音并暂停'}
+          aria-pressed={isMuted}
+          onClick={handleMuteToggle}
+          className={cn(
+            'inline-flex h-8 w-8 shrink-0 cursor-pointer items-center justify-center rounded-full outline-none transition-colors focus-visible:ring-2 focus-visible:ring-glaze-periwinkle-500',
+            PRESS_CLASS,
+          )}
+          style={{
+            backgroundColor: isMuted ? pillBg : theme.ink,
+            color: isMuted ? theme.soft : theme.dark ? theme.bg : theme.onInk,
+          }}
+        >
+          {isMuted ? (
+            <MicrophoneSlash size={15} weight="duotone" />
+          ) : (
+            <Microphone size={15} weight="fill" />
+          )}
+        </button>
+      </div>
+
+      <div className="flex items-center gap-5">
+        <AiVoiceOrb
+          state={currentState}
+          level={level}
+          hue={hue}
+          size={84}
+          onClick={handleOrbClick}
+          className="shrink-0"
+        />
+
+        <div className="flex min-w-0 flex-1 flex-col gap-2.5">
+          <AiVoiceCaption
+            className="max-w-none text-left"
+            style={{ color: caption ? theme.ink : theme.soft }}
+          >
+            {caption ?? DEFAULT_CAPTIONS[currentState]}
+          </AiVoiceCaption>
+
+          <AiVoiceBar
+            state={currentState}
+            duration={duration}
+            hue={hue}
+            onStop={isMuted ? undefined : () => setVoiceState('idle')}
+            className="w-fit max-w-full"
+            style={
+              !theme.dark && theme.id !== 'white' ? { backgroundColor: glass(0.65) } : undefined
+            }
+          />
+        </div>
+      </div>
+    </Tile>
+  )
+}

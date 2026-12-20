@@ -1,13 +1,14 @@
 import * as React from 'react'
+import { cn } from 'cn'
 import { ShieldCheck } from '@phosphor-icons/react'
 import { Button } from '@/components/ui/button'
 import { ItemIcon } from '@/components/ui/item-icon'
 import { OTPField, OTPFieldInput, OTPFieldSeparator } from '@/components/ui/otp-field'
 import { StatusPill } from '@/components/ui/status-pill'
-import { Tile } from '@/components/ui/tile'
+import { Tile, type CardTileProps } from '@/components/ui/tile'
 import { TILE_THEMES, type Hue, type TileTone } from '@/lib/tokens'
 
-export interface OtpVerifyCardProps {
+export interface OtpVerifyCardProps extends CardTileProps {
   title?: string
   subtitle?: string
   expectedCode?: string
@@ -23,6 +24,9 @@ export function OtpVerifyCard({
   iconHue = 'periwinkle',
   tone = 'white',
   onVerify,
+  size = 'w',
+  className,
+  ...props
 }: OtpVerifyCardProps) {
   const theme = TILE_THEMES[tone]
   const [code, setCode] = React.useState('')
@@ -35,7 +39,7 @@ export function OtpVerifyCard({
   }
 
   return (
-    <Tile size="w" tone={tone} className="justify-between gap-3">
+    <Tile size={size} tone={tone} className={cn('justify-between gap-3', className)} data-slot="otp-verify-card" {...props}>
       <div className="flex items-center justify-between gap-3">
         <div className="flex items-center gap-3">
           <ItemIcon hue={iconHue} size="sm">

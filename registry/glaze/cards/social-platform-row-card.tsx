@@ -1,4 +1,5 @@
-import { Tile } from '@/components/ui/tile'
+import { Tile, type CardTileProps } from '@/components/ui/tile'
+import { cn } from 'cn'
 import { getSocialPlatform, SocialPlatformBadge, type SocialPlatformId } from '@/lib/social'
 import { alpha, SEMANTIC_TOKENS, TILE_THEMES, type Hue, type Status, type TileTone, glass } from '@/lib/tokens'
 
@@ -12,7 +13,7 @@ export interface SocialPlatformRowItem {
   href?: string
 }
 
-export interface SocialPlatformRowCardProps {
+export interface SocialPlatformRowCardProps extends CardTileProps {
   /** 卡片标题，如 全平台粉丝矩阵 */
   title?: string
   /** 全网总粉丝数，如 286.4K */
@@ -37,6 +38,9 @@ export function SocialPlatformRowCard({
   platforms,
   onPlatformClick,
   tone = 'white',
+  size = 'w',
+  className,
+  ...props
 }: SocialPlatformRowCardProps) {
   const theme = TILE_THEMES[tone]
   const sem = SEMANTIC_TOKENS[deltaStatus]
@@ -49,7 +53,7 @@ export function SocialPlatformRowCard({
       : glass(0.68)
 
   return (
-    <Tile size="w" tone={tone} className="justify-between gap-4">
+    <Tile size={size} tone={tone} className={cn('justify-between gap-4', className)} data-slot="social-platform-row-card" {...props}>
       <div className="flex items-baseline justify-between gap-3">
         <div className="flex min-w-0 items-baseline gap-2.5">
           <span className="truncate text-[14px] font-bold" style={{ color: theme.soft }}>

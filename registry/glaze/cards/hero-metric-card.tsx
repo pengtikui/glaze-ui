@@ -1,6 +1,7 @@
 import * as React from 'react'
+import { cn } from 'cn'
 import { AreaChart } from '@/components/ui/area-chart'
-import { Tile } from '@/components/ui/tile'
+import { Tile, type CardTileProps } from '@/components/ui/tile'
 import { TILE_THEMES, type TileTone } from '@/lib/tokens'
 
 export interface HeroSubMetric {
@@ -8,7 +9,7 @@ export interface HeroSubMetric {
   value: string | number
 }
 
-export interface HeroMetricCardProps {
+export interface HeroMetricCardProps extends CardTileProps {
   label: string
   value: string | number
   delta?: string
@@ -24,6 +25,9 @@ export function HeroMetricCard({
   points = [18, 22, 16, 28, 46, 38, 24, 48, 82, 74, 96, 102],
   subMetrics,
   tone = 'sky',
+  size = 'l',
+  className,
+  ...props
 }: HeroMetricCardProps) {
   const theme = TILE_THEMES[tone]
   const chartData = React.useMemo(
@@ -32,7 +36,7 @@ export function HeroMetricCard({
   )
 
   return (
-    <Tile size="l" tone={tone} className="justify-start gap-2.5">
+    <Tile size={size} tone={tone} className={cn('justify-start gap-2.5', className)} data-slot="hero-metric-card" {...props}>
       <span className="text-[14px] font-medium" style={{ color: theme.soft }}>
         {label}
       </span>

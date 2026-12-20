@@ -1,18 +1,18 @@
 import * as React from 'react'
 import { BudgetMeterCard } from '@/components/cards/budget-meter-card'
-import { ComposedRevenueCard } from '@/components/cards/composed-revenue-card'
-import { CurrencyCard } from '@/components/cards/currency-card'
-import { DualSeriesTrendCard } from '@/components/cards/dual-series-trend-card'
+import { ComposedChartCard } from '@/components/cards/composed-chart-card'
+import { DistributionBarCard } from '@/components/cards/distribution-bar-card'
 import { FunnelCard } from '@/components/cards/funnel-card'
 import { GroupedBarChartCard } from '@/components/cards/grouped-bar-chart-card'
 import { InteractiveAnalyticsCard } from '@/components/cards/interactive-analytics-card'
 import { KpiStripCard } from '@/components/cards/kpi-strip-card'
 import { LeaderboardCard } from '@/components/cards/leaderboard-card'
+import { LineTrendCard } from '@/components/cards/line-trend-card'
 import { MetricComparisonTableCard } from '@/components/cards/metric-comparison-table-card'
+import { MultiMetricCard } from '@/components/cards/multi-metric-card'
 import { PricingPlansCard } from '@/components/cards/pricing-plans-card'
+import { QuoteCard } from '@/components/cards/quote-card'
 import { RatingCard } from '@/components/cards/rating-card'
-import { RevenueBreakdownCard } from '@/components/cards/revenue-breakdown-card'
-import { SparkMetricRowCard } from '@/components/cards/spark-metric-row-card'
 import { Button } from '@/components/ui/button'
 import { Grid } from '@/components/ui/grid'
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select'
@@ -103,7 +103,7 @@ export function AnalyticsDemoPage() {
           ]}
         />
 
-        <ComposedRevenueCard
+        <ComposedChartCard
           tone="white"
           title="营收与毛利率"
           delta="毛利 +3.2pt"
@@ -123,16 +123,17 @@ export function AnalyticsDemoPage() {
           ]}
         />
 
-        <RevenueBreakdownCard
+        <DistributionBarCard
+          size="l"
           tone="white"
           title="收入构成"
           total="¥462.8万"
           delta="环比 +21.6%"
-          channels={[
-            { name: '企业年度订阅', amount: '¥248.0万', pct: 54, hue: 'periwinkle' },
-            { name: '专业版自助订阅', amount: '¥116.4万', pct: 25, hue: 'aqua' },
-            { name: '私有化部署授权', amount: '¥64.2万', pct: 14, hue: 'peach' },
-            { name: '增值 API 用量包', amount: '¥34.2万', pct: 7, hue: 'rose' },
+          segments={[
+            { name: '企业年度订阅', amount: '¥248.0万', percent: 54, hue: 'periwinkle' },
+            { name: '专业版自助订阅', amount: '¥116.4万', percent: 25, hue: 'aqua' },
+            { name: '私有化部署授权', amount: '¥64.2万', percent: 14, hue: 'peach' },
+            { name: '增值 API 用量包', amount: '¥34.2万', percent: 7, hue: 'rose' },
           ]}
         />
 
@@ -172,11 +173,26 @@ export function AnalyticsDemoPage() {
           ]}
         />
 
-        <DualSeriesTrendCard
+        <LineTrendCard
           tone="mint"
-          label="月度现金流入 vs 运营成本"
-          seriesA={{ name: '现金流入', color: 'var(--glaze-mint-500)', data: [82, 95, 112, 108, 134, 153], current: '¥153万' }}
-          seriesB={{ name: '运营成本', color: 'var(--glaze-peach-500)', data: [64, 68, 72, 75, 79, 84], current: '¥84万' }}
+          title="月度现金流入 vs 运营成本"
+          xKey="m"
+          data={[
+            { m: '1月', inflow: 82, cost: 64 },
+            { m: '2月', inflow: 95, cost: 68 },
+            { m: '3月', inflow: 112, cost: 72 },
+            { m: '4月', inflow: 108, cost: 75 },
+            { m: '5月', inflow: 134, cost: 79 },
+            { m: '6月', inflow: 153, cost: 84 },
+          ]}
+          legends={[
+            { name: '现金流入', current: '¥153万', hue: 'mint' },
+            { name: '运营成本', current: '¥84万', hue: 'peach' },
+          ]}
+          series={[
+            { dataKey: 'inflow', label: '现金流入', hue: 'mint', strokeWidth: 2.5 },
+            { dataKey: 'cost', label: '运营成本', hue: 'peach', strokeWidth: 2.5, dashed: true },
+          ]}
         />
 
         <BudgetMeterCard
@@ -198,16 +214,16 @@ export function AnalyticsDemoPage() {
           reviews="1,420 份问卷"
         />
 
-        <CurrencyCard
+        <QuoteCard
           tone="sky-dark"
-          pair="USD / CNY"
-          rate="7.214"
-          change="-0.18%"
-          status="info"
+          symbol="USD / CNY"
+          price="7.214"
+          changePct="-0.18%"
+          trend="down"
           range="结汇参考价"
         />
 
-        <SparkMetricRowCard
+        <MultiMetricCard
           tone="white"
           items={[
             { label: '日活跃团队', value: '3,412', delta: '+12%', bars: [34, 42, 38, 48, 55, 62], hue: 'sky' },

@@ -1,5 +1,14 @@
-import { Tile } from '@/components/ui/tile'
+import { Tile, type CardTileProps } from '@/components/ui/tile'
+import { cn } from 'cn'
 import { TILE_THEMES, type TileTone } from '@/lib/tokens'
+
+export interface MiniCalendarDayCardProps extends CardTileProps {
+  month: string
+  day: number
+  weekday: string
+  eventsCount: number
+  tone?: TileTone
+}
 
 export function MiniCalendarDayCard({
   month,
@@ -7,16 +16,13 @@ export function MiniCalendarDayCard({
   weekday,
   eventsCount,
   tone = 'rose',
-}: {
-  month: string
-  day: number
-  weekday: string
-  eventsCount: number
-  tone?: TileTone
-}) {
+  size = 's',
+  className,
+  ...props
+}: MiniCalendarDayCardProps) {
   const theme = TILE_THEMES[tone]
   return (
-    <Tile size="s" tone={tone} className="justify-between">
+    <Tile size={size} tone={tone} className={cn('justify-between', className)} data-slot="mini-calendar-day-card" {...props}>
       <div className="flex items-center justify-between">
         <span
           className="rounded-full px-2.5 py-0.5 text-[12px] font-semibold"

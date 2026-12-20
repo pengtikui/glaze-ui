@@ -1,7 +1,8 @@
-import { Tile } from '@/components/ui/tile'
+import { Tile, type CardTileProps } from '@/components/ui/tile'
+import { cn } from 'cn'
 import { TILE_THEMES, type TileTone } from '@/lib/tokens'
 
-export interface CountdownCardProps {
+export interface CountdownCardProps extends CardTileProps {
   label: string
   remaining: number | string
   unit: string
@@ -19,10 +20,13 @@ export function CountdownCard({
   totalSteps = 7,
   elapsedSteps = 4,
   tone = 'coral',
+  size = 's',
+  className,
+  ...props
 }: CountdownCardProps) {
   const theme = TILE_THEMES[tone]
   return (
-    <Tile size="s" tone={tone}>
+    <Tile size={size} tone={tone} data-slot="countdown-card" className={className} {...props}>
       <span className="text-[14px] font-medium" style={{ color: theme.soft }}>
         {label}
       </span>

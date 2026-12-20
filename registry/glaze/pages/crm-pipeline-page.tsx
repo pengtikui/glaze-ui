@@ -1,6 +1,6 @@
 import * as React from 'react'
 import { DataManagementBlock } from '@/components/blocks/data-management-block'
-import { ComposedRevenueCard } from '@/components/cards/composed-revenue-card'
+import { ComposedChartCard } from '@/components/cards/composed-chart-card'
 import { FunnelCard } from '@/components/cards/funnel-card'
 import { Avatar, AvatarFallback } from '@/components/ui/avatar'
 import { HueTag } from '@/components/ui/hue-tag'
@@ -136,7 +136,7 @@ export function CrmPipelinePage() {
               />
             </div>
             <div className="flex lg:col-span-2 [&>*]:w-full [&>*]:flex-1">
-              <ComposedRevenueCard
+              <ComposedChartCard
                 tone="white"
                 title="月度回款与客单价"
                 xKey="month"

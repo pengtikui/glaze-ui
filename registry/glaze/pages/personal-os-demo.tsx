@@ -3,13 +3,13 @@ import { ChecklistCard } from '@/components/cards/checklist-card'
 import { ClockCard } from '@/components/cards/clock-card'
 import { CountdownCard } from '@/components/cards/countdown-card'
 import { FlightRouteCard } from '@/components/cards/flight-route-card'
-import { GalleryMosaicCard } from '@/components/cards/gallery-mosaic-card'
+import { GalleryShowcaseCard } from '@/components/cards/gallery-showcase-card'
 import { HabitTrackerCard } from '@/components/cards/habit-tracker-card'
 import { HealthPulseCard } from '@/components/cards/health-pulse-card'
 import { MediaPlayerCard } from '@/components/cards/media-player-card'
 import { MiniCalendarDayCard } from '@/components/cards/mini-calendar-day-card'
 import { PomodoroCard } from '@/components/cards/pomodoro-card'
-import { ProfileSummaryCard } from '@/components/cards/profile-summary-card'
+import { ProfileCard } from '@/components/cards/profile-card'
 import { QuickNoteCard } from '@/components/cards/quick-note-card'
 import { StreakCard } from '@/components/cards/streak-card'
 import { WaterIntakeCard } from '@/components/cards/water-intake-card'
@@ -33,7 +33,7 @@ export function PersonalOsDemoPage() {
           eventsCount={3}
         />
         <ClockCard tone="white" weekday="上海 · 周五" live />
-        <WaterIntakeCard tone="sky" initialCups={5} goal={8} />
+        <WaterIntakeCard tone="sky" defaultValue={5} goal={8} />
         <HealthPulseCard tone="white" bpm={64} zone="恢复良好" />
 
         <PomodoroCard
@@ -76,24 +76,24 @@ export function PersonalOsDemoPage() {
           ]}
         />
 
-        <GalleryMosaicCard
+        <GalleryShowcaseCard
           tone="white"
           title="相册"
-          count="1,248 张"
-          albums={[
-            { title: '京都秋日', items: '86 张 · 胶片', hue: 'coral' },
-            { title: '建筑光影', items: '142 张 · 极简', hue: 'sky' },
-            { title: '界面灵感', items: '214 张 · 截图', hue: 'periwinkle' },
-            { title: '咖啡地图', items: '39 家 · 上海', hue: 'peach' },
+          subtitle="1,248 张"
+          items={[
+            { id: 'kyoto', title: '京都秋日', subtitle: '86 张 · 胶片', hue: 'coral' },
+            { id: 'arch', title: '建筑光影', subtitle: '142 张 · 极简', hue: 'sky' },
+            { id: 'ui', title: '界面灵感', subtitle: '214 张 · 截图', hue: 'periwinkle' },
+            { id: 'coffee', title: '咖啡地图', subtitle: '39 家 · 上海', hue: 'peach' },
           ]}
         />
 
-        <ProfileSummaryCard
+        <ProfileCard
           tone="white"
           name="林一"
           role="设计工程师 · 上海"
           initials="林"
-          hue="periwinkle"
+          avatarHue="periwinkle"
           status="normal"
           statusLabel="专注中"
           stats={[
@@ -106,7 +106,7 @@ export function PersonalOsDemoPage() {
         <QuickNoteCard
           tone="lemon"
           title="便签"
-          initialText="周末去宜家看书架和台灯，顺路取干洗的大衣。"
+          defaultValue="周末去宜家看书架和台灯，顺路取干洗的大衣。"
         />
 
         <StreakCard

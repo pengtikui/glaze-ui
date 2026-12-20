@@ -1,8 +1,9 @@
 import { Avatar, AvatarFallback, AvatarGroup, AvatarGroupCount, AvatarImage } from '@/components/ui/avatar'
-import { Tile } from '@/components/ui/tile'
+import { cn } from 'cn'
+import { Tile, type CardTileProps } from '@/components/ui/tile'
 import { TILE_THEMES, type Hue, type TileTone } from '@/lib/tokens'
 
-export interface MembersCardProps {
+export interface MembersCardProps extends CardTileProps {
   label: string
   members: { label: string; hue: Hue; src?: string }[]
   countLabel: string
@@ -16,10 +17,13 @@ export function MembersCard({
   countLabel,
   description,
   tone = 'lemon',
+  size = 's',
+  className,
+  ...props
 }: MembersCardProps) {
   const theme = TILE_THEMES[tone]
   return (
-    <Tile size="s" tone={tone}>
+    <Tile size={size} tone={tone} data-slot="members-card" className={className} {...props}>
       <span className="text-[14px] font-medium" style={{ color: theme.soft }}>
         {label}
       </span>

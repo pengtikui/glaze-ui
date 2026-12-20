@@ -1,19 +1,25 @@
 import { CloudSun } from '@phosphor-icons/react'
-import { Tile } from '@/components/ui/tile'
+import { cn } from 'cn'
+import { Tile, type CardTileProps } from '@/components/ui/tile'
 import { alpha, TILE_THEMES, type TileTone, glass } from '@/lib/tokens'
+
+export interface WeatherForecastCardProps extends CardTileProps {
+  location: string
+  days: { day: string; low: number; high: number; rain: string }[]
+  tone?: TileTone
+}
 
 export function WeatherForecastCard({
   location,
   days,
   tone = 'sky',
-}: {
-  location: string
-  days: { day: string; low: number; high: number; rain: string }[]
-  tone?: TileTone
-}) {
+  size = 'w',
+  className,
+  ...props
+}: WeatherForecastCardProps) {
   const theme = TILE_THEMES[tone]
   return (
-    <Tile size="w" tone={tone} className="justify-between">
+    <Tile size={size} tone={tone} className={cn('justify-between', className)} data-slot="weather-forecast-card" {...props}>
       <div className="flex items-center justify-between">
         <span className="text-[14px] font-semibold" style={{ color: theme.soft }}>
           {location} · 5 日预报

@@ -1,11 +1,12 @@
 import * as React from 'react'
+import { cn } from 'cn'
 import { Check, CloudArrowDown, Sparkle, Star } from '@phosphor-icons/react'
-import { Tile } from '@/components/ui/tile'
+import { Tile, type CardTileProps } from '@/components/ui/tile'
 import { PRESS_CLASS } from '@/lib/motion'
 import { SocialPlatformBadge } from '@/lib/social'
 import { alpha, HUE_PALETTES, SEMANTIC_TOKENS, TILE_THEMES, type Hue, type TileTone, glass } from '@/lib/tokens'
 
-export interface SocialAppDownloadCardProps {
+export interface SocialAppDownloadCardProps extends CardTileProps {
   /** 应用商店渠道：appstore 或 googleplay */
   store?: 'appstore' | 'googleplay'
   /** 应用名称 */
@@ -48,6 +49,9 @@ export function SocialAppDownloadCard({
   href,
   onDownload,
   tone = 'white',
+  size = 'w',
+  className,
+  ...props
 }: SocialAppDownloadCardProps) {
   const [phase, setPhase] = React.useState<'idle' | 'loading' | 'done'>('idle')
   const theme = TILE_THEMES[tone]
@@ -71,7 +75,7 @@ export function SocialAppDownloadCard({
   }
 
   return (
-    <Tile size="w" tone={tone} className="justify-between gap-4">
+    <Tile size={size} tone={tone} className={cn('justify-between gap-4', className)} data-slot="social-app-download-card" {...props}>
       <div className="flex items-start justify-between gap-3.5">
         <div className="flex min-w-0 items-center gap-3.5">
           <div

@@ -1,8 +1,9 @@
 import { ArrowRight } from '@phosphor-icons/react'
+import { cn } from 'cn'
 import { ItemIcon } from '@/components/ui/item-icon'
 import { StatusDot } from '@/components/ui/status-dot'
 import { StatusPill } from '@/components/ui/status-pill'
-import { Tile } from '@/components/ui/tile'
+import { Tile, type CardTileProps } from '@/components/ui/tile'
 import { TopologyKindIcon } from '@/components/ui/topology-node'
 import { alpha, TILE_THEMES, type Hue, type Status, type TileTone, glass } from '@/lib/tokens'
 import type { TopologyNodeKind } from '@/lib/topology'
@@ -16,7 +17,7 @@ export interface HealthChainNode {
   latency: string
 }
 
-export interface NodeHealthChainCardProps {
+export interface NodeHealthChainCardProps extends CardTileProps {
   title?: string
   summaryStatus?: Status
   summaryLabel?: string
@@ -30,11 +31,14 @@ export function NodeHealthChainCard({
   summaryLabel = '端到端 14ms',
   nodes,
   tone = 'white',
+  size = 'w',
+  className,
+  ...props
 }: NodeHealthChainCardProps) {
   const theme = TILE_THEMES[tone]
 
   return (
-    <Tile size="w" tone={tone} className="justify-between gap-4">
+    <Tile size={size} tone={tone} className={cn('justify-between gap-4', className)} data-slot="node-health-chain-card" {...props}>
       <div className="flex items-center justify-between gap-2">
         <span className="font-glaze-display text-[17px] font-semibold">{title}</span>
         <StatusPill status={summaryStatus} size="sm">{summaryLabel}</StatusPill>

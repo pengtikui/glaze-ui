@@ -1,0 +1,30 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "line-trend-card",
+  "type": "registry:component",
+  "title": "W2 折线对比与目标线 (LineTrendCard)",
+  "description": "折线对比与目标线（W2 · 尺寸 W）— 双线对比或目标参考线 · 状态胶囊",
+  "dependencies": [
+    "cn"
+  ],
+  "registryDependencies": [
+    "@glaze/line-chart",
+    "@glaze/status-pill",
+    "@glaze/style",
+    "@glaze/tile",
+    "@glaze/tokens"
+  ],
+  "categories": [
+    "cards",
+    "charts",
+    "size-w"
+  ],
+  "files": [
+    {
+      "path": "registry/glaze/cards/line-trend-card.tsx",
+      "type": "registry:component",
+      "target": "components/cards/line-trend-card.tsx",
+      "content": "import { cn } from 'cn'\nimport { LineChart, type LineSeries } from '@/components/ui/line-chart'\nimport { StatusPill } from '@/components/ui/status-pill'\nimport { Tile, type CardTileProps } from '@/components/ui/tile'\nimport { HUE_PALETTES, TILE_THEMES, type Hue, type Status } from '@/lib/tokens'\n\nexport interface LineTrendLegend {\n  /** 序列名称 */\n  name: string\n  /** 当前数值 */\n  current: string\n  /** 序列色系 */\n  hue: Hue\n}\n\nexport interface LineTrendCardProps extends CardTileProps {\n  /** 卡片标题 */\n  title: string\n  /** 当前主数值（目标线模式常用） */\n  currentValue?: string\n  /** 结构化数据数组 */\n  data: readonly object[]\n  /** X 轴字段键名 */\n  xKey: string\n  /** 折线序列配置（支持实线/虚线多序列对比） */\n  series: LineSeries[]\n  /** 可选右上角自定义图例与现值列表（双线对比模式） */\n  legends?: LineTrendLegend[]\n  /** 可选水平目标参考线数值 */\n  targetValue?: number\n  /** 目标参考线标签 */\n  targetLabel?: string\n  /** 达标语义状态 */\n  status?: Status\n  /** 状态胶囊文案 */\n  statusLabel?: string\n  /** 是否显示数据点 */\n  showDots?: boolean\n  /** 是否显示 Y 轴 */\n  showYAxis?: boolean\n}\n\nexport function LineTrendCard({\n  title,\n  currentValue,\n  data,\n  xKey,\n  series,\n  legends,\n  targetValue,\n  targetLabel = '目标线',\n  status = 'normal',\n  statusLabel,\n  showDots,\n  showYAxis,\n  size = 'w',\n  tone = 'white',\n  className,\n  ...props\n}: LineTrendCardProps) {\n  const theme = TILE_THEMES[tone]\n  const hasTarget = targetValue !== undefined\n\n  return (\n    <Tile\n      size={size}\n      tone={tone}\n      data-slot=\"line-trend-card\"\n      className={cn('justify-between gap-2 pb-4.5', className)}\n      {...props}\n    >\n      <div className=\"flex flex-wrap items-center justify-between gap-2\">\n        <div className=\"flex min-w-0 items-baseline gap-2.5\">\n          <span className=\"truncate text-[17px] font-bold\">{title}</span>\n          {currentValue && (\n            <span\n              className=\"shrink-0 font-glaze-display text-[17px] font-semibold tabular-nums\"\n              style={{ color: theme.accent }}\n            >\n              {currentValue}\n            </span>\n          )}\n        </div>\n\n        {statusLabel ? (\n          <StatusPill status={status} size=\"sm\">\n            {statusLabel}\n          </StatusPill>\n        ) : legends && legends.length > 0 ? (\n          <div className=\"flex flex-wrap items-center gap-3.5 text-[12px]\">\n            {legends.map((lg) => (\n              <span key={lg.name} className=\"inline-flex items-center gap-1.5 font-semibold\">\n                <span\n                  className=\"h-2 w-2 rounded-full\"\n                  style={{ backgroundColor: HUE_PALETTES[lg.hue][500] }}\n                />\n                <span style={{ color: theme.soft }}>{lg.name}</span>\n                <strong className=\"font-glaze-display tabular-nums\">{lg.current}</strong>\n              </span>\n            ))}\n          </div>\n        ) : null}\n      </div>\n\n      <div className={cn('flex-1 w-full', hasTarget ? 'min-h-28' : 'min-h-24')}>\n        <LineChart\n          data={data}\n          xKey={xKey}\n          series={series}\n          showGrid\n          showDots={showDots ?? hasTarget}\n          showXAxis={hasTarget}\n          showYAxis={showYAxis ?? hasTarget}\n          referenceLine={\n            hasTarget\n              ? { y: targetValue, label: targetLabel, color: 'var(--glaze-coral-500)' }\n              : undefined\n          }\n          tone={tone}\n          margin={hasTarget ? undefined : { top: 8, right: 6, bottom: 2, left: 6 }}\n          className={hasTarget ? 'h-30.5' : 'h-24'}\n        />\n      </div>\n    </Tile>\n  )\n}\n"
+    }
+  ]
+}

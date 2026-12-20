@@ -22,7 +22,7 @@ import { AppLauncherCard } from '@/components/cards/app-launcher-card'
 import { AreaTrendCard } from '@/components/cards/area-trend-card'
 import { BarListCard } from '@/components/cards/bar-list-card'
 import { DiskTempCard } from '@/components/cards/disk-temp-card'
-import { DistributionBusCard } from '@/components/cards/distribution-bus-card'
+import { DistributionBarCard } from '@/components/cards/distribution-bar-card'
 import { DotMatrixCard } from '@/components/cards/dot-matrix-card'
 import { GaugeCard } from '@/components/cards/gauge-card'
 import { HierarchyCard } from '@/components/cards/hierarchy-card'
@@ -319,18 +319,19 @@ export function HomelabDemoPage() {
           onClick={() => toast({ title: 'VLAN 拓扑正常', description: '4 个子网路由表无冲突', status: 'normal' })}
         />
 
-        <DistributionBusCard
+        <DistributionBarCard
+          size="f"
           tone="white"
-          label="今日流量分布"
-          totalValue="184.2"
+          title="今日流量分布"
+          total="184.2"
           unit="GB"
-          subtitle="近 24 小时"
-          items={[
-            { name: '群晖 NAS', value: 76, display: '76 GB' },
-            { name: 'Jellyfin', value: 48, display: '48 GB' },
-            { name: 'Immich', value: 32, display: '32 GB' },
-            { name: 'AI 节点', value: 18, display: '18 GB' },
-            { name: '其他设备', value: 10, display: '10 GB' },
+          summary="近 24 小时"
+          segments={[
+            { name: '群晖 NAS', percent: 41, amount: '76 GB', hue: 'periwinkle' },
+            { name: 'Jellyfin', percent: 26, amount: '48 GB', hue: 'sky' },
+            { name: 'Immich', percent: 17, amount: '32 GB', hue: 'mint' },
+            { name: 'AI 节点', percent: 10, amount: '18 GB', hue: 'peach' },
+            { name: '其他设备', percent: 6, amount: '10 GB', hue: 'lilac' },
           ]}
         />
 

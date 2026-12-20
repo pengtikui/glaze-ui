@@ -1,22 +1,28 @@
 import { StatusDot } from '@/components/ui/status-dot'
-import { Tile } from '@/components/ui/tile'
+import { cn } from 'cn'
+import { Tile, type CardTileProps } from '@/components/ui/tile'
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip'
 import { TILE_THEMES, type TileTone } from '@/lib/tokens'
+
+export interface UptimeStripCardProps extends CardTileProps {
+  service: string
+  uptimePct?: string
+  days: ('ok' | 'warn' | 'down')[]
+  tone?: TileTone
+}
 
 export function UptimeStripCard({
   service,
   uptimePct = '99.98%',
   days,
   tone = 'white',
-}: {
-  service: string
-  uptimePct?: string
-  days: ('ok' | 'warn' | 'down')[]
-  tone?: TileTone
-}) {
+  size = 'w',
+  className,
+  ...props
+}: UptimeStripCardProps) {
   const theme = TILE_THEMES[tone]
   return (
-    <Tile size="w" tone={tone} className="justify-between">
+    <Tile size={size} tone={tone} className={cn('justify-between', className)} data-slot="uptime-strip-card" {...props}>
       <div className="flex items-center justify-between gap-2">
         <div className="flex min-w-0 items-center gap-2">
           <StatusDot status="normal" mode="ripple" />

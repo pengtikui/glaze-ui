@@ -1,4 +1,5 @@
 import { Sparkle } from '@phosphor-icons/react'
+import { cn } from 'cn'
 import {
   AiContextMeter,
   AiContextMeterBreakdown,
@@ -9,10 +10,10 @@ import {
   type AiContextUsage,
 } from '@/components/ui/ai-context-meter'
 import { Progress } from '@/components/ui/progress'
-import { Tile } from '@/components/ui/tile'
+import { Tile, type CardTileProps } from '@/components/ui/tile'
 import { TILE_THEMES, type Hue, type TileTone } from '@/lib/tokens'
 
-export interface AiTokenBudgetCardProps {
+export interface AiTokenBudgetCardProps extends CardTileProps {
   label?: string
   usage: AiContextUsage
   cacheHitRate?: string
@@ -26,12 +27,15 @@ export function AiTokenBudgetCard({
   cacheHitRate = '64%',
   hue = 'periwinkle',
   tone = 'white',
+  size = 's',
+  className,
+  ...props
 }: AiTokenBudgetCardProps) {
   const theme = TILE_THEMES[tone]
   const pct = Math.min(100, Math.round((usage.usedTokens / Math.max(1, usage.maxTokens)) * 100))
 
   return (
-    <Tile size="s" tone={tone} className="justify-between gap-3">
+    <Tile size={size} tone={tone} className={cn('justify-between gap-3', className)} data-slot="ai-token-budget-card" {...props}>
       <div className="flex items-center justify-between gap-2">
         <div className="flex items-center gap-1.5">
           <Sparkle size={14} weight="duotone" style={{ color: theme.accent }} />
@@ -40,7 +44,7 @@ export function AiTokenBudgetCard({
           </span>
         </div>
         <AiContextMeter usage={usage}>
-          <AiContextMeterTrigger surface={tone === 'white' ? 'soft' : 'white'} />
+          <AiContextMeterTrigger surface={theme.id === 'white' ? 'soft' : 'white'} />
           <AiContextMeterContent>
             <AiContextMeterHeader />
             <AiContextMeterBreakdown />

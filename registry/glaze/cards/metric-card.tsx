@@ -1,9 +1,10 @@
 import * as React from 'react'
+import { cn } from 'cn'
 import { TrendUp } from '@phosphor-icons/react'
-import { Tile } from '@/components/ui/tile'
+import { Tile, type CardTileProps } from '@/components/ui/tile'
 import { TILE_THEMES, type TileTone } from '@/lib/tokens'
 
-export interface MetricCardProps {
+export interface MetricCardProps extends CardTileProps {
   label: string
   value: string | number
   unit?: string
@@ -19,10 +20,13 @@ export function MetricCard({
   icon,
   tone = 'sky',
   onClick,
+  size = 's',
+  className,
+  ...props
 }: MetricCardProps) {
   const theme = TILE_THEMES[tone]
   return (
-    <Tile size="s" tone={tone} onClick={onClick} interactive={Boolean(onClick)}>
+    <Tile size={size} tone={tone} onClick={onClick} interactive={Boolean(onClick)} data-slot="metric-card" className={className} {...props}>
       <span
         className="flex items-center justify-between gap-2 text-[14px] font-medium"
         style={{ color: theme.soft }}

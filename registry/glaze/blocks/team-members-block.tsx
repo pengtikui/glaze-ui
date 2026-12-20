@@ -1,7 +1,7 @@
 import * as React from 'react'
 import { MagnifyingGlass, UserPlus } from '@phosphor-icons/react'
 import { MembersCard } from '@/components/cards/members-card'
-import { QuotaCard } from '@/components/cards/quota-card'
+import { ProgressCard } from '@/components/cards/progress-card'
 import { Avatar, AvatarFallback } from '@/components/ui/avatar'
 import { Button } from '@/components/ui/button'
 import {
@@ -107,13 +107,13 @@ export function TeamMembersBlock() {
           description="2 位管理员 · 2 位编辑"
           members={members.slice(0, 5).map((m) => ({ label: m.initials, hue: m.hue }))}
         />
-        <QuotaCard
+        <ProgressCard
           tone="periwinkle"
           label="席位"
           used={members.length}
           total={20}
           unit="席位"
-          resetNote="2026-12-31 到期"
+          description="2026-12-31 到期"
         />
       </div>
 

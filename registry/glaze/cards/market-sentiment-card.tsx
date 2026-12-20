@@ -1,5 +1,6 @@
 import { CaretDown, CaretUp } from '@phosphor-icons/react'
-import { Tile } from '@/components/ui/tile'
+import { cn } from 'cn'
+import { Tile, type CardTileProps } from '@/components/ui/tile'
 import {
   HUE_PALETTES,
   TILE_THEMES,
@@ -10,7 +11,7 @@ import {
   glass,
 } from '@/lib/tokens'
 
-export interface MarketSentimentCardProps {
+export interface MarketSentimentCardProps extends CardTileProps {
   /** Card caption. */
   title?: string
   /** Sentiment score, 0 (extreme fear) – 100 (extreme greed); clamped. */
@@ -62,6 +63,9 @@ export function MarketSentimentCard({
   yesterday,
   lastWeek,
   tone = 'white',
+  size = 's',
+  className,
+  ...props
 }: MarketSentimentCardProps) {
   const theme = TILE_THEMES[tone]
   const clamped = Math.max(0, Math.min(100, score))
@@ -75,7 +79,7 @@ export function MarketSentimentCard({
   ].filter((c): c is { key: string; label: string; value: number } => c.value !== undefined)
 
   return (
-    <Tile size="s" tone={tone} className="gap-2">
+    <Tile size={size} tone={tone} className={cn('gap-2', className)} data-slot="market-sentiment-card" {...props}>
       <div className="flex items-center justify-between gap-2">
         <span className="truncate text-[14px] font-medium" style={{ color: theme.soft }}>
           {title}

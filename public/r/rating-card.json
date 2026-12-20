@@ -2,8 +2,11 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "rating-card",
   "type": "registry:component",
-  "title": "S19 评分 (RatingCard)",
-  "description": "评分（S19 · 尺寸 S）— 大数字评分 · 五星 · 评价数",
+  "title": "S18 评分 (RatingCard)",
+  "description": "评分（S18 · 尺寸 S）— 大数字评分 · 五星 · 评价数",
+  "dependencies": [
+    "cn"
+  ],
   "registryDependencies": [
     "@glaze/rating",
     "@glaze/style",
@@ -20,7 +23,7 @@
       "path": "registry/glaze/cards/rating-card.tsx",
       "type": "registry:component",
       "target": "components/cards/rating-card.tsx",
-      "content": "import { Rating } from '@/components/ui/rating'\nimport { Tile } from '@/components/ui/tile'\nimport { TILE_THEMES, type TileTone } from '@/lib/tokens'\n\nexport function RatingCard({\n  label,\n  score,\n  reviews,\n  tone = 'lemon',\n}: {\n  label: string\n  score: string\n  reviews: string\n  tone?: TileTone\n}) {\n  const theme = TILE_THEMES[tone]\n  const numericScore = Number.parseFloat(score)\n  return (\n    <Tile size=\"s\" tone={tone} className=\"justify-between\">\n      <span className=\"text-[14px] font-medium\" style={{ color: theme.soft }}>\n        {label}\n      </span>\n      <div className=\"font-glaze-display text-[48px] leading-none font-bold tracking-[-0.03em]\">\n        {score}\n      </div>\n      <div className=\"flex flex-col gap-1\">\n        <Rating\n          value={Number.isFinite(numericScore) ? numericScore : 5}\n          allowHalf\n          readOnly\n          size=\"sm\"\n        />\n        <span className=\"text-[12px]\" style={{ color: theme.soft }}>\n          {reviews}\n        </span>\n      </div>\n    </Tile>\n  )\n}\n"
+      "content": "import { Rating } from '@/components/ui/rating'\nimport { cn } from 'cn'\nimport { Tile, type CardTileProps } from '@/components/ui/tile'\nimport { TILE_THEMES, type TileTone } from '@/lib/tokens'\n\nexport interface RatingCardProps extends CardTileProps {\n  label: string\n  score: string\n  reviews: string\n  tone?: TileTone\n}\n\nexport function RatingCard({\n  label,\n  score,\n  reviews,\n  tone = 'lemon',\n  size = 's',\n  className,\n  ...props\n}: RatingCardProps) {\n  const theme = TILE_THEMES[tone]\n  const numericScore = Number.parseFloat(score)\n  return (\n    <Tile size={size} tone={tone} className={cn('justify-between', className)} data-slot=\"rating-card\" {...props}>\n      <span className=\"text-[14px] font-medium\" style={{ color: theme.soft }}>\n        {label}\n      </span>\n      <div className=\"font-glaze-display text-[48px] leading-none font-bold tracking-[-0.03em]\">\n        {score}\n      </div>\n      <div className=\"flex flex-col gap-1\">\n        <Rating\n          value={Number.isFinite(numericScore) ? numericScore : 5}\n          allowHalf\n          readOnly\n          size=\"sm\"\n        />\n        <span className=\"text-[12px]\" style={{ color: theme.soft }}>\n          {reviews}\n        </span>\n      </div>\n    </Tile>\n  )\n}\n"
     }
   ]
 }

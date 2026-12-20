@@ -1,6 +1,19 @@
 import { AirplaneTilt } from '@phosphor-icons/react'
-import { Tile } from '@/components/ui/tile'
+import { cn } from 'cn'
+import { Tile, type CardTileProps } from '@/components/ui/tile'
 import { TILE_THEMES, type TileTone } from '@/lib/tokens'
+
+export interface FlightRouteCardProps extends CardTileProps {
+  flightNo: string
+  fromCode: string
+  fromCity: string
+  toCode: string
+  toCity: string
+  departTime: string
+  arriveTime: string
+  gate: string
+  tone?: TileTone
+}
 
 export function FlightRouteCard({
   flightNo,
@@ -12,20 +25,13 @@ export function FlightRouteCard({
   arriveTime,
   gate,
   tone = 'sky-dark',
-}: {
-  flightNo: string
-  fromCode: string
-  fromCity: string
-  toCode: string
-  toCity: string
-  departTime: string
-  arriveTime: string
-  gate: string
-  tone?: TileTone
-}) {
+  size = 'w',
+  className,
+  ...props
+}: FlightRouteCardProps) {
   const theme = TILE_THEMES[tone]
   return (
-    <Tile size="w" tone={tone} className="justify-between">
+    <Tile size={size} tone={tone} className={cn('justify-between', className)} data-slot="flight-route-card" {...props}>
       <div className="flex items-center justify-between text-[12px]" style={{ color: theme.soft }}>
         <span className="font-glaze-mono font-bold" style={{ color: theme.ink }}>
           {flightNo}

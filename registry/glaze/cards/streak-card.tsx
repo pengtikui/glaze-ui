@@ -1,22 +1,28 @@
 import { Fire } from '@phosphor-icons/react'
-import { Tile } from '@/components/ui/tile'
+import { cn } from 'cn'
+import { Tile, type CardTileProps } from '@/components/ui/tile'
 import { TILE_THEMES, type TileTone } from '@/lib/tokens'
+
+export interface StreakCardProps extends CardTileProps {
+  label: string
+  days: number
+  week: boolean[]
+  tone?: TileTone
+}
 
 export function StreakCard({
   label,
   days,
   week,
   tone = 'peach',
-}: {
-  label: string
-  days: number
-  week: boolean[]
-  tone?: TileTone
-}) {
+  size = 's',
+  className,
+  ...props
+}: StreakCardProps) {
   const theme = TILE_THEMES[tone]
   const dayNames = ['一', '二', '三', '四', '五', '六', '日']
   return (
-    <Tile size="s" tone={tone} className="justify-between">
+    <Tile size={size} tone={tone} className={cn('justify-between', className)} data-slot="streak-card" {...props}>
       <div className="flex items-center justify-between">
         <span className="text-[14px] font-medium" style={{ color: theme.soft }}>
           {label}

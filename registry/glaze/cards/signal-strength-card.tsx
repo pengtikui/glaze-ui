@@ -1,7 +1,16 @@
 import { WifiHigh } from '@phosphor-icons/react'
+import { cn } from 'cn'
 import { StatusDot } from '@/components/ui/status-dot'
-import { Tile } from '@/components/ui/tile'
+import { Tile, type CardTileProps } from '@/components/ui/tile'
 import { TILE_THEMES, type TileTone } from '@/lib/tokens'
+
+export interface SignalStrengthCardProps extends CardTileProps {
+  ssid: string
+  bars?: number
+  latency: string
+  band: string
+  tone?: TileTone
+}
 
 export function SignalStrengthCard({
   ssid,
@@ -9,16 +18,13 @@ export function SignalStrengthCard({
   latency,
   band,
   tone = 'white',
-}: {
-  ssid: string
-  bars?: number
-  latency: string
-  band: string
-  tone?: TileTone
-}) {
+  size = 's',
+  className,
+  ...props
+}: SignalStrengthCardProps) {
   const theme = TILE_THEMES[tone]
   return (
-    <Tile size="s" tone={tone} className="justify-between">
+    <Tile size={size} tone={tone} className={cn('justify-between', className)} data-slot="signal-strength-card" {...props}>
       <div className="flex items-center justify-between">
         <span className="text-[14px] font-medium" style={{ color: theme.soft }}>
           无线网络

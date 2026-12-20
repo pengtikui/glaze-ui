@@ -1,0 +1,30 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "order-tracking-card",
+  "type": "registry:component",
+  "title": "W50 订单物流 (OrderTrackingCard)",
+  "description": "订单物流（W50 · 尺寸 W）— 订单号 · 承运商 · 横向节点进度 · 预计送达",
+  "dependencies": [
+    "@phosphor-icons/react",
+    "cn"
+  ],
+  "registryDependencies": [
+    "@glaze/status-pill",
+    "@glaze/style",
+    "@glaze/tile",
+    "@glaze/tokens"
+  ],
+  "categories": [
+    "cards",
+    "commerce",
+    "size-w"
+  ],
+  "files": [
+    {
+      "path": "registry/glaze/cards/order-tracking-card.tsx",
+      "type": "registry:component",
+      "target": "components/cards/order-tracking-card.tsx",
+      "content": "import * as React from 'react'\nimport { Check, Package, Truck } from '@phosphor-icons/react'\nimport { cn } from 'cn'\nimport { StatusPill } from '@/components/ui/status-pill'\nimport { Tile, type CardTileProps } from '@/components/ui/tile'\nimport { alpha, glass, TILE_THEMES, type Status, type TileTone } from '@/lib/tokens'\n\nexport interface OrderTrackingStep {\n  /** 节点名称 */\n  label: string\n  /** 到达或更新时间 */\n  time?: string\n}\n\nexport interface OrderTrackingCardProps extends CardTileProps {\n  /** 订单号或运单号 */\n  orderNo: string\n  /** 承运商名称 */\n  carrier: string\n  /** 物流状态 */\n  status?: Status\n  /** 状态文案 */\n  statusLabel?: string\n  /** 预计送达时间 */\n  eta: string\n  /** 当前所处节点索引（从 0 开始） */\n  currentStep: number\n  /** 物流进度节点列表 */\n  steps: OrderTrackingStep[]\n  /** 卡片底色 */\n  tone?: TileTone\n}\n\nexport function OrderTrackingCard({\n  orderNo,\n  carrier,\n  status = 'info',\n  statusLabel = '运输中',\n  eta,\n  currentStep,\n  steps,\n  tone = 'white',\n  size = 'w',\n  className,\n  ...props\n}: OrderTrackingCardProps) {\n  const theme = TILE_THEMES[tone]\n  const footerBg = theme.dark\n    ? alpha(theme.ink, 10)\n    : theme.id === 'white'\n      ? 'var(--glaze-n25)'\n      : glass(0.65)\n\n  return (\n    <Tile\n      size={size}\n      tone={tone}\n      data-slot=\"order-tracking-card\"\n      className={cn('justify-between gap-3', className)}\n      {...props}\n    >\n      <div className=\"flex items-start justify-between gap-3\">\n        <div className=\"min-w-0\">\n          <div className=\"flex items-center gap-2\">\n            <Package size={18} weight=\"bold\" className=\"shrink-0\" style={{ color: theme.accent }} />\n            <span className=\"truncate font-glaze-display text-[17px] font-semibold text-(--tile-ink)\">\n              {carrier}\n            </span>\n          </div>\n          <div className=\"mt-0.5 truncate font-glaze-mono text-[12px] text-(--tile-soft)\">\n            {orderNo}\n          </div>\n        </div>\n        <StatusPill status={status} size=\"sm\">\n          {statusLabel}\n        </StatusPill>\n      </div>\n\n      <div className=\"flex items-start\">\n        {steps.map((step, idx) => {\n          const isCompleted = idx < currentStep\n          const isCurrent = idx === currentStep\n          const isReached = idx <= currentStep\n\n          return (\n            <React.Fragment key={`${step.label}-${idx}`}>\n              {idx > 0 && (\n                <span\n                  aria-hidden=\"true\"\n                  className=\"mx-1 mt-[11px] h-0.5 flex-1 rounded-full\"\n                  style={{\n                    backgroundColor: isReached ? theme.accent : theme.track,\n                  }}\n                />\n              )}\n              <div className=\"flex min-w-12 shrink-0 flex-col items-center gap-1 text-center\">\n                <span\n                  className=\"inline-flex h-6 w-6 items-center justify-center rounded-full\"\n                  style={{\n                    backgroundColor: isCompleted\n                      ? theme.accent\n                      : isCurrent\n                        ? alpha(theme.accent, 20)\n                        : theme.track,\n                  }}\n                >\n                  {isCompleted ? (\n                    <Check size={12} weight=\"bold\" className=\"text-glaze-on-accent\" />\n                  ) : isCurrent ? (\n                    <span\n                      className=\"h-2.5 w-2.5 rounded-full\"\n                      style={{ backgroundColor: theme.accent }}\n                    />\n                  ) : (\n                    <span\n                      className=\"h-1.5 w-1.5 rounded-full\"\n                      style={{ backgroundColor: alpha(theme.soft, 45) }}\n                    />\n                  )}\n                </span>\n                <span\n                  className=\"text-[12px] leading-tight font-medium whitespace-nowrap\"\n                  style={{ color: isReached ? theme.ink : theme.soft }}\n                >\n                  {step.label}\n                </span>\n                {step.time && (\n                  <span className=\"font-glaze-mono text-[11px] leading-none whitespace-nowrap tabular-nums text-(--tile-soft)\">\n                    {step.time}\n                  </span>\n                )}\n              </div>\n            </React.Fragment>\n          )\n        })}\n      </div>\n\n      <div\n        className=\"flex items-center justify-between gap-2 rounded-control px-3 py-1.5 text-[12px]\"\n        style={{ backgroundColor: footerBg }}\n      >\n        <span className=\"inline-flex items-center gap-1.5 text-(--tile-soft)\">\n          <Truck size={14} weight=\"bold\" style={{ color: theme.accent }} />\n          <span>预计送达</span>\n        </span>\n        <span className=\"font-semibold tabular-nums text-(--tile-ink)\">{eta}</span>\n      </div>\n    </Tile>\n  )\n}\n"
+    }
+  ]
+}

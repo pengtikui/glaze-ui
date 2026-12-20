@@ -1,10 +1,11 @@
 import * as React from 'react'
-import { Check, LinkSimple, MapPin, Plus, SealCheck } from '@phosphor-icons/react'
+import { cn } from 'cn'
+import { ArrowUpRight, Check, LinkSimple, MapPin, Plus, SealCheck } from '@phosphor-icons/react'
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar'
 import { CopyButton } from '@/components/ui/copy-button'
 import { StatusDot } from '@/components/ui/status-dot'
 import { StatusPill } from '@/components/ui/status-pill'
-import { Tile } from '@/components/ui/tile'
+import { Tile, type CardTileProps } from '@/components/ui/tile'
 import { PRESS_CLASS } from '@/lib/motion'
 import {
   getSocialPlatform,
@@ -12,7 +13,7 @@ import {
   type SocialPlatformCategory,
   type SocialPlatformId,
 } from '@/lib/social'
-import { alpha, HUE_PALETTES, SEMANTIC_TOKENS, TILE_THEMES, type Hue, type Status, type TileTone, glass } from '@/lib/tokens'
+import { alpha, HUE_PALETTES, SEMANTIC_TOKENS, TILE_THEMES, type Hue, type Status, glass } from '@/lib/tokens'
 
 export interface SocialHubPlatformItem {
   id: string
@@ -27,7 +28,18 @@ export interface SocialHubPlatformItem {
   href?: string
 }
 
-export interface SocialHubBannerCardProps {
+export interface SocialHubFeaturedLink {
+  /** 精选标签，如 `最新开源` */
+  badge: string
+  /** 精选标题 */
+  title: string
+  /** 精选说明 */
+  subtitle: string
+  /** 外部链接 */
+  href?: string
+}
+
+export interface SocialHubBannerCardProps extends CardTileProps {
   /** 创作者姓名 */
   name: string
   /** 主账号 Handle */
@@ -60,14 +72,14 @@ export interface SocialHubBannerCardProps {
   platforms: SocialHubPlatformItem[]
   /** 是否显示平台分类快速筛选胶囊 */
   showCategoryFilter?: boolean
+  /** 可选底部精选作品/项目聚焦条 */
+  featured?: SocialHubFeaturedLink
   /** 点击某个平台卡片回调 */
   onPlatformClick?: (item: SocialHubPlatformItem) => void
   /** 复制主页链接回调 */
   onShare?: (url: string) => void
   /** 关注切换回调 */
   onFollowChange?: (following: boolean) => void
-  /** 卡片色调 */
-  tone?: TileTone
 }
 
 const FILTER_LABELS: Record<'all' | SocialPlatformCategory, string> = {
@@ -96,10 +108,14 @@ export function SocialHubBannerCard({
   profileUrl,
   platforms,
   showCategoryFilter = true,
+  featured,
   onPlatformClick,
   onShare,
   onFollowChange,
+  size = 'f',
   tone = 'white',
+  className,
+  ...props
 }: SocialHubBannerCardProps) {
   const [followingAll, setFollowingAll] = React.useState(false)
   const [followedMap, setFollowedMap] = React.useState<Record<string, boolean>>({})
@@ -136,7 +152,13 @@ export function SocialHubBannerCard({
   }
 
   return (
-    <Tile size="f" tone={tone} className="gap-5">
+    <Tile
+      size={size}
+      tone={tone}
+      data-slot="social-hub-banner-card"
+      className={cn('gap-5', className)}
+      {...props}
+    >
       <div className="flex flex-col justify-between gap-4 lg:flex-row lg:items-center">
         <div className="flex min-w-0 items-start gap-4">
           <Avatar hue={avatarHue} size="lg"><AvatarImage src={avatarSrc} alt={name} /><AvatarFallback>{initials}</AvatarFallback></Avatar>
@@ -372,6 +394,38 @@ export function SocialHubBannerCard({
           )
         })}
       </div>
+
+      {featured && (
+        <a
+          href={featured.href ?? '#'}
+          target={featured.href ? '_blank' : undefined}
+          rel={featured.href ? 'noopener noreferrer' : undefined}
+          className="flex items-center justify-between gap-3 rounded-inner px-4 py-3 transition-transform duration-200 hover:-translate-y-0.5 glaze-focus"
+          style={{
+            backgroundColor: theme.dark
+              ? alpha(theme.ink, 12)
+              : theme.id === 'white'
+                ? 'var(--glaze-n25)'
+                : glass(0.74),
+          }}
+        >
+          <div className="flex min-w-0 items-center gap-3">
+            <span
+              className="shrink-0 rounded-full px-2.5 py-0.5 text-[11px] font-semibold"
+              style={{ backgroundColor: theme.ink, color: theme.onInk }}
+            >
+              {featured.badge}
+            </span>
+            <div className="min-w-0">
+              <div className="truncate text-[14px] font-semibold">{featured.title}</div>
+              <div className="truncate text-[12px]" style={{ color: theme.soft }}>
+                {featured.subtitle}
+              </div>
+            </div>
+          </div>
+          <ArrowUpRight size={16} weight="bold" className="shrink-0" style={{ color: theme.soft }} />
+        </a>
+      )}
     </Tile>
   )
 }

@@ -1,6 +1,5 @@
 import * as React from 'react'
 import {
-  Bell,
   Broadcast,
   Cpu,
   HardDrives,
@@ -27,137 +26,140 @@ import {
   AiAgentStatusCard,
   AiApprovalCard,
   AiAssistantCard,
+  AiClarifyCard,
+  AiGuardrailCard,
   AiModelEvalCard,
   AiPlanQueueCard,
   AiPromptBarCard,
   AiSourcesCard,
   AiTokenBudgetCard,
   AiTraceInspectorCard,
+  AiTraceWaterfallCard,
+  AiVoiceCard,
   AiWorkspaceConsoleCard,
   AlertBannerCard,
+  ApiKeyCard,
   AppLauncherCard,
+  ApprovalRequestCard,
   AreaTrendCard,
+  AssetAllocationCard,
+  BankCardCard,
   BarListCard,
+  BarTrendCard,
   BatteryCard,
   BudgetMeterCard,
+  BulletTargetCard,
   CalendarCard,
+  CandlestickChartCard,
   ChatPreviewCard,
   ChecklistCard,
   ClockCard,
   CodeDeployCard,
+  CohortRetentionCard,
+  CommandLauncherCard,
   CommandPaletteBarCard,
   CompareCard,
-  ComposedOverviewCard,
-  ComposedRevenueCard,
+  ComposedChartCard,
   ContactListCard,
   CountdownCard,
-  CurrencyCard,
+  CurrencyConverterCard,
   DataTableCard,
+  DateRangeCard,
   DeviceControlStripCard,
   DiskPartitionsCard,
   DiskTempCard,
   DistributionBarCard,
-  DistributionBusCard,
   DonutChartCard,
   DotMatrixCard,
-  DualSeriesTrendCard,
   EventTimelineCard,
+  ExperimentCard,
+  FileDropzoneCard,
   FileListCard,
   FlightRouteCard,
   FloorPlanSensorCard,
+  ForecastAlertCard,
   FunnelCard,
-  GalleryMosaicCard,
+  GalleryShowcaseCard,
   GanttScheduleCard,
   GaugeCard,
+  GeoRegionCard,
   GroupedBarChartCard,
   HabitTrackerCard,
   HealthPulseCard,
   HeatmapCard,
   HeroMetricCard,
   HierarchyCard,
+  HoldActionCard,
+  HoldingsCard,
   HorizontalBarRankCard,
   IncidentLogCard,
   InteractiveAnalyticsCard,
+  InvoiceHistoryCard,
   ItemListCard,
+  JsonInspectorCard,
   KanbanMiniCard,
   KpiStripCard,
   LeaderboardCard,
+  LineTrendCard,
+  LiveLogCard,
+  MarketMoversCard,
+  MarketSentimentCard,
   MediaPlayerCard,
   MembersCard,
-  MetricBarsCard,
   MetricCard,
   MetricComparisonTableCard,
   MilestoneBannerCard,
   MiniCalendarDayCard,
   MultiMetricCard,
   MultiRadarCompareCard,
+  NodeHealthChainCard,
   NotificationDigestCard,
+  NpsScoreCard,
   ObjectDetailCard,
+  OnCallCard,
+  OnboardingChecklistCard,
+  OrderBookCard,
+  OrderTrackingCard,
+  OtpVerifyCard,
   PhaseTimelineCard,
+  PipelineRunCard,
+  PnlCalendarCard,
+  PollCard,
   PomodoroCard,
-  PriceTickerCard,
+  PortfolioSummaryCard,
+  PowerFlowCard,
   PricingPlansCard,
-  ProfileSummaryCard,
+  ProfileCard,
   ProgressCard,
   QuickActionGridCard,
   QuickEntryCard,
+  QuickFormCard,
   QuickNoteCard,
   QuickSettingsCard,
-  QuotaCard,
+  QuoteCard,
   RadialGoalsCard,
-  RadialScoreCard,
   RatingCard,
   ReleaseChangelogCard,
   ResourceAllocationCard,
-  RevenueBreakdownCard,
   RingCard,
+  SankeyFlowCard,
+  SavingsGoalCard,
   ScatterBubbleCard,
   ScheduleAgendaCard,
+  SectorHeatmapCard,
   ServerRackCard,
   ServerResourceCard,
   ServiceMeshCard,
   ServiceStatusMatrixCard,
   SignalStrengthCard,
-  SliderControlCard,
-  SparkAreaCard,
-  SparkMetricRowCard,
-  StackedAreaTrendCard,
-  StackedColumnCard,
-  StatusCard,
-  StepsCard,
-  StreakCard,
-  SwitchCard,
-  TagCloudCard,
-  TargetLineCard,
-  TemperatureCard,
-  TopologyMapCard,
-  UptimeStripCard,
-  VerticalBarsCard,
-  WaterIntakeCard,
-  WeatherCard,
-  WeatherForecastCard,
-  PowerFlowCard,
   SinceLastVisitCard,
-  ForecastAlertCard,
-  WebhookRetryCard,
-  type DataTableRow,
-  CommandLauncherCard,
-  DateRangeCard,
-  NodeHealthChainCard,
-  OtpVerifyCard,
-  QuickFormCard,
-  SplitCompareCard,
-  CreatorProfileGridCard,
+  SliderControlCard,
   SocialAppDownloadCard,
   SocialAudienceTrendCard,
-  SocialAudioNowCard,
-  SocialBioBannerCard,
   SocialCommunityInviteCard,
-  SocialDesignShowcaseCard,
   SocialFollowerCard,
   SocialGithubContribCard,
   SocialHubBannerCard,
-  SocialLinkTileCard,
   SocialLinksStackCard,
   SocialMilestoneFeedCard,
   SocialNewsletterCard,
@@ -168,22 +170,30 @@ import {
   SocialStatusCard,
   SocialSupportCard,
   SocialVideoDropCard,
-  StockQuoteCard,
-  MarketIndexCard,
-  MarketSentimentCard,
-  PortfolioSummaryCard,
-  SectorHeatmapCard,
-  CurrencyConverterCard,
-  BankCardCard,
-  MarketMoversCard,
-  OrderBookCard,
-  TransactionListCard,
-  CandlestickChartCard,
-  AssetAllocationCard,
-  WatchlistCard,
-  TradeTicketCard,
+  SparkMetricCard,
+  SplitCompareCard,
+  SslCertExpiryCard,
+  StatusCard,
+  StepsCard,
   StockScreenerCard,
+  StreakCard,
+  SubscriptionPlanCard,
+  SwitchCard,
+  TagCloudCard,
+  TemperatureCard,
   TickerTapeCard,
+  TopologyMapCard,
+  TradeTicketCard,
+  TransactionListCard,
+  TreemapCard,
+  UptimeStripCard,
+  WatchlistCard,
+  WaterIntakeCard,
+  WaterfallChartCard,
+  WeatherCard,
+  WeatherForecastCard,
+  WebhookRetryCard,
+  type DataTableRow,
 } from '@/components/cards'
 import { useToast } from '@/components/ui/toast'
 
@@ -300,140 +310,111 @@ export interface BlockPreviewContext {
 }
 
 export const CARD_PREVIEW_RENDERERS: Record<string, (ctx: BlockPreviewContext) => React.ReactNode> = {
-  'spark-area-card': () => (
-    <SparkAreaCard
-                    tone="sky"
-                    label="今日活跃会话"
-                    value="18.4"
-                    unit="k"
-                    delta="+14.2%"
-                    points={[24, 32, 29, 44, 52, 48, 66, 74]}
-                  />
-  ),
-  'radial-score-card': () => (
-    <RadialScoreCard
-                    tone="white"
-                    label="体验健康度"
-                    score="91"
-                    scoreLabel="总分"
-                    rings={[
-                      { name: '性能', value: 94, hue: 'mint' },
-                      { name: '稳定', value: 91, hue: 'periwinkle' },
-                      { name: '安全', value: 88, hue: 'sky' },
-                    ]}
-                  />
+  'spark-metric-card': () => (
+    <SparkMetricCard
+      tone="sky"
+      label="今日活跃会话"
+      value="18.4"
+      unit="k"
+      delta="+14.2%"
+      points={[24, 32, 29, 44, 52, 48, 66, 74]}
+    />
   ),
   'radial-goals-card': () => (
     <RadialGoalsCard
-                    tone="white"
-                    title="季度目标"
-                    subtitle="Q4 OKR"
-                    centerValue="86%"
-                    goals={[
-                      { name: '营收达成', value: 94, hue: 'periwinkle', detail: '¥462万' },
-                      { name: '净留存', value: 86, hue: 'aqua', detail: '124%' },
-                      { name: '交付周期', value: 78, hue: 'peach', detail: '4.2 天' },
-                    ]}
-                  />
+      tone="white"
+      title="季度目标"
+      subtitle="Q4 OKR"
+      centerValue="86%"
+      goals={[
+        { name: '营收达成', value: 94, hue: 'periwinkle', detail: '¥462万' },
+        { name: '净留存', value: 86, hue: 'aqua', detail: '124%' },
+        { name: '交付周期', value: 78, hue: 'peach', detail: '4.2 天' },
+      ]}
+    />
   ),
-  'stacked-column-card': () => (
-    <StackedColumnCard
-                    tone="white"
-                    label="本周工单处理"
-                    totalValue="342"
-                    unit="单"
-                    xKey="day"
-                    data={[
-                      { day: '一', done: 42, doing: 18 },
-                      { day: '二', done: 54, doing: 14 },
-                      { day: '三', done: 48, doing: 22 },
-                      { day: '四', done: 61, doing: 16 },
-                      { day: '五', done: 52, doing: 15 },
-                    ]}
-                    series={[
-                      { dataKey: 'done', label: '已解决', hue: 'mint' },
-                      { dataKey: 'doing', label: '处理中', hue: 'peach' },
-                    ]}
-                  />
-  ),
-  'stacked-area-trend-card': () => (
-    <StackedAreaTrendCard
-                    tone="white"
-                    title="各端访问量"
-                    totalValue="84.2k / 日"
-                    xKey="day"
-                    data={[
-                      { day: '周一', web: 32, app: 24, api: 14 },
-                      { day: '周二', web: 36, app: 28, api: 16 },
-                      { day: '周三', web: 34, app: 31, api: 19 },
-                      { day: '周四', web: 42, app: 35, api: 22 },
-                      { day: '周五', web: 46, app: 38, api: 25 },
-                    ]}
-                    series={[
-                      { dataKey: 'web', label: 'Web', hue: 'periwinkle', unit: 'k' },
-                      { dataKey: 'app', label: 'App', hue: 'aqua', unit: 'k' },
-                      { dataKey: 'api', label: 'API', hue: 'peach', unit: 'k' },
-                    ]}
-                  />
+  'bar-trend-card': () => (
+    <BarTrendCard
+      tone="white"
+      title="本周工单处理"
+      totalValue="342"
+      unit="单"
+      xKey="day"
+      stacked
+      data={[
+        { day: '一', done: 42, doing: 18 },
+        { day: '二', done: 54, doing: 14 },
+        { day: '三', done: 48, doing: 22 },
+        { day: '四', done: 61, doing: 16 },
+        { day: '五', done: 52, doing: 15 },
+      ]}
+      series={[
+        { dataKey: 'done', label: '已解决', hue: 'mint' },
+        { dataKey: 'doing', label: '处理中', hue: 'peach' },
+      ]}
+    />
   ),
   'horizontal-bar-rank-card': () => (
     <HorizontalBarRankCard
-                    tone="white"
-                    title="模块调用量"
-                    subtitle="单位：万次"
-                    categoryKey="name"
-                    valueKey="calls"
-                    valueLabel="调用量"
-                    unit="万"
-                    hue="sky"
-                    data={[
-                      { name: '身份鉴权', calls: 148 },
-                      { name: '消息推送', calls: 116 },
-                      { name: '文件存储', calls: 92 },
-                      { name: '全文检索', calls: 74 },
-                    ]}
-                  />
+      tone="white"
+      title="模块调用量"
+      subtitle="单位：万次"
+      categoryKey="name"
+      valueKey="calls"
+      valueLabel="调用量"
+      unit="万"
+      hue="sky"
+      data={[
+        { name: '身份鉴权', calls: 148 },
+        { name: '消息推送', calls: 116 },
+        { name: '文件存储', calls: 92 },
+        { name: '全文检索', calls: 74 },
+      ]}
+    />
   ),
-  'target-line-card': () => (
-    <TargetLineCard
-                    tone="white"
-                    title="API P99 延迟"
-                    currentValue="18 ms"
-                    targetValue={25}
-                    targetLabel="SLA 上限"
-                    status="normal"
-                    statusLabel="健康"
-                    xKey="t"
-                    data={[
-                      { t: '08:00', ms: 16 },
-                      { t: '10:00', ms: 22 },
-                      { t: '12:00', ms: 24 },
-                      { t: '14:00', ms: 19 },
-                      { t: '16:00', ms: 18 },
-                    ]}
-                    series={[{ dataKey: 'ms', label: 'P99 延迟', hue: 'periwinkle', unit: 'ms' }]}
-                  />
+  'line-trend-card': () => (
+    <LineTrendCard
+      tone="white"
+      title="API P99 延迟"
+      currentValue="18 ms"
+      targetValue={25}
+      targetLabel="SLA 上限"
+      status="normal"
+      statusLabel="达标"
+      xKey="t"
+      data={[
+        { t: '08:00', p99: 16, p50: 7 },
+        { t: '10:00', p99: 22, p50: 9 },
+        { t: '12:00', p99: 24, p50: 10 },
+        { t: '14:00', p99: 19, p50: 8 },
+        { t: '16:00', p99: 18, p50: 8 },
+      ]}
+      series={[
+        { dataKey: 'p99', label: 'P99 延迟', hue: 'periwinkle', unit: 'ms' },
+        { dataKey: 'p50', label: 'P50 延迟', hue: 'aqua', unit: 'ms', dashed: true },
+      ]}
+    />
   ),
-  'composed-revenue-card': () => (
-    <ComposedRevenueCard
-                    tone="white"
-                    title="季度收入与毛利率"
-                    delta="+3.2pt"
-                    xKey="q"
-                    leftYTickFormatter={(v) => `¥${v}万`}
-                    rightYTickFormatter={(v) => `${v}%`}
-                    data={[
-                      { q: 'Q1', ent: 210, pro: 100, rate: 66 },
-                      { q: 'Q2', ent: 248, pro: 117, rate: 69 },
-                      { q: 'Q3', ent: 282, pro: 130, rate: 71 },
-                      { q: 'Q4', ent: 318, pro: 145, rate: 74 },
-                    ]}
-                    series={[
-                      { type: 'bar', dataKey: 'ent', label: '企业版', hue: 'periwinkle', yAxisId: 'left', stackId: 's', unit: '万' },
-                      { type: 'bar', dataKey: 'pro', label: '专业版', hue: 'sky', yAxisId: 'left', stackId: 's', unit: '万' },
-                      { type: 'line', dataKey: 'rate', label: '毛利率', hue: 'coral', yAxisId: 'right', unit: '%' },
-                    ]}
-                  />
+  'composed-chart-card': () => (
+    <ComposedChartCard
+      tone="white"
+      title="季度收入与毛利率"
+      delta="+3.2pt"
+      xKey="q"
+      leftYTickFormatter={(v) => `¥${v}万`}
+      rightYTickFormatter={(v) => `${v}%`}
+      data={[
+        { q: 'Q1', ent: 210, pro: 100, rate: 66 },
+        { q: 'Q2', ent: 248, pro: 117, rate: 69 },
+        { q: 'Q3', ent: 282, pro: 130, rate: 71 },
+        { q: 'Q4', ent: 318, pro: 145, rate: 74 },
+      ]}
+      series={[
+        { type: 'bar', dataKey: 'ent', label: '企业版', hue: 'periwinkle', yAxisId: 'left', stackId: 's', unit: '万' },
+        { type: 'bar', dataKey: 'pro', label: '专业版', hue: 'sky', yAxisId: 'left', stackId: 's', unit: '万' },
+        { type: 'line', dataKey: 'rate', label: '毛利率', hue: 'coral', yAxisId: 'right', unit: '%' },
+      ]}
+    />
   ),
   'scatter-bubble-card': () => (
     <ScatterBubbleCard
@@ -514,39 +495,6 @@ export const CARD_PREVIEW_RENDERERS: Record<string, (ctx: BlockPreviewContext) =
                     ]}
                   />
   ),
-  'composed-overview-card': () => (
-    <ComposedOverviewCard
-                    tone="white"
-                    title="全年营收与净利率"
-                    highlights={[
-                      { label: '全年总营收', value: '¥1,840万', hue: 'periwinkle' },
-                      { label: '平均净利率', value: '28.4%', hue: 'mint' },
-                      { label: '同比增长', value: '+34.2%', hue: 'aqua' },
-                    ]}
-                    xKey="m"
-                    leftYTickFormatter={(v) => `¥${v}万`}
-                    rightYTickFormatter={(v) => `${v}%`}
-                    data={[
-                      { m: '1月', rev: 112, cost: 74, profit: 22 },
-                      { m: '2月', rev: 118, cost: 76, profit: 24 },
-                      { m: '3月', rev: 132, cost: 82, profit: 25 },
-                      { m: '4月', rev: 141, cost: 86, profit: 27 },
-                      { m: '5月', rev: 148, cost: 88, profit: 28 },
-                      { m: '6月', rev: 162, cost: 94, profit: 29 },
-                      { m: '7月', rev: 158, cost: 92, profit: 28 },
-                      { m: '8月', rev: 168, cost: 95, profit: 30 },
-                      { m: '9月', rev: 174, cost: 98, profit: 31 },
-                      { m: '10月', rev: 186, cost: 102, profit: 32 },
-                      { m: '11月', rev: 198, cost: 108, profit: 33 },
-                      { m: '12月', rev: 215, cost: 114, profit: 34 },
-                    ]}
-                    series={[
-                      { type: 'bar', dataKey: 'rev', label: '月度营收', hue: 'periwinkle', yAxisId: 'left', unit: '万', barSize: 18 },
-                      { type: 'area', dataKey: 'cost', label: '运营成本', hue: 'sky', yAxisId: 'left', unit: '万' },
-                      { type: 'line', dataKey: 'profit', label: '净利率', hue: 'mint', yAxisId: 'right', unit: '%' },
-                    ]}
-                  />
-  ),
   'status-card': () => (
     <StatusCard tone="mint" label="系统状态" statusText="全部正常" status="normal" description="14 服务在线" animated />
   ),
@@ -558,9 +506,6 @@ export const CARD_PREVIEW_RENDERERS: Record<string, (ctx: BlockPreviewContext) =
   ),
   'ring-card': () => (
     <RingCard tone="white" label="完成率" numerator={42} denominator={50} description="本周剩余 8 项任务" />
-  ),
-  'metric-bars-card': () => (
-    <MetricBarsCard tone="periwinkle" label="本周活跃" value="1,284" bars={[30, 50, 42, 68, 60, 82, 95]} />
   ),
   'dot-matrix-card': () => (
     <DotMatrixCard tone="white" label="容器存活" subLabel="22 / 24 运行" total={24} active={22} />
@@ -624,10 +569,7 @@ export const CARD_PREVIEW_RENDERERS: Record<string, (ctx: BlockPreviewContext) =
     <BatteryCard tone="mint" device="MacBook Pro" percent={86} charging remaining="充电中 · 18 分钟充满" />
   ),
   'temperature-card': () => (
-    <TemperatureCard tone="aqua" room="客厅空调" initialTemp={23} mode="制冷" />
-  ),
-  'quota-card': () => (
-    <QuotaCard tone="periwinkle" label="API 配额" used={7240} total={10000} unit="次" resetNote="每月 1 日重置" />
+    <TemperatureCard tone="aqua" room="客厅空调" defaultValue={23} mode="制冷" />
   ),
   'streak-card': () => (
     <StreakCard tone="peach" label="阅读打卡" days={28} week={[true, true, true, true, true, true, false]} />
@@ -641,14 +583,11 @@ export const CARD_PREVIEW_RENDERERS: Record<string, (ctx: BlockPreviewContext) =
   'mini-calendar-day-card': () => (
     <MiniCalendarDayCard tone="rose" month="11 月" day={27} weekday="周五" eventsCount={4} />
   ),
-  'currency-card': () => (
-    <CurrencyCard tone="white" pair="USD / CNY" rate="7.214" change="+0.12%" status="normal" range="24h 7.19 – 7.23" />
-  ),
   'health-pulse-card': () => (
     <HealthPulseCard tone="rose" bpm={64} zone="静息 · 正常" />
   ),
   'water-intake-card': () => (
-    <WaterIntakeCard tone="sky" initialCups={5} goal={8} />
+    <WaterIntakeCard tone="sky" defaultValue={5} goal={8} />
   ),
   'signal-strength-card': () => (
     <SignalStrengthCard tone="white" ssid="Studio-6G" bars={4} latency="1.2 ms" band="Wi-Fi 6E" />
@@ -722,14 +661,14 @@ export const CARD_PREVIEW_RENDERERS: Record<string, (ctx: BlockPreviewContext) =
   ),
   'multi-metric-card': () => (
     <MultiMetricCard
-                    tone="mint"
-                    label="性能指标"
-                    metrics={[
-                      { label: '可用率', value: '99.98', unit: '%' },
-                      { label: 'P95 延迟', value: '14', unit: 'ms' },
-                      { label: '错误率', value: '0.02', unit: '%' },
-                    ]}
-                  />
+      tone="mint"
+      title="性能指标"
+      items={[
+        { label: '可用率', value: '99.98', unit: '%', delta: '+0.02%', hue: 'mint' },
+        { label: 'P95 延迟', value: '14', unit: 'ms', bars: [28, 22, 19, 16, 14], hue: 'sky' },
+        { label: '错误率', value: '0.02', unit: '%', hue: 'periwinkle' },
+      ]}
+    />
   ),
   'heatmap-card': () => (
     <HeatmapCard tone="white" title="代码提交" />
@@ -759,30 +698,26 @@ export const CARD_PREVIEW_RENDERERS: Record<string, (ctx: BlockPreviewContext) =
   'media-player-card': () => (
     <MediaPlayerCard tone="lilac-dark" title="Night Drive Synth" artist="Studio Mix · Hi-Res" progress={62} />
   ),
-  'dual-series-trend-card': () => (
-    <DualSeriesTrendCard
-                    tone="white"
-                    label="入站与出站流量"
-                    seriesA={{ name: '入站', color: 'var(--glaze-periwinkle-500)', data: [42, 55, 62, 58, 74, 88], current: '88 MB/s' }}
-                    seriesB={{ name: '出站', color: 'var(--glaze-aqua-500)', data: [24, 30, 28, 36, 41, 46], current: '46 MB/s' }}
-                  />
-  ),
   'uptime-strip-card': () => (
     <UptimeStripCard tone="white" service="结算网关" uptimePct="99.94%" days={OK_30} />
   ),
-  'profile-summary-card': () => (
-    <ProfileSummaryCard
-                    tone="white"
-                    name="周舟"
-                    role="产品设计师"
-                    initials="周"
-                    hue="aqua"
-                    stats={[
-                      { label: '项目', value: '12' },
-                      { label: '设计稿', value: '86' },
-                      { label: '评审', value: '142' },
-                    ]}
-                  />
+  'profile-card': ({ toast }) => (
+    <ProfileCard
+      tone="white"
+      name="林墨"
+      handle="@linmo.design"
+      initials="林"
+      avatarHue="periwinkle"
+      verified
+      status="normal"
+      statusLabel="在线"
+      bio="独立设计师，做界面也写代码，偶尔录视频。"
+      location="上海 · UTC+8"
+      tags={['界面设计', 'React', '开源']}
+      profileUrl="https://linmo.design"
+      onFollowChange={(f) => toast({ title: f ? '已关注林墨' : '已取消关注', status: 'normal' })}
+      onShare={(url) => toast({ title: '已复制主页链接', description: url, status: 'info' })}
+    />
   ),
   'flight-route-card': () => (
     <FlightRouteCard
@@ -830,28 +765,18 @@ export const CARD_PREVIEW_RENDERERS: Record<string, (ctx: BlockPreviewContext) =
     <PomodoroCard tone="coral" task="写周报" minutes={25} />
   ),
   'quick-note-card': () => (
-    <QuickNoteCard tone="lemon" initialText="周五前把报价单发给客户，记得附上去年的合同。" />
+    <QuickNoteCard tone="lemon" defaultValue="周五前把报价单发给客户，记得附上去年的合同。" />
   ),
   'device-control-strip-card': () => (
     <DeviceControlStripCard
-                    tone="white"
-                    title="书房设备"
-                    devices={[
-                      { id: '1', name: '屏幕挂灯', sub: '4500K', hue: 'peach', defaultOn: true },
-                      { id: '2', name: '空气净化', sub: '静音档', hue: 'mint', defaultOn: true },
-                      { id: '3', name: '桌面音箱', sub: '蓝牙待机', hue: 'periwinkle', defaultOn: false },
-                    ]}
-                  />
-  ),
-  'spark-metric-row-card': () => (
-    <SparkMetricRowCard
-                    tone="white"
-                    items={[
-                      { label: '日活', value: '8.4k', delta: '+9%', bars: [30, 40, 35, 50, 65], hue: 'sky' },
-                      { label: '留存', value: '62%', delta: '+4%', bars: [48, 52, 55, 58, 62], hue: 'mint' },
-                      { label: '转化', value: '5.1%', delta: '+0.6%', bars: [38, 42, 44, 48, 51], hue: 'lilac' },
-                    ]}
-                  />
+      tone="white"
+      title="书房设备"
+      devices={[
+        { id: '1', label: '屏幕挂灯', description: '4500K', hue: 'peach', defaultChecked: true },
+        { id: '2', label: '空气净化', description: '静音档', hue: 'mint', defaultChecked: true },
+        { id: '3', label: '桌面音箱', description: '蓝牙待机', hue: 'periwinkle', defaultChecked: false },
+      ]}
+    />
   ),
   'milestone-banner-card': () => (
     <MilestoneBannerCard
@@ -913,21 +838,6 @@ export const CARD_PREVIEW_RENDERERS: Record<string, (ctx: BlockPreviewContext) =
                       { time: '12:05', text: '发布 v2.0 候选版本', status: 'info' },
                       { time: '09:40', text: '节点 04 温度短时升高', status: 'warning' },
                       { time: '昨天', text: 'SSL 证书自动续期', status: 'normal' },
-                    ]}
-                  />
-  ),
-  'vertical-bars-card': () => (
-    <VerticalBarsCard
-                    tone="white"
-                    label="月活跃用户"
-                    totalValue="96.4"
-                    unit="k"
-                    bars={[
-                      { label: '7月', value: 51 },
-                      { label: '8月', value: 74 },
-                      { label: '9月', value: 68 },
-                      { label: '10月', value: 86 },
-                      { label: '11月', value: 96, highlight: true },
                     ]}
                   />
   ),
@@ -1012,18 +922,6 @@ export const CARD_PREVIEW_RENDERERS: Record<string, (ctx: BlockPreviewContext) =
                     ]}
                   />
   ),
-  'price-ticker-card': () => (
-    <PriceTickerCard
-                    tone="white"
-                    title="关注的指数"
-                    tickers={[
-                      { symbol: 'NDX', name: '纳斯达克 100', price: '21,420', delta: '+1.24%', status: 'normal' },
-                      { symbol: 'SPX', name: '标普 500', price: '6,018', delta: '+0.68%', status: 'normal' },
-                      { symbol: 'HSI', name: '恒生科技', price: '4,892', delta: '-0.42%', status: 'error' },
-                      { symbol: 'GOLD', name: '现货黄金', price: '2,684', delta: '+0.35%', status: 'normal' },
-                    ]}
-                  />
-  ),
   'quick-settings-card': () => (
     <QuickSettingsCard
                     tone="white"
@@ -1089,7 +987,7 @@ export const CARD_PREVIEW_RENDERERS: Record<string, (ctx: BlockPreviewContext) =
                   />
   ),
   'calendar-card': () => (
-    <CalendarCard tone="lilac" initialYear={2026} initialMonth={11} todayDay={27} eventDays={[4, 11, 18, 20, 27]} />
+    <CalendarCard tone="lilac" defaultYear={2026} defaultMonth={11} todayDay={27} eventDays={[4, 11, 18, 20, 27]} />
   ),
   'grouped-bar-chart-card': () => (
     <GroupedBarChartCard
@@ -1165,41 +1063,32 @@ export const CARD_PREVIEW_RENDERERS: Record<string, (ctx: BlockPreviewContext) =
                     ]}
                   />
   ),
-  'revenue-breakdown-card': () => (
-    <RevenueBreakdownCard
-                    tone="white"
-                    title="月度收入"
-                    total="¥153.4万"
-                    delta="+18.4%"
-                    channels={[
-                      { name: '企业版订阅', amount: '¥82.0万', pct: 53, hue: 'periwinkle' },
-                      { name: '专业版自助', amount: '¥41.4万', pct: 27, hue: 'aqua' },
-                      { name: '增值服务', amount: '¥30.0万', pct: 20, hue: 'peach' },
-                    ]}
-                  />
-  ),
   'chat-preview-card': () => (
     <ChatPreviewCard
-                    tone="white"
-                    channel="产品研发群"
-                    messages={[
-                      { sender: '周舟', text: '登录页改版什么时候上线？', time: '10:02' },
-                      { sender: '林一', text: '今晚灰度，明早全量', mine: true, time: '10:05' },
-                    ]}
-                  />
+      tone="white"
+      channel="产品研发群"
+      messages={[
+        { sender: '周舟', text: '登录页改版什么时候上线？', time: '10:02' },
+        { sender: '林一', text: '今晚灰度，明早全量', mine: true, time: '10:05' },
+      ]}
+    />
   ),
-  'gallery-mosaic-card': () => (
-    <GalleryMosaicCard
-                    tone="white"
-                    title="素材库"
-                    count="486 项"
-                    albums={[
-                      { title: '色彩研究', items: '120 张', hue: 'sky' },
-                      { title: '动效参考', items: '84 段', hue: 'lilac' },
-                      { title: '版式参考', items: '152 张', hue: 'mint' },
-                      { title: '字体样张', items: '130 张', hue: 'peach' },
-                    ]}
-                  />
+  'gallery-showcase-card': ({ toast }) => (
+    <GalleryShowcaseCard
+      tone="white"
+      platform="figma"
+      title="林墨工作室"
+      handle="@linmo.design"
+      subtitle="28 个文件 · 4.2 万次复用"
+      items={[
+        { id: 'gs1', title: '后台界面套件 v2', subtitle: 'UI Kit', likes: 842, views: '18K', hue: 'periwinkle', artStyle: 'ui-grid' },
+        { id: 'gs2', title: '配色方案合集', subtitle: '配色', likes: 624, views: '12K', hue: 'rose', artStyle: 'palette' },
+        { id: 'gs3', title: '记账 App 原型', subtitle: 'iOS', likes: 519, views: '9.4K', hue: 'sky', artStyle: 'mobile-app' },
+        { id: 'gs4', title: '中文排版规范', subtitle: 'Type', likes: 412, views: '7.8K', hue: 'mint', artStyle: 'typography' },
+      ]}
+      onFollowChange={(f) => toast({ title: f ? '已关注' : '已取消关注', status: 'normal' })}
+      onSelect={(item) => toast({ title: `预览作品：${item.title}`, status: 'info' })}
+    />
   ),
   'incident-log-card': () => (
     <IncidentLogCard
@@ -1262,21 +1151,6 @@ export const CARD_PREVIEW_RENDERERS: Record<string, (ctx: BlockPreviewContext) =
                       { name: '设计定稿', date: '11/12', state: 'done' },
                       { name: '工程验收', date: '11/27', state: 'cur' },
                       { name: '全量上线', date: '12/05', state: 'todo' },
-                    ]}
-                  />
-  ),
-  'distribution-bus-card': () => (
-    <DistributionBusCard
-                    tone="white"
-                    label="设备流量"
-                    totalValue="184"
-                    unit="GB"
-                    subtitle="近 24 小时"
-                    items={[
-                      { name: '群晖 NAS', value: 76, display: '76 GB' },
-                      { name: '影音转码', value: 48, display: '48 GB' },
-                      { name: '相册同步', value: 36, display: '36 GB' },
-                      { name: '其他设备', value: 24, display: '24 GB' },
                     ]}
                   />
   ),
@@ -1733,16 +1607,6 @@ export const CARD_PREVIEW_RENDERERS: Record<string, (ctx: BlockPreviewContext) =
       href="https://open.spotify.com"
     />
   ),
-  'social-link-tile-card': ({ toast }) => (
-    <SocialLinkTileCard
-      platform="xiaohongshu"
-      title="小红书"
-      handle="@林墨聊设计"
-      badge="12.8 万获赞"
-      tone="rose"
-      onClick={() => toast({ title: '正在打开小红书主页', status: 'info' })}
-    />
-  ),
   'social-qr-card': ({ toast }) => (
     <SocialQrCard
       platform="wechat"
@@ -1763,18 +1627,6 @@ export const CARD_PREVIEW_RENDERERS: Record<string, (ctx: BlockPreviewContext) =
       onSupport={(tier) => toast({ title: `感谢支持（${tier}）`, status: 'normal' })}
     />
   ),
-  'social-audio-now-card': ({ toast }) => (
-    <SocialAudioNowCard
-      platform="spotify"
-      title="Midnight City"
-      artist="M83"
-      coverHue="mint"
-      defaultPlaying
-      tone="ink"
-      onPlayingChange={(p) => toast({ title: p ? '继续播放 Midnight City' : '已暂停', status: 'info' })}
-      onLikeChange={(l) => toast({ title: l ? '已收藏' : '已取消收藏', status: 'normal' })}
-    />
-  ),
   'social-community-invite-card': ({ toast }) => (
     <SocialCommunityInviteCard
       platform="discord"
@@ -1784,23 +1636,6 @@ export const CARD_PREVIEW_RENDERERS: Record<string, (ctx: BlockPreviewContext) =
       memberCount="12.4K 成员"
       tone="periwinkle"
       onJoinChange={(j) => toast({ title: j ? '已加入' : '已退出', status: 'normal' })}
-    />
-  ),
-  'social-bio-banner-card': ({ toast }) => (
-    <SocialBioBannerCard
-      name="林墨 Linmo"
-      handle="@linmo.design"
-      initials="林"
-      avatarHue="periwinkle"
-      verified
-      status="normal"
-      bio="独立设计师，做界面也写代码，偶尔录视频。"
-      location="上海 · UTC+8"
-      tags={['界面设计', 'React', '开源']}
-      profileUrl="https://linmo.design"
-      tone="white"
-      onFollowChange={(f) => toast({ title: f ? '已关注林墨' : '已取消关注', status: 'normal' })}
-      onShare={(url) => toast({ title: '已复制主页链接', description: url, status: 'info' })}
     />
   ),
   'social-platform-row-card': ({ toast }) => (
@@ -1936,33 +1771,6 @@ export const CARD_PREVIEW_RENDERERS: Record<string, (ctx: BlockPreviewContext) =
       onSelect={(item) => toast({ title: item.title, description: item.metric, status: 'normal' })}
     />
   ),
-  'creator-profile-grid-card': ({ toast }) => (
-    <CreatorProfileGridCard
-      name="林墨 Linmo"
-      handle="@linmo.design"
-      initials="林"
-      avatarHue="periwinkle"
-      verified
-      location="上海"
-      status="normal"
-      statusLabel="接受咨询"
-      bio="独立设计师。在 GitHub 写开源项目，在 B站和 YouTube 发视频。"
-      tone="white"
-      tiles={[
-        { id: 'b1', platform: 'bilibili', handle: '林墨Design', followers: '92.4K', hue: 'sky' },
-        { id: 'b2', platform: 'xiaohongshu', handle: '@林墨聊设计', followers: '68.5K', hue: 'rose' },
-        { id: 'b3', platform: 'github', handle: 'pengtikui', followers: '38.1K', hue: 'periwinkle' },
-        { id: 'b4', platform: 'youtube', handle: 'Linmo Dev', followers: '58.9K', hue: 'coral' },
-      ]}
-      featured={{
-        label: '最新发布',
-        title: '周末重做个人主页：从草图到上线',
-        meta: '8 分钟读完',
-      }}
-      onNavigate={(label) => toast({ title: `正在前往 ${label}`, status: 'info' })}
-      onFollowChange={(f) => toast({ title: f ? '已关注林墨' : '已取消关注', status: 'normal' })}
-    />
-  ),
   'social-audience-trend-card': () => (
     <SocialAudienceTrendCard
       title="全网涨粉趋势"
@@ -2037,23 +1845,6 @@ export const CARD_PREVIEW_RENDERERS: Record<string, (ctx: BlockPreviewContext) =
       ]}
     />
   ),
-  'social-design-showcase-card': ({ toast }) => (
-    <SocialDesignShowcaseCard
-      platform="figma"
-      author="林墨工作室"
-      handle="@linmo.design"
-      summary="28 个文件 · 4.2 万次使用"
-      tone="white"
-      shots={[
-        { id: 'ds1', title: '后台界面套件 v2', tag: 'UI Kit', likes: 842, views: '18K', hue: 'periwinkle', artStyle: 'ui-grid' },
-        { id: 'ds2', title: '配色方案合集', tag: '配色', likes: 624, views: '12K', hue: 'rose', artStyle: 'palette' },
-        { id: 'ds3', title: '记账 App 原型', tag: 'iOS', likes: 519, views: '9.4K', hue: 'sky', artStyle: 'mobile-app' },
-        { id: 'ds4', title: '中文排版规范', tag: 'Type', likes: 412, views: '7.8K', hue: 'mint', artStyle: 'typography' },
-      ]}
-      onFollowChange={(f) => toast({ title: f ? '已关注' : '已取消关注', status: 'normal' })}
-      onShotClick={(shot) => toast({ title: `预览作品：${shot.title}`, status: 'info' })}
-    />
-  ),
   'social-hub-banner-card': ({ toast }) => (
     <SocialHubBannerCard
       name="林墨 Linmo"
@@ -2085,8 +1876,8 @@ export const CARD_PREVIEW_RENDERERS: Record<string, (ctx: BlockPreviewContext) =
       onFollowChange={(f) => toast({ title: f ? '已关注林墨' : '已取消关注', status: 'normal' })}
     />
   ),
-  'stock-quote-card': () => (
-    <StockQuoteCard
+  'quote-card': () => (
+    <QuoteCard
       tone="white"
       symbol="600519"
       name="贵州茅台"
@@ -2098,23 +1889,6 @@ export const CARD_PREVIEW_RENDERERS: Record<string, (ctx: BlockPreviewContext) =
       points={[
         1667.9, 1671.2, 1669.4, 1673.8, 1676.5, 1674.1, 1672.6, 1678.3, 1681.7, 1679.2, 1683.4,
         1686.9, 1684.6, 1685.8, 1688.5,
-      ]}
-    />
-  ),
-  'market-index-card': () => (
-    <MarketIndexCard
-      tone="white"
-      name="恒生指数"
-      code="HSI"
-      value="19,864.55"
-      change="-152.38"
-      changePct="-0.76%"
-      trend="down"
-      high="20,048.16"
-      low="19,802.41"
-      points={[
-        20016.9, 20048.2, 20021.5, 19987.3, 19962.8, 19978.4, 19931.6, 19904.2, 19918.7, 19876.3,
-        19842.9, 19802.4, 19829.6, 19851.2, 19864.6,
       ]}
     />
   ),
@@ -2488,6 +2262,488 @@ export const CARD_PREVIEW_RENDERERS: Record<string, (ctx: BlockPreviewContext) =
         { delay: '15m', state: 'retrying' },
         { delay: '1h', state: 'pending' },
       ]}
+    />
+  ),
+  'file-dropzone-card': ({ toast }) => (
+    <FileDropzoneCard
+      tone="white"
+      title="上传财务凭证"
+      subtitle="最多 5 个文件"
+      accept=".pdf,.png,.jpg,.xlsx"
+      maxFiles={5}
+      maxSize={10 * 1024 * 1024}
+      hint="PDF、PNG、JPG 或 XLSX · 单文件 ≤ 10 MB"
+      onValueChange={(files) => {
+        if (files.length > 0) {
+          toast({ title: `已选择 ${files.length} 个文件`, status: 'normal' })
+        }
+      }}
+    />
+  ),
+  'waterfall-chart-card': () => (
+    <WaterfallChartCard
+      tone="white"
+      title="Q4 ARR 净增拆解"
+      subtitle="单位：万元"
+      delta="+¥148万"
+      deltaStatus="normal"
+      totalHue="periwinkle"
+      yTickFormatter={(v) => `¥${v}万`}
+      valueFormatter={(v, kind) =>
+        kind === 'total' ? `¥${v}万` : `${v > 0 ? '+' : ''}¥${v}万`
+      }
+      data={[
+        { label: '期初 ARR', value: 620, isTotal: true },
+        { label: '新签客户', value: 186 },
+        { label: '增购升级', value: 74 },
+        { label: '降级缩容', value: -38 },
+        { label: '客户流失', value: -74 },
+        { label: '期末 ARR', isTotal: true },
+      ]}
+    />
+  ),
+  'sankey-flow-card': () => (
+    <SankeyFlowCard
+      tone="white"
+      title="获客转化流向"
+      subtitle="近 30 天 · 访客数"
+      totalLabel="42,800 访客"
+      valueFormatter={(v) => `${Number(v).toLocaleString('zh-CN')} 人`}
+      nodes={[
+        { name: '自然搜索', hue: 'periwinkle' },
+        { name: '内容社区', hue: 'sky' },
+        { name: '广告投放', hue: 'peach' },
+        { name: '注册试用', hue: 'aqua' },
+        { name: '直接离开', hue: 'rose' },
+        { name: '付费转化', hue: 'mint' },
+        { name: '试用沉睡', hue: 'lemon' },
+      ]}
+      links={[
+        { source: 0, target: 3, value: 9400 },
+        { source: 0, target: 4, value: 10200 },
+        { source: 1, target: 3, value: 6800 },
+        { source: 1, target: 4, value: 5400 },
+        { source: 2, target: 3, value: 4200 },
+        { source: 2, target: 4, value: 6800 },
+        { source: 3, target: 5, value: 6400 },
+        { source: 3, target: 6, value: 14000 },
+      ]}
+    />
+  ),
+  'treemap-card': () => (
+    <TreemapCard
+      tone="white"
+      title="云资源月度开销"
+      subtitle="11 月账单 · 按服务"
+      total="¥48,600"
+      valueFormatter={(v) => `¥${Number(v).toLocaleString('zh-CN')}`}
+      data={[
+        { name: 'GPU 推理', size: 18400, hue: 'periwinkle' },
+        { name: '容器集群', size: 11200, hue: 'sky' },
+        { name: '托管数据库', size: 7800, hue: 'aqua' },
+        { name: '对象存储', size: 5100, hue: 'mint' },
+        { name: 'CDN 流量', size: 3600, hue: 'peach' },
+        { name: '日志检索', size: 2500, hue: 'lilac' },
+      ]}
+    />
+  ),
+  'bullet-target-card': () => (
+    <BulletTargetCard
+      tone="white"
+      title="季度核心指标"
+      subtitle="截至 11 月 27 日"
+      items={[
+        { label: '新签收入', value: 462, target: 420, max: 550, ranges: [250, 380, 550], unit: '万', hue: 'periwinkle' },
+        { label: '净留存率', value: 118, target: 115, max: 140, ranges: [90, 110, 140], unit: '%', hue: 'mint' },
+        { label: '工单首响', value: 84, target: 90, max: 100, ranges: [60, 80, 100], unit: '%', hue: 'peach' },
+      ]}
+    />
+  ),
+  'ai-voice-card': () => (
+    <AiVoiceCard
+      tone="white"
+      title="语音助手"
+      modelLabel="Realtime · 4o"
+      defaultState="listening"
+      duration="00:24"
+      caption="帮我查一下上海到北京明天上午的直飞航班。"
+      hue="periwinkle"
+    />
+  ),
+  'ai-trace-waterfall-card': () => (
+    <AiTraceWaterfallCard
+      tone="white"
+      title="故障根因分析链路"
+      totalMs={2400}
+      defaultSelectedId="sp-2"
+      spans={[
+        { id: 'sp-1', label: '规划排查步骤', kind: 'agent', depth: 0, startMs: 0, durationMs: 2400, status: 'complete', meta: '4 spans', detail: '主智能体编排指标查询与日志关联。' },
+        { id: 'sp-2', label: '查询延迟指标', kind: 'tool', depth: 1, startMs: 120, durationMs: 420, status: 'complete', meta: 'prometheus', detail: '检索近 4 小时 ap-east-1 网关 P99 延迟。' },
+        { id: 'sp-3', label: '召回运维手册', kind: 'retrieval', depth: 1, startMs: 560, durationMs: 380, status: 'complete', meta: '3 docs', detail: '命中限流与连接池调优文档。' },
+        { id: 'sp-4', label: '生成诊断结论', kind: 'llm', depth: 1, startMs: 980, durationMs: 1320, status: 'complete', meta: '1.8k tok', detail: '输出扩容与限速配置建议。' },
+      ]}
+    />
+  ),
+  'ai-guardrail-card': ({ toast }) => (
+    <AiGuardrailCard
+      tone="white"
+      kind="pii"
+      title="检测到客户手机号"
+      description="外发客服工单前已自动脱敏处理"
+      ruleName="PII-CN-PHONE"
+      redactedLabel="手机号"
+      excerptBefore="请联系客户 "
+      excerptSecret="138-0013-8000"
+      excerptAfter=" 确认发票寄送地址。"
+      onAllow={() => toast({ title: '已本次放行', status: 'warning' })}
+      onBlock={() => toast({ title: '已维持脱敏拦截', status: 'normal' })}
+    />
+  ),
+  'ai-clarify-card': ({ toast }) => (
+    <AiClarifyCard
+      tone="white"
+      title="导出订单报表使用哪种口径？"
+      description="不同口径对应的结算金额略有差异"
+      options={[
+        { value: '按支付成功时间统计', description: '与财务收款流水对齐', shortcut: '1' },
+        { value: '按订单创建时间统计', description: '与运营转化漏斗对齐', shortcut: '2' },
+        { value: '按确认收货时间统计', description: '不含退款订单', shortcut: '3' },
+      ]}
+      placeholder="或输入自定义统计口径…"
+      onValueChange={(v) => toast({ title: '已确认口径', description: v, status: 'info' })}
+    />
+  ),
+  'hold-action-card': ({ toast }) => (
+    <HoldActionCard
+      tone="white"
+      title="清空预发缓存"
+      description="将刷新全部 Redis 热点键，短时延迟可能上升"
+      actionLabel="长按清空"
+      holdingLabel="继续按住…"
+      confirmedLabel="已清空"
+      variant="danger"
+      duration={1200}
+      onConfirm={() => toast({ title: '已清空预发缓存', status: 'warning' })}
+    />
+  ),
+  'json-inspector-card': () => (
+    <JsonInspectorCard
+      tone="white"
+      title="订单回调载荷"
+      subtitle="POST /webhooks/payment · 42ms"
+      badge="200 OK"
+      rootName="payload"
+      defaultExpandDepth={2}
+      data={{
+        event: 'order.paid',
+        orderId: 'ORD-20261127-8841',
+        amount: 29800,
+        currency: 'CNY',
+        customer: {
+          id: 'cus_92a8f1',
+          name: '星云科技',
+          region: '上海',
+        },
+        items: [
+          { sku: 'pro-seat', qty: 10, price: 2980 },
+        ],
+        paidAt: '2026-11-27T14:22:08Z',
+      }}
+    />
+  ),
+  'subscription-plan-card': ({ toast }) => (
+    <SubscriptionPlanCard
+      tone="white"
+      planName="团队专业版"
+      status="normal"
+      statusLabel="生效中"
+      price="¥699"
+      cycle="/ 月"
+      renewalDate="2026-12-27"
+      seatsUsed={17}
+      seatsTotal={20}
+      upgradeLabel="升级席位"
+      onUpgrade={() => toast({ title: '正在打开套餐管理', status: 'info' })}
+    />
+  ),
+  'invoice-history-card': ({ toast }) => (
+    <InvoiceHistoryCard
+      tone="white"
+      title="账单发票"
+      subtitle="近 4 期"
+      invoices={[
+        { id: 'INV-2026-11', period: '2026 年 11 月', amount: '¥2,980.00', status: 'normal', statusLabel: '已支付', date: '11-01' },
+        { id: 'INV-2026-10', period: '2026 年 10 月', amount: '¥2,980.00', status: 'normal', statusLabel: '已支付', date: '10-01' },
+        { id: 'INV-2026-09', period: '2026 年 9 月', amount: '¥2,480.00', status: 'normal', statusLabel: '已支付', date: '09-01' },
+        { id: 'INV-2026-08', period: '2026 年 8 月', amount: '¥2,480.00', status: 'warning', statusLabel: '待开票', date: '08-01' },
+      ]}
+      onDownload={(id) => toast({ title: `正在下载 ${id}.pdf`, status: 'info' })}
+    />
+  ),
+  'order-tracking-card': () => (
+    <OrderTrackingCard
+      tone="white"
+      orderNo="SF1648290312"
+      carrier="顺丰速运"
+      status="info"
+      statusLabel="派送中"
+      eta="今天 18:00 前送达"
+      currentStep={2}
+      steps={[
+        { label: '已揽收', time: '11-26 14:20' },
+        { label: '上海转运中心', time: '11-27 04:15' },
+        { label: '浦东营业部派件', time: '11-27 09:40' },
+        { label: '签收' },
+      ]}
+    />
+  ),
+  'cohort-retention-card': () => (
+    <CohortRetentionCard
+      tone="white"
+      title="周留存矩阵"
+      subtitle="2026 年 10–11 月新注册团队"
+      hue="periwinkle"
+      headers={['第 0 周', '第 1 周', '第 2 周', '第 3 周', '第 4 周', '第 5 周']}
+      rows={[
+        { cohort: '10 月第 3 周', size: 1240, values: [100, 68, 56, 49, 44, 41] },
+        { cohort: '10 月第 4 周', size: 1385, values: [100, 71, 59, 52, 47, null] },
+        { cohort: '11 月第 1 周', size: 1510, values: [100, 73, 62, 54, null, null] },
+        { cohort: '11 月第 2 周', size: 1620, values: [100, 75, 64, null, null, null] },
+        { cohort: '11 月第 3 周', size: 1740, values: [100, 77, null, null, null, null] },
+      ]}
+    />
+  ),
+  'experiment-card': ({ toast }) => (
+    <ExperimentCard
+      tone="white"
+      title="结账页单步表单实验"
+      status="normal"
+      statusLabel="已显著"
+      confidence="98.6%"
+      uplift="+14.2%"
+      variants={[
+        { id: 'control', name: '对照组 A · 分步结账', rate: '4.22%', percent: 68, samples: '14.2k 样本', hue: 'sky' },
+        { id: 'treatment', name: '实验组 B · 单页结账', rate: '4.82%', percent: 86, samples: '14.4k 样本', winner: true, hue: 'mint' },
+      ]}
+      onShip={(id) => toast({ title: `已提交全量发布（${id}）`, status: 'normal' })}
+    />
+  ),
+  'api-key-card': ({ toast }) => (
+    <ApiKeyCard
+      tone="white"
+      name="生产结算密钥"
+      keyPrefix="ak_prod_9f2a"
+      secretKey="ak_prod_9f2a8c4e1b7d6032a5e9f4c18d2b7a90"
+      scopes={['orders:read', 'billing:write', 'webhooks']}
+      lastUsed="3 分钟前 · 10.20.4.18"
+      status="normal"
+      statusLabel="启用中"
+      onRotate={() => toast({ title: '已生成新密钥，旧密钥 24 小时后失效', status: 'warning' })}
+    />
+  ),
+  'pipeline-run-card': ({ toast }) => (
+    <PipelineRunCard
+      tone="white"
+      repo="acme/checkout-service"
+      branch="main"
+      commit="7c4e19a · 优化并发扣库存锁"
+      runNumber="#482"
+      totalDuration="4m 18s"
+      status="normal"
+      statusLabel="全部通过"
+      defaultSelectedStageId="deploy"
+      stages={[
+        { id: 'lint', name: '代码检查', duration: '24s', status: 'normal' },
+        { id: 'test', name: '单元测试', duration: '1m 12s', status: 'normal' },
+        { id: 'build', name: '镜像构建', duration: '1m 38s', status: 'normal' },
+        { id: 'deploy', name: '灰度发布', duration: '1m 04s', status: 'normal' },
+      ]}
+      onRerun={() => toast({ title: '已触发重新运行 #482', status: 'info' })}
+    />
+  ),
+  'live-log-card': () => (
+    <LiveLogCard
+      tone="ink"
+      title="实时日志"
+      service="payment-gateway-02"
+      entries={[
+        { id: 'l1', time: '14:22:08.112', level: 'info', source: 'http', message: 'POST /v1/charges 200 18ms req=9a21f' },
+        { id: 'l2', time: '14:22:09.405', level: 'info', source: 'cache', message: 'hit merchant:8841 ttl=284s' },
+        { id: 'l3', time: '14:22:11.028', level: 'warn', source: 'pool', message: 'pg connection wait 142ms (active 28/32)' },
+        { id: 'l4', time: '14:22:12.640', level: 'error', source: 'webhook', message: 'retry #3 timeout https://hooks.partner.io/pay' },
+        { id: 'l5', time: '14:22:14.219', level: 'info', source: 'http', message: 'GET /v1/orders/8841 200 11ms req=9a224' },
+        { id: 'l6', time: '14:22:15.890', level: 'info', source: 'worker', message: 'settlement batch #1042 committed (312 rows)' },
+      ]}
+    />
+  ),
+  'ssl-cert-expiry-card': () => (
+    <SslCertExpiryCard
+      tone="white"
+      domain="api.qingyun.io"
+      issuer="Let’s Encrypt"
+      daysLeft={18}
+      totalDays={90}
+      expiresAt="2026-12-15"
+      autoRenew
+    />
+  ),
+  'on-call-card': ({ toast }) => (
+    <OnCallCard
+      tone="white"
+      team="核心基础设施"
+      scheduleName="亚太区 P1 轮值"
+      primary={{
+        name: '陆远',
+        role: '主值班 · SRE',
+        initials: '陆',
+        hue: 'sky',
+        status: 'normal',
+      }}
+      secondary={{
+        name: '沈清',
+        initials: '沈',
+        hue: 'mint',
+      }}
+      handoffIn="6 小时后交班"
+      onPage={() => toast({ title: '已向主值班人陆远发送呼叫', status: 'warning' })}
+    />
+  ),
+  'pnl-calendar-card': () => (
+    <PnlCalendarCard
+      tone="white"
+      title="收益日历"
+      monthLabel="2026 年 11 月"
+      totalPnl="+¥18,420"
+      totalTrend="up"
+      winRate="68%"
+      days={[
+        { day: 2, pnl: 2180 },
+        { day: 3, pnl: -960 },
+        { day: 4, pnl: 3420 },
+        { day: 5, pnl: 1250 },
+        { day: 6, pnl: -1840 },
+        { day: 9, pnl: 4120 },
+        { day: 10, pnl: 860 },
+        { day: 11, pnl: -620 },
+        { day: 12, pnl: 2740 },
+        { day: 13, pnl: 1580 },
+        { day: 16, pnl: -2310 },
+        { day: 17, pnl: 1940 },
+        { day: 18, pnl: 3260 },
+        { day: 19, pnl: -480 },
+        { day: 20, pnl: 2890 },
+        { day: 23, pnl: -1120 },
+        { day: 24, pnl: 1640 },
+        { day: 25, pnl: -890 },
+        { day: 26, pnl: 940 },
+        { day: 27, pnl: -1180 },
+      ]}
+    />
+  ),
+  'holdings-card': ({ toast }) => (
+    <HoldingsCard
+      tone="white"
+      title="持仓明细"
+      totalValue="1,024,300.00"
+      totalPnl="+84,620.00"
+      totalPnlPct={9.01}
+      positions={[
+        { symbol: '600519', name: '贵州茅台', qty: 200, avgCost: 1542.0, lastPrice: 1688.5, marketValue: '337,700', pnl: '+29,300', pnlPct: 9.5, weight: 33 },
+        { symbol: '300750', name: '宁德时代', qty: 1000, avgCost: 238.4, lastPrice: 268.5, marketValue: '268,500', pnl: '+30,100', pnlPct: 12.63, weight: 26 },
+        { symbol: '600036', name: '招商银行', qty: 6000, avgCost: 39.2, lastPrice: 38.62, marketValue: '231,720', pnl: '-3,480', pnlPct: -1.48, weight: 23 },
+        { symbol: '002594', name: '比亚迪', qty: 600, avgCost: 262.8, lastPrice: 310.63, marketValue: '186,380', pnl: '+28,700', pnlPct: 18.2, weight: 18 },
+      ]}
+      onSelect={(sym) => toast({ title: `查看持仓 ${sym}`, status: 'info' })}
+    />
+  ),
+  'savings-goal-card': () => (
+    <SavingsGoalCard
+      tone="mint"
+      title="备用金计划"
+      saved={72000}
+      target={100000}
+      monthlyPlan="每月存入 ¥4,000"
+      eta="预计 7 个月达成"
+      hue="mint"
+    />
+  ),
+  'approval-request-card': ({ toast }) => (
+    <ApprovalRequestCard
+      tone="white"
+      title="华东节点弹性扩容预算"
+      category="费用审批"
+      requester={{
+        name: '陈晨',
+        role: '基础设施负责人',
+        initials: '陈',
+        hue: 'lemon',
+      }}
+      summary="双十二大促期间临时增加 16 台计算节点，预计持续 14 天。"
+      amountOrMeta="¥18,400"
+      submittedAt="12 分钟前"
+      onDecision={(d) =>
+        toast({
+          title: d === 'approved' ? '已批准该申请' : '已驳回该申请',
+          status: d === 'approved' ? 'normal' : 'warning',
+        })
+      }
+    />
+  ),
+  'onboarding-checklist-card': ({ toast }) => (
+    <OnboardingChecklistCard
+      tone="white"
+      title="空间初始化"
+      subtitle="已完成 2 / 4 项"
+      steps={[
+        { id: 's1', title: '创建首个项目', description: '已创建「结算中心」', completed: true },
+        { id: 's2', title: '绑定企业单点登录', description: '已接入 OIDC 身份源', completed: true },
+        { id: 's3', title: '配置告警接收群', description: '推送延迟与错误告警', completed: false, actionLabel: '去配置' },
+        { id: 's4', title: '邀请首批成员', description: '至少邀请 2 位协作者', completed: false, actionLabel: '发邀请' },
+      ]}
+      onStepAction={(id) => toast({ title: `打开步骤：${id}`, status: 'info' })}
+    />
+  ),
+  'poll-card': ({ toast }) => (
+    <PollCard
+      tone="white"
+      question="本周技术分享主题"
+      defaultValue="p2"
+      options={[
+        { id: 'p1', label: 'PostgreSQL 索引优化', votes: 14, hue: 'sky' },
+        { id: 'p2', label: '边缘缓存一致性实践', votes: 23, hue: 'periwinkle' },
+        { id: 'p3', label: '前端构建提速复盘', votes: 11, hue: 'mint' },
+      ]}
+      onValueChange={(id) => toast({ title: `已投票给选项 ${id}`, status: 'normal' })}
+    />
+  ),
+  'nps-score-card': () => (
+    <NpsScoreCard
+      tone="white"
+      title="Q4 客户净推荐值"
+      score={62}
+      delta="+6"
+      deltaStatus="normal"
+      responses={1284}
+      promoters={71}
+      passives={20}
+      detractors={9}
+    />
+  ),
+  'geo-region-card': ({ toast }) => (
+    <GeoRegionCard
+      tone="white"
+      title="区域请求分布"
+      subtitle="近 24 小时"
+      totalValue="486.2"
+      unit="万次"
+      regions={[
+        { code: 'CN', name: '华东 · 上海', value: '184.6万', percent: 38, delta: '+12.4%', deltaStatus: 'normal', hue: 'periwinkle' },
+        { code: 'BJ', name: '华北 · 北京', value: '126.4万', percent: 26, delta: '+8.1%', deltaStatus: 'normal', hue: 'sky' },
+        { code: 'SZ', name: '华南 · 深圳', value: '97.2万', percent: 20, delta: '+5.6%', deltaStatus: 'normal', hue: 'aqua' },
+        { code: 'SG', name: '亚太 · 新加坡', value: '48.6万', percent: 10, delta: '+16.2%', deltaStatus: 'info', hue: 'mint' },
+        { code: 'US', name: '北美 · 硅谷', value: '29.4万', percent: 6, delta: '-2.1%', deltaStatus: 'warning', hue: 'peach' },
+      ]}
+      onSelect={(code) => toast({ title: `已筛选区域：${code}`, status: 'info' })}
     />
   ),
 }

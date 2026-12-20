@@ -1,6 +1,7 @@
 import { StatusDot } from '@/components/ui/status-dot'
+import { cn } from 'cn'
 import { StatusPill } from '@/components/ui/status-pill'
-import { Tile } from '@/components/ui/tile'
+import { Tile, type CardTileProps } from '@/components/ui/tile'
 import { getSocialPlatform, SocialPlatformBadge, type SocialPlatformId } from '@/lib/social'
 import { alpha, TILE_THEMES, type Status, type TileTone, glass } from '@/lib/tokens'
 
@@ -15,7 +16,7 @@ export interface SocialPresenceItem {
   href?: string
 }
 
-export interface SocialPresenceListCardProps {
+export interface SocialPresenceListCardProps extends CardTileProps {
   /** 卡片标题 */
   title?: string
   /** 总体可用状态 */
@@ -37,6 +38,9 @@ export function SocialPresenceListCard({
   accounts,
   onAccountClick,
   tone = 'white',
+  size = 't',
+  className,
+  ...props
 }: SocialPresenceListCardProps) {
   const theme = TILE_THEMES[tone]
 
@@ -47,7 +51,7 @@ export function SocialPresenceListCard({
       : glass(0.66)
 
   return (
-    <Tile size="t" tone={tone} className="justify-start gap-4">
+    <Tile size={size} tone={tone} className={cn('justify-start gap-4', className)} data-slot="social-presence-list-card" {...props}>
       <div className="flex items-center justify-between gap-2">
         <span className="truncate font-glaze-display text-[17px] font-semibold">{title}</span>
         <StatusPill status={overallStatus} size="sm">{overallLabel}</StatusPill>

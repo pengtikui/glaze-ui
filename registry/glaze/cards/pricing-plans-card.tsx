@@ -1,14 +1,11 @@
 import { Check } from '@phosphor-icons/react'
+import { cn } from 'cn'
 import { Button } from '@/components/ui/button'
 import { HueTag } from '@/components/ui/hue-tag'
-import { Tile } from '@/components/ui/tile'
+import { Tile, type CardTileProps } from '@/components/ui/tile'
 import { HUE_PALETTES, type Hue, type TileTone } from '@/lib/tokens'
 
-export function PricingPlansCard({
-  plans,
-  onSelect,
-  tone = 'white',
-}: {
+export interface PricingPlansCardProps extends CardTileProps {
   plans: {
     id: string
     name: string
@@ -21,9 +18,18 @@ export function PricingPlansCard({
   }[]
   onSelect?: (id: string) => void
   tone?: TileTone
-}) {
+}
+
+export function PricingPlansCard({
+  plans,
+  onSelect,
+  tone = 'white',
+  size = 'f',
+  className,
+  ...props
+}: PricingPlansCardProps) {
   return (
-    <Tile size="f" tone={tone}>
+    <Tile size={size} tone={tone} data-slot="pricing-plans-card" className={className} {...props}>
       <div className="grid grid-cols-1 gap-4 md:grid-cols-3">
         {plans.slice(0, 3).map((p) => (
           <div

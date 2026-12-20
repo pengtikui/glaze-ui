@@ -1,4 +1,5 @@
 import * as React from 'react'
+import { cn } from 'cn'
 import {
   AiConfirmation,
   AiConfirmationActions,
@@ -11,17 +12,22 @@ import {
   type AiConfirmationRisk,
   type AiConfirmationState,
 } from '@/components/ui/ai-confirmation'
-import { Tile } from '@/components/ui/tile'
+import { Tile, type CardTileProps } from '@/components/ui/tile'
 import type { TileTone } from '@/lib/tokens'
 
-export interface AiApprovalCardProps {
+export interface AiApprovalCardProps extends CardTileProps {
+  /** 审批标题 */
   title: string
+  /** 审批内容说明 */
   description: string
+  /** 待执行命令或代码预览 */
   command?: string
+  /** 风险等级 */
   risk?: AiConfirmationRisk
-  initialState?: AiConfirmationState
+  /** 默认审批状态 */
+  defaultState?: AiConfirmationState
+  /** 审批决定回调 */
   onDecision?: (decision: 'approved' | 'rejected') => void
-  tone?: TileTone
 }
 
 export function AiApprovalCard({
@@ -29,11 +35,14 @@ export function AiApprovalCard({
   description,
   command,
   risk = 'high',
-  initialState = 'requested',
+  defaultState = 'requested',
   onDecision,
   tone = 'white',
+  size = 'w',
+  className,
+  ...props
 }: AiApprovalCardProps) {
-  const [state, setState] = React.useState<AiConfirmationState>(initialState)
+  const [state, setState] = React.useState<AiConfirmationState>(defaultState)
 
   const decide = (next: 'approved' | 'rejected') => {
     setState(next)
@@ -41,7 +50,7 @@ export function AiApprovalCard({
   }
 
   return (
-    <Tile size="w" tone={tone} className="p-5 justify-between gap-2">
+    <Tile size={size} tone={tone} className={cn('p-5 justify-between gap-2', className)} data-slot="ai-approval-card" {...props}>
       <AiConfirmation state={state} risk={risk}>
         <AiConfirmationHeader>
           <AiConfirmationTitle>{title}</AiConfirmationTitle>
@@ -58,7 +67,7 @@ export function AiApprovalCard({
           <button
             type="button"
             onClick={() => setState('requested')}
-            className="cursor-pointer rounded-full bg-glaze-n50 px-3 py-1 text-[12px] font-semibold text-glaze-n700 hover:bg-glaze-n100 hover:text-glaze-n900"
+            className="cursor-pointer rounded-full bg-glaze-n50 px-3 py-1 text-[12px] font-semibold text-(--tile-soft) hover:bg-glaze-n100 hover:text-(--tile-ink)"
           >
             撤销
           </button>

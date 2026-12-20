@@ -4,15 +4,15 @@ import { ContactListCard } from '@/components/cards/contact-list-card'
 import { DiskPartitionsCard } from '@/components/cards/disk-partitions-card'
 import { GaugeCard } from '@/components/cards/gauge-card'
 import { IncidentLogCard } from '@/components/cards/incident-log-card'
+import { LineTrendCard } from '@/components/cards/line-trend-card'
 import { MultiRadarCompareCard } from '@/components/cards/multi-radar-compare-card'
-import { QuotaCard } from '@/components/cards/quota-card'
+import { ProgressCard } from '@/components/cards/progress-card'
 import { ReleaseChangelogCard } from '@/components/cards/release-changelog-card'
 import { ResourceAllocationCard } from '@/components/cards/resource-allocation-card'
 import { ScatterBubbleCard } from '@/components/cards/scatter-bubble-card'
 import { ServerRackCard } from '@/components/cards/server-rack-card'
 import { ServerResourceCard } from '@/components/cards/server-resource-card'
 import { ServiceStatusMatrixCard } from '@/components/cards/service-status-matrix-card'
-import { TargetLineCard } from '@/components/cards/target-line-card'
 import { UptimeStripCard } from '@/components/cards/uptime-strip-card'
 import { Button } from '@/components/ui/button'
 import { Grid } from '@/components/ui/grid'
@@ -71,13 +71,13 @@ export function CloudOpsDemoPage() {
           percent={48}
           description="峰值上限 10 Gbps"
         />
-        <QuotaCard
+        <ProgressCard
           tone="periwinkle"
           label="对象存储流量包"
           used={6420}
           total={10000}
           unit="GB"
-          resetNote="距下月重置还有 3 天"
+          description="距下月重置还有 3 天"
         />
         <CodeDeployCard
           tone="mint"
@@ -188,7 +188,7 @@ export function CloudOpsDemoPage() {
           ]}
         />
 
-        <TargetLineCard
+        <LineTrendCard
           tone="sky"
           title="网关 P99 延迟"
           currentValue="18 ms"

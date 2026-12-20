@@ -1,10 +1,11 @@
 import * as React from 'react'
+import { cn } from 'cn'
 import { TreeStructure } from '@phosphor-icons/react'
 import { HueTag } from '@/components/ui/hue-tag'
 import { ItemIcon } from '@/components/ui/item-icon'
 import { StatusDot } from '@/components/ui/status-dot'
 import { StatusPill } from '@/components/ui/status-pill'
-import { Tile } from '@/components/ui/tile'
+import { Tile, type CardTileProps } from '@/components/ui/tile'
 import type { Hue, Status, TileTone } from '@/lib/tokens'
 
 export interface HierarchyChild {
@@ -26,7 +27,7 @@ export interface HierarchyGroup {
   children: HierarchyChild[]
 }
 
-export interface HierarchyCardProps {
+export interface HierarchyCardProps extends CardTileProps {
   rootTitle: string
   rootSubtitle: string
   rootIcon?: React.ReactNode
@@ -40,9 +41,12 @@ export function HierarchyCard({
   rootIcon,
   groups,
   tone = 'white',
+  size = 'f',
+  className,
+  ...props
 }: HierarchyCardProps) {
   return (
-    <Tile size="f" tone={tone}>
+    <Tile size={size} tone={tone} data-slot="hierarchy-card" className={className} {...props}>
       <div className="overflow-x-auto">
         <div className="min-w-215 flex items-start text-[14px] leading-4.5">
         {/* Root Node */}
@@ -103,10 +107,10 @@ export function HierarchyCard({
                     {group.mark}
                   </ItemIcon>
                   <span className="flex-1 min-w-0 flex flex-col gap-0.5">
-                    <b className="text-[15px] font-semibold text-glaze-n900">
+                    <b className="text-[15px] font-semibold text-(--tile-ink)">
                       {group.name}
                     </b>
-                    <span className="text-[12px] text-glaze-n600">
+                    <span className="text-[12px] text-(--tile-soft)">
                       {group.meta}
                     </span>
                   </span>
@@ -131,7 +135,7 @@ export function HierarchyCard({
                           } mode={isWarn ? 'ripple' : 'static'} size="sm" className="mt-1.5" />
                         <span className="flex flex-col gap-0.75 min-w-0">
                           <span className="flex items-center gap-1.5 flex-wrap">
-                            <span className="text-[14px] font-semibold text-glaze-n900">
+                            <span className="text-[14px] font-semibold text-(--tile-ink)">
                               {c.name}
                             </span>
                             <HueTag hue={c.tagHue} size="xs">

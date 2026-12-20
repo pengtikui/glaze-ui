@@ -81,6 +81,21 @@ export interface TileProps extends React.ComponentProps<'div'> {
   href?: string
 }
 
+/** 业务卡片统一继承的 Tile 属性基类，排除与业务 prop 常见冲突的原生事件和属性。 */
+export type CardTileProps = Omit<
+  TileProps,
+  | 'children'
+  | 'title'
+  | 'color'
+  | 'defaultValue'
+  | 'onChange'
+  | 'onSelect'
+  | 'onSubmit'
+  | 'onCopy'
+  | 'onPlay'
+  | 'onToggle'
+>
+
 const TileContext = React.createContext<TileTheme>(TILE_THEMES.white)
 
 /** 外层 `<Tile>` 的配色；不在卡片里时返回白卡配色。 */

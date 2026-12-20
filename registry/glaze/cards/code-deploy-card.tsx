@@ -1,8 +1,19 @@
 import { GitBranch } from '@phosphor-icons/react'
+import { cn } from 'cn'
 import { HueTag } from '@/components/ui/hue-tag'
 import { StatusPill } from '@/components/ui/status-pill'
-import { Tile } from '@/components/ui/tile'
+import { Tile, type CardTileProps } from '@/components/ui/tile'
 import { alpha, TILE_THEMES, type Status, type TileTone, glass } from '@/lib/tokens'
+
+export interface CodeDeployCardProps extends CardTileProps {
+  repo: string
+  branch: string
+  commit: string
+  duration: string
+  status?: Status
+  statusLabel?: string
+  tone?: TileTone
+}
 
 export function CodeDeployCard({
   repo,
@@ -12,18 +23,13 @@ export function CodeDeployCard({
   status = 'normal',
   statusLabel = '部署成功',
   tone = 'white',
-}: {
-  repo: string
-  branch: string
-  commit: string
-  duration: string
-  status?: Status
-  statusLabel?: string
-  tone?: TileTone
-}) {
+  size = 'w',
+  className,
+  ...props
+}: CodeDeployCardProps) {
   const theme = TILE_THEMES[tone]
   return (
-    <Tile size="w" tone={tone} className="justify-between">
+    <Tile size={size} tone={tone} className={cn('justify-between', className)} data-slot="code-deploy-card" {...props}>
       <div className="flex items-center justify-between gap-3">
         <div className="flex min-w-0 items-center gap-2">
           <GitBranch size={18} weight="bold" className="shrink-0" style={{ color: theme.accent }} />

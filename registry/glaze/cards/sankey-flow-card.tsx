@@ -1,0 +1,84 @@
+import * as React from 'react'
+import { cn } from 'cn'
+import {
+  SankeyChart,
+  type SankeyLinkData,
+  type SankeyNodeData,
+} from '@/components/ui/sankey-chart'
+import { Tile, type CardTileProps } from '@/components/ui/tile'
+import { TILE_THEMES, alpha, glass } from '@/lib/tokens'
+
+export interface SankeyFlowCardProps extends CardTileProps {
+  /** 卡片标题 */
+  title: string
+  /** 副标题（统计周期或口径） */
+  subtitle?: string
+  /** 右上角总量摘要标签 */
+  totalLabel?: string
+  /** 桑基图节点列表 */
+  nodes: readonly SankeyNodeData[]
+  /** 桑基图流向连线列表 */
+  links: readonly SankeyLinkData[]
+  /** 节点与提示框数值格式化 */
+  valueFormatter?: (value: number | string, name?: string) => React.ReactNode
+}
+
+export function SankeyFlowCard({
+  title,
+  subtitle,
+  totalLabel,
+  nodes,
+  links,
+  valueFormatter,
+  size = 'l',
+  tone = 'white',
+  className,
+  ...props
+}: SankeyFlowCardProps) {
+  const theme = TILE_THEMES[tone]
+
+  return (
+    <Tile
+      size={size}
+      tone={tone}
+      data-slot="sankey-flow-card"
+      className={cn('justify-between gap-4', className)}
+      {...props}
+    >
+      <div className="flex flex-wrap items-start justify-between gap-3">
+        <div className="min-w-0">
+          <div className="font-glaze-display text-[22px] font-semibold">{title}</div>
+          {subtitle && (
+            <div className="mt-0.5 text-[14px]" style={{ color: theme.soft }}>
+              {subtitle}
+            </div>
+          )}
+        </div>
+
+        {totalLabel && (
+          <span
+            className="shrink-0 rounded-full px-3 py-1 font-glaze-mono text-[12px] font-semibold tabular-nums"
+            style={{
+              backgroundColor: theme.dark
+                ? alpha(theme.ink, 14)
+                : theme.id === 'white'
+                  ? theme.track
+                  : glass(0.65),
+              color: theme.ink,
+            }}
+          >
+            {totalLabel}
+          </span>
+        )}
+      </div>
+
+      <SankeyChart
+        nodes={nodes}
+        links={links}
+        tone={tone}
+        valueFormatter={valueFormatter}
+        className="min-h-68 flex-1"
+      />
+    </Tile>
+  )
+}

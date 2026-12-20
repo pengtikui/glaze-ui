@@ -1,21 +1,27 @@
 import * as React from 'react'
+import { cn } from 'cn'
 import { ItemIcon } from '@/components/ui/item-icon'
-import { Tile } from '@/components/ui/tile'
+import { Tile, type CardTileProps } from '@/components/ui/tile'
 import { PRESS_CLASS } from '@/lib/motion'
 import { alpha, HUE_PALETTES, TILE_THEMES, type Hue, type TileTone } from '@/lib/tokens'
+
+export interface QuickActionGridCardProps extends CardTileProps {
+  label: string
+  actions: { id: string; label: string; icon: React.ReactNode; hue: Hue; onClick?: () => void }[]
+  tone?: TileTone
+}
 
 export function QuickActionGridCard({
   label,
   actions,
   tone = 'white',
-}: {
-  label: string
-  actions: { id: string; label: string; icon: React.ReactNode; hue: Hue; onClick?: () => void }[]
-  tone?: TileTone
-}) {
+  size = 's',
+  className,
+  ...props
+}: QuickActionGridCardProps) {
   const theme = TILE_THEMES[tone]
   return (
-    <Tile size="s" tone={tone} className="p-5 justify-between gap-2">
+    <Tile size={size} tone={tone} className={cn('p-5 justify-between gap-2', className)} data-slot="quick-action-grid-card" {...props}>
       <span className="truncate text-[14px] font-medium" style={{ color: theme.soft }}>
         {label}
       </span>

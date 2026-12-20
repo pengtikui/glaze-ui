@@ -496,6 +496,25 @@
       ]
     },
     {
+      "name": "finance",
+      "type": "registry:lib",
+      "title": "Glaze Finance & Market Helpers",
+      "description": "金融卡片通用的涨跌配色、分时序列重基准与百分比格式化工具。",
+      "registryDependencies": [
+        "@glaze/tokens"
+      ],
+      "categories": [
+        "finance"
+      ],
+      "files": [
+        {
+          "path": "registry/glaze/lib/finance.ts",
+          "type": "registry:lib",
+          "target": "lib/finance.ts"
+        }
+      ]
+    },
+    {
       "name": "glaze-icon",
       "type": "registry:lib",
       "title": "Glaze Icon Runtime",
@@ -31857,6 +31876,9 @@
       "type": "registry:component",
       "title": "S1 状态 (StatusCard)",
       "description": "状态（S1 · 尺寸 S）— 标签 · 状态大字 · 状态点",
+      "dependencies": [
+        "cn"
+      ],
       "registryDependencies": [
         "@glaze/status-dot",
         "@glaze/style",
@@ -31882,7 +31904,8 @@
       "title": "S2 指标 (MetricCard)",
       "description": "指标（S2 · 尺寸 S）— 标签 · 主数字 · 单位 · 图标",
       "dependencies": [
-        "@phosphor-icons/react"
+        "@phosphor-icons/react",
+        "cn"
       ],
       "registryDependencies": [
         "@glaze/style",
@@ -31905,8 +31928,11 @@
     {
       "name": "progress-card",
       "type": "registry:component",
-      "title": "S3 进度条 (ProgressCard)",
-      "description": "进度条（S3 · 尺寸 S）— 标签 · 数值 · 线性进度条",
+      "title": "S3 进度与配额 (ProgressCard)",
+      "description": "进度与配额（S3 · 尺寸 S）— 标签 · 百分比或用量/总量 · 线性进度条 · 说明",
+      "dependencies": [
+        "cn"
+      ],
       "registryDependencies": [
         "@glaze/progress",
         "@glaze/style",
@@ -31929,8 +31955,11 @@
     {
       "name": "ring-card",
       "type": "registry:component",
-      "title": "S4 环形进度 (RingCard)",
-      "description": "环形进度（S4 · 尺寸 S）— 标签 · 环形图 · 说明",
+      "title": "S4 环形进度与评分 (RingCard)",
+      "description": "环形进度与评分（S4 · 尺寸 S）— 单环进度或多环径向评分 · 中心指标 · 图例",
+      "dependencies": [
+        "cn"
+      ],
       "registryDependencies": [
         "@glaze/radial-chart",
         "@glaze/style",
@@ -31951,10 +31980,13 @@
       ]
     },
     {
-      "name": "metric-bars-card",
+      "name": "spark-metric-card",
       "type": "registry:component",
-      "title": "S5 指标 · 柱图 (MetricBarsCard)",
-      "description": "指标 · 柱图（S5 · 尺寸 S）— 标签 · 数值 · 7 天迷你柱",
+      "title": "S5 微图指标 (SparkMetricCard)",
+      "description": "微图指标（S5 · 尺寸 S）— KPI · 环比胶囊 · 面积/柱状/折线微图",
+      "dependencies": [
+        "cn"
+      ],
       "registryDependencies": [
         "@glaze/spark-chart",
         "@glaze/style",
@@ -31968,9 +32000,9 @@
       ],
       "files": [
         {
-          "path": "registry/glaze/cards/metric-bars-card.tsx",
+          "path": "registry/glaze/cards/spark-metric-card.tsx",
           "type": "registry:component",
-          "target": "components/cards/metric-bars-card.tsx"
+          "target": "components/cards/spark-metric-card.tsx"
         }
       ]
     },
@@ -31979,6 +32011,9 @@
       "type": "registry:component",
       "title": "S6 点阵占比 (DotMatrixCard)",
       "description": "点阵占比（S6 · 尺寸 S）— 标签 · 24 点阵 · 统计",
+      "dependencies": [
+        "cn"
+      ],
       "registryDependencies": [
         "@glaze/style",
         "@glaze/tile",
@@ -32002,6 +32037,9 @@
       "type": "registry:component",
       "title": "S7 仪表盘 (GaugeCard)",
       "description": "仪表盘（S7 · 尺寸 S）— 标签 · 弧形表盘 · 百分比",
+      "dependencies": [
+        "cn"
+      ],
       "registryDependencies": [
         "@glaze/radial-chart",
         "@glaze/tile",
@@ -32009,7 +32047,7 @@
       ],
       "categories": [
         "cards",
-        "ops",
+        "metrics",
         "size-s"
       ],
       "files": [
@@ -32024,13 +32062,16 @@
       "name": "quick-entry-card",
       "type": "registry:component",
       "title": "S8 快捷入口 (QuickEntryCard)",
-      "description": "快捷入口（S8 · 尺寸 S）— 图标底 · 标题 · 跳转箭头",
+      "description": "快捷入口（S8 · 尺寸 S）— 图标或平台徽章 · 标题 · 角标 · 跳转箭头",
       "dependencies": [
-        "@phosphor-icons/react"
+        "@phosphor-icons/react",
+        "cn"
       ],
       "registryDependencies": [
         "@glaze/feature-icon",
         "@glaze/icon-terminal",
+        "@glaze/social",
+        "@glaze/style",
         "@glaze/tile",
         "@glaze/tokens"
       ],
@@ -32052,6 +32093,9 @@
       "type": "registry:component",
       "title": "S9 两项对比 (CompareCard)",
       "description": "两项对比（S9 · 尺寸 S）— 两项数值对比条 · 差值",
+      "dependencies": [
+        "cn"
+      ],
       "registryDependencies": [
         "@glaze/style",
         "@glaze/tile",
@@ -32075,6 +32119,9 @@
       "type": "registry:component",
       "title": "S10 倒计时 (CountdownCard)",
       "description": "倒计时（S10 · 尺寸 S）— 事件名 · 剩余天数 · 进度格",
+      "dependencies": [
+        "cn"
+      ],
       "registryDependencies": [
         "@glaze/style",
         "@glaze/tile",
@@ -32082,7 +32129,7 @@
       ],
       "categories": [
         "cards",
-        "collaboration",
+        "life",
         "size-s"
       ],
       "files": [
@@ -32098,6 +32145,9 @@
       "type": "registry:component",
       "title": "S11 开关 (SwitchCard)",
       "description": "开关（S11 · 尺寸 S）— 图标 · 实时 Switch 开关",
+      "dependencies": [
+        "cn"
+      ],
       "registryDependencies": [
         "@glaze/feature-icon",
         "@glaze/icon-rotate-cw",
@@ -32123,6 +32173,9 @@
       "type": "registry:component",
       "title": "S12 成员 (MembersCard)",
       "description": "成员（S12 · 尺寸 S）— 人数 · 头像组 · 活跃说明",
+      "dependencies": [
+        "cn"
+      ],
       "registryDependencies": [
         "@glaze/avatar",
         "@glaze/style",
@@ -32131,7 +32184,7 @@
       ],
       "categories": [
         "cards",
-        "collaboration",
+        "workspace",
         "size-s"
       ],
       "files": [
@@ -32147,6 +32200,9 @@
       "type": "registry:component",
       "title": "S13 时钟 (ClockCard)",
       "description": "时钟（S13 · 尺寸 S）— 城市 · 实时时间 · 日期",
+      "dependencies": [
+        "cn"
+      ],
       "registryDependencies": [
         "@glaze/style",
         "@glaze/tile",
@@ -32154,7 +32210,7 @@
       ],
       "categories": [
         "cards",
-        "collaboration",
+        "life",
         "size-s"
       ],
       "files": [
@@ -32170,6 +32226,9 @@
       "type": "registry:component",
       "title": "S14 天气 (WeatherCard)",
       "description": "天气（S14 · 尺寸 S）— 城市 · 温度 · 体感湿度",
+      "dependencies": [
+        "cn"
+      ],
       "registryDependencies": [
         "@glaze/feature-icon",
         "@glaze/icon-cloud-sun",
@@ -32179,7 +32238,7 @@
       ],
       "categories": [
         "cards",
-        "ops",
+        "life",
         "size-s"
       ],
       "files": [
@@ -32196,7 +32255,8 @@
       "title": "S15 电量 (BatteryCard)",
       "description": "电量（S15 · 尺寸 S）— 设备 · 5 段电芯 · 剩余时长",
       "dependencies": [
-        "@phosphor-icons/react"
+        "@phosphor-icons/react",
+        "cn"
       ],
       "registryDependencies": [
         "@glaze/style",
@@ -32205,7 +32265,7 @@
       ],
       "categories": [
         "cards",
-        "ops",
+        "life",
         "size-s"
       ],
       "files": [
@@ -32222,7 +32282,8 @@
       "title": "S16 温度调节 (TemperatureCard)",
       "description": "温度调节（S16 · 尺寸 S）— 房间 · 可交互 ± 调温",
       "dependencies": [
-        "@phosphor-icons/react"
+        "@phosphor-icons/react",
+        "cn"
       ],
       "registryDependencies": [
         "@glaze/motion",
@@ -32232,7 +32293,7 @@
       ],
       "categories": [
         "cards",
-        "controls",
+        "life",
         "size-s"
       ],
       "files": [
@@ -32244,36 +32305,13 @@
       ]
     },
     {
-      "name": "quota-card",
-      "type": "registry:component",
-      "title": "S17 配额 (QuotaCard)",
-      "description": "配额（S17 · 尺寸 S）— 已用/总量 · 进度 · 重置日",
-      "registryDependencies": [
-        "@glaze/progress",
-        "@glaze/style",
-        "@glaze/tile",
-        "@glaze/tokens"
-      ],
-      "categories": [
-        "cards",
-        "metrics",
-        "size-s"
-      ],
-      "files": [
-        {
-          "path": "registry/glaze/cards/quota-card.tsx",
-          "type": "registry:component",
-          "target": "components/cards/quota-card.tsx"
-        }
-      ]
-    },
-    {
       "name": "streak-card",
       "type": "registry:component",
-      "title": "S18 连续打卡 (StreakCard)",
-      "description": "连续打卡（S18 · 尺寸 S）— 天数 · 7 天完成点阵",
+      "title": "S17 连续打卡 (StreakCard)",
+      "description": "连续打卡（S17 · 尺寸 S）— 天数 · 7 天完成点阵",
       "dependencies": [
-        "@phosphor-icons/react"
+        "@phosphor-icons/react",
+        "cn"
       ],
       "registryDependencies": [
         "@glaze/style",
@@ -32282,7 +32320,7 @@
       ],
       "categories": [
         "cards",
-        "collaboration",
+        "life",
         "size-s"
       ],
       "files": [
@@ -32296,8 +32334,11 @@
     {
       "name": "rating-card",
       "type": "registry:component",
-      "title": "S19 评分 (RatingCard)",
-      "description": "评分（S19 · 尺寸 S）— 大数字评分 · 五星 · 评价数",
+      "title": "S18 评分 (RatingCard)",
+      "description": "评分（S18 · 尺寸 S）— 大数字评分 · 五星 · 评价数",
+      "dependencies": [
+        "cn"
+      ],
       "registryDependencies": [
         "@glaze/rating",
         "@glaze/style",
@@ -32320,8 +32361,11 @@
     {
       "name": "slider-control-card",
       "type": "registry:component",
-      "title": "S20 滑块 (SliderControlCard)",
-      "description": "滑块（S20 · 尺寸 S）— 实时数值 · 嵌入式 Slider",
+      "title": "S19 滑块 (SliderControlCard)",
+      "description": "滑块（S19 · 尺寸 S）— 实时数值 · 嵌入式 Slider",
+      "dependencies": [
+        "cn"
+      ],
       "registryDependencies": [
         "@glaze/slider",
         "@glaze/style",
@@ -32344,8 +32388,11 @@
     {
       "name": "mini-calendar-day-card",
       "type": "registry:component",
-      "title": "S21 今日日期 (MiniCalendarDayCard)",
-      "description": "今日日期（S21 · 尺寸 S）— 月份胶囊 · 超大日期 · 日程数",
+      "title": "S20 今日日期 (MiniCalendarDayCard)",
+      "description": "今日日期（S20 · 尺寸 S）— 月份胶囊 · 超大日期 · 日程数",
+      "dependencies": [
+        "cn"
+      ],
       "registryDependencies": [
         "@glaze/style",
         "@glaze/tile",
@@ -32353,7 +32400,7 @@
       ],
       "categories": [
         "cards",
-        "collaboration",
+        "life",
         "size-s"
       ],
       "files": [
@@ -32365,36 +32412,13 @@
       ]
     },
     {
-      "name": "currency-card",
-      "type": "registry:component",
-      "title": "S22 汇率 (CurrencyCard)",
-      "description": "汇率（S22 · 尺寸 S）— 币种对 · 现价 · 涨跌胶囊",
-      "registryDependencies": [
-        "@glaze/status-pill",
-        "@glaze/style",
-        "@glaze/tile",
-        "@glaze/tokens"
-      ],
-      "categories": [
-        "cards",
-        "metrics",
-        "size-s"
-      ],
-      "files": [
-        {
-          "path": "registry/glaze/cards/currency-card.tsx",
-          "type": "registry:component",
-          "target": "components/cards/currency-card.tsx"
-        }
-      ]
-    },
-    {
       "name": "health-pulse-card",
       "type": "registry:component",
-      "title": "S23 心率 (HealthPulseCard)",
-      "description": "心率（S23 · 尺寸 S）— BPM 大数字 · 心电折线",
+      "title": "S21 心率 (HealthPulseCard)",
+      "description": "心率（S21 · 尺寸 S）— BPM 大数字 · 心电折线",
       "dependencies": [
-        "@phosphor-icons/react"
+        "@phosphor-icons/react",
+        "cn"
       ],
       "registryDependencies": [
         "@glaze/spark-chart",
@@ -32404,7 +32428,7 @@
       ],
       "categories": [
         "cards",
-        "ops",
+        "life",
         "size-s"
       ],
       "files": [
@@ -32418,10 +32442,11 @@
     {
       "name": "water-intake-card",
       "type": "registry:component",
-      "title": "S24 饮水记录 (WaterIntakeCard)",
-      "description": "饮水记录（S24 · 尺寸 S）— 杯数统计 · 点击 +1 交互",
+      "title": "S22 饮水记录 (WaterIntakeCard)",
+      "description": "饮水记录（S22 · 尺寸 S）— 杯数统计 · 点击 +1 交互",
       "dependencies": [
-        "@phosphor-icons/react"
+        "@phosphor-icons/react",
+        "cn"
       ],
       "registryDependencies": [
         "@glaze/button",
@@ -32431,7 +32456,7 @@
       ],
       "categories": [
         "cards",
-        "collaboration",
+        "life",
         "size-s"
       ],
       "files": [
@@ -32445,10 +32470,11 @@
     {
       "name": "signal-strength-card",
       "type": "registry:component",
-      "title": "S25 信号强度 (SignalStrengthCard)",
-      "description": "信号强度（S25 · 尺寸 S）— SSID · 4 格信号柱 · 延迟",
+      "title": "S23 信号强度 (SignalStrengthCard)",
+      "description": "信号强度（S23 · 尺寸 S）— SSID · 4 格信号柱 · 延迟",
       "dependencies": [
-        "@phosphor-icons/react"
+        "@phosphor-icons/react",
+        "cn"
       ],
       "registryDependencies": [
         "@glaze/status-dot",
@@ -32472,10 +32498,11 @@
     {
       "name": "disk-temp-card",
       "type": "registry:component",
-      "title": "S26 硬件温度 (DiskTempCard)",
-      "description": "硬件温度（S26 · 尺寸 S）— 温度 · 竖条温度计 · 设备",
+      "title": "S24 硬件温度 (DiskTempCard)",
+      "description": "硬件温度（S24 · 尺寸 S）— 温度 · 竖条温度计 · 设备",
       "dependencies": [
-        "@phosphor-icons/react"
+        "@phosphor-icons/react",
+        "cn"
       ],
       "registryDependencies": [
         "@glaze/style",
@@ -32498,8 +32525,11 @@
     {
       "name": "tag-cloud-card",
       "type": "registry:component",
-      "title": "S27 标签云 (TagCloudCard)",
-      "description": "标签云（S27 · 尺寸 S）— 标题 · 多色 HueTag 集合",
+      "title": "S25 标签云 (TagCloudCard)",
+      "description": "标签云（S25 · 尺寸 S）— 标题 · 多色 HueTag 集合",
+      "dependencies": [
+        "cn"
+      ],
       "registryDependencies": [
         "@glaze/hue-tag",
         "@glaze/tile",
@@ -32507,7 +32537,7 @@
       ],
       "categories": [
         "cards",
-        "collaboration",
+        "workspace",
         "size-s"
       ],
       "files": [
@@ -32521,8 +32551,11 @@
     {
       "name": "quick-action-grid-card",
       "type": "registry:component",
-      "title": "S28 快捷操作 (QuickActionGridCard)",
-      "description": "快捷操作（S28 · 尺寸 S）— 4 个高密度快捷按钮",
+      "title": "S26 快捷操作 (QuickActionGridCard)",
+      "description": "快捷操作（S26 · 尺寸 S）— 4 个高密度快捷按钮",
+      "dependencies": [
+        "cn"
+      ],
       "registryDependencies": [
         "@glaze/item-icon",
         "@glaze/motion",
@@ -32544,60 +32577,13 @@
       ]
     },
     {
-      "name": "spark-area-card",
-      "type": "registry:component",
-      "title": "S29 指标 · 面积图 (SparkAreaCard)",
-      "description": "指标 · 面积图（S29 · 尺寸 S）— KPI · 环比胶囊 · 渐变面积微图",
-      "registryDependencies": [
-        "@glaze/spark-chart",
-        "@glaze/style",
-        "@glaze/tile",
-        "@glaze/tokens"
-      ],
-      "categories": [
-        "cards",
-        "charts",
-        "size-s"
-      ],
-      "files": [
-        {
-          "path": "registry/glaze/cards/spark-area-card.tsx",
-          "type": "registry:component",
-          "target": "components/cards/spark-area-card.tsx"
-        }
-      ]
-    },
-    {
-      "name": "radial-score-card",
-      "type": "registry:component",
-      "title": "S30 多环评分 (RadialScoreCard)",
-      "description": "多环评分（S30 · 尺寸 S）— 多环径向进度 · 中心得分",
-      "registryDependencies": [
-        "@glaze/radial-chart",
-        "@glaze/style",
-        "@glaze/tile",
-        "@glaze/tokens"
-      ],
-      "categories": [
-        "cards",
-        "charts",
-        "size-s"
-      ],
-      "files": [
-        {
-          "path": "registry/glaze/cards/radial-score-card.tsx",
-          "type": "registry:component",
-          "target": "components/cards/radial-score-card.tsx"
-        }
-      ]
-    },
-    {
       "name": "ai-token-budget-card",
       "type": "registry:component",
-      "title": "S31 Token 用量 (AiTokenBudgetCard)",
-      "description": "Token 用量（S31 · 尺寸 S）— Token 环形用量 · 缓存命中 · 费用",
+      "title": "S27 Token 用量 (AiTokenBudgetCard)",
+      "description": "Token 用量（S27 · 尺寸 S）— Token 环形用量 · 缓存命中 · 费用",
       "dependencies": [
-        "@phosphor-icons/react"
+        "@phosphor-icons/react",
+        "cn"
       ],
       "registryDependencies": [
         "@glaze/ai-context-meter",
@@ -32622,10 +32608,11 @@
     {
       "name": "ai-agent-status-card",
       "type": "registry:component",
-      "title": "S32 AI 运行状态 (AiAgentStatusCard)",
-      "description": "AI 运行状态（S32 · 尺寸 S）— 模型标识 · 状态点 · 子智能体数",
+      "title": "S28 AI 运行状态 (AiAgentStatusCard)",
+      "description": "AI 运行状态（S28 · 尺寸 S）— 模型标识 · 状态点 · 子智能体数",
       "dependencies": [
-        "@phosphor-icons/react"
+        "@phosphor-icons/react",
+        "cn"
       ],
       "registryDependencies": [
         "@glaze/hue-tag",
@@ -32650,10 +32637,11 @@
     {
       "name": "social-follower-card",
       "type": "registry:component",
-      "title": "S33 粉丝数 (SocialFollowerCard)",
-      "description": "粉丝数（S33 · 尺寸 S）— 65 平台预设 · 粉丝大数 · 增长胶囊 · 关注按钮",
+      "title": "S29 粉丝数 (SocialFollowerCard)",
+      "description": "粉丝数（S29 · 尺寸 S）— 平台预设 · 粉丝大数 · 增长胶囊 · 关注按钮",
       "dependencies": [
-        "@phosphor-icons/react"
+        "@phosphor-icons/react",
+        "cn"
       ],
       "registryDependencies": [
         "@glaze/motion",
@@ -32678,10 +32666,11 @@
     {
       "name": "social-status-card",
       "type": "registry:component",
-      "title": "S34 社交状态 (SocialStatusCard)",
-      "description": "社交状态（S34 · 尺寸 S）— 平台标识 · 状态点 · 正在进行的动态",
+      "title": "S30 社交状态 (SocialStatusCard)",
+      "description": "社交状态（S30 · 尺寸 S）— 平台标识 · 状态点 · 正在进行的动态",
       "dependencies": [
-        "@phosphor-icons/react"
+        "@phosphor-icons/react",
+        "cn"
       ],
       "registryDependencies": [
         "@glaze/social",
@@ -32704,37 +32693,13 @@
       ]
     },
     {
-      "name": "social-link-tile-card",
-      "type": "registry:component",
-      "title": "S35 主页链接 (SocialLinkTileCard)",
-      "description": "主页链接（S35 · 尺寸 S）— 平台图标 · 跳转角标 · 账号与指标胶囊",
-      "dependencies": [
-        "@phosphor-icons/react"
-      ],
-      "registryDependencies": [
-        "@glaze/social",
-        "@glaze/style",
-        "@glaze/tile",
-        "@glaze/tokens"
-      ],
-      "categories": [
-        "cards",
-        "social",
-        "size-s"
-      ],
-      "files": [
-        {
-          "path": "registry/glaze/cards/social-link-tile-card.tsx",
-          "type": "registry:component",
-          "target": "components/cards/social-link-tile-card.tsx"
-        }
-      ]
-    },
-    {
       "name": "social-qr-card",
       "type": "registry:component",
-      "title": "S36 二维码名片 (SocialQrCard)",
-      "description": "二维码名片（S36 · 尺寸 S）— 品牌徽章 · 自适应点阵码 · 账号一键复制",
+      "title": "S31 二维码名片 (SocialQrCard)",
+      "description": "二维码名片（S31 · 尺寸 S）— 品牌徽章 · 自适应点阵码 · 账号一键复制",
+      "dependencies": [
+        "cn"
+      ],
       "registryDependencies": [
         "@glaze/copy-button",
         "@glaze/social",
@@ -32758,10 +32723,11 @@
     {
       "name": "social-support-card",
       "type": "registry:component",
-      "title": "S37 赞赏 (SocialSupportCard)",
-      "description": "赞赏（S37 · 尺寸 S）— 支持者头像组 · 目标进度条 · 多档位打赏支持",
+      "title": "S32 赞赏 (SocialSupportCard)",
+      "description": "赞赏（S32 · 尺寸 S）— 支持者头像组 · 目标进度条 · 多档位打赏支持",
       "dependencies": [
-        "@phosphor-icons/react"
+        "@phosphor-icons/react",
+        "cn"
       ],
       "registryDependencies": [
         "@glaze/avatar",
@@ -32786,40 +32752,13 @@
       ]
     },
     {
-      "name": "social-audio-now-card",
-      "type": "registry:component",
-      "title": "S38 正在播放 (SocialAudioNowCard)",
-      "description": "正在播放（S38 · 尺寸 S）— 唱片封面 · 动态声波条 · 播停与红心收藏",
-      "dependencies": [
-        "@phosphor-icons/react"
-      ],
-      "registryDependencies": [
-        "@glaze/motion",
-        "@glaze/social",
-        "@glaze/style",
-        "@glaze/tile",
-        "@glaze/tokens"
-      ],
-      "categories": [
-        "cards",
-        "social",
-        "size-s"
-      ],
-      "files": [
-        {
-          "path": "registry/glaze/cards/social-audio-now-card.tsx",
-          "type": "registry:component",
-          "target": "components/cards/social-audio-now-card.tsx"
-        }
-      ]
-    },
-    {
       "name": "social-community-invite-card",
       "type": "registry:component",
-      "title": "S39 社区邀请 (SocialCommunityInviteCard)",
-      "description": "社区邀请（S39 · 尺寸 S）— 在线状态点 · 成员头像组 · 一键加入社区",
+      "title": "S33 社区邀请 (SocialCommunityInviteCard)",
+      "description": "社区邀请（S33 · 尺寸 S）— 在线状态点 · 成员头像组 · 一键加入社区",
       "dependencies": [
-        "@phosphor-icons/react"
+        "@phosphor-icons/react",
+        "cn"
       ],
       "registryDependencies": [
         "@glaze/avatar",
@@ -32844,11 +32783,15 @@
       ]
     },
     {
-      "name": "stock-quote-card",
+      "name": "quote-card",
       "type": "registry:component",
-      "title": "S40 个股报价 (StockQuoteCard)",
-      "description": "个股报价（S40 · 尺寸 S）— 代码 + 交易状态 · 涨跌幅胶囊 · 现价大字 + 涨跌额 · 分时微线",
+      "title": "S34 行情报价 (QuoteCard)",
+      "description": "行情报价（S34 · 尺寸 S）— 代码/币种对 · 涨跌幅胶囊 · 现价 · 分时微图 · 区间高低",
+      "dependencies": [
+        "cn"
+      ],
       "registryDependencies": [
+        "@glaze/finance",
         "@glaze/spark-chart",
         "@glaze/style",
         "@glaze/tile",
@@ -32861,43 +32804,20 @@
       ],
       "files": [
         {
-          "path": "registry/glaze/cards/stock-quote-card.tsx",
+          "path": "registry/glaze/cards/quote-card.tsx",
           "type": "registry:component",
-          "target": "components/cards/stock-quote-card.tsx"
-        }
-      ]
-    },
-    {
-      "name": "market-index-card",
-      "type": "registry:component",
-      "title": "S41 大盘指数 (MarketIndexCard)",
-      "description": "大盘指数（S41 · 尺寸 S）— 指数名 + 代码 · 点位大字 + 涨跌点 · 面积微图 · 最高/最低",
-      "registryDependencies": [
-        "@glaze/spark-chart",
-        "@glaze/style",
-        "@glaze/tile",
-        "@glaze/tokens"
-      ],
-      "categories": [
-        "cards",
-        "finance",
-        "size-s"
-      ],
-      "files": [
-        {
-          "path": "registry/glaze/cards/market-index-card.tsx",
-          "type": "registry:component",
-          "target": "components/cards/market-index-card.tsx"
+          "target": "components/cards/quote-card.tsx"
         }
       ]
     },
     {
       "name": "market-sentiment-card",
       "type": "registry:component",
-      "title": "S42 市场情绪 (MarketSentimentCard)",
-      "description": "市场情绪（S42 · 尺寸 S）— 情绪标签胶囊 · 四段半圆仪表 + 指针 · 昨日/上周对比",
+      "title": "S35 市场情绪 (MarketSentimentCard)",
+      "description": "市场情绪（S35 · 尺寸 S）— 情绪标签胶囊 · 四段半圆仪表 + 指针 · 昨日/上周对比",
       "dependencies": [
-        "@phosphor-icons/react"
+        "@phosphor-icons/react",
+        "cn"
       ],
       "registryDependencies": [
         "@glaze/style",
@@ -32918,10 +32838,125 @@
       ]
     },
     {
+      "name": "hold-action-card",
+      "type": "registry:component",
+      "title": "S36 长按确认 (HoldActionCard)",
+      "description": "长按确认（S36 · 尺寸 S）— 危险操作说明 · 长按进度确认按钮",
+      "dependencies": [
+        "@phosphor-icons/react",
+        "cn"
+      ],
+      "registryDependencies": [
+        "@glaze/hold-button",
+        "@glaze/item-icon",
+        "@glaze/style",
+        "@glaze/tile",
+        "@glaze/tokens"
+      ],
+      "categories": [
+        "cards",
+        "controls",
+        "size-s"
+      ],
+      "files": [
+        {
+          "path": "registry/glaze/cards/hold-action-card.tsx",
+          "type": "registry:component",
+          "target": "components/cards/hold-action-card.tsx"
+        }
+      ]
+    },
+    {
+      "name": "ssl-cert-expiry-card",
+      "type": "registry:component",
+      "title": "S37 证书到期 (SslCertExpiryCard)",
+      "description": "证书到期（S37 · 尺寸 S）— 域名 · 剩余天数 · 自动续签状态 · 到期进度条",
+      "dependencies": [
+        "@phosphor-icons/react",
+        "cn"
+      ],
+      "registryDependencies": [
+        "@glaze/hue-tag",
+        "@glaze/progress",
+        "@glaze/style",
+        "@glaze/tile",
+        "@glaze/tokens"
+      ],
+      "categories": [
+        "cards",
+        "ops",
+        "size-s"
+      ],
+      "files": [
+        {
+          "path": "registry/glaze/cards/ssl-cert-expiry-card.tsx",
+          "type": "registry:component",
+          "target": "components/cards/ssl-cert-expiry-card.tsx"
+        }
+      ]
+    },
+    {
+      "name": "savings-goal-card",
+      "type": "registry:component",
+      "title": "S38 储蓄目标 (SavingsGoalCard)",
+      "description": "储蓄目标（S38 · 尺寸 S）— 已存金额 · 目标占比 · 进度条 · 每月定投计划",
+      "dependencies": [
+        "cn"
+      ],
+      "registryDependencies": [
+        "@glaze/progress",
+        "@glaze/style",
+        "@glaze/tile",
+        "@glaze/tokens"
+      ],
+      "categories": [
+        "cards",
+        "finance",
+        "size-s"
+      ],
+      "files": [
+        {
+          "path": "registry/glaze/cards/savings-goal-card.tsx",
+          "type": "registry:component",
+          "target": "components/cards/savings-goal-card.tsx"
+        }
+      ]
+    },
+    {
+      "name": "poll-card",
+      "type": "registry:component",
+      "title": "S39 快速投票 (PollCard)",
+      "description": "快速投票（S39 · 尺寸 S）— 问题 · 可投票选项条 · 实时占比与票数",
+      "dependencies": [
+        "@phosphor-icons/react",
+        "cn"
+      ],
+      "registryDependencies": [
+        "@glaze/style",
+        "@glaze/tile",
+        "@glaze/tokens"
+      ],
+      "categories": [
+        "cards",
+        "workspace",
+        "size-s"
+      ],
+      "files": [
+        {
+          "path": "registry/glaze/cards/poll-card.tsx",
+          "type": "registry:component",
+          "target": "components/cards/poll-card.tsx"
+        }
+      ]
+    },
+    {
       "name": "area-trend-card",
       "type": "registry:component",
       "title": "W1 面积趋势 (AreaTrendCard)",
-      "description": "面积趋势（W1 · 尺寸 W）— 标题 · 现值 · 面积折线",
+      "description": "面积趋势（W1 · 尺寸 W）— 单序列或堆叠多序列面积图 · 现值 · 图例",
+      "dependencies": [
+        "cn"
+      ],
       "registryDependencies": [
         "@glaze/area-chart",
         "@glaze/style",
@@ -32942,10 +32977,41 @@
       ]
     },
     {
+      "name": "line-trend-card",
+      "type": "registry:component",
+      "title": "W2 折线对比与目标线 (LineTrendCard)",
+      "description": "折线对比与目标线（W2 · 尺寸 W）— 双线对比或目标参考线 · 状态胶囊",
+      "dependencies": [
+        "cn"
+      ],
+      "registryDependencies": [
+        "@glaze/line-chart",
+        "@glaze/status-pill",
+        "@glaze/style",
+        "@glaze/tile",
+        "@glaze/tokens"
+      ],
+      "categories": [
+        "cards",
+        "charts",
+        "size-w"
+      ],
+      "files": [
+        {
+          "path": "registry/glaze/cards/line-trend-card.tsx",
+          "type": "registry:component",
+          "target": "components/cards/line-trend-card.tsx"
+        }
+      ]
+    },
+    {
       "name": "app-launcher-card",
       "type": "registry:component",
-      "title": "W2 应用入口 (AppLauncherCard)",
-      "description": "应用入口（W2 · 尺寸 W）— 8 宫格彩色应用入口",
+      "title": "W3 应用入口 (AppLauncherCard)",
+      "description": "应用入口（W3 · 尺寸 W）— 8 宫格彩色应用入口",
+      "dependencies": [
+        "cn"
+      ],
       "registryDependencies": [
         "@glaze/feature-icon",
         "@glaze/style",
@@ -32968,8 +33034,11 @@
     {
       "name": "steps-card",
       "type": "registry:component",
-      "title": "W3 步骤流程 (StepsCard)",
-      "description": "步骤流程（W3 · 尺寸 W）— 编号进度 · 当前激活步骤",
+      "title": "W4 步骤流程 (StepsCard)",
+      "description": "步骤流程（W4 · 尺寸 W）— 编号进度 · 当前激活步骤",
+      "dependencies": [
+        "cn"
+      ],
       "registryDependencies": [
         "@glaze/stepper",
         "@glaze/tile",
@@ -32977,7 +33046,7 @@
       ],
       "categories": [
         "cards",
-        "collaboration",
+        "workspace",
         "size-w"
       ],
       "files": [
@@ -32991,10 +33060,11 @@
     {
       "name": "object-detail-card",
       "type": "registry:component",
-      "title": "W4 对象详情 (ObjectDetailCard)",
-      "description": "对象详情（W4 · 尺寸 W）— 图标 · 标题 · 属性键值",
+      "title": "W5 对象详情 (ObjectDetailCard)",
+      "description": "对象详情（W5 · 尺寸 W）— 图标 · 标题 · 属性键值",
       "dependencies": [
-        "@phosphor-icons/react"
+        "@phosphor-icons/react",
+        "cn"
       ],
       "registryDependencies": [
         "@glaze/item-icon",
@@ -33020,9 +33090,13 @@
     {
       "name": "multi-metric-card",
       "type": "registry:component",
-      "title": "W5 多指标 (MultiMetricCard)",
-      "description": "多指标（W5 · 尺寸 W）— 3 列并排大指标",
+      "title": "W6 多指标 (MultiMetricCard)",
+      "description": "多指标（W6 · 尺寸 W）— 3 列并排指标 · 可选环比与迷你柱图",
+      "dependencies": [
+        "cn"
+      ],
       "registryDependencies": [
+        "@glaze/spark-chart",
         "@glaze/style",
         "@glaze/tile",
         "@glaze/tokens"
@@ -33043,11 +33117,13 @@
     {
       "name": "heatmap-card",
       "type": "registry:component",
-      "title": "W6 热力图 (HeatmapCard)",
-      "description": "热力图（W6 · 尺寸 W）— 7×24 活跃色阶方块矩阵",
+      "title": "W7 热力图 (HeatmapCard)",
+      "description": "热力图（W7 · 尺寸 W）— 7×24 活跃色阶方块矩阵",
+      "dependencies": [
+        "cn"
+      ],
       "registryDependencies": [
         "@glaze/heatmap-chart",
-        "@glaze/style",
         "@glaze/tile",
         "@glaze/tokens"
       ],
@@ -33067,8 +33143,11 @@
     {
       "name": "alert-banner-card",
       "type": "registry:component",
-      "title": "W7 告警横幅 (AlertBannerCard)",
-      "description": "告警横幅（W7 · 尺寸 W）— 标题 · 说明 · 动作按钮",
+      "title": "W8 告警横幅 (AlertBannerCard)",
+      "description": "告警横幅（W8 · 尺寸 W）— 标题 · 说明 · 动作按钮",
+      "dependencies": [
+        "cn"
+      ],
       "registryDependencies": [
         "@glaze/button",
         "@glaze/feature-icon",
@@ -33093,10 +33172,14 @@
     {
       "name": "distribution-bar-card",
       "type": "registry:component",
-      "title": "W8 分布条 (DistributionBarCard)",
-      "description": "分布条（W8 · 尺寸 W）— 堆叠彩色比例条 · 图例",
+      "title": "W9 分布条 (DistributionBarCard)",
+      "description": "分布条（W9 · 尺寸 W）— 堆叠彩色比例条 · 横向图例或纵向明细",
+      "dependencies": [
+        "cn"
+      ],
       "registryDependencies": [
         "@glaze/progress",
+        "@glaze/status-pill",
         "@glaze/style",
         "@glaze/tile",
         "@glaze/tokens"
@@ -33117,23 +33200,25 @@
     {
       "name": "media-player-card",
       "type": "registry:component",
-      "title": "W9 媒体播放器 (MediaPlayerCard)",
-      "description": "媒体播放器（W9 · 尺寸 W）— 封面 · 播停切歌 · 进度条",
+      "title": "W10 媒体播放器 (MediaPlayerCard)",
+      "description": "媒体播放器（W10 · 尺寸 W）— 封面 · 播停切歌 · 进度条 · 支持 S 紧凑模式",
       "dependencies": [
-        "@phosphor-icons/react"
+        "@phosphor-icons/react",
+        "cn"
       ],
       "registryDependencies": [
         "@glaze/feature-icon",
         "@glaze/icon-music",
         "@glaze/motion",
         "@glaze/progress",
+        "@glaze/social",
         "@glaze/style",
         "@glaze/tile",
         "@glaze/tokens"
       ],
       "categories": [
         "cards",
-        "controls",
+        "life",
         "size-w"
       ],
       "files": [
@@ -33145,34 +33230,13 @@
       ]
     },
     {
-      "name": "dual-series-trend-card",
-      "type": "registry:component",
-      "title": "W10 双线对比 (DualSeriesTrendCard)",
-      "description": "双线对比（W10 · 尺寸 W）— 实线/虚线双序列对比",
-      "registryDependencies": [
-        "@glaze/line-chart",
-        "@glaze/style",
-        "@glaze/tile",
-        "@glaze/tokens"
-      ],
-      "categories": [
-        "cards",
-        "charts",
-        "size-w"
-      ],
-      "files": [
-        {
-          "path": "registry/glaze/cards/dual-series-trend-card.tsx",
-          "type": "registry:component",
-          "target": "components/cards/dual-series-trend-card.tsx"
-        }
-      ]
-    },
-    {
       "name": "uptime-strip-card",
       "type": "registry:component",
       "title": "W11 30 天可用性 (UptimeStripCard)",
       "description": "30 天可用性（W11 · 尺寸 W）— 30 根可用性绿条 · Tooltip",
+      "dependencies": [
+        "cn"
+      ],
       "registryDependencies": [
         "@glaze/status-dot",
         "@glaze/style",
@@ -33194,12 +33258,19 @@
       ]
     },
     {
-      "name": "profile-summary-card",
+      "name": "profile-card",
       "type": "registry:component",
-      "title": "W12 个人名片 (ProfileSummaryCard)",
-      "description": "个人名片（W12 · 尺寸 W）— 头像 · 职位 · 状态 · 3 指标",
+      "title": "W12 个人名片 (ProfileCard)",
+      "description": "个人名片（W12 · 尺寸 W）— 头像认证 · 简介/职位 · 关注分享或 3 栏数据指标",
+      "dependencies": [
+        "@phosphor-icons/react",
+        "cn"
+      ],
       "registryDependencies": [
         "@glaze/avatar",
+        "@glaze/copy-button",
+        "@glaze/motion",
+        "@glaze/status-dot",
         "@glaze/status-pill",
         "@glaze/style",
         "@glaze/tile",
@@ -33207,14 +33278,14 @@
       ],
       "categories": [
         "cards",
-        "collaboration",
+        "social",
         "size-w"
       ],
       "files": [
         {
-          "path": "registry/glaze/cards/profile-summary-card.tsx",
+          "path": "registry/glaze/cards/profile-card.tsx",
           "type": "registry:component",
-          "target": "components/cards/profile-summary-card.tsx"
+          "target": "components/cards/profile-card.tsx"
         }
       ]
     },
@@ -33222,7 +33293,10 @@
       "name": "command-launcher-card",
       "type": "registry:component",
       "title": "W13 命令搜索 (CommandLauncherCard)",
-      "description": "命令搜索（W13 · 尺寸 W）— 基于 cmdk 的卡片内模糊命令筛选与触发",
+      "description": "命令搜索（W13 · 尺寸 W）— 卡片内模糊命令筛选与触发",
+      "dependencies": [
+        "cn"
+      ],
       "registryDependencies": [
         "@glaze/command",
         "@glaze/style",
@@ -33248,7 +33322,8 @@
       "title": "W14 航班行程 (FlightRouteCard)",
       "description": "航班行程（W14 · 尺寸 W）— 三字码 · 虚线航迹 · 登机口",
       "dependencies": [
-        "@phosphor-icons/react"
+        "@phosphor-icons/react",
+        "cn"
       ],
       "registryDependencies": [
         "@glaze/style",
@@ -33257,7 +33332,7 @@
       ],
       "categories": [
         "cards",
-        "collaboration",
+        "life",
         "size-w"
       ],
       "files": [
@@ -33274,7 +33349,8 @@
       "title": "W15 天气预报 (WeatherForecastCard)",
       "description": "天气预报（W15 · 尺寸 W）— 5 天最高/最低温与降水率",
       "dependencies": [
-        "@phosphor-icons/react"
+        "@phosphor-icons/react",
+        "cn"
       ],
       "registryDependencies": [
         "@glaze/style",
@@ -33283,7 +33359,7 @@
       ],
       "categories": [
         "cards",
-        "ops",
+        "life",
         "size-w"
       ],
       "files": [
@@ -33299,6 +33375,9 @@
       "type": "registry:component",
       "title": "W16 服务器资源 (ServerResourceCard)",
       "description": "服务器资源（W16 · 尺寸 W）— CPU / RAM / Disk 并排环图",
+      "dependencies": [
+        "cn"
+      ],
       "registryDependencies": [
         "@glaze/progress",
         "@glaze/status-pill",
@@ -33324,6 +33403,9 @@
       "type": "registry:component",
       "title": "W17 预算 (BudgetMeterCard)",
       "description": "预算（W17 · 尺寸 W）— 自动语义 Meter · 分类标签",
+      "dependencies": [
+        "cn"
+      ],
       "registryDependencies": [
         "@glaze/hue-tag",
         "@glaze/meter",
@@ -33333,7 +33415,7 @@
       ],
       "categories": [
         "cards",
-        "metrics",
+        "commerce",
         "size-w"
       ],
       "files": [
@@ -33350,7 +33432,8 @@
       "title": "W18 番茄钟 (PomodoroCard)",
       "description": "番茄钟（W18 · 尺寸 W）— 可运行倒计时 · 开始/重置",
       "dependencies": [
-        "@phosphor-icons/react"
+        "@phosphor-icons/react",
+        "cn"
       ],
       "registryDependencies": [
         "@glaze/button",
@@ -33360,7 +33443,7 @@
       ],
       "categories": [
         "cards",
-        "collaboration",
+        "life",
         "size-w"
       ],
       "files": [
@@ -33376,6 +33459,9 @@
       "type": "registry:component",
       "title": "W19 便签 (QuickNoteCard)",
       "description": "便签（W19 · 尺寸 W）— 可编辑文本区 · 字数统计",
+      "dependencies": [
+        "cn"
+      ],
       "registryDependencies": [
         "@glaze/style",
         "@glaze/tile",
@@ -33383,7 +33469,7 @@
       ],
       "categories": [
         "cards",
-        "collaboration",
+        "life",
         "size-w"
       ],
       "files": [
@@ -33399,6 +33485,9 @@
       "type": "registry:component",
       "title": "W20 设备开关 (DeviceControlStripCard)",
       "description": "设备开关（W20 · 尺寸 W）— 3 组可切换智能设备开关",
+      "dependencies": [
+        "cn"
+      ],
       "registryDependencies": [
         "@glaze/style",
         "@glaze/switch",
@@ -33407,7 +33496,7 @@
       ],
       "categories": [
         "cards",
-        "controls",
+        "life",
         "size-w"
       ],
       "files": [
@@ -33419,34 +33508,13 @@
       ]
     },
     {
-      "name": "spark-metric-row-card",
-      "type": "registry:component",
-      "title": "W21 多指标 · 柱图 (SparkMetricRowCard)",
-      "description": "多指标 · 柱图（W21 · 尺寸 W）— 3 组紧凑 KPI + 迷你柱图",
-      "registryDependencies": [
-        "@glaze/spark-chart",
-        "@glaze/style",
-        "@glaze/tile",
-        "@glaze/tokens"
-      ],
-      "categories": [
-        "cards",
-        "metrics",
-        "size-w"
-      ],
-      "files": [
-        {
-          "path": "registry/glaze/cards/spark-metric-row-card.tsx",
-          "type": "registry:component",
-          "target": "components/cards/spark-metric-row-card.tsx"
-        }
-      ]
-    },
-    {
       "name": "milestone-banner-card",
       "type": "registry:component",
-      "title": "W22 里程碑 (MilestoneBannerCard)",
-      "description": "里程碑（W22 · 尺寸 W）— 版本号 · 进度条 · 负责人头像",
+      "title": "W21 里程碑 (MilestoneBannerCard)",
+      "description": "里程碑（W21 · 尺寸 W）— 版本号 · 进度条 · 负责人头像",
+      "dependencies": [
+        "cn"
+      ],
       "registryDependencies": [
         "@glaze/avatar",
         "@glaze/progress",
@@ -33456,7 +33524,7 @@
       ],
       "categories": [
         "cards",
-        "collaboration",
+        "workspace",
         "size-w"
       ],
       "files": [
@@ -33470,10 +33538,11 @@
     {
       "name": "code-deploy-card",
       "type": "registry:component",
-      "title": "W23 部署状态 (CodeDeployCard)",
-      "description": "部署状态（W23 · 尺寸 W）— 仓库 · 分支 · SHA · 构建耗时",
+      "title": "W22 部署状态 (CodeDeployCard)",
+      "description": "部署状态（W22 · 尺寸 W）— 仓库 · 分支 · SHA · 构建耗时",
       "dependencies": [
-        "@phosphor-icons/react"
+        "@phosphor-icons/react",
+        "cn"
       ],
       "registryDependencies": [
         "@glaze/hue-tag",
@@ -33498,10 +33567,11 @@
     {
       "name": "notification-digest-card",
       "type": "registry:component",
-      "title": "W24 消息摘要 (NotificationDigestCard)",
-      "description": "消息摘要（W24 · 尺寸 W）— 未读数 · 分类标签 · 最新预览",
+      "title": "W23 消息摘要 (NotificationDigestCard)",
+      "description": "消息摘要（W23 · 尺寸 W）— 未读数 · 分类标签 · 最新预览",
       "dependencies": [
-        "@phosphor-icons/react"
+        "@phosphor-icons/react",
+        "cn"
       ],
       "registryDependencies": [
         "@glaze/count-badge",
@@ -33512,7 +33582,7 @@
       ],
       "categories": [
         "cards",
-        "collaboration",
+        "workspace",
         "size-w"
       ],
       "files": [
@@ -33524,34 +33594,13 @@
       ]
     },
     {
-      "name": "stacked-area-trend-card",
-      "type": "registry:component",
-      "title": "W25 堆叠面积趋势 (StackedAreaTrendCard)",
-      "description": "堆叠面积趋势（W25 · 尺寸 W）— 多端流量堆叠面积 · 可点击图例",
-      "registryDependencies": [
-        "@glaze/area-chart",
-        "@glaze/style",
-        "@glaze/tile",
-        "@glaze/tokens"
-      ],
-      "categories": [
-        "cards",
-        "charts",
-        "size-w"
-      ],
-      "files": [
-        {
-          "path": "registry/glaze/cards/stacked-area-trend-card.tsx",
-          "type": "registry:component",
-          "target": "components/cards/stacked-area-trend-card.tsx"
-        }
-      ]
-    },
-    {
       "name": "horizontal-bar-rank-card",
       "type": "registry:component",
-      "title": "W26 条形排行 (HorizontalBarRankCard)",
-      "description": "条形排行（W26 · 尺寸 W）— 横向圆角条形图 · 悬停提示",
+      "title": "W24 条形排行 (HorizontalBarRankCard)",
+      "description": "条形排行（W24 · 尺寸 W）— 横向圆角条形图 · 悬停提示",
+      "dependencies": [
+        "cn"
+      ],
       "registryDependencies": [
         "@glaze/bar-chart",
         "@glaze/tile",
@@ -33571,37 +33620,13 @@
       ]
     },
     {
-      "name": "target-line-card",
-      "type": "registry:component",
-      "title": "W27 折线 · 目标线 (TargetLineCard)",
-      "description": "折线 · 目标线（W27 · 尺寸 W）— 折线 · 目标参考线 · 状态标签",
-      "registryDependencies": [
-        "@glaze/line-chart",
-        "@glaze/status-pill",
-        "@glaze/style",
-        "@glaze/tile",
-        "@glaze/tokens"
-      ],
-      "categories": [
-        "cards",
-        "charts",
-        "size-w"
-      ],
-      "files": [
-        {
-          "path": "registry/glaze/cards/target-line-card.tsx",
-          "type": "registry:component",
-          "target": "components/cards/target-line-card.tsx"
-        }
-      ]
-    },
-    {
       "name": "ai-prompt-bar-card",
       "type": "registry:component",
-      "title": "W28 AI 提问栏 (AiPromptBarCard)",
-      "description": "AI 提问栏（W28 · 尺寸 W）— 模型选择 · 思考联网开关 · 快捷建议",
+      "title": "W25 AI 提问栏 (AiPromptBarCard)",
+      "description": "AI 提问栏（W25 · 尺寸 W）— 模型选择 · 思考联网开关 · 快捷建议",
       "dependencies": [
-        "@phosphor-icons/react"
+        "@phosphor-icons/react",
+        "cn"
       ],
       "registryDependencies": [
         "@glaze/ai-context-meter",
@@ -33627,8 +33652,11 @@
     {
       "name": "ai-approval-card",
       "type": "registry:component",
-      "title": "W29 操作审批 (AiApprovalCard)",
-      "description": "操作审批（W29 · 尺寸 W）— 风险等级 · 命令预览 · 批准/拒绝",
+      "title": "W26 操作审批 (AiApprovalCard)",
+      "description": "操作审批（W26 · 尺寸 W）— 风险等级 · 命令预览 · 批准/拒绝",
+      "dependencies": [
+        "cn"
+      ],
       "registryDependencies": [
         "@glaze/ai-confirmation",
         "@glaze/style",
@@ -33651,10 +33679,11 @@
     {
       "name": "date-range-card",
       "type": "registry:component",
-      "title": "W30 日期区间 (DateRangeCard)",
-      "description": "日期区间（W30 · 尺寸 W）— 基于 Calendar + Popover 的跨月区间选择与预设切换",
+      "title": "W27 日期区间 (DateRangeCard)",
+      "description": "日期区间（W27 · 尺寸 W）— 跨月区间选择与预设切换",
       "dependencies": [
         "@phosphor-icons/react",
+        "cn",
         "date-fns"
       ],
       "registryDependencies": [
@@ -33667,7 +33696,7 @@
       ],
       "categories": [
         "cards",
-        "collaboration",
+        "workspace",
         "size-w"
       ],
       "files": [
@@ -33681,10 +33710,11 @@
     {
       "name": "otp-verify-card",
       "type": "registry:component",
-      "title": "W31 两步验证 (OtpVerifyCard)",
-      "description": "两步验证（W31 · 尺寸 W）— 基于 OTPField 的 6 位安全验证码实时校验",
+      "title": "W28 两步验证 (OtpVerifyCard)",
+      "description": "两步验证（W28 · 尺寸 W）— 6 位安全验证码实时校验",
       "dependencies": [
-        "@phosphor-icons/react"
+        "@phosphor-icons/react",
+        "cn"
       ],
       "registryDependencies": [
         "@glaze/button",
@@ -33711,10 +33741,11 @@
     {
       "name": "node-health-chain-card",
       "type": "registry:component",
-      "title": "W32 服务链路 (NodeHealthChainCard)",
-      "description": "服务链路（W32 · 尺寸 W）— 基于 TopologyKindIcon 的上游依赖延迟链条",
+      "title": "W29 服务链路 (NodeHealthChainCard)",
+      "description": "服务链路（W29 · 尺寸 W）— 上游依赖延迟链条",
       "dependencies": [
-        "@phosphor-icons/react"
+        "@phosphor-icons/react",
+        "cn"
       ],
       "registryDependencies": [
         "@glaze/item-icon",
@@ -33740,40 +33771,13 @@
       ]
     },
     {
-      "name": "social-bio-banner-card",
-      "type": "registry:component",
-      "title": "W33 个人简介 (SocialBioBannerCard)",
-      "description": "个人简介（W33 · 尺寸 W）— 头像认证 · 简介坐标 · 关注与复制主页链接",
-      "dependencies": [
-        "@phosphor-icons/react"
-      ],
-      "registryDependencies": [
-        "@glaze/avatar",
-        "@glaze/copy-button",
-        "@glaze/motion",
-        "@glaze/status-dot",
-        "@glaze/style",
-        "@glaze/tile",
-        "@glaze/tokens"
-      ],
-      "categories": [
-        "cards",
-        "social",
-        "size-w"
-      ],
-      "files": [
-        {
-          "path": "registry/glaze/cards/social-bio-banner-card.tsx",
-          "type": "registry:component",
-          "target": "components/cards/social-bio-banner-card.tsx"
-        }
-      ]
-    },
-    {
       "name": "social-platform-row-card",
       "type": "registry:component",
-      "title": "W34 多平台粉丝 (SocialPlatformRowCard)",
-      "description": "多平台粉丝（W34 · 尺寸 W）— 全网总粉 · 4 平台粉丝数与增速快捷矩阵",
+      "title": "W30 多平台粉丝 (SocialPlatformRowCard)",
+      "description": "多平台粉丝（W30 · 尺寸 W）— 全网总粉 · 4 平台粉丝数与增速快捷矩阵",
+      "dependencies": [
+        "cn"
+      ],
       "registryDependencies": [
         "@glaze/social",
         "@glaze/style",
@@ -33796,10 +33800,11 @@
     {
       "name": "social-post-highlight-card",
       "type": "registry:component",
-      "title": "W35 置顶动态 (SocialPostHighlightCard)",
-      "description": "置顶动态（W35 · 尺寸 W）— 平台账号 · 置顶推文正文 · 交互点赞与互动数",
+      "title": "W31 置顶动态 (SocialPostHighlightCard)",
+      "description": "置顶动态（W31 · 尺寸 W）— 平台账号 · 置顶推文正文 · 交互点赞与互动数",
       "dependencies": [
-        "@phosphor-icons/react"
+        "@phosphor-icons/react",
+        "cn"
       ],
       "registryDependencies": [
         "@glaze/motion",
@@ -33824,10 +33829,11 @@
     {
       "name": "social-newsletter-card",
       "type": "registry:component",
-      "title": "W36 邮件订阅 (SocialNewsletterCard)",
-      "description": "邮件订阅（W36 · 尺寸 W）— 读者头像组 · 最新期数 · 胶囊邮箱输入与一键订阅",
+      "title": "W32 邮件订阅 (SocialNewsletterCard)",
+      "description": "邮件订阅（W32 · 尺寸 W）— 读者头像组 · 最新期数 · 胶囊邮箱输入与一键订阅",
       "dependencies": [
-        "@phosphor-icons/react"
+        "@phosphor-icons/react",
+        "cn"
       ],
       "registryDependencies": [
         "@glaze/avatar",
@@ -33853,10 +33859,11 @@
     {
       "name": "social-video-drop-card",
       "type": "registry:component",
-      "title": "W37 最新视频 (SocialVideoDropCard)",
-      "description": "最新视频（W37 · 尺寸 W）— 柔彩封面 · 订阅追番与稍后再看 · 播放量互动",
+      "title": "W33 最新视频 (SocialVideoDropCard)",
+      "description": "最新视频（W33 · 尺寸 W）— 柔彩封面 · 订阅追番与稍后再看 · 播放量互动",
       "dependencies": [
-        "@phosphor-icons/react"
+        "@phosphor-icons/react",
+        "cn"
       ],
       "registryDependencies": [
         "@glaze/motion",
@@ -33881,10 +33888,11 @@
     {
       "name": "social-github-contrib-card",
       "type": "registry:component",
-      "title": "W38 GitHub 提交记录 (SocialGithubContribCard)",
-      "description": "GitHub 提交记录（W38 · 尺寸 W）— 7×18 绿阶贡献热力图 · 连续提交 · 语言条与 Follow",
+      "title": "W34 GitHub 提交记录 (SocialGithubContribCard)",
+      "description": "GitHub 提交记录（W34 · 尺寸 W）— 7×18 绿阶贡献热力图 · 连续提交 · 语言条与 Follow",
       "dependencies": [
-        "@phosphor-icons/react"
+        "@phosphor-icons/react",
+        "cn"
       ],
       "registryDependencies": [
         "@glaze/motion",
@@ -33909,10 +33917,11 @@
     {
       "name": "social-app-download-card",
       "type": "registry:component",
-      "title": "W39 App 下载 (SocialAppDownloadCard)",
-      "description": "App 下载（W39 · 尺寸 W）— 应用图标 · 4.9★ 评分 · 交互式获取/下载按钮",
+      "title": "W35 App 下载 (SocialAppDownloadCard)",
+      "description": "App 下载（W35 · 尺寸 W）— 应用图标 · 评分 · 交互式获取/下载按钮",
       "dependencies": [
-        "@phosphor-icons/react"
+        "@phosphor-icons/react",
+        "cn"
       ],
       "registryDependencies": [
         "@glaze/motion",
@@ -33937,9 +33946,13 @@
     {
       "name": "portfolio-summary-card",
       "type": "registry:component",
-      "title": "W40 投资组合 (PortfolioSummaryCard)",
-      "description": "投资组合（W40 · 尺寸 W）— 总资产大字 · 盈亏胶囊 + 收益率 · 周期分段切换 · 净值面积图",
+      "title": "W36 投资组合 (PortfolioSummaryCard)",
+      "description": "投资组合（W36 · 尺寸 W）— 总资产大字 · 盈亏胶囊 + 收益率 · 周期分段切换 · 净值面积图",
+      "dependencies": [
+        "cn"
+      ],
       "registryDependencies": [
+        "@glaze/finance",
         "@glaze/segmented-control",
         "@glaze/spark-chart",
         "@glaze/style",
@@ -33962,12 +33975,13 @@
     {
       "name": "sector-heatmap-card",
       "type": "registry:component",
-      "title": "W41 板块热力 (SectorHeatmapCard)",
-      "description": "板块热力（W41 · 尺寸 W）— 涨跌图例条 · 板块热力网格（权重跨 2 列）· 名称 + 涨跌幅",
+      "title": "W37 板块热力 (SectorHeatmapCard)",
+      "description": "板块热力（W37 · 尺寸 W）— 涨跌图例条 · 板块热力网格 · 名称 + 涨跌幅",
       "dependencies": [
         "cn"
       ],
       "registryDependencies": [
+        "@glaze/finance",
         "@glaze/style",
         "@glaze/tile",
         "@glaze/tokens"
@@ -33988,10 +34002,11 @@
     {
       "name": "currency-converter-card",
       "type": "registry:component",
-      "title": "W42 汇率换算 (CurrencyConverterCard)",
-      "description": "汇率换算（W42 · 尺寸 W）— 金额输入 · 源/目标币种下拉 · 交换按钮 · 换算结果与单位汇率",
+      "title": "W38 汇率换算 (CurrencyConverterCard)",
+      "description": "汇率换算（W38 · 尺寸 W）— 金额输入 · 源/目标币种下拉 · 交换按钮 · 换算结果",
       "dependencies": [
-        "@phosphor-icons/react"
+        "@phosphor-icons/react",
+        "cn"
       ],
       "registryDependencies": [
         "@glaze/button",
@@ -34017,10 +34032,11 @@
     {
       "name": "bank-card-card",
       "type": "registry:component",
-      "title": "W43 银行卡 (BankCardCard)",
-      "description": "银行卡（W43 · 尺寸 W）— 银行名 + 卡组织 · 芯片 · 掩码卡号 + 显隐按钮 · 可用余额",
+      "title": "W39 银行卡 (BankCardCard)",
+      "description": "银行卡（W39 · 尺寸 W）— 银行名 + 卡组织 · 芯片 · 掩码卡号 + 显隐按钮 · 可用余额",
       "dependencies": [
-        "@phosphor-icons/react"
+        "@phosphor-icons/react",
+        "cn"
       ],
       "registryDependencies": [
         "@glaze/button",
@@ -34044,10 +34060,11 @@
     {
       "name": "power-flow-card",
       "type": "registry:component",
-      "title": "W44 能源流向 (PowerFlowCard)",
-      "description": "能源流向（W44 · 尺寸 W）— 光伏 / 储能 / 电网 / 负载四节点与动态功率流点",
+      "title": "W40 能源流向 (PowerFlowCard)",
+      "description": "能源流向（W40 · 尺寸 W）— 光伏 / 储能 / 电网 / 负载四节点与动态功率流点",
       "dependencies": [
         "@phosphor-icons/react",
+        "cn",
         "motion"
       ],
       "registryDependencies": [
@@ -34057,7 +34074,7 @@
       ],
       "categories": [
         "cards",
-        "ops",
+        "life",
         "size-w"
       ],
       "files": [
@@ -34071,8 +34088,11 @@
     {
       "name": "since-last-visit-card",
       "type": "registry:component",
-      "title": "W45 上次访问至今 (SinceLastVisitCard)",
-      "description": "上次访问至今（W45 · 尺寸 W）— 增量事件胶囊 · 带上次访问标注线的趋势面积图",
+      "title": "W41 上次访问至今 (SinceLastVisitCard)",
+      "description": "上次访问至今（W41 · 尺寸 W）— 增量事件胶囊 · 带上次访问标注线的趋势面积图",
+      "dependencies": [
+        "cn"
+      ],
       "registryDependencies": [
         "@glaze/area-chart",
         "@glaze/hue-tag",
@@ -34082,7 +34102,7 @@
       ],
       "categories": [
         "cards",
-        "metrics",
+        "charts",
         "size-w"
       ],
       "files": [
@@ -34096,8 +34116,11 @@
     {
       "name": "forecast-alert-card",
       "type": "registry:component",
-      "title": "W46 配额预测告警 (ForecastAlertCard)",
-      "description": "配额预测告警（W46 · 尺寸 W）— 用量摘要 · 预警胶囊 · 虚线预测趋势与配额红线",
+      "title": "W42 配额预测告警 (ForecastAlertCard)",
+      "description": "配额预测告警（W42 · 尺寸 W）— 用量摘要 · 预警胶囊 · 虚线预测趋势与配额红线",
+      "dependencies": [
+        "cn"
+      ],
       "registryDependencies": [
         "@glaze/line-chart",
         "@glaze/status-pill",
@@ -34107,7 +34130,7 @@
       ],
       "categories": [
         "cards",
-        "metrics",
+        "commerce",
         "size-w"
       ],
       "files": [
@@ -34121,10 +34144,11 @@
     {
       "name": "webhook-retry-card",
       "type": "registry:component",
-      "title": "W47 Webhook 重试 (WebhookRetryCard)",
-      "description": "Webhook 重试（W47 · 尺寸 W）— 端点地址 · 退避重试轴 · 失败码与立即重试按钮",
+      "title": "W43 Webhook 重试 (WebhookRetryCard)",
+      "description": "Webhook 重试（W43 · 尺寸 W）— 端点地址 · 退避重试轴 · 失败码与立即重试按钮",
       "dependencies": [
-        "@phosphor-icons/react"
+        "@phosphor-icons/react",
+        "cn"
       ],
       "registryDependencies": [
         "@glaze/button",
@@ -34147,10 +34171,361 @@
       ]
     },
     {
+      "name": "file-dropzone-card",
+      "type": "registry:component",
+      "title": "W44 文件上传 (FileDropzoneCard)",
+      "description": "文件上传（W44 · 尺寸 W）— 拖拽上传区 · 格式限制提示 · 已选文件队列",
+      "dependencies": [
+        "@phosphor-icons/react",
+        "cn"
+      ],
+      "registryDependencies": [
+        "@glaze/file-upload",
+        "@glaze/item-icon",
+        "@glaze/style",
+        "@glaze/tile",
+        "@glaze/tokens"
+      ],
+      "categories": [
+        "cards",
+        "controls",
+        "size-w"
+      ],
+      "files": [
+        {
+          "path": "registry/glaze/cards/file-dropzone-card.tsx",
+          "type": "registry:component",
+          "target": "components/cards/file-dropzone-card.tsx"
+        }
+      ]
+    },
+    {
+      "name": "bullet-target-card",
+      "type": "registry:component",
+      "title": "W45 目标子弹图 (BulletTargetCard)",
+      "description": "目标子弹图（W45 · 尺寸 W）— 多指标实绩 vs 目标线 · 优/良/差区间带",
+      "dependencies": [
+        "cn"
+      ],
+      "registryDependencies": [
+        "@glaze/bullet-chart",
+        "@glaze/style",
+        "@glaze/tile",
+        "@glaze/tokens"
+      ],
+      "categories": [
+        "cards",
+        "charts",
+        "size-w"
+      ],
+      "files": [
+        {
+          "path": "registry/glaze/cards/bullet-target-card.tsx",
+          "type": "registry:component",
+          "target": "components/cards/bullet-target-card.tsx"
+        }
+      ]
+    },
+    {
+      "name": "ai-voice-card",
+      "type": "registry:component",
+      "title": "W46 AI 语音对话 (AiVoiceCard)",
+      "description": "AI 语音对话（W46 · 尺寸 W）— 动态声球与声波条 · 状态切换 · 实时字幕",
+      "dependencies": [
+        "@phosphor-icons/react",
+        "cn"
+      ],
+      "registryDependencies": [
+        "@glaze/ai-voice",
+        "@glaze/motion",
+        "@glaze/style",
+        "@glaze/tile",
+        "@glaze/tokens"
+      ],
+      "categories": [
+        "cards",
+        "ai",
+        "size-w"
+      ],
+      "files": [
+        {
+          "path": "registry/glaze/cards/ai-voice-card.tsx",
+          "type": "registry:component",
+          "target": "components/cards/ai-voice-card.tsx"
+        }
+      ]
+    },
+    {
+      "name": "ai-guardrail-card",
+      "type": "registry:component",
+      "title": "W47 AI 安全护栏 (AiGuardrailCard)",
+      "description": "AI 安全护栏（W47 · 尺寸 W）— 策略命中类型 · 敏感文本脱敏摘录 · 放行/拦截",
+      "dependencies": [
+        "cn"
+      ],
+      "registryDependencies": [
+        "@glaze/ai-guardrail",
+        "@glaze/button",
+        "@glaze/status-pill",
+        "@glaze/style",
+        "@glaze/tile",
+        "@glaze/tokens"
+      ],
+      "categories": [
+        "cards",
+        "ai",
+        "size-w"
+      ],
+      "files": [
+        {
+          "path": "registry/glaze/cards/ai-guardrail-card.tsx",
+          "type": "registry:component",
+          "target": "components/cards/ai-guardrail-card.tsx"
+        }
+      ]
+    },
+    {
+      "name": "ai-clarify-card",
+      "type": "registry:component",
+      "title": "W48 AI 澄清追问 (AiClarifyCard)",
+      "description": "AI 澄清追问（W48 · 尺寸 W）— 快捷键多选项确认 · 自定义补充输入",
+      "dependencies": [
+        "cn"
+      ],
+      "registryDependencies": [
+        "@glaze/ai-clarifying-question",
+        "@glaze/tile"
+      ],
+      "categories": [
+        "cards",
+        "ai",
+        "size-w"
+      ],
+      "files": [
+        {
+          "path": "registry/glaze/cards/ai-clarify-card.tsx",
+          "type": "registry:component",
+          "target": "components/cards/ai-clarify-card.tsx"
+        }
+      ]
+    },
+    {
+      "name": "subscription-plan-card",
+      "type": "registry:component",
+      "title": "W49 当前套餐 (SubscriptionPlanCard)",
+      "description": "当前套餐（W49 · 尺寸 W）— 套餐版本 · 续费日期 · 席位进度条 · 升级入口",
+      "dependencies": [
+        "@phosphor-icons/react",
+        "cn"
+      ],
+      "registryDependencies": [
+        "@glaze/button",
+        "@glaze/progress",
+        "@glaze/status-pill",
+        "@glaze/style",
+        "@glaze/tile",
+        "@glaze/tokens"
+      ],
+      "categories": [
+        "cards",
+        "commerce",
+        "size-w"
+      ],
+      "files": [
+        {
+          "path": "registry/glaze/cards/subscription-plan-card.tsx",
+          "type": "registry:component",
+          "target": "components/cards/subscription-plan-card.tsx"
+        }
+      ]
+    },
+    {
+      "name": "order-tracking-card",
+      "type": "registry:component",
+      "title": "W50 订单物流 (OrderTrackingCard)",
+      "description": "订单物流（W50 · 尺寸 W）— 订单号 · 承运商 · 横向节点进度 · 预计送达",
+      "dependencies": [
+        "@phosphor-icons/react",
+        "cn"
+      ],
+      "registryDependencies": [
+        "@glaze/status-pill",
+        "@glaze/style",
+        "@glaze/tile",
+        "@glaze/tokens"
+      ],
+      "categories": [
+        "cards",
+        "commerce",
+        "size-w"
+      ],
+      "files": [
+        {
+          "path": "registry/glaze/cards/order-tracking-card.tsx",
+          "type": "registry:component",
+          "target": "components/cards/order-tracking-card.tsx"
+        }
+      ]
+    },
+    {
+      "name": "experiment-card",
+      "type": "registry:component",
+      "title": "W51 A/B 实验对照 (ExperimentCard)",
+      "description": "A/B 实验对照（W51 · 尺寸 W）— 实验组与对照组转化率 · 置信度 · 推全按钮",
+      "dependencies": [
+        "@phosphor-icons/react",
+        "cn"
+      ],
+      "registryDependencies": [
+        "@glaze/button",
+        "@glaze/hue-tag",
+        "@glaze/status-pill",
+        "@glaze/style",
+        "@glaze/tile",
+        "@glaze/tokens"
+      ],
+      "categories": [
+        "cards",
+        "charts",
+        "size-w"
+      ],
+      "files": [
+        {
+          "path": "registry/glaze/cards/experiment-card.tsx",
+          "type": "registry:component",
+          "target": "components/cards/experiment-card.tsx"
+        }
+      ]
+    },
+    {
+      "name": "api-key-card",
+      "type": "registry:component",
+      "title": "W52 API 密钥 (ApiKeyCard)",
+      "description": "API 密钥（W52 · 尺寸 W）— 掩码密钥显隐 · 一键复制 · 作用域 · 轮换按钮",
+      "dependencies": [
+        "@phosphor-icons/react",
+        "cn"
+      ],
+      "registryDependencies": [
+        "@glaze/button",
+        "@glaze/copy-button",
+        "@glaze/hue-tag",
+        "@glaze/status-pill",
+        "@glaze/style",
+        "@glaze/tile",
+        "@glaze/tokens"
+      ],
+      "categories": [
+        "cards",
+        "ops",
+        "size-w"
+      ],
+      "files": [
+        {
+          "path": "registry/glaze/cards/api-key-card.tsx",
+          "type": "registry:component",
+          "target": "components/cards/api-key-card.tsx"
+        }
+      ]
+    },
+    {
+      "name": "on-call-card",
+      "type": "registry:component",
+      "title": "W53 值班排班 (OnCallCard)",
+      "description": "值班排班（W53 · 尺寸 W）— 主/备值班人头像 · 交班倒计时 · 呼出按钮",
+      "dependencies": [
+        "@phosphor-icons/react",
+        "cn"
+      ],
+      "registryDependencies": [
+        "@glaze/avatar",
+        "@glaze/button",
+        "@glaze/hue-tag",
+        "@glaze/status-dot",
+        "@glaze/style",
+        "@glaze/tile",
+        "@glaze/tokens"
+      ],
+      "categories": [
+        "cards",
+        "ops",
+        "size-w"
+      ],
+      "files": [
+        {
+          "path": "registry/glaze/cards/on-call-card.tsx",
+          "type": "registry:component",
+          "target": "components/cards/on-call-card.tsx"
+        }
+      ]
+    },
+    {
+      "name": "approval-request-card",
+      "type": "registry:component",
+      "title": "W54 审批请求 (ApprovalRequestCard)",
+      "description": "审批请求（W54 · 尺寸 W）— 申请人头像 · 事由摘要 · 金额/范围 · 同意/驳回",
+      "dependencies": [
+        "@phosphor-icons/react",
+        "cn"
+      ],
+      "registryDependencies": [
+        "@glaze/avatar",
+        "@glaze/button",
+        "@glaze/hue-tag",
+        "@glaze/status-pill",
+        "@glaze/style",
+        "@glaze/tile",
+        "@glaze/tokens"
+      ],
+      "categories": [
+        "cards",
+        "workspace",
+        "size-w"
+      ],
+      "files": [
+        {
+          "path": "registry/glaze/cards/approval-request-card.tsx",
+          "type": "registry:component",
+          "target": "components/cards/approval-request-card.tsx"
+        }
+      ]
+    },
+    {
+      "name": "nps-score-card",
+      "type": "registry:component",
+      "title": "W55 NPS 净推荐值 (NpsScoreCard)",
+      "description": "NPS 净推荐值（W55 · 尺寸 W）— NPS 得分 · 推荐/中立/贬损三段分布条",
+      "dependencies": [
+        "cn"
+      ],
+      "registryDependencies": [
+        "@glaze/progress",
+        "@glaze/status-pill",
+        "@glaze/style",
+        "@glaze/tile",
+        "@glaze/tokens"
+      ],
+      "categories": [
+        "cards",
+        "metrics",
+        "size-w"
+      ],
+      "files": [
+        {
+          "path": "registry/glaze/cards/nps-score-card.tsx",
+          "type": "registry:component",
+          "target": "components/cards/nps-score-card.tsx"
+        }
+      ]
+    },
+    {
       "name": "bar-list-card",
       "type": "registry:component",
       "title": "T1 排行列表 (BarListCard)",
       "description": "排行列表（T1 · 尺寸 T）— 总指标 · 进度条排行列表",
+      "dependencies": [
+        "cn"
+      ],
       "registryDependencies": [
         "@glaze/progress",
         "@glaze/style",
@@ -34159,7 +34534,7 @@
       ],
       "categories": [
         "cards",
-        "collaboration",
+        "metrics",
         "size-t"
       ],
       "files": [
@@ -34175,15 +34550,17 @@
       "type": "registry:component",
       "title": "T2 事件时间线 (EventTimelineCard)",
       "description": "事件时间线（T2 · 尺寸 T）— 时间戳 · 状态点 · 事件描述",
+      "dependencies": [
+        "cn"
+      ],
       "registryDependencies": [
-        "@glaze/style",
         "@glaze/tile",
         "@glaze/timeline",
         "@glaze/tokens"
       ],
       "categories": [
         "cards",
-        "collaboration",
+        "workspace",
         "size-t"
       ],
       "files": [
@@ -34195,10 +34572,13 @@
       ]
     },
     {
-      "name": "vertical-bars-card",
+      "name": "bar-trend-card",
       "type": "registry:component",
-      "title": "T3 柱状趋势 (VerticalBarsCard)",
-      "description": "柱状趋势（T3 · 尺寸 T）— 大数字 · 多月竖柱",
+      "title": "T3 柱状趋势 (BarTrendCard)",
+      "description": "柱状趋势（T3 · 尺寸 T）— 大数字 · 单序列或堆叠多序列竖柱",
+      "dependencies": [
+        "cn"
+      ],
       "registryDependencies": [
         "@glaze/bar-chart",
         "@glaze/style",
@@ -34212,9 +34592,9 @@
       ],
       "files": [
         {
-          "path": "registry/glaze/cards/vertical-bars-card.tsx",
+          "path": "registry/glaze/cards/bar-trend-card.tsx",
           "type": "registry:component",
-          "target": "components/cards/vertical-bars-card.tsx"
+          "target": "components/cards/bar-trend-card.tsx"
         }
       ]
     },
@@ -34222,7 +34602,10 @@
       "name": "checklist-card",
       "type": "registry:component",
       "title": "T4 待办清单 (ChecklistCard)",
-      "description": "待办清单（T4 · 尺寸 T）— 真实 Checkbox · 完成统计",
+      "description": "待办清单（T4 · 尺寸 T）— 复选框 · 完成统计 · 分类标签",
+      "dependencies": [
+        "cn"
+      ],
       "registryDependencies": [
         "@glaze/checkbox",
         "@glaze/hue-tag",
@@ -34232,7 +34615,7 @@
       ],
       "categories": [
         "cards",
-        "collaboration",
+        "workspace",
         "size-t"
       ],
       "files": [
@@ -34249,7 +34632,8 @@
       "title": "T5 排行榜 (LeaderboardCard)",
       "description": "排行榜（T5 · 尺寸 T）— 名次徽章 · 头像 · 得分",
       "dependencies": [
-        "@phosphor-icons/react"
+        "@phosphor-icons/react",
+        "cn"
       ],
       "registryDependencies": [
         "@glaze/avatar",
@@ -34259,7 +34643,7 @@
       ],
       "categories": [
         "cards",
-        "collaboration",
+        "workspace",
         "size-t"
       ],
       "files": [
@@ -34276,7 +34660,8 @@
       "title": "T6 最近文件 (FileListCard)",
       "description": "最近文件（T6 · 尺寸 T）— 文件类型图标 · 体积时间",
       "dependencies": [
-        "@phosphor-icons/react"
+        "@phosphor-icons/react",
+        "cn"
       ],
       "registryDependencies": [
         "@glaze/item-icon",
@@ -34286,7 +34671,7 @@
       ],
       "categories": [
         "cards",
-        "collaboration",
+        "workspace",
         "size-t"
       ],
       "files": [
@@ -34303,7 +34688,8 @@
       "title": "T7 今日日程 (ScheduleAgendaCard)",
       "description": "今日日程（T7 · 尺寸 T）— 色条 · 时间 · 会议地点",
       "dependencies": [
-        "@phosphor-icons/react"
+        "@phosphor-icons/react",
+        "cn"
       ],
       "registryDependencies": [
         "@glaze/style",
@@ -34312,7 +34698,7 @@
       ],
       "categories": [
         "cards",
-        "collaboration",
+        "workspace",
         "size-t"
       ],
       "files": [
@@ -34328,6 +34714,9 @@
       "type": "registry:component",
       "title": "T8 磁盘分区 (DiskPartitionsCard)",
       "description": "磁盘分区（T8 · 尺寸 T）— 多卷 Meter · 挂载路径",
+      "dependencies": [
+        "cn"
+      ],
       "registryDependencies": [
         "@glaze/meter",
         "@glaze/style",
@@ -34352,6 +34741,9 @@
       "type": "registry:component",
       "title": "T9 联系人 (ContactListCard)",
       "description": "联系人（T9 · 尺寸 T）— 头像 · 角色 · 在线状态点",
+      "dependencies": [
+        "cn"
+      ],
       "registryDependencies": [
         "@glaze/avatar",
         "@glaze/status-dot",
@@ -34361,7 +34753,7 @@
       ],
       "categories": [
         "cards",
-        "collaboration",
+        "workspace",
         "size-t"
       ],
       "files": [
@@ -34377,6 +34769,9 @@
       "type": "registry:component",
       "title": "T10 习惯打卡 (HabitTrackerCard)",
       "description": "习惯打卡（T10 · 尺寸 T）— 多习惯 × 7 日胶囊点阵",
+      "dependencies": [
+        "cn"
+      ],
       "registryDependencies": [
         "@glaze/style",
         "@glaze/tile",
@@ -34384,7 +34779,7 @@
       ],
       "categories": [
         "cards",
-        "collaboration",
+        "life",
         "size-t"
       ],
       "files": [
@@ -34396,34 +34791,13 @@
       ]
     },
     {
-      "name": "price-ticker-card",
-      "type": "registry:component",
-      "title": "T11 自选行情 (PriceTickerCard)",
-      "description": "自选行情（T11 · 尺寸 T）— 代码 · 现价 · 涨跌胶囊",
-      "registryDependencies": [
-        "@glaze/status-pill",
-        "@glaze/style",
-        "@glaze/tile",
-        "@glaze/tokens"
-      ],
-      "categories": [
-        "cards",
-        "metrics",
-        "size-t"
-      ],
-      "files": [
-        {
-          "path": "registry/glaze/cards/price-ticker-card.tsx",
-          "type": "registry:component",
-          "target": "components/cards/price-ticker-card.tsx"
-        }
-      ]
-    },
-    {
       "name": "quick-settings-card",
       "type": "registry:component",
-      "title": "T12 设置开关 (QuickSettingsCard)",
-      "description": "设置开关（T12 · 尺寸 T）— 多项真实 Switch 偏好项",
+      "title": "T11 设置开关 (QuickSettingsCard)",
+      "description": "设置开关（T11 · 尺寸 T）— 多项实时 Switch 偏好项",
+      "dependencies": [
+        "cn"
+      ],
       "registryDependencies": [
         "@glaze/style",
         "@glaze/switch",
@@ -34446,8 +34820,11 @@
     {
       "name": "funnel-card",
       "type": "registry:component",
-      "title": "T13 转化漏斗 (FunnelCard)",
-      "description": "转化漏斗（T13 · 尺寸 T）— 4 阶段递减宽条 · 转化率",
+      "title": "T12 转化漏斗 (FunnelCard)",
+      "description": "转化漏斗（T12 · 尺寸 T）— 4 阶段递减宽条 · 转化率",
+      "dependencies": [
+        "cn"
+      ],
       "registryDependencies": [
         "@glaze/funnel-chart",
         "@glaze/style",
@@ -34470,8 +34847,11 @@
     {
       "name": "radial-goals-card",
       "type": "registry:component",
-      "title": "T14 多环目标 (RadialGoalsCard)",
-      "description": "多环目标（T14 · 尺寸 T）— 3 环径向进度 · 目标明细行",
+      "title": "T13 多环目标 (RadialGoalsCard)",
+      "description": "多环目标（T13 · 尺寸 T）— 3 环径向进度 · 目标明细行",
+      "dependencies": [
+        "cn"
+      ],
       "registryDependencies": [
         "@glaze/radial-chart",
         "@glaze/style",
@@ -34492,34 +34872,13 @@
       ]
     },
     {
-      "name": "stacked-column-card",
-      "type": "registry:component",
-      "title": "T15 堆叠柱状图 (StackedColumnCard)",
-      "description": "堆叠柱状图（T15 · 尺寸 T）— 总指标 · 多状态堆叠竖柱",
-      "registryDependencies": [
-        "@glaze/bar-chart",
-        "@glaze/style",
-        "@glaze/tile",
-        "@glaze/tokens"
-      ],
-      "categories": [
-        "cards",
-        "charts",
-        "size-t"
-      ],
-      "files": [
-        {
-          "path": "registry/glaze/cards/stacked-column-card.tsx",
-          "type": "registry:component",
-          "target": "components/cards/stacked-column-card.tsx"
-        }
-      ]
-    },
-    {
       "name": "ai-plan-queue-card",
       "type": "registry:component",
-      "title": "T16 AI 计划与队列 (AiPlanQueueCard)",
-      "description": "AI 计划与队列（T16 · 尺寸 T）— 阶段进度条 · 执行步骤 · 待办队列",
+      "title": "T14 AI 计划与队列 (AiPlanQueueCard)",
+      "description": "AI 计划与队列（T14 · 尺寸 T）— 阶段进度条 · 执行步骤 · 待办队列",
+      "dependencies": [
+        "cn"
+      ],
       "registryDependencies": [
         "@glaze/ai-plan",
         "@glaze/ai-suggestions",
@@ -34542,10 +34901,11 @@
     {
       "name": "ai-sources-card",
       "type": "registry:component",
-      "title": "T17 参考来源 (AiSourcesCard)",
-      "description": "参考来源（T17 · 尺寸 T）— 语义命中文档 · 相关度 · 摘要跳转",
+      "title": "T15 参考来源 (AiSourcesCard)",
+      "description": "参考来源（T15 · 尺寸 T）— 语义命中文档 · 相关度 · 摘要跳转",
       "dependencies": [
-        "@phosphor-icons/react"
+        "@phosphor-icons/react",
+        "cn"
       ],
       "registryDependencies": [
         "@glaze/ai-sources",
@@ -34570,10 +34930,11 @@
     {
       "name": "social-links-stack-card",
       "type": "registry:component",
-      "title": "T18 链接列表 (SocialLinksStackCard)",
-      "description": "链接列表（T18 · 尺寸 T）— 头像抬头 · 胶囊堆叠链接树 · 底部社媒栏",
+      "title": "T16 链接列表 (SocialLinksStackCard)",
+      "description": "链接列表（T16 · 尺寸 T）— 头像抬头 · 胶囊堆叠链接树 · 底部社媒栏",
       "dependencies": [
-        "@phosphor-icons/react"
+        "@phosphor-icons/react",
+        "cn"
       ],
       "registryDependencies": [
         "@glaze/avatar",
@@ -34598,8 +34959,11 @@
     {
       "name": "social-presence-list-card",
       "type": "registry:component",
-      "title": "T19 多平台状态 (SocialPresenceListCard)",
-      "description": "多平台状态（T19 · 尺寸 T）— 总体可用状态 · 多平台实时动态与粉丝数列表",
+      "title": "T17 多平台状态 (SocialPresenceListCard)",
+      "description": "多平台状态（T17 · 尺寸 T）— 总体可用状态 · 多平台实时动态与粉丝数列表",
+      "dependencies": [
+        "cn"
+      ],
       "registryDependencies": [
         "@glaze/social",
         "@glaze/status-dot",
@@ -34624,10 +34988,11 @@
     {
       "name": "social-milestone-feed-card",
       "type": "registry:component",
-      "title": "T20 涨粉里程碑 (SocialMilestoneFeedCard)",
-      "description": "涨粉里程碑（T20 · 尺寸 T）— 跨平台成就时间轴 · 平台图标与高亮数据胶囊",
+      "title": "T18 涨粉里程碑 (SocialMilestoneFeedCard)",
+      "description": "涨粉里程碑（T18 · 尺寸 T）— 跨平台成就时间轴 · 平台图标与高亮数据胶囊",
       "dependencies": [
-        "@phosphor-icons/react"
+        "@phosphor-icons/react",
+        "cn"
       ],
       "registryDependencies": [
         "@glaze/item-icon",
@@ -34652,12 +35017,13 @@
     {
       "name": "market-movers-card",
       "type": "registry:component",
-      "title": "T21 涨跌幅榜 (MarketMoversCard)",
-      "description": "涨跌幅榜（T21 · 尺寸 T）— 榜单分段切换 · 排名行（序号 · 代码/名称 · 现价 · 涨跌幅）",
+      "title": "T19 涨跌幅榜 (MarketMoversCard)",
+      "description": "涨跌幅榜（T19 · 尺寸 T）— 榜单分段切换 · 排名行（代码/现价/涨跌幅）",
       "dependencies": [
         "cn"
       ],
       "registryDependencies": [
+        "@glaze/finance",
         "@glaze/segmented-control",
         "@glaze/style",
         "@glaze/tile",
@@ -34679,8 +35045,11 @@
     {
       "name": "order-book-card",
       "type": "registry:component",
-      "title": "T22 买卖盘口 (OrderBookCard)",
-      "description": "买卖盘口（T22 · 尺寸 T）— 五档卖盘深度条 · 最新价 + 涨跌幅 + 价差 · 五档买盘深度条",
+      "title": "T20 买卖盘口 (OrderBookCard)",
+      "description": "买卖盘口（T20 · 尺寸 T）— 五档卖盘深度条 · 最新价 + 价差 · 五档买盘深度条",
+      "dependencies": [
+        "cn"
+      ],
       "registryDependencies": [
         "@glaze/style",
         "@glaze/tile",
@@ -34702,8 +35071,8 @@
     {
       "name": "transaction-list-card",
       "type": "registry:component",
-      "title": "T23 交易流水 (TransactionListCard)",
-      "description": "交易流水（T23 · 尺寸 T）— 流水行（类型图标 · 标题/说明 · 带符号金额 · 时间）",
+      "title": "T21 交易流水 (TransactionListCard)",
+      "description": "交易流水（T21 · 尺寸 T）— 类型图标 · 标题/说明 · 带符号金额 · 时间",
       "dependencies": [
         "@phosphor-icons/react",
         "cn"
@@ -34727,10 +35096,42 @@
       ]
     },
     {
+      "name": "invoice-history-card",
+      "type": "registry:component",
+      "title": "T22 账单发票 (InvoiceHistoryCard)",
+      "description": "账单发票（T22 · 尺寸 T）— 账期 · 金额 · 支付状态胶囊 · 下载发票",
+      "dependencies": [
+        "@phosphor-icons/react",
+        "cn"
+      ],
+      "registryDependencies": [
+        "@glaze/button",
+        "@glaze/status-pill",
+        "@glaze/style",
+        "@glaze/tile",
+        "@glaze/tokens"
+      ],
+      "categories": [
+        "cards",
+        "commerce",
+        "size-t"
+      ],
+      "files": [
+        {
+          "path": "registry/glaze/cards/invoice-history-card.tsx",
+          "type": "registry:component",
+          "target": "components/cards/invoice-history-card.tsx"
+        }
+      ]
+    },
+    {
       "name": "hero-metric-card",
       "type": "registry:component",
       "title": "L1 主指标 (HeroMetricCard)",
       "description": "主指标（L1 · 尺寸 L）— 深色底 · 趋势线 · 3 副指标",
+      "dependencies": [
+        "cn"
+      ],
       "registryDependencies": [
         "@glaze/area-chart",
         "@glaze/style",
@@ -34755,6 +35156,9 @@
       "type": "registry:component",
       "title": "L2 环形图 (DonutChartCard)",
       "description": "环形图（L2 · 尺寸 L）— 多段圆环 · 中心汇总 · 图例",
+      "dependencies": [
+        "cn"
+      ],
       "registryDependencies": [
         "@glaze/pie-chart",
         "@glaze/tile",
@@ -34778,6 +35182,9 @@
       "type": "registry:component",
       "title": "L3 明细列表 (ItemListCard)",
       "description": "明细列表（L3 · 尺寸 L）— 图标 · 标题 · 状态胶囊列表",
+      "dependencies": [
+        "cn"
+      ],
       "registryDependencies": [
         "@glaze/item-icon",
         "@glaze/status-pill",
@@ -34787,7 +35194,7 @@
       ],
       "categories": [
         "cards",
-        "collaboration",
+        "workspace",
         "size-l"
       ],
       "files": [
@@ -34803,6 +35210,9 @@
       "type": "registry:component",
       "title": "L4 日历 (CalendarCard)",
       "description": "日历（L4 · 尺寸 L）— 月份切换 · 事件圆点 · 日期选择",
+      "dependencies": [
+        "cn"
+      ],
       "registryDependencies": [
         "@glaze/calendar",
         "@glaze/style",
@@ -34811,7 +35221,7 @@
       ],
       "categories": [
         "cards",
-        "collaboration",
+        "workspace",
         "size-l"
       ],
       "files": [
@@ -34827,6 +35237,9 @@
       "type": "registry:component",
       "title": "L5 分组柱状图 (GroupedBarChartCard)",
       "description": "分组柱状图（L5 · 尺寸 L）— 双色并排分组柱状图",
+      "dependencies": [
+        "cn"
+      ],
       "registryDependencies": [
         "@glaze/bar-chart",
         "@glaze/style",
@@ -34851,6 +35264,9 @@
       "type": "registry:component",
       "title": "L6 迷你看板 (KanbanMiniCard)",
       "description": "迷你看板（L6 · 尺寸 L）— 泳道计数 · 任务卡片组",
+      "dependencies": [
+        "cn"
+      ],
       "registryDependencies": [
         "@glaze/hue-tag",
         "@glaze/style",
@@ -34859,7 +35275,7 @@
       ],
       "categories": [
         "cards",
-        "collaboration",
+        "workspace",
         "size-l"
       ],
       "files": [
@@ -34875,6 +35291,9 @@
       "type": "registry:component",
       "title": "L7 动态 (ActivityFeedCard)",
       "description": "动态（L7 · 尺寸 L）— 头像 · 动作目标 · 时间",
+      "dependencies": [
+        "cn"
+      ],
       "registryDependencies": [
         "@glaze/avatar",
         "@glaze/style",
@@ -34883,7 +35302,7 @@
       ],
       "categories": [
         "cards",
-        "collaboration",
+        "workspace",
         "size-l"
       ],
       "files": [
@@ -34928,6 +35347,9 @@
       "type": "registry:component",
       "title": "L9 房间传感器 (FloorPlanSensorCard)",
       "description": "房间传感器（L9 · 尺寸 L）— 4 房间温湿度与灯光状态",
+      "dependencies": [
+        "cn"
+      ],
       "registryDependencies": [
         "@glaze/hue-tag",
         "@glaze/status-dot",
@@ -34937,7 +35359,7 @@
       ],
       "categories": [
         "cards",
-        "ops",
+        "life",
         "size-l"
       ],
       "files": [
@@ -34949,36 +35371,13 @@
       ]
     },
     {
-      "name": "revenue-breakdown-card",
-      "type": "registry:component",
-      "title": "L10 收入构成 (RevenueBreakdownCard)",
-      "description": "收入构成（L10 · 尺寸 L）— 总营收 · 堆叠条 · 分渠道",
-      "registryDependencies": [
-        "@glaze/status-pill",
-        "@glaze/style",
-        "@glaze/tile",
-        "@glaze/tokens"
-      ],
-      "categories": [
-        "cards",
-        "metrics",
-        "size-l"
-      ],
-      "files": [
-        {
-          "path": "registry/glaze/cards/revenue-breakdown-card.tsx",
-          "type": "registry:component",
-          "target": "components/cards/revenue-breakdown-card.tsx"
-        }
-      ]
-    },
-    {
       "name": "chat-preview-card",
       "type": "registry:component",
-      "title": "L11 会话预览 (ChatPreviewCard)",
-      "description": "会话预览（L11 · 尺寸 L）— 团队会话 · 快捷回复",
+      "title": "L10 会话预览 (ChatPreviewCard)",
+      "description": "会话预览（L10 · 尺寸 L）— 团队会话 · 快捷回复",
       "dependencies": [
-        "@phosphor-icons/react"
+        "@phosphor-icons/react",
+        "cn"
       ],
       "registryDependencies": [
         "@glaze/ai-conversation",
@@ -34991,7 +35390,7 @@
       ],
       "categories": [
         "cards",
-        "collaboration",
+        "workspace",
         "size-l"
       ],
       "files": [
@@ -35003,35 +35402,42 @@
       ]
     },
     {
-      "name": "gallery-mosaic-card",
+      "name": "gallery-showcase-card",
       "type": "registry:component",
-      "title": "L12 相册 (GalleryMosaicCard)",
-      "description": "相册（L12 · 尺寸 L）— 2×2 柔彩色块相册封面",
+      "title": "L11 相册与作品集 (GalleryShowcaseCard)",
+      "description": "相册与作品集（L11 · 尺寸 L）— 2×2 相册色块或交互式设计作品画廊",
+      "dependencies": [
+        "@phosphor-icons/react",
+        "cn"
+      ],
       "registryDependencies": [
+        "@glaze/motion",
+        "@glaze/social",
         "@glaze/style",
         "@glaze/tile",
         "@glaze/tokens"
       ],
       "categories": [
         "cards",
-        "collaboration",
+        "social",
         "size-l"
       ],
       "files": [
         {
-          "path": "registry/glaze/cards/gallery-mosaic-card.tsx",
+          "path": "registry/glaze/cards/gallery-showcase-card.tsx",
           "type": "registry:component",
-          "target": "components/cards/gallery-mosaic-card.tsx"
+          "target": "components/cards/gallery-showcase-card.tsx"
         }
       ]
     },
     {
       "name": "incident-log-card",
       "type": "registry:component",
-      "title": "L13 告警日志 (IncidentLogCard)",
-      "description": "告警日志（L13 · 尺寸 L）— 事件编号 · 影响服务 · 状态",
+      "title": "L12 告警日志 (IncidentLogCard)",
+      "description": "告警日志（L12 · 尺寸 L）— 事件编号 · 影响服务 · 状态",
       "dependencies": [
-        "@phosphor-icons/react"
+        "@phosphor-icons/react",
+        "cn"
       ],
       "registryDependencies": [
         "@glaze/hue-tag",
@@ -35054,10 +35460,13 @@
       ]
     },
     {
-      "name": "composed-revenue-card",
+      "name": "composed-chart-card",
       "type": "registry:component",
-      "title": "L14 双轴组合图 (ComposedRevenueCard)",
-      "description": "双轴组合图（L14 · 尺寸 L）— 堆叠柱状 + 折线双 Y 轴",
+      "title": "L13 双轴组合图 (ComposedChartCard)",
+      "description": "双轴组合图（L13 · 尺寸 L）— 柱状 + 面积 + 折线双 Y 轴 · 支持 L/F 尺寸",
+      "dependencies": [
+        "cn"
+      ],
       "registryDependencies": [
         "@glaze/composed-chart",
         "@glaze/status-pill",
@@ -35072,17 +35481,20 @@
       ],
       "files": [
         {
-          "path": "registry/glaze/cards/composed-revenue-card.tsx",
+          "path": "registry/glaze/cards/composed-chart-card.tsx",
           "type": "registry:component",
-          "target": "components/cards/composed-revenue-card.tsx"
+          "target": "components/cards/composed-chart-card.tsx"
         }
       ]
     },
     {
       "name": "scatter-bubble-card",
       "type": "registry:component",
-      "title": "L15 散点气泡图 (ScatterBubbleCard)",
-      "description": "散点气泡图（L15 · 尺寸 L）— 多组 X/Y 散点 · Z 轴气泡映射",
+      "title": "L14 散点气泡图 (ScatterBubbleCard)",
+      "description": "散点气泡图（L14 · 尺寸 L）— 多组 X/Y 散点 · Z 轴气泡映射",
+      "dependencies": [
+        "cn"
+      ],
       "registryDependencies": [
         "@glaze/hue-tag",
         "@glaze/scatter-chart",
@@ -35106,8 +35518,11 @@
     {
       "name": "multi-radar-compare-card",
       "type": "registry:component",
-      "title": "L16 雷达对比 (MultiRadarCompareCard)",
-      "description": "雷达对比（L16 · 尺寸 L）— 单/双序列对比 · 多边形/同心圆切换",
+      "title": "L15 雷达对比 (MultiRadarCompareCard)",
+      "description": "雷达对比（L15 · 尺寸 L）— 单/双序列对比 · 多边形/同心圆切换",
+      "dependencies": [
+        "cn"
+      ],
       "registryDependencies": [
         "@glaze/radar-chart",
         "@glaze/segmented-control",
@@ -35131,10 +35546,11 @@
     {
       "name": "ai-assistant-card",
       "type": "registry:component",
-      "title": "L17 AI 对话 (AiAssistantCard)",
-      "description": "AI 对话（L17 · 尺寸 L）— 流式推理折叠 · 对话流 · 实时发送",
+      "title": "L16 AI 对话 (AiAssistantCard)",
+      "description": "AI 对话（L16 · 尺寸 L）— 流式推理折叠 · 对话流 · 实时发送",
       "dependencies": [
-        "@phosphor-icons/react"
+        "@phosphor-icons/react",
+        "cn"
       ],
       "registryDependencies": [
         "@glaze/ai-conversation",
@@ -35161,8 +35577,11 @@
     {
       "name": "ai-trace-inspector-card",
       "type": "registry:component",
-      "title": "L18 AI 执行过程 (AiTraceInspectorCard)",
-      "description": "AI 执行过程（L18 · 尺寸 L）— 思维链步骤 · 检索胶囊 · 工具入参输出",
+      "title": "L17 AI 执行过程 (AiTraceInspectorCard)",
+      "description": "AI 执行过程（L17 · 尺寸 L）— 思维链步骤 · 检索胶囊 · 工具入参输出",
+      "dependencies": [
+        "cn"
+      ],
       "registryDependencies": [
         "@glaze/ai-chain-of-thought",
         "@glaze/ai-tool-call",
@@ -35187,8 +35606,11 @@
     {
       "name": "service-mesh-card",
       "type": "registry:component",
-      "title": "L19 服务依赖 (ServiceMeshCard)",
-      "description": "服务依赖（L19 · 尺寸 L）— 核心指标带 · 紧凑交互拓扑预览",
+      "title": "L18 服务依赖 (ServiceMeshCard)",
+      "description": "服务依赖（L18 · 尺寸 L）— 核心指标带 · 紧凑交互拓扑预览",
+      "dependencies": [
+        "cn"
+      ],
       "registryDependencies": [
         "@glaze/hue-tag",
         "@glaze/status-pill",
@@ -35214,8 +35636,11 @@
     {
       "name": "quick-form-card",
       "type": "registry:component",
-      "title": "L20 快捷表单 (QuickFormCard)",
-      "description": "快捷表单（L20 · 尺寸 L）— 基于 TanStack Form 的轻量工单提交与实时校验",
+      "title": "L19 快捷表单 (QuickFormCard)",
+      "description": "快捷表单（L19 · 尺寸 L）— 轻量工单提交与实时校验",
+      "dependencies": [
+        "cn"
+      ],
       "registryDependencies": [
         "@glaze/form",
         "@glaze/input",
@@ -35240,41 +35665,13 @@
       ]
     },
     {
-      "name": "creator-profile-grid-card",
-      "type": "registry:component",
-      "title": "L21 创作者主页 (CreatorProfileGridCard)",
-      "description": "创作者主页（L21 · 尺寸 L）— 简介认证 · 2×2 平台入口 · 精选作品条",
-      "dependencies": [
-        "@phosphor-icons/react"
-      ],
-      "registryDependencies": [
-        "@glaze/avatar",
-        "@glaze/item-icon",
-        "@glaze/motion",
-        "@glaze/social",
-        "@glaze/status-pill",
-        "@glaze/style",
-        "@glaze/tile",
-        "@glaze/tokens"
-      ],
-      "categories": [
-        "cards",
-        "social",
-        "size-l"
-      ],
-      "files": [
-        {
-          "path": "registry/glaze/cards/creator-profile-grid-card.tsx",
-          "type": "registry:component",
-          "target": "components/cards/creator-profile-grid-card.tsx"
-        }
-      ]
-    },
-    {
       "name": "social-audience-trend-card",
       "type": "registry:component",
-      "title": "L22 涨粉趋势 (SocialAudienceTrendCard)",
-      "description": "涨粉趋势（L22 · 尺寸 L）— 多平台分段切换 · 面积趋势图 · 互动率与日均净增",
+      "title": "L20 涨粉趋势 (SocialAudienceTrendCard)",
+      "description": "涨粉趋势（L20 · 尺寸 L）— 多平台分段切换 · 面积趋势图 · 互动率与日均净增",
+      "dependencies": [
+        "cn"
+      ],
       "registryDependencies": [
         "@glaze/area-chart",
         "@glaze/segmented-control",
@@ -35297,38 +35694,13 @@
       ]
     },
     {
-      "name": "social-design-showcase-card",
-      "type": "registry:component",
-      "title": "L23 设计作品集 (SocialDesignShowcaseCard)",
-      "description": "设计作品集（L23 · 尺寸 L）— Figma/Dribbble/Behance 风格 · 2×2 作品画廊与点赞收藏",
-      "dependencies": [
-        "@phosphor-icons/react"
-      ],
-      "registryDependencies": [
-        "@glaze/motion",
-        "@glaze/social",
-        "@glaze/style",
-        "@glaze/tile",
-        "@glaze/tokens"
-      ],
-      "categories": [
-        "cards",
-        "social",
-        "size-l"
-      ],
-      "files": [
-        {
-          "path": "registry/glaze/cards/social-design-showcase-card.tsx",
-          "type": "registry:component",
-          "target": "components/cards/social-design-showcase-card.tsx"
-        }
-      ]
-    },
-    {
       "name": "candlestick-chart-card",
       "type": "registry:component",
-      "title": "L24 K 线 (CandlestickChartCard)",
-      "description": "K 线（L24 · 尺寸 L）— 周期分段切换 · 开/高/低/量 · 蜡烛图 + MA5 + 成交量条 · 悬停十字线",
+      "title": "L21 K 线 (CandlestickChartCard)",
+      "description": "K 线（L21 · 尺寸 L）— 周期分段切换 · 蜡烛图 + MA5 + 成交量条 · 悬停十字线",
+      "dependencies": [
+        "cn"
+      ],
       "registryDependencies": [
         "@glaze/empty-state",
         "@glaze/segmented-control",
@@ -35352,8 +35724,11 @@
     {
       "name": "asset-allocation-card",
       "type": "registry:component",
-      "title": "L25 资产配置 (AssetAllocationCard)",
-      "description": "资产配置（L25 · 尺寸 L）— 环形图 + 中心总资产 · 图例行（色点 · 占比 · 市值 · 涨跌）",
+      "title": "L22 资产配置 (AssetAllocationCard)",
+      "description": "资产配置（L22 · 尺寸 L）— 环形图 + 中心总资产 · 图例行（占比/市值/涨跌）",
+      "dependencies": [
+        "cn"
+      ],
       "registryDependencies": [
         "@glaze/pie-chart",
         "@glaze/style",
@@ -35376,14 +35751,15 @@
     {
       "name": "watchlist-card",
       "type": "registry:component",
-      "title": "L26 自选股 (WatchlistCard)",
-      "description": "自选股（L26 · 尺寸 L）— 分组分段切换 · 行（代码/名称 · 走势微线 · 现价 · 涨跌幅 · 星标）",
+      "title": "L23 自选股 (WatchlistCard)",
+      "description": "自选股（L23 · 尺寸 L）— 分组分段切换 · 走势微线 · 现价 · 涨跌幅 · 星标",
       "dependencies": [
         "@phosphor-icons/react",
         "cn"
       ],
       "registryDependencies": [
         "@glaze/empty-state",
+        "@glaze/finance",
         "@glaze/segmented-control",
         "@glaze/spark-chart",
         "@glaze/style",
@@ -35407,8 +35783,8 @@
     {
       "name": "trade-ticket-card",
       "type": "registry:component",
-      "title": "L27 快捷下单 (TradeTicketCard)",
-      "description": "快捷下单（L27 · 尺寸 L）— 买卖方向切换 · 委托类型 · 价格/数量步进 · 仓位快捷 · 金额与手续费汇总",
+      "title": "L24 快捷下单 (TradeTicketCard)",
+      "description": "快捷下单（L24 · 尺寸 L）— 买卖方向 · 委托类型 · 步进输入 · 仓位快捷 · 费用汇总",
       "dependencies": [
         "cn"
       ],
@@ -35435,24 +35811,304 @@
       ]
     },
     {
+      "name": "waterfall-chart-card",
+      "type": "registry:component",
+      "title": "L25 瀑布图 (WaterfallChartCard)",
+      "description": "瀑布图（L25 · 尺寸 L）— 正负增减阶梯与汇总柱 · 财务归因分析",
+      "dependencies": [
+        "cn"
+      ],
+      "registryDependencies": [
+        "@glaze/status-pill",
+        "@glaze/style",
+        "@glaze/tile",
+        "@glaze/tokens",
+        "@glaze/waterfall-chart"
+      ],
+      "categories": [
+        "cards",
+        "charts",
+        "size-l"
+      ],
+      "files": [
+        {
+          "path": "registry/glaze/cards/waterfall-chart-card.tsx",
+          "type": "registry:component",
+          "target": "components/cards/waterfall-chart-card.tsx"
+        }
+      ]
+    },
+    {
+      "name": "sankey-flow-card",
+      "type": "registry:component",
+      "title": "L26 桑基流向 (SankeyFlowCard)",
+      "description": "桑基流向（L26 · 尺寸 L）— 多级节点与流向宽带 · 路径转化与成本分摊",
+      "dependencies": [
+        "cn"
+      ],
+      "registryDependencies": [
+        "@glaze/sankey-chart",
+        "@glaze/style",
+        "@glaze/tile",
+        "@glaze/tokens"
+      ],
+      "categories": [
+        "cards",
+        "charts",
+        "size-l"
+      ],
+      "files": [
+        {
+          "path": "registry/glaze/cards/sankey-flow-card.tsx",
+          "type": "registry:component",
+          "target": "components/cards/sankey-flow-card.tsx"
+        }
+      ]
+    },
+    {
+      "name": "treemap-card",
+      "type": "registry:component",
+      "title": "L27 矩形树图 (TreemapCard)",
+      "description": "矩形树图（L27 · 尺寸 L）— 层级面积占比块 · 容量/市值/成本构成",
+      "dependencies": [
+        "cn"
+      ],
+      "registryDependencies": [
+        "@glaze/style",
+        "@glaze/tile",
+        "@glaze/tokens",
+        "@glaze/treemap-chart"
+      ],
+      "categories": [
+        "cards",
+        "charts",
+        "size-l"
+      ],
+      "files": [
+        {
+          "path": "registry/glaze/cards/treemap-card.tsx",
+          "type": "registry:component",
+          "target": "components/cards/treemap-card.tsx"
+        }
+      ]
+    },
+    {
+      "name": "ai-trace-waterfall-card",
+      "type": "registry:component",
+      "title": "L28 AI 链路瀑布 (AiTraceWaterfallCard)",
+      "description": "AI 链路瀑布（L28 · 尺寸 L）— 多阶段 Span 耗时瀑布 · 点击检视详情",
+      "dependencies": [
+        "cn"
+      ],
+      "registryDependencies": [
+        "@glaze/ai-trace-waterfall",
+        "@glaze/style",
+        "@glaze/tile",
+        "@glaze/tokens"
+      ],
+      "categories": [
+        "cards",
+        "ai",
+        "size-l"
+      ],
+      "files": [
+        {
+          "path": "registry/glaze/cards/ai-trace-waterfall-card.tsx",
+          "type": "registry:component",
+          "target": "components/cards/ai-trace-waterfall-card.tsx"
+        }
+      ]
+    },
+    {
+      "name": "json-inspector-card",
+      "type": "registry:component",
+      "title": "L29 JSON 检视 (JsonInspectorCard)",
+      "description": "JSON 检视（L29 · 尺寸 L）— 结构化可折叠 JSON 树 · 一键复制载荷",
+      "dependencies": [
+        "cn"
+      ],
+      "registryDependencies": [
+        "@glaze/copy-button",
+        "@glaze/hue-tag",
+        "@glaze/json-viewer",
+        "@glaze/style",
+        "@glaze/tile",
+        "@glaze/tokens"
+      ],
+      "categories": [
+        "cards",
+        "ops",
+        "size-l"
+      ],
+      "files": [
+        {
+          "path": "registry/glaze/cards/json-inspector-card.tsx",
+          "type": "registry:component",
+          "target": "components/cards/json-inspector-card.tsx"
+        }
+      ]
+    },
+    {
+      "name": "live-log-card",
+      "type": "registry:component",
+      "title": "L30 实时日志流 (LiveLogCard)",
+      "description": "实时日志流（L30 · 尺寸 L）— 深色等宽日志流 · 级别筛选 · 暂停与清空",
+      "dependencies": [
+        "@phosphor-icons/react",
+        "cn"
+      ],
+      "registryDependencies": [
+        "@glaze/button",
+        "@glaze/status-dot",
+        "@glaze/style",
+        "@glaze/tile",
+        "@glaze/tokens"
+      ],
+      "categories": [
+        "cards",
+        "ops",
+        "size-l"
+      ],
+      "files": [
+        {
+          "path": "registry/glaze/cards/live-log-card.tsx",
+          "type": "registry:component",
+          "target": "components/cards/live-log-card.tsx"
+        }
+      ]
+    },
+    {
+      "name": "pnl-calendar-card",
+      "type": "registry:component",
+      "title": "L31 收益日历 (PnlCalendarCard)",
+      "description": "收益日历（L31 · 尺寸 L）— 月历每日红绿盈亏热力 · 胜率与月度净收益",
+      "dependencies": [
+        "cn"
+      ],
+      "registryDependencies": [
+        "@glaze/finance",
+        "@glaze/style",
+        "@glaze/tile",
+        "@glaze/tokens"
+      ],
+      "categories": [
+        "cards",
+        "finance",
+        "size-l"
+      ],
+      "files": [
+        {
+          "path": "registry/glaze/cards/pnl-calendar-card.tsx",
+          "type": "registry:component",
+          "target": "components/cards/pnl-calendar-card.tsx"
+        }
+      ]
+    },
+    {
+      "name": "holdings-card",
+      "type": "registry:component",
+      "title": "L32 持仓明细 (HoldingsCard)",
+      "description": "持仓明细（L32 · 尺寸 L）— 持仓数量 · 成本/现价 · 浮动盈亏 · 仓位权重条",
+      "dependencies": [
+        "cn"
+      ],
+      "registryDependencies": [
+        "@glaze/finance",
+        "@glaze/style",
+        "@glaze/tile",
+        "@glaze/tokens"
+      ],
+      "categories": [
+        "cards",
+        "finance",
+        "size-l"
+      ],
+      "files": [
+        {
+          "path": "registry/glaze/cards/holdings-card.tsx",
+          "type": "registry:component",
+          "target": "components/cards/holdings-card.tsx"
+        }
+      ]
+    },
+    {
+      "name": "onboarding-checklist-card",
+      "type": "registry:component",
+      "title": "L33 入门引导 (OnboardingChecklistCard)",
+      "description": "入门引导（L33 · 尺寸 L）— 总体激活进度条 · 交互式步骤清单与快捷动作",
+      "dependencies": [
+        "@phosphor-icons/react",
+        "cn"
+      ],
+      "registryDependencies": [
+        "@glaze/button",
+        "@glaze/checkbox",
+        "@glaze/progress",
+        "@glaze/style",
+        "@glaze/tile",
+        "@glaze/tokens"
+      ],
+      "categories": [
+        "cards",
+        "workspace",
+        "size-l"
+      ],
+      "files": [
+        {
+          "path": "registry/glaze/cards/onboarding-checklist-card.tsx",
+          "type": "registry:component",
+          "target": "components/cards/onboarding-checklist-card.tsx"
+        }
+      ]
+    },
+    {
+      "name": "geo-region-card",
+      "type": "registry:component",
+      "title": "L34 区域分布 (GeoRegionCard)",
+      "description": "区域分布（L34 · 尺寸 L）— 区域代码徽章 · 比例进度条 · 数值与同比变化",
+      "dependencies": [
+        "cn"
+      ],
+      "registryDependencies": [
+        "@glaze/status-pill",
+        "@glaze/style",
+        "@glaze/tile",
+        "@glaze/tokens"
+      ],
+      "categories": [
+        "cards",
+        "charts",
+        "size-l"
+      ],
+      "files": [
+        {
+          "path": "registry/glaze/cards/geo-region-card.tsx",
+          "type": "registry:component",
+          "target": "components/cards/geo-region-card.tsx"
+        }
+      ]
+    },
+    {
       "name": "data-table-card",
       "type": "registry:component",
       "title": "F1 数据表格 (DataTableCard)",
-      "description": "数据表格（F1 · 尺寸 F）— 基于 TanStack DataTable 的排序、搜索、筛选与列显隐通栏卡",
+      "description": "数据表格（F1 · 尺寸 F）— 排序、搜索、筛选与列显隐通栏表",
+      "dependencies": [
+        "cn"
+      ],
       "registryDependencies": [
         "@glaze/avatar",
         "@glaze/data-table",
         "@glaze/hue-tag",
         "@glaze/progress",
         "@glaze/status-pill",
-        "@glaze/style",
         "@glaze/table",
         "@glaze/tile",
         "@glaze/tokens"
       ],
       "categories": [
         "cards",
-        "data-views",
+        "workspace",
         "size-f"
       ],
       "files": [
@@ -35469,7 +36125,8 @@
       "title": "F2 层级结构 (HierarchyCard)",
       "description": "层级结构（F2 · 尺寸 F）— 根节点 · 多分支节点树",
       "dependencies": [
-        "@phosphor-icons/react"
+        "@phosphor-icons/react",
+        "cn"
       ],
       "registryDependencies": [
         "@glaze/hue-tag",
@@ -35482,7 +36139,7 @@
       ],
       "categories": [
         "cards",
-        "data-views",
+        "ops",
         "size-f"
       ],
       "files": [
@@ -35498,6 +36155,9 @@
       "type": "registry:component",
       "title": "F3 阶段时间轴 (PhaseTimelineCard)",
       "description": "阶段时间轴（F3 · 尺寸 F）— 横向里程碑节点连线",
+      "dependencies": [
+        "cn"
+      ],
       "registryDependencies": [
         "@glaze/style",
         "@glaze/tile",
@@ -35505,7 +36165,7 @@
       ],
       "categories": [
         "cards",
-        "data-views",
+        "workspace",
         "size-f"
       ],
       "files": [
@@ -35517,33 +36177,13 @@
       ]
     },
     {
-      "name": "distribution-bus-card",
-      "type": "registry:component",
-      "title": "F4 占比分布 (DistributionBusCard)",
-      "description": "占比分布（F4 · 尺寸 F）— 横向占比分布与节点明细",
-      "registryDependencies": [
-        "@glaze/style",
-        "@glaze/tile",
-        "@glaze/tokens"
-      ],
-      "categories": [
-        "cards",
-        "data-views",
-        "size-f"
-      ],
-      "files": [
-        {
-          "path": "registry/glaze/cards/distribution-bus-card.tsx",
-          "type": "registry:component",
-          "target": "components/cards/distribution-bus-card.tsx"
-        }
-      ]
-    },
-    {
       "name": "kpi-strip-card",
       "type": "registry:component",
-      "title": "F5 指标带 (KpiStripCard)",
-      "description": "指标带（F5 · 尺寸 F）— 4 列通栏大数字与环比",
+      "title": "F4 指标带 (KpiStripCard)",
+      "description": "指标带（F4 · 尺寸 F）— 4 列通栏大数字与环比",
+      "dependencies": [
+        "cn"
+      ],
       "registryDependencies": [
         "@glaze/status-pill",
         "@glaze/style",
@@ -35566,10 +36206,11 @@
     {
       "name": "pricing-plans-card",
       "type": "registry:component",
-      "title": "F6 定价方案 (PricingPlansCard)",
-      "description": "定价方案（F6 · 尺寸 F）— 3 栏方案对比 · 推荐高亮",
+      "title": "F5 定价方案 (PricingPlansCard)",
+      "description": "定价方案（F5 · 尺寸 F）— 3 栏方案对比 · 推荐高亮",
       "dependencies": [
-        "@phosphor-icons/react"
+        "@phosphor-icons/react",
+        "cn"
       ],
       "registryDependencies": [
         "@glaze/button",
@@ -35580,7 +36221,7 @@
       ],
       "categories": [
         "cards",
-        "data-views",
+        "commerce",
         "size-f"
       ],
       "files": [
@@ -35594,8 +36235,11 @@
     {
       "name": "service-status-matrix-card",
       "type": "registry:component",
-      "title": "F7 服务状态 (ServiceStatusMatrixCard)",
-      "description": "服务状态（F7 · 尺寸 F）— 多服务可用性条与状态胶囊",
+      "title": "F6 服务状态 (ServiceStatusMatrixCard)",
+      "description": "服务状态（F6 · 尺寸 F）— 多服务可用性条与状态胶囊",
+      "dependencies": [
+        "cn"
+      ],
       "registryDependencies": [
         "@glaze/status-pill",
         "@glaze/style",
@@ -35618,8 +36262,11 @@
     {
       "name": "gantt-schedule-card",
       "type": "registry:component",
-      "title": "F8 甘特图 (GanttScheduleCard)",
-      "description": "甘特图（F8 · 尺寸 F）— 多泳道时间条 · 负责人",
+      "title": "F7 甘特图 (GanttScheduleCard)",
+      "description": "甘特图（F7 · 尺寸 F）— 多泳道时间条 · 负责人",
+      "dependencies": [
+        "cn"
+      ],
       "registryDependencies": [
         "@glaze/style",
         "@glaze/tile",
@@ -35627,7 +36274,7 @@
       ],
       "categories": [
         "cards",
-        "data-views",
+        "workspace",
         "size-f"
       ],
       "files": [
@@ -35641,8 +36288,11 @@
     {
       "name": "release-changelog-card",
       "type": "registry:component",
-      "title": "F9 版本记录 (ReleaseChangelogCard)",
-      "description": "版本记录（F9 · 尺寸 F）— 3 列版本卡片 · 亮点列表",
+      "title": "F8 版本记录 (ReleaseChangelogCard)",
+      "description": "版本记录（F8 · 尺寸 F）— 3 列版本卡片 · 亮点列表",
+      "dependencies": [
+        "cn"
+      ],
       "registryDependencies": [
         "@glaze/hue-tag",
         "@glaze/style",
@@ -35651,7 +36301,7 @@
       ],
       "categories": [
         "cards",
-        "data-views",
+        "ops",
         "size-f"
       ],
       "files": [
@@ -35665,17 +36315,21 @@
     {
       "name": "resource-allocation-card",
       "type": "registry:component",
-      "title": "F10 资源分配 (ResourceAllocationCard)",
-      "description": "资源分配（F10 · 尺寸 F）— 堆叠占比条 · 4 部门配额与头像",
+      "title": "F9 资源分配 (ResourceAllocationCard)",
+      "description": "资源分配（F9 · 尺寸 F）— 堆叠占比条 · 4 部门配额与头像",
+      "dependencies": [
+        "cn"
+      ],
       "registryDependencies": [
         "@glaze/avatar",
+        "@glaze/progress",
         "@glaze/style",
         "@glaze/tile",
         "@glaze/tokens"
       ],
       "categories": [
         "cards",
-        "data-views",
+        "metrics",
         "size-f"
       ],
       "files": [
@@ -35689,10 +36343,11 @@
     {
       "name": "command-palette-bar-card",
       "type": "registry:component",
-      "title": "F11 命令栏 (CommandPaletteBarCard)",
-      "description": "命令栏（F11 · 尺寸 F）— 深色命令输入 · ⌘K CommandDialog 弹窗",
+      "title": "F10 命令栏 (CommandPaletteBarCard)",
+      "description": "命令栏（F10 · 尺寸 F）— 深色命令输入 · ⌘K 弹窗",
       "dependencies": [
-        "@phosphor-icons/react"
+        "@phosphor-icons/react",
+        "cn"
       ],
       "registryDependencies": [
         "@glaze/command",
@@ -35718,8 +36373,11 @@
     {
       "name": "metric-comparison-table-card",
       "type": "registry:component",
-      "title": "F12 指标对比表 (MetricComparisonTableCard)",
-      "description": "指标对比表（F12 · 尺寸 F）— 横向指标矩阵 · 最优值高亮",
+      "title": "F11 指标对比表 (MetricComparisonTableCard)",
+      "description": "指标对比表（F11 · 尺寸 F）— 横向指标矩阵 · 最优值高亮",
+      "dependencies": [
+        "cn"
+      ],
       "registryDependencies": [
         "@glaze/style",
         "@glaze/tile",
@@ -35727,7 +36385,7 @@
       ],
       "categories": [
         "cards",
-        "data-views",
+        "metrics",
         "size-f"
       ],
       "files": [
@@ -35741,8 +36399,11 @@
     {
       "name": "interactive-analytics-card",
       "type": "registry:component",
-      "title": "F13 多视图趋势 (InteractiveAnalyticsCard)",
-      "description": "多视图趋势（F13 · 尺寸 F）— 面积/折线/柱状即时切换 · 3 KPI 摘要带",
+      "title": "F12 多视图趋势 (InteractiveAnalyticsCard)",
+      "description": "多视图趋势（F12 · 尺寸 F）— 面积/折线/柱状即时切换 · 3 KPI 摘要带",
+      "dependencies": [
+        "cn"
+      ],
       "registryDependencies": [
         "@glaze/area-chart",
         "@glaze/bar-chart",
@@ -35767,36 +36428,13 @@
       ]
     },
     {
-      "name": "composed-overview-card",
-      "type": "registry:component",
-      "title": "F14 全年经营总览 (ComposedOverviewCard)",
-      "description": "全年经营总览（F14 · 尺寸 F）— 12 月柱状 + 面积 + 折线双轴全景",
-      "registryDependencies": [
-        "@glaze/composed-chart",
-        "@glaze/style",
-        "@glaze/tile",
-        "@glaze/tokens"
-      ],
-      "categories": [
-        "cards",
-        "charts",
-        "size-f"
-      ],
-      "files": [
-        {
-          "path": "registry/glaze/cards/composed-overview-card.tsx",
-          "type": "registry:component",
-          "target": "components/cards/composed-overview-card.tsx"
-        }
-      ]
-    },
-    {
       "name": "ai-workspace-console-card",
       "type": "registry:component",
-      "title": "F15 AI 代码工作区 (AiWorkspaceConsoleCard)",
-      "description": "AI 代码工作区（F15 · 尺寸 F）— 变更文件树 · 代码/Diff 审查 · 终端输出",
+      "title": "F13 AI 代码工作区 (AiWorkspaceConsoleCard)",
+      "description": "AI 代码工作区（F13 · 尺寸 F）— 变更文件树 · 代码/Diff 审查 · 终端输出",
       "dependencies": [
-        "@phosphor-icons/react"
+        "@phosphor-icons/react",
+        "cn"
       ],
       "registryDependencies": [
         "@glaze/ai-artifact",
@@ -35825,10 +36463,11 @@
     {
       "name": "ai-model-eval-card",
       "type": "registry:component",
-      "title": "F16 模型评测 (AiModelEvalCard)",
-      "description": "模型评测（F16 · 尺寸 F）— 延迟/吞吐/推理得分对比 · 一键切换主路由",
+      "title": "F14 模型评测 (AiModelEvalCard)",
+      "description": "模型评测（F14 · 尺寸 F）— 延迟/吞吐/推理得分对比 · 一键切换主路由",
       "dependencies": [
-        "@phosphor-icons/react"
+        "@phosphor-icons/react",
+        "cn"
       ],
       "registryDependencies": [
         "@glaze/ai-context-meter",
@@ -35855,10 +36494,11 @@
     {
       "name": "topology-map-card",
       "type": "registry:component",
-      "title": "F17 网络拓扑 (TopologyMapCard)",
-      "description": "网络拓扑（F17 · 尺寸 F）— 实时流量连线 · 上下游路径追踪 · 缩放工具栏",
+      "title": "F15 网络拓扑 (TopologyMapCard)",
+      "description": "网络拓扑（F15 · 尺寸 F）— 实时流量连线 · 上下游路径追踪 · 缩放工具栏",
       "dependencies": [
-        "@phosphor-icons/react"
+        "@phosphor-icons/react",
+        "cn"
       ],
       "registryDependencies": [
         "@glaze/button",
@@ -35887,8 +36527,11 @@
     {
       "name": "split-compare-card",
       "type": "registry:component",
-      "title": "F18 分栏对比 (SplitCompareCard)",
-      "description": "分栏对比（F18 · 尺寸 F）— 基于 Resizable 的双版本灰度配置与指标拖拽对照",
+      "title": "F16 分栏对比 (SplitCompareCard)",
+      "description": "分栏对比（F16 · 尺寸 F）— 双版本灰度配置与指标拖拽对照",
+      "dependencies": [
+        "cn"
+      ],
       "registryDependencies": [
         "@glaze/hue-tag",
         "@glaze/resizable",
@@ -35899,7 +36542,7 @@
       ],
       "categories": [
         "cards",
-        "data-views",
+        "ops",
         "size-f"
       ],
       "files": [
@@ -35913,10 +36556,11 @@
     {
       "name": "social-hub-banner-card",
       "type": "registry:component",
-      "title": "F19 社交主页 (SocialHubBannerCard)",
-      "description": "社交主页（F19 · 尺寸 F）— 创作者名片 · 全网粉丝汇总 · 4 列平台状态与粉丝矩阵",
+      "title": "F17 社交主页 (SocialHubBannerCard)",
+      "description": "社交主页（F17 · 尺寸 F）— 创作者名片 · 全网粉丝汇总 · 4 列平台矩阵 · 精选条",
       "dependencies": [
-        "@phosphor-icons/react"
+        "@phosphor-icons/react",
+        "cn"
       ],
       "registryDependencies": [
         "@glaze/avatar",
@@ -35945,11 +36589,15 @@
     {
       "name": "stock-screener-card",
       "type": "registry:component",
-      "title": "F20 行情筛选 (StockScreenerCard)",
-      "description": "行情筛选（F20 · 尺寸 F）— 搜索 + 板块筛选 · 现价/涨跌幅/成交量/市值/市盈率 · 近 7 日走势 · 分页",
+      "title": "F18 行情筛选 (StockScreenerCard)",
+      "description": "行情筛选（F18 · 尺寸 F）— 搜索 + 板块筛选 · 多维行情指标 · 近 7 日走势 · 分页",
+      "dependencies": [
+        "cn"
+      ],
       "registryDependencies": [
         "@glaze/data-table",
         "@glaze/empty-state",
+        "@glaze/finance",
         "@glaze/hue-tag",
         "@glaze/spark-chart",
         "@glaze/status-pill",
@@ -35973,8 +36621,8 @@
     {
       "name": "ticker-tape-card",
       "type": "registry:component",
-      "title": "F21 行情跑马灯 (TickerTapeCard)",
-      "description": "行情跑马灯（F21 · 尺寸 F）— 实时标签胶囊 + 状态点 · 无缝循环行情带 · 两端渐隐",
+      "title": "F19 行情跑马灯 (TickerTapeCard)",
+      "description": "行情跑马灯（F19 · 尺寸 F）— 实时标签胶囊 + 状态点 · 无缝循环行情带",
       "dependencies": [
         "@phosphor-icons/react",
         "cn"
@@ -35994,6 +36642,62 @@
           "path": "registry/glaze/cards/ticker-tape-card.tsx",
           "type": "registry:component",
           "target": "components/cards/ticker-tape-card.tsx"
+        }
+      ]
+    },
+    {
+      "name": "cohort-retention-card",
+      "type": "registry:component",
+      "title": "F20 留存矩阵 (CohortRetentionCard)",
+      "description": "留存矩阵（F20 · 尺寸 F）— 按周/月群组色阶留存热力表",
+      "dependencies": [
+        "cn"
+      ],
+      "registryDependencies": [
+        "@glaze/style",
+        "@glaze/tile",
+        "@glaze/tokens"
+      ],
+      "categories": [
+        "cards",
+        "charts",
+        "size-f"
+      ],
+      "files": [
+        {
+          "path": "registry/glaze/cards/cohort-retention-card.tsx",
+          "type": "registry:component",
+          "target": "components/cards/cohort-retention-card.tsx"
+        }
+      ]
+    },
+    {
+      "name": "pipeline-run-card",
+      "type": "registry:component",
+      "title": "F21 CI/CD 流水线 (PipelineRunCard)",
+      "description": "CI/CD 流水线（F21 · 尺寸 F）— 多阶段构建部署链条 · 耗时状态与重试按钮",
+      "dependencies": [
+        "@phosphor-icons/react",
+        "cn"
+      ],
+      "registryDependencies": [
+        "@glaze/button",
+        "@glaze/hue-tag",
+        "@glaze/status-pill",
+        "@glaze/style",
+        "@glaze/tile",
+        "@glaze/tokens"
+      ],
+      "categories": [
+        "cards",
+        "ops",
+        "size-f"
+      ],
+      "files": [
+        {
+          "path": "registry/glaze/cards/pipeline-run-card.tsx",
+          "type": "registry:component",
+          "target": "components/cards/pipeline-run-card.tsx"
         }
       ]
     },
@@ -36044,7 +36748,7 @@
         "@glaze/grid",
         "@glaze/metric-card",
         "@glaze/segmented-control",
-        "@glaze/spark-area-card",
+        "@glaze/spark-metric-card",
         "@glaze/status-card",
         "@glaze/style",
         "@glaze/toast"
@@ -36250,7 +36954,7 @@
         "@glaze/hue-tag",
         "@glaze/input",
         "@glaze/members-card",
-        "@glaze/quota-card",
+        "@glaze/progress-card",
         "@glaze/select",
         "@glaze/status-pill",
         "@glaze/style",
@@ -36510,9 +37214,9 @@
       ],
       "registryDependencies": [
         "@glaze/grid",
-        "@glaze/market-index-card",
         "@glaze/market-movers-card",
         "@glaze/market-sentiment-card",
+        "@glaze/quote-card",
         "@glaze/sector-heatmap-card",
         "@glaze/segmented-control",
         "@glaze/status-pill",
@@ -36548,10 +37252,9 @@
         "@glaze/bank-card-card",
         "@glaze/button",
         "@glaze/grid",
-        "@glaze/market-index-card",
         "@glaze/portfolio-summary-card",
+        "@glaze/quote-card",
         "@glaze/segmented-control",
-        "@glaze/stock-quote-card",
         "@glaze/style",
         "@glaze/tile",
         "@glaze/toast",
@@ -36904,7 +37607,7 @@
       "description": "订单表格、商机看板和转化漏斗三个视图。",
       "registryDependencies": [
         "@glaze/avatar",
-        "@glaze/composed-revenue-card",
+        "@glaze/composed-chart-card",
         "@glaze/data-management-block",
         "@glaze/funnel-card",
         "@glaze/hue-tag",
@@ -37023,7 +37726,6 @@
         "@glaze/count-badge",
         "@glaze/data-table",
         "@glaze/dialog",
-        "@glaze/dual-series-trend-card",
         "@glaze/event-timeline-card",
         "@glaze/field",
         "@glaze/funnel-card",
@@ -37036,12 +37738,13 @@
         "@glaze/kbd",
         "@glaze/kpi-strip-card",
         "@glaze/leaderboard-card",
+        "@glaze/line-trend-card",
         "@glaze/members-card",
         "@glaze/menu",
         "@glaze/metric-card",
         "@glaze/popover",
         "@glaze/progress",
-        "@glaze/quota-card",
+        "@glaze/progress-card",
         "@glaze/resource-allocation-card",
         "@glaze/segmented-control",
         "@glaze/select",
@@ -37214,7 +37917,7 @@
         "@glaze/button",
         "@glaze/dialog",
         "@glaze/disk-temp-card",
-        "@glaze/distribution-bus-card",
+        "@glaze/distribution-bar-card",
         "@glaze/dot-matrix-card",
         "@glaze/feature-icon",
         "@glaze/field",
@@ -37358,21 +38061,21 @@
       "registryDependencies": [
         "@glaze/budget-meter-card",
         "@glaze/button",
-        "@glaze/composed-revenue-card",
-        "@glaze/currency-card",
-        "@glaze/dual-series-trend-card",
+        "@glaze/composed-chart-card",
+        "@glaze/distribution-bar-card",
         "@glaze/funnel-card",
         "@glaze/grid",
         "@glaze/grouped-bar-chart-card",
         "@glaze/interactive-analytics-card",
         "@glaze/kpi-strip-card",
         "@glaze/leaderboard-card",
+        "@glaze/line-trend-card",
         "@glaze/metric-comparison-table-card",
+        "@glaze/multi-metric-card",
         "@glaze/pricing-plans-card",
+        "@glaze/quote-card",
         "@glaze/rating-card",
-        "@glaze/revenue-breakdown-card",
         "@glaze/select",
-        "@glaze/spark-metric-row-card",
         "@glaze/style",
         "@glaze/toast"
       ],
@@ -37399,14 +38102,14 @@
         "@glaze/clock-card",
         "@glaze/countdown-card",
         "@glaze/flight-route-card",
-        "@glaze/gallery-mosaic-card",
+        "@glaze/gallery-showcase-card",
         "@glaze/grid",
         "@glaze/habit-tracker-card",
         "@glaze/health-pulse-card",
         "@glaze/media-player-card",
         "@glaze/mini-calendar-day-card",
         "@glaze/pomodoro-card",
-        "@glaze/profile-summary-card",
+        "@glaze/profile-card",
         "@glaze/quick-note-card",
         "@glaze/streak-card",
         "@glaze/style",
@@ -37438,8 +38141,9 @@
         "@glaze/gauge-card",
         "@glaze/grid",
         "@glaze/incident-log-card",
+        "@glaze/line-trend-card",
         "@glaze/multi-radar-compare-card",
-        "@glaze/quota-card",
+        "@glaze/progress-card",
         "@glaze/release-changelog-card",
         "@glaze/resource-allocation-card",
         "@glaze/scatter-bubble-card",
@@ -37448,7 +38152,6 @@
         "@glaze/service-status-matrix-card",
         "@glaze/status-pill",
         "@glaze/style",
-        "@glaze/target-line-card",
         "@glaze/toast",
         "@glaze/uptime-strip-card"
       ],
@@ -37519,11 +38222,11 @@
         "@glaze/button",
         "@glaze/donut-chart-card",
         "@glaze/drawer",
-        "@glaze/dual-series-trend-card",
         "@glaze/funnel-card",
         "@glaze/grid",
         "@glaze/kpi-strip-card",
         "@glaze/leaderboard-card",
+        "@glaze/line-trend-card",
         "@glaze/metric-card",
         "@glaze/progress-card",
         "@glaze/rating-card",

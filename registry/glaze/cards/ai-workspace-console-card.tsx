@@ -1,4 +1,5 @@
 import * as React from 'react'
+import { cn } from 'cn'
 import { FileCode } from '@phosphor-icons/react'
 import {
   AiArtifact,
@@ -22,7 +23,7 @@ import {
 import { CopyButton } from '@/components/ui/copy-button'
 import { HueTag } from '@/components/ui/hue-tag'
 import { StatusPill } from '@/components/ui/status-pill'
-import { Tile } from '@/components/ui/tile'
+import { Tile, type CardTileProps } from '@/components/ui/tile'
 import {
   TreeView,
   TreeViewItem,
@@ -46,7 +47,7 @@ export interface AiWorkspaceFileEntry {
   diff?: boolean
 }
 
-export interface AiWorkspaceConsoleCardProps {
+export interface AiWorkspaceConsoleCardProps extends CardTileProps {
   title?: string
   subtitle?: string
   tree: AiWorkspaceTreeNode[]
@@ -66,6 +67,9 @@ export function AiWorkspaceConsoleCard({
   terminalCommand = 'pnpm run typecheck && pnpm test',
   terminalOutput = '✓ 0 TypeScript diagnostics\n✓ 42/42 assertions passed in 1.18s',
   tone = 'white',
+  size = 'f',
+  className,
+  ...props
 }: AiWorkspaceConsoleCardProps) {
   const [selectedPath, setSelectedPath] = React.useState(defaultPath)
   const activeFile = files[selectedPath] ?? Object.values(files)[0]
@@ -109,11 +113,11 @@ export function AiWorkspaceConsoleCard({
   }
 
   return (
-    <Tile size="f" tone={tone} className="gap-4">
+    <Tile size={size} tone={tone} className={cn('gap-4', className)} data-slot="ai-workspace-console-card" {...props}>
       <div className="flex flex-wrap items-center justify-between gap-2">
         <div>
           <span className="font-glaze-display text-[22px] font-semibold">{title}</span>
-          {subtitle && <p className="m-0 mt-0.5 text-[14px] text-glaze-n600">{subtitle}</p>}
+          {subtitle && <p className="m-0 mt-0.5 text-[14px] text-(--tile-soft)">{subtitle}</p>}
         </div>
         <div className="flex items-center gap-2">
           <HueTag hue="mint" size="sm">

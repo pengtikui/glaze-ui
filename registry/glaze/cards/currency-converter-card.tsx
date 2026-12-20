@@ -1,4 +1,5 @@
 import * as React from 'react'
+import { cn } from 'cn'
 import { ArrowsLeftRight } from '@phosphor-icons/react'
 import { Button } from '@/components/ui/button'
 import {
@@ -8,7 +9,7 @@ import {
   InputGroupText,
 } from '@/components/ui/input'
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select'
-import { Tile } from '@/components/ui/tile'
+import { Tile, type CardTileProps } from '@/components/ui/tile'
 import { TILE_THEMES, type TileTone, glass } from '@/lib/tokens'
 
 export interface CurrencyConverterCurrency {
@@ -27,7 +28,7 @@ export interface CurrencyConverterState {
   result: number
 }
 
-export interface CurrencyConverterCardProps {
+export interface CurrencyConverterCardProps extends CardTileProps {
   title?: string
   currencies: CurrencyConverterCurrency[]
   /** Initial source currency code. */
@@ -65,6 +66,9 @@ export function CurrencyConverterCard({
   updatedAt,
   onChange,
   tone = 'white',
+  size = 'w',
+  className,
+  ...props
 }: CurrencyConverterCardProps) {
   const theme = TILE_THEMES[tone]
   const [from, setFrom] = React.useState(defaultFrom)
@@ -102,7 +106,7 @@ export function CurrencyConverterCard({
   const pastel = !theme.dark && theme.id !== 'white'
 
   return (
-    <Tile size="w" tone={tone} className="gap-3">
+    <Tile size={size} tone={tone} className={cn('gap-3', className)} data-slot="currency-converter-card" {...props}>
       <div className="flex items-center justify-between gap-2">
         <span className="truncate text-[14px] font-medium" style={{ color: theme.soft }}>
           {title}

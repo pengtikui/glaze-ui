@@ -1,11 +1,12 @@
 import * as React from 'react'
+import { cn } from 'cn'
 import { ArrowUpRight, BookmarkSimple, ChatCircle, Eye, Heart, PushPin, Repeat } from '@phosphor-icons/react'
-import { Tile } from '@/components/ui/tile'
+import { Tile, type CardTileProps } from '@/components/ui/tile'
 import { PRESS_CLASS } from '@/lib/motion'
 import { SocialPlatformBadge, type SocialPlatformId } from '@/lib/social'
 import { alpha, HUE_PALETTES, TILE_THEMES, type TileTone, glass } from '@/lib/tokens'
 
-export interface SocialPostHighlightCardProps {
+export interface SocialPostHighlightCardProps extends Omit<CardTileProps, 'content'> {
   /** 社交平台预设（支持 X、小红书、微博、即刻、Threads、Bluesky、知乎等 65 个平台） */
   platform?: SocialPlatformId
   /** 作者展示名 */
@@ -48,6 +49,9 @@ export function SocialPostHighlightCard({
   href,
   onLikeChange,
   tone = 'white',
+  size = 'w',
+  className,
+  ...props
 }: SocialPostHighlightCardProps) {
   const [liked, setLiked] = React.useState(false)
   const [saved, setSaved] = React.useState(false)
@@ -68,7 +72,7 @@ export function SocialPostHighlightCard({
   }
 
   return (
-    <Tile size="w" tone={tone} className="justify-between gap-3">
+    <Tile size={size} tone={tone} className={cn('justify-between gap-3', className)} data-slot="social-post-highlight-card" {...props}>
       <div className="flex items-center justify-between gap-3">
         <div className="flex min-w-0 items-center gap-2.5">
           <SocialPlatformBadge platform={platform} size="sm" />

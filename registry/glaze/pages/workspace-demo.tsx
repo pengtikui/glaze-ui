@@ -358,8 +358,8 @@ export function WorkspaceDemoPage() {
 
         <CalendarCard
           tone="lilac"
-          initialYear={2026}
-          initialMonth={11}
+          defaultYear={2026}
+          defaultMonth={11}
           todayDay={27}
           eventDays={[5, 12, 18, 20, 27, 29]}
         />

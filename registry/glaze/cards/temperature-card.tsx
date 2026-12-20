@@ -1,22 +1,50 @@
 import * as React from 'react'
+import { cn } from 'cn'
 import { Minus, Plus } from '@phosphor-icons/react'
-import { Tile } from '@/components/ui/tile'
+import { Tile, type CardTileProps } from '@/components/ui/tile'
 import { PRESS_CLASS } from '@/lib/motion'
 import { alpha, TILE_THEMES, type TileTone, glass } from '@/lib/tokens'
 
+export interface TemperatureCardProps extends CardTileProps {
+  /** 房间或设备名称 */
+  room: string
+  /** 受控目标温度 */
+  value?: number
+  /** 默认目标温度 */
+  defaultValue?: number
+  /** 最低温度 */
+  min?: number
+  /** 最高温度 */
+  max?: number
+  /** 温度变更回调 */
+  onValueChange?: (temp: number) => void
+  /** 运行模式文案，如 `制冷`、`制热` */
+  mode?: string
+}
+
 export function TemperatureCard({
   room,
-  initialTemp = 23,
+  value: controlledValue,
+  defaultValue = 23,
+  min = 16,
+  max = 30,
+  onValueChange,
   mode = '制冷',
   tone = 'aqua',
-}: {
-  room: string
-  initialTemp?: number
-  mode?: string
-  tone?: TileTone
-}) {
-  const [target, setTarget] = React.useState(initialTemp)
+  size = 's',
+  className,
+  ...props
+}: TemperatureCardProps) {
+  const [innerValue, setInnerValue] = React.useState(defaultValue)
+  const target = controlledValue ?? innerValue
   const theme = TILE_THEMES[tone]
+
+  const updateTemp = (next: number) => {
+    const clamped = Math.max(min, Math.min(max, next))
+    if (controlledValue === undefined) setInnerValue(clamped)
+    onValueChange?.(clamped)
+  }
+
   const btnStyle: React.CSSProperties = {
     backgroundColor: theme.dark
       ? alpha(theme.ink, 16)
@@ -26,7 +54,7 @@ export function TemperatureCard({
     color: theme.ink,
   }
   return (
-    <Tile size="s" tone={tone} className="justify-between">
+    <Tile size={size} tone={tone} className={cn('justify-between', className)} data-slot="temperature-card" {...props}>
       <div className="flex items-center justify-between gap-2">
         <span className="truncate text-[14px] font-medium" style={{ color: theme.soft }}>
           {room}
@@ -41,27 +69,27 @@ export function TemperatureCard({
       <div className="flex items-center justify-between gap-2">
         <button
           type="button"
-          onClick={() => setTarget((v) => Math.max(16, v - 1))}
-          className={`inline-flex h-9 w-9 shrink-0 cursor-pointer items-center justify-center rounded-full hover:brightness-95 ${PRESS_CLASS}`}
+          onClick={() => updateTemp(target - 1)}
+          className={`inline-flex h-9 w-9 shrink-0 cursor-pointer items-center justify-center rounded-full hover:brightness-95 glaze-focus ${PRESS_CLASS}`}
           style={btnStyle}
           aria-label="降低温度"
         >
           <Minus size={14} weight="bold" />
         </button>
-        <div className="font-glaze-display text-[48px] leading-none font-bold tracking-[-0.03em] whitespace-nowrap">
+        <div className="font-glaze-display text-[48px] leading-none font-bold tracking-[-0.03em] whitespace-nowrap tabular-nums">
           {target}°
         </div>
         <button
           type="button"
-          onClick={() => setTarget((v) => Math.min(30, v + 1))}
-          className={`inline-flex h-9 w-9 shrink-0 cursor-pointer items-center justify-center rounded-full hover:brightness-95 ${PRESS_CLASS}`}
+          onClick={() => updateTemp(target + 1)}
+          className={`inline-flex h-9 w-9 shrink-0 cursor-pointer items-center justify-center rounded-full hover:brightness-95 glaze-focus ${PRESS_CLASS}`}
           style={btnStyle}
           aria-label="升高温度"
         >
           <Plus size={14} weight="bold" />
         </button>
       </div>
-      <div className="truncate text-center text-[12px]" style={{ color: theme.soft }}>
+      <div className="truncate text-center text-[12px] tabular-nums" style={{ color: theme.soft }}>
         室内 {(target + 0.4).toFixed(1)}°C
       </div>
     </Tile>

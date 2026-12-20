@@ -1,6 +1,6 @@
 # Glaze（釉） Design System
 
-> 基于 Base UI 1.9、Tailwind CSS v4 与 Recharts v3 的 React 组件库，用 shadcn CLI 安装. 115 single-file UI components, 160 specialized Bento cards, 25 reusable business blocks, and 19 full application pages published as a shadcn Registry.
+> 基于 Base UI 1.9、Tailwind CSS v4 与 Recharts v3 的 React 组件库，用 shadcn CLI 安装. 115 single-file UI components, 171 specialized Bento cards, 25 reusable business blocks, and 19 full application pages published as a shadcn Registry.
 
 ## Quick CLI Reference
 
@@ -16,7 +16,7 @@
 - [Getting Started & Registry Setup](/llms/getting-started.md): Configure `components.json`, install `@glaze/style`, and wrap providers.
 - [Design Foundations & Strict Rules](/llms/foundations.md): Canvas, shadowless cards, capsule radii, 9 pastel hues, class-driven dark mode, 4-col dense grid, Base UI v1.9 conventions, Typeset for rendered Markdown / AI output, CSS-first motion & accessibility rules.
 - [Component Selection Guide & Keyboard Contract](/llms/selection-guide.md): Decision tables for choosing between similar components (Select vs Combobox vs Menu, Dialog vs AlertDialog vs Drawer, charts, AI elements) plus keyboard & reduced-motion guarantees.
-- [160 Specialized Cards Catalog](/llms/cards.md): Complete index of S/W/T/L/F Bento cards (`/cards`).
+- [171 Specialized Cards Catalog](/llms/cards.md): Complete index of S/W/T/L/F Bento cards (`/cards`).
 - [25 Reusable Business Blocks](/llms/blocks.md): Composite multi-component business modules (`/blocks`).
 - [19 Full Application Pages](/llms/pages.md): End-to-end pages and their standalone preview routes (`/pages`).
 - [1430 Glaze Icons](/llms/icons.md): Every icon name for `<FeatureIcon>`, grouped by category (`/icons`).

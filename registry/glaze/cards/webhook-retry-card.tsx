@@ -1,8 +1,9 @@
 import * as React from 'react'
+import { cn } from 'cn'
 import { ArrowClockwise, Check, Clock, X } from '@phosphor-icons/react'
 import { Button } from '@/components/ui/button'
 import { StatusPill } from '@/components/ui/status-pill'
-import { Tile } from '@/components/ui/tile'
+import { Tile, type CardTileProps } from '@/components/ui/tile'
 import { alpha, HUE_PALETTES, TILE_THEMES, type TileTone } from '@/lib/tokens'
 
 export interface WebhookAttempt {
@@ -12,7 +13,7 @@ export interface WebhookAttempt {
   code?: string
 }
 
-export interface WebhookRetryCardProps {
+export interface WebhookRetryCardProps extends CardTileProps {
   title?: string
   /** 目标回调地址 */
   endpoint: string
@@ -30,6 +31,9 @@ export function WebhookRetryCard({
   attempts: initialAttempts,
   onRetry,
   tone = 'white',
+  size = 'w',
+  className,
+  ...props
 }: WebhookRetryCardProps) {
   const theme = TILE_THEMES[tone]
   const [attempts, setAttempts] = React.useState(initialAttempts)
@@ -51,7 +55,7 @@ export function WebhookRetryCard({
   const allSucceeded = attempts.some((a) => a.state === 'succeeded')
 
   return (
-    <Tile size="w" tone={tone} className="justify-between gap-3">
+    <Tile size={size} tone={tone} className={cn('justify-between gap-3', className)} data-slot="webhook-retry-card" {...props}>
       <div className="flex items-start justify-between gap-2">
         <div className="min-w-0">
           <div className="flex items-center gap-2">

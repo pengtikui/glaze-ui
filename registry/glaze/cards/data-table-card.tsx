@@ -1,4 +1,5 @@
 import * as React from 'react'
+import { cn } from 'cn'
 import { Avatar, AvatarFallback } from '@/components/ui/avatar'
 import {
   createGlazeColumnHelper,
@@ -20,7 +21,7 @@ import { HueTag } from '@/components/ui/hue-tag'
 import { Progress } from '@/components/ui/progress'
 import { StatusPill } from '@/components/ui/status-pill'
 import type { TableDensity } from '@/components/ui/table'
-import { Tile } from '@/components/ui/tile'
+import { Tile, type CardTileProps } from '@/components/ui/tile'
 import type { Hue, Status, TileTone } from '@/lib/tokens'
 
 export type TaskFilterState = 'all' | 'doing' | 'done' | 'risk' | 'todo'
@@ -40,7 +41,7 @@ export interface DataTableRow {
   updatedAt: string
 }
 
-export interface DataTableCardProps {
+export interface DataTableCardProps extends CardTileProps {
   title: string
   rows: DataTableRow[]
   filterOptions?: { value: TaskFilterState; label: string }[]
@@ -60,6 +61,9 @@ export function DataTableCard({
   ],
   tone = 'white',
   headerAction,
+  size = 'f',
+  className,
+  ...props
 }: DataTableCardProps) {
   const columns = React.useMemo(
     () =>
@@ -67,7 +71,7 @@ export function DataTableCard({
         columnHelper.accessor('name', {
           header: '名称',
           meta: { label: '名称' },
-          cell: (ctx) => <span className="font-semibold text-glaze-n900">{ctx.getValue()}</span>,
+          cell: (ctx) => <span className="font-semibold text-(--tile-ink)">{ctx.getValue()}</span>,
         }),
         columnHelper.accessor('group', {
           header: '分组',
@@ -97,7 +101,7 @@ export function DataTableCard({
                 size="sm"
                 className="flex-1"
               />
-              <span className="w-9 text-right text-[14px] tabular-nums text-glaze-n700">
+              <span className="w-9 text-right text-[14px] tabular-nums text-(--tile-soft)">
                 {ctx.getValue()}%
               </span>
             </span>
@@ -116,7 +120,7 @@ export function DataTableCard({
         columnHelper.accessor('updatedAt', {
           header: '更新时间',
           meta: { label: '更新时间', align: 'right' },
-          cell: (ctx) => <span className="text-glaze-n600">{ctx.getValue()}</span>,
+          cell: (ctx) => <span className="text-(--tile-soft)">{ctx.getValue()}</span>,
         }),
       ] as DataTableColumnDef<DataTableRow, unknown>[],
     [],
@@ -130,7 +134,7 @@ export function DataTableCard({
   })
 
   return (
-    <Tile size="f" tone={tone} className="min-w-0 justify-start gap-4 sm:px-7">
+    <Tile size={size} tone={tone} className={cn('min-w-0 justify-start gap-4 sm:px-7', className)} data-slot="data-table-card" {...props}>
       <DataTableHeader>
         <DataTableTitle>{title}</DataTableTitle>
         {headerAction && <DataTableActions>{headerAction}</DataTableActions>}

@@ -4,7 +4,7 @@ import { Button } from '@/components/ui/button'
 import { NumberField } from '@/components/ui/number-field'
 import { SegmentedControl } from '@/components/ui/segmented-control'
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select'
-import { Tile } from '@/components/ui/tile'
+import { Tile, type CardTileProps } from '@/components/ui/tile'
 import { alpha, TILE_THEMES, glass, type TileTone } from '@/lib/tokens'
 
 export type TradeSide = 'buy' | 'sell'
@@ -20,7 +20,7 @@ export interface TradeOrder {
   amount: number
 }
 
-export interface TradeTicketCardProps {
+export interface TradeTicketCardProps extends CardTileProps {
   symbol: string
   name: string
   lastPrice: number
@@ -93,6 +93,9 @@ export function TradeTicketCard({
   defaultQuantity = 0,
   onSubmit,
   tone = 'white',
+  size = 'l',
+  className,
+  ...props
 }: TradeTicketCardProps) {
   const theme = TILE_THEMES[tone]
   const priceId = React.useId()
@@ -146,7 +149,7 @@ export function TradeTicketCard({
   }
 
   return (
-    <Tile size="l" tone={tone} className="justify-start gap-3">
+    <Tile size={size} tone={tone} className={cn('justify-start gap-3', className)} data-slot="trade-ticket-card" {...props}>
       <div className="flex items-center justify-between gap-3">
         <div className="min-w-0">
           <div className="truncate font-glaze-display text-[22px] leading-6 font-semibold">

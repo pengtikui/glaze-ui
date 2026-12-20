@@ -1,10 +1,11 @@
 import * as React from 'react'
+import { cn } from 'cn'
 import { AreaChart } from '@/components/ui/area-chart'
 import { BarChart } from '@/components/ui/bar-chart'
 import { LineChart } from '@/components/ui/line-chart'
 import { SegmentedControl } from '@/components/ui/segmented-control'
 import { StatusPill } from '@/components/ui/status-pill'
-import { Tile } from '@/components/ui/tile'
+import { Tile, type CardTileProps } from '@/components/ui/tile'
 import { alpha, TILE_THEMES, type Hue, type Status, type TileTone, glass } from '@/lib/tokens'
 
 export interface AnalyticsSummaryItem {
@@ -14,7 +15,7 @@ export interface AnalyticsSummaryItem {
   status?: Status
 }
 
-export interface InteractiveAnalyticsCardProps {
+export interface InteractiveAnalyticsCardProps extends CardTileProps {
   title: string
   subtitle?: string
   summaries: AnalyticsSummaryItem[]
@@ -34,12 +35,15 @@ export function InteractiveAnalyticsCard({
   series,
   referenceLine,
   tone = 'white',
+  size = 'f',
+  className,
+  ...props
 }: InteractiveAnalyticsCardProps) {
   const theme = TILE_THEMES[tone]
   const [chartType, setChartType] = React.useState<'area' | 'line' | 'bar'>('area')
 
   return (
-    <Tile size="f" tone={tone} className="gap-5">
+    <Tile size={size} tone={tone} className={cn('gap-5', className)} data-slot="interactive-analytics-card" {...props}>
       <div className="flex flex-wrap items-start justify-between gap-3">
         <div>
           <div className="font-glaze-display text-[22px] font-semibold">{title}</div>

@@ -1,7 +1,16 @@
 import { HueTag } from '@/components/ui/hue-tag'
+import { cn } from 'cn'
 import { Meter, MeterValue } from '@/components/ui/meter'
-import { Tile } from '@/components/ui/tile'
+import { Tile, type CardTileProps } from '@/components/ui/tile'
 import { TILE_THEMES, type Hue, type TileTone } from '@/lib/tokens'
+
+export interface BudgetMeterCardProps extends CardTileProps {
+  label: string
+  spent: number
+  budget: number
+  categories: { name: string; amount: string; hue: Hue }[]
+  tone?: TileTone
+}
 
 export function BudgetMeterCard({
   label,
@@ -9,16 +18,13 @@ export function BudgetMeterCard({
   budget,
   categories,
   tone = 'white',
-}: {
-  label: string
-  spent: number
-  budget: number
-  categories: { name: string; amount: string; hue: Hue }[]
-  tone?: TileTone
-}) {
+  size = 'w',
+  className,
+  ...props
+}: BudgetMeterCardProps) {
   const theme = TILE_THEMES[tone]
   return (
-    <Tile size="w" tone={tone} className="justify-between">
+    <Tile size={size} tone={tone} className={cn('justify-between', className)} data-slot="budget-meter-card" {...props}>
       <div className="flex items-baseline justify-between">
         <span className="text-[14px] font-semibold" style={{ color: theme.soft }}>
           {label}

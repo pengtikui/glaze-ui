@@ -1,11 +1,12 @@
 import { HueTag } from '@/components/ui/hue-tag'
+import { cn } from 'cn'
 import {
   ResizableHandle,
   ResizablePanel,
   ResizablePanelGroup,
 } from '@/components/ui/resizable'
 import { StatusPill } from '@/components/ui/status-pill'
-import { Tile } from '@/components/ui/tile'
+import { Tile, type CardTileProps } from '@/components/ui/tile'
 import { TILE_THEMES, type Hue, type Status, type TileTone } from '@/lib/tokens'
 
 export interface SplitComparePane {
@@ -18,7 +19,7 @@ export interface SplitComparePane {
   snippet?: string
 }
 
-export interface SplitCompareCardProps {
+export interface SplitCompareCardProps extends CardTileProps {
   title?: string
   subtitle?: string
   left: SplitComparePane
@@ -69,11 +70,14 @@ export function SplitCompareCard({
   left,
   right,
   tone = 'white',
+  size = 'f',
+  className,
+  ...props
 }: SplitCompareCardProps) {
   const theme = TILE_THEMES[tone]
 
   return (
-    <Tile size="f" tone={tone} className="gap-4">
+    <Tile size={size} tone={tone} className={cn('gap-4', className)} data-slot="split-compare-card" {...props}>
       <div className="flex flex-wrap items-baseline justify-between gap-2">
         <div className="font-glaze-display text-[22px] font-semibold">{title}</div>
         {subtitle && (

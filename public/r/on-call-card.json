@@ -1,0 +1,33 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "on-call-card",
+  "type": "registry:component",
+  "title": "W53 值班排班 (OnCallCard)",
+  "description": "值班排班（W53 · 尺寸 W）— 主/备值班人头像 · 交班倒计时 · 呼出按钮",
+  "dependencies": [
+    "@phosphor-icons/react",
+    "cn"
+  ],
+  "registryDependencies": [
+    "@glaze/avatar",
+    "@glaze/button",
+    "@glaze/hue-tag",
+    "@glaze/status-dot",
+    "@glaze/style",
+    "@glaze/tile",
+    "@glaze/tokens"
+  ],
+  "categories": [
+    "cards",
+    "ops",
+    "size-w"
+  ],
+  "files": [
+    {
+      "path": "registry/glaze/cards/on-call-card.tsx",
+      "type": "registry:component",
+      "target": "components/cards/on-call-card.tsx",
+      "content": "import * as React from 'react'\nimport { BellRinging, Clock } from '@phosphor-icons/react'\nimport { cn } from 'cn'\nimport { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar'\nimport { Button } from '@/components/ui/button'\nimport { HueTag } from '@/components/ui/hue-tag'\nimport { StatusDot } from '@/components/ui/status-dot'\nimport { Tile, type CardTileProps } from '@/components/ui/tile'\nimport { alpha, glass, TILE_THEMES, type Hue, type Status, type TileTone } from '@/lib/tokens'\n\nexport interface OnCallPrimary {\n  /** 主值班人姓名 */\n  name: string\n  /** 岗位或职责 */\n  role: string\n  /** 无头像时的姓名缩写 */\n  initials: string\n  /** 头像底色 */\n  hue: Hue\n  /** 头像图片地址 */\n  avatarSrc?: string\n  /** 当前响应状态 */\n  status?: Status\n}\n\nexport interface OnCallSecondary {\n  /** 备班人姓名 */\n  name: string\n  /** 无头像时的姓名缩写 */\n  initials: string\n  /** 头像底色 */\n  hue: Hue\n  /** 头像图片地址 */\n  avatarSrc?: string\n}\n\nexport interface OnCallCardProps extends CardTileProps {\n  /** 值班团队名称 */\n  team: string\n  /** 排班表名称 */\n  scheduleName?: string\n  /** 主值班人信息 */\n  primary: OnCallPrimary\n  /** 备班人信息 */\n  secondary?: OnCallSecondary\n  /** 距离下次交班时间（如 \"6 小时后交班\"） */\n  handoffIn: string\n  /** 呼叫按钮文案 */\n  pageLabel?: string\n  /** 点击呼叫值班按钮时触发 */\n  onPage?: () => void\n  /** 卡片底色 */\n  tone?: TileTone\n}\n\nexport function OnCallCard({\n  team,\n  scheduleName,\n  primary,\n  secondary,\n  handoffIn,\n  pageLabel = '呼叫值班',\n  onPage,\n  tone = 'white',\n  size = 'w',\n  className,\n  ...props\n}: OnCallCardProps) {\n  const theme = TILE_THEMES[tone]\n  const panelBg = theme.dark\n    ? alpha(theme.ink, 10)\n    : theme.id === 'white'\n      ? 'var(--glaze-n25)'\n      : glass(0.65)\n\n  return (\n    <Tile\n      size={size}\n      tone={tone}\n      data-slot=\"on-call-card\"\n      className={cn('justify-between gap-3', className)}\n      {...props}\n    >\n      <div className=\"flex items-center justify-between gap-3\">\n        <div className=\"flex min-w-0 items-center gap-2\">\n          <StatusDot status={primary.status ?? 'normal'} mode=\"ripple\" size=\"sm\" />\n          <span className=\"truncate font-glaze-display text-[17px] font-semibold text-(--tile-ink)\">\n            {team}\n          </span>\n          {scheduleName && (\n            <span className=\"truncate text-[12px] text-(--tile-soft)\">{scheduleName}</span>\n          )}\n        </div>\n        <Button\n          size=\"sm\"\n          variant={theme.dark ? 'dark-surface' : 'danger'}\n          onClick={onPage}\n        >\n          <BellRinging size={14} weight=\"bold\" />\n          <span>{pageLabel}</span>\n        </Button>\n      </div>\n\n      <div\n        className=\"flex items-center gap-3 rounded-inner px-4 py-3\"\n        style={{ backgroundColor: panelBg }}\n      >\n        <Avatar hue={primary.hue} size=\"md\">\n          {primary.avatarSrc && <AvatarImage src={primary.avatarSrc} alt={primary.name} />}\n          <AvatarFallback>{primary.initials}</AvatarFallback>\n        </Avatar>\n        <div className=\"min-w-0 flex-1\">\n          <div className=\"flex items-center gap-2\">\n            <span className=\"truncate text-[15px] font-semibold text-(--tile-ink)\">\n              {primary.name}\n            </span>\n            <HueTag hue=\"mint\" size=\"xs\">\n              主值班\n            </HueTag>\n          </div>\n          <div className=\"mt-0.5 truncate text-[12px] text-(--tile-soft)\">{primary.role}</div>\n        </div>\n      </div>\n\n      <div className=\"flex items-center justify-between gap-3 text-[12px]\">\n        {secondary ? (\n          <div className=\"flex min-w-0 items-center gap-2\">\n            <Avatar hue={secondary.hue} size=\"xs\">\n              {secondary.avatarSrc && (\n                <AvatarImage src={secondary.avatarSrc} alt={secondary.name} />\n              )}\n              <AvatarFallback>{secondary.initials}</AvatarFallback>\n            </Avatar>\n            <span className=\"truncate text-(--tile-soft)\">\n              备班 <strong className=\"font-semibold text-(--tile-ink)\">{secondary.name}</strong>\n            </span>\n          </div>\n        ) : (\n          <span />\n        )}\n        <span className=\"inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap tabular-nums text-(--tile-soft)\">\n          <Clock size={13} weight=\"bold\" />\n          <span>{handoffIn}</span>\n        </span>\n      </div>\n    </Tile>\n  )\n}\n"
+    }
+  ]
+}

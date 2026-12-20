@@ -14,7 +14,7 @@ import { ActivityFeedCard } from '@/components/cards/activity-feed-card'
 import { AreaTrendCard } from '@/components/cards/area-trend-card'
 import { BudgetMeterCard } from '@/components/cards/budget-meter-card'
 import { DonutChartCard } from '@/components/cards/donut-chart-card'
-import { DualSeriesTrendCard } from '@/components/cards/dual-series-trend-card'
+import { LineTrendCard } from '@/components/cards/line-trend-card'
 import { FunnelCard } from '@/components/cards/funnel-card'
 import { KpiStripCard } from '@/components/cards/kpi-strip-card'
 import { LeaderboardCard } from '@/components/cards/leaderboard-card'
@@ -140,10 +140,25 @@ const WIDGETS: BuilderWidget[] = [
     title: '现金流对比',
     size: 'w',
     render: () => (
-      <DualSeriesTrendCard
-        label="月度现金流入 vs 运营成本"
-        seriesA={{ name: '现金流入', color: 'var(--glaze-mint-500)', data: [82, 95, 112, 108, 134, 153], current: '¥153万' }}
-        seriesB={{ name: '运营成本', color: 'var(--glaze-peach-500)', data: [64, 68, 72, 75, 79, 84], current: '¥84万' }}
+      <LineTrendCard
+        title="月度现金流入 vs 运营成本"
+        xKey="m"
+        data={[
+          { m: '1月', inflow: 82, cost: 64 },
+          { m: '2月', inflow: 95, cost: 68 },
+          { m: '3月', inflow: 112, cost: 72 },
+          { m: '4月', inflow: 108, cost: 75 },
+          { m: '5月', inflow: 134, cost: 79 },
+          { m: '6月', inflow: 153, cost: 84 },
+        ]}
+        legends={[
+          { name: '现金流入', current: '¥153万', hue: 'mint' },
+          { name: '运营成本', current: '¥84万', hue: 'peach' },
+        ]}
+        series={[
+          { dataKey: 'inflow', label: '现金流入', hue: 'mint', strokeWidth: 2.5 },
+          { dataKey: 'cost', label: '运营成本', hue: 'peach', strokeWidth: 2.5, dashed: true },
+        ]}
       />
     ),
   },

@@ -1,6 +1,15 @@
 import { Thermometer } from '@phosphor-icons/react'
-import { Tile } from '@/components/ui/tile'
+import { cn } from 'cn'
+import { Tile, type CardTileProps } from '@/components/ui/tile'
 import { TILE_THEMES, type TileTone } from '@/lib/tokens'
+
+export interface DiskTempCardProps extends CardTileProps {
+  label: string
+  tempC: number
+  maxC?: number
+  device: string
+  tone?: TileTone
+}
 
 export function DiskTempCard({
   label,
@@ -8,17 +17,14 @@ export function DiskTempCard({
   maxC = 75,
   device,
   tone = 'coral',
-}: {
-  label: string
-  tempC: number
-  maxC?: number
-  device: string
-  tone?: TileTone
-}) {
+  size = 's',
+  className,
+  ...props
+}: DiskTempCardProps) {
   const theme = TILE_THEMES[tone]
   const pct = Math.min(100, Math.round((tempC / maxC) * 100))
   return (
-    <Tile size="s" tone={tone} className="justify-between">
+    <Tile size={size} tone={tone} className={cn('justify-between', className)} data-slot="disk-temp-card" {...props}>
       <div className="flex items-center justify-between">
         <span className="text-[14px] font-medium" style={{ color: theme.soft }}>
           {label}

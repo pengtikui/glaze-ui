@@ -1,0 +1,29 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "sankey-flow-card",
+  "type": "registry:component",
+  "title": "L26 桑基流向 (SankeyFlowCard)",
+  "description": "桑基流向（L26 · 尺寸 L）— 多级节点与流向宽带 · 路径转化与成本分摊",
+  "dependencies": [
+    "cn"
+  ],
+  "registryDependencies": [
+    "@glaze/sankey-chart",
+    "@glaze/style",
+    "@glaze/tile",
+    "@glaze/tokens"
+  ],
+  "categories": [
+    "cards",
+    "charts",
+    "size-l"
+  ],
+  "files": [
+    {
+      "path": "registry/glaze/cards/sankey-flow-card.tsx",
+      "type": "registry:component",
+      "target": "components/cards/sankey-flow-card.tsx",
+      "content": "import * as React from 'react'\nimport { cn } from 'cn'\nimport {\n  SankeyChart,\n  type SankeyLinkData,\n  type SankeyNodeData,\n} from '@/components/ui/sankey-chart'\nimport { Tile, type CardTileProps } from '@/components/ui/tile'\nimport { TILE_THEMES, alpha, glass } from '@/lib/tokens'\n\nexport interface SankeyFlowCardProps extends CardTileProps {\n  /** 卡片标题 */\n  title: string\n  /** 副标题（统计周期或口径） */\n  subtitle?: string\n  /** 右上角总量摘要标签 */\n  totalLabel?: string\n  /** 桑基图节点列表 */\n  nodes: readonly SankeyNodeData[]\n  /** 桑基图流向连线列表 */\n  links: readonly SankeyLinkData[]\n  /** 节点与提示框数值格式化 */\n  valueFormatter?: (value: number | string, name?: string) => React.ReactNode\n}\n\nexport function SankeyFlowCard({\n  title,\n  subtitle,\n  totalLabel,\n  nodes,\n  links,\n  valueFormatter,\n  size = 'l',\n  tone = 'white',\n  className,\n  ...props\n}: SankeyFlowCardProps) {\n  const theme = TILE_THEMES[tone]\n\n  return (\n    <Tile\n      size={size}\n      tone={tone}\n      data-slot=\"sankey-flow-card\"\n      className={cn('justify-between gap-4', className)}\n      {...props}\n    >\n      <div className=\"flex flex-wrap items-start justify-between gap-3\">\n        <div className=\"min-w-0\">\n          <div className=\"font-glaze-display text-[22px] font-semibold\">{title}</div>\n          {subtitle && (\n            <div className=\"mt-0.5 text-[14px]\" style={{ color: theme.soft }}>\n              {subtitle}\n            </div>\n          )}\n        </div>\n\n        {totalLabel && (\n          <span\n            className=\"shrink-0 rounded-full px-3 py-1 font-glaze-mono text-[12px] font-semibold tabular-nums\"\n            style={{\n              backgroundColor: theme.dark\n                ? alpha(theme.ink, 14)\n                : theme.id === 'white'\n                  ? theme.track\n                  : glass(0.65),\n              color: theme.ink,\n            }}\n          >\n            {totalLabel}\n          </span>\n        )}\n      </div>\n\n      <SankeyChart\n        nodes={nodes}\n        links={links}\n        tone={tone}\n        valueFormatter={valueFormatter}\n        className=\"min-h-68 flex-1\"\n      />\n    </Tile>\n  )\n}\n"
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "ai-clarify-card",
+  "type": "registry:component",
+  "title": "W48 AI 澄清追问 (AiClarifyCard)",
+  "description": "AI 澄清追问（W48 · 尺寸 W）— 快捷键多选项确认 · 自定义补充输入",
+  "dependencies": [
+    "cn"
+  ],
+  "registryDependencies": [
+    "@glaze/ai-clarifying-question",
+    "@glaze/tile"
+  ],
+  "categories": [
+    "cards",
+    "ai",
+    "size-w"
+  ],
+  "files": [
+    {
+      "path": "registry/glaze/cards/ai-clarify-card.tsx",
+      "type": "registry:component",
+      "target": "components/cards/ai-clarify-card.tsx",
+      "content": "import { cn } from 'cn'\nimport {\n  AiClarifyingQuestion,\n  AiClarifyingQuestionHeader,\n  AiClarifyingQuestionInput,\n  AiClarifyingQuestionOption,\n  AiClarifyingQuestionOptions,\n} from '@/components/ui/ai-clarifying-question'\nimport { Tile, type CardTileProps } from '@/components/ui/tile'\n\nexport interface AiClarifyCardProps extends CardTileProps {\n  /** 澄清问题标题 */\n  title: string\n  /** 问题补充说明 */\n  description?: string\n  /** 候选回答列表 */\n  options: AiClarifyOption[]\n  /** 是否显示自定义回答输入框 */\n  allowCustomInput?: boolean\n  /** 自定义输入框占位文案 */\n  placeholder?: string\n  /** 当前选中的回答（受控） */\n  value?: string\n  /** 默认回答（非受控） */\n  defaultValue?: string\n  /** 选择或提交回答后的回调 */\n  onValueChange?: (value: string) => void\n}\n\nexport interface AiClarifyOption {\n  /** 选项值（提交时作为回答内容） */\n  value: string\n  /** 选项补充说明 */\n  description?: string\n  /** 快捷数字键（如 1、2、3） */\n  shortcut?: string\n}\n\nexport function AiClarifyCard({\n  title,\n  description,\n  options,\n  allowCustomInput = true,\n  placeholder,\n  value,\n  defaultValue,\n  onValueChange,\n  size = 'w',\n  tone = 'white',\n  className,\n  ...props\n}: AiClarifyCardProps) {\n  return (\n    <Tile\n      size={size}\n      tone={tone}\n      data-slot=\"ai-clarify-card\"\n      className={cn('justify-between p-5', className)}\n      {...props}\n    >\n      <AiClarifyingQuestion\n        value={value}\n        defaultValue={defaultValue}\n        onValueChange={onValueChange}\n        className=\"flex-1\"\n      >\n        <AiClarifyingQuestionHeader title={title} description={description} />\n        <AiClarifyingQuestionOptions>\n          {options.map((opt) => (\n            <AiClarifyingQuestionOption\n              key={opt.value}\n              value={opt.value}\n              description={opt.description}\n              shortcut={opt.shortcut}\n            />\n          ))}\n        </AiClarifyingQuestionOptions>\n        {allowCustomInput && <AiClarifyingQuestionInput placeholder={placeholder} />}\n      </AiClarifyingQuestion>\n    </Tile>\n  )\n}\n"
+    }
+  ]
+}

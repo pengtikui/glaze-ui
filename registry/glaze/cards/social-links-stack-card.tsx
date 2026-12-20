@@ -1,6 +1,7 @@
 import { ArrowUpRight, SealCheck } from '@phosphor-icons/react'
+import { cn } from 'cn'
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar'
-import { Tile } from '@/components/ui/tile'
+import { Tile, type CardTileProps } from '@/components/ui/tile'
 import { getSocialPlatform, SocialPlatformBadge, type SocialPlatformId } from '@/lib/social'
 import { alpha, HUE_PALETTES, TILE_THEMES, type Hue, type TileTone, glass } from '@/lib/tokens'
 
@@ -14,7 +15,7 @@ export interface SocialLinksStackItem {
   href?: string
 }
 
-export interface SocialLinksStackCardProps {
+export interface SocialLinksStackCardProps extends CardTileProps {
   /** 创作者名称 */
   name: string
   /** Handle 或一句话副标题 */
@@ -51,6 +52,9 @@ export function SocialLinksStackCard({
   onLinkClick,
   onSocialClick,
   tone = 'white',
+  size = 't',
+  className,
+  ...props
 }: SocialLinksStackCardProps) {
   const theme = TILE_THEMES[tone]
 
@@ -67,7 +71,7 @@ export function SocialLinksStackCard({
       : glass(0.82)
 
   return (
-    <Tile size="t" tone={tone} className="justify-between gap-4">
+    <Tile size={size} tone={tone} className={cn('justify-between gap-4', className)} data-slot="social-links-stack-card" {...props}>
       <div className="flex flex-col items-center gap-2 text-center">
         <Avatar hue={avatarHue} size="lg"><AvatarImage src={avatarSrc} alt={name} /><AvatarFallback>{initials}</AvatarFallback></Avatar>
         <div className="flex max-w-full flex-col items-center gap-0.5">

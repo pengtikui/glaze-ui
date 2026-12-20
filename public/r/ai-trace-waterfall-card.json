@@ -1,0 +1,29 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "ai-trace-waterfall-card",
+  "type": "registry:component",
+  "title": "L28 AI 链路瀑布 (AiTraceWaterfallCard)",
+  "description": "AI 链路瀑布（L28 · 尺寸 L）— 多阶段 Span 耗时瀑布 · 点击检视详情",
+  "dependencies": [
+    "cn"
+  ],
+  "registryDependencies": [
+    "@glaze/ai-trace-waterfall",
+    "@glaze/style",
+    "@glaze/tile",
+    "@glaze/tokens"
+  ],
+  "categories": [
+    "cards",
+    "ai",
+    "size-l"
+  ],
+  "files": [
+    {
+      "path": "registry/glaze/cards/ai-trace-waterfall-card.tsx",
+      "type": "registry:component",
+      "target": "components/cards/ai-trace-waterfall-card.tsx",
+      "content": "import * as React from 'react'\nimport { cn } from 'cn'\nimport {\n  AiTraceAxis,\n  AiTraceHeader,\n  AiTraceInspector,\n  AiTraceLegend,\n  AiTraceSpan,\n  AiTraceWaterfall,\n  type AiTraceSpanKind,\n  type AiTraceSpanStatus,\n} from '@/components/ui/ai-trace-waterfall'\nimport { Tile, type CardTileProps } from '@/components/ui/tile'\nimport { TILE_THEMES, glass } from '@/lib/tokens'\n\nexport interface AiTraceWaterfallCardProps extends CardTileProps {\n  /** 卡片标题 */\n  title: string\n  /** 本次运行总时长标尺（毫秒） */\n  totalMs: number\n  /** 执行跨度列表 */\n  spans: AiTraceSpanItem[]\n  /** 当前选中的跨度 ID（受控） */\n  selectedId?: string\n  /** 默认选中的跨度 ID（非受控） */\n  defaultSelectedId?: string\n  /** 选中跨度回调 */\n  onSelectSpan?: (id: string) => void\n}\n\nexport interface AiTraceSpanItem {\n  /** 跨度唯一标识 */\n  id: string\n  /** 跨度名称 */\n  label: string\n  /** 跨度类型 */\n  kind?: AiTraceSpanKind\n  /** 嵌套层级（0 为顶层） */\n  depth?: number\n  /** 起始偏移（毫秒） */\n  startMs: number\n  /** 持续耗时（毫秒） */\n  durationMs: number\n  /** 前置未追踪等待间隙（毫秒） */\n  gapBeforeMs?: number\n  /** 执行状态 */\n  status?: AiTraceSpanStatus\n  /** 右侧附加指标（如 Token 或费用） */\n  meta?: string\n  /** 选中后在底部详情栏展示的说明 */\n  detail?: string\n}\n\nfunction formatMs(ms: number) {\n  return ms >= 1000 ? `${(ms / 1000).toFixed(2)}s` : `${Math.round(ms)}ms`\n}\n\nexport function AiTraceWaterfallCard({\n  title,\n  totalMs,\n  spans,\n  selectedId: controlledSelectedId,\n  defaultSelectedId,\n  onSelectSpan,\n  size = 'l',\n  tone = 'white',\n  className,\n  ...props\n}: AiTraceWaterfallCardProps) {\n  const theme = TILE_THEMES[tone]\n  const [uncontrolledId, setUncontrolledId] = React.useState<string | undefined>(\n    () => defaultSelectedId ?? spans[0]?.id,\n  )\n\n  const activeId = controlledSelectedId !== undefined ? controlledSelectedId : uncontrolledId\n  const selectedSpan = spans.find((s) => s.id === activeId) ?? spans[0]\n\n  const handleSelect = React.useCallback(\n    (id: string) => {\n      if (controlledSelectedId === undefined) setUncontrolledId(id)\n      onSelectSpan?.(id)\n    },\n    [controlledSelectedId, onSelectSpan],\n  )\n\n  return (\n    <Tile\n      size={size}\n      tone={tone}\n      data-slot=\"ai-trace-waterfall-card\"\n      className={cn('justify-start gap-3', className)}\n      {...props}\n    >\n      <AiTraceWaterfall\n        totalMs={totalMs}\n        selectedSpanId={selectedSpan?.id}\n        onSelectSpan={handleSelect}\n        className=\"flex-1\"\n        style={!theme.dark && theme.id !== 'white' ? { backgroundColor: glass(0.6) } : undefined}\n      >\n        <AiTraceHeader title={title} meta={`${spans.length} 个阶段`} />\n        <AiTraceAxis />\n        <div className=\"flex flex-col\">\n          {spans.map((span) => (\n            <AiTraceSpan\n              key={span.id}\n              id={span.id}\n              label={span.label}\n              kind={span.kind}\n              depth={span.depth}\n              startMs={span.startMs}\n              durationMs={span.durationMs}\n              gapBeforeMs={span.gapBeforeMs}\n              status={span.status}\n              meta={span.meta}\n            />\n          ))}\n        </div>\n        {selectedSpan && (\n          <AiTraceInspector>\n            <div className=\"flex min-w-0 items-center gap-2\">\n              <span\n                className=\"truncate font-semibold\"\n                style={{ color: theme.dark ? theme.onInk : theme.ink }}\n              >\n                {selectedSpan.label}\n              </span>\n              {selectedSpan.detail && (\n                <span className=\"truncate opacity-80\">{selectedSpan.detail}</span>\n              )}\n            </div>\n            <div className=\"flex shrink-0 items-center gap-2.5 font-glaze-mono opacity-80 tabular-nums\">\n              <span>起点 {formatMs(selectedSpan.startMs)}</span>\n              <span>耗时 {formatMs(selectedSpan.durationMs)}</span>\n              {selectedSpan.meta && <span>{selectedSpan.meta}</span>}\n            </div>\n          </AiTraceInspector>\n        )}\n        <AiTraceLegend />\n      </AiTraceWaterfall>\n    </Tile>\n  )\n}\n"
+    }
+  ]
+}

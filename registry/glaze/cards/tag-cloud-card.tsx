@@ -1,19 +1,25 @@
 import { HueTag } from '@/components/ui/hue-tag'
-import { Tile } from '@/components/ui/tile'
+import { cn } from 'cn'
+import { Tile, type CardTileProps } from '@/components/ui/tile'
 import { TILE_THEMES, type Hue, type TileTone } from '@/lib/tokens'
+
+export interface TagCloudCardProps extends CardTileProps {
+  label: string
+  tags: { text: string; hue: Hue }[]
+  tone?: TileTone
+}
 
 export function TagCloudCard({
   label,
   tags,
   tone = 'white',
-}: {
-  label: string
-  tags: { text: string; hue: Hue }[]
-  tone?: TileTone
-}) {
+  size = 's',
+  className,
+  ...props
+}: TagCloudCardProps) {
   const theme = TILE_THEMES[tone]
   return (
-    <Tile size="s" tone={tone} className="justify-start gap-3">
+    <Tile size={size} tone={tone} className={cn('justify-start gap-3', className)} data-slot="tag-cloud-card" {...props}>
       <span className="truncate text-[14px] font-medium" style={{ color: theme.soft }}>
         {label}
       </span>

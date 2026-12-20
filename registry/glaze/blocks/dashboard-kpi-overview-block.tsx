@@ -2,7 +2,7 @@ import * as React from 'react'
 import { DownloadSimple } from '@phosphor-icons/react'
 import { AreaTrendCard } from '@/components/cards/area-trend-card'
 import { MetricCard } from '@/components/cards/metric-card'
-import { SparkAreaCard } from '@/components/cards/spark-area-card'
+import { SparkMetricCard } from '@/components/cards/spark-metric-card'
 import { StatusCard } from '@/components/cards/status-card'
 import { Button } from '@/components/ui/button'
 import {
@@ -143,7 +143,7 @@ export function DashboardKpiOverviewBlock({
           status="normal"
           tone="mint"
         />
-        <SparkAreaCard
+        <SparkMetricCard
           label="经常性营收"
           value={d.mrr}
           unit="万"

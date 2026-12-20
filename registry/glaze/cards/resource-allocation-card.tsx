@@ -1,51 +1,98 @@
+import { cn } from 'cn'
 import { Avatar, AvatarFallback } from '@/components/ui/avatar'
-import { Tile } from '@/components/ui/tile'
-import { HUE_PALETTES, type Hue, type TileTone } from '@/lib/tokens'
+import { SegmentedProgress } from '@/components/ui/progress'
+import { Tile, type CardTileProps } from '@/components/ui/tile'
+import { alpha, glass, HUE_PALETTES, TILE_THEMES, type Hue } from '@/lib/tokens'
+
+export interface ResourceAllocationTeam {
+  /** 团队或部门名称 */
+  name: string
+  /** 配额占比（0–100） */
+  share: number
+  /** 色系 */
+  hue: Hue
+  /** 成员头像缩写列表 */
+  members: string[]
+  /** 配额说明，如 `128 vCPU` */
+  quota: string
+}
+
+export interface ResourceAllocationCardProps extends CardTileProps {
+  /** 卡片标题 */
+  title: string
+  /** 右侧辅助说明 */
+  subtitle?: string
+  /** 团队配额列表 */
+  teams: ResourceAllocationTeam[]
+}
 
 export function ResourceAllocationCard({
   title,
+  subtitle = '按配额占比',
   teams,
+  size = 'f',
   tone = 'white',
-}: {
-  title: string
-  teams: { name: string; share: number; hue: Hue; members: string[]; quota: string }[]
-  tone?: TileTone
-}) {
+  className,
+  ...props
+}: ResourceAllocationCardProps) {
+  const theme = TILE_THEMES[tone]
+  const panelBg = theme.dark
+    ? alpha(theme.ink, 10)
+    : theme.id === 'white'
+      ? 'var(--glaze-n25)'
+      : glass(0.65)
+
   return (
-    <Tile size="f" tone={tone} className="gap-4">
-      <div className="flex items-center justify-between">
+    <Tile
+      size={size}
+      tone={tone}
+      data-slot="resource-allocation-card"
+      className={cn('gap-4', className)}
+      {...props}
+    >
+      <div className="flex items-center justify-between gap-2">
         <span className="font-glaze-display text-[22px] font-semibold">{title}</span>
-        <span className="text-[12px] text-glaze-n600">按配额占比</span>
+        {subtitle && (
+          <span className="text-[12px]" style={{ color: theme.soft }}>
+            {subtitle}
+          </span>
+        )}
       </div>
-      <div className="flex h-3.5 w-full overflow-hidden rounded-full bg-glaze-n50">
-        {teams.map((t) => (
-          <div
-            key={t.name}
-            style={{ width: `${t.share}%`, backgroundColor: HUE_PALETTES[t.hue][500] }}
-          />
-        ))}
-      </div>
+
+      <SegmentedProgress
+        size="lg"
+        className="gap-[3px]"
+        segments={teams.map((t) => ({
+          label: t.name,
+          value: t.share,
+          color: HUE_PALETTES[t.hue][500],
+        }))}
+      />
+
       <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
         {teams.map((t) => (
           <div
             key={t.name}
-            className="flex items-center justify-between rounded-inner bg-glaze-n25 px-4 py-3"
+            className="flex items-center justify-between gap-2 rounded-inner px-4 py-3"
+            style={{ backgroundColor: panelBg }}
           >
-            <div>
+            <div className="min-w-0">
               <div className="flex items-center gap-1.5 text-[14px] font-bold">
                 <span
-                  className="h-2.5 w-2.5 rounded-full"
+                  className="h-2.5 w-2.5 shrink-0 rounded-full"
                   style={{ backgroundColor: HUE_PALETTES[t.hue][500] }}
                 />
-                {t.name}
+                <span className="truncate">{t.name}</span>
               </div>
-              <div className="mt-0.5 text-[12px] text-glaze-n600">
+              <div className="mt-0.5 text-[12px] tabular-nums" style={{ color: theme.soft }}>
                 {t.quota} · {t.share}%
               </div>
             </div>
-            <div className="flex -space-x-2">
+            <div className="flex shrink-0 -space-x-2">
               {t.members.map((m, idx) => (
-                <Avatar key={idx} hue={t.hue} size="xs" className="ring-2 ring-glaze-n0"><AvatarFallback>{m}</AvatarFallback></Avatar>
+                <Avatar key={idx} hue={t.hue} size="xs" className="ring-2 ring-glaze-n0">
+                  <AvatarFallback>{m}</AvatarFallback>
+                </Avatar>
               ))}
             </div>
           </div>

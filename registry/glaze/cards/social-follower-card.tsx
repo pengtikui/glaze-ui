@@ -1,11 +1,12 @@
 import * as React from 'react'
+import { cn } from 'cn'
 import { ArrowUpRight, Bell, BellRinging, Check, Plus, SealCheck } from '@phosphor-icons/react'
-import { Tile } from '@/components/ui/tile'
+import { Tile, type CardTileProps } from '@/components/ui/tile'
 import { PRESS_CLASS } from '@/lib/motion'
 import { getSocialPlatform, SocialPlatformBadge, type SocialPlatformId } from '@/lib/social'
 import { alpha, HUE_PALETTES, SEMANTIC_TOKENS, TILE_THEMES, type Status, type TileTone, glass } from '@/lib/tokens'
 
-export interface SocialFollowerCardProps {
+export interface SocialFollowerCardProps extends CardTileProps {
   /** 平台预设，自动匹配图标、颜色和默认动词 */
   platform?: SocialPlatformId
   /** 平台名称覆盖（默认取平台预设名） */
@@ -60,6 +61,9 @@ export function SocialFollowerCard({
   href,
   onFollowChange,
   tone = 'white',
+  size = 's',
+  className,
+  ...props
 }: SocialFollowerCardProps) {
   const [following, setFollowing] = React.useState(defaultFollowing)
   const [bellOn, setBellOn] = React.useState(false)
@@ -86,7 +90,7 @@ export function SocialFollowerCard({
   }
 
   return (
-    <Tile size="s" tone={tone} className="justify-between gap-3">
+    <Tile size={size} tone={tone} className={cn('justify-between gap-3', className)} data-slot="social-follower-card" {...props}>
       <div className="flex items-start justify-between gap-2">
         <SocialPlatformBadge platform={platform} size="md" icon={icon} />
 

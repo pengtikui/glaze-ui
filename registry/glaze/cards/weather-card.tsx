@@ -1,7 +1,16 @@
 import { CloudSunIcon } from '@/components/icons/cloud-sun'
+import { cn } from 'cn'
 import { FeatureIcon } from '@/components/ui/feature-icon'
-import { Tile } from '@/components/ui/tile'
+import { Tile, type CardTileProps } from '@/components/ui/tile'
 import { HUE_PALETTES, TILE_THEMES, type Hue, type TileTone } from '@/lib/tokens'
+
+export interface WeatherCardProps extends CardTileProps {
+  city: string
+  temp: number
+  condition: string
+  feelsLike: string
+  tone?: TileTone
+}
 
 export function WeatherCard({
   city,
@@ -9,16 +18,13 @@ export function WeatherCard({
   condition,
   feelsLike,
   tone = 'sky',
-}: {
-  city: string
-  temp: number
-  condition: string
-  feelsLike: string
-  tone?: TileTone
-}) {
+  size = 's',
+  className,
+  ...props
+}: WeatherCardProps) {
   const theme = TILE_THEMES[tone]
   return (
-    <Tile size="s" tone={tone} className="justify-between">
+    <Tile size={size} tone={tone} className={cn('justify-between', className)} data-slot="weather-card" {...props}>
       <div className="flex items-center justify-between gap-2">
         <span className="truncate text-[14px] font-medium" style={{ color: theme.soft }}>
           {city}

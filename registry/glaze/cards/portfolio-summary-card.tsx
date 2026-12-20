@@ -1,16 +1,11 @@
 import * as React from 'react'
+import { cn } from 'cn'
 import { SegmentedControl } from '@/components/ui/segmented-control'
 import { SparkChart } from '@/components/ui/spark-chart'
-import { Tile } from '@/components/ui/tile'
+import { Tile, type CardTileProps } from '@/components/ui/tile'
+import { rebaseSeries, trendColors } from '@/lib/finance'
 import {
-  SEMANTIC_TOKENS,
   TILE_THEMES,
-  TREND_HUES,
-  TREND_STATUS,
-  type TileTheme,
-  type TileTone,
-  alpha,
-  glass,
   type MarketTrend,
 } from '@/lib/tokens'
 
@@ -38,7 +33,7 @@ export interface PortfolioSummaryStat {
   value: string
 }
 
-export interface PortfolioSummaryCardProps {
+export interface PortfolioSummaryCardProps extends CardTileProps {
   title: string
   periods: PortfolioSummaryPeriod[]
   /** `id` of the initially selected period; defaults to the first one. */
@@ -49,30 +44,6 @@ export interface PortfolioSummaryCardProps {
   stats?: PortfolioSummaryStat[]
   /** Fired when the user switches period. */
   onPeriodChange?: (id: string) => void
-  tone?: TileTone
-}
-
-function trendColors(trend: MarketTrend, theme: TileTheme) {
-  const token = SEMANTIC_TOKENS[TREND_STATUS[trend]]
-  const hue = trend === 'flat' ? null : TREND_HUES[trend]
-  return {
-    line: hue ? hue[500] : theme.dark ? theme.mutedBar : token.dot,
-    ink: theme.dark ? (hue ? hue[300] : theme.soft) : token.ink,
-    pillBg: theme.dark
-      ? alpha(theme.ink, 14)
-      : theme.id === 'white'
-        ? token.pillBg
-        : glass(0.7),
-  }
-}
-
-/** Shift a value series so the chart spans its own range instead of starting at 0. */
-function rebase(points: number[]) {
-  if (points.length === 0) return { data: points, base: 0 }
-  const min = Math.min(...points)
-  const max = Math.max(...points)
-  const base = min - ((max - min) * 0.18 || Math.abs(min) * 0.01 || 1)
-  return { data: points.map((p) => p - base), base }
 }
 
 export function PortfolioSummaryCard({
@@ -83,6 +54,9 @@ export function PortfolioSummaryCard({
   stats,
   onPeriodChange,
   tone = 'white',
+  size = 'w',
+  className,
+  ...props
 }: PortfolioSummaryCardProps) {
   const theme = TILE_THEMES[tone]
   const [periodId, setPeriodId] = React.useState(defaultPeriod ?? periods[0]?.id ?? '')
@@ -91,10 +65,10 @@ export function PortfolioSummaryCard({
   if (!current) return null
 
   const colors = trendColors(current.trend, theme)
-  const { data, base } = rebase(current.points)
+  const { data, base } = rebaseSeries(current.points)
 
   return (
-    <Tile size="w" tone={tone} className="flex-row gap-5 max-sm:flex-col">
+    <Tile size={size} tone={tone} className={cn('flex-row gap-5 max-sm:flex-col', className)} data-slot="portfolio-summary-card" {...props}>
       <div className="flex min-w-0 flex-col justify-between gap-2.5 sm:w-[44%] sm:shrink-0">
         <span className="truncate text-[14px] font-medium" style={{ color: theme.soft }}>
           {title}

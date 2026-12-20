@@ -1,7 +1,8 @@
 import * as React from 'react'
 import { cn } from 'cn'
 import { SegmentedControl } from '@/components/ui/segmented-control'
-import { Tile } from '@/components/ui/tile'
+import { Tile, type CardTileProps } from '@/components/ui/tile'
+import { formatSignedPct } from '@/lib/finance'
 import { TILE_THEMES, TREND_HUES, type TileTheme, type TileTone } from '@/lib/tokens'
 
 export interface MarketMoversItem {
@@ -22,7 +23,7 @@ export interface MarketMoversList {
   items: MarketMoversItem[]
 }
 
-export interface MarketMoversCardProps {
+export interface MarketMoversCardProps extends CardTileProps {
   title: string
   lists: MarketMoversList[]
   /** `id` of the initially selected list; defaults to the first one. */
@@ -42,10 +43,6 @@ function pctColor(pct: number, theme: TileTheme) {
   return theme.dark ? hue[300] : hue[700]
 }
 
-function formatPct(pct: number) {
-  return `${pct > 0 ? '+' : ''}${pct.toFixed(2)}%`
-}
-
 export function MarketMoversCard({
   title,
   lists,
@@ -54,6 +51,9 @@ export function MarketMoversCard({
   onSelect,
   onListChange,
   tone = 'white',
+  size = 't',
+  className,
+  ...props
 }: MarketMoversCardProps) {
   const theme = TILE_THEMES[tone]
   const [listId, setListId] = React.useState(defaultList ?? lists[0]?.id ?? '')
@@ -62,7 +62,7 @@ export function MarketMoversCard({
   if (!current) return null
 
   return (
-    <Tile size="t" tone={tone} className="justify-start gap-3.5">
+    <Tile size={size} tone={tone} className={cn('justify-start gap-3.5', className)} data-slot="market-movers-card" {...props}>
       <span className="truncate font-glaze-display text-[17px] font-semibold">{title}</span>
 
       {lists.length > 1 && (
@@ -112,7 +112,7 @@ export function MarketMoversCard({
                   className="block font-glaze-mono text-[12px] leading-4 font-semibold tabular-nums"
                   style={{ color: pctColor(item.changePct, theme) }}
                 >
-                  {formatPct(item.changePct)}
+                  {formatSignedPct(item.changePct)}
                 </span>
               </span>
             </>

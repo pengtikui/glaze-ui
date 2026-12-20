@@ -1,10 +1,11 @@
 import { Robot } from '@phosphor-icons/react'
+import { cn } from 'cn'
 import { HueTag } from '@/components/ui/hue-tag'
 import { StatusDot } from '@/components/ui/status-dot'
-import { Tile } from '@/components/ui/tile'
+import { Tile, type CardTileProps } from '@/components/ui/tile'
 import { TILE_THEMES, type Hue, type Status, type TileTone } from '@/lib/tokens'
 
-export interface AiAgentStatusCardProps {
+export interface AiAgentStatusCardProps extends CardTileProps {
   agentName: string
   modelName: string
   status?: Status
@@ -24,11 +25,14 @@ export function AiAgentStatusCard({
   ttft = '0.42s',
   hue = 'mint',
   tone = 'mint',
+  size = 's',
+  className,
+  ...props
 }: AiAgentStatusCardProps) {
   const theme = TILE_THEMES[tone]
 
   return (
-    <Tile size="s" tone={tone} className="justify-between gap-3">
+    <Tile size={size} tone={tone} className={cn('justify-between gap-3', className)} data-slot="ai-agent-status-card" {...props}>
       <div className="flex items-center justify-between gap-2">
         <div className="flex items-center gap-2">
           <Robot size={16} weight="duotone" style={{ color: theme.ink }} />

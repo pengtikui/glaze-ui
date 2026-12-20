@@ -1,0 +1,31 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "ai-guardrail-card",
+  "type": "registry:component",
+  "title": "W47 AI 安全护栏 (AiGuardrailCard)",
+  "description": "AI 安全护栏（W47 · 尺寸 W）— 策略命中类型 · 敏感文本脱敏摘录 · 放行/拦截",
+  "dependencies": [
+    "cn"
+  ],
+  "registryDependencies": [
+    "@glaze/ai-guardrail",
+    "@glaze/button",
+    "@glaze/status-pill",
+    "@glaze/style",
+    "@glaze/tile",
+    "@glaze/tokens"
+  ],
+  "categories": [
+    "cards",
+    "ai",
+    "size-w"
+  ],
+  "files": [
+    {
+      "path": "registry/glaze/cards/ai-guardrail-card.tsx",
+      "type": "registry:component",
+      "target": "components/cards/ai-guardrail-card.tsx",
+      "content": "import * as React from 'react'\nimport { cn } from 'cn'\nimport {\n  AiGuardrail,\n  AiGuardrailActions,\n  AiGuardrailDescription,\n  AiGuardrailExcerpt,\n  AiGuardrailHeader,\n  AiGuardrailTitle,\n  AiRedactedText,\n  type AiGuardrailKind,\n} from '@/components/ui/ai-guardrail'\nimport { Button } from '@/components/ui/button'\nimport { StatusPill } from '@/components/ui/status-pill'\nimport { Tile, type CardTileProps } from '@/components/ui/tile'\nimport { HUE_PALETTES, TILE_THEMES, alpha, type Hue } from '@/lib/tokens'\n\nexport interface AiGuardrailCardProps extends CardTileProps {\n  /** 拦截事件标题 */\n  title: string\n  /** 触发原因或规则说明 */\n  description: string\n  /** 拦截类型：policy 策略拦截、injection 注入告警、pii 隐私脱敏 */\n  kind?: AiGuardrailKind\n  /** 命中的策略或规则标识 */\n  ruleName?: string\n  /** 脱敏字段分类标签 */\n  redactedLabel?: string\n  /** 脱敏片段前的原文内容 */\n  excerptBefore?: string\n  /** 需要脱敏遮蔽的敏感原文 */\n  excerptSecret?: string\n  /** 脱敏片段后的原文内容 */\n  excerptAfter?: string\n  /** 点击放行时回调 */\n  onAllow?: () => void\n  /** 点击维持拦截时回调 */\n  onBlock?: () => void\n}\n\nconst KIND_HUE: Record<AiGuardrailKind, Hue> = {\n  policy: 'coral',\n  injection: 'rose',\n  pii: 'peach',\n}\n\nexport function AiGuardrailCard({\n  title,\n  description,\n  kind = 'policy',\n  ruleName,\n  redactedLabel = '敏感信息',\n  excerptBefore,\n  excerptSecret,\n  excerptAfter,\n  onAllow,\n  onBlock,\n  size = 'w',\n  tone = 'white',\n  className,\n  ...props\n}: AiGuardrailCardProps) {\n  const theme = TILE_THEMES[tone]\n  const [decision, setDecision] = React.useState<'pending' | 'allowed' | 'blocked'>('pending')\n  const palette = HUE_PALETTES[KIND_HUE[kind]]\n  const hasExcerpt = Boolean(excerptBefore || excerptSecret || excerptAfter)\n\n  const handleAllow = () => {\n    setDecision('allowed')\n    onAllow?.()\n  }\n\n  const handleBlock = () => {\n    setDecision('blocked')\n    onBlock?.()\n  }\n\n  return (\n    <Tile\n      size={size}\n      tone={tone}\n      data-slot=\"ai-guardrail-card\"\n      className={cn('justify-between gap-2 p-5', className)}\n      {...props}\n    >\n      <AiGuardrail kind={kind} className=\"flex-1 justify-between\">\n        <div className=\"flex flex-col gap-2.5\">\n          <AiGuardrailHeader>\n            <div className=\"flex flex-wrap items-center gap-2\">\n              <AiGuardrailTitle>{title}</AiGuardrailTitle>\n              {ruleName && (\n                <span\n                  className=\"rounded-full px-2 py-0.5 font-glaze-mono text-[11px] font-semibold\"\n                  style={{\n                    backgroundColor: alpha(palette[900], 10),\n                    color: palette[700],\n                  }}\n                >\n                  {ruleName}\n                </span>\n              )}\n            </div>\n            <AiGuardrailDescription>{description}</AiGuardrailDescription>\n          </AiGuardrailHeader>\n\n          {hasExcerpt && (\n            <AiGuardrailExcerpt>\n              {excerptBefore}\n              {excerptSecret && (\n                <AiRedactedText label={redactedLabel} revealable className=\"mx-1\">\n                  {excerptSecret}\n                </AiRedactedText>\n              )}\n              {excerptAfter}\n            </AiGuardrailExcerpt>\n          )}\n        </div>\n\n        <AiGuardrailActions>\n          {decision === 'pending' ? (\n            <>\n              <Button variant=\"ghost\" size=\"sm\" onClick={handleAllow}>\n                放行\n              </Button>\n              <Button variant=\"danger\" size=\"sm\" onClick={handleBlock}>\n                维持拦截\n              </Button>\n            </>\n          ) : (\n            <>\n              <StatusPill status={decision === 'allowed' ? 'normal' : 'error'} size=\"sm\">\n                {decision === 'allowed' ? '已放行' : '已拦截'}\n              </StatusPill>\n              <Button\n                variant=\"ghost\"\n                size=\"sm\"\n                onClick={() => setDecision('pending')}\n                style={{ color: theme.dark ? palette[700] : undefined }}\n              >\n                撤销\n              </Button>\n            </>\n          )}\n        </AiGuardrailActions>\n      </AiGuardrail>\n    </Tile>\n  )\n}\n"
+    }
+  ]
+}

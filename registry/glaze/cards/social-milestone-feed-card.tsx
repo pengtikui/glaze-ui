@@ -1,6 +1,7 @@
 import { Trophy } from '@phosphor-icons/react'
+import { cn } from 'cn'
 import { ItemIcon } from '@/components/ui/item-icon'
-import { Tile } from '@/components/ui/tile'
+import { Tile, type CardTileProps } from '@/components/ui/tile'
 import { getSocialPlatform, SocialPlatformBadge, type SocialPlatformId } from '@/lib/social'
 import { alpha, HUE_PALETTES, TILE_THEMES, type Hue, type TileTone, glass } from '@/lib/tokens'
 
@@ -14,7 +15,7 @@ export interface SocialMilestoneItem {
   href?: string
 }
 
-export interface SocialMilestoneFeedCardProps {
+export interface SocialMilestoneFeedCardProps extends CardTileProps {
   /** 卡片标题 */
   title?: string
   /** 副标题或年度统计，如 2026 创作成就 */
@@ -33,6 +34,9 @@ export function SocialMilestoneFeedCard({
   milestones,
   onSelect,
   tone = 'white',
+  size = 't',
+  className,
+  ...props
 }: SocialMilestoneFeedCardProps) {
   const theme = TILE_THEMES[tone]
 
@@ -43,7 +47,7 @@ export function SocialMilestoneFeedCard({
       : glass(0.72)
 
   return (
-    <Tile size="t" tone={tone} className="justify-start gap-4">
+    <Tile size={size} tone={tone} className={cn('justify-start gap-4', className)} data-slot="social-milestone-feed-card" {...props}>
       <div className="flex items-center justify-between gap-2">
         <div className="flex min-w-0 items-center gap-2">
           <ItemIcon hue="lemon" size="sm" className="rounded-icon">

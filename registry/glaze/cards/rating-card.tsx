@@ -1,22 +1,28 @@
 import { Rating } from '@/components/ui/rating'
-import { Tile } from '@/components/ui/tile'
+import { cn } from 'cn'
+import { Tile, type CardTileProps } from '@/components/ui/tile'
 import { TILE_THEMES, type TileTone } from '@/lib/tokens'
+
+export interface RatingCardProps extends CardTileProps {
+  label: string
+  score: string
+  reviews: string
+  tone?: TileTone
+}
 
 export function RatingCard({
   label,
   score,
   reviews,
   tone = 'lemon',
-}: {
-  label: string
-  score: string
-  reviews: string
-  tone?: TileTone
-}) {
+  size = 's',
+  className,
+  ...props
+}: RatingCardProps) {
   const theme = TILE_THEMES[tone]
   const numericScore = Number.parseFloat(score)
   return (
-    <Tile size="s" tone={tone} className="justify-between">
+    <Tile size={size} tone={tone} className={cn('justify-between', className)} data-slot="rating-card" {...props}>
       <span className="text-[14px] font-medium" style={{ color: theme.soft }}>
         {label}
       </span>

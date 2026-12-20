@@ -1,10 +1,11 @@
 import { BookOpen } from '@phosphor-icons/react'
+import { cn } from 'cn'
 import { AiSourceItem, type AiSourceEntry } from '@/components/ui/ai-sources'
 import { HueTag } from '@/components/ui/hue-tag'
-import { Tile } from '@/components/ui/tile'
+import { Tile, type CardTileProps } from '@/components/ui/tile'
 import { TILE_THEMES, type TileTone } from '@/lib/tokens'
 
-export interface AiSourcesCardProps {
+export interface AiSourcesCardProps extends CardTileProps {
   title?: string
   queryLabel?: string
   sources: AiSourceEntry[]
@@ -16,11 +17,14 @@ export function AiSourcesCard({
   queryLabel,
   sources,
   tone = 'white',
+  size = 't',
+  className,
+  ...props
 }: AiSourcesCardProps) {
   const theme = TILE_THEMES[tone]
 
   return (
-    <Tile size="t" tone={tone} className="justify-start gap-3">
+    <Tile size={size} tone={tone} className={cn('justify-start gap-3', className)} data-slot="ai-sources-card" {...props}>
       <div className="flex items-center justify-between gap-2">
         <div className="flex items-center gap-2">
           <BookOpen size={17} weight="duotone" style={{ color: theme.accent }} />
@@ -47,7 +51,7 @@ export function AiSourcesCard({
             snippet={src.snippet}
             score={src.score}
             hue={src.hue}
-            className={tone === 'white' ? 'bg-glaze-n25 hover:bg-glaze-n150' : undefined}
+            className={theme.id === 'white' ? 'bg-glaze-n25 hover:bg-glaze-n150' : undefined}
           />
         ))}
       </div>

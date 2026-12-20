@@ -1,13 +1,14 @@
 import * as React from 'react'
+import { cn } from 'cn'
 import { Check, Heart } from '@phosphor-icons/react'
 import { Avatar, AvatarFallback, AvatarGroup, AvatarGroupCount, AvatarImage } from '@/components/ui/avatar'
 import { Progress } from '@/components/ui/progress'
-import { Tile } from '@/components/ui/tile'
+import { Tile, type CardTileProps } from '@/components/ui/tile'
 import { PRESS_CLASS } from '@/lib/motion'
 import { SocialPlatformBadge, type SocialPlatformId } from '@/lib/social'
 import { alpha, HUE_PALETTES, TILE_THEMES, type Hue, type TileTone, glass } from '@/lib/tokens'
 
-export interface SocialSupportCardProps {
+export interface SocialSupportCardProps extends CardTileProps {
   /** 平台预设（默认 coffee，也支持 patreon / github / wechat 等） */
   platform?: SocialPlatformId
   /** 标题，如 请我喝杯手冲咖啡 */
@@ -44,6 +45,9 @@ export function SocialSupportCard({
   recentSupporters = DEFAULT_SUPPORTERS,
   onSupport,
   tone = 'peach',
+  size = 's',
+  className,
+  ...props
 }: SocialSupportCardProps) {
   const [selected, setSelected] = React.useState(tiers[0] ?? '1 杯')
   const [done, setDone] = React.useState(false)
@@ -64,7 +68,7 @@ export function SocialSupportCard({
   }
 
   return (
-    <Tile size="s" tone={tone} className="justify-between gap-2.5">
+    <Tile size={size} tone={tone} className={cn('justify-between gap-2.5', className)} data-slot="social-support-card" {...props}>
       <div className="flex items-start justify-between gap-2">
         <SocialPlatformBadge platform={platform} size="md" />
         <div className="flex items-center gap-1.5">

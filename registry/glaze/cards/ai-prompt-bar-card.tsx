@@ -1,4 +1,5 @@
 import * as React from 'react'
+import { cn } from 'cn'
 import { Brain, Globe } from '@phosphor-icons/react'
 import {
   AiModelSelector,
@@ -17,8 +18,8 @@ import {
   AiPromptInputToolbar,
   AiPromptInputTools,
 } from '@/components/ui/ai-prompt-input'
-import { Tile } from '@/components/ui/tile'
-import type { TileTone } from '@/lib/tokens'
+import { Tile, type CardTileProps } from '@/components/ui/tile'
+import { TILE_THEMES, type TileTone } from '@/lib/tokens'
 
 const DEFAULT_MODELS: AiModelOption[] = [
   { id: 'gemini-3-pro', name: 'Gemini 3 Pro', provider: 'Google', contextWindow: '1M', tag: '推理', hue: 'periwinkle' },
@@ -26,7 +27,7 @@ const DEFAULT_MODELS: AiModelOption[] = [
   { id: 'gpt-5-mini', name: 'GPT-5 Mini', provider: 'OpenAI', contextWindow: '128k', tag: '快速', hue: 'mint' },
 ]
 
-export interface AiPromptBarCardProps {
+export interface AiPromptBarCardProps extends CardTileProps {
   title?: string
   placeholder?: string
   suggestions?: string[]
@@ -42,6 +43,9 @@ export function AiPromptBarCard({
   models = DEFAULT_MODELS,
   onSubmitPrompt,
   tone = 'white',
+  size = 'w',
+  className,
+  ...props
 }: AiPromptBarCardProps) {
   const [value, setValue] = React.useState('')
   const [model, setModel] = React.useState(models[0]?.id ?? 'gemini-3-pro')
@@ -49,6 +53,7 @@ export function AiPromptBarCard({
   const [deepThink, setDeepThink] = React.useState(true)
   const [webSearch, setWebSearch] = React.useState(false)
   const [lastSent, setLastSent] = React.useState<string | null>(null)
+  const theme = TILE_THEMES[tone]
 
   const submit = (text: string) => {
     const trimmed = text.trim()
@@ -59,7 +64,7 @@ export function AiPromptBarCard({
   }
 
   return (
-    <Tile size="w" tone={tone} className="justify-between gap-3">
+    <Tile size={size} tone={tone} className={cn('justify-between gap-3', className)} data-slot="ai-prompt-bar-card" {...props}>
       <div className="flex flex-wrap items-center justify-between gap-2">
         <span className="font-glaze-display text-[17px] font-semibold">{title}</span>
         {lastSent && (
@@ -69,7 +74,7 @@ export function AiPromptBarCard({
         )}
       </div>
 
-      <AiPromptInput surface={tone === 'white' ? 'soft' : 'white'} onSubmit={() => submit(value)}>
+      <AiPromptInput surface={theme.id === 'white' ? 'soft' : 'white'} onSubmit={() => submit(value)}>
         <AiPromptInputTextarea
           value={value}
           onChange={(e) => setValue(e.target.value)}
@@ -79,7 +84,7 @@ export function AiPromptBarCard({
         <AiPromptInputToolbar>
           <AiPromptInputTools>
             <AiModelSelector value={model} onValueChange={setModel}>
-              <AiModelSelectorTrigger hue={currentModel?.hue} surface={tone === 'white' ? 'white' : 'soft'}>{currentModel?.name}</AiModelSelectorTrigger>
+              <AiModelSelectorTrigger hue={currentModel?.hue} surface={theme.id === 'white' ? 'white' : 'soft'}>{currentModel?.name}</AiModelSelectorTrigger>
               <AiModelSelectorContent>
                 <AiModelSelectorLabel>选择模型</AiModelSelectorLabel>
                 {models.map((m) => (

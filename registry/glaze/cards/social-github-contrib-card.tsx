@@ -1,6 +1,7 @@
 import * as React from 'react'
+import { cn } from 'cn'
 import { Check, Fire, GitCommit, Plus, Star } from '@phosphor-icons/react'
-import { Tile } from '@/components/ui/tile'
+import { Tile, type CardTileProps } from '@/components/ui/tile'
 import { PRESS_CLASS } from '@/lib/motion'
 import { SocialPlatformBadge } from '@/lib/social'
 import { alpha, HUE_PALETTES, TILE_THEMES, type Hue, type TileTone, glass } from '@/lib/tokens'
@@ -11,7 +12,7 @@ export interface GithubLanguageStat {
   hue: Hue
 }
 
-export interface SocialGithubContribCardProps {
+export interface SocialGithubContribCardProps extends CardTileProps {
   /** GitHub 用户名或组织名，如 pengtikui */
   username: string
   /** 副标题或仓库名 */
@@ -74,6 +75,9 @@ export function SocialGithubContribCard({
   href,
   onFollowChange,
   tone = 'white',
+  size = 'w',
+  className,
+  ...props
 }: SocialGithubContribCardProps) {
   const [following, setFollowing] = React.useState(false)
   const theme = TILE_THEMES[tone]
@@ -108,7 +112,7 @@ export function SocialGithubContribCard({
   }
 
   return (
-    <Tile size="w" tone={tone} className="justify-between gap-3.5">
+    <Tile size={size} tone={tone} className={cn('justify-between gap-3.5', className)} data-slot="social-github-contrib-card" {...props}>
       <div className="flex items-center justify-between gap-3">
         <div className="flex min-w-0 items-center gap-2.5">
           <SocialPlatformBadge platform="github" size="sm" />

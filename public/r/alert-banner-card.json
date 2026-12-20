@@ -2,8 +2,11 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "alert-banner-card",
   "type": "registry:component",
-  "title": "W7 告警横幅 (AlertBannerCard)",
-  "description": "告警横幅（W7 · 尺寸 W）— 标题 · 说明 · 动作按钮",
+  "title": "W8 告警横幅 (AlertBannerCard)",
+  "description": "告警横幅（W8 · 尺寸 W）— 标题 · 说明 · 动作按钮",
+  "dependencies": [
+    "cn"
+  ],
   "registryDependencies": [
     "@glaze/button",
     "@glaze/feature-icon",
@@ -22,7 +25,7 @@
       "path": "registry/glaze/cards/alert-banner-card.tsx",
       "type": "registry:component",
       "target": "components/cards/alert-banner-card.tsx",
-      "content": "import { TriangleAlertIcon } from '@/components/icons/triangle-alert'\nimport { Button } from '@/components/ui/button'\nimport { FeatureIcon, type FeatureIconProps } from '@/components/ui/feature-icon'\nimport { Tile } from '@/components/ui/tile'\nimport { HUE_PALETTES, TILE_THEMES, type Hue, type TileTone } from '@/lib/tokens'\n\nexport interface AlertBannerCardProps {\n  title: string\n  description?: string\n  actionLabel: string\n  onAction?: () => void\n  icon?: FeatureIconProps['icon']\n  tone?: TileTone\n}\n\nexport function AlertBannerCard({\n  title,\n  description,\n  actionLabel,\n  onAction,\n  icon,\n  tone = 'coral',\n}: AlertBannerCardProps) {\n  const theme = TILE_THEMES[tone]\n  const iconHue: Hue = tone in HUE_PALETTES ? (tone as Hue) : 'coral'\n  return (\n    <Tile\n      size=\"w\"\n      tone={tone}\n      className=\"flex-row items-center gap-5 sm:gap-6 px-7\"\n    >\n      <FeatureIcon icon={icon ?? TriangleAlertIcon} hue={iconHue} surface=\"solid\" size=\"xl\" />\n      <span className=\"flex-1 min-w-0 flex flex-col gap-1.5\">\n        <span className=\"font-glaze-display text-[22px] leading-7 font-semibold\">\n          {title}\n        </span>\n        {description && (\n          <span className=\"text-[14px] leading-5.5\" style={{ color: theme.soft }}>\n            {description}\n          </span>\n        )}\n      </span>\n      <Button\n        variant=\"dark-on-coral\"\n        onClick={onAction}\n        style={{ backgroundColor: theme.ink, color: theme.dark ? theme.bg : theme.onInk }}\n        className=\"shrink-0\"\n      >\n        {actionLabel}\n      </Button>\n    </Tile>\n  )\n}\n"
+      "content": "import { TriangleAlertIcon } from '@/components/icons/triangle-alert'\nimport { cn } from 'cn'\nimport { Button } from '@/components/ui/button'\nimport { FeatureIcon, type FeatureIconProps } from '@/components/ui/feature-icon'\nimport { Tile, type CardTileProps } from '@/components/ui/tile'\nimport { HUE_PALETTES, TILE_THEMES, type Hue, type TileTone } from '@/lib/tokens'\n\nexport interface AlertBannerCardProps extends CardTileProps {\n  title: string\n  description?: string\n  actionLabel: string\n  onAction?: () => void\n  icon?: FeatureIconProps['icon']\n  tone?: TileTone\n}\n\nexport function AlertBannerCard({\n  title,\n  description,\n  actionLabel,\n  onAction,\n  icon,\n  tone = 'coral',\n  size = 'w',\n  className,\n  ...props\n}: AlertBannerCardProps) {\n  const theme = TILE_THEMES[tone]\n  const iconHue: Hue = tone in HUE_PALETTES ? (tone as Hue) : 'coral'\n  return (\n    <Tile\n      size={size}\n      tone={tone}\n      className={cn('flex-row items-center gap-5 sm:gap-6 px-7', className)}\n     data-slot=\"alert-banner-card\" {...props}>\n      <FeatureIcon icon={icon ?? TriangleAlertIcon} hue={iconHue} surface=\"solid\" size=\"xl\" />\n      <span className=\"flex-1 min-w-0 flex flex-col gap-1.5\">\n        <span className=\"font-glaze-display text-[22px] leading-7 font-semibold\">\n          {title}\n        </span>\n        {description && (\n          <span className=\"text-[14px] leading-5.5\" style={{ color: theme.soft }}>\n            {description}\n          </span>\n        )}\n      </span>\n      <Button\n        variant=\"dark-on-coral\"\n        onClick={onAction}\n        style={{ backgroundColor: theme.ink, color: theme.dark ? theme.bg : theme.onInk }}\n        className=\"shrink-0\"\n      >\n        {actionLabel}\n      </Button>\n    </Tile>\n  )\n}\n"
     }
   ]
 }

@@ -1,10 +1,11 @@
 import * as React from 'react'
+import { cn } from 'cn'
 import { Eye, EyeSlash } from '@phosphor-icons/react'
 import { Button } from '@/components/ui/button'
-import { Tile } from '@/components/ui/tile'
+import { Tile, type CardTileProps } from '@/components/ui/tile'
 import { HUE_PALETTES, TILE_THEMES, type TileTone, alpha, glass } from '@/lib/tokens'
 
-export interface BankCardCardProps {
+export interface BankCardCardProps extends CardTileProps {
   /** Issuing bank name. */
   bank: string
   /** Cardholder name. */
@@ -37,6 +38,9 @@ export function BankCardCard({
   defaultRevealed = false,
   onRevealChange,
   tone = 'ink',
+  size = 'w',
+  className,
+  ...props
 }: BankCardCardProps) {
   const theme = TILE_THEMES[tone]
   const [revealed, setRevealed] = React.useState(defaultRevealed)
@@ -50,7 +54,7 @@ export function BankCardCard({
   const chipLine = alpha(HUE_PALETTES.peach[900], 32)
 
   return (
-    <Tile size="w" tone={tone} className="gap-3">
+    <Tile size={size} tone={tone} className={cn('gap-3', className)} data-slot="bank-card-card" {...props}>
       <span
         aria-hidden
         className="pointer-events-none absolute -top-24 -right-14 h-60 w-60 rounded-full"

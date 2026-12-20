@@ -1,6 +1,6 @@
 import * as React from 'react'
 import { cn } from 'cn'
-import { MarketIndexCard, type MarketIndexCardProps } from '@/components/cards/market-index-card'
+import { QuoteCard, type QuoteCardProps } from '@/components/cards/quote-card'
 import { MarketMoversCard, type MarketMoversList } from '@/components/cards/market-movers-card'
 import { MarketSentimentCard } from '@/components/cards/market-sentiment-card'
 import { SectorHeatmapCard, type SectorHeatmapItem } from '@/components/cards/sector-heatmap-card'
@@ -31,7 +31,7 @@ export interface MarketOverviewData {
   /** Session status shown beside the switcher. */
   session: string
   sessionStatus: 'normal' | 'warning' | 'info'
-  indices: Omit<MarketIndexCardProps, 'tone'>[]
+  indices: Omit<QuoteCardProps, 'tone'>[]
   sentiment: { score: number; label: string; yesterday: number; lastWeek: number }
   sectors: SectorHeatmapItem[]
   movers: MarketMoversList[]
@@ -76,9 +76,9 @@ const DEFAULT_MARKETS: MarketOverviewData[] = [
     session: '交易中 · 14:32',
     sessionStatus: 'normal',
     indices: [
-      { name: '上证指数', code: '000001', value: '3,286.41', change: '+20.26', changePct: '+0.62%', trend: 'up', high: '3,291.08', low: '3,262.75', points: [3266, 3263, 3269, 3272, 3270, 3276, 3274, 3280, 3283, 3281, 3286] },
-      { name: '深证成指', code: '399001', value: '10,512.76', change: '+97.84', changePct: '+0.94%', trend: 'up', high: '10,528.30', low: '10,402.16', points: [10415, 10402, 10431, 10448, 10440, 10467, 10459, 10486, 10501, 10495, 10513] },
-      { name: '创业板指', code: '399006', value: '2,198.33', change: '+29.92', changePct: '+1.38%', trend: 'up', high: '2,203.57', low: '2,164.20', points: [2168, 2164, 2172, 2179, 2176, 2184, 2181, 2190, 2195, 2193, 2198] },
+      { name: '上证指数', symbol: '000001', price: '3,286.41', change: '+20.26', changePct: '+0.62%', trend: 'up', sparkVariant: 'area', high: '3,291.08', low: '3,262.75', points: [3266, 3263, 3269, 3272, 3270, 3276, 3274, 3280, 3283, 3281, 3286] },
+      { name: '深证成指', symbol: '399001', price: '10,512.76', change: '+97.84', changePct: '+0.94%', trend: 'up', sparkVariant: 'area', high: '10,528.30', low: '10,402.16', points: [10415, 10402, 10431, 10448, 10440, 10467, 10459, 10486, 10501, 10495, 10513] },
+      { name: '创业板指', symbol: '399006', price: '2,198.33', change: '+29.92', changePct: '+1.38%', trend: 'up', sparkVariant: 'area', high: '2,203.57', low: '2,164.20', points: [2168, 2164, 2172, 2179, 2176, 2184, 2181, 2190, 2195, 2193, 2198] },
     ],
     sentiment: { score: 68, label: '贪婪', yesterday: 62, lastWeek: 74 },
     sectors: [
@@ -149,9 +149,9 @@ const DEFAULT_MARKETS: MarketOverviewData[] = [
     session: '交易中 · 14:32',
     sessionStatus: 'normal',
     indices: [
-      { name: '恒生指数', code: 'HSI', value: '19,864.55', change: '-152.38', changePct: '-0.76%', trend: 'down', high: '20,048.16', low: '19,802.41', points: [20017, 20048, 20022, 19987, 19963, 19978, 19932, 19904, 19876, 19843, 19865] },
-      { name: '恒生科技', code: 'HSTECH', value: '4,472.18', change: '-50.66', changePct: '-1.12%', trend: 'down', high: '4,538.92', low: '4,451.07', points: [4523, 4539, 4528, 4510, 4497, 4502, 4484, 4470, 4458, 4451, 4472] },
-      { name: '国企指数', code: 'HSCEI', value: '7,128.40', change: '-31.94', changePct: '-0.45%', trend: 'down', high: '7,186.25', low: '7,102.63', points: [7160, 7186, 7172, 7158, 7149, 7153, 7136, 7121, 7110, 7103, 7128] },
+      { name: '恒生指数', symbol: 'HSI', price: '19,864.55', change: '-152.38', changePct: '-0.76%', trend: 'down', sparkVariant: 'area', high: '20,048.16', low: '19,802.41', points: [20017, 20048, 20022, 19987, 19963, 19978, 19932, 19904, 19876, 19843, 19865] },
+      { name: '恒生科技', symbol: 'HSTECH', price: '4,472.18', change: '-50.66', changePct: '-1.12%', trend: 'down', sparkVariant: 'area', high: '4,538.92', low: '4,451.07', points: [4523, 4539, 4528, 4510, 4497, 4502, 4484, 4470, 4458, 4451, 4472] },
+      { name: '国企指数', symbol: 'HSCEI', price: '7,128.40', change: '-31.94', changePct: '-0.45%', trend: 'down', sparkVariant: 'area', high: '7,186.25', low: '7,102.63', points: [7160, 7186, 7172, 7158, 7149, 7153, 7136, 7121, 7110, 7103, 7128] },
     ],
     sentiment: { score: 41, label: '偏恐惧', yesterday: 46, lastWeek: 52 },
     sectors: [
@@ -220,9 +220,9 @@ const DEFAULT_MARKETS: MarketOverviewData[] = [
     session: '已收盘 · 美东 16:00',
     sessionStatus: 'info',
     indices: [
-      { name: '纳斯达克', code: 'IXIC', value: '19,480.91', change: '+160.36', changePct: '+0.83%', trend: 'up', high: '19,512.44', low: '19,301.20', points: [19320, 19301, 19342, 19368, 19355, 19402, 19391, 19436, 19458, 19447, 19481] },
-      { name: '标普 500', code: 'SPX', value: '6,049.88', change: '+14.48', changePct: '+0.24%', trend: 'up', high: '6,058.21', low: '6,026.37', points: [6035, 6026, 6031, 6040, 6037, 6044, 6039, 6047, 6052, 6046, 6050] },
-      { name: '道琼斯', code: 'DJI', value: '44,705.53', change: '-76.47', changePct: '-0.17%', trend: 'down', high: '44,852.10', low: '44,618.92', points: [44782, 44852, 44810, 44768, 44741, 44756, 44702, 44660, 44619, 44688, 44706] },
+      { name: '纳斯达克', symbol: 'IXIC', price: '19,480.91', change: '+160.36', changePct: '+0.83%', trend: 'up', sparkVariant: 'area', high: '19,512.44', low: '19,301.20', points: [19320, 19301, 19342, 19368, 19355, 19402, 19391, 19436, 19458, 19447, 19481] },
+      { name: '标普 500', symbol: 'SPX', price: '6,049.88', change: '+14.48', changePct: '+0.24%', trend: 'up', sparkVariant: 'area', high: '6,058.21', low: '6,026.37', points: [6035, 6026, 6031, 6040, 6037, 6044, 6039, 6047, 6052, 6046, 6050] },
+      { name: '道琼斯', symbol: 'DJI', price: '44,705.53', change: '-76.47', changePct: '-0.17%', trend: 'down', sparkVariant: 'area', high: '44,852.10', low: '44,618.92', points: [44782, 44852, 44810, 44768, 44741, 44756, 44702, 44660, 44619, 44688, 44706] },
     ],
     sentiment: { score: 57, label: '中性偏贪婪', yesterday: 55, lastWeek: 49 },
     sectors: [
@@ -439,7 +439,7 @@ export function MarketOverviewBlock({
       <Grid>
         {ticker.length > 0 && <TickerTapeCard items={ticker} onSelect={select} />}
         {market.indices.map((index) => (
-          <MarketIndexCard key={`${market.id}-${index.code}`} {...index} />
+          <QuoteCard key={`${market.id}-${index.symbol}`} {...index} />
         ))}
         <MarketSentimentCard
           title={`${market.label}情绪`}

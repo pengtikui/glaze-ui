@@ -1,20 +1,26 @@
 import { WarningCircle } from '@phosphor-icons/react'
+import { cn } from 'cn'
 import { HueTag } from '@/components/ui/hue-tag'
 import { StatusPill } from '@/components/ui/status-pill'
-import { Tile } from '@/components/ui/tile'
+import { Tile, type CardTileProps } from '@/components/ui/tile'
 import type { Status, TileTone } from '@/lib/tokens'
+
+export interface IncidentLogCardProps extends CardTileProps {
+  title: string
+  incidents: { id: string; title: string; service: string; status: Status; statusLabel: string; time: string }[]
+  tone?: TileTone
+}
 
 export function IncidentLogCard({
   title,
   incidents,
   tone = 'white',
-}: {
-  title: string
-  incidents: { id: string; title: string; service: string; status: Status; statusLabel: string; time: string }[]
-  tone?: TileTone
-}) {
+  size = 'l',
+  className,
+  ...props
+}: IncidentLogCardProps) {
   return (
-    <Tile size="l" tone={tone} className="justify-start gap-4">
+    <Tile size={size} tone={tone} className={cn('justify-start gap-4', className)} data-slot="incident-log-card" {...props}>
       <div className="flex items-center justify-between">
         <div className="flex items-center gap-2">
           <WarningCircle size={20} weight="duotone" className="text-glaze-coral-500" />
@@ -32,14 +38,14 @@ export function IncidentLogCard({
           >
             <div className="min-w-0 flex-1">
               <div className="flex items-center gap-2">
-                <span className="shrink-0 font-glaze-mono text-[12px] font-semibold text-glaze-n600 whitespace-nowrap">
+                <span className="shrink-0 font-glaze-mono text-[12px] font-semibold text-(--tile-soft) whitespace-nowrap">
                   {inc.id}
                 </span>
-                <span className="truncate text-[14px] font-bold text-glaze-n900">
+                <span className="truncate text-[14px] font-bold text-(--tile-ink)">
                   {inc.title}
                 </span>
               </div>
-              <div className="mt-0.5 truncate text-[12px] text-glaze-n600">
+              <div className="mt-0.5 truncate text-[12px] text-(--tile-soft)">
                 影响：{inc.service} · {inc.time}
               </div>
             </div>

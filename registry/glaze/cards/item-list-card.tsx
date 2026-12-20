@@ -1,7 +1,8 @@
 import * as React from 'react'
+import { cn } from 'cn'
 import { ItemIcon } from '@/components/ui/item-icon'
 import { StatusPill } from '@/components/ui/status-pill'
-import { Tile } from '@/components/ui/tile'
+import { Tile, type CardTileProps } from '@/components/ui/tile'
 import { TILE_THEMES, type Hue, type Status, type TileTone } from '@/lib/tokens'
 
 export interface ItemListRow {
@@ -16,7 +17,7 @@ export interface ItemListRow {
   onClick?: () => void
 }
 
-export interface ItemListCardProps {
+export interface ItemListCardProps extends CardTileProps {
   title: string
   summary: string
   rows: ItemListRow[]
@@ -28,10 +29,13 @@ export function ItemListCard({
   summary,
   rows,
   tone = 'white',
+  size = 'l',
+  className,
+  ...props
 }: ItemListCardProps) {
   const theme = TILE_THEMES[tone]
   return (
-    <Tile size="l" tone={tone} className="justify-start gap-2 py-6 px-7">
+    <Tile size={size} tone={tone} className={cn('justify-start gap-2 py-6 px-7', className)} data-slot="item-list-card" {...props}>
       <div className="flex items-baseline justify-between gap-2">
         <span className="text-[17px] font-bold">{title}</span>
         <span className="text-[14px]" style={{ color: theme.soft }}>

@@ -4,7 +4,8 @@ import { cn } from 'cn'
 import { EmptyState, EmptyStateDescription } from '@/components/ui/empty-state'
 import { SegmentedControl } from '@/components/ui/segmented-control'
 import { SparkChart } from '@/components/ui/spark-chart'
-import { Tile } from '@/components/ui/tile'
+import { rebaseSeries } from '@/lib/finance'
+import { Tile, type CardTileProps } from '@/components/ui/tile'
 import { Toggle } from '@/components/ui/toggle'
 import {
   SEMANTIC_TOKENS,
@@ -34,7 +35,7 @@ export interface WatchlistGroup {
   items: WatchlistItem[]
 }
 
-export interface WatchlistCardProps {
+export interface WatchlistCardProps extends CardTileProps {
   title: string
   groups: WatchlistGroup[]
   /** Id of the initially visible group (defaults to the first one). */
@@ -52,14 +53,6 @@ export interface WatchlistCardProps {
   tone?: TileTone
 }
 
-/** SparkChart's value axis starts at zero; rebase to the series' own range so the trend stays readable. */
-function rebase(points: number[]) {
-  if (points.length === 0) return points
-  const min = Math.min(...points)
-  const pad = (Math.max(...points) - min) * 0.08
-  return points.map((p) => p - min + pad)
-}
-
 export function WatchlistCard({
   title,
   groups,
@@ -71,6 +64,9 @@ export function WatchlistCard({
   onFavoriteChange,
   maxRows = 6,
   tone = 'white',
+  size = 'l',
+  className,
+  ...props
 }: WatchlistCardProps) {
   const theme = TILE_THEMES[tone]
   const [localGroup, setLocalGroup] = React.useState(defaultGroup ?? groups[0]?.id ?? '')
@@ -118,7 +114,7 @@ export function WatchlistCard({
   }
 
   return (
-    <Tile size="l" tone={tone} className="justify-start gap-3.5">
+    <Tile size={size} tone={tone} className={cn('justify-start gap-3.5', className)} data-slot="watchlist-card" {...props}>
       <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-2">
         <span className="truncate font-glaze-display text-[22px] font-semibold">{title}</span>
         {groups.length > 1 && (
@@ -183,7 +179,7 @@ export function WatchlistCard({
                   </span>
                   <span aria-hidden="true" className="hidden w-20 shrink-0 sm:block">
                     <SparkChart
-                      data={rebase(item.points)}
+                      data={rebaseSeries(item.points).data}
                       variant="line"
                       color={lineColor}
                       strokeWidth={2}

@@ -1,7 +1,17 @@
 import { Avatar, AvatarFallback } from '@/components/ui/avatar'
+import { cn } from 'cn'
 import { Progress } from '@/components/ui/progress'
-import { Tile } from '@/components/ui/tile'
+import { Tile, type CardTileProps } from '@/components/ui/tile'
 import { TILE_THEMES, type Hue, type TileTone } from '@/lib/tokens'
+
+export interface MilestoneBannerCardProps extends CardTileProps {
+  version: string
+  title: string
+  progress: number
+  dueDate: string
+  owners: { initials: string; hue: Hue }[]
+  tone?: TileTone
+}
 
 export function MilestoneBannerCard({
   version,
@@ -10,17 +20,13 @@ export function MilestoneBannerCard({
   dueDate,
   owners,
   tone = 'mint',
-}: {
-  version: string
-  title: string
-  progress: number
-  dueDate: string
-  owners: { initials: string; hue: Hue }[]
-  tone?: TileTone
-}) {
+  size = 'w',
+  className,
+  ...props
+}: MilestoneBannerCardProps) {
   const theme = TILE_THEMES[tone]
   return (
-    <Tile size="w" tone={tone} className="justify-between">
+    <Tile size={size} tone={tone} className={cn('justify-between', className)} data-slot="milestone-banner-card" {...props}>
       <div className="flex items-start justify-between gap-3">
         <div className="min-w-0 flex-1">
           <span

@@ -4,6 +4,9 @@
   "type": "registry:component",
   "title": "L6 迷你看板 (KanbanMiniCard)",
   "description": "迷你看板（L6 · 尺寸 L）— 泳道计数 · 任务卡片组",
+  "dependencies": [
+    "cn"
+  ],
   "registryDependencies": [
     "@glaze/hue-tag",
     "@glaze/style",
@@ -12,7 +15,7 @@
   ],
   "categories": [
     "cards",
-    "collaboration",
+    "workspace",
     "size-l"
   ],
   "files": [
@@ -20,7 +23,7 @@
       "path": "registry/glaze/cards/kanban-mini-card.tsx",
       "type": "registry:component",
       "target": "components/cards/kanban-mini-card.tsx",
-      "content": "import { HueTag } from '@/components/ui/hue-tag'\nimport { Tile } from '@/components/ui/tile'\nimport type { Hue, TileTone } from '@/lib/tokens'\n\nexport function KanbanMiniCard({\n  title,\n  columns,\n  tone = 'white',\n}: {\n  title: string\n  columns: {\n    name: string\n    hue: Hue\n    cards: { title: string; tag: string; owner: string }[]\n  }[]\n  tone?: TileTone\n}) {\n  return (\n    <Tile size=\"l\" tone={tone} className=\"justify-start gap-4\">\n      <span className=\"font-glaze-display text-[22px] font-semibold\">{title}</span>\n      <div className=\"grid flex-1 grid-cols-2 gap-3\">\n        {columns.slice(0, 2).map((col) => (\n          <div key={col.name} className=\"flex flex-col gap-2.5 rounded-overlay bg-glaze-n25 p-3.5\">\n            <div className=\"flex items-center justify-between\">\n              <HueTag hue={col.hue} size=\"sm\">\n                {col.name}\n              </HueTag>\n              <span className=\"font-glaze-mono text-[12px] font-semibold text-glaze-n600\">\n                {col.cards.length}\n              </span>\n            </div>\n            <div className=\"flex flex-col gap-2\">\n              {col.cards.map((c) => (\n                <div key={c.title} className=\"rounded-control bg-glaze-n0 p-3\">\n                  <div className=\"text-[14px] font-bold text-glaze-n900\">{c.title}</div>\n                  <div className=\"mt-2 flex items-center justify-between text-[12px] text-glaze-n600\">\n                    <span>{c.tag}</span>\n                    <span className=\"font-semibold text-glaze-n900\">{c.owner}</span>\n                  </div>\n                </div>\n              ))}\n            </div>\n          </div>\n        ))}\n      </div>\n    </Tile>\n  )\n}\n"
+      "content": "import { HueTag } from '@/components/ui/hue-tag'\nimport { cn } from 'cn'\nimport { Tile, type CardTileProps } from '@/components/ui/tile'\nimport type { Hue, TileTone } from '@/lib/tokens'\n\nexport interface KanbanMiniCardProps extends CardTileProps {\n  title: string\n  columns: {\n    name: string\n    hue: Hue\n    cards: { title: string; tag: string; owner: string }[]\n  }[]\n  tone?: TileTone\n}\n\nexport function KanbanMiniCard({\n  title,\n  columns,\n  tone = 'white',\n  size = 'l',\n  className,\n  ...props\n}: KanbanMiniCardProps) {\n  return (\n    <Tile size={size} tone={tone} className={cn('justify-start gap-4', className)} data-slot=\"kanban-mini-card\" {...props}>\n      <span className=\"font-glaze-display text-[22px] font-semibold\">{title}</span>\n      <div className=\"grid flex-1 grid-cols-2 gap-3\">\n        {columns.slice(0, 2).map((col) => (\n          <div key={col.name} className=\"flex flex-col gap-2.5 rounded-overlay bg-glaze-n25 p-3.5\">\n            <div className=\"flex items-center justify-between\">\n              <HueTag hue={col.hue} size=\"sm\">\n                {col.name}\n              </HueTag>\n              <span className=\"font-glaze-mono text-[12px] font-semibold text-(--tile-soft)\">\n                {col.cards.length}\n              </span>\n            </div>\n            <div className=\"flex flex-col gap-2\">\n              {col.cards.map((c) => (\n                <div key={c.title} className=\"rounded-control bg-glaze-n0 p-3\">\n                  <div className=\"text-[14px] font-bold text-(--tile-ink)\">{c.title}</div>\n                  <div className=\"mt-2 flex items-center justify-between text-[12px] text-(--tile-soft)\">\n                    <span>{c.tag}</span>\n                    <span className=\"font-semibold text-(--tile-ink)\">{c.owner}</span>\n                  </div>\n                </div>\n              ))}\n            </div>\n          </div>\n        ))}\n      </div>\n    </Tile>\n  )\n}\n"
     }
   ]
 }

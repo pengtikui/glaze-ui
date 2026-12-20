@@ -1,4 +1,5 @@
 import * as React from 'react'
+import { cn } from 'cn'
 import { CheckCircle, Lightning } from '@phosphor-icons/react'
 import {
   AiModelSelector,
@@ -11,7 +12,7 @@ import {
 import { HueTag } from '@/components/ui/hue-tag'
 import { Progress } from '@/components/ui/progress'
 import { StatusPill } from '@/components/ui/status-pill'
-import { Tile } from '@/components/ui/tile'
+import { Tile, type CardTileProps } from '@/components/ui/tile'
 import type { Hue, TileTone } from '@/lib/tokens'
 
 export interface AiModelEvalRow {
@@ -29,7 +30,7 @@ export interface AiModelEvalRow {
   status: 'normal' | 'info' | 'warning'
 }
 
-export interface AiModelEvalCardProps {
+export interface AiModelEvalCardProps extends CardTileProps {
   title?: string
   subtitle?: string
   rows: AiModelEvalRow[]
@@ -45,6 +46,9 @@ export function AiModelEvalCard({
   defaultModelId,
   onSelectDefault,
   tone = 'white',
+  size = 'f',
+  className,
+  ...props
 }: AiModelEvalCardProps) {
   const [activeId, setActiveId] = React.useState(defaultModelId ?? rows[0]?.id ?? '')
 
@@ -65,14 +69,14 @@ export function AiModelEvalCard({
   }
 
   return (
-    <Tile size="f" tone={tone} className="gap-4">
+    <Tile size={size} tone={tone} className={cn('gap-4', className)} data-slot="ai-model-eval-card" {...props}>
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
           <span className="font-glaze-display text-[22px] font-semibold">{title}</span>
-          {subtitle && <p className="m-0 mt-0.5 text-[14px] text-glaze-n600">{subtitle}</p>}
+          {subtitle && <p className="m-0 mt-0.5 text-[14px] text-(--tile-soft)">{subtitle}</p>}
         </div>
         <div className="flex items-center gap-2">
-          <span className="text-[12px] font-semibold text-glaze-n600">默认模型</span>
+          <span className="text-[12px] font-semibold text-(--tile-soft)">默认模型</span>
           <AiModelSelector value={activeId} onValueChange={handleSelect}>
             <AiModelSelectorTrigger hue={activeModel?.hue}>{activeModel?.name}</AiModelSelectorTrigger>
             <AiModelSelectorContent side="bottom">
@@ -88,7 +92,7 @@ export function AiModelEvalCard({
       <div className="overflow-x-auto">
         <table className="w-full border-collapse text-left text-[14px]">
           <thead>
-            <tr className="border-b border-glaze-n150 text-[12px] font-semibold text-glaze-n600">
+            <tr className="border-b border-glaze-n150 text-[12px] font-semibold text-(--tile-soft)">
               <th className="py-2.5 pr-3">模型</th>
               <th className="px-3 py-2.5">上下文</th>
               <th className="px-3 py-2.5">首字延迟</th>
@@ -117,21 +121,21 @@ export function AiModelEvalCard({
                       {isDefault ? (
                         <CheckCircle size={15} weight="fill" className="shrink-0 text-glaze-periwinkle-700" />
                       ) : (
-                        <Lightning size={14} weight="duotone" className="shrink-0 text-glaze-n500" />
+                        <Lightning size={14} weight="duotone" className="shrink-0 text-(--tile-soft)" />
                       )}
-                      <span className="font-bold text-glaze-n900">{row.name}</span>
+                      <span className="font-bold text-(--tile-ink)">{row.name}</span>
                       <HueTag hue={row.hue} size="xs">
                         {row.tag}
                       </HueTag>
                     </div>
                   </td>
-                  <td className="px-3 py-3 font-glaze-mono text-[12px] text-glaze-n700">
+                  <td className="px-3 py-3 font-glaze-mono text-[12px] text-(--tile-soft)">
                     {row.contextWindow}
                   </td>
-                  <td className="px-3 py-3 font-glaze-mono font-semibold text-glaze-n900">
+                  <td className="px-3 py-3 font-glaze-mono font-semibold text-(--tile-ink)">
                     {row.ttft}
                   </td>
-                  <td className="px-3 py-3 font-glaze-mono text-glaze-n700">{row.throughput}</td>
+                  <td className="px-3 py-3 font-glaze-mono text-(--tile-soft)">{row.throughput}</td>
                   <td className="w-36 px-3 py-3">
                     <div className="flex items-center gap-2">
                       <Progress value={row.reasoningScore} hue={row.hue} size="sm" />
@@ -148,7 +152,7 @@ export function AiModelEvalCard({
                       </span>
                     </div>
                   </td>
-                  <td className="px-3 py-3 font-glaze-mono text-[12px] font-semibold text-glaze-n900">
+                  <td className="px-3 py-3 font-glaze-mono text-[12px] font-semibold text-(--tile-ink)">
                     {row.costPer1M}
                   </td>
                   <td className="py-3 pl-3 text-right">

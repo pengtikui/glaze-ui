@@ -1,4 +1,5 @@
 import * as React from 'react'
+import { cn } from 'cn'
 import {
   Command,
   CommandEmpty,
@@ -8,7 +9,7 @@ import {
   CommandList,
   CommandShortcut,
 } from '@/components/ui/command'
-import { Tile } from '@/components/ui/tile'
+import { Tile, type CardTileProps } from '@/components/ui/tile'
 import { TILE_THEMES, type TileTone } from '@/lib/tokens'
 
 export interface CommandLauncherItem {
@@ -17,7 +18,7 @@ export interface CommandLauncherItem {
   group?: string
 }
 
-export interface CommandLauncherCardProps {
+export interface CommandLauncherCardProps extends CardTileProps {
   title?: string
   placeholder?: string
   items: CommandLauncherItem[]
@@ -31,12 +32,15 @@ export function CommandLauncherCard({
   items,
   onSelect,
   tone = 'white',
+  size = 'w',
+  className,
+  ...props
 }: CommandLauncherCardProps) {
   const theme = TILE_THEMES[tone]
   const [lastTriggered, setLastTriggered] = React.useState<string | null>(null)
 
   return (
-    <Tile size="w" tone={tone} className="justify-between gap-2.5 p-5">
+    <Tile size={size} tone={tone} className={cn('justify-between gap-2.5 p-5', className)} data-slot="command-launcher-card" {...props}>
       <div className="flex items-center justify-between gap-2 px-1">
         <span className="text-[14px] font-bold" style={{ color: theme.soft }}>
           {title}

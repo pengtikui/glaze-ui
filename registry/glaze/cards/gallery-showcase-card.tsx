@@ -1,0 +1,305 @@
+import * as React from 'react'
+import { cn } from 'cn'
+import { ArrowUpRight, BookmarkSimple, Check, Eye, Heart, Plus } from '@phosphor-icons/react'
+import { Tile, type CardTileProps } from '@/components/ui/tile'
+import { PRESS_CLASS } from '@/lib/motion'
+import { getSocialPlatform, SocialPlatformBadge, type SocialPlatformId } from '@/lib/social'
+import { alpha, glass, HUE_PALETTES, TILE_THEMES, type Hue } from '@/lib/tokens'
+
+export interface GalleryShowcaseItem {
+  /** 唯一标识 */
+  id: string
+  /** 作品或相册标题 */
+  title: string
+  /** 数量说明或分类标签，如 `128 张`、`UI Kit` */
+  subtitle?: string
+  /** 预览色系 */
+  hue: Hue
+  /** 封面图片 URL（可选） */
+  imageSrc?: string
+  /** 预览版式风格（作品集模式使用） */
+  artStyle?: 'ui-grid' | 'mobile-app' | 'palette' | 'typography'
+  /** 点赞数（传入后展示互动点赞/收藏栏） */
+  likes?: number
+  /** 浏览量文案 */
+  views?: string
+  /** 外部链接 */
+  href?: string
+}
+
+export interface GalleryShowcaseCardProps extends CardTileProps {
+  /** 卡片标题（相册模式）或作者/工作室名（作品集模式） */
+  title: string
+  /** 副标题或汇总数据，如 `共 482 张` / `28 个开源文件 · 42K 复用` */
+  subtitle?: string
+  /** 账号 Handle（作品集模式可选） */
+  handle?: string
+  /** 设计平台预设（传入后渲染平台徽章与关注按钮） */
+  platform?: SocialPlatformId
+  /** 2×2 画廊或作品条目列表（最多展示 4 项） */
+  items: GalleryShowcaseItem[]
+  /** 受控关注状态 */
+  following?: boolean
+  /** 默认关注状态 */
+  defaultFollowing?: boolean
+  /** 关注切换回调 */
+  onFollowChange?: (following: boolean) => void
+  /** 点击作品/相册回调 */
+  onSelect?: (item: GalleryShowcaseItem) => void
+  /** 点赞变化回调 */
+  onLikeChange?: (id: string, liked: boolean) => void
+}
+
+function PreviewArt({ style = 'ui-grid', hue }: { style?: GalleryShowcaseItem['artStyle']; hue: Hue }) {
+  const p = HUE_PALETTES[hue]
+  if (style === 'palette') {
+    return (
+      <div className="flex h-full w-full items-center justify-center gap-1.5 p-3">
+        <span className="h-10 w-6 rounded-full" style={{ backgroundColor: p[300] }} />
+        <span className="h-12 w-7 rounded-full" style={{ backgroundColor: p[500] }} />
+        <span className="h-9 w-6 rounded-full" style={{ backgroundColor: p[700] }} />
+        <span className="h-7 w-5 rounded-full glaze-glass-80" />
+      </div>
+    )
+  }
+  if (style === 'mobile-app') {
+    return (
+      <div className="flex h-full w-full items-end justify-center gap-2 px-3 pt-3">
+        <div className="flex h-16 w-12 flex-col gap-1.5 rounded-t-[10px] glaze-glass-90 p-1.5">
+          <span className="h-2 w-6 rounded-full" style={{ backgroundColor: p[500] }} />
+          <span className="h-4 w-full rounded-[4px]" style={{ backgroundColor: p[100] }} />
+          <span className="h-2 w-8 rounded-full bg-glaze-n100" />
+        </div>
+        <div className="flex h-12 w-10 flex-col gap-1 rounded-t-[10px] glaze-glass-70 p-1.5">
+          <span className="h-2 w-5 rounded-full" style={{ backgroundColor: p[300] }} />
+          <span className="h-3 w-full rounded-[4px]" style={{ backgroundColor: p[100] }} />
+        </div>
+      </div>
+    )
+  }
+  if (style === 'typography') {
+    return (
+      <div className="flex h-full w-full items-center justify-between px-4 py-2">
+        <span
+          className="font-glaze-display text-[32px] leading-none font-bold tracking-[-0.04em]"
+          style={{ color: p[700] }}
+        >
+          Aa
+        </span>
+        <div className="flex flex-col gap-1">
+          <span className="h-2 w-12 rounded-full" style={{ backgroundColor: p[500] }} />
+          <span className="h-1.5 w-9 rounded-full glaze-glass-85" />
+          <span className="h-1.5 w-11 rounded-full glaze-glass-60" />
+        </div>
+      </div>
+    )
+  }
+  return (
+    <div className="grid h-full w-full grid-cols-3 gap-1.5 p-3">
+      <span className="col-span-2 rounded-[8px] glaze-glass-85" />
+      <span className="rounded-[8px]" style={{ backgroundColor: p[300] }} />
+      <span className="rounded-[8px]" style={{ backgroundColor: p[500] }} />
+      <span className="col-span-2 rounded-[8px] glaze-glass-65" />
+    </div>
+  )
+}
+
+export function GalleryShowcaseCard({
+  title,
+  subtitle,
+  handle,
+  platform,
+  items,
+  following: controlledFollowing,
+  defaultFollowing = false,
+  onFollowChange,
+  onSelect,
+  onLikeChange,
+  size = 'l',
+  tone = 'white',
+  className,
+  ...props
+}: GalleryShowcaseCardProps) {
+  const [innerFollowing, setInnerFollowing] = React.useState(defaultFollowing)
+  const [likedIds, setLikedIds] = React.useState<Record<string, boolean>>({})
+  const [savedIds, setSavedIds] = React.useState<Record<string, boolean>>({})
+
+  const isFollowing = controlledFollowing ?? innerFollowing
+  const theme = TILE_THEMES[tone]
+  const preset = platform ? getSocialPlatform(platform) : null
+  const isShowcaseMode = Boolean(platform || items.some((it) => it.likes !== undefined || it.artStyle))
+
+  const softSurface = theme.dark
+    ? alpha(theme.ink, 10)
+    : theme.id === 'white'
+      ? 'var(--glaze-n25)'
+      : glass(0.72)
+
+  const toggleFollow = () => {
+    const next = !isFollowing
+    if (controlledFollowing === undefined) setInnerFollowing(next)
+    onFollowChange?.(next)
+  }
+
+  return (
+    <Tile
+      size={size}
+      tone={tone}
+      data-slot="gallery-showcase-card"
+      className={cn('justify-between gap-4', className)}
+      {...props}
+    >
+      <div className="flex items-center justify-between gap-3">
+        <div className="flex min-w-0 items-center gap-3">
+          {platform && <SocialPlatformBadge platform={platform} size="md" />}
+          <div className="min-w-0">
+            <div className="flex items-center gap-1.5">
+              <span className={cn('truncate font-glaze-display font-semibold', isShowcaseMode ? 'text-[17px]' : 'text-[22px]')}>
+                {title}
+              </span>
+              {handle && (
+                <span className="truncate font-glaze-mono text-[12px]" style={{ color: theme.soft }}>
+                  {handle}
+                </span>
+              )}
+            </div>
+            {isShowcaseMode && subtitle && (
+              <div className="truncate text-[12px]" style={{ color: theme.soft }}>
+                {preset ? `${preset.label} · ${subtitle}` : subtitle}
+              </div>
+            )}
+          </div>
+        </div>
+
+        {onFollowChange ? (
+          <button
+            type="button"
+            onClick={toggleFollow}
+            aria-pressed={isFollowing}
+            className={`inline-flex h-8 shrink-0 cursor-pointer items-center gap-1 rounded-full px-3 text-[12px] font-semibold whitespace-nowrap glaze-focus ${PRESS_CLASS}`}
+            style={{
+              backgroundColor: isFollowing ? softSurface : theme.ink,
+              color: isFollowing ? theme.ink : theme.onInk,
+            }}
+          >
+            {isFollowing ? <Check size={14} weight="bold" /> : <Plus size={14} weight="bold" />}
+            <span>{isFollowing ? '已关注' : '关注'}</span>
+          </button>
+        ) : !isShowcaseMode && subtitle ? (
+          <span className="shrink-0 text-[12px] font-semibold" style={{ color: theme.soft }}>
+            {subtitle}
+          </span>
+        ) : null}
+      </div>
+
+      {isShowcaseMode ? (
+        <div className="grid flex-1 grid-cols-2 gap-2.5">
+          {items.slice(0, 4).map((shot) => {
+            const p = HUE_PALETTES[shot.hue]
+            const liked = Boolean(likedIds[shot.id])
+            const saved = Boolean(savedIds[shot.id])
+            return (
+              <div
+                key={shot.id}
+                className="flex flex-col justify-between overflow-hidden rounded-inner p-2"
+                style={{ backgroundColor: softSurface }}
+              >
+                <button
+                  type="button"
+                  onClick={() => onSelect?.(shot)}
+                  className="group relative h-24 w-full cursor-pointer overflow-hidden rounded-[12px] text-left glaze-focus"
+                  style={{
+                    background: shot.imageSrc
+                      ? undefined
+                      : `linear-gradient(135deg, ${p[100]} 0%, ${p[300]} 100%)`,
+                  }}
+                >
+                  {shot.imageSrc ? (
+                    <img
+                      src={shot.imageSrc}
+                      alt={shot.title}
+                      className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105"
+                    />
+                  ) : (
+                    <PreviewArt style={shot.artStyle} hue={shot.hue} />
+                  )}
+                  {shot.subtitle && (
+                    <span className="absolute top-1.5 left-1.5 rounded-full glaze-glass-85 px-2 py-0.5 text-[11px] font-semibold text-glaze-n900">
+                      {shot.subtitle}
+                    </span>
+                  )}
+                  <span className="absolute top-1.5 right-1.5 inline-flex h-6 w-6 items-center justify-center rounded-full glaze-glass-85 text-glaze-n900 opacity-0 transition-opacity group-hover:opacity-100">
+                    <ArrowUpRight size={12} weight="bold" />
+                  </span>
+                </button>
+
+                <div className="mt-2 flex items-center justify-between gap-1.5 px-1">
+                  <span className="truncate text-[13px] font-semibold">{shot.title}</span>
+                  <div className="flex shrink-0 items-center gap-1.5">
+                    {shot.likes !== undefined && (
+                      <button
+                        type="button"
+                        onClick={() => {
+                          const next = !liked
+                          setLikedIds((prev) => ({ ...prev, [shot.id]: next }))
+                          onLikeChange?.(shot.id, next)
+                        }}
+                        aria-pressed={liked}
+                        className="inline-flex cursor-pointer items-center gap-0.5 text-[11px] font-semibold tabular-nums"
+                        style={{ color: liked ? HUE_PALETTES.rose[500] : theme.soft }}
+                      >
+                        <Heart size={12} weight={liked ? 'fill' : 'bold'} />
+                        <span>{shot.likes + (liked ? 1 : 0)}</span>
+                      </button>
+                    )}
+                    {shot.views && (
+                      <span
+                        className="hidden items-center gap-0.5 text-[11px] tabular-nums sm:inline-flex"
+                        style={{ color: theme.soft }}
+                      >
+                        <Eye size={12} />
+                        {shot.views}
+                      </span>
+                    )}
+                    <button
+                      type="button"
+                      onClick={() => setSavedIds((prev) => ({ ...prev, [shot.id]: !saved }))}
+                      aria-pressed={saved}
+                      aria-label={saved ? '取消收藏' : '收藏'}
+                      className="inline-flex cursor-pointer items-center justify-center"
+                      style={{ color: saved ? theme.accent : theme.soft }}
+                    >
+                      <BookmarkSimple size={13} weight={saved ? 'fill' : 'bold'} />
+                    </button>
+                  </div>
+                </div>
+              </div>
+            )
+          })}
+        </div>
+      ) : (
+        <div className="grid flex-1 grid-cols-2 gap-3">
+          {items.slice(0, 4).map((al) => (
+            <button
+              key={al.id}
+              type="button"
+              onClick={() => onSelect?.(al)}
+              className="flex cursor-pointer flex-col justify-end overflow-hidden rounded-overlay p-4 text-left transition-transform duration-200 hover:-translate-y-0.5 glaze-focus"
+              style={{
+                backgroundColor: HUE_PALETTES[al.hue][100],
+                color: HUE_PALETTES[al.hue][900],
+              }}
+            >
+              <div className="font-glaze-display text-[17px] font-semibold">{al.title}</div>
+              {al.subtitle && (
+                <div className="text-[12px]" style={{ color: HUE_PALETTES[al.hue][700] }}>
+                  {al.subtitle}
+                </div>
+              )}
+            </button>
+          ))}
+        </div>
+      )}
+    </Tile>
+  )
+}

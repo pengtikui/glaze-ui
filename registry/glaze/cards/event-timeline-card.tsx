@@ -1,4 +1,5 @@
-import { Tile } from '@/components/ui/tile'
+import { Tile, type CardTileProps } from '@/components/ui/tile'
+import { cn } from 'cn'
 import {
   Timeline,
   TimelineConnector,
@@ -18,7 +19,7 @@ export interface TimelineEvent {
   color?: string
 }
 
-export interface EventTimelineCardProps {
+export interface EventTimelineCardProps extends CardTileProps {
   title: string
   subtitle?: string
   events: TimelineEvent[]
@@ -30,12 +31,15 @@ export function EventTimelineCard({
   subtitle = '今天',
   events,
   tone = 'white',
+  size = 't',
+  className,
+  ...props
 }: EventTimelineCardProps) {
   return (
-    <Tile size="t" tone={tone} className="justify-start gap-4.5">
+    <Tile size={size} tone={tone} className={cn('justify-start gap-4.5', className)} data-slot="event-timeline-card" {...props}>
       <div className="flex items-baseline justify-between gap-2">
         <span className="text-[17px] font-bold">{title}</span>
-        <span className="text-[12px] text-glaze-n600">{subtitle}</span>
+        <span className="text-[12px] text-(--tile-soft)">{subtitle}</span>
       </div>
       <Timeline>
         {events.map((ev, i) => (

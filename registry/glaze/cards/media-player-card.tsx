@@ -1,43 +1,219 @@
 import * as React from 'react'
-import { Pause, Play, SkipBack, SkipForward } from '@phosphor-icons/react'
+import { cn } from 'cn'
+import { Heart, Pause, Play, SkipBack, SkipForward } from '@phosphor-icons/react'
 import { MusicIcon } from '@/components/icons/music'
 import { FeatureIcon } from '@/components/ui/feature-icon'
 import { Progress } from '@/components/ui/progress'
-import { Tile } from '@/components/ui/tile'
+import { Tile, type CardTileProps } from '@/components/ui/tile'
 import { PRESS_CLASS } from '@/lib/motion'
-import { alpha, HUE_PALETTES, TILE_THEMES, type Hue, type TileTone, glass } from '@/lib/tokens'
+import { getSocialPlatform, SocialPlatformBadge, type SocialPlatformId } from '@/lib/social'
+import { alpha, glass, HUE_PALETTES, TILE_THEMES, type Hue } from '@/lib/tokens'
+
+export interface MediaPlayerCardProps extends CardTileProps {
+  /** 曲目或播客单集标题 */
+  title: string
+  /** 歌手或播客节目名 */
+  artist: string
+  /** 可选流媒体平台标识（如 spotify / netease-music / xiaoyuzhou） */
+  platform?: SocialPlatformId
+  /** 可选封面图 URL */
+  coverSrc?: string
+  /** 封面与声波色系 */
+  coverHue?: Hue
+  /** 已播放时长文案（宽卡模式显示，默认根据 progress 与 duration 估算） */
+  elapsed?: string
+  /** 总时长文案，如 `03:42` */
+  duration?: string
+  /** 播放进度（0–100，宽卡模式显示） */
+  progress?: number
+  /** 受控播放状态 */
+  playing?: boolean
+  /** 默认播放状态 */
+  defaultPlaying?: boolean
+  /** 播放/暂停切换回调 */
+  onPlayingChange?: (playing: boolean) => void
+  /** 受控收藏状态 */
+  liked?: boolean
+  /** 默认收藏状态 */
+  defaultLiked?: boolean
+  /** 收藏切换回调 */
+  onLikeChange?: (liked: boolean) => void
+  /** 上一首回调 */
+  onPrev?: () => void
+  /** 下一首回调 */
+  onNext?: () => void
+}
+
+const EQ_HEIGHTS = [42, 86, 58, 96, 68]
+
+function formatElapsed(duration: string, progress: number): string {
+  const parts = duration.split(':').map(Number)
+  if (parts.length !== 2 || parts.some(Number.isNaN)) return '00:00'
+  const totalSec = parts[0] * 60 + parts[1]
+  const curSec = Math.round((totalSec * Math.max(0, Math.min(100, progress))) / 100)
+  const mm = String(Math.floor(curSec / 60)).padStart(2, '0')
+  const ss = String(curSec % 60).padStart(2, '0')
+  return `${mm}:${ss}`
+}
 
 export function MediaPlayerCard({
   title,
   artist,
+  platform,
+  coverSrc,
+  coverHue,
+  elapsed,
   duration = '03:42',
   progress = 64,
+  playing: controlledPlaying,
+  defaultPlaying = true,
+  onPlayingChange,
+  liked: controlledLiked,
+  defaultLiked = false,
+  onLikeChange,
+  onPrev,
+  onNext,
+  size = 'w',
   tone = 'lilac-dark',
-}: {
-  title: string
-  artist: string
-  duration?: string
-  progress?: number
-  tone?: TileTone
-}) {
-  const [playing, setPlaying] = React.useState(true)
+  className,
+  ...props
+}: MediaPlayerCardProps) {
+  const [innerPlaying, setInnerPlaying] = React.useState(defaultPlaying)
+  const [innerLiked, setInnerLiked] = React.useState(defaultLiked)
+
+  const isPlaying = controlledPlaying ?? innerPlaying
+  const isLiked = controlledLiked ?? innerLiked
+
   const theme = TILE_THEMES[tone]
-  const ctrlBg = theme.dark ? alpha(theme.ink, 14) : theme.id === 'white' ? 'var(--glaze-n50)' : glass(0.72)
-  const playBg = theme.ink
-  const playFg = theme.onInk
+  const preset = platform ? getSocialPlatform(platform) : null
+  const hue: Hue = coverHue ?? preset?.hue ?? (tone in HUE_PALETTES ? (tone as Hue) : 'lilac')
+  const palette = HUE_PALETTES[hue]
+  const ctrlBg = theme.dark
+    ? alpha(theme.ink, 14)
+    : theme.id === 'white'
+      ? 'var(--glaze-n50)'
+      : glass(0.72)
+
+  const togglePlay = () => {
+    const next = !isPlaying
+    if (controlledPlaying === undefined) setInnerPlaying(next)
+    onPlayingChange?.(next)
+  }
+
+  const toggleLike = () => {
+    const next = !isLiked
+    if (controlledLiked === undefined) setInnerLiked(next)
+    onLikeChange?.(next)
+  }
+
+  if (size === 's') {
+    return (
+      <Tile
+        size="s"
+        tone={tone}
+        data-slot="media-player-card"
+        className={cn('justify-between gap-3', className)}
+        {...props}
+      >
+        <div className="flex items-start justify-between gap-2">
+          <div
+            className="relative flex h-12 w-12 shrink-0 items-center justify-center overflow-hidden rounded-control"
+            style={{
+              background: coverSrc
+                ? undefined
+                : `linear-gradient(135deg, ${palette[300]} 0%, ${palette[500]} 100%)`,
+            }}
+          >
+            {coverSrc ? (
+              <img src={coverSrc} alt={title} className="h-full w-full object-cover" />
+            ) : (
+              <span className="h-4 w-4 rounded-full glaze-glass-85" />
+            )}
+          </div>
+
+          <div className="flex items-center gap-1.5">
+            <div className="flex h-5 items-end gap-0.5 px-1" aria-hidden="true">
+              {EQ_HEIGHTS.map((h, i) => (
+                <span
+                  key={i}
+                  className="w-0.5 rounded-full transition-all duration-300"
+                  style={{
+                    height: isPlaying ? `${h}%` : '22%',
+                    backgroundColor: theme.dark ? palette[300] : palette[500],
+                  }}
+                />
+              ))}
+            </div>
+            {platform && <SocialPlatformBadge platform={platform} size="xs" />}
+          </div>
+        </div>
+
+        <div className="flex min-w-0 flex-col gap-0.5">
+          <span className="truncate font-glaze-display text-[17px] leading-snug font-semibold">
+            {title}
+          </span>
+          <span className="truncate text-[12px]" style={{ color: theme.soft }}>
+            {preset ? `${artist} · ${preset.label}` : artist}
+          </span>
+        </div>
+
+        <div className="flex items-center justify-between gap-2">
+          <button
+            type="button"
+            onClick={togglePlay}
+            className={`inline-flex h-8 cursor-pointer items-center gap-1.5 rounded-full px-3 text-[12px] font-semibold whitespace-nowrap glaze-focus ${PRESS_CLASS}`}
+            style={{ backgroundColor: theme.ink, color: theme.onInk }}
+          >
+            {isPlaying ? <Pause size={14} weight="fill" /> : <Play size={14} weight="fill" />}
+            <span>{isPlaying ? '暂停' : '播放'}</span>
+          </button>
+
+          <button
+            type="button"
+            onClick={toggleLike}
+            aria-pressed={isLiked}
+            aria-label={isLiked ? '取消收藏' : '收藏曲目'}
+            className={`inline-flex h-8 w-8 cursor-pointer items-center justify-center rounded-full glaze-focus ${PRESS_CLASS}`}
+            style={{
+              backgroundColor: isLiked ? HUE_PALETTES.rose[500] : ctrlBg,
+              color: isLiked ? 'var(--glaze-on-accent)' : theme.ink,
+            }}
+          >
+            <Heart size={14} weight={isLiked ? 'fill' : 'bold'} />
+          </button>
+        </div>
+      </Tile>
+    )
+  }
+
+  const elapsedLabel = elapsed ?? formatElapsed(duration, progress)
+
   return (
-    <Tile size="w" tone={tone} className="justify-between">
+    <Tile
+      size={size}
+      tone={tone}
+      data-slot="media-player-card"
+      className={cn('justify-between', className)}
+      {...props}
+    >
       <div className="flex items-center justify-between gap-4">
         <div className="flex min-w-0 flex-1 items-center gap-3.5">
-          <FeatureIcon
-            icon={MusicIcon}
-            hue={tone in HUE_PALETTES ? (tone as Hue) : 'lilac'}
-            surface="tinted"
-          />
+          {coverSrc ? (
+            <img
+              src={coverSrc}
+              alt={title}
+              className="h-12 w-12 shrink-0 rounded-control object-cover"
+            />
+          ) : (
+            <FeatureIcon icon={MusicIcon} hue={hue} surface="tinted" />
+          )}
           <div className="min-w-0 flex-1">
-            <div className="truncate font-glaze-display text-[17px] font-semibold">{title}</div>
+            <div className="flex items-center gap-2">
+              <span className="truncate font-glaze-display text-[17px] font-semibold">{title}</span>
+              {platform && <SocialPlatformBadge platform={platform} size="xs" />}
+            </div>
             <div className="truncate text-[12px]" style={{ color: theme.soft }}>
-              {artist}
+              {preset ? `${artist} · ${preset.label}` : artist}
             </div>
           </div>
         </div>
@@ -45,34 +221,51 @@ export function MediaPlayerCard({
           <button
             type="button"
             aria-label="上一首"
-            className={`inline-flex h-8 w-8 cursor-pointer items-center justify-center rounded-full hover:brightness-95 ${PRESS_CLASS}`}
+            onClick={onPrev}
+            className={`inline-flex h-8 w-8 cursor-pointer items-center justify-center rounded-full hover:brightness-95 glaze-focus ${PRESS_CLASS}`}
             style={{ backgroundColor: ctrlBg, color: theme.ink }}
           >
             <SkipBack size={14} weight="fill" />
           </button>
           <button
             type="button"
-            aria-label={playing ? '暂停' : '播放'}
-            onClick={() => setPlaying((p) => !p)}
-            className={`inline-flex h-9 w-9 cursor-pointer items-center justify-center rounded-full hover:opacity-90 ${PRESS_CLASS}`}
-            style={{ backgroundColor: playBg, color: playFg }}
+            aria-label={isPlaying ? '暂停' : '播放'}
+            onClick={togglePlay}
+            className={`inline-flex h-9 w-9 cursor-pointer items-center justify-center rounded-full hover:opacity-90 glaze-focus ${PRESS_CLASS}`}
+            style={{ backgroundColor: theme.ink, color: theme.onInk }}
           >
-            {playing ? <Pause size={15} weight="fill" /> : <Play size={15} weight="fill" />}
+            {isPlaying ? <Pause size={15} weight="fill" /> : <Play size={15} weight="fill" />}
           </button>
           <button
             type="button"
             aria-label="下一首"
-            className={`inline-flex h-8 w-8 cursor-pointer items-center justify-center rounded-full hover:brightness-95 ${PRESS_CLASS}`}
+            onClick={onNext}
+            className={`inline-flex h-8 w-8 cursor-pointer items-center justify-center rounded-full hover:brightness-95 glaze-focus ${PRESS_CLASS}`}
             style={{ backgroundColor: ctrlBg, color: theme.ink }}
           >
             <SkipForward size={14} weight="fill" />
           </button>
+          {onLikeChange && (
+            <button
+              type="button"
+              aria-pressed={isLiked}
+              aria-label={isLiked ? '取消收藏' : '收藏'}
+              onClick={toggleLike}
+              className={`inline-flex h-8 w-8 cursor-pointer items-center justify-center rounded-full glaze-focus ${PRESS_CLASS}`}
+              style={{
+                backgroundColor: isLiked ? HUE_PALETTES.rose[500] : ctrlBg,
+                color: isLiked ? 'var(--glaze-on-accent)' : theme.ink,
+              }}
+            >
+              <Heart size={14} weight={isLiked ? 'fill' : 'bold'} />
+            </button>
+          )}
         </div>
       </div>
       <div className="flex flex-col gap-1.5">
         <Progress value={progress} />
-        <div className="flex justify-between font-glaze-mono text-[12px]" style={{ color: theme.soft }}>
-          <span>02:21</span>
+        <div className="flex justify-between font-glaze-mono text-[12px] tabular-nums" style={{ color: theme.soft }}>
+          <span>{elapsedLabel}</span>
           <span>{duration}</span>
         </div>
       </div>

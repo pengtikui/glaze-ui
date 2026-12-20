@@ -1,6 +1,7 @@
 import * as React from 'react'
+import { cn } from 'cn'
 import { CopyButton } from '@/components/ui/copy-button'
-import { Tile } from '@/components/ui/tile'
+import { Tile, type CardTileProps } from '@/components/ui/tile'
 import { getSocialPlatform, SocialPlatformBadge, type SocialPlatformId } from '@/lib/social'
 import { alpha, TILE_THEMES, type TileTone, glass } from '@/lib/tokens'
 
@@ -35,7 +36,7 @@ function buildMatrix(seed: string): boolean[][] {
   return grid
 }
 
-export interface SocialQrCardProps {
+export interface SocialQrCardProps extends CardTileProps {
   /** 社交平台预设（如 wechat、wechat-mp、xiaohongshu、bilibili、telegram 等） */
   platform?: SocialPlatformId
   /** 标题（默认取平台名 + 名片） */
@@ -60,6 +61,9 @@ export function SocialQrCard({
   qrImageSrc,
   onCopy,
   tone = 'mint',
+  size = 's',
+  className,
+  ...props
 }: SocialQrCardProps) {
   const theme = TILE_THEMES[tone]
   const preset = getSocialPlatform(platform)
@@ -75,7 +79,7 @@ export function SocialQrCard({
       : glass(0.72)
 
   return (
-    <Tile size="s" tone={tone} className="justify-between gap-3">
+    <Tile size={size} tone={tone} className={cn('justify-between gap-3', className)} data-slot="social-qr-card" {...props}>
       <div className="flex items-center justify-between gap-2">
         <div className="flex min-w-0 items-center gap-2">
           <SocialPlatformBadge platform={platform} size="sm" />

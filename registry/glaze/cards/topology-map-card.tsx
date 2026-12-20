@@ -1,9 +1,10 @@
 import * as React from 'react'
+import { cn } from 'cn'
 import { ArrowsOutSimple, Pulse } from '@phosphor-icons/react'
 import { Button } from '@/components/ui/button'
 import { HueTag } from '@/components/ui/hue-tag'
 import { StatusPill } from '@/components/ui/status-pill'
-import { Tile } from '@/components/ui/tile'
+import { Tile, type CardTileProps } from '@/components/ui/tile'
 import { TopologyCanvas } from '@/components/ui/topology-canvas'
 import {
   TopologyLegend,
@@ -20,7 +21,7 @@ import type {
   TopologySelection,
 } from '@/lib/topology'
 
-export interface TopologyMapCardProps {
+export interface TopologyMapCardProps extends CardTileProps {
   /** Card header title */
   title: string
   /** Optional subtitle describing the architecture or subnet */
@@ -64,6 +65,9 @@ export function TopologyMapCard({
   canvasHeight = 420,
   tone = 'white',
   onExpand,
+  size = 'f',
+  className,
+  ...props
 }: TopologyMapCardProps) {
   const [selection, setSelection] = React.useState<TopologySelection | null>(null)
   const [animateFlow, setAnimateFlow] = React.useState(true)
@@ -77,11 +81,11 @@ export function TopologyMapCard({
   }, [selection, nodes, edges])
 
   return (
-    <Tile size="f" tone={tone} className="gap-4">
+    <Tile size={size} tone={tone} className={cn('gap-4', className)} data-slot="topology-map-card" {...props}>
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div className="flex min-w-0 flex-col gap-1">
           <div className="flex flex-wrap items-center gap-2">
-            <h3 className="m-0 font-glaze-display text-[22px] leading-6.5 font-semibold text-glaze-n900">
+            <h3 className="m-0 font-glaze-display text-[22px] leading-6.5 font-semibold text-(--tile-ink)">
               {title}
             </h3>
             {tag && (
@@ -93,7 +97,7 @@ export function TopologyMapCard({
               {statusLabel}
             </StatusPill>
           </div>
-          {subtitle && <p className="m-0 text-[14px] text-glaze-n600">{subtitle}</p>}
+          {subtitle && <p className="m-0 text-[14px] text-(--tile-soft)">{subtitle}</p>}
         </div>
 
         <div className="flex items-center gap-2">

@@ -1,26 +1,47 @@
 import * as React from 'react'
-import { Tile } from '@/components/ui/tile'
+import { cn } from 'cn'
+import { Tile, type CardTileProps } from '@/components/ui/tile'
 import { TILE_THEMES, type TileTone } from '@/lib/tokens'
+
+export interface QuickNoteCardProps extends CardTileProps {
+  /** 卡片标题 */
+  title?: string
+  /** 受控便签内容 */
+  value?: string
+  /** 默认便签内容 */
+  defaultValue?: string
+  /** 内容变更回调 */
+  onValueChange?: (value: string) => void
+  /** 右上角分组标签 */
+  tag?: string
+}
 
 export function QuickNoteCard({
   title = '速记',
-  initialText,
+  value: controlledValue,
+  defaultValue = '',
+  onValueChange,
   tag = '工作台',
   tone = 'lemon',
-}: {
-  title?: string
-  initialText: string
-  tag?: string
-  tone?: TileTone
-}) {
-  const [text, setText] = React.useState(initialText)
+  size = 'w',
+  className,
+  ...props
+}: QuickNoteCardProps) {
+  const [innerText, setInnerText] = React.useState(defaultValue)
+  const text = controlledValue ?? innerText
   const theme = TILE_THEMES[tone]
+
+  const handleChange = (next: string) => {
+    if (controlledValue === undefined) setInnerText(next)
+    onValueChange?.(next)
+  }
+
   return (
-    <Tile size="w" tone={tone} className="justify-between gap-2">
+    <Tile size={size} tone={tone} className={cn('justify-between gap-2', className)} data-slot="quick-note-card" {...props}>
       <div className="flex items-center justify-between">
         <span className="text-[14px] font-bold">{title}</span>
         <span
-          className="rounded-full px-2.5 py-0.5 text-[12px] font-semibold"
+          className="rounded-full px-2.5 py-0.5 text-[12px] font-semibold tabular-nums"
           style={{ backgroundColor: theme.track, color: theme.ink }}
         >
           {tag} · {text.length} 字
@@ -28,9 +49,9 @@ export function QuickNoteCard({
       </div>
       <textarea
         value={text}
-        onChange={(e) => setText(e.target.value)}
+        onChange={(e) => handleChange(e.target.value)}
         rows={3}
-        className="w-full resize-none rounded-control glaze-glass-55 px-3 py-2 text-[14px] leading-relaxed text-glaze-n900 outline-none focus:glaze-glass-85"
+        className="w-full resize-none rounded-control glaze-glass-55 px-3 py-2 text-[14px] leading-relaxed text-(--tile-ink) outline-none focus:glaze-glass-85"
       />
     </Tile>
   )

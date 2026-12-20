@@ -1,17 +1,23 @@
 import { FileCode, FileImage, FilePdf, FileText } from '@phosphor-icons/react'
+import { cn } from 'cn'
 import { ItemIcon } from '@/components/ui/item-icon'
-import { Tile } from '@/components/ui/tile'
+import { Tile, type CardTileProps } from '@/components/ui/tile'
 import type { Hue, TileTone } from '@/lib/tokens'
+
+export interface FileListCardProps extends CardTileProps {
+  title: string
+  files: { name: string; type: 'doc' | 'pdf' | 'img' | 'code'; size: string; updated: string }[]
+  tone?: TileTone
+}
 
 export function FileListCard({
   title,
   files,
   tone = 'white',
-}: {
-  title: string
-  files: { name: string; type: 'doc' | 'pdf' | 'img' | 'code'; size: string; updated: string }[]
-  tone?: TileTone
-}) {
+  size = 't',
+  className,
+  ...props
+}: FileListCardProps) {
   const iconMap = {
     doc: { icon: <FileText size={16} weight="duotone" />, hue: 'sky' as Hue },
     pdf: { icon: <FilePdf size={16} weight="duotone" />, hue: 'coral' as Hue },
@@ -19,7 +25,7 @@ export function FileListCard({
     code: { icon: <FileCode size={16} weight="duotone" />, hue: 'aqua' as Hue },
   }
   return (
-    <Tile size="t" tone={tone} className="justify-start gap-4">
+    <Tile size={size} tone={tone} className={cn('justify-start gap-4', className)} data-slot="file-list-card" {...props}>
       <span className="font-glaze-display text-[17px] font-semibold">{title}</span>
       <div className="flex flex-col gap-2.5">
         {files.map((f) => {
@@ -33,8 +39,8 @@ export function FileListCard({
                 {meta.icon}
               </ItemIcon>
               <div className="min-w-0 flex-1">
-                <div className="truncate text-[14px] font-semibold text-glaze-n900">{f.name}</div>
-                <div className="text-[12px] text-glaze-n600">
+                <div className="truncate text-[14px] font-semibold text-(--tile-ink)">{f.name}</div>
+                <div className="text-[12px] text-(--tile-soft)">
                   {f.size} · {f.updated}
                 </div>
               </div>

@@ -1,4 +1,5 @@
-import { Tile } from '@/components/ui/tile'
+import { Tile, type CardTileProps } from '@/components/ui/tile'
+import { cn } from 'cn'
 import {
   SEMANTIC_TOKENS,
   TILE_THEMES,
@@ -13,7 +14,7 @@ export interface OrderBookLevel {
   size: number
 }
 
-export interface OrderBookCardProps {
+export interface OrderBookCardProps extends CardTileProps {
   /** Ticker / stock code shown in the header (e.g. `600519`). */
   symbol: string
   lastPrice: number
@@ -51,6 +52,9 @@ export function OrderBookCard({
   title = '买卖盘口',
   sizeUnit = '手',
   tone = 'white',
+  size = 't',
+  className,
+  ...props
 }: OrderBookCardProps) {
   const theme = TILE_THEMES[tone]
 
@@ -110,7 +114,7 @@ export function OrderBookCard({
     })
 
   return (
-    <Tile size="t" tone={tone} className="justify-start gap-2.5">
+    <Tile size={size} tone={tone} className={cn('justify-start gap-2.5', className)} data-slot="order-book-card" {...props}>
       <div className="flex items-baseline justify-between gap-2">
         <span className="truncate text-[17px] font-bold">{title}</span>
         <span

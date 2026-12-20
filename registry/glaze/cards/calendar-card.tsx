@@ -1,14 +1,21 @@
 import * as React from 'react'
+import { cn } from 'cn'
 import { Calendar, CalendarDayButton } from '@/components/ui/calendar'
-import { Tile } from '@/components/ui/tile'
+import { Tile, type CardTileProps } from '@/components/ui/tile'
 import { TILE_THEMES, type Hue, type TileTone } from '@/lib/tokens'
 
-export interface CalendarCardProps {
-  initialYear?: number
-  initialMonth?: number // 1..12
+export interface CalendarCardProps extends CardTileProps {
+  /** 卡片标题 */
+  title?: string
+  /** 默认年份 */
+  defaultYear?: number
+  /** 默认月份（1–12） */
+  defaultMonth?: number
+  /** 默认高亮选中日期 */
   todayDay?: number
+  /** 带日程圆点标记的日期列表 */
   eventDays?: number[]
-  tone?: TileTone
+  /** 选择日期回调 */
   onSelectDate?: (year: number, month: number, day: number) => void
 }
 
@@ -30,27 +37,31 @@ const TONE_TO_ACCENT: Partial<Record<TileTone, Hue | 'ink'>> = {
 }
 
 export function CalendarCard({
-  initialYear = 2026,
-  initialMonth = 11,
+  title = '日程',
+  defaultYear = 2026,
+  defaultMonth = 11,
   todayDay = 24,
   eventDays = [5, 12, 18, 27],
   tone = 'lilac',
   onSelectDate,
+  size = 'l',
+  className,
+  ...tileProps
 }: CalendarCardProps) {
   const theme = TILE_THEMES[tone]
-  const [month, setMonth] = React.useState(() => new Date(initialYear, initialMonth - 1, 1))
+  const [month, setMonth] = React.useState(() => new Date(defaultYear, defaultMonth - 1, 1))
   const [selected, setSelected] = React.useState<Date | undefined>(
-    () => new Date(initialYear, initialMonth - 1, todayDay),
+    () => new Date(defaultYear, defaultMonth - 1, todayDay),
   )
 
   const eventDaySet = React.useMemo(() => new Set(eventDays), [eventDays])
   const accent = TONE_TO_ACCENT[tone] ?? 'periwinkle'
 
   return (
-    <Tile size="l" tone={tone} className="justify-between gap-2 py-5 px-6">
+    <Tile size={size} tone={tone} className={cn('justify-between gap-2 py-5 px-6', className)} data-slot="calendar-card" {...tileProps}>
       <div className="flex items-center justify-between gap-2">
         <span className="font-glaze-display text-[17px] font-semibold">
-          日程
+          {title}
         </span>
         <span className="text-[12px] font-semibold" style={{ color: theme.soft }}>
           {selected

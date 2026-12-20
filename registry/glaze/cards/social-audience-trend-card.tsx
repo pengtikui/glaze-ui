@@ -1,7 +1,8 @@
 import * as React from 'react'
+import { cn } from 'cn'
 import { AreaChart } from '@/components/ui/area-chart'
 import { SegmentedControl } from '@/components/ui/segmented-control'
-import { Tile } from '@/components/ui/tile'
+import { Tile, type CardTileProps } from '@/components/ui/tile'
 import { getSocialPlatform, SocialPlatformBadge, type SocialPlatformId } from '@/lib/social'
 import { alpha, HUE_PALETTES, SEMANTIC_TOKENS, TILE_THEMES, type Hue, type TileTone, glass } from '@/lib/tokens'
 
@@ -17,7 +18,7 @@ export interface SocialAudienceTrendSeries {
   data: { date: string; followers: number }[]
 }
 
-export interface SocialAudienceTrendCardProps {
+export interface SocialAudienceTrendCardProps extends CardTileProps {
   /** 卡片标题 */
   title?: string
   /** 多平台涨粉趋势数据（支持分段切换查看各平台走势） */
@@ -30,6 +31,9 @@ export function SocialAudienceTrendCard({
   title = '涨粉趋势',
   channels,
   tone = 'white',
+  size = 'l',
+  className,
+  ...props
 }: SocialAudienceTrendCardProps) {
   const [activeId, setActiveId] = React.useState(channels[0]?.id ?? '')
   const theme = TILE_THEMES[tone]
@@ -52,7 +56,7 @@ export function SocialAudienceTrendCard({
       : glass(0.72)
 
   return (
-    <Tile size="l" tone={tone} className="justify-between gap-4">
+    <Tile size={size} tone={tone} className={cn('justify-between gap-4', className)} data-slot="social-audience-trend-card" {...props}>
       <div className="flex flex-wrap items-center justify-between gap-2">
         <div className="flex min-w-0 items-center gap-2.5">
           <SocialPlatformBadge platform={current.platform} size="sm" />
