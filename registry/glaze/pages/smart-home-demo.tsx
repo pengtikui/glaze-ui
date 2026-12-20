@@ -8,8 +8,10 @@ import { BatteryCard } from '@/components/cards/battery-card'
 import { CommandPaletteBarCard } from '@/components/cards/command-palette-bar-card'
 import { DeviceControlStripCard } from '@/components/cards/device-control-strip-card'
 import { FloorPlanSensorCard } from '@/components/cards/floor-plan-sensor-card'
+import { HoldActionCard } from '@/components/cards/hold-action-card'
 import { MediaPlayerCard } from '@/components/cards/media-player-card'
 import { MetricCard } from '@/components/cards/metric-card'
+import { PowerFlowCard } from '@/components/cards/power-flow-card'
 import { QuickActionGridCard } from '@/components/cards/quick-action-grid-card'
 import { QuickSettingsCard } from '@/components/cards/quick-settings-card'
 import { ScheduleAgendaCard } from '@/components/cards/schedule-agenda-card'
@@ -23,18 +25,108 @@ import { SegmentedControl } from '@/components/ui/segmented-control'
 import { StatusPill } from '@/components/ui/status-pill'
 import { useToast } from '@/components/ui/toast'
 
+type SceneKey = 'home' | 'movie' | 'sleep' | 'away'
+
+const SCENE_PRESETS: Record<
+  SceneKey,
+  {
+    name: string
+    solarKw: number
+    batteryKw: number
+    batteryPct: number
+    gridKw: number
+    homeKw: number
+    watts: number
+    targetTemp: number
+    lightPct: number
+  }
+> = {
+  home: {
+    name: '回家',
+    solarKw: 3.4,
+    batteryKw: 1.2,
+    batteryPct: 82,
+    gridKw: -0.4,
+    homeKw: 1.8,
+    watts: 420,
+    targetTemp: 23,
+    lightPct: 75,
+  },
+  movie: {
+    name: '影院',
+    solarKw: 1.1,
+    batteryKw: -0.6,
+    batteryPct: 76,
+    gridKw: 0.9,
+    homeKw: 2.6,
+    watts: 680,
+    targetTemp: 22,
+    lightPct: 20,
+  },
+  sleep: {
+    name: '睡眠',
+    solarKw: 0.0,
+    batteryKw: -0.5,
+    batteryPct: 68,
+    gridKw: 0.2,
+    homeKw: 0.7,
+    watts: 190,
+    targetTemp: 24,
+    lightPct: 5,
+  },
+  away: {
+    name: '离家',
+    solarKw: 4.2,
+    batteryKw: 2.4,
+    batteryPct: 91,
+    gridKw: -1.5,
+    homeKw: 0.3,
+    watts: 110,
+    targetTemp: 26,
+    lightPct: 0,
+  },
+}
+
+const PLAYLIST = [
+  { title: 'Midnight City (Acoustic)', artist: '客厅 HomePod', duration: '04:08', progress: 58 },
+  { title: 'Weightless Pt. 1', artist: '客厅 HomePod', duration: '05:24', progress: 34 },
+  { title: '夕阳之歌 · 现场版', artist: '客厅 HomePod', duration: '04:42', progress: 72 },
+]
+
 export function SmartHomeDemoPage() {
   const toast = useToast()
-  const [scene, setScene] = React.useState<'home' | 'movie' | 'sleep' | 'away'>('home')
+  const [scene, setScene] = React.useState<SceneKey>('home')
   const [securityArmed, setSecurityArmed] = React.useState(true)
   const [nightWarmth, setNightWarmth] = React.useState(true)
+  const [acTemp, setAcTemp] = React.useState(23)
+  const [lightLevel, setLightLevel] = React.useState(75)
+  const [trackIndex, setTrackIndex] = React.useState(0)
+  const [playing, setPlaying] = React.useState(true)
+  const [liked, setLiked] = React.useState(false)
 
-  const handleScene = (next: 'home' | 'movie' | 'sleep' | 'away') => {
+  const sceneData = SCENE_PRESETS[scene]
+  const currentTrack = PLAYLIST[trackIndex]!
+
+  const handleScene = (next: SceneKey) => {
+    const preset = SCENE_PRESETS[next]
     setScene(next)
-    const names = { home: '回家', movie: '影院', sleep: '睡眠', away: '离家' }
+    setAcTemp(preset.targetTemp)
+    setLightLevel(preset.lightPct)
     toast({
-      title: `已切换到「${names[next]}」`,
+      title: `已切换到「${preset.name}」`,
       status: 'normal',
+    })
+  }
+
+  const stepTrack = (delta: number) => {
+    const nextIdx = (trackIndex + delta + PLAYLIST.length) % PLAYLIST.length
+    const nextTrack = PLAYLIST[nextIdx]!
+    setTrackIndex(nextIdx)
+    setPlaying(true)
+    toast({
+      title: `正在播放：${nextTrack.title}`,
+      description: nextTrack.artist,
+      status: 'info',
     })
   }
 
@@ -43,15 +135,17 @@ export function SmartHomeDemoPage() {
       <header className="flex flex-wrap items-end justify-between gap-4">
         <div className="flex flex-col gap-1.5">
           <h1 className="m-0 font-glaze-display text-[32px] leading-[36px] font-bold text-glaze-sky-900 sm:text-[38px] sm:leading-[46px]">
-            客厅 23.4°C
+            客厅 {(acTemp + 0.4).toFixed(1)}°C
           </h1>
           <p className="m-0 text-[15px] leading-[24px] text-glaze-n700">
-            62 台设备在线 · 当前功率 420W · PM2.5 11（优）
+            62 台设备在线 · 当前功率 {sceneData.watts}W · PM2.5 11（优）
           </p>
         </div>
 
         <div className="flex flex-wrap items-center gap-3">
-          <StatusPill status="normal">安防正常</StatusPill>
+          <StatusPill status={securityArmed ? 'normal' : 'warning'}>
+            {securityArmed ? '安防正常' : '安防已暂停'}
+          </StatusPill>
           <SegmentedControl
             value={scene}
             onValueChange={handleScene}
@@ -77,13 +171,18 @@ export function SmartHomeDemoPage() {
         <TemperatureCard
           tone="aqua"
           room="客厅空调"
-          defaultValue={23}
-          mode={scene === 'sleep' ? '静音' : '舒适'}
+          value={acTemp}
+          onValueChange={(next) => {
+            setAcTemp(next)
+            toast({ title: `客厅空调已调至 ${next}°C`, status: 'info' })
+          }}
+          mode={scene === 'sleep' ? '静音' : scene === 'away' ? '节能' : '舒适'}
         />
         <SliderControlCard
           tone="white"
           label="客厅主灯"
-          defaultValue={scene === 'movie' ? 20 : 75}
+          value={lightLevel}
+          onValueChange={setLightLevel}
           unit="%"
           hue="peach"
         />
@@ -95,13 +194,50 @@ export function SmartHomeDemoPage() {
           remaining="充电中 · 12 分钟后充满"
         />
 
+        <PowerFlowCard
+          tone="white"
+          size="w"
+          title={`家庭能源流向 · ${sceneData.name}`}
+          solarKw={sceneData.solarKw}
+          batteryKw={sceneData.batteryKw}
+          batteryPct={sceneData.batteryPct}
+          gridKw={sceneData.gridKw}
+          homeKw={sceneData.homeKw}
+        />
+
+        <MediaPlayerCard
+          tone="lilac-dark"
+          title={currentTrack.title}
+          artist={currentTrack.artist}
+          duration={currentTrack.duration}
+          progress={currentTrack.progress}
+          playing={playing}
+          onPlayingChange={(next) => {
+            setPlaying(next)
+            toast({
+              title: next ? `继续播放：${currentTrack.title}` : '客厅音箱已暂停',
+              status: 'info',
+            })
+          }}
+          liked={liked}
+          onLikeChange={(next) => {
+            setLiked(next)
+            toast({
+              title: next ? `已收藏 ${currentTrack.title}` : '已取消收藏',
+              status: 'info',
+            })
+          }}
+          onPrev={() => stepTrack(-1)}
+          onNext={() => stepTrack(1)}
+        />
+
         <FloorPlanSensorCard
           tone="white"
           title="房间环境"
           rooms={[
-            { name: '客厅', temp: '23.4°', humidity: '52%', lightOn: true, hue: 'peach' },
+            { name: '客厅', temp: `${(acTemp + 0.4).toFixed(1)}°`, humidity: '52%', lightOn: lightLevel > 0, hue: 'peach' },
             { name: '主卧', temp: '22.1°', humidity: '55%', lightOn: false, hue: 'lilac' },
-            { name: '书房', temp: '24.0°', humidity: '49%', lightOn: true, hue: 'sky' },
+            { name: '书房', temp: '24.0°', humidity: '49%', lightOn: scene !== 'away', hue: 'sky' },
             { name: '儿童房', temp: '23.0°', humidity: '54%', lightOn: false, hue: 'mint' },
           ]}
         />
@@ -114,14 +250,6 @@ export function SmartHomeDemoPage() {
             { id: 'd2', label: '空气净化', description: '自动低风', hue: 'mint', defaultChecked: true },
             { id: 'd3', label: '加湿器', description: '目标 55%', hue: 'sky', defaultChecked: false },
           ]}
-        />
-
-        <MediaPlayerCard
-          tone="lilac-dark"
-          title="Midnight City (Acoustic)"
-          artist="客厅 HomePod"
-          duration="04:08"
-          progress={58}
         />
 
         <ScheduleAgendaCard
@@ -150,7 +278,7 @@ export function SmartHomeDemoPage() {
           tone="white"
           label="快捷操作"
           actions={[
-            { id: 'a1', label: '全屋关灯', icon: <Lamp size={16} />, hue: 'peach', onClick: () => toast({ title: '已关闭全屋灯光', status: 'info' }) },
+            { id: 'a1', label: '全屋关灯', icon: <Lamp size={16} />, hue: 'peach', onClick: () => { setLightLevel(0); toast({ title: '已关闭全屋灯光', status: 'info' }) } },
             { id: 'a2', label: '新风强排', icon: <Fan size={16} />, hue: 'aqua', onClick: () => toast({ title: '新风强排已开启，15 分钟后关闭', status: 'normal' }) },
             { id: 'a3', label: '影院模式', icon: <Television size={16} />, hue: 'lilac', onClick: () => handleScene('movie') },
             { id: 'a4', label: '锁门', icon: <LockKey size={16} />, hue: 'mint', onClick: () => toast({ title: '入户门已反锁', status: 'normal' }) },
@@ -182,6 +310,30 @@ export function SmartHomeDemoPage() {
           onCheckedChange={setNightWarmth}
           icon={scene === 'sleep' ? MoonIcon : SunIcon}
           iconHue="lemon"
+        />
+
+        <HoldActionCard
+          tone="white"
+          size="s"
+          title="全屋离家断电"
+          description="关闭非安防插座、灯光与空调，保留网关与冰箱供电"
+          actionLabel="长按断电"
+          holdingLabel="继续按住确认…"
+          confirmedLabel="已断电"
+          duration={1200}
+          variant="danger"
+          onConfirm={() => {
+            setScene('away')
+            setSecurityArmed(true)
+            setAcTemp(SCENE_PRESETS.away.targetTemp)
+            setLightLevel(0)
+            setPlaying(false)
+            toast({
+              title: '全屋离家断电已执行',
+              description: '已切换至离家场景并开启安防布防',
+              status: 'warning',
+            })
+          }}
         />
 
         <WeatherForecastCard

@@ -1,14 +1,22 @@
 import * as React from 'react'
 import {
   ArrowCounterClockwise,
+  Graph,
+  Lightning,
   PlugsConnected,
   Pulse,
   ShareNetwork,
   WarningCircle,
 } from '@phosphor-icons/react'
 import { HomeIcon } from '@/components/icons/home'
+import { DeviceControlStripCard } from '@/components/cards/device-control-strip-card'
+import { DiskTempCard } from '@/components/cards/disk-temp-card'
+import { PowerFlowCard } from '@/components/cards/power-flow-card'
+import { SignalStrengthCard } from '@/components/cards/signal-strength-card'
+import { SslCertExpiryCard } from '@/components/cards/ssl-cert-expiry-card'
 import { Button } from '@/components/ui/button'
 import { FeatureIcon } from '@/components/ui/feature-icon'
+import { Grid } from '@/components/ui/grid'
 import { HueTag } from '@/components/ui/hue-tag'
 import { SegmentedControl } from '@/components/ui/segmented-control'
 import { StatusDot } from '@/components/ui/status-dot'
@@ -756,6 +764,7 @@ const HOME_SERVICES_EDGES: TopologyFlowEdge[] = [
 ]
 
 type HomeViewKey = 'physical' | 'services'
+type HomePageMode = 'topology' | 'infra'
 
 const HOME_VIEWS: Record<
   HomeViewKey,
@@ -788,6 +797,7 @@ const HOME_VIEWS: Record<
 
 export function HomeNetworkDemoPage() {
   const toast = useToast()
+  const [pageMode, setPageMode] = React.useState<HomePageMode>('topology')
   const [view, setView] = React.useState<HomeViewKey>('physical')
   const [direction, setDirection] = React.useState<TopologyDirection>('LR')
   const [animateFlow, setAnimateFlow] = React.useState(true)
@@ -858,23 +868,38 @@ export function HomeNetworkDemoPage() {
           </div>
         </div>
 
-        {/* Dual View Switcher */}
-        <SegmentedControl
-          value={view}
-          onValueChange={handleViewChange}
-          options={[
-            {
-              value: 'physical',
-              label: '设备与布线',
-              icon: <PlugsConnected size={15} weight="duotone" />,
-            },
-            {
-              value: 'services',
-              label: '服务与远程访问',
-              icon: <ShareNetwork size={15} weight="duotone" />,
-            },
-          ]}
-        />
+        {/* Top View & Layer Switchers */}
+        <div className="flex flex-wrap items-center gap-2">
+          <SegmentedControl<HomePageMode>
+            size="sm"
+            aria-label="切换家庭网络视图"
+            value={pageMode}
+            onValueChange={setPageMode}
+            options={[
+              { value: 'topology', label: '网络拓扑', icon: <Graph size={14} weight="bold" /> },
+              { value: 'infra', label: '能源与设备', icon: <Lightning size={14} weight="bold" /> },
+            ]}
+          />
+          {pageMode === 'topology' && (
+            <SegmentedControl
+              size="sm"
+              value={view}
+              onValueChange={handleViewChange}
+              options={[
+                {
+                  value: 'physical',
+                  label: '设备与布线',
+                  icon: <PlugsConnected size={15} weight="duotone" />,
+                },
+                {
+                  value: 'services',
+                  label: '服务与远程访问',
+                  icon: <ShareNetwork size={15} weight="duotone" />,
+                },
+              ]}
+            />
+          )}
+        </div>
 
         {/* Health Summary & Fault Drill */}
         <div className="flex items-center gap-2">
@@ -922,78 +947,171 @@ export function HomeNetworkDemoPage() {
         </div>
       </header>
 
-      {/* Main ELK-Powered Interactive Topology Viewport */}
-      <main className="relative flex-1 overflow-hidden">
-        <TopologyCanvas
-          nodes={currentView.nodes}
-          edges={currentView.edges}
-          direction={direction}
-          animateFlow={animateFlow}
-          selection={selection}
-          onSelectionChange={setSelection}
-          searchQuery={searchQuery}
-          statusFilter={statusFilter}
-          nodeStatusOverrides={faultImpact.nodeStatuses}
-          edgeStatusOverrides={faultImpact.edgeStatuses}
-          fitViewKey={`${view}-${direction}`}
-          draggable
-        >
-          <TopologyLegend position="top-left" />
+      {/* Main ELK-Powered Interactive Topology Viewport or Energy & Devices Dashboard */}
+      {pageMode === 'topology' ? (
+        <main className="relative flex-1 overflow-hidden">
+          <TopologyCanvas
+            nodes={currentView.nodes}
+            edges={currentView.edges}
+            direction={direction}
+            animateFlow={animateFlow}
+            selection={selection}
+            onSelectionChange={setSelection}
+            searchQuery={searchQuery}
+            statusFilter={statusFilter}
+            nodeStatusOverrides={faultImpact.nodeStatuses}
+            edgeStatusOverrides={faultImpact.edgeStatuses}
+            fitViewKey={`${view}-${direction}`}
+            draggable
+          >
+            <TopologyLegend position="top-left" />
 
-          {faultImpact.impactedCount > 0 && (
-            <div className="pointer-events-none absolute top-4 left-1/2 z-10 -translate-x-1/2">
-              <StatusPill status="error">
-                <Pulse size={14} weight="bold" />
-                <span>
-                  {faultNodeIds.length} 处故障 · 影响 {faultImpact.impactedCount} 个下游设备或服务
-                </span>
-              </StatusPill>
+            {faultImpact.impactedCount > 0 && (
+              <div className="pointer-events-none absolute top-4 left-1/2 z-10 -translate-x-1/2">
+                <StatusPill status="error">
+                  <Pulse size={14} weight="bold" />
+                  <span>
+                    {faultNodeIds.length} 处故障 · 影响 {faultImpact.impactedCount} 个下游设备或服务
+                  </span>
+                </StatusPill>
+              </div>
+            )}
+
+            <TopologyToolbar position="bottom-center">
+              <TopologyToolbarSearch value={searchQuery} onValueChange={setSearchQuery} />
+              <TopologyToolbarStatusFilter value={statusFilter} onValueChange={setStatusFilter} />
+              <TopologyToolbarGroup>
+                <TopologyToolbarDirectionToggle size="icon" onDirectionChange={setDirection} />
+                <TopologyToolbarFlowToggle size="icon" onAnimateFlowChange={setAnimateFlow} />
+                <TopologyToolbarCollapseToggle />
+              </TopologyToolbarGroup>
+              <TopologyToolbarSeparator />
+              <TopologyToolbarZoom />
+            </TopologyToolbar>
+
+            <TopologyMinimap position="bottom-right" className="hidden xl:block" />
+          </TopologyCanvas>
+
+          {/* Right Floating Device / Link Telemetry Inspector (sheet overlay on mobile) */}
+          {selection && (
+            <div
+              onClick={(e) => {
+                if (e.target === e.currentTarget) {
+                  e.stopPropagation()
+                  setSelection(null)
+                }
+              }}
+              className="fixed inset-0 z-30 flex items-end justify-center bg-glaze-scrim p-3 md:pointer-events-none md:absolute md:inset-auto md:top-3 md:right-4 md:bottom-20 md:z-20 md:w-[356px] md:items-start md:justify-end md:bg-transparent md:p-0"
+            >
+              <TopologyInspector
+                nodes={currentView.nodes}
+                edges={currentView.edges}
+                selection={selection}
+                onClose={() => setSelection(null)}
+                onSelect={setSelection}
+                nodeStatusOverrides={faultImpact.nodeStatuses}
+                edgeStatusOverrides={faultImpact.edgeStatuses}
+                isFaultInjected={
+                  selection.type === 'node' && faultNodeIds.includes(selection.id)
+                }
+                onToggleFault={handleToggleFault}
+                className="pointer-events-auto max-h-[82dvh] w-full max-w-[440px] md:max-h-full md:max-w-[356px]"
+              />
             </div>
           )}
+        </main>
+      ) : (
+        <main className="min-h-0 flex-1 overflow-y-auto">
+          <div className="mx-auto flex max-w-312 flex-col gap-6 px-5 pt-4 pb-10">
+            <div className="flex flex-wrap items-end justify-between gap-3">
+              <div>
+                <h2 className="m-0 font-glaze-display text-[22px] leading-[28px] font-semibold text-glaze-sky-900">
+                  能源与基础设施
+                </h2>
+                <p className="m-0 mt-1 text-[14px] leading-[20px] text-glaze-n600">
+                  光伏储能 · 无线回程 · 存储盘温与反代证书
+                </p>
+              </div>
+              <StatusPill status="normal" size="sm">
+                全屋供电与网络正常
+              </StatusPill>
+            </div>
 
-          <TopologyToolbar position="bottom-center">
-            <TopologyToolbarSearch value={searchQuery} onValueChange={setSearchQuery} />
-            <TopologyToolbarStatusFilter value={statusFilter} onValueChange={setStatusFilter} />
-            <TopologyToolbarGroup>
-              <TopologyToolbarDirectionToggle size="icon" onDirectionChange={setDirection} />
-              <TopologyToolbarFlowToggle size="icon" onAnimateFlowChange={setAnimateFlow} />
-              <TopologyToolbarCollapseToggle />
-            </TopologyToolbarGroup>
-            <TopologyToolbarSeparator />
-            <TopologyToolbarZoom />
-          </TopologyToolbar>
+            <Grid>
+              <PowerFlowCard
+                size="w"
+                tone="white"
+                title="家庭能源流向"
+                solarKw={3.6}
+                batteryKw={1.4}
+                batteryPct={84}
+                gridKw={-0.5}
+                homeKw={1.7}
+              />
 
-          <TopologyMinimap position="bottom-right" className="hidden xl:block" />
-        </TopologyCanvas>
+              <SignalStrengthCard
+                size="s"
+                tone="white"
+                ssid="Home-WiFi7-MLO"
+                bars={4}
+                latency="0.8 ms"
+                band="Wi-Fi 7 · 6GHz"
+              />
 
-        {/* Right Floating Device / Link Telemetry Inspector (sheet overlay on mobile) */}
-        {selection && (
-          <div
-            onClick={(e) => {
-              if (e.target === e.currentTarget) {
-                e.stopPropagation()
-                setSelection(null)
-              }
-            }}
-            className="fixed inset-0 z-30 flex items-end justify-center bg-glaze-scrim p-3 md:pointer-events-none md:absolute md:inset-auto md:top-3 md:right-4 md:bottom-20 md:z-20 md:w-[356px] md:items-start md:justify-end md:bg-transparent md:p-0"
-          >
-            <TopologyInspector
-              nodes={currentView.nodes}
-              edges={currentView.edges}
-              selection={selection}
-              onClose={() => setSelection(null)}
-              onSelect={setSelection}
-              nodeStatusOverrides={faultImpact.nodeStatuses}
-              edgeStatusOverrides={faultImpact.edgeStatuses}
-              isFaultInjected={
-                selection.type === 'node' && faultNodeIds.includes(selection.id)
-              }
-              onToggleFault={handleToggleFault}
-              className="pointer-events-auto max-h-[82dvh] w-full max-w-[440px] md:max-h-full md:max-w-[356px]"
-            />
+              <DiskTempCard
+                size="s"
+                tone="coral"
+                label="NAS 3 号盘温度"
+                tempC={48}
+                maxC={75}
+                device="DS920+ · Bay 3"
+              />
+
+              <DeviceControlStripCard
+                size="w"
+                tone="white"
+                title="机柜与网络控制"
+                devices={[
+                  { id: 'poe-fan', label: '交换机强冷', description: 'PoE++ 46W', hue: 'aqua', defaultChecked: true },
+                  { id: 'nas-sleep', label: 'NAS 夜间休眠', description: '01:00–07:00', hue: 'periwinkle', defaultChecked: true },
+                  { id: 'guest-wifi', label: '访客无线', description: 'VLAN 50 限速', hue: 'mint', defaultChecked: false },
+                ]}
+                onCheckedChange={(id, checked) => {
+                  const labels: Record<string, string> = {
+                    'poe-fan': '交换机强冷',
+                    'nas-sleep': 'NAS 夜间休眠',
+                    'guest-wifi': '访客无线',
+                  }
+                  toast({
+                    title: `${labels[id] ?? id}${checked ? '已开启' : '已关闭'}`,
+                    status: 'info',
+                  })
+                }}
+              />
+
+              <SslCertExpiryCard
+                size="s"
+                tone="white"
+                domain="*.home.me"
+                issuer="Let’s Encrypt E6"
+                daysLeft={52}
+                totalDays={90}
+                expiresAt="2027-02-10"
+                autoRenew
+              />
+
+              <DiskTempCard
+                size="s"
+                tone="white"
+                label="PVE 缓存盘温度"
+                tempC={42}
+                maxC={75}
+                device="Samsung 990 Pro"
+              />
+            </Grid>
           </div>
-        )}
-      </main>
+        </main>
+      )}
     </div>
   )
 }

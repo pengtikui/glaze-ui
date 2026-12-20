@@ -29,6 +29,7 @@ import {
   Link as LinkIcon,
   LockSimple,
   MagnifyingGlass,
+  Plugs,
   Plus,
   PushPin,
   Receipt,
@@ -47,6 +48,14 @@ import {
   X,
 } from '@phosphor-icons/react'
 import { cn } from 'cn'
+import { AnalyticsGrowthBlock } from '@/components/blocks/analytics-growth-block'
+import { AuditLogBlock } from '@/components/blocks/audit-log-block'
+import { BillingUsageBlock } from '@/components/blocks/billing-usage-block'
+import { DashboardCommandSearchBlock } from '@/components/blocks/dashboard-command-search-block'
+import { NotificationsInboxBlock } from '@/components/blocks/notifications-inbox-block'
+import { RolesPermissionsBlock } from '@/components/blocks/roles-permissions-block'
+import { SettingsApiWebhooksBlock } from '@/components/blocks/settings-api-webhooks-block'
+import { SettingsIntegrationsBlock } from '@/components/blocks/settings-integrations-block'
 import { AlertBannerCard } from '@/components/cards/alert-banner-card'
 import { AreaTrendCard } from '@/components/cards/area-trend-card'
 import { ChecklistCard } from '@/components/cards/checklist-card'
@@ -61,7 +70,6 @@ import { LeaderboardCard } from '@/components/cards/leaderboard-card'
 import { LineTrendCard } from '@/components/cards/line-trend-card'
 import { MembersCard } from '@/components/cards/members-card'
 import { MetricCard } from '@/components/cards/metric-card'
-import { ProgressCard } from '@/components/cards/progress-card'
 import { ResourceAllocationCard } from '@/components/cards/resource-allocation-card'
 import { StatusCard } from '@/components/cards/status-card'
 import { Avatar, AvatarFallback } from '@/components/ui/avatar'
@@ -342,6 +350,11 @@ const ROUTES_META: Record<string, RouteMeta> = {
     title: 'AI 助手',
     section: '工作台',
   },
+  'global-search': {
+    id: 'global-search',
+    title: '全局检索',
+    section: '工作台',
+  },
   'analytics/traffic': {
     id: 'analytics/traffic',
     title: '实时流量',
@@ -399,6 +412,12 @@ const ROUTES_META: Record<string, RouteMeta> = {
   'platform/audit': {
     id: 'platform/audit',
     title: '审计日志',
+    section: '平台管理',
+    parent: '平台管理',
+  },
+  'platform/integrations': {
+    id: 'platform/integrations',
+    title: '应用集成',
     section: '平台管理',
     parent: '平台管理',
   },
@@ -1495,7 +1514,8 @@ function AdminShellWorkspace({
   const showLive = matchesFilter('实时监控', 'live', '监控')
   const showInbox = matchesFilter('收件箱', 'inbox', '通知', '未读')
   const showAi = matchesFilter('AI 助手', 'ai', '助手', 'new')
-  const showWorkspaceGroup = showOverview || showLive || showInbox || showAi
+  const showGlobalSearch = matchesFilter('全局检索', 'search', '检索', '工作台')
+  const showWorkspaceGroup = showOverview || showLive || showInbox || showAi || showGlobalSearch
 
   const analyticsChildren = [
     { id: 'analytics/traffic', label: '实时流量', trailing: <span className="font-glaze-mono text-[12px] leading-[16px] font-semibold text-glaze-mint-700">1.4k/s</span> },
@@ -1516,7 +1536,9 @@ function AdminShellWorkspace({
   ].filter((c) => matchesFilter('平台管理', '计费与账单', c.label, c.id))
 
   const showAudit = matchesFilter('平台管理', '审计日志', 'audit')
-  const showPlatform = accessChildren.length > 0 || billingChildren.length > 0 || showAudit
+  const showIntegrations = matchesFilter('平台管理', '应用集成', 'integrations', 'webhook')
+  const showPlatform =
+    accessChildren.length > 0 || billingChildren.length > 0 || showAudit || showIntegrations
 
   const filteredProjects = sortedProjects.filter((p) => matchesFilter('项目', p.name, p.branch))
   const filteredTags = TAG_VIEWS.filter((t) => matchesFilter('标签', t.label))
@@ -1701,6 +1723,18 @@ function AdminShellWorkspace({
                     </SidebarMenuButton>
                   </SidebarMenuItem>
                 )}
+                {showGlobalSearch && (
+                  <SidebarMenuItem>
+                    <SidebarMenuButton
+                      isActive={activeRoute === 'global-search'}
+                      tooltip="全局检索"
+                      onClick={() => navigate('global-search')}
+                    >
+                      <MagnifyingGlass size={17} weight={activeRoute === 'global-search' ? 'fill' : 'duotone'} />
+                      <span>全局检索</span>
+                    </SidebarMenuButton>
+                  </SidebarMenuItem>
+                )}
               </SidebarMenu>
             </SidebarGroupContent>
           </SidebarGroup>
@@ -1830,6 +1864,18 @@ function AdminShellWorkspace({
                               >
                                 <FileText size={15} weight="duotone" />
                                 <span>审计日志</span>
+                              </SidebarMenuSubButton>
+                            </SidebarMenuSubItem>
+                          )}
+
+                          {showIntegrations && (
+                            <SidebarMenuSubItem>
+                              <SidebarMenuSubButton
+                                isActive={activeRoute === 'platform/integrations'}
+                                onClick={() => navigate('platform/integrations')}
+                              >
+                                <Plugs size={15} weight="duotone" />
+                                <span>应用集成</span>
                               </SidebarMenuSubButton>
                             </SidebarMenuSubItem>
                           )}
@@ -2325,10 +2371,15 @@ function AdminShellWorkspace({
   const rangeData = RANGE_METRICS[timeRange]
 
   const renderMainContent = () => {
-    // 1. Inbox View (Live-linked to Sidebar Counter Badge)
+    // 1. Inbox View (Live-linked to Sidebar Counter Badge + NotificationsInboxBlock)
     if (activeRoute === 'inbox') {
       return (
-        <div className="flex flex-col gap-4">
+        <div className="flex flex-col gap-6">
+          <NotificationsInboxBlock
+            defaultMuted={dndMode}
+            onMutedChange={setDndMode}
+            onReadAll={handleMarkAllRead}
+          />
           <Grid>
             <AlertBannerCard
               tone={unreadCount > 0 ? 'peach' : 'mint'}
@@ -2360,7 +2411,7 @@ function AdminShellWorkspace({
             />
             <Tile size="f" className="justify-start gap-4 sm:px-7">
               <DataTableHeader>
-                <DataTableTitle>通知</DataTableTitle>
+                <DataTableTitle>通知记录</DataTableTitle>
               </DataTableHeader>
               <DataTableToolbar>
                 <DataTableSearch table={inboxTable} placeholder="搜索主题、发送人或分类…" />
@@ -2434,8 +2485,34 @@ function AdminShellWorkspace({
       )
     }
 
+    // 1b. Global Command Search View
+    if (activeRoute === 'global-search') {
+      return (
+        <DashboardCommandSearchBlock
+          onSelectResult={(item) => {
+            if (item.path.includes('billing')) {
+              navigate('platform/billing/usage')
+            } else if (item.path.includes('overview')) {
+              navigate('overview')
+            } else {
+              toast({ title: `已打开「${item.title}」`, description: item.path, status: 'info' })
+            }
+          }}
+        />
+      )
+    }
+
     // 2. Analytics Submenu Views (2nd Level)
     if (activeRoute.startsWith('analytics/')) {
+      if (activeRoute === 'analytics/retention' || activeRoute === 'analytics/funnel') {
+        return (
+          <AnalyticsGrowthBlock
+            key={activeRoute}
+            defaultRange={activeRoute === 'analytics/retention' ? '90d' : '30d'}
+          />
+        )
+      }
+
       return (
         <Grid>
           <KpiStripCard
@@ -2584,202 +2661,253 @@ function AdminShellWorkspace({
       )
     }
 
-    // 4. Platform 3rd-Level Admin Views
-    if (activeRoute.startsWith('platform/')) {
+    // 3b. Tag Filter Views
+    if (activeRoute.startsWith('tag:')) {
       return (
         <Grid>
-          <ProgressCard
-            tone="periwinkle"
-            label="本月 API 调用"
-            used={760000}
-            total={1000000}
-            unit="次"
-            description="3 天后重置"
-          />
-          <StatusCard
-            tone="mint"
-            label="安全策略"
-            statusText="合规"
-            description="已启用 MFA 和审计归档"
-          />
-          <MembersCard
-            tone="white"
-            label="成员"
-            countLabel={`${activeWorkspace.members} 人`}
-            members={[
-              { label: '林', hue: 'sky' },
-              { label: '陆', hue: 'mint' },
-              { label: '周', hue: 'lilac' },
-              { label: '沈', hue: 'aqua' },
-            ]}
-            description="4 位管理员"
-          />
-          <ResourceAllocationCard
-            tone="white"
-            title="席位分配"
-            teams={[
-              { name: '研发工程', share: 42, hue: 'periwinkle', members: ['林', '陈'], quota: '20 席位' },
-              { name: '产品设计', share: 24, hue: 'lilac', members: ['周'], quota: '12 席位' },
-              { name: '云运维 SRE', share: 20, hue: 'aqua', members: ['陆', '沈'], quota: '10 席位' },
-              { name: '增长运营', share: 14, hue: 'peach', members: ['吴'], quota: '6 席位' },
-            ]}
-          />
-          {activeRoute === 'platform/access/api-keys' ? (
-            <Tile size="f" className="justify-start gap-4 sm:px-7">
-              <DataTableHeader>
-                <DataTableTitle>API 密钥</DataTableTitle>
-                <DataTableActions>
+          <Tile size="f" className="justify-start gap-4 sm:px-7">
+            <DataTableHeader>
+              <DataTableTitle>{currentMeta.title} · 交付清单</DataTableTitle>
+            </DataTableHeader>
+            <DataTableToolbar>
+              <DataTableSearch table={deliveryTable} placeholder="搜索事项、编号或负责人…" />
+              <DataTableFacetFilter
+                table={deliveryTable}
+                columnId="stateKey"
+                aria-label="状态筛选"
+                options={[
+                  { value: 'doing', label: '进行中' },
+                  { value: 'done', label: '已完成' },
+                  { value: 'risk', label: '需关注' },
+                ]}
+              />
+              <DataTableResetFilters table={deliveryTable} />
+              <div className="ml-auto flex items-center gap-2">
+                <DataTableColumnToggle table={deliveryTable} />
+              </div>
+            </DataTableToolbar>
+            <div className="relative">
+              <DataTable
+                table={deliveryTable}
+                density={compactDensity ? 'compact' : 'comfortable'}
+                renderSubComponent={(row) => (
+                  <div className="flex flex-wrap items-center justify-between gap-3 text-[14px] leading-[20px]">
+                    <p className="m-0 text-glaze-n700">
+                      <strong className="text-glaze-n900">交付说明：</strong>
+                      {row.original.summary}
+                    </p>
+                    <span className="font-glaze-mono text-[12px] leading-[16px] text-glaze-n600">
+                      目标日：{row.original.targetDate}
+                    </span>
+                  </div>
+                )}
+              />
+              <ActionBar position="floating" scope="container" open={deliveryTableSelected.length > 0}>
+                <ActionBarCount count={deliveryTableSelected.length}>
+                  已选 {deliveryTableSelected.length} 条
+                </ActionBarCount>
+                <ActionBarActions>
                   <Button
                     size="sm"
-                    variant="primary"
+                    variant="dark-surface"
                     onClick={() => {
-                      const rand = Math.random().toString(16).slice(2, 6)
-                      const created: ApiKeyRecord = {
-                        id: `key-${Date.now()}`,
-                        name: `custom-service-${rand}`,
-                        prefix: `yf_live_${rand}••••`,
-                        env: 'Production',
-                        envHue: 'mint',
-                        scope: 'read:metrics',
-                        calls30d: 0,
-                        statusKey: 'active',
-                        statusLabel: '活跃',
-                        status: 'normal',
-                        expiresAt: '2027-11-28',
-                        owner: '林一',
-                        lastUsed: '未使用',
-                        ipAllowlist: '10.24.0.0/16',
-                      }
-                      setApiKeys((prev) => [created, ...prev])
-                      toast({ title: `已创建密钥「${created.name}」`, status: 'normal' })
+                      handleMarkDeliveriesDone(deliveryTableSelected.map((r) => r.id))
+                      deliveryTable.setRowSelection({})
                     }}
                   >
-                    <Plus size={14} weight="bold" />
-                    新建密钥
+                    标为完成
                   </Button>
-                </DataTableActions>
-              </DataTableHeader>
-              <DataTableToolbar>
-                <DataTableSearch table={apiKeyTable} placeholder="搜索密钥名、前缀或作用域…" />
-                <DataTableFacetFilter
-                  table={apiKeyTable}
-                  columnId="statusKey"
-                  aria-label="密钥状态筛选"
-                  options={[
-                    { value: 'active', label: '活跃' },
-                    { value: 'expiring', label: '即将到期' },
-                    { value: 'revoked', label: '已吊销' },
-                  ]}
-                />
-                <DataTableResetFilters table={apiKeyTable} />
-                <div className="ml-auto flex items-center gap-2">
-                  <DataTableColumnToggle table={apiKeyTable} />
-                </div>
-              </DataTableToolbar>
-              <div className="relative">
-                <DataTable
-                  table={apiKeyTable}
-                  density={compactDensity ? 'compact' : 'comfortable'}
-                  renderSubComponent={(row) => (
-                    <div className="grid grid-cols-1 gap-3 text-[14px] leading-[20px] sm:grid-cols-3">
-                      <div>
-                        <span className="text-glaze-n500">创建人：</span>
-                        <strong className="text-glaze-n900">{row.original.owner}</strong>
-                      </div>
-                      <div>
-                        <span className="text-glaze-n500">最近调用：</span>
-                        <strong className="text-glaze-n900">{row.original.lastUsed}</strong>
-                      </div>
-                      <div>
-                        <span className="text-glaze-n500">IP 白名单：</span>
-                        <code className="font-glaze-mono text-glaze-sky-900">{row.original.ipAllowlist}</code>
-                      </div>
-                    </div>
-                  )}
-                />
-                <ActionBar position="floating" scope="container" open={apiKeyTableSelected.length > 0}>
-                  <ActionBarCount count={apiKeyTableSelected.length}>
-                    已选 {apiKeyTableSelected.length} 条
-                  </ActionBarCount>
-                  <ActionBarActions>
-                    <Button
-                      size="sm"
-                      variant="dark-on-coral"
-                      onClick={() => {
-                        handleRevokeApiKeys(apiKeyTableSelected.map((r) => r.id))
-                        apiKeyTable.setRowSelection({})
-                      }}
-                    >
-                      批量吊销 ({apiKeyTableSelected.length})
-                    </Button>
-                    <ActionBarDismiss onClick={() => apiKeyTable.setRowSelection({})}>取消选择</ActionBarDismiss>
-                  </ActionBarActions>
-                </ActionBar>
-              </div>
-              <DataTablePagination table={apiKeyTable} />
-            </Tile>
-          ) : (
-            <Tile size="f" className="justify-start gap-4 sm:px-7">
-              <DataTableHeader>
-                <DataTableTitle>交付清单</DataTableTitle>
-              </DataTableHeader>
-              <DataTableToolbar>
-                <DataTableSearch table={deliveryTable} placeholder="搜索事项、编号或负责人…" />
-                <DataTableFacetFilter
-                  table={deliveryTable}
-                  columnId="stateKey"
-                  aria-label="状态筛选"
-                  options={[
-                    { value: 'doing', label: '进行中' },
-                    { value: 'done', label: '已完成' },
-                    { value: 'risk', label: '需关注' },
-                  ]}
-                />
-                <DataTableResetFilters table={deliveryTable} />
-                <div className="ml-auto flex items-center gap-2">
-                  <DataTableColumnToggle table={deliveryTable} />
-                </div>
-              </DataTableToolbar>
-              <div className="relative">
-                <DataTable
-                  table={deliveryTable}
-                  density={compactDensity ? 'compact' : 'comfortable'}
-                  renderSubComponent={(row) => (
-                    <div className="flex flex-wrap items-center justify-between gap-3 text-[14px] leading-[20px]">
-                      <p className="m-0 text-glaze-n700">
-                        <strong className="text-glaze-n900">交付说明：</strong>
-                        {row.original.summary}
-                      </p>
-                      <span className="font-glaze-mono text-[12px] leading-[16px] text-glaze-n600">
-                        目标日：{row.original.targetDate}
-                      </span>
-                    </div>
-                  )}
-                />
-                <ActionBar position="floating" scope="container" open={deliveryTableSelected.length > 0}>
-                  <ActionBarCount count={deliveryTableSelected.length}>
-                    已选 {deliveryTableSelected.length} 条
-                  </ActionBarCount>
-                  <ActionBarActions>
-                    <Button
-                      size="sm"
-                      variant="dark-surface"
-                      onClick={() => {
-                        handleMarkDeliveriesDone(deliveryTableSelected.map((r) => r.id))
-                        deliveryTable.setRowSelection({})
-                      }}
-                    >
-                      标为完成
-                    </Button>
-                    <ActionBarDismiss onClick={() => deliveryTable.setRowSelection({})}>取消选择</ActionBarDismiss>
-                  </ActionBarActions>
-                </ActionBar>
-              </div>
-              <DataTablePagination table={deliveryTable} />
-            </Tile>
-          )}
+                  <ActionBarDismiss onClick={() => deliveryTable.setRowSelection({})}>取消选择</ActionBarDismiss>
+                </ActionBarActions>
+              </ActionBar>
+            </div>
+            <DataTablePagination table={deliveryTable} />
+          </Tile>
         </Grid>
       )
+    }
+
+    // 4. Platform 3rd-Level Admin Views (Production Enterprise Blocks)
+    if (activeRoute.startsWith('platform/')) {
+      if (activeRoute === 'platform/access/roles') {
+        return (
+          <div className="flex flex-col gap-6">
+            <RolesPermissionsBlock />
+            <Grid>
+              <StatusCard
+                tone="mint"
+                label="安全策略"
+                statusText="合规"
+                description="已启用 MFA 和审计归档"
+              />
+              <MembersCard
+                tone="white"
+                label="成员"
+                countLabel={`${activeWorkspace.members} 人`}
+                members={[
+                  { label: '林', hue: 'sky' },
+                  { label: '陆', hue: 'mint' },
+                  { label: '周', hue: 'lilac' },
+                  { label: '沈', hue: 'aqua' },
+                ]}
+                description="4 位管理员"
+              />
+              <ResourceAllocationCard
+                tone="white"
+                title="席位分配"
+                teams={[
+                  { name: '研发工程', share: 42, hue: 'periwinkle', members: ['林', '陈'], quota: '20 席位' },
+                  { name: '产品设计', share: 24, hue: 'lilac', members: ['周'], quota: '12 席位' },
+                  { name: '云运维 SRE', share: 20, hue: 'aqua', members: ['陆', '沈'], quota: '10 席位' },
+                  { name: '增长运营', share: 14, hue: 'peach', members: ['吴'], quota: '6 席位' },
+                ]}
+              />
+            </Grid>
+          </div>
+        )
+      }
+
+      if (activeRoute === 'platform/access/api-keys') {
+        return (
+          <div className="flex flex-col gap-6">
+            <SettingsApiWebhooksBlock
+              onCreateKey={(created) => {
+                setApiKeys((prev) => [
+                  {
+                    id: created.id,
+                    name: created.name,
+                    prefix: `${created.keyPrefix}••••`,
+                    env: 'Production',
+                    envHue: 'mint',
+                    scope: created.scopes.join(', ') || 'read:metrics',
+                    calls30d: 0,
+                    statusKey: 'active',
+                    statusLabel: '活跃',
+                    status: 'normal',
+                    expiresAt: '2027-11-28',
+                    owner: '林一',
+                    lastUsed: created.lastUsed,
+                    ipAllowlist: '10.24.0.0/16',
+                  },
+                  ...prev,
+                ])
+              }}
+            />
+            <Grid>
+              <Tile size="f" className="justify-start gap-4 sm:px-7">
+                <DataTableHeader>
+                  <DataTableTitle>密钥调用清单</DataTableTitle>
+                  <DataTableActions>
+                    <Button
+                      size="sm"
+                      variant="primary"
+                      onClick={() => {
+                        const rand = Math.random().toString(16).slice(2, 6)
+                        const created: ApiKeyRecord = {
+                          id: `key-${Date.now()}`,
+                          name: `custom-service-${rand}`,
+                          prefix: `yf_live_${rand}••••`,
+                          env: 'Production',
+                          envHue: 'mint',
+                          scope: 'read:metrics',
+                          calls30d: 0,
+                          statusKey: 'active',
+                          statusLabel: '活跃',
+                          status: 'normal',
+                          expiresAt: '2027-11-28',
+                          owner: '林一',
+                          lastUsed: '未使用',
+                          ipAllowlist: '10.24.0.0/16',
+                        }
+                        setApiKeys((prev) => [created, ...prev])
+                        toast({ title: `已创建密钥「${created.name}」`, status: 'normal' })
+                      }}
+                    >
+                      <Plus size={14} weight="bold" />
+                      新建密钥
+                    </Button>
+                  </DataTableActions>
+                </DataTableHeader>
+                <DataTableToolbar>
+                  <DataTableSearch table={apiKeyTable} placeholder="搜索密钥名、前缀或作用域…" />
+                  <DataTableFacetFilter
+                    table={apiKeyTable}
+                    columnId="statusKey"
+                    aria-label="密钥状态筛选"
+                    options={[
+                      { value: 'active', label: '活跃' },
+                      { value: 'expiring', label: '即将到期' },
+                      { value: 'revoked', label: '已吊销' },
+                    ]}
+                  />
+                  <DataTableResetFilters table={apiKeyTable} />
+                  <div className="ml-auto flex items-center gap-2">
+                    <DataTableColumnToggle table={apiKeyTable} />
+                  </div>
+                </DataTableToolbar>
+                <div className="relative">
+                  <DataTable
+                    table={apiKeyTable}
+                    density={compactDensity ? 'compact' : 'comfortable'}
+                    renderSubComponent={(row) => (
+                      <div className="grid grid-cols-1 gap-3 text-[14px] leading-[20px] sm:grid-cols-3">
+                        <div>
+                          <span className="text-glaze-n500">创建人：</span>
+                          <strong className="text-glaze-n900">{row.original.owner}</strong>
+                        </div>
+                        <div>
+                          <span className="text-glaze-n500">最近调用：</span>
+                          <strong className="text-glaze-n900">{row.original.lastUsed}</strong>
+                        </div>
+                        <div>
+                          <span className="text-glaze-n500">IP 白名单：</span>
+                          <code className="font-glaze-mono text-glaze-sky-900">{row.original.ipAllowlist}</code>
+                        </div>
+                      </div>
+                    )}
+                  />
+                  <ActionBar position="floating" scope="container" open={apiKeyTableSelected.length > 0}>
+                    <ActionBarCount count={apiKeyTableSelected.length}>
+                      已选 {apiKeyTableSelected.length} 条
+                    </ActionBarCount>
+                    <ActionBarActions>
+                      <Button
+                        size="sm"
+                        variant="dark-on-coral"
+                        onClick={() => {
+                          handleRevokeApiKeys(apiKeyTableSelected.map((r) => r.id))
+                          apiKeyTable.setRowSelection({})
+                        }}
+                      >
+                        批量吊销 ({apiKeyTableSelected.length})
+                      </Button>
+                      <ActionBarDismiss onClick={() => apiKeyTable.setRowSelection({})}>取消选择</ActionBarDismiss>
+                    </ActionBarActions>
+                  </ActionBar>
+                </div>
+                <DataTablePagination table={apiKeyTable} />
+              </Tile>
+            </Grid>
+          </div>
+        )
+      }
+
+      if (activeRoute === 'platform/billing/usage' || activeRoute === 'platform/billing/invoices') {
+        return <BillingUsageBlock />
+      }
+
+      if (activeRoute === 'platform/audit') {
+        return <AuditLogBlock />
+      }
+
+      if (activeRoute === 'platform/integrations' || activeRoute === 'platform/access/sso') {
+        return (
+          <SettingsIntegrationsBlock
+            key={activeRoute}
+            defaultCategory={activeRoute === 'platform/access/sso' ? 'engineering' : 'all'}
+          />
+        )
+      }
     }
 
     // 5. Default Overview / Live Monitor / AI / Tag Views

@@ -2,23 +2,33 @@ import * as React from 'react'
 import {
   Brain,
   ChatCircleDots,
+  Database,
   Globe,
   Paperclip,
   Plus,
   Robot,
+  ShieldCheck,
   SidebarSimple,
+  SlidersHorizontal,
   SquaresFour,
 } from '@phosphor-icons/react'
+import { AiAgentOpsBlock } from '@/components/blocks/ai-agent-ops-block'
+import { AiEvalGuardrailBlock } from '@/components/blocks/ai-eval-guardrail-block'
+import { AiKnowledgeRagBlock } from '@/components/blocks/ai-knowledge-rag-block'
+import { AiPromptPlaygroundBlock } from '@/components/blocks/ai-prompt-playground-block'
 import { SparklesIcon } from '@/components/icons/sparkles'
 import { AiAgentStatusCard } from '@/components/cards/ai-agent-status-card'
 import { AiApprovalCard } from '@/components/cards/ai-approval-card'
 import { AiAssistantCard } from '@/components/cards/ai-assistant-card'
+import { AiClarifyCard } from '@/components/cards/ai-clarify-card'
+import { AiGuardrailCard } from '@/components/cards/ai-guardrail-card'
 import { AiModelEvalCard, type AiModelEvalRow } from '@/components/cards/ai-model-eval-card'
 import { AiPlanQueueCard } from '@/components/cards/ai-plan-queue-card'
 import { AiPromptBarCard } from '@/components/cards/ai-prompt-bar-card'
 import { AiSourcesCard } from '@/components/cards/ai-sources-card'
 import { AiTokenBudgetCard } from '@/components/cards/ai-token-budget-card'
 import { AiTraceInspectorCard } from '@/components/cards/ai-trace-inspector-card'
+import { AiVoiceCard } from '@/components/cards/ai-voice-card'
 import {
   AiWorkspaceConsoleCard,
   type AiWorkspaceFileEntry,
@@ -152,6 +162,7 @@ import {
   AiToolCallInput,
   AiToolCallOutput,
 } from '@/components/ui/ai-tool-call'
+import type { AiVoiceState } from '@/components/ui/ai-voice'
 
 const STUDIO_MODELS: AiModelOption[] = [
   {
@@ -403,9 +414,21 @@ interface DynamicTurn {
   streaming?: boolean
 }
 
+type StudioWorkspaceMode = 'studio' | 'ops' | 'rag' | 'eval' | 'playground'
+
+const VOICE_CAPTIONS: Record<AiVoiceState, string> = {
+  idle: '点击声波球开始语音值班问答',
+  connecting: '正在建立语音通道…',
+  listening: '正在聆听：查询华东集群最近 1 小时慢查询',
+  thinking: '正在检索 order-api 延迟日志…',
+  speaking: 'order-api P99 延迟已从 842ms 降至 118ms，当前无告警。',
+}
+
 export function AiStudioDemoPage() {
   const toast = useToast()
-  const [workspaceMode, setWorkspaceMode] = React.useState<'studio' | 'bento'>('studio')
+  const [workspaceMode, setWorkspaceMode] = React.useState<StudioWorkspaceMode>('studio')
+  const [voiceState, setVoiceState] = React.useState<AiVoiceState>('idle')
+  const [migrationWindow, setMigrationWindow] = React.useState('立即在线执行（不锁表）')
   const [activeSession, setActiveSession] = React.useState('s-1')
   const [inspectorOpen, setInspectorOpen] = React.useState(true)
   const [inspectorTab, setInspectorTab] = React.useState<'artifact' | 'terminal' | 'files'>('artifact')
@@ -555,23 +578,40 @@ export function AiStudioDemoPage() {
             </h1>
           </div>
 
-          <SegmentedControl
-            size="sm"
-            value={workspaceMode}
-            onValueChange={setWorkspaceMode}
-            options={[
-              {
-                value: 'studio',
-                label: '对话',
-                icon: <ChatCircleDots size={14} weight="duotone" />,
-              },
-              {
-                value: 'bento',
-                label: '运行概览',
-                icon: <SquaresFour size={14} weight="duotone" />,
-              },
-            ]}
-          />
+          <div className="max-w-full overflow-x-auto">
+            <SegmentedControl
+              size="sm"
+              value={workspaceMode}
+              onValueChange={setWorkspaceMode}
+              options={[
+                {
+                  value: 'studio',
+                  label: '对话工作台',
+                  icon: <ChatCircleDots size={14} weight="duotone" />,
+                },
+                {
+                  value: 'ops',
+                  label: '代理运营台',
+                  icon: <SquaresFour size={14} weight="duotone" />,
+                },
+                {
+                  value: 'rag',
+                  label: '知识库 RAG',
+                  icon: <Database size={14} weight="duotone" />,
+                },
+                {
+                  value: 'eval',
+                  label: '模型评测与护栏',
+                  icon: <ShieldCheck size={14} weight="duotone" />,
+                },
+                {
+                  value: 'playground',
+                  label: '提示词操场',
+                  icon: <SlidersHorizontal size={14} weight="duotone" />,
+                },
+              ]}
+            />
+          </div>
 
           <div className="flex items-center gap-2">
             <AiModelSelector value={model} onValueChange={setModel}>
@@ -1208,17 +1248,10 @@ export function AiStudioDemoPage() {
             </aside>
           )}
         </main>
-      ) : (
-        /* Mode 2: 4-Column Glaze AI Ops Bento Dashboard */
+      ) : workspaceMode === 'ops' ? (
+        /* Mode 2: Agent Operations + AI Cards Suite */
         <main className="mx-auto flex w-full max-w-312 flex-col gap-8 px-4 py-8 sm:px-6 sm:py-10">
-          <div className="flex flex-wrap items-end justify-between gap-4">
-            <div>
-              <h2 className="m-0 font-glaze-display text-[32px] leading-[36px] font-bold text-glaze-sky-900 sm:text-[38px] sm:leading-[46px]">
-                运行概览
-              </h2>
-            </div>
-            <StatusPill status="normal">4 个模型网关健康</StatusPill>
-          </div>
+          <AiAgentOpsBlock title="代理运营台" tokenUsage={usage} />
 
           <Grid>
             <AiAgentStatusCard
@@ -1244,6 +1277,70 @@ export function AiStudioDemoPage() {
                   title: '已发送',
                   description: prompt,
                   status: 'info',
+                })
+              }
+            />
+
+            <AiVoiceCard
+              title="值班语音助手"
+              modelLabel="Realtime · 语音"
+              state={voiceState}
+              onStateChange={setVoiceState}
+              caption={VOICE_CAPTIONS[voiceState]}
+              duration="00:42"
+              hue="periwinkle"
+              tone="periwinkle"
+            />
+            <AiClarifyCard
+              title="索引迁移执行窗口"
+              value={migrationWindow}
+              onValueChange={(value) => {
+                setMigrationWindow(value)
+                toast({ title: '已确认执行窗口', description: value, status: 'normal' })
+              }}
+              options={[
+                {
+                  value: '立即在线执行（不锁表）',
+                  description: 'INPLACE 算法，预计耗时 18 秒',
+                  shortcut: '1',
+                },
+                {
+                  value: '今晚 02:00 低峰期执行',
+                  description: '自动排期，完成后发送通知',
+                  shortcut: '2',
+                },
+                {
+                  value: '仅在预发环境演练',
+                  description: '验证执行计划后再排期',
+                  shortcut: '3',
+                },
+              ]}
+              placeholder="输入其他执行窗口…"
+              tone="white"
+            />
+
+            <AiGuardrailCard
+              title="慢查询日志包含用户手机号"
+              description="导出样本命中敏感字段策略，已自动脱敏遮蔽。"
+              kind="pii"
+              ruleName="PII-PHONE-04"
+              redactedLabel="手机号"
+              excerptBefore="WHERE user_id = 1024 AND phone = '"
+              excerptSecret="138-0013-8000"
+              excerptAfter="' ORDER BY created_at DESC"
+              onAllow={() => toast({ title: '已放行脱敏样本', status: 'normal' })}
+              onBlock={() => toast({ title: '已保持拦截', status: 'warning' })}
+              tone="white"
+            />
+            <AiApprovalCard
+              title="生产集群扩容"
+              description="inference-gateway 副本数由 6 扩到 10，每月预算增加 $420。"
+              command="kubectl scale deploy/inference-gateway --replicas=10 -n prod-ai"
+              risk="high"
+              onDecision={(d) =>
+                toast({
+                  title: d === 'approved' ? '已批准扩容' : '已拒绝扩容',
+                  status: d === 'approved' ? 'normal' : 'warning',
                 })
               }
             />
@@ -1280,19 +1377,6 @@ export function AiStudioDemoPage() {
             />
             <AiSourcesCard sources={STUDIO_SOURCES} tone="white" />
 
-            <AiApprovalCard
-              title="生产集群扩容"
-              description="inference-gateway 副本数由 6 扩到 10，每月预算增加 $420。"
-              command="kubectl scale deploy/inference-gateway --replicas=10 -n prod-ai"
-              risk="high"
-              onDecision={(d) =>
-                toast({
-                  title: d === 'approved' ? '已批准扩容' : '已拒绝扩容',
-                  status: d === 'approved' ? 'normal' : 'warning',
-                })
-              }
-            />
-
             <AiWorkspaceConsoleCard
               tree={STUDIO_TREE}
               files={STUDIO_FILES}
@@ -1308,6 +1392,26 @@ export function AiStudioDemoPage() {
               }}
             />
           </Grid>
+        </main>
+      ) : workspaceMode === 'rag' ? (
+        /* Mode 3: Knowledge Base RAG */
+        <main className="mx-auto flex w-full max-w-312 flex-col gap-8 px-4 py-8 sm:px-6 sm:py-10">
+          <AiKnowledgeRagBlock title="知识库 RAG" />
+        </main>
+      ) : workspaceMode === 'eval' ? (
+        /* Mode 4: Model Eval & Guardrails */
+        <main className="mx-auto flex w-full max-w-312 flex-col gap-8 px-4 py-8 sm:px-6 sm:py-10">
+          <AiEvalGuardrailBlock
+            title="模型评测与护栏"
+            defaultModels={EVAL_ROWS}
+            defaultModelId={model}
+            onSelectModel={setModel}
+          />
+        </main>
+      ) : (
+        /* Mode 5: Prompt Playground */
+        <main className="mx-auto flex w-full max-w-312 flex-col gap-8 px-4 py-8 sm:px-6 sm:py-10">
+          <AiPromptPlaygroundBlock title="提示词操场" />
         </main>
       )}
     </div>

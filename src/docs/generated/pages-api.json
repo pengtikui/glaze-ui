@@ -11,11 +11,11 @@
     "tone": "periwinkle",
     "category": "app",
     "fullBleed": true,
-    "description": "三栏邮件界面：文件夹、邮件列表、正文与回复。",
+    "description": "三栏邮件界面，内置通知中心和审批待办。",
     "highlights": [
       "Sidebar 图标折叠 + Resizable 双栏拖拽",
-      "星标/归档/删除与实时未读角标同步",
-      "内置 TanStack Form 撰写邮件弹窗"
+      "融合通知中心与审批待办视图及角标联动",
+      "内置撰写邮件弹窗与快捷回复"
     ],
     "dependencies": [
       "@phosphor-icons/react",
@@ -29,6 +29,7 @@
       "@glaze/hue-tag",
       "@glaze/input",
       "@glaze/item-icon",
+      "@glaze/notifications-inbox-block",
       "@glaze/resizable",
       "@glaze/scroll-area",
       "@glaze/sidebar",
@@ -36,7 +37,8 @@
       "@glaze/style",
       "@glaze/textarea",
       "@glaze/toast",
-      "@glaze/tokens"
+      "@glaze/tokens",
+      "@glaze/workspace-approval-center-block"
     ]
   },
   {
@@ -51,11 +53,11 @@
     "tone": "sky",
     "category": "workspace",
     "fullBleed": true,
-    "description": "团队日历周视图，可新建日程，带对外预约页。",
+    "description": "周视图日程、对外预约、班次排班与项目排期。",
     "highlights": [
-      "多团队日历图层过滤",
-      "周视图排期与对外预约页双模式切换",
-      "右侧 Drawer 表单实时新建团队日程"
+      "周视图 / 预约页 / 班次排班 / 项目排期四视图",
+      "预约确认后实时写入团队周日程",
+      "右侧 Drawer 表单新建团队日程"
     ],
     "dependencies": [
       "@phosphor-icons/react",
@@ -71,13 +73,15 @@
       "@glaze/form",
       "@glaze/hue-tag",
       "@glaze/input",
+      "@glaze/schedule-assign-block",
       "@glaze/segmented-control",
       "@glaze/select",
       "@glaze/status-pill",
       "@glaze/style",
       "@glaze/tile",
       "@glaze/toast",
-      "@glaze/tokens"
+      "@glaze/tokens",
+      "@glaze/workspace-roadmap-block"
     ]
   },
   {
@@ -92,24 +96,31 @@
     "tone": "mint",
     "category": "app",
     "fullBleed": true,
-    "description": "订单表格、商机看板和转化漏斗三个视图。",
+    "description": "订单台账、拖拽商机看板、订单履约与转化分析。",
     "highlights": [
-      "订单台账 / 阶段看板 / 漏斗预测三视图",
-      "内嵌 DataManagementBlock 完整增删改查",
-      "转化漏斗与双轴回款趋势联合分析"
+      "订单台账 / 拖拽商机看板 / 订单履约 / 转化分析",
+      "弹窗内置 CSV 线索批量导入向导",
+      "漏斗、双轴回款、区域分布与 NPS 联合分析"
     ],
-    "dependencies": [],
+    "dependencies": [
+      "@phosphor-icons/react"
+    ],
     "registryDependencies": [
-      "@glaze/avatar",
+      "@glaze/button",
+      "@glaze/commerce-order-fulfillment-block",
       "@glaze/composed-chart-card",
+      "@glaze/csv-import-block",
       "@glaze/data-management-block",
+      "@glaze/dialog",
+      "@glaze/experiment-card",
       "@glaze/funnel-card",
-      "@glaze/hue-tag",
+      "@glaze/geo-region-card",
+      "@glaze/kanban-board-block",
+      "@glaze/nps-score-card",
       "@glaze/segmented-control",
       "@glaze/status-pill",
       "@glaze/style",
-      "@glaze/tile",
-      "@glaze/tokens"
+      "@glaze/toast"
     ]
   },
   {
@@ -124,30 +135,29 @@
     "tone": "lilac",
     "category": "app",
     "fullBleed": true,
-    "description": "账户、成员权限、订阅账单和 API 密钥。",
+    "description": "账户安全、成员权限、账单定价、API、集成与审计。",
     "highlights": [
-      "组合账户设置、成员管理、定价三大 Block",
-      "支持 API 密钥在线签发与高危吊销确认",
-      "清晰的分栏设置信息架构"
+      "7 大设置分栏集成 9 个企业级区块",
+      "覆盖账户安全、RBAC 权限矩阵与审计日志",
+      "内置订阅账单、API/Webhook 与集成市场"
     ],
     "dependencies": [
       "@phosphor-icons/react",
       "cn"
     ],
     "registryDependencies": [
-      "@glaze/alert-dialog",
-      "@glaze/button",
-      "@glaze/dialog",
-      "@glaze/hue-tag",
-      "@glaze/input",
+      "@glaze/audit-log-block",
+      "@glaze/auth-security-recovery-block",
+      "@glaze/billing-usage-block",
       "@glaze/pricing-comparison-block",
+      "@glaze/roles-permissions-block",
       "@glaze/settings-account-block",
+      "@glaze/settings-api-webhooks-block",
+      "@glaze/settings-integrations-block",
       "@glaze/status-pill",
       "@glaze/style",
-      "@glaze/table",
       "@glaze/team-members-block",
-      "@glaze/tile",
-      "@glaze/toast"
+      "@glaze/tile"
     ]
   },
   {
@@ -162,31 +172,21 @@
     "tone": "peach",
     "category": "app",
     "fullBleed": true,
-    "description": "登录页加三步引导：创建空间、选模板、邀请成员。",
+    "description": "登录、四步空间引导向导与安全会话恢复。",
     "highlights": [
-      "登录认证与 3 步入驻向导无缝衔接",
-      "密码 / 6 位 OTP / Passkey 多种方式",
-      "全屏登录页"
+      "登录 / 四步入驻向导 / 安全恢复三流程串联",
+      "密码 / 6 位 OTP / Passkey 多种认证方式",
+      "活跃设备会话与恢复码管理"
     ],
-    "dependencies": [
-      "@phosphor-icons/react"
-    ],
+    "dependencies": [],
     "registryDependencies": [
       "@glaze/auth-login-block",
-      "@glaze/button",
-      "@glaze/feature-icon",
-      "@glaze/hue-tag",
-      "@glaze/icon-circle-check",
-      "@glaze/input",
+      "@glaze/auth-onboarding-wizard-block",
+      "@glaze/auth-security-recovery-block",
       "@glaze/item-icon",
-      "@glaze/progress",
-      "@glaze/radio",
-      "@glaze/radio-group",
       "@glaze/segmented-control",
-      "@glaze/select",
       "@glaze/status-pill",
       "@glaze/style",
-      "@glaze/tile",
       "@glaze/toast"
     ]
   },
@@ -202,11 +202,11 @@
     "tone": "rose",
     "category": "app",
     "fullBleed": true,
-    "description": "带侧边栏、顶部栏和 ⌘K 搜索的后台框架，含各类菜单示例。",
+    "description": "带侧边栏、⌘K 搜索和完整业务模块的后台框架。",
     "highlights": [
-      "多种侧边栏菜单类型",
-      "全宽 / 居中布局切换",
-      "展开 / 迷你图标栏 + ⌘K 命令面板"
+      "子路由直连账单、权限、审计、集成与增长区块",
+      "全宽 / 居中布局与展开 / 图标栏切换",
+      "⌘K 命令面板与全局检索工作台"
     ],
     "dependencies": [
       "@phosphor-icons/react",
@@ -215,8 +215,11 @@
     "registryDependencies": [
       "@glaze/action-bar",
       "@glaze/alert-banner-card",
+      "@glaze/analytics-growth-block",
       "@glaze/area-trend-card",
+      "@glaze/audit-log-block",
       "@glaze/avatar",
+      "@glaze/billing-usage-block",
       "@glaze/breadcrumb",
       "@glaze/button",
       "@glaze/checklist-card",
@@ -224,6 +227,7 @@
       "@glaze/command",
       "@glaze/context-menu",
       "@glaze/count-badge",
+      "@glaze/dashboard-command-search-block",
       "@glaze/data-table",
       "@glaze/dialog",
       "@glaze/event-timeline-card",
@@ -242,12 +246,15 @@
       "@glaze/members-card",
       "@glaze/menu",
       "@glaze/metric-card",
+      "@glaze/notifications-inbox-block",
       "@glaze/popover",
       "@glaze/progress",
-      "@glaze/progress-card",
       "@glaze/resource-allocation-card",
+      "@glaze/roles-permissions-block",
       "@glaze/segmented-control",
       "@glaze/select",
+      "@glaze/settings-api-webhooks-block",
+      "@glaze/settings-integrations-block",
       "@glaze/sidebar",
       "@glaze/status-card",
       "@glaze/status-dot",
@@ -273,30 +280,36 @@
     "tone": "periwinkle",
     "category": "workspace",
     "fullBleed": true,
-    "description": "AI 对话与结果预览，可切换到运行状况看板。",
+    "description": "AI 对话、代理运营、知识库 RAG、评测护栏与操场。",
     "highlights": [
-      "流式推理 + 思维链 + 工具调用 + 人工审批",
-      "产物预览 / 实时终端 / 变更文件树三合一",
-      "一键切换至 4 列 AI Ops 智能体运营看板"
+      "对话 / 代理运营 / RAG / 评测护栏 / 提示词操场五视图",
+      "集成语音对话、澄清追问、安全护栏与耗时瀑布",
+      "流式推理、产物预览与实时终端联动"
     ],
     "dependencies": [
       "@phosphor-icons/react"
     ],
     "registryDependencies": [
+      "@glaze/ai-agent-ops-block",
       "@glaze/ai-agent-status-card",
       "@glaze/ai-approval-card",
       "@glaze/ai-artifact",
       "@glaze/ai-assistant-card",
       "@glaze/ai-chain-of-thought",
+      "@glaze/ai-clarify-card",
       "@glaze/ai-code-block",
       "@glaze/ai-confirmation",
       "@glaze/ai-context-meter",
       "@glaze/ai-conversation",
+      "@glaze/ai-eval-guardrail-block",
+      "@glaze/ai-guardrail-card",
+      "@glaze/ai-knowledge-rag-block",
       "@glaze/ai-model-eval-card",
       "@glaze/ai-plan",
       "@glaze/ai-plan-queue-card",
       "@glaze/ai-prompt-bar-card",
       "@glaze/ai-prompt-input",
+      "@glaze/ai-prompt-playground-block",
       "@glaze/ai-reasoning",
       "@glaze/ai-sources",
       "@glaze/ai-sources-card",
@@ -304,6 +317,8 @@
       "@glaze/ai-token-budget-card",
       "@glaze/ai-tool-call",
       "@glaze/ai-trace-inspector-card",
+      "@glaze/ai-voice",
+      "@glaze/ai-voice-card",
       "@glaze/ai-workspace-console-card",
       "@glaze/button",
       "@glaze/copy-button",
@@ -333,11 +348,11 @@
     "tone": "sky",
     "category": "ops",
     "fullBleed": true,
-    "description": "云架构和机房网络的拓扑图，可追踪上下游、模拟故障。",
+    "description": "云架构和机房拓扑图，带健康诊断与实时日志视图。",
     "highlights": [
-      "云架构与物理 VLAN 双场景无缝切换",
-      "点击节点/链路自动高亮上下游并滑出检查器",
-      "一键注入故障演练与横纵自动排布"
+      "云架构与物理 VLAN 交互画布 + 健康日志双视图",
+      "点击节点自动高亮上下游并滑出检查器",
+      "故障演练联动健康面板、实时日志与 JSON 载荷"
     ],
     "dependencies": [
       "@phosphor-icons/react"
@@ -345,8 +360,11 @@
     "registryDependencies": [
       "@glaze/button",
       "@glaze/feature-icon",
+      "@glaze/grid",
       "@glaze/hue-tag",
       "@glaze/icon-network",
+      "@glaze/json-inspector-card",
+      "@glaze/live-log-card",
       "@glaze/segmented-control",
       "@glaze/status-dot",
       "@glaze/status-pill",
@@ -356,6 +374,7 @@
       "@glaze/topology",
       "@glaze/topology-canvas",
       "@glaze/topology-controls",
+      "@glaze/topology-health-panel-block",
       "@glaze/topology-inspector"
     ]
   },
@@ -371,21 +390,27 @@
     "tone": "mint",
     "category": "ops",
     "fullBleed": true,
-    "description": "家庭网络布线和自建服务的拓扑图。",
+    "description": "家庭网络布线拓扑图，配套能源流向与设备状态视图。",
     "highlights": [
-      "双宽带桥接 + 软路由 + 万兆交换机 + 4 VLAN",
-      "Emby / Immich / HA 与 NAS 依赖链路",
-      "模拟主宽带断网与 NAS 离线排障演练"
+      "双宽带 + 软路由 + 万兆交换机 + 4 VLAN 拓扑",
+      "网络拓扑与能源设备诊断双视图切换",
+      "集成光伏能源流向、信号强度、证书与设备开关"
     ],
     "dependencies": [
       "@phosphor-icons/react"
     ],
     "registryDependencies": [
       "@glaze/button",
+      "@glaze/device-control-strip-card",
+      "@glaze/disk-temp-card",
       "@glaze/feature-icon",
+      "@glaze/grid",
       "@glaze/hue-tag",
       "@glaze/icon-home",
+      "@glaze/power-flow-card",
       "@glaze/segmented-control",
+      "@glaze/signal-strength-card",
+      "@glaze/ssl-cert-expiry-card",
       "@glaze/status-dot",
       "@glaze/status-pill",
       "@glaze/style",
@@ -409,11 +434,11 @@
     "tone": "sky",
     "category": "dashboard",
     "fullBleed": false,
-    "description": "主机、NAS、容器、温度和应用入口的总览。",
+    "description": "主机、NAS 容量、容器日志、证书与应用入口总览。",
     "highlights": [
-      "实时新增服务 Dialog + Toast",
-      "4 列 dense 栅格混排",
-      "机架刀片与内网拓扑视图"
+      "新增 NAS 矩形树图、TLS 证书与实时容器日志",
+      "集成 JSON 集群配置检视与长按防误触重启",
+      "4 列 dense 栅格混排与实时新增服务 Dialog"
     ],
     "dependencies": [
       "@phosphor-icons/react"
@@ -432,6 +457,7 @@
       "@glaze/gauge-card",
       "@glaze/grid",
       "@glaze/hierarchy-card",
+      "@glaze/hold-action-card",
       "@glaze/icon-activity",
       "@glaze/icon-database",
       "@glaze/icon-film",
@@ -443,6 +469,8 @@
       "@glaze/icon-server",
       "@glaze/icon-shield",
       "@glaze/input",
+      "@glaze/json-inspector-card",
+      "@glaze/live-log-card",
       "@glaze/menu",
       "@glaze/metric-card",
       "@glaze/progress-card",
@@ -450,12 +478,14 @@
       "@glaze/select",
       "@glaze/server-rack-card",
       "@glaze/signal-strength-card",
+      "@glaze/ssl-cert-expiry-card",
       "@glaze/status-card",
       "@glaze/status-pill",
       "@glaze/style",
       "@glaze/switch-card",
       "@glaze/toast",
-      "@glaze/tokens"
+      "@glaze/tokens",
+      "@glaze/treemap-card"
     ]
   },
   {
@@ -470,17 +500,18 @@
     "tone": "periwinkle",
     "category": "workspace",
     "fullBleed": false,
-    "description": "里程碑、部署状态、看板、甘特图和贡献排行。",
+    "description": "研发总览、审批入门与文件评审三视图协作台。",
     "highlights": [
-      "甘特排期 + 里程碑通栏卡",
-      "TanStack DataTable 实时筛选",
-      "活跃贡献热力图"
+      "项目总览 / 审批与入门 / 文件与评审三视图",
+      "新增 CI/CD 流水线、审批卡与团队投票",
+      "集成文件管理、入门引导与文档评审讨论"
     ],
     "dependencies": [
       "@phosphor-icons/react"
     ],
     "registryDependencies": [
       "@glaze/alert-banner-card",
+      "@glaze/approval-request-card",
       "@glaze/button",
       "@glaze/calendar-card",
       "@glaze/checklist-card",
@@ -489,6 +520,7 @@
       "@glaze/dialog",
       "@glaze/event-timeline-card",
       "@glaze/field",
+      "@glaze/file-browser-block",
       "@glaze/gantt-schedule-card",
       "@glaze/grid",
       "@glaze/heatmap-card",
@@ -497,14 +529,20 @@
       "@glaze/kanban-mini-card",
       "@glaze/members-card",
       "@glaze/phase-timeline-card",
+      "@glaze/pipeline-run-card",
+      "@glaze/poll-card",
       "@glaze/radio",
       "@glaze/radio-group",
       "@glaze/ring-card",
+      "@glaze/segmented-control",
       "@glaze/select",
       "@glaze/slider",
       "@glaze/style",
       "@glaze/toast",
-      "@glaze/tokens"
+      "@glaze/tokens",
+      "@glaze/workspace-approval-center-block",
+      "@glaze/workspace-onboarding-hub-block",
+      "@glaze/workspace-review-comments-block"
     ]
   },
   {
@@ -519,11 +557,11 @@
     "tone": "mint",
     "category": "dashboard",
     "fullBleed": false,
-    "description": "房间传感器、空调、灯光和场景控制。",
+    "description": "房间传感器、空调灯光、光伏能源流向与场景控制。",
     "highlights": [
-      "可交互温控与滑块调节",
-      "多设备联动控制条",
-      "房间传感器 4 宫格"
+      "回家 / 影院 / 睡眠 / 离家场景实时联动设备与功耗",
+      "新增家庭光伏/储能/电网动态能源流向卡",
+      "长按离家断电防误触确认与多曲目播放控制"
     ],
     "dependencies": [
       "@phosphor-icons/react"
@@ -535,11 +573,13 @@
       "@glaze/device-control-strip-card",
       "@glaze/floor-plan-sensor-card",
       "@glaze/grid",
+      "@glaze/hold-action-card",
       "@glaze/icon-moon",
       "@glaze/icon-shield",
       "@glaze/icon-sun",
       "@glaze/media-player-card",
       "@glaze/metric-card",
+      "@glaze/power-flow-card",
       "@glaze/quick-action-grid-card",
       "@glaze/quick-settings-card",
       "@glaze/schedule-agenda-card",
@@ -566,16 +606,22 @@
     "tone": "peach",
     "category": "dashboard",
     "fullBleed": false,
-    "description": "营收趋势、转化漏斗、收入构成和指标对比。",
+    "description": "经营总览、增长留存、利润流向与商品计费分析。",
     "highlights": [
-      "面积/折线/柱状即时切换",
-      "全年双轴组合全景图",
-      "三档定价与指标对比矩阵"
+      "经营总览 / 增长留存 / 利润流向 / 商品计费四视图",
+      "季度切换动态联动 KPI、子弹图与 NPS",
+      "内置留存矩阵、A/B 实验、利润瀑布与桑基流向"
     ],
     "dependencies": [],
     "registryDependencies": [
+      "@glaze/analytics-financial-report-block",
+      "@glaze/analytics-growth-block",
+      "@glaze/billing-usage-block",
       "@glaze/budget-meter-card",
+      "@glaze/bullet-chart",
+      "@glaze/bullet-target-card",
       "@glaze/button",
+      "@glaze/commerce-product-catalog-block",
       "@glaze/composed-chart-card",
       "@glaze/distribution-bar-card",
       "@glaze/funnel-card",
@@ -587,12 +633,16 @@
       "@glaze/line-trend-card",
       "@glaze/metric-comparison-table-card",
       "@glaze/multi-metric-card",
+      "@glaze/nps-score-card",
       "@glaze/pricing-plans-card",
       "@glaze/quote-card",
       "@glaze/rating-card",
+      "@glaze/segmented-control",
       "@glaze/select",
+      "@glaze/spark-metric-card",
       "@glaze/style",
-      "@glaze/toast"
+      "@glaze/toast",
+      "@glaze/tokens"
     ]
   },
   {
@@ -607,13 +657,15 @@
     "tone": "lilac",
     "category": "workspace",
     "fullBleed": false,
-    "description": "番茄钟、待办、习惯打卡、日程和健康记录。",
+    "description": "日常专注待办、创作者多平台主页与社区动态流。",
     "highlights": [
-      "可运行番茄专注倒计时",
-      "交互式待办与饮水 +1",
-      "日历与习惯 7 日打卡矩阵"
+      "今日生活 / 创作者主页 / 社区动态三视图切换",
+      "日常看板新增储蓄目标、周末投票与歌单切歌",
+      "创作者视图聚合多平台粉丝、作品画廊与赞赏"
     ],
-    "dependencies": [],
+    "dependencies": [
+      "@phosphor-icons/react"
+    ],
     "registryDependencies": [
       "@glaze/chat-preview-card",
       "@glaze/checklist-card",
@@ -626,11 +678,17 @@
       "@glaze/health-pulse-card",
       "@glaze/media-player-card",
       "@glaze/mini-calendar-day-card",
+      "@glaze/poll-card",
       "@glaze/pomodoro-card",
       "@glaze/profile-card",
       "@glaze/quick-note-card",
+      "@glaze/savings-goal-card",
+      "@glaze/segmented-control",
+      "@glaze/social-creator-hub-block",
+      "@glaze/social-feed-composer-block",
       "@glaze/streak-card",
       "@glaze/style",
+      "@glaze/toast",
       "@glaze/water-intake-card"
     ]
   },
@@ -646,34 +704,44 @@
     "tone": "aqua",
     "category": "ops",
     "fullBleed": false,
-    "description": "服务可用性、集群资源、告警日志和延迟分布。",
+    "description": "集群监控、故障值班指挥、发布流水线与服务拓扑。",
     "highlights": [
-      "全站服务可用性矩阵",
-      "告警事件日志与命令行",
-      "集群资源三环与延迟分布"
+      "集群总览 / 故障指挥 / 发布流水线 / 服务拓扑四视图",
+      "总览新增值班排班、TLS 证书与深色实时日志流",
+      "集成 SLO 错误预算、长按回滚与 CI/CD 控制台"
     ],
-    "dependencies": [],
+    "dependencies": [
+      "@phosphor-icons/react"
+    ],
     "registryDependencies": [
       "@glaze/button",
       "@glaze/code-deploy-card",
       "@glaze/command-palette-bar-card",
       "@glaze/contact-list-card",
+      "@glaze/devops-release-gate-block",
       "@glaze/disk-partitions-card",
       "@glaze/gauge-card",
       "@glaze/grid",
       "@glaze/incident-log-card",
       "@glaze/line-trend-card",
+      "@glaze/live-log-card",
       "@glaze/multi-radar-compare-card",
+      "@glaze/on-call-card",
+      "@glaze/ops-cicd-console-block",
+      "@glaze/ops-incident-command-block",
       "@glaze/progress-card",
       "@glaze/release-changelog-card",
       "@glaze/resource-allocation-card",
       "@glaze/scatter-bubble-card",
+      "@glaze/segmented-control",
       "@glaze/server-rack-card",
       "@glaze/server-resource-card",
       "@glaze/service-status-matrix-card",
+      "@glaze/ssl-cert-expiry-card",
       "@glaze/status-pill",
       "@glaze/style",
       "@glaze/toast",
+      "@glaze/topology-health-panel-block",
       "@glaze/uptime-strip-card"
     ]
   },
@@ -689,11 +757,11 @@
     "tone": "periwinkle",
     "category": "workspace",
     "fullBleed": true,
-    "description": "拖拽任务看板，可切换到优先级排序和排班。",
+    "description": "任务看板、优先级排序、排班、路线图、评审与审批。",
     "highlights": [
-      "看板 / 优先级 / 排班三视图切换",
-      "拖拽流转实时联动迭代指标",
-      "任务详情 Drawer 与评论"
+      "看板 / 优先级 / 排班 / 路线图 / 评审 / 审批六视图",
+      "拖拽流转实时联动迭代指标与任务详情 Drawer",
+      "打通从需求排期到评审审批的研发交付闭环"
     ],
     "dependencies": [
       "@phosphor-icons/react"
@@ -713,7 +781,10 @@
       "@glaze/textarea",
       "@glaze/tile",
       "@glaze/toast",
-      "@glaze/tokens"
+      "@glaze/tokens",
+      "@glaze/workspace-approval-center-block",
+      "@glaze/workspace-review-comments-block",
+      "@glaze/workspace-roadmap-block"
     ]
   },
   {
@@ -728,11 +799,11 @@
     "tone": "aqua",
     "category": "dashboard",
     "fullBleed": false,
-    "description": "用户可以拖拽排列、显示或隐藏卡片的看板。",
+    "description": "卡片拼装器、自由拖拽编排与全局数据检索工作台。",
     "highlights": [
-      "S / W / T / L / F 混合尺寸卡片拖拽重排",
-      "组件库 Drawer 开关显隐",
-      "布局本地持久化与一键重置"
+      "21 张混合尺寸卡片素材库自由增删与拖拽重排",
+      "支持切换自由编排网格与全局命令检索台",
+      "布局本地持久化与一键恢复默认"
     ],
     "dependencies": [
       "@dnd-kit/helpers",
@@ -744,22 +815,35 @@
       "@glaze/activity-feed-card",
       "@glaze/area-trend-card",
       "@glaze/budget-meter-card",
+      "@glaze/bullet-target-card",
       "@glaze/button",
+      "@glaze/dashboard-arrange-block",
+      "@glaze/dashboard-command-search-block",
       "@glaze/donut-chart-card",
       "@glaze/drawer",
       "@glaze/funnel-card",
+      "@glaze/geo-region-card",
       "@glaze/grid",
       "@glaze/kpi-strip-card",
       "@glaze/leaderboard-card",
       "@glaze/line-trend-card",
+      "@glaze/live-log-card",
       "@glaze/metric-card",
+      "@glaze/nps-score-card",
+      "@glaze/onboarding-checklist-card",
+      "@glaze/poll-card",
       "@glaze/progress-card",
       "@glaze/rating-card",
+      "@glaze/sankey-flow-card",
+      "@glaze/segmented-control",
+      "@glaze/spark-metric-card",
       "@glaze/status-pill",
       "@glaze/style",
       "@glaze/switch",
       "@glaze/toast",
-      "@glaze/tokens"
+      "@glaze/tokens",
+      "@glaze/treemap-card",
+      "@glaze/waterfall-chart-card"
     ]
   },
   {
@@ -774,17 +858,18 @@
     "tone": "mint",
     "category": "finance",
     "fullBleed": true,
-    "description": "交易、行情、选股三个视图。",
+    "description": "交易、行情、选股与收益复盘四个联动视图。",
     "highlights": [
-      "交易 / 行情 / 选股三视图",
-      "任意入口点击标的直达下单",
-      "切换视图保留资金、持仓与委托"
+      "交易 / 行情 / 选股 / 收益复盘四视图切换",
+      "任意视图点击标的直达交易台下单",
+      "复盘视图集成红绿收益日历、持仓与交易笔记"
     ],
     "dependencies": [
       "@phosphor-icons/react"
     ],
     "registryDependencies": [
       "@glaze/avatar",
+      "@glaze/finance-pnl-journal-block",
       "@glaze/hue-tag",
       "@glaze/input",
       "@glaze/market-overview-block",
@@ -811,26 +896,29 @@
     "tone": "periwinkle",
     "category": "finance",
     "fullBleed": false,
-    "description": "资产与持仓总览、理财目标、定投和转账。",
+    "description": "多账户资产、储蓄目标、收益日历与跨境汇兑转账。",
     "highlights": [
-      "多账户资产 / 持仓 / 流水总览",
-      "理财目标与定投计划管理",
-      "银证转账 Dialog 与汇率换算"
+      "资产总览 / 收益日历 / 转账与汇兑三视图",
+      "多目标储蓄进度卡、持仓明细与定投管理",
+      "跨境转账与多币种汇率实时试算并生成回执"
     ],
     "dependencies": [
       "@phosphor-icons/react"
     ],
     "registryDependencies": [
       "@glaze/button",
-      "@glaze/currency-converter-card",
       "@glaze/dialog",
       "@glaze/field",
+      "@glaze/finance-pnl-journal-block",
+      "@glaze/finance-transfer-fx-block",
       "@glaze/grid",
+      "@glaze/holdings-card",
       "@glaze/hue-tag",
       "@glaze/input",
       "@glaze/market-sentiment-card",
       "@glaze/portfolio-overview-block",
       "@glaze/progress",
+      "@glaze/savings-goal-card",
       "@glaze/segmented-control",
       "@glaze/status-pill",
       "@glaze/style",

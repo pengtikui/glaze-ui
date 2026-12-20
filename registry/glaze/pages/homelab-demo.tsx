@@ -26,13 +26,18 @@ import { DistributionBarCard } from '@/components/cards/distribution-bar-card'
 import { DotMatrixCard } from '@/components/cards/dot-matrix-card'
 import { GaugeCard } from '@/components/cards/gauge-card'
 import { HierarchyCard } from '@/components/cards/hierarchy-card'
+import { HoldActionCard } from '@/components/cards/hold-action-card'
+import { JsonInspectorCard } from '@/components/cards/json-inspector-card'
+import { LiveLogCard, type LiveLogEntry } from '@/components/cards/live-log-card'
 import { MetricCard } from '@/components/cards/metric-card'
 import { ProgressCard } from '@/components/cards/progress-card'
 import { QuickEntryCard } from '@/components/cards/quick-entry-card'
 import { ServerRackCard } from '@/components/cards/server-rack-card'
 import { SignalStrengthCard } from '@/components/cards/signal-strength-card'
+import { SslCertExpiryCard } from '@/components/cards/ssl-cert-expiry-card'
 import { StatusCard } from '@/components/cards/status-card'
 import { SwitchCard } from '@/components/cards/switch-card'
+import { TreemapCard } from '@/components/cards/treemap-card'
 import { Button } from '@/components/ui/button'
 import type { FeatureIconProps } from '@/components/ui/feature-icon'
 import {
@@ -63,10 +68,69 @@ const HUE_OPTIONS: { value: Hue; label: string }[] = [
   { value: 'periwinkle', label: '长春花' },
 ]
 
+const NAS_STORAGE_NODES = [
+  { name: '4K 影音库', size: 4.8, hue: 'lilac' as const },
+  { name: 'Immich 原图', size: 2.6, hue: 'rose' as const },
+  { name: 'Time Machine', size: 1.9, hue: 'sky' as const },
+  { name: '容器与虚拟机', size: 1.2, hue: 'periwinkle' as const },
+  { name: '监控录像', size: 0.9, hue: 'peach' as const },
+]
+
+const INITIAL_DOCKER_LOGS: LiveLogEntry[] = [
+  {
+    id: 'dk-1',
+    time: '21:14:02.184',
+    level: 'info',
+    source: 'immich-ml',
+    message: 'indexed 148 new assets on Intel QSV in 2.4s',
+  },
+  {
+    id: 'dk-2',
+    time: '21:14:11.620',
+    level: 'info',
+    source: 'caddy-proxy',
+    message: 'TLS handshake ok host=photos.home.lab proto=HTTP/3',
+  },
+  {
+    id: 'dk-3',
+    time: '21:14:19.045',
+    level: 'warn',
+    source: 'jellyfin',
+    message: 'transcode buffer low on stream #2, boosting QSV clock',
+  },
+  {
+    id: 'dk-4',
+    time: '21:14:27.319',
+    level: 'info',
+    source: 'adguard',
+    message: 'blocked 12,480 tracker queries today (24.6% hit ratio)',
+  },
+  {
+    id: 'dk-5',
+    time: '21:14:35.802',
+    level: 'error',
+    source: 'watchtower',
+    message: 'ghcr.io rate limit retry in 30s for container grafana',
+  },
+]
+
+const CLUSTER_CONFIG = {
+  cluster: 'homelab-pve',
+  quorum: { expectedVotes: 3, onlineNodes: 3, status: 'quorate' },
+  network: { subnet: '10.10.0.0/16', vlans: [10, 20, 30, 40], tailscaleExit: true },
+  reverseProxy: {
+    engine: 'Caddy v2.9',
+    wildcardDomain: '*.home.lab',
+    acmeAutoRenew: true,
+  },
+  storage: { pool: 'ds920-raid6', capacityTB: 16, usedTB: 11.4, nfsMount: '10.10.10.20:/volume1' },
+}
+
 export function HomelabDemoPage() {
   const toast = useToast()
   const [autoBackup, setAutoBackup] = React.useState(true)
   const [dnsGuard, setDnsGuard] = React.useState(true)
+  const [dockerLogs, setDockerLogs] = React.useState<LiveLogEntry[]>(INITIAL_DOCKER_LOGS)
   const [addOpen, setAddOpen] = React.useState(false)
   const [newName, setNewName] = React.useState('')
   const [newUrl, setNewUrl] = React.useState('http://10.10.10.')
@@ -317,6 +381,67 @@ export function HomelabDemoPage() {
           subtitle="4 个子网"
           icon={NetworkIcon}
           onClick={() => toast({ title: 'VLAN 拓扑正常', description: '4 个子网路由表无冲突', status: 'normal' })}
+        />
+        <SslCertExpiryCard
+          tone="white"
+          size="s"
+          domain="*.home.lab"
+          issuer="Let’s Encrypt E6"
+          daysLeft={64}
+          totalDays={90}
+          expiresAt="2027-02-22"
+          autoRenew
+        />
+        <HoldActionCard
+          tone="white"
+          size="s"
+          title="节点安全重启"
+          description="先迁移运行中容器，再重启 pve-node-01"
+          actionLabel="长按重启"
+          holdingLabel="继续按住确认…"
+          confirmedLabel="已下发重启"
+          duration={1400}
+          variant="danger"
+          onConfirm={() =>
+            toast({
+              title: '已下发 pve-node-01 安全重启',
+              description: '运行中容器正在热迁移至 NODE-02',
+              status: 'warning',
+            })
+          }
+        />
+
+        <TreemapCard
+          size="l"
+          tone="white"
+          title="NAS 存储分布"
+          subtitle="群晖 DS920+ · RAID 6"
+          total="11.4 / 16 TB"
+          data={NAS_STORAGE_NODES}
+          valueFormatter={(value) => `${value} TB`}
+        />
+
+        <LiveLogCard
+          size="l"
+          tone="ink"
+          title="容器实时日志"
+          service="dockerd · pve-node-01"
+          entries={dockerLogs}
+          onClear={() => {
+            setDockerLogs([])
+            toast({ title: '容器日志已清空', status: 'info' })
+          }}
+        />
+
+        <JsonInspectorCard
+          size="f"
+          tone="white"
+          title="集群配置"
+          subtitle="/etc/pve/corosync.conf · 3 节点在线"
+          badge="JSON"
+          rootName="homelab"
+          data={CLUSTER_CONFIG}
+          defaultExpandDepth={2}
         />
 
         <DistributionBarCard

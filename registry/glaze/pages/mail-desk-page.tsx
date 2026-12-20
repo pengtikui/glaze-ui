@@ -1,6 +1,8 @@
 import * as React from 'react'
 import {
   Archive,
+  Bell,
+  CheckSquareOffset,
   EnvelopeSimple,
   MagnifyingGlass,
   PaperPlaneTilt,
@@ -11,6 +13,8 @@ import {
   Tray,
 } from '@phosphor-icons/react'
 import { cn } from 'cn'
+import { NotificationsInboxBlock } from '@/components/blocks/notifications-inbox-block'
+import { WorkspaceApprovalCenterBlock } from '@/components/blocks/workspace-approval-center-block'
 import { Avatar, AvatarFallback } from '@/components/ui/avatar'
 import { Button } from '@/components/ui/button'
 import {
@@ -59,6 +63,7 @@ import { Textarea } from '@/components/ui/textarea'
 import { useToast } from '@/components/ui/toast'
 import type { Hue } from '@/lib/tokens'
 
+type DeskView = 'mail' | 'notifications' | 'approvals'
 type MailboxFolder = 'inbox' | 'starred' | 'sent' | 'archive'
 
 interface MailItem {
@@ -161,14 +166,23 @@ const INITIAL_MAILS: MailItem[] = [
   },
 ]
 
+const VIEW_TITLE: Record<DeskView, string> = {
+  mail: '邮件',
+  notifications: '通知中心',
+  approvals: '审批待办',
+}
+
 export function MailDeskPage() {
   const toast = useToast()
+  const [deskView, setDeskView] = React.useState<DeskView>('mail')
   const [mails, setMails] = React.useState<MailItem[]>(INITIAL_MAILS)
   const [folder, setFolder] = React.useState<MailboxFolder>('inbox')
   const [query, setQuery] = React.useState('')
   const [selectedId, setSelectedId] = React.useState(INITIAL_MAILS[0].id)
   const [replyText, setReplyText] = React.useState('')
   const [composeOpen, setComposeOpen] = React.useState(false)
+  const [unreadNotices, setUnreadNotices] = React.useState(2)
+  const [pendingApprovals, setPendingApprovals] = React.useState(3)
 
   const composeForm = useForm({
     defaultValues: { to: '', subject: '', body: '' },
@@ -256,20 +270,57 @@ export function MailDeskPage() {
                     ] as const
                   ).map((item) => {
                     const Icon = item.icon
+                    const active = deskView === 'mail' && folder === item.id
                     return (
                       <SidebarMenuItem key={item.id}>
                         <SidebarMenuButton
-                          isActive={folder === item.id}
+                          isActive={active}
                           tooltip={item.label}
-                          onClick={() => setFolder(item.id)}
+                          onClick={() => {
+                            setDeskView('mail')
+                            setFolder(item.id)
+                          }}
                         >
-                          <Icon size={17} weight={folder === item.id ? 'fill' : 'regular'} />
+                          <Icon size={17} weight={active ? 'fill' : 'regular'} />
                           <span>{item.label}</span>
                           {item.badge > 0 && <SidebarMenuBadge>{item.badge}</SidebarMenuBadge>}
                         </SidebarMenuButton>
                       </SidebarMenuItem>
                     )
                   })}
+                </SidebarMenu>
+              </SidebarGroupContent>
+            </SidebarGroup>
+
+            <SidebarGroup>
+              <SidebarGroupLabel>待办</SidebarGroupLabel>
+              <SidebarGroupContent>
+                <SidebarMenu>
+                  <SidebarMenuItem>
+                    <SidebarMenuButton
+                      isActive={deskView === 'notifications'}
+                      tooltip="通知中心"
+                      onClick={() => setDeskView('notifications')}
+                    >
+                      <Bell size={17} weight={deskView === 'notifications' ? 'fill' : 'regular'} />
+                      <span>通知中心</span>
+                      {unreadNotices > 0 && <SidebarMenuBadge>{unreadNotices}</SidebarMenuBadge>}
+                    </SidebarMenuButton>
+                  </SidebarMenuItem>
+                  <SidebarMenuItem>
+                    <SidebarMenuButton
+                      isActive={deskView === 'approvals'}
+                      tooltip="审批待办"
+                      onClick={() => setDeskView('approvals')}
+                    >
+                      <CheckSquareOffset
+                        size={17}
+                        weight={deskView === 'approvals' ? 'fill' : 'regular'}
+                      />
+                      <span>审批待办</span>
+                      {pendingApprovals > 0 && <SidebarMenuBadge>{pendingApprovals}</SidebarMenuBadge>}
+                    </SidebarMenuButton>
+                  </SidebarMenuItem>
                 </SidebarMenu>
               </SidebarGroupContent>
             </SidebarGroup>
@@ -284,7 +335,13 @@ export function MailDeskPage() {
                     { name: '基础设施', color: 'var(--glaze-peach-500)' },
                   ].map((tag) => (
                     <SidebarMenuItem key={tag.name}>
-                      <SidebarMenuButton tooltip={tag.name} onClick={() => setQuery(tag.name)}>
+                      <SidebarMenuButton
+                        tooltip={tag.name}
+                        onClick={() => {
+                          setDeskView('mail')
+                          setQuery(tag.name)
+                        }}
+                      >
                         <Tag size={16} style={{ color: tag.color }} weight="fill" />
                         <span>{tag.name}</span>
                       </SidebarMenuButton>
@@ -311,214 +368,239 @@ export function MailDeskPage() {
             <div className="flex items-center gap-2.5">
               <SidebarTrigger />
               <span className="text-[17px] leading-[24px] font-bold text-glaze-sky-900">
-                邮件
+                {VIEW_TITLE[deskView]}
               </span>
               <StatusPill status="normal" size="sm">已同步</StatusPill>
             </div>
 
-            <div className="w-64 sm:w-80">
-              <InputGroup surface="white" size="sm">
-                <InputGroupAddon>
-                  <MagnifyingGlass size={16} />
-                </InputGroupAddon>
-                <InputGroupInput
-                  value={query}
-                  onChange={(e) => setQuery(e.target.value)}
-                  placeholder="搜索发件人、主题或标签"
-                />
-              </InputGroup>
-            </div>
+            {deskView === 'mail' && (
+              <div className="w-64 sm:w-80">
+                <InputGroup surface="white" size="sm">
+                  <InputGroupAddon>
+                    <MagnifyingGlass size={16} />
+                  </InputGroupAddon>
+                  <InputGroupInput
+                    value={query}
+                    onChange={(e) => setQuery(e.target.value)}
+                    placeholder="搜索发件人、主题或标签"
+                  />
+                </InputGroup>
+              </div>
+            )}
           </header>
 
-          <div className="min-h-0 flex-1 p-4">
-            <ResizablePanelGroup orientation="horizontal">
-              <ResizablePanel defaultSize="38%" minSize="26%">
-                <div className="flex h-full flex-col rounded-tile bg-glaze-n0 p-3">
-                  <div className="flex items-center justify-between px-2 pb-2.5">
-                    <span className="text-[12px] leading-[16px] font-semibold text-glaze-n600">
-                      {filtered.length} 封
-                    </span>
-                    {query && (
-                      <button
-                        type="button"
-                        onClick={() => setQuery('')}
-                        className="cursor-pointer border-0 bg-transparent p-0 text-[12px] leading-[16px] font-semibold text-glaze-periwinkle-700"
-                      >
-                        清除筛选
-                      </button>
-                    )}
-                  </div>
-                  <ScrollArea className="min-h-0 flex-1 pr-1">
-                    <div className="flex flex-col gap-1.5">
-                      {filtered.map((m) => {
-                        const isSelected = activeMail?.id === m.id
-                        return (
-                          <button
-                            key={m.id}
-                            type="button"
-                            onClick={() => {
-                              setSelectedId(m.id)
-                              setMails((prev) =>
-                                prev.map((item) =>
-                                  item.id === m.id ? { ...item, unread: false } : item,
-                                ),
-                              )
-                            }}
-                            className={cn(
-                              'flex w-full cursor-pointer flex-col gap-1.5 rounded-inner border-0 p-3.5 text-left transition-colors',
-                              isSelected ? 'bg-glaze-periwinkle-50' : 'bg-transparent hover:bg-glaze-n25',
-                            )}
-                          >
-                            <div className="flex items-center justify-between gap-2">
-                              <div className="flex items-center gap-2">
-                                <Avatar hue={m.hue} size="xs"><AvatarFallback>{m.initials}</AvatarFallback></Avatar>
-                                <span className="text-[14px] leading-[20px] font-semibold text-glaze-n900">
-                                  {m.sender}
-                                </span>
-                                {m.unread && (
-                                  <span className="h-2 w-2 rounded-full bg-glaze-sky-500" />
-                                )}
-                              </div>
-                              <span className="text-[12px] leading-[16px] text-glaze-n600">{m.time}</span>
-                            </div>
-                            <div className="truncate text-[14px] leading-[20px] font-bold text-glaze-sky-900">
-                              {m.subject}
-                            </div>
-                            <div className="line-clamp-2 text-[12px] leading-[16px] text-glaze-n600">
-                              {m.preview}
-                            </div>
-                            <div className="pt-0.5">
-                              <HueTag hue={m.labelHue} size="xs">
-                                {m.label}
-                              </HueTag>
-                            </div>
-                          </button>
-                        )
-                      })}
+          {deskView === 'mail' && (
+            <div className="min-h-0 flex-1 p-4">
+              <ResizablePanelGroup orientation="horizontal">
+                <ResizablePanel defaultSize="38%" minSize="26%">
+                  <div className="flex h-full flex-col rounded-tile bg-glaze-n0 p-3">
+                    <div className="flex items-center justify-between px-2 pb-2.5">
+                      <span className="text-[12px] leading-[16px] font-semibold text-glaze-n600">
+                        {filtered.length} 封
+                      </span>
+                      {query && (
+                        <button
+                          type="button"
+                          onClick={() => setQuery('')}
+                          className="cursor-pointer border-0 bg-transparent p-0 text-[12px] leading-[16px] font-semibold text-glaze-periwinkle-700"
+                        >
+                          清除筛选
+                        </button>
+                      )}
                     </div>
-                  </ScrollArea>
-                </div>
-              </ResizablePanel>
+                    <ScrollArea className="min-h-0 flex-1 pr-1">
+                      <div className="flex flex-col gap-1.5">
+                        {filtered.map((m) => {
+                          const isSelected = activeMail?.id === m.id
+                          return (
+                            <button
+                              key={m.id}
+                              type="button"
+                              onClick={() => {
+                                setSelectedId(m.id)
+                                setMails((prev) =>
+                                  prev.map((item) =>
+                                    item.id === m.id ? { ...item, unread: false } : item,
+                                  ),
+                                )
+                              }}
+                              className={cn(
+                                'flex w-full cursor-pointer flex-col gap-1.5 rounded-inner border-0 p-3.5 text-left transition-colors',
+                                isSelected ? 'bg-glaze-periwinkle-50' : 'bg-transparent hover:bg-glaze-n25',
+                              )}
+                            >
+                              <div className="flex items-center justify-between gap-2">
+                                <div className="flex items-center gap-2">
+                                  <Avatar hue={m.hue} size="xs"><AvatarFallback>{m.initials}</AvatarFallback></Avatar>
+                                  <span className="text-[14px] leading-[20px] font-semibold text-glaze-n900">
+                                    {m.sender}
+                                  </span>
+                                  {m.unread && (
+                                    <span className="h-2 w-2 rounded-full bg-glaze-sky-500" />
+                                  )}
+                                </div>
+                                <span className="text-[12px] leading-[16px] text-glaze-n600">{m.time}</span>
+                              </div>
+                              <div className="truncate text-[14px] leading-[20px] font-bold text-glaze-sky-900">
+                                {m.subject}
+                              </div>
+                              <div className="line-clamp-2 text-[12px] leading-[16px] text-glaze-n600">
+                                {m.preview}
+                              </div>
+                              <div className="pt-0.5">
+                                <HueTag hue={m.labelHue} size="xs">
+                                  {m.label}
+                                </HueTag>
+                              </div>
+                            </button>
+                          )
+                        })}
+                      </div>
+                    </ScrollArea>
+                  </div>
+                </ResizablePanel>
 
-              <ResizableHandle withHandle variant="gap" hue="periwinkle" />
+                <ResizableHandle withHandle variant="gap" hue="periwinkle" />
 
-              <ResizablePanel defaultSize="62%" minSize="38%">
-                {activeMail ? (
-                  <div className="flex h-full flex-col justify-between gap-4 rounded-tile bg-glaze-n0 p-6">
-                    <div className="flex min-h-0 flex-1 flex-col gap-4">
-                      <div className="flex flex-wrap items-start justify-between gap-3 border-b border-glaze-n150 pb-4">
-                        <div className="flex items-center gap-3">
-                          <Avatar hue={activeMail.hue} size="md"><AvatarFallback>{activeMail.initials}</AvatarFallback></Avatar>
-                          <div>
-                            <h1 className="m-0 font-glaze-display text-[22px] leading-[28px] font-semibold text-glaze-sky-900">
-                              {activeMail.subject}
-                            </h1>
-                            <div className="mt-1 flex flex-wrap items-center gap-2 text-[12px] leading-[16px] text-glaze-n600">
-                              <span className="font-semibold text-glaze-n900">
-                                {activeMail.sender}
-                              </span>
-                              <span>&lt;{activeMail.email}&gt;</span>
-                              <span>·</span>
-                              <span>{activeMail.time}</span>
-                              <HueTag hue={activeMail.labelHue} size="xs">
-                                {activeMail.label}
-                              </HueTag>
+                <ResizablePanel defaultSize="62%" minSize="38%">
+                  {activeMail ? (
+                    <div className="flex h-full flex-col justify-between gap-4 rounded-tile bg-glaze-n0 p-6">
+                      <div className="flex min-h-0 flex-1 flex-col gap-4">
+                        <div className="flex flex-wrap items-start justify-between gap-3 border-b border-glaze-n150 pb-4">
+                          <div className="flex items-center gap-3">
+                            <Avatar hue={activeMail.hue} size="md"><AvatarFallback>{activeMail.initials}</AvatarFallback></Avatar>
+                            <div>
+                              <h1 className="m-0 font-glaze-display text-[22px] leading-[28px] font-semibold text-glaze-sky-900">
+                                {activeMail.subject}
+                              </h1>
+                              <div className="mt-1 flex flex-wrap items-center gap-2 text-[12px] leading-[16px] text-glaze-n600">
+                                <span className="font-semibold text-glaze-n900">
+                                  {activeMail.sender}
+                                </span>
+                                <span>&lt;{activeMail.email}&gt;</span>
+                                <span>·</span>
+                                <span>{activeMail.time}</span>
+                                <HueTag hue={activeMail.labelHue} size="xs">
+                                  {activeMail.label}
+                                </HueTag>
+                              </div>
                             </div>
+                          </div>
+
+                          <div className="flex items-center gap-2">
+                            <Button
+                              size="icon"
+                              variant="secondary"
+                              aria-label="星标"
+                              onClick={() =>
+                                setMails((prev) =>
+                                  prev.map((item) =>
+                                    item.id === activeMail.id
+                                      ? { ...item, starred: !item.starred }
+                                      : item,
+                                  ),
+                                )
+                              }
+                            >
+                              <Star
+                                size={16}
+                                weight={activeMail.starred ? 'fill' : 'regular'}
+                                className={activeMail.starred ? 'text-glaze-peach-500' : ''}
+                              />
+                            </Button>
+                            <Button
+                              size="icon"
+                              variant="secondary"
+                              aria-label="归档"
+                              onClick={() => {
+                                setMails((prev) =>
+                                  prev.map((item) =>
+                                    item.id === activeMail.id ? { ...item, folder: 'archive' } : item,
+                                  ),
+                                )
+                                toast({ title: '已归档', status: 'info' })
+                              }}
+                            >
+                              <Archive size={16} />
+                            </Button>
+                            <Button
+                              size="icon"
+                              variant="secondary"
+                              aria-label="删除"
+                              onClick={() => {
+                                setMails((prev) => prev.filter((item) => item.id !== activeMail.id))
+                                toast({ title: '已删除', status: 'warning' })
+                              }}
+                            >
+                              <Trash size={16} />
+                            </Button>
                           </div>
                         </div>
 
-                        <div className="flex items-center gap-2">
+                        <ScrollArea className="min-h-0 flex-1 pr-2">
+                          <div className="rounded-inner bg-glaze-n25 p-5 text-[15px] leading-[24px] whitespace-pre-line text-glaze-n900">
+                            {activeMail.body}
+                          </div>
+                        </ScrollArea>
+                      </div>
+
+                      <div className="flex flex-col gap-3 border-t border-glaze-n150 pt-4">
+                        <Textarea
+                          rows={3}
+                          value={replyText}
+                          onChange={(e) => setReplyText(e.target.value)}
+                          placeholder={`回复 ${activeMail.sender}…`}
+                        />
+                        <div className="flex justify-end">
                           <Button
-                            size="icon"
-                            variant="secondary"
-                            aria-label="星标"
-                            onClick={() =>
-                              setMails((prev) =>
-                                prev.map((item) =>
-                                  item.id === activeMail.id
-                                    ? { ...item, starred: !item.starred }
-                                    : item,
-                                ),
-                              )
-                            }
-                          >
-                            <Star
-                              size={16}
-                              weight={activeMail.starred ? 'fill' : 'regular'}
-                              className={activeMail.starred ? 'text-glaze-peach-500' : ''}
-                            />
-                          </Button>
-                          <Button
-                            size="icon"
-                            variant="secondary"
-                            aria-label="归档"
+                            variant="primary"
+                            size="sm"
+                            disabled={!replyText.trim()}
                             onClick={() => {
-                              setMails((prev) =>
-                                prev.map((item) =>
-                                  item.id === activeMail.id ? { ...item, folder: 'archive' } : item,
-                                ),
-                              )
-                              toast({ title: '已归档', status: 'info' })
+                              toast({
+                                title: `已回复 ${activeMail.sender}`,
+                                description: replyText.trim(),
+                                status: 'normal',
+                              })
+                              setReplyText('')
                             }}
                           >
-                            <Archive size={16} />
-                          </Button>
-                          <Button
-                            size="icon"
-                            variant="secondary"
-                            aria-label="删除"
-                            onClick={() => {
-                              setMails((prev) => prev.filter((item) => item.id !== activeMail.id))
-                              toast({ title: '已删除', status: 'warning' })
-                            }}
-                          >
-                            <Trash size={16} />
+                            <PaperPlaneTilt size={14} weight="fill" />
+                            <span>发送</span>
                           </Button>
                         </div>
                       </div>
-
-                      <ScrollArea className="min-h-0 flex-1 pr-2">
-                        <div className="rounded-inner bg-glaze-n25 p-5 text-[15px] leading-[24px] whitespace-pre-line text-glaze-n900">
-                          {activeMail.body}
-                        </div>
-                      </ScrollArea>
                     </div>
-
-                    <div className="flex flex-col gap-3 border-t border-glaze-n150 pt-4">
-                      <Textarea
-                        rows={3}
-                        value={replyText}
-                        onChange={(e) => setReplyText(e.target.value)}
-                        placeholder={`回复 ${activeMail.sender}…`}
-                      />
-                      <div className="flex justify-end">
-                        <Button
-                          variant="primary"
-                          size="sm"
-                          disabled={!replyText.trim()}
-                          onClick={() => {
-                            toast({
-                              title: `已回复 ${activeMail.sender}`,
-                              description: replyText.trim(),
-                              status: 'normal',
-                            })
-                            setReplyText('')
-                          }}
-                        >
-                          <PaperPlaneTilt size={14} weight="fill" />
-                          <span>发送</span>
-                        </Button>
-                      </div>
+                  ) : (
+                    <div className="flex h-full items-center justify-center rounded-tile bg-glaze-n0 text-[14px] leading-[20px] text-glaze-n500">
+                      没有邮件
                     </div>
-                  </div>
-                ) : (
-                  <div className="flex h-full items-center justify-center rounded-tile bg-glaze-n0 text-[14px] leading-[20px] text-glaze-n500">
-                    没有邮件
-                  </div>
-                )}
-              </ResizablePanel>
-            </ResizablePanelGroup>
-          </div>
+                  )}
+                </ResizablePanel>
+              </ResizablePanelGroup>
+            </div>
+          )}
+
+          {deskView === 'notifications' && (
+            <ScrollArea className="min-h-0 flex-1">
+              <div className="mx-auto max-w-260 p-4 sm:p-6">
+                <NotificationsInboxBlock
+                  onApprove={() => setUnreadNotices((n) => Math.max(0, n - 1))}
+                  onReadAll={() => setUnreadNotices(0)}
+                />
+              </div>
+            </ScrollArea>
+          )}
+
+          {deskView === 'approvals' && (
+            <ScrollArea className="min-h-0 flex-1">
+              <div className="mx-auto max-w-312 p-4 sm:p-6">
+                <WorkspaceApprovalCenterBlock
+                  onDecision={() => setPendingApprovals((n) => Math.max(0, n - 1))}
+                />
+              </div>
+            </ScrollArea>
+          )}
         </SidebarInset>
       </SidebarProvider>
 

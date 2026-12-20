@@ -10,17 +10,29 @@ import {
   SquaresFour,
 } from '@phosphor-icons/react'
 import { cn } from 'cn'
+import { DashboardArrangeBlock } from '@/components/blocks/dashboard-arrange-block'
+import { DashboardCommandSearchBlock } from '@/components/blocks/dashboard-command-search-block'
 import { ActivityFeedCard } from '@/components/cards/activity-feed-card'
 import { AreaTrendCard } from '@/components/cards/area-trend-card'
 import { BudgetMeterCard } from '@/components/cards/budget-meter-card'
+import { BulletTargetCard } from '@/components/cards/bullet-target-card'
 import { DonutChartCard } from '@/components/cards/donut-chart-card'
-import { LineTrendCard } from '@/components/cards/line-trend-card'
 import { FunnelCard } from '@/components/cards/funnel-card'
+import { GeoRegionCard } from '@/components/cards/geo-region-card'
 import { KpiStripCard } from '@/components/cards/kpi-strip-card'
 import { LeaderboardCard } from '@/components/cards/leaderboard-card'
+import { LineTrendCard } from '@/components/cards/line-trend-card'
+import { LiveLogCard } from '@/components/cards/live-log-card'
 import { MetricCard } from '@/components/cards/metric-card'
+import { NpsScoreCard } from '@/components/cards/nps-score-card'
+import { OnboardingChecklistCard } from '@/components/cards/onboarding-checklist-card'
+import { PollCard } from '@/components/cards/poll-card'
 import { ProgressCard } from '@/components/cards/progress-card'
 import { RatingCard } from '@/components/cards/rating-card'
+import { SankeyFlowCard } from '@/components/cards/sankey-flow-card'
+import { SparkMetricCard } from '@/components/cards/spark-metric-card'
+import { TreemapCard } from '@/components/cards/treemap-card'
+import { WaterfallChartCard } from '@/components/cards/waterfall-chart-card'
 import { Button } from '@/components/ui/button'
 import {
   Drawer,
@@ -31,10 +43,19 @@ import {
   DrawerTitle,
 } from '@/components/ui/drawer'
 import { Grid } from '@/components/ui/grid'
+import { SegmentedControl } from '@/components/ui/segmented-control'
 import { StatusPill } from '@/components/ui/status-pill'
 import { Switch } from '@/components/ui/switch'
 import { useToast } from '@/components/ui/toast'
 import type { TileSize } from '@/lib/tokens'
+
+type BuilderMode = 'builder' | 'arrange' | 'search'
+
+const MODE_OPTIONS: { value: BuilderMode; label: string }[] = [
+  { value: 'builder', label: '自定义卡片拼装' },
+  { value: 'arrange', label: '自由拖拽编排' },
+  { value: 'search', label: '全局数据检索' },
+]
 
 interface BuilderWidget {
   id: string
@@ -79,10 +100,94 @@ const WIDGETS: BuilderWidget[] = [
     render: () => <MetricCard tone="sky-dark" label="今日请求" value="48.2" unit="k" />,
   },
   {
-    id: 'storage',
-    title: '存储占用',
+    id: 'spark-arr',
+    title: '续费率微图',
     size: 's',
-    render: () => <ProgressCard tone="peach" label="存储已用" percent={71} description="11.4 TB / 共 16 TB" />,
+    render: () => (
+      <SparkMetricCard
+        tone="aqua"
+        label="企业版续费率"
+        value="96.4"
+        unit="%"
+        delta="+1.2%"
+        points={[93.2, 94.0, 94.6, 95.1, 95.8, 96.4]}
+        variant="area"
+      />
+    ),
+  },
+  {
+    id: 'bullet-target',
+    title: '季度目标达成',
+    size: 'w',
+    render: () => (
+      <BulletTargetCard
+        title="季度目标达成"
+        subtitle="2026 Q4"
+        items={[
+          { label: '新签 ARR', value: 428, target: 390, max: 480, ranges: [260, 360, 480], unit: '万', hue: 'periwinkle' },
+          { label: '企业毛利率', value: 74, target: 72, max: 100, ranges: [55, 70, 100], unit: '%', hue: 'mint' },
+          { label: '大客户增购', value: 38, target: 35, max: 50, ranges: [20, 34, 50], unit: '%', hue: 'aqua' },
+        ]}
+      />
+    ),
+  },
+  {
+    id: 'nps-score',
+    title: '客户净推荐值',
+    size: 'w',
+    render: () => (
+      <NpsScoreCard
+        title="客户净推荐值"
+        score={64}
+        delta="+6"
+        responses={1420}
+        promoters={72}
+        passives={20}
+        detractors={8}
+      />
+    ),
+  },
+  {
+    id: 'waterfall',
+    title: '季度利润桥',
+    size: 'l',
+    render: () => (
+      <WaterfallChartCard
+        title="季度利润桥"
+        subtitle="单位：万元"
+        delta="净利 +18.6%"
+        yTickFormatter={(v) => `¥${v}`}
+        valueFormatter={(v) => `¥${v}万`}
+        data={[
+          { label: '营业收入', value: 463, isTotal: true, hue: 'periwinkle' },
+          { label: '云资源成本', value: -118 },
+          { label: '研发投入', value: -96 },
+          { label: '市场销售', value: -74 },
+          { label: '行政管理', value: -38 },
+          { label: '营业利润', isTotal: true, hue: 'mint' },
+        ]}
+      />
+    ),
+  },
+  {
+    id: 'geo-region',
+    title: '区域业务分布',
+    size: 'l',
+    render: () => (
+      <GeoRegionCard
+        title="区域业务分布"
+        subtitle="本季活跃团队"
+        totalValue="18,420"
+        unit="家"
+        regions={[
+          { code: 'CN-E', name: '华东区', value: '6,820', percent: 37, delta: '+16.2%', hue: 'periwinkle' },
+          { code: 'CN-N', name: '华北区', value: '4,240', percent: 23, delta: '+11.4%', hue: 'sky' },
+          { code: 'CN-S', name: '华南区', value: '3,680', percent: 20, delta: '+14.8%', hue: 'mint' },
+          { code: 'APAC', name: '亚太出海', value: '2,210', percent: 12, delta: '+24.5%', hue: 'aqua' },
+          { code: 'EU', name: '欧洲区', value: '1,470', percent: 8, delta: '+9.1%', hue: 'peach' },
+        ]}
+      />
+    ),
   },
   {
     id: 'sources',
@@ -136,6 +241,134 @@ const WIDGETS: BuilderWidget[] = [
     ),
   },
   {
+    id: 'budget',
+    title: '投放预算',
+    size: 'w',
+    render: () => (
+      <BudgetMeterCard
+        label="Q4 投放预算"
+        spent={384000}
+        budget={500000}
+        categories={[
+          { name: '内容营销', amount: '¥16.2万', hue: 'sky' },
+          { name: '开发者活动', amount: '¥12.8万', hue: 'lilac' },
+          { name: '搜索投放', amount: '¥9.4万', hue: 'peach' },
+        ]}
+      />
+    ),
+  },
+  {
+    id: 'storage',
+    title: '存储占用',
+    size: 's',
+    render: () => <ProgressCard tone="peach" label="存储已用" percent={71} description="11.4 TB / 共 16 TB" />,
+  },
+  {
+    id: 'poll',
+    title: '团队调研投票',
+    size: 's',
+    render: () => (
+      <PollCard
+        tone="lilac"
+        question="下季优先优化方向"
+        defaultValue="perf"
+        options={[
+          { id: 'perf', label: '报表加载速度', votes: 42, hue: 'periwinkle' },
+          { id: 'export', label: '定时邮件订阅', votes: 29, hue: 'aqua' },
+          { id: 'mobile', label: '移动端看板', votes: 18, hue: 'mint' },
+        ]}
+      />
+    ),
+  },
+  {
+    id: 'sankey',
+    title: '营收流向拆解',
+    size: 'l',
+    render: () => (
+      <SankeyFlowCard
+        title="营收流向拆解"
+        subtitle="2026 Q4"
+        totalLabel="¥463 万"
+        valueFormatter={(v) => `¥${v}万`}
+        nodes={[
+          { name: '企业订阅', hue: 'periwinkle' },
+          { name: '用量计费', hue: 'sky' },
+          { name: '专业服务', hue: 'aqua' },
+          { name: '总营收', hue: 'periwinkle' },
+          { name: '营业成本', hue: 'peach' },
+          { name: '毛利', hue: 'mint' },
+          { name: '研发费用', hue: 'lilac' },
+          { name: '营业利润', hue: 'mint' },
+        ]}
+        links={[
+          { source: 0, target: 3, value: 292 },
+          { source: 1, target: 3, value: 112 },
+          { source: 2, target: 3, value: 59 },
+          { source: 3, target: 4, value: 118 },
+          { source: 3, target: 5, value: 345 },
+          { source: 5, target: 6, value: 208 },
+          { source: 5, target: 7, value: 137 },
+        ]}
+      />
+    ),
+  },
+  {
+    id: 'treemap',
+    title: '成本费用构成',
+    size: 'l',
+    render: () => (
+      <TreemapCard
+        title="成本费用构成"
+        subtitle="Q4 支出分布"
+        total="¥326 万"
+        valueFormatter={(v) => `¥${v}万`}
+        data={[
+          { name: '云基础设施', size: 84, hue: 'periwinkle' },
+          { name: '研发团队', size: 96, hue: 'sky' },
+          { name: '市场投放', size: 54, hue: 'peach' },
+          { name: '渠道返佣', size: 34, hue: 'aqua' },
+          { name: '运维值守', size: 34, hue: 'mint' },
+          { name: '法务合规', size: 24, hue: 'lilac' },
+        ]}
+      />
+    ),
+  },
+  {
+    id: 'live-log',
+    title: '生产实时日志',
+    size: 'l',
+    render: () => (
+      <LiveLogCard
+        title="生产实时日志"
+        service="gateway-edge"
+        entries={[
+          { id: 'l1', time: '14:22:08.412', level: 'info', source: 'router', message: 'POST /v2/metrics/batch 200 (18ms)' },
+          { id: 'l2', time: '14:22:09.104', level: 'warn', source: 'quota', message: 'tenant=star-tech 月度调用已达 85%' },
+          { id: 'l3', time: '14:22:10.885', level: 'info', source: 'sync', message: '华东区点击流分区同步完成 · 14,280 行' },
+          { id: 'l4', time: '14:22:12.019', level: 'error', source: 'webhook', message: '回调超时 retry=2 endpoint=hooks.yunfan.io' },
+          { id: 'l5', time: '14:22:13.640', level: 'info', source: 'auth', message: 'SSO 令牌校验通过 workspace=yunfan' },
+        ]}
+      />
+    ),
+  },
+  {
+    id: 'onboarding',
+    title: '上线检查清单',
+    size: 'l',
+    render: () => (
+      <OnboardingChecklistCard
+        title="数据接入进度"
+        subtitle="已完成 2 / 4"
+        steps={[
+          { id: 'ob1', title: '连接生产数据库只读副本', description: 'PostgreSQL 16 · 华东区', completed: true },
+          { id: 'ob2', title: '配置企业 SSO 单点登录', description: 'SAML 2.0 已验证', completed: true },
+          { id: 'ob3', title: '设置配额超限告警 Webhook', description: '推送至值班群', completed: false, actionLabel: '去配置' },
+          { id: 'ob4', title: '邀请数据分析师加入工作区', description: '已发送 3 份邀请', completed: false, actionLabel: '去邀请' },
+        ]}
+      />
+    ),
+  },
+  {
     id: 'cashflow',
     title: '现金流对比',
     size: 'w',
@@ -158,23 +391,6 @@ const WIDGETS: BuilderWidget[] = [
         series={[
           { dataKey: 'inflow', label: '现金流入', hue: 'mint', strokeWidth: 2.5 },
           { dataKey: 'cost', label: '运营成本', hue: 'peach', strokeWidth: 2.5, dashed: true },
-        ]}
-      />
-    ),
-  },
-  {
-    id: 'budget',
-    title: '投放预算',
-    size: 'w',
-    render: () => (
-      <BudgetMeterCard
-        label="Q4 投放预算"
-        spent={384000}
-        budget={500000}
-        categories={[
-          { name: '内容营销', amount: '¥16.2万', hue: 'sky' },
-          { name: '开发者活动', amount: '¥12.8万', hue: 'lilac' },
-          { name: '搜索投放', amount: '¥9.4万', hue: 'peach' },
         ]}
       />
     ),
@@ -204,8 +420,8 @@ const WIDGETS: BuilderWidget[] = [
 ]
 
 const DEFAULT_ORDER = WIDGETS.map((w) => w.id)
-const DEFAULT_HIDDEN = ['activity']
-const STORAGE_KEY = 'glaze-dashboard-builder'
+const DEFAULT_HIDDEN = ['sankey', 'treemap', 'live-log', 'onboarding', 'cashflow', 'nps', 'activity']
+const STORAGE_KEY = 'glaze-dashboard-builder-v2'
 const WIDGET_MAP = new Map(WIDGETS.map((w) => [w.id, w]))
 
 const SIZE_CLASS: Record<TileSize, string> = {
@@ -294,6 +510,7 @@ function SortableSlot({
 
 export function DashboardBuilderPage() {
   const toast = useToast()
+  const [mode, setMode] = React.useState<BuilderMode>('builder')
   const [layout, setLayout] = React.useState<Layout>(readLayout)
   const [editing, setEditing] = React.useState(false)
   const [libraryOpen, setLibraryOpen] = React.useState(false)
@@ -317,78 +534,104 @@ export function DashboardBuilderPage() {
 
   return (
     <div className="flex flex-col gap-8">
-      <header className="flex flex-wrap items-end justify-between gap-4">
-        <div className="flex flex-col gap-1.5">
-          <h1 className="m-0 font-glaze-display text-[32px] leading-[36px] font-bold text-glaze-sky-900 sm:text-[38px] sm:leading-[46px]">
-            经营看板
-          </h1>
+      <header className="flex flex-col gap-4">
+        <div className="flex flex-wrap items-end justify-between gap-4">
+          <div className="flex flex-col gap-1.5">
+            <h1 className="m-0 font-glaze-display text-[32px] leading-[36px] font-bold text-glaze-sky-900 sm:text-[38px] sm:leading-[46px]">
+              经营看板
+            </h1>
+          </div>
+
+          {mode === 'builder' && (
+            <div className="flex flex-wrap items-center gap-3">
+              <StatusPill status={editing ? 'warning' : 'normal'}>
+                {editing ? '编辑中' : `已显示 ${visible.length} / ${WIDGETS.length}`}
+              </StatusPill>
+              <Button variant="secondary" onClick={() => setLibraryOpen(true)}>
+                <SquaresFour size={16} weight="bold" />
+                <span>选择卡片</span>
+              </Button>
+              <Button
+                variant="secondary"
+                onClick={() => {
+                  update({ order: DEFAULT_ORDER, hidden: DEFAULT_HIDDEN })
+                  toast({ title: '已恢复默认布局', status: 'info' })
+                }}
+              >
+                <ArrowCounterClockwise size={16} weight="bold" />
+                <span>重置</span>
+              </Button>
+              <Button
+                variant="primary"
+                onClick={() => {
+                  if (editing) toast({ title: '布局已保存', status: 'normal' })
+                  setEditing(!editing)
+                }}
+              >
+                <PencilSimple size={16} weight="bold" />
+                <span>{editing ? '完成' : '编辑布局'}</span>
+              </Button>
+            </div>
+          )}
         </div>
 
-        <div className="flex flex-wrap items-center gap-3">
-          <StatusPill status={editing ? 'warning' : 'normal'}>{editing ? '编辑中' : `已显示 ${visible.length} / ${WIDGETS.length}`}</StatusPill>
-          <Button variant="secondary" onClick={() => setLibraryOpen(true)}>
-            <SquaresFour size={16} weight="bold" />
-            <span>选择卡片</span>
-          </Button>
-          <Button
-            variant="secondary"
-            onClick={() => {
-              update({ order: DEFAULT_ORDER, hidden: DEFAULT_HIDDEN })
-              toast({ title: '已恢复默认布局', status: 'info' })
+        <div className="overflow-x-auto pb-0.5">
+          <SegmentedControl
+            aria-label="看板模式切换"
+            value={mode}
+            onValueChange={(next) => {
+              setMode(next)
+              if (next !== 'builder') setEditing(false)
             }}
-          >
-            <ArrowCounterClockwise size={16} weight="bold" />
-            <span>重置</span>
-          </Button>
-          <Button
-            variant="primary"
-            onClick={() => {
-              if (editing) toast({ title: '布局已保存', status: 'normal' })
-              setEditing(!editing)
-            }}
-          >
-            <PencilSimple size={16} weight="bold" />
-            <span>{editing ? '完成' : '编辑布局'}</span>
-          </Button>
+            options={MODE_OPTIONS}
+          />
         </div>
       </header>
 
-      <DragDropProvider
-        onDragEnd={(event) => {
-          if (event.canceled) return
-          const reordered = move(visible, event)
-          update({ ...layout, order: [...reordered, ...layout.order.filter((id) => !reordered.includes(id))] })
-        }}
-      >
-        <Grid>
-          {visible.map((id, index) => {
-            const widget = WIDGET_MAP.get(id)
-            return widget ? (
-              <SortableSlot
-                key={id}
-                widget={widget}
-                index={index}
-                editing={editing}
-                onHide={() => setHidden(id, true)}
-              />
-            ) : null
-          })}
-        </Grid>
-      </DragDropProvider>
+      {mode === 'builder' && (
+        <>
+          <DragDropProvider
+            onDragEnd={(event) => {
+              if (event.canceled) return
+              const reordered = move(visible, event)
+              update({
+                ...layout,
+                order: [...reordered, ...layout.order.filter((id) => !reordered.includes(id))],
+              })
+            }}
+          >
+            <Grid>
+              {visible.map((id, index) => {
+                const widget = WIDGET_MAP.get(id)
+                return widget ? (
+                  <SortableSlot
+                    key={id}
+                    widget={widget}
+                    index={index}
+                    editing={editing}
+                    onHide={() => setHidden(id, true)}
+                  />
+                ) : null
+              })}
+            </Grid>
+          </DragDropProvider>
 
-      {visible.length === 0 && (
-        <div className="flex flex-col items-center gap-3 rounded-tile bg-glaze-n0 py-16 text-center">
-          <span className="text-[17px] leading-[24px] font-bold text-glaze-sky-900">还没有卡片</span>
-          <Button variant="secondary" size="sm" onClick={() => setLibraryOpen(true)}>
-            选择卡片
-          </Button>
-        </div>
+          {visible.length === 0 && (
+            <div className="flex flex-col items-center gap-3 rounded-tile bg-glaze-n0 py-16 text-center">
+              <span className="text-[17px] leading-[24px] font-bold text-glaze-sky-900">还没有卡片</span>
+              <Button variant="secondary" size="sm" onClick={() => setLibraryOpen(true)}>
+                选择卡片
+              </Button>
+            </div>
+          )}
+        </>
       )}
 
-      <Drawer
-        open={libraryOpen}
-        onOpenChange={setLibraryOpen}
-      >
+      {mode === 'arrange' && <DashboardArrangeBlock />}
+
+      {mode === 'search' && <DashboardCommandSearchBlock />}
+
+      <Drawer open={libraryOpen} onOpenChange={setLibraryOpen}>
         <DrawerContent>
           <DrawerHeader>
             <DrawerTitle>选择卡片</DrawerTitle>
@@ -403,7 +646,14 @@ export function DashboardBuilderPage() {
                     key={widget.id}
                     className="flex cursor-pointer items-center justify-between gap-3 rounded-inner bg-glaze-n25 px-4 py-3"
                   >
-                    <span className="min-w-0 truncate text-[14px] leading-[20px] font-semibold text-glaze-n900">{widget.title}</span>
+                    <span className="flex min-w-0 items-center gap-2">
+                      <span className="truncate text-[14px] leading-[20px] font-semibold text-glaze-n900">
+                        {widget.title}
+                      </span>
+                      <span className="shrink-0 rounded-full bg-glaze-n50 px-2 py-0.5 font-glaze-mono text-[11px] font-semibold uppercase text-glaze-n600">
+                        {widget.size}
+                      </span>
+                    </span>
                     <Switch checked={shown} onCheckedChange={(checked) => setHidden(widget.id, !checked)} />
                   </label>
                 )

@@ -1,5 +1,15 @@
 import * as React from 'react'
-import { CalendarBlank, ChatCircle, Flag, Kanban, ListNumbers, UsersThree } from '@phosphor-icons/react'
+import {
+  CalendarBlank,
+  ChatCircle,
+  ChatCircleText,
+  CheckSquareOffset,
+  Flag,
+  Kanban,
+  ListNumbers,
+  Path,
+  UsersThree,
+} from '@phosphor-icons/react'
 import {
   KanbanBoardBlock,
   type KanbanBoardState,
@@ -8,6 +18,9 @@ import {
 } from '@/components/blocks/kanban-board-block'
 import { ScheduleAssignBlock } from '@/components/blocks/schedule-assign-block'
 import { SortableListBlock } from '@/components/blocks/sortable-list-block'
+import { WorkspaceApprovalCenterBlock } from '@/components/blocks/workspace-approval-center-block'
+import { WorkspaceReviewCommentsBlock } from '@/components/blocks/workspace-review-comments-block'
+import { WorkspaceRoadmapBlock } from '@/components/blocks/workspace-roadmap-block'
 import { Avatar, AvatarFallback } from '@/components/ui/avatar'
 import { Button } from '@/components/ui/button'
 import {
@@ -83,7 +96,7 @@ const FOCUS_THEME = TILE_THEMES['sky-dark']
 
 const PRIORITY_LABEL: Record<KanbanTask['priority'], string> = { high: '高', medium: '中', low: '低' }
 
-type ViewMode = 'board' | 'priority' | 'schedule'
+type ViewMode = 'board' | 'priority' | 'schedule' | 'roadmap' | 'reviews' | 'approvals'
 
 export function ProjectKanbanPage() {
   const toast = useToast()
@@ -119,16 +132,21 @@ export function ProjectKanbanPage() {
               ))}
             </div>
             <StatusPill status="info">Sprint 24 · 剩余 6 天</StatusPill>
-            <SegmentedControl
-              size="sm"
-              value={view}
-              onValueChange={setView}
-              options={[
-                { value: 'board', label: '看板', icon: <Kanban size={14} weight="bold" /> },
-                { value: 'priority', label: '优先级', icon: <ListNumbers size={14} weight="bold" /> },
-                { value: 'schedule', label: '排班', icon: <UsersThree size={14} weight="bold" /> },
-              ]}
-            />
+            <div className="max-w-full overflow-x-auto">
+              <SegmentedControl
+                size="sm"
+                value={view}
+                onValueChange={setView}
+                options={[
+                  { value: 'board', label: '看板', icon: <Kanban size={14} weight="bold" /> },
+                  { value: 'priority', label: '优先级', icon: <ListNumbers size={14} weight="bold" /> },
+                  { value: 'schedule', label: '排班', icon: <UsersThree size={14} weight="bold" /> },
+                  { value: 'roadmap', label: '路线图', icon: <Path size={14} weight="bold" /> },
+                  { value: 'reviews', label: '评审讨论', icon: <ChatCircleText size={14} weight="bold" /> },
+                  { value: 'approvals', label: '审批中心', icon: <CheckSquareOffset size={14} weight="bold" /> },
+                ]}
+              />
+            </div>
           </div>
         </header>
 
@@ -167,6 +185,9 @@ export function ProjectKanbanPage() {
         )}
         {view === 'priority' && <SortableListBlock />}
         {view === 'schedule' && <ScheduleAssignBlock title="发布周值班" />}
+        {view === 'roadmap' && <WorkspaceRoadmapBlock title="v2.2 迭代路线图" />}
+        {view === 'reviews' && <WorkspaceReviewCommentsBlock title="评审讨论" />}
+        {view === 'approvals' && <WorkspaceApprovalCenterBlock title="审批中心" />}
       </div>
 
       <Drawer

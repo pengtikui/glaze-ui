@@ -1,5 +1,6 @@
 import * as React from 'react'
-import { ChartLineUp, Funnel, MagnifyingGlass, Swap } from '@phosphor-icons/react'
+import { ChartLineUp, Funnel, MagnifyingGlass, Notebook, Swap } from '@phosphor-icons/react'
+import { FinancePnlJournalBlock } from '@/components/blocks/finance-pnl-journal-block'
 import { MarketOverviewBlock } from '@/components/blocks/market-overview-block'
 import { StockTradingBlock, type TradingInstrument } from '@/components/blocks/stock-trading-block'
 import { StockScreenerCard, type ScreenerStock } from '@/components/cards/stock-screener-card'
@@ -98,7 +99,7 @@ const ACCOUNT_STATS = [
   { label: '仓位', value: '79.6%' },
 ]
 
-type TerminalView = 'trade' | 'market' | 'screener'
+type TerminalView = 'trade' | 'market' | 'screener' | 'journal'
 
 export function StockTerminalPage() {
   const toast = useToast()
@@ -167,13 +168,14 @@ export function StockTerminalPage() {
                 { value: 'trade', label: '交易', icon: <Swap size={14} weight="bold" /> },
                 { value: 'market', label: '行情', icon: <ChartLineUp size={14} weight="bold" /> },
                 { value: 'screener', label: '选股', icon: <Funnel size={14} weight="bold" /> },
+                { value: 'journal', label: '复盘与收益', icon: <Notebook size={14} weight="bold" /> },
               ]}
             />
           </div>
         </header>
 
         <div className="flex flex-col gap-4 xl:flex-row">
-          <div className="flex min-w-0 flex-1 flex-col *:flex-1">
+          <div className="flex min-w-0 flex-col xl:flex-1 xl:*:flex-1">
             <TickerTapeCard items={TICKER} label="实时行情" onSelect={openSymbol} />
           </div>
           <Tile tone="ink" className="min-h-0 shrink-0 flex-row flex-wrap items-center justify-start gap-x-5 gap-y-3 px-6 py-4">
@@ -231,6 +233,12 @@ export function StockTerminalPage() {
               onSelect={openSymbol}
             />
           </div>
+        )}
+        {view === 'journal' && (
+          <FinancePnlJournalBlock
+            title="复盘与收益"
+            onSelectSymbol={openSymbol}
+          />
         )}
 
         <p className="m-0 text-center text-[12px] leading-[16px] text-glaze-n600">

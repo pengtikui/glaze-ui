@@ -1,7 +1,12 @@
 import * as React from 'react'
 import { format } from 'date-fns'
 import { CalendarPlus, Clock, MapPin, Users } from '@phosphor-icons/react'
-import { CalendarBookingBlock } from '@/components/blocks/calendar-booking-block'
+import {
+  CalendarBookingBlock,
+  type CalendarBookingPayload,
+} from '@/components/blocks/calendar-booking-block'
+import { ScheduleAssignBlock } from '@/components/blocks/schedule-assign-block'
+import { WorkspaceRoadmapBlock } from '@/components/blocks/workspace-roadmap-block'
 import { Avatar, AvatarFallback } from '@/components/ui/avatar'
 import { Button } from '@/components/ui/button'
 import { Calendar } from '@/components/ui/calendar'
@@ -30,6 +35,8 @@ import { StatusPill } from '@/components/ui/status-pill'
 import { Tile } from '@/components/ui/tile'
 import { useToast } from '@/components/ui/toast'
 import { HUE_PALETTES, type Hue } from '@/lib/tokens'
+
+type PlannerMode = 'schedule' | 'booking' | 'shifts' | 'roadmap'
 
 interface ScheduleEvent {
   id: string
@@ -73,7 +80,7 @@ const CALENDAR_OPTIONS = [
 
 export function CalendarPlannerPage() {
   const toast = useToast()
-  const [mode, setMode] = React.useState<'schedule' | 'booking'>('schedule')
+  const [mode, setMode] = React.useState<PlannerMode>('schedule')
   const [selectedDate, setSelectedDate] = React.useState<Date | undefined>(
     () => new Date(2026, 10, 26),
   )
@@ -114,6 +121,26 @@ export function CalendarPlannerPage() {
     },
   })
 
+  const handleBookingConfirm = (payload: CalendarBookingPayload) => {
+    const weekday = payload.date ? payload.date.getDay() : 4
+    const dayIdx = weekday >= 1 && weekday <= 5 ? weekday - 1 : 3
+    const guestInitial = payload.guestName.trim().slice(0, 1) || '客'
+    setEvents((prev) => [
+      ...prev,
+      {
+        id: `e-book-${Date.now()}`,
+        day: dayIdx,
+        time: payload.slot,
+        duration: '30m',
+        title: `客户预约 · ${payload.guestName}`,
+        calendar: 'customer',
+        hue: 'mint',
+        location: '视频会议',
+        attendees: ['周', guestInitial],
+      },
+    ])
+  }
+
   const visibleEvents = events.filter((e) => enabledCals[e.calendar])
 
   return (
@@ -132,18 +159,31 @@ export function CalendarPlannerPage() {
               options={[
                 { value: 'schedule', label: '周视图' },
                 { value: 'booking', label: '预约页' },
+                { value: 'shifts', label: '班次排班' },
+                { value: 'roadmap', label: '项目排期' },
               ]}
             />
-            <Button variant="primary" size="sm" onClick={() => setDrawerOpen(true)}>
-              <CalendarPlus size={16} weight="bold" />
-              <span>新建日程</span>
-            </Button>
+            {mode === 'schedule' && (
+              <Button variant="primary" size="sm" onClick={() => setDrawerOpen(true)}>
+                <CalendarPlus size={16} weight="bold" />
+                <span>新建日程</span>
+              </Button>
+            )}
           </div>
         </header>
 
-        {mode === 'booking' ? (
-          <CalendarBookingBlock />
-        ) : (
+        {mode === 'booking' && (
+          <CalendarBookingBlock
+            defaultDate={selectedDate}
+            onBook={handleBookingConfirm}
+          />
+        )}
+
+        {mode === 'shifts' && <ScheduleAssignBlock />}
+
+        {mode === 'roadmap' && <WorkspaceRoadmapBlock />}
+
+        {mode === 'schedule' && (
           <div className="grid grid-cols-1 items-stretch gap-4 lg:grid-cols-12">
             <aside className="flex flex-col gap-4 lg:col-span-4 xl:col-span-3">
               <Tile tone="white" className="min-h-0 items-center justify-start p-4">

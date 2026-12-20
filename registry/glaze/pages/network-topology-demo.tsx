@@ -2,13 +2,18 @@ import * as React from 'react'
 import {
   ArrowCounterClockwise,
   Cloud,
+  Graph,
   HardDrives,
   Pulse,
   WarningCircle,
 } from '@phosphor-icons/react'
 import { NetworkIcon } from '@/components/icons/network'
+import { TopologyHealthPanelBlock } from '@/components/blocks/topology-health-panel-block'
+import { JsonInspectorCard } from '@/components/cards/json-inspector-card'
+import { LiveLogCard, type LiveLogEntry } from '@/components/cards/live-log-card'
 import { Button } from '@/components/ui/button'
 import { FeatureIcon } from '@/components/ui/feature-icon'
+import { Grid } from '@/components/ui/grid'
 import { HueTag } from '@/components/ui/hue-tag'
 import { SegmentedControl } from '@/components/ui/segmented-control'
 import { StatusDot } from '@/components/ui/status-dot'
@@ -756,6 +761,22 @@ const PHYSICAL_EDGES: TopologyFlowEdge[] = [
 ]
 
 type PresetKey = 'cloud' | 'physical'
+type TopologyPageMode = 'canvas' | 'health'
+
+const TOPOLOGY_LOGS: Record<PresetKey, LiveLogEntry[]> = {
+  cloud: [
+    { id: 'tl-c1', time: '14:26:41.108', level: 'warn', source: 'svc-order', message: 'write pool utilization 82%, HPA scaling pods 12 -> 16' },
+    { id: 'tl-c2', time: '14:25:19.442', level: 'info', source: 'cloud-alb', message: 'gRPC upstream health probes passing 4/4 p99=14ms' },
+    { id: 'tl-c3', time: '14:22:08.019', level: 'info', source: 'edge-cdn', message: 'WAF ruleset v4.18 rolled out across 42 PoPs' },
+    { id: 'tl-c4', time: '14:18:52.730', level: 'info', source: 'pg-replica', message: 'WAL streaming lag steady at 4.0ms (AZ-A -> AZ-B)' },
+  ],
+  physical: [
+    { id: 'tl-p1', time: '14:25:19.204', level: 'warn', source: 'net-nas', message: 'Bay 3 disk temperature reached 49°C, fan profile raised' },
+    { id: 'tl-p2', time: '14:18:05.812', level: 'info', source: 'opnsense', message: 'WireGuard tunnel peer MacBook-Pro handshake complete' },
+    { id: 'tl-p3', time: '14:12:30.115', level: 'info', source: 'core-sw', message: 'LACP 20G bond to NAS healthy, 0 CRC errors' },
+    { id: 'tl-p4', time: '14:04:11.609', level: 'info', source: 'wifi7-ap', message: '46 clients associated across 6GHz MLO, interference 6%' },
+  ],
+}
 
 const PRESETS: Record<
   PresetKey,
@@ -788,6 +809,7 @@ const PRESETS: Record<
 
 export function NetworkTopologyDemoPage() {
   const toast = useToast()
+  const [pageMode, setPageMode] = React.useState<TopologyPageMode>('canvas')
   const [preset, setPreset] = React.useState<PresetKey>('cloud')
   const [direction, setDirection] = React.useState<TopologyDirection>('LR')
   const [animateFlow, setAnimateFlow] = React.useState(true)
@@ -799,9 +821,14 @@ export function NetworkTopologyDemoPage() {
       : null,
   )
   const [faultNodeIds, setFaultNodeIds] = React.useState<string[]>([])
+  const [clearedLogs, setClearedLogs] = React.useState<Record<PresetKey, boolean>>({
+    cloud: false,
+    physical: false,
+  })
 
   const currentPreset = PRESETS[preset]
   const layoutNodes = currentPreset.nodes
+  const activeLogs = clearedLogs[preset] ? [] : TOPOLOGY_LOGS[preset]
 
   const faultImpact = React.useMemo(
     () => computeFaultImpact(layoutNodes, currentPreset.edges, faultNodeIds),
@@ -814,6 +841,26 @@ export function NetworkTopologyDemoPage() {
     [layoutNodes, faultImpact],
   )
   const healthyCount = summary.total - summary.warning - summary.error
+
+  const topologySnapshot = React.useMemo(
+    () => ({
+      preset,
+      badge: currentPreset.badge,
+      direction,
+      nodes: {
+        total: summary.total,
+        healthy: healthyCount,
+        warning: summary.warning,
+        error: summary.error,
+      },
+      edges: currentPreset.edges.length,
+      faultInjection: {
+        activeSources: faultNodeIds,
+        impactedDownstream: faultImpact.impactedCount,
+      },
+    }),
+    [preset, currentPreset, direction, summary, healthyCount, faultNodeIds, faultImpact.impactedCount],
+  )
 
   const handlePresetChange = (next: string) => {
     const key = next as PresetKey
@@ -860,23 +907,36 @@ export function NetworkTopologyDemoPage() {
           </div>
         </div>
 
-        {/* Center Preset Switcher */}
-        <SegmentedControl
-          value={preset}
-          onValueChange={handlePresetChange}
-          options={[
-            {
-              value: 'cloud',
-              label: '云服务',
-              icon: <Cloud size={15} weight="duotone" />,
-            },
-            {
-              value: 'physical',
-              label: '物理网络',
-              icon: <HardDrives size={15} weight="duotone" />,
-            },
-          ]}
-        />
+        {/* Center View & Preset Switchers */}
+        <div className="flex flex-wrap items-center gap-2">
+          <SegmentedControl<TopologyPageMode>
+            size="sm"
+            aria-label="切换拓扑视图"
+            value={pageMode}
+            onValueChange={setPageMode}
+            options={[
+              { value: 'canvas', label: '拓扑画布', icon: <Graph size={14} weight="bold" /> },
+              { value: 'health', label: '健康与日志', icon: <Pulse size={14} weight="bold" /> },
+            ]}
+          />
+          <SegmentedControl
+            size="sm"
+            value={preset}
+            onValueChange={handlePresetChange}
+            options={[
+              {
+                value: 'cloud',
+                label: '云服务',
+                icon: <Cloud size={15} weight="duotone" />,
+              },
+              {
+                value: 'physical',
+                label: '物理网络',
+                icon: <HardDrives size={15} weight="duotone" />,
+              },
+            ]}
+          />
+        </div>
 
         {/* Right Live Health Summary + Quick Fault Simulation */}
         <div className="flex items-center gap-2">
@@ -924,78 +984,121 @@ export function NetworkTopologyDemoPage() {
         </div>
       </header>
 
-      {/* Main Interactive Topology Viewport */}
-      <main className="relative flex-1 overflow-hidden">
-        <TopologyCanvas
-          nodes={layoutNodes}
-          edges={currentPreset.edges}
-          direction={direction}
-          animateFlow={animateFlow}
-          selection={selection}
-          onSelectionChange={setSelection}
-          searchQuery={searchQuery}
-          statusFilter={statusFilter}
-          nodeStatusOverrides={faultImpact.nodeStatuses}
-          edgeStatusOverrides={faultImpact.edgeStatuses}
-          fitViewKey={`${preset}-${direction}`}
-          draggable
-        >
-          <TopologyLegend position="top-left" />
+      {/* Main Interactive Topology Viewport or Health & Logs Companion View */}
+      {pageMode === 'canvas' ? (
+        <main className="relative flex-1 overflow-hidden">
+          <TopologyCanvas
+            nodes={layoutNodes}
+            edges={currentPreset.edges}
+            direction={direction}
+            animateFlow={animateFlow}
+            selection={selection}
+            onSelectionChange={setSelection}
+            searchQuery={searchQuery}
+            statusFilter={statusFilter}
+            nodeStatusOverrides={faultImpact.nodeStatuses}
+            edgeStatusOverrides={faultImpact.edgeStatuses}
+            fitViewKey={`${preset}-${direction}`}
+            draggable
+          >
+            <TopologyLegend position="top-left" />
 
-          {faultImpact.impactedCount > 0 && (
-            <div className="pointer-events-none absolute top-4 left-1/2 z-10 -translate-x-1/2">
-              <StatusPill status="error">
-                <Pulse size={14} weight="bold" />
-                <span>
-                  {faultNodeIds.length} 个故障源 · 影响 {faultImpact.impactedCount} 个下游节点
-                </span>
-              </StatusPill>
+            {faultImpact.impactedCount > 0 && (
+              <div className="pointer-events-none absolute top-4 left-1/2 z-10 -translate-x-1/2">
+                <StatusPill status="error">
+                  <Pulse size={14} weight="bold" />
+                  <span>
+                    {faultNodeIds.length} 个故障源 · 影响 {faultImpact.impactedCount} 个下游节点
+                  </span>
+                </StatusPill>
+              </div>
+            )}
+
+            <TopologyToolbar position="bottom-center">
+              <TopologyToolbarSearch value={searchQuery} onValueChange={setSearchQuery} />
+              <TopologyToolbarStatusFilter value={statusFilter} onValueChange={setStatusFilter} />
+              <TopologyToolbarGroup>
+                <TopologyToolbarDirectionToggle size="icon" onDirectionChange={setDirection} />
+                <TopologyToolbarFlowToggle size="icon" onAnimateFlowChange={setAnimateFlow} />
+                <TopologyToolbarCollapseToggle />
+              </TopologyToolbarGroup>
+              <TopologyToolbarSeparator />
+              <TopologyToolbarZoom />
+            </TopologyToolbar>
+
+            <TopologyMinimap position="bottom-right" className="hidden xl:block" />
+          </TopologyCanvas>
+
+          {/* Floating Right-Side Observability Inspector (sheet overlay on mobile) */}
+          {selection && (
+            <div
+              onClick={(e) => {
+                if (e.target === e.currentTarget) {
+                  e.stopPropagation()
+                  setSelection(null)
+                }
+              }}
+              className="fixed inset-0 z-30 flex items-end justify-center bg-glaze-scrim p-3 md:pointer-events-none md:absolute md:inset-auto md:top-3 md:right-4 md:bottom-20 md:z-20 md:w-[356px] md:items-start md:justify-end md:bg-transparent md:p-0"
+            >
+              <TopologyInspector
+                nodes={layoutNodes}
+                edges={currentPreset.edges}
+                selection={selection}
+                onClose={() => setSelection(null)}
+                onSelect={(next) => setSelection(next)}
+                nodeStatusOverrides={faultImpact.nodeStatuses}
+                edgeStatusOverrides={faultImpact.edgeStatuses}
+                isFaultInjected={
+                  selection.type === 'node' && faultNodeIds.includes(selection.id)
+                }
+                onToggleFault={handleToggleFault}
+                className="pointer-events-auto max-h-[82dvh] w-full max-w-[440px] md:max-h-full md:max-w-[356px]"
+              />
             </div>
           )}
-
-          <TopologyToolbar position="bottom-center">
-            <TopologyToolbarSearch value={searchQuery} onValueChange={setSearchQuery} />
-            <TopologyToolbarStatusFilter value={statusFilter} onValueChange={setStatusFilter} />
-            <TopologyToolbarGroup>
-              <TopologyToolbarDirectionToggle size="icon" onDirectionChange={setDirection} />
-              <TopologyToolbarFlowToggle size="icon" onAnimateFlowChange={setAnimateFlow} />
-              <TopologyToolbarCollapseToggle />
-            </TopologyToolbarGroup>
-            <TopologyToolbarSeparator />
-            <TopologyToolbarZoom />
-          </TopologyToolbar>
-
-          <TopologyMinimap position="bottom-right" className="hidden xl:block" />
-        </TopologyCanvas>
-
-        {/* Floating Right-Side Observability Inspector (sheet overlay on mobile) */}
-        {selection && (
-          <div
-            onClick={(e) => {
-              if (e.target === e.currentTarget) {
-                e.stopPropagation()
-                setSelection(null)
-              }
-            }}
-            className="fixed inset-0 z-30 flex items-end justify-center bg-glaze-scrim p-3 md:pointer-events-none md:absolute md:inset-auto md:top-3 md:right-4 md:bottom-20 md:z-20 md:w-[356px] md:items-start md:justify-end md:bg-transparent md:p-0"
-          >
-            <TopologyInspector
+        </main>
+      ) : (
+        <main className="min-h-0 flex-1 overflow-y-auto">
+          <div className="mx-auto flex max-w-312 flex-col gap-6 px-5 pt-4 pb-10">
+            <TopologyHealthPanelBlock
+              key={preset}
+              title={preset === 'cloud' ? '云服务链路健康' : '物理网络链路健康'}
+              subtitle={`${currentPreset.badge} · ${healthyCount} / ${summary.total} 节点正常`}
               nodes={layoutNodes}
               edges={currentPreset.edges}
-              selection={selection}
-              onClose={() => setSelection(null)}
-              onSelect={(next) => setSelection(next)}
-              nodeStatusOverrides={faultImpact.nodeStatuses}
-              edgeStatusOverrides={faultImpact.edgeStatuses}
-              isFaultInjected={
-                selection.type === 'node' && faultNodeIds.includes(selection.id)
-              }
-              onToggleFault={handleToggleFault}
-              className="pointer-events-auto max-h-[82dvh] w-full max-w-[440px] md:max-h-full md:max-w-[356px]"
+              faultTargetNodeId={currentPreset.quickFaultNodeId}
+              faultTargetLabel={preset === 'cloud' ? 'API Gateway' : 'WAN1 主线'}
+              defaultFaultInjected={hasQuickFault}
+              onFaultToggle={() => handleToggleFault(currentPreset.quickFaultNodeId)}
             />
+
+            <Grid>
+              <LiveLogCard
+                size="l"
+                tone="ink"
+                title="链路诊断日志"
+                service={preset === 'cloud' ? 'vpc-prod-ap-east' : 'opnsense-gw'}
+                entries={activeLogs}
+                onClear={() => {
+                  setClearedLogs((prev) => ({ ...prev, [preset]: true }))
+                  toast({ title: '诊断日志已清空', status: 'info' })
+                }}
+              />
+
+              <JsonInspectorCard
+                size="l"
+                tone="white"
+                title="拓扑快照配置"
+                subtitle={`${currentPreset.badge} · ${summary.total} 节点 / ${currentPreset.edges.length} 链路`}
+                badge="JSON"
+                rootName={preset}
+                data={topologySnapshot}
+                defaultExpandDepth={2}
+              />
+            </Grid>
           </div>
-        )}
-      </main>
+        </main>
+      )}
     </div>
   )
 }
