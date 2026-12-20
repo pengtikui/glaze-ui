@@ -11,13 +11,10 @@ export function ComponentsIndexIsland({ components }: { components: ComponentSum
   return (
     <GlazeProviders pathname="/docs/components">
       <div className="flex flex-col gap-9">
-        <header className="flex flex-wrap items-end justify-between gap-4">
-          <div className="flex flex-col gap-1">
-            <h1 className="m-0 font-glaze-display text-[34px] leading-10 font-bold text-glaze-sky-900">
-              组件
-            </h1>
-            <span className="text-[14px] text-glaze-n600">{components.length}</span>
-          </div>
+        <header className="flex flex-wrap items-center justify-between gap-4">
+          <h1 className="m-0 font-glaze-display text-[34px] leading-10 font-bold text-glaze-sky-900">
+            组件
+          </h1>
           <div className="w-full sm:w-68">
             <InputGroup surface="white">
               <InputGroupAddon>
