@@ -173,11 +173,13 @@ export function AiVoiceBar({
       <div aria-hidden="true" className="flex h-6 items-center gap-1">
         {bars.map((amp, i) => {
           const height = Math.max(4, Math.round(amp * 22))
+          const restingHeight = active ? Math.max(4, Math.round(height * 0.6)) : 4
           return (
             <motion.span
               key={i}
               className="w-1 rounded-full"
-              style={{ backgroundColor: palette[500] }}
+              style={{ height: restingHeight, backgroundColor: palette[500] }}
+              initial={{ height: restingHeight }}
               animate={
                 active && !reducedMotion
                   ? {

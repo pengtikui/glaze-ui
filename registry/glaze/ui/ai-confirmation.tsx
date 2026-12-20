@@ -176,7 +176,7 @@ export function AiConfirmationCommand({
     <pre
       data-slot="ai-confirmation-command"
       className={cn(
-        'm-0 overflow-x-auto rounded-item glaze-glass-85 px-3 py-2 font-glaze-mono text-[12px] text-glaze-n900',
+        'm-0 overflow-x-auto whitespace-pre-wrap break-words rounded-item glaze-glass-85 px-3 py-2 font-glaze-mono text-[12px] leading-relaxed text-glaze-n900',
         className,
       )}
       {...props}

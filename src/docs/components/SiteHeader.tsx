@@ -117,7 +117,7 @@ export function SiteHeader({ onOpenMobileMenu, showMobileMenuButton = false }: S
           {/* Center: Borderless Floating White Capsule Navigation */}
           <nav
             aria-label="主导航"
-            className="hidden items-center gap-0.5 rounded-full bg-glaze-n0 p-1 md:flex"
+            className="hidden items-center gap-0.5 rounded-full bg-glaze-n0 p-1 lg:flex"
           >
             {TOP_NAV.map((item) => {
               const active = item.match(pathname)

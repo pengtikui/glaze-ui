@@ -245,7 +245,7 @@ function TableDensityDemo() {
 const TABLE_DEMO_SHOWCASE_COLUMNS = [
   createDataTableExpandColumn<TableDemoRow>(),
   createDataTableSelectColumn<TableDemoRow>(),
-  ...TABLE_DEMO_COLUMNS,
+  ...TABLE_DEMO_COLUMNS.slice(0, 4),
 ]
 
 function DataTableShowcaseDemo() {
@@ -263,7 +263,7 @@ function DataTableShowcaseDemo() {
   const selectedCount = table.getFilteredSelectedRowModel().rows.length
 
   return (
-    <div className="relative flex w-full flex-col gap-4">
+    <div className="relative flex w-full flex-col gap-4 pb-16">
       <DataTableToolbar>
         <DataTableSearch table={table} placeholder="搜索服务或区域…" />
         <DataTableFacetFilter
@@ -1921,7 +1921,7 @@ export function Example() {
   const selectedCount = table.getFilteredSelectedRowModel().rows.length
 
   return (
-    <div className="relative flex flex-col gap-4">
+    <div className="relative flex flex-col gap-4 pb-16">
       <DataTableToolbar>
         <DataTableSearch table={table} placeholder="搜索服务或区域…" />
         <DataTableFacetFilter
@@ -2336,7 +2336,81 @@ export function Example() {
   )
 }`,
     },
-    examples: [],
+    examples: [
+      {
+        id: 'horizontal',
+        title: '横向步骤条',
+        align: 'start',
+        render: () => (
+          <Stepper activeStep={1} orientation="horizontal">
+            <StepperItem step={0}>
+              <StepperIndicator />
+              <StepperSeparator />
+              <StepperContent>
+                <StepperTitle>上传数据</StepperTitle>
+                <StepperDescription>导入 CSV 文件</StepperDescription>
+              </StepperContent>
+            </StepperItem>
+            <StepperItem step={1}>
+              <StepperIndicator />
+              <StepperSeparator />
+              <StepperContent>
+                <StepperTitle>字段映射</StepperTitle>
+                <StepperDescription>匹配目标列</StepperDescription>
+              </StepperContent>
+            </StepperItem>
+            <StepperItem step={2}>
+              <StepperIndicator />
+              <StepperSeparator />
+              <StepperContent>
+                <StepperTitle>校验导入</StepperTitle>
+                <StepperDescription>确认入库</StepperDescription>
+              </StepperContent>
+            </StepperItem>
+          </Stepper>
+        ),
+        code: `import {
+  Stepper,
+  StepperContent,
+  StepperDescription,
+  StepperIndicator,
+  StepperItem,
+  StepperSeparator,
+  StepperTitle,
+} from '@/components/ui/stepper'
+
+export function Example() {
+  return (
+    <Stepper activeStep={1} orientation="horizontal">
+      <StepperItem step={0}>
+        <StepperIndicator />
+        <StepperSeparator />
+        <StepperContent>
+          <StepperTitle>上传数据</StepperTitle>
+          <StepperDescription>导入 CSV 文件</StepperDescription>
+        </StepperContent>
+      </StepperItem>
+      <StepperItem step={1}>
+        <StepperIndicator />
+        <StepperSeparator />
+        <StepperContent>
+          <StepperTitle>字段映射</StepperTitle>
+          <StepperDescription>匹配目标列</StepperDescription>
+        </StepperContent>
+      </StepperItem>
+      <StepperItem step={2}>
+        <StepperIndicator />
+        <StepperSeparator />
+        <StepperContent>
+          <StepperTitle>校验导入</StepperTitle>
+          <StepperDescription>确认入库</StepperDescription>
+        </StepperContent>
+      </StepperItem>
+    </Stepper>
+  )
+}`,
+      },
+    ],
   },
 
   'tree-view': {

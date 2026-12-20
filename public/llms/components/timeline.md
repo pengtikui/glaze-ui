@@ -129,7 +129,7 @@ export function TimelineConnector({ className, style, ...props }: React.Componen
       data-slot="timeline-connector"
       aria-hidden="true"
       className={cn(
-        'absolute top-3 bottom-0 left-[5px] w-0.5 group-last/timeline:hidden',
+        'absolute top-3 bottom-0 left-[3.5px] w-0.5 group-last/timeline:hidden group-has-[>[data-slot=timeline-dot][data-icon]]/timeline:top-6 group-has-[>[data-slot=timeline-dot][data-icon]]/timeline:left-[11px]',
         !isTinted && 'bg-glaze-n150',
         className,
       )}
@@ -162,6 +162,7 @@ export function TimelineDot({
     return (
       <span
         data-slot="timeline-dot"
+        data-icon=""
         className={cn(
           'relative z-10 inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-glaze-n50 text-glaze-n700',
           className,

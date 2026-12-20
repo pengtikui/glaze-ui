@@ -40,11 +40,21 @@ export function RollingNumber({
   const prevValueRef = React.useRef(value)
   const [trend, setTrend] = React.useState<RollingNumberTrend>('flat')
 
+  const inferredDecimals = React.useMemo(() => {
+    if (Number.isInteger(value)) return 0
+    return String(value).split('.')[1]?.length ?? 0
+  }, [value])
+
   const formatKey = format ? JSON.stringify(format) : ''
-  const formatter = React.useMemo(
-    () => new Intl.NumberFormat(locale, formatKey ? (JSON.parse(formatKey) as Intl.NumberFormatOptions) : undefined),
-    [locale, formatKey],
-  )
+  const formatter = React.useMemo(() => {
+    const userOptions = formatKey ? (JSON.parse(formatKey) as Intl.NumberFormatOptions) : undefined
+    const options: Intl.NumberFormatOptions = {
+      minimumFractionDigits: inferredDecimals,
+      maximumFractionDigits: inferredDecimals,
+      ...userOptions,
+    }
+    return new Intl.NumberFormat(locale, options)
+  }, [locale, formatKey, inferredDecimals])
 
   const motionValue = useMotionValue(animateOnMount && !reducedMotion ? 0 : value)
   const spring = useSpring(motionValue, { stiffness: 180, damping: 28, mass: 0.8 })

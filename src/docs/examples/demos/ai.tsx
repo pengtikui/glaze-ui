@@ -634,7 +634,7 @@ function AiTraceWaterfallDemo() {
   const reducedMotion = useReducedMotion()
   const [selected, setSelected] = React.useState('s2')
   const [runId, setRunId] = React.useState(0)
-  const [elapsedMs, setElapsedMs] = React.useState(() => (reducedMotion ? TRACE_TOTAL_MS : 0))
+  const [elapsedMs, setElapsedMs] = React.useState(() => (reducedMotion ? TRACE_TOTAL_MS : 180))
   const [playing, setPlaying] = React.useState(() => !reducedMotion)
 
   React.useEffect(() => {

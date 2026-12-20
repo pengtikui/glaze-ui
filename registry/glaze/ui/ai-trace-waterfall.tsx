@@ -190,7 +190,7 @@ export function AiTraceSpan({
 
   const leftPct = Math.min(100, Math.max(0, (startMs / totalMs) * 100))
   const widthPct = Math.min(100 - leftPct, Math.max(0, (durationMs / totalMs) * 100))
-  const visibleWidthPct = durationMs > 0 ? Math.max(widthPct, 0.7) : 0
+  const visibleWidthPct = durationMs > 0 || status === 'running' ? Math.max(widthPct, 0.8) : 0
   const rightInsetPct = Math.max(0, 100 - leftPct - visibleWidthPct)
 
   const gapStartMs = gapBeforeMs ? Math.max(0, startMs - gapBeforeMs) : 0
