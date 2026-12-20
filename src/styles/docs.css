@@ -8,6 +8,26 @@
   animation: none !important;
 }
 
+/*
+ * Point the Glaze font stacks at the self-hosted families: Latin fonts registered in
+ * astro.config.mjs (`fonts`), Noto Sans SC from @fontsource-variable (linked in BaseLayout).
+ * Same families as glaze.css, served from this origin instead of Google Fonts.
+ */
+:root {
+  --font-display: var(--font-ibm-plex-sans), 'Noto Sans SC Variable', 'PingFang SC', 'Microsoft YaHei UI', system-ui, -apple-system, sans-serif;
+  --font-sans: var(--font-ibm-plex-sans), 'Noto Sans SC Variable', 'PingFang SC', 'Microsoft YaHei UI', system-ui, -apple-system, sans-serif;
+  --font-mono: var(--font-ibm-plex-mono), ui-monospace, 'SF Mono', Menlo, Consolas, 'Noto Sans SC Variable', 'PingFang SC', monospace;
+}
+
+/* On 1x low-DPI displays, keep IBM Plex for Latin/digits and let native pixel-hinted CJK handle Chinese. */
+@media (max-resolution: 1.49dppx) {
+  :root {
+    --font-display: var(--font-ibm-plex-sans), 'PingFang SC', 'Microsoft YaHei UI', system-ui, -apple-system, sans-serif;
+    --font-sans: var(--font-ibm-plex-sans), 'PingFang SC', 'Microsoft YaHei UI', system-ui, -apple-system, sans-serif;
+    --font-mono: var(--font-ibm-plex-mono), ui-monospace, 'SF Mono', Menlo, Consolas, 'PingFang SC', 'Microsoft YaHei UI', monospace;
+  }
+}
+
 /* Docs-only code block surface */
 :root,
 .light {

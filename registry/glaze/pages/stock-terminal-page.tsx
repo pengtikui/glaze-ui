@@ -136,7 +136,7 @@ export function StockTerminalPage() {
     <div className="min-h-screen bg-glaze-canvas text-glaze-n900">
       <div className="mx-auto flex max-w-312 flex-col gap-8 px-4 py-8 sm:px-6 sm:py-10">
         <header className="flex flex-wrap items-end justify-between gap-4">
-          <h1 className="m-0 font-glaze-display text-[32px] leading-[36px] font-bold text-glaze-sky-900 sm:text-[38px] sm:leading-[46px]">
+          <h1 className="m-0 font-glaze-display text-[32px] leading-[36px] font-semibold tracking-[-0.015em] text-glaze-sky-900 sm:text-[38px] sm:leading-[46px]">
             云帆证券
           </h1>
 

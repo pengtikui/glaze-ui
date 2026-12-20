@@ -16,11 +16,11 @@
 4. **Pages** (`@/components/pages/*`, URL `/pages`): 19 full end-to-end application pages previewable standalone at `/view/pages/<slug>`.
 
 ## Typography
-- Zero bundled webfonts: `--font-sans`, `--font-display`, and `--font-mono` use native OS font stacks across macOS/iOS (SF Pro + PingFang SC/TC + Hiragino Sans + Apple SD Gothic Neo), Windows (Segoe UI Variable Text/Display + Microsoft YaHei UI + JhengHei UI + Yu Gothic UI + Malgun Gothic), Android (Roboto + Noto Sans CJK), and Linux (Noto Sans + Noto Sans CJK).
-- `--font-mono` pairs native monospace faces (`SF Mono`, `Cascadia Code`, `Menlo`, `Consolas`) with CJK sans-serif fallbacks so inline Chinese comments never drop to Songti/serif.
+- Default font stacks (all SIL OFL): `--font-display` and `--font-sans` pair `IBM Plex Sans` with `Noto Sans SC` (falling back to native OS fonts when webfonts are not loaded); `--font-mono` pairs `IBM Plex Mono` with CJK sans-serif fallbacks so inline Chinese comments never drop to Songti/serif.
+- Low-DPI protection: on 1x displays (`max-resolution: 1.49dppx`), `@layer theme` keeps `IBM Plex Sans` / `IBM Plex Mono` for Latin and numerals while falling back Chinese glyphs to native pixel-hinted CJK (`Microsoft YaHei UI` / `PingFang SC`); HiDPI displays (`>= 1.5dppx`) use `Noto Sans SC`. Users can override `--font-display`, `--font-sans`, and `--font-mono` via `@theme` (or `@theme inline` for `next/font` / Astro Fonts CSS variables) after importing `glaze.css`.
 - Global defaults: `font-optical-sizing: auto`, `font-variant-numeric: tabular-nums`, `text-autospace: normal`, and `font-synthesis-style: none` (prevents faux-italic distortion on CJK).
 - Font smoothing: native subpixel rendering is preserved on 1x displays so small CJK strokes stay crisp; grayscale `antialiased` is applied only on HiDPI (`>= 2dppx`) and dark surfaces (`.dark`, `.glaze-on-dark`).
-- Weight hierarchy: `700` (`font-bold`) for page titles and large KPI numbers; `600` (`font-semibold`) for card/section titles, small headings, and bold body emphasis (matches macOS PingFang SC Semibold without faux-bold); `500` for controls/labels; `400` for body copy. Avoid `800` (`font-extrabold`), avoid negative `tracking` on Chinese headings, and never use fractional font sizes or `text-glaze-n500` on `12px` body/metadata text.
+- Weight hierarchy: `700` (`font-bold`) for large KPI numbers; `600` (`font-semibold`) for page titles (`tracking-[-0.015em]`), card/section titles, small headings, and bold body emphasis; `500` for controls/labels; `400` for body copy. Avoid `800` (`font-extrabold`), and never use fractional font sizes or `text-glaze-n500` on `12px` body/metadata text.
 
 ## Color Tokens
 - **9 Pastel Hue Families** (`Hue`): `sky`, `mint`, `peach`, `lilac`, `rose`, `lemon`, `aqua`, `periwinkle`, `coral` — each with 6 shades: `50, 100, 300, 500, 700, 900`.

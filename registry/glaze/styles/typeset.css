@@ -197,7 +197,7 @@
     /* Headings */
     &:where(h1, h2, h3, h4, h5, h6) {
       font-family: var(--typeset-font-heading);
-      font-weight: 700;
+      font-weight: 600;
       color: var(--typeset-ink);
       text-wrap: balance;
     }
@@ -206,7 +206,7 @@
       margin-block-start: calc(var(--typeset-flow) * 0.9);
       font-size: var(--typeset-h1);
       line-height: 1.25;
-      letter-spacing: -0.01em;
+      letter-spacing: -0.015em;
     }
 
     &:where(h2) {
@@ -219,21 +219,18 @@
       margin-block-start: calc(var(--typeset-flow) * 1.15);
       font-size: var(--typeset-h3);
       line-height: 1.4;
-      font-weight: 600;
     }
 
     &:where(h4) {
       margin-block-start: calc(var(--typeset-flow) * 1.1);
       font-size: var(--typeset-h4);
       line-height: 1.45;
-      font-weight: 600;
     }
 
     &:where(h5, h6) {
       margin-block-start: calc(var(--typeset-flow) * 1.1);
       font-size: 0.9375em;
       line-height: 1.5;
-      font-weight: 600;
     }
 
     &:where(h6) {

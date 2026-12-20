@@ -75,7 +75,7 @@ export function PagesIndexPage({ pages, hideHeader = false }: PagesIndexPageProp
           <div className="flex flex-wrap items-end justify-between gap-4">
             <div className="flex flex-col gap-1">
               <div className="flex items-baseline gap-3">
-                <h1 className="m-0 font-glaze-display text-[34px] leading-10 font-bold text-glaze-sky-900">
+                <h1 className="m-0 font-glaze-display text-[34px] leading-10 font-semibold tracking-[-0.015em] text-glaze-sky-900">
                   页面
                 </h1>
               </div>

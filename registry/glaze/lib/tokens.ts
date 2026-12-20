@@ -381,26 +381,24 @@ export const SPACING_TOKENS = [
   { v: 48, use: '页面分区' },
 ] as const
 
-export const SYSTEM_FONT_PLATFORMS = [
+export const FONT_STACK_ROLES = [
   {
-    os: 'macOS / iOS',
-    sans: 'SF Pro · 苹方 (PingFang SC / TC) · Hiragino Sans · Apple SD Gothic Neo',
-    mono: 'SF Mono / Menlo · 苹方',
+    role: '标题与数字',
+    token: '--font-display',
+    family: 'IBM Plex Sans + Noto Sans SC',
+    weights: '600（标题）· 700（大号数字）',
   },
   {
-    os: 'Windows',
-    sans: 'Segoe UI Variable / Segoe UI · 微软雅黑 UI · 正黑体 UI · Yu Gothic UI · Malgun Gothic',
-    mono: 'Cascadia Code / Consolas · 微软雅黑 UI',
+    role: '正文与控件',
+    token: '--font-sans',
+    family: 'IBM Plex Sans + Noto Sans SC',
+    weights: '400（正文）· 500（标签）· 600（强调）',
   },
   {
-    os: 'Android',
-    sans: 'Roboto · Noto Sans CJK',
-    mono: 'Roboto Mono · Noto Sans CJK',
-  },
-  {
-    os: 'Linux',
-    sans: 'Noto Sans / system-ui · Noto Sans CJK / 思源黑体',
-    mono: 'Liberation Mono / monospace · Noto Sans CJK',
+    role: '代码与等宽',
+    token: '--font-mono',
+    family: 'IBM Plex Mono + Noto Sans SC',
+    weights: '400 / 500 / 600 · 斜体注释',
   },
 ] as const
 
@@ -444,10 +442,10 @@ export const TYPOGRAPHY_SCALE = [
     family: 'var(--font-display)',
     size: '36px',
     lh: '44px',
-    weight: 700,
-    ls: '0',
+    weight: 600,
+    ls: '-0.015em',
     color: 'var(--glaze-sky-900)',
-    spec: '700 · 36 / 44',
+    spec: '600 · 36 / 44',
   },
   {
     name: '卡片标题',

@@ -308,7 +308,7 @@ export function HomePageContent({ counts, featuredPages, featuredBlocks }: HomeP
           </a>
 
           <div className="flex flex-col gap-3">
-            <h1 className="m-0 font-glaze-display text-[34px] leading-[1.1] font-bold text-glaze-sky-900 sm:text-[58px] sm:leading-[1.08]">
+            <h1 className="m-0 font-glaze-display text-[34px] leading-[1.1] font-semibold tracking-[-0.015em] text-glaze-sky-900 sm:text-[58px] sm:leading-[1.08]">
               柔和、干净、即拿即用
             </h1>
             <p className="m-0 text-[16px] leading-relaxed text-glaze-n700 sm:text-[18px]">
@@ -1452,7 +1452,7 @@ export function HomePageContent({ counts, featuredPages, featuredBlocks }: HomeP
       <section className="flex flex-col gap-10">
         <div className="grid grid-cols-1 items-center gap-8 rounded-tile glaze-on-dark bg-glaze-sky-dark p-7 text-white sm:p-10 lg:grid-cols-12">
           <div className="flex flex-col gap-4 lg:col-span-6">
-            <h2 className="m-0 font-glaze-display text-[28px] leading-tight font-bold text-white sm:text-[34px]">
+            <h2 className="m-0 font-glaze-display text-[28px] leading-tight font-semibold tracking-[-0.015em] text-white sm:text-[34px]">
               一行命令，装进项目
             </h2>
             <div className="flex flex-wrap gap-2">

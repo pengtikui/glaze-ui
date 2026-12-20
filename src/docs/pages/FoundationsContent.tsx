@@ -41,7 +41,7 @@ import {
   RADII_TOKENS,
   SEMANTIC_TOKENS,
   SPACING_TOKENS,
-  SYSTEM_FONT_PLATFORMS,
+  FONT_STACK_ROLES,
   TILE_THEMES,
   TYPOGRAPHY_SCALE,
   type Status,
@@ -100,12 +100,12 @@ const FoundationsTypographySection = React.memo(function FoundationsTypographySe
     <section className="flex flex-col gap-5">
       <SectionHeader
         title="字体"
-        subtitle="系统原生字体 · 4 档字重（400 / 500 / 600 / 700）"
+        subtitle="IBM Plex Sans · Noto Sans SC · IBM Plex Mono"
       />
 
       <Tile tone="white" className="gap-4">
         <div className="flex flex-wrap items-baseline justify-between gap-4">
-          <span className="font-glaze-display text-[28px] leading-snug font-bold text-glaze-sky-900">
+          <span className="font-glaze-display text-[28px] leading-snug font-semibold tracking-[-0.015em] text-glaze-sky-900">
             中英混排 Specimen · 1,284.90
           </span>
           <span className="font-glaze-mono text-[13px] font-medium text-glaze-n600">
@@ -113,12 +113,15 @@ const FoundationsTypographySection = React.memo(function FoundationsTypographySe
           </span>
         </div>
 
-        <div className="grid grid-cols-1 gap-2.5 border-t border-glaze-n50 pt-4 sm:grid-cols-2">
-          {SYSTEM_FONT_PLATFORMS.map((p) => (
-            <div key={p.os} className="flex flex-col gap-1 rounded-item bg-glaze-n25 px-3.5 py-2.5">
-              <span className="text-[12px] font-semibold text-glaze-n900">{p.os}</span>
-              <span className="text-[12px] leading-relaxed text-glaze-n700">{p.sans}</span>
-              <span className="font-glaze-mono text-[11px] text-glaze-n600">{p.mono}</span>
+        <div className="grid grid-cols-1 gap-2.5 border-t border-glaze-n50 pt-4 sm:grid-cols-3">
+          {FONT_STACK_ROLES.map((item) => (
+            <div key={item.token} className="flex flex-col gap-1 rounded-item bg-glaze-n25 px-3.5 py-2.5">
+              <div className="flex items-center justify-between gap-2">
+                <span className="text-[12px] font-semibold text-glaze-n900">{item.role}</span>
+                <span className="font-glaze-mono text-[11px] text-glaze-n500">{item.token}</span>
+              </div>
+              <span className="text-[12px] leading-relaxed text-glaze-n700">{item.family}</span>
+              <span className="text-[11px] text-glaze-n600">{item.weights}</span>
             </div>
           ))}
         </div>
@@ -180,7 +183,7 @@ export function FoundationsPage({ hideHeader = false }: { hideHeader?: boolean }
       {/* Header */}
       {!hideHeader && (
         <header className="flex flex-col gap-1.5">
-          <h1 className="m-0 font-glaze-display text-[34px] leading-10 font-bold text-glaze-sky-900">
+          <h1 className="m-0 font-glaze-display text-[34px] leading-10 font-semibold tracking-[-0.015em] text-glaze-sky-900">
             设计规范
           </h1>
           <span className="text-[14px] text-glaze-n600">颜色 · 字体 · 圆角 · 间距 · 栅格 · 动效</span>

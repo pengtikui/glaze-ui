@@ -22,33 +22,55 @@ import { DURATION, EASE_STANDARD, PRESS_CLASS } from '@/lib/motion'
 
 ## 字体
 
-不内置字体文件，默认使用各操作系统的原生字体栈：
+默认字体栈为 **IBM Plex Sans + Noto Sans SC**，代码用 **IBM Plex Mono**（均为 SIL OFL 开源协议），未加载 Web 字体时自动回退至各系统原生字体：
 
-| 系统 | 正文与标题 | 代码 |
-| --- | --- | --- |
-| macOS / iOS | SF Pro + 苹方（PingFang SC / TC）/ Hiragino Sans / Apple SD Gothic Neo | SF Mono / Menlo + 苹方 |
-| Windows | Segoe UI Variable / Segoe UI + 微软雅黑 UI / 正黑体 UI / Yu Gothic UI / Malgun Gothic | Cascadia Code / Consolas + 微软雅黑 UI |
-| Android | Roboto + Noto Sans CJK | Roboto Mono + Noto Sans CJK |
-| Linux | Noto Sans / system-ui + Noto Sans CJK / 思源黑体 | Liberation Mono + Noto Sans CJK |
+| 用途 | 变量 | 字体 | 字重 |
+| --- | --- | --- | --- |
+| 标题与数字 | `--font-display` | IBM Plex Sans + Noto Sans SC | `600`（标题）/ `700`（大号数字） |
+| 正文与控件 | `--font-sans` | IBM Plex Sans + Noto Sans SC | `400` / `500` / `600` |
+| 代码与等宽 | `--font-mono` | IBM Plex Mono + Noto Sans SC | `400` / `500` / `600`（含斜体） |
 
 ### 排版规则
 
-- **清晰度**：1x 屏幕保持系统默认亚像素渲染；仅在 HiDPI（`>= 2dppx`）与深色区域（`.dark`、`.glaze-on-dark`）启用 `antialiased`。
+- **清晰度**：1x 低分屏（`< 1.5dppx`）保持系统默认亚像素渲染，中文自动回退至带像素微调的系统原生字体（保留 `IBM Plex Sans` 渲染拉丁与数字）；高分屏（`>= 1.5dppx`）启用 `Noto Sans SC`，在 `>= 2dppx` 与深色区域（`.dark`、`.glaze-on-dark`）开启 `antialiased`。
 - **中英混排**：全局开启 `font-optical-sizing: auto`、`font-variant-numeric: tabular-nums`、`text-autospace: normal` 与 `font-synthesis-style: none`。
-- **字重**：页面标题与大号数字用 `700`，卡片标题、小标题与正文强调和表头用 `600`，标签与控件用 `500`，正文用 `400`。不用 `800`，避免中文过重或合成粗体。
-- **字距与字号**：负字距（`-0.02em` / `-0.03em`）只用于大号数字，中文标题用默认字距 `0`；字号用整数像素，最小说明文字 `12px` 至少配 `text-glaze-n600`。
+- **字重**：大号数字用 `700`，页面标题、卡片标题、小标题、正文强调和表头用 `600`，标签与控件用 `500`，正文用 `400`。不用 `800`，避免中文过重或合成粗体。
+- **字距与字号**：负字距用于大号数字（`-0.02em` / `-0.03em`）和页面大标题（`-0.015em`）；字号用整数像素，最小说明文字 `12px` 至少配 `text-glaze-n600`。
 
-### 自定义字体
+### 替换字体
 
-项目有独立品牌字体时，在引入 `glaze.css` 后覆盖变量即可：
+在引入 `glaze.css` 之后覆盖主题变量即可，无需改组件代码：
+
+```css
+/* 常规替换（Google Fonts / @fontsource / 自托管 @font-face） */
+@theme {
+  --font-display: "Your Brand Display", "Noto Sans SC", -apple-system, "PingFang SC", sans-serif;
+  --font-sans: "Your Brand Sans", "Noto Sans SC", -apple-system, "PingFang SC", sans-serif;
+  --font-mono: "Your Brand Mono", ui-monospace, "PingFang SC", monospace;
+}
+```
+
+使用 Next.js `next/font` 或 Astro Fonts API 等由 CSS 变量注入字体的方案时，改用 `@theme inline`：
+
+```css
+@theme inline {
+  --font-display: var(--font-geist), "Noto Sans SC", -apple-system, "PingFang SC", sans-serif;
+  --font-sans: var(--font-geist), "Noto Sans SC", -apple-system, "PingFang SC", sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, "SF Mono", monospace;
+}
+```
+
+只想用系统原生字体时，不加载 Web 字体会自动回退，也可显式覆盖为系统栈：
 
 ```css
 @theme {
-  --font-sans: "Your Brand Sans", -apple-system, "PingFang SC", "Microsoft YaHei UI", sans-serif;
-  --font-display: "Your Brand Display", var(--font-sans);
-  --font-mono: "Your Brand Mono", ui-monospace, "PingFang SC", "Microsoft YaHei UI", monospace;
+  --font-display: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei UI", sans-serif;
+  --font-sans: var(--font-display);
+  --font-mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
 }
 ```
+
+若只替换长文排版区字体，在容器上覆盖 `--typeset-font-heading`、`--typeset-font-body`、`--typeset-font-mono` 即可（见 [排版](/docs/typeset)）。
 
 ## 暗色模式
 

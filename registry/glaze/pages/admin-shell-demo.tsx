@@ -3360,7 +3360,7 @@ function AdminShellWorkspace({
                 <div className="flex flex-wrap items-center gap-2">
                   <StatusPill status={dndMode ? 'warning' : 'normal'}>{dndMode ? '免打扰中' : '系统正常'}</StatusPill>
                 </div>
-                <h1 className="m-0 font-glaze-display text-[32px] leading-[36px] font-bold text-glaze-sky-900 sm:text-[38px] sm:leading-[46px]">
+                <h1 className="m-0 font-glaze-display text-[32px] leading-[36px] font-semibold tracking-[-0.015em] text-glaze-sky-900 sm:text-[38px] sm:leading-[46px]">
                   {currentMeta.title}
                 </h1>
                 {currentMeta.description && (

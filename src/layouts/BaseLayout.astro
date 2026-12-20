@@ -1,5 +1,7 @@
 ---
+import { Font } from 'astro:assets'
 import { ClientRouter } from 'astro:transitions'
+import notoSansScCss from '@fontsource-variable/noto-sans-sc/index.css?url'
 import { THEME_INIT_SCRIPT, THEME_STORAGE_KEY } from '@/lib/theme'
 import '../styles/docs.css'
 
@@ -42,6 +44,17 @@ const {
     </script>
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <title>{title}</title>
+    {/* Latin fonts: self-hosted via Astro's Fonts API (astro.config.mjs); stacks live in docs.css */}
+    <Font cssVariable="--font-ibm-plex-sans" preload={[{ style: 'normal' }]} />
+    <Font cssVariable="--font-ibm-plex-mono" />
+    {/* Noto Sans SC: ~100 unicode-range slices in one cacheable stylesheet, active on HiDPI (>= 1.5dppx) without blocking first paint */}
+    <link
+      rel="stylesheet"
+      href={notoSansScCss}
+      media="print"
+      onload="this.media='(min-resolution: 1.5dppx)'"
+    />
+    <noscript><link rel="stylesheet" href={notoSansScCss} media="(min-resolution: 1.5dppx)" /></noscript>
     {clientRouter && <ClientRouter />}
   </head>
   <body class="min-h-screen bg-glaze-canvas text-glaze-n900">

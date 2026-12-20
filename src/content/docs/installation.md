@@ -46,6 +46,15 @@ npx shadcn@latest add @glaze/style
 import './styles/glaze.css'
 ```
 
+在 HTML `<head>` 里引入默认字体（未引入时自动回退至系统字体）：
+
+```html
+<link
+  rel="stylesheet"
+  href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:ital,wght@0,400;0,500;0,600;1,400&family=IBM+Plex+Sans:wght@400;500;600;700&family=Noto+Sans+SC:wght@400;500;600;700&display=swap"
+/>
+```
+
 要渲染 Markdown、富文本或 AI 回答，再装 [Typeset](/docs/typeset)：
 
 ```bash

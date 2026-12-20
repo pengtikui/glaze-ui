@@ -87,7 +87,7 @@ export function SelectionGuideIsland({ guide, titleToSlug }: SelectionGuideIslan
         <header className="flex flex-col gap-4">
           <div className="flex flex-wrap items-end justify-between gap-4">
             <div className="flex flex-col gap-1">
-              <h1 className="m-0 font-glaze-display text-[34px] leading-10 font-bold text-glaze-sky-900">
+              <h1 className="m-0 font-glaze-display text-[34px] leading-10 font-semibold tracking-[-0.015em] text-glaze-sky-900">
                 选型对照
               </h1>
               <span className="text-[14px] text-glaze-n600">
