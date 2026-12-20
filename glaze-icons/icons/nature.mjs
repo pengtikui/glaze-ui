@@ -25,7 +25,7 @@ const heartLeaf = join(circ(9.6, 6, 3), circ(14.4, 6, 3), poly([[6.75, 7.25], [1
 
 export default {
   bee: {
-    zh: '蜜蜂', key: 'wide', cat: 'nature', words: ['蜜蜂', '蜂', '昆虫', '勤劳', 'bee'],
+    zh: '蜜蜂', key: 'wide', cat: 'animals', words: ['蜜蜂', '蜂', '昆虫', '勤劳', 'bee'],
     layers: [
       L(join(rot(ellipse(10, 8.25, 2.75, 3.5), -20, 10, 8.25), rot(ellipse(15, 8.25, 2.75, 3.5), 20, 15, 8.25)), 'back'),
       L(poly([[18, 11.25], [22.6, 14], [18, 16.75]], [0.5, 0.75, 0.5]), 'back'),
@@ -56,7 +56,7 @@ export default {
     ],
   },
   butterfly: {
-    zh: '蝴蝶', key: 'square', cat: 'nature', words: ['蝴蝶', '昆虫', '春天', '花园', 'butterfly'],
+    zh: '蝴蝶', key: 'square', cat: 'animals', words: ['蝴蝶', '昆虫', '春天', '花园', 'butterfly'],
     layers: [
       L(join(rot(ellipse(8.5, 17.1, 3, 3.9), 35, 8.5, 17.1), rot(ellipse(15.5, 17.1, 3, 3.9), -35, 15.5, 17.1)), 'back'),
       L(join(rot(ellipse(8, 9.25, 4.25, 5.6), -45, 8, 9.25), rot(ellipse(16, 9.25, 4.25, 5.6), 45, 16, 9.25)), 'body'),
@@ -76,7 +76,7 @@ export default {
     ],
   },
   cat: {
-    zh: '猫', key: 'landscape', cat: 'nature', words: ['猫', '小猫', '猫咪', '宠物', 'cat'],
+    zh: '猫', key: 'landscape', cat: 'animals', words: ['猫', '小猫', '猫咪', '宠物', 'cat'],
     layers: [
       L(join(poly([[3, 12], [4.5, 3.4], [11, 8]], [0.75, 1, 0.75]), poly([[13, 8], [19.5, 3.4], [21, 12]], [0.75, 1, 0.75])), 'back'),
       L(ellipse(12, 13.5, 9.5, 6.5), 'body'),
@@ -95,7 +95,7 @@ export default {
     ],
   },
   dog: {
-    zh: '狗', key: 'landscape', cat: 'nature', words: ['狗', '小狗', '狗狗', '宠物', 'dog'],
+    zh: '狗', key: 'landscape', cat: 'animals', words: ['狗', '小狗', '狗狗', '宠物', 'dog'],
     layers: [
       L(rr(5, 4.5, 14, 15.5, 6.5), 'body'),
       L(join(rot(ellipse(5, 10.5, 2.75, 5.5), 18, 5, 10.5), rot(ellipse(19, 10.5, 2.75, 5.5), -18, 19, 10.5)), 'back'),
@@ -105,7 +105,7 @@ export default {
     ],
   },
   fish: {
-    zh: '鱼', key: 'wide', cat: 'nature', words: ['鱼', '金鱼', '海鲜', '水族', 'fish'],
+    zh: '鱼', key: 'wide', cat: 'animals', words: ['鱼', '金鱼', '海鲜', '水族', 'fish'],
     layers: [
       L(poly([[15.5, 12], [22, 4.25], [22, 19.75]], [0.5, 1.25, 1.25]), 'back'),
       L(ellipse(10.5, 12, 8.5, 6.75), 'body'),
@@ -182,7 +182,7 @@ export default {
     ],
   },
   paw: {
-    zh: '爪印', key: 'square', cat: 'nature', words: ['爪印', '宠物', '猫爪', '狗爪', 'paw'],
+    zh: '爪印', key: 'square', cat: 'animals', words: ['爪印', '宠物', '猫爪', '狗爪', 'paw'],
     layers: [
       L(join(ellipse(5.1, 10.4, 2.1, 2.6), ellipse(9.1, 6, 2.2, 3), ellipse(14.9, 6, 2.2, 3), ellipse(18.9, 10.4, 2.1, 2.6)), 'back'),
       L(raw(['M', 12, 12], ['C', 14.75, 12, 17.75, 15.5, 17.75, 18], ['C', 17.75, 20, 16.25, 21, 14.75, 21], ['C', 13.5, 21, 13, 20.5, 12, 20.5], ['C', 11, 20.5, 10.5, 21, 9.25, 21], ['C', 7.75, 21, 6.25, 20, 6.25, 18], ['C', 6.25, 15.5, 9.25, 12, 12, 12]), 'body'),
@@ -199,7 +199,7 @@ export default {
     ],
   },
   rabbit: {
-    zh: '兔子', key: 'portrait', cat: 'nature', words: ['兔子', '小兔', '宠物', '复活节', 'rabbit'],
+    zh: '兔子', key: 'portrait', cat: 'animals', words: ['兔子', '小兔', '宠物', '复活节', 'rabbit'],
     layers: [
       L(join(rot(pill(6.75, 2, 4.5, 11), -12, 9, 12), rot(pill(12.75, 2, 4.5, 11), 12, 15, 12)), 'back'),
       L(ellipse(12, 15.5, 8, 6.5), 'body'),
@@ -264,7 +264,7 @@ export default {
     ],
   },
   'wind-turbine': {
-    zh: '风力发电', key: 'tall', cat: 'nature', words: ['风车', '风力发电', '风电', '新能源', 'wind turbine'],
+    zh: '风力发电', key: 'tall', cat: 'energy', words: ['风车', '风力发电', '风电', '新能源', 'wind turbine'],
     layers: [
       L(poly([[11, 10], [13, 10], [14, 22], [10, 22]], [0, 0, 0.5, 0.5]), 'back'),
       L(join(...[0, 120, 240].map((a) => rot(ellipse(12, 6, 1.75, 4), a, 12, 10))), 'body'),

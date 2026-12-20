@@ -1,0 +1,22 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "icon-binder",
+  "type": "registry:component",
+  "title": "BinderIcon (活页夹)",
+  "description": "活页夹图标，文件与文档。",
+  "registryDependencies": [
+    "@glaze/glaze-icon"
+  ],
+  "categories": [
+    "icons",
+    "files"
+  ],
+  "files": [
+    {
+      "path": "registry/glaze/icons/binder.tsx",
+      "type": "registry:component",
+      "target": "components/icons/binder.tsx",
+      "content": "// 活页夹。由 glaze-icons/export.mjs 生成，不要手改；图形源文件在 glaze-icons/icons/。\nimport { createGlazeIcon } from '@/lib/glaze-icon'\n\nexport const BinderIcon = createGlazeIcon({\"name\":\"binder\",\"hue\":\"sky\",\"layers\":[[\"body\",\"M5 6.875C5 2.913 5.913 2 9.875 2L14.125 2C18.087 2 19 2.913 19 6.875L19 17.125C19 21.087 18.087 22 14.125 22L9.875 22C5.913 22 5 21.087 5 17.125Z\",{\"s\":1}],[\"back\",\"M5 3.75C5 2.783 5.783 2 6.75 2L17.25 2C18.217 2 19 2.783 19 3.75L19 5.5L5 5.5ZM5 18.5L19 18.5L19 20.25C19 21.217 18.217 22 17.25 22L6.75 22C5.783 22 5 21.217 5 20.25Z\",{\"s\":1}],[\"paper\",\"M8.75 9.25C8.75 7.422 9.172 7 11 7L13 7C14.829 7 15.25 7.422 15.25 9.25L15.25 9.25C15.25 11.079 14.829 11.5 13 11.5L11 11.5C9.172 11.5 8.75 11.079 8.75 9.25Z\"],[\"back\",\"M12 12.5C13.243 12.5 14.25 13.507 14.25 14.75C14.25 15.993 13.243 17 12 17C10.757 17 9.75 15.993 9.75 14.75C9.75 13.507 10.757 12.5 12 12.5ZM12 13.85C12.497 13.85 12.9 14.253 12.9 14.75C12.9 15.247 12.497 15.65 12 15.65C11.503 15.65 11.1 15.247 11.1 14.75C11.1 14.253 11.503 13.85 12 13.85Z\",{\"e\":1,\"s\":1}],[\"glint\",\"M6.75 7.625C6.75 7.28 7.03 7 7.375 7L7.375 7C7.72 7 8 7.28 8 7.625L8 9.875C8 10.22 7.72 10.5 7.375 10.5L7.375 10.5C7.03 10.5 6.75 10.22 6.75 9.875Z\"]]})\n"
+    }
+  ]
+}

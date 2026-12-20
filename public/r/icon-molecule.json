@@ -1,0 +1,22 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "icon-molecule",
+  "type": "registry:component",
+  "title": "MoleculeIcon (分子)",
+  "description": "分子图标，科学与实验。",
+  "registryDependencies": [
+    "@glaze/glaze-icon"
+  ],
+  "categories": [
+    "icons",
+    "science"
+  ],
+  "files": [
+    {
+      "path": "registry/glaze/icons/molecule.tsx",
+      "type": "registry:component",
+      "target": "components/icons/molecule.tsx",
+      "content": "// 分子。由 glaze-icons/export.mjs 生成，不要手改；图形源文件在 glaze-icons/icons/。\nimport { createGlazeIcon } from '@/lib/glaze-icon'\n\nexport const MoleculeIcon = createGlazeIcon({\"name\":\"molecule\",\"hue\":\"aqua\",\"layers\":[[\"back\",\"M10.5 13L17.75 6.25M10.5 13L17.5 18M10.5 13L5.5 6\",{\"w\":2.5}],[\"back\",\"M17.75 3C19.545 3 21 4.455 21 6.25C21 8.045 19.545 9.5 17.75 9.5C15.955 9.5 14.5 8.045 14.5 6.25C14.5 4.455 15.955 3 17.75 3ZM17.5 15C19.157 15 20.5 16.343 20.5 18C20.5 19.657 19.157 21 17.5 21C15.843 21 14.5 19.657 14.5 18C14.5 16.343 15.843 15 17.5 15ZM5.5 3C6.881 3 8 4.119 8 5.5C8 6.881 6.881 8 5.5 8C4.119 8 3 6.881 3 5.5C3 4.119 4.119 3 5.5 3Z\",{\"s\":1}],[\"body\",\"M10.5 8.5C12.985 8.5 15 10.515 15 13C15 15.485 12.985 17.5 10.5 17.5C8.015 17.5 6 15.485 6 13C6 10.515 8.015 8.5 10.5 8.5Z\",{\"s\":1}],[\"glint\",\"M8.304 11.353C8.526 11.089 8.92 11.054 9.184 11.276L9.184 11.276C9.449 11.498 9.483 11.892 9.261 12.157L8.458 13.114C8.236 13.379 7.842 13.413 7.577 13.191L7.577 13.191C7.313 12.97 7.278 12.575 7.5 12.311Z\"]]})\n"
+    }
+  ]
+}

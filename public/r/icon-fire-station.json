@@ -1,0 +1,22 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "icon-fire-station",
+  "type": "registry:component",
+  "title": "FireStationIcon (消防站)",
+  "description": "消防站图标，建筑与场所。",
+  "registryDependencies": [
+    "@glaze/glaze-icon"
+  ],
+  "categories": [
+    "icons",
+    "buildings"
+  ],
+  "files": [
+    {
+      "path": "registry/glaze/icons/fire-station.tsx",
+      "type": "registry:component",
+      "target": "components/icons/fire-station.tsx",
+      "content": "// 消防站。由 glaze-icons/export.mjs 生成，不要手改；图形源文件在 glaze-icons/icons/。\nimport { createGlazeIcon } from '@/lib/glaze-icon'\n\nexport const FireStationIcon = createGlazeIcon({\"name\":\"fire-station\",\"hue\":\"periwinkle\",\"layers\":[[\"back\",\"M3 5.25C3 3.422 3.422 3 5.25 3L6.25 3C8.079 3 8.5 3.422 8.5 5.25L8.5 21L3 21Z\",{\"s\":1}],[\"paper\",\"M4.75 6.5C4.75 5.752 5.002 5.5 5.75 5.5L5.75 5.5C6.498 5.5 6.75 5.752 6.75 6.5L6.75 7.5C6.75 8.248 6.498 8.5 5.75 8.5L5.75 8.5C5.002 8.5 4.75 8.248 4.75 7.5Z\"],[\"body\",\"M8.5 8L18 8C20.438 8 21 8.562 21 11L21 21L8.5 21Z\",{\"s\":1}],[\"back\",\"M10.5 15.25C10.5 13.422 10.922 13 12.75 13L16.75 13C18.579 13 19 13.422 19 15.25L19 21L10.5 21Z\",{\"s\":1}],[\"deep\",\"M12.5 15.5L17 15.5M12.5 18.25L17 18.25\",{\"w\":1.75}],[\"glint\",\"M11 10.125C11 9.78 11.28 9.5 11.625 9.5L14.375 9.5C14.72 9.5 15 9.78 15 10.125L15 10.125C15 10.47 14.72 10.75 14.375 10.75L11.625 10.75C11.28 10.75 11 10.47 11 10.125Z\"]]})\n"
+    }
+  ]
+}

@@ -3,7 +3,7 @@
   "name": "icon-bowling",
   "type": "registry:component",
   "title": "BowlingIcon (保龄球)",
-  "description": "保龄球图标，运动与游戏。",
+  "description": "保龄球图标，运动与健身。",
   "registryDependencies": [
     "@glaze/glaze-icon"
   ],

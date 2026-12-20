@@ -1,0 +1,22 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "icon-air-purifier",
+  "type": "registry:component",
+  "title": "AirPurifierIcon (空气净化器)",
+  "description": "空气净化器图标，家居与生活。",
+  "registryDependencies": [
+    "@glaze/glaze-icon"
+  ],
+  "categories": [
+    "icons",
+    "home"
+  ],
+  "files": [
+    {
+      "path": "registry/glaze/icons/air-purifier.tsx",
+      "type": "registry:component",
+      "target": "components/icons/air-purifier.tsx",
+      "content": "// 空气净化器。由 glaze-icons/export.mjs 生成，不要手改；图形源文件在 glaze-icons/icons/。\nimport { createGlazeIcon } from '@/lib/glaze-icon'\n\nexport const AirPurifierIcon = createGlazeIcon({\"name\":\"air-purifier\",\"hue\":\"peach\",\"layers\":[[\"back\",\"M8.25 3L9 5.25M12 3L12 5.25M15.75 3L15 5.25\",{\"w\":2}],[\"back\",\"M5 10.5C5 8.981 6.231 7.75 7.75 7.75L16.25 7.75C17.769 7.75 19 8.981 19 10.5L19 13.25L5 13.25ZM8 10.875C8 10.392 8.392 10 8.875 10L15.125 10C15.608 10 16 10.392 16 10.875L16 10.875C16 11.358 15.608 11.75 15.125 11.75L8.875 11.75C8.392 11.75 8 11.358 8 10.875Z\",{\"e\":1,\"s\":1}],[\"body\",\"M5 13L19 13L19 17.5C19 20.376 17.376 22 14.5 22L9.5 22C6.624 22 5 20.376 5 17.5Z\",{\"s\":1}],[\"glint\",\"M6.75 15.375C6.75 15.03 7.03 14.75 7.375 14.75L7.375 14.75C7.72 14.75 8 15.03 8 15.375L8 18.125C8 18.47 7.72 18.75 7.375 18.75L7.375 18.75C7.03 18.75 6.75 18.47 6.75 18.125Z\"]]})\n"
+    }
+  ]
+}

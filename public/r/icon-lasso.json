@@ -1,0 +1,22 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "icon-lasso",
+  "type": "registry:component",
+  "title": "LassoIcon (套索)",
+  "description": "套索图标，通用界面。",
+  "registryDependencies": [
+    "@glaze/glaze-icon"
+  ],
+  "categories": [
+    "icons",
+    "interface"
+  ],
+  "files": [
+    {
+      "path": "registry/glaze/icons/lasso.tsx",
+      "type": "registry:component",
+      "target": "components/icons/lasso.tsx",
+      "content": "// 套索。由 glaze-icons/export.mjs 生成，不要手改；图形源文件在 glaze-icons/icons/。\nimport { createGlazeIcon } from '@/lib/glaze-icon'\n\nexport const LassoIcon = createGlazeIcon({\"name\":\"lasso\",\"hue\":\"sky\",\"layers\":[[\"back\",\"M7 16.25C7 18.183 8.567 19.75 10.5 19.75\",{\"w\":2.5}],[\"back\",\"M8.25 12.5C9.493 12.5 10.5 13.507 10.5 14.75C10.5 15.993 9.493 17 8.25 17C7.007 17 6 15.993 6 14.75C6 13.507 7.007 12.5 8.25 12.5Z\",{\"s\":1}],[\"body\",\"M12 3C16.971 3 21 5.686 21 9C21 12.314 16.971 15 12 15C7.029 15 3 12.314 3 9C3 5.686 7.029 3 12 3ZM12 6C15.314 6 18 7.343 18 9C18 10.657 15.314 12 12 12C8.686 12 6 10.657 6 9C6 7.343 8.686 6 12 6Z\",{\"e\":1,\"s\":1}],[\"glint\",\"M10 4.5C10 4.155 10.28 3.875 10.625 3.875L11.875 3.875C12.22 3.875 12.5 4.155 12.5 4.5L12.5 4.5C12.5 4.845 12.22 5.125 11.875 5.125L10.625 5.125C10.28 5.125 10 4.845 10 4.5Z\"]]})\n"
+    }
+  ]
+}

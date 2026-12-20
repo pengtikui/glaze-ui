@@ -3,13 +3,13 @@
   "name": "icon-playing-cards",
   "type": "registry:component",
   "title": "PlayingCardsIcon (扑克牌)",
-  "description": "扑克牌图标，运动与游戏。",
+  "description": "扑克牌图标，游戏与娱乐。",
   "registryDependencies": [
     "@glaze/glaze-icon"
   ],
   "categories": [
     "icons",
-    "sports"
+    "games"
   ],
   "files": [
     {

@@ -1,0 +1,22 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "icon-corner-down-left",
+  "type": "registry:component",
+  "title": "CornerDownLeftIcon (回车)",
+  "description": "回车图标，箭头与方向。",
+  "registryDependencies": [
+    "@glaze/glaze-icon"
+  ],
+  "categories": [
+    "icons",
+    "arrows"
+  ],
+  "files": [
+    {
+      "path": "registry/glaze/icons/corner-down-left.tsx",
+      "type": "registry:component",
+      "target": "components/icons/corner-down-left.tsx",
+      "content": "// 回车。由 glaze-icons/export.mjs 生成，不要手改；图形源文件在 glaze-icons/icons/。\nimport { createGlazeIcon } from '@/lib/glaze-icon'\n\nexport const CornerDownLeftIcon = createGlazeIcon({\"name\":\"corner-down-left\",\"hue\":\"aqua\",\"layers\":[[\"back\",\"M21 4.75C21 3.783 20.217 3 19.25 3L19.25 3C18.283 3 17.5 3.783 17.5 4.75L17.5 11C17.5 12.829 17.079 13.25 15.25 13.25L10 13.25L10 16.75L15.5 16.75C19.319 16.75 21 15.069 21 11.25Z\",{\"s\":1}],[\"body\",\"M3.929 13.914C3.174 14.593 3.174 14.907 3.929 15.586L8.66 19.844C10.155 21.19 10.5 21.036 10.5 19.025L10.5 10.475C10.5 8.464 10.155 8.31 8.66 9.656Z\",{\"s\":1}],[\"glint\",\"M8.25 12.625C8.25 12.28 8.53 12 8.875 12L8.875 12C9.22 12 9.5 12.28 9.5 12.625L9.5 13.875C9.5 14.22 9.22 14.5 8.875 14.5L8.875 14.5C8.53 14.5 8.25 14.22 8.25 13.875Z\"]]})\n"
+    }
+  ]
+}

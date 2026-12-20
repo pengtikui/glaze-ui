@@ -71,7 +71,7 @@ export default {
     ],
   },
   pills: {
-    zh: '药瓶', key: 'tall', cat: 'health', words: ['药瓶', '处方药', '药品', '保健品', 'pill bottle'],
+    zh: '药品', key: 'tall', cat: 'health', words: ['药瓶', '处方药', '药品', '保健品', 'pill bottle'],
     layers: [
       L(rr(6, 2, 12, 5.25, 1.5), 'back'),
       L(rr(5, 6.75, 14, 15.25, [1.5, 1.5, 3.5, 3.5]), 'body'),

@@ -1,0 +1,22 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "icon-baseline",
+  "type": "registry:component",
+  "title": "BaselineIcon (基线)",
+  "description": "基线图标，文本与编辑。",
+  "registryDependencies": [
+    "@glaze/glaze-icon"
+  ],
+  "categories": [
+    "icons",
+    "text"
+  ],
+  "files": [
+    {
+      "path": "registry/glaze/icons/baseline.tsx",
+      "type": "registry:component",
+      "target": "components/icons/baseline.tsx",
+      "content": "// 基线。由 glaze-icons/export.mjs 生成，不要手改；图形源文件在 glaze-icons/icons/。\nimport { createGlazeIcon } from '@/lib/glaze-icon'\n\nexport const BaselineIcon = createGlazeIcon({\"name\":\"baseline\",\"hue\":\"periwinkle\",\"layers\":[[\"body\",\"M9.844 4.326C10.174 3.248 10.51 3 11.636 3L12.364 3C13.49 3 13.826 3.248 14.156 4.326L17.951 16.707C18.374 18.088 18.069 18.5 16.625 18.5L15.859 18.5C14.958 18.5 14.689 18.301 14.425 17.44L14.146 16.53C14.014 16.099 13.88 16 13.429 16L10.571 16C10.12 16 9.986 16.099 9.854 16.53L9.575 17.44C9.311 18.301 9.042 18.5 8.141 18.5L7.375 18.5C5.931 18.5 5.626 18.088 6.049 16.707ZM11.468 11.263C11.548 11.001 12.452 11.001 12.532 11.263L12.767 12.03C13.009 12.818 12.875 13 12.05 13L11.95 13C11.125 13 10.991 12.818 11.233 12.03Z\",{\"e\":1,\"s\":1}],[\"back\",\"M3 19.75C3 19.06 3.56 18.5 4.25 18.5L19.75 18.5C20.44 18.5 21 19.06 21 19.75L21 19.75C21 20.44 20.44 21 19.75 21L4.25 21C3.56 21 3 20.44 3 19.75Z\",{\"s\":1}],[\"glint\",\"M9.59 8.141C9.691 7.811 10.04 7.626 10.37 7.727L10.37 7.727C10.7 7.828 10.886 8.177 10.785 8.508L10.126 10.659C10.024 10.989 9.675 11.174 9.345 11.073L9.345 11.073C9.015 10.972 8.829 10.623 8.93 10.292Z\"]]})\n"
+    }
+  ]
+}

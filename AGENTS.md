@@ -36,7 +36,7 @@ registry/glaze/
   styles/typeset.css      Typeset 富文本排版
   lib/*.ts                tokens / motion / theme / topology / social / social-icons
   lib/glaze-icon.tsx      釉面图标的运行时（GlazeIcon、createGlazeIcon）
-  icons/*.tsx             802 个釉面图标组件（glaze-icons/export.mjs 生成，每个文件一个 icon-<名字> 条目）
+  icons/*.tsx             1430 个釉面图标组件（glaze-icons/export.mjs 生成，每个文件一个 icon-<名字> 条目）
   ui/*.tsx                115 个基础组件（每个文件一个 registry:ui 条目）
   cards/*.tsx             160 张卡片
   blocks/*.tsx            25 个区块

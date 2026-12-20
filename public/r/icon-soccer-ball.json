@@ -3,7 +3,7 @@
   "name": "icon-soccer-ball",
   "type": "registry:component",
   "title": "SoccerBallIcon (足球)",
-  "description": "足球图标，运动与游戏。",
+  "description": "足球图标，运动与健身。",
   "registryDependencies": [
     "@glaze/glaze-icon"
   ],

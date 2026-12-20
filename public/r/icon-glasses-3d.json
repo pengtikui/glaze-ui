@@ -1,0 +1,22 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "icon-glasses-3d",
+  "type": "registry:component",
+  "title": "Glasses3dIcon (3D 眼镜)",
+  "description": "3D 眼镜图标，影音与媒体。",
+  "registryDependencies": [
+    "@glaze/glaze-icon"
+  ],
+  "categories": [
+    "icons",
+    "media"
+  ],
+  "files": [
+    {
+      "path": "registry/glaze/icons/glasses-3d.tsx",
+      "type": "registry:component",
+      "target": "components/icons/glasses-3d.tsx",
+      "content": "// 3D 眼镜。由 glaze-icons/export.mjs 生成，不要手改；图形源文件在 glaze-icons/icons/。\nimport { createGlazeIcon } from '@/lib/glaze-icon'\n\nexport const Glasses3dIcon = createGlazeIcon({\"name\":\"glasses-3d\",\"hue\":\"rose\",\"layers\":[[\"back\",\"M3.5 10L5.25 5.75M20.5 10L18.75 5.75\",{\"w\":2}],[\"body\",\"M2 12.75C2 9.703 2.703 9 5.75 9L18.25 9C21.298 9 22 9.703 22 12.75L22 15.25C22 18.298 21.298 19 18.25 19L14.895 19C14.574 19 14.442 18.954 14.192 18.753L12.937 17.75C12.176 17.14 11.824 17.14 11.063 17.75L9.808 18.753C9.558 18.954 9.426 19 9.105 19L5.75 19C2.703 19 2 18.298 2 15.25Z\",{\"s\":1}],[\"paper\",\"M4 13.75C4 12.255 4.505 11.75 6 11.75L9 11.75C10.495 11.75 11 12.255 11 13.75L11 13.75C11 15.245 10.495 15.75 9 15.75L6 15.75C4.505 15.75 4 15.245 4 13.75Z\"],[\"back\",\"M13 13.75C13 12.255 13.505 11.75 15 11.75L18 11.75C19.495 11.75 20 12.255 20 13.75L20 13.75C20 15.245 19.495 15.75 18 15.75L15 15.75C13.505 15.75 13 15.245 13 13.75Z\",{\"s\":1}],[\"glint\",\"M4 10.375C4 10.03 4.28 9.75 4.625 9.75L6.375 9.75C6.72 9.75 7 10.03 7 10.375L7 10.375C7 10.72 6.72 11 6.375 11L4.625 11C4.28 11 4 10.72 4 10.375Z\"]]})\n"
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "icon-circle",
+  "type": "registry:component",
+  "title": "CircleIcon (圆形)",
+  "description": "圆形图标，基础几何。",
+  "registryDependencies": [
+    "@glaze/glaze-icon"
+  ],
+  "categories": [
+    "icons",
+    "shapes"
+  ],
+  "files": [
+    {
+      "path": "registry/glaze/icons/circle.tsx",
+      "type": "registry:component",
+      "target": "components/icons/circle.tsx",
+      "content": "// 圆形。由 glaze-icons/export.mjs 生成，不要手改；图形源文件在 glaze-icons/icons/。\nimport { createGlazeIcon } from '@/lib/glaze-icon'\n\nexport const CircleIcon = createGlazeIcon({\"name\":\"circle\",\"hue\":\"lilac\",\"layers\":[[\"back\",\"M12 2C17.523 2 22 6.477 22 12C22 17.523 17.523 22 12 22C6.477 22 2 17.523 2 12C2 6.477 6.477 2 12 2Z\",{\"s\":1}],[\"body\",\"M12 2C16.833 2 20.75 5.917 20.75 10.75C20.75 15.583 16.833 19.5 12 19.5C7.167 19.5 3.25 15.583 3.25 10.75C3.25 5.917 7.167 2 12 2Z\",{\"s\":1}],[\"glint\",\"M5.539 7.461C5.295 7.217 5.295 6.821 5.539 6.577L6.777 5.339C7.021 5.095 7.417 5.095 7.661 5.339L7.661 5.339C7.905 5.583 7.905 5.979 7.661 6.223L6.423 7.461C6.179 7.705 5.783 7.705 5.539 7.461Z\"]]})\n"
+    }
+  ]
+}

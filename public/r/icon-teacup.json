@@ -1,0 +1,22 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "icon-teacup",
+  "type": "registry:component",
+  "title": "TeacupIcon (茶)",
+  "description": "茶图标，餐饮。",
+  "registryDependencies": [
+    "@glaze/glaze-icon"
+  ],
+  "categories": [
+    "icons",
+    "food"
+  ],
+  "files": [
+    {
+      "path": "registry/glaze/icons/teacup.tsx",
+      "type": "registry:component",
+      "target": "components/icons/teacup.tsx",
+      "content": "// 茶。由 glaze-icons/export.mjs 生成，不要手改；图形源文件在 glaze-icons/icons/。\nimport { createGlazeIcon } from '@/lib/glaze-icon'\n\nexport const TeacupIcon = createGlazeIcon({\"name\":\"teacup\",\"hue\":\"coral\",\"layers\":[[\"back\",\"M10 7.75L10.425 7.427L10.736 7.104L10.85 6.781L10.736 6.458L10.425 6.135L10 5.813L9.575 5.49L9.264 5.167L9.15 4.844L9.264 4.521L9.575 4.198L10 3.875M14.5 7.75L14.925 7.427L15.236 7.104L15.35 6.781L15.236 6.458L14.925 6.135L14.5 5.813L14.075 5.49L13.764 5.167L13.65 4.844L13.764 4.521L14.075 4.198L14.5 3.875\",{\"w\":1.75}],[\"back\",\"M3 20C3 19.448 3.448 19 4 19L20 19C20.552 19 21 19.448 21 20L21 20C21 20.552 20.552 21 20 21L4 21C3.448 21 3 20.552 3 20Z\",{\"s\":1}],[\"body\",\"M5 9.5L19 9.5C19 15.75 16.25 19.5 12 19.5C7.75 19.5 5 15.75 5 9.5Z\",{\"s\":1}],[\"paper\",\"M13.487 12.145C14.528 11.737 14.717 11.896 14.496 12.991L14.367 13.631C14.19 14.511 13.956 14.79 13.121 15.117L12.513 15.355C11.472 15.763 11.283 15.604 11.504 14.509L11.633 13.869C11.81 12.989 12.044 12.71 12.879 12.383Z\"],[\"glint\",\"M6.75 11.625C6.75 11.28 7.03 11 7.375 11L7.375 11C7.72 11 8 11.28 8 11.625L8 12.875C8 13.22 7.72 13.5 7.375 13.5L7.375 13.5C7.03 13.5 6.75 13.22 6.75 12.875Z\"]]})\n"
+    }
+  ]
+}

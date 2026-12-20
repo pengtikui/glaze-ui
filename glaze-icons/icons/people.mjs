@@ -123,7 +123,7 @@ export default {
     ],
   },
   crown: {
-    zh: '皇冠', key: 'wide', cat: 'people', words: ['皇冠', '会员', 'VIP', '高级版', '冠军', 'crown', 'premium'],
+    zh: '皇冠', key: 'wide', cat: 'fashion', words: ['皇冠', '会员', 'VIP', '高级版', '冠军', 'crown', 'premium'],
     layers: [
       L(poly([[3.75, 6.75], [8, 12], [12, 6.75], [16, 12], [20.25, 6.75], [19, 16], [5, 16]], [0.75, 0.75, 0.75, 0.75, 0.75, 0, 0]), 'body'),
       L(join(circ(3.75, 6.75, 1.75), circ(12, 6.75, 1.75), circ(20.25, 6.75, 1.75)), 'back'),
@@ -140,26 +140,26 @@ export default {
     ],
   },
   smile: {
-    zh: '微笑', key: 'circle', cat: 'people', words: ['微笑', '开心', '满意', '好评', 'smile', 'happy'],
+    zh: '微笑', key: 'circle', cat: 'emoji', words: ['微笑', '开心', '满意', '好评', 'smile', 'happy'],
     layers: face(eyes, S(arc(12, 12, 4.75, 30, 150), 'deep')),
   },
   frown: {
-    zh: '难过', key: 'circle', cat: 'people', words: ['难过', '不开心', '不满意', '差评', 'frown', 'sad'],
+    zh: '难过', key: 'circle', cat: 'emoji', words: ['难过', '不开心', '不满意', '差评', 'frown', 'sad'],
     layers: face(eyes, S(arc(12, 19.75, 4.5, 215, 325), 'deep')),
   },
   meh: {
-    zh: '一般', key: 'circle', cat: 'people', words: ['一般', '无感', '还行', '中评', 'meh', 'neutral'],
+    zh: '一般', key: 'circle', cat: 'emoji', words: ['一般', '无感', '还行', '中评', 'meh', 'neutral'],
     layers: face(eyes, S(line([8.5, 15.75], [15.5, 15.75]), 'deep')),
   },
   laugh: {
-    zh: '大笑', key: 'circle', cat: 'people', words: ['大笑', '哈哈', '欢乐', '好笑', 'laugh', 'joy'],
+    zh: '大笑', key: 'circle', cat: 'emoji', words: ['大笑', '哈哈', '欢乐', '好笑', 'laugh', 'joy'],
     layers: face(
       S(join(arc(8.75, 10.75, 1.9, 200, 340), arc(15.25, 10.75, 1.9, 200, 340)), 'deep'),
       L(rr(7.5, 13, 9, 4.75, [0.75, 0.75, 4.5, 4.5]), 'deep'),
     ),
   },
   angry: {
-    zh: '生气', key: 'circle', cat: 'people', words: ['生气', '愤怒', '不满', '恼火', 'angry', 'mad'],
+    zh: '生气', key: 'circle', cat: 'emoji', words: ['生气', '愤怒', '不满', '恼火', 'angry', 'mad'],
     layers: face(
       S(join(line([8, 8.75], [10.5, 10.25]), line([16, 8.75], [13.5, 10.25])), 'deep', 2),
       S(arc(12, 19.75, 4.5, 215, 325), 'deep'),
@@ -174,7 +174,7 @@ export default {
     ],
   },
   glasses: {
-    zh: '眼镜', key: 'wide', cat: 'people', words: ['眼镜', '近视镜', '墨镜', '阅读', 'glasses', 'eyewear'],
+    zh: '眼镜', key: 'wide', cat: 'fashion', words: ['眼镜', '近视镜', '墨镜', '阅读', 'glasses', 'eyewear'],
     layers: [
       S(join(line([3.25, 11], [5.25, 6]), line([20.75, 11], [18.75, 6])), 'back', 2),
       L(join(rr(2, 10, 9, 9, 3.5), rr(13, 10, 9, 9, 3.5), rr(10, 11, 4, 2, 0)), 'body'),
@@ -183,7 +183,7 @@ export default {
     ],
   },
   balloon: {
-    zh: '气球', key: 'tall', cat: 'people', words: ['气球', '派对', '生日', '庆祝', 'balloon', 'party'],
+    zh: '气球', key: 'tall', cat: 'celebration', words: ['气球', '派对', '生日', '庆祝', 'balloon', 'party'],
     layers: [
       S(arc(9, 18.25, 3, 0, 75), 'back', 1.5),
       L(poly([[12, 15.75], [14, 18.5], [10, 18.5]], [0.5, 0.75, 0.75]), 'back'),
@@ -192,7 +192,7 @@ export default {
     ],
   },
   'party-popper': {
-    zh: '庆祝', key: 'square', cat: 'people', words: ['庆祝', '礼花', '派对', '恭喜', '成功', 'party popper', 'celebrate'],
+    zh: '庆祝', key: 'square', cat: 'celebration', words: ['庆祝', '礼花', '派对', '恭喜', '成功', 'party popper', 'celebrate'],
     layers: [
       L(poly([[2.3, 21.7], [7.75, 9.25], [14.75, 16.25]], [1, 0.5, 0.5]), 'body'),
       L(rot(ellipse(11.25, 12.75, 4.95, 1.75), 45, 11.25, 12.75), 'back'),
@@ -202,7 +202,7 @@ export default {
     ],
   },
   shirt: {
-    zh: 'T 恤', key: 'square', cat: 'people', words: ['T恤', '衣服', '上衣', '服装', 'shirt', 't-shirt'],
+    zh: 'T 恤', key: 'square', cat: 'fashion', words: ['T恤', '衣服', '上衣', '服装', 'shirt', 't-shirt'],
     layers: [
       L(join(poly([[7.5, 2.6], [2.5, 7], [5.75, 11.75], [9, 9]], [0.5, 1.5, 1.5, 0]), poly([[16.5, 2.6], [21.5, 7], [18.25, 11.75], [15, 9]], [0.5, 1.5, 1.5, 0])), 'back'),
       L(rr(6.5, 3, 11, 18, [0.5, 0.5, 2.25, 2.25]), 'body'),

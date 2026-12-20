@@ -3,7 +3,7 @@
   "name": "icon-american-football",
   "type": "registry:component",
   "title": "AmericanFootballIcon (橄榄球)",
-  "description": "橄榄球图标，运动与游戏。",
+  "description": "橄榄球图标，运动与健身。",
   "registryDependencies": [
     "@glaze/glaze-icon"
   ],

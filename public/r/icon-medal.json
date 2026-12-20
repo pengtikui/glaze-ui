@@ -3,7 +3,7 @@
   "name": "icon-medal",
   "type": "registry:component",
   "title": "MedalIcon (奖牌)",
-  "description": "奖牌图标，运动与游戏。",
+  "description": "奖牌图标，运动与健身。",
   "registryDependencies": [
     "@glaze/glaze-icon"
   ],

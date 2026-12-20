@@ -49,7 +49,7 @@ export default {
     ],
   },
   dice: {
-    zh: '骰子', key: 'square', cat: 'sports', words: ['骰子', '色子', '桌游', '运气', 'dice'],
+    zh: '骰子', key: 'square', cat: 'games', words: ['骰子', '色子', '桌游', '运气', 'dice'],
     layers: [
       L(rot(rr(3.5, 3.5, 10.5, 10.5, 2.75), -15, 8.75, 8.75), 'back'),
       L(circ(7, 7.5, 1.25), 'paper'),
@@ -133,7 +133,7 @@ export default {
     ],
   },
   'chess-king': {
-    zh: '国际象棋', key: 'portrait', cat: 'sports', words: ['国际象棋', '象棋', '王', '棋', '策略', 'chess'],
+    zh: '国际象棋', key: 'portrait', cat: 'games', words: ['国际象棋', '象棋', '王', '棋', '策略', 'chess'],
     layers: [
       L(join(rr(10.75, 2, 2.5, 6, 0.75), rr(9.25, 3.25, 5.5, 2.25, 0.75)), 'back'),
       L(poly([[6.5, 7], [17.5, 7], [16, 11.75], [8, 11.75]], [2, 2, 0, 0]), 'body'),
@@ -154,7 +154,7 @@ export default {
     ],
   },
   'playing-cards': {
-    zh: '扑克牌', key: 'square', cat: 'sports', words: ['扑克牌', '纸牌', '扑克', '牌局', 'playing cards'],
+    zh: '扑克牌', key: 'square', cat: 'games', words: ['扑克牌', '纸牌', '扑克', '牌局', 'playing cards'],
     layers: [
       L(rot(rr(4, 4.75, 10.5, 15.75, 2), -14, 9.25, 12), 'back'),
       L(move(rot(rr(9, 3.5, 10.5, 16, 2), 10, 14.25, 11), 0.6, 0), 'body'),
@@ -181,7 +181,7 @@ export default {
     ],
   },
   'toy-robot': {
-    zh: '玩具机器人', key: 'portrait', cat: 'sports', words: ['机器人', '玩具', '铁皮玩具', '复古', 'toy robot'],
+    zh: '玩具机器人', key: 'portrait', cat: 'games', words: ['机器人', '玩具', '铁皮玩具', '复古', 'toy robot'],
     layers: [
       L(join(circ(12, 3.25, 1.25), rr(11.4, 3.5, 1.2, 2.5, 0), rr(10, 11.5, 4, 2.5, 0), pill(4, 14.25, 2.75, 5.5), pill(17.25, 14.25, 2.75, 5.5), rr(7.5, 19.5, 3, 2.5, [0, 0, 1, 1]), rr(13.5, 19.5, 3, 2.5, [0, 0, 1, 1])), 'back'),
       L(rr(7, 5.5, 10, 6.5, 2), 'body'),

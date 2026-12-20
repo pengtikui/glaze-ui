@@ -1,0 +1,22 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "icon-necklace",
+  "type": "registry:component",
+  "title": "NecklaceIcon (项链)",
+  "description": "项链图标，服饰与美妆。",
+  "registryDependencies": [
+    "@glaze/glaze-icon"
+  ],
+  "categories": [
+    "icons",
+    "fashion"
+  ],
+  "files": [
+    {
+      "path": "registry/glaze/icons/necklace.tsx",
+      "type": "registry:component",
+      "target": "components/icons/necklace.tsx",
+      "content": "// 项链。由 glaze-icons/export.mjs 生成，不要手改；图形源文件在 glaze-icons/icons/。\nimport { createGlazeIcon } from '@/lib/glaze-icon'\n\nexport const NecklaceIcon = createGlazeIcon({\"name\":\"necklace\",\"hue\":\"lilac\",\"layers\":[[\"back\",\"M4 4L4 7M4 7C4 11.418 7.582 15 12 15C16.418 15 20 11.418 20 7\",{\"w\":2}],[\"body\",\"M11.379 11.917C11.884 11.172 12.116 11.172 12.621 11.917L14.938 15.337C16.036 16.958 15.814 18.799 14.363 20.113L14.363 20.113C12.981 21.362 11.019 21.362 9.638 20.113L9.638 20.113C8.186 18.799 7.964 16.958 9.062 15.337Z\",{\"s\":1}],[\"glint\",\"M10 16.875C10 16.53 10.28 16.25 10.625 16.25L10.625 16.25C10.97 16.25 11.25 16.53 11.25 16.875L11.25 18.125C11.25 18.47 10.97 18.75 10.625 18.75L10.625 18.75C10.28 18.75 10 18.47 10 18.125Z\"]]})\n"
+    }
+  ]
+}

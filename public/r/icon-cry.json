@@ -1,0 +1,22 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "icon-cry",
+  "type": "registry:component",
+  "title": "CryIcon (哭泣)",
+  "description": "哭泣图标，表情。",
+  "registryDependencies": [
+    "@glaze/glaze-icon"
+  ],
+  "categories": [
+    "icons",
+    "emoji"
+  ],
+  "files": [
+    {
+      "path": "registry/glaze/icons/cry.tsx",
+      "type": "registry:component",
+      "target": "components/icons/cry.tsx",
+      "content": "// 哭泣。由 glaze-icons/export.mjs 生成，不要手改；图形源文件在 glaze-icons/icons/。\nimport { createGlazeIcon } from '@/lib/glaze-icon'\n\nexport const CryIcon = createGlazeIcon({\"name\":\"cry\",\"hue\":\"lemon\",\"layers\":[[\"body\",\"M12 2C17.523 2 22 6.477 22 12C22 17.523 17.523 22 12 22C6.477 22 2 17.523 2 12C2 6.477 6.477 2 12 2Z\",{\"s\":1}],[\"paper\",\"M8.129 10.917C8.634 10.172 8.866 10.172 9.371 10.917L10.056 11.928C10.544 12.648 10.445 13.466 9.8 14.05L9.8 14.05C9.186 14.606 8.314 14.606 7.7 14.05L7.7 14.05C7.055 13.466 6.956 12.648 7.444 11.928Z\"],[\"deep\",\"M8.75 8.15C9.496 8.15 10.1 8.754 10.1 9.5C10.1 10.246 9.496 10.85 8.75 10.85C8.004 10.85 7.4 10.246 7.4 9.5C7.4 8.754 8.004 8.15 8.75 8.15ZM15.25 8.15C15.996 8.15 16.6 8.754 16.6 9.5C16.6 10.246 15.996 10.85 15.25 10.85C14.504 10.85 13.9 10.246 13.9 9.5C13.9 8.754 14.504 8.15 15.25 8.15Z\"],[\"deep\",\"M8.314 17.169C9.156 15.966 10.532 15.25 12 15.25C13.468 15.25 14.844 15.966 15.686 17.169\",{\"w\":1.75}],[\"glint\",\"M6.502 5.639C6.746 5.395 7.142 5.395 7.386 5.639L7.386 5.639C7.63 5.883 7.63 6.279 7.386 6.523L6.148 7.761C5.904 8.005 5.508 8.005 5.264 7.761L5.264 7.761C5.02 7.517 5.02 7.121 5.264 6.877Z\"]]})\n"
+    }
+  ]
+}

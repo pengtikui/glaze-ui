@@ -1,0 +1,22 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "icon-webhook",
+  "type": "registry:component",
+  "title": "WebhookIcon (Webhook)",
+  "description": "Webhook图标，开发与代码。",
+  "registryDependencies": [
+    "@glaze/glaze-icon"
+  ],
+  "categories": [
+    "icons",
+    "development"
+  ],
+  "files": [
+    {
+      "path": "registry/glaze/icons/webhook.tsx",
+      "type": "registry:component",
+      "target": "components/icons/webhook.tsx",
+      "content": "// Webhook。由 glaze-icons/export.mjs 生成，不要手改；图形源文件在 glaze-icons/icons/。\nimport { createGlazeIcon } from '@/lib/glaze-icon'\n\nexport const WebhookIcon = createGlazeIcon({\"name\":\"webhook\",\"hue\":\"lilac\",\"layers\":[[\"back\",\"M12 6.1C15.811 6.1 18.9 9.189 18.9 13C18.9 16.811 15.811 19.9 12 19.9C8.189 19.9 5.1 16.811 5.1 13C5.1 9.189 8.189 6.1 12 6.1Z\",{\"w\":2.5}],[\"body\",\"M12 3C13.795 3 15.25 4.455 15.25 6.25C15.25 8.045 13.795 9.5 12 9.5C10.205 9.5 8.75 8.045 8.75 6.25C8.75 4.455 10.205 3 12 3ZM6.25 14.5C8.045 14.5 9.5 15.955 9.5 17.75C9.5 19.545 8.045 21 6.25 21C4.455 21 3 19.545 3 17.75C3 15.955 4.455 14.5 6.25 14.5ZM17.75 14.5C19.545 14.5 21 15.955 21 17.75C21 19.545 19.545 21 17.75 21C15.955 21 14.5 19.545 14.5 17.75C14.5 15.955 15.955 14.5 17.75 14.5Z\",{\"s\":1}],[\"glint\",\"M10.25 5.125C10.25 4.78 10.53 4.5 10.875 4.5L10.875 4.5C11.22 4.5 11.5 4.78 11.5 5.125L11.5 6.375C11.5 6.72 11.22 7 10.875 7L10.875 7C10.53 7 10.25 6.72 10.25 6.375Z\"]]})\n"
+    }
+  ]
+}

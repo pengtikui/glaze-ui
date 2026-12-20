@@ -1,0 +1,22 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "icon-circle-dashed",
+  "type": "registry:component",
+  "title": "CircleDashedIcon (虚线圆)",
+  "description": "虚线圆图标，基础几何。",
+  "registryDependencies": [
+    "@glaze/glaze-icon"
+  ],
+  "categories": [
+    "icons",
+    "shapes"
+  ],
+  "files": [
+    {
+      "path": "registry/glaze/icons/circle-dashed.tsx",
+      "type": "registry:component",
+      "target": "components/icons/circle-dashed.tsx",
+      "content": "// 虚线圆。由 glaze-icons/export.mjs 生成，不要手改；图形源文件在 glaze-icons/icons/。\nimport { createGlazeIcon } from '@/lib/glaze-icon'\n\nexport const CircleDashedIcon = createGlazeIcon({\"name\":\"circle-dashed\",\"hue\":\"lilac\",\"layers\":[[\"back\",\"M21.703 9.581C22.099 11.169 22.099 12.831 21.703 14.419L18.792 13.693C19.069 12.582 19.069 11.418 18.792 10.307ZM14.419 21.703C12.831 22.099 11.169 22.099 9.581 21.703L10.307 18.792C11.418 19.069 12.582 19.069 13.693 18.792ZM2.297 14.419C1.901 12.831 1.901 11.169 2.297 9.581L5.208 10.307C4.931 11.418 4.931 12.582 5.208 13.693ZM9.581 2.297C11.169 1.901 12.831 1.901 14.419 2.297L13.693 5.208C12.582 4.931 11.418 4.931 10.307 5.208Z\",{\"s\":1}],[\"body\",\"M20.572 17.15C19.728 18.554 18.554 19.728 17.15 20.572L15.605 18C16.588 17.41 17.41 16.588 18 15.605ZM6.85 20.572C5.446 19.728 4.272 18.554 3.428 17.15L6 15.605C6.59 16.588 7.412 17.41 8.395 18ZM3.428 6.85C4.272 5.446 5.446 4.272 6.85 3.428L8.395 6C7.412 6.59 6.59 7.412 6 8.395ZM17.15 3.428C18.554 4.272 19.728 5.446 20.572 6.85L18 8.395C17.41 7.412 16.588 6.59 15.605 6Z\",{\"s\":1}],[\"glint\",\"M5.283 6.697C5.039 6.453 5.039 6.057 5.283 5.813L5.813 5.283C6.057 5.039 6.453 5.039 6.697 5.283L6.697 5.283C6.941 5.527 6.941 5.923 6.697 6.167L6.167 6.697C5.923 6.941 5.527 6.941 5.283 6.697Z\"]]})\n"
+    }
+  ]
+}

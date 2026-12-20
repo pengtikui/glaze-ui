@@ -1,0 +1,22 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "icon-top-hat",
+  "type": "registry:component",
+  "title": "TopHatIcon (礼帽)",
+  "description": "礼帽图标，服饰与美妆。",
+  "registryDependencies": [
+    "@glaze/glaze-icon"
+  ],
+  "categories": [
+    "icons",
+    "fashion"
+  ],
+  "files": [
+    {
+      "path": "registry/glaze/icons/top-hat.tsx",
+      "type": "registry:component",
+      "target": "components/icons/top-hat.tsx",
+      "content": "// 礼帽。由 glaze-icons/export.mjs 生成，不要手改；图形源文件在 glaze-icons/icons/。\nimport { createGlazeIcon } from '@/lib/glaze-icon'\n\nexport const TopHatIcon = createGlazeIcon({\"name\":\"top-hat\",\"hue\":\"lilac\",\"layers\":[[\"body\",\"M6.5 7.25C6.5 5.422 6.922 5 8.75 5L15.25 5C17.079 5 17.5 5.422 17.5 7.25L17.5 16.5L6.5 16.5Z\",{\"s\":1}],[\"back\",\"M6.5 11L17.5 11L17.5 13.75L6.5 13.75Z\",{\"s\":1}],[\"back\",\"M2 17.25C2 16.283 2.783 15.5 3.75 15.5L20.25 15.5C21.217 15.5 22 16.283 22 17.25L22 17.25C22 18.217 21.217 19 20.25 19L3.75 19C2.783 19 2 18.217 2 17.25Z\",{\"s\":1}],[\"glint\",\"M8 7.125C8 6.78 8.28 6.5 8.625 6.5L8.625 6.5C8.97 6.5 9.25 6.78 9.25 7.125L9.25 8.875C9.25 9.22 8.97 9.5 8.625 9.5L8.625 9.5C8.28 9.5 8 9.22 8 8.875Z\"]]})\n"
+    }
+  ]
+}

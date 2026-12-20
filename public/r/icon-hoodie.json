@@ -1,0 +1,22 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "icon-hoodie",
+  "type": "registry:component",
+  "title": "HoodieIcon (卫衣)",
+  "description": "卫衣图标，服饰与美妆。",
+  "registryDependencies": [
+    "@glaze/glaze-icon"
+  ],
+  "categories": [
+    "icons",
+    "fashion"
+  ],
+  "files": [
+    {
+      "path": "registry/glaze/icons/hoodie.tsx",
+      "type": "registry:component",
+      "target": "components/icons/hoodie.tsx",
+      "content": "// 卫衣。由 glaze-icons/export.mjs 生成，不要手改；图形源文件在 glaze-icons/icons/。\nimport { createGlazeIcon } from '@/lib/glaze-icon'\n\nexport const HoodieIcon = createGlazeIcon({\"name\":\"hoodie\",\"hue\":\"lilac\",\"layers\":[[\"back\",\"M6.006 6.564C6.081 6.479 7.136 6 7.25 6L8 6L8 19.5L4.875 19.5C3.351 19.5 3 19.149 3 17.625L3 11.127C3 10.211 3.139 9.841 3.742 9.152ZM17.994 6.564C17.919 6.479 16.864 6 16.75 6L16 6L16 19.5L19.125 19.5C20.649 19.5 21 19.149 21 17.625L21 11.127C21 10.211 20.861 9.841 20.258 9.152Z\",{\"s\":1}],[\"body\",\"M6.5 9.75C6.5 6.703 7.203 6 10.25 6L13.75 6C16.798 6 17.5 6.703 17.5 9.75L17.5 18.75C17.5 20.579 17.079 21 15.25 21L8.75 21C6.922 21 6.5 20.579 6.5 18.75Z\",{\"s\":1}],[\"back\",\"M6.5 5.75C6.5 4.231 7.731 3 9.25 3L14.75 3C16.269 3 17.5 4.231 17.5 5.75L17.5 8.5L6.5 8.5ZM6.5 7.5L17.5 7.5L12.95 11.223C12.178 11.854 11.822 11.854 11.05 11.223Z\",{\"s\":1}],[\"deep\",\"M10.75 11.5L10 17.75M13.25 11.5L14 16.25\",{\"w\":1.75}],[\"glint\",\"M7.5 13.125C7.5 12.78 7.78 12.5 8.125 12.5L8.125 12.5C8.47 12.5 8.75 12.78 8.75 13.125L8.75 15.875C8.75 16.22 8.47 16.5 8.125 16.5L8.125 16.5C7.78 16.5 7.5 16.22 7.5 15.875Z\"]]})\n"
+    }
+  ]
+}

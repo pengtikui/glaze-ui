@@ -45,4 +45,4 @@ import { FeatureIcon } from '@/components/ui/feature-icon'
 
 ## 致谢
 
-画法、工具和分类参考了 [Kubai Icons](https://github.com/kubai087/kubai-icons)（MIT License，© 2026 Kubai087 and the Kubai Icons contributors），见 `NOTICE.md`。
+画法、工具和分类参考了 [Kubai Icons](https://github.com/kubai087/kubai-icons)（MIT License，© 2026 Kubai087 and the Kubai Icons contributors），见 `NOTICE.md`。扩充清单时对照了 Lucide（ISC）、Tabler Icons（MIT）和 Phosphor Icons（MIT）的图标名称与分类，图形没有使用它们的路径数据。

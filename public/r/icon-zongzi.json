@@ -1,0 +1,22 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "icon-zongzi",
+  "type": "registry:component",
+  "title": "ZongziIcon (粽子)",
+  "description": "粽子图标，节日与庆祝。",
+  "registryDependencies": [
+    "@glaze/glaze-icon"
+  ],
+  "categories": [
+    "icons",
+    "celebration"
+  ],
+  "files": [
+    {
+      "path": "registry/glaze/icons/zongzi.tsx",
+      "type": "registry:component",
+      "target": "components/icons/zongzi.tsx",
+      "content": "// 粽子。由 glaze-icons/export.mjs 生成，不要手改；图形源文件在 glaze-icons/icons/。\nimport { createGlazeIcon } from '@/lib/glaze-icon'\n\nexport const ZongziIcon = createGlazeIcon({\"name\":\"zongzi\",\"hue\":\"rose\",\"layers\":[[\"back\",\"M8.666 6.88C11.375 1.614 12.625 1.614 15.334 6.88L19.225 14.441C21.968 19.771 21.218 21 15.224 21L8.776 21C2.782 21 2.032 19.771 4.775 14.441Z\",{\"s\":1}],[\"body\",\"M8.225 7.736C11.293 1.774 12.186 1.934 12.994 8.59L14.5 21L7.95 21C3.057 21 2.158 19.526 4.397 15.176Z\",{\"s\":1}],[\"back\",\"M5.388 13.25L13.559 13.25L13.863 15.75L4.101 15.75Z\",{\"s\":1}],[\"body\",\"M13.681 14.25L19.127 14.25L20.413 16.75L13.984 16.75Z\"],[\"glint\",\"M9.477 9.159C9.634 8.852 10.01 8.73 10.317 8.886L10.317 8.886C10.625 9.043 10.747 9.419 10.591 9.727L10.023 10.841C9.866 11.148 9.49 11.27 9.183 11.114L9.183 11.114C8.875 10.957 8.753 10.581 8.909 10.273Z\"]]})\n"
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "icon-copyright",
+  "type": "registry:component",
+  "title": "CopyrightIcon (版权)",
+  "description": "版权图标，符号与数学。",
+  "registryDependencies": [
+    "@glaze/glaze-icon"
+  ],
+  "categories": [
+    "icons",
+    "symbols"
+  ],
+  "files": [
+    {
+      "path": "registry/glaze/icons/copyright.tsx",
+      "type": "registry:component",
+      "target": "components/icons/copyright.tsx",
+      "content": "// 版权。由 glaze-icons/export.mjs 生成，不要手改；图形源文件在 glaze-icons/icons/。\nimport { createGlazeIcon } from '@/lib/glaze-icon'\n\nexport const CopyrightIcon = createGlazeIcon({\"name\":\"copyright\",\"hue\":\"lilac\",\"layers\":[[\"back\",\"M14.652 14.652C13.187 16.116 10.813 16.116 9.348 14.652C7.884 13.187 7.884 10.813 9.348 9.348C10.813 7.884 13.187 7.884 14.652 9.348\",{\"w\":3}],[\"body\",\"M12 2C17.523 2 22 6.477 22 12C22 17.523 17.523 22 12 22C6.477 22 2 17.523 2 12C2 6.477 6.477 2 12 2ZM12 4.75C16.004 4.75 19.25 7.996 19.25 12C19.25 16.004 16.004 19.25 12 19.25C7.996 19.25 4.75 16.004 4.75 12C4.75 7.996 7.996 4.75 12 4.75Z\",{\"e\":1,\"s\":1}],[\"glint\",\"M5.016 6.784C4.772 6.54 4.772 6.144 5.016 5.9L5.9 5.016C6.144 4.772 6.54 4.772 6.784 5.016L6.784 5.016C7.028 5.26 7.028 5.656 6.784 5.9L5.9 6.784C5.656 7.028 5.26 7.028 5.016 6.784Z\"]]})\n"
+    }
+  ]
+}

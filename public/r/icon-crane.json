@@ -1,0 +1,22 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "icon-crane",
+  "type": "registry:component",
+  "title": "CraneIcon (起重机)",
+  "description": "起重机图标，交通与出行。",
+  "registryDependencies": [
+    "@glaze/glaze-icon"
+  ],
+  "categories": [
+    "icons",
+    "transport"
+  ],
+  "files": [
+    {
+      "path": "registry/glaze/icons/crane.tsx",
+      "type": "registry:component",
+      "target": "components/icons/crane.tsx",
+      "content": "// 起重机。由 glaze-icons/export.mjs 生成，不要手改；图形源文件在 glaze-icons/icons/。\nimport { createGlazeIcon } from '@/lib/glaze-icon'\n\nexport const CraneIcon = createGlazeIcon({\"name\":\"crane\",\"hue\":\"sky\",\"layers\":[[\"back\",\"M17.5 7.5L17.5 13\",{\"w\":1.5}],[\"back\",\"M3 6.75C3 5.864 3.364 5.5 4.25 5.5L19.75 5.5C20.636 5.5 21 5.864 21 6.75L21 6.75C21 7.636 20.636 8 19.75 8L4.25 8C3.364 8 3 7.636 3 6.75ZM5 20C5 19.448 5.448 19 6 19L12 19C12.552 19 13 19.448 13 20L13 20C13 20.748 12.748 21 12 21L6 21C5.252 21 5 20.748 5 20Z\",{\"s\":1}],[\"body\",\"M7.25 5L10.75 5L10.75 20L7.25 20ZM7.25 5.5L8.386 3.878C8.885 3.164 9.115 3.164 9.614 3.878L10.75 5.5Z\",{\"s\":1}],[\"body\",\"M3 8L5.75 8L5.75 9.875C5.75 10.789 5.539 11 4.625 11L4.125 11C3.211 11 3 10.789 3 9.875ZM15 14C15 12.781 15.281 12.5 16.5 12.5L18.5 12.5C19.719 12.5 20 12.781 20 14L20 15.5C20 16.719 19.719 17 18.5 17L16.5 17C15.281 17 15 16.719 15 15.5Z\",{\"s\":1}],[\"glint\",\"M8 10.625C8 10.28 8.28 10 8.625 10L8.625 10C8.97 10 9.25 10.28 9.25 10.625L9.25 13.375C9.25 13.72 8.97 14 8.625 14L8.625 14C8.28 14 8 13.72 8 13.375Z\"]]})\n"
+    }
+  ]
+}

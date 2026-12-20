@@ -3,7 +3,7 @@
   "name": "icon-badminton",
   "type": "registry:component",
   "title": "BadmintonIcon (羽毛球)",
-  "description": "羽毛球图标，运动与游戏。",
+  "description": "羽毛球图标，运动与健身。",
   "registryDependencies": [
     "@glaze/glaze-icon"
   ],

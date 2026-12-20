@@ -1,0 +1,22 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "icon-check",
+  "type": "registry:component",
+  "title": "CheckIcon (对勾)",
+  "description": "对勾图标，通用界面。",
+  "registryDependencies": [
+    "@glaze/glaze-icon"
+  ],
+  "categories": [
+    "icons",
+    "interface"
+  ],
+  "files": [
+    {
+      "path": "registry/glaze/icons/check.tsx",
+      "type": "registry:component",
+      "target": "components/icons/check.tsx",
+      "content": "// 对勾。由 glaze-icons/export.mjs 生成，不要手改；图形源文件在 glaze-icons/icons/。\nimport { createGlazeIcon } from '@/lib/glaze-icon'\n\nexport const CheckIcon = createGlazeIcon({\"name\":\"check\",\"hue\":\"sky\",\"layers\":[[\"back\",\"M2.659 11.159C3.538 10.28 4.962 10.28 5.841 11.159L10.841 16.159C11.72 17.038 11.72 18.462 10.841 19.341L10.841 19.341C9.962 20.22 8.538 20.22 7.659 19.341L2.659 14.341C1.78 13.462 1.78 12.038 2.659 11.159Z\",{\"s\":1}],[\"body\",\"M7.733 19.412C6.815 18.574 6.75 17.151 7.588 16.233L18.088 4.733C18.926 3.815 20.349 3.75 21.267 4.588L21.267 4.588C22.185 5.426 22.25 6.849 21.412 7.767L10.912 19.267C10.074 20.185 8.651 20.25 7.733 19.412Z\",{\"s\":1}],[\"glint\",\"M15.02 10.392C14.765 10.16 14.747 9.764 14.98 9.509L16.497 7.848C16.73 7.593 17.125 7.575 17.38 7.808L17.38 7.808C17.635 8.04 17.653 8.436 17.42 8.691L15.903 10.352C15.67 10.607 15.275 10.625 15.02 10.392Z\"]]})\n"
+    }
+  ]
+}

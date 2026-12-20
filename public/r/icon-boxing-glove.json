@@ -3,7 +3,7 @@
   "name": "icon-boxing-glove",
   "type": "registry:component",
   "title": "BoxingGloveIcon (拳击手套)",
-  "description": "拳击手套图标，运动与游戏。",
+  "description": "拳击手套图标，运动与健身。",
   "registryDependencies": [
     "@glaze/glaze-icon"
   ],

@@ -1,0 +1,22 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "icon-climbing",
+  "type": "registry:component",
+  "title": "ClimbingIcon (攀岩)",
+  "description": "攀岩图标，运动与健身。",
+  "registryDependencies": [
+    "@glaze/glaze-icon"
+  ],
+  "categories": [
+    "icons",
+    "sports"
+  ],
+  "files": [
+    {
+      "path": "registry/glaze/icons/climbing.tsx",
+      "type": "registry:component",
+      "target": "components/icons/climbing.tsx",
+      "content": "// 攀岩。由 glaze-icons/export.mjs 生成，不要手改；图形源文件在 glaze-icons/icons/。\nimport { createGlazeIcon } from '@/lib/glaze-icon'\n\nexport const ClimbingIcon = createGlazeIcon({\"name\":\"climbing\",\"hue\":\"coral\",\"layers\":[[\"body\",\"M6.735 5.941C7.56 2.738 8.512 2 11.819 2L12.181 2C15.488 2 16.44 2.738 17.265 5.941L19.056 12.897C20.674 19.18 18.488 22 12 22L12 22C5.512 22 3.326 19.18 4.944 12.897ZM10.161 6.461C10.403 5.42 10.931 5 12 5L12 5C13.069 5 13.597 5.42 13.839 6.461L15.676 14.373C16.33 17.191 14.893 19 12 19L12 19C9.107 19 7.67 17.191 8.324 14.373Z\",{\"e\":1,\"s\":1}],[\"back\",\"M14.657 10.437C14.424 9.241 14.647 8.911 15.843 8.679L17.07 8.44C18.267 8.208 18.596 8.43 18.829 9.627L19.592 13.553C19.825 14.75 19.602 15.079 18.406 15.312L17.179 15.55C15.982 15.783 15.653 15.561 15.42 14.364Z\",{\"s\":1}],[\"glint\",\"M6.699 10.53C6.771 10.193 7.103 9.977 7.44 10.049L7.44 10.049C7.778 10.121 7.993 10.453 7.922 10.79L7.35 13.48C7.278 13.818 6.946 14.033 6.609 13.961L6.609 13.961C6.271 13.89 6.055 13.558 6.127 13.22Z\"]]})\n"
+    }
+  ]
+}

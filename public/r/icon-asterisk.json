@@ -1,0 +1,22 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "icon-asterisk",
+  "type": "registry:component",
+  "title": "AsteriskIcon (星号)",
+  "description": "星号图标，符号与数学。",
+  "registryDependencies": [
+    "@glaze/glaze-icon"
+  ],
+  "categories": [
+    "icons",
+    "symbols"
+  ],
+  "files": [
+    {
+      "path": "registry/glaze/icons/asterisk.tsx",
+      "type": "registry:component",
+      "target": "components/icons/asterisk.tsx",
+      "content": "// 星号。由 glaze-icons/export.mjs 生成，不要手改；图形源文件在 glaze-icons/icons/。\nimport { createGlazeIcon } from '@/lib/glaze-icon'\n\nexport const AsteriskIcon = createGlazeIcon({\"name\":\"asterisk\",\"hue\":\"lilac\",\"layers\":[[\"back\",\"M17.154 6.426C18.23 5.805 19.606 6.174 20.227 7.25L20.227 7.25C20.849 8.326 20.48 9.702 19.404 10.324L6.846 17.574C5.77 18.195 4.394 17.826 3.773 16.75L3.773 16.75C3.151 15.674 3.52 14.298 4.596 13.676ZM4.596 10.324C3.52 9.702 3.151 8.326 3.773 7.25L3.773 7.25C4.394 6.174 5.77 5.805 6.846 6.426L19.404 13.676C20.48 14.298 20.849 15.674 20.227 16.75L20.227 16.75C19.606 17.826 18.23 18.195 17.154 17.574Z\",{\"s\":1}],[\"body\",\"M9.75 4.75C9.75 3.507 10.757 2.5 12 2.5L12 2.5C13.243 2.5 14.25 3.507 14.25 4.75L14.25 19.25C14.25 20.493 13.243 21.5 12 21.5L12 21.5C10.757 21.5 9.75 20.493 9.75 19.25Z\",{\"s\":1}],[\"glint\",\"M10.75 5.125C10.75 4.78 11.03 4.5 11.375 4.5L11.375 4.5C11.72 4.5 12 4.78 12 5.125L12 6.875C12 7.22 11.72 7.5 11.375 7.5L11.375 7.5C11.03 7.5 10.75 7.22 10.75 6.875Z\"]]})\n"
+    }
+  ]
+}

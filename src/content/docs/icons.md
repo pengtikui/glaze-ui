@@ -16,7 +16,7 @@ order: 4
 | 图标库 | **Phosphor Icons**（MIT）`@phosphor-icons/react` | **Glaze Icons** 釉面图标 `@/components/icons/<名字>` |
 | 组件 | 直接用；需要底色时套 [`<ItemIcon />`](/docs/components/item-icon) | [`<FeatureIcon />`](/docs/components/feature-icon) |
 
-全部 802 个釉面图标可以在[图标页](/icons)搜索、预览和复制代码。
+全部 1430 个釉面图标可以在[图标页](/icons)搜索、预览和复制代码。
 
 ## 安装
 
@@ -100,4 +100,4 @@ export function Example() {
 
 ## 致谢
 
-Glaze Icons 的画法、生产工具和图标分类参考了 [Kubai Icons](https://github.com/kubai087/kubai-icons)（MIT License，© 2026 Kubai087 and the Kubai Icons contributors）。图形按 Glaze 的规范重新绘制，许可证原文见仓库 `glaze-icons/NOTICE.md`。
+Glaze Icons 的画法、生产工具和图标分类参考了 [Kubai Icons](https://github.com/kubai087/kubai-icons)（MIT License，© 2026 Kubai087 and the Kubai Icons contributors）。图形按 Glaze 的规范重新绘制，扩充图标清单时对照了 [Lucide](https://lucide.dev)（ISC）、[Tabler Icons](https://tabler.io/icons)（MIT）和 [Phosphor Icons](https://phosphoricons.com)（MIT）的图标名称与分类，图形没有使用它们的路径数据。许可证原文见仓库 `glaze-icons/NOTICE.md`。

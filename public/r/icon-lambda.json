@@ -1,0 +1,22 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "icon-lambda",
+  "type": "registry:component",
+  "title": "LambdaIcon (λ)",
+  "description": "λ图标，符号与数学。",
+  "registryDependencies": [
+    "@glaze/glaze-icon"
+  ],
+  "categories": [
+    "icons",
+    "symbols"
+  ],
+  "files": [
+    {
+      "path": "registry/glaze/icons/lambda.tsx",
+      "type": "registry:component",
+      "target": "components/icons/lambda.tsx",
+      "content": "// λ。由 glaze-icons/export.mjs 生成，不要手改；图形源文件在 glaze-icons/icons/。\nimport { createGlazeIcon } from '@/lib/glaze-icon'\n\nexport const LambdaIcon = createGlazeIcon({\"name\":\"lambda\",\"hue\":\"lilac\",\"layers\":[[\"back\",\"M9.386 11.422C9.885 10.673 10.118 10.671 10.628 11.413L12.441 14.05C12.692 14.416 12.688 14.581 12.417 14.933L8.313 20.268C7.855 20.863 7.577 21 6.827 21L5.375 21C4.032 21 3.573 20.141 4.317 19.024Z\",{\"s\":1}],[\"body\",\"M3 4.625C3 3.435 3.435 3 4.625 3L6.993 3C8.218 3 8.669 3.226 9.4 4.209L20.482 19.095C21.212 20.076 20.748 21 19.525 21L18.096 21C17.327 21 17.045 20.858 16.588 20.239L6.925 7.163C6.376 6.421 6.037 6.25 5.115 6.25L4.625 6.25C3.435 6.25 3 5.815 3 4.625Z\",{\"s\":1}],[\"glint\",\"M9.587 9.138C9.39 8.855 9.46 8.465 9.744 8.268L9.744 8.268C10.027 8.071 10.417 8.141 10.614 8.425L11.613 9.862C11.81 10.145 11.74 10.535 11.456 10.732L11.456 10.732C11.173 10.929 10.783 10.859 10.586 10.575Z\"]]})\n"
+    }
+  ]
+}

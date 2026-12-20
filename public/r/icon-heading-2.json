@@ -1,0 +1,22 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "icon-heading-2",
+  "type": "registry:component",
+  "title": "Heading2Icon (二级标题)",
+  "description": "二级标题图标，文本与编辑。",
+  "registryDependencies": [
+    "@glaze/glaze-icon"
+  ],
+  "categories": [
+    "icons",
+    "text"
+  ],
+  "files": [
+    {
+      "path": "registry/glaze/icons/heading-2.tsx",
+      "type": "registry:component",
+      "target": "components/icons/heading-2.tsx",
+      "content": "// 二级标题。由 glaze-icons/export.mjs 生成，不要手改；图形源文件在 glaze-icons/icons/。\nimport { createGlazeIcon } from '@/lib/glaze-icon'\n\nexport const Heading2Icon = createGlazeIcon({\"name\":\"heading-2\",\"hue\":\"periwinkle\",\"layers\":[[\"back\",\"M5.5 10.25L9.5 10.25L9.5 13.75L5.5 13.75Z\",{\"s\":1}],[\"body\",\"M3 4.5C3 3.476 3.476 3 4.5 3L4.5 3C5.524 3 6 3.476 6 4.5L6 19.5C6 20.524 5.524 21 4.5 21L4.5 21C3.476 21 3 20.524 3 19.5ZM9 4.5C9 3.476 9.476 3 10.5 3L10.5 3C11.524 3 12 3.476 12 4.5L12 19.5C12 20.524 11.524 21 10.5 21L10.5 21C9.476 21 9 20.524 9 19.5Z\",{\"s\":1}],[\"back\",\"M15.077 10.268C15.331 9.319 16.171 8.645 17.152 8.602C18.133 8.559 19.028 9.158 19.364 10.08M19.364 10.08L14.85 19.75L19.9 19.75\",{\"w\":2.5}],[\"glint\",\"M3.875 5.625C3.875 5.28 4.155 5 4.5 5L4.5 5C4.845 5 5.125 5.28 5.125 5.625L5.125 8.375C5.125 8.72 4.845 9 4.5 9L4.5 9C4.155 9 3.875 8.72 3.875 8.375Z\"]]})\n"
+    }
+  ]
+}

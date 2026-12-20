@@ -1,0 +1,22 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "icon-multimeter",
+  "type": "registry:component",
+  "title": "MultimeterIcon (万用表)",
+  "description": "万用表图标，工具与维修。",
+  "registryDependencies": [
+    "@glaze/glaze-icon"
+  ],
+  "categories": [
+    "icons",
+    "tools"
+  ],
+  "files": [
+    {
+      "path": "registry/glaze/icons/multimeter.tsx",
+      "type": "registry:component",
+      "target": "components/icons/multimeter.tsx",
+      "content": "// 万用表。由 glaze-icons/export.mjs 生成，不要手改；图形源文件在 glaze-icons/icons/。\nimport { createGlazeIcon } from '@/lib/glaze-icon'\n\nexport const MultimeterIcon = createGlazeIcon({\"name\":\"multimeter\",\"hue\":\"lemon\",\"layers\":[[\"back\",\"M4 8C4 3.124 5.124 2 10 2L14 2C18.876 2 20 3.124 20 8L20 16C20 20.876 18.876 22 14 22L10 22C5.124 22 4 20.876 4 16Z\",{\"s\":1}],[\"body\",\"M6 7.75C6 4.703 6.703 4 9.75 4L14.25 4C17.298 4 18 4.703 18 7.75L18 16.25C18 19.298 17.298 20 14.25 20L9.75 20C6.703 20 6 19.298 6 16.25Z\",{\"s\":1}],[\"paper\",\"M8 8.25C8 6.422 8.422 6 10.25 6L13.75 6C15.579 6 16 6.422 16 8.25L16 8.25C16 10.079 15.579 10.5 13.75 10.5L10.25 10.5C8.422 10.5 8 10.079 8 8.25Z\"],[\"back\",\"M12 12C13.657 12 15 13.343 15 15C15 16.657 13.657 18 12 18C10.343 18 9 16.657 9 15C9 13.343 10.343 12 12 12Z\",{\"s\":1}],[\"deep\",\"M12 15L10.75 13.75\",{\"w\":1.75}],[\"glint\",\"M7 12.625C7 12.28 7.28 12 7.625 12L7.625 12C7.97 12 8.25 12.28 8.25 12.625L8.25 15.375C8.25 15.72 7.97 16 7.625 16L7.625 16C7.28 16 7 15.72 7 15.375Z\"]]})\n"
+    }
+  ]
+}

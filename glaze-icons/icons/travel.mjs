@@ -299,7 +299,7 @@ export default {
     ],
   },
   igloo: {
-    zh: '冰屋', key: 'wide', cat: 'travel', words: ['冰屋', '雪屋', '极地', '冬季', 'igloo'],
+    zh: '冰屋', key: 'wide', cat: 'buildings', words: ['冰屋', '雪屋', '极地', '冬季', 'igloo'],
     layers: [
       L(raw(['M', 2, 19], ['C', 2, 10.5, 5.5, 5, 10.5, 5], ['C', 15.5, 5, 19, 10.5, 19, 19], ['L', 2, 19]), 'body'),
       L(rr(13, 11.5, 9, 7.5, [3.75, 3.75, 0, 0]), 'back'),
@@ -308,7 +308,7 @@ export default {
     ],
   },
   castle: {
-    zh: '城堡', key: 'square', cat: 'travel', words: ['城堡', '古堡', '宫殿', '景点', 'castle'],
+    zh: '城堡', key: 'square', cat: 'buildings', words: ['城堡', '古堡', '宫殿', '景点', 'castle'],
     layers: [
       L(join(
         rr(3, 5, 5, 16, 0), rr(3, 3, 1.75, 2.5, [0.5, 0.5, 0, 0]), rr(6.25, 3, 1.75, 2.5, [0.5, 0.5, 0, 0]),
@@ -320,7 +320,7 @@ export default {
     ],
   },
   hotel: {
-    zh: '酒店', key: 'portrait', cat: 'travel', words: ['酒店', '宾馆', '住宿', '民宿', 'hotel'],
+    zh: '酒店', key: 'portrait', cat: 'buildings', words: ['酒店', '宾馆', '住宿', '民宿', 'hotel'],
     layers: [
       L(rr(5, 4, 14, 18, 0), 'body'),
       L(rr(4, 2, 16, 3.5, [1.5, 1.5, 1, 1]), 'back'),
@@ -330,7 +330,7 @@ export default {
     ],
   },
   museum: {
-    zh: '博物馆', key: 'square', cat: 'travel', words: ['博物馆', '展馆', '美术馆', '展览', 'museum'],
+    zh: '博物馆', key: 'square', cat: 'buildings', words: ['博物馆', '展馆', '美术馆', '展览', 'museum'],
     layers: [
       L(poly([[12, 2.5], [21, 7], [21, 9], [3, 9], [3, 7]], [1, 0.5, 0, 0, 0.5]), 'back'),
       L(join(rr(5.5, 9, 3, 8.5, 0), rr(10.5, 9, 3, 8.5, 0), rr(15.5, 9, 3, 8.5, 0)), 'body'),
@@ -339,7 +339,7 @@ export default {
     ],
   },
   pyramid: {
-    zh: '金字塔', key: 'landscape', cat: 'travel', words: ['金字塔', '埃及', '古迹', '沙漠', 'pyramid'],
+    zh: '金字塔', key: 'landscape', cat: 'buildings', words: ['金字塔', '埃及', '古迹', '沙漠', 'pyramid'],
     layers: [
       L(poly([[17, 9], [18.5, 20], [12, 20]], [0.75, 0, 0.5]), 'body'),
       L(poly([[17, 9], [22, 20], [18.5, 20]], [0.75, 0.5, 0]), 'back'),
@@ -349,7 +349,7 @@ export default {
     ],
   },
   lighthouse: {
-    zh: '灯塔', key: 'square', cat: 'travel', words: ['灯塔', '海岸', '航标', '指引', 'lighthouse'],
+    zh: '灯塔', key: 'square', cat: 'buildings', words: ['灯塔', '海岸', '航标', '指引', 'lighthouse'],
     layers: [
       L(join(poly([[11, 6.25], [3, 3], [3, 9]], [0, 0.75, 0.75]), poly([[13, 6.25], [21, 9], [21, 3]], [0, 0.75, 0.75]), rr(9.5, 3, 5, 2.75, [2.5, 2.5, 0, 0])), 'back'),
       L(rr(9.5, 5.5, 5, 3.75, 0), 'body'),

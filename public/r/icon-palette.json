@@ -1,0 +1,22 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "icon-palette",
+  "type": "registry:component",
+  "title": "PaletteIcon (调色板)",
+  "description": "调色板图标，工具与维修。",
+  "registryDependencies": [
+    "@glaze/glaze-icon"
+  ],
+  "categories": [
+    "icons",
+    "tools"
+  ],
+  "files": [
+    {
+      "path": "registry/glaze/icons/palette.tsx",
+      "type": "registry:component",
+      "target": "components/icons/palette.tsx",
+      "content": "// 调色板。由 glaze-icons/export.mjs 生成，不要手改；图形源文件在 glaze-icons/icons/。\nimport { createGlazeIcon } from '@/lib/glaze-icon'\n\nexport const PaletteIcon = createGlazeIcon({\"name\":\"palette\",\"hue\":\"lemon\",\"layers\":[[\"body\",\"M12 4C17.5 4 22 7 22 11.5C22 14 20 15 18 15C15.5 15 15 17 15.5 18.25C16 19.5 14.5 20 12 20C6 20 2 16.5 2 12C2 7.5 6.5 4 12 4Z\",{\"s\":1}],[\"back\",\"M7 8.25C7.967 8.25 8.75 9.033 8.75 10C8.75 10.967 7.967 11.75 7 11.75C6.033 11.75 5.25 10.967 5.25 10C5.25 9.033 6.033 8.25 7 8.25ZM12 6C12.967 6 13.75 6.783 13.75 7.75C13.75 8.717 12.967 9.5 12 9.5C11.033 9.5 10.25 8.717 10.25 7.75C10.25 6.783 11.033 6 12 6Z\",{\"s\":1}],[\"paper\",\"M17 7.75C17.967 7.75 18.75 8.533 18.75 9.5C18.75 10.467 17.967 11.25 17 11.25C16.033 11.25 15.25 10.467 15.25 9.5C15.25 8.533 16.033 7.75 17 7.75Z\"],[\"glint\",\"M4 11.625C4 11.28 4.28 11 4.625 11L4.625 11C4.97 11 5.25 11.28 5.25 11.625L5.25 13.375C5.25 13.72 4.97 14 4.625 14L4.625 14C4.28 14 4 13.72 4 13.375Z\"]]})\n"
+    }
+  ]
+}

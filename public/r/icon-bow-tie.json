@@ -1,0 +1,22 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "icon-bow-tie",
+  "type": "registry:component",
+  "title": "BowTieIcon (领结)",
+  "description": "领结图标，服饰与美妆。",
+  "registryDependencies": [
+    "@glaze/glaze-icon"
+  ],
+  "categories": [
+    "icons",
+    "fashion"
+  ],
+  "files": [
+    {
+      "path": "registry/glaze/icons/bow-tie.tsx",
+      "type": "registry:component",
+      "target": "components/icons/bow-tie.tsx",
+      "content": "// 领结。由 glaze-icons/export.mjs 生成，不要手改；图形源文件在 glaze-icons/icons/。\nimport { createGlazeIcon } from '@/lib/glaze-icon'\n\nexport const BowTieIcon = createGlazeIcon({\"name\":\"bow-tie\",\"hue\":\"lilac\",\"layers\":[[\"body\",\"M2.5 8.702C2.5 5.534 4.162 4.673 6.75 6.5L11 9.5L11 14.5L6.75 17.5C4.162 19.327 2.5 18.466 2.5 15.298ZM21.5 8.702C21.5 5.534 19.838 4.673 17.25 6.5L13 9.5L13 14.5L17.25 17.5C19.838 19.327 21.5 18.466 21.5 15.298Z\",{\"s\":1}],[\"back\",\"M9 11.375C9 9.242 9.492 8.75 11.625 8.75L12.375 8.75C14.508 8.75 15 9.242 15 11.375L15 12.625C15 14.758 14.508 15.25 12.375 15.25L11.625 15.25C9.492 15.25 9 14.758 9 12.625Z\",{\"s\":1}],[\"glint\",\"M4 9.125C4 8.78 4.28 8.5 4.625 8.5L4.625 8.5C4.97 8.5 5.25 8.78 5.25 9.125L5.25 11.375C5.25 11.72 4.97 12 4.625 12L4.625 12C4.28 12 4 11.72 4 11.375Z\"]]})\n"
+    }
+  ]
+}

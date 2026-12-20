@@ -1,0 +1,22 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "icon-triangle",
+  "type": "registry:component",
+  "title": "TriangleIcon (三角形)",
+  "description": "三角形图标，基础几何。",
+  "registryDependencies": [
+    "@glaze/glaze-icon"
+  ],
+  "categories": [
+    "icons",
+    "shapes"
+  ],
+  "files": [
+    {
+      "path": "registry/glaze/icons/triangle.tsx",
+      "type": "registry:component",
+      "target": "components/icons/triangle.tsx",
+      "content": "// 三角形。由 glaze-icons/export.mjs 生成，不要手改；图形源文件在 glaze-icons/icons/。\nimport { createGlazeIcon } from '@/lib/glaze-icon'\n\nexport const TriangleIcon = createGlazeIcon({\"name\":\"triangle\",\"hue\":\"lilac\",\"layers\":[[\"back\",\"M9.998 5.503C11.625 2.331 12.375 2.331 14.002 5.503L20.219 17.623C21.585 20.286 21.21 20.9 18.217 20.9L5.783 20.9C2.79 20.9 2.415 20.286 3.781 17.623Z\",{\"s\":1}],[\"body\",\"M10.248 5.015C11.672 2.24 12.328 2.24 13.752 5.015L19.192 15.62C20.387 17.95 20.059 18.487 17.44 18.487L6.56 18.487C3.941 18.487 3.613 17.95 4.808 15.62Z\",{\"s\":1}],[\"glint\",\"M8.717 11.935C8.409 11.778 8.288 11.402 8.445 11.094L9.242 9.536C9.399 9.229 9.776 9.107 10.083 9.265L10.083 9.265C10.391 9.422 10.512 9.798 10.355 10.106L9.558 11.664C9.401 11.971 9.024 12.093 8.717 11.935Z\"]]})\n"
+    }
+  ]
+}

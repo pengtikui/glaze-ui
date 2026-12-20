@@ -3,7 +3,7 @@
   "name": "icon-dumbbell",
   "type": "registry:component",
   "title": "DumbbellIcon (哑铃)",
-  "description": "哑铃图标，运动与游戏。",
+  "description": "哑铃图标，运动与健身。",
   "registryDependencies": [
     "@glaze/glaze-icon"
   ],

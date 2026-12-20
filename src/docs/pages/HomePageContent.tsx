@@ -532,7 +532,7 @@ export function HomePageContent({ counts, featuredPages, featuredBlocks }: HomeP
             {/* 4. White Live Animated Icons Tile (1×1) */}
             <Tile size="s" tone="white" className="justify-between gap-3">
               <div className="flex items-center justify-between">
-                <span className="text-[13px] font-bold text-glaze-n900">802 图标</span>
+                <span className="text-[13px] font-bold text-glaze-n900">1430 图标</span>
                 <a
                   href="/icons"
                   className="inline-flex items-center gap-0.5 text-[12px] font-semibold text-glaze-periwinkle-700 no-underline hover:underline"
@@ -832,7 +832,7 @@ export function HomePageContent({ counts, featuredPages, featuredBlocks }: HomeP
             <div className="flex flex-col gap-0.5">
               <div className="flex items-baseline gap-2">
                 <span className="font-glaze-display text-[22px] font-semibold text-glaze-sky-900">
-                  802
+                  1430
                 </span>
                 <span className="font-glaze-display text-[16px] font-semibold text-glaze-n900">
                   图标

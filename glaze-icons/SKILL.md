@@ -14,7 +14,7 @@ description: 为 Glaze 绘制釉面风格的大图标（FeatureIcon 里用的图
 - `manifest.json`：要有的图标清单（名字、分类，带徽标的另有 base 和 badge）。新增图标先在这里加一行。
 - `icons/`：图标源文件，按分类分文件（`devices.mjs`、`food.mjs`……），`icons/index.mjs` 自动读取本目录下所有文件。
 - `icons/badged.mjs` 与 `badges.mjs`：带徽标的变体，由原图标拼成，不单独画。
-- `categories.mjs`：26 个分类与默认颜色。
+- `categories.mjs`：34 个分类与默认颜色。
 - `check.mjs`：自检，输出 `findings.md` 和 `sheet.png`。
 - `gallery.mjs`：总览页。
 - `export.mjs`：导出到 `registry/glaze/icons/*.tsx` 和 `public/data/glaze-icons.json`。

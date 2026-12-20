@@ -1,0 +1,22 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "icon-chart-spline",
+  "type": "registry:component",
+  "title": "ChartSplineIcon (曲线图)",
+  "description": "曲线图图标，图表与数据。",
+  "registryDependencies": [
+    "@glaze/glaze-icon"
+  ],
+  "categories": [
+    "icons",
+    "charts"
+  ],
+  "files": [
+    {
+      "path": "registry/glaze/icons/chart-spline.tsx",
+      "type": "registry:component",
+      "target": "components/icons/chart-spline.tsx",
+      "content": "// 曲线图。由 glaze-icons/export.mjs 生成，不要手改；图形源文件在 glaze-icons/icons/。\nimport { createGlazeIcon } from '@/lib/glaze-icon'\n\nexport const ChartSplineIcon = createGlazeIcon({\"name\":\"chart-spline\",\"hue\":\"aqua\",\"layers\":[[\"back\",\"M3 4.25C3 3.56 3.56 3 4.25 3L4.25 3C4.94 3 5.5 3.56 5.5 4.25L5.5 21L4.25 21C3.56 21 3 20.44 3 19.75ZM3 18.5L19.75 18.5C20.44 18.5 21 19.06 21 19.75L21 19.75C21 20.44 20.44 21 19.75 21L4.25 21C3.56 21 3 20.44 3 19.75Z\",{\"s\":1}],[\"body\",\"M8.75 15C11 7.5 13.5 7.5 14.5 11.5C15.5 15 17.5 9 19.25 4.75\",{\"w\":3.25}],[\"glint\",\"M9.925 11.527C9.605 11.398 9.451 11.034 9.58 10.714L9.861 10.018C9.99 9.698 10.355 9.543 10.675 9.673L10.675 9.673C10.995 9.802 11.149 10.166 11.02 10.486L10.739 11.182C10.61 11.502 10.245 11.657 9.925 11.527Z\"]]})\n"
+    }
+  ]
+}

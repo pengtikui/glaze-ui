@@ -1,0 +1,22 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "icon-baby",
+  "type": "registry:component",
+  "title": "BabyIcon (婴儿)",
+  "description": "婴儿图标，人物与角色。",
+  "registryDependencies": [
+    "@glaze/glaze-icon"
+  ],
+  "categories": [
+    "icons",
+    "people"
+  ],
+  "files": [
+    {
+      "path": "registry/glaze/icons/baby.tsx",
+      "type": "registry:component",
+      "target": "components/icons/baby.tsx",
+      "content": "// 婴儿。由 glaze-icons/export.mjs 生成，不要手改；图形源文件在 glaze-icons/icons/。\nimport { createGlazeIcon } from '@/lib/glaze-icon'\n\nexport const BabyIcon = createGlazeIcon({\"name\":\"baby\",\"hue\":\"peach\",\"layers\":[[\"back\",\"M4 18.25C4 16.179 5.679 14.5 7.75 14.5L16.25 14.5C18.321 14.5 20 16.179 20 18.25L20 19C20 21.438 19.438 22 17 22L7 22C4.562 22 4 21.438 4 19Z\",{\"s\":1}],[\"body\",\"M12 5C15.314 5 18 7.686 18 11C18 14.314 15.314 17 12 17C8.686 17 6 14.314 6 11C6 7.686 8.686 5 12 5Z\",{\"s\":1}],[\"back\",\"M12.189 5.311C11.766 4.887 11.635 4.253 11.856 3.696C12.077 3.14 12.608 2.768 13.206 2.751C13.805 2.733 14.356 3.073 14.609 3.616\",{\"w\":1.75}],[\"glint\",\"M7.9 8.875C7.9 8.53 8.18 8.25 8.525 8.25L8.525 8.25C8.87 8.25 9.15 8.53 9.15 8.875L9.15 10.625C9.15 10.97 8.87 11.25 8.525 11.25L8.525 11.25C8.18 11.25 7.9 10.97 7.9 10.625Z\"]]})\n"
+    }
+  ]
+}

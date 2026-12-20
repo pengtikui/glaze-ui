@@ -3,13 +3,13 @@
   "name": "icon-wind-turbine",
   "type": "registry:component",
   "title": "WindTurbineIcon (风力发电)",
-  "description": "风力发电图标，自然与植物。",
+  "description": "风力发电图标，能源与环保。",
   "registryDependencies": [
     "@glaze/glaze-icon"
   ],
   "categories": [
     "icons",
-    "nature"
+    "energy"
   ],
   "files": [
     {

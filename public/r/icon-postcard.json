@@ -1,0 +1,22 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "icon-postcard",
+  "type": "registry:component",
+  "title": "PostcardIcon (明信片)",
+  "description": "明信片图标，沟通与消息。",
+  "registryDependencies": [
+    "@glaze/glaze-icon"
+  ],
+  "categories": [
+    "icons",
+    "communication"
+  ],
+  "files": [
+    {
+      "path": "registry/glaze/icons/postcard.tsx",
+      "type": "registry:component",
+      "target": "components/icons/postcard.tsx",
+      "content": "// 明信片。由 glaze-icons/export.mjs 生成，不要手改；图形源文件在 glaze-icons/icons/。\nimport { createGlazeIcon } from '@/lib/glaze-icon'\n\nexport const PostcardIcon = createGlazeIcon({\"name\":\"postcard\",\"hue\":\"lilac\",\"layers\":[[\"body\",\"M2 8.5C2 4.843 2.843 4 6.5 4L17.5 4C21.157 4 22 4.843 22 8.5L22 15.5C22 19.157 21.157 20 17.5 20L6.5 20C2.843 20 2 19.157 2 15.5Z\",{\"s\":1}],[\"paper\",\"M15 8.5C15 7.281 15.281 7 16.5 7L17.75 7C18.969 7 19.25 7.281 19.25 8.5L19.25 10.5C19.25 11.719 18.969 12 17.75 12L16.5 12C15.281 12 15 11.719 15 10.5Z\"],[\"deep\",\"M5.5 11.5L11.5 11.5\",{\"w\":1.75}],[\"deep\",\"M5.5 15.5L9.5 15.5\",{\"w\":1.75}],[\"back\",\"M13 16C13 15.448 13.448 15 14 15L18 15C18.552 15 19 15.448 19 16L19 16C19 16.552 18.552 17 18 17L14 17C13.448 17 13 16.552 13 16Z\"],[\"glint\",\"M4.5 6.625C4.5 6.28 4.78 6 5.125 6L7.375 6C7.72 6 8 6.28 8 6.625L8 6.625C8 6.97 7.72 7.25 7.375 7.25L5.125 7.25C4.78 7.25 4.5 6.97 4.5 6.625Z\"]]})\n"
+    }
+  ]
+}

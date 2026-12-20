@@ -3,13 +3,13 @@
   "name": "icon-dice",
   "type": "registry:component",
   "title": "DiceIcon (骰子)",
-  "description": "骰子图标，运动与游戏。",
+  "description": "骰子图标，游戏与娱乐。",
   "registryDependencies": [
     "@glaze/glaze-icon"
   ],
   "categories": [
     "icons",
-    "sports"
+    "games"
   ],
   "files": [
     {

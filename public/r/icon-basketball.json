@@ -3,7 +3,7 @@
   "name": "icon-basketball",
   "type": "registry:component",
   "title": "BasketballIcon (篮球)",
-  "description": "篮球图标，运动与游戏。",
+  "description": "篮球图标，运动与健身。",
   "registryDependencies": [
     "@glaze/glaze-icon"
   ],

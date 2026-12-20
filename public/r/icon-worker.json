@@ -1,0 +1,22 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "icon-worker",
+  "type": "registry:component",
+  "title": "WorkerIcon (工人)",
+  "description": "工人图标，人物与角色。",
+  "registryDependencies": [
+    "@glaze/glaze-icon"
+  ],
+  "categories": [
+    "icons",
+    "people"
+  ],
+  "files": [
+    {
+      "path": "registry/glaze/icons/worker.tsx",
+      "type": "registry:component",
+      "target": "components/icons/worker.tsx",
+      "content": "// 工人。由 glaze-icons/export.mjs 生成，不要手改；图形源文件在 glaze-icons/icons/。\nimport { createGlazeIcon } from '@/lib/glaze-icon'\n\nexport const WorkerIcon = createGlazeIcon({\"name\":\"worker\",\"hue\":\"peach\",\"layers\":[[\"back\",\"M4 19.25C4 17.731 5.231 16.5 6.75 16.5L17.25 16.5C18.769 16.5 20 17.731 20 19.25L20 19.25C20 21.355 19.355 22 17.25 22L6.75 22C4.645 22 4 21.355 4 19.25Z\",{\"s\":1}],[\"body\",\"M12 7.5C14.071 7.5 15.75 9.179 15.75 11.25C15.75 13.321 14.071 15 12 15C9.929 15 8.25 13.321 8.25 11.25C8.25 9.179 9.929 7.5 12 7.5Z\",{\"s\":1}],[\"body\",\"M6.5 5.5C6.5 3.567 8.067 2 10 2L14 2C15.933 2 17.5 3.567 17.5 5.5L17.5 9L6.5 9Z\",{\"s\":1}],[\"back\",\"M10.75 3.25C10.75 2.56 11.31 2 12 2L12 2C12.69 2 13.25 2.56 13.25 3.25L13.25 8.5L10.75 8.5ZM4 8.875C4 8.254 4.504 7.75 5.125 7.75L18.875 7.75C19.496 7.75 20 8.254 20 8.875L20 8.875C20 9.496 19.496 10 18.875 10L5.125 10C4.504 10 4 9.496 4 8.875Z\",{\"s\":1}],[\"glint\",\"M8 5.125C8 4.78 8.28 4.5 8.625 4.5L8.625 4.5C8.97 4.5 9.25 4.78 9.25 5.125L9.25 6.125C9.25 6.47 8.97 6.75 8.625 6.75L8.625 6.75C8.28 6.75 8 6.47 8 6.125Z\"]]})\n"
+    }
+  ]
+}

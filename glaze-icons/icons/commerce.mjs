@@ -155,7 +155,7 @@ export default {
     ],
   },
   handbag: {
-    zh: '手提包', key: 'landscape', cat: 'commerce', words: ['手提包', '女包', '包包', '时尚', '配饰', 'handbag'],
+    zh: '手提包', key: 'landscape', cat: 'fashion', words: ['手提包', '女包', '包包', '时尚', '配饰', 'handbag'],
     layers: [
       S(arc(12, 9.5, 4.5, 180, 360), 'back', 2),
       L(poly([[5.5, 9], [18.5, 9], [23.1, 20], [0.9, 20]], [1.5, 1.5, 3, 3]), 'body'),

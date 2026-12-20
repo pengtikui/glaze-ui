@@ -58,7 +58,7 @@ const DOC_ITEMS: SearchIndexItem[] = [
     id: 'page-icons-gallery',
     group: '文档',
     title: '图标库',
-    subtitle: '802 个釉面图标',
+    subtitle: '1430 个釉面图标',
     to: '/icons',
     keywords: ['icons', 'glaze-icons', 'gallery', 'svg', '图标库', '釉面'],
   },

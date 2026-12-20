@@ -8,7 +8,7 @@
 | 卡片 | 160 | 放进 4 列栅格的指标、图表、列表、社交和金融卡片 |
 | 区块 | 25 | 登录、数据表、看板、定价这类拼好的界面片段 |
 | 页面 | 19 | 能直接运行的整页：后台、邮件、日程、交易终端等 |
-| 图标 | 802 | Glaze 釉面图标（`glaze-icons/`），配合 `<FeatureIcon />` 使用 |
+| 图标 | 1430 | Glaze 釉面图标（`glaze-icons/`），配合 `<FeatureIcon />` 使用 |
 
 另外还有：
 
@@ -80,7 +80,7 @@ pnpm run deploy           # 构建并 wrangler deploy 到 Cloudflare Workers
 - `/cards` — 160 张卡片（单独预览 `/view/cards/:slug`）
 - `/blocks` — 25 个区块（单独预览 `/view/blocks/:slug`）
 - `/pages` — 19 个页面（单独预览 `/view/pages/:slug`）
-- `/icons` — 802 个釉面图标
+- `/icons` — 1430 个釉面图标
 
 ---
 

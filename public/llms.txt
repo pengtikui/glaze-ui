@@ -18,7 +18,7 @@
 - [160 Specialized Cards Catalog](/llms/cards.md): Complete index of S/W/T/L/F Bento cards (`/cards`).
 - [25 Reusable Business Blocks](/llms/blocks.md): Composite multi-component business modules (`/blocks`).
 - [19 Full Application Pages](/llms/pages.md): End-to-end pages and their standalone preview routes (`/pages`).
-- [802 Glaze Icons](/llms/icons.md): Every icon name for `<FeatureIcon>`, grouped by category (`/icons`).
+- [1430 Glaze Icons](/llms/icons.md): Every icon name for `<FeatureIcon>`, grouped by category (`/icons`).
 
 ## Components — Primitives & Layout (布局与基础)
 

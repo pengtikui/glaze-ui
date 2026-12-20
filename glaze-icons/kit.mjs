@@ -136,6 +136,9 @@ export function rot(shape, deg, cx = 12, cy = 12) {
 /** 平移。 */
 export const move = (shape, dx, dy) => map(shape, (x, y) => [x + dx, y + dy]);
 
+/** 以 (cx, cy) 为中心缩放，k 为横向倍数，ky 为纵向倍数（默认同 k）。倍数须为正，负数会让形状反向、并入 join 时变成空洞。 */
+export const scale = (shape, k, cx = 12, cy = 12, ky = k) => map(shape, (x, y) => [cx + (x - cx) * k, cy + (y - cy) * ky]);
+
 /** 左右镜像，默认以画布中线为轴。 */
 export function flip(shape, cx = 12) {
   const m = map(shape, (x, y) => [2 * cx - x, y]);

@@ -3,7 +3,7 @@
   "name": "icon-tennis-ball",
   "type": "registry:component",
   "title": "TennisBallIcon (网球)",
-  "description": "网球图标，运动与游戏。",
+  "description": "网球图标，运动与健身。",
   "registryDependencies": [
     "@glaze/glaze-icon"
   ],

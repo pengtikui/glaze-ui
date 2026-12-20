@@ -1,0 +1,22 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "icon-blood-drop",
+  "type": "registry:component",
+  "title": "BloodDropIcon (血液)",
+  "description": "血液图标，健康与医疗。",
+  "registryDependencies": [
+    "@glaze/glaze-icon"
+  ],
+  "categories": [
+    "icons",
+    "health"
+  ],
+  "files": [
+    {
+      "path": "registry/glaze/icons/blood-drop.tsx",
+      "type": "registry:component",
+      "target": "components/icons/blood-drop.tsx",
+      "content": "// 血液。由 glaze-icons/export.mjs 生成，不要手改；图形源文件在 glaze-icons/icons/。\nimport { createGlazeIcon } from '@/lib/glaze-icon'\n\nexport const BloodDropIcon = createGlazeIcon({\"name\":\"blood-drop\",\"hue\":\"rose\",\"layers\":[[\"back\",\"M12 2C14.1 6.55 19 9.75 19 15C19 18.866 15.866 22 12 22C8.134 22 5 18.866 5 15C5 9.75 9.9 6.55 12 2Z\",{\"s\":1}],[\"body\",\"M11 2.9C12.8 6.96 17 10 17 14.5C17 17.814 14.314 20.5 11 20.5C7.686 20.5 5 17.814 5 14.5C5 10 9.2 6.96 11 2.9Z\",{\"s\":1}],[\"paper\",\"M10.5 13.09C10.5 12.407 10.657 12.25 11.34 12.25L11.66 12.25C12.343 12.25 12.5 12.407 12.5 13.09L12.5 16.91C12.5 17.593 12.343 17.75 11.66 17.75L11.34 17.75C10.657 17.75 10.5 17.593 10.5 16.91ZM8.75 14.84C8.75 14.157 8.907 14 9.59 14L13.41 14C14.093 14 14.25 14.157 14.25 14.84L14.25 15.16C14.25 15.843 14.093 16 13.41 16L9.59 16C8.907 16 8.75 15.843 8.75 15.16Z\"],[\"glint\",\"M7 11.125C7 10.78 7.28 10.5 7.625 10.5L7.625 10.5C7.97 10.5 8.25 10.78 8.25 11.125L8.25 12.375C8.25 12.72 7.97 13 7.625 13L7.625 13C7.28 13 7 12.72 7 12.375Z\"]]})\n"
+    }
+  ]
+}

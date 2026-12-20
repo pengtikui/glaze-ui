@@ -1,0 +1,22 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "icon-sunglasses",
+  "type": "registry:component",
+  "title": "SunglassesIcon (墨镜)",
+  "description": "墨镜图标，服饰与美妆。",
+  "registryDependencies": [
+    "@glaze/glaze-icon"
+  ],
+  "categories": [
+    "icons",
+    "fashion"
+  ],
+  "files": [
+    {
+      "path": "registry/glaze/icons/sunglasses.tsx",
+      "type": "registry:component",
+      "target": "components/icons/sunglasses.tsx",
+      "content": "// 墨镜。由 glaze-icons/export.mjs 生成，不要手改；图形源文件在 glaze-icons/icons/。\nimport { createGlazeIcon } from '@/lib/glaze-icon'\n\nexport const SunglassesIcon = createGlazeIcon({\"name\":\"sunglasses\",\"hue\":\"lilac\",\"layers\":[[\"back\",\"M3 9L4.75 5.5M21 9L19.25 5.5\",{\"w\":2}],[\"back\",\"M2 9.375C2 8.616 2.616 8 3.375 8L20.625 8C21.384 8 22 8.616 22 9.375L22 9.375C22 10.134 21.384 10.75 20.625 10.75L3.375 10.75C2.616 10.75 2 10.134 2 9.375Z\",{\"s\":1}],[\"body\",\"M2.25 10.25C2.25 9.641 2.391 9.5 3 9.5L9.929 9.5C10.596 9.5 10.736 9.653 10.676 10.318L10.331 14.11C10.265 14.833 10.161 15.142 9.776 15.758L8.545 17.728C7.944 18.69 7.384 19 6.25 19L6.25 19C5.116 19 4.556 18.69 3.955 17.728L2.82 15.912C2.357 15.171 2.25 14.799 2.25 13.925ZM21.75 10.25C21.75 9.641 21.61 9.5 21 9.5L14.071 9.5C13.404 9.5 13.264 9.653 13.324 10.318L13.669 14.11C13.735 14.833 13.839 15.142 14.224 15.758L15.455 17.728C16.056 18.69 16.616 19 17.75 19L17.75 19C18.884 19 19.444 18.69 20.045 17.728L21.18 15.912C21.643 15.171 21.75 14.799 21.75 13.925Z\",{\"s\":1}],[\"glint\",\"M4.25 12.125C4.25 11.78 4.53 11.5 4.875 11.5L4.875 11.5C5.22 11.5 5.5 11.78 5.5 12.125L5.5 13.875C5.5 14.22 5.22 14.5 4.875 14.5L4.875 14.5C4.53 14.5 4.25 14.22 4.25 13.875Z\"]]})\n"
+    }
+  ]
+}

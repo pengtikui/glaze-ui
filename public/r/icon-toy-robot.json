@@ -3,13 +3,13 @@
   "name": "icon-toy-robot",
   "type": "registry:component",
   "title": "ToyRobotIcon (玩具机器人)",
-  "description": "玩具机器人图标，运动与游戏。",
+  "description": "玩具机器人图标，游戏与娱乐。",
   "registryDependencies": [
     "@glaze/glaze-icon"
   ],
   "categories": [
     "icons",
-    "sports"
+    "games"
   ],
   "files": [
     {

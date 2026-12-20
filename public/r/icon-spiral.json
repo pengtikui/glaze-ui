@@ -1,0 +1,22 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "icon-spiral",
+  "type": "registry:component",
+  "title": "SpiralIcon (螺旋)",
+  "description": "螺旋图标，基础几何。",
+  "registryDependencies": [
+    "@glaze/glaze-icon"
+  ],
+  "categories": [
+    "icons",
+    "shapes"
+  ],
+  "files": [
+    {
+      "path": "registry/glaze/icons/spiral.tsx",
+      "type": "registry:component",
+      "target": "components/icons/spiral.tsx",
+      "content": "// 螺旋。由 glaze-icons/export.mjs 生成，不要手改；图形源文件在 glaze-icons/icons/。\nimport { createGlazeIcon } from '@/lib/glaze-icon'\n\nexport const SpiralIcon = createGlazeIcon({\"name\":\"spiral\",\"hue\":\"lilac\",\"layers\":[[\"back\",\"M13.382 9.22C13.871 8.833 14.51 8.786 15.039 9.097C15.568 9.408 15.9 10.026 15.9 10.701C15.9 13.134 14.154 15.107 12 15.107C9.846 15.107 8.1 13.134 8.1 10.701\",{\"w\":3}],[\"body\",\"M8.1 10.701C8.1 6.831 10.876 3.695 14.3 3.695C17.724 3.695 20.5 6.831 20.5 10.701C20.5 16.005 16.694 20.305 12 20.305C7.306 20.305 3.5 16.005 3.5 10.701\",{\"w\":3}],[\"glint\",\"M13.05 3.7C13.05 3.355 13.33 3.075 13.675 3.075L14.925 3.075C15.27 3.075 15.55 3.355 15.55 3.7L15.55 3.7C15.55 4.045 15.27 4.325 14.925 4.325L13.675 4.325C13.33 4.325 13.05 4.045 13.05 3.7Z\"]]})\n"
+    }
+  ]
+}

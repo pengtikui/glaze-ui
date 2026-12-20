@@ -1,0 +1,22 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "icon-text-select",
+  "type": "registry:component",
+  "title": "TextSelectIcon (选中文本)",
+  "description": "选中文本图标，文本与编辑。",
+  "registryDependencies": [
+    "@glaze/glaze-icon"
+  ],
+  "categories": [
+    "icons",
+    "text"
+  ],
+  "files": [
+    {
+      "path": "registry/glaze/icons/text-select.tsx",
+      "type": "registry:component",
+      "target": "components/icons/text-select.tsx",
+      "content": "// 选中文本。由 glaze-icons/export.mjs 生成，不要手改；图形源文件在 glaze-icons/icons/。\nimport { createGlazeIcon } from '@/lib/glaze-icon'\n\nexport const TextSelectIcon = createGlazeIcon({\"name\":\"text-select\",\"hue\":\"periwinkle\",\"layers\":[[\"back\",\"M3 11.5C3 9.062 3.562 8.5 6 8.5L14.5 8.5C16.938 8.5 17.5 9.062 17.5 11.5L17.5 12.5C17.5 14.938 16.938 15.5 14.5 15.5L6 15.5C3.562 15.5 3 14.938 3 12.5Z\",{\"s\":1}],[\"paper\",\"M5 12C5 11.172 5.672 10.5 6.5 10.5L13 10.5C13.829 10.5 14.5 11.172 14.5 12L14.5 12C14.5 12.829 13.829 13.5 13 13.5L6.5 13.5C5.672 13.5 5 12.829 5 12Z\"],[\"body\",\"M3 4.5C3 3.672 3.672 3 4.5 3L11 3C11.829 3 12.5 3.672 12.5 4.5L12.5 4.5C12.5 5.329 11.829 6 11 6L4.5 6C3.672 6 3 5.329 3 4.5ZM3 19.5C3 18.672 3.672 18 4.5 18L11 18C11.829 18 12.5 18.672 12.5 19.5L12.5 19.5C12.5 20.329 11.829 21 11 21L4.5 21C3.672 21 3 20.329 3 19.5ZM16.25 4L18.75 4L18.75 20L16.25 20ZM14.25 4.25C14.25 3.56 14.81 3 15.5 3L19.5 3C20.19 3 20.75 3.56 20.75 4.25L20.75 4.25C20.75 4.94 20.19 5.5 19.5 5.5L15.5 5.5C14.81 5.5 14.25 4.94 14.25 4.25ZM14.25 19.75C14.25 19.06 14.81 18.5 15.5 18.5L19.5 18.5C20.19 18.5 20.75 19.06 20.75 19.75L20.75 19.75C20.75 20.44 20.19 21 19.5 21L15.5 21C14.81 21 14.25 20.44 14.25 19.75Z\",{\"s\":1}],[\"glint\",\"M4.5 4.5C4.5 4.155 4.78 3.875 5.125 3.875L7.875 3.875C8.22 3.875 8.5 4.155 8.5 4.5L8.5 4.5C8.5 4.845 8.22 5.125 7.875 5.125L5.125 5.125C4.78 5.125 4.5 4.845 4.5 4.5Z\"]]})\n"
+    }
+  ]
+}

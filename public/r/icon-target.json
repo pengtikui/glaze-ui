@@ -3,7 +3,7 @@
   "name": "icon-target",
   "type": "registry:component",
   "title": "TargetIcon (靶心)",
-  "description": "靶心图标，运动与游戏。",
+  "description": "靶心图标，运动与健身。",
   "registryDependencies": [
     "@glaze/glaze-icon"
   ],

@@ -200,7 +200,7 @@ export default {
     ],
   },
   building: {
-    zh: '楼房', key: 'portrait', cat: 'home', words: ['楼房', '公寓', '住宅楼', '城市', 'building'],
+    zh: '楼房', key: 'portrait', cat: 'buildings', words: ['楼房', '公寓', '住宅楼', '城市', 'building'],
     layers: [
       L(rr(5, 3.5, 14, 18.5, [1.5, 1.5, 0, 0]), 'body'),
       L(rr(4, 2, 16, 3, 1.5), 'back'),
@@ -210,7 +210,7 @@ export default {
     ],
   },
   'building-office': {
-    zh: '办公楼', key: 'tall', cat: 'home', words: ['办公楼', '写字楼', '公司', '总部', 'office building'],
+    zh: '办公楼', key: 'tall', cat: 'buildings', words: ['办公楼', '写字楼', '公司', '总部', 'office building'],
     layers: [
       L(rr(12.5, 8, 6.5, 14, [0, 2, 0, 0]), 'back'),
       L(rr(5, 2, 9.5, 20, [2.5, 2.5, 0, 0]), 'body'),
@@ -220,7 +220,7 @@ export default {
     ],
   },
   school: {
-    zh: '学校', key: 'square', cat: 'home', words: ['学校', '校园', '教育', '上学', 'school'],
+    zh: '学校', key: 'square', cat: 'buildings', words: ['学校', '校园', '教育', '上学', 'school'],
     layers: [
       L(join(rr(11.25, 3, 1.5, 5, 0), poly([[12.5, 3], [16.5, 4.25], [12.5, 5.5]], [0, 0.5, 0])), 'back'),
       L(join(rr(3, 13, 18, 8, [1.5, 1.5, 0, 0]), rr(7.5, 9.5, 9, 6, 0)), 'body'),
@@ -231,7 +231,7 @@ export default {
     ],
   },
   hospital: {
-    zh: '医院', key: 'square', cat: 'home', words: ['医院', '诊所', '急诊', '看病', 'hospital'],
+    zh: '医院', key: 'square', cat: 'buildings', words: ['医院', '诊所', '急诊', '看病', 'hospital'],
     layers: [
       L(rr(3, 9, 18, 12, [2, 2, 0, 0]), 'body'),
       L(rr(7, 3, 10, 9, [2.5, 2.5, 0, 0]), 'back'),
@@ -241,7 +241,7 @@ export default {
     ],
   },
   factory: {
-    zh: '工厂', key: 'square', cat: 'home', words: ['工厂', '厂房', '车间', '生产', 'factory'],
+    zh: '工厂', key: 'square', cat: 'buildings', words: ['工厂', '厂房', '车间', '生产', 'factory'],
     layers: [
       L(rr(5.5, 3, 3.5, 10, [1, 1, 0, 0]), 'back'),
       L(poly([[3, 9], [9, 12.5], [9, 9], [15, 12.5], [15, 9], [21, 12.5], [21, 21], [3, 21]], [1, 0, 1, 0, 1, 0, 2, 2]), 'body'),
@@ -250,7 +250,7 @@ export default {
     ],
   },
   warehouse: {
-    zh: '仓库', key: 'landscape', cat: 'home', words: ['仓库', '库房', '仓储', '物流', '库存', 'warehouse'],
+    zh: '仓库', key: 'landscape', cat: 'buildings', words: ['仓库', '库房', '仓储', '物流', '库存', 'warehouse'],
     layers: [
       L(rr(3.5, 8, 17, 12, 0), 'body'),
       L(poly([[12, 4], [22, 8.5], [22, 10.5], [2, 10.5], [2, 8.5]], [1, 0.75, 0.75, 0.75, 0.75]), 'back'),
@@ -270,7 +270,7 @@ export default {
     ],
   },
   barn: {
-    zh: '谷仓', key: 'square', cat: 'home', words: ['谷仓', '农场', '粮仓', '牧场', '乡村', 'barn'],
+    zh: '谷仓', key: 'square', cat: 'buildings', words: ['谷仓', '农场', '粮仓', '牧场', '乡村', 'barn'],
     layers: [
       L(poly([[12, 3], [18, 6.25], [21, 11], [21, 21], [3, 21], [3, 11], [6, 6.25]], [1.5, 1.25, 1, 0, 0, 1, 1.25]), 'body'),
       L(rr(10.25, 7.5, 3.5, 3, 0.75), 'paper'),
@@ -397,7 +397,7 @@ export default {
     ],
   },
   hanger: {
-    zh: '衣架', key: 'wide', cat: 'home', words: ['衣架', '挂衣', '衣帽间', '晾衣', 'hanger'],
+    zh: '衣架', key: 'wide', cat: 'fashion', words: ['衣架', '挂衣', '衣帽间', '晾衣', 'hanger'],
     layers: [
       S(join(line([12, 10.5], [12, 9.375]), arc(12, 7.625, 1.75, 90, 360)), 'back', 1.75),
       L(poly([[12, 9.75], [22, 16.5], [22, 19], [2, 19], [2, 16.5]], [1, 1, 1, 1, 1]), 'body', { cut: [poly([[12, 13.25], [16.75, 16.5], [7.25, 16.5]], [0.75, 0.5, 0.5])] }),

@@ -1,0 +1,22 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "icon-barcode-scanner",
+  "type": "registry:component",
+  "title": "BarcodeScannerIcon (扫码枪)",
+  "description": "扫码枪图标，商业与金融。",
+  "registryDependencies": [
+    "@glaze/glaze-icon"
+  ],
+  "categories": [
+    "icons",
+    "commerce"
+  ],
+  "files": [
+    {
+      "path": "registry/glaze/icons/barcode-scanner.tsx",
+      "type": "registry:component",
+      "target": "components/icons/barcode-scanner.tsx",
+      "content": "// 扫码枪。由 glaze-icons/export.mjs 生成，不要手改；图形源文件在 glaze-icons/icons/。\nimport { createGlazeIcon } from '@/lib/glaze-icon'\n\nexport const BarcodeScannerIcon = createGlazeIcon({\"name\":\"barcode-scanner\",\"hue\":\"lemon\",\"layers\":[[\"back\",\"M3 14.25C3 13.641 3.141 13.5 3.75 13.5L4 13.5C4.61 13.5 4.75 13.641 4.75 14.25L4.75 20.25C4.75 20.86 4.61 21 4 21L3.75 21C3.141 21 3 20.86 3 20.25ZM6.25 14.25C6.25 13.641 6.391 13.5 7 13.5L8.25 13.5C8.86 13.5 9 13.641 9 14.25L9 20.25C9 20.86 8.86 21 8.25 21L7 21C6.391 21 6.25 20.86 6.25 20.25ZM10.5 14.25C10.5 13.641 10.641 13.5 11.25 13.5L11.5 13.5C12.11 13.5 12.25 13.641 12.25 14.25L12.25 20.25C12.25 20.86 12.11 21 11.5 21L11.25 21C10.641 21 10.5 20.86 10.5 20.25Z\",{\"s\":1}],[\"back\",\"M14.294 7.416L18.206 6.584L20.285 16.366C20.515 17.446 19.825 18.508 18.745 18.738L18.745 18.738C17.664 18.967 16.602 18.278 16.373 17.197Z\",{\"s\":1}],[\"body\",\"M8.132 10.103C7.374 8.476 8.078 6.542 9.704 5.784L16.049 2.825C17.675 2.067 19.609 2.77 20.368 4.397L20.368 4.397C21.126 6.024 20.422 7.958 18.796 8.716L12.451 11.675C10.825 12.433 8.891 11.73 8.132 10.103Z\",{\"s\":1}],[\"glint\",\"M9.817 7.8C9.671 7.487 9.807 7.115 10.119 6.969L12.612 5.807C12.925 5.661 13.296 5.797 13.442 6.109L13.442 6.109C13.588 6.422 13.453 6.794 13.14 6.94L10.648 8.102C10.335 8.248 9.963 8.113 9.817 7.8Z\"]]})\n"
+    }
+  ]
+}

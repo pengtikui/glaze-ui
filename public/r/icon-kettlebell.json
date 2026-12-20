@@ -3,7 +3,7 @@
   "name": "icon-kettlebell",
   "type": "registry:component",
   "title": "KettlebellIcon (壶铃)",
-  "description": "壶铃图标，运动与游戏。",
+  "description": "壶铃图标，运动与健身。",
   "registryDependencies": [
     "@glaze/glaze-icon"
   ],

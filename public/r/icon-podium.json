@@ -3,7 +3,7 @@
   "name": "icon-podium",
   "type": "registry:component",
   "title": "PodiumIcon (领奖台)",
-  "description": "领奖台图标，运动与游戏。",
+  "description": "领奖台图标，运动与健身。",
   "registryDependencies": [
     "@glaze/glaze-icon"
   ],

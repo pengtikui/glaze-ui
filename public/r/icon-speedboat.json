@@ -1,0 +1,22 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "icon-speedboat",
+  "type": "registry:component",
+  "title": "SpeedboatIcon (快艇)",
+  "description": "快艇图标，交通与出行。",
+  "registryDependencies": [
+    "@glaze/glaze-icon"
+  ],
+  "categories": [
+    "icons",
+    "transport"
+  ],
+  "files": [
+    {
+      "path": "registry/glaze/icons/speedboat.tsx",
+      "type": "registry:component",
+      "target": "components/icons/speedboat.tsx",
+      "content": "// 快艇。由 glaze-icons/export.mjs 生成，不要手改；图形源文件在 glaze-icons/icons/。\nimport { createGlazeIcon } from '@/lib/glaze-icon'\n\nexport const SpeedboatIcon = createGlazeIcon({\"name\":\"speedboat\",\"hue\":\"sky\",\"layers\":[[\"back\",\"M2 10.75C2 9.393 2.393 9 3.75 9L5.5 9L5.5 13.5L3.75 13.5C2.393 13.5 2 13.107 2 11.75ZM2.75 12L4.5 12L4.5 18.125C4.5 18.608 4.108 19 3.625 19L3.625 19C3.142 19 2.75 18.608 2.75 18.125Z\",{\"s\":1}],[\"back\",\"M8.5 10.5L11.18 5.586C11.44 5.11 11.625 5 12.168 5L13.18 5C14.05 5 14.26 5.2 14.303 6.069L14.5 10Z\",{\"s\":1}],[\"body\",\"M3.744 11.963C3.546 10.774 3.774 10.451 4.961 10.24L20.176 7.531C22.146 7.181 22.364 7.496 21.34 9.215L18.091 14.669C17.204 16.157 16.601 16.5 14.869 16.5L6.406 16.5C4.857 16.5 4.441 16.148 4.187 14.62Z\",{\"s\":1}],[\"glint\",\"M6 12.375C6 12.03 6.28 11.75 6.625 11.75L9.375 11.75C9.72 11.75 10 12.03 10 12.375L10 12.375C10 12.72 9.72 13 9.375 13L6.625 13C6.28 13 6 12.72 6 12.375Z\"]]})\n"
+    }
+  ]
+}

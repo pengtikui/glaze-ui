@@ -1,0 +1,22 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "icon-power-plant",
+  "type": "registry:component",
+  "title": "PowerPlantIcon (发电厂)",
+  "description": "发电厂图标，能源与环保。",
+  "registryDependencies": [
+    "@glaze/glaze-icon"
+  ],
+  "categories": [
+    "icons",
+    "energy"
+  ],
+  "files": [
+    {
+      "path": "registry/glaze/icons/power-plant.tsx",
+      "type": "registry:component",
+      "target": "components/icons/power-plant.tsx",
+      "content": "// 发电厂。由 glaze-icons/export.mjs 生成，不要手改；图形源文件在 glaze-icons/icons/。\nimport { createGlazeIcon } from '@/lib/glaze-icon'\n\nexport const PowerPlantIcon = createGlazeIcon({\"name\":\"power-plant\",\"hue\":\"mint\",\"layers\":[[\"back\",\"M5 4.75C5 3.393 5.393 3 6.75 3L6.75 3C8.107 3 8.5 3.393 8.5 4.75L8.5 12L5 12ZM10.5 7.25C10.5 5.893 10.893 5.5 12.25 5.5L12.25 5.5C13.607 5.5 14 5.893 14 7.25L14 12L10.5 12Z\",{\"s\":1}],[\"body\",\"M3 14C3 11.562 3.562 11 6 11L18 11C20.438 11 21 11.562 21 14L21 16.5C21 20.157 20.157 21 16.5 21L7.5 21C3.843 21 3 20.157 3 16.5Z\",{\"s\":1}],[\"paper\",\"M14.063 13.638C14.187 12.864 14.11 12.832 13.655 13.471L12.041 15.734C11.644 16.291 11.712 16.423 12.395 16.423L12.728 16.423C13.144 16.423 13.225 16.517 13.161 16.929L12.933 18.394C12.813 19.169 12.889 19.199 13.339 18.557L14.966 16.236C15.359 15.674 15.292 15.545 14.607 15.545L14.274 15.545C13.856 15.545 13.775 15.45 13.841 15.037Z\"],[\"glint\",\"M4.75 12.625C4.75 12.28 5.03 12 5.375 12L7.125 12C7.47 12 7.75 12.28 7.75 12.625L7.75 12.625C7.75 12.97 7.47 13.25 7.125 13.25L5.375 13.25C5.03 13.25 4.75 12.97 4.75 12.625Z\"]]})\n"
+    }
+  ]
+}

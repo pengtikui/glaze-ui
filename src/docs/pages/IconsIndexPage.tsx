@@ -864,7 +864,8 @@ export function IconsIndexPage({ hideHeader = false }: { hideHeader?: boolean } 
           >
             Kubai Icons
           </a>
-          （MIT License，© 2026 Kubai087 and the Kubai Icons contributors）
+          （MIT License，© 2026 Kubai087 and the Kubai Icons contributors）；图标清单对照了 Lucide、Tabler
+          Icons 和 Phosphor Icons
         </p>
       </main>
 

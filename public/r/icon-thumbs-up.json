@@ -1,0 +1,22 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "icon-thumbs-up",
+  "type": "registry:component",
+  "title": "ThumbsUpIcon (点赞)",
+  "description": "点赞图标，人物与角色。",
+  "registryDependencies": [
+    "@glaze/glaze-icon"
+  ],
+  "categories": [
+    "icons",
+    "people"
+  ],
+  "files": [
+    {
+      "path": "registry/glaze/icons/thumbs-up.tsx",
+      "type": "registry:component",
+      "target": "components/icons/thumbs-up.tsx",
+      "content": "// 点赞。由 glaze-icons/export.mjs 生成，不要手改；图形源文件在 glaze-icons/icons/。\nimport { createGlazeIcon } from '@/lib/glaze-icon'\n\nexport const ThumbsUpIcon = createGlazeIcon({\"name\":\"thumbs-up\",\"hue\":\"peach\",\"layers\":[[\"back\",\"M3 12.125C3 10.601 3.351 10.25 4.875 10.25L7 10.25L7 21L4.875 21C3.351 21 3 20.649 3 19.125Z\",{\"s\":1}],[\"body\",\"M8.371 4.842C8.629 3.627 9.824 2.851 11.04 3.109L11.04 3.109C12.255 3.368 13.031 4.562 12.773 5.778L11.629 11.158C11.371 12.373 10.176 13.149 8.96 12.891L8.96 12.891C7.745 12.632 6.969 11.438 7.227 10.222ZM7 12.5C7 10.672 7.422 10.25 9.25 10.25L15.75 10.25C20.017 10.25 21 11.234 21 15.5L21 15.75C21 20.017 20.017 21 15.75 21L7 21Z\",{\"s\":1}],[\"deep\",\"M14 13.75L18.25 13.75\",{\"w\":1.75}],[\"deep\",\"M14 17.25L18.25 17.25\",{\"w\":1.75}],[\"glint\",\"M9.25 7.125C9.25 6.78 9.53 6.5 9.875 6.5L9.875 6.5C10.22 6.5 10.5 6.78 10.5 7.125L10.5 8.875C10.5 9.22 10.22 9.5 9.875 9.5L9.875 9.5C9.53 9.5 9.25 9.22 9.25 8.875Z\"]]})\n"
+    }
+  ]
+}

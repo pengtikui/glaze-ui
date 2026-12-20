@@ -6,7 +6,7 @@ Glaze Icons 的画法规范、生产工具和图标分类参考了 Kubai Icons �
 - 许可：MIT License
 - 版权：Copyright (c) 2026 Kubai087 and the Kubai Icons contributors
 
-参考的内容包括：分层双色的图标结构、按图层组织的数据格式、徽标（加号、对勾、斜杠等）的组合方式，以及 26 个图标分类与图标清单（`manifest.json`）。Glaze Icons 的图形在 24 网格上按 `SPEC.md` 重新绘制，没有复制 Kubai Icons 的路径数据。
+参考的内容包括：分层双色的图标结构、按图层组织的数据格式、徽标（加号、对勾、斜杠等）的组合方式，以及最初的 26 个图标分类与图标清单（`manifest.json`）。Glaze Icons 的图形在 24 网格上按 `SPEC.md` 重新绘制，没有复制 Kubai Icons 的路径数据。
 
 以下是 Kubai Icons 的许可证原文：
 
@@ -33,3 +33,11 @@ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 ```
+
+## 扩充清单的参考
+
+后续新增的分类和图标，对照了以下开源图标库的图标名称和分类，用来找出常用但缺少的图标。只参考了名称和分类，图形按 `SPEC.md` 自行绘制，没有使用这些图标库的路径数据：
+
+- Lucide — <https://lucide.dev>，ISC License
+- Tabler Icons — <https://tabler.io/icons>，MIT License
+- Phosphor Icons — <https://phosphoricons.com>，MIT License
