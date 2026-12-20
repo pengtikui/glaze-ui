@@ -2951,7 +2951,7 @@ AI 追问时提供快捷选项与自定义输入，答完折叠为摘要。
 - Registry Deps: @glaze/style, @glaze/tokens, @glaze/topology, @glaze/topology-edge, @glaze/topology-group, @glaze/topology-node
 - When to use: 微服务依赖、云架构、数据管道等可平移缩放的交互式节点拓扑画布（配合 elkjs 自动布局）
 - Alternatives: SankeyChart (重点表达阶段之间的流量大小占比而非节点拓扑结构)；TreeView (纯树状层级列表，无需二维连线画布)
-- Keys: `Tab` 在拓扑节点与控制按钮间切换焦点 · `+ / - / 0` 缩放画布或重置视角
+- Keys: `Tab` 在节点、连线和工具栏按钮之间移动焦点 · `Enter / Space` 选中或取消选中当前节点、连线 · `Esc` 取消选中 · `Enter（搜索框内）` 跳到下一个命中的节点，Shift + Enter 跳到上一个
 
 **TopologyCanvas Props:**
 - `nodes: TopologyFlowNode[]` (required) — Topology nodes (including optional `topologyGroup` parent containers)
@@ -2963,6 +2963,12 @@ AI 追问时提供快捷选项与自定义输入，答完折叠为摘要。
 - `onSelectionChange: (selection: TopologySelection | null) => void` — Callback fired when selection changes
 - `traceOnSelect: boolean` — Automatically trace and highlight upstream/downstream paths on selection
 - `traceDirection: 'both' | 'upstream' | 'downstream'` — Direction of path tracing when an item is selected
+- `highlight: TopologyHighlight | null` — 高亮指定的节点和连线，其余弱化，优先于选中后的上下游追踪；可以直接传 `findTopologyPath` 的结果
+- `focusOnSelect: boolean` — 选中的节点不在可视范围内时，把视口移过去
+- `collapsibleGroups: boolean` — 分组标题上显示收起按钮
+- `collapsedGroupIds: string[]` — 已收起的分组（受控）
+- `defaultCollapsedGroupIds: string[]` — 初始收起的分组
+- `onCollapsedGroupIdsChange: (groupIds: string[]) => void` — 收起或展开分组时触发
 - `searchQuery: string` — Optional search keyword dimming non-matching nodes
 - `statusFilter: 'all' | Status` — Optional status filter ('all' | Status) dimming non-matching nodes
 - `nodeStatusOverrides: Map<string, Status>` — External status overrides for nodes (e.g. fault impact simulation)
@@ -2984,8 +2990,8 @@ AI 追问时提供快捷选项与自定义输入，答完折叠为摘要。
 
 服务器、数据库、网络设备等节点。
 - Install: `npx shadcn@latest add @glaze/topology-node`
-- Import: `import { TopologyKindIcon, TopologyNodeCard, TopologyNodeHeader, TopologyNodeIcon, TopologyNodeTitle, TopologyNodeDescription, TopologyNodeStatusDot, TopologyNodeMetrics, TopologyNodeMetric, TopologyNodeFooter, TopologyNodeBadge, TopologyNodeHandle, useTopologyNodeState, TopologyNode } from '@/components/ui/topology-node'`
-- Registry Deps: @glaze/hue-tag, @glaze/item-icon, @glaze/status-dot, @glaze/status-pill, @glaze/style, @glaze/tokens, @glaze/topology
+- Import: `import { TopologyKindIcon, TopologyNodeCard, TopologyNodeHeader, TopologyNodeIcon, TopologyNodeTitle, TopologyNodeDescription, TopologyNodeStatusDot, TopologyNodeMetrics, TopologyNodeMetric, TopologyNodeFooter, TopologyNodeBadge, TopologyNodeCount, TopologyNodeToolbar, TopologyNodeHandle, useTopologyNodeState, TopologyNode } from '@/components/ui/topology-node'`
+- Registry Deps: @glaze/count-badge, @glaze/hue-tag, @glaze/item-icon, @glaze/status-dot, @glaze/status-pill, @glaze/style, @glaze/tokens, @glaze/topology
 
 **TopologyKindIcon Props:**
 - `kind: TopologyNodeKind` = 'service'
@@ -3008,13 +3014,13 @@ AI 追问时提供快捷选项与自定义输入，答完折叠为摘要。
 **TopologyNodeHandle Props:**
 - `position: Position` — 默认按画布方向放在左右（LR）或上下（TB）
 
-**Data Attributes:** `data-kind` (节点语义类型（service | database | firewall | switch 等 18 种）), `data-status` (当前健康状态（normal | warning | error | info | disabled）), `data-selected` (节点处于选中高亮态), `data-dimmed` (链路追踪或过滤时弱化显示)
+**Data Attributes:** `data-kind` (节点语义类型（service | database | firewall | switch 等 26 种）), `data-status` (当前健康状态（normal | warning | error | info | disabled）), `data-selected` (节点处于选中高亮态), `data-dimmed` (链路追踪或过滤时弱化显示)
 
 ## TopologyGroup (拓扑分组) — `@glaze/topology-group`
 
 把节点框成一组，如 VPC、可用区、机柜。
 - Install: `npx shadcn@latest add @glaze/topology-group`
-- Import: `import { TopologyGroupSurface, TopologyGroupHeader, TopologyGroupBadge, TopologyGroupTitle, TopologyGroupDescription, TopologyGroupSummary, TopologyGroupContent, TopologyGroup } from '@/components/ui/topology-group'`
+- Import: `import { TopologyGroupSurface, TopologyGroupHeader, TopologyGroupCollapseTrigger, TopologyGroupBadge, TopologyGroupTitle, TopologyGroupDescription, TopologyGroupSummary, TopologyGroupContent, TopologyGroup } from '@/components/ui/topology-group'`
 - Registry Deps: @glaze/hue-tag, @glaze/status-dot, @glaze/style, @glaze/tokens, @glaze/topology
 
 **TopologyGroupSurface Props:**
@@ -3023,14 +3029,15 @@ AI 追问时提供快捷选项与自定义输入，答完折叠为摘要。
 - `status: Status` = 'normal' — 区域汇总状态，降级和故障时改用橙色、红色
 - `selected: boolean` = false — 选中
 - `dimmed: boolean` = false — 链路追踪或筛选时弱化
+- `collapsed: boolean` = false — 已收起：只剩标题栏
 
-**Data Attributes:** `data-kind` (分组类型（vpc | az | subnet | cluster | vlan | rack | zone）), `data-status` (区域汇总状态), `data-selected` (分组被选中高亮), `data-dimmed` (链路追踪或过滤时弱化显示)
+**Data Attributes:** `data-kind` (分组类型（vpc | az | subnet | cluster | vlan | rack | zone）), `data-status` (区域汇总状态), `data-collapsed` (分组已收起), `data-selected` (分组被选中高亮), `data-dimmed` (链路追踪或过滤时弱化显示)
 
 ## TopologyEdge (拓扑连线) — `@glaze/topology-edge`
 
-节点之间的连线，可显示状态和流量动画。
+节点之间的连线，带方向箭头、状态和流量动画。
 - Install: `npx shadcn@latest add @glaze/topology-edge`
-- Import: `import { TopologyEdgeLabel, useTopologyEdgeState, TopologyEdge } from '@/components/ui/topology-edge'`
+- Import: `import { TopologyEdgeLabel, useTopologyEdgeState, TopologyEdgeArrow, TopologyEdge } from '@/components/ui/topology-edge'`
 - Registry Deps: @glaze/style, @glaze/tokens, @glaze/topology
 
 **TopologyEdgeLabel Props:**
@@ -3040,13 +3047,18 @@ AI 追问时提供快捷选项与自定义输入，答完折叠为摘要。
 - `selected: boolean` = false — 选中
 - `dimmed: boolean` = false — 链路追踪或筛选时弱化
 
+**TopologyEdgeArrow Props:**
+- `x: number` (required) — 箭头尖端的画布坐标
+- `y: number` (required)
+- `angle: number` (required) — 朝向，单位度：0 朝右，90 朝下
+
 **Data Attributes:** `data-status` (链路健康状态（normal | warning | error | disabled）), `data-selected` (链路被选中高亮)
 
 ## TopologyControls (拓扑工具栏) — `@glaze/topology-controls`
 
 拓扑图的工具栏、图例和缩略图。
 - Install: `npx shadcn@latest add @glaze/topology-controls`
-- Import: `import { TopologyToolbar, TopologyToolbarGroup, TopologyToolbarSeparator, TopologyToolbarButton, TopologyToolbarSearch, TopologyToolbarStatusFilter, TopologyToolbarDirectionToggle, TopologyToolbarFlowToggle, TopologyToolbarZoom, TopologyLegend, TopologyLegendItem, TopologyMinimap } from '@/components/ui/topology-controls'`
+- Import: `import { TopologyToolbar, TopologyToolbarGroup, TopologyToolbarSeparator, TopologyToolbarButton, TopologyToolbarSearch, TopologyToolbarStatusFilter, TopologyToolbarDirectionToggle, TopologyToolbarFlowToggle, TopologyToolbarDensityToggle, TopologyToolbarCollapseToggle, TopologyToolbarZoom, TopologyLegend, TopologyLegendItem, TopologyMinimap } from '@/components/ui/topology-controls'`
 - Registry Deps: @glaze/button, @glaze/status-dot, @glaze/style, @glaze/tokens, @glaze/tooltip, @glaze/topology
 
 **TopologyToolbarButton Props:**
@@ -3067,6 +3079,9 @@ AI 追问时提供快捷选项与自定义输入，答完折叠为摘要。
 **TopologyToolbarFlowToggle Props:**
 - `onAnimateFlowChange: (animated: boolean) => void`
 - `size: 'sm' | 'icon'` = 'sm' — sm 带文字（中屏以上显示），icon 只有图标
+
+**TopologyToolbarDensityToggle Props:**
+- `onDensityChange: (density: 'compact' | 'detailed') => void`
 
 **TopologyLegendItem Props:**
 - `status: Status` — 用状态圆点做标记

@@ -19,6 +19,7 @@ import {
   TopologyLegend,
   TopologyMinimap,
   TopologyToolbar,
+  TopologyToolbarCollapseToggle,
   TopologyToolbarDirectionToggle,
   TopologyToolbarFlowToggle,
   TopologyToolbarGroup,
@@ -31,7 +32,7 @@ import { TopologyInspector } from '@/components/ui/topology-inspector'
 import type { Status } from '@/lib/tokens'
 import {
   computeFaultImpact,
-  isTopologyGroupNode,
+  summarizeTopologyStatus,
   type TopologyDirection,
   type TopologyFlowEdge,
   type TopologyFlowNode,
@@ -808,21 +809,11 @@ export function NetworkTopologyDemoPage() {
   )
 
   // Summary KPI stats
-  const summary = React.useMemo(() => {
-    let total = 0
-    let normal = 0
-    let warn = 0
-    let error = 0
-    for (const n of layoutNodes) {
-      if (isTopologyGroupNode(n)) continue
-      total += 1
-      const st = faultImpact.nodeStatuses.get(n.id) ?? n.data.status ?? 'normal'
-      if (st === 'error') error += 1
-      else if (st === 'warning') warn += 1
-      else normal += 1
-    }
-    return { total, normal, warn, error }
-  }, [layoutNodes, faultImpact])
+  const summary = React.useMemo(
+    () => summarizeTopologyStatus(layoutNodes, faultImpact.nodeStatuses),
+    [layoutNodes, faultImpact],
+  )
+  const healthyCount = summary.total - summary.warning - summary.error
 
   const handlePresetChange = (next: string) => {
     const key = next as PresetKey
@@ -892,12 +883,12 @@ export function NetworkTopologyDemoPage() {
           <div className="hidden items-center gap-3 rounded-full bg-glaze-n0 px-3.5 py-2 text-[12px] leading-[16px] font-semibold lg:flex">
             <span className="inline-flex items-center gap-1.5 text-glaze-mint-700">
               <StatusDot status="normal" size="sm" />
-              <span>{summary.normal} 正常</span>
+              <span>{healthyCount} 正常</span>
             </span>
-            {summary.warn > 0 && (
+            {summary.warning > 0 && (
               <span className="inline-flex items-center gap-1.5 text-glaze-peach-700">
                 <StatusDot status="warning" size="sm" />
-                <span>{summary.warn} 降级</span>
+                <span>{summary.warning} 降级</span>
               </span>
             )}
             {summary.error > 0 && (
@@ -966,14 +957,15 @@ export function NetworkTopologyDemoPage() {
             <TopologyToolbarSearch value={searchQuery} onValueChange={setSearchQuery} />
             <TopologyToolbarStatusFilter value={statusFilter} onValueChange={setStatusFilter} />
             <TopologyToolbarGroup>
-              <TopologyToolbarDirectionToggle onDirectionChange={setDirection} />
-              <TopologyToolbarFlowToggle onAnimateFlowChange={setAnimateFlow} />
+              <TopologyToolbarDirectionToggle size="icon" onDirectionChange={setDirection} />
+              <TopologyToolbarFlowToggle size="icon" onAnimateFlowChange={setAnimateFlow} />
+              <TopologyToolbarCollapseToggle />
             </TopologyToolbarGroup>
             <TopologyToolbarSeparator />
             <TopologyToolbarZoom />
           </TopologyToolbar>
 
-          <TopologyMinimap position="bottom-right" className="hidden md:block" />
+          <TopologyMinimap position="bottom-right" className="hidden xl:block" />
         </TopologyCanvas>
 
         {/* Floating Right-Side Observability Inspector (sheet overlay on mobile) */}

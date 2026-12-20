@@ -574,7 +574,7 @@ addRegistryItem(
     name: 'topology',
     type: 'registry:lib',
     title: 'Glaze Topology Data, ELK Layout & Trace Utils',
-    description: '拓扑图的数据模型、上下游追踪、故障影响计算和基于 elkjs 的自动布局。',
+    description: '拓扑图的数据模型、路径追踪、分组折叠、故障影响和自动布局。',
     dependencies: ['@xyflow/react', 'elkjs'],
     registryDependencies: [depRef('tokens')],
     categories: ['topology'],

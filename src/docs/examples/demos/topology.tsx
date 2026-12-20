@@ -1,9 +1,16 @@
 import * as React from 'react'
+import { ArrowClockwise, Power, TerminalWindow } from '@phosphor-icons/react'
+import { Button } from '@/components/ui/button'
+import { ItemIcon } from '@/components/ui/item-icon'
+import { SegmentedControl } from '@/components/ui/segmented-control'
 import { TopologyCanvas } from '@/components/ui/topology-canvas'
 import {
   TopologyLegend,
   TopologyMinimap,
   TopologyToolbar,
+  TopologyToolbarButton,
+  TopologyToolbarCollapseToggle,
+  TopologyToolbarDensityToggle,
   TopologyToolbarDirectionToggle,
   TopologyToolbarFlowToggle,
   TopologyToolbarGroup,
@@ -14,6 +21,7 @@ import {
 } from '@/components/ui/topology-controls'
 import {
   TopologyGroupBadge,
+  TopologyGroupCollapseTrigger,
   TopologyGroupContent,
   TopologyGroupDescription,
   TopologyGroupHeader,
@@ -34,15 +42,21 @@ import {
   TopologyNodeMetrics,
   TopologyNodeStatusDot,
   TopologyNodeTitle,
+  TopologyNodeToolbar,
+  TopologyKindIcon,
   useTopologyNodeState,
   type TopologyNodeProps,
 } from '@/components/ui/topology-node'
 import { StatusPill } from '@/components/ui/status-pill'
 import type { Status } from '@/lib/tokens'
 import {
+  TOPOLOGY_KIND_META,
+  computeFaultImpact,
+  findTopologyPath,
   type TopologyDirection,
   type TopologyFlowEdge,
   type TopologyFlowNode,
+  type TopologyNodeKind,
   type TopologySelection,
 } from '@/lib/topology'
 import type { ComponentDemoGroup } from '@/docs/examples/types'
@@ -233,6 +247,383 @@ function ControlsInteractiveDemo() {
     </div>
   )
 }
+
+// 下单链路：两个分组，用于折叠、路径和故障示例
+const ORDER_NODES: TopologyFlowNode[] = [
+  {
+    id: 'o-app',
+    type: 'topologyGroup',
+    position: { x: 0, y: 0 },
+    data: { label: '应用层', subtitle: '10.20.1.0/24', kind: 'subnet', hue: 'periwinkle' },
+  },
+  {
+    id: 'o-data',
+    type: 'topologyGroup',
+    position: { x: 0, y: 0 },
+    data: { label: '数据层', subtitle: '10.20.3.0/24', kind: 'subnet', hue: 'peach' },
+  },
+  {
+    id: 'o-gw',
+    type: 'topologyNode',
+    position: { x: 0, y: 0 },
+    data: { label: 'API 网关', subtitle: '10.20.0.10', kind: 'gateway', hue: 'sky' },
+  },
+  {
+    id: 'o-order',
+    type: 'topologyNode',
+    parentId: 'o-app',
+    position: { x: 0, y: 0 },
+    data: { label: '订单服务', subtitle: '8 个实例', kind: 'service', status: 'warning', alerts: 3 },
+  },
+  {
+    id: 'o-stock',
+    type: 'topologyNode',
+    parentId: 'o-app',
+    position: { x: 0, y: 0 },
+    data: { label: '库存服务', subtitle: '4 个实例', kind: 'service', hue: 'mint' },
+  },
+  {
+    id: 'o-pg',
+    type: 'topologyNode',
+    parentId: 'o-data',
+    position: { x: 0, y: 0 },
+    data: { label: '订单库', subtitle: 'PostgreSQL 16', kind: 'database' },
+  },
+  {
+    id: 'o-redis',
+    type: 'topologyNode',
+    parentId: 'o-data',
+    position: { x: 0, y: 0 },
+    data: { label: '库存缓存', subtitle: 'Redis · 6 分片', kind: 'cache' },
+  },
+  {
+    id: 'o-mq',
+    type: 'topologyNode',
+    parentId: 'o-data',
+    position: { x: 0, y: 0 },
+    data: { label: '订单事件', subtitle: 'Kafka · 24 分区', kind: 'queue' },
+  },
+  {
+    id: 'o-pay',
+    type: 'topologyNode',
+    position: { x: 0, y: 0 },
+    data: { label: '支付渠道', subtitle: '微信 · 支付宝', kind: 'external' },
+  },
+]
+
+const ORDER_EDGES: TopologyFlowEdge[] = [
+  { id: 'oe-1', source: 'o-gw', target: 'o-order', type: 'topologyEdge', data: { label: '62ms', status: 'warning' } },
+  { id: 'oe-2', source: 'o-gw', target: 'o-stock', type: 'topologyEdge', data: { label: '8ms' } },
+  { id: 'oe-3', source: 'o-order', target: 'o-pg', type: 'topologyEdge', data: { label: '11ms' } },
+  { id: 'oe-4', source: 'o-stock', target: 'o-redis', type: 'topologyEdge', data: { label: '0.4ms' } },
+  { id: 'oe-5', source: 'o-order', target: 'o-mq', type: 'topologyEdge', data: { label: '4.6k/s', dashed: true } },
+  { id: 'oe-6', source: 'o-order', target: 'o-pay', type: 'topologyEdge', data: { label: '回调', bidirectional: true } },
+]
+
+function CollapseDemo() {
+  return (
+    <div className="h-[380px] w-full overflow-hidden rounded-inner">
+      <TopologyCanvas
+        nodes={ORDER_NODES}
+        edges={ORDER_EDGES}
+        density="compact"
+        defaultCollapsedGroupIds={['o-data']}
+      >
+        <TopologyToolbar position="bottom-right">
+          <TopologyToolbarCollapseToggle />
+          <TopologyToolbarSeparator />
+          <TopologyToolbarZoom />
+        </TopologyToolbar>
+      </TopologyCanvas>
+    </div>
+  )
+}
+
+const COLLAPSE_CODE = `<TopologyCanvas
+  nodes={nodes}
+  edges={edges}
+  density="compact"
+  defaultCollapsedGroupIds={['data']}
+>
+  <TopologyToolbar position="bottom-right">
+    <TopologyToolbarCollapseToggle />
+    <TopologyToolbarSeparator />
+    <TopologyToolbarZoom />
+  </TopologyToolbar>
+</TopologyCanvas>`
+
+const PATH_TARGETS = [
+  { value: 'o-redis', label: '库存缓存' },
+  { value: 'o-mq', label: '订单事件' },
+  { value: 'o-pay', label: '支付渠道' },
+]
+
+function PathDemo() {
+  const [target, setTarget] = React.useState('o-redis')
+  const path = React.useMemo(() => findTopologyPath(ORDER_EDGES, 'o-gw', target), [target])
+
+  return (
+    <div className="flex w-full flex-col items-start gap-3">
+      <SegmentedControl size="sm" value={target} onValueChange={setTarget} options={PATH_TARGETS} />
+      <div className="h-[360px] w-full overflow-hidden rounded-inner">
+        <TopologyCanvas
+          nodes={ORDER_NODES}
+          edges={ORDER_EDGES}
+          density="compact"
+          highlight={path}
+          traceOnSelect={false}
+        />
+      </div>
+    </div>
+  )
+}
+
+const PATH_CODE = `const [target, setTarget] = React.useState('redis')
+// 跳数最少的路径；走不通时返回 null，画布不做高亮
+const path = React.useMemo(() => findTopologyPath(edges, 'gateway', target), [target])
+
+<TopologyCanvas nodes={nodes} edges={edges} highlight={path} traceOnSelect={false} />`
+
+function FaultDemo() {
+  const [failed, setFailed] = React.useState(false)
+  const impact = React.useMemo(
+    () => computeFaultImpact(ORDER_NODES, ORDER_EDGES, failed ? ['o-order'] : []),
+    [failed],
+  )
+
+  return (
+    <div className="flex w-full flex-col items-start gap-3">
+      <div className="flex items-center gap-3">
+        <Button
+          size="sm"
+          variant={failed ? 'secondary' : 'danger'}
+          onClick={() => setFailed((v) => !v)}
+        >
+          {failed ? '恢复' : '让订单服务故障'}
+        </Button>
+        {failed && (
+          <StatusPill status="error" size="sm">
+            影响 {impact.impactedCount} 个下游节点
+          </StatusPill>
+        )}
+      </div>
+      <div className="h-[360px] w-full overflow-hidden rounded-inner">
+        <TopologyCanvas
+          nodes={ORDER_NODES}
+          edges={ORDER_EDGES}
+          density="compact"
+          nodeStatusOverrides={impact.nodeStatuses}
+          edgeStatusOverrides={impact.edgeStatuses}
+        />
+      </div>
+    </div>
+  )
+}
+
+const FAULT_CODE = `const impact = React.useMemo(
+  () => computeFaultImpact(nodes, edges, failed ? ['order'] : []),
+  [failed],
+)
+
+<TopologyCanvas
+  nodes={nodes}
+  edges={edges}
+  nodeStatusOverrides={impact.nodeStatuses}
+  edgeStatusOverrides={impact.edgeStatuses}
+/>`
+
+function NodeToolbarDemo() {
+  const [selection, setSelection] = React.useState<TopologySelection | null>({
+    type: 'node',
+    id: 'o-order',
+  })
+  return (
+    <div className="h-[380px] w-full overflow-hidden rounded-inner">
+      <TopologyCanvas
+        nodes={ORDER_NODES}
+        edges={ORDER_EDGES}
+        density="compact"
+        selection={selection}
+        onSelectionChange={setSelection}
+      >
+        <TopologyNodeToolbar>
+          <TopologyToolbarButton tooltip="重启" aria-label="重启">
+            <ArrowClockwise size={15} />
+          </TopologyToolbarButton>
+          <TopologyToolbarButton tooltip="查看日志" aria-label="查看日志">
+            <TerminalWindow size={15} />
+          </TopologyToolbarButton>
+          <TopologyToolbarButton tooltip="下线" aria-label="下线">
+            <Power size={15} />
+          </TopologyToolbarButton>
+        </TopologyNodeToolbar>
+      </TopologyCanvas>
+    </div>
+  )
+}
+
+const NODE_TOOLBAR_CODE = `<TopologyCanvas nodes={nodes} edges={edges} selection={selection} onSelectionChange={setSelection}>
+  {/* 直接放在画布里，跟随当前选中的节点 */}
+  <TopologyNodeToolbar>
+    <TopologyToolbarButton tooltip="重启" aria-label="重启">
+      <ArrowClockwise size={15} />
+    </TopologyToolbarButton>
+    <TopologyToolbarButton tooltip="查看日志" aria-label="查看日志">
+      <TerminalWindow size={15} />
+    </TopologyToolbarButton>
+    <TopologyToolbarButton tooltip="下线" aria-label="下线">
+      <Power size={15} />
+    </TopologyToolbarButton>
+  </TopologyNodeToolbar>
+</TopologyCanvas>
+
+// 节点右上角的数字角标来自 data.alerts
+{ id: 'order', type: 'topologyNode', position, data: { label: '订单服务', status: 'warning', alerts: 3 } }`
+
+function KindsDemo() {
+  return (
+    <div className="grid w-full max-w-3xl grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-4">
+      {(Object.keys(TOPOLOGY_KIND_META) as TopologyNodeKind[]).map((kind) => (
+        <div key={kind} className="flex items-center gap-2.5 rounded-inner bg-glaze-n0 p-2.5">
+          <ItemIcon hue={TOPOLOGY_KIND_META[kind].defaultHue} size="sm" className="shrink-0">
+            <TopologyKindIcon kind={kind} size={16} />
+          </ItemIcon>
+          <div className="min-w-0">
+            <div className="truncate text-[12px] leading-4 font-semibold text-glaze-n900">
+              {TOPOLOGY_KIND_META[kind].label}
+            </div>
+            <div className="truncate font-glaze-mono text-[12px] leading-4 text-glaze-n600">
+              {kind}
+            </div>
+          </div>
+        </div>
+      ))}
+    </div>
+  )
+}
+
+const KINDS_CODE = `// kind 决定默认图标和颜色，hue 和 icon 可以单独覆盖
+{ id: 'notify', type: 'topologyNode', position, data: { label: '发货通知', kind: 'function' } }
+{ id: 'pay', type: 'topologyNode', position, data: { label: '支付渠道', kind: 'external', hue: 'mint' } }
+
+// 在别处单独用图标
+<TopologyKindIcon kind="model" size={18} />`
+
+const LINK_NODES: TopologyFlowNode[] = [
+  { id: 'l-gw', type: 'topologyNode', position: { x: 0, y: 0 }, data: { label: 'API 网关', kind: 'gateway', hue: 'sky' } },
+  { id: 'l-pg', type: 'topologyNode', position: { x: 0, y: 0 }, data: { label: '主库', kind: 'database' } },
+  { id: 'l-replica', type: 'topologyNode', position: { x: 0, y: 0 }, data: { label: '只读副本', kind: 'database', hue: 'aqua' } },
+  { id: 'l-sw', type: 'topologyNode', position: { x: 0, y: 0 }, data: { label: '核心交换机', kind: 'switch' } },
+  { id: 'l-nas', type: 'topologyNode', position: { x: 0, y: 0 }, data: { label: '存储', kind: 'nas' } },
+  { id: 'l-ap', type: 'topologyNode', position: { x: 0, y: 0 }, data: { label: '二楼 AP', kind: 'ap' } },
+  { id: 'l-cam', type: 'topologyNode', position: { x: 0, y: 0 }, data: { label: '门口摄像头', kind: 'camera' } },
+]
+
+const LINK_EDGES: TopologyFlowEdge[] = [
+  { id: 'le-1', source: 'l-gw', target: 'l-pg', type: 'topologyEdge', data: { label: '单向' } },
+  { id: 'le-2', source: 'l-pg', target: 'l-replica', type: 'topologyEdge', data: { label: '双向同步', bidirectional: true } },
+  { id: 'le-3', source: 'l-sw', target: 'l-nas', type: 'topologyEdge', data: { label: '10GbE', arrow: false, curve: 'straight' } },
+  { id: 'le-4', source: 'l-sw', target: 'l-ap', type: 'topologyEdge', data: { label: '2.5GbE', arrow: false, curve: 'straight' } },
+  { id: 'le-5', source: 'l-sw', target: 'l-cam', type: 'topologyEdge', data: { label: 'PoE', arrow: false, curve: 'straight', animated: false } },
+]
+
+function EdgeDirectionDemo() {
+  return (
+    <div className="h-[340px] w-full overflow-hidden rounded-inner">
+      <TopologyCanvas nodes={LINK_NODES} edges={LINK_EDGES} density="compact" />
+    </div>
+  )
+}
+
+const EDGE_DIRECTION_CODE = `const edges: TopologyFlowEdge[] = [
+  // 默认在目标端画箭头
+  { id: 'e1', source: 'gw', target: 'pg', type: 'topologyEdge', data: { label: '单向' } },
+  { id: 'e2', source: 'pg', target: 'replica', type: 'topologyEdge', data: { label: '双向同步', bidirectional: true } },
+  // 网线这类没有方向的链路去掉箭头
+  { id: 'e3', source: 'sw', target: 'nas', type: 'topologyEdge', data: { label: '10GbE', arrow: false, curve: 'straight' } },
+  { id: 'e4', source: 'sw', target: 'cam', type: 'topologyEdge', data: { label: 'PoE', arrow: false, curve: 'straight', animated: false } },
+]`
+
+function GroupCollapseDemo() {
+  const [collapsed, setCollapsed] = React.useState(true)
+  return (
+    <TopologyGroupSurface kind="subnet" hue="peach" collapsed={collapsed} className="h-auto w-[264px]">
+      <TopologyGroupHeader>
+        <TopologyGroupCollapseTrigger onClick={() => setCollapsed((v) => !v)} />
+        <TopologyGroupBadge />
+        <TopologyGroupTitle>数据层</TopologyGroupTitle>
+        <TopologyGroupDescription>10.20.3.0/24</TopologyGroupDescription>
+        <TopologyGroupSummary>3 个节点</TopologyGroupSummary>
+      </TopologyGroupHeader>
+      {!collapsed && (
+        <TopologyGroupContent className="flex flex-col gap-2">
+          {[
+            { label: '订单库', subtitle: 'PostgreSQL 16', kind: 'database' as const },
+            { label: '库存缓存', subtitle: 'Redis · 6 分片', kind: 'cache' as const },
+            { label: '订单事件', subtitle: 'Kafka · 24 分区', kind: 'queue' as const },
+          ].map((item) => (
+            <TopologyNodeCard key={item.label} kind={item.kind} density="compact" className="w-full">
+              <TopologyNodeHeader>
+                <TopologyNodeIcon />
+                <div className="min-w-0 flex-1">
+                  <div className="flex items-center justify-between gap-1.5">
+                    <TopologyNodeTitle>{item.label}</TopologyNodeTitle>
+                    <TopologyNodeStatusDot />
+                  </div>
+                  <TopologyNodeDescription>{item.subtitle}</TopologyNodeDescription>
+                </div>
+              </TopologyNodeHeader>
+            </TopologyNodeCard>
+          ))}
+        </TopologyGroupContent>
+      )}
+    </TopologyGroupSurface>
+  )
+}
+
+const GROUP_COLLAPSE_CODE = `const [collapsed, setCollapsed] = React.useState(true)
+
+<TopologyGroupSurface kind="subnet" hue="peach" collapsed={collapsed} className="h-auto w-[264px]">
+  <TopologyGroupHeader>
+    <TopologyGroupCollapseTrigger onClick={() => setCollapsed((v) => !v)} />
+    <TopologyGroupBadge />
+    <TopologyGroupTitle>数据层</TopologyGroupTitle>
+    <TopologyGroupDescription>10.20.3.0/24</TopologyGroupDescription>
+    <TopologyGroupSummary>3 个节点</TopologyGroupSummary>
+  </TopologyGroupHeader>
+  {!collapsed && <TopologyGroupContent>{/* 节点 */}</TopologyGroupContent>}
+</TopologyGroupSurface>`
+
+function ViewControlsDemo() {
+  const [density, setDensity] = React.useState<'compact' | 'detailed'>('compact')
+  return (
+    <div className="h-[400px] w-full overflow-hidden rounded-inner">
+      <TopologyCanvas nodes={SAMPLE_NODES} edges={SAMPLE_EDGES} density={density}>
+        <TopologyToolbar position="bottom-center">
+          <TopologyToolbarGroup>
+            <TopologyToolbarDensityToggle onDensityChange={setDensity} />
+            <TopologyToolbarCollapseToggle />
+          </TopologyToolbarGroup>
+          <TopologyToolbarSeparator />
+          <TopologyToolbarZoom />
+        </TopologyToolbar>
+      </TopologyCanvas>
+    </div>
+  )
+}
+
+const VIEW_CONTROLS_CODE = `const [density, setDensity] = React.useState<'compact' | 'detailed'>('compact')
+
+<TopologyCanvas nodes={nodes} edges={edges} density={density}>
+  <TopologyToolbar position="bottom-center">
+    <TopologyToolbarGroup>
+      <TopologyToolbarDensityToggle onDensityChange={setDensity} />
+      <TopologyToolbarCollapseToggle />
+    </TopologyToolbarGroup>
+    <TopologyToolbarSeparator />
+    <TopologyToolbarZoom />
+  </TopologyToolbar>
+</TopologyCanvas>`
 
 function EdgeStatesDemo() {
   const nodes: TopologyFlowNode[] = [
@@ -633,7 +1024,36 @@ export const TOPOLOGY_DEMOS: Record<string, ComponentDemoGroup> = {
 </TopologyCanvas>`,
       render: () => <CanvasInteractiveDemo />,
     },
-    examples: [],
+    examples: [
+      {
+        id: 'collapse',
+        title: '收起分组',
+        minHeight: 400,
+        align: 'start',
+        surface: 'canvas',
+        code: COLLAPSE_CODE,
+        render: () => <CollapseDemo />,
+      },
+      {
+        id: 'path',
+        title: '高亮两点间的路径',
+        minHeight: 420,
+        align: 'start',
+        surface: 'canvas',
+        code: PATH_CODE,
+        render: () => <PathDemo />,
+      },
+      {
+        id: 'fault',
+        title: '故障影响范围',
+        description: '下游节点的上游全部故障时标为故障，还有其它可用上游时标为降级。',
+        minHeight: 420,
+        align: 'start',
+        surface: 'canvas',
+        code: FAULT_CODE,
+        render: () => <FaultDemo />,
+      },
+    ],
   },
   'topology-node': {
     hero: {
@@ -654,6 +1074,24 @@ export const TOPOLOGY_DEMOS: Record<string, ComponentDemoGroup> = {
         code: CUSTOM_NODE_CODE,
         render: () => <CustomNodeDemo />,
       },
+      {
+        id: 'toolbar',
+        title: '操作条和告警数',
+        minHeight: 400,
+        align: 'start',
+        surface: 'canvas',
+        code: NODE_TOOLBAR_CODE,
+        render: () => <NodeToolbarDemo />,
+      },
+      {
+        id: 'kinds',
+        title: '节点类型',
+        minHeight: 320,
+        align: 'center',
+        surface: 'canvas',
+        code: KINDS_CODE,
+        render: () => <KindsDemo />,
+      },
     ],
   },
   'topology-group': {
@@ -664,7 +1102,17 @@ export const TOPOLOGY_DEMOS: Record<string, ComponentDemoGroup> = {
       code: GROUP_CODE,
       render: () => <GroupDemo />,
     },
-    examples: [],
+    examples: [
+      {
+        id: 'collapse',
+        title: '收起',
+        minHeight: 320,
+        align: 'center',
+        surface: 'canvas',
+        code: GROUP_COLLAPSE_CODE,
+        render: () => <GroupCollapseDemo />,
+      },
+    ],
   },
   'topology-edge': {
     hero: {
@@ -678,7 +1126,17 @@ export const TOPOLOGY_DEMOS: Record<string, ComponentDemoGroup> = {
 ]} />`,
       render: () => <EdgeStatesDemo />,
     },
-    examples: [],
+    examples: [
+      {
+        id: 'direction',
+        title: '方向和线型',
+        minHeight: 360,
+        align: 'start',
+        surface: 'canvas',
+        code: EDGE_DIRECTION_CODE,
+        render: () => <EdgeDirectionDemo />,
+      },
+    ],
   },
   'topology-controls': {
     hero: {
@@ -701,7 +1159,17 @@ export const TOPOLOGY_DEMOS: Record<string, ComponentDemoGroup> = {
 </TopologyCanvas>`,
       render: () => <ControlsInteractiveDemo />,
     },
-    examples: [],
+    examples: [
+      {
+        id: 'view',
+        title: '密度和分组',
+        minHeight: 420,
+        align: 'start',
+        surface: 'canvas',
+        code: VIEW_CONTROLS_CODE,
+        render: () => <ViewControlsDemo />,
+      },
+    ],
   },
   'topology-inspector': {
     hero: {

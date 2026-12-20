@@ -10,7 +10,7 @@ npx shadcn@latest add @glaze/topology-controls
 
 - **Registry JSON**: `/r/topology-controls.json`
 - **Import Path**: `@/components/ui/topology-controls`
-- **Exports**: `TopologyToolbar`, `TopologyToolbarGroup`, `TopologyToolbarSeparator`, `TopologyToolbarButton`, `TopologyToolbarSearch`, `TopologyToolbarStatusFilter`, `TopologyToolbarDirectionToggle`, `TopologyToolbarFlowToggle`, `TopologyToolbarZoom`, `TopologyLegend`, `TopologyLegendItem`, `TopologyMinimap`
+- **Exports**: `TopologyToolbar`, `TopologyToolbarGroup`, `TopologyToolbarSeparator`, `TopologyToolbarButton`, `TopologyToolbarSearch`, `TopologyToolbarStatusFilter`, `TopologyToolbarDirectionToggle`, `TopologyToolbarFlowToggle`, `TopologyToolbarDensityToggle`, `TopologyToolbarCollapseToggle`, `TopologyToolbarZoom`, `TopologyLegend`, `TopologyLegendItem`, `TopologyMinimap`
 - **NPM Dependencies**: `@phosphor-icons/react`, `@xyflow/react`, `cn`
 - **Registry Dependencies**: `@glaze/button`, `@glaze/status-dot`, `@glaze/style`, `@glaze/tokens`, `@glaze/tooltip`, `@glaze/topology`
 
@@ -76,6 +76,20 @@ Extends: `Omit<TopologyToolbarButtonProps, 'children' | 'size'>`
 | `onAnimateFlowChange?` | `(animated: boolean) => void` | — | — |
 | `size?` | `'sm' \| 'icon'` | `'sm'` | sm 带文字（中屏以上显示），icon 只有图标 |
 
+### TopologyToolbarDensityToggle
+
+Extends: `Omit<TopologyToolbarButtonProps, 'children'>`
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `onDensityChange?` | `(density: 'compact' \| 'detailed') => void` | — | — |
+
+### TopologyToolbarCollapseToggle
+
+Extends: `Omit<TopologyToolbarButtonProps, 'children'>`
+
+Inherits standard Base UI / HTML element props.
+
 ### TopologyToolbarZoom
 
 Extends: `React.ComponentProps<'div'>`
@@ -108,15 +122,26 @@ Inherits standard Base UI / HTML element props.
 
 ```tsx
 import * as React from 'react'
-import { MiniMap, Panel, useReactFlow, type MiniMapProps, type PanelProps } from '@xyflow/react'
+import {
+  MiniMap,
+  Panel,
+  useReactFlow,
+  useViewport,
+  type MiniMapProps,
+  type PanelProps,
+} from '@xyflow/react'
 import {
   ArrowsDownUp,
+  ArrowsInLineVertical,
   ArrowsLeftRight,
+  ArrowsOutLineVertical,
   CornersOut,
   MagnifyingGlass,
   MagnifyingGlassMinus,
   MagnifyingGlassPlus,
   Pulse,
+  Rows,
+  SquaresFour,
   X,
 } from '@phosphor-icons/react'
 import { cn } from 'cn'
@@ -220,14 +245,32 @@ export interface TopologyToolbarSearchProps
   onValueChange?: (value: string) => void
 }
 
-/** 搜索框。`className` 和其余属性加在输入框上；有内容时显示清空按钮。 */
+/**
+ * 搜索框。`className` 和其余属性加在输入框上；有内容时显示命中数和清空按钮，
+ * 按 Enter 跳到下一个命中的节点，Shift + Enter 跳到上一个。
+ */
 export function TopologyToolbarSearch({
   value = '',
   onValueChange,
   className,
   placeholder = '搜索节点或 IP…',
+  onKeyDown,
   ...props
 }: TopologyToolbarSearchProps) {
+  const { matchedNodeIds, selection, selectItem, focusNode } = useTopologyView()
+  const hasQuery = value.trim().length > 0
+  const matches = hasQuery ? matchedNodeIds : null
+  const current =
+    matches && selection?.type === 'node' ? matches.indexOf(selection.id) : -1
+
+  const jump = (step: 1 | -1) => {
+    if (!matches || matches.length === 0) return
+    const next = current === -1 ? (step === 1 ? 0 : matches.length - 1) : current + step
+    const id = matches[(next + matches.length) % matches.length]
+    selectItem({ type: 'node', id })
+    focusNode(id)
+  }
+
   return (
     <div
       data-slot="topology-toolbar-search"
@@ -238,6 +281,18 @@ export function TopologyToolbarSearch({
         type="text"
         value={value}
         onChange={(e) => onValueChange?.(e.target.value)}
+        onKeyDown={(e) => {
+          onKeyDown?.(e)
+          if (e.defaultPrevented) return
+          if (e.key === 'Enter') {
+            e.preventDefault()
+            jump(e.shiftKey ? -1 : 1)
+          } else if (e.key === 'Escape' && value) {
+            // 先清空搜索，不让画布顺带取消选中
+            e.stopPropagation()
+            onValueChange?.('')
+          }
+        }}
         placeholder={placeholder}
         aria-label="搜索拓扑节点"
         className={cn(
@@ -246,6 +301,18 @@ export function TopologyToolbarSearch({
         )}
         {...props}
       />
+      {matches && (
+        <span
+          data-slot="topology-toolbar-search-count"
+          aria-live="polite"
+          className={cn(
+            'shrink-0 px-1 font-glaze-mono text-[12px] tabular-nums',
+            matches.length === 0 ? 'text-glaze-coral-700' : 'text-glaze-n600',
+          )}
+        >
+          {current === -1 ? matches.length : `${current + 1}/${matches.length}`}
+        </span>
+      )}
       {value && (
         <button
           type="button"
@@ -385,9 +452,65 @@ export function TopologyToolbarFlowToggle({
   )
 }
 
-/** 缩小、放大、适应窗口三个按钮。 */
+export interface TopologyToolbarDensityToggleProps
+  extends Omit<TopologyToolbarButtonProps, 'children'> {
+  onDensityChange?: (density: 'compact' | 'detailed') => void
+}
+
+/** 在详细（带指标）和紧凑两种节点密度之间切换，当前密度读取自画布。 */
+export function TopologyToolbarDensityToggle({
+  onDensityChange,
+  onClick,
+  ...props
+}: TopologyToolbarDensityToggleProps) {
+  const { density } = useTopologyView()
+  return (
+    <TopologyToolbarButton
+      data-slot="topology-toolbar-density-toggle"
+      tooltip={density === 'detailed' ? '改为紧凑' : '显示指标'}
+      aria-label="切换节点密度"
+      onClick={(e) => {
+        onClick?.(e)
+        onDensityChange?.(density === 'detailed' ? 'compact' : 'detailed')
+      }}
+      {...props}
+    >
+      {density === 'detailed' ? <SquaresFour size={15} /> : <Rows size={15} />}
+    </TopologyToolbarButton>
+  )
+}
+
+/** 一次收起或展开全部分组；画布里没有分组时不显示。 */
+export function TopologyToolbarCollapseToggle({
+  onClick,
+  ...props
+}: Omit<TopologyToolbarButtonProps, 'children'>) {
+  const { groupSummaries, collapsedGroupIds, collapsibleGroups, setCollapsedGroupIds } =
+    useTopologyView()
+  if (!collapsibleGroups || groupSummaries.size === 0) return null
+
+  const allCollapsed = [...groupSummaries.keys()].every((id) => collapsedGroupIds.has(id))
+  return (
+    <TopologyToolbarButton
+      data-slot="topology-toolbar-collapse-toggle"
+      tooltip={allCollapsed ? '展开全部分组' : '收起全部分组'}
+      aria-label={allCollapsed ? '展开全部分组' : '收起全部分组'}
+      onClick={(e) => {
+        onClick?.(e)
+        setCollapsedGroupIds(allCollapsed ? [] : [...groupSummaries.keys()])
+      }}
+      {...props}
+    >
+      {allCollapsed ? <ArrowsOutLineVertical size={15} /> : <ArrowsInLineVertical size={15} />}
+    </TopologyToolbarButton>
+  )
+}
+
+/** 缩小、当前比例、放大、适应窗口；点比例回到 100%。 */
 export function TopologyToolbarZoom({ className, ...props }: React.ComponentProps<'div'>) {
-  const { zoomIn, zoomOut, fitView } = useReactFlow()
+  const { zoomIn, zoomOut, zoomTo } = useReactFlow()
+  const { zoom } = useViewport()
+  const { fitView } = useTopologyView()
   return (
     <div
       data-slot="topology-toolbar-zoom"
@@ -402,17 +525,22 @@ export function TopologyToolbarZoom({ className, ...props }: React.ComponentProp
         <MagnifyingGlassMinus size={15} />
       </TopologyToolbarButton>
       <TopologyToolbarButton
+        size="sm"
+        tooltip="恢复 100%"
+        aria-label="恢复 100% 缩放"
+        className="w-12 px-0 font-glaze-mono text-[12px] tabular-nums"
+        onClick={() => void zoomTo(1, { duration: 180 })}
+      >
+        {Math.round(zoom * 100)}%
+      </TopologyToolbarButton>
+      <TopologyToolbarButton
         tooltip="放大"
         aria-label="放大画布"
         onClick={() => void zoomIn({ duration: 180 })}
       >
         <MagnifyingGlassPlus size={15} />
       </TopologyToolbarButton>
-      <TopologyToolbarButton
-        tooltip="适应窗口"
-        aria-label="适应窗口"
-        onClick={() => void fitView({ padding: 0.14, duration: 240 })}
-      >
+      <TopologyToolbarButton tooltip="适应窗口" aria-label="适应窗口" onClick={fitView}>
         <CornersOut size={15} />
       </TopologyToolbarButton>
     </div>

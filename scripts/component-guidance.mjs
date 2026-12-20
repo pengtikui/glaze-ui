@@ -1283,8 +1283,10 @@ export const COMPONENT_GUIDANCE = {
     ],
     accessibility: {
       keys: [
-        { key: 'Tab', desc: '在拓扑节点与控制按钮间切换焦点' },
-        { key: '+ / - / 0', desc: '缩放画布或重置视角' },
+        { key: 'Tab', desc: '在节点、连线和工具栏按钮之间移动焦点' },
+        { key: 'Enter / Space', desc: '选中或取消选中当前节点、连线' },
+        { key: 'Esc', desc: '取消选中' },
+        { key: 'Enter（搜索框内）', desc: '跳到下一个命中的节点，Shift + Enter 跳到上一个' },
       ],
     },
   },

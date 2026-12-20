@@ -156,6 +156,6 @@
 - [TopologyCanvas (拓扑画布)](/llms/components/topology-canvas.md): 可缩放拖动的拓扑图，自动布局，点击高亮上下游。
 - [TopologyNode (拓扑节点)](/llms/components/topology-node.md): 服务器、数据库、网络设备等节点。
 - [TopologyGroup (拓扑分组)](/llms/components/topology-group.md): 把节点框成一组，如 VPC、可用区、机柜。
-- [TopologyEdge (拓扑连线)](/llms/components/topology-edge.md): 节点之间的连线，可显示状态和流量动画。
+- [TopologyEdge (拓扑连线)](/llms/components/topology-edge.md): 节点之间的连线，带方向箭头、状态和流量动画。
 - [TopologyControls (拓扑工具栏)](/llms/components/topology-controls.md): 拓扑图的工具栏、图例和缩略图。
 - [TopologyInspector (拓扑详情面板)](/llms/components/topology-inspector.md): 点击节点或连线后显示的详情面板。

@@ -892,7 +892,7 @@ export async function layoutTopologyGraph(
     rankGap = direction === 'LR' ? 140 : 88,
     siblingGap = 24,
     edgeNodeGap = 24,
-    groupPadding = [68, 24, 24, 24],
+    groupPadding = [72, 24, 24, 24],
     elkOptions,
   } = options
 

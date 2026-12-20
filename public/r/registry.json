@@ -436,7 +436,7 @@
       "name": "topology",
       "type": "registry:lib",
       "title": "Glaze Topology Data, ELK Layout & Trace Utils",
-      "description": "拓扑图的数据模型、上下游追踪、故障影响计算和基于 elkjs 的自动布局。",
+      "description": "拓扑图的数据模型、路径追踪、分组折叠、故障影响和自动布局。",
       "dependencies": [
         "@xyflow/react",
         "elkjs"
@@ -31722,6 +31722,7 @@
         "cn"
       ],
       "registryDependencies": [
+        "@glaze/count-badge",
         "@glaze/hue-tag",
         "@glaze/item-icon",
         "@glaze/status-dot",
@@ -31746,6 +31747,7 @@
       "title": "TopologyGroup (拓扑分组)",
       "description": "把节点框成一组，如 VPC、可用区、机柜。",
       "dependencies": [
+        "@phosphor-icons/react",
         "@xyflow/react",
         "cn"
       ],
@@ -31770,7 +31772,7 @@
       "name": "topology-edge",
       "type": "registry:ui",
       "title": "TopologyEdge (拓扑连线)",
-      "description": "节点之间的连线，可显示状态和流量动画。",
+      "description": "节点之间的连线，带方向箭头、状态和流量动画。",
       "dependencies": [
         "@xyflow/react",
         "cn"

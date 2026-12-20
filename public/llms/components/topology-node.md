@@ -10,9 +10,9 @@ npx shadcn@latest add @glaze/topology-node
 
 - **Registry JSON**: `/r/topology-node.json`
 - **Import Path**: `@/components/ui/topology-node`
-- **Exports**: `TopologyKindIcon`, `TopologyNodeCard`, `TopologyNodeHeader`, `TopologyNodeIcon`, `TopologyNodeTitle`, `TopologyNodeDescription`, `TopologyNodeStatusDot`, `TopologyNodeMetrics`, `TopologyNodeMetric`, `TopologyNodeFooter`, `TopologyNodeBadge`, `TopologyNodeHandle`, `useTopologyNodeState`, `TopologyNode`
+- **Exports**: `TopologyKindIcon`, `TopologyNodeCard`, `TopologyNodeHeader`, `TopologyNodeIcon`, `TopologyNodeTitle`, `TopologyNodeDescription`, `TopologyNodeStatusDot`, `TopologyNodeMetrics`, `TopologyNodeMetric`, `TopologyNodeFooter`, `TopologyNodeBadge`, `TopologyNodeCount`, `TopologyNodeToolbar`, `TopologyNodeHandle`, `useTopologyNodeState`, `TopologyNode`
 - **NPM Dependencies**: `@phosphor-icons/react`, `@xyflow/react`, `cn`
-- **Registry Dependencies**: `@glaze/hue-tag`, `@glaze/item-icon`, `@glaze/status-dot`, `@glaze/status-pill`, `@glaze/style`, `@glaze/tokens`, `@glaze/topology`
+- **Registry Dependencies**: `@glaze/count-badge`, `@glaze/hue-tag`, `@glaze/item-icon`, `@glaze/status-dot`, `@glaze/status-pill`, `@glaze/style`, `@glaze/tokens`, `@glaze/topology`
 
 ## API Reference
 
@@ -95,6 +95,16 @@ Extends: `React.ComponentProps<'span'>`
 
 Inherits standard Base UI / HTML element props.
 
+### TopologyNodeCount
+
+Extends: `React.ComponentProps<typeof CountBadge>`
+
+Inherits standard Base UI / HTML element props.
+
+### TopologyNodeToolbar
+
+Inherits standard Base UI / HTML element props.
+
 ### TopologyNodeHandle
 
 Extends: `Omit<React.ComponentProps<typeof Handle>, 'position'>`
@@ -129,7 +139,7 @@ Inherits standard Base UI / HTML element props.
 
 | Attribute | Description |
 | --- | --- |
-| `data-kind` | 节点语义类型（service | database | firewall | switch 等 18 种） |
+| `data-kind` | 节点语义类型（service | database | firewall | switch 等 26 种） |
 | `data-status` | 当前健康状态（normal | warning | error | info | disabled） |
 | `data-selected` | 节点处于选中高亮态 |
 | `data-dimmed` | 链路追踪或过滤时弱化显示 |
@@ -142,10 +152,11 @@ Inherits standard Base UI / HTML element props.
 
 ```tsx
 import * as React from 'react'
-import { Handle, Position, type NodeProps } from '@xyflow/react'
+import { Handle, NodeToolbar, Position, useNodeId, type NodeProps } from '@xyflow/react'
 import {
   Archive,
   ArrowsSplit,
+  Brain,
   Broadcast,
   CirclesThreePlus,
   Cloud,
@@ -154,16 +165,24 @@ import {
   Database,
   Desktop,
   Devices,
+  Function as FunctionIcon,
   GitFork,
   Globe,
   HardDrives,
   Lightning,
+  LockKey,
   Network,
+  Package,
+  Plugs,
   Queue,
+  SecurityCamera,
   ShieldCheck,
+  Signpost,
+  Users,
   WifiHigh,
 } from '@phosphor-icons/react'
 import { cn } from 'cn'
+import { CountBadge } from '@/components/ui/count-badge'
 import { HueTag } from '@/components/ui/hue-tag'
 import { ItemIcon } from '@/components/ui/item-icon'
 import { StatusDot } from '@/components/ui/status-dot'
@@ -245,6 +264,22 @@ export function TopologyKindIcon({
       return <Desktop size={size} weight="duotone" />
     case 'iot':
       return <Devices size={size} weight="duotone" />
+    case 'dns':
+      return <Signpost size={size} weight="duotone" />
+    case 'vpn':
+      return <LockKey size={size} weight="duotone" />
+    case 'function':
+      return <FunctionIcon size={size} weight="duotone" />
+    case 'container':
+      return <Package size={size} weight="duotone" />
+    case 'model':
+      return <Brain size={size} weight="duotone" />
+    case 'user':
+      return <Users size={size} weight="duotone" />
+    case 'external':
+      return <Plugs size={size} weight="duotone" />
+    case 'camera':
+      return <SecurityCamera size={size} weight="duotone" />
     case 'service':
     default:
       return <Cube size={size} weight="duotone" />
@@ -515,6 +550,56 @@ export function TopologyNodeBadge({ className, ...props }: React.ComponentProps<
   )
 }
 
+/** 卡片右上角的数字角标，用来显示未处理的告警数。 */
+export function TopologyNodeCount({ className, ...props }: React.ComponentProps<typeof CountBadge>) {
+  return (
+    <CountBadge
+      data-slot="topology-node-count"
+      className={cn('absolute -top-2 -right-2 z-10 shadow-glaze-subtle', className)}
+      {...props}
+    />
+  )
+}
+
+export type TopologyNodeToolbarProps = React.ComponentProps<typeof NodeToolbar>
+
+/**
+ * 浮在节点旁的操作条，不随画布缩放。写在自定义节点里时跟随该节点，选中后显示；
+ * 直接放进 `TopologyCanvas` 时跟随当前选中的节点。
+ */
+export function TopologyNodeToolbar({
+  nodeId,
+  isVisible,
+  className,
+  onClick,
+  ...props
+}: TopologyNodeToolbarProps) {
+  const ownerId = useNodeId()
+  const { selection } = useTopologyView()
+  const { selected } = useTopologyNodeContext()
+  const selectedId = selection?.type === 'node' ? selection.id : undefined
+  const targetId = nodeId ?? (ownerId === null ? selectedId : undefined)
+
+  if (ownerId === null && !targetId) return null
+
+  return (
+    <NodeToolbar
+      data-slot="topology-node-toolbar"
+      nodeId={targetId}
+      isVisible={isVisible ?? (ownerId === null ? true : selected)}
+      onClick={(e) => {
+        e.stopPropagation()
+        onClick?.(e)
+      }}
+      className={cn(
+        'flex items-center gap-0.5 rounded-full border border-glaze-n100 bg-glaze-n0 p-1 shadow-glaze-overlay',
+        className,
+      )}
+      {...props}
+    />
+  )
+}
+
 export interface TopologyNodeHandleProps
   extends Omit<React.ComponentProps<typeof Handle>, 'position'> {
   /** 默认按画布方向放在左右（LR）或上下（TB） */
@@ -655,6 +740,13 @@ export const TopologyNode = React.memo(function TopologyNode({
       className="cursor-pointer"
     >
       <TopologyNodeHandle type="target" />
+      {data.alerts ? (
+        <TopologyNodeCount
+          count={data.alerts > 99 ? '99+' : data.alerts}
+          hue={state.status === 'warning' ? 'peach' : 'coral'}
+          aria-label={`${data.alerts} 条告警`}
+        />
+      ) : null}
       <TopologyNodeBody data={data} />
       <TopologyNodeHandle type="source" />
     </TopologyNodeCard>

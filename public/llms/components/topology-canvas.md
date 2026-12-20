@@ -27,8 +27,10 @@ npx shadcn@latest add @glaze/topology-canvas
 
 | Key | Action |
 | --- | --- |
-| `Tab` | 在拓扑节点与控制按钮间切换焦点 |
-| `+ / - / 0` | 缩放画布或重置视角 |
+| `Tab` | 在节点、连线和工具栏按钮之间移动焦点 |
+| `Enter / Space` | 选中或取消选中当前节点、连线 |
+| `Esc` | 取消选中 |
+| `Enter（搜索框内）` | 跳到下一个命中的节点，Shift + Enter 跳到上一个 |
 
 ## API Reference
 
@@ -50,6 +52,12 @@ Extends: `Omit<
 | `onSelectionChange?` | `(selection: TopologySelection \| null) => void` | — | Callback fired when selection changes |
 | `traceOnSelect?` | `boolean` | — | Automatically trace and highlight upstream/downstream paths on selection |
 | `traceDirection?` | `'both' \| 'upstream' \| 'downstream'` | — | Direction of path tracing when an item is selected |
+| `highlight?` | `TopologyHighlight \| null` | — | 高亮指定的节点和连线，其余弱化，优先于选中后的上下游追踪；可以直接传 `findTopologyPath` 的结果 |
+| `focusOnSelect?` | `boolean` | — | 选中的节点不在可视范围内时，把视口移过去 |
+| `collapsibleGroups?` | `boolean` | — | 分组标题上显示收起按钮 |
+| `collapsedGroupIds?` | `string[]` | — | 已收起的分组（受控） |
+| `defaultCollapsedGroupIds?` | `string[]` | — | 初始收起的分组 |
+| `onCollapsedGroupIdsChange?` | `(groupIds: string[]) => void` | — | 收起或展开分组时触发 |
 | `searchQuery?` | `string` | — | Optional search keyword dimming non-matching nodes |
 | `statusFilter?` | `'all' \| Status` | — | Optional status filter ('all' | Status) dimming non-matching nodes |
 | `nodeStatusOverrides?` | `Map<string, Status>` | — | External status overrides for nodes (e.g. fault impact simulation) |
@@ -86,6 +94,7 @@ import {
   ReactFlow,
   ReactFlowProvider,
   useReactFlow,
+  useReactFlowStoreApi,
   useUpdateNodeInternals,
   type FitViewOptions,
   type NodeMouseHandler,
@@ -101,17 +110,24 @@ import { TopologyNode } from '@/components/ui/topology-node'
 import type { Status } from '@/lib/tokens'
 import {
   TopologyViewContext,
+  collapseTopologyGroups,
   collectTopologyAncestorIds,
+  collectTopologyDescendantNodes,
   isTopologyGroupNode,
+  matchTopologyNodes,
   sortTopologyNodesParentFirst,
+  summarizeTopologyStatus,
   traceTopologyPath,
   useTopologyLayout,
   type TopologyDirection,
   type TopologyFlowEdge,
   type TopologyFlowNode,
+  type TopologyHighlight,
   type TopologyLayoutOptions,
   type TopologyMeasuredSize,
   type TopologySelection,
+  type TopologyStatusSummary,
+  type TopologyViewContextValue,
 } from '@/lib/topology'
 
 const GLAZE_NODE_TYPES = {
@@ -123,8 +139,9 @@ const GLAZE_EDGE_TYPES = {
   topologyEdge: TopologyEdge,
 } as const
 
+// xyflow 13 里数字留白按像素算，要按比例留白得写成百分比
 const DEFAULT_FIT_VIEW_OPTIONS: FitViewOptions = {
-  padding: 0.14,
+  padding: '7%',
   duration: 280,
 }
 
@@ -151,6 +168,18 @@ export interface TopologyCanvasProps
   traceOnSelect?: boolean
   /** Direction of path tracing when an item is selected */
   traceDirection?: 'both' | 'upstream' | 'downstream'
+  /** 高亮指定的节点和连线，其余弱化，优先于选中后的上下游追踪；可以直接传 `findTopologyPath` 的结果 */
+  highlight?: TopologyHighlight | null
+  /** 选中的节点不在可视范围内时，把视口移过去 */
+  focusOnSelect?: boolean
+  /** 分组标题上显示收起按钮 */
+  collapsibleGroups?: boolean
+  /** 已收起的分组（受控） */
+  collapsedGroupIds?: string[]
+  /** 初始收起的分组 */
+  defaultCollapsedGroupIds?: string[]
+  /** 收起或展开分组时触发 */
+  onCollapsedGroupIdsChange?: (groupIds: string[]) => void
   /** Optional search keyword dimming non-matching nodes */
   searchQuery?: string
   /** Optional status filter ('all' | Status) dimming non-matching nodes */
@@ -181,9 +210,11 @@ export interface TopologyCanvasProps
   children?: React.ReactNode
 }
 
+const EMPTY_IDS: string[] = []
+
 function TopologyCanvasInner({
-  nodes,
-  edges,
+  nodes: allNodes,
+  edges: allEdges,
   direction = 'LR',
   animateFlow = true,
   density = 'detailed',
@@ -191,6 +222,12 @@ function TopologyCanvasInner({
   onSelectionChange,
   traceOnSelect = true,
   traceDirection = 'both',
+  highlight,
+  focusOnSelect = true,
+  collapsibleGroups = true,
+  collapsedGroupIds: controlledCollapsedIds,
+  defaultCollapsedGroupIds,
+  onCollapsedGroupIdsChange,
   searchQuery = '',
   statusFilter = 'all',
   nodeStatusOverrides,
@@ -201,6 +238,7 @@ function TopologyCanvasInner({
   autoLayout = true,
   layoutOptions,
   fitViewKey,
+  fitViewOptions,
   className,
   nodeTypes,
   edgeTypes,
@@ -208,6 +246,7 @@ function TopologyCanvasInner({
   onNodeClick,
   onEdgeClick,
   onPaneClick,
+  onKeyDown,
   children,
   ...rest
 }: TopologyCanvasProps) {
@@ -219,8 +258,37 @@ function TopologyCanvasInner({
     () => (edgeTypes ? { ...GLAZE_EDGE_TYPES, ...edgeTypes } : GLAZE_EDGE_TYPES),
     [edgeTypes],
   )
-  const { fitView } = useReactFlow()
+  const { fitView, getInternalNode, setCenter } = useReactFlow()
+  const storeApi = useReactFlowStoreApi()
   const updateNodeInternals = useUpdateNodeInternals()
+
+  const [uncontrolledCollapsedIds, setUncontrolledCollapsedIds] = React.useState<string[]>(
+    defaultCollapsedGroupIds ?? EMPTY_IDS,
+  )
+  const collapsedIds = controlledCollapsedIds ?? uncontrolledCollapsedIds
+  const collapsedKey = collapsibleGroups ? collapsedIds.join('|') : ''
+  const collapsedSet = React.useMemo(
+    () => new Set(collapsedKey ? collapsedKey.split('|') : []),
+    [collapsedKey],
+  )
+
+  // 收起分组后实际显示的图：后面的布局、追踪和渲染都基于它
+  const {
+    nodes,
+    edges,
+    collapsedInto,
+  } = React.useMemo(
+    () => collapseTopologyGroups(allNodes, allEdges, collapsedSet),
+    [allNodes, allEdges, collapsedSet],
+  )
+
+  const setCollapsedGroupIds = React.useCallback(
+    (next: string[]) => {
+      if (controlledCollapsedIds === undefined) setUncontrolledCollapsedIds(next)
+      onCollapsedGroupIdsChange?.(next)
+    },
+    [controlledCollapsedIds, onCollapsedGroupIdsChange],
+  )
 
   const leafIds = React.useMemo(
     () => nodes.filter((n) => !isTopologyGroupNode(n)).map((n) => n.id),
@@ -429,79 +497,115 @@ function TopologyCanvasInner({
     [edgeStatusOverrides],
   )
 
-  // Compute highlighted node & edge sets: active search/status filter takes precedence over
-  // passive selection trace so users can always filter even when an item is selected.
-  const { hasActiveHighlight, highlightedNodeIds, highlightedEdgeIds } = React.useMemo(() => {
-    const trimmed = searchQuery.trim().toLowerCase()
-    const hasFilter = trimmed.length > 0 || statusFilter !== 'all'
+  const groupSummaries = React.useMemo(() => {
+    const summaries = new Map<string, TopologyStatusSummary>()
+    for (const n of allNodes) {
+      if (!isTopologyGroupNode(n)) continue
+      summaries.set(
+        n.id,
+        summarizeTopologyStatus(collectTopologyDescendantNodes(n.id, allNodes), effectiveNodeOverrides),
+      )
+    }
+    return summaries
+  }, [allNodes, effectiveNodeOverrides])
 
-    if (hasFilter) {
-      const nodeMap = new Map<string, TopologyFlowNode>(nodes.map((n) => [n.id, n]))
-      const matchedNodes = new Set<string>()
-      const matchedEdges = new Set<string>()
-
-      for (const n of nodes) {
-        if (isTopologyGroupNode(n)) continue
-        const st = effectiveNodeOverrides.get(n.id) ?? n.data.status ?? 'normal'
-        const statusOk = statusFilter === 'all' || st === statusFilter
-        const text = `${n.data.label} ${n.data.subtitle ?? ''} ${n.data.address ?? ''} ${n.data.badge ?? ''} ${n.data.layer ?? ''}`.toLowerCase()
-        const queryOk = !trimmed || text.includes(trimmed)
-
-        if (statusOk && queryOk) {
-          matchedNodes.add(n.id)
-          for (const ancestorId of collectTopologyAncestorIds(n.id, nodeMap)) {
-            matchedNodes.add(ancestorId)
+  // 高亮优先级：搜索和状态筛选 > 外部传入的 highlight > 选中后的上下游追踪
+  const { hasActiveHighlight, highlightedNodeIds, highlightedEdgeIds, matchedNodeIds } =
+    React.useMemo(() => {
+      const hasFilter = searchQuery.trim().length > 0 || statusFilter !== 'all'
+      const allNodeMap = new Map<string, TopologyFlowNode>(allNodes.map((n) => [n.id, n]))
+      // 节点在收起的分组里时，点亮代替它的分组；同时保留所有外层分组
+      const withContainers = (ids: Iterable<string>) => {
+        const result = new Set<string>()
+        for (const id of ids) {
+          result.add(collapsedInto.get(id) ?? id)
+          for (const ancestorId of collectTopologyAncestorIds(id, allNodeMap)) {
+            result.add(ancestorId)
           }
         }
+        return result
       }
 
-      for (const e of edges) {
-        if (matchedNodes.has(e.source) && matchedNodes.has(e.target)) {
-          matchedEdges.add(e.id)
+      if (hasFilter) {
+        const matched = matchTopologyNodes(allNodes, {
+          query: searchQuery,
+          status: statusFilter,
+          statusOverrides: effectiveNodeOverrides,
+        })
+        const matchedNodes = withContainers(matched)
+        const matchedEdges = new Set<string>()
+        for (const e of edges) {
+          if (matchedNodes.has(e.source) && matchedNodes.has(e.target)) matchedEdges.add(e.id)
+        }
+        return {
+          hasActiveHighlight: true,
+          highlightedNodeIds: matchedNodes,
+          highlightedEdgeIds: matchedEdges,
+          matchedNodeIds: matched,
+        }
+      }
+
+      if (highlight) {
+        return {
+          hasActiveHighlight: true,
+          highlightedNodeIds: withContainers(highlight.nodeIds),
+          highlightedEdgeIds: new Set(highlight.edgeIds),
+          matchedNodeIds: null,
+        }
+      }
+
+      if (selection && traceOnSelect) {
+        const focus =
+          selection.type === 'node'
+            ? { type: 'node' as const, id: collapsedInto.get(selection.id) ?? selection.id }
+            : selection
+        const traced = traceTopologyPath(nodes, edges, focus, traceDirection)
+        return {
+          hasActiveHighlight: traced.nodeIds.size > 0 || traced.edgeIds.size > 0,
+          highlightedNodeIds: traced.nodeIds,
+          highlightedEdgeIds: traced.edgeIds,
+          matchedNodeIds: null,
         }
       }
 
       return {
-        hasActiveHighlight: true,
-        highlightedNodeIds: matchedNodes,
-        highlightedEdgeIds: matchedEdges,
+        hasActiveHighlight: false,
+        highlightedNodeIds: new Set<string>(),
+        highlightedEdgeIds: new Set<string>(),
+        matchedNodeIds: null,
       }
-    }
-
-    if (selection && traceOnSelect) {
-      const traced = traceTopologyPath(nodes, edges, selection, traceDirection)
-      return {
-        hasActiveHighlight: traced.nodeIds.size > 0 || traced.edgeIds.size > 0,
-        highlightedNodeIds: traced.nodeIds,
-        highlightedEdgeIds: traced.edgeIds,
-      }
-    }
-
-    return {
-      hasActiveHighlight: false,
-      highlightedNodeIds: new Set<string>(),
-      highlightedEdgeIds: new Set<string>(),
-    }
-  }, [
-    nodes,
-    edges,
-    selection,
-    traceOnSelect,
-    traceDirection,
-    searchQuery,
-    statusFilter,
-    effectiveNodeOverrides,
-  ])
+    }, [
+      allNodes,
+      nodes,
+      edges,
+      collapsedInto,
+      selection,
+      traceOnSelect,
+      traceDirection,
+      highlight,
+      searchQuery,
+      statusFilter,
+      effectiveNodeOverrides,
+    ])
 
   // Keep React Flow's cached handle coordinates synchronized when layout direction, density,
   // or ELK positions change (required whenever <Handle position={...} /> switches LR <-> TB).
   React.useEffect(() => {
-    if (leafIds.length === 0) return
+    if (allNodeIdSet.size === 0) return
     const raf = window.requestAnimationFrame(() => {
-      updateNodeInternals(leafIds)
+      updateNodeInternals([...allNodeIdSet])
     })
     return () => window.cancelAnimationFrame(raf)
-  }, [direction, density, layoutVersion, leafIds, updateNodeInternals])
+  }, [direction, density, layoutVersion, allNodeIdSet, updateNodeInternals])
+
+  const fitOptionsRef = React.useRef<FitViewOptions>(DEFAULT_FIT_VIEW_OPTIONS)
+  fitOptionsRef.current = fitViewOptions
+    ? { ...DEFAULT_FIT_VIEW_OPTIONS, ...fitViewOptions }
+    : DEFAULT_FIT_VIEW_OPTIONS
+
+  const fitToView = React.useCallback(() => {
+    void fitView(fitOptionsRef.current)
+  }, [fitView])
 
   // Fit viewport cleanly once measured layout completes (instant on initial reveal, animated later)
   const hasFittedOnceRef = React.useRef(false)
@@ -513,9 +617,7 @@ function TopologyCanvasInner({
         const isFirstFit = !hasFittedOnceRef.current
         hasFittedOnceRef.current = true
         void fitView(
-          isFirstFit
-            ? { ...DEFAULT_FIT_VIEW_OPTIONS, duration: 0 }
-            : DEFAULT_FIT_VIEW_OPTIONS,
+          isFirstFit ? { ...fitOptionsRef.current, duration: 0 } : fitOptionsRef.current,
         )
         setIsRevealed(true)
       })
@@ -525,6 +627,102 @@ function TopologyCanvasInner({
       window.cancelAnimationFrame(raf2)
     }
   }, [fitViewKey, direction, layoutVersion, isLayoutReady, fitView])
+
+  const collapsedIntoRef = React.useRef(collapsedInto)
+  collapsedIntoRef.current = collapsedInto
+
+  const focusNode = React.useCallback(
+    (nodeId: string) => {
+      const target = getInternalNode(collapsedIntoRef.current.get(nodeId) ?? nodeId)
+      if (!target) return
+      const nodeWidth = target.measured.width ?? target.width ?? 0
+      const nodeHeight = target.measured.height ?? target.height ?? 0
+      const { x, y } = target.internals.positionAbsolute
+      const {
+        transform: [offsetX, offsetY, zoom],
+        width,
+        height,
+      } = storeApi.viewportStore.getState()
+
+      const left = x * zoom + offsetX
+      const top = y * zoom + offsetY
+      const right = left + nodeWidth * zoom
+      const bottom = top + nodeHeight * zoom
+      const margin = 16
+      const fits = nodeWidth * zoom <= width - margin * 2 && nodeHeight * zoom <= height - margin * 2
+      const visible = fits
+        ? left >= margin && top >= margin && right <= width - margin && bottom <= height - margin
+        : right > 0 && bottom > 0 && left < width && top < height
+      if (visible) return
+
+      void setCenter(x + nodeWidth / 2, y + nodeHeight / 2, { zoom, duration: 280 })
+    },
+    [getInternalNode, setCenter, storeApi],
+  )
+
+  const revealRef = React.useRef({ allNodes, collapsedIds, setCollapsedGroupIds })
+  revealRef.current = { allNodes, collapsedIds, setCollapsedGroupIds }
+
+  // 展开分组后节点才出现在画布上；自动布局会重新适应窗口，手动布局时要自己把视口带过去
+  const pendingFocusRef = React.useRef<string | null>(null)
+  React.useEffect(() => {
+    const id = pendingFocusRef.current
+    if (!id || collapsedInto.has(id)) return
+    pendingFocusRef.current = null
+    if (autoLayout) return
+    const raf = window.requestAnimationFrame(() => focusNode(id))
+    return () => window.cancelAnimationFrame(raf)
+  }, [collapsedInto, autoLayout, focusNode])
+
+  // 选中项变化（详情面板里跳转、搜索定位）时：节点在收起的分组里就先展开，不在可视范围内就把视口带过去
+  const focusedSelectionRef = React.useRef(selection)
+  React.useEffect(() => {
+    const prev = focusedSelectionRef.current
+    focusedSelectionRef.current = selection
+    if (!selection || selection.type !== 'node') return
+    if (prev?.type === 'node' && prev.id === selection.id) return
+
+    if (collapsedIntoRef.current.has(selection.id)) {
+      const reveal = revealRef.current
+      const ancestors = new Set(
+        collectTopologyAncestorIds(
+          selection.id,
+          new Map(reveal.allNodes.map((n) => [n.id, n])),
+        ),
+      )
+      pendingFocusRef.current = selection.id
+      reveal.setCollapsedGroupIds(reveal.collapsedIds.filter((id) => !ancestors.has(id)))
+      return
+    }
+
+    if (!focusOnSelect || !isRevealed) return
+    const raf = window.requestAnimationFrame(() => focusNode(selection.id))
+    return () => window.cancelAnimationFrame(raf)
+  }, [selection, focusOnSelect, isRevealed, focusNode])
+
+  const handleKeyDown = (event: React.KeyboardEvent<HTMLDivElement>) => {
+    onKeyDown?.(event)
+    if (event.defaultPrevented) return
+
+    if (event.key === 'Escape') {
+      if (selection) selectItem(null)
+      return
+    }
+    if (event.key !== 'Enter' && event.key !== ' ') return
+
+    // 只处理焦点落在节点或连线本身的情况，里面的按钮照常响应
+    const target = event.target as HTMLElement
+    const id = target.dataset.id
+    if (!id) return
+    const type = target.classList.contains('react-flow__node')
+      ? 'node'
+      : target.classList.contains('react-flow__edge')
+        ? 'edge'
+        : null
+    if (!type) return
+    event.preventDefault()
+    selectItem(selection?.type === type && selection.id === id ? null : { type, id })
+  }
 
   const handleNodeClick: NodeMouseHandler<TopologyFlowNode> = React.useCallback(
     (event, node) => {
@@ -560,7 +758,7 @@ function TopologyCanvasInner({
     [selection, selectItem, onPaneClick],
   )
 
-  const ctxValue = React.useMemo(
+  const ctxValue = React.useMemo<TopologyViewContextValue>(
     () => ({
       direction,
       animateFlow,
@@ -572,6 +770,13 @@ function TopologyCanvasInner({
       nodeStatusOverrides: effectiveNodeOverrides,
       edgeStatusOverrides: effectiveEdgeOverrides,
       selectItem,
+      matchedNodeIds,
+      collapsedGroupIds: collapsedSet,
+      groupSummaries,
+      collapsibleGroups,
+      setCollapsedGroupIds,
+      focusNode,
+      fitView: fitToView,
     }),
     [
       direction,
@@ -584,6 +789,13 @@ function TopologyCanvasInner({
       effectiveNodeOverrides,
       effectiveEdgeOverrides,
       selectItem,
+      matchedNodeIds,
+      collapsedSet,
+      groupSummaries,
+      collapsibleGroups,
+      setCollapsedGroupIds,
+      focusNode,
+      fitToView,
     ],
   )
 
@@ -608,12 +820,13 @@ function TopologyCanvasInner({
           onNodeClick={handleNodeClick}
           onEdgeClick={handleEdgeClick}
           onPaneClick={handlePaneClick}
+          onKeyDown={handleKeyDown}
           nodesDraggable={draggable}
           nodesConnectable={false}
           elementsSelectable
           deleteKeyCode={null}
           fitView
-          fitViewOptions={DEFAULT_FIT_VIEW_OPTIONS}
+          fitViewOptions={fitOptionsRef.current}
           minZoom={0.3}
           maxZoom={1.75}
           proOptions={{ hideAttribution: true }}

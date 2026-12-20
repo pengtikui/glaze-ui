@@ -50,8 +50,9 @@ const GLAZE_EDGE_TYPES = {
   topologyEdge: TopologyEdge,
 } as const
 
+// xyflow 13 里数字留白按像素算，要按比例留白得写成百分比
 const DEFAULT_FIT_VIEW_OPTIONS: FitViewOptions = {
-  padding: 0.14,
+  padding: '7%',
   duration: 280,
 }
 
@@ -570,13 +571,42 @@ function TopologyCanvasInner({
     [getInternalNode, setCenter, storeApi],
   )
 
-  // 选中项从外部变化（详情面板里跳转、搜索定位）时，把视口带过去
+  const revealRef = React.useRef({ allNodes, collapsedIds, setCollapsedGroupIds })
+  revealRef.current = { allNodes, collapsedIds, setCollapsedGroupIds }
+
+  // 展开分组后节点才出现在画布上；自动布局会重新适应窗口，手动布局时要自己把视口带过去
+  const pendingFocusRef = React.useRef<string | null>(null)
+  React.useEffect(() => {
+    const id = pendingFocusRef.current
+    if (!id || collapsedInto.has(id)) return
+    pendingFocusRef.current = null
+    if (autoLayout) return
+    const raf = window.requestAnimationFrame(() => focusNode(id))
+    return () => window.cancelAnimationFrame(raf)
+  }, [collapsedInto, autoLayout, focusNode])
+
+  // 选中项变化（详情面板里跳转、搜索定位）时：节点在收起的分组里就先展开，不在可视范围内就把视口带过去
   const focusedSelectionRef = React.useRef(selection)
   React.useEffect(() => {
     const prev = focusedSelectionRef.current
     focusedSelectionRef.current = selection
-    if (!focusOnSelect || !isRevealed || !selection || selection.type !== 'node') return
+    if (!selection || selection.type !== 'node') return
     if (prev?.type === 'node' && prev.id === selection.id) return
+
+    if (collapsedIntoRef.current.has(selection.id)) {
+      const reveal = revealRef.current
+      const ancestors = new Set(
+        collectTopologyAncestorIds(
+          selection.id,
+          new Map(reveal.allNodes.map((n) => [n.id, n])),
+        ),
+      )
+      pendingFocusRef.current = selection.id
+      reveal.setCollapsedGroupIds(reveal.collapsedIds.filter((id) => !ancestors.has(id)))
+      return
+    }
+
+    if (!focusOnSelect || !isRevealed) return
     const raf = window.requestAnimationFrame(() => focusNode(selection.id))
     return () => window.cancelAnimationFrame(raf)
   }, [selection, focusOnSelect, isRevealed, focusNode])

@@ -10,8 +10,8 @@ npx shadcn@latest add @glaze/topology-group
 
 - **Registry JSON**: `/r/topology-group.json`
 - **Import Path**: `@/components/ui/topology-group`
-- **Exports**: `TopologyGroupSurface`, `TopologyGroupHeader`, `TopologyGroupBadge`, `TopologyGroupTitle`, `TopologyGroupDescription`, `TopologyGroupSummary`, `TopologyGroupContent`, `TopologyGroup`
-- **NPM Dependencies**: `@xyflow/react`, `cn`
+- **Exports**: `TopologyGroupSurface`, `TopologyGroupHeader`, `TopologyGroupCollapseTrigger`, `TopologyGroupBadge`, `TopologyGroupTitle`, `TopologyGroupDescription`, `TopologyGroupSummary`, `TopologyGroupContent`, `TopologyGroup`
+- **NPM Dependencies**: `@phosphor-icons/react`, `@xyflow/react`, `cn`
 - **Registry Dependencies**: `@glaze/hue-tag`, `@glaze/status-dot`, `@glaze/style`, `@glaze/tokens`, `@glaze/topology`
 
 ## API Reference
@@ -27,10 +27,17 @@ Extends: `React.ComponentProps<'div'>`
 | `status?` | `Status` | `'normal'` | 区域汇总状态，降级和故障时改用橙色、红色 |
 | `selected?` | `boolean` | `false` | 选中 |
 | `dimmed?` | `boolean` | `false` | 链路追踪或筛选时弱化 |
+| `collapsed?` | `boolean` | `false` | 已收起：只剩标题栏 |
 
 ### TopologyGroupHeader
 
 Extends: `React.ComponentProps<'div'>`
+
+Inherits standard Base UI / HTML element props.
+
+### TopologyGroupCollapseTrigger
+
+Extends: `React.ComponentProps<'button'>`
 
 Inherits standard Base UI / HTML element props.
 
@@ -77,6 +84,7 @@ Inherits standard Base UI / HTML element props.
 | `kind` | `TopologyGroupKind` | Yes |
 | `hue` | `Hue` | Yes |
 | `status` | `Status` | Yes |
+| `collapsed` | `boolean` | Yes |
 
 ### Data Attributes (Base UI State)
 
@@ -84,6 +92,7 @@ Inherits standard Base UI / HTML element props.
 | --- | --- |
 | `data-kind` | 分组类型（vpc | az | subnet | cluster | vlan | rack | zone） |
 | `data-status` | 区域汇总状态 |
+| `data-collapsed` | 分组已收起 |
 | `data-selected` | 分组被选中高亮 |
 | `data-dimmed` | 链路追踪或过滤时弱化显示 |
 
@@ -95,7 +104,8 @@ Inherits standard Base UI / HTML element props.
 
 ```tsx
 import * as React from 'react'
-import type { NodeProps } from '@xyflow/react'
+import { Handle, Position, type NodeProps } from '@xyflow/react'
+import { CaretDown, CaretRight } from '@phosphor-icons/react'
 import { cn } from 'cn'
 import { HueTag } from '@/components/ui/hue-tag'
 import { StatusDot } from '@/components/ui/status-dot'
@@ -118,6 +128,8 @@ export interface TopologyGroupSurfaceProps extends React.ComponentProps<'div'> {
   selected?: boolean
   /** 链路追踪或筛选时弱化 */
   dimmed?: boolean
+  /** 已收起：只剩标题栏 */
+  collapsed?: boolean
 }
 
 type CSSVars = React.CSSProperties & Record<`--${string}`, string | undefined>
@@ -127,12 +139,14 @@ interface TopologyGroupContextValue {
   /** 已按状态换算过的颜色 */
   hue: Hue
   status: Status
+  collapsed: boolean
 }
 
 const TopologyGroupContext = React.createContext<TopologyGroupContextValue>({
   kind: 'zone',
   hue: TOPOLOGY_GROUP_META.zone.defaultHue,
   status: 'normal',
+  collapsed: false,
 })
 
 /**
@@ -145,6 +159,7 @@ export function TopologyGroupSurface({
   status = 'normal',
   selected = false,
   dimmed = false,
+  collapsed = false,
   className,
   style,
   children,
@@ -159,7 +174,10 @@ export function TopologyGroupSurface({
 
   const ring = selected ? basePalette[500] : isFault || isWarn ? palette[300] : basePalette[300]
 
-  const ctx = React.useMemo(() => ({ kind, hue, status }), [kind, hue, status])
+  const ctx = React.useMemo(
+    () => ({ kind, hue, status, collapsed }),
+    [kind, hue, status, collapsed],
+  )
 
   return (
     <TopologyGroupContext.Provider value={ctx}>
@@ -169,6 +187,7 @@ export function TopologyGroupSurface({
         data-status={status}
         data-selected={selected ? '' : undefined}
         data-dimmed={dimmed ? '' : undefined}
+        data-collapsed={collapsed ? '' : undefined}
         className={cn(
           '@container/topology-group relative h-full w-full rounded-tile bg-(--topology-group-bg) transition-[opacity,box-shadow,background-color] duration-150 select-none',
           selected
@@ -198,9 +217,38 @@ export function TopologyGroupHeader({ className, ...props }: React.ComponentProp
   return (
     <div
       data-slot="topology-group-header"
-      className={cn('flex flex-wrap items-center gap-x-2 gap-y-0.5 px-4 pt-3 pb-2', className)}
+      className={cn(
+        // 窄分组排两行：类型和标题一行，说明和状态一行；::after 是强制换行的占位
+        "flex flex-wrap items-center gap-x-2 gap-y-0.5 px-4 pt-3 pb-2 after:order-3 after:basis-full after:content-[''] @[380px]/topology-group:after:hidden",
+        className,
+      )}
       {...props}
     />
+  )
+}
+
+/** 收起或展开分组的按钮，放在标题栏最前面；图标按分组的 `collapsed` 切换。 */
+export function TopologyGroupCollapseTrigger({
+  className,
+  children,
+  ...props
+}: React.ComponentProps<'button'>) {
+  const { collapsed } = React.useContext(TopologyGroupContext)
+  return (
+    <button
+      data-slot="topology-group-collapse-trigger"
+      type="button"
+      aria-expanded={!collapsed}
+      aria-label={collapsed ? '展开分组' : '收起分组'}
+      className={cn(
+        'nodrag nopan -ml-1 flex h-6 w-6 shrink-0 cursor-pointer items-center justify-center rounded-full text-(--topology-group-soft) outline-none transition-colors hover:bg-glaze-n0 hover:text-(--topology-group-ink) focus-visible:ring-2 focus-visible:ring-glaze-periwinkle-500',
+        className,
+      )}
+      {...props}
+    >
+      {children ??
+        (collapsed ? <CaretRight size={14} weight="bold" /> : <CaretDown size={14} weight="bold" />)}
+    </button>
   )
 }
 
@@ -243,7 +291,7 @@ export function TopologyGroupDescription({ className, ...props }: React.Componen
     <span
       data-slot="topology-group-description"
       className={cn(
-        'order-4 basis-full truncate font-glaze-mono text-[12px] leading-4 text-(--topology-group-soft) @[380px]/topology-group:order-3 @[380px]/topology-group:min-w-0 @[380px]/topology-group:basis-auto',
+        'order-4 min-w-0 flex-1 truncate font-glaze-mono text-[12px] leading-4 text-(--topology-group-soft) @[380px]/topology-group:order-3 @[380px]/topology-group:flex-initial',
         className,
       )}
       {...props}
@@ -265,7 +313,7 @@ export function TopologyGroupSummary({
     <div
       data-slot="topology-group-summary"
       className={cn(
-        'order-3 ml-auto inline-flex shrink-0 items-center gap-1.5 rounded-full bg-glaze-n0 px-2.5 py-0.5 text-[12px] font-semibold text-(--topology-group-summary-ink) @[380px]/topology-group:order-4',
+        'order-5 ml-auto inline-flex shrink-0 items-center gap-1.5 rounded-full bg-glaze-n0 px-2.5 py-0.5 text-[12px] font-semibold text-(--topology-group-summary-ink)',
         className,
       )}
       style={{ '--topology-group-summary-ink': SEMANTIC_TOKENS[status].ink, ...style } as CSSVars}
@@ -286,23 +334,56 @@ export function TopologyGroupContent({ className, ...props }: React.ComponentPro
 
 export type TopologyGroupProps = NodeProps<TopologyGroupItem>
 
+const HIDDEN_HANDLE_CLASS = '!pointer-events-none !h-px !w-px !min-h-0 !min-w-0 !border-0 opacity-0'
+
 /**
  * 注册为 `topologyGroup` 的 React Flow 分组节点，按 `data` 渲染。
+ * 收起后只剩标题栏，进出分组的连线会改接到分组上。
  */
 export const TopologyGroup = React.memo(function TopologyGroup({
   id,
   data,
   selected,
 }: TopologyGroupProps) {
-  const { hasActiveHighlight, highlightedNodeIds, nodeStatusOverrides, selection } =
-    useTopologyView()
+  const {
+    direction,
+    hasActiveHighlight,
+    highlightedNodeIds,
+    nodeStatusOverrides,
+    selection,
+    collapsedGroupIds,
+    collapsibleGroups,
+    groupSummaries,
+    setCollapsedGroupIds,
+  } = useTopologyView()
 
+  const collapsed = collapsedGroupIds.has(id)
+  const members = groupSummaries.get(id)
   const statusOverride = nodeStatusOverrides.get(id)
-  const status = statusOverride ?? data.status ?? 'normal'
+  // 收起后看不到里面的节点，分组状态要反映最严重的那个
+  const memberStatus: Status | undefined =
+    collapsed && members
+      ? members.error > 0
+        ? 'error'
+        : members.warning > 0
+          ? 'warning'
+          : undefined
+      : undefined
+  const status = statusOverride ?? memberStatus ?? data.status ?? 'normal'
   const isSelected = Boolean(selected || (selection?.type === 'node' && selection.id === id))
   const dimmed = hasActiveHighlight && !highlightedNodeIds.has(id) && !isSelected
-  const summaryText =
-    statusOverride === 'error' || statusOverride === 'warning' ? undefined : data.summary
+
+  let summaryText: React.ReactNode
+  if (collapsed && members) {
+    summaryText =
+      members.error > 0
+        ? `${members.error} 个故障`
+        : members.warning > 0
+          ? `${members.warning} 个降级`
+          : `${members.total} 个节点`
+  } else if (statusOverride !== 'error' && statusOverride !== 'warning') {
+    summaryText = data.summary
+  }
 
   return (
     <TopologyGroupSurface
@@ -311,18 +392,43 @@ export const TopologyGroup = React.memo(function TopologyGroup({
       status={status}
       selected={isSelected}
       dimmed={dimmed}
+      collapsed={collapsed}
       className="cursor-pointer"
     >
+      <Handle
+        type="target"
+        position={direction === 'LR' ? Position.Left : Position.Top}
+        isConnectable={false}
+        className={HIDDEN_HANDLE_CLASS}
+      />
       <TopologyGroupHeader>
+        {collapsibleGroups && (
+          <TopologyGroupCollapseTrigger
+            onClick={(e) => {
+              e.stopPropagation()
+              setCollapsedGroupIds(
+                collapsed
+                  ? [...collapsedGroupIds].filter((groupId) => groupId !== id)
+                  : [...collapsedGroupIds, id],
+              )
+            }}
+          />
+        )}
         <TopologyGroupBadge>{data.badge}</TopologyGroupBadge>
         <TopologyGroupTitle title={data.label}>{data.label}</TopologyGroupTitle>
         {data.subtitle && (
           <TopologyGroupDescription title={data.subtitle}>{data.subtitle}</TopologyGroupDescription>
         )}
-        {(data.summary || status === 'error' || status === 'warning') && (
+        {(collapsed || data.summary || status === 'error' || status === 'warning') && (
           <TopologyGroupSummary>{summaryText}</TopologyGroupSummary>
         )}
       </TopologyGroupHeader>
+      <Handle
+        type="source"
+        position={direction === 'LR' ? Position.Right : Position.Bottom}
+        isConnectable={false}
+        className={HIDDEN_HANDLE_CLASS}
+      />
     </TopologyGroupSurface>
   )
 })

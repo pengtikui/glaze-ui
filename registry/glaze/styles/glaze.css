@@ -1131,6 +1131,12 @@ body {
   outline: none;
 }
 
+/* 键盘焦点落在节点上时，把焦点环画在卡片上，圆角才对得上 */
+.glaze-topology .react-flow__node:focus-visible > [data-slot^='topology-'] {
+  outline: 2px solid var(--glaze-periwinkle-500);
+  outline-offset: 3px;
+}
+
 .glaze-topology .react-flow__edge-path {
   transition: stroke 160ms ease, opacity 180ms ease, stroke-width 160ms ease;
 }

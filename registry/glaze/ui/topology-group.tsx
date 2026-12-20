@@ -112,7 +112,11 @@ export function TopologyGroupHeader({ className, ...props }: React.ComponentProp
   return (
     <div
       data-slot="topology-group-header"
-      className={cn('flex flex-wrap items-center gap-x-2 gap-y-0.5 px-4 pt-3 pb-2', className)}
+      className={cn(
+        // 窄分组排两行：类型和标题一行，说明和状态一行；::after 是强制换行的占位
+        "flex flex-wrap items-center gap-x-2 gap-y-0.5 px-4 pt-3 pb-2 after:order-3 after:basis-full after:content-[''] @[380px]/topology-group:after:hidden",
+        className,
+      )}
       {...props}
     />
   )
@@ -182,7 +186,7 @@ export function TopologyGroupDescription({ className, ...props }: React.Componen
     <span
       data-slot="topology-group-description"
       className={cn(
-        'order-4 basis-full truncate font-glaze-mono text-[12px] leading-4 text-(--topology-group-soft) @[380px]/topology-group:order-3 @[380px]/topology-group:min-w-0 @[380px]/topology-group:basis-auto',
+        'order-4 min-w-0 flex-1 truncate font-glaze-mono text-[12px] leading-4 text-(--topology-group-soft) @[380px]/topology-group:order-3 @[380px]/topology-group:flex-initial',
         className,
       )}
       {...props}
@@ -204,7 +208,7 @@ export function TopologyGroupSummary({
     <div
       data-slot="topology-group-summary"
       className={cn(
-        'order-3 ml-auto inline-flex shrink-0 items-center gap-1.5 rounded-full bg-glaze-n0 px-2.5 py-0.5 text-[12px] font-semibold text-(--topology-group-summary-ink) @[380px]/topology-group:order-4',
+        'order-5 ml-auto inline-flex shrink-0 items-center gap-1.5 rounded-full bg-glaze-n0 px-2.5 py-0.5 text-[12px] font-semibold text-(--topology-group-summary-ink)',
         className,
       )}
       style={{ '--topology-group-summary-ink': SEMANTIC_TOKENS[status].ink, ...style } as CSSVars}
@@ -292,10 +296,9 @@ export const TopologyGroup = React.memo(function TopologyGroup({
         isConnectable={false}
         className={HIDDEN_HANDLE_CLASS}
       />
-      <TopologyGroupHeader className={collapsed ? 'pb-3' : undefined}>
+      <TopologyGroupHeader>
         {collapsibleGroups && (
           <TopologyGroupCollapseTrigger
-            className="order-0"
             onClick={(e) => {
               e.stopPropagation()
               setCollapsedGroupIds(
