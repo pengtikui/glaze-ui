@@ -26,10 +26,10 @@ import {
 } from '@phosphor-icons/react'
 import { addDays } from 'date-fns'
 import { Button, ButtonGroup } from '@/components/ui/button'
-import { Checkbox } from '@/components/ui/checkbox'
+import { Checkbox, CheckboxIndicator } from '@/components/ui/checkbox'
 import { CheckboxGroup } from '@/components/ui/checkbox-group'
-import { ColorSwatchGroup } from '@/components/ui/color-swatch'
-import { CopyButton } from '@/components/ui/copy-button'
+import { ColorSwatch, ColorSwatchGroup } from '@/components/ui/color-swatch'
+import { CopyButton, useCopyToClipboard } from '@/components/ui/copy-button'
 import {
   DatePicker,
   DatePickerCalendar,
@@ -42,7 +42,16 @@ import {
   DateRangePicker,
   type DateRange,
 } from '@/components/ui/date-picker'
-import { Field, FieldDescription, FieldError, FieldLabel } from '@/components/ui/field'
+import {
+  Field,
+  FieldContent,
+  FieldControl,
+  FieldDescription,
+  FieldError,
+  FieldGroup,
+  FieldLabel,
+  FieldSeparator,
+} from '@/components/ui/field'
 import { FieldLegend, FieldSet } from '@/components/ui/fieldset'
 import {
   FileUpload,
@@ -55,6 +64,8 @@ import {
   FileUploadItemProgress,
   FileUploadList,
   FileUploadTrigger,
+  formatFileSize,
+  type FileRejection,
 } from '@/components/ui/file-upload'
 import {
   Form,
@@ -70,6 +81,8 @@ import {
   formOptions,
   revalidateLogic,
   useForm,
+  useFormContext,
+  useFormField,
 } from '@/components/ui/form'
 import { HoldButton } from '@/components/ui/hold-button'
 import { HueTag } from '@/components/ui/hue-tag'
@@ -88,9 +101,19 @@ import {
   InputGroupText,
 } from '@/components/ui/input'
 import { Menu, MenuContent, MenuItem, MenuTrigger } from '@/components/ui/menu'
-import { NumberField } from '@/components/ui/number-field'
+import {
+  NumberField,
+  NumberFieldDecrement,
+  NumberFieldGroup,
+  NumberFieldIncrement,
+  NumberFieldInput,
+  NumberFieldLabel,
+  NumberFieldRoot,
+  NumberFieldScrubArea,
+  NumberFieldUnit,
+} from '@/components/ui/number-field'
 import { OTPField, OTPFieldInput, OTPFieldSeparator } from '@/components/ui/otp-field'
-import { Radio } from '@/components/ui/radio'
+import { Radio, RadioIndicator } from '@/components/ui/radio'
 import { RadioGroup } from '@/components/ui/radio-group'
 import { Rating } from '@/components/ui/rating'
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select'
@@ -106,9 +129,10 @@ import {
   SliderValue,
 } from '@/components/ui/slider'
 import { StatusPill } from '@/components/ui/status-pill'
-import { Switch } from '@/components/ui/switch'
+import { Switch, SwitchThumb } from '@/components/ui/switch'
 import { ThemeToggle } from '@/components/ui/theme-toggle'
 import { Textarea } from '@/components/ui/textarea'
+import { Tile } from '@/components/ui/tile'
 import { Toggle } from '@/components/ui/toggle'
 import { ToggleGroup, ToggleGroupItem } from '@/components/ui/toggle-group'
 import type { ComponentDemoGroup } from '@/docs/examples/types'
@@ -1842,6 +1866,298 @@ function ColorSwatchDemo() {
   )
 }
 
+function CopyButtonFeedbackDemo() {
+  const [lastCopied, setLastCopied] = React.useState<string | null>(null)
+  const { copied, copy } = useCopyToClipboard(2400)
+  return (
+    <div className="flex flex-col items-center gap-3">
+      <div className="flex flex-wrap items-center gap-3">
+        <CopyButton
+          value="https://docs.example.com/invite/9f2a"
+          label="复制邀请链接"
+          copiedLabel="链接已就绪"
+          timeout={2400}
+          onCopied={(v) => setLastCopied(v)}
+        />
+        <Button
+          size="sm"
+          variant="soft"
+          hue="sky"
+          onClick={() => void copy('cn-sh-cluster-01')}
+        >
+          {copied ? '已复制集群 ID' : '用 Hook 复制集群 ID'}
+        </Button>
+      </div>
+      {lastCopied && (
+        <span className="font-glaze-mono text-[12px] text-glaze-n600">
+          最近复制：{lastCopied}
+        </span>
+      )}
+    </div>
+  )
+}
+
+function FileUploadValidationDemo() {
+  const [files, setFiles] = React.useState<File[]>([])
+  const [rejections, setRejections] = React.useState<FileRejection[]>([])
+
+  const reasonLabel: Record<FileRejection['reason'], string> = {
+    type: '格式不支持',
+    size: '超过 2 MB 上限',
+    'max-files': '超出最多 3 个限制',
+  }
+
+  return (
+    <div className="flex w-full max-w-md flex-col gap-2.5">
+      <FileUpload
+        value={files}
+        onValueChange={setFiles}
+        accept="image/*,.pdf"
+        maxFiles={3}
+        maxSize={2 * 1024 * 1024}
+        onFilesAccept={() => setRejections([])}
+        onFilesReject={setRejections}
+      >
+        <FileUploadDropzone>
+          <span className="font-glaze-display text-[14px] font-semibold text-glaze-n900">
+            仅支持图片或 PDF
+          </span>
+          <span className="text-[12px] text-glaze-n600">
+            单文件不超过 {formatFileSize(2 * 1024 * 1024)}，最多 3 个
+          </span>
+        </FileUploadDropzone>
+        <FileUploadList>
+          {files.map((file, i) => (
+            <FileUploadItem key={`${file.name}-${i}`} value={file} status="done">
+              <FileUploadItemPreview />
+              <FileUploadItemMetadata />
+              <FileUploadItemDelete />
+            </FileUploadItem>
+          ))}
+        </FileUploadList>
+        <div className="flex items-center justify-between">
+          <FileUploadTrigger>选择文件</FileUploadTrigger>
+          <FileUploadClear />
+        </div>
+      </FileUpload>
+      {rejections.length > 0 && (
+        <div className="flex flex-col gap-1 rounded-inner bg-glaze-coral-50 px-3.5 py-2.5 text-[12px] text-glaze-coral-700">
+          {rejections.map((r, i) => (
+            <span key={i}>
+              {r.file.name}：{reasonLabel[r.reason]}
+            </span>
+          ))}
+        </div>
+      )}
+    </div>
+  )
+}
+
+function FileUploadStatesDemo() {
+  const [sampleFiles] = React.useState<File[]>(() => [
+    new File(['x'.repeat(24500)], '季度对账单.pdf', { type: 'application/pdf' }),
+    new File(['x'.repeat(86000)], '产品宣传片.mp4', { type: 'video/mp4' }),
+    new File(['x'.repeat(12800)], 'schema.json', { type: 'application/json' }),
+    new File(['x'.repeat(54000)], '损坏的归档.zip', { type: 'application/zip' }),
+  ])
+  const [progress, setProgress] = React.useState(58)
+
+  return (
+    <div className="flex w-full max-w-md flex-col gap-3">
+      <FileUpload value={sampleFiles}>
+        <FileUploadList>
+          <FileUploadItem value={sampleFiles[0]} status="done">
+            <FileUploadItemPreview />
+            <FileUploadItemMetadata />
+          </FileUploadItem>
+          <FileUploadItem value={sampleFiles[1]} status="uploading" progress={progress}>
+            <FileUploadItemPreview />
+            <div className="flex min-w-0 flex-1 flex-col">
+              <FileUploadItemMetadata />
+              <FileUploadItemProgress />
+            </div>
+          </FileUploadItem>
+          <FileUploadItem value={sampleFiles[2]} status="idle">
+            <FileUploadItemPreview />
+            <FileUploadItemMetadata />
+          </FileUploadItem>
+          <FileUploadItem value={sampleFiles[3]} status="error" error="校验失败：压缩包已损坏">
+            <FileUploadItemPreview />
+            <FileUploadItemMetadata />
+          </FileUploadItem>
+        </FileUploadList>
+      </FileUpload>
+      <div className="flex items-center gap-2">
+        <Button size="sm" variant="secondary" onClick={() => setProgress((p) => Math.min(100, p + 14))}>
+          推进进度（{progress}%）
+        </Button>
+        <Button size="sm" variant="ghost" onClick={() => setProgress(20)}>
+          重置
+        </Button>
+      </div>
+    </div>
+  )
+}
+
+function DatePickerConstraintsDemo() {
+  const [date, setDate] = React.useState<Date | undefined>(new Date(2026, 10, 20))
+  return (
+    <DatePicker
+      value={date}
+      onValueChange={setDate}
+      formatStr="yyyy年MM月dd日"
+      closeOnSelect={false}
+      accent="mint"
+    >
+      <DatePickerTrigger className="w-60">
+        <DatePickerValue placeholder="选择排期日期" />
+      </DatePickerTrigger>
+      <DatePickerContent>
+        <DatePickerCalendar
+          numberOfMonths={2}
+          showOutsideDays={false}
+          disabled={{ before: new Date(2026, 10, 15) }}
+        />
+        <DatePickerPresets>
+          <DatePickerPreset value={new Date(2026, 10, 18)}>今天</DatePickerPreset>
+          <DatePickerPreset value={addDays(new Date(2026, 10, 18), 14)}>两周后</DatePickerPreset>
+          <DatePickerClear className="ml-auto" />
+        </DatePickerPresets>
+      </DatePickerContent>
+    </DatePicker>
+  )
+}
+
+function InlineEditControlledDemo() {
+  const [name, setName] = React.useState('核心交易网关')
+  const [editing, setEditing] = React.useState(false)
+  return (
+    <div className="flex flex-col items-start gap-3">
+      <div className="flex items-center gap-2">
+        <InlineEdit
+          value={name}
+          onValueCommit={setName}
+          editing={editing}
+          onEditingChange={setEditing}
+          className="text-[16px] font-semibold"
+        >
+          <InlineEditPreview />
+          <InlineEditInput />
+          <InlineEditControls />
+        </InlineEdit>
+        {!editing && (
+          <Button size="sm" variant="secondary" onClick={() => setEditing(true)}>
+            重命名
+          </Button>
+        )}
+      </div>
+      <InlineEdit defaultValue="只读环境名称" disabled className="text-[14px]">
+        <InlineEditPreview />
+        <InlineEditInput />
+      </InlineEdit>
+    </div>
+  )
+}
+
+function ColorSwatchCustomDemo() {
+  const [selected, setSelected] = React.useState('#3B82F6')
+  const presets = [
+    { value: '#3B82F6', label: '品牌蓝' },
+    { value: '#10B981', label: '翡翠绿' },
+    { value: '#F59E0B', label: '琥珀黄' },
+    { value: '#EC4899', label: '玫红' },
+    { value: '#6366F1', label: '靛蓝' },
+  ]
+  return (
+    <div className="flex flex-col items-center gap-3">
+      <ColorSwatchGroup value={selected} onValueChange={setSelected} size="lg">
+        {presets.map((item) => (
+          <ColorSwatch key={item.value} value={item.value} color={item.value} aria-label={item.label} />
+        ))}
+      </ColorSwatchGroup>
+      <span className="font-glaze-mono text-[12px] text-glaze-n600">选中色值：{selected}</span>
+    </div>
+  )
+}
+
+function ThemeToggleCallbackDemo() {
+  const [lastPicked, setLastPicked] = React.useState<string | null>(null)
+  return (
+    <div className="flex flex-col items-center gap-3">
+      <div className="flex flex-wrap items-center gap-4">
+        <ThemeToggle size="sm" onThemeChange={(t) => setLastPicked(t)} />
+        <ThemeToggle variant="segmented" size="sm" onThemeChange={(t) => setLastPicked(t)} />
+      </div>
+      {lastPicked && (
+        <span className="text-[12px] text-glaze-n600">
+          onThemeChange 触发：{lastPicked}
+        </span>
+      )}
+    </div>
+  )
+}
+
+function FormFieldStatusBadge() {
+  const { invalid } = useFormField()
+  const form = useFormContext()
+  return (
+    <FormSubscribe selector={(s) => s.isDirty}>
+      {(isDirty) => (
+        <HueTag hue={invalid ? 'coral' : isDirty ? 'sky' : 'mint'} size="xs">
+          {invalid ? '校验未通过' : isDirty ? `已修改（${form ? '已连接' : ''}）` : '未修改'}
+        </HueTag>
+      )}
+    </FormSubscribe>
+  )
+}
+
+function FormReusableHooksDemo() {
+  const form = useForm({
+    defaultValues: { apiKey: '' },
+    onSubmit: ({ value }) => {
+      void value
+    },
+  })
+
+  return (
+    <Form form={form} className="w-full max-w-md">
+      <form.Field
+        name="apiKey"
+        validators={{
+          onChange: ({ value }) => {
+            const errs: string[] = []
+            if (value.length < 8) errs.push('长度至少 8 位')
+            if (!value.startsWith('sk_')) errs.push('必须以 sk_ 开头')
+            return errs.length > 0 ? errs.join('；') : undefined
+          },
+        }}
+      >
+        {(field) => (
+          <FormItem field={field} errorVisibility="always">
+            <div className="flex items-center justify-between gap-2">
+              <FormLabel required>API 密钥</FormLabel>
+              <FormFieldStatusBadge />
+            </div>
+            <FormControl>
+              <Input
+                value={field.state.value}
+                onBlur={field.handleBlur}
+                onChange={(e) => field.handleChange(e.target.value)}
+                placeholder="sk_live_..."
+              />
+            </FormControl>
+            <FormMessage showAll />
+          </FormItem>
+        )}
+      </form.Field>
+      <div className="flex items-center gap-2">
+        <FormSubmit disableWhenInvalid>保存密钥</FormSubmit>
+        <FormReset disableWhenPristine>重置</FormReset>
+      </div>
+    </Form>
+  )
+}
+
 export const INPUTS_DEMOS: Record<string, ComponentDemoGroup> = {
   button: {
     hero: {
@@ -2012,6 +2328,39 @@ export function Example() {
         <Button variant="secondary" size="sm">周</Button>
         <Button variant="secondary" size="sm">月</Button>
       </ButtonGroup>
+    </div>
+  )
+}`,
+      },
+      {
+        id: 'vertical-group-and-press',
+        title: '纵向按钮组与禁用按压缩放',
+        description: 'ButtonGroup 的 orientation="vertical" 纵向拼合按钮；pressScale={false} 关闭按压缩放。',
+        render: () => (
+          <div className="flex flex-wrap items-center gap-6">
+            <ButtonGroup orientation="vertical">
+              <Button variant="secondary" size="sm">放大</Button>
+              <Button variant="secondary" size="sm">重置</Button>
+              <Button variant="secondary" size="sm">缩小</Button>
+            </ButtonGroup>
+            <Button variant="soft" hue="periwinkle" pressScale={false}>
+              无按压缩放
+            </Button>
+          </div>
+        ),
+        code: `import { Button, ButtonGroup } from '@/components/ui/button'
+
+export function Example() {
+  return (
+    <div className="flex items-center gap-6">
+      <ButtonGroup orientation="vertical">
+        <Button variant="secondary" size="sm">放大</Button>
+        <Button variant="secondary" size="sm">重置</Button>
+        <Button variant="secondary" size="sm">缩小</Button>
+      </ButtonGroup>
+      <Button variant="soft" hue="periwinkle" pressScale={false}>
+        无按压缩放
+      </Button>
     </div>
   )
 }`,
@@ -2255,6 +2604,60 @@ export function Example() {
   )
 }`,
       },
+      {
+        id: 'composition',
+        title: '组合写法',
+        description: '用 NumberFieldRoot、NumberFieldScrubArea、NumberFieldGroup 等子部件自由排布标签与加减按钮。',
+        render: () => (
+          <NumberFieldRoot defaultValue={512} min={64} max={4096} step={64} className="w-56">
+            <div className="flex items-center justify-between">
+              <NumberFieldScrubArea>
+                <NumberFieldLabel>内存配额</NumberFieldLabel>
+              </NumberFieldScrubArea>
+              <span className="text-[12px] text-glaze-n600">拖动标签可调</span>
+            </div>
+            <NumberFieldGroup>
+              <NumberFieldDecrement />
+              <div className="flex min-w-0 flex-1 items-center justify-center gap-1 px-2">
+                <NumberFieldInput />
+                <NumberFieldUnit>MB</NumberFieldUnit>
+              </div>
+              <NumberFieldIncrement />
+            </NumberFieldGroup>
+          </NumberFieldRoot>
+        ),
+        code: `import {
+  NumberFieldDecrement,
+  NumberFieldGroup,
+  NumberFieldIncrement,
+  NumberFieldInput,
+  NumberFieldLabel,
+  NumberFieldRoot,
+  NumberFieldScrubArea,
+  NumberFieldUnit,
+} from '@/components/ui/number-field'
+
+export function Example() {
+  return (
+    <NumberFieldRoot defaultValue={512} min={64} max={4096} step={64} className="w-56">
+      <div className="flex items-center justify-between">
+        <NumberFieldScrubArea>
+          <NumberFieldLabel>内存配额</NumberFieldLabel>
+        </NumberFieldScrubArea>
+        <span className="text-[12px] text-glaze-n600">拖动标签可调</span>
+      </div>
+      <NumberFieldGroup>
+        <NumberFieldDecrement />
+        <div className="flex min-w-0 flex-1 items-center justify-center gap-1 px-2">
+          <NumberFieldInput />
+          <NumberFieldUnit>MB</NumberFieldUnit>
+        </div>
+        <NumberFieldIncrement />
+      </NumberFieldGroup>
+    </NumberFieldRoot>
+  )
+}`,
+      },
     ],
   },
 
@@ -2401,6 +2804,39 @@ export function Example() {
   )
 }`,
       },
+      {
+        id: 'white-surface',
+        title: '白色底面与自定义分隔符',
+        description: '放在页面背景或彩色卡片上时给 OTPField 设 surface="white"；OTPFieldSeparator 支持自定义分隔字符。',
+        surface: 'canvas',
+        minHeight: 140,
+        render: () => (
+          <OTPField length={6} surface="white" defaultValue="518">
+            <OTPFieldInput />
+            <OTPFieldInput />
+            <OTPFieldInput />
+            <OTPFieldSeparator>-</OTPFieldSeparator>
+            <OTPFieldInput />
+            <OTPFieldInput />
+            <OTPFieldInput />
+          </OTPField>
+        ),
+        code: `import { OTPField, OTPFieldInput, OTPFieldSeparator } from '@/components/ui/otp-field'
+
+export function Example() {
+  return (
+    <OTPField length={6} surface="white" defaultValue="518">
+      <OTPFieldInput />
+      <OTPFieldInput />
+      <OTPFieldInput />
+      <OTPFieldSeparator>-</OTPFieldSeparator>
+      <OTPFieldInput />
+      <OTPFieldInput />
+      <OTPFieldInput />
+    </OTPField>
+  )
+}`,
+      },
     ],
   },
 
@@ -2490,6 +2926,49 @@ export function Example() {
       <label className="flex items-center gap-2.5 text-[14px] font-medium">
         <Checkbox disabled indeterminate />
         全部通知
+      </label>
+    </div>
+  )
+}`,
+      },
+      {
+        id: 'custom-indicator',
+        title: '自定义勾选图标与只读',
+        description: '传入 CheckboxIndicator 自定义勾选内容；readOnly 保持可读但不可修改。',
+        minHeight: 140,
+        render: () => (
+          <div className="flex flex-wrap items-center gap-6">
+            <label className="flex cursor-pointer items-center gap-2.5 text-[14px] font-medium text-glaze-n900">
+              <Checkbox defaultChecked className="data-checked:bg-glaze-mint-500">
+                <CheckboxIndicator>
+                  <Lock size={12} weight="bold" />
+                </CheckboxIndicator>
+              </Checkbox>
+              锁定配置
+            </label>
+            <label className="flex items-center gap-2.5 text-[14px] font-medium text-glaze-n900">
+              <Checkbox defaultChecked readOnly />
+              只读已选
+            </label>
+          </div>
+        ),
+        code: `import { Lock } from '@phosphor-icons/react'
+import { Checkbox, CheckboxIndicator } from '@/components/ui/checkbox'
+
+export function Example() {
+  return (
+    <div className="flex items-center gap-6">
+      <label className="flex items-center gap-2.5 text-[14px] font-medium">
+        <Checkbox defaultChecked className="data-checked:bg-glaze-mint-500">
+          <CheckboxIndicator>
+            <Lock size={12} weight="bold" />
+          </CheckboxIndicator>
+        </Checkbox>
+        锁定配置
+      </label>
+      <label className="flex items-center gap-2.5 text-[14px] font-medium">
+        <Checkbox defaultChecked readOnly />
+        只读已选
       </label>
     </div>
   )
@@ -2710,6 +3189,48 @@ export function Example() {
   )
 }`,
       },
+      {
+        id: 'custom-indicator',
+        title: '自定义选中指示器',
+        description: '传入 RadioIndicator 定制选中圆点颜色或大小。',
+        minHeight: 140,
+        render: () => (
+          <RadioGroup defaultValue="fast" className="flex-row flex-wrap gap-5">
+            {[
+              { value: 'fast', label: '极速模式' },
+              { value: 'safe', label: '稳健模式' },
+            ].map((item) => (
+              <label key={item.value} className="flex cursor-pointer items-center gap-2.5 text-[14px] font-medium">
+                <Radio value={item.value} className="data-checked:bg-glaze-periwinkle-500">
+                  <RadioIndicator className="h-2 w-2 rounded-full bg-glaze-on-accent" />
+                </Radio>
+                {item.label}
+              </label>
+            ))}
+          </RadioGroup>
+        ),
+        code: `import { Radio, RadioIndicator } from '@/components/ui/radio'
+import { RadioGroup } from '@/components/ui/radio-group'
+
+export function Example() {
+  return (
+    <RadioGroup defaultValue="fast" className="flex-row gap-5">
+      <label className="flex items-center gap-2.5 text-[14px] font-medium">
+        <Radio value="fast" className="data-checked:bg-glaze-periwinkle-500">
+          <RadioIndicator className="h-2 w-2 rounded-full bg-glaze-on-accent" />
+        </Radio>
+        极速模式
+      </label>
+      <label className="flex items-center gap-2.5 text-[14px] font-medium">
+        <Radio value="safe" className="data-checked:bg-glaze-periwinkle-500">
+          <RadioIndicator className="h-2 w-2 rounded-full bg-glaze-on-accent" />
+        </Radio>
+        稳健模式
+      </label>
+    </RadioGroup>
+  )
+}`,
+      },
     ],
   },
 
@@ -2813,6 +3334,44 @@ export function Example() {
         </label>
       </RadioGroup>
     </FieldSet>
+  )
+}`,
+      },
+      {
+        id: 'disabled-group',
+        title: '整组禁用与横排',
+        minHeight: 140,
+        render: () => (
+          <RadioGroup defaultValue="cn-sh" disabled className="flex-row flex-wrap gap-5">
+            <label className="flex items-center gap-2 text-[14px] font-medium text-glaze-n900">
+              <Radio value="cn-sh" />
+              华东（上海）
+            </label>
+            <label className="flex items-center gap-2 text-[14px] font-medium text-glaze-n900">
+              <Radio value="cn-bj" />
+              华北（北京）
+            </label>
+            <label className="flex items-center gap-2 text-[14px] font-medium text-glaze-n900">
+              <Radio value="ap-sg" />
+              新加坡
+            </label>
+          </RadioGroup>
+        ),
+        code: `import { Radio } from '@/components/ui/radio'
+import { RadioGroup } from '@/components/ui/radio-group'
+
+export function Example() {
+  return (
+    <RadioGroup defaultValue="cn-sh" disabled className="flex-row gap-5">
+      <label className="flex items-center gap-2 text-[14px] font-medium">
+        <Radio value="cn-sh" />
+        华东（上海）
+      </label>
+      <label className="flex items-center gap-2 text-[14px] font-medium">
+        <Radio value="cn-bj" />
+        华北（北京）
+      </label>
+    </RadioGroup>
   )
 }`,
       },
@@ -2928,6 +3487,26 @@ export function Example() {
   )
 }`,
       },
+      {
+        id: 'sizes-and-callback',
+        title: '紧凑尺寸与切换回调',
+        description: 'size="sm" 适配紧凑工具栏；onThemeChange 在用户主动切换主题时触发。',
+        minHeight: 150,
+        render: () => <ThemeToggleCallbackDemo />,
+        code: `import * as React from 'react'
+import { ThemeToggle } from '@/components/ui/theme-toggle'
+
+export function Example() {
+  const [lastPicked, setLastPicked] = React.useState<string | null>(null)
+  return (
+    <div className="flex items-center gap-4">
+      <ThemeToggle size="sm" onThemeChange={setLastPicked} />
+      <ThemeToggle variant="segmented" size="sm" onThemeChange={setLastPicked} />
+      {lastPicked && <span className="text-[12px] text-glaze-n600">{lastPicked}</span>}
+    </div>
+  )
+}`,
+      },
     ],
   },
 
@@ -2954,13 +3533,11 @@ export function Example() {
         minHeight: 160,
         render: () => (
           <div className="flex flex-col items-center gap-4">
-            <div className="flex flex-wrap items-center gap-4">
-              <Switch defaultChecked hue="mint" />
-              <Switch defaultChecked hue="sky" />
-              <Switch defaultChecked hue="periwinkle" />
-              <Switch defaultChecked hue="peach" />
-              <Switch defaultChecked hue="coral" />
-              <Switch defaultChecked hue="ink" />
+            <div className="flex flex-wrap items-center justify-center gap-3.5">
+              {ALL_HUES.map((hue) => (
+                <Switch key={hue} defaultChecked hue={hue} aria-label={hue} />
+              ))}
+              <Switch defaultChecked hue="ink" aria-label="ink" />
             </div>
             <div className="flex items-center gap-5 text-[12px] text-glaze-n600">
               <label className="flex cursor-pointer items-center gap-2">
@@ -2982,6 +3559,39 @@ export function Example() {
       <Switch defaultChecked size="sm" hue="sky" />
       <Switch defaultChecked size="md" hue="mint" />
       <Switch defaultChecked size="md" hue="ink" />
+    </div>
+  )
+}`,
+      },
+      {
+        id: 'custom-thumb-and-disabled',
+        title: '自定义滑块与禁用态',
+        description: '传入 SwitchThumb 定制滑块内图标；支持开启/关闭两种禁用状态。',
+        minHeight: 140,
+        render: () => (
+          <div className="flex flex-wrap items-center gap-5">
+            <Switch defaultChecked hue="periwinkle" aria-label="静音切换">
+              <SwitchThumb className="flex items-center justify-center text-glaze-periwinkle-700">
+                <Lock size={11} weight="bold" />
+              </SwitchThumb>
+            </Switch>
+            <Switch disabled aria-label="禁用关" />
+            <Switch disabled defaultChecked hue="mint" aria-label="禁用开" />
+          </div>
+        ),
+        code: `import { Lock } from '@phosphor-icons/react'
+import { Switch, SwitchThumb } from '@/components/ui/switch'
+
+export function Example() {
+  return (
+    <div className="flex items-center gap-5">
+      <Switch defaultChecked hue="periwinkle" aria-label="锁定">
+        <SwitchThumb className="flex items-center justify-center text-glaze-periwinkle-700">
+          <Lock size={11} weight="bold" />
+        </SwitchThumb>
+      </Switch>
+      <Switch disabled />
+      <Switch disabled defaultChecked hue="mint" />
     </div>
   )
 }`,
@@ -3271,6 +3881,41 @@ export function Example() {
   )
 }`,
       },
+      {
+        id: 'sizes-and-press',
+        title: '尺寸、纯图标与按压缩放',
+        description: 'size 支持 sm 和 md；pressScale={false} 关闭按压缩放。',
+        minHeight: 140,
+        render: () => (
+          <div className="flex flex-wrap items-center gap-3">
+            <Toggle size="sm" defaultPressed aria-label="小尺寸">
+              <BookmarkSimple size={14} weight="bold" />
+              <span>小尺寸</span>
+            </Toggle>
+            <Toggle size="md" aria-label="默认尺寸">
+              <BookmarkSimple size={16} weight="bold" />
+              <span>默认尺寸</span>
+            </Toggle>
+            <Toggle size="sm" pressScale={false} aria-label="静音" className="w-9 px-0">
+              <SpeakerSlash size={15} weight="bold" />
+            </Toggle>
+          </div>
+        ),
+        code: `import { BookmarkSimple, SpeakerSlash } from '@phosphor-icons/react'
+import { Toggle } from '@/components/ui/toggle'
+
+export function Example() {
+  return (
+    <div className="flex items-center gap-3">
+      <Toggle size="sm" defaultPressed><BookmarkSimple size={14} /><span>小尺寸</span></Toggle>
+      <Toggle size="md"><BookmarkSimple size={16} /><span>默认尺寸</span></Toggle>
+      <Toggle size="sm" pressScale={false} aria-label="静音" className="w-9 px-0">
+        <SpeakerSlash size={15} />
+      </Toggle>
+    </div>
+  )
+}`,
+      },
     ],
   },
 
@@ -3335,6 +3980,43 @@ export function Example() {
       <ToggleGroupItem value="30d">30 天</ToggleGroupItem>
       <ToggleGroupItem value="all" disabled>全部</ToggleGroupItem>
     </ToggleGroup>
+  )
+}`,
+      },
+      {
+        id: 'disabled-and-vertical',
+        title: '整组禁用与纵向排布',
+        minHeight: 160,
+        render: () => (
+          <div className="flex flex-wrap items-center gap-6">
+            <ToggleGroup disabled defaultValue={['7d']}>
+              <ToggleGroupItem value="24h">24 小时</ToggleGroupItem>
+              <ToggleGroupItem value="7d">7 天</ToggleGroupItem>
+              <ToggleGroupItem value="30d">30 天</ToggleGroupItem>
+            </ToggleGroup>
+            <ToggleGroup orientation="vertical" size="sm" defaultValue={['left']} className="flex-col rounded-inner">
+              <ToggleGroupItem value="left" aria-label="左对齐"><TextAlignLeft size={15} /></ToggleGroupItem>
+              <ToggleGroupItem value="center" aria-label="居中"><TextAlignCenter size={15} /></ToggleGroupItem>
+              <ToggleGroupItem value="right" aria-label="右对齐"><TextAlignRight size={15} /></ToggleGroupItem>
+            </ToggleGroup>
+          </div>
+        ),
+        code: `import { TextAlignCenter, TextAlignLeft, TextAlignRight } from '@phosphor-icons/react'
+import { ToggleGroup, ToggleGroupItem } from '@/components/ui/toggle-group'
+
+export function Example() {
+  return (
+    <div className="flex items-center gap-6">
+      <ToggleGroup disabled defaultValue={['7d']}>
+        <ToggleGroupItem value="24h">24 小时</ToggleGroupItem>
+        <ToggleGroupItem value="7d">7 天</ToggleGroupItem>
+      </ToggleGroup>
+      <ToggleGroup orientation="vertical" size="sm" defaultValue={['left']} className="flex-col rounded-inner">
+        <ToggleGroupItem value="left" aria-label="左对齐"><TextAlignLeft size={15} /></ToggleGroupItem>
+        <ToggleGroupItem value="center" aria-label="居中"><TextAlignCenter size={15} /></ToggleGroupItem>
+        <ToggleGroupItem value="right" aria-label="右对齐"><TextAlignRight size={15} /></ToggleGroupItem>
+      </ToggleGroup>
+    </div>
   )
 }`,
       },
@@ -3424,6 +4106,65 @@ export function Example() {
         <FieldError match={true}>该令牌已过期</FieldError>
       </Field>
     </div>
+  )
+}`,
+      },
+      {
+        id: 'horizontal-and-group',
+        title: '横向排布、分组与原生控件',
+        description: 'FieldGroup 组合多字段，FieldSeparator 分隔区块；orientation="horizontal" 搭配 FieldContent 放置开关，FieldControl 用于原生控件。',
+        render: () => (
+          <FieldGroup className="max-w-md">
+            <Field name="alerts" orientation="horizontal" className="justify-between">
+              <FieldContent>
+                <FieldLabel>异常自动告警</FieldLabel>
+                <FieldDescription>错误率超过 1% 时发送通知</FieldDescription>
+              </FieldContent>
+              <Switch defaultChecked hue="periwinkle" />
+            </Field>
+            <FieldSeparator />
+            <Field name="webhook-port">
+              <FieldLabel>监听端口</FieldLabel>
+              <FieldControl
+                type="number"
+                defaultValue={8080}
+                className="h-11 rounded-full bg-glaze-n25 px-4 text-[14px] text-glaze-n900 outline-none focus:ring-2 focus:ring-glaze-periwinkle-500"
+              />
+              <FieldDescription>无样式原生 input 接入 Field 上下文</FieldDescription>
+            </Field>
+          </FieldGroup>
+        ),
+        code: `import {
+  Field,
+  FieldContent,
+  FieldControl,
+  FieldDescription,
+  FieldGroup,
+  FieldLabel,
+  FieldSeparator,
+} from '@/components/ui/field'
+import { Switch } from '@/components/ui/switch'
+
+export function Example() {
+  return (
+    <FieldGroup className="max-w-md">
+      <Field name="alerts" orientation="horizontal" className="justify-between">
+        <FieldContent>
+          <FieldLabel>异常自动告警</FieldLabel>
+          <FieldDescription>错误率超过 1% 时发送通知</FieldDescription>
+        </FieldContent>
+        <Switch defaultChecked hue="periwinkle" />
+      </Field>
+      <FieldSeparator />
+      <Field name="webhook-port">
+        <FieldLabel>监听端口</FieldLabel>
+        <FieldControl
+          type="number"
+          defaultValue={8080}
+          className="h-11 rounded-full bg-glaze-n25 px-4 text-[14px] outline-none"
+        />
+      </Field>
+    </FieldGroup>
   )
 }`,
       },
@@ -4264,6 +5005,82 @@ export function Example() {
   )
 }`,
       },
+      {
+        id: 'hooks-and-visibility',
+        title: '上下文 Hook 与校验展示策略',
+        description: 'useFormField / useFormContext 读取字段与表单状态；errorVisibility 控制报错时机，FormReset 的 disableWhenPristine 在未修改时禁用重置。',
+        render: () => <FormReusableHooksDemo />,
+        code: `import {
+  Form,
+  FormControl,
+  FormItem,
+  FormLabel,
+  FormMessage,
+  FormReset,
+  FormSubmit,
+  FormSubscribe,
+  useForm,
+  useFormContext,
+  useFormField,
+} from '@/components/ui/form'
+import { HueTag } from '@/components/ui/hue-tag'
+import { Input } from '@/components/ui/input'
+
+function FieldStatusBadge() {
+  const { invalid } = useFormField()
+  const form = useFormContext()
+  return (
+    <FormSubscribe selector={(s) => s.isDirty}>
+      {(isDirty) => (
+        <HueTag hue={invalid ? 'coral' : isDirty ? 'sky' : 'mint'} size="xs">
+          {invalid ? '校验未通过' : isDirty && form ? '已修改' : '未修改'}
+        </HueTag>
+      )}
+    </FormSubscribe>
+  )
+}
+
+export function Example() {
+  const form = useForm({
+    defaultValues: { apiKey: '' },
+    onSubmit: ({ value }) => console.log(value),
+  })
+
+  return (
+    <Form form={form}>
+      <form.Field
+        name="apiKey"
+        validators={{
+          onChange: ({ value }) =>
+            value.length < 8 || !value.startsWith('sk_') ? '需以 sk_ 开头且至少 8 位' : undefined,
+        }}
+      >
+        {(field) => (
+          <FormItem field={field} errorVisibility="always">
+            <div className="flex items-center justify-between">
+              <FormLabel required>API 密钥</FormLabel>
+              <FieldStatusBadge />
+            </div>
+            <FormControl>
+              <Input
+                value={field.state.value}
+                onBlur={field.handleBlur}
+                onChange={(e) => field.handleChange(e.target.value)}
+                placeholder="sk_live_..."
+              />
+            </FormControl>
+            <FormMessage showAll />
+          </FormItem>
+        )}
+      </form.Field>
+      <div className="flex items-center gap-2">
+        <FormSubmit disableWhenInvalid>保存密钥</FormSubmit>
+        <FormReset disableWhenPristine>重置</FormReset>
+      </div>
+    </Form>
+  )
+}`,
+      },
     ],
   },
 
@@ -4314,6 +5131,36 @@ export function Example() {
   )
 }`,
       },
+      {
+        id: 'feedback-and-hook',
+        title: '自定义反馈与 useCopyToClipboard',
+        description: 'copiedLabel、timeout 与 onCopied 定制复制反馈；自定义元素可直接调用 useCopyToClipboard。',
+        render: () => <CopyButtonFeedbackDemo />,
+        code: `import * as React from 'react'
+import { Button } from '@/components/ui/button'
+import { CopyButton, useCopyToClipboard } from '@/components/ui/copy-button'
+
+export function Example() {
+  const [lastCopied, setLastCopied] = React.useState<string | null>(null)
+  const { copied, copy } = useCopyToClipboard(2400)
+
+  return (
+    <div className="flex flex-wrap items-center gap-3">
+      <CopyButton
+        value="https://docs.example.com/invite/9f2a"
+        label="复制邀请链接"
+        copiedLabel="链接已就绪"
+        timeout={2400}
+        onCopied={setLastCopied}
+      />
+      <Button size="sm" variant="soft" hue="sky" onClick={() => void copy('cn-sh-cluster-01')}>
+        {copied ? '已复制集群 ID' : '用 Hook 复制集群 ID'}
+      </Button>
+      {lastCopied && <span className="text-[12px] text-glaze-n600">{lastCopied}</span>}
+    </div>
+  )
+}`,
+      },
     ],
   },
 
@@ -4329,6 +5176,7 @@ import {
   FileUploadItemDelete,
   FileUploadItemMetadata,
   FileUploadItemPreview,
+  FileUploadItemProgress,
   FileUploadList,
   FileUploadTrigger,
 } from '@/components/ui/file-upload'
@@ -4340,9 +5188,12 @@ export function Example() {
       <FileUploadDropzone />
       <FileUploadList>
         {files.map((file, i) => (
-          <FileUploadItem key={i} value={file}>
+          <FileUploadItem key={i} value={file} status="uploading" progress={64}>
             <FileUploadItemPreview />
-            <FileUploadItemMetadata />
+            <div className="flex min-w-0 flex-1 flex-col">
+              <FileUploadItemMetadata />
+              <FileUploadItemProgress />
+            </div>
             <FileUploadItemDelete />
           </FileUploadItem>
         ))}
@@ -4355,7 +5206,145 @@ export function Example() {
   )
 }`,
     },
-    examples: [],
+    examples: [
+      {
+        id: 'validation-and-limits',
+        title: '格式、体积校验与拒绝回调',
+        description: '通过 accept、maxSize、maxFiles 限制上传，onFilesReject 返回被拒绝文件与原因；formatFileSize 格式化字节数。',
+        render: () => <FileUploadValidationDemo />,
+        code: `import * as React from 'react'
+import {
+  FileUpload,
+  FileUploadClear,
+  FileUploadDropzone,
+  FileUploadItem,
+  FileUploadItemDelete,
+  FileUploadItemMetadata,
+  FileUploadItemPreview,
+  FileUploadList,
+  FileUploadTrigger,
+  formatFileSize,
+  type FileRejection,
+} from '@/components/ui/file-upload'
+
+export function Example() {
+  const [files, setFiles] = React.useState<File[]>([])
+  const [rejections, setRejections] = React.useState<FileRejection[]>([])
+
+  return (
+    <FileUpload
+      value={files}
+      onValueChange={setFiles}
+      accept="image/*,.pdf"
+      maxFiles={3}
+      maxSize={2 * 1024 * 1024}
+      onFilesAccept={() => setRejections([])}
+      onFilesReject={setRejections}
+    >
+      <FileUploadDropzone>
+        <span className="font-semibold">仅支持图片或 PDF</span>
+        <span className="text-[12px] text-glaze-n600">
+          单文件不超过 {formatFileSize(2 * 1024 * 1024)}，最多 3 个
+        </span>
+      </FileUploadDropzone>
+      <FileUploadList>
+        {files.map((file, i) => (
+          <FileUploadItem key={i} value={file} status="done">
+            <FileUploadItemPreview />
+            <FileUploadItemMetadata />
+            <FileUploadItemDelete />
+          </FileUploadItem>
+        ))}
+      </FileUploadList>
+      <div className="flex items-center justify-between">
+        <FileUploadTrigger>选择文件</FileUploadTrigger>
+        <FileUploadClear />
+      </div>
+      {rejections.length > 0 && (
+        <span className="text-[12px] text-glaze-coral-700">
+          已拒绝 {rejections.length} 个文件
+        </span>
+      )}
+    </FileUpload>
+  )
+}`,
+      },
+      {
+        id: 'upload-states',
+        title: '文件类型图标、上传进度与错误态',
+        description: 'FileUploadItem 支持 idle、uploading、done、error 四种状态，搭配 FileUploadItemProgress 与 error 文案展示。',
+        render: () => <FileUploadStatesDemo />,
+        code: `import {
+  FileUpload,
+  FileUploadItem,
+  FileUploadItemMetadata,
+  FileUploadItemPreview,
+  FileUploadItemProgress,
+  FileUploadList,
+} from '@/components/ui/file-upload'
+
+export function Example({ files }: { files: File[] }) {
+  return (
+    <FileUpload value={files}>
+      <FileUploadList>
+        <FileUploadItem value={files[0]} status="done">
+          <FileUploadItemPreview />
+          <FileUploadItemMetadata />
+        </FileUploadItem>
+        <FileUploadItem value={files[1]} status="uploading" progress={58}>
+          <FileUploadItemPreview />
+          <div className="flex min-w-0 flex-1 flex-col">
+            <FileUploadItemMetadata />
+            <FileUploadItemProgress />
+          </div>
+        </FileUploadItem>
+        <FileUploadItem value={files[2]} status="error" error="校验失败：压缩包已损坏">
+          <FileUploadItemPreview />
+          <FileUploadItemMetadata />
+        </FileUploadItem>
+      </FileUploadList>
+    </FileUpload>
+  )
+}`,
+      },
+      {
+        id: 'single-and-disabled',
+        title: '单文件模式、自定义触发器与禁用',
+        description: 'multiple={false} 每次替换已选文件；FileUploadTrigger 支持 render 组合自定义按钮，disabled 禁用整个区域。',
+        render: () => (
+          <div className="flex w-full max-w-md flex-col gap-4">
+            <FileUpload multiple={false} accept=".csv,.xlsx">
+              <div className="flex items-center gap-3">
+                <FileUploadTrigger render={<Button variant="soft" hue="periwinkle" size="sm" />}>
+                  导入表格（单文件）
+                </FileUploadTrigger>
+                <span className="text-[12px] text-glaze-n600">支持 CSV / XLSX</span>
+              </div>
+            </FileUpload>
+            <FileUpload disabled>
+              <FileUploadDropzone />
+            </FileUpload>
+          </div>
+        ),
+        code: `import { Button } from '@/components/ui/button'
+import { FileUpload, FileUploadDropzone, FileUploadTrigger } from '@/components/ui/file-upload'
+
+export function Example() {
+  return (
+    <div className="flex flex-col gap-4">
+      <FileUpload multiple={false} accept=".csv,.xlsx">
+        <FileUploadTrigger render={<Button variant="soft" hue="periwinkle" size="sm" />}>
+          导入表格（单文件）
+        </FileUploadTrigger>
+      </FileUpload>
+      <FileUpload disabled>
+        <FileUploadDropzone />
+      </FileUpload>
+    </div>
+  )
+}`,
+      },
+    ],
   },
 
   'date-picker': {
@@ -4365,7 +5354,10 @@ export function Example() {
 import {
   DatePicker,
   DatePickerCalendar,
+  DatePickerClear,
   DatePickerContent,
+  DatePickerPreset,
+  DatePickerPresets,
   DatePickerTrigger,
   DatePickerValue,
 } from '@/components/ui/date-picker'
@@ -4379,6 +5371,10 @@ export function Example() {
       </DatePickerTrigger>
       <DatePickerContent>
         <DatePickerCalendar />
+        <DatePickerPresets>
+          <DatePickerPreset value={new Date()}>今天</DatePickerPreset>
+          <DatePickerClear className="ml-auto" />
+        </DatePickerPresets>
       </DatePickerContent>
     </DatePicker>
   )
@@ -4393,6 +5389,7 @@ export function Example() {
 import { addDays } from 'date-fns'
 import {
   DatePickerCalendar,
+  DatePickerClear,
   DatePickerContent,
   DatePickerPreset,
   DatePickerPresets,
@@ -4415,9 +5412,114 @@ export function Example() {
         <DatePickerPresets>
           <DatePickerPreset value={{ from: addDays(today, -6), to: today }}>近 7 天</DatePickerPreset>
           <DatePickerPreset value={{ from: addDays(today, -29), to: today }}>近 30 天</DatePickerPreset>
+          <DatePickerClear className="ml-auto" />
         </DatePickerPresets>
       </DatePickerContent>
     </DateRangePicker>
+  )
+}`,
+      },
+      {
+        id: 'format-and-constraints',
+        title: '双月面板、自定义格式与禁用日期',
+        description: 'formatStr 定制展示格式，closeOnSelect={false} 选后保持展开；DatePickerCalendar 支持 numberOfMonths 和 disabled 规则。',
+        render: () => <DatePickerConstraintsDemo />,
+        code: `import * as React from 'react'
+import { addDays } from 'date-fns'
+import {
+  DatePicker,
+  DatePickerCalendar,
+  DatePickerClear,
+  DatePickerContent,
+  DatePickerPreset,
+  DatePickerPresets,
+  DatePickerTrigger,
+  DatePickerValue,
+} from '@/components/ui/date-picker'
+
+export function Example() {
+  const [date, setDate] = React.useState<Date | undefined>(new Date(2026, 10, 20))
+  return (
+    <DatePicker
+      value={date}
+      onValueChange={setDate}
+      formatStr="yyyy年MM月dd日"
+      closeOnSelect={false}
+      accent="mint"
+    >
+      <DatePickerTrigger className="w-60">
+        <DatePickerValue placeholder="选择排期日期" />
+      </DatePickerTrigger>
+      <DatePickerContent>
+        <DatePickerCalendar
+          numberOfMonths={2}
+          showOutsideDays={false}
+          disabled={{ before: new Date(2026, 10, 15) }}
+        />
+        <DatePickerPresets>
+          <DatePickerPreset value={new Date(2026, 10, 18)}>今天</DatePickerPreset>
+          <DatePickerPreset value={addDays(new Date(2026, 10, 18), 14)}>两周后</DatePickerPreset>
+          <DatePickerClear className="ml-auto" />
+        </DatePickerPresets>
+      </DatePickerContent>
+    </DatePicker>
+  )
+}`,
+      },
+      {
+        id: 'surfaces-sizes-disabled',
+        title: '底面、尺寸与禁用',
+        description: 'DatePickerTrigger 支持 surface="white"、size="sm" / "md"；disabled 禁用整组选择器。',
+        surface: 'canvas',
+        minHeight: 150,
+        render: () => (
+          <div className="flex flex-wrap items-center gap-3">
+            <DatePicker defaultValue={new Date(2026, 10, 18)}>
+              <DatePickerTrigger surface="white" size="sm" className="w-48">
+                <DatePickerValue />
+              </DatePickerTrigger>
+              <DatePickerContent>
+                <DatePickerCalendar />
+              </DatePickerContent>
+            </DatePicker>
+            <DatePicker defaultValue={new Date(2026, 10, 18)} disabled>
+              <DatePickerTrigger surface="white" size="md" className="w-52">
+                <DatePickerValue />
+              </DatePickerTrigger>
+              <DatePickerContent>
+                <DatePickerCalendar />
+              </DatePickerContent>
+            </DatePicker>
+          </div>
+        ),
+        code: `import {
+  DatePicker,
+  DatePickerCalendar,
+  DatePickerContent,
+  DatePickerTrigger,
+  DatePickerValue,
+} from '@/components/ui/date-picker'
+
+export function Example() {
+  return (
+    <div className="flex flex-wrap items-center gap-3">
+      <DatePicker defaultValue={new Date(2026, 10, 18)}>
+        <DatePickerTrigger surface="white" size="sm" className="w-48">
+          <DatePickerValue />
+        </DatePickerTrigger>
+        <DatePickerContent>
+          <DatePickerCalendar />
+        </DatePickerContent>
+      </DatePicker>
+      <DatePicker defaultValue={new Date(2026, 10, 18)} disabled>
+        <DatePickerTrigger surface="white" size="md" className="w-52">
+          <DatePickerValue />
+        </DatePickerTrigger>
+        <DatePickerContent>
+          <DatePickerCalendar />
+        </DatePickerContent>
+      </DatePicker>
+    </div>
   )
 }`,
       },
@@ -4437,7 +5539,77 @@ export function Example() {
   )
 }`,
     },
-    examples: [],
+    examples: [
+      {
+        id: 'variants-and-sizes',
+        title: '样式与尺寸',
+        description: 'variant 支持 primary、danger、secondary；size 支持 sm、md、lg。',
+        render: () => (
+          <div className="flex flex-col items-center gap-4">
+            <div className="flex flex-wrap items-center gap-3">
+              <HoldButton variant="primary">长按发布</HoldButton>
+              <HoldButton variant="danger">长按清空缓存</HoldButton>
+              <HoldButton variant="secondary">长按切换主备</HoldButton>
+            </div>
+            <div className="flex flex-wrap items-center gap-3">
+              <HoldButton size="sm" variant="secondary">小尺寸</HoldButton>
+              <HoldButton size="md" variant="secondary">默认尺寸</HoldButton>
+              <HoldButton size="lg" variant="secondary">大尺寸</HoldButton>
+            </div>
+          </div>
+        ),
+        code: `import { HoldButton } from '@/components/ui/hold-button'
+
+export function Example() {
+  return (
+    <div className="flex flex-wrap items-center gap-3">
+      <HoldButton variant="primary" size="sm">长按发布</HoldButton>
+      <HoldButton variant="danger" size="md">长按清空缓存</HoldButton>
+      <HoldButton variant="secondary" size="lg">长按切换主备</HoldButton>
+    </div>
+  )
+}`,
+      },
+      {
+        id: 'labels-and-disabled',
+        title: '时长、过程文案与禁用',
+        description: 'holdingLabel 在按住期间替换文案，confirmedLabel 定制确认后提示，duration 设置所需毫秒数。',
+        render: () => (
+          <div className="flex flex-wrap items-center gap-3">
+            <HoldButton
+              variant="danger"
+              duration={1500}
+              holdingLabel="保持按住 1.5 秒…"
+              confirmedLabel="节点已释放"
+            >
+              长按释放实例
+            </HoldButton>
+            <HoldButton variant="primary" disabled>
+              无操作权限
+            </HoldButton>
+          </div>
+        ),
+        code: `import { HoldButton } from '@/components/ui/hold-button'
+
+export function Example() {
+  return (
+    <div className="flex flex-wrap items-center gap-3">
+      <HoldButton
+        variant="danger"
+        duration={1500}
+        holdingLabel="保持按住 1.5 秒…"
+        confirmedLabel="节点已释放"
+      >
+        长按释放实例
+      </HoldButton>
+      <HoldButton variant="primary" disabled>
+        无操作权限
+      </HoldButton>
+    </div>
+  )
+}`,
+      },
+    ],
   },
 
   'inline-edit': {
@@ -4462,7 +5634,87 @@ export function Example() {
   )
 }`,
     },
-    examples: [],
+    examples: [
+      {
+        id: 'blur-and-placeholder',
+        title: '失焦不保存与空值占位',
+        description: 'submitOnBlur={false} 时失焦自动还原，需按 Enter 或点保存按钮确认；showIcon={false} 隐藏悬停编辑图标。',
+        render: () => (
+          <div className="flex flex-col items-start gap-3">
+            <InlineEdit defaultValue="生产环境配置" submitOnBlur={false} className="text-[16px] font-semibold">
+              <InlineEditPreview />
+              <InlineEditInput />
+              <InlineEditControls />
+            </InlineEdit>
+            <InlineEdit placeholder="添加项目备注…" className="text-[14px]">
+              <InlineEditPreview showIcon={false} />
+              <InlineEditInput />
+            </InlineEdit>
+          </div>
+        ),
+        code: `import {
+  InlineEdit,
+  InlineEditControls,
+  InlineEditInput,
+  InlineEditPreview,
+} from '@/components/ui/inline-edit'
+
+export function Example() {
+  return (
+    <div className="flex flex-col items-start gap-3">
+      <InlineEdit defaultValue="生产环境配置" submitOnBlur={false}>
+        <InlineEditPreview />
+        <InlineEditInput />
+        <InlineEditControls />
+      </InlineEdit>
+      <InlineEdit placeholder="添加项目备注…">
+        <InlineEditPreview showIcon={false} />
+        <InlineEditInput />
+      </InlineEdit>
+    </div>
+  )
+}`,
+      },
+      {
+        id: 'controlled-and-disabled',
+        title: '受控编辑态与禁用',
+        description: '通过 editing 和 onEditingChange 由外部按钮触发编辑；disabled 禁用编辑。',
+        render: () => <InlineEditControlledDemo />,
+        code: `import * as React from 'react'
+import { Button } from '@/components/ui/button'
+import {
+  InlineEdit,
+  InlineEditControls,
+  InlineEditInput,
+  InlineEditPreview,
+} from '@/components/ui/inline-edit'
+
+export function Example() {
+  const [name, setName] = React.useState('核心交易网关')
+  const [editing, setEditing] = React.useState(false)
+
+  return (
+    <div className="flex items-center gap-2">
+      <InlineEdit
+        value={name}
+        onValueCommit={setName}
+        editing={editing}
+        onEditingChange={setEditing}
+      >
+        <InlineEditPreview />
+        <InlineEditInput />
+        <InlineEditControls />
+      </InlineEdit>
+      {!editing && (
+        <Button size="sm" variant="secondary" onClick={() => setEditing(true)}>
+          重命名
+        </Button>
+      )}
+    </div>
+  )
+}`,
+      },
+    ],
   },
 
   rating: {
@@ -4487,11 +5739,50 @@ export function Example() {
             <Rating value={4} readOnly size="lg" hue="periwinkle" />
           </div>
         ),
-        code: `<div className="flex flex-wrap items-center gap-6">
-  <Rating value={5} readOnly size="sm" hue="peach" />
-  <Rating value={3.5} allowHalf readOnly size="md" hue="rose" />
-  <Rating value={4} readOnly size="lg" hue="periwinkle" />
-</div>`,
+        code: `import { Rating } from '@/components/ui/rating'
+
+export function Example() {
+  return (
+    <div className="flex flex-wrap items-center gap-6">
+      <Rating value={5} readOnly size="sm" hue="peach" />
+      <Rating value={3.5} allowHalf readOnly size="md" hue="rose" />
+      <Rating value={4} readOnly size="lg" hue="periwinkle" />
+    </div>
+  )
+}`,
+      },
+      {
+        id: 'max-disabled-tile',
+        title: '自定义总星数、禁用与深色卡片',
+        description: 'max 调整总星数，defaultValue 非受控使用，disabled 禁用交互；放在深色卡片内自动适配高亮色。',
+        surface: 'canvas',
+        render: () => (
+          <div className="flex flex-col items-center gap-4">
+            <div className="flex flex-wrap items-center gap-6">
+              <Rating defaultValue={7} max={10} hue="sky" />
+              <Rating defaultValue={3} disabled />
+            </div>
+            <Tile tone="ink" className="min-h-0 flex-row items-center gap-3 px-5 py-3">
+              <span className="text-[13px] font-semibold">用户满意度</span>
+              <Rating defaultValue={4.5} allowHalf readOnly />
+            </Tile>
+          </div>
+        ),
+        code: `import { Rating } from '@/components/ui/rating'
+import { Tile } from '@/components/ui/tile'
+
+export function Example() {
+  return (
+    <div className="flex flex-col items-center gap-4">
+      <Rating defaultValue={7} max={10} hue="sky" />
+      <Rating defaultValue={3} disabled />
+      <Tile tone="ink" className="flex-row items-center gap-3 px-5 py-3">
+        <span>用户满意度</span>
+        <Rating defaultValue={4.5} allowHalf readOnly />
+      </Tile>
+    </div>
+  )
+}`,
       },
     ],
   },
@@ -4507,6 +5798,56 @@ export function Example() {
   return <ColorSwatchGroup value={hue} onValueChange={setHue} />
 }`,
     },
-    examples: [],
+    examples: [
+      {
+        id: 'sizes-and-subset',
+        title: '尺寸与限定色系',
+        description: 'size 支持 sm、md、lg；传 hues 限定可选色系子集，defaultValue 非受控使用。',
+        render: () => (
+          <div className="flex flex-col items-center gap-4">
+            <ColorSwatchGroup size="sm" defaultValue="sky" hues={['sky', 'mint', 'peach', 'coral']} />
+            <ColorSwatchGroup size="md" defaultValue="mint" hues={['sky', 'mint', 'peach', 'coral']} />
+            <ColorSwatchGroup size="lg" defaultValue="peach" hues={['sky', 'mint', 'peach', 'coral']} />
+          </div>
+        ),
+        code: `import { ColorSwatchGroup } from '@/components/ui/color-swatch'
+
+export function Example() {
+  return (
+    <div className="flex flex-col items-center gap-4">
+      <ColorSwatchGroup size="sm" defaultValue="sky" hues={['sky', 'mint', 'peach', 'coral']} />
+      <ColorSwatchGroup size="md" defaultValue="mint" hues={['sky', 'mint', 'peach', 'coral']} />
+      <ColorSwatchGroup size="lg" defaultValue="peach" hues={['sky', 'mint', 'peach', 'coral']} />
+    </div>
+  )
+}`,
+      },
+      {
+        id: 'custom-swatches',
+        title: '自定义色值组合',
+        description: '在 ColorSwatchGroup 内组合 ColorSwatch，传入任意 CSS 色值作为选项。',
+        render: () => <ColorSwatchCustomDemo />,
+        code: `import * as React from 'react'
+import { ColorSwatch, ColorSwatchGroup } from '@/components/ui/color-swatch'
+
+const PRESETS = [
+  { value: '#3B82F6', label: '品牌蓝' },
+  { value: '#10B981', label: '翡翠绿' },
+  { value: '#F59E0B', label: '琥珀黄' },
+  { value: '#EC4899', label: '玫红' },
+]
+
+export function Example() {
+  const [selected, setSelected] = React.useState('#3B82F6')
+  return (
+    <ColorSwatchGroup value={selected} onValueChange={setSelected} size="lg">
+      {PRESETS.map((item) => (
+        <ColorSwatch key={item.value} value={item.value} color={item.value} aria-label={item.label} />
+      ))}
+    </ColorSwatchGroup>
+  )
+}`,
+      },
+    ],
   },
 }

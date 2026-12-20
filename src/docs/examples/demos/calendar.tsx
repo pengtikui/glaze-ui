@@ -1309,5 +1309,35 @@ export function TripFormExample() {
   )
 }`,
     },
+    {
+      id: 'nav-and-display-options',
+      title: '导航排布与显示选项',
+      description: 'navLayout="around" 将翻月按钮放于标题两侧；showOutsideDays={false} 隐藏邻月日期，weekStartsOn={0} 改为周日起始。',
+      align: 'center',
+      surface: 'canvas',
+      render: () => (
+        <Calendar
+          mode="single"
+          accent="peach"
+          navLayout="around"
+          showOutsideDays={false}
+          weekStartsOn={0}
+          defaultMonth={new Date(2026, 10, 1)}
+        />
+      ),
+      code: `import { Calendar } from '@/components/ui/calendar'
+
+export function NavOptionsExample() {
+  return (
+    <Calendar
+      mode="single"
+      accent="peach"
+      navLayout="around"
+      showOutsideDays={false}
+      weekStartsOn={0}
+    />
+  )
+}`,
+    },
   ],
 }

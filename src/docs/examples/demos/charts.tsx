@@ -1,8 +1,19 @@
-import { Area, AreaChart as RechartsAreaChart, CartesianGrid, XAxis } from 'recharts'
+import {
+  Area,
+  AreaChart as RechartsAreaChart,
+  CartesianGrid,
+  Cell,
+  Pie,
+  PieChart as RechartsPieChart,
+  ReferenceArea,
+  ReferenceLine,
+  XAxis,
+} from 'recharts'
 import { AreaChart } from '@/components/ui/area-chart'
 import { BarChart } from '@/components/ui/bar-chart'
 import { BulletChart } from '@/components/ui/bullet-chart'
 import {
+  ChartCenter,
   ChartContainer,
   ChartLegend,
   ChartLegendContent,
@@ -262,6 +273,130 @@ export function Example() {
   )
 }`,
       },
+      {
+        id: 'tooltip-and-a11y',
+        title: '深色提示卡、虚线标识与键盘导航',
+        description: 'ChartTooltipContent 支持 surface="ink"、indicator="dashed" 与格式化回调；ChartContainer 传 a11ySummary 开启键盘左右键逐点播报。',
+        align: 'start',
+        render: () => (
+          <ChartContainer
+            config={TRAFFIC_CONFIG}
+            a11ySummary={TRAFFIC_DATA.map((d) => `${d.month}：入站 ${d.inbound} MB/s，出站 ${d.outbound} MB/s`)}
+            className="h-60"
+          >
+            <RechartsAreaChart data={TRAFFIC_DATA} margin={{ top: 8, right: 12, left: 12 }}>
+              <CartesianGrid vertical={false} strokeDasharray="3 4" />
+              <XAxis dataKey="month" axisLine={false} tickLine={false} tickMargin={8} />
+              <ChartTooltip
+                content={
+                  <ChartTooltipContent
+                    surface="ink"
+                    indicator="dashed"
+                    labelFormatter={(label) => `2026 年 ${label}`}
+                    valueFormatter={(v) => `${v} MB/s`}
+                  />
+                }
+              />
+              <Area dataKey="inbound" type="monotone" stroke="var(--color-inbound)" fill="var(--color-inbound)" fillOpacity={0.14} strokeWidth={2} />
+              <Area dataKey="outbound" type="monotone" stroke="var(--color-outbound)" fill="var(--color-outbound)" fillOpacity={0.12} strokeWidth={2} strokeDasharray="4 4" />
+            </RechartsAreaChart>
+          </ChartContainer>
+        ),
+        code: `import { Area, AreaChart, CartesianGrid, XAxis } from 'recharts'
+import { ChartContainer, ChartTooltip, ChartTooltipContent } from '@/components/ui/chart'
+
+export function Example() {
+  return (
+    <ChartContainer
+      config={config}
+      a11ySummary={data.map((d) => \`\${d.month}：入站 \${d.inbound} MB/s\`)}
+      className="h-60"
+    >
+      <AreaChart data={data}>
+        <CartesianGrid vertical={false} strokeDasharray="3 4" />
+        <XAxis dataKey="month" axisLine={false} tickLine={false} />
+        <ChartTooltip
+          content={
+            <ChartTooltipContent
+              surface="ink"
+              indicator="dashed"
+              labelFormatter={(label) => \`2026 年 \${label}\`}
+              valueFormatter={(v) => \`\${v} MB/s\`}
+            />
+          }
+        />
+        <Area dataKey="inbound" type="monotone" stroke="var(--color-inbound)" fill="var(--color-inbound)" fillOpacity={0.14} />
+        <Area dataKey="outbound" type="monotone" stroke="var(--color-outbound)" fill="var(--color-outbound)" fillOpacity={0.12} strokeDasharray="4 4" />
+      </AreaChart>
+    </ChartContainer>
+  )
+}`,
+      },
+      {
+        id: 'chart-center',
+        title: '中心插槽 ChartCenter 与纵向图例',
+        description: 'ChartCenter 在绘图区中心叠加自定义内容；ChartLegendContent 设 layout="vertical" 纵向排列图例。',
+        align: 'start',
+        render: () => (
+          <ChartContainer
+            config={{
+              企业订阅: { label: '企业订阅', hue: 'periwinkle' },
+              自助专业版: { label: '自助专业版', hue: 'aqua' },
+              私有化授权: { label: '私有化授权', hue: 'peach' },
+              'API 用量': { label: 'API 用量', hue: 'rose' },
+            }}
+            className="h-56"
+          >
+            <RechartsPieChart>
+              <ChartTooltip content={<ChartTooltipContent hideLabel valueFormatter={(v) => `¥${v}万`} />} />
+              <ChartLegend
+                verticalAlign="middle"
+                align="right"
+                layout="vertical"
+                content={<ChartLegendContent layout="vertical" align="right" />}
+              />
+              <Pie
+                data={PIE_DATA}
+                dataKey="value"
+                nameKey="name"
+                innerRadius="64%"
+                outerRadius="88%"
+                paddingAngle={3}
+                cornerRadius={6}
+                stroke="none"
+              >
+                {PIE_DATA.map((entry) => (
+                  <Cell key={entry.name} fill={`var(--glaze-${entry.hue}-500)`} />
+                ))}
+              </Pie>
+              <ChartCenter>
+                <span className="font-glaze-display text-[22px] font-bold text-glaze-n900">1,120万</span>
+                <span className="text-[11px] text-glaze-n600">年度营收</span>
+              </ChartCenter>
+            </RechartsPieChart>
+          </ChartContainer>
+        ),
+        code: `import { Cell, Pie, PieChart } from 'recharts'
+import { ChartCenter, ChartContainer, ChartLegend, ChartLegendContent, ChartTooltip, ChartTooltipContent } from '@/components/ui/chart'
+
+export function Example() {
+  return (
+    <ChartContainer config={config} className="h-56">
+      <PieChart>
+        <ChartTooltip content={<ChartTooltipContent hideLabel />} />
+        <ChartLegend verticalAlign="middle" align="right" layout="vertical" content={<ChartLegendContent layout="vertical" align="right" />} />
+        <Pie data={data} dataKey="value" nameKey="name" innerRadius="64%" outerRadius="88%" stroke="none">
+          {data.map((entry) => <Cell key={entry.name} fill={\`var(--glaze-\${entry.hue}-500)\`} />)}
+        </Pie>
+        <ChartCenter>
+          <span className="font-glaze-display text-[22px] font-bold">1,120万</span>
+          <span className="text-[11px] text-glaze-n600">年度营收</span>
+        </ChartCenter>
+      </PieChart>
+    </ChartContainer>
+  )
+}`,
+      },
     ],
   },
 
@@ -392,6 +527,84 @@ export function Example() {
       series={[{ dataKey: 'inbound', label: '入站流量', hue: 'periwinkle' }]}
       annotations={[{ x: '4月', label: 'v4.0 上线', hue: 'peach' }]}
     />
+  )
+}`,
+      },
+      {
+        id: 'format-and-domain',
+        title: '实色填充、虚线对比与坐标格式化',
+        description: 'gradient={false} 关闭渐变；yDomain、yTickFormatter、valueFormatter 与 labelFormatter 定制坐标与提示。',
+        align: 'start',
+        render: () => (
+          <AreaChart
+            data={TRAFFIC_DATA}
+            xKey="month"
+            gradient={false}
+            showYAxis
+            showLegend
+            yDomain={[0, 1000]}
+            yTickFormatter={(v) => `${v}M`}
+            valueFormatter={(v) => `${v} MB/s`}
+            labelFormatter={(label) => `2026 年 ${label}`}
+            series={[
+              { dataKey: 'inbound', label: '入站峰值', hue: 'sky', fillOpacity: 0.14 },
+              { dataKey: 'outbound', label: '历史均值', hue: 'lilac', dashed: true, fillOpacity: 0.06 },
+            ]}
+          />
+        ),
+        code: `import { AreaChart } from '@/components/ui/area-chart'
+
+export function Example() {
+  return (
+    <AreaChart
+      data={data}
+      xKey="month"
+      gradient={false}
+      showYAxis
+      showLegend
+      yDomain={[0, 1000]}
+      yTickFormatter={(v) => \`\${v}M\`}
+      valueFormatter={(v) => \`\${v} MB/s\`}
+      labelFormatter={(label) => \`2026 年 \${label}\`}
+      series={[
+        { dataKey: 'inbound', label: '入站峰值', hue: 'sky', fillOpacity: 0.14 },
+        { dataKey: 'outbound', label: '历史均值', hue: 'lilac', dashed: true, fillOpacity: 0.06 },
+      ]}
+    />
+  )
+}`,
+      },
+      {
+        id: 'dark-and-reference-area',
+        title: '深色背景与高亮区间插槽',
+        description: 'tone="sky-dark" 适配深色表面；通过 children 插入 Recharts ReferenceArea 高亮峰值区间。',
+        align: 'start',
+        surface: 'dark',
+        render: () => (
+          <AreaChart
+            data={TRAFFIC_DATA}
+            xKey="month"
+            tone="sky-dark"
+            showYAxis
+            series={[{ dataKey: 'inbound', label: '入站流量', hue: 'mint', unit: 'MB/s' }]}
+          >
+            <ReferenceArea x1="4月" x2="6月" fill="var(--glaze-mint-500)" fillOpacity={0.14} />
+          </AreaChart>
+        ),
+        code: `import { ReferenceArea } from 'recharts'
+import { AreaChart } from '@/components/ui/area-chart'
+
+export function Example() {
+  return (
+    <AreaChart
+      data={data}
+      xKey="month"
+      tone="sky-dark"
+      showYAxis
+      series={[{ dataKey: 'inbound', label: '入站流量', hue: 'mint', unit: 'MB/s' }]}
+    >
+      <ReferenceArea x1="4月" x2="6月" fill="var(--glaze-mint-500)" fillOpacity={0.14} />
+    </AreaChart>
   )
 }`,
       },
@@ -536,6 +749,54 @@ export function Example() {
   )
 }`,
       },
+      {
+        id: 'null-gaps-and-format',
+        title: '缺失断点与数值区间',
+        description: 'connectNulls={false} 在空值处断开折线；yDomain 与 yTickFormatter 固定纵轴量程。',
+        align: 'start',
+        render: () => (
+          <LineChart
+            data={[
+              { hour: '08:00', p95: 22 },
+              { hour: '10:00', p95: 26 },
+              { hour: '12:00', p95: null },
+              { hour: '14:00', p95: 34 },
+              { hour: '16:00', p95: 29 },
+              { hour: '18:00', p95: 24 },
+            ]}
+            xKey="hour"
+            connectNulls={false}
+            showDots
+            showYAxis
+            yDomain={[0, 50]}
+            yTickFormatter={(v) => `${v}ms`}
+            valueFormatter={(v) => `${v} ms`}
+            series={[{ dataKey: 'p95', label: '网关延迟', hue: 'periwinkle' }]}
+          />
+        ),
+        code: `import { LineChart } from '@/components/ui/line-chart'
+
+export function Example() {
+  return (
+    <LineChart
+      data={[
+        { hour: '08:00', p95: 22 },
+        { hour: '10:00', p95: 26 },
+        { hour: '12:00', p95: null },
+        { hour: '14:00', p95: 34 },
+        { hour: '16:00', p95: 29 },
+      ]}
+      xKey="hour"
+      connectNulls={false}
+      showDots
+      showYAxis
+      yDomain={[0, 50]}
+      yTickFormatter={(v) => \`\${v}ms\`}
+      series={[{ dataKey: 'p95', label: '网关延迟', hue: 'periwinkle' }]}
+    />
+  )
+}`,
+      },
     ],
   },
 
@@ -640,6 +901,94 @@ export function Example() {
   )
 }`,
       },
+      {
+        id: 'highlight-key-and-reference',
+        title: '条件高亮与目标参考线',
+        description: 'highlightKey 按数据布尔字段高亮多根柱子，referenceLine 绘制目标基线。',
+        align: 'start',
+        render: () => (
+          <BarChart
+            data={[
+              { quarter: 'Q1', enterprise: 240, exceeded: false },
+              { quarter: 'Q2', enterprise: 285, exceeded: false },
+              { quarter: 'Q3', enterprise: 332, exceeded: true },
+              { quarter: 'Q4', enterprise: 396, exceeded: true },
+            ]}
+            xKey="quarter"
+            highlightKey="exceeded"
+            showYAxis
+            yTickFormatter={(v) => `¥${v}万`}
+            valueFormatter={(v) => `¥${v} 万`}
+            referenceLine={{ value: 300, label: '目标 300万', color: 'var(--glaze-coral-500)' }}
+            series={[{ dataKey: 'enterprise', label: '企业营收', hue: 'periwinkle' }]}
+          />
+        ),
+        code: `import { BarChart } from '@/components/ui/bar-chart'
+
+export function Example() {
+  return (
+    <BarChart
+      data={[
+        { quarter: 'Q1', enterprise: 240, exceeded: false },
+        { quarter: 'Q2', enterprise: 285, exceeded: false },
+        { quarter: 'Q3', enterprise: 332, exceeded: true },
+        { quarter: 'Q4', enterprise: 396, exceeded: true },
+      ]}
+      xKey="quarter"
+      highlightKey="exceeded"
+      showYAxis
+      yTickFormatter={(v) => \`¥\${v}万\`}
+      referenceLine={{ value: 300, label: '目标 300万', color: 'var(--glaze-coral-500)' }}
+      series={[{ dataKey: 'enterprise', label: '企业营收', hue: 'periwinkle' }]}
+    />
+  )
+}`,
+      },
+      {
+        id: 'horizontal-stacked-dark',
+        title: '横向堆叠与深色背景',
+        description: 'orientation="horizontal" 结合 stacked 与 barSize，并支持深色 tone。',
+        align: 'start',
+        surface: 'dark',
+        render: () => (
+          <BarChart
+            data={REVENUE_DATA}
+            xKey="quarter"
+            orientation="horizontal"
+            stacked
+            barSize={18}
+            tone="sky-dark"
+            showYAxis
+            showLegend
+            series={[
+              { dataKey: 'enterprise', label: '企业订阅', hue: 'sky', unit: '万' },
+              { dataKey: 'selfServe', label: '自助版', hue: 'mint', unit: '万' },
+              { dataKey: 'addon', label: '增值包', hue: 'peach', unit: '万' },
+            ]}
+          />
+        ),
+        code: `import { BarChart } from '@/components/ui/bar-chart'
+
+export function Example() {
+  return (
+    <BarChart
+      data={data}
+      xKey="quarter"
+      orientation="horizontal"
+      stacked
+      barSize={18}
+      tone="sky-dark"
+      showYAxis
+      showLegend
+      series={[
+        { dataKey: 'enterprise', label: '企业订阅', hue: 'sky' },
+        { dataKey: 'selfServe', label: '自助版', hue: 'mint' },
+        { dataKey: 'addon', label: '增值包', hue: 'peach' },
+      ]}
+    />
+  )
+}`,
+      },
     ],
   },
 
@@ -719,6 +1068,49 @@ export function Example() {
 
 export function Example() {
   return <PieChart tone="sky-dark" centerValue="1,120万" centerLabel="年度 ARR" showLegend data={data} />
+}`,
+      },
+      {
+        id: 'ring-thickness',
+        title: '细环比例与自动配色',
+        description: '调整 innerRadius 与 outerRadius 控制环宽；数据项不传 hue 时按内置分类色板自动配色。',
+        align: 'start',
+        render: () => (
+          <PieChart
+            className="h-60"
+            innerRadius="78%"
+            outerRadius="92%"
+            paddingAngle={2}
+            centerValue="4 项"
+            centerLabel="存储分布"
+            showLegend
+            data={[
+              { name: '冷归档', value: 420 },
+              { name: '热对象', value: 310 },
+              { name: '数据库快照', value: 185 },
+              { name: '日志索引', value: 95 },
+            ]}
+          />
+        ),
+        code: `import { PieChart } from '@/components/ui/pie-chart'
+
+export function Example() {
+  return (
+    <PieChart
+      innerRadius="78%"
+      outerRadius="92%"
+      paddingAngle={2}
+      centerValue="4 项"
+      centerLabel="存储分布"
+      showLegend
+      data={[
+        { name: '冷归档', value: 420 },
+        { name: '热对象', value: 310 },
+        { name: '数据库快照', value: 185 },
+        { name: '日志索引', value: 95 },
+      ]}
+    />
+  )
 }`,
       },
     ],
@@ -814,6 +1206,48 @@ export function Example() {
   )
 }`,
       },
+      {
+        id: 'custom-domain-format',
+        title: '自定义量程与格式化',
+        description: 'domain 覆盖默认 [0, 100] 量程，valueFormatter 定制提示数值。',
+        align: 'start',
+        render: () => (
+          <RadarChart
+            angleKey="metric"
+            domain={[0, 5]}
+            showRadiusAxis
+            valueFormatter={(v) => `${v} / 5 分`}
+            data={[
+              { metric: '稳定性', score: 4.8 },
+              { metric: '文档', score: 4.4 },
+              { metric: '性能', score: 4.9 },
+              { metric: '易用性', score: 4.6 },
+              { metric: '扩展性', score: 4.3 },
+            ]}
+            series={[{ dataKey: 'score', label: '产品评分', hue: 'periwinkle', strokeWidth: 2.5 }]}
+          />
+        ),
+        code: `import { RadarChart } from '@/components/ui/radar-chart'
+
+export function Example() {
+  return (
+    <RadarChart
+      angleKey="metric"
+      domain={[0, 5]}
+      showRadiusAxis
+      valueFormatter={(v) => \`\${v} / 5 分\`}
+      data={[
+        { metric: '稳定性', score: 4.8 },
+        { metric: '文档', score: 4.4 },
+        { metric: '性能', score: 4.9 },
+        { metric: '易用性', score: 4.6 },
+        { metric: '扩展性', score: 4.3 },
+      ]}
+      series={[{ dataKey: 'score', label: '产品评分', hue: 'periwinkle', strokeWidth: 2.5 }]}
+    />
+  )
+}`,
+      },
     ],
   },
 
@@ -898,6 +1332,73 @@ export function Example() {
         { name: '新客户', value: 92, hue: 'sky' },
       ]}
     />
+  )
+}`,
+      },
+      {
+        id: 'custom-arc-and-gauge',
+        title: '自定义量程、弧度与仪表盘提示',
+        description: 'RadialChart 支持 startAngle / endAngle / max / barSize；GaugeChart 支持 valueText、showTooltip 与深色 tone。',
+        align: 'start',
+        render: () => (
+          <div className="grid w-full grid-cols-1 place-items-center gap-6 sm:grid-cols-2">
+            <RadialChart
+              className="h-52.5"
+              startAngle={225}
+              endAngle={-45}
+              max={500}
+              barSize={10}
+              centerValue="384 GB"
+              centerLabel="对象存储"
+              valueFormatter={(v) => `${v} / 500 GB`}
+              data={[
+                { name: '华东', value: 410, hue: 'periwinkle' },
+                { name: '华北', value: 360, hue: 'aqua' },
+                { name: '海外', value: 240, hue: 'peach' },
+              ]}
+            />
+            <GaugeChart
+              value={742}
+              max={850}
+              valueText="742"
+              subLabel="安全评分优秀"
+              label="安全合规分"
+              hue="mint"
+              barSize={14}
+              showTooltip
+              className="h-52.5 w-44"
+            />
+          </div>
+        ),
+        code: `import { GaugeChart, RadialChart } from '@/components/ui/radial-chart'
+
+export function Example() {
+  return (
+    <div className="grid grid-cols-2 gap-6">
+      <RadialChart
+        startAngle={225}
+        endAngle={-45}
+        max={500}
+        barSize={10}
+        centerValue="384 GB"
+        centerLabel="对象存储"
+        valueFormatter={(v) => \`\${v} / 500 GB\`}
+        data={[
+          { name: '华东', value: 410, hue: 'periwinkle' },
+          { name: '华北', value: 360, hue: 'aqua' },
+        ]}
+      />
+      <GaugeChart
+        value={742}
+        max={850}
+        valueText="742"
+        subLabel="安全评分优秀"
+        label="安全合规分"
+        hue="mint"
+        barSize={14}
+        showTooltip
+      />
+    </div>
   )
 }`,
       },
@@ -1056,6 +1557,69 @@ export function Example() {
   )
 }`,
       },
+      {
+        id: 'quadrant-and-format',
+        title: '四象限参考线与坐标标签',
+        description: 'xLabel / yLabel 自定义提示字段名，zRange 调整气泡范围，children 可插 Recharts ReferenceLine 划分象限。',
+        align: 'start',
+        render: () => (
+          <ScatterChart
+            xKey="latency"
+            yKey="qps"
+            zKey="size"
+            xLabel="平均延迟"
+            yLabel="吞吐量"
+            xUnit="ms"
+            yUnit="QPS"
+            zRange={[60, 400]}
+            yTickFormatter={(v) => `${(Number(v) / 1000).toFixed(1)}k`}
+            showLegend
+            series={[
+              {
+                name: '核心集群',
+                hue: 'periwinkle',
+                data: [
+                  { latency: 12, qps: 3800, size: 320 },
+                  { latency: 18, qps: 3100, size: 240 },
+                  { latency: 29, qps: 1900, size: 180 },
+                ],
+              },
+              {
+                name: '边缘节点',
+                hue: 'mint',
+                data: [
+                  { latency: 15, qps: 2200, size: 160 },
+                  { latency: 24, qps: 3500, size: 280 },
+                ],
+              },
+            ]}
+          >
+            <ReferenceLine x={20} stroke="var(--glaze-n300)" strokeDasharray="4 4" />
+            <ReferenceLine y={2800} stroke="var(--glaze-n300)" strokeDasharray="4 4" />
+          </ScatterChart>
+        ),
+        code: `import { ReferenceLine } from 'recharts'
+import { ScatterChart } from '@/components/ui/scatter-chart'
+
+export function Example() {
+  return (
+    <ScatterChart
+      xKey="latency"
+      yKey="qps"
+      zKey="size"
+      xLabel="平均延迟"
+      yLabel="吞吐量"
+      xUnit="ms"
+      zRange={[60, 400]}
+      yTickFormatter={(v) => \`\${(Number(v) / 1000).toFixed(1)}k\`}
+      series={series}
+    >
+      <ReferenceLine x={20} stroke="var(--glaze-n300)" strokeDasharray="4 4" />
+      <ReferenceLine y={2800} stroke="var(--glaze-n300)" strokeDasharray="4 4" />
+    </ScatterChart>
+  )
+}`,
+      },
     ],
   },
 
@@ -1162,6 +1726,50 @@ export function Example() {
   )
 }`,
       },
+      {
+        id: 'dual-axis-format-and-ref',
+        title: '双轴格式化与右轴参考线',
+        description: 'leftYTickFormatter / rightYTickFormatter 分别格式化左右坐标轴，barSize 控制柱宽，children 可插右轴 ReferenceLine。',
+        align: 'start',
+        render: () => (
+          <ComposedChart
+            data={REVENUE_DATA}
+            xKey="quarter"
+            className="h-65.5"
+            curve="linear"
+            showLegend
+            leftYTickFormatter={(v) => `¥${v}万`}
+            rightYTickFormatter={(v) => `${v}%`}
+            valueFormatter={(v, name) => (name === '毛利率' ? `${v}%` : `¥${v} 万`)}
+            series={[
+              { dataKey: 'enterprise', type: 'bar', label: '企业营收', hue: 'periwinkle', barSize: 28 },
+              { dataKey: 'margin', type: 'line', label: '毛利率', hue: 'coral', yAxisId: 'right', strokeWidth: 2.5 },
+            ]}
+          >
+            <ReferenceLine yAxisId="right" y={70} stroke="var(--glaze-mint-500)" strokeDasharray="4 4" />
+          </ComposedChart>
+        ),
+        code: `import { ReferenceLine } from 'recharts'
+import { ComposedChart } from '@/components/ui/composed-chart'
+
+export function Example() {
+  return (
+    <ComposedChart
+      data={data}
+      xKey="quarter"
+      curve="linear"
+      leftYTickFormatter={(v) => \`¥\${v}万\`}
+      rightYTickFormatter={(v) => \`\${v}%\`}
+      series={[
+        { dataKey: 'enterprise', type: 'bar', label: '企业营收', hue: 'periwinkle', barSize: 28 },
+        { dataKey: 'margin', type: 'line', label: '毛利率', hue: 'coral', yAxisId: 'right' },
+      ]}
+    >
+      <ReferenceLine yAxisId="right" y={70} stroke="var(--glaze-mint-500)" strokeDasharray="4 4" />
+    </ComposedChart>
+  )
+}`,
+      },
     ],
   },
 
@@ -1260,6 +1868,64 @@ export function Example() {
   )
 }`,
       },
+      {
+        id: 'labeled-and-no-tooltip',
+        title: '带标签数据、自定义格式与静默态',
+        description: 'data 传 { label, value } 对象数组时悬停提示显示对应日期标签；showTooltip={false} 用于表格行内嵌静态趋势。',
+        render: () => (
+          <div className="flex w-full max-w-lg flex-col gap-4">
+            <div className="rounded-[16px] bg-glaze-n25 p-3.5">
+              <div className="mb-1 text-[12px] font-semibold text-glaze-n700">带标签悬停提示</div>
+              <SparkChart
+                data={[
+                  { label: '周一', value: 124 },
+                  { label: '周二', value: 168 },
+                  { label: '周三', value: 152 },
+                  { label: '周四', value: 210 },
+                  { label: '周五', value: 248 },
+                ]}
+                variant="area"
+                hue="periwinkle"
+                label="订单量"
+                strokeWidth={2.8}
+                valueFormatter={(v) => `${v} 单`}
+                className="h-14"
+              />
+            </div>
+            <div className="flex items-center justify-between rounded-[16px] bg-glaze-n25 px-4 py-2.5">
+              <span className="text-[13px] font-semibold">静默内嵌（showTooltip=false）</span>
+              <SparkChart
+                data={[18, 24, 21, 29, 34, 38]}
+                variant="line"
+                hue="mint"
+                showTooltip={false}
+                className="h-8 w-28"
+              />
+            </div>
+          </div>
+        ),
+        code: `import { SparkChart } from '@/components/ui/spark-chart'
+
+export function Example() {
+  return (
+    <div className="flex flex-col gap-4">
+      <SparkChart
+        data={[
+          { label: '周一', value: 124 },
+          { label: '周二', value: 168 },
+          { label: '周三', value: 248 },
+        ]}
+        variant="area"
+        hue="periwinkle"
+        label="订单量"
+        valueFormatter={(v) => \`\${v} 单\`}
+        className="h-14"
+      />
+      <SparkChart data={[18, 24, 21, 29, 34]} variant="line" hue="mint" showTooltip={false} className="h-8 w-28" />
+    </div>
+  )
+}`,
+      },
     ],
   },
 
@@ -1299,7 +1965,84 @@ export function Example() {
   )
 }`,
     },
-    examples: [],
+    examples: [
+      {
+        id: 'custom-tooltip-and-scale',
+        title: '连续数值自动分档与自定义提示',
+        description: '不传 hue 时使用内置多色阶；values 传真实连续数值会自动分 4 档，cellTooltip 自定义单元格悬浮提示。',
+        align: 'start',
+        render: () => (
+          <HeatmapChart
+            rows={4}
+            columns={12}
+            rowLabels={['华东', '华北', '华南', '海外']}
+            axisLabels={['00:00', '06:00', '12:00', '18:00']}
+            showLegend
+            cellTooltip={({ row, col, value }) => `${['华东', '华北', '华南', '海外'][row]} · ${String(col * 2).padStart(2, '0')}:00 · ${value} req/s`}
+            values={[
+              80, 120, 260, 480, 620, 810, 920, 740, 560, 410, 220, 110,
+              60, 95, 210, 390, 540, 760, 840, 680, 490, 320, 180, 90,
+              40, 70, 180, 310, 460, 650, 710, 580, 420, 290, 150, 80,
+              110, 180, 340, 520, 480, 390, 420, 610, 780, 640, 390, 190,
+            ]}
+          />
+        ),
+        code: `import { HeatmapChart } from '@/components/ui/heatmap-chart'
+
+export function Example() {
+  const regions = ['华东', '华北', '华南', '海外']
+  return (
+    <HeatmapChart
+      rows={4}
+      columns={12}
+      rowLabels={regions}
+      axisLabels={['00:00', '06:00', '12:00', '18:00']}
+      showLegend
+      cellTooltip={({ row, col, value }) => \`\${regions[row]} · \${col * 2}:00 · \${value} req/s\`}
+      values={[80, 120, 260, 480, 620, 810, 920, 740, 560, 410, 220, 110]}
+    />
+  )
+}`,
+      },
+      {
+        id: 'dark-heatmap',
+        title: '深色背景',
+        align: 'start',
+        surface: 'dark',
+        render: () => (
+          <HeatmapChart
+            rows={4}
+            columns={12}
+            tone="sky-dark"
+            hue="sky"
+            rowLabels={['周一', '周二', '周三', '周四']}
+            axisLabels={['上午', '午间', '下午', '晚间']}
+            showLegend
+            values={[
+              0, 1, 2, 3, 4, 3, 2, 1, 2, 3, 2, 0,
+              1, 2, 3, 4, 4, 3, 2, 2, 3, 4, 1, 1,
+              0, 1, 3, 4, 3, 2, 1, 2, 4, 3, 2, 0,
+              1, 2, 2, 3, 4, 4, 3, 2, 3, 2, 1, 0,
+            ]}
+          />
+        ),
+        code: `import { HeatmapChart } from '@/components/ui/heatmap-chart'
+
+export function Example() {
+  return (
+    <HeatmapChart
+      rows={4}
+      columns={12}
+      tone="sky-dark"
+      hue="sky"
+      rowLabels={['周一', '周二', '周三', '周四']}
+      showLegend
+      values={[0, 1, 2, 3, 4, 3, 2, 1, 2, 3, 2, 0]}
+    />
+  )
+}`,
+      },
+    ],
   },
 
   'funnel-chart': {
@@ -1352,7 +2095,61 @@ export function Example() {
             />
           </div>
         ),
-        code: `<FunnelChart variant="centered" steps={steps} />`,
+        code: `import { FunnelChart } from '@/components/ui/funnel-chart'
+
+export function Example() {
+  return (
+    <FunnelChart
+      variant="centered"
+      steps={[
+        { label: '线索进入', value: 820, hue: 'sky' },
+        { label: '方案演示', value: 490, hue: 'periwinkle' },
+        { label: '商务报价', value: 240, hue: 'lilac' },
+        { label: '正式签约', value: 128, hue: 'mint' },
+      ]}
+    />
+  )
+}`,
+      },
+      {
+        id: 'display-value-and-dark',
+        title: '自定义显示文本与深色背景',
+        description: '步骤支持 displayValue 与显式 pct；tone="sky-dark" 适配深色卡片。',
+        surface: 'dark',
+        render: () => (
+          <div className="mx-auto w-full max-w-lg">
+            <FunnelChart
+              tone="sky-dark"
+              variant="centered"
+              showConversion
+              hue="mint"
+              steps={[
+                { label: '商机总额', displayValue: '¥480万', pct: 100 },
+                { label: '进入 POC', displayValue: '¥290万', pct: 60 },
+                { label: '法务审批', displayValue: '¥165万', pct: 34 },
+                { label: '回款确认', displayValue: '¥128万', pct: 27 },
+              ]}
+            />
+          </div>
+        ),
+        code: `import { FunnelChart } from '@/components/ui/funnel-chart'
+
+export function Example() {
+  return (
+    <FunnelChart
+      tone="sky-dark"
+      variant="centered"
+      showConversion
+      hue="mint"
+      steps={[
+        { label: '商机总额', displayValue: '¥480万', pct: 100 },
+        { label: '进入 POC', displayValue: '¥290万', pct: 60 },
+        { label: '法务审批', displayValue: '¥165万', pct: 34 },
+        { label: '回款确认', displayValue: '¥128万', pct: 27 },
+      ]}
+    />
+  )
+}`,
       },
     ],
   },
@@ -1388,7 +2185,97 @@ export function Example() {
   )
 }`,
     },
-    examples: [],
+    examples: [
+      {
+        id: 'nested-and-datakey',
+        title: '层级分组与自定义数值键',
+        description: '通过 children 构建分组层级，dataKey 指定数值字段名；不传 hue 时自动循环分配色系。',
+        align: 'start',
+        render: () => (
+          <TreemapChart
+            dataKey="gb"
+            valueFormatter={(v) => `${v} GB`}
+            data={[
+              {
+                name: '数据库',
+                children: [
+                  { name: '订单主库', gb: 320 },
+                  { name: '分析只读库', gb: 210 },
+                ],
+              },
+              {
+                name: '对象存储',
+                children: [
+                  { name: '媒体资源', gb: 280 },
+                  { name: '冷备归档', gb: 160 },
+                ],
+              },
+              { name: '日志索引', gb: 120 },
+            ]}
+          />
+        ),
+        code: `import { TreemapChart } from '@/components/ui/treemap-chart'
+
+export function Example() {
+  return (
+    <TreemapChart
+      dataKey="gb"
+      valueFormatter={(v) => \`\${v} GB\`}
+      data={[
+        {
+          name: '数据库',
+          children: [
+            { name: '订单主库', gb: 320 },
+            { name: '分析只读库', gb: 210 },
+          ],
+        },
+        {
+          name: '对象存储',
+          children: [
+            { name: '媒体资源', gb: 280 },
+            { name: '冷备归档', gb: 160 },
+          ],
+        },
+      ]}
+    />
+  )
+}`,
+      },
+      {
+        id: 'dark-treemap',
+        title: '深色背景与高亮色块',
+        description: 'tone="sky-dark" 适配深色容器；单项传 color 可用实色突出重点。',
+        align: 'start',
+        surface: 'dark',
+        render: () => (
+          <TreemapChart
+            tone="sky-dark"
+            data={[
+              { name: '推理算力', size: 480, color: 'var(--glaze-periwinkle-500)' },
+              { name: '向量检索', size: 220, hue: 'aqua' },
+              { name: '带宽分发', size: 170, hue: 'sky' },
+              { name: '对象存储', size: 130, hue: 'mint' },
+            ]}
+            valueFormatter={(v) => `¥${v} 万`}
+          />
+        ),
+        code: `import { TreemapChart } from '@/components/ui/treemap-chart'
+
+export function Example() {
+  return (
+    <TreemapChart
+      tone="sky-dark"
+      data={[
+        { name: '推理算力', size: 480, color: 'var(--glaze-periwinkle-500)' },
+        { name: '向量检索', size: 220, hue: 'aqua' },
+        { name: '带宽分发', size: 170, hue: 'sky' },
+      ]}
+      valueFormatter={(v) => \`¥\${v} 万\`}
+    />
+  )
+}`,
+      },
+    ],
   },
 
   'sankey-chart': {
@@ -1451,7 +2338,108 @@ export function Example() {
   )
 }`,
     },
-    examples: [],
+    examples: [
+      {
+        id: 'sizing-and-budget',
+        title: '节点尺寸与预算分配',
+        description: 'nodeWidth 和 nodePadding 调整节点宽窄与间距；节点不传 hue 时自动分配配色。',
+        align: 'start',
+        render: () => (
+          <SankeyChart
+            nodeWidth={16}
+            nodePadding={28}
+            valueFormatter={(v) => `¥${v}万`}
+            nodes={[
+              { name: '年度研发预算' },
+              { name: '基础设施' },
+              { name: '模型与算法' },
+              { name: '产品工程' },
+              { name: '算力租赁' },
+              { name: '存储与网络' },
+            ]}
+            links={[
+              { source: 0, target: 1, value: 420 },
+              { source: 0, target: 2, value: 360 },
+              { source: 0, target: 3, value: 220 },
+              { source: 1, target: 4, value: 260 },
+              { source: 1, target: 5, value: 160 },
+              { source: 2, target: 4, value: 240 },
+            ]}
+          />
+        ),
+        code: `import { SankeyChart } from '@/components/ui/sankey-chart'
+
+export function Example() {
+  return (
+    <SankeyChart
+      nodeWidth={16}
+      nodePadding={28}
+      valueFormatter={(v) => \`¥\${v}万\`}
+      nodes={[
+        { name: '年度研发预算' },
+        { name: '基础设施' },
+        { name: '模型与算法' },
+        { name: '产品工程' },
+        { name: '算力租赁' },
+        { name: '存储与网络' },
+      ]}
+      links={[
+        { source: 0, target: 1, value: 420 },
+        { source: 0, target: 2, value: 360 },
+        { source: 0, target: 3, value: 220 },
+        { source: 1, target: 4, value: 260 },
+        { source: 1, target: 5, value: 160 },
+        { source: 2, target: 4, value: 240 },
+      ]}
+    />
+  )
+}`,
+      },
+      {
+        id: 'dark-sankey',
+        title: '深色背景',
+        align: 'start',
+        surface: 'dark',
+        render: () => (
+          <SankeyChart
+            tone="sky-dark"
+            valueFormatter={(v) => `${v} GB/s`}
+            nodes={[
+              { name: '公网入口', hue: 'sky' },
+              { name: 'CDN 命中', hue: 'mint' },
+              { name: '源站网关', hue: 'periwinkle' },
+              { name: '静态桶', hue: 'aqua' },
+              { name: 'API 集群', hue: 'peach' },
+            ]}
+            links={[
+              { source: 0, target: 1, value: 680 },
+              { source: 0, target: 2, value: 320 },
+              { source: 2, target: 3, value: 140 },
+              { source: 2, target: 4, value: 180 },
+            ]}
+          />
+        ),
+        code: `import { SankeyChart } from '@/components/ui/sankey-chart'
+
+export function Example() {
+  return (
+    <SankeyChart
+      tone="sky-dark"
+      valueFormatter={(v) => \`\${v} GB/s\`}
+      nodes={[
+        { name: '公网入口', hue: 'sky' },
+        { name: 'CDN 命中', hue: 'mint' },
+        { name: '源站网关', hue: 'periwinkle' },
+      ]}
+      links={[
+        { source: 0, target: 1, value: 680 },
+        { source: 0, target: 2, value: 320 },
+      ]}
+    />
+  )
+}`,
+      },
+    ],
   },
 
   'waterfall-chart': {
@@ -1497,7 +2485,90 @@ export function Example() {
   )
 }`,
     },
-    examples: [],
+    examples: [
+      {
+        id: 'subtotals-and-hue',
+        title: '中间小计与自定义汇总色',
+        description: '在中间节点设 isTotal: true 自动汇总截至当前的累计值；totalHue 更改汇总柱色系。',
+        align: 'start',
+        render: () => (
+          <WaterfallChart
+            totalHue="sky"
+            showYAxis
+            data={[
+              { label: '营业收入', value: 860, isTotal: true },
+              { label: '云资源成本', value: -240 },
+              { label: '毛利', isTotal: true, hue: 'periwinkle' },
+              { label: '研发费用', value: -210 },
+              { label: '销售与管理', value: -140 },
+              { label: '净利润', isTotal: true },
+            ]}
+            yTickFormatter={(v) => `¥${v}万`}
+            valueFormatter={(v, kind) =>
+              kind === 'total' ? `¥${v}万` : `${v > 0 ? '+' : '-'}¥${Math.abs(v)}万`
+            }
+          />
+        ),
+        code: `import { WaterfallChart } from '@/components/ui/waterfall-chart'
+
+export function Example() {
+  return (
+    <WaterfallChart
+      totalHue="sky"
+      showYAxis
+      data={[
+        { label: '营业收入', value: 860, isTotal: true },
+        { label: '云资源成本', value: -240 },
+        { label: '毛利', isTotal: true, hue: 'periwinkle' },
+        { label: '研发费用', value: -210 },
+        { label: '销售与管理', value: -140 },
+        { label: '净利润', isTotal: true },
+      ]}
+    />
+  )
+}`,
+      },
+      {
+        id: 'dark-minimal',
+        title: '深色精简模式',
+        description: 'tone="sky-dark" 适配深色容器，关闭 showLegend 与 showLabels 保持紧凑。',
+        align: 'start',
+        surface: 'dark',
+        render: () => (
+          <WaterfallChart
+            tone="sky-dark"
+            showLegend={false}
+            showLabels={false}
+            showYAxis
+            data={[
+              { label: '期初', value: 120, isTotal: true },
+              { label: '新增', value: 54 },
+              { label: '扩容', value: 28 },
+              { label: '退订', value: -19 },
+              { label: '期末', isTotal: true },
+            ]}
+          />
+        ),
+        code: `import { WaterfallChart } from '@/components/ui/waterfall-chart'
+
+export function Example() {
+  return (
+    <WaterfallChart
+      tone="sky-dark"
+      showLegend={false}
+      showLabels={false}
+      showYAxis
+      data={[
+        { label: '期初', value: 120, isTotal: true },
+        { label: '新增', value: 54 },
+        { label: '退订', value: -19 },
+        { label: '期末', isTotal: true },
+      ]}
+    />
+  )
+}`,
+      },
+    ],
   },
 
   'bullet-chart': {
@@ -1526,6 +2597,69 @@ export function Example() {
   )
 }`,
     },
-    examples: [],
+    examples: [
+      {
+        id: 'uniform-hue-and-overtarget',
+        title: '统一色系、自动区间与超额达成',
+        description: '图表级 hue 统一所有条目配色；省略 ranges / max 时自动推算刻度区间，支持超额值与无目标线项。',
+        render: () => (
+          <div className="mx-auto w-full max-w-xl">
+            <BulletChart
+              hue="sky"
+              items={[
+                { label: '新客签约额', value: 118, target: 100, unit: '万' },
+                { label: '工单一次解决率', value: 84, target: 88, unit: '%' },
+                { label: '月活跃团队（无目标线）', value: 640, max: 800, unit: '个' },
+              ]}
+            />
+          </div>
+        ),
+        code: `import { BulletChart } from '@/components/ui/bullet-chart'
+
+export function Example() {
+  return (
+    <BulletChart
+      hue="sky"
+      items={[
+        { label: '新客签约额', value: 118, target: 100, unit: '万' },
+        { label: '工单一次解决率', value: 84, target: 88, unit: '%' },
+        { label: '月活跃团队', value: 640, max: 800, unit: '个' },
+      ]}
+    />
+  )
+}`,
+      },
+      {
+        id: 'dark-bullet',
+        title: '深色背景',
+        surface: 'dark',
+        render: () => (
+          <div className="mx-auto w-full max-w-xl">
+            <BulletChart
+              tone="sky-dark"
+              hue="mint"
+              items={[
+                { label: '边缘节点可用率', subtitle: 'SLA 99.9%', value: 99.95, target: 99.9, max: 100, ranges: [95, 99, 100], unit: '%' },
+                { label: '缓存命中率', subtitle: '静态资源', value: 91, target: 95, max: 100, ranges: [60, 85, 100], unit: '%', hue: 'sky' },
+              ]}
+            />
+          </div>
+        ),
+        code: `import { BulletChart } from '@/components/ui/bullet-chart'
+
+export function Example() {
+  return (
+    <BulletChart
+      tone="sky-dark"
+      hue="mint"
+      items={[
+        { label: '边缘节点可用率', subtitle: 'SLA 99.9%', value: 99.95, target: 99.9, max: 100, unit: '%' },
+        { label: '缓存命中率', subtitle: '静态资源', value: 91, target: 95, max: 100, unit: '%', hue: 'sky' },
+      ]}
+    />
+  )
+}`,
+      },
+    ],
   },
 }

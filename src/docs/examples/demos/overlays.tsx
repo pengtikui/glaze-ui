@@ -34,7 +34,13 @@ import {
   AlertDialogTitle,
   AlertDialogTrigger,
 } from '@/components/ui/alert-dialog'
-import { Avatar, AvatarFallback, AvatarGroup, AvatarGroupCount } from '@/components/ui/avatar'
+import {
+  Avatar,
+  AvatarFallback,
+  AvatarGroup,
+  AvatarGroupCount,
+  AvatarImage,
+} from '@/components/ui/avatar'
 import { Button } from '@/components/ui/button'
 import { Checkbox } from '@/components/ui/checkbox'
 import {
@@ -65,6 +71,7 @@ import { Input } from '@/components/ui/input'
 import { Meter, MeterLabel, MeterValue } from '@/components/ui/meter'
 import {
   Popover,
+  PopoverClose,
   PopoverContent,
   PopoverDescription,
   PopoverHeader,
@@ -88,6 +95,7 @@ import { SparkChart } from '@/components/ui/spark-chart'
 import { StatusDot } from '@/components/ui/status-dot'
 import { StatusPill } from '@/components/ui/status-pill'
 import { Switch } from '@/components/ui/switch'
+import { Tile } from '@/components/ui/tile'
 import {
   createToaster,
   TOAST_POSITIONS,
@@ -96,7 +104,7 @@ import {
   useToast,
   type ToastPosition,
 } from '@/components/ui/toast'
-import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip'
+import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from '@/components/ui/tooltip'
 import type { ComponentDemoGroup } from '@/docs/examples/types'
 import type { Hue } from '@/lib/tokens'
 
@@ -1086,6 +1094,54 @@ function ActionBarDemo() {
   )
 }
 
+function AlertDialogGatedDemo() {
+  const [confirmText, setConfirmText] = React.useState('')
+  const [open, setOpen] = React.useState(false)
+  const toast = useToast()
+
+  return (
+    <AlertDialog
+      open={open}
+      onOpenChange={(next) => {
+        setOpen(next)
+        if (!next) setConfirmText('')
+      }}
+    >
+      <AlertDialogTrigger render={<Button variant="soft" hue="peach">重置测试环境</Button>} />
+      <AlertDialogContent>
+        <AlertDialogHeader>
+          <AlertDialogTitle>输入环境名以确认重置</AlertDialogTitle>
+          <AlertDialogDescription>
+            请输入 <code className="font-glaze-mono font-semibold">staging</code> 以解锁确认按钮。
+          </AlertDialogDescription>
+        </AlertDialogHeader>
+        <Input
+          value={confirmText}
+          onChange={(e) => setConfirmText(e.target.value)}
+          placeholder="staging"
+          className="font-glaze-mono"
+        />
+        <AlertDialogFooter>
+          <AlertDialogCancel>取消</AlertDialogCancel>
+          <AlertDialogAction
+            variant="danger"
+            disabled={confirmText !== 'staging'}
+            onClick={() => toast({ title: '测试环境已重置', status: 'warning' })}
+          >
+            确认重置
+          </AlertDialogAction>
+        </AlertDialogFooter>
+      </AlertDialogContent>
+    </AlertDialog>
+  )
+}
+
+const AVATAR_SAMPLE_DATA_URI =
+  'data:image/svg+xml;utf8,' +
+  encodeURIComponent(
+    '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 80 80"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#7693FF"/><stop offset="100%" stop-color="#3FC6D0"/></linearGradient></defs><rect width="80" height="80" fill="url(#g)"/><circle cx="40" cy="31" r="14" fill="#fff" fill-opacity="0.92"/><path d="M16 74c3-14 13-22 24-22s21 8 24 22" fill="#fff" fill-opacity="0.92"/></svg>',
+  )
+
 export const OVERLAYS_DEMOS: Record<string, ComponentDemoGroup> = {
   dialog: {
     hero: {
@@ -1278,7 +1334,7 @@ export function Example() {
       <DialogContent className="max-w-[620px]">
         <DialogHeader>
           <DialogTitle>v2.0 发布说明</DialogTitle>
-          <DialogDescription>共 6 项更新</DialogDescription>
+          <DialogDescription>共 3 项更新</DialogDescription>
         </DialogHeader>
         <DialogBody>
           <div className="flex flex-col gap-3">
@@ -1292,6 +1348,55 @@ export function Example() {
         </DialogBody>
         <DialogFooter>
           <DialogClose render={<Button>知道了</Button>} />
+        </DialogFooter>
+      </DialogContent>
+    </Dialog>
+  )
+}`,
+      },
+      {
+        id: 'no-close-button',
+        title: '隐藏关闭按钮与禁止点遮罩关闭',
+        description: 'showCloseButton={false} 隐藏右上角关闭按钮，disablePointerDismissal 强制通过底部按钮操作。',
+        render: () => (
+          <Dialog disablePointerDismissal>
+            <DialogTrigger render={<Button variant="secondary">必读协议</Button>} />
+            <DialogContent showCloseButton={false}>
+              <DialogHeader>
+                <DialogTitle>数据合规更新</DialogTitle>
+                <DialogDescription>请阅读并确认新版数据处理条款后再继续使用。</DialogDescription>
+              </DialogHeader>
+              <DialogFooter>
+                <DialogClose render={<Button variant="secondary">暂不同意</Button>} />
+                <DialogClose render={<Button variant="primary">同意并继续</Button>} />
+              </DialogFooter>
+            </DialogContent>
+          </Dialog>
+        ),
+        code: `import { Button } from '@/components/ui/button'
+import {
+  Dialog,
+  DialogClose,
+  DialogContent,
+  DialogDescription,
+  DialogFooter,
+  DialogHeader,
+  DialogTitle,
+  DialogTrigger,
+} from '@/components/ui/dialog'
+
+export function Example() {
+  return (
+    <Dialog disablePointerDismissal>
+      <DialogTrigger render={<Button variant="secondary">必读协议</Button>} />
+      <DialogContent showCloseButton={false}>
+        <DialogHeader>
+          <DialogTitle>数据合规更新</DialogTitle>
+          <DialogDescription>请阅读并确认新版数据处理条款后再继续使用。</DialogDescription>
+        </DialogHeader>
+        <DialogFooter>
+          <DialogClose render={<Button variant="secondary">暂不同意</Button>} />
+          <DialogClose render={<Button variant="primary">同意并继续</Button>} />
         </DialogFooter>
       </DialogContent>
     </Dialog>
@@ -1425,6 +1530,48 @@ export function Example() {
         </AlertDialogContent>
       </AlertDialog>
     </>
+  )
+}`,
+      },
+      {
+        id: 'gated-confirm',
+        title: '二次输入解锁确认',
+        description: 'AlertDialogAction 继承 ButtonProps，支持 disabled、variant、hue 等属性。',
+        render: () => <AlertDialogGatedDemo />,
+        code: `import * as React from 'react'
+import {
+  AlertDialog,
+  AlertDialogAction,
+  AlertDialogCancel,
+  AlertDialogContent,
+  AlertDialogDescription,
+  AlertDialogFooter,
+  AlertDialogHeader,
+  AlertDialogTitle,
+  AlertDialogTrigger,
+} from '@/components/ui/alert-dialog'
+import { Button } from '@/components/ui/button'
+import { Input } from '@/components/ui/input'
+
+export function Example() {
+  const [confirmText, setConfirmText] = React.useState('')
+  return (
+    <AlertDialog>
+      <AlertDialogTrigger render={<Button variant="soft" hue="peach">重置测试环境</Button>} />
+      <AlertDialogContent>
+        <AlertDialogHeader>
+          <AlertDialogTitle>输入环境名以确认重置</AlertDialogTitle>
+          <AlertDialogDescription>请输入 staging 以解锁确认按钮。</AlertDialogDescription>
+        </AlertDialogHeader>
+        <Input value={confirmText} onChange={(e) => setConfirmText(e.target.value)} placeholder="staging" />
+        <AlertDialogFooter>
+          <AlertDialogCancel>取消</AlertDialogCancel>
+          <AlertDialogAction variant="danger" disabled={confirmText !== 'staging'}>
+            确认重置
+          </AlertDialogAction>
+        </AlertDialogFooter>
+      </AlertDialogContent>
+    </AlertDialog>
   )
 }`,
       },
@@ -1598,6 +1745,62 @@ export function Example() {
   )
 }`,
       },
+      {
+        id: 'top-and-no-close',
+        title: '顶部弹出与隐藏关闭按钮',
+        description: 'swipeDirection="up" 从顶部滑出；showCloseButton={false} 隐藏右上角关闭按钮。',
+        render: () => (
+          <Drawer swipeDirection="up">
+            <DrawerTrigger render={<Button variant="secondary">顶部公告抽屉</Button>} />
+            <DrawerContent showCloseButton={false}>
+              <DrawerHeader>
+                <DrawerTitle>维护窗口通知</DrawerTitle>
+                <DrawerDescription>本周日 02:00 – 04:00 将进行网关证书轮换。</DrawerDescription>
+              </DrawerHeader>
+              <DrawerBody>
+                <p className="m-0 text-[14px] text-glaze-n700">
+                  期间主备链路自动无感切换，长连接客户端将在 3 秒内自动重连。
+                </p>
+              </DrawerBody>
+              <DrawerFooter>
+                <DrawerClose render={<Button size="sm">知道了</Button>} />
+              </DrawerFooter>
+            </DrawerContent>
+          </Drawer>
+        ),
+        code: `import { Button } from '@/components/ui/button'
+import {
+  Drawer,
+  DrawerBody,
+  DrawerClose,
+  DrawerContent,
+  DrawerDescription,
+  DrawerFooter,
+  DrawerHeader,
+  DrawerTitle,
+  DrawerTrigger,
+} from '@/components/ui/drawer'
+
+export function Example() {
+  return (
+    <Drawer swipeDirection="up">
+      <DrawerTrigger render={<Button variant="secondary">顶部公告抽屉</Button>} />
+      <DrawerContent showCloseButton={false}>
+        <DrawerHeader>
+          <DrawerTitle>维护窗口通知</DrawerTitle>
+          <DrawerDescription>本周日 02:00 – 04:00 将进行网关证书轮换。</DrawerDescription>
+        </DrawerHeader>
+        <DrawerBody>
+          <p className="m-0 text-[14px] text-glaze-n700">期间主备链路自动无感切换。</p>
+        </DrawerBody>
+        <DrawerFooter>
+          <DrawerClose render={<Button size="sm">知道了</Button>} />
+        </DrawerFooter>
+      </DrawerContent>
+    </Drawer>
+  )
+}`,
+      },
     ],
   },
 
@@ -1761,6 +1964,59 @@ export function Example() {
         </PopoverContent>
       </Popover>
     </div>
+  )
+}`,
+      },
+      {
+        id: 'with-close-and-align',
+        title: '内置关闭按钮与对齐方式',
+        description: 'PopoverClose 组合按钮关闭浮层；align 与 sideOffset 控制对齐与间距。',
+        render: () => (
+          <div className="flex flex-wrap items-center gap-3">
+            <Popover>
+              <PopoverTrigger render={<Button variant="secondary">编辑标签</Button>} />
+              <PopoverContent align="start" sideOffset={12} className="w-72">
+                <PopoverHeader>
+                  <PopoverTitle>新增集群标签</PopoverTitle>
+                  <PopoverDescription>用于区分计费和告警路由</PopoverDescription>
+                </PopoverHeader>
+                <Input placeholder="team=payments" />
+                <div className="flex justify-end gap-2">
+                  <PopoverClose render={<Button size="sm" variant="secondary">取消</Button>} />
+                  <PopoverClose render={<Button size="sm" variant="primary">保存</Button>} />
+                </div>
+              </PopoverContent>
+            </Popover>
+          </div>
+        ),
+        code: `import { Button } from '@/components/ui/button'
+import { Input } from '@/components/ui/input'
+import {
+  Popover,
+  PopoverClose,
+  PopoverContent,
+  PopoverDescription,
+  PopoverHeader,
+  PopoverTitle,
+  PopoverTrigger,
+} from '@/components/ui/popover'
+
+export function Example() {
+  return (
+    <Popover>
+      <PopoverTrigger render={<Button variant="secondary">编辑标签</Button>} />
+      <PopoverContent align="start" sideOffset={12} className="w-72">
+        <PopoverHeader>
+          <PopoverTitle>新增集群标签</PopoverTitle>
+          <PopoverDescription>用于区分计费和告警路由</PopoverDescription>
+        </PopoverHeader>
+        <Input placeholder="team=payments" />
+        <div className="flex justify-end gap-2">
+          <PopoverClose render={<Button size="sm" variant="secondary">取消</Button>} />
+          <PopoverClose render={<Button size="sm" variant="primary">保存</Button>} />
+        </div>
+      </PopoverContent>
+    </Popover>
   )
 }`,
       },
@@ -1943,6 +2199,46 @@ export function Example() {
   )
 }`,
       },
+      {
+        id: 'delay-and-align',
+        title: '延迟时间与对齐',
+        description: 'PreviewCardTrigger 的 delay 与 closeDelay 控制悬停开合延迟，align 调整面板对齐。',
+        minHeight: 150,
+        render: () => (
+          <PreviewCard>
+            <PreviewCardTrigger
+              delay={0}
+              closeDelay={300}
+              render={
+                <a
+                  href="#example-delay-and-align"
+                  className="font-semibold text-glaze-periwinkle-700 underline underline-offset-4"
+                >
+                  order-api-v2
+                </a>
+              }
+            />
+            <PreviewCardContent side="bottom" align="start" sideOffset={10}>
+              <div className="flex flex-col gap-1">
+                <span className="text-[13px] font-bold">order-api-v2</span>
+                <span className="text-[12px] text-glaze-n600">0ms 立即展开 · 移出 300ms 后关闭</span>
+              </div>
+            </PreviewCardContent>
+          </PreviewCard>
+        ),
+        code: `import { PreviewCard, PreviewCardContent, PreviewCardTrigger } from '@/components/ui/preview-card'
+
+export function Example() {
+  return (
+    <PreviewCard>
+      <PreviewCardTrigger delay={0} closeDelay={300} render={<a href="#">order-api-v2</a>} />
+      <PreviewCardContent side="bottom" align="start" sideOffset={10}>
+        0ms 立即展开 · 移出 300ms 后关闭
+      </PreviewCardContent>
+    </PreviewCard>
+  )
+}`,
+      },
     ],
   },
 
@@ -2075,6 +2371,54 @@ export function Example() {
         </span>
       </TooltipContent>
     </Tooltip>
+  )
+}`,
+      },
+      {
+        id: 'provider-group',
+        title: 'TooltipProvider 分组协同',
+        description: 'TooltipProvider 统一设置 delay；悬停首个按钮后，在相邻按钮间移动会无延迟切换。',
+        minHeight: 150,
+        render: () => (
+          <TooltipProvider delay={300}>
+            <div className="flex items-center gap-2">
+              <Tooltip>
+                <TooltipTrigger render={<Button size="icon" variant="secondary" aria-label="复制"><Copy size={16} /></Button>} />
+                <TooltipContent align="start" sideOffset={10}>复制链接</TooltipContent>
+              </Tooltip>
+              <Tooltip>
+                <TooltipTrigger render={<Button size="icon" variant="secondary" aria-label="设置"><Gear size={16} /></Button>} />
+                <TooltipContent sideOffset={10}>偏好设置</TooltipContent>
+              </Tooltip>
+              <Tooltip>
+                <TooltipTrigger render={<Button size="icon" variant="secondary" aria-label="删除"><Trash size={16} /></Button>} />
+                <TooltipContent align="end" sideOffset={10}>删除记录</TooltipContent>
+              </Tooltip>
+            </div>
+          </TooltipProvider>
+        ),
+        code: `import { Copy, Gear, Trash } from '@phosphor-icons/react'
+import { Button } from '@/components/ui/button'
+import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from '@/components/ui/tooltip'
+
+export function Example() {
+  return (
+    <TooltipProvider delay={300}>
+      <div className="flex items-center gap-2">
+        <Tooltip>
+          <TooltipTrigger render={<Button size="icon" variant="secondary"><Copy size={16} /></Button>} />
+          <TooltipContent align="start" sideOffset={10}>复制链接</TooltipContent>
+        </Tooltip>
+        <Tooltip>
+          <TooltipTrigger render={<Button size="icon" variant="secondary"><Gear size={16} /></Button>} />
+          <TooltipContent sideOffset={10}>偏好设置</TooltipContent>
+        </Tooltip>
+        <Tooltip>
+          <TooltipTrigger render={<Button size="icon" variant="secondary"><Trash size={16} /></Button>} />
+          <TooltipContent align="end" sideOffset={10}>删除记录</TooltipContent>
+        </Tooltip>
+      </div>
+    </TooltipProvider>
   )
 }`,
       },
@@ -2504,6 +2848,67 @@ export function Example() {
   )
 }`,
       },
+      {
+        id: 'ring-custom-and-tile',
+        title: '自定义中心内容与卡片适配',
+        description: 'ProgressRing 支持自定义 children、max 和 hue="ink"；放在深色或柔彩 Tile 中不传 hue 时自动继承配色。',
+        surface: 'canvas',
+        render: () => (
+          <div className="grid w-full max-w-xl grid-cols-1 gap-3 sm:grid-cols-2">
+            <Tile tone="white" className="min-h-0 flex-row items-center gap-4 p-5">
+              <ProgressRing value={360} max={500} size={88} strokeWidth={8} hue="ink">
+                <div className="flex flex-col items-center leading-tight">
+                  <span className="font-glaze-display text-[18px] font-bold">360</span>
+                  <span className="text-[11px] text-glaze-n600">/ 500 GB</span>
+                </div>
+              </ProgressRing>
+              <div className="flex flex-1 flex-col gap-2">
+                <Progress value={72} size="sm" hue="ink">
+                  <ProgressLabel>归档配额</ProgressLabel>
+                  <ProgressValue>{(_formatted, v) => `${v ?? 0}%`}</ProgressValue>
+                </Progress>
+              </div>
+            </Tile>
+            <Tile tone="sky-dark" className="min-h-0 justify-center gap-3 p-5">
+              <Progress value={84} size="md">
+                <ProgressLabel>夜间备份</ProgressLabel>
+                <ProgressValue />
+              </Progress>
+              <Progress value={null} size="sm">
+                <ProgressLabel>同步校验中</ProgressLabel>
+                <ProgressValue />
+              </Progress>
+            </Tile>
+          </div>
+        ),
+        code: `import { Progress, ProgressLabel, ProgressRing, ProgressValue } from '@/components/ui/progress'
+import { Tile } from '@/components/ui/tile'
+
+export function Example() {
+  return (
+    <div className="grid grid-cols-2 gap-3">
+      <Tile tone="white" className="flex-row items-center gap-4 p-5">
+        <ProgressRing value={360} max={500} size={88} strokeWidth={8} hue="ink">
+          <div className="flex flex-col items-center leading-tight">
+            <span className="font-glaze-display text-[18px] font-bold">360</span>
+            <span className="text-[11px] text-glaze-n600">/ 500 GB</span>
+          </div>
+        </ProgressRing>
+      </Tile>
+      <Tile tone="sky-dark" className="gap-3 p-5">
+        <Progress value={84}>
+          <ProgressLabel>夜间备份</ProgressLabel>
+          <ProgressValue />
+        </Progress>
+        <Progress value={null} size="sm">
+          <ProgressLabel>同步校验中</ProgressLabel>
+          <ProgressValue />
+        </Progress>
+      </Tile>
+    </div>
+  )
+}`,
+      },
     ],
   },
 
@@ -2602,6 +3007,39 @@ export function Example() {
       <Meter value={36} min={0} max={64} hue="aqua">
         <MeterLabel>活跃线程</MeterLabel>
         <MeterValue>36 / 64</MeterValue>
+      </Meter>
+    </div>
+  )
+}`,
+      },
+      {
+        id: 'auto-value-and-min',
+        title: '自动百分比与非零下限',
+        description: 'MeterValue 不传 children 时自动格式化百分比，也可传函数；min 支持设置非零下限。',
+        render: () => (
+          <div className="flex w-full max-w-md flex-col gap-4">
+            <Meter value={58}>
+              <MeterLabel>磁盘 IOPS 利用率</MeterLabel>
+              <MeterValue />
+            </Meter>
+            <Meter value={74} min={30} max={95}>
+              <MeterLabel>GPU 核心温度</MeterLabel>
+              <MeterValue>{(_formatted, v) => `${v}°C（30–95°C）`}</MeterValue>
+            </Meter>
+          </div>
+        ),
+        code: `import { Meter, MeterLabel, MeterValue } from '@/components/ui/meter'
+
+export function Example() {
+  return (
+    <div className="flex flex-col gap-4">
+      <Meter value={58}>
+        <MeterLabel>磁盘 IOPS 利用率</MeterLabel>
+        <MeterValue />
+      </Meter>
+      <Meter value={74} min={30} max={95}>
+        <MeterLabel>GPU 核心温度</MeterLabel>
+        <MeterValue>{(_formatted, v) => \`\${v}°C（30–95°C）\`}</MeterValue>
       </Meter>
     </div>
   )
@@ -2761,6 +3199,61 @@ export function Example() {
   )
 }`,
       },
+      {
+        id: 'image-and-tile',
+        title: '图片加载、失败兜底与卡片适配',
+        description: 'AvatarImage 加载失败时自动显示 AvatarFallback；放在柔彩卡片内 AvatarGroup 自动继承卡片底色描边。',
+        surface: 'canvas',
+        render: () => (
+          <div className="flex flex-wrap items-center gap-6">
+            <div className="flex items-center gap-3">
+              <Avatar hue="sky" size="lg">
+                <AvatarImage src={AVATAR_SAMPLE_DATA_URI} alt="林致远" />
+                <AvatarFallback>林</AvatarFallback>
+              </Avatar>
+              <Avatar hue="coral" size="lg">
+                <AvatarImage src="/invalid-avatar-path.png" alt="加载失败兜底" />
+                <AvatarFallback>陈</AvatarFallback>
+              </Avatar>
+            </div>
+            <Tile tone="sky" className="min-h-0 flex-row items-center gap-3 px-4 py-3">
+              <AvatarGroup>
+                <Avatar hue="rose" size="sm"><AvatarFallback>林</AvatarFallback></Avatar>
+                <Avatar hue="mint" size="sm"><AvatarFallback>周</AvatarFallback></Avatar>
+                <Avatar hue="peach" size="sm"><AvatarFallback>顾</AvatarFallback></Avatar>
+                <AvatarGroupCount size="sm">+5</AvatarGroupCount>
+              </AvatarGroup>
+              <span className="text-[12px] font-semibold">协作中</span>
+            </Tile>
+          </div>
+        ),
+        code: `import {
+  Avatar,
+  AvatarFallback,
+  AvatarGroup,
+  AvatarGroupCount,
+  AvatarImage,
+} from '@/components/ui/avatar'
+import { Tile } from '@/components/ui/tile'
+
+export function Example() {
+  return (
+    <div className="flex items-center gap-6">
+      <Avatar hue="sky" size="lg">
+        <AvatarImage src="/avatars/lin.png" alt="林致远" />
+        <AvatarFallback>林</AvatarFallback>
+      </Avatar>
+      <Tile tone="sky" className="flex-row items-center gap-3 px-4 py-3">
+        <AvatarGroup>
+          <Avatar hue="rose" size="sm"><AvatarFallback>林</AvatarFallback></Avatar>
+          <Avatar hue="mint" size="sm"><AvatarFallback>周</AvatarFallback></Avatar>
+          <AvatarGroupCount size="sm">+5</AvatarGroupCount>
+        </AvatarGroup>
+      </Tile>
+    </div>
+  )
+}`,
+      },
     ],
   },
 
@@ -2835,6 +3328,71 @@ export function Example() {
   )
 }`,
       },
+      {
+        id: 'variants-and-custom',
+        title: '实色浅底、停用状态与自定义色系',
+        description: 'variant="tinted" 增强底色；支持 status="disabled"、hue 覆盖与自定义 AlertIcon。',
+        render: () => (
+          <div className="flex w-full max-w-lg flex-col gap-3">
+            <Alert status="normal" variant="tinted">
+              <AlertIcon />
+              <AlertContent>
+                <AlertTitle>灰度流量已切满 100%</AlertTitle>
+                <AlertDescription>过去 30 分钟错误率为 0%，可清理旧版本镜像。</AlertDescription>
+              </AlertContent>
+            </Alert>
+            <Alert status="disabled">
+              <AlertIcon />
+              <AlertContent>
+                <AlertTitle>定时归档任务已暂停</AlertTitle>
+              </AlertContent>
+            </Alert>
+            <Alert hue="lilac" variant="tinted">
+              <AlertIcon>
+                <Lightning size={16} weight="duotone" />
+              </AlertIcon>
+              <AlertContent>
+                <AlertTitle>已启用边缘加速引擎</AlertTitle>
+                <AlertDescription>静态资源命中率提升至 98.4%。</AlertDescription>
+              </AlertContent>
+            </Alert>
+          </div>
+        ),
+        code: `import { Lightning } from '@phosphor-icons/react'
+import {
+  Alert,
+  AlertContent,
+  AlertDescription,
+  AlertIcon,
+  AlertTitle,
+} from '@/components/ui/alert'
+
+export function Example() {
+  return (
+    <div className="flex flex-col gap-3">
+      <Alert status="normal" variant="tinted">
+        <AlertIcon />
+        <AlertContent>
+          <AlertTitle>灰度流量已切满 100%</AlertTitle>
+          <AlertDescription>过去 30 分钟错误率为 0%。</AlertDescription>
+        </AlertContent>
+      </Alert>
+      <Alert status="disabled">
+        <AlertIcon />
+        <AlertContent>
+          <AlertTitle>定时归档任务已暂停</AlertTitle>
+        </AlertContent>
+      </Alert>
+      <Alert hue="lilac" variant="tinted">
+        <AlertIcon><Lightning size={16} weight="duotone" /></AlertIcon>
+        <AlertContent>
+          <AlertTitle>已启用边缘加速引擎</AlertTitle>
+        </AlertContent>
+      </Alert>
+    </div>
+  )
+}`,
+      },
     ],
   },
 
@@ -2868,28 +3426,40 @@ export function Example() {
     examples: [
       {
         id: 'inline',
-        title: '行内嵌入',
-        description: 'position="inline" 嵌入容器文档流中，不遮挡下方内容。',
+        title: '行内嵌入与自定义文案',
+        description: 'position="inline" 嵌入文档流；ActionBarCount 与 ActionBarDismiss 支持自定义 children。',
         render: () => (
           <div className="w-full max-w-lg">
             <ActionBar position="inline" open>
-              <ActionBarCount count={3} />
+              <ActionBarCount count={3}>已勾选 3 台边缘节点</ActionBarCount>
               <ActionBarActions>
-                <Button size="sm" variant="primary">归档</Button>
-                <Button size="sm" variant="danger">删除</Button>
-                <ActionBarDismiss />
+                <Button size="sm" variant="primary">批量升级</Button>
+                <Button size="sm" variant="danger">下线</Button>
+                <ActionBarDismiss>取消选择</ActionBarDismiss>
               </ActionBarActions>
             </ActionBar>
           </div>
         ),
-        code: `<ActionBar position="inline" open>
-  <ActionBarCount count={3} />
-  <ActionBarActions>
-    <Button size="sm" variant="primary">归档</Button>
-    <Button size="sm" variant="danger">删除</Button>
-    <ActionBarDismiss />
-  </ActionBarActions>
-</ActionBar>`,
+        code: `import {
+  ActionBar,
+  ActionBarActions,
+  ActionBarCount,
+  ActionBarDismiss,
+} from '@/components/ui/action-bar'
+import { Button } from '@/components/ui/button'
+
+export function Example() {
+  return (
+    <ActionBar position="inline" open>
+      <ActionBarCount count={3}>已勾选 3 台边缘节点</ActionBarCount>
+      <ActionBarActions>
+        <Button size="sm" variant="primary">批量升级</Button>
+        <Button size="sm" variant="danger">下线</Button>
+        <ActionBarDismiss>取消选择</ActionBarDismiss>
+      </ActionBarActions>
+    </ActionBar>
+  )
+}`,
       },
     ],
   },

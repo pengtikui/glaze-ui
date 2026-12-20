@@ -1144,5 +1144,63 @@ export function MailWorkbench() {
   )
 }`,
     },
+    {
+      id: 'disabled-and-pixel-size',
+      title: '锁定手柄与像素尺寸',
+      description: 'ResizableHandle 设 disabled 禁止拖动；面板支持传入像素数值（如 defaultSize={180}）。',
+      align: 'start',
+      surface: 'canvas',
+      render: () => (
+        <div className="h-44 w-full overflow-hidden rounded-tile bg-glaze-n0">
+          <ResizablePanelGroup orientation="horizontal">
+            <ResizablePanel id="fixed-nav" defaultSize={180} minSize={140} maxSize={240}>
+              <div className="flex h-full flex-col justify-between p-4">
+                <span className="text-[13px] font-bold text-glaze-n900">锁定栏（180px）</span>
+                <span className="text-[12px] text-glaze-n600">右侧手柄已禁用</span>
+              </div>
+            </ResizablePanel>
+            <ResizableHandle withHandle disabled />
+            <ResizablePanel id="flex-main" minSize="30%">
+              <div className="flex h-full flex-col justify-between bg-glaze-n25 p-4">
+                <span className="text-[13px] font-bold text-glaze-n900">可调工作区</span>
+                <span className="text-[12px] text-glaze-n600">右侧手柄可正常拖动</span>
+              </div>
+            </ResizablePanel>
+            <ResizableHandle withHandle hue="periwinkle" />
+            <ResizablePanel id="flex-side" defaultSize="30%" minSize="20%">
+              <div className="flex h-full flex-col justify-between p-4">
+                <span className="text-[13px] font-bold text-glaze-n900">属性面板</span>
+                <span className="text-[12px] text-glaze-n600">minSize=&quot;20%&quot;</span>
+              </div>
+            </ResizablePanel>
+          </ResizablePanelGroup>
+        </div>
+      ),
+      code: `import {
+  ResizableHandle,
+  ResizablePanel,
+  ResizablePanelGroup,
+} from '@/components/ui/resizable'
+
+export function DisabledAndPixelExample() {
+  return (
+    <div className="h-44 overflow-hidden rounded-tile bg-glaze-n0">
+      <ResizablePanelGroup orientation="horizontal">
+        <ResizablePanel id="fixed-nav" defaultSize={180} minSize={140} maxSize={240}>
+          锁定栏
+        </ResizablePanel>
+        <ResizableHandle withHandle disabled />
+        <ResizablePanel id="flex-main" minSize="30%">
+          主工作区
+        </ResizablePanel>
+        <ResizableHandle withHandle hue="periwinkle" />
+        <ResizablePanel id="flex-side" defaultSize="30%" minSize="20%">
+          属性面板
+        </ResizablePanel>
+      </ResizablePanelGroup>
+    </div>
+  )
+}`,
+    },
   ],
 }

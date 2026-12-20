@@ -1,11 +1,14 @@
 import * as React from 'react'
-import { ArrowClockwise, Power, TerminalWindow } from '@phosphor-icons/react'
+import { BaseEdge, getSmoothStepPath } from '@xyflow/react'
+import { ArrowClockwise, Lightning, Power, TerminalWindow } from '@phosphor-icons/react'
 import { Button } from '@/components/ui/button'
 import { ItemIcon } from '@/components/ui/item-icon'
 import { SegmentedControl } from '@/components/ui/segmented-control'
+import { Tile } from '@/components/ui/tile'
 import { TopologyCanvas } from '@/components/ui/topology-canvas'
 import {
   TopologyLegend,
+  TopologyLegendItem,
   TopologyMinimap,
   TopologyToolbar,
   TopologyToolbarButton,
@@ -20,6 +23,12 @@ import {
   TopologyToolbarZoom,
 } from '@/components/ui/topology-controls'
 import {
+  TopologyEdgeArrow,
+  TopologyEdgeLabel,
+  useTopologyEdgeState,
+  type TopologyEdgeProps,
+} from '@/components/ui/topology-edge'
+import {
   TopologyGroupBadge,
   TopologyGroupCollapseTrigger,
   TopologyGroupContent,
@@ -29,10 +38,25 @@ import {
   TopologyGroupSurface,
   TopologyGroupTitle,
 } from '@/components/ui/topology-group'
-import { TopologyInspector } from '@/components/ui/topology-inspector'
+import {
+  TopologyInspector,
+  TopologyInspectorBody,
+  TopologyInspectorClose,
+  TopologyInspectorContent,
+  TopologyInspectorDescription,
+  TopologyInspectorFooter,
+  TopologyInspectorHeader,
+  TopologyInspectorItem,
+  TopologyInspectorLabel,
+  TopologyInspectorMetric,
+  TopologyInspectorMetrics,
+  TopologyInspectorSection,
+  TopologyInspectorTitle,
+} from '@/components/ui/topology-inspector'
 import {
   TopologyNodeBadge,
   TopologyNodeCard,
+  TopologyNodeCount,
   TopologyNodeDescription,
   TopologyNodeFooter,
   TopologyNodeHandle,
@@ -984,6 +1008,220 @@ function GroupDemo() {
   )
 }
 
+function TraceDirectionDemo() {
+  const [traceDirection, setTraceDirection] = React.useState<'both' | 'upstream' | 'downstream'>('downstream')
+  const [selection, setSelection] = React.useState<TopologySelection | null>({ type: 'node', id: 'o-order' })
+
+  return (
+    <div className="flex w-full flex-col items-start gap-3">
+      <SegmentedControl
+        size="sm"
+        value={traceDirection}
+        onValueChange={(v) => setTraceDirection(v as 'both' | 'upstream' | 'downstream')}
+        options={[
+          { value: 'both', label: '双向链路' },
+          { value: 'upstream', label: '仅上游' },
+          { value: 'downstream', label: '仅下游' },
+        ]}
+      />
+      <div className="h-[340px] w-full overflow-hidden rounded-inner">
+        <TopologyCanvas
+          nodes={ORDER_NODES}
+          edges={ORDER_EDGES}
+          density="compact"
+          traceDirection={traceDirection}
+          selection={selection}
+          onSelectionChange={setSelection}
+        />
+      </div>
+    </div>
+  )
+}
+
+function LayoutAndDraggableDemo() {
+  const [algorithm, setAlgorithm] = React.useState<'layered' | 'mrtree'>('layered')
+  return (
+    <div className="flex w-full flex-col items-start gap-3">
+      <SegmentedControl
+        size="sm"
+        value={algorithm}
+        onValueChange={(v) => setAlgorithm(v as 'layered' | 'mrtree')}
+        options={[
+          { value: 'layered', label: '分层布局 (layered)' },
+          { value: 'mrtree', label: '树形布局 (mrtree)' },
+        ]}
+      />
+      <Tile tone="white" className="h-[340px] w-full overflow-hidden p-0">
+        <TopologyCanvas
+          nodes={SAMPLE_NODES}
+          edges={SAMPLE_EDGES}
+          density="compact"
+          surface="transparent"
+          showGrid={false}
+          draggable
+          layoutOptions={{ algorithm, rankGap: 72 }}
+          fitViewKey={algorithm}
+        />
+      </Tile>
+    </div>
+  )
+}
+
+function CustomBandwidthEdge(props: TopologyEdgeProps) {
+  const { id, sourceX, sourceY, targetX, targetY, sourcePosition, targetPosition, data, selected } = props
+  const state = useTopologyEdgeState(id, { selected, status: data?.status })
+  const [edgePath, labelX, labelY] = getSmoothStepPath({
+    sourceX,
+    sourceY,
+    sourcePosition,
+    targetX,
+    targetY,
+    targetPosition,
+    borderRadius: 16,
+  })
+  const angle = Math.atan2(targetY - sourceY, targetX - sourceX) * (180 / Math.PI)
+
+  return (
+    <>
+      <BaseEdge
+        id={id}
+        path={edgePath}
+        style={{
+          stroke: state.stroke,
+          strokeWidth: state.selected ? 2.5 : 1.75,
+          opacity: state.dimmed ? 0.2 : 1,
+          strokeDasharray: state.status === 'disabled' ? '5 5' : undefined,
+        }}
+      />
+      <TopologyEdgeArrow x={targetX} y={targetY} angle={angle} stroke={state.stroke} />
+      <TopologyEdgeLabel
+        x={labelX}
+        y={labelY}
+        status={state.status}
+        selected={state.selected}
+        dimmed={state.dimmed}
+      >
+        {data?.label ?? data?.bandwidth ?? data?.protocol ?? 'link'}
+      </TopologyEdgeLabel>
+    </>
+  )
+}
+
+const CUSTOM_EDGE_TYPES = { customBandwidth: CustomBandwidthEdge }
+
+function CustomEdgeDemo() {
+  const nodes: TopologyFlowNode[] = [
+    { id: 'ce-a', type: 'topologyNode', position: { x: 20, y: 40 }, data: { label: '入口负载均衡', kind: 'load-balancer', hue: 'sky', density: 'compact' } },
+    { id: 'ce-b', type: 'topologyNode', position: { x: 340, y: 20 }, data: { label: '主集群服务', kind: 'service', hue: 'periwinkle', density: 'compact' } },
+    { id: 'ce-c', type: 'topologyNode', position: { x: 340, y: 150 }, data: { label: '已停用备库', kind: 'database', status: 'disabled', density: 'compact' } },
+  ]
+  const edges: TopologyFlowEdge[] = [
+    { id: 'ce-1', source: 'ce-a', target: 'ce-b', type: 'customBandwidth', data: { label: '自定义边 · 20GbE', status: 'info' } },
+    { id: 'ce-2', source: 'ce-a', target: 'ce-c', type: 'topologyEdge', data: { bandwidth: '10GbE', latency: '4ms', status: 'disabled' } },
+  ]
+  return (
+    <div className="h-[280px] w-full overflow-hidden rounded-inner">
+      <TopologyCanvas nodes={nodes} edges={edges} edgeTypes={CUSTOM_EDGE_TYPES} density="compact" />
+    </div>
+  )
+}
+
+function CustomLegendControlsDemo() {
+  const [direction, setDirection] = React.useState<TopologyDirection>('LR')
+  const [animateFlow, setAnimateFlow] = React.useState(true)
+  return (
+    <div className="h-[360px] w-full overflow-hidden rounded-inner">
+      <TopologyCanvas
+        nodes={SAMPLE_NODES}
+        edges={SAMPLE_EDGES}
+        direction={direction}
+        animateFlow={animateFlow}
+        density="compact"
+        fitViewKey={direction}
+      >
+        <TopologyLegend position="top-left">
+          <TopologyLegendItem status="normal">主链路</TopologyLegendItem>
+          <TopologyLegendItem status="warning">延迟告警</TopologyLegendItem>
+          <TopologyLegendItem color="var(--glaze-periwinkle-500)" dashed>异步复制</TopologyLegendItem>
+        </TopologyLegend>
+        <TopologyToolbar position="bottom-center">
+          <TopologyToolbarGroup>
+            <TopologyToolbarDirectionToggle size="sm" onDirectionChange={setDirection} />
+            <TopologyToolbarFlowToggle size="sm" onAnimateFlowChange={setAnimateFlow} />
+          </TopologyToolbarGroup>
+          <TopologyToolbarSeparator />
+          <TopologyToolbarButton tooltip="触发巡检" aria-label="触发巡检">
+            <Lightning size={15} weight="bold" />
+          </TopologyToolbarButton>
+          <TopologyToolbarSeparator />
+          <TopologyToolbarZoom />
+        </TopologyToolbar>
+      </TopologyCanvas>
+    </div>
+  )
+}
+
+function InspectorViewsFaultDemo() {
+  const [tab, setTab] = React.useState<'node' | 'group' | 'edge'>('node')
+  const [faulted, setFaulted] = React.useState(false)
+  const [closed, setClosed] = React.useState(false)
+
+  const selection: TopologySelection | null = closed
+    ? null
+    : tab === 'node'
+      ? { type: 'node', id: 'n-api' }
+      : tab === 'group'
+        ? { type: 'node', id: 'g-prod' }
+        : { type: 'edge', id: 'e-gw-api' }
+
+  const impact = React.useMemo(
+    () => computeFaultImpact(SAMPLE_NODES, SAMPLE_EDGES, faulted ? ['n-api'] : []),
+    [faulted],
+  )
+
+  return (
+    <div className="flex w-full flex-col items-center gap-3">
+      <div className="flex flex-wrap items-center gap-2">
+        <SegmentedControl
+          size="sm"
+          value={tab}
+          onValueChange={(v) => {
+            setClosed(false)
+            setTab(v as 'node' | 'group' | 'edge')
+          }}
+          options={[
+            { value: 'node', label: '节点详情' },
+            { value: 'group', label: '分组详情' },
+            { value: 'edge', label: '连线详情' },
+          ]}
+        />
+        {closed && (
+          <Button size="sm" variant="secondary" onClick={() => setClosed(false)}>
+            重新打开面板
+          </Button>
+        )}
+      </div>
+      <TopologyInspector
+        nodes={SAMPLE_NODES}
+        edges={SAMPLE_EDGES}
+        selection={selection}
+        onClose={() => setClosed(true)}
+        onSelect={(next) => {
+          setClosed(false)
+          setTab(next.type === 'edge' ? 'edge' : next.id === 'g-prod' ? 'group' : 'node')
+        }}
+        nodeStatusOverrides={impact.nodeStatuses}
+        edgeStatusOverrides={impact.edgeStatuses}
+        isFaultInjected={faulted}
+        onToggleFault={() => setFaulted((v) => !v)}
+        footerActions={
+          <Button size="sm" variant="secondary">查看日志</Button>
+        }
+      />
+    </div>
+  )
+}
+
 const GROUP_CODE = `<TopologyGroupSurface kind="az" hue="periwinkle" className="min-h-[168px]">
   <TopologyGroupHeader>
     <TopologyGroupBadge>AZ-A</TopologyGroupBadge>
@@ -1053,6 +1291,65 @@ export const TOPOLOGY_DEMOS: Record<string, ComponentDemoGroup> = {
         code: FAULT_CODE,
         render: () => <FaultDemo />,
       },
+      {
+        id: 'trace-direction',
+        title: '链路追踪方向',
+        description: 'traceDirection 控制点击节点时高亮上游、下游还是双向链路。',
+        minHeight: 400,
+        align: 'start',
+        surface: 'canvas',
+        render: () => <TraceDirectionDemo />,
+        code: `import * as React from 'react'
+import { SegmentedControl } from '@/components/ui/segmented-control'
+import { TopologyCanvas } from '@/components/ui/topology-canvas'
+
+export function Example({ nodes, edges }: { nodes: any[]; edges: any[] }) {
+  const [traceDirection, setTraceDirection] = React.useState<'both' | 'upstream' | 'downstream'>('downstream')
+  return (
+    <div className="flex flex-col gap-3">
+      <SegmentedControl
+        size="sm"
+        value={traceDirection}
+        onValueChange={(v) => setTraceDirection(v as typeof traceDirection)}
+        options={[
+          { value: 'both', label: '双向链路' },
+          { value: 'upstream', label: '仅上游' },
+          { value: 'downstream', label: '仅下游' },
+        ]}
+      />
+      <div className="h-[340px]">
+        <TopologyCanvas nodes={nodes} edges={edges} traceDirection={traceDirection} />
+      </div>
+    </div>
+  )
+}`,
+      },
+      {
+        id: 'layout-and-draggable',
+        title: '布局算法、无网格透明底与拖拽',
+        description: 'layoutOptions.algorithm 切换布局算法；surface="transparent" 与 showGrid={false} 融入白色 Tile，draggable 允许自由拖动节点。',
+        minHeight: 400,
+        align: 'start',
+        surface: 'canvas',
+        render: () => <LayoutAndDraggableDemo />,
+        code: `import { Tile } from '@/components/ui/tile'
+import { TopologyCanvas } from '@/components/ui/topology-canvas'
+
+export function Example({ nodes, edges }: { nodes: any[]; edges: any[] }) {
+  return (
+    <Tile tone="white" className="h-[340px] overflow-hidden p-0">
+      <TopologyCanvas
+        nodes={nodes}
+        edges={edges}
+        surface="transparent"
+        showGrid={false}
+        draggable
+        layoutOptions={{ algorithm: 'mrtree', rankGap: 72 }}
+      />
+    </Tile>
+  )
+}`,
+      },
     ],
   },
   'topology-node': {
@@ -1092,6 +1389,85 @@ export const TOPOLOGY_DEMOS: Record<string, ComponentDemoGroup> = {
         code: KINDS_CODE,
         render: () => <KindsDemo />,
       },
+      {
+        id: 'states-and-count',
+        title: '异常态、弱化态、自定义图标与告警角标',
+        description: '展示 error / disabled 状态、dimmed 弱化、柔彩 tone、TopologyNodeIcon 自定义图标与 TopologyNodeCount 角标。',
+        minHeight: 220,
+        align: 'center',
+        surface: 'canvas',
+        render: () => (
+          <div className="flex flex-wrap items-start justify-center gap-4">
+            <TopologyNodeCard kind="firewall" status="error" density="compact">
+              <TopologyNodeCount count={5} />
+              <TopologyNodeHeader>
+                <TopologyNodeIcon><Lightning size={16} weight="bold" /></TopologyNodeIcon>
+                <div className="min-w-0 flex-1">
+                  <div className="flex items-center justify-between gap-1.5">
+                    <TopologyNodeTitle>边界防火墙</TopologyNodeTitle>
+                    <TopologyNodeStatusDot />
+                  </div>
+                  <TopologyNodeDescription>异常中断 · 5 条告警</TopologyNodeDescription>
+                </div>
+              </TopologyNodeHeader>
+            </TopologyNodeCard>
+
+            <TopologyNodeCard kind="service" tone="periwinkle" hue="periwinkle" density="compact">
+              <TopologyNodeHeader>
+                <TopologyNodeIcon />
+                <div className="min-w-0 flex-1">
+                  <div className="flex items-center justify-between gap-1.5">
+                    <TopologyNodeTitle>柔彩强调节点</TopologyNodeTitle>
+                    <TopologyNodeStatusDot />
+                  </div>
+                  <TopologyNodeDescription>tone=&quot;periwinkle&quot;</TopologyNodeDescription>
+                </div>
+              </TopologyNodeHeader>
+            </TopologyNodeCard>
+
+            <TopologyNodeCard kind="database" status="disabled" dimmed density="compact">
+              <TopologyNodeHeader>
+                <TopologyNodeIcon />
+                <div className="min-w-0 flex-1">
+                  <div className="flex items-center justify-between gap-1.5">
+                    <TopologyNodeTitle>停用弱化节点</TopologyNodeTitle>
+                    <TopologyNodeStatusDot />
+                  </div>
+                  <TopologyNodeDescription>status=&quot;disabled&quot; · dimmed</TopologyNodeDescription>
+                </div>
+              </TopologyNodeHeader>
+            </TopologyNodeCard>
+          </div>
+        ),
+        code: `import { Lightning } from '@phosphor-icons/react'
+import {
+  TopologyNodeCard,
+  TopologyNodeCount,
+  TopologyNodeDescription,
+  TopologyNodeHeader,
+  TopologyNodeIcon,
+  TopologyNodeStatusDot,
+  TopologyNodeTitle,
+} from '@/components/ui/topology-node'
+
+export function Example() {
+  return (
+    <TopologyNodeCard kind="firewall" status="error" density="compact">
+      <TopologyNodeCount count={5} />
+      <TopologyNodeHeader>
+        <TopologyNodeIcon><Lightning size={16} weight="bold" /></TopologyNodeIcon>
+        <div className="min-w-0 flex-1">
+          <div className="flex items-center justify-between gap-1.5">
+            <TopologyNodeTitle>边界防火墙</TopologyNodeTitle>
+            <TopologyNodeStatusDot />
+          </div>
+          <TopologyNodeDescription>异常中断 · 5 条告警</TopologyNodeDescription>
+        </div>
+      </TopologyNodeHeader>
+    </TopologyNodeCard>
+  )
+}`,
+      },
     ],
   },
   'topology-group': {
@@ -1111,6 +1487,60 @@ export const TOPOLOGY_DEMOS: Record<string, ComponentDemoGroup> = {
         surface: 'canvas',
         code: GROUP_COLLAPSE_CODE,
         render: () => <GroupCollapseDemo />,
+      },
+      {
+        id: 'states-and-defaults',
+        title: '故障、选中、弱化与默认摘要',
+        description: 'TopologyGroupBadge 和 TopologyGroupSummary 不传 children 时自动按 kind / status 生成默认文案。',
+        minHeight: 200,
+        align: 'center',
+        surface: 'canvas',
+        render: () => (
+          <div className="grid w-full max-w-2xl grid-cols-1 gap-4 sm:grid-cols-2">
+            <TopologyGroupSurface kind="cluster" status="error" selected className="min-h-32">
+              <TopologyGroupHeader>
+                <TopologyGroupBadge />
+                <TopologyGroupTitle>华南推理集群</TopologyGroupTitle>
+                <TopologyGroupSummary />
+              </TopologyGroupHeader>
+            </TopologyGroupSurface>
+            <TopologyGroupSurface kind="rack" hue="aqua" dimmed className="min-h-32">
+              <TopologyGroupHeader>
+                <TopologyGroupBadge />
+                <TopologyGroupTitle>A03 备用机柜</TopologyGroupTitle>
+                <TopologyGroupSummary />
+              </TopologyGroupHeader>
+            </TopologyGroupSurface>
+          </div>
+        ),
+        code: `import {
+  TopologyGroupBadge,
+  TopologyGroupHeader,
+  TopologyGroupSummary,
+  TopologyGroupSurface,
+  TopologyGroupTitle,
+} from '@/components/ui/topology-group'
+
+export function Example() {
+  return (
+    <div className="grid grid-cols-2 gap-4">
+      <TopologyGroupSurface kind="cluster" status="error" selected className="min-h-32">
+        <TopologyGroupHeader>
+          <TopologyGroupBadge />
+          <TopologyGroupTitle>华南推理集群</TopologyGroupTitle>
+          <TopologyGroupSummary />
+        </TopologyGroupHeader>
+      </TopologyGroupSurface>
+      <TopologyGroupSurface kind="rack" hue="aqua" dimmed className="min-h-32">
+        <TopologyGroupHeader>
+          <TopologyGroupBadge />
+          <TopologyGroupTitle>A03 备用机柜</TopologyGroupTitle>
+          <TopologyGroupSummary />
+        </TopologyGroupHeader>
+      </TopologyGroupSurface>
+    </div>
+  )
+}`,
       },
     ],
   },
@@ -1135,6 +1565,48 @@ export const TOPOLOGY_DEMOS: Record<string, ComponentDemoGroup> = {
         surface: 'canvas',
         code: EDGE_DIRECTION_CODE,
         render: () => <EdgeDirectionDemo />,
+      },
+      {
+        id: 'custom-edge-and-disabled',
+        title: '自定义连线部件与停用状态',
+        description: '组合 useTopologyEdgeState、TopologyEdgeArrow 与 TopologyEdgeLabel 通过 edgeTypes 注册自定义边；省略 label 时自动拼接 bandwidth / latency。',
+        minHeight: 300,
+        align: 'start',
+        surface: 'canvas',
+        render: () => <CustomEdgeDemo />,
+        code: `import { BaseEdge, getSmoothStepPath } from '@xyflow/react'
+import { TopologyCanvas } from '@/components/ui/topology-canvas'
+import {
+  TopologyEdgeArrow,
+  TopologyEdgeLabel,
+  useTopologyEdgeState,
+  type TopologyEdgeProps,
+} from '@/components/ui/topology-edge'
+
+function CustomBandwidthEdge(props: TopologyEdgeProps) {
+  const { id, sourceX, sourceY, targetX, targetY, sourcePosition, targetPosition, data, selected } = props
+  const state = useTopologyEdgeState(id, { selected, status: data?.status })
+  const [edgePath, labelX, labelY] = getSmoothStepPath({
+    sourceX, sourceY, sourcePosition, targetX, targetY, targetPosition,
+  })
+  const angle = Math.atan2(targetY - sourceY, targetX - sourceX) * (180 / Math.PI)
+
+  return (
+    <>
+      <BaseEdge id={id} path={edgePath} style={{ stroke: state.stroke }} />
+      <TopologyEdgeArrow x={targetX} y={targetY} angle={angle} stroke={state.stroke} />
+      <TopologyEdgeLabel x={labelX} y={labelY} status={state.status} selected={state.selected}>
+        {data?.label ?? data?.bandwidth}
+      </TopologyEdgeLabel>
+    </>
+  )
+}
+
+const edgeTypes = { customBandwidth: CustomBandwidthEdge }
+
+export function Example({ nodes, edges }: { nodes: any[]; edges: any[] }) {
+  return <TopologyCanvas nodes={nodes} edges={edges} edgeTypes={edgeTypes} />
+}`,
       },
     ],
   },
@@ -1169,6 +1641,52 @@ export const TOPOLOGY_DEMOS: Record<string, ComponentDemoGroup> = {
         code: VIEW_CONTROLS_CODE,
         render: () => <ViewControlsDemo />,
       },
+      {
+        id: 'custom-legend-and-buttons',
+        title: '自定义图例与带文字工具按钮',
+        description: 'TopologyLegendItem 支持 status、自定义 color 与 dashed 虚线；方向/流向按钮设 size="sm" 显示文字，TopologyToolbarButton 支持 tooltip。',
+        minHeight: 380,
+        align: 'start',
+        surface: 'canvas',
+        render: () => <CustomLegendControlsDemo />,
+        code: `import { Lightning } from '@phosphor-icons/react'
+import { TopologyCanvas } from '@/components/ui/topology-canvas'
+import {
+  TopologyLegend,
+  TopologyLegendItem,
+  TopologyToolbar,
+  TopologyToolbarButton,
+  TopologyToolbarDirectionToggle,
+  TopologyToolbarFlowToggle,
+  TopologyToolbarGroup,
+  TopologyToolbarSeparator,
+  TopologyToolbarZoom,
+} from '@/components/ui/topology-controls'
+
+export function Example({ nodes, edges }: { nodes: any[]; edges: any[] }) {
+  return (
+    <TopologyCanvas nodes={nodes} edges={edges}>
+      <TopologyLegend position="top-left">
+        <TopologyLegendItem status="normal">主链路</TopologyLegendItem>
+        <TopologyLegendItem status="warning">延迟告警</TopologyLegendItem>
+        <TopologyLegendItem color="var(--glaze-periwinkle-500)" dashed>异步复制</TopologyLegendItem>
+      </TopologyLegend>
+      <TopologyToolbar position="bottom-center">
+        <TopologyToolbarGroup>
+          <TopologyToolbarDirectionToggle size="sm" />
+          <TopologyToolbarFlowToggle size="sm" />
+        </TopologyToolbarGroup>
+        <TopologyToolbarSeparator />
+        <TopologyToolbarButton tooltip="触发巡检" aria-label="触发巡检">
+          <Lightning size={15} weight="bold" />
+        </TopologyToolbarButton>
+        <TopologyToolbarSeparator />
+        <TopologyToolbarZoom />
+      </TopologyToolbar>
+    </TopologyCanvas>
+  )
+}`,
+      },
     ],
   },
   'topology-inspector': {
@@ -1184,6 +1702,136 @@ export const TOPOLOGY_DEMOS: Record<string, ComponentDemoGroup> = {
 />`,
       render: () => <InspectorInteractiveDemo />,
     },
-    examples: [],
+    examples: [
+      {
+        id: 'views-and-fault',
+        title: '节点 / 分组 / 连线视图与故障注入',
+        description: '根据 selection 自动切换详情视图；传入 onToggleFault、onClose 与 footerActions 开启故障模拟与自定义操作。',
+        minHeight: 500,
+        align: 'center',
+        surface: 'canvas',
+        render: () => <InspectorViewsFaultDemo />,
+        code: `import * as React from 'react'
+import { Button } from '@/components/ui/button'
+import { TopologyInspector } from '@/components/ui/topology-inspector'
+import { computeFaultImpact, type TopologySelection } from '@/lib/topology'
+
+export function Example({ nodes, edges }: { nodes: any[]; edges: any[] }) {
+  const [selection, setSelection] = React.useState<TopologySelection | null>({ type: 'node', id: 'n-api' })
+  const [faulted, setFaulted] = React.useState(false)
+  const impact = computeFaultImpact(nodes, edges, faulted ? ['n-api'] : [])
+
+  return (
+    <TopologyInspector
+      nodes={nodes}
+      edges={edges}
+      selection={selection}
+      onClose={() => setSelection(null)}
+      onSelect={setSelection}
+      nodeStatusOverrides={impact.nodeStatuses}
+      edgeStatusOverrides={impact.edgeStatuses}
+      isFaultInjected={faulted}
+      onToggleFault={() => setFaulted((v) => !v)}
+      footerActions={<Button size="sm" variant="secondary">查看日志</Button>}
+    />
+  )
+}`,
+      },
+      {
+        id: 'custom-composition',
+        title: '组合式自定义详情面板',
+        description: '使用 TopologyInspectorContent、Header、Metrics、Section、Item、Footer 等子部件搭建专属面板。',
+        minHeight: 360,
+        align: 'center',
+        surface: 'canvas',
+        render: () => (
+          <TopologyInspectorContent>
+            <TopologyInspectorHeader>
+              <div className="min-w-0">
+                <TopologyInspectorTitle>edge-gateway-01</TopologyInspectorTitle>
+                <TopologyInspectorDescription>10.20.0.10 · TLS 1.3 · 华东 AZ-A</TopologyInspectorDescription>
+              </div>
+              <TopologyInspectorClose />
+            </TopologyInspectorHeader>
+            <TopologyInspectorBody>
+              <TopologyInspectorSection>
+                <TopologyInspectorLabel>核心指标</TopologyInspectorLabel>
+                <TopologyInspectorMetrics>
+                  <TopologyInspectorMetric label="QPS" value="12.4k" />
+                  <TopologyInspectorMetric label="P99 延迟" value="14ms" status="normal" />
+                  <TopologyInspectorMetric label="错误率" value="0.02%" status="normal" />
+                  <TopologyInspectorMetric label="CPU 水位" value="78%" status="warning" />
+                </TopologyInspectorMetrics>
+              </TopologyInspectorSection>
+              <TopologyInspectorSection>
+                <TopologyInspectorLabel>下游依赖</TopologyInspectorLabel>
+                <TopologyInspectorItem>
+                  <span className="font-medium">Order Service</span>
+                  <StatusPill status="warning" size="sm">62ms</StatusPill>
+                </TopologyInspectorItem>
+                <TopologyInspectorItem>
+                  <span className="font-medium">Auth Core</span>
+                  <StatusPill status="normal" size="sm">11ms</StatusPill>
+                </TopologyInspectorItem>
+              </TopologyInspectorSection>
+            </TopologyInspectorBody>
+            <TopologyInspectorFooter>
+              <Button size="sm" variant="secondary">导出诊断</Button>
+              <Button size="sm" variant="primary">重启实例</Button>
+            </TopologyInspectorFooter>
+          </TopologyInspectorContent>
+        ),
+        code: `import { Button } from '@/components/ui/button'
+import { StatusPill } from '@/components/ui/status-pill'
+import {
+  TopologyInspectorBody,
+  TopologyInspectorClose,
+  TopologyInspectorContent,
+  TopologyInspectorDescription,
+  TopologyInspectorFooter,
+  TopologyInspectorHeader,
+  TopologyInspectorItem,
+  TopologyInspectorLabel,
+  TopologyInspectorMetric,
+  TopologyInspectorMetrics,
+  TopologyInspectorSection,
+  TopologyInspectorTitle,
+} from '@/components/ui/topology-inspector'
+
+export function Example() {
+  return (
+    <TopologyInspectorContent>
+      <TopologyInspectorHeader>
+        <div className="min-w-0">
+          <TopologyInspectorTitle>edge-gateway-01</TopologyInspectorTitle>
+          <TopologyInspectorDescription>10.20.0.10 · TLS 1.3</TopologyInspectorDescription>
+        </div>
+        <TopologyInspectorClose />
+      </TopologyInspectorHeader>
+      <TopologyInspectorBody>
+        <TopologyInspectorSection>
+          <TopologyInspectorLabel>核心指标</TopologyInspectorLabel>
+          <TopologyInspectorMetrics>
+            <TopologyInspectorMetric label="QPS" value="12.4k" />
+            <TopologyInspectorMetric label="CPU 水位" value="78%" status="warning" />
+          </TopologyInspectorMetrics>
+        </TopologyInspectorSection>
+        <TopologyInspectorSection>
+          <TopologyInspectorLabel>下游依赖</TopologyInspectorLabel>
+          <TopologyInspectorItem>
+            <span>Order Service</span>
+            <StatusPill status="warning" size="sm">62ms</StatusPill>
+          </TopologyInspectorItem>
+        </TopologyInspectorSection>
+      </TopologyInspectorBody>
+      <TopologyInspectorFooter>
+        <Button size="sm" variant="secondary">导出诊断</Button>
+        <Button size="sm" variant="primary">重启实例</Button>
+      </TopologyInspectorFooter>
+    </TopologyInspectorContent>
+  )
+}`,
+      },
+    ],
   },
 }

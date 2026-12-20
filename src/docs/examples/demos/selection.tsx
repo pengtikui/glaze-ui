@@ -13,11 +13,15 @@ import {
 } from '@phosphor-icons/react'
 import {
   Autocomplete,
+  AutocompleteCollection,
   AutocompleteContent,
   AutocompleteEmpty,
+  AutocompleteGroup,
   AutocompleteInput,
   AutocompleteItem,
+  AutocompleteLabel,
   AutocompleteList,
+  AutocompleteSeparator,
 } from '@/components/ui/autocomplete'
 import { Button } from '@/components/ui/button'
 import {
@@ -25,11 +29,15 @@ import {
   ComboboxChip,
   ComboboxChips,
   ComboboxChipsInput,
+  ComboboxCollection,
   ComboboxContent,
   ComboboxEmpty,
+  ComboboxGroup,
   ComboboxInput,
   ComboboxItem,
+  ComboboxLabel,
   ComboboxList,
+  ComboboxSeparator,
   ComboboxTagInput,
   ComboboxValue,
   useComboboxAnchor,
@@ -43,6 +51,7 @@ import {
   CommandInput,
   CommandItem,
   CommandList,
+  CommandLoading,
   CommandSeparator,
   CommandShortcut,
 } from '@/components/ui/command'
@@ -50,26 +59,51 @@ import {
   ContextMenu,
   ContextMenuCheckboxItem,
   ContextMenuContent,
+  ContextMenuGroup,
   ContextMenuItem,
+  ContextMenuLabel,
+  ContextMenuRadioGroup,
+  ContextMenuRadioItem,
   ContextMenuSeparator,
   ContextMenuShortcut,
+  ContextMenuSub,
+  ContextMenuSubContent,
+  ContextMenuSubTrigger,
   ContextMenuTrigger,
 } from '@/components/ui/context-menu'
 import { HueTag } from '@/components/ui/hue-tag'
 import {
   Menu,
+  MenuCheckboxItem,
   MenuContent,
+  MenuGroup,
   MenuItem,
+  MenuLabel,
+  MenuLinkItem,
+  MenuRadioGroup,
+  MenuRadioItem,
   MenuSeparator,
   MenuShortcut,
+  MenuSub,
+  MenuSubContent,
+  MenuSubTrigger,
   MenuTrigger,
 } from '@/components/ui/menu'
 import {
   Menubar,
+  MenubarCheckboxItem,
   MenubarContent,
+  MenubarGroup,
   MenubarItem,
+  MenubarLabel,
   MenubarMenu,
+  MenubarRadioGroup,
+  MenubarRadioItem,
+  MenubarSeparator,
   MenubarShortcut,
+  MenubarSub,
+  MenubarSubContent,
+  MenubarSubTrigger,
   MenubarTrigger,
 } from '@/components/ui/menubar'
 import {
@@ -91,6 +125,7 @@ import {
   SelectTrigger,
   SelectValue,
 } from '@/components/ui/select'
+import { StatusDot } from '@/components/ui/status-dot'
 import { useToast } from '@/components/ui/toast'
 import type { ComponentDemoGroup } from '@/docs/examples/types'
 
@@ -744,6 +779,363 @@ function CommandDialogDemo() {
   )
 }
 
+const SERVICE_STATUS_OPTIONS = [
+  { value: 'normal', label: '运行正常', status: 'normal' as const },
+  { value: 'warning', label: '高负载', status: 'warning' as const },
+  { value: 'error', label: '故障降级', status: 'error' as const },
+]
+
+function SelectCustomValueDemo() {
+  const [status, setStatus] = React.useState('normal')
+  return (
+    <div className="w-full max-w-xs">
+      <Select items={SERVICE_STATUS_OPTIONS} value={status} onValueChange={(v) => v && setStatus(v)}>
+        <SelectTrigger>
+          <SelectValue>
+            {(val: string | null) => {
+              const found = SERVICE_STATUS_OPTIONS.find((item) => item.value === val)
+              return found ? (
+                <span className="inline-flex items-center gap-2">
+                  <StatusDot status={found.status} size="sm" />
+                  <span>{found.label}</span>
+                </span>
+              ) : (
+                '选择状态'
+              )
+            }}
+          </SelectValue>
+        </SelectTrigger>
+        <SelectContent alignItemWithTrigger>
+          {SERVICE_STATUS_OPTIONS.map((item) => (
+            <SelectItem key={item.value} value={item.value}>
+              <span className="inline-flex items-center gap-2">
+                <StatusDot status={item.status} size="sm" />
+                <span>{item.label}</span>
+              </span>
+            </SelectItem>
+          ))}
+        </SelectContent>
+      </Select>
+    </div>
+  )
+}
+
+interface TeamGroup {
+  value: string
+  items: Team[]
+}
+
+const TEAM_GROUPS: TeamGroup[] = [
+  {
+    value: '研发与架构',
+    items: [
+      { value: 'frontend', label: '前端', meta: '12 人' },
+      { value: 'backend', label: '后端', meta: '18 人' },
+      { value: 'data', label: '数据', meta: '6 人' },
+    ],
+  },
+  {
+    value: '设计与保障',
+    items: [
+      { value: 'design', label: '设计', meta: '5 人' },
+      { value: 'qa', label: '测试', meta: '7 人' },
+      { value: 'ops', label: '运维', meta: '4 人' },
+    ],
+  },
+]
+
+function ComboboxGroupedDemo() {
+  const [team, setTeam] = React.useState<Team | null>(TEAM_GROUPS[0].items[0])
+  return (
+    <div className="w-full max-w-sm">
+      <Combobox items={TEAM_GROUPS} value={team} onValueChange={setTeam}>
+        <ComboboxInput placeholder="按分组搜索团队" />
+        <ComboboxContent>
+          <ComboboxEmpty>没有匹配的团队</ComboboxEmpty>
+          <ComboboxList>
+            {(group: TeamGroup, index: number) => (
+              <React.Fragment key={group.value}>
+                {index > 0 && <ComboboxSeparator />}
+                <ComboboxGroup items={group.items}>
+                  <ComboboxLabel>{group.value}</ComboboxLabel>
+                  <ComboboxCollection>
+                    {(item: Team) => (
+                      <ComboboxItem key={item.value} value={item}>
+                        <span>{item.label}</span>
+                        <span className="text-[12px] font-normal text-glaze-n600">{item.meta}</span>
+                      </ComboboxItem>
+                    )}
+                  </ComboboxCollection>
+                </ComboboxGroup>
+              </React.Fragment>
+            )}
+          </ComboboxList>
+        </ComboboxContent>
+      </Combobox>
+    </div>
+  )
+}
+
+const COMMAND_GROUPS = [
+  {
+    value: '发布与重启',
+    items: ['deploy --env=production', 'restart --service=gateway'],
+  },
+  {
+    value: '巡检与维护',
+    items: ['backup --target=nas-raid', 'inspect --cluster=k3s-edge', 'prune --images --force'],
+  },
+]
+
+function AutocompleteGroupedDemo() {
+  const [val, setVal] = React.useState('')
+  return (
+    <div className="flex w-full max-w-sm flex-col gap-3">
+      <Autocomplete items={COMMAND_GROUPS} value={val} onValueChange={setVal}>
+        <AutocompleteInput size="sm" showIcon={false} showClear placeholder="输入运维命令…" />
+        <AutocompleteContent>
+          <AutocompleteEmpty>没有匹配的命令</AutocompleteEmpty>
+          <AutocompleteList>
+            {(group: (typeof COMMAND_GROUPS)[number], index: number) => (
+              <React.Fragment key={group.value}>
+                {index > 0 && <AutocompleteSeparator />}
+                <AutocompleteGroup items={group.items}>
+                  <AutocompleteLabel>{group.value}</AutocompleteLabel>
+                  <AutocompleteCollection>
+                    {(item: string) => (
+                      <AutocompleteItem key={item} value={item}>
+                        {item}
+                      </AutocompleteItem>
+                    )}
+                  </AutocompleteCollection>
+                </AutocompleteGroup>
+              </React.Fragment>
+            )}
+          </AutocompleteList>
+        </AutocompleteContent>
+      </Autocomplete>
+      <Autocomplete items={CLI_COMMANDS} disabled defaultValue="inspect --cluster=k3s-edge">
+        <AutocompleteInput size="sm" disabled />
+        <AutocompleteContent>
+          <AutocompleteList>
+            {(item: string) => (
+              <AutocompleteItem key={item} value={item}>{item}</AutocompleteItem>
+            )}
+          </AutocompleteList>
+        </AutocompleteContent>
+      </Autocomplete>
+    </div>
+  )
+}
+
+function MenuCheckboxRadioDemo() {
+  const [showMetric, setShowMetric] = React.useState(true)
+  const [autoRefresh, setAutoRefresh] = React.useState(false)
+  const [interval, setInterval] = React.useState('30s')
+
+  return (
+    <div className="flex flex-wrap items-center gap-3">
+      <Menu>
+        <MenuTrigger render={<Button variant="secondary">看板选项</Button>} />
+        <MenuContent align="start">
+          <MenuGroup>
+            <MenuLabel>显示内容</MenuLabel>
+            <MenuCheckboxItem checked={showMetric} onCheckedChange={setShowMetric}>
+              显示同比趋势
+            </MenuCheckboxItem>
+            <MenuCheckboxItem checked={autoRefresh} onCheckedChange={setAutoRefresh}>
+              自动刷新数据
+            </MenuCheckboxItem>
+          </MenuGroup>
+          <MenuSeparator />
+          <MenuGroup>
+            <MenuLabel>刷新频率</MenuLabel>
+            <MenuRadioGroup value={interval} onValueChange={setInterval}>
+              <MenuRadioItem value="10s">每 10 秒</MenuRadioItem>
+              <MenuRadioItem value="30s">每 30 秒</MenuRadioItem>
+              <MenuRadioItem value="5m">每 5 分钟</MenuRadioItem>
+            </MenuRadioGroup>
+          </MenuGroup>
+        </MenuContent>
+      </Menu>
+      <HueTag hue="sky" size="sm">频率：{interval}</HueTag>
+    </div>
+  )
+}
+
+function MenuSubmenuLinkDemo() {
+  const toast = useToast()
+  return (
+    <Menu>
+      <MenuTrigger render={<Button variant="secondary">工作区菜单</Button>} />
+      <MenuContent align="start">
+        <MenuItem onClick={() => toast({ title: '已新建项目', status: 'normal' })}>
+          <FolderPlus size={15} />
+          新建项目
+        </MenuItem>
+        <MenuSub>
+          <MenuSubTrigger>
+            <ShareNetwork size={15} />
+            导出格式
+          </MenuSubTrigger>
+          <MenuSubContent>
+            <MenuItem onClick={() => toast({ title: '正在导出 CSV', status: 'info' })}>导出为 CSV</MenuItem>
+            <MenuItem onClick={() => toast({ title: '正在导出 JSON', status: 'info' })}>导出为 JSON</MenuItem>
+            <MenuItem onClick={() => toast({ title: '正在导出 PDF', status: 'info' })}>导出为 PDF</MenuItem>
+          </MenuSubContent>
+        </MenuSub>
+        <MenuSeparator />
+        <MenuLinkItem href="#examples">
+          <Eye size={15} />
+          查看完整示例
+        </MenuLinkItem>
+      </MenuContent>
+    </Menu>
+  )
+}
+
+function ContextMenuRichDemo() {
+  const [sortBy, setSortBy] = React.useState('updated')
+  const toast = useToast()
+  return (
+    <ContextMenu>
+      <ContextMenuTrigger className="flex h-36 w-full max-w-md cursor-context-menu flex-col items-center justify-center gap-2 rounded-[20px] border border-dashed border-glaze-n300 bg-glaze-n25 p-4 text-center">
+        <span className="text-[13px] font-semibold text-glaze-n900">右键体验单选与多级子菜单</span>
+        <HueTag hue="periwinkle" size="xs">排序：{sortBy}</HueTag>
+      </ContextMenuTrigger>
+      <ContextMenuContent>
+        <ContextMenuGroup>
+          <ContextMenuLabel>排序方式</ContextMenuLabel>
+          <ContextMenuRadioGroup value={sortBy} onValueChange={setSortBy}>
+            <ContextMenuRadioItem value="updated">按更新时间</ContextMenuRadioItem>
+            <ContextMenuRadioItem value="name">按名称</ContextMenuRadioItem>
+            <ContextMenuRadioItem value="size">按大小</ContextMenuRadioItem>
+          </ContextMenuRadioGroup>
+        </ContextMenuGroup>
+        <ContextMenuSeparator />
+        <ContextMenuSub>
+          <ContextMenuSubTrigger>移动到文件夹</ContextMenuSubTrigger>
+          <ContextMenuSubContent>
+            <ContextMenuItem onClick={() => toast({ title: '已移至「产品文档」', status: 'normal' })}>
+              产品文档
+            </ContextMenuItem>
+            <ContextMenuItem onClick={() => toast({ title: '已移至「归档」', status: 'normal' })}>
+              归档目录
+            </ContextMenuItem>
+          </ContextMenuSubContent>
+        </ContextMenuSub>
+        <ContextMenuItem disabled>恢复历史版本</ContextMenuItem>
+      </ContextMenuContent>
+    </ContextMenu>
+  )
+}
+
+function MenubarRichDemo() {
+  const [showRuler, setShowRuler] = React.useState(true)
+  const [zoom, setZoom] = React.useState('100%')
+  const toast = useToast()
+  return (
+    <div className="flex flex-col items-center gap-3">
+      <Menubar>
+        <MenubarMenu>
+          <MenubarTrigger>文件</MenubarTrigger>
+          <MenubarContent>
+            <MenubarItem onClick={() => toast({ title: '已保存', status: 'normal' })}>
+              保存<MenubarShortcut>⌘S</MenubarShortcut>
+            </MenubarItem>
+            <MenubarSub>
+              <MenubarSubTrigger>导出</MenubarSubTrigger>
+              <MenubarSubContent>
+                <MenubarItem onClick={() => toast({ title: '导出 PNG', status: 'info' })}>PNG 图片</MenubarItem>
+                <MenubarItem onClick={() => toast({ title: '导出 SVG', status: 'info' })}>SVG 矢量</MenubarItem>
+              </MenubarSubContent>
+            </MenubarSub>
+            <MenubarSeparator />
+            <MenubarItem disabled>回滚到快照</MenubarItem>
+            <MenubarItem variant="danger" onClick={() => toast({ title: '已关闭文档', status: 'warning' })}>
+              删除文档
+            </MenubarItem>
+          </MenubarContent>
+        </MenubarMenu>
+        <MenubarMenu>
+          <MenubarTrigger>视图</MenubarTrigger>
+          <MenubarContent>
+            <MenubarGroup>
+              <MenubarLabel>辅助线</MenubarLabel>
+              <MenubarCheckboxItem checked={showRuler} onCheckedChange={setShowRuler}>
+                显示标尺
+              </MenubarCheckboxItem>
+            </MenubarGroup>
+            <MenubarSeparator />
+            <MenubarGroup>
+              <MenubarLabel>缩放比例</MenubarLabel>
+              <MenubarRadioGroup value={zoom} onValueChange={setZoom}>
+                <MenubarRadioItem value="75%">75%</MenubarRadioItem>
+                <MenubarRadioItem value="100%">100%</MenubarRadioItem>
+                <MenubarRadioItem value="125%">125%</MenubarRadioItem>
+              </MenubarRadioGroup>
+            </MenubarGroup>
+          </MenubarContent>
+        </MenubarMenu>
+      </Menubar>
+      <span className="text-[12px] text-glaze-n600">
+        标尺：{showRuler ? '开' : '关'} · 缩放：{zoom}
+      </span>
+    </div>
+  )
+}
+
+function CommandAsyncSoftDemo() {
+  const [query, setQuery] = React.useState('')
+  const [loading, setLoading] = React.useState(false)
+  const [results, setResults] = React.useState<string[]>([
+    'cn-sh-gateway-01',
+    'cn-bj-worker-04',
+    'ap-sg-edge-02',
+  ])
+
+  React.useEffect(() => {
+    setLoading(true)
+    const timer = window.setTimeout(() => {
+      const all = [
+        'cn-sh-gateway-01',
+        'cn-bj-worker-04',
+        'ap-sg-edge-02',
+        'us-w-cache-07',
+        'eu-de-relay-03',
+      ]
+      const q = query.trim().toLowerCase()
+      setResults(q ? all.filter((item) => item.includes(q)) : all.slice(0, 3))
+      setLoading(false)
+    }, 320)
+    return () => window.clearTimeout(timer)
+  }, [query])
+
+  return (
+    <Command surface="soft" shouldFilter={false} className="max-w-md">
+      <CommandInput
+        value={query}
+        onValueChange={setQuery}
+        placeholder="远程搜索节点（如 sg / edge）…"
+      />
+      <CommandList className="max-h-52">
+        {loading && <CommandLoading>正在查询集群节点…</CommandLoading>}
+        {!loading && results.length === 0 && <CommandEmpty>未找到匹配节点</CommandEmpty>}
+        {!loading && results.length > 0 && (
+          <CommandGroup heading="在线节点">
+            {results.map((node) => (
+              <CommandItem key={node} value={node}>
+                <GridFour size={15} weight="duotone" className="text-glaze-periwinkle-700" />
+                <span className="font-glaze-mono">{node}</span>
+              </CommandItem>
+            ))}
+          </CommandGroup>
+        )}
+      </CommandList>
+    </Command>
+  )
+}
+
 export const SELECTION_DEMOS: Record<string, ComponentDemoGroup> = {
   select: {
     hero: {
@@ -961,6 +1353,60 @@ export function Example() {
   )
 }`,
       },
+      {
+        id: 'custom-value',
+        title: '自定义选中内容与对齐触发器',
+        description: 'SelectValue 传入渲染函数定制展示，SelectContent 设 alignItemWithTrigger 使选中项与触发器对齐。',
+        render: () => <SelectCustomValueDemo />,
+        code: `import * as React from 'react'
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from '@/components/ui/select'
+import { StatusDot } from '@/components/ui/status-dot'
+
+const OPTIONS = [
+  { value: 'normal', label: '运行正常', status: 'normal' as const },
+  { value: 'warning', label: '高负载', status: 'warning' as const },
+  { value: 'error', label: '故障降级', status: 'error' as const },
+]
+
+export function Example() {
+  const [status, setStatus] = React.useState('normal')
+  return (
+    <Select items={OPTIONS} value={status} onValueChange={(v) => v && setStatus(v)}>
+      <SelectTrigger>
+        <SelectValue>
+          {(val: string | null) => {
+            const found = OPTIONS.find((item) => item.value === val)
+            return found ? (
+              <span className="inline-flex items-center gap-2">
+                <StatusDot status={found.status} size="sm" />
+                <span>{found.label}</span>
+              </span>
+            ) : (
+              '选择状态'
+            )
+          }}
+        </SelectValue>
+      </SelectTrigger>
+      <SelectContent alignItemWithTrigger>
+        {OPTIONS.map((item) => (
+          <SelectItem key={item.value} value={item.value}>
+            <span className="inline-flex items-center gap-2">
+              <StatusDot status={item.status} size="sm" />
+              <span>{item.label}</span>
+            </span>
+          </SelectItem>
+        ))}
+      </SelectContent>
+    </Select>
+  )
+}`,
+      },
     ],
   },
 
@@ -1133,6 +1579,108 @@ export function Example() {
   )
 }`,
       },
+      {
+        id: 'grouped-items',
+        title: '分组选项',
+        description: '使用 ComboboxGroup、ComboboxLabel、ComboboxSeparator 和 ComboboxCollection 渲染分组列表。',
+        render: () => <ComboboxGroupedDemo />,
+        code: `import * as React from 'react'
+import {
+  Combobox,
+  ComboboxCollection,
+  ComboboxContent,
+  ComboboxEmpty,
+  ComboboxGroup,
+  ComboboxInput,
+  ComboboxItem,
+  ComboboxLabel,
+  ComboboxList,
+  ComboboxSeparator,
+} from '@/components/ui/combobox'
+
+const GROUPS = [
+  { value: '研发与架构', items: [{ value: 'frontend', label: '前端' }, { value: 'backend', label: '后端' }] },
+  { value: '设计与保障', items: [{ value: 'design', label: '设计' }, { value: 'ops', label: '运维' }] },
+]
+
+export function Example() {
+  return (
+    <Combobox items={GROUPS}>
+      <ComboboxInput placeholder="按分组搜索团队" />
+      <ComboboxContent>
+        <ComboboxEmpty>没有匹配的团队</ComboboxEmpty>
+        <ComboboxList>
+          {(group: (typeof GROUPS)[number], index: number) => (
+            <React.Fragment key={group.value}>
+              {index > 0 && <ComboboxSeparator />}
+              <ComboboxGroup items={group.items}>
+                <ComboboxLabel>{group.value}</ComboboxLabel>
+                <ComboboxCollection>
+                  {(item: (typeof GROUPS)[number]['items'][number]) => (
+                    <ComboboxItem key={item.value} value={item}>{item.label}</ComboboxItem>
+                  )}
+                </ComboboxCollection>
+              </ComboboxGroup>
+            </React.Fragment>
+          )}
+        </ComboboxList>
+      </ComboboxContent>
+    </Combobox>
+  )
+}`,
+      },
+      {
+        id: 'input-options',
+        title: '尺寸、图标开关与上限控制',
+        description: 'ComboboxInput 支持 size="sm"、showIcon、showClear、disabled；ComboboxTagInput 支持 maxTags 与 surface="white"。',
+        surface: 'canvas',
+        render: () => (
+          <div className="flex w-full max-w-sm flex-col gap-3">
+            <Combobox items={TEAM_ITEMS} defaultValue={TEAM_ITEMS[0]}>
+              <ComboboxInput size="sm" surface="white" showIcon={false} showClear={false} />
+              <ComboboxContent>
+                <ComboboxList>
+                  {(item: Team) => (
+                    <ComboboxItem key={item.value} value={item}>{item.label}</ComboboxItem>
+                  )}
+                </ComboboxList>
+              </ComboboxContent>
+            </Combobox>
+            <ComboboxTagInput
+              surface="white"
+              defaultValue={['prod', 'edge']}
+              maxTags={4}
+              placeholder="最多添加 4 个标签…"
+            />
+          </div>
+        ),
+        code: `import {
+  Combobox,
+  ComboboxContent,
+  ComboboxInput,
+  ComboboxItem,
+  ComboboxList,
+  ComboboxTagInput,
+} from '@/components/ui/combobox'
+
+export function Example() {
+  return (
+    <div className="flex flex-col gap-3">
+      <Combobox items={[{ value: 'frontend', label: '前端' }]}>
+        <ComboboxInput size="sm" surface="white" showIcon={false} showClear={false} />
+        <ComboboxContent>
+          <ComboboxList>
+            {(item: { value: string; label: string }) => (
+              <ComboboxItem key={item.value} value={item}>{item.label}</ComboboxItem>
+            )}
+          </ComboboxList>
+        </ComboboxContent>
+      </Combobox>
+      <ComboboxTagInput surface="white" defaultValue={['prod', 'edge']} maxTags={4} />
+    </div>
+  )
+}`,
+      },
     ],
   },
 
@@ -1245,6 +1793,56 @@ export function Example() {
             <AutocompleteItem key={item} value={item}>
               {item}
             </AutocompleteItem>
+          )}
+        </AutocompleteList>
+      </AutocompleteContent>
+    </Autocomplete>
+  )
+}`,
+      },
+      {
+        id: 'grouped-and-disabled',
+        title: '分组建议、紧凑尺寸与禁用',
+        description: 'AutocompleteGroup、AutocompleteLabel、AutocompleteSeparator 与 AutocompleteCollection 组合分组；支持 size="sm"、showIcon={false} 与 disabled。',
+        render: () => <AutocompleteGroupedDemo />,
+        code: `import * as React from 'react'
+import {
+  Autocomplete,
+  AutocompleteCollection,
+  AutocompleteContent,
+  AutocompleteEmpty,
+  AutocompleteGroup,
+  AutocompleteInput,
+  AutocompleteItem,
+  AutocompleteLabel,
+  AutocompleteList,
+  AutocompleteSeparator,
+} from '@/components/ui/autocomplete'
+
+const GROUPS = [
+  { value: '发布与重启', items: ['deploy --env=production', 'restart --service=gateway'] },
+  { value: '巡检与维护', items: ['backup --target=nas-raid', 'inspect --cluster=k3s-edge'] },
+]
+
+export function Example() {
+  return (
+    <Autocomplete items={GROUPS}>
+      <AutocompleteInput size="sm" showIcon={false} showClear placeholder="输入运维命令…" />
+      <AutocompleteContent>
+        <AutocompleteEmpty>没有匹配的命令</AutocompleteEmpty>
+        <AutocompleteList>
+          {(group: (typeof GROUPS)[number], index: number) => (
+            <React.Fragment key={group.value}>
+              {index > 0 && <AutocompleteSeparator />}
+              <AutocompleteGroup items={group.items}>
+                <AutocompleteLabel>{group.value}</AutocompleteLabel>
+                <AutocompleteCollection>
+                  {(item: string) => (
+                    <AutocompleteItem key={item} value={item}>{item}</AutocompleteItem>
+                  )}
+                </AutocompleteCollection>
+              </AutocompleteGroup>
+            </React.Fragment>
           )}
         </AutocompleteList>
       </AutocompleteContent>
@@ -1426,6 +2024,95 @@ export function Example() {
   )
 }`,
       },
+      {
+        id: 'checkbox-and-radio',
+        title: '分组、勾选与单选',
+        description: '使用 MenuGroup、MenuLabel、MenuCheckboxItem、MenuRadioGroup 与 MenuRadioItem 组织选项。',
+        minHeight: 160,
+        render: () => <MenuCheckboxRadioDemo />,
+        code: `import * as React from 'react'
+import { Button } from '@/components/ui/button'
+import {
+  Menu,
+  MenuCheckboxItem,
+  MenuContent,
+  MenuGroup,
+  MenuLabel,
+  MenuRadioGroup,
+  MenuRadioItem,
+  MenuSeparator,
+  MenuTrigger,
+} from '@/components/ui/menu'
+
+export function Example() {
+  const [showMetric, setShowMetric] = React.useState(true)
+  const [interval, setInterval] = React.useState('30s')
+
+  return (
+    <Menu>
+      <MenuTrigger render={<Button variant="secondary">看板选项</Button>} />
+      <MenuContent align="start">
+        <MenuGroup>
+          <MenuLabel>显示内容</MenuLabel>
+          <MenuCheckboxItem checked={showMetric} onCheckedChange={setShowMetric}>
+            显示同比趋势
+          </MenuCheckboxItem>
+        </MenuGroup>
+        <MenuSeparator />
+        <MenuGroup>
+          <MenuLabel>刷新频率</MenuLabel>
+          <MenuRadioGroup value={interval} onValueChange={setInterval}>
+            <MenuRadioItem value="10s">每 10 秒</MenuRadioItem>
+            <MenuRadioItem value="30s">每 30 秒</MenuRadioItem>
+            <MenuRadioItem value="5m">每 5 分钟</MenuRadioItem>
+          </MenuRadioGroup>
+        </MenuGroup>
+      </MenuContent>
+    </Menu>
+  )
+}`,
+      },
+      {
+        id: 'submenu-and-link',
+        title: '多级子菜单与链接项',
+        description: 'MenuSub / MenuSubTrigger / MenuSubContent 构建嵌套菜单；MenuLinkItem 渲染链接导航项。',
+        minHeight: 160,
+        render: () => <MenuSubmenuLinkDemo />,
+        code: `import { Eye, FolderPlus, ShareNetwork } from '@phosphor-icons/react'
+import { Button } from '@/components/ui/button'
+import {
+  Menu,
+  MenuContent,
+  MenuItem,
+  MenuLinkItem,
+  MenuSeparator,
+  MenuSub,
+  MenuSubContent,
+  MenuSubTrigger,
+  MenuTrigger,
+} from '@/components/ui/menu'
+
+export function Example() {
+  return (
+    <Menu>
+      <MenuTrigger render={<Button variant="secondary">工作区菜单</Button>} />
+      <MenuContent align="start">
+        <MenuItem><FolderPlus size={15} />新建项目</MenuItem>
+        <MenuSub>
+          <MenuSubTrigger><ShareNetwork size={15} />导出格式</MenuSubTrigger>
+          <MenuSubContent>
+            <MenuItem>导出为 CSV</MenuItem>
+            <MenuItem>导出为 JSON</MenuItem>
+            <MenuItem>导出为 PDF</MenuItem>
+          </MenuSubContent>
+        </MenuSub>
+        <MenuSeparator />
+        <MenuLinkItem href="#examples"><Eye size={15} />查看完整示例</MenuLinkItem>
+      </MenuContent>
+    </Menu>
+  )
+}`,
+      },
     ],
   },
 
@@ -1567,6 +2254,57 @@ export function Example() {
   )
 }`,
       },
+      {
+        id: 'radio-and-submenu',
+        title: '分组、单选与子菜单',
+        description: 'ContextMenuGroup / ContextMenuLabel / ContextMenuRadioGroup 组合单选，ContextMenuSub 构建嵌套菜单。',
+        render: () => <ContextMenuRichDemo />,
+        code: `import * as React from 'react'
+import {
+  ContextMenu,
+  ContextMenuContent,
+  ContextMenuGroup,
+  ContextMenuItem,
+  ContextMenuLabel,
+  ContextMenuRadioGroup,
+  ContextMenuRadioItem,
+  ContextMenuSeparator,
+  ContextMenuSub,
+  ContextMenuSubContent,
+  ContextMenuSubTrigger,
+  ContextMenuTrigger,
+} from '@/components/ui/context-menu'
+
+export function Example() {
+  const [sortBy, setSortBy] = React.useState('updated')
+  return (
+    <ContextMenu>
+      <ContextMenuTrigger className="rounded-[20px] bg-glaze-n25 p-8 text-center">
+        右键体验单选与多级子菜单
+      </ContextMenuTrigger>
+      <ContextMenuContent>
+        <ContextMenuGroup>
+          <ContextMenuLabel>排序方式</ContextMenuLabel>
+          <ContextMenuRadioGroup value={sortBy} onValueChange={setSortBy}>
+            <ContextMenuRadioItem value="updated">按更新时间</ContextMenuRadioItem>
+            <ContextMenuRadioItem value="name">按名称</ContextMenuRadioItem>
+            <ContextMenuRadioItem value="size">按大小</ContextMenuRadioItem>
+          </ContextMenuRadioGroup>
+        </ContextMenuGroup>
+        <ContextMenuSeparator />
+        <ContextMenuSub>
+          <ContextMenuSubTrigger>移动到文件夹</ContextMenuSubTrigger>
+          <ContextMenuSubContent>
+            <ContextMenuItem>产品文档</ContextMenuItem>
+            <ContextMenuItem>归档目录</ContextMenuItem>
+          </ContextMenuSubContent>
+        </ContextMenuSub>
+        <ContextMenuItem disabled>恢复历史版本</ContextMenuItem>
+      </ContextMenuContent>
+    </ContextMenu>
+  )
+}`,
+      },
     ],
   },
 
@@ -1691,7 +2429,7 @@ import {
 export function Example() {
   return (
     <div className="flex items-center justify-between rounded-[20px] bg-glaze-n0 px-4 py-2.5">
-      <Menubar>
+      <Menubar className="bg-transparent p-0">
         <MenubarMenu>
           <MenubarTrigger>项目</MenubarTrigger>
           <MenubarContent>
@@ -1701,6 +2439,75 @@ export function Example() {
       </Menubar>
       <Button size="sm">发布</Button>
     </div>
+  )
+}`,
+      },
+      {
+        id: 'checkbox-radio-submenu',
+        title: '勾选、单选与多级子菜单',
+        description: '覆盖 MenubarCheckboxItem、MenubarRadioGroup、MenubarGroup / MenubarLabel、MenubarSub、MenubarSeparator 与危险项。',
+        render: () => <MenubarRichDemo />,
+        code: `import * as React from 'react'
+import {
+  Menubar,
+  MenubarCheckboxItem,
+  MenubarContent,
+  MenubarGroup,
+  MenubarItem,
+  MenubarLabel,
+  MenubarMenu,
+  MenubarRadioGroup,
+  MenubarRadioItem,
+  MenubarSeparator,
+  MenubarShortcut,
+  MenubarSub,
+  MenubarSubContent,
+  MenubarSubTrigger,
+  MenubarTrigger,
+} from '@/components/ui/menubar'
+
+export function Example() {
+  const [showRuler, setShowRuler] = React.useState(true)
+  const [zoom, setZoom] = React.useState('100%')
+  return (
+    <Menubar>
+      <MenubarMenu>
+        <MenubarTrigger>文件</MenubarTrigger>
+        <MenubarContent>
+          <MenubarItem>保存<MenubarShortcut>⌘S</MenubarShortcut></MenubarItem>
+          <MenubarSub>
+            <MenubarSubTrigger>导出</MenubarSubTrigger>
+            <MenubarSubContent>
+              <MenubarItem>PNG 图片</MenubarItem>
+              <MenubarItem>SVG 矢量</MenubarItem>
+            </MenubarSubContent>
+          </MenubarSub>
+          <MenubarSeparator />
+          <MenubarItem disabled>回滚到快照</MenubarItem>
+          <MenubarItem variant="danger">删除文档</MenubarItem>
+        </MenubarContent>
+      </MenubarMenu>
+      <MenubarMenu>
+        <MenubarTrigger>视图</MenubarTrigger>
+        <MenubarContent>
+          <MenubarGroup>
+            <MenubarLabel>辅助线</MenubarLabel>
+            <MenubarCheckboxItem checked={showRuler} onCheckedChange={setShowRuler}>
+              显示标尺
+            </MenubarCheckboxItem>
+          </MenubarGroup>
+          <MenubarSeparator />
+          <MenubarGroup>
+            <MenubarLabel>缩放比例</MenubarLabel>
+            <MenubarRadioGroup value={zoom} onValueChange={setZoom}>
+              <MenubarRadioItem value="75%">75%</MenubarRadioItem>
+              <MenubarRadioItem value="100%">100%</MenubarRadioItem>
+              <MenubarRadioItem value="125%">125%</MenubarRadioItem>
+            </MenubarRadioGroup>
+          </MenubarGroup>
+        </MenubarContent>
+      </MenubarMenu>
+    </Menubar>
   )
 }`,
       },
@@ -1881,6 +2688,73 @@ export function Example() {
   )
 }`,
       },
+      {
+        id: 'multi-column-active',
+        title: '双列面板与当前页激活态',
+        description: 'NavigationMenuContent 可用 className 设为双列网格；NavigationMenuLink 的 active 标记当前页面。',
+        minHeight: 160,
+        render: () => (
+          <NavigationMenu>
+            <NavigationMenuList>
+              <NavigationMenuItem value="platform">
+                <NavigationMenuTrigger>平台能力</NavigationMenuTrigger>
+                <NavigationMenuContent className="grid w-110 grid-cols-2 gap-1.5">
+                  <NavigationMenuSubLink title="边缘计算" description="全球 80+ 节点就近响应" badge="新" />
+                  <NavigationMenuSubLink title="流量调度" description="按延迟与权重自动分流" />
+                  <NavigationMenuSubLink title="实时日志" description="毫秒级检索与告警联动" />
+                  <NavigationMenuSubLink title="安全防护" description="DDoS 清洗与零信任接入" />
+                </NavigationMenuContent>
+              </NavigationMenuItem>
+              <NavigationMenuItem value="pricing">
+                <NavigationMenuLink
+                  href="#pricing"
+                  active
+                  onClick={(e) => e.preventDefault()}
+                  className={`${navigationMenuTriggerStyle()} data-active:bg-glaze-periwinkle-100 data-active:text-glaze-periwinkle-900`}
+                >
+                  定价方案
+                </NavigationMenuLink>
+              </NavigationMenuItem>
+            </NavigationMenuList>
+          </NavigationMenu>
+        ),
+        code: `import {
+  NavigationMenu,
+  NavigationMenuContent,
+  NavigationMenuItem,
+  NavigationMenuLink,
+  NavigationMenuList,
+  NavigationMenuTrigger,
+  navigationMenuTriggerStyle,
+} from '@/components/ui/navigation-menu'
+
+export function Example() {
+  return (
+    <NavigationMenu>
+      <NavigationMenuList>
+        <NavigationMenuItem value="platform">
+          <NavigationMenuTrigger>平台能力</NavigationMenuTrigger>
+          <NavigationMenuContent className="grid w-110 grid-cols-2 gap-1.5">
+            <NavigationMenuLink href="/edge">边缘计算</NavigationMenuLink>
+            <NavigationMenuLink href="/routing">流量调度</NavigationMenuLink>
+            <NavigationMenuLink href="/logs">实时日志</NavigationMenuLink>
+            <NavigationMenuLink href="/security">安全防护</NavigationMenuLink>
+          </NavigationMenuContent>
+        </NavigationMenuItem>
+        <NavigationMenuItem value="pricing">
+          <NavigationMenuLink
+            href="/pricing"
+            active
+            className={\`\${navigationMenuTriggerStyle()} data-active:bg-glaze-periwinkle-100 data-active:text-glaze-periwinkle-900\`}
+          >
+            定价方案
+          </NavigationMenuLink>
+        </NavigationMenuItem>
+      </NavigationMenuList>
+    </NavigationMenu>
+  )
+}`,
+      },
     ],
   },
 
@@ -1973,6 +2847,55 @@ export function Example() {
         </Command>
       </CommandDialog>
     </>
+  )
+}`,
+      },
+      {
+        id: 'async-loading-soft',
+        title: '异步加载与浅灰底面',
+        description: 'surface="soft" 适合嵌在白卡内；shouldFilter={false} 交由接口检索，搭配 CommandLoading 展示加载态。',
+        render: () => <CommandAsyncSoftDemo />,
+        code: `import * as React from 'react'
+import {
+  Command,
+  CommandEmpty,
+  CommandGroup,
+  CommandInput,
+  CommandItem,
+  CommandList,
+  CommandLoading,
+} from '@/components/ui/command'
+
+export function Example() {
+  const [query, setQuery] = React.useState('')
+  const [loading, setLoading] = React.useState(false)
+  const [results, setResults] = React.useState(['cn-sh-gateway-01', 'cn-bj-worker-04'])
+
+  React.useEffect(() => {
+    setLoading(true)
+    const timer = window.setTimeout(() => {
+      const all = ['cn-sh-gateway-01', 'cn-bj-worker-04', 'ap-sg-edge-02']
+      setResults(query ? all.filter((n) => n.includes(query)) : all)
+      setLoading(false)
+    }, 300)
+    return () => window.clearTimeout(timer)
+  }, [query])
+
+  return (
+    <Command surface="soft" shouldFilter={false} className="max-w-md">
+      <CommandInput value={query} onValueChange={setQuery} placeholder="远程搜索节点…" />
+      <CommandList>
+        {loading && <CommandLoading>正在查询集群节点…</CommandLoading>}
+        {!loading && results.length === 0 && <CommandEmpty>未找到匹配节点</CommandEmpty>}
+        {!loading && results.length > 0 && (
+          <CommandGroup heading="在线节点">
+            {results.map((node) => (
+              <CommandItem key={node} value={node}>{node}</CommandItem>
+            ))}
+          </CommandGroup>
+        )}
+      </CommandList>
+    </Command>
   )
 }`,
       },

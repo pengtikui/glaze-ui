@@ -20,13 +20,13 @@ export const COMPONENT_CATEGORIES = [
   { id: 'selection', title: '选择与菜单', en: 'Selection & Menus', description: '下拉选择、自动补全、命令面板和各类菜单' },
   { id: 'overlays', title: '浮层与反馈', en: 'Overlays & Feedback', description: '对话框、抽屉、气泡卡片、提示、通知和进度' },
   { id: 'navigation', title: '导航与结构', en: 'Navigation & Structure', description: '标签页、折叠面板、工具栏、表格、侧边栏和分栏' },
-  { id: 'charts', title: '图表', en: 'Charts & DataViz', description: '基于 Recharts 的 10 种图表' },
+  { id: 'charts', title: '图表', en: 'Charts & DataViz', description: '面积、折线、柱状、饼图、雷达、热力、漏斗、桑基与瀑布等图表' },
   { id: 'ai', title: 'AI 对话', en: 'AI Elements', description: '对话、推理过程、工具调用、操作确认和产物预览' },
   { id: 'topology', title: '拓扑图', en: 'Topology & Architecture', description: '基于 @xyflow/react 的拓扑画布、节点、分组、连线和详情面板' },
 ]
 
 /**
- * All 109 UI components with Base UI mapping, API metadata (data attributes, CSS vars, parts).
+ * All 115 UI components with Base UI mapping, API metadata (data attributes, CSS vars, parts).
  */
 export const COMPONENTS_CATALOG = [
   // 1. Primitives & Layout (16)

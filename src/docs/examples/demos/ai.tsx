@@ -1,6 +1,7 @@
 import * as React from 'react'
 import {
   ArrowCounterClockwise,
+  BookmarkSimple,
   Brain,
   Database,
   FileCode,
@@ -9,7 +10,10 @@ import {
   Pause,
   Play,
   PlugsConnected,
+  ShieldWarning,
   Sparkle,
+  TerminalWindow,
+  Wrench,
 } from '@phosphor-icons/react'
 import { SparklesIcon } from '@/components/icons/sparkles'
 import { useReducedMotion } from 'motion/react'
@@ -73,11 +77,14 @@ import {
 } from '@/components/ui/ai-context-meter'
 import {
   AiDiffReview,
+  AiDiffReviewActions,
   AiDiffReviewHeader,
   AiDiffReviewHunk,
+  type AiDiffDecision,
 } from '@/components/ui/ai-diff-review'
 import {
   AiGuardrail,
+  AiGuardrailActions,
   AiGuardrailDescription,
   AiGuardrailExcerpt,
   AiGuardrailHeader,
@@ -126,6 +133,8 @@ import {
   AiConversationDivider,
   AiConversationScrollButton,
   AiMessage,
+  AiMessageAction,
+  AiMessageActions,
   AiMessageAvatar,
   AiMessageBranch,
   AiMessageContent,
@@ -760,6 +769,262 @@ function AiVoiceDemo() {
   )
 }
 
+function ConversationRolesActionsDemo() {
+  const [pinned, setPinned] = React.useState(false)
+  const [feedback, setFeedback] = React.useState<'up' | 'down' | null>(null)
+  return (
+    <div className="flex w-full max-w-2xl flex-col gap-3">
+      <AiMessage from="system">
+        <AiMessageContent>会话已切换为只读审计模式，所有工具调用需人工确认。</AiMessageContent>
+      </AiMessage>
+      <AiMessage from="assistant">
+        <AiMessageAvatar hue="sky" icon={<Database size={16} weight="duotone" />} />
+        <AiMessageContent variant="tinted" hue="sky">
+          <AiMessageQuote>SELECT * FROM orders WHERE tenant_id = $1 ORDER BY created_at DESC</AiMessageQuote>
+          <p className="m-0">建议建立 (tenant_id, created_at DESC) 联合索引，预计扫描行数从 120 万降至 20。</p>
+          <div className="flex items-center gap-2">
+            <AiMessageQuickToolbar
+              textToCopy="CREATE INDEX CONCURRENTLY idx_orders_tenant_created ON orders (tenant_id, created_at DESC);"
+              onFeedback={setFeedback}
+            >
+              <AiMessageAction
+                label={pinned ? '取消收藏' : '收藏回复'}
+                active={pinned}
+                onClick={() => setPinned((p) => !p)}
+              >
+                <BookmarkSimple size={14} weight={pinned ? 'fill' : 'bold'} />
+              </AiMessageAction>
+            </AiMessageQuickToolbar>
+            {feedback && (
+              <HueTag hue={feedback === 'up' ? 'mint' : 'coral'} size="xs">
+                {feedback === 'up' ? '已点赞' : '已反馈'}
+              </HueTag>
+            )}
+          </div>
+        </AiMessageContent>
+      </AiMessage>
+    </div>
+  )
+}
+
+function ReasoningAutoCollapseDemo() {
+  const [streaming, setStreaming] = React.useState(false)
+  const start = () => {
+    setStreaming(true)
+    window.setTimeout(() => setStreaming(false), 1800)
+  }
+  return (
+    <div className="flex w-full max-w-xl flex-col gap-3">
+      <div className="flex items-center gap-2">
+        <Button size="sm" variant="secondary" onClick={start} disabled={streaming}>
+          {streaming ? '思考中…' : '模拟思考并自动收起'}
+        </Button>
+      </div>
+      <AiReasoning isStreaming={streaming} autoCollapse hue="periwinkle">
+        <AiReasoningTrigger />
+        <AiReasoningContent>
+          <p className="m-0">
+            正在检查近 24 小时错误日志与网关超时分布，确认由上游连接池耗尽触发。
+          </p>
+          <AiReasoningAction onClick={() => setStreaming(false)}>跳过思考</AiReasoningAction>
+        </AiReasoningContent>
+      </AiReasoning>
+    </div>
+  )
+}
+
+function PlanInteractiveDemo() {
+  const [completed, setCompleted] = React.useState(2)
+  return (
+    <div className="w-full max-w-xl">
+      <AiPlan completed={completed} total={4} hue={completed === 4 ? 'mint' : 'periwinkle'}>
+        <AiPlanHeader>
+          <AiPlanTitle>数据库索引迁移计划</AiPlanTitle>
+          <AiPlanDescription>支持推进或重置步骤进度</AiPlanDescription>
+        </AiPlanHeader>
+        <AiPlanContent>
+          <AiPlanStep title="检查表空间余量" status={completed >= 1 ? 'done' : 'pending'} duration="0.4s" />
+          <AiPlanStep title="清理历史无效索引" status={completed >= 2 ? 'done' : completed === 1 ? 'running' : 'pending'} duration="0.9s" />
+          <AiPlanStep title="跳过只读从库校验" status="skipped" detail="由复制流自动同步" />
+          <AiPlanStep
+            title="主库并发创建索引"
+            status={completed >= 4 ? 'done' : completed === 3 ? 'error' : 'pending'}
+            detail={completed === 3 ? '锁等待超时，可重试' : undefined}
+          />
+        </AiPlanContent>
+        <AiPlanFooter>
+          <Button size="sm" variant="secondary" onClick={() => setCompleted(0)}>重置</Button>
+          <Button size="sm" variant="primary" onClick={() => setCompleted((c) => Math.min(4, c + 1))}>
+            推进下一步
+          </Button>
+        </AiPlanFooter>
+      </AiPlan>
+    </div>
+  )
+}
+
+function SuggestionsInteractiveDemo() {
+  const [picked, setPicked] = React.useState<string | null>(null)
+  const [showCompleted, setShowCompleted] = React.useState(false)
+  return (
+    <div className="flex w-full max-w-xl flex-col gap-4">
+      <AiSuggestions layout="scroll">
+        {[
+          { text: '排查订单超时', icon: <TerminalWindow size={14} weight="duotone" />, hue: 'sky' as const },
+          { text: '生成索引迁移脚本', icon: <Database size={14} weight="duotone" />, hue: 'mint' as const },
+          { text: '对比本周错误率变化', icon: <Sparkle size={14} weight="duotone" />, hue: 'periwinkle' as const },
+          { text: '检查高风险依赖漏洞', icon: <ShieldWarning size={14} weight="duotone" />, hue: 'peach' as const },
+        ].map((item) => (
+          <AiSuggestion
+            key={item.text}
+            suggestion={item.text}
+            variant="tinted"
+            hue={item.hue}
+            icon={item.icon}
+            onSelect={setPicked}
+          />
+        ))}
+      </AiSuggestions>
+      {picked && <span className="text-[12px] text-glaze-n600">已选择建议：{picked}</span>}
+      <div className="flex flex-col gap-2">
+        <div className="flex items-center justify-between">
+          <span className="text-[12px] text-glaze-n600">showCompleted={String(showCompleted)}</span>
+          <Button size="sm" variant="secondary" onClick={() => setShowCompleted((v) => !v)}>
+            {showCompleted ? '隐藏已完成' : '显示已完成'}
+          </Button>
+        </div>
+        <AiQueue
+          title="发布流水线"
+          showCompleted={showCompleted}
+          items={[
+            { id: '1', title: '执行回归测试', meta: '运行中', status: 'running' },
+            { id: '2', title: '推送边缘镜像', meta: '排队中', status: 'pending' },
+            { id: '3', title: '类型检查通过', meta: '2.4s', status: 'completed' },
+          ]}
+        />
+      </div>
+    </div>
+  )
+}
+
+function ArtifactControlledDemo() {
+  const [view, setView] = React.useState<'preview' | 'code'>('preview')
+  const [version, setVersion] = React.useState<'v1' | 'v2'>('v2')
+
+  return (
+    <div className="flex w-full max-w-2xl flex-col gap-3">
+      <AiArtifact hue="mint" view={view} onViewChange={setView}>
+        <AiArtifactHeader>
+          <AiArtifactHeading icon={<FileCode size={16} weight="duotone" />}>
+            <AiArtifactTitle badge={version.toUpperCase()}>订单超时监控卡片</AiArtifactTitle>
+            <AiArtifactDescription>当前视图：{view}</AiArtifactDescription>
+          </AiArtifactHeading>
+          <AiArtifactActions>
+            <AiArtifactViewToggle />
+          </AiArtifactActions>
+        </AiArtifactHeader>
+        <AiArtifactContent view="preview">
+          <div className="rounded-inner bg-glaze-mint-50 p-4 text-[13px] font-medium text-glaze-mint-900">
+            {version === 'v2' ? 'v2：已接入 P99 同比趋势与告警阈值' : 'v1：基础延迟指标卡片'}
+          </div>
+        </AiArtifactContent>
+        <AiArtifactContent view="code">
+          <AiCodeBlock
+            language="tsx"
+            showLineNumbers={false}
+            code={
+              version === 'v2'
+                ? `<MetricCard title="P99 延迟" value="42ms" delta="-18%" />`
+                : `<MetricCard title="P99 延迟" value="42ms" />`
+            }
+          >
+            <AiCodeBlockContent />
+          </AiCodeBlock>
+        </AiArtifactContent>
+      </AiArtifact>
+      <AiCheckpoint
+        label="检查点 #1 · 初始版本"
+        timestamp="11:20"
+        restoreLabel="切回 v1"
+        onRestore={() => setVersion('v1')}
+      />
+      <AiCheckpoint label="检查点 #2 · 当前版本（只读）" timestamp="11:32" />
+    </div>
+  )
+}
+
+function ClarifyingControlledDemo() {
+  const [answer, setAnswer] = React.useState<string | undefined>(undefined)
+  return (
+    <div className="flex w-full max-w-lg flex-col gap-4">
+      <AiClarifyingQuestion defaultValue="今晚 02:00 低峰期执行">
+        <AiClarifyingQuestionHeader title="已回答自动折叠（点击修改可重新展开）" />
+        <AiClarifyingQuestionOptions>
+          <AiClarifyingQuestionOption value="立即在线创建" shortcut="1" />
+          <AiClarifyingQuestionOption value="今晚 02:00 低峰期执行" shortcut="2" />
+        </AiClarifyingQuestionOptions>
+      </AiClarifyingQuestion>
+
+      <AiClarifyingQuestion value={answer} onValueChange={setAnswer} collapsible={false}>
+        <AiClarifyingQuestionHeader
+          title="选择灰度放量策略（collapsible=false）"
+          description="选中后保持展开，便于继续切换"
+        />
+        <AiClarifyingQuestionOptions>
+          <AiClarifyingQuestionOption
+            value="canary-5"
+            shortcut="1"
+            description="先切 5% 内部流量观察 15 分钟"
+          >
+            5% 内部灰度
+          </AiClarifyingQuestionOption>
+          <AiClarifyingQuestionOption
+            value="canary-20"
+            shortcut="2"
+            description="直接面向华东区 20% 流量放量"
+          >
+            20% 区域灰度
+          </AiClarifyingQuestionOption>
+        </AiClarifyingQuestionOptions>
+        <AiClarifyingQuestionInput placeholder="输入自定义比例…" submitLabel="应用策略" />
+      </AiClarifyingQuestion>
+    </div>
+  )
+}
+
+function DiffReviewActionsDemo() {
+  const [d1, setD1] = React.useState<AiDiffDecision>('accepted')
+  const [d2, setD2] = React.useState<AiDiffDecision>('pending')
+
+  return (
+    <AiDiffReview filePath="src/api/rate-limit.ts" additions={5} deletions={2} className="max-w-xl">
+      <AiDiffReviewHeader>
+        <HueTag hue="sky" size="xs">2 处改动</HueTag>
+      </AiDiffReviewHeader>
+      <AiDiffReviewHunk
+        header="@@ -12,4 +12,5 @@ 放宽突发窗口"
+        decision={d1}
+        onDecisionChange={setD1}
+        diff={`- const burstLimit = 40\n+ const burstLimit = 120\n+ const windowMs = 60_000`}
+      />
+      <AiDiffReviewHunk
+        header="@@ -38,3 +39,5 @@ 返回 Retry-After 响应头"
+        decision={d2}
+        onDecisionChange={setD2}
+        diff={`  if (exceeded) {\n-   return new Response('Too Many Requests', { status: 429 })\n+   return new Response('Too Many Requests', {\n+     status: 429,\n+     headers: { 'Retry-After': '30' },\n+   })\n  }`}
+      />
+      <AiDiffReviewActions>
+        <Button size="sm" variant="secondary" onClick={() => { setD1('rejected'); setD2('rejected') }}>
+          全部拒绝
+        </Button>
+        <Button size="sm" variant="primary" onClick={() => { setD1('accepted'); setD2('accepted') }}>
+          全部采纳
+        </Button>
+      </AiDiffReviewActions>
+    </AiDiffReview>
+  )
+}
+
 export const AI_DEMOS: Record<string, ComponentDemoGroup> = {
   "ai-conversation": {
     hero: {
@@ -822,7 +1087,38 @@ export function Example() {
         title: '多版本回复',
         description: 'AiMessageBranch 切换回复版本，AiMessageQuickToolbar 放复制和重新生成。',
         render: () => <ConversationBranchDemo />,
-        code: `import { AiMessage, AiMessageAvatar, AiMessageBranch, AiMessageContent, AiMessageQuickToolbar } from '@/components/ui/ai-conversation'`,
+        code: `import * as React from 'react'
+import {
+  AiMessage,
+  AiMessageAvatar,
+  AiMessageBranch,
+  AiMessageContent,
+  AiMessageQuickToolbar,
+} from '@/components/ui/ai-conversation'
+
+const VARIANTS = [
+  '建议将高频读接口接入边缘缓存，并在网关层设置 60s SWR 策略。',
+  '也可以从数据库层入手：为 created_at 与 tenant_id 建立联合覆盖索引。',
+]
+
+export function Example() {
+  const [branch, setBranch] = React.useState(1)
+  return (
+    <AiMessage from="assistant">
+      <AiMessageAvatar />
+      <AiMessageContent>
+        <p className="m-0">{VARIANTS[branch - 1]}</p>
+        <div className="flex items-center gap-2">
+          <AiMessageBranch current={branch} total={VARIANTS.length} onChange={setBranch} />
+          <AiMessageQuickToolbar
+            textToCopy={VARIANTS[branch - 1]}
+            onRegenerate={() => setBranch((b) => (b === 1 ? 2 : 1))}
+          />
+        </div>
+      </AiMessageContent>
+    </AiMessage>
+  )
+}`,
       },
       {
         id: 'empty-state',
@@ -896,6 +1192,45 @@ export function Example() {
   )
 }`,
       },
+      {
+        id: 'roles-and-custom-actions',
+        title: '系统消息、柔彩气泡与自定义操作栏',
+        description: 'from="system" 渲染系统提示；AiMessageContent 支持 variant="tinted" 与 hue，AiMessageAction 扩展自定义按钮并配合 onFeedback。',
+        render: () => <ConversationRolesActionsDemo />,
+        code: `import * as React from 'react'
+import { BookmarkSimple, Database } from '@phosphor-icons/react'
+import {
+  AiMessage,
+  AiMessageAction,
+  AiMessageAvatar,
+  AiMessageContent,
+  AiMessageQuickToolbar,
+  AiMessageQuote,
+} from '@/components/ui/ai-conversation'
+
+export function Example() {
+  const [pinned, setPinned] = React.useState(false)
+  return (
+    <div className="flex flex-col gap-3">
+      <AiMessage from="system">
+        <AiMessageContent>会话已切换为只读审计模式，所有工具调用需人工确认。</AiMessageContent>
+      </AiMessage>
+      <AiMessage from="assistant">
+        <AiMessageAvatar hue="sky" icon={<Database size={16} weight="duotone" />} />
+        <AiMessageContent variant="tinted" hue="sky">
+          <AiMessageQuote>SELECT * FROM orders WHERE tenant_id = $1</AiMessageQuote>
+          <p className="m-0">建议建立 (tenant_id, created_at DESC) 联合索引。</p>
+          <AiMessageQuickToolbar textToCopy="CREATE INDEX ..." onFeedback={(v) => console.log(v)}>
+            <AiMessageAction label="收藏回复" active={pinned} onClick={() => setPinned((p) => !p)}>
+              <BookmarkSimple size={14} weight={pinned ? 'fill' : 'bold'} />
+            </AiMessageAction>
+          </AiMessageQuickToolbar>
+        </AiMessageContent>
+      </AiMessage>
+    </div>
+  )
+}`,
+      },
     ],
   },
 
@@ -942,7 +1277,18 @@ export function Example() {
             ))}
           </div>
         ),
-        code: `import { AiPromptInputSubmit } from '@/components/ui/ai-prompt-input'`,
+        code: `import { AiPromptInputSubmit } from '@/components/ui/ai-prompt-input'
+
+export function Example() {
+  return (
+    <div className="flex items-center gap-6">
+      <AiPromptInputSubmit status="ready" />
+      <AiPromptInputSubmit status="submitted" />
+      <AiPromptInputSubmit status="streaming" onStop={() => {}} />
+      <AiPromptInputSubmit status="error" />
+    </div>
+  )
+}`,
       },
       {
         id: 'footer-connectors',
@@ -1012,6 +1358,59 @@ export function Example() {
   )
 }`,
       },
+      {
+        id: 'soft-surface-and-attachments',
+        title: '柔灰底面、只读附件与 Enter 换行',
+        description: 'surface="soft" 适合嵌在白卡内；submitOnEnter={false} 改为仅按钮提交，不传 onRemove 的附件为只读。',
+        render: () => (
+          <div className="w-full max-w-2xl">
+            <AiPromptInput surface="soft" onSubmit={() => {}}>
+              <AiPromptInputAttachments>
+                <AiPromptInputAttachment name="schema.sql" size="8 KB" kind="code" hue="periwinkle" />
+                <AiPromptInputAttachment name="架构草图.png" size="310 KB" kind="image" hue="lilac" />
+              </AiPromptInputAttachments>
+              <AiPromptInputTextarea
+                submitOnEnter={false}
+                maxRows={4}
+                placeholder="支持按 Enter 自由换行，点击右侧按钮提交…"
+              />
+              <AiPromptInputToolbar>
+                <AiPromptInputTools>
+                  <AiPromptInputAction aria-label="添加附件" />
+                </AiPromptInputTools>
+                <AiPromptInputSubmit status="ready" />
+              </AiPromptInputToolbar>
+            </AiPromptInput>
+          </div>
+        ),
+        code: `import {
+  AiPromptInput,
+  AiPromptInputAction,
+  AiPromptInputAttachment,
+  AiPromptInputAttachments,
+  AiPromptInputSubmit,
+  AiPromptInputTextarea,
+  AiPromptInputToolbar,
+  AiPromptInputTools,
+} from '@/components/ui/ai-prompt-input'
+
+export function Example() {
+  return (
+    <AiPromptInput surface="soft" onSubmit={() => {}}>
+      <AiPromptInputAttachments>
+        <AiPromptInputAttachment name="schema.sql" size="8 KB" kind="code" hue="periwinkle" />
+      </AiPromptInputAttachments>
+      <AiPromptInputTextarea submitOnEnter={false} maxRows={4} placeholder="按 Enter 换行，点按钮提交…" />
+      <AiPromptInputToolbar>
+        <AiPromptInputTools>
+          <AiPromptInputAction aria-label="添加附件" />
+        </AiPromptInputTools>
+        <AiPromptInputSubmit status="ready" />
+      </AiPromptInputToolbar>
+    </AiPromptInput>
+  )
+}`,
+      },
     ],
   },
 
@@ -1056,7 +1455,54 @@ export function Example() {
             </AiReasoning>
           </div>
         ),
-        code: `import { AiReasoning, AiReasoningTrigger, AiReasoningContent } from '@/components/ui/ai-reasoning'`,
+        code: `import { AiReasoning, AiReasoningContent, AiReasoningTrigger } from '@/components/ui/ai-reasoning'
+
+export function Example() {
+  return (
+    <div className="flex flex-col gap-2.5">
+      <AiReasoning hue="periwinkle" duration={1.9} defaultOpen={false}>
+        <AiReasoningTrigger>架构规划 · 1.9 秒</AiReasoningTrigger>
+        <AiReasoningContent>已拆解为 4 个独立模块并检查循环依赖。</AiReasoningContent>
+      </AiReasoning>
+      <AiReasoning hue="aqua" duration={0.8} defaultOpen={false}>
+        <AiReasoningTrigger>SQL 优化 · 0.8 秒</AiReasoningTrigger>
+        <AiReasoningContent>已将全表扫描改写为覆盖索引分页查询。</AiReasoningContent>
+      </AiReasoning>
+    </div>
+  )
+}`,
+      },
+      {
+        id: 'auto-collapse',
+        title: '思考结束自动收起',
+        description: 'autoCollapse 在流式思考开始时展开、结束后自动折叠；AiReasoningAction 支持自定义按钮文案。',
+        render: () => <ReasoningAutoCollapseDemo />,
+        code: `import * as React from 'react'
+import { Button } from '@/components/ui/button'
+import {
+  AiReasoning,
+  AiReasoningAction,
+  AiReasoningContent,
+  AiReasoningTrigger,
+} from '@/components/ui/ai-reasoning'
+
+export function Example() {
+  const [streaming, setStreaming] = React.useState(false)
+  return (
+    <div className="flex flex-col gap-3">
+      <Button size="sm" variant="secondary" onClick={() => setStreaming((s) => !s)}>
+        {streaming ? '结束思考' : '开始思考'}
+      </Button>
+      <AiReasoning isStreaming={streaming} autoCollapse hue="periwinkle">
+        <AiReasoningTrigger />
+        <AiReasoningContent>
+          正在检查近 24 小时错误日志与网关超时分布。
+          <AiReasoningAction onClick={() => setStreaming(false)}>跳过思考</AiReasoningAction>
+        </AiReasoningContent>
+      </AiReasoning>
+    </div>
+  )
+}`,
       },
     ],
   },
@@ -1100,14 +1546,88 @@ export function Example() {
       ),
       code: `import {
   AiChainOfThought,
-  AiChainOfThoughtHeader,
   AiChainOfThoughtContent,
-  AiChainOfThoughtStep,
-  AiChainOfThoughtSearchResults,
+  AiChainOfThoughtHeader,
   AiChainOfThoughtSearchResult,
-} from '@/components/ui/ai-chain-of-thought'`,
+  AiChainOfThoughtSearchResults,
+  AiChainOfThoughtStep,
+} from '@/components/ui/ai-chain-of-thought'
+import { HueTag } from '@/components/ui/hue-tag'
+
+export function Example() {
+  return (
+    <AiChainOfThought defaultOpen>
+      <AiChainOfThoughtHeader badge={<HueTag hue="mint" size="xs">3 步</HueTag>}>
+        排查订单接口变慢
+      </AiChainOfThoughtHeader>
+      <AiChainOfThoughtContent>
+        <AiChainOfThoughtStep label="查询近 7 天延迟指标" duration="120ms" status="complete" />
+        <AiChainOfThoughtStep label="查阅联合索引文档" duration="340ms" status="complete">
+          <AiChainOfThoughtSearchResults>
+            <AiChainOfThoughtSearchResult href="https://www.postgresql.org/docs/current/indexes-multicolumn.html" hue="periwinkle">
+              postgresql.org/docs/indexes-multicolumn
+            </AiChainOfThoughtSearchResult>
+          </AiChainOfThoughtSearchResults>
+        </AiChainOfThoughtStep>
+        <AiChainOfThoughtStep label="在预发环境验证新索引" status="active" />
+      </AiChainOfThoughtContent>
+    </AiChainOfThought>
+  )
+}`,
     },
-    examples: [],
+    examples: [
+      {
+        id: 'step-statuses-and-icon',
+        title: '全部步骤状态与自定义图标',
+        description: 'AiChainOfThoughtStep 支持 complete、active、pending、error 四种状态，可通过 icon 覆盖节点图标。',
+        render: () => (
+          <div className="w-full max-w-xl">
+            <AiChainOfThought defaultOpen>
+              <AiChainOfThoughtHeader badge={<HueTag hue="coral" size="xs">1 项失败</HueTag>}>
+                预发环境回归巡检
+              </AiChainOfThoughtHeader>
+              <AiChainOfThoughtContent>
+                <AiChainOfThoughtStep
+                  label="拉取最新容器镜像"
+                  duration="0.8s"
+                  status="complete"
+                  icon={<Database size={13} weight="bold" />}
+                />
+                <AiChainOfThoughtStep
+                  label="执行连接池健康检查"
+                  description="staging-db-02 连接超时（3000ms）"
+                  duration="3.0s"
+                  status="error"
+                />
+                <AiChainOfThoughtStep label="重试备用只读副本" status="active" />
+                <AiChainOfThoughtStep label="汇总巡检报告" status="pending" />
+              </AiChainOfThoughtContent>
+            </AiChainOfThought>
+          </div>
+        ),
+        code: `import { Database } from '@phosphor-icons/react'
+import {
+  AiChainOfThought,
+  AiChainOfThoughtContent,
+  AiChainOfThoughtHeader,
+  AiChainOfThoughtStep,
+} from '@/components/ui/ai-chain-of-thought'
+
+export function Example() {
+  return (
+    <AiChainOfThought defaultOpen>
+      <AiChainOfThoughtHeader>预发环境回归巡检</AiChainOfThoughtHeader>
+      <AiChainOfThoughtContent>
+        <AiChainOfThoughtStep label="拉取最新容器镜像" status="complete" icon={<Database size={13} />} />
+        <AiChainOfThoughtStep label="执行连接池健康检查" description="连接超时" status="error" />
+        <AiChainOfThoughtStep label="重试备用只读副本" status="active" />
+        <AiChainOfThoughtStep label="汇总巡检报告" status="pending" />
+      </AiChainOfThoughtContent>
+    </AiChainOfThought>
+  )
+}`,
+      },
+    ],
   },
 
   'ai-tool-call': {
@@ -1140,9 +1660,111 @@ export function Example() {
           </AiToolCall>
         </div>
       ),
-      code: `import { AiToolCall, AiToolCallHeader, AiToolCallContent, AiToolCallInput, AiToolCallOutput } from '@/components/ui/ai-tool-call'`,
+      code: `import {
+  AiToolCall,
+  AiToolCallContent,
+  AiToolCallHeader,
+  AiToolCallInput,
+  AiToolCallOutput,
+} from '@/components/ui/ai-tool-call'
+
+export function Example() {
+  return (
+    <AiToolCall defaultOpen>
+      <AiToolCallHeader
+        name="query_cluster_metrics"
+        title="查询集群延迟指标"
+        state="output-available"
+        duration="184ms"
+      />
+      <AiToolCallContent>
+        <AiToolCallInput input={{ region: 'ap-east-1', metric: 'p99_ms', window: '1h' }} />
+        <AiToolCallOutput output={{ p99_ms: 42.6, error_rate: 0.001, healthy: true }} />
+      </AiToolCallContent>
+    </AiToolCall>
+  )
+}`,
     },
-    examples: [],
+    examples: [
+      {
+        id: 'states-and-text-payload',
+        title: '全部执行状态、自定义图标与文本载荷',
+        description: '覆盖 input-streaming、input-available、approval-requested 等状态；input / output 传字符串时直接以代码块渲染，支持自定义 label。',
+        render: () => (
+          <div className="flex w-full max-w-xl flex-col gap-3">
+            <AiToolCall defaultOpen={false}>
+              <AiToolCallHeader
+                name="stream_log_tail"
+                title="流式接收查询参数"
+                state="input-streaming"
+                icon={<TerminalWindow size={14} weight="bold" />}
+              />
+              <AiToolCallContent>
+                <AiToolCallInput input="SELECT count(*) FROM ..." label="SQL 片段" />
+              </AiToolCallContent>
+            </AiToolCall>
+            <AiToolCall defaultOpen={false}>
+              <AiToolCallHeader
+                name="scale_replicas"
+                title="等待人工批准扩容"
+                state="approval-requested"
+                icon={<Wrench size={14} weight="bold" />}
+              />
+              <AiToolCallContent>
+                <AiToolCallInput input={{ deployment: 'order-api', replicas: 8 }} />
+              </AiToolCallContent>
+            </AiToolCall>
+            <AiToolCall defaultOpen>
+              <AiToolCallHeader
+                name="explain_sql"
+                title="分析执行计划"
+                state="input-available"
+                duration="92ms"
+                icon={<Database size={14} weight="bold" />}
+              />
+              <AiToolCallContent>
+                <AiToolCallInput
+                  label="执行 SQL"
+                  input="EXPLAIN ANALYZE SELECT id, total FROM orders WHERE tenant_id = 't_01' LIMIT 20;"
+                />
+                <AiToolCallOutput
+                  label="执行计划"
+                  output="Index Scan using idx_orders_tenant_created on orders (actual time=0.04..0.18 rows=20)"
+                />
+              </AiToolCallContent>
+            </AiToolCall>
+          </div>
+        ),
+        code: `import { Database, TerminalWindow } from '@phosphor-icons/react'
+import {
+  AiToolCall,
+  AiToolCallContent,
+  AiToolCallHeader,
+  AiToolCallInput,
+  AiToolCallOutput,
+} from '@/components/ui/ai-tool-call'
+
+export function Example() {
+  return (
+    <div className="flex flex-col gap-3">
+      <AiToolCall>
+        <AiToolCallHeader name="stream_log_tail" state="input-streaming" icon={<TerminalWindow size={14} />} />
+      </AiToolCall>
+      <AiToolCall>
+        <AiToolCallHeader name="scale_replicas" state="approval-requested" />
+      </AiToolCall>
+      <AiToolCall defaultOpen>
+        <AiToolCallHeader name="explain_sql" state="input-available" icon={<Database size={14} />} />
+        <AiToolCallContent>
+          <AiToolCallInput label="执行 SQL" input="EXPLAIN ANALYZE SELECT * FROM orders LIMIT 20;" />
+          <AiToolCallOutput label="执行计划" output="Index Scan using idx_orders_tenant_created (0.18ms)" />
+        </AiToolCallContent>
+      </AiToolCall>
+    </div>
+  )
+}`,
+      },
+    ],
   },
 
   'ai-plan': {
@@ -1199,7 +1821,45 @@ export function Example() {
   )
 }`,
     },
-    examples: [],
+    examples: [
+      {
+        id: 'statuses-and-hue',
+        title: '全部步骤状态与进度联动',
+        description: 'AiPlanStep 支持 done、running、pending、skipped、error 五种状态，hue 定制进度条配色。',
+        render: () => <PlanInteractiveDemo />,
+        code: `import * as React from 'react'
+import { Button } from '@/components/ui/button'
+import {
+  AiPlan,
+  AiPlanContent,
+  AiPlanFooter,
+  AiPlanHeader,
+  AiPlanStep,
+  AiPlanTitle,
+} from '@/components/ui/ai-plan'
+
+export function Example() {
+  const [completed, setCompleted] = React.useState(2)
+  return (
+    <AiPlan completed={completed} total={4} hue={completed === 4 ? 'mint' : 'periwinkle'}>
+      <AiPlanHeader>
+        <AiPlanTitle>数据库索引迁移计划</AiPlanTitle>
+      </AiPlanHeader>
+      <AiPlanContent>
+        <AiPlanStep title="检查表空间余量" status="done" duration="0.4s" />
+        <AiPlanStep title="跳过只读从库校验" status="skipped" detail="由复制流自动同步" />
+        <AiPlanStep title="主库并发创建索引" status={completed >= 4 ? 'done' : 'error'} detail="锁等待超时，可重试" />
+      </AiPlanContent>
+      <AiPlanFooter>
+        <Button size="sm" variant="primary" onClick={() => setCompleted((c) => Math.min(4, c + 1))}>
+          推进下一步
+        </Button>
+      </AiPlanFooter>
+    </AiPlan>
+  )
+}`,
+      },
+    ],
   },
 
   'ai-confirmation': {
@@ -1363,9 +2023,103 @@ export function Example() {
           </AiSources>
         </div>
       ),
-      code: `import { AiSources, AiSourcesTrigger, AiSourcesContent, AiSourceItem, AiInlineCitation } from '@/components/ui/ai-sources'`,
+      code: `import {
+  AiInlineCitation,
+  AiSourceItem,
+  AiSources,
+  AiSourcesContent,
+  AiSourcesTrigger,
+} from '@/components/ui/ai-sources'
+
+export function Example() {
+  return (
+    <div className="flex flex-col gap-4">
+      <p className="m-0 text-[14px]">
+        用 CONCURRENTLY 创建索引不会阻塞表的写入
+        <AiInlineCitation
+          index={1}
+          title="PostgreSQL 文档：CREATE INDEX"
+          href="https://www.postgresql.org/docs/current/sql-createindex.html"
+          domain="postgresql.org"
+          snippet="并发创建索引时不会阻塞对表的插入、更新和删除。"
+        />。
+      </p>
+      <AiSources defaultOpen>
+        <AiSourcesTrigger count={1} />
+        <AiSourcesContent>
+          <AiSourceItem
+            title="PostgreSQL 文档：CREATE INDEX"
+            href="https://www.postgresql.org/docs/current/sql-createindex.html"
+            domain="postgresql.org"
+            score={0.97}
+            hue="sky"
+          />
+        </AiSourcesContent>
+      </AiSources>
+    </div>
+  )
+}`,
     },
-    examples: [],
+    examples: [
+      {
+        id: 'collapsed-and-string-index',
+        title: '默认折叠、自动解析域名与字符角标',
+        description: 'AiInlineCitation 的 index 可传字符串；AiSourceItem 省略 domain 时自动从 href 提取域名。',
+        render: () => (
+          <div className="flex w-full max-w-xl flex-col gap-3">
+            <p className="m-0 text-[14px] text-glaze-n900">
+              HTTP/3 基于 QUIC 协议实现零往返握手
+              <AiInlineCitation
+                index="RFC"
+                title="RFC 9114: HTTP/3"
+                href="https://datatracker.ietf.org/doc/html/rfc9114"
+                hue="mint"
+              />
+              ，减少弱网环境下的队头阻塞。
+            </p>
+            <AiSources defaultOpen={false}>
+              <AiSourcesTrigger>展开参考规范（2 篇）</AiSourcesTrigger>
+              <AiSourcesContent>
+                <AiSourceItem
+                  title="RFC 9114: HTTP/3"
+                  href="https://datatracker.ietf.org/doc/html/rfc9114"
+                  hue="mint"
+                />
+                <AiSourceItem
+                  title="RFC 9000: QUIC Transport"
+                  href="https://datatracker.ietf.org/doc/html/rfc9000"
+                  hue="periwinkle"
+                />
+              </AiSourcesContent>
+            </AiSources>
+          </div>
+        ),
+        code: `import {
+  AiInlineCitation,
+  AiSourceItem,
+  AiSources,
+  AiSourcesContent,
+  AiSourcesTrigger,
+} from '@/components/ui/ai-sources'
+
+export function Example() {
+  return (
+    <div className="flex flex-col gap-3">
+      <p>
+        HTTP/3 基于 QUIC 实现零往返握手
+        <AiInlineCitation index="RFC" title="RFC 9114: HTTP/3" href="https://datatracker.ietf.org/doc/html/rfc9114" hue="mint" />。
+      </p>
+      <AiSources defaultOpen={false}>
+        <AiSourcesTrigger>展开参考规范（2 篇）</AiSourcesTrigger>
+        <AiSourcesContent>
+          <AiSourceItem title="RFC 9114: HTTP/3" href="https://datatracker.ietf.org/doc/html/rfc9114" hue="mint" />
+        </AiSourcesContent>
+      </AiSources>
+    </div>
+  )
+}`,
+      },
+    ],
   },
 
   'ai-code-block': {
@@ -1463,7 +2217,100 @@ export function Example() {
             />
           </div>
         ),
-        code: `import { AiCodeBlock, AiTerminal } from '@/components/ui/ai-code-block'`,
+        code: `import {
+  AiCodeBlock,
+  AiCodeBlockActions,
+  AiCodeBlockContent,
+  AiCodeBlockCopyButton,
+  AiCodeBlockHeader,
+  AiCodeBlockTitle,
+  AiTerminal,
+} from '@/components/ui/ai-code-block'
+
+export function Example() {
+  return (
+    <div className="flex flex-col gap-3">
+      <AiCodeBlock
+        variant="dark"
+        language="ts"
+        code={"const result = await streamText({ model: google('gemini-3-pro') })"}
+      >
+        <AiCodeBlockHeader>
+          <AiCodeBlockTitle>agent.ts</AiCodeBlockTitle>
+          <AiCodeBlockActions>
+            <AiCodeBlockCopyButton />
+          </AiCodeBlockActions>
+        </AiCodeBlockHeader>
+        <AiCodeBlockContent />
+      </AiCodeBlock>
+      <AiTerminal command="pnpm test --watch" output="Running 18 test suites..." status="running" />
+    </div>
+  )
+}`,
+      },
+      {
+        id: 'line-numbers-and-error-terminal',
+        title: '隐藏行号与终端报错状态',
+        description: 'AiCodeBlock 设 showLineNumbers={false} 隐藏行号；AiTerminal 支持 status="error"、exitCode 与自定义 cwd。',
+        render: () => (
+          <div className="flex w-full max-w-2xl flex-col gap-3">
+            <AiCodeBlock
+              language="bash"
+              showLineNumbers={false}
+              code={`curl -X POST https://api.example.com/v2/deployments \\\n  -H "Authorization: Bearer $TOKEN" -d '{"env":"prod"}'`}
+            >
+              <AiCodeBlockHeader>
+                <AiCodeBlockTitle />
+                <AiCodeBlockActions>
+                  <AiCodeBlockWrapButton />
+                  <AiCodeBlockCopyButton />
+                </AiCodeBlockActions>
+              </AiCodeBlockHeader>
+              <AiCodeBlockContent />
+            </AiCodeBlock>
+            <AiTerminal
+              cwd="~/services/order-api"
+              command="pnpm run typecheck"
+              output={`src/routes/orders.ts(42,18): error TS2339: Property 'tenantId' does not exist on type 'OrderQuery'.\nELIFECYCLE Command failed with exit code 1.`}
+              status="error"
+              exitCode={1}
+            />
+          </div>
+        ),
+        code: `import {
+  AiCodeBlock,
+  AiCodeBlockActions,
+  AiCodeBlockContent,
+  AiCodeBlockCopyButton,
+  AiCodeBlockHeader,
+  AiCodeBlockTitle,
+  AiCodeBlockWrapButton,
+  AiTerminal,
+} from '@/components/ui/ai-code-block'
+
+export function Example() {
+  return (
+    <div className="flex flex-col gap-3">
+      <AiCodeBlock language="bash" showLineNumbers={false} code="curl https://api.example.com/health">
+        <AiCodeBlockHeader>
+          <AiCodeBlockTitle />
+          <AiCodeBlockActions>
+            <AiCodeBlockWrapButton />
+            <AiCodeBlockCopyButton />
+          </AiCodeBlockActions>
+        </AiCodeBlockHeader>
+        <AiCodeBlockContent />
+      </AiCodeBlock>
+      <AiTerminal
+        cwd="~/services/order-api"
+        command="pnpm run typecheck"
+        output="error TS2339: Property 'tenantId' does not exist."
+        status="error"
+        exitCode={1}
+      />
+    </div>
+  )
+}`,
       },
     ],
   },
@@ -1486,9 +2333,58 @@ export function Example() {
           />
         </div>
       ),
-      code: `import { AiSuggestions, AiSuggestion, AiQueue } from '@/components/ui/ai-suggestions'`,
+      code: `import { AiQueue, AiSuggestion, AiSuggestions } from '@/components/ui/ai-suggestions'
+
+export function Example() {
+  return (
+    <div className="flex flex-col gap-4">
+      <AiSuggestions>
+        <AiSuggestion suggestion="总结今天集群告警" variant="tinted" hue="sky" />
+        <AiSuggestion suggestion="生成 SQL 性能诊断" variant="tinted" hue="periwinkle" />
+        <AiSuggestion suggestion="编写组件单元测试" variant="neutral" />
+      </AiSuggestions>
+      <AiQueue
+        items={[
+          { id: '1', title: '运行类型检查', meta: '运行中', status: 'running' },
+          { id: '2', title: '部署到预发环境', meta: '待执行', status: 'pending' },
+          { id: '3', title: '安装依赖', meta: '1.1s', status: 'completed' },
+        ]}
+      />
+    </div>
+  )
+}`,
     },
-    examples: [],
+    examples: [
+      {
+        id: 'scroll-and-queue-options',
+        title: '横向滚动建议、图标回调与队列筛选',
+        description: 'AiSuggestions 设 layout="scroll" 横向滚动；AiSuggestion 支持 icon 与 onSelect，AiQueue 支持自定义 title 与 showCompleted。',
+        render: () => <SuggestionsInteractiveDemo />,
+        code: `import * as React from 'react'
+import { Database, TerminalWindow } from '@phosphor-icons/react'
+import { AiQueue, AiSuggestion, AiSuggestions } from '@/components/ui/ai-suggestions'
+
+export function Example() {
+  const [picked, setPicked] = React.useState<string | null>(null)
+  return (
+    <div className="flex flex-col gap-4">
+      <AiSuggestions layout="scroll">
+        <AiSuggestion suggestion="排查订单超时" variant="tinted" hue="sky" icon={<TerminalWindow size={14} />} onSelect={setPicked} />
+        <AiSuggestion suggestion="生成索引迁移脚本" variant="tinted" hue="mint" icon={<Database size={14} />} onSelect={setPicked} />
+      </AiSuggestions>
+      <AiQueue
+        title="发布流水线"
+        showCompleted={false}
+        items={[
+          { id: '1', title: '执行回归测试', meta: '运行中', status: 'running' },
+          { id: '2', title: '类型检查通过', meta: '2.4s', status: 'completed' },
+        ]}
+      />
+    </div>
+  )
+}`,
+      },
+    ],
   },
 
   'ai-context-meter': {
@@ -1540,7 +2436,79 @@ export function Example() {
   )
 }`,
     },
-    examples: [],
+    examples: [
+      {
+        id: 'thresholds-and-white-surface',
+        title: '水位阈值色、白色底面与模型分组',
+        description: '用量达 65% 与 85% 自动切警示色；在灰色页面背景上给 Trigger 传 surface="white"。',
+        surface: 'canvas',
+        render: () => (
+          <div className="flex flex-wrap items-center gap-4">
+            <AiContextMeter usage={{ usedTokens: 64_000, maxTokens: 200_000, inputTokens: 48_000, outputTokens: 16_000 }}>
+              <AiContextMeterTrigger surface="white" />
+              <AiContextMeterContent side="bottom">
+                <AiContextMeterHeader />
+                <AiContextMeterBreakdown />
+                <AiContextMeterDetails />
+              </AiContextMeterContent>
+            </AiContextMeter>
+            <AiContextMeter usage={{ usedTokens: 146_000, maxTokens: 200_000, inputTokens: 120_000, outputTokens: 26_000, estimatedCost: '$0.18' }}>
+              <AiContextMeterTrigger surface="white" />
+              <AiContextMeterContent side="bottom">
+                <AiContextMeterHeader />
+                <AiContextMeterBreakdown />
+                <AiContextMeterDetails />
+              </AiContextMeterContent>
+            </AiContextMeter>
+            <AiContextMeter usage={{ usedTokens: 184_000, maxTokens: 200_000, inputTokens: 158_000, outputTokens: 26_000, cachedTokens: 42_000, estimatedCost: '$0.26' }}>
+              <AiContextMeterTrigger surface="white" />
+              <AiContextMeterContent side="bottom">
+                <AiContextMeterHeader />
+                <AiContextMeterBreakdown />
+                <AiContextMeterDetails />
+              </AiContextMeterContent>
+            </AiContextMeter>
+          </div>
+        ),
+        code: `import {
+  AiContextMeter,
+  AiContextMeterBreakdown,
+  AiContextMeterContent,
+  AiContextMeterDetails,
+  AiContextMeterHeader,
+  AiContextMeterTrigger,
+} from '@/components/ui/ai-context-meter'
+
+export function Example() {
+  return (
+    <div className="flex flex-wrap items-center gap-4">
+      <AiContextMeter usage={{ usedTokens: 64_000, maxTokens: 200_000 }}>
+        <AiContextMeterTrigger surface="white" />
+        <AiContextMeterContent side="bottom">
+          <AiContextMeterHeader />
+          <AiContextMeterBreakdown />
+          <AiContextMeterDetails />
+        </AiContextMeterContent>
+      </AiContextMeter>
+      <AiContextMeter usage={{ usedTokens: 146_000, maxTokens: 200_000 }}>
+        <AiContextMeterTrigger surface="white" />
+        <AiContextMeterContent side="bottom">
+          <AiContextMeterHeader />
+          <AiContextMeterBreakdown />
+        </AiContextMeterContent>
+      </AiContextMeter>
+      <AiContextMeter usage={{ usedTokens: 184_000, maxTokens: 200_000, cachedTokens: 42_000 }}>
+        <AiContextMeterTrigger surface="white" />
+        <AiContextMeterContent side="bottom">
+          <AiContextMeterHeader />
+          <AiContextMeterBreakdown />
+        </AiContextMeterContent>
+      </AiContextMeter>
+    </div>
+  )
+}`,
+      },
+    ],
   },
 
   'ai-artifact': {
@@ -1656,6 +2624,51 @@ export function Example() {
   )
 }`,
       },
+      {
+        id: 'controlled-and-checkpoints',
+        title: '受控视图切换、自定义配色与检查点恢复',
+        description: '通过 view / onViewChange 受控切换预览与代码；AiCheckpoint 支持 restoreLabel 与只读模式（省略 onRestore）。',
+        surface: 'canvas',
+        render: () => <ArtifactControlledDemo />,
+        code: `import * as React from 'react'
+import { FileCode } from '@phosphor-icons/react'
+import {
+  AiArtifact,
+  AiArtifactActions,
+  AiArtifactContent,
+  AiArtifactDescription,
+  AiArtifactHeader,
+  AiArtifactHeading,
+  AiArtifactTitle,
+  AiArtifactViewToggle,
+  AiCheckpoint,
+} from '@/components/ui/ai-artifact'
+
+export function Example() {
+  const [view, setView] = React.useState<'preview' | 'code'>('preview')
+  const [version, setVersion] = React.useState<'v1' | 'v2'>('v2')
+
+  return (
+    <div className="flex flex-col gap-3">
+      <AiArtifact hue="mint" view={view} onViewChange={setView}>
+        <AiArtifactHeader>
+          <AiArtifactHeading icon={<FileCode size={16} />}>
+            <AiArtifactTitle badge={version.toUpperCase()}>订单超时监控卡片</AiArtifactTitle>
+            <AiArtifactDescription>当前视图：{view}</AiArtifactDescription>
+          </AiArtifactHeading>
+          <AiArtifactActions>
+            <AiArtifactViewToggle />
+          </AiArtifactActions>
+        </AiArtifactHeader>
+        <AiArtifactContent view="preview">预览内容（{version}）</AiArtifactContent>
+        <AiArtifactContent view="code">代码内容（{version}）</AiArtifactContent>
+      </AiArtifact>
+      <AiCheckpoint label="检查点 #1 · 初始版本" timestamp="11:20" restoreLabel="切回 v1" onRestore={() => setVersion('v1')} />
+      <AiCheckpoint label="检查点 #2 · 当前版本（只读）" timestamp="11:32" />
+    </div>
+  )
+}`,
+      },
     ],
   },
 
@@ -1690,7 +2703,53 @@ export function Example() {
   )
 }`,
     },
-    examples: [],
+    examples: [
+      {
+        id: 'error-and-retry',
+        title: '失败跨度与静态回溯',
+        description: '不传 elapsedMs 渲染静态完成态；AiTraceSpan 设 status="error" 高亮失败调用，AiTraceHeader 支持自定义 duration。',
+        render: () => (
+          <AiTraceWaterfall totalMs={1800} selectedSpanId="err" className="max-w-2xl">
+            <AiTraceHeader title="慢查询诊断（含重试）" duration="1.80s" meta="1 次重试 · 940 tok" />
+            <AiTraceAxis />
+            <AiTraceSpan id="root" label="diag_agent" kind="agent" startMs={0} durationMs={1800} />
+            <AiTraceSpan id="err" label="query_replica_01" kind="tool" depth={1} startMs={140} durationMs={520} status="error" meta="超时" />
+            <AiTraceSpan id="retry" label="query_replica_02" kind="tool" depth={1} startMs={760} durationMs={480} gapBeforeMs={100} meta="200 OK" />
+            <AiTraceSpan id="sum" label="summarize_root_cause" kind="llm" depth={1} startMs={1280} durationMs={460} meta="940 tok" />
+            <AiTraceInspector>
+              <span>query_replica_01 · ETIMEDOUT: connect timeout 500ms</span>
+              <span className="font-glaze-mono">+140ms → 660ms</span>
+            </AiTraceInspector>
+            <AiTraceLegend />
+          </AiTraceWaterfall>
+        ),
+        code: `import {
+  AiTraceAxis,
+  AiTraceHeader,
+  AiTraceInspector,
+  AiTraceLegend,
+  AiTraceSpan,
+  AiTraceWaterfall,
+} from '@/components/ui/ai-trace-waterfall'
+
+export function Example() {
+  return (
+    <AiTraceWaterfall totalMs={1800} selectedSpanId="err">
+      <AiTraceHeader title="慢查询诊断（含重试）" duration="1.80s" meta="1 次重试" />
+      <AiTraceAxis />
+      <AiTraceSpan id="root" label="diag_agent" kind="agent" startMs={0} durationMs={1800} />
+      <AiTraceSpan id="err" label="query_replica_01" kind="tool" depth={1} startMs={140} durationMs={520} status="error" meta="超时" />
+      <AiTraceSpan id="retry" label="query_replica_02" kind="tool" depth={1} startMs={760} durationMs={480} gapBeforeMs={100} />
+      <AiTraceInspector>
+        <span>query_replica_01 · ETIMEDOUT</span>
+        <span>+140ms → 660ms</span>
+      </AiTraceInspector>
+      <AiTraceLegend />
+    </AiTraceWaterfall>
+  )
+}`,
+      },
+    ],
   },
 
   'ai-clarifying-question': {
@@ -1730,7 +2789,50 @@ export function Example() {
   )
 }`,
     },
-    examples: [],
+    examples: [
+      {
+        id: 'answered-and-non-collapsible',
+        title: '预设答案折叠与展开常驻模式',
+        description: 'defaultValue 初始展示已回答摘要；collapsible={false} 选完保持展开，选项支持 description，输入框支持 placeholder 与 submitLabel。',
+        render: () => <ClarifyingControlledDemo />,
+        code: `import * as React from 'react'
+import {
+  AiClarifyingQuestion,
+  AiClarifyingQuestionHeader,
+  AiClarifyingQuestionInput,
+  AiClarifyingQuestionOption,
+  AiClarifyingQuestionOptions,
+} from '@/components/ui/ai-clarifying-question'
+
+export function Example() {
+  const [answer, setAnswer] = React.useState<string | undefined>()
+  return (
+    <div className="flex flex-col gap-4">
+      <AiClarifyingQuestion defaultValue="今晚 02:00 低峰期执行">
+        <AiClarifyingQuestionHeader title="已回答自动折叠" />
+        <AiClarifyingQuestionOptions>
+          <AiClarifyingQuestionOption value="立即在线创建" shortcut="1" />
+          <AiClarifyingQuestionOption value="今晚 02:00 低峰期执行" shortcut="2" />
+        </AiClarifyingQuestionOptions>
+      </AiClarifyingQuestion>
+
+      <AiClarifyingQuestion value={answer} onValueChange={setAnswer} collapsible={false}>
+        <AiClarifyingQuestionHeader title="选择灰度放量策略" />
+        <AiClarifyingQuestionOptions>
+          <AiClarifyingQuestionOption value="canary-5" shortcut="1" description="先切 5% 内部流量观察">
+            5% 内部灰度
+          </AiClarifyingQuestionOption>
+          <AiClarifyingQuestionOption value="canary-20" shortcut="2" description="面向华东区 20% 流量放量">
+            20% 区域灰度
+          </AiClarifyingQuestionOption>
+        </AiClarifyingQuestionOptions>
+        <AiClarifyingQuestionInput placeholder="输入自定义比例…" submitLabel="应用策略" />
+      </AiClarifyingQuestion>
+    </div>
+  )
+}`,
+      },
+    ],
   },
 
   'ai-diff-review': {
@@ -1764,7 +2866,43 @@ export function Example() {
   )
 }`,
     },
-    examples: [],
+    examples: [
+      {
+        id: 'multi-hunk-actions',
+        title: '多块补丁审查与批量操作栏',
+        description: '同一文件内可包含多个受控 AiDiffReviewHunk，搭配 AiDiffReviewActions 做批量采纳或拒绝。',
+        render: () => <DiffReviewActionsDemo />,
+        code: `import * as React from 'react'
+import { Button } from '@/components/ui/button'
+import {
+  AiDiffReview,
+  AiDiffReviewActions,
+  AiDiffReviewHeader,
+  AiDiffReviewHunk,
+  type AiDiffDecision,
+} from '@/components/ui/ai-diff-review'
+import { HueTag } from '@/components/ui/hue-tag'
+
+export function Example() {
+  const [d1, setD1] = React.useState<AiDiffDecision>('accepted')
+  const [d2, setD2] = React.useState<AiDiffDecision>('pending')
+
+  return (
+    <AiDiffReview filePath="src/api/rate-limit.ts" additions={5} deletions={2}>
+      <AiDiffReviewHeader>
+        <HueTag hue="sky" size="xs">2 处改动</HueTag>
+      </AiDiffReviewHeader>
+      <AiDiffReviewHunk header="@@ -12,4 +12,5 @@" decision={d1} onDecisionChange={setD1} diff={hunk1} />
+      <AiDiffReviewHunk header="@@ -38,3 +39,5 @@" decision={d2} onDecisionChange={setD2} diff={hunk2} />
+      <AiDiffReviewActions>
+        <Button size="sm" variant="secondary" onClick={() => { setD1('rejected'); setD2('rejected') }}>全部拒绝</Button>
+        <Button size="sm" variant="primary" onClick={() => { setD1('accepted'); setD2('accepted') }}>全部采纳</Button>
+      </AiDiffReviewActions>
+    </AiDiffReview>
+  )
+}`,
+      },
+    ],
   },
 
   'ai-voice': {
@@ -1782,7 +2920,54 @@ export function Example() {
   )
 }`,
     },
-    examples: [],
+    examples: [
+      {
+        id: 'states-hues-and-bars',
+        title: '五种状态、尺寸色系与自定义波形',
+        description: 'AiVoiceOrb 支持 size、hue 与 5 种语音状态；AiVoiceBar 支持自定义 bars 与 hue（省略 onStop 为只读波形条）。',
+        render: () => (
+          <div className="flex flex-col items-center gap-6">
+            <div className="flex flex-wrap items-center justify-center gap-6">
+              {(
+                [
+                  ['idle', 'sky', '待机'],
+                  ['connecting', 'lilac', '连接中'],
+                  ['listening', 'periwinkle', '聆听中'],
+                  ['thinking', 'peach', '思考中'],
+                  ['speaking', 'mint', '播报中'],
+                ] as const
+              ).map(([st, hue, label]) => (
+                <div key={st} className="flex flex-col items-center gap-2">
+                  <AiVoiceOrb state={st} hue={hue} size={64} level={st === 'listening' || st === 'speaking' ? 0.7 : 0} />
+                  <span className="text-[12px] font-medium text-glaze-n600">{label}</span>
+                </div>
+              ))}
+            </div>
+            <AiVoiceBar
+              state="speaking"
+              hue="mint"
+              bars={[0.3, 0.7, 0.95, 0.6, 0.85, 0.45, 0.75, 0.35]}
+            />
+          </div>
+        ),
+        code: `import { AiVoiceBar, AiVoiceOrb } from '@/components/ui/ai-voice'
+
+export function Example() {
+  return (
+    <div className="flex flex-col items-center gap-6">
+      <div className="flex items-center gap-6">
+        <AiVoiceOrb state="idle" hue="sky" size={64} />
+        <AiVoiceOrb state="connecting" hue="lilac" size={64} />
+        <AiVoiceOrb state="listening" hue="periwinkle" size={64} level={0.7} />
+        <AiVoiceOrb state="thinking" hue="peach" size={64} />
+        <AiVoiceOrb state="speaking" hue="mint" size={64} level={0.7} />
+      </div>
+      <AiVoiceBar state="speaking" hue="mint" bars={[0.3, 0.7, 0.95, 0.6, 0.85, 0.45]} />
+    </div>
+  )
+}`,
+      },
+    ],
   },
 
   'ai-guardrail': {
@@ -1828,6 +3013,70 @@ export function Example() {
   )
 }`,
     },
-    examples: [],
+    examples: [
+      {
+        id: 'kinds-and-actions',
+        title: '策略拦截、敏感信息脱敏与处理按钮',
+        description: 'kind 支持 policy、injection、pii 三种类型；AiGuardrailActions 放置申诉或改写操作。',
+        render: () => (
+          <div className="flex w-full max-w-xl flex-col gap-3">
+            <AiGuardrail kind="policy">
+              <AiGuardrailHeader>
+                <AiGuardrailTitle>输出触发安全合规策略</AiGuardrailTitle>
+                <AiGuardrailDescription>回答内容包含受限生产凭证路径，已自动拦截。</AiGuardrailDescription>
+              </AiGuardrailHeader>
+              <AiGuardrailActions>
+                <Button size="sm" variant="secondary">改写提问</Button>
+                <Button size="sm" variant="soft" hue="coral">申请人工复核</Button>
+              </AiGuardrailActions>
+            </AiGuardrail>
+            <AiGuardrail kind="pii">
+              <AiGuardrailHeader>
+                <AiGuardrailTitle>已自动脱敏个人隐私字段</AiGuardrailTitle>
+                <AiGuardrailDescription>请求发送给模型前已替换身份证与银行卡号。</AiGuardrailDescription>
+              </AiGuardrailHeader>
+              <AiGuardrailExcerpt>
+                客户证件号 <AiRedactedText label="身份证" revealable>310104199001012345</AiRedactedText> 已做掩码处理。
+              </AiGuardrailExcerpt>
+            </AiGuardrail>
+          </div>
+        ),
+        code: `import { Button } from '@/components/ui/button'
+import {
+  AiGuardrail,
+  AiGuardrailActions,
+  AiGuardrailDescription,
+  AiGuardrailExcerpt,
+  AiGuardrailHeader,
+  AiGuardrailTitle,
+  AiRedactedText,
+} from '@/components/ui/ai-guardrail'
+
+export function Example() {
+  return (
+    <div className="flex flex-col gap-3">
+      <AiGuardrail kind="policy">
+        <AiGuardrailHeader>
+          <AiGuardrailTitle>输出触发安全合规策略</AiGuardrailTitle>
+          <AiGuardrailDescription>回答内容包含受限生产凭证路径，已自动拦截。</AiGuardrailDescription>
+        </AiGuardrailHeader>
+        <AiGuardrailActions>
+          <Button size="sm" variant="secondary">改写提问</Button>
+          <Button size="sm" variant="soft" hue="coral">申请人工复核</Button>
+        </AiGuardrailActions>
+      </AiGuardrail>
+      <AiGuardrail kind="pii">
+        <AiGuardrailHeader>
+          <AiGuardrailTitle>已自动脱敏个人隐私字段</AiGuardrailTitle>
+        </AiGuardrailHeader>
+        <AiGuardrailExcerpt>
+          客户证件号 <AiRedactedText label="身份证" revealable>310104199001012345</AiRedactedText> 已做掩码处理。
+        </AiGuardrailExcerpt>
+      </AiGuardrail>
+    </div>
+  )
+}`,
+      },
+    ],
   },
 }

@@ -2,10 +2,12 @@ import * as React from 'react'
 import {
   ChartLineUp,
   Code,
+  DotsThree,
   FileText,
   FolderSimple,
   GearSix,
   House,
+  Plus,
   Pulse,
   ShieldCheck,
   Terminal,
@@ -16,6 +18,7 @@ import {
   TextItalic,
   TextUnderline,
   Tray,
+  WarningCircle,
 } from '@phosphor-icons/react'
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '@/components/ui/accordion'
 import {
@@ -62,23 +65,28 @@ import {
   SidebarContent,
   SidebarFooter,
   SidebarGroup,
+  SidebarGroupAction,
   SidebarGroupContent,
   SidebarGroupLabel,
   SidebarHeader,
   SidebarInset,
   SidebarMenu,
+  SidebarMenuAction,
   SidebarMenuBadge,
   SidebarMenuButton,
   SidebarMenuCollapsible,
   SidebarMenuCollapsibleContent,
   SidebarMenuCollapsibleTrigger,
   SidebarMenuItem,
+  SidebarMenuSkeleton,
   SidebarMenuSub,
   SidebarMenuSubButton,
   SidebarMenuSubItem,
   SidebarProvider,
   SidebarRail,
+  SidebarSeparator,
   SidebarTrigger,
+  useSidebar,
   type SidebarCollapsible,
   type SidebarVariant,
 } from '@/components/ui/sidebar'
@@ -107,6 +115,7 @@ import {
 } from '@/components/ui/timeline'
 import {
   TreeView,
+  TreeViewCheckbox,
   TreeViewItem,
   TreeViewItemContent,
   TreeViewItemTrigger,
@@ -116,12 +125,17 @@ import {
   createDataTableSelectColumn,
   createGlazeColumnHelper,
   DataTable,
+  DataTableActions,
+  DataTableColumnHeader,
   DataTableColumnToggle,
   DataTableDensityToggle,
+  DataTableDescription,
   DataTableFacetFilter,
+  DataTableHeader,
   DataTablePagination,
   DataTableResetFilters,
   DataTableSearch,
+  DataTableTitle,
   DataTableToolbar,
   useDataTable,
 } from '@/components/ui/data-table'
@@ -139,7 +153,14 @@ import {
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs'
 import { Tile } from '@/components/ui/tile'
 import { ToggleGroup, ToggleGroupItem } from '@/components/ui/toggle-group'
-import { Toolbar, ToolbarButton, ToolbarGroup, ToolbarLink, ToolbarSeparator } from '@/components/ui/toolbar'
+import {
+  Toolbar,
+  ToolbarButton,
+  ToolbarGroup,
+  ToolbarInput,
+  ToolbarLink,
+  ToolbarSeparator,
+} from '@/components/ui/toolbar'
 import type { ComponentDemoGroup } from '@/docs/examples/types'
 
 interface TableDemoRow {
@@ -818,6 +839,295 @@ function StepperInteractiveDemo() {
   )
 }
 
+function CollapsibleControlledDemo() {
+  const [open, setOpen] = React.useState(false)
+  return (
+    <div className="flex w-full max-w-md flex-col gap-3">
+      <div className="flex items-center gap-2">
+        <Button size="sm" variant="secondary" onClick={() => setOpen((o) => !o)}>
+          {open ? '外部收起' : '外部展开'}
+        </Button>
+        <HueTag hue="sky" size="xs">{open ? '已展开' : '已收起'}</HueTag>
+      </div>
+      <Collapsible open={open} onOpenChange={setOpen}>
+        <CollapsibleTrigger>高级网络参数</CollapsibleTrigger>
+        <CollapsibleContent>
+          <p className="m-0 text-[13px] text-glaze-n700">MTU 1500 · Keep-Alive 60s · TLS 1.3</p>
+        </CollapsibleContent>
+      </Collapsible>
+      <Collapsible disabled>
+        <CollapsibleTrigger>安全审计策略（无权限展开）</CollapsibleTrigger>
+        <CollapsibleContent>仅管理员可见</CollapsibleContent>
+      </Collapsible>
+    </div>
+  )
+}
+
+function DataTableHeaderRowClickDemo() {
+  const [selectedRow, setSelectedRow] = React.useState<string | null>(null)
+  const columns = React.useMemo(
+    () =>
+      TABLE_DEMO_HELPER.columns([
+        TABLE_DEMO_HELPER.accessor('service', {
+          header: ({ column }) => <DataTableColumnHeader column={column}>服务名称</DataTableColumnHeader>,
+        }),
+        TABLE_DEMO_HELPER.accessor('region', { header: '区域' }),
+        TABLE_DEMO_HELPER.accessor('latency', {
+          header: ({ column }) => <DataTableColumnHeader column={column}>P99 延迟</DataTableColumnHeader>,
+          meta: { numeric: true },
+          cell: (info) => `${info.getValue()} ms`,
+        }),
+        TABLE_DEMO_HELPER.accessor('status', {
+          header: '状态',
+          cell: ({ row }) => (
+            <StatusPill status={row.original.status} size="sm">{row.original.statusLabel}</StatusPill>
+          ),
+        }),
+      ]),
+    [],
+  )
+  const table = useDataTable({ data: TABLE_DEMO_DATA, columns, manualPagination: true })
+
+  return (
+    <div className="flex w-full flex-col gap-3">
+      <DataTableHeader>
+        <div>
+          <DataTableTitle>核心服务列表</DataTableTitle>
+          <DataTableDescription>
+            {selectedRow ? `当前点击行：${selectedRow}` : '点击任意行查看详情'}
+          </DataTableDescription>
+        </div>
+        <DataTableActions>
+          <Button size="sm" variant="secondary" onClick={() => setSelectedRow(null)}>重置选中</Button>
+        </DataTableActions>
+      </DataTableHeader>
+      <DataTable
+        table={table}
+        stickyHeader
+        className="[&_[data-slot=table-container]]:max-h-56"
+        onRowClick={(row) => setSelectedRow(`${row.service}（${row.region}）`)}
+      />
+    </div>
+  )
+}
+
+function DataTableLoadingEmptyDemo() {
+  const [mode, setMode] = React.useState<'loading' | 'empty'>('loading')
+  const columns = React.useMemo(
+    () =>
+      TABLE_DEMO_HELPER.columns([
+        TABLE_DEMO_HELPER.accessor('service', { header: '服务名称' }),
+        TABLE_DEMO_HELPER.accessor('region', { header: '区域' }),
+        TABLE_DEMO_HELPER.accessor('latency', { header: '延迟', meta: { numeric: true } }),
+      ]),
+    [],
+  )
+  const table = useDataTable({ data: [], columns, manualPagination: true })
+
+  return (
+    <div className="flex w-full flex-col gap-3">
+      <div className="flex items-center gap-2">
+        <SegmentedControl
+          size="sm"
+          value={mode}
+          onValueChange={(v) => setMode(v as 'loading' | 'empty')}
+          options={[
+            { value: 'loading', label: '加载骨架屏' },
+            { value: 'empty', label: '自定义空态' },
+          ]}
+        />
+      </div>
+      <DataTable
+        table={table}
+        loading={mode === 'loading'}
+        empty={
+          <div className="flex flex-col items-center gap-1 py-6 text-center">
+            <span className="text-[14px] font-semibold text-glaze-n900">暂无告警服务</span>
+            <span className="text-[12px] text-glaze-n600">当前筛选条件下没有需要处理的实例</span>
+          </div>
+        }
+      />
+    </div>
+  )
+}
+
+function SidebarStatusReadout() {
+  const { open, toggleSidebar } = useSidebar()
+  return (
+    <div className="flex items-center gap-2">
+      <HueTag hue="sky" size="xs">{open ? '侧栏已展开' : '侧栏已收起'}</HueTag>
+      <Button size="sm" variant="secondary" onClick={toggleSidebar}>切换侧栏</Button>
+    </div>
+  )
+}
+
+function SidebarActionsDemo() {
+  const [active, setActive] = React.useState('overview')
+  return (
+    <div className="h-80 w-full overflow-hidden rounded-tile border border-glaze-n150">
+      <SidebarProvider contained variant="sidebar" className="min-h-full [--sidebar-width:220px]">
+        <Sidebar collapsible="icon">
+          <SidebarContent>
+            <SidebarGroup>
+              <SidebarGroupLabel>工作空间</SidebarGroupLabel>
+              <SidebarGroupAction aria-label="新建分组">
+                <Plus size={14} weight="bold" />
+              </SidebarGroupAction>
+              <SidebarGroupContent>
+                <SidebarMenu>
+                  <SidebarMenuItem>
+                    <SidebarMenuButton isActive={active === 'overview'} onClick={() => setActive('overview')} tooltip="总览">
+                      <House size={16} />
+                      <span>总览</span>
+                    </SidebarMenuButton>
+                    <SidebarMenuBadge>4</SidebarMenuBadge>
+                  </SidebarMenuItem>
+                  <SidebarMenuItem>
+                    <SidebarMenuButton isActive={active === 'logs'} onClick={() => setActive('logs')} tooltip="日志">
+                      <Terminal size={16} />
+                      <span>日志流</span>
+                    </SidebarMenuButton>
+                    <SidebarMenuAction showOnHover aria-label="更多操作">
+                      <DotsThree size={16} weight="bold" />
+                    </SidebarMenuAction>
+                  </SidebarMenuItem>
+                </SidebarMenu>
+              </SidebarGroupContent>
+            </SidebarGroup>
+            <SidebarSeparator />
+            <SidebarGroup>
+              <SidebarGroupLabel>加载骨架</SidebarGroupLabel>
+              <SidebarGroupContent>
+                <SidebarMenu>
+                  <SidebarMenuItem><SidebarMenuSkeleton showIcon /></SidebarMenuItem>
+                  <SidebarMenuItem><SidebarMenuSkeleton /></SidebarMenuItem>
+                </SidebarMenu>
+              </SidebarGroupContent>
+            </SidebarGroup>
+          </SidebarContent>
+        </Sidebar>
+        <SidebarInset className="p-4">
+          <div className="flex items-center justify-between">
+            <SidebarTrigger />
+            <SidebarStatusReadout />
+          </div>
+        </SidebarInset>
+      </SidebarProvider>
+    </div>
+  )
+}
+
+function PaginationLabeledDemo() {
+  const [page, setPage] = React.useState(2)
+  return (
+    <Pagination size="md">
+      <PaginationContent>
+        <PaginationItem>
+          <PaginationPrevious disabled={page <= 1} onClick={() => setPage((p) => p - 1)}>
+            上一页
+          </PaginationPrevious>
+        </PaginationItem>
+        {[1, 2, 3, 4].map((p) => (
+          <PaginationItem key={p}>
+            <PaginationLink isActive={p === page} onClick={() => setPage(p)}>
+              {p}
+            </PaginationLink>
+          </PaginationItem>
+        ))}
+        <PaginationItem>
+          <PaginationNext disabled={page >= 4} onClick={() => setPage((p) => p + 1)}>
+            下一页
+          </PaginationNext>
+        </PaginationItem>
+      </PaginationContent>
+    </Pagination>
+  )
+}
+
+function TreeViewCheckboxesDemo() {
+  const [checked, setChecked] = React.useState<Record<string, boolean>>({
+    'perm/read': true,
+    'perm/write': true,
+    'perm/deploy': false,
+  })
+  const toggle = (key: string) => setChecked((prev) => ({ ...prev, [key]: !prev[key] }))
+  const count = Object.values(checked).filter(Boolean).length
+
+  return (
+    <div className="flex w-full max-w-xs flex-col gap-2">
+      <TreeView defaultExpandedIds={['perm']}>
+        <TreeViewItem id="perm" branch>
+          <TreeViewItemTrigger>项目权限</TreeViewItemTrigger>
+          <TreeViewItemContent>
+            {[
+              { id: 'perm/read', label: '只读查看' },
+              { id: 'perm/write', label: '修改配置' },
+              { id: 'perm/deploy', label: '发布到生产' },
+            ].map((item) => (
+              <TreeViewItem key={item.id} id={item.id}>
+                <TreeViewItemTrigger hideIcon>
+                  <TreeViewCheckbox
+                    checked={Boolean(checked[item.id])}
+                    onCheckedChange={() => toggle(item.id)}
+                  />
+                  <span>{item.label}</span>
+                </TreeViewItemTrigger>
+              </TreeViewItem>
+            ))}
+          </TreeViewItemContent>
+        </TreeViewItem>
+      </TreeView>
+      <span className="text-[12px] text-glaze-n600">已勾选 {count} 项权限</span>
+    </div>
+  )
+}
+
+function TreeViewControlledDemo() {
+  const [selectedId, setSelectedId] = React.useState('svc/gateway')
+  const [expandedIds, setExpandedIds] = React.useState<string[]>(['svc', 'svc/edge'])
+
+  return (
+    <div className="flex w-full max-w-sm flex-col gap-3">
+      <div className="flex items-center gap-2">
+        <Button size="sm" variant="secondary" onClick={() => setExpandedIds(['svc', 'svc/edge'])}>
+          全部展开
+        </Button>
+        <Button size="sm" variant="ghost" onClick={() => setExpandedIds([])}>
+          全部收起
+        </Button>
+      </div>
+      <TreeView
+        selectedId={selectedId}
+        onSelectedChange={setSelectedId}
+        expandedIds={expandedIds}
+        onExpandedChange={setExpandedIds}
+      >
+        <TreeViewItem id="svc" branch>
+          <TreeViewItemTrigger icon={<FolderSimple size={15} weight="duotone" className="text-glaze-sky-700" />}>
+            集群服务
+          </TreeViewItemTrigger>
+          <TreeViewItemContent>
+            <TreeViewItem id="svc/edge" branch>
+              <TreeViewItemTrigger icon={<Pulse size={15} weight="duotone" className="text-glaze-periwinkle-700" />}>
+                边缘接入层
+              </TreeViewItemTrigger>
+              <TreeViewItemContent>
+                <TreeViewItem id="svc/gateway">
+                  <TreeViewItemTrigger icon={<ShieldCheck size={15} weight="duotone" className="text-glaze-mint-700" />}>
+                    <span>api-gateway</span>
+                    <HueTag hue="mint" size="xs" className="ml-auto">健康</HueTag>
+                  </TreeViewItemTrigger>
+                </TreeViewItem>
+              </TreeViewItemContent>
+            </TreeViewItem>
+          </TreeViewItemContent>
+        </TreeViewItem>
+      </TreeView>
+      <span className="font-glaze-mono text-[12px] text-glaze-n600">选中节点：{selectedId}</span>
+    </div>
+  )
+}
+
 export const NAVIGATION_DEMOS: Record<string, ComponentDemoGroup> = {
   tabs: {
     hero: {
@@ -980,6 +1290,52 @@ export function Example() {
   )
 }`,
       },
+      {
+        id: 'vertical-and-keep-mounted',
+        title: '纵向标签与状态保持',
+        description: 'orientation="vertical" 纵向排列标签；TabsContent 设 keepMounted 切换时保留内部输入状态。',
+        render: () => (
+          <Tabs defaultValue="general" orientation="vertical" className="w-full max-w-lg flex-row gap-4">
+            <TabsList className="flex-col items-stretch rounded-inner">
+              <TabsTrigger value="general">常规</TabsTrigger>
+              <TabsTrigger value="network">网络</TabsTrigger>
+              <TabsTrigger value="security">安全</TabsTrigger>
+            </TabsList>
+            <div className="flex-1">
+              <TabsContent value="general" keepMounted className="mt-0 rounded-inner bg-glaze-n25 p-4 text-[13px]">
+                <Input surface="white" placeholder="输入备注，切换标签后再切回仍保留" />
+              </TabsContent>
+              <TabsContent value="network" keepMounted className="mt-0 rounded-inner bg-glaze-n25 p-4 text-[13px] text-glaze-n700">
+                HTTP/3 与 Anycast BGP 已开启。
+              </TabsContent>
+              <TabsContent value="security" keepMounted className="mt-0 rounded-inner bg-glaze-n25 p-4 text-[13px] text-glaze-n700">
+                mTLS 双向证书校验生效中。
+              </TabsContent>
+            </div>
+          </Tabs>
+        ),
+        code: `import { Input } from '@/components/ui/input'
+import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs'
+
+export function Example() {
+  return (
+    <Tabs defaultValue="general" orientation="vertical" className="flex-row gap-4">
+      <TabsList className="flex-col items-stretch rounded-inner">
+        <TabsTrigger value="general">常规</TabsTrigger>
+        <TabsTrigger value="network">网络</TabsTrigger>
+      </TabsList>
+      <div className="flex-1">
+        <TabsContent value="general" keepMounted className="mt-0">
+          <Input placeholder="切换标签后再切回仍保留内容" />
+        </TabsContent>
+        <TabsContent value="network" keepMounted className="mt-0">
+          HTTP/3 已开启。
+        </TabsContent>
+      </div>
+    </Tabs>
+  )
+}`,
+      },
     ],
   },
 
@@ -1132,6 +1488,40 @@ export function Example() {
   )
 }`,
       },
+      {
+        id: 'disabled-item',
+        title: '禁用单项',
+        render: () => (
+          <div className="w-full max-w-md">
+            <Accordion defaultValue={['basic']}>
+              <AccordionItem value="basic">
+                <AccordionTrigger>基础配置</AccordionTrigger>
+                <AccordionContent>支持自由修改实例规格与自动备份周期。</AccordionContent>
+              </AccordionItem>
+              <AccordionItem value="enterprise" disabled>
+                <AccordionTrigger>专属合规审计（企业版）</AccordionTrigger>
+                <AccordionContent>未开通</AccordionContent>
+              </AccordionItem>
+            </Accordion>
+          </div>
+        ),
+        code: `import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '@/components/ui/accordion'
+
+export function Example() {
+  return (
+    <Accordion defaultValue={['basic']}>
+      <AccordionItem value="basic">
+        <AccordionTrigger>基础配置</AccordionTrigger>
+        <AccordionContent>支持自由修改实例规格与自动备份周期。</AccordionContent>
+      </AccordionItem>
+      <AccordionItem value="enterprise" disabled>
+        <AccordionTrigger>专属合规审计（企业版）</AccordionTrigger>
+        <AccordionContent>未开通</AccordionContent>
+      </AccordionItem>
+    </Accordion>
+  )
+}`,
+      },
     ],
   },
 
@@ -1278,6 +1668,34 @@ export function Example() {
   )
 }`,
       },
+      {
+        id: 'controlled-and-disabled',
+        title: '受控展开与禁用',
+        description: 'open 与 onOpenChange 受控切换展开状态；disabled 禁止用户展开。',
+        render: () => <CollapsibleControlledDemo />,
+        code: `import * as React from 'react'
+import { Button } from '@/components/ui/button'
+import { Collapsible, CollapsibleContent, CollapsibleTrigger } from '@/components/ui/collapsible'
+
+export function Example() {
+  const [open, setOpen] = React.useState(false)
+  return (
+    <div className="flex flex-col gap-3">
+      <Button size="sm" variant="secondary" onClick={() => setOpen((o) => !o)}>
+        {open ? '外部收起' : '外部展开'}
+      </Button>
+      <Collapsible open={open} onOpenChange={setOpen}>
+        <CollapsibleTrigger>高级网络参数</CollapsibleTrigger>
+        <CollapsibleContent>MTU 1500 · Keep-Alive 60s · TLS 1.3</CollapsibleContent>
+      </Collapsible>
+      <Collapsible disabled>
+        <CollapsibleTrigger>安全审计策略（无权限展开）</CollapsibleTrigger>
+        <CollapsibleContent>仅管理员可见</CollapsibleContent>
+      </Collapsible>
+    </div>
+  )
+}`,
+      },
     ],
   },
 
@@ -1317,7 +1735,7 @@ export function Example() {
         title: '编辑器工具栏',
         render: () => <ToolbarRichDemo />,
         code: `import * as React from 'react'
-import { TextAlignLeft, TextAlignCenter, TextB, TextItalic } from '@phosphor-icons/react'
+import { TextB, TextItalic } from '@phosphor-icons/react'
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select'
 import { ToggleGroup, ToggleGroupItem } from '@/components/ui/toggle-group'
 import { Toolbar, ToolbarSeparator } from '@/components/ui/toolbar'
@@ -1359,7 +1777,7 @@ export function Example() {
           <Toolbar>
             <ToolbarGroup>
               <ToolbarButton>撤销</ToolbarButton>
-              <ToolbarButton disabled className="opacity-40 cursor-not-allowed">重做</ToolbarButton>
+              <ToolbarButton disabled>重做</ToolbarButton>
             </ToolbarGroup>
             <ToolbarSeparator />
             <ToolbarGroup>
@@ -1382,6 +1800,44 @@ export function Example() {
         <ToolbarButton>格式化</ToolbarButton>
       </ToolbarGroup>
     </Toolbar>
+  )
+}`,
+      },
+      {
+        id: 'input-and-vertical',
+        title: '内置输入框与纵向工具栏',
+        description: 'ToolbarInput 在工具栏中嵌入搜索框；orientation="vertical" 改为纵向排布。',
+        render: () => (
+          <div className="flex flex-wrap items-center gap-6">
+            <Toolbar>
+              <ToolbarInput placeholder="过滤日志…" className="w-40" />
+              <ToolbarSeparator />
+              <ToolbarButton>刷新</ToolbarButton>
+            </Toolbar>
+            <Toolbar orientation="vertical" className="flex-col rounded-inner">
+              <ToolbarButton aria-label="加粗"><TextB size={15} weight="bold" /></ToolbarButton>
+              <ToolbarButton aria-label="斜体"><TextItalic size={15} weight="bold" /></ToolbarButton>
+              <ToolbarButton aria-label="下划线"><TextUnderline size={15} weight="bold" /></ToolbarButton>
+            </Toolbar>
+          </div>
+        ),
+        code: `import { TextB, TextItalic, TextUnderline } from '@phosphor-icons/react'
+import { Toolbar, ToolbarButton, ToolbarInput, ToolbarSeparator } from '@/components/ui/toolbar'
+
+export function Example() {
+  return (
+    <div className="flex items-center gap-6">
+      <Toolbar>
+        <ToolbarInput placeholder="过滤日志…" className="w-40" />
+        <ToolbarSeparator />
+        <ToolbarButton>刷新</ToolbarButton>
+      </Toolbar>
+      <Toolbar orientation="vertical" className="flex-col rounded-inner">
+        <ToolbarButton aria-label="加粗"><TextB size={15} /></ToolbarButton>
+        <ToolbarButton aria-label="斜体"><TextItalic size={15} /></ToolbarButton>
+        <ToolbarButton aria-label="下划线"><TextUnderline size={15} /></ToolbarButton>
+      </Toolbar>
+    </div>
   )
 }`,
       },
@@ -1480,9 +1936,10 @@ export function Example() {
                 </div>
               ))}
             </div>
+            <ScrollBar orientation="horizontal" />
           </ScrollArea>
         ),
-        code: `import { ScrollArea } from '@/components/ui/scroll-area'
+        code: `import { ScrollArea, ScrollBar } from '@/components/ui/scroll-area'
 
 export function Example() {
   return (
@@ -1490,6 +1947,7 @@ export function Example() {
       <div className="w-[640px] rounded-[12px] bg-glaze-n0 p-4">
         {/* 宽表格内容 */}
       </div>
+      <ScrollBar orientation="horizontal" />
     </ScrollArea>
   )
 }`,
@@ -1853,6 +2311,64 @@ export function Example() {
   )
 }`,
       },
+      {
+        id: 'sticky-header',
+        title: '固定表头滚动',
+        description: '传 stickyHeader 并给 [data-slot=table-container] 限定最大高度，滚动时表头固定在顶部。',
+        align: 'start',
+        render: () => (
+          <div className="w-full">
+            <Table stickyHeader density="compact" className="[&_[data-slot=table-container]]:max-h-56">
+              <TableHeader>
+                <TableRow>
+                  <TableHead>节点</TableHead>
+                  <TableHead>区域</TableHead>
+                  <TableHead>状态</TableHead>
+                  <TableHead className="text-right">CPU</TableHead>
+                </TableRow>
+              </TableHeader>
+              <TableBody>
+                {Array.from({ length: 10 }, (_, i) => (
+                  <TableRow key={i}>
+                    <TableCell className="font-bold">edge-node-{String(i + 1).padStart(2, '0')}</TableCell>
+                    <TableCell>{i % 2 === 0 ? '华东 · 上海' : '亚太 · 新加坡'}</TableCell>
+                    <TableCell>
+                      <StatusPill size="sm" status={i === 6 ? 'warning' : 'normal'}>
+                        {i === 6 ? '高负载' : '在线'}
+                      </StatusPill>
+                    </TableCell>
+                    <TableCell className="text-right font-glaze-mono">{22 + i * 6}%</TableCell>
+                  </TableRow>
+                ))}
+              </TableBody>
+            </Table>
+          </div>
+        ),
+        code: `import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table'
+
+export function Example() {
+  return (
+    <Table stickyHeader density="compact" className="[&_[data-slot=table-container]]:max-h-56">
+      <TableHeader>
+        <TableRow>
+          <TableHead>节点</TableHead>
+          <TableHead>区域</TableHead>
+          <TableHead className="text-right">CPU</TableHead>
+        </TableRow>
+      </TableHeader>
+      <TableBody>
+        {Array.from({ length: 10 }, (_, i) => (
+          <TableRow key={i}>
+            <TableCell className="font-bold">edge-node-0{i + 1}</TableCell>
+            <TableCell>华东 · 上海</TableCell>
+            <TableCell className="text-right font-glaze-mono">{22 + i * 6}%</TableCell>
+          </TableRow>
+        ))}
+      </TableBody>
+    </Table>
+  )
+}`,
+      },
     ],
   },
 
@@ -1971,6 +2487,67 @@ export function CompactExample() {
   return <DataTable table={table} density="compact" striped />
 }`,
       },
+      {
+        id: 'header-and-row-click',
+        title: '标题栏、排序表头、吸顶与行点击',
+        description: '组合 DataTableHeader / DataTableTitle / DataTableDescription / DataTableActions，支持 DataTableColumnHeader 排序、stickyHeader 与 onRowClick。',
+        align: 'start',
+        render: () => <DataTableHeaderRowClickDemo />,
+        code: `import * as React from 'react'
+import { Button } from '@/components/ui/button'
+import {
+  DataTable,
+  DataTableActions,
+  DataTableColumnHeader,
+  DataTableDescription,
+  DataTableHeader,
+  DataTableTitle,
+  useDataTable,
+} from '@/components/ui/data-table'
+
+export function Example({ rows, columns }: { rows: any[]; columns: any[] }) {
+  const [selected, setSelected] = React.useState<string | null>(null)
+  const table = useDataTable({ data: rows, columns, manualPagination: true })
+  return (
+    <div className="flex flex-col gap-3">
+      <DataTableHeader>
+        <div>
+          <DataTableTitle>核心服务列表</DataTableTitle>
+          <DataTableDescription>{selected ?? '点击任意行查看详情'}</DataTableDescription>
+        </div>
+        <DataTableActions>
+          <Button size="sm" variant="secondary" onClick={() => setSelected(null)}>重置</Button>
+        </DataTableActions>
+      </DataTableHeader>
+      <DataTable
+        table={table}
+        stickyHeader
+        className="[&_[data-slot=table-container]]:max-h-56"
+        onRowClick={(row) => setSelected(row.service)}
+      />
+    </div>
+  )
+}`,
+      },
+      {
+        id: 'loading-and-empty',
+        title: '加载骨架屏与自定义空态',
+        description: 'loading 显示骨架行，empty 定制无数据时的占位视图。',
+        align: 'start',
+        render: () => <DataTableLoadingEmptyDemo />,
+        code: `import { DataTable, useDataTable } from '@/components/ui/data-table'
+
+export function Example({ columns }: { columns: any[] }) {
+  const table = useDataTable({ data: [], columns, manualPagination: true })
+  return (
+    <DataTable
+      table={table}
+      loading={false}
+      empty={<div className="py-6 text-center text-[14px]">暂无告警服务</div>}
+    />
+  )
+}`,
+      },
     ],
   },
 
@@ -2063,6 +2640,80 @@ export function AppShell() {
   <SidebarInset>...</SidebarInset>
 </SidebarProvider>`,
       },
+      {
+        id: 'actions-separator-skeleton',
+        title: '操作按钮、分隔线、骨架屏与 useSidebar',
+        description: '包含 SidebarGroupAction、SidebarMenuAction（支持 showOnHover）、SidebarSeparator、SidebarMenuSkeleton 与 useSidebar()。',
+        align: 'start',
+        surface: 'canvas',
+        render: () => <SidebarActionsDemo />,
+        code: `import { DotsThree, House, Plus, Terminal } from '@phosphor-icons/react'
+import {
+  Sidebar,
+  SidebarContent,
+  SidebarGroup,
+  SidebarGroupAction,
+  SidebarGroupContent,
+  SidebarGroupLabel,
+  SidebarInset,
+  SidebarMenu,
+  SidebarMenuAction,
+  SidebarMenuBadge,
+  SidebarMenuButton,
+  SidebarMenuItem,
+  SidebarMenuSkeleton,
+  SidebarProvider,
+  SidebarSeparator,
+  SidebarTrigger,
+  useSidebar,
+} from '@/components/ui/sidebar'
+
+function StatusBar() {
+  const { open, toggleSidebar } = useSidebar()
+  return <button onClick={toggleSidebar}>{open ? '收起' : '展开'}</button>
+}
+
+export function Example() {
+  return (
+    <SidebarProvider contained variant="sidebar">
+      <Sidebar collapsible="icon">
+        <SidebarContent>
+          <SidebarGroup>
+            <SidebarGroupLabel>工作空间</SidebarGroupLabel>
+            <SidebarGroupAction aria-label="新建分组"><Plus size={14} /></SidebarGroupAction>
+            <SidebarGroupContent>
+              <SidebarMenu>
+                <SidebarMenuItem>
+                  <SidebarMenuButton isActive tooltip="总览"><House size={16} /><span>总览</span></SidebarMenuButton>
+                  <SidebarMenuBadge>4</SidebarMenuBadge>
+                </SidebarMenuItem>
+                <SidebarMenuItem>
+                  <SidebarMenuButton tooltip="日志"><Terminal size={16} /><span>日志流</span></SidebarMenuButton>
+                  <SidebarMenuAction showOnHover aria-label="更多"><DotsThree size={16} /></SidebarMenuAction>
+                </SidebarMenuItem>
+              </SidebarMenu>
+            </SidebarGroupContent>
+          </SidebarGroup>
+          <SidebarSeparator />
+          <SidebarGroup>
+            <SidebarGroupLabel>加载骨架</SidebarGroupLabel>
+            <SidebarGroupContent>
+              <SidebarMenu>
+                <SidebarMenuItem><SidebarMenuSkeleton showIcon /></SidebarMenuItem>
+                <SidebarMenuItem><SidebarMenuSkeleton /></SidebarMenuItem>
+              </SidebarMenu>
+            </SidebarGroupContent>
+          </SidebarGroup>
+        </SidebarContent>
+      </Sidebar>
+      <SidebarInset>
+        <SidebarTrigger />
+        <StatusBar />
+      </SidebarInset>
+    </SidebarProvider>
+  )
+}`,
+      },
     ],
   },
 
@@ -2142,15 +2793,84 @@ export function Example() {
             </BreadcrumbList>
           </Breadcrumb>
         ),
-        code: `<Breadcrumb>
-  <BreadcrumbList>
-    <BreadcrumbItem><BreadcrumbLink href="#root">首页</BreadcrumbLink></BreadcrumbItem>
-    <BreadcrumbSeparator />
-    <BreadcrumbItem><BreadcrumbEllipsis /></BreadcrumbItem>
-    <BreadcrumbSeparator />
-    <BreadcrumbItem><BreadcrumbPage>访问密钥</BreadcrumbPage></BreadcrumbItem>
-  </BreadcrumbList>
-</Breadcrumb>`,
+        code: `import { House } from '@phosphor-icons/react'
+import {
+  Breadcrumb,
+  BreadcrumbEllipsis,
+  BreadcrumbItem,
+  BreadcrumbLink,
+  BreadcrumbList,
+  BreadcrumbPage,
+  BreadcrumbSeparator,
+} from '@/components/ui/breadcrumb'
+
+export function Example() {
+  return (
+    <Breadcrumb>
+      <BreadcrumbList>
+        <BreadcrumbItem>
+          <BreadcrumbLink href="#root"><House size={14} /><span>首页</span></BreadcrumbLink>
+        </BreadcrumbItem>
+        <BreadcrumbSeparator />
+        <BreadcrumbItem><BreadcrumbEllipsis /></BreadcrumbItem>
+        <BreadcrumbSeparator />
+        <BreadcrumbItem><BreadcrumbLink href="#settings">设置</BreadcrumbLink></BreadcrumbItem>
+        <BreadcrumbSeparator />
+        <BreadcrumbItem><BreadcrumbPage>访问密钥</BreadcrumbPage></BreadcrumbItem>
+      </BreadcrumbList>
+    </Breadcrumb>
+  )
+}`,
+      },
+      {
+        id: 'custom-separator',
+        title: '自定义分隔符与按钮链接',
+        description: 'BreadcrumbSeparator 支持自定义子元素；BreadcrumbLink 的 render 可替换成任意路由或按钮组件。',
+        render: () => (
+          <Breadcrumb aria-label="文档路径">
+            <BreadcrumbList>
+              <BreadcrumbItem>
+                <BreadcrumbLink render={<button type="button" />}>全部项目</BreadcrumbLink>
+              </BreadcrumbItem>
+              <BreadcrumbSeparator>/</BreadcrumbSeparator>
+              <BreadcrumbItem>
+                <BreadcrumbLink render={<button type="button" />}>支付网关</BreadcrumbLink>
+              </BreadcrumbItem>
+              <BreadcrumbSeparator>/</BreadcrumbSeparator>
+              <BreadcrumbItem>
+                <BreadcrumbPage>回调日志</BreadcrumbPage>
+              </BreadcrumbItem>
+            </BreadcrumbList>
+          </Breadcrumb>
+        ),
+        code: `import {
+  Breadcrumb,
+  BreadcrumbItem,
+  BreadcrumbLink,
+  BreadcrumbList,
+  BreadcrumbPage,
+  BreadcrumbSeparator,
+} from '@/components/ui/breadcrumb'
+
+export function Example() {
+  return (
+    <Breadcrumb aria-label="文档路径">
+      <BreadcrumbList>
+        <BreadcrumbItem>
+          <BreadcrumbLink render={<button type="button" />}>全部项目</BreadcrumbLink>
+        </BreadcrumbItem>
+        <BreadcrumbSeparator>/</BreadcrumbSeparator>
+        <BreadcrumbItem>
+          <BreadcrumbLink render={<button type="button" />}>支付网关</BreadcrumbLink>
+        </BreadcrumbItem>
+        <BreadcrumbSeparator>/</BreadcrumbSeparator>
+        <BreadcrumbItem>
+          <BreadcrumbPage>回调日志</BreadcrumbPage>
+        </BreadcrumbItem>
+      </BreadcrumbList>
+    </Breadcrumb>
+  )
+}`,
       },
     ],
   },
@@ -2202,40 +2922,114 @@ export function Example() {
       {
         id: 'labeled-nav',
         title: '带文字的上下页',
-        render: () => {
-          const [page, setPage] = React.useState(2)
-          return (
-            <Pagination size="md">
-              <PaginationContent>
-                <PaginationItem>
-                  <PaginationPrevious disabled={page <= 1} onClick={() => setPage((p) => p - 1)}>
-                    上一页
-                  </PaginationPrevious>
-                </PaginationItem>
-                {[1, 2, 3, 4].map((p) => (
-                  <PaginationItem key={p}>
-                    <PaginationLink isActive={p === page} onClick={() => setPage(p)}>
-                      {p}
+        render: () => <PaginationLabeledDemo />,
+        code: `import * as React from 'react'
+import {
+  Pagination,
+  PaginationContent,
+  PaginationItem,
+  PaginationLink,
+  PaginationNext,
+  PaginationPrevious,
+} from '@/components/ui/pagination'
+
+export function Example() {
+  const [page, setPage] = React.useState(2)
+  return (
+    <Pagination size="md">
+      <PaginationContent>
+        <PaginationItem>
+          <PaginationPrevious disabled={page <= 1} onClick={() => setPage((p) => p - 1)}>
+            上一页
+          </PaginationPrevious>
+        </PaginationItem>
+        {[1, 2, 3, 4].map((p) => (
+          <PaginationItem key={p}>
+            <PaginationLink isActive={p === page} onClick={() => setPage(p)}>{p}</PaginationLink>
+          </PaginationItem>
+        ))}
+        <PaginationItem>
+          <PaginationNext disabled={page >= 4} onClick={() => setPage((p) => p + 1)}>
+            下一页
+          </PaginationNext>
+        </PaginationItem>
+      </PaginationContent>
+    </Pagination>
+  )
+}`,
+      },
+      {
+        id: 'first-last-and-links',
+        title: '首尾页按钮与链接渲染',
+        description: 'PaginationFirst / PaginationLast 跳到首尾页；render 传入 <a> 支持服务端分页链接，getPaginationRange 支持自定义 siblingCount。',
+        render: () => (
+          <Pagination>
+            <PaginationContent>
+              <PaginationItem>
+                <PaginationFirst render={<a href="#page-1" onClick={(e) => e.preventDefault()} />} />
+              </PaginationItem>
+              <PaginationItem>
+                <PaginationPrevious render={<a href="#page-5" onClick={(e) => e.preventDefault()} />} />
+              </PaginationItem>
+              {getPaginationRange(6, 20, 2).map((item, i) => (
+                <PaginationItem key={item === 'ellipsis' ? `el-${i}` : item}>
+                  {item === 'ellipsis' ? (
+                    <PaginationEllipsis />
+                  ) : (
+                    <PaginationLink
+                      isActive={item === 6}
+                      render={<a href={`#page-${item}`} onClick={(e) => e.preventDefault()} />}
+                    >
+                      {item}
                     </PaginationLink>
-                  </PaginationItem>
-                ))}
-                <PaginationItem>
-                  <PaginationNext disabled={page >= 4} onClick={() => setPage((p) => p + 1)}>
-                    下一页
-                  </PaginationNext>
+                  )}
                 </PaginationItem>
-              </PaginationContent>
-            </Pagination>
-          )
-        },
-        code: `<Pagination size="md">
-  <PaginationContent>
-    <PaginationItem><PaginationPrevious>上一页</PaginationPrevious></PaginationItem>
-    <PaginationItem><PaginationLink isActive>1</PaginationLink></PaginationItem>
-    <PaginationItem><PaginationLink>2</PaginationLink></PaginationItem>
-    <PaginationItem><PaginationNext>下一页</PaginationNext></PaginationItem>
-  </PaginationContent>
-</Pagination>`,
+              ))}
+              <PaginationItem>
+                <PaginationNext render={<a href="#page-7" onClick={(e) => e.preventDefault()} />} />
+              </PaginationItem>
+              <PaginationItem>
+                <PaginationLast render={<a href="#page-20" onClick={(e) => e.preventDefault()} />} />
+              </PaginationItem>
+            </PaginationContent>
+          </Pagination>
+        ),
+        code: `import {
+  getPaginationRange,
+  Pagination,
+  PaginationContent,
+  PaginationEllipsis,
+  PaginationFirst,
+  PaginationItem,
+  PaginationLast,
+  PaginationLink,
+  PaginationNext,
+  PaginationPrevious,
+} from '@/components/ui/pagination'
+
+export function Example() {
+  return (
+    <Pagination>
+      <PaginationContent>
+        <PaginationItem><PaginationFirst render={<a href="?page=1" />} /></PaginationItem>
+        <PaginationItem><PaginationPrevious render={<a href="?page=5" />} /></PaginationItem>
+        {getPaginationRange(6, 20, 2).map((item, i) => (
+          <PaginationItem key={item === 'ellipsis' ? \`el-\${i}\` : item}>
+            {item === 'ellipsis' ? (
+              <PaginationEllipsis />
+            ) : (
+              <PaginationLink isActive={item === 6} render={<a href={\`?page=\${item}\`} />}>
+                {item}
+              </PaginationLink>
+            )}
+          </PaginationItem>
+        ))}
+        <PaginationItem><PaginationNext render={<a href="?page=7" />} /></PaginationItem>
+        <PaginationItem><PaginationLast render={<a href="?page=20" />} /></PaginationItem>
+      </PaginationContent>
+    </Pagination>
+  )
+}`,
       },
     ],
   },
@@ -2298,7 +3092,159 @@ export function Example() {
   )
 }`,
     },
-    examples: [],
+    examples: [
+      {
+        id: 'icon-dots-and-statuses',
+        title: '图标节点、全部状态与自定义色',
+        description: 'TimelineDot 传入图标子元素切换为图标圆点；支持 5 种状态与 color 覆盖。',
+        render: () => (
+          <Timeline className="max-w-md">
+            <TimelineItem status="normal">
+              <TimelineConnector />
+              <TimelineDot><ShieldCheck size={12} weight="bold" /></TimelineDot>
+              <TimelineContent>
+                <TimelineTitle>安全扫描通过</TimelineTitle>
+                <TimelineDescription>零高危漏洞，镜像已签名</TimelineDescription>
+                <TimelineTime>11:05</TimelineTime>
+              </TimelineContent>
+            </TimelineItem>
+            <TimelineItem status="error">
+              <TimelineConnector />
+              <TimelineDot><WarningCircle size={12} weight="bold" /></TimelineDot>
+              <TimelineContent>
+                <TimelineTitle>压测节点超限</TimelineTitle>
+                <TimelineDescription>华南 2 号机 P99 超过 400ms</TimelineDescription>
+                <TimelineTime>10:42</TimelineTime>
+              </TimelineContent>
+            </TimelineItem>
+            <TimelineItem status="info">
+              <TimelineConnector />
+              <TimelineDot color="var(--glaze-lilac-500)"><Pulse size={12} weight="bold" /></TimelineDot>
+              <TimelineContent>
+                <TimelineTitle>切换流量镜像（自定义颜色）</TimelineTitle>
+                <TimelineTime>10:15</TimelineTime>
+              </TimelineContent>
+            </TimelineItem>
+            <TimelineItem status="disabled">
+              <TimelineConnector />
+              <TimelineDot />
+              <TimelineContent>
+                <TimelineTitle>旧版本已下线</TimelineTitle>
+                <TimelineTime>昨天</TimelineTime>
+              </TimelineContent>
+            </TimelineItem>
+          </Timeline>
+        ),
+        code: `import { Pulse, ShieldCheck, WarningCircle } from '@phosphor-icons/react'
+import {
+  Timeline,
+  TimelineConnector,
+  TimelineContent,
+  TimelineDescription,
+  TimelineDot,
+  TimelineItem,
+  TimelineTime,
+  TimelineTitle,
+} from '@/components/ui/timeline'
+
+export function Example() {
+  return (
+    <Timeline>
+      <TimelineItem status="normal">
+        <TimelineConnector />
+        <TimelineDot><ShieldCheck size={12} weight="bold" /></TimelineDot>
+        <TimelineContent>
+          <TimelineTitle>安全扫描通过</TimelineTitle>
+          <TimelineDescription>零高危漏洞，镜像已签名</TimelineDescription>
+          <TimelineTime>11:05</TimelineTime>
+        </TimelineContent>
+      </TimelineItem>
+      <TimelineItem status="error">
+        <TimelineConnector />
+        <TimelineDot><WarningCircle size={12} weight="bold" /></TimelineDot>
+        <TimelineContent>
+          <TimelineTitle>压测节点超限</TimelineTitle>
+          <TimelineTime>10:42</TimelineTime>
+        </TimelineContent>
+      </TimelineItem>
+      <TimelineItem status="info">
+        <TimelineConnector />
+        <TimelineDot color="var(--glaze-lilac-500)"><Pulse size={12} weight="bold" /></TimelineDot>
+        <TimelineContent>
+          <TimelineTitle>切换流量镜像</TimelineTitle>
+          <TimelineTime>10:15</TimelineTime>
+        </TimelineContent>
+      </TimelineItem>
+      <TimelineItem status="disabled">
+        <TimelineConnector />
+        <TimelineDot />
+        <TimelineContent>
+          <TimelineTitle>旧版本已下线</TimelineTitle>
+          <TimelineTime>昨天</TimelineTime>
+        </TimelineContent>
+      </TimelineItem>
+    </Timeline>
+  )
+}`,
+      },
+      {
+        id: 'on-tinted-tile',
+        title: '深色卡片适配',
+        surface: 'canvas',
+        render: () => (
+          <Tile tone="ink" className="w-full max-w-md p-5">
+            <Timeline>
+              <TimelineItem status="normal">
+                <TimelineConnector />
+                <TimelineDot />
+                <TimelineContent>
+                  <TimelineTitle>证书自动续签完成</TimelineTitle>
+                  <TimelineDescription>新证书有效期至 2027-12-20</TimelineDescription>
+                  <TimelineTime>03:00</TimelineTime>
+                </TimelineContent>
+              </TimelineItem>
+              <TimelineItem status="info">
+                <TimelineConnector />
+                <TimelineDot />
+                <TimelineContent>
+                  <TimelineTitle>触发定时巡检</TimelineTitle>
+                  <TimelineTime>02:45</TimelineTime>
+                </TimelineContent>
+              </TimelineItem>
+            </Timeline>
+          </Tile>
+        ),
+        code: `import { Tile } from '@/components/ui/tile'
+import {
+  Timeline,
+  TimelineConnector,
+  TimelineContent,
+  TimelineDescription,
+  TimelineDot,
+  TimelineItem,
+  TimelineTime,
+  TimelineTitle,
+} from '@/components/ui/timeline'
+
+export function Example() {
+  return (
+    <Tile tone="ink" className="p-5">
+      <Timeline>
+        <TimelineItem status="normal">
+          <TimelineConnector />
+          <TimelineDot />
+          <TimelineContent>
+            <TimelineTitle>证书自动续签完成</TimelineTitle>
+            <TimelineDescription>新证书有效期至 2027-12-20</TimelineDescription>
+            <TimelineTime>03:00</TimelineTime>
+          </TimelineContent>
+        </TimelineItem>
+      </Timeline>
+    </Tile>
+  )
+}`,
+      },
+    ],
   },
 
   stepper: {
@@ -2410,6 +3356,91 @@ export function Example() {
   )
 }`,
       },
+      {
+        id: 'hue-and-custom-indicator',
+        title: '色系、自定义图标与卡片适配',
+        description: '传 hue 指定步骤条强调色，StepperIndicator 支持自定义图标子元素。',
+        surface: 'canvas',
+        render: () => (
+          <div className="flex w-full max-w-xl flex-col gap-4">
+            <Tile tone="white" className="min-h-0 p-5">
+              <Stepper activeStep={1} orientation="horizontal" hue="mint">
+                <StepperItem step={0}>
+                  <StepperIndicator><Code size={14} weight="bold" /></StepperIndicator>
+                  <StepperSeparator />
+                  <StepperContent>
+                    <StepperTitle>构建镜像</StepperTitle>
+                  </StepperContent>
+                </StepperItem>
+                <StepperItem step={1}>
+                  <StepperIndicator><ShieldCheck size={14} weight="bold" /></StepperIndicator>
+                  <StepperSeparator />
+                  <StepperContent>
+                    <StepperTitle>安全检查</StepperTitle>
+                  </StepperContent>
+                </StepperItem>
+                <StepperItem step={2}>
+                  <StepperIndicator><Pulse size={14} weight="bold" /></StepperIndicator>
+                  <StepperSeparator />
+                  <StepperContent>
+                    <StepperTitle>上线观测</StepperTitle>
+                  </StepperContent>
+                </StepperItem>
+              </Stepper>
+            </Tile>
+            <Tile tone="sky" className="min-h-0 p-5">
+              <Stepper activeStep={2} orientation="horizontal">
+                <StepperItem step={0}>
+                  <StepperIndicator />
+                  <StepperSeparator />
+                  <StepperContent><StepperTitle>提交工单</StepperTitle></StepperContent>
+                </StepperItem>
+                <StepperItem step={1}>
+                  <StepperIndicator />
+                  <StepperSeparator />
+                  <StepperContent><StepperTitle>主管审批</StepperTitle></StepperContent>
+                </StepperItem>
+                <StepperItem step={2}>
+                  <StepperIndicator />
+                  <StepperSeparator />
+                  <StepperContent><StepperTitle>已发放权限</StepperTitle></StepperContent>
+                </StepperItem>
+              </Stepper>
+            </Tile>
+          </div>
+        ),
+        code: `import { Code, Pulse, ShieldCheck } from '@phosphor-icons/react'
+import {
+  Stepper,
+  StepperContent,
+  StepperIndicator,
+  StepperItem,
+  StepperSeparator,
+  StepperTitle,
+} from '@/components/ui/stepper'
+
+export function Example() {
+  return (
+    <Stepper activeStep={1} orientation="horizontal" hue="mint">
+      <StepperItem step={0}>
+        <StepperIndicator><Code size={14} weight="bold" /></StepperIndicator>
+        <StepperSeparator />
+        <StepperContent><StepperTitle>构建镜像</StepperTitle></StepperContent>
+      </StepperItem>
+      <StepperItem step={1}>
+        <StepperIndicator><ShieldCheck size={14} weight="bold" /></StepperIndicator>
+        <StepperSeparator />
+        <StepperContent><StepperTitle>安全检查</StepperTitle></StepperContent>
+      </StepperItem>
+      <StepperItem step={2}>
+        <StepperIndicator><Pulse size={14} weight="bold" /></StepperIndicator>
+        <StepperSeparator />
+        <StepperContent><StepperTitle>上线观测</StepperTitle></StepperContent>
+      </StepperItem>
+    </Stepper>
+  )
+}`,
+      },
     ],
   },
 
@@ -2464,6 +3495,108 @@ export function Example() {
   )
 }`,
     },
-    examples: [],
+    examples: [
+      {
+        id: 'with-checkboxes',
+        title: '复选框多选',
+        description: 'TreeViewCheckbox 阻止事件冒泡，勾选时不会触发节点展开或收起；hideIcon 隐藏默认文件图标。',
+        render: () => <TreeViewCheckboxesDemo />,
+        code: `import * as React from 'react'
+import {
+  TreeView,
+  TreeViewCheckbox,
+  TreeViewItem,
+  TreeViewItemContent,
+  TreeViewItemTrigger,
+} from '@/components/ui/tree-view'
+
+export function Example() {
+  const [checked, setChecked] = React.useState<Record<string, boolean>>({
+    'perm/read': true,
+    'perm/write': true,
+  })
+  return (
+    <TreeView defaultExpandedIds={['perm']}>
+      <TreeViewItem id="perm" branch>
+        <TreeViewItemTrigger>项目权限</TreeViewItemTrigger>
+        <TreeViewItemContent>
+          <TreeViewItem id="perm/read">
+            <TreeViewItemTrigger hideIcon>
+              <TreeViewCheckbox
+                checked={Boolean(checked['perm/read'])}
+                onCheckedChange={(v) => setChecked((p) => ({ ...p, 'perm/read': Boolean(v) }))}
+              />
+              <span>只读查看</span>
+            </TreeViewItemTrigger>
+          </TreeViewItem>
+          <TreeViewItem id="perm/write">
+            <TreeViewItemTrigger hideIcon>
+              <TreeViewCheckbox
+                checked={Boolean(checked['perm/write'])}
+                onCheckedChange={(v) => setChecked((p) => ({ ...p, 'perm/write': Boolean(v) }))}
+              />
+              <span>修改配置</span>
+            </TreeViewItemTrigger>
+          </TreeViewItem>
+        </TreeViewItemContent>
+      </TreeViewItem>
+    </TreeView>
+  )
+}`,
+      },
+      {
+        id: 'controlled-and-custom-icons',
+        title: '受控展开与自定义图标',
+        description: '通过 selectedId / expandedIds 受控管理选中与展开状态；icon 替换默认目录/文件图标。',
+        render: () => <TreeViewControlledDemo />,
+        code: `import * as React from 'react'
+import { FolderSimple, Pulse, ShieldCheck } from '@phosphor-icons/react'
+import { Button } from '@/components/ui/button'
+import { HueTag } from '@/components/ui/hue-tag'
+import {
+  TreeView,
+  TreeViewItem,
+  TreeViewItemContent,
+  TreeViewItemTrigger,
+} from '@/components/ui/tree-view'
+
+export function Example() {
+  const [selectedId, setSelectedId] = React.useState('svc/gateway')
+  const [expandedIds, setExpandedIds] = React.useState(['svc', 'svc/edge'])
+
+  return (
+    <div className="flex flex-col gap-3">
+      <div className="flex gap-2">
+        <Button size="sm" variant="secondary" onClick={() => setExpandedIds(['svc', 'svc/edge'])}>全部展开</Button>
+        <Button size="sm" variant="ghost" onClick={() => setExpandedIds([])}>全部收起</Button>
+      </div>
+      <TreeView
+        selectedId={selectedId}
+        onSelectedChange={setSelectedId}
+        expandedIds={expandedIds}
+        onExpandedChange={setExpandedIds}
+      >
+        <TreeViewItem id="svc" branch>
+          <TreeViewItemTrigger icon={<FolderSimple size={15} />}>集群服务</TreeViewItemTrigger>
+          <TreeViewItemContent>
+            <TreeViewItem id="svc/edge" branch>
+              <TreeViewItemTrigger icon={<Pulse size={15} />}>边缘接入层</TreeViewItemTrigger>
+              <TreeViewItemContent>
+                <TreeViewItem id="svc/gateway">
+                  <TreeViewItemTrigger icon={<ShieldCheck size={15} />}>
+                    <span>api-gateway</span>
+                    <HueTag hue="mint" size="xs" className="ml-auto">健康</HueTag>
+                  </TreeViewItemTrigger>
+                </TreeViewItem>
+              </TreeViewItemContent>
+            </TreeViewItem>
+          </TreeViewItemContent>
+        </TreeViewItem>
+      </TreeView>
+    </div>
+  )
+}`,
+      },
+    ],
   },
 }

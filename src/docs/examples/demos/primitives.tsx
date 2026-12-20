@@ -239,6 +239,85 @@ function RollingNumberInteractiveDemo() {
   )
 }
 
+function RollingNumberMountLocaleDemo() {
+  const [runKey, setRunKey] = React.useState(0)
+  return (
+    <div className="flex flex-col items-center gap-4">
+      <div className="flex flex-wrap items-baseline justify-center gap-8">
+        <div className="flex flex-col items-center gap-1">
+          <RollingNumber
+            key={`cn-${runKey}`}
+            value={48290}
+            animateOnMount
+            prefix="¥"
+            className="font-glaze-display text-[28px] font-bold text-glaze-n900"
+          />
+          <span className="text-[12px] text-glaze-n600">zh-CN · 挂载滚动</span>
+        </div>
+        <div className="flex flex-col items-center gap-1">
+          <RollingNumber
+            key={`us-${runKey}`}
+            value={1248500}
+            animateOnMount
+            locale="en-US"
+            format={{ style: 'currency', currency: 'USD', maximumFractionDigits: 0 }}
+            className="font-glaze-display text-[28px] font-bold text-glaze-n900"
+          />
+          <span className="text-[12px] text-glaze-n600">en-US · USD</span>
+        </div>
+        <div className="flex flex-col items-center gap-1">
+          <RollingNumber
+            key={`de-${runKey}`}
+            value={3640.5}
+            animateOnMount
+            locale="de-DE"
+            format={{ minimumFractionDigits: 2, maximumFractionDigits: 2 }}
+            suffix=" €"
+            className="font-glaze-display text-[28px] font-bold text-glaze-n900"
+          />
+          <span className="text-[12px] text-glaze-n600">de-DE</span>
+        </div>
+      </div>
+      <Button size="sm" variant="secondary" onClick={() => setRunKey((k) => k + 1)}>
+        重播入场动画
+      </Button>
+    </div>
+  )
+}
+
+function FeatureIconMotionDemo() {
+  const [hovered, setHovered] = React.useState(false)
+  return (
+    <div className="flex flex-wrap items-center justify-center gap-4">
+      <div
+        onMouseEnter={() => setHovered(true)}
+        onMouseLeave={() => setHovered(false)}
+        className="flex cursor-pointer items-center gap-3 rounded-inner bg-glaze-n25 px-4 py-3"
+      >
+        <FeatureIcon icon={RocketIcon} hue="coral" surface="tinted" size="md" hover={hovered} />
+        <div>
+          <div className="text-[13px] font-bold">受控联动</div>
+          <div className="text-[12px] text-glaze-n600">悬停整张卡片触发</div>
+        </div>
+      </div>
+      <div className="flex items-center gap-3 rounded-inner bg-glaze-n25 px-4 py-3">
+        <FeatureIcon icon={BellIcon} hue="sky" surface="tinted" size="md" trigger="hover" />
+        <div>
+          <div className="text-[13px] font-bold">trigger=&quot;hover&quot;</div>
+          <div className="text-[12px] text-glaze-n600">仅悬停图标本身</div>
+        </div>
+      </div>
+      <div className="flex items-center gap-3 rounded-inner bg-glaze-n25 px-4 py-3">
+        <FeatureIcon icon={WalletIcon} hue="peach" surface="tinted" size="md" trigger="none" />
+        <div>
+          <div className="text-[13px] font-bold">trigger=&quot;none&quot;</div>
+          <div className="text-[12px] text-glaze-n600">关闭悬停动效</div>
+        </div>
+      </div>
+    </div>
+  )
+}
+
 export const PRIMITIVES_DEMOS: Record<string, ComponentDemoGroup> = {
   grid: {
     hero: {
@@ -921,6 +1000,51 @@ export function Example() {
   )
 }`,
       },
+      {
+        id: 'tile-adaptation',
+        title: '不同底色与中性色',
+        description: '支持 hue="neutral"；在柔彩卡、深色卡内自动适配，也可通过 onTone 手动指定底色。',
+        surface: 'canvas',
+        minHeight: 170,
+        render: () => (
+          <div className="grid w-full max-w-xl grid-cols-1 gap-3 sm:grid-cols-3">
+            <Tile tone="white" className="p-4 min-h-0 flex-row items-center gap-3">
+              <ItemIcon hue="neutral"><Gear size={18} weight="duotone" /></ItemIcon>
+              <span className="text-[13px] font-semibold">中性底托</span>
+            </Tile>
+            <Tile tone="sky" className="p-4 min-h-0 flex-row items-center gap-3">
+              <ItemIcon hue="sky"><CloudCheck size={18} weight="duotone" /></ItemIcon>
+              <span className="text-[13px] font-semibold">同色柔彩卡</span>
+            </Tile>
+            <Tile tone="ink" className="p-4 min-h-0 flex-row items-center gap-3">
+              <ItemIcon hue="sky" onTone="ink"><Sparkle size={18} weight="duotone" /></ItemIcon>
+              <span className="text-[13px] font-semibold">深色卡</span>
+            </Tile>
+          </div>
+        ),
+        code: `import { CloudCheck, Gear, Sparkle } from '@phosphor-icons/react'
+import { ItemIcon } from '@/components/ui/item-icon'
+import { Tile } from '@/components/ui/tile'
+
+export function Example() {
+  return (
+    <div className="grid grid-cols-3 gap-3">
+      <Tile tone="white" className="p-4 flex-row items-center gap-3">
+        <ItemIcon hue="neutral"><Gear size={18} weight="duotone" /></ItemIcon>
+        <span>中性底托</span>
+      </Tile>
+      <Tile tone="sky" className="p-4 flex-row items-center gap-3">
+        <ItemIcon hue="sky"><CloudCheck size={18} weight="duotone" /></ItemIcon>
+        <span>同色柔彩卡</span>
+      </Tile>
+      <Tile tone="ink" className="p-4 flex-row items-center gap-3">
+        <ItemIcon hue="sky" onTone="ink"><Sparkle size={18} weight="duotone" /></ItemIcon>
+        <span>深色卡</span>
+      </Tile>
+    </div>
+  )
+}`,
+      },
     ],
   },
 
@@ -1122,6 +1246,30 @@ export function Example() {
   )
 }`,
       },
+      {
+        id: 'uncontrolled-disabled',
+        title: '非受控与禁用项',
+        description: '用 defaultValue 非受控使用，组合写法里给 SegmentedControlItem 设 disabled 禁用单项。',
+        minHeight: 150,
+        render: () => (
+          <SegmentedControl defaultValue="standard" aria-label="计费方案">
+            <SegmentedControlItem value="standard">标准版</SegmentedControlItem>
+            <SegmentedControlItem value="pro">专业版</SegmentedControlItem>
+            <SegmentedControlItem value="dedicated" disabled>独享版</SegmentedControlItem>
+          </SegmentedControl>
+        ),
+        code: `import { SegmentedControl, SegmentedControlItem } from '@/components/ui/segmented-control'
+
+export function Example() {
+  return (
+    <SegmentedControl defaultValue="standard" aria-label="计费方案">
+      <SegmentedControlItem value="standard">标准版</SegmentedControlItem>
+      <SegmentedControlItem value="pro">专业版</SegmentedControlItem>
+      <SegmentedControlItem value="dedicated" disabled>独享版</SegmentedControlItem>
+    </SegmentedControl>
+  )
+}`,
+      },
     ],
   },
 
@@ -1279,6 +1427,36 @@ export function Example() {
   )
 }`,
       },
+      {
+        id: 'motion-and-hover',
+        title: '悬停动效触发与联动',
+        description: 'trigger 控制触发时机，hover 可由父级卡片悬停状态受控驱动。',
+        minHeight: 170,
+        render: () => <FeatureIconMotionDemo />,
+        code: `import * as React from 'react'
+import { BellIcon } from '@/components/icons/bell'
+import { RocketIcon } from '@/components/icons/rocket'
+import { WalletIcon } from '@/components/icons/wallet'
+import { FeatureIcon } from '@/components/ui/feature-icon'
+
+export function Example() {
+  const [hovered, setHovered] = React.useState(false)
+  return (
+    <div className="flex flex-wrap items-center gap-4">
+      <div
+        onMouseEnter={() => setHovered(true)}
+        onMouseLeave={() => setHovered(false)}
+        className="flex cursor-pointer items-center gap-3 rounded-inner bg-glaze-n25 px-4 py-3"
+      >
+        <FeatureIcon icon={RocketIcon} hue="coral" surface="tinted" hover={hovered} />
+        <span>受控联动</span>
+      </div>
+      <FeatureIcon icon={BellIcon} hue="sky" surface="tinted" trigger="hover" />
+      <FeatureIcon icon={WalletIcon} hue="peach" surface="tinted" trigger="none" />
+    </div>
+  )
+}`,
+      },
     ],
   },
 
@@ -1308,6 +1486,49 @@ export function Example() {
 }`,
     },
     examples: [
+      {
+        id: 'shapes-and-text',
+        title: '形状与多行文本',
+        description: 'shape 支持 pill、box、circle、tile；SkeletonText 自动缩短最后一行。',
+        render: () => (
+          <div className="flex w-full max-w-md flex-col gap-5">
+            <div className="flex flex-wrap items-center gap-4">
+              <div className="flex flex-col items-center gap-1.5">
+                <Skeleton shape="pill" className="h-6 w-20" />
+                <span className="text-[11px] text-glaze-n600">pill</span>
+              </div>
+              <div className="flex flex-col items-center gap-1.5">
+                <Skeleton shape="box" className="h-12 w-24" />
+                <span className="text-[11px] text-glaze-n600">box</span>
+              </div>
+              <div className="flex flex-col items-center gap-1.5">
+                <Skeleton shape="circle" className="h-12 w-12" />
+                <span className="text-[11px] text-glaze-n600">circle</span>
+              </div>
+              <div className="flex flex-col items-center gap-1.5">
+                <Skeleton shape="tile" className="h-14 w-28" />
+                <span className="text-[11px] text-glaze-n600">tile</span>
+              </div>
+            </div>
+            <SkeletonText lines={3} />
+          </div>
+        ),
+        code: `import { Skeleton, SkeletonText } from '@/components/ui/skeleton'
+
+export function Example() {
+  return (
+    <div className="flex flex-col gap-5">
+      <div className="flex items-center gap-4">
+        <Skeleton shape="pill" className="h-6 w-20" />
+        <Skeleton shape="box" className="h-12 w-24" />
+        <Skeleton shape="circle" className="h-12 w-12" />
+        <Skeleton shape="tile" className="h-14 w-28" />
+      </div>
+      <SkeletonText lines={3} />
+    </div>
+  )
+}`,
+      },
       {
         id: 'shimmer-and-tiles',
         title: '扫光与卡片适配',
@@ -1389,11 +1610,104 @@ export function Example() {
             <EmptyStateDescription>换个关键词试试</EmptyStateDescription>
           </EmptyState>
         ),
-        code: `<EmptyState size="sm" surface="soft">
-  <EmptyStateIcon icon={SparklesIcon} hue="periwinkle" />
-  <EmptyStateTitle>没有匹配的结果</EmptyStateTitle>
-  <EmptyStateDescription>换个关键词试试</EmptyStateDescription>
-</EmptyState>`,
+        code: `import { SparklesIcon } from '@/components/icons/sparkles'
+import {
+  EmptyState,
+  EmptyStateDescription,
+  EmptyStateIcon,
+  EmptyStateTitle,
+} from '@/components/ui/empty-state'
+
+export function Example() {
+  return (
+    <EmptyState size="sm" surface="soft">
+      <EmptyStateIcon icon={SparklesIcon} hue="periwinkle" />
+      <EmptyStateTitle>没有匹配的结果</EmptyStateTitle>
+      <EmptyStateDescription>换个关键词试试</EmptyStateDescription>
+    </EmptyState>
+  )
+}`,
+      },
+      {
+        id: 'large-and-default-icon',
+        title: '整页尺寸与自定义图标',
+        description: 'size="lg" 用于整页空状态；EmptyStateIcon 不传 icon 时显示默认收件箱图标，也可直接传 children。',
+        render: () => (
+          <div className="grid w-full max-w-2xl grid-cols-1 gap-4 sm:grid-cols-2">
+            <EmptyState size="lg" surface="soft">
+              <EmptyStateIcon hue="mint" surface="circle" />
+              <EmptyStateTitle>收件箱已清空</EmptyStateTitle>
+              <EmptyStateDescription>所有待审批工单均已处理完成</EmptyStateDescription>
+            </EmptyState>
+            <EmptyState size="md" surface="soft">
+              <EmptyStateIcon hue="peach">
+                <Bell size={22} weight="duotone" />
+              </EmptyStateIcon>
+              <EmptyStateTitle>暂无告警记录</EmptyStateTitle>
+              <EmptyStateDescription>过去 24 小时内各节点运行平稳</EmptyStateDescription>
+            </EmptyState>
+          </div>
+        ),
+        code: `import { Bell } from '@phosphor-icons/react'
+import {
+  EmptyState,
+  EmptyStateDescription,
+  EmptyStateIcon,
+  EmptyStateTitle,
+} from '@/components/ui/empty-state'
+
+export function Example() {
+  return (
+    <div className="grid grid-cols-2 gap-4">
+      <EmptyState size="lg" surface="soft">
+        <EmptyStateIcon hue="mint" surface="circle" />
+        <EmptyStateTitle>收件箱已清空</EmptyStateTitle>
+        <EmptyStateDescription>所有待审批工单均已处理完成</EmptyStateDescription>
+      </EmptyState>
+      <EmptyState size="md" surface="soft">
+        <EmptyStateIcon hue="peach">
+          <Bell size={22} weight="duotone" />
+        </EmptyStateIcon>
+        <EmptyStateTitle>暂无告警记录</EmptyStateTitle>
+        <EmptyStateDescription>过去 24 小时内各节点运行平稳</EmptyStateDescription>
+      </EmptyState>
+    </div>
+  )
+}`,
+      },
+      {
+        id: 'in-tile',
+        title: '深色卡片适配',
+        surface: 'canvas',
+        render: () => (
+          <Tile tone="ink" className="w-full max-w-sm">
+            <EmptyState size="sm">
+              <EmptyStateIcon icon={DatabaseIcon} hue="sky" surface="soft" />
+              <EmptyStateTitle>尚未接入数据源</EmptyStateTitle>
+              <EmptyStateDescription>连接集群后将在此展示实时指标</EmptyStateDescription>
+            </EmptyState>
+          </Tile>
+        ),
+        code: `import { DatabaseIcon } from '@/components/icons/database'
+import {
+  EmptyState,
+  EmptyStateDescription,
+  EmptyStateIcon,
+  EmptyStateTitle,
+} from '@/components/ui/empty-state'
+import { Tile } from '@/components/ui/tile'
+
+export function Example() {
+  return (
+    <Tile tone="ink" className="max-w-sm">
+      <EmptyState size="sm">
+        <EmptyStateIcon icon={DatabaseIcon} hue="sky" surface="soft" />
+        <EmptyStateTitle>尚未接入数据源</EmptyStateTitle>
+        <EmptyStateDescription>连接集群后将在此展示实时指标</EmptyStateDescription>
+      </EmptyState>
+    </Tile>
+  )
+}`,
       },
     ],
   },
@@ -1432,25 +1746,94 @@ export function Example() {
     },
     examples: [
       {
+        id: 'variants-and-sizes',
+        title: '外观与尺寸',
+        description: 'variant 支持 soft、raised、ghost；size 支持 sm 和 md。',
+        minHeight: 160,
+        render: () => (
+          <div className="flex flex-col items-center gap-4">
+            <div className="flex flex-wrap items-center gap-5">
+              <div className="flex items-center gap-2">
+                <Kbd variant="soft">⌘</Kbd>
+                <Kbd variant="soft">S</Kbd>
+                <span className="text-[12px] text-glaze-n600">soft</span>
+              </div>
+              <div className="flex items-center gap-2">
+                <Kbd variant="raised">⌘</Kbd>
+                <Kbd variant="raised">Enter</Kbd>
+                <span className="text-[12px] text-glaze-n600">raised</span>
+              </div>
+              <div className="flex items-center gap-2">
+                <Kbd variant="ghost">Esc</Kbd>
+                <span className="text-[12px] text-glaze-n600">ghost</span>
+              </div>
+            </div>
+            <div className="flex items-center gap-4">
+              <KbdGroup>
+                <Kbd size="sm">⌥</Kbd>
+                <Kbd size="sm">Tab</Kbd>
+              </KbdGroup>
+              <KbdGroup>
+                <Kbd size="md">⌥</Kbd>
+                <Kbd size="md">Tab</Kbd>
+              </KbdGroup>
+            </div>
+          </div>
+        ),
+        code: `import { Kbd, KbdGroup } from '@/components/ui/kbd'
+
+export function Example() {
+  return (
+    <div className="flex flex-wrap items-center gap-4">
+      <KbdGroup>
+        <Kbd variant="soft" size="sm">⌘</Kbd>
+        <Kbd variant="soft" size="sm">S</Kbd>
+      </KbdGroup>
+      <KbdGroup>
+        <Kbd variant="raised" size="md">⌘</Kbd>
+        <Kbd variant="raised" size="md">Enter</Kbd>
+      </KbdGroup>
+      <Kbd variant="ghost">Esc</Kbd>
+    </div>
+  )
+}`,
+      },
+      {
         id: 'in-tile',
         title: '卡片内自动适配',
         surface: 'canvas',
         render: () => (
-          <Tile size="w" tone="ink" className="min-h-0 flex-row items-center justify-between py-4">
-            <span className="text-[14px] font-semibold">快速打开命令面板</span>
-            <KbdGroup>
-              <Kbd size="md">⌘</Kbd>
-              <Kbd size="md">K</Kbd>
-            </KbdGroup>
-          </Tile>
+          <div className="grid w-full max-w-xl grid-cols-1 gap-3 sm:grid-cols-2">
+            <Tile tone="sky" className="min-h-0 flex-row items-center justify-between py-4">
+              <span className="text-[14px] font-semibold">切换视图</span>
+              <KbdGroup>
+                <Kbd size="md">G</Kbd>
+                <Kbd size="md">L</Kbd>
+              </KbdGroup>
+            </Tile>
+            <Tile tone="ink" className="min-h-0 flex-row items-center justify-between py-4">
+              <span className="text-[14px] font-semibold">命令面板</span>
+              <KbdGroup>
+                <Kbd size="md">⌘</Kbd>
+                <Kbd size="md">K</Kbd>
+              </KbdGroup>
+            </Tile>
+          </div>
         ),
-        code: `<Tile size="w" tone="ink">
-  <span>快速打开命令面板</span>
-  <KbdGroup>
-    <Kbd size="md">⌘</Kbd>
-    <Kbd size="md">K</Kbd>
-  </KbdGroup>
-</Tile>`,
+        code: `import { Kbd, KbdGroup } from '@/components/ui/kbd'
+import { Tile } from '@/components/ui/tile'
+
+export function Example() {
+  return (
+    <Tile tone="ink" className="min-h-0 flex-row items-center justify-between py-4">
+      <span>命令面板</span>
+      <KbdGroup>
+        <Kbd size="md">⌘</Kbd>
+        <Kbd size="md">K</Kbd>
+      </KbdGroup>
+    </Tile>
+  )
+}`,
       },
     ],
   },
@@ -1499,12 +1882,68 @@ export function Example() {
             </div>
           )
         },
-        code: `<RollingNumber
-  value={rate}
-  suffix="%"
-  colorByTrend
-  format={{ minimumFractionDigits: 2, maximumFractionDigits: 2 }}
-/>`,
+        code: `import * as React from 'react'
+import { Button } from '@/components/ui/button'
+import { RollingNumber } from '@/components/ui/rolling-number'
+
+export function Example() {
+  const [rate, setRate] = React.useState(99.82)
+  return (
+    <div className="flex items-center gap-4">
+      <RollingNumber
+        value={rate}
+        suffix="%"
+        colorByTrend
+        format={{ minimumFractionDigits: 2, maximumFractionDigits: 2 }}
+        className="font-glaze-display text-[28px] font-bold"
+      />
+      <Button size="sm" variant="secondary" onClick={() => setRate((v) => Number((v + 0.12).toFixed(2)))}>
+        +0.12%
+      </Button>
+      <Button size="sm" variant="secondary" onClick={() => setRate((v) => Number((v - 0.18).toFixed(2)))}>
+        -0.18%
+      </Button>
+    </div>
+  )
+}`,
+      },
+      {
+        id: 'mount-and-locale',
+        title: '挂载动画与地区格式',
+        description: 'animateOnMount 首次挂载时从 0 滚动到目标值，locale 指定千分位与货币格式。',
+        render: () => <RollingNumberMountLocaleDemo />,
+        code: `import * as React from 'react'
+import { Button } from '@/components/ui/button'
+import { RollingNumber } from '@/components/ui/rolling-number'
+
+export function Example() {
+  const [runKey, setRunKey] = React.useState(0)
+  return (
+    <div className="flex flex-col items-center gap-4">
+      <div className="flex items-baseline gap-8">
+        <RollingNumber key={\`cn-\${runKey}\`} value={48290} animateOnMount prefix="¥" />
+        <RollingNumber
+          key={\`us-\${runKey}\`}
+          value={1248500}
+          animateOnMount
+          locale="en-US"
+          format={{ style: 'currency', currency: 'USD', maximumFractionDigits: 0 }}
+        />
+        <RollingNumber
+          key={\`de-\${runKey}\`}
+          value={3640.5}
+          animateOnMount
+          locale="de-DE"
+          format={{ minimumFractionDigits: 2, maximumFractionDigits: 2 }}
+          suffix=" €"
+        />
+      </div>
+      <Button size="sm" variant="secondary" onClick={() => setRunKey((k) => k + 1)}>
+        重播入场动画
+      </Button>
+    </div>
+  )
+}`,
       },
     ],
   },
@@ -1554,7 +1993,158 @@ export function Example() {
   )
 }`,
     },
-    examples: [],
+    examples: [
+      {
+        id: 'grid-layout',
+        title: '双列网格布局',
+        description: 'layout="grid" 在桌面端排成两列，适合紧凑的参数概览。',
+        render: () => (
+          <KeyValueList layout="grid" className="max-w-xl">
+            <KeyValueItem>
+              <KeyValueLabel>实例规格</KeyValueLabel>
+              <KeyValueValue>8C · 32 GB</KeyValueValue>
+            </KeyValueItem>
+            <KeyValueItem>
+              <KeyValueLabel>内网地址</KeyValueLabel>
+              <KeyValueValue mono copyValue="10.24.0.18">10.24.0.18</KeyValueValue>
+            </KeyValueItem>
+            <KeyValueItem>
+              <KeyValueLabel>运行状态</KeyValueLabel>
+              <KeyValueValue><StatusPill size="sm" status="normal">运行中</StatusPill></KeyValueValue>
+            </KeyValueItem>
+            <KeyValueItem>
+              <KeyValueLabel>到期时间</KeyValueLabel>
+              <KeyValueValue>2027-06-30</KeyValueValue>
+            </KeyValueItem>
+          </KeyValueList>
+        ),
+        code: `import {
+  KeyValueItem,
+  KeyValueLabel,
+  KeyValueList,
+  KeyValueValue,
+} from '@/components/ui/key-value-list'
+import { StatusPill } from '@/components/ui/status-pill'
+
+export function Example() {
+  return (
+    <KeyValueList layout="grid">
+      <KeyValueItem>
+        <KeyValueLabel>实例规格</KeyValueLabel>
+        <KeyValueValue>8C · 32 GB</KeyValueValue>
+      </KeyValueItem>
+      <KeyValueItem>
+        <KeyValueLabel>内网地址</KeyValueLabel>
+        <KeyValueValue mono copyValue="10.24.0.18">10.24.0.18</KeyValueValue>
+      </KeyValueItem>
+      <KeyValueItem>
+        <KeyValueLabel>运行状态</KeyValueLabel>
+        <KeyValueValue><StatusPill size="sm" status="normal">运行中</StatusPill></KeyValueValue>
+      </KeyValueItem>
+      <KeyValueItem>
+        <KeyValueLabel>到期时间</KeyValueLabel>
+        <KeyValueValue>2027-06-30</KeyValueValue>
+      </KeyValueItem>
+    </KeyValueList>
+  )
+}`,
+      },
+      {
+        id: 'secret-options',
+        title: '密钥前缀与只读脱敏',
+        description: 'visiblePrefix 调整明文保留位数；copyable={false} 隐藏复制按钮。',
+        render: () => (
+          <KeyValueList className="max-w-md">
+            <KeyValueItem>
+              <KeyValueLabel>Access Token</KeyValueLabel>
+              <KeyValueSecret value="sk_live_4e8f9a1c2d7b6031aa9f" visiblePrefix={12} />
+            </KeyValueItem>
+            <KeyValueItem>
+              <KeyValueLabel>恢复码（禁复制）</KeyValueLabel>
+              <KeyValueSecret value="RCV-9284-7710-3351" visiblePrefix={4} copyable={false} />
+            </KeyValueItem>
+          </KeyValueList>
+        ),
+        code: `import {
+  KeyValueItem,
+  KeyValueLabel,
+  KeyValueList,
+  KeyValueSecret,
+} from '@/components/ui/key-value-list'
+
+export function Example() {
+  return (
+    <KeyValueList>
+      <KeyValueItem>
+        <KeyValueLabel>Access Token</KeyValueLabel>
+        <KeyValueSecret value="sk_live_4e8f9a1c2d7b6031aa9f" visiblePrefix={12} />
+      </KeyValueItem>
+      <KeyValueItem>
+        <KeyValueLabel>恢复码</KeyValueLabel>
+        <KeyValueSecret value="RCV-9284-7710-3351" visiblePrefix={4} copyable={false} />
+      </KeyValueItem>
+    </KeyValueList>
+  )
+}`,
+      },
+      {
+        id: 'in-tile',
+        title: '卡片内自动适配',
+        surface: 'canvas',
+        render: () => (
+          <div className="grid w-full max-w-xl grid-cols-1 gap-3 sm:grid-cols-2">
+            <Tile tone="sky" className="min-h-0 p-5">
+              <KeyValueList>
+                <KeyValueItem>
+                  <KeyValueLabel>可用区</KeyValueLabel>
+                  <KeyValueValue>华东 2（上海）</KeyValueValue>
+                </KeyValueItem>
+                <KeyValueItem>
+                  <KeyValueLabel>副本数</KeyValueLabel>
+                  <KeyValueValue>3 / 3</KeyValueValue>
+                </KeyValueItem>
+              </KeyValueList>
+            </Tile>
+            <Tile tone="ink" className="min-h-0 p-5">
+              <KeyValueList>
+                <KeyValueItem>
+                  <KeyValueLabel>构建版本</KeyValueLabel>
+                  <KeyValueValue mono>v2.14.3</KeyValueValue>
+                </KeyValueItem>
+                <KeyValueItem>
+                  <KeyValueLabel>镜像摘要</KeyValueLabel>
+                  <KeyValueValue mono>sha256:9f2a…c1</KeyValueValue>
+                </KeyValueItem>
+              </KeyValueList>
+            </Tile>
+          </div>
+        ),
+        code: `import {
+  KeyValueItem,
+  KeyValueLabel,
+  KeyValueList,
+  KeyValueValue,
+} from '@/components/ui/key-value-list'
+import { Tile } from '@/components/ui/tile'
+
+export function Example() {
+  return (
+    <Tile tone="ink" className="p-5">
+      <KeyValueList>
+        <KeyValueItem>
+          <KeyValueLabel>构建版本</KeyValueLabel>
+          <KeyValueValue mono>v2.14.3</KeyValueValue>
+        </KeyValueItem>
+        <KeyValueItem>
+          <KeyValueLabel>镜像摘要</KeyValueLabel>
+          <KeyValueValue mono>sha256:9f2a…c1</KeyValueValue>
+        </KeyValueItem>
+      </KeyValueList>
+    </Tile>
+  )
+}`,
+      },
+    ],
   },
 
   'json-viewer': {
@@ -1585,7 +2175,88 @@ export function Example() {
   )
 }`,
     },
-    examples: [],
+    examples: [
+      {
+        id: 'expand-depth-and-root',
+        title: '展开深度与根节点名',
+        description: 'defaultExpandDepth 控制初始展开层级，rootName 显示最外层键名；悬停任意节点可复制 JSONPath。',
+        render: () => (
+          <div className="flex w-full max-w-lg flex-col gap-3">
+            <JsonViewer
+              rootName="payload"
+              defaultExpandDepth={1}
+              data={{
+                requestId: 'req_01J9X4K2',
+                status: 200,
+                pagination: { page: 1, pageSize: 20, total: 148 },
+                items: [
+                  { id: 'ord_101', amount: 299, paid: true },
+                  { id: 'ord_102', amount: 520, paid: false },
+                ],
+              }}
+            />
+          </div>
+        ),
+        code: `import { JsonViewer } from '@/components/ui/json-viewer'
+
+export function Example() {
+  return (
+    <JsonViewer
+      rootName="payload"
+      defaultExpandDepth={1}
+      data={{
+        requestId: 'req_01J9X4K2',
+        status: 200,
+        pagination: { page: 1, pageSize: 20, total: 148 },
+        items: [
+          { id: 'ord_101', amount: 299, paid: true },
+          { id: 'ord_102', amount: 520, paid: false },
+        ],
+      }}
+    />
+  )
+}`,
+      },
+      {
+        id: 'white-surface',
+        title: '白色底面与全折叠',
+        description: '放在页面背景或彩色卡片上用 surface="white"；defaultExpandDepth={0} 默认收起全部层级。',
+        surface: 'canvas',
+        render: () => (
+          <JsonViewer
+            className="max-w-lg"
+            surface="white"
+            rootName="config"
+            defaultExpandDepth={0}
+            data={{
+              region: 'cn-shanghai',
+              retries: 3,
+              tls: true,
+              fallback: null,
+              endpoints: ['https://a.example.com', 'https://b.example.com'],
+            }}
+          />
+        ),
+        code: `import { JsonViewer } from '@/components/ui/json-viewer'
+
+export function Example() {
+  return (
+    <JsonViewer
+      surface="white"
+      rootName="config"
+      defaultExpandDepth={0}
+      data={{
+        region: 'cn-shanghai',
+        retries: 3,
+        tls: true,
+        fallback: null,
+        endpoints: ['https://a.example.com', 'https://b.example.com'],
+      }}
+    />
+  )
+}`,
+      },
+    ],
   },
 
 }
