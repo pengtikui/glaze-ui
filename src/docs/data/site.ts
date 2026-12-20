@@ -191,15 +191,15 @@ export const CARD_DOMAIN_CATEGORIES = [
 
 export const BLOCK_CATEGORIES = [
   { id: 'all', title: '全部', en: 'All' },
-  { id: 'auth', title: '登录', en: 'Auth & Security' },
-  { id: 'dashboard', title: '数据', en: 'Dashboard & Data' },
-  { id: 'workspace', title: '协作', en: 'Workspace & Booking' },
-  { id: 'ai', title: 'AI', en: 'AI Workbench' },
-  { id: 'settings', title: '设置', en: 'Settings & Team' },
-  { id: 'commerce', title: '定价', en: 'Pricing & Billing' },
-  { id: 'ops', title: '运维', en: 'Ops & Topology' },
-  { id: 'dnd', title: '拖拽', en: 'Drag & Drop' },
-  { id: 'finance', title: '金融', en: 'Finance & Markets' },
+  { id: 'auth', title: '登录与引导', en: 'Auth & Onboarding' },
+  { id: 'dashboard', title: '数据与分析', en: 'Analytics & Data' },
+  { id: 'workspace', title: '协作与项目', en: 'Workspace & Projects' },
+  { id: 'ai', title: 'AI 工作台', en: 'AI & Agents' },
+  { id: 'ops', title: '运维与工程', en: 'Ops & Engineering' },
+  { id: 'settings', title: '设置与安全', en: 'Settings & Admin' },
+  { id: 'commerce', title: '商业与交易', en: 'Commerce & Billing' },
+  { id: 'finance', title: '金融与资产', en: 'Finance & Markets' },
+  { id: 'social', title: '社交与内容', en: 'Social & Marketing' },
 ] as const
 
 export const PAGE_CATEGORIES = [

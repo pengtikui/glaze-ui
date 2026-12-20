@@ -1,0 +1,637 @@
+import * as React from 'react'
+import {
+  Buildings,
+  CreditCard,
+  LockSimple,
+  Minus,
+  Plus,
+  QrCode,
+  ShoppingBag,
+  Tag,
+  Trash,
+  X,
+} from '@phosphor-icons/react'
+import { cn } from 'cn'
+import { CheckIcon } from '@/components/icons/check'
+import { Button } from '@/components/ui/button'
+import { FeatureIcon } from '@/components/ui/feature-icon'
+import { Field, FieldLabel } from '@/components/ui/field'
+import { HueTag } from '@/components/ui/hue-tag'
+import { Input } from '@/components/ui/input'
+import { ItemIcon } from '@/components/ui/item-icon'
+import { RollingNumber } from '@/components/ui/rolling-number'
+import { Separator } from '@/components/ui/separator'
+import { StatusPill } from '@/components/ui/status-pill'
+import { Textarea } from '@/components/ui/textarea'
+import { Tile } from '@/components/ui/tile'
+import { useToast } from '@/components/ui/toast'
+import { PRESS_CLASS } from '@/lib/motion'
+import type { Hue } from '@/lib/tokens'
+
+export interface CommerceCheckoutFlowBlockProps
+  extends Omit<React.ComponentProps<'section'>, 'title' | 'onSelect' | 'onSubmit' | 'onChange'> {
+  /** 区块标题 */
+  title?: string
+  /** 区块副标题 */
+  subtitle?: string
+  /** 初始购物车商品列表 */
+  items?: CheckoutCartItem[]
+  /** 初始收货与账单地址 */
+  defaultAddress?: CheckoutAddress
+  /** 初始支付方式 */
+  defaultPaymentMethod?: CheckoutPaymentMethod
+  /** 税率（0–1），默认 0.06 */
+  taxRate?: number
+  /** 有效优惠码（默认 `GLAZE20`，享 8 折） */
+  promoCode?: string
+  /** 优惠码折扣比例（0–1），默认 0.2 */
+  promoDiscountRate?: number
+  /** 提交订单成功后触发 */
+  onCheckout?: (payload: CheckoutOrderPayload) => void
+}
+
+export type CheckoutPaymentMethod = 'card' | 'digital' | 'wire'
+
+export interface CheckoutCartItem {
+  /** 商品唯一标识 */
+  id: string
+  /** 商品或套餐名称 */
+  name: string
+  /** 规格或计费周期说明 */
+  spec: string
+  /** 单价（元） */
+  price: number
+  /** 购买数量 */
+  quantity: number
+  /** 图标色系 */
+  hue: Hue
+}
+
+export interface CheckoutAddress {
+  /** 收件人或联系人 */
+  recipient: string
+  /** 联系电话 */
+  phone: string
+  /** 账单接收邮箱 */
+  email: string
+  /** 收货或开票地址 */
+  street: string
+  /** 订单备注或发票抬头 */
+  note?: string
+}
+
+export interface CheckoutOrderPayload {
+  /** 生成的订单号 */
+  orderNo: string
+  /** 商品明细 */
+  items: CheckoutCartItem[]
+  /** 收货与账单信息 */
+  address: CheckoutAddress
+  /** 选中的支付方式 */
+  paymentMethod: CheckoutPaymentMethod
+  /** 已应用的优惠码 */
+  appliedPromo?: string
+  /** 商品小计 */
+  subtotal: number
+  /** 优惠抵扣金额 */
+  discount: number
+  /** 税额 */
+  tax: number
+  /** 实付总额 */
+  total: number
+}
+
+const DEFAULT_ITEMS: CheckoutCartItem[] = [
+  {
+    id: 'plan-team-pro',
+    name: '团队专业版年付席位',
+    spec: '含无限项目 · 审计日志 · 优先响应',
+    price: 1680,
+    quantity: 2,
+    hue: 'periwinkle',
+  },
+  {
+    id: 'addon-ai-pack',
+    name: '推理额度加速包',
+    spec: '500 万 Token / 月 · 跨工作区共享',
+    price: 490,
+    quantity: 1,
+    hue: 'sky',
+  },
+  {
+    id: 'kit-hardware-key',
+    name: 'FIDO2 企业安全密钥',
+    spec: 'USB-C + NFC · 顺丰次日达',
+    price: 360,
+    quantity: 1,
+    hue: 'mint',
+  },
+]
+
+const DEFAULT_ADDRESS: CheckoutAddress = {
+  recipient: '沈知行',
+  phone: '138-0013-8420',
+  email: 'billing@starlight.cn',
+  street: '上海市徐汇区漕河泾开发区桂平路 418 号 A 座 12 层',
+  note: '开具增值税电子专用发票 · 抬头：星芒科技有限公司',
+}
+
+const PAYMENT_OPTIONS: {
+  id: CheckoutPaymentMethod
+  label: string
+  hint: string
+  icon: React.ComponentType<{ size?: number; weight?: 'bold' | 'duotone' }>
+}[] = [
+  { id: 'card', label: '银行卡', hint: 'Visa / 银联 / 企业信用卡', icon: CreditCard },
+  { id: 'digital', label: '微信 / 支付宝', hint: '扫码即时到账', icon: QrCode },
+  { id: 'wire', label: '对公转账', hint: '生成专属对公收款账号', icon: Buildings },
+]
+
+export function CommerceCheckoutFlowBlock({
+  title = '确认订单与支付',
+  subtitle,
+  items: initialItems = DEFAULT_ITEMS,
+  defaultAddress = DEFAULT_ADDRESS,
+  defaultPaymentMethod = 'card',
+  taxRate = 0.06,
+  promoCode = 'GLAZE20',
+  promoDiscountRate = 0.2,
+  onCheckout,
+  className,
+  ...props
+}: CommerceCheckoutFlowBlockProps) {
+  const toast = useToast()
+  const [items, setItems] = React.useState<CheckoutCartItem[]>(initialItems)
+  const [address, setAddress] = React.useState<CheckoutAddress>(defaultAddress)
+  const [paymentMethod, setPaymentMethod] =
+    React.useState<CheckoutPaymentMethod>(defaultPaymentMethod)
+  const [cardLast4, setCardLast4] = React.useState('4242 8810 2026 9012')
+  const [promoInput, setPromoInput] = React.useState('')
+  const [appliedPromo, setAppliedPromo] = React.useState<string | null>(null)
+  const [promoError, setPromoError] = React.useState<string | null>(null)
+  const [submittedOrder, setSubmittedOrder] = React.useState<CheckoutOrderPayload | null>(null)
+
+  const totalCount = React.useMemo(
+    () => items.reduce((sum, item) => sum + item.quantity, 0),
+    [items],
+  )
+
+  const subtotal = React.useMemo(
+    () => items.reduce((sum, item) => sum + item.price * item.quantity, 0),
+    [items],
+  )
+
+  const discount = React.useMemo(
+    () => (appliedPromo ? Math.round(subtotal * promoDiscountRate) : 0),
+    [appliedPromo, subtotal, promoDiscountRate],
+  )
+
+  const taxable = Math.max(0, subtotal - discount)
+  const tax = Math.round(taxable * taxRate)
+  const total = taxable + tax
+
+  const updateQty = (id: string, delta: number) => {
+    setItems((prev) =>
+      prev
+        .map((item) =>
+          item.id === id ? { ...item, quantity: Math.max(0, item.quantity + delta) } : item,
+        )
+        .filter((item) => item.quantity > 0),
+    )
+  }
+
+  const removeItem = (id: string) => {
+    setItems((prev) => prev.filter((item) => item.id !== id))
+    toast({ title: '已从清单移除商品', status: 'info' })
+  }
+
+  const handleApplyPromo = (e: React.FormEvent) => {
+    e.preventDefault()
+    const normalized = promoInput.trim().toUpperCase()
+    if (!normalized) return
+    if (normalized === promoCode.toUpperCase()) {
+      setAppliedPromo(normalized)
+      setPromoError(null)
+      setPromoInput('')
+      toast({
+        title: `优惠码 ${normalized} 已生效`,
+        description: `订单享 ${Math.round((1 - promoDiscountRate) * 10)} 折优惠`,
+        status: 'normal',
+      })
+    } else {
+      setPromoError(`无效优惠码，请试试 ${promoCode}`)
+      toast({ title: '优惠码不可用', description: `可输入 ${promoCode} 享 8 折`, status: 'warning' })
+    }
+  }
+
+  const handleSubmitOrder = () => {
+    if (items.length === 0) {
+      toast({ title: '请先保留至少一件商品', status: 'warning' })
+      return
+    }
+    if (!address.recipient.trim() || !address.street.trim()) {
+      toast({ title: '请补全收件人与地址信息', status: 'warning' })
+      return
+    }
+    const orderNo = `ORD-2026-${String(Math.floor(100000 + Math.random() * 900000))}`
+    const payload: CheckoutOrderPayload = {
+      orderNo,
+      items,
+      address,
+      paymentMethod,
+      appliedPromo: appliedPromo ?? undefined,
+      subtotal,
+      discount,
+      tax,
+      total,
+    }
+    setSubmittedOrder(payload)
+    onCheckout?.(payload)
+    toast({
+      title: '订单已提交并完成支付',
+      description: `订单号 ${orderNo} · 实付 ¥${total.toLocaleString()}`,
+      status: 'normal',
+    })
+  }
+
+  const handleReset = () => {
+    setSubmittedOrder(null)
+    setItems(initialItems)
+    setAppliedPromo(null)
+    setPromoError(null)
+  }
+
+  if (submittedOrder) {
+    const methodLabel =
+      PAYMENT_OPTIONS.find((opt) => opt.id === submittedOrder.paymentMethod)?.label ?? '银行卡'
+    return (
+      <section
+        data-slot="commerce-checkout-flow-block"
+        className={cn('flex w-full flex-col gap-5', className)}
+        {...props}
+      >
+        <Tile size="f" tone="white" className="items-center gap-5 py-10 text-center">
+          <FeatureIcon icon={CheckIcon} hue="mint" surface="tinted" size="lg" />
+          <div className="flex flex-col items-center gap-1.5">
+            <StatusPill status="normal" size="sm">支付成功</StatusPill>
+            <h2 className="m-0 font-glaze-display text-[24px] font-bold text-glaze-n900">
+              订单已确认
+            </h2>
+            <p className="m-0 font-glaze-mono text-[13px] text-glaze-n600">
+              {submittedOrder.orderNo} · 实付 ¥{submittedOrder.total.toLocaleString()}
+            </p>
+          </div>
+
+          <div className="grid w-full max-w-xl grid-cols-1 gap-3 rounded-inner bg-glaze-n25 p-4 text-left sm:grid-cols-2">
+            <div>
+              <div className="text-[12px] text-glaze-n600">收件人与邮箱</div>
+              <div className="mt-1 text-[14px] font-semibold text-glaze-n900">
+                {submittedOrder.address.recipient} · {submittedOrder.address.phone}
+              </div>
+              <div className="mt-0.5 text-[12px] text-glaze-n600">{submittedOrder.address.email}</div>
+            </div>
+            <div>
+              <div className="text-[12px] text-glaze-n600">支付方式与地址</div>
+              <div className="mt-1 text-[14px] font-semibold text-glaze-n900">{methodLabel}</div>
+              <div className="mt-0.5 line-clamp-1 text-[12px] text-glaze-n600">
+                {submittedOrder.address.street}
+              </div>
+            </div>
+          </div>
+
+          <div className="flex flex-wrap items-center justify-center gap-2">
+            <Button variant="secondary" size="md" onClick={handleReset}>
+              返回继续下单
+            </Button>
+          </div>
+        </Tile>
+      </section>
+    )
+  }
+
+  return (
+    <section
+      data-slot="commerce-checkout-flow-block"
+      className={cn('flex w-full flex-col gap-5', className)}
+      {...props}
+    >
+      <div className="flex flex-wrap items-end justify-between gap-4">
+        <div className="min-w-0">
+          <div className="flex flex-wrap items-center gap-2.5">
+            <h2 className="m-0 font-glaze-display text-[22px] leading-7 font-semibold text-glaze-n900">
+              {title}
+            </h2>
+            <HueTag hue="periwinkle" size="sm">
+              共 {totalCount} 件
+            </HueTag>
+          </div>
+          {subtitle && (
+            <p className="m-0 mt-1 text-[14px] leading-5 text-glaze-n600">{subtitle}</p>
+          )}
+        </div>
+
+        <span className="inline-flex items-center gap-1.5 text-[12px] font-medium text-glaze-n600">
+          <LockSimple size={14} weight="bold" className="text-glaze-mint-700" />
+          <span>TLS 加密结算</span>
+        </span>
+      </div>
+
+      <div className="grid grid-cols-1 gap-4 lg:grid-cols-12">
+        <div className="flex flex-col gap-4 lg:col-span-7">
+          <Tile size="f" tone="white" className="justify-start gap-4">
+            <div className="flex items-center justify-between gap-2">
+              <div className="flex items-center gap-2">
+                <ShoppingBag size={18} weight="duotone" className="text-glaze-periwinkle-700" />
+                <span className="font-glaze-display text-[17px] font-semibold">商品清单</span>
+              </div>
+              {items.length === 0 && (
+                <Button size="sm" variant="secondary" onClick={() => setItems(initialItems)}>
+                  恢复默认清单
+                </Button>
+              )}
+            </div>
+
+            {items.length === 0 ? (
+              <div className="rounded-inner bg-glaze-n25 px-4 py-8 text-center text-[14px] text-glaze-n600">
+                清单暂无商品
+              </div>
+            ) : (
+              <div className="flex flex-col gap-2.5">
+                {items.map((item) => (
+                  <div
+                    key={item.id}
+                    className="flex flex-wrap items-center justify-between gap-3 rounded-inner bg-glaze-n25 px-4 py-3"
+                  >
+                    <div className="flex min-w-0 flex-1 items-center gap-3">
+                      <ItemIcon hue={item.hue} size="md">
+                        <ShoppingBag size={18} weight="duotone" />
+                      </ItemIcon>
+                      <div className="min-w-0">
+                        <div className="truncate text-[14px] font-semibold text-glaze-n900">
+                          {item.name}
+                        </div>
+                        <div className="mt-0.5 truncate text-[12px] text-glaze-n600">
+                          {item.spec}
+                        </div>
+                      </div>
+                    </div>
+
+                    <div className="flex shrink-0 items-center gap-3">
+                      <div className="inline-flex items-center gap-1 rounded-full bg-glaze-n0 p-1">
+                        <button
+                          type="button"
+                          aria-label={`减少 ${item.name} 数量`}
+                          onClick={() => updateQty(item.id, -1)}
+                          className={cn(
+                            'inline-flex h-7 w-7 cursor-pointer items-center justify-center rounded-full bg-glaze-n50 text-glaze-n900 hover:bg-glaze-n100',
+                            PRESS_CLASS,
+                          )}
+                        >
+                          <Minus size={12} weight="bold" />
+                        </button>
+                        <span className="min-w-7 text-center font-glaze-mono text-[13px] font-bold tabular-nums text-glaze-n900">
+                          {item.quantity}
+                        </span>
+                        <button
+                          type="button"
+                          aria-label={`增加 ${item.name} 数量`}
+                          onClick={() => updateQty(item.id, 1)}
+                          className={cn(
+                            'inline-flex h-7 w-7 cursor-pointer items-center justify-center rounded-full bg-glaze-n50 text-glaze-n900 hover:bg-glaze-n100',
+                            PRESS_CLASS,
+                          )}
+                        >
+                          <Plus size={12} weight="bold" />
+                        </button>
+                      </div>
+
+                      <span className="min-w-20 text-right font-glaze-mono text-[14px] font-bold tabular-nums text-glaze-n900">
+                        ¥{(item.price * item.quantity).toLocaleString()}
+                      </span>
+
+                      <Button
+                        size="icon"
+                        variant="ghost"
+                        className="h-8 w-8 text-glaze-n500"
+                        aria-label={`移除 ${item.name}`}
+                        onClick={() => removeItem(item.id)}
+                      >
+                        <Trash size={14} weight="bold" />
+                      </Button>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            )}
+          </Tile>
+
+          <Tile size="f" tone="white" className="justify-start gap-4">
+            <span className="font-glaze-display text-[17px] font-semibold">收货与账单信息</span>
+            <div className="grid grid-cols-1 gap-3.5 sm:grid-cols-2">
+              <Field>
+                <FieldLabel>收件人</FieldLabel>
+                <Input
+                  value={address.recipient}
+                  onChange={(e) => setAddress((prev) => ({ ...prev, recipient: e.target.value }))}
+                  placeholder="姓名"
+                />
+              </Field>
+              <Field>
+                <FieldLabel>联系电话</FieldLabel>
+                <Input
+                  value={address.phone}
+                  onChange={(e) => setAddress((prev) => ({ ...prev, phone: e.target.value }))}
+                  placeholder="手机号"
+                />
+              </Field>
+              <Field className="sm:col-span-2">
+                <FieldLabel>账单邮箱</FieldLabel>
+                <Input
+                  type="email"
+                  value={address.email}
+                  onChange={(e) => setAddress((prev) => ({ ...prev, email: e.target.value }))}
+                  placeholder="name@company.com"
+                />
+              </Field>
+              <Field className="sm:col-span-2">
+                <FieldLabel>收货 / 账单地址</FieldLabel>
+                <Input
+                  value={address.street}
+                  onChange={(e) => setAddress((prev) => ({ ...prev, street: e.target.value }))}
+                  placeholder="省市区及详细地址"
+                />
+              </Field>
+              <Field className="sm:col-span-2">
+                <FieldLabel>发票与备注</FieldLabel>
+                <Textarea
+                  value={address.note ?? ''}
+                  onChange={(e) => setAddress((prev) => ({ ...prev, note: e.target.value }))}
+                  placeholder="发票抬头或配送备注（选填）"
+                  className="min-h-18"
+                />
+              </Field>
+            </div>
+          </Tile>
+
+          <Tile size="f" tone="white" className="justify-start gap-4">
+            <span className="font-glaze-display text-[17px] font-semibold">支付方式</span>
+            <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-3" role="radiogroup" aria-label="支付方式">
+              {PAYMENT_OPTIONS.map((option) => {
+                const Icon = option.icon
+                const active = paymentMethod === option.id
+                return (
+                  <button
+                    key={option.id}
+                    type="button"
+                    role="radio"
+                    aria-checked={active}
+                    onClick={() => setPaymentMethod(option.id)}
+                    className={cn(
+                      'flex cursor-pointer flex-col items-start gap-2 rounded-inner p-3.5 text-left transition-colors outline-none focus-visible:ring-2 focus-visible:ring-glaze-periwinkle-500',
+                      active
+                        ? 'bg-glaze-periwinkle-100 text-glaze-periwinkle-900'
+                        : 'bg-glaze-n25 text-glaze-n900 hover:bg-glaze-n50',
+                    )}
+                  >
+                    <Icon size={20} weight="duotone" />
+                    <div>
+                      <div className="text-[14px] font-semibold">{option.label}</div>
+                      <div className="mt-0.5 text-[12px] opacity-75">{option.hint}</div>
+                    </div>
+                  </button>
+                )
+              })}
+            </div>
+
+            {paymentMethod === 'card' && (
+              <div className="grid grid-cols-1 gap-3 rounded-inner bg-glaze-n25 p-4 sm:grid-cols-3">
+                <Field className="sm:col-span-2">
+                  <FieldLabel>银行卡号</FieldLabel>
+                  <Input
+                    surface="white"
+                    value={cardLast4}
+                    onChange={(e) => setCardLast4(e.target.value)}
+                    className="font-glaze-mono"
+                  />
+                </Field>
+                <Field>
+                  <FieldLabel>有效期</FieldLabel>
+                  <Input surface="white" defaultValue="08/29" className="font-glaze-mono" />
+                </Field>
+              </div>
+            )}
+
+            {paymentMethod === 'digital' && (
+              <div className="rounded-inner bg-glaze-n25 px-4 py-3 text-[13px] text-glaze-n700">
+                提交订单后将弹出微信 / 支付宝聚合收银码，扫码后 3 秒内自动核销。
+              </div>
+            )}
+
+            {paymentMethod === 'wire' && (
+              <div className="rounded-inner bg-glaze-n25 px-4 py-3 text-[13px] text-glaze-n700">
+                对公账户将在订单确认后发至 <span className="font-glaze-mono font-semibold text-glaze-n900">{address.email}</span>，款项到账自动激活席位。
+              </div>
+            )}
+          </Tile>
+        </div>
+
+        <div className="flex flex-col gap-4 lg:col-span-5">
+          <Tile size="f" tone="periwinkle" className="justify-between gap-5 lg:sticky lg:top-6">
+            <div className="flex flex-col gap-4">
+              <div className="flex items-center justify-between gap-2">
+                <span className="font-glaze-display text-[18px] font-semibold">费用明细</span>
+                <span className="text-[12px] font-medium opacity-75">{totalCount} 件商品</span>
+              </div>
+
+              <form onSubmit={handleApplyPromo} className="flex flex-col gap-2">
+                <div className="flex items-center gap-2">
+                  <Input
+                    surface="white"
+                    size="sm"
+                    value={promoInput}
+                    onChange={(e) => {
+                      setPromoInput(e.target.value)
+                      if (promoError) setPromoError(null)
+                    }}
+                    placeholder={`输入优惠码（如 ${promoCode}）`}
+                    aria-label="优惠码"
+                    className="font-glaze-mono uppercase"
+                  />
+                  <Button type="submit" size="sm" variant="primary" className="h-9 px-4">
+                    <Tag size={14} weight="bold" />
+                    <span>应用</span>
+                  </Button>
+                </div>
+
+                {appliedPromo && (
+                  <div className="flex items-center justify-between rounded-control glaze-glass-60 px-3 py-1.5 text-[12px]">
+                    <span className="font-glaze-mono font-semibold text-glaze-mint-700">
+                      {appliedPromo} · 已减 {Math.round(promoDiscountRate * 100)}%
+                    </span>
+                    <button
+                      type="button"
+                      aria-label="移除优惠码"
+                      onClick={() => setAppliedPromo(null)}
+                      className="inline-flex h-5 w-5 cursor-pointer items-center justify-center rounded-full text-glaze-n700 hover:bg-glaze-n50"
+                    >
+                      <X size={12} weight="bold" />
+                    </button>
+                  </div>
+                )}
+
+                {promoError && (
+                  <span className="text-[12px] font-medium text-glaze-coral-700">{promoError}</span>
+                )}
+              </form>
+
+              <div className="flex flex-col gap-2.5 rounded-inner glaze-glass-60 p-4 text-[14px]">
+                <div className="flex items-center justify-between">
+                  <span className="text-glaze-n700">商品小计</span>
+                  <span className="font-glaze-mono font-semibold tabular-nums text-glaze-n900">
+                    ¥{subtotal.toLocaleString()}
+                  </span>
+                </div>
+                <div className="flex items-center justify-between">
+                  <span className="text-glaze-n700">优惠抵扣</span>
+                  <span className="font-glaze-mono font-semibold tabular-nums text-glaze-mint-700">
+                    -¥{discount.toLocaleString()}
+                  </span>
+                </div>
+                <div className="flex items-center justify-between">
+                  <span className="text-glaze-n700">税费（{Math.round(taxRate * 100)}%）</span>
+                  <span className="font-glaze-mono font-semibold tabular-nums text-glaze-n900">
+                    ¥{tax.toLocaleString()}
+                  </span>
+                </div>
+                <Separator className="my-1" />
+                <div className="flex items-baseline justify-between">
+                  <span className="font-semibold text-glaze-n900">应付总额</span>
+                  <RollingNumber
+                    value={total}
+                    prefix="¥"
+                    className="font-glaze-display text-[32px] leading-none font-bold text-glaze-n900"
+                  />
+                </div>
+              </div>
+            </div>
+
+            <div className="flex flex-col gap-2">
+              <Button
+                size="lg"
+                variant="primary"
+                className="w-full"
+                disabled={items.length === 0}
+                onClick={handleSubmitOrder}
+              >
+                立即支付 ¥{total.toLocaleString()}
+              </Button>
+              <div className="text-center text-[12px] opacity-75">
+                7 天无理由退订 · 电子发票自动发送至账单邮箱
+              </div>
+            </div>
+          </Tile>
+        </div>
+      </div>
+    </section>
+  )
+}

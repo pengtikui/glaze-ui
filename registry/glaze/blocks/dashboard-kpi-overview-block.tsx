@@ -1,5 +1,6 @@
 import * as React from 'react'
 import { DownloadSimple } from '@phosphor-icons/react'
+import { cn } from 'cn'
 import { AreaTrendCard } from '@/components/cards/area-trend-card'
 import { MetricCard } from '@/components/cards/metric-card'
 import { SparkMetricCard } from '@/components/cards/spark-metric-card'
@@ -17,22 +18,56 @@ import { Grid } from '@/components/ui/grid'
 import { SegmentedControl } from '@/components/ui/segmented-control'
 import { useToast } from '@/components/ui/toast'
 
-type RangeKey = '7d' | '30d' | '90d'
+export type DashboardKpiRangeKey = '7d' | '30d' | '90d'
 
-const RANGE_DATA: Record<
-  RangeKey,
-  {
-    statusText: string
-    statusDesc: string
-    mrr: string
-    mrrDelta: string
-    mrrPoints: number[]
-    activeUsers: string
-    throughputSummary: string
-    throughputPoints: number[]
-    axisLabels: string[]
-  }
-> = {
+export interface DashboardKpiOverviewBlockProps
+  extends Omit<React.ComponentProps<'section'>, 'title' | 'onSelect' | 'onSubmit' | 'onChange'> {
+  /** 区块标题 */
+  title?: string
+  /** 副标题（统计口径或数据更新时间） */
+  subtitle?: string
+  /** 各时间窗口对应的指标数据 */
+  rangeData?: Record<DashboardKpiRangeKey, DashboardKpiRangeData>
+  /** 默认选中的时间窗口 */
+  defaultRange?: DashboardKpiRangeKey
+  /** 默认选中的日期区间 */
+  defaultDateRange?: DateRange
+  /** 切换时间窗口时触发 */
+  onRangeChange?: (range: DashboardKpiRangeKey) => void
+  /** 修改日期区间时触发 */
+  onDateRangeChange?: (range: DateRange | undefined) => void
+  /** 点击导出报表时触发 */
+  onExport?: (payload: { range: DashboardKpiRangeKey; dateRange?: DateRange }) => void
+}
+
+export interface DashboardKpiRangeData {
+  /** 集群状态主文案 */
+  statusText: string
+  /** 集群状态说明 */
+  statusDesc: string
+  /** 经常性营收数值 */
+  mrr: string
+  /** 经常性营收变化幅度 */
+  mrrDelta: string
+  /** 经常性营收迷你趋势序列 */
+  mrrPoints: number[]
+  /** 活跃团队数 */
+  activeUsers: string
+  /** 吞吐量摘要 */
+  throughputSummary: string
+  /** 吞吐量面积图序列 */
+  throughputPoints: number[]
+  /** 吞吐量横轴标签 */
+  axisLabels: string[]
+  /** 转化率（百分比数值） */
+  conversionRate?: string
+  /** P99 延迟（毫秒数值） */
+  p99Latency?: string
+  /** NPS 评分 */
+  npsScore?: string
+}
+
+const DEFAULT_RANGE_DATA: Record<DashboardKpiRangeKey, DashboardKpiRangeData> = {
   '7d': {
     statusText: '运行稳定',
     statusDesc: '18/18 节点在线 · 零异常',
@@ -43,6 +78,9 @@ const RANGE_DATA: Record<
     throughputSummary: '48.2 k/s · 峰值 61k',
     throughputPoints: [34, 41, 39, 52, 48, 56, 61, 48],
     axisLabels: ['周一', '周三', '周五', '周日'],
+    conversionRate: '6.84',
+    p99Latency: '18.4',
+    npsScore: '74',
   },
   '30d': {
     statusText: '99.98%',
@@ -54,6 +92,9 @@ const RANGE_DATA: Record<
     throughputSummary: '52.6 k/s · 月环比 +16%',
     throughputPoints: [38, 44, 49, 46, 55, 58, 52, 64],
     axisLabels: ['W1', 'W2', 'W3', 'W4'],
+    conversionRate: '6.84',
+    p99Latency: '18.4',
+    npsScore: '74',
   },
   '90d': {
     statusText: '99.99%',
@@ -65,42 +106,59 @@ const RANGE_DATA: Record<
     throughputSummary: '58.4 k/s · 季同比 +42%',
     throughputPoints: [29, 36, 42, 48, 51, 56, 59, 66],
     axisLabels: ['9月', '10月', '11月', '当前'],
+    conversionRate: '7.12',
+    p99Latency: '17.2',
+    npsScore: '76',
   },
 }
 
-export interface DashboardKpiOverviewBlockProps {
-  title?: string
-  subtitle?: string
+const DEFAULT_DATE_RANGE: DateRange = {
+  from: new Date(2026, 10, 1),
+  to: new Date(2026, 10, 29),
 }
 
 export function DashboardKpiOverviewBlock({
   title = '核心指标总览',
   subtitle,
+  rangeData = DEFAULT_RANGE_DATA,
+  defaultRange = '30d',
+  defaultDateRange = DEFAULT_DATE_RANGE,
+  onRangeChange,
+  onDateRangeChange,
+  onExport,
+  className,
+  ...props
 }: DashboardKpiOverviewBlockProps) {
   const toast = useToast()
-  const [rangeKey, setRangeKey] = React.useState<RangeKey>('30d')
-  const [dateRange, setDateRange] = React.useState<DateRange | undefined>({
-    from: new Date(2026, 10, 1),
-    to: new Date(2026, 10, 29),
-  })
+  const [rangeKey, setRangeKey] = React.useState<DashboardKpiRangeKey>(defaultRange)
+  const [dateRange, setDateRange] = React.useState<DateRange | undefined>(defaultDateRange)
 
-  const d = RANGE_DATA[rangeKey]
+  const d = rangeData[rangeKey]
 
   return (
-    <section className="flex flex-col gap-5">
+    <section
+      data-slot="dashboard-kpi-overview-block"
+      className={cn('flex flex-col gap-5', className)}
+      {...props}
+    >
       <div className="flex flex-wrap items-end justify-between gap-4">
         <div>
           <h2 className="m-0 font-glaze-display text-[22px] leading-[28px] font-semibold text-glaze-sky-900">
             {title}
           </h2>
-          {subtitle && <p className="m-0 mt-1 text-[14px] leading-[20px] text-glaze-n700">{subtitle}</p>}
+          {subtitle && (
+            <p className="m-0 mt-1 text-[14px] leading-[20px] text-glaze-n700">{subtitle}</p>
+          )}
         </div>
 
         <div className="flex flex-wrap items-center gap-2">
           <SegmentedControl
             size="sm"
             value={rangeKey}
-            onValueChange={setRangeKey}
+            onValueChange={(next) => {
+              setRangeKey(next)
+              onRangeChange?.(next)
+            }}
             options={[
               { value: '7d', label: '近 7 天' },
               { value: '30d', label: '近 30 天' },
@@ -110,7 +168,10 @@ export function DashboardKpiOverviewBlock({
 
           <DateRangePicker
             value={dateRange}
-            onValueChange={setDateRange}
+            onValueChange={(next) => {
+              setDateRange(next)
+              onDateRangeChange?.(next)
+            }}
             formatStr="MM/dd"
             accent="periwinkle"
           >
@@ -125,9 +186,10 @@ export function DashboardKpiOverviewBlock({
           <Button
             variant="primary"
             size="sm"
-            onClick={() =>
-              toast({ title: '报表已导出', status: 'normal' })
-            }
+            onClick={() => {
+              if (onExport) onExport({ range: rangeKey, dateRange })
+              else toast({ title: '报表已导出', status: 'normal' })
+            }}
           >
             <DownloadSimple size={15} weight="bold" />
             <span>导出报表</span>
@@ -159,9 +221,9 @@ export function DashboardKpiOverviewBlock({
           tone="white"
         />
         <MetricCard label="活跃团队" value={d.activeUsers} unit="k" tone="periwinkle" />
-        <MetricCard label="转化率" value="6.84" unit="%" tone="white" />
-        <MetricCard label="P99 延迟" value="18.4" unit="ms" tone="white" />
-        <MetricCard label="NPS 评分" value="74" unit="分" tone="sky-dark" />
+        <MetricCard label="转化率" value={d.conversionRate ?? '6.84'} unit="%" tone="white" />
+        <MetricCard label="P99 延迟" value={d.p99Latency ?? '18.4'} unit="ms" tone="white" />
+        <MetricCard label="NPS 评分" value={d.npsScore ?? '74'} unit="分" tone="sky-dark" />
       </Grid>
     </section>
   )

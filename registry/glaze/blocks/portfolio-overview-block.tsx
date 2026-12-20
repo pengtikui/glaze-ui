@@ -18,46 +18,69 @@ import { useToast } from '@/components/ui/toast'
 import { TREND_HUES, type Hue } from '@/lib/tokens'
 
 export interface PortfolioHolding {
+  /** 标的代码 */
   symbol: string
+  /** 标的名称 */
   name: string
+  /** 标识条色系 */
   hue: Hue
-  /** Position size with unit, e.g. `200 股`. */
+  /** 持仓数量及单位，如 `200 股` */
   quantity: string
+  /** 格式化后的持仓市值 */
   marketValue: string
-  /** Signed unrealised P&L, e.g. `+12,480.00`. */
+  /** 带符号的浮动盈亏金额，如 `+12,480.00` */
   pnl: string
-  /** Signed unrealised return in percent. */
+  /** 带符号的浮动盈亏百分比 */
   pnlPct: number
-  /** Share of the account, 0–100. */
+  /** 占账户总资产的仓位占比（0–100） */
   weight: number
 }
 
 export interface PortfolioAccount {
+  /** 账户唯一标识 */
   id: string
+  /** 账户名称 */
   label: string
+  /** 货币符号 */
   currency: string
+  /** 各周期总资产与盈亏曲线 */
   periods: PortfolioSummaryPeriod[]
+  /** 账户概览统计项 */
   stats: PortfolioSummaryStat[]
+  /** 资产配置卡片总计文案 */
   allocationTotal: string
+  /** 资产配置卡片总计标签 */
   allocationLabel: string
+  /** 资产类别配置明细 */
   assets: AllocationAsset[]
+  /** 持仓明细列表 */
   holdings: PortfolioHolding[]
+  /** 资金流水记录 */
   transactions: TransactionItem[]
-  /** Best performing position of the day. */
+  /** 当日表现最佳的持仓卡片数据 */
   topHolding: Omit<QuoteCardProps, 'tone'>
+  /** 业绩对比基准指数卡片数据 */
   benchmark: Omit<QuoteCardProps, 'tone'>
+  /** 关联银行卡卡片数据 */
   card: Omit<BankCardCardProps, 'tone'>
 }
 
-export interface PortfolioOverviewBlockProps {
+export interface PortfolioOverviewBlockProps
+  extends Omit<React.ComponentProps<'section'>, 'title' | 'onSelect' | 'onSubmit' | 'onChange'> {
+  /** 区块标题 */
   title?: string
+  /** 副标题 */
   subtitle?: string
+  /** 可切换的账户列表 */
   accounts?: PortfolioAccount[]
+  /** 默认选中的账户 ID */
   defaultAccount?: string
+  /** 切换账户时触发 */
   onAccountChange?: (id: string) => void
+  /** 点击持仓行时触发 */
   onHoldingSelect?: (symbol: string) => void
+  /** 点击导出对账单时触发 */
   onExport?: (accountId: string) => void
-  className?: string
 }
 
 const DEFAULT_ACCOUNTS: PortfolioAccount[] = [
@@ -239,6 +262,7 @@ export function PortfolioOverviewBlock({
   onHoldingSelect,
   onExport,
   className,
+  ...props
 }: PortfolioOverviewBlockProps) {
   const toast = useToast()
   const [accountId, setAccountId] = React.useState(defaultAccount ?? accounts[0]?.id ?? '')
@@ -246,7 +270,11 @@ export function PortfolioOverviewBlock({
   if (!account) return null
 
   return (
-    <div className={cn('flex flex-col gap-4', className)}>
+    <section
+      data-slot="portfolio-overview-block"
+      className={cn('flex flex-col gap-4', className)}
+      {...props}
+    >
       <div className="flex flex-wrap items-end justify-between gap-3">
         <div className="flex flex-col gap-0.5">
           <span className="font-glaze-display text-[22px] leading-[28px] font-semibold text-glaze-sky-900">{title}</span>
@@ -315,6 +343,6 @@ export function PortfolioOverviewBlock({
         <QuoteCard key={`top-${account.id}`} {...account.topHolding} />
         <QuoteCard key={`bench-${account.id}`} {...account.benchmark} />
       </Grid>
-    </div>
+    </section>
   )
 }

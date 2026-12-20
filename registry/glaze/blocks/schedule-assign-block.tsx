@@ -10,33 +10,48 @@ import { useToast } from '@/components/ui/toast'
 import type { Hue } from '@/lib/tokens'
 
 export interface ScheduleMember {
+  /** 成员唯一标识 */
   id: string
+  /** 成员姓名 */
   name: string
+  /** 头像缩写 */
   initials: string
+  /** 岗位或角色 */
   role: string
+  /** 头像色系 */
   hue: Hue
 }
 
 export interface ScheduleShift {
+  /** 班次标识 */
   id: string
+  /** 班次名称 */
   label: string
+  /** 班次时段 */
   time: string
 }
 
-/** Member ids keyed by slot id (`<day index>-<shift id>`). */
+/** 按槽位 ID（`<日期索引>-<班次 ID>`）索引的成员 ID 列表 */
 export type ScheduleAssignments = Record<string, string[]>
 
-export interface ScheduleAssignBlockProps {
+export interface ScheduleAssignBlockProps
+  extends Omit<React.ComponentProps<'section'>, 'title' | 'onSelect' | 'onSubmit' | 'onChange'> {
+  /** 区块标题 */
   title?: string
+  /** 副标题 */
   subtitle?: string
+  /** 可排班成员列表 */
   members?: ScheduleMember[]
+  /** 排班日期列标题 */
   days?: string[]
+  /** 每日班次定义 */
   shifts?: ScheduleShift[]
+  /** 初始排班结果 */
   defaultAssignments?: ScheduleAssignments
-  /** Maximum members per slot. */
+  /** 单个班次最多可安排的人数 */
   slotCapacity?: number
+  /** 排班变更时触发 */
   onAssignmentsChange?: (assignments: ScheduleAssignments) => void
-  className?: string
 }
 
 interface DragData {
@@ -217,6 +232,7 @@ export function ScheduleAssignBlock({
   slotCapacity = 2,
   onAssignmentsChange,
   className,
+  ...props
 }: ScheduleAssignBlockProps) {
   const toast = useToast()
   const [assignments, setAssignments] = React.useState<ScheduleAssignments>(defaultAssignments)
@@ -245,8 +261,13 @@ export function ScheduleAssignBlock({
   }
 
   return (
-    <Tile tone="white" size="f" className={cn('justify-start gap-4 p-5', className)}>
-      <div className="flex flex-wrap items-end justify-between gap-3">
+    <section
+      data-slot="schedule-assign-block"
+      className={cn('w-full', className)}
+      {...props}
+    >
+      <Tile tone="white" size="f" className="justify-start gap-4 p-5">
+        <div className="flex flex-wrap items-end justify-between gap-3">
         <div className="flex flex-col gap-0.5">
           <span className="font-glaze-display text-[22px] leading-[28px] font-semibold text-glaze-sky-900">{title}</span>
           {subtitle && <span className="text-[14px] leading-[20px] text-glaze-n600">{subtitle}</span>}
@@ -359,6 +380,7 @@ export function ScheduleAssignBlock({
           }}
         </DragOverlay>
       </DragDropProvider>
-    </Tile>
+      </Tile>
+    </section>
   )
 }

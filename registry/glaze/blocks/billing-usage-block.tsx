@@ -1,125 +1,255 @@
-import { CreditCard, DownloadSimple } from '@phosphor-icons/react'
-import { ForecastAlertCard } from '@/components/cards/forecast-alert-card'
-import { BulletChart } from '@/components/ui/bullet-chart'
+import * as React from 'react'
+import { CreditCard } from '@phosphor-icons/react'
+import { cn } from 'cn'
+import { BulletTargetCard } from '@/components/cards/bullet-target-card'
+import {
+  ForecastAlertCard,
+  type ForecastAlertPoint,
+} from '@/components/cards/forecast-alert-card'
+import {
+  InvoiceHistoryCard,
+  type InvoiceItem,
+} from '@/components/cards/invoice-history-card'
+import { SubscriptionPlanCard } from '@/components/cards/subscription-plan-card'
+import type { BulletItem } from '@/components/ui/bullet-chart'
 import { Button } from '@/components/ui/button'
-import { RollingNumber } from '@/components/ui/rolling-number'
-import { StatusPill } from '@/components/ui/status-pill'
 import { Tile } from '@/components/ui/tile'
 import { useToast } from '@/components/ui/toast'
+import type { Status } from '@/lib/tokens'
 
-const INVOICES = [
-  { id: 'INV-2026-12', period: '2026 年 12 月', amount: '¥2,400', status: '已结算' },
-  { id: 'INV-2026-11', period: '2026 年 11 月', amount: '¥2,400', status: '已结算' },
-  { id: 'INV-2026-10', period: '2026 年 10 月', amount: '¥1,800', status: '已结算' },
+export interface BillingUsageBlockProps
+  extends Omit<React.ComponentProps<'section'>, 'title' | 'onSelect' | 'onSubmit' | 'onChange'> {
+  /** 区块标题（可选，传入时显示顶部标题栏） */
+  title?: string
+  /** 副标题（账期或计费主体说明） */
+  subtitle?: string
+  /** 当前订阅套餐信息 */
+  plan?: BillingPlanInfo
+  /** API 配额预测告警数据 */
+  forecast?: BillingForecastData
+  /** 周期资源用量项列表 */
+  resourceUsage?: readonly BulletItem[]
+  /** 当前付款方式信息 */
+  paymentMethod?: BillingPaymentMethod
+  /** 历史账单列表 */
+  invoices?: InvoiceItem[]
+  /** 点击升级套餐按钮时触发 */
+  onUpgrade?: () => void
+  /** 点击更换付款方式时触发 */
+  onChangePayment?: () => void
+  /** 点击下载单条账单时触发 */
+  onDownload?: (invoiceId: string) => void
+}
+
+export interface BillingPlanInfo {
+  /** 套餐名称 */
+  planName: string
+  /** 套餐状态 */
+  status?: Status
+  /** 状态标签文案 */
+  statusLabel?: string
+  /** 价格展示文案 */
+  price: string
+  /** 计费周期文案 */
+  cycle?: string
+  /** 下次续费日期 */
+  renewalDate: string
+  /** 已使用席位数 */
+  seatsUsed: number
+  /** 席位总量 */
+  seatsTotal: number
+  /** 升级按钮文案 */
+  upgradeLabel?: string
+}
+
+export interface BillingForecastData {
+  /** 配额卡片标题 */
+  title: string
+  /** 当前用量摘要 */
+  usageText: string
+  /** 预测告警标签 */
+  alertLabel: string
+  /** 告警状态 */
+  status?: Status
+  /** 配额上限数值 */
+  limit: number
+  /** 预测起始点横轴标签 */
+  todayPoint?: string
+  /** 实际与预测数据点序列 */
+  data: ForecastAlertPoint[]
+}
+
+export interface BillingPaymentMethod {
+  /** 卡种与尾号文案 */
+  label: string
+  /** 有效期文案 */
+  expiry: string
+}
+
+const DEFAULT_PLAN: BillingPlanInfo = {
+  planName: '团队专业版',
+  status: 'normal',
+  statusLabel: '生效中',
+  price: '¥2,400',
+  cycle: '/ 月',
+  renewalDate: '2027-01-01',
+  seatsUsed: 21,
+  seatsTotal: 25,
+  upgradeLabel: '升级套餐',
+}
+
+const DEFAULT_FORECAST: BillingForecastData = {
+  title: 'API 调用配额',
+  usageText: '78.4 / 100 万次',
+  alertLabel: '预计 5 天后超限',
+  status: 'warning',
+  limit: 100,
+  todayPoint: '20日',
+  data: [
+    { label: '10日', actual: 32 },
+    { label: '15日', actual: 54 },
+    { label: '20日', actual: 78.4, forecast: 78.4 },
+    { label: '25日', forecast: 102 },
+    { label: '30日', forecast: 126 },
+  ],
+}
+
+const DEFAULT_RESOURCE_USAGE: BulletItem[] = [
+  { label: '团队席位', value: 21, target: 25, max: 25, unit: ' 人', hue: 'periwinkle' },
+  { label: '对象存储', value: 380, target: 500, max: 500, unit: ' GB', hue: 'sky' },
+  { label: '推理额度', value: 78, target: 80, max: 100, unit: ' 万次', hue: 'peach' },
 ]
 
-export function BillingUsageBlock() {
+const DEFAULT_PAYMENT_METHOD: BillingPaymentMethod = {
+  label: 'Visa •••• 4242',
+  expiry: '有效期 08/28',
+}
+
+const DEFAULT_INVOICES: InvoiceItem[] = [
+  { id: 'INV-2026-12', period: '2026 年 12 月', amount: '¥2,400', status: 'normal', statusLabel: '已结算', date: '2026-12-01' },
+  { id: 'INV-2026-11', period: '2026 年 11 月', amount: '¥2,400', status: 'normal', statusLabel: '已结算', date: '2026-11-01' },
+  { id: 'INV-2026-10', period: '2026 年 10 月', amount: '¥1,800', status: 'normal', statusLabel: '已结算', date: '2026-10-01' },
+]
+
+export function BillingUsageBlock({
+  title,
+  subtitle,
+  plan = DEFAULT_PLAN,
+  forecast = DEFAULT_FORECAST,
+  resourceUsage = DEFAULT_RESOURCE_USAGE,
+  paymentMethod = DEFAULT_PAYMENT_METHOD,
+  invoices = DEFAULT_INVOICES,
+  onUpgrade,
+  onChangePayment,
+  onDownload,
+  className,
+  ...props
+}: BillingUsageBlockProps) {
   const toast = useToast()
 
   return (
-    <section className="flex w-full flex-col gap-4">
+    <section
+      data-slot="billing-usage-block"
+      className={cn('flex w-full flex-col gap-4', className)}
+      {...props}
+    >
+      {(title || subtitle) && (
+        <div>
+          {title && (
+            <h2 className="m-0 font-glaze-display text-[22px] leading-[28px] font-semibold text-glaze-sky-900">
+              {title}
+            </h2>
+          )}
+          {subtitle && (
+            <p className="m-0 mt-1 text-[14px] leading-[20px] text-glaze-n700">{subtitle}</p>
+          )}
+        </div>
+      )}
+
       <div className="grid grid-cols-1 gap-4 lg:grid-cols-12">
-        <Tile size="f" tone="mint" className="justify-between gap-4 lg:col-span-5">
-          <div className="flex items-start justify-between gap-2">
-            <div>
-              <div className="text-[12px] font-semibold opacity-75">当前套餐</div>
-              <div className="mt-1 font-glaze-display text-[24px] font-bold">团队专业版</div>
-            </div>
-            <StatusPill status="normal" size="sm">生效中</StatusPill>
-          </div>
-          <div className="flex items-baseline gap-1">
-            <RollingNumber
-              value={2400}
-              prefix="¥"
-              className="font-glaze-display text-[36px] font-bold"
-            />
-            <span className="text-[13px] opacity-75">/ 月 · 下次续费 1 月 1 日</span>
-          </div>
-          <div className="flex flex-wrap items-center gap-2">
-            <Button size="sm" variant="primary" onClick={() => toast({ title: '已打开套餐升级窗口', status: 'info' })}>
-              升级套餐
-            </Button>
-            <Button size="sm" variant="secondary" onClick={() => toast({ title: '已复制账单链接', status: 'normal' })}>
-              管理席位
-            </Button>
-          </div>
-        </Tile>
+        <div className="lg:col-span-5">
+          <SubscriptionPlanCard
+            planName={plan.planName}
+            status={plan.status}
+            statusLabel={plan.statusLabel}
+            price={plan.price}
+            cycle={plan.cycle}
+            renewalDate={plan.renewalDate}
+            seatsUsed={plan.seatsUsed}
+            seatsTotal={plan.seatsTotal}
+            upgradeLabel={plan.upgradeLabel}
+            onUpgrade={() => {
+              if (onUpgrade) onUpgrade()
+              else toast({ title: '已打开套餐升级窗口', status: 'info' })
+            }}
+            tone="mint"
+            size="f"
+            className="h-full"
+          />
+        </div>
 
         <div className="lg:col-span-7">
           <ForecastAlertCard
-            title="API 调用配额"
-            usageText="78.4 / 100 万次"
-            alertLabel="预计 5 天后超限"
-            limit={100}
-            todayPoint="20日"
-            data={[
-              { label: '10日', actual: 32 },
-              { label: '15日', actual: 54 },
-              { label: '20日', actual: 78.4, forecast: 78.4 },
-              { label: '25日', forecast: 102 },
-              { label: '30日', forecast: 126 },
-            ]}
+            title={forecast.title}
+            usageText={forecast.usageText}
+            alertLabel={forecast.alertLabel}
+            status={forecast.status}
+            limit={forecast.limit}
+            todayPoint={forecast.todayPoint}
+            data={forecast.data}
+            size="f"
+            className="h-full"
           />
         </div>
       </div>
 
       <div className="grid grid-cols-1 gap-4 lg:grid-cols-12">
-        <Tile size="f" tone="white" className="justify-start gap-4 lg:col-span-6">
-          <span className="font-glaze-display text-[17px] font-semibold">周期资源用量</span>
-          <BulletChart
-            items={[
-              { label: '团队席位', value: 21, target: 25, max: 25, unit: ' 人', hue: 'periwinkle' },
-              { label: '对象存储', value: 380, target: 500, max: 500, unit: ' GB', hue: 'sky' },
-              { label: '推理额度', value: 78, target: 80, max: 100, unit: ' 万次', hue: 'peach' },
-            ]}
+        <div className="flex flex-col gap-4 lg:col-span-6">
+          <BulletTargetCard
+            title="周期资源用量"
+            items={resourceUsage}
+            size="f"
+            tone="white"
+            className="flex-1"
           />
-          <div className="mt-auto flex items-center justify-between rounded-control bg-glaze-n25 px-3.5 py-2.5 text-[13px]">
-            <div className="flex items-center gap-2">
-              <CreditCard size={16} weight="duotone" className="text-glaze-periwinkle-700" />
-              <span className="font-semibold text-glaze-n900">Visa •••• 4242</span>
-              <span className="text-[12px] text-glaze-n500">有效期 08/28</span>
+
+          <Tile
+            size="f"
+            tone="white"
+            className="flex-row flex-wrap items-center justify-between gap-3 py-4"
+          >
+            <div className="flex items-center gap-2.5 text-[13px]">
+              <CreditCard size={18} weight="duotone" className="text-glaze-periwinkle-700" />
+              <span className="font-semibold text-glaze-n900">{paymentMethod.label}</span>
+              <span className="text-[12px] text-glaze-n500">{paymentMethod.expiry}</span>
             </div>
-            <Button size="sm" variant="ghost" onClick={() => toast({ title: '已进入付款方式设置', status: 'info' })}>
+            <Button
+              size="sm"
+              variant="ghost"
+              onClick={() => {
+                if (onChangePayment) onChangePayment()
+                else toast({ title: '已进入付款方式设置', status: 'info' })
+              }}
+            >
               更换
             </Button>
-          </div>
-        </Tile>
+          </Tile>
+        </div>
 
-        <Tile size="f" tone="white" className="justify-start gap-3 lg:col-span-6">
-          <div className="flex items-center justify-between">
-            <span className="font-glaze-display text-[17px] font-semibold">历史发票</span>
-            <span className="text-[12px] text-glaze-n600">{INVOICES.length} 笔</span>
-          </div>
-          <div className="flex flex-col gap-2">
-            {INVOICES.map((inv) => (
-              <div
-                key={inv.id}
-                className="flex items-center justify-between gap-2 rounded-control bg-glaze-n25 px-3.5 py-2.5"
-              >
-                <div className="min-w-0">
-                  <div className="font-glaze-mono text-[13px] font-semibold text-glaze-n900">
-                    {inv.id}
-                  </div>
-                  <div className="text-[12px] text-glaze-n600">{inv.period}</div>
-                </div>
-                <div className="flex items-center gap-3">
-                  <span className="font-glaze-mono text-[13px] font-bold text-glaze-n900 tabular-nums">
-                    {inv.amount}
-                  </span>
-                  <StatusPill status="normal" size="sm">{inv.status}</StatusPill>
-                  <Button
-                    size="icon"
-                    variant="ghost"
-                    aria-label={`下载 ${inv.id}`}
-                    onClick={() => toast({ title: `正在下载 ${inv.id}.pdf`, status: 'info' })}
-                  >
-                    <DownloadSimple size={15} weight="bold" />
-                  </Button>
-                </div>
-              </div>
-            ))}
-          </div>
-        </Tile>
+        <div className="lg:col-span-6">
+          <InvoiceHistoryCard
+            title="历史发票"
+            subtitle={`${invoices.length} 笔`}
+            invoices={invoices}
+            onDownload={(id) => {
+              if (onDownload) onDownload(id)
+              else toast({ title: `正在下载 ${id}.pdf`, status: 'info' })
+            }}
+            size="f"
+            tone="white"
+            className="h-full"
+          />
+        </div>
       </div>
     </section>
   )

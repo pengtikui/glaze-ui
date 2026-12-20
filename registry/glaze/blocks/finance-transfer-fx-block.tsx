@@ -1,0 +1,572 @@
+import * as React from 'react'
+import {
+  ArrowRight,
+  CheckCircle,
+  Clock,
+  PaperPlaneTilt,
+  Receipt,
+  TrendDown,
+  TrendUp,
+} from '@phosphor-icons/react'
+import { cn } from 'cn'
+import { BankCardCard } from '@/components/cards/bank-card-card'
+import {
+  CurrencyConverterCard,
+  type CurrencyConverterCurrency,
+  type CurrencyConverterState,
+} from '@/components/cards/currency-converter-card'
+import { Avatar, AvatarFallback } from '@/components/ui/avatar'
+import { Button } from '@/components/ui/button'
+import { CopyButton } from '@/components/ui/copy-button'
+import { HueTag } from '@/components/ui/hue-tag'
+import { Input } from '@/components/ui/input'
+import { StatusPill } from '@/components/ui/status-pill'
+import { Tile } from '@/components/ui/tile'
+import { useToast } from '@/components/ui/toast'
+import {
+  TREND_HUES,
+  TREND_STATUS,
+  type Hue,
+  type MarketTrend,
+} from '@/lib/tokens'
+
+export interface FinanceTransferFxBlockProps
+  extends Omit<React.ComponentProps<'section'>, 'title' | 'onSelect' | 'onSubmit' | 'onChange'> {
+  /** 区块标题 */
+  title?: string
+  /** 可选副标题（展示数据或状态） */
+  subtitle?: string
+  /** 付款账户卡片信息 */
+  account?: TransferSourceAccount
+  /** 支持换汇的币种与汇率列表 */
+  currencies?: CurrencyConverterCurrency[]
+  /** 常用收款人列表 */
+  beneficiaries?: TransferBeneficiary[]
+  /** 参考汇率涨跌行情 */
+  fxTrends?: FxRateTrendItem[]
+  /** 默认汇款金额 */
+  defaultAmount?: number
+  /** 确认发起汇款后触发 */
+  onTransfer?: (receipt: TransferReceipt) => void
+}
+
+export interface TransferSourceAccount {
+  /** 开户银行名称 */
+  bank: string
+  /** 账户持有人 */
+  holder: string
+  /** 卡号或账号 */
+  number: string
+  /** 有效期（MM/YY） */
+  expiry: string
+  /** 可用余额数值（基准币种 CNY） */
+  balanceValue: number
+  /** 余额货币符号 */
+  currency?: string
+  /** 卡组织标识 */
+  network?: string
+}
+
+export interface TransferBeneficiary {
+  /** 收款人唯一标识 */
+  id: string
+  /** 收款人或企业名称 */
+  name: string
+  /** 头像缩写 */
+  initials: string
+  /** 头像色系 */
+  hue: Hue
+  /** 收款银行与地区 */
+  bank: string
+  /** 脱敏账号或 IBAN */
+  accountMask: string
+  /** 收款币种代码 */
+  currency: string
+  /** 清算渠道与预计时效 */
+  eta: string
+}
+
+export interface FxRateTrendItem {
+  /** 货币对名称（如 `USD/CNY`） */
+  pair: string
+  /** 最新参考汇率 */
+  rate: string
+  /** 当日涨跌幅文案 */
+  change: string
+  /** 涨跌方向 */
+  trend: MarketTrend
+}
+
+export interface TransferReceipt {
+  /** 汇款流水号 */
+  referenceNo: string
+  /** 收款人信息 */
+  beneficiary: TransferBeneficiary
+  /** 汇出币种 */
+  fromCurrency: string
+  /** 入账币种 */
+  toCurrency: string
+  /** 汇出金额 */
+  sendAmount: number
+  /** 预计入账金额 */
+  receiveAmount: number
+  /** 手续费（以汇出币种计） */
+  fee: number
+  /** 成交参考汇率 */
+  rate: number
+  /** 预计到账时效 */
+  estimatedArrival: string
+  /** 附言备注 */
+  note: string
+  /** 提交时间 */
+  createdAt: string
+}
+
+const DEFAULT_ACCOUNT: TransferSourceAccount = {
+  bank: '招商银行 · 企业全球户',
+  holder: '云帆科技（上海）有限公司',
+  number: '6225 8821 4092 6842',
+  expiry: '09/29',
+  balanceValue: 846250.0,
+  currency: '¥',
+  network: 'SWIFT / UnionPay',
+}
+
+const DEFAULT_CURRENCIES: CurrencyConverterCurrency[] = [
+  { code: 'CNY', name: '人民币', rateToBase: 1 },
+  { code: 'USD', name: '美元', rateToBase: 7.24 },
+  { code: 'EUR', name: '欧元', rateToBase: 7.82 },
+  { code: 'HKD', name: '港元', rateToBase: 0.93 },
+  { code: 'SGD', name: '新加坡元', rateToBase: 5.38 },
+  { code: 'JPY', name: '日元', rateToBase: 0.0485 },
+]
+
+const DEFAULT_BENEFICIARIES: TransferBeneficiary[] = [
+  {
+    id: 'ben-aws',
+    name: 'CloudScale Pte. Ltd.',
+    initials: 'CS',
+    hue: 'sky',
+    bank: 'DBS Bank · 新加坡',
+    accountMask: 'SG42 •••• 9184',
+    currency: 'USD',
+    eta: '预计 1 个工作日 · 本地美元清算',
+  },
+  {
+    id: 'ben-eu',
+    name: 'Nordic Design GmbH',
+    initials: 'ND',
+    hue: 'periwinkle',
+    bank: 'Deutsche Bank · 法兰克福',
+    accountMask: 'DE89 •••• 3047',
+    currency: 'EUR',
+    eta: '预计 1–2 个工作日 · SEPA / SWIFT',
+  },
+  {
+    id: 'ben-hk',
+    name: '星辰物流（香港）',
+    initials: '星',
+    hue: 'mint',
+    bank: 'HSBC · 香港',
+    accountMask: 'HK19 •••• 5520',
+    currency: 'HKD',
+    eta: '预计 2 小时内 · FPS 转数快',
+  },
+]
+
+const DEFAULT_FX_TRENDS: FxRateTrendItem[] = [
+  { pair: 'USD/CNY', rate: '7.2410', change: '+0.18%', trend: 'up' },
+  { pair: 'EUR/CNY', rate: '7.8205', change: '-0.12%', trend: 'down' },
+  { pair: 'SGD/CNY', rate: '5.3840', change: '+0.09%', trend: 'up' },
+]
+
+function formatMoney(value: number, fractionDigits = 2): string {
+  if (!Number.isFinite(value)) return '—'
+  return value.toLocaleString('en-US', {
+    minimumFractionDigits: fractionDigits,
+    maximumFractionDigits: fractionDigits,
+  })
+}
+
+export function FinanceTransferFxBlock({
+  title = '跨境汇款与换汇',
+  subtitle,
+  account = DEFAULT_ACCOUNT,
+  currencies = DEFAULT_CURRENCIES,
+  beneficiaries = DEFAULT_BENEFICIARIES,
+  fxTrends = DEFAULT_FX_TRENDS,
+  defaultAmount = 12500,
+  onTransfer,
+  className,
+  ...props
+}: FinanceTransferFxBlockProps) {
+  const toast = useToast()
+  const [balanceValue, setBalanceValue] = React.useState(account.balanceValue)
+  const [beneficiaryId, setBeneficiaryId] = React.useState(beneficiaries[0]?.id ?? '')
+  const [note, setNote] = React.useState('Q4 海外云服务结算')
+  const [receipt, setReceipt] = React.useState<TransferReceipt | null>(null)
+
+  const rateOf = React.useCallback(
+    (code: string) => currencies.find((c) => c.code === code)?.rateToBase ?? 1,
+    [currencies],
+  )
+
+  const [fxState, setFxState] = React.useState<CurrencyConverterState>(() => {
+    const fromRate = rateOf('CNY')
+    const toRate = rateOf('USD')
+    return {
+      from: 'CNY',
+      to: 'USD',
+      amount: defaultAmount,
+      result: (defaultAmount * fromRate) / toRate,
+    }
+  })
+
+  const activeBeneficiary = React.useMemo(
+    () => beneficiaries.find((b) => b.id === beneficiaryId) ?? beneficiaries[0]!,
+    [beneficiaries, beneficiaryId],
+  )
+
+  const validAmount = Number.isFinite(fxState.amount) && fxState.amount > 0 ? fxState.amount : 0
+  const unitRate = rateOf(fxState.from) / rateOf(fxState.to)
+  const fee = validAmount > 0 ? Math.max(35, Number((validAmount * 0.0035).toFixed(2))) : 0
+  const netSend = Math.max(0, validAmount - fee)
+  const netReceive = netSend * unitRate
+
+  const handleConfirmTransfer = () => {
+    if (validAmount <= 0 || !activeBeneficiary) {
+      toast({ title: '请输入有效的汇款金额', status: 'warning' })
+      return
+    }
+    const deductedCny = validAmount * rateOf(fxState.from)
+    if (deductedCny > balanceValue) {
+      toast({ title: '账户可用余额不足', status: 'error' })
+      return
+    }
+
+    const now = new Date()
+    const timeLabel = `${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}`
+    const created: TransferReceipt = {
+      referenceNo: `FX${now.getFullYear()}${String(Math.floor(100000 + Math.random() * 900000))}`,
+      beneficiary: activeBeneficiary,
+      fromCurrency: fxState.from,
+      toCurrency: fxState.to,
+      sendAmount: validAmount,
+      receiveAmount: netReceive,
+      fee,
+      rate: unitRate,
+      estimatedArrival: activeBeneficiary.eta,
+      note: note.trim() || '跨境贸易结算',
+      createdAt: `今天 ${timeLabel}`,
+    }
+
+    setBalanceValue((prev) => Math.max(0, Number((prev - deductedCny).toFixed(2))))
+    setReceipt(created)
+    onTransfer?.(created)
+    toast({
+      title: '跨境汇款已受理',
+      description: `向 ${activeBeneficiary.name} 汇出 ${formatMoney(netReceive)} ${fxState.to}`,
+      status: 'normal',
+    })
+  }
+
+  return (
+    <section
+      data-slot="finance-transfer-fx-block"
+      className={cn('flex w-full flex-col gap-5', className)}
+      {...props}
+    >
+      <div className="flex flex-wrap items-end justify-between gap-4">
+        <div className="min-w-0">
+          <div className="flex flex-wrap items-center gap-2.5">
+            <h2 className="m-0 font-glaze-display text-[22px] leading-7 font-semibold text-glaze-n900">
+              {title}
+            </h2>
+            <StatusPill status="normal" size="sm">
+              直连清算通道正常
+            </StatusPill>
+          </div>
+          {subtitle && (
+            <p className="m-0 mt-1 text-[14px] leading-5 text-glaze-n600">{subtitle}</p>
+          )}
+        </div>
+
+        <div className="flex flex-wrap items-center gap-2">
+          {fxTrends.map((item) => (
+            <div
+              key={item.pair}
+              className="inline-flex items-center gap-2 rounded-full bg-glaze-n0 px-3 py-1.5 text-[12px]"
+            >
+              <span className="font-glaze-mono font-semibold text-glaze-n700">{item.pair}</span>
+              <span className="font-glaze-mono font-bold text-glaze-n900 tabular-nums">
+                {item.rate}
+              </span>
+              <span
+                className="inline-flex items-center gap-0.5 font-glaze-mono font-semibold tabular-nums"
+                style={{
+                  color:
+                    item.trend === 'flat'
+                      ? 'var(--glaze-n600)'
+                      : TREND_HUES[item.trend][700],
+                }}
+              >
+                {item.trend === 'up' && <TrendUp size={12} weight="bold" />}
+                {item.trend === 'down' && <TrendDown size={12} weight="bold" />}
+                {item.change}
+              </span>
+            </div>
+          ))}
+        </div>
+      </div>
+
+      <div className="grid grid-cols-1 gap-4 lg:grid-cols-12">
+        <div className="flex flex-col gap-4 lg:col-span-7">
+          <BankCardCard
+            size="f"
+            tone="ink"
+            bank={account.bank}
+            holder={account.holder}
+            number={account.number}
+            expiry={account.expiry}
+            balance={formatMoney(balanceValue)}
+            currency={account.currency ?? '¥'}
+            network={account.network}
+          />
+
+          <CurrencyConverterCard
+            size="f"
+            tone="white"
+            title="实时换汇试算"
+            currencies={currencies}
+            defaultFrom="CNY"
+            defaultTo="USD"
+            defaultAmount={defaultAmount}
+            updatedAt="实时参考汇率"
+            onChange={setFxState}
+          />
+
+          <Tile size="f" tone="sky" className="min-h-0 justify-between gap-3">
+            <div className="flex items-center justify-between gap-2">
+              <span className="text-[13px] font-semibold text-(--tile-soft)">主要货币对当日波动</span>
+              <span className="text-[12px] text-(--tile-soft)">中间价参考</span>
+            </div>
+            <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-3">
+              {fxTrends.map((item) => (
+                <div
+                  key={item.pair}
+                  className="glaze-glass-60 flex items-center justify-between gap-2 rounded-inner px-3.5 py-2.5"
+                >
+                  <div className="min-w-0">
+                    <div className="font-glaze-mono text-[12px] font-semibold text-(--tile-soft)">
+                      {item.pair}
+                    </div>
+                    <div className="font-glaze-mono text-[16px] font-bold text-(--tile-ink) tabular-nums">
+                      {item.rate}
+                    </div>
+                  </div>
+                  <StatusPill status={TREND_STATUS[item.trend]} showDot={false} size="sm">
+                    {item.change}
+                  </StatusPill>
+                </div>
+              ))}
+            </div>
+          </Tile>
+        </div>
+
+        <div className="lg:col-span-5">
+          {receipt ? (
+            <Tile size="f" tone="white" className="h-full justify-between gap-5">
+              <div className="flex flex-col gap-3">
+                <div className="flex items-center justify-between gap-2">
+                  <div className="flex items-center gap-2">
+                    <CheckCircle size={22} weight="fill" className="text-glaze-mint-500" />
+                    <span className="font-glaze-display text-[20px] font-semibold text-glaze-n900">
+                      汇款回单
+                    </span>
+                  </div>
+                  <StatusPill status="normal" size="sm">
+                    银行已受理
+                  </StatusPill>
+                </div>
+
+                <div className="rounded-inner bg-glaze-mint-50 px-4 py-3.5">
+                  <div className="text-[12px] font-medium text-glaze-mint-700">预计收款金额</div>
+                  <div className="mt-1 flex items-baseline gap-1.5 font-glaze-display text-[32px] leading-none font-bold text-glaze-mint-900 tabular-nums">
+                    <span>{formatMoney(receipt.receiveAmount)}</span>
+                    <span className="font-glaze-mono text-[15px] font-bold">
+                      {receipt.toCurrency}
+                    </span>
+                  </div>
+                </div>
+
+                <div className="flex flex-col gap-2.5 rounded-inner bg-glaze-n25 p-4 text-[13px]">
+                  <div className="flex items-center justify-between gap-2">
+                    <span className="text-glaze-n600">回单编号</span>
+                    <div className="flex items-center gap-1.5">
+                      <code className="font-glaze-mono font-semibold text-glaze-n900">
+                        {receipt.referenceNo}
+                      </code>
+                      <CopyButton value={receipt.referenceNo} size="icon" variant="ghost" className="h-7 w-7" />
+                    </div>
+                  </div>
+                  <div className="flex items-center justify-between gap-2">
+                    <span className="text-glaze-n600">收款方</span>
+                    <span className="truncate font-semibold text-glaze-n900">
+                      {receipt.beneficiary.name}
+                    </span>
+                  </div>
+                  <div className="flex items-center justify-between gap-2">
+                    <span className="text-glaze-n600">汇出总额</span>
+                    <span className="font-glaze-mono font-semibold text-glaze-n900 tabular-nums">
+                      {formatMoney(receipt.sendAmount)} {receipt.fromCurrency}
+                    </span>
+                  </div>
+                  <div className="flex items-center justify-between gap-2">
+                    <span className="text-glaze-n600">手续费</span>
+                    <span className="font-glaze-mono font-medium text-glaze-n700 tabular-nums">
+                      {formatMoney(receipt.fee)} {receipt.fromCurrency}
+                    </span>
+                  </div>
+                  <div className="flex items-center justify-between gap-2">
+                    <span className="text-glaze-n600">附言</span>
+                    <span className="truncate text-glaze-n900">{receipt.note}</span>
+                  </div>
+                  <div className="flex items-center justify-between gap-2 border-t border-glaze-n150 pt-2.5">
+                    <span className="text-glaze-n600">预计到账</span>
+                    <span className="text-right text-[12px] font-medium text-glaze-n900">
+                      {receipt.estimatedArrival}
+                    </span>
+                  </div>
+                </div>
+              </div>
+
+              <div className="flex items-center justify-between gap-2">
+                <Button
+                  size="sm"
+                  variant="secondary"
+                  onClick={() =>
+                    toast({
+                      title: `已下载回单 ${receipt.referenceNo}.pdf`,
+                      status: 'info',
+                    })
+                  }
+                >
+                  <Receipt size={15} weight="bold" />
+                  <span>下载回单</span>
+                </Button>
+                <Button size="sm" variant="primary" onClick={() => setReceipt(null)}>
+                  <span>发起新汇款</span>
+                  <ArrowRight size={14} weight="bold" />
+                </Button>
+              </div>
+            </Tile>
+          ) : (
+            <Tile size="f" tone="white" className="h-full justify-between gap-4">
+              <div className="flex flex-col gap-4">
+                <div className="flex items-center justify-between gap-2">
+                  <span className="font-glaze-display text-[17px] font-semibold text-glaze-n900">
+                    选择收款人
+                  </span>
+                  <span className="text-[12px] text-glaze-n600">
+                    {beneficiaries.length} 个常用账户
+                  </span>
+                </div>
+
+                <div className="flex flex-col gap-2" role="radiogroup" aria-label="选择收款人">
+                  {beneficiaries.map((ben) => {
+                    const selected = activeBeneficiary?.id === ben.id
+                    return (
+                      <button
+                        key={ben.id}
+                        type="button"
+                        role="radio"
+                        aria-checked={selected}
+                        onClick={() => setBeneficiaryId(ben.id)}
+                        className={cn(
+                          'flex w-full cursor-pointer items-center justify-between gap-3 rounded-inner border-0 px-3.5 py-2.5 text-left transition-colors duration-150 outline-none',
+                          'focus-visible:ring-2 focus-visible:ring-glaze-periwinkle-500',
+                          selected
+                            ? 'bg-glaze-periwinkle-50 ring-2 ring-inset ring-glaze-periwinkle-500'
+                            : 'bg-glaze-n25 hover:bg-glaze-n50',
+                        )}
+                      >
+                        <div className="flex min-w-0 items-center gap-3">
+                          <Avatar hue={ben.hue} size="sm">
+                            <AvatarFallback>{ben.initials}</AvatarFallback>
+                          </Avatar>
+                          <div className="min-w-0">
+                            <div className="truncate text-[14px] font-semibold text-glaze-n900">
+                              {ben.name}
+                            </div>
+                            <div className="truncate text-[12px] text-glaze-n600">
+                              {ben.bank} · <span className="font-glaze-mono">{ben.accountMask}</span>
+                            </div>
+                          </div>
+                        </div>
+                        <HueTag hue={ben.hue} size="xs" className="font-glaze-mono">
+                          {ben.currency}
+                        </HueTag>
+                      </button>
+                    )
+                  })}
+                </div>
+
+                <div className="flex flex-col gap-1.5">
+                  <label className="text-[12px] font-semibold text-glaze-n600" htmlFor="transfer-note">
+                    汇款附言
+                  </label>
+                  <Input
+                    id="transfer-note"
+                    size="sm"
+                    surface="soft"
+                    placeholder="填写发票号或贸易用途"
+                    value={note}
+                    onChange={(e) => setNote(e.target.value)}
+                  />
+                </div>
+
+                <div className="flex flex-col gap-2 rounded-inner bg-glaze-n25 p-4 text-[13px]">
+                  <div className="flex items-center justify-between gap-2">
+                    <span className="text-glaze-n600">汇出金额</span>
+                    <span className="font-glaze-mono font-semibold text-glaze-n900 tabular-nums">
+                      {formatMoney(validAmount)} {fxState.from}
+                    </span>
+                  </div>
+                  <div className="flex items-center justify-between gap-2">
+                    <span className="text-glaze-n600">汇款手续费（0.35%）</span>
+                    <span className="font-glaze-mono font-medium text-glaze-n700 tabular-nums">
+                      {formatMoney(fee)} {fxState.from}
+                    </span>
+                  </div>
+                  <div className="flex items-center justify-between gap-2 border-t border-glaze-n150 pt-2.5">
+                    <span className="font-semibold text-glaze-n900">预计对方实收</span>
+                    <span className="font-glaze-display text-[20px] font-bold text-glaze-n900 tabular-nums">
+                      {formatMoney(netReceive)}{' '}
+                      <span className="font-glaze-mono text-[13px] font-bold text-glaze-n600">
+                        {fxState.to}
+                      </span>
+                    </span>
+                  </div>
+                  <div className="flex items-center gap-1.5 text-[12px] text-glaze-n600">
+                    <Clock size={13} weight="bold" className="shrink-0" />
+                    <span className="truncate">{activeBeneficiary.eta}</span>
+                  </div>
+                </div>
+              </div>
+
+              <Button
+                variant="primary"
+                disabled={validAmount <= 0}
+                onClick={handleConfirmTransfer}
+                className="w-full"
+              >
+                <PaperPlaneTilt size={16} weight="bold" />
+                <span>确认汇款</span>
+              </Button>
+            </Tile>
+          )}
+        </div>
+      </div>
+    </section>
+  )
+}

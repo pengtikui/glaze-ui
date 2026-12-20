@@ -13,43 +13,62 @@ import { useToast } from '@/components/ui/toast'
 import { TREND_HUES } from '@/lib/tokens'
 
 export interface MarketBreadthBucket {
-  /** Range label, e.g. `涨停`, `+3~5%`, `平`. */
+  /** 涨跌幅区间标签，如 `涨停`、`3~5%`、`平` */
   label: string
+  /** 区间内的个股家数 */
   count: number
+  /** 区间涨跌方向 */
   trend: 'up' | 'down' | 'flat'
 }
 
 export interface MarketCapitalFlow {
+  /** 板块名称 */
   name: string
-  /** Net inflow in the market's unit (negative = outflow). */
+  /** 主力净流入额，负值表示净流出 */
   net: number
 }
 
 export interface MarketOverviewData {
+  /** 市场唯一标识 */
   id: string
+  /** 市场名称 */
   label: string
-  /** Session status shown beside the switcher. */
+  /** 交易时段状态文案 */
   session: string
+  /** 交易时段状态胶囊类型 */
   sessionStatus: 'normal' | 'warning' | 'info'
+  /** 核心指数行情卡片数据 */
   indices: Omit<QuoteCardProps, 'tone'>[]
+  /** 市场情绪指标 */
   sentiment: { score: number; label: string; yesterday: number; lastWeek: number }
+  /** 板块涨跌热力数据 */
   sectors: SectorHeatmapItem[]
+  /** 涨跌幅榜单数据 */
   movers: MarketMoversList[]
+  /** 涨跌家数分布数据 */
   breadth: MarketBreadthBucket[]
+  /** 板块资金流向数据 */
   flows: MarketCapitalFlow[]
+  /** 资金流向金额单位 */
   flowUnit: string
 }
 
-export interface MarketOverviewBlockProps {
+export interface MarketOverviewBlockProps
+  extends Omit<React.ComponentProps<'section'>, 'title' | 'onSelect' | 'onSubmit' | 'onChange'> {
+  /** 区块标题 */
   title?: string
+  /** 副标题 */
   subtitle?: string
+  /** 可切换的市场数据集 */
   markets?: MarketOverviewData[]
+  /** 默认选中的市场 ID */
   defaultMarket?: string
-  /** Scrolling quote strip above the grid; pass an empty array to hide it. */
+  /** 顶部滚动行情条数据，传空数组隐藏 */
   ticker?: TickerTapeItem[]
+  /** 切换市场时触发 */
   onMarketChange?: (id: string) => void
+  /** 点击跑马灯或涨跌榜标的时触发 */
   onSymbolSelect?: (symbol: string) => void
-  className?: string
 }
 
 const UP = TREND_HUES.up[500]
@@ -404,6 +423,7 @@ export function MarketOverviewBlock({
   onMarketChange,
   onSymbolSelect,
   className,
+  ...props
 }: MarketOverviewBlockProps) {
   const toast = useToast()
   const [marketId, setMarketId] = React.useState(defaultMarket ?? markets[0]?.id ?? '')
@@ -416,7 +436,11 @@ export function MarketOverviewBlock({
   }
 
   return (
-    <div className={cn('flex flex-col gap-4', className)}>
+    <section
+      data-slot="market-overview-block"
+      className={cn('flex flex-col gap-4', className)}
+      {...props}
+    >
       <div className="flex flex-wrap items-end justify-between gap-3">
         <div className="flex flex-col gap-0.5">
           <span className="font-glaze-display text-[22px] leading-[28px] font-semibold text-glaze-sky-900">{title}</span>
@@ -453,6 +477,6 @@ export function MarketOverviewBlock({
         <FlowTile flows={market.flows} unit={market.flowUnit} />
         <BreadthTile buckets={market.breadth} />
       </Grid>
-    </div>
+    </section>
   )
 }

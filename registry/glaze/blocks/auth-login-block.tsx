@@ -1,5 +1,6 @@
 import * as React from 'react'
 import { EnvelopeSimple, Key, LockKey, ShieldCheck, Sparkle } from '@phosphor-icons/react'
+import { cn } from 'cn'
 import { Button } from '@/components/ui/button'
 import { Checkbox } from '@/components/ui/checkbox'
 import {
@@ -18,27 +19,70 @@ import { StatusPill } from '@/components/ui/status-pill'
 import { Tile } from '@/components/ui/tile'
 import { useToast } from '@/components/ui/toast'
 
-export interface AuthLoginBlockProps {
-  brandName?: string
-  headline?: string
+export interface AuthLoginBlockProps
+  extends Omit<React.ComponentProps<'section'>, 'title' | 'onSelect' | 'onSubmit' | 'onChange'> {
+  /** 登录表单标题 */
+  title?: string
+  /** 左侧品牌副标题 */
   subtitle?: string
-  onSuccess?: (payload: { mode: 'password' | 'otp'; email: string }) => void
+  /** 左侧品牌名称 */
+  brandName?: string
+  /** 左侧品牌主标题 */
+  headline?: string
+  /** 左侧状态标签文案 */
+  statusLabel?: string
+  /** 左侧品牌指标列表 */
+  highlights?: AuthLoginHighlight[]
+  /** 默认登录方式 */
+  defaultMode?: 'password' | 'otp'
+  /** 默认填入的邮箱地址 */
+  defaultEmail?: string
+  /** 登录提交成功回调 */
+  onSuccess?: (payload: { mode: 'password' | 'otp'; email: string; remember: boolean }) => void
+  /** 点击获取验证码时触发 */
+  onSendOtp?: (email: string) => void
+  /** 点击忘记密码时触发 */
+  onForgotPassword?: (email: string) => void
+  /** 点击 Passkey 登录时触发 */
+  onPasskeyLogin?: () => void
 }
 
+export interface AuthLoginHighlight {
+  /** 指标名称 */
+  label: string
+  /** 指标数值 */
+  value: string
+}
+
+const DEFAULT_HIGHLIGHTS: AuthLoginHighlight[] = [
+  { label: '可用性', value: '99.99%' },
+  { label: '端到端加密', value: 'AES-256' },
+]
+
 export function AuthLoginBlock({
+  title = '登录',
+  subtitle,
   brandName = '云帆科技',
   headline = '欢迎回来',
-  subtitle,
+  statusLabel = 'SSO 就绪',
+  highlights = DEFAULT_HIGHLIGHTS,
+  defaultMode = 'password',
+  defaultEmail = 'alex@yunfan.io',
   onSuccess,
+  onSendOtp,
+  onForgotPassword,
+  onPasskeyLogin,
+  className,
+  ...props
 }: AuthLoginBlockProps) {
   const toast = useToast()
-  const [mode, setMode] = React.useState<'password' | 'otp'>('password')
+  const [mode, setMode] = React.useState<'password' | 'otp'>(defaultMode)
   const [otpValue, setOtpValue] = React.useState('')
   const [remember, setRemember] = React.useState(true)
 
   const form = useForm({
     defaultValues: {
-      email: 'alex@yunfan.io',
+      email: defaultEmail,
       password: '',
     },
     onSubmit: async ({ value }) => {
@@ -51,12 +95,16 @@ export function AuthLoginBlock({
         description: value.email,
         status: 'normal',
       })
-      onSuccess?.({ mode, email: value.email })
+      onSuccess?.({ mode, email: value.email, remember })
     },
   })
 
   return (
-    <div className="grid grid-cols-1 gap-4 lg:grid-cols-12">
+    <section
+      data-slot="auth-login-block"
+      className={cn('grid grid-cols-1 gap-4 lg:grid-cols-12', className)}
+      {...props}
+    >
       <Tile
         tone="sky-dark"
         className="min-w-0 justify-between gap-8 p-8 lg:col-span-5"
@@ -68,7 +116,7 @@ export function AuthLoginBlock({
             </span>
             {brandName}
           </span>
-          <StatusPill status="normal" size="sm">SSO 就绪</StatusPill>
+          <StatusPill status="normal" size="sm">{statusLabel}</StatusPill>
         </div>
 
         <div className="flex flex-col gap-3">
@@ -83,18 +131,14 @@ export function AuthLoginBlock({
         </div>
 
         <div className="grid grid-cols-2 gap-3">
-          <div className="rounded-inner bg-glaze-n0/10 p-3.5">
-            <div className="text-[12px] leading-[16px] font-medium text-glaze-n0/65">可用性</div>
-            <div className="mt-1 font-glaze-display text-[22px] leading-[28px] font-semibold text-glaze-n0 tabular-nums">
-              99.99%
+          {highlights.map((item) => (
+            <div key={item.label} className="rounded-inner bg-glaze-n0/10 p-3.5">
+              <div className="text-[12px] leading-[16px] font-medium text-glaze-n0/65">{item.label}</div>
+              <div className="mt-1 font-glaze-display text-[22px] leading-[28px] font-semibold text-glaze-n0 tabular-nums">
+                {item.value}
+              </div>
             </div>
-          </div>
-          <div className="rounded-inner bg-glaze-n0/10 p-3.5">
-            <div className="text-[12px] leading-[16px] font-medium text-glaze-n0/65">端到端加密</div>
-            <div className="mt-1 font-glaze-display text-[22px] leading-[28px] font-semibold text-glaze-n0">
-              AES-256
-            </div>
-          </div>
+          ))}
         </div>
       </Tile>
 
@@ -104,7 +148,7 @@ export function AuthLoginBlock({
       >
         <div className="flex flex-wrap items-center justify-between gap-3">
           <h3 className="m-0 font-glaze-display text-[22px] font-semibold text-glaze-sky-900">
-            登录
+            {title}
           </h3>
           <SegmentedControl
             size="sm"
@@ -185,8 +229,13 @@ export function AuthLoginBlock({
                 <button
                   type="button"
                   onClick={() => {
-                    setOtpValue('248910')
-                    toast({ title: '验证码已发送', status: 'info' })
+                    const email = form.getFieldValue('email')
+                    if (onSendOtp) {
+                      onSendOtp(email)
+                    } else {
+                      setOtpValue('248910')
+                      toast({ title: '验证码已发送', status: 'info' })
+                    }
                   }}
                   className="cursor-pointer border-0 bg-transparent p-0 text-[12px] font-semibold text-glaze-periwinkle-700 hover:underline"
                 >
@@ -212,7 +261,11 @@ export function AuthLoginBlock({
             </label>
             <button
               type="button"
-              onClick={() => toast({ title: '重置链接已发到邮箱', status: 'info' })}
+              onClick={() => {
+                const email = form.getFieldValue('email')
+                if (onForgotPassword) onForgotPassword(email)
+                else toast({ title: '重置链接已发到邮箱', status: 'info' })
+              }}
               className="cursor-pointer border-0 bg-transparent p-0 text-[14px] leading-[20px] font-medium text-glaze-periwinkle-700 hover:underline"
             >
               忘记密码？
@@ -227,9 +280,10 @@ export function AuthLoginBlock({
             <Button
               type="button"
               variant="secondary"
-              onClick={() =>
-                toast({ title: '请在设备上确认 Passkey', status: 'info' })
-              }
+              onClick={() => {
+                if (onPasskeyLogin) onPasskeyLogin()
+                else toast({ title: '请在设备上确认 Passkey', status: 'info' })
+              }}
             >
               <Key size={16} weight="bold" />
               <span>Passkey 登录</span>
@@ -237,6 +291,6 @@ export function AuthLoginBlock({
           </div>
         </Form>
       </Tile>
-    </div>
+    </section>
   )
 }

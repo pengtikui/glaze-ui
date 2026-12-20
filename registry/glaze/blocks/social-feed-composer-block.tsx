@@ -1,0 +1,439 @@
+import * as React from 'react'
+import { Globe, LockSimple, PaperPlaneTilt, Users } from '@phosphor-icons/react'
+import { cn } from 'cn'
+import { LeaderboardCard } from '@/components/cards/leaderboard-card'
+import { SocialCommunityInviteCard } from '@/components/cards/social-community-invite-card'
+import { SocialPostHighlightCard } from '@/components/cards/social-post-highlight-card'
+import { Avatar, AvatarFallback } from '@/components/ui/avatar'
+import { Button } from '@/components/ui/button'
+import { HueTag } from '@/components/ui/hue-tag'
+import { SegmentedControl } from '@/components/ui/segmented-control'
+import { Textarea } from '@/components/ui/textarea'
+import { Tile } from '@/components/ui/tile'
+import { useToast } from '@/components/ui/toast'
+import type { SocialPlatformId } from '@/lib/social'
+import type { Hue, TileTone } from '@/lib/tokens'
+
+export interface SocialFeedComposerBlockProps
+  extends Omit<React.ComponentProps<'section'>, 'title' | 'onSelect' | 'onSubmit' | 'onChange'> {
+  /** 区块标题 */
+  title?: string
+  /** 区块副标题（不传时显示动态条数） */
+  subtitle?: string
+  /** 初始动态流数据 */
+  posts?: FeedPostItem[]
+  /** 可选话题列表 */
+  topics?: FeedTopicOption[]
+  /** 右侧活跃创作者榜单 */
+  leaderboard?: FeedLeaderboardEntry[]
+  /** 右侧社群邀请卡片配置 */
+  community?: FeedCommunityConfig
+  /** 当前发帖人信息 */
+  currentUser?: { name: string; handle: string; initials: string; hue: Hue }
+  /** 发布新动态后的回调 */
+  onPublish?: (post: FeedPostItem) => void
+}
+
+export type FeedVisibility = 'public' | 'followers' | 'private'
+
+export interface FeedTopicOption {
+  /** 话题标识 */
+  id: string
+  /** 话题展示文案 */
+  label: string
+  /** 标签颜色 */
+  hue: Hue
+}
+
+export interface FeedPostItem {
+  /** 动态唯一 ID */
+  id: string
+  /** 平台标识 */
+  platform: SocialPlatformId
+  /** 作者名称 */
+  author: string
+  /** 作者账号 */
+  handle: string
+  /** 发布时间文本 */
+  timestamp: string
+  /** 动态正文 */
+  content: string
+  /** 所属话题 ID */
+  topicId: string
+  /** 可见范围 */
+  visibility: FeedVisibility
+  /** 是否置顶 */
+  pinned?: boolean
+  /** 点赞数 */
+  likes: number
+  /** 评论数文案 */
+  replies: string
+  /** 转发数文案 */
+  reposts: string
+  /** 浏览数文案 */
+  views?: string
+  /** 卡片色调 */
+  tone?: TileTone
+}
+
+export interface FeedLeaderboardEntry {
+  /** 创作者姓名 */
+  name: string
+  /** 头像缩写 */
+  initials: string
+  /** 头像色系 */
+  hue: Hue
+  /** 积分或互动数 */
+  score: string
+  /** 副文案 */
+  sub?: string
+}
+
+export interface FeedCommunityConfig {
+  /** 社群平台 */
+  platform: SocialPlatformId
+  /** 社群名称 */
+  communityName: string
+  /** 社群补充说明 */
+  subtitle?: string
+  /** 在线人数文案 */
+  onlineCount: string
+  /** 总成员数文案 */
+  memberCount: string
+}
+
+const DEFAULT_TOPICS: FeedTopicOption[] = [
+  { id: 'design', label: '#设计系统', hue: 'periwinkle' },
+  { id: 'product', label: '#产品复盘', hue: 'sky' },
+  { id: 'indie', label: '#独立开发', hue: 'mint' },
+  { id: 'ai', label: '#AI工作流', hue: 'lilac' },
+  { id: 'weekly', label: '#周报打卡', hue: 'peach' },
+]
+
+const DEFAULT_POSTS: FeedPostItem[] = [
+  {
+    id: 'post-1',
+    platform: 'jike',
+    author: '林知夏',
+    handle: '@zhixia',
+    timestamp: '18 分钟前',
+    content:
+      '把团队的表单校验和空状态收进同一套规范后，新页面的评审返工率直接降了一半。少写说明文字，把状态放在控件本身上，效果比预期还好。',
+    topicId: 'design',
+    visibility: 'public',
+    pinned: true,
+    likes: 186,
+    replies: '34',
+    reposts: '29',
+    views: '4.2K',
+    tone: 'white',
+  },
+  {
+    id: 'post-2',
+    platform: 'x',
+    author: '周明哲',
+    handle: '@mingzhe_dev',
+    timestamp: '2 小时前',
+    content:
+      '新版本把定时账单导出改成异步队列后，高峰期接口 P95 延迟从 1.8s 降到了 210ms。小团队做稳定性，先把慢查询和同步 I/O 清干净最值。',
+    topicId: 'indie',
+    visibility: 'public',
+    pinned: false,
+    likes: 94,
+    replies: '19',
+    reposts: '15',
+    views: '2.1K',
+    tone: 'white',
+  },
+  {
+    id: 'post-3',
+    platform: 'xiaohongshu',
+    author: '许清禾',
+    handle: '@qinghe_pm',
+    timestamp: '昨天',
+    content:
+      '本周用户访谈最大的收获：高频用户在全局搜索里根本不记菜单层级，他们只搜工单号、客户名或者最近改过的文档标题。',
+    topicId: 'product',
+    visibility: 'followers',
+    pinned: false,
+    likes: 128,
+    replies: '26',
+    reposts: '11',
+    views: '3.6K',
+    tone: 'sky',
+  },
+]
+
+const DEFAULT_LEADERBOARD: FeedLeaderboardEntry[] = [
+  { name: '林知夏', initials: '林', hue: 'periwinkle', score: '2,480', sub: '14 篇精选' },
+  { name: '周明哲', initials: '周', hue: 'aqua', score: '1,920', sub: '11 篇精选' },
+  { name: '许清禾', initials: '许', hue: 'rose', score: '1,640', sub: '9 篇精选' },
+  { name: '陆远', initials: '陆', hue: 'mint', score: '1,290', sub: '8 篇精选' },
+]
+
+const DEFAULT_COMMUNITY: FeedCommunityConfig = {
+  platform: 'discord',
+  communityName: '产品与设计建造者',
+  subtitle: '每周四晚作品互评',
+  onlineCount: '412 在线',
+  memberCount: '14.6K 成员',
+}
+
+const DEFAULT_USER = {
+  name: '陈思远',
+  handle: '@siyuan',
+  initials: '陈',
+  hue: 'sky' as Hue,
+}
+
+const VISIBILITY_LABELS: Record<FeedVisibility, string> = {
+  public: '公开可见',
+  followers: '仅关注者',
+  private: '仅自己',
+}
+
+export function SocialFeedComposerBlock({
+  title = '社区动态',
+  subtitle,
+  posts: initialPosts = DEFAULT_POSTS,
+  topics = DEFAULT_TOPICS,
+  leaderboard = DEFAULT_LEADERBOARD,
+  community = DEFAULT_COMMUNITY,
+  currentUser = DEFAULT_USER,
+  onPublish,
+  className,
+  ...props
+}: SocialFeedComposerBlockProps) {
+  const toast = useToast()
+  const [posts, setPosts] = React.useState<FeedPostItem[]>(initialPosts)
+  const [draft, setDraft] = React.useState('')
+  const [selectedTopicId, setSelectedTopicId] = React.useState(topics[0]?.id ?? 'design')
+  const [visibility, setVisibility] = React.useState<FeedVisibility>('public')
+  const [filterTopicId, setFilterTopicId] = React.useState<string>('all')
+
+  const topicMap = React.useMemo(
+    () => new Map(topics.map((t) => [t.id, t])),
+    [topics],
+  )
+
+  const filteredPosts = React.useMemo(
+    () =>
+      filterTopicId === 'all'
+        ? posts
+        : posts.filter((post) => post.topicId === filterTopicId),
+    [posts, filterTopicId],
+  )
+
+  const handlePublish = () => {
+    const content = draft.trim()
+    if (!content) {
+      toast({ title: '请先输入动态内容', status: 'warning' })
+      return
+    }
+    const topic = topicMap.get(selectedTopicId)
+    const nextPost: FeedPostItem = {
+      id: `post-${Date.now()}`,
+      platform: 'jike',
+      author: currentUser.name,
+      handle: currentUser.handle,
+      timestamp: '刚刚',
+      content: topic ? `${topic.label} ${content}` : content,
+      topicId: selectedTopicId,
+      visibility,
+      pinned: false,
+      likes: 0,
+      replies: '0',
+      reposts: '0',
+      views: '1',
+      tone: 'white',
+    }
+    setPosts((prev) => [nextPost, ...prev])
+    setDraft('')
+    setFilterTopicId('all')
+    onPublish?.(nextPost)
+    toast({
+      title: '动态已发布',
+      description: `${topic?.label ?? '全部话题'} · ${VISIBILITY_LABELS[visibility]}`,
+      status: 'normal',
+    })
+  }
+
+  const resolvedSubtitle = subtitle ?? `${posts.length} 条动态 · ${community.onlineCount}`
+
+  return (
+    <section
+      data-slot="social-feed-composer-block"
+      className={cn('flex w-full flex-col gap-5', className)}
+      {...props}
+    >
+      <div className="flex flex-wrap items-center justify-between gap-3">
+        <div className="min-w-0">
+          <h2 className="m-0 font-glaze-display text-[22px] leading-7 font-bold tracking-[-0.02em] text-glaze-n900">
+            {title}
+          </h2>
+          <p className="mt-0.5 mb-0 text-[13px] text-glaze-n600">{resolvedSubtitle}</p>
+        </div>
+
+        <div className="flex flex-wrap items-center gap-1.5">
+          <button
+            type="button"
+            onClick={() => setFilterTopicId('all')}
+            className="cursor-pointer rounded-full outline-none focus-visible:ring-2 focus-visible:ring-glaze-periwinkle-500"
+          >
+            <HueTag hue="periwinkle" tone={filterTopicId === 'all' ? 'solid' : 'neutral'} size="sm">
+              全部
+            </HueTag>
+          </button>
+          {topics.map((topic) => (
+            <button
+              key={topic.id}
+              type="button"
+              onClick={() => setFilterTopicId(topic.id)}
+              className="cursor-pointer rounded-full outline-none focus-visible:ring-2 focus-visible:ring-glaze-periwinkle-500"
+            >
+              <HueTag
+                hue={topic.hue}
+                tone={filterTopicId === topic.id ? 'solid' : 'soft'}
+                size="sm"
+              >
+                {topic.label}
+              </HueTag>
+            </button>
+          ))}
+        </div>
+      </div>
+
+      <div className="grid grid-cols-1 gap-5 lg:grid-cols-12">
+        <div className="flex flex-col gap-4 lg:col-span-8">
+          <Tile tone="white" className="min-h-0 gap-4 p-5">
+            <div className="flex items-start gap-3">
+              <Avatar hue={currentUser.hue} size="md">
+                <AvatarFallback>{currentUser.initials}</AvatarFallback>
+              </Avatar>
+              <div className="min-w-0 flex-1">
+                <Textarea
+                  value={draft}
+                  onChange={(e) => setDraft(e.target.value)}
+                  onKeyDown={(e) => {
+                    if ((e.metaKey || e.ctrlKey) && e.key === 'Enter') {
+                      e.preventDefault()
+                      handlePublish()
+                    }
+                  }}
+                  placeholder="分享今天的进展、复盘或灵感…"
+                  aria-label="发布新动态"
+                  className="min-h-24"
+                />
+              </div>
+            </div>
+
+            <div className="flex flex-wrap items-center gap-1.5">
+              {topics.map((topic) => {
+                const selected = selectedTopicId === topic.id
+                return (
+                  <button
+                    key={topic.id}
+                    type="button"
+                    aria-pressed={selected}
+                    onClick={() => setSelectedTopicId(topic.id)}
+                    className="cursor-pointer rounded-full outline-none focus-visible:ring-2 focus-visible:ring-glaze-periwinkle-500"
+                  >
+                    <HueTag hue={topic.hue} tone={selected ? 'solid' : 'soft'} size="sm">
+                      {topic.label}
+                    </HueTag>
+                  </button>
+                )
+              })}
+            </div>
+
+            <div className="flex flex-wrap items-center justify-between gap-3">
+              <SegmentedControl
+                aria-label="选择可见范围"
+                size="sm"
+                value={visibility}
+                onValueChange={setVisibility}
+                options={[
+                  { value: 'public', label: '公开', icon: <Globe size={13} weight="bold" /> },
+                  { value: 'followers', label: '关注者', icon: <Users size={13} weight="bold" /> },
+                  { value: 'private', label: '仅自己', icon: <LockSimple size={13} weight="bold" /> },
+                ]}
+              />
+
+              <div className="flex items-center gap-3">
+                <span className="font-glaze-mono text-[12px] text-glaze-n500 tabular-nums">
+                  {draft.length} / 280
+                </span>
+                <Button size="sm" onClick={handlePublish} disabled={draft.trim().length === 0}>
+                  <PaperPlaneTilt size={14} weight="bold" />
+                  <span>发布动态</span>
+                </Button>
+              </div>
+            </div>
+          </Tile>
+
+          <div className="flex flex-col gap-4">
+            {filteredPosts.map((post) => {
+              const topic = topicMap.get(post.topicId)
+              return (
+                <div key={post.id} className="flex flex-col gap-1.5">
+                  <SocialPostHighlightCard
+                    size="f"
+                    tone={post.tone ?? 'white'}
+                    platform={post.platform}
+                    author={post.author}
+                    handle={post.handle}
+                    timestamp={
+                      topic
+                        ? `${post.timestamp} · ${topic.label} · ${VISIBILITY_LABELS[post.visibility]}`
+                        : `${post.timestamp} · ${VISIBILITY_LABELS[post.visibility]}`
+                    }
+                    content={post.content}
+                    pinned={post.pinned}
+                    likes={post.likes}
+                    replies={post.replies}
+                    reposts={post.reposts}
+                    views={post.views}
+                    onLikeChange={(liked) => {
+                      if (liked) {
+                        toast({ title: `已赞 ${post.author} 的动态`, status: 'info' })
+                      }
+                    }}
+                    className="min-h-0"
+                  />
+                </div>
+              )
+            })}
+          </div>
+        </div>
+
+        <div className="flex flex-col gap-4 lg:col-span-4">
+          <LeaderboardCard
+            title="本周活跃创作者"
+            entries={leaderboard}
+            tone="white"
+            size="t"
+            className="min-h-0"
+          />
+
+          <SocialCommunityInviteCard
+            platform={community.platform}
+            communityName={community.communityName}
+            subtitle={community.subtitle}
+            onlineCount={community.onlineCount}
+            memberCount={community.memberCount}
+            tone="periwinkle"
+            size="s"
+            onJoinChange={(joined) =>
+              toast({
+                title: joined
+                  ? `已加入「${community.communityName}」`
+                  : `已退出「${community.communityName}」`,
+                status: joined ? 'normal' : 'info',
+              })
+            }
+          />
+        </div>
+      </div>
+    </section>
+  )
+}

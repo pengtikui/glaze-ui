@@ -1,6 +1,7 @@
 import * as React from 'react'
 import { format } from 'date-fns'
 import { Clock, VideoCamera } from '@phosphor-icons/react'
+import { cn } from 'cn'
 import { CalendarCheckIcon } from '@/components/icons/calendar-check'
 import { Button } from '@/components/ui/button'
 import { Calendar } from '@/components/ui/calendar'
@@ -23,13 +24,61 @@ import { Tile } from '@/components/ui/tile'
 import { useToast } from '@/components/ui/toast'
 import { PRESS_CLASS } from '@/lib/motion'
 
-const TOPIC_OPTIONS = [
+export interface CalendarBookingBlockProps
+  extends Omit<React.ComponentProps<'section'>, 'title' | 'onSelect' | 'onSubmit' | 'onChange'> {
+  /** 预约卡片主标题（未传时使用 meetingTitle） */
+  title?: string
+  /** 副标题（附加日程状态或地点说明） */
+  subtitle?: string
+  /** 主讲人姓名 */
+  hostName?: string
+  /** 会议主题标题 */
+  meetingTitle?: string
+  /** 时长与会议形式标签 */
+  durationLabel?: string
+  /** 时区展示文案 */
+  timezoneLabel?: string
+  /** 可预约时段列表 */
+  timeSlots?: string[]
+  /** 咨询主题选项列表 */
+  topics?: BookingTopicOption[]
+  /** 默认选中的预约日期 */
+  defaultDate?: Date
+  /** 默认选中的预约时段 */
+  defaultSlot?: string
+  /** 提交预约确认时触发 */
+  onBook?: (payload: CalendarBookingPayload) => void
+}
+
+export interface BookingTopicOption {
+  /** 选项值 */
+  value: string
+  /** 选项展示名称 */
+  label: string
+}
+
+export interface CalendarBookingPayload {
+  /** 预约日期 */
+  date?: Date
+  /** 格式化日期字符串 */
+  dateLabel: string
+  /** 预约时段 */
+  slot: string
+  /** 参会人姓名 */
+  guestName: string
+  /** 参会人邮箱 */
+  guestEmail: string
+  /** 咨询主题值 */
+  topic: string
+}
+
+const DEFAULT_TOPIC_OPTIONS: BookingTopicOption[] = [
   { value: 'product', label: '产品功能' },
   { value: 'pricing', label: '价格方案' },
   { value: 'migration', label: '数据迁移' },
 ]
 
-const TIME_SLOTS = [
+const DEFAULT_TIME_SLOTS = [
   '09:30',
   '10:00',
   '10:30',
@@ -42,43 +91,65 @@ const TIME_SLOTS = [
   '17:00',
 ]
 
-export interface CalendarBookingBlockProps {
-  hostName?: string
-  meetingTitle?: string
-  durationLabel?: string
-}
-
 export function CalendarBookingBlock({
+  title,
+  subtitle,
   hostName = '周航',
   meetingTitle = '产品演示',
   durationLabel = '30 分钟 · 视频会议',
+  timezoneLabel = 'UTC+8',
+  timeSlots = DEFAULT_TIME_SLOTS,
+  topics = DEFAULT_TOPIC_OPTIONS,
+  defaultDate,
+  defaultSlot = '14:30',
+  onBook,
+  className,
+  ...props
 }: CalendarBookingBlockProps) {
   const toast = useToast()
   const [selectedDate, setSelectedDate] = React.useState<Date | undefined>(
-    () => new Date(2026, 10, 29),
+    () => defaultDate ?? new Date(2026, 10, 29),
   )
-  const [selectedSlot, setSelectedSlot] = React.useState<string>('14:30')
+  const [selectedSlot, setSelectedSlot] = React.useState<string>(defaultSlot)
   const [confirmed, setConfirmed] = React.useState(false)
 
   const form = useForm({
     defaultValues: {
       guestName: '',
       guestEmail: '',
-      topic: 'product',
+      topic: topics[0]?.value ?? 'product',
     },
     onSubmit: async ({ value }) => {
       setConfirmed(true)
       const dateLabel = selectedDate ? format(selectedDate, 'yyyy-MM-dd') : '待定'
-      toast({
-        title: '预约已确认',
-        description: `${dateLabel} ${selectedSlot} · 邀请已发送至 ${value.guestEmail}`,
-        status: 'normal',
-      })
+      const payload: CalendarBookingPayload = {
+        date: selectedDate,
+        dateLabel,
+        slot: selectedSlot,
+        guestName: value.guestName,
+        guestEmail: value.guestEmail,
+        topic: value.topic,
+      }
+      if (onBook) {
+        onBook(payload)
+      } else {
+        toast({
+          title: '预约已确认',
+          description: `${dateLabel} ${selectedSlot} · 邀请已发送至 ${value.guestEmail}`,
+          status: 'normal',
+        })
+      }
     },
   })
 
+  const heading = title ?? meetingTitle
+
   return (
-    <div className="grid grid-cols-1 gap-4 lg:grid-cols-12">
+    <section
+      data-slot="calendar-booking-block"
+      className={cn('grid grid-cols-1 gap-4 lg:grid-cols-12', className)}
+      {...props}
+    >
       <Tile tone="white" className="min-w-0 justify-between gap-5 p-6 lg:col-span-5">
         <div className="flex flex-col gap-2">
           <div className="flex items-center justify-between gap-2">
@@ -88,8 +159,11 @@ export function CalendarBookingBlock({
             <StatusPill status="normal" size="sm">本周可约</StatusPill>
           </div>
           <h3 className="m-0 font-glaze-display text-[22px] leading-[28px] font-semibold text-glaze-sky-900">
-            {meetingTitle}
+            {heading}
           </h3>
+          {subtitle && (
+            <p className="m-0 text-[14px] leading-[20px] text-glaze-n600">{subtitle}</p>
+          )}
           <div className="flex flex-wrap items-center gap-3 text-[14px] leading-[20px] text-glaze-n700">
             <span className="inline-flex items-center gap-1">
               <VideoCamera size={14} weight="bold" />
@@ -122,13 +196,13 @@ export function CalendarBookingBlock({
           </span>
           <span className="inline-flex items-center gap-1 text-[12px] leading-[16px] text-glaze-n600">
             <Clock size={14} />
-            UTC+8
+            {timezoneLabel}
           </span>
         </div>
 
         <ScrollArea className="h-[340px] flex-1 pr-2">
           <div className="flex flex-col gap-2">
-            {TIME_SLOTS.map((slot) => {
+            {timeSlots.map((slot) => {
               const active = slot === selectedSlot
               return (
                 <button
@@ -235,9 +309,9 @@ export function CalendarBookingBlock({
                   <FormItem field={field}>
                     <FormLabel>咨询主题</FormLabel>
                     <Select
-                      items={TOPIC_OPTIONS}
+                      items={topics}
                       value={field.state.value}
-                      onValueChange={(v) => field.handleChange(v ?? 'product')}
+                      onValueChange={(v) => field.handleChange(v ?? topics[0]?.value ?? 'product')}
                     >
                       <FormControl>
                         <SelectTrigger surface="white">
@@ -245,7 +319,7 @@ export function CalendarBookingBlock({
                         </SelectTrigger>
                       </FormControl>
                       <SelectContent>
-                        {TOPIC_OPTIONS.map((o) => (
+                        {topics.map((o) => (
                           <SelectItem key={o.value} value={o.value}>
                             {o.label}
                           </SelectItem>
@@ -263,6 +337,6 @@ export function CalendarBookingBlock({
           </Form>
         )}
       </Tile>
-    </div>
+    </section>
   )
 }

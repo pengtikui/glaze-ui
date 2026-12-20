@@ -1,5 +1,6 @@
 import * as React from 'react'
 import { ShieldCheck } from '@phosphor-icons/react'
+import { cn } from 'cn'
 import {
   ActionBar,
   ActionBarActions,
@@ -13,26 +14,64 @@ import { Tile } from '@/components/ui/tile'
 import { useToast } from '@/components/ui/toast'
 import type { Hue } from '@/lib/tokens'
 
-interface RoleDef {
+export interface RoleDefinition {
+  /** 角色唯一标识 */
   id: string
+  /** 角色名称 */
   name: string
+  /** 角色下的成员数 */
   members: number
+  /** 标签色系 */
   hue: Hue
 }
 
-const ROLES: RoleDef[] = [
+export interface PermissionItem {
+  /** 权限键名 */
+  key: string
+  /** 权限显示名称 */
+  label: string
+  /** 权限作用域标识 */
+  scope: string
+}
+
+export interface PermissionGroup {
+  /** 分组名称 */
+  group: string
+  /** 分组内的权限项 */
+  items: PermissionItem[]
+}
+
+/** 按角色 ID 索引的权限开关矩阵 */
+export type PermissionMatrix = Record<string, Record<string, boolean>>
+
+export interface RolesPermissionsBlockProps
+  extends Omit<React.ComponentProps<'section'>, 'title' | 'onSelect' | 'onSubmit' | 'onChange'> {
+  /** 区块标题 */
+  title?: string
+  /** 副标题，默认汇总角色与成员数 */
+  subtitle?: string
+  /** 角色列表 */
+  roles?: RoleDefinition[]
+  /** 权限分组列表 */
+  permissionGroups?: PermissionGroup[]
+  /** 初始权限矩阵，按角色 ID 索引 */
+  defaultMatrix?: PermissionMatrix
+  /** 默认选中的角色 ID */
+  defaultRoleId?: string
+  /** 切换当前角色时触发 */
+  onRoleChange?: (roleId: string) => void
+  /** 保存权限变更时触发 */
+  onSave?: (matrix: PermissionMatrix, changedCount: number) => void
+}
+
+const DEFAULT_ROLES: RoleDefinition[] = [
   { id: 'admin', name: '管理员', members: 3, hue: 'periwinkle' },
   { id: 'engineer', name: '研发', members: 14, hue: 'sky' },
   { id: 'ops', name: '运维', members: 6, hue: 'mint' },
   { id: 'viewer', name: '只读访客', members: 9, hue: 'lilac' },
 ]
 
-interface PermissionGroup {
-  group: string
-  items: { key: string; label: string; scope: string }[]
-}
-
-const PERMISSION_GROUPS: PermissionGroup[] = [
+const DEFAULT_PERMISSION_GROUPS: PermissionGroup[] = [
   {
     group: '项目与发布',
     items: [
@@ -57,7 +96,7 @@ const PERMISSION_GROUPS: PermissionGroup[] = [
   },
 ]
 
-const INITIAL_MATRIX: Record<string, Record<string, boolean>> = {
+const DEFAULT_MATRIX: PermissionMatrix = {
   admin: {
     'deploy:staging': true,
     'deploy:prod': true,
@@ -96,114 +135,146 @@ const INITIAL_MATRIX: Record<string, Record<string, boolean>> = {
   },
 }
 
-export function RolesPermissionsBlock() {
+export function RolesPermissionsBlock({
+  title = '角色权限矩阵',
+  subtitle,
+  roles = DEFAULT_ROLES,
+  permissionGroups = DEFAULT_PERMISSION_GROUPS,
+  defaultMatrix = DEFAULT_MATRIX,
+  defaultRoleId,
+  onRoleChange,
+  onSave,
+  className,
+  ...props
+}: RolesPermissionsBlockProps) {
   const toast = useToast()
-  const [activeRole, setActiveRole] = React.useState('engineer')
-  const [saved, setSaved] = React.useState(INITIAL_MATRIX)
-  const [draft, setDraft] = React.useState(INITIAL_MATRIX)
+  const [activeRole, setActiveRole] = React.useState(
+    () =>
+      defaultRoleId ??
+      (roles.some((r) => r.id === 'engineer') ? 'engineer' : (roles[0]?.id ?? '')),
+  )
+  const [saved, setSaved] = React.useState<PermissionMatrix>(defaultMatrix)
+  const [draft, setDraft] = React.useState<PermissionMatrix>(defaultMatrix)
 
   const changedCount = React.useMemo(() => {
     let count = 0
-    for (const role of ROLES) {
+    for (const role of roles) {
       const s = saved[role.id] ?? {}
       const d = draft[role.id] ?? {}
-      for (const key of Object.keys(d)) {
-        if (s[key] !== d[key]) count++
+      const keys = new Set([...Object.keys(s), ...Object.keys(d)])
+      for (const key of keys) {
+        if (Boolean(s[key]) !== Boolean(d[key])) count++
       }
     }
     return count
-  }, [saved, draft])
+  }, [roles, saved, draft])
 
-  const roleMeta = ROLES.find((r) => r.id === activeRole) ?? ROLES[0]!
-  const currentPerms = draft[activeRole] ?? {}
+  const totalMembers = React.useMemo(
+    () => roles.reduce((sum, r) => sum + r.members, 0),
+    [roles],
+  )
+  const roleMeta = roles.find((r) => r.id === activeRole) ?? roles[0]
+  const currentRoleId = roleMeta?.id ?? activeRole
+  const currentPerms = draft[currentRoleId] ?? {}
 
   const togglePerm = (key: string, checked: boolean) => {
+    if (!currentRoleId) return
     setDraft((prev) => ({
       ...prev,
-      [activeRole]: { ...(prev[activeRole] ?? {}), [key]: checked },
+      [currentRoleId]: { ...(prev[currentRoleId] ?? {}), [key]: checked },
     }))
   }
 
   return (
-    <Tile size="f" tone="white" className="relative justify-start gap-5">
-      <div className="flex flex-wrap items-center justify-between gap-3">
-        <div className="flex items-center gap-2.5">
-          <span className="inline-flex h-9 w-9 items-center justify-center rounded-icon bg-glaze-sky-100 text-glaze-sky-700">
-            <ShieldCheck size={18} weight="duotone" />
-          </span>
-          <div>
-            <h3 className="m-0 font-glaze-display text-[19px] font-semibold">角色权限矩阵</h3>
-            <p className="m-0 text-[12px] text-glaze-n600">
-              {ROLES.length} 个角色 · 32 名成员
-            </p>
+    <section
+      data-slot="roles-permissions-block"
+      className={cn('w-full', className)}
+      {...props}
+    >
+      <Tile size="f" tone="white" className="relative justify-start gap-5">
+        <div className="flex flex-wrap items-center justify-between gap-3">
+          <div className="flex items-center gap-2.5">
+            <span className="inline-flex h-9 w-9 items-center justify-center rounded-icon bg-glaze-sky-100 text-glaze-sky-700">
+              <ShieldCheck size={18} weight="duotone" />
+            </span>
+            <div>
+              <h3 className="m-0 font-glaze-display text-[19px] font-semibold">{title}</h3>
+              <p className="m-0 text-[12px] text-glaze-n600">
+                {subtitle ?? `${roles.length} 个角色 · ${totalMembers} 名成员`}
+              </p>
+            </div>
+          </div>
+          <div className="flex flex-wrap items-center gap-1.5">
+            {roles.map((role) => (
+              <Button
+                key={role.id}
+                size="sm"
+                variant={currentRoleId === role.id ? 'primary' : 'secondary'}
+                onClick={() => {
+                  setActiveRole(role.id)
+                  onRoleChange?.(role.id)
+                }}
+              >
+                <span>{role.name}</span>
+                <span className="font-glaze-mono text-[11px] opacity-75">{role.members}</span>
+              </Button>
+            ))}
           </div>
         </div>
-        <div className="flex flex-wrap items-center gap-1.5">
-          {ROLES.map((role) => (
-            <Button
-              key={role.id}
-              size="sm"
-              variant={activeRole === role.id ? 'primary' : 'secondary'}
-              onClick={() => setActiveRole(role.id)}
-            >
-              <span>{role.name}</span>
-              <span className="font-glaze-mono text-[11px] opacity-75">{role.members}</span>
-            </Button>
+
+        <div className="grid grid-cols-1 gap-4 md:grid-cols-3">
+          {permissionGroups.map((group) => (
+            <div key={group.group} className="flex flex-col gap-2.5 rounded-inner bg-glaze-n25 p-4">
+              <div className="flex items-center justify-between">
+                <span className="text-[13px] font-bold text-glaze-n900">{group.group}</span>
+                <HueTag hue={roleMeta?.hue ?? 'sky'} size="xs">
+                  {group.items.filter((i) => currentPerms[i.key]).length} / {group.items.length}
+                </HueTag>
+              </div>
+              <div className="flex flex-col gap-2">
+                {group.items.map((perm) => (
+                  <label
+                    key={perm.key}
+                    className="flex cursor-pointer items-center justify-between gap-2 rounded-control bg-glaze-n0 px-3 py-2.5"
+                  >
+                    <div className="min-w-0">
+                      <div className="truncate text-[13px] font-semibold text-glaze-n900">
+                        {perm.label}
+                      </div>
+                      <div className="truncate font-glaze-mono text-[11px] text-glaze-n500">
+                        {perm.scope}
+                      </div>
+                    </div>
+                    <Switch
+                      checked={Boolean(currentPerms[perm.key])}
+                      onCheckedChange={(checked) => togglePerm(perm.key, checked)}
+                      aria-label={perm.label}
+                    />
+                  </label>
+                ))}
+              </div>
+            </div>
           ))}
         </div>
-      </div>
 
-      <div className="grid grid-cols-1 gap-4 md:grid-cols-3">
-        {PERMISSION_GROUPS.map((group) => (
-          <div key={group.group} className="flex flex-col gap-2.5 rounded-inner bg-glaze-n25 p-4">
-            <div className="flex items-center justify-between">
-              <span className="text-[13px] font-bold text-glaze-n900">{group.group}</span>
-              <HueTag hue={roleMeta.hue} size="xs">
-                {group.items.filter((i) => currentPerms[i.key]).length} / {group.items.length}
-              </HueTag>
-            </div>
-            <div className="flex flex-col gap-2">
-              {group.items.map((perm) => (
-                <label
-                  key={perm.key}
-                  className="flex cursor-pointer items-center justify-between gap-2 rounded-control bg-glaze-n0 px-3 py-2.5"
-                >
-                  <div className="min-w-0">
-                    <div className="truncate text-[13px] font-semibold text-glaze-n900">
-                      {perm.label}
-                    </div>
-                    <div className="truncate font-glaze-mono text-[11px] text-glaze-n500">
-                      {perm.scope}
-                    </div>
-                  </div>
-                  <Switch
-                    checked={Boolean(currentPerms[perm.key])}
-                    onCheckedChange={(checked) => togglePerm(perm.key, checked)}
-                    aria-label={perm.label}
-                  />
-                </label>
-              ))}
-            </div>
-          </div>
-        ))}
-      </div>
-
-      <ActionBar position="floating" scope="container" open={changedCount > 0}>
-        <ActionBarCount count={changedCount}>已修改 {changedCount} 项权限</ActionBarCount>
-        <ActionBarActions>
-          <Button
-            size="sm"
-            variant="dark-surface"
-            onClick={() => {
-              setSaved(draft)
-              toast({ title: `已保存 ${changedCount} 项权限变更`, status: 'normal' })
-            }}
-          >
-            保存变更
-          </Button>
-          <ActionBarDismiss onClick={() => setDraft(saved)}>撤销</ActionBarDismiss>
-        </ActionBarActions>
-      </ActionBar>
-    </Tile>
+        <ActionBar position="floating" scope="container" open={changedCount > 0}>
+          <ActionBarCount count={changedCount}>已修改 {changedCount} 项权限</ActionBarCount>
+          <ActionBarActions>
+            <Button
+              size="sm"
+              variant="dark-surface"
+              onClick={() => {
+                setSaved(draft)
+                onSave?.(draft, changedCount)
+                toast({ title: `已保存 ${changedCount} 项权限变更`, status: 'normal' })
+              }}
+            >
+              保存变更
+            </Button>
+            <ActionBarDismiss onClick={() => setDraft(saved)}>撤销</ActionBarDismiss>
+          </ActionBarActions>
+        </ActionBar>
+      </Tile>
+    </section>
   )
 }

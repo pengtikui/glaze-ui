@@ -1,4 +1,5 @@
 import * as React from 'react'
+import { cn } from 'cn'
 import { NodeHealthChainCard } from '@/components/cards/node-health-chain-card'
 import { StatusCard } from '@/components/cards/status-card'
 import { UptimeStripCard } from '@/components/cards/uptime-strip-card'
@@ -14,7 +15,33 @@ import { useToast } from '@/components/ui/toast'
 import type { Status } from '@/lib/tokens'
 import type { TopologyFlowEdge, TopologyFlowNode } from '@/lib/topology'
 
-const BASE_NODES: TopologyFlowNode[] = [
+export interface TopologyHealthPanelBlockProps
+  extends Omit<React.ComponentProps<'section'>, 'title' | 'onSelect' | 'onSubmit' | 'onChange'> {
+  /** 区块标题（可选，传入时显示顶部标题栏） */
+  title?: string
+  /** 副标题（集群或区域状态） */
+  subtitle?: string
+  /** 拓扑节点列表 */
+  nodes?: TopologyFlowNode[]
+  /** 拓扑连线列表 */
+  edges?: TopologyFlowEdge[]
+  /** 故障演练注入的目标节点 ID */
+  faultTargetNodeId?: string
+  /** 故障演练目标服务名称 */
+  faultTargetLabel?: string
+  /** 初始是否处于故障注入状态 */
+  defaultFaultInjected?: boolean
+  /** 底部可用性条的服务名称 */
+  uptimeService?: string
+  /** 底部可用性百分比文案 */
+  uptimePct?: string
+  /** 近 30 天每日可用性状态 */
+  uptimeDays?: ('ok' | 'warn' | 'down')[]
+  /** 切换故障演练状态时触发 */
+  onFaultToggle?: (injected: boolean) => void
+}
+
+const DEFAULT_NODES: TopologyFlowNode[] = [
   {
     id: 'edge',
     type: 'topologyNode',
@@ -47,29 +74,60 @@ const BASE_NODES: TopologyFlowNode[] = [
   },
 ]
 
-const BASE_EDGES: TopologyFlowEdge[] = [
+const DEFAULT_EDGES: TopologyFlowEdge[] = [
   { id: 'e1', source: 'edge', target: 'auth', type: 'topologyEdge', data: { label: 'gRPC · 4ms', status: 'normal', animated: true } },
   { id: 'e2', source: 'edge', target: 'api', type: 'topologyEdge', data: { label: 'HTTP/3 · 9ms', status: 'normal', animated: true } },
   { id: 'e3', source: 'api', target: 'pg', type: 'topologyEdge', data: { label: 'SQL · 6ms', status: 'normal', animated: true } },
   { id: 'e4', source: 'api', target: 'redis', type: 'topologyEdge', data: { label: 'RESP · 1ms', status: 'normal', animated: true } },
 ]
 
-const SLA_30: ('ok' | 'warn' | 'down')[] = Array.from({ length: 30 }, (_, i) =>
+const DEFAULT_SLA_30: ('ok' | 'warn' | 'down')[] = Array.from({ length: 30 }, (_, i) =>
   i === 19 ? 'warn' : 'ok',
 )
 
-export function TopologyHealthPanelBlock() {
+export function TopologyHealthPanelBlock({
+  title,
+  subtitle,
+  nodes = DEFAULT_NODES,
+  edges = DEFAULT_EDGES,
+  faultTargetNodeId = 'redis',
+  faultTargetLabel = 'Redis',
+  defaultFaultInjected = false,
+  uptimeService = 'Core API 与 Edge Gateway · 近 30 天可用性',
+  uptimePct = '99.97%',
+  uptimeDays = DEFAULT_SLA_30,
+  onFaultToggle,
+  className,
+  ...props
+}: TopologyHealthPanelBlockProps) {
   const toast = useToast()
-  const [faultInjected, setFaultInjected] = React.useState(false)
+  const [faultInjected, setFaultInjected] = React.useState(defaultFaultInjected)
 
   return (
-    <section className="flex flex-col gap-4">
+    <section
+      data-slot="topology-health-panel-block"
+      className={cn('flex flex-col gap-4', className)}
+      {...props}
+    >
+      {(title || subtitle) && (
+        <div>
+          {title && (
+            <h2 className="m-0 font-glaze-display text-[22px] leading-[28px] font-semibold text-glaze-sky-900">
+              {title}
+            </h2>
+          )}
+          {subtitle && (
+            <p className="m-0 mt-1 text-[14px] leading-[20px] text-glaze-n700">{subtitle}</p>
+          )}
+        </div>
+      )}
+
       <div className="grid grid-cols-1 gap-4 lg:grid-cols-4">
         <StatusCard
           tone={faultInjected ? 'coral' : 'mint'}
           label="生产环境"
           statusText={faultInjected ? '缓存降级' : '运行正常'}
-          description={faultInjected ? '已切换为只读回源' : '5 个服务 · 0 丢包'}
+          description={faultInjected ? '已切换为只读回源' : `${nodes.length} 个服务 · 0 丢包`}
           status={faultInjected ? 'warning' : 'normal'}
         />
         <NodeHealthChainCard
@@ -80,13 +138,20 @@ export function TopologyHealthPanelBlock() {
           nodes={[
             { id: 'n1', label: 'Edge', kind: 'gateway', hue: 'sky', status: 'normal', latency: '4ms' },
             { id: 'n2', label: 'Core API', kind: 'service', hue: 'mint', status: 'normal', latency: '9ms' },
-            { id: 'n3', label: 'Redis', kind: 'cache', hue: 'peach', status: faultInjected ? 'warning' : 'normal', latency: faultInjected ? '18ms' : '1ms' },
+            {
+              id: 'n3',
+              label: faultTargetLabel,
+              kind: 'cache',
+              hue: 'peach',
+              status: faultInjected ? 'warning' : 'normal',
+              latency: faultInjected ? '18ms' : '1ms',
+            },
           ]}
         />
         <Tile tone="sky-dark" className="justify-between gap-3">
           <span className="text-[14px] leading-[20px] font-medium text-(--tile-soft)">故障演练</span>
           <div className="font-glaze-display text-[22px] leading-[28px] font-semibold text-(--tile-ink)">
-            {faultInjected ? 'Redis 延迟中' : '未开始'}
+            {faultInjected ? `${faultTargetLabel} 延迟中` : '未开始'}
           </div>
           <Button
             variant="secondary"
@@ -94,10 +159,14 @@ export function TopologyHealthPanelBlock() {
             onClick={() => {
               const next = !faultInjected
               setFaultInjected(next)
-              toast({
-                title: next ? '已注入 Redis 延迟' : '已恢复',
-                status: next ? 'warning' : 'normal',
-              })
+              if (onFaultToggle) {
+                onFaultToggle(next)
+              } else {
+                toast({
+                  title: next ? `已注入 ${faultTargetLabel} 延迟` : '已恢复',
+                  status: next ? 'warning' : 'normal',
+                })
+              }
             }}
           >
             {faultInjected ? '恢复' : '注入延迟'}
@@ -107,10 +176,10 @@ export function TopologyHealthPanelBlock() {
 
       <Tile tone="white" className="h-[380px] gap-2 p-4">
         <TopologyCanvas
-          nodes={BASE_NODES}
-          edges={BASE_EDGES}
+          nodes={nodes}
+          edges={edges}
           nodeStatusOverrides={
-            faultInjected ? new Map<string, Status>([['redis', 'warning']]) : undefined
+            faultInjected ? new Map<string, Status>([[faultTargetNodeId, 'warning']]) : undefined
           }
           autoLayout
           direction="LR"
@@ -126,9 +195,9 @@ export function TopologyHealthPanelBlock() {
 
       <UptimeStripCard
         tone="white"
-        service="Core API 与 Edge Gateway · 近 30 天可用性"
-        uptimePct="99.97%"
-        days={SLA_30}
+        service={uptimeService}
+        uptimePct={uptimePct}
+        days={uptimeDays}
       />
     </section>
   )

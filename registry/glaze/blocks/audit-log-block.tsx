@@ -1,9 +1,11 @@
 import * as React from 'react'
 import { Eye } from '@phosphor-icons/react'
+import { cn } from 'cn'
 import { Button } from '@/components/ui/button'
 import {
   createGlazeColumnHelper,
   DataTable,
+  DataTableDescription,
   DataTableFacetFilter,
   DataTableHeader,
   DataTablePagination,
@@ -30,23 +32,54 @@ import {
 } from '@/components/ui/key-value-list'
 import { StatusPill } from '@/components/ui/status-pill'
 import { Tile } from '@/components/ui/tile'
-import type { Status } from '@/lib/tokens'
+import type { Hue, Status } from '@/lib/tokens'
 
-interface AuditEvent {
+export interface AuditEvent {
+  /** 事件唯一编号 */
   id: string
+  /** 记录时间 */
   time: string
+  /** 操作人 */
   actor: string
+  /** 动作标识 */
   action: string
+  /** 目标资源 */
   resource: string
-  category: 'auth' | 'deploy' | 'billing'
+  /** 事件分类键 */
+  category: string
+  /** 事件分类显示名 */
   categoryLabel: string
+  /** 结果状态 */
   status: Status
+  /** 结果显示文案 */
   statusLabel: string
+  /** 来源 IP */
   ip: string
+  /** 请求载荷详情 */
   payload: Record<string, unknown>
 }
 
-const AUDIT_EVENTS: AuditEvent[] = [
+export interface AuditLogBlockProps
+  extends Omit<React.ComponentProps<'section'>, 'title' | 'onSelect' | 'onSubmit' | 'onChange'> {
+  /** 区块标题 */
+  title?: string
+  /** 副标题 */
+  subtitle?: string
+  /** 审计事件列表 */
+  events?: AuditEvent[]
+  /** 默认每页显示条数 */
+  pageSize?: number
+  /** 查看或选中事件详情时触发 */
+  onSelectEvent?: (event: AuditEvent) => void
+}
+
+const CATEGORY_HUES: Record<string, Hue> = {
+  auth: 'lilac',
+  deploy: 'sky',
+  billing: 'mint',
+}
+
+const DEFAULT_EVENTS: AuditEvent[] = [
   {
     id: 'evt-9041',
     time: '14:28:12',
@@ -116,8 +149,40 @@ const AUDIT_EVENTS: AuditEvent[] = [
 
 const helper = createGlazeColumnHelper<AuditEvent>()
 
-export function AuditLogBlock() {
+export function AuditLogBlock({
+  title = '审计日志',
+  subtitle,
+  events = DEFAULT_EVENTS,
+  pageSize = 5,
+  onSelectEvent,
+  className,
+  ...props
+}: AuditLogBlockProps) {
   const [inspect, setInspect] = React.useState<AuditEvent | null>(null)
+
+  const openDetail = React.useCallback(
+    (event: AuditEvent) => {
+      setInspect(event)
+      onSelectEvent?.(event)
+    },
+    [onSelectEvent],
+  )
+
+  const categoryOptions = React.useMemo(() => {
+    const map = new Map<string, string>()
+    for (const evt of events) {
+      if (!map.has(evt.category)) map.set(evt.category, evt.categoryLabel)
+    }
+    return [...map.entries()].map(([value, label]) => ({ value, label }))
+  }, [events])
+
+  const statusOptions = React.useMemo(() => {
+    const map = new Map<string, string>()
+    for (const evt of events) {
+      if (!map.has(evt.status)) map.set(evt.status, evt.statusLabel)
+    }
+    return [...map.entries()].map(([value, label]) => ({ value, label }))
+  }, [events])
 
   const columns = React.useMemo(
     () =>
@@ -138,7 +203,7 @@ export function AuditLogBlock() {
           header: '分类',
           filterFn: 'equalsString',
           cell: ({ row }) => (
-            <HueTag hue={row.original.category === 'auth' ? 'lilac' : row.original.category === 'deploy' ? 'sky' : 'mint'} size="xs">
+            <HueTag hue={CATEGORY_HUES[row.original.category] ?? 'periwinkle'} size="xs">
               {row.original.categoryLabel}
             </HueTag>
           ),
@@ -161,7 +226,7 @@ export function AuditLogBlock() {
               variant="ghost"
               onClick={(e) => {
                 e.stopPropagation()
-                setInspect(row.original)
+                openDetail(row.original)
               }}
             >
               <Eye size={14} weight="bold" />
@@ -170,45 +235,42 @@ export function AuditLogBlock() {
           ),
         }),
       ]),
-    [],
+    [openDetail],
   )
 
   const table = useDataTable({
-    data: AUDIT_EVENTS,
+    data: events,
     columns,
     getRowId: (r) => r.id,
-    initialState: { pagination: { pageIndex: 0, pageSize: 5 } },
+    initialState: { pagination: { pageIndex: 0, pageSize } },
   })
 
   return (
-    <>
+    <section
+      data-slot="audit-log-block"
+      className={cn('w-full', className)}
+      {...props}
+    >
       <Tile size="f" tone="white" className="justify-start gap-4">
         <DataTableHeader>
-          <DataTableTitle>审计日志</DataTableTitle>
+          <DataTableTitle>{title}</DataTableTitle>
+          {subtitle && <DataTableDescription className="col-span-full">{subtitle}</DataTableDescription>}
         </DataTableHeader>
         <DataTableToolbar>
           <DataTableSearch table={table} placeholder="搜索操作人、动作或资源…" />
           <DataTableFacetFilter
             table={table}
             columnId="category"
-            options={[
-              { value: 'auth', label: '安全' },
-              { value: 'deploy', label: '发布' },
-              { value: 'billing', label: '账单' },
-            ]}
+            options={categoryOptions}
           />
           <DataTableFacetFilter
             table={table}
             columnId="status"
-            options={[
-              { value: 'normal', label: '成功' },
-              { value: 'warning', label: '拦截' },
-              { value: 'error', label: '失败' },
-            ]}
+            options={statusOptions}
           />
           <DataTableResetFilters table={table} />
         </DataTableToolbar>
-        <DataTable table={table} onRowClick={(row) => setInspect(row)} />
+        <DataTable table={table} onRowClick={openDetail} />
         <DataTablePagination table={table} pageSizeOptions={[5, 10]} />
       </Tile>
 
@@ -247,6 +309,6 @@ export function AuditLogBlock() {
           </DrawerBody>
         </DrawerContent>
       </Drawer>
-    </>
+    </section>
   )
 }

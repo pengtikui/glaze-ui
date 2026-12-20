@@ -1,5 +1,6 @@
 import * as React from 'react'
 import { MagnifyingGlass, UserPlus } from '@phosphor-icons/react'
+import { cn } from 'cn'
 import { MembersCard } from '@/components/cards/members-card'
 import { ProgressCard } from '@/components/cards/progress-card'
 import { Avatar, AvatarFallback } from '@/components/ui/avatar'
@@ -36,15 +37,42 @@ import { Tile } from '@/components/ui/tile'
 import { useToast } from '@/components/ui/toast'
 import type { Hue, Status } from '@/lib/tokens'
 
-interface TeamMember {
+export interface TeamMembersBlockProps
+  extends Omit<React.ComponentProps<'section'>, 'title' | 'onSelect' | 'onSubmit' | 'onChange'> {
+  /** 成员列表标题 */
+  title?: string
+  /** 副标题（成员分布或权限摘要） */
+  subtitle?: string
+  /** 初始团队成员列表 */
+  defaultMembers?: TeamMember[]
+  /** 席位配额上限 */
+  seatLimit?: number
+  /** 席位到期时间文案 */
+  seatExpiryLabel?: string
+  /** 邀请新成员提交时触发 */
+  onInvite?: (member: TeamMember) => void
+  /** 调整成员角色时触发 */
+  onRoleChange?: (memberId: string, role: TeamMember['role']) => void
+}
+
+export interface TeamMember {
+  /** 成员唯一标识 */
   id: string
+  /** 成员姓名 */
   name: string
+  /** 成员邮箱 */
   email: string
+  /** 头像缩写 */
   initials: string
+  /** 头像色系 */
   hue: Hue
+  /** 成员角色 */
   role: 'owner' | 'admin' | 'editor' | 'viewer'
+  /** 在线状态 */
   status: Status
+  /** 状态文案 */
   statusLabel: string
+  /** 最近活跃时间 */
   lastActive: string
 }
 
@@ -54,7 +82,7 @@ const ROLE_OPTIONS: { value: Exclude<TeamMember['role'], 'owner'>; label: string
   { value: 'viewer', label: '只读' },
 ]
 
-const INITIAL_MEMBERS: TeamMember[] = [
+const DEFAULT_MEMBERS: TeamMember[] = [
   { id: 'm1', name: '林知夏', email: 'lin@yunfan.io', initials: '林', hue: 'periwinkle', role: 'owner', status: 'normal', statusLabel: '在线', lastActive: '刚刚' },
   { id: 'm2', name: '陈思远', email: 'chen@yunfan.io', initials: '陈', hue: 'sky', role: 'admin', status: 'normal', statusLabel: '在线', lastActive: '5 分钟前' },
   { id: 'm3', name: '周明哲', email: 'zhou@yunfan.io', initials: '周', hue: 'mint', role: 'editor', status: 'info', statusLabel: '会议中', lastActive: '28 分钟前' },
@@ -62,9 +90,19 @@ const INITIAL_MEMBERS: TeamMember[] = [
   { id: 'm5', name: '陆远', email: 'lu@yunfan.io', initials: '陆', hue: 'peach', role: 'viewer', status: 'disabled', statusLabel: '离线', lastActive: '昨天' },
 ]
 
-export function TeamMembersBlock() {
+export function TeamMembersBlock({
+  title = '成员',
+  subtitle,
+  defaultMembers = DEFAULT_MEMBERS,
+  seatLimit = 20,
+  seatExpiryLabel = '2026-12-31 到期',
+  onInvite,
+  onRoleChange,
+  className,
+  ...props
+}: TeamMembersBlockProps) {
   const toast = useToast()
-  const [members, setMembers] = React.useState<TeamMember[]>(INITIAL_MEMBERS)
+  const [members, setMembers] = React.useState<TeamMember[]>(defaultMembers)
   const [query, setQuery] = React.useState('')
   const [inviteOpen, setInviteOpen] = React.useState(false)
 
@@ -85,7 +123,8 @@ export function TeamMembersBlock() {
       setMembers((prev) => [next, ...prev])
       setInviteOpen(false)
       inviteForm.reset()
-      toast({ title: '邀请已发送', description: `${value.name} (${value.email})`, status: 'normal' })
+      if (onInvite) onInvite(next)
+      else toast({ title: '邀请已发送', description: `${value.name} (${value.email})`, status: 'normal' })
     },
   })
 
@@ -97,31 +136,43 @@ export function TeamMembersBlock() {
     )
   }, [members, query])
 
+  const adminCount = members.filter((m) => m.role === 'owner' || m.role === 'admin').length
+  const editorCount = members.filter((m) => m.role === 'editor').length
+
   return (
-    <section className="flex flex-col gap-4">
+    <section
+      data-slot="team-members-block"
+      className={cn('flex flex-col gap-4', className)}
+      {...props}
+    >
       <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
         <MembersCard
           tone="white"
           label="成员"
           countLabel={`${members.length} 人`}
-          description="2 位管理员 · 2 位编辑"
+          description={`${adminCount} 位管理员 · ${editorCount} 位编辑`}
           members={members.slice(0, 5).map((m) => ({ label: m.initials, hue: m.hue }))}
         />
         <ProgressCard
           tone="periwinkle"
           label="席位"
           used={members.length}
-          total={20}
+          total={seatLimit}
           unit="席位"
-          description="2026-12-31 到期"
+          description={seatExpiryLabel}
         />
       </div>
 
       <Tile tone="white" className="gap-4 p-6">
         <div className="flex flex-wrap items-center justify-between gap-3">
-          <h3 className="m-0 font-glaze-display text-[22px] leading-[28px] font-semibold text-glaze-sky-900">
-            成员
-          </h3>
+          <div>
+            <h3 className="m-0 font-glaze-display text-[22px] leading-[28px] font-semibold text-glaze-sky-900">
+              {title}
+            </h3>
+            {subtitle && (
+              <p className="m-0 mt-0.5 text-[14px] leading-[20px] text-glaze-n600">{subtitle}</p>
+            )}
+          </div>
           <div className="flex flex-wrap items-center gap-2">
             <div className="w-56">
               <InputGroup size="sm">
@@ -174,15 +225,19 @@ export function TeamMembersBlock() {
                           value={m.role}
                           onValueChange={(nextRole) => {
                             if (!nextRole) return
+                            const typedRole = nextRole as TeamMember['role']
                             setMembers((prev) =>
                               prev.map((item) =>
-                                item.id === m.id
-                                  ? { ...item, role: nextRole as TeamMember['role'] }
-                                  : item,
+                                item.id === m.id ? { ...item, role: typedRole } : item,
                               ),
                             )
-                            const roleLabel = ROLE_OPTIONS.find((o) => o.value === nextRole)?.label ?? nextRole
-                            toast({ title: `已将 ${m.name} 设为${roleLabel}`, status: 'info' })
+                            if (onRoleChange) {
+                              onRoleChange(m.id, typedRole)
+                            } else {
+                              const roleLabel =
+                                ROLE_OPTIONS.find((o) => o.value === nextRole)?.label ?? nextRole
+                              toast({ title: `已将 ${m.name} 设为${roleLabel}`, status: 'info' })
+                            }
                           }}
                         >
                           <SelectTrigger size="sm">

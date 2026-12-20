@@ -1,5 +1,6 @@
 import * as React from 'react'
 import { CheckCircle } from '@phosphor-icons/react'
+import { cn } from 'cn'
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '@/components/ui/accordion'
 import { Button } from '@/components/ui/button'
 import { HueTag } from '@/components/ui/hue-tag'
@@ -10,21 +11,60 @@ import { Tile } from '@/components/ui/tile'
 import { useToast } from '@/components/ui/toast'
 import { TILE_THEMES, type TileTone } from '@/lib/tokens'
 
-export interface PricingComparisonBlockProps {
+export interface PricingComparisonBlockProps
+  extends Omit<React.ComponentProps<'section'>, 'title' | 'onSelect' | 'onSubmit' | 'onChange'> {
+  /** 区块标题 */
   title?: string
+  /** 副标题（计费规则或折扣说明） */
   subtitle?: string
+  /** 订阅方案列表 */
+  plans?: PricingPlan[]
+  /** 常见问题列表，传空数组时隐藏 */
+  faqs?: PricingFaqItem[]
+  /** 默认计费周期 */
+  defaultBilling?: 'monthly' | 'yearly'
+  /** 默认席位数 */
+  defaultSeats?: number
+  /** 年付折扣系数（0–1，默认 0.8 即 8 折） */
+  yearlyDiscount?: number
+  /** 点击方案操作按钮时触发 */
+  onSelectPlan?: (payload: {
+    plan: PricingPlan
+    billing: 'monthly' | 'yearly'
+    seats: number
+    monthlyTotal: number
+  }) => void
 }
 
-const PLANS: {
+export interface PricingPlan {
+  /** 方案唯一标识 */
   id: string
+  /** 方案名称 */
   name: string
+  /** 右上角推荐标签 */
   badge?: string
+  /** 卡片底色 */
   tone: TileTone
+  /** 按月计费单席位价格（0 表示免费） */
   monthlyPrice: number
+  /** 适用人群说明 */
   desc: string
+  /** 权益条目列表 */
   features: string[]
+  /** 底部操作按钮文案 */
   cta: string
-}[] = [
+}
+
+export interface PricingFaqItem {
+  /** 问题唯一标识 */
+  id: string
+  /** 问题标题 */
+  question: string
+  /** 解答正文 */
+  answer: string
+}
+
+const DEFAULT_PLANS: PricingPlan[] = [
   {
     id: 'starter',
     name: '个人版',
@@ -55,23 +95,50 @@ const PLANS: {
   },
 ]
 
+const DEFAULT_FAQS: PricingFaqItem[] = [
+  {
+    id: 'q1',
+    question: '可以随时增减席位吗？',
+    answer: '可以。差价按天折算，在下期账单里结算。',
+  },
+  {
+    id: 'q2',
+    question: '可以开发票吗？',
+    answer: '可以。付款后在「账单」里申请，3 个工作日内开出电子发票。',
+  },
+]
+
 export function PricingComparisonBlock({
   title = '订阅方案',
   subtitle,
+  plans = DEFAULT_PLANS,
+  faqs = DEFAULT_FAQS,
+  defaultBilling = 'yearly',
+  defaultSeats = 5,
+  yearlyDiscount = 0.8,
+  onSelectPlan,
+  className,
+  ...props
 }: PricingComparisonBlockProps) {
   const toast = useToast()
-  const [billing, setBilling] = React.useState<'monthly' | 'yearly'>('yearly')
-  const [seats, setSeats] = React.useState<number | null>(5)
-  const seatCount = Math.max(1, seats ?? 5)
+  const [billing, setBilling] = React.useState<'monthly' | 'yearly'>(defaultBilling)
+  const [seats, setSeats] = React.useState<number | null>(defaultSeats)
+  const seatCount = Math.max(1, seats ?? defaultSeats)
 
   return (
-    <section className="flex flex-col gap-6">
+    <section
+      data-slot="pricing-comparison-block"
+      className={cn('flex flex-col gap-6', className)}
+      {...props}
+    >
       <div className="flex flex-wrap items-end justify-between gap-4">
         <div>
           <h2 className="m-0 font-glaze-display text-[22px] leading-[28px] font-semibold text-glaze-sky-900">
             {title}
           </h2>
-          {subtitle && <p className="m-0 mt-1 text-[14px] leading-[20px] text-glaze-n700">{subtitle}</p>}
+          {subtitle && (
+            <p className="m-0 mt-1 text-[14px] leading-[20px] text-glaze-n700">{subtitle}</p>
+          )}
         </div>
 
         <div className="flex flex-wrap items-center gap-3">
@@ -103,10 +170,10 @@ export function PricingComparisonBlock({
       </div>
 
       <div className="grid grid-cols-1 gap-4 lg:grid-cols-3">
-        {PLANS.map((plan) => {
+        {plans.map((plan) => {
           const theme = TILE_THEMES[plan.tone]
           const unitPrice =
-            billing === 'yearly' ? Math.round(plan.monthlyPrice * 0.8) : plan.monthlyPrice
+            billing === 'yearly' ? Math.round(plan.monthlyPrice * yearlyDiscount) : plan.monthlyPrice
           const total = unitPrice * seatCount
           const isDark = Boolean(theme.dark)
 
@@ -167,13 +234,17 @@ export function PricingComparisonBlock({
 
               <Button
                 variant={isDark ? 'secondary' : 'primary'}
-                onClick={() =>
-                  toast({
-                    title: `已选择 ${plan.name}`,
-                    description: `${seatCount} 席位 · ${billing === 'yearly' ? '年付' : '月付'}`,
-                    status: 'normal',
-                  })
-                }
+                onClick={() => {
+                  if (onSelectPlan) {
+                    onSelectPlan({ plan, billing, seats: seatCount, monthlyTotal: total })
+                  } else {
+                    toast({
+                      title: `已选择 ${plan.name}`,
+                      description: `${seatCount} 席位 · ${billing === 'yearly' ? '年付' : '月付'}`,
+                      status: 'normal',
+                    })
+                  }
+                }}
                 className="w-full"
               >
                 {plan.cta}
@@ -183,25 +254,21 @@ export function PricingComparisonBlock({
         })}
       </div>
 
-      <Tile tone="white" size="s" className="gap-3 p-6">
-        <span className="text-[17px] leading-[24px] font-bold text-glaze-sky-900">
-          常见问题
-        </span>
-        <Accordion defaultValue={['q1']}>
-          <AccordionItem value="q1">
-            <AccordionTrigger>可以随时增减席位吗？</AccordionTrigger>
-            <AccordionContent>
-              可以。差价按天折算，在下期账单里结算。
-            </AccordionContent>
-          </AccordionItem>
-          <AccordionItem value="q2">
-            <AccordionTrigger>可以开发票吗？</AccordionTrigger>
-            <AccordionContent>
-              可以。付款后在「账单」里申请，3 个工作日内开出电子发票。
-            </AccordionContent>
-          </AccordionItem>
-        </Accordion>
-      </Tile>
+      {faqs.length > 0 && (
+        <Tile tone="white" size="s" className="gap-3 p-6">
+          <span className="text-[17px] leading-[24px] font-bold text-glaze-sky-900">
+            常见问题
+          </span>
+          <Accordion defaultValue={faqs[0] ? [faqs[0].id] : []}>
+            {faqs.map((faq) => (
+              <AccordionItem key={faq.id} value={faq.id}>
+                <AccordionTrigger>{faq.question}</AccordionTrigger>
+                <AccordionContent>{faq.answer}</AccordionContent>
+              </AccordionItem>
+            ))}
+          </Accordion>
+        </Tile>
+      )}
     </section>
   )
 }

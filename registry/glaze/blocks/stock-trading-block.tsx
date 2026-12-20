@@ -15,42 +15,56 @@ import { StatusPill } from '@/components/ui/status-pill'
 import { useToast } from '@/components/ui/toast'
 
 export interface TradingInstrument {
+  /** 证券代码 */
   symbol: string
+  /** 标的名称 */
   name: string
-  /** Latest traded price. */
+  /** 最新成交价 */
   price: number
-  /** Day change in percent, e.g. `1.24` for +1.24%. */
+  /** 当日涨跌幅百分比（如 `1.24` 表示 +1.24%） */
   changePct: number
-  /** Ids of the watchlist groups this instrument appears in. */
+  /** 所属自选分组 ID 列表 */
   groups: string[]
-  /** Shares currently held. */
+  /** 当前持仓股数 */
   holding?: number
 }
 
 export interface TradingGroup {
+  /** 分组标识 */
   id: string
+  /** 分组名称 */
   label: string
 }
 
 export interface StockTradingOrder extends TradeOrder {
+  /** 成交标的代码 */
   symbol: string
+  /** 预估手续费 */
   fee: number
 }
 
-export interface StockTradingBlockProps {
+export interface StockTradingBlockProps
+  extends Omit<React.ComponentProps<'section'>, 'title' | 'onSelect' | 'onSubmit' | 'onChange'> {
+  /** 区块标题 */
   title?: string
+  /** 副标题 */
   subtitle?: string
+  /** 行情列表分组定义 */
   groups?: TradingGroup[]
+  /** 可交易标的列表 */
   instruments?: TradingInstrument[]
-  /** Symbol shown first; falls back to the first instrument. */
+  /** 默认选中的标的代码，缺省取列表首项 */
   defaultSymbol?: string
-  /** Buying power in the account currency. */
+  /** 初始可用资金 */
   defaultCash?: number
+  /** 交易手续费率 */
   feeRate?: number
+  /** 每手股数 */
   lotSize?: number
+  /** 切换当前标的时触发 */
   onSymbolChange?: (symbol: string) => void
+  /** 提交买卖委托时触发 */
   onOrder?: (order: StockTradingOrder) => void
-  className?: string
 }
 
 const DEFAULT_GROUPS: TradingGroup[] = [
@@ -74,7 +88,7 @@ const DEFAULT_INSTRUMENTS: TradingInstrument[] = [
   { symbol: '600276', name: '恒瑞医药', price: 47.93, changePct: -1.16, groups: ['hot'] },
 ]
 
-const INITIAL_ORDERS: TransactionItem[] = [
+const DEFAULT_ORDERS: TransactionItem[] = [
   { id: 'seed-1', type: 'buy', title: '买入 招商银行', sub: '600036 · 1,000 股 @ 38.58', amount: '-¥38,580.00', time: '10:42' },
   { id: 'seed-2', type: 'sell', title: '卖出 宁德时代', sub: '300750 · 200 股 @ 267.90', amount: '+¥53,580.00', time: '09:35' },
   { id: 'seed-3', type: 'dividend', title: '分红 长江电力', sub: '600900 · 每 10 股派 8.20 元', amount: '+¥4,100.00', time: '昨天' },
@@ -214,6 +228,7 @@ export function StockTradingBlock({
   onSymbolChange,
   onOrder,
   className,
+  ...props
 }: StockTradingBlockProps) {
   const toast = useToast()
   const [symbol, setSymbol] = React.useState(defaultSymbol ?? instruments[0]?.symbol ?? '')
@@ -224,7 +239,7 @@ export function StockTradingBlock({
   const [holdings, setHoldings] = React.useState<Record<string, number>>(() =>
     Object.fromEntries(instruments.map((item) => [item.symbol, item.holding ?? 0])),
   )
-  const [orders, setOrders] = React.useState<TransactionItem[]>(INITIAL_ORDERS)
+  const [orders, setOrders] = React.useState<TransactionItem[]>(DEFAULT_ORDERS)
 
   // A symbol picked outside the block (search, screener, movers) also brings its list into view.
   React.useEffect(() => {
@@ -294,7 +309,11 @@ export function StockTradingBlock({
   }
 
   return (
-    <div className={cn('flex flex-col gap-4', className)}>
+    <section
+      data-slot="stock-trading-block"
+      className={cn('flex flex-col gap-4', className)}
+      {...props}
+    >
       <div className="flex flex-wrap items-end justify-between gap-3">
         <div className="flex flex-col gap-0.5">
           <span className="font-glaze-display text-[22px] leading-[28px] font-semibold text-glaze-sky-900">{title}</span>
@@ -347,6 +366,6 @@ export function StockTradingBlock({
         />
         <TransactionListCard title="今日委托" subtitle={`共 ${orders.length} 笔`} transactions={orders} maxItems={6} />
       </Grid>
-    </div>
+    </section>
   )
 }

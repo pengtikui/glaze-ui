@@ -13,25 +13,32 @@ import { useToast } from '@/components/ui/toast'
 import type { Hue } from '@/lib/tokens'
 
 export interface SortableListItem {
+  /** 事项唯一编号 */
   id: string
+  /** 事项标题 */
   title: string
+  /** 负责团队名称 */
   team: string
+  /** 团队标签色系 */
   teamHue: Hue
-  /** Estimated effort in person-days; consumed against `capacity` from the top down. */
+  /** 预估工作量（人日），按顺序扣减总容量 */
   effort: number
-  /** Business impact score (1–10), used by the "sort by impact" shortcut. */
+  /** 业务影响力评分（1–10），用于快捷排序 */
   impact: number
 }
 
-export interface SortableListBlockProps {
+export interface SortableListBlockProps
+  extends Omit<React.ComponentProps<'section'>, 'title' | 'onSelect' | 'onSubmit' | 'onChange'> {
+  /** 区块标题 */
   title?: string
+  /** 副标题 */
   subtitle?: string
+  /** 初始待排序事项列表 */
   items?: SortableListItem[]
-  /** Total person-days available; items that no longer fit are marked as standby. */
+  /** 可用总容量（人日），超出容量的事项标为候补 */
   capacity?: number
-  /** Fired with the ordered ids when the user saves the ranking. */
+  /** 点击保存时触发，返回排序后的事项 ID 列表 */
   onSave?: (orderedIds: string[]) => void
-  className?: string
 }
 
 const DEFAULT_ITEMS: SortableListItem[] = [
@@ -117,6 +124,7 @@ export function SortableListBlock({
   capacity = 48,
   onSave,
   className,
+  ...props
 }: SortableListBlockProps) {
   const toast = useToast()
   const [items, setItems] = React.useState(initialItems)
@@ -174,8 +182,13 @@ export function SortableListBlock({
   const dirty = items.some((item, idx) => item.id !== initialItems[idx]?.id)
 
   return (
-    <Tile tone="white" size="f" className={cn('justify-start gap-4 p-5', className)}>
-      <div className="flex flex-wrap items-end justify-between gap-3">
+    <section
+      data-slot="sortable-list-block"
+      className={cn('w-full', className)}
+      {...props}
+    >
+      <Tile tone="white" size="f" className="justify-start gap-4 p-5">
+        <div className="flex flex-wrap items-end justify-between gap-3">
         <div className="flex flex-col gap-0.5">
           <span className="font-glaze-display text-[22px] leading-[28px] font-semibold text-glaze-sky-900">{title}</span>
           {subtitle && <span className="text-[14px] leading-[20px] text-glaze-n600">{subtitle}</span>}
@@ -262,6 +275,7 @@ export function SortableListBlock({
           </dl>
         </aside>
       </div>
-    </Tile>
+      </Tile>
+    </section>
   )
 }

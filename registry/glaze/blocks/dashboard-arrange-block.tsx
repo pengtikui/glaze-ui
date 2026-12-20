@@ -21,31 +21,40 @@ import { TILE_THEMES, alpha, type Hue, type TileTone } from '@/lib/tokens'
 export type DashboardWidgetKind = 'metric' | 'spark' | 'progress' | 'bars'
 
 export interface DashboardWidget {
+  /** 卡片唯一标识 */
   id: string
+  /** 卡片标题 */
   title: string
+  /** 展示形态 */
   kind: DashboardWidgetKind
-  /** `s` spans one grid column, `w` spans two. */
+  /** 卡片宽度：`s` 占 1 列，`w` 占 2 列 */
   size: 's' | 'w'
+  /** 卡片色调 */
   tone?: TileTone
+  /** 核心指标数值 */
   value: string
-  /** Secondary line: delta, target or caption. */
+  /** 次级说明或环比文案 */
   caption?: string
-  /** `spark`: trend points. */
+  /** `spark` 形态下的趋势数据点 */
   points?: number[]
-  /** `progress`: 0–100. */
+  /** `progress` 形态下的进度百分比（0–100） */
   percent?: number
-  /** `bars`: labelled shares (0–100). */
+  /** `bars` 形态下的占比条数据 */
   bars?: { label: string; percent: number; hue: Hue }[]
 }
 
-export interface DashboardArrangeBlockProps {
+export interface DashboardArrangeBlockProps
+  extends Omit<React.ComponentProps<'section'>, 'title' | 'onSelect' | 'onSubmit' | 'onChange'> {
+  /** 区块标题 */
   title?: string
+  /** 副标题 */
+  subtitle?: string
+  /** 初始仪表盘卡片列表 */
   widgets?: DashboardWidget[]
-  /** Ids hidden into the widget tray on first render. */
+  /** 首次渲染时收入隐藏托盘的卡片 ID 列表 */
   defaultHidden?: string[]
-  /** Fired when the user leaves edit mode, with the visible widgets in order. */
+  /** 退出编辑模式时触发，返回可见卡片的顺序与宽度 */
   onLayoutChange?: (layout: { id: string; size: 's' | 'w' }[]) => void
-  className?: string
 }
 
 const DEFAULT_WIDGETS: DashboardWidget[] = [
@@ -190,10 +199,12 @@ function SortableWidget({
 
 export function DashboardArrangeBlock({
   title = '经营概览',
+  subtitle,
   widgets: initialWidgets = DEFAULT_WIDGETS,
   defaultHidden = ['churn'],
   onLayoutChange,
   className,
+  ...props
 }: DashboardArrangeBlockProps) {
   const toast = useToast()
   const [widgets, setWidgets] = React.useState(initialWidgets)
@@ -212,9 +223,16 @@ export function DashboardArrangeBlock({
   }
 
   return (
-    <div className={cn('flex flex-col gap-4', className)}>
-      <div className="flex flex-wrap items-center justify-between gap-3">
-        <span className="font-glaze-display text-[22px] leading-[28px] font-semibold text-glaze-sky-900">{title}</span>
+    <section
+      data-slot="dashboard-arrange-block"
+      className={cn('flex flex-col gap-4', className)}
+      {...props}
+    >
+      <div className="flex flex-wrap items-end justify-between gap-3">
+        <div className="flex flex-col gap-0.5">
+          <span className="font-glaze-display text-[22px] leading-[28px] font-semibold text-glaze-sky-900">{title}</span>
+          {subtitle && <span className="text-[14px] leading-[20px] text-glaze-n600">{subtitle}</span>}
+        </div>
         <Button size="sm" variant={editing ? 'primary' : 'secondary'} onClick={toggleEditing}>
           <PencilSimple size={14} weight="bold" />
           <span>{editing ? '完成' : '编辑布局'}</span>
@@ -267,6 +285,6 @@ export function DashboardArrangeBlock({
           ))}
         </div>
       )}
-    </div>
+    </section>
   )
 }

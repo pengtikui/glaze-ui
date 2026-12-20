@@ -1,5 +1,13 @@
 import * as React from 'react'
-import { Robot, Lightning, ShieldWarning } from '@phosphor-icons/react'
+import { Robot, ShieldWarning } from '@phosphor-icons/react'
+import { cn } from 'cn'
+import { AiTokenBudgetCard } from '@/components/cards/ai-token-budget-card'
+import {
+  AiTraceWaterfallCard,
+  type AiTraceSpanItem,
+} from '@/components/cards/ai-trace-waterfall-card'
+import { BulletTargetCard } from '@/components/cards/bullet-target-card'
+import { MetricCard } from '@/components/cards/metric-card'
 import {
   AiConfirmation,
   AiConfirmationActions,
@@ -15,48 +23,89 @@ import {
   type AiConfirmationRisk,
   type AiConfirmationState,
 } from '@/components/ui/ai-confirmation'
-import {
-  AiTraceAxis,
-  AiTraceHeader,
-  AiTraceLegend,
-  AiTraceSpan,
-  AiTraceWaterfall,
-} from '@/components/ui/ai-trace-waterfall'
-import { BulletChart } from '@/components/ui/bullet-chart'
+import type { AiContextUsage } from '@/components/ui/ai-context-meter'
+import type { BulletItem } from '@/components/ui/bullet-chart'
 import { HueTag } from '@/components/ui/hue-tag'
-import { RollingNumber } from '@/components/ui/rolling-number'
 import { StatusPill } from '@/components/ui/status-pill'
 import { Tile } from '@/components/ui/tile'
+import { useToast } from '@/components/ui/toast'
 import type { Status } from '@/lib/tokens'
 
-interface RunningAgent {
+export interface AiAgentOpsBlockProps
+  extends Omit<React.ComponentProps<'section'>, 'title' | 'onSelect' | 'onSubmit' | 'onChange'> {
+  /** 区块标题（可选，传入时显示顶部标题栏） */
+  title?: string
+  /** 副标题（集群或时间范围说明） */
+  subtitle?: string
+  /** 活跃代理总数 */
+  activeAgentCount?: number
+  /** 运行中代理实例列表 */
+  agents?: AgentOpsInstance[]
+  /** 初始待审批操作列表 */
+  defaultApprovals?: AgentApprovalItem[]
+  /** 今日 Token 预算上下文用量 */
+  tokenUsage?: AiContextUsage
+  /** 提示词缓存命中率文案 */
+  cacheHitRate?: string
+  /** 追踪瀑布流卡片标题 */
+  traceTitle?: string
+  /** 追踪总耗时标尺（毫秒） */
+  traceTotalMs?: number
+  /** 追踪执行跨度列表 */
+  traceSpans?: AiTraceSpanItem[]
+  /** 执行质量子弹图指标 */
+  qualityMetrics?: readonly BulletItem[]
+  /** 审批通过时触发 */
+  onApprove?: (item: AgentApprovalItem, always: boolean) => void
+  /** 拒绝审批时触发 */
+  onReject?: (item: AgentApprovalItem) => void
+  /** 选中追踪跨度时触发 */
+  onSelectSpan?: (spanId: string) => void
+}
+
+export interface AgentOpsInstance {
+  /** 代理实例唯一标识 */
   id: string
+  /** 代理名称 */
   name: string
+  /** 当前执行任务说明 */
   task: string
+  /** 运行状态 */
   status: Status
+  /** 状态文案 */
   statusLabel: string
+  /** 已消耗 Token 文案 */
   tokens: string
+  /** 响应耗时文案 */
   latency: string
 }
 
-const RUNNING_AGENTS: RunningAgent[] = [
+export interface AgentApprovalItem {
+  /** 审批单唯一标识 */
+  id: string
+  /** 审批动作标题 */
+  title: string
+  /** 审批动作说明 */
+  description: string
+  /** 风险等级 */
+  risk: AiConfirmationRisk
+  /** 调用工具名 */
+  tool: string
+  /** 影响范围 */
+  scope: string
+  /** 超时倒计时文案 */
+  expiresIn: string
+  /** 当前审批状态 */
+  state: AiConfirmationState
+}
+
+const DEFAULT_AGENTS: AgentOpsInstance[] = [
   { id: 'ag-1', name: 'SQL 诊断代理', task: '分析 orders 表慢查询', status: 'info', statusLabel: '运行中', tokens: '4.8k', latency: '1.4s' },
   { id: 'ag-2', name: '发布巡检代理', task: '核验华东灰度指标', status: 'normal', statusLabel: '正常', tokens: '2.1k', latency: '0.8s' },
   { id: 'ag-3', name: '工单分流代理', task: '归类近 1 小时工单', status: 'warning', statusLabel: '待审批', tokens: '6.3k', latency: '2.2s' },
 ]
 
-interface PendingApproval {
-  id: string
-  title: string
-  description: string
-  risk: AiConfirmationRisk
-  tool: string
-  scope: string
-  expiresIn: string
-  state: AiConfirmationState
-}
-
-const INITIAL_APPROVALS: PendingApproval[] = [
+const DEFAULT_APPROVALS: AgentApprovalItem[] = [
   {
     id: 'ap-1',
     title: '在线创建订单复合索引',
@@ -79,48 +128,107 @@ const INITIAL_APPROVALS: PendingApproval[] = [
   },
 ]
 
-export function AiAgentOpsBlock() {
-  const [approvals, setApprovals] = React.useState(INITIAL_APPROVALS)
-  const [selectedSpan, setSelectedSpan] = React.useState('s2')
+const DEFAULT_TOKEN_USAGE: AiContextUsage = {
+  usedTokens: 124000,
+  maxTokens: 200000,
+  inputTokens: 78000,
+  cachedTokens: 32000,
+  outputTokens: 14000,
+  estimatedCost: '$0.24',
+}
+
+const DEFAULT_TRACE_SPANS: AiTraceSpanItem[] = [
+  { id: 's1', label: 'orchestrator', kind: 'agent', startMs: 0, durationMs: 1960, detail: '主控调度会话' },
+  { id: 's2', label: 'plan_queries', kind: 'llm', depth: 1, startMs: 60, durationMs: 480, meta: '840 tok', detail: '拆解慢查询排查步骤' },
+  { id: 's3', label: 'query_slow_log', kind: 'tool', depth: 1, startMs: 580, durationMs: 640, detail: '检索近 30 分钟慢日志' },
+  { id: 's4', label: 'synthesize_fix', kind: 'llm', depth: 1, startMs: 1260, durationMs: 680, meta: '3,980 tok', detail: '生成并发索引变更方案' },
+]
+
+const DEFAULT_QUALITY_METRICS: BulletItem[] = [
+  { label: '提示词缓存命中率', value: 74, target: 70, max: 100, unit: '%', hue: 'mint' },
+  { label: 'P95 首字延迟', value: 640, target: 800, max: 1200, unit: 'ms', hue: 'sky' },
+]
+
+export function AiAgentOpsBlock({
+  title,
+  subtitle,
+  activeAgentCount = 12,
+  agents = DEFAULT_AGENTS,
+  defaultApprovals = DEFAULT_APPROVALS,
+  tokenUsage = DEFAULT_TOKEN_USAGE,
+  cacheHitRate = '74%',
+  traceTitle = '最近一次诊断链路',
+  traceTotalMs = 2000,
+  traceSpans = DEFAULT_TRACE_SPANS,
+  qualityMetrics = DEFAULT_QUALITY_METRICS,
+  onApprove,
+  onReject,
+  onSelectSpan,
+  className,
+  ...props
+}: AiAgentOpsBlockProps) {
+  const toast = useToast()
+  const [approvals, setApprovals] = React.useState<AgentApprovalItem[]>(defaultApprovals)
+  const [selectedSpan, setSelectedSpan] = React.useState<string>(traceSpans[1]?.id ?? traceSpans[0]?.id ?? '')
 
   const pendingCount = approvals.filter((a) => a.state === 'requested').length
-  const updateState = (id: string, state: AiConfirmationState) => {
-    setApprovals((prev) => prev.map((a) => (a.id === id ? { ...a, state } : a)))
+
+  const handleDecision = (item: AgentApprovalItem, state: 'approved' | 'rejected', always = false) => {
+    const updated: AgentApprovalItem = { ...item, state }
+    setApprovals((prev) => prev.map((a) => (a.id === item.id ? updated : a)))
+    if (state === 'approved') {
+      if (onApprove) onApprove(updated, always)
+      else toast({ title: `已批准：${item.title}`, status: 'normal' })
+    } else {
+      if (onReject) onReject(updated)
+      else toast({ title: `已拒绝：${item.title}`, status: 'warning' })
+    }
   }
 
   return (
-    <section className="flex w-full flex-col gap-4">
+    <section
+      data-slot="ai-agent-ops-block"
+      className={cn('flex w-full flex-col gap-4', className)}
+      {...props}
+    >
+      {(title || subtitle) && (
+        <div>
+          {title && (
+            <h2 className="m-0 font-glaze-display text-[22px] leading-[28px] font-semibold text-glaze-sky-900">
+              {title}
+            </h2>
+          )}
+          {subtitle && (
+            <p className="m-0 mt-1 text-[14px] leading-[20px] text-glaze-n700">{subtitle}</p>
+          )}
+        </div>
+      )}
+
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
-        <Tile size="s" tone="periwinkle" className="min-h-36 justify-between">
-          <div className="flex items-center justify-between text-[13px] font-semibold">
-            <span>活跃代理</span>
-            <Robot size={18} weight="duotone" />
-          </div>
-          <div>
-            <RollingNumber value={12} className="font-glaze-display text-[34px] font-bold" />
-            <div className="mt-1 text-[12px] opacity-75">3 个正在执行任务</div>
-          </div>
-        </Tile>
-        <Tile size="s" tone="peach" className="min-h-36 justify-between">
-          <div className="flex items-center justify-between text-[13px] font-semibold">
-            <span>待审批操作</span>
-            <ShieldWarning size={18} weight="duotone" />
-          </div>
-          <div>
-            <RollingNumber value={pendingCount} className="font-glaze-display text-[34px] font-bold" />
-            <div className="mt-1 text-[12px] opacity-75">高风险操作需逐次确认</div>
-          </div>
-        </Tile>
-        <Tile size="s" tone="mint" className="min-h-36 justify-between">
-          <div className="flex items-center justify-between text-[13px] font-semibold">
-            <span>今日 Token 预算</span>
-            <Lightning size={18} weight="duotone" />
-          </div>
-          <div>
-            <div className="font-glaze-display text-[34px] font-bold tabular-nums">62%</div>
-            <div className="mt-1 text-[12px] opacity-75">已用 1.24M · 缓存命中 74%</div>
-          </div>
-        </Tile>
+        <MetricCard
+          label="活跃代理"
+          value={activeAgentCount}
+          unit="个"
+          icon={<Robot size={18} weight="duotone" />}
+          tone="periwinkle"
+          className="min-h-40"
+        />
+        <MetricCard
+          label="待审批操作"
+          value={pendingCount}
+          unit="项"
+          icon={<ShieldWarning size={18} weight="duotone" />}
+          tone="peach"
+          className="min-h-40"
+        />
+        <AiTokenBudgetCard
+          label="今日 Token 预算"
+          usage={tokenUsage}
+          cacheHitRate={cacheHitRate}
+          hue="mint"
+          tone="mint"
+          className="min-h-40"
+        />
       </div>
 
       <div className="grid grid-cols-1 gap-4 lg:grid-cols-12">
@@ -146,9 +254,9 @@ export function AiAgentOpsBlock() {
                   <AiConfirmationDetail label="范围">{item.scope}</AiConfirmationDetail>
                 </AiConfirmationDetails>
                 <AiConfirmationActions>
-                  <AiConfirmationReject onClick={() => updateState(item.id, 'rejected')} />
-                  <AiConfirmationApproveAlways onClick={() => updateState(item.id, 'approved')} />
-                  <AiConfirmationApprove onClick={() => updateState(item.id, 'approved')} />
+                  <AiConfirmationReject onClick={() => handleDecision(item, 'rejected')} />
+                  <AiConfirmationApproveAlways onClick={() => handleDecision(item, 'approved', true)} />
+                  <AiConfirmationApprove onClick={() => handleDecision(item, 'approved', false)} />
                 </AiConfirmationActions>
                 <AiConfirmationResult />
               </AiConfirmation>
@@ -160,10 +268,10 @@ export function AiAgentOpsBlock() {
           <Tile size="f" tone="white" className="justify-start gap-3">
             <div className="flex items-center justify-between">
               <span className="font-glaze-display text-[17px] font-semibold">运行中代理</span>
-              <span className="text-[12px] text-glaze-n600">{RUNNING_AGENTS.length} 个实例</span>
+              <span className="text-[12px] text-glaze-n600">{agents.length} 个实例</span>
             </div>
             <div className="flex flex-col gap-2">
-              {RUNNING_AGENTS.map((agent) => (
+              {agents.map((agent) => (
                 <div
                   key={agent.id}
                   className="flex flex-wrap items-center justify-between gap-2 rounded-control bg-glaze-n25 px-3.5 py-2.5"
@@ -182,29 +290,25 @@ export function AiAgentOpsBlock() {
             </div>
           </Tile>
 
-          <Tile size="f" tone="white" className="justify-start gap-4">
-            <AiTraceWaterfall
-              totalMs={2000}
-              selectedSpanId={selectedSpan}
-              onSelectSpan={setSelectedSpan}
-              className="p-3"
-            >
-              <AiTraceHeader title="最近一次诊断链路" meta="4,820 tokens · $0.012" />
-              <AiTraceAxis />
-              <AiTraceSpan id="s1" label="orchestrator" kind="agent" startMs={0} durationMs={1960} />
-              <AiTraceSpan id="s2" label="plan_queries" kind="llm" depth={1} startMs={60} durationMs={480} meta="840 tok" />
-              <AiTraceSpan id="s3" label="query_slow_log" kind="tool" depth={1} startMs={580} durationMs={640} />
-              <AiTraceSpan id="s4" label="synthesize_fix" kind="llm" depth={1} startMs={1260} durationMs={680} meta="3,980 tok" />
-              <AiTraceLegend />
-            </AiTraceWaterfall>
+          <AiTraceWaterfallCard
+            title={traceTitle}
+            totalMs={traceTotalMs}
+            spans={traceSpans}
+            selectedId={selectedSpan}
+            onSelectSpan={(id) => {
+              setSelectedSpan(id)
+              onSelectSpan?.(id)
+            }}
+            size="f"
+            tone="white"
+          />
 
-            <BulletChart
-              items={[
-                { label: '提示词缓存命中率', value: 74, target: 70, max: 100, unit: '%', hue: 'mint' },
-                { label: 'P95 首字延迟', value: 640, target: 800, max: 1200, unit: 'ms', hue: 'sky' },
-              ]}
-            />
-          </Tile>
+          <BulletTargetCard
+            title="执行质量基准"
+            items={qualityMetrics}
+            size="f"
+            tone="white"
+          />
         </div>
       </div>
     </section>

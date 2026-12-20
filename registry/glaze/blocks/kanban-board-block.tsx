@@ -24,40 +24,56 @@ import type { Hue } from '@/lib/tokens'
 export type KanbanPriority = 'high' | 'medium' | 'low'
 
 export interface KanbanTask {
+  /** 任务编号 */
   id: string
+  /** 任务标题 */
   title: string
+  /** 分类标签文本 */
   tag: string
+  /** 分类标签色系 */
   tagHue: Hue
+  /** 优先级 */
   priority: KanbanPriority
+  /** 负责人头像缩写 */
   assignee: string
+  /** 负责人头像色系 */
   assigneeHue: Hue
+  /** 截止日期 */
   due: string
+  /** 评论数 */
   comments: number
-  /** Story points, summed in the column header. */
+  /** 故事点数，汇总展示在列头 */
   points: number
 }
 
 export interface KanbanColumn {
+  /** 列唯一标识 */
   id: string
+  /** 列标题 */
   title: string
+  /** 列标签色系 */
   hue: Hue
-  /** Work-in-progress limit; the counter turns into a warning once exceeded. */
+  /** 在制品数量上限，超出后触发提醒 */
   limit?: number
 }
 
-/** Tasks keyed by column id, in display order. */
+/** 按列 ID 索引的任务列表（按展示顺序排列） */
 export type KanbanBoardState = Record<string, KanbanTask[]>
 
-export interface KanbanBoardBlockProps {
+export interface KanbanBoardBlockProps
+  extends Omit<React.ComponentProps<'section'>, 'title' | 'onSelect' | 'onSubmit' | 'onChange'> {
+  /** 区块标题 */
   title?: string
+  /** 副标题 */
   subtitle?: string
+  /** 看板列定义 */
   columns?: KanbanColumn[]
+  /** 初始任务分组数据 */
   defaultTasks?: KanbanBoardState
-  /** Fired after a drop or a quick-add settles, with the new board state. */
+  /** 拖拽落位或快速新建任务后触发 */
   onTasksChange?: (tasks: KanbanBoardState) => void
-  /** Fired when a card is clicked (not dragged) or its open button is pressed. */
+  /** 点击任务卡片或打开按钮时触发 */
   onTaskOpen?: (task: KanbanTask, columnId: string) => void
-  className?: string
 }
 
 const PRIORITY_META: Record<KanbanPriority, { label: string; className: string }> = {
@@ -326,6 +342,7 @@ export function KanbanBoardBlock({
   onTasksChange,
   onTaskOpen,
   className,
+  ...props
 }: KanbanBoardBlockProps) {
   const toast = useToast()
   const [tasks, setTasks] = React.useState<KanbanBoardState>(defaultTasks)
@@ -426,10 +443,15 @@ export function KanbanBoardBlock({
   )
 
   return (
-    <Tile tone="white" size="f" className={cn('justify-start gap-4 p-5', className)}>
-      <span className="sr-only" aria-live="polite" aria-atomic="true">
-        {liveMessage}
-      </span>
+    <section
+      data-slot="kanban-board-block"
+      className={cn('w-full', className)}
+      {...props}
+    >
+      <Tile tone="white" size="f" className="justify-start gap-4 p-5">
+        <span className="sr-only" aria-live="polite" aria-atomic="true">
+          {liveMessage}
+        </span>
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div className="flex flex-col gap-0.5">
           <div className="flex items-baseline gap-2">
@@ -528,6 +550,7 @@ export function KanbanBoardBlock({
           </div>
         </div>
       </DragDropProvider>
-    </Tile>
+      </Tile>
+    </section>
   )
 }

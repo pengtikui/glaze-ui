@@ -36707,7 +36707,8 @@
       "title": "登录 (AuthLoginBlock)",
       "description": "左右分栏的登录表单，支持密码、验证码和 Passkey。",
       "dependencies": [
-        "@phosphor-icons/react"
+        "@phosphor-icons/react",
+        "cn"
       ],
       "registryDependencies": [
         "@glaze/button",
@@ -36739,7 +36740,8 @@
       "title": "指标总览 (DashboardKpiOverviewBlock)",
       "description": "仪表盘顶部的一组指标卡，带时间范围切换。",
       "dependencies": [
-        "@phosphor-icons/react"
+        "@phosphor-icons/react",
+        "cn"
       ],
       "registryDependencies": [
         "@glaze/area-trend-card",
@@ -36771,7 +36773,8 @@
       "title": "数据管理 (DataManagementBlock)",
       "description": "带指标、表格、详情抽屉、新建和删除的增删改查界面。",
       "dependencies": [
-        "@phosphor-icons/react"
+        "@phosphor-icons/react",
+        "cn"
       ],
       "registryDependencies": [
         "@glaze/action-bar",
@@ -36811,7 +36814,8 @@
       "title": "定价方案 (PricingComparisonBlock)",
       "description": "三档定价对比，可切换月付年付、调整席位数，附常见问题。",
       "dependencies": [
-        "@phosphor-icons/react"
+        "@phosphor-icons/react",
+        "cn"
       ],
       "registryDependencies": [
         "@glaze/accordion",
@@ -36842,6 +36846,9 @@
       "type": "registry:block",
       "title": "账户设置 (SettingsAccountBlock)",
       "description": "个人资料、两步验证和通知设置。",
+      "dependencies": [
+        "cn"
+      ],
       "registryDependencies": [
         "@glaze/alert-dialog",
         "@glaze/avatar",
@@ -36856,7 +36863,8 @@
         "@glaze/tabs",
         "@glaze/textarea",
         "@glaze/tile",
-        "@glaze/toast"
+        "@glaze/toast",
+        "@glaze/tokens"
       ],
       "categories": [
         "blocks",
@@ -36877,6 +36885,7 @@
       "description": "选日期、选时段、填信息的预约流程。",
       "dependencies": [
         "@phosphor-icons/react",
+        "cn",
         "date-fns"
       ],
       "registryDependencies": [
@@ -36912,6 +36921,9 @@
       "type": "registry:block",
       "title": "AI 对话工作台 (AiChatWorkbenchBlock)",
       "description": "左边对话、右边预览生成结果，中间可拖动调宽。",
+      "dependencies": [
+        "cn"
+      ],
       "registryDependencies": [
         "@glaze/ai-artifact",
         "@glaze/ai-code-block",
@@ -36944,7 +36956,8 @@
       "title": "团队成员 (TeamMembersBlock)",
       "description": "成员列表、角色调整和邀请成员。",
       "dependencies": [
-        "@phosphor-icons/react"
+        "@phosphor-icons/react",
+        "cn"
       ],
       "registryDependencies": [
         "@glaze/avatar",
@@ -37016,6 +37029,9 @@
       "type": "registry:block",
       "title": "服务拓扑与健康 (TopologyHealthPanelBlock)",
       "description": "拓扑图加健康指标，可模拟故障查看影响范围。",
+      "dependencies": [
+        "cn"
+      ],
       "registryDependencies": [
         "@glaze/button",
         "@glaze/node-health-chain-card",
@@ -37065,7 +37081,7 @@
       ],
       "categories": [
         "blocks",
-        "dnd"
+        "workspace"
       ],
       "files": [
         {
@@ -37098,7 +37114,7 @@
       ],
       "categories": [
         "blocks",
-        "dnd"
+        "workspace"
       ],
       "files": [
         {
@@ -37131,7 +37147,7 @@
       ],
       "categories": [
         "blocks",
-        "dnd"
+        "dashboard"
       ],
       "files": [
         {
@@ -37162,7 +37178,7 @@
       ],
       "categories": [
         "blocks",
-        "dnd"
+        "workspace"
       ],
       "files": [
         {
@@ -37279,17 +37295,22 @@
       "title": "代理运营台 (AiAgentOpsBlock)",
       "description": "运行中代理、审批队列、执行瀑布流与缓存命中指标。",
       "dependencies": [
-        "@phosphor-icons/react"
+        "@phosphor-icons/react",
+        "cn"
       ],
       "registryDependencies": [
         "@glaze/ai-confirmation",
-        "@glaze/ai-trace-waterfall",
+        "@glaze/ai-context-meter",
+        "@glaze/ai-token-budget-card",
+        "@glaze/ai-trace-waterfall-card",
         "@glaze/bullet-chart",
+        "@glaze/bullet-target-card",
         "@glaze/hue-tag",
-        "@glaze/rolling-number",
+        "@glaze/metric-card",
         "@glaze/status-pill",
         "@glaze/style",
         "@glaze/tile",
+        "@glaze/toast",
         "@glaze/tokens"
       ],
       "categories": [
@@ -37310,7 +37331,8 @@
       "title": "角色权限矩阵 (RolesPermissionsBlock)",
       "description": "多角色切换、分组权限开关与容器底部悬浮保存条。",
       "dependencies": [
-        "@phosphor-icons/react"
+        "@phosphor-icons/react",
+        "cn"
       ],
       "registryDependencies": [
         "@glaze/action-bar",
@@ -37340,7 +37362,8 @@
       "title": "审计日志 (AuditLogBlock)",
       "description": "可搜索筛选的安全审计表格，点击行展开载荷抽屉。",
       "dependencies": [
-        "@phosphor-icons/react"
+        "@phosphor-icons/react",
+        "cn"
       ],
       "registryDependencies": [
         "@glaze/button",
@@ -37372,17 +37395,20 @@
       "title": "订阅与用量账单 (BillingUsageBlock)",
       "description": "当前套餐、配额预测告警、资源子弹图与历史发票。",
       "dependencies": [
-        "@phosphor-icons/react"
+        "@phosphor-icons/react",
+        "cn"
       ],
       "registryDependencies": [
         "@glaze/bullet-chart",
+        "@glaze/bullet-target-card",
         "@glaze/button",
         "@glaze/forecast-alert-card",
-        "@glaze/rolling-number",
-        "@glaze/status-pill",
+        "@glaze/invoice-history-card",
         "@glaze/style",
+        "@glaze/subscription-plan-card",
         "@glaze/tile",
-        "@glaze/toast"
+        "@glaze/toast",
+        "@glaze/tokens"
       ],
       "categories": [
         "blocks",
@@ -37402,7 +37428,8 @@
       "title": "文件管理 (FileBrowserBlock)",
       "description": "目录树、面包屑、网格列表切换、拖拽上传与批量操作。",
       "dependencies": [
-        "@phosphor-icons/react"
+        "@phosphor-icons/react",
+        "cn"
       ],
       "registryDependencies": [
         "@glaze/action-bar",
@@ -37436,6 +37463,9 @@
       "type": "registry:block",
       "title": "CSV 批量导入 (CsvImportBlock)",
       "description": "上传、字段映射与异常行校验三步导入向导。",
+      "dependencies": [
+        "cn"
+      ],
       "registryDependencies": [
         "@glaze/alert",
         "@glaze/button",
@@ -37465,7 +37495,8 @@
       "title": "通知中心 (NotificationsInboxBlock)",
       "description": "全部、提及与未读筛选，含行内审批与免打扰开关。",
       "dependencies": [
-        "@phosphor-icons/react"
+        "@phosphor-icons/react",
+        "cn"
       ],
       "registryDependencies": [
         "@glaze/avatar",
@@ -37498,13 +37529,15 @@
       "title": "发布卡点与错误预算 (DevOpsReleaseGateBlock)",
       "description": "DORA 指标、SLO 错误预算、灰度推进、长按回滚与钩子重试。",
       "dependencies": [
-        "@phosphor-icons/react"
+        "@phosphor-icons/react",
+        "cn"
       ],
       "registryDependencies": [
         "@glaze/bullet-chart",
+        "@glaze/bullet-target-card",
         "@glaze/button",
         "@glaze/hold-button",
-        "@glaze/rolling-number",
+        "@glaze/metric-card",
         "@glaze/status-pill",
         "@glaze/style",
         "@glaze/tile",
@@ -37520,6 +37553,885 @@
           "path": "registry/glaze/blocks/devops-release-gate-block.tsx",
           "type": "registry:block",
           "target": "components/blocks/devops-release-gate-block.tsx"
+        }
+      ]
+    },
+    {
+      "name": "auth-onboarding-wizard-block",
+      "type": "registry:block",
+      "title": "注册与引导向导 (AuthOnboardingWizardBlock)",
+      "description": "四步注册建空间向导：账号、团队规模、邀请成员与激活凭证。",
+      "dependencies": [
+        "@phosphor-icons/react",
+        "cn"
+      ],
+      "registryDependencies": [
+        "@glaze/avatar",
+        "@glaze/button",
+        "@glaze/checkbox",
+        "@glaze/copy-button",
+        "@glaze/hue-tag",
+        "@glaze/input",
+        "@glaze/segmented-control",
+        "@glaze/status-pill",
+        "@glaze/stepper",
+        "@glaze/style",
+        "@glaze/tile",
+        "@glaze/toast",
+        "@glaze/tokens"
+      ],
+      "categories": [
+        "blocks",
+        "auth"
+      ],
+      "files": [
+        {
+          "path": "registry/glaze/blocks/auth-onboarding-wizard-block.tsx",
+          "type": "registry:block",
+          "target": "components/blocks/auth-onboarding-wizard-block.tsx"
+        }
+      ]
+    },
+    {
+      "name": "auth-security-recovery-block",
+      "type": "registry:block",
+      "title": "安全验证与会话 (AuthSecurityRecoveryBlock)",
+      "description": "验证码校验、Passkey 凭证与活跃设备会话下线管理。",
+      "dependencies": [
+        "@phosphor-icons/react",
+        "cn"
+      ],
+      "registryDependencies": [
+        "@glaze/button",
+        "@glaze/copy-button",
+        "@glaze/hue-tag",
+        "@glaze/input",
+        "@glaze/otp-verify-card",
+        "@glaze/rolling-number",
+        "@glaze/status-pill",
+        "@glaze/style",
+        "@glaze/table",
+        "@glaze/tabs",
+        "@glaze/tile",
+        "@glaze/toast"
+      ],
+      "categories": [
+        "blocks",
+        "auth"
+      ],
+      "files": [
+        {
+          "path": "registry/glaze/blocks/auth-security-recovery-block.tsx",
+          "type": "registry:block",
+          "target": "components/blocks/auth-security-recovery-block.tsx"
+        }
+      ]
+    },
+    {
+      "name": "analytics-growth-block",
+      "type": "registry:block",
+      "title": "增长与留存分析 (AnalyticsGrowthBlock)",
+      "description": "时间窗口切换联动留存矩阵、A/B 实验、漏斗与区域分布。",
+      "dependencies": [
+        "cn"
+      ],
+      "registryDependencies": [
+        "@glaze/cohort-retention-card",
+        "@glaze/experiment-card",
+        "@glaze/funnel-card",
+        "@glaze/geo-region-card",
+        "@glaze/grid",
+        "@glaze/segmented-control",
+        "@glaze/spark-metric-card",
+        "@glaze/style",
+        "@glaze/toast"
+      ],
+      "categories": [
+        "blocks",
+        "dashboard"
+      ],
+      "files": [
+        {
+          "path": "registry/glaze/blocks/analytics-growth-block.tsx",
+          "type": "registry:block",
+          "target": "components/blocks/analytics-growth-block.tsx"
+        }
+      ]
+    },
+    {
+      "name": "analytics-financial-report-block",
+      "type": "registry:block",
+      "title": "经营利润与流向报表 (AnalyticsFinancialReportBlock)",
+      "description": "按季度切换的利润瀑布图、收入桑基流向与成本矩形树图。",
+      "dependencies": [
+        "@phosphor-icons/react",
+        "cn"
+      ],
+      "registryDependencies": [
+        "@glaze/button",
+        "@glaze/grid",
+        "@glaze/kpi-strip-card",
+        "@glaze/sankey-chart",
+        "@glaze/sankey-flow-card",
+        "@glaze/segmented-control",
+        "@glaze/style",
+        "@glaze/toast",
+        "@glaze/tokens",
+        "@glaze/treemap-card",
+        "@glaze/treemap-chart",
+        "@glaze/waterfall-chart",
+        "@glaze/waterfall-chart-card"
+      ],
+      "categories": [
+        "blocks",
+        "dashboard"
+      ],
+      "files": [
+        {
+          "path": "registry/glaze/blocks/analytics-financial-report-block.tsx",
+          "type": "registry:block",
+          "target": "components/blocks/analytics-financial-report-block.tsx"
+        }
+      ]
+    },
+    {
+      "name": "ai-knowledge-rag-block",
+      "type": "registry:block",
+      "title": "AI 知识库与检索台 (AiKnowledgeRagBlock)",
+      "description": "拖拽文档入库、索引状态开关、语义召回与链路耗时调试。",
+      "dependencies": [
+        "@phosphor-icons/react",
+        "cn"
+      ],
+      "registryDependencies": [
+        "@glaze/ai-sources",
+        "@glaze/ai-sources-card",
+        "@glaze/ai-trace-waterfall-card",
+        "@glaze/button",
+        "@glaze/file-dropzone-card",
+        "@glaze/hue-tag",
+        "@glaze/input",
+        "@glaze/status-pill",
+        "@glaze/style",
+        "@glaze/switch",
+        "@glaze/table",
+        "@glaze/tile",
+        "@glaze/toast",
+        "@glaze/tokens"
+      ],
+      "categories": [
+        "blocks",
+        "ai"
+      ],
+      "files": [
+        {
+          "path": "registry/glaze/blocks/ai-knowledge-rag-block.tsx",
+          "type": "registry:block",
+          "target": "components/blocks/ai-knowledge-rag-block.tsx"
+        }
+      ]
+    },
+    {
+      "name": "ai-eval-guardrail-block",
+      "type": "registry:block",
+      "title": "模型评测与安全护栏 (AiEvalGuardrailBlock)",
+      "description": "主路由评测对比、安全护栏脱敏处置、澄清追问与语音交互。",
+      "dependencies": [
+        "@phosphor-icons/react",
+        "cn"
+      ],
+      "registryDependencies": [
+        "@glaze/ai-clarify-card",
+        "@glaze/ai-guardrail",
+        "@glaze/ai-guardrail-card",
+        "@glaze/ai-model-eval-card",
+        "@glaze/ai-voice",
+        "@glaze/ai-voice-card",
+        "@glaze/hue-tag",
+        "@glaze/rolling-number",
+        "@glaze/status-pill",
+        "@glaze/style",
+        "@glaze/tile",
+        "@glaze/toast"
+      ],
+      "categories": [
+        "blocks",
+        "ai"
+      ],
+      "files": [
+        {
+          "path": "registry/glaze/blocks/ai-eval-guardrail-block.tsx",
+          "type": "registry:block",
+          "target": "components/blocks/ai-eval-guardrail-block.tsx"
+        }
+      ]
+    },
+    {
+      "name": "ops-incident-command-block",
+      "type": "registry:block",
+      "title": "故障响应与值班中心 (OpsIncidentCommandBlock)",
+      "description": "主备值班呼出、告警记录、实时过滤日志流与证书到期监控。",
+      "dependencies": [
+        "@phosphor-icons/react",
+        "cn"
+      ],
+      "registryDependencies": [
+        "@glaze/button",
+        "@glaze/grid",
+        "@glaze/hue-tag",
+        "@glaze/incident-log-card",
+        "@glaze/live-log-card",
+        "@glaze/on-call-card",
+        "@glaze/segmented-control",
+        "@glaze/ssl-cert-expiry-card",
+        "@glaze/status-card",
+        "@glaze/status-pill",
+        "@glaze/style",
+        "@glaze/tile",
+        "@glaze/toast",
+        "@glaze/tokens"
+      ],
+      "categories": [
+        "blocks",
+        "ops"
+      ],
+      "files": [
+        {
+          "path": "registry/glaze/blocks/ops-incident-command-block.tsx",
+          "type": "registry:block",
+          "target": "components/blocks/ops-incident-command-block.tsx"
+        }
+      ]
+    },
+    {
+      "name": "ops-cicd-console-block",
+      "type": "registry:block",
+      "title": "CI/CD 流水线控制台 (OpsCicdConsoleBlock)",
+      "description": "多阶段构建部署链条联动 JSON 载荷检视与一键重跑。",
+      "dependencies": [
+        "@phosphor-icons/react",
+        "cn"
+      ],
+      "registryDependencies": [
+        "@glaze/button",
+        "@glaze/code-deploy-card",
+        "@glaze/grid",
+        "@glaze/json-inspector-card",
+        "@glaze/metric-card",
+        "@glaze/pipeline-run-card",
+        "@glaze/progress-card",
+        "@glaze/segmented-control",
+        "@glaze/status-pill",
+        "@glaze/style",
+        "@glaze/toast",
+        "@glaze/tokens"
+      ],
+      "categories": [
+        "blocks",
+        "ops"
+      ],
+      "files": [
+        {
+          "path": "registry/glaze/blocks/ops-cicd-console-block.tsx",
+          "type": "registry:block",
+          "target": "components/blocks/ops-cicd-console-block.tsx"
+        }
+      ]
+    },
+    {
+      "name": "commerce-checkout-flow-block",
+      "type": "registry:block",
+      "title": "结账与支付流程 (CommerceCheckoutFlowBlock)",
+      "description": "购物车数量步进、优惠码核销、开票信息与多方式支付结算。",
+      "dependencies": [
+        "@phosphor-icons/react",
+        "cn"
+      ],
+      "registryDependencies": [
+        "@glaze/button",
+        "@glaze/feature-icon",
+        "@glaze/field",
+        "@glaze/hue-tag",
+        "@glaze/icon-check",
+        "@glaze/input",
+        "@glaze/item-icon",
+        "@glaze/motion",
+        "@glaze/rolling-number",
+        "@glaze/separator",
+        "@glaze/status-pill",
+        "@glaze/style",
+        "@glaze/textarea",
+        "@glaze/tile",
+        "@glaze/toast",
+        "@glaze/tokens"
+      ],
+      "categories": [
+        "blocks",
+        "commerce"
+      ],
+      "files": [
+        {
+          "path": "registry/glaze/blocks/commerce-checkout-flow-block.tsx",
+          "type": "registry:block",
+          "target": "components/blocks/commerce-checkout-flow-block.tsx"
+        }
+      ]
+    },
+    {
+      "name": "commerce-order-fulfillment-block",
+      "type": "registry:block",
+      "title": "订单与物流履约 (CommerceOrderFulfillmentBlock)",
+      "description": "多状态订单列表联动横向物流进度与右侧售后详情抽屉。",
+      "dependencies": [
+        "@phosphor-icons/react",
+        "cn"
+      ],
+      "registryDependencies": [
+        "@glaze/button",
+        "@glaze/drawer",
+        "@glaze/empty-state",
+        "@glaze/field",
+        "@glaze/hue-tag",
+        "@glaze/icon-package-check",
+        "@glaze/input",
+        "@glaze/order-tracking-card",
+        "@glaze/segmented-control",
+        "@glaze/separator",
+        "@glaze/status-pill",
+        "@glaze/style",
+        "@glaze/textarea",
+        "@glaze/tile",
+        "@glaze/toast",
+        "@glaze/tokens"
+      ],
+      "categories": [
+        "blocks",
+        "commerce"
+      ],
+      "files": [
+        {
+          "path": "registry/glaze/blocks/commerce-order-fulfillment-block.tsx",
+          "type": "registry:block",
+          "target": "components/blocks/commerce-order-fulfillment-block.tsx"
+        }
+      ]
+    },
+    {
+      "name": "social-creator-hub-block",
+      "type": "registry:block",
+      "title": "创作者主页与聚合 (SocialCreatorHubBlock)",
+      "description": "创作者名片、多平台粉丝矩阵、作品画廊、涨粉趋势与赞赏。",
+      "dependencies": [
+        "cn"
+      ],
+      "registryDependencies": [
+        "@glaze/gallery-showcase-card",
+        "@glaze/grid",
+        "@glaze/hue-tag",
+        "@glaze/social",
+        "@glaze/social-audience-trend-card",
+        "@glaze/social-hub-banner-card",
+        "@glaze/social-newsletter-card",
+        "@glaze/social-support-card",
+        "@glaze/status-card",
+        "@glaze/style",
+        "@glaze/toast",
+        "@glaze/tokens"
+      ],
+      "categories": [
+        "blocks",
+        "social"
+      ],
+      "files": [
+        {
+          "path": "registry/glaze/blocks/social-creator-hub-block.tsx",
+          "type": "registry:block",
+          "target": "components/blocks/social-creator-hub-block.tsx"
+        }
+      ]
+    },
+    {
+      "name": "workspace-approval-center-block",
+      "type": "registry:block",
+      "title": "审批工作中心 (WorkspaceApprovalCenterBlock)",
+      "description": "待我审批队列、分类筛选、右侧详情抽屉与批量同意处理。",
+      "dependencies": [
+        "@phosphor-icons/react",
+        "cn"
+      ],
+      "registryDependencies": [
+        "@glaze/approval-request-card",
+        "@glaze/avatar",
+        "@glaze/button",
+        "@glaze/checkbox",
+        "@glaze/drawer",
+        "@glaze/empty-state",
+        "@glaze/field",
+        "@glaze/hue-tag",
+        "@glaze/icon-check",
+        "@glaze/segmented-control",
+        "@glaze/separator",
+        "@glaze/status-pill",
+        "@glaze/style",
+        "@glaze/textarea",
+        "@glaze/tile",
+        "@glaze/toast"
+      ],
+      "categories": [
+        "blocks",
+        "workspace"
+      ],
+      "files": [
+        {
+          "path": "registry/glaze/blocks/workspace-approval-center-block.tsx",
+          "type": "registry:block",
+          "target": "components/blocks/workspace-approval-center-block.tsx"
+        }
+      ]
+    },
+    {
+      "name": "workspace-onboarding-hub-block",
+      "type": "registry:block",
+      "title": "团队入门与满意度 (WorkspaceOnboardingHubBlock)",
+      "description": "新手激活任务清单、快速投票、NPS 满意度与常用入口。",
+      "dependencies": [
+        "@phosphor-icons/react",
+        "cn"
+      ],
+      "registryDependencies": [
+        "@glaze/button",
+        "@glaze/feature-icon",
+        "@glaze/grid",
+        "@glaze/icon-book-open",
+        "@glaze/icon-compass",
+        "@glaze/icon-rocket",
+        "@glaze/icon-shield-check",
+        "@glaze/members-card",
+        "@glaze/nps-score-card",
+        "@glaze/onboarding-checklist-card",
+        "@glaze/poll-card",
+        "@glaze/quick-entry-card",
+        "@glaze/status-pill",
+        "@glaze/style",
+        "@glaze/toast",
+        "@glaze/tokens"
+      ],
+      "categories": [
+        "blocks",
+        "workspace"
+      ],
+      "files": [
+        {
+          "path": "registry/glaze/blocks/workspace-onboarding-hub-block.tsx",
+          "type": "registry:block",
+          "target": "components/blocks/workspace-onboarding-hub-block.tsx"
+        }
+      ]
+    },
+    {
+      "name": "workspace-roadmap-block",
+      "type": "registry:block",
+      "title": "项目路线图与动态 (WorkspaceRoadmapBlock)",
+      "description": "按季度筛选的阶段时间轴、甘特排期、里程碑与最新动态。",
+      "dependencies": [
+        "@phosphor-icons/react",
+        "cn"
+      ],
+      "registryDependencies": [
+        "@glaze/activity-feed-card",
+        "@glaze/button",
+        "@glaze/gantt-schedule-card",
+        "@glaze/grid",
+        "@glaze/milestone-banner-card",
+        "@glaze/phase-timeline-card",
+        "@glaze/segmented-control",
+        "@glaze/select",
+        "@glaze/status-pill",
+        "@glaze/style",
+        "@glaze/tile",
+        "@glaze/toast",
+        "@glaze/tokens"
+      ],
+      "categories": [
+        "blocks",
+        "workspace"
+      ],
+      "files": [
+        {
+          "path": "registry/glaze/blocks/workspace-roadmap-block.tsx",
+          "type": "registry:block",
+          "target": "components/blocks/workspace-roadmap-block.tsx"
+        }
+      ]
+    },
+    {
+      "name": "workspace-review-comments-block",
+      "type": "registry:block",
+      "title": "文档评审与讨论 (WorkspaceReviewCommentsBlock)",
+      "description": "多级评审评论线程、待解决筛选、点赞与行内快捷回复。",
+      "dependencies": [
+        "@phosphor-icons/react",
+        "cn"
+      ],
+      "registryDependencies": [
+        "@glaze/avatar",
+        "@glaze/button",
+        "@glaze/hue-tag",
+        "@glaze/input",
+        "@glaze/progress",
+        "@glaze/segmented-control",
+        "@glaze/status-pill",
+        "@glaze/style",
+        "@glaze/textarea",
+        "@glaze/tile",
+        "@glaze/toast",
+        "@glaze/tokens"
+      ],
+      "categories": [
+        "blocks",
+        "workspace"
+      ],
+      "files": [
+        {
+          "path": "registry/glaze/blocks/workspace-review-comments-block.tsx",
+          "type": "registry:block",
+          "target": "components/blocks/workspace-review-comments-block.tsx"
+        }
+      ]
+    },
+    {
+      "name": "settings-integrations-block",
+      "type": "registry:block",
+      "title": "第三方集成市场 (SettingsIntegrationsBlock)",
+      "description": "按分类检索的第三方应用集成列表，支持开关与参数配置弹窗。",
+      "dependencies": [
+        "@phosphor-icons/react",
+        "cn"
+      ],
+      "registryDependencies": [
+        "@glaze/button",
+        "@glaze/checkbox",
+        "@glaze/dialog",
+        "@glaze/feature-icon",
+        "@glaze/hue-tag",
+        "@glaze/icon-chart-bar",
+        "@glaze/icon-cloud-server",
+        "@glaze/icon-credit-card",
+        "@glaze/icon-plug",
+        "@glaze/input",
+        "@glaze/select",
+        "@glaze/social",
+        "@glaze/status-pill",
+        "@glaze/style",
+        "@glaze/switch",
+        "@glaze/tabs",
+        "@glaze/tile",
+        "@glaze/toast",
+        "@glaze/tokens"
+      ],
+      "categories": [
+        "blocks",
+        "settings"
+      ],
+      "files": [
+        {
+          "path": "registry/glaze/blocks/settings-integrations-block.tsx",
+          "type": "registry:block",
+          "target": "components/blocks/settings-integrations-block.tsx"
+        }
+      ]
+    },
+    {
+      "name": "settings-api-webhooks-block",
+      "type": "registry:block",
+      "title": "API 密钥与 Webhook (SettingsApiWebhooksBlock)",
+      "description": "密钥显隐轮换、新建密钥弹窗、退避重试轴与投递载荷检视。",
+      "dependencies": [
+        "@phosphor-icons/react",
+        "cn"
+      ],
+      "registryDependencies": [
+        "@glaze/api-key-card",
+        "@glaze/button",
+        "@glaze/checkbox",
+        "@glaze/dialog",
+        "@glaze/input",
+        "@glaze/json-inspector-card",
+        "@glaze/segmented-control",
+        "@glaze/status-pill",
+        "@glaze/style",
+        "@glaze/tile",
+        "@glaze/toast",
+        "@glaze/tokens",
+        "@glaze/webhook-retry-card"
+      ],
+      "categories": [
+        "blocks",
+        "settings"
+      ],
+      "files": [
+        {
+          "path": "registry/glaze/blocks/settings-api-webhooks-block.tsx",
+          "type": "registry:block",
+          "target": "components/blocks/settings-api-webhooks-block.tsx"
+        }
+      ]
+    },
+    {
+      "name": "finance-transfer-fx-block",
+      "type": "registry:block",
+      "title": "转账与跨境汇兑 (FinanceTransferFxBlock)",
+      "description": "付款银行卡、实时汇率换算、收款人选择、手续费试算与回执。",
+      "dependencies": [
+        "@phosphor-icons/react",
+        "cn"
+      ],
+      "registryDependencies": [
+        "@glaze/avatar",
+        "@glaze/bank-card-card",
+        "@glaze/button",
+        "@glaze/copy-button",
+        "@glaze/currency-converter-card",
+        "@glaze/hue-tag",
+        "@glaze/input",
+        "@glaze/status-pill",
+        "@glaze/style",
+        "@glaze/tile",
+        "@glaze/toast",
+        "@glaze/tokens"
+      ],
+      "categories": [
+        "blocks",
+        "finance"
+      ],
+      "files": [
+        {
+          "path": "registry/glaze/blocks/finance-transfer-fx-block.tsx",
+          "type": "registry:block",
+          "target": "components/blocks/finance-transfer-fx-block.tsx"
+        }
+      ]
+    },
+    {
+      "name": "finance-pnl-journal-block",
+      "type": "registry:block",
+      "title": "交易复盘与收益日历 (FinancePnlJournalBlock)",
+      "description": "月度红绿收益日历、持仓明细、储蓄目标与胜率回撤摘要。",
+      "dependencies": [
+        "@phosphor-icons/react",
+        "cn"
+      ],
+      "registryDependencies": [
+        "@glaze/button",
+        "@glaze/finance",
+        "@glaze/grid",
+        "@glaze/holdings-card",
+        "@glaze/hue-tag",
+        "@glaze/pnl-calendar-card",
+        "@glaze/savings-goal-card",
+        "@glaze/segmented-control",
+        "@glaze/style",
+        "@glaze/textarea",
+        "@glaze/tile",
+        "@glaze/toast",
+        "@glaze/tokens"
+      ],
+      "categories": [
+        "blocks",
+        "finance"
+      ],
+      "files": [
+        {
+          "path": "registry/glaze/blocks/finance-pnl-journal-block.tsx",
+          "type": "registry:block",
+          "target": "components/blocks/finance-pnl-journal-block.tsx"
+        }
+      ]
+    },
+    {
+      "name": "commerce-product-catalog-block",
+      "type": "registry:block",
+      "title": "商品与库存管理 (CommerceProductCatalogBlock)",
+      "description": "网格/表格双视图商品管理，支持行内改价、上下架与批量操作。",
+      "dependencies": [
+        "@phosphor-icons/react",
+        "cn"
+      ],
+      "registryDependencies": [
+        "@glaze/action-bar",
+        "@glaze/button",
+        "@glaze/checkbox",
+        "@glaze/empty-state",
+        "@glaze/hue-tag",
+        "@glaze/icon-package",
+        "@glaze/inline-edit",
+        "@glaze/input",
+        "@glaze/item-icon",
+        "@glaze/segmented-control",
+        "@glaze/select",
+        "@glaze/status-pill",
+        "@glaze/style",
+        "@glaze/switch",
+        "@glaze/table",
+        "@glaze/tile",
+        "@glaze/toast",
+        "@glaze/tokens"
+      ],
+      "categories": [
+        "blocks",
+        "commerce"
+      ],
+      "files": [
+        {
+          "path": "registry/glaze/blocks/commerce-product-catalog-block.tsx",
+          "type": "registry:block",
+          "target": "components/blocks/commerce-product-catalog-block.tsx"
+        }
+      ]
+    },
+    {
+      "name": "social-feed-composer-block",
+      "type": "registry:block",
+      "title": "动态发布与社区流 (SocialFeedComposerBlock)",
+      "description": "带话题标签与可见范围的发布器，实时同步互动动态流与榜单。",
+      "dependencies": [
+        "@phosphor-icons/react",
+        "cn"
+      ],
+      "registryDependencies": [
+        "@glaze/avatar",
+        "@glaze/button",
+        "@glaze/hue-tag",
+        "@glaze/leaderboard-card",
+        "@glaze/segmented-control",
+        "@glaze/social",
+        "@glaze/social-community-invite-card",
+        "@glaze/social-post-highlight-card",
+        "@glaze/style",
+        "@glaze/textarea",
+        "@glaze/tile",
+        "@glaze/toast",
+        "@glaze/tokens"
+      ],
+      "categories": [
+        "blocks",
+        "social"
+      ],
+      "files": [
+        {
+          "path": "registry/glaze/blocks/social-feed-composer-block.tsx",
+          "type": "registry:block",
+          "target": "components/blocks/social-feed-composer-block.tsx"
+        }
+      ]
+    },
+    {
+      "name": "social-landing-showcase-block",
+      "type": "registry:block",
+      "title": "产品特性与用户评价 (SocialLandingShowcaseBlock)",
+      "description": "Bento 风格 Hero、四项特性卡、评分证言墙与底部转化横幅。",
+      "dependencies": [
+        "@phosphor-icons/react",
+        "cn"
+      ],
+      "registryDependencies": [
+        "@glaze/avatar",
+        "@glaze/button",
+        "@glaze/feature-icon",
+        "@glaze/glaze-icon",
+        "@glaze/grid",
+        "@glaze/hue-tag",
+        "@glaze/icon-globe",
+        "@glaze/icon-layers",
+        "@glaze/icon-rocket",
+        "@glaze/icon-shield-check",
+        "@glaze/rating-card",
+        "@glaze/style",
+        "@glaze/tile",
+        "@glaze/toast",
+        "@glaze/tokens"
+      ],
+      "categories": [
+        "blocks",
+        "social"
+      ],
+      "files": [
+        {
+          "path": "registry/glaze/blocks/social-landing-showcase-block.tsx",
+          "type": "registry:block",
+          "target": "components/blocks/social-landing-showcase-block.tsx"
+        }
+      ]
+    },
+    {
+      "name": "ai-prompt-playground-block",
+      "type": "registry:block",
+      "title": "多模型提示词操场 (AiPromptPlaygroundBlock)",
+      "description": "双模型并行运行对比、系统提示词与温度调节、延迟与费用对照。",
+      "dependencies": [
+        "@phosphor-icons/react",
+        "cn"
+      ],
+      "registryDependencies": [
+        "@glaze/ai-context-meter",
+        "@glaze/button",
+        "@glaze/copy-button",
+        "@glaze/hue-tag",
+        "@glaze/slider",
+        "@glaze/status-pill",
+        "@glaze/style",
+        "@glaze/textarea",
+        "@glaze/tile",
+        "@glaze/toast"
+      ],
+      "categories": [
+        "blocks",
+        "ai"
+      ],
+      "files": [
+        {
+          "path": "registry/glaze/blocks/ai-prompt-playground-block.tsx",
+          "type": "registry:block",
+          "target": "components/blocks/ai-prompt-playground-block.tsx"
+        }
+      ]
+    },
+    {
+      "name": "dashboard-command-search-block",
+      "type": "registry:block",
+      "title": "全局检索与筛选台 (DashboardCommandSearchBlock)",
+      "description": "深色命令栏、资源类型分段过滤、分组结果列表与右侧实时预览。",
+      "dependencies": [
+        "@phosphor-icons/react",
+        "cn"
+      ],
+      "registryDependencies": [
+        "@glaze/avatar",
+        "@glaze/button",
+        "@glaze/command-palette-bar-card",
+        "@glaze/copy-button",
+        "@glaze/empty-state",
+        "@glaze/hue-tag",
+        "@glaze/icon-search-sparkle",
+        "@glaze/input",
+        "@glaze/item-icon",
+        "@glaze/kbd",
+        "@glaze/segmented-control",
+        "@glaze/status-pill",
+        "@glaze/style",
+        "@glaze/tile",
+        "@glaze/toast",
+        "@glaze/tokens"
+      ],
+      "categories": [
+        "blocks",
+        "dashboard"
+      ],
+      "files": [
+        {
+          "path": "registry/glaze/blocks/dashboard-command-search-block.tsx",
+          "type": "registry:block",
+          "target": "components/blocks/dashboard-command-search-block.tsx"
         }
       ]
     },

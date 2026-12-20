@@ -11,7 +11,7 @@ order: 1
 | --- | --- | --- | --- |
 | [组件](/docs/components) | 115 | `components/ui/` | 按钮、表单、浮层、表格、图表、AI 对话、拓扑图 |
 | [卡片](/cards) | 171 | `components/cards/` | 放进 4 列栅格的指标、图表、协作、金融与生活卡片 |
-| [区块](/blocks) | 25 | `components/blocks/` | 登录、数据表、看板这类拼好的界面片段 |
+| [区块](/blocks) | 49 | `components/blocks/` | 登录引导、数据分析、协作、AI、运维、商业、金融与社交界面区块 |
 | [页面](/pages) | 19 | `components/pages/` | 能直接运行的整页 |
 | [图标](/icons) | 1430 | — | 釉面图标，配合 `<FeatureIcon />` 使用 |
 

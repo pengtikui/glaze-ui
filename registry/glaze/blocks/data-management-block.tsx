@@ -1,5 +1,6 @@
 import * as React from 'react'
 import { Eye, Plus, Trash } from '@phosphor-icons/react'
+import { cn } from 'cn'
 import { KpiStripCard } from '@/components/cards/kpi-strip-card'
 import {
   ActionBar,
@@ -68,22 +69,54 @@ import { Tile } from '@/components/ui/tile'
 import { useToast } from '@/components/ui/toast'
 import type { Hue, Status } from '@/lib/tokens'
 
+export interface DataManagementBlockProps
+  extends Omit<React.ComponentProps<'section'>, 'title' | 'onSelect' | 'onSubmit' | 'onChange'> {
+  /** 表格区域标题 */
+  title?: string
+  /** 表格区域副标题（数据统计或状态） */
+  subtitle?: string
+  /** 初始订单记录列表 */
+  defaultRecords?: ManagedRecord[]
+  /** 顶部指标条中的签约总额文案 */
+  totalAmountLabel?: string
+  /** 新建订单后触发 */
+  onCreate?: (record: ManagedRecord) => void
+  /** 批准订单后触发 */
+  onApprove?: (record: ManagedRecord) => void
+  /** 删除订单后触发 */
+  onDelete?: (record: ManagedRecord) => void
+  /** 打开订单详情抽屉时触发 */
+  onInspect?: (record: ManagedRecord) => void
+}
+
 export interface ManagedRecord {
+  /** 订单编号 */
   id: string
+  /** 项目名称 */
   name: string
+  /** 归属团队名称 */
   team: string
+  /** 团队标签色系 */
   teamHue: Hue
+  /** 负责人姓名 */
   owner: string
+  /** 负责人头像缩写 */
   ownerInitials: string
+  /** 负责人头像色系 */
   ownerHue: Hue
+  /** 合同金额文案 */
   amount: string
+  /** 状态键值 */
   statusKey: 'active' | 'review' | 'paused'
+  /** 状态展示文案 */
   statusLabel: string
+  /** 语义状态色 */
   status: Status
+  /** 最近更新时间 */
   updatedAt: string
 }
 
-const INITIAL_RECORDS: ManagedRecord[] = [
+const DEFAULT_RECORDS: ManagedRecord[] = [
   {
     id: 'ORD-2041',
     name: '华东边缘加速企业版',
@@ -164,12 +197,31 @@ const TEAM_OPTIONS = [
 
 const col = createGlazeColumnHelper<ManagedRecord>()
 
-export function DataManagementBlock() {
+export function DataManagementBlock({
+  title = '订单',
+  subtitle,
+  defaultRecords = DEFAULT_RECORDS,
+  totalAmountLabel = '¥69.2万',
+  onCreate,
+  onApprove,
+  onDelete,
+  onInspect,
+  className,
+  ...props
+}: DataManagementBlockProps) {
   const toast = useToast()
-  const [records, setRecords] = React.useState<ManagedRecord[]>(INITIAL_RECORDS)
+  const [records, setRecords] = React.useState<ManagedRecord[]>(defaultRecords)
   const [inspectRow, setInspectRow] = React.useState<ManagedRecord | null>(null)
   const [createOpen, setCreateOpen] = React.useState(false)
   const [deleteTarget, setDeleteTarget] = React.useState<ManagedRecord | null>(null)
+
+  const handleInspect = React.useCallback(
+    (record: ManagedRecord) => {
+      setInspectRow(record)
+      onInspect?.(record)
+    },
+    [onInspect],
+  )
 
   const form = useForm({
     defaultValues: {
@@ -196,7 +248,8 @@ export function DataManagementBlock() {
       setRecords((prev) => [next, ...prev])
       setCreateOpen(false)
       form.reset()
-      toast({ title: '订单已创建', description: `${next.id} · ${next.name}`, status: 'normal' })
+      if (onCreate) onCreate(next)
+      else toast({ title: '订单已创建', description: `${next.id} · ${next.name}`, status: 'normal' })
     },
   })
 
@@ -257,7 +310,7 @@ export function DataManagementBlock() {
               <Button
                 size="sm"
                 variant="ghost"
-                onClick={() => setInspectRow(c.row.original)}
+                onClick={() => handleInspect(c.row.original)}
               >
                 <Eye size={14} />
                 <span>详情</span>
@@ -274,7 +327,7 @@ export function DataManagementBlock() {
           ),
         }),
       ] as DataTableColumnDef<ManagedRecord, unknown>[],
-    [],
+    [handleInspect],
   )
 
   const [density, setDensity] = React.useState<TableDensity>('comfortable')
@@ -285,7 +338,11 @@ export function DataManagementBlock() {
   })
 
   return (
-    <section className="flex flex-col gap-4">
+    <section
+      data-slot="data-management-block"
+      className={cn('flex flex-col gap-4', className)}
+      {...props}
+    >
       <KpiStripCard
         tone="white"
         metrics={[
@@ -304,13 +361,18 @@ export function DataManagementBlock() {
             status: 'warning',
             sub: '平均等待 42 分钟',
           },
-          { label: '签约总额', value: '¥69.2万', delta: '+22.5%', status: 'normal', sub: '本季度累计' },
+          { label: '签约总额', value: totalAmountLabel, delta: '+22.5%', status: 'normal', sub: '本季度累计' },
         ]}
       />
 
       <Tile size="f" className="justify-start gap-4 sm:px-7">
         <DataTableHeader>
-          <DataTableTitle>订单</DataTableTitle>
+          <div className="flex flex-col gap-0.5">
+            <DataTableTitle>{title}</DataTableTitle>
+            {subtitle && (
+              <span className="text-[13px] leading-[18px] text-glaze-n600">{subtitle}</span>
+            )}
+          </div>
           <DataTableActions>
             <Button variant="primary" size="sm" onClick={() => setCreateOpen(true)}>
               <Plus size={14} weight="bold" />
@@ -389,15 +451,19 @@ export function DataManagementBlock() {
                 <Button
                   variant="primary"
                   onClick={() => {
+                    const approved: ManagedRecord = {
+                      ...inspectRow,
+                      statusKey: 'active',
+                      statusLabel: '履约中',
+                      status: 'normal',
+                      updatedAt: '刚刚',
+                    }
                     setRecords((prev) =>
-                      prev.map((r) =>
-                        r.id === inspectRow.id
-                          ? { ...r, statusKey: 'active', statusLabel: '履约中', status: 'normal', updatedAt: '刚刚' }
-                          : r,
-                      ),
+                      prev.map((r) => (r.id === inspectRow.id ? approved : r)),
                     )
                     setInspectRow(null)
-                    toast({ title: '已批准', status: 'normal' })
+                    if (onApprove) onApprove(approved)
+                    else toast({ title: '已批准', status: 'normal' })
                   }}
                 >
                   批准
@@ -507,8 +573,11 @@ export function DataManagementBlock() {
               variant="danger"
               onClick={() => {
                 if (!deleteTarget) return
-                setRecords((prev) => prev.filter((r) => r.id !== deleteTarget.id))
-                toast({ title: `已删除 ${deleteTarget.id}`, status: 'warning' })
+                const target = deleteTarget
+                setRecords((prev) => prev.filter((r) => r.id !== target.id))
+                setDeleteTarget(null)
+                if (onDelete) onDelete(target)
+                else toast({ title: `已删除 ${target.id}`, status: 'warning' })
               }}
             >
               删除

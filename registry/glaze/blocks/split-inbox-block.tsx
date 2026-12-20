@@ -18,22 +18,54 @@ import { Tile } from '@/components/ui/tile'
 import { useToast } from '@/components/ui/toast'
 import type { Hue } from '@/lib/tokens'
 
-interface InboxThread {
+export interface SplitInboxBlockProps
+  extends Omit<React.ComponentProps<'section'>, 'title' | 'onSelect' | 'onSubmit' | 'onChange'> {
+  /** 收件箱标题 */
+  title?: string
+  /** 副标题（未读数或邮箱账号） */
+  subtitle?: string
+  /** 初始消息会话列表 */
+  defaultThreads?: InboxThread[]
+  /** 默认选中的会话 ID */
+  defaultActiveId?: string
+  /** 选中某条会话时触发 */
+  onSelectThread?: (thread: InboxThread) => void
+  /** 切换会话星标状态时触发 */
+  onToggleStar?: (threadId: string, starred: boolean) => void
+  /** 点击归档按钮时触发 */
+  onArchive?: (thread: InboxThread) => void
+  /** 发送回复内容时触发 */
+  onReply?: (payload: { thread: InboxThread; content: string }) => void
+}
+
+export interface InboxThread {
+  /** 会话唯一标识 */
   id: string
+  /** 发件人姓名 */
   sender: string
+  /** 发件人头像缩写 */
   initials: string
+  /** 头像色系 */
   hue: Hue
+  /** 邮件主题 */
   subject: string
+  /** 列表摘要预览 */
   preview: string
+  /** 正文全文 */
   body: string
+  /** 接收时间 */
   time: string
+  /** 分类标签文案 */
   tag: string
+  /** 分类标签色系 */
   tagHue: Hue
+  /** 是否未读 */
   unread: boolean
+  /** 是否标星 */
   starred: boolean
 }
 
-const INITIAL_THREADS: InboxThread[] = [
+const DEFAULT_THREADS: InboxThread[] = [
   {
     id: 't1',
     sender: '周明哲',
@@ -78,12 +110,25 @@ const INITIAL_THREADS: InboxThread[] = [
   },
 ]
 
-export function SplitInboxBlock() {
+export function SplitInboxBlock({
+  title = '收件箱',
+  subtitle,
+  defaultThreads = DEFAULT_THREADS,
+  defaultActiveId,
+  onSelectThread,
+  onToggleStar,
+  onArchive,
+  onReply,
+  className,
+  ...props
+}: SplitInboxBlockProps) {
   const toast = useToast()
-  const [threads, setThreads] = React.useState<InboxThread[]>(INITIAL_THREADS)
+  const [threads, setThreads] = React.useState<InboxThread[]>(defaultThreads)
   const [filter, setFilter] = React.useState<'all' | 'unread' | 'starred'>('all')
   const [query, setQuery] = React.useState('')
-  const [activeId, setActiveId] = React.useState(INITIAL_THREADS[0].id)
+  const [activeId, setActiveId] = React.useState(
+    defaultActiveId ?? defaultThreads[0]?.id ?? '',
+  )
   const [reply, setReply] = React.useState('')
 
   const visible = React.useMemo(() => {
@@ -99,167 +144,193 @@ export function SplitInboxBlock() {
   const active = threads.find((t) => t.id === activeId) ?? visible[0] ?? null
 
   const toggleStar = (id: string) => {
-    setThreads((prev) => prev.map((t) => (t.id === id ? { ...t, starred: !t.starred } : t)))
+    const target = threads.find((t) => t.id === id)
+    if (!target) return
+    const nextStarred = !target.starred
+    setThreads((prev) => prev.map((t) => (t.id === id ? { ...t, starred: nextStarred } : t)))
+    onToggleStar?.(id, nextStarred)
+  }
+
+  const archiveThread = (thread: InboxThread) => {
+    setThreads((prev) => prev.filter((t) => t.id !== thread.id))
+    if (onArchive) onArchive(thread)
+    else toast({ title: '已归档', description: thread.subject, status: 'info' })
   }
 
   const sendReply = () => {
-    if (!reply.trim() || !active) return
-    toast({ title: `已回复 ${active.sender}`, description: reply.trim(), status: 'normal' })
+    const content = reply.trim()
+    if (!content || !active) return
+    if (onReply) onReply({ thread: active, content })
+    else toast({ title: `已回复 ${active.sender}`, description: content, status: 'normal' })
     setReply('')
   }
 
   return (
-    <Tile tone="white" className="h-[520px] p-4">
-      <ResizablePanelGroup orientation="horizontal">
-        <ResizablePanel defaultSize="40%" minSize="28%">
-          <div className="flex h-full flex-col gap-3 rounded-inner bg-glaze-n25 p-3">
-            <div className="flex items-center justify-between gap-2">
-              <span className="text-[17px] leading-[24px] font-bold text-glaze-sky-900">
-                收件箱
-              </span>
-              <SegmentedControl
-                size="sm"
-                value={filter}
-                onValueChange={setFilter}
-                options={[
-                  { value: 'all', label: '全部' },
-                  { value: 'unread', label: '未读' },
-                  { value: 'starred', label: '星标' },
-                ]}
-              />
-            </div>
-
-            <InputGroup surface="white" size="sm">
-              <InputGroupAddon>
-                <MagnifyingGlass size={14} />
-              </InputGroupAddon>
-              <InputGroupInput
-                value={query}
-                onChange={(e) => setQuery(e.target.value)}
-                placeholder="搜索发件人或主题…"
-              />
-            </InputGroup>
-
-            <ScrollArea className="min-h-0 flex-1 pr-1">
-              <div className="flex flex-col gap-2">
-                {visible.map((t) => {
-                  const isActive = active?.id === t.id
-                  return (
-                    <button
-                      key={t.id}
-                      type="button"
-                      onClick={() => {
-                        setActiveId(t.id)
-                        setThreads((prev) =>
-                          prev.map((item) => (item.id === t.id ? { ...item, unread: false } : item)),
-                        )
-                      }}
-                      className={cn(
-                        'flex w-full cursor-pointer flex-col gap-1.5 rounded-inner border-0 p-3.5 text-left transition-colors',
-                        isActive ? 'bg-glaze-n0' : 'bg-transparent hover:bg-glaze-n0/60',
-                      )}
-                    >
-                      <div className="flex items-center justify-between gap-2">
-                        <div className="flex items-center gap-2">
-                          <Avatar hue={t.hue} size="xs"><AvatarFallback>{t.initials}</AvatarFallback></Avatar>
-                          <span className="text-[14px] leading-[20px] font-bold text-glaze-n900">{t.sender}</span>
-                          {t.unread && <span className="h-2 w-2 rounded-full bg-glaze-sky-500" />}
-                        </div>
-                        <span className="text-[12px] leading-[16px] text-glaze-n600">{t.time}</span>
-                      </div>
-                      <div className="truncate text-[14px] leading-[20px] font-semibold text-glaze-sky-900">
-                        {t.subject}
-                      </div>
-                      <div className="line-clamp-2 text-[12px] leading-[16px] text-glaze-n600">{t.preview}</div>
-                    </button>
-                  )
-                })}
+    <section
+      data-slot="split-inbox-block"
+      className={cn('w-full', className)}
+      {...props}
+    >
+      <Tile tone="white" className="h-[520px] p-4">
+        <ResizablePanelGroup orientation="horizontal">
+          <ResizablePanel defaultSize="40%" minSize="28%">
+            <div className="flex h-full flex-col gap-3 rounded-inner bg-glaze-n25 p-3">
+              <div className="flex items-center justify-between gap-2">
+                <div className="flex min-w-0 items-baseline gap-2">
+                  <span className="truncate text-[17px] leading-[24px] font-bold text-glaze-sky-900">
+                    {title}
+                  </span>
+                  {subtitle && (
+                    <span className="truncate text-[12px] leading-[16px] text-glaze-n600">
+                      {subtitle}
+                    </span>
+                  )}
+                </div>
+                <SegmentedControl
+                  size="sm"
+                  value={filter}
+                  onValueChange={setFilter}
+                  options={[
+                    { value: 'all', label: '全部' },
+                    { value: 'unread', label: '未读' },
+                    { value: 'starred', label: '星标' },
+                  ]}
+                />
               </div>
-            </ScrollArea>
-          </div>
-        </ResizablePanel>
 
-        <ResizableHandle withHandle variant="gap" hue="periwinkle" />
+              <InputGroup surface="white" size="sm">
+                <InputGroupAddon>
+                  <MagnifyingGlass size={14} />
+                </InputGroupAddon>
+                <InputGroupInput
+                  value={query}
+                  onChange={(e) => setQuery(e.target.value)}
+                  placeholder="搜索发件人或主题…"
+                />
+              </InputGroup>
 
-        <ResizablePanel defaultSize="60%" minSize="38%">
-          {active ? (
-            <div className="flex h-full flex-col justify-between gap-4 rounded-inner bg-glaze-n25 p-5">
-              <div className="flex flex-col gap-3">
-                <div className="flex flex-wrap items-start justify-between gap-3">
-                  <div className="flex items-center gap-3">
-                    <Avatar hue={active.hue} size="md"><AvatarFallback>{active.initials}</AvatarFallback></Avatar>
-                    <div>
-                      <h3 className="m-0 font-glaze-display text-[17px] font-semibold text-glaze-sky-900">
-                        {active.subject}
-                      </h3>
-                      <div className="mt-1 flex items-center gap-2 text-[12px] text-glaze-n600">
-                        <span>{active.sender}</span>
-                        <span>·</span>
-                        <span>{active.time}</span>
-                        <HueTag hue={active.tagHue} size="xs">
-                          {active.tag}
-                        </HueTag>
+              <ScrollArea className="min-h-0 flex-1 pr-1">
+                <div className="flex flex-col gap-2">
+                  {visible.map((t) => {
+                    const isActive = active?.id === t.id
+                    return (
+                      <button
+                        key={t.id}
+                        type="button"
+                        onClick={() => {
+                          setActiveId(t.id)
+                          setThreads((prev) =>
+                            prev.map((item) => (item.id === t.id ? { ...item, unread: false } : item)),
+                          )
+                          onSelectThread?.({ ...t, unread: false })
+                        }}
+                        className={cn(
+                          'flex w-full cursor-pointer flex-col gap-1.5 rounded-inner border-0 p-3.5 text-left transition-colors',
+                          isActive ? 'bg-glaze-n0' : 'bg-transparent hover:bg-glaze-n0/60',
+                        )}
+                      >
+                        <div className="flex items-center justify-between gap-2">
+                          <div className="flex items-center gap-2">
+                            <Avatar hue={t.hue} size="xs"><AvatarFallback>{t.initials}</AvatarFallback></Avatar>
+                            <span className="text-[14px] leading-[20px] font-bold text-glaze-n900">{t.sender}</span>
+                            {t.unread && <span className="h-2 w-2 rounded-full bg-glaze-sky-500" />}
+                          </div>
+                          <span className="text-[12px] leading-[16px] text-glaze-n600">{t.time}</span>
+                        </div>
+                        <div className="truncate text-[14px] leading-[20px] font-semibold text-glaze-sky-900">
+                          {t.subject}
+                        </div>
+                        <div className="line-clamp-2 text-[12px] leading-[16px] text-glaze-n600">{t.preview}</div>
+                      </button>
+                    )
+                  })}
+                </div>
+              </ScrollArea>
+            </div>
+          </ResizablePanel>
+
+          <ResizableHandle withHandle variant="gap" hue="periwinkle" />
+
+          <ResizablePanel defaultSize="60%" minSize="38%">
+            {active ? (
+              <div className="flex h-full flex-col justify-between gap-4 rounded-inner bg-glaze-n25 p-5">
+                <div className="flex flex-col gap-3">
+                  <div className="flex flex-wrap items-start justify-between gap-3">
+                    <div className="flex items-center gap-3">
+                      <Avatar hue={active.hue} size="md"><AvatarFallback>{active.initials}</AvatarFallback></Avatar>
+                      <div>
+                        <h3 className="m-0 font-glaze-display text-[17px] font-semibold text-glaze-sky-900">
+                          {active.subject}
+                        </h3>
+                        <div className="mt-1 flex items-center gap-2 text-[12px] text-glaze-n600">
+                          <span>{active.sender}</span>
+                          <span>·</span>
+                          <span>{active.time}</span>
+                          <HueTag hue={active.tagHue} size="xs">
+                            {active.tag}
+                          </HueTag>
+                        </div>
                       </div>
                     </div>
+                    <div className="flex items-center gap-1.5">
+                      <Button
+                        size="icon"
+                        variant="secondary"
+                        aria-label="标星"
+                        onClick={() => toggleStar(active.id)}
+                      >
+                        <Star
+                          size={15}
+                          weight={active.starred ? 'fill' : 'regular'}
+                          className={active.starred ? 'text-glaze-peach-500' : ''}
+                        />
+                      </Button>
+                      <Button
+                        size="icon"
+                        variant="secondary"
+                        aria-label="归档"
+                        onClick={() => archiveThread(active)}
+                      >
+                        <Archive size={15} />
+                      </Button>
+                    </div>
                   </div>
-                  <div className="flex items-center gap-1.5">
-                    <Button
-                      size="icon"
-                      variant="secondary"
-                      aria-label="标星"
-                      onClick={() => toggleStar(active.id)}
-                    >
-                      <Star
-                        size={15}
-                        weight={active.starred ? 'fill' : 'regular'}
-                        className={active.starred ? 'text-glaze-peach-500' : ''}
-                      />
-                    </Button>
-                    <Button
-                      size="icon"
-                      variant="secondary"
-                      aria-label="归档"
-                      onClick={() => toast({ title: '已归档', status: 'info' })}
-                    >
-                      <Archive size={15} />
-                    </Button>
+
+                  <div className="rounded-inner bg-glaze-n0 p-4 text-[15px] leading-[24px] whitespace-pre-line text-glaze-n900">
+                    {active.body}
                   </div>
                 </div>
 
-                <div className="rounded-inner bg-glaze-n0 p-4 text-[15px] leading-[24px] whitespace-pre-line text-glaze-n900">
-                  {active.body}
+                <div className="flex flex-col gap-2">
+                  <Textarea
+                    rows={2}
+                    value={reply}
+                    onChange={(e) => setReply(e.target.value)}
+                    placeholder={`回复 ${active.sender}…`}
+                    className="bg-glaze-n0"
+                  />
+                  <div className="flex items-center justify-between">
+                    <StatusPill status="normal" size="sm">草稿已保存</StatusPill>
+                    <Button
+                      variant="primary"
+                      size="sm"
+                      disabled={!reply.trim()}
+                      onClick={sendReply}
+                    >
+                      <PaperPlaneTilt size={14} weight="fill" />
+                      <span>发送</span>
+                    </Button>
+                  </div>
                 </div>
               </div>
-
-              <div className="flex flex-col gap-2">
-                <Textarea
-                  rows={2}
-                  value={reply}
-                  onChange={(e) => setReply(e.target.value)}
-                  placeholder={`回复 ${active.sender}…`}
-                  className="bg-glaze-n0"
-                />
-                <div className="flex items-center justify-between">
-                  <StatusPill status="normal" size="sm">草稿已保存</StatusPill>
-                  <Button
-                    variant="primary"
-                    size="sm"
-                    disabled={!reply.trim()}
-                    onClick={sendReply}
-                  >
-                    <PaperPlaneTilt size={14} weight="fill" />
-                    <span>发送</span>
-                  </Button>
-                </div>
+            ) : (
+              <div className="flex h-full items-center justify-center rounded-inner bg-glaze-n25 text-[14px] leading-[20px] text-glaze-n500">
+                没有消息
               </div>
-            </div>
-          ) : (
-            <div className="flex h-full items-center justify-center rounded-inner bg-glaze-n25 text-[14px] leading-[20px] text-glaze-n500">
-              没有消息
-            </div>
-          )}
-        </ResizablePanel>
-      </ResizablePanelGroup>
-    </Tile>
+            )}
+          </ResizablePanel>
+        </ResizablePanelGroup>
+      </Tile>
+    </section>
   )
 }
