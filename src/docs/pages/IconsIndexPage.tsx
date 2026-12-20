@@ -34,9 +34,11 @@ import {
   type FeatureIconSurface,
 } from '@/components/ui/feature-icon'
 import { InputGroup, InputGroupAddon, InputGroupInput } from '@/components/ui/input'
+import { ScrollArea } from '@/components/ui/scroll-area'
 import { Skeleton } from '@/components/ui/skeleton'
 import { useToast } from '@/components/ui/toast'
 import { SiteHeader } from '@/docs/components/SiteHeader'
+import glazeIconsUrl from '@/docs/generated/glaze-icons.json?url'
 import {
   createGlazeIcon,
   type GlazeIconComponent,
@@ -384,7 +386,7 @@ export function IconsIndexPage({ hideHeader = false }: { hideHeader?: boolean } 
   React.useEffect(() => {
     if (catalogCache) return
     let alive = true
-    fetch('/data/glaze-icons.json')
+    fetch(glazeIconsUrl)
       .then((r) => {
         if (!r.ok) throw new Error(`HTTP ${r.status}`)
         return r.json()
@@ -741,47 +743,49 @@ export function IconsIndexPage({ hideHeader = false }: { hideHeader?: boolean } 
         {/* Main 3-Column Workspace */}
         <div className="flex items-start gap-5">
           {/* Left Sticky Category Rail (lg+) */}
-          <aside className="docs-sidebar-scroll sticky top-[132px] hidden max-h-[calc(100vh-152px)] w-[204px] shrink-0 overflow-y-auto pr-1 lg:block">
-            <div className="flex flex-col gap-0.5 rounded-tile bg-glaze-n0 p-2.5">
-              <button
-                type="button"
-                onClick={() => setCategory('all')}
-                className={cn(
-                  'flex cursor-pointer items-center justify-between rounded-[14px] px-3 py-2 text-[13px] transition-colors',
-                  category === 'all'
-                    ? 'bg-glaze-periwinkle-50 font-bold text-glaze-periwinkle-900'
-                    : 'font-medium text-glaze-n700 hover:bg-glaze-n25 hover:text-glaze-n900',
-                )}
-              >
-                <span>全部分类</span>
-                <span className="font-glaze-mono text-[11px] opacity-65 tabular-nums">
-                  {items.length}
-                </span>
-              </button>
-              {catalog?.categories.map((cat) => {
-                const count = categoryCounts.get(cat.id) ?? 0
-                if (count === 0) return null
-                const active = category === cat.id
-                return (
-                  <button
-                    key={cat.id}
-                    type="button"
-                    onClick={() => setCategory(cat.id)}
-                    className={cn(
-                      'flex cursor-pointer items-center justify-between rounded-[14px] px-3 py-1.5 text-[13px] transition-colors',
-                      active
-                        ? 'bg-glaze-periwinkle-50 font-bold text-glaze-periwinkle-900'
-                        : 'font-medium text-glaze-n700 hover:bg-glaze-n25 hover:text-glaze-n900',
-                    )}
-                  >
-                    <span className="truncate">{cat.cn}</span>
-                    <span className="font-glaze-mono text-[11px] opacity-60 tabular-nums">
-                      {count}
-                    </span>
-                  </button>
-                )
-              })}
-            </div>
+          <aside className="sticky top-[132px] hidden w-[204px] shrink-0 lg:block">
+            <ScrollArea className="max-h-[calc(100vh-152px)] rounded-tile bg-glaze-n0 [&_[data-slot=scroll-area-scrollbar]]:my-4 [&_[data-slot=scroll-area-scrollbar]]:mr-1 [&_[data-slot=scroll-area-scrollbar]]:w-1 [&_[data-slot=scroll-area-thumb]]:bg-glaze-n300/80 [&_[data-slot=scroll-area-viewport]]:max-h-[calc(100vh-152px)]">
+              <div className="flex flex-col gap-0.5 p-2.5">
+                <button
+                  type="button"
+                  onClick={() => setCategory('all')}
+                  className={cn(
+                    'flex cursor-pointer items-center justify-between rounded-[14px] px-3 py-2 text-[13px] transition-colors',
+                    category === 'all'
+                      ? 'bg-glaze-periwinkle-50 font-bold text-glaze-periwinkle-900'
+                      : 'font-medium text-glaze-n700 hover:bg-glaze-n25 hover:text-glaze-n900',
+                  )}
+                >
+                  <span>全部分类</span>
+                  <span className="font-glaze-mono text-[11px] opacity-65 tabular-nums">
+                    {items.length}
+                  </span>
+                </button>
+                {catalog?.categories.map((cat) => {
+                  const count = categoryCounts.get(cat.id) ?? 0
+                  if (count === 0) return null
+                  const active = category === cat.id
+                  return (
+                    <button
+                      key={cat.id}
+                      type="button"
+                      onClick={() => setCategory(cat.id)}
+                      className={cn(
+                        'flex cursor-pointer items-center justify-between rounded-[14px] px-3 py-1.5 text-[13px] transition-colors',
+                        active
+                          ? 'bg-glaze-periwinkle-50 font-bold text-glaze-periwinkle-900'
+                          : 'font-medium text-glaze-n700 hover:bg-glaze-n25 hover:text-glaze-n900',
+                      )}
+                    >
+                      <span className="truncate">{cat.cn}</span>
+                      <span className="font-glaze-mono text-[11px] opacity-60 tabular-nums">
+                        {count}
+                      </span>
+                    </button>
+                  )
+                })}
+              </div>
+            </ScrollArea>
           </aside>
 
           {/* Center Icon Grid Stage */}

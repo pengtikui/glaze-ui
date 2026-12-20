@@ -129,7 +129,7 @@ const componentNav = COMPONENT_CATEGORIES.map((cat) => ({
 
       {/* Right Sticky Table of Contents */}
       {toc.length > 0 && (
-        <aside class="docs-sidebar-scroll sticky top-16 hidden max-h-[calc(100vh-64px)] w-[210px] shrink-0 flex-col gap-5 overflow-y-auto pt-8 pb-12 xl:flex">
+        <aside class="docs-sidebar-scroll sticky top-16 hidden max-h-[calc(100vh-64px)] w-[210px] shrink-0 flex-col gap-5 overflow-y-auto pt-8 pr-2 pb-12 xl:flex">
           <div class="flex flex-col gap-1.5">
             <span class="text-[11px] font-semibold tracking-[0.06em] text-glaze-n600 uppercase">
               本页目录
@@ -200,9 +200,15 @@ const componentNav = COMPONENT_CATEGORIES.map((cat) => ({
         if (!sidebar || sidebar.dataset.scrollBound === '1') return
         sidebar.dataset.scrollBound = '1'
         let rafId = 0
+        let hideTimer = 0
         sidebar.addEventListener(
           'scroll',
           () => {
+            sidebar.dataset.scrolling = 'true'
+            clearTimeout(hideTimer)
+            hideTimer = setTimeout(() => {
+              delete sidebar.dataset.scrolling
+            }, 600)
             if (rafId) return
             rafId = requestAnimationFrame(() => {
               rafId = 0

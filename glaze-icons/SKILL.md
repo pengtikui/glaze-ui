@@ -19,7 +19,7 @@ description: 为 Glaze 绘制釉面风格的大图标（FeatureIcon 里用的图
 - `categories.mjs`：34 个分类与默认颜色。
 - `check.mjs`：自检，输出 `findings.md`、`sheet.png`，有动效的另出 `frames.png`。
 - `gallery.mjs`：总览页。
-- `export.mjs`：导出到 `registry/glaze/icons/*.tsx` 和 `public/data/glaze-icons.json`。
+- `export.mjs`：导出到 `registry/glaze/icons/*.tsx` 和 `src/docs/generated/glaze-icons.json`。
 - `palette.mjs`：由 `tools/sync-tokens.mjs` 从 `glaze.css` 生成，不要手改。
 
 ## 流程
@@ -37,7 +37,7 @@ description: 为 Glaze 绘制釉面风格的大图标（FeatureIcon 里用的图
    先清空 `findings.md`：按提示改几何，不要靠 `allow` 消掉。然后打开 `sheet.png`，逐条对照规范第 11 节的清单。看图是必需的一步：数值全对的图标仍可能像一张脸或认成别的东西。一批不要超过 12 个。
 6. 给每个新图标写悬停动效（规范第 14 节）：`node glaze-icons/tools/layers.mjs 名字` 查层号，写进 `motions/` 下的同名文件，自检清空 `motion`、`reach`，再看 `frames.png`。
 7. 运行 `node glaze-icons/check.mjs --cat 分类` 确认整类没有问题，`node glaze-icons/gallery.mjs --cat 分类` 看一遍总览，确认新图标和旧图标一样大、一样重；`node glaze-icons/tools/coverage.mjs` 确认清单都画了。
-8. 在仓库根目录运行 `pnpm run build:registry`（会先跑 `export.mjs`），把生成的 `registry/glaze/icons/*.tsx`、`public/r/icon-*.json`、`public/data/glaze-icons.json` 一起提交。
+8. 在仓库根目录运行 `pnpm run build:registry`（会先跑 `export.mjs`），把生成的 `registry/glaze/icons/*.tsx`、`public/r/icon-*.json`、`src/docs/generated/glaze-icons.json` 一起提交。
 
 ## 约束
 

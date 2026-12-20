@@ -53,13 +53,60 @@
   border-radius: 999px;
 }
 
+@property --docs-scrollbar-alpha {
+  syntax: '<number>';
+  inherits: true;
+  initial-value: 0;
+}
+
+.docs-sidebar-scroll {
+  overscroll-behavior: contain;
+  --docs-scrollbar-alpha: 0;
+  transition: --docs-scrollbar-alpha 200ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.docs-sidebar-scroll:hover,
+.docs-sidebar-scroll:focus-within,
+.docs-sidebar-scroll[data-scrolling='true'] {
+  --docs-scrollbar-alpha: 0.9;
+}
+
 .docs-sidebar-scroll::-webkit-scrollbar {
-  width: 5px;
+  width: 8px;
+  height: 8px;
+}
+
+.docs-sidebar-scroll::-webkit-scrollbar-track,
+.docs-sidebar-scroll::-webkit-scrollbar-corner {
+  background: transparent;
 }
 
 .docs-sidebar-scroll::-webkit-scrollbar-thumb {
-  background: rgba(138, 144, 160, 0.25);
+  border: 2px solid transparent;
   border-radius: 999px;
+  background-clip: padding-box;
+  background-color: color-mix(
+    in srgb,
+    var(--glaze-n300) calc(var(--docs-scrollbar-alpha) * 100%),
+    transparent
+  );
+}
+
+.docs-sidebar-scroll::-webkit-scrollbar-thumb:hover {
+  background-color: color-mix(in srgb, var(--glaze-n500) 55%, transparent);
+}
+
+@supports not selector(::-webkit-scrollbar) {
+  .docs-sidebar-scroll {
+    scrollbar-width: thin;
+    scrollbar-color: transparent transparent;
+  }
+
+  .docs-sidebar-scroll:hover,
+  .docs-sidebar-scroll:focus-within,
+  .docs-sidebar-scroll[data-scrolling='true'] {
+    scrollbar-color: var(--glaze-n300) transparent;
+  }
 }
 
 /* Shiki code blocks unified dark surface */

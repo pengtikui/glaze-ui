@@ -234,7 +234,7 @@ node glaze-icons/export.mjs
 
 - `registry/glaze/icons/<名字>.tsx`：每个图标一个 React 组件（`XxxIcon`），作为 `@glaze/icon-<名字>` 发布，装到 `components/icons/`。
 - `registry/glaze/lib/glaze-icon.tsx`：运行时（`GlazeIcon`、`createGlazeIcon`），作为 `@glaze/glaze-icon` 发布。
-- `public/data/glaze-icons.json`：文档站图标库的数据，含动效和 `say`。
+- `src/docs/generated/glaze-icons.json`：文档站图标库的数据，含动效和 `say`（构建时以带 hash 的资源输出到 `/_astro/`）。
 - 色调绑定写在 `registry/glaze/styles/glaze.css` 的 `.glaze-icon`；改了第 3、4 节的数值，要同步改 `kit.mjs` 的 `BODY_MIX`、`GLAZE` 和这段 CSS。
 - `glaze.css` 改了颜色后：运行 `node glaze-icons/tools/sync-tokens.mjs` 更新 `palette.mjs`。
 - `pnpm run build:registry` 会先运行导出，再生成 registry。

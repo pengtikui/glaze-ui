@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 // 导出：
 //   registry/glaze/icons/<名字>.tsx   每个图标一个 React 组件（XxxIcon），发布为 @glaze/icon-<名字>
-//   public/data/glaze-icons.json      文档站图标库的数据（含悬停动效）
+//   src/docs/generated/glaze-icons.json  文档站图标库的数据（含悬停动效，构建时由 Vite 输出带 hash 的静态资源）
 //   --svg dir                          另外导出写死颜色的独立 SVG（light/、dark/）
 // 只导出 manifest.json 里列出且已经画好的图标；还没画的会列出来。
 import { mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
@@ -68,7 +68,7 @@ export const ${exportNameOf(name)} = createGlazeIcon(${JSON.stringify(data)})
   writeFileSync(resolve(iconDir, `${name}.tsx`), src);
 }
 
-// ---- public/data/glaze-icons.json
+// ---- src/docs/generated/glaze-icons.json
 const gallery = {
   categories: Object.entries(CATEGORIES).map(([id, c]) => ({ id, cn: c.zh, en: c.en, hue: c.hue })),
   icons: names.map((name) => {
@@ -84,8 +84,8 @@ const gallery = {
     };
   }),
 };
-mkdirSync(resolve(ROOT, 'public/data'), { recursive: true });
-writeFileSync(resolve(ROOT, 'public/data/glaze-icons.json'), JSON.stringify(gallery));
+mkdirSync(resolve(ROOT, 'src/docs/generated'), { recursive: true });
+writeFileSync(resolve(ROOT, 'src/docs/generated/glaze-icons.json'), JSON.stringify(gallery));
 
 // ---- 可选：独立 SVG
 const svgOut = arg('svg');
@@ -96,6 +96,6 @@ if (svgOut) {
   }
 }
 
-console.log(`[glaze-icons] ${names.length} 个图标 → registry/glaze/icons/、public/data/glaze-icons.json${svgOut ? `、${svgOut}` : ''}`);
+console.log(`[glaze-icons] ${names.length} 个图标 → registry/glaze/icons/、src/docs/generated/glaze-icons.json${svgOut ? `、${svgOut}` : ''}`);
 if (missing.length) console.warn(`[glaze-icons] manifest 里还有 ${missing.length} 个没画：${missing.slice(0, 20).join('、')}${missing.length > 20 ? '……' : ''}`);
 if (extra.length) console.warn(`[glaze-icons] 这些图标不在 manifest.json 里，没有导出：${extra.join('、')}`);

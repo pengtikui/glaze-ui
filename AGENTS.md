@@ -83,7 +83,7 @@ src/
 - `registry.json`、`public/r/*.json`（shadcn item，用户安装时读取）
 - `src/docs/generated/{components,cards,blocks,pages}-api.json`（文档站 API 表与源码）
 - `public/llms.txt`、`public/llms-full.txt`、`public/llms/**`
-- `registry/glaze/icons/*.tsx`、`public/data/glaze-icons.json`（由 `glaze-icons/export.mjs` 从 `glaze-icons/icons/` 生成）
+- `registry/glaze/icons/*.tsx`、`src/docs/generated/glaze-icons.json`（由 `glaze-icons/export.mjs` 从 `glaze-icons/icons/` 生成）
 
 要改这些内容，改源头：组件源码、`scripts/catalog-meta.mjs`，或 `scripts/build-registry.mjs` 里的模板文字。
 
@@ -136,7 +136,7 @@ src/
 
 1. 按 `glaze-icons/SKILL.md` 的流程：在 `glaze-icons/manifest.json` 加名字，在 `glaze-icons/icons/<分类>.mjs` 里用 `kit.mjs` 的几何函数写图标，在 `glaze-icons/motions/<同名文件>.mjs` 里写悬停动效，`node glaze-icons/check.mjs --only <名字>` 自检到 0 问题并看过对照图和动效帧。
 2. 带角标的变体（`file-plus`、`bell-off`）不单独画，写进 `glaze-icons/icons/badged.mjs`。
-3. `pnpm run build:registry`（先跑 `glaze-icons/export.mjs`），把 `registry/glaze/icons/*.tsx`、`public/r/icon-*.json`、`public/data/glaze-icons.json` 一起提交。不要手改 `registry/glaze/icons/` 里的文件。
+3. `pnpm run build:registry`（先跑 `glaze-icons/export.mjs`），把 `registry/glaze/icons/*.tsx`、`public/r/icon-*.json`、`src/docs/generated/glaze-icons.json` 一起提交。不要手改 `registry/glaze/icons/` 里的文件。
 4. 改了 `glaze.css` 的颜色后运行 `node glaze-icons/tools/sync-tokens.mjs`；改了图标色调的算法，要同时改 `kit.mjs` 的 `BODY_MIX` / `GLAZE` 和 `glaze.css` 里的 `.glaze-icon`。
 
 ### 改 Token 或样式
