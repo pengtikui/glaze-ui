@@ -15,7 +15,9 @@ function knockLayers(layers, knock, wide) {
   const fill = (shapes) => mask({ kind: 'fill', shape: { subs: shapes.flatMap((s) => s.subs) } });
   const wideMask = fill(wide);
   const out = [];
-  for (const l of layers) {
+  // from 记下原图标的层号：碰到空隙被去掉的层会让后面的层号前移，动效靠它对回原来的层
+  for (const [i, original] of layers.entries()) {
+    const l = { ...original, from: i };
     const m = mask(l);
     const total = area(m);
     let hit = 0;

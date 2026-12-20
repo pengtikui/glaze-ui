@@ -8,7 +8,7 @@
 | 卡片 | 160 | 放进 4 列栅格的指标、图表、列表、社交和金融卡片 |
 | 区块 | 25 | 登录、数据表、看板、定价这类拼好的界面片段 |
 | 页面 | 19 | 能直接运行的整页：后台、邮件、日程、交易终端等 |
-| 图标 | 1430 | Glaze 釉面图标（`glaze-icons/`），配合 `<FeatureIcon />` 使用 |
+| 图标 | 1430 | Glaze 釉面图标（`glaze-icons/`），带悬停动效，配合 `<FeatureIcon />` 使用 |
 
 另外还有：
 
@@ -92,4 +92,4 @@ pnpm run deploy           # 构建并 wrangler deploy 到 Cloudflare Workers
 
 ## 致谢
 
-`glaze-icons/` 的画法、生产工具和图标分类参考了 [Kubai Icons](https://github.com/kubai087/kubai-icons)（MIT License，Copyright (c) 2026 Kubai087 and the Kubai Icons contributors）。Glaze 的图标按自己的规范重新绘制，许可证原文见 [`glaze-icons/NOTICE.md`](./glaze-icons/NOTICE.md)。
+`glaze-icons/` 的画法、生产工具、图标分类和悬停动效的播放方式参考了 [Kubai Icons](https://github.com/kubai087/kubai-icons)（MIT License，Copyright (c) 2026 Kubai087 and the Kubai Icons contributors）。Glaze 的图标按自己的规范重新绘制，许可证原文见 [`glaze-icons/NOTICE.md`](./glaze-icons/NOTICE.md)。

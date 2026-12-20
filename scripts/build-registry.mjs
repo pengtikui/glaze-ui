@@ -1299,7 +1299,7 @@ fs.writeFileSync(path.join(PUBLIC_LLMS_DIR, 'blocks.md'), blocksMdLines.join('\n
 const iconsMdLines = [
   `# Glaze Icons (${glazeIconsData.icons.length})`,
   '',
-  'Glazed multi-tone icons for `<FeatureIcon>` (card hero icons, app entries, empty and result states). Each icon is its own registry item: `npx shadcn@latest add @glaze/icon-<name>`, then `import { XxxIcon } from \'@/components/icons/<name>\'` and pass the component: `<FeatureIcon icon={WalletIcon} hue="mint" />`. Standalone: `<WalletIcon hue="lemon" size={32} />` (`variant`: `glaze` | `flat` | `mono`). Controls and list rows keep using `@phosphor-icons/react`.',
+  'Glazed multi-tone icons for `<FeatureIcon>` (card hero icons, app entries, empty and result states). Each icon is its own registry item: `npx shadcn@latest add @glaze/icon-<name>`, then `import { XxxIcon } from \'@/components/icons/<name>\'` and pass the component: `<FeatureIcon icon={WalletIcon} hue="mint" />`. Standalone: `<WalletIcon hue="lemon" size={32} />` (`variant`: `glaze` | `flat` | `mono`). Every icon plays a short hover motion that acts out its meaning (`trigger`: `hover` | `parent` | `none`; controlled `hover` boolean; reduced-motion aware). Controls and list rows keep using `@phosphor-icons/react`.',
   '',
 ]
 for (const cat of glazeIconsData.categories) {

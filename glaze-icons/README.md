@@ -4,7 +4,8 @@ Glaze 自己的釉面图标，以及生产它们的工具。`FeatureIcon` 里的
 
 ```bash
 node glaze-icons/check.mjs                       # 自检整套，结果在 glaze-icons/check-out/
-node glaze-icons/check.mjs --only bell --with folder,star
+node glaze-icons/check.mjs --only bell --with folder,star   # 有动效的另出 frames.png
+node glaze-icons/tools/layers.mjs bell             # 列出层号，写 motions/ 里的动效时对照
 node glaze-icons/check.mjs --cat devices         # 只查一个分类
 node glaze-icons/gallery.mjs                     # 总览页 check-out/gallery.html
 node glaze-icons/tools/coverage.mjs              # manifest.json 里的图标是否都画了

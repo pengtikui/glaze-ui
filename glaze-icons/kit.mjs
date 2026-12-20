@@ -176,6 +176,7 @@ export function glint(x, y, len = 4, vertical = true) {
 
 // Glaze 的 9 种颜色，由 tools/sync-tokens.mjs 从 registry/glaze/styles/glaze.css 生成。
 import { PALETTE } from './palette.mjs';
+import { motionLayers } from './motion.mjs';
 export { PALETTE };
 export const HUES = Object.keys(PALETTE);
 
@@ -212,8 +213,9 @@ let uid = 0;
  * mode 'vars'：颜色取 --gi-* 变量（配合 glaze.css 的 .glaze-icon，随颜色和主题变化）；
  * mode 'flat'：按 hue 和 theme 写死颜色，文件可独立使用。
  * texture=false 时不画釉面过渡和釉光（16px 及以下使用）。
+ * motion + pose：画动效的某一帧（motion 带上 extra 部件，pose 是 motion.mjs 的 poseAt / restPose 结果）。
  */
-export function render(icon, { size = 24, mode = 'vars', hue = 'sky', theme = 'light', texture = true, id, glaze } = {}) {
+export function render(icon, { size = 24, mode = 'vars', hue = 'sky', theme = 'light', texture = true, id, glaze, motion, pose } = {}) {
   const key = id || `gi${++uid}`;
   const flat = mode === 'flat' ? tonesFor(hue, theme) : null;
   const g = glaze || GLAZE[theme];
@@ -229,20 +231,33 @@ export function render(icon, { size = 24, mode = 'vars', hue = 'sky', theme = 'l
     ? `<linearGradient id="${key}-s" gradientUnits="userSpaceOnUse" x1="0" y1="2" x2="0" y2="22">${stop(0, 'top', true)}${stop(0.5, 'top', false)}${stop(0.6, 'bottom', false)}${stop(1, 'bottom', true)}</linearGradient>`
     : '';
   const defs = gradient || knock ? `<defs>${gradient}${knock}</defs>` : '';
+  const layers = motion ? motionLayers(icon, motion) : icon.layers.map((layer, i) => ({ key: String(i), layer }));
   const out = [];
-  for (const layer of icon.layers) {
+  for (const { key: lk, layer } of layers) {
     const d = toD(layer.shape) + (layer.cut ? layer.cut.map(toD).join('') : '');
-    const rule = (layer.cut ? ' fill-rule="evenodd"' : '') + (layer.knock && knock ? ` mask="url(#${key}-${layer.knock === 2 ? 'w' : 'k'})"` : '');
+    const rule = layer.cut ? ' fill-rule="evenodd"' : '';
+    const a = pose?.[lk];
+    const dash = a && a.dash !== undefined ? ` pathLength="1" stroke-dasharray="${a.dash} 2"${a.dash < 0.01 ? ' stroke-opacity="0"' : ''}` : '';
+    const parts = [];
     if (layer.kind === 'stroke') {
-      out.push(`<path d="${d}" fill="none" ${stroke(layer.tone)} stroke-width="${layer.width}" stroke-linecap="round" stroke-linejoin="round"${rule}/>`);
+      parts.push(`<path d="${d}" fill="none" ${stroke(layer.tone)} stroke-width="${layer.width}" stroke-linecap="round" stroke-linejoin="round"${rule}${dash}/>`);
     } else if (layer.tone === 'glint') {
-      if (texture) out.push(flat ? `<path d="${d}" fill="#FFFFFF" fill-opacity="${g.glint}"${rule}/>` : `<path d="${d}" style="fill:var(--gi-glint)"${rule}/>`);
+      if (texture) parts.push(flat ? `<path d="${d}" fill="#FFFFFF" fill-opacity="${g.glint}"${rule}/>` : `<path d="${d}" style="fill:var(--gi-glint)"${rule}/>`);
     } else {
-      out.push(`<path d="${d}" ${fill(layer.tone)}${rule}/>`);
-      if (texture && hasSheen(layer)) out.push(`<path d="${d}" fill="url(#${key}-s)"${rule}/>`);
+      parts.push(`<path d="${d}" ${fill(layer.tone)}${rule}/>`);
+      if (texture && hasSheen(layer)) parts.push(`<path d="${d}" fill="url(#${key}-s)"${rule}/>`);
     }
+    if (!parts.length) continue;
+    // 变换包在内层，徽标空隙的蒙版包在外层：部件移动时空隙留在原处
+    let body = parts.join('');
+    if (a) body = `<g transform="${a.transform}"${a.opacity !== undefined ? ` opacity="${a.opacity}"` : ''}>${body}</g>`;
+    if (layer.knock && knock) body = `<g mask="url(#${key}-${layer.knock === 2 ? 'w' : 'k'})">${body}</g>`;
+    out.push(body);
   }
-  return `<svg class="gi" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="${size}" height="${size}" fill="none" aria-hidden="true">${defs}${out.join('')}</svg>`;
+  let content = out.join('');
+  const all = pose?.all;
+  if (all) content = `<g transform="${all.transform}"${all.opacity !== undefined ? ` opacity="${all.opacity}"` : ''}>${content}</g>`;
+  return `<svg class="gi" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="${size}" height="${size}" fill="none" aria-hidden="true">${defs}${content}</svg>`;
 }
 
 // 页面里的样式（色调绑定到 --glaze-<颜色>-* 变量）写在 registry/glaze/styles/glaze.css 的 .glaze-icon 里，

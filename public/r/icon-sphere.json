@@ -16,7 +16,7 @@
       "path": "registry/glaze/icons/sphere.tsx",
       "type": "registry:component",
       "target": "components/icons/sphere.tsx",
-      "content": "// 球体。由 glaze-icons/export.mjs 生成，不要手改；图形源文件在 glaze-icons/icons/。\nimport { createGlazeIcon } from '@/lib/glaze-icon'\n\nexport const SphereIcon = createGlazeIcon({\"name\":\"sphere\",\"hue\":\"lilac\",\"layers\":[[\"back\",\"M12 2C17.523 2 22 6.477 22 12C22 17.523 17.523 22 12 22C6.477 22 2 17.523 2 12C2 6.477 6.477 2 12 2Z\",{\"s\":1}],[\"body\",\"M10.75 2.5C15.306 2.5 19 6.194 19 10.75C19 15.306 15.306 19 10.75 19C6.194 19 2.5 15.306 2.5 10.75C2.5 6.194 6.194 2.5 10.75 2.5Z\",{\"s\":1}],[\"glint\",\"M5.339 7.661C5.095 7.417 5.095 7.021 5.339 6.777L6.577 5.539C6.821 5.295 7.217 5.295 7.461 5.539L7.461 5.539C7.705 5.783 7.705 6.179 7.461 6.423L6.223 7.661C5.979 7.905 5.583 7.905 5.339 7.661Z\"]]})\n"
+      "content": "// 球体。由 glaze-icons/export.mjs 生成，不要手改；图形源文件在 glaze-icons/icons/。\nimport { createGlazeIcon } from '@/lib/glaze-icon'\n\nexport const SphereIcon = createGlazeIcon({\"name\":\"sphere\",\"hue\":\"lilac\",\"layers\":[[\"back\",\"M12 2C17.523 2 22 6.477 22 12C22 17.523 17.523 22 12 22C6.477 22 2 17.523 2 12C2 6.477 6.477 2 12 2Z\",{\"s\":1}],[\"body\",\"M10.75 2.5C15.306 2.5 19 6.194 19 10.75C19 15.306 15.306 19 10.75 19C6.194 19 2.5 15.306 2.5 10.75C2.5 6.194 6.194 2.5 10.75 2.5Z\",{\"s\":1}],[\"glint\",\"M5.339 7.661C5.095 7.417 5.095 7.021 5.339 6.777L6.577 5.539C6.821 5.295 7.217 5.295 7.461 5.539L7.461 5.539C7.705 5.783 7.705 6.179 7.461 6.423L6.223 7.661C5.979 7.905 5.583 7.905 5.339 7.661Z\"]],\"motion\":{\"moves\":{\"all\":{\"sy\":[0.86,1.04,1],\"sx\":[1.1,0.97,1],\"o\":[12,22]}}}})\n"
     }
   ]
 }

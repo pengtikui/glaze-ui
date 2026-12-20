@@ -6,6 +6,7 @@
 //   node check.mjs --cat devices        只检查某个分类（逗号分隔多个）
 //   node check.mjs --src devices.mjs    只检查 icons/ 下某个文件里的图标
 //   node check.mjs --out dir            输出目录，默认 check-out/
+// 有动效的图标另外生成 frames.png：静止、动作过程中的几帧、悬停停留姿态，以及 22px 的静止 / 停留对比。
 // 可以在任意目录运行，路径相对于当前目录。
 import { mkdirSync, writeFileSync } from 'node:fs';
 import { resolve } from 'node:path';
@@ -14,6 +15,8 @@ import { ICONS, SOURCE } from './icons/index.mjs';
 import { CATEGORIES, hueOf } from './categories.mjs';
 import { measure } from './lib/measure.mjs';
 import { screenshot, findChrome } from './lib/chrome.mjs';
+import { MOTIONS, MOTION_BROKEN, motionOf } from './motions/index.mjs';
+import { checkMotion, poseAt, durationOf } from './motion.mjs';
 
 const arg = (k) => { const i = process.argv.indexOf(`--${k}`); return i > 0 ? process.argv[i + 1] : null; };
 const only = arg('only')?.split(',').filter(Boolean);
@@ -39,11 +42,17 @@ for (const name of targets) {
   if (!icon.cat) found.push({ rule: 'meta', text: '缺少分类 cat' });
   else if (!CATEGORIES[icon.cat]) found.push({ rule: 'meta', text: `分类 ${icon.cat} 不存在，可选：${Object.keys(CATEGORIES).join('、')}` });
   if (icon.hue && !HUES.includes(icon.hue)) found.push({ rule: 'meta', text: `颜色 ${icon.hue} 不存在，可选：${HUES.join('、')}` });
+  const motion = motionOf(name);
+  if (!motion) found.push({ rule: 'motion', text: '还没有悬停动效（motions/ 下与图形同名的文件）' });
+  else found.push(...checkMotion(name, icon, motion));
   for (const [rule, why] of Object.entries(icon.allow || {})) allowed.push(`- \`${name}\` · ${rule}：${why}`);
   if (!found.length) continue;
   count += found.length;
   md += `## ${name}（${icon.zh || '?'}）\n\n${found.map((f) => `- **${f.rule}**：${f.text}`).join('\n')}\n\n`;
 }
+const orphans = Object.keys(MOTIONS).filter((n) => !ICONS[n]);
+if (orphans.length && !only) { count += orphans.length; md += `## 动效\n\n- **motion**：这些名字没有图标：${orphans.join('、')}\n\n`; }
+if (MOTION_BROKEN.length) { count += MOTION_BROKEN.length; md += `## 动效\n\n- **motion**：这些文件加载失败：${MOTION_BROKEN.join('、')}\n\n`; }
 if (!count) md += '没有问题。\n\n';
 if (allowed.length) md += `# Allowed\n\n${allowed.join('\n')}\n`;
 writeFileSync(`${out}/findings.md`, md);
@@ -72,6 +81,26 @@ const html = `<!doctype html><meta charset="utf-8"><style>body{margin:0;padding:
 <div class="head"><span style="width:120px">名称</span><span style="width:144px">144 · 参考线</span><span>96/60 · 48/26 · 40/24 · 白底 24 · 32/20 · 16 平涂 · 白底 16 ｜ 深色</span></div>${shown.map(row).join('')}`;
 writeFileSync(`${out}/sheet.html`, html);
 const ok = screenshot(`${out}/sheet.html`, `${out}/sheet.png`, 1180, 52 + shown.length * 160, 1.5);
+// ---- 动效帧
+const STEPS = [0, 0.15, 0.3, 0.45, 0.6, 0.8, 1];
+const moving = shown.filter((n) => motionOf(n));
+const frameRow = (name) => {
+  const icon = ICONS[name], hue = hueOf(icon), motion = motionOf(name), L = tonesFor(hue, 'light');
+  const r = (q, size) => render(icon, { mode: 'flat', hue, size, motion, pose: poseAt(motion, q) });
+  return `<div class="row"><div class="name"><b>${name}</b><br>${icon.zh || ''}<br><i>${durationOf(motion)}ms</i></div>
+${STEPS.map((q) => `<span class="f"><span class="b" style="background:${L.ground}">${r(q, 72)}</span><em>${q === 0 ? '静止' : q === 1 ? '停留' : Math.round(q * 100) + '%'}</em></span>`).join('')}
+<span class="f"><span class="s" style="background:${L.ground}">${r(0, 22)}</span><span class="s" style="background:${L.ground}">${r(1, 22)}</span><em>22 静止 / 停留</em></span>
+<div class="say">${motion.say || ''}</div></div>`;
+};
+let framesOk = false;
+if (moving.length) {
+  writeFileSync(`${out}/frames.html`, `<!doctype html><meta charset="utf-8"><style>body{margin:0;padding:16px;font:12px/1.4 -apple-system,"PingFang SC","Noto Sans CJK SC",sans-serif;color:#1B1F27;background:#F2F4F8}
+.row{display:flex;align-items:center;gap:10px;height:124px}.name{width:120px}.name i{color:#6B7280;font-style:normal}.f{display:flex;flex-direction:column;align-items:center;gap:4px}.f em{font-style:normal;color:#6B7280}
+.b{display:grid;place-items:center;width:96px;height:96px;border-radius:22px;outline:1px dashed rgba(0,0,0,.12);outline-offset:-12px}.s{display:inline-grid;place-items:center;width:34px;height:34px;border-radius:9px;margin:0 2px}.say{width:200px;color:#374151}</style>
+${moving.map(frameRow).join('')}`);
+  framesOk = screenshot(`${out}/frames.html`, `${out}/frames.png`, 1280, 32 + moving.length * 124, 1.25);
+}
 console.log(`${targets.length} 个图标，${count} 个问题 → ${out}/findings.md`);
+if (framesOk) console.log(`动效帧 → ${out}/frames.png`);
 console.log(ok ? `对照图 → ${out}/sheet.png` : `没有找到 Chrome（${findChrome() || '可用环境变量 CHROME 指定'}），只生成了 ${out}/sheet.html`);
 process.exit(count ? 1 : 0);

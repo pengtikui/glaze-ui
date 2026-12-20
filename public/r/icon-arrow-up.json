@@ -16,7 +16,7 @@
       "path": "registry/glaze/icons/arrow-up.tsx",
       "type": "registry:component",
       "target": "components/icons/arrow-up.tsx",
-      "content": "// 向上箭头。由 glaze-icons/export.mjs 生成，不要手改；图形源文件在 glaze-icons/icons/。\nimport { createGlazeIcon } from '@/lib/glaze-icon'\n\nexport const ArrowUpIcon = createGlazeIcon({\"name\":\"arrow-up\",\"hue\":\"aqua\",\"layers\":[[\"back\",\"M9.75 10L14.25 10L14.25 19.75C14.25 20.993 13.243 22 12 22L12 22C10.757 22 9.75 20.993 9.75 19.75Z\",{\"s\":1}],[\"body\",\"M11.161 2.938C11.843 2.176 12.157 2.176 12.839 2.938L17.95 8.655C19.291 10.154 19.136 10.5 17.125 10.5L6.875 10.5C4.864 10.5 4.709 10.154 6.05 8.655Z\",{\"s\":1}],[\"glint\",\"M8.5 8.375C8.5 8.03 8.78 7.75 9.125 7.75L10.375 7.75C10.72 7.75 11 8.03 11 8.375L11 8.375C11 8.72 10.72 9 10.375 9L9.125 9C8.78 9 8.5 8.72 8.5 8.375Z\"]]})\n"
+      "content": "// 向上箭头。由 glaze-icons/export.mjs 生成，不要手改；图形源文件在 glaze-icons/icons/。\nimport { createGlazeIcon } from '@/lib/glaze-icon'\n\nexport const ArrowUpIcon = createGlazeIcon({\"name\":\"arrow-up\",\"hue\":\"aqua\",\"layers\":[[\"back\",\"M9.75 10L14.25 10L14.25 19.75C14.25 20.993 13.243 22 12 22L12 22C10.757 22 9.75 20.993 9.75 19.75Z\",{\"s\":1}],[\"body\",\"M11.161 2.938C11.843 2.176 12.157 2.176 12.839 2.938L17.95 8.655C19.291 10.154 19.136 10.5 17.125 10.5L6.875 10.5C4.864 10.5 4.709 10.154 6.05 8.655Z\",{\"s\":1}],[\"glint\",\"M8.5 8.375C8.5 8.03 8.78 7.75 9.125 7.75L10.375 7.75C10.72 7.75 11 8.03 11 8.375L11 8.375C11 8.72 10.72 9 10.375 9L9.125 9C8.78 9 8.5 8.72 8.5 8.375Z\"]],\"motion\":{\"moves\":{\"all\":{\"y\":[-1.25,0]}}}})\n"
     }
   ]
 }

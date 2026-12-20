@@ -37,15 +37,15 @@ export default {
     ],
   },
   columns: win('分栏', ['分栏', '三栏', '多列', '列布局', 'columns'], [
-    tiles(...[0, 1, 2].map((i) => T(at3(i), 5, third, 14, 1.5))),
+    ...[0, 1, 2].map((i) => tiles(T(at3(i), 5, third, 14, 1.5))),
     glint(6.2, 6.5, 4),
   ]),
   rows: win('分行', ['分行', '多行', '行布局', '分区', 'rows'], [
-    tiles(...[0, 1, 2].map((i) => T(5, at3(i), 14, third, 1.5))),
+    ...[0, 1, 2].map((i) => tiles(T(5, at3(i), 14, third, 1.5))),
     glint(6.5, 6.2, 4, false),
   ]),
   kanban: win('看板', ['看板', '任务板', '泳道', '项目管理', 'kanban', 'board'], [
-    tiles(T(at3(0), 5, third, 14, 1.5), T(at3(1), 5, third, 8.5, 1.5), T(at3(2), 5, third, 11.25, 1.5)),
+    tiles(T(at3(0), 5, third, 14, 1.5)), tiles(T(at3(1), 5, third, 8.5, 1.5)), tiles(T(at3(2), 5, third, 11.25, 1.5)),
     glint(6.2, 6.5, 4),
   ]),
   dock: win('程序坞', ['程序坞', '任务栏', '启动栏', '应用栏', 'dock', 'taskbar'], [
@@ -71,7 +71,7 @@ export default {
     ],
   },
   'grid-3x3': win('九宫格', ['九宫格', '网格', '3×3', '缩略图', 'grid 3x3'], [
-    tiles(...[0, 1, 2].flatMap((i) => [0, 1, 2].map((j) => T(at3(i), at3(j), third, third, 1)))),
+    ...[0, 1, 2].map((j) => tiles(...[0, 1, 2].map((i) => T(at3(i), at3(j), third, third, 1)))),
     glint(6.2, 5.7, 2.25),
   ]),
   grid: {
@@ -83,7 +83,7 @@ export default {
     ],
   },
   'layout-dashboard': win('仪表盘布局', ['仪表盘', '工作台', '概览', '小组件', 'dashboard'], [
-    tiles(T(5, 5, 6.25, 7.75), T(5, 14.25, 6.25, 4.75), T(12.75, 5, 6.25, 4.75), T(12.75, 11.25, 6.25, 7.75)),
+    tiles(T(5, 5, 6.25, 7.75)), tiles(T(5, 14.25, 6.25, 4.75)), tiles(T(12.75, 5, 6.25, 4.75)), tiles(T(12.75, 11.25, 6.25, 7.75)),
     glint(6.25, 6.5, 4),
   ]),
   'layout-grid': win('网格布局', ['网格布局', '四宫格', '平铺', '卡片', 'layout grid'], [
@@ -91,11 +91,13 @@ export default {
     glint(6.25, 6.5, 3),
   ]),
   'layout-list': win('列表布局', ['列表布局', '列表视图', '条目', '行', 'layout list'], [
-    tiles(T(5, 5, 5.5, 5.5, 1.5), T(5, 13.5, 5.5, 5.5, 1.5), pill(12.5, 6.375, 6.5, 2.75), pill(12.5, 14.875, 6.5, 2.75)),
+    tiles(T(5, 5, 5.5, 5.5, 1.5), T(5, 13.5, 5.5, 5.5, 1.5)),
+    tiles(pill(12.5, 6.375, 6.5, 2.75), pill(12.5, 14.875, 6.5, 2.75)),
     glint(6.25, 6.25, 3),
   ]),
   'layout-template': win('模板布局', ['模板', '版式', '页面布局', '排版', 'layout template'], [
-    tiles(T(5, 5, 14, 5.5), T(5, 12, 8, 7), T(14.5, 12, 4.5, 7)),
+    tiles(T(5, 5, 14, 5.5)),
+    tiles(T(5, 12, 8, 7), T(14.5, 12, 4.5, 7)),
     glint(6.75, 6.25, 4.5, false),
   ]),
   'panel-bottom': win('底部面板', ['底部面板', '控制台', '底栏', '抽屉', 'bottom panel'], [

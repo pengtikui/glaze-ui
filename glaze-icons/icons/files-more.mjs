@@ -237,7 +237,9 @@ export default {
     layers: [
       L(circ(5, 17.5, 2.5), 'back'),
       L(pill(2, 4, 20, 12.5), 'body'),
-      L(join(circ(7.5, 10.25, 1.4), circ(12, 10.25, 1.4), circ(16.5, 10.25, 1.4)), 'deep'),
+      L(circ(7.5, 10.25, 1.4), 'deep'),
+      L(circ(12, 10.25, 1.4), 'deep'),
+      L(circ(16.5, 10.25, 1.4), 'deep'),
       glint(6.5, 5.5, 3.5, false),
     ],
   },

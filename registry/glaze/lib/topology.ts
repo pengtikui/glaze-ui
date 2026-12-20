@@ -26,6 +26,14 @@ export type TopologyNodeKind =
   | 'nas'
   | 'client'
   | 'iot'
+  | 'dns'
+  | 'vpn'
+  | 'function'
+  | 'container'
+  | 'model'
+  | 'user'
+  | 'external'
+  | 'camera'
 
 /**
  * Semantic container kinds for logical/physical grouping boundaries.
@@ -96,6 +104,8 @@ export interface TopologyNodeData extends Record<string, unknown> {
   density?: 'compact' | 'detailed'
   /** Optional custom icon element overriding the built-in kind icon */
   icon?: React.ReactNode
+  /** 未处理的告警数，大于 0 时显示在卡片右上角 */
+  alerts?: number
 }
 
 export interface TopologyGroupData extends Record<string, unknown> {
@@ -132,10 +142,12 @@ export interface TopologyEdgeData extends Record<string, unknown> {
   status?: Status
   /** Whether to render flowing traffic animation */
   animated?: boolean
-  /** Whether traffic flows in both directions */
+  /** 在目标端画箭头，默认 true；物理链路等没有方向的连线设为 false */
+  arrow?: boolean
+  /** 双向链路：两端都画箭头，流量动画双向流动 */
   bidirectional?: boolean
-  /** Edge path curve style */
-  curve?: 'smoothstep' | 'bezier'
+  /** 线型：直角折线、贝塞尔曲线或直线 */
+  curve?: 'smoothstep' | 'bezier' | 'straight'
   /** Render static dashed line (e.g. backup / standby / logical link) */
   dashed?: boolean
   /** Optional sparkline throughput history for inspector */
@@ -196,6 +208,14 @@ export const TOPOLOGY_KIND_META: Record<
   nas: { label: '存储 NAS', defaultHue: 'peach' },
   client: { label: '终端设备', defaultHue: 'mint' },
   iot: { label: 'IoT 设备', defaultHue: 'aqua' },
+  dns: { label: '域名解析', defaultHue: 'aqua' },
+  vpn: { label: 'VPN 隧道', defaultHue: 'lilac' },
+  function: { label: '函数计算', defaultHue: 'lemon' },
+  container: { label: '容器', defaultHue: 'sky' },
+  model: { label: '模型服务', defaultHue: 'lilac' },
+  user: { label: '用户', defaultHue: 'mint' },
+  external: { label: '第三方服务', defaultHue: 'rose' },
+  camera: { label: '摄像头', defaultHue: 'peach' },
 }
 
 export const TOPOLOGY_GROUP_META: Record<
@@ -530,6 +550,222 @@ export function computeFaultImpact(
   return { nodeStatuses, edgeStatuses, impactedCount }
 }
 
+export interface TopologyHighlight {
+  /** 要高亮的节点 */
+  nodeIds: readonly string[]
+  /** 要高亮的连线 */
+  edgeIds: readonly string[]
+}
+
+/**
+ * 两个节点之间跳数最少的路径，按从起点到终点的顺序返回；走不通时返回 null。
+ * 结果可以直接传给 `TopologyCanvas` 的 `highlight`。
+ */
+export function findTopologyPath(
+  edges: readonly TopologyFlowEdge[],
+  fromId: string,
+  toId: string,
+  { directed = true }: { /** 只沿连线方向走；物理网络这类无方向的图设为 false */ directed?: boolean } = {},
+): TopologyHighlight | null {
+  if (fromId === toId) return { nodeIds: [fromId], edgeIds: [] }
+
+  const adjacency = new Map<string, Array<{ edgeId: string; peer: string }>>()
+  const link = (from: string, edgeId: string, peer: string) => {
+    const list = adjacency.get(from) ?? []
+    list.push({ edgeId, peer })
+    adjacency.set(from, list)
+  }
+  for (const e of edges) {
+    link(e.source, e.id, e.target)
+    if (!directed || e.data?.bidirectional) link(e.target, e.id, e.source)
+  }
+
+  const cameFrom = new Map<string, { edgeId: string; prev: string }>()
+  const visited = new Set<string>([fromId])
+  const queue = [fromId]
+  while (queue.length > 0) {
+    const curr = queue.shift()!
+    if (curr === toId) break
+    for (const { edgeId, peer } of adjacency.get(curr) ?? []) {
+      if (visited.has(peer)) continue
+      visited.add(peer)
+      cameFrom.set(peer, { edgeId, prev: curr })
+      queue.push(peer)
+    }
+  }
+
+  if (!cameFrom.has(toId)) return null
+
+  const nodeIds = [toId]
+  const edgeIds: string[] = []
+  let cursor = toId
+  while (cursor !== fromId) {
+    const step = cameFrom.get(cursor)!
+    edgeIds.unshift(step.edgeId)
+    nodeIds.unshift(step.prev)
+    cursor = step.prev
+  }
+  return { nodeIds, edgeIds }
+}
+
+export type TopologyStatusSummary = Record<Status, number> & {
+  /** 节点总数，不含分组 */
+  total: number
+}
+
+/**
+ * 按健康状态统计节点数，不含分组本身。`statusOverrides` 传故障模拟的结果。
+ */
+export function summarizeTopologyStatus(
+  nodes: readonly TopologyFlowNode[],
+  statusOverrides?: ReadonlyMap<string, Status>,
+): TopologyStatusSummary {
+  const summary: TopologyStatusSummary = {
+    total: 0,
+    normal: 0,
+    info: 0,
+    warning: 0,
+    error: 0,
+    disabled: 0,
+  }
+  for (const n of nodes) {
+    if (isTopologyGroupNode(n)) continue
+    summary.total += 1
+    summary[statusOverrides?.get(n.id) ?? n.data.status ?? 'normal'] += 1
+  }
+  return summary
+}
+
+/**
+ * 按关键词和健康状态筛选节点，返回命中的节点 ID（不含分组），顺序同 `nodes`。
+ * 关键词匹配名称、副标题、地址、标签和层级。
+ */
+export function matchTopologyNodes(
+  nodes: readonly TopologyFlowNode[],
+  {
+    query = '',
+    status = 'all',
+    statusOverrides,
+  }: {
+    query?: string
+    status?: 'all' | Status
+    statusOverrides?: ReadonlyMap<string, Status>
+  } = {},
+): string[] {
+  const keyword = query.trim().toLowerCase()
+  const matched: string[] = []
+  for (const n of nodes) {
+    if (isTopologyGroupNode(n)) continue
+    if (status !== 'all' && (statusOverrides?.get(n.id) ?? n.data.status ?? 'normal') !== status) {
+      continue
+    }
+    if (keyword) {
+      const text =
+        `${n.data.label} ${n.data.subtitle ?? ''} ${n.data.address ?? ''} ${n.data.badge ?? ''} ${n.data.layer ?? ''}`.toLowerCase()
+      if (!text.includes(keyword)) continue
+    }
+    matched.push(n.id)
+  }
+  return matched
+}
+
+/** 折叠后的分组在画布上的尺寸 */
+export const TOPOLOGY_COLLAPSED_GROUP_SIZE = { width: 264, height: 76 } as const
+
+const STATUS_SEVERITY: Record<Status, number> = {
+  disabled: 0,
+  normal: 1,
+  info: 2,
+  warning: 3,
+  error: 4,
+}
+
+export interface TopologyCollapseResult {
+  /** 折叠后仍然显示的节点 */
+  nodes: TopologyFlowNode[]
+  /** 折叠后的连线：端点在折叠分组里的改接到分组上，同一对端点之间的多条合并成一条 */
+  edges: TopologyFlowEdge[]
+  /** 被收起的节点 ID → 代替它显示的分组 ID */
+  collapsedInto: Map<string, string>
+}
+
+/**
+ * 把指定分组收起：分组里的节点隐藏，进出分组的连线改接到分组本身。
+ * `TopologyCanvas` 内部已经在用，传 `collapsedGroupIds` 即可；只有自己接 React Flow 时才需要直接调用。
+ */
+export function collapseTopologyGroups(
+  nodes: TopologyFlowNode[],
+  edges: TopologyFlowEdge[],
+  collapsedGroupIds: ReadonlySet<string>,
+): TopologyCollapseResult {
+  const collapsedInto = new Map<string, string>()
+  if (collapsedGroupIds.size === 0) return { nodes, edges, collapsedInto }
+
+  const nodeMap = new Map<string, TopologyFlowNode>(nodes.map((n) => [n.id, n]))
+  for (const n of nodes) {
+    // 嵌套时以最外层收起的分组为准
+    const ancestors = collectTopologyAncestorIds(n.id, nodeMap)
+    for (let i = ancestors.length - 1; i >= 0; i -= 1) {
+      if (collapsedGroupIds.has(ancestors[i])) {
+        collapsedInto.set(n.id, ancestors[i])
+        break
+      }
+    }
+  }
+  if (collapsedInto.size === 0 && ![...collapsedGroupIds].some((id) => nodeMap.has(id))) {
+    return { nodes, edges, collapsedInto }
+  }
+
+  const visibleNodes: TopologyFlowNode[] = []
+  for (const n of nodes) {
+    if (collapsedInto.has(n.id)) continue
+    if (isTopologyGroupNode(n) && collapsedGroupIds.has(n.id)) {
+      visibleNodes.push({
+        ...n,
+        ...TOPOLOGY_COLLAPSED_GROUP_SIZE,
+        style: { ...n.style, ...TOPOLOGY_COLLAPSED_GROUP_SIZE },
+      })
+    } else {
+      visibleNodes.push(n)
+    }
+  }
+
+  const merged = new Map<string, { edge: TopologyFlowEdge; count: number }>()
+  const visibleEdges: TopologyFlowEdge[] = []
+  for (const e of edges) {
+    const source = collapsedInto.get(e.source) ?? e.source
+    const target = collapsedInto.get(e.target) ?? e.target
+    if (source === e.source && target === e.target) {
+      visibleEdges.push(e)
+      continue
+    }
+    // 两端都在同一个收起的分组里
+    if (source === target) continue
+
+    const key = `${source}>${target}`
+    const existing = merged.get(key)
+    if (!existing) {
+      const rewired: TopologyFlowEdge = { ...e, source, target }
+      merged.set(key, { edge: rewired, count: 1 })
+      visibleEdges.push(rewired)
+      continue
+    }
+
+    existing.count += 1
+    const prevStatus = existing.edge.data?.status ?? 'normal'
+    const nextStatus = e.data?.status ?? 'normal'
+    existing.edge.data = {
+      ...existing.edge.data,
+      label: `${existing.count} 条链路`,
+      status: STATUS_SEVERITY[nextStatus] > STATUS_SEVERITY[prevStatus] ? nextStatus : prevStatus,
+      animated: (existing.edge.data?.animated ?? true) || (e.data?.animated ?? true),
+      dashed: Boolean(existing.edge.data?.dashed && e.data?.dashed),
+    }
+  }
+
+  return { nodes: visibleNodes, edges: visibleEdges, collapsedInto }
+}
+
 export interface TopologyMeasuredSize {
   width: number
   height: number
@@ -691,7 +927,9 @@ export async function layoutTopologyGraph(
           'elk.layered.nodePlacement.strategy': 'NETWORK_SIMPLEX',
         },
         children: childNodes.map(buildElkNode),
-        ...(childNodes.length === 0 ? { width: 280, height: 180 } : {}),
+        ...(childNodes.length === 0
+          ? { width: node.width ?? 280, height: node.height ?? 180 }
+          : {}),
       }
     }
 
@@ -790,7 +1028,9 @@ export function getTopologyStructureKey(
 ): string {
   const nKey = nodes
     .map((n) => {
-      if (isTopologyGroupNode(n)) return `g:${n.id}:${n.parentId ?? ''}`
+      if (isTopologyGroupNode(n)) {
+        return `g:${n.id}:${n.parentId ?? ''}:${n.width ?? ''}x${n.height ?? ''}`
+      }
       const measured = measuredSizes?.get(n.id)
       const resolved = measured
         ? { width: Math.ceil(measured.width), height: Math.ceil(measured.height) }
@@ -978,6 +1218,20 @@ export interface TopologyViewContextValue {
   edgeStatusOverrides: Map<string, Status>
   /** Select a node or edge programmatically */
   selectItem: (selection: TopologySelection | null) => void
+  /** 搜索或状态筛选命中的节点 ID，按节点顺序；没有筛选时为 null */
+  matchedNodeIds: readonly string[] | null
+  /** 已收起的分组 */
+  collapsedGroupIds: ReadonlySet<string>
+  /** 每个分组里各状态的节点数，含嵌套分组里的节点 */
+  groupSummaries: ReadonlyMap<string, TopologyStatusSummary>
+  /** 分组是否可以收起 */
+  collapsibleGroups: boolean
+  /** 收起或展开分组；传入的列表会整体替换当前已收起的分组 */
+  setCollapsedGroupIds: (groupIds: string[]) => void
+  /** 节点不在可视范围内时，把视口移到节点上；节点在收起的分组里时移到分组上 */
+  focusNode: (nodeId: string) => void
+  /** 按画布的 `fitViewOptions` 适应窗口 */
+  fitView: () => void
 }
 
 export const TopologyViewContext = React.createContext<TopologyViewContextValue>({
@@ -991,6 +1245,13 @@ export const TopologyViewContext = React.createContext<TopologyViewContextValue>
   nodeStatusOverrides: new Map<string, Status>(),
   edgeStatusOverrides: new Map<string, Status>(),
   selectItem: () => {},
+  matchedNodeIds: null,
+  collapsedGroupIds: new Set<string>(),
+  groupSummaries: new Map<string, TopologyStatusSummary>(),
+  collapsibleGroups: false,
+  setCollapsedGroupIds: () => {},
+  focusNode: () => {},
+  fitView: () => {},
 })
 
 export function useTopologyView() {

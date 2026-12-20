@@ -16,7 +16,7 @@
       "path": "registry/glaze/icons/umbrella.tsx",
       "type": "registry:component",
       "target": "components/icons/umbrella.tsx",
-      "content": "// 雨伞。由 glaze-icons/export.mjs 生成，不要手改；图形源文件在 glaze-icons/icons/。\nimport { createGlazeIcon } from '@/lib/glaze-icon'\n\nexport const UmbrellaIcon = createGlazeIcon({\"name\":\"umbrella\",\"hue\":\"sky\",\"layers\":[[\"back\",\"M12 10L12 17.75M12 17.75C12 18.993 10.993 20 9.75 20C8.507 20 7.5 18.993 7.5 17.75\",{\"w\":2}],[\"body\",\"M3 12C3 6.75 7 3 12 3C17 3 21 6.75 21 12C19.5 10.5 16.5 10.5 15 12C13.5 10.5 10.5 10.5 9 12C7.5 10.5 4.5 10.5 3 12Z\",{\"s\":1}],[\"glint\",\"M6.786 7.481C6.588 7.198 6.656 6.808 6.939 6.61L8.373 5.607C8.655 5.409 9.045 5.477 9.243 5.76L9.243 5.76C9.441 6.043 9.372 6.433 9.09 6.631L7.656 7.634C7.373 7.832 6.984 7.764 6.786 7.481Z\"]]})\n"
+      "content": "// 雨伞。由 glaze-icons/export.mjs 生成，不要手改；图形源文件在 glaze-icons/icons/。\nimport { createGlazeIcon } from '@/lib/glaze-icon'\n\nexport const UmbrellaIcon = createGlazeIcon({\"name\":\"umbrella\",\"hue\":\"sky\",\"layers\":[[\"back\",\"M12 10L12 17.75M12 17.75C12 18.993 10.993 20 9.75 20C8.507 20 7.5 18.993 7.5 17.75\",{\"w\":2}],[\"body\",\"M3 12C3 6.75 7 3 12 3C17 3 21 6.75 21 12C19.5 10.5 16.5 10.5 15 12C13.5 10.5 10.5 10.5 9 12C7.5 10.5 4.5 10.5 3 12Z\",{\"s\":1}],[\"glint\",\"M6.786 7.481C6.588 7.198 6.656 6.808 6.939 6.61L8.373 5.607C8.655 5.409 9.045 5.477 9.243 5.76L9.243 5.76C9.441 6.043 9.372 6.433 9.09 6.631L7.656 7.634C7.373 7.832 6.984 7.764 6.786 7.481Z\"]],\"motion\":{\"moves\":{\"1,2\":{\"sx\":[0.7,1],\"sy\":[1.1,1],\"o\":[12,12]}}}})\n"
     }
   ]
 }

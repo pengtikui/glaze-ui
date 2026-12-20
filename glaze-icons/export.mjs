@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 // 导出：
 //   registry/glaze/icons/<名字>.tsx   每个图标一个 React 组件（XxxIcon），发布为 @glaze/icon-<名字>
-//   public/data/glaze-icons.json      文档站图标库的数据
+//   public/data/glaze-icons.json      文档站图标库的数据（含悬停动效）
 //   --svg dir                          另外导出写死颜色的独立 SVG（light/、dark/）
 // 只导出 manifest.json 里列出且已经画好的图标；还没画的会列出来。
 import { mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
@@ -9,11 +9,13 @@ import { resolve } from 'node:path';
 import { render, toD, hasSheen } from './kit.mjs';
 import { ICONS, BROKEN } from './icons/index.mjs';
 import { CATEGORIES, hueOf } from './categories.mjs';
+import { motionOf, MOTION_BROKEN } from './motions/index.mjs';
 
 const ROOT = new URL('..', import.meta.url).pathname;
 const arg = (k) => { const i = process.argv.indexOf(`--${k}`); return i > 0 ? process.argv[i + 1] : null; };
 const manifest = JSON.parse(readFileSync(new URL('manifest.json', import.meta.url), 'utf8'));
 
+if (MOTION_BROKEN.length) { console.error(`[glaze-icons] 这些动效文件加载失败：${MOTION_BROKEN.join('、')}`); process.exit(1); }
 if (BROKEN.length) { console.error(`[glaze-icons] 这些文件加载失败：${BROKEN.join('、')}`); process.exit(1); }
 
 const pascal = (name) => name.split('-').map((p) => p[0].toUpperCase() + p.slice(1)).join('');
@@ -31,6 +33,20 @@ function packLayer(l) {
 }
 
 // 徽标空隙：knock 用于主体和后片，knockWide 用于细节、纸面和釉光
+// 动效：moves 原样带上，extra 部件打包成层，并记下插入位置
+const motionData = (name) => {
+  const m = motionOf(name);
+  if (!m) return {};
+  const icon = ICONS[name];
+  return {
+    motion: {
+      moves: m.moves,
+      ...(m.ms ? { ms: m.ms } : {}),
+      ...(m.extra?.length ? { extra: m.extra.map((e) => ({ at: e.at ?? icon.layers.length, layer: packLayer(e.layer) })) } : {}),
+    },
+  };
+};
+
 const knockData = (i) => (i.knock?.length ? { knock: i.knock.map(toD).join(''), knockWide: (i.knockWide || i.knock).map(toD).join('') } : {});
 
 const names = manifest.map((m) => m.name).filter((n) => ICONS[n]);
@@ -43,7 +59,7 @@ mkdirSync(iconDir, { recursive: true });
 for (const f of readdirSync(iconDir)) if (f.endsWith('.tsx')) rmSync(resolve(iconDir, f));
 for (const name of names) {
   const icon = ICONS[name];
-  const data = { name, hue: hueOf(icon), layers: icon.layers.map(packLayer), ...knockData(icon) };
+  const data = { name, hue: hueOf(icon), layers: icon.layers.map(packLayer), ...knockData(icon), ...motionData(name) };
   const src = `// ${icon.zh}。由 glaze-icons/export.mjs 生成，不要手改；图形源文件在 glaze-icons/icons/。
 import { createGlazeIcon } from '@/lib/glaze-icon'
 
@@ -63,6 +79,8 @@ const gallery = {
       ...(i.badge ? { base: i.base, badge: i.badge } : {}),
       layers: i.layers.map(packLayer),
       ...knockData(i),
+      ...motionData(name),
+      ...(motionOf(name)?.say ? { say: motionOf(name).say } : {}),
     };
   }),
 };

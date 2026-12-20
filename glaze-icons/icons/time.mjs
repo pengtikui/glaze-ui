@@ -27,7 +27,8 @@ export default {
     layers: [
       L(circ(12, 12, 10), 'back'),
       L(circ(12, 12, 8), 'body'),
-      S(line([12, 7], [12, 12], [9.25, 12]), 'deep', 2),
+      S(line([12, 7], [12, 12]), 'deep', 2),
+      S(line([12, 12], [9.25, 12]), 'deep', 2),
       glint(5.75, 9.75, 3),
     ],
   },

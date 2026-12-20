@@ -41,6 +41,7 @@ import {
   createGlazeIcon,
   type GlazeIconComponent,
   type GlazeIconLayer,
+  type GlazeIconMotion,
 } from '@/lib/glaze-icon'
 import { HUE_HEX, HUE_LIST, HUE_PALETTES, type Hue } from '@/lib/tokens'
 
@@ -66,6 +67,7 @@ interface IconCatalogItem {
   layers: GlazeIconLayer[]
   knock?: string
   knockWide?: string
+  motion?: GlazeIconMotion
 }
 
 interface IconCatalog {
@@ -86,6 +88,7 @@ function iconComponent(item: IconCatalogItem, defaultHue: Hue): GlazeIconCompone
       layers: item.layers,
       knock: item.knock,
       knockWide: item.knockWide,
+      motion: item.motion,
     })
     componentCache.set(item.name, c)
   }
@@ -167,11 +170,17 @@ const IconGridCell = React.memo(function IconGridCell({
   onSelect: (item: IconCatalogItem) => void
   onQuickCopy: (item: IconCatalogItem, hue: Hue) => void
 }) {
+  // 整个格子悬停或用键盘聚焦时播放图标的动效
+  const [hot, setHot] = React.useState(false)
   return (
     <button
       type="button"
       onClick={() => onSelect(item)}
       onDoubleClick={() => onQuickCopy(item, hue)}
+      onPointerEnter={(e) => e.pointerType === 'mouse' && setHot(true)}
+      onPointerLeave={() => setHot(false)}
+      onFocus={(e) => e.currentTarget.matches(':focus-visible') && setHot(true)}
+      onBlur={() => setHot(false)}
       title={`${item.zh} · ${item.exportName}`}
       className={cn(
         'group relative flex cursor-pointer flex-col items-center gap-2 rounded-[20px] px-2 py-3 text-center transition-colors',
@@ -186,7 +195,7 @@ const IconGridCell = React.memo(function IconGridCell({
         surface={surface}
         size={iconPx}
         onTone="white"
-        className="transition-transform duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:-translate-y-0.5"
+        hover={hot}
       />
       <span
         className={cn(

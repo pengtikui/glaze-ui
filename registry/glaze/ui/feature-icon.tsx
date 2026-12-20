@@ -1,6 +1,6 @@
 import * as React from 'react'
 import { cn } from 'cn'
-import type { GlazeIconComponent } from '@/lib/glaze-icon'
+import type { GlazeIconComponent, GlazeIconTrigger } from '@/lib/glaze-icon'
 import { HUE_PALETTES, TILE_THEMES, type Hue, type TileTone, glass } from '@/lib/tokens'
 import { useTileTheme } from '@/components/ui/tile'
 
@@ -27,6 +27,10 @@ export interface FeatureIconProps
   title?: string
   /** 所在卡片底色；默认读取外层 <Tile> 的 tone */
   onTone?: TileTone
+  /** 悬停动效的触发方式：有底托时默认 `parent`（悬停整个底托），没有底托时默认 `hover`；`none` 关闭 */
+  trigger?: GlazeIconTrigger
+  /** 受控的动效状态，例如整张卡片悬停时传 true */
+  hover?: boolean
 }
 
 const SIZE_MAP: Record<FeatureIconSize, { icon: number; box: number; radius: string }> = {
@@ -92,6 +96,8 @@ export function FeatureIcon({
   count,
   title,
   onTone,
+  trigger,
+  hover,
   className,
   style,
   ...props
@@ -129,6 +135,8 @@ export function FeatureIcon({
     )
   } else {
     const Icon = icon
+    const motionTrigger: GlazeIconTrigger = trigger ?? (surface === 'none' ? 'hover' : 'parent')
+    const motionProps = { trigger: motionTrigger, hover }
     glyph =
       surface === 'solid' ? (
         <Icon
@@ -138,9 +146,10 @@ export function FeatureIcon({
           variant="mono"
           className="text-glaze-on-accent"
           style={{ '--gi-mono-ink': HUE_PALETTES[hue][500] } as React.CSSProperties}
+          {...motionProps}
         />
       ) : (
-        <Icon hue={hue} size={metrics.icon} title={title} />
+        <Icon hue={hue} size={metrics.icon} title={title} {...motionProps} />
       )
   }
 

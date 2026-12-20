@@ -50,7 +50,8 @@ const sortIcon = (zh, words, up) => {
     zh, key: 'square', cat: 'interface', words,
     layers: [
       L(shaft, 'back'),
-      L(join(head, ...rows.map((y, i) => pill(3, y, lens[i], 3))), 'body'),
+      L(head, 'body'),
+      L(join(...rows.map((y, i) => pill(3, y, lens[i], 3))), 'body'),
       glint(4.5, rows[longest] + 0.875, 4, false),
     ],
   };
@@ -118,7 +119,7 @@ export default {
     layers: [
       L(pill(5, 2, 14, 20), 'back'),
       L(pill(5, 2, 14, 16), 'body'),
-      L(join(circ(12, 5.25, 1.6), circ(12, 10, 1.6), circ(12, 14.75, 1.6)), 'paper'),
+      ...[5.25, 10, 14.75].map((y) => L(circ(12, y, 1.6), 'paper')),
       glint(7, 8, 3),
     ],
   },
@@ -215,14 +216,15 @@ export default {
   ]),
   // 三栏：顶上一条通栏页头，下面左中右三栏（中间宽），读作页面布局而不是三扇柜门
   'columns-3': win('三栏', ['三栏', '三栏布局', '左中右', '多列', 'columns 3', 'three columns'], [
-    tiles(T(5, 5, 14, 3.5, 1.5), T(5, 10, 3.25, 9, 1.25), T(9.75, 10, 4.5, 9, 1.25), T(15.75, 10, 3.25, 9, 1.25)),
+    tiles(T(5, 5, 14, 3.5, 1.5)), tiles(T(5, 10, 3.25, 9, 1.25)), tiles(T(9.75, 10, 4.5, 9, 1.25)), tiles(T(15.75, 10, 3.25, 9, 1.25)),
     glint(10.875, 11.5, 4),
   ]),
   carousel: {
     zh: '轮播', key: 'landscape', cat: 'layout', words: ['轮播', '幻灯片', '轮播图', '横幅', 'carousel', 'slider'],
     layers: [
       L(join(rr(2, 6, 6, 8, 2), rr(16, 6, 6, 8, 2), circ(6.6, 18.875, 1.125), circ(17.4, 18.875, 1.125)), 'back'),
-      L(join(rr(6, 4, 12, 12, 3), pill(9.75, 17.75, 4.5, 2.25)), 'body'),
+      L(rr(6, 4, 12, 12, 3), 'body'),
+      L(pill(9.75, 17.75, 4.5, 2.25), 'body'),
       glint(7.75, 6, 4),
     ],
   },

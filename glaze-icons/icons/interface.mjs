@@ -97,7 +97,7 @@ export default {
   },
   'circle-ellipsis': {
     zh: '更多选项', key: 'circle', cat: 'interface', words: ['更多', '省略', '其他操作', 'more', 'ellipsis'],
-    layers: [...circleBase(), L(join(circ(7.5, 11, 1.4), circ(12, 11, 1.4), circ(16.5, 11, 1.4)), 'paper')],
+    layers: [...circleBase(), ...[7.5, 12, 16.5].map((x) => L(circ(x, 11, 1.4), 'paper'))],
   },
   'circle-help': {
     zh: '帮助', key: 'circle', cat: 'interface', words: ['帮助', '问号', '常见问题', '客服', 'help', 'question'],
@@ -349,7 +349,7 @@ export default {
     layers: [
       L(pill(2, 5, 20, 14), 'back'),
       L(pill(2, 5, 20, 11), 'body'),
-      L(join(circ(7, 10.5, 1.6), circ(12, 10.5, 1.6), circ(17, 10.5, 1.6)), 'paper'),
+      ...[7, 12, 17].map((x) => L(circ(x, 10.5, 1.6), 'paper')),
       glint(6, 6.25, 3, false),
     ],
   },
@@ -394,7 +394,7 @@ export default {
     zh: '调节', key: 'square', cat: 'interface', words: ['调节', '参数', '控制', '均衡器', 'sliders', 'adjust'],
     layers: [
       L(join(pill(3, 4.75, 18, 2.5), pill(3, 10.75, 18, 2.5), pill(3, 16.75, 18, 2.5)), 'back'),
-      L(join(circ(8, 6, 3), circ(16, 12, 3), circ(11, 18, 3)), 'body'),
+      ...[[8, 6], [16, 12], [11, 18]].map(([x, y]) => L(circ(x, y, 3), 'body')),
       knobGlint(8, 6),
     ],
   },
@@ -402,7 +402,7 @@ export default {
     zh: '竖向调节', key: 'square', cat: 'interface', words: ['调节', '音量', '均衡器', '竖向滑块', 'sliders vertical'],
     layers: [
       L(join(pill(4.75, 3, 2.5, 18), pill(10.75, 3, 2.5, 18), pill(16.75, 3, 2.5, 18)), 'back'),
-      L(join(circ(6, 14, 3), circ(12, 7, 3), circ(18, 15.5, 3)), 'body'),
+      ...[[6, 14], [12, 7], [18, 15.5]].map(([x, y]) => L(circ(x, y, 3), 'body')),
       knobGlint(12, 7),
     ],
   },
@@ -434,7 +434,8 @@ export default {
     zh: '分栏', key: 'landscape', cat: 'interface', words: ['分栏', '分屏', '双栏', '布局', '窗口', 'split view'],
     layers: [
       L(rr(2, 4, 20, 16, 4), 'back'),
-      L(join(rr(4.5, 8, 6.5, 9.5, [1.5, 0.75, 0.75, 1.5]), rr(13, 8, 6.5, 9.5, [0.75, 1.5, 1.5, 0.75])), 'body'),
+      L(rr(4.5, 8, 6.5, 9.5, [1.5, 0.75, 0.75, 1.5]), 'body'),
+      L(rr(13, 8, 6.5, 9.5, [0.75, 1.5, 1.5, 0.75]), 'body'),
       glint(6, 9.75, 3.5),
     ],
   },

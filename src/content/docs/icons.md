@@ -69,6 +69,24 @@ export function Example() {
 | `size` | 边长，默认 `24` |
 | `variant` | `glaze` 釉面（默认）、`flat` 平涂、`mono` 单色（主体取文字颜色，用在实色底上） |
 | `title` | 无障碍标题；不传时 `aria-hidden` |
+| `trigger` | 悬停动效的触发方式：`hover` 悬停图标（默认）、`parent` 悬停外面一层元素、`none` 不播放 |
+| `hover` | 受控的动效状态，传了以后只跟随这个值 |
+
+## 动效
+
+每个釉面图标都有一个悬停动作，做的是图标代表的那件事：铃铛摇、垃圾桶掀盖、箭头落进托盘、齿轮转一格、信封里抽出一张信纸。鼠标移上去或键盘聚焦时播放，移开时退回；触屏上点一下播放一遍。系统开启「减少动态效果」时直接切到停留姿态，复制出去的静态 SVG 不带动效。
+
+`FeatureIcon` 有底托时悬停整个底托就会播放，没有底托时悬停图标本身。整张卡片悬停时播放，用受控的 `hover`：
+
+```tsx
+const [hover, setHover] = React.useState(false)
+
+<Tile onPointerEnter={() => setHover(true)} onPointerLeave={() => setHover(false)}>
+  <FeatureIcon icon={BellIcon} hue="lilac" hover={hover} />
+</Tile>
+
+<BellIcon trigger="none" />   {/* 关闭动效 */}
+```
 
 ## 画法
 
@@ -81,7 +99,7 @@ export function Example() {
 | 细节 | `-700` | `-50` |
 | 纸面 | 白 | `-900` |
 
-新增图标按仓库里的 `glaze-icons/SPEC.md` 画，`glaze-icons/check.mjs` 自检。
+新增图标按仓库里的 `glaze-icons/SPEC.md` 画，动效写在 `glaze-icons/motions/`，`glaze-icons/check.mjs` 自检。
 
 ## 图标库里没有的图标
 
@@ -100,4 +118,4 @@ export function Example() {
 
 ## 致谢
 
-Glaze Icons 的画法、生产工具和图标分类参考了 [Kubai Icons](https://github.com/kubai087/kubai-icons)（MIT License，© 2026 Kubai087 and the Kubai Icons contributors）。图形按 Glaze 的规范重新绘制，扩充图标清单时对照了 [Lucide](https://lucide.dev)（ISC）、[Tabler Icons](https://tabler.io/icons)（MIT）和 [Phosphor Icons](https://phosphoricons.com)（MIT）的图标名称与分类，图形没有使用它们的路径数据。许可证原文见仓库 `glaze-icons/NOTICE.md`。
+Glaze Icons 的画法、生产工具、图标分类和悬停动效的播放方式参考了 [Kubai Icons](https://github.com/kubai087/kubai-icons)（MIT License，© 2026 Kubai087 and the Kubai Icons contributors）。图形按 Glaze 的规范重新绘制，扩充图标清单时对照了 [Lucide](https://lucide.dev)（ISC）、[Tabler Icons](https://tabler.io/icons)（MIT）和 [Phosphor Icons](https://phosphoricons.com)（MIT）的图标名称与分类，图形没有使用它们的路径数据。许可证原文见仓库 `glaze-icons/NOTICE.md`。
