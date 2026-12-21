@@ -36,6 +36,7 @@ import {
   MOTION_TOKENS,
 } from '@/lib/motion'
 import {
+  BENTO_PALETTE_LIST,
   DATAVIZ_PALETTES,
   HUE_HEX,
   HUE_LIST,
@@ -47,6 +48,9 @@ import {
   FONT_STACK_ROLES,
   TILE_THEMES,
   TYPOGRAPHY_SCALE,
+  type BentoPalette,
+  type BentoPaletteId,
+  type ColorMode,
   type Status,
   type TileTone,
 } from '@/lib/tokens'
@@ -91,6 +95,24 @@ const FOUNDATIONS_COPY_ZH = {
   palette: '色板',
   shadeUses: ['50 · 浅底', '100 · 卡片底', '300 · 描边', '500 · 图表', '700 · 标签', '900 · 标题'],
   tilePairings: '卡片配色',
+  bentoPalettes: '多色卡片配方 · BENTO_PALETTES',
+  bentoPalettesSubtitle: '按产品气质选一套配方，大卡留白、小卡上色、不相邻同色',
+  bentoModeLabels: {
+    restrained: '克制单色',
+    harmonious: '邻近多色',
+    expressive: '多彩 Bento',
+  } as Record<ColorMode, string>,
+  bentoUseCases: {
+    'monochrome-pro': '金融交易、企业后台、运维监控、系统设置',
+    'mineral-cool': 'DevOps 控制台、家庭服务器、数据分析、效率工具',
+    'glaze-studio': 'AI 工作台、研发协作、创意 SaaS、产品展示',
+    botanical: '智能家居、光伏能源监控、健康生活看板',
+    'warm-editorial': '创作者主页、社交名片、生活方式、活动落地页',
+    'pastel-bento': '个人 Life OS、多主题日常看板、多彩 Bento 作品集',
+  } as Record<BentoPaletteId, string>,
+  bentoShareLabel: (whiteShare: number) => `白卡 ${whiteShare}% · 彩卡 ${Math.max(0, 90 - whiteShare)}% · 深色 10%`,
+  bentoCopyHint: '复制配方',
+  bentoCopied: (id: string) => `已复制 BENTO_PALETTES['${id}']`,
   white: '白色 70%',
   accent: '强调色 20%',
   dark: '深色 10%',
@@ -196,6 +218,24 @@ const FOUNDATIONS_COPY: Record<Locale, FoundationsCopy> = {
     palette: 'Palette',
     shadeUses: ['50 · Tint', '100 · Card', '300 · Border', '500 · Chart', '700 · Label', '900 · Heading'],
     tilePairings: 'Card tones',
+    bentoPalettes: 'Multi-tone recipes · BENTO_PALETTES',
+    bentoPalettesSubtitle: 'Pick one recipe per page: white dense tiles, pastel highlights, no adjacent same tones',
+    bentoModeLabels: {
+      restrained: 'Restrained',
+      harmonious: 'Harmonious',
+      expressive: 'Expressive',
+    },
+    bentoUseCases: {
+      'monochrome-pro': 'Finance terminals, enterprise admin, cloud ops, settings',
+      'mineral-cool': 'DevOps consoles, homelab dashboards, analytics, technical tools',
+      'glaze-studio': 'AI studios, engineering workspaces, creative SaaS, showcases',
+      botanical: 'Smart home consoles, solar & energy monitoring, health dashboards',
+      'warm-editorial': 'Creator hubs, social profiles, lifestyle apps, editorial landings',
+      'pastel-bento': 'Personal life OS, multi-topic daily dashboards, Bento portfolios',
+    },
+    bentoShareLabel: (whiteShare: number) => `${whiteShare}% white · ${Math.max(0, 90 - whiteShare)}% pastel · 10% deep`,
+    bentoCopyHint: 'Copy',
+    bentoCopied: (id: string) => `Copied BENTO_PALETTES['${id}']`,
     white: 'White 70%',
     accent: 'Accent 20%',
     dark: 'Dark 10%',
@@ -441,6 +481,155 @@ function useCopyHex() {
   )
 }
 
+function BentoPaletteCard({ palette }: { palette: BentoPalette }) {
+  const { isEn, copy } = useFoundationsLocale()
+  const toast = useToast()
+
+  const miniTiles: { tone: TileTone; span: string; label?: string }[] = [
+    { tone: palette.hero, span: 'col-span-2', label: palette.hero },
+    { tone: palette.tones[0] ?? 'accent', span: 'col-span-1' },
+    { tone: palette.mode === 'restrained' ? 'white' : (palette.tones[1] ?? 'white'), span: 'col-span-1' },
+    { tone: 'white', span: 'col-span-2', label: 'white' },
+    { tone: palette.mode === 'expressive' ? (palette.tones[2] ?? 'white') : 'white', span: 'col-span-1' },
+    {
+      tone:
+        palette.mode === 'expressive'
+          ? (palette.tones[3] ?? palette.tones[0] ?? 'accent')
+          : palette.mode === 'harmonious'
+            ? (palette.tones[2] ?? palette.tones[0] ?? 'accent')
+            : 'white',
+      span: 'col-span-1',
+    },
+  ]
+
+  const pastelShare = Math.max(0, 90 - palette.whiteShare)
+  const pastelSliceWidth = palette.tones.length ? pastelShare / palette.tones.length : 0
+
+  const copySnippet = () => {
+    const snippet = `BENTO_PALETTES['${palette.id}']`
+    navigator.clipboard?.writeText(snippet).catch(() => {})
+    toast({
+      title: copy.bentoCopied(palette.id),
+      description: `${palette.accentClass} · ${palette.tones.join(' / ')} · ${palette.hero}`,
+      status: 'normal',
+    })
+  }
+
+  return (
+    <div
+      className={cn(
+        palette.accentClass,
+        'flex flex-col gap-4 rounded-tile border border-glaze-n50 bg-glaze-n0 p-5',
+      )}
+    >
+      <div className="flex items-start justify-between gap-3">
+        <div className="min-w-0 flex flex-col gap-0.5">
+          <div className="flex flex-wrap items-center gap-2">
+            <span className="text-base font-semibold text-glaze-n900">
+              {isEn ? palette.en : palette.cn}
+            </span>
+            <span className="rounded-full bg-glaze-accent-100 px-2.5 py-0.5 text-2xs font-medium text-glaze-accent-700">
+              {copy.bentoModeLabels[palette.mode]}
+            </span>
+          </div>
+          <span className="font-glaze-mono text-xs text-glaze-n600">{palette.id}</span>
+        </div>
+
+        <button
+          type="button"
+          onClick={copySnippet}
+          className="inline-flex h-8 shrink-0 items-center gap-1.5 rounded-full border-0 bg-glaze-n25 px-3 text-xs font-medium text-glaze-n700 transition-colors hover:bg-glaze-n50 hover:text-glaze-n900 cursor-pointer glaze-focus"
+        >
+          <Copy size={12} />
+          <span>{copy.bentoCopyHint}</span>
+        </button>
+      </div>
+
+      {/* Live 4-col mini Bento preview */}
+      <div className="grid grid-cols-4 gap-1.5 rounded-inner bg-glaze-canvas p-2.5">
+        {miniTiles.map((item, idx) => {
+          const t = TILE_THEMES[item.tone]
+          return (
+            <div
+              key={`${palette.id}-${idx}`}
+              className={cn(
+                item.span,
+                'h-12 rounded-control p-2 flex flex-col justify-between border',
+                t.dark && 'glaze-on-dark',
+              )}
+              style={{
+                backgroundColor: t.bg,
+                color: t.ink,
+                borderColor:
+                  item.tone === 'white'
+                    ? 'var(--glaze-n50)'
+                    : 'color-mix(in oklab, ' + t.bg + ' 94%, var(--glaze-n900))',
+              }}
+            >
+              <span
+                className="h-1.5 w-8 rounded-full opacity-70"
+                style={{ backgroundColor: t.soft }}
+              />
+              <span
+                className="h-1.5 w-12 rounded-full"
+                style={{ backgroundColor: item.tone === 'white' ? 'var(--glaze-n150)' : t.accent }}
+              />
+            </div>
+          )
+        })}
+      </div>
+
+      {/* White / pastel / deep proportion bar */}
+      <div className="flex flex-col gap-1.5">
+        <div className="flex h-2.5 w-full gap-1">
+          <span
+            className="rounded-full bg-glaze-n0 border border-glaze-n100"
+            style={{ width: `${palette.whiteShare}%` }}
+          />
+          {palette.tones.map((tone) => (
+            <span
+              key={tone}
+              className="rounded-full"
+              style={{
+                width: `${pastelSliceWidth}%`,
+                backgroundColor: TILE_THEMES[tone].bg,
+              }}
+            />
+          ))}
+          <span
+            className="rounded-full"
+            style={{ width: '10%', backgroundColor: TILE_THEMES[palette.hero].bg }}
+          />
+        </div>
+        <span className="text-xs text-glaze-n600">{copy.bentoShareLabel(palette.whiteShare)}</span>
+      </div>
+
+      {/* Tone chips & domain fit */}
+      <div className="flex flex-col gap-2">
+        <div className="flex flex-wrap items-center gap-1.5">
+          {[...palette.tones, palette.hero].map((tone) => {
+            const t = TILE_THEMES[tone]
+            return (
+              <span
+                key={tone}
+                className={cn(
+                  'inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 font-glaze-mono text-2xs font-medium',
+                  t.dark && 'glaze-on-dark',
+                )}
+                style={{ backgroundColor: t.bg, color: t.ink }}
+              >
+                {tone}
+              </span>
+            )
+          })}
+          <span className="font-glaze-mono text-2xs text-glaze-n600">· {palette.accentClass}</span>
+        </div>
+        <p className="m-0 text-xs text-glaze-n600">{copy.bentoUseCases[palette.id]}</p>
+      </div>
+    </div>
+  )
+}
+
 export function FoundationsColorsSection() {
   const { isEn, copy } = useFoundationsLocale()
   const { resolvedTheme } = useTheme()
@@ -541,19 +730,15 @@ export function FoundationsColorsSection() {
             )
           })}
         </div>
+      </section>
 
-        {/* Recommended 70 / 20 / 10 mix of white, accent and dark cards */}
-        <div className="flex flex-col gap-2">
-          <div className="flex h-3 w-full gap-1">
-            <span className="w-[70%] rounded-full bg-glaze-n0" />
-            <span className="w-[20%] rounded-full bg-glaze-accent-100" />
-            <span className="w-[10%] rounded-full bg-glaze-ink" />
-          </div>
-          <div className="flex text-xs font-medium text-glaze-n600">
-            <span className="w-[70%]">{copy.white}</span>
-            <span className="w-[20%]">{copy.accent}</span>
-            <span className="w-[10%] whitespace-nowrap">{copy.dark}</span>
-          </div>
+      {/* Curated Multi-Tone Bento Palettes */}
+      <section className="flex flex-col gap-5">
+        <SectionHeader title={copy.bentoPalettes} subtitle={copy.bentoPalettesSubtitle} />
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+          {BENTO_PALETTE_LIST.map((p) => (
+            <BentoPaletteCard key={p.id} palette={p} />
+          ))}
         </div>
       </section>
 

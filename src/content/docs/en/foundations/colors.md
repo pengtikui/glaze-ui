@@ -139,6 +139,15 @@ import {
   glass,
   HUE_HEX,
 } from '@/lib/tokens'
+
+// Pick a curated palette and apply its accent class on the page root
+const palette = BENTO_PALETTES['pastel-bento']
+
+// <div className={palette.accentClass}>
+//   <HeroMetricCard tone={palette.hero} />
+//   <MetricCard tone={pickBentoTone(palette.id, 'highlight', 0)} />
+//   <DataTableCard tone={pickBentoTone(palette.id, 'dense')} /> // always 'white'
+// </div>
 ```
 
 - Use `HUE_PALETTES`, `TILE_THEMES`, and related exports in styles—their values are `var(--glaze-*)` references that adapt with zero re-renders.

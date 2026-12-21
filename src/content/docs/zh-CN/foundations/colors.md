@@ -139,6 +139,15 @@ import {
   glass,
   HUE_HEX,
 } from '@/lib/tokens'
+
+// 选择一套官方多色配方并在页面根节点设置强调色
+const palette = BENTO_PALETTES['pastel-bento']
+
+// <div className={palette.accentClass}>
+//   <HeroMetricCard tone={palette.hero} />
+//   <MetricCard tone={pickBentoTone(palette.id, 'highlight', 0)} />
+//   <DataTableCard tone={pickBentoTone(palette.id, 'dense')} /> // 始终为 'white'
+// </div>
 ```
 
 - 组件样式里读 `HUE_PALETTES`、`TILE_THEMES` 等导出，它们的值是 `var(--glaze-*)`，切换暗色无需重渲染。
