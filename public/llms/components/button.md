@@ -186,9 +186,14 @@ export function ButtonGroup({
       role="group"
       className={cn(
         'inline-flex items-stretch',
+        // 分隔线跟随按钮自身的文字色，任何样式与明暗模式下都看得见
+        '[&>*:not(:first-child)]:border-current/15',
+        // 聚焦环不被相邻按钮盖住
+        '[&>*]:focus-visible:relative [&>*]:focus-visible:z-10',
+        // 图标按钮是固定的 40px 方形，在组里改为跟随同组按钮的高度（纵向时跟随宽度）
         orientation === 'horizontal'
-          ? 'flex-row [&>*:not(:first-child)]:rounded-l-none [&>*:not(:last-child)]:rounded-r-none [&>*:not(:first-child)]:border-l [&>*:not(:first-child)]:border-glaze-n0/25'
-          : 'flex-col [&>*:not(:first-child)]:rounded-t-none [&>*:not(:last-child)]:rounded-b-none [&>*:not(:first-child)]:border-t [&>*:not(:first-child)]:border-glaze-n0/25',
+          ? 'flex-row [&>*:not(:first-child)]:rounded-l-none [&>*:not(:last-child)]:rounded-r-none [&>*:not(:first-child)]:border-l [&>[data-size=icon]]:h-auto [&>[data-size=icon]]:min-h-10'
+          : 'flex-col [&>*:not(:first-child)]:rounded-t-none [&>*:not(:last-child)]:rounded-b-none [&>*:not(:first-child)]:border-t [&>[data-size=icon]]:w-auto [&>[data-size=icon]]:min-w-10',
         className,
       )}
       {...props}
