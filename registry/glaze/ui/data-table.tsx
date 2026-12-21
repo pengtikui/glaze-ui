@@ -319,13 +319,18 @@ export function DataTable<TData extends RowData>({
           <TableRow key={headerGroup.id}>
             {headerGroup.headers.map((header) => {
               const meta = getMeta(header.column)
+              // A header function owns its content and renders DataTableColumnHeader itself
+              // when it wants a sort button; only plain headers get one added here.
+              const customHeader = typeof header.column.columnDef.header === 'function'
               return (
                 <TableHead
                   key={header.id}
                   colSpan={header.colSpan}
                   className={cn(getAlignClass(meta), meta?.headerClassName)}
                 >
-                  {header.isPlaceholder ? null : (
+                  {header.isPlaceholder ? null : customHeader ? (
+                    <table.FlexRender header={header} />
+                  ) : (
                     <DataTableColumnHeader column={header.column}>
                       <table.FlexRender header={header} />
                     </DataTableColumnHeader>
@@ -441,7 +446,10 @@ export interface DataTableColumnHeaderProps<TData extends RowData>
   column: Column<GlazeTableFeatures, TData, any>
 }
 
-/** Header text; a sort toggle button when the column is sortable. */
+/**
+ * Header text; a sort toggle button when the column is sortable. DataTable adds it to string
+ * headers; a `header` function returns it itself when it renders custom content.
+ */
 export function DataTableColumnHeader<TData extends RowData>({
   column,
   className,
