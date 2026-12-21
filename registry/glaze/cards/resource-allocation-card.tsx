@@ -51,9 +51,9 @@ export function ResourceAllocationCard({
       {...props}
     >
       <div className="flex items-center justify-between gap-2">
-        <span className="font-glaze-display text-xl font-semibold">{title}</span>
+        <span className="font-glaze-display text-[22px] font-semibold">{title}</span>
         {subtitle && (
-          <span className="text-xs" style={{ color: theme.soft }}>
+          <span className="text-[12px]" style={{ color: theme.soft }}>
             {subtitle}
           </span>
         )}
@@ -77,14 +77,14 @@ export function ResourceAllocationCard({
             style={{ backgroundColor: panelBg }}
           >
             <div className="min-w-0">
-              <div className="flex items-center gap-1.5 text-sm font-semibold">
+              <div className="flex items-center gap-1.5 text-[14px] font-bold">
                 <span
                   className="h-2.5 w-2.5 shrink-0 rounded-full"
                   style={{ backgroundColor: HUE_PALETTES[t.hue][500] }}
                 />
                 <span className="truncate">{t.name}</span>
               </div>
-              <div className="mt-0.5 text-xs tabular-nums" style={{ color: theme.soft }}>
+              <div className="mt-0.5 text-[12px] tabular-nums" style={{ color: theme.soft }}>
                 {t.quota} · {t.share}%
               </div>
             </div>

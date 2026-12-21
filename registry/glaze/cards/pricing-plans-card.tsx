@@ -42,7 +42,7 @@ export function PricingPlansCard({
           >
             <div>
               <div className="flex items-center justify-between">
-                <span className="font-glaze-display text-base font-semibold">{p.name}</span>
+                <span className="font-glaze-display text-[17px] font-semibold">{p.name}</span>
                 {p.badge && (
                   <HueTag hue={p.hue} tone={p.highlighted ? 'solid' : 'soft'} size="sm">
                     {p.badge}
@@ -50,14 +50,14 @@ export function PricingPlansCard({
                 )}
               </div>
               <div className="mt-3 flex items-baseline gap-1">
-                <span className="font-glaze-display text-4xl leading-none font-bold">
+                <span className="font-glaze-display text-[38px] leading-none font-bold">
                   {p.price}
                 </span>
-                <span className="text-sm opacity-70">{p.period}</span>
+                <span className="text-[14px] opacity-70">{p.period}</span>
               </div>
               <ul className="mt-4 flex flex-col gap-2">
                 {p.features.map((f) => (
-                  <li key={f} className="flex items-center gap-2 text-sm">
+                  <li key={f} className="flex items-center gap-2 text-[14px]">
                     <Check size={14} weight="bold" />
                     <span>{f}</span>
                   </li>

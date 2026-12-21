@@ -21,11 +21,11 @@ Glaze 遵循 [llmstxt.org](https://llmstxt.org/) 规范自动生成实时同步�
 ```markdown
 You are building UI with the Glaze Design System (Base UI 1.9 + Tailwind v4 + Recharts v3 + Phosphor Icons).
 - Install components via shadcn CLI: `npx shadcn@latest add @glaze/<name>` (first run `npx shadcn@latest add @glaze/style`).
-- Canvas background is `bg-glaze-canvas`. `<Tile>` owns its surface (hairline + soft shadow on white, top highlight on tinted and deep tones): never add a border or another shadow. At most two surface levels (card → `bg-glaze-n25` inset).
-- Single-line controls are 40px (`h-10`, small `h-8`). Fields and tab rails use `rounded-control` (10px), items inside rails `rounded-thumb`; only Button, Toggle, Switch, tags, avatars and progress bars are `rounded-full`.
+- Canvas background is `bg-glaze-canvas` (`#F2F4F8` light / `#0D0F13` dark). Cards (`<Tile>`) MUST have NO border and NO box-shadow.
+- Single-line controls (Button, Input, Select, Combobox, Switch, Tabs, SegmentedControl) are `rounded-full` with `h-10` (40px) and soft `bg-glaze-n25` surface.
 - One accent: selection, focus, links, progress and the first chart series use `glaze-accent-*` / `hue="accent"`. Set the brand color with `glaze-accent-<hue>` on `<html>`. Cards are mostly `tone="white"`, some `tone="accent"`, at most one or two deep.
 - Type scale `text-2xs`…`text-6xl` only; sentences `text-sm`; `font-medium` labels, `font-semibold` titles, `font-bold` only on figures ≥ `text-3xl`.
-- Dark mode is class-driven (`.dark` on `<html>`; `@/lib/theme` + `<ThemeToggle />`). NEVER hard-code hex or `bg-white`: use `bg-glaze-*` / `text-glaze-*` token utilities. Filled-dark controls use `bg-glaze-inverse text-glaze-on-inverse`; text and knobs on saturated `500` fills use `text-glaze-on-accent`; always-dark surfaces add `glaze-on-dark` and use `text-glaze-n0` inside; shadows use `shadow-glaze-tile` / `shadow-glaze-subtle` / `shadow-glaze-knob` / `shadow-glaze-button` / `shadow-glaze-overlay`; glass on pastel tiles uses `glass()` / `glaze-glass-NN`.
+- Dark mode is class-driven (`.dark` on `<html>`; `@/lib/theme` + `<ThemeToggle />`). NEVER hard-code hex or `bg-white`: use `bg-glaze-*` / `text-glaze-*` token utilities. Filled-dark controls use `bg-glaze-inverse text-glaze-on-inverse`; text and knobs on saturated `500` fills use `text-glaze-on-accent`; always-dark surfaces add `glaze-on-dark` and use `text-glaze-n0` inside; shadows use `shadow-glaze-subtle` / `shadow-glaze-knob` / `shadow-glaze-overlay`; glass on pastel tiles uses `glass()` / `glaze-glass-NN`.
 - Base UI v1.9 uses `render={<Button />}` (NEVER Radix `asChild`).
 - Import directly per file: `@/components/ui/button`, `@/components/cards/status-card`, `@/components/blocks/auth-login-block`, `@/lib/tokens`.
 - Wrap app root with `<TooltipProvider>` and `<ToastProvider>`.
@@ -57,7 +57,7 @@ You are building UI with the Glaze Design System (Base UI 1.9 + Tailwind v4 + Re
 | 常见错误（不要这样做） | 正确做法（Glaze 标准） |
 | --- | --- |
 | `<DialogTrigger asChild><Button>打开</Button></DialogTrigger>` | `<DialogTrigger render={<Button>打开</Button>} />` |
-| 给卡片加 `border border-gray-200 shadow-sm rounded-xl` | 使用 `<Tile tone="white" size="s">`（24px 圆角，自带描边与阴影） |
+| 给卡片加 `border border-gray-200 shadow-sm rounded-xl` | 使用 `<Tile tone="white" size="s">`（24px 圆角、无描边无阴影） |
 | `import { Plus } from 'lucide-react'` | `import { Plus } from '@phosphor-icons/react'` |
 | `import { cn } from '@/lib/utils'` | `import { cn } from 'cn'`（Glaze 使用 `shadcn-ui/cn`） |
 | `import { Button, Input } from '@/components/ui'` | `import { Button } from '@/components/ui/button'` 分文件导入 |

@@ -24,9 +24,10 @@ import {
 } from '@/components/ui/empty-state'
 import { HueTag } from '@/components/ui/hue-tag'
 import { SparkChart } from '@/components/ui/spark-chart'
+import { StatusPill } from '@/components/ui/status-pill'
 import { rebaseSeries } from '@/lib/finance'
 import { Tile, type CardTileProps } from '@/components/ui/tile'
-import { TREND_HUES, type Hue, type TileTone } from '@/lib/tokens'
+import { TREND_HUES, TREND_STATUS, type Hue, type TileTone } from '@/lib/tokens'
 
 export interface ScreenerStock {
   symbol: string
@@ -92,10 +93,10 @@ export function StockScreenerCard({
           meta: { label: '代码 / 名称' },
           cell: (ctx) => (
             <span className="flex min-w-28 flex-col">
-              <span className="font-glaze-mono text-sm font-semibold text-(--tile-ink)">
+              <span className="font-glaze-mono text-[14px] font-bold text-(--tile-ink)">
                 {ctx.row.original.symbol}
               </span>
-              <span className="text-xs text-(--tile-soft)">{ctx.row.original.name}</span>
+              <span className="text-[12px] text-(--tile-soft)">{ctx.row.original.name}</span>
             </span>
           ),
         }),
@@ -133,17 +134,7 @@ export function StockScreenerCard({
           cell: (ctx) => {
             const pct = ctx.getValue()
             return (
-              <span
-                className="font-medium tabular-nums"
-                style={{
-                  color:
-                    pct > 0
-                      ? TREND_HUES.up[700]
-                      : pct < 0
-                        ? TREND_HUES.down[700]
-                        : 'var(--glaze-n600)',
-                }}
-              >{`${pct > 0 ? '+' : ''}${pct.toFixed(2)}%`}</span>
+              <StatusPill status={TREND_STATUS[pct > 0 ? 'up' : pct < 0 ? 'down' : 'flat']} showDot={false} size="sm">{`${pct > 0 ? '+' : ''}${pct.toFixed(2)}%`}</StatusPill>
             )
           },
         }),
@@ -241,7 +232,7 @@ export function StockScreenerCard({
         onRowClick={onSelect ? (row) => onSelect(row.symbol) : undefined}
         empty={
           <EmptyState size="sm">
-            <EmptyStateIcon hue="accent" />
+            <EmptyStateIcon hue="periwinkle" />
             <EmptyStateTitle>没有匹配的股票</EmptyStateTitle>
             <EmptyStateDescription>换个代码、名称或板块再试试。</EmptyStateDescription>
             <EmptyStateActions>

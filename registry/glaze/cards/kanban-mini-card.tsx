@@ -23,7 +23,7 @@ export function KanbanMiniCard({
 }: KanbanMiniCardProps) {
   return (
     <Tile size={size} tone={tone} className={cn('justify-start gap-4', className)} data-slot="kanban-mini-card" {...props}>
-      <span className="font-glaze-display text-xl font-semibold">{title}</span>
+      <span className="font-glaze-display text-[22px] font-semibold">{title}</span>
       <div className="grid flex-1 grid-cols-2 gap-3">
         {columns.slice(0, 2).map((col) => (
           <div key={col.name} className="flex flex-col gap-2.5 rounded-overlay bg-glaze-n25 p-3.5">
@@ -31,15 +31,15 @@ export function KanbanMiniCard({
               <HueTag hue={col.hue} size="sm">
                 {col.name}
               </HueTag>
-              <span className="font-glaze-mono text-xs font-medium text-(--tile-soft)">
+              <span className="font-glaze-mono text-[12px] font-semibold text-(--tile-soft)">
                 {col.cards.length}
               </span>
             </div>
             <div className="flex flex-col gap-2">
               {col.cards.map((c) => (
                 <div key={c.title} className="rounded-control bg-glaze-n0 p-3">
-                  <div className="text-sm font-semibold text-(--tile-ink)">{c.title}</div>
-                  <div className="mt-2 flex items-center justify-between text-xs text-(--tile-soft)">
+                  <div className="text-[14px] font-bold text-(--tile-ink)">{c.title}</div>
+                  <div className="mt-2 flex items-center justify-between text-[12px] text-(--tile-soft)">
                     <span>{c.tag}</span>
                     <span className="font-semibold text-(--tile-ink)">{c.owner}</span>
                   </div>

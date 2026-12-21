@@ -33,7 +33,7 @@ export function QuickEntryCard({
   ...props
 }: QuickEntryCardProps) {
   const theme = TILE_THEMES[tone]
-  const iconHue: Hue = tone in HUE_PALETTES ? (tone as Hue) : 'accent'
+  const iconHue: Hue = tone in HUE_PALETTES ? (tone as Hue) : 'sky'
   const preset = platform ? getSocialPlatform(platform) : null
   const WatermarkIcon = preset?.Icon
 
@@ -92,12 +92,12 @@ export function QuickEntryCard({
       </span>
 
       <span className="relative flex min-w-0 flex-col gap-0.5">
-        <span className={cn('truncate font-bold', badge ? 'font-glaze-display text-base leading-snug font-semibold' : 'text-xl')}>
+        <span className={cn('truncate font-bold', badge ? 'font-glaze-display text-[17px] leading-snug font-semibold' : 'text-[22px]')}>
           {title}
         </span>
         {subtitle && (
           <span
-            className={cn('truncate', platform ? 'font-glaze-mono text-xs' : 'text-sm')}
+            className={cn('truncate', platform ? 'font-glaze-mono text-[12px]' : 'text-[14px]')}
             style={{ color: theme.soft }}
           >
             {subtitle}
@@ -108,7 +108,7 @@ export function QuickEntryCard({
       {badge && (
         <div className="relative">
           <span
-            className="inline-flex items-center rounded-full px-3 py-1 text-xs font-medium"
+            className="inline-flex items-center rounded-full px-3 py-1 text-[12px] font-semibold"
             style={{ backgroundColor: pillBg, color: theme.ink }}
           >
             {badge}

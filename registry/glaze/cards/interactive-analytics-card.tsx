@@ -4,8 +4,9 @@ import { AreaChart } from '@/components/ui/area-chart'
 import { BarChart } from '@/components/ui/bar-chart'
 import { LineChart } from '@/components/ui/line-chart'
 import { SegmentedControl } from '@/components/ui/segmented-control'
+import { StatusPill } from '@/components/ui/status-pill'
 import { Tile, type CardTileProps } from '@/components/ui/tile'
-import { alpha, HUE_PALETTES, TILE_THEMES, type Hue, type Status, type TileTone, glass } from '@/lib/tokens'
+import { alpha, TILE_THEMES, type Hue, type Status, type TileTone, glass } from '@/lib/tokens'
 
 export interface AnalyticsSummaryItem {
   label: string
@@ -23,13 +24,6 @@ export interface InteractiveAnalyticsCardProps extends CardTileProps {
   series: { dataKey: string; label: string; hue?: Hue; color?: string; unit?: string }[]
   referenceLine?: { y: number; label?: string }
   tone?: TileTone
-}
-
-const DELTA_HUES: Partial<Record<Status, Hue>> = {
-  normal: 'mint',
-  warning: 'peach',
-  error: 'coral',
-  info: 'sky',
 }
 
 export function InteractiveAnalyticsCard({
@@ -52,9 +46,9 @@ export function InteractiveAnalyticsCard({
     <Tile size={size} tone={tone} className={cn('gap-5', className)} data-slot="interactive-analytics-card" {...props}>
       <div className="flex flex-wrap items-start justify-between gap-3">
         <div>
-          <div className="font-glaze-display text-xl font-semibold">{title}</div>
+          <div className="font-glaze-display text-[22px] font-semibold">{title}</div>
           {subtitle && (
-            <div className="mt-0.5 text-sm" style={{ color: theme.soft }}>
+            <div className="mt-0.5 text-[14px]" style={{ color: theme.soft }}>
               {subtitle}
             </div>
           )}
@@ -85,23 +79,14 @@ export function InteractiveAnalyticsCard({
             }}
           >
             <div>
-              <div className="text-xs" style={{ color: theme.soft }}>
+              <div className="text-[12px]" style={{ color: theme.soft }}>
                 {s.label}
               </div>
-              <div className="mt-0.5 font-glaze-display text-xl font-semibold">
+              <div className="mt-0.5 font-glaze-display text-[22px] leading-7 font-semibold">
                 {s.value}
               </div>
             </div>
-            <span
-              className="shrink-0 text-sm font-medium whitespace-nowrap tabular-nums"
-              style={{
-                color: DELTA_HUES[s.status ?? 'normal']
-                  ? HUE_PALETTES[DELTA_HUES[s.status ?? 'normal']!][theme.dark ? 300 : 700]
-                  : theme.soft,
-              }}
-            >
-              {s.delta}
-            </span>
+            <StatusPill status={s.status ?? 'normal'} showDot={false} size="sm">{s.delta}</StatusPill>
           </div>
         ))}
       </div>

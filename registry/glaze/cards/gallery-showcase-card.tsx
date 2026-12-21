@@ -81,7 +81,7 @@ function PreviewArt({ style = 'ui-grid', hue }: { style?: GalleryShowcaseItem['a
     return (
       <div className="flex h-full w-full items-center justify-between px-4 py-2">
         <span
-          className="font-glaze-display text-3xl leading-none font-bold tracking-tight"
+          className="font-glaze-display text-[32px] leading-none font-bold tracking-[-0.04em]"
           style={{ color: p[700] }}
         >
           Aa
@@ -154,17 +154,17 @@ export function GalleryShowcaseCard({
           {platform && <SocialPlatformBadge platform={platform} size="md" />}
           <div className="min-w-0">
             <div className="flex items-center gap-1.5">
-              <span className={cn('truncate font-glaze-display font-semibold', isShowcaseMode ? 'text-base' : 'text-xl')}>
+              <span className={cn('truncate font-glaze-display font-semibold', isShowcaseMode ? 'text-[17px]' : 'text-[22px]')}>
                 {title}
               </span>
               {handle && (
-                <span className="truncate font-glaze-mono text-xs" style={{ color: theme.soft }}>
+                <span className="truncate font-glaze-mono text-[12px]" style={{ color: theme.soft }}>
                   {handle}
                 </span>
               )}
             </div>
             {isShowcaseMode && subtitle && (
-              <div className="truncate text-xs" style={{ color: theme.soft }}>
+              <div className="truncate text-[12px]" style={{ color: theme.soft }}>
                 {preset ? `${preset.label} · ${subtitle}` : subtitle}
               </div>
             )}
@@ -176,7 +176,7 @@ export function GalleryShowcaseCard({
             type="button"
             onClick={toggleFollow}
             aria-pressed={isFollowing}
-            className={`inline-flex h-8 shrink-0 cursor-pointer items-center gap-1 rounded-full px-3 text-xs font-medium whitespace-nowrap glaze-focus ${PRESS_CLASS}`}
+            className={`inline-flex h-8 shrink-0 cursor-pointer items-center gap-1 rounded-full px-3 text-[12px] font-semibold whitespace-nowrap glaze-focus ${PRESS_CLASS}`}
             style={{
               backgroundColor: isFollowing ? softSurface : theme.ink,
               color: isFollowing ? theme.ink : theme.onInk,
@@ -186,7 +186,7 @@ export function GalleryShowcaseCard({
             <span>{isFollowing ? '已关注' : '关注'}</span>
           </button>
         ) : !isShowcaseMode && subtitle ? (
-          <span className="shrink-0 text-xs font-medium" style={{ color: theme.soft }}>
+          <span className="shrink-0 text-[12px] font-semibold" style={{ color: theme.soft }}>
             {subtitle}
           </span>
         ) : null}
@@ -224,7 +224,7 @@ export function GalleryShowcaseCard({
                     <PreviewArt style={shot.artStyle} hue={shot.hue} />
                   )}
                   {shot.subtitle && (
-                    <span className="absolute top-1.5 left-1.5 rounded-full glaze-glass-85 px-2 py-0.5 text-2xs font-medium text-glaze-n900">
+                    <span className="absolute top-1.5 left-1.5 rounded-full glaze-glass-85 px-2 py-0.5 text-[11px] font-semibold text-glaze-n900">
                       {shot.subtitle}
                     </span>
                   )}
@@ -234,7 +234,7 @@ export function GalleryShowcaseCard({
                 </button>
 
                 <div className="mt-2 flex items-center justify-between gap-1.5 px-1">
-                  <span className="truncate text-sm font-medium">{shot.title}</span>
+                  <span className="truncate text-[13px] font-semibold">{shot.title}</span>
                   <div className="flex shrink-0 items-center gap-1.5">
                     {shot.likes !== undefined && (
                       <button
@@ -245,7 +245,7 @@ export function GalleryShowcaseCard({
                           onLikeChange?.(shot.id, next)
                         }}
                         aria-pressed={liked}
-                        className="inline-flex cursor-pointer items-center gap-0.5 text-2xs font-medium tabular-nums"
+                        className="inline-flex cursor-pointer items-center gap-0.5 text-[11px] font-semibold tabular-nums"
                         style={{ color: liked ? HUE_PALETTES.rose[500] : theme.soft }}
                       >
                         <Heart size={12} weight={liked ? 'fill' : 'bold'} />
@@ -254,7 +254,7 @@ export function GalleryShowcaseCard({
                     )}
                     {shot.views && (
                       <span
-                        className="hidden items-center gap-0.5 text-2xs tabular-nums sm:inline-flex"
+                        className="hidden items-center gap-0.5 text-[11px] tabular-nums sm:inline-flex"
                         style={{ color: theme.soft }}
                       >
                         <Eye size={12} />
@@ -290,9 +290,9 @@ export function GalleryShowcaseCard({
                 color: HUE_PALETTES[al.hue][900],
               }}
             >
-              <div className="font-glaze-display text-base font-semibold">{al.title}</div>
+              <div className="font-glaze-display text-[17px] font-semibold">{al.title}</div>
               {al.subtitle && (
-                <div className="text-xs" style={{ color: HUE_PALETTES[al.hue][700] }}>
+                <div className="text-[12px]" style={{ color: HUE_PALETTES[al.hue][700] }}>
                   {al.subtitle}
                 </div>
               )}

@@ -4,8 +4,10 @@ import { EmptyState, EmptyStateDescription } from '@/components/ui/empty-state'
 import { SegmentedControl } from '@/components/ui/segmented-control'
 import { Tile, type CardTileProps } from '@/components/ui/tile'
 import {
+  SEMANTIC_TOKENS,
   TILE_THEMES,
   TREND_HUES,
+  TREND_STATUS,
   alpha,
   type TileTone,
 } from '@/lib/tokens'
@@ -121,6 +123,8 @@ export function CandlestickChartCard({
   const changePct = prevClose !== 0 ? (change / prevClose) * 100 : 0
   const activeMa = plot?.ma5[activeIndex] ?? null
 
+  const status = TREND_STATUS[change > 0 ? 'up' : change < 0 ? 'down' : 'flat']
+  const token = SEMANTIC_TOKENS[status]
   const upInk = theme.dark ? TREND_HUES.up[300] : TREND_HUES.up[700]
   const downInk = theme.dark ? TREND_HUES.down[300] : TREND_HUES.down[700]
   const changeInk = change > 0 ? upInk : change < 0 ? downInk : theme.ink
@@ -192,9 +196,9 @@ export function CandlestickChartCard({
     <Tile size={size} tone={tone} className={cn('justify-start gap-3', className)} data-slot="candlestick-chart-card" {...props}>
       <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-2">
         <div className="flex min-w-0 items-baseline gap-2">
-          <span className="truncate font-glaze-display text-xl font-semibold">{name}</span>
+          <span className="truncate font-glaze-display text-[22px] font-semibold">{name}</span>
           <span
-            className="shrink-0 font-glaze-mono text-xs font-medium"
+            className="shrink-0 font-glaze-mono text-[12px] font-semibold"
             style={{ color: theme.soft }}
           >
             {symbol}
@@ -218,21 +222,24 @@ export function CandlestickChartCard({
             <div className="min-w-0">
               <div className="flex items-baseline gap-2">
                 <span
-                  className="font-glaze-display text-3xl font-bold tracking-tight tabular-nums"
+                  className="font-glaze-display text-[32px] leading-9 font-bold tracking-[-0.03em] tabular-nums"
                   style={{ color: changeInk }}
                 >
                   {fmt(active.c)}
                 </span>
                 <span
-                  className="shrink-0 text-sm font-medium whitespace-nowrap tabular-nums"
-                  style={{ color: change === 0 ? theme.soft : changeInk }}
+                  className="shrink-0 rounded-full px-2 py-0.5 text-[12px] font-semibold whitespace-nowrap tabular-nums"
+                  style={{
+                    backgroundColor: theme.dark ? alpha(theme.ink, 14) : token.pillBg,
+                    color: theme.dark ? changeInk : token.ink,
+                  }}
                 >
                   {sign}
                   {changePct.toFixed(2)}%
                 </span>
               </div>
               <div
-                className="mt-0.5 flex items-center gap-1.5 text-xs whitespace-nowrap"
+                className="mt-0.5 flex items-center gap-1.5 text-[12px] whitespace-nowrap"
                 style={{ color: theme.soft }}
               >
                 <span>{active.t} 收</span>
@@ -251,11 +258,11 @@ export function CandlestickChartCard({
             <dl className="m-0 flex gap-x-4 text-right">
               {stats.map((s) => (
                 <div key={s.label} className="min-w-0">
-                  <dt className="text-xs" style={{ color: theme.soft }}>
+                  <dt className="text-[12px] leading-4" style={{ color: theme.soft }}>
                     {s.label}
                   </dt>
                   <dd
-                    className="m-0 font-glaze-mono text-xs leading-5 font-medium whitespace-nowrap tabular-nums"
+                    className="m-0 font-glaze-mono text-[12px] leading-5 font-semibold whitespace-nowrap tabular-nums"
                     style={{ color: s.color ?? theme.ink }}
                   >
                     {s.value}
@@ -270,7 +277,7 @@ export function CandlestickChartCard({
               role="img"
               tabIndex={0}
               aria-label={`${name} ${period?.label ?? ''} K 线图，${active.t} 收盘 ${fmt(active.c)}，涨跌幅 ${sign}${changePct.toFixed(2)}%`}
-              className="absolute inset-y-0 right-13 left-0 cursor-crosshair touch-pan-y rounded-[6px] outline-none focus-visible:ring-2 focus-visible:ring-glaze-accent-500"
+              className="absolute inset-y-0 right-13 left-0 cursor-crosshair touch-pan-y rounded-[6px] outline-none focus-visible:ring-2 focus-visible:ring-glaze-periwinkle-500"
               onPointerMove={handlePointer}
               onPointerDown={handlePointer}
               onPointerLeave={() => setHovered(null)}
@@ -291,6 +298,7 @@ export function CandlestickChartCard({
                     y1={g.y}
                     y2={g.y}
                     strokeWidth={1}
+                    strokeDasharray="3 4"
                     vectorEffect="non-scaling-stroke"
                     style={{ stroke: gridColor }}
                   />
@@ -374,7 +382,7 @@ export function CandlestickChartCard({
               {hovered !== null && hovered < count && (
                 <span
                   aria-hidden="true"
-                  className="pointer-events-none absolute top-0 rounded-full px-2 py-0.5 text-xs font-medium whitespace-nowrap tabular-nums"
+                  className="pointer-events-none absolute top-0 rounded-full px-2 py-0.5 text-[12px] font-semibold whitespace-nowrap tabular-nums"
                   style={{
                     left: `${hoverLeft}%`,
                     transform: hoverShift,
@@ -391,14 +399,14 @@ export function CandlestickChartCard({
               {plot.grid.map((g) => (
                 <span
                   key={g.y}
-                  className="absolute right-0 -translate-y-1/2 font-glaze-mono text-xs whitespace-nowrap tabular-nums"
+                  className="absolute right-0 -translate-y-1/2 font-glaze-mono text-[12px] leading-4 whitespace-nowrap tabular-nums"
                   style={{ top: `${g.y}%`, color: theme.soft }}
                 >
                   {fmt(g.price)}
                 </span>
               ))}
               <span
-                className="absolute right-0 bottom-0 text-xs whitespace-nowrap"
+                className="absolute right-0 bottom-0 text-[12px] leading-4 whitespace-nowrap"
                 style={{ color: theme.soft }}
               >
                 成交量
@@ -408,7 +416,7 @@ export function CandlestickChartCard({
 
           <div
             aria-hidden="true"
-            className="flex justify-between gap-2 pr-13 text-xs whitespace-nowrap tabular-nums"
+            className="flex justify-between gap-2 pr-13 text-[12px] leading-4 whitespace-nowrap tabular-nums"
             style={{ color: theme.soft }}
           >
             {axisLabels.map((label, i) => (

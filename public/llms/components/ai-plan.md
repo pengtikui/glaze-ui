@@ -317,7 +317,7 @@ export function AiPlanStep({
       data-status={status}
       className={cn(
         'flex items-start gap-2.5 rounded-item px-3 py-2 transition-colors',
-        status === 'running' && 'ring-1 ring-glaze-accent-300 ring-inset',
+        status === 'running' ? 'bg-glaze-n0' : 'bg-transparent',
         status === 'skipped' && 'opacity-55',
         className,
       )}

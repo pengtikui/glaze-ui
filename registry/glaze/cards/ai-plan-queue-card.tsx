@@ -26,7 +26,7 @@ export function AiPlanQueueCard({
   planDescription,
   steps,
   queueItems = [],
-  hue = 'accent',
+  hue = 'periwinkle',
   tone = 'white',
   size = 't',
   className,

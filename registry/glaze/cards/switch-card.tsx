@@ -23,7 +23,7 @@ export function SwitchCard({
   defaultChecked = true,
   onCheckedChange,
   icon,
-  iconHue = 'accent',
+  iconHue = 'mint',
   tone = 'white',
   size = 's',
   className,
@@ -43,8 +43,8 @@ export function SwitchCard({
         />
       </span>
       <span className="flex flex-col gap-0.5">
-        <span className="text-base font-semibold">{title}</span>
-        <span className="text-sm" style={{ color: theme.soft }}>
+        <span className="text-[17px] font-bold">{title}</span>
+        <span className="text-[14px]" style={{ color: theme.soft }}>
           {description}
         </span>
       </span>

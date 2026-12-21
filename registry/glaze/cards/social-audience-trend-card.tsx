@@ -60,7 +60,7 @@ export function SocialAudienceTrendCard({
       <div className="flex flex-wrap items-center justify-between gap-2">
         <div className="flex min-w-0 items-center gap-2.5">
           <SocialPlatformBadge platform={current.platform} size="sm" />
-          <span className="truncate font-glaze-display text-base font-semibold">{title}</span>
+          <span className="truncate font-glaze-display text-[17px] font-semibold">{title}</span>
         </div>
 
         {channels.length > 1 && (
@@ -79,12 +79,15 @@ export function SocialAudienceTrendCard({
 
       <div className="flex flex-wrap items-baseline justify-between gap-3">
         <div className="flex items-baseline gap-2.5">
-          <span className="font-glaze-display text-4xl leading-none font-bold tracking-tight tabular-nums">
+          <span className="font-glaze-display text-[38px] leading-none font-bold tracking-[-0.03em] tabular-nums">
             {current.totalFollowers}
           </span>
           <span
-            className="text-sm font-medium tabular-nums"
-            style={{ color: theme.dark ? theme.ink : SEMANTIC_TOKENS.normal.ink }}
+            className="rounded-full px-2.5 py-0.5 font-glaze-mono text-[12px] font-semibold"
+            style={{
+              backgroundColor: theme.dark ? alpha(theme.ink, 16) : SEMANTIC_TOKENS.normal.pillBg,
+              color: theme.dark ? theme.ink : SEMANTIC_TOKENS.normal.ink,
+            }}
           >
             {current.delta}
           </span>
@@ -92,13 +95,13 @@ export function SocialAudienceTrendCard({
 
         <div className="flex items-center gap-2">
           <span
-            className="rounded-full px-3 py-1 font-glaze-mono text-xs font-medium"
+            className="rounded-full px-3 py-1 font-glaze-mono text-[12px] font-semibold"
             style={{ backgroundColor: metricBg, color: theme.soft }}
           >
             互动率 <strong style={{ color: theme.ink }}>{current.engagementRate}</strong>
           </span>
           <span
-            className="rounded-full px-3 py-1 font-glaze-mono text-xs font-medium"
+            className="rounded-full px-3 py-1 font-glaze-mono text-[12px] font-semibold"
             style={{ backgroundColor: metricBg, color: theme.soft }}
           >
             日均 <strong style={{ color: theme.ink }}>{current.dailyAvg}</strong>

@@ -76,7 +76,7 @@ export function SocialLinksStackCard({
         <Avatar hue={avatarHue} size="lg"><AvatarImage src={avatarSrc} alt={name} /><AvatarFallback>{initials}</AvatarFallback></Avatar>
         <div className="flex max-w-full flex-col items-center gap-0.5">
           <div className="flex max-w-full items-center gap-1">
-            <span className="truncate font-glaze-display text-base font-semibold">{name}</span>
+            <span className="truncate font-glaze-display text-[17px] font-semibold">{name}</span>
             {verified && (
               <SealCheck
                 size={15}
@@ -86,7 +86,7 @@ export function SocialLinksStackCard({
               />
             )}
           </div>
-          <span className="truncate font-glaze-mono text-xs" style={{ color: theme.soft }}>
+          <span className="truncate font-glaze-mono text-[12px]" style={{ color: theme.soft }}>
             {handle}
           </span>
         </div>
@@ -109,11 +109,11 @@ export function SocialLinksStackCard({
             <div className="flex min-w-0 items-center gap-2.5">
               <SocialPlatformBadge platform={item.platform ?? 'website'} size="xs" />
               <div className="min-w-0">
-                <div className="truncate text-sm font-semibold" style={{ color: theme.ink }}>
+                <div className="truncate text-[14px] font-bold" style={{ color: theme.ink }}>
                   {item.title}
                 </div>
                 {item.subtitle && (
-                  <div className="truncate text-xs" style={{ color: theme.soft }}>
+                  <div className="truncate text-[12px]" style={{ color: theme.soft }}>
                     {item.subtitle}
                   </div>
                 )}
@@ -123,7 +123,7 @@ export function SocialLinksStackCard({
             <div className="flex shrink-0 items-center gap-1.5">
               {item.badge && (
                 <span
-                  className="rounded-full px-2 py-0.5 font-glaze-mono text-xs font-medium whitespace-nowrap"
+                  className="rounded-full px-2 py-0.5 font-glaze-mono text-[12px] font-semibold whitespace-nowrap"
                   style={{ backgroundColor: badgeBg, color: theme.ink }}
                 >
                   {item.badge}

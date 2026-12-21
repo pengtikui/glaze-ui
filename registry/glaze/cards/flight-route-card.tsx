@@ -32,7 +32,7 @@ export function FlightRouteCard({
   const theme = TILE_THEMES[tone]
   return (
     <Tile size={size} tone={tone} className={cn('justify-between', className)} data-slot="flight-route-card" {...props}>
-      <div className="flex items-center justify-between text-xs" style={{ color: theme.soft }}>
+      <div className="flex items-center justify-between text-[12px]" style={{ color: theme.soft }}>
         <span className="font-glaze-mono font-bold" style={{ color: theme.ink }}>
           {flightNo}
         </span>
@@ -40,10 +40,10 @@ export function FlightRouteCard({
       </div>
       <div className="flex items-center justify-between gap-4">
         <div className="shrink-0">
-          <div className="font-glaze-display text-3xl leading-none font-bold">
+          <div className="font-glaze-display text-[32px] leading-none font-bold">
             {fromCode}
           </div>
-          <div className="mt-1 text-xs whitespace-nowrap" style={{ color: theme.soft }}>
+          <div className="mt-1 text-[12px] whitespace-nowrap" style={{ color: theme.soft }}>
             {fromCity} · {departTime}
           </div>
         </div>
@@ -53,10 +53,10 @@ export function FlightRouteCard({
           <div className="h-px flex-1 border-t border-dashed" style={{ borderColor: theme.divider }} />
         </div>
         <div className="shrink-0 text-right">
-          <div className="font-glaze-display text-3xl leading-none font-bold">
+          <div className="font-glaze-display text-[32px] leading-none font-bold">
             {toCode}
           </div>
-          <div className="mt-1 text-xs whitespace-nowrap" style={{ color: theme.soft }}>
+          <div className="mt-1 text-[12px] whitespace-nowrap" style={{ color: theme.soft }}>
             {toCity} · {arriveTime}
           </div>
         </div>

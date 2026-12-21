@@ -82,14 +82,14 @@ const DEFAULT_PROFILE: AccountProfile = {
   email: 'lin@yunfan.io',
   timezone: 'Asia/Shanghai',
   bio: '前端工程师，负责订单与结算。',
-  avatarHue: 'accent',
+  avatarHue: 'periwinkle',
 }
 
 const DEFAULT_NOTIFICATIONS: QuickSettingItem[] = [
-  { id: 'n1', label: '告警短信', desc: 'P0 / P1 告警', defaultChecked: true, hue: 'mint' },
-  { id: 'n2', label: '经营周报邮件', desc: '每周一 09:00', defaultChecked: true, hue: 'mint' },
+  { id: 'n1', label: '告警短信', desc: 'P0 / P1 告警', defaultChecked: true, hue: 'coral' },
+  { id: 'n2', label: '经营周报邮件', desc: '每周一 09:00', defaultChecked: true, hue: 'periwinkle' },
   { id: 'n3', label: '新设备登录提醒', desc: '邮件', defaultChecked: true, hue: 'mint' },
-  { id: 'n4', label: '产品更新', desc: '新版本发布时', defaultChecked: false, hue: 'mint' },
+  { id: 'n4', label: '产品更新', desc: '新版本发布时', defaultChecked: false, hue: 'sky' },
 ]
 
 export function SettingsAccountBlock({
@@ -146,18 +146,18 @@ export function SettingsAccountBlock({
       className={cn('w-full', className)}
       {...props}
     >
-      <Tile tone="white" className="justify-start gap-6 p-7">
+      <Tile tone="white" className="gap-6 p-7">
         <div className="flex flex-wrap items-center justify-between gap-4">
           <div className="flex items-center gap-3.5">
-            <Avatar hue={defaultProfile.avatarHue ?? 'accent'} size="lg">
+            <Avatar hue={defaultProfile.avatarHue ?? 'periwinkle'} size="lg">
               <AvatarFallback>{displayInitial}</AvatarFallback>
             </Avatar>
             <div>
-              <h2 className="m-0 font-glaze-display text-xl font-semibold tracking-tight text-glaze-n900">
+              <h2 className="m-0 font-glaze-display text-[22px] font-semibold text-glaze-sky-900">
                 {title}
               </h2>
               {subtitle && (
-                <p className="m-0 mt-0.5 text-sm text-glaze-n600">{subtitle}</p>
+                <p className="m-0 mt-0.5 text-[14px] leading-[20px] text-glaze-n600">{subtitle}</p>
               )}
             </div>
           </div>
@@ -248,14 +248,14 @@ export function SettingsAccountBlock({
           <TabsContent value="security" className="flex flex-col gap-5 pt-4">
             <div className="flex flex-col gap-3 rounded-inner bg-glaze-n25 p-5">
               <div className="flex items-center justify-between gap-2">
-                <span className="text-base font-semibold text-glaze-n900">
+                <span className="text-[17px] leading-[24px] font-bold text-glaze-n900">
                   两步验证
                 </span>
-                <span className="text-xs font-medium text-glaze-n600">
+                <StatusPill status={mfaEnabled ? 'normal' : 'info'} size="sm">
                   {mfaEnabled ? '已开启' : '未开启'}
-                </span>
+                </StatusPill>
               </div>
-              <p className="m-0 text-sm text-glaze-n700">
+              <p className="m-0 text-[14px] leading-[20px] text-glaze-n700">
                 验证器 App 中的 6 位验证码
               </p>
               <div className="flex flex-wrap items-center gap-3 pt-1">
@@ -285,12 +285,12 @@ export function SettingsAccountBlock({
               </div>
             </div>
 
-            <div className="flex flex-wrap items-center justify-between gap-3 rounded-inner bg-glaze-n25 p-5">
+            <div className="flex flex-wrap items-center justify-between gap-3 rounded-inner bg-glaze-coral-50 p-5">
               <div>
-                <div className="font-glaze-display text-base font-semibold text-glaze-n900">
+                <div className="font-glaze-display text-[15px] leading-[24px] font-semibold text-glaze-coral-700">
                   其他设备
                 </div>
-                <div className="mt-0.5 text-sm text-glaze-n600">
+                <div className="mt-0.5 text-[14px] leading-[20px] text-glaze-coral-700/80">
                   {activeDevicesCount} 台设备已登录
                 </div>
               </div>
@@ -302,7 +302,7 @@ export function SettingsAccountBlock({
 
           <TabsContent value="notifications" className="pt-4">
             <QuickSettingsCard
-              tone="accent"
+              tone="sky"
               title="通知方式"
               className="min-h-0"
               settings={notifications}

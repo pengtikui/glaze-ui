@@ -12,7 +12,7 @@ export interface WeatherForecastCardProps extends CardTileProps {
 export function WeatherForecastCard({
   location,
   days,
-  tone = 'accent',
+  tone = 'sky',
   size = 'w',
   className,
   ...props
@@ -21,7 +21,7 @@ export function WeatherForecastCard({
   return (
     <Tile size={size} tone={tone} className={cn('justify-between', className)} data-slot="weather-forecast-card" {...props}>
       <div className="flex items-center justify-between">
-        <span className="text-sm font-semibold" style={{ color: theme.soft }}>
+        <span className="text-[14px] font-semibold" style={{ color: theme.soft }}>
           {location} · 5 日预报
         </span>
         <CloudSun size={18} weight="duotone" style={{ color: theme.accent }} />
@@ -39,13 +39,13 @@ export function WeatherForecastCard({
                   : glass(0.6),
             }}
           >
-            <span className="text-xs font-medium whitespace-nowrap" style={{ color: theme.soft }}>
+            <span className="text-[12px] font-semibold whitespace-nowrap" style={{ color: theme.soft }}>
               {d.day}
             </span>
-            <span className="font-glaze-display text-base font-semibold whitespace-nowrap">
+            <span className="font-glaze-display text-[17px] font-semibold whitespace-nowrap">
               {d.high}°
             </span>
-            <span className="text-xs whitespace-nowrap" style={{ color: theme.soft }}>
+            <span className="text-[12px] whitespace-nowrap" style={{ color: theme.soft }}>
               {d.low}° · {d.rain}
             </span>
           </div>

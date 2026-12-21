@@ -90,7 +90,7 @@ export function AiGuardrailCard({
               <AiGuardrailTitle>{title}</AiGuardrailTitle>
               {ruleName && (
                 <span
-                  className="rounded-full px-2 py-0.5 font-glaze-mono text-2xs font-medium"
+                  className="rounded-full px-2 py-0.5 font-glaze-mono text-[11px] font-semibold"
                   style={{
                     backgroundColor: alpha(palette[900], 10),
                     color: palette[700],

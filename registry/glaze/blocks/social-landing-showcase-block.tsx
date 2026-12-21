@@ -99,7 +99,7 @@ const DEFAULT_FEATURES: ShowcaseFeatureItem[] = [
     description: '连接代码仓库后自动构建与灰度切流，每次提交都有独立预览链接。',
     metric: '平均 42 秒',
     icon: RocketIcon,
-    hue: 'accent',
+    hue: 'sky',
     tone: 'white',
   },
   {
@@ -108,7 +108,7 @@ const DEFAULT_FEATURES: ShowcaseFeatureItem[] = [
     description: '统一色彩变量与排版层级，业务页面从原型到交付保持一致观感。',
     metric: '120+ 模块',
     icon: LayersIcon,
-    hue: 'accent',
+    hue: 'lilac',
     tone: 'white',
   },
   {
@@ -117,8 +117,8 @@ const DEFAULT_FEATURES: ShowcaseFeatureItem[] = [
     description: '角色策略、操作日志与敏感操作二次确认默认齐备，合规省心。',
     metric: 'SOC2 就绪',
     icon: ShieldCheckIcon,
-    hue: 'accent',
-    tone: 'white',
+    hue: 'mint',
+    tone: 'mint',
   },
   {
     id: 'global',
@@ -126,7 +126,7 @@ const DEFAULT_FEATURES: ShowcaseFeatureItem[] = [
     description: '静态资源与边缘函数自动分发至最近节点，跨区访问同样流畅。',
     metric: '< 35ms TTFB',
     icon: GlobeIcon,
-    hue: 'accent',
+    hue: 'aqua',
     tone: 'white',
   },
 ]
@@ -144,7 +144,7 @@ const DEFAULT_TESTIMONIALS: ShowcaseTestimonial[] = [
     author: '沈嘉宁',
     role: '产品设计负责人 · 澄明数据',
     initials: '沈',
-    hue: 'accent',
+    hue: 'periwinkle',
   },
   {
     id: 't-2',
@@ -152,7 +152,7 @@ const DEFAULT_TESTIMONIALS: ShowcaseTestimonial[] = [
     author: '顾行舟',
     role: '前端架构师 · 轻帆科技',
     initials: '顾',
-    hue: 'accent',
+    hue: 'sky',
   },
   {
     id: 't-3',
@@ -160,7 +160,7 @@ const DEFAULT_TESTIMONIALS: ShowcaseTestimonial[] = [
     author: '梁知遥',
     role: '研发总监 · 禾木零售',
     initials: '梁',
-    hue: 'accent',
+    hue: 'peach',
   },
 ]
 
@@ -219,11 +219,11 @@ export function SocialLandingShowcaseBlock({
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div className="min-w-0">
             {title && (
-              <h2 className="m-0 font-glaze-display text-xl font-semibold tracking-tight text-glaze-n900">
+              <h2 className="m-0 font-glaze-display text-[22px] leading-7 font-bold tracking-[-0.02em] text-glaze-n900">
                 {title}
               </h2>
             )}
-            {subtitle && <p className="mt-0.5 mb-0 text-sm text-glaze-n600">{subtitle}</p>}
+            {subtitle && <p className="mt-0.5 mb-0 text-[13px] text-glaze-n600">{subtitle}</p>}
           </div>
           <div className="flex items-center gap-2">
             <Button variant="secondary" size="sm" onClick={triggerSecondary}>
@@ -242,7 +242,7 @@ export function SocialLandingShowcaseBlock({
             <div className="flex max-w-2xl flex-col gap-4">
               <div className="flex items-center gap-2">
                 <span
-                  className="inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-medium"
+                  className="inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-[12px] font-semibold"
                   style={{
                     backgroundColor: alpha(heroTheme.ink, heroTheme.dark ? 14 : 10),
                     color: heroTheme.ink,
@@ -253,12 +253,12 @@ export function SocialLandingShowcaseBlock({
                 </span>
               </div>
 
-              <h3 className="m-0 font-glaze-display text-3xl font-semibold tracking-tight sm:text-4xl">
+              <h3 className="m-0 font-glaze-display text-[32px] leading-[1.15] font-bold tracking-[-0.03em] sm:text-[40px]">
                 {heroHeadline}
               </h3>
 
               <p
-                className="m-0 max-w-xl text-base leading-relaxed"
+                className="m-0 max-w-xl text-[15px] leading-relaxed"
                 style={{ color: heroTheme.soft }}
               >
                 {heroDescription}
@@ -294,10 +294,10 @@ export function SocialLandingShowcaseBlock({
                     backgroundColor: alpha(heroTheme.ink, heroTheme.dark ? 10 : 6),
                   }}
                 >
-                  <div className="font-glaze-display text-2xl leading-7 font-semibold tracking-tight tabular-nums">
+                  <div className="font-glaze-display text-[24px] leading-7 font-bold tracking-[-0.02em] tabular-nums">
                     {m.value}
                   </div>
-                  <div className="mt-1 text-xs" style={{ color: heroTheme.soft }}>
+                  <div className="mt-1 text-[12px]" style={{ color: heroTheme.soft }}>
                     {m.label}
                   </div>
                 </div>
@@ -324,21 +324,21 @@ export function SocialLandingShowcaseBlock({
               }}
               className={cn(
                 'justify-between gap-4',
-                active && 'ring-2 ring-inset ring-glaze-accent-500',
+                active && 'ring-2 ring-inset ring-glaze-periwinkle-500',
               )}
             >
               <div className="flex items-start justify-between gap-2">
                 <FeatureIcon icon={feature.icon} hue={feature.hue} size="md" surface="tinted" />
-                <HueTag hue={feature.hue} tone="neutral" size="xs">
+                <HueTag hue={feature.hue} size="xs">
                   {feature.metric}
                 </HueTag>
               </div>
 
               <div className="flex flex-col gap-1">
-                <div className="font-glaze-display text-base font-semibold">
+                <div className="font-glaze-display text-[17px] leading-snug font-semibold">
                   {feature.title}
                 </div>
-                <p className="m-0 text-sm leading-relaxed text-(--tile-soft)">
+                <p className="m-0 text-[13px] leading-relaxed text-(--tile-soft)">
                   {feature.description}
                 </p>
               </div>
@@ -350,38 +350,38 @@ export function SocialLandingShowcaseBlock({
           label={rating.label}
           score={rating.score}
           reviews={rating.reviews}
-          tone="accent"
+          tone="lemon"
           size="s"
         />
 
         {testimonials.slice(0, 3).map((item) => (
           <Tile key={item.id} tone="white" size="s" className="justify-between gap-4">
             <div className="flex flex-col gap-2.5">
-              <Quotes size={18} weight="fill" className="text-glaze-accent-300" />
-              <p className="m-0 text-sm leading-relaxed text-glaze-n900">{item.quote}</p>
+              <Quotes size={18} weight="fill" className="text-glaze-periwinkle-300" />
+              <p className="m-0 text-[14px] leading-relaxed text-glaze-n900">{item.quote}</p>
             </div>
             <div className="flex items-center gap-2.5">
               <Avatar hue={item.hue} size="sm">
                 <AvatarFallback>{item.initials}</AvatarFallback>
               </Avatar>
               <div className="min-w-0">
-                <div className="truncate text-sm font-medium text-glaze-n900">{item.author}</div>
-                <div className="truncate text-xs text-glaze-n600">{item.role}</div>
+                <div className="truncate text-[13px] font-bold text-glaze-n900">{item.author}</div>
+                <div className="truncate text-[12px] text-glaze-n600">{item.role}</div>
               </div>
             </div>
           </Tile>
         ))}
 
-        <Tile tone="accent" size="f" className="p-6 sm:p-7">
+        <Tile tone="periwinkle" size="f" className="p-6 sm:p-7">
           <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
             <div className="flex flex-col gap-1">
               <div className="flex items-center gap-2">
-                <CheckCircle size={18} weight="fill" className="text-glaze-accent-700" />
-                <span className="font-glaze-display text-xl font-semibold tracking-tight">
+                <CheckCircle size={18} weight="fill" className="text-glaze-periwinkle-700" />
+                <span className="font-glaze-display text-[22px] leading-7 font-bold tracking-[-0.02em]">
                   {ctaHeadline}
                 </span>
               </div>
-              <p className="m-0 text-sm text-(--tile-soft)">{ctaSubtext}</p>
+              <p className="m-0 text-[14px] text-(--tile-soft)">{ctaSubtext}</p>
             </div>
 
             <div className="flex flex-wrap items-center gap-2">

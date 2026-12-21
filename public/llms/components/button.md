@@ -121,7 +121,7 @@ const SOFT_CLASSES: Record<Hue, string> = {
 
 const VARIANT_CLASSES: Record<Exclude<ButtonVariant, 'soft'>, string> = {
   primary:
-    'bg-glaze-inverse text-glaze-on-inverse shadow-glaze-button hover:bg-glaze-inverse-hover data-popup-open:bg-glaze-inverse-hover',
+    'bg-glaze-inverse text-glaze-on-inverse hover:bg-glaze-inverse-hover data-popup-open:bg-glaze-inverse-hover',
   secondary: 'bg-glaze-n50 text-glaze-n900 hover:bg-glaze-n100 data-popup-open:bg-glaze-n100',
   ghost:
     'bg-transparent text-glaze-n700 hover:bg-glaze-n50 hover:text-glaze-n900 data-popup-open:bg-glaze-n50 data-popup-open:text-glaze-n900',

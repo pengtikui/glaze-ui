@@ -47,10 +47,10 @@ export function ForecastAlertCard({
     <Tile size={size} tone={tone} className={cn('justify-between gap-2.5', className)} data-slot="forecast-alert-card" {...props}>
       <div className="flex flex-wrap items-center justify-between gap-2">
         <div className="flex items-baseline gap-2">
-          <span className="font-glaze-display text-base font-semibold" style={{ color: theme.ink }}>
+          <span className="font-glaze-display text-[17px] font-semibold" style={{ color: theme.ink }}>
             {title}
           </span>
-          <span className="font-glaze-mono text-xs font-medium tabular-nums" style={{ color: theme.soft }}>
+          <span className="font-glaze-mono text-[12px] font-semibold tabular-nums" style={{ color: theme.soft }}>
             {usageText}
           </span>
         </div>
@@ -64,11 +64,11 @@ export function ForecastAlertCard({
         xKey="label"
         tone={tone}
         series={[
-          { dataKey: 'actual', label: '实际用量', hue: 'accent' },
+          { dataKey: 'actual', label: '实际用量', hue: 'periwinkle' },
           { dataKey: 'forecast', label: '预测趋势', hue, dashed: true },
         ]}
         referenceLine={{ y: limit, label: `配额 ${limit}`, color: HUE_PALETTES.coral[500] }}
-        annotations={todayPoint ? [{ x: todayPoint, label: '今日', hue: 'accent' }] : undefined}
+        annotations={todayPoint ? [{ x: todayPoint, label: '今日', hue: 'periwinkle' }] : undefined}
         showGrid={false}
         className="h-30"
       />

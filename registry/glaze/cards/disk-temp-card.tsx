@@ -16,7 +16,7 @@ export function DiskTempCard({
   tempC,
   maxC = 75,
   device,
-  tone = 'accent',
+  tone = 'coral',
   size = 's',
   className,
   ...props
@@ -26,17 +26,17 @@ export function DiskTempCard({
   return (
     <Tile size={size} tone={tone} className={cn('justify-between', className)} data-slot="disk-temp-card" {...props}>
       <div className="flex items-center justify-between">
-        <span className="text-sm font-medium" style={{ color: theme.soft }}>
+        <span className="text-[14px] font-medium" style={{ color: theme.soft }}>
           {label}
         </span>
         <Thermometer size={18} weight="bold" style={{ color: theme.accent }} />
       </div>
       <div className="flex items-center justify-between">
         <div>
-          <div className="font-glaze-display text-5xl leading-none font-bold">
+          <div className="font-glaze-display text-[48px] leading-none font-bold">
             {tempC}°
           </div>
-          <div className="mt-1 text-xs" style={{ color: theme.soft }}>
+          <div className="mt-1 text-[12px]" style={{ color: theme.soft }}>
             {device}
           </div>
         </div>

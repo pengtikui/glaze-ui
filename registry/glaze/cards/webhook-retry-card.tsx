@@ -59,14 +59,14 @@ export function WebhookRetryCard({
       <div className="flex items-start justify-between gap-2">
         <div className="min-w-0">
           <div className="flex items-center gap-2">
-            <span className="font-glaze-display text-base font-semibold" style={{ color: theme.ink }}>
+            <span className="font-glaze-display text-[17px] font-semibold" style={{ color: theme.ink }}>
               {title}
             </span>
             <StatusPill status={allSucceeded ? 'normal' : 'error'} size="sm">
               {allSucceeded ? '已恢复' : '退避重试中'}
             </StatusPill>
           </div>
-          <div className="mt-0.5 truncate font-glaze-mono text-xs" style={{ color: theme.soft }}>
+          <div className="mt-0.5 truncate font-glaze-mono text-[12px]" style={{ color: theme.soft }}>
             {endpoint}
           </div>
         </div>
@@ -118,7 +118,7 @@ export function WebhookRetryCard({
                     <Clock size={12} weight="bold" style={{ color: isActive ? undefined : theme.soft }} />
                   )}
                 </span>
-                <span className="font-glaze-mono text-2xs leading-none whitespace-nowrap tabular-nums" style={{ color: theme.soft }}>
+                <span className="font-glaze-mono text-[11px] leading-none whitespace-nowrap tabular-nums" style={{ color: theme.soft }}>
                   {a.delay}
                 </span>
               </div>
@@ -128,7 +128,7 @@ export function WebhookRetryCard({
       </div>
 
       <div
-        className="truncate rounded-control px-3 py-1.5 font-glaze-mono text-xs"
+        className="truncate rounded-control px-3 py-1.5 font-glaze-mono text-[12px]"
         style={{
           backgroundColor: theme.dark
             ? alpha(theme.ink, 10)

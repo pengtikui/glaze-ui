@@ -5,7 +5,7 @@ import { cn } from 'cn'
 import {
   CONTROL_SOFT,
   CONTROL_WHITE,
-  FIELD_CONTROL,
+  PILL_CONTROL,
   POPUP_SURFACE,
   POPUP_TRANSITION_CLASS,
 } from '@/lib/motion'
@@ -32,8 +32,8 @@ export function SelectTrigger({
       data-slot="select-trigger"
       data-size={size}
       className={cn(
-        'inline-flex w-full cursor-pointer items-center justify-between gap-2 px-3.5 text-glaze-n900',
-        FIELD_CONTROL,
+        'inline-flex w-full cursor-pointer items-center justify-between gap-2 px-4 text-glaze-n900',
+        PILL_CONTROL,
         surface === 'white' ? CONTROL_WHITE : CONTROL_SOFT,
         size === 'sm' ? 'h-8 text-sm' : 'h-10 text-sm',
         'data-disabled:cursor-not-allowed data-disabled:opacity-45',

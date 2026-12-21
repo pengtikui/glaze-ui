@@ -396,7 +396,7 @@ function InspectorDrawerContent({
 
       <div className="flex flex-col gap-2">
         <div className="flex items-center justify-between gap-2">
-          <div className="inline-flex rounded-control bg-glaze-n50 p-1">
+          <div className="inline-flex rounded-full bg-glaze-n50 p-0.5">
             {(
               [
                 ['jsx', 'JSX'],
@@ -409,7 +409,7 @@ function InspectorDrawerContent({
                 type="button"
                 onClick={() => onChangeCodeTab(t)}
                 className={cn(
-                  'h-6 cursor-pointer rounded-thumb px-3 text-2xs font-medium transition-colors',
+                  'h-7 cursor-pointer rounded-full px-3 text-2xs font-medium transition-colors',
                   codeTab === t
                     ? 'bg-glaze-raised text-glaze-n900 shadow-glaze-subtle'
                     : 'text-glaze-n600 hover:text-glaze-n900',
@@ -655,7 +655,7 @@ export function IconsIndexPage({ hideHeader = false }: { hideHeader?: boolean } 
 
         {/* Sticky Control Toolbar */}
         <div className="sticky top-15 z-30 -mx-4 bg-glaze-canvas/95 px-4 py-2.5 sm:-mx-6 sm:px-6">
-          <div className="flex flex-wrap items-center justify-between gap-2.5 rounded-tile bg-glaze-n0 px-3.5 py-2.5 shadow-glaze-tile">
+          <div className="flex flex-wrap items-center justify-between gap-2.5 rounded-tile bg-glaze-n0 px-3.5 py-2.5">
             {/* Search */}
             <div className="w-full sm:w-64">
               <InputGroup size="sm">
@@ -729,7 +729,7 @@ export function IconsIndexPage({ hideHeader = false }: { hideHeader?: boolean } 
 
             {/* Surface, Size, Dark, Motion */}
             <div className="flex flex-wrap items-center gap-1.5">
-              <div className="inline-flex rounded-control bg-glaze-n50 p-1">
+              <div className="inline-flex rounded-full bg-glaze-n25 p-0.5">
                 {(
                   [
                     ['soft', copy.surfaces.soft],
@@ -744,7 +744,7 @@ export function IconsIndexPage({ hideHeader = false }: { hideHeader?: boolean } 
                     type="button"
                     onClick={() => setSurface(v)}
                     className={cn(
-                      'h-6 cursor-pointer rounded-thumb px-2.5 text-xs font-medium transition-colors',
+                      'h-7 cursor-pointer rounded-full px-2.5 text-xs font-medium transition-colors',
                       surface === v
                         ? 'bg-glaze-raised text-glaze-n900 shadow-glaze-subtle'
                         : 'text-glaze-n700 hover:text-glaze-n900',
@@ -755,14 +755,14 @@ export function IconsIndexPage({ hideHeader = false }: { hideHeader?: boolean } 
                 ))}
               </div>
 
-              <div className="hidden rounded-control bg-glaze-n50 p-1 sm:inline-flex">
+              <div className="hidden rounded-full bg-glaze-n25 p-0.5 sm:inline-flex">
                 {([24, 32, 40] as const).map((px) => (
                   <button
                     key={px}
                     type="button"
                     onClick={() => setIconPx(px)}
                     className={cn(
-                      'h-6 cursor-pointer rounded-thumb px-2 text-2xs font-medium transition-colors',
+                      'h-7 cursor-pointer rounded-full px-2 font-glaze-mono text-2xs font-medium transition-colors',
                       iconPx === px
                         ? 'bg-glaze-raised text-glaze-n900 shadow-glaze-subtle'
                         : 'text-glaze-n600 hover:text-glaze-n900',
@@ -831,7 +831,7 @@ export function IconsIndexPage({ hideHeader = false }: { hideHeader?: boolean } 
         <div className="flex items-start gap-5">
           {/* Left Sticky Category Rail (lg+) */}
           <aside className="sticky top-[132px] hidden w-[204px] shrink-0 lg:block">
-            <ScrollArea className="max-h-[calc(100vh-152px)] rounded-tile shadow-glaze-tile bg-glaze-n0 [&_[data-slot=scroll-area-scrollbar]]:my-4 [&_[data-slot=scroll-area-scrollbar]]:mr-1 [&_[data-slot=scroll-area-scrollbar]]:w-1 [&_[data-slot=scroll-area-thumb]]:bg-glaze-n300/80 [&_[data-slot=scroll-area-viewport]]:max-h-[calc(100vh-152px)]">
+            <ScrollArea className="max-h-[calc(100vh-152px)] rounded-tile bg-glaze-n0 [&_[data-slot=scroll-area-scrollbar]]:my-4 [&_[data-slot=scroll-area-scrollbar]]:mr-1 [&_[data-slot=scroll-area-scrollbar]]:w-1 [&_[data-slot=scroll-area-thumb]]:bg-glaze-n300/80 [&_[data-slot=scroll-area-viewport]]:max-h-[calc(100vh-152px)]">
               <div className="flex flex-col gap-0.5 p-2.5">
                 <button
                   type="button"

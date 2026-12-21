@@ -30,9 +30,9 @@ interactiveWidget: ai-endpoints
 - Add: npx shadcn@latest add @glaze/<slug>
 - Docs: https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/{llms.txt,llms-full.txt,llms/selection-guide.md,llms/components/<slug>.md}
 - Visual:
-  1. Canvas `bg-glaze-canvas`. <Tile> owns its surface: never add `border` or a shadow. Raw white cards: `rounded-tile bg-glaze-n0 shadow-glaze-tile`. Two surface levels at most (card → `bg-glaze-n25` inset).
-  2. Controls are 40px (`h-10`, small `h-8`). Fields and tab rails `rounded-control`, items inside rails `rounded-thumb`; `rounded-full` only for buttons, tags, switches, avatars, progress.
-  3. Radii: Tile/Dialog/Drawer 24px, popups 16px, inset/multiline 14px, controls 10px, rail items 6px, rows and icon boxes 8px.
+  1. Canvas `bg-glaze-canvas`. <Tile> cards: NO border, NO shadow.
+  2. Single-line controls (Button, Input, Select, Tabs, SegmentedControl…): rounded-full, h-10, `bg-glaze-n25`, no border.
+  3. Radii: Tile/Dialog/Drawer 24px, popups 16px, inset/multiline 14px, list rows 10px, menu items and icon boxes 8px.
   4. One accent: selection, focus, links, progress and the first chart series use `glaze-accent-*` / `hue="accent"`. Set the brand with `glaze-accent-<hue>` on `<html>` (or assign `--glaze-accent-50…900`). Cards ≈70% `white`, 20% `accent`, ≤2 deep; other hues only for status and categories.
   5. Type: `text-2xs`…`text-6xl` only; sentences `text-sm`, meta `text-xs`; `font-medium` labels, `font-semibold` titles, `font-bold` only for figures ≥ `text-3xl`; titles `text-glaze-n900`; mono only for code and IDs.
   6. Tokens from @/lib/tokens. NEVER hard-code hex / `bg-white`: use `bg-glaze-*` / `text-glaze-*` utilities or `var(--glaze-*)`.

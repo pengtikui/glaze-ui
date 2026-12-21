@@ -123,7 +123,7 @@ export function PagesIndexPage({ pages, hideHeader = false }: PagesIndexPageProp
         </header>
 
         {filtered.length === 0 ? (
-          <div className="flex flex-col items-center justify-center gap-2 rounded-tile shadow-glaze-tile bg-glaze-n0 py-16 text-center">
+          <div className="flex flex-col items-center justify-center gap-2 rounded-tile bg-glaze-n0 py-16 text-center">
             <span className="font-glaze-display text-base font-semibold text-glaze-n900">
               {ui.pagesIndex.empty}
             </span>
@@ -141,7 +141,7 @@ export function PagesIndexPage({ pages, hideHeader = false }: PagesIndexPageProp
               return (
                 <article
                   key={page.slug}
-                  className="group flex flex-col gap-4 rounded-tile shadow-glaze-tile bg-glaze-n0 p-4 transition-transform duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-0.5"
+                  className="group flex flex-col gap-4 rounded-tile bg-glaze-n0 p-4 transition-transform duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-0.5"
                 >
                   <a
                     href={standaloneUrl}
@@ -183,7 +183,7 @@ export function PagesIndexPage({ pages, hideHeader = false }: PagesIndexPageProp
                     <button
                       type="button"
                       onClick={() => copyCli(page)}
-                      className="flex h-10 w-full cursor-pointer items-center justify-between gap-2 rounded-control bg-glaze-n25 px-3.5 text-left transition-colors hover:bg-glaze-n50"
+                      className="flex h-10 w-full cursor-pointer items-center justify-between gap-2 rounded-full bg-glaze-n25 px-3.5 text-left transition-colors hover:bg-glaze-n50"
                     >
                       <span className="flex min-w-0 items-center gap-2">
                         <TerminalWindow size={14} className="shrink-0 text-glaze-n500" />
@@ -208,7 +208,7 @@ export function PagesIndexPage({ pages, hideHeader = false }: PagesIndexPageProp
                       href={standaloneUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex h-10 w-full items-center justify-center gap-1.5 rounded-full bg-glaze-inverse px-4 text-sm font-medium text-glaze-on-inverse no-underline shadow-glaze-button transition-colors hover:bg-glaze-inverse-hover"
+                      className="inline-flex h-10 w-full items-center justify-center gap-1.5 rounded-full bg-glaze-inverse px-4 text-sm font-medium text-glaze-on-inverse no-underline transition-colors hover:bg-glaze-inverse-hover"
                     >
                       <span>{ui.common.preview}</span>
                       <ArrowSquareOut size={14} weight="bold" />

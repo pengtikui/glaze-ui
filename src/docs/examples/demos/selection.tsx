@@ -2195,7 +2195,7 @@ export function Example() {
               { id: 'ap-sg-02', name: '新加坡节点 #2', latency: '38ms' },
             ].map((node) => (
               <ContextMenu key={node.id}>
-                <ContextMenuTrigger className="flex cursor-context-menu flex-col gap-1 rounded-tile bg-glaze-n0 shadow-glaze-tile p-4">
+                <ContextMenuTrigger className="flex cursor-context-menu flex-col gap-1 rounded-tile bg-glaze-n0 p-4">
                   <span className="text-sm font-semibold text-glaze-n900">{node.name}</span>
                   <span className="text-xs text-glaze-n600">延迟 {node.latency}</span>
                 </ContextMenuTrigger>
@@ -2232,7 +2232,7 @@ import {
 export function Example() {
   return (
     <ContextMenu>
-      <ContextMenuTrigger className="rounded-tile bg-glaze-n0 shadow-glaze-tile p-4">华东边缘 #1</ContextMenuTrigger>
+      <ContextMenuTrigger className="rounded-tile bg-glaze-n0 p-4">华东边缘 #1</ContextMenuTrigger>
       <ContextMenuContent>
         <ContextMenuItem>
           <Eye size={15} />
@@ -2392,7 +2392,7 @@ export function Example() {
         surface: 'canvas',
         minHeight: 150,
         render: () => (
-          <div className="flex w-full max-w-lg flex-wrap items-center justify-between gap-3 rounded-tile bg-glaze-n0 shadow-glaze-tile px-4 py-2.5">
+          <div className="flex w-full max-w-lg flex-wrap items-center justify-between gap-3 rounded-tile bg-glaze-n0 px-4 py-2.5">
             <Menubar className="bg-transparent p-0">
               <MenubarMenu>
                 <MenubarTrigger>项目</MenubarTrigger>
@@ -2427,7 +2427,7 @@ import {
 
 export function Example() {
   return (
-    <div className="flex items-center justify-between rounded-tile bg-glaze-n0 shadow-glaze-tile px-4 py-2.5">
+    <div className="flex items-center justify-between rounded-tile bg-glaze-n0 px-4 py-2.5">
       <Menubar className="bg-transparent p-0">
         <MenubarMenu>
           <MenubarTrigger>项目</MenubarTrigger>
@@ -2624,7 +2624,7 @@ export function Example() {
         surface: 'canvas',
         minHeight: 160,
         render: () => (
-          <div className="flex w-full max-w-xl flex-wrap items-center justify-between gap-3 rounded-tile bg-glaze-n0 shadow-glaze-tile px-5 py-3">
+          <div className="flex w-full max-w-xl flex-wrap items-center justify-between gap-3 rounded-tile bg-glaze-n0 px-5 py-3">
             <span className="font-glaze-display text-base font-semibold text-glaze-n900">Acme</span>
             <NavigationMenu>
               <NavigationMenuList>
@@ -2662,7 +2662,7 @@ import {
 
 export function Example() {
   return (
-    <header className="flex items-center justify-between rounded-tile bg-glaze-n0 shadow-glaze-tile px-5 py-3">
+    <header className="flex items-center justify-between rounded-tile bg-glaze-n0 px-5 py-3">
       <span className="font-semibold">Acme</span>
       <NavigationMenu>
         <NavigationMenuList>

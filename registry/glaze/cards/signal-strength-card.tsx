@@ -26,15 +26,15 @@ export function SignalStrengthCard({
   return (
     <Tile size={size} tone={tone} className={cn('justify-between', className)} data-slot="signal-strength-card" {...props}>
       <div className="flex items-center justify-between">
-        <span className="text-sm font-medium" style={{ color: theme.soft }}>
+        <span className="text-[14px] font-medium" style={{ color: theme.soft }}>
           无线网络
         </span>
         <WifiHigh size={18} weight="bold" style={{ color: theme.accent }} />
       </div>
       <div className="flex items-end justify-between gap-3">
         <div className="min-w-0 flex-1">
-          <div className="truncate font-glaze-display text-xl font-semibold">{ssid}</div>
-          <div className="truncate text-xs" style={{ color: theme.soft }}>
+          <div className="truncate font-glaze-display text-[22px] font-semibold">{ssid}</div>
+          <div className="truncate text-[12px]" style={{ color: theme.soft }}>
             {band}
           </div>
         </div>
@@ -51,7 +51,7 @@ export function SignalStrengthCard({
           ))}
         </div>
       </div>
-      <div className="flex items-center gap-1.5 text-xs" style={{ color: theme.soft }}>
+      <div className="flex items-center gap-1.5 text-[12px]" style={{ color: theme.soft }}>
         <StatusDot status="normal" size="sm" />
         <span>延迟 {latency}</span>
       </div>

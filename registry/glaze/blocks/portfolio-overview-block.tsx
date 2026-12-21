@@ -101,19 +101,19 @@ const DEFAULT_ACCOUNTS: PortfolioAccount[] = [
     allocationTotal: '128.64万',
     allocationLabel: '总资产（元）',
     assets: [
-      { name: '白酒消费', value: 42.66, amount: '42.66万', hue: 'accent', delta: '+1.2%' },
+      { name: '白酒消费', value: 42.66, amount: '42.66万', hue: 'periwinkle', delta: '+1.2%' },
       { name: '新能源', value: 32.22, amount: '32.22万', hue: 'aqua', delta: '+2.9%' },
       { name: '金融', value: 20.19, amount: '20.19万', hue: 'sky', delta: '-0.7%' },
       { name: '公用事业', value: 7.36, amount: '7.36万', hue: 'peach', delta: '+0.2%' },
       { name: '现金', value: 26.21, amount: '26.21万', hue: 'lemon' },
     ],
     holdings: [
-      { symbol: '600519', name: '贵州茅台', hue: 'accent', quantity: '200 股', marketValue: '337,640.00', pnl: '+41,280.00', pnlPct: 13.93, weight: 26.2 },
-      { symbol: '300750', name: '宁德时代', hue: 'accent', quantity: '1,200 股', marketValue: '322,200.00', pnl: '+58,560.00', pnlPct: 22.21, weight: 25.0 },
-      { symbol: '600036', name: '招商银行', hue: 'accent', quantity: '3,200 股', marketValue: '123,584.00', pnl: '-4,896.00', pnlPct: -3.81, weight: 9.6 },
-      { symbol: '000858', name: '五粮液', hue: 'accent', quantity: '600 股', marketValue: '89,016.00', pnl: '+6,372.00', pnlPct: 7.71, weight: 6.9 },
-      { symbol: '601318', name: '中国平安', hue: 'accent', quantity: '1,500 股', marketValue: '78,270.00', pnl: '-9,105.00', pnlPct: -10.42, weight: 6.1 },
-      { symbol: '600900', name: '长江电力', hue: 'accent', quantity: '2,500 股', marketValue: '73,590.00', pnl: '+3,240.00', pnlPct: 4.61, weight: 5.7 },
+      { symbol: '600519', name: '贵州茅台', hue: 'periwinkle', quantity: '200 股', marketValue: '337,640.00', pnl: '+41,280.00', pnlPct: 13.93, weight: 26.2 },
+      { symbol: '300750', name: '宁德时代', hue: 'aqua', quantity: '1,200 股', marketValue: '322,200.00', pnl: '+58,560.00', pnlPct: 22.21, weight: 25.0 },
+      { symbol: '600036', name: '招商银行', hue: 'sky', quantity: '3,200 股', marketValue: '123,584.00', pnl: '-4,896.00', pnlPct: -3.81, weight: 9.6 },
+      { symbol: '000858', name: '五粮液', hue: 'lilac', quantity: '600 股', marketValue: '89,016.00', pnl: '+6,372.00', pnlPct: 7.71, weight: 6.9 },
+      { symbol: '601318', name: '中国平安', hue: 'lemon', quantity: '1,500 股', marketValue: '78,270.00', pnl: '-9,105.00', pnlPct: -10.42, weight: 6.1 },
+      { symbol: '600900', name: '长江电力', hue: 'peach', quantity: '2,500 股', marketValue: '73,590.00', pnl: '+3,240.00', pnlPct: 4.61, weight: 5.7 },
     ],
     transactions: [
       { id: 'cny-1', type: 'buy', title: '买入 招商银行', sub: '600036 · 1,000 股 @ 38.62', amount: '-¥38,620.00', time: '今天 10:42' },
@@ -144,18 +144,18 @@ const DEFAULT_ACCOUNTS: PortfolioAccount[] = [
     allocationTotal: '86.42万',
     allocationLabel: '总资产（港元）',
     assets: [
-      { name: '美股科技', value: 38.64, amount: '38.64万', hue: 'accent', delta: '+1.8%' },
+      { name: '美股科技', value: 38.64, amount: '38.64万', hue: 'periwinkle', delta: '+1.8%' },
       { name: '港股互联网', value: 24.15, amount: '24.15万', hue: 'aqua', delta: '-1.1%' },
       { name: '港股高息', value: 11.5, amount: '11.50万', hue: 'sky', delta: '+0.3%' },
       { name: '现金', value: 12.13, amount: '12.13万', hue: 'lemon' },
     ],
     holdings: [
-      { symbol: 'NVDA', name: '英伟达', hue: 'accent', quantity: '180 股', marketValue: '199,420.00', pnl: '+62,180.00', pnlPct: 45.31, weight: 23.1 },
-      { symbol: '00700', name: '腾讯控股', hue: 'accent', quantity: '400 股', marketValue: '165,040.00', pnl: '+18,640.00', pnlPct: 12.73, weight: 19.1 },
-      { symbol: 'AAPL', name: '苹果', hue: 'accent', quantity: '60 股', marketValue: '111,480.00', pnl: '+9,260.00', pnlPct: 9.06, weight: 12.9 },
-      { symbol: '00941', name: '中国移动', hue: 'accent', quantity: '1,550 股', marketValue: '115,010.00', pnl: '+4,185.00', pnlPct: 3.78, weight: 13.3 },
-      { symbol: '09988', name: '阿里巴巴-W', hue: 'accent', quantity: '900 股', marketValue: '77,715.00', pnl: '-11,340.00', pnlPct: -12.73, weight: 9.0 },
-      { symbol: 'TSLA', name: '特斯拉', hue: 'accent', quantity: '27 股', marketValue: '74,215.00', pnl: '-3,870.00', pnlPct: -4.96, weight: 8.6 },
+      { symbol: 'NVDA', name: '英伟达', hue: 'lilac', quantity: '180 股', marketValue: '199,420.00', pnl: '+62,180.00', pnlPct: 45.31, weight: 23.1 },
+      { symbol: '00700', name: '腾讯控股', hue: 'aqua', quantity: '400 股', marketValue: '165,040.00', pnl: '+18,640.00', pnlPct: 12.73, weight: 19.1 },
+      { symbol: 'AAPL', name: '苹果', hue: 'periwinkle', quantity: '60 股', marketValue: '111,480.00', pnl: '+9,260.00', pnlPct: 9.06, weight: 12.9 },
+      { symbol: '00941', name: '中国移动', hue: 'sky', quantity: '1,550 股', marketValue: '115,010.00', pnl: '+4,185.00', pnlPct: 3.78, weight: 13.3 },
+      { symbol: '09988', name: '阿里巴巴-W', hue: 'peach', quantity: '900 股', marketValue: '77,715.00', pnl: '-11,340.00', pnlPct: -12.73, weight: 9.0 },
+      { symbol: 'TSLA', name: '特斯拉', hue: 'lemon', quantity: '27 股', marketValue: '74,215.00', pnl: '-3,870.00', pnlPct: -4.96, weight: 8.6 },
     ],
     transactions: [
       { id: 'gl-1', type: 'buy', title: '买入 腾讯控股', sub: '00700 · 100 股 @ HK$412.60', amount: '-HK$41,260.00', time: '今天 11:18' },
@@ -183,13 +183,13 @@ function HoldingsTile({
   return (
     <Tile tone="white" size="l" className="justify-start gap-3">
       <div className="flex items-baseline justify-between gap-2">
-        <span className="text-base font-semibold text-glaze-n900">持仓明细</span>
-        <span className="shrink-0 text-xs text-glaze-n600">
+        <span className="text-[17px] leading-[24px] font-bold">持仓明细</span>
+        <span className="shrink-0 text-[12px] leading-[16px] text-glaze-n600">
           {holdings.length} 只 · 单位 {currency}
         </span>
       </div>
 
-      <div className="grid grid-cols-[minmax(0,1.5fr)_minmax(0,1fr)_minmax(0,1fr)] gap-x-3 px-2.5 text-xs font-medium text-glaze-n600 sm:grid-cols-[minmax(0,1.5fr)_minmax(0,1fr)_minmax(0,1fr)_88px]">
+      <div className="grid grid-cols-[minmax(0,1.5fr)_minmax(0,1fr)_minmax(0,1fr)] gap-x-3 px-2.5 text-[12px] leading-[16px] font-semibold text-glaze-n600 sm:grid-cols-[minmax(0,1.5fr)_minmax(0,1fr)_minmax(0,1fr)_88px]">
         <span>标的 / 持仓</span>
         <span className="text-right">市值</span>
         <span className="text-right">浮动盈亏</span>
@@ -205,7 +205,7 @@ function HoldingsTile({
               <button
                 type="button"
                 onClick={() => onSelect(holding)}
-                className="grid w-full cursor-pointer grid-cols-[minmax(0,1.5fr)_minmax(0,1fr)_minmax(0,1fr)] items-center gap-x-3 rounded-control px-2.5 py-2 text-left outline-none transition-colors hover:bg-glaze-n25 focus-visible:ring-2 focus-visible:ring-glaze-accent-500 sm:grid-cols-[minmax(0,1.5fr)_minmax(0,1fr)_minmax(0,1fr)_88px]"
+                className="grid w-full cursor-pointer grid-cols-[minmax(0,1.5fr)_minmax(0,1fr)_minmax(0,1fr)] items-center gap-x-3 rounded-control px-2.5 py-2 text-left outline-none transition-colors hover:bg-glaze-n25 focus-visible:ring-2 focus-visible:ring-glaze-periwinkle-500 sm:grid-cols-[minmax(0,1.5fr)_minmax(0,1fr)_minmax(0,1fr)_88px]"
               >
                 <span className="flex min-w-0 items-center gap-2.5">
                   <span
@@ -214,24 +214,24 @@ function HoldingsTile({
                     style={{ backgroundColor: `var(--glaze-${holding.hue}-500)` }}
                   />
                   <span className="flex min-w-0 flex-col">
-                    <span className="truncate text-sm font-medium text-glaze-n900">{holding.name}</span>
-                    <span className="truncate font-glaze-mono text-xs text-glaze-n600">
+                    <span className="truncate text-[14px] leading-[20px] font-bold text-glaze-n900">{holding.name}</span>
+                    <span className="truncate font-glaze-mono text-[12px] leading-[16px] text-glaze-n600">
                       {holding.symbol} · {holding.quantity}
                     </span>
                   </span>
                 </span>
-                <span className="truncate text-right text-sm font-medium text-glaze-n900 tabular-nums">
+                <span className="truncate text-right font-glaze-mono text-[14px] leading-[20px] font-bold text-glaze-n900 tabular-nums">
                   {holding.marketValue}
                 </span>
                 <span className="flex min-w-0 flex-col items-end" style={{ color: ink }}>
-                  <span className="truncate text-sm font-medium tabular-nums">{holding.pnl}</span>
-                  <span className="text-xs font-medium tabular-nums">
+                  <span className="truncate font-glaze-mono text-[14px] leading-[20px] font-bold tabular-nums">{holding.pnl}</span>
+                  <span className="font-glaze-mono text-[12px] leading-[16px] font-semibold tabular-nums">
                     {rising ? '+' : ''}
                     {holding.pnlPct.toFixed(2)}%
                   </span>
                 </span>
                 <span className="hidden flex-col items-end gap-1 sm:flex">
-                  <span className="text-xs font-medium text-glaze-n900 tabular-nums">
+                  <span className="font-glaze-mono text-[12px] leading-[16px] font-semibold text-glaze-n900 tabular-nums">
                     {holding.weight.toFixed(1)}%
                   </span>
                   <span className="h-1.5 w-full overflow-hidden rounded-full bg-glaze-n50">
@@ -277,8 +277,8 @@ export function PortfolioOverviewBlock({
     >
       <div className="flex flex-wrap items-end justify-between gap-3">
         <div className="flex flex-col gap-0.5">
-          <span className="font-glaze-display text-xl font-semibold tracking-tight text-glaze-n900">{title}</span>
-          {subtitle && <span className="text-sm text-glaze-n600">{subtitle}</span>}
+          <span className="font-glaze-display text-[22px] leading-[28px] font-semibold text-glaze-sky-900">{title}</span>
+          {subtitle && <span className="text-[14px] leading-[20px] text-glaze-n600">{subtitle}</span>}
         </div>
         <div className="flex flex-wrap items-center gap-2">
           <SegmentedControl
@@ -307,7 +307,7 @@ export function PortfolioOverviewBlock({
       <Grid>
         <PortfolioSummaryCard
           key={`summary-${account.id}`}
-          tone="accent"
+          tone="periwinkle"
           title={`${account.label}总资产`}
           currency={account.currency}
           periods={account.periods}

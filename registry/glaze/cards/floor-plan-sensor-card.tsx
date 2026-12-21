@@ -1,3 +1,4 @@
+import { HueTag } from '@/components/ui/hue-tag'
 import { cn } from 'cn'
 import { StatusDot } from '@/components/ui/status-dot'
 import { Tile, type CardTileProps } from '@/components/ui/tile'
@@ -12,7 +13,7 @@ export interface FloorPlanSensorCardProps extends CardTileProps {
 export function FloorPlanSensorCard({
   title,
   rooms,
-  tone = 'accent',
+  tone = 'aqua',
   size = 'l',
   className,
   ...props
@@ -21,8 +22,8 @@ export function FloorPlanSensorCard({
   return (
     <Tile size={size} tone={tone} className={cn('justify-between gap-4', className)} data-slot="floor-plan-sensor-card" {...props}>
       <div className="flex items-center justify-between">
-        <span className="font-glaze-display text-xl font-semibold">{title}</span>
-        <span className="text-xs font-medium" style={{ color: theme.soft }}>
+        <span className="font-glaze-display text-[22px] font-semibold">{title}</span>
+        <span className="text-[12px] font-semibold" style={{ color: theme.soft }}>
           {rooms.length} 个房间
         </span>
       </div>
@@ -30,7 +31,7 @@ export function FloorPlanSensorCard({
         {rooms.slice(0, 4).map((r) => (
           <div
             key={r.name}
-            className="flex min-w-0 flex-col justify-between rounded-inner p-4"
+            className="flex min-w-0 flex-col justify-between rounded-overlay p-4"
             style={{
               backgroundColor: theme.dark
                 ? alpha(theme.ink, 10)
@@ -41,17 +42,17 @@ export function FloorPlanSensorCard({
             }}
           >
             <div className="flex items-center justify-between gap-2">
-              <span className="truncate text-base font-semibold">{r.name}</span>
+              <span className="truncate font-bold">{r.name}</span>
               <StatusDot status={r.lightOn ? 'normal' : 'disabled'} />
             </div>
-            <div className="font-glaze-display text-3xl leading-none font-bold whitespace-nowrap">
+            <div className="font-glaze-display text-[32px] leading-none font-bold whitespace-nowrap">
               {r.temp}
             </div>
-            <div className="flex items-center justify-between gap-2 text-xs" style={{ color: theme.soft }}>
+            <div className="flex items-center justify-between gap-2 text-[12px]" style={{ color: theme.soft }}>
               <span className="whitespace-nowrap">湿度 {r.humidity}</span>
-              <span className="shrink-0 font-medium" style={{ color: theme.ink }}>
+              <HueTag hue={r.hue} size="sm" className="shrink-0">
                 {r.lightOn ? '灯开' : '灯关'}
-              </span>
+              </HueTag>
             </div>
           </div>
         ))}

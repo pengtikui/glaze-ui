@@ -138,7 +138,7 @@ const DEFAULT_PROFILE: CreatorHubProfile = {
   handle: '@linqi.design',
   bio: '独立产品设计师与前端工程师，记录界面工艺、独立软件与视觉实验，每周更新一篇长文与开源组件。',
   initials: '林',
-  avatarHue: 'accent',
+  avatarHue: 'periwinkle',
   verified: true,
   location: '上海 · 静安',
   tags: ['产品设计', '设计工程', '独立开发'],
@@ -199,7 +199,7 @@ const DEFAULT_GALLERY: CreatorHubGallery = {
       id: 'work-1',
       title: '金融行情看板套件',
       subtitle: 'UI Kit',
-      hue: 'accent',
+      hue: 'sky',
       artStyle: 'ui-grid',
       likes: 428,
       views: '14.2K',
@@ -208,7 +208,7 @@ const DEFAULT_GALLERY: CreatorHubGallery = {
       id: 'work-2',
       title: '移动端记账实验',
       subtitle: 'iOS',
-      hue: 'aqua',
+      hue: 'mint',
       artStyle: 'mobile-app',
       likes: 316,
       views: '9.8K',
@@ -226,7 +226,7 @@ const DEFAULT_GALLERY: CreatorHubGallery = {
       id: 'work-4',
       title: '中文排版比例手册',
       subtitle: 'Type',
-      hue: 'accent',
+      hue: 'lilac',
       artStyle: 'typography',
       likes: 274,
       views: '7.4K',
@@ -341,16 +341,16 @@ export function SocialCreatorHubBlock({
           <div className="min-w-0">
             {title && (
               <div className="flex flex-wrap items-center gap-2.5">
-                <h2 className="m-0 font-glaze-display text-xl font-semibold text-glaze-n900">
+                <h2 className="m-0 font-glaze-display text-[22px] leading-7 font-semibold text-glaze-n900">
                   {title}
                 </h2>
-                <HueTag hue="accent" size="sm">
+                <HueTag hue="periwinkle" size="sm">
                   {profile.platforms.length} 个平台
                 </HueTag>
               </div>
             )}
             {subtitle && (
-              <p className="m-0 mt-1 text-sm text-glaze-n600">{subtitle}</p>
+              <p className="m-0 mt-1 text-[14px] leading-5 text-glaze-n600">{subtitle}</p>
             )}
           </div>
         </div>
@@ -422,7 +422,7 @@ export function SocialCreatorHubBlock({
 
         <SocialNewsletterCard
           size="w"
-          tone="accent"
+          tone="sky"
           platform={newsletter.platform}
           title={newsletter.title}
           description={newsletter.description}
@@ -441,7 +441,7 @@ export function SocialCreatorHubBlock({
 
         <SocialSupportCard
           size="s"
-          tone="white"
+          tone="peach"
           platform={support.platform}
           title={support.title}
           subtitle={support.subtitle}

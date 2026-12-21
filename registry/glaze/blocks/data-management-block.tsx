@@ -60,6 +60,7 @@ import {
   FormSubmit,
   useForm,
 } from '@/components/ui/form'
+import { HueTag } from '@/components/ui/hue-tag'
 import { Input } from '@/components/ui/input'
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select'
 import { StatusPill } from '@/components/ui/status-pill'
@@ -120,10 +121,10 @@ const DEFAULT_RECORDS: ManagedRecord[] = [
     id: 'ORD-2041',
     name: '华东边缘加速企业版',
     team: '基础设施',
-    teamHue: 'accent',
+    teamHue: 'sky',
     owner: '陈思远',
     ownerInitials: '陈',
-    ownerHue: 'accent',
+    ownerHue: 'periwinkle',
     amount: '¥ 128,000',
     statusKey: 'active',
     statusLabel: '履约中',
@@ -134,10 +135,10 @@ const DEFAULT_RECORDS: ManagedRecord[] = [
     id: 'ORD-2042',
     name: '智能客服坐席扩容',
     team: 'AI 产品',
-    teamHue: 'accent',
+    teamHue: 'lilac',
     owner: '林知夏',
     ownerInitials: '林',
-    ownerHue: 'accent',
+    ownerHue: 'mint',
     amount: '¥ 86,500',
     statusKey: 'review',
     statusLabel: '待审批',
@@ -148,10 +149,10 @@ const DEFAULT_RECORDS: ManagedRecord[] = [
     id: 'ORD-2043',
     name: '多活容灾套餐',
     team: '金融客户',
-    teamHue: 'accent',
+    teamHue: 'peach',
     owner: '周明哲',
     ownerInitials: '周',
-    ownerHue: 'accent',
+    ownerHue: 'aqua',
     amount: '¥ 340,000',
     statusKey: 'active',
     statusLabel: '履约中',
@@ -162,10 +163,10 @@ const DEFAULT_RECORDS: ManagedRecord[] = [
     id: 'ORD-2044',
     name: '私有化部署培训',
     team: '专业服务',
-    teamHue: 'accent',
+    teamHue: 'mint',
     owner: '许清禾',
     ownerInitials: '许',
-    ownerHue: 'accent',
+    ownerHue: 'rose',
     amount: '¥ 45,000',
     statusKey: 'paused',
     statusLabel: '已暂缓',
@@ -176,10 +177,10 @@ const DEFAULT_RECORDS: ManagedRecord[] = [
     id: 'ORD-2045',
     name: '日志归档服务',
     team: '基础设施',
-    teamHue: 'accent',
+    teamHue: 'sky',
     owner: '陆远',
     ownerInitials: '陆',
-    ownerHue: 'accent',
+    ownerHue: 'sky',
     amount: '¥ 92,400',
     statusKey: 'active',
     statusLabel: '履约中',
@@ -234,10 +235,10 @@ export function DataManagementBlock({
         id: `ORD-${2046 + records.length}`,
         name: value.name,
         team: value.team,
-        teamHue: 'accent',
+        teamHue: value.team === 'AI 产品' ? 'lilac' : value.team === '金融客户' ? 'peach' : 'sky',
         owner: value.owner,
         ownerInitials: value.owner.slice(0, 1),
-        ownerHue: 'accent',
+        ownerHue: 'periwinkle',
         amount: value.amount,
         statusKey: 'review',
         statusLabel: '待审批',
@@ -260,7 +261,7 @@ export function DataManagementBlock({
           header: '编号',
           meta: { label: '编号' },
           cell: (c) => (
-            <span className="font-glaze-mono text-xs font-medium text-glaze-n700">
+            <span className="font-glaze-mono text-[12px] font-semibold text-glaze-periwinkle-700">
               {c.getValue()}
             </span>
           ),
@@ -268,12 +269,12 @@ export function DataManagementBlock({
         col.accessor('name', {
           header: '项目名称',
           meta: { label: '项目名称' },
-          cell: (c) => <span className="font-medium text-glaze-n900">{c.getValue()}</span>,
+          cell: (c) => <span className="font-semibold text-glaze-n900">{c.getValue()}</span>,
         }),
         col.accessor('team', {
           header: '归属团队',
           meta: { label: '归属团队' },
-          cell: (c) => <span className="text-glaze-n700">{c.getValue()}</span>,
+          cell: (c) => <HueTag hue={c.row.original.teamHue}>{c.getValue()}</HueTag>,
         }),
         col.accessor('owner', {
           header: '负责人',
@@ -288,7 +289,7 @@ export function DataManagementBlock({
         col.accessor('amount', {
           header: '合同金额',
           meta: { label: '合同金额', align: 'right', numeric: true },
-          cell: (c) => <span className="font-medium tabular-nums">{c.getValue()}</span>,
+          cell: (c) => <span className="font-glaze-mono font-bold">{c.getValue()}</span>,
         }),
         col.accessor('statusKey', {
           header: '状态',
@@ -369,7 +370,7 @@ export function DataManagementBlock({
           <div className="flex flex-col gap-0.5">
             <DataTableTitle>{title}</DataTableTitle>
             {subtitle && (
-              <span className="text-sm leading-4.5 text-glaze-n600">{subtitle}</span>
+              <span className="text-[13px] leading-[18px] text-glaze-n600">{subtitle}</span>
             )}
           </div>
           <DataTableActions>
@@ -428,22 +429,22 @@ export function DataManagementBlock({
               <div className="flex flex-col gap-4">
                 <div className="flex items-center justify-between rounded-inner bg-glaze-n25 p-4">
                   <div>
-                    <div className="text-xs text-glaze-n600">合同金额</div>
-                    <div className="mt-1 font-glaze-display text-xl font-semibold tracking-tight text-glaze-n900">
+                    <div className="text-[12px] leading-[16px] text-glaze-n600">合同金额</div>
+                    <div className="mt-1 font-glaze-display text-[22px] leading-[28px] font-semibold text-glaze-sky-900">
                       {inspectRow.amount}
                     </div>
                   </div>
                   <StatusPill status={inspectRow.status}>{inspectRow.statusLabel}</StatusPill>
                 </div>
 
-                <div className="grid grid-cols-2 gap-3 text-sm">
+                <div className="grid grid-cols-2 gap-3 text-[14px] leading-[20px]">
                   <div className="rounded-inner bg-glaze-n25 p-3.5">
                     <div className="text-glaze-n600">负责人</div>
-                    <div className="mt-1 font-medium text-glaze-n900">{inspectRow.owner}</div>
+                    <div className="mt-1 font-bold text-glaze-n900">{inspectRow.owner}</div>
                   </div>
                   <div className="rounded-inner bg-glaze-n25 p-3.5">
                     <div className="text-glaze-n600">归属团队</div>
-                    <div className="mt-1 font-medium text-glaze-n900">{inspectRow.team}</div>
+                    <div className="mt-1 font-bold text-glaze-n900">{inspectRow.team}</div>
                   </div>
                 </div>
 

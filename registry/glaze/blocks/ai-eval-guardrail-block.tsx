@@ -7,6 +7,7 @@ import { AiModelEvalCard, type AiModelEvalRow } from '@/components/cards/ai-mode
 import { AiVoiceCard } from '@/components/cards/ai-voice-card'
 import type { AiGuardrailKind } from '@/components/ui/ai-guardrail'
 import type { AiVoiceState } from '@/components/ui/ai-voice'
+import { HueTag } from '@/components/ui/hue-tag'
 import { RollingNumber } from '@/components/ui/rolling-number'
 import { StatusPill } from '@/components/ui/status-pill'
 import { Tile } from '@/components/ui/tile'
@@ -60,7 +61,7 @@ const DEFAULT_MODELS: AiModelEvalRow[] = [
     provider: 'Google',
     contextWindow: '1M',
     tag: '推理主力',
-    hue: 'accent',
+    hue: 'periwinkle',
     ttft: '420ms',
     throughput: '92 tok/s',
     costPer1M: '$1.25',
@@ -74,7 +75,7 @@ const DEFAULT_MODELS: AiModelEvalRow[] = [
     provider: 'Anthropic',
     contextWindow: '200K',
     tag: '代码稳健',
-    hue: 'lilac',
+    hue: 'sky',
     ttft: '510ms',
     throughput: '78 tok/s',
     costPer1M: '$3.00',
@@ -88,7 +89,7 @@ const DEFAULT_MODELS: AiModelEvalRow[] = [
     provider: 'Google',
     contextWindow: '1M',
     tag: '高性价比',
-    hue: 'accent',
+    hue: 'mint',
     ttft: '190ms',
     throughput: '164 tok/s',
     costPer1M: '$0.15',
@@ -102,7 +103,7 @@ const DEFAULT_MODELS: AiModelEvalRow[] = [
     provider: 'Alibaba',
     contextWindow: '128K',
     tag: '中文专项',
-    hue: 'aqua',
+    hue: 'peach',
     ttft: '340ms',
     throughput: '112 tok/s',
     costPer1M: '$0.80',
@@ -221,19 +222,19 @@ export function AiEvalGuardrailBlock({
     >
       <div className="flex flex-wrap items-end justify-between gap-4">
         <div>
-          <h2 className="m-0 font-glaze-display text-xl font-semibold text-glaze-n900">
+          <h2 className="m-0 font-glaze-display text-[22px] leading-[28px] font-semibold text-glaze-sky-900">
             {title}
           </h2>
           {subtitle && (
-            <p className="m-0 mt-1 text-sm text-glaze-n700">{subtitle}</p>
+            <p className="m-0 mt-1 text-[14px] leading-[20px] text-glaze-n700">{subtitle}</p>
           )}
         </div>
 
-        <div className="flex flex-wrap items-center gap-3">
+        <div className="flex flex-wrap items-center gap-2">
           {activeModel && (
-            <span className="text-sm text-glaze-n700">
+            <HueTag hue={activeModel.hue} size="sm">
               {`默认路由 · ${activeModel.name}`}
-            </span>
+            </HueTag>
           )}
           <StatusPill status={pendingCount > 0 ? 'warning' : 'normal'} size="sm">
             {pendingCount > 0 ? `${pendingCount} 条待复核` : '策略队列已清空'}
@@ -242,45 +243,45 @@ export function AiEvalGuardrailBlock({
       </div>
 
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
-        <Tile size="s" tone="accent" className="min-h-34 justify-between">
-          <div className="flex items-center justify-between text-sm font-medium text-(--tile-soft)">
+        <Tile size="s" tone="peach" className="min-h-34 justify-between">
+          <div className="flex items-center justify-between text-[13px] font-semibold">
             <span>待复核告警</span>
             <ShieldWarning size={18} weight="duotone" />
           </div>
           <div>
             <RollingNumber
               value={pendingCount}
-              className="font-glaze-display text-3xl font-bold tracking-tight"
+              className="font-glaze-display text-[34px] font-bold"
             />
-            <div className="mt-1 text-sm text-(--tile-soft)">需确认拦截或放行</div>
+            <div className="mt-1 text-[12px] opacity-75">需确认拦截或放行</div>
           </div>
         </Tile>
 
-        <Tile size="s" tone="white" className="min-h-34 justify-between">
-          <div className="flex items-center justify-between text-sm font-medium text-(--tile-soft)">
+        <Tile size="s" tone="coral" className="min-h-34 justify-between">
+          <div className="flex items-center justify-between text-[13px] font-semibold">
             <span>今日拦截风险</span>
             <ShieldCheck size={18} weight="duotone" />
           </div>
           <div>
             <RollingNumber
               value={blockedCount}
-              className="font-glaze-display text-3xl font-bold tracking-tight"
+              className="font-glaze-display text-[34px] font-bold"
             />
-            <div className="mt-1 text-sm text-glaze-n600">PII 脱敏与注入阻断累计</div>
+            <div className="mt-1 text-[12px] opacity-75">PII 脱敏与注入阻断累计</div>
           </div>
         </Tile>
 
-        <Tile size="s" tone="white" className="min-h-34 justify-between">
-          <div className="flex items-center justify-between text-sm font-medium text-(--tile-soft)">
+        <Tile size="s" tone="mint" className="min-h-34 justify-between">
+          <div className="flex items-center justify-between text-[13px] font-semibold">
             <span>人工复核放行</span>
             <CheckCircle size={18} weight="duotone" />
           </div>
           <div>
             <RollingNumber
               value={allowedCount}
-              className="font-glaze-display text-3xl font-bold tracking-tight"
+              className="font-glaze-display text-[34px] font-bold"
             />
-            <div className="mt-1 text-sm text-glaze-n600">误报率 0.34% · 符合阈值</div>
+            <div className="mt-1 text-[12px] opacity-75">误报率 0.34% · 符合阈值</div>
           </div>
         </Tile>
       </div>
@@ -320,7 +321,7 @@ export function AiEvalGuardrailBlock({
         <div className="flex flex-col gap-4 lg:col-span-5">
           <AiClarifyCard
             size="f"
-            tone="white"
+            tone="periwinkle"
             title="高风险触发后的兜底策略"
             description="选择命中护栏规则时的线上默认动作"
             options={clarifyOptions}
@@ -335,14 +336,14 @@ export function AiEvalGuardrailBlock({
 
           <AiVoiceCard
             size="f"
-            tone="ink"
+            tone="sky-dark"
             title="语音安全实测"
             modelLabel={activeModel ? `${activeModel.name} · Realtime` : 'Realtime'}
             state={voiceState}
             onStateChange={setVoiceState}
             caption={VOICE_CAPTIONS[voiceState]}
             duration={voiceState === 'idle' ? '00:00' : '00:24'}
-            hue="accent"
+            hue="aqua"
             className="min-h-0 flex-1"
           />
         </div>

@@ -68,7 +68,7 @@ function BlockShowcaseItem({ block, renderers }: { block: BlockSummary; renderer
           />
 
           {tab === 'preview' && (
-            <div className="hidden items-center rounded-control bg-glaze-n50 p-1 sm:inline-flex">
+            <div className="hidden items-center rounded-full bg-glaze-n100 p-1 sm:inline-flex">
               {(
                 [
                   { id: 'desktop', icon: Desktop, label: ui.blocksIndex.viewportDesktop },
@@ -84,7 +84,7 @@ function BlockShowcaseItem({ block, renderers }: { block: BlockSummary; renderer
                     title={item.label}
                     onClick={() => setViewport(item.id)}
                     className={cn(
-                      'inline-flex h-7 w-8 cursor-pointer items-center justify-center rounded-thumb transition-colors',
+                      'inline-flex h-7 w-8 cursor-pointer items-center justify-center rounded-full transition-colors',
                       viewport === item.id
                         ? 'bg-glaze-raised text-glaze-n900 shadow-glaze-subtle'
                         : 'text-glaze-n600 hover:text-glaze-n900',

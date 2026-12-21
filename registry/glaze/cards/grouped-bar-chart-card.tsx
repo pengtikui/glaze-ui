@@ -12,7 +12,7 @@ export interface GroupedBarChartCardProps extends CardTileProps {
   legendB: string
   /** Hue of series A */
   hueA?: Hue
-  /** Hue of series B; defaults to the deep shade of series A */
+  /** Hue of series B */
   hueB?: Hue
   /** Grouped data */
   groups: { label: string; a: number; b: number }[]
@@ -22,8 +22,8 @@ export function GroupedBarChartCard({
   title,
   legendA,
   legendB,
-  hueA = 'accent',
-  hueB,
+  hueA = 'periwinkle',
+  hueB = 'aqua',
   groups,
   tone = 'white',
   size = 'l',
@@ -32,13 +32,13 @@ export function GroupedBarChartCard({
 }: GroupedBarChartCardProps) {
   const theme = TILE_THEMES[tone]
   const colorA = HUE_PALETTES[hueA][500]
-  const colorB = hueB ? HUE_PALETTES[hueB][500] : HUE_PALETTES[hueA][700]
+  const colorB = HUE_PALETTES[hueB][500]
 
   return (
     <Tile size={size} tone={tone} className={cn('justify-between gap-4', className)} data-slot="grouped-bar-chart-card" {...props}>
       <div className="flex flex-wrap items-center justify-between gap-2">
-        <span className="font-glaze-display text-xl font-semibold">{title}</span>
-        <div className="flex items-center gap-4 text-xs" style={{ color: theme.soft }}>
+        <span className="font-glaze-display text-[22px] font-semibold">{title}</span>
+        <div className="flex items-center gap-4 text-[12px]" style={{ color: theme.soft }}>
           <span className="inline-flex items-center gap-1.5">
             <span className="h-2.5 w-2.5 rounded-full" style={{ backgroundColor: colorA }} />
             {legendA}

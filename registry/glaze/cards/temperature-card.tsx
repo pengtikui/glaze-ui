@@ -30,7 +30,7 @@ export function TemperatureCard({
   max = 30,
   onValueChange,
   mode = '制冷',
-  tone = 'accent',
+  tone = 'aqua',
   size = 's',
   className,
   ...props
@@ -56,11 +56,11 @@ export function TemperatureCard({
   return (
     <Tile size={size} tone={tone} className={cn('justify-between', className)} data-slot="temperature-card" {...props}>
       <div className="flex items-center justify-between gap-2">
-        <span className="truncate text-sm font-medium" style={{ color: theme.soft }}>
+        <span className="truncate text-[14px] font-medium" style={{ color: theme.soft }}>
           {room}
         </span>
         <span
-          className="shrink-0 rounded-full px-2.5 py-0.5 text-xs font-medium whitespace-nowrap"
+          className="shrink-0 rounded-full px-2.5 py-0.5 text-[12px] font-semibold whitespace-nowrap"
           style={{ backgroundColor: theme.track, color: theme.ink }}
         >
           {mode}
@@ -76,7 +76,7 @@ export function TemperatureCard({
         >
           <Minus size={14} weight="bold" />
         </button>
-        <div className="font-glaze-display text-5xl leading-none font-bold tracking-tight whitespace-nowrap tabular-nums">
+        <div className="font-glaze-display text-[48px] leading-none font-bold tracking-[-0.03em] whitespace-nowrap tabular-nums">
           {target}°
         </div>
         <button
@@ -89,7 +89,7 @@ export function TemperatureCard({
           <Plus size={14} weight="bold" />
         </button>
       </div>
-      <div className="truncate text-center text-xs tabular-nums" style={{ color: theme.soft }}>
+      <div className="truncate text-center text-[12px] tabular-nums" style={{ color: theme.soft }}>
         室内 {(target + 0.4).toFixed(1)}°C
       </div>
     </Tile>

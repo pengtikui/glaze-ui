@@ -60,9 +60,9 @@ export interface ReleaseWebhookConfig {
 const DEFAULT_STAGES = [10, 25, 50, 100] as const
 
 const DEFAULT_GATE_METRICS: BulletItem[] = [
-  { label: '5xx 错误率', value: 0.04, target: 0.1, max: 0.3, unit: '%' },
-  { label: 'P99 延迟', value: 42, target: 50, max: 100, unit: 'ms' },
-  { label: '错误预算消耗', value: 13.6, target: 25, max: 100, unit: '%' },
+  { label: '5xx 错误率', value: 0.04, target: 0.1, max: 0.3, unit: '%', hue: 'mint' },
+  { label: 'P99 延迟', value: 42, target: 50, max: 100, unit: 'ms', hue: 'sky' },
+  { label: '错误预算消耗', value: 13.6, target: 25, max: 100, unit: '%', hue: 'peach' },
 ]
 
 const DEFAULT_WEBHOOK: ReleaseWebhookConfig = {
@@ -113,12 +113,12 @@ export function DevOpsReleaseGateBlock({
       {(title || subtitle) && (
         <div>
           {title && (
-            <h2 className="m-0 font-glaze-display text-xl font-semibold tracking-tight text-glaze-n900">
+            <h2 className="m-0 font-glaze-display text-[22px] leading-[28px] font-semibold text-glaze-sky-900">
               {title}
             </h2>
           )}
           {subtitle && (
-            <p className="m-0 mt-1 text-sm text-glaze-n600">{subtitle}</p>
+            <p className="m-0 mt-1 text-[14px] leading-[20px] text-glaze-n700">{subtitle}</p>
           )}
         </div>
       )}
@@ -128,14 +128,14 @@ export function DevOpsReleaseGateBlock({
           label="部署频率"
           value={deployFrequency}
           unit="/ 周"
-          tone="white"
+          tone="aqua"
           className="min-h-36"
         />
         <MetricCard
           label="SLO 错误预算剩余"
           value={sloBudgetRemaining}
           unit="%"
-          tone="white"
+          tone="mint"
           className="min-h-36"
         />
         <MetricCard
@@ -143,7 +143,7 @@ export function DevOpsReleaseGateBlock({
           value={trafficPct}
           unit="%"
           icon={<RocketLaunch size={18} weight="duotone" />}
-          tone="accent"
+          tone="periwinkle"
           className="min-h-36"
         />
       </div>

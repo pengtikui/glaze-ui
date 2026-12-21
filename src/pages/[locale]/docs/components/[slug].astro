@@ -177,7 +177,7 @@ const toc: TocItem[] = [
           {hasSelectionGuidance && (
             <div
               class:list={[
-                'flex flex-col gap-4 rounded-tile bg-glaze-n0 p-5 shadow-glaze-tile',
+                'flex flex-col gap-4 rounded-tile bg-glaze-n0 p-5',
                 hasA11yGuidance ? 'lg:col-span-7' : '',
               ]}
             >
@@ -219,7 +219,7 @@ const toc: TocItem[] = [
           {hasA11yGuidance && guidance.accessibility && (
             <div
               class:list={[
-                'flex flex-col gap-4 rounded-tile bg-glaze-n0 p-5 shadow-glaze-tile',
+                'flex flex-col gap-4 rounded-tile bg-glaze-n0 p-5',
                 hasSelectionGuidance ? 'lg:col-span-5' : '',
               ]}
             >
@@ -319,7 +319,7 @@ const toc: TocItem[] = [
       {prev ? (
         <a
           href={localizePath(`/docs/components/${prev.slug}`, locale)}
-          class="flex items-center gap-3 rounded-inner bg-glaze-n0 px-4 py-3.5 shadow-glaze-tile no-underline transition-transform hover:-translate-y-0.5"
+          class="flex items-center gap-3 rounded-inner bg-glaze-n0 px-4 py-3.5 no-underline transition-transform hover:-translate-y-0.5"
         >
           <span class="text-glaze-n600">←</span>
           <span class="font-glaze-display text-base font-semibold text-glaze-n900">
@@ -332,7 +332,7 @@ const toc: TocItem[] = [
       {next && (
         <a
           href={localizePath(`/docs/components/${next.slug}`, locale)}
-          class="flex items-center justify-end gap-3 rounded-inner bg-glaze-n0 px-4 py-3.5 shadow-glaze-tile text-right no-underline transition-transform hover:-translate-y-0.5"
+          class="flex items-center justify-end gap-3 rounded-inner bg-glaze-n0 px-4 py-3.5 text-right no-underline transition-transform hover:-translate-y-0.5"
         >
           <span class="font-glaze-display text-base font-semibold text-glaze-n900">
             {next.title}

@@ -15,6 +15,7 @@ import {
   FormSubmit,
   useForm,
 } from '@/components/ui/form'
+import { HueTag } from '@/components/ui/hue-tag'
 import { Input } from '@/components/ui/input'
 import { ScrollArea } from '@/components/ui/scroll-area'
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select'
@@ -149,21 +150,21 @@ export function CalendarBookingBlock({
       className={cn('grid grid-cols-1 gap-4 lg:grid-cols-12', className)}
       {...props}
     >
-      <Tile tone="white" className="min-w-0 justify-start gap-5 p-6 lg:col-span-5">
+      <Tile tone="white" className="min-w-0 justify-between gap-5 p-6 lg:col-span-5">
         <div className="flex flex-col gap-2">
           <div className="flex items-center justify-between gap-2">
-            <span className="text-xs font-medium text-glaze-accent-700">
+            <HueTag hue="periwinkle" size="sm">
               在线预约
-            </span>
+            </HueTag>
             <StatusPill status="normal" size="sm">本周可约</StatusPill>
           </div>
-          <h3 className="m-0 font-glaze-display text-xl font-semibold tracking-tight text-glaze-n900">
+          <h3 className="m-0 font-glaze-display text-[22px] leading-[28px] font-semibold text-glaze-sky-900">
             {heading}
           </h3>
           {subtitle && (
-            <p className="m-0 text-sm text-glaze-n600">{subtitle}</p>
+            <p className="m-0 text-[14px] leading-[20px] text-glaze-n600">{subtitle}</p>
           )}
-          <div className="flex flex-wrap items-center gap-3 text-sm text-glaze-n700">
+          <div className="flex flex-wrap items-center gap-3 text-[14px] leading-[20px] text-glaze-n700">
             <span className="inline-flex items-center gap-1">
               <VideoCamera size={14} weight="bold" />
               {durationLabel}
@@ -172,12 +173,12 @@ export function CalendarBookingBlock({
           </div>
         </div>
 
-        <div className="flex flex-1 items-center justify-center rounded-inner bg-glaze-n25 p-3">
+        <div className="flex justify-center rounded-inner bg-glaze-n25 p-3">
           <Calendar
             mode="single"
             surface="embedded"
             size="sm"
-            accent="accent"
+            accent="periwinkle"
             selected={selectedDate}
             onSelect={(d) => {
               setSelectedDate(d)
@@ -190,10 +191,10 @@ export function CalendarBookingBlock({
 
       <Tile tone="white" className="min-w-0 justify-start gap-4 p-6 lg:col-span-3">
         <div className="flex items-center justify-between">
-          <span className="text-base font-semibold text-glaze-n900">
+          <span className="text-[17px] leading-[24px] font-bold text-glaze-n900">
             选择时段
           </span>
-          <span className="inline-flex items-center gap-1 text-xs text-glaze-n600">
+          <span className="inline-flex items-center gap-1 text-[12px] leading-[16px] text-glaze-n600">
             <Clock size={14} />
             {timezoneLabel}
           </span>
@@ -211,16 +212,14 @@ export function CalendarBookingBlock({
                     setSelectedSlot(slot)
                     setConfirmed(false)
                   }}
-                  className={cn(
-                    'flex h-10 w-full cursor-pointer items-center justify-between rounded-control border-0 px-4 text-sm font-medium tabular-nums transition-colors',
-                    PRESS_CLASS,
-                    active
-                      ? 'bg-glaze-accent-700 text-glaze-on-inverse'
-                      : 'bg-glaze-n25 text-glaze-n900 hover:bg-glaze-n50',
-                  )}
+                  className={`flex h-10 w-full cursor-pointer items-center justify-between rounded-full border-0 px-4 text-[14px] leading-[20px] font-bold tabular-nums transition-colors ${PRESS_CLASS}`}
+                  style={{
+                    backgroundColor: active ? 'var(--glaze-sky-900)' : 'var(--glaze-n25)',
+                    color: active ? 'var(--glaze-on-inverse)' : 'var(--glaze-n900)',
+                  }}
                 >
                   <span>{slot}</span>
-                  <span className="text-xs opacity-75">
+                  <span className="text-[12px] leading-[16px] font-medium opacity-75">
                     {active ? '已选' : '可约'}
                   </span>
                 </button>
@@ -230,12 +229,12 @@ export function CalendarBookingBlock({
         </ScrollArea>
       </Tile>
 
-      <Tile tone="accent" className="min-w-0 justify-start gap-4 p-6 lg:col-span-4">
+      <Tile tone="sky" className="min-w-0 justify-between gap-4 p-6 lg:col-span-4">
         <div>
-          <span className="font-glaze-display text-xl font-semibold tracking-tight">
+          <span className="font-glaze-display text-[22px] leading-[28px] font-semibold text-glaze-sky-900">
             参会信息
           </span>
-          <p className="m-0 mt-1 text-sm text-glaze-accent-700">
+          <p className="m-0 mt-1 text-[14px] leading-[20px] text-glaze-sky-700">
             已选：{selectedDate ? format(selectedDate, 'yyyy 年 MM 月 dd 日') : '请选择日期'} ·{' '}
             {selectedSlot}
           </p>
@@ -244,10 +243,10 @@ export function CalendarBookingBlock({
         {confirmed ? (
           <div className="flex flex-1 flex-col items-center justify-center gap-3 rounded-inner glaze-glass-60 p-6 text-center">
             <FeatureIcon icon={CalendarCheckIcon} hue="mint" surface="none" size={40} />
-            <div className="font-glaze-display text-xl font-semibold tracking-tight">
+            <div className="font-glaze-display text-[22px] leading-[28px] font-semibold text-glaze-sky-900">
               预约成功
             </div>
-            <p className="m-0 text-sm text-glaze-accent-700">
+            <p className="m-0 text-[14px] leading-[20px] text-glaze-n700">
               会议链接已发到你的邮箱
             </p>
             <Button variant="secondary" size="sm" onClick={() => setConfirmed(false)}>

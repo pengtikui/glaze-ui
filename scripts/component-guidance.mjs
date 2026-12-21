@@ -106,7 +106,7 @@ export const COMPONENT_GUIDANCE = {
     alternatives: [
       { slug: 'tabs', when: '每个选项对应一块独立的内容面板（TabPanel）' },
       { slug: 'radio-group', when: '表单内提交单选值，且选项带多行说明' },
-      { slug: 'select', when: '选项超过 5 个或文字较长，放不下横排选项' },
+      { slug: 'select', when: '选项超过 5 个或文字较长，放不下横排胶囊' },
     ],
     accessibility: {
       keys: [
@@ -349,7 +349,7 @@ export const COMPONENT_GUIDANCE = {
       '工具栏里一组紧密排列的图标或短文字切换（左/中/右对齐、粗体/斜体/下划线）',
     ],
     alternatives: [
-      { slug: 'segmented-control', when: '带滑块的单选视图切换' },
+      { slug: 'segmented-control', when: '带胶囊滑块的单选视图切换' },
       { slug: 'checkbox-group', when: '表单里的文字多选列表' },
     ],
     accessibility: {
@@ -1352,7 +1352,7 @@ export const SELECTION_GROUPS = [
       { slug: 'switch', bestFor: '拨动即生效的二态设置项', avoidWhen: '需提交表单生效或列表多选（用 Checkbox）' },
       { slug: 'checkbox', bestFor: '表单单项勾选、表格多选行与父子半选态', avoidWhen: '即时生效的系统设置开关（用 Switch）' },
       { slug: 'radio-group', bestFor: '2–6 个平铺可见的表单互斥单选项', avoidWhen: '卡片头部紧凑切换（用 SegmentedControl）或选项过多（用 Select）' },
-      { slug: 'segmented-control', bestFor: '2–5 个短标签的即时视图/周期切换', avoidWhen: '每个选项对应独立内容面板（用 Tabs）' },
+      { slug: 'segmented-control', bestFor: '2–5 个短标签的胶囊式即时视图/周期切换', avoidWhen: '每个选项对应独立内容面板（用 Tabs）' },
       { slug: 'toggle-group', bestFor: '工具栏内一组紧凑图标/文字状态切换', avoidWhen: '表单文字多选列表（用 CheckboxGroup）' },
     ],
   },

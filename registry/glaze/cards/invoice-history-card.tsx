@@ -60,11 +60,11 @@ export function InvoiceHistoryCard({
       {...props}
     >
       <div className="flex flex-col gap-0.5">
-        <span className="font-glaze-display text-xl font-semibold text-(--tile-ink)">
+        <span className="font-glaze-display text-[20px] font-semibold text-(--tile-ink)">
           {title}
         </span>
         {subtitle && (
-          <span className="text-xs text-(--tile-soft)">{subtitle}</span>
+          <span className="text-[12px] text-(--tile-soft)">{subtitle}</span>
         )}
       </div>
 
@@ -79,20 +79,20 @@ export function InvoiceHistoryCard({
           >
             <div className="min-w-0 flex-1">
               <div className="flex items-center gap-2">
-                <span className="truncate text-sm font-semibold text-(--tile-ink)">
+                <span className="truncate text-[14px] font-semibold text-(--tile-ink)">
                   {item.period}
                 </span>
                 <StatusPill status={item.status} size="sm" showDot={false}>
                   {item.statusLabel}
                 </StatusPill>
               </div>
-              <div className="mt-1 font-glaze-mono text-xs tabular-nums text-(--tile-soft)">
+              <div className="mt-1 font-glaze-mono text-[12px] tabular-nums text-(--tile-soft)">
                 {item.date}
               </div>
             </div>
 
             <div className="flex shrink-0 items-center gap-2.5">
-              <span className="font-glaze-display text-base font-semibold tabular-nums text-(--tile-ink)">
+              <span className="font-glaze-display text-[15px] font-semibold tabular-nums text-(--tile-ink)">
                 {item.amount}
               </span>
               <Button

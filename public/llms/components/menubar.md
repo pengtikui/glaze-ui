@@ -157,7 +157,7 @@ export function Menubar({ className, ...props }: React.ComponentProps<typeof Bas
   return (
     <BaseMenubar
       data-slot="menubar"
-      className={cn('inline-flex items-center gap-1 rounded-control bg-glaze-n50 p-1', className)}
+      className={cn('inline-flex items-center gap-1 rounded-full bg-glaze-n50 p-1', className)}
       {...props}
     />
   )
@@ -175,7 +175,7 @@ export function MenubarTrigger({
     <BaseMenu.Trigger
       data-slot="menubar-trigger"
       className={cn(
-        'inline-flex h-8 cursor-pointer items-center rounded-thumb px-3 text-sm font-medium text-glaze-n900 select-none outline-none transition-[background-color,color,box-shadow] duration-150 ease-[cubic-bezier(0.2,0,0,1)] hover:bg-glaze-raised data-popup-open:bg-glaze-raised data-popup-open:shadow-glaze-subtle',
+        'inline-flex h-8 cursor-pointer items-center rounded-full px-3.5 text-sm font-medium text-glaze-n900 select-none outline-none transition-[background-color,color,box-shadow] duration-150 ease-[cubic-bezier(0.2,0,0,1)] hover:bg-glaze-raised data-popup-open:bg-glaze-raised data-popup-open:shadow-glaze-subtle',
         className,
       )}
       {...props}

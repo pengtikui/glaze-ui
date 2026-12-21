@@ -18,6 +18,7 @@ import {
   DialogTitle,
 } from '@/components/ui/dialog'
 import { FeatureIcon, type FeatureIconProps } from '@/components/ui/feature-icon'
+import { HueTag } from '@/components/ui/hue-tag'
 import { Input, InputGroup, InputGroupAddon, InputGroupInput } from '@/components/ui/input'
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select'
 import { StatusPill } from '@/components/ui/status-pill'
@@ -89,10 +90,10 @@ const CATEGORY_TABS: { value: IntegrationCategory; label: string }[] = [
 ]
 
 const CATEGORY_LABEL: Record<Exclude<IntegrationCategory, 'all'>, { label: string; hue: Hue }> = {
-  collaboration: { label: '协作', hue: 'accent' },
-  engineering: { label: '研发', hue: 'accent' },
-  data: { label: '数据', hue: 'accent' },
-  payment: { label: '支付', hue: 'accent' },
+  collaboration: { label: '协作', hue: 'sky' },
+  engineering: { label: '研发', hue: 'periwinkle' },
+  data: { label: '数据', hue: 'aqua' },
+  payment: { label: '支付', hue: 'mint' },
 }
 
 const ENV_OPTIONS = [
@@ -106,7 +107,7 @@ const DEFAULT_INTEGRATIONS: IntegrationItem[] = [
     name: '飞书',
     category: 'collaboration',
     summary: '审批卡片推送与组织架构同步',
-    hue: 'accent',
+    hue: 'sky',
     enabled: true,
     lastSynced: '3 分钟前',
     platform: 'feishu',
@@ -122,7 +123,7 @@ const DEFAULT_INTEGRATIONS: IntegrationItem[] = [
     name: 'GitHub',
     category: 'engineering',
     summary: 'PR 状态联动与发布流水线触发',
-    hue: 'accent',
+    hue: 'periwinkle',
     enabled: true,
     lastSynced: '刚刚',
     platform: 'github',
@@ -138,7 +139,7 @@ const DEFAULT_INTEGRATIONS: IntegrationItem[] = [
     name: 'Slack',
     category: 'collaboration',
     summary: '值班告警通知与工单状态广播',
-    hue: 'accent',
+    hue: 'lilac',
     enabled: false,
     lastSynced: '未同步',
     platform: 'slack',
@@ -154,7 +155,7 @@ const DEFAULT_INTEGRATIONS: IntegrationItem[] = [
     name: 'Linear',
     category: 'engineering',
     summary: '缺陷单双向同步与迭代里程碑关联',
-    hue: 'accent',
+    hue: 'periwinkle',
     enabled: true,
     lastSynced: '14 分钟前',
     platform: 'linear',
@@ -170,7 +171,7 @@ const DEFAULT_INTEGRATIONS: IntegrationItem[] = [
     name: 'Stripe',
     category: 'payment',
     summary: '订阅扣款、发票对账与退款回调',
-    hue: 'accent',
+    hue: 'mint',
     enabled: true,
     lastSynced: '6 分钟前',
     icon: CreditCardIcon,
@@ -186,7 +187,7 @@ const DEFAULT_INTEGRATIONS: IntegrationItem[] = [
     name: 'Datadog',
     category: 'data',
     summary: '链路指标采集与 SLO 异常推送',
-    hue: 'accent',
+    hue: 'lilac',
     enabled: true,
     lastSynced: '1 分钟前',
     icon: ChartBarIcon,
@@ -202,7 +203,7 @@ const DEFAULT_INTEGRATIONS: IntegrationItem[] = [
     name: 'Notion',
     category: 'collaboration',
     summary: '知识库文档索引与会议纪要归档',
-    hue: 'accent',
+    hue: 'peach',
     enabled: false,
     lastSynced: '未同步',
     platform: 'notion',
@@ -218,7 +219,7 @@ const DEFAULT_INTEGRATIONS: IntegrationItem[] = [
     name: 'Cloudflare',
     category: 'data',
     summary: '边缘日志流转与 WAF 拦截事件同步',
-    hue: 'accent',
+    hue: 'peach',
     enabled: false,
     lastSynced: '未同步',
     icon: CloudServerIcon,
@@ -325,7 +326,7 @@ export function SettingsIntegrationsBlock({
       <div className="flex flex-wrap items-end justify-between gap-4">
         <div className="min-w-0">
           <div className="flex flex-wrap items-center gap-2.5">
-            <h2 className="m-0 font-glaze-display text-xl font-semibold tracking-tight text-glaze-n900">
+            <h2 className="m-0 font-glaze-display text-[22px] leading-7 font-semibold text-glaze-n900">
               {title}
             </h2>
             <StatusPill status="normal" size="sm">
@@ -333,7 +334,7 @@ export function SettingsIntegrationsBlock({
             </StatusPill>
           </div>
           {subtitle && (
-            <p className="m-0 mt-1 text-sm text-glaze-n600">{subtitle}</p>
+            <p className="m-0 mt-1 text-[14px] leading-5 text-glaze-n600">{subtitle}</p>
           )}
         </div>
 
@@ -367,7 +368,7 @@ export function SettingsIntegrationsBlock({
 
         {filteredItems.length === 0 ? (
           <Tile size="f" tone="white" className="items-center justify-center gap-3 py-12 text-center">
-            <div className="text-sm text-glaze-n600">未找到匹配的集成应用</div>
+            <div className="text-[14px] text-glaze-n600">未找到匹配的集成应用</div>
             <Button
               size="sm"
               variant="secondary"
@@ -412,24 +413,24 @@ export function SettingsIntegrationsBlock({
 
                   <div className="flex min-w-0 flex-col gap-1.5">
                     <div className="flex items-center gap-2">
-                      <span className="truncate font-glaze-display text-base font-semibold text-glaze-n900">
+                      <span className="truncate font-glaze-display text-[17px] font-semibold text-glaze-n900">
                         {item.name}
                       </span>
-                      <span className="shrink-0 text-xs text-glaze-n600">
+                      <HueTag hue={catMeta.hue} size="xs">
                         {catMeta.label}
-                      </span>
+                      </HueTag>
                     </div>
-                    <p className="m-0 line-clamp-2 text-sm text-glaze-n600">
+                    <p className="m-0 line-clamp-2 text-[13px] leading-5 text-glaze-n600">
                       {item.summary}
                     </p>
                   </div>
 
-                  <div className="flex items-center justify-between gap-2 border-t border-glaze-n100 pt-3">
+                  <div className="flex items-center justify-between gap-2 border-t border-glaze-n150 pt-3">
                     <div className="flex min-w-0 items-center gap-2">
                       <StatusPill status={item.enabled ? 'normal' : 'disabled'} size="sm">
                         {item.enabled ? '已连接' : '未连接'}
                       </StatusPill>
-                      <span className="truncate text-xs text-glaze-n600">
+                      <span className="truncate text-[12px] text-glaze-n500">
                         {item.lastSynced}
                       </span>
                     </div>
@@ -438,7 +439,7 @@ export function SettingsIntegrationsBlock({
                       variant="secondary"
                       onClick={() => handleOpenConfig(item)}
                     >
-                      <SlidersHorizontal size={14} weight="bold" />
+                      <SlidersHorizontal size={13} weight="bold" />
                       <span>配置</span>
                     </Button>
                   </div>
@@ -463,7 +464,7 @@ export function SettingsIntegrationsBlock({
           <form onSubmit={handleSaveConfig}>
             <DialogBody className="flex flex-col gap-4">
               <div className="flex flex-col gap-1.5">
-                <label className="text-sm font-medium text-glaze-n700" htmlFor="integration-endpoint">
+                <label className="text-[13px] font-semibold text-glaze-n700" htmlFor="integration-endpoint">
                   接口地址
                 </label>
                 <Input
@@ -478,7 +479,7 @@ export function SettingsIntegrationsBlock({
               </div>
 
               <div className="flex flex-col gap-1.5">
-                <label className="text-sm font-medium text-glaze-n700" htmlFor="integration-token">
+                <label className="text-[13px] font-semibold text-glaze-n700" htmlFor="integration-token">
                   访问凭证
                 </label>
                 <Input
@@ -494,7 +495,7 @@ export function SettingsIntegrationsBlock({
               </div>
 
               <div className="flex flex-col gap-1.5">
-                <span className="text-sm font-medium text-glaze-n700">目标环境</span>
+                <span className="text-[13px] font-semibold text-glaze-n700">目标环境</span>
                 <Select
                   items={ENV_OPTIONS}
                   value={draftConfig.environment}
@@ -525,7 +526,7 @@ export function SettingsIntegrationsBlock({
                     setDraftConfig((prev) => ({ ...prev, realtimeSync: Boolean(checked) }))
                   }
                 />
-                <span className="text-sm font-medium text-glaze-n900">
+                <span className="text-[13px] font-medium text-glaze-n900">
                   开启实时事件同步与失败自动告警
                 </span>
               </label>

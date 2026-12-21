@@ -54,7 +54,7 @@
   "省市区及详细地址": "Street, city, state, ZIP",
   "发票与备注": "Invoice and notes",
   "发票抬头或配送备注（选填）": "Invoice name or delivery notes (optional)",
-  "<span className=\"font-glaze-display text-base font-semibold\">支付方式</span>": "<span className=\"font-glaze-display text-base font-semibold\">Payment method</span>",
+  "<span className=\"font-glaze-display text-[17px] font-semibold\">支付方式</span>": "<span className=\"font-glaze-display text-[17px] font-semibold\">Payment method</span>",
   "aria-label=\"支付方式\"": "aria-label=\"Payment method\"",
   "银行卡号": "Card number",
   "有效期": "Expiry",

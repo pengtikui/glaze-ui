@@ -505,7 +505,7 @@ export function Sidebar({
           (variant === 'floating' || variant === 'inset'
             ? 'sticky top-4 h-[calc(100vh-32px)]'
             : 'sticky top-0 h-screen'),
-        variant === 'floating' && 'rounded-tile shadow-glaze-tile bg-glaze-n0',
+        variant === 'floating' && 'rounded-tile bg-glaze-n0',
         variant === 'sidebar' && 'bg-glaze-n0',
         variant === 'inset' && 'bg-transparent',
         side === 'right' && 'order-last',
@@ -536,7 +536,7 @@ export function SidebarInset({ className, ...props }: React.ComponentProps<'div'
         variant === 'sidebar' && 'bg-glaze-canvas',
         variant === 'inset' &&
           cn(
-            'overflow-hidden rounded-tile shadow-glaze-tile bg-glaze-n0',
+            'overflow-hidden rounded-tile bg-glaze-n0',
             contained ? 'h-full' : 'min-h-[calc(100vh-32px)]',
           ),
         className,

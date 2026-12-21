@@ -106,11 +106,11 @@ export function AuthLoginBlock({
       {...props}
     >
       <Tile
-        tone="ink"
+        tone="sky-dark"
         className="min-w-0 justify-between gap-8 p-8 lg:col-span-5"
       >
         <div className="flex items-center justify-between gap-2">
-          <span className="inline-flex items-center gap-2 font-glaze-display text-base font-semibold text-glaze-n0">
+          <span className="inline-flex items-center gap-2 font-glaze-display text-[17px] leading-[24px] font-semibold text-glaze-n0">
             <span className="inline-flex h-8 w-8 items-center justify-center rounded-icon bg-glaze-n0/15">
               <Sparkle size={16} weight="fill" />
             </span>
@@ -120,11 +120,11 @@ export function AuthLoginBlock({
         </div>
 
         <div className="flex flex-col gap-3">
-          <h2 className="m-0 font-glaze-display text-3xl font-semibold tracking-tight text-glaze-n0">
+          <h2 className="m-0 font-glaze-display text-[32px] leading-[36px] font-bold text-glaze-n0">
             {headline}
           </h2>
           {subtitle && (
-            <p className="m-0 text-base text-glaze-n0/75">
+            <p className="m-0 text-[15px] leading-[24px] text-glaze-n0/75">
               {subtitle}
             </p>
           )}
@@ -133,8 +133,8 @@ export function AuthLoginBlock({
         <div className="grid grid-cols-2 gap-3">
           {highlights.map((item) => (
             <div key={item.label} className="rounded-inner bg-glaze-n0/10 p-3.5">
-              <div className="text-xs font-medium text-glaze-n0/65">{item.label}</div>
-              <div className="mt-1 font-glaze-display text-xl font-semibold text-glaze-n0 tabular-nums">
+              <div className="text-[12px] leading-[16px] font-medium text-glaze-n0/65">{item.label}</div>
+              <div className="mt-1 font-glaze-display text-[22px] leading-[28px] font-semibold text-glaze-n0 tabular-nums">
                 {item.value}
               </div>
             </div>
@@ -147,7 +147,7 @@ export function AuthLoginBlock({
         className="min-w-0 justify-between gap-6 p-8 lg:col-span-7"
       >
         <div className="flex flex-wrap items-center justify-between gap-3">
-          <h3 className="m-0 font-glaze-display text-xl font-semibold text-glaze-n900">
+          <h3 className="m-0 font-glaze-display text-[22px] font-semibold text-glaze-sky-900">
             {title}
           </h3>
           <SegmentedControl
@@ -223,7 +223,7 @@ export function AuthLoginBlock({
           ) : (
             <div className="flex flex-col gap-2">
               <div className="flex items-center justify-between">
-                <span className="text-sm font-medium text-glaze-n900">
+                <span className="text-[14px] leading-[20px] font-medium text-glaze-n900">
                   验证码
                 </span>
                 <button
@@ -237,7 +237,7 @@ export function AuthLoginBlock({
                       toast({ title: '验证码已发送', status: 'info' })
                     }
                   }}
-                  className="cursor-pointer border-0 bg-transparent p-0 text-sm font-medium text-glaze-accent-700 hover:underline"
+                  className="cursor-pointer border-0 bg-transparent p-0 text-[12px] font-semibold text-glaze-periwinkle-700 hover:underline"
                 >
                   获取验证码
                 </button>
@@ -255,7 +255,7 @@ export function AuthLoginBlock({
           )}
 
           <div className="flex flex-wrap items-center justify-between gap-2 pt-1">
-            <label className="inline-flex cursor-pointer items-center gap-2.5 text-sm font-medium text-glaze-n900 select-none">
+            <label className="inline-flex cursor-pointer items-center gap-2.5 text-[14px] font-medium text-glaze-n900 select-none">
               <Checkbox checked={remember} onCheckedChange={setRemember} />
               30 天内免登录
             </label>
@@ -266,7 +266,7 @@ export function AuthLoginBlock({
                 if (onForgotPassword) onForgotPassword(email)
                 else toast({ title: '重置链接已发到邮箱', status: 'info' })
               }}
-              className="cursor-pointer border-0 bg-transparent p-0 text-sm font-medium text-glaze-accent-700 hover:underline"
+              className="cursor-pointer border-0 bg-transparent p-0 text-[14px] leading-[20px] font-medium text-glaze-periwinkle-700 hover:underline"
             >
               忘记密码？
             </button>

@@ -1,8 +1,10 @@
 import { Tile, type CardTileProps } from '@/components/ui/tile'
 import { cn } from 'cn'
 import {
+  SEMANTIC_TOKENS,
   TILE_THEMES,
   TREND_HUES,
+  TREND_STATUS,
   alpha,
   type TileTone,
 } from '@/lib/tokens'
@@ -69,6 +71,8 @@ export function OrderBookCard({
       ? (spread / ((bestAsk + bestBid) / 2)) * 100
       : undefined
 
+  const status = TREND_STATUS[changePct > 0 ? 'up' : changePct < 0 ? 'down' : 'flat']
+  const token = SEMANTIC_TOKENS[status]
   const upInk = theme.dark ? TREND_HUES.up[300] : TREND_HUES.up[700]
   const downInk = theme.dark ? TREND_HUES.down[300] : TREND_HUES.down[700]
   const lastInk = changePct > 0 ? upInk : changePct < 0 ? downInk : theme.ink
@@ -82,7 +86,7 @@ export function OrderBookCard({
       return (
         <div
           key={`${side}-${i}-${row.price}`}
-          className="relative flex min-h-5.5 flex-1 items-center gap-2 overflow-hidden rounded-[6px] px-1.5 text-xs"
+          className="relative flex min-h-5.5 flex-1 items-center gap-2 overflow-hidden rounded-[6px] px-1.5 text-[12px]"
         >
           <span
             aria-hidden="true"
@@ -92,7 +96,7 @@ export function OrderBookCard({
               backgroundColor: alpha(color, barPct),
             }}
           />
-          <span className="relative w-6 shrink-0 text-xs" style={{ color: theme.soft }}>
+          <span className="relative w-6 shrink-0 text-[12px]" style={{ color: theme.soft }}>
             {side === 'ask' ? '卖' : '买'}
             {level}
           </span>
@@ -112,9 +116,9 @@ export function OrderBookCard({
   return (
     <Tile size={size} tone={tone} className={cn('justify-start gap-2.5', className)} data-slot="order-book-card" {...props}>
       <div className="flex items-baseline justify-between gap-2">
-        <span className="truncate text-base font-semibold">{title}</span>
+        <span className="truncate text-[17px] font-bold">{title}</span>
         <span
-          className="shrink-0 font-glaze-mono text-xs font-medium"
+          className="shrink-0 font-glaze-mono text-[12px] font-semibold"
           style={{ color: theme.soft }}
         >
           {symbol}
@@ -122,7 +126,7 @@ export function OrderBookCard({
       </div>
 
       <div
-        className="flex items-center justify-between px-1.5 text-xs"
+        className="flex items-center justify-between px-1.5 text-[12px]"
         style={{ color: theme.soft }}
       >
         <span>档位 · 价格</span>
@@ -145,21 +149,24 @@ export function OrderBookCard({
       >
         <div className="flex min-w-0 items-baseline gap-2">
           <span
-            className="truncate font-glaze-display text-xl font-semibold tracking-tight tabular-nums"
+            className="truncate font-glaze-display text-[22px] leading-7 font-semibold tracking-[-0.02em] tabular-nums"
             style={{ color: lastInk }}
           >
             {lastPrice.toFixed(precision)}
           </span>
           <span
-            className="shrink-0 text-sm font-medium whitespace-nowrap tabular-nums"
-            style={{ color: changePct === 0 ? theme.soft : lastInk }}
+            className="shrink-0 rounded-full px-2 py-0.5 text-[12px] font-semibold whitespace-nowrap tabular-nums"
+            style={{
+              backgroundColor: theme.dark ? alpha(theme.ink, 14) : token.pillBg,
+              color: theme.dark ? lastInk : token.ink,
+            }}
           >
             {changePct > 0 ? '+' : ''}
             {changePct.toFixed(2)}%
           </span>
         </div>
         {spread !== undefined && (
-          <div className="shrink-0 text-right text-xs" style={{ color: theme.soft }}>
+          <div className="shrink-0 text-right text-[12px] leading-4" style={{ color: theme.soft }}>
             <div>价差</div>
             <div className="font-glaze-mono font-semibold tabular-nums" style={{ color: theme.ink }}>
               {spread.toFixed(precision)}

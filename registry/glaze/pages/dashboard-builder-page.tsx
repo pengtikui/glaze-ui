@@ -618,7 +618,7 @@ export function DashboardBuilderPage() {
           </DragDropProvider>
 
           {visible.length === 0 && (
-            <div className="flex flex-col items-center gap-3 rounded-tile shadow-glaze-tile bg-glaze-n0 py-16 text-center">
+            <div className="flex flex-col items-center gap-3 rounded-tile bg-glaze-n0 py-16 text-center">
               <span className="text-base font-semibold text-glaze-n900">还没有卡片</span>
               <Button variant="secondary" size="sm" onClick={() => setLibraryOpen(true)}>
                 选择卡片
@@ -651,7 +651,7 @@ export function DashboardBuilderPage() {
                       <span className="truncate text-sm font-semibold text-glaze-n900">
                         {widget.title}
                       </span>
-                      <span className="shrink-0 font-glaze-mono text-2xs font-medium uppercase text-glaze-n600">
+                      <span className="shrink-0 rounded-full bg-glaze-n50 px-2 py-0.5 font-glaze-mono text-2xs font-medium uppercase text-glaze-n600">
                         {widget.size}
                       </span>
                     </span>

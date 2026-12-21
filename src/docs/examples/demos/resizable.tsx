@@ -54,7 +54,7 @@ function ResizableHeroDemo() {
   ]
 
   return (
-    <div className="w-full overflow-hidden rounded-tile shadow-glaze-tile bg-glaze-n0">
+    <div className="w-full overflow-hidden rounded-tile bg-glaze-n0">
       <div className="flex items-center justify-between border-b border-glaze-n150 px-5 py-3">
         <div className="flex items-center gap-2.5">
           <span className="inline-flex h-7 w-7 items-center justify-center rounded-icon bg-glaze-accent-100 text-glaze-accent-700">
@@ -199,7 +199,7 @@ function ResizableVariantsDemo() {
 
   return (
     <div className="flex w-full flex-col gap-4">
-      <div className="flex flex-wrap items-center justify-between gap-3 rounded-tile bg-glaze-n0 shadow-glaze-tile px-4 py-3">
+      <div className="flex flex-wrap items-center justify-between gap-3 rounded-tile bg-glaze-n0 px-4 py-3">
         <div className="flex flex-wrap items-center gap-3">
           <SegmentedControl
             size="sm"
@@ -233,7 +233,7 @@ function ResizableVariantsDemo() {
         className={
           isGap
             ? 'h-[210px] w-full'
-            : 'h-[210px] w-full overflow-hidden rounded-tile shadow-glaze-tile bg-glaze-n0'
+            : 'h-[210px] w-full overflow-hidden rounded-tile bg-glaze-n0'
         }
       >
         <ResizablePanelGroup orientation="horizontal">
@@ -322,7 +322,7 @@ function ResizableVariantsDemo() {
  * ========================================================================== */
 function ResizableVerticalDemo() {
   return (
-    <div className="h-[310px] w-full overflow-hidden rounded-tile shadow-glaze-tile bg-glaze-n0">
+    <div className="h-[310px] w-full overflow-hidden rounded-tile bg-glaze-n0">
       <ResizablePanelGroup orientation="vertical">
         <ResizablePanel
           defaultSize="48%"
@@ -411,7 +411,7 @@ function ResizableCollapsibleDemo() {
 
   return (
     <div className="flex w-full flex-col gap-3">
-      <div className="flex flex-wrap items-center justify-between gap-2 rounded-tile bg-glaze-n0 shadow-glaze-tile px-4 py-2.5">
+      <div className="flex flex-wrap items-center justify-between gap-2 rounded-tile bg-glaze-n0 px-4 py-2.5">
         <div className="flex items-center gap-2">
           <Button size="sm" variant="secondary" onClick={toggleSidebar}>
             <SidebarSimple size={15} weight="bold" />
@@ -430,7 +430,7 @@ function ResizableCollapsibleDemo() {
         </div>
       </div>
 
-      <div className="h-[240px] w-full overflow-hidden rounded-tile shadow-glaze-tile bg-glaze-n0">
+      <div className="h-[240px] w-full overflow-hidden rounded-tile bg-glaze-n0">
         <ResizablePanelGroup groupRef={groupRef} orientation="horizontal">
           <ResizablePanel
             id="nav"
@@ -507,7 +507,7 @@ function ResizableSnapDemo() {
 
   return (
     <div className="flex w-full flex-col gap-3">
-      <div className="flex flex-wrap items-center justify-between gap-2 rounded-tile bg-glaze-n0 shadow-glaze-tile px-4 py-2.5">
+      <div className="flex flex-wrap items-center justify-between gap-2 rounded-tile bg-glaze-n0 px-4 py-2.5">
         <div className="flex items-center gap-1.5">
           {breakpoints.map((bp) => {
             const active = bp.label === currentBp.label
@@ -539,7 +539,7 @@ function ResizableSnapDemo() {
         />
       </div>
 
-      <div className="h-[210px] w-full overflow-hidden rounded-tile shadow-glaze-tile bg-glaze-n0">
+      <div className="h-[210px] w-full overflow-hidden rounded-tile bg-glaze-n0">
         <ResizablePanelGroup orientation="horizontal" snapBehavior={snapBehavior}>
           <ResizablePanel
             id="snap-stage"
@@ -580,7 +580,7 @@ function ResizableDeferredPreviewDemo() {
         </HueTag>
       </div>
 
-      <div className="h-[200px] w-full overflow-hidden rounded-tile shadow-glaze-tile bg-glaze-n0">
+      <div className="h-[200px] w-full overflow-hidden rounded-tile bg-glaze-n0">
         <ResizablePanelGroup
           orientation="horizontal"
           resizePreviewMode="separator"
@@ -646,7 +646,7 @@ function ResizablePersistenceDemo() {
 
   return (
     <div className="flex w-full flex-col gap-3">
-      <div className="flex flex-wrap items-center justify-between gap-2 rounded-tile bg-glaze-n0 shadow-glaze-tile px-4 py-2.5">
+      <div className="flex flex-wrap items-center justify-between gap-2 rounded-tile bg-glaze-n0 px-4 py-2.5">
         <span className="font-glaze-mono text-xs text-glaze-n700">
           localStorage: {JSON.stringify(
             Object.fromEntries(
@@ -669,7 +669,7 @@ function ResizablePersistenceDemo() {
         </Button>
       </div>
 
-      <div className="h-[190px] w-full overflow-hidden rounded-tile shadow-glaze-tile bg-glaze-n0">
+      <div className="h-[190px] w-full overflow-hidden rounded-tile bg-glaze-n0">
         <ResizablePanelGroup
           groupRef={groupRef}
           orientation="horizontal"
@@ -762,7 +762,7 @@ function ResizableMailWorkbenchDemo() {
   const activeMail = MAIL_ITEMS.find((m) => m.id === selectedId) ?? MAIL_ITEMS[0]
 
   return (
-    <div className="h-[290px] w-full overflow-hidden rounded-tile shadow-glaze-tile bg-glaze-n0">
+    <div className="h-[290px] w-full overflow-hidden rounded-tile bg-glaze-n0">
       <ResizablePanelGroup orientation="horizontal">
         <ResizablePanel
           id="mail-list"
@@ -860,7 +860,7 @@ export const RESIZABLE_DEMO: ComponentDemoGroup = {
 
 export function WorkspaceExample() {
   return (
-    <div className="h-[340px] w-full overflow-hidden rounded-tile shadow-glaze-tile bg-glaze-n0">
+    <div className="h-[340px] w-full overflow-hidden rounded-tile bg-glaze-n0">
       <ResizablePanelGroup orientation="horizontal">
         <ResizablePanel defaultSize="26%" minSize="18%" maxSize="42%">
           {/* 左侧文件树 */}
@@ -927,7 +927,7 @@ export function GapTilesExample() {
 
 export function VerticalSplitExample() {
   return (
-    <div className="h-[310px] w-full overflow-hidden rounded-tile shadow-glaze-tile bg-glaze-n0">
+    <div className="h-[310px] w-full overflow-hidden rounded-tile bg-glaze-n0">
       <ResizablePanelGroup orientation="vertical">
         <ResizablePanel defaultSize="48%" minSize="26%">
           {/* SQL 编辑器 */}
@@ -983,7 +983,7 @@ export function CollapsibleExample() {
           重置
         </Button>
       </div>
-      <div className="h-[240px] overflow-hidden rounded-tile shadow-glaze-tile bg-glaze-n0">
+      <div className="h-[240px] overflow-hidden rounded-tile bg-glaze-n0">
         <ResizablePanelGroup groupRef={groupRef} orientation="horizontal">
           <ResizablePanel
             id="nav"
@@ -1021,7 +1021,7 @@ export function CollapsibleExample() {
 
 export function SnapViewportExample() {
   return (
-    <div className="h-[210px] overflow-hidden rounded-tile shadow-glaze-tile bg-glaze-n0">
+    <div className="h-[210px] overflow-hidden rounded-tile bg-glaze-n0">
       <ResizablePanelGroup orientation="horizontal" snapBehavior="on-drag">
         <ResizablePanel
           id="stage"
@@ -1057,7 +1057,7 @@ export function SnapViewportExample() {
 
 export function DeferredPreviewExample() {
   return (
-    <div className="h-[200px] overflow-hidden rounded-tile shadow-glaze-tile bg-glaze-n0">
+    <div className="h-[200px] overflow-hidden rounded-tile bg-glaze-n0">
       <ResizablePanelGroup
         orientation="horizontal"
         resizePreviewMode="separator"
@@ -1100,7 +1100,7 @@ export function PersistedLayoutExample() {
   })
 
   return (
-    <div className="h-[190px] overflow-hidden rounded-tile shadow-glaze-tile bg-glaze-n0">
+    <div className="h-[190px] overflow-hidden rounded-tile bg-glaze-n0">
       <ResizablePanelGroup
         orientation="horizontal"
         defaultLayout={defaultLayout}
@@ -1130,7 +1130,7 @@ export function PersistedLayoutExample() {
 
 export function MailWorkbench() {
   return (
-    <div className="h-[290px] overflow-hidden rounded-tile shadow-glaze-tile bg-glaze-n0">
+    <div className="h-[290px] overflow-hidden rounded-tile bg-glaze-n0">
       <ResizablePanelGroup orientation="horizontal">
         <ResizablePanel id="mail-list" defaultSize="38%" minSize="28%" maxSize="52%">
           {/* 邮件列表 */}
@@ -1151,7 +1151,7 @@ export function MailWorkbench() {
       align: 'start',
       surface: 'canvas',
       render: () => (
-        <div className="h-44 w-full overflow-hidden rounded-tile shadow-glaze-tile bg-glaze-n0">
+        <div className="h-44 w-full overflow-hidden rounded-tile bg-glaze-n0">
           <ResizablePanelGroup orientation="horizontal">
             <ResizablePanel id="fixed-nav" defaultSize={180} minSize={140} maxSize={240}>
               <div className="flex h-full flex-col justify-between p-4">
@@ -1184,7 +1184,7 @@ export function MailWorkbench() {
 
 export function DisabledAndPixelExample() {
   return (
-    <div className="h-44 overflow-hidden rounded-tile shadow-glaze-tile bg-glaze-n0">
+    <div className="h-44 overflow-hidden rounded-tile bg-glaze-n0">
       <ResizablePanelGroup orientation="horizontal">
         <ResizablePanel id="fixed-nav" defaultSize={180} minSize={140} maxSize={240}>
           锁定栏

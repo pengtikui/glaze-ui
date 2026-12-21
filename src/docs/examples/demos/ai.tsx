@@ -1028,7 +1028,7 @@ export const AI_DEMOS: Record<string, ComponentDemoGroup> = {
       align: 'start',
       surface: 'canvas',
       render: () => (
-        <AiConversation className="h-[320px] w-full rounded-tile shadow-glaze-tile bg-glaze-n0">
+        <AiConversation className="h-[320px] w-full rounded-tile bg-glaze-n0">
           <AiConversationContent>
             <AiMessage from="user">
               <AiMessageAvatar label="PT" />
@@ -1060,7 +1060,7 @@ export const AI_DEMOS: Record<string, ComponentDemoGroup> = {
 
 export function Example() {
   return (
-    <AiConversation className="h-[320px] rounded-tile shadow-glaze-tile bg-glaze-n0">
+    <AiConversation className="h-[320px] rounded-tile bg-glaze-n0">
       <AiConversationContent>
         <AiMessage from="user">
           <AiMessageAvatar label="PT" />

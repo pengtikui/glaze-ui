@@ -247,9 +247,9 @@ const TOKENS_EN = {
     24: 'Cards / Dialog / Drawer',
     16: 'Overlays (Menu / Select / Popover)',
     14: 'Inner blocks (Textarea / Fieldset / Accordion)',
-    10: 'Input controls (Input / Select / Tabs)',
+    10: 'List rows, slider tracks',
     8: 'Menu items, icon backgrounds',
-    999: 'Buttons, tags, switches',
+    999: 'Single-line controls (Button / Input / Select / Tabs)',
   } as Record<number, string>,
   spacing: {
     4: 'Icon to text',
@@ -504,7 +504,7 @@ export function FoundationsPage({ hideHeader = false }: { hideHeader?: boolean }
               <div
                 key={toneKey}
                 data-tone={toneKey}
-                className={cn('glaze-tile h-42 rounded-tile p-5.5 flex flex-col justify-between', t.dark && 'glaze-on-dark')}
+                className={cn('h-42 rounded-tile p-5.5 flex flex-col justify-between', t.dark && 'glaze-on-dark')}
                 style={{ backgroundColor: t.bg, color: t.ink }}
               >
                 <span
@@ -893,7 +893,7 @@ export function FoundationsPage({ hideHeader = false }: { hideHeader?: boolean }
           {MOTION_TOKENS.map((m) => (
             <div
               key={m.token}
-              className="flex flex-col gap-2 rounded-tile bg-glaze-n0 p-6 shadow-glaze-tile"
+              className="flex flex-col gap-2 rounded-tile bg-glaze-n0 p-6"
             >
               <div className="flex items-center justify-between gap-2">
                 <span className="font-glaze-display text-base font-semibold text-glaze-n900">
@@ -915,7 +915,7 @@ export function FoundationsPage({ hideHeader = false }: { hideHeader?: boolean }
 
         {/* Interactive Motion Playground */}
         <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
-          <div className="flex flex-col justify-between gap-3 rounded-tile bg-glaze-n0 p-5 shadow-glaze-tile">
+          <div className="flex flex-col justify-between gap-3 rounded-tile bg-glaze-n0 p-5">
             <span className="text-xs font-medium text-glaze-n600">{copy.press}</span>
             <div className="flex flex-wrap gap-2">
               <Button variant="primary">{copy.pressHold}</Button>
@@ -925,7 +925,7 @@ export function FoundationsPage({ hideHeader = false }: { hideHeader?: boolean }
             </div>
           </div>
 
-          <div className="flex flex-col justify-between gap-3 rounded-tile bg-glaze-n0 p-5 shadow-glaze-tile">
+          <div className="flex flex-col justify-between gap-3 rounded-tile bg-glaze-n0 p-5">
             <span className="text-xs font-medium text-glaze-n600">{copy.switchLabel}</span>
             <div className="flex items-center justify-between">
               <span className="text-sm font-medium">{motionSwitch ? copy.switchOn : copy.switchOff}</span>
@@ -933,7 +933,7 @@ export function FoundationsPage({ hideHeader = false }: { hideHeader?: boolean }
             </div>
           </div>
 
-          <div className="flex flex-col justify-between gap-3 rounded-tile bg-glaze-n0 p-5 shadow-glaze-tile">
+          <div className="flex flex-col justify-between gap-3 rounded-tile bg-glaze-n0 p-5">
             <span className="text-xs font-medium text-glaze-n600">{copy.overlayLabel}</span>
             <Popover>
               <PopoverTrigger render={<Button variant="secondary">{copy.openOverlay}</Button>} />
@@ -946,7 +946,7 @@ export function FoundationsPage({ hideHeader = false }: { hideHeader?: boolean }
             </Popover>
           </div>
 
-          <div className="flex flex-col justify-between gap-3 rounded-tile bg-glaze-n0 p-5 shadow-glaze-tile">
+          <div className="flex flex-col justify-between gap-3 rounded-tile bg-glaze-n0 p-5">
             <span className="text-xs font-medium text-glaze-n600">{copy.toastLabel}</span>
             <Button
               variant="soft"

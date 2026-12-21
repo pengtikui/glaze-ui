@@ -37,7 +37,7 @@ export function AreaTrendCard({
   showLegend,
   points,
   axisLabels,
-  hue = 'accent',
+  hue = 'periwinkle',
   size = 'w',
   tone = 'white',
   className,
@@ -76,12 +76,12 @@ export function AreaTrendCard({
       {...props}
     >
       <div className="flex flex-wrap items-baseline justify-between gap-2">
-        <span className="truncate text-base font-semibold">{title}</span>
+        <span className="truncate text-[17px] font-bold">{title}</span>
         {summary && (
           <span
             className={cn(
               'shrink-0 whitespace-nowrap tabular-nums',
-              isMulti ? 'font-glaze-display text-base font-semibold' : 'text-sm',
+              isMulti ? 'font-glaze-display text-[17px] font-semibold' : 'text-[14px]',
             )}
             style={{ color: isMulti ? theme.ink : theme.soft }}
           >
@@ -107,7 +107,7 @@ export function AreaTrendCard({
       </div>
 
       {!isMulti && axisLabels && axisLabels.length > 0 && (
-        <div className="flex justify-between text-xs" style={{ color: theme.soft }}>
+        <div className="flex justify-between text-[12px]" style={{ color: theme.soft }}>
           {axisLabels.map((lbl, i) => (
             <span key={i}>{lbl}</span>
           ))}

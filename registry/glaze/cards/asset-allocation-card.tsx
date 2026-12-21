@@ -67,8 +67,8 @@ export function AssetAllocationCard({
   return (
     <Tile size={size} tone={tone} className={cn('justify-start gap-4', className)} data-slot="asset-allocation-card" {...props}>
       <div className="flex items-baseline justify-between gap-2">
-        <span className="truncate text-base font-semibold">{title}</span>
-        <span className="shrink-0 text-sm" style={{ color: theme.soft }}>
+        <span className="truncate text-[17px] font-bold">{title}</span>
+        <span className="shrink-0 text-[14px]" style={{ color: theme.soft }}>
           {subtitle ?? `${assets.length} 类资产`}
         </span>
       </div>
@@ -85,7 +85,7 @@ export function AssetAllocationCard({
             paddingAngle={3}
             cornerRadius={6}
             centerValue={
-              <span className="block max-w-30 truncate text-xl tabular-nums">
+              <span className="block max-w-30 truncate text-[22px] leading-7 tabular-nums">
                 {focused ? `${focused.pct}%` : total}
               </span>
             }
@@ -114,7 +114,7 @@ export function AssetAllocationCard({
                 <div
                   onMouseEnter={() => setActive(i)}
                   onMouseLeave={() => setActive(null)}
-                  className="-mx-2 flex min-h-9 items-center gap-2.5 rounded-control px-2 text-sm transition-[background-color,opacity] duration-150 ease-[cubic-bezier(0.2,0,0,1)] motion-reduce:transition-none"
+                  className="-mx-2 flex min-h-9 items-center gap-2.5 rounded-control px-2 text-[14px] transition-[background-color,opacity] duration-150 ease-[cubic-bezier(0.2,0,0,1)] motion-reduce:transition-none"
                   style={{
                     backgroundColor: active === i ? rowHover : 'transparent',
                     opacity: dimmed ? 0.55 : 1,
@@ -137,7 +137,7 @@ export function AssetAllocationCard({
                   </span>
                   {hasDelta && (
                     <span
-                      className="w-13 shrink-0 text-right text-xs font-medium whitespace-nowrap tabular-nums"
+                      className="w-13 shrink-0 text-right text-[12px] font-semibold whitespace-nowrap tabular-nums"
                       style={{ color: deltaColor }}
                     >
                       {row.delta ?? '—'}

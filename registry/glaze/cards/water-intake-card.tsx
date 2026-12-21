@@ -21,7 +21,7 @@ export function WaterIntakeCard({
   defaultValue = 5,
   goal = 8,
   onValueChange,
-  tone = 'accent',
+  tone = 'sky',
   size = 's',
   className,
   ...props
@@ -39,21 +39,21 @@ export function WaterIntakeCard({
   return (
     <Tile size={size} tone={tone} className={cn('justify-between', className)} data-slot="water-intake-card" {...props}>
       <div className="flex items-center justify-between">
-        <span className="text-sm font-medium" style={{ color: theme.soft }}>
+        <span className="text-[14px] font-medium" style={{ color: theme.soft }}>
           今日饮水
         </span>
         <Drop size={18} weight="fill" style={{ color: theme.accent }} />
       </div>
       <div className="flex items-baseline gap-1">
-        <span className="font-glaze-display text-5xl leading-none font-bold tabular-nums">
+        <span className="font-glaze-display text-[48px] leading-none font-bold tabular-nums">
           {cups}
         </span>
-        <span className="text-base font-semibold" style={{ color: theme.soft }}>
+        <span className="text-[15px] font-semibold" style={{ color: theme.soft }}>
           / {goal} 杯
         </span>
       </div>
       <div className="flex items-center justify-between gap-2">
-        <span className="text-xs whitespace-nowrap tabular-nums" style={{ color: theme.soft }}>
+        <span className="text-[12px] whitespace-nowrap tabular-nums" style={{ color: theme.soft }}>
           {cups * 250} ml
         </span>
         <Button

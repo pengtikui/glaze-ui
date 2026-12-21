@@ -17,7 +17,7 @@ export function WeatherCard({
   temp,
   condition,
   feelsLike,
-  tone = 'accent',
+  tone = 'sky',
   size = 's',
   className,
   ...props
@@ -26,7 +26,7 @@ export function WeatherCard({
   return (
     <Tile size={size} tone={tone} className={cn('justify-between', className)} data-slot="weather-card" {...props}>
       <div className="flex items-center justify-between gap-2">
-        <span className="truncate text-sm font-medium" style={{ color: theme.soft }}>
+        <span className="truncate text-[14px] font-medium" style={{ color: theme.soft }}>
           {city}
         </span>
         <FeatureIcon
@@ -37,10 +37,10 @@ export function WeatherCard({
         />
       </div>
       <div className="min-w-0">
-        <div className="font-glaze-display text-5xl leading-none font-bold tracking-tight">
+        <div className="font-glaze-display text-[48px] leading-none font-bold tracking-[-0.03em]">
           {temp}°
         </div>
-        <div className="mt-2 flex items-center justify-between gap-2 text-xs" style={{ color: theme.soft }}>
+        <div className="mt-2 flex items-center justify-between gap-2 text-[12px]" style={{ color: theme.soft }}>
           <span className="shrink-0 font-semibold whitespace-nowrap" style={{ color: theme.ink }}>
             {condition}
           </span>

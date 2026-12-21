@@ -77,8 +77,8 @@ export function SocialPostHighlightCard({
         <div className="flex min-w-0 items-center gap-2.5">
           <SocialPlatformBadge platform={platform} size="sm" />
           <div className="flex min-w-0 items-baseline gap-1.5">
-            <span className="truncate text-sm font-semibold">{author}</span>
-            <span className="truncate font-glaze-mono text-xs" style={{ color: theme.soft }}>
+            <span className="truncate text-[14px] font-bold">{author}</span>
+            <span className="truncate font-glaze-mono text-[12px]" style={{ color: theme.soft }}>
               {handle} · {timestamp}
             </span>
           </div>
@@ -87,7 +87,7 @@ export function SocialPostHighlightCard({
         <div className="flex shrink-0 items-center gap-1.5">
           {pinned && (
             <span
-              className="inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 text-xs font-medium"
+              className="inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 text-[12px] font-semibold"
               style={{ backgroundColor: chipBg, color: theme.soft }}
             >
               <PushPin size={14} weight="fill" />
@@ -109,7 +109,7 @@ export function SocialPostHighlightCard({
         </div>
       </div>
 
-      <p className="m-0 line-clamp-2 text-sm leading-relaxed font-medium" style={{ color: theme.ink }}>
+      <p className="m-0 line-clamp-2 text-[14px] leading-relaxed font-medium" style={{ color: theme.ink }}>
         {content}
       </p>
 
@@ -119,7 +119,7 @@ export function SocialPostHighlightCard({
             type="button"
             onClick={toggleLike}
             aria-pressed={liked}
-            className={`inline-flex h-7 cursor-pointer items-center gap-1.5 rounded-full px-2.5 font-glaze-mono text-xs font-medium glaze-focus ${PRESS_CLASS}`}
+            className={`inline-flex h-7 cursor-pointer items-center gap-1.5 rounded-full px-2.5 font-glaze-mono text-[12px] font-semibold glaze-focus ${PRESS_CLASS}`}
             style={{
               backgroundColor: liked
                 ? theme.dark
@@ -138,7 +138,7 @@ export function SocialPostHighlightCard({
           </button>
 
           <span
-            className="inline-flex h-7 items-center gap-1.5 rounded-full px-2.5 font-glaze-mono text-xs font-medium"
+            className="inline-flex h-7 items-center gap-1.5 rounded-full px-2.5 font-glaze-mono text-[12px] font-semibold"
             style={{ backgroundColor: chipBg, color: theme.soft }}
           >
             <ChatCircle size={14} weight="bold" />
@@ -146,7 +146,7 @@ export function SocialPostHighlightCard({
           </span>
 
           <span
-            className="inline-flex h-7 items-center gap-1.5 rounded-full px-2.5 font-glaze-mono text-xs font-medium"
+            className="inline-flex h-7 items-center gap-1.5 rounded-full px-2.5 font-glaze-mono text-[12px] font-semibold"
             style={{ backgroundColor: chipBg, color: theme.soft }}
           >
             <Repeat size={14} weight="bold" />
@@ -170,7 +170,7 @@ export function SocialPostHighlightCard({
 
         {views && (
           <span
-            className="inline-flex items-center gap-1 font-glaze-mono text-xs font-medium"
+            className="inline-flex items-center gap-1 font-glaze-mono text-[12px] font-semibold"
             style={{ color: theme.soft }}
           >
             <Eye size={14} weight="bold" />

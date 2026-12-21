@@ -314,7 +314,7 @@ export type CardPreviewRenderers = Record<string, (ctx: BlockPreviewContext) => 
 export const CARD_PREVIEW_RENDERERS: CardPreviewRenderers = {
   'spark-metric-card': () => (
     <SparkMetricCard
-      tone="accent"
+      tone="sky"
       label="今日活跃会话"
       value="18.4"
       unit="k"
@@ -501,10 +501,10 @@ export const CARD_PREVIEW_RENDERERS: CardPreviewRenderers = {
     <StatusCard tone="mint" label="系统状态" statusText="全部正常" status="normal" description="14 服务在线" animated />
   ),
   'metric-card': () => (
-    <MetricCard tone="accent" label="今日请求" value="48.2" unit="k" icon={<WifiHigh size={18} />} />
+    <MetricCard tone="sky" label="今日请求" value="48.2" unit="k" icon={<WifiHigh size={18} />} />
   ),
   'progress-card': () => (
-    <ProgressCard tone="accent" label="存储已用" percent={71} description="11.4 TB / 共 16 TB" />
+    <ProgressCard tone="peach" label="存储已用" percent={71} description="11.4 TB / 共 16 TB" />
   ),
   'ring-card': () => (
     <RingCard tone="white" label="完成率" numerator={42} denominator={50} description="本周剩余 8 项任务" />
@@ -513,11 +513,11 @@ export const CARD_PREVIEW_RENDERERS: CardPreviewRenderers = {
     <DotMatrixCard tone="white" label="容器存活" subLabel="22 / 24 运行" total={24} active={22} />
   ),
   'gauge-card': () => (
-    <GaugeCard tone="accent" label="CPU 负载" percent={34} description="4 核心 · 42°C" />
+    <GaugeCard tone="aqua" label="CPU 负载" percent={34} description="4 核心 · 42°C" />
   ),
   'quick-entry-card': ({ toast }) => (
     <QuickEntryCard
-                    tone="accent"
+                    tone="lilac"
                     title="接口文档"
                     subtitle="42 个接口 · 昨天更新"
                     icon={FileTextIcon}
@@ -526,7 +526,7 @@ export const CARD_PREVIEW_RENDERERS: CardPreviewRenderers = {
   ),
   'compare-card': () => (
     <CompareCard
-                    tone="accent"
+                    tone="rose"
                     label="本周对比上周"
                     delta="+18%"
                     primary={{ label: '本周', value: 84, display: '84h' }}
@@ -544,6 +544,7 @@ export const CARD_PREVIEW_RENDERERS: CardPreviewRenderers = {
                     checked={demoSwitch}
                     onCheckedChange={setDemoSwitch}
                     icon={DatabaseIcon}
+                    iconHue="mint"
                   />
   ),
   'members-card': () => (
@@ -564,37 +565,37 @@ export const CARD_PREVIEW_RENDERERS: CardPreviewRenderers = {
     <ClockCard tone="ink" weekday="上海 · 周五" live />
   ),
   'weather-card': () => (
-    <WeatherCard tone="accent" city="上海" temp={21} condition="晴朗" feelsLike="湿度 52%" />
+    <WeatherCard tone="sky" city="上海" temp={21} condition="晴朗" feelsLike="湿度 52%" />
   ),
   'battery-card': () => (
     <BatteryCard tone="mint" device="MacBook Pro" percent={86} charging remaining="充电中 · 18 分钟充满" />
   ),
   'temperature-card': () => (
-    <TemperatureCard tone="accent" room="客厅空调" defaultValue={23} mode="制冷" />
+    <TemperatureCard tone="aqua" room="客厅空调" defaultValue={23} mode="制冷" />
   ),
   'streak-card': () => (
-    <StreakCard tone="accent" label="阅读打卡" days={28} week={[true, true, true, true, true, true, false]} />
+    <StreakCard tone="peach" label="阅读打卡" days={28} week={[true, true, true, true, true, true, false]} />
   ),
   'rating-card': () => (
-    <RatingCard tone="accent" label="应用评分" score="4.9" reviews="2,184 条评价" />
+    <RatingCard tone="lemon" label="应用评分" score="4.9" reviews="2,184 条评价" />
   ),
   'slider-control-card': () => (
-    <SliderControlCard tone="white" label="环境光亮度" defaultValue={72} unit="%" hue="accent" />
+    <SliderControlCard tone="white" label="环境光亮度" defaultValue={72} unit="%" hue="periwinkle" />
   ),
   'mini-calendar-day-card': () => (
-    <MiniCalendarDayCard tone="accent" month="11 月" day={27} weekday="周五" eventsCount={4} />
+    <MiniCalendarDayCard tone="rose" month="11 月" day={27} weekday="周五" eventsCount={4} />
   ),
   'health-pulse-card': () => (
-    <HealthPulseCard tone="accent" bpm={64} zone="静息 · 正常" />
+    <HealthPulseCard tone="rose" bpm={64} zone="静息 · 正常" />
   ),
   'water-intake-card': () => (
-    <WaterIntakeCard tone="accent" defaultValue={5} goal={8} />
+    <WaterIntakeCard tone="sky" defaultValue={5} goal={8} />
   ),
   'signal-strength-card': () => (
     <SignalStrengthCard tone="white" ssid="Studio-6G" bars={4} latency="1.2 ms" band="Wi-Fi 6E" />
   ),
   'disk-temp-card': () => (
-    <DiskTempCard tone="accent" label="SSD 温度" tempC={48} maxC={75} device="NVMe 2TB" />
+    <DiskTempCard tone="coral" label="SSD 温度" tempC={48} maxC={75} device="NVMe 2TB" />
   ),
   'tag-cloud-card': () => (
     <TagCloudCard
@@ -642,7 +643,7 @@ export const CARD_PREVIEW_RENDERERS: CardPreviewRenderers = {
                   />
   ),
   'steps-card': () => (
-    <StepsCard tone="accent" title="节点初始化" steps={['安装镜像', '配置网络', '挂载存储', '接入监控']} currentStep={2} />
+    <StepsCard tone="sky" title="节点初始化" steps={['安装镜像', '配置网络', '挂载存储', '接入监控']} currentStep={2} />
   ),
   'object-detail-card': () => (
     <ObjectDetailCard
@@ -662,7 +663,7 @@ export const CARD_PREVIEW_RENDERERS: CardPreviewRenderers = {
   ),
   'multi-metric-card': () => (
     <MultiMetricCard
-      tone="accent"
+      tone="mint"
       title="性能指标"
       items={[
         { label: '可用率', value: '99.98', unit: '%', delta: '+0.02%', hue: 'mint' },
@@ -735,7 +736,7 @@ export const CARD_PREVIEW_RENDERERS: CardPreviewRenderers = {
   ),
   'weather-forecast-card': () => (
     <WeatherForecastCard
-                    tone="accent"
+                    tone="sky"
                     location="上海"
                     days={[
                       { day: '今', high: 22, low: 14, rain: '10%' },
@@ -763,10 +764,10 @@ export const CARD_PREVIEW_RENDERERS: CardPreviewRenderers = {
                   />
   ),
   'pomodoro-card': () => (
-    <PomodoroCard tone="accent" task="写周报" minutes={25} />
+    <PomodoroCard tone="coral" task="写周报" minutes={25} />
   ),
   'quick-note-card': () => (
-    <QuickNoteCard tone="accent" defaultValue="周五前把报价单发给客户，记得附上去年的合同。" />
+    <QuickNoteCard tone="lemon" defaultValue="周五前把报价单发给客户，记得附上去年的合同。" />
   ),
   'device-control-strip-card': () => (
     <DeviceControlStripCard
@@ -880,7 +881,7 @@ export const CARD_PREVIEW_RENDERERS: CardPreviewRenderers = {
   ),
   'schedule-agenda-card': () => (
     <ScheduleAgendaCard
-                    tone="accent"
+                    tone="sky"
                     dateLabel="11月27日 · 日程"
                     events={[
                       { time: '10:00', title: '产品双周评审', room: '会议室 3A', hue: 'periwinkle' },
@@ -914,7 +915,7 @@ export const CARD_PREVIEW_RENDERERS: CardPreviewRenderers = {
   ),
   'habit-tracker-card': () => (
     <HabitTrackerCard
-                    tone="accent"
+                    tone="mint"
                     title="习惯打卡"
                     habits={[
                       { name: '晨间阅读', hue: 'mint', days: [true, true, true, true, true, false, false] },
@@ -937,7 +938,7 @@ export const CARD_PREVIEW_RENDERERS: CardPreviewRenderers = {
   ),
   'funnel-card': () => (
     <FunnelCard
-                    tone="accent"
+                    tone="periwinkle"
                     title="注册转化漏斗"
                     steps={[
                       { label: '落地页访问', count: '32,000', pct: 100 },
@@ -967,10 +968,10 @@ export const CARD_PREVIEW_RENDERERS: CardPreviewRenderers = {
                     totalValue="100%"
                     totalLabel="总访问"
                     segments={[
-                      { name: '自然搜索', value: 44, display: '44%', color: 'var(--glaze-accent-700)' },
-                      { name: '直接访问', value: 28, display: '28%', color: 'var(--glaze-accent-500)' },
-                      { name: '社区推荐', value: 18, display: '18%', color: 'var(--glaze-accent-300)' },
-                      { name: '其他', value: 10, display: '10%', color: 'var(--glaze-n300)' },
+                      { name: '自然搜索', value: 44, display: '44%', color: 'var(--glaze-periwinkle-500)' },
+                      { name: '直接访问', value: 28, display: '28%', color: 'var(--glaze-aqua-500)' },
+                      { name: '社区推荐', value: 18, display: '18%', color: 'var(--glaze-peach-500)' },
+                      { name: '其他', value: 10, display: '10%', color: 'var(--glaze-rose-500)' },
                     ]}
                   />
   ),
@@ -988,7 +989,7 @@ export const CARD_PREVIEW_RENDERERS: CardPreviewRenderers = {
                   />
   ),
   'calendar-card': () => (
-    <CalendarCard tone="accent" defaultYear={2026} defaultMonth={11} todayDay={27} eventDays={[4, 11, 18, 20, 27]} />
+    <CalendarCard tone="lilac" defaultYear={2026} defaultMonth={11} todayDay={27} eventDays={[4, 11, 18, 20, 27]} />
   ),
   'grouped-bar-chart-card': () => (
     <GroupedBarChartCard
@@ -1054,7 +1055,7 @@ export const CARD_PREVIEW_RENDERERS: CardPreviewRenderers = {
   ),
   'floor-plan-sensor-card': () => (
     <FloorPlanSensorCard
-                    tone="accent"
+                    tone="aqua"
                     title="全屋传感器"
                     rooms={[
                       { name: '客厅', temp: '23.4°', humidity: '52%', lightOn: true, hue: 'peach' },
@@ -1613,7 +1614,7 @@ export const CARD_PREVIEW_RENDERERS: CardPreviewRenderers = {
       platform="wechat"
       title="加我微信"
       handle="linmo_studio"
-      tone="accent"
+      tone="mint"
       onCopy={(id) => toast({ title: '已复制微信号', description: id, status: 'normal' })}
     />
   ),
@@ -1624,7 +1625,7 @@ export const CARD_PREVIEW_RENDERERS: CardPreviewRenderers = {
       tiers={['1 杯', '3 杯', '5 杯']}
       supporters={186}
       goalPercent={78}
-      tone="accent"
+      tone="peach"
       onSupport={(tier) => toast({ title: `感谢支持（${tier}）`, status: 'normal' })}
     />
   ),
@@ -1635,7 +1636,7 @@ export const CARD_PREVIEW_RENDERERS: CardPreviewRenderers = {
       subtitle="每周四 20:00 语音分享"
       onlineCount="348 在线"
       memberCount="12.4K 成员"
-      tone="accent"
+      tone="periwinkle"
       onJoinChange={(j) => toast({ title: j ? '已加入' : '已退出', status: 'normal' })}
     />
   ),
@@ -1666,7 +1667,7 @@ export const CARD_PREVIEW_RENDERERS: CardPreviewRenderers = {
       replies="96"
       reposts="312"
       views="48.2K"
-      tone="accent"
+      tone="sky"
       onLikeChange={(liked) => toast({ title: liked ? '已点赞' : '已取消点赞', status: 'info' })}
     />
   ),
@@ -1677,7 +1678,7 @@ export const CARD_PREVIEW_RENDERERS: CardPreviewRenderers = {
       description="第 86 期 · 上周五发出"
       subscribers="18.4K 读者"
       cadence="每周五 · 免费"
-      tone="accent"
+      tone="sky"
       onSubscribe={(email) => toast({ title: '订阅成功', description: `已向 ${email} 发送欢迎邮件`, status: 'normal' })}
     />
   ),
@@ -1898,7 +1899,7 @@ export const CARD_PREVIEW_RENDERERS: CardPreviewRenderers = {
   ),
   'portfolio-summary-card': () => (
     <PortfolioSummaryCard
-      tone="accent"
+      tone="periwinkle"
       title="账户总资产"
       defaultPeriod="day"
       stats={[
@@ -1978,7 +1979,7 @@ export const CARD_PREVIEW_RENDERERS: CardPreviewRenderers = {
   ),
   'currency-converter-card': () => (
     <CurrencyConverterCard
-      tone="accent"
+      tone="sky"
       defaultFrom="USD"
       defaultTo="CNY"
       defaultAmount={1000}
@@ -2339,12 +2340,12 @@ export const CARD_PREVIEW_RENDERERS: CardPreviewRenderers = {
       total="¥48,600"
       valueFormatter={(v) => `¥${Number(v).toLocaleString('zh-CN')}`}
       data={[
-        { name: 'GPU 推理', size: 18400 },
-        { name: '容器集群', size: 11200 },
-        { name: '托管数据库', size: 7800 },
-        { name: '对象存储', size: 5100 },
-        { name: 'CDN 流量', size: 3600 },
-        { name: '日志检索', size: 2500 },
+        { name: 'GPU 推理', size: 18400, hue: 'periwinkle' },
+        { name: '容器集群', size: 11200, hue: 'sky' },
+        { name: '托管数据库', size: 7800, hue: 'aqua' },
+        { name: '对象存储', size: 5100, hue: 'mint' },
+        { name: 'CDN 流量', size: 3600, hue: 'peach' },
+        { name: '日志检索', size: 2500, hue: 'lilac' },
       ]}
     />
   ),
@@ -2368,7 +2369,7 @@ export const CARD_PREVIEW_RENDERERS: CardPreviewRenderers = {
       defaultState="listening"
       duration="00:24"
       caption="帮我查一下上海到北京明天上午的直飞航班。"
-      hue="accent"
+      hue="periwinkle"
     />
   ),
   'ai-trace-waterfall-card': () => (
@@ -2503,7 +2504,7 @@ export const CARD_PREVIEW_RENDERERS: CardPreviewRenderers = {
       tone="white"
       title="周留存矩阵"
       subtitle="2026 年 10–11 月新注册团队"
-      hue="accent"
+      hue="periwinkle"
       headers={['第 0 周', '第 1 周', '第 2 周', '第 3 周', '第 4 周', '第 5 周']}
       rows={[
         { cohort: '10 月第 3 周', size: 1240, values: [100, 68, 56, 49, 44, 41] },
@@ -2659,7 +2660,7 @@ export const CARD_PREVIEW_RENDERERS: CardPreviewRenderers = {
   ),
   'savings-goal-card': () => (
     <SavingsGoalCard
-      tone="accent"
+      tone="mint"
       title="备用金计划"
       saved={72000}
       target={100000}

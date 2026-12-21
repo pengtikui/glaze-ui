@@ -153,6 +153,7 @@ import { AiReasoning, AiReasoningContent, AiReasoningTrigger } from '@/component
 import { SegmentedControl } from '@/components/ui/segmented-control'
 import { StatusDot } from '@/components/ui/status-dot'
 import { StatusPill } from '@/components/ui/status-pill'
+import { Tile } from '@/components/ui/tile'
 import { useToast } from '@/components/ui/toast'
 import {
   AiToolCall,
@@ -651,7 +652,7 @@ export function AiStudioDemoPage() {
       {workspaceMode === 'studio' ? (
         <main className="mx-auto grid w-full max-w-[1440px] flex-1 grid-cols-1 gap-4 p-4 sm:p-6 lg:grid-cols-12">
           {/* Left Session Rail */}
-          <aside className="flex flex-col justify-between gap-4 rounded-tile shadow-glaze-tile bg-glaze-n0 p-4 lg:col-span-3 xl:col-span-2">
+          <aside className="flex flex-col justify-between gap-4 rounded-tile bg-glaze-n0 p-4 lg:col-span-3 xl:col-span-2">
             <div className="flex flex-col gap-3">
               <Button
                 variant="primary"
@@ -721,8 +722,8 @@ export function AiStudioDemoPage() {
           <section
             className={
               inspectorOpen
-                ? 'flex min-h-[700px] flex-col overflow-hidden rounded-tile shadow-glaze-tile bg-glaze-n0 lg:col-span-9 xl:col-span-6'
-                : 'flex min-h-[700px] flex-col overflow-hidden rounded-tile shadow-glaze-tile bg-glaze-n0 lg:col-span-9 xl:col-span-10'
+                ? 'flex min-h-[700px] flex-col overflow-hidden rounded-tile bg-glaze-n0 lg:col-span-9 xl:col-span-6'
+                : 'flex min-h-[700px] flex-col overflow-hidden rounded-tile bg-glaze-n0 lg:col-span-9 xl:col-span-10'
             }
           >
             <div className="flex items-center justify-between gap-2 border-b border-glaze-n150 px-5 py-3">
@@ -830,7 +831,7 @@ export function AiStudioDemoPage() {
                             state="output-available"
                             duration="240ms"
                           />
-                          <AiToolCallContent className="[&_[data-slot=ai-tool-call-output]]:border-t [&_[data-slot=ai-tool-call-output]]:border-glaze-n100 [&_[data-slot=ai-tool-call-output]]:pt-2.5 [&_[data-slot=json-viewer]]:bg-transparent [&_[data-slot=json-viewer]]:px-0">
+                          <AiToolCallContent>
                             <AiToolCallInput input={{ service: 'order-api', window: '4h' }} />
                             <AiToolCallOutput
                               output={{
@@ -851,7 +852,7 @@ export function AiStudioDemoPage() {
                           <AiPlanHeader>
                             <AiPlanTitle>修复计划</AiPlanTitle>
                           </AiPlanHeader>
-                          <AiPlanContent className="[&_[data-slot=ai-plan-step]]:bg-transparent">
+                          <AiPlanContent>
                             {planSteps.map((step) => (
                               <AiPlanStep
                                 key={step.id}
@@ -882,9 +883,9 @@ export function AiStudioDemoPage() {
                           />
                         </p>
 
-                        <AiSources defaultOpen={false} className="bg-transparent px-0 py-0">
+                        <AiSources defaultOpen={false}>
                           <AiSourcesTrigger count={STUDIO_SOURCES.length} />
-                          <AiSourcesContent className="[&_[data-slot=ai-source-item]]:bg-glaze-n25 [&_[data-slot=ai-source-item]:hover]:bg-glaze-n50">
+                          <AiSourcesContent>
                             {STUDIO_SOURCES.map((src) => (
                               <AiSourceItem
                                 key={src.id}
@@ -1060,7 +1061,7 @@ export function AiStudioDemoPage() {
 
           {/* Right Inspector Panel */}
           {inspectorOpen && (
-            <aside className="flex flex-col gap-3 rounded-tile shadow-glaze-tile bg-glaze-n0 p-4 lg:col-span-12 xl:col-span-4">
+            <aside className="flex flex-col gap-3 rounded-tile bg-glaze-n0 p-4 lg:col-span-12 xl:col-span-4">
               <div className="flex items-center justify-between gap-2">
                 <span className="text-base font-semibold text-glaze-n900">
                   工作区
@@ -1078,8 +1079,8 @@ export function AiStudioDemoPage() {
               </div>
 
               {inspectorTab === 'artifact' && (
-                <AiArtifact className="flex-1 rounded-none bg-transparent shadow-none">
-                  <AiArtifactHeader className="px-0 pt-0">
+                <AiArtifact className="flex-1 bg-glaze-n25/60">
+                  <AiArtifactHeader>
                     <AiArtifactHeading>
                       <AiArtifactTitle badge="SQL">修复效果预估</AiArtifactTitle>
                     </AiArtifactHeading>
@@ -1090,39 +1091,39 @@ export function AiStudioDemoPage() {
                       />
                     </AiArtifactActions>
                   </AiArtifactHeader>
-                  <AiArtifactContent view="preview" className="px-0 pb-0">
+                  <AiArtifactContent view="preview">
                     <div className="flex flex-col gap-3">
-                      <div className="flex flex-col rounded-inner bg-glaze-accent-50 p-5">
+                      <Tile tone="accent" className="min-h-28 p-5">
                         <div className="flex items-center justify-between">
-                          <span className="text-xs font-medium text-glaze-n700">订单列表 P99</span>
-                          <span className="text-xs font-medium text-glaze-mint-700">
+                          <span className="text-xs font-medium">订单列表 P99</span>
+                          <span className="text-xs font-medium">
                             -86%
                           </span>
                         </div>
-                        <span className="mt-2 font-glaze-display text-3xl font-bold tracking-tight text-glaze-accent-900 tabular-nums">
+                        <span className="mt-2 font-glaze-display text-3xl font-bold tracking-tight tabular-nums">
                           118 ms
                         </span>
-                        <span className="mt-1 text-xs text-glaze-n600">
+                        <span className="mt-1 text-xs opacity-80">
                           修复前 842 ms
                         </span>
-                      </div>
+                      </Tile>
                       <div className="grid grid-cols-2 gap-3">
-                        <div className="flex flex-col gap-2 rounded-inner bg-glaze-n25 p-5">
+                        <Tile tone="white" className="min-h-24 p-5">
                           <span className="text-xs font-medium text-glaze-n700">缓存命中率</span>
-                          <span className="font-glaze-display text-xl font-semibold text-glaze-n900 tabular-nums">
+                          <span className="mt-auto font-glaze-display text-xl font-semibold tabular-nums">
                             92%
                           </span>
-                        </div>
-                        <div className="flex flex-col gap-2 rounded-inner bg-glaze-n25 p-5">
+                        </Tile>
+                        <Tile tone="white" className="min-h-24 p-5">
                           <span className="text-xs font-medium text-glaze-n700">单次扫描行数</span>
-                          <span className="font-glaze-display text-xl font-semibold text-glaze-n900 tabular-nums">
+                          <span className="mt-auto font-glaze-display text-xl font-semibold tabular-nums">
                             20
                           </span>
-                        </div>
+                        </Tile>
                       </div>
                     </div>
                   </AiArtifactContent>
-                  <AiArtifactContent view="code" className="px-0 pb-0">
+                  <AiArtifactContent view="code">
                     <AiCodeBlock
                       code={STUDIO_FILES['order-api/migrations/add_orders_index.sql'].code}
                       language="sql"
@@ -1166,7 +1167,6 @@ export function AiStudioDemoPage() {
                   <AiQueue
                     items={queueTasks}
                     title="后台任务"
-                    className="[&_[data-slot=ai-queue-item]]:bg-transparent"
                   />
                 </div>
               )}

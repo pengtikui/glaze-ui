@@ -48,7 +48,7 @@ export const COMPONENTS_CATALOG = [
     cnTitle: '卡片',
     category: 'primitives',
     kind: 'primitive',
-    description: '所有卡片的容器：15 种底色、5 种尺寸。',
+    description: '所有卡片的容器：15 种底色、5 种尺寸，无描边无阴影。',
     parts: ['Tile', 'useTileTheme'],
     dataAttributes: [
       { attr: 'data-tone', desc: '当前卡片色调（white | sky | mint | ... | ink）' },
@@ -148,7 +148,7 @@ export const COMPONENTS_CATALOG = [
     kind: 'base-ui',
     baseUiSlug: 'tabs',
     baseUiPackage: '@base-ui/react/tabs',
-    description: '在几个选项里选一个的切换器。',
+    description: '在几个选项里选一个的胶囊形切换器。',
     parts: ['SegmentedControl', 'SegmentedControlItem', 'SegmentedControlBadge'],
     dataAttributes: [
       { attr: 'data-active', desc: '当前选中的分段项' },

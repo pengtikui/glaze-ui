@@ -1,6 +1,6 @@
 # SegmentedControl
 
-> Switcher for picking one option from a small set.
+> Pill-shaped switcher for selecting one option from a small set.
 
 ## Installation (shadcn CLI)
 
@@ -24,7 +24,7 @@ npx shadcn@latest add @glaze/segmented-control
 | --- | --- |
 | [Tabs](/llms/components/tabs.md) | When each option owns a dedicated content panel (TabPanel) |
 | [RadioGroup](/llms/components/radio-group.md) | Form submission choices with multi-line descriptions |
-| [Select](/llms/components/select.md) | More than 5 options or long labels that do not fit in a horizontal row |
+| [Select](/llms/components/select.md) | More than 5 options or long labels that do not fit in a horizontal pill bar |
 
 ## Keyboard & Reduced Motion
 
@@ -155,7 +155,7 @@ export function SegmentedControl<T extends string = string>({
           aria-label={ariaLabel}
           aria-labelledby={ariaLabelledBy}
           className={cn(
-            'relative isolate inline-flex w-fit items-center rounded-control p-1',
+            'relative isolate inline-flex w-fit items-center rounded-full p-1',
             dark ? 'glaze-on-dark bg-glaze-n0/12' : 'bg-glaze-n50',
             className,
           )}
@@ -186,9 +186,9 @@ export function SegmentedControlItem({
     <BaseTabs.Tab
       data-slot="segmented-control-item"
       className={cn(
-        'relative z-10 inline-flex cursor-pointer items-center justify-center gap-1.5 rounded-thumb font-medium whitespace-nowrap select-none outline-none',
+        'relative z-10 inline-flex cursor-pointer items-center justify-center gap-1.5 rounded-full font-medium whitespace-nowrap select-none outline-none',
         'transition-colors duration-200 ease-[cubic-bezier(0.22,1,0.36,1)]',
-        size === 'sm' ? 'h-6 px-2.5 text-xs' : 'h-8 px-3.5 text-sm',
+        size === 'sm' ? 'h-7 px-3 text-xs' : 'h-8 px-4 text-sm',
         dark
           ? 'text-glaze-n0/75 hover:text-glaze-n0 data-active:text-glaze-n900'
           : 'text-glaze-n700 hover:text-glaze-n900 data-active:text-glaze-n900',
@@ -218,7 +218,7 @@ function SegmentedControlIndicator() {
     <BaseTabs.Indicator
       data-slot="segmented-control-indicator"
       className={cn(
-        'pointer-events-none absolute top-0 left-0 z-0 rounded-thumb bg-glaze-raised shadow-glaze-subtle',
+        'pointer-events-none absolute top-0 left-0 z-0 rounded-full bg-glaze-raised shadow-glaze-subtle',
         'h-(--active-tab-height) w-(--active-tab-width)',
         '[transform:translate3d(var(--active-tab-left),var(--active-tab-top),0)]',
         'will-change-[transform,width] transition-[transform,width,height] duration-200 ease-[cubic-bezier(0.22,1,0.36,1)]',

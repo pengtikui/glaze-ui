@@ -115,9 +115,9 @@ const DEFAULT_FORECAST: BillingForecastData = {
 }
 
 const DEFAULT_RESOURCE_USAGE: BulletItem[] = [
-  { label: '团队席位', value: 21, target: 25, max: 25, unit: ' 人' },
-  { label: '对象存储', value: 380, target: 500, max: 500, unit: ' GB' },
-  { label: '推理额度', value: 78, target: 80, max: 100, unit: ' 万次' },
+  { label: '团队席位', value: 21, target: 25, max: 25, unit: ' 人', hue: 'periwinkle' },
+  { label: '对象存储', value: 380, target: 500, max: 500, unit: ' GB', hue: 'sky' },
+  { label: '推理额度', value: 78, target: 80, max: 100, unit: ' 万次', hue: 'peach' },
 ]
 
 const DEFAULT_PAYMENT_METHOD: BillingPaymentMethod = {
@@ -156,12 +156,12 @@ export function BillingUsageBlock({
       {(title || subtitle) && (
         <div>
           {title && (
-            <h2 className="m-0 font-glaze-display text-xl font-semibold text-glaze-n900">
+            <h2 className="m-0 font-glaze-display text-[22px] leading-[28px] font-semibold text-glaze-sky-900">
               {title}
             </h2>
           )}
           {subtitle && (
-            <p className="m-0 mt-1 text-sm text-glaze-n700">{subtitle}</p>
+            <p className="m-0 mt-1 text-[14px] leading-[20px] text-glaze-n700">{subtitle}</p>
           )}
         </div>
       )}
@@ -182,7 +182,7 @@ export function BillingUsageBlock({
               if (onUpgrade) onUpgrade()
               else toast({ title: '已打开套餐升级窗口', status: 'info' })
             }}
-            tone="accent"
+            tone="mint"
             size="f"
             className="h-full"
           />
@@ -218,10 +218,10 @@ export function BillingUsageBlock({
             tone="white"
             className="flex-row flex-wrap items-center justify-between gap-3 py-4"
           >
-            <div className="flex items-center gap-2.5 text-sm">
-              <CreditCard size={18} weight="duotone" className="text-glaze-accent-700" />
-              <span className="font-medium text-glaze-n900">{paymentMethod.label}</span>
-              <span className="text-xs text-glaze-n600">{paymentMethod.expiry}</span>
+            <div className="flex items-center gap-2.5 text-[13px]">
+              <CreditCard size={18} weight="duotone" className="text-glaze-periwinkle-700" />
+              <span className="font-semibold text-glaze-n900">{paymentMethod.label}</span>
+              <span className="text-[12px] text-glaze-n500">{paymentMethod.expiry}</span>
             </div>
             <Button
               size="sm"

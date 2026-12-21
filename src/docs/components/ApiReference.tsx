@@ -64,7 +64,7 @@ export function ApiReference({ component, locale = DEFAULT_LOCALE }: ApiReferenc
           </div>
 
           {sec.props.length > 0 ? (
-            <div className="overflow-x-auto rounded-tile bg-glaze-n0 shadow-glaze-tile">
+            <div className="overflow-x-auto rounded-tile bg-glaze-n0">
               <table className="w-full border-collapse text-left text-sm">
                 <thead>
                   <tr className="border-b border-glaze-n150 text-xs font-medium text-glaze-n600">
@@ -108,7 +108,7 @@ export function ApiReference({ component, locale = DEFAULT_LOCALE }: ApiReferenc
               </table>
             </div>
           ) : (
-            <div className="rounded-tile bg-glaze-n0 px-5 py-4 text-sm text-glaze-n600 shadow-glaze-tile">
+            <div className="rounded-tile bg-glaze-n0 px-5 py-4 text-sm text-glaze-n600">
               {ui.componentPage.apiExtendsFallback}
               {baseUiUrl && (
                 <>
@@ -134,7 +134,7 @@ export function ApiReference({ component, locale = DEFAULT_LOCALE }: ApiReferenc
             Types
           </h3>
           {api.helperInterfaces.map((iface) => (
-            <div key={iface.name} className="overflow-x-auto rounded-tile bg-glaze-n0 shadow-glaze-tile">
+            <div key={iface.name} className="overflow-x-auto rounded-tile bg-glaze-n0">
               <div className="border-b border-glaze-n150 px-4 py-2 font-glaze-mono text-xs font-medium text-glaze-n900">
                 {iface.name}
               </div>
@@ -159,7 +159,7 @@ export function ApiReference({ component, locale = DEFAULT_LOCALE }: ApiReferenc
       )}
 
       {api.typeAliases.length > 0 && (
-        <div className="flex flex-col gap-1.5 rounded-tile bg-glaze-n0 p-5 shadow-glaze-tile">
+        <div className="flex flex-col gap-1.5 rounded-tile bg-glaze-n0 p-5">
           {api.typeAliases.map((t) => (
             <div key={t.name} className="flex flex-wrap items-baseline gap-2 text-xs">
               <code className="font-glaze-mono font-medium text-glaze-accent-700">{t.name}</code>
@@ -173,7 +173,7 @@ export function ApiReference({ component, locale = DEFAULT_LOCALE }: ApiReferenc
       {dataAttributes.length > 0 && (
         <div id="data-attributes" className="flex flex-col gap-2.5">
           <h3 className="m-0 text-sm font-semibold text-glaze-n900">Data Attributes</h3>
-          <div className="overflow-x-auto rounded-tile bg-glaze-n0 shadow-glaze-tile">
+          <div className="overflow-x-auto rounded-tile bg-glaze-n0">
             <table className="w-full border-collapse text-left text-sm">
               <tbody className="divide-y divide-glaze-n50">
                 {dataAttributes.map((da) => (
@@ -211,7 +211,7 @@ export function ApiReference({ component, locale = DEFAULT_LOCALE }: ApiReferenc
       )}
 
       <div id="registry-dependencies" className="grid grid-cols-1 gap-3 sm:grid-cols-2">
-        <div className="flex flex-col gap-2 rounded-tile bg-glaze-n0 p-5 shadow-glaze-tile">
+        <div className="flex flex-col gap-2 rounded-tile bg-glaze-n0 p-5">
           <span className="inline-flex items-center gap-1.5 text-xs font-medium text-glaze-n600">
             <Package size={14} /> NPM
           </span>
@@ -228,7 +228,7 @@ export function ApiReference({ component, locale = DEFAULT_LOCALE }: ApiReferenc
           </div>
         </div>
 
-        <div className="flex flex-col gap-2 rounded-tile bg-glaze-n0 p-5 shadow-glaze-tile">
+        <div className="flex flex-col gap-2 rounded-tile bg-glaze-n0 p-5">
           <span className="inline-flex items-center gap-1.5 text-xs font-medium text-glaze-n600">
             <LinkIcon size={14} /> Registry
           </span>

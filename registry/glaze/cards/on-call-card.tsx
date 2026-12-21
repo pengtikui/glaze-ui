@@ -84,11 +84,11 @@ export function OnCallCard({
       <div className="flex items-center justify-between gap-3">
         <div className="flex min-w-0 items-center gap-2">
           <StatusDot status={primary.status ?? 'normal'} mode="ripple" size="sm" />
-          <span className="truncate font-glaze-display text-base font-semibold text-(--tile-ink)">
+          <span className="truncate font-glaze-display text-[17px] font-semibold text-(--tile-ink)">
             {team}
           </span>
           {scheduleName && (
-            <span className="truncate text-xs text-(--tile-soft)">{scheduleName}</span>
+            <span className="truncate text-[12px] text-(--tile-soft)">{scheduleName}</span>
           )}
         </div>
         <Button
@@ -111,18 +111,18 @@ export function OnCallCard({
         </Avatar>
         <div className="min-w-0 flex-1">
           <div className="flex items-center gap-2">
-            <span className="truncate text-base font-semibold text-(--tile-ink)">
+            <span className="truncate text-[15px] font-semibold text-(--tile-ink)">
               {primary.name}
             </span>
             <HueTag hue="mint" size="xs">
               主值班
             </HueTag>
           </div>
-          <div className="mt-0.5 truncate text-xs text-(--tile-soft)">{primary.role}</div>
+          <div className="mt-0.5 truncate text-[12px] text-(--tile-soft)">{primary.role}</div>
         </div>
       </div>
 
-      <div className="flex items-center justify-between gap-3 text-xs">
+      <div className="flex items-center justify-between gap-3 text-[12px]">
         {secondary ? (
           <div className="flex min-w-0 items-center gap-2">
             <Avatar hue={secondary.hue} size="xs">

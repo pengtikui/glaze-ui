@@ -78,7 +78,7 @@ const DEFAULT_PLANS: PricingPlan[] = [
     id: 'pro',
     name: '团队版',
     badge: '推荐',
-    tone: 'ink',
+    tone: 'sky-dark',
     monthlyPrice: 129,
     desc: '适合研发与设计团队',
     features: ['项目数量不限', 'AI 助手与多人实时协作', '99.95% SLA，工单 4 小时内响应', '180 天审计日志与角色权限'],
@@ -87,7 +87,7 @@ const DEFAULT_PLANS: PricingPlan[] = [
   {
     id: 'enterprise',
     name: '企业版',
-    tone: 'accent',
+    tone: 'periwinkle',
     monthlyPrice: 369,
     desc: '适合需要私有化部署的组织',
     features: ['SAML SSO 与 SCIM 同步', '独立集群与 VPC 对等连接', '自定义数据保留期与合规报告', '7×24 技术支持'],
@@ -133,17 +133,17 @@ export function PricingComparisonBlock({
     >
       <div className="flex flex-wrap items-end justify-between gap-4">
         <div>
-          <h2 className="m-0 font-glaze-display text-xl font-semibold tracking-tight text-glaze-n900">
+          <h2 className="m-0 font-glaze-display text-[22px] leading-[28px] font-semibold text-glaze-sky-900">
             {title}
           </h2>
           {subtitle && (
-            <p className="m-0 mt-1 text-sm text-glaze-n700">{subtitle}</p>
+            <p className="m-0 mt-1 text-[14px] leading-[20px] text-glaze-n700">{subtitle}</p>
           )}
         </div>
 
         <div className="flex flex-wrap items-center gap-3">
           <div className="flex items-center gap-2">
-            <span className="shrink-0 text-sm font-medium text-glaze-n700">席位</span>
+            <span className="shrink-0 text-[14px] leading-[20px] font-medium text-glaze-n700">席位</span>
             <NumberField
               surface="white"
               unit="席"
@@ -181,18 +181,18 @@ export function PricingComparisonBlock({
             <Tile key={plan.id} tone={plan.tone} size="s" className="justify-between gap-6 p-7">
               <div className="flex flex-col gap-3">
                 <div className="flex items-center justify-between gap-2">
-                  <span className="font-glaze-display text-xl font-semibold">
+                  <span className="font-glaze-display text-[22px] leading-[28px] font-semibold">
                     {plan.name}
                   </span>
                   {plan.badge && (
-                    <HueTag hue="accent" size="xs">
+                    <HueTag hue="lemon" size="xs">
                       {plan.badge}
                     </HueTag>
                   )}
                 </div>
 
                 <div className="flex items-baseline gap-1.5">
-                  <span className="font-glaze-display text-3xl font-bold tracking-tight tabular-nums">
+                  <span className="font-glaze-display text-[32px] leading-[36px] font-bold tracking-[-0.02em] tabular-nums">
                     {unitPrice === 0 ? (
                       '免费'
                     ) : (
@@ -200,13 +200,13 @@ export function PricingComparisonBlock({
                     )}
                   </span>
                   {unitPrice > 0 && (
-                    <span className="text-sm" style={{ color: theme.soft }}>
+                    <span className="text-[14px] leading-[20px]" style={{ color: theme.soft }}>
                       / 席位 / 月
                     </span>
                   )}
                 </div>
 
-                <p className="m-0 text-sm" style={{ color: theme.soft }}>
+                <p className="m-0 text-[14px] leading-[20px]" style={{ color: theme.soft }}>
                   {plan.desc}
                   {unitPrice > 0 && (
                     <>
@@ -217,13 +217,13 @@ export function PricingComparisonBlock({
                   )}
                 </p>
 
-                <ul className="m-0 mt-2 flex list-none flex-col gap-2.5 p-0 text-sm">
+                <ul className="m-0 mt-2 flex list-none flex-col gap-2.5 p-0 text-[14px] leading-[20px]">
                   {plan.features.map((f) => (
                     <li key={f} className="flex items-center gap-2">
                       <CheckCircle
                         size={16}
                         weight="fill"
-                        style={{ color: theme.accent }}
+                        style={{ color: isDark ? 'var(--glaze-sky-300)' : theme.accent }}
                         className="shrink-0"
                       />
                       <span>{f}</span>
@@ -255,8 +255,8 @@ export function PricingComparisonBlock({
       </div>
 
       {faqs.length > 0 && (
-        <Tile tone="white" size="s" className="justify-start gap-3 p-6">
-          <span className="text-base font-semibold text-glaze-n900">
+        <Tile tone="white" size="s" className="gap-3 p-6">
+          <span className="text-[17px] leading-[24px] font-bold text-glaze-sky-900">
             常见问题
           </span>
           <Accordion defaultValue={faqs[0] ? [faqs[0].id] : []}>

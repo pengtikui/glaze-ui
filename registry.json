@@ -128,15 +128,13 @@
           "color-glaze-aqua-dark-soft": "var(--glaze-aqua-dark-soft)",
           "color-glaze-ink-soft": "var(--glaze-ink-soft)",
           "color-glaze-on-accent": "var(--glaze-on-accent)",
-          "shadow-glaze-tile": "var(--glaze-shadow-tile)",
           "shadow-glaze-subtle": "var(--glaze-shadow-subtle)",
           "shadow-glaze-knob": "var(--glaze-shadow-knob)",
-          "shadow-glaze-button": "var(--glaze-shadow-button)",
           "shadow-glaze-overlay": "var(--glaze-shadow-overlay)",
           "shadow-glaze-modal": "var(--glaze-shadow-modal)"
         },
         "light": {
-          "glaze-canvas": "#ECF0F5",
+          "glaze-canvas": "#F2F4F8",
           "glaze-n0": "#FFFFFF",
           "glaze-n25": "#F6F7F9",
           "glaze-n50": "#F1F2F5",
@@ -241,18 +239,14 @@
           "glaze-aqua-dark-soft": "#A1E0D9",
           "glaze-ink-soft": "#CDD2DA",
           "glaze-on-accent": "#FFFFFF",
-          "glaze-shadow-tile": "0 0 0 1px rgb(27 31 39 / 0.045), 0 1px 2px rgb(27 31 39 / 0.04), 0 6px 16px -6px rgb(27 31 39 / 0.06)",
-          "glaze-shadow-subtle": "0 0 0 1px rgb(27 31 39 / 0.05), 0 1px 2px rgb(27 31 39 / 0.08)",
-          "glaze-shadow-knob": "0 0 0 1px rgb(27 31 39 / 0.06), 0 1px 3px rgb(27 31 39 / 0.2)",
-          "glaze-shadow-button": "inset 0 1px 0 rgb(255 255 255 / 0.16), 0 1px 2px rgb(27 31 39 / 0.24)",
-          "glaze-shadow-overlay": "0 2px 6px -1px rgb(27 31 39 / 0.06), 0 12px 28px -6px rgb(27 31 39 / 0.13)",
-          "glaze-shadow-modal": "0 8px 16px -4px rgb(27 31 39 / 0.08), 0 32px 64px -12px rgb(27 31 39 / 0.22)",
-          "glaze-shadow-toast": "0 2px 6px -1px rgb(27 31 39 / 0.06), 0 14px 32px -8px rgb(27 31 39 / 0.15)",
-          "glaze-sheen": "inset 0 1px 0 rgb(255 255 255 / 0.7), inset 0 0 0 1px rgb(27 31 39 / 0.04)",
-          "glaze-sheen-deep": "inset 0 1px 0 rgb(255 255 255 / 0.16), inset 0 0 0 1px rgb(255 255 255 / 0.06)"
+          "glaze-shadow-subtle": "0 1px 2px rgba(16, 24, 40, 0.08)",
+          "glaze-shadow-knob": "0 1px 3px rgba(16, 24, 40, 0.2)",
+          "glaze-shadow-overlay": "0 10px 28px rgba(18, 58, 92, 0.1), 0 1px 4px rgba(18, 58, 92, 0.05)",
+          "glaze-shadow-modal": "0 24px 64px rgba(18, 58, 92, 0.18)",
+          "glaze-shadow-toast": "0 12px 32px rgba(18, 58, 92, 0.11), 0 2px 6px rgba(18, 58, 92, 0.05)"
         },
         "dark": {
-          "glaze-canvas": "#0D0E12",
+          "glaze-canvas": "#0D0F13",
           "glaze-n0": "#171A20",
           "glaze-n25": "#1F2229",
           "glaze-n50": "#242830",
@@ -348,15 +342,11 @@
           "glaze-e150": "#3B404C",
           "glaze-e300": "#4F5562",
           "glaze-e400": "#666D7C",
-          "glaze-shadow-tile": "inset 0 1px 0 rgb(255 255 255 / 0.05), inset 0 0 0 1px rgb(255 255 255 / 0.035)",
-          "glaze-shadow-subtle": "inset 0 1px 0 rgb(255 255 255 / 0.06), 0 1px 2px rgb(0 0 0 / 0.4)",
-          "glaze-shadow-knob": "0 0 0 1px rgb(0 0 0 / 0.2), 0 1px 3px rgb(0 0 0 / 0.45)",
-          "glaze-shadow-button": "inset 0 1px 0 rgb(255 255 255 / 0.7), 0 1px 2px rgb(0 0 0 / 0.4)",
-          "glaze-shadow-overlay": "0 2px 6px -1px rgb(0 0 0 / 0.35), 0 14px 32px -6px rgb(0 0 0 / 0.55)",
-          "glaze-shadow-modal": "0 8px 16px -4px rgb(0 0 0 / 0.4), 0 32px 64px -12px rgb(0 0 0 / 0.65)",
-          "glaze-shadow-toast": "0 2px 6px -1px rgb(0 0 0 / 0.35), 0 14px 32px -8px rgb(0 0 0 / 0.55)",
-          "glaze-sheen": "inset 0 1px 0 rgb(255 255 255 / 0.07), inset 0 0 0 1px rgb(255 255 255 / 0.04)",
-          "glaze-sheen-deep": "inset 0 1px 0 rgb(255 255 255 / 0.14), inset 0 0 0 1px rgb(255 255 255 / 0.06)"
+          "glaze-shadow-subtle": "0 1px 2px rgba(0, 0, 0, 0.4)",
+          "glaze-shadow-knob": "0 1px 3px rgba(0, 0, 0, 0.45)",
+          "glaze-shadow-overlay": "0 12px 32px rgba(0, 0, 0, 0.5), 0 1px 4px rgba(0, 0, 0, 0.35)",
+          "glaze-shadow-modal": "0 24px 64px rgba(0, 0, 0, 0.6)",
+          "glaze-shadow-toast": "0 12px 32px rgba(0, 0, 0, 0.5), 0 2px 6px rgba(0, 0, 0, 0.35)"
         }
       },
       "css": {
@@ -29202,7 +29192,7 @@
       "name": "tile",
       "type": "registry:ui",
       "title": "Tile",
-      "description": "Container for all cards with 15 tones and 5 grid sizes.",
+      "description": "Container for all cards with 15 tones and 5 grid sizes, without borders or shadows.",
       "dependencies": [
         "cn"
       ],
@@ -29381,7 +29371,7 @@
       "name": "segmented-control",
       "type": "registry:ui",
       "title": "SegmentedControl",
-      "description": "Switcher for picking one option from a small set.",
+      "description": "Pill-shaped switcher for selecting one option from a small set.",
       "dependencies": [
         "@base-ui/react",
         "cn"
@@ -33219,6 +33209,7 @@
       ],
       "registryDependencies": [
         "@glaze/progress",
+        "@glaze/status-pill",
         "@glaze/style",
         "@glaze/tile",
         "@glaze/tokens"
@@ -34539,6 +34530,7 @@
       ],
       "registryDependencies": [
         "@glaze/progress",
+        "@glaze/status-pill",
         "@glaze/style",
         "@glaze/tile",
         "@glaze/tokens"
@@ -35389,6 +35381,7 @@
         "cn"
       ],
       "registryDependencies": [
+        "@glaze/hue-tag",
         "@glaze/status-dot",
         "@glaze/style",
         "@glaze/tile",
@@ -35506,6 +35499,7 @@
       ],
       "registryDependencies": [
         "@glaze/composed-chart",
+        "@glaze/status-pill",
         "@glaze/style",
         "@glaze/tile",
         "@glaze/tokens"
@@ -35855,6 +35849,7 @@
         "cn"
       ],
       "registryDependencies": [
+        "@glaze/status-pill",
         "@glaze/style",
         "@glaze/tile",
         "@glaze/tokens",
@@ -36105,6 +36100,7 @@
         "cn"
       ],
       "registryDependencies": [
+        "@glaze/status-pill",
         "@glaze/style",
         "@glaze/tile",
         "@glaze/tokens"
@@ -36219,6 +36215,7 @@
         "cn"
       ],
       "registryDependencies": [
+        "@glaze/status-pill",
         "@glaze/style",
         "@glaze/tile",
         "@glaze/tokens"
@@ -36442,6 +36439,7 @@
         "@glaze/bar-chart",
         "@glaze/line-chart",
         "@glaze/segmented-control",
+        "@glaze/status-pill",
         "@glaze/style",
         "@glaze/tile",
         "@glaze/tokens"
@@ -36632,6 +36630,7 @@
         "@glaze/finance",
         "@glaze/hue-tag",
         "@glaze/spark-chart",
+        "@glaze/status-pill",
         "@glaze/style",
         "@glaze/tile",
         "@glaze/tokens"
@@ -36816,6 +36815,7 @@
         "@glaze/dialog",
         "@glaze/drawer",
         "@glaze/form",
+        "@glaze/hue-tag",
         "@glaze/input",
         "@glaze/kpi-strip-card",
         "@glaze/select",
@@ -36923,6 +36923,7 @@
         "@glaze/calendar",
         "@glaze/feature-icon",
         "@glaze/form",
+        "@glaze/hue-tag",
         "@glaze/icon-calendar-check",
         "@glaze/input",
         "@glaze/motion",
@@ -36993,6 +36994,7 @@
         "@glaze/button",
         "@glaze/dialog",
         "@glaze/form",
+        "@glaze/hue-tag",
         "@glaze/input",
         "@glaze/members-card",
         "@glaze/progress-card",
@@ -37033,6 +37035,7 @@
         "@glaze/resizable",
         "@glaze/scroll-area",
         "@glaze/segmented-control",
+        "@glaze/status-pill",
         "@glaze/style",
         "@glaze/textarea",
         "@glaze/tile",
@@ -37131,6 +37134,7 @@
       ],
       "registryDependencies": [
         "@glaze/button",
+        "@glaze/hue-tag",
         "@glaze/progress",
         "@glaze/status-pill",
         "@glaze/style",
@@ -37331,6 +37335,7 @@
         "@glaze/ai-trace-waterfall-card",
         "@glaze/bullet-chart",
         "@glaze/bullet-target-card",
+        "@glaze/hue-tag",
         "@glaze/metric-card",
         "@glaze/status-pill",
         "@glaze/style",
@@ -37394,6 +37399,7 @@
         "@glaze/button",
         "@glaze/data-table",
         "@glaze/drawer",
+        "@glaze/hue-tag",
         "@glaze/json-viewer",
         "@glaze/key-value-list",
         "@glaze/status-pill",
@@ -37733,6 +37739,7 @@
         "@glaze/ai-trace-waterfall-card",
         "@glaze/button",
         "@glaze/file-dropzone-card",
+        "@glaze/hue-tag",
         "@glaze/input",
         "@glaze/status-pill",
         "@glaze/style",
@@ -37770,6 +37777,7 @@
         "@glaze/ai-model-eval-card",
         "@glaze/ai-voice",
         "@glaze/ai-voice-card",
+        "@glaze/hue-tag",
         "@glaze/rolling-number",
         "@glaze/status-pill",
         "@glaze/style",
@@ -37873,6 +37881,7 @@
         "@glaze/button",
         "@glaze/feature-icon",
         "@glaze/field",
+        "@glaze/hue-tag",
         "@glaze/icon-check",
         "@glaze/input",
         "@glaze/item-icon",
@@ -37912,6 +37921,7 @@
         "@glaze/drawer",
         "@glaze/empty-state",
         "@glaze/field",
+        "@glaze/hue-tag",
         "@glaze/icon-package-check",
         "@glaze/input",
         "@glaze/order-tracking-card",
@@ -38096,6 +38106,7 @@
       "registryDependencies": [
         "@glaze/avatar",
         "@glaze/button",
+        "@glaze/hue-tag",
         "@glaze/input",
         "@glaze/progress",
         "@glaze/segmented-control",
@@ -38132,6 +38143,7 @@
         "@glaze/checkbox",
         "@glaze/dialog",
         "@glaze/feature-icon",
+        "@glaze/hue-tag",
         "@glaze/icon-chart-bar",
         "@glaze/icon-cloud-server",
         "@glaze/icon-credit-card",
@@ -38280,6 +38292,7 @@
         "@glaze/button",
         "@glaze/checkbox",
         "@glaze/empty-state",
+        "@glaze/hue-tag",
         "@glaze/icon-package",
         "@glaze/inline-edit",
         "@glaze/input",
@@ -38756,6 +38769,7 @@
         "@glaze/status-dot",
         "@glaze/status-pill",
         "@glaze/style",
+        "@glaze/tile",
         "@glaze/toast",
         "@glaze/tree-view"
       ],

@@ -53,7 +53,7 @@ export function SocialPresenceListCard({
   return (
     <Tile size={size} tone={tone} className={cn('justify-start gap-4', className)} data-slot="social-presence-list-card" {...props}>
       <div className="flex items-center justify-between gap-2">
-        <span className="truncate font-glaze-display text-base font-semibold">{title}</span>
+        <span className="truncate font-glaze-display text-[17px] font-semibold">{title}</span>
         <StatusPill status={overallStatus} size="sm">{overallLabel}</StatusPill>
       </div>
 
@@ -78,7 +78,7 @@ export function SocialPresenceListCard({
                 <SocialPlatformBadge platform={acc.platform} size="sm" />
                 <div className="min-w-0">
                   <div className="flex items-center gap-1.5">
-                    <span className="truncate text-sm font-semibold" style={{ color: theme.ink }}>
+                    <span className="truncate text-[14px] font-bold" style={{ color: theme.ink }}>
                       {acc.platformName ?? preset.label}
                     </span>
                     <StatusDot
@@ -87,7 +87,7 @@ export function SocialPresenceListCard({
                       mode={acc.status === 'disabled' ? 'static' : acc.status === 'error' ? 'blink' : 'ripple'}
                     />
                   </div>
-                  <div className="truncate text-xs" style={{ color: theme.soft }}>
+                  <div className="truncate text-[12px]" style={{ color: theme.soft }}>
                     {acc.statusText}
                   </div>
                 </div>
@@ -96,13 +96,13 @@ export function SocialPresenceListCard({
               <div className="shrink-0 text-right">
                 {acc.followers && (
                   <div
-                    className="font-glaze-mono text-xs font-medium tabular-nums"
+                    className="font-glaze-mono text-[12px] font-semibold tabular-nums"
                     style={{ color: theme.ink }}
                   >
                     {acc.followers}
                   </div>
                 )}
-                <div className="max-w-[84px] truncate font-glaze-mono text-xs" style={{ color: theme.soft }}>
+                <div className="max-w-[84px] truncate font-glaze-mono text-[12px]" style={{ color: theme.soft }}>
                   {acc.handle}
                 </div>
               </div>

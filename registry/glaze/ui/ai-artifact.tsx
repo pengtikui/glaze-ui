@@ -77,7 +77,7 @@ export function AiArtifact({
       <div
         data-slot="ai-artifact"
         data-view={view}
-        className={cn('flex w-full flex-col overflow-hidden rounded-tile shadow-glaze-tile bg-glaze-n0', className)}
+        className={cn('flex w-full flex-col overflow-hidden rounded-tile bg-glaze-n0', className)}
         {...props}
       />
     </AiArtifactContext.Provider>

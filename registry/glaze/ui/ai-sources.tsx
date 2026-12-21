@@ -128,7 +128,7 @@ export function AiSourceItem({
       target="_blank"
       rel="noopener noreferrer"
       className={cn(
-        'group flex flex-col justify-between gap-1.5 rounded-control p-3 no-underline ring-1 ring-glaze-n150 transition-colors ring-inset hover:bg-glaze-n50',
+        'group flex flex-col justify-between gap-1.5 rounded-control bg-glaze-n0 p-3 no-underline transition-colors hover:bg-glaze-n25',
         className,
       )}
       {...props}

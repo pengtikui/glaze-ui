@@ -3195,7 +3195,7 @@ function AdminShellWorkspace({
               <button
                 type="button"
                 onClick={() => setCmdOpen(true)}
-                className="inline-flex h-10 cursor-pointer items-center gap-2 rounded-control bg-glaze-n25 px-3.5 text-sm text-glaze-n600 transition-colors hover:bg-glaze-n150 hover:text-glaze-n900 outline-none focus-visible:ring-2 focus-visible:ring-glaze-accent-500"
+                className="inline-flex h-10 cursor-pointer items-center gap-2 rounded-full bg-glaze-n25 px-3.5 text-sm text-glaze-n600 transition-colors hover:bg-glaze-n150 hover:text-glaze-n900 outline-none focus-visible:ring-2 focus-visible:ring-glaze-accent-500"
               >
                 <MagnifyingGlass size={16} weight="bold" className="text-glaze-n500" />
                 <span className="hidden md:inline">搜索页面或命令…</span>

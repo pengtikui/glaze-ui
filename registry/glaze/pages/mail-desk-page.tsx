@@ -393,7 +393,7 @@ export function MailDeskPage() {
             <div className="min-h-0 flex-1 p-4">
               <ResizablePanelGroup orientation="horizontal">
                 <ResizablePanel defaultSize="38%" minSize="26%">
-                  <div className="flex h-full flex-col rounded-tile shadow-glaze-tile bg-glaze-n0 p-3">
+                  <div className="flex h-full flex-col rounded-tile bg-glaze-n0 p-3">
                     <div className="flex items-center justify-between px-2 pb-2.5">
                       <span className="text-xs font-medium text-glaze-n600">
                         {filtered.length} 封
@@ -464,7 +464,7 @@ export function MailDeskPage() {
 
                 <ResizablePanel defaultSize="62%" minSize="38%">
                   {activeMail ? (
-                    <div className="flex h-full flex-col justify-between gap-4 rounded-tile shadow-glaze-tile bg-glaze-n0 p-6">
+                    <div className="flex h-full flex-col justify-between gap-4 rounded-tile bg-glaze-n0 p-6">
                       <div className="flex min-h-0 flex-1 flex-col gap-4">
                         <div className="flex flex-wrap items-start justify-between gap-3 border-b border-glaze-n150 pb-4">
                           <div className="flex items-center gap-3">
@@ -572,7 +572,7 @@ export function MailDeskPage() {
                       </div>
                     </div>
                   ) : (
-                    <div className="flex h-full items-center justify-center rounded-tile shadow-glaze-tile bg-glaze-n0 text-sm text-glaze-n600">
+                    <div className="flex h-full items-center justify-center rounded-tile bg-glaze-n0 text-sm text-glaze-n600">
                       没有邮件
                     </div>
                   )}

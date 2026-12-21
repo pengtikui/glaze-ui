@@ -31,6 +31,7 @@ import {
   EmptyStateTitle,
 } from '@/components/ui/empty-state'
 import { Field, FieldLabel } from '@/components/ui/field'
+import { HueTag } from '@/components/ui/hue-tag'
 import { Input, InputGroup, InputGroupAddon, InputGroupInput } from '@/components/ui/input'
 import { SegmentedControl } from '@/components/ui/segmented-control'
 import { Separator } from '@/components/ui/separator'
@@ -324,16 +325,16 @@ export function CommerceOrderFulfillmentBlock({
     >
       <div className="flex flex-wrap items-end justify-between gap-4">
         <div className="min-w-0">
-          <div className="flex flex-wrap items-baseline gap-2.5">
-            <h2 className="m-0 font-glaze-display text-xl font-semibold tracking-tight text-glaze-n900">
+          <div className="flex flex-wrap items-center gap-2.5">
+            <h2 className="m-0 font-glaze-display text-[22px] leading-7 font-semibold text-glaze-n900">
               {title}
             </h2>
-            <span className="text-sm text-glaze-n600 tabular-nums">
+            <HueTag hue="sky" size="sm">
               共 {orders.length} 笔
-            </span>
+            </HueTag>
           </div>
           {subtitle && (
-            <p className="m-0 mt-1 text-sm text-glaze-n600">{subtitle}</p>
+            <p className="m-0 mt-1 text-[14px] leading-5 text-glaze-n600">{subtitle}</p>
           )}
         </div>
 
@@ -372,17 +373,17 @@ export function CommerceOrderFulfillmentBlock({
         <Tile size="f" tone="white" className="justify-start gap-3 lg:col-span-7">
           <div className="flex items-center justify-between gap-2">
             <div className="flex items-center gap-2">
-              <Package size={18} weight="duotone" className="text-glaze-accent-700" />
-              <span className="font-glaze-display text-base font-semibold">订单列表</span>
+              <Package size={18} weight="duotone" className="text-glaze-periwinkle-700" />
+              <span className="font-glaze-display text-[17px] font-semibold">订单列表</span>
             </div>
-            <span className="text-xs tabular-nums text-glaze-n600">
+            <span className="text-[12px] tabular-nums text-glaze-n600">
               显示 {filteredOrders.length} / {orders.length}
             </span>
           </div>
 
           {filteredOrders.length === 0 ? (
             <EmptyState size="sm" surface="soft">
-              <EmptyStateIcon icon={PackageCheckIcon} hue="accent" />
+              <EmptyStateIcon icon={PackageCheckIcon} hue="sky" />
               <EmptyStateTitle>暂无匹配订单</EmptyStateTitle>
               <EmptyStateDescription>切换上方状态标签或清空搜索关键词</EmptyStateDescription>
             </EmptyState>
@@ -406,27 +407,27 @@ export function CommerceOrderFulfillmentBlock({
                       }
                     }}
                     className={cn(
-                      'flex cursor-pointer flex-wrap items-center justify-between gap-3 rounded-inner px-4 py-3.5 transition-colors outline-none focus-visible:ring-2 focus-visible:ring-glaze-accent-500',
+                      'flex cursor-pointer flex-wrap items-center justify-between gap-3 rounded-inner px-4 py-3.5 transition-colors outline-none focus-visible:ring-2 focus-visible:ring-glaze-periwinkle-500',
                       isSelected
-                        ? 'bg-glaze-accent-100 text-glaze-accent-900'
+                        ? 'bg-glaze-sky-100 text-glaze-sky-900'
                         : 'bg-glaze-n25 text-glaze-n900 hover:bg-glaze-n50',
                     )}
                   >
                     <div className="min-w-0 flex-1">
                       <div className="flex flex-wrap items-center gap-2">
-                        <span className="font-glaze-mono text-sm font-medium">
+                        <span className="font-glaze-mono text-[13px] font-bold">
                           {order.orderNo}
                         </span>
                         <StatusPill status={meta.status} size="sm">
                           {meta.label}
                         </StatusPill>
-                        <span className="text-xs opacity-70">{order.createdAt}</span>
+                        <span className="text-[12px] opacity-70">{order.createdAt}</span>
                       </div>
-                      <div className="mt-1 truncate text-sm">
+                      <div className="mt-1 truncate text-[14px] font-semibold">
                         {firstItem?.name}
                         {order.items.length > 1 ? ` 等 ${order.items.length} 件` : ''}
                       </div>
-                      <div className="mt-0.5 flex flex-wrap items-center gap-2 text-xs opacity-75">
+                      <div className="mt-0.5 flex flex-wrap items-center gap-2 text-[12px] opacity-75">
                         <span>{order.customer}</span>
                         <span>·</span>
                         <span>{order.carrier}</span>
@@ -434,7 +435,7 @@ export function CommerceOrderFulfillmentBlock({
                     </div>
 
                     <div className="flex shrink-0 items-center gap-2.5">
-                      <span className="text-base font-semibold tabular-nums">
+                      <span className="font-glaze-mono text-[15px] font-bold tabular-nums">
                         ¥{order.amount.toLocaleString()}
                       </span>
                       <Button
@@ -460,7 +461,7 @@ export function CommerceOrderFulfillmentBlock({
             <>
               <OrderTrackingCard
                 size="f"
-                tone="accent"
+                tone="sky"
                 orderNo={selectedOrder.orderNo}
                 carrier={selectedOrder.carrier}
                 status={STATUS_META[selectedOrder.fulfillmentStatus].status}
@@ -470,24 +471,24 @@ export function CommerceOrderFulfillmentBlock({
                 steps={selectedOrder.steps}
               />
 
-              <Tile size="f" tone="white" className="justify-start gap-4">
+              <Tile size="f" tone="white" className="justify-between gap-4">
                 <div className="flex items-start justify-between gap-3">
                   <div className="min-w-0">
-                    <div className="flex items-center gap-1.5 text-xs font-medium text-glaze-n600">
-                      <MapPin size={14} weight="bold" />
+                    <div className="flex items-center gap-1.5 text-[12px] font-medium text-glaze-n600">
+                      <MapPin size={14} weight="bold" className="text-glaze-periwinkle-700" />
                       <span>收件信息</span>
                     </div>
-                    <div className="mt-1 text-base font-semibold text-glaze-n900">
+                    <div className="mt-1 text-[15px] font-semibold text-glaze-n900">
                       {selectedOrder.customer} · {selectedOrder.phone}
                     </div>
-                    <p className="m-0 mt-1 text-sm text-glaze-n700">
+                    <p className="m-0 mt-1 text-[13px] leading-5 text-glaze-n700">
                       {selectedOrder.address}
                     </p>
                   </div>
                 </div>
 
                 {selectedOrder.refundReason && (
-                  <div className="rounded-inner bg-glaze-coral-100 px-3.5 py-2.5 text-sm text-glaze-coral-700">
+                  <div className="rounded-inner bg-glaze-coral-100 px-3.5 py-2.5 text-[12px] text-glaze-coral-700">
                     售后说明：{selectedOrder.refundReason}
                   </div>
                 )}
@@ -528,7 +529,7 @@ export function CommerceOrderFulfillmentBlock({
                   <StatusPill status={STATUS_META[selectedOrder.fulfillmentStatus].status} size="sm">
                     {STATUS_META[selectedOrder.fulfillmentStatus].label}
                   </StatusPill>
-                  <span className="text-xs text-glaze-n600">
+                  <span className="font-glaze-mono text-[12px] text-glaze-n600">
                     {selectedOrder.carrier}
                   </span>
                 </div>
@@ -541,7 +542,7 @@ export function CommerceOrderFulfillmentBlock({
 
               <DrawerBody className="flex flex-col gap-5">
                 <div className="flex flex-col gap-2">
-                  <div className="text-sm font-medium text-glaze-n900">商品明细</div>
+                  <div className="text-[13px] font-semibold text-glaze-n900">商品明细</div>
                   <div className="flex flex-col gap-2">
                     {selectedOrder.items.map((item, idx) => (
                       <div
@@ -549,14 +550,14 @@ export function CommerceOrderFulfillmentBlock({
                         className="flex items-center justify-between gap-3 rounded-inner bg-glaze-n25 px-3.5 py-2.5"
                       >
                         <div className="min-w-0">
-                          <div className="truncate text-sm font-medium text-glaze-n900">
+                          <div className="truncate text-[14px] font-semibold text-glaze-n900">
                             {item.name}
                           </div>
-                          <div className="text-sm text-glaze-n600">
+                          <div className="text-[12px] text-glaze-n600">
                             {item.spec} × {item.qty}
                           </div>
                         </div>
-                        <span className="shrink-0 text-sm font-medium tabular-nums text-glaze-n900">
+                        <span className="shrink-0 font-glaze-mono text-[13px] font-bold tabular-nums text-glaze-n900">
                           ¥{(item.price * item.qty).toLocaleString()}
                         </span>
                       </div>
@@ -567,8 +568,8 @@ export function CommerceOrderFulfillmentBlock({
                 <Separator />
 
                 <div className="flex flex-col gap-3">
-                  <div className="flex items-center gap-1.5 text-sm font-medium text-glaze-n900">
-                    <Truck size={15} weight="bold" className="text-glaze-n600" />
+                  <div className="flex items-center gap-1.5 text-[13px] font-semibold text-glaze-n900">
+                    <Truck size={15} weight="bold" className="text-glaze-sky-700" />
                     <span>变更收货地址</span>
                   </div>
                   <Field>
@@ -589,7 +590,7 @@ export function CommerceOrderFulfillmentBlock({
                 <Separator />
 
                 <div className="flex flex-col gap-3">
-                  <div className="text-sm font-medium text-glaze-n900">售后与退款</div>
+                  <div className="text-[13px] font-semibold text-glaze-n900">售后与退款</div>
                   <Field>
                     <FieldLabel>退款原因</FieldLabel>
                     <Textarea

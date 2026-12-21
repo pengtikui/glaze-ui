@@ -21,7 +21,7 @@ npx shadcn@latest add @glaze/toggle-group
 
 | Alternative | When to Choose It Instead |
 | --- | --- |
-| [SegmentedControl](/llms/components/segmented-control.md) | Single-select view switcher with a sliding thumb |
+| [SegmentedControl](/llms/components/segmented-control.md) | Single-select view switcher with a sliding pill indicator |
 | [CheckboxGroup](/llms/components/checkbox-group.md) | Multi-select text list inside a form |
 
 ## Keyboard & Reduced Motion
@@ -72,7 +72,7 @@ export function ToggleGroup({ size, className, ...props }: ToggleGroupProps) {
       <BaseToggleGroup
         data-slot="toggle-group"
         data-size={size}
-        className={cn('inline-flex items-center gap-1 rounded-control bg-glaze-n50 p-1 **:data-[slot=toggle]:rounded-thumb', className)}
+        className={cn('inline-flex items-center gap-1 rounded-full bg-glaze-n50 p-1', className)}
         {...props}
       />
     </ToggleGroupSizeContext.Provider>

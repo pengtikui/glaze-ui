@@ -6,7 +6,7 @@ import { POPUP_SURFACE, POPUP_TRANSITION_CLASS } from '@/lib/motion'
 
 /** Style of top-level triggers; also usable on a top-level `NavigationMenuLink`. */
 export function navigationMenuTriggerStyle() {
-  return 'group inline-flex h-8 cursor-pointer items-center justify-center gap-1.5 rounded-thumb px-3 py-0 text-sm font-medium text-glaze-n900 select-none outline-none transition-[background-color,color,box-shadow] duration-150 ease-[cubic-bezier(0.2,0,0,1)] hover:bg-glaze-raised data-popup-open:bg-glaze-raised data-popup-open:shadow-glaze-subtle'
+  return 'group inline-flex h-8 cursor-pointer items-center justify-center gap-1.5 rounded-full px-3.5 py-0 text-sm font-medium text-glaze-n900 select-none outline-none transition-[background-color,color,box-shadow] duration-150 ease-[cubic-bezier(0.2,0,0,1)] hover:bg-glaze-raised data-popup-open:bg-glaze-raised data-popup-open:shadow-glaze-subtle'
 }
 
 /** Navigation root; includes the popup for dropdown panels. */
@@ -34,7 +34,7 @@ export function NavigationMenuList({
   return (
     <BaseNav.List
       data-slot="navigation-menu-list"
-      className={cn('flex items-center gap-1 rounded-control bg-glaze-n50 p-1', className)}
+      className={cn('flex items-center gap-1 rounded-full bg-glaze-n50 p-1', className)}
       {...props}
     />
   )

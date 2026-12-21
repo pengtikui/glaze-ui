@@ -50,7 +50,7 @@
 | [Switch](/llms/components/switch.md) | Immediate two-state settings that apply on toggle | Requires form submit or table multi-select (use Checkbox) |
 | [Checkbox](/llms/components/checkbox.md) | Form opt-ins, multi-row selection, and parent-child indeterminate states | Immediate system setting toggle (use Switch) |
 | [RadioGroup](/llms/components/radio-group.md) | 2–6 visible mutually exclusive form options | Compact card-header switch (use SegmentedControl) or many options (use Select) |
-| [SegmentedControl](/llms/components/segmented-control.md) | 2–5 short options for instant view or timeframe switching | Each option owns a separate content panel (use Tabs) |
+| [SegmentedControl](/llms/components/segmented-control.md) | 2–5 short pill options for instant view or timeframe switching | Each option owns a separate content panel (use Tabs) |
 | [ToggleGroup](/llms/components/toggle-group.md) | Compact toolbar group of icon or short-text toggles | Multi-select text list in a form (use CheckboxGroup) |
 
 ## Inputs & Form Controls

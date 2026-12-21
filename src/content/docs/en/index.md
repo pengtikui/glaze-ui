@@ -17,8 +17,8 @@ order: 1
 
 ## Conventions
 
-- Cards bring their own surface: white cards get a hairline edge and a soft shadow, tinted and deep cards a top highlight. Don't add borders.
-- Single-line controls are `40px` tall; fields and tab rails use a `10px` radius. Only buttons, tags, switches and avatars are pill-shaped.
+- Cards have no border or shadow; they separate from the page canvas through background contrast alone. Only floating overlays carry shadows.
+- Single-line controls are pill-shaped (`rounded-full`) at `40px` height.
 - There is one accent color, periwinkle by default. Add `glaze-accent-<hue>` to `<html>` to switch it to your brand.
 - Colors use token classes (`bg-glaze-*` / `text-glaze-*`) instead of hard-coded values, so [dark mode](/en/docs/foundations#dark-mode) works automatically.
 - Built on Base UI: customize triggers with `render`, never Radix's `asChild`.

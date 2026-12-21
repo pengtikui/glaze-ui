@@ -67,7 +67,7 @@ export function AiApprovalCard({
           <button
             type="button"
             onClick={() => setState('requested')}
-            className="cursor-pointer rounded-full bg-glaze-n50 px-3 py-1 text-xs font-medium text-(--tile-soft) hover:bg-glaze-n100 hover:text-(--tile-ink)"
+            className="cursor-pointer rounded-full bg-glaze-n50 px-3 py-1 text-[12px] font-semibold text-(--tile-soft) hover:bg-glaze-n100 hover:text-(--tile-ink)"
           >
             撤销
           </button>

@@ -9,7 +9,7 @@ export const COMPONENTS_EN = {
     description: '4-column card grid (2 columns on tablet, 1 on mobile) with automatic dense packing.',
   },
   tile: {
-    description: 'Container for all cards with 15 tones and 5 grid sizes.',
+    description: 'Container for all cards with 15 tones and 5 grid sizes, without borders or shadows.',
     dataAttributes: {
       'data-tone': 'Current card tone (white | sky | mint | ... | ink)',
       'data-size': 'Current card grid size (s | w | t | l | f)',
@@ -55,7 +55,7 @@ export const COMPONENTS_EN = {
     description: 'Multi-line text input field.',
   },
   'segmented-control': {
-    description: 'Switcher for picking one option from a small set.',
+    description: 'Pill-shaped switcher for selecting one option from a small set.',
     dataAttributes: {
       'data-active': 'Present on the active segment item',
       'data-disabled': 'Present when the segment item is disabled',

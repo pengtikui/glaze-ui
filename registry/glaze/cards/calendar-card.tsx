@@ -20,7 +20,7 @@ export interface CalendarCardProps extends CardTileProps {
 }
 
 const TONE_TO_ACCENT: Partial<Record<TileTone, Hue | 'ink'>> = {
-  white: 'accent',
+  white: 'periwinkle',
   sky: 'sky',
   mint: 'mint',
   peach: 'peach',
@@ -29,7 +29,6 @@ const TONE_TO_ACCENT: Partial<Record<TileTone, Hue | 'ink'>> = {
   lemon: 'lemon',
   aqua: 'aqua',
   periwinkle: 'periwinkle',
-  accent: 'accent',
   coral: 'coral',
   'sky-dark': 'sky',
   'lilac-dark': 'lilac',
@@ -43,7 +42,7 @@ export function CalendarCard({
   defaultMonth = 11,
   todayDay = 24,
   eventDays = [5, 12, 18, 27],
-  tone = 'accent',
+  tone = 'lilac',
   onSelectDate,
   size = 'l',
   className,
@@ -56,15 +55,15 @@ export function CalendarCard({
   )
 
   const eventDaySet = React.useMemo(() => new Set(eventDays), [eventDays])
-  const accent = TONE_TO_ACCENT[tone] ?? 'accent'
+  const accent = TONE_TO_ACCENT[tone] ?? 'periwinkle'
 
   return (
     <Tile size={size} tone={tone} className={cn('justify-between gap-2 py-5 px-6', className)} data-slot="calendar-card" {...tileProps}>
       <div className="flex items-center justify-between gap-2">
-        <span className="font-glaze-display text-base font-semibold">
+        <span className="font-glaze-display text-[17px] font-semibold">
           {title}
         </span>
-        <span className="text-xs font-medium" style={{ color: theme.soft }}>
+        <span className="text-[12px] font-semibold" style={{ color: theme.soft }}>
           {selected
             ? `${selected.getFullYear()} 年 ${selected.getMonth() + 1} 月 ${selected.getDate()} 日`
             : `${month.getFullYear()} 年 ${month.getMonth() + 1} 月`}

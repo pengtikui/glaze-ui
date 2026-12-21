@@ -64,7 +64,7 @@ export function StandalonePageIsland({ slug, fullBleed = false }: StandalonePage
   if (!Page) {
     return (
       <div className="flex min-h-screen items-center justify-center bg-glaze-canvas p-6 text-glaze-n900">
-        <div className="rounded-tile shadow-glaze-tile bg-glaze-n0 p-8 text-center">
+        <div className="rounded-tile bg-glaze-n0 p-8 text-center">
           <h1 className="m-0 font-glaze-display text-2xl font-semibold">没有这个页面：{slug}</h1>
         </div>
       </div>

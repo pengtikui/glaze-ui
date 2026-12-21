@@ -378,6 +378,7 @@
       "@glaze/status-dot",
       "@glaze/status-pill",
       "@glaze/style",
+      "@glaze/tile",
       "@glaze/toast",
       "@glaze/tree-view"
     ]

@@ -11,7 +11,7 @@ export interface HabitTrackerCardProps extends CardTileProps {
 export function HabitTrackerCard({
   title,
   habits,
-  tone = 'accent',
+  tone = 'mint',
   size = 't',
   className,
   ...props
@@ -20,8 +20,8 @@ export function HabitTrackerCard({
   return (
     <Tile size={size} tone={tone} className={cn('justify-start gap-4', className)} data-slot="habit-tracker-card" {...props}>
       <div className="flex items-center justify-between">
-        <span className="font-glaze-display text-base font-semibold">{title}</span>
-        <span className="text-xs font-medium" style={{ color: theme.soft }}>
+        <span className="font-glaze-display text-[17px] font-semibold">{title}</span>
+        <span className="text-[12px] font-semibold" style={{ color: theme.soft }}>
           本周
         </span>
       </div>
@@ -38,9 +38,9 @@ export function HabitTrackerCard({
                   : glass(0.65),
             }}
           >
-            <div className="flex items-center justify-between gap-2 text-sm font-semibold" style={{ color: theme.ink }}>
+            <div className="flex items-center justify-between gap-2 text-[14px] font-bold" style={{ color: theme.ink }}>
               <span className="truncate">{h.name}</span>
-              <span className="shrink-0 text-xs whitespace-nowrap" style={{ color: theme.soft }}>
+              <span className="shrink-0 text-[12px] whitespace-nowrap" style={{ color: theme.soft }}>
                 {h.days.filter(Boolean).length}/7
               </span>
             </div>

@@ -29,7 +29,7 @@ export function ObjectDetailCard({
   status,
   statusLabel,
   icon,
-  iconHue = 'accent',
+  iconHue = 'aqua',
   fields,
   tone = 'white',
   size = 'w',
@@ -44,8 +44,8 @@ export function ObjectDetailCard({
           {icon ?? <Cube size={20} />}
         </ItemIcon>
         <span className="flex-1 min-w-0 flex flex-col gap-0.5">
-          <span className="text-base font-semibold truncate">{name}</span>
-          <span className="text-xs truncate" style={{ color: theme.soft }}>
+          <span className="text-[17px] font-bold truncate">{name}</span>
+          <span className="text-[12px] truncate" style={{ color: theme.soft }}>
             {subtitle}
           </span>
         </span>

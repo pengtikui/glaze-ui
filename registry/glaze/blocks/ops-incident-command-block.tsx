@@ -101,13 +101,13 @@ const DEFAULT_ON_CALL: IncidentOnCallConfig = {
     name: '周明远',
     role: '主值班 · 支付网关与边缘节点',
     initials: '周',
-    hue: 'accent',
+    hue: 'periwinkle',
     status: 'warning',
   },
   secondary: {
     name: '林思瑶',
     initials: '林',
-    hue: 'accent',
+    hue: 'mint',
   },
   handoffIn: '4 小时后交班',
 }
@@ -347,7 +347,7 @@ export function OpsIncidentCommandBlock({
       <div className="flex flex-wrap items-end justify-between gap-4">
         <div className="min-w-0">
           <div className="flex flex-wrap items-center gap-2.5">
-            <h2 className="m-0 font-glaze-display text-xl font-semibold tracking-tight text-glaze-n900">
+            <h2 className="m-0 font-glaze-display text-[22px] leading-7 font-semibold text-glaze-n900">
               {title}
             </h2>
             <StatusPill status={openCount > 0 ? 'warning' : 'normal'} size="sm">
@@ -355,7 +355,7 @@ export function OpsIncidentCommandBlock({
             </StatusPill>
           </div>
           {subtitle && (
-            <p className="m-0 mt-1 text-sm text-glaze-n600">{subtitle}</p>
+            <p className="m-0 mt-1 text-[14px] leading-5 text-glaze-n600">{subtitle}</p>
           )}
         </div>
 
@@ -395,17 +395,17 @@ export function OpsIncidentCommandBlock({
       </div>
 
       {activeIncident && (
-        <Tile size="f" tone="white" className="justify-start gap-3.5">
+        <Tile size="f" tone="white" className="gap-3.5">
           <div className="flex flex-wrap items-center justify-between gap-3">
             <div className="flex min-w-0 flex-wrap items-center gap-2">
               <Siren size={18} weight="duotone" className="shrink-0 text-glaze-coral-500" />
-              <span className="font-glaze-mono text-sm font-medium text-glaze-n600">
+              <span className="font-glaze-mono text-[13px] font-semibold text-glaze-n600">
                 {activeIncident.id}
               </span>
               <HueTag hue={SEVERITY_META[activeIncident.severity].hue} size="xs">
                 {SEVERITY_META[activeIncident.severity].label}
               </HueTag>
-              <span className="truncate font-glaze-display text-base font-semibold text-glaze-n900">
+              <span className="truncate font-glaze-display text-[17px] font-semibold text-glaze-n900">
                 {activeIncident.title}
               </span>
             </div>
@@ -420,7 +420,7 @@ export function OpsIncidentCommandBlock({
                     aria-pressed={selected}
                     onClick={() => setActiveId(item.id)}
                     className={cn(
-                      'cursor-pointer rounded-full px-3 py-1 font-glaze-mono text-xs font-medium transition-colors outline-none focus-visible:ring-2 focus-visible:ring-glaze-accent-500',
+                      'cursor-pointer rounded-full px-3 py-1 font-glaze-mono text-[12px] font-semibold transition-colors outline-none focus-visible:ring-2 focus-visible:ring-glaze-periwinkle-500',
                       selected
                         ? 'bg-glaze-inverse text-glaze-on-inverse'
                         : 'bg-glaze-n50 text-glaze-n700 hover:bg-glaze-n100',
@@ -435,8 +435,8 @@ export function OpsIncidentCommandBlock({
 
           <div className="flex flex-wrap items-center justify-between gap-3 rounded-inner bg-glaze-n25 px-4 py-3">
             <div className="min-w-0 flex-1">
-              <p className="m-0 text-sm text-glaze-n800">{activeIncident.summary}</p>
-              <div className="mt-1 flex flex-wrap items-center gap-3 text-xs text-glaze-n600">
+              <p className="m-0 text-[14px] leading-5 text-glaze-n800">{activeIncident.summary}</p>
+              <div className="mt-1 flex flex-wrap items-center gap-3 text-[12px] text-glaze-n600">
                 <span>影响服务：{activeIncident.service}</span>
                 <span>触发时间：{activeIncident.time}</span>
               </div>

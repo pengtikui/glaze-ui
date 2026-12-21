@@ -1,5 +1,6 @@
 import { cn } from 'cn'
 import { ComposedChart, type ComposedSeries } from '@/components/ui/composed-chart'
+import { StatusPill } from '@/components/ui/status-pill'
 import { Tile, type CardTileProps } from '@/components/ui/tile'
 import { HUE_PALETTES, TILE_THEMES, type Hue, type Status } from '@/lib/tokens'
 
@@ -17,9 +18,9 @@ export interface ComposedChartCardProps extends CardTileProps {
   title: string
   /** Subtitle (data range or metric definition) */
   subtitle?: string
-  /** Single-metric change in the top-right corner (common at L size) */
+  /** Single-metric change pill in the top-right corner (common at L size) */
   delta?: string
-  /** Semantic status of the change, drives its text colour */
+  /** Semantic status of the change pill */
   deltaStatus?: Status
   /** Multi-metric summary in the top-right corner (common at F size) */
   highlights?: ComposedChartHighlight[]
@@ -33,13 +34,6 @@ export interface ComposedChartCardProps extends CardTileProps {
   leftYTickFormatter?: (value: unknown) => string
   /** Right Y-axis tick formatter */
   rightYTickFormatter?: (value: unknown) => string
-}
-
-const DELTA_HUES: Partial<Record<Status, Hue>> = {
-  normal: 'mint',
-  warning: 'peach',
-  error: 'coral',
-  info: 'sky',
 }
 
 export function ComposedChartCard({
@@ -70,9 +64,9 @@ export function ComposedChartCard({
     >
       <div className="flex flex-wrap items-start justify-between gap-3">
         <div>
-          <div className="font-glaze-display text-xl font-semibold">{title}</div>
+          <div className="font-glaze-display text-[22px] font-semibold">{title}</div>
           {subtitle && (
-            <div className="mt-0.5 text-sm" style={{ color: theme.soft }}>
+            <div className="mt-0.5 text-[14px]" style={{ color: theme.soft }}>
               {subtitle}
             </div>
           )}
@@ -82,11 +76,11 @@ export function ComposedChartCard({
           <div className="flex flex-wrap items-center gap-5">
             {highlights.map((h) => (
               <div key={h.label} className="flex flex-col">
-                <span className="text-xs font-medium" style={{ color: theme.soft }}>
+                <span className="text-[12px] font-medium" style={{ color: theme.soft }}>
                   {h.label}
                 </span>
                 <span
-                  className="font-glaze-display text-xl leading-6 font-semibold tabular-nums"
+                  className="font-glaze-display text-[22px] leading-6 font-semibold tabular-nums"
                   style={{
                     color: h.hue
                       ? theme.dark
@@ -101,16 +95,9 @@ export function ComposedChartCard({
             ))}
           </div>
         ) : delta ? (
-          <span
-            className="text-sm font-medium whitespace-nowrap tabular-nums"
-            style={{
-              color: DELTA_HUES[deltaStatus]
-                ? HUE_PALETTES[DELTA_HUES[deltaStatus]][theme.dark ? 300 : 700]
-                : theme.soft,
-            }}
-          >
+          <StatusPill status={deltaStatus} showDot={false} size="sm">
             {delta}
-          </span>
+          </StatusPill>
         ) : null}
       </div>
 

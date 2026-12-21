@@ -22,7 +22,7 @@ export function StepsCard({
   title,
   steps,
   currentStep,
-  tone = 'accent',
+  tone = 'aqua',
   size = 'w',
   className,
   ...props
@@ -32,8 +32,8 @@ export function StepsCard({
   return (
     <Tile size={size} tone={tone} data-slot="steps-card" className={className} {...props}>
       <div className="flex items-baseline justify-between gap-2">
-        <span className="text-base font-semibold">{title}</span>
-        <span className="text-sm" style={{ color: theme.soft }}>
+        <span className="text-[17px] font-bold">{title}</span>
+        <span className="text-[14px]" style={{ color: theme.soft }}>
           第 {currentStep + 1} 步 / 共 {steps.length} 步
         </span>
       </div>

@@ -177,7 +177,7 @@ function CalendarPresetsDemo() {
   }
 
   return (
-    <div className="flex flex-col overflow-hidden rounded-tile shadow-glaze-tile bg-glaze-n0 md:flex-row">
+    <div className="flex flex-col overflow-hidden rounded-tile bg-glaze-n0 md:flex-row">
       <div className="flex flex-col justify-between gap-3 bg-glaze-n25 p-4 md:w-48">
         <div>
           <div className="mb-2.5 flex items-center gap-1.5 px-2 text-xs font-medium text-glaze-n600">
@@ -650,7 +650,7 @@ function CalendarCustomCellsDemo() {
   return (
     <div className="grid w-full grid-cols-1 gap-5 lg:grid-cols-2">
       {/* A. 日程圆点日历 */}
-      <div className="flex flex-col items-center justify-between gap-3 rounded-tile shadow-glaze-tile bg-glaze-n0 p-5">
+      <div className="flex flex-col items-center justify-between gap-3 rounded-tile bg-glaze-n0 p-5">
         <div className="flex w-full items-center justify-between">
           <span className="font-glaze-display text-base font-semibold text-glaze-n900">
             日程
@@ -709,7 +709,7 @@ function CalendarCustomCellsDemo() {
       </div>
 
       {/* B. 价格预订日历 */}
-      <div className="flex flex-col items-center justify-between gap-3 rounded-tile shadow-glaze-tile bg-glaze-n0 p-5">
+      <div className="flex flex-col items-center justify-between gap-3 rounded-tile bg-glaze-n0 p-5">
         <div className="flex w-full items-center justify-between">
           <span className="flex items-center gap-1.5 font-glaze-display text-base font-semibold text-glaze-n900">
             <Sparkle size={16} weight="duotone" className="text-glaze-accent-700" />
@@ -807,7 +807,7 @@ function CalendarFormDemo() {
   })
 
   return (
-    <div className="w-full max-w-md rounded-tile shadow-glaze-tile bg-glaze-n0 p-6">
+    <div className="w-full max-w-md rounded-tile bg-glaze-n0 p-6">
       <Form form={form} className="gap-4">
         <form.Field
           name="destination"
@@ -1012,7 +1012,7 @@ export function PresetsCalendarExample() {
   }
 
   return (
-    <div className="flex rounded-tile shadow-glaze-tile bg-glaze-n0 p-4 gap-4">
+    <div className="flex rounded-tile bg-glaze-n0 p-4 gap-4">
       <div className="flex flex-col gap-1.5">
         <button onClick={() => applyPreset(subDays(today, 6), today)}>最近 7 天</button>
         <button onClick={() => applyPreset(subDays(today, 29), today)}>最近 30 天</button>

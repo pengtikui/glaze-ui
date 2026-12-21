@@ -92,17 +92,17 @@ export interface OnboardingCompletePayload {
 }
 
 const DEFAULT_INVITES: OnboardingInvite[] = [
-  { id: 'inv-1', name: '林知夏', email: 'lin.zhixia@xinglan.io', role: 'admin', hue: 'accent' },
-  { id: 'inv-2', name: '周明轩', email: 'zhou.mx@xinglan.io', role: 'editor', hue: 'accent' },
-  { id: 'inv-3', name: '苏念安', email: 'su.na@xinglan.io', role: 'viewer', hue: 'accent' },
+  { id: 'inv-1', name: '林知夏', email: 'lin.zhixia@xinglan.io', role: 'admin', hue: 'periwinkle' },
+  { id: 'inv-2', name: '周明轩', email: 'zhou.mx@xinglan.io', role: 'editor', hue: 'mint' },
+  { id: 'inv-3', name: '苏念安', email: 'su.na@xinglan.io', role: 'viewer', hue: 'sky' },
 ]
 
 const STEP_LABELS = ['创建账号', '工作区配置', '邀请成员', '激活凭证'] as const
 
-const ROLE_LABELS: Record<OnboardingRole, { label: string; tone: 'soft' | 'neutral' }> = {
-  admin: { label: '管理员', tone: 'soft' },
-  editor: { label: '编辑者', tone: 'neutral' },
-  viewer: { label: '查看者', tone: 'neutral' },
+const ROLE_LABELS: Record<OnboardingRole, { label: string; hue: Hue }> = {
+  admin: { label: '管理员', hue: 'periwinkle' },
+  editor: { label: '编辑者', hue: 'mint' },
+  viewer: { label: '查看者', hue: 'sky' },
 }
 
 const TEAM_SIZE_LABELS: Record<OnboardingTeamSize, string> = {
@@ -117,6 +117,8 @@ const REGION_OPTIONS = [
   { value: 'cn-north', label: '华北 · 北京' },
   { value: 'ap-sg', label: '新加坡' },
 ]
+
+const INVITE_HUES: Hue[] = ['periwinkle', 'mint', 'sky', 'peach', 'lilac', 'aqua']
 
 export function AuthOnboardingWizardBlock({
   title = '创建工作区',
@@ -204,7 +206,7 @@ export function AuthOnboardingWizardBlock({
       name: prefix.slice(0, 8),
       email: cleaned,
       role: inviteRole,
-      hue: 'accent',
+      hue: INVITE_HUES[invites.length % INVITE_HUES.length] ?? 'sky',
     }
     setInvites((prev) => [...prev, nextItem])
     setInviteEmail('')
@@ -246,11 +248,11 @@ export function AuthOnboardingWizardBlock({
     >
       <div className="flex flex-wrap items-end justify-between gap-4">
         <div>
-          <h2 className="m-0 font-glaze-display text-xl font-semibold text-glaze-n900">
+          <h2 className="m-0 font-glaze-display text-[22px] leading-[28px] font-semibold text-glaze-sky-900">
             {title}
           </h2>
           {subtitle && (
-            <p className="m-0 mt-1 text-sm text-glaze-n700">{subtitle}</p>
+            <p className="m-0 mt-1 text-[14px] leading-[20px] text-glaze-n700">{subtitle}</p>
           )}
         </div>
         <div className="flex items-center gap-2">
@@ -273,7 +275,7 @@ export function AuthOnboardingWizardBlock({
       </div>
 
       <Tile size="f" tone="white" className="min-h-0 p-5">
-        <Stepper activeStep={completed ? STEP_LABELS.length : step}>
+        <Stepper activeStep={completed ? STEP_LABELS.length : step} hue="periwinkle">
           {STEP_LABELS.map((label, idx) => (
             <StepperItem key={label} step={idx}>
               <StepperSeparator />
@@ -295,27 +297,27 @@ export function AuthOnboardingWizardBlock({
       <div className="grid grid-cols-1 gap-4 lg:grid-cols-12">
         <Tile
           size="f"
-          tone="ink"
+          tone="sky-dark"
           className="min-h-0 justify-between gap-6 p-7 lg:col-span-4"
         >
           <div className="flex items-center justify-between gap-2">
-            <span className="inline-flex items-center gap-2 font-glaze-display text-base font-semibold text-glaze-n0">
+            <span className="inline-flex items-center gap-2 font-glaze-display text-[17px] font-semibold text-glaze-n0">
               <span className="inline-flex h-8 w-8 items-center justify-center rounded-icon bg-glaze-n0/15">
                 <Sparkle size={16} weight="fill" />
               </span>
               {brandName}
             </span>
-            <span className="text-xs text-glaze-n0/75">
+            <HueTag hue="aqua" size="xs">
               {regionLabel}
-            </span>
+            </HueTag>
           </div>
 
           <div className="flex flex-col gap-3">
-            <div className="text-xs font-medium text-glaze-n0/65">工作区预览</div>
-            <div className="font-glaze-display text-2xl leading-tight font-semibold tracking-tight text-glaze-n0">
+            <div className="text-[12px] font-medium text-glaze-n0/65">工作区预览</div>
+            <div className="font-glaze-display text-[24px] leading-tight font-bold text-glaze-n0">
               {workspaceName || '未命名工作区'}
             </div>
-            <div className="flex flex-wrap items-center gap-2 text-xs text-glaze-n0/75">
+            <div className="flex flex-wrap items-center gap-2 text-[12px] text-glaze-n0/75">
               <span>{fullName || '创建人'}</span>
               <span>·</span>
               <span>{TEAM_SIZE_LABELS[teamSize]}</span>
@@ -323,9 +325,9 @@ export function AuthOnboardingWizardBlock({
           </div>
 
           <div className="flex flex-col gap-3 rounded-inner bg-glaze-n0/10 p-4">
-            <div className="flex items-center justify-between text-xs text-glaze-n0/75">
+            <div className="flex items-center justify-between text-[12px] text-glaze-n0/75">
               <span>首批协作成员</span>
-              <span className="font-medium tabular-nums">
+              <span className="font-glaze-mono font-semibold tabular-nums">
                 {invites.length} 人
               </span>
             </div>
@@ -336,7 +338,7 @@ export function AuthOnboardingWizardBlock({
                 </Avatar>
               ))}
               {invites.length === 0 && (
-                <span className="text-xs text-glaze-n0/60">暂未添加成员</span>
+                <span className="text-[12px] text-glaze-n0/60">暂未添加成员</span>
               )}
             </div>
           </div>
@@ -350,17 +352,17 @@ export function AuthOnboardingWizardBlock({
           {step === 0 && (
             <div className="flex flex-col gap-4">
               <div className="flex items-center justify-between">
-                <h3 className="m-0 font-glaze-display text-lg font-semibold text-glaze-n900">
+                <h3 className="m-0 font-glaze-display text-[19px] font-semibold text-glaze-n900">
                   创建管理员账号
                 </h3>
-                <span className="text-xs text-glaze-n600">
+                <HueTag hue="periwinkle" size="xs">
                   步骤 1
-                </span>
+                </HueTag>
               </div>
 
               <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
                 <label className="flex flex-col gap-1.5">
-                  <span className="text-sm font-medium text-glaze-n900">姓名</span>
+                  <span className="text-[13px] font-semibold text-glaze-n900">姓名</span>
                   <InputGroup>
                     <InputGroupAddon>
                       <User size={16} />
@@ -374,7 +376,7 @@ export function AuthOnboardingWizardBlock({
                 </label>
 
                 <label className="flex flex-col gap-1.5">
-                  <span className="text-sm font-medium text-glaze-n900">企业邮箱</span>
+                  <span className="text-[13px] font-semibold text-glaze-n900">企业邮箱</span>
                   <InputGroup>
                     <InputGroupAddon>
                       <EnvelopeSimple size={16} />
@@ -390,7 +392,7 @@ export function AuthOnboardingWizardBlock({
               </div>
 
               <label className="flex flex-col gap-1.5">
-                <span className="text-sm font-medium text-glaze-n900">登录密码</span>
+                <span className="text-[13px] font-semibold text-glaze-n900">登录密码</span>
                 <InputGroup>
                   <InputGroupAddon>
                     <LockKey size={16} />
@@ -404,7 +406,7 @@ export function AuthOnboardingWizardBlock({
                 </InputGroup>
               </label>
 
-              <label className="inline-flex cursor-pointer items-center gap-2.5 pt-1 text-sm text-glaze-n700 select-none">
+              <label className="inline-flex cursor-pointer items-center gap-2.5 pt-1 text-[13px] text-glaze-n700 select-none">
                 <Checkbox checked={agreeTerms} onCheckedChange={setAgreeTerms} />
                 已阅读并同意服务条款与隐私政策
               </label>
@@ -414,16 +416,16 @@ export function AuthOnboardingWizardBlock({
           {step === 1 && (
             <div className="flex flex-col gap-5">
               <div className="flex items-center justify-between">
-                <h3 className="m-0 font-glaze-display text-lg font-semibold text-glaze-n900">
+                <h3 className="m-0 font-glaze-display text-[19px] font-semibold text-glaze-n900">
                   工作区与团队规模
                 </h3>
-                <span className="text-xs text-glaze-n600">
+                <HueTag hue="sky" size="xs">
                   步骤 2
-                </span>
+                </HueTag>
               </div>
 
               <label className="flex flex-col gap-1.5">
-                <span className="text-sm font-medium text-glaze-n900">工作区名称</span>
+                <span className="text-[13px] font-semibold text-glaze-n900">工作区名称</span>
                 <InputGroup>
                   <InputGroupAddon>
                     <Buildings size={16} />
@@ -437,7 +439,7 @@ export function AuthOnboardingWizardBlock({
               </label>
 
               <div className="flex flex-col gap-2">
-                <span className="text-sm font-medium text-glaze-n900">团队规模</span>
+                <span className="text-[13px] font-semibold text-glaze-n900">团队规模</span>
                 <SegmentedControl<OnboardingTeamSize>
                   value={teamSize}
                   onValueChange={setTeamSize}
@@ -451,7 +453,7 @@ export function AuthOnboardingWizardBlock({
               </div>
 
               <div className="flex flex-col gap-2">
-                <span className="text-sm font-medium text-glaze-n900">数据驻留区域</span>
+                <span className="text-[13px] font-semibold text-glaze-n900">数据驻留区域</span>
                 <SegmentedControl
                   value={region}
                   onValueChange={setRegion}
@@ -465,14 +467,14 @@ export function AuthOnboardingWizardBlock({
             <div className="flex flex-col gap-4">
               <div className="flex items-center justify-between">
                 <div className="flex items-center gap-2">
-                  <UsersThree size={18} weight="duotone" className="text-glaze-accent-700" />
-                  <h3 className="m-0 font-glaze-display text-lg font-semibold text-glaze-n900">
+                  <UsersThree size={18} weight="duotone" className="text-glaze-periwinkle-700" />
+                  <h3 className="m-0 font-glaze-display text-[19px] font-semibold text-glaze-n900">
                     邀请协作成员
                   </h3>
                 </div>
-                <span className="text-xs text-glaze-n600">
+                <HueTag hue="mint" size="xs">
                   {invites.length} 人待发送
-                </span>
+                </HueTag>
               </div>
 
               <div className="flex flex-col gap-2.5 sm:flex-row sm:items-center">
@@ -518,17 +520,17 @@ export function AuthOnboardingWizardBlock({
                           <AvatarFallback>{member.name.slice(0, 1)}</AvatarFallback>
                         </Avatar>
                         <div className="min-w-0">
-                          <div className="truncate text-sm font-medium text-glaze-n900">
+                          <div className="truncate text-[14px] font-semibold text-glaze-n900">
                             {member.name}
                           </div>
-                          <div className="truncate text-sm text-glaze-n600">
+                          <div className="truncate font-glaze-mono text-[12px] text-glaze-n600">
                             {member.email}
                           </div>
                         </div>
                       </div>
 
                       <div className="flex shrink-0 items-center gap-2">
-                        <HueTag tone={roleMeta.tone} size="xs">
+                        <HueTag hue={roleMeta.hue} size="xs">
                           {roleMeta.label}
                         </HueTag>
                         <Button
@@ -552,8 +554,8 @@ export function AuthOnboardingWizardBlock({
             <div className="flex flex-col gap-4">
               <div className="flex items-center justify-between">
                 <div className="flex items-center gap-2">
-                  <Key size={18} weight="duotone" className="text-glaze-accent-700" />
-                  <h3 className="m-0 font-glaze-display text-lg font-semibold text-glaze-n900">
+                  <Key size={18} weight="duotone" className="text-glaze-mint-700" />
+                  <h3 className="m-0 font-glaze-display text-[19px] font-semibold text-glaze-n900">
                     确认并激活凭证
                   </h3>
                 </div>
@@ -565,8 +567,8 @@ export function AuthOnboardingWizardBlock({
               <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
                 <div className="flex items-center justify-between gap-2 rounded-inner bg-glaze-n25 px-4 py-3">
                   <div className="min-w-0">
-                    <div className="text-xs text-glaze-n600">工作区编号</div>
-                    <div className="truncate font-glaze-mono text-sm font-semibold text-glaze-n900">
+                    <div className="text-[12px] text-glaze-n600">工作区编号</div>
+                    <div className="truncate font-glaze-mono text-[14px] font-semibold text-glaze-n900">
                       {workspaceId}
                     </div>
                   </div>
@@ -579,8 +581,8 @@ export function AuthOnboardingWizardBlock({
 
                 <div className="flex items-center justify-between gap-2 rounded-inner bg-glaze-n25 px-4 py-3">
                   <div className="min-w-0">
-                    <div className="text-xs text-glaze-n600">初始化令牌</div>
-                    <div className="truncate font-glaze-mono text-sm font-semibold text-glaze-n900">
+                    <div className="text-[12px] text-glaze-n600">初始化令牌</div>
+                    <div className="truncate font-glaze-mono text-[14px] font-semibold text-glaze-n900">
                       {activationToken.slice(0, 14)}••••••
                     </div>
                   </div>
@@ -592,12 +594,12 @@ export function AuthOnboardingWizardBlock({
                 </div>
               </div>
 
-              <div className="flex flex-col gap-2.5 rounded-inner bg-glaze-n25 p-4">
-                <label className="inline-flex cursor-pointer items-center gap-2.5 text-sm font-medium text-glaze-n900 select-none">
+              <div className="flex flex-col gap-2.5 rounded-inner bg-glaze-mint-50 p-4">
+                <label className="inline-flex cursor-pointer items-center gap-2.5 text-[14px] font-medium text-glaze-mint-900 select-none">
                   <Checkbox checked={enforceMfa} onCheckedChange={setEnforceMfa} />
                   强制管理员启用两步验证
                 </label>
-                <label className="inline-flex cursor-pointer items-center gap-2.5 text-sm font-medium text-glaze-n900 select-none">
+                <label className="inline-flex cursor-pointer items-center gap-2.5 text-[14px] font-medium text-glaze-mint-900 select-none">
                   <Checkbox checked={seedSample} onCheckedChange={setSeedSample} />
                   初始化示例看板与权限模板
                 </label>

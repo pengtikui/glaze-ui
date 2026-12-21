@@ -63,7 +63,7 @@ const DEFAULT_NOTICES: NoticeItem[] = [
     id: 'n1',
     actor: '陈序',
     initials: '陈',
-    hue: 'accent',
+    hue: 'periwinkle',
     title: '申请将 gateway-edge v4.12 推进至 100% 流量',
     time: '3 分钟前',
     unread: true,
@@ -74,7 +74,7 @@ const DEFAULT_NOTICES: NoticeItem[] = [
     id: 'n2',
     actor: '林知微',
     initials: '林',
-    hue: 'accent',
+    hue: 'mint',
     title: '在「慢查询索引迁移」中 @了你：已补充回滚 SQL',
     time: '18 分钟前',
     unread: true,
@@ -84,7 +84,7 @@ const DEFAULT_NOTICES: NoticeItem[] = [
     id: 'n3',
     actor: '计费系统',
     initials: '计',
-    hue: 'accent',
+    hue: 'peach',
     title: '本月 API 调用量已达配额 78%，预计 5 天后触达上限',
     time: '1 小时前',
     unread: false,
@@ -135,14 +135,14 @@ export function NotificationsInboxBlock({
       <Tile size="f" tone="white" className="justify-start gap-4">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div className="flex flex-col gap-0.5">
-            <div className="flex items-baseline gap-2.5">
-              <h3 className="m-0 font-glaze-display text-xl font-semibold tracking-tight text-glaze-n900">{title}</h3>
-              {unreadCount > 0 && <span className="text-xs font-medium text-glaze-accent-700">{unreadCount} 未读</span>}
+            <div className="flex items-center gap-2.5">
+              <h3 className="m-0 font-glaze-display text-[19px] font-semibold">{title}</h3>
+              {unreadCount > 0 && <StatusPill status="info" size="sm">{unreadCount} 未读</StatusPill>}
             </div>
-            {subtitle && <span className="text-sm text-glaze-n600">{subtitle}</span>}
+            {subtitle && <span className="text-[12px] text-glaze-n600">{subtitle}</span>}
           </div>
           <div className="flex flex-wrap items-center gap-3">
-            <label className="flex cursor-pointer items-center gap-2 text-sm font-medium text-glaze-n700">
+            <label className="flex cursor-pointer items-center gap-2 text-[12px] font-medium text-glaze-n600">
               <BellSlash size={14} weight="bold" />
               <span>免打扰</span>
               <Switch
@@ -182,7 +182,7 @@ export function NotificationsInboxBlock({
 
         {visible.length === 0 ? (
           <EmptyState size="sm" surface="soft">
-            <EmptyStateIcon icon={BellIcon} hue="accent" />
+            <EmptyStateIcon icon={BellIcon} hue="lilac" />
             <EmptyStateTitle>暂无未读通知</EmptyStateTitle>
             <EmptyStateDescription>所有消息均已处理完毕</EmptyStateDescription>
           </EmptyState>
@@ -199,11 +199,11 @@ export function NotificationsInboxBlock({
                   </Avatar>
                   <div className="min-w-0">
                     <div className="flex items-center gap-2">
-                      <span className="text-sm font-medium text-glaze-n900">{item.actor}</span>
-                      {item.unread && <span className="h-2 w-2 rounded-full bg-glaze-accent-500" />}
-                      <span className="text-xs text-glaze-n600">{item.time}</span>
+                      <span className="text-[13px] font-bold text-glaze-n900">{item.actor}</span>
+                      {item.unread && <span className="h-2 w-2 rounded-full bg-glaze-periwinkle-500" />}
+                      <span className="text-[12px] text-glaze-n500">{item.time}</span>
                     </div>
-                    <p className="m-0 mt-0.5 truncate text-sm text-glaze-n700">{item.title}</p>
+                    <p className="m-0 mt-0.5 truncate text-[13px] text-glaze-n700">{item.title}</p>
                   </div>
                 </div>
 

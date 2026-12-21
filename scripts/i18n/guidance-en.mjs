@@ -100,7 +100,7 @@ export const COMPONENT_GUIDANCE_EN = {
     alternatives: {
       tabs: 'When each option owns a dedicated content panel (TabPanel)',
       'radio-group': 'Form submission choices with multi-line descriptions',
-      select: 'More than 5 options or long labels that do not fit in a horizontal row',
+      select: 'More than 5 options or long labels that do not fit in a horizontal pill bar',
     },
     accessibility: {
       keys: {
@@ -351,7 +351,7 @@ export const COMPONENT_GUIDANCE_EN = {
       'Closely grouped toolbar icon or short-label toggles (left/center/right align, bold/italic/underline)',
     ],
     alternatives: {
-      'segmented-control': 'Single-select view switcher with a sliding thumb',
+      'segmented-control': 'Single-select view switcher with a sliding pill indicator',
       'checkbox-group': 'Multi-select text list inside a form',
     },
     accessibility: {
@@ -1440,7 +1440,7 @@ export const SELECTION_GROUPS_EN = {
         avoidWhen: 'Compact card-header switch (use SegmentedControl) or many options (use Select)',
       },
       'segmented-control': {
-        bestFor: '2–5 short options for instant view or timeframe switching',
+        bestFor: '2–5 short pill options for instant view or timeframe switching',
         avoidWhen: 'Each option owns a separate content panel (use Tabs)',
       },
       'toggle-group': {

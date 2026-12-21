@@ -291,8 +291,8 @@
           "slug": "segmented-control",
           "title": "SegmentedControl",
           "cnTitle": "分段选择",
-          "bestFor": "2–5 个短标签的即时视图/周期切换",
-          "bestForEn": "2–5 short options for instant view or timeframe switching",
+          "bestFor": "2–5 个短标签的胶囊式即时视图/周期切换",
+          "bestForEn": "2–5 short pill options for instant view or timeframe switching",
           "avoidWhen": "每个选项对应独立内容面板（用 Tabs）",
           "avoidWhenEn": "Each option owns a separate content panel (use Tabs)"
         },

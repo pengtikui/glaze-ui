@@ -17,7 +17,7 @@ import {
   PopoverTrigger,
   type PopoverContentProps,
 } from '@/components/ui/popover'
-import { CONTROL_SOFT, CONTROL_WHITE, FIELD_CONTROL, PRESS_CLASS } from '@/lib/motion'
+import { CONTROL_SOFT, CONTROL_WHITE, PILL_CONTROL, PRESS_CLASS } from '@/lib/motion'
 
 export type DatePickerSurface = 'soft' | 'white'
 export type DatePickerSize = 'sm' | 'md'
@@ -227,7 +227,7 @@ export interface DatePickerTriggerProps
 
 const TRIGGER_SIZE: Record<DatePickerSize, string> = {
   sm: 'h-9 px-3.5 text-sm',
-  md: 'h-10 px-3.5 text-sm',
+  md: 'h-10 px-4 text-sm',
 }
 
 export function DatePickerTrigger({
@@ -259,7 +259,7 @@ export function DatePickerTrigger({
       className={cn(
         'inline-flex cursor-pointer items-center justify-between gap-2.5 text-left font-medium text-glaze-n900 select-none',
         TRIGGER_SIZE[size],
-        FIELD_CONTROL,
+        PILL_CONTROL,
         surface === 'white' ? CONTROL_WHITE : CONTROL_SOFT,
         'disabled:pointer-events-none disabled:opacity-50',
         className,

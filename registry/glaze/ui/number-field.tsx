@@ -2,7 +2,7 @@ import * as React from 'react'
 import { NumberField as BaseNumberField } from '@base-ui/react/number-field'
 import { Minus, Plus } from '@phosphor-icons/react'
 import { cn } from 'cn'
-import { CONTROL_SOFT, CONTROL_WHITE, FIELD_CONTROL, PRESS_CLASS } from '@/lib/motion'
+import { CONTROL_SOFT, CONTROL_WHITE, PILL_CONTROL, PRESS_CLASS } from '@/lib/motion'
 
 export interface NumberFieldProps
   extends Omit<React.ComponentProps<typeof BaseNumberField.Root>, 'className'> {
@@ -93,7 +93,7 @@ export function NumberFieldGroup({ surface = 'soft', className, ...props }: Numb
       data-slot="number-field-group"
       className={cn(
         'inline-flex h-10 items-center p-1',
-        FIELD_CONTROL,
+        PILL_CONTROL,
         surface === 'white' ? CONTROL_WHITE : CONTROL_SOFT,
         className,
       )}
@@ -129,7 +129,7 @@ export function NumberFieldUnit({ className, ...props }: React.ComponentProps<'s
 }
 
 const STEP_BUTTON =
-  'inline-flex h-8 w-8 shrink-0 cursor-pointer items-center justify-center rounded-thumb bg-glaze-raised text-glaze-n900 shadow-glaze-subtle hover:bg-glaze-n50 disabled:opacity-40'
+  'inline-flex h-8 w-8 shrink-0 cursor-pointer items-center justify-center rounded-full bg-glaze-raised text-glaze-n900 shadow-glaze-subtle hover:bg-glaze-n50 disabled:opacity-40'
 
 export function NumberFieldDecrement({
   className,

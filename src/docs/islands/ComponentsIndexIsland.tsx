@@ -63,7 +63,7 @@ export function ComponentsIndexIsland({
                   <a
                     key={c.slug}
                     href={localizePath(`/docs/components/${c.slug}`, locale)}
-                    className="group flex items-center justify-between gap-3 rounded-inner bg-glaze-n0 px-4 py-3.5 no-underline shadow-glaze-tile transition-transform hover:-translate-y-0.5"
+                    className="group flex items-center justify-between gap-3 rounded-inner bg-glaze-n0 px-4 py-3.5 no-underline transition-transform hover:-translate-y-0.5"
                   >
                     <div className="flex min-w-0 items-baseline gap-2">
                       <span className="font-glaze-display text-base font-semibold text-glaze-n900 group-hover:text-glaze-accent-700">

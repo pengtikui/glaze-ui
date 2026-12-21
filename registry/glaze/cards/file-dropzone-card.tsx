@@ -87,9 +87,9 @@ export function FileDropzoneCard({
       >
         <div className="flex items-start justify-between gap-3">
           <div className="min-w-0">
-            <div className="truncate font-glaze-display text-base font-semibold">{title}</div>
+            <div className="truncate font-glaze-display text-[17px] font-semibold">{title}</div>
             {subtitle && (
-              <div className="mt-0.5 truncate text-sm" style={{ color: theme.soft }}>
+              <div className="mt-0.5 truncate text-[13px]" style={{ color: theme.soft }}>
                 {subtitle}
               </div>
             )}
@@ -97,7 +97,7 @@ export function FileDropzoneCard({
           <div className="flex shrink-0 items-center gap-2">
             {files.length > 0 && maxFiles !== undefined && (
               <span
-                className="font-glaze-mono text-xs font-medium tabular-nums"
+                className="font-glaze-mono text-[12px] font-semibold tabular-nums"
                 style={{ color: theme.soft }}
               >
                 {files.length}/{maxFiles}
@@ -113,13 +113,13 @@ export function FileDropzoneCard({
           </ItemIcon>
           <div className="flex flex-col gap-0.5">
             <span
-              className="font-glaze-display text-sm font-semibold"
+              className="font-glaze-display text-[14px] font-semibold"
               style={{ color: innerInk }}
             >
               拖拽文件到这里，或点击选择
             </span>
             {hint && (
-              <span className="text-xs" style={{ color: innerSoft }}>
+              <span className="text-[12px]" style={{ color: innerSoft }}>
                 {hint}
               </span>
             )}

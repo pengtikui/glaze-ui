@@ -1,7 +1,8 @@
 import { cn } from 'cn'
 import { SegmentedProgress } from '@/components/ui/progress'
+import { StatusPill } from '@/components/ui/status-pill'
 import { Tile, type CardTileProps } from '@/components/ui/tile'
-import { HUE_PALETTES, TILE_THEMES, type Hue, type Status } from '@/lib/tokens'
+import { HUE_PALETTES, TILE_THEMES, type Status } from '@/lib/tokens'
 
 export interface NpsScoreCardProps extends CardTileProps {
   /** Card title */
@@ -10,7 +11,7 @@ export interface NpsScoreCardProps extends CardTileProps {
   score: number
   /** Change vs. last period (e.g. `+6`) */
   delta?: string
-  /** Semantic status of the change, drives its text colour */
+  /** Semantic status of the change pill */
   deltaStatus?: Status
   /** Valid responses */
   responses: number
@@ -20,13 +21,6 @@ export interface NpsScoreCardProps extends CardTileProps {
   passives: number
   /** Detractor percentage (0–100) */
   detractors: number
-}
-
-const DELTA_HUES: Partial<Record<Status, Hue>> = {
-  normal: 'mint',
-  warning: 'peach',
-  error: 'coral',
-  info: 'sky',
 }
 
 export function NpsScoreCard({
@@ -76,14 +70,14 @@ export function NpsScoreCard({
     >
       <div className="flex items-start justify-between gap-3">
         <div className="min-w-0">
-          <div className="truncate text-sm font-medium" style={{ color: theme.soft }}>
+          <div className="truncate text-[14px] font-medium" style={{ color: theme.soft }}>
             {title}
           </div>
           <div className="mt-1 flex items-baseline gap-2">
-            <span className="font-glaze-display text-4xl leading-none font-bold tracking-tight tabular-nums">
+            <span className="font-glaze-display text-[40px] leading-none font-bold tracking-[-0.03em] tabular-nums">
               {score}
             </span>
-            <span className="font-glaze-mono text-xs font-medium" style={{ color: theme.soft }}>
+            <span className="font-glaze-mono text-[12px] font-semibold" style={{ color: theme.soft }}>
               NPS
             </span>
           </div>
@@ -91,19 +85,12 @@ export function NpsScoreCard({
 
         <div className="flex shrink-0 items-center gap-2">
           {delta && (
-            <span
-              className="text-xs font-medium whitespace-nowrap tabular-nums"
-              style={{
-                color: DELTA_HUES[deltaStatus]
-                  ? HUE_PALETTES[DELTA_HUES[deltaStatus]][theme.dark ? 300 : 700]
-                  : theme.soft,
-              }}
-            >
+            <StatusPill status={deltaStatus} showDot={false} size="sm">
               {delta}
-            </span>
+            </StatusPill>
           )}
           <span
-            className="text-xs whitespace-nowrap tabular-nums"
+            className="text-[12px] whitespace-nowrap tabular-nums"
             style={{ color: theme.soft }}
           >
             {responses.toLocaleString('zh-CN')} 份反馈
@@ -124,7 +111,7 @@ export function NpsScoreCard({
       <div className="grid grid-cols-3 gap-3">
         {breakdown.map((item) => (
           <div key={item.label} className="flex min-w-0 flex-col gap-0.5">
-            <span className="flex items-center gap-1.5 text-xs" style={{ color: theme.soft }}>
+            <span className="flex items-center gap-1.5 text-[12px]" style={{ color: theme.soft }}>
               <span
                 className="h-2 w-2 shrink-0 rounded-full"
                 style={{ backgroundColor: item.color }}
@@ -132,10 +119,10 @@ export function NpsScoreCard({
               <span className="truncate">{item.label}</span>
             </span>
             <div className="flex items-baseline gap-1.5">
-              <span className="font-glaze-display text-lg font-semibold tabular-nums">
+              <span className="font-glaze-display text-[18px] font-semibold tabular-nums">
                 {item.value}%
               </span>
-              <span className="truncate font-glaze-mono text-2xs" style={{ color: theme.soft }}>
+              <span className="truncate font-glaze-mono text-[11px]" style={{ color: theme.soft }}>
                 {item.range}
               </span>
             </div>

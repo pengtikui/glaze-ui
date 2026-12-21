@@ -103,8 +103,8 @@ export interface AiWorkbenchSuggestion {
 }
 
 const DEFAULT_MODELS: AiModelOption[] = [
-  { id: 'sonnet', name: 'Claude Sonnet 4.5', provider: 'Anthropic', tag: '推荐', hue: 'accent' },
-  { id: 'flash', name: 'Gemini 2.5 Flash', provider: 'Google', tag: '快速', hue: 'aqua' },
+  { id: 'sonnet', name: 'Claude Sonnet 4.5', provider: 'Anthropic', tag: '推荐', hue: 'periwinkle' },
+  { id: 'flash', name: 'Gemini 2.5 Flash', provider: 'Google', tag: '快速', hue: 'mint' },
 ]
 
 const DEFAULT_MESSAGES: AiWorkbenchMessage[] = [
@@ -139,8 +139,8 @@ const DEFAULT_ARTIFACT_CODE = `import { MetricCard } from './metric-card'
 export function LiveMetricsStrip() {
   return (
     <div className="grid grid-cols-2 gap-3">
-      <MetricCard label="边缘节点" value="在线" note="24/24 健康" tone="white" />
-      <MetricCard label="实时 QPS" value="54.2k" note="+18% 环比" tone="accent" />
+      <MetricCard label="边缘节点" value="在线" note="24/24 健康" tone="mint" />
+      <MetricCard label="实时 QPS" value="54.2k" note="+18% 环比" tone="sky" />
     </div>
   )
 }`
@@ -196,11 +196,11 @@ export function AiChatWorkbenchBlock({
         <div className="flex flex-wrap items-center justify-between gap-2 px-2">
           <div className="flex flex-wrap items-center gap-2.5">
             <div className="flex items-baseline gap-2">
-              <span className="font-glaze-display text-base font-semibold text-glaze-n900">
+              <span className="font-glaze-display text-[17px] font-semibold text-glaze-sky-900">
                 {title}
               </span>
               {subtitle && (
-                <span className="text-xs text-glaze-n600">{subtitle}</span>
+                <span className="text-[12px] leading-[16px] text-glaze-n600">{subtitle}</span>
               )}
             </div>
             {currentModel && (
@@ -251,7 +251,7 @@ export function AiChatWorkbenchBlock({
                               <AiReasoningContent>{m.reasoning}</AiReasoningContent>
                             </AiReasoning>
                           )}
-                          <div className="text-base">{m.text}</div>
+                          <div className="text-[15px] leading-[24px]">{m.text}</div>
                         </AiMessageContent>
                       </AiMessage>
                     ))}
@@ -287,7 +287,7 @@ export function AiChatWorkbenchBlock({
               </div>
             </ResizablePanel>
 
-            <ResizableHandle withHandle variant="gap" hue="accent" />
+            <ResizableHandle withHandle variant="gap" hue="periwinkle" />
 
             <ResizablePanel defaultSize="48%" minSize="32%">
               <AiArtifact className="h-full">
@@ -304,17 +304,17 @@ export function AiChatWorkbenchBlock({
                   {artifactPreview ?? (
                     <div className="flex h-full flex-col justify-center gap-3 p-4">
                       <div className="grid grid-cols-2 gap-3">
-                        <div className="rounded-inner bg-glaze-n25 p-5 text-glaze-n900">
-                          <div className="text-xs font-medium text-glaze-n700">边缘节点</div>
-                          <div className="mt-2 font-glaze-display text-3xl font-bold tracking-tight">在线</div>
-                          <div className="mt-1 text-xs text-glaze-n600">24/24 健康</div>
+                        <div className="rounded-tile bg-glaze-mint-100 p-5 text-glaze-mint-900">
+                          <div className="text-[12px] leading-[16px] font-medium opacity-75">边缘节点</div>
+                          <div className="mt-2 font-glaze-display text-[32px] leading-[36px] font-bold">在线</div>
+                          <div className="mt-1 text-[12px] leading-[16px] opacity-80">24/24 健康</div>
                         </div>
-                        <div className="rounded-inner bg-glaze-accent-100 p-5 text-glaze-accent-900">
-                          <div className="text-xs font-medium text-glaze-accent-700">实时 QPS</div>
-                          <div className="mt-2 font-glaze-display text-3xl font-bold tracking-tight tabular-nums">
+                        <div className="rounded-tile bg-glaze-sky-100 p-5 text-glaze-sky-900">
+                          <div className="text-[12px] leading-[16px] font-medium opacity-75">实时 QPS</div>
+                          <div className="mt-2 font-glaze-display text-[32px] leading-[36px] font-bold tracking-[-0.02em] tabular-nums">
                             54.2k
                           </div>
-                          <div className="mt-1 text-xs font-medium text-glaze-mint-700">+18% 环比</div>
+                          <div className="mt-1 text-[12px] leading-[16px] font-semibold text-glaze-mint-700">+18% 环比</div>
                         </div>
                       </div>
                     </div>

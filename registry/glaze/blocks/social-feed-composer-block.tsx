@@ -103,11 +103,11 @@ export interface FeedCommunityConfig {
 }
 
 const DEFAULT_TOPICS: FeedTopicOption[] = [
-  { id: 'design', label: '#设计系统', hue: 'accent' },
-  { id: 'product', label: '#产品复盘', hue: 'accent' },
-  { id: 'indie', label: '#独立开发', hue: 'accent' },
-  { id: 'ai', label: '#AI工作流', hue: 'accent' },
-  { id: 'weekly', label: '#周报打卡', hue: 'accent' },
+  { id: 'design', label: '#设计系统', hue: 'periwinkle' },
+  { id: 'product', label: '#产品复盘', hue: 'sky' },
+  { id: 'indie', label: '#独立开发', hue: 'mint' },
+  { id: 'ai', label: '#AI工作流', hue: 'lilac' },
+  { id: 'weekly', label: '#周报打卡', hue: 'peach' },
 ]
 
 const DEFAULT_POSTS: FeedPostItem[] = [
@@ -160,15 +160,15 @@ const DEFAULT_POSTS: FeedPostItem[] = [
     replies: '26',
     reposts: '11',
     views: '3.6K',
-    tone: 'white',
+    tone: 'sky',
   },
 ]
 
 const DEFAULT_LEADERBOARD: FeedLeaderboardEntry[] = [
-  { name: '林知夏', initials: '林', hue: 'accent', score: '2,480', sub: '14 篇精选' },
+  { name: '林知夏', initials: '林', hue: 'periwinkle', score: '2,480', sub: '14 篇精选' },
   { name: '周明哲', initials: '周', hue: 'aqua', score: '1,920', sub: '11 篇精选' },
   { name: '许清禾', initials: '许', hue: 'rose', score: '1,640', sub: '9 篇精选' },
-  { name: '陆远', initials: '陆', hue: 'accent', score: '1,290', sub: '8 篇精选' },
+  { name: '陆远', initials: '陆', hue: 'mint', score: '1,290', sub: '8 篇精选' },
 ]
 
 const DEFAULT_COMMUNITY: FeedCommunityConfig = {
@@ -183,7 +183,7 @@ const DEFAULT_USER = {
   name: '陈思远',
   handle: '@siyuan',
   initials: '陈',
-  hue: 'accent' as Hue,
+  hue: 'sky' as Hue,
 }
 
 const VISIBILITY_LABELS: Record<FeedVisibility, string> = {
@@ -268,19 +268,19 @@ export function SocialFeedComposerBlock({
     >
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div className="min-w-0">
-          <h2 className="m-0 font-glaze-display text-xl font-semibold tracking-tight text-glaze-n900">
+          <h2 className="m-0 font-glaze-display text-[22px] leading-7 font-bold tracking-[-0.02em] text-glaze-n900">
             {title}
           </h2>
-          <p className="mt-0.5 mb-0 text-sm text-glaze-n600">{resolvedSubtitle}</p>
+          <p className="mt-0.5 mb-0 text-[13px] text-glaze-n600">{resolvedSubtitle}</p>
         </div>
 
         <div className="flex flex-wrap items-center gap-1.5">
           <button
             type="button"
             onClick={() => setFilterTopicId('all')}
-            className="cursor-pointer rounded-full outline-none focus-visible:ring-2 focus-visible:ring-glaze-accent-500"
+            className="cursor-pointer rounded-full outline-none focus-visible:ring-2 focus-visible:ring-glaze-periwinkle-500"
           >
-            <HueTag hue="accent" tone={filterTopicId === 'all' ? 'solid' : 'neutral'} size="sm">
+            <HueTag hue="periwinkle" tone={filterTopicId === 'all' ? 'solid' : 'neutral'} size="sm">
               全部
             </HueTag>
           </button>
@@ -289,11 +289,11 @@ export function SocialFeedComposerBlock({
               key={topic.id}
               type="button"
               onClick={() => setFilterTopicId(topic.id)}
-              className="cursor-pointer rounded-full outline-none focus-visible:ring-2 focus-visible:ring-glaze-accent-500"
+              className="cursor-pointer rounded-full outline-none focus-visible:ring-2 focus-visible:ring-glaze-periwinkle-500"
             >
               <HueTag
                 hue={topic.hue}
-                tone={filterTopicId === topic.id ? 'solid' : 'neutral'}
+                tone={filterTopicId === topic.id ? 'solid' : 'soft'}
                 size="sm"
               >
                 {topic.label}
@@ -336,9 +336,9 @@ export function SocialFeedComposerBlock({
                     type="button"
                     aria-pressed={selected}
                     onClick={() => setSelectedTopicId(topic.id)}
-                    className="cursor-pointer rounded-full outline-none focus-visible:ring-2 focus-visible:ring-glaze-accent-500"
+                    className="cursor-pointer rounded-full outline-none focus-visible:ring-2 focus-visible:ring-glaze-periwinkle-500"
                   >
-                    <HueTag hue={topic.hue} tone={selected ? 'solid' : 'neutral'} size="sm">
+                    <HueTag hue={topic.hue} tone={selected ? 'solid' : 'soft'} size="sm">
                       {topic.label}
                     </HueTag>
                   </button>
@@ -360,7 +360,7 @@ export function SocialFeedComposerBlock({
               />
 
               <div className="flex items-center gap-3">
-                <span className="text-xs text-glaze-n600 tabular-nums">
+                <span className="font-glaze-mono text-[12px] text-glaze-n500 tabular-nums">
                   {draft.length} / 280
                 </span>
                 <Button size="sm" onClick={handlePublish} disabled={draft.trim().length === 0}>
@@ -421,7 +421,7 @@ export function SocialFeedComposerBlock({
             subtitle={community.subtitle}
             onlineCount={community.onlineCount}
             memberCount={community.memberCount}
-            tone="accent"
+            tone="periwinkle"
             size="s"
             onJoinChange={(joined) =>
               toast({

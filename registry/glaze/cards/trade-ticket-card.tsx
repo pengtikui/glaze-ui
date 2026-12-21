@@ -152,18 +152,18 @@ export function TradeTicketCard({
     <Tile size={size} tone={tone} className={cn('justify-start gap-3', className)} data-slot="trade-ticket-card" {...props}>
       <div className="flex items-center justify-between gap-3">
         <div className="min-w-0">
-          <div className="truncate font-glaze-display text-xl leading-6 font-semibold">
+          <div className="truncate font-glaze-display text-[22px] leading-6 font-semibold">
             {name}
           </div>
-          <div className="font-glaze-mono text-xs font-medium" style={{ color: theme.soft }}>
+          <div className="font-glaze-mono text-[12px] font-semibold" style={{ color: theme.soft }}>
             {symbol}
           </div>
         </div>
         <div className="shrink-0 text-right">
-          <div className="text-xs" style={{ color: theme.soft }}>
+          <div className="text-[12px]" style={{ color: theme.soft }}>
             最新价
           </div>
-          <div className="font-glaze-display text-xl font-semibold tracking-tight tabular-nums">
+          <div className="font-glaze-display text-[22px] leading-7 font-semibold tracking-[-0.02em] tabular-nums">
             {lastPrice.toFixed(precision)}
           </div>
         </div>
@@ -201,7 +201,7 @@ export function TradeTicketCard({
           <div className="flex min-w-0 flex-col gap-1.5">
             <label
               htmlFor={priceId}
-              className="text-xs font-medium"
+              className="text-[12px] font-semibold"
               style={{ color: theme.soft }}
             >
               委托价格
@@ -221,7 +221,7 @@ export function TradeTicketCard({
           <div className="flex min-w-0 flex-col gap-1.5">
             <label
               htmlFor={quantityId}
-              className="text-xs font-medium"
+              className="text-[12px] font-semibold"
               style={{ color: theme.soft }}
             >
               委托数量
@@ -276,10 +276,10 @@ export function TradeTicketCard({
               key={s.label}
               className="flex min-w-0 items-baseline justify-between gap-2 sm:flex-col sm:items-start sm:gap-0"
             >
-              <dt className="text-xs whitespace-nowrap" style={{ color: theme.soft }}>
+              <dt className="text-[12px] leading-4 whitespace-nowrap" style={{ color: theme.soft }}>
                 {s.label}
               </dt>
-              <dd className="m-0 max-w-full truncate font-glaze-display text-sm font-semibold tabular-nums">
+              <dd className="m-0 max-w-full truncate font-glaze-display text-[14px] leading-5 font-semibold tabular-nums">
                 {s.value}
               </dd>
             </div>

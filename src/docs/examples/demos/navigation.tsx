@@ -446,13 +446,13 @@ function SidebarHeroDemo() {
         </Sidebar>
 
         <SidebarInset>
-          <header className="flex items-center gap-2 rounded-tile bg-glaze-n0 px-3.5 py-2 shadow-glaze-tile">
+          <header className="flex items-center gap-2 rounded-tile bg-glaze-n0 px-3.5 py-2">
             <SidebarTrigger />
             <span className="font-glaze-display text-sm font-semibold text-glaze-n900">
               {page.title}
             </span>
           </header>
-          <div className="flex flex-1 flex-col justify-center rounded-tile shadow-glaze-tile bg-glaze-n0 p-6">
+          <div className="flex flex-1 flex-col justify-center rounded-tile bg-glaze-n0 p-6">
             <span className="font-glaze-display text-lg font-semibold text-glaze-n900">
               {page.summary}
             </span>
@@ -2030,7 +2030,7 @@ export function Example() {
         title: '操作栏分隔',
         minHeight: 140,
         render: () => (
-          <div className="flex h-10 items-center gap-3 rounded-control bg-glaze-n25 px-4">
+          <div className="flex h-10 items-center gap-3 rounded-full bg-glaze-n25 px-4">
             <span className="text-sm font-semibold text-glaze-n900">在线 14</span>
             <Separator orientation="vertical" className="h-4" />
             <span className="text-sm font-medium text-glaze-n700">P95 18ms</span>
@@ -2043,7 +2043,7 @@ import { Separator } from '@/components/ui/separator'
 
 export function Example() {
   return (
-    <div className="flex h-10 items-center gap-3 rounded-control bg-glaze-n25 px-4">
+    <div className="flex h-10 items-center gap-3 rounded-full bg-glaze-n25 px-4">
       <span>在线 14</span>
       <Separator orientation="vertical" className="h-4" />
       <span>P95 18ms</span>

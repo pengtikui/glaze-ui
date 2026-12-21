@@ -130,9 +130,9 @@ const DEFAULT_STEPS: OnboardingStep[] = [
 const DEFAULT_POLL_QUESTION = '下期新人技术分享会，你最想听哪个主题？'
 
 const DEFAULT_POLL_OPTIONS: PollOption[] = [
-  { id: 'opt-arch', label: '核心交易链路架构拆解', votes: 38 },
-  { id: 'opt-observability', label: '线上排障与可观测性实战', votes: 29 },
-  { id: 'opt-design', label: '组件规范与研发协作提效', votes: 21 },
+  { id: 'opt-arch', label: '核心交易链路架构拆解', votes: 38, hue: 'periwinkle' },
+  { id: 'opt-observability', label: '线上排障与可观测性实战', votes: 29, hue: 'sky' },
+  { id: 'opt-design', label: '组件规范与研发协作提效', votes: 21, hue: 'mint' },
 ]
 
 const DEFAULT_NPS: OnboardingNpsSummary = {
@@ -168,7 +168,7 @@ const DEFAULT_SHORTCUTS: OnboardingShortcutItem[] = [
     title: '导师配对',
     subtitle: '产研跨组结对计划',
     badge: '18 位导师',
-    tone: 'accent',
+    tone: 'sky',
     icon: CompassIcon,
   },
   {
@@ -176,7 +176,7 @@ const DEFAULT_SHORTCUTS: OnboardingShortcutItem[] = [
     title: '权限申请',
     subtitle: '仓库、看板与云资源',
     badge: '平均 12 分钟审批',
-    tone: 'ink',
+    tone: 'sky-dark',
     icon: ShieldCheckIcon,
   },
 ]
@@ -186,12 +186,12 @@ const DEFAULT_MEMBERS: OnboardingMemberSummary = {
   countLabel: '12 人',
   description: '4 个部门 · 全部已配导师',
   list: [
-    { label: '沈', hue: 'accent' },
-    { label: '顾', hue: 'aqua' },
-    { label: '程', hue: 'lilac' },
-    { label: '苏', hue: 'accent' },
-    { label: '江', hue: 'aqua' },
-    { label: '唐', hue: 'lilac' },
+    { label: '沈', hue: 'periwinkle' },
+    { label: '顾', hue: 'sky' },
+    { label: '程', hue: 'mint' },
+    { label: '苏', hue: 'peach' },
+    { label: '江', hue: 'rose' },
+    { label: '唐', hue: 'aqua' },
   ],
 }
 
@@ -275,7 +275,7 @@ export function WorkspaceOnboardingHubBlock({
       <div className="flex flex-wrap items-end justify-between gap-4">
         <div className="min-w-0">
           <div className="flex flex-wrap items-center gap-2.5">
-            <h2 className="m-0 font-glaze-display text-xl font-semibold text-glaze-n900">
+            <h2 className="m-0 font-glaze-display text-[22px] leading-7 font-semibold text-glaze-n900">
               {title}
             </h2>
             <StatusPill status={allDone ? 'normal' : 'info'} size="sm">
@@ -283,7 +283,7 @@ export function WorkspaceOnboardingHubBlock({
             </StatusPill>
           </div>
           {subtitle && (
-            <p className="m-0 mt-1 text-sm text-glaze-n600">{subtitle}</p>
+            <p className="m-0 mt-1 text-[14px] leading-5 text-glaze-n600">{subtitle}</p>
           )}
         </div>
 
@@ -322,7 +322,7 @@ export function WorkspaceOnboardingHubBlock({
 
         <NpsScoreCard
           size="w"
-          tone="accent"
+          tone="mint"
           title={nps.title}
           score={nps.score}
           delta={nps.delta}
@@ -344,7 +344,7 @@ export function WorkspaceOnboardingHubBlock({
 
         <MembersCard
           size="s"
-          tone="white"
+          tone="lemon"
           label={members.label}
           countLabel={members.countLabel}
           description={members.description}

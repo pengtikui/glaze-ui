@@ -4122,7 +4122,7 @@ export function Example() {
               <FieldControl
                 type="number"
                 defaultValue={8080}
-                className="h-10 rounded-control bg-glaze-n25 px-4 text-sm text-glaze-n900 outline-none focus:ring-2 focus:ring-glaze-accent-500"
+                className="h-10 rounded-full bg-glaze-n25 px-4 text-sm text-glaze-n900 outline-none focus:ring-2 focus:ring-glaze-accent-500"
               />
               <FieldDescription>无样式原生 input 接入 Field 上下文</FieldDescription>
             </Field>
@@ -4155,7 +4155,7 @@ export function Example() {
         <FieldControl
           type="number"
           defaultValue={8080}
-          className="h-10 rounded-control bg-glaze-n25 px-4 text-sm outline-none"
+          className="h-10 rounded-full bg-glaze-n25 px-4 text-sm outline-none"
         />
       </Field>
     </FieldGroup>

@@ -251,7 +251,7 @@ export function CalendarPlannerPage() {
                     return (
                       <div
                         key={wd.idx}
-                        className="flex min-h-115 flex-col gap-3"
+                        className="flex min-h-115 flex-col gap-3 rounded-inner bg-glaze-n25 p-3"
                       >
                         <div className="flex items-baseline justify-between border-b border-glaze-n100 pb-2">
                           <span className="text-sm font-semibold text-glaze-n900">

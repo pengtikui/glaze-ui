@@ -21,7 +21,7 @@ export function PomodoroCard({
   minutes = 25,
   onRunningChange,
   onComplete,
-  tone = 'accent',
+  tone = 'coral',
   size = 'w',
   className,
   ...props
@@ -58,14 +58,14 @@ export function PomodoroCard({
   return (
     <Tile size={size} tone={tone} className={cn('flex-row items-center justify-between gap-4', className)} data-slot="pomodoro-card" {...props}>
       <div className="flex flex-col gap-1.5">
-        <div className="flex items-center gap-1.5 text-sm font-semibold" style={{ color: theme.soft }}>
+        <div className="flex items-center gap-1.5 text-[14px] font-semibold" style={{ color: theme.soft }}>
           <Timer size={16} weight="bold" />
           <span>番茄钟</span>
         </div>
-        <div className="font-glaze-display text-5xl leading-none font-bold tracking-tight tabular-nums">
+        <div className="font-glaze-display text-[48px] leading-none font-bold tracking-[-0.03em] tabular-nums">
           {mm}:{ss}
         </div>
-        <span className="text-xs" style={{ color: theme.soft }}>
+        <span className="text-[12px]" style={{ color: theme.soft }}>
           {task}
         </span>
       </div>

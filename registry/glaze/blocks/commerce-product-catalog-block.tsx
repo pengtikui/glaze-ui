@@ -25,6 +25,7 @@ import {
   EmptyStateIcon,
   EmptyStateTitle,
 } from '@/components/ui/empty-state'
+import { HueTag } from '@/components/ui/hue-tag'
 import {
   InlineEdit,
   InlineEditControls,
@@ -104,7 +105,7 @@ const DEFAULT_PRODUCTS: CatalogProduct[] = [
     sku: 'AUD-4012',
     name: 'AirPulse 降噪头戴耳机',
     category: '音频设备',
-    categoryHue: 'accent',
+    categoryHue: 'periwinkle',
     price: 1299,
     stock: 148,
     stockStatus: 'in_stock',
@@ -117,7 +118,7 @@ const DEFAULT_PRODUCTS: CatalogProduct[] = [
     sku: 'DSK-2088',
     name: 'KeyArc 75 矮轴机械键盘',
     category: '桌面外设',
-    categoryHue: 'accent',
+    categoryHue: 'sky',
     price: 699,
     stock: 14,
     stockStatus: 'low_stock',
@@ -130,7 +131,7 @@ const DEFAULT_PRODUCTS: CatalogProduct[] = [
     sku: 'HOM-1104',
     name: '陶瓷手冲咖啡壶套装',
     category: '家居好物',
-    categoryHue: 'accent',
+    categoryHue: 'peach',
     price: 368,
     stock: 86,
     stockStatus: 'in_stock',
@@ -143,7 +144,7 @@ const DEFAULT_PRODUCTS: CatalogProduct[] = [
     sku: 'TRV-5509',
     name: '轻量化 20 寸登机箱',
     category: '出行配件',
-    categoryHue: 'accent',
+    categoryHue: 'mint',
     price: 899,
     stock: 0,
     stockStatus: 'out_of_stock',
@@ -156,7 +157,7 @@ const DEFAULT_PRODUCTS: CatalogProduct[] = [
     sku: 'DSK-2103',
     name: '铝合金桌面增高支架',
     category: '桌面外设',
-    categoryHue: 'accent',
+    categoryHue: 'sky',
     price: 259,
     stock: 210,
     stockStatus: 'in_stock',
@@ -169,7 +170,7 @@ const DEFAULT_PRODUCTS: CatalogProduct[] = [
     sku: 'AUD-4095',
     name: '桌面监听蓝牙音箱',
     category: '音频设备',
-    categoryHue: 'accent',
+    categoryHue: 'periwinkle',
     price: 1580,
     stock: 9,
     stockStatus: 'low_stock',
@@ -339,10 +340,10 @@ export function CommerceProductCatalogBlock({
     >
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div className="min-w-0">
-          <h2 className="m-0 font-glaze-display text-xl font-semibold tracking-tight text-glaze-n900">
+          <h2 className="m-0 font-glaze-display text-[22px] leading-7 font-bold tracking-[-0.02em] text-glaze-n900">
             {title}
           </h2>
-          <p className="mt-0.5 mb-0 text-sm text-glaze-n600">{resolvedSubtitle}</p>
+          <p className="mt-0.5 mb-0 text-[13px] text-glaze-n600">{resolvedSubtitle}</p>
         </div>
 
         <SegmentedControl
@@ -405,7 +406,7 @@ export function CommerceProductCatalogBlock({
             options={categories}
           />
 
-          <label className="inline-flex cursor-pointer items-center gap-2 text-sm font-medium text-glaze-n700 select-none">
+          <label className="inline-flex cursor-pointer items-center gap-2 text-[13px] font-medium text-glaze-n700 select-none">
             <Checkbox
               checked={allVisibleSelected}
               indeterminate={someVisibleSelected}
@@ -436,7 +437,7 @@ export function CommerceProductCatalogBlock({
       {filteredProducts.length === 0 ? (
         <Tile tone="white" size="f" className="p-6">
           <EmptyState size="md">
-            <EmptyStateIcon icon={PackageIcon} hue="accent" />
+            <EmptyStateIcon icon={PackageIcon} hue="periwinkle" />
             <EmptyStateTitle>没有匹配的商品</EmptyStateTitle>
             <EmptyStateDescription>调整关键词或库存筛选条件后再查看。</EmptyStateDescription>
             <EmptyStateActions>
@@ -457,7 +458,7 @@ export function CommerceProductCatalogBlock({
                 tone="white"
                 className={cn(
                   'min-h-0 justify-between gap-4 p-5 transition-colors',
-                  isSelected && 'ring-2 ring-inset ring-glaze-accent-500',
+                  isSelected && 'ring-2 ring-inset ring-glaze-periwinkle-500',
                 )}
               >
                 <div className="flex items-start justify-between gap-2">
@@ -467,17 +468,13 @@ export function CommerceProductCatalogBlock({
                       aria-label={`选择 ${product.name}`}
                       onCheckedChange={(checked) => toggleSelect(product.id, Boolean(checked))}
                     />
-                    <span className="text-xs font-medium text-glaze-n700">
+                    <HueTag hue={product.categoryHue} size="sm">
                       {product.category}
-                    </span>
+                    </HueTag>
                   </div>
-                  {product.stockStatus === 'in_stock' ? (
-                    <span className="text-xs text-glaze-n600">{stockMeta.label}</span>
-                  ) : (
-                    <StatusPill status={stockMeta.status} size="sm">
-                      {stockMeta.label}
-                    </StatusPill>
-                  )}
+                  <StatusPill status={stockMeta.status} size="sm">
+                    {stockMeta.label}
+                  </StatusPill>
                 </div>
 
                 <div className="flex items-start gap-3">
@@ -485,11 +482,11 @@ export function CommerceProductCatalogBlock({
                     <Package size={18} weight="duotone" />
                   </ItemIcon>
                   <div className="min-w-0 flex-1">
-                    <div className="truncate text-base font-semibold text-glaze-n900">
+                    <div className="truncate text-[15px] font-bold text-glaze-n900">
                       {product.name}
                     </div>
-                    <div className="mt-0.5 flex items-center gap-2 text-xs text-glaze-n600">
-                      <span className="font-glaze-mono">{product.sku}</span>
+                    <div className="mt-0.5 flex items-center gap-2 font-glaze-mono text-[12px] text-glaze-n600">
+                      <span>{product.sku}</span>
                       <span>·</span>
                       <span>{product.updatedAt}</span>
                     </div>
@@ -498,37 +495,38 @@ export function CommerceProductCatalogBlock({
 
                 <div className="flex items-center justify-between gap-3 rounded-inner bg-glaze-n25 px-3.5 py-2.5">
                   <div>
-                    <div className="text-2xs font-medium text-glaze-n600">售价（点击修改）</div>
+                    <div className="text-[11px] font-medium text-glaze-n600">售价（点击修改）</div>
                     <InlineEdit
                       value={String(product.price)}
                       onValueCommit={(val) => handlePriceCommit(product, val)}
                       className="mt-0.5"
                     >
-                      <InlineEditPreview className="px-1.5 py-0.5 font-glaze-display text-xl font-semibold tracking-tight text-glaze-n900 tabular-nums">
+                      <InlineEditPreview className="px-1.5 py-0.5 font-glaze-display text-[20px] font-bold text-glaze-n900 tabular-nums">
                         {formatPrice(product.price)}
                       </InlineEditPreview>
                       <InlineEditInput
                         aria-label={`${product.name} 售价`}
-                        className="w-24 text-base font-medium tabular-nums"
+                        className="w-24 font-glaze-mono text-[15px] font-bold tabular-nums"
                       />
                       <InlineEditControls />
                     </InlineEdit>
                   </div>
 
                   <div className="text-right tabular-nums">
-                    <div className="text-2xs font-medium text-glaze-n600">库存 / 30日销量</div>
-                    <div className="mt-1 text-sm font-medium text-glaze-n900">
+                    <div className="text-[11px] font-medium text-glaze-n600">库存 / 30日销量</div>
+                    <div className="mt-1 font-glaze-mono text-[13px] font-semibold text-glaze-n900">
                       {product.stock} 件 · {product.sales30d}
                     </div>
                   </div>
                 </div>
 
                 <div className="flex items-center justify-between gap-2">
-                  <span className="text-xs font-medium text-glaze-n600">
+                  <span className="text-[12px] font-semibold text-glaze-n600">
                     {product.active ? '在售中' : '草稿 / 已下架'}
                   </span>
                   <Switch
                     size="sm"
+                    hue="mint"
                     checked={product.active}
                     aria-label={`切换 ${product.name} 上下架`}
                     onCheckedChange={(checked) => handleSingleStatusToggle(product, checked)}
@@ -578,60 +576,57 @@ export function CommerceProductCatalogBlock({
                           <Package size={15} weight="duotone" />
                         </ItemIcon>
                         <div className="min-w-0">
-                          <div className="truncate font-medium text-glaze-n900">
+                          <div className="truncate font-semibold text-glaze-n900">
                             {product.name}
                           </div>
-                          <div className="font-glaze-mono text-xs text-glaze-n600">
+                          <div className="font-glaze-mono text-[12px] text-glaze-n600">
                             {product.sku}
                           </div>
                         </div>
                       </div>
                     </TableCell>
                     <TableCell>
-                      <span className="text-sm text-glaze-n700">
+                      <HueTag hue={product.categoryHue} size="sm">
                         {product.category}
-                      </span>
+                      </HueTag>
                     </TableCell>
                     <TableCell>
                       <InlineEdit
                         value={String(product.price)}
                         onValueCommit={(val) => handlePriceCommit(product, val)}
                       >
-                        <InlineEditPreview className="font-medium tabular-nums">
+                        <InlineEditPreview className="font-glaze-mono font-bold tabular-nums">
                           {formatPrice(product.price)}
                         </InlineEditPreview>
                         <InlineEditInput
                           aria-label={`${product.name} 售价`}
-                          className="w-24 text-sm font-medium tabular-nums"
+                          className="w-24 font-glaze-mono text-[13px] font-semibold"
                         />
                         <InlineEditControls />
                       </InlineEdit>
                     </TableCell>
                     <TableCell>
                       <div className="flex items-center gap-2">
-                        {product.stockStatus === 'in_stock' ? (
-                          <span className="text-sm text-glaze-n700">{stockMeta.label}</span>
-                        ) : (
-                          <StatusPill status={stockMeta.status} size="sm">
-                            {stockMeta.label}
-                          </StatusPill>
-                        )}
-                        <span className="text-xs tabular-nums text-glaze-n600">
+                        <StatusPill status={stockMeta.status} size="sm">
+                          {stockMeta.label}
+                        </StatusPill>
+                        <span className="font-glaze-mono text-[12px] text-glaze-n600">
                           {product.stock}
                         </span>
                       </div>
                     </TableCell>
-                    <TableCell className="text-right font-medium tabular-nums">
+                    <TableCell className="text-right font-glaze-mono font-semibold">
                       {product.sales30d}
                     </TableCell>
                     <TableCell className="text-right">
                       <div className="inline-flex items-center gap-2">
-                        <span className="text-xs text-glaze-n600">
+                        <span className="text-[12px] text-glaze-n600">
                           {product.active ? '在售' : '草稿'}
                         </span>
                         <Switch
                           size="sm"
-                                checked={product.active}
+                          hue="mint"
+                          checked={product.active}
                           aria-label={`切换 ${product.name} 上下架`}
                           onCheckedChange={(checked) => handleSingleStatusToggle(product, checked)}
                         />

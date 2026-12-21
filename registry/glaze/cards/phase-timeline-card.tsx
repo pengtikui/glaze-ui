@@ -19,7 +19,7 @@ export function PhaseTimelineCard({
   title,
   subtitle,
   phases,
-  tone = 'accent',
+  tone = 'mint',
   size = 'f',
   className,
   ...props
@@ -35,11 +35,11 @@ export function PhaseTimelineCard({
   return (
     <Tile size={size} tone={tone} className={cn('justify-start gap-7', className)} data-slot="phase-timeline-card" {...props}>
       <div className="flex flex-wrap items-baseline justify-between gap-2">
-        <span className="font-glaze-display text-xl font-semibold">
+        <span className="font-glaze-display text-[22px] font-semibold">
           {title}
         </span>
         {subtitle && (
-          <span className="text-sm" style={{ color: theme.soft }}>
+          <span className="text-[14px]" style={{ color: theme.soft }}>
             {subtitle}
           </span>
         )}
@@ -91,12 +91,12 @@ export function PhaseTimelineCard({
               />
               <span className="flex flex-col gap-0.5">
                 <span
-                  className="text-sm"
+                  className="text-[14px]"
                   style={{ fontWeight: isCur ? 700 : 500 }}
                 >
                   {p.name}
                 </span>
-                <span className="text-xs" style={{ color: theme.soft }}>
+                <span className="text-[12px]" style={{ color: theme.soft }}>
                   {p.date}
                 </span>
               </span>

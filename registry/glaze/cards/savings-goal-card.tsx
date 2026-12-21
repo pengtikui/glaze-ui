@@ -58,11 +58,11 @@ export function SavingsGoalCard({
       {...props}
     >
       <div className="flex items-center justify-between gap-2">
-        <span className="truncate text-sm font-medium" style={{ color: theme.soft }}>
+        <span className="truncate text-[14px] font-medium" style={{ color: theme.soft }}>
           {title}
         </span>
         <span
-          className="shrink-0 rounded-full px-2.5 py-0.5 text-xs font-medium tabular-nums"
+          className="shrink-0 rounded-full px-2.5 py-0.5 font-glaze-mono text-[12px] font-bold tabular-nums"
           style={{ backgroundColor: pillBg, color: pillColor }}
         >
           {pct}%
@@ -71,14 +71,14 @@ export function SavingsGoalCard({
 
       <div className="flex flex-col gap-0.5">
         <div className="flex min-w-0 items-baseline gap-0.5">
-          <span className="shrink-0 text-base font-semibold" style={{ color: theme.soft }}>
+          <span className="shrink-0 text-[16px] font-bold" style={{ color: theme.soft }}>
             {currency}
           </span>
-          <span className="truncate font-glaze-display text-3xl font-bold tracking-tight tabular-nums">
+          <span className="truncate font-glaze-display text-[32px] leading-9 font-bold tracking-[-0.03em] tabular-nums">
             {saved.toLocaleString('zh-CN')}
           </span>
         </div>
-        <span className="truncate font-glaze-mono text-xs tabular-nums" style={{ color: theme.soft }}>
+        <span className="truncate font-glaze-mono text-[12px] tabular-nums" style={{ color: theme.soft }}>
           目标 {currency}
           {target.toLocaleString('zh-CN')}
         </span>
@@ -88,7 +88,7 @@ export function SavingsGoalCard({
         <Progress value={pct} max={100} hue={hue} size="md" />
         {(monthlyPlan || eta) && (
           <div
-            className="flex items-center justify-between gap-2 text-xs"
+            className="flex items-center justify-between gap-2 text-[12px]"
             style={{ color: theme.soft }}
           >
             {monthlyPlan && <span className="truncate">{monthlyPlan}</span>}

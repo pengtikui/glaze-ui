@@ -8,8 +8,10 @@ import { rebaseSeries } from '@/lib/finance'
 import { Tile, type CardTileProps } from '@/components/ui/tile'
 import { Toggle } from '@/components/ui/toggle'
 import {
+  SEMANTIC_TOKENS,
   TILE_THEMES,
   TREND_HUES,
+  TREND_STATUS,
   alpha,
   glass,
   type TileTone,
@@ -114,7 +116,7 @@ export function WatchlistCard({
   return (
     <Tile size={size} tone={tone} className={cn('justify-start gap-3.5', className)} data-slot="watchlist-card" {...props}>
       <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-2">
-        <span className="truncate font-glaze-display text-xl font-semibold">{title}</span>
+        <span className="truncate font-glaze-display text-[22px] font-semibold">{title}</span>
         {groups.length > 1 && (
           <SegmentedControl
             size="sm"
@@ -137,6 +139,8 @@ export function WatchlistCard({
           style={{ '--watch-hover': hoverBg } as React.CSSProperties}
         >
           {items.map((item) => {
+            const status = TREND_STATUS[item.changePct > 0 ? 'up' : item.changePct < 0 ? 'down' : 'flat']
+            const token = SEMANTIC_TOKENS[status]
             const lineColor =
               item.changePct > 0
                 ? TREND_HUES.up[500]
@@ -144,7 +148,7 @@ export function WatchlistCard({
                   ? TREND_HUES.down[500]
                   : 'var(--glaze-n300)'
             const pctInk =
-              item.changePct > 0 ? upInk : item.changePct < 0 ? downInk : theme.soft
+              item.changePct > 0 ? upInk : item.changePct < 0 ? downInk : theme.ink
             const isSelected = current === item.symbol
             const favorite = !unstarred.has(item.symbol)
 
@@ -161,15 +165,15 @@ export function WatchlistCard({
                   className={cn(
                     'flex min-w-0 flex-1 cursor-pointer self-stretch items-center gap-3 rounded-control border-0 bg-transparent px-2.5 py-1.5 text-left text-inherit outline-none',
                     'transition-colors duration-150 ease-[cubic-bezier(0.2,0,0,1)] motion-reduce:transition-none',
-                    'focus-visible:ring-2 focus-visible:ring-glaze-accent-500 focus-visible:ring-inset',
+                    'focus-visible:ring-2 focus-visible:ring-glaze-periwinkle-500 focus-visible:ring-inset',
                     !isSelected && 'hover:bg-(--watch-hover)',
                   )}
                 >
                   <span className="flex min-w-0 flex-1 flex-col">
-                    <span className="truncate font-glaze-mono text-sm font-semibold">
+                    <span className="truncate font-glaze-mono text-[14px] leading-5 font-bold">
                       {item.symbol}
                     </span>
-                    <span className="truncate text-xs" style={{ color: theme.soft }}>
+                    <span className="truncate text-[12px] leading-4" style={{ color: theme.soft }}>
                       {item.name}
                     </span>
                   </span>
@@ -184,12 +188,15 @@ export function WatchlistCard({
                       tone={tone}
                     />
                   </span>
-                  <span className="w-20 shrink-0 truncate text-right font-glaze-display text-sm font-semibold tabular-nums">
+                  <span className="w-20 shrink-0 truncate text-right font-glaze-display text-[14px] font-semibold tabular-nums">
                     {typeof item.price === 'number' ? item.price.toFixed(2) : item.price}
                   </span>
                   <span
-                    className="w-17 shrink-0 text-right text-sm font-medium whitespace-nowrap tabular-nums"
-                    style={{ color: pctInk }}
+                    className="w-17 shrink-0 rounded-full py-0.5 text-center text-[12px] font-semibold whitespace-nowrap tabular-nums"
+                    style={{
+                      backgroundColor: theme.dark ? alpha(theme.ink, 14) : token.pillBg,
+                      color: theme.dark ? pctInk : token.ink,
+                    }}
                   >
                     {item.changePct > 0 ? '+' : ''}
                     {item.changePct.toFixed(2)}%

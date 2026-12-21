@@ -308,7 +308,7 @@ export function SettingsApiWebhooksBlock({
       <div className="flex flex-wrap items-end justify-between gap-4">
         <div className="min-w-0">
           <div className="flex flex-wrap items-center gap-2.5">
-            <h2 className="m-0 font-glaze-display text-xl font-semibold tracking-tight text-glaze-n900">
+            <h2 className="m-0 font-glaze-display text-[22px] leading-7 font-semibold text-glaze-n900">
               {title}
             </h2>
             <StatusPill status="normal" size="sm">
@@ -316,7 +316,7 @@ export function SettingsApiWebhooksBlock({
             </StatusPill>
           </div>
           {subtitle && (
-            <p className="m-0 mt-1 text-sm text-glaze-n600">{subtitle}</p>
+            <p className="m-0 mt-1 text-[14px] leading-5 text-glaze-n600">{subtitle}</p>
           )}
         </div>
 
@@ -363,16 +363,16 @@ export function SettingsApiWebhooksBlock({
             }}
           />
 
-          <Tile size="f" tone="white" className="min-h-0 justify-start gap-3">
+          <Tile size="f" tone="sky" className="min-h-0 justify-start gap-3">
             <div className="flex items-center justify-between gap-2">
               <div className="flex items-center gap-2">
-                <WebhooksLogo size={17} weight="bold" className="text-glaze-accent-500" />
-                <span className="font-glaze-display text-base font-semibold text-glaze-n900">最近投递记录</span>
+                <WebhooksLogo size={17} weight="bold" className="text-(--tile-accent)" />
+                <span className="font-glaze-display text-[17px] font-semibold">最近投递记录</span>
               </div>
-              <span className="text-xs text-glaze-n600">{deliveries.length} 条</span>
+              <span className="text-[12px] text-(--tile-soft)">{deliveries.length} 条</span>
             </div>
 
-            <div className="flex flex-col gap-1">
+            <div className="flex flex-col gap-2">
               {deliveries.map((rec) => {
                 const isSelected = activeDelivery?.id === rec.id
                 return (
@@ -381,16 +381,18 @@ export function SettingsApiWebhooksBlock({
                     type="button"
                     onClick={() => setSelectedDeliveryId(rec.id)}
                     className={cn(
-                      'flex w-full cursor-pointer items-center justify-between gap-3 rounded-control border-0 px-3 py-2.5 text-left text-glaze-n900 transition-colors duration-150 outline-none',
-                      'focus-visible:ring-2 focus-visible:ring-glaze-accent-500',
-                      isSelected ? 'bg-glaze-accent-50' : 'hover:bg-glaze-n25',
+                      'flex w-full cursor-pointer items-center justify-between gap-3 rounded-inner border-0 px-3.5 py-2.5 text-left transition-colors duration-150 outline-none',
+                      'focus-visible:ring-2 focus-visible:ring-glaze-periwinkle-500',
+                      isSelected
+                        ? 'bg-glaze-n0 text-glaze-n900 shadow-glaze-subtle'
+                        : 'glaze-glass-60 text-(--tile-ink) hover:bg-glaze-n0/80',
                     )}
                   >
                     <div className="min-w-0">
-                      <div className="truncate font-glaze-mono text-sm font-medium">
+                      <div className="truncate font-glaze-mono text-[13px] font-semibold">
                         {rec.event}
                       </div>
-                      <div className="mt-0.5 text-xs text-glaze-n600 tabular-nums">
+                      <div className="mt-0.5 font-glaze-mono text-[11px] opacity-75 tabular-nums">
                         {rec.timestamp} · {rec.durationMs}ms
                       </div>
                     </div>
@@ -430,7 +432,7 @@ export function SettingsApiWebhooksBlock({
           <form onSubmit={handleCreateKey}>
             <DialogBody className="flex flex-col gap-4">
               <div className="flex flex-col gap-1.5">
-                <label className="text-sm font-medium text-glaze-n700" htmlFor="new-api-key-name">
+                <label className="text-[13px] font-semibold text-glaze-n700" htmlFor="new-api-key-name">
                   密钥名称
                 </label>
                 <Input
@@ -443,7 +445,7 @@ export function SettingsApiWebhooksBlock({
               </div>
 
               <div className="flex flex-col gap-1.5">
-                <span className="text-sm font-medium text-glaze-n700">所属环境</span>
+                <span className="text-[13px] font-semibold text-glaze-n700">所属环境</span>
                 <SegmentedControl
                   size="sm"
                   value={newEnv}
@@ -456,7 +458,7 @@ export function SettingsApiWebhooksBlock({
               </div>
 
               <div className="flex flex-col gap-2">
-                <span className="text-sm font-medium text-glaze-n700">
+                <span className="text-[13px] font-semibold text-glaze-n700">
                   权限范围（已选 {selectedScopes.length} 项）
                 </span>
                 <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
@@ -473,10 +475,10 @@ export function SettingsApiWebhooksBlock({
                           className="mt-0.5"
                         />
                         <span className="min-w-0">
-                          <span className="block truncate font-glaze-mono text-xs font-medium text-glaze-n900">
+                          <span className="block truncate font-glaze-mono text-[12px] font-semibold text-glaze-n900">
                             {scope.label}
                           </span>
-                          <span className="block truncate text-xs text-glaze-n600">
+                          <span className="block truncate text-[12px] text-glaze-n600">
                             {scope.desc}
                           </span>
                         </span>

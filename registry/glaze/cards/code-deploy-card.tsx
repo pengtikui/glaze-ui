@@ -33,12 +33,12 @@ export function CodeDeployCard({
       <div className="flex items-center justify-between gap-3">
         <div className="flex min-w-0 items-center gap-2">
           <GitBranch size={18} weight="bold" className="shrink-0" style={{ color: theme.accent }} />
-          <span className="truncate font-glaze-display text-base font-semibold">{repo}</span>
+          <span className="truncate font-glaze-display text-[17px] font-semibold">{repo}</span>
         </div>
         <StatusPill status={status} size="sm">{statusLabel}</StatusPill>
       </div>
       <div
-        className="flex items-center justify-between gap-2 rounded-inner px-4 py-3 text-xs"
+        className="flex items-center justify-between gap-2 rounded-inner px-4 py-3 text-[12px]"
         style={{
           backgroundColor: theme.dark
             ? alpha(theme.ink, 10)
@@ -48,7 +48,7 @@ export function CodeDeployCard({
         }}
       >
         <div className="flex min-w-0 items-center gap-2 font-glaze-mono">
-          <HueTag hue="accent" size="sm" className="shrink-0">{branch}</HueTag>
+          <HueTag hue="periwinkle" size="sm" className="shrink-0">{branch}</HueTag>
           <span className="truncate font-semibold" style={{ color: theme.ink }}>
             {commit}
           </span>

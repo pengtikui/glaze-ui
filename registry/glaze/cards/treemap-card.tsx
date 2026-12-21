@@ -40,9 +40,9 @@ export function TreemapCard({
     >
       <div className="flex flex-wrap items-start justify-between gap-3">
         <div className="min-w-0">
-          <div className="font-glaze-display text-xl font-semibold">{title}</div>
+          <div className="font-glaze-display text-[22px] font-semibold">{title}</div>
           {subtitle && (
-            <div className="mt-0.5 text-sm" style={{ color: theme.soft }}>
+            <div className="mt-0.5 text-[14px]" style={{ color: theme.soft }}>
               {subtitle}
             </div>
           )}
@@ -50,7 +50,7 @@ export function TreemapCard({
 
         {total && (
           <span
-            className="shrink-0 font-glaze-display text-xl font-semibold tabular-nums"
+            className="shrink-0 font-glaze-display text-[22px] leading-7 font-semibold tabular-nums"
             style={{ color: theme.ink }}
           >
             {total}

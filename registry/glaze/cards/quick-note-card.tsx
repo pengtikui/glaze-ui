@@ -22,7 +22,7 @@ export function QuickNoteCard({
   defaultValue = '',
   onValueChange,
   tag = '工作台',
-  tone = 'accent',
+  tone = 'lemon',
   size = 'w',
   className,
   ...props
@@ -39,9 +39,9 @@ export function QuickNoteCard({
   return (
     <Tile size={size} tone={tone} className={cn('justify-between gap-2', className)} data-slot="quick-note-card" {...props}>
       <div className="flex items-center justify-between">
-        <span className="text-sm font-semibold">{title}</span>
+        <span className="text-[14px] font-bold">{title}</span>
         <span
-          className="rounded-full px-2.5 py-0.5 text-xs font-medium tabular-nums"
+          className="rounded-full px-2.5 py-0.5 text-[12px] font-semibold tabular-nums"
           style={{ backgroundColor: theme.track, color: theme.ink }}
         >
           {tag} · {text.length} 字
@@ -51,7 +51,7 @@ export function QuickNoteCard({
         value={text}
         onChange={(e) => handleChange(e.target.value)}
         rows={3}
-        className="w-full resize-none rounded-control glaze-glass-55 px-3 py-2 text-sm leading-relaxed text-(--tile-ink) outline-none focus:glaze-glass-85"
+        className="w-full resize-none rounded-control glaze-glass-55 px-3 py-2 text-[14px] leading-relaxed text-(--tile-ink) outline-none focus:glaze-glass-85"
       />
     </Tile>
   )

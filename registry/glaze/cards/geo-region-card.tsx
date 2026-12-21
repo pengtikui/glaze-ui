@@ -1,5 +1,6 @@
 import * as React from 'react'
 import { cn } from 'cn'
+import { StatusPill } from '@/components/ui/status-pill'
 import { Tile, type CardTileProps } from '@/components/ui/tile'
 import {
   HUE_PALETTES,
@@ -36,18 +37,22 @@ export interface GeoRegionItem {
   percent: number
   /** Optional change text (e.g. `+12.4%`) */
   delta?: string
-  /** Semantic status of the change, drives its text colour */
+  /** Semantic status of the change pill */
   deltaStatus?: Status
   /** Hue of the region bar and code badge */
   hue?: Hue
 }
 
-const DELTA_HUES: Partial<Record<Status, Hue>> = {
-  normal: 'mint',
-  warning: 'peach',
-  error: 'coral',
-  info: 'sky',
-}
+const DEFAULT_HUES: Hue[] = [
+  'periwinkle',
+  'sky',
+  'aqua',
+  'mint',
+  'peach',
+  'lilac',
+  'rose',
+  'coral',
+]
 
 export function GeoRegionCard({
   title,
@@ -91,15 +96,15 @@ export function GeoRegionCard({
     >
       <div className="flex items-start justify-between gap-2">
         <div className="min-w-0">
-          <div className="truncate text-sm font-medium" style={{ color: theme.soft }}>
+          <div className="truncate text-[14px] font-medium" style={{ color: theme.soft }}>
             {title}
           </div>
           <div className="mt-1 flex items-baseline gap-1.5">
-            <span className="truncate font-glaze-display text-3xl leading-none font-bold tracking-tight tabular-nums">
+            <span className="truncate font-glaze-display text-[32px] leading-none font-bold tracking-[-0.03em] tabular-nums">
               {totalValue}
             </span>
             {unit && (
-              <span className="shrink-0 text-sm font-semibold" style={{ color: theme.soft }}>
+              <span className="shrink-0 text-[14px] font-semibold" style={{ color: theme.soft }}>
                 {unit}
               </span>
             )}
@@ -107,7 +112,7 @@ export function GeoRegionCard({
         </div>
 
         {subtitle && (
-          <span className="shrink-0 text-xs whitespace-nowrap" style={{ color: theme.soft }}>
+          <span className="shrink-0 text-[12px] whitespace-nowrap" style={{ color: theme.soft }}>
             {subtitle}
           </span>
         )}
@@ -117,9 +122,8 @@ export function GeoRegionCard({
         className="flex min-h-0 flex-1 flex-col gap-1.5 overflow-y-auto pr-0.5"
         style={{ '--region-hover': hoverBg } as React.CSSProperties}
       >
-        {regions.map((region) => {
-          const hue = region.hue ?? 'accent'
-          const deltaHue = DELTA_HUES[region.deltaStatus ?? 'normal']
+        {regions.map((region, idx) => {
+          const hue = region.hue ?? DEFAULT_HUES[idx % DEFAULT_HUES.length]
           const palette = HUE_PALETTES[hue]
           const clampedPct = Math.min(100, Math.max(0, region.percent))
           const isSelected = selectedCode === region.code
@@ -141,7 +145,7 @@ export function GeoRegionCard({
               className={cn(
                 'flex w-full shrink-0 cursor-pointer flex-col gap-1.5 rounded-control border-0 bg-transparent px-2.5 py-2 text-left text-inherit outline-none',
                 'transition-colors duration-150 ease-[cubic-bezier(0.2,0,0,1)]',
-                'focus-visible:ring-2 focus-visible:ring-glaze-accent-500 focus-visible:ring-inset',
+                'focus-visible:ring-2 focus-visible:ring-glaze-periwinkle-500 focus-visible:ring-inset',
                 !isSelected && 'hover:bg-(--region-hover)',
               )}
               style={{ backgroundColor: isSelected ? selectedBg : undefined }}
@@ -149,32 +153,29 @@ export function GeoRegionCard({
               <div className="flex items-center justify-between gap-2">
                 <div className="flex min-w-0 items-center gap-2.5">
                   <span
-                    className="w-10 shrink-0 rounded-icon py-0.5 text-center font-glaze-mono text-2xs font-medium tracking-wide uppercase"
+                    className="w-10 shrink-0 rounded-icon py-0.5 text-center font-glaze-mono text-[11px] font-bold tracking-wider uppercase"
                     style={{ backgroundColor: badgeBg, color: badgeInk }}
                   >
                     {region.code}
                   </span>
-                  <span className="truncate text-sm font-semibold">{region.name}</span>
+                  <span className="truncate text-[14px] font-semibold">{region.name}</span>
                 </div>
 
                 <div className="flex shrink-0 items-center gap-2 whitespace-nowrap tabular-nums">
                   {region.delta && (
-                    <span
-                      className="text-xs font-medium"
-                      style={{
-                        color: deltaHue
-                          ? HUE_PALETTES[deltaHue][theme.dark ? 300 : 700]
-                          : theme.soft,
-                      }}
+                    <StatusPill
+                      status={region.deltaStatus ?? 'normal'}
+                      showDot={false}
+                      size="sm"
                     >
                       {region.delta}
-                    </span>
+                    </StatusPill>
                   )}
-                  <span className="font-glaze-display text-sm font-semibold">
+                  <span className="font-glaze-display text-[14px] font-semibold">
                     {region.value}
                   </span>
                   <span
-                    className="w-10 text-right font-glaze-mono text-xs"
+                    className="w-10 text-right font-glaze-mono text-[12px]"
                     style={{ color: theme.soft }}
                   >
                     {region.percent}%

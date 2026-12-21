@@ -38,8 +38,8 @@ export function EventTimelineCard({
   return (
     <Tile size={size} tone={tone} className={cn('justify-start gap-4.5', className)} data-slot="event-timeline-card" {...props}>
       <div className="flex items-baseline justify-between gap-2">
-        <span className="text-base font-semibold">{title}</span>
-        <span className="text-xs text-(--tile-soft)">{subtitle}</span>
+        <span className="text-[17px] font-bold">{title}</span>
+        <span className="text-[12px] text-(--tile-soft)">{subtitle}</span>
       </div>
       <Timeline>
         {events.map((ev, i) => (

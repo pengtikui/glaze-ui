@@ -1,6 +1,6 @@
 # Tile
 
-> Container for all cards with 15 tones and 5 grid sizes.
+> Container for all cards with 15 tones and 5 grid sizes, without borders or shadows.
 
 ## Installation (shadcn CLI)
 
@@ -112,8 +112,7 @@ const SIZE_CLASSES: Record<TileSize, string> = {
 }
 
 /**
- * Card container. White cards carry a hairline and a soft lift, tinted and deep cards a glaze sheen (`.glaze-tile` in `glaze.css`).
- * Background and text color are set via `--tile-bg` / `--tile-ink`; `bg-*` and `text-*` in `className` override them directly.
+ * Card container. Background and text color are set via `--tile-bg` / `--tile-ink`; `bg-*` and `text-*` in `className` override them directly.
  * Children can follow the card colors with `--tile-bg`, `--tile-ink`, `--tile-soft`, `--tile-accent`, `--tile-track`.
  */
 export function Tile({
@@ -146,7 +145,7 @@ export function Tile({
         data-size={size}
         onClick={handleClick}
         className={cn(
-          'glaze-tile relative flex flex-col justify-between overflow-hidden rounded-tile bg-(--tile-bg) p-6 text-(--tile-ink) contain-[layout_style]',
+          'relative flex flex-col justify-between overflow-hidden rounded-tile bg-(--tile-bg) p-6 text-(--tile-ink) contain-[layout_style]',
           SIZE_CLASSES[size],
           // Dark cards stay dark in both color modes; their content uses the light-on-dark variable set
           theme.dark && 'glaze-on-dark',

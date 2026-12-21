@@ -12,6 +12,7 @@ import {
 } from '@/components/ui/resizable'
 import { ScrollArea } from '@/components/ui/scroll-area'
 import { SegmentedControl } from '@/components/ui/segmented-control'
+import { StatusPill } from '@/components/ui/status-pill'
 import { Textarea } from '@/components/ui/textarea'
 import { Tile } from '@/components/ui/tile'
 import { useToast } from '@/components/ui/toast'
@@ -69,13 +70,13 @@ const DEFAULT_THREADS: InboxThread[] = [
     id: 't1',
     sender: '周明哲',
     initials: '周',
-    hue: 'accent',
+    hue: 'sky',
     subject: '华东边缘节点证书自动续签确认',
     preview: '18 个接入点的 TLS 证书都已预检通过，计划今晚 23:00 切换…',
     body: '大家好，\n\n华东 18 个边缘接入点的 TLS 证书都已预检通过，灰度节点验证正常，计划今晚 23:00 滚动切换，不会中断服务。时间上有冲突的话直接回复我。',
     time: '10:24',
     tag: '运维告警',
-    tagHue: 'aqua',
+    tagHue: 'sky',
     unread: true,
     starred: true,
   },
@@ -83,13 +84,13 @@ const DEFAULT_THREADS: InboxThread[] = [
     id: 't2',
     sender: '林知夏',
     initials: '林',
-    hue: 'accent',
+    hue: 'periwinkle',
     subject: '结算页改版走查反馈',
     preview: '刚看完结算页和订单详情的新稿，整体没问题，有一处小建议…',
     body: '刚看完结算页和订单详情的新稿，整体没问题。建议在预约时间旁边补上时区，其余可以直接提测。',
     time: '09:15',
     tag: '设计评审',
-    tagHue: 'accent',
+    tagHue: 'periwinkle',
     unread: true,
     starred: false,
   },
@@ -97,13 +98,13 @@ const DEFAULT_THREADS: InboxThread[] = [
     id: 't3',
     sender: '许清禾',
     initials: '许',
-    hue: 'accent',
+    hue: 'mint',
     subject: 'Q4 企业版客户续约账单核对',
     preview: '本月 12 家年付客户的扩容明细整理好了，请财务复核…',
     body: '本月有 12 家企业客户扩容了席位，按年付 8 折算出的应收账单已同步到 CRM，确认无误后开票。',
     time: '昨天',
     tag: '客户支持',
-    tagHue: 'lilac',
+    tagHue: 'mint',
     unread: false,
     starred: false,
   },
@@ -173,14 +174,14 @@ export function SplitInboxBlock({
       <Tile tone="white" className="h-[520px] p-4">
         <ResizablePanelGroup orientation="horizontal">
           <ResizablePanel defaultSize="40%" minSize="28%">
-            <div className="flex h-full flex-col gap-3 py-1 pr-1">
+            <div className="flex h-full flex-col gap-3 rounded-inner bg-glaze-n25 p-3">
               <div className="flex items-center justify-between gap-2">
                 <div className="flex min-w-0 items-baseline gap-2">
-                  <span className="truncate text-base font-semibold text-glaze-n900">
+                  <span className="truncate text-[17px] leading-[24px] font-bold text-glaze-sky-900">
                     {title}
                   </span>
                   {subtitle && (
-                    <span className="truncate text-xs text-glaze-n600">
+                    <span className="truncate text-[12px] leading-[16px] text-glaze-n600">
                       {subtitle}
                     </span>
                   )}
@@ -197,7 +198,7 @@ export function SplitInboxBlock({
                 />
               </div>
 
-              <InputGroup size="sm">
+              <InputGroup surface="white" size="sm">
                 <InputGroupAddon>
                   <MagnifyingGlass size={14} />
                 </InputGroupAddon>
@@ -224,22 +225,22 @@ export function SplitInboxBlock({
                           onSelectThread?.({ ...t, unread: false })
                         }}
                         className={cn(
-                          'flex w-full cursor-pointer flex-col gap-1 rounded-control border-0 p-3 text-left transition-colors',
-                          isActive ? 'bg-glaze-accent-50' : 'bg-transparent hover:bg-glaze-n25',
+                          'flex w-full cursor-pointer flex-col gap-1.5 rounded-inner border-0 p-3.5 text-left transition-colors',
+                          isActive ? 'bg-glaze-n0' : 'bg-transparent hover:bg-glaze-n0/60',
                         )}
                       >
                         <div className="flex items-center justify-between gap-2">
                           <div className="flex items-center gap-2">
                             <Avatar hue={t.hue} size="xs"><AvatarFallback>{t.initials}</AvatarFallback></Avatar>
-                            <span className="text-sm font-semibold text-glaze-n900">{t.sender}</span>
-                            {t.unread && <span className="h-2 w-2 rounded-full bg-glaze-accent-500" />}
+                            <span className="text-[14px] leading-[20px] font-bold text-glaze-n900">{t.sender}</span>
+                            {t.unread && <span className="h-2 w-2 rounded-full bg-glaze-sky-500" />}
                           </div>
-                          <span className="text-xs text-glaze-n600">{t.time}</span>
+                          <span className="text-[12px] leading-[16px] text-glaze-n600">{t.time}</span>
                         </div>
-                        <div className="truncate text-sm font-medium text-glaze-n900">
+                        <div className="truncate text-[14px] leading-[20px] font-semibold text-glaze-sky-900">
                           {t.subject}
                         </div>
-                        <div className="line-clamp-2 text-sm text-glaze-n600">{t.preview}</div>
+                        <div className="line-clamp-2 text-[12px] leading-[16px] text-glaze-n600">{t.preview}</div>
                       </button>
                     )
                   })}
@@ -248,7 +249,7 @@ export function SplitInboxBlock({
             </div>
           </ResizablePanel>
 
-          <ResizableHandle withHandle variant="gap" />
+          <ResizableHandle withHandle variant="gap" hue="periwinkle" />
 
           <ResizablePanel defaultSize="60%" minSize="38%">
             {active ? (
@@ -258,10 +259,10 @@ export function SplitInboxBlock({
                     <div className="flex items-center gap-3">
                       <Avatar hue={active.hue} size="md"><AvatarFallback>{active.initials}</AvatarFallback></Avatar>
                       <div>
-                        <h3 className="m-0 font-glaze-display text-base font-semibold text-glaze-n900">
+                        <h3 className="m-0 font-glaze-display text-[17px] font-semibold text-glaze-sky-900">
                           {active.subject}
                         </h3>
-                        <div className="mt-1 flex items-center gap-2 text-xs text-glaze-n600">
+                        <div className="mt-1 flex items-center gap-2 text-[12px] text-glaze-n600">
                           <span>{active.sender}</span>
                           <span>·</span>
                           <span>{active.time}</span>
@@ -281,7 +282,7 @@ export function SplitInboxBlock({
                         <Star
                           size={15}
                           weight={active.starred ? 'fill' : 'regular'}
-                          className={active.starred ? 'text-glaze-accent-500' : ''}
+                          className={active.starred ? 'text-glaze-peach-500' : ''}
                         />
                       </Button>
                       <Button
@@ -295,7 +296,7 @@ export function SplitInboxBlock({
                     </div>
                   </div>
 
-                  <div className="border-t border-glaze-n100 pt-4 text-sm whitespace-pre-line text-glaze-n900">
+                  <div className="rounded-inner bg-glaze-n0 p-4 text-[15px] leading-[24px] whitespace-pre-line text-glaze-n900">
                     {active.body}
                   </div>
                 </div>
@@ -306,10 +307,10 @@ export function SplitInboxBlock({
                     value={reply}
                     onChange={(e) => setReply(e.target.value)}
                     placeholder={`回复 ${active.sender}…`}
-                    surface="white"
+                    className="bg-glaze-n0"
                   />
                   <div className="flex items-center justify-between">
-                    <span className="text-xs text-glaze-n600">草稿已保存</span>
+                    <StatusPill status="normal" size="sm">草稿已保存</StatusPill>
                     <Button
                       variant="primary"
                       size="sm"
@@ -323,7 +324,7 @@ export function SplitInboxBlock({
                 </div>
               </div>
             ) : (
-              <div className="flex h-full items-center justify-center rounded-inner bg-glaze-n25 text-sm text-glaze-n600">
+              <div className="flex h-full items-center justify-center rounded-inner bg-glaze-n25 text-[14px] leading-[20px] text-glaze-n500">
                 没有消息
               </div>
             )}

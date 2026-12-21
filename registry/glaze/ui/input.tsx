@@ -1,7 +1,7 @@
 import * as React from 'react'
 import { Input as BaseInput } from '@base-ui/react/input'
 import { cn } from 'cn'
-import { CONTROL_SOFT, CONTROL_WHITE, FIELD_CONTROL } from '@/lib/motion'
+import { CONTROL_SOFT, CONTROL_WHITE, PILL_CONTROL } from '@/lib/motion'
 
 export type InputSize = 'sm' | 'md'
 export type InputSurface = 'soft' | 'white'
@@ -30,9 +30,9 @@ export function Input({ surface = 'soft', size = 'md', className, ...props }: In
     <BaseInput
       data-slot="input"
       className={cn(
-        'w-full px-3.5 text-glaze-n900 placeholder:text-glaze-n500',
+        'w-full px-4 text-glaze-n900 placeholder:text-glaze-n500',
         SIZE_CLASS[size],
-        FIELD_CONTROL,
+        PILL_CONTROL,
         SURFACE_CLASS[surface],
         'data-invalid:ring-2 data-invalid:ring-inset data-invalid:ring-glaze-coral-500',
         'disabled:cursor-not-allowed disabled:opacity-50',
@@ -57,9 +57,9 @@ export function InputGroup({ surface = 'soft', size = 'md', className, ...props 
       data-slot="input-group"
       role="group"
       className={cn(
-        'relative flex w-full items-center gap-2 px-3.5',
+        'relative flex w-full items-center gap-2 px-4',
         SIZE_CLASS[size],
-        FIELD_CONTROL,
+        PILL_CONTROL,
         SURFACE_CLASS[surface],
         'has-[[data-slot=input-group-control][data-invalid]]:ring-2 has-[[data-slot=input-group-control][data-invalid]]:ring-inset has-[[data-slot=input-group-control][data-invalid]]:ring-glaze-coral-500',
         'has-[[data-slot=input-group-control]:disabled]:opacity-50',

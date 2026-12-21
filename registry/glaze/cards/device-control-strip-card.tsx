@@ -49,7 +49,7 @@ export function DeviceControlStripCard({
 
   return (
     <Tile size={size} tone={tone} className={cn('justify-between', className)} data-slot="device-control-strip-card" {...props}>
-      <span className="text-sm font-semibold" style={{ color: theme.soft }}>
+      <span className="text-[14px] font-semibold" style={{ color: theme.soft }}>
         {title}
       </span>
       <div className="grid grid-cols-3 gap-2.5">
@@ -68,7 +68,7 @@ export function DeviceControlStripCard({
               }}
             >
               <div className="flex items-center justify-between gap-2">
-                <span className="truncate text-sm font-semibold">{d.label}</span>
+                <span className="truncate text-[14px] font-bold">{d.label}</span>
                 <Switch
                   size="sm"
                   hue={d.hue}
@@ -79,7 +79,7 @@ export function DeviceControlStripCard({
                   }}
                 />
               </div>
-              <span className="truncate text-xs" style={{ color: theme.soft }}>
+              <span className="truncate text-[12px]" style={{ color: theme.soft }}>
                 {on ? (d.description ?? '已开启') : (d.offLabel ?? '已关闭')}
               </span>
             </div>

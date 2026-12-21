@@ -160,7 +160,7 @@ export function SiteHeader({ onOpenMobileMenu, showMobileMenuButton = false }: S
           {/* Center: Borderless Floating White Capsule Navigation */}
           <nav
             aria-label={ui.nav.mainAriaLabel}
-            className="hidden items-center gap-0.5 rounded-control bg-glaze-n0 p-1 shadow-glaze-subtle lg:flex"
+            className="hidden items-center gap-0.5 rounded-full bg-glaze-n0 p-1 lg:flex"
           >
             {topNav.map((item) => {
               const active = item.match(strippedPath)
@@ -169,7 +169,7 @@ export function SiteHeader({ onOpenMobileMenu, showMobileMenuButton = false }: S
                   key={item.to}
                   to={item.to}
                   className={cn(
-                    'rounded-thumb px-3.5 py-1.5 text-sm font-medium whitespace-nowrap no-underline transition-colors duration-150',
+                    'rounded-full px-3.5 py-1.5 text-sm font-medium whitespace-nowrap no-underline transition-colors duration-150',
                     active
                       ? 'bg-glaze-inverse text-glaze-on-inverse'
                       : 'text-glaze-n700 hover:bg-glaze-canvas hover:text-glaze-n900',

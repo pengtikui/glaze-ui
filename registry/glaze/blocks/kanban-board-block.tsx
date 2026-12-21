@@ -84,27 +84,27 @@ const PRIORITY_META: Record<KanbanPriority, { label: string; className: string }
 
 const DEFAULT_COLUMNS: KanbanColumn[] = [
   { id: 'backlog', title: '待规划', hue: 'sky' },
-  { id: 'doing', title: '进行中', hue: 'accent', limit: 3 },
+  { id: 'doing', title: '进行中', hue: 'periwinkle', limit: 3 },
   { id: 'review', title: '评审中', hue: 'peach', limit: 2 },
   { id: 'done', title: '已完成', hue: 'mint' },
 ]
 
 const DEFAULT_TASKS: KanbanBoardState = {
   backlog: [
-    { id: 'YF-214', title: '结算页改版视觉稿', tag: '设计', tagHue: 'lilac', priority: 'medium', assignee: '林', assigneeHue: 'accent', due: '12-12', comments: 3, points: 3 },
-    { id: 'YF-219', title: '构建流水线提速', tag: '工程', tagHue: 'sky', priority: 'low', assignee: '周', assigneeHue: 'accent', due: '12-16', comments: 1, points: 5 },
-    { id: 'YF-223', title: '补充开放接口接入指南', tag: '文档', tagHue: 'aqua', priority: 'low', assignee: '许', assigneeHue: 'accent', due: '12-18', comments: 0, points: 2 },
+    { id: 'YF-214', title: '结算页改版视觉稿', tag: '设计', tagHue: 'lilac', priority: 'medium', assignee: '林', assigneeHue: 'periwinkle', due: '12-12', comments: 3, points: 3 },
+    { id: 'YF-219', title: '构建流水线提速', tag: '工程', tagHue: 'sky', priority: 'low', assignee: '周', assigneeHue: 'sky', due: '12-16', comments: 1, points: 5 },
+    { id: 'YF-223', title: '补充开放接口接入指南', tag: '文档', tagHue: 'aqua', priority: 'low', assignee: '许', assigneeHue: 'mint', due: '12-18', comments: 0, points: 2 },
   ],
   doing: [
-    { id: 'YF-201', title: '订单列表支持批量导出', tag: '前端', tagHue: 'accent', priority: 'high', assignee: '陈', assigneeHue: 'accent', due: '12-08', comments: 8, points: 8 },
-    { id: 'YF-207', title: '会员中心图标重绘', tag: '设计', tagHue: 'lilac', priority: 'high', assignee: '林', assigneeHue: 'accent', due: '12-09', comments: 5, points: 5 },
+    { id: 'YF-201', title: '订单列表支持批量导出', tag: '前端', tagHue: 'periwinkle', priority: 'high', assignee: '陈', assigneeHue: 'coral', due: '12-08', comments: 8, points: 8 },
+    { id: 'YF-207', title: '会员中心图标重绘', tag: '设计', tagHue: 'lilac', priority: 'high', assignee: '林', assigneeHue: 'periwinkle', due: '12-09', comments: 5, points: 5 },
   ],
   review: [
-    { id: 'YF-196', title: '登录页接入短信验证码', tag: '前端', tagHue: 'accent', priority: 'medium', assignee: '陆', assigneeHue: 'accent', due: '12-06', comments: 4, points: 3 },
+    { id: 'YF-196', title: '登录页接入短信验证码', tag: '前端', tagHue: 'periwinkle', priority: 'medium', assignee: '陆', assigneeHue: 'aqua', due: '12-06', comments: 4, points: 3 },
   ],
   done: [
-    { id: 'YF-188', title: '更新退款流程说明', tag: '文档', tagHue: 'aqua', priority: 'low', assignee: '许', assigneeHue: 'accent', due: '12-02', comments: 2, points: 2 },
-    { id: 'YF-190', title: '支付回调失败自动重试', tag: '工程', tagHue: 'sky', priority: 'medium', assignee: '周', assigneeHue: 'accent', due: '12-03', comments: 6, points: 5 },
+    { id: 'YF-188', title: '更新退款流程说明', tag: '文档', tagHue: 'aqua', priority: 'low', assignee: '许', assigneeHue: 'mint', due: '12-02', comments: 2, points: 2 },
+    { id: 'YF-190', title: '支付回调失败自动重试', tag: '工程', tagHue: 'sky', priority: 'medium', assignee: '周', assigneeHue: 'sky', due: '12-03', comments: 6, points: 5 },
   ],
 }
 
@@ -159,9 +159,9 @@ function TaskCard({
       onClick={onOpen}
       onKeyDown={(e) => onKeyboardMove(e, task, columnId, index)}
       className={cn(
-        'group/task flex cursor-grab flex-col gap-2.5 rounded-inner bg-glaze-n25 p-3.5 outline-none select-none',
-        'transition-[opacity,box-shadow,background-color] duration-150 hover:bg-glaze-n50 focus-visible:ring-2 focus-visible:ring-glaze-accent-500',
-        'data-dragging:cursor-grabbing data-dragging:bg-glaze-n0 data-dragging:shadow-glaze-overlay data-dragging:ring-2 data-dragging:ring-glaze-accent-300',
+        'group/task flex cursor-grab flex-col gap-2.5 rounded-control bg-glaze-n0 p-3.5 outline-none select-none',
+        'transition-[opacity,box-shadow] duration-150 focus-visible:ring-2 focus-visible:ring-glaze-periwinkle-500',
+        'data-dragging:cursor-grabbing data-dragging:shadow-glaze-overlay data-dragging:ring-2 data-dragging:ring-glaze-periwinkle-300',
         dimmed && 'opacity-35',
       )}
     >
@@ -170,7 +170,7 @@ function TaskCard({
           <HueTag hue={task.tagHue} size="xs">
             {task.tag}
           </HueTag>
-          <span className="font-glaze-mono text-xs font-medium text-glaze-n600">{task.id}</span>
+          <span className="font-glaze-mono text-[12px] leading-[16px] font-semibold text-glaze-n600">{task.id}</span>
         </div>
         {onOpen && (
           <button
@@ -180,16 +180,16 @@ function TaskCard({
               e.stopPropagation()
               onOpen()
             }}
-            className="inline-flex h-6 w-6 cursor-pointer items-center justify-center rounded-full text-glaze-n500 opacity-0 outline-none transition-opacity group-hover/task:opacity-100 hover:bg-glaze-n100 hover:text-glaze-n900 focus-visible:opacity-100 focus-visible:ring-2 focus-visible:ring-glaze-accent-500"
+            className="inline-flex h-6 w-6 cursor-pointer items-center justify-center rounded-full text-glaze-n500 opacity-0 outline-none transition-opacity group-hover/task:opacity-100 hover:bg-glaze-n50 hover:text-glaze-n900 focus-visible:opacity-100 focus-visible:ring-2 focus-visible:ring-glaze-periwinkle-500"
           >
             <ArrowUpRight size={14} weight="bold" />
           </button>
         )}
       </div>
 
-      <div className="text-sm font-semibold text-glaze-n900">{task.title}</div>
+      <div className="text-[14px] leading-[20px] font-bold text-glaze-n900">{task.title}</div>
 
-      <div className="flex items-center justify-between gap-2 text-xs text-glaze-n600">
+      <div className="flex items-center justify-between gap-2 text-[12px] leading-[16px] text-glaze-n600">
         <div className="flex items-center gap-2.5">
           <span className="inline-flex items-center gap-1">
             <Flag size={14} weight="fill" className={priority.className} />
@@ -255,7 +255,7 @@ function BoardColumn({
       ref={ref}
       data-dragging={isDragging || undefined}
       aria-label={column.title}
-      className="flex min-w-0 flex-col gap-2.5 rounded-inner transition-shadow duration-150 data-dragging:bg-glaze-n0 data-dragging:shadow-glaze-overlay data-dragging:ring-2 data-dragging:ring-glaze-accent-300"
+      className="flex min-w-0 flex-col gap-2.5 rounded-inner bg-glaze-n25 p-3 transition-shadow duration-150 data-dragging:shadow-glaze-overlay data-dragging:ring-2 data-dragging:ring-glaze-periwinkle-300"
     >
       <header className="flex items-center justify-between gap-2">
         <div className="flex min-w-0 items-center gap-1.5">
@@ -263,7 +263,7 @@ function BoardColumn({
             ref={handleRef}
             type="button"
             aria-label={`拖拽调整「${column.title}」列顺序`}
-            className="inline-flex h-7 w-5 shrink-0 cursor-grab touch-none items-center justify-center rounded-thumb text-glaze-n500 outline-none hover:text-glaze-n900 focus-visible:ring-2 focus-visible:ring-glaze-accent-500 active:cursor-grabbing"
+            className="inline-flex h-7 w-5 shrink-0 cursor-grab touch-none items-center justify-center rounded-full text-glaze-n500 outline-none hover:text-glaze-n900 focus-visible:ring-2 focus-visible:ring-glaze-periwinkle-500 active:cursor-grabbing"
           >
             <DotsSixVertical size={16} weight="bold" />
           </button>
@@ -272,20 +272,20 @@ function BoardColumn({
           </HueTag>
           <span
             className={cn(
-              'px-1 text-xs font-medium',
-              overLimit ? 'text-glaze-peach-700' : 'text-glaze-n600',
+              'rounded-full px-2 py-0.5 font-glaze-mono text-[12px] leading-[16px] font-semibold',
+              overLimit ? 'bg-glaze-peach-100 text-glaze-peach-700' : 'text-glaze-n600',
             )}
           >
             {column.limit !== undefined ? `${tasks.length}/${column.limit}` : tasks.length}
           </span>
         </div>
         <div className="flex shrink-0 items-center gap-1">
-          <span className="text-xs text-glaze-n600">{points} pt</span>
+          <span className="font-glaze-mono text-[12px] leading-[16px] font-semibold text-glaze-n600">{points} pt</span>
           <button
             type="button"
             aria-label={`在「${column.title}」添加任务`}
             onClick={() => setAdding(true)}
-            className="inline-flex h-7 w-7 cursor-pointer items-center justify-center rounded-full text-glaze-n600 outline-none hover:bg-glaze-n100 hover:text-glaze-n900 focus-visible:ring-2 focus-visible:ring-glaze-accent-500"
+            className="inline-flex h-7 w-7 cursor-pointer items-center justify-center rounded-full text-glaze-n600 outline-none hover:bg-glaze-n100 hover:text-glaze-n900 focus-visible:ring-2 focus-visible:ring-glaze-periwinkle-500"
           >
             <Plus size={14} weight="bold" />
           </button>
@@ -325,7 +325,7 @@ function BoardColumn({
           />
         ))}
         {tasks.length === 0 && (
-          <div className="flex flex-1 items-center justify-center rounded-control border border-dashed border-glaze-n300 text-xs text-glaze-n600">
+          <div className="flex flex-1 items-center justify-center rounded-control border border-dashed border-glaze-n300 text-[12px] text-glaze-n600">
             拖到这里
           </div>
         )}
@@ -377,7 +377,7 @@ export function KanbanBoardBlock({
       tagHue: 'sky',
       priority: 'medium',
       assignee: '我',
-      assigneeHue: 'accent',
+      assigneeHue: 'periwinkle',
       due: '待定',
       comments: 0,
       points: 1,
@@ -455,10 +455,10 @@ export function KanbanBoardBlock({
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div className="flex flex-col gap-0.5">
           <div className="flex items-baseline gap-2">
-            <span className="font-glaze-display text-xl font-semibold tracking-tight text-glaze-n900">{title}</span>
-            <span className="text-xs text-glaze-n600">{total} 项</span>
+            <span className="font-glaze-display text-[22px] leading-[28px] font-semibold text-glaze-sky-900">{title}</span>
+            <span className="font-glaze-mono text-[12px] leading-[16px] font-semibold text-glaze-n600">{total} 项</span>
           </div>
-          {subtitle && <span className="text-sm text-glaze-n600">{subtitle}</span>}
+          {subtitle && <span className="text-[14px] leading-[20px] text-glaze-n600">{subtitle}</span>}
         </div>
         <div className="flex flex-wrap items-center gap-2">
           <div className="w-52">
@@ -527,7 +527,7 @@ export function KanbanBoardBlock({
       >
         <div className="overflow-x-auto">
           <div
-            className="grid min-w-[880px] items-start gap-5"
+            className="grid min-w-[880px] items-start gap-3"
             style={{ gridTemplateColumns: `repeat(${columnOrder.length}, minmax(0, 1fr))` }}
           >
             {columnOrder.map((columnId, columnIndex) => {

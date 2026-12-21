@@ -65,10 +65,10 @@ export interface RolesPermissionsBlockProps
 }
 
 const DEFAULT_ROLES: RoleDefinition[] = [
-  { id: 'admin', name: '管理员', members: 3, hue: 'accent' },
-  { id: 'engineer', name: '研发', members: 14, hue: 'accent' },
-  { id: 'ops', name: '运维', members: 6, hue: 'accent' },
-  { id: 'viewer', name: '只读访客', members: 9, hue: 'accent' },
+  { id: 'admin', name: '管理员', members: 3, hue: 'periwinkle' },
+  { id: 'engineer', name: '研发', members: 14, hue: 'sky' },
+  { id: 'ops', name: '运维', members: 6, hue: 'mint' },
+  { id: 'viewer', name: '只读访客', members: 9, hue: 'lilac' },
 ]
 
 const DEFAULT_PERMISSION_GROUPS: PermissionGroup[] = [
@@ -194,12 +194,12 @@ export function RolesPermissionsBlock({
       <Tile size="f" tone="white" className="relative justify-start gap-5">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div className="flex items-center gap-2.5">
-            <span className="inline-flex h-9 w-9 items-center justify-center rounded-icon bg-glaze-accent-100 text-glaze-accent-700">
+            <span className="inline-flex h-9 w-9 items-center justify-center rounded-icon bg-glaze-sky-100 text-glaze-sky-700">
               <ShieldCheck size={18} weight="duotone" />
             </span>
             <div>
-              <h3 className="m-0 font-glaze-display text-lg font-semibold text-glaze-n900">{title}</h3>
-              <p className="m-0 text-xs text-glaze-n600">
+              <h3 className="m-0 font-glaze-display text-[19px] font-semibold">{title}</h3>
+              <p className="m-0 text-[12px] text-glaze-n600">
                 {subtitle ?? `${roles.length} 个角色 · ${totalMembers} 名成员`}
               </p>
             </div>
@@ -216,7 +216,7 @@ export function RolesPermissionsBlock({
                 }}
               >
                 <span>{role.name}</span>
-                <span className="text-xs opacity-75">{role.members}</span>
+                <span className="font-glaze-mono text-[11px] opacity-75">{role.members}</span>
               </Button>
             ))}
           </div>
@@ -226,22 +226,22 @@ export function RolesPermissionsBlock({
           {permissionGroups.map((group) => (
             <div key={group.group} className="flex flex-col gap-2.5 rounded-inner bg-glaze-n25 p-4">
               <div className="flex items-center justify-between">
-                <span className="text-sm font-semibold text-glaze-n900">{group.group}</span>
-                <HueTag hue={roleMeta?.hue ?? 'accent'} size="xs">
+                <span className="text-[13px] font-bold text-glaze-n900">{group.group}</span>
+                <HueTag hue={roleMeta?.hue ?? 'sky'} size="xs">
                   {group.items.filter((i) => currentPerms[i.key]).length} / {group.items.length}
                 </HueTag>
               </div>
-              <div className="flex flex-col">
+              <div className="flex flex-col gap-2">
                 {group.items.map((perm) => (
                   <label
                     key={perm.key}
-                    className="flex cursor-pointer items-center justify-between gap-2 border-t border-glaze-n100 py-2.5 first:border-t-0 first:pt-0 last:pb-0"
+                    className="flex cursor-pointer items-center justify-between gap-2 rounded-control bg-glaze-n0 px-3 py-2.5"
                   >
                     <div className="min-w-0">
-                      <div className="truncate text-sm font-medium text-glaze-n900">
+                      <div className="truncate text-[13px] font-semibold text-glaze-n900">
                         {perm.label}
                       </div>
-                      <div className="truncate font-glaze-mono text-xs text-glaze-n600">
+                      <div className="truncate font-glaze-mono text-[11px] text-glaze-n500">
                         {perm.scope}
                       </div>
                     </div>

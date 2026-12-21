@@ -2,7 +2,9 @@ import { cn } from 'cn'
 import { SparkChart } from '@/components/ui/spark-chart'
 import { Tile, type CardTileProps } from '@/components/ui/tile'
 import {
+  alpha,
   HUE_PALETTES,
+  SEMANTIC_TOKENS,
   TILE_THEMES,
   type Hue,
   type Status,
@@ -19,19 +21,12 @@ export interface SparkMetricCardProps extends CardTileProps {
   points: number[]
   /** Sparkline style: area / bar (mini bars) / line */
   variant?: 'area' | 'bar' | 'line'
-  /** Period-over-period change, e.g. +12.4% */
+  /** Period-over-period or change tag, e.g. +12.4% */
   delta?: string
-  /** Semantic status of the change, drives its text colour */
+  /** Semantic status of the change tag */
   deltaStatus?: Status
   /** Sparkline accent hue (defaults to the card accent) */
   hue?: Hue
-}
-
-const DELTA_HUES: Partial<Record<Status, Hue>> = {
-  normal: 'mint',
-  warning: 'peach',
-  error: 'coral',
-  info: 'sky',
 }
 
 export function SparkMetricCard({
@@ -49,7 +44,7 @@ export function SparkMetricCard({
   ...props
 }: SparkMetricCardProps) {
   const theme = TILE_THEMES[tone]
-  const deltaHue = DELTA_HUES[deltaStatus]
+  const pill = SEMANTIC_TOKENS[deltaStatus]
   const accent = hue
     ? theme.dark
       ? HUE_PALETTES[hue][300]
@@ -65,14 +60,15 @@ export function SparkMetricCard({
       {...props}
     >
       <div className="flex items-center justify-between gap-2">
-        <span className="truncate text-sm font-medium" style={{ color: theme.soft }}>
+        <span className="truncate text-[14px] font-medium" style={{ color: theme.soft }}>
           {label}
         </span>
         {delta && (
           <span
-            className="shrink-0 text-xs font-medium whitespace-nowrap tabular-nums"
+            className="shrink-0 rounded-full px-2 py-0.5 text-[12px] font-semibold whitespace-nowrap"
             style={{
-              color: deltaHue ? HUE_PALETTES[deltaHue][theme.dark ? 300 : 700] : theme.soft,
+              backgroundColor: theme.dark ? alpha(theme.ink, 14) : pill.pillBg,
+              color: theme.dark ? theme.ink : pill.ink,
             }}
           >
             {delta}
@@ -81,11 +77,11 @@ export function SparkMetricCard({
       </div>
 
       <div className="flex items-baseline gap-1.5">
-        <span className="font-glaze-display text-5xl leading-12.5 font-bold tracking-tight tabular-nums">
+        <span className="font-glaze-display text-[48px] leading-[50px] font-bold tracking-[-0.03em] tabular-nums">
           {value}
         </span>
         {unit && (
-          <span className="text-sm font-semibold" style={{ color: theme.soft }}>
+          <span className="text-[14px] font-semibold" style={{ color: theme.soft }}>
             {unit}
           </span>
         )}

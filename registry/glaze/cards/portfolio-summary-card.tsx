@@ -70,34 +70,34 @@ export function PortfolioSummaryCard({
   return (
     <Tile size={size} tone={tone} className={cn('flex-row gap-5 max-sm:flex-col', className)} data-slot="portfolio-summary-card" {...props}>
       <div className="flex min-w-0 flex-col justify-between gap-2.5 sm:w-[44%] sm:shrink-0">
-        <span className="truncate text-sm font-medium" style={{ color: theme.soft }}>
+        <span className="truncate text-[14px] font-medium" style={{ color: theme.soft }}>
           {title}
         </span>
 
         <div className="flex min-w-0 items-baseline gap-1">
-          <span className="shrink-0 text-base font-semibold" style={{ color: theme.soft }}>
+          <span className="shrink-0 text-[17px] font-bold" style={{ color: theme.soft }}>
             {currency}
           </span>
-          <span className="truncate font-glaze-display text-3xl font-bold tracking-tight tabular-nums">
+          <span className="truncate font-glaze-display text-[32px] leading-9 font-bold tracking-[-0.03em] tabular-nums">
             {current.total}
           </span>
         </div>
 
         <div className="flex min-w-0 items-center gap-2">
           <span
-            className="shrink-0 text-sm font-medium whitespace-nowrap tabular-nums"
-            style={{ color: colors.ink }}
+            className="shrink-0 rounded-full px-2.5 py-0.5 font-glaze-mono text-[12px] font-semibold whitespace-nowrap tabular-nums"
+            style={{ backgroundColor: colors.pillBg, color: colors.ink }}
           >
             {current.pnl}
           </span>
           <span
-            className="shrink-0 text-sm font-medium whitespace-nowrap tabular-nums"
+            className="shrink-0 font-glaze-mono text-[12px] font-semibold whitespace-nowrap tabular-nums"
             style={{ color: colors.ink }}
           >
             {current.pnlPct}
           </span>
           {current.pnlLabel && (
-            <span className="truncate text-xs" style={{ color: theme.soft }}>
+            <span className="truncate text-[12px]" style={{ color: theme.soft }}>
               {current.pnlLabel}
             </span>
           )}
@@ -107,10 +107,10 @@ export function PortfolioSummaryCard({
           <div className="grid grid-cols-2 gap-3">
             {stats.slice(0, 2).map((s) => (
               <div key={s.label} className="min-w-0">
-                <div className="truncate text-xs" style={{ color: theme.soft }}>
+                <div className="truncate text-[12px]" style={{ color: theme.soft }}>
                   {s.label}
                 </div>
-                <div className="truncate font-glaze-display text-sm font-semibold tabular-nums">
+                <div className="truncate font-glaze-display text-[14px] font-bold tabular-nums">
                   {s.value}
                 </div>
               </div>

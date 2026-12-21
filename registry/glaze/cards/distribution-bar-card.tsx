@@ -1,8 +1,8 @@
 import { cn } from 'cn'
 import { SegmentedProgress } from '@/components/ui/progress'
+import { StatusPill } from '@/components/ui/status-pill'
 import { Tile, type CardTileProps } from '@/components/ui/tile'
 import {
-  DATAVIZ_PALETTES,
   HUE_PALETTES,
   TILE_THEMES,
   type Hue,
@@ -33,9 +33,9 @@ export interface DistributionBarCardProps extends CardTileProps {
   total?: string | number
   /** Summary unit */
   unit?: string
-  /** Period-over-period change */
+  /** Period-over-period or change pill */
   delta?: string
-  /** Semantic status of the change, drives its text colour */
+  /** Semantic status of the change pill */
   deltaStatus?: Status
   /** Share segments */
   segments: DistributionSegment[]
@@ -45,12 +45,7 @@ export interface DistributionBarCardProps extends CardTileProps {
   footnote?: string
 }
 
-const DELTA_HUES: Partial<Record<Status, Hue>> = {
-  normal: 'mint',
-  warning: 'peach',
-  error: 'coral',
-  info: 'sky',
-}
+const DEFAULT_HUES: Hue[] = ['sky', 'mint', 'periwinkle', 'peach', 'lilac', 'lemon', 'aqua', 'rose']
 
 export function DistributionBarCard({
   title,
@@ -71,10 +66,7 @@ export function DistributionBarCard({
   const resolvedLayout = layout ?? (size === 'l' ? 'list' : 'grid')
 
   const getColor = (seg: DistributionSegment, idx: number) =>
-    seg.color ??
-    (seg.hue
-      ? HUE_PALETTES[seg.hue][500]
-      : DATAVIZ_PALETTES.series[idx % DATAVIZ_PALETTES.series.length])
+    seg.color ?? HUE_PALETTES[seg.hue ?? DEFAULT_HUES[idx % DEFAULT_HUES.length]][500]
 
   return (
     <Tile
@@ -89,7 +81,7 @@ export function DistributionBarCard({
           <div
             className={cn(
               'truncate',
-              total !== undefined ? 'text-sm font-medium' : 'text-base font-semibold',
+              total !== undefined ? 'text-[14px] font-medium' : 'text-[17px] font-bold',
             )}
             style={total !== undefined ? { color: theme.soft } : undefined}
           >
@@ -97,11 +89,11 @@ export function DistributionBarCard({
           </div>
           {total !== undefined && (
             <div className="mt-1 flex items-baseline gap-1.5">
-              <span className="font-glaze-display text-4xl leading-none font-bold tracking-tight tabular-nums">
+              <span className="font-glaze-display text-[40px] leading-none font-bold tracking-[-0.03em] tabular-nums">
                 {total}
               </span>
               {unit && (
-                <span className="text-sm font-semibold" style={{ color: theme.soft }}>
+                <span className="text-[14px] font-semibold" style={{ color: theme.soft }}>
                   {unit}
                 </span>
               )}
@@ -111,19 +103,12 @@ export function DistributionBarCard({
 
         <div className="flex shrink-0 items-center gap-2">
           {delta && (
-            <span
-              className="text-sm font-medium whitespace-nowrap tabular-nums"
-              style={{
-                color: DELTA_HUES[deltaStatus]
-                  ? HUE_PALETTES[DELTA_HUES[deltaStatus]][theme.dark ? 300 : 700]
-                  : theme.soft,
-              }}
-            >
+            <StatusPill status={deltaStatus} showDot={false} size="sm">
               {delta}
-            </span>
+            </StatusPill>
           )}
           {summary && (
-            <span className="text-sm whitespace-nowrap" style={{ color: theme.soft }}>
+            <span className="text-[14px] whitespace-nowrap" style={{ color: theme.soft }}>
               {summary}
             </span>
           )}
@@ -143,7 +128,7 @@ export function DistributionBarCard({
       {resolvedLayout === 'list' ? (
         <div className="flex flex-col gap-2.5">
           {segments.map((seg, idx) => (
-            <div key={seg.name} className="flex items-center justify-between gap-2 text-sm">
+            <div key={seg.name} className="flex items-center justify-between gap-2 text-[14px]">
               <div className="flex min-w-0 items-center gap-2">
                 <span
                   className="h-2.5 w-2.5 shrink-0 rounded-full"
@@ -151,14 +136,14 @@ export function DistributionBarCard({
                 />
                 <span className="truncate font-semibold">{seg.name}</span>
                 {seg.detail && (
-                  <span className="truncate text-xs" style={{ color: theme.soft }}>
+                  <span className="truncate text-[12px]" style={{ color: theme.soft }}>
                     {seg.detail}
                   </span>
                 )}
               </div>
               <div className="flex shrink-0 items-center gap-3 whitespace-nowrap tabular-nums">
                 {seg.amount && <span className="font-glaze-display font-semibold">{seg.amount}</span>}
-                <span className="w-10 text-right font-glaze-mono text-xs" style={{ color: theme.soft }}>
+                <span className="w-10 text-right font-glaze-mono text-[12px]" style={{ color: theme.soft }}>
                   {seg.percent}%
                 </span>
               </div>
@@ -172,7 +157,7 @@ export function DistributionBarCard({
         >
           {segments.map((seg, idx) => (
             <div key={seg.name} className="flex min-w-0 flex-col gap-1">
-              <span className="flex items-center gap-1.5 text-sm" style={{ color: theme.soft }}>
+              <span className="flex items-center gap-1.5 text-[13px]" style={{ color: theme.soft }}>
                 <span
                   className="h-2 w-2 shrink-0 rounded-full"
                   style={{ backgroundColor: getColor(seg, idx) }}
@@ -180,11 +165,11 @@ export function DistributionBarCard({
                 <span className="truncate">{seg.name}</span>
               </span>
               <div className="flex items-baseline gap-1.5">
-                <span className="font-glaze-display text-xl font-semibold tabular-nums">
+                <span className="font-glaze-display text-[22px] font-semibold tabular-nums">
                   {seg.amount ?? `${seg.percent}%`}
                 </span>
                 {seg.amount && (
-                  <span className="font-glaze-mono text-xs tabular-nums" style={{ color: theme.soft }}>
+                  <span className="font-glaze-mono text-[12px] tabular-nums" style={{ color: theme.soft }}>
                     {seg.percent}%
                   </span>
                 )}
@@ -195,7 +180,7 @@ export function DistributionBarCard({
       )}
 
       {footnote && (
-        <div className="text-xs" style={{ color: theme.soft }}>
+        <div className="text-[12px]" style={{ color: theme.soft }}>
           {footnote}
         </div>
       )}

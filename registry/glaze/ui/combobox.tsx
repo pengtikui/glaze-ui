@@ -259,7 +259,7 @@ export function ComboboxChips({ surface = 'soft', className, ...props }: Combobo
     <BaseCombobox.Chips
       data-slot="combobox-chips"
       className={cn(
-        'flex min-h-10 w-full flex-wrap items-center gap-1.5 rounded-control border-0 px-3 py-1.5 outline-none transition-[background-color,box-shadow] duration-200 ease-[cubic-bezier(0.22,1,0.36,1)]',
+        'flex min-h-10 w-full flex-wrap items-center gap-1.5 rounded-[20px] border-0 px-3 py-1.5 outline-none transition-[background-color,box-shadow] duration-200 ease-[cubic-bezier(0.22,1,0.36,1)]',
         surface === 'white' ? CONTROL_WHITE : CONTROL_SOFT,
         className,
       )}
@@ -407,7 +407,7 @@ export function ComboboxTagInput({
       data-disabled={disabled ? '' : undefined}
       onClick={() => inputRef.current?.focus()}
       className={cn(
-        'flex min-h-10 w-full cursor-text flex-wrap items-center gap-1.5 rounded-control border-0 px-3 py-1.5 outline-none transition-[background-color,box-shadow] duration-200 ease-[cubic-bezier(0.22,1,0.36,1)]',
+        'flex min-h-10 w-full cursor-text flex-wrap items-center gap-1.5 rounded-[20px] border-0 px-3 py-1.5 outline-none transition-[background-color,box-shadow] duration-200 ease-[cubic-bezier(0.22,1,0.36,1)]',
         surface === 'white' ? CONTROL_WHITE : CONTROL_SOFT,
         disabled && 'pointer-events-none opacity-50',
         className,

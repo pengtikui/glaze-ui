@@ -38,7 +38,7 @@ export function GaugeCard({
   return (
     <Tile size={size} tone={tone} data-slot="gauge-card" className={className} {...props}>
       <span
-        className="flex items-center justify-between gap-2 text-sm font-medium"
+        className="flex items-center justify-between gap-2 text-[14px] font-medium"
         style={{ color: theme.soft }}
       >
         <span className="truncate">{label}</span>
@@ -59,7 +59,7 @@ export function GaugeCard({
         />
       </div>
       {description && (
-        <span className="truncate text-center text-sm" style={{ color: theme.soft }}>
+        <span className="truncate text-center text-[14px]" style={{ color: theme.soft }}>
           {description}
         </span>
       )}

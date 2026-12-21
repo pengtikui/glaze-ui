@@ -96,17 +96,17 @@ export function SocialAppDownloadCard({
 
           <div className="min-w-0">
             <div className="flex items-center gap-2">
-              <span className="truncate font-glaze-display text-xl leading-tight font-semibold">
+              <span className="truncate font-glaze-display text-[22px] leading-tight font-semibold">
                 {appName}
               </span>
               <SocialPlatformBadge platform={store} size="xs" />
             </div>
             {tagline && (
-              <div className="truncate text-xs" style={{ color: theme.soft }}>
+              <div className="truncate text-[12px]" style={{ color: theme.soft }}>
                 {tagline}
               </div>
             )}
-            <div className="mt-1 flex items-center gap-2 font-glaze-mono text-xs" style={{ color: theme.soft }}>
+            <div className="mt-1 flex items-center gap-2 font-glaze-mono text-[12px]" style={{ color: theme.soft }}>
               <span className="inline-flex items-center gap-0.5 font-bold" style={{ color: theme.ink }}>
                 <Star size={14} weight="fill" style={{ color: HUE_PALETTES.peach[500] }} />
                 <span>{rating}</span>
@@ -121,7 +121,7 @@ export function SocialAppDownloadCard({
         <button
           type="button"
           onClick={handleGet}
-          className={`inline-flex h-9 shrink-0 cursor-pointer items-center gap-1.5 rounded-full px-4 text-xs font-medium whitespace-nowrap glaze-focus ${PRESS_CLASS}`}
+          className={`inline-flex h-9 shrink-0 cursor-pointer items-center gap-1.5 rounded-full px-4 text-[12px] font-semibold whitespace-nowrap glaze-focus ${PRESS_CLASS}`}
           style={{
             backgroundColor:
               phase === 'done'
@@ -157,7 +157,7 @@ export function SocialAppDownloadCard({
 
       <div className="flex flex-wrap items-center justify-between gap-2">
         <span
-          className="rounded-full px-3 py-1 text-xs font-medium"
+          className="rounded-full px-3 py-1 text-[12px] font-semibold"
           style={{ backgroundColor: chipBg, color: theme.soft }}
         >
           {category}
@@ -167,7 +167,7 @@ export function SocialAppDownloadCard({
           {devices.map((dev) => (
             <span
               key={dev}
-              className="rounded-full px-2.5 py-0.5 font-glaze-mono text-xs font-medium"
+              className="rounded-full px-2.5 py-0.5 font-glaze-mono text-[12px] font-semibold"
               style={{ backgroundColor: chipBg, color: theme.ink }}
             >
               {dev}

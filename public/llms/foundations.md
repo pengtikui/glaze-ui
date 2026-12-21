@@ -1,18 +1,17 @@
 # Glaze Design Foundations & Strict Rules for AI Agents
 
-## Surfaces, Shape & Depth (CRITICAL)
-- Page background MUST be `bg-glaze-canvas`.
-- `<Tile>` owns its surface (`glaze-tile`): white tiles get a hairline edge plus a soft shadow, tinted and deep tiles get a top highlight. Never add `border` or a second shadow to a tile. A white card container that is not a `<Tile>` is `rounded-tile bg-glaze-n0 shadow-glaze-tile`.
-- **Two surface levels at most**: a card may hold one level of `bg-glaze-n25` inset blocks; inside those, group with dividers (`border-glaze-n100`) and spacing, never another filled block.
+## Canvas, Cards & Controls (CRITICAL)
+- Page canvas background MUST be `bg-glaze-canvas` (`--glaze-canvas`: `#F2F4F8` light / `#0D0F13` dark).
+- Cards (`<Tile>`) have **NO border and NO box-shadow** on the canvas in either theme; elevation is created purely by surface contrast (tile surface `--glaze-n0` or a tone against the canvas). A white card container that is not a `<Tile>` is `rounded-tile bg-glaze-n0`.
 - Border radius scale:
   - `rounded-tile` (`24px`): `Tile`, `Dialog`, `Drawer`
   - `rounded-overlay` (`16px`): floating popups (`Menu`, `Select`, `Popover`, `Combobox`, `ContextMenu`, `Toast`)
   - `rounded-inner` (`14px`): inset blocks and multiline surfaces (`Textarea`, `FieldSet`, `Accordion`, `Collapsible`)
-  - `rounded-control` (`10px`): fields (`Input`, `Select`, `Combobox`, `DatePicker`, `NumberField`) and the rail of `Tabs`, `SegmentedControl`, `ToggleGroup`, `Toolbar`, `Menubar`
-  - `rounded-thumb` (`6px`): the item sitting inside a rail, `Kbd`
-  - `rounded-item` / `rounded-icon` (`8px`): menu items, list rows, icon boxes
-  - `rounded-full`: actions and markers only — `Button`, `Toggle`, `StatusPill`, `HueTag`, `CountBadge`, `Switch`, avatars, progress bars. Do not make inputs or tab rails pill-shaped.
-- Single-line controls are `40px` tall (`h-10`), small ones `32px` (`h-8`). Fields use `FIELD_CONTROL` + `CONTROL_SOFT` / `CONTROL_WHITE` from `@/lib/motion`: a 1px inset ring that turns into the accent on focus.
+  - `rounded-control` (`10px`): list rows, slider tracks
+  - `rounded-item` / `rounded-icon` (`8px`): menu items, icon boxes
+  - `rounded-thumb` (`6px`): `Kbd`
+  - `rounded-full`: ALL single-line controls — `Button`, `Toggle`, `Input`, `Select`, `Combobox`, `Autocomplete`, `DatePicker`, `NumberField` (`PILL_CONTROL`), and the rail and items of `Tabs`, `SegmentedControl`, `ToggleGroup`, `Toolbar`, `Menubar` — plus tags, `Switch`, avatars and progress bars.
+- Single-line controls are `40px` tall (`h-10`), small ones `32px` (`h-8`). Fields use `PILL_CONTROL` + `CONTROL_SOFT` / `CONTROL_WHITE` from `@/lib/motion`: borderless by default, with an accent focus ring.
 - Cards size to their content. When a short card sits beside a tall one, give it more content or change its grid span; do not let `justify-between` push content to the top and bottom with a hole in the middle.
 
 ## Four-Layer Architecture
@@ -48,8 +47,8 @@
 - Toggle `.dark` on `<html>`. Inline `THEME_INIT_SCRIPT` from `@/lib/theme` in `<head>` to avoid a flash; read/write the preference (`light | dark | system`, localStorage key `glaze-theme`) with `useTheme()` or drop in `<ThemeToggle />` (`@glaze/theme-toggle`, variants `icon` / `segmented`).
 - **Mirrored scales**: neutral `n0` is always the tile surface and `n900` always body text. Hue steps `50/100/300` become deep low-chroma tints in dark, `700/900` become light text, `500` stays. So `bg-glaze-<hue>-100` + `text-glaze-<hue>-700|900` works in both themes.
 - **Inverse fills**: primary buttons, tooltips, checked states use `bg-glaze-inverse text-glaze-on-inverse` (hover `bg-glaze-inverse-hover`). Text on a solid `bg-glaze-<hue>-700|900` fill is `text-glaze-on-inverse`, not `text-white`. Text and knobs on a saturated `500` fill (switch thumb, active chip) use `text-glaze-on-accent` / `bg-glaze-on-accent`, white in both themes.
-- **Shadows**: `shadow-glaze-tile` for white cards, `shadow-glaze-subtle` for small controls and raised thumbs, `shadow-glaze-knob` for slider / switch thumbs, `shadow-glaze-button` for the primary button, `shadow-glaze-overlay` / `shadow-glaze-modal` for floating layers. Never `shadow-[…rgba(…)]`.
-- **Tracks & thumbs**: `bg-glaze-track` for tracks, `bg-glaze-raised` for the active thumb sitting on a soft track, `bg-glaze-scrim` for modal backdrops.
+- **Shadows**: `shadow-glaze-subtle` for small controls and raised pills, `shadow-glaze-knob` for slider / switch thumbs, `shadow-glaze-overlay` / `shadow-glaze-modal` for floating layers. Never `shadow-[…rgba(…)]`.
+- **Tracks & pills**: `bg-glaze-track` for tracks, `bg-glaze-raised` for the active pill / thumb sitting on a soft track, `bg-glaze-scrim` for modal backdrops.
 - **Always-dark surfaces** (deep tiles, code blocks, dark bubbles) add the `glaze-on-dark` class so nested scales resolve to their light values; backgrounds are `bg-glaze-ink`, `bg-glaze-sky-dark`, `bg-glaze-lilac-dark`, `bg-glaze-aqua-dark`. White text and tints inside them are `text-glaze-n0` / `bg-glaze-n0/15` (or `theme.ink` / `alpha(theme.ink, 15)` in a deep tile), never `text-white` / `rgba(255,255,255,…)`.
 - **Glass on pastel tiles**: use `glass(0.6)` from `@/lib/tokens` or the `glaze-glass-60` utility instead of `bg-white/60`. Per-tile foregrounds come from `theme.ink` / `theme.onInk`; detect the white tile with `theme.id === 'white'`; build translucent colors with `alpha(color, 25)`.
 - **Overlays** (`.glaze-popup`, Dialog, Drawer, Toast, `.glaze-elevated`) automatically use a one-step-lifted neutral scale in dark. Add `.light` / `.dark` to any container to pin a sub-tree to one theme.

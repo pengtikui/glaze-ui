@@ -45,7 +45,7 @@ export function SocialCommunityInviteCard({
   members = DEFAULT_MEMBERS,
   inviteUrl,
   onJoinChange,
-  tone = 'accent',
+  tone = 'periwinkle',
   size = 's',
   className,
   ...props
@@ -74,7 +74,7 @@ export function SocialCommunityInviteCard({
       <div className="flex items-start justify-between gap-2">
         <SocialPlatformBadge platform={platform} size="md" />
         <span
-          className="inline-flex items-center gap-1.5 rounded-full px-2.5 py-0.5 text-xs font-medium"
+          className="inline-flex items-center gap-1.5 rounded-full px-2.5 py-0.5 text-[12px] font-semibold"
           style={{
             backgroundColor: theme.dark ? alpha(theme.ink, 16) : SEMANTIC_TOKENS.normal.pillBg,
             color: theme.dark ? theme.ink : SEMANTIC_TOKENS.normal.ink,
@@ -86,10 +86,10 @@ export function SocialCommunityInviteCard({
       </div>
 
       <div className="flex min-w-0 flex-col gap-0.5">
-        <span className="truncate font-glaze-display text-base leading-snug font-semibold">
+        <span className="truncate font-glaze-display text-[17px] leading-snug font-semibold">
           {communityName}
         </span>
-        <span className="truncate text-xs" style={{ color: theme.soft }}>
+        <span className="truncate text-[12px]" style={{ color: theme.soft }}>
           {subtitle ? `${subtitle} · ` : ''}
           {memberCount}
         </span>
@@ -114,7 +114,7 @@ export function SocialCommunityInviteCard({
           type="button"
           onClick={handleJoin}
           aria-pressed={joined}
-          className={`inline-flex h-8 shrink-0 cursor-pointer items-center gap-1 rounded-full px-3 text-xs font-medium whitespace-nowrap glaze-focus ${PRESS_CLASS}`}
+          className={`inline-flex h-8 shrink-0 cursor-pointer items-center gap-1 rounded-full px-3 text-[12px] font-semibold whitespace-nowrap glaze-focus ${PRESS_CLASS}`}
           style={{
             backgroundColor: joined ? chipBg : theme.ink,
             color: joined ? theme.ink : theme.onInk,

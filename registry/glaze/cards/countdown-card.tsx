@@ -19,7 +19,7 @@ export function CountdownCard({
   deadlineText,
   totalSteps = 7,
   elapsedSteps = 4,
-  tone = 'accent',
+  tone = 'coral',
   size = 's',
   className,
   ...props
@@ -27,14 +27,14 @@ export function CountdownCard({
   const theme = TILE_THEMES[tone]
   return (
     <Tile size={size} tone={tone} data-slot="countdown-card" className={className} {...props}>
-      <span className="text-sm font-medium" style={{ color: theme.soft }}>
+      <span className="text-[14px] font-medium" style={{ color: theme.soft }}>
         {label}
       </span>
       <span className="flex items-baseline gap-1.5">
-        <span className="font-glaze-display text-5xl leading-12.5 font-bold tracking-tight">
+        <span className="font-glaze-display text-[48px] leading-[50px] font-bold tracking-[-0.03em]">
           {remaining}
         </span>
-        <span className="text-base font-semibold">{unit}</span>
+        <span className="text-[17px] font-bold">{unit}</span>
       </span>
       <span className="flex flex-col gap-2">
         <span
@@ -52,7 +52,7 @@ export function CountdownCard({
             />
           ))}
         </span>
-        <span className="text-sm" style={{ color: theme.soft }}>
+        <span className="text-[14px]" style={{ color: theme.soft }}>
           {deadlineText}
         </span>
       </span>

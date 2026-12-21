@@ -399,9 +399,9 @@ export const RADII_TOKENS = [
   { px: 24, label: '卡片 / Dialog / Drawer', bg: 'var(--glaze-accent-100)', size: 96 },
   { px: 16, label: '浮层（Menu / Select / Popover）', bg: 'var(--glaze-n100)', size: 84 },
   { px: 14, label: '内嵌块（Textarea / Fieldset / Accordion）', bg: 'var(--glaze-n100)', size: 74 },
-  { px: 10, label: '输入类控件（Input / Select / Tabs）', bg: 'var(--glaze-n100)', size: 56 },
+  { px: 10, label: '列表行、滑块轨道', bg: 'var(--glaze-n100)', size: 56 },
   { px: 8, label: '菜单项、图标底色', bg: 'var(--glaze-n100)', size: 40 },
-  { px: 999, label: '按钮、标签、开关', bg: 'var(--glaze-n100)', size: 72, height: 26, displayLabel: '胶囊' },
+  { px: 999, label: '单行控件（Button / Input / Select / Tabs）', bg: 'var(--glaze-n100)', size: 72, height: 26, displayLabel: '胶囊' },
 ] as const
 
 export const SPACING_TOKENS = [

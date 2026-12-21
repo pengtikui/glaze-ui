@@ -15,7 +15,7 @@ export function MiniCalendarDayCard({
   day,
   weekday,
   eventsCount,
-  tone = 'accent',
+  tone = 'rose',
   size = 's',
   className,
   ...props
@@ -25,19 +25,19 @@ export function MiniCalendarDayCard({
     <Tile size={size} tone={tone} className={cn('justify-between', className)} data-slot="mini-calendar-day-card" {...props}>
       <div className="flex items-center justify-between">
         <span
-          className="rounded-full px-2.5 py-0.5 text-xs font-medium"
+          className="rounded-full px-2.5 py-0.5 text-[12px] font-semibold"
           style={{ backgroundColor: theme.accent, color: 'var(--glaze-on-accent)' }}
         >
           {month}
         </span>
-        <span className="text-xs font-medium" style={{ color: theme.soft }}>
+        <span className="text-[12px] font-semibold" style={{ color: theme.soft }}>
           {weekday}
         </span>
       </div>
-      <div className="font-glaze-display text-6xl leading-17 font-bold tracking-tight">
+      <div className="font-glaze-display text-[68px] leading-[68px] font-bold tracking-[-0.04em]">
         {day}
       </div>
-      <span className="text-xs font-medium" style={{ color: theme.soft }}>
+      <span className="text-[12px] font-medium" style={{ color: theme.soft }}>
         今天 {eventsCount} 个日程
       </span>
     </Tile>
