@@ -9,7 +9,7 @@ import {
 import { cn } from 'cn'
 import { HueTag } from '@/components/ui/hue-tag'
 import { InputGroup, InputGroupAddon, InputGroupInput } from '@/components/ui/input'
-import { SegmentedControl } from '@/components/ui/segmented-control'
+import { SegmentedControl, SegmentedControlItem } from '@/components/ui/segmented-control'
 import { CliCommand } from '@/docs/components/CliCommand'
 import { CodeBlock } from '@/docs/components/CodeBlock'
 import { SiteHeader } from '@/docs/components/SiteHeader'
@@ -68,7 +68,12 @@ function BlockShowcaseItem({ block, renderers }: { block: BlockSummary; renderer
           />
 
           {tab === 'preview' && (
-            <div className="hidden items-center rounded-full bg-glaze-n100 p-1 sm:inline-flex">
+            <SegmentedControl
+              size="sm"
+              value={viewport}
+              onValueChange={setViewport}
+              className="hidden bg-glaze-n100 sm:inline-flex"
+            >
               {(
                 [
                   { id: 'desktop', icon: Desktop, label: ui.blocksIndex.viewportDesktop },
@@ -78,23 +83,18 @@ function BlockShowcaseItem({ block, renderers }: { block: BlockSummary; renderer
               ).map((item) => {
                 const Icon = item.icon
                 return (
-                  <button
+                  <SegmentedControlItem
                     key={item.id}
-                    type="button"
+                    value={item.id}
                     title={item.label}
-                    onClick={() => setViewport(item.id)}
-                    className={cn(
-                      'inline-flex h-7 w-8 cursor-pointer items-center justify-center rounded-full transition-colors',
-                      viewport === item.id
-                        ? 'bg-glaze-raised text-glaze-n900 shadow-glaze-subtle'
-                        : 'text-glaze-n600 hover:text-glaze-n900',
-                    )}
+                    aria-label={item.label}
+                    className="w-8 px-0"
                   >
                     <Icon size={14} weight="bold" />
-                  </button>
+                  </SegmentedControlItem>
                 )
               })}
-            </div>
+            </SegmentedControl>
           )}
 
           <a
