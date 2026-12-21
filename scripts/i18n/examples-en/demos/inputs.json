@@ -456,5 +456,11 @@
   "无操作权限": "No permission",
   "生产环境配置": "Production config",
   "添加项目备注": "Add project notes",
-  "用户满意度": "Customer satisfaction"
+  "用户满意度": "Customer satisfaction",
+  "复制分享链接": "Copy share link",
+  "复制临时令牌": "Copy temp token",
+  "令牌签发失败": "Token request failed",
+  "没能复制令牌": "Couldn’t copy the token",
+  "异步取值与复制失败": "Async value and copy failure",
+  "value 传函数时点击才取值，等待期间显示加载；取值或写入剪贴板失败时显示 failedLabel 并调用 onCopyError。": "Pass a function as value to fetch the text on click, with a spinner while it waits. If fetching or writing to the clipboard fails, failedLabel shows and onCopyError is called."
 }

@@ -89,10 +89,12 @@ export const COMPONENTS_EN = {
     },
   },
   'key-value-list': {
-    description: 'Key-value property list with copy support and masked secret reveal.',
+    description: 'Key-value property list with copy and masked secrets that can load on demand.',
     dataAttributes: {
       'data-layout': 'Layout mode (list | grid)',
       'data-revealed': 'Present when a masked secret is revealed',
+      'data-loading': 'Present while a masked secret loads its plaintext',
+      'data-error': 'Present when loading a masked secret failed',
     },
   },
   'json-viewer': {
@@ -237,9 +239,9 @@ export const COMPONENTS_EN = {
     },
   },
   'copy-button': {
-    description: 'Button that copies text to the clipboard with confirmation feedback.',
+    description: 'Button that copies text and shows whether the copy worked.',
     dataAttributes: {
-      'data-copied': 'Present briefly after copying succeeds',
+      'data-status': 'Copy state (idle | copying | copied | failed)',
     },
   },
   'file-upload': {
@@ -998,7 +1000,7 @@ export const CARDS_EN = {
   },
   ServerResourceCard: {
     enName: 'Server Resources',
-    slots: 'Side-by-side CPU, RAM, and Disk rings',
+    slots: 'Node name · status · resource usage rings',
   },
   BudgetMeterCard: {
     enName: 'Budget Meter',

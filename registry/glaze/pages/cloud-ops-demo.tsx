@@ -128,10 +128,14 @@ export function CloudOpsDemoPage() {
           />
           <ServerResourceCard
             tone="white"
-            nodeName="k8s-prod-sh-01 (主控节点)"
-            cpu={41}
-            ram={66}
-            disk={52}
+            nodeName="k8s-prod-sh-01"
+            description="主控节点 · 16 核 · 64 GB"
+            status={<StatusPill status="normal" size="sm">运行中</StatusPill>}
+            metrics={[
+              { label: 'CPU', value: 41, detail: '6.6 / 16 核' },
+              { label: '内存', value: 66, detail: '42.2 / 64 GB' },
+              { label: '磁盘', value: 52, detail: '520 GB / 1 TB' },
+            ]}
           />
 
           <GaugeCard

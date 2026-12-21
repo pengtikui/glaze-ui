@@ -1,5 +1,5 @@
 import * as React from 'react'
-import { CaretRight, Check, Copy } from '@phosphor-icons/react'
+import { CaretRight, Check, Copy, WarningCircle } from '@phosphor-icons/react'
 import { cn } from 'cn'
 import { useCopyToClipboard } from '@/components/ui/copy-button'
 
@@ -32,7 +32,7 @@ function JsonNode({
   defaultExpandDepth: number
 }) {
   const [open, setOpen] = React.useState(depth < defaultExpandDepth)
-  const { copied, copy } = useCopyToClipboard(1200)
+  const { copied, failed, copy } = useCopyToClipboard({ timeout: 1200 })
 
   const copyPath = (e: React.MouseEvent) => {
     e.stopPropagation()
@@ -73,7 +73,13 @@ function JsonNode({
           onClick={copyPath}
           className="ml-auto inline-flex h-5 w-5 shrink-0 cursor-pointer items-center justify-center rounded-full text-glaze-n500 opacity-0 transition-opacity hover:bg-glaze-n100 hover:text-glaze-n900 group-hover:opacity-100"
         >
-          {copied ? <Check size={11} weight="bold" /> : <Copy size={11} />}
+          {copied ? (
+            <Check size={11} weight="bold" />
+          ) : failed ? (
+            <WarningCircle size={11} weight="bold" />
+          ) : (
+            <Copy size={11} />
+          )}
         </button>
       </div>
     )
@@ -130,7 +136,13 @@ function JsonNode({
           onClick={copyPath}
           className="ml-auto inline-flex h-5 w-5 shrink-0 cursor-pointer items-center justify-center rounded-full text-glaze-n500 opacity-0 transition-opacity hover:bg-glaze-n100 hover:text-glaze-n900 group-hover:opacity-100"
         >
-          {copied ? <Check size={11} weight="bold" /> : <Copy size={11} />}
+          {copied ? (
+            <Check size={11} weight="bold" />
+          ) : failed ? (
+            <WarningCircle size={11} weight="bold" />
+          ) : (
+            <Copy size={11} />
+          )}
         </button>
       </div>
 

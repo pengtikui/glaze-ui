@@ -1631,7 +1631,7 @@
     "cnTitle": "属性列表",
     "category": "primitives",
     "kind": "primitive",
-    "description": "键值属性列表，支持复制与脱敏密钥显隐。",
+    "description": "键值属性列表，带复制和可按需加载的脱敏密钥。",
     "parts": [
       "KeyValueList",
       "KeyValueItem",
@@ -1649,10 +1649,20 @@
         "attr": "data-revealed",
         "desc": "脱敏密钥已展开显示",
         "descEn": "Present when a masked secret is revealed"
+      },
+      {
+        "attr": "data-loading",
+        "desc": "脱敏密钥正在加载明文",
+        "descEn": "Present while a masked secret loads its plaintext"
+      },
+      {
+        "attr": "data-error",
+        "desc": "脱敏密钥加载失败",
+        "descEn": "Present when loading a masked secret failed"
       }
     ],
     "cssVars": [],
-    "descriptionEn": "Key-value property list with copy support and masked secret reveal.",
+    "descriptionEn": "Key-value property list with copy and masked secrets that can load on demand.",
     "baseUiUrl": null,
     "dependencies": [
       "@phosphor-icons/react",
@@ -1667,11 +1677,11 @@
     "guidance": {
       "whenToUse": [
         "展示对象详情、工单属性、环境配置或含密钥的只读键值对",
-        "内置复制与脱敏密钥显隐（KeyValueSecret）"
+        "内置复制与脱敏密钥显隐（KeyValueSecret），明文可在点开时再向服务端请求"
       ],
       "whenToUseEn": [
         "Read-only property lists for object details, ticket metadata, environment configs, or secrets",
-        "Built-in copy action and masked secret reveal (KeyValueSecret)"
+        "Built-in copy action and masked secret reveal (KeyValueSecret), with the plaintext fetched only when revealed"
       ],
       "alternatives": [
         {
@@ -1752,18 +1762,34 @@
             {
               "name": "value",
               "type": "string",
-              "required": true,
+              "required": false,
               "defaultValue": null,
-              "description": "Full secret value",
-              "descriptionZh": "完整密钥值"
+              "description": "Plaintext secret, when it is already on the client",
+              "descriptionZh": "密钥明文（已在前端时传入）"
+            },
+            {
+              "name": "loadValue",
+              "type": "() => Promise<string>",
+              "required": false,
+              "defaultValue": null,
+              "description": "Loads the plaintext on the first reveal or copy; the result is kept until unmount",
+              "descriptionZh": "首次显示或复制时加载明文，结果保留到组件卸载"
+            },
+            {
+              "name": "maskedValue",
+              "type": "string",
+              "required": false,
+              "defaultValue": null,
+              "description": "Text shown while hidden; derived from `value` and `visiblePrefix` when omitted",
+              "descriptionZh": "隐藏时显示的文字；不传时由 `value` 和 `visiblePrefix` 生成"
             },
             {
               "name": "visiblePrefix",
               "type": "number",
               "required": false,
               "defaultValue": "8",
-              "description": "Length of the plaintext prefix kept visible",
-              "descriptionZh": "保留显示的明文前缀长度"
+              "description": "Length of the plaintext prefix kept visible when the mask is derived from `value`",
+              "descriptionZh": "由 `value` 生成掩码时保留的明文前缀长度"
             },
             {
               "name": "copyable",
@@ -1772,6 +1798,46 @@
               "defaultValue": "true",
               "description": "Allows copying",
               "descriptionZh": "允许复制"
+            },
+            {
+              "name": "revealed",
+              "type": "boolean",
+              "required": false,
+              "defaultValue": null,
+              "description": "Controlled shown state",
+              "descriptionZh": "受控的显示状态"
+            },
+            {
+              "name": "defaultRevealed",
+              "type": "boolean",
+              "required": false,
+              "defaultValue": "false",
+              "description": "Initial shown state (uncontrolled)",
+              "descriptionZh": "初始显示状态（非受控）"
+            },
+            {
+              "name": "onRevealedChange",
+              "type": "(revealed: boolean) => void",
+              "required": false,
+              "defaultValue": null,
+              "description": "Called when the shown state changes",
+              "descriptionZh": "显示状态变化时回调"
+            },
+            {
+              "name": "onLoadError",
+              "type": "(error: unknown) => void",
+              "required": false,
+              "defaultValue": null,
+              "description": "Called when `loadValue` rejects",
+              "descriptionZh": "`loadValue` 失败时回调"
+            },
+            {
+              "name": "errorLabel",
+              "type": "React.ReactNode",
+              "required": false,
+              "defaultValue": "'加载失败'",
+              "description": "Text shown when loading fails",
+              "descriptionZh": "加载失败时显示的文字"
             }
           ]
         }
@@ -1785,7 +1851,7 @@
         }
       ]
     },
-    "sourceCode": "import * as React from 'react'\nimport { Eye, EyeSlash } from '@phosphor-icons/react'\nimport { cn } from 'cn'\nimport { CopyButton } from '@/components/ui/copy-button'\nimport { useTileTheme } from '@/components/ui/tile'\nimport { PRESS_CLASS } from '@/lib/motion'\n\nexport type KeyValueLayout = 'list' | 'grid'\n\nexport interface KeyValueListProps extends React.ComponentProps<'dl'> {\n  /** Layout: list separates rows, grid is a compact two-column layout */\n  layout?: KeyValueLayout\n}\n\nconst KeyValueContext = React.createContext<KeyValueLayout>('list')\n\nexport function KeyValueList({ layout = 'list', className, ...props }: KeyValueListProps) {\n  return (\n    <KeyValueContext.Provider value={layout}>\n      <dl\n        data-slot=\"key-value-list\"\n        data-layout={layout}\n        className={cn(\n          'm-0 w-full text-sm',\n          layout === 'grid'\n            ? 'grid grid-cols-1 gap-x-6 gap-y-2.5 sm:grid-cols-2'\n            : 'flex flex-col divide-y divide-glaze-n50',\n          className,\n        )}\n        {...props}\n      />\n    </KeyValueContext.Provider>\n  )\n}\n\nexport function KeyValueItem({ className, ...props }: React.ComponentProps<'div'>) {\n  const layout = React.useContext(KeyValueContext)\n  return (\n    <div\n      data-slot=\"key-value-item\"\n      className={cn(\n        'flex min-w-0 items-center justify-between gap-3',\n        layout === 'list' && 'py-2.5 first:pt-0 last:pb-0',\n        className,\n      )}\n      {...props}\n    />\n  )\n}\n\nexport function KeyValueLabel({ className, style, ...props }: React.ComponentProps<'dt'>) {\n  const theme = useTileTheme()\n  const isTinted = theme.id !== 'white'\n\n  return (\n    <dt\n      data-slot=\"key-value-label\"\n      className={cn(\n        'shrink-0 whitespace-nowrap text-sm font-medium',\n        !isTinted && 'text-glaze-n600',\n        className,\n      )}\n      style={isTinted ? { color: theme.soft, ...style } : style}\n      {...props}\n    />\n  )\n}\n\nexport interface KeyValueValueProps extends React.ComponentProps<'dd'> {\n  /** When passed, a copy button is shown on the right */\n  copyValue?: string\n  /** Uses a monospace font */\n  mono?: boolean\n}\n\nexport function KeyValueValue({\n  copyValue,\n  mono = false,\n  className,\n  children,\n  ...props\n}: KeyValueValueProps) {\n  return (\n    <dd\n      data-slot=\"key-value-value\"\n      className={cn(\n        'm-0 flex min-w-0 items-center justify-end gap-1.5 text-right font-medium',\n        mono && 'font-glaze-mono text-sm',\n        className,\n      )}\n      {...props}\n    >\n      <span className=\"truncate\">{children}</span>\n      {copyValue !== undefined && (\n        <CopyButton\n          value={copyValue}\n          size=\"icon\"\n          variant=\"ghost\"\n          className=\"h-7 w-7 shrink-0 text-glaze-n500 hover:text-glaze-n900\"\n        />\n      )}\n    </dd>\n  )\n}\n\nexport interface KeyValueSecretProps extends Omit<React.ComponentProps<'dd'>, 'children'> {\n  /** Full secret value */\n  value: string\n  /** Length of the plaintext prefix kept visible */\n  visiblePrefix?: number\n  /** Allows copying */\n  copyable?: boolean\n}\n\n/** Masked secret value with a show/hide toggle and copy button. */\nexport function KeyValueSecret({\n  value,\n  visiblePrefix = 8,\n  copyable = true,\n  className,\n  ...props\n}: KeyValueSecretProps) {\n  const [revealed, setRevealed] = React.useState(false)\n  const masked =\n    value.length > visiblePrefix\n      ? `${value.slice(0, visiblePrefix)}${'•'.repeat(Math.min(10, value.length - visiblePrefix))}`\n      : '••••••••'\n\n  return (\n    <dd\n      data-slot=\"key-value-secret\"\n      data-revealed={revealed ? '' : undefined}\n      className={cn('m-0 flex min-w-0 items-center justify-end gap-1', className)}\n      {...props}\n    >\n      <span className=\"truncate font-glaze-mono text-sm font-medium\">\n        {revealed ? value : masked}\n      </span>\n      <button\n        type=\"button\"\n        aria-label={revealed ? '隐藏内容' : '显示内容'}\n        onClick={() => setRevealed((v) => !v)}\n        className={cn(\n          'inline-flex h-7 w-7 shrink-0 cursor-pointer items-center justify-center rounded-full text-glaze-n500 outline-none hover:bg-glaze-n50 hover:text-glaze-n900 focus-visible:ring-2 focus-visible:ring-glaze-accent-500',\n          PRESS_CLASS,\n        )}\n      >\n        {revealed ? <EyeSlash size={14} weight=\"bold\" /> : <Eye size={14} weight=\"bold\" />}\n      </button>\n      {copyable && (\n        <CopyButton\n          value={value}\n          size=\"icon\"\n          variant=\"ghost\"\n          className=\"h-7 w-7 shrink-0 text-glaze-n500 hover:text-glaze-n900\"\n        />\n      )}\n    </dd>\n  )\n}\n"
+    "sourceCode": "import * as React from 'react'\nimport { ArrowClockwise, CircleNotch, Eye, EyeSlash } from '@phosphor-icons/react'\nimport { cn } from 'cn'\nimport { CopyButton } from '@/components/ui/copy-button'\nimport { useTileTheme } from '@/components/ui/tile'\nimport { PRESS_CLASS } from '@/lib/motion'\n\nexport type KeyValueLayout = 'list' | 'grid'\n\nexport interface KeyValueListProps extends React.ComponentProps<'dl'> {\n  /** Layout: list separates rows, grid is a compact two-column layout */\n  layout?: KeyValueLayout\n}\n\nconst KeyValueContext = React.createContext<KeyValueLayout>('list')\n\nexport function KeyValueList({ layout = 'list', className, ...props }: KeyValueListProps) {\n  return (\n    <KeyValueContext.Provider value={layout}>\n      <dl\n        data-slot=\"key-value-list\"\n        data-layout={layout}\n        className={cn(\n          'm-0 w-full text-sm',\n          layout === 'grid'\n            ? 'grid grid-cols-1 gap-x-6 gap-y-2.5 sm:grid-cols-2'\n            : 'flex flex-col divide-y divide-glaze-n50',\n          className,\n        )}\n        {...props}\n      />\n    </KeyValueContext.Provider>\n  )\n}\n\nexport function KeyValueItem({ className, ...props }: React.ComponentProps<'div'>) {\n  const layout = React.useContext(KeyValueContext)\n  return (\n    <div\n      data-slot=\"key-value-item\"\n      className={cn(\n        'flex min-w-0 items-center justify-between gap-3',\n        layout === 'list' && 'py-2.5 first:pt-0 last:pb-0',\n        className,\n      )}\n      {...props}\n    />\n  )\n}\n\nexport function KeyValueLabel({ className, style, ...props }: React.ComponentProps<'dt'>) {\n  const theme = useTileTheme()\n  const isTinted = theme.id !== 'white'\n\n  return (\n    <dt\n      data-slot=\"key-value-label\"\n      className={cn(\n        'shrink-0 whitespace-nowrap text-sm font-medium',\n        !isTinted && 'text-glaze-n600',\n        className,\n      )}\n      style={isTinted ? { color: theme.soft, ...style } : style}\n      {...props}\n    />\n  )\n}\n\nexport interface KeyValueValueProps extends React.ComponentProps<'dd'> {\n  /** When passed, a copy button is shown on the right */\n  copyValue?: string\n  /** Uses a monospace font */\n  mono?: boolean\n}\n\nexport function KeyValueValue({\n  copyValue,\n  mono = false,\n  className,\n  children,\n  ...props\n}: KeyValueValueProps) {\n  return (\n    <dd\n      data-slot=\"key-value-value\"\n      className={cn(\n        'm-0 flex min-w-0 items-center justify-end gap-1.5 text-right font-medium',\n        mono && 'font-glaze-mono text-sm',\n        className,\n      )}\n      {...props}\n    >\n      <span className=\"truncate\">{children}</span>\n      {copyValue !== undefined && (\n        <CopyButton\n          value={copyValue}\n          size=\"icon\"\n          variant=\"ghost\"\n          className=\"h-7 w-7 shrink-0 text-glaze-n500 hover:text-glaze-n900\"\n        />\n      )}\n    </dd>\n  )\n}\n\nexport interface KeyValueSecretProps extends Omit<React.ComponentProps<'dd'>, 'children'> {\n  /** Plaintext secret, when it is already on the client */\n  value?: string\n  /** Loads the plaintext on the first reveal or copy; the result is kept until unmount */\n  loadValue?: () => Promise<string>\n  /** Text shown while hidden; derived from `value` and `visiblePrefix` when omitted */\n  maskedValue?: string\n  /** Length of the plaintext prefix kept visible when the mask is derived from `value` */\n  visiblePrefix?: number\n  /** Allows copying */\n  copyable?: boolean\n  /** Controlled shown state */\n  revealed?: boolean\n  /** Initial shown state (uncontrolled) */\n  defaultRevealed?: boolean\n  /** Called when the shown state changes */\n  onRevealedChange?: (revealed: boolean) => void\n  /** Called when `loadValue` rejects */\n  onLoadError?: (error: unknown) => void\n  /** Text shown when loading fails */\n  errorLabel?: React.ReactNode\n}\n\ntype SecretLoad = { status: 'idle' | 'loading' | 'error' } | { status: 'done'; value: string }\n\nconst SECRET_ICON_BUTTON =\n  'inline-flex h-7 w-7 shrink-0 cursor-pointer items-center justify-center rounded-full text-glaze-n500 outline-none hover:bg-glaze-n50 hover:text-glaze-n900 focus-visible:ring-2 focus-visible:ring-glaze-accent-500 disabled:cursor-default disabled:opacity-60'\n\n/** Masked secret value with a show/hide toggle and copy button; can load the plaintext on demand. */\nexport function KeyValueSecret({\n  value,\n  loadValue,\n  maskedValue,\n  visiblePrefix = 8,\n  copyable = true,\n  revealed: revealedProp,\n  defaultRevealed = false,\n  onRevealedChange,\n  onLoadError,\n  errorLabel = '加载失败',\n  className,\n  ...props\n}: KeyValueSecretProps) {\n  const [revealedState, setRevealedState] = React.useState(defaultRevealed)\n  const revealed = revealedProp ?? revealedState\n  const [load, setLoad] = React.useState<SecretLoad>({ status: 'idle' })\n  const pendingRef = React.useRef<Promise<string> | null>(null)\n  const loadValueRef = React.useRef(loadValue)\n  const onLoadErrorRef = React.useRef(onLoadError)\n  React.useEffect(() => {\n    loadValueRef.current = loadValue\n    onLoadErrorRef.current = onLoadError\n  })\n\n  const plaintext = value ?? (load.status === 'done' ? load.value : undefined)\n  const canReveal = value !== undefined || loadValue !== undefined\n\n  const resolveValue = React.useCallback((): Promise<string> => {\n    if (plaintext !== undefined) return Promise.resolve(plaintext)\n    const loader = loadValueRef.current\n    if (!loader) return Promise.reject(new Error('No secret value to load'))\n    // Reveal and copy share one in-flight request.\n    if (!pendingRef.current) {\n      setLoad({ status: 'loading' })\n      pendingRef.current = loader().then(\n        (loaded) => {\n          pendingRef.current = null\n          setLoad({ status: 'done', value: loaded })\n          return loaded\n        },\n        (error: unknown) => {\n          pendingRef.current = null\n          setLoad({ status: 'error' })\n          onLoadErrorRef.current?.(error)\n          throw error\n        },\n      )\n    }\n    return pendingRef.current\n  }, [plaintext])\n\n  const setRevealed = (next: boolean) => {\n    if (revealedProp === undefined) setRevealedState(next)\n    onRevealedChange?.(next)\n  }\n\n  const toggle = () => {\n    if (revealed && plaintext !== undefined) return setRevealed(false)\n    if (plaintext !== undefined) return setRevealed(true)\n    // Load first (or retry after a failure), then show.\n    resolveValue().then(\n      () => {\n        if (!revealed) setRevealed(true)\n      },\n      () => {},\n    )\n  }\n\n  // A controlled `revealed` can open before the plaintext is here; load it then.\n  React.useEffect(() => {\n    if (revealed && plaintext === undefined && load.status === 'idle' && loadValueRef.current) {\n      resolveValue().catch(() => {})\n    }\n  }, [revealed, plaintext, load.status, resolveValue])\n\n  const loading = load.status === 'loading'\n  const failed = load.status === 'error' && plaintext === undefined\n  const masked =\n    maskedValue ??\n    (value !== undefined && value.length > visiblePrefix\n      ? `${value.slice(0, visiblePrefix)}${'•'.repeat(Math.min(10, value.length - visiblePrefix))}`\n      : '••••••••')\n  const shown = revealed && plaintext !== undefined\n\n  return (\n    <dd\n      data-slot=\"key-value-secret\"\n      data-revealed={shown ? '' : undefined}\n      data-loading={loading ? '' : undefined}\n      data-error={failed ? '' : undefined}\n      aria-busy={loading || undefined}\n      className={cn('m-0 flex min-w-0 items-center justify-end gap-1', className)}\n      {...props}\n    >\n      {failed ? (\n        <span role=\"alert\" className=\"truncate text-sm font-medium text-glaze-coral-700\">\n          {errorLabel}\n        </span>\n      ) : (\n        <span className=\"truncate font-glaze-mono text-sm font-medium\">\n          {shown ? plaintext : masked}\n        </span>\n      )}\n      {canReveal && (\n        <button\n          type=\"button\"\n          aria-label={loading ? '正在加载' : failed ? '重试' : revealed ? '隐藏内容' : '显示内容'}\n          aria-pressed={shown}\n          disabled={loading}\n          onClick={toggle}\n          className={cn(SECRET_ICON_BUTTON, !loading && PRESS_CLASS)}\n        >\n          {loading ? (\n            <CircleNotch size={14} weight=\"bold\" className=\"animate-spin\" />\n          ) : failed ? (\n            <ArrowClockwise size={14} weight=\"bold\" />\n          ) : shown ? (\n            <EyeSlash size={14} weight=\"bold\" />\n          ) : (\n            <Eye size={14} weight=\"bold\" />\n          )}\n        </button>\n      )}\n      {copyable && canReveal && (\n        <CopyButton\n          value={plaintext ?? resolveValue}\n          size=\"icon\"\n          variant=\"ghost\"\n          className=\"h-7 w-7 shrink-0 text-glaze-n500 hover:text-glaze-n900\"\n        />\n      )}\n    </dd>\n  )\n}\n"
   },
   "json-viewer": {
     "slug": "json-viewer",
@@ -1888,7 +1954,7 @@
       "helperInterfaces": [],
       "typeAliases": []
     },
-    "sourceCode": "import * as React from 'react'\nimport { CaretRight, Check, Copy } from '@phosphor-icons/react'\nimport { cn } from 'cn'\nimport { useCopyToClipboard } from '@/components/ui/copy-button'\n\nexport interface JsonViewerProps extends Omit<React.ComponentProps<'div'>, 'children'> {\n  /** Any JSON data to display */\n  data: unknown\n  /** Default expanded depth */\n  defaultExpandDepth?: number\n  /** Root node name (no key shown when omitted) */\n  rootName?: string\n  /** Surface: soft light gray block, white plain white block */\n  surface?: 'soft' | 'white'\n}\n\nfunction isObjectLike(v: unknown): v is Record<string, unknown> | unknown[] {\n  return typeof v === 'object' && v !== null\n}\n\nfunction JsonNode({\n  name,\n  value,\n  path,\n  depth,\n  defaultExpandDepth,\n}: {\n  name?: string\n  value: unknown\n  path: string\n  depth: number\n  defaultExpandDepth: number\n}) {\n  const [open, setOpen] = React.useState(depth < defaultExpandDepth)\n  const { copied, copy } = useCopyToClipboard(1200)\n\n  const copyPath = (e: React.MouseEvent) => {\n    e.stopPropagation()\n    void copy(path)\n  }\n\n  if (!isObjectLike(value)) {\n    let rendered: React.ReactNode\n    if (typeof value === 'string') {\n      rendered = <span className=\"text-glaze-mint-700\">&quot;{value}&quot;</span>\n    } else if (typeof value === 'number') {\n      rendered = <span className=\"text-glaze-accent-700\">{value}</span>\n    } else if (typeof value === 'boolean') {\n      rendered = <span className=\"text-glaze-peach-700\">{String(value)}</span>\n    } else if (value === null) {\n      rendered = <span className=\"text-glaze-coral-700\">null</span>\n    } else {\n      rendered = <span className=\"text-glaze-n500\">{String(value)}</span>\n    }\n\n    return (\n      <div\n        className=\"group flex items-start gap-1.5 rounded-[6px] px-1.5 py-0.5 hover:bg-glaze-n50/80\"\n        style={{ paddingLeft: 6 + depth * 14 }}\n      >\n        <span className=\"w-3 shrink-0\" />\n        {name !== undefined && (\n          <span className=\"shrink-0 text-glaze-sky-900\">\n            {name}\n            <span className=\"text-glaze-n500\">:</span>\n          </span>\n        )}\n        <span className=\"min-w-0 break-all\">{rendered}</span>\n        <button\n          type=\"button\"\n          title={`复制路径 ${path}`}\n          aria-label={`复制路径 ${path}`}\n          onClick={copyPath}\n          className=\"ml-auto inline-flex h-5 w-5 shrink-0 cursor-pointer items-center justify-center rounded-full text-glaze-n500 opacity-0 transition-opacity hover:bg-glaze-n100 hover:text-glaze-n900 group-hover:opacity-100\"\n        >\n          {copied ? <Check size={11} weight=\"bold\" /> : <Copy size={11} />}\n        </button>\n      </div>\n    )\n  }\n\n  const isArr = Array.isArray(value)\n  const entries = isArr\n    ? value.map((item, i) => [String(i), item] as const)\n    : Object.entries(value)\n  const openBracket = isArr ? '[' : '{'\n  const closeBracket = isArr ? ']' : '}'\n\n  return (\n    <div className=\"flex flex-col\">\n      <div\n        role=\"button\"\n        tabIndex={0}\n        aria-expanded={open}\n        onClick={() => setOpen((o) => !o)}\n        onKeyDown={(e) => {\n          if (e.key === 'Enter' || e.key === ' ') {\n            e.preventDefault()\n            setOpen((o) => !o)\n          }\n        }}\n        style={{ paddingLeft: 6 + depth * 14 }}\n        className=\"group flex cursor-pointer items-center gap-1.5 rounded-[6px] px-1.5 py-0.5 select-none outline-none hover:bg-glaze-n50/80 focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-glaze-accent-500\"\n      >\n        <CaretRight\n          size={12}\n          weight=\"bold\"\n          className={cn(\n            'w-3 shrink-0 text-glaze-n500 transition-transform duration-150',\n            open && 'rotate-90',\n          )}\n        />\n        {name !== undefined && (\n          <span className=\"text-glaze-sky-900\">\n            {name}\n            <span className=\"text-glaze-n500\">:</span>\n          </span>\n        )}\n        <span className=\"text-glaze-n600\">{openBracket}</span>\n        {!open && (\n          <span className=\"rounded-full bg-glaze-n100 px-1.5 text-2xs text-glaze-n600\">\n            {entries.length} {isArr ? '项' : '键'}\n          </span>\n        )}\n        {!open && <span className=\"text-glaze-n600\">{closeBracket}</span>}\n        <button\n          type=\"button\"\n          title={`复制路径 ${path}`}\n          aria-label={`复制路径 ${path}`}\n          onClick={copyPath}\n          className=\"ml-auto inline-flex h-5 w-5 shrink-0 cursor-pointer items-center justify-center rounded-full text-glaze-n500 opacity-0 transition-opacity hover:bg-glaze-n100 hover:text-glaze-n900 group-hover:opacity-100\"\n        >\n          {copied ? <Check size={11} weight=\"bold\" /> : <Copy size={11} />}\n        </button>\n      </div>\n\n      {open && (\n        <>\n          {entries.map(([k, v]) => (\n            <JsonNode\n              key={k}\n              name={isArr ? undefined : k}\n              value={v}\n              path={isArr ? `${path}[${k}]` : `${path}.${k}`}\n              depth={depth + 1}\n              defaultExpandDepth={defaultExpandDepth}\n            />\n          ))}\n          <div className=\"px-1.5 py-0.5 text-glaze-n600\" style={{ paddingLeft: 20 + depth * 14 }}>\n            {closeBracket}\n          </div>\n        </>\n      )}\n    </div>\n  )\n}\n\nexport function JsonViewer({\n  data,\n  defaultExpandDepth = 2,\n  rootName,\n  surface = 'soft',\n  className,\n  ...props\n}: JsonViewerProps) {\n  return (\n    <div\n      data-slot=\"json-viewer\"\n      data-surface={surface}\n      className={cn(\n        'w-full overflow-x-auto rounded-item p-3 font-glaze-mono text-xs leading-relaxed',\n        surface === 'white' ? 'bg-glaze-n0' : 'bg-glaze-n25',\n        className,\n      )}\n      {...props}\n    >\n      <JsonNode\n        name={rootName}\n        value={data}\n        path=\"$\"\n        depth={0}\n        defaultExpandDepth={defaultExpandDepth}\n      />\n    </div>\n  )\n}\n"
+    "sourceCode": "import * as React from 'react'\nimport { CaretRight, Check, Copy, WarningCircle } from '@phosphor-icons/react'\nimport { cn } from 'cn'\nimport { useCopyToClipboard } from '@/components/ui/copy-button'\n\nexport interface JsonViewerProps extends Omit<React.ComponentProps<'div'>, 'children'> {\n  /** Any JSON data to display */\n  data: unknown\n  /** Default expanded depth */\n  defaultExpandDepth?: number\n  /** Root node name (no key shown when omitted) */\n  rootName?: string\n  /** Surface: soft light gray block, white plain white block */\n  surface?: 'soft' | 'white'\n}\n\nfunction isObjectLike(v: unknown): v is Record<string, unknown> | unknown[] {\n  return typeof v === 'object' && v !== null\n}\n\nfunction JsonNode({\n  name,\n  value,\n  path,\n  depth,\n  defaultExpandDepth,\n}: {\n  name?: string\n  value: unknown\n  path: string\n  depth: number\n  defaultExpandDepth: number\n}) {\n  const [open, setOpen] = React.useState(depth < defaultExpandDepth)\n  const { copied, failed, copy } = useCopyToClipboard({ timeout: 1200 })\n\n  const copyPath = (e: React.MouseEvent) => {\n    e.stopPropagation()\n    void copy(path)\n  }\n\n  if (!isObjectLike(value)) {\n    let rendered: React.ReactNode\n    if (typeof value === 'string') {\n      rendered = <span className=\"text-glaze-mint-700\">&quot;{value}&quot;</span>\n    } else if (typeof value === 'number') {\n      rendered = <span className=\"text-glaze-accent-700\">{value}</span>\n    } else if (typeof value === 'boolean') {\n      rendered = <span className=\"text-glaze-peach-700\">{String(value)}</span>\n    } else if (value === null) {\n      rendered = <span className=\"text-glaze-coral-700\">null</span>\n    } else {\n      rendered = <span className=\"text-glaze-n500\">{String(value)}</span>\n    }\n\n    return (\n      <div\n        className=\"group flex items-start gap-1.5 rounded-[6px] px-1.5 py-0.5 hover:bg-glaze-n50/80\"\n        style={{ paddingLeft: 6 + depth * 14 }}\n      >\n        <span className=\"w-3 shrink-0\" />\n        {name !== undefined && (\n          <span className=\"shrink-0 text-glaze-sky-900\">\n            {name}\n            <span className=\"text-glaze-n500\">:</span>\n          </span>\n        )}\n        <span className=\"min-w-0 break-all\">{rendered}</span>\n        <button\n          type=\"button\"\n          title={`复制路径 ${path}`}\n          aria-label={`复制路径 ${path}`}\n          onClick={copyPath}\n          className=\"ml-auto inline-flex h-5 w-5 shrink-0 cursor-pointer items-center justify-center rounded-full text-glaze-n500 opacity-0 transition-opacity hover:bg-glaze-n100 hover:text-glaze-n900 group-hover:opacity-100\"\n        >\n          {copied ? (\n            <Check size={11} weight=\"bold\" />\n          ) : failed ? (\n            <WarningCircle size={11} weight=\"bold\" />\n          ) : (\n            <Copy size={11} />\n          )}\n        </button>\n      </div>\n    )\n  }\n\n  const isArr = Array.isArray(value)\n  const entries = isArr\n    ? value.map((item, i) => [String(i), item] as const)\n    : Object.entries(value)\n  const openBracket = isArr ? '[' : '{'\n  const closeBracket = isArr ? ']' : '}'\n\n  return (\n    <div className=\"flex flex-col\">\n      <div\n        role=\"button\"\n        tabIndex={0}\n        aria-expanded={open}\n        onClick={() => setOpen((o) => !o)}\n        onKeyDown={(e) => {\n          if (e.key === 'Enter' || e.key === ' ') {\n            e.preventDefault()\n            setOpen((o) => !o)\n          }\n        }}\n        style={{ paddingLeft: 6 + depth * 14 }}\n        className=\"group flex cursor-pointer items-center gap-1.5 rounded-[6px] px-1.5 py-0.5 select-none outline-none hover:bg-glaze-n50/80 focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-glaze-accent-500\"\n      >\n        <CaretRight\n          size={12}\n          weight=\"bold\"\n          className={cn(\n            'w-3 shrink-0 text-glaze-n500 transition-transform duration-150',\n            open && 'rotate-90',\n          )}\n        />\n        {name !== undefined && (\n          <span className=\"text-glaze-sky-900\">\n            {name}\n            <span className=\"text-glaze-n500\">:</span>\n          </span>\n        )}\n        <span className=\"text-glaze-n600\">{openBracket}</span>\n        {!open && (\n          <span className=\"rounded-full bg-glaze-n100 px-1.5 text-2xs text-glaze-n600\">\n            {entries.length} {isArr ? '项' : '键'}\n          </span>\n        )}\n        {!open && <span className=\"text-glaze-n600\">{closeBracket}</span>}\n        <button\n          type=\"button\"\n          title={`复制路径 ${path}`}\n          aria-label={`复制路径 ${path}`}\n          onClick={copyPath}\n          className=\"ml-auto inline-flex h-5 w-5 shrink-0 cursor-pointer items-center justify-center rounded-full text-glaze-n500 opacity-0 transition-opacity hover:bg-glaze-n100 hover:text-glaze-n900 group-hover:opacity-100\"\n        >\n          {copied ? (\n            <Check size={11} weight=\"bold\" />\n          ) : failed ? (\n            <WarningCircle size={11} weight=\"bold\" />\n          ) : (\n            <Copy size={11} />\n          )}\n        </button>\n      </div>\n\n      {open && (\n        <>\n          {entries.map(([k, v]) => (\n            <JsonNode\n              key={k}\n              name={isArr ? undefined : k}\n              value={v}\n              path={isArr ? `${path}[${k}]` : `${path}.${k}`}\n              depth={depth + 1}\n              defaultExpandDepth={defaultExpandDepth}\n            />\n          ))}\n          <div className=\"px-1.5 py-0.5 text-glaze-n600\" style={{ paddingLeft: 20 + depth * 14 }}>\n            {closeBracket}\n          </div>\n        </>\n      )}\n    </div>\n  )\n}\n\nexport function JsonViewer({\n  data,\n  defaultExpandDepth = 2,\n  rootName,\n  surface = 'soft',\n  className,\n  ...props\n}: JsonViewerProps) {\n  return (\n    <div\n      data-slot=\"json-viewer\"\n      data-surface={surface}\n      className={cn(\n        'w-full overflow-x-auto rounded-item p-3 font-glaze-mono text-xs leading-relaxed',\n        surface === 'white' ? 'bg-glaze-n0' : 'bg-glaze-n25',\n        className,\n      )}\n      {...props}\n    >\n      <JsonNode\n        name={rootName}\n        value={data}\n        path=\"$\"\n        depth={0}\n        defaultExpandDepth={defaultExpandDepth}\n      />\n    </div>\n  )\n}\n"
   },
   "button": {
     "slug": "button",
@@ -4351,22 +4417,23 @@
     "cnTitle": "复制按钮",
     "category": "inputs",
     "kind": "primitive",
-    "description": "点击复制文本并显示已复制反馈。",
+    "description": "点击复制文本，显示复制成功或失败。",
     "parts": [
       "CopyButton",
-      "useCopyToClipboard"
+      "useCopyToClipboard",
+      "writeToClipboard"
     ],
     "dataAttributes": [
       {
-        "attr": "data-copied",
-        "desc": "刚刚完成复制时添加",
-        "descEn": "Present briefly after copying succeeds"
+        "attr": "data-status",
+        "desc": "复制状态（idle | copying | copied | failed）",
+        "descEn": "Copy state (idle | copying | copied | failed)"
       }
     ],
     "cssVars": [
       "--glaze-dur-fast"
     ],
-    "descriptionEn": "Button that copies text to the clipboard with confirmation feedback.",
+    "descriptionEn": "Button that copies text and shows whether the copy worked.",
     "baseUiUrl": null,
     "dependencies": [
       "@phosphor-icons/react",
@@ -4377,10 +4444,12 @@
     ],
     "guidance": {
       "whenToUse": [
-        "复制代码、Token、邀请链接或单条 ID，自动切换已复制状态"
+        "复制代码、Token、邀请链接或单条 ID，自动切换已复制或复制失败状态",
+        "要复制的内容需要点击时再向服务端请求（value 传异步函数）"
       ],
       "whenToUseEn": [
-        "Copy code, tokens, invite links, or IDs with automatic copied-state feedback"
+        "Copy code, tokens, invite links, or IDs with automatic copied or failed feedback",
+        "Text that has to be fetched from the server on click (pass an async function as value)"
       ],
       "alternatives": [
         {
@@ -4401,14 +4470,29 @@
     },
     "api": {
       "exportedComponents": [
+        "writeToClipboard",
         "useCopyToClipboard",
         "CopyButton"
       ],
       "sections": [
         {
-          "name": "useCopyToClipboard",
+          "name": "writeToClipboard",
           "extends": "",
           "props": []
+        },
+        {
+          "name": "useCopyToClipboard",
+          "extends": "",
+          "props": [
+            {
+              "name": "timeout",
+              "type": "number",
+              "required": false,
+              "defaultValue": "1600",
+              "description": "How long `copied` / `failed` lasts before going back to `idle` (ms)",
+              "descriptionZh": "`copied` / `failed` 状态持续多久后回到 `idle`（毫秒）"
+            }
+          ]
         },
         {
           "name": "CopyButton",
@@ -4416,11 +4500,11 @@
           "props": [
             {
               "name": "value",
-              "type": "string",
+              "type": "CopySource",
               "required": true,
               "defaultValue": null,
-              "description": "Text to copy to the clipboard",
-              "descriptionZh": "要复制到剪贴板的文本"
+              "description": "Text to copy, or a function that returns it (sync or async) when clicked",
+              "descriptionZh": "要复制的文本，或点击时返回文本的函数（可异步）"
             },
             {
               "name": "label",
@@ -4439,36 +4523,68 @@
               "descriptionZh": "复制成功后的文案"
             },
             {
+              "name": "failedLabel",
+              "type": "React.ReactNode",
+              "required": false,
+              "defaultValue": "'复制失败'",
+              "description": "Label after a failed copy",
+              "descriptionZh": "复制失败后的文案"
+            },
+            {
               "name": "timeout",
               "type": "number",
               "required": false,
               "defaultValue": "1600",
-              "description": "How long the copied state lasts (ms)",
-              "descriptionZh": "复制状态的保持时长（毫秒）"
+              "description": "How long the copied or failed state lasts (ms)",
+              "descriptionZh": "复制成功或失败状态的持续时间（毫秒）"
             },
             {
               "name": "icon",
               "type": "React.ReactNode",
               "required": false,
               "defaultValue": null,
-              "description": "Custom icon before copying",
-              "descriptionZh": "自定义复制前图标"
+              "description": "Custom icon in the idle state",
+              "descriptionZh": "默认状态的自定义图标"
             },
             {
               "name": "onCopied",
-              "type": "(value: string) => void",
+              "type": "(text: string) => void",
               "required": false,
               "defaultValue": null,
-              "description": "Called after a successful copy",
-              "descriptionZh": "复制成功后回调"
+              "description": "Called after the text has been written to the clipboard",
+              "descriptionZh": "文本写入剪贴板后回调"
+            },
+            {
+              "name": "onCopyError",
+              "type": "(error: unknown) => void",
+              "required": false,
+              "defaultValue": null,
+              "description": "Called when resolving `value` or writing to the clipboard fails",
+              "descriptionZh": "获取 `value` 或写入剪贴板失败时回调"
             }
           ]
         }
       ],
       "helperInterfaces": [],
-      "typeAliases": []
+      "typeAliases": [
+        {
+          "name": "CopySource",
+          "definition": "string | (() => string | Promise<string>)",
+          "description": "Text to copy, or a function that returns it (sync or async) when the copy starts."
+        },
+        {
+          "name": "CopyStatus",
+          "definition": "'idle' | 'copying' | 'copied' | 'failed'",
+          "description": ""
+        },
+        {
+          "name": "CopyResult",
+          "definition": "{ ok: true; text: string } | { ok: false; error: unknown }",
+          "description": ""
+        }
+      ]
     },
-    "sourceCode": "import * as React from 'react'\nimport { Check, Copy } from '@phosphor-icons/react'\nimport { cn } from 'cn'\nimport { Button, type ButtonProps } from '@/components/ui/button'\n\nasync function writeClipboardText(text: string): Promise<boolean> {\n  if (typeof navigator !== 'undefined' && navigator.clipboard?.writeText) {\n    try {\n      await navigator.clipboard.writeText(text)\n      return true\n    } catch {\n      // Fallback below when Permissions API or insecure context blocks clipboard\n    }\n  }\n  if (typeof document === 'undefined') return false\n  try {\n    const textarea = document.createElement('textarea')\n    textarea.value = text\n    textarea.setAttribute('readonly', '')\n    textarea.style.position = 'fixed'\n    textarea.style.opacity = '0'\n    document.body.appendChild(textarea)\n    textarea.select()\n    const ok = document.execCommand('copy')\n    document.body.removeChild(textarea)\n    return ok\n  } catch {\n    return false\n  }\n}\n\nexport function useCopyToClipboard(timeout = 1600) {\n  const [copied, setCopied] = React.useState(false)\n  const timerRef = React.useRef<number | null>(null)\n\n  React.useEffect(() => {\n    return () => {\n      if (timerRef.current !== null) window.clearTimeout(timerRef.current)\n    }\n  }, [])\n\n  const copy = React.useCallback(\n    async (text: string) => {\n      await writeClipboardText(text)\n      setCopied(true)\n      if (timerRef.current !== null) window.clearTimeout(timerRef.current)\n      timerRef.current = window.setTimeout(() => {\n        setCopied(false)\n        timerRef.current = null\n      }, timeout)\n    },\n    [timeout],\n  )\n\n  return { copied, copy }\n}\n\nexport interface CopyButtonProps extends Omit<ButtonProps, 'value' | 'children'> {\n  /** Text to copy to the clipboard */\n  value: string\n  /** Default button label (text is hidden when size=\"icon\") */\n  label?: React.ReactNode\n  /** Label after a successful copy */\n  copiedLabel?: React.ReactNode\n  /** How long the copied state lasts (ms) */\n  timeout?: number\n  /** Custom icon before copying */\n  icon?: React.ReactNode\n  /** Called after a successful copy */\n  onCopied?: (value: string) => void\n}\n\nexport function CopyButton({\n  value,\n  label = '复制',\n  copiedLabel = '已复制',\n  timeout = 1600,\n  icon,\n  onCopied,\n  variant = 'secondary',\n  size = 'sm',\n  onClick,\n  className,\n  'aria-label': ariaLabel,\n  ...props\n}: CopyButtonProps) {\n  const { copied, copy } = useCopyToClipboard(timeout)\n  const isIconOnly = size === 'icon'\n  const iconSize = size === 'lg' ? 16 : 14\n\n  return (\n    <Button\n      data-slot=\"copy-button\"\n      data-copied={copied ? '' : undefined}\n      variant={variant}\n      size={size}\n      aria-label={ariaLabel ?? (isIconOnly ? (copied ? '已复制' : '复制') : undefined)}\n      onClick={(e) => {\n        void copy(value)\n        onCopied?.(value)\n        onClick?.(e)\n      }}\n      className={cn(className)}\n      {...props}\n    >\n      {copied ? (\n        <Check size={iconSize} weight=\"bold\" />\n      ) : (\n        (icon ?? <Copy size={iconSize} weight=\"bold\" />)\n      )}\n      {!isIconOnly && <span>{copied ? copiedLabel : label}</span>}\n    </Button>\n  )\n}\n"
+    "sourceCode": "import * as React from 'react'\nimport { Check, CircleNotch, Copy, WarningCircle } from '@phosphor-icons/react'\nimport { cn } from 'cn'\nimport { Button, type ButtonProps } from '@/components/ui/button'\n\n/** Text to copy, or a function that returns it (sync or async) when the copy starts. */\nexport type CopySource = string | (() => string | Promise<string>)\n\nexport type CopyStatus = 'idle' | 'copying' | 'copied' | 'failed'\n\nexport interface CopyButtonProps extends Omit<ButtonProps, 'value' | 'children'> {\n  /** Text to copy, or a function that returns it (sync or async) when clicked */\n  value: CopySource\n  /** Default button label (text is hidden when size=\"icon\") */\n  label?: React.ReactNode\n  /** Label after a successful copy */\n  copiedLabel?: React.ReactNode\n  /** Label after a failed copy */\n  failedLabel?: React.ReactNode\n  /** How long the copied or failed state lasts (ms) */\n  timeout?: number\n  /** Custom icon in the idle state */\n  icon?: React.ReactNode\n  /** Called after the text has been written to the clipboard */\n  onCopied?: (text: string) => void\n  /** Called when resolving `value` or writing to the clipboard fails */\n  onCopyError?: (error: unknown) => void\n}\n\nfunction copyWithExecCommand(text: string): boolean {\n  if (typeof document === 'undefined') return false\n  const textarea = document.createElement('textarea')\n  textarea.value = text\n  textarea.setAttribute('readonly', '')\n  textarea.style.position = 'fixed'\n  textarea.style.opacity = '0'\n  document.body.appendChild(textarea)\n  try {\n    textarea.select()\n    return document.execCommand('copy')\n  } catch {\n    return false\n  } finally {\n    document.body.removeChild(textarea)\n  }\n}\n\nasync function writeText(text: string): Promise<void> {\n  let clipboardError: unknown\n  if (typeof navigator !== 'undefined' && navigator.clipboard?.writeText) {\n    try {\n      await navigator.clipboard.writeText(text)\n      return\n    } catch (error) {\n      // Permissions policy or an insecure context; try the legacy path below.\n      clipboardError = error\n    }\n  }\n  if (copyWithExecCommand(text)) return\n  throw clipboardError ?? new Error('Clipboard is not available')\n}\n\n/**\n * Writes `source` to the clipboard and resolves with the copied text.\n * Rejects when the source function throws or the browser refuses the write.\n */\nexport async function writeToClipboard(source: CopySource): Promise<string> {\n  const result = typeof source === 'function' ? source() : source\n  if (typeof result === 'string') {\n    await writeText(result)\n    return result\n  }\n\n  // Async source: settle it once so a rejection is reported as the source's own error.\n  const settled = result.then(\n    (text) => ({ ok: true as const, text }),\n    (error: unknown) => ({ ok: false as const, error }),\n  )\n  // Safari drops the click's user activation across `await`, so hand the pending text\n  // to ClipboardItem, which keeps the write attached to the click.\n  if (\n    typeof navigator !== 'undefined' &&\n    navigator.clipboard?.write &&\n    typeof ClipboardItem !== 'undefined'\n  ) {\n    try {\n      const blob = settled.then((s) => {\n        if (!s.ok) throw s.error\n        return new Blob([s.text], { type: 'text/plain' })\n      })\n      // The browser may give up on the item before reading it; the failure is handled below.\n      blob.catch(() => {})\n      await navigator.clipboard.write([new ClipboardItem({ 'text/plain': blob })])\n      const s = await settled\n      if (s.ok) return s.text\n    } catch {\n      // Fall through: report the source error, or retry with writeText.\n    }\n  }\n  const s = await settled\n  if (!s.ok) throw s.error\n  await writeText(s.text)\n  return s.text\n}\n\nexport interface UseCopyToClipboardOptions {\n  /** How long `copied` / `failed` lasts before going back to `idle` (ms) */\n  timeout?: number\n}\n\nexport type CopyResult = { ok: true; text: string } | { ok: false; error: unknown }\n\n/**\n * Copy state for custom triggers. `copy` never throws: it resolves with\n * `{ ok: true, text }` or `{ ok: false, error }`, and the error is also kept in `error`.\n */\nexport function useCopyToClipboard({ timeout = 1600 }: UseCopyToClipboardOptions = {}) {\n  const [status, setStatus] = React.useState<CopyStatus>('idle')\n  const [error, setError] = React.useState<unknown>(null)\n  const timerRef = React.useRef<number | null>(null)\n  const runRef = React.useRef(0)\n\n  const clearTimer = React.useCallback(() => {\n    if (timerRef.current !== null) {\n      window.clearTimeout(timerRef.current)\n      timerRef.current = null\n    }\n  }, [])\n\n  React.useEffect(() => clearTimer, [clearTimer])\n\n  const reset = React.useCallback(() => {\n    runRef.current += 1\n    clearTimer()\n    setStatus('idle')\n    setError(null)\n  }, [clearTimer])\n\n  const copy = React.useCallback(\n    async (source: CopySource): Promise<CopyResult> => {\n      const run = ++runRef.current\n      clearTimer()\n      setStatus('copying')\n      setError(null)\n\n      let result: CopyResult\n      try {\n        result = { ok: true, text: await writeToClipboard(source) }\n      } catch (err) {\n        result = { ok: false, error: err ?? new Error('Copy failed') }\n      }\n\n      // A newer copy or a reset took over while this one was pending.\n      if (run !== runRef.current) return result\n      setStatus(result.ok ? 'copied' : 'failed')\n      setError(result.ok ? null : result.error)\n      timerRef.current = window.setTimeout(() => {\n        timerRef.current = null\n        setStatus('idle')\n        setError(null)\n      }, timeout)\n      return result\n    },\n    [clearTimer, timeout],\n  )\n\n  return {\n    status,\n    copied: status === 'copied',\n    failed: status === 'failed',\n    error,\n    copy,\n    reset,\n  }\n}\n\nexport function CopyButton({\n  value,\n  label = '复制',\n  copiedLabel = '已复制',\n  failedLabel = '复制失败',\n  timeout = 1600,\n  icon,\n  onCopied,\n  onCopyError,\n  variant = 'secondary',\n  size = 'sm',\n  onClick,\n  className,\n  'aria-label': ariaLabel,\n  ...props\n}: CopyButtonProps) {\n  const { status, copy } = useCopyToClipboard({ timeout })\n  const isIconOnly = size === 'icon'\n  const iconSize = size === 'lg' ? 16 : 14\n\n  const statusIcon =\n    status === 'copying' ? (\n      <CircleNotch size={iconSize} weight=\"bold\" className=\"animate-spin\" />\n    ) : status === 'copied' ? (\n      <Check size={iconSize} weight=\"bold\" />\n    ) : status === 'failed' ? (\n      <WarningCircle size={iconSize} weight=\"bold\" />\n    ) : (\n      (icon ?? <Copy size={iconSize} weight=\"bold\" />)\n    )\n\n  const text = status === 'copied' ? copiedLabel : status === 'failed' ? failedLabel : label\n  const iconAriaLabel = status === 'copied' ? '已复制' : status === 'failed' ? '复制失败' : '复制'\n\n  return (\n    <Button\n      data-slot=\"copy-button\"\n      data-status={status}\n      variant={variant}\n      size={size}\n      aria-label={ariaLabel ?? (isIconOnly ? iconAriaLabel : undefined)}\n      aria-busy={status === 'copying' || undefined}\n      onClick={async (event) => {\n        onClick?.(event)\n        if (event.defaultPrevented || status === 'copying') return\n        const result = await copy(value)\n        if (result.ok) onCopied?.(result.text)\n        else onCopyError?.(result.error)\n      }}\n      className={cn(className)}\n      {...props}\n    >\n      {statusIcon}\n      {!isIconOnly && <span aria-live=\"polite\">{text}</span>}\n    </Button>\n  )\n}\n"
   },
   "file-upload": {
     "slug": "file-upload",

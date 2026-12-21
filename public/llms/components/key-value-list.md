@@ -1,6 +1,6 @@
 # KeyValueList
 
-> Key-value property list with copy support and masked secret reveal.
+> Key-value property list with copy and masked secrets that can load on demand.
 
 ## Installation (shadcn CLI)
 
@@ -17,7 +17,7 @@ npx shadcn@latest add @glaze/key-value-list
 ## When to Use & Alternatives
 
 - Read-only property lists for object details, ticket metadata, environment configs, or secrets
-- Built-in copy action and masked secret reveal (KeyValueSecret)
+- Built-in copy action and masked secret reveal (KeyValueSecret), with the plaintext fetched only when revealed
 
 | Alternative | When to Choose It Instead |
 | --- | --- |
@@ -61,9 +61,16 @@ Extends: `Omit<React.ComponentProps<'dd'>, 'children'>`
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
-| `value` | `string` | — | Full secret value |
-| `visiblePrefix?` | `number` | `8` | Length of the plaintext prefix kept visible |
+| `value?` | `string` | — | Plaintext secret, when it is already on the client |
+| `loadValue?` | `() => Promise<string>` | — | Loads the plaintext on the first reveal or copy; the result is kept until unmount |
+| `maskedValue?` | `string` | — | Text shown while hidden; derived from `value` and `visiblePrefix` when omitted |
+| `visiblePrefix?` | `number` | `8` | Length of the plaintext prefix kept visible when the mask is derived from `value` |
 | `copyable?` | `boolean` | `true` | Allows copying |
+| `revealed?` | `boolean` | — | Controlled shown state |
+| `defaultRevealed?` | `boolean` | `false` | Initial shown state (uncontrolled) |
+| `onRevealedChange?` | `(revealed: boolean) => void` | — | Called when the shown state changes |
+| `onLoadError?` | `(error: unknown) => void` | — | Called when `loadValue` rejects |
+| `errorLabel?` | `React.ReactNode` | `'加载失败'` | Text shown when loading fails |
 
 ### Data Attributes (Base UI State)
 
@@ -71,12 +78,14 @@ Extends: `Omit<React.ComponentProps<'dd'>, 'children'>`
 | --- | --- |
 | `data-layout` | Layout mode (list | grid) |
 | `data-revealed` | Present when a masked secret is revealed |
+| `data-loading` | Present while a masked secret loads its plaintext |
+| `data-error` | Present when loading a masked secret failed |
 
 ## Source Code
 
 ```tsx
 import * as React from 'react'
-import { Eye, EyeSlash } from '@phosphor-icons/react'
+import { ArrowClockwise, CircleNotch, Eye, EyeSlash } from '@phosphor-icons/react'
 import { cn } from 'cn'
 import { CopyButton } from '@/components/ui/copy-button'
 import { useTileTheme } from '@/components/ui/tile'
@@ -181,52 +190,161 @@ export function KeyValueValue({
 }
 
 export interface KeyValueSecretProps extends Omit<React.ComponentProps<'dd'>, 'children'> {
-  /** Full secret value */
-  value: string
-  /** Length of the plaintext prefix kept visible */
+  /** Plaintext secret, when it is already on the client */
+  value?: string
+  /** Loads the plaintext on the first reveal or copy; the result is kept until unmount */
+  loadValue?: () => Promise<string>
+  /** Text shown while hidden; derived from `value` and `visiblePrefix` when omitted */
+  maskedValue?: string
+  /** Length of the plaintext prefix kept visible when the mask is derived from `value` */
   visiblePrefix?: number
   /** Allows copying */
   copyable?: boolean
+  /** Controlled shown state */
+  revealed?: boolean
+  /** Initial shown state (uncontrolled) */
+  defaultRevealed?: boolean
+  /** Called when the shown state changes */
+  onRevealedChange?: (revealed: boolean) => void
+  /** Called when `loadValue` rejects */
+  onLoadError?: (error: unknown) => void
+  /** Text shown when loading fails */
+  errorLabel?: React.ReactNode
 }
 
-/** Masked secret value with a show/hide toggle and copy button. */
+type SecretLoad = { status: 'idle' | 'loading' | 'error' } | { status: 'done'; value: string }
+
+const SECRET_ICON_BUTTON =
+  'inline-flex h-7 w-7 shrink-0 cursor-pointer items-center justify-center rounded-full text-glaze-n500 outline-none hover:bg-glaze-n50 hover:text-glaze-n900 focus-visible:ring-2 focus-visible:ring-glaze-accent-500 disabled:cursor-default disabled:opacity-60'
+
+/** Masked secret value with a show/hide toggle and copy button; can load the plaintext on demand. */
 export function KeyValueSecret({
   value,
+  loadValue,
+  maskedValue,
   visiblePrefix = 8,
   copyable = true,
+  revealed: revealedProp,
+  defaultRevealed = false,
+  onRevealedChange,
+  onLoadError,
+  errorLabel = '加载失败',
   className,
   ...props
 }: KeyValueSecretProps) {
-  const [revealed, setRevealed] = React.useState(false)
+  const [revealedState, setRevealedState] = React.useState(defaultRevealed)
+  const revealed = revealedProp ?? revealedState
+  const [load, setLoad] = React.useState<SecretLoad>({ status: 'idle' })
+  const pendingRef = React.useRef<Promise<string> | null>(null)
+  const loadValueRef = React.useRef(loadValue)
+  const onLoadErrorRef = React.useRef(onLoadError)
+  React.useEffect(() => {
+    loadValueRef.current = loadValue
+    onLoadErrorRef.current = onLoadError
+  })
+
+  const plaintext = value ?? (load.status === 'done' ? load.value : undefined)
+  const canReveal = value !== undefined || loadValue !== undefined
+
+  const resolveValue = React.useCallback((): Promise<string> => {
+    if (plaintext !== undefined) return Promise.resolve(plaintext)
+    const loader = loadValueRef.current
+    if (!loader) return Promise.reject(new Error('No secret value to load'))
+    // Reveal and copy share one in-flight request.
+    if (!pendingRef.current) {
+      setLoad({ status: 'loading' })
+      pendingRef.current = loader().then(
+        (loaded) => {
+          pendingRef.current = null
+          setLoad({ status: 'done', value: loaded })
+          return loaded
+        },
+        (error: unknown) => {
+          pendingRef.current = null
+          setLoad({ status: 'error' })
+          onLoadErrorRef.current?.(error)
+          throw error
+        },
+      )
+    }
+    return pendingRef.current
+  }, [plaintext])
+
+  const setRevealed = (next: boolean) => {
+    if (revealedProp === undefined) setRevealedState(next)
+    onRevealedChange?.(next)
+  }
+
+  const toggle = () => {
+    if (revealed && plaintext !== undefined) return setRevealed(false)
+    if (plaintext !== undefined) return setRevealed(true)
+    // Load first (or retry after a failure), then show.
+    resolveValue().then(
+      () => {
+        if (!revealed) setRevealed(true)
+      },
+      () => {},
+    )
+  }
+
+  // A controlled `revealed` can open before the plaintext is here; load it then.
+  React.useEffect(() => {
+    if (revealed && plaintext === undefined && load.status === 'idle' && loadValueRef.current) {
+      resolveValue().catch(() => {})
+    }
+  }, [revealed, plaintext, load.status, resolveValue])
+
+  const loading = load.status === 'loading'
+  const failed = load.status === 'error' && plaintext === undefined
   const masked =
-    value.length > visiblePrefix
+    maskedValue ??
+    (value !== undefined && value.length > visiblePrefix
       ? `${value.slice(0, visiblePrefix)}${'•'.repeat(Math.min(10, value.length - visiblePrefix))}`
-      : '••••••••'
+      : '••••••••')
+  const shown = revealed && plaintext !== undefined
 
   return (
     <dd
       data-slot="key-value-secret"
-      data-revealed={revealed ? '' : undefined}
+      data-revealed={shown ? '' : undefined}
+      data-loading={loading ? '' : undefined}
+      data-error={failed ? '' : undefined}
+      aria-busy={loading || undefined}
       className={cn('m-0 flex min-w-0 items-center justify-end gap-1', className)}
       {...props}
     >
-      <span className="truncate font-glaze-mono text-sm font-medium">
-        {revealed ? value : masked}
-      </span>
-      <button
-        type="button"
-        aria-label={revealed ? '隐藏内容' : '显示内容'}
-        onClick={() => setRevealed((v) => !v)}
-        className={cn(
-          'inline-flex h-7 w-7 shrink-0 cursor-pointer items-center justify-center rounded-full text-glaze-n500 outline-none hover:bg-glaze-n50 hover:text-glaze-n900 focus-visible:ring-2 focus-visible:ring-glaze-accent-500',
-          PRESS_CLASS,
-        )}
-      >
-        {revealed ? <EyeSlash size={14} weight="bold" /> : <Eye size={14} weight="bold" />}
-      </button>
-      {copyable && (
+      {failed ? (
+        <span role="alert" className="truncate text-sm font-medium text-glaze-coral-700">
+          {errorLabel}
+        </span>
+      ) : (
+        <span className="truncate font-glaze-mono text-sm font-medium">
+          {shown ? plaintext : masked}
+        </span>
+      )}
+      {canReveal && (
+        <button
+          type="button"
+          aria-label={loading ? '正在加载' : failed ? '重试' : revealed ? '隐藏内容' : '显示内容'}
+          aria-pressed={shown}
+          disabled={loading}
+          onClick={toggle}
+          className={cn(SECRET_ICON_BUTTON, !loading && PRESS_CLASS)}
+        >
+          {loading ? (
+            <CircleNotch size={14} weight="bold" className="animate-spin" />
+          ) : failed ? (
+            <ArrowClockwise size={14} weight="bold" />
+          ) : shown ? (
+            <EyeSlash size={14} weight="bold" />
+          ) : (
+            <Eye size={14} weight="bold" />
+          )}
+        </button>
+      )}
+      {copyable && canReveal && (
         <CopyButton
-          value={value}
+          value={plaintext ?? resolveValue}
           size="icon"
           variant="ghost"
           className="h-7 w-7 shrink-0 text-glaze-n500 hover:text-glaze-n900"

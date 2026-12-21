@@ -2089,6 +2089,59 @@ export function Example() {
 }`,
       },
       {
+        id: 'async-secret',
+        title: '点开时再取明文',
+        description: '只传 maskedValue 与 loadValue：首次显示或复制时才请求明文，失败后可重试。',
+        render: () => (
+          <KeyValueList className="max-w-md">
+            <KeyValueItem>
+              <KeyValueLabel>API 密钥</KeyValueLabel>
+              <KeyValueSecret
+                maskedValue="sk_live_4e8f••••••••"
+                loadValue={async () => {
+                  await new Promise((resolve) => setTimeout(resolve, 800))
+                  return 'sk_live_4e8f9a1c2d7b6031aa9f'
+                }}
+              />
+            </KeyValueItem>
+            <KeyValueItem>
+              <KeyValueLabel>数据库密码</KeyValueLabel>
+              <KeyValueSecret
+                maskedValue="••••••••••••"
+                loadValue={async () => {
+                  await new Promise((resolve) => setTimeout(resolve, 800))
+                  throw new Error('没有查看权限')
+                }}
+              />
+            </KeyValueItem>
+          </KeyValueList>
+        ),
+        code: `import {
+  KeyValueItem,
+  KeyValueLabel,
+  KeyValueList,
+  KeyValueSecret,
+} from '@/components/ui/key-value-list'
+
+export function Example({ keyId, prefix }: { keyId: string; prefix: string }) {
+  return (
+    <KeyValueList>
+      <KeyValueItem>
+        <KeyValueLabel>API 密钥</KeyValueLabel>
+        <KeyValueSecret
+          maskedValue={\`\${prefix}••••••••\`}
+          loadValue={async () => {
+            const res = await fetch(\`/api/keys/\${keyId}/secret\`)
+            if (!res.ok) throw new Error('没有查看权限')
+            return (await res.json()).secret
+          }}
+        />
+      </KeyValueItem>
+    </KeyValueList>
+  )
+}`,
+      },
+      {
         id: 'in-tile',
         title: '卡片内自动适配',
         surface: 'canvas',

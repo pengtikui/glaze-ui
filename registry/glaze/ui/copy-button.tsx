@@ -1,82 +1,188 @@
 import * as React from 'react'
-import { Check, Copy } from '@phosphor-icons/react'
+import { Check, CircleNotch, Copy, WarningCircle } from '@phosphor-icons/react'
 import { cn } from 'cn'
 import { Button, type ButtonProps } from '@/components/ui/button'
 
-async function writeClipboardText(text: string): Promise<boolean> {
-  if (typeof navigator !== 'undefined' && navigator.clipboard?.writeText) {
-    try {
-      await navigator.clipboard.writeText(text)
-      return true
-    } catch {
-      // Fallback below when Permissions API or insecure context blocks clipboard
-    }
-  }
-  if (typeof document === 'undefined') return false
-  try {
-    const textarea = document.createElement('textarea')
-    textarea.value = text
-    textarea.setAttribute('readonly', '')
-    textarea.style.position = 'fixed'
-    textarea.style.opacity = '0'
-    document.body.appendChild(textarea)
-    textarea.select()
-    const ok = document.execCommand('copy')
-    document.body.removeChild(textarea)
-    return ok
-  } catch {
-    return false
-  }
-}
+/** Text to copy, or a function that returns it (sync or async) when the copy starts. */
+export type CopySource = string | (() => string | Promise<string>)
 
-export function useCopyToClipboard(timeout = 1600) {
-  const [copied, setCopied] = React.useState(false)
-  const timerRef = React.useRef<number | null>(null)
-
-  React.useEffect(() => {
-    return () => {
-      if (timerRef.current !== null) window.clearTimeout(timerRef.current)
-    }
-  }, [])
-
-  const copy = React.useCallback(
-    async (text: string) => {
-      await writeClipboardText(text)
-      setCopied(true)
-      if (timerRef.current !== null) window.clearTimeout(timerRef.current)
-      timerRef.current = window.setTimeout(() => {
-        setCopied(false)
-        timerRef.current = null
-      }, timeout)
-    },
-    [timeout],
-  )
-
-  return { copied, copy }
-}
+export type CopyStatus = 'idle' | 'copying' | 'copied' | 'failed'
 
 export interface CopyButtonProps extends Omit<ButtonProps, 'value' | 'children'> {
-  /** Text to copy to the clipboard */
-  value: string
+  /** Text to copy, or a function that returns it (sync or async) when clicked */
+  value: CopySource
   /** Default button label (text is hidden when size="icon") */
   label?: React.ReactNode
   /** Label after a successful copy */
   copiedLabel?: React.ReactNode
-  /** How long the copied state lasts (ms) */
+  /** Label after a failed copy */
+  failedLabel?: React.ReactNode
+  /** How long the copied or failed state lasts (ms) */
   timeout?: number
-  /** Custom icon before copying */
+  /** Custom icon in the idle state */
   icon?: React.ReactNode
-  /** Called after a successful copy */
-  onCopied?: (value: string) => void
+  /** Called after the text has been written to the clipboard */
+  onCopied?: (text: string) => void
+  /** Called when resolving `value` or writing to the clipboard fails */
+  onCopyError?: (error: unknown) => void
+}
+
+function copyWithExecCommand(text: string): boolean {
+  if (typeof document === 'undefined') return false
+  const textarea = document.createElement('textarea')
+  textarea.value = text
+  textarea.setAttribute('readonly', '')
+  textarea.style.position = 'fixed'
+  textarea.style.opacity = '0'
+  document.body.appendChild(textarea)
+  try {
+    textarea.select()
+    return document.execCommand('copy')
+  } catch {
+    return false
+  } finally {
+    document.body.removeChild(textarea)
+  }
+}
+
+async function writeText(text: string): Promise<void> {
+  let clipboardError: unknown
+  if (typeof navigator !== 'undefined' && navigator.clipboard?.writeText) {
+    try {
+      await navigator.clipboard.writeText(text)
+      return
+    } catch (error) {
+      // Permissions policy or an insecure context; try the legacy path below.
+      clipboardError = error
+    }
+  }
+  if (copyWithExecCommand(text)) return
+  throw clipboardError ?? new Error('Clipboard is not available')
+}
+
+/**
+ * Writes `source` to the clipboard and resolves with the copied text.
+ * Rejects when the source function throws or the browser refuses the write.
+ */
+export async function writeToClipboard(source: CopySource): Promise<string> {
+  const result = typeof source === 'function' ? source() : source
+  if (typeof result === 'string') {
+    await writeText(result)
+    return result
+  }
+
+  // Async source: settle it once so a rejection is reported as the source's own error.
+  const settled = result.then(
+    (text) => ({ ok: true as const, text }),
+    (error: unknown) => ({ ok: false as const, error }),
+  )
+  // Safari drops the click's user activation across `await`, so hand the pending text
+  // to ClipboardItem, which keeps the write attached to the click.
+  if (
+    typeof navigator !== 'undefined' &&
+    navigator.clipboard?.write &&
+    typeof ClipboardItem !== 'undefined'
+  ) {
+    try {
+      const blob = settled.then((s) => {
+        if (!s.ok) throw s.error
+        return new Blob([s.text], { type: 'text/plain' })
+      })
+      // The browser may give up on the item before reading it; the failure is handled below.
+      blob.catch(() => {})
+      await navigator.clipboard.write([new ClipboardItem({ 'text/plain': blob })])
+      const s = await settled
+      if (s.ok) return s.text
+    } catch {
+      // Fall through: report the source error, or retry with writeText.
+    }
+  }
+  const s = await settled
+  if (!s.ok) throw s.error
+  await writeText(s.text)
+  return s.text
+}
+
+export interface UseCopyToClipboardOptions {
+  /** How long `copied` / `failed` lasts before going back to `idle` (ms) */
+  timeout?: number
+}
+
+export type CopyResult = { ok: true; text: string } | { ok: false; error: unknown }
+
+/**
+ * Copy state for custom triggers. `copy` never throws: it resolves with
+ * `{ ok: true, text }` or `{ ok: false, error }`, and the error is also kept in `error`.
+ */
+export function useCopyToClipboard({ timeout = 1600 }: UseCopyToClipboardOptions = {}) {
+  const [status, setStatus] = React.useState<CopyStatus>('idle')
+  const [error, setError] = React.useState<unknown>(null)
+  const timerRef = React.useRef<number | null>(null)
+  const runRef = React.useRef(0)
+
+  const clearTimer = React.useCallback(() => {
+    if (timerRef.current !== null) {
+      window.clearTimeout(timerRef.current)
+      timerRef.current = null
+    }
+  }, [])
+
+  React.useEffect(() => clearTimer, [clearTimer])
+
+  const reset = React.useCallback(() => {
+    runRef.current += 1
+    clearTimer()
+    setStatus('idle')
+    setError(null)
+  }, [clearTimer])
+
+  const copy = React.useCallback(
+    async (source: CopySource): Promise<CopyResult> => {
+      const run = ++runRef.current
+      clearTimer()
+      setStatus('copying')
+      setError(null)
+
+      let result: CopyResult
+      try {
+        result = { ok: true, text: await writeToClipboard(source) }
+      } catch (err) {
+        result = { ok: false, error: err ?? new Error('Copy failed') }
+      }
+
+      // A newer copy or a reset took over while this one was pending.
+      if (run !== runRef.current) return result
+      setStatus(result.ok ? 'copied' : 'failed')
+      setError(result.ok ? null : result.error)
+      timerRef.current = window.setTimeout(() => {
+        timerRef.current = null
+        setStatus('idle')
+        setError(null)
+      }, timeout)
+      return result
+    },
+    [clearTimer, timeout],
+  )
+
+  return {
+    status,
+    copied: status === 'copied',
+    failed: status === 'failed',
+    error,
+    copy,
+    reset,
+  }
 }
 
 export function CopyButton({
   value,
   label = '复制',
   copiedLabel = '已复制',
+  failedLabel = '复制失败',
   timeout = 1600,
   icon,
   onCopied,
+  onCopyError,
   variant = 'secondary',
   size = 'sm',
   onClick,
@@ -84,31 +190,44 @@ export function CopyButton({
   'aria-label': ariaLabel,
   ...props
 }: CopyButtonProps) {
-  const { copied, copy } = useCopyToClipboard(timeout)
+  const { status, copy } = useCopyToClipboard({ timeout })
   const isIconOnly = size === 'icon'
   const iconSize = size === 'lg' ? 16 : 14
+
+  const statusIcon =
+    status === 'copying' ? (
+      <CircleNotch size={iconSize} weight="bold" className="animate-spin" />
+    ) : status === 'copied' ? (
+      <Check size={iconSize} weight="bold" />
+    ) : status === 'failed' ? (
+      <WarningCircle size={iconSize} weight="bold" />
+    ) : (
+      (icon ?? <Copy size={iconSize} weight="bold" />)
+    )
+
+  const text = status === 'copied' ? copiedLabel : status === 'failed' ? failedLabel : label
+  const iconAriaLabel = status === 'copied' ? '已复制' : status === 'failed' ? '复制失败' : '复制'
 
   return (
     <Button
       data-slot="copy-button"
-      data-copied={copied ? '' : undefined}
+      data-status={status}
       variant={variant}
       size={size}
-      aria-label={ariaLabel ?? (isIconOnly ? (copied ? '已复制' : '复制') : undefined)}
-      onClick={(e) => {
-        void copy(value)
-        onCopied?.(value)
-        onClick?.(e)
+      aria-label={ariaLabel ?? (isIconOnly ? iconAriaLabel : undefined)}
+      aria-busy={status === 'copying' || undefined}
+      onClick={async (event) => {
+        onClick?.(event)
+        if (event.defaultPrevented || status === 'copying') return
+        const result = await copy(value)
+        if (result.ok) onCopied?.(result.text)
+        else onCopyError?.(result.error)
       }}
       className={cn(className)}
       {...props}
     >
-      {copied ? (
-        <Check size={iconSize} weight="bold" />
-      ) : (
-        (icon ?? <Copy size={iconSize} weight="bold" />)
-      )}
-      {!isIconOnly && <span>{copied ? copiedLabel : label}</span>}
+      {statusIcon}
+      {!isIconOnly && <span aria-live="polite">{text}</span>}
     </Button>
   )
 }

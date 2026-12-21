@@ -148,7 +148,7 @@ export const COMPONENT_GUIDANCE_EN = {
   'key-value-list': {
     whenToUse: [
       'Read-only property lists for object details, ticket metadata, environment configs, or secrets',
-      'Built-in copy action and masked secret reveal (KeyValueSecret)',
+      'Built-in copy action and masked secret reveal (KeyValueSecret), with the plaintext fetched only when revealed',
     ],
     alternatives: {
       table: 'Comparing multiple homogeneous records across rows and columns',
@@ -202,7 +202,8 @@ export const COMPONENT_GUIDANCE_EN = {
   },
   'copy-button': {
     whenToUse: [
-      'Copy code, tokens, invite links, or IDs with automatic copied-state feedback',
+      'Copy code, tokens, invite links, or IDs with automatic copied or failed feedback',
+      'Text that has to be fetched from the server on click (pass an async function as value)',
     ],
     alternatives: {
       button: 'General non-copy actions',

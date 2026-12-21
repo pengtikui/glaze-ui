@@ -196,6 +196,7 @@ import {
   type DataTableRow,
 } from '@/components/cards'
 import { useToast } from '@/components/ui/toast'
+import { StatusPill } from '@/components/ui/status-pill'
 
 const SAMPLE_TABLE_ROWS: DataTableRow[] = [
   {
@@ -748,7 +749,17 @@ export const CARD_PREVIEW_RENDERERS: CardPreviewRenderers = {
                   />
   ),
   'server-resource-card': () => (
-    <ServerResourceCard tone="white" nodeName="k8s-worker-02" cpu={38} ram={64} disk={49} />
+    <ServerResourceCard
+      tone="white"
+      nodeName="k8s-worker-02"
+      description="8 核 · 32 GB · 上海 A 区"
+      status={<StatusPill status="normal" size="sm">运行中</StatusPill>}
+      metrics={[
+        { label: 'CPU', value: 38, detail: '3 / 8 核' },
+        { label: '内存', value: 84, detail: '26.9 / 32 GB' },
+        { label: '磁盘', value: 49, detail: '245 / 500 GB' },
+      ]}
+    />
   ),
   'budget-meter-card': () => (
     <BudgetMeterCard

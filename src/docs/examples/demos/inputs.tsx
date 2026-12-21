@@ -30,6 +30,7 @@ import { Checkbox, CheckboxIndicator } from '@/components/ui/checkbox'
 import { CheckboxGroup } from '@/components/ui/checkbox-group'
 import { ColorSwatch, ColorSwatchGroup } from '@/components/ui/color-swatch'
 import { CopyButton, useCopyToClipboard } from '@/components/ui/copy-button'
+import { useToast } from '@/components/ui/toast'
 import {
   DatePicker,
   DatePickerCalendar,
@@ -1865,7 +1866,7 @@ function ColorSwatchDemo() {
 
 function CopyButtonFeedbackDemo() {
   const [lastCopied, setLastCopied] = React.useState<string | null>(null)
-  const { copied, copy } = useCopyToClipboard(2400)
+  const { copied, copy } = useCopyToClipboard({ timeout: 2400 })
   return (
     <div className="flex flex-col items-center gap-3">
       <div className="flex flex-wrap items-center gap-3">
@@ -1889,6 +1890,38 @@ function CopyButtonFeedbackDemo() {
           最近复制：{lastCopied}
         </span>
       )}
+    </div>
+  )
+}
+
+function CopyButtonAsyncDemo() {
+  const toast = useToast()
+  const [attempt, setAttempt] = React.useState(0)
+  return (
+    <div className="flex flex-wrap items-center gap-3">
+      <CopyButton
+        label="复制分享链接"
+        value={async () => {
+          await new Promise((resolve) => setTimeout(resolve, 600))
+          return 'https://share.example.com/r/7Hq2'
+        }}
+      />
+      <CopyButton
+        label="复制临时令牌"
+        value={async () => {
+          setAttempt((n) => n + 1)
+          await new Promise((resolve) => setTimeout(resolve, 600))
+          if (attempt % 2 === 0) throw new Error('令牌签发失败')
+          return 'tmp_3c9e1f0a'
+        }}
+        onCopyError={(error) =>
+          toast({
+            title: '没能复制令牌',
+            description: error instanceof Error ? error.message : undefined,
+            status: 'error',
+          })
+        }
+      />
     </div>
   )
 }
@@ -5136,7 +5169,7 @@ import { CopyButton, useCopyToClipboard } from '@/components/ui/copy-button'
 
 export function Example() {
   const [lastCopied, setLastCopied] = React.useState<string | null>(null)
-  const { copied, copy } = useCopyToClipboard(2400)
+  const { copied, copy } = useCopyToClipboard({ timeout: 2400 })
 
   return (
     <div className="flex flex-wrap items-center gap-3">
@@ -5152,6 +5185,35 @@ export function Example() {
       </Button>
       {lastCopied && <span className="text-xs text-glaze-n600">{lastCopied}</span>}
     </div>
+  )
+}`,
+      },
+      {
+        id: 'async-and-error',
+        title: '异步取值与复制失败',
+        description: 'value 传函数时点击才取值，等待期间显示加载；取值或写入剪贴板失败时显示 failedLabel 并调用 onCopyError。',
+        render: () => <CopyButtonAsyncDemo />,
+        code: `import { CopyButton } from '@/components/ui/copy-button'
+import { useToast } from '@/components/ui/toast'
+
+export function Example() {
+  const toast = useToast()
+  return (
+    <CopyButton
+      label="复制临时令牌"
+      value={async () => {
+        const res = await fetch('/api/tokens', { method: 'POST' })
+        if (!res.ok) throw new Error('令牌签发失败')
+        return (await res.json()).token
+      }}
+      onCopyError={(error) =>
+        toast({
+          title: '没能复制令牌',
+          description: error instanceof Error ? error.message : undefined,
+          status: 'error',
+        })
+      }
+    />
   )
 }`,
       },

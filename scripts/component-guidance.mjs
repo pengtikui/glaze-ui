@@ -154,7 +154,7 @@ export const COMPONENT_GUIDANCE = {
   'key-value-list': {
     whenToUse: [
       '展示对象详情、工单属性、环境配置或含密钥的只读键值对',
-      '内置复制与脱敏密钥显隐（KeyValueSecret）',
+      '内置复制与脱敏密钥显隐（KeyValueSecret），明文可在点开时再向服务端请求',
     ],
     alternatives: [
       { slug: 'table', when: '展示多行同构记录的二维对比' },
@@ -206,7 +206,8 @@ export const COMPONENT_GUIDANCE = {
   },
   'copy-button': {
     whenToUse: [
-      '复制代码、Token、邀请链接或单条 ID，自动切换已复制状态',
+      '复制代码、Token、邀请链接或单条 ID，自动切换已复制或复制失败状态',
+      '要复制的内容需要点击时再向服务端请求（value 传异步函数）',
     ],
     alternatives: [
       { slug: 'button', when: '非复制类动作' },

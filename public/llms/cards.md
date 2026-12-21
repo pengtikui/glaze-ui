@@ -58,7 +58,7 @@ Cards are specialized Bento components on the same dimension as UI components. I
 | W13 | `CommandLauncherCard` | `@glaze/command-launcher-card` | W | controls | Command Search — Inline fuzzy command filtering and execution |
 | W14 | `FlightRouteCard` | `@glaze/flight-route-card` | W | life | Flight Route — Airport codes · dashed flight path · gate info |
 | W15 | `WeatherForecastCard` | `@glaze/weather-forecast-card` | W | life | 5-Day Forecast — 5-day high/low temperatures and precipitation chance |
-| W16 | `ServerResourceCard` | `@glaze/server-resource-card` | W | ops | Server Resources — Side-by-side CPU, RAM, and Disk rings |
+| W16 | `ServerResourceCard` | `@glaze/server-resource-card` | W | ops | Server Resources — Node name · status · resource usage rings |
 | W17 | `BudgetMeterCard` | `@glaze/budget-meter-card` | W | commerce | Budget Meter — Threshold-aware semantic Meter · category tags |
 | W18 | `PomodoroCard` | `@glaze/pomodoro-card` | W | life | Pomodoro Timer — Live countdown timer · start/reset controls |
 | W19 | `QuickNoteCard` | `@glaze/quick-note-card` | W | life | Quick Note — Editable note area · character count |

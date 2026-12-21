@@ -470,7 +470,7 @@ Cards are specialized Bento components on the same dimension as UI components. I
 | W13 | `CommandLauncherCard` | `@glaze/command-launcher-card` | W | controls | Command Search — Inline fuzzy command filtering and execution |
 | W14 | `FlightRouteCard` | `@glaze/flight-route-card` | W | life | Flight Route — Airport codes · dashed flight path · gate info |
 | W15 | `WeatherForecastCard` | `@glaze/weather-forecast-card` | W | life | 5-Day Forecast — 5-day high/low temperatures and precipitation chance |
-| W16 | `ServerResourceCard` | `@glaze/server-resource-card` | W | ops | Server Resources — Side-by-side CPU, RAM, and Disk rings |
+| W16 | `ServerResourceCard` | `@glaze/server-resource-card` | W | ops | Server Resources — Node name · status · resource usage rings |
 | W17 | `BudgetMeterCard` | `@glaze/budget-meter-card` | W | commerce | Budget Meter — Threshold-aware semantic Meter · category tags |
 | W18 | `PomodoroCard` | `@glaze/pomodoro-card` | W | life | Pomodoro Timer — Live countdown timer · start/reset controls |
 | W19 | `QuickNoteCard` | `@glaze/quick-note-card` | W | life | Quick Note — Editable note area · character count |
@@ -823,11 +823,11 @@ Tabular numeric display that smoothly animates value transitions.
 
 ## KeyValueList — `@glaze/key-value-list`
 
-Key-value property list with copy support and masked secret reveal.
+Key-value property list with copy and masked secrets that can load on demand.
 - Install: `npx shadcn@latest add @glaze/key-value-list`
 - Import: `import { KeyValueList, KeyValueItem, KeyValueLabel, KeyValueValue, KeyValueSecret } from '@/components/ui/key-value-list'`
 - Registry Deps: @glaze/copy-button, @glaze/motion, @glaze/style, @glaze/tile
-- When to use: Read-only property lists for object details, ticket metadata, environment configs, or secrets; Built-in copy action and masked secret reveal (KeyValueSecret)
+- When to use: Read-only property lists for object details, ticket metadata, environment configs, or secrets; Built-in copy action and masked secret reveal (KeyValueSecret), with the plaintext fetched only when revealed
 - Alternatives: Table (Comparing multiple homogeneous records across rows and columns); JsonViewer (Inspecting raw JSON payloads with arbitrary nesting depth)
 
 **KeyValueList Props:**
@@ -838,11 +838,18 @@ Key-value property list with copy support and masked secret reveal.
 - `mono: boolean` = `false` — Uses a monospace font
 
 **KeyValueSecret Props:**
-- `value: string` (required) — Full secret value
-- `visiblePrefix: number` = `8` — Length of the plaintext prefix kept visible
+- `value: string` — Plaintext secret, when it is already on the client
+- `loadValue: () => Promise<string>` — Loads the plaintext on the first reveal or copy; the result is kept until unmount
+- `maskedValue: string` — Text shown while hidden; derived from `value` and `visiblePrefix` when omitted
+- `visiblePrefix: number` = `8` — Length of the plaintext prefix kept visible when the mask is derived from `value`
 - `copyable: boolean` = `true` — Allows copying
+- `revealed: boolean` — Controlled shown state
+- `defaultRevealed: boolean` = `false` — Initial shown state (uncontrolled)
+- `onRevealedChange: (revealed: boolean) => void` — Called when the shown state changes
+- `onLoadError: (error: unknown) => void` — Called when `loadValue` rejects
+- `errorLabel: React.ReactNode` = `'加载失败'` — Text shown when loading fails
 
-**Data Attributes:** `data-layout` (Layout mode (list | grid)), `data-revealed` (Present when a masked secret is revealed)
+**Data Attributes:** `data-layout` (Layout mode (list | grid)), `data-revealed` (Present when a masked secret is revealed), `data-loading` (Present while a masked secret loads its plaintext), `data-error` (Present when loading a masked secret failed)
 
 ## JsonViewer — `@glaze/json-viewer`
 
@@ -1174,22 +1181,27 @@ Date calendar supporting single, multiple, and range selection.
 
 ## CopyButton — `@glaze/copy-button`
 
-Button that copies text to the clipboard with confirmation feedback.
+Button that copies text and shows whether the copy worked.
 - Install: `npx shadcn@latest add @glaze/copy-button`
-- Import: `import { useCopyToClipboard, CopyButton } from '@/components/ui/copy-button'`
+- Import: `import { writeToClipboard, useCopyToClipboard, CopyButton } from '@/components/ui/copy-button'`
 - Registry Deps: @glaze/button
-- When to use: Copy code, tokens, invite links, or IDs with automatic copied-state feedback
+- When to use: Copy code, tokens, invite links, or IDs with automatic copied or failed feedback; Text that has to be fetched from the server on click (pass an async function as value)
 - Alternatives: Button (General non-copy actions); KeyValueList (Displaying and copying multiple key-value fields together)
 
+**useCopyToClipboard Props:**
+- `timeout: number` = `1600` — How long `copied` / `failed` lasts before going back to `idle` (ms)
+
 **CopyButton Props:**
-- `value: string` (required) — Text to copy to the clipboard
+- `value: CopySource` (required) — Text to copy, or a function that returns it (sync or async) when clicked
 - `label: React.ReactNode` = `'复制'` — Default button label (text is hidden when size="icon")
 - `copiedLabel: React.ReactNode` = `'已复制'` — Label after a successful copy
-- `timeout: number` = `1600` — How long the copied state lasts (ms)
-- `icon: React.ReactNode` — Custom icon before copying
-- `onCopied: (value: string) => void` — Called after a successful copy
+- `failedLabel: React.ReactNode` = `'复制失败'` — Label after a failed copy
+- `timeout: number` = `1600` — How long the copied or failed state lasts (ms)
+- `icon: React.ReactNode` — Custom icon in the idle state
+- `onCopied: (text: string) => void` — Called after the text has been written to the clipboard
+- `onCopyError: (error: unknown) => void` — Called when resolving `value` or writing to the clipboard fails
 
-**Data Attributes:** `data-copied` (Present briefly after copying succeeds)
+**Data Attributes:** `data-status` (Copy state (idle | copying | copied | failed))
 
 ## FileUpload — `@glaze/file-upload`
 

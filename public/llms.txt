@@ -37,7 +37,7 @@
 - [EmptyState](/llms/components/empty-state.md): Placeholder view with prompt and actions for empty lists, tables, or chats.
 - [Kbd](/llms/components/kbd.md): Keycap label for displaying keyboard keys and shortcut combinations.
 - [RollingNumber](/llms/components/rolling-number.md): Tabular numeric display that smoothly animates value transitions.
-- [KeyValueList](/llms/components/key-value-list.md): Key-value property list with copy support and masked secret reveal.
+- [KeyValueList](/llms/components/key-value-list.md): Key-value property list with copy and masked secrets that can load on demand.
 - [JsonViewer](/llms/components/json-viewer.md): Structured JSON viewer with syntax coloring, collapse counts, and JSONPath copy.
 
 ## Components — Forms & Inputs
@@ -59,7 +59,7 @@
 - [FieldSet](/llms/components/fieldset.md): Grouped form fields with a shared legend.
 - [Form](/llms/components/form.md): Form wrapper built on TanStack Form with validation and error feedback.
 - [Calendar](/llms/components/calendar.md): Date calendar supporting single, multiple, and range selection.
-- [CopyButton](/llms/components/copy-button.md): Button that copies text to the clipboard with confirmation feedback.
+- [CopyButton](/llms/components/copy-button.md): Button that copies text and shows whether the copy worked.
 - [FileUpload](/llms/components/file-upload.md): File uploader with drag-and-drop, type/size validation, and progress list.
 - [DatePicker](/llms/components/date-picker.md): Popover date and range picker with quick presets.
 - [HoldButton](/llms/components/hold-button.md): Press-and-hold confirmation button to guard destructive actions.

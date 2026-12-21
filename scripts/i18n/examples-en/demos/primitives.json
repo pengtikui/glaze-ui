@@ -175,5 +175,10 @@
   "value={amount} prefix=\"¥\"": "value={amount} prefix=\"$\"",
   "value={amount}\n        prefix=\"¥\"": "value={amount}\n        prefix=\"$\"",
   "深色卡片": "Dark tile",
-  "关闭悬停动效": "Hover motion off"
+  "关闭悬停动效": "Hover motion off",
+  "点开时再取明文": "Fetch the plaintext on reveal",
+  "只传 maskedValue 与 loadValue：首次显示或复制时才请求明文，失败后可重试。": "Pass only maskedValue and loadValue: the plaintext is requested on the first reveal or copy, and can be retried after a failure.",
+  "API 密钥": "API key",
+  "数据库密码": "Database password",
+  "没有查看权限": "Access denied"
 }

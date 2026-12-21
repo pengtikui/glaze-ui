@@ -889,5 +889,9 @@
   "code: 'SZ', name: '华南 · 深圳', value: '97.2万'": "code: 'DE', name: 'Europe · Frankfurt', value: '972K'",
   "name: '亚太 · 新加坡', value: '48.6万'": "name: 'Asia · Singapore', value: '486K'",
   "code: 'US', name: '北美 · 硅谷', value: '29.4万'": "code: 'BR', name: 'S. America · São Paulo', value: '294K'",
-  "已筛选区域：": "Filtered to "
+  "已筛选区域：": "Filtered to ",
+  "8 核 · 32 GB · 上海 A 区": "8 vCPU · 32 GB · New York A",
+  "3 / 8 核": "3 / 8 vCPU",
+  "label: '内存'": "label: 'Memory'",
+  "label: '磁盘'": "label: 'Disk'"
 }
