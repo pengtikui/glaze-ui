@@ -140,7 +140,7 @@ function PlaygroundBody() {
       <Tile tone="white" size="f" className="p-5 justify-start gap-5">
         <div className="grid grid-cols-1 gap-x-6 gap-y-5 md:grid-cols-2">
           <div className="flex flex-col gap-2">
-            <span className="text-[12px] font-semibold text-glaze-n600">{copy.preset}</span>
+            <span className="text-xs font-medium text-glaze-n600">{copy.preset}</span>
             <SegmentedControl
               size="sm"
               value={preset}
@@ -149,11 +149,11 @@ function PlaygroundBody() {
               className="flex-wrap"
               options={(Object.keys(PRESETS) as Preset[]).map((key) => ({ value: key, label: copy.presetLabels[key] }))}
             />
-            <span className="text-[12px] text-glaze-n600">{copy.presetNotes[preset]}</span>
+            <span className="text-xs text-glaze-n600">{copy.presetNotes[preset]}</span>
           </div>
 
           <div className="flex flex-col gap-2">
-            <span className="text-[12px] font-semibold text-glaze-n600">{copy.surface}</span>
+            <span className="text-xs font-medium text-glaze-n600">{copy.surface}</span>
             <SegmentedControl
               size="sm"
               value={surface}
@@ -207,7 +207,7 @@ function PlaygroundBody() {
           </Slider>
         </div>
 
-        <pre className="m-0 overflow-x-auto rounded-control bg-glaze-n25 p-3 font-glaze-mono text-[12px] leading-[1.6] text-glaze-n900">
+        <pre className="m-0 overflow-x-auto rounded-control bg-glaze-n25 p-3 font-glaze-mono text-xs leading-[1.6] text-glaze-n900">
           {snippet}
         </pre>
       </Tile>
@@ -268,7 +268,7 @@ function PlaygroundBody() {
           </pre>
           <div className="not-typeset flex flex-wrap items-center gap-2.5 rounded-inner bg-glaze-n25 p-3.5 text-glaze-n900">
             <StatusPill status="normal">{sample.published}</StatusPill>
-            <code className="font-glaze-mono text-[12px] text-glaze-n600">not-typeset</code>
+            <code className="font-glaze-mono text-xs text-glaze-n600">not-typeset</code>
             <Button size="sm" variant="secondary" className="ml-auto">
               {sample.details}
             </Button>

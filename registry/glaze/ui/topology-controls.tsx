@@ -173,7 +173,7 @@ export function TopologyToolbarSearch({
         placeholder={placeholder}
         aria-label="搜索拓扑节点"
         className={cn(
-          'w-28 bg-transparent px-1.5 text-[12px] text-glaze-n900 placeholder:text-glaze-n500 focus:outline-none sm:w-36',
+          'w-28 bg-transparent px-1.5 text-xs text-glaze-n900 placeholder:text-glaze-n500 focus:outline-none sm:w-36',
           className,
         )}
         {...props}
@@ -183,7 +183,7 @@ export function TopologyToolbarSearch({
           data-slot="topology-toolbar-search-count"
           aria-live="polite"
           className={cn(
-            'shrink-0 px-1 font-glaze-mono text-[12px] tabular-nums',
+            'shrink-0 px-1 font-glaze-mono text-xs tabular-nums',
             matches.length === 0 ? 'text-glaze-coral-700' : 'text-glaze-n600',
           )}
         >
@@ -239,7 +239,7 @@ export function TopologyToolbarStatusFilter({
             aria-pressed={active}
             onClick={() => onValueChange?.(opt.value)}
             className={cn(
-              'inline-flex h-7 shrink-0 cursor-pointer items-center gap-1 rounded-full px-2.5 text-[12px] font-semibold whitespace-nowrap transition-colors',
+              'inline-flex h-7 shrink-0 cursor-pointer items-center gap-1 rounded-full px-2.5 text-xs font-medium whitespace-nowrap transition-colors',
               active
                 ? 'bg-glaze-raised text-glaze-n900 shadow-glaze-subtle'
                 : 'text-glaze-n700 hover:text-glaze-n900',
@@ -405,7 +405,7 @@ export function TopologyToolbarZoom({ className, ...props }: React.ComponentProp
         size="sm"
         tooltip="恢复 100%"
         aria-label="恢复 100% 缩放"
-        className="w-12 px-0 font-glaze-mono text-[12px] tabular-nums"
+        className="w-12 px-0 font-glaze-mono text-xs tabular-nums"
         onClick={() => void zoomTo(1, { duration: 180 })}
       >
         {Math.round(zoom * 100)}%
@@ -441,7 +441,7 @@ export function TopologyLegend({
       data-slot="topology-legend"
       position={position}
       className={cn(
-        '!m-3 flex max-w-[calc(100%-24px)] flex-wrap items-center gap-x-3 gap-y-1 rounded-inner border border-glaze-n100 bg-glaze-n0/95 px-3 py-1.5 text-[12px] font-medium text-glaze-n700 shadow-glaze-overlay sm:rounded-full sm:px-3.5 sm:py-2',
+        '!m-3 flex max-w-[calc(100%-24px)] flex-wrap items-center gap-x-3 gap-y-1 rounded-inner border border-glaze-n100 bg-glaze-n0/95 px-3 py-1.5 text-xs font-medium text-glaze-n700 shadow-glaze-overlay sm:rounded-full sm:px-3.5 sm:py-2',
         className,
       )}
       {...props}
@@ -491,7 +491,7 @@ export function TopologyLegendItem({
       ) : (
         <span
           className="h-2 w-2 shrink-0 rounded-full"
-          style={{ backgroundColor: color ?? 'var(--glaze-periwinkle-500)' }}
+          style={{ backgroundColor: color ?? 'var(--glaze-accent-500)' }}
         />
       )}
       <span>{children}</span>

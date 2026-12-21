@@ -46,8 +46,8 @@ export function OtpVerifyCard({
             <ShieldCheck size={18} weight="fill" />
           </ItemIcon>
           <div className="flex flex-col">
-            <span className="font-glaze-display text-[17px] font-semibold">{title}</span>
-            <span className="text-[12px]" style={{ color: theme.soft }}>
+            <span className="font-glaze-display text-base font-semibold">{title}</span>
+            <span className="text-xs" style={{ color: theme.soft }}>
               {subtitle}
             </span>
           </div>

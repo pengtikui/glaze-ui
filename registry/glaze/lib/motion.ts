@@ -126,14 +126,17 @@ export const MOTION_TOKENS = [
 export const POPUP_SURFACE =
   'rounded-overlay border border-glaze-n100 bg-glaze-n0 shadow-glaze-overlay outline-none'
 
-export const PILL_CONTROL =
-  'rounded-full border-0 outline-none transition-[background-color,box-shadow,color] duration-200 ease-[cubic-bezier(0.22,1,0.36,1)]'
+/** Single-line fields (Input, Select, Combobox, DatePicker, NumberField): 10px corners, 40px tall. */
+export const FIELD_CONTROL =
+  'rounded-control border-0 outline-none transition-[background-color,box-shadow,color] duration-200 ease-[cubic-bezier(0.22,1,0.36,1)]'
 
 export const BOX_CONTROL =
   'rounded-inner border-0 outline-none transition-[background-color,box-shadow,color] duration-200 ease-[cubic-bezier(0.22,1,0.36,1)]'
 
+/** Field fill for white cards: a soft tint with a hairline; turns white with an accent ring on focus. */
 export const CONTROL_SOFT =
-  'bg-glaze-n25 hover:bg-glaze-n150 focus:bg-glaze-n0 focus:ring-2 focus:ring-inset focus:ring-glaze-periwinkle-500 focus-within:bg-glaze-n0 focus-within:ring-2 focus-within:ring-inset focus-within:ring-glaze-periwinkle-500 data-popup-open:bg-glaze-n0 data-popup-open:ring-2 data-popup-open:ring-inset data-popup-open:ring-glaze-periwinkle-500'
+  'bg-glaze-n25 ring-1 ring-inset ring-glaze-n150 hover:bg-glaze-n50 focus:bg-glaze-n0 focus:ring-2 focus:ring-glaze-accent-500 focus-within:bg-glaze-n0 focus-within:ring-2 focus-within:ring-glaze-accent-500 data-popup-open:bg-glaze-n0 data-popup-open:ring-2 data-popup-open:ring-glaze-accent-500'
 
+/** Field fill for the page background and tinted cards. */
 export const CONTROL_WHITE =
-  'bg-glaze-n0 hover:bg-glaze-n25 focus:ring-2 focus:ring-inset focus:ring-glaze-periwinkle-500 focus-within:ring-2 focus-within:ring-inset focus-within:ring-glaze-periwinkle-500 data-popup-open:ring-2 data-popup-open:ring-inset data-popup-open:ring-glaze-periwinkle-500'
+  'bg-glaze-n0 ring-1 ring-inset ring-glaze-n150 hover:bg-glaze-n25 focus:ring-2 focus:ring-glaze-accent-500 focus-within:ring-2 focus-within:ring-glaze-accent-500 data-popup-open:ring-2 data-popup-open:ring-glaze-accent-500'

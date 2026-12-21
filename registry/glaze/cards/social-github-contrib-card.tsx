@@ -122,14 +122,14 @@ export function SocialGithubContribCard({
                 href={href ?? `https://github.com/${username}`}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="truncate font-glaze-mono text-[14px] font-semibold no-underline hover:underline"
+                className="truncate font-glaze-mono text-sm font-semibold no-underline hover:underline"
                 style={{ color: theme.ink }}
               >
                 github.com/{username}
               </a>
             </div>
             {subtitle && (
-              <div className="truncate text-[12px]" style={{ color: theme.soft }}>
+              <div className="truncate text-xs" style={{ color: theme.soft }}>
                 {subtitle}
               </div>
             )}
@@ -138,7 +138,7 @@ export function SocialGithubContribCard({
 
         <div className="flex shrink-0 items-center gap-1.5">
           <span
-            className="hidden items-center gap-1 rounded-full px-2.5 py-1 font-glaze-mono text-[12px] font-semibold sm:inline-flex"
+            className="hidden items-center gap-1 rounded-full px-2.5 py-1 font-glaze-mono text-xs font-medium sm:inline-flex"
             style={{ backgroundColor: chipBg, color: theme.ink }}
           >
             <Star size={14} weight="fill" style={{ color: HUE_PALETTES.peach[500] }} />
@@ -149,7 +149,7 @@ export function SocialGithubContribCard({
             type="button"
             onClick={handleFollow}
             aria-pressed={following}
-            className={`inline-flex h-7 cursor-pointer items-center gap-1 rounded-full px-3 text-[12px] font-semibold whitespace-nowrap glaze-focus ${PRESS_CLASS}`}
+            className={`inline-flex h-7 cursor-pointer items-center gap-1 rounded-full px-3 text-xs font-medium whitespace-nowrap glaze-focus ${PRESS_CLASS}`}
             style={{
               backgroundColor: following ? chipBg : theme.ink,
               color: following ? theme.ink : theme.onInk,
@@ -176,7 +176,7 @@ export function SocialGithubContribCard({
       </div>
 
       <div className="flex flex-wrap items-center justify-between gap-2">
-        <div className="flex items-center gap-3 font-glaze-mono text-[12px] font-semibold">
+        <div className="flex items-center gap-3 font-glaze-mono text-xs font-medium">
           <span className="inline-flex items-center gap-1" style={{ color: theme.ink }}>
             <GitCommit size={14} weight="bold" style={{ color: HUE_PALETTES.mint[500] }} />
             <span>{totalCommits} 次提交</span>
@@ -202,7 +202,7 @@ export function SocialGithubContribCard({
                 />
               ))}
             </div>
-            <span className="font-glaze-mono text-[12px] font-semibold" style={{ color: theme.soft }}>
+            <span className="font-glaze-mono text-xs font-medium" style={{ color: theme.soft }}>
               {languages[0].name} {languages[0].percent}%
             </span>
           </div>

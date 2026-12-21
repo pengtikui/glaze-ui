@@ -153,11 +153,11 @@ export function LiveLogCard({
             mode={isPaused ? 'static' : 'ripple'}
             size="sm"
           />
-          <span className="truncate font-glaze-display text-[17px] font-semibold text-(--tile-ink)">
+          <span className="truncate font-glaze-display text-base font-semibold text-(--tile-ink)">
             {title}
           </span>
           {service && (
-            <span className="truncate font-glaze-mono text-[12px] text-(--tile-soft)">
+            <span className="truncate font-glaze-mono text-xs text-(--tile-soft)">
               {service}
             </span>
           )}
@@ -195,7 +195,7 @@ export function LiveLogCard({
               type="button"
               aria-pressed={isActive}
               onClick={() => handleLevelChange(opt.value)}
-              className="inline-flex cursor-pointer items-center gap-1.5 rounded-full px-2.5 py-1 font-glaze-mono text-[11px] font-semibold transition-colors duration-150 outline-none focus-visible:ring-2 focus-visible:ring-glaze-periwinkle-500"
+              className="inline-flex cursor-pointer items-center gap-1.5 rounded-full px-2.5 py-1 font-glaze-mono text-2xs font-medium transition-colors duration-150 outline-none focus-visible:ring-2 focus-visible:ring-glaze-accent-500"
               style={{
                 backgroundColor: isActive
                   ? theme.ink
@@ -213,11 +213,11 @@ export function LiveLogCard({
       </div>
 
       <div
-        className="flex min-h-0 flex-1 flex-col gap-1.5 overflow-y-auto rounded-inner p-3 font-glaze-mono text-[12px] leading-relaxed"
+        className="flex min-h-0 flex-1 flex-col gap-1.5 overflow-y-auto rounded-inner p-3 font-glaze-mono text-xs leading-relaxed"
         style={{ backgroundColor: streamBg }}
       >
         {filteredEntries.length === 0 ? (
-          <div className="flex flex-1 items-center justify-center py-6 text-[12px] text-(--tile-soft)">
+          <div className="flex flex-1 items-center justify-center py-6 text-xs text-(--tile-soft)">
             暂无日志
           </div>
         ) : (
@@ -229,19 +229,19 @@ export function LiveLogCard({
             return (
               <div key={entry.id} className="flex items-baseline gap-2">
                 <span
-                  className="shrink-0 text-[11px] tabular-nums"
+                  className="shrink-0 text-2xs tabular-nums"
                   style={{ color: alpha(theme.soft, 80) }}
                 >
                   {entry.time}
                 </span>
                 <span
-                  className="w-12 shrink-0 rounded-[6px] py-0.5 text-center text-[10px] leading-none font-bold"
+                  className="w-12 shrink-0 rounded-[6px] py-0.5 text-center text-2xs leading-none font-semibold"
                   style={{ backgroundColor: badgeBg, color: badgeColor }}
                 >
                   {meta.label}
                 </span>
                 {entry.source && (
-                  <span className="shrink-0 text-[11px] text-(--tile-soft)">
+                  <span className="shrink-0 text-2xs text-(--tile-soft)">
                     [{entry.source}]
                   </span>
                 )}

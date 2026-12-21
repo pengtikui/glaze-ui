@@ -326,7 +326,7 @@ export function SettingsIntegrationsBlock({
       <div className="flex flex-wrap items-end justify-between gap-4">
         <div className="min-w-0">
           <div className="flex flex-wrap items-center gap-2.5">
-            <h2 className="m-0 font-glaze-display text-[22px] leading-7 font-semibold text-glaze-n900">
+            <h2 className="m-0 font-glaze-display text-xl font-semibold text-glaze-n900">
               {title}
             </h2>
             <StatusPill status="normal" size="sm">
@@ -334,7 +334,7 @@ export function SettingsIntegrationsBlock({
             </StatusPill>
           </div>
           {subtitle && (
-            <p className="m-0 mt-1 text-[14px] leading-5 text-glaze-n600">{subtitle}</p>
+            <p className="m-0 mt-1 text-sm text-glaze-n600">{subtitle}</p>
           )}
         </div>
 
@@ -368,7 +368,7 @@ export function SettingsIntegrationsBlock({
 
         {filteredItems.length === 0 ? (
           <Tile size="f" tone="white" className="items-center justify-center gap-3 py-12 text-center">
-            <div className="text-[14px] text-glaze-n600">未找到匹配的集成应用</div>
+            <div className="text-sm text-glaze-n600">未找到匹配的集成应用</div>
             <Button
               size="sm"
               variant="secondary"
@@ -413,14 +413,14 @@ export function SettingsIntegrationsBlock({
 
                   <div className="flex min-w-0 flex-col gap-1.5">
                     <div className="flex items-center gap-2">
-                      <span className="truncate font-glaze-display text-[17px] font-semibold text-glaze-n900">
+                      <span className="truncate font-glaze-display text-base font-semibold text-glaze-n900">
                         {item.name}
                       </span>
                       <HueTag hue={catMeta.hue} size="xs">
                         {catMeta.label}
                       </HueTag>
                     </div>
-                    <p className="m-0 line-clamp-2 text-[13px] leading-5 text-glaze-n600">
+                    <p className="m-0 line-clamp-2 text-sm text-glaze-n600">
                       {item.summary}
                     </p>
                   </div>
@@ -430,7 +430,7 @@ export function SettingsIntegrationsBlock({
                       <StatusPill status={item.enabled ? 'normal' : 'disabled'} size="sm">
                         {item.enabled ? '已连接' : '未连接'}
                       </StatusPill>
-                      <span className="truncate text-[12px] text-glaze-n500">
+                      <span className="truncate text-xs text-glaze-n500">
                         {item.lastSynced}
                       </span>
                     </div>
@@ -464,7 +464,7 @@ export function SettingsIntegrationsBlock({
           <form onSubmit={handleSaveConfig}>
             <DialogBody className="flex flex-col gap-4">
               <div className="flex flex-col gap-1.5">
-                <label className="text-[13px] font-semibold text-glaze-n700" htmlFor="integration-endpoint">
+                <label className="text-sm font-medium text-glaze-n700" htmlFor="integration-endpoint">
                   接口地址
                 </label>
                 <Input
@@ -479,7 +479,7 @@ export function SettingsIntegrationsBlock({
               </div>
 
               <div className="flex flex-col gap-1.5">
-                <label className="text-[13px] font-semibold text-glaze-n700" htmlFor="integration-token">
+                <label className="text-sm font-medium text-glaze-n700" htmlFor="integration-token">
                   访问凭证
                 </label>
                 <Input
@@ -495,7 +495,7 @@ export function SettingsIntegrationsBlock({
               </div>
 
               <div className="flex flex-col gap-1.5">
-                <span className="text-[13px] font-semibold text-glaze-n700">目标环境</span>
+                <span className="text-sm font-medium text-glaze-n700">目标环境</span>
                 <Select
                   items={ENV_OPTIONS}
                   value={draftConfig.environment}
@@ -526,7 +526,7 @@ export function SettingsIntegrationsBlock({
                     setDraftConfig((prev) => ({ ...prev, realtimeSync: Boolean(checked) }))
                   }
                 />
-                <span className="text-[13px] font-medium text-glaze-n900">
+                <span className="text-sm font-medium text-glaze-n900">
                   开启实时事件同步与失败自动告警
                 </span>
               </label>

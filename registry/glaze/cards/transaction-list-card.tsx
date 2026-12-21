@@ -65,8 +65,8 @@ export function TransactionListCard({
   return (
     <Tile size={size} tone={tone} className={cn('justify-start gap-3', className)} data-slot="transaction-list-card" {...props}>
       <div className="flex items-baseline justify-between gap-2">
-        <span className="truncate font-glaze-display text-[17px] font-semibold">{title}</span>
-        <span className="shrink-0 text-[12px]" style={{ color: theme.soft }}>
+        <span className="truncate font-glaze-display text-base font-semibold">{title}</span>
+        <span className="shrink-0 text-xs" style={{ color: theme.soft }}>
           {subtitle ?? `近 ${rows.length} 笔`}
         </span>
       </div>
@@ -92,19 +92,19 @@ export function TransactionListCard({
                 <TypeIcon size={16} weight="bold" />
               </span>
               <span className="flex min-w-0 flex-1 flex-col text-left">
-                <span className="truncate text-[14px] leading-5 font-semibold">{tx.title}</span>
-                <span className="truncate text-[12px] leading-4" style={{ color: theme.soft }}>
+                <span className="truncate text-sm font-semibold">{tx.title}</span>
+                <span className="truncate text-xs" style={{ color: theme.soft }}>
                   {tx.sub}
                 </span>
               </span>
               <span className="flex shrink-0 flex-col items-end">
                 <span
-                  className="font-glaze-display text-[14px] leading-5 font-semibold whitespace-nowrap tabular-nums"
+                  className="font-glaze-display text-sm font-semibold whitespace-nowrap tabular-nums"
                   style={{ color: inflow ? upInk : downInk }}
                 >
                   {tx.amount}
                 </span>
-                <span className="text-[12px] leading-4 whitespace-nowrap" style={{ color: theme.soft }}>
+                <span className="text-xs whitespace-nowrap" style={{ color: theme.soft }}>
                   {tx.time}
                 </span>
               </span>
@@ -125,7 +125,7 @@ export function TransactionListCard({
                   className={cn(
                     '-mx-2 flex w-[calc(100%+16px)] cursor-pointer items-center gap-2.5 rounded-control border-0 bg-transparent px-2 py-1.5 text-inherit outline-none',
                     'transition-colors duration-150 ease-[cubic-bezier(0.2,0,0,1)] motion-reduce:transition-none',
-                    'hover:bg-(--tx-hover) focus-visible:ring-2 focus-visible:ring-glaze-periwinkle-500',
+                    'hover:bg-(--tx-hover) focus-visible:ring-2 focus-visible:ring-glaze-accent-500',
                   )}
                   style={
                     {

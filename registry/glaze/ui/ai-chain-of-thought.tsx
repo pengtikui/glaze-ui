@@ -28,6 +28,7 @@ const SEARCH_RESULT_HUE: Record<Hue, string> = {
   lemon: 'bg-glaze-lemon-100 text-glaze-lemon-700',
   aqua: 'bg-glaze-aqua-100 text-glaze-aqua-700',
   periwinkle: 'bg-glaze-periwinkle-100 text-glaze-periwinkle-700',
+  accent: 'bg-glaze-accent-100 text-glaze-accent-700',
   coral: 'bg-glaze-coral-100 text-glaze-coral-700',
 }
 
@@ -68,10 +69,10 @@ export function AiChainOfThoughtHeader({
       {...props}
     >
       <div className="flex min-w-0 items-center gap-2">
-        <span className="inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-glaze-periwinkle-100 text-glaze-periwinkle-700">
+        <span className="inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-glaze-accent-100 text-glaze-accent-700">
           <Path size={14} weight="bold" />
         </span>
-        <span className="truncate text-[14px] font-bold text-glaze-n900">{children}</span>
+        <span className="truncate text-sm font-semibold text-glaze-n900">{children}</span>
         {badge}
       </div>
       <CaretDown
@@ -123,7 +124,7 @@ export function AiChainOfThoughtStep({
         size={15}
         weight="bold"
         className="animate-spin"
-        style={{ color: HUE_PALETTES.periwinkle[500] }}
+        style={{ color: HUE_PALETTES.accent[500] }}
       />
     ) : status === 'error' ? (
       <WarningCircle size={15} weight="fill" style={{ color: SEMANTIC_TOKENS.error.dot }} />
@@ -155,18 +156,18 @@ export function AiChainOfThoughtStep({
         <div className="flex items-center justify-between gap-2">
           <span
             className={cn(
-              'text-[14px] font-semibold text-glaze-n900',
+              'text-sm font-semibold text-glaze-n900',
               status === 'active' && 'animate-glaze-shimmer',
             )}
           >
             {label}
           </span>
           {duration && (
-            <span className="shrink-0 font-glaze-mono text-[12px] text-glaze-n600">{duration}</span>
+            <span className="shrink-0 font-glaze-mono text-xs text-glaze-n600">{duration}</span>
           )}
         </div>
         {description && (
-          <p className="m-0 text-[12px] leading-relaxed text-glaze-n600">{description}</p>
+          <p className="m-0 text-xs leading-relaxed text-glaze-n600">{description}</p>
         )}
         {children && <div className="mt-1">{children}</div>}
       </div>
@@ -203,7 +204,7 @@ export function AiChainOfThoughtSearchResult({
       target="_blank"
       rel="noopener noreferrer"
       className={cn(
-        'inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 text-[12px] font-semibold no-underline transition-opacity hover:opacity-80',
+        'inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 text-xs font-medium no-underline transition-opacity hover:opacity-80',
         SEARCH_RESULT_HUE[hue],
         className,
       )}

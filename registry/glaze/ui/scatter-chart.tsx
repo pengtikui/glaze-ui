@@ -131,7 +131,7 @@ export function ScatterChart({
         )}
 
         {showGrid && (
-          <CartesianGrid stroke={theme.gridColor} strokeDasharray="3 4" />
+          <CartesianGrid stroke={theme.gridColor} />
         )}
         {showXAxis && (
           <XAxis

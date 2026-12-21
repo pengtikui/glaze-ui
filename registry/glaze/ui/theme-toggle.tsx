@@ -51,7 +51,7 @@ export function ThemeToggle({
         role="radiogroup"
         aria-label="主题"
         className={cn(
-          'inline-flex shrink-0 items-center gap-0.5 rounded-full bg-glaze-n50 p-1',
+          'inline-flex shrink-0 items-center gap-0.5 rounded-control bg-glaze-n50 p-1',
           className,
         )}
         {...props}
@@ -68,10 +68,10 @@ export function ThemeToggle({
               title={label}
               onClick={() => change(value)}
               className={cn(
-                'inline-flex cursor-pointer items-center justify-center gap-1.5 rounded-full font-semibold whitespace-nowrap outline-none select-none',
+                'inline-flex cursor-pointer items-center justify-center gap-1.5 rounded-thumb font-medium whitespace-nowrap outline-none select-none',
                 'transition-[background-color,color,box-shadow] duration-200 ease-[cubic-bezier(0.22,1,0.36,1)]',
-                'focus-visible:ring-2 focus-visible:ring-glaze-periwinkle-500',
-                size === 'sm' ? 'h-7 text-[12px]' : 'h-9 text-[14px]',
+                'focus-visible:ring-2 focus-visible:ring-glaze-accent-500',
+                size === 'sm' ? 'h-7 text-xs' : 'h-9 text-sm',
                 showLabels
                   ? size === 'sm'
                     ? 'px-2.5'
@@ -109,7 +109,7 @@ export function ThemeToggle({
       onClick={() => change(nextTheme)}
       className={cn(
         'relative inline-flex shrink-0 cursor-pointer items-center justify-center rounded-full bg-glaze-n50 text-glaze-n900 outline-none select-none hover:bg-glaze-n100',
-        'focus-visible:ring-2 focus-visible:ring-glaze-periwinkle-500 focus-visible:ring-offset-2',
+        'focus-visible:ring-2 focus-visible:ring-glaze-accent-500 focus-visible:ring-offset-2',
         PRESS_CLASS,
         size === 'sm' ? 'h-8 w-8' : 'h-10 w-10',
         className,

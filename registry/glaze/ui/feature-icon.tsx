@@ -178,7 +178,7 @@ export function FeatureIcon({
       {count !== undefined && count > 0 && (
         <span
           data-slot="feature-icon-count"
-          className="glaze-on-dark absolute -top-1.5 -right-1.5 inline-flex h-5 min-w-5 items-center justify-center rounded-full bg-glaze-coral-500 px-1.5 text-[12px] leading-4 font-semibold text-glaze-n0 tabular-nums"
+          className="glaze-on-dark absolute -top-1.5 -right-1.5 inline-flex h-5 min-w-5 items-center justify-center rounded-full bg-glaze-coral-500 px-1.5 text-xs font-medium text-glaze-n0 tabular-nums"
           style={{ boxShadow: `0 0 0 2px ${ringColor}` }}
         >
           {count > 99 ? '99+' : count}

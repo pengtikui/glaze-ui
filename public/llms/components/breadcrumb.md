@@ -91,7 +91,7 @@ export function BreadcrumbList({ className, ...props }: React.ComponentProps<'ol
     <ol
       data-slot="breadcrumb-list"
       className={cn(
-        'm-0 flex flex-wrap items-center gap-1.5 p-0 text-[14px] leading-5 text-glaze-n600 list-none',
+        'm-0 flex flex-wrap items-center gap-1.5 p-0 text-sm text-glaze-n600 list-none',
         className,
       )}
       {...props}
@@ -119,7 +119,7 @@ export function BreadcrumbLink({ render, className, ...props }: BreadcrumbLinkPr
     props: {
       'data-slot': 'breadcrumb-link',
       className: cn(
-        'inline-flex cursor-pointer items-center gap-1.5 truncate font-medium text-glaze-n600 no-underline transition-colors duration-150 outline-none hover:text-glaze-n900 focus-visible:rounded-full focus-visible:ring-2 focus-visible:ring-glaze-periwinkle-500',
+        'inline-flex cursor-pointer items-center gap-1.5 truncate font-medium text-glaze-n600 no-underline transition-colors duration-150 outline-none hover:text-glaze-n900 focus-visible:rounded-full focus-visible:ring-2 focus-visible:ring-glaze-accent-500',
         className,
       ),
       ...props,

@@ -173,10 +173,10 @@ export function HomelabDemoPage() {
     <div className="flex flex-col gap-8">
       <header className="flex flex-wrap items-end justify-between gap-4">
         <div className="flex flex-col gap-2">
-          <h1 className="m-0 font-glaze-display text-[32px] leading-[36px] font-semibold tracking-[-0.015em] text-glaze-sky-900 sm:text-[38px] sm:leading-[46px]">
+          <h1 className="m-0 font-glaze-display text-3xl font-semibold tracking-tight text-glaze-sky-900 sm:text-4xl sm:leading-11.5">
             晚上好，内网一切正常
           </h1>
-          <p className="m-0 text-[15px] leading-[24px] text-glaze-n700">
+          <p className="m-0 text-base text-glaze-n700">
             3 台物理主机 · 14 个在线容器 · 今日广告拦截 12,480 次
           </p>
         </div>

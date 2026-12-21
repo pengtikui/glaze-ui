@@ -26,12 +26,12 @@ export function BudgetMeterCard({
   return (
     <Tile size={size} tone={tone} className={cn('justify-between', className)} data-slot="budget-meter-card" {...props}>
       <div className="flex items-baseline justify-between">
-        <span className="text-[14px] font-semibold" style={{ color: theme.soft }}>
+        <span className="text-sm font-semibold" style={{ color: theme.soft }}>
           {label}
         </span>
-        <div className="font-glaze-display text-[22px] font-semibold">
+        <div className="font-glaze-display text-xl font-semibold">
           ¥{spent.toLocaleString()}{' '}
-          <span className="text-[14px] font-medium text-glaze-n500">
+          <span className="text-sm font-medium text-glaze-n500">
             / ¥{budget.toLocaleString()}
           </span>
         </div>

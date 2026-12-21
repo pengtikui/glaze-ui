@@ -110,7 +110,7 @@ import * as React from 'react'
 import { NumberField as BaseNumberField } from '@base-ui/react/number-field'
 import { Minus, Plus } from '@phosphor-icons/react'
 import { cn } from 'cn'
-import { CONTROL_SOFT, CONTROL_WHITE, PILL_CONTROL, PRESS_CLASS } from '@/lib/motion'
+import { CONTROL_SOFT, CONTROL_WHITE, FIELD_CONTROL, PRESS_CLASS } from '@/lib/motion'
 
 export interface NumberFieldProps
   extends Omit<React.ComponentProps<typeof BaseNumberField.Root>, 'className'> {
@@ -184,7 +184,7 @@ export function NumberFieldLabel({ className, ...props }: React.ComponentProps<'
   return (
     <label
       data-slot="number-field-label"
-      className={cn('text-[14px] font-semibold text-glaze-n900', className)}
+      className={cn('text-sm font-semibold text-glaze-n900', className)}
       {...props}
     />
   )
@@ -200,8 +200,8 @@ export function NumberFieldGroup({ surface = 'soft', className, ...props }: Numb
     <BaseNumberField.Group
       data-slot="number-field-group"
       className={cn(
-        'inline-flex h-11 items-center p-1',
-        PILL_CONTROL,
+        'inline-flex h-10 items-center p-1',
+        FIELD_CONTROL,
         surface === 'white' ? CONTROL_WHITE : CONTROL_SOFT,
         className,
       )}
@@ -218,7 +218,7 @@ export function NumberFieldInput({
     <BaseNumberField.Input
       data-slot="number-field-input"
       className={cn(
-        'w-full max-w-20 min-w-10 bg-transparent text-center font-glaze-display text-[15px] font-bold text-glaze-n900 tabular-nums outline-none',
+        'w-full max-w-20 min-w-10 bg-transparent text-center font-glaze-display text-base font-semibold text-glaze-n900 tabular-nums outline-none',
         className,
       )}
       {...props}
@@ -230,14 +230,14 @@ export function NumberFieldUnit({ className, ...props }: React.ComponentProps<'s
   return (
     <span
       data-slot="number-field-unit"
-      className={cn('shrink-0 text-[12px] font-medium text-glaze-n600', className)}
+      className={cn('shrink-0 text-xs font-medium text-glaze-n600', className)}
       {...props}
     />
   )
 }
 
 const STEP_BUTTON =
-  'inline-flex h-9 w-9 shrink-0 cursor-pointer items-center justify-center rounded-full bg-glaze-raised text-glaze-n900 shadow-glaze-subtle hover:bg-glaze-n50 disabled:opacity-40'
+  'inline-flex h-8 w-8 shrink-0 cursor-pointer items-center justify-center rounded-thumb bg-glaze-raised text-glaze-n900 shadow-glaze-subtle hover:bg-glaze-n50 disabled:opacity-40'
 
 export function NumberFieldDecrement({
   className,

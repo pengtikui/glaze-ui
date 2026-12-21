@@ -48,11 +48,11 @@ export function ProgressCard({
       {...props}
     >
       <div className="flex items-center justify-between gap-2">
-        <span className="truncate text-[14px] font-medium" style={{ color: theme.soft }}>
+        <span className="truncate text-sm font-medium" style={{ color: theme.soft }}>
           {label}
         </span>
         {isQuotaMode && (
-          <span className="shrink-0 text-[12px] font-semibold tabular-nums" style={{ color: theme.accent }}>
+          <span className="shrink-0 text-xs font-medium tabular-nums" style={{ color: theme.accent }}>
             {computedPct}%
           </span>
         )}
@@ -60,27 +60,27 @@ export function ProgressCard({
 
       {isQuotaMode ? (
         <div className="flex flex-wrap items-baseline gap-1.5">
-          <span className="font-glaze-display text-[32px] leading-none font-bold tabular-nums">
+          <span className="font-glaze-display text-3xl leading-none font-bold tabular-nums">
             {used.toLocaleString()}
           </span>
-          <span className="text-[14px] font-medium whitespace-nowrap" style={{ color: theme.soft }}>
+          <span className="text-sm font-medium whitespace-nowrap" style={{ color: theme.soft }}>
             / {total.toLocaleString()}
             {unit ? ` ${unit}` : ''}
           </span>
         </div>
       ) : (
         <div className="flex items-baseline gap-1">
-          <span className="font-glaze-display text-[48px] leading-[50px] font-bold tracking-[-0.03em] tabular-nums">
+          <span className="font-glaze-display text-5xl leading-12.5 font-bold tracking-tight tabular-nums">
             {computedPct}
           </span>
-          <span className="text-[17px] font-bold">%</span>
+          <span className="text-base font-semibold">%</span>
         </div>
       )}
 
       <div className="flex flex-col gap-2">
         <Progress value={computedPct} size="md" />
         {description && (
-          <span className="truncate text-[13px]" style={{ color: theme.soft }}>
+          <span className="truncate text-sm" style={{ color: theme.soft }}>
             {description}
           </span>
         )}

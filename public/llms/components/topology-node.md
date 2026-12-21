@@ -418,7 +418,7 @@ export function TopologyNodeTitle({ className, ...props }: React.ComponentProps<
       data-slot="topology-node-title"
       className={cn(
         'truncate font-semibold leading-tight',
-        compact ? 'text-[12px]' : 'text-[14px]',
+        compact ? 'text-xs' : 'text-sm',
         className,
       )}
       {...props}
@@ -431,7 +431,7 @@ export function TopologyNodeDescription({ className, ...props }: React.Component
     <div
       data-slot="topology-node-description"
       className={cn(
-        'mt-0.5 truncate font-glaze-mono text-[12px] leading-4 text-(--topology-node-soft)',
+        'mt-0.5 truncate font-glaze-mono text-xs text-(--topology-node-soft)',
         className,
       )}
       {...props}
@@ -502,7 +502,7 @@ export function TopologyNodeMetric({
     >
       <span
         className={cn(
-          'truncate text-[12px] leading-4 font-medium',
+          'truncate text-xs font-medium',
           dark ? 'text-(--topology-node-soft)' : 'text-glaze-n500',
         )}
       >
@@ -510,7 +510,7 @@ export function TopologyNodeMetric({
       </span>
       <span
         className={cn(
-          'truncate font-glaze-mono text-[12px] leading-4.5 font-semibold',
+          'truncate font-glaze-mono text-xs leading-4.5 font-medium',
           status
             ? 'text-(--topology-node-metric-ink)'
             : dark
@@ -541,7 +541,7 @@ export function TopologyNodeBadge({ className, ...props }: React.ComponentProps<
     <span
       data-slot="topology-node-badge"
       className={cn(
-        'inline-flex items-center rounded-full px-2 py-0.5 font-glaze-mono text-[12px] font-semibold',
+        'inline-flex items-center rounded-full px-2 py-0.5 font-glaze-mono text-xs font-medium',
         dark ? 'bg-glaze-n0/14 text-(--topology-node-ink)' : 'bg-glaze-n50 text-glaze-n700',
         className,
       )}

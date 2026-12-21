@@ -261,7 +261,7 @@ export function DataManagementBlock({
           header: '编号',
           meta: { label: '编号' },
           cell: (c) => (
-            <span className="font-glaze-mono text-[12px] font-semibold text-glaze-periwinkle-700">
+            <span className="font-glaze-mono text-xs font-medium text-glaze-periwinkle-700">
               {c.getValue()}
             </span>
           ),
@@ -370,7 +370,7 @@ export function DataManagementBlock({
           <div className="flex flex-col gap-0.5">
             <DataTableTitle>{title}</DataTableTitle>
             {subtitle && (
-              <span className="text-[13px] leading-[18px] text-glaze-n600">{subtitle}</span>
+              <span className="text-sm leading-4.5 text-glaze-n600">{subtitle}</span>
             )}
           </div>
           <DataTableActions>
@@ -429,15 +429,15 @@ export function DataManagementBlock({
               <div className="flex flex-col gap-4">
                 <div className="flex items-center justify-between rounded-inner bg-glaze-n25 p-4">
                   <div>
-                    <div className="text-[12px] leading-[16px] text-glaze-n600">合同金额</div>
-                    <div className="mt-1 font-glaze-display text-[22px] leading-[28px] font-semibold text-glaze-sky-900">
+                    <div className="text-xs text-glaze-n600">合同金额</div>
+                    <div className="mt-1 font-glaze-display text-xl font-semibold text-glaze-sky-900">
                       {inspectRow.amount}
                     </div>
                   </div>
                   <StatusPill status={inspectRow.status}>{inspectRow.statusLabel}</StatusPill>
                 </div>
 
-                <div className="grid grid-cols-2 gap-3 text-[14px] leading-[20px]">
+                <div className="grid grid-cols-2 gap-3 text-sm">
                   <div className="rounded-inner bg-glaze-n25 p-3.5">
                     <div className="text-glaze-n600">负责人</div>
                     <div className="mt-1 font-bold text-glaze-n900">{inspectRow.owner}</div>

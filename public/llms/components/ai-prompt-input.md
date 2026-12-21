@@ -86,7 +86,7 @@ Extends: `React.ComponentProps<'button'>`
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
 | `active?` | `boolean` | `false` | — |
-| `hue?` | `Hue` | `'periwinkle'` | — |
+| `hue?` | `Hue` | `'accent'` | — |
 | `icon?` | `React.ReactNode` | — | — |
 
 ### AiPromptInputSubmit
@@ -171,6 +171,7 @@ const ACTIVE_HUE: Record<Hue, string> = {
   lemon: 'bg-glaze-lemon-100 text-glaze-lemon-700',
   aqua: 'bg-glaze-aqua-100 text-glaze-aqua-700',
   periwinkle: 'bg-glaze-periwinkle-100 text-glaze-periwinkle-700',
+  accent: 'bg-glaze-accent-100 text-glaze-accent-700',
   coral: 'bg-glaze-coral-100 text-glaze-coral-700',
 }
 
@@ -183,6 +184,7 @@ const ATTACHMENT_HUE: Record<Hue, string> = {
   lemon: 'bg-glaze-lemon-50 text-glaze-lemon-900',
   aqua: 'bg-glaze-aqua-50 text-glaze-aqua-900',
   periwinkle: 'bg-glaze-periwinkle-50 text-glaze-periwinkle-900',
+  accent: 'bg-glaze-accent-50 text-glaze-accent-900',
   coral: 'bg-glaze-coral-50 text-glaze-coral-900',
 }
 
@@ -201,7 +203,7 @@ export function AiPromptInput({
         onSubmit?.(e)
       }}
       className={cn(
-        'flex w-full flex-col gap-2 rounded-tile p-3 transition-[background-color,box-shadow] duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] focus-within:ring-2 focus-within:ring-glaze-periwinkle-500',
+        'flex w-full flex-col gap-2 rounded-tile p-3 transition-[background-color,box-shadow] duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] focus-within:ring-2 focus-within:ring-glaze-accent-500',
         surface === 'white' ? 'bg-glaze-n0' : 'bg-glaze-n25 focus-within:bg-glaze-n0',
         className,
       )}
@@ -247,7 +249,7 @@ export function AiPromptInputAttachment({
       data-slot="ai-prompt-input-attachment"
       data-kind={kind}
       className={cn(
-        'inline-flex max-w-[220px] items-center gap-1.5 rounded-full py-1 pr-2 pl-2.5 text-[12px] font-semibold',
+        'inline-flex max-w-[220px] items-center gap-1.5 rounded-full py-1 pr-2 pl-2.5 text-xs font-medium',
         ATTACHMENT_HUE[resolvedHue],
         className,
       )}
@@ -261,7 +263,7 @@ export function AiPromptInputAttachment({
         )}
       </span>
       <span className="truncate">{name}</span>
-      {size && <span className="shrink-0 text-[12px] opacity-65">{size}</span>}
+      {size && <span className="shrink-0 text-xs opacity-65">{size}</span>}
       {onRemove && (
         <button
           type="button"
@@ -337,7 +339,7 @@ export function AiPromptInputTextarea({
         onKeyDown?.(e)
       }}
       className={cn(
-        'w-full resize-none border-0 bg-transparent px-2.5 py-1.5 text-[14px] leading-[22px] text-glaze-n900 outline-none placeholder:text-glaze-n500',
+        'w-full resize-none border-0 bg-transparent px-2.5 py-1.5 text-sm leading-5.5 text-glaze-n900 outline-none placeholder:text-glaze-n500',
         className,
       )}
       {...props}
@@ -373,7 +375,7 @@ export interface AiPromptInputActionProps extends React.ComponentProps<'button'>
 
 export function AiPromptInputAction({
   active = false,
-  hue = 'periwinkle',
+  hue = 'accent',
   icon,
   className,
   children,
@@ -385,7 +387,7 @@ export function AiPromptInputAction({
       type="button"
       data-active={active ? '' : undefined}
       className={cn(
-        'inline-flex h-8 cursor-pointer items-center gap-1.5 rounded-full px-3 text-[12px] font-semibold outline-none',
+        'inline-flex h-8 cursor-pointer items-center gap-1.5 rounded-full px-3 text-xs font-medium outline-none',
         PRESS_CLASS,
         active
           ? ACTIVE_HUE[hue]
@@ -463,7 +465,7 @@ export function AiPromptInputFooter({ className, ...props }: React.ComponentProp
     <div
       data-slot="ai-prompt-input-footer"
       className={cn(
-        'flex flex-wrap items-center justify-between gap-2 border-t border-glaze-n100 px-2 pt-2 text-[12px] text-glaze-n600',
+        'flex flex-wrap items-center justify-between gap-2 border-t border-glaze-n100 px-2 pt-2 text-xs text-glaze-n600',
         className,
       )}
       {...props}

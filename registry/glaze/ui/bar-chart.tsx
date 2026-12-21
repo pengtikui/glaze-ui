@@ -185,7 +185,6 @@ export function BarChart({
             vertical={isHorizontal}
             horizontal={!isHorizontal}
             stroke={theme.gridColor}
-            strokeDasharray="3 4"
           />
         )}
 
@@ -262,7 +261,7 @@ export function BarChart({
 
         {showTooltip && (
           <ChartTooltip
-            cursor={{ fill: theme.cursorFill, radius: 8 }}
+            cursor={{ fill: theme.cursorFill, radius: 6 }}
             content={
               <ChartTooltipContent valueFormatter={valueFormatter} labelFormatter={labelFormatter} />
             }
@@ -279,18 +278,18 @@ export function BarChart({
               : stacked
                 ? isHorizontal
                   ? isTopOfStack
-                    ? [0, 7, 7, 0]
+                    ? [0, 4, 4, 0]
                     : isBottomOfStack
-                      ? [7, 0, 0, 7]
+                      ? [0, 0, 0, 0]
                       : [0, 0, 0, 0]
                   : isTopOfStack
-                    ? [7, 7, 0, 0]
+                    ? [4, 4, 0, 0]
                     : isBottomOfStack
-                      ? [0, 0, 4, 4]
+                      ? [0, 0, 0, 0]
                       : [0, 0, 0, 0]
                 : isHorizontal
-                  ? [4, 8, 8, 4]
-                  : [8, 8, 3, 3]
+                  ? [0, 4, 4, 0]
+                  : [4, 4, 0, 0]
 
           const usePerBarFill =
             highlightKey !== undefined ||
@@ -306,6 +305,7 @@ export function BarChart({
               stackId={stacked ? 'glaze-bar-stack' : undefined}
               fill={s.resolvedColor}
               barSize={barSize}
+              maxBarSize={32}
               radius={computedRadius}
               shape={
                 usePerBarFill

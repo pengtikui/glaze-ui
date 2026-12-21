@@ -28,7 +28,7 @@ export function NotificationDigestCard({
       <div className="flex items-center justify-between">
         <div className="flex items-center gap-2">
           <Bell size={18} weight="duotone" className="text-glaze-periwinkle-500" />
-          <span className="font-glaze-display text-[17px] font-semibold">{title}</span>
+          <span className="font-glaze-display text-base font-semibold">{title}</span>
         </div>
         <CountBadge count={unreadCount} hue="coral" />
       </div>
@@ -39,7 +39,7 @@ export function NotificationDigestCard({
           </HueTag>
         ))}
       </div>
-      <p className="truncate rounded-item bg-glaze-n25 px-3 py-2 text-[12px] text-(--tile-soft)">
+      <p className="truncate rounded-item bg-glaze-n25 px-3 py-2 text-xs text-(--tile-soft)">
         最新：{latest}
       </p>
     </Tile>

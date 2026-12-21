@@ -273,7 +273,7 @@ export function AutocompleteEmpty({
   return (
     <BaseAutocomplete.Empty
       data-slot="autocomplete-empty"
-      className={cn('px-3 py-4 text-center text-[14px] text-glaze-n500 empty:hidden', className)}
+      className={cn('px-3 py-4 text-center text-sm text-glaze-n500 empty:hidden', className)}
       {...props}
     />
   )
@@ -287,7 +287,7 @@ export function AutocompleteItem({
     <BaseAutocomplete.Item
       data-slot="autocomplete-item"
       className={cn(
-        'cursor-pointer rounded-item px-3 py-2 text-[14px] text-glaze-n900 select-none outline-none transition-colors duration-150 ease-[cubic-bezier(0.2,0,0,1)] data-highlighted:bg-glaze-n50 data-disabled:pointer-events-none data-disabled:opacity-40',
+        'cursor-pointer rounded-item px-3 py-2 text-sm text-glaze-n900 select-none outline-none transition-colors duration-150 ease-[cubic-bezier(0.2,0,0,1)] data-highlighted:bg-glaze-n50 data-disabled:pointer-events-none data-disabled:opacity-40',
         className,
       )}
       {...props}
@@ -310,7 +310,7 @@ export function AutocompleteLabel({
     <BaseAutocomplete.GroupLabel
       data-slot="autocomplete-label"
       className={cn(
-        'px-3 py-1.5 text-[12px] font-semibold tracking-wide text-glaze-n600 uppercase',
+        'px-3 py-1.5 text-xs font-medium tracking-wide text-glaze-n600 uppercase',
         className,
       )}
       {...props}

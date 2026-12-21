@@ -35,7 +35,7 @@ Extends: `Omit<React.ComponentProps<typeof BaseInput>, 'className' | 'size'>`
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
 | `surface?` | `InputSurface` | `'soft'` | Background: soft on white cards, white on the page background |
-| `size?` | `InputSize` | `'md'` | Height: sm 36px, md 44px |
+| `size?` | `InputSize` | `'md'` | Height: sm 32px, md 40px |
 | `className?` | `string` | — | — |
 
 ### InputGroup
@@ -45,7 +45,7 @@ Extends: `React.ComponentProps<'div'>`
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
 | `surface?` | `InputSurface` | `'soft'` | Background: soft on white cards, white on the page background |
-| `size?` | `InputSize` | `'md'` | Height: sm 36px, md 44px |
+| `size?` | `InputSize` | `'md'` | Height: sm 32px, md 40px |
 
 ### InputGroupAddon
 
@@ -90,7 +90,7 @@ Inherits standard Base UI / HTML element props.
 import * as React from 'react'
 import { Input as BaseInput } from '@base-ui/react/input'
 import { cn } from 'cn'
-import { CONTROL_SOFT, CONTROL_WHITE, PILL_CONTROL } from '@/lib/motion'
+import { CONTROL_SOFT, CONTROL_WHITE, FIELD_CONTROL } from '@/lib/motion'
 
 export type InputSize = 'sm' | 'md'
 export type InputSurface = 'soft' | 'white'
@@ -99,14 +99,14 @@ export interface InputProps
   extends Omit<React.ComponentProps<typeof BaseInput>, 'className' | 'size'> {
   /** Background: soft on white cards, white on the page background */
   surface?: InputSurface
-  /** Height: sm 36px, md 44px */
+  /** Height: sm 32px, md 40px */
   size?: InputSize
   className?: string
 }
 
 const SIZE_CLASS: Record<InputSize, string> = {
-  sm: 'h-9 text-[14px]',
-  md: 'h-11 text-[14px]',
+  sm: 'h-8 text-sm',
+  md: 'h-10 text-sm',
 }
 
 const SURFACE_CLASS: Record<InputSurface, string> = {
@@ -119,9 +119,9 @@ export function Input({ surface = 'soft', size = 'md', className, ...props }: In
     <BaseInput
       data-slot="input"
       className={cn(
-        'w-full px-4 text-glaze-n900 placeholder:text-glaze-n500',
+        'w-full px-3.5 text-glaze-n900 placeholder:text-glaze-n500',
         SIZE_CLASS[size],
-        PILL_CONTROL,
+        FIELD_CONTROL,
         SURFACE_CLASS[surface],
         'data-invalid:ring-2 data-invalid:ring-inset data-invalid:ring-glaze-coral-500',
         'disabled:cursor-not-allowed disabled:opacity-50',
@@ -135,7 +135,7 @@ export function Input({ surface = 'soft', size = 'md', className, ...props }: In
 export interface InputGroupProps extends React.ComponentProps<'div'> {
   /** Background: soft on white cards, white on the page background */
   surface?: InputSurface
-  /** Height: sm 36px, md 44px */
+  /** Height: sm 32px, md 40px */
   size?: InputSize
 }
 
@@ -146,9 +146,9 @@ export function InputGroup({ surface = 'soft', size = 'md', className, ...props 
       data-slot="input-group"
       role="group"
       className={cn(
-        'relative flex w-full items-center gap-2 px-4',
+        'relative flex w-full items-center gap-2 px-3.5',
         SIZE_CLASS[size],
-        PILL_CONTROL,
+        FIELD_CONTROL,
         SURFACE_CLASS[surface],
         'has-[[data-slot=input-group-control][data-invalid]]:ring-2 has-[[data-slot=input-group-control][data-invalid]]:ring-inset has-[[data-slot=input-group-control][data-invalid]]:ring-glaze-coral-500',
         'has-[[data-slot=input-group-control]:disabled]:opacity-50',
@@ -203,7 +203,7 @@ export function InputGroupText({ className, ...props }: React.ComponentProps<'sp
   return (
     <span
       data-slot="input-group-text"
-      className={cn('flex items-center gap-1 text-[12px] font-semibold text-glaze-n600', className)}
+      className={cn('flex items-center gap-1 text-xs font-medium text-glaze-n600', className)}
       {...props}
     />
   )
@@ -219,7 +219,7 @@ export function InputGroupButton({
       data-slot="input-group-button"
       type={type}
       className={cn(
-        'inline-flex h-6 min-w-6 shrink-0 cursor-pointer items-center justify-center gap-1 rounded-full px-1 text-glaze-n500 transition-colors duration-150 ease-[cubic-bezier(0.2,0,0,1)] outline-none hover:bg-glaze-n100 hover:text-glaze-n900 focus-visible:ring-2 focus-visible:ring-glaze-periwinkle-500 disabled:pointer-events-none disabled:opacity-50',
+        'inline-flex h-6 min-w-6 shrink-0 cursor-pointer items-center justify-center gap-1 rounded-full px-1 text-glaze-n500 transition-colors duration-150 ease-[cubic-bezier(0.2,0,0,1)] outline-none hover:bg-glaze-n100 hover:text-glaze-n900 focus-visible:ring-2 focus-visible:ring-glaze-accent-500 disabled:pointer-events-none disabled:opacity-50',
         className,
       )}
       {...props}

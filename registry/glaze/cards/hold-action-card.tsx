@@ -69,7 +69,7 @@ export function HoldActionCard({
             )}
           </ItemIcon>
           <span
-            className="font-glaze-mono text-[12px] font-semibold tabular-nums"
+            className="font-glaze-mono text-xs font-medium tabular-nums"
             style={{ color: theme.soft }}
           >
             长按 {seconds}s
@@ -77,10 +77,10 @@ export function HoldActionCard({
         </div>
 
         <div className="flex flex-col gap-1">
-          <span className="font-glaze-display text-[17px] leading-snug font-semibold">
+          <span className="font-glaze-display text-base leading-snug font-semibold">
             {title}
           </span>
-          <span className="text-[13px] leading-relaxed" style={{ color: theme.soft }}>
+          <span className="text-sm leading-relaxed" style={{ color: theme.soft }}>
             {description}
           </span>
         </div>

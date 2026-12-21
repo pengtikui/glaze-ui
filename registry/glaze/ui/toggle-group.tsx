@@ -16,7 +16,7 @@ export function ToggleGroup({ size, className, ...props }: ToggleGroupProps) {
       <BaseToggleGroup
         data-slot="toggle-group"
         data-size={size}
-        className={cn('inline-flex items-center gap-1 rounded-full bg-glaze-n50 p-1', className)}
+        className={cn('inline-flex items-center gap-1 rounded-control bg-glaze-n50 p-1 **:data-[slot=toggle]:rounded-thumb', className)}
         {...props}
       />
     </ToggleGroupSizeContext.Provider>

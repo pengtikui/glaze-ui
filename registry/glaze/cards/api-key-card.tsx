@@ -83,7 +83,7 @@ export function ApiKeyCard({
       <div className="flex items-center justify-between gap-3">
         <div className="flex min-w-0 items-center gap-2">
           <Key size={17} weight="bold" className="shrink-0" style={{ color: theme.accent }} />
-          <span className="truncate font-glaze-display text-[17px] font-semibold text-(--tile-ink)">
+          <span className="truncate font-glaze-display text-base font-semibold text-(--tile-ink)">
             {name}
           </span>
           <StatusPill status={status} size="sm">
@@ -106,7 +106,7 @@ export function ApiKeyCard({
         className="flex items-center justify-between gap-2 rounded-inner px-3.5 py-2.5"
         style={{ backgroundColor: keyBoxBg }}
       >
-        <code className="min-w-0 flex-1 truncate font-glaze-mono text-[13px] font-medium text-(--tile-ink)">
+        <code className="min-w-0 flex-1 truncate font-glaze-mono text-sm font-medium text-(--tile-ink)">
           {displayKey}
         </code>
         <div className="flex shrink-0 items-center gap-1.5">
@@ -150,7 +150,7 @@ export function ApiKeyCard({
             </HueTag>
           ))}
         </div>
-        <span className="shrink-0 text-[12px] whitespace-nowrap text-(--tile-soft)">
+        <span className="shrink-0 text-xs whitespace-nowrap text-(--tile-soft)">
           最近使用 {lastUsed}
         </span>
       </div>

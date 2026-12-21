@@ -20,6 +20,7 @@ const HUE_CLASSES: Record<Hue | 'ink' | 'neutral', string> = {
   lemon: 'glaze-on-dark bg-glaze-lemon-500 text-glaze-n0',
   aqua: 'glaze-on-dark bg-glaze-aqua-500 text-glaze-n0',
   periwinkle: 'glaze-on-dark bg-glaze-periwinkle-500 text-glaze-n0',
+  accent: 'glaze-on-dark bg-glaze-accent-500 text-glaze-n0',
   coral: 'glaze-on-dark bg-glaze-coral-500 text-glaze-n0',
 }
 
@@ -28,7 +29,7 @@ export function CountBadge({ count, hue = 'coral', className, ...props }: CountB
     <span
       data-slot="count-badge"
       className={cn(
-        'inline-flex h-5 min-w-5 items-center justify-center rounded-full px-1.5 text-[12px] leading-4 font-semibold tabular-nums',
+        'inline-flex h-5 min-w-5 items-center justify-center rounded-full px-1.5 text-xs font-medium tabular-nums',
         HUE_CLASSES[hue],
         className,
       )}

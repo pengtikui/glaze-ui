@@ -78,15 +78,15 @@ function WidgetBody({ widget }: { widget: DashboardWidget }) {
 
   return (
     <>
-      <span className="truncate pr-16 text-[14px] leading-[20px] font-medium" style={{ color: theme.soft }}>
+      <span className="truncate pr-16 text-sm font-medium" style={{ color: theme.soft }}>
         {widget.title}
       </span>
       <div className="flex items-baseline gap-2">
-        <span className="font-glaze-display text-[32px] leading-9 font-bold tracking-[-0.02em] tabular-nums">
+        <span className="font-glaze-display text-3xl font-bold tracking-tight tabular-nums">
           {widget.value}
         </span>
         {widget.kind !== 'bars' && widget.caption && (
-          <span className="truncate text-[12px] font-medium" style={{ color: theme.soft }}>
+          <span className="truncate text-xs font-medium" style={{ color: theme.soft }}>
             {widget.caption}
           </span>
         )}
@@ -107,7 +107,7 @@ function WidgetBody({ widget }: { widget: DashboardWidget }) {
       {widget.kind === 'bars' && (
         <div className="flex flex-col gap-2">
           {widget.bars?.map((bar) => (
-            <div key={bar.label} className="flex items-center gap-2.5 text-[12px]">
+            <div key={bar.label} className="flex items-center gap-2.5 text-xs">
               <span className="w-16 shrink-0 truncate" style={{ color: theme.soft }}>
                 {bar.label}
               </span>
@@ -147,7 +147,7 @@ function SortableWidget({
     color: theme.ink,
   }
   const chipClass =
-    'inline-flex h-7 w-7 cursor-pointer items-center justify-center rounded-full outline-none focus-visible:ring-2 focus-visible:ring-glaze-periwinkle-500'
+    'inline-flex h-7 w-7 cursor-pointer items-center justify-center rounded-full outline-none focus-visible:ring-2 focus-visible:ring-glaze-accent-500'
 
   return (
     <Tile
@@ -230,8 +230,8 @@ export function DashboardArrangeBlock({
     >
       <div className="flex flex-wrap items-end justify-between gap-3">
         <div className="flex flex-col gap-0.5">
-          <span className="font-glaze-display text-[22px] leading-[28px] font-semibold text-glaze-sky-900">{title}</span>
-          {subtitle && <span className="text-[14px] leading-[20px] text-glaze-n600">{subtitle}</span>}
+          <span className="font-glaze-display text-xl font-semibold text-glaze-sky-900">{title}</span>
+          {subtitle && <span className="text-sm text-glaze-n600">{subtitle}</span>}
         </div>
         <Button size="sm" variant={editing ? 'primary' : 'secondary'} onClick={toggleEditing}>
           <PencilSimple size={14} weight="bold" />
@@ -270,14 +270,14 @@ export function DashboardArrangeBlock({
 
       {editing && (
         <div className="flex flex-wrap items-center gap-2 rounded-inner bg-glaze-n0 p-3">
-          <span className="px-1.5 text-[12px] font-semibold text-glaze-n600">已隐藏</span>
-          {tray.length === 0 && <span className="text-[12px] text-glaze-n600">无</span>}
+          <span className="px-1.5 text-xs font-medium text-glaze-n600">已隐藏</span>
+          {tray.length === 0 && <span className="text-xs text-glaze-n600">无</span>}
           {tray.map((widget) => (
             <button
               key={widget.id}
               type="button"
               onClick={() => setHidden((prev) => prev.filter((id) => id !== widget.id))}
-              className="inline-flex h-8 cursor-pointer items-center gap-1.5 rounded-full bg-glaze-n25 px-3 text-[12px] font-semibold text-glaze-n900 outline-none transition-colors hover:bg-glaze-periwinkle-100 hover:text-glaze-periwinkle-900 focus-visible:ring-2 focus-visible:ring-glaze-periwinkle-500"
+              className="inline-flex h-8 cursor-pointer items-center gap-1.5 rounded-full bg-glaze-n25 px-3 text-xs font-medium text-glaze-n900 outline-none transition-colors hover:bg-glaze-periwinkle-100 hover:text-glaze-periwinkle-900 focus-visible:ring-2 focus-visible:ring-glaze-accent-500"
             >
               <Plus size={14} weight="bold" />
               <span>{widget.title}</span>

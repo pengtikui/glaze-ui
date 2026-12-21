@@ -92,7 +92,7 @@ export function DialogTitle({ className, ...props }: React.ComponentProps<typeof
   return (
     <BaseDialog.Title
       data-slot="dialog-title"
-      className={cn('font-glaze-display text-[22px] font-semibold text-glaze-n900', className)}
+      className={cn('font-glaze-display text-xl font-semibold text-glaze-n900', className)}
       {...props}
     />
   )
@@ -105,7 +105,7 @@ export function DialogDescription({
   return (
     <BaseDialog.Description
       data-slot="dialog-description"
-      className={cn('text-[14px] text-glaze-n600', className)}
+      className={cn('text-sm text-glaze-n600', className)}
       {...props}
     />
   )

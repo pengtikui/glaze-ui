@@ -20,7 +20,7 @@ export function ServiceStatusMatrixCard({
   return (
     <Tile size={size} tone={tone} className={cn('gap-4', className)} data-slot="service-status-matrix-card" {...props}>
       <div className="flex items-center justify-between">
-        <span className="font-glaze-display text-[22px] font-semibold">{title}</span>
+        <span className="font-glaze-display text-xl font-semibold">{title}</span>
         <StatusPill status="normal">全部正常</StatusPill>
       </div>
       <div className="grid grid-cols-1 gap-3 md:grid-cols-2">
@@ -31,11 +31,11 @@ export function ServiceStatusMatrixCard({
           >
             <div className="flex items-center justify-between">
               <div>
-                <span className="text-[14px] font-bold text-(--tile-ink)">{s.name}</span>
-                <span className="ml-2 text-[12px] text-(--tile-soft)">{s.region}</span>
+                <span className="text-sm font-semibold text-(--tile-ink)">{s.name}</span>
+                <span className="ml-2 text-xs text-(--tile-soft)">{s.region}</span>
               </div>
               <div className="flex items-center gap-2">
-                <span className="font-glaze-mono text-[12px] font-semibold text-glaze-mint-700">
+                <span className="font-glaze-mono text-xs font-medium text-glaze-mint-700">
                   {s.uptime}
                 </span>
                 <StatusPill status={s.status} size="sm" />

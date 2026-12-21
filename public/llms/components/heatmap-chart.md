@@ -124,7 +124,7 @@ export function HeatmapChart({
       {...props}
     >
       {showLegend && (
-        <div className="flex items-center justify-end gap-1 text-[12px]" style={{ color: theme.axisColor }}>
+        <div className="flex items-center justify-end gap-1 text-xs" style={{ color: theme.axisColor }}>
           <span>少</span>
           {levels.map((color, idx) => (
             <span
@@ -140,7 +140,7 @@ export function HeatmapChart({
       <div className="flex min-h-0 flex-1 items-stretch gap-2">
         {rowLabels && rowLabels.length > 0 && (
           <div
-            className="grid shrink-0 gap-0.75 text-[11px]"
+            className="grid shrink-0 gap-0.75 text-2xs"
             style={{
               gridTemplateRows: `repeat(${rows}, minmax(0, 1fr))`,
               color: theme.axisColor,
@@ -189,7 +189,7 @@ export function HeatmapChart({
 
       {axisLabels && axisLabels.length > 0 && (
         <div
-          className={cn('flex justify-between text-[12px]', rowLabels && 'pl-9')}
+          className={cn('flex justify-between text-xs', rowLabels && 'pl-9')}
           style={{ color: theme.axisColor }}
         >
           {axisLabels.map((label, i) => (

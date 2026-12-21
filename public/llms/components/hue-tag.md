@@ -33,7 +33,7 @@ Extends: `React.ComponentProps<'span'>`
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
-| `hue?` | `Hue` | `'periwinkle'` | — |
+| `hue?` | `Hue` | `'accent'` | — |
 | `tone?` | `'soft' \| 'solid' \| 'neutral'` | `'soft'` | soft light background with dark text, solid solid fill with white text, neutral gray background |
 | `size?` | `'xs' \| 'sm' \| 'md'` | `'md'` | — |
 
@@ -67,6 +67,7 @@ const SOFT_CLASSES: Record<Hue, string> = {
   lemon: 'bg-glaze-lemon-100 text-glaze-lemon-700',
   aqua: 'bg-glaze-aqua-100 text-glaze-aqua-700',
   periwinkle: 'bg-glaze-periwinkle-100 text-glaze-periwinkle-700',
+  accent: 'bg-glaze-accent-100 text-glaze-accent-700',
   coral: 'bg-glaze-coral-100 text-glaze-coral-700',
 }
 
@@ -79,17 +80,18 @@ const SOLID_CLASSES: Record<Hue, string> = {
   lemon: 'bg-glaze-lemon-500',
   aqua: 'bg-glaze-aqua-500',
   periwinkle: 'bg-glaze-periwinkle-500',
+  accent: 'bg-glaze-accent-500',
   coral: 'bg-glaze-coral-500',
 }
 
 const SIZE_CLASSES = {
-  xs: 'px-2 py-0.5 text-[12px] leading-4',
-  sm: 'px-2.5 py-0.5 text-[12px] leading-4',
-  md: 'px-3 py-1 text-[14px] leading-5',
+  xs: 'px-2 py-0.5 text-xs',
+  sm: 'px-2.5 py-0.5 text-xs',
+  md: 'px-3 py-1 text-sm',
 }
 
 export function HueTag({
-  hue = 'periwinkle',
+  hue = 'accent',
   tone = 'soft',
   size = 'md',
   className,
@@ -101,7 +103,7 @@ export function HueTag({
       data-hue={hue}
       data-tone={tone}
       className={cn(
-        'inline-flex items-center gap-1 rounded-full font-semibold whitespace-nowrap select-none',
+        'inline-flex items-center gap-1 rounded-full font-medium whitespace-nowrap select-none',
         SIZE_CLASSES[size],
         tone === 'neutral' && 'bg-glaze-n50 text-glaze-n700',
         // Text on solid fills is white in both color modes

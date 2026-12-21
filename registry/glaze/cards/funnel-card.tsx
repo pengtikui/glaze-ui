@@ -15,7 +15,7 @@ export function FunnelCard({ title, steps, tone = 'periwinkle',
   ...props }: FunnelCardProps) {
   return (
     <Tile size={size} tone={tone} className={cn('justify-start gap-4', className)} data-slot="funnel-card" {...props}>
-      <span className="font-glaze-display text-[17px] font-semibold">{title}</span>
+      <span className="font-glaze-display text-base font-semibold">{title}</span>
       <FunnelChart
         tone={tone}
         steps={steps.map((s) => ({

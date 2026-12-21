@@ -83,10 +83,10 @@ export function CloudOpsDemoPage() {
       <header className="flex flex-col gap-4">
         <div className="flex flex-wrap items-end justify-between gap-4">
           <div className="flex flex-col gap-1.5">
-            <h1 className="m-0 font-glaze-display text-[32px] leading-[36px] font-semibold tracking-[-0.015em] text-glaze-sky-900 sm:text-[38px] sm:leading-[46px]">
+            <h1 className="m-0 font-glaze-display text-3xl font-semibold tracking-tight text-glaze-sky-900 sm:text-4xl sm:leading-11.5">
               生产集群监控
             </h1>
-            <p className="m-0 text-[15px] leading-[24px] text-glaze-n700">
+            <p className="m-0 text-base text-glaze-n700">
               华东 / 华北 / 新加坡 · 142 个 Pod 运行正常 · P99 延迟 18ms
             </p>
           </div>

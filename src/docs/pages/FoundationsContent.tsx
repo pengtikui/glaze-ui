@@ -320,10 +320,10 @@ function SectionHeader({
 }) {
   return (
     <div className="flex flex-wrap items-baseline gap-4 pb-3 border-b border-glaze-n150">
-      <h2 className="m-0 font-glaze-display text-[24px] font-semibold text-glaze-n900">
+      <h2 className="m-0 font-glaze-display text-2xl font-semibold text-glaze-n900">
         {title}
       </h2>
-      {subtitle && <span className="text-[14px] text-glaze-n600">{subtitle}</span>}
+      {subtitle && <span className="text-sm text-glaze-n600">{subtitle}</span>}
     </div>
   )
 }
@@ -339,10 +339,10 @@ const FoundationsTypographySection = React.memo(function FoundationsTypographySe
 
       <Tile tone="white" className="gap-4">
         <div className="flex flex-wrap items-baseline justify-between gap-4">
-          <span className="font-glaze-display text-[28px] leading-snug font-semibold tracking-[-0.015em] text-glaze-sky-900">
+          <span className="font-glaze-display text-3xl leading-snug font-semibold tracking-tight text-glaze-sky-900">
             {copy.specimen}
           </span>
-          <span className="font-glaze-mono text-[13px] font-medium text-glaze-n600">
+          <span className="font-glaze-mono text-sm font-medium text-glaze-n600">
             {copy.specimenCode}
           </span>
         </div>
@@ -351,11 +351,11 @@ const FoundationsTypographySection = React.memo(function FoundationsTypographySe
           {FONT_STACK_ROLES.map((item) => (
             <div key={item.token} className="flex flex-col gap-1 rounded-item bg-glaze-n25 px-3.5 py-2.5">
               <div className="flex items-center justify-between gap-2">
-                <span className="text-[12px] font-semibold text-glaze-n900">{isEn ? TOKENS_EN.fontRoles[item.token]?.role ?? item.role : item.role}</span>
-                <span className="font-glaze-mono text-[11px] text-glaze-n500">{item.token}</span>
+                <span className="text-xs font-medium text-glaze-n900">{isEn ? TOKENS_EN.fontRoles[item.token]?.role ?? item.role : item.role}</span>
+                <span className="font-glaze-mono text-2xs text-glaze-n500">{item.token}</span>
               </div>
-              <span className="text-[12px] leading-relaxed text-glaze-n700">{item.family}</span>
-              <span className="text-[11px] text-glaze-n600">{isEn ? TOKENS_EN.fontRoles[item.token]?.weights ?? item.weights : item.weights}</span>
+              <span className="text-xs leading-relaxed text-glaze-n700">{item.family}</span>
+              <span className="text-2xs text-glaze-n600">{isEn ? TOKENS_EN.fontRoles[item.token]?.weights ?? item.weights : item.weights}</span>
             </div>
           ))}
         </div>
@@ -370,7 +370,7 @@ const FoundationsTypographySection = React.memo(function FoundationsTypographySe
               key={t.name}
               className="grid grid-cols-1 md:grid-cols-[120px_1fr_240px] gap-3 md:gap-6 items-center py-3.5 border-b border-glaze-n50"
             >
-              <span className="text-[13px] font-semibold text-glaze-n700">
+              <span className="text-sm font-medium text-glaze-n700">
                 {en?.name ?? t.name}
               </span>
               <span
@@ -386,7 +386,7 @@ const FoundationsTypographySection = React.memo(function FoundationsTypographySe
               >
                 {en?.sample ?? t.sample}
               </span>
-              <span className="text-[12px] text-glaze-n600">{en?.spec ?? t.spec}</span>
+              <span className="text-xs text-glaze-n600">{en?.spec ?? t.spec}</span>
             </div>
           )
         })}
@@ -419,10 +419,10 @@ export function FoundationsPage({ hideHeader = false }: { hideHeader?: boolean }
       {/* Header */}
       {!hideHeader && (
         <header className="flex flex-col gap-1.5">
-          <h1 className="m-0 font-glaze-display text-[34px] leading-10 font-semibold tracking-[-0.015em] text-glaze-sky-900">
+          <h1 className="m-0 font-glaze-display text-3xl leading-10 font-semibold tracking-tight text-glaze-sky-900">
             {copy.title}
           </h1>
-          <span className="text-[14px] text-glaze-n600">{copy.subtitle}</span>
+          <span className="text-sm text-glaze-n600">{copy.subtitle}</span>
         </header>
       )}
 
@@ -431,7 +431,7 @@ export function FoundationsPage({ hideHeader = false }: { hideHeader?: boolean }
         <SectionHeader title={copy.palette} />
         <div className="overflow-x-auto">
           <div className="min-w-180 flex flex-col gap-3.5">
-            <div className="grid grid-cols-[136px_repeat(6,minmax(0,1fr))] gap-x-2.5 text-[12px] text-glaze-n600">
+            <div className="grid grid-cols-[136px_repeat(6,minmax(0,1fr))] gap-x-2.5 text-xs text-glaze-n600">
               <span />
               {copy.shadeUses.map((label) => (
                 <span key={label}>{label}</span>
@@ -443,8 +443,8 @@ export function FoundationsPage({ hideHeader = false }: { hideHeader?: boolean }
                 className="grid grid-cols-[136px_repeat(6,minmax(0,1fr))] gap-2.5 items-start"
               >
                 <span className="flex flex-col gap-0.5 pt-2">
-                  <span className="text-[15px] font-bold">{isEn ? h.en : h.cn}</span>
-                  {!isEn && <span className="text-[12px] text-glaze-n600">{h.en}</span>}
+                  <span className="text-base font-semibold">{isEn ? h.en : h.cn}</span>
+                  {!isEn && <span className="text-xs text-glaze-n600">{h.en}</span>}
                 </span>
                 {SHADE_KEYS.map((step) => {
                   const fill = h[step]
@@ -466,7 +466,7 @@ export function FoundationsPage({ hideHeader = false }: { hideHeader?: boolean }
                               : 'none',
                         }}
                       />
-                      <span className="flex items-center gap-1 font-glaze-mono text-[11px] text-glaze-n700 group-hover:text-glaze-n900">
+                      <span className="flex items-center gap-1 font-glaze-mono text-2xs text-glaze-n700 group-hover:text-glaze-n900">
                         {hex}
                         <Copy size={11} className="opacity-0 transition-opacity group-hover:opacity-100" />
                       </span>
@@ -492,14 +492,14 @@ export function FoundationsPage({ hideHeader = false }: { hideHeader?: boolean }
                 style={{ backgroundColor: t.bg, color: t.ink }}
               >
                 <span
-                  className="flex justify-between text-[13px] font-medium"
+                  className="flex justify-between text-sm font-medium"
                   style={{ color: t.soft }}
                 >
                   <span>{isEn ? TOKENS_EN.tileName[toneKey] : t.cn}</span>
                   {(!isEn || t.code !== TOKENS_EN.tileName[toneKey]) && <span>{t.code}</span>}
                 </span>
                 <span className="flex flex-col gap-2.5">
-                  <span className="font-glaze-display text-[40px] leading-10.5 font-bold tracking-[-0.03em]">
+                  <span className="font-glaze-display text-4xl leading-10.5 font-bold tracking-tight">
                     128
                   </span>
                   <span
@@ -525,7 +525,7 @@ export function FoundationsPage({ hideHeader = false }: { hideHeader?: boolean }
             <span className="w-[30%] rounded-full bg-glaze-sky-100" />
             <span className="w-[10%] rounded-full bg-glaze-sky-900" />
           </div>
-          <div className="flex text-[12px] font-medium text-glaze-n600">
+          <div className="flex text-xs font-medium text-glaze-n600">
             <span className="w-[60%]">{copy.white}</span>
             <span className="w-[30%]">{copy.pastel}</span>
             <span className="w-[10%] whitespace-nowrap">{copy.dark}</span>
@@ -553,13 +553,13 @@ export function FoundationsPage({ hideHeader = false }: { hideHeader?: boolean }
                   }}
                 />
                 <span className="flex flex-col">
-                  <span className="text-[13px] font-semibold">
+                  <span className="text-sm font-medium">
                     {n.name}{' '}
                     <span className="font-glaze-mono font-normal text-glaze-n600">
                       {isDarkTheme ? n.darkHex : n.hex}
                     </span>
                   </span>
-                  <span className="text-[12px] text-glaze-n600">{isEn ? TOKENS_EN.neutralUse[n.key] ?? n.use : n.use}</span>
+                  <span className="text-xs text-glaze-n600">{isEn ? TOKENS_EN.neutralUse[n.key] ?? n.use : n.use}</span>
                 </span>
               </button>
             ))}
@@ -578,12 +578,12 @@ export function FoundationsPage({ hideHeader = false }: { hideHeader?: boolean }
                   style={{ backgroundColor: m.bg50 }}
                 >
                   <span
-                    className="text-[14px] font-bold"
+                    className="text-sm font-semibold"
                     style={{ color: m.ink }}
                   >
                     {isEn ? TOKENS_EN.semanticName[key] : m.name}
                   </span>
-                  <span className="flex items-center gap-2.5 text-[12px] text-glaze-n700">
+                  <span className="flex items-center gap-2.5 text-xs text-glaze-n700">
                     <span
                       className="w-2.5 h-2.5 rounded-full"
                       style={{ backgroundColor: m.dot }}
@@ -604,7 +604,7 @@ export function FoundationsPage({ hideHeader = false }: { hideHeader?: boolean }
         <SectionHeader title={copy.dataviz} />
         <div className="flex flex-wrap gap-10 items-end">
           <div className="flex flex-col gap-2.5">
-            <span className="text-[13px] font-bold">{copy.categorical}</span>
+            <span className="text-sm font-semibold">{copy.categorical}</span>
             <div className="flex flex-wrap gap-1.5">
               {DATAVIZ_PALETTES.categorical.map((hex, i) => (
                 <button
@@ -617,13 +617,13 @@ export function FoundationsPage({ hideHeader = false }: { hideHeader?: boolean }
                     className="w-12.5 h-12.5 rounded-[12px] hover:scale-105 transition-transform"
                     style={{ backgroundColor: hex }}
                   />
-                  <span className="text-[11px] text-glaze-n600">{i + 1}</span>
+                  <span className="text-2xs text-glaze-n600">{i + 1}</span>
                 </button>
               ))}
             </div>
           </div>
           <div className="flex flex-col gap-2.5">
-            <span className="text-[13px] font-bold">{copy.sequential}</span>
+            <span className="text-sm font-semibold">{copy.sequential}</span>
             <div className="flex">
               {DATAVIZ_PALETTES.sequential.map((hex, i, arr) => (
                 <span
@@ -643,7 +643,7 @@ export function FoundationsPage({ hideHeader = false }: { hideHeader?: boolean }
             </div>
           </div>
           <div className="flex flex-col gap-2.5">
-            <span className="text-[13px] font-bold">{copy.diverging}</span>
+            <span className="text-sm font-semibold">{copy.diverging}</span>
             <div className="flex">
               {DATAVIZ_PALETTES.diverging.map((hex, i, arr) => (
                 <span
@@ -683,7 +683,7 @@ export function FoundationsPage({ hideHeader = false }: { hideHeader?: boolean }
                     backgroundColor: r.bg,
                   }}
                 />
-                <span className="text-[12px] text-glaze-n700">
+                <span className="text-xs text-glaze-n700">
                   <b className="text-glaze-n900">
                     {'displayLabel' in r ? (isEn ? 'Pill' : r.displayLabel) : r.px}
                   </b>{' '}
@@ -694,7 +694,7 @@ export function FoundationsPage({ hideHeader = false }: { hideHeader?: boolean }
           </div>
 
           <div className="mt-4 flex flex-col gap-3">
-            <span className="text-[13px] font-bold">{copy.iconColors}</span>
+            <span className="text-sm font-semibold">{copy.iconColors}</span>
             <div className="flex flex-wrap gap-2.5">
               {HUE_LIST.map((h, i) => {
                 const Icon = ICON_SAMPLES[i]
@@ -718,7 +718,7 @@ export function FoundationsPage({ hideHeader = false }: { hideHeader?: boolean }
             {SPACING_TOKENS.map((p) => (
               <div
                 key={p.v}
-                className="flex items-center gap-3.5 text-[13px]"
+                className="flex items-center gap-3.5 text-sm"
               >
                 <span className="w-7 font-bold text-right">{p.v}</span>
                 <span
@@ -735,7 +735,7 @@ export function FoundationsPage({ hideHeader = false }: { hideHeader?: boolean }
       {/* Grid System Interactive Section */}
       <section className="flex flex-col gap-6">
         <div className="flex flex-wrap items-center justify-between gap-4 pb-3 border-b border-glaze-n150">
-          <h2 className="m-0 font-glaze-display text-[24px] font-semibold text-glaze-n900">
+          <h2 className="m-0 font-glaze-display text-2xl font-semibold text-glaze-n900">
             {copy.cardSizes}
           </h2>
           <SegmentedControl
@@ -755,11 +755,11 @@ export function FoundationsPage({ hideHeader = false }: { hideHeader?: boolean }
         <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 border-y border-glaze-n150">
           {copy.gridSpecs.map((s, i) => (
             <div key={s.k} className="py-5 pr-5 flex flex-col gap-1">
-              <span className="text-[13px] text-glaze-n600">{s.k}</span>
-              <span className="font-glaze-display text-[28px] leading-8.5 font-bold">
+              <span className="text-sm text-glaze-n600">{s.k}</span>
+              <span className="font-glaze-display text-3xl leading-8.5 font-bold">
                 {GRID_SPEC_VALUES[i]}
               </span>
-              <span className="text-[12px] text-glaze-n600">{s.n}</span>
+              <span className="text-xs text-glaze-n600">{s.n}</span>
             </div>
           ))}
         </div>
@@ -776,65 +776,65 @@ export function FoundationsPage({ hideHeader = false }: { hideHeader?: boolean }
         >
           <Grid className={gridCols === '2' ? 'glaze-grid-cols-2' : gridCols === '1' ? 'glaze-grid-cols-1' : undefined}>
             <Tile size="l" tone="sky">
-              <span className="font-glaze-display text-[56px] leading-14 font-bold">
+              <span className="font-glaze-display text-6xl leading-14 font-bold">
                 L
               </span>
               <span className="flex flex-col gap-1">
-                <span className="text-[18px] font-bold">{copy.sizeLarge}</span>
-                <span className="text-[14px] text-glaze-sky-700">
+                <span className="text-lg font-semibold">{copy.sizeLarge}</span>
+                <span className="text-sm text-glaze-sky-700">
                   {copy.sizeLargeUse}
                 </span>
               </span>
             </Tile>
             <Tile size="t" tone="lilac">
-              <span className="font-glaze-display text-[48px] leading-12 font-bold">
+              <span className="font-glaze-display text-5xl leading-12 font-bold">
                 T
               </span>
               <span className="flex flex-col gap-1">
-                <span className="text-[17px] font-bold">{copy.sizeTall}</span>
-                <span className="text-[13px] text-glaze-lilac-700">
+                <span className="text-base font-semibold">{copy.sizeTall}</span>
+                <span className="text-sm text-glaze-lilac-700">
                   {copy.sizeTallUse}
                 </span>
               </span>
             </Tile>
             <Tile size="s" tone="mint">
-              <span className="font-glaze-display text-[40px] leading-10 font-bold">
+              <span className="font-glaze-display text-4xl font-bold">
                 S
               </span>
               <span className="flex flex-col gap-1">
-                <span className="text-[16px] font-bold">{copy.sizeSmall}</span>
-                <span className="text-[13px] text-glaze-mint-700">
+                <span className="text-base font-semibold">{copy.sizeSmall}</span>
+                <span className="text-sm text-glaze-mint-700">
                   {copy.sizeSmallUse}
                 </span>
               </span>
             </Tile>
             <Tile size="s" tone="white">
-              <span className="font-glaze-display text-[40px] leading-10 font-bold">
+              <span className="font-glaze-display text-4xl font-bold">
                 S
               </span>
               <span className="flex flex-col gap-1">
-                <span className="text-[16px] font-bold">{copy.sizeSmall}</span>
-                <span className="text-[13px] text-glaze-n600">288 × 200</span>
+                <span className="text-base font-semibold">{copy.sizeSmall}</span>
+                <span className="text-sm text-glaze-n600">288 × 200</span>
               </span>
             </Tile>
             <Tile size="w" tone="peach">
-              <span className="font-glaze-display text-[48px] leading-12 font-bold">
+              <span className="font-glaze-display text-5xl leading-12 font-bold">
                 W
               </span>
               <span className="flex flex-col gap-1">
-                <span className="text-[17px] font-bold">{copy.sizeWide}</span>
-                <span className="text-[13px] text-glaze-peach-700">
+                <span className="text-base font-semibold">{copy.sizeWide}</span>
+                <span className="text-sm text-glaze-peach-700">
                   {copy.sizeWideUse}
                 </span>
               </span>
             </Tile>
             <Tile size="w" tone="white">
-              <span className="font-glaze-display text-[48px] leading-12 font-bold">
+              <span className="font-glaze-display text-5xl leading-12 font-bold">
                 W
               </span>
               <span className="flex flex-col gap-1">
-                <span className="text-[17px] font-bold">{copy.sizeWide}</span>
-                <span className="text-[13px] text-glaze-n600">592 × 200</span>
+                <span className="text-base font-semibold">{copy.sizeWide}</span>
+                <span className="text-sm text-glaze-n600">592 × 200</span>
               </span>
             </Tile>
             <Tile
@@ -843,12 +843,12 @@ export function FoundationsPage({ hideHeader = false }: { hideHeader?: boolean }
               className="flex-row flex-wrap items-center justify-between gap-4 min-h-30 border-2 border-dashed border-glaze-n300"
             >
               <span className="flex items-baseline gap-5">
-                <span className="font-glaze-display text-[48px] leading-12 font-bold">
+                <span className="font-glaze-display text-5xl leading-12 font-bold">
                   F
                 </span>
                 <span className="flex flex-col gap-1">
-                  <span className="text-[17px] font-bold">{copy.sizeFull}</span>
-                  <span className="text-[13px] text-glaze-n600">
+                  <span className="text-base font-semibold">{copy.sizeFull}</span>
+                  <span className="text-sm text-glaze-n600">
                     {copy.sizeFullUse}
                   </span>
                 </span>
@@ -869,17 +869,17 @@ export function FoundationsPage({ hideHeader = false }: { hideHeader?: boolean }
               className="flex flex-col gap-2 rounded-3xl bg-glaze-n0 p-6"
             >
               <div className="flex items-center justify-between gap-2">
-                <span className="font-glaze-display text-[17px] font-semibold text-glaze-n900">
+                <span className="font-glaze-display text-base font-semibold text-glaze-n900">
                   {isEn ? TOKENS_EN.motion[m.token]?.name ?? m.name : m.name}
                 </span>
                 <HueTag hue="periwinkle" size="sm">
                   {m.token}
                 </HueTag>
               </div>
-              <span className="font-glaze-mono text-[12px] font-semibold text-glaze-periwinkle-700">
+              <span className="font-glaze-mono text-xs font-medium text-glaze-periwinkle-700">
                 {m.spec}
               </span>
-              <p className="m-0 text-[13px] leading-relaxed text-glaze-n700">
+              <p className="m-0 text-sm leading-relaxed text-glaze-n700">
                 {isEn ? TOKENS_EN.motion[m.token]?.use ?? m.use : m.use}
               </p>
             </div>
@@ -889,7 +889,7 @@ export function FoundationsPage({ hideHeader = false }: { hideHeader?: boolean }
         {/* Interactive Motion Playground */}
         <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
           <div className="flex flex-col justify-between gap-3 rounded-overlay bg-glaze-n0 p-4">
-            <span className="text-[12px] font-semibold text-glaze-n600">{copy.press}</span>
+            <span className="text-xs font-medium text-glaze-n600">{copy.press}</span>
             <div className="flex flex-wrap gap-2">
               <Button variant="primary">{copy.pressHold}</Button>
               <Button variant="soft" hue="mint">
@@ -899,15 +899,15 @@ export function FoundationsPage({ hideHeader = false }: { hideHeader?: boolean }
           </div>
 
           <div className="flex flex-col justify-between gap-3 rounded-overlay bg-glaze-n0 p-4">
-            <span className="text-[12px] font-semibold text-glaze-n600">{copy.switchLabel}</span>
+            <span className="text-xs font-medium text-glaze-n600">{copy.switchLabel}</span>
             <div className="flex items-center justify-between">
-              <span className="text-[13px] font-semibold">{motionSwitch ? copy.switchOn : copy.switchOff}</span>
+              <span className="text-sm font-medium">{motionSwitch ? copy.switchOn : copy.switchOff}</span>
               <Switch hue="periwinkle" checked={motionSwitch} onCheckedChange={setMotionSwitch} />
             </div>
           </div>
 
           <div className="flex flex-col justify-between gap-3 rounded-overlay bg-glaze-n0 p-4">
-            <span className="text-[12px] font-semibold text-glaze-n600">{copy.overlayLabel}</span>
+            <span className="text-xs font-medium text-glaze-n600">{copy.overlayLabel}</span>
             <Popover>
               <PopoverTrigger render={<Button variant="secondary">{copy.openOverlay}</Button>} />
               <PopoverContent>
@@ -920,7 +920,7 @@ export function FoundationsPage({ hideHeader = false }: { hideHeader?: boolean }
           </div>
 
           <div className="flex flex-col justify-between gap-3 rounded-overlay bg-glaze-n0 p-4">
-            <span className="text-[12px] font-semibold text-glaze-n600">{copy.toastLabel}</span>
+            <span className="text-xs font-medium text-glaze-n600">{copy.toastLabel}</span>
             <Button
               variant="soft"
               hue="sky"

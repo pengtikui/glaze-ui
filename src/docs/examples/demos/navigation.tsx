@@ -306,7 +306,7 @@ function DataTableShowcaseDemo() {
         table={table}
         density={density}
         renderSubComponent={(row) => (
-          <div className="text-[13px] leading-relaxed text-glaze-n700">
+          <div className="text-sm leading-relaxed text-glaze-n700">
             <strong className="text-glaze-n900">运行备注：</strong>
             {row.original.notes}
           </div>
@@ -360,14 +360,14 @@ function SidebarHeroDemo() {
         <Sidebar>
           <SidebarHeader>
             <div className="flex items-center gap-2.5 rounded-[16px] bg-glaze-n25 px-2.5 py-2">
-              <span className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-[10px] bg-glaze-periwinkle-100 font-glaze-display text-[12px] font-semibold text-glaze-periwinkle-700">
+              <span className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-[10px] bg-glaze-periwinkle-100 font-glaze-display text-xs font-medium text-glaze-periwinkle-700">
                 云帆
               </span>
               <div className="min-w-0 flex-1 overflow-hidden group-data-[state=collapsed]/sidebar:hidden">
-                <div className="truncate font-glaze-display text-[13px] font-semibold text-glaze-n900">
+                <div className="truncate font-glaze-display text-sm font-medium text-glaze-n900">
                   云帆科技
                 </div>
-                <div className="truncate text-[11px] text-glaze-n600">企业版</div>
+                <div className="truncate text-2xs text-glaze-n600">企业版</div>
               </div>
             </div>
           </SidebarHeader>
@@ -437,8 +437,8 @@ function SidebarHeroDemo() {
             <div className="flex items-center gap-2.5 px-1.5 py-1">
               <Avatar hue="sky" size="sm"><AvatarFallback>林</AvatarFallback></Avatar>
               <div className="min-w-0 flex-1 overflow-hidden group-data-[state=collapsed]/sidebar:hidden">
-                <div className="truncate text-[13px] font-bold text-glaze-n900">林一</div>
-                <div className="truncate text-[11px] text-glaze-n600">管理员</div>
+                <div className="truncate text-sm font-semibold text-glaze-n900">林一</div>
+                <div className="truncate text-2xs text-glaze-n600">管理员</div>
               </div>
             </div>
           </SidebarFooter>
@@ -448,12 +448,12 @@ function SidebarHeroDemo() {
         <SidebarInset>
           <header className="flex items-center gap-2 rounded-[18px] bg-glaze-n0 px-3.5 py-2">
             <SidebarTrigger />
-            <span className="font-glaze-display text-[14px] font-semibold text-glaze-sky-900">
+            <span className="font-glaze-display text-sm font-semibold text-glaze-sky-900">
               {page.title}
             </span>
           </header>
-          <div className="flex flex-1 flex-col justify-center rounded-tile bg-glaze-n0 p-6">
-            <span className="font-glaze-display text-[18px] font-semibold text-glaze-n900">
+          <div className="flex flex-1 flex-col justify-center rounded-tile shadow-glaze-tile bg-glaze-n0 p-6">
+            <span className="font-glaze-display text-lg font-semibold text-glaze-n900">
               {page.summary}
             </span>
           </div>
@@ -544,7 +544,7 @@ function SidebarVariantsDemo() {
             <div className="flex h-full flex-col gap-3 p-4">
               <div className="flex items-center gap-2">
                 <SidebarTrigger />
-                <span className="font-glaze-display text-[14px] font-semibold text-glaze-sky-900">
+                <span className="font-glaze-display text-sm font-semibold text-glaze-sky-900">
                   variant=&quot;{variant}&quot; · collapsible=&quot;{collapsible}&quot;
                 </span>
               </div>
@@ -575,13 +575,13 @@ function TabsControlledDemo() {
           <TabsTrigger value="metrics">指标</TabsTrigger>
           <TabsTrigger value="logs">日志</TabsTrigger>
         </TabsList>
-        <TabsContent value="overview" className="rounded-[18px] bg-glaze-n25 p-4 text-[13px] text-glaze-n700">
+        <TabsContent value="overview" className="rounded-[18px] bg-glaze-n25 p-4 text-sm text-glaze-n700">
           所有核心服务运行健康，可用率 99.98%。
         </TabsContent>
-        <TabsContent value="metrics" className="rounded-[18px] bg-glaze-n25 p-4 text-[13px] text-glaze-n700">
+        <TabsContent value="metrics" className="rounded-[18px] bg-glaze-n25 p-4 text-sm text-glaze-n700">
           过去 1 小时平均 CPU 利用率 38%，P99 响应 24ms。
         </TabsContent>
-        <TabsContent value="logs" className="rounded-[18px] bg-glaze-n25 p-4 text-[13px] text-glaze-n700">
+        <TabsContent value="logs" className="rounded-[18px] bg-glaze-n25 p-4 text-sm text-glaze-n700">
           [00:12:41] edge-gateway 热重载路由表完成（耗时 14ms）。
         </TabsContent>
       </Tabs>
@@ -597,7 +597,7 @@ function AccordionControlledDemo() {
   return (
     <div className="flex w-full max-w-md flex-col gap-3">
       <div className="flex items-center justify-between">
-        <span className="text-[12px] text-glaze-n600">已展开 {openItems.length} / 3 项</span>
+        <span className="text-xs text-glaze-n600">已展开 {openItems.length} / 3 项</span>
         <Button
           size="sm"
           variant="secondary"
@@ -611,7 +611,7 @@ function AccordionControlledDemo() {
           <AccordionTrigger>
             <span className="flex min-w-0 flex-col">
               网络与边缘加速
-              <span className="text-[12px] font-normal text-glaze-n600">Anycast BGP · TLS 1.3</span>
+              <span className="text-xs font-normal text-glaze-n600">Anycast BGP · TLS 1.3</span>
             </span>
           </AccordionTrigger>
           <AccordionContent>
@@ -622,7 +622,7 @@ function AccordionControlledDemo() {
           <AccordionTrigger>
             <span className="flex min-w-0 flex-col">
               持久化快照策略
-              <span className="text-[12px] font-normal text-glaze-n600">每 6 小时增量归档</span>
+              <span className="text-xs font-normal text-glaze-n600">每 6 小时增量归档</span>
             </span>
           </AccordionTrigger>
           <AccordionContent>
@@ -633,7 +633,7 @@ function AccordionControlledDemo() {
           <AccordionTrigger>
             <span className="flex min-w-0 flex-col">
               零信任访问控制
-              <span className="text-[12px] font-normal text-glaze-n600">mTLS 双向证书校验</span>
+              <span className="text-xs font-normal text-glaze-n600">mTLS 双向证书校验</span>
             </span>
           </AccordionTrigger>
           <AccordionContent>
@@ -707,7 +707,7 @@ function DirectionHeroDemo() {
   const [rtl, setRtl] = React.useState(false)
   return (
     <div className="flex w-full max-w-md flex-col gap-4">
-      <label className="flex cursor-pointer items-center gap-2.5 text-[14px] font-medium">
+      <label className="flex cursor-pointer items-center gap-2.5 text-sm font-medium">
         <Switch checked={rtl} onCheckedChange={setRtl} />
         <span>从右到左</span>
       </label>
@@ -730,7 +730,7 @@ function DirectionMultiComponentsDemo() {
   const [rtl, setRtl] = React.useState(true)
   return (
     <div className="flex w-full max-w-md flex-col gap-4">
-      <label className="flex cursor-pointer items-center gap-2.5 text-[14px] font-medium">
+      <label className="flex cursor-pointer items-center gap-2.5 text-sm font-medium">
         <Switch checked={rtl} onCheckedChange={setRtl} />
         <span>从右到左</span>
       </label>
@@ -789,7 +789,7 @@ function PaginationInteractiveDemo() {
           </PaginationItem>
         </PaginationContent>
       </Pagination>
-      <span className="text-[12px] text-glaze-n600 tabular-nums">
+      <span className="text-xs text-glaze-n600 tabular-nums">
         第 {page} / {totalPages} 页
       </span>
     </div>
@@ -852,7 +852,7 @@ function CollapsibleControlledDemo() {
       <Collapsible open={open} onOpenChange={setOpen}>
         <CollapsibleTrigger>高级网络参数</CollapsibleTrigger>
         <CollapsibleContent>
-          <p className="m-0 text-[13px] text-glaze-n700">MTU 1500 · Keep-Alive 60s · TLS 1.3</p>
+          <p className="m-0 text-sm text-glaze-n700">MTU 1500 · Keep-Alive 60s · TLS 1.3</p>
         </CollapsibleContent>
       </Collapsible>
       <Collapsible disabled>
@@ -942,8 +942,8 @@ function DataTableLoadingEmptyDemo() {
         loading={mode === 'loading'}
         empty={
           <div className="flex flex-col items-center gap-1 py-6 text-center">
-            <span className="text-[14px] font-semibold text-glaze-n900">暂无告警服务</span>
-            <span className="text-[12px] text-glaze-n600">当前筛选条件下没有需要处理的实例</span>
+            <span className="text-sm font-semibold text-glaze-n900">暂无告警服务</span>
+            <span className="text-xs text-glaze-n600">当前筛选条件下没有需要处理的实例</span>
           </div>
         }
       />
@@ -1077,7 +1077,7 @@ function TreeViewCheckboxesDemo() {
           </TreeViewItemContent>
         </TreeViewItem>
       </TreeView>
-      <span className="text-[12px] text-glaze-n600">已勾选 {count} 项权限</span>
+      <span className="text-xs text-glaze-n600">已勾选 {count} 项权限</span>
     </div>
   )
 }
@@ -1123,7 +1123,7 @@ function TreeViewControlledDemo() {
           </TreeViewItemContent>
         </TreeViewItem>
       </TreeView>
-      <span className="font-glaze-mono text-[12px] text-glaze-n600">选中节点：{selectedId}</span>
+      <span className="font-glaze-mono text-xs text-glaze-n600">选中节点：{selectedId}</span>
     </div>
   )
 }
@@ -1138,13 +1138,13 @@ export const NAVIGATION_DEMOS: Record<string, ComponentDemoGroup> = {
             <TabsTrigger value="metrics">指标</TabsTrigger>
             <TabsTrigger value="logs">日志</TabsTrigger>
           </TabsList>
-          <TabsContent value="overview" className="rounded-[18px] bg-glaze-n25 p-4 text-[13px] text-glaze-n700">
+          <TabsContent value="overview" className="rounded-[18px] bg-glaze-n25 p-4 text-sm text-glaze-n700">
             14 个服务运行正常，可用率 99.98%。
           </TabsContent>
-          <TabsContent value="metrics" className="rounded-[18px] bg-glaze-n25 p-4 text-[13px] text-glaze-n700">
+          <TabsContent value="metrics" className="rounded-[18px] bg-glaze-n25 p-4 text-sm text-glaze-n700">
             当前 P95 延迟 18ms，吞吐量 42.6k req/s。
           </TabsContent>
-          <TabsContent value="logs" className="rounded-[18px] bg-glaze-n25 p-4 text-[13px] text-glaze-n700">
+          <TabsContent value="logs" className="rounded-[18px] bg-glaze-n25 p-4 text-sm text-glaze-n700">
             最近 1 小时无异常错误日志。
           </TabsContent>
         </Tabs>
@@ -1187,13 +1187,13 @@ export function Example() {
                 <span>终端</span>
               </TabsTrigger>
             </TabsList>
-            <TabsContent value="activity" className="rounded-[18px] bg-glaze-n25 p-4 text-[13px] text-glaze-n700">
+            <TabsContent value="activity" className="rounded-[18px] bg-glaze-n25 p-4 text-sm text-glaze-n700">
               14 个边缘节点在线，平均心跳延迟 11ms。
             </TabsContent>
-            <TabsContent value="alerts" className="rounded-[18px] bg-glaze-n25 p-4 text-[13px] text-glaze-n700">
+            <TabsContent value="alerts" className="rounded-[18px] bg-glaze-n25 p-4 text-sm text-glaze-n700">
               3 条未确认告警待处理（NAS 卷水位与证书续期提醒）。
             </TabsContent>
-            <TabsContent value="terminal" className="rounded-[18px] bg-glaze-n25 p-4 font-glaze-mono text-[12px] text-glaze-n900">
+            <TabsContent value="terminal" className="rounded-[18px] bg-glaze-n25 p-4 font-glaze-mono text-xs text-glaze-n900">
               $ kubectl get nodes --context prod-shanghai
             </TabsContent>
           </Tabs>
@@ -1266,10 +1266,10 @@ export function Example() {
                 账单（无权限）
               </TabsTrigger>
             </TabsList>
-            <TabsContent value="code" className="rounded-[18px] bg-glaze-n25 p-4 text-[13px] text-glaze-n700">
+            <TabsContent value="code" className="rounded-[18px] bg-glaze-n25 p-4 text-sm text-glaze-n700">
               main 分支，最近一次提交在 2 小时前。
             </TabsContent>
-            <TabsContent value="docs" className="rounded-[18px] bg-glaze-n25 p-4 text-[13px] text-glaze-n700">
+            <TabsContent value="docs" className="rounded-[18px] bg-glaze-n25 p-4 text-sm text-glaze-n700">
               12 篇文档，昨天更新过 3 篇。
             </TabsContent>
           </Tabs>
@@ -1302,13 +1302,13 @@ export function Example() {
               <TabsTrigger value="security">安全</TabsTrigger>
             </TabsList>
             <div className="flex-1">
-              <TabsContent value="general" keepMounted className="mt-0 rounded-inner bg-glaze-n25 p-4 text-[13px]">
+              <TabsContent value="general" keepMounted className="mt-0 rounded-inner bg-glaze-n25 p-4 text-sm">
                 <Input surface="white" placeholder="输入备注，切换标签后再切回仍保留" />
               </TabsContent>
-              <TabsContent value="network" keepMounted className="mt-0 rounded-inner bg-glaze-n25 p-4 text-[13px] text-glaze-n700">
+              <TabsContent value="network" keepMounted className="mt-0 rounded-inner bg-glaze-n25 p-4 text-sm text-glaze-n700">
                 HTTP/3 与 Anycast BGP 已开启。
               </TabsContent>
-              <TabsContent value="security" keepMounted className="mt-0 rounded-inner bg-glaze-n25 p-4 text-[13px] text-glaze-n700">
+              <TabsContent value="security" keepMounted className="mt-0 rounded-inner bg-glaze-n25 p-4 text-sm text-glaze-n700">
                 mTLS 双向证书校验生效中。
               </TabsContent>
             </div>
@@ -1407,7 +1407,7 @@ export function Example() {
           <AccordionTrigger>
             <span className="flex min-w-0 flex-col">
               网络与边缘加速
-              <span className="text-[12px] font-normal text-glaze-n600">Anycast BGP · TLS 1.3</span>
+              <span className="text-xs font-normal text-glaze-n600">Anycast BGP · TLS 1.3</span>
             </span>
           </AccordionTrigger>
           <AccordionContent>
@@ -1418,7 +1418,7 @@ export function Example() {
           <AccordionTrigger>
             <span className="flex min-w-0 flex-col">
               持久化快照策略
-              <span className="text-[12px] font-normal text-glaze-n600">每 6 小时增量归档</span>
+              <span className="text-xs font-normal text-glaze-n600">每 6 小时增量归档</span>
             </span>
           </AccordionTrigger>
           <AccordionContent>
@@ -1440,7 +1440,7 @@ export function Example() {
                 <AccordionTrigger>
                   <span className="flex min-w-0 flex-col">
                     华东主集群 · cn-sh-01
-                    <span className="text-[12px] font-normal text-glaze-n600">14 节点在线 · 延迟 11ms</span>
+                    <span className="text-xs font-normal text-glaze-n600">14 节点在线 · 延迟 11ms</span>
                   </span>
                 </AccordionTrigger>
                 <AccordionContent>
@@ -1454,7 +1454,7 @@ export function Example() {
                 <AccordionTrigger>
                   <span className="flex min-w-0 flex-col">
                     亚太边缘集群 · ap-sg-02
-                    <span className="text-[12px] font-normal text-glaze-n600">6 节点在线 · 磁盘水位 84%</span>
+                    <span className="text-xs font-normal text-glaze-n600">6 节点在线 · 磁盘水位 84%</span>
                   </span>
                 </AccordionTrigger>
                 <AccordionContent>
@@ -1477,7 +1477,7 @@ export function Example() {
         <AccordionTrigger>
           <span className="flex min-w-0 flex-col">
             华东主集群
-            <span className="text-[12px] font-normal text-glaze-n600">14 节点在线 · 延迟 11ms</span>
+            <span className="text-xs font-normal text-glaze-n600">14 节点在线 · 延迟 11ms</span>
           </span>
         </AccordionTrigger>
         <AccordionContent>
@@ -1577,7 +1577,7 @@ export function Example() {
                 </span>
               </CollapsibleTrigger>
               <CollapsibleContent>
-                <div className="flex flex-col gap-1 font-glaze-mono text-[12px]">
+                <div className="flex flex-col gap-1 font-glaze-mono text-xs">
                   <span>API_BASE_URL=https://api.example.com</span>
                   <span>NODE_ENV=production</span>
                   <span>EDGE_CACHE_TTL=3600</span>
@@ -1592,7 +1592,7 @@ export function Example() {
                 </span>
               </CollapsibleTrigger>
               <CollapsibleContent>
-                <p className="m-0 font-glaze-mono text-[12px]">sha256: 9f86d081884c7d659a2feaa0c55ad015</p>
+                <p className="m-0 font-glaze-mono text-xs">sha256: 9f86d081884c7d659a2feaa0c55ad015</p>
               </CollapsibleContent>
             </Collapsible>
           </div>
@@ -1637,7 +1637,7 @@ export function Example() {
                 </span>
               </CollapsibleTrigger>
               <CollapsibleContent>
-                <pre className="m-0 overflow-x-auto rounded-[12px] glaze-on-dark bg-glaze-ink p-3 font-glaze-mono text-[11px] text-glaze-n100">
+                <pre className="m-0 overflow-x-auto rounded-[12px] glaze-on-dark bg-glaze-ink p-3 font-glaze-mono text-2xs text-glaze-n100">
 {`{
   "compilerOptions": {
     "target": "ES2022",
@@ -1662,7 +1662,7 @@ export function Example() {
         </span>
       </CollapsibleTrigger>
       <CollapsibleContent>
-        <pre className="rounded-[12px] glaze-on-dark bg-glaze-ink p-3 text-[11px] text-glaze-n0">{'{ "compilerOptions": { "strict": true } }'}</pre>
+        <pre className="rounded-[12px] glaze-on-dark bg-glaze-ink p-3 text-2xs text-glaze-n0">{'{ "compilerOptions": { "strict": true } }'}</pre>
       </CollapsibleContent>
     </Collapsible>
   )
@@ -1850,7 +1850,7 @@ export function Example() {
         <ScrollArea className="h-44 w-full max-w-md rounded-[18px] bg-glaze-n25 p-4">
           <div className="flex flex-col gap-2.5">
             {Array.from({ length: 10 }, (_, i) => (
-              <div key={i} className="flex items-center justify-between rounded-[12px] bg-glaze-n0 px-3.5 py-2.5 text-[13px]">
+              <div key={i} className="flex items-center justify-between rounded-[12px] bg-glaze-n0 px-3.5 py-2.5 text-sm">
                 <span className="font-semibold">集群事件记录 #{i + 1}</span>
                 <span className="text-glaze-n500">12:0{i}</span>
               </div>
@@ -1865,7 +1865,7 @@ export function Example() {
     <ScrollArea className="h-44 rounded-[18px] bg-glaze-n25 p-4">
       <div className="flex flex-col gap-2.5">
         {Array.from({ length: 10 }, (_, i) => (
-          <div key={i} className="rounded-[12px] bg-glaze-n0 px-3.5 py-2.5 text-[13px]">
+          <div key={i} className="rounded-[12px] bg-glaze-n0 px-3.5 py-2.5 text-sm">
             集群事件记录 #{i + 1}
           </div>
         ))}
@@ -1888,7 +1888,7 @@ export function Example() {
                   className="flex h-24 w-32 shrink-0 flex-col justify-between rounded-[16px] bg-glaze-n0 p-3"
                 >
                   <HueTag hue={hue} size="xs">{hue}</HueTag>
-                  <span className="font-glaze-display text-[18px] font-semibold">0{idx + 1}</span>
+                  <span className="font-glaze-display text-lg font-semibold">0{idx + 1}</span>
                 </div>
               ))}
             </div>
@@ -1918,7 +1918,7 @@ export function Example() {
         title: '双向滚动',
         render: () => (
           <ScrollArea className="h-44 w-full max-w-lg rounded-[18px] bg-glaze-n25 p-3">
-            <div className="w-[640px] rounded-[12px] bg-glaze-n0 p-3 text-[12px]">
+            <div className="w-[640px] rounded-[12px] bg-glaze-n0 p-3 text-xs">
               <div className="grid grid-cols-5 border-b border-glaze-n150 pb-2 font-bold text-glaze-n600">
                 <span>节点</span>
                 <span>区域</span>
@@ -1959,9 +1959,9 @@ export function Example() {
     hero: {
       render: () => (
         <div className="flex w-full max-w-sm flex-col gap-4">
-          <div className="text-[13px] font-semibold">账户设置</div>
+          <div className="text-sm font-medium">账户设置</div>
           <Separator />
-          <div className="flex h-6 items-center gap-3 text-[13px] text-glaze-n700">
+          <div className="flex h-6 items-center gap-3 text-sm text-glaze-n700">
             <span>资料</span>
             <Separator orientation="vertical" />
             <span>安全</span>
@@ -1994,12 +1994,12 @@ export function Example() {
         render: () => (
           <Tile tone="white" className="w-full max-w-sm">
             <div className="flex items-center justify-between">
-              <span className="font-glaze-display text-[17px] font-semibold text-glaze-sky-900">华东主集群</span>
+              <span className="font-glaze-display text-base font-semibold text-glaze-sky-900">华东主集群</span>
               <HueTag hue="mint" size="xs">运行中</HueTag>
             </div>
-            <p className="m-0 mt-1 text-[13px] text-glaze-n700">cn-sh-01 · Kubernetes 1.31</p>
+            <p className="m-0 mt-1 text-sm text-glaze-n700">cn-sh-01 · Kubernetes 1.31</p>
             <Separator className="my-4" />
-            <div className="flex h-5 items-center justify-between text-[12px] font-semibold text-glaze-n600">
+            <div className="flex h-5 items-center justify-between text-xs font-medium text-glaze-n600">
               <span>14 节点</span>
               <Separator orientation="vertical" />
               <span>326 容器</span>
@@ -2016,7 +2016,7 @@ export function Example() {
     <Tile tone="white">
       <div className="font-bold">华东主集群</div>
       <Separator className="my-4" />
-      <div className="flex h-5 items-center gap-3 text-[12px]">
+      <div className="flex h-5 items-center gap-3 text-xs">
         <span>14 节点</span>
         <Separator orientation="vertical" />
         <span>326 容器</span>
@@ -2031,9 +2031,9 @@ export function Example() {
         minHeight: 140,
         render: () => (
           <div className="flex h-10 items-center gap-3 rounded-full bg-glaze-n25 px-4">
-            <span className="text-[13px] font-bold text-glaze-sky-900">在线 14</span>
+            <span className="text-sm font-semibold text-glaze-sky-900">在线 14</span>
             <Separator orientation="vertical" className="h-4" />
-            <span className="text-[13px] font-medium text-glaze-n700">P95 18ms</span>
+            <span className="text-sm font-medium text-glaze-n700">P95 18ms</span>
             <Separator orientation="vertical" className="h-4" />
             <Button size="sm" variant="soft" hue="periwinkle">刷新</Button>
           </div>
@@ -2068,7 +2068,7 @@ export function Example() {
   const [rtl, setRtl] = React.useState(false)
   return (
     <div className="flex flex-col gap-4">
-      <label className="flex items-center gap-2.5 text-[14px] font-medium">
+      <label className="flex items-center gap-2.5 text-sm font-medium">
         <Switch checked={rtl} onCheckedChange={setRtl} />
         从右到左
       </label>
@@ -2125,7 +2125,7 @@ export function Example() {
           <div className="grid w-full grid-cols-1 gap-4 sm:grid-cols-2">
             <DirectionProvider direction="ltr">
               <div dir="ltr" className="flex flex-col gap-3 rounded-[18px] bg-glaze-n25 p-4">
-                <span className="text-[12px] font-semibold text-glaze-n600">从左到右</span>
+                <span className="text-xs font-medium text-glaze-n600">从左到右</span>
                 <Slider defaultValue={70} hue="sky">
                   <div className="flex items-center justify-between">
                     <SliderLabel>进度</SliderLabel>
@@ -2137,7 +2137,7 @@ export function Example() {
             </DirectionProvider>
             <DirectionProvider direction="rtl">
               <div dir="rtl" className="flex flex-col gap-3 rounded-[18px] bg-glaze-n25 p-4">
-                <span className="text-[12px] font-semibold text-glaze-n600">从右到左</span>
+                <span className="text-xs font-medium text-glaze-n600">从右到左</span>
                 <Slider defaultValue={70} hue="periwinkle">
                   <div className="flex items-center justify-between">
                     <SliderLabel>التقدم</SliderLabel>
@@ -2543,7 +2543,7 @@ export function Example({ columns }: { columns: any[] }) {
     <DataTable
       table={table}
       loading={false}
-      empty={<div className="py-6 text-center text-[14px]">暂无告警服务</div>}
+      empty={<div className="py-6 text-center text-sm">暂无告警服务</div>}
     />
   )
 }`,

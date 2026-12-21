@@ -190,16 +190,37 @@ src/
 - **不写死颜色**：不要 `bg-[#…]`、`text-white`、`bg-white`、`bg-white/60`、`${hex}40`。用 `bg-glaze-*` / `text-glaze-*` 工具类、`var(--glaze-*)`，以及 `@/lib/tokens` 的 `HUE_PALETTES`、`TILE_THEMES`、`SEMANTIC_TOKENS`、`DATAVIZ_PALETTES`、`glass()`、`alpha()`。
 - 暗色由 `<html>` 上的 `.dark` 驱动。暗色下深浅对调：`n0` 始终是卡片表面，`n900` 始终是正文；`100` 底配 `700/900` 字在两种模式下都成立。
 - 反色填充（主按钮、Tooltip、选中态）用 `bg-glaze-inverse text-glaze-on-inverse`；轨道 `bg-glaze-track`，轨道上的浮起胶囊 `bg-glaze-raised`，遮罩 `bg-glaze-scrim`。`bg-glaze-<hue>-700/900` 上的字用 `text-glaze-on-inverse`；`500` 色填充上的字、开关滑块用 `text-glaze-on-accent` / `bg-glaze-on-accent`（两种模式都是白色）。
-- 阴影只用 `shadow-glaze-subtle`（小控件、浮起胶囊）、`shadow-glaze-knob`（滑块圆点）、`shadow-glaze-overlay` / `shadow-glaze-modal`（浮层），不写 `shadow-[…rgba(…)]`。
+- 阴影只用 `shadow-glaze-tile`（白卡）、`shadow-glaze-subtle`（小控件、浮起滑块）、`shadow-glaze-knob`（滑块圆点）、`shadow-glaze-button`（主按钮）、`shadow-glaze-overlay` / `shadow-glaze-modal`（浮层），不写 `shadow-[…rgba(…)]`。
 - 始终深色的区域（深色卡片、代码块、深色气泡、图片上的遮罩角标）加 `glaze-on-dark`，底色用 `bg-glaze-ink` / `bg-glaze-{sky,lilac,aqua}-dark`；区域内白字白底写 `text-glaze-n0`、`bg-glaze-n0/15`，深色卡片里写 `theme.ink`、`alpha(theme.ink, 15)`。
 - 柔彩卡片上的白色玻璃层用 `glass(0.6)` 或 `glaze-glass-60`；随卡片主题变化的前景色用 `theme.ink` / `theme.onInk`，判断白卡用 `theme.id === 'white'`。
 
+### 强调色与用色
+
+- **强调色只有一个，读 `accent`**：焦点环、选中态、链接、进度、图表第一个系列一律写 `glaze-accent-*`（`bg-glaze-accent-100`、`text-glaze-accent-700`、`ring-glaze-accent-500`、`HUE_PALETTES.accent`），带 `hue` 参数的组件默认 `hue = 'accent'`。不要在这些位置写死 `periwinkle` 或别的颜色。
+- `accent` 默认指向 periwinkle。换色在容器上加 `glaze-accent-<色>`（9 种之一），或者自己给 `--glaze-accent-50…900` 赋值；应用级写在 `<html>` 上，浮层才能跟着变。
+- `Hue` = 9 种柔彩色（`PastelHue`）+ `accent`；`TileTone` 15 种，`Status` 5 种，类型都在 `lib/tokens.ts`，不要另造。
+- **一个页面一个主色**：页面和区块在根元素上定一个 `glaze-accent-<色>`，卡片用 `tone="white"`、`tone="accent"` 和最多一张深色卡。其余柔彩色只用来表达状态（`SEMANTIC_TOKENS`、`TREND_HUES`）和确实需要区分的类别（标签、日历分类），不拿来给卡片换底色。
+- 卡片比例：约 70% 白卡、20% `accent` 卡、10% 深色卡（最多 1–2 张）。
+- 图表系列默认取 `DATAVIZ_PALETTES.series`（强调色、强调色深、中性灰、强调色浅，第五个系列起才换色系）；只有互不相关的类别才显式传 `DATAVIZ_PALETTES.categorical`。
+- 状态标签（`StatusPill`、`HueTag`）只放在状态需要被注意到的地方，一张卡最多一个；涨跌幅写成带颜色的文字，不套底色。
+
+### 排版
+
+- 字号只用这一套：`text-2xs` 11（角标、键帽、坐标轴）、`text-xs` 12（说明、标签内文字）、`text-sm` 14（正文、控件、表格）、`text-base` 16（小标题）、`text-lg` 18、`text-xl` 20（卡片标题）、`text-2xl` 24、`text-3xl` 30（中号数字）、`text-4xl` 36（页面标题）、`text-5xl` 48 / `text-6xl` 60（大号数字）。不写 `text-[13px]` 这类任意值。
+- 成句的文字（描述、列表行的第二行、提示）用 `text-sm`；`text-xs` 只给元信息（时间、计数、单位、标签）。
+- 字重：正文 400，标签和控件 `font-medium`，标题 `font-semibold`，只有 `text-3xl` 及以上的数字用 `font-bold`。14px 及以下不用 `font-bold`，12px 及以下不用 `font-semibold`。
+- 行高用字号自带的；要改就写 `leading-5` 这类刻度值，并且写在字号类后面（`cn` 会丢掉字号类前面的 `leading-*`）。字距只有 `tracking-tight`（20px 以上的标题和数字）和 `tracking-wide`（全大写小标签）。
+- 文字颜色三档：`n900` 正文和标题，`n700` 标签，`n600` 说明；`n500` 只用于占位符和装饰图标。页面标题也是 `n900`，不单独上色。
+- 数字用正文字体（已全局开启等宽数字），`font-glaze-mono` 只用于代码、命令、哈希、ID。
+
 ### 形状与层级
 
-- 页面背景 `bg-glaze-canvas`。`<Tile>` 不加 `border`、不加 `shadow-*`，只靠底色区分层级；只有浮层（Menu、Popover、Select、Dialog、Drawer、Toast）有轻描边和阴影。
-- 圆角分层：单行控件 `rounded-full` + `h-11`（44px），默认 `bg-glaze-n25` 无描边；`rounded-inner`（18px）用于 Textarea、FieldSet、Accordion、Collapsible；`rounded-overlay`（20px）用于浮层与 Toast；`rounded-tile`（28px）用于 Tile、Dialog、Drawer。
-- 柔彩色 `Hue` 有 9 种，`TileTone` 14 种，`Status` 5 种，类型都在 `lib/tokens.ts`，不要另造。
-- 仪表盘类示例的色彩比例：约 60% 白卡、30% 柔彩卡、10% 深色卡（最多 1–2 张）。
+- 页面背景 `bg-glaze-canvas`。`<Tile>` 自带表面处理（`glaze-tile`）：白卡是一条极淡的描边加轻阴影，柔彩卡和深色卡是顶部高光。不用 `<Tile>` 的白色卡片容器写 `rounded-tile bg-glaze-n0 shadow-glaze-tile`。卡片不再另加 `border`。
+- **嵌套最多两层**：卡片里可以有一层 `bg-glaze-n25` 的内嵌块，内嵌块里不再放底色块；更深的分组用分隔线（`border-glaze-n100`）和间距。
+- 圆角分层：`rounded-tile`（24px）用于 Tile、Dialog、Drawer；`rounded-overlay`（16px）用于浮层与 Toast；`rounded-inner`（14px）用于内嵌块、Textarea、FieldSet、Accordion；`rounded-control`（10px）用于输入类控件和滑块轨道；`rounded-thumb`（6px）用于轨道里的滑块和键帽；`rounded-item` / `rounded-icon`（8px）用于菜单项、列表行、图标底色。
+- **胶囊只给动作和标记**：Button、Toggle、标签（`StatusPill`、`HueTag`、`CountBadge`）、Switch、头像、进度条用 `rounded-full`。Input、Select、Combobox、DatePicker、NumberField 用 `FIELD_CONTROL`（`rounded-control`）；Tabs、SegmentedControl、ToggleGroup、Toolbar、Menubar 的轨道用 `rounded-control`，里面的项用 `rounded-thumb`。
+- 单行控件高度 40px（`h-10`），小号 32px（`h-8`）；输入类控件用 `CONTROL_SOFT` / `CONTROL_WHITE`，带一圈内描边，聚焦时换成强调色。
+- **卡片按内容定高**：同一行里卡片高度差得多时，给矮的那张补内容或者换栅格，不要让 `justify-between` 把内容撑到上下两端、中间空一截。
 
 ### 动效
 

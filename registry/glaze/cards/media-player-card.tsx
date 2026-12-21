@@ -149,10 +149,10 @@ export function MediaPlayerCard({
         </div>
 
         <div className="flex min-w-0 flex-col gap-0.5">
-          <span className="truncate font-glaze-display text-[17px] leading-snug font-semibold">
+          <span className="truncate font-glaze-display text-base leading-snug font-semibold">
             {title}
           </span>
-          <span className="truncate text-[12px]" style={{ color: theme.soft }}>
+          <span className="truncate text-xs" style={{ color: theme.soft }}>
             {preset ? `${artist} · ${preset.label}` : artist}
           </span>
         </div>
@@ -161,7 +161,7 @@ export function MediaPlayerCard({
           <button
             type="button"
             onClick={togglePlay}
-            className={`inline-flex h-8 cursor-pointer items-center gap-1.5 rounded-full px-3 text-[12px] font-semibold whitespace-nowrap glaze-focus ${PRESS_CLASS}`}
+            className={`inline-flex h-8 cursor-pointer items-center gap-1.5 rounded-full px-3 text-xs font-medium whitespace-nowrap glaze-focus ${PRESS_CLASS}`}
             style={{ backgroundColor: theme.ink, color: theme.onInk }}
           >
             {isPlaying ? <Pause size={14} weight="fill" /> : <Play size={14} weight="fill" />}
@@ -209,10 +209,10 @@ export function MediaPlayerCard({
           )}
           <div className="min-w-0 flex-1">
             <div className="flex items-center gap-2">
-              <span className="truncate font-glaze-display text-[17px] font-semibold">{title}</span>
+              <span className="truncate font-glaze-display text-base font-semibold">{title}</span>
               {platform && <SocialPlatformBadge platform={platform} size="xs" />}
             </div>
-            <div className="truncate text-[12px]" style={{ color: theme.soft }}>
+            <div className="truncate text-xs" style={{ color: theme.soft }}>
               {preset ? `${artist} · ${preset.label}` : artist}
             </div>
           </div>
@@ -264,7 +264,7 @@ export function MediaPlayerCard({
       </div>
       <div className="flex flex-col gap-1.5">
         <Progress value={progress} />
-        <div className="flex justify-between font-glaze-mono text-[12px] tabular-nums" style={{ color: theme.soft }}>
+        <div className="flex justify-between font-glaze-mono text-xs tabular-nums" style={{ color: theme.soft }}>
           <span>{elapsedLabel}</span>
           <span>{duration}</span>
         </div>

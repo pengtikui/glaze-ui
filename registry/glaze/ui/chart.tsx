@@ -88,7 +88,7 @@ export function getChartTheme(tile: TileTheme): ChartTheme {
     gridColor: isDark
       ? alpha(tile.ink, 12)
       : tile.id === 'white'
-        ? 'var(--glaze-n150)'
+        ? 'var(--glaze-n100)'
         : tile.divider,
     axisColor: isDark ? alpha(tile.ink, 68) : tile.soft,
     cursorFill: isDark ? alpha(tile.ink, 8) : alpha('var(--glaze-n900)', 4.5),
@@ -114,7 +114,7 @@ export function resolveSeriesColor(
   const entry = config?.[key]
   if (entry?.color) return entry.color
   if (entry?.hue) return HUE_PALETTES[entry.hue][500]
-  return DATAVIZ_PALETTES.categorical[index % DATAVIZ_PALETTES.categorical.length]
+  return DATAVIZ_PALETTES.series[index % DATAVIZ_PALETTES.series.length]
 }
 
 /** Legend follows the given key order (Recharts sorts by name by default); keys not in the list go last */
@@ -234,12 +234,12 @@ export function ChartContainer({
         }}
         className={cn(
           'relative mx-auto aspect-video w-full min-w-0 select-none font-sans tabular-nums',
-          hasKeyboardNav && 'rounded-item outline-none focus-visible:ring-2 focus-visible:ring-glaze-periwinkle-500',
+          hasKeyboardNav && 'rounded-item outline-none focus-visible:ring-2 focus-visible:ring-glaze-accent-500',
           '[&_.recharts-surface]:outline-none [&_.recharts-wrapper]:outline-none',
           // Recharts 3 renders tick labels in a sibling `.recharts-cartesian-axis-tick-labels` layer,
           // so target the `*-tick-value` text class directly instead of `.recharts-cartesian-axis-tick text`.
-          '[&_.recharts-cartesian-axis-tick-value]:fill-(--chart-axis) [&_.recharts-cartesian-axis-tick-value]:text-[12px] [&_.recharts-cartesian-axis-tick-value]:font-medium',
-          '[&_.recharts-polar-angle-axis-tick-value]:fill-(--chart-axis) [&_.recharts-polar-angle-axis-tick-value]:text-[12px] [&_.recharts-polar-angle-axis-tick-value]:font-semibold',
+          '[&_.recharts-cartesian-axis-tick-value]:fill-(--chart-axis) [&_.recharts-cartesian-axis-tick-value]:text-xs [&_.recharts-cartesian-axis-tick-value]:font-medium',
+          '[&_.recharts-polar-angle-axis-tick-value]:fill-(--chart-axis) [&_.recharts-polar-angle-axis-tick-value]:text-xs [&_.recharts-polar-angle-axis-tick-value]:font-medium',
           // Recharts defaults (#ccc) for grid and cursor follow the tile theme.
           "[&_.recharts-cartesian-grid_line[stroke='#ccc']]:stroke-(--chart-grid) [&_.recharts-polar-grid_[stroke='#ccc']]:stroke-(--chart-grid)",
           "[&_.recharts-tooltip-cursor[stroke='#ccc']]:stroke-(--chart-cursor) [&_.recharts-rectangle.recharts-tooltip-cursor[fill='#ccc']]:fill-(--chart-cursor-fill)",
@@ -265,7 +265,7 @@ export function ChartContainer({
             {activeText && (
               <div
                 aria-hidden="true"
-                className="pointer-events-none absolute top-1.5 right-1.5 z-20 max-w-[85%] truncate rounded-full bg-glaze-inverse px-3 py-1 text-[12px] font-semibold text-glaze-on-inverse shadow-glaze-overlay"
+                className="pointer-events-none absolute top-1.5 right-1.5 z-20 max-w-[85%] truncate rounded-full bg-glaze-inverse px-3 py-1 text-xs font-medium text-glaze-on-inverse shadow-glaze-overlay"
               >
                 <span className="mr-1.5 font-glaze-mono opacity-75">
                   {activeIdx! + 1}/{summaryCount}
@@ -353,7 +353,7 @@ export function ChartTooltipContent({
       data-slot="chart-tooltip"
       className={cn(
         'pointer-events-none tabular-nums',
-        compact ? 'min-w-26 rounded-item px-2.5 py-1.5 text-[12px]' : 'min-w-36 rounded-inner px-3.5 py-2.5 text-[12px]',
+        compact ? 'min-w-26 rounded-item px-2.5 py-1.5 text-xs' : 'min-w-36 rounded-inner px-3.5 py-2.5 text-xs',
         isInk
           ? 'glaze-on-dark border border-glaze-n0/10 bg-glaze-ink text-glaze-n0 shadow-glaze-overlay'
           : 'glaze-elevated border border-glaze-n100 bg-glaze-n0 text-glaze-n900 shadow-glaze-overlay',
@@ -366,7 +366,7 @@ export function ChartTooltipContent({
           data-slot="chart-tooltip-label"
           className={cn(
             'font-semibold',
-            compact ? 'mb-1 text-[12px]' : 'mb-1.5 text-[12px]',
+            compact ? 'mb-1 text-xs' : 'mb-1.5 text-xs',
             isInk ? 'text-glaze-n0/70' : 'text-glaze-n700',
           )}
         >
@@ -385,7 +385,7 @@ export function ChartTooltipContent({
             (typeof entryPayload?.fill === 'string' ? entryPayload.fill : undefined) ??
             cfg?.color ??
             (cfg?.hue ? HUE_PALETTES[cfg.hue][500] : undefined) ??
-            DATAVIZ_PALETTES.categorical[idx % DATAVIZ_PALETTES.categorical.length]
+            DATAVIZ_PALETTES.series[idx % DATAVIZ_PALETTES.series.length]
 
           const displayName = cfg?.label ?? entry.name ?? dataKey
           const rawVal = entry.value
@@ -503,7 +503,7 @@ export function ChartLegendContent({
     <div
       data-slot="chart-legend"
       className={cn(
-        'flex flex-wrap items-center gap-x-4 gap-y-1.5 text-[12px]',
+        'flex flex-wrap items-center gap-x-4 gap-y-1.5 text-xs',
         layout === 'vertical' && 'flex-col items-start',
         verticalAlign === 'top' ? 'pb-2.5' : verticalAlign === 'bottom' && 'pt-3',
         align === 'center' && 'justify-center',

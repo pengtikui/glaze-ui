@@ -52,12 +52,12 @@ export function SliderControlCard({
 
   return (
     <Tile size={size} tone={tone} className={cn('justify-between', className)} data-slot="slider-control-card" {...props}>
-      <span className="text-[14px] font-medium" style={{ color: theme.soft }}>
+      <span className="text-sm font-medium" style={{ color: theme.soft }}>
         {label}
       </span>
-      <div className="font-glaze-display text-[48px] leading-none font-bold tabular-nums">
+      <div className="font-glaze-display text-5xl leading-none font-bold tabular-nums">
         {val}
-        <span className="ml-0.5 text-[17px] font-bold" style={{ color: theme.soft }}>
+        <span className="ml-0.5 text-base font-semibold" style={{ color: theme.soft }}>
           {unit}
         </span>
       </div>

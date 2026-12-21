@@ -70,14 +70,14 @@ export function NpsScoreCard({
     >
       <div className="flex items-start justify-between gap-3">
         <div className="min-w-0">
-          <div className="truncate text-[14px] font-medium" style={{ color: theme.soft }}>
+          <div className="truncate text-sm font-medium" style={{ color: theme.soft }}>
             {title}
           </div>
           <div className="mt-1 flex items-baseline gap-2">
-            <span className="font-glaze-display text-[40px] leading-none font-bold tracking-[-0.03em] tabular-nums">
+            <span className="font-glaze-display text-4xl leading-none font-bold tracking-tight tabular-nums">
               {score}
             </span>
-            <span className="font-glaze-mono text-[12px] font-semibold" style={{ color: theme.soft }}>
+            <span className="font-glaze-mono text-xs font-medium" style={{ color: theme.soft }}>
               NPS
             </span>
           </div>
@@ -90,7 +90,7 @@ export function NpsScoreCard({
             </StatusPill>
           )}
           <span
-            className="text-[12px] whitespace-nowrap tabular-nums"
+            className="text-xs whitespace-nowrap tabular-nums"
             style={{ color: theme.soft }}
           >
             {responses.toLocaleString('zh-CN')} 份反馈
@@ -111,7 +111,7 @@ export function NpsScoreCard({
       <div className="grid grid-cols-3 gap-3">
         {breakdown.map((item) => (
           <div key={item.label} className="flex min-w-0 flex-col gap-0.5">
-            <span className="flex items-center gap-1.5 text-[12px]" style={{ color: theme.soft }}>
+            <span className="flex items-center gap-1.5 text-xs" style={{ color: theme.soft }}>
               <span
                 className="h-2 w-2 shrink-0 rounded-full"
                 style={{ backgroundColor: item.color }}
@@ -119,10 +119,10 @@ export function NpsScoreCard({
               <span className="truncate">{item.label}</span>
             </span>
             <div className="flex items-baseline gap-1.5">
-              <span className="font-glaze-display text-[18px] font-semibold tabular-nums">
+              <span className="font-glaze-display text-lg font-semibold tabular-nums">
                 {item.value}%
               </span>
-              <span className="truncate font-glaze-mono text-[11px]" style={{ color: theme.soft }}>
+              <span className="truncate font-glaze-mono text-2xs" style={{ color: theme.soft }}>
                 {item.range}
               </span>
             </div>

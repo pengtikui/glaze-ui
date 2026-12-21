@@ -573,7 +573,7 @@ export function AiStudioDemoPage() {
         <div className="mx-auto flex max-w-[1440px] flex-wrap items-center justify-between gap-3">
           <div className="flex items-center gap-3">
             <FeatureIcon icon={SparklesIcon} hue="periwinkle" surface="tinted" size={22} className="size-10 rounded-control" />
-            <h1 className="m-0 font-glaze-display text-[22px] leading-[28px] font-semibold text-glaze-sky-900">
+            <h1 className="m-0 font-glaze-display text-xl font-semibold text-glaze-sky-900">
               AI 工作台
             </h1>
           </div>
@@ -652,7 +652,7 @@ export function AiStudioDemoPage() {
       {workspaceMode === 'studio' ? (
         <main className="mx-auto grid w-full max-w-[1440px] flex-1 grid-cols-1 gap-4 p-4 sm:p-6 lg:grid-cols-12">
           {/* Left Session Rail */}
-          <aside className="flex flex-col justify-between gap-4 rounded-tile bg-glaze-n0 p-4 lg:col-span-3 xl:col-span-2">
+          <aside className="flex flex-col justify-between gap-4 rounded-tile shadow-glaze-tile bg-glaze-n0 p-4 lg:col-span-3 xl:col-span-2">
             <div className="flex flex-col gap-3">
               <Button
                 variant="primary"
@@ -669,7 +669,7 @@ export function AiStudioDemoPage() {
               </Button>
 
               <div className="flex flex-col gap-1">
-                <span className="px-2 text-[12px] leading-[16px] font-semibold tracking-[0.04em] text-glaze-n600 uppercase">
+                <span className="px-2 text-xs font-medium tracking-wide text-glaze-n600 uppercase">
                   最近会话
                 </span>
                 {SESSIONS.map((s) => {
@@ -688,13 +688,13 @@ export function AiStudioDemoPage() {
                       <span
                         className={
                           selected
-                            ? 'truncate text-[14px] leading-[20px] font-bold text-glaze-periwinkle-900'
-                            : 'truncate text-[14px] leading-[20px] font-medium text-glaze-n900'
+                            ? 'truncate text-sm font-semibold text-glaze-periwinkle-900'
+                            : 'truncate text-sm font-medium text-glaze-n900'
                         }
                       >
                         {s.title}
                       </span>
-                      <span className="flex items-center justify-between text-[12px] leading-[16px] text-glaze-n600">
+                      <span className="flex items-center justify-between text-xs text-glaze-n600">
                         <span>{s.model}</span>
                         <span>{s.time}</span>
                       </span>
@@ -706,13 +706,13 @@ export function AiStudioDemoPage() {
 
             <div className="flex flex-col gap-2 rounded-inner bg-glaze-mint-50 p-3.5 text-glaze-mint-900">
               <div className="flex items-center justify-between">
-                <span className="inline-flex items-center gap-1.5 text-[12px] leading-[16px] font-semibold">
+                <span className="inline-flex items-center gap-1.5 text-xs font-medium">
                   <Robot size={14} weight="duotone" />
                   <span>智能体</span>
                 </span>
                 <StatusDot status="normal" mode="ripple" size="sm" />
               </div>
-              <span className="text-[12px] leading-[16px] text-glaze-mint-700">
+              <span className="text-xs text-glaze-mint-700">
                 3 个子智能体在线 · 平均首字延迟 0.42s
               </span>
             </div>
@@ -722,18 +722,18 @@ export function AiStudioDemoPage() {
           <section
             className={
               inspectorOpen
-                ? 'flex min-h-[700px] flex-col overflow-hidden rounded-tile bg-glaze-n0 lg:col-span-9 xl:col-span-6'
-                : 'flex min-h-[700px] flex-col overflow-hidden rounded-tile bg-glaze-n0 lg:col-span-9 xl:col-span-10'
+                ? 'flex min-h-[700px] flex-col overflow-hidden rounded-tile shadow-glaze-tile bg-glaze-n0 lg:col-span-9 xl:col-span-6'
+                : 'flex min-h-[700px] flex-col overflow-hidden rounded-tile shadow-glaze-tile bg-glaze-n0 lg:col-span-9 xl:col-span-10'
             }
           >
             <div className="flex items-center justify-between gap-2 border-b border-glaze-n150 px-5 py-3">
               <div className="flex items-center gap-2">
-                <span className="text-[17px] leading-[24px] font-bold text-glaze-sky-900">
+                <span className="text-base font-semibold text-glaze-sky-900">
                   {SESSIONS.find((s) => s.id === activeSession)?.title}
                 </span>
                 <StatusPill status={promptStatus === 'streaming' ? 'info' : 'normal'} size="sm">{promptStatus === 'streaming' ? '正在生成' : '就绪'}</StatusPill>
               </div>
-              <span className="font-glaze-mono text-[12px] leading-[16px] text-glaze-n600">
+              <span className="font-glaze-mono text-xs text-glaze-n600">
                 {STUDIO_MODELS.find((m) => m.id === model)?.name}
               </span>
             </div>
@@ -867,7 +867,7 @@ export function AiStudioDemoPage() {
                           </AiPlanContent>
                         </AiPlan>
 
-                        <p className="m-0 text-[15px] leading-[24px] text-glaze-n900">
+                        <p className="m-0 text-base text-glaze-n900">
                           {branchReplies[branchIdx - 1]}
                           <AiInlineCitation
                             index={1}
@@ -972,7 +972,7 @@ export function AiStudioDemoPage() {
                               <AiReasoningContent>{turn.reasoning}</AiReasoningContent>
                             </AiReasoning>
                           )}
-                          {turn.text && <p className="m-0 text-[15px] leading-[24px]">{turn.text}</p>}
+                          {turn.text && <p className="m-0 text-base">{turn.text}</p>}
                           {turn.role === 'assistant' && !turn.streaming && (
                             <AiMessageQuickToolbar textToCopy={turn.text} />
                           )}
@@ -1066,9 +1066,9 @@ export function AiStudioDemoPage() {
 
           {/* Right Inspector Panel */}
           {inspectorOpen && (
-            <aside className="flex flex-col gap-3 rounded-tile bg-glaze-n0 p-4 lg:col-span-12 xl:col-span-4">
+            <aside className="flex flex-col gap-3 rounded-tile shadow-glaze-tile bg-glaze-n0 p-4 lg:col-span-12 xl:col-span-4">
               <div className="flex items-center justify-between gap-2">
-                <span className="text-[17px] leading-[24px] font-bold text-glaze-sky-900">
+                <span className="text-base font-semibold text-glaze-sky-900">
                   工作区
                 </span>
                 <SegmentedControl
@@ -1100,28 +1100,28 @@ export function AiStudioDemoPage() {
                     <div className="flex flex-col gap-3">
                       <Tile tone="periwinkle" className="min-h-28 p-5">
                         <div className="flex items-center justify-between">
-                          <span className="text-[12px] leading-[16px] font-semibold">订单列表 P99</span>
+                          <span className="text-xs font-medium">订单列表 P99</span>
                           <HueTag hue="periwinkle" size="xs" tone="solid">
                             -86%
                           </HueTag>
                         </div>
-                        <span className="mt-2 font-glaze-display text-[32px] leading-[36px] font-bold tracking-[-0.02em] tabular-nums">
+                        <span className="mt-2 font-glaze-display text-3xl font-bold tracking-tight tabular-nums">
                           118 ms
                         </span>
-                        <span className="mt-1 text-[12px] leading-[16px] opacity-80">
+                        <span className="mt-1 text-xs opacity-80">
                           修复前 842 ms
                         </span>
                       </Tile>
                       <div className="grid grid-cols-2 gap-3">
                         <Tile tone="mint" className="min-h-24 p-5">
-                          <span className="text-[12px] leading-[16px] font-semibold opacity-80">缓存命中率</span>
-                          <span className="mt-auto font-glaze-display text-[22px] leading-[28px] font-semibold tabular-nums">
+                          <span className="text-xs font-medium opacity-80">缓存命中率</span>
+                          <span className="mt-auto font-glaze-display text-xl font-semibold tabular-nums">
                             92%
                           </span>
                         </Tile>
                         <Tile tone="sky" className="min-h-24 p-5">
-                          <span className="text-[12px] leading-[16px] font-semibold opacity-80">单次扫描行数</span>
-                          <span className="mt-auto font-glaze-display text-[22px] leading-[28px] font-semibold tabular-nums">
+                          <span className="text-xs font-medium opacity-80">单次扫描行数</span>
+                          <span className="mt-auto font-glaze-display text-xl font-semibold tabular-nums">
                             20
                           </span>
                         </Tile>
@@ -1183,35 +1183,35 @@ export function AiStudioDemoPage() {
                     defaultExpandedIds={['order-api', 'order-api/src']}
                   >
                     <TreeViewItem id="order-api" branch>
-                      <TreeViewItemTrigger className="text-[12px]">
+                      <TreeViewItemTrigger className="text-xs">
                         <span className="truncate font-glaze-mono">order-api</span>
                       </TreeViewItemTrigger>
                       <TreeViewItemContent>
                         <TreeViewItem id="order-api/src" branch>
-                          <TreeViewItemTrigger className="text-[12px]">
+                          <TreeViewItemTrigger className="text-xs">
                             <span className="truncate font-glaze-mono">src</span>
                           </TreeViewItemTrigger>
                           <TreeViewItemContent>
                             <TreeViewItem id="order-api/src/orders.cache.ts">
-                              <TreeViewItemTrigger className="text-[12px]">
+                              <TreeViewItemTrigger className="text-xs">
                                 <span className="truncate font-glaze-mono">orders.cache.ts</span>
                                 <HueTag hue="mint" size="xs" className="ml-auto">A</HueTag>
                               </TreeViewItemTrigger>
                             </TreeViewItem>
                             <TreeViewItem id="order-api/src/orders.repository.ts">
-                              <TreeViewItemTrigger className="text-[12px]">
+                              <TreeViewItemTrigger className="text-xs">
                                 <span className="truncate font-glaze-mono">orders.repository.ts</span>
                                 <HueTag hue="peach" size="xs" className="ml-auto">M</HueTag>
                               </TreeViewItemTrigger>
                             </TreeViewItem>
                             <TreeViewItem id="order-api/src/orders.service.ts">
-                              <TreeViewItemTrigger className="text-[12px]">
+                              <TreeViewItemTrigger className="text-xs">
                                 <span className="truncate font-glaze-mono">orders.service.ts</span>
                                 <HueTag hue="peach" size="xs" className="ml-auto">M</HueTag>
                               </TreeViewItemTrigger>
                             </TreeViewItem>
                             <TreeViewItem id="order-api/src/orders.test.ts">
-                              <TreeViewItemTrigger className="text-[12px]">
+                              <TreeViewItemTrigger className="text-xs">
                                 <span className="truncate font-glaze-mono">orders.test.ts</span>
                                 <HueTag hue="mint" size="xs" className="ml-auto">A</HueTag>
                               </TreeViewItemTrigger>
@@ -1219,7 +1219,7 @@ export function AiStudioDemoPage() {
                           </TreeViewItemContent>
                         </TreeViewItem>
                         <TreeViewItem id="order-api/migrations/add_orders_index.sql">
-                          <TreeViewItemTrigger className="text-[12px]">
+                          <TreeViewItemTrigger className="text-xs">
                             <span className="truncate font-glaze-mono">add_orders_index.sql</span>
                             <HueTag hue="mint" size="xs" className="ml-auto">A</HueTag>
                           </TreeViewItemTrigger>

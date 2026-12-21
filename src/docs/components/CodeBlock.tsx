@@ -52,14 +52,14 @@ export function CodeBlock({
     >
       <div className="flex items-center justify-between border-b border-white/8 px-4 py-2.5">
         <div className="flex items-center gap-2">
-          <span className="font-glaze-mono text-[12px] font-medium text-[#9CA3B5]">
+          <span className="font-glaze-mono text-xs font-medium text-[#9CA3B5]">
             {filename || language}
           </span>
         </div>
         <button
           type="button"
           onClick={handleCopy}
-          className="inline-flex cursor-pointer items-center gap-1.5 rounded-full bg-white/8 px-3 py-1 text-[12px] font-medium text-[#D5DAE5] transition-colors hover:bg-white/14 hover:text-white"
+          className="inline-flex cursor-pointer items-center gap-1.5 rounded-full bg-white/8 px-3 py-1 text-xs font-medium text-[#D5DAE5] transition-colors hover:bg-white/14 hover:text-white"
         >
           {copied ? <Check size={13} weight="bold" className="text-glaze-aqua-300" /> : <Copy size={13} />}
           <span>{copied ? ui.common.copied : ui.common.copy}</span>
@@ -74,7 +74,7 @@ export function CodeBlock({
         />
       ) : trimmed ? (
         <pre
-          className="docs-code-scroll m-0 overflow-auto p-4 font-glaze-mono text-[13px] leading-6 text-[#E6EAF2]"
+          className="docs-code-scroll m-0 overflow-auto p-4 font-glaze-mono text-sm leading-6 text-[#E6EAF2]"
           style={maxHeight ? { maxHeight } : undefined}
         >
           <code>{trimmed}</code>
@@ -82,7 +82,7 @@ export function CodeBlock({
       ) : (
         <div
           role="status"
-          className="flex items-center p-4 font-glaze-mono text-[13px] leading-6 text-[#9CA3B5]"
+          className="flex items-center p-4 font-glaze-mono text-sm leading-6 text-[#9CA3B5]"
           style={{ minHeight: maxHeight ? Math.min(maxHeight, 160) : 96 }}
         >
           {ui.common.loadingSource}

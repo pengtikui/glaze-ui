@@ -449,7 +449,7 @@ export function AiPromptPlaygroundBlock({
           </HueTag>
         </div>
 
-        <div className="min-h-56 flex-1 rounded-inner bg-glaze-n25 p-4 text-[14px] leading-relaxed whitespace-pre-wrap text-glaze-n900">
+        <div className="min-h-56 flex-1 rounded-inner bg-glaze-n25 p-4 text-sm leading-relaxed whitespace-pre-wrap text-glaze-n900">
           {state.text || (
             <span className="text-glaze-n500">等待首字响应…</span>
           )}
@@ -461,7 +461,7 @@ export function AiPromptPlaygroundBlock({
           )}
         </div>
 
-        <div className="flex items-center justify-between text-[12px] text-glaze-n600 tabular-nums">
+        <div className="flex items-center justify-between text-xs text-glaze-n600 tabular-nums">
           <span>{model.provider} · 上下文 {model.contextWindow ?? '128K'}</span>
           <span className="font-glaze-mono">{state.tokens} tokens</span>
         </div>
@@ -477,10 +477,10 @@ export function AiPromptPlaygroundBlock({
     >
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div className="min-w-0">
-          <h2 className="m-0 font-glaze-display text-[22px] leading-7 font-bold tracking-[-0.02em] text-glaze-n900">
+          <h2 className="m-0 font-glaze-display text-xl font-bold tracking-tight text-glaze-n900">
             {title}
           </h2>
-          <p className="mt-0.5 mb-0 text-[13px] text-glaze-n600">{resolvedSubtitle}</p>
+          <p className="mt-0.5 mb-0 text-sm text-glaze-n600">{resolvedSubtitle}</p>
         </div>
 
         <div className="flex flex-wrap items-center gap-2">
@@ -510,7 +510,7 @@ export function AiPromptPlaygroundBlock({
       <Tile tone="white" size="f" className="gap-4 p-5">
         {showSystemPrompt && (
           <div className="flex flex-col gap-1.5">
-            <span className="text-[12px] font-semibold text-glaze-n600">系统提示词</span>
+            <span className="text-xs font-medium text-glaze-n600">系统提示词</span>
             <Textarea
               value={systemPrompt}
               onChange={(e) => setSystemPrompt(e.target.value)}
@@ -522,14 +522,14 @@ export function AiPromptPlaygroundBlock({
 
         <div className="flex flex-col gap-1.5">
           <div className="flex flex-wrap items-center justify-between gap-2">
-            <span className="text-[12px] font-semibold text-glaze-n600">用户提示词</span>
+            <span className="text-xs font-medium text-glaze-n600">用户提示词</span>
             <div className="flex flex-wrap items-center gap-1.5">
               {PROMPT_PRESETS.map((preset) => (
                 <button
                   key={preset.label}
                   type="button"
                   onClick={() => setPrompt(preset.prompt)}
-                  className="cursor-pointer rounded-full outline-none focus-visible:ring-2 focus-visible:ring-glaze-periwinkle-500"
+                  className="cursor-pointer rounded-full outline-none focus-visible:ring-2 focus-visible:ring-glaze-accent-500"
                 >
                   <HueTag hue="periwinkle" tone="soft" size="xs">
                     <Sparkle size={11} weight="fill" />
@@ -568,10 +568,10 @@ export function AiPromptPlaygroundBlock({
               }}
             >
               <div className="flex items-center justify-between">
-                <SliderLabel className="text-[13px] font-semibold text-glaze-n700">
+                <SliderLabel className="text-sm font-medium text-glaze-n700">
                   采样温度
                 </SliderLabel>
-                <SliderValue className="font-glaze-mono text-[13px]">
+                <SliderValue className="font-glaze-mono text-sm">
                   {() => temperature.toFixed(1)}
                 </SliderValue>
               </div>
@@ -580,7 +580,7 @@ export function AiPromptPlaygroundBlock({
           </div>
 
           <div className="flex items-center gap-2">
-            <span className="text-[12px] text-glaze-n600">
+            <span className="text-xs text-glaze-n600">
               {temperature <= 0.3
                 ? '偏确定性，适合抽取与代码'
                 : temperature >= 0.9

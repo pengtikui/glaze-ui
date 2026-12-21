@@ -28,12 +28,12 @@ export interface MenuItemProps extends React.ComponentProps<typeof BaseMenu.Item
 }
 
 const ITEM_BASE =
-  'flex cursor-pointer items-center gap-2 rounded-item px-3 py-2 text-[14px] font-medium text-glaze-n900 select-none outline-none transition-colors duration-150 ease-[cubic-bezier(0.2,0,0,1)] data-highlighted:bg-glaze-n50 data-disabled:pointer-events-none data-disabled:opacity-40 [&>svg]:shrink-0 [&>svg]:opacity-75'
+  'flex cursor-pointer items-center gap-2 rounded-item px-3 py-2 text-sm font-medium text-glaze-n900 select-none outline-none transition-colors duration-150 ease-[cubic-bezier(0.2,0,0,1)] data-highlighted:bg-glaze-n50 data-disabled:pointer-events-none data-disabled:opacity-40 [&>svg]:shrink-0 [&>svg]:opacity-75'
 
 const ITEM_DANGER = 'text-glaze-coral-700 data-highlighted:bg-glaze-coral-100'
 
 const INDICATOR_BOX =
-  'inline-flex h-4 w-4 shrink-0 items-center justify-center text-glaze-periwinkle-700'
+  'inline-flex h-4 w-4 shrink-0 items-center justify-center text-glaze-accent-700'
 
 export function Menu(props: React.ComponentProps<typeof BaseMenu.Root>) {
   return <BaseMenu.Root {...props} />
@@ -162,7 +162,7 @@ export function MenuLabel({
   return (
     <BaseMenu.GroupLabel
       data-slot="menu-label"
-      className={cn('px-3 pt-2 pb-1 text-[12px] font-semibold text-glaze-n600', className)}
+      className={cn('px-3 pt-2 pb-1 text-xs font-medium text-glaze-n600', className)}
       {...props}
     />
   )

@@ -19,7 +19,7 @@ export function FieldLegend({
   return (
     <BaseFieldset.Legend
       data-slot="field-legend"
-      className={cn('text-[15px] font-bold text-glaze-n900', className)}
+      className={cn('text-base font-semibold text-glaze-n900', className)}
       {...props}
     />
   )

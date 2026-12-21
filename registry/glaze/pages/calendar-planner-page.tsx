@@ -147,7 +147,7 @@ export function CalendarPlannerPage() {
     <div className="min-h-screen bg-glaze-canvas text-glaze-n900">
       <div className="mx-auto flex max-w-312 flex-col gap-8 px-4 py-8 sm:px-6 sm:py-10">
         <header className="flex flex-wrap items-end justify-between gap-4">
-          <h1 className="m-0 font-glaze-display text-[32px] leading-[36px] font-semibold tracking-[-0.015em] text-glaze-sky-900 sm:text-[38px] sm:leading-[46px]">
+          <h1 className="m-0 font-glaze-display text-3xl font-semibold tracking-tight text-glaze-sky-900 sm:text-4xl sm:leading-11.5">
             团队日程
           </h1>
 
@@ -199,7 +199,7 @@ export function CalendarPlannerPage() {
               </Tile>
 
               <Tile tone="white" className="min-h-0 justify-start gap-4">
-                <span className="text-[17px] leading-[24px] font-bold text-glaze-sky-900">
+                <span className="text-base font-semibold text-glaze-sky-900">
                   我的日历
                 </span>
                 <div className="flex flex-col gap-3">
@@ -209,7 +209,7 @@ export function CalendarPlannerPage() {
                     { key: 'customer', label: '客户演示与商务', hue: 'mint' as Hue },
                   ].map((item) => (
                     <div key={item.key} className="flex items-center justify-between gap-2">
-                      <label className="inline-flex cursor-pointer items-center gap-2.5 text-[14px] leading-[20px] font-medium text-glaze-n900 select-none">
+                      <label className="inline-flex cursor-pointer items-center gap-2.5 text-sm font-medium text-glaze-n900 select-none">
                         <Checkbox
                           checked={enabledCals[item.key]}
                           onCheckedChange={(v) =>
@@ -228,11 +228,11 @@ export function CalendarPlannerPage() {
               </Tile>
 
               <Tile tone="sky-dark" className="min-h-0 justify-start gap-2">
-                <span className="text-[12px] leading-[16px] text-(--tile-soft)">选中日期</span>
-                <span className="font-glaze-display text-[22px] leading-[28px] font-semibold text-(--tile-ink)">
+                <span className="text-xs text-(--tile-soft)">选中日期</span>
+                <span className="font-glaze-display text-xl font-semibold text-(--tile-ink)">
                   {selectedDate ? format(selectedDate, 'MM 月 dd 日') : '本周'}
                 </span>
-                <span className="text-[14px] leading-[20px] text-(--tile-soft)">
+                <span className="text-sm text-(--tile-soft)">
                   本周 {visibleEvents.length} 场会议
                 </span>
               </Tile>
@@ -241,7 +241,7 @@ export function CalendarPlannerPage() {
             <main className="flex flex-col lg:col-span-8 xl:col-span-9">
               <Tile tone="white" className="h-full flex-1 justify-start gap-4">
                 <div className="flex items-center justify-between">
-                  <h2 className="m-0 font-glaze-display text-[22px] leading-[28px] font-semibold text-glaze-sky-900">
+                  <h2 className="m-0 font-glaze-display text-xl font-semibold text-glaze-sky-900">
                     2026 年 11 月第 4 周
                   </h2>
                   <StatusPill status="normal" size="sm">{`${visibleEvents.length} 项日程`}</StatusPill>
@@ -256,16 +256,16 @@ export function CalendarPlannerPage() {
                         className="flex min-h-[460px] flex-col gap-3 rounded-inner bg-glaze-n25 p-3"
                       >
                         <div className="flex items-baseline justify-between border-b border-glaze-n100 pb-2">
-                          <span className="font-glaze-display text-[14px] leading-[20px] font-semibold text-glaze-sky-900">
+                          <span className="font-glaze-display text-sm font-semibold text-glaze-sky-900">
                             {wd.label}
                           </span>
-                          <span className="font-glaze-mono text-[12px] leading-[16px] font-semibold text-glaze-n600">
+                          <span className="font-glaze-mono text-xs font-medium text-glaze-n600">
                             {wd.date}
                           </span>
                         </div>
 
                         {dayEvents.length === 0 ? (
-                          <div className="flex flex-1 items-center justify-center text-[12px] leading-[16px] text-glaze-n600">
+                          <div className="flex flex-1 items-center justify-center text-xs text-glaze-n600">
                             无日程
                           </div>
                         ) : (
@@ -284,17 +284,17 @@ export function CalendarPlannerPage() {
                                 className="flex cursor-pointer flex-col gap-2 rounded-inner p-3 transition-transform hover:-translate-y-0.5"
                                 style={{ backgroundColor: pal[100], color: pal[900] }}
                               >
-                                <div className="flex items-center justify-between text-[12px] leading-[16px] font-semibold">
+                                <div className="flex items-center justify-between text-xs font-medium">
                                   <span className="inline-flex items-center gap-1 tabular-nums">
                                     <Clock size={14} weight="bold" />
                                     {ev.time}
                                   </span>
                                   <span>{ev.duration}</span>
                                 </div>
-                                <div className="text-[14px] leading-[20px] font-bold">
+                                <div className="text-sm font-semibold">
                                   {ev.title}
                                 </div>
-                                <div className="flex items-center gap-1 text-[12px] leading-[16px] opacity-80">
+                                <div className="flex items-center gap-1 text-xs opacity-80">
                                   <MapPin size={14} />
                                   <span className="truncate">{ev.location}</span>
                                 </div>

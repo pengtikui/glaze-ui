@@ -113,6 +113,7 @@ const SURFACE: Record<Hue, string> = {
   lemon: 'bg-glaze-lemon-50 text-glaze-lemon-900',
   aqua: 'bg-glaze-aqua-50 text-glaze-aqua-900',
   periwinkle: 'bg-glaze-periwinkle-50 text-glaze-periwinkle-900',
+  accent: 'bg-glaze-accent-50 text-glaze-accent-900',
   coral: 'bg-glaze-coral-50 text-glaze-coral-900',
 }
 
@@ -172,7 +173,7 @@ export function AiGuardrailTitle({ className, ...props }: React.ComponentProps<'
   return (
     <div
       data-slot="ai-guardrail-title"
-      className={cn('font-glaze-display text-[14px] font-semibold', className)}
+      className={cn('font-glaze-display text-sm font-semibold', className)}
       {...props}
     />
   )
@@ -188,7 +189,7 @@ export function AiGuardrailDescription({
   return (
     <p
       data-slot="ai-guardrail-description"
-      className={cn('m-0 mt-0.5 text-[12px] leading-relaxed', className)}
+      className={cn('m-0 mt-0.5 text-xs leading-relaxed', className)}
       style={{ color: palette[700], ...style }}
       {...props}
     />
@@ -201,7 +202,7 @@ export function AiGuardrailExcerpt({ className, ...props }: React.ComponentProps
     <div
       data-slot="ai-guardrail-excerpt"
       className={cn(
-        'rounded-item glaze-glass-85 px-3 py-2 font-glaze-mono text-[12px] leading-relaxed text-glaze-n900',
+        'rounded-item glaze-glass-85 px-3 py-2 font-glaze-mono text-xs leading-relaxed text-glaze-n900',
         className,
       )}
       {...props}
@@ -241,7 +242,7 @@ export function AiRedactedText({
       data-slot="ai-redacted-text"
       data-revealed={revealed ? '' : undefined}
       className={cn(
-        'relative inline-flex items-center gap-1 rounded-[6px] px-1.5 py-0.5 align-baseline font-glaze-mono text-[12px] font-semibold',
+        'relative inline-flex items-center gap-1 rounded-[6px] px-1.5 py-0.5 align-baseline font-glaze-mono text-xs font-medium',
         revealed
           ? 'bg-glaze-peach-100 text-glaze-peach-900'
           : 'bg-glaze-n100 text-glaze-n700',
@@ -253,7 +254,7 @@ export function AiRedactedText({
       {!revealed && (
         <span
           aria-label={`已脱敏：${label}`}
-          className="pointer-events-none absolute inset-0 flex items-center justify-center rounded-[6px] bg-glaze-n100/90 text-[11px] font-semibold text-glaze-n700"
+          className="pointer-events-none absolute inset-0 flex items-center justify-center rounded-[6px] bg-glaze-n100/90 text-2xs font-medium text-glaze-n700"
         >
           [{label}]
         </span>

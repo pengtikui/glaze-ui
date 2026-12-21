@@ -56,7 +56,7 @@ Extends: `SeparatorProps`
 | --- | --- | --- | --- |
 | `withHandle?` | `boolean` | `false` | Whether to show a pill handle with a grip icon in the middle of the separator |
 | `variant?` | `ResizableHandleVariant` | `'line'` | Separator style: line (thin line), pill (soft pill track), gap (transparent gap, for separating cards) |
-| `hue?` | `Hue` | `'periwinkle'` | Accent color on hover, focus and drag |
+| `hue?` | `Hue` | `'accent'` | Accent color on hover, focus and drag |
 | `className?` | `string` | — | Custom class name for the separator container |
 
 ### ResizableSeparatorOverlay
@@ -65,7 +65,7 @@ Extends: `SeparatorOverlayProps`
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
-| `hue?` | `Hue` | `'periwinkle'` | Accent color of the preview line |
+| `hue?` | `Hue` | `'accent'` | Accent color of the preview line |
 | `className?` | `string` | — | Custom class name for the preview line |
 
 ### useDefaultLayout
@@ -194,7 +194,7 @@ export interface ResizableHandleProps extends SeparatorProps {
 export function ResizableHandle({
   withHandle = false,
   variant = 'line',
-  hue = 'periwinkle',
+  hue = 'accent',
   className,
   style,
   children,
@@ -298,7 +298,7 @@ export interface ResizableSeparatorOverlayProps extends SeparatorOverlayProps {
 
 /** Use with ResizablePanelGroup's resizePreviewMode="separator": only a preview line is drawn while dragging; the layout changes on release. */
 export function ResizableSeparatorOverlay({
-  hue = 'periwinkle',
+  hue = 'accent',
   className,
   style,
   ...props

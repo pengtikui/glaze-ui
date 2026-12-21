@@ -28,7 +28,7 @@ export function AiSourcesCard({
       <div className="flex items-center justify-between gap-2">
         <div className="flex items-center gap-2">
           <BookOpen size={17} weight="duotone" style={{ color: theme.accent }} />
-          <span className="font-glaze-display text-[17px] font-semibold">{title}</span>
+          <span className="font-glaze-display text-base font-semibold">{title}</span>
         </div>
         <HueTag hue="sky" size="xs">
           {sources.length} 篇
@@ -36,7 +36,7 @@ export function AiSourcesCard({
       </div>
 
       {queryLabel && (
-        <span className="-mt-1 text-[12px]" style={{ color: theme.soft }}>
+        <span className="-mt-1 text-xs" style={{ color: theme.soft }}>
           {queryLabel}
         </span>
       )}

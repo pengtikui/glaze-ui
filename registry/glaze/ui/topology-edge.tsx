@@ -36,7 +36,7 @@ const EDGE_STROKE_BY_STATUS: Record<Status, string> = {
 }
 
 const EDGE_ACTIVE_STROKE_BY_STATUS: Record<Status, string> = {
-  normal: 'var(--glaze-periwinkle-500)',
+  normal: 'var(--glaze-accent-500)',
   info: 'var(--glaze-sky-500)',
   warning: 'var(--glaze-peach-500)',
   error: 'var(--glaze-coral-500)',
@@ -69,7 +69,7 @@ export function TopologyEdgeLabel({
         data-status={status}
         data-selected={selected ? '' : undefined}
         className={cn(
-          'nodrag nopan pointer-events-auto absolute inline-flex cursor-pointer items-center gap-1.5 rounded-full bg-(--topology-edge-label-bg) px-2.5 py-0.5 font-glaze-mono text-[12px] font-semibold text-(--topology-edge-label-ink) outline-none transition-[opacity,transform,box-shadow] duration-150 focus-visible:ring-2 focus-visible:ring-glaze-periwinkle-500 focus-visible:ring-offset-2',
+          'nodrag nopan pointer-events-auto absolute inline-flex cursor-pointer items-center gap-1.5 rounded-full bg-(--topology-edge-label-bg) px-2.5 py-0.5 font-glaze-mono text-xs font-medium text-(--topology-edge-label-ink) outline-none transition-[opacity,transform,box-shadow] duration-150 focus-visible:ring-2 focus-visible:ring-glaze-accent-500 focus-visible:ring-offset-2',
           selected
             ? 'z-20 shadow-[0_0_0_1.5px_var(--topology-edge-label-ring)]'
             : 'z-10 shadow-glaze-subtle',
@@ -84,14 +84,14 @@ export function TopologyEdgeLabel({
               : isWarn
                 ? 'var(--glaze-peach-100)'
                 : selected
-                  ? 'var(--glaze-periwinkle-100)'
+                  ? 'var(--glaze-accent-100)'
                   : 'var(--glaze-n0)',
             '--topology-edge-label-ink': isFault
               ? 'var(--glaze-coral-700)'
               : isWarn
                 ? 'var(--glaze-peach-700)'
                 : selected
-                  ? 'var(--glaze-periwinkle-900)'
+                  ? 'var(--glaze-accent-900)'
                   : 'var(--glaze-n700)',
             '--topology-edge-label-ring': EDGE_ACTIVE_STROKE_BY_STATUS[status],
             ...style,
@@ -237,7 +237,7 @@ export const TopologyEdge = React.memo(function TopologyEdge({
     : isWarn
       ? 'var(--glaze-peach-500)'
       : active
-        ? 'var(--glaze-periwinkle-500)'
+        ? 'var(--glaze-accent-500)'
         : 'var(--glaze-sky-500)'
   const flowClassName = cn(
     'pointer-events-none',

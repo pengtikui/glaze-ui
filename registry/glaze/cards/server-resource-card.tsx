@@ -31,7 +31,7 @@ export function ServerResourceCard({
   return (
     <Tile size={size} tone={tone} className={cn('justify-between gap-4', className)} data-slot="server-resource-card" {...props}>
       <div className="flex items-center justify-between gap-2">
-        <span className="truncate text-[14px] font-semibold" style={{ color: theme.soft }}>
+        <span className="truncate text-sm font-semibold" style={{ color: theme.soft }}>
           {nodeName}
         </span>
         <StatusPill status="normal" size="sm">健康</StatusPill>
@@ -49,10 +49,10 @@ export function ServerResourceCard({
               className="shrink-0"
             />
             <div className="flex min-w-0 flex-col gap-0.5">
-              <div className="truncate font-glaze-display text-[15px] font-semibold">
+              <div className="truncate font-glaze-display text-base font-semibold">
                 {it.label}
               </div>
-              <div className="truncate text-[12px] font-medium" style={{ color: theme.soft }}>
+              <div className="truncate text-xs font-medium" style={{ color: theme.soft }}>
                 {it.val >= 80 ? '偏高' : it.val >= 55 ? '中等' : '正常'}
               </div>
             </div>

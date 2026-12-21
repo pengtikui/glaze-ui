@@ -45,7 +45,7 @@ import {
   type GlazeIconLayer,
   type GlazeIconMotion,
 } from '@/lib/glaze-icon'
-import { HUE_HEX, HUE_LIST, HUE_PALETTES, type Hue } from '@/lib/tokens'
+import { HUE_HEX, HUE_LIST, HUE_PALETTES, type PastelHue } from '@/lib/tokens'
 import { localizePath, type Locale } from '@/docs/i18n'
 import { getUi } from '@/docs/i18n/ui'
 import { useLocale } from '@/docs/router'
@@ -136,7 +136,7 @@ interface IconCategory {
   id: string
   en: string
   cn: string
-  hue: Hue
+  hue: PastelHue
 }
 
 interface IconCatalogItem {
@@ -145,7 +145,7 @@ interface IconCatalogItem {
   zh: string
   category: string
   /** 图标自己的默认颜色，没有时用分类的颜色 */
-  hue?: Hue
+  hue?: PastelHue
   words: string[]
   base?: string
   badge?: string
@@ -164,7 +164,7 @@ const PAGE_SIZE = 120
 let catalogCache: IconCatalog | null = null
 const componentCache = new Map<string, GlazeIconComponent>()
 
-function iconComponent(item: IconCatalogItem, defaultHue: Hue): GlazeIconComponent {
+function iconComponent(item: IconCatalogItem, defaultHue: PastelHue): GlazeIconComponent {
   let c = componentCache.get(item.name)
   if (!c) {
     c = createGlazeIcon({
@@ -188,7 +188,7 @@ function mixHex(a: string, b: string, t: number) {
 }
 
 /** 写死颜色的独立 SVG，数值与 glaze.css 的 .glaze-icon 一致 */
-function buildStaticSvg(item: IconCatalogItem, hue: Hue, dark: boolean, px = 48) {
+function buildStaticSvg(item: IconCatalogItem, hue: PastelHue, dark: boolean, px = 48) {
   const p = HUE_HEX[dark ? 'dark' : 'light'][hue]
   const tone: Record<string, string> = dark
     ? { back: p[300], body: p[500], deep: p[50], paper: p[900] }
@@ -220,7 +220,7 @@ function buildStaticSvg(item: IconCatalogItem, hue: Hue, dark: boolean, px = 48)
 function buildCodeSnippet(
   tab: CodeTab,
   item: IconCatalogItem,
-  hue: Hue,
+  hue: PastelHue,
   surface: FeatureIconSurface,
   size: FeatureIconSize,
   dark: boolean,
@@ -248,12 +248,12 @@ const IconGridCell = React.memo(function IconGridCell({
 }: {
   item: IconCatalogItem
   icon: GlazeIconComponent
-  hue: Hue
+  hue: PastelHue
   surface: FeatureIconSurface
   iconPx: number
   selected: boolean
   onSelect: (item: IconCatalogItem) => void
-  onQuickCopy: (item: IconCatalogItem, hue: Hue) => void
+  onQuickCopy: (item: IconCatalogItem, hue: PastelHue) => void
 }) {
   // 整个格子悬停或用键盘聚焦时播放图标的动效
   const [hot, setHot] = React.useState(false)
@@ -285,7 +285,7 @@ const IconGridCell = React.memo(function IconGridCell({
       />
       <span
         className={cn(
-          'w-full truncate font-glaze-mono text-[11px] leading-tight',
+          'w-full truncate font-glaze-mono text-2xs leading-tight',
           selected ? 'font-bold text-glaze-periwinkle-900' : 'text-glaze-n700',
         )}
       >
@@ -309,8 +309,8 @@ function InspectorDrawerContent({
 }: {
   item: IconCatalogItem
   icon: GlazeIconComponent
-  hue: Hue
-  onChangeHue: (h: Hue) => void
+  hue: PastelHue
+  onChangeHue: (h: PastelHue) => void
   surface: FeatureIconSurface
   darkCard: boolean
   codeTab: CodeTab
@@ -333,7 +333,7 @@ function InspectorDrawerContent({
               <Icon hue={hue} size={24} />
               <Icon hue={hue} size={16} />
             </span>
-            <span className="text-[11px] font-medium text-glaze-n600">{copy.light}</span>
+            <span className="text-2xs font-medium text-glaze-n600">{copy.light}</span>
           </div>
           <div className="dark flex flex-col items-center justify-center gap-2 rounded-inner bg-glaze-n0 py-4 text-glaze-n900">
             <FeatureIcon icon={icon} hue={hue} surface={surface} size={previewSize} />
@@ -341,15 +341,15 @@ function InspectorDrawerContent({
               <Icon hue={hue} size={24} />
               <Icon hue={hue} size={16} />
             </span>
-            <span className="text-[11px] font-medium text-glaze-n600">{copy.dark}</span>
+            <span className="text-2xs font-medium text-glaze-n600">{copy.dark}</span>
           </div>
         </div>
 
         <div className="flex flex-col justify-between gap-3 rounded-inner bg-glaze-n25 p-3.5">
           <div className="flex flex-col gap-2">
-            <div className="flex items-center justify-between text-[12px]">
+            <div className="flex items-center justify-between text-xs">
               <span className="font-semibold text-glaze-n700">{copy.color(isEn ? p.en : p.cn)}</span>
-              <span className="font-glaze-mono text-[11px] text-glaze-n600">{hue}</span>
+              <span className="font-glaze-mono text-2xs text-glaze-n600">{hue}</span>
             </div>
             <div className="flex items-center justify-between gap-1">
               {HUE_LIST.map((h) => (
@@ -372,7 +372,7 @@ function InspectorDrawerContent({
           </div>
 
           <div className="flex items-center justify-between border-t border-glaze-n100 pt-2.5">
-            <span className="text-[12px] font-semibold text-glaze-n700">{copy.size}</span>
+            <span className="text-xs font-medium text-glaze-n700">{copy.size}</span>
             <div className="flex items-center gap-1">
               {(['md', 'lg', 'xl'] as FeatureIconSize[]).map((sz) => (
                 <button
@@ -380,7 +380,7 @@ function InspectorDrawerContent({
                   type="button"
                   onClick={() => onChangePreviewSize(sz)}
                   className={cn(
-                    'h-6 cursor-pointer rounded-full px-2.5 font-glaze-mono text-[11px] font-semibold uppercase transition-colors',
+                    'h-6 cursor-pointer rounded-full px-2.5 font-glaze-mono text-2xs font-medium uppercase transition-colors',
                     previewSize === sz
                       ? 'bg-glaze-inverse text-glaze-on-inverse'
                       : 'bg-glaze-n0 text-glaze-n700 hover:bg-glaze-n100',
@@ -409,7 +409,7 @@ function InspectorDrawerContent({
                 type="button"
                 onClick={() => onChangeCodeTab(t)}
                 className={cn(
-                  'h-7 cursor-pointer rounded-full px-3 text-[11px] font-semibold transition-colors',
+                  'h-7 cursor-pointer rounded-full px-3 text-2xs font-medium transition-colors',
                   codeTab === t
                     ? 'bg-glaze-n0 text-glaze-sky-900'
                     : 'text-glaze-n600 hover:text-glaze-n900',
@@ -425,7 +425,7 @@ function InspectorDrawerContent({
               {item.words.slice(0, 5).map((word) => (
                 <span
                   key={word}
-                  className="rounded-full bg-glaze-n25 px-2 py-0.5 text-[11px] text-glaze-n600"
+                  className="rounded-full bg-glaze-n25 px-2 py-0.5 text-2xs text-glaze-n600"
                 >
                   {word}
                 </span>
@@ -434,7 +434,7 @@ function InspectorDrawerContent({
           )}
         </div>
 
-        <pre className="m-0 max-h-36 overflow-auto rounded-inner glaze-on-dark bg-glaze-ink p-3.5 font-glaze-mono text-[12px] leading-relaxed text-glaze-n100">
+        <pre className="m-0 max-h-36 overflow-auto rounded-inner glaze-on-dark bg-glaze-ink p-3.5 font-glaze-mono text-xs leading-relaxed text-glaze-n100">
           <code>{snippet}</code>
         </pre>
       </div>
@@ -454,8 +454,8 @@ export function IconsIndexPage({ hideHeader = false }: { hideHeader?: boolean } 
 
   const [query, setQuery] = React.useState('')
   const [category, setCategory] = React.useState('all')
-  const [hueMode, setHueMode] = React.useState<Hue | 'semantic'>('semantic')
-  const [inspectorHueOverride, setInspectorHueOverride] = React.useState<Hue | null>(null)
+  const [hueMode, setHueMode] = React.useState<PastelHue | 'semantic'>('semantic')
+  const [inspectorHueOverride, setInspectorHueOverride] = React.useState<PastelHue | null>(null)
   const [surface, setSurface] = React.useState<FeatureIconSurface>('soft')
   const [iconPx, setIconPx] = React.useState<24 | 32 | 40>(32)
   const [darkCard, setDarkCard] = React.useState(false)
@@ -497,7 +497,7 @@ export function IconsIndexPage({ hideHeader = false }: { hideHeader?: boolean } 
   }, [catalog])
 
   const resolveIconHue = React.useCallback(
-    (item: IconCatalogItem): Hue =>
+    (item: IconCatalogItem): PastelHue =>
       hueMode === 'semantic' ? (item.hue ?? categoryMap.get(item.category)?.hue ?? 'sky') : hueMode,
     [hueMode, categoryMap],
   )
@@ -583,7 +583,7 @@ export function IconsIndexPage({ hideHeader = false }: { hideHeader?: boolean } 
   }, [])
 
   const handleQuickCopy = React.useCallback(
-    (item: IconCatalogItem, hue: Hue) => {
+    (item: IconCatalogItem, hue: PastelHue) => {
       const jsx = buildCodeSnippet('jsx', item, hue, surface, 'lg', darkCard)
       copyText(jsx, `${item.exportName} JSX`)
     },
@@ -591,7 +591,7 @@ export function IconsIndexPage({ hideHeader = false }: { hideHeader?: boolean } 
   )
 
   const handleDownloadSvg = React.useCallback(
-    (item: IconCatalogItem, hue: Hue) => {
+    (item: IconCatalogItem, hue: PastelHue) => {
       const svg = buildStaticSvg(item, hue, darkCard)
       const blob = new Blob([svg], { type: 'image/svg+xml;charset=utf-8' })
       const url = URL.createObjectURL(blob)
@@ -626,12 +626,12 @@ export function IconsIndexPage({ hideHeader = false }: { hideHeader?: boolean } 
         <header className="flex flex-wrap items-end justify-between gap-4">
           <div className="flex flex-col gap-1.5">
             <div className="flex flex-wrap items-baseline gap-3">
-              <h1 className="m-0 font-glaze-display text-[34px] leading-10 font-semibold tracking-[-0.015em] text-glaze-sky-900">
+              <h1 className="m-0 font-glaze-display text-3xl leading-10 font-semibold tracking-tight text-glaze-sky-900">
                 {copy.title}
               </h1>
               <a
                 href={localizePath('/docs/icons', locale)}
-                className="inline-flex items-center gap-1 rounded-full bg-glaze-n0 px-3 py-1 text-[12px] font-semibold text-glaze-periwinkle-700 no-underline transition-colors hover:bg-glaze-periwinkle-100"
+                className="inline-flex items-center gap-1 rounded-full bg-glaze-n0 px-3 py-1 text-xs font-medium text-glaze-periwinkle-700 no-underline transition-colors hover:bg-glaze-periwinkle-100"
               >
                 {copy.usage}
                 <ArrowRight size={12} weight="bold" />
@@ -639,7 +639,7 @@ export function IconsIndexPage({ hideHeader = false }: { hideHeader?: boolean } 
               <button
                 type="button"
                 onClick={copyCli}
-                className="hidden cursor-pointer items-center gap-1.5 rounded-full bg-glaze-n0 px-3 py-1 font-glaze-mono text-[12px] font-medium text-glaze-n700 transition-colors hover:bg-glaze-n100 hover:text-glaze-n900 md:inline-flex"
+                className="hidden cursor-pointer items-center gap-1.5 rounded-full bg-glaze-n0 px-3 py-1 font-glaze-mono text-xs font-medium text-glaze-n700 transition-colors hover:bg-glaze-n100 hover:text-glaze-n900 md:inline-flex"
               >
                 {cliCopied ? (
                   <Check size={12} weight="bold" className="text-glaze-mint-500" />
@@ -679,7 +679,7 @@ export function IconsIndexPage({ hideHeader = false }: { hideHeader?: boolean } 
                       <X size={13} />
                     </button>
                   ) : (
-                    <kbd className="hidden rounded bg-glaze-n100 px-1.5 py-0.5 font-glaze-mono text-[10px] font-semibold text-glaze-n700 sm:inline">
+                    <kbd className="hidden rounded bg-glaze-n100 px-1.5 py-0.5 font-glaze-mono text-2xs font-medium text-glaze-n700 sm:inline">
                       /
                     </kbd>
                   )}
@@ -687,7 +687,7 @@ export function IconsIndexPage({ hideHeader = false }: { hideHeader?: boolean } 
               </InputGroup>
             </div>
 
-            {/* Hue Swatches */}
+            {/* PastelHue Swatches */}
             <div className="flex items-center gap-1.5" role="group" aria-label={copy.iconColorAria}>
               <button
                 type="button"
@@ -697,7 +697,7 @@ export function IconsIndexPage({ hideHeader = false }: { hideHeader?: boolean } 
                 }}
                 title={copy.autoColorTitle}
                 className={cn(
-                  'inline-flex h-7 cursor-pointer items-center gap-1 rounded-full px-2.5 text-[12px] font-semibold transition-colors',
+                  'inline-flex h-7 cursor-pointer items-center gap-1 rounded-full px-2.5 text-xs font-medium transition-colors',
                   hueMode === 'semantic'
                     ? 'bg-glaze-inverse text-glaze-on-inverse'
                     : 'bg-glaze-n25 text-glaze-n700 hover:bg-glaze-n100',
@@ -744,7 +744,7 @@ export function IconsIndexPage({ hideHeader = false }: { hideHeader?: boolean } 
                     type="button"
                     onClick={() => setSurface(v)}
                     className={cn(
-                      'h-7 cursor-pointer rounded-full px-2.5 text-[12px] font-semibold transition-colors',
+                      'h-7 cursor-pointer rounded-full px-2.5 text-xs font-medium transition-colors',
                       surface === v
                         ? 'bg-glaze-sky-900 text-glaze-on-inverse'
                         : 'text-glaze-n700 hover:text-glaze-n900',
@@ -762,7 +762,7 @@ export function IconsIndexPage({ hideHeader = false }: { hideHeader?: boolean } 
                     type="button"
                     onClick={() => setIconPx(px)}
                     className={cn(
-                      'h-7 cursor-pointer rounded-full px-2 font-glaze-mono text-[11px] font-semibold transition-colors',
+                      'h-7 cursor-pointer rounded-full px-2 font-glaze-mono text-2xs font-medium transition-colors',
                       iconPx === px
                         ? 'bg-glaze-n0 text-glaze-sky-900'
                         : 'text-glaze-n600 hover:text-glaze-n900',
@@ -799,7 +799,7 @@ export function IconsIndexPage({ hideHeader = false }: { hideHeader?: boolean } 
               type="button"
               onClick={() => setCategory('all')}
               className={cn(
-                'shrink-0 cursor-pointer rounded-full px-3 py-1.5 text-[12px] font-semibold',
+                'shrink-0 cursor-pointer rounded-full px-3 py-1.5 text-xs font-medium',
                 category === 'all' ? 'bg-glaze-sky-900 text-glaze-on-inverse' : 'bg-glaze-n0 text-glaze-n700',
               )}
             >
@@ -814,7 +814,7 @@ export function IconsIndexPage({ hideHeader = false }: { hideHeader?: boolean } 
                   type="button"
                   onClick={() => setCategory(cat.id)}
                   className={cn(
-                    'shrink-0 cursor-pointer rounded-full px-3 py-1.5 text-[12px] font-medium',
+                    'shrink-0 cursor-pointer rounded-full px-3 py-1.5 text-xs font-medium',
                     category === cat.id
                       ? 'bg-glaze-sky-900 font-semibold text-glaze-on-inverse'
                       : 'bg-glaze-n0 text-glaze-n700',
@@ -831,20 +831,20 @@ export function IconsIndexPage({ hideHeader = false }: { hideHeader?: boolean } 
         <div className="flex items-start gap-5">
           {/* Left Sticky Category Rail (lg+) */}
           <aside className="sticky top-[132px] hidden w-[204px] shrink-0 lg:block">
-            <ScrollArea className="max-h-[calc(100vh-152px)] rounded-tile bg-glaze-n0 [&_[data-slot=scroll-area-scrollbar]]:my-4 [&_[data-slot=scroll-area-scrollbar]]:mr-1 [&_[data-slot=scroll-area-scrollbar]]:w-1 [&_[data-slot=scroll-area-thumb]]:bg-glaze-n300/80 [&_[data-slot=scroll-area-viewport]]:max-h-[calc(100vh-152px)]">
+            <ScrollArea className="max-h-[calc(100vh-152px)] rounded-tile shadow-glaze-tile bg-glaze-n0 [&_[data-slot=scroll-area-scrollbar]]:my-4 [&_[data-slot=scroll-area-scrollbar]]:mr-1 [&_[data-slot=scroll-area-scrollbar]]:w-1 [&_[data-slot=scroll-area-thumb]]:bg-glaze-n300/80 [&_[data-slot=scroll-area-viewport]]:max-h-[calc(100vh-152px)]">
               <div className="flex flex-col gap-0.5 p-2.5">
                 <button
                   type="button"
                   onClick={() => setCategory('all')}
                   className={cn(
-                    'flex cursor-pointer items-center justify-between rounded-[14px] px-3 py-2 text-[13px] transition-colors',
+                    'flex cursor-pointer items-center justify-between rounded-[14px] px-3 py-2 text-sm transition-colors',
                     category === 'all'
                       ? 'bg-glaze-periwinkle-50 font-bold text-glaze-periwinkle-900'
                       : 'font-medium text-glaze-n700 hover:bg-glaze-n25 hover:text-glaze-n900',
                   )}
                 >
                   <span>{copy.allCategories}</span>
-                  <span className="font-glaze-mono text-[11px] opacity-65 tabular-nums">
+                  <span className="font-glaze-mono text-2xs opacity-65 tabular-nums">
                     {items.length}
                   </span>
                 </button>
@@ -858,14 +858,14 @@ export function IconsIndexPage({ hideHeader = false }: { hideHeader?: boolean } 
                       type="button"
                       onClick={() => setCategory(cat.id)}
                       className={cn(
-                        'flex cursor-pointer items-center justify-between rounded-[14px] px-3 py-1.5 text-[13px] transition-colors',
+                        'flex cursor-pointer items-center justify-between rounded-[14px] px-3 py-1.5 text-sm transition-colors',
                         active
                           ? 'bg-glaze-periwinkle-50 font-bold text-glaze-periwinkle-900'
                           : 'font-medium text-glaze-n700 hover:bg-glaze-n25 hover:text-glaze-n900',
                       )}
                     >
                       <span className="truncate">{isEn ? cat.en : cat.cn}</span>
-                      <span className="font-glaze-mono text-[11px] opacity-60 tabular-nums">
+                      <span className="font-glaze-mono text-2xs opacity-60 tabular-nums">
                         {count}
                       </span>
                     </button>
@@ -884,7 +884,7 @@ export function IconsIndexPage({ hideHeader = false }: { hideHeader?: boolean } 
             )}
           >
             {error ? (
-              <div className="py-16 text-center text-[14px] text-glaze-coral-700">{error}</div>
+              <div className="py-16 text-center text-sm text-glaze-coral-700">{error}</div>
             ) : loading ? (
               <div className="grid grid-cols-3 gap-2 sm:grid-cols-5 md:grid-cols-6 lg:grid-cols-7 xl:grid-cols-8 2xl:grid-cols-9">
                 {Array.from({ length: 45 }).map((_, i) => (
@@ -957,7 +957,7 @@ export function IconsIndexPage({ hideHeader = false }: { hideHeader?: boolean } 
           </section>
         </div>
 
-        <p className="m-0 text-center text-[12px] text-glaze-n600">
+        <p className="m-0 text-center text-xs text-glaze-n600">
           {copy.creditPrefix}{' '}
           <a
             href="https://github.com/kubai087/kubai-icons"

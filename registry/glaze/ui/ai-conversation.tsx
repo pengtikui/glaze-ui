@@ -42,6 +42,7 @@ const AVATAR_HUE: Record<Hue, string> = {
   lemon: 'bg-glaze-lemon-100 text-glaze-lemon-700',
   aqua: 'bg-glaze-aqua-100 text-glaze-aqua-700',
   periwinkle: 'bg-glaze-periwinkle-100 text-glaze-periwinkle-700',
+  accent: 'bg-glaze-accent-100 text-glaze-accent-700',
   coral: 'bg-glaze-coral-100 text-glaze-coral-700',
 }
 
@@ -54,6 +55,7 @@ const TINTED_HUE: Record<Hue, string> = {
   lemon: 'bg-glaze-lemon-50 text-glaze-lemon-900',
   aqua: 'bg-glaze-aqua-50 text-glaze-aqua-900',
   periwinkle: 'bg-glaze-periwinkle-50 text-glaze-periwinkle-900',
+  accent: 'bg-glaze-accent-50 text-glaze-accent-900',
   coral: 'bg-glaze-coral-50 text-glaze-coral-900',
 }
 
@@ -137,7 +139,7 @@ export function AiConversationDivider({
       {...props}
     >
       <span className="h-px flex-1 bg-glaze-n100" />
-      <span className="inline-flex items-center gap-1.5 rounded-full bg-glaze-n25 px-3 py-1 text-[12px] font-semibold text-glaze-n600">
+      <span className="inline-flex items-center gap-1.5 rounded-full bg-glaze-n25 px-3 py-1 text-xs font-medium text-glaze-n600">
         {children}
       </span>
       <span className="h-px flex-1 bg-glaze-n100" />
@@ -171,7 +173,7 @@ export function AiConversationScrollButton({
         onClick?.(e)
       }}
       className={cn(
-        'absolute bottom-4 left-1/2 z-20 inline-flex h-9 -translate-x-1/2 cursor-pointer items-center gap-1.5 rounded-full border border-glaze-n100 bg-glaze-n0 px-3.5 text-[12px] font-semibold text-glaze-n900 shadow-glaze-overlay outline-none hover:bg-glaze-n25',
+        'absolute bottom-4 left-1/2 z-20 inline-flex h-9 -translate-x-1/2 cursor-pointer items-center gap-1.5 rounded-full border border-glaze-n100 bg-glaze-n0 px-3.5 text-xs font-medium text-glaze-n900 shadow-glaze-overlay outline-none hover:bg-glaze-n25',
         PRESS_CLASS,
         className,
       )}
@@ -230,8 +232,8 @@ export function AiMessageAvatar({ hue, label, icon, className, ...props }: AiMes
       data-slot="ai-message-avatar"
       aria-label={label ?? (isUser ? '用户' : 'AI 助手')}
       className={cn(
-        'flex h-8 w-8 shrink-0 items-center justify-center rounded-full text-[12px] font-semibold select-none',
-        isUser && !hue ? 'bg-glaze-sky-900 text-glaze-on-inverse' : AVATAR_HUE[hue ?? 'periwinkle'],
+        'flex h-8 w-8 shrink-0 items-center justify-center rounded-full text-xs font-medium select-none',
+        isUser && !hue ? 'bg-glaze-sky-900 text-glaze-on-inverse' : AVATAR_HUE[hue ?? 'accent'],
         className,
       )}
       {...props}
@@ -256,7 +258,7 @@ export interface AiMessageContentProps extends React.ComponentProps<'div'> {
 
 export function AiMessageContent({
   variant,
-  hue = 'periwinkle',
+  hue = 'accent',
   className,
   ...props
 }: AiMessageContentProps) {
@@ -268,7 +270,7 @@ export function AiMessageContent({
       data-slot="ai-message-content"
       data-variant={resolvedVariant}
       className={cn(
-        'flex min-w-0 flex-col gap-2.5 text-[14px] leading-relaxed',
+        'flex min-w-0 flex-col gap-2.5 text-sm leading-relaxed',
         from === 'user' ? 'max-w-[82%] items-end' : 'max-w-full flex-1 items-start',
         resolvedVariant === 'bubble' &&
           'glaze-on-dark rounded-inner bg-glaze-ink px-4 py-3 text-glaze-n0',
@@ -288,7 +290,7 @@ export function AiMessageQuote({ className, children, ...props }: React.Componen
     <blockquote
       data-slot="ai-message-quote"
       className={cn(
-        'm-0 flex items-start gap-2 rounded-control px-3 py-1.5 text-[12px] leading-relaxed',
+        'm-0 flex items-start gap-2 rounded-control px-3 py-1.5 text-xs leading-relaxed',
         from === 'user'
           ? 'bg-glaze-n0/12 text-glaze-n0/85'
           : 'bg-glaze-n50 text-glaze-n700',
@@ -345,10 +347,10 @@ export function AiMessageAction({
       aria-label={label}
       data-active={active ? '' : undefined}
       className={cn(
-        'inline-flex h-7 cursor-pointer items-center gap-1 rounded-full px-2 text-[12px] font-medium outline-none',
+        'inline-flex h-7 cursor-pointer items-center gap-1 rounded-full px-2 text-xs font-medium outline-none',
         PRESS_CLASS,
         active
-          ? 'bg-glaze-periwinkle-100 text-glaze-periwinkle-900'
+          ? 'bg-glaze-accent-100 text-glaze-accent-900'
           : 'bg-transparent text-glaze-n600 hover:bg-glaze-n50 hover:text-glaze-n900',
         className,
       )}
@@ -387,7 +389,7 @@ export function AiMessageQuickToolbar({
           value={textToCopy}
           variant="ghost"
           size="sm"
-          className="h-7 gap-1 px-2 text-[12px] font-medium text-glaze-n600 data-copied:bg-glaze-periwinkle-100 data-copied:text-glaze-periwinkle-900"
+          className="h-7 gap-1 px-2 text-xs font-medium text-glaze-n600 data-copied:bg-glaze-accent-100 data-copied:text-glaze-accent-900"
         />
       )}
       {onRegenerate && (
@@ -434,7 +436,7 @@ export function AiMessageBranch({
     <div
       data-slot="ai-message-branch"
       className={cn(
-        'inline-flex items-center gap-0.5 rounded-full bg-glaze-n25 px-1 py-0.5 text-[12px] font-semibold text-glaze-n700',
+        'inline-flex items-center gap-0.5 rounded-full bg-glaze-n25 px-1 py-0.5 text-xs font-medium text-glaze-n700',
         className,
       )}
       {...props}
@@ -489,7 +491,7 @@ export function AiQueuedMessage({
     <div
       data-slot="ai-queued-message"
       className={cn(
-        'flex items-center justify-between gap-2 rounded-control bg-glaze-periwinkle-50 px-3 py-1.5 text-[12px] font-medium text-glaze-periwinkle-900',
+        'flex items-center justify-between gap-2 rounded-control bg-glaze-accent-50 px-3 py-1.5 text-xs font-medium text-glaze-accent-900',
         className,
       )}
       {...props}
@@ -500,7 +502,7 @@ export function AiQueuedMessage({
           type="button"
           aria-label="移除排队消息"
           onClick={onRemove}
-          className="inline-flex h-5 w-5 shrink-0 cursor-pointer items-center justify-center rounded-full text-glaze-periwinkle-700 hover:bg-glaze-periwinkle-100"
+          className="inline-flex h-5 w-5 shrink-0 cursor-pointer items-center justify-center rounded-full text-glaze-accent-700 hover:bg-glaze-accent-100"
         >
           <X size={12} weight="bold" />
         </button>

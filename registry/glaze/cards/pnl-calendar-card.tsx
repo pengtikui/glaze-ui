@@ -122,15 +122,15 @@ export function PnlCalendarCard({
     >
       <div className="flex flex-wrap items-start justify-between gap-2">
         <div className="min-w-0">
-          <div className="truncate font-glaze-display text-[17px] leading-6 font-semibold">
+          <div className="truncate font-glaze-display text-base font-semibold">
             {title}
           </div>
-          <div className="mt-0.5 text-[12px]" style={{ color: theme.soft }}>
+          <div className="mt-0.5 text-xs" style={{ color: theme.soft }}>
             {monthLabel} · 胜率 {winRate}
           </div>
         </div>
         <span
-          className="shrink-0 rounded-full px-3 py-1 font-glaze-mono text-[13px] font-bold whitespace-nowrap tabular-nums"
+          className="shrink-0 rounded-full px-3 py-1 font-glaze-mono text-sm font-semibold whitespace-nowrap tabular-nums"
           style={{ backgroundColor: totalColors.pillBg, color: totalColors.ink }}
         >
           {totalPnl}
@@ -140,7 +140,7 @@ export function PnlCalendarCard({
       <div className="flex flex-1 flex-col justify-center gap-1.5">
         <div className="grid grid-cols-7 gap-1.5 text-center">
           {WEEKDAYS.map((w) => (
-            <span key={w} className="text-[11px] font-medium" style={{ color: theme.soft }}>
+            <span key={w} className="text-2xs font-medium" style={{ color: theme.soft }}>
               {w}
             </span>
           ))}
@@ -175,18 +175,18 @@ export function PnlCalendarCard({
                 onClick={() => handleSelect(item)}
                 className={cn(
                   'flex min-h-11 cursor-pointer flex-col items-center justify-center gap-0.5 rounded-item border-0 px-1 py-1 text-center transition-[transform,filter,box-shadow] duration-150 ease-[cubic-bezier(0.2,0,0,1)] outline-none',
-                  'hover:brightness-[0.96] focus-visible:ring-2 focus-visible:ring-glaze-periwinkle-500',
+                  'hover:brightness-[0.96] focus-visible:ring-2 focus-visible:ring-glaze-accent-500',
                 )}
                 style={{
                   backgroundColor: cellBg,
                   boxShadow: isSelected ? `inset 0 0 0 1.5px ${theme.ink}` : undefined,
                 }}
               >
-                <span className="font-glaze-mono text-[11px] leading-none font-semibold tabular-nums">
+                <span className="font-glaze-mono text-2xs leading-none font-medium tabular-nums">
                   {item.day}
                 </span>
                 <span
-                  className="max-w-full truncate font-glaze-mono text-[10px] leading-none font-semibold tabular-nums"
+                  className="max-w-full truncate font-glaze-mono text-2xs leading-none font-medium tabular-nums"
                   style={{ color: valueColor }}
                 >
                   {item.pnl === 0 ? '—' : formatCompactPnl(item.pnl)}
@@ -203,18 +203,18 @@ export function PnlCalendarCard({
           style={{ backgroundColor: footerBg }}
         >
           <div className="flex min-w-0 items-center gap-2">
-            <span className="shrink-0 font-glaze-mono text-[12px] font-semibold tabular-nums">
+            <span className="shrink-0 font-glaze-mono text-xs font-medium tabular-nums">
               {selectedDay.day} 日
             </span>
             <span
-              className="shrink-0 rounded-full px-2 py-0.5 font-glaze-mono text-[12px] font-semibold tabular-nums"
+              className="shrink-0 rounded-full px-2 py-0.5 font-glaze-mono text-xs font-medium tabular-nums"
               style={{ backgroundColor: selectedColors.pillBg, color: selectedColors.ink }}
             >
               {selectedDay.label ?? formatFullPnl(selectedDay.pnl)}
             </span>
           </div>
 
-          <div className="flex shrink-0 items-center gap-2.5 text-[11px]" style={{ color: theme.soft }}>
+          <div className="flex shrink-0 items-center gap-2.5 text-2xs" style={{ color: theme.soft }}>
             <span className="inline-flex items-center gap-1">
               <span
                 className="h-2 w-2 rounded-full"

@@ -56,17 +56,17 @@ export function SocialPlatformRowCard({
     <Tile size={size} tone={tone} className={cn('justify-between gap-4', className)} data-slot="social-platform-row-card" {...props}>
       <div className="flex items-baseline justify-between gap-3">
         <div className="flex min-w-0 items-baseline gap-2.5">
-          <span className="truncate text-[14px] font-bold" style={{ color: theme.soft }}>
+          <span className="truncate text-sm font-semibold" style={{ color: theme.soft }}>
             {title}
           </span>
-          <span className="font-glaze-display text-[32px] leading-none font-bold tracking-[-0.03em] tabular-nums">
+          <span className="font-glaze-display text-3xl leading-none font-bold tracking-tight tabular-nums">
             {totalFollowers}
           </span>
         </div>
 
         {totalDelta && (
           <span
-            className="shrink-0 rounded-full px-2.5 py-0.5 font-glaze-mono text-[12px] font-semibold whitespace-nowrap"
+            className="shrink-0 rounded-full px-2.5 py-0.5 font-glaze-mono text-xs font-medium whitespace-nowrap"
             style={{
               backgroundColor: theme.dark ? alpha(theme.ink, 16) : sem.pillBg,
               color: theme.dark ? theme.ink : sem.ink,
@@ -101,7 +101,7 @@ export function SocialPlatformRowCard({
                 <SocialPlatformBadge platform={item.platform} size="sm" />
                 {item.delta && (
                   <span
-                    className="truncate font-glaze-mono text-[12px] font-semibold"
+                    className="truncate font-glaze-mono text-xs font-medium"
                     style={{ color: theme.dark ? alpha(theme.ink, 78) : SEMANTIC_TOKENS.normal.ink }}
                   >
                     {item.delta}
@@ -110,12 +110,12 @@ export function SocialPlatformRowCard({
               </div>
               <div className="min-w-0">
                 <div
-                  className="truncate font-glaze-display text-[17px] leading-tight font-semibold tabular-nums"
+                  className="truncate font-glaze-display text-base leading-tight font-semibold tabular-nums"
                   style={{ color: theme.ink }}
                 >
                   {item.followers}
                 </div>
-                <div className="truncate text-[12px] font-medium" style={{ color: theme.soft }}>
+                <div className="truncate text-xs font-medium" style={{ color: theme.soft }}>
                   {item.label ?? preset.label}
                 </div>
               </div>

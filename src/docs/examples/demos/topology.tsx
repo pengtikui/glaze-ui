@@ -513,10 +513,10 @@ function KindsDemo() {
             <TopologyKindIcon kind={kind} size={16} />
           </ItemIcon>
           <div className="min-w-0">
-            <div className="truncate text-[12px] leading-4 font-semibold text-glaze-n900">
+            <div className="truncate text-xs font-medium text-glaze-n900">
               {TOPOLOGY_KIND_META[kind].label}
             </div>
-            <div className="truncate font-glaze-mono text-[12px] leading-4 text-glaze-n600">
+            <div className="truncate font-glaze-mono text-xs text-glaze-n600">
               {kind}
             </div>
           </div>

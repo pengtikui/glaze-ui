@@ -116,7 +116,7 @@ function CalendarRangeDemo() {
                   : '选择起止日期'}
               </HueTag>
               {nights > 0 && (
-                <span className="font-glaze-mono text-[12px] font-semibold text-glaze-periwinkle-700">
+                <span className="font-glaze-mono text-xs font-medium text-glaze-periwinkle-700">
                   共 {nights + 1} 天（{nights} 晚）
                 </span>
               )}
@@ -177,10 +177,10 @@ function CalendarPresetsDemo() {
   }
 
   return (
-    <div className="flex flex-col overflow-hidden rounded-tile bg-glaze-n0 md:flex-row">
+    <div className="flex flex-col overflow-hidden rounded-tile shadow-glaze-tile bg-glaze-n0 md:flex-row">
       <div className="flex flex-col justify-between gap-3 bg-glaze-n25 p-4 md:w-48">
         <div>
-          <div className="mb-2.5 flex items-center gap-1.5 px-2 text-[12px] font-semibold text-glaze-n600">
+          <div className="mb-2.5 flex items-center gap-1.5 px-2 text-xs font-medium text-glaze-n600">
             <Clock size={14} weight="bold" />
             <span>快捷选择</span>
           </div>
@@ -192,7 +192,7 @@ function CalendarPresetsDemo() {
                   key={p.id}
                   type="button"
                   onClick={() => handleSelectPreset(p)}
-                  className={`cursor-pointer rounded-full border-0 px-3.5 py-2 text-left text-[13px] font-semibold transition-colors ${
+                  className={`cursor-pointer rounded-full border-0 px-3.5 py-2 text-left text-sm font-medium transition-colors ${
                     active
                       ? 'bg-glaze-inverse text-glaze-on-inverse'
                       : 'bg-glaze-n0 text-glaze-n700 hover:bg-glaze-n150 hover:text-glaze-n900'
@@ -204,9 +204,9 @@ function CalendarPresetsDemo() {
             })}
           </div>
         </div>
-        <div className="rounded-[14px] bg-glaze-n0 p-3 text-[12px] leading-relaxed text-glaze-n700">
+        <div className="rounded-[14px] bg-glaze-n0 p-3 text-xs leading-relaxed text-glaze-n700">
           <div className="font-bold text-glaze-sky-900">已选范围</div>
-          <div className="mt-1 font-glaze-mono text-[11px]">
+          <div className="mt-1 font-glaze-mono text-2xs">
             {range?.from ? format(range.from, 'yyyy-MM-dd') : '—'}
             <br />→ {range?.to ? format(range.to, 'yyyy-MM-dd') : '—'}
           </div>
@@ -258,7 +258,7 @@ function CalendarMultipleDemo() {
         onSelect={setDates}
         footer={
           <div className="flex flex-col gap-2">
-            <div className="flex items-center justify-between text-[12px]">
+            <div className="flex items-center justify-between text-xs">
               <span className="font-semibold text-glaze-n900">
                 已选日期
               </span>
@@ -268,7 +268,7 @@ function CalendarMultipleDemo() {
             </div>
             <div className="flex flex-wrap gap-1.5">
               {sorted.length === 0 ? (
-                <span className="text-[12px] text-glaze-n600">未选择日期</span>
+                <span className="text-xs text-glaze-n600">未选择日期</span>
               ) : (
                 sorted.map((d) => (
                   <button
@@ -277,7 +277,7 @@ function CalendarMultipleDemo() {
                     onClick={() =>
                       setDates((prev) => prev?.filter((item) => !isSameDay(item, d)))
                     }
-                    className="inline-flex cursor-pointer items-center gap-1 rounded-full border-0 bg-glaze-mint-100 px-2.5 py-1 font-glaze-mono text-[12px] font-semibold text-glaze-mint-900 transition-opacity hover:opacity-80"
+                    className="inline-flex cursor-pointer items-center gap-1 rounded-full border-0 bg-glaze-mint-100 px-2.5 py-1 font-glaze-mono text-xs font-medium text-glaze-mint-900 transition-opacity hover:opacity-80"
                   >
                     <span>{format(d, 'MM/dd')}</span>
                     <X size={11} weight="bold" />
@@ -325,7 +325,7 @@ function CalendarDropdownDemo() {
         startMonth={new Date(1980, 0)}
         endMonth={new Date(2035, 11)}
         footer={
-          <div className="flex items-center justify-between text-[12px]">
+          <div className="flex items-center justify-between text-xs">
             <span>出生日期</span>
             <span className="font-glaze-mono font-bold text-glaze-lilac-700">
               {date ? format(date, 'yyyy-MM-dd') : '未选择'}
@@ -351,7 +351,7 @@ function CalendarPopoverPickerDemo() {
   return (
     <div className="flex flex-wrap items-center justify-center gap-4">
       <div className="flex flex-col gap-1.5">
-        <span className="px-1 text-[12px] font-semibold text-glaze-n700">发布日期</span>
+        <span className="px-1 text-xs font-medium text-glaze-n700">发布日期</span>
         <Popover>
           <PopoverTrigger
             render={
@@ -385,14 +385,14 @@ function CalendarPopoverPickerDemo() {
       </div>
 
       <div className="flex flex-col gap-1.5">
-        <span className="px-1 text-[12px] font-semibold text-glaze-n700">统计区间</span>
+        <span className="px-1 text-xs font-medium text-glaze-n700">统计区间</span>
         <Popover>
           <PopoverTrigger
             render={
               <Button variant="secondary" className="min-w-72 justify-between bg-glaze-n0 hover:bg-glaze-n25">
                 <span className="flex items-center gap-2">
                   <CalendarDots size={16} weight="duotone" className="text-glaze-aqua-500" />
-                  <span className="font-glaze-mono text-[13px] text-glaze-n900">
+                  <span className="font-glaze-mono text-sm text-glaze-n900">
                     {range?.from
                       ? range.to
                         ? `${format(range.from, 'yyyy/MM/dd')} - ${format(range.to, 'yyyy/MM/dd')}`
@@ -444,7 +444,7 @@ function CalendarDisabledDemo() {
 
   return (
     <div className="flex flex-col items-center gap-4">
-      <div className="flex items-center gap-2 rounded-full bg-glaze-n0 px-5 py-2.5 text-[13px] font-medium text-glaze-n700">
+      <div className="flex items-center gap-2 rounded-full bg-glaze-n0 px-5 py-2.5 text-sm font-medium text-glaze-n700">
         <span>禁用周末</span>
         <Switch checked={blockWeekends} onCheckedChange={setBlockWeekends} hue="coral" />
       </div>
@@ -459,7 +459,7 @@ function CalendarDisabledDemo() {
         selected={range}
         onSelect={setRange}
         footer={
-          <div className="flex items-center justify-between text-[12px]">
+          <div className="flex items-center justify-between text-xs">
             <span>
               {range?.from && range?.to
                 ? `已预约：${format(range.from, 'MM/dd')} — ${format(range.to, 'MM/dd')}（${
@@ -574,7 +574,7 @@ function CalendarLocaleWeekDemo() {
         selected={date}
         onSelect={setDate}
         footer={
-          <div className="flex items-center justify-between text-[12px]">
+          <div className="flex items-center justify-between text-xs">
             <span>第 {date ? format(date, 'I') : '--'} 周</span>
             <span className="font-bold text-glaze-aqua-900">
               {date ? format(date, 'PPP', { locale: currentLocale }) : '—'}
@@ -649,9 +649,9 @@ function CalendarCustomCellsDemo() {
   return (
     <div className="grid w-full grid-cols-1 gap-5 lg:grid-cols-2">
       {/* A. 日程圆点日历 */}
-      <div className="flex flex-col items-center justify-between gap-3 rounded-tile bg-glaze-n0 p-5">
+      <div className="flex flex-col items-center justify-between gap-3 rounded-tile shadow-glaze-tile bg-glaze-n0 p-5">
         <div className="flex w-full items-center justify-between">
-          <span className="font-glaze-display text-[15px] font-semibold text-glaze-sky-900">
+          <span className="font-glaze-display text-base font-semibold text-glaze-sky-900">
             日程
           </span>
         </div>
@@ -693,14 +693,14 @@ function CalendarCustomCellsDemo() {
             activeDayEvents.map((ev) => (
               <div key={ev.title} className="flex items-center justify-between gap-2">
                 <div>
-                  <div className="text-[13px] font-bold text-glaze-n900">{ev.title}</div>
-                  <div className="font-glaze-mono text-[12px] text-glaze-n600">{ev.time}</div>
+                  <div className="text-sm font-semibold text-glaze-n900">{ev.title}</div>
+                  <div className="font-glaze-mono text-xs text-glaze-n600">{ev.time}</div>
                 </div>
                 <StatusPill status={ev.status}>已安排</StatusPill>
               </div>
             ))
           ) : (
-            <div className="text-center text-[12px] text-glaze-n600">
+            <div className="text-center text-xs text-glaze-n600">
               {selectedEventDate ? format(selectedEventDate, 'M 月 d 日') : '当天'}没有日程
             </div>
           )}
@@ -708,9 +708,9 @@ function CalendarCustomCellsDemo() {
       </div>
 
       {/* B. 价格预订日历 */}
-      <div className="flex flex-col items-center justify-between gap-3 rounded-tile bg-glaze-n0 p-5">
+      <div className="flex flex-col items-center justify-between gap-3 rounded-tile shadow-glaze-tile bg-glaze-n0 p-5">
         <div className="flex w-full items-center justify-between">
-          <span className="flex items-center gap-1.5 font-glaze-display text-[15px] font-semibold text-glaze-sky-900">
+          <span className="flex items-center gap-1.5 font-glaze-display text-base font-semibold text-glaze-sky-900">
             <Sparkle size={16} weight="duotone" className="text-glaze-mint-500" />
             <span>酒店价格</span>
           </span>
@@ -738,10 +738,10 @@ function CalendarCustomCellsDemo() {
                   className="gap-0.5 rounded-[14px]"
                   {...btnProps}
                 >
-                  <span className="text-[13px] leading-none">{children}</span>
+                  <span className="text-sm leading-none">{children}</span>
                   {!modifiers.outside && !modifiers.disabled && (
                     <span
-                      className={`font-glaze-mono text-[11px] leading-none font-semibold ${
+                      className={`font-glaze-mono text-2xs leading-none font-medium ${
                         isEndpoint
                           ? 'text-(--cal-accent-ink)/85'
                           : isCheap
@@ -759,7 +759,7 @@ function CalendarCustomCellsDemo() {
         />
 
         <div className="flex w-full items-center justify-between rounded-[16px] bg-glaze-mint-50 px-4 py-3 text-glaze-mint-900">
-          <div className="text-[12px]">
+          <div className="text-xs">
             {stayRange?.from && stayRange?.to
               ? `${format(stayRange.from, 'M/d')} 入住 · ${differenceInCalendarDays(
                   stayRange.to,
@@ -767,7 +767,7 @@ function CalendarCustomCellsDemo() {
                 )} 晚`
               : '选择入住和离店日期'}
           </div>
-          <div className="font-glaze-display text-[18px] font-semibold tabular-nums">
+          <div className="font-glaze-display text-lg font-semibold tabular-nums">
             {totalPrice > 0 ? `¥${totalPrice.toLocaleString()}` : '—'}
           </div>
         </div>
@@ -806,7 +806,7 @@ function CalendarFormDemo() {
   })
 
   return (
-    <div className="w-full max-w-md rounded-tile bg-glaze-n0 p-6">
+    <div className="w-full max-w-md rounded-tile shadow-glaze-tile bg-glaze-n0 p-6">
       <Form form={form} className="gap-4">
         <form.Field
           name="destination"
@@ -899,9 +899,9 @@ function CalendarFormDemo() {
       </Form>
 
       {submitted && (
-        <div className="mt-4 rounded-[16px] bg-glaze-sky-50 p-3.5 text-[13px] text-glaze-sky-900">
+        <div className="mt-4 rounded-[16px] bg-glaze-sky-50 p-3.5 text-sm text-glaze-sky-900">
           <div className="font-bold">已提交：{submitted.destination}</div>
-          <div className="mt-0.5 font-glaze-mono text-[12px] text-glaze-sky-700">
+          <div className="mt-0.5 font-glaze-mono text-xs text-glaze-sky-700">
             {submitted.period} · 共 {submitted.days} 天
           </div>
         </div>
@@ -1011,7 +1011,7 @@ export function PresetsCalendarExample() {
   }
 
   return (
-    <div className="flex rounded-tile bg-glaze-n0 p-4 gap-4">
+    <div className="flex rounded-tile shadow-glaze-tile bg-glaze-n0 p-4 gap-4">
       <div className="flex flex-col gap-1.5">
         <button onClick={() => applyPreset(subDays(today, 6), today)}>最近 7 天</button>
         <button onClick={() => applyPreset(subDays(today, 29), today)}>最近 30 天</button>
@@ -1233,7 +1233,7 @@ export function PriceCalendarExample() {
           >
             <span>{children}</span>
             {!modifiers.outside && (
-              <span className="font-glaze-mono text-[11px] font-semibold">¥580</span>
+              <span className="font-glaze-mono text-2xs font-medium">¥580</span>
             )}
           </CalendarDayButton>
         ),

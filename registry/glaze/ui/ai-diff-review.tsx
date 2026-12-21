@@ -66,10 +66,10 @@ export function AiDiffReviewHeader({
       {...props}
     >
       <div className="flex min-w-0 items-center gap-2">
-        <FileCode size={15} weight="duotone" className="shrink-0 text-glaze-periwinkle-700" />
-        <span className="truncate font-glaze-mono text-[13px] font-semibold">{filePath}</span>
+        <FileCode size={15} weight="duotone" className="shrink-0 text-glaze-accent-700" />
+        <span className="truncate font-glaze-mono text-sm font-medium">{filePath}</span>
         {(additions !== undefined || deletions !== undefined) && (
-          <span className="inline-flex items-center gap-1.5 font-glaze-mono text-[12px] font-semibold tabular-nums">
+          <span className="inline-flex items-center gap-1.5 font-glaze-mono text-xs font-medium tabular-nums">
             {additions !== undefined && <span className="text-glaze-mint-700">+{additions}</span>}
             {deletions !== undefined && <span className="text-glaze-coral-700">-{deletions}</span>}
           </span>
@@ -118,7 +118,7 @@ export function AiDiffReviewHunk({
       {...props}
     >
       <div className="flex flex-wrap items-center justify-between gap-2 bg-glaze-n50/70 px-4 py-2">
-        <span className="truncate font-glaze-mono text-[12px] text-glaze-n600">
+        <span className="truncate font-glaze-mono text-xs text-glaze-n600">
           {header ?? '变更区块'}
         </span>
 
@@ -151,7 +151,7 @@ export function AiDiffReviewHunk({
             <button
               type="button"
               onClick={() => setDecision('pending')}
-              className="cursor-pointer rounded-full px-2 py-0.5 text-[12px] font-semibold text-glaze-n600 hover:bg-glaze-n100 hover:text-glaze-n900"
+              className="cursor-pointer rounded-full px-2 py-0.5 text-xs font-medium text-glaze-n600 hover:bg-glaze-n100 hover:text-glaze-n900"
             >
               撤销
             </button>
@@ -160,7 +160,7 @@ export function AiDiffReviewHunk({
       </div>
 
       {decision === 'pending' && (
-        <div className="overflow-x-auto bg-glaze-n0 px-3 py-2.5 font-glaze-mono text-[12px] leading-[1.6]">
+        <div className="overflow-x-auto bg-glaze-n0 px-3 py-2.5 font-glaze-mono text-xs leading-[1.6]">
           {lines.map((line, idx) => {
             const isAdd = line.startsWith('+') && !line.startsWith('+++')
             const isDel = line.startsWith('-') && !line.startsWith('---')

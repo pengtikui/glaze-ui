@@ -185,8 +185,8 @@ function DialogNestedDemo() {
           <div className="flex flex-col gap-4">
             <div className="flex items-center justify-between rounded-[16px] bg-glaze-n25 p-3.5">
               <div className="flex flex-col">
-                <span className="text-[13px] font-bold">清理全部边缘缓存</span>
-                <span className="text-[12px] text-glaze-n600">将触发全球节点回源刷新</span>
+                <span className="text-sm font-semibold">清理全部边缘缓存</span>
+                <span className="text-xs text-glaze-n600">将触发全球节点回源刷新</span>
               </div>
               <Dialog>
                 <DialogTrigger render={<Button size="sm" variant="danger">清理</Button>} />
@@ -230,7 +230,7 @@ function AlertDialogProgrammaticDemo() {
     <div className="flex w-full max-w-sm flex-col gap-2">
       {items.map((id) => (
         <div key={id} className="flex items-center justify-between rounded-[14px] bg-glaze-n25 px-4 py-2.5">
-          <span className="font-glaze-mono text-[13px] font-semibold">{id}</span>
+          <span className="font-glaze-mono text-sm font-medium">{id}</span>
           <Button size="sm" variant="danger" onClick={() => setTarget(id)}>
             卸载
           </Button>
@@ -280,8 +280,8 @@ function DrawerListDetailDemo() {
           className="flex cursor-pointer items-center justify-between rounded-[16px] bg-glaze-n25 px-4 py-3 text-left transition-colors hover:bg-glaze-n150"
         >
           <div className="flex flex-col">
-            <span className="text-[13px] font-bold text-glaze-n900">{node.name}</span>
-            <span className="font-glaze-mono text-[11px] text-glaze-n600">{node.id}</span>
+            <span className="text-sm font-semibold text-glaze-n900">{node.name}</span>
+            <span className="font-glaze-mono text-2xs text-glaze-n600">{node.id}</span>
           </div>
           <StatusPill status={node.status} size="sm">{node.status === 'normal' ? '健康' : '高负载'}</StatusPill>
         </button>
@@ -429,7 +429,7 @@ function DrawerFormFooterDemo() {
               </div>
               <SliderControl />
             </Slider>
-            <label className="flex cursor-pointer items-center justify-between rounded-[14px] bg-glaze-n25 px-4 py-3 text-[13px] font-semibold">
+            <label className="flex cursor-pointer items-center justify-between rounded-[14px] bg-glaze-n25 px-4 py-3 text-sm font-medium">
               <span>同时通知飞书群</span>
               <Switch defaultChecked hue="mint" />
             </label>
@@ -479,7 +479,7 @@ function PopoverQuickTuneDemo() {
             </div>
             <SliderControl />
           </Slider>
-          <label className="flex cursor-pointer items-center justify-between text-[13px] font-medium">
+          <label className="flex cursor-pointer items-center justify-between text-sm font-medium">
             <span>异常请求全量采样</span>
             <Switch size="sm" checked={auto} onCheckedChange={setAuto} hue="mint" />
           </label>
@@ -819,7 +819,7 @@ function ToastCloseDemo() {
           关闭全部（{openIds.length}）
         </Button>
       </div>
-      <div className="min-h-[20px] font-glaze-mono text-[12px] text-glaze-n600">
+      <div className="min-h-[20px] font-glaze-mono text-xs text-glaze-n600">
         {logs.length ? logs.join('  ·  ') : '暂无回调'}
       </div>
     </div>
@@ -843,7 +843,7 @@ function ToastPriorityDemo() {
             title: '支付网关不可用',
             description: (
               <span>
-                <code className="rounded bg-glaze-n50 px-1 font-glaze-mono text-[11px] text-glaze-n900">
+                <code className="rounded bg-glaze-n50 px-1 font-glaze-mono text-2xs text-glaze-n900">
                   POST /v2/charge
                 </code>{' '}
                 返回 503，已自动切换至备用通道
@@ -1064,10 +1064,10 @@ function ActionBarDemo() {
         {['网关配置 · 华东集群', '慢查询索引迁移脚本', '边缘缓存 SWR 规则'].map((item, idx) => (
           <div
             key={item}
-            className="flex items-center justify-between rounded-control bg-glaze-n0 px-3.5 py-2 text-[13px] text-glaze-n800"
+            className="flex items-center justify-between rounded-control bg-glaze-n0 px-3.5 py-2 text-sm text-glaze-n800"
           >
             <span className="font-medium">{item}</span>
-            <span className="font-glaze-mono text-[12px] text-glaze-n500">
+            <span className="font-glaze-mono text-xs text-glaze-n500">
               {idx < selected ? '已选中' : '未选中'}
             </span>
           </div>
@@ -1293,7 +1293,7 @@ export function Example() {
                 <DialogDescription>共 6 项更新</DialogDescription>
               </DialogHeader>
               <DialogBody>
-                <div className="flex flex-col gap-3 text-[14px] leading-relaxed text-glaze-n700">
+                <div className="flex flex-col gap-3 text-sm leading-relaxed text-glaze-n700">
                   {RELEASE_NOTES.map((note) => (
                     <div key={note.title} className="rounded-[16px] bg-glaze-n25 p-3.5">
                       <strong className="text-glaze-n900">{note.title}</strong>
@@ -1758,7 +1758,7 @@ export function Example() {
                 <DrawerDescription>本周日 02:00 – 04:00 将进行网关证书轮换。</DrawerDescription>
               </DrawerHeader>
               <DrawerBody>
-                <p className="m-0 text-[14px] text-glaze-n700">
+                <p className="m-0 text-sm text-glaze-n700">
                   期间主备链路自动无感切换，长连接客户端将在 3 秒内自动重连。
                 </p>
               </DrawerBody>
@@ -1791,7 +1791,7 @@ export function Example() {
           <DrawerDescription>本周日 02:00 – 04:00 将进行网关证书轮换。</DrawerDescription>
         </DrawerHeader>
         <DrawerBody>
-          <p className="m-0 text-[14px] text-glaze-n700">期间主备链路自动无感切换。</p>
+          <p className="m-0 text-sm text-glaze-n700">期间主备链路自动无感切换。</p>
         </DrawerBody>
         <DrawerFooter>
           <DrawerClose render={<Button size="sm">知道了</Button>} />
@@ -1814,11 +1814,11 @@ export function Example() {
               <PopoverTitle>按区域筛选</PopoverTitle>
             </PopoverHeader>
             <div className="flex flex-col gap-2 pt-2">
-              <label className="inline-flex cursor-pointer items-center gap-2.5 text-[14px] font-medium text-glaze-n900 select-none">
+              <label className="inline-flex cursor-pointer items-center gap-2.5 text-sm font-medium text-glaze-n900 select-none">
                 <Checkbox defaultChecked />
                 华东集群
               </label>
-              <label className="inline-flex cursor-pointer items-center gap-2.5 text-[14px] font-medium text-glaze-n900 select-none">
+              <label className="inline-flex cursor-pointer items-center gap-2.5 text-sm font-medium text-glaze-n900 select-none">
                 <Checkbox defaultChecked />
                 亚太边缘
               </label>
@@ -1845,11 +1845,11 @@ export function Example() {
           <PopoverTitle>按区域筛选</PopoverTitle>
         </PopoverHeader>
         <div className="flex flex-col gap-2 pt-2">
-          <label className="flex items-center gap-2.5 text-[14px] font-medium">
+          <label className="flex items-center gap-2.5 text-sm font-medium">
             <Checkbox defaultChecked />
             华东集群
           </label>
-          <label className="flex items-center gap-2.5 text-[14px] font-medium">
+          <label className="flex items-center gap-2.5 text-sm font-medium">
             <Checkbox defaultChecked />
             亚太边缘
           </label>
@@ -2036,8 +2036,8 @@ export function Example() {
           />
           <PreviewCardContent>
             <div className="flex flex-col gap-1.5">
-              <span className="font-glaze-display text-[15px] font-semibold text-glaze-sky-900">订单服务</span>
-              <p className="m-0 text-[13px] text-glaze-n700">处理下单、支付回调与退款，由交易组维护。</p>
+              <span className="font-glaze-display text-base font-semibold text-glaze-sky-900">订单服务</span>
+              <p className="m-0 text-sm text-glaze-n700">处理下单、支付回调与退款，由交易组维护。</p>
             </div>
           </PreviewCardContent>
         </PreviewCard>
@@ -2055,7 +2055,7 @@ export function Example() {
       <PreviewCardContent>
         <div className="flex flex-col gap-1.5">
           <span className="font-bold">订单服务</span>
-          <p className="text-[13px] text-glaze-n700">处理下单、支付回调与退款，由交易组维护。</p>
+          <p className="text-sm text-glaze-n700">处理下单、支付回调与退款，由交易组维护。</p>
         </div>
       </PreviewCardContent>
     </PreviewCard>
@@ -2068,7 +2068,7 @@ export function Example() {
         title: '名片与指标',
         minHeight: 160,
         render: () => (
-          <div className="flex flex-wrap items-center gap-6 text-[14px]">
+          <div className="flex flex-wrap items-center gap-6 text-sm">
             <PreviewCard>
               <PreviewCardTrigger
                 render={
@@ -2082,8 +2082,8 @@ export function Example() {
                   <div className="flex items-center gap-2.5">
                     <Avatar hue="periwinkle" size="md"><AvatarFallback>林</AvatarFallback></Avatar>
                     <div className="flex flex-col">
-                      <span className="text-[14px] font-bold text-glaze-n900">林知行</span>
-                      <span className="text-[12px] text-glaze-n600">前端工程师</span>
+                      <span className="text-sm font-semibold text-glaze-n900">林知行</span>
+                      <span className="text-xs text-glaze-n600">前端工程师</span>
                     </div>
                   </div>
                   <div className="flex items-center justify-between">
@@ -2105,8 +2105,8 @@ export function Example() {
               <PreviewCardContent side="top">
                 <div className="flex w-56 flex-col gap-2">
                   <div className="flex items-baseline justify-between">
-                    <span className="text-[12px] font-semibold text-glaze-n900">近 6 小时吞吐</span>
-                    <span className="font-glaze-display text-[16px] font-semibold text-glaze-sky-900">48.2k/s</span>
+                    <span className="text-xs font-medium text-glaze-n900">近 6 小时吞吐</span>
+                    <span className="font-glaze-display text-base font-semibold text-glaze-sky-900">48.2k/s</span>
                   </div>
                   <SparkChart data={[31, 36, 33, 42, 45, 48]} variant="area" hue="mint" className="h-10.5" showTooltip={false} />
                 </div>
@@ -2132,7 +2132,7 @@ export function Example() {
             <Avatar hue="periwinkle"><AvatarFallback>林</AvatarFallback></Avatar>
             <div>
               <div className="font-bold">林知行</div>
-              <div className="text-[12px] text-glaze-n600">前端工程师</div>
+              <div className="text-xs text-glaze-n600">前端工程师</div>
             </div>
           </div>
           <StatusPill status="normal" size="sm">在线</StatusPill>
@@ -2147,7 +2147,7 @@ export function Example() {
         title: '弹出方向',
         minHeight: 150,
         render: () => (
-          <div className="flex flex-wrap items-center gap-4 text-[13px]">
+          <div className="flex flex-wrap items-center gap-4 text-sm">
             {(['top', 'right', 'bottom', 'left'] as const).map((side) => (
               <PreviewCard key={side}>
                 <PreviewCardTrigger
@@ -2162,7 +2162,7 @@ export function Example() {
                   }
                 />
                 <PreviewCardContent side={side}>
-                  <div className="text-[12px] text-glaze-n700">
+                  <div className="text-xs text-glaze-n700">
                     <strong className="text-glaze-n900">side=&quot;{side}&quot;</strong>
                   </div>
                 </PreviewCardContent>
@@ -2220,8 +2220,8 @@ export function Example() {
             />
             <PreviewCardContent side="bottom" align="start" sideOffset={10}>
               <div className="flex flex-col gap-1">
-                <span className="text-[13px] font-bold">order-api-v2</span>
-                <span className="text-[12px] text-glaze-n600">0ms 立即展开 · 移出 300ms 后关闭</span>
+                <span className="text-sm font-semibold">order-api-v2</span>
+                <span className="text-xs text-glaze-n600">0ms 立即展开 · 移出 300ms 后关闭</span>
               </div>
             </PreviewCardContent>
           </PreviewCard>
@@ -2352,7 +2352,7 @@ export function Example() {
             <TooltipContent>
               <span className="inline-flex items-center gap-2">
                 <span>命令面板</span>
-                <kbd className="rounded bg-glaze-on-inverse/20 px-1.5 py-0.5 font-glaze-mono text-[10px]">⌘K</kbd>
+                <kbd className="rounded bg-glaze-on-inverse/20 px-1.5 py-0.5 font-glaze-mono text-2xs">⌘K</kbd>
               </span>
             </TooltipContent>
           </Tooltip>
@@ -2367,7 +2367,7 @@ export function Example() {
       <TooltipContent>
         <span className="inline-flex items-center gap-2">
           <span>命令面板</span>
-          <kbd className="rounded bg-glaze-on-inverse/20 px-1.5 py-0.5 text-[10px]">⌘K</kbd>
+          <kbd className="rounded bg-glaze-on-inverse/20 px-1.5 py-0.5 text-2xs">⌘K</kbd>
         </span>
       </TooltipContent>
     </Tooltip>
@@ -2858,8 +2858,8 @@ export function Example() {
             <Tile tone="white" className="min-h-0 flex-row items-center gap-4 p-5">
               <ProgressRing value={360} max={500} size={88} strokeWidth={8} hue="ink">
                 <div className="flex flex-col items-center leading-tight">
-                  <span className="font-glaze-display text-[18px] font-bold">360</span>
-                  <span className="text-[11px] text-glaze-n600">/ 500 GB</span>
+                  <span className="font-glaze-display text-lg font-semibold">360</span>
+                  <span className="text-2xs text-glaze-n600">/ 500 GB</span>
                 </div>
               </ProgressRing>
               <div className="flex flex-1 flex-col gap-2">
@@ -2890,8 +2890,8 @@ export function Example() {
       <Tile tone="white" className="flex-row items-center gap-4 p-5">
         <ProgressRing value={360} max={500} size={88} strokeWidth={8} hue="ink">
           <div className="flex flex-col items-center leading-tight">
-            <span className="font-glaze-display text-[18px] font-bold">360</span>
-            <span className="text-[11px] text-glaze-n600">/ 500 GB</span>
+            <span className="font-glaze-display text-lg font-semibold">360</span>
+            <span className="text-2xs text-glaze-n600">/ 500 GB</span>
           </div>
         </ProgressRing>
       </Tile>
@@ -3163,7 +3163,7 @@ export function Example() {
               ))}
               <AvatarGroupCount>+{TEAM_AVATARS.length - 3}</AvatarGroupCount>
             </AvatarGroup>
-            <div className="flex items-center gap-2 text-[13px] font-medium text-glaze-n700">
+            <div className="flex items-center gap-2 text-sm font-medium text-glaze-n700">
               <Bell size={15} />
               <span>{TEAM_AVATARS.length} 人正在查看</span>
             </div>
@@ -3223,7 +3223,7 @@ export function Example() {
                 <Avatar hue="peach" size="sm"><AvatarFallback>顾</AvatarFallback></Avatar>
                 <AvatarGroupCount size="sm">+5</AvatarGroupCount>
               </AvatarGroup>
-              <span className="text-[12px] font-semibold">协作中</span>
+              <span className="text-xs font-medium">协作中</span>
             </Tile>
           </div>
         ),

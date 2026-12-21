@@ -66,17 +66,17 @@ export function SslCertExpiryCard({
           className="shrink-0"
           style={{ color: SEMANTIC_TOKENS[resolvedStatus].dot }}
         />
-        <span className="truncate font-glaze-mono text-[13px] font-semibold text-(--tile-ink)">
+        <span className="truncate font-glaze-mono text-sm font-medium text-(--tile-ink)">
           {domain}
         </span>
       </div>
 
       <div className="flex items-end justify-between gap-2">
         <div className="flex items-baseline gap-1">
-          <span className="font-glaze-display text-[44px] leading-none font-bold tracking-[-0.03em] tabular-nums text-(--tile-ink)">
+          <span className="font-glaze-display text-5xl leading-none font-bold tracking-tight tabular-nums text-(--tile-ink)">
             {clampedDays}
           </span>
-          <span className="text-[14px] font-medium text-(--tile-soft)">天</span>
+          <span className="text-sm font-medium text-(--tile-soft)">天</span>
         </div>
         <HueTag hue={autoRenew ? 'mint' : 'peach'} size="xs">
           {autoRenew ? '自动续签' : '手动续签'}
@@ -91,7 +91,7 @@ export function SslCertExpiryCard({
           size="sm"
           aria-label="证书剩余有效期"
         />
-        <div className="flex items-center justify-between gap-2 text-[11px] text-(--tile-soft)">
+        <div className="flex items-center justify-between gap-2 text-2xs text-(--tile-soft)">
           <span className="truncate">{issuer}</span>
           <span className="shrink-0 font-glaze-mono whitespace-nowrap tabular-nums">
             {expiresAt}

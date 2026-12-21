@@ -121,7 +121,7 @@ export function ProjectKanbanPage() {
     <div className="min-h-screen bg-glaze-canvas text-glaze-n900">
       <div className="mx-auto flex max-w-312 flex-col gap-8 px-4 py-8 sm:px-6 sm:py-10">
         <header className="flex flex-wrap items-end justify-between gap-4">
-          <h1 className="m-0 font-glaze-display text-[32px] leading-[36px] font-semibold tracking-[-0.015em] text-glaze-sky-900 sm:text-[38px] sm:leading-[46px]">
+          <h1 className="m-0 font-glaze-display text-3xl font-semibold tracking-tight text-glaze-sky-900 sm:text-4xl sm:leading-11.5">
             v2.2 迭代
           </h1>
 
@@ -152,12 +152,12 @@ export function ProjectKanbanPage() {
 
         <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
           <Tile tone="sky-dark" className="min-h-[140px] justify-between gap-3">
-            <span className="text-[14px] leading-[20px] font-medium" style={{ color: FOCUS_THEME.soft }}>
+            <span className="text-sm font-medium" style={{ color: FOCUS_THEME.soft }}>
               迭代完成度
             </span>
             <div className="flex items-baseline gap-2">
-              <span className="font-glaze-display text-[32px] leading-[36px] font-bold tracking-[-0.02em] tabular-nums">{progress}%</span>
-              <span className="text-[12px] leading-[16px]" style={{ color: FOCUS_THEME.soft }}>
+              <span className="font-glaze-display text-3xl font-bold tracking-tight tabular-nums">{progress}%</span>
+              <span className="text-xs" style={{ color: FOCUS_THEME.soft }}>
                 {donePoints} / {totalPoints} 故事点
               </span>
             </div>
@@ -168,8 +168,8 @@ export function ProjectKanbanPage() {
               <HueTag hue={stat.hue} size="sm" className="self-start">
                 {stat.label}
               </HueTag>
-              <span className="font-glaze-display text-[32px] leading-[36px] font-bold tracking-[-0.02em] tabular-nums">{stat.value}</span>
-              <span className="text-[12px] leading-[16px] text-glaze-n600">{stat.sub}</span>
+              <span className="font-glaze-display text-3xl font-bold tracking-tight tabular-nums">{stat.value}</span>
+              <span className="text-xs text-glaze-n600">{stat.sub}</span>
             </Tile>
           ))}
         </div>
@@ -217,30 +217,30 @@ export function ProjectKanbanPage() {
                   )}
                 </div>
 
-                <dl className="m-0 grid grid-cols-2 gap-3 text-[14px] leading-[20px]">
+                <dl className="m-0 grid grid-cols-2 gap-3 text-sm">
                   <div className="flex flex-col gap-1.5 rounded-inner bg-glaze-n25 p-4">
-                    <dt className="text-[12px] leading-[16px] text-glaze-n600">负责人</dt>
+                    <dt className="text-xs text-glaze-n600">负责人</dt>
                     <dd className="m-0 flex items-center gap-2 font-bold">
                       <Avatar hue={opened.task.assigneeHue} size="xs"><AvatarFallback>{opened.task.assignee}</AvatarFallback></Avatar>
                       {opened.task.assignee}
                     </dd>
                   </div>
                   <div className="flex flex-col gap-1.5 rounded-inner bg-glaze-n25 p-4">
-                    <dt className="text-[12px] leading-[16px] text-glaze-n600">优先级</dt>
+                    <dt className="text-xs text-glaze-n600">优先级</dt>
                     <dd className="m-0 flex items-center gap-1.5 font-bold">
                       <Flag size={14} weight="fill" className="text-glaze-coral-500" />
                       {PRIORITY_LABEL[opened.task.priority]}
                     </dd>
                   </div>
                   <div className="flex flex-col gap-1.5 rounded-inner bg-glaze-n25 p-4">
-                    <dt className="text-[12px] leading-[16px] text-glaze-n600">截止日期</dt>
+                    <dt className="text-xs text-glaze-n600">截止日期</dt>
                     <dd className="m-0 flex items-center gap-1.5 font-bold">
                       <CalendarBlank size={14} />
                       {opened.task.due}
                     </dd>
                   </div>
                   <div className="flex flex-col gap-1.5 rounded-inner bg-glaze-n25 p-4">
-                    <dt className="text-[12px] leading-[16px] text-glaze-n600">故事点 / 评论</dt>
+                    <dt className="text-xs text-glaze-n600">故事点 / 评论</dt>
                     <dd className="m-0 flex items-center gap-1.5 font-bold">
                       {opened.task.points} pt
                       <ChatCircle size={14} className="ml-2" />
@@ -250,7 +250,7 @@ export function ProjectKanbanPage() {
                 </dl>
 
                 <div className="flex flex-col gap-2">
-                  <span className="text-[14px] leading-[20px] font-medium text-glaze-n700">评论</span>
+                  <span className="text-sm font-medium text-glaze-n700">评论</span>
                   <Textarea
                     rows={4}
                     value={comment}

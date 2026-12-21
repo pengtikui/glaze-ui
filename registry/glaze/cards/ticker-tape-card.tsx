@@ -70,15 +70,15 @@ export function TickerTapeCard({
     const DirectionIcon = item.changePct > 0 ? CaretUp : item.changePct < 0 ? CaretDown : Minus
     const content = (
       <>
-        <span className="font-glaze-mono text-[14px] font-bold">{item.symbol}</span>
-        <span className="text-[12px]" style={{ color: theme.soft }}>
+        <span className="font-glaze-mono text-sm font-semibold">{item.symbol}</span>
+        <span className="text-xs" style={{ color: theme.soft }}>
           {item.name}
         </span>
-        <span className="font-glaze-display text-[14px] font-semibold tabular-nums">
+        <span className="font-glaze-display text-sm font-semibold tabular-nums">
           {typeof item.price === 'number' ? item.price.toFixed(2) : item.price}
         </span>
         <span
-          className="inline-flex items-center gap-0.5 text-[12px] font-semibold tabular-nums"
+          className="inline-flex items-center gap-0.5 text-xs font-medium tabular-nums"
           style={{ color: pctInk }}
         >
           <DirectionIcon size={14} weight="fill" aria-hidden="true" />
@@ -100,7 +100,7 @@ export function TickerTapeCard({
             type="button"
             tabIndex={clone ? -1 : undefined}
             onClick={() => onSelect(item.symbol)}
-            className="inline-flex cursor-pointer items-center gap-2 rounded-full border-0 bg-transparent px-1 py-1 text-inherit outline-none hover:brightness-110 focus-visible:ring-2 focus-visible:ring-glaze-periwinkle-500"
+            className="inline-flex cursor-pointer items-center gap-2 rounded-full border-0 bg-transparent px-1 py-1 text-inherit outline-none hover:brightness-110 focus-visible:ring-2 focus-visible:ring-glaze-accent-500"
           >
             {content}
           </button>
@@ -131,7 +131,7 @@ export function TickerTapeCard({
 
       {label && (
         <span
-          className="inline-flex h-8 shrink-0 items-center gap-2 rounded-full px-3 text-[12px] font-semibold whitespace-nowrap"
+          className="inline-flex h-8 shrink-0 items-center gap-2 rounded-full px-3 text-xs font-medium whitespace-nowrap"
           style={{ backgroundColor: chipBg }}
         >
           <span className="relative flex h-2 w-2" aria-hidden="true">
@@ -148,7 +148,7 @@ export function TickerTapeCard({
         aria-label={label ?? '行情跑马灯'}
         className={cn(
           `${scope}-view`,
-          'min-w-0 flex-1 overflow-hidden rounded-full outline-none focus-visible:ring-2 focus-visible:ring-glaze-periwinkle-500 focus-visible:ring-inset',
+          'min-w-0 flex-1 overflow-hidden rounded-full outline-none focus-visible:ring-2 focus-visible:ring-glaze-accent-500 focus-visible:ring-inset',
         )}
         style={{
           maskImage: EDGE_FADE,

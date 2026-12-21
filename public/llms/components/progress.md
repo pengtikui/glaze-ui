@@ -138,6 +138,7 @@ const INDICATOR_CLASSES: Record<ProgressHue, string> = {
   lemon: 'bg-glaze-lemon-500',
   aqua: 'bg-glaze-aqua-500',
   periwinkle: 'bg-glaze-periwinkle-500',
+  accent: 'bg-glaze-accent-500',
   coral: 'bg-glaze-coral-500',
 }
 
@@ -151,6 +152,7 @@ const STROKE_CLASSES: Record<ProgressHue, string> = {
   lemon: 'stroke-glaze-lemon-500',
   aqua: 'stroke-glaze-aqua-500',
   periwinkle: 'stroke-glaze-periwinkle-500',
+  accent: 'stroke-glaze-accent-500',
   coral: 'stroke-glaze-coral-500',
 }
 
@@ -160,9 +162,9 @@ const TRACK_SIZES: Record<ProgressSize, string> = {
   lg: 'h-3.5',
 }
 
-/** Default colors follow the outer <Tile>: track `--tile-track`, indicator `--tile-accent`; outside a card, a neutral track and periwinkle. */
+/** Default colors follow the outer <Tile>: track `--tile-track`, indicator `--tile-accent`; outside a card, a neutral track and the accent. */
 const TILE_TRACK = 'bg-[color:var(--tile-track,var(--glaze-track))]'
-const TILE_ACCENT = 'bg-[color:var(--tile-accent,var(--glaze-periwinkle-500))]'
+const TILE_ACCENT = 'bg-[color:var(--tile-accent,var(--glaze-accent-500))]'
 
 const ProgressContext = React.createContext<{ hue?: ProgressHue; size: ProgressSize }>({
   size: 'md',
@@ -228,7 +230,7 @@ export function ProgressLabel({
   return (
     <BaseProgress.Label
       data-slot="progress-label"
-      className={cn('text-[14px] font-semibold text-glaze-n900', className)}
+      className={cn('text-sm font-semibold text-glaze-n900', className)}
       {...props}
     />
   )
@@ -245,7 +247,7 @@ export function ProgressValue({ className, children, ...props }: ProgressValuePr
     <BaseProgress.Value
       data-slot="progress-value"
       className={cn(
-        'ms-auto font-glaze-display text-[14px] font-bold text-glaze-n900 tabular-nums',
+        'ms-auto font-glaze-display text-sm font-semibold text-glaze-n900 tabular-nums',
         className,
       )}
       {...props}
@@ -323,7 +325,7 @@ export function ProgressRing({
           strokeDashoffset={offset}
           className={cn(
             'transition-[stroke-dashoffset] duration-200 ease-[cubic-bezier(0.22,1,0.36,1)]',
-            hue ? STROKE_CLASSES[hue] : 'stroke-[color:var(--tile-accent,var(--glaze-periwinkle-500))]',
+            hue ? STROKE_CLASSES[hue] : 'stroke-[color:var(--tile-accent,var(--glaze-accent-500))]',
           )}
         />
       </svg>
@@ -335,7 +337,7 @@ export function ProgressRing({
             data-slot="progress-value"
             className={cn(
               'absolute font-glaze-display font-semibold tabular-nums',
-              size >= 84 ? 'text-[17px]' : 'text-[12px]',
+              size >= 84 ? 'text-base' : 'text-xs',
             )}
           >
             {() => `${Math.round(pct)}%`}

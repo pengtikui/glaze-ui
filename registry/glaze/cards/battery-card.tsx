@@ -26,14 +26,14 @@ export function BatteryCard({
   return (
     <Tile size={size} tone={tone} className={cn('justify-between', className)} data-slot="battery-card" {...props}>
       <div className="flex items-center justify-between">
-        <span className="text-[14px] font-medium" style={{ color: theme.soft }}>
+        <span className="text-sm font-medium" style={{ color: theme.soft }}>
           {device}
         </span>
         {charging && (
           <BatteryCharging size={18} weight="fill" style={{ color: theme.accent }} />
         )}
       </div>
-      <div className="font-glaze-display text-[48px] leading-none font-bold tracking-[-0.03em]">
+      <div className="font-glaze-display text-5xl leading-none font-bold tracking-tight">
         {percent}%
       </div>
       <div className="flex flex-col gap-1.5">
@@ -48,7 +48,7 @@ export function BatteryCard({
             />
           ))}
         </div>
-        <span className="text-[12px]" style={{ color: theme.soft }}>
+        <span className="text-xs" style={{ color: theme.soft }}>
           {remaining}
         </span>
       </div>

@@ -36,7 +36,7 @@ Extends: `React.ComponentProps<'button'>`
 | --- | --- | --- | --- |
 | `state?` | `AiVoiceState` | `'idle'` | Current voice interaction state |
 | `level?` | `number` | `0` | Live volume level (0–1), drives the orb's breathing amplitude |
-| `hue?` | `Hue` | `'periwinkle'` | Theme color |
+| `hue?` | `Hue` | `'accent'` | Theme color |
 | `size?` | `number` | `96` | Orb diameter (px) |
 
 ### AiVoiceBar
@@ -48,7 +48,7 @@ Extends: `React.ComponentProps<'div'>`
 | `state?` | `AiVoiceState` | `'listening'` | Current state |
 | `bars?` | `number[]` | `DEFAULT_BARS` | Volume bar values (each 0–1) |
 | `duration?` | `string` | — | Timer text, e.g. `00:14` |
-| `hue?` | `Hue` | `'periwinkle'` | — |
+| `hue?` | `Hue` | `'accent'` | — |
 | `onStop?` | `() => void` | — | — |
 
 ### AiVoiceCaption
@@ -97,7 +97,7 @@ const STATE_LABEL: Record<AiVoiceState, string> = {
 export function AiVoiceOrb({
   state = 'idle',
   level = 0,
-  hue = 'periwinkle',
+  hue = 'accent',
   size = 96,
   className,
   ...props
@@ -123,7 +123,7 @@ export function AiVoiceOrb({
       data-state={state}
       aria-label={props['aria-label'] ?? STATE_LABEL[state]}
       className={cn(
-        'relative inline-flex cursor-pointer items-center justify-center rounded-full outline-none select-none focus-visible:ring-2 focus-visible:ring-glaze-periwinkle-500 focus-visible:ring-offset-4',
+        'relative inline-flex cursor-pointer items-center justify-center rounded-full outline-none select-none focus-visible:ring-2 focus-visible:ring-glaze-accent-500 focus-visible:ring-offset-4',
         className,
       )}
       style={{ width: size, height: size }}
@@ -215,7 +215,7 @@ export function AiVoiceBar({
   state = 'listening',
   bars = DEFAULT_BARS,
   duration,
-  hue = 'periwinkle',
+  hue = 'accent',
   onStop,
   className,
   ...props
@@ -229,12 +229,12 @@ export function AiVoiceBar({
       data-slot="ai-voice-bar"
       data-state={state}
       className={cn(
-        'inline-flex h-11 items-center gap-3 rounded-full bg-glaze-n25 py-1.5 pr-2 pl-4',
+        'inline-flex h-10 items-center gap-3 rounded-full bg-glaze-n25 py-1 pr-1.5 pl-4',
         className,
       )}
       {...props}
     >
-      <span className="text-[12px] font-semibold whitespace-nowrap text-glaze-n700">
+      <span className="text-xs font-medium whitespace-nowrap text-glaze-n700">
         {STATE_LABEL[state]}
       </span>
 
@@ -270,7 +270,7 @@ export function AiVoiceBar({
       </div>
 
       {duration && (
-        <span className="font-glaze-mono text-[12px] font-semibold text-glaze-n600 tabular-nums">
+        <span className="font-glaze-mono text-xs font-medium text-glaze-n600 tabular-nums">
           {duration}
         </span>
       )}
@@ -298,7 +298,7 @@ export function AiVoiceCaption({ className, ...props }: React.ComponentProps<'p'
       data-slot="ai-voice-caption"
       aria-live="polite"
       className={cn(
-        'm-0 max-w-md text-center text-[14px] leading-relaxed font-medium text-glaze-n700',
+        'm-0 max-w-md text-center text-sm leading-relaxed font-medium text-glaze-n700',
         className,
       )}
       {...props}

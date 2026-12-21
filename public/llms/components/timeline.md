@@ -209,7 +209,7 @@ export function TimelineTitle({ className, ...props }: React.ComponentProps<'div
   return (
     <div
       data-slot="timeline-title"
-      className={cn('truncate text-[14px] leading-5 font-semibold', className)}
+      className={cn('truncate text-sm font-semibold', className)}
       {...props}
     />
   )
@@ -222,7 +222,7 @@ export function TimelineDescription({ className, style, ...props }: React.Compon
   return (
     <p
       data-slot="timeline-description"
-      className={cn('m-0 text-[13px] leading-relaxed', !isTinted && 'text-glaze-n600', className)}
+      className={cn('m-0 text-sm leading-relaxed', !isTinted && 'text-glaze-n600', className)}
       style={isTinted ? { color: theme.soft, ...style } : style}
       {...props}
     />
@@ -236,7 +236,7 @@ export function TimelineTime({ className, style, ...props }: React.ComponentProp
   return (
     <time
       data-slot="timeline-time"
-      className={cn('text-[12px] tabular-nums', !isTinted && 'text-glaze-n600', className)}
+      className={cn('text-xs tabular-nums', !isTinted && 'text-glaze-n600', className)}
       style={isTinted ? { color: theme.soft, ...style } : style}
       {...props}
     />

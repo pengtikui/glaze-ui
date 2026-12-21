@@ -72,11 +72,11 @@ export function AiModelEvalCard({
     <Tile size={size} tone={tone} className={cn('gap-4', className)} data-slot="ai-model-eval-card" {...props}>
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
-          <span className="font-glaze-display text-[22px] font-semibold">{title}</span>
-          {subtitle && <p className="m-0 mt-0.5 text-[14px] text-(--tile-soft)">{subtitle}</p>}
+          <span className="font-glaze-display text-xl font-semibold">{title}</span>
+          {subtitle && <p className="m-0 mt-0.5 text-sm text-(--tile-soft)">{subtitle}</p>}
         </div>
         <div className="flex items-center gap-2">
-          <span className="text-[12px] font-semibold text-(--tile-soft)">默认模型</span>
+          <span className="text-xs font-medium text-(--tile-soft)">默认模型</span>
           <AiModelSelector value={activeId} onValueChange={handleSelect}>
             <AiModelSelectorTrigger hue={activeModel?.hue}>{activeModel?.name}</AiModelSelectorTrigger>
             <AiModelSelectorContent side="bottom">
@@ -90,9 +90,9 @@ export function AiModelEvalCard({
       </div>
 
       <div className="overflow-x-auto">
-        <table className="w-full border-collapse text-left text-[14px]">
+        <table className="w-full border-collapse text-left text-sm">
           <thead>
-            <tr className="border-b border-glaze-n150 text-[12px] font-semibold text-(--tile-soft)">
+            <tr className="border-b border-glaze-n150 text-xs font-medium text-(--tile-soft)">
               <th className="py-2.5 pr-3">模型</th>
               <th className="px-3 py-2.5">上下文</th>
               <th className="px-3 py-2.5">首字延迟</th>
@@ -129,7 +129,7 @@ export function AiModelEvalCard({
                       </HueTag>
                     </div>
                   </td>
-                  <td className="px-3 py-3 font-glaze-mono text-[12px] text-(--tile-soft)">
+                  <td className="px-3 py-3 font-glaze-mono text-xs text-(--tile-soft)">
                     {row.contextWindow}
                   </td>
                   <td className="px-3 py-3 font-glaze-mono font-semibold text-(--tile-ink)">
@@ -139,7 +139,7 @@ export function AiModelEvalCard({
                   <td className="w-36 px-3 py-3">
                     <div className="flex items-center gap-2">
                       <Progress value={row.reasoningScore} hue={row.hue} size="sm" />
-                      <span className="w-8 font-glaze-mono text-[12px] font-semibold">
+                      <span className="w-8 font-glaze-mono text-xs font-medium">
                         {row.reasoningScore}
                       </span>
                     </div>
@@ -147,12 +147,12 @@ export function AiModelEvalCard({
                   <td className="w-36 px-3 py-3">
                     <div className="flex items-center gap-2">
                       <Progress value={row.codingScore} hue="aqua" size="sm" />
-                      <span className="w-8 font-glaze-mono text-[12px] font-semibold">
+                      <span className="w-8 font-glaze-mono text-xs font-medium">
                         {row.codingScore}
                       </span>
                     </div>
                   </td>
-                  <td className="px-3 py-3 font-glaze-mono text-[12px] font-semibold text-(--tile-ink)">
+                  <td className="px-3 py-3 font-glaze-mono text-xs font-medium text-(--tile-ink)">
                     {row.costPer1M}
                   </td>
                   <td className="py-3 pl-3 text-right">

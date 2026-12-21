@@ -18,7 +18,7 @@
     {
       "path": "registry/glaze/ui/fieldset.tsx",
       "type": "registry:ui",
-      "content": "import * as React from 'react'\nimport { Fieldset as BaseFieldset } from '@base-ui/react/fieldset'\nimport { cn } from 'cn'\n\nexport function FieldSet({ className, ...props }: React.ComponentProps<typeof BaseFieldset.Root>) {\n  return (\n    <BaseFieldset.Root\n      data-slot=\"field-set\"\n      className={cn('flex w-full flex-col gap-4 rounded-inner bg-glaze-n25 p-5', className)}\n      {...props}\n    />\n  )\n}\n\nexport function FieldLegend({\n  className,\n  ...props\n}: React.ComponentProps<typeof BaseFieldset.Legend>) {\n  return (\n    <BaseFieldset.Legend\n      data-slot=\"field-legend\"\n      className={cn('text-[15px] font-bold text-glaze-n900', className)}\n      {...props}\n    />\n  )\n}\n"
+      "content": "import * as React from 'react'\nimport { Fieldset as BaseFieldset } from '@base-ui/react/fieldset'\nimport { cn } from 'cn'\n\nexport function FieldSet({ className, ...props }: React.ComponentProps<typeof BaseFieldset.Root>) {\n  return (\n    <BaseFieldset.Root\n      data-slot=\"field-set\"\n      className={cn('flex w-full flex-col gap-4 rounded-inner bg-glaze-n25 p-5', className)}\n      {...props}\n    />\n  )\n}\n\nexport function FieldLegend({\n  className,\n  ...props\n}: React.ComponentProps<typeof BaseFieldset.Legend>) {\n  return (\n    <BaseFieldset.Legend\n      data-slot=\"field-legend\"\n      className={cn('text-base font-semibold text-glaze-n900', className)}\n      {...props}\n    />\n  )\n}\n"
     }
   ]
 }

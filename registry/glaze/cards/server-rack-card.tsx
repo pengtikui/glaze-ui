@@ -24,8 +24,8 @@ export function ServerRackCard({
     <Tile size={size} tone={tone} className={cn('justify-start gap-4', className)} data-slot="server-rack-card" {...props}>
       <div className="flex items-center justify-between">
         <div>
-          <div className="font-glaze-display text-[22px] font-semibold">{rackName}</div>
-          <div className="text-[12px]" style={{ color: theme.soft }}>
+          <div className="font-glaze-display text-xl font-semibold">{rackName}</div>
+          <div className="text-xs" style={{ color: theme.soft }}>
             {blades.length} 个刀片
           </div>
         </div>
@@ -41,8 +41,8 @@ export function ServerRackCard({
             }}
           >
             <StatusDot status={b.status} mode={b.status === 'normal' ? 'ripple' : 'blink'} />
-            <span className="w-16 shrink-0 font-glaze-mono text-[12px] font-semibold whitespace-nowrap">{b.id}</span>
-            <span className="w-24 shrink-0 truncate text-[12px]" style={{ color: theme.soft }}>
+            <span className="w-16 shrink-0 font-glaze-mono text-xs font-medium whitespace-nowrap">{b.id}</span>
+            <span className="w-24 shrink-0 truncate text-xs" style={{ color: theme.soft }}>
               {b.role}
             </span>
             <div className="min-w-0 flex-1">
@@ -56,7 +56,7 @@ export function ServerRackCard({
                 )}
               />
             </div>
-            <span className="w-10 shrink-0 text-right font-glaze-mono text-[12px] whitespace-nowrap">{b.temp}</span>
+            <span className="w-10 shrink-0 text-right font-glaze-mono text-xs whitespace-nowrap">{b.temp}</span>
           </div>
         ))}
       </div>

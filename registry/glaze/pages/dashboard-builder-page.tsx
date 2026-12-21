@@ -486,10 +486,10 @@ function SortableSlot({
             ref={handleRef}
             type="button"
             aria-label={`拖拽移动「${widget.title}」`}
-            className="absolute inset-0 z-10 cursor-grab touch-none rounded-tile bg-transparent outline-2 outline-offset-[-2px] outline-glaze-periwinkle-300 outline-dashed focus-visible:outline-glaze-periwinkle-500 focus-visible:outline-solid active:cursor-grabbing"
+            className="absolute inset-0 z-10 cursor-grab touch-none rounded-tile bg-transparent outline-2 outline-offset-[-2px] outline-glaze-periwinkle-300 outline-dashed focus-visible:outline-glaze-accent-500 focus-visible:outline-solid active:cursor-grabbing"
           />
           <div className="pointer-events-none absolute top-3 right-3 z-20 flex items-center gap-2">
-            <span className="inline-flex h-8 items-center gap-1.5 rounded-full bg-glaze-inverse px-3 text-[12px] leading-[16px] font-semibold text-glaze-on-inverse">
+            <span className="inline-flex h-8 items-center gap-1.5 rounded-full bg-glaze-inverse px-3 text-xs font-medium text-glaze-on-inverse">
               <ArrowsOutCardinal size={14} weight="bold" />
               {widget.title}
             </span>
@@ -497,7 +497,7 @@ function SortableSlot({
               type="button"
               aria-label={`隐藏「${widget.title}」`}
               onClick={onHide}
-              className="pointer-events-auto inline-flex h-8 w-8 cursor-pointer items-center justify-center rounded-full bg-glaze-inverse text-glaze-on-inverse outline-none hover:bg-glaze-inverse-hover focus-visible:ring-2 focus-visible:ring-glaze-periwinkle-500"
+              className="pointer-events-auto inline-flex h-8 w-8 cursor-pointer items-center justify-center rounded-full bg-glaze-inverse text-glaze-on-inverse outline-none hover:bg-glaze-inverse-hover focus-visible:ring-2 focus-visible:ring-glaze-accent-500"
             >
               <EyeSlash size={14} weight="bold" />
             </button>
@@ -537,7 +537,7 @@ export function DashboardBuilderPage() {
       <header className="flex flex-col gap-4">
         <div className="flex flex-wrap items-end justify-between gap-4">
           <div className="flex flex-col gap-1.5">
-            <h1 className="m-0 font-glaze-display text-[32px] leading-[36px] font-semibold tracking-[-0.015em] text-glaze-sky-900 sm:text-[38px] sm:leading-[46px]">
+            <h1 className="m-0 font-glaze-display text-3xl font-semibold tracking-tight text-glaze-sky-900 sm:text-4xl sm:leading-11.5">
               经营看板
             </h1>
           </div>
@@ -617,8 +617,8 @@ export function DashboardBuilderPage() {
           </DragDropProvider>
 
           {visible.length === 0 && (
-            <div className="flex flex-col items-center gap-3 rounded-tile bg-glaze-n0 py-16 text-center">
-              <span className="text-[17px] leading-[24px] font-bold text-glaze-sky-900">还没有卡片</span>
+            <div className="flex flex-col items-center gap-3 rounded-tile shadow-glaze-tile bg-glaze-n0 py-16 text-center">
+              <span className="text-base font-semibold text-glaze-sky-900">还没有卡片</span>
               <Button variant="secondary" size="sm" onClick={() => setLibraryOpen(true)}>
                 选择卡片
               </Button>
@@ -647,10 +647,10 @@ export function DashboardBuilderPage() {
                     className="flex cursor-pointer items-center justify-between gap-3 rounded-inner bg-glaze-n25 px-4 py-3"
                   >
                     <span className="flex min-w-0 items-center gap-2">
-                      <span className="truncate text-[14px] leading-[20px] font-semibold text-glaze-n900">
+                      <span className="truncate text-sm font-semibold text-glaze-n900">
                         {widget.title}
                       </span>
-                      <span className="shrink-0 rounded-full bg-glaze-n50 px-2 py-0.5 font-glaze-mono text-[11px] font-semibold uppercase text-glaze-n600">
+                      <span className="shrink-0 rounded-full bg-glaze-n50 px-2 py-0.5 font-glaze-mono text-2xs font-medium uppercase text-glaze-n600">
                         {widget.size}
                       </span>
                     </span>

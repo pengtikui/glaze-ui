@@ -75,10 +75,10 @@ export function Checkbox({
       className={cn(
         'relative box-border inline-flex h-5 w-5 shrink-0 cursor-pointer items-center justify-center rounded-md border-[1.5px] p-0 outline-none',
         'transition-[transform,background-color,border-color,color] duration-150 ease-[cubic-bezier(0.2,0,0,1)] active:[transform:scale(0.97)]',
-        'border-glaze-n300 bg-glaze-n0 hover:border-glaze-n500',
+        'border-glaze-n400 bg-glaze-n0 hover:border-glaze-n600',
         'data-checked:border-glaze-n900 data-checked:bg-glaze-inverse data-checked:text-glaze-on-inverse',
-        'data-indeterminate:border-glaze-periwinkle-500 data-indeterminate:bg-glaze-periwinkle-500 data-indeterminate:text-glaze-on-accent',
-        'focus-visible:ring-2 focus-visible:ring-glaze-periwinkle-500 focus-visible:ring-offset-2',
+        'data-indeterminate:border-glaze-accent-500 data-indeterminate:bg-glaze-accent-500 data-indeterminate:text-glaze-on-accent',
+        'focus-visible:ring-2 focus-visible:ring-glaze-accent-500 focus-visible:ring-offset-2',
         'data-disabled:pointer-events-none data-disabled:opacity-45',
         className,
       )}

@@ -108,11 +108,11 @@ export function CurrencyConverterCard({
   return (
     <Tile size={size} tone={tone} className={cn('gap-3', className)} data-slot="currency-converter-card" {...props}>
       <div className="flex items-center justify-between gap-2">
-        <span className="truncate text-[14px] font-medium" style={{ color: theme.soft }}>
+        <span className="truncate text-sm font-medium" style={{ color: theme.soft }}>
           {title}
         </span>
         {updatedAt && (
-          <span className="shrink-0 text-[12px] whitespace-nowrap" style={{ color: theme.soft }}>
+          <span className="shrink-0 text-xs whitespace-nowrap" style={{ color: theme.soft }}>
             {updatedAt}
           </span>
         )}
@@ -188,18 +188,18 @@ export function CurrencyConverterCard({
 
       <div className="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1">
         <div className="flex min-w-0 items-baseline gap-1.5">
-          <span className="truncate font-glaze-display text-[32px] leading-10 font-bold tracking-[-0.03em] tabular-nums">
+          <span className="truncate font-glaze-display text-3xl leading-10 font-bold tracking-tight tabular-nums">
             {formatAmount(result)}
           </span>
           <span
-            className="shrink-0 font-glaze-mono text-[14px] font-bold"
+            className="shrink-0 font-glaze-mono text-sm font-semibold"
             style={{ color: theme.soft }}
           >
             {to}
           </span>
         </div>
         <span
-          className="shrink-0 font-glaze-mono text-[12px] whitespace-nowrap tabular-nums"
+          className="shrink-0 font-glaze-mono text-xs whitespace-nowrap tabular-nums"
           style={{ color: theme.soft }}
         >
           1 {from} = {formatRate(unitRate)} {to}

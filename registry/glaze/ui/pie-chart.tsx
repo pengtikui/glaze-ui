@@ -75,7 +75,7 @@ export function PieChart({
         fill:
           item.color ??
           (item.hue ? HUE_PALETTES[item.hue][500] : undefined) ??
-          DATAVIZ_PALETTES.categorical[idx % DATAVIZ_PALETTES.categorical.length],
+          DATAVIZ_PALETTES.series[idx % DATAVIZ_PALETTES.series.length],
       })),
     [data],
   )
@@ -138,14 +138,14 @@ export function PieChart({
           <ChartCenter>
             {centerValue !== undefined && (
               <span
-                className="font-glaze-display text-[32px] leading-8 font-bold tracking-[-0.02em]"
+                className="font-glaze-display text-3xl leading-8 font-bold tracking-tight"
                 style={{ color: theme.tile.ink }}
               >
                 {centerValue}
               </span>
             )}
             {centerLabel !== undefined && (
-              <span className="mt-0.5 text-[12px] font-medium" style={{ color: theme.axisColor }}>
+              <span className="mt-0.5 text-xs font-medium" style={{ color: theme.axisColor }}>
                 {centerLabel}
               </span>
             )}

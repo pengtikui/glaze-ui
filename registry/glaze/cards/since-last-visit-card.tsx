@@ -36,10 +36,10 @@ export function SinceLastVisitCard({
     <Tile size={size} tone={tone} className={cn('justify-between gap-2.5', className)} data-slot="since-last-visit-card" {...props}>
       <div className="flex flex-wrap items-center justify-between gap-2">
         <div className="flex items-baseline gap-2">
-          <span className="font-glaze-display text-[17px] font-semibold" style={{ color: theme.ink }}>
+          <span className="font-glaze-display text-base font-semibold" style={{ color: theme.ink }}>
             {title}
           </span>
-          <span className="text-[12px]" style={{ color: theme.soft }}>
+          <span className="text-xs" style={{ color: theme.soft }}>
             上次 {lastVisitTime}
           </span>
         </div>

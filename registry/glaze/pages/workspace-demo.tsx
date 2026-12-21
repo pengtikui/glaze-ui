@@ -179,10 +179,10 @@ export function WorkspaceDemoPage() {
     <div className="flex flex-col gap-8">
       <header className="flex flex-wrap items-end justify-between gap-4">
         <div className="flex flex-col gap-1.5">
-          <h1 className="m-0 font-glaze-display text-[32px] leading-[36px] font-semibold tracking-[-0.015em] text-glaze-sky-900 sm:text-[38px] sm:leading-[46px]">
+          <h1 className="m-0 font-glaze-display text-3xl font-semibold tracking-tight text-glaze-sky-900 sm:text-4xl sm:leading-11.5">
             订单中心 2.0 迭代
           </h1>
-          <p className="m-0 text-[15px] leading-[24px] text-glaze-n700">
+          <p className="m-0 text-base text-glaze-n700">
             {tasks.length} 项任务 · 6 个工作日后发版
           </p>
         </div>
@@ -275,7 +275,7 @@ export function WorkspaceDemoPage() {
                     ].map((option) => (
                       <label
                         key={option.value}
-                        className="inline-flex w-full cursor-pointer items-center gap-2.5 rounded-inner bg-glaze-n25 px-4 py-3 text-[14px] leading-5 font-medium text-glaze-n900 select-none transition-colors duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] hover:bg-glaze-n150 has-data-checked:bg-glaze-periwinkle-100/65 has-data-checked:ring-2 has-data-checked:ring-glaze-periwinkle-500 has-data-checked:ring-inset"
+                        className="inline-flex w-full cursor-pointer items-center gap-2.5 rounded-inner bg-glaze-n25 px-4 py-3 text-sm font-medium text-glaze-n900 select-none transition-colors duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] hover:bg-glaze-n150 has-data-checked:bg-glaze-periwinkle-100/65 has-data-checked:ring-2 has-data-checked:ring-glaze-periwinkle-500 has-data-checked:ring-inset"
                       >
                         <Radio value={option.value} />
                         {option.label}

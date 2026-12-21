@@ -286,10 +286,10 @@ export function TreeViewItemTrigger({
       }}
       style={{ paddingLeft: 10 + depth * 16, ...style }}
       className={cn(
-        'flex w-full cursor-pointer items-center justify-between gap-2 rounded-icon py-1.5 pr-2.5 text-left text-[13px] transition-colors outline-none',
-        'focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-glaze-periwinkle-500',
+        'flex w-full cursor-pointer items-center justify-between gap-2 rounded-icon py-1.5 pr-2.5 text-left text-sm transition-colors outline-none',
+        'focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-glaze-accent-500',
         isSelected
-          ? 'bg-glaze-periwinkle-100 font-semibold text-glaze-periwinkle-900'
+          ? 'bg-glaze-accent-100 font-semibold text-glaze-accent-900'
           : 'font-medium text-glaze-n900 hover:bg-glaze-n0',
         className,
       )}
@@ -317,7 +317,7 @@ export function TreeViewItemTrigger({
                 <Folder size={14} weight="duotone" className="shrink-0 text-glaze-sky-500" />
               )
             ) : (
-              <File size={14} weight="duotone" className="shrink-0 text-glaze-periwinkle-500" />
+              <File size={14} weight="duotone" className="shrink-0 text-glaze-accent-500" />
             )))}
         <span className="flex min-w-0 flex-1 items-center justify-between gap-2 truncate">
           {children}

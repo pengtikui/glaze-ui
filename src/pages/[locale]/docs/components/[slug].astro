@@ -80,7 +80,7 @@ const toc: TocItem[] = [
   <article class="flex flex-col gap-9">
     <header class="flex flex-col gap-2.5">
       <div class="flex flex-wrap items-center justify-between gap-2">
-        <div class="flex items-center gap-1.5 text-[12px] text-glaze-n600">
+        <div class="flex items-center gap-1.5 text-xs text-glaze-n600">
           <a
             href={localizePath('/docs/components', locale)}
             class="font-medium text-glaze-n600 no-underline hover:text-glaze-sky-900"
@@ -99,7 +99,7 @@ const toc: TocItem[] = [
             href={`/r/${comp.slug}.json`}
             target="_blank"
             rel="noopener noreferrer"
-            class="inline-flex items-center gap-1 rounded-full bg-glaze-n0 px-3 py-1 text-[12px] font-semibold text-glaze-n700 no-underline hover:bg-glaze-n100 hover:text-glaze-n900"
+            class="inline-flex items-center gap-1 rounded-full bg-glaze-n0 px-3 py-1 text-xs font-medium text-glaze-n700 no-underline hover:bg-glaze-n100 hover:text-glaze-n900"
           >
             <span>JSON ↗</span>
           </a>
@@ -108,7 +108,7 @@ const toc: TocItem[] = [
               href={comp.baseUiUrl}
               target="_blank"
               rel="noopener noreferrer"
-              class="inline-flex items-center gap-1 rounded-full bg-glaze-periwinkle-100 px-3 py-1 text-[12px] font-semibold text-glaze-periwinkle-900 no-underline hover:opacity-85"
+              class="inline-flex items-center gap-1 rounded-full bg-glaze-periwinkle-100 px-3 py-1 text-xs font-medium text-glaze-periwinkle-900 no-underline hover:opacity-85"
             >
               <span>Base UI ↗</span>
             </a>
@@ -117,18 +117,18 @@ const toc: TocItem[] = [
       </div>
 
       <div class="flex flex-wrap items-baseline gap-2.5">
-        <h1 class="m-0 font-glaze-display text-[34px] leading-10 font-semibold tracking-[-0.015em] text-glaze-sky-900">
+        <h1 class="m-0 font-glaze-display text-3xl leading-10 font-semibold tracking-tight text-glaze-sky-900">
           {comp.title}
         </h1>
         {locale === 'zh-CN' && (
-          <span class="text-[17px] font-bold text-glaze-n600">{comp.cnTitle}</span>
+          <span class="text-base font-semibold text-glaze-n600">{comp.cnTitle}</span>
         )}
-        <span class="inline-flex items-center rounded-full bg-glaze-periwinkle-100 px-2.5 py-0.5 font-glaze-mono text-[11px] font-semibold text-glaze-periwinkle-900">
+        <span class="inline-flex items-center rounded-full bg-glaze-periwinkle-100 px-2.5 py-0.5 font-glaze-mono text-2xs font-medium text-glaze-periwinkle-900">
           @glaze/{comp.slug}
         </span>
       </div>
 
-      <p class="m-0 text-[14px] text-glaze-n700">{compDescription}</p>
+      <p class="m-0 text-sm text-glaze-n700">{compDescription}</p>
     </header>
 
     <section id="preview">
@@ -148,7 +148,7 @@ const toc: TocItem[] = [
     </section>
 
     <section id="installation" class="flex flex-col gap-3">
-      <h2 class="m-0 font-glaze-display text-[20px] font-semibold text-glaze-n900">
+      <h2 class="m-0 font-glaze-display text-xl font-semibold text-glaze-n900">
         {ui.componentPage.installHeading}
       </h2>
       <CliCommand command={`shadcn@latest add @glaze/${comp.slug}`} locale={locale} />
@@ -157,12 +157,12 @@ const toc: TocItem[] = [
     {hasGuidance && guidance && (
       <section id="guidance" class="flex scroll-mt-24 flex-col gap-3">
         <div class="flex items-center justify-between gap-2">
-          <h2 class="m-0 font-glaze-display text-[20px] font-semibold text-glaze-n900">
+          <h2 class="m-0 font-glaze-display text-xl font-semibold text-glaze-n900">
             {ui.componentPage.guidanceHeading}
           </h2>
           <a
             href={localizePath('/docs/selection-guide', locale)}
-            class="text-[12px] font-medium text-glaze-n600 no-underline hover:text-glaze-sky-900"
+            class="text-xs font-medium text-glaze-n600 no-underline hover:text-glaze-sky-900"
           >
             {ui.componentPage.allSelectionGuide}
           </a>
@@ -183,10 +183,10 @@ const toc: TocItem[] = [
             >
               {whenToUsePoints.length > 0 && (
                 <div class="flex flex-col gap-2">
-                  <span class="text-[12px] font-semibold text-glaze-n600">{ui.componentPage.whenToUse}</span>
+                  <span class="text-xs font-medium text-glaze-n600">{ui.componentPage.whenToUse}</span>
                   <ul class="m-0 flex list-none flex-col gap-1.5 p-0">
                     {whenToUsePoints.map((point) => (
-                      <li class="flex items-start gap-2 text-[13px] leading-relaxed text-glaze-n800">
+                      <li class="flex items-start gap-2 text-sm leading-relaxed text-glaze-n800">
                         <span class="mt-[7px] size-1.5 shrink-0 rounded-full bg-glaze-sky-500" />
                         <span>{point}</span>
                       </li>
@@ -197,13 +197,13 @@ const toc: TocItem[] = [
 
               {guidance.alternatives && guidance.alternatives.length > 0 && (
                 <div class="flex flex-col gap-2 border-t border-glaze-n100 pt-3.5">
-                  <span class="text-[12px] font-semibold text-glaze-n600">{ui.componentPage.alternatives}</span>
+                  <span class="text-xs font-medium text-glaze-n600">{ui.componentPage.alternatives}</span>
                   <ul class="m-0 flex list-none flex-col gap-2 p-0">
                     {guidance.alternatives.map((alt) => (
-                      <li class="flex flex-wrap items-baseline gap-x-2 gap-y-1 text-[13px] leading-relaxed text-glaze-n700">
+                      <li class="flex flex-wrap items-baseline gap-x-2 gap-y-1 text-sm leading-relaxed text-glaze-n700">
                         <a
                           href={localizePath(`/docs/components/${alt.slug}`, locale)}
-                          class="inline-flex shrink-0 items-center rounded-full bg-glaze-periwinkle-100 px-2.5 py-0.5 font-glaze-mono text-[11px] font-semibold text-glaze-periwinkle-900 no-underline transition-opacity hover:opacity-80"
+                          class="inline-flex shrink-0 items-center rounded-full bg-glaze-periwinkle-100 px-2.5 py-0.5 font-glaze-mono text-2xs font-medium text-glaze-periwinkle-900 no-underline transition-opacity hover:opacity-80"
                         >
                           {alt.title}
                         </a>
@@ -225,12 +225,12 @@ const toc: TocItem[] = [
             >
               {guidance.accessibility.keys && guidance.accessibility.keys.length > 0 && (
                 <div class="flex flex-col gap-2">
-                  <span class="text-[12px] font-semibold text-glaze-n600">{ui.componentPage.keyboard}</span>
+                  <span class="text-xs font-medium text-glaze-n600">{ui.componentPage.keyboard}</span>
                   <dl class="m-0 flex flex-col gap-2">
                     {guidance.accessibility.keys.map((kb) => (
-                      <div class="flex items-start justify-between gap-3 text-[13px]">
+                      <div class="flex items-start justify-between gap-3 text-sm">
                         <dt class="shrink-0">
-                          <kbd class="inline-flex items-center rounded-[7px] bg-glaze-n50 px-2 py-0.5 font-glaze-mono text-[11px] font-semibold text-glaze-n900 shadow-glaze-subtle">
+                          <kbd class="inline-flex items-center rounded-[7px] bg-glaze-n50 px-2 py-0.5 font-glaze-mono text-2xs font-medium text-glaze-n900 shadow-glaze-subtle">
                             {locale === 'en' ? (KEY_LABEL_EN[kb.key] ?? kb.key) : kb.key}
                           </kbd>
                         </dt>
@@ -250,8 +250,8 @@ const toc: TocItem[] = [
                     guidance.accessibility.keys?.length && 'border-t border-glaze-n100 pt-3.5',
                   ]}
                 >
-                  <span class="text-[12px] font-semibold text-glaze-n600">{ui.componentPage.reducedMotion}</span>
-                  <p class="m-0 text-[13px] leading-relaxed text-glaze-n700">
+                  <span class="text-xs font-medium text-glaze-n600">{ui.componentPage.reducedMotion}</span>
+                  <p class="m-0 text-sm leading-relaxed text-glaze-n700">
                     {pickLocale(
                       locale,
                       guidance.accessibility.reducedMotion,
@@ -269,10 +269,10 @@ const toc: TocItem[] = [
     {examples.length > 0 && (
       <section id="examples" class="flex flex-col gap-8">
         <div class="flex items-baseline gap-2.5">
-          <h2 class="m-0 font-glaze-display text-[20px] font-semibold text-glaze-n900">
+          <h2 class="m-0 font-glaze-display text-xl font-semibold text-glaze-n900">
             {ui.componentPage.examplesHeading}
           </h2>
-          <span class="rounded-full bg-glaze-n0 px-2.5 py-0.5 text-[11px] font-semibold text-glaze-n600">
+          <span class="rounded-full bg-glaze-n0 px-2.5 py-0.5 text-2xs font-medium text-glaze-n600">
             {examples.length}
           </span>
         </div>
@@ -281,11 +281,11 @@ const toc: TocItem[] = [
           {examples.map((ex) => (
             <div id={`example-${ex.id}`} class="flex scroll-mt-24 flex-col gap-3">
               <div class="flex flex-col gap-1">
-                <h3 class="m-0 font-glaze-display text-[17px] font-semibold text-glaze-sky-900">
+                <h3 class="m-0 font-glaze-display text-base font-semibold text-glaze-sky-900">
                   {ex.displayTitle}
                 </h3>
                 {ex.displayDescription && (
-                  <p class="m-0 text-[14px] leading-relaxed text-glaze-n700">
+                  <p class="m-0 text-sm leading-relaxed text-glaze-n700">
                     {ex.displayDescription}
                   </p>
                 )}
@@ -306,7 +306,7 @@ const toc: TocItem[] = [
     )}
 
     <section id="usage" class="flex flex-col gap-3">
-      <h2 class="m-0 font-glaze-display text-[20px] font-semibold text-glaze-n900">
+      <h2 class="m-0 font-glaze-display text-xl font-semibold text-glaze-n900">
         {ui.componentPage.sourceHeading}
       </h2>
       <CodeBlock code={importCode} filename="import" locale={locale} />
@@ -322,7 +322,7 @@ const toc: TocItem[] = [
           class="flex items-center gap-3 rounded-[18px] bg-glaze-n0 px-4 py-3.5 no-underline transition-transform hover:-translate-y-0.5"
         >
           <span class="text-glaze-n600">←</span>
-          <span class="font-glaze-display text-[15px] font-semibold text-glaze-sky-900">
+          <span class="font-glaze-display text-base font-semibold text-glaze-sky-900">
             {prev.title}
           </span>
         </a>
@@ -334,7 +334,7 @@ const toc: TocItem[] = [
           href={localizePath(`/docs/components/${next.slug}`, locale)}
           class="flex items-center justify-end gap-3 rounded-[18px] bg-glaze-n0 px-4 py-3.5 text-right no-underline transition-transform hover:-translate-y-0.5"
         >
-          <span class="font-glaze-display text-[15px] font-semibold text-glaze-sky-900">
+          <span class="font-glaze-display text-base font-semibold text-glaze-sky-900">
             {next.title}
           </span>
           <span class="text-glaze-n600">→</span>
@@ -349,7 +349,7 @@ const toc: TocItem[] = [
       href={`/r/${comp.slug}.json`}
       target="_blank"
       rel="noopener noreferrer"
-      class="flex items-center gap-1.5 py-1 text-[12px] font-medium text-glaze-n700 no-underline hover:text-glaze-sky-900"
+      class="flex items-center gap-1.5 py-1 text-xs font-medium text-glaze-n700 no-underline hover:text-glaze-sky-900"
     >
       <span>Registry JSON ↗</span>
     </a>
@@ -357,7 +357,7 @@ const toc: TocItem[] = [
       href={`/llms/components/${comp.slug}.md`}
       target="_blank"
       rel="noopener noreferrer"
-      class="flex items-center gap-1.5 py-1 text-[12px] font-medium text-glaze-n700 no-underline hover:text-glaze-sky-900"
+      class="flex items-center gap-1.5 py-1 text-xs font-medium text-glaze-n700 no-underline hover:text-glaze-sky-900"
     >
       <span>{ui.common.openMd}</span>
     </a>

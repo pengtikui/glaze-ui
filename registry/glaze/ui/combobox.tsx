@@ -169,7 +169,7 @@ export function ComboboxEmpty({
   return (
     <BaseCombobox.Empty
       data-slot="combobox-empty"
-      className={cn('px-3 py-5 text-center text-[14px] text-glaze-n500 empty:hidden', className)}
+      className={cn('px-3 py-5 text-center text-sm text-glaze-n500 empty:hidden', className)}
       {...props}
     />
   )
@@ -184,10 +184,10 @@ export function ComboboxItem({
     <BaseCombobox.Item
       data-slot="combobox-item"
       className={cn(
-        'flex cursor-pointer items-center justify-between gap-2 rounded-item px-3 py-2 text-[14px] text-glaze-n900 select-none outline-none',
+        'flex cursor-pointer items-center justify-between gap-2 rounded-item px-3 py-2 text-sm text-glaze-n900 select-none outline-none',
         'transition-colors duration-150 ease-[cubic-bezier(0.2,0,0,1)]',
         'data-highlighted:bg-glaze-n50',
-        'data-selected:bg-glaze-periwinkle-100/70 data-selected:font-semibold data-selected:text-glaze-periwinkle-900',
+        'data-selected:bg-glaze-accent-100/70 data-selected:font-semibold data-selected:text-glaze-accent-900',
         'data-disabled:pointer-events-none data-disabled:opacity-40',
         className,
       )}
@@ -196,7 +196,7 @@ export function ComboboxItem({
       <div className="flex min-w-0 items-center gap-2">{children}</div>
       <BaseCombobox.ItemIndicator
         data-slot="combobox-item-indicator"
-        className="shrink-0 text-glaze-periwinkle-700"
+        className="shrink-0 text-glaze-accent-700"
       >
         <Check size={15} weight="bold" />
       </BaseCombobox.ItemIndicator>
@@ -219,7 +219,7 @@ export function ComboboxLabel({
     <BaseCombobox.GroupLabel
       data-slot="combobox-label"
       className={cn(
-        'px-3 py-1.5 text-[12px] font-semibold tracking-wide text-glaze-n600 uppercase',
+        'px-3 py-1.5 text-xs font-medium tracking-wide text-glaze-n600 uppercase',
         className,
       )}
       {...props}
@@ -259,7 +259,7 @@ export function ComboboxChips({ surface = 'soft', className, ...props }: Combobo
     <BaseCombobox.Chips
       data-slot="combobox-chips"
       className={cn(
-        'flex min-h-11 w-full flex-wrap items-center gap-1.5 rounded-[22px] border-0 px-3 py-1.5 outline-none transition-[background-color,box-shadow] duration-200 ease-[cubic-bezier(0.22,1,0.36,1)]',
+        'flex min-h-10 w-full flex-wrap items-center gap-1.5 rounded-control border-0 px-3 py-1.5 outline-none transition-[background-color,box-shadow] duration-200 ease-[cubic-bezier(0.22,1,0.36,1)]',
         surface === 'white' ? CONTROL_WHITE : CONTROL_SOFT,
         className,
       )}
@@ -283,7 +283,7 @@ export function ComboboxChip({
     <BaseCombobox.Chip
       data-slot="combobox-chip"
       className={cn(
-        'inline-flex items-center gap-1 rounded-full bg-glaze-periwinkle-100 py-1 pr-1.5 pl-2.5 text-[12px] font-semibold text-glaze-periwinkle-900',
+        'inline-flex items-center gap-1 rounded-full bg-glaze-accent-100 py-1 pr-1.5 pl-2.5 text-xs font-medium text-glaze-accent-900',
         className,
       )}
       {...props}
@@ -293,7 +293,7 @@ export function ComboboxChip({
         <BaseCombobox.ChipRemove
           data-slot="combobox-chip-remove"
           aria-label="移除"
-          className="inline-flex h-5 w-5 cursor-pointer items-center justify-center rounded-full hover:bg-glaze-periwinkle-300/60"
+          className="inline-flex h-5 w-5 cursor-pointer items-center justify-center rounded-full hover:bg-glaze-accent-300/60"
         >
           <X size={14} weight="bold" />
         </BaseCombobox.ChipRemove>
@@ -310,7 +310,7 @@ export function ComboboxChipsInput({
     <BaseCombobox.Input
       data-slot="combobox-chips-input"
       className={cn(
-        'min-w-20 flex-1 bg-transparent px-1 text-[14px] text-glaze-n900 outline-none placeholder:text-glaze-n500',
+        'min-w-20 flex-1 bg-transparent px-1 text-sm text-glaze-n900 outline-none placeholder:text-glaze-n500',
         className,
       )}
       {...props}
@@ -407,7 +407,7 @@ export function ComboboxTagInput({
       data-disabled={disabled ? '' : undefined}
       onClick={() => inputRef.current?.focus()}
       className={cn(
-        'flex min-h-11 w-full cursor-text flex-wrap items-center gap-1.5 rounded-[22px] border-0 px-3 py-1.5 outline-none transition-[background-color,box-shadow] duration-200 ease-[cubic-bezier(0.22,1,0.36,1)]',
+        'flex min-h-10 w-full cursor-text flex-wrap items-center gap-1.5 rounded-control border-0 px-3 py-1.5 outline-none transition-[background-color,box-shadow] duration-200 ease-[cubic-bezier(0.22,1,0.36,1)]',
         surface === 'white' ? CONTROL_WHITE : CONTROL_SOFT,
         disabled && 'pointer-events-none opacity-50',
         className,
@@ -422,10 +422,10 @@ export function ComboboxTagInput({
             data-slot="combobox-chip"
             data-armed={isArmed ? '' : undefined}
             className={cn(
-              'inline-flex items-center gap-1 rounded-full py-1 pr-1.5 pl-2.5 text-[12px] font-semibold transition-colors',
+              'inline-flex items-center gap-1 rounded-full py-1 pr-1.5 pl-2.5 text-xs font-medium transition-colors',
               isArmed
                 ? 'bg-glaze-coral-100 text-glaze-coral-900'
-                : 'bg-glaze-periwinkle-100 text-glaze-periwinkle-900',
+                : 'bg-glaze-accent-100 text-glaze-accent-900',
             )}
           >
             <span>{tag}</span>
@@ -487,7 +487,7 @@ export function ComboboxTagInput({
           setPendingDelete(false)
           if (draft.trim()) addRaw(draft)
         }}
-        className="min-w-20 flex-1 bg-transparent px-1 text-[14px] text-glaze-n900 outline-none placeholder:text-glaze-n500"
+        className="min-w-20 flex-1 bg-transparent px-1 text-sm text-glaze-n900 outline-none placeholder:text-glaze-n500"
       />
     </div>
   )

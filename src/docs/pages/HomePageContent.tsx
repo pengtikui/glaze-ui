@@ -85,7 +85,7 @@ import {
   HUE_PALETTES,
   TILE_THEMES,
   type DarkTone,
-  type Hue,
+  type PastelHue,
   type Status,
   type TileTone,
 } from '@/lib/tokens'
@@ -147,7 +147,7 @@ const PERIOD_DATA: Record<
   },
 }
 
-const COMPLEMENT_HUE: Record<Hue, Hue> = {
+const COMPLEMENT_HUE: Record<PastelHue, PastelHue> = {
   sky: 'mint',
   mint: 'sky',
   peach: 'periwinkle',
@@ -159,7 +159,7 @@ const COMPLEMENT_HUE: Record<Hue, Hue> = {
   coral: 'sky',
 }
 
-const DARK_TONE_FOR_HUE: Record<Hue, DarkTone> = {
+const DARK_TONE_FOR_HUE: Record<PastelHue, DarkTone> = {
   sky: 'sky-dark',
   mint: 'aqua-dark',
   peach: 'ink',
@@ -171,23 +171,23 @@ const DARK_TONE_FOR_HUE: Record<Hue, DarkTone> = {
   coral: 'ink',
 }
 
-const HERO_ICONS: { icon: typeof SparklesIcon; hue: Hue; label: keyof HomeCopy['heroIcons'] }[] = [
-  { icon: SparklesIcon, hue: 'periwinkle' as Hue, label: 'ai' },
-  { icon: ChartDonutIcon, hue: 'sky' as Hue, label: 'charts' },
-  { icon: BotIcon, hue: 'mint' as Hue, label: 'agents' },
-  { icon: NetworkIcon, hue: 'aqua' as Hue, label: 'topology' },
-  { icon: CalendarIcon, hue: 'peach' as Hue, label: 'calendar' },
-  { icon: RocketIcon, hue: 'coral' as Hue, label: 'pages' },
+const HERO_ICONS: { icon: typeof SparklesIcon; hue: PastelHue; label: keyof HomeCopy['heroIcons'] }[] = [
+  { icon: SparklesIcon, hue: 'periwinkle' as PastelHue, label: 'ai' },
+  { icon: ChartDonutIcon, hue: 'sky' as PastelHue, label: 'charts' },
+  { icon: BotIcon, hue: 'mint' as PastelHue, label: 'agents' },
+  { icon: NetworkIcon, hue: 'aqua' as PastelHue, label: 'topology' },
+  { icon: CalendarIcon, hue: 'peach' as PastelHue, label: 'calendar' },
+  { icon: RocketIcon, hue: 'coral' as PastelHue, label: 'pages' },
 ]
 
-const AI_MODELS: { id: string; key: keyof HomeCopy['modelTags']; name: string; provider: string; contextWindow: string; hue: Hue }[] = [
+const AI_MODELS: { id: string; key: keyof HomeCopy['modelTags']; name: string; provider: string; contextWindow: string; hue: PastelHue }[] = [
   {
     id: 'glaze-pro',
     key: 'pro',
     name: 'Glaze Pro 2.5',
     provider: 'Deep Reasoning',
     contextWindow: '200K',
-    hue: 'periwinkle' as Hue,
+    hue: 'periwinkle' as PastelHue,
   },
   {
     id: 'glaze-flash',
@@ -195,7 +195,7 @@ const AI_MODELS: { id: string; key: keyof HomeCopy['modelTags']; name: string; p
     name: 'Glaze Flash',
     provider: 'Low Latency',
     contextWindow: '128K',
-    hue: 'mint' as Hue,
+    hue: 'mint' as PastelHue,
   },
   {
     id: 'glaze-coder',
@@ -203,7 +203,7 @@ const AI_MODELS: { id: string; key: keyof HomeCopy['modelTags']; name: string; p
     name: 'Glaze Coder',
     provider: 'Code',
     contextWindow: '256K',
-    hue: 'sky' as Hue,
+    hue: 'sky' as PastelHue,
   },
 ]
 
@@ -503,7 +503,7 @@ export function HomePageContent({ counts, featuredPages, featuredBlocks }: HomeP
   }))
 
   // Live Hero interactive state
-  const [activeHue, setActiveHue] = React.useState<Hue>('sky')
+  const [activeHue, setActiveHue] = React.useState<PastelHue>('sky')
   const [period, setPeriod] = React.useState<PeriodKey>('week')
   const [intensity, setIntensity] = React.useState<number>(72)
   const [autoTint, setAutoTint] = React.useState<boolean>(true)
@@ -524,7 +524,7 @@ export function HomePageContent({ counts, featuredPages, featuredBlocks }: HomeP
   const [switchC, setSwitchC] = React.useState(false)
 
   // Color system explorer state
-  const [paletteHue, setPaletteHue] = React.useState<Hue>('periwinkle')
+  const [paletteHue, setPaletteHue] = React.useState<PastelHue>('periwinkle')
   const { resolvedTheme } = useTheme()
 
   // Gallery tab state
@@ -569,17 +569,17 @@ export function HomePageContent({ counts, featuredPages, featuredBlocks }: HomeP
         <div className="mx-auto flex max-w-[780px] flex-col items-center gap-6 text-center">
           <a
             href={L('/docs')}
-            className="inline-flex items-center gap-2 rounded-full bg-glaze-n0 px-3.5 py-1.5 text-[12px] font-semibold whitespace-nowrap text-glaze-n700 no-underline transition-colors hover:text-glaze-sky-900 sm:px-4 sm:text-[13px]"
+            className="inline-flex items-center gap-2 rounded-full bg-glaze-n0 px-3.5 py-1.5 text-xs font-medium whitespace-nowrap text-glaze-n700 no-underline transition-colors hover:text-glaze-sky-900 sm:px-4 sm:text-sm"
           >
             <StatusDot status="normal" mode="ripple" size="sm" />
             <span>Glaze v2 · Base UI 1.9 · Tailwind v4</span>
           </a>
 
           <div className="flex flex-col gap-3">
-            <h1 className="m-0 font-glaze-display text-[34px] leading-[1.1] font-semibold tracking-[-0.015em] text-glaze-sky-900 sm:text-[58px] sm:leading-[1.08]">
+            <h1 className="m-0 font-glaze-display text-3xl leading-[1.1] font-semibold tracking-tight text-glaze-sky-900 sm:text-6xl sm:leading-[1.08]">
               {copy.hero.title}
             </h1>
-            <p className="m-0 text-[16px] leading-relaxed text-glaze-n700 sm:text-[18px]">
+            <p className="m-0 text-base leading-relaxed text-glaze-n700 sm:text-lg">
               {copy.hero.subtitle}
             </p>
           </div>
@@ -589,7 +589,7 @@ export function HomePageContent({ counts, featuredPages, featuredBlocks }: HomeP
             <a
               href={L('/docs/installation')}
               className={cn(
-                'inline-flex h-12 items-center gap-2 rounded-full bg-glaze-sky-900 px-6 text-[14px] font-semibold text-glaze-on-inverse no-underline hover:brightness-110',
+                'inline-flex h-12 items-center gap-2 rounded-full bg-glaze-sky-900 px-6 text-sm font-semibold text-glaze-on-inverse no-underline hover:brightness-110',
                 PRESS_CLASS,
               )}
             >
@@ -600,7 +600,7 @@ export function HomePageContent({ counts, featuredPages, featuredBlocks }: HomeP
             <a
               href={L('/docs/components')}
               className={cn(
-                'inline-flex h-12 items-center gap-2 rounded-full bg-glaze-n0 px-6 text-[14px] font-semibold text-glaze-n900 no-underline hover:bg-glaze-n100',
+                'inline-flex h-12 items-center gap-2 rounded-full bg-glaze-n0 px-6 text-sm font-semibold text-glaze-n900 no-underline hover:bg-glaze-n100',
                 PRESS_CLASS,
               )}
             >
@@ -611,7 +611,7 @@ export function HomePageContent({ counts, featuredPages, featuredBlocks }: HomeP
               type="button"
               onClick={handleCopyHeroCli}
               className={cn(
-                'inline-flex h-12 cursor-pointer items-center gap-2.5 rounded-full glaze-on-dark bg-glaze-ink px-5 font-glaze-mono text-[13px] text-[#E6EAF2] hover:brightness-110',
+                'inline-flex h-12 cursor-pointer items-center gap-2.5 rounded-full glaze-on-dark bg-glaze-ink px-5 font-glaze-mono text-sm text-[#E6EAF2] hover:brightness-110',
                 PRESS_CLASS,
               )}
               aria-label={ui.common.copyCommandAria}
@@ -628,7 +628,7 @@ export function HomePageContent({ counts, featuredPages, featuredBlocks }: HomeP
           </div>
         </div>
 
-        {/* Interactive 9-Hue Live Mood Strip */}
+        {/* Interactive 9-PastelHue Live Mood Strip */}
         <div className="flex flex-col gap-4">
           <div className="flex flex-wrap items-center justify-center gap-1 sm:gap-1.5">
             {HUE_LIST.map((h) => {
@@ -640,7 +640,7 @@ export function HomePageContent({ counts, featuredPages, featuredBlocks }: HomeP
                   onClick={() => setActiveHue(h.id)}
                   aria-pressed={selected}
                   className={cn(
-                    'inline-flex h-8 cursor-pointer items-center gap-1.5 rounded-full px-1.5 text-[12px] font-semibold transition-all duration-200 sm:px-2.5',
+                    'inline-flex h-8 cursor-pointer items-center gap-1.5 rounded-full px-1.5 text-xs font-medium transition-all duration-200 sm:px-2.5',
                     selected
                       ? 'bg-glaze-n0 px-2.5 pr-3 text-glaze-n900 sm:pr-3.5'
                       : 'bg-transparent text-glaze-n700 hover:bg-glaze-n0/70',
@@ -693,7 +693,7 @@ export function HomePageContent({ counts, featuredPages, featuredBlocks }: HomeP
               </div>
 
               <div className="flex flex-wrap items-center justify-between gap-3">
-                <label className="inline-flex cursor-pointer items-center gap-2.5 text-[13px] font-semibold select-none">
+                <label className="inline-flex cursor-pointer items-center gap-2.5 text-sm font-medium select-none">
                   <Switch
                     checked={autoTint}
                     onCheckedChange={setAutoTint}
@@ -727,12 +727,12 @@ export function HomePageContent({ counts, featuredPages, featuredBlocks }: HomeP
             {/* 2. Dark Focus Metric + Spark Bars Tile (1×1) */}
             <Tile size="s" tone={darkFocusTone} className="justify-between gap-3">
               <div className="flex items-center justify-between gap-2">
-                <span className="text-[13px] font-medium text-white/70">{copy.stage.liveRequests}</span>
-                <span className="rounded-full bg-white/14 px-2 py-0.5 font-glaze-mono text-[11px] font-semibold text-white">
+                <span className="text-sm font-medium text-white/70">{copy.stage.liveRequests}</span>
+                <span className="rounded-full bg-white/14 px-2 py-0.5 font-glaze-mono text-2xs font-medium text-white">
                   {currentPeriod.delta}
                 </span>
               </div>
-              <div className="font-glaze-display text-[42px] leading-none font-bold tracking-[-0.03em] text-white">
+              <div className="font-glaze-display text-5xl leading-none font-bold tracking-tight text-white">
                 {currentPeriod.metric}
               </div>
               <SparkChart
@@ -749,7 +749,7 @@ export function HomePageContent({ counts, featuredPages, featuredBlocks }: HomeP
             {/* 3. White AI Agent + Live Context Meter Tile (1×1) */}
             <Tile size="s" tone="white" className="justify-between gap-3">
               <div className="flex items-center justify-between gap-2">
-                <span className="inline-flex items-center gap-2 text-[13px] font-bold text-glaze-n900">
+                <span className="inline-flex items-center gap-2 text-sm font-semibold text-glaze-n900">
                   <StatusDot status="info" mode="ripple" size="sm" />
                   <span>{copy.stage.aiAssistant}</span>
                 </span>
@@ -774,10 +774,10 @@ export function HomePageContent({ counts, featuredPages, featuredBlocks }: HomeP
               </div>
 
               <div className="flex flex-col gap-1.5">
-                <div className="font-glaze-display text-[22px] leading-tight font-semibold text-glaze-n900">
+                <div className="font-glaze-display text-xl leading-tight font-semibold text-glaze-n900">
                   Glaze Agent
                 </div>
-                <div className="flex items-center gap-1.5 font-glaze-mono text-[12px] text-glaze-n600">
+                <div className="flex items-center gap-1.5 font-glaze-mono text-xs text-glaze-n600">
                   <Sparkle size={13} weight="fill" style={{ color: activePalette[500] }} />
                   <span>tool_call · 0.32s</span>
                 </div>
@@ -789,7 +789,7 @@ export function HomePageContent({ counts, featuredPages, featuredBlocks }: HomeP
                 </HueTag>
                 <a
                   href={L('/docs/components/ai-conversation')}
-                  className="inline-flex items-center gap-1 text-[12px] font-semibold text-glaze-n700 no-underline hover:text-glaze-sky-900"
+                  className="inline-flex items-center gap-1 text-xs font-medium text-glaze-n700 no-underline hover:text-glaze-sky-900"
                 >
                   <span>{copy.stage.view}</span>
                   <ArrowRight size={12} weight="bold" />
@@ -800,10 +800,10 @@ export function HomePageContent({ counts, featuredPages, featuredBlocks }: HomeP
             {/* 4. White Live Animated Icons Tile (1×1) */}
             <Tile size="s" tone="white" className="justify-between gap-3">
               <div className="flex items-center justify-between">
-                <span className="text-[13px] font-bold text-glaze-n900">{copy.stage.icons}</span>
+                <span className="text-sm font-semibold text-glaze-n900">{copy.stage.icons}</span>
                 <a
                   href={L('/icons')}
-                  className="inline-flex items-center gap-0.5 text-[12px] font-semibold text-glaze-periwinkle-700 no-underline hover:underline"
+                  className="inline-flex items-center gap-0.5 text-xs font-medium text-glaze-periwinkle-700 no-underline hover:underline"
                 >
                   <span>{copy.stage.all}</span>
                   <ArrowRight size={12} weight="bold" />
@@ -833,10 +833,10 @@ export function HomePageContent({ counts, featuredPages, featuredBlocks }: HomeP
             {/* 5. White Live Recharts Area Trend Tile (2×1) */}
             <Tile size="w" tone="white" className="justify-between gap-2 pb-4.5">
               <div className="flex items-baseline justify-between gap-2">
-                <span className="font-glaze-display text-[17px] font-semibold text-glaze-n900">
+                <span className="font-glaze-display text-base font-semibold text-glaze-n900">
                   {copy.stage.charts}
                 </span>
-                <span className="text-[13px] font-medium text-glaze-n600">
+                <span className="text-sm font-medium text-glaze-n600">
                   {currentPeriod.summary}
                 </span>
               </div>
@@ -863,7 +863,7 @@ export function HomePageContent({ counts, featuredPages, featuredBlocks }: HomeP
                 />
               </div>
 
-              <div className="flex justify-between font-glaze-mono text-[11px] text-glaze-n600">
+              <div className="flex justify-between font-glaze-mono text-2xs text-glaze-n600">
                 {currentPeriod.trend.map((pt) => (
                   <span key={pt.label}>{pt.label}</span>
                 ))}
@@ -873,9 +873,9 @@ export function HomePageContent({ counts, featuredPages, featuredBlocks }: HomeP
             {/* 6. Complementary Pastel Interactive Checklist Tile (1×1) */}
             <Tile size="s" tone={secondaryPastel} className="justify-between gap-3">
               <div className="flex items-center justify-between">
-                <span className="text-[13px] font-bold">{copy.stage.principles}</span>
+                <span className="text-sm font-semibold">{copy.stage.principles}</span>
                 <span
-                  className="font-glaze-mono text-[12px] font-semibold"
+                  className="font-glaze-mono text-xs font-medium"
                   style={{ color: TILE_THEMES[secondaryPastel].soft }}
                 >
                   {checkedCount}/3
@@ -900,7 +900,7 @@ export function HomePageContent({ counts, featuredPages, featuredBlocks }: HomeP
                     />
                     <span
                       className={cn(
-                        'text-[13px] font-semibold transition-opacity',
+                        'text-sm font-medium transition-opacity',
                         !heroChecks[item.id] && 'opacity-50',
                       )}
                     >
@@ -919,7 +919,7 @@ export function HomePageContent({ counts, featuredPages, featuredBlocks }: HomeP
           ==================================================================== */}
       <section className="flex flex-col gap-5">
         <div className="flex items-baseline justify-between gap-4">
-          <h2 className="m-0 font-glaze-display text-[22px] font-semibold text-glaze-n900 sm:text-[26px]">
+          <h2 className="m-0 font-glaze-display text-xl font-semibold text-glaze-n900 sm:text-2xl">
             {copy.layers.heading}
           </h2>
         </div>
@@ -929,7 +929,7 @@ export function HomePageContent({ counts, featuredPages, featuredBlocks }: HomeP
           {/* Layer 1: Components */}
           <a
             href={L('/docs/components')}
-            className="group flex flex-col justify-between gap-5 rounded-tile bg-glaze-n0 p-5 no-underline transition-transform duration-200 hover:-translate-y-0.5"
+            className="group flex flex-col justify-between gap-5 rounded-tile shadow-glaze-tile bg-glaze-n0 p-5 no-underline transition-transform duration-200 hover:-translate-y-0.5"
           >
             <div className="flex h-32 flex-col justify-between rounded-inner bg-glaze-n25 p-3.5">
               <div className="flex items-center gap-2">
@@ -952,14 +952,14 @@ export function HomePageContent({ counts, featuredPages, featuredBlocks }: HomeP
             <div className="flex items-end justify-between gap-2">
               <div className="flex flex-col gap-0.5">
                 <div className="flex items-baseline gap-2">
-                  <span className="font-glaze-display text-[32px] leading-none font-bold text-glaze-sky-900">
+                  <span className="font-glaze-display text-3xl leading-none font-bold text-glaze-sky-900">
                     {counts.components}
                   </span>
-                  <span className="font-glaze-display text-[16px] font-semibold text-glaze-n900">
+                  <span className="font-glaze-display text-base font-semibold text-glaze-n900">
                     {copy.layers.components}
                   </span>
                 </div>
-                <span className="text-[13px] text-glaze-n600">{copy.layers.componentsTags}</span>
+                <span className="text-sm text-glaze-n600">{copy.layers.componentsTags}</span>
               </div>
               <ArrowRight
                 size={16}
@@ -972,7 +972,7 @@ export function HomePageContent({ counts, featuredPages, featuredBlocks }: HomeP
           {/* Layer 2: Cards */}
           <a
             href={L('/cards')}
-            className="group flex flex-col justify-between gap-5 rounded-tile bg-glaze-n0 p-5 no-underline transition-transform duration-200 hover:-translate-y-0.5"
+            className="group flex flex-col justify-between gap-5 rounded-tile shadow-glaze-tile bg-glaze-n0 p-5 no-underline transition-transform duration-200 hover:-translate-y-0.5"
           >
             <div className="grid h-32 grid-cols-4 grid-rows-2 gap-1.5 rounded-inner bg-glaze-n25 p-3">
               <span className="col-span-2 rounded-[10px] bg-glaze-sky-100" />
@@ -984,14 +984,14 @@ export function HomePageContent({ counts, featuredPages, featuredBlocks }: HomeP
             <div className="flex items-end justify-between gap-2">
               <div className="flex flex-col gap-0.5">
                 <div className="flex items-baseline gap-2">
-                  <span className="font-glaze-display text-[32px] leading-none font-bold text-glaze-sky-900">
+                  <span className="font-glaze-display text-3xl leading-none font-bold text-glaze-sky-900">
                     {counts.cards}
                   </span>
-                  <span className="font-glaze-display text-[16px] font-semibold text-glaze-n900">
+                  <span className="font-glaze-display text-base font-semibold text-glaze-n900">
                     {copy.layers.cards}
                   </span>
                 </div>
-                <span className="text-[13px] text-glaze-n600">{copy.layers.cardsTags}</span>
+                <span className="text-sm text-glaze-n600">{copy.layers.cardsTags}</span>
               </div>
               <ArrowRight
                 size={16}
@@ -1004,7 +1004,7 @@ export function HomePageContent({ counts, featuredPages, featuredBlocks }: HomeP
           {/* Layer 3: Blocks */}
           <a
             href={L('/blocks')}
-            className="group flex flex-col justify-between gap-5 rounded-tile bg-glaze-n0 p-5 no-underline transition-transform duration-200 hover:-translate-y-0.5"
+            className="group flex flex-col justify-between gap-5 rounded-tile shadow-glaze-tile bg-glaze-n0 p-5 no-underline transition-transform duration-200 hover:-translate-y-0.5"
           >
             <div className="flex h-32 gap-2 rounded-inner bg-glaze-n25 p-3">
               <div className="flex w-1/3 flex-col gap-1.5 rounded-[10px] bg-glaze-n0 p-2">
@@ -1029,14 +1029,14 @@ export function HomePageContent({ counts, featuredPages, featuredBlocks }: HomeP
             <div className="flex items-end justify-between gap-2">
               <div className="flex flex-col gap-0.5">
                 <div className="flex items-baseline gap-2">
-                  <span className="font-glaze-display text-[32px] leading-none font-bold text-glaze-sky-900">
+                  <span className="font-glaze-display text-3xl leading-none font-bold text-glaze-sky-900">
                     {counts.blocks}
                   </span>
-                  <span className="font-glaze-display text-[16px] font-semibold text-glaze-n900">
+                  <span className="font-glaze-display text-base font-semibold text-glaze-n900">
                     {copy.layers.blocks}
                   </span>
                 </div>
-                <span className="text-[13px] text-glaze-n600">{copy.layers.blocksTags}</span>
+                <span className="text-sm text-glaze-n600">{copy.layers.blocksTags}</span>
               </div>
               <ArrowRight
                 size={16}
@@ -1049,7 +1049,7 @@ export function HomePageContent({ counts, featuredPages, featuredBlocks }: HomeP
           {/* Layer 4: Pages */}
           <a
             href={L('/pages')}
-            className="group flex flex-col justify-between gap-5 rounded-tile bg-glaze-n0 p-5 no-underline transition-transform duration-200 hover:-translate-y-0.5"
+            className="group flex flex-col justify-between gap-5 rounded-tile shadow-glaze-tile bg-glaze-n0 p-5 no-underline transition-transform duration-200 hover:-translate-y-0.5"
           >
             <div className="flex h-32 gap-2 rounded-inner bg-glaze-n25 p-3">
               <div className="flex w-8 flex-col items-center gap-1.5 rounded-[10px] glaze-on-dark bg-glaze-sky-dark py-2">
@@ -1073,14 +1073,14 @@ export function HomePageContent({ counts, featuredPages, featuredBlocks }: HomeP
             <div className="flex items-end justify-between gap-2">
               <div className="flex flex-col gap-0.5">
                 <div className="flex items-baseline gap-2">
-                  <span className="font-glaze-display text-[32px] leading-none font-bold text-glaze-sky-900">
+                  <span className="font-glaze-display text-3xl leading-none font-bold text-glaze-sky-900">
                     {counts.pages}
                   </span>
-                  <span className="font-glaze-display text-[16px] font-semibold text-glaze-n900">
+                  <span className="font-glaze-display text-base font-semibold text-glaze-n900">
                     {copy.layers.pages}
                   </span>
                 </div>
-                <span className="text-[13px] text-glaze-n600">{copy.layers.pagesTags}</span>
+                <span className="text-sm text-glaze-n600">{copy.layers.pagesTags}</span>
               </div>
               <ArrowRight
                 size={16}
@@ -1095,18 +1095,18 @@ export function HomePageContent({ counts, featuredPages, featuredBlocks }: HomeP
         <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
           <a
             href={L('/icons')}
-            className="group flex flex-wrap items-center justify-between gap-4 rounded-tile bg-glaze-n0 px-6 py-5 no-underline transition-transform duration-200 hover:-translate-y-0.5"
+            className="group flex flex-wrap items-center justify-between gap-4 rounded-tile shadow-glaze-tile bg-glaze-n0 px-6 py-5 no-underline transition-transform duration-200 hover:-translate-y-0.5"
           >
             <div className="flex flex-col gap-0.5">
               <div className="flex items-baseline gap-2">
-                <span className="font-glaze-display text-[22px] font-semibold text-glaze-sky-900">
+                <span className="font-glaze-display text-xl font-semibold text-glaze-sky-900">
                   1430
                 </span>
-                <span className="font-glaze-display text-[16px] font-semibold text-glaze-n900">
+                <span className="font-glaze-display text-base font-semibold text-glaze-n900">
                   {copy.layers.icons}
                 </span>
               </div>
-              <span className="text-[13px] text-glaze-n600">{copy.layers.iconsTag}</span>
+              <span className="text-sm text-glaze-n600">{copy.layers.iconsTag}</span>
             </div>
 
             <div className="flex items-center gap-2">
@@ -1125,9 +1125,9 @@ export function HomePageContent({ counts, featuredPages, featuredBlocks }: HomeP
 
           <a
             href={L('/docs/ai-agent')}
-            className="group flex flex-wrap items-center justify-between gap-4 rounded-tile bg-glaze-n0 px-6 py-5 no-underline transition-transform duration-200 hover:-translate-y-0.5"
+            className="group flex flex-wrap items-center justify-between gap-4 rounded-tile shadow-glaze-tile bg-glaze-n0 px-6 py-5 no-underline transition-transform duration-200 hover:-translate-y-0.5"
           >
-            <span className="font-glaze-display text-[17px] font-semibold text-glaze-n900">
+            <span className="font-glaze-display text-base font-semibold text-glaze-n900">
               {copy.layers.aiAgent}
             </span>
 
@@ -1135,7 +1135,7 @@ export function HomePageContent({ counts, featuredPages, featuredBlocks }: HomeP
               {['llms.txt', 'llms-full.txt', 'registry.json'].map((ep) => (
                 <span
                   key={ep}
-                  className="rounded-full bg-glaze-periwinkle-50 px-3 py-1 font-glaze-mono text-[12px] font-semibold text-glaze-periwinkle-700"
+                  className="rounded-full bg-glaze-periwinkle-50 px-3 py-1 font-glaze-mono text-xs font-medium text-glaze-periwinkle-700"
                 >
                   {ep}
                 </span>
@@ -1155,7 +1155,7 @@ export function HomePageContent({ counts, featuredPages, featuredBlocks }: HomeP
           ==================================================================== */}
       <section className="flex flex-col gap-5">
         <div className="flex flex-wrap items-center justify-between gap-4">
-          <h2 className="m-0 font-glaze-display text-[22px] font-semibold text-glaze-n900 sm:text-[26px]">
+          <h2 className="m-0 font-glaze-display text-xl font-semibold text-glaze-n900 sm:text-2xl">
             {copy.capabilities.heading}
           </h2>
           <SegmentedControl
@@ -1177,7 +1177,7 @@ export function HomePageContent({ counts, featuredPages, featuredBlocks }: HomeP
         {capTab === 'controls' && (
           <Grid>
             <Tile size="w" tone="white" className="justify-between gap-5">
-              <span className="font-glaze-display text-[17px] font-semibold text-glaze-n900">
+              <span className="font-glaze-display text-base font-semibold text-glaze-n900">
                 {copy.capabilities.formControls}
               </span>
 
@@ -1228,7 +1228,7 @@ export function HomePageContent({ counts, featuredPages, featuredBlocks }: HomeP
             />
 
             <Tile size="s" tone="white" className="justify-between gap-4">
-              <span className="text-[14px] font-bold text-glaze-n900">{copy.capabilities.statusAndSwitches}</span>
+              <span className="text-sm font-semibold text-glaze-n900">{copy.capabilities.statusAndSwitches}</span>
               <div className="flex flex-wrap gap-1.5">
                 {(['normal', 'info', 'warning', 'error', 'disabled'] as Status[]).map((s) => (
                   <StatusPill key={s} status={s} size="sm">
@@ -1324,7 +1324,7 @@ export function HomePageContent({ counts, featuredPages, featuredBlocks }: HomeP
                 </AiContextMeter>
               </div>
 
-              <div className="flex items-center gap-2.5 rounded-inner bg-glaze-periwinkle-50 px-3.5 py-2.5 text-[13px] font-medium text-glaze-periwinkle-900">
+              <div className="flex items-center gap-2.5 rounded-inner bg-glaze-periwinkle-50 px-3.5 py-2.5 text-sm font-medium text-glaze-periwinkle-900">
                 <Sparkle size={15} weight="fill" className="shrink-0 text-glaze-periwinkle-500" />
                 <span className="truncate">{copy.capabilities.aiAnswer}</span>
               </div>
@@ -1356,14 +1356,14 @@ export function HomePageContent({ counts, featuredPages, featuredBlocks }: HomeP
 
             <Tile size="s" tone="ink" className="justify-between gap-3">
               <div className="flex items-center justify-between">
-                <span className="text-[13px] font-medium text-white/70">{copy.capabilities.tokenThroughput}</span>
-                <span className="rounded-full bg-white/14 px-2 py-0.5 font-glaze-mono text-[11px] font-semibold text-glaze-periwinkle-300">
+                <span className="text-sm font-medium text-white/70">{copy.capabilities.tokenThroughput}</span>
+                <span className="rounded-full bg-white/14 px-2 py-0.5 font-glaze-mono text-2xs font-medium text-glaze-periwinkle-300">
                   Live
                 </span>
               </div>
-              <div className="font-glaze-display text-[38px] leading-none font-bold text-white">
+              <div className="font-glaze-display text-4xl leading-none font-bold text-white">
                 148
-                <span className="ml-1 text-[15px] font-semibold text-white/60">tok/s</span>
+                <span className="ml-1 text-base font-semibold text-white/60">tok/s</span>
               </div>
               <SparkChart
                 data={[92, 108, 118, 114, 132, 128, 142, 148]}
@@ -1434,12 +1434,12 @@ export function HomePageContent({ counts, featuredPages, featuredBlocks }: HomeP
           ==================================================================== */}
       <section className="flex flex-col gap-5">
         <div className="flex items-baseline justify-between gap-4">
-          <h2 className="m-0 font-glaze-display text-[22px] font-semibold text-glaze-n900 sm:text-[26px]">
+          <h2 className="m-0 font-glaze-display text-xl font-semibold text-glaze-n900 sm:text-2xl">
             {copy.foundations.heading}
           </h2>
           <a
             href={L('/docs/foundations')}
-            className="inline-flex items-center gap-1 text-[13px] font-semibold text-glaze-periwinkle-700 no-underline hover:underline"
+            className="inline-flex items-center gap-1 text-sm font-medium text-glaze-periwinkle-700 no-underline hover:underline"
           >
             <span>{copy.foundations.all}</span>
             <ArrowRight size={13} weight="bold" />
@@ -1448,17 +1448,17 @@ export function HomePageContent({ counts, featuredPages, featuredBlocks }: HomeP
 
         <div className="grid grid-cols-1 gap-4 lg:grid-cols-12">
           {/* Interactive 9 × 6 Pastel Palette Explorer */}
-          <div className="flex flex-col justify-between gap-5 rounded-tile bg-glaze-n0 p-6 lg:col-span-7">
+          <div className="flex flex-col justify-between gap-5 rounded-tile shadow-glaze-tile bg-glaze-n0 p-6 lg:col-span-7">
             <div className="flex flex-wrap items-center justify-between gap-2">
-              <span className="font-glaze-display text-[17px] font-semibold text-glaze-n900">
+              <span className="font-glaze-display text-base font-semibold text-glaze-n900">
                 {copy.foundations.paletteTitle}
               </span>
-              <span className="font-glaze-mono text-[12px] font-semibold text-glaze-n700">
+              <span className="font-glaze-mono text-xs font-medium text-glaze-n700">
                 {copy.foundations.paletteName(HUE_PALETTES[paletteHue].cn, HUE_PALETTES[paletteHue].en)}
               </span>
             </div>
 
-            {/* 9 Hue Selector Pills */}
+            {/* 9 PastelHue Selector Pills */}
             <div className="flex flex-wrap gap-1.5">
               {HUE_LIST.map((h) => {
                 const selected = h.id === paletteHue
@@ -1468,7 +1468,7 @@ export function HomePageContent({ counts, featuredPages, featuredBlocks }: HomeP
                     type="button"
                     onClick={() => setPaletteHue(h.id)}
                     className={cn(
-                      'inline-flex cursor-pointer items-center gap-1.5 rounded-full px-3 py-1.5 text-[12px] font-semibold transition-colors',
+                      'inline-flex cursor-pointer items-center gap-1.5 rounded-full px-3 py-1.5 text-xs font-medium transition-colors',
                       selected ? 'text-glaze-n900' : 'bg-glaze-n25 text-glaze-n700 hover:bg-glaze-n150',
                     )}
                     style={selected ? { backgroundColor: h[100], color: h[900] } : undefined}
@@ -1505,8 +1505,8 @@ export function HomePageContent({ counts, featuredPages, featuredBlocks }: HomeP
                           : HUE_PALETTES[paletteHue][step > 500 ? 50 : 900],
                     }}
                   >
-                    <span className="font-glaze-mono text-[11px] font-semibold opacity-80">{step}</span>
-                    <span className="flex items-center justify-between font-glaze-mono text-[11px] font-semibold">
+                    <span className="font-glaze-mono text-2xs font-medium opacity-80">{step}</span>
+                    <span className="flex items-center justify-between font-glaze-mono text-2xs font-medium">
                       {hex}
                       <Copy size={11} className="opacity-0 transition-opacity group-hover:opacity-70" />
                     </span>
@@ -1525,7 +1525,7 @@ export function HomePageContent({ counts, featuredPages, featuredBlocks }: HomeP
                 />
                 <span className="w-[10%] rounded-full bg-glaze-sky-900" />
               </div>
-              <div className="flex justify-between text-[12px] font-medium text-glaze-n600">
+              <div className="flex justify-between text-xs font-medium text-glaze-n600">
                 <span>{copy.foundations.white}</span>
                 <span>{copy.foundations.pastel}</span>
                 <span>{copy.foundations.dark}</span>
@@ -1534,28 +1534,28 @@ export function HomePageContent({ counts, featuredPages, featuredBlocks }: HomeP
           </div>
 
           {/* Concentric Radii + 5-Size Bento Diagram */}
-          <div className="flex flex-col justify-between gap-5 rounded-tile bg-glaze-n0 p-6 lg:col-span-5">
-            <span className="font-glaze-display text-[17px] font-semibold text-glaze-n900">
+          <div className="flex flex-col justify-between gap-5 rounded-tile shadow-glaze-tile bg-glaze-n0 p-6 lg:col-span-5">
+            <span className="font-glaze-display text-base font-semibold text-glaze-n900">
               {copy.foundations.radiiTitle}
             </span>
 
             {/* Visual Concentric Radii Nesting */}
             <div className="rounded-tile bg-glaze-sky-50 p-3.5">
-              <div className="mb-2 flex items-center justify-between px-1 text-[11px] font-semibold text-glaze-sky-700">
+              <div className="mb-2 flex items-center justify-between px-1 text-2xs font-medium text-glaze-sky-700">
                 <span>{copy.foundations.card}</span>
                 <span className="font-glaze-mono">28px</span>
               </div>
               <div className="rounded-overlay bg-glaze-periwinkle-100 p-3">
-                <div className="mb-2 flex items-center justify-between px-1 text-[11px] font-semibold text-glaze-periwinkle-700">
+                <div className="mb-2 flex items-center justify-between px-1 text-2xs font-medium text-glaze-periwinkle-700">
                   <span>{copy.foundations.overlay}</span>
                   <span className="font-glaze-mono">20px</span>
                 </div>
                 <div className="rounded-inner bg-glaze-n0 p-3">
-                  <div className="mb-2 flex items-center justify-between text-[11px] font-semibold text-glaze-n700">
+                  <div className="mb-2 flex items-center justify-between text-2xs font-medium text-glaze-n700">
                     <span>{copy.foundations.inner}</span>
                     <span className="font-glaze-mono">18px</span>
                   </div>
-                  <div className="flex h-9 items-center justify-between rounded-full bg-glaze-inverse px-4 text-[12px] font-semibold text-glaze-on-inverse">
+                  <div className="flex h-9 items-center justify-between rounded-full bg-glaze-inverse px-4 text-xs font-medium text-glaze-on-inverse">
                     <span>{copy.foundations.control}</span>
                     <span className="opacity-75">{copy.foundations.pill}</span>
                   </div>
@@ -1564,7 +1564,7 @@ export function HomePageContent({ counts, featuredPages, featuredBlocks }: HomeP
             </div>
 
             {/* 5 Bento Sizes Visual Map (True Geometric Ratios) */}
-            <div className="flex flex-col gap-1.5 font-glaze-mono text-[11px] font-semibold">
+            <div className="flex flex-col gap-1.5 font-glaze-mono text-2xs font-medium">
               <div className="grid grid-cols-4 gap-1.5">
                 <div className="flex h-7 items-center justify-center rounded-[9px] bg-glaze-sky-100 text-glaze-sky-900">
                   S · 1×1
@@ -1599,12 +1599,12 @@ export function HomePageContent({ counts, featuredPages, featuredBlocks }: HomeP
       <section className="flex flex-col gap-5">
         <div className="flex flex-wrap items-center justify-between gap-4">
           <div className="flex items-center gap-3">
-            <h2 className="m-0 font-glaze-display text-[22px] font-semibold text-glaze-n900 sm:text-[26px]">
+            <h2 className="m-0 font-glaze-display text-xl font-semibold text-glaze-n900 sm:text-2xl">
               {copy.gallery.heading}
             </h2>
             <a
               href={L(galleryTab === 'pages' ? '/pages' : '/blocks')}
-              className="inline-flex items-center gap-1 text-[13px] font-semibold text-glaze-periwinkle-700 no-underline hover:underline"
+              className="inline-flex items-center gap-1 text-sm font-medium text-glaze-periwinkle-700 no-underline hover:underline"
             >
               <span>{copy.gallery.viewAll(galleryTab === 'pages' ? counts.pages : counts.blocks)}</span>
               <ArrowRight size={13} weight="bold" />
@@ -1631,7 +1631,7 @@ export function HomePageContent({ counts, featuredPages, featuredBlocks }: HomeP
               return (
                 <div
                   key={page.slug}
-                  className="group flex flex-col gap-4 rounded-tile bg-glaze-n0 p-4 transition-transform duration-200 hover:-translate-y-0.5"
+                  className="group flex flex-col gap-4 rounded-tile shadow-glaze-tile bg-glaze-n0 p-4 transition-transform duration-200 hover:-translate-y-0.5"
                 >
                   <a
                     href={`/view/pages/${page.slug}`}
@@ -1644,10 +1644,10 @@ export function HomePageContent({ counts, featuredPages, featuredBlocks }: HomeP
                   </a>
                   <div className="flex items-center justify-between gap-3 px-1 pb-1">
                     <div className="flex min-w-0 flex-col gap-0.5">
-                      <span className="truncate font-glaze-display text-[16px] font-semibold text-glaze-n900">
+                      <span className="truncate font-glaze-display text-base font-semibold text-glaze-n900">
                         {title}
                       </span>
-                      <span className="font-glaze-mono text-[12px] text-glaze-n600">
+                      <span className="font-glaze-mono text-xs text-glaze-n600">
                         @glaze/{page.registryName}
                       </span>
                     </div>
@@ -1656,7 +1656,7 @@ export function HomePageContent({ counts, featuredPages, featuredBlocks }: HomeP
                       target="_blank"
                       rel="noopener noreferrer"
                       className={cn(
-                        'inline-flex h-8 shrink-0 items-center gap-1 rounded-full bg-glaze-n50 px-3.5 text-[12px] font-semibold text-glaze-n900 no-underline transition-colors hover:bg-glaze-inverse hover:text-glaze-on-inverse',
+                        'inline-flex h-8 shrink-0 items-center gap-1 rounded-full bg-glaze-n50 px-3.5 text-xs font-medium text-glaze-n900 no-underline transition-colors hover:bg-glaze-inverse hover:text-glaze-on-inverse',
                         PRESS_CLASS,
                       )}
                     >
@@ -1676,7 +1676,7 @@ export function HomePageContent({ counts, featuredPages, featuredBlocks }: HomeP
               return (
                 <div
                   key={block.slug}
-                  className="group flex flex-col gap-4 rounded-tile bg-glaze-n0 p-4 transition-transform duration-200 hover:-translate-y-0.5"
+                  className="group flex flex-col gap-4 rounded-tile shadow-glaze-tile bg-glaze-n0 p-4 transition-transform duration-200 hover:-translate-y-0.5"
                 >
                   <a
                     href={`/view/blocks/${block.slug}${locale === 'en' ? '?lang=en' : ''}`}
@@ -1689,10 +1689,10 @@ export function HomePageContent({ counts, featuredPages, featuredBlocks }: HomeP
                   </a>
                   <div className="flex items-center justify-between gap-3 px-1 pb-1">
                     <div className="flex min-w-0 flex-col gap-0.5">
-                      <span className="truncate font-glaze-display text-[16px] font-semibold text-glaze-n900">
+                      <span className="truncate font-glaze-display text-base font-semibold text-glaze-n900">
                         {title}
                       </span>
-                      <span className="font-glaze-mono text-[12px] text-glaze-n600">
+                      <span className="font-glaze-mono text-xs text-glaze-n600">
                         @glaze/{block.slug}
                       </span>
                     </div>
@@ -1701,7 +1701,7 @@ export function HomePageContent({ counts, featuredPages, featuredBlocks }: HomeP
                       target="_blank"
                       rel="noopener noreferrer"
                       className={cn(
-                        'inline-flex h-8 shrink-0 items-center gap-1 rounded-full bg-glaze-n50 px-3.5 text-[12px] font-semibold text-glaze-n900 no-underline transition-colors hover:bg-glaze-inverse hover:text-glaze-on-inverse',
+                        'inline-flex h-8 shrink-0 items-center gap-1 rounded-full bg-glaze-n50 px-3.5 text-xs font-medium text-glaze-n900 no-underline transition-colors hover:bg-glaze-inverse hover:text-glaze-on-inverse',
                         PRESS_CLASS,
                       )}
                     >
@@ -1722,14 +1722,14 @@ export function HomePageContent({ counts, featuredPages, featuredBlocks }: HomeP
       <section className="flex flex-col gap-10">
         <div className="grid grid-cols-1 items-center gap-8 rounded-tile glaze-on-dark bg-glaze-sky-dark p-7 text-white sm:p-10 lg:grid-cols-12">
           <div className="flex flex-col gap-4 lg:col-span-6">
-            <h2 className="m-0 font-glaze-display text-[28px] leading-tight font-semibold tracking-[-0.015em] text-white sm:text-[34px]">
+            <h2 className="m-0 font-glaze-display text-3xl leading-tight font-semibold tracking-tight text-white sm:text-3xl">
               {copy.banner.title}
             </h2>
             <div className="flex flex-wrap gap-2">
               {copy.banner.tags.map((tag) => (
                 <span
                   key={tag}
-                  className="rounded-full bg-white/12 px-3 py-1 text-[12px] font-semibold text-white/85"
+                  className="rounded-full bg-white/12 px-3 py-1 text-xs font-medium text-white/85"
                 >
                   {tag}
                 </span>
@@ -1743,7 +1743,7 @@ export function HomePageContent({ counts, featuredPages, featuredBlocks }: HomeP
               <a
                 href={L('/docs/installation')}
                 className={cn(
-                  'inline-flex h-11 items-center gap-2 rounded-full bg-glaze-n0 px-5 text-[14px] font-semibold text-glaze-sky-900 no-underline hover:bg-glaze-sky-50',
+                  'inline-flex h-11 items-center gap-2 rounded-full bg-glaze-n0 px-5 text-sm font-semibold text-glaze-sky-900 no-underline hover:bg-glaze-sky-50',
                   PRESS_CLASS,
                 )}
               >
@@ -1753,7 +1753,7 @@ export function HomePageContent({ counts, featuredPages, featuredBlocks }: HomeP
               <a
                 href={L('/docs/ai-agent')}
                 className={cn(
-                  'inline-flex h-11 items-center gap-2 rounded-full bg-white/14 px-5 text-[14px] font-semibold text-white no-underline hover:bg-white/22',
+                  'inline-flex h-11 items-center gap-2 rounded-full bg-white/14 px-5 text-sm font-semibold text-white no-underline hover:bg-white/22',
                   PRESS_CLASS,
                 )}
               >
@@ -1763,7 +1763,7 @@ export function HomePageContent({ counts, featuredPages, featuredBlocks }: HomeP
           </div>
         </div>
 
-        <footer className="flex flex-wrap items-center justify-between gap-4 border-t border-glaze-n100 pt-7 text-[13px] text-glaze-n600">
+        <footer className="flex flex-wrap items-center justify-between gap-4 border-t border-glaze-n100 pt-7 text-sm text-glaze-n600">
           <div className="flex items-center gap-2.5">
             <GlazeLogo size={26} />
             <span className="font-glaze-display font-bold text-glaze-sky-900">Glaze UI</span>

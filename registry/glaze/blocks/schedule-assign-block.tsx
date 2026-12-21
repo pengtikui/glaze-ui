@@ -105,7 +105,7 @@ function MemberChip({
       )}
     >
       <Avatar hue={member.hue} size="xs"><AvatarFallback>{member.initials}</AvatarFallback></Avatar>
-      <span className="min-w-0 flex-1 truncate text-[14px] leading-[20px] font-semibold text-glaze-n900">{member.name}</span>
+      <span className="min-w-0 flex-1 truncate text-sm font-semibold text-glaze-n900">{member.name}</span>
       {trailing}
     </div>
   )
@@ -121,14 +121,14 @@ function PoolMember({ member, count }: { member: ScheduleMember; count: number }
     <div
       ref={ref}
       className={cn(
-        'cursor-grab touch-none rounded-full outline-none focus-visible:ring-2 focus-visible:ring-glaze-periwinkle-500 active:cursor-grabbing',
+        'cursor-grab touch-none rounded-full outline-none focus-visible:ring-2 focus-visible:ring-glaze-accent-500 active:cursor-grabbing',
         isDragSource && 'opacity-50',
       )}
     >
       <MemberChip
         member={member}
         trailing={
-          <span className="shrink-0 font-glaze-mono text-[12px] leading-[16px] font-semibold text-glaze-n600">
+          <span className="shrink-0 font-glaze-mono text-xs font-medium text-glaze-n600">
             {member.role} · {count} 班
           </span>
         }
@@ -155,7 +155,7 @@ function AssignedMember({
     <div
       ref={ref}
       className={cn(
-        'cursor-grab touch-none rounded-full outline-none focus-visible:ring-2 focus-visible:ring-glaze-periwinkle-500 active:cursor-grabbing',
+        'cursor-grab touch-none rounded-full outline-none focus-visible:ring-2 focus-visible:ring-glaze-accent-500 active:cursor-grabbing',
         isDragSource && 'opacity-40',
       )}
     >
@@ -167,7 +167,7 @@ function AssignedMember({
             type="button"
             aria-label={`移除 ${member.name}`}
             onClick={onRemove}
-            className="inline-flex h-5 w-5 shrink-0 cursor-pointer items-center justify-center rounded-full text-glaze-n500 outline-none hover:bg-glaze-n50 hover:text-glaze-n900 focus-visible:ring-2 focus-visible:ring-glaze-periwinkle-500"
+            className="inline-flex h-5 w-5 shrink-0 cursor-pointer items-center justify-center rounded-full text-glaze-n500 outline-none hover:bg-glaze-n50 hover:text-glaze-n900 focus-visible:ring-2 focus-visible:ring-glaze-accent-500"
           >
             <X size={14} weight="bold" />
           </button>
@@ -269,8 +269,8 @@ export function ScheduleAssignBlock({
       <Tile tone="white" size="f" className="justify-start gap-4 p-5">
         <div className="flex flex-wrap items-end justify-between gap-3">
         <div className="flex flex-col gap-0.5">
-          <span className="font-glaze-display text-[22px] leading-[28px] font-semibold text-glaze-sky-900">{title}</span>
-          {subtitle && <span className="text-[14px] leading-[20px] text-glaze-n600">{subtitle}</span>}
+          <span className="font-glaze-display text-xl font-semibold text-glaze-sky-900">{title}</span>
+          {subtitle && <span className="text-sm text-glaze-n600">{subtitle}</span>}
         </div>
         <div className="flex flex-wrap items-center gap-2">
           <StatusPill status={staffed === slotIds.length ? 'normal' : 'warning'}>{`已排 ${staffed}/${slotIds.length} 个班次`}</StatusPill>
@@ -316,7 +316,7 @@ export function ScheduleAssignBlock({
       >
         <div className="grid grid-cols-1 items-start gap-4 lg:grid-cols-[220px_minmax(0,1fr)]">
           <MemberPool>
-            <span className="px-1 text-[12px] font-semibold text-glaze-n600">成员（{members.length}）</span>
+            <span className="px-1 text-xs font-medium text-glaze-n600">成员（{members.length}）</span>
             {members.map((member) => (
               <PoolMember key={member.id} member={member} count={countOf(member.id)} />
             ))}
@@ -329,7 +329,7 @@ export function ScheduleAssignBlock({
             >
               <span />
               {days.map((day) => (
-                <span key={day} className="px-1 text-center text-[12px] font-semibold text-glaze-n700">
+                <span key={day} className="px-1 text-center text-xs font-medium text-glaze-n700">
                   {day}
                 </span>
               ))}
@@ -337,8 +337,8 @@ export function ScheduleAssignBlock({
               {shifts.map((shift) => (
                 <React.Fragment key={shift.id}>
                   <div className="flex flex-col justify-center gap-0.5 px-1">
-                    <span className="text-[14px] leading-[20px] font-bold text-glaze-n900">{shift.label}</span>
-                    <span className="font-glaze-mono text-[12px] leading-[16px] text-glaze-n600">{shift.time}</span>
+                    <span className="text-sm font-semibold text-glaze-n900">{shift.label}</span>
+                    <span className="font-glaze-mono text-xs text-glaze-n600">{shift.time}</span>
                   </div>
                   {days.map((day, dayIndex) => {
                     const slotId = `${dayIndex}-${shift.id}`
@@ -362,7 +362,7 @@ export function ScheduleAssignBlock({
                           ) : null
                         })}
                         {ids.length === 0 && (
-                          <span className="m-auto text-[12px] leading-[16px] text-glaze-n600">拖入成员</span>
+                          <span className="m-auto text-xs text-glaze-n600">拖入成员</span>
                         )}
                       </SlotCell>
                     )

@@ -61,8 +61,8 @@ export interface PaginationLinkProps extends useRender.ComponentProps<'button'> 
 }
 
 const LINK_SIZE_CLASSES: Record<PaginationSize, string> = {
-  sm: 'h-8 min-w-8 px-2 text-[12px]',
-  md: 'h-9 min-w-9 px-2.5 text-[14px]',
+  sm: 'h-8 min-w-8 px-2 text-xs',
+  md: 'h-9 min-w-9 px-2.5 text-sm',
 }
 
 /** Page button; for links pass `render={<a href="…" />}`. */
@@ -85,9 +85,9 @@ export function PaginationLink({
       'data-active': isActive ? '' : undefined,
       'aria-current': isActive ? 'page' : undefined,
       className: cn(
-        'inline-flex shrink-0 cursor-pointer items-center justify-center gap-1 rounded-full font-glaze-mono font-semibold tabular-nums no-underline select-none outline-none',
+        'inline-flex shrink-0 cursor-pointer items-center justify-center gap-1 rounded-full font-sans font-medium tabular-nums no-underline select-none outline-none',
         PRESS_CLASS,
-        'focus-visible:ring-2 focus-visible:ring-glaze-periwinkle-500',
+        'focus-visible:ring-2 focus-visible:ring-glaze-accent-500',
         'disabled:pointer-events-none disabled:opacity-40 aria-disabled:pointer-events-none aria-disabled:opacity-40',
         LINK_SIZE_CLASSES[size],
         isActive
@@ -101,9 +101,9 @@ export function PaginationLink({
 }
 
 const NAV_BUTTON_BASE = cn(
-  'inline-flex shrink-0 cursor-pointer items-center justify-center gap-1 rounded-full bg-glaze-n25 font-sans font-semibold text-glaze-n700 no-underline select-none outline-none',
+  'inline-flex shrink-0 cursor-pointer items-center justify-center gap-1 rounded-full bg-glaze-n25 font-sans font-medium text-glaze-n700 no-underline select-none outline-none',
   PRESS_CLASS,
-  'hover:bg-glaze-n100 hover:text-glaze-n900 focus-visible:ring-2 focus-visible:ring-glaze-periwinkle-500',
+  'hover:bg-glaze-n100 hover:text-glaze-n900 focus-visible:ring-2 focus-visible:ring-glaze-accent-500',
   'disabled:pointer-events-none disabled:opacity-40 aria-disabled:pointer-events-none aria-disabled:opacity-40',
 )
 
@@ -122,7 +122,7 @@ function renderNavButton(
   const size = sizeProp ?? ctxSize
   const hasLabel = children !== undefined && children !== null && children !== false
   const iconOnlyClass = size === 'md' ? 'h-9 w-9 p-0' : 'h-8 w-8 p-0'
-  const labeledClass = size === 'md' ? 'h-9 px-3 text-[13px]' : 'h-8 px-2.5 text-[12px]'
+  const labeledClass = size === 'md' ? 'h-9 px-3 text-sm' : 'h-8 px-2.5 text-xs'
 
   return useRender({
     defaultTagName: 'button',

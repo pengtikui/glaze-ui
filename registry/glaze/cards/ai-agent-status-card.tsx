@@ -36,7 +36,7 @@ export function AiAgentStatusCard({
       <div className="flex items-center justify-between gap-2">
         <div className="flex items-center gap-2">
           <Robot size={16} weight="duotone" style={{ color: theme.ink }} />
-          <span className="truncate text-[14px] font-bold" style={{ color: theme.soft }}>
+          <span className="truncate text-sm font-semibold" style={{ color: theme.soft }}>
             {agentName}
           </span>
         </div>
@@ -44,10 +44,10 @@ export function AiAgentStatusCard({
       </div>
 
       <div className="flex flex-col gap-1">
-        <span className="font-glaze-display text-[32px] leading-tight font-bold">
+        <span className="font-glaze-display text-3xl leading-tight font-bold">
           {statusText}
         </span>
-        <span className="truncate font-glaze-mono text-[12px]" style={{ color: theme.soft }}>
+        <span className="truncate font-glaze-mono text-xs" style={{ color: theme.soft }}>
           {modelName}
         </span>
       </div>
@@ -56,7 +56,7 @@ export function AiAgentStatusCard({
         <HueTag hue={hue} size="xs" tone={theme.dark ? 'solid' : 'neutral'}>
           {activeSubagents} 子智能体
         </HueTag>
-        <span className="font-glaze-mono text-[12px] font-semibold" style={{ color: theme.soft }}>
+        <span className="font-glaze-mono text-xs font-medium" style={{ color: theme.soft }}>
           TTFT {ttft}
         </span>
       </div>

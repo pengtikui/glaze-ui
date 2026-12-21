@@ -51,11 +51,11 @@ export function RingCard({
         {...props}
       >
         <div className="flex items-center justify-between gap-2">
-          <span className="truncate text-[14px] font-medium" style={{ color: theme.soft }}>
+          <span className="truncate text-sm font-medium" style={{ color: theme.soft }}>
             {label}
           </span>
           {badge && (
-            <span className="shrink-0 text-[12px] font-semibold" style={{ color: theme.soft }}>
+            <span className="shrink-0 text-xs font-medium" style={{ color: theme.soft }}>
               {badge}
             </span>
           )}
@@ -78,7 +78,7 @@ export function RingCard({
             {rings.slice(0, 3).map((r, i) => {
               const c = r.color ?? (r.hue ? HUE_PALETTES[r.hue][500] : theme.accent)
               return (
-                <div key={r.name ?? i} className="flex items-center justify-between gap-1.5 text-[12px]">
+                <div key={r.name ?? i} className="flex items-center justify-between gap-1.5 text-xs">
                   <span className="flex min-w-0 items-center gap-1.5">
                     <span className="h-2 w-2 shrink-0 rounded-full" style={{ backgroundColor: c }} />
                     <span className="truncate" style={{ color: theme.soft }}>
@@ -111,24 +111,24 @@ export function RingCard({
       {...props}
     >
       <span className="flex min-w-0 flex-1 flex-col justify-between self-stretch">
-        <span className="truncate text-[14px] font-medium" style={{ color: theme.soft }}>
+        <span className="truncate text-sm font-medium" style={{ color: theme.soft }}>
           {label}
         </span>
         <span className="flex min-w-0 flex-col gap-0.5">
           {numerator !== undefined && denominator !== undefined ? (
-            <span className="font-glaze-display text-[32px] leading-9 font-bold whitespace-nowrap tabular-nums">
+            <span className="font-glaze-display text-3xl font-bold whitespace-nowrap tabular-nums">
               {numerator}
-              <span className="text-[17px]" style={{ opacity: 0.55 }}>
+              <span className="text-base" style={{ opacity: 0.55 }}>
                 /{denominator}
               </span>
             </span>
           ) : (
-            <span className="font-glaze-display text-[36px] leading-10 font-bold whitespace-nowrap tabular-nums">
+            <span className="font-glaze-display text-4xl font-bold whitespace-nowrap tabular-nums">
               {pct}%
             </span>
           )}
           {description && (
-            <span className="truncate text-[14px]" style={{ color: theme.soft }}>
+            <span className="truncate text-sm" style={{ color: theme.soft }}>
               {description}
             </span>
           )}

@@ -58,7 +58,7 @@ function SiteHeaderShell({
               <div className="flex flex-col gap-6 pb-12">
                 {docsNav.length > 0 && (
                   <div className="flex flex-col gap-1">
-                    <span className="px-3 text-[11px] font-semibold tracking-[0.06em] text-glaze-n600 uppercase">
+                    <span className="px-3 text-2xs font-medium tracking-wide text-glaze-n600 uppercase">
                       {ui.nav.guideSection}
                     </span>
                     {docsNav.map((item) => {
@@ -69,7 +69,7 @@ function SiteHeaderShell({
                           href={item.to}
                           onClick={() => setMobileOpen(false)}
                           className={cn(
-                            'rounded-[12px] px-3 py-1.5 text-[13px] no-underline transition-colors',
+                            'rounded-[12px] px-3 py-1.5 text-sm no-underline transition-colors',
                             active
                               ? 'bg-glaze-n0 font-bold text-glaze-sky-900'
                               : 'font-medium text-glaze-n700 hover:bg-glaze-n0/60 hover:text-glaze-n900',
@@ -86,7 +86,7 @@ function SiteHeaderShell({
                   const items = cat.items
                   return (
                     <div key={cat.title} className="flex flex-col gap-0.5">
-                      <span className="mb-1 px-3 text-[11px] font-semibold tracking-[0.06em] text-glaze-n600 uppercase">
+                      <span className="mb-1 px-3 text-2xs font-medium tracking-wide text-glaze-n600 uppercase">
                         {cat.title} ({items.length})
                       </span>
                       {items.map((c) => {
@@ -98,7 +98,7 @@ function SiteHeaderShell({
                             href={to}
                             onClick={() => setMobileOpen(false)}
                             className={cn(
-                              'flex items-center justify-between gap-2 rounded-[12px] px-3 py-1.5 text-[13px] no-underline transition-colors',
+                              'flex items-center justify-between gap-2 rounded-[12px] px-3 py-1.5 text-sm no-underline transition-colors',
                               active
                                 ? 'bg-glaze-n0 font-bold text-glaze-sky-900'
                                 : 'font-medium text-glaze-n700 hover:bg-glaze-n0/60 hover:text-glaze-n900',
@@ -106,7 +106,7 @@ function SiteHeaderShell({
                           >
                             <span className="truncate">{c.title}</span>
                             {locale === 'zh-CN' && (
-                              <span className="shrink-0 text-[11px] text-glaze-n600">{c.cnTitle}</span>
+                              <span className="shrink-0 text-2xs text-glaze-n600">{c.cnTitle}</span>
                             )}
                           </a>
                         )

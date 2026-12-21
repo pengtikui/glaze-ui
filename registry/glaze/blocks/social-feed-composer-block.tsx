@@ -268,17 +268,17 @@ export function SocialFeedComposerBlock({
     >
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div className="min-w-0">
-          <h2 className="m-0 font-glaze-display text-[22px] leading-7 font-bold tracking-[-0.02em] text-glaze-n900">
+          <h2 className="m-0 font-glaze-display text-xl font-bold tracking-tight text-glaze-n900">
             {title}
           </h2>
-          <p className="mt-0.5 mb-0 text-[13px] text-glaze-n600">{resolvedSubtitle}</p>
+          <p className="mt-0.5 mb-0 text-sm text-glaze-n600">{resolvedSubtitle}</p>
         </div>
 
         <div className="flex flex-wrap items-center gap-1.5">
           <button
             type="button"
             onClick={() => setFilterTopicId('all')}
-            className="cursor-pointer rounded-full outline-none focus-visible:ring-2 focus-visible:ring-glaze-periwinkle-500"
+            className="cursor-pointer rounded-full outline-none focus-visible:ring-2 focus-visible:ring-glaze-accent-500"
           >
             <HueTag hue="periwinkle" tone={filterTopicId === 'all' ? 'solid' : 'neutral'} size="sm">
               全部
@@ -289,7 +289,7 @@ export function SocialFeedComposerBlock({
               key={topic.id}
               type="button"
               onClick={() => setFilterTopicId(topic.id)}
-              className="cursor-pointer rounded-full outline-none focus-visible:ring-2 focus-visible:ring-glaze-periwinkle-500"
+              className="cursor-pointer rounded-full outline-none focus-visible:ring-2 focus-visible:ring-glaze-accent-500"
             >
               <HueTag
                 hue={topic.hue}
@@ -336,7 +336,7 @@ export function SocialFeedComposerBlock({
                     type="button"
                     aria-pressed={selected}
                     onClick={() => setSelectedTopicId(topic.id)}
-                    className="cursor-pointer rounded-full outline-none focus-visible:ring-2 focus-visible:ring-glaze-periwinkle-500"
+                    className="cursor-pointer rounded-full outline-none focus-visible:ring-2 focus-visible:ring-glaze-accent-500"
                   >
                     <HueTag hue={topic.hue} tone={selected ? 'solid' : 'soft'} size="sm">
                       {topic.label}
@@ -360,7 +360,7 @@ export function SocialFeedComposerBlock({
               />
 
               <div className="flex items-center gap-3">
-                <span className="font-glaze-mono text-[12px] text-glaze-n500 tabular-nums">
+                <span className="font-glaze-mono text-xs text-glaze-n500 tabular-nums">
                   {draft.length} / 280
                 </span>
                 <Button size="sm" onClick={handlePublish} disabled={draft.trim().length === 0}>

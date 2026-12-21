@@ -61,7 +61,7 @@ export function SegmentedControl<T extends string = string>({
           aria-label={ariaLabel}
           aria-labelledby={ariaLabelledBy}
           className={cn(
-            'relative isolate inline-flex w-fit items-center rounded-full p-1',
+            'relative isolate inline-flex w-fit items-center rounded-control p-1',
             dark ? 'glaze-on-dark bg-glaze-n0/12' : 'bg-glaze-n50',
             className,
           )}
@@ -92,9 +92,9 @@ export function SegmentedControlItem({
     <BaseTabs.Tab
       data-slot="segmented-control-item"
       className={cn(
-        'relative z-10 inline-flex cursor-pointer items-center justify-center gap-1.5 rounded-full font-semibold whitespace-nowrap select-none outline-none',
+        'relative z-10 inline-flex cursor-pointer items-center justify-center gap-1.5 rounded-thumb font-medium whitespace-nowrap select-none outline-none',
         'transition-colors duration-200 ease-[cubic-bezier(0.22,1,0.36,1)]',
-        size === 'sm' ? 'h-7 px-3 text-[12px]' : 'h-8 px-4 text-[14px]',
+        size === 'sm' ? 'h-6 px-2.5 text-xs' : 'h-8 px-3.5 text-sm',
         dark
           ? 'text-glaze-n0/75 hover:text-glaze-n0 data-active:text-glaze-n900'
           : 'text-glaze-n700 hover:text-glaze-n900 data-active:text-glaze-n900',
@@ -111,7 +111,7 @@ export function SegmentedControlBadge({ className, ...props }: React.ComponentPr
     <span
       data-slot="segmented-control-badge"
       className={cn(
-        'rounded-full bg-glaze-n50 px-1.5 py-0.5 text-[12px] font-semibold text-glaze-n700',
+        'rounded-full bg-glaze-n50 px-1.5 py-0.5 text-xs font-medium text-glaze-n700',
         className,
       )}
       {...props}
@@ -124,7 +124,7 @@ function SegmentedControlIndicator() {
     <BaseTabs.Indicator
       data-slot="segmented-control-indicator"
       className={cn(
-        'pointer-events-none absolute top-0 left-0 z-0 rounded-full bg-glaze-raised shadow-glaze-subtle',
+        'pointer-events-none absolute top-0 left-0 z-0 rounded-thumb bg-glaze-raised shadow-glaze-subtle',
         'h-(--active-tab-height) w-(--active-tab-width)',
         '[transform:translate3d(var(--active-tab-left),var(--active-tab-top),0)]',
         'will-change-[transform,width] transition-[transform,width,height] duration-200 ease-[cubic-bezier(0.22,1,0.36,1)]',

@@ -123,11 +123,11 @@ function resolveCalendarPalette(accent: CalendarAccent) {
     return {
       accent: 'var(--glaze-inverse)',
       accentInk: 'var(--glaze-on-inverse)',
-      rangeBg: HUE_PALETTES.periwinkle[100],
-      rangeInk: HUE_PALETTES.periwinkle[900],
-      todayBg: HUE_PALETTES.periwinkle[50],
-      todayInk: HUE_PALETTES.periwinkle[700],
-      todayDot: HUE_PALETTES.periwinkle[500],
+      rangeBg: HUE_PALETTES.accent[100],
+      rangeInk: HUE_PALETTES.accent[900],
+      todayBg: HUE_PALETTES.accent[50],
+      todayInk: HUE_PALETTES.accent[700],
+      todayDot: HUE_PALETTES.accent[500],
     }
   }
   const palette = HUE_PALETTES[accent]
@@ -192,7 +192,7 @@ export function CalendarDayButton({
       data-outside={modifiers.outside || undefined}
       data-disabled={modifiers.disabled || undefined}
       className={cn(
-        'relative inline-flex h-[var(--cal-cell)] w-[var(--cal-cell)] cursor-pointer flex-col items-center justify-center rounded-full border-0 bg-transparent p-0 font-sans text-[14px] leading-none font-medium tabular-nums text-glaze-n900 select-none outline-none',
+        'relative inline-flex h-[var(--cal-cell)] w-[var(--cal-cell)] cursor-pointer flex-col items-center justify-center rounded-full border-0 bg-transparent p-0 font-sans text-sm leading-none font-medium tabular-nums text-glaze-n900 select-none outline-none',
         'transition-[background-color,color,transform] duration-150 ease-[cubic-bezier(0.2,0,0,1)]',
         'hover:bg-glaze-n50 active:scale-[0.97] glaze-focus',
         'data-[outside=true]:text-glaze-n500/65 data-[outside=true]:hover:bg-glaze-n25',
@@ -319,25 +319,25 @@ export function Calendar({
     caption_label: cn(
       'inline-flex items-center gap-1 select-none',
       isDropdownCaption
-        ? 'h-8 rounded-full bg-glaze-n25 px-3 text-[14px] font-bold text-glaze-n900 transition-colors group-hover/dropdown:bg-glaze-n150'
-        : 'font-glaze-display text-[15px] font-semibold text-glaze-sky-900',
+        ? 'h-8 rounded-item bg-glaze-n25 px-3 text-sm font-semibold text-glaze-n900 transition-colors group-hover/dropdown:bg-glaze-n150'
+        : 'font-glaze-display text-base font-semibold text-glaze-sky-900',
     ),
     dropdowns: 'inline-flex items-center gap-1.5',
     dropdown_root:
-      'group/dropdown relative inline-flex items-center rounded-full focus-within:ring-2 focus-within:ring-glaze-periwinkle-500 focus-within:ring-offset-1',
+      'group/dropdown relative inline-flex items-center rounded-item focus-within:ring-2 focus-within:ring-glaze-accent-500 focus-within:ring-offset-1',
     dropdown: 'absolute inset-0 z-10 h-full w-full cursor-pointer opacity-0',
     months_dropdown: '',
     years_dropdown: '',
     month_grid: 'w-full border-collapse',
     weekdays: 'flex',
     weekday:
-      'flex h-8 w-[var(--cal-cell)] items-center justify-center text-[12px] font-semibold text-glaze-n600 select-none',
+      'flex h-8 w-[var(--cal-cell)] items-center justify-center text-xs font-medium text-glaze-n600 select-none',
     weeks: 'mt-1 flex flex-col gap-1',
     week: 'flex w-full items-center',
     week_number_header:
-      'flex h-8 w-[var(--cal-cell)] items-center justify-center text-[12px] font-semibold text-glaze-n600 select-none',
+      'flex h-8 w-[var(--cal-cell)] items-center justify-center text-xs font-medium text-glaze-n600 select-none',
     week_number:
-      'flex h-[var(--cal-cell)] w-[var(--cal-cell)] items-center justify-center font-glaze-mono text-[12px] font-medium text-glaze-n600 select-none',
+      'flex h-[var(--cal-cell)] w-[var(--cal-cell)] items-center justify-center font-glaze-mono text-xs font-medium text-glaze-n600 select-none',
     day: 'relative flex h-[var(--cal-cell)] w-[var(--cal-cell)] items-center justify-center p-0 text-center',
     day_button: '',
     selected: '',
@@ -349,7 +349,7 @@ export function Calendar({
     range_middle: 'bg-[var(--cal-range-bg)]',
     range_end:
       'glaze-cal-range-end rounded-r-full bg-[var(--cal-range-bg)] [&.glaze-cal-range-start]:bg-transparent',
-    footer: 'mt-3 border-t border-glaze-n150 pt-3 text-[12px] text-glaze-n700',
+    footer: 'mt-3 border-t border-glaze-n150 pt-3 text-xs text-glaze-n700',
   }
   const mergedClassNames: Partial<ClassNames> = { ...defaultClassNames }
   if (classNames) {

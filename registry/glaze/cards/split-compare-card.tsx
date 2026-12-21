@@ -35,7 +35,7 @@ function PaneContent({ pane }: { pane: SplitComparePane }) {
           <HueTag hue={pane.badgeHue} size="sm">
             {pane.badge}
           </HueTag>
-          <span className="font-glaze-display text-[15px] font-semibold text-glaze-n900">
+          <span className="font-glaze-display text-base font-semibold text-glaze-n900">
             {pane.title}
           </span>
         </div>
@@ -47,8 +47,8 @@ function PaneContent({ pane }: { pane: SplitComparePane }) {
       <div className="grid grid-cols-3 gap-2">
         {pane.metrics.map((m) => (
           <div key={m.label} className="rounded-item bg-glaze-n0 px-3 py-2">
-            <div className="text-[12px] text-glaze-n600">{m.label}</div>
-            <div className="mt-0.5 font-glaze-display text-[17px] font-semibold tabular-nums text-glaze-n900">
+            <div className="text-xs text-glaze-n600">{m.label}</div>
+            <div className="mt-0.5 font-glaze-display text-base font-semibold tabular-nums text-glaze-n900">
               {m.value}
             </div>
           </div>
@@ -56,7 +56,7 @@ function PaneContent({ pane }: { pane: SplitComparePane }) {
       </div>
 
       {pane.snippet && (
-        <pre className="m-0 overflow-x-auto glaze-on-dark rounded-item bg-glaze-ink px-3 py-2.5 font-glaze-mono text-[12px] leading-relaxed text-glaze-n0/90">
+        <pre className="m-0 overflow-x-auto glaze-on-dark rounded-item bg-glaze-ink px-3 py-2.5 font-glaze-mono text-xs leading-relaxed text-glaze-n0/90">
           {pane.snippet}
         </pre>
       )}
@@ -79,9 +79,9 @@ export function SplitCompareCard({
   return (
     <Tile size={size} tone={tone} className={cn('gap-4', className)} data-slot="split-compare-card" {...props}>
       <div className="flex flex-wrap items-baseline justify-between gap-2">
-        <div className="font-glaze-display text-[22px] font-semibold">{title}</div>
+        <div className="font-glaze-display text-xl font-semibold">{title}</div>
         {subtitle && (
-          <span className="text-[12px]" style={{ color: theme.soft }}>
+          <span className="text-xs" style={{ color: theme.soft }}>
             {subtitle}
           </span>
         )}

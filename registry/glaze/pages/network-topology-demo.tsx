@@ -898,7 +898,7 @@ export function NetworkTopologyDemoPage() {
         <div className="flex min-w-0 items-center gap-3">
           <FeatureIcon icon={NetworkIcon} hue="sky" surface="solid" size={24} className="size-11 rounded-control" />
           <div className="flex min-w-0 flex-wrap items-center gap-2">
-            <h1 className="m-0 font-glaze-display text-[22px] leading-[28px] font-semibold text-glaze-sky-900">
+            <h1 className="m-0 font-glaze-display text-xl font-semibold text-glaze-sky-900">
               网络拓扑
             </h1>
             <HueTag hue={preset === 'cloud' ? 'periwinkle' : 'sky'} size="xs">
@@ -940,7 +940,7 @@ export function NetworkTopologyDemoPage() {
 
         {/* Right Live Health Summary + Quick Fault Simulation */}
         <div className="flex items-center gap-2">
-          <div className="hidden items-center gap-3 rounded-full bg-glaze-n0 px-3.5 py-2 text-[12px] leading-[16px] font-semibold lg:flex">
+          <div className="hidden items-center gap-3 rounded-full bg-glaze-n0 px-3.5 py-2 text-xs font-medium lg:flex">
             <span className="inline-flex items-center gap-1.5 text-glaze-mint-700">
               <StatusDot status="normal" size="sm" />
               <span>{healthyCount} 正常</span>

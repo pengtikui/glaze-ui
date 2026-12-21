@@ -286,8 +286,8 @@ export function FileUploadDropzone({
       }}
       className={cn(
         'flex w-full cursor-pointer flex-col items-center justify-center gap-2.5 rounded-inner bg-glaze-n25 px-6 py-8 text-center transition-[background-color,box-shadow] duration-150 outline-none select-none',
-        'hover:bg-glaze-n50 focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-glaze-periwinkle-500',
-        'data-dragging:bg-glaze-periwinkle-50 data-dragging:ring-2 data-dragging:ring-inset data-dragging:ring-glaze-periwinkle-500',
+        'hover:bg-glaze-n50 focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-glaze-accent-500',
+        'data-dragging:bg-glaze-accent-50 data-dragging:ring-2 data-dragging:ring-inset data-dragging:ring-glaze-accent-500',
         'data-disabled:pointer-events-none data-disabled:opacity-50',
         className,
       )}
@@ -295,11 +295,11 @@ export function FileUploadDropzone({
     >
       {children ?? (
         <>
-          <ItemIcon hue={isDragging ? 'periwinkle' : 'sky'} size="md" className="h-10 w-10">
+          <ItemIcon hue={isDragging ? 'accent' : 'sky'} size="md" className="h-10 w-10">
             <CloudArrowUp size={20} weight="duotone" />
           </ItemIcon>
           <div className="flex flex-col gap-0.5">
-            <span className="font-glaze-display text-[14px] font-semibold text-glaze-n900">
+            <span className="font-glaze-display text-sm font-semibold text-glaze-n900">
               {isDragging ? '松开添加文件' : '拖拽文件到这里，或点击选择'}
             </span>
           </div>
@@ -491,7 +491,7 @@ export function FileUploadItemMetadata({ className, ...props }: React.ComponentP
       {...props}
     >
       <div className="flex items-center gap-1.5">
-        <span className="truncate text-[14px] font-semibold text-glaze-n900">{file.name}</span>
+        <span className="truncate text-sm font-semibold text-glaze-n900">{file.name}</span>
         {status === 'done' && (
           <CheckCircle size={15} weight="fill" className="shrink-0 text-glaze-mint-500" />
         )}
@@ -501,7 +501,7 @@ export function FileUploadItemMetadata({ className, ...props }: React.ComponentP
       </div>
       <span
         className={cn(
-          'truncate text-[12px] tabular-nums',
+          'truncate text-xs tabular-nums',
           status === 'error' ? 'text-glaze-coral-700' : 'text-glaze-n600',
         )}
       >
@@ -523,7 +523,7 @@ export function FileUploadItemProgress({ className, ...props }: React.ComponentP
     >
       <Progress
         value={progress ?? null}
-        hue={status === 'done' ? 'mint' : status === 'error' ? 'coral' : 'periwinkle'}
+        hue={status === 'done' ? 'mint' : status === 'error' ? 'coral' : 'accent'}
         size="sm"
       />
     </div>
@@ -550,7 +550,7 @@ export function FileUploadItemDelete({
         if (!e.defaultPrevented) removeFile(file)
       }}
       className={cn(
-        'inline-flex h-7 w-7 shrink-0 cursor-pointer items-center justify-center rounded-full text-glaze-n500 outline-none hover:bg-glaze-n100 hover:text-glaze-n900 focus-visible:ring-2 focus-visible:ring-glaze-periwinkle-500 disabled:pointer-events-none disabled:opacity-40',
+        'inline-flex h-7 w-7 shrink-0 cursor-pointer items-center justify-center rounded-full text-glaze-n500 outline-none hover:bg-glaze-n100 hover:text-glaze-n900 focus-visible:ring-2 focus-visible:ring-glaze-accent-500 disabled:pointer-events-none disabled:opacity-40',
         PRESS_CLASS,
         className,
       )}

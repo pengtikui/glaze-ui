@@ -59,7 +59,7 @@ export function AiTraceInspectorCard({
 }: AiTraceInspectorCardProps) {
   return (
     <Tile size={size} tone={tone} className={cn('justify-start gap-3', className)} data-slot="ai-trace-inspector-card" {...props}>
-      <span className="font-glaze-display text-[17px] font-semibold">{title}</span>
+      <span className="font-glaze-display text-base font-semibold">{title}</span>
 
       <AiChainOfThought defaultOpen>
         <AiChainOfThoughtHeader

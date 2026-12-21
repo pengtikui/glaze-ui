@@ -137,10 +137,10 @@ export function PowerFlowCard({
   return (
     <Tile size={size} tone={tone} className={cn('justify-between gap-3', className)} data-slot="power-flow-card" {...props}>
       <div className="flex items-center justify-between gap-2">
-        <span className="font-glaze-display text-[17px] font-semibold" style={{ color: theme.ink }}>
+        <span className="font-glaze-display text-base font-semibold" style={{ color: theme.ink }}>
           {title}
         </span>
-        <span className="font-glaze-mono text-[12px] font-semibold tabular-nums" style={{ color: theme.soft }}>
+        <span className="font-glaze-mono text-xs font-medium tabular-nums" style={{ color: theme.soft }}>
           自给率 {Math.min(100, Math.round((solarKw / Math.max(homeKw, 0.1)) * 100))}%
         </span>
       </div>
@@ -184,11 +184,11 @@ export function PowerFlowCard({
                 {node.icon}
               </span>
               <div className="min-w-0">
-                <div className="truncate text-[11px] font-medium" style={{ color: theme.soft }}>
+                <div className="truncate text-2xs font-medium" style={{ color: theme.soft }}>
                   {node.label}
                 </div>
                 <div
-                  className="truncate font-glaze-mono text-[13px] font-bold tabular-nums"
+                  className="truncate font-glaze-mono text-sm font-semibold tabular-nums"
                   style={{ color: theme.ink }}
                 >
                   {node.value}

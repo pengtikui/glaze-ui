@@ -26,6 +26,7 @@ const REASONING_SURFACE: Record<Hue, string> = {
   lemon: 'bg-glaze-lemon-50',
   aqua: 'bg-glaze-aqua-50',
   periwinkle: 'bg-glaze-periwinkle-50',
+  accent: 'bg-glaze-accent-50',
   coral: 'bg-glaze-coral-50',
 }
 
@@ -38,6 +39,7 @@ const REASONING_TEXT: Record<Hue, string> = {
   lemon: 'border-glaze-lemon-300 text-glaze-lemon-700',
   aqua: 'border-glaze-aqua-300 text-glaze-aqua-700',
   periwinkle: 'border-glaze-periwinkle-300 text-glaze-periwinkle-700',
+  accent: 'border-glaze-accent-300 text-glaze-accent-700',
   coral: 'border-glaze-coral-300 text-glaze-coral-700',
 }
 
@@ -158,7 +160,7 @@ export function AiReasoningTrigger({
         </span>
         <span
           className={cn(
-            'truncate text-[14px] font-bold tabular-nums',
+            'truncate text-sm font-semibold tabular-nums',
             isStreaming && 'animate-glaze-shimmer',
           )}
           style={isStreaming ? undefined : { color: palette[900] }}
@@ -191,7 +193,7 @@ export function AiReasoningAction({
       type="button"
       data-slot="ai-reasoning-action"
       className={cn(
-        'mt-2 inline-flex h-7 cursor-pointer items-center gap-1 rounded-full px-3 text-[12px] font-semibold outline-none hover:brightness-95 focus-visible:ring-2 focus-visible:ring-glaze-periwinkle-500',
+        'mt-2 inline-flex h-7 cursor-pointer items-center gap-1 rounded-full px-3 text-xs font-medium outline-none hover:brightness-95 focus-visible:ring-2 focus-visible:ring-glaze-accent-500',
         PRESS_CLASS,
         className,
       )}
@@ -218,7 +220,7 @@ export function AiReasoningContent({
     >
       <div
         className={cn(
-          'border-l-2 pl-3 text-[12px] leading-relaxed whitespace-pre-wrap',
+          'border-l-2 pl-3 text-xs leading-relaxed whitespace-pre-wrap',
           REASONING_TEXT[hue],
         )}
       >

@@ -197,7 +197,7 @@ export function AuditLogBlock({
         }),
         helper.accessor('action', {
           header: '动作',
-          cell: (info) => <code className="font-glaze-mono text-[12px] text-glaze-n800">{info.getValue()}</code>,
+          cell: (info) => <code className="font-glaze-mono text-xs text-glaze-n800">{info.getValue()}</code>,
         }),
         helper.accessor('category', {
           header: '分类',
@@ -301,7 +301,7 @@ export function AuditLogBlock({
                   </KeyValueItem>
                 </KeyValueList>
                 <div className="flex flex-col gap-1.5">
-                  <span className="text-[12px] font-semibold text-glaze-n600">请求载荷</span>
+                  <span className="text-xs font-medium text-glaze-n600">请求载荷</span>
                   <JsonViewer data={inspect.payload} />
                 </div>
               </div>

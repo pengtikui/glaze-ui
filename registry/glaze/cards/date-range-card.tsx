@@ -73,11 +73,11 @@ export function DateRangeCard({
   return (
     <Tile size={size} tone={tone} className={cn('justify-between gap-3', className)} data-slot="date-range-card" {...props}>
       <div className="flex items-center justify-between gap-2">
-        <span className="text-[14px] font-semibold" style={{ color: theme.soft }}>
+        <span className="text-sm font-semibold" style={{ color: theme.soft }}>
           {title}
         </span>
         <span
-          className="rounded-full px-2.5 py-0.5 font-glaze-mono text-[12px] font-semibold tabular-nums"
+          className="rounded-full px-2.5 py-0.5 font-glaze-mono text-xs font-medium tabular-nums"
           style={{ backgroundColor: theme.track, color: theme.ink }}
         >
           共 {dayCount} 天
@@ -85,7 +85,7 @@ export function DateRangeCard({
       </div>
 
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <span className="font-glaze-display text-[22px] leading-tight font-semibold tabular-nums">
+        <span className="font-glaze-display text-xl leading-tight font-semibold tabular-nums">
           {range?.from ? format(range.from, 'yyyy/MM/dd') : '开始日期'}
           {' — '}
           {range?.to ? format(range.to, 'MM/dd') : '结束日期'}
@@ -112,7 +112,7 @@ export function DateRangeCard({
             key={p.label}
             type="button"
             onClick={() => applyPreset(p.days)}
-            className={`cursor-pointer rounded-full px-3 py-1 text-[12px] font-semibold transition-colors hover:brightness-95 ${PRESS_CLASS}`}
+            className={`cursor-pointer rounded-full px-3 py-1 text-xs font-medium transition-colors hover:brightness-95 ${PRESS_CLASS}`}
             style={{ backgroundColor: theme.track, color: theme.ink }}
           >
             {p.label}

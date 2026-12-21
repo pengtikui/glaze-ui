@@ -108,7 +108,7 @@ export function AiAssistantCard({
           <span className="inline-flex h-7 w-7 items-center justify-center rounded-icon bg-glaze-periwinkle-100 text-glaze-periwinkle-700">
             <Sparkle size={15} weight="duotone" />
           </span>
-          <span className="font-glaze-display text-[17px] font-semibold">{title}</span>
+          <span className="font-glaze-display text-base font-semibold">{title}</span>
         </div>
         <StatusPill status={status === 'streaming' ? 'info' : 'normal'} size="sm">{status === 'streaming' ? '思考中' : modelLabel}</StatusPill>
       </div>
@@ -125,7 +125,7 @@ export function AiAssistantCard({
                     <AiReasoningContent>{turn.reasoning}</AiReasoningContent>
                   </AiReasoning>
                 )}
-                <p className="m-0 text-[14px] leading-relaxed">{turn.text}</p>
+                <p className="m-0 text-sm leading-relaxed">{turn.text}</p>
                 {turn.role === 'assistant' && <AiMessageQuickToolbar textToCopy={turn.text} />}
               </AiMessageContent>
             </AiMessage>

@@ -139,7 +139,7 @@ export function TooltipContent({
           data-slot="tooltip-content"
           className={cn(
             POPUP_TRANSITION_CLASS,
-            'rounded-item bg-glaze-inverse px-3 py-1.5 text-[12px] font-medium text-glaze-on-inverse shadow-glaze-overlay',
+            'rounded-item bg-glaze-inverse px-3 py-1.5 text-xs font-medium text-glaze-on-inverse shadow-glaze-overlay',
             className,
           )}
           {...props}

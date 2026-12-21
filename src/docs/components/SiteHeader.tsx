@@ -151,7 +151,7 @@ export function SiteHeader({ onOpenMobileMenu, showMobileMenuButton = false }: S
                 size={30}
                 className="shrink-0 transition-transform duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.04]"
               />
-              <span className="font-glaze-display text-[16px] font-bold tracking-[-0.02em] text-glaze-sky-900">
+              <span className="font-glaze-display text-base font-semibold tracking-tight text-glaze-sky-900">
                 Glaze UI
               </span>
             </Link>
@@ -169,7 +169,7 @@ export function SiteHeader({ onOpenMobileMenu, showMobileMenuButton = false }: S
                   key={item.to}
                   to={item.to}
                   className={cn(
-                    'rounded-full px-3.5 py-1.5 text-[13px] font-semibold whitespace-nowrap no-underline transition-colors duration-150',
+                    'rounded-full px-3.5 py-1.5 text-sm font-medium whitespace-nowrap no-underline transition-colors duration-150',
                     active
                       ? 'bg-glaze-sky-900 text-glaze-on-inverse'
                       : 'text-glaze-n700 hover:bg-glaze-canvas hover:text-glaze-n900',
@@ -188,7 +188,7 @@ export function SiteHeader({ onOpenMobileMenu, showMobileMenuButton = false }: S
               onClick={() => setSearch(true)}
               onPointerEnter={() => preloadSearch(locale)}
               onFocus={() => preloadSearch(locale)}
-              className="inline-flex h-9.5 cursor-pointer items-center gap-2 rounded-full bg-glaze-n0 px-3.5 text-[13px] font-medium text-glaze-n600 transition-colors hover:bg-glaze-n100/80 hover:text-glaze-n900"
+              className="inline-flex h-9.5 cursor-pointer items-center gap-2 rounded-full bg-glaze-n0 px-3.5 text-sm font-medium text-glaze-n600 transition-colors hover:bg-glaze-n100/80 hover:text-glaze-n900"
             >
               <MagnifyingGlass size={15} weight="bold" />
               <span>{ui.nav.search}</span>
@@ -199,7 +199,7 @@ export function SiteHeader({ onOpenMobileMenu, showMobileMenuButton = false }: S
               <MenuTrigger
                 aria-label={ui.nav.languageAriaLabel}
                 title={ui.nav.languageAriaLabel}
-                className="inline-flex h-9.5 cursor-pointer items-center gap-1.5 rounded-full bg-glaze-n0 px-3 text-[12px] font-semibold text-glaze-n800 transition-colors outline-none glaze-focus hover:bg-glaze-n100/80 hover:text-glaze-sky-900 data-popup-open:bg-glaze-n100/80"
+                className="inline-flex h-9.5 cursor-pointer items-center gap-1.5 rounded-full bg-glaze-n0 px-3 text-xs font-medium text-glaze-n800 transition-colors outline-none glaze-focus hover:bg-glaze-n100/80 hover:text-glaze-sky-900 data-popup-open:bg-glaze-n100/80"
               >
                 <Translate size={15} weight="bold" className="text-glaze-n600" />
                 <span>{LOCALE_LABELS[locale].short}</span>
@@ -243,7 +243,7 @@ export function SiteHeader({ onOpenMobileMenu, showMobileMenuButton = false }: S
               rel="noopener noreferrer"
               title={ui.nav.llmsTitle}
               className={cn(
-                'hidden h-9.5 items-center gap-1.5 rounded-full bg-glaze-periwinkle-100 px-3.5 text-[12px] font-semibold text-glaze-periwinkle-900 no-underline transition-colors hover:brightness-95 sm:inline-flex',
+                'hidden h-9.5 items-center gap-1.5 rounded-full bg-glaze-periwinkle-100 px-3.5 text-xs font-medium text-glaze-periwinkle-900 no-underline transition-colors hover:brightness-95 sm:inline-flex',
                 PRESS_CLASS,
               )}
             >
@@ -263,7 +263,7 @@ export function SiteHeader({ onOpenMobileMenu, showMobileMenuButton = false }: S
               key={item.to}
               to={item.to}
               className={cn(
-                'shrink-0 rounded-full px-3.5 py-1.5 text-[12px] font-semibold no-underline transition-colors',
+                'shrink-0 rounded-full px-3.5 py-1.5 text-xs font-medium no-underline transition-colors',
                 active ? 'bg-glaze-sky-900 text-glaze-on-inverse' : 'bg-glaze-n0 text-glaze-n700',
               )}
             >

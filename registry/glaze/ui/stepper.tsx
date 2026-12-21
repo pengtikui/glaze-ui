@@ -104,7 +104,7 @@ export function StepperSeparator({ className, style, ...props }: React.Component
     ? HUE_PALETTES[hue][700]
     : theme.id !== 'white' && theme.id in HUE_PALETTES
       ? HUE_PALETTES[theme.id as Hue][700]
-      : 'var(--glaze-periwinkle-700)'
+      : 'var(--glaze-accent-700)'
   const idleColor = theme.id !== 'white' ? theme.divider : 'var(--glaze-n150)'
 
   return (
@@ -141,19 +141,19 @@ export function StepperIndicator({
     ? HUE_PALETTES[hue][500]
     : theme.id !== 'white' && theme.id in HUE_PALETTES
       ? HUE_PALETTES[theme.id as Hue][500]
-      : 'var(--glaze-periwinkle-500)'
+      : 'var(--glaze-accent-500)'
   const doneHex = hue
     ? HUE_PALETTES[hue][700]
     : theme.id !== 'white' && theme.id in HUE_PALETTES
       ? HUE_PALETTES[theme.id as Hue][700]
-      : 'var(--glaze-periwinkle-700)'
+      : 'var(--glaze-accent-700)'
 
   return (
     <span
       data-slot="stepper-indicator"
       data-status={status}
       className={cn(
-        'relative z-10 inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-full font-glaze-mono text-[12px] font-semibold tabular-nums',
+        'relative z-10 inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-full font-glaze-mono text-xs font-medium tabular-nums',
         className,
       )}
       style={{
@@ -205,7 +205,7 @@ export function StepperTitle({ className, style, ...props }: React.ComponentProp
     <div
       data-slot="stepper-title"
       className={cn(
-        'max-w-full truncate text-[14px] leading-5',
+        'max-w-full truncate text-sm',
         status === 'active' ? 'font-bold' : 'font-medium',
         !isTinted && (status === 'pending' ? 'text-glaze-n600' : 'text-glaze-n900'),
         className,
@@ -223,7 +223,7 @@ export function StepperDescription({ className, style, ...props }: React.Compone
   return (
     <p
       data-slot="stepper-description"
-      className={cn('m-0 text-[12px] leading-relaxed', !isTinted && 'text-glaze-n600', className)}
+      className={cn('m-0 text-xs leading-relaxed', !isTinted && 'text-glaze-n600', className)}
       style={isTinted ? { color: theme.soft, ...style } : style}
       {...props}
     />
@@ -239,7 +239,7 @@ export function StepperSummary({ className, ...props }: React.ComponentProps<'di
     <div
       data-slot="stepper-summary"
       className={cn(
-        'mt-1 inline-flex w-fit items-center rounded-full bg-glaze-n50 px-2.5 py-0.5 text-[12px] font-medium text-glaze-n700',
+        'mt-1 inline-flex w-fit items-center rounded-full bg-glaze-n50 px-2.5 py-0.5 text-xs font-medium text-glaze-n700',
         className,
       )}
       {...props}

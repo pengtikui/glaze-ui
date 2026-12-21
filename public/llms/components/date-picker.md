@@ -46,7 +46,7 @@ npx shadcn@latest add @glaze/date-picker
 | `closeOnSelect?` | `boolean` | `true` | Closes the popup after a date is selected |
 | `formatStr?` | `string` | `'yyyy/MM/dd'` | Display format, defaults to yyyy/MM/dd |
 | `locale?` | `Locale` | `zhCN` | date-fns locale |
-| `accent?` | `CalendarAccent` | `'periwinkle'` | Calendar highlight color |
+| `accent?` | `CalendarAccent` | `'accent'` | Calendar highlight color |
 | `disabled?` | `boolean` | `false` | Disables selection |
 | `children?` | `React.ReactNode` | — | — |
 
@@ -62,7 +62,7 @@ npx shadcn@latest add @glaze/date-picker
 | `onOpenChange?` | `(open: boolean) => void` | — | — |
 | `formatStr?` | `string` | `'yyyy/MM/dd'` | Display format, defaults to yyyy/MM/dd |
 | `locale?` | `Locale` | `zhCN` | date-fns locale |
-| `accent?` | `CalendarAccent` | `'periwinkle'` | Calendar highlight color |
+| `accent?` | `CalendarAccent` | `'accent'` | Calendar highlight color |
 | `disabled?` | `boolean` | `false` | Disables selection |
 | `children?` | `React.ReactNode` | — | — |
 
@@ -175,7 +175,7 @@ import {
   PopoverTrigger,
   type PopoverContentProps,
 } from '@/components/ui/popover'
-import { CONTROL_SOFT, CONTROL_WHITE, PILL_CONTROL, PRESS_CLASS } from '@/lib/motion'
+import { CONTROL_SOFT, CONTROL_WHITE, FIELD_CONTROL, PRESS_CLASS } from '@/lib/motion'
 
 export type DatePickerSurface = 'soft' | 'white'
 export type DatePickerSize = 'sm' | 'md'
@@ -238,7 +238,7 @@ export function DatePicker({
   closeOnSelect = true,
   formatStr = 'yyyy/MM/dd',
   locale = zhCN,
-  accent = 'periwinkle',
+  accent = 'accent',
   disabled = false,
   children,
 }: DatePickerProps) {
@@ -322,7 +322,7 @@ export function DateRangePicker({
   onOpenChange,
   formatStr = 'yyyy/MM/dd',
   locale = zhCN,
-  accent = 'periwinkle',
+  accent = 'accent',
   disabled = false,
   children,
 }: DateRangePickerProps) {
@@ -384,8 +384,8 @@ export interface DatePickerTriggerProps
 }
 
 const TRIGGER_SIZE: Record<DatePickerSize, string> = {
-  sm: 'h-9 px-3.5 text-[14px]',
-  md: 'h-11 px-4 text-[14px]',
+  sm: 'h-9 px-3.5 text-sm',
+  md: 'h-10 px-3.5 text-sm',
 }
 
 export function DatePickerTrigger({
@@ -417,7 +417,7 @@ export function DatePickerTrigger({
       className={cn(
         'inline-flex cursor-pointer items-center justify-between gap-2.5 text-left font-medium text-glaze-n900 select-none',
         TRIGGER_SIZE[size],
-        PILL_CONTROL,
+        FIELD_CONTROL,
         surface === 'white' ? CONTROL_WHITE : CONTROL_SOFT,
         'disabled:pointer-events-none disabled:opacity-50',
         className,
@@ -590,7 +590,7 @@ export function DatePickerPreset({
         onClick?.(e)
       }}
       className={cn(
-        'inline-flex h-7 cursor-pointer items-center rounded-full bg-glaze-n50 px-3 text-[12px] font-semibold text-glaze-n700 outline-none hover:bg-glaze-n100 hover:text-glaze-n900 focus-visible:ring-2 focus-visible:ring-glaze-periwinkle-500',
+        'inline-flex h-7 cursor-pointer items-center rounded-full bg-glaze-n50 px-3 text-xs font-medium text-glaze-n700 outline-none hover:bg-glaze-n100 hover:text-glaze-n900 focus-visible:ring-2 focus-visible:ring-glaze-accent-500',
         PRESS_CLASS,
         className,
       )}
@@ -621,7 +621,7 @@ export function DatePickerClear({
         onClick?.(e)
       }}
       className={cn(
-        'inline-flex h-7 cursor-pointer items-center gap-1 rounded-full px-2.5 text-[12px] font-semibold text-glaze-n600 outline-none hover:bg-glaze-n50 hover:text-glaze-n900 focus-visible:ring-2 focus-visible:ring-glaze-periwinkle-500',
+        'inline-flex h-7 cursor-pointer items-center gap-1 rounded-full px-2.5 text-xs font-medium text-glaze-n600 outline-none hover:bg-glaze-n50 hover:text-glaze-n900 focus-visible:ring-2 focus-visible:ring-glaze-accent-500',
         PRESS_CLASS,
         className,
       )}

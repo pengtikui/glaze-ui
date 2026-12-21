@@ -160,7 +160,7 @@ function TaskCard({
       onKeyDown={(e) => onKeyboardMove(e, task, columnId, index)}
       className={cn(
         'group/task flex cursor-grab flex-col gap-2.5 rounded-control bg-glaze-n0 p-3.5 outline-none select-none',
-        'transition-[opacity,box-shadow] duration-150 focus-visible:ring-2 focus-visible:ring-glaze-periwinkle-500',
+        'transition-[opacity,box-shadow] duration-150 focus-visible:ring-2 focus-visible:ring-glaze-accent-500',
         'data-dragging:cursor-grabbing data-dragging:shadow-glaze-overlay data-dragging:ring-2 data-dragging:ring-glaze-periwinkle-300',
         dimmed && 'opacity-35',
       )}
@@ -170,7 +170,7 @@ function TaskCard({
           <HueTag hue={task.tagHue} size="xs">
             {task.tag}
           </HueTag>
-          <span className="font-glaze-mono text-[12px] leading-[16px] font-semibold text-glaze-n600">{task.id}</span>
+          <span className="font-glaze-mono text-xs font-medium text-glaze-n600">{task.id}</span>
         </div>
         {onOpen && (
           <button
@@ -180,16 +180,16 @@ function TaskCard({
               e.stopPropagation()
               onOpen()
             }}
-            className="inline-flex h-6 w-6 cursor-pointer items-center justify-center rounded-full text-glaze-n500 opacity-0 outline-none transition-opacity group-hover/task:opacity-100 hover:bg-glaze-n50 hover:text-glaze-n900 focus-visible:opacity-100 focus-visible:ring-2 focus-visible:ring-glaze-periwinkle-500"
+            className="inline-flex h-6 w-6 cursor-pointer items-center justify-center rounded-full text-glaze-n500 opacity-0 outline-none transition-opacity group-hover/task:opacity-100 hover:bg-glaze-n50 hover:text-glaze-n900 focus-visible:opacity-100 focus-visible:ring-2 focus-visible:ring-glaze-accent-500"
           >
             <ArrowUpRight size={14} weight="bold" />
           </button>
         )}
       </div>
 
-      <div className="text-[14px] leading-[20px] font-bold text-glaze-n900">{task.title}</div>
+      <div className="text-sm font-semibold text-glaze-n900">{task.title}</div>
 
-      <div className="flex items-center justify-between gap-2 text-[12px] leading-[16px] text-glaze-n600">
+      <div className="flex items-center justify-between gap-2 text-xs text-glaze-n600">
         <div className="flex items-center gap-2.5">
           <span className="inline-flex items-center gap-1">
             <Flag size={14} weight="fill" className={priority.className} />
@@ -263,7 +263,7 @@ function BoardColumn({
             ref={handleRef}
             type="button"
             aria-label={`拖拽调整「${column.title}」列顺序`}
-            className="inline-flex h-7 w-5 shrink-0 cursor-grab touch-none items-center justify-center rounded-full text-glaze-n500 outline-none hover:text-glaze-n900 focus-visible:ring-2 focus-visible:ring-glaze-periwinkle-500 active:cursor-grabbing"
+            className="inline-flex h-7 w-5 shrink-0 cursor-grab touch-none items-center justify-center rounded-full text-glaze-n500 outline-none hover:text-glaze-n900 focus-visible:ring-2 focus-visible:ring-glaze-accent-500 active:cursor-grabbing"
           >
             <DotsSixVertical size={16} weight="bold" />
           </button>
@@ -272,7 +272,7 @@ function BoardColumn({
           </HueTag>
           <span
             className={cn(
-              'rounded-full px-2 py-0.5 font-glaze-mono text-[12px] leading-[16px] font-semibold',
+              'rounded-full px-2 py-0.5 font-glaze-mono text-xs font-medium',
               overLimit ? 'bg-glaze-peach-100 text-glaze-peach-700' : 'text-glaze-n600',
             )}
           >
@@ -280,12 +280,12 @@ function BoardColumn({
           </span>
         </div>
         <div className="flex shrink-0 items-center gap-1">
-          <span className="font-glaze-mono text-[12px] leading-[16px] font-semibold text-glaze-n600">{points} pt</span>
+          <span className="font-glaze-mono text-xs font-medium text-glaze-n600">{points} pt</span>
           <button
             type="button"
             aria-label={`在「${column.title}」添加任务`}
             onClick={() => setAdding(true)}
-            className="inline-flex h-7 w-7 cursor-pointer items-center justify-center rounded-full text-glaze-n600 outline-none hover:bg-glaze-n100 hover:text-glaze-n900 focus-visible:ring-2 focus-visible:ring-glaze-periwinkle-500"
+            className="inline-flex h-7 w-7 cursor-pointer items-center justify-center rounded-full text-glaze-n600 outline-none hover:bg-glaze-n100 hover:text-glaze-n900 focus-visible:ring-2 focus-visible:ring-glaze-accent-500"
           >
             <Plus size={14} weight="bold" />
           </button>
@@ -325,7 +325,7 @@ function BoardColumn({
           />
         ))}
         {tasks.length === 0 && (
-          <div className="flex flex-1 items-center justify-center rounded-control border border-dashed border-glaze-n300 text-[12px] text-glaze-n600">
+          <div className="flex flex-1 items-center justify-center rounded-control border border-dashed border-glaze-n300 text-xs text-glaze-n600">
             拖到这里
           </div>
         )}
@@ -455,10 +455,10 @@ export function KanbanBoardBlock({
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div className="flex flex-col gap-0.5">
           <div className="flex items-baseline gap-2">
-            <span className="font-glaze-display text-[22px] leading-[28px] font-semibold text-glaze-sky-900">{title}</span>
-            <span className="font-glaze-mono text-[12px] leading-[16px] font-semibold text-glaze-n600">{total} 项</span>
+            <span className="font-glaze-display text-xl font-semibold text-glaze-sky-900">{title}</span>
+            <span className="font-glaze-mono text-xs font-medium text-glaze-n600">{total} 项</span>
           </div>
-          {subtitle && <span className="text-[14px] leading-[20px] text-glaze-n600">{subtitle}</span>}
+          {subtitle && <span className="text-sm text-glaze-n600">{subtitle}</span>}
         </div>
         <div className="flex flex-wrap items-center gap-2">
           <div className="w-52">

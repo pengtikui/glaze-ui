@@ -44,7 +44,7 @@ function JsonNode({
     if (typeof value === 'string') {
       rendered = <span className="text-glaze-mint-700">&quot;{value}&quot;</span>
     } else if (typeof value === 'number') {
-      rendered = <span className="text-glaze-periwinkle-700">{value}</span>
+      rendered = <span className="text-glaze-accent-700">{value}</span>
     } else if (typeof value === 'boolean') {
       rendered = <span className="text-glaze-peach-700">{String(value)}</span>
     } else if (value === null) {
@@ -100,7 +100,7 @@ function JsonNode({
           }
         }}
         style={{ paddingLeft: 6 + depth * 14 }}
-        className="group flex cursor-pointer items-center gap-1.5 rounded-[6px] px-1.5 py-0.5 select-none outline-none hover:bg-glaze-n50/80 focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-glaze-periwinkle-500"
+        className="group flex cursor-pointer items-center gap-1.5 rounded-[6px] px-1.5 py-0.5 select-none outline-none hover:bg-glaze-n50/80 focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-glaze-accent-500"
       >
         <CaretRight
           size={12}
@@ -118,7 +118,7 @@ function JsonNode({
         )}
         <span className="text-glaze-n600">{openBracket}</span>
         {!open && (
-          <span className="rounded-full bg-glaze-n100 px-1.5 text-[11px] text-glaze-n600">
+          <span className="rounded-full bg-glaze-n100 px-1.5 text-2xs text-glaze-n600">
             {entries.length} {isArr ? '项' : '键'}
           </span>
         )}
@@ -168,7 +168,7 @@ export function JsonViewer({
       data-slot="json-viewer"
       data-surface={surface}
       className={cn(
-        'w-full overflow-x-auto rounded-item p-3 font-glaze-mono text-[12px] leading-relaxed',
+        'w-full overflow-x-auto rounded-item p-3 font-glaze-mono text-xs leading-relaxed',
         surface === 'white' ? 'bg-glaze-n0' : 'bg-glaze-n25',
         className,
       )}

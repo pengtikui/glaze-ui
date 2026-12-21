@@ -119,7 +119,7 @@ export function ActionBar({
         'flex flex-wrap items-center justify-between gap-2.5',
         position === 'floating'
           ? 'glaze-on-dark rounded-full bg-glaze-ink px-4 py-2 text-glaze-n0 shadow-glaze-overlay'
-          : 'w-full rounded-inner bg-glaze-periwinkle-50 px-4 py-2.5 text-glaze-periwinkle-900',
+          : 'w-full rounded-inner bg-glaze-accent-50 px-4 py-2.5 text-glaze-accent-900',
         className,
       )}
       {...props}
@@ -192,15 +192,15 @@ export function ActionBarCount({ count, className, children, ...props }: ActionB
     >
       <span
         className={cn(
-          'inline-flex h-6 min-w-6 items-center justify-center rounded-full px-2 font-glaze-mono text-[12px] font-semibold tabular-nums',
+          'inline-flex h-6 min-w-6 items-center justify-center rounded-full px-2 font-glaze-mono text-xs font-medium tabular-nums',
           position === 'floating'
-            ? 'bg-glaze-periwinkle-500 text-glaze-on-accent'
-            : 'bg-glaze-periwinkle-700 text-glaze-on-inverse',
+            ? 'bg-glaze-accent-500 text-glaze-on-accent'
+            : 'bg-glaze-accent-700 text-glaze-on-inverse',
         )}
       >
         {count}
       </span>
-      <span className="text-[13px] font-semibold whitespace-nowrap">
+      <span className="text-sm font-medium whitespace-nowrap">
         {children ?? `已选 ${count} 项`}
       </span>
     </div>
@@ -229,11 +229,11 @@ export function ActionBarDismiss({
       data-slot="action-bar-dismiss"
       aria-label="取消选择"
       className={cn(
-        'inline-flex h-8 cursor-pointer items-center justify-center gap-1 rounded-full px-2.5 text-[12px] font-semibold outline-none focus-visible:ring-2 focus-visible:ring-glaze-periwinkle-500',
+        'inline-flex h-8 cursor-pointer items-center justify-center gap-1 rounded-full px-2.5 text-xs font-medium outline-none focus-visible:ring-2 focus-visible:ring-glaze-accent-500',
         PRESS_CLASS,
         position === 'floating'
           ? 'text-glaze-n300 hover:bg-glaze-n0/15 hover:text-glaze-n0'
-          : 'text-glaze-periwinkle-700 hover:bg-glaze-periwinkle-100 hover:text-glaze-periwinkle-900',
+          : 'text-glaze-accent-700 hover:bg-glaze-accent-100 hover:text-glaze-accent-900',
         className,
       )}
       {...props}

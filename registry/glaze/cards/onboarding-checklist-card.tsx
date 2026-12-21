@@ -87,21 +87,21 @@ export function OnboardingChecklistCard({
     >
       <div className="flex items-start justify-between gap-3">
         <div className="min-w-0">
-          <div className="truncate font-glaze-display text-[20px] leading-7 font-semibold">
+          <div className="truncate font-glaze-display text-xl font-semibold">
             {title}
           </div>
           {subtitle && (
-            <div className="mt-0.5 truncate text-[12px]" style={{ color: theme.soft }}>
+            <div className="mt-0.5 truncate text-xs" style={{ color: theme.soft }}>
               {subtitle}
             </div>
           )}
         </div>
 
         <div className="flex shrink-0 items-baseline gap-1.5 font-glaze-mono tabular-nums">
-          <span className="text-[14px] font-bold">
+          <span className="text-sm font-semibold">
             {doneCount}/{totalCount}
           </span>
-          <span className="text-[12px]" style={{ color: theme.soft }}>
+          <span className="text-xs" style={{ color: theme.soft }}>
             {pct}%
           </span>
         </div>
@@ -126,13 +126,13 @@ export function OnboardingChecklistCard({
                 />
                 <span className="flex min-w-0 flex-1 flex-col">
                   <span
-                    className={cn('truncate text-[14px] leading-5 font-semibold', isDone && 'line-through')}
+                    className={cn('truncate text-sm font-semibold', isDone && 'line-through')}
                     style={isDone ? { color: theme.soft } : undefined}
                   >
                     {step.title}
                   </span>
                   {step.description && (
-                    <span className="truncate text-[12px] leading-4" style={{ color: theme.soft }}>
+                    <span className="truncate text-xs" style={{ color: theme.soft }}>
                       {step.description}
                     </span>
                   )}

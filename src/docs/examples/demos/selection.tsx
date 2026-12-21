@@ -187,7 +187,7 @@ function ComboboxTagInputDemo() {
         validate={(tag) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(tag)}
         placeholder="输入邮箱回车，或粘贴逗号分隔列表…"
       />
-      <p className="m-0 text-[12px] text-glaze-n600">
+      <p className="m-0 text-xs text-glaze-n600">
         当前 {emails.length} 个收件人；空输入时连按两次 Backspace 可删掉最后一个。
       </p>
     </div>
@@ -269,7 +269,7 @@ function SelectControlledDemo() {
           ))}
         </SelectContent>
       </Select>
-      <div className="flex items-center justify-between text-[12px] text-glaze-n600">
+      <div className="flex items-center justify-between text-xs text-glaze-n600">
         <span>当前环境：{env}</span>
         <div className="flex gap-1.5">
           <Button size="sm" variant="secondary" onClick={() => setEnv('dev')}>
@@ -296,7 +296,7 @@ function ComboboxHeroDemo() {
             {(item: Team) => (
               <ComboboxItem key={item.value} value={item}>
                 <span className="truncate">{item.label}</span>
-                <span className="text-[12px] font-normal text-glaze-n600">{item.meta}</span>
+                <span className="text-xs font-normal text-glaze-n600">{item.meta}</span>
               </ComboboxItem>
             )}
           </ComboboxList>
@@ -418,7 +418,7 @@ function AutocompleteEmailDemo() {
           </AutocompleteList>
         </AutocompleteContent>
       </Autocomplete>
-      <div className="text-[12px] text-glaze-n600">当前输入：{val || '空'}</div>
+      <div className="text-xs text-glaze-n600">当前输入：{val || '空'}</div>
     </div>
   )
 }
@@ -457,7 +457,7 @@ function ContextMenuHeroDemo() {
   const toast = useToast()
   return (
     <ContextMenu>
-      <ContextMenuTrigger className="flex h-32 w-full max-w-sm cursor-context-menu items-center justify-center rounded-[20px] border border-dashed border-glaze-n300 bg-glaze-n25 text-[13px] font-medium text-glaze-n700">
+      <ContextMenuTrigger className="flex h-32 w-full max-w-sm cursor-context-menu items-center justify-center rounded-[20px] border border-dashed border-glaze-n300 bg-glaze-n25 text-sm font-medium text-glaze-n700">
         右键点击这里
       </ContextMenuTrigger>
       <ContextMenuContent>
@@ -487,7 +487,7 @@ function ContextMenuCheckedDemo() {
   return (
     <ContextMenu>
       <ContextMenuTrigger className="flex h-36 w-full max-w-md cursor-context-menu flex-col items-center justify-center gap-2 rounded-[20px] border border-dashed border-glaze-n300 bg-glaze-n25 p-4 text-center">
-        <span className="text-[13px] font-semibold text-glaze-n900">右键点击这里</span>
+        <span className="text-sm font-medium text-glaze-n900">右键点击这里</span>
         <div className="flex gap-2">
           <HueTag hue={showGrid ? 'mint' : 'periwinkle'} tone={showGrid ? 'soft' : 'neutral'} size="xs">
             参考网格：{showGrid ? '开' : '关'}
@@ -569,7 +569,7 @@ function MenubarInteractiveDemo() {
           </MenubarContent>
         </MenubarMenu>
       </Menubar>
-      <span className="text-[12px] text-glaze-n600">当前视图：{cols}</span>
+      <span className="text-xs text-glaze-n600">当前视图：{cols}</span>
     </div>
   )
 }
@@ -604,14 +604,14 @@ function NavigationMenuSubLink({
       }}
     >
       <div className="flex items-center gap-2">
-        <span className="text-[13px] font-bold text-glaze-n900">{title}</span>
+        <span className="text-sm font-semibold text-glaze-n900">{title}</span>
         {badge && (
-          <span className="rounded-full bg-glaze-periwinkle-100 px-2 py-0.5 text-[10px] font-semibold text-glaze-periwinkle-700">
+          <span className="rounded-full bg-glaze-periwinkle-100 px-2 py-0.5 text-2xs font-medium text-glaze-periwinkle-700">
             {badge}
           </span>
         )}
       </div>
-      <span className="text-[12px] text-glaze-n600">{description}</span>
+      <span className="text-xs text-glaze-n600">{description}</span>
     </NavigationMenuLink>
   )
 }
@@ -726,7 +726,7 @@ function CommandDialogDemo() {
     <div className="flex flex-col items-center gap-3">
       <Button variant="primary" onClick={() => setOpen(true)}>
         <span>命令面板</span>
-        <kbd className="rounded bg-glaze-on-inverse/20 px-1.5 py-0.5 font-glaze-mono text-[11px]">⌘K</kbd>
+        <kbd className="rounded bg-glaze-on-inverse/20 px-1.5 py-0.5 font-glaze-mono text-2xs">⌘K</kbd>
       </Button>
 
       <CommandDialog open={open} onOpenChange={setOpen}>
@@ -862,7 +862,7 @@ function ComboboxGroupedDemo() {
                     {(item: Team) => (
                       <ComboboxItem key={item.value} value={item}>
                         <span>{item.label}</span>
-                        <span className="text-[12px] font-normal text-glaze-n600">{item.meta}</span>
+                        <span className="text-xs font-normal text-glaze-n600">{item.meta}</span>
                       </ComboboxItem>
                     )}
                   </ComboboxCollection>
@@ -1000,7 +1000,7 @@ function ContextMenuRichDemo() {
   return (
     <ContextMenu>
       <ContextMenuTrigger className="flex h-36 w-full max-w-md cursor-context-menu flex-col items-center justify-center gap-2 rounded-[20px] border border-dashed border-glaze-n300 bg-glaze-n25 p-4 text-center">
-        <span className="text-[13px] font-semibold text-glaze-n900">右键体验单选与多级子菜单</span>
+        <span className="text-sm font-medium text-glaze-n900">右键体验单选与多级子菜单</span>
         <HueTag hue="periwinkle" size="xs">排序：{sortBy}</HueTag>
       </ContextMenuTrigger>
       <ContextMenuContent>
@@ -1078,7 +1078,7 @@ function MenubarRichDemo() {
           </MenubarContent>
         </MenubarMenu>
       </Menubar>
-      <span className="text-[12px] text-glaze-n600">
+      <span className="text-xs text-glaze-n600">
         标尺：{showRuler ? '开' : '关'} · 缩放：{zoom}
       </span>
     </div>
@@ -1446,7 +1446,7 @@ export function Example() {
           {(item: Team) => (
             <ComboboxItem key={item.value} value={item}>
               <span className="truncate">{item.label}</span>
-              <span className="text-[12px] font-normal text-glaze-n600">{item.meta}</span>
+              <span className="text-xs font-normal text-glaze-n600">{item.meta}</span>
             </ComboboxItem>
           )}
         </ComboboxList>
@@ -2197,8 +2197,8 @@ export function Example() {
             ].map((node) => (
               <ContextMenu key={node.id}>
                 <ContextMenuTrigger className="flex cursor-context-menu flex-col gap-1 rounded-[20px] bg-glaze-n0 p-4">
-                  <span className="text-[13px] font-bold text-glaze-sky-900">{node.name}</span>
-                  <span className="text-[12px] text-glaze-n600">延迟 {node.latency}</span>
+                  <span className="text-sm font-semibold text-glaze-sky-900">{node.name}</span>
+                  <span className="text-xs text-glaze-n600">延迟 {node.latency}</span>
                 </ContextMenuTrigger>
                 <ContextMenuContent>
                   <ContextMenuItem>
@@ -2553,12 +2553,12 @@ export function Example() {
           <NavigationMenuTrigger>产品</NavigationMenuTrigger>
           <NavigationMenuContent>
             <NavigationMenuLink href="/dashboard">
-              <span className="text-[13px] font-bold">数据看板</span>
-              <span className="text-[12px] text-glaze-n600">实时查看核心指标</span>
+              <span className="text-sm font-semibold">数据看板</span>
+              <span className="text-xs text-glaze-n600">实时查看核心指标</span>
             </NavigationMenuLink>
             <NavigationMenuLink href="/alerts">
-              <span className="text-[13px] font-bold">告警中心</span>
-              <span className="text-[12px] text-glaze-n600">按规则通知到群和电话</span>
+              <span className="text-sm font-semibold">告警中心</span>
+              <span className="text-xs text-glaze-n600">按规则通知到群和电话</span>
             </NavigationMenuLink>
           </NavigationMenuContent>
         </NavigationMenuItem>
@@ -2566,12 +2566,12 @@ export function Example() {
           <NavigationMenuTrigger>资源</NavigationMenuTrigger>
           <NavigationMenuContent>
             <NavigationMenuLink href="/docs">
-              <span className="text-[13px] font-bold">帮助文档</span>
-              <span className="text-[12px] text-glaze-n600">接入指南与常见问题</span>
+              <span className="text-sm font-semibold">帮助文档</span>
+              <span className="text-xs text-glaze-n600">接入指南与常见问题</span>
             </NavigationMenuLink>
             <NavigationMenuLink href="/changelog">
-              <span className="text-[13px] font-bold">更新日志</span>
-              <span className="text-[12px] text-glaze-n600">每两周更新一次</span>
+              <span className="text-sm font-semibold">更新日志</span>
+              <span className="text-xs text-glaze-n600">每两周更新一次</span>
             </NavigationMenuLink>
           </NavigationMenuContent>
         </NavigationMenuItem>
@@ -2604,8 +2604,8 @@ export function Example() {
           <NavigationMenuTrigger>产品</NavigationMenuTrigger>
           <NavigationMenuContent>
             <NavigationMenuLink href="/dashboard">
-              <span className="text-[13px] font-bold">数据看板</span>
-              <span className="text-[12px] text-glaze-n600">实时查看核心指标</span>
+              <span className="text-sm font-semibold">数据看板</span>
+              <span className="text-xs text-glaze-n600">实时查看核心指标</span>
             </NavigationMenuLink>
           </NavigationMenuContent>
         </NavigationMenuItem>
@@ -2626,7 +2626,7 @@ export function Example() {
         minHeight: 160,
         render: () => (
           <div className="flex w-full max-w-xl flex-wrap items-center justify-between gap-3 rounded-[22px] bg-glaze-n0 px-5 py-3">
-            <span className="font-glaze-display text-[17px] font-semibold text-glaze-sky-900">Acme</span>
+            <span className="font-glaze-display text-base font-semibold text-glaze-sky-900">Acme</span>
             <NavigationMenu>
               <NavigationMenuList>
                 <NavigationMenuItem value="guides">
@@ -2671,8 +2671,8 @@ export function Example() {
             <NavigationMenuTrigger>指南</NavigationMenuTrigger>
             <NavigationMenuContent>
               <NavigationMenuLink href="/guides/quick-start">
-                <span className="text-[13px] font-bold">快速开始</span>
-                <span className="text-[12px] text-glaze-n600">5 分钟完成接入</span>
+                <span className="text-sm font-semibold">快速开始</span>
+                <span className="text-xs text-glaze-n600">5 分钟完成接入</span>
               </NavigationMenuLink>
             </NavigationMenuContent>
           </NavigationMenuItem>

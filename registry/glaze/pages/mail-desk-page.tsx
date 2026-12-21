@@ -238,10 +238,10 @@ export function MailDeskPage() {
                 <EnvelopeSimple size={18} weight="duotone" />
               </ItemIcon>
               <div className="min-w-0 group-data-[collapsible=icon]/sidebar:hidden">
-                <div className="truncate font-glaze-display text-[15px] leading-[24px] font-semibold text-glaze-sky-900">
+                <div className="truncate font-glaze-display text-base font-semibold text-glaze-sky-900">
                   团队邮箱
                 </div>
-                <div className="truncate text-[12px] leading-[16px] text-glaze-n600">desk@yunfan.io</div>
+                <div className="truncate text-xs text-glaze-n600">desk@yunfan.io</div>
               </div>
             </div>
             <Button
@@ -356,8 +356,8 @@ export function MailDeskPage() {
             <div className="flex items-center gap-2.5 rounded-inner bg-glaze-n25 p-2.5 group-data-[collapsible=icon]/sidebar:justify-center group-data-[collapsible=icon]/sidebar:bg-transparent group-data-[collapsible=icon]/sidebar:p-0">
               <Avatar hue="periwinkle" size="sm"><AvatarFallback>林</AvatarFallback></Avatar>
               <div className="min-w-0 group-data-[collapsible=icon]/sidebar:hidden">
-                <div className="truncate text-[14px] leading-[20px] font-semibold text-glaze-n900">林知夏</div>
-                <div className="truncate text-[12px] leading-[16px] text-glaze-n600">在线 · 值班中</div>
+                <div className="truncate text-sm font-semibold text-glaze-n900">林知夏</div>
+                <div className="truncate text-xs text-glaze-n600">在线 · 值班中</div>
               </div>
             </div>
           </SidebarFooter>
@@ -367,7 +367,7 @@ export function MailDeskPage() {
           <header className="flex h-15 shrink-0 items-center justify-between gap-3 border-b border-glaze-n100 bg-glaze-canvas px-4">
             <div className="flex items-center gap-2.5">
               <SidebarTrigger />
-              <span className="text-[17px] leading-[24px] font-bold text-glaze-sky-900">
+              <span className="text-base font-semibold text-glaze-sky-900">
                 {VIEW_TITLE[deskView]}
               </span>
               <StatusPill status="normal" size="sm">已同步</StatusPill>
@@ -393,16 +393,16 @@ export function MailDeskPage() {
             <div className="min-h-0 flex-1 p-4">
               <ResizablePanelGroup orientation="horizontal">
                 <ResizablePanel defaultSize="38%" minSize="26%">
-                  <div className="flex h-full flex-col rounded-tile bg-glaze-n0 p-3">
+                  <div className="flex h-full flex-col rounded-tile shadow-glaze-tile bg-glaze-n0 p-3">
                     <div className="flex items-center justify-between px-2 pb-2.5">
-                      <span className="text-[12px] leading-[16px] font-semibold text-glaze-n600">
+                      <span className="text-xs font-medium text-glaze-n600">
                         {filtered.length} 封
                       </span>
                       {query && (
                         <button
                           type="button"
                           onClick={() => setQuery('')}
-                          className="cursor-pointer border-0 bg-transparent p-0 text-[12px] leading-[16px] font-semibold text-glaze-periwinkle-700"
+                          className="cursor-pointer border-0 bg-transparent p-0 text-xs font-medium text-glaze-periwinkle-700"
                         >
                           清除筛选
                         </button>
@@ -432,19 +432,19 @@ export function MailDeskPage() {
                               <div className="flex items-center justify-between gap-2">
                                 <div className="flex items-center gap-2">
                                   <Avatar hue={m.hue} size="xs"><AvatarFallback>{m.initials}</AvatarFallback></Avatar>
-                                  <span className="text-[14px] leading-[20px] font-semibold text-glaze-n900">
+                                  <span className="text-sm font-semibold text-glaze-n900">
                                     {m.sender}
                                   </span>
                                   {m.unread && (
                                     <span className="h-2 w-2 rounded-full bg-glaze-sky-500" />
                                   )}
                                 </div>
-                                <span className="text-[12px] leading-[16px] text-glaze-n600">{m.time}</span>
+                                <span className="text-xs text-glaze-n600">{m.time}</span>
                               </div>
-                              <div className="truncate text-[14px] leading-[20px] font-bold text-glaze-sky-900">
+                              <div className="truncate text-sm font-semibold text-glaze-sky-900">
                                 {m.subject}
                               </div>
-                              <div className="line-clamp-2 text-[12px] leading-[16px] text-glaze-n600">
+                              <div className="line-clamp-2 text-xs text-glaze-n600">
                                 {m.preview}
                               </div>
                               <div className="pt-0.5">
@@ -464,16 +464,16 @@ export function MailDeskPage() {
 
                 <ResizablePanel defaultSize="62%" minSize="38%">
                   {activeMail ? (
-                    <div className="flex h-full flex-col justify-between gap-4 rounded-tile bg-glaze-n0 p-6">
+                    <div className="flex h-full flex-col justify-between gap-4 rounded-tile shadow-glaze-tile bg-glaze-n0 p-6">
                       <div className="flex min-h-0 flex-1 flex-col gap-4">
                         <div className="flex flex-wrap items-start justify-between gap-3 border-b border-glaze-n150 pb-4">
                           <div className="flex items-center gap-3">
                             <Avatar hue={activeMail.hue} size="md"><AvatarFallback>{activeMail.initials}</AvatarFallback></Avatar>
                             <div>
-                              <h1 className="m-0 font-glaze-display text-[22px] leading-[28px] font-semibold text-glaze-sky-900">
+                              <h1 className="m-0 font-glaze-display text-xl font-semibold text-glaze-sky-900">
                                 {activeMail.subject}
                               </h1>
-                              <div className="mt-1 flex flex-wrap items-center gap-2 text-[12px] leading-[16px] text-glaze-n600">
+                              <div className="mt-1 flex flex-wrap items-center gap-2 text-xs text-glaze-n600">
                                 <span className="font-semibold text-glaze-n900">
                                   {activeMail.sender}
                                 </span>
@@ -538,7 +538,7 @@ export function MailDeskPage() {
                         </div>
 
                         <ScrollArea className="min-h-0 flex-1 pr-2">
-                          <div className="rounded-inner bg-glaze-n25 p-5 text-[15px] leading-[24px] whitespace-pre-line text-glaze-n900">
+                          <div className="rounded-inner bg-glaze-n25 p-5 text-base whitespace-pre-line text-glaze-n900">
                             {activeMail.body}
                           </div>
                         </ScrollArea>
@@ -572,7 +572,7 @@ export function MailDeskPage() {
                       </div>
                     </div>
                   ) : (
-                    <div className="flex h-full items-center justify-center rounded-tile bg-glaze-n0 text-[14px] leading-[20px] text-glaze-n500">
+                    <div className="flex h-full items-center justify-center rounded-tile shadow-glaze-tile bg-glaze-n0 text-sm text-glaze-n500">
                       没有邮件
                     </div>
                   )}

@@ -44,7 +44,7 @@ export function CommandPaletteBarCard({
           <button
             type="button"
             onClick={() => setOpen(true)}
-            className="flex h-11 min-w-0 cursor-pointer items-center justify-between gap-3 rounded-full bg-glaze-n0 px-4 text-left text-[14px] text-glaze-n500 transition-colors outline-none hover:bg-glaze-n25 focus-visible:ring-2 focus-visible:ring-glaze-periwinkle-500 md:flex-1"
+            className="flex h-11 min-w-0 cursor-pointer items-center justify-between gap-3 rounded-full bg-glaze-n0 px-4 text-left text-sm text-glaze-n500 transition-colors outline-none hover:bg-glaze-n25 focus-visible:ring-2 focus-visible:ring-glaze-accent-500 md:flex-1"
           >
             <span className="flex min-w-0 items-center gap-2.5">
               <MagnifyingGlass size={16} weight="bold" className="shrink-0 text-glaze-n500" />
@@ -61,7 +61,7 @@ export function CommandPaletteBarCard({
                 key={a.label}
                 type="button"
                 onClick={() => onAction?.(a.label)}
-                className={`inline-flex cursor-pointer items-center gap-2 rounded-full px-3.5 py-2 text-[12px] font-semibold whitespace-nowrap hover:brightness-95 ${PRESS_CLASS}`}
+                className={`inline-flex cursor-pointer items-center gap-2 rounded-full px-3.5 py-2 text-xs font-medium whitespace-nowrap hover:brightness-95 ${PRESS_CLASS}`}
                 style={{
                   backgroundColor: theme.dark
                     ? alpha(theme.ink, 12)
@@ -72,7 +72,7 @@ export function CommandPaletteBarCard({
                 }}
               >
                 <span>{a.label}</span>
-                <span className="font-glaze-mono text-[12px]" style={{ color: theme.soft }}>
+                <span className="font-glaze-mono text-xs" style={{ color: theme.soft }}>
                   {a.shortcut}
                 </span>
               </button>

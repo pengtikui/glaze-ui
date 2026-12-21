@@ -132,7 +132,7 @@ export function ProfileCard({
 
           <div className="min-w-0">
             <div className="flex items-center gap-1.5">
-              <span className="truncate font-glaze-display text-[20px] leading-tight font-semibold">
+              <span className="truncate font-glaze-display text-xl leading-tight font-semibold">
                 {name}
               </span>
               {verified && (
@@ -146,7 +146,7 @@ export function ProfileCard({
             </div>
             {(handle || role) && (
               <div
-                className={cn('truncate text-[12px]', handle && !role && 'font-glaze-mono')}
+                className={cn('truncate text-xs', handle && !role && 'font-glaze-mono')}
                 style={{ color: theme.soft }}
               >
                 {role && handle ? `${role} · ${handle}` : (role ?? handle)}
@@ -162,7 +162,7 @@ export function ProfileCard({
                 type="button"
                 onClick={handleFollow}
                 aria-pressed={isFollowing}
-                className={`inline-flex h-8 cursor-pointer items-center gap-1 rounded-full px-3.5 text-[12px] font-semibold whitespace-nowrap glaze-focus ${PRESS_CLASS}`}
+                className={`inline-flex h-8 cursor-pointer items-center gap-1 rounded-full px-3.5 text-xs font-medium whitespace-nowrap glaze-focus ${PRESS_CLASS}`}
                 style={{
                   backgroundColor: isFollowing ? chipBg : theme.ink,
                   color: isFollowing ? theme.ink : theme.onInk,
@@ -192,7 +192,7 @@ export function ProfileCard({
       </div>
 
       {bio && (
-        <p className="m-0 line-clamp-2 text-[14px] leading-relaxed" style={{ color: theme.ink }}>
+        <p className="m-0 line-clamp-2 text-sm leading-relaxed" style={{ color: theme.ink }}>
           {bio}
         </p>
       )}
@@ -207,10 +207,10 @@ export function ProfileCard({
         >
           {stats.map((s) => (
             <div key={s.label} className="min-w-0">
-              <div className="truncate text-[12px]" style={{ color: theme.soft }}>
+              <div className="truncate text-xs" style={{ color: theme.soft }}>
                 {s.label}
               </div>
-              <div className="truncate font-glaze-display text-[17px] font-semibold tabular-nums" style={{ color: theme.ink }}>
+              <div className="truncate font-glaze-display text-base font-semibold tabular-nums" style={{ color: theme.ink }}>
                 {s.value}
               </div>
             </div>
@@ -220,7 +220,7 @@ export function ProfileCard({
         <div className="flex flex-wrap items-center gap-1.5">
           {location && (
             <span
-              className="inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 text-[12px] font-medium"
+              className="inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 text-xs font-medium"
               style={{ backgroundColor: chipBg, color: theme.soft }}
             >
               <MapPin size={14} weight="fill" />
@@ -230,7 +230,7 @@ export function ProfileCard({
           {tags.slice(0, 3).map((tag) => (
             <span
               key={tag}
-              className="inline-flex items-center rounded-full px-2.5 py-0.5 text-[12px] font-semibold"
+              className="inline-flex items-center rounded-full px-2.5 py-0.5 text-xs font-medium"
               style={{ backgroundColor: chipBg, color: theme.ink }}
             >
               {tag}

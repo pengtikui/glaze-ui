@@ -166,11 +166,11 @@ export function TeamMembersBlock({
       <Tile tone="white" className="gap-4 p-6">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div>
-            <h3 className="m-0 font-glaze-display text-[22px] leading-[28px] font-semibold text-glaze-sky-900">
+            <h3 className="m-0 font-glaze-display text-xl font-semibold text-glaze-sky-900">
               {title}
             </h3>
             {subtitle && (
-              <p className="m-0 mt-0.5 text-[14px] leading-[20px] text-glaze-n600">{subtitle}</p>
+              <p className="m-0 mt-0.5 text-sm text-glaze-n600">{subtitle}</p>
             )}
           </div>
           <div className="flex flex-wrap items-center gap-2">
@@ -211,7 +211,7 @@ export function TeamMembersBlock({
                       <Avatar hue={m.hue} size="sm"><AvatarFallback>{m.initials}</AvatarFallback></Avatar>
                       <div className="flex flex-col">
                         <span className="font-semibold text-glaze-n900">{m.name}</span>
-                        <span className="text-[12px] text-glaze-n600">{m.email}</span>
+                        <span className="text-xs text-glaze-n600">{m.email}</span>
                       </div>
                     </div>
                   </TableCell>
@@ -257,7 +257,7 @@ export function TeamMembersBlock({
                   <TableCell>
                     <StatusPill status={m.status} size="sm">{m.statusLabel}</StatusPill>
                   </TableCell>
-                  <TableCell className="text-right text-[14px] leading-[20px] text-glaze-n600">
+                  <TableCell className="text-right text-sm text-glaze-n600">
                     {m.lastActive}
                   </TableCell>
                 </TableRow>

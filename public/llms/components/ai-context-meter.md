@@ -80,7 +80,7 @@ Extends: `React.ComponentProps<typeof BasePopover.Trigger>`
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
-| `hue?` | `Hue` | `'periwinkle'` | Color of the current model |
+| `hue?` | `Hue` | `'accent'` | Color of the current model |
 | `surface?` | `'soft' \| 'white'` | `'soft'` | — |
 
 ### AiModelSelectorContent
@@ -198,7 +198,7 @@ interface AiContextMeterContextValue {
 const AiContextMeterContext = React.createContext<AiContextMeterContextValue>({
   usage: { usedTokens: 0, maxTokens: 1 },
   pct: 0,
-  ringColor: HUE_PALETTES.periwinkle[500],
+  ringColor: HUE_PALETTES.accent[500],
 })
 
 export function AiContextMeter({ usage, ...props }: AiContextMeterProps) {
@@ -208,7 +208,7 @@ export function AiContextMeter({ usage, ...props }: AiContextMeterProps) {
       ? SEMANTIC_TOKENS.error.dot
       : pct >= 65
         ? SEMANTIC_TOKENS.warning.dot
-        : HUE_PALETTES.periwinkle[500]
+        : HUE_PALETTES.accent[500]
   const value = React.useMemo(() => ({ usage, pct, ringColor }), [usage, pct, ringColor])
 
   return (
@@ -240,7 +240,7 @@ export function AiContextMeterTrigger({
       <BasePopover.Trigger
         data-slot="ai-context-meter-trigger"
         className={cn(
-          'inline-flex h-8 cursor-pointer items-center gap-1.5 rounded-full px-3 text-[12px] font-semibold text-glaze-n900 outline-none transition-colors',
+          'inline-flex h-8 cursor-pointer items-center gap-1.5 rounded-full px-3 text-xs font-medium text-glaze-n900 outline-none transition-colors',
           SURFACE_CLASS[surface],
           className,
         )}
@@ -300,14 +300,14 @@ export function AiContextMeterHeader({ className, ...props }: React.ComponentPro
   return (
     <div data-slot="ai-context-meter-header" className={cn('flex flex-col gap-1', className)} {...props}>
       <div className="flex items-center justify-between gap-2">
-        <span className="font-glaze-display text-[14px] font-semibold text-glaze-n900">
+        <span className="font-glaze-display text-sm font-semibold text-glaze-n900">
           上下文用量
         </span>
-        <span className="font-glaze-mono text-[12px] font-semibold" style={{ color: ringColor }}>
+        <span className="font-glaze-mono text-xs font-medium" style={{ color: ringColor }}>
           {pct}%
         </span>
       </div>
-      <div className="flex items-baseline justify-between text-[12px] text-glaze-n600">
+      <div className="flex items-baseline justify-between text-xs text-glaze-n600">
         <span>
           {formatCompactTokens(usage.usedTokens)} / {formatCompactTokens(usage.maxTokens)} tokens
         </span>
@@ -328,7 +328,7 @@ export function AiContextMeterBreakdown({ className, ...props }: React.Component
     { label: '输入', value: usage.inputTokens, color: HUE_PALETTES.sky[500] },
     { label: '缓存命中', value: usage.cachedTokens, color: HUE_PALETTES.mint[500] },
     { label: '推理', value: usage.reasoningTokens, color: HUE_PALETTES.lilac[500] },
-    { label: '输出', value: usage.outputTokens, color: HUE_PALETTES.periwinkle[500] },
+    { label: '输出', value: usage.outputTokens, color: HUE_PALETTES.accent[500] },
   ].filter((s): s is { label: string; value: number; color: string } => Boolean(s.value))
   if (segments.length === 0) return null
   const total = segments.reduce((sum, s) => sum + s.value, 0)
@@ -365,7 +365,7 @@ export function AiContextMeterDetails({ className, ...props }: React.ComponentPr
     <div
       data-slot="ai-context-meter-details"
       className={cn(
-        'mt-3 flex flex-col gap-1.5 border-t border-glaze-n150 pt-2.5 text-[12px]',
+        'mt-3 flex flex-col gap-1.5 border-t border-glaze-n150 pt-2.5 text-xs',
         className,
       )}
       {...props}
@@ -461,7 +461,7 @@ export interface AiModelSelectorTriggerProps
 
 /** Put the current model name in children. */
 export function AiModelSelectorTrigger({
-  hue = 'periwinkle',
+  hue = 'accent',
   surface = 'soft',
   className,
   children,
@@ -473,7 +473,7 @@ export function AiModelSelectorTrigger({
       <BasePopover.Trigger
         data-slot="ai-model-selector-trigger"
         className={cn(
-          'inline-flex h-8 cursor-pointer items-center gap-1.5 rounded-full px-3 text-[12px] font-semibold text-glaze-n900 outline-none transition-colors data-popup-open:ring-2 data-popup-open:ring-glaze-periwinkle-500',
+          'inline-flex h-8 cursor-pointer items-center gap-1.5 rounded-full px-3 text-xs font-medium text-glaze-n900 outline-none transition-colors data-popup-open:ring-2 data-popup-open:ring-glaze-accent-500',
           SURFACE_CLASS[surface],
           className,
         )}
@@ -526,7 +526,7 @@ export function AiModelSelectorLabel({ className, ...props }: React.ComponentPro
     <div
       data-slot="ai-model-selector-label"
       className={cn(
-        'px-2.5 pt-1 pb-0.5 text-[12px] font-semibold tracking-[0.04em] text-glaze-n600 uppercase',
+        'px-2.5 pt-1 pb-0.5 text-xs font-medium tracking-wide text-glaze-n600 uppercase',
         className,
       )}
       {...props}
@@ -547,7 +547,7 @@ export function AiModelSelectorItem({
 }: AiModelSelectorItemProps) {
   const { value, select } = React.useContext(AiModelSelectorContext)
   const selected = model.id === value
-  const palette = HUE_PALETTES[model.hue ?? 'periwinkle']
+  const palette = HUE_PALETTES[model.hue ?? 'accent']
 
   return (
     <button
@@ -560,7 +560,7 @@ export function AiModelSelectorItem({
       }}
       className={cn(
         'flex w-full cursor-pointer items-start justify-between gap-2.5 rounded-item px-2.5 py-2 text-left transition-colors outline-none',
-        selected ? 'bg-glaze-periwinkle-50' : 'hover:bg-glaze-n25',
+        selected ? 'bg-glaze-accent-50' : 'hover:bg-glaze-n25',
         className,
       )}
       {...props}
@@ -578,29 +578,29 @@ export function AiModelSelectorItem({
         </span>
         <div className="min-w-0">
           <div className="flex items-center gap-1.5">
-            <span className="truncate text-[14px] font-bold text-glaze-n900">{model.name}</span>
+            <span className="truncate text-sm font-semibold text-glaze-n900">{model.name}</span>
             {model.tag && (
               <span
-                className="rounded-full px-1.5 py-0.5 text-[12px] font-semibold"
+                className="rounded-full px-1.5 py-0.5 text-xs font-medium"
                 style={{ backgroundColor: palette[100], color: palette[700] }}
               >
                 {model.tag}
               </span>
             )}
           </div>
-          <div className="mt-0.5 flex items-center gap-1.5 text-[12px] text-glaze-n600">
+          <div className="mt-0.5 flex items-center gap-1.5 text-xs text-glaze-n600">
             <span>{model.provider}</span>
             {model.contextWindow && <span>· {model.contextWindow}</span>}
           </div>
           {model.description && (
-            <div className="mt-0.5 line-clamp-1 text-[12px] text-glaze-n600">
+            <div className="mt-0.5 line-clamp-1 text-xs text-glaze-n600">
               {model.description}
             </div>
           )}
         </div>
       </div>
       {selected && (
-        <Check size={15} weight="bold" className="mt-1 shrink-0 text-glaze-periwinkle-700" />
+        <Check size={15} weight="bold" className="mt-1 shrink-0 text-glaze-accent-700" />
       )}
     </button>
   )

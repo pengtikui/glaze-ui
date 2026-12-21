@@ -67,9 +67,9 @@ export function QuickFormCard({
     <Tile size={size} tone={tone} className={cn('justify-between gap-3', className)} data-slot="quick-form-card" {...props}>
       <div className="flex items-start justify-between gap-2">
         <div>
-          <div className="font-glaze-display text-[22px] font-semibold">{title}</div>
+          <div className="font-glaze-display text-xl font-semibold">{title}</div>
           {subtitle && (
-            <div className="mt-0.5 text-[12px]" style={{ color: theme.soft }}>
+            <div className="mt-0.5 text-xs" style={{ color: theme.soft }}>
               {subtitle}
             </div>
           )}

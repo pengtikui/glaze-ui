@@ -39,7 +39,7 @@ export function ComponentPreview({
             type="button"
             onClick={() => setTab('preview')}
             className={cn(
-              'inline-flex cursor-pointer items-center gap-1.5 rounded-full px-3.5 py-1.5 text-[12px] font-semibold transition-colors',
+              'inline-flex cursor-pointer items-center gap-1.5 rounded-full px-3.5 py-1.5 text-xs font-medium transition-colors',
               tab === 'preview'
                 ? 'bg-glaze-n0 text-glaze-n900 shadow-[0_1px_2px_rgba(16,24,40,0.08)]'
                 : 'text-glaze-n700 hover:text-glaze-n900',
@@ -52,7 +52,7 @@ export function ComponentPreview({
             type="button"
             onClick={() => setTab('code')}
             className={cn(
-              'inline-flex cursor-pointer items-center gap-1.5 rounded-full px-3.5 py-1.5 text-[12px] font-semibold transition-colors',
+              'inline-flex cursor-pointer items-center gap-1.5 rounded-full px-3.5 py-1.5 text-xs font-medium transition-colors',
               tab === 'code'
                 ? 'bg-glaze-n0 text-glaze-n900 shadow-[0_1px_2px_rgba(16,24,40,0.08)]'
                 : 'text-glaze-n700 hover:text-glaze-n900',
@@ -68,7 +68,7 @@ export function ComponentPreview({
             type="button"
             onClick={() => setMountKey((k) => k + 1)}
             title={ui.common.reset}
-            className="inline-flex cursor-pointer items-center gap-1 rounded-full bg-glaze-n0 px-3 py-1.5 text-[12px] font-medium text-glaze-n700 transition-colors hover:bg-glaze-n100 hover:text-glaze-n900"
+            className="inline-flex cursor-pointer items-center gap-1 rounded-full bg-glaze-n0 px-3 py-1.5 text-xs font-medium text-glaze-n700 transition-colors hover:bg-glaze-n100 hover:text-glaze-n900"
           >
             <ArrowsClockwise size={13} />
             <span>{ui.common.reset}</span>

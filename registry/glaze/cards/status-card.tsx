@@ -29,14 +29,14 @@ export function StatusCard({
   return (
     <Tile size={size} tone={tone} onClick={onClick} interactive={Boolean(onClick)} data-slot="status-card" className={className} {...props}>
       <StatusDot status={status} mode={animated ? 'ripple' : 'static'} size="lg" className="absolute right-6.5 top-7" />
-      <span className="truncate pr-6 text-[14px] font-medium" style={{ color: theme.soft }}>
+      <span className="truncate pr-6 text-sm font-medium" style={{ color: theme.soft }}>
         {label}
       </span>
       <span className="flex min-w-0 flex-col gap-1">
-        <span className="truncate font-glaze-display text-[48px] leading-[50px] font-bold">
+        <span className="truncate font-glaze-display text-5xl leading-12.5 font-bold">
           {statusText}
         </span>
-        <span className="truncate text-[14px]" style={{ color: theme.soft }}>
+        <span className="truncate text-sm" style={{ color: theme.soft }}>
           {description}
         </span>
       </span>

@@ -101,7 +101,7 @@ export function DataTableCard({
                 size="sm"
                 className="flex-1"
               />
-              <span className="w-9 text-right text-[14px] tabular-nums text-(--tile-soft)">
+              <span className="w-9 text-right text-sm tabular-nums text-(--tile-soft)">
                 {ctx.getValue()}%
               </span>
             </span>

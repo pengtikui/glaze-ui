@@ -95,7 +95,7 @@ export function TopologyInspectorTitle({ className, ...props }: React.ComponentP
     <h3
       data-slot="topology-inspector-title"
       className={cn(
-        'm-0 truncate font-glaze-display text-[17px] font-semibold text-glaze-n900',
+        'm-0 truncate font-glaze-display text-base font-semibold text-glaze-n900',
         className,
       )}
       {...props}
@@ -107,7 +107,7 @@ export function TopologyInspectorDescription({ className, ...props }: React.Comp
   return (
     <p
       data-slot="topology-inspector-description"
-      className={cn('m-0 mt-0.5 truncate font-glaze-mono text-[12px] text-glaze-n600', className)}
+      className={cn('m-0 mt-0.5 truncate font-glaze-mono text-xs text-glaze-n600', className)}
       {...props}
     />
   )
@@ -167,7 +167,7 @@ export function TopologyInspectorLabel({ className, ...props }: React.ComponentP
   return (
     <span
       data-slot="topology-inspector-label"
-      className={cn('text-[12px] font-semibold text-glaze-n600', className)}
+      className={cn('text-xs font-medium text-glaze-n600', className)}
       {...props}
     />
   )
@@ -204,9 +204,9 @@ export function TopologyInspectorMetric({
       className={cn('rounded-control bg-glaze-n25 p-3', className)}
       {...props}
     >
-      <span className="block text-[12px] font-medium text-glaze-n600">{label}</span>
+      <span className="block text-xs font-medium text-glaze-n600">{label}</span>
       <span
-        className="mt-0.5 block font-glaze-mono text-[15px] font-bold"
+        className="mt-0.5 block font-glaze-mono text-base font-semibold"
         style={{ color: status ? SEMANTIC_TOKENS[status].ink : 'var(--glaze-n900)' }}
       >
         {value}
@@ -280,7 +280,7 @@ function EdgeView({
         <div className="flex items-center justify-between">
           <StatusPill status={status}>{statusText(status)}</StatusPill>
           {d?.utilization !== undefined && (
-            <span className="font-glaze-mono text-[12px] font-semibold text-glaze-n700">
+            <span className="font-glaze-mono text-xs font-medium text-glaze-n700">
               负载 {d.utilization}%
             </span>
           )}
@@ -294,11 +294,11 @@ function EdgeView({
                 className="bg-glaze-n0"
                 onClick={() => onSelect?.({ type: 'node', id: src.id })}
               >
-                <span className="inline-flex min-w-0 items-center gap-2 text-[14px] font-semibold text-glaze-n900">
+                <span className="inline-flex min-w-0 items-center gap-2 text-sm font-semibold text-glaze-n900">
                   <ArrowRight size={14} className="shrink-0 text-glaze-sky-500" />
                   <span className="truncate">{src.data.label}</span>
                 </span>
-                <span className="shrink-0 text-[12px] text-glaze-n600">源端</span>
+                <span className="shrink-0 text-xs text-glaze-n600">源端</span>
               </TopologyInspectorItem>
             )}
             {tgt && (
@@ -306,11 +306,11 @@ function EdgeView({
                 className="bg-glaze-n0"
                 onClick={() => onSelect?.({ type: 'node', id: tgt.id })}
               >
-                <span className="inline-flex min-w-0 items-center gap-2 text-[14px] font-semibold text-glaze-n900">
-                  <ArrowLeft size={14} className="shrink-0 text-glaze-periwinkle-500" />
+                <span className="inline-flex min-w-0 items-center gap-2 text-sm font-semibold text-glaze-n900">
+                  <ArrowLeft size={14} className="shrink-0 text-glaze-accent-500" />
                   <span className="truncate">{tgt.data.label}</span>
                 </span>
-                <span className="shrink-0 text-[12px] text-glaze-n600">目标</span>
+                <span className="shrink-0 text-xs text-glaze-n600">目标</span>
               </TopologyInspectorItem>
             )}
           </div>
@@ -331,7 +331,7 @@ function EdgeView({
 
         {d?.series && d.series.length > 1 && (
           <div className="rounded-inner bg-glaze-n25 p-3.5">
-            <div className="mb-2 flex items-center justify-between text-[12px]">
+            <div className="mb-2 flex items-center justify-between text-xs">
               <span className="font-semibold text-glaze-n700">吞吐趋势</span>
               <Pulse size={14} className="text-glaze-sky-500" />
             </div>
@@ -340,7 +340,7 @@ function EdgeView({
         )}
 
         {d?.description && (
-          <p className="m-0 text-[14px] leading-5 text-glaze-n700">{d.description}</p>
+          <p className="m-0 text-sm text-glaze-n700">{d.description}</p>
         )}
       </TopologyInspectorBody>
     </>
@@ -380,7 +380,7 @@ function GroupView({
               {summaryLabel}
             </StatusPill>
           </div>
-          <TopologyInspectorTitle className="mt-2 text-[17px]">{node.data.label}</TopologyInspectorTitle>
+          <TopologyInspectorTitle className="mt-2 text-base">{node.data.label}</TopologyInspectorTitle>
           {node.data.subtitle && (
             <TopologyInspectorDescription className="whitespace-normal">
               {node.data.subtitle}
@@ -391,7 +391,7 @@ function GroupView({
       </TopologyInspectorHeader>
 
       <TopologyInspectorBody className="gap-3">
-        <span className="text-[12px] font-semibold text-glaze-n700">
+        <span className="text-xs font-medium text-glaze-n700">
           区域内节点（{members.length}）
         </span>
         <div className="flex flex-col gap-1.5">
@@ -404,11 +404,11 @@ function GroupView({
                 onClick={() => onSelect?.({ type: 'node', id: child.id })}
               >
                 <div className="min-w-0">
-                  <div className="truncate text-[14px] font-semibold text-glaze-n900">
+                  <div className="truncate text-sm font-semibold text-glaze-n900">
                     {child.data.label}
                   </div>
                   {(child.data.subtitle || child.data.address) && (
-                    <div className="truncate font-glaze-mono text-[12px] text-glaze-n600">
+                    <div className="truncate font-glaze-mono text-xs text-glaze-n600">
                       {child.data.subtitle ?? child.data.address}
                     </div>
                   )}
@@ -452,20 +452,20 @@ function HopList({
         return (
           <TopologyInspectorItem
             key={edge.id}
-            className={downstream ? 'hover:bg-glaze-periwinkle-50' : undefined}
+            className={downstream ? 'hover:bg-glaze-accent-50' : undefined}
             onClick={() => onSelect?.({ type: 'node', id: peer.id })}
           >
-            <span className="inline-flex min-w-0 items-center gap-2 text-[12px] font-semibold text-glaze-n900">
+            <span className="inline-flex min-w-0 items-center gap-2 text-xs font-medium text-glaze-n900">
               <ArrowRight
                 size={14}
                 className={cn(
                   'shrink-0',
-                  downstream ? 'text-glaze-periwinkle-500' : 'text-glaze-sky-500',
+                  downstream ? 'text-glaze-accent-500' : 'text-glaze-sky-500',
                 )}
               />
               <span className="truncate">{peer.data.label}</span>
             </span>
-            <span className="inline-flex shrink-0 items-center gap-1.5 font-glaze-mono text-[12px] text-glaze-n600">
+            <span className="inline-flex shrink-0 items-center gap-1.5 font-glaze-mono text-xs text-glaze-n600">
               {edge.data?.latency ?? edge.data?.bandwidth ?? edge.data?.protocol}
               <StatusDot status={eStatus} size="sm" />
             </span>
@@ -527,14 +527,14 @@ function NodeView({
             {d.layer ?? kindMeta.label}
           </HueTag>
           {d.location && (
-            <span className="rounded-full bg-glaze-n50 px-2 py-0.5 font-glaze-mono text-[12px] font-medium text-glaze-n700">
+            <span className="rounded-full bg-glaze-n50 px-2 py-0.5 font-glaze-mono text-xs font-medium text-glaze-n700">
               {d.location}
             </span>
           )}
         </div>
 
         {d.description && (
-          <p className="m-0 text-[14px] leading-5 text-glaze-n700">{d.description}</p>
+          <p className="m-0 text-sm text-glaze-n700">{d.description}</p>
         )}
 
         {d.metrics && d.metrics.length > 0 && (
@@ -547,9 +547,9 @@ function NodeView({
 
         {d.series && d.series.length > 1 && (
           <div className="rounded-inner bg-glaze-n25 p-3.5">
-            <div className="mb-2 flex items-center justify-between text-[12px]">
+            <div className="mb-2 flex items-center justify-between text-xs">
               <span className="font-semibold text-glaze-n700">{d.seriesLabel ?? '负载趋势'}</span>
-              <span className="font-glaze-mono text-[12px] text-glaze-n600">
+              <span className="font-glaze-mono text-xs text-glaze-n600">
                 {d.series[d.series.length - 1]}
                 {d.seriesUnit ?? ''}
               </span>
@@ -596,11 +596,11 @@ function NodeView({
             <TopologyInspectorLabel>最近事件</TopologyInspectorLabel>
             <div className="flex flex-col gap-1.5 rounded-inner bg-glaze-n25 p-3">
               {d.events.map((ev) => (
-                <div key={ev.id} className="flex items-start gap-2 text-[12px]">
+                <div key={ev.id} className="flex items-start gap-2 text-xs">
                   <StatusDot status={ev.status} size="sm" className="mt-1 shrink-0" />
                   <div className="min-w-0 flex-1">
                     <span className="block text-glaze-n900">{ev.message}</span>
-                    <span className="font-glaze-mono text-[12px] text-glaze-n600">{ev.time}</span>
+                    <span className="font-glaze-mono text-xs text-glaze-n600">{ev.time}</span>
                   </div>
                 </div>
               ))}

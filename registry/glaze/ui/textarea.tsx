@@ -12,7 +12,7 @@ export function Textarea({ surface = 'soft', className, ...props }: TextareaProp
     <textarea
       data-slot="textarea"
       className={cn(
-        'min-h-24 w-full resize-y px-4 py-3 text-[14px] text-glaze-n900 placeholder:text-glaze-n500',
+        'min-h-24 w-full resize-y px-4 py-3 text-sm text-glaze-n900 placeholder:text-glaze-n500',
         BOX_CONTROL,
         surface === 'white' ? CONTROL_WHITE : CONTROL_SOFT,
         'aria-invalid:ring-2 aria-invalid:ring-inset aria-invalid:ring-glaze-coral-500',

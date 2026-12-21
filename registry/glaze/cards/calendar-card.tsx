@@ -29,6 +29,7 @@ const TONE_TO_ACCENT: Partial<Record<TileTone, Hue | 'ink'>> = {
   lemon: 'lemon',
   aqua: 'aqua',
   periwinkle: 'periwinkle',
+  accent: 'accent',
   coral: 'coral',
   'sky-dark': 'sky',
   'lilac-dark': 'lilac',
@@ -60,10 +61,10 @@ export function CalendarCard({
   return (
     <Tile size={size} tone={tone} className={cn('justify-between gap-2 py-5 px-6', className)} data-slot="calendar-card" {...tileProps}>
       <div className="flex items-center justify-between gap-2">
-        <span className="font-glaze-display text-[17px] font-semibold">
+        <span className="font-glaze-display text-base font-semibold">
           {title}
         </span>
-        <span className="text-[12px] font-semibold" style={{ color: theme.soft }}>
+        <span className="text-xs font-medium" style={{ color: theme.soft }}>
           {selected
             ? `${selected.getFullYear()} 年 ${selected.getMonth() + 1} 月 ${selected.getDate()} 日`
             : `${month.getFullYear()} 年 ${month.getMonth() + 1} 月`}

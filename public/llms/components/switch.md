@@ -100,7 +100,7 @@ export function Switch({
         className={cn(
           'group relative inline-flex shrink-0 cursor-pointer items-center justify-start rounded-full bg-glaze-n100 p-0.75 outline-none data-checked:bg-(--switch-active-bg)',
           'transition-colors duration-200 ease-[cubic-bezier(0.22,1,0.36,1)]',
-          'focus-visible:ring-2 focus-visible:ring-glaze-periwinkle-500 focus-visible:ring-offset-2',
+          'focus-visible:ring-2 focus-visible:ring-glaze-accent-500 focus-visible:ring-offset-2',
           'data-disabled:cursor-not-allowed data-disabled:opacity-45',
           size === 'sm' ? 'h-6 w-10' : 'h-7 w-12',
           className,

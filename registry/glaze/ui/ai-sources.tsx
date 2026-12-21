@@ -30,6 +30,7 @@ const CITATION_HUE: Record<Hue, string> = {
   lemon: 'bg-glaze-lemon-100 text-glaze-lemon-700',
   aqua: 'bg-glaze-aqua-100 text-glaze-aqua-700',
   periwinkle: 'bg-glaze-periwinkle-100 text-glaze-periwinkle-700',
+  accent: 'bg-glaze-accent-100 text-glaze-accent-700',
   coral: 'bg-glaze-coral-100 text-glaze-coral-700',
 }
 
@@ -72,7 +73,7 @@ export function AiSourcesTrigger({ count, className, children, ...props }: AiSou
         <span className="inline-flex h-6 w-6 items-center justify-center rounded-full bg-glaze-sky-100 text-glaze-sky-700">
           <BookOpen size={14} weight="duotone" />
         </span>
-        <span className="text-[12px] font-semibold text-glaze-n900">
+        <span className="text-xs font-medium text-glaze-n900">
           {children ?? `${count ?? 0} 个来源`}
         </span>
       </div>
@@ -140,14 +141,14 @@ export function AiSourceItem({
           >
             <Globe size={14} weight="bold" />
           </span>
-          <span className="truncate font-glaze-mono text-[12px] font-semibold text-glaze-n600">
+          <span className="truncate font-glaze-mono text-xs font-medium text-glaze-n600">
             {domain ?? hostnameOf(href)}
           </span>
         </div>
         <div className="flex shrink-0 items-center gap-1">
           {score !== undefined && (
             <span
-              className="rounded-full px-1.5 py-0.5 font-glaze-mono text-[12px] font-semibold"
+              className="rounded-full px-1.5 py-0.5 font-glaze-mono text-xs font-medium"
               style={{ backgroundColor: palette[50], color: palette[700] }}
             >
               {Math.round(score * 100)}%
@@ -160,9 +161,9 @@ export function AiSourceItem({
           />
         </div>
       </div>
-      <div className="line-clamp-1 text-[14px] font-bold text-glaze-n900">{title}</div>
+      <div className="line-clamp-1 text-sm font-semibold text-glaze-n900">{title}</div>
       {snippet && (
-        <p className="m-0 line-clamp-2 text-[12px] leading-relaxed text-glaze-n600">{snippet}</p>
+        <p className="m-0 line-clamp-2 text-xs leading-relaxed text-glaze-n600">{snippet}</p>
       )}
     </a>
   )
@@ -186,7 +187,7 @@ export function AiInlineCitation({
   href,
   domain,
   snippet,
-  hue = 'periwinkle',
+  hue = 'accent',
   className,
   ...props
 }: AiInlineCitationProps) {
@@ -203,7 +204,7 @@ export function AiInlineCitation({
           target="_blank"
           rel="noopener noreferrer"
           className={cn(
-            'mx-0.5 inline-flex h-5 min-w-5 items-center justify-center rounded-full px-1.5 align-baseline font-glaze-mono text-[12px] leading-4 font-semibold no-underline transition-opacity hover:opacity-80',
+            'mx-0.5 inline-flex h-5 min-w-5 items-center justify-center rounded-full px-1.5 align-baseline font-glaze-mono text-xs font-medium no-underline transition-opacity hover:opacity-80',
             CITATION_HUE[hue],
             className,
           )}
@@ -221,7 +222,7 @@ export function AiInlineCitation({
             <div className="flex flex-col gap-1.5">
               <div className="flex items-center justify-between gap-2">
                 <span
-                  className="rounded-full px-2 py-0.5 font-glaze-mono text-[12px] font-semibold"
+                  className="rounded-full px-2 py-0.5 font-glaze-mono text-xs font-medium"
                   style={{ backgroundColor: palette[50], color: palette[700] }}
                 >
                   {domain ?? hostnameOf(href)}
@@ -230,15 +231,15 @@ export function AiInlineCitation({
                   href={href}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-0.5 text-[12px] font-semibold text-glaze-periwinkle-700 no-underline hover:underline"
+                  className="inline-flex items-center gap-0.5 text-xs font-medium text-glaze-accent-700 no-underline hover:underline"
                 >
                   <span>查看</span>
                   <ArrowUpRight size={14} weight="bold" />
                 </a>
               </div>
-              <div className="text-[14px] font-bold text-glaze-n900">{title}</div>
+              <div className="text-sm font-semibold text-glaze-n900">{title}</div>
               {snippet && (
-                <p className="m-0 text-[12px] leading-relaxed text-glaze-n600">{snippet}</p>
+                <p className="m-0 text-xs leading-relaxed text-glaze-n600">{snippet}</p>
               )}
             </div>
           </BasePreviewCard.Popup>

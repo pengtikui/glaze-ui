@@ -479,7 +479,7 @@ function ToastViewport({
                   {toast.title && (
                     <BaseToast.Title
                       data-slot="toast-title"
-                      className="text-[14px] font-bold leading-snug text-glaze-n900"
+                      className="text-sm font-semibold leading-snug text-glaze-n900"
                     >
                       {toast.title}
                     </BaseToast.Title>
@@ -488,7 +488,7 @@ function ToastViewport({
                     <BaseToast.Description
                       data-slot="toast-description"
                       className={cn(
-                        'text-[12px] leading-relaxed text-glaze-n600',
+                        'text-xs leading-relaxed text-glaze-n600',
                         toast.title && 'mt-0.5',
                       )}
                     >
@@ -504,7 +504,7 @@ function ToastViewport({
                         if (toast.data?.closeOnAction !== false) close(toast.id)
                       }}
                       className={cn(
-                        'mt-2 inline-flex cursor-pointer items-center rounded-full bg-glaze-n50 px-3 py-1 text-[12px] font-semibold text-glaze-n900 hover:bg-glaze-n100',
+                        'mt-2 inline-flex cursor-pointer items-center rounded-full bg-glaze-n50 px-3 py-1 text-xs font-medium text-glaze-n900 hover:bg-glaze-n100',
                         PRESS_CLASS,
                       )}
                     />
@@ -574,12 +574,12 @@ function AnchoredToastViewport({ className }: { className?: string }) {
                   </span>
                   <div className="min-w-0 flex-1">
                     {toast.title && (
-                      <BaseToast.Title data-slot="toast-title" className="text-[14px] font-bold leading-snug text-glaze-n900">
+                      <BaseToast.Title data-slot="toast-title" className="text-sm font-semibold leading-snug text-glaze-n900">
                         {toast.title}
                       </BaseToast.Title>
                     )}
                     {toast.description && (
-                      <BaseToast.Description data-slot="toast-description" className="mt-0.5 text-[12px] leading-snug text-glaze-n600">
+                      <BaseToast.Description data-slot="toast-description" className="mt-0.5 text-xs leading-snug text-glaze-n600">
                         {toast.description}
                       </BaseToast.Description>
                     )}
@@ -593,7 +593,7 @@ function AnchoredToastViewport({ className }: { className?: string }) {
                         if (toast.data?.closeOnAction !== false) close(toast.id)
                       }}
                       className={cn(
-                        'inline-flex shrink-0 cursor-pointer items-center rounded-full bg-glaze-n50 px-2.5 py-1 text-[12px] font-semibold text-glaze-n900 hover:bg-glaze-n100',
+                        'inline-flex shrink-0 cursor-pointer items-center rounded-full bg-glaze-n50 px-2.5 py-1 text-xs font-medium text-glaze-n900 hover:bg-glaze-n100',
                         PRESS_CLASS,
                       )}
                     />

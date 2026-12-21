@@ -5,7 +5,7 @@ import { cn } from 'cn'
 import {
   CONTROL_SOFT,
   CONTROL_WHITE,
-  PILL_CONTROL,
+  FIELD_CONTROL,
   POPUP_SURFACE,
   POPUP_TRANSITION_CLASS,
 } from '@/lib/motion'
@@ -32,10 +32,10 @@ export function SelectTrigger({
       data-slot="select-trigger"
       data-size={size}
       className={cn(
-        'inline-flex w-full cursor-pointer items-center justify-between gap-2 px-4 text-glaze-n900',
-        PILL_CONTROL,
+        'inline-flex w-full cursor-pointer items-center justify-between gap-2 px-3.5 text-glaze-n900',
+        FIELD_CONTROL,
         surface === 'white' ? CONTROL_WHITE : CONTROL_SOFT,
-        size === 'sm' ? 'h-9 text-[14px]' : 'h-11 text-[14px]',
+        size === 'sm' ? 'h-8 text-sm' : 'h-10 text-sm',
         'data-disabled:cursor-not-allowed data-disabled:opacity-45',
         'data-invalid:ring-2 data-invalid:ring-inset data-invalid:ring-glaze-coral-500',
         className,
@@ -120,10 +120,10 @@ export function SelectItem({ className, children, description, ...props }: Selec
     <BaseSelect.Item
       data-slot="select-item"
       className={cn(
-        'flex cursor-pointer items-center justify-between gap-3 rounded-item px-3 py-2 text-[14px] text-glaze-n900 select-none outline-none',
+        'flex cursor-pointer items-center justify-between gap-3 rounded-item px-3 py-2 text-sm text-glaze-n900 select-none outline-none',
         'transition-colors duration-150 ease-[cubic-bezier(0.2,0,0,1)]',
         'data-highlighted:bg-glaze-n50',
-        'data-selected:bg-glaze-periwinkle-100/70 data-selected:font-semibold data-selected:text-glaze-periwinkle-900',
+        'data-selected:bg-glaze-accent-100/70 data-selected:font-semibold data-selected:text-glaze-accent-900',
         'data-disabled:pointer-events-none data-disabled:opacity-40',
         className,
       )}
@@ -136,7 +136,7 @@ export function SelectItem({ className, children, description, ...props }: Selec
         {description != null && (
           <span
             data-slot="select-item-description"
-            className="truncate text-[12px] font-normal text-glaze-n600"
+            className="truncate text-xs font-normal text-glaze-n600"
           >
             {description}
           </span>
@@ -144,7 +144,7 @@ export function SelectItem({ className, children, description, ...props }: Selec
       </div>
       <BaseSelect.ItemIndicator
         data-slot="select-item-indicator"
-        className="shrink-0 text-glaze-periwinkle-700"
+        className="shrink-0 text-glaze-accent-700"
       >
         <Check size={15} weight="bold" />
       </BaseSelect.ItemIndicator>
@@ -164,7 +164,7 @@ export function SelectLabel({
     <BaseSelect.GroupLabel
       data-slot="select-label"
       className={cn(
-        'px-3 py-1.5 text-[12px] font-semibold tracking-wide text-glaze-n600 uppercase',
+        'px-3 py-1.5 text-xs font-medium tracking-wide text-glaze-n600 uppercase',
         className,
       )}
       {...props}

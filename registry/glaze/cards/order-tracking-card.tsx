@@ -63,11 +63,11 @@ export function OrderTrackingCard({
         <div className="min-w-0">
           <div className="flex items-center gap-2">
             <Package size={18} weight="bold" className="shrink-0" style={{ color: theme.accent }} />
-            <span className="truncate font-glaze-display text-[17px] font-semibold text-(--tile-ink)">
+            <span className="truncate font-glaze-display text-base font-semibold text-(--tile-ink)">
               {carrier}
             </span>
           </div>
-          <div className="mt-0.5 truncate font-glaze-mono text-[12px] text-(--tile-soft)">
+          <div className="mt-0.5 truncate font-glaze-mono text-xs text-(--tile-soft)">
             {orderNo}
           </div>
         </div>
@@ -119,13 +119,13 @@ export function OrderTrackingCard({
                   )}
                 </span>
                 <span
-                  className="text-[12px] leading-tight font-medium whitespace-nowrap"
+                  className="text-xs leading-tight font-medium whitespace-nowrap"
                   style={{ color: isReached ? theme.ink : theme.soft }}
                 >
                   {step.label}
                 </span>
                 {step.time && (
-                  <span className="font-glaze-mono text-[11px] leading-none whitespace-nowrap tabular-nums text-(--tile-soft)">
+                  <span className="font-glaze-mono text-2xs leading-none whitespace-nowrap tabular-nums text-(--tile-soft)">
                     {step.time}
                   </span>
                 )}
@@ -136,7 +136,7 @@ export function OrderTrackingCard({
       </div>
 
       <div
-        className="flex items-center justify-between gap-2 rounded-control px-3 py-1.5 text-[12px]"
+        className="flex items-center justify-between gap-2 rounded-control px-3 py-1.5 text-xs"
         style={{ backgroundColor: footerBg }}
       >
         <span className="inline-flex items-center gap-1.5 text-(--tile-soft)">

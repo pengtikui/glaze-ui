@@ -85,7 +85,7 @@ export interface ResizableHandleProps extends SeparatorProps {
 export function ResizableHandle({
   withHandle = false,
   variant = 'line',
-  hue = 'periwinkle',
+  hue = 'accent',
   className,
   style,
   children,
@@ -189,7 +189,7 @@ export interface ResizableSeparatorOverlayProps extends SeparatorOverlayProps {
 
 /** Use with ResizablePanelGroup's resizePreviewMode="separator": only a preview line is drawn while dragging; the layout changes on release. */
 export function ResizableSeparatorOverlay({
-  hue = 'periwinkle',
+  hue = 'accent',
   className,
   style,
   ...props

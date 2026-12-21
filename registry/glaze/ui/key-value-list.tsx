@@ -21,7 +21,7 @@ export function KeyValueList({ layout = 'list', className, ...props }: KeyValueL
         data-slot="key-value-list"
         data-layout={layout}
         className={cn(
-          'm-0 w-full text-[14px]',
+          'm-0 w-full text-sm',
           layout === 'grid'
             ? 'grid grid-cols-1 gap-x-6 gap-y-2.5 sm:grid-cols-2'
             : 'flex flex-col divide-y divide-glaze-n50',
@@ -56,7 +56,7 @@ export function KeyValueLabel({ className, style, ...props }: React.ComponentPro
     <dt
       data-slot="key-value-label"
       className={cn(
-        'shrink-0 whitespace-nowrap text-[13px] font-medium',
+        'shrink-0 whitespace-nowrap text-sm font-medium',
         !isTinted && 'text-glaze-n600',
         className,
       )}
@@ -85,7 +85,7 @@ export function KeyValueValue({
       data-slot="key-value-value"
       className={cn(
         'm-0 flex min-w-0 items-center justify-end gap-1.5 text-right font-medium',
-        mono && 'font-glaze-mono text-[13px]',
+        mono && 'font-glaze-mono text-sm',
         className,
       )}
       {...props}
@@ -133,7 +133,7 @@ export function KeyValueSecret({
       className={cn('m-0 flex min-w-0 items-center justify-end gap-1', className)}
       {...props}
     >
-      <span className="truncate font-glaze-mono text-[13px] font-medium">
+      <span className="truncate font-glaze-mono text-sm font-medium">
         {revealed ? value : masked}
       </span>
       <button
@@ -141,7 +141,7 @@ export function KeyValueSecret({
         aria-label={revealed ? '隐藏内容' : '显示内容'}
         onClick={() => setRevealed((v) => !v)}
         className={cn(
-          'inline-flex h-7 w-7 shrink-0 cursor-pointer items-center justify-center rounded-full text-glaze-n500 outline-none hover:bg-glaze-n50 hover:text-glaze-n900 focus-visible:ring-2 focus-visible:ring-glaze-periwinkle-500',
+          'inline-flex h-7 w-7 shrink-0 cursor-pointer items-center justify-center rounded-full text-glaze-n500 outline-none hover:bg-glaze-n50 hover:text-glaze-n900 focus-visible:ring-2 focus-visible:ring-glaze-accent-500',
           PRESS_CLASS,
         )}
       >

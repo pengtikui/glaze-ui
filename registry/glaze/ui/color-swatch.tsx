@@ -118,7 +118,7 @@ export function ColorSwatch({
       className={cn(
         'inline-flex shrink-0 cursor-pointer items-center justify-center rounded-full text-glaze-on-accent outline-none',
         PRESS_CLASS,
-        'focus-visible:ring-2 focus-visible:ring-glaze-periwinkle-500 focus-visible:ring-offset-2',
+        'focus-visible:ring-2 focus-visible:ring-glaze-accent-500 focus-visible:ring-offset-2',
         checked && 'ring-2 ring-glaze-n900 ring-offset-2 ring-offset-glaze-n0',
         SWATCH_SIZE[ctx.size],
         className,

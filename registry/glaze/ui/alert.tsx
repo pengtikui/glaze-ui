@@ -31,6 +31,7 @@ const SOFT_SURFACE: Record<Hue, string> = {
   lemon: 'bg-glaze-lemon-50 text-glaze-lemon-900',
   aqua: 'bg-glaze-aqua-50 text-glaze-aqua-900',
   periwinkle: 'bg-glaze-periwinkle-50 text-glaze-periwinkle-900',
+  accent: 'bg-glaze-accent-50 text-glaze-accent-900',
   coral: 'bg-glaze-coral-50 text-glaze-coral-900',
 }
 
@@ -43,6 +44,7 @@ const TINTED_SURFACE: Record<Hue, string> = {
   lemon: 'bg-glaze-lemon-100 text-glaze-lemon-900',
   aqua: 'bg-glaze-aqua-100 text-glaze-aqua-900',
   periwinkle: 'bg-glaze-periwinkle-100 text-glaze-periwinkle-900',
+  accent: 'bg-glaze-accent-100 text-glaze-accent-900',
   coral: 'bg-glaze-coral-100 text-glaze-coral-900',
 }
 
@@ -74,7 +76,7 @@ export function Alert({
         data-variant={variant}
         role="alert"
         className={cn(
-          'flex w-full items-start gap-3 rounded-inner px-4 py-3.5 text-[14px] leading-5',
+          'flex w-full items-start gap-3 rounded-inner px-4 py-3.5 text-sm',
           resolvedHue
             ? variant === 'tinted'
               ? TINTED_SURFACE[resolvedHue]
@@ -138,7 +140,7 @@ export function AlertTitle({ className, ...props }: React.ComponentProps<'div'>)
   return (
     <div
       data-slot="alert-title"
-      className={cn('font-glaze-display text-[14px] leading-5 font-semibold', className)}
+      className={cn('font-glaze-display text-sm font-semibold', className)}
       {...props}
     />
   )
@@ -149,7 +151,7 @@ export function AlertDescription({ className, style, ...props }: React.Component
   return (
     <div
       data-slot="alert-description"
-      className={cn('text-[13px] leading-relaxed', !hue && 'text-glaze-n700', className)}
+      className={cn('text-sm leading-relaxed', !hue && 'text-glaze-n700', className)}
       style={hue ? { color: HUE_PALETTES[hue][700], ...style } : style}
       {...props}
     />
@@ -178,7 +180,7 @@ export function AlertClose({
       data-slot="alert-close"
       aria-label="关闭提示"
       className={cn(
-        'ml-auto inline-flex h-7 w-7 shrink-0 cursor-pointer items-center justify-center rounded-full opacity-70 outline-none hover:opacity-100 focus-visible:ring-2 focus-visible:ring-glaze-periwinkle-500',
+        'ml-auto inline-flex h-7 w-7 shrink-0 cursor-pointer items-center justify-center rounded-full opacity-70 outline-none hover:opacity-100 focus-visible:ring-2 focus-visible:ring-glaze-accent-500',
         PRESS_CLASS,
         className,
       )}

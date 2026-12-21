@@ -198,8 +198,8 @@ export function RolesPermissionsBlock({
               <ShieldCheck size={18} weight="duotone" />
             </span>
             <div>
-              <h3 className="m-0 font-glaze-display text-[19px] font-semibold">{title}</h3>
-              <p className="m-0 text-[12px] text-glaze-n600">
+              <h3 className="m-0 font-glaze-display text-lg font-semibold">{title}</h3>
+              <p className="m-0 text-xs text-glaze-n600">
                 {subtitle ?? `${roles.length} 个角色 · ${totalMembers} 名成员`}
               </p>
             </div>
@@ -216,7 +216,7 @@ export function RolesPermissionsBlock({
                 }}
               >
                 <span>{role.name}</span>
-                <span className="font-glaze-mono text-[11px] opacity-75">{role.members}</span>
+                <span className="font-glaze-mono text-2xs opacity-75">{role.members}</span>
               </Button>
             ))}
           </div>
@@ -226,7 +226,7 @@ export function RolesPermissionsBlock({
           {permissionGroups.map((group) => (
             <div key={group.group} className="flex flex-col gap-2.5 rounded-inner bg-glaze-n25 p-4">
               <div className="flex items-center justify-between">
-                <span className="text-[13px] font-bold text-glaze-n900">{group.group}</span>
+                <span className="text-sm font-semibold text-glaze-n900">{group.group}</span>
                 <HueTag hue={roleMeta?.hue ?? 'sky'} size="xs">
                   {group.items.filter((i) => currentPerms[i.key]).length} / {group.items.length}
                 </HueTag>
@@ -238,10 +238,10 @@ export function RolesPermissionsBlock({
                     className="flex cursor-pointer items-center justify-between gap-2 rounded-control bg-glaze-n0 px-3 py-2.5"
                   >
                     <div className="min-w-0">
-                      <div className="truncate text-[13px] font-semibold text-glaze-n900">
+                      <div className="truncate text-sm font-medium text-glaze-n900">
                         {perm.label}
                       </div>
-                      <div className="truncate font-glaze-mono text-[11px] text-glaze-n500">
+                      <div className="truncate font-glaze-mono text-2xs text-glaze-n500">
                         {perm.scope}
                       </div>
                     </div>

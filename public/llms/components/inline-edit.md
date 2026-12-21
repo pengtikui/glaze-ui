@@ -239,7 +239,7 @@ export function InlineEditPreview({
         onClick?.(e)
       }}
       className={cn(
-        'group inline-flex max-w-full cursor-pointer items-center gap-1.5 rounded-item px-2 py-1 text-left transition-colors outline-none hover:bg-glaze-n50 focus-visible:ring-2 focus-visible:ring-glaze-periwinkle-500 disabled:pointer-events-none disabled:opacity-50',
+        'group inline-flex max-w-full cursor-pointer items-center gap-1.5 rounded-item px-2 py-1 text-left transition-colors outline-none hover:bg-glaze-n50 focus-visible:ring-2 focus-visible:ring-glaze-accent-500 disabled:pointer-events-none disabled:opacity-50',
         className,
       )}
       {...props}
@@ -304,7 +304,7 @@ export function InlineEditInput({
         onBlur?.(e)
       }}
       className={cn(
-        'min-w-28 rounded-item bg-glaze-n0 px-2 py-1 text-inherit font-inherit ring-2 ring-inset ring-glaze-periwinkle-500 outline-none',
+        'min-w-28 rounded-item bg-glaze-n0 px-2 py-1 text-inherit font-inherit ring-2 ring-inset ring-glaze-accent-500 outline-none',
         className,
       )}
       {...props}

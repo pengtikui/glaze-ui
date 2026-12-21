@@ -132,7 +132,7 @@ export function WealthDashboardPage() {
       <header className="flex flex-col gap-4">
         <div className="flex flex-wrap items-end justify-between gap-4">
           <div className="flex flex-col gap-1.5">
-            <h1 className="m-0 font-glaze-display text-[32px] leading-[36px] font-semibold tracking-[-0.015em] text-glaze-sky-900 sm:text-[38px] sm:leading-[46px]">
+            <h1 className="m-0 font-glaze-display text-3xl font-semibold tracking-tight text-glaze-sky-900 sm:text-4xl sm:leading-11.5">
               我的财富
             </h1>
           </div>
@@ -179,7 +179,7 @@ export function WealthDashboardPage() {
                         </Button>
                       ))}
                     </div>
-                    <p className="m-0 text-[12px] leading-[16px] text-glaze-n600">
+                    <p className="m-0 text-xs text-glaze-n600">
                       {direction === 'in' ? '银行卡余额 ¥128,460.52' : '可取资金 ¥262,130.52'} · 交易日 9:00–16:00 实时到账
                     </p>
                   </form>
@@ -222,7 +222,7 @@ export function WealthDashboardPage() {
           <PortfolioOverviewBlock title="账户与持仓" />
 
           <section className="flex flex-col gap-4">
-            <h2 className="m-0 font-glaze-display text-[22px] leading-[28px] font-semibold text-glaze-sky-900">
+            <h2 className="m-0 font-glaze-display text-xl font-semibold text-glaze-sky-900">
               目标与配置
             </h2>
 
@@ -263,7 +263,7 @@ export function WealthDashboardPage() {
 
               <Tile tone="white" size="w" className="justify-start gap-3">
                 <div className="flex items-center justify-between gap-2">
-                  <span className="text-[17px] leading-[24px] font-bold">定投计划</span>
+                  <span className="text-base font-semibold">定投计划</span>
                   <HueTag hue="mint" size="sm">
                     {activePlans} 个进行中
                   </HueTag>
@@ -275,13 +275,13 @@ export function WealthDashboardPage() {
                       className="flex items-center justify-between gap-3 rounded-control bg-glaze-n25 px-4 py-2.5"
                     >
                       <div className="flex min-w-0 flex-col">
-                        <span className="truncate text-[14px] leading-[20px] font-semibold">{plan.name}</span>
-                        <span className="truncate font-glaze-mono text-[12px] leading-[16px] text-glaze-n600">
+                        <span className="truncate text-sm font-semibold">{plan.name}</span>
+                        <span className="truncate font-glaze-mono text-xs text-glaze-n600">
                           {plan.code} · {plan.cycle} · 下次 {plan.next}
                         </span>
                       </div>
                       <div className="flex shrink-0 items-center gap-3">
-                        <span className="font-glaze-mono text-[14px] leading-[20px] font-bold tabular-nums">{plan.amount}</span>
+                        <span className="font-glaze-mono text-sm font-semibold tabular-nums">{plan.amount}</span>
                         <Switch
                           size="sm"
                           hue="mint"
@@ -303,7 +303,7 @@ export function WealthDashboardPage() {
 
               <Tile tone="lilac" size="w" className="justify-between gap-3">
                 <div className="flex items-center justify-between gap-2">
-                  <span className="text-[14px] leading-[20px] font-medium" style={{ color: RISK_THEME.soft }}>
+                  <span className="text-sm font-medium" style={{ color: RISK_THEME.soft }}>
                     风险匹配
                   </span>
                   <HueTag hue="lilac" tone="solid" size="xs">
@@ -321,8 +321,8 @@ export function WealthDashboardPage() {
                     className="shrink-0"
                   />
                   <div className="flex min-w-0 flex-col gap-1">
-                    <span className="text-[16px] leading-[22px] font-bold">权益仓位 62%</span>
-                    <span className="text-[13px] leading-[18px]" style={{ color: RISK_THEME.soft }}>
+                    <span className="text-base leading-5.5 font-semibold">权益仓位 62%</span>
+                    <span className="text-sm leading-4.5" style={{ color: RISK_THEME.soft }}>
                       上限 70% · 债券与现金占比 38% · 与当前风险等级匹配
                     </span>
                   </div>
@@ -341,7 +341,7 @@ export function WealthDashboardPage() {
         <FinanceTransferFxBlock title="转账与汇兑" />
       )}
 
-      <p className="m-0 text-center text-[12px] leading-[16px] text-glaze-n600">
+      <p className="m-0 text-center text-xs text-glaze-n600">
         模拟数据，不构成投资建议
       </p>
     </div>

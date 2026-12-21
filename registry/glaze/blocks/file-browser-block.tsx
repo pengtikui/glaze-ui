@@ -167,7 +167,7 @@ export function FileBrowserBlock({
                 )}
               </BreadcrumbList>
             </Breadcrumb>
-            {subtitle && <span className="text-[12px] text-glaze-n600">{subtitle}</span>}
+            {subtitle && <span className="text-xs text-glaze-n600">{subtitle}</span>}
           </div>
 
           <div className="flex flex-wrap items-center gap-2">
@@ -276,10 +276,10 @@ export function FileBrowserBlock({
                         />
                       </div>
                       <div className="min-w-0">
-                        <div className="truncate text-[13px] font-semibold text-glaze-n900">
+                        <div className="truncate text-sm font-medium text-glaze-n900">
                           {file.name}
                         </div>
-                        <div className="mt-0.5 text-[12px] text-glaze-n600">
+                        <div className="mt-0.5 text-xs text-glaze-n600">
                           {file.size} · {file.updatedAt}
                         </div>
                       </div>
@@ -305,11 +305,11 @@ export function FileBrowserBlock({
                           aria-label={`选择 ${file.name}`}
                         />
                         {renderIcon(file.kind)}
-                        <span className="truncate text-[13px] font-semibold text-glaze-n900">
+                        <span className="truncate text-sm font-medium text-glaze-n900">
                           {file.name}
                         </span>
                       </div>
-                      <div className="flex shrink-0 items-center gap-3 font-glaze-mono text-[12px] text-glaze-n600">
+                      <div className="flex shrink-0 items-center gap-3 font-glaze-mono text-xs text-glaze-n600">
                         <span>{file.size}</span>
                         <span>{file.updatedAt}</span>
                       </div>

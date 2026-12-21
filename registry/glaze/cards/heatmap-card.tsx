@@ -45,8 +45,8 @@ export function HeatmapCard({
   return (
     <Tile size={size} tone={tone} className={cn('justify-start gap-3 py-5.5', className)} data-slot="heatmap-card" {...props}>
       <div className="flex items-center justify-between gap-2">
-        <span className="text-[17px] font-bold">{title}</span>
-        <span className="flex items-center gap-1 text-[12px] text-(--tile-soft)">
+        <span className="text-base font-semibold">{title}</span>
+        <span className="flex items-center gap-1 text-xs text-(--tile-soft)">
           <span>少</span>
           {levels.map((c, i) => (
             <span key={i} className="h-2.5 w-2.5 rounded-[3px]" style={{ backgroundColor: c }} />

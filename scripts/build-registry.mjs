@@ -126,7 +126,7 @@ function analyzeFileDependencies(code, selfName) {
 
   // Detect glaze.css utility classes that require @glaze/style
   if (
-    /glaze-(grid|size-|popup|dialog-|drawer-|toast-|focus|topology|on-dark|elevated|glass-)|animate-glaze-|font-glaze-|-glaze-[a-z]|var\(--glaze-|rounded-(tile|overlay|inner|control|item|icon)/.test(
+    /glaze-(grid|size-|tile|accent-|popup|dialog-|drawer-|toast-|focus|topology|on-dark|elevated|glass-)|animate-glaze-|font-glaze-|-glaze-[a-z]|var\(--glaze-|rounded-(tile|overlay|inner|control|thumb|item|icon)|text-2xs/.test(
       code,
     )
   ) {
@@ -411,7 +411,7 @@ function buildStylePayload(glazeCss) {
 
   const themeColors = Object.fromEntries(
     Object.keys(light)
-      .filter((k) => !/^glaze-(dur|ease|shadow|glass|e\d)/.test(k))
+      .filter((k) => !/^glaze-(dur|ease|shadow|sheen|glass|e\d)/.test(k))
       .map((k) => [`color-${k}`, `var(--${k})`]),
   )
 
@@ -424,14 +424,20 @@ function buildStylePayload(glazeCss) {
           '"IBM Plex Sans", "Noto Sans SC", -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei UI", system-ui, sans-serif',
         'font-mono':
           '"IBM Plex Mono", ui-monospace, "SF Mono", "Cascadia Code", Menlo, Consolas, "Noto Sans SC", "PingFang SC", monospace',
-        'radius-tile': '28px',
-        'radius-overlay': '20px',
-        'radius-inner': '18px',
-        'radius-control': '14px',
-        'radius-item': '12px',
-        'radius-icon': '10px',
+        'radius-tile': '24px',
+        'radius-overlay': '16px',
+        'radius-inner': '14px',
+        'radius-control': '10px',
+        'radius-thumb': '6px',
+        'radius-item': '8px',
+        'radius-icon': '8px',
+        'text-2xs': '0.6875rem',
+        'text-2xs--line-height': '0.875rem',
         ...themeColors,
+        'shadow-glaze-tile': 'var(--glaze-shadow-tile)',
         'shadow-glaze-subtle': 'var(--glaze-shadow-subtle)',
+        'shadow-glaze-knob': 'var(--glaze-shadow-knob)',
+        'shadow-glaze-button': 'var(--glaze-shadow-button)',
         'shadow-glaze-overlay': 'var(--glaze-shadow-overlay)',
         'shadow-glaze-modal': 'var(--glaze-shadow-modal)',
       },

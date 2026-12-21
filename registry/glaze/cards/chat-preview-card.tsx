@@ -55,7 +55,7 @@ export function ChatPreviewCard({
   return (
     <Tile size={size} tone={tone} className={cn('justify-between gap-3', className)} data-slot="chat-preview-card" {...props}>
       <div className="flex items-center justify-between gap-2">
-        <span className="font-glaze-display text-[17px] font-semibold">{channel}</span>
+        <span className="font-glaze-display text-base font-semibold">{channel}</span>
         <StatusPill status="normal" size="sm">{onlineLabel}</StatusPill>
       </div>
 
@@ -64,14 +64,14 @@ export function ChatPreviewCard({
           {list.slice(-6).map((m, i) => (
             <AiMessage key={i} from={m.mine ? 'user' : 'assistant'}>
               <AiMessageContent
-                className="px-3.5 py-2 text-[14px] leading-snug"
+                className="px-3.5 py-2 text-sm leading-snug"
               >
                 <div>{m.text}</div>
                 <div
                   className={
                     m.mine
-                      ? 'mt-1 text-right text-[12px] text-glaze-n0/65'
-                      : 'mt-1 text-[12px] text-(--tile-soft)'
+                      ? 'mt-1 text-right text-xs text-glaze-n0/65'
+                      : 'mt-1 text-xs text-(--tile-soft)'
                   }
                 >
                   {m.sender} · {m.time}

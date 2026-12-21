@@ -399,11 +399,11 @@ export function AiKnowledgeRagBlock({
     >
       <div className="flex flex-wrap items-end justify-between gap-4">
         <div>
-          <h2 className="m-0 font-glaze-display text-[22px] leading-[28px] font-semibold text-glaze-sky-900">
+          <h2 className="m-0 font-glaze-display text-xl font-semibold text-glaze-sky-900">
             {title}
           </h2>
           {subtitle && (
-            <p className="m-0 mt-1 text-[14px] leading-[20px] text-glaze-n700">{subtitle}</p>
+            <p className="m-0 mt-1 text-sm text-glaze-n700">{subtitle}</p>
           )}
         </div>
 
@@ -452,13 +452,13 @@ export function AiKnowledgeRagBlock({
         </form>
 
         <div className="flex flex-wrap items-center gap-2">
-          <span className="text-[12px] font-medium text-(--tile-soft)">快捷调试</span>
+          <span className="text-xs font-medium text-(--tile-soft)">快捷调试</span>
           {SAMPLE_QUERIES.map((sample) => (
             <button
               key={sample}
               type="button"
               onClick={() => runQuery(sample)}
-              className="cursor-pointer rounded-full border-0 bg-glaze-n0/70 px-3 py-1 text-[12px] font-medium text-glaze-periwinkle-900 transition-colors hover:bg-glaze-n0"
+              className="cursor-pointer rounded-full border-0 bg-glaze-n0/70 px-3 py-1 text-xs font-medium text-glaze-periwinkle-900 transition-colors hover:bg-glaze-n0"
             >
               {sample}
             </button>
@@ -500,7 +500,7 @@ export function AiKnowledgeRagBlock({
             <div className="flex flex-wrap items-center justify-between gap-2">
               <div className="flex items-center gap-2">
                 <Database size={17} weight="duotone" className="text-glaze-periwinkle-700" />
-                <span className="font-glaze-display text-[17px] font-semibold text-glaze-n900">
+                <span className="font-glaze-display text-base font-semibold text-glaze-n900">
                   文档切片与索引源
                 </span>
               </div>
@@ -546,7 +546,7 @@ export function AiKnowledgeRagBlock({
                         </span>
                       </div>
                     </TableCell>
-                    <TableCell className="text-right font-glaze-mono text-[12px] text-glaze-n700">
+                    <TableCell className="text-right font-glaze-mono text-xs text-glaze-n700">
                       {doc.chunks}
                     </TableCell>
                     <TableCell>
@@ -554,7 +554,7 @@ export function AiKnowledgeRagBlock({
                         {doc.enabled ? doc.statusLabel : '已停用'}
                       </StatusPill>
                     </TableCell>
-                    <TableCell className="text-right text-[12px] whitespace-nowrap text-glaze-n600">
+                    <TableCell className="text-right text-xs whitespace-nowrap text-glaze-n600">
                       {doc.updatedAt}
                     </TableCell>
                   </TableRow>

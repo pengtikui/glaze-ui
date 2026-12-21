@@ -152,7 +152,7 @@ export function Rating({
       }}
       className={cn(
         'inline-flex items-center gap-0.5 rounded-full outline-none',
-        interactive && 'focus-visible:ring-2 focus-visible:ring-glaze-periwinkle-500 focus-visible:ring-offset-2',
+        interactive && 'focus-visible:ring-2 focus-visible:ring-glaze-accent-500 focus-visible:ring-offset-2',
         disabled && 'opacity-45',
         className,
       )}

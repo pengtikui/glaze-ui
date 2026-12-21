@@ -25,13 +25,13 @@ export function DotMatrixCard({
   return (
     <Tile size={size} tone={tone} data-slot="dot-matrix-card" className={className} {...props}>
       <span
-        className="flex items-center justify-between gap-2 text-[14px] font-medium"
+        className="flex items-center justify-between gap-2 text-sm font-medium"
         style={{ color: theme.soft }}
       >
         <span className="truncate">{label}</span>
         {subLabel && <span className="shrink-0 whitespace-nowrap">{subLabel}</span>}
       </span>
-      <span className="font-glaze-display text-[48px] leading-[50px] font-bold tracking-[-0.02em] whitespace-nowrap">
+      <span className="font-glaze-display text-5xl leading-12.5 font-bold tracking-tight whitespace-nowrap">
         {active}
         <span style={{ opacity: 0.48 }}>/{total}</span>
       </span>

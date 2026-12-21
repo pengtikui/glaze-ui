@@ -19,7 +19,7 @@ export function ActivityFeedCard({
 }: ActivityFeedCardProps) {
   return (
     <Tile size={size} tone={tone} className={cn('justify-start gap-4', className)} data-slot="activity-feed-card" {...props}>
-      <span className="font-glaze-display text-[22px] font-semibold">{title}</span>
+      <span className="font-glaze-display text-xl font-semibold">{title}</span>
       <div className="flex flex-col gap-2.5">
         {feed.map((f, i) => (
           <div
@@ -28,12 +28,12 @@ export function ActivityFeedCard({
           >
             <Avatar hue={f.hue} size="sm"><AvatarFallback>{f.initials}</AvatarFallback></Avatar>
             <div className="min-w-0 flex-1">
-              <div className="text-[14px] leading-snug text-(--tile-ink)">
+              <div className="text-sm leading-snug text-(--tile-ink)">
                 <strong className="font-bold">{f.user}</strong>{' '}
                 <span className="text-(--tile-soft)">{f.action}</span>{' '}
                 <span className="font-semibold text-glaze-periwinkle-700">{f.target}</span>
               </div>
-              <div className="mt-0.5 text-[12px] text-(--tile-soft)">{f.time}</div>
+              <div className="mt-0.5 text-xs text-(--tile-soft)">{f.time}</div>
             </div>
           </div>
         ))}

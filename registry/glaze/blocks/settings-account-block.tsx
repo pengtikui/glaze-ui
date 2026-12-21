@@ -153,11 +153,11 @@ export function SettingsAccountBlock({
               <AvatarFallback>{displayInitial}</AvatarFallback>
             </Avatar>
             <div>
-              <h2 className="m-0 font-glaze-display text-[22px] font-semibold text-glaze-sky-900">
+              <h2 className="m-0 font-glaze-display text-xl font-semibold text-glaze-sky-900">
                 {title}
               </h2>
               {subtitle && (
-                <p className="m-0 mt-0.5 text-[14px] leading-[20px] text-glaze-n600">{subtitle}</p>
+                <p className="m-0 mt-0.5 text-sm text-glaze-n600">{subtitle}</p>
               )}
             </div>
           </div>
@@ -248,14 +248,14 @@ export function SettingsAccountBlock({
           <TabsContent value="security" className="flex flex-col gap-5 pt-4">
             <div className="flex flex-col gap-3 rounded-inner bg-glaze-n25 p-5">
               <div className="flex items-center justify-between gap-2">
-                <span className="text-[17px] leading-[24px] font-bold text-glaze-n900">
+                <span className="text-base font-semibold text-glaze-n900">
                   两步验证
                 </span>
                 <StatusPill status={mfaEnabled ? 'normal' : 'info'} size="sm">
                   {mfaEnabled ? '已开启' : '未开启'}
                 </StatusPill>
               </div>
-              <p className="m-0 text-[14px] leading-[20px] text-glaze-n700">
+              <p className="m-0 text-sm text-glaze-n700">
                 验证器 App 中的 6 位验证码
               </p>
               <div className="flex flex-wrap items-center gap-3 pt-1">
@@ -287,10 +287,10 @@ export function SettingsAccountBlock({
 
             <div className="flex flex-wrap items-center justify-between gap-3 rounded-inner bg-glaze-coral-50 p-5">
               <div>
-                <div className="font-glaze-display text-[15px] leading-[24px] font-semibold text-glaze-coral-700">
+                <div className="font-glaze-display text-base font-semibold text-glaze-coral-700">
                   其他设备
                 </div>
-                <div className="mt-0.5 text-[14px] leading-[20px] text-glaze-coral-700/80">
+                <div className="mt-0.5 text-sm text-glaze-coral-700/80">
                   {activeDevicesCount} 台设备已登录
                 </div>
               </div>

@@ -86,7 +86,7 @@ export function SocialSupportCard({
             )}
           </AvatarGroup>
           <span
-            className="inline-flex items-center gap-1 rounded-full px-2 py-0.5 font-glaze-mono text-[12px] font-semibold"
+            className="inline-flex items-center gap-1 rounded-full px-2 py-0.5 font-glaze-mono text-xs font-medium"
             style={{ backgroundColor: chipBg, color: theme.ink }}
           >
             <Heart size={14} weight="fill" style={{ color: HUE_PALETTES.rose[500] }} />
@@ -96,11 +96,11 @@ export function SocialSupportCard({
       </div>
 
       <div className="flex min-w-0 flex-col gap-1">
-        <span className="truncate font-glaze-display text-[17px] leading-snug font-semibold">
+        <span className="truncate font-glaze-display text-base leading-snug font-semibold">
           {title}
         </span>
         {subtitle && (
-          <span className="truncate text-[12px]" style={{ color: theme.soft }}>
+          <span className="truncate text-xs" style={{ color: theme.soft }}>
             {subtitle}
           </span>
         )}
@@ -120,7 +120,7 @@ export function SocialSupportCard({
                 key={tier}
                 type="button"
                 onClick={() => setSelected(tier)}
-                className="h-7 cursor-pointer rounded-full px-2 text-[12px] font-semibold transition-colors glaze-focus"
+                className="h-7 cursor-pointer rounded-full px-2 text-xs font-medium transition-colors glaze-focus"
                 style={{
                   backgroundColor: active ? (theme.ink) : chipBg,
                   color: active ? (theme.onInk) : theme.ink,
@@ -135,7 +135,7 @@ export function SocialSupportCard({
         <button
           type="button"
           onClick={handleSupport}
-          className={`inline-flex h-7 shrink-0 cursor-pointer items-center gap-1 rounded-full px-3 text-[12px] font-semibold whitespace-nowrap glaze-focus ${PRESS_CLASS}`}
+          className={`inline-flex h-7 shrink-0 cursor-pointer items-center gap-1 rounded-full px-3 text-xs font-medium whitespace-nowrap glaze-focus ${PRESS_CLASS}`}
           style={{
             backgroundColor: theme.ink,
             color: theme.onInk,

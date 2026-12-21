@@ -37,16 +37,16 @@ export function HeroMetricCard({
 
   return (
     <Tile size={size} tone={tone} className={cn('justify-start gap-2.5', className)} data-slot="hero-metric-card" {...props}>
-      <span className="text-[14px] font-medium" style={{ color: theme.soft }}>
+      <span className="text-sm font-medium" style={{ color: theme.soft }}>
         {label}
       </span>
       <span className="flex flex-wrap items-center gap-3.5">
-        <span className="font-glaze-display text-[48px] leading-[50px] sm:text-[68px] sm:leading-[68px] font-bold tracking-[-0.03em]">
+        <span className="font-glaze-display text-5xl leading-12.5 sm:text-6xl sm:leading-17 font-bold tracking-tight">
           {value}
         </span>
         {delta && (
           <span
-            className="rounded-full px-2.5 py-1 text-[14px] font-semibold"
+            className="rounded-full px-2.5 py-1 text-sm font-semibold"
             style={{ backgroundColor: theme.track, color: theme.ink }}
           >
             {delta}
@@ -75,10 +75,10 @@ export function HeroMetricCard({
       >
         {subMetrics.map((m, i) => (
           <span key={i} className="flex flex-col gap-0.5">
-            <span className="text-[14px]" style={{ color: theme.soft }}>
+            <span className="text-sm" style={{ color: theme.soft }}>
               {m.label}
             </span>
-            <span className="font-glaze-display text-[22px] font-semibold">
+            <span className="font-glaze-display text-xl font-semibold">
               {m.value}
             </span>
           </span>

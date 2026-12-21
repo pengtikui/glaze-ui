@@ -98,12 +98,12 @@ export default function CommandSearch({ open, onOpenChange, index }: CommandSear
           {iconFor(item.group, item.id)}
         </span>
         <div className="flex min-w-0 flex-col">
-          <span className="truncate text-[14px] font-semibold">{item.title}</span>
-          <span className="truncate text-[12px] text-glaze-n600">{item.subtitle}</span>
+          <span className="truncate text-sm font-semibold">{item.title}</span>
+          <span className="truncate text-xs text-glaze-n600">{item.subtitle}</span>
         </div>
       </div>
       <div className="flex shrink-0 items-center gap-2">
-        <span className="rounded-full bg-glaze-n50 px-2 py-0.5 text-[11px] font-medium text-glaze-n700">
+        <span className="rounded-full bg-glaze-n50 px-2 py-0.5 text-2xs font-medium text-glaze-n700">
           {ui.search.groups[item.group]}
         </span>
         <ArrowRight size={13} className="text-glaze-n500" />

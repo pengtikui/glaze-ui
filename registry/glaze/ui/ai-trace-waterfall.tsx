@@ -106,12 +106,12 @@ export function AiTraceHeader({
       {...props}
     >
       <div className="flex min-w-0 items-center gap-2">
-        <span className="truncate font-glaze-display text-[15px] font-semibold text-glaze-n900">
+        <span className="truncate font-glaze-display text-base font-semibold text-glaze-n900">
           {title}
         </span>
         {actions}
       </div>
-      <div className="flex items-center gap-2 font-glaze-mono text-[12px] text-glaze-n600 tabular-nums">
+      <div className="flex items-center gap-2 font-glaze-mono text-xs text-glaze-n600 tabular-nums">
         {meta && <span>{meta}</span>}
         <span className="min-w-14 rounded-full bg-glaze-n0 px-2.5 py-0.5 text-center font-semibold text-glaze-n900">
           {formattedTotal}
@@ -131,7 +131,7 @@ export function AiTraceAxis({ className, ...props }: React.ComponentProps<'div'>
       data-slot="ai-trace-axis"
       aria-hidden="true"
       className={cn(
-        'mb-1 grid items-center gap-3 px-2.5 pb-1 font-glaze-mono text-[11px] text-glaze-n500 tabular-nums',
+        'mb-1 grid items-center gap-3 px-2.5 pb-1 font-glaze-mono text-2xs text-glaze-n500 tabular-nums',
         TRACE_ROW_GRID,
         className,
       )}
@@ -223,9 +223,9 @@ export function AiTraceSpan({
           className={cn(
             'grid w-full cursor-pointer items-center gap-3 rounded-item px-2.5 py-2 text-left transition-colors outline-none',
             TRACE_ROW_GRID,
-            'focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-glaze-periwinkle-500',
+            'focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-glaze-accent-500',
             selected
-              ? 'bg-glaze-n0 ring-2 ring-inset ring-glaze-periwinkle-500/50'
+              ? 'bg-glaze-n0 ring-2 ring-inset ring-glaze-accent-500/50'
               : 'hover:bg-glaze-n0/80',
             className,
           )}
@@ -239,7 +239,7 @@ export function AiTraceSpan({
               )}
               style={{ backgroundColor: palette[500] }}
             />
-            <span className="truncate text-[13px] font-semibold text-glaze-n900">{label}</span>
+            <span className="truncate text-sm font-medium text-glaze-n900">{label}</span>
           </div>
 
           <div className="relative h-5 w-full overflow-hidden rounded-full bg-glaze-n50">
@@ -282,12 +282,12 @@ export function AiTraceSpan({
                 className="pointer-events-none absolute inset-0"
                 style={{ transform: `translateX(${cursorPct}%)`, willChange: 'transform' }}
               >
-                <span className="block h-full w-[1.5px] bg-glaze-periwinkle-500" />
+                <span className="block h-full w-[1.5px] bg-glaze-accent-500" />
               </span>
             )}
           </div>
 
-          <div className="flex min-w-0 items-center justify-end gap-1.5 font-glaze-mono text-[12px] tabular-nums">
+          <div className="flex min-w-0 items-center justify-end gap-1.5 font-glaze-mono text-xs tabular-nums">
             {status === 'error' ? (
               <span className="truncate font-semibold text-glaze-coral-700">失败</span>
             ) : meta ? (
@@ -315,7 +315,7 @@ export function AiTraceInspector({ className, ...props }: React.ComponentProps<'
     <div
       data-slot="ai-trace-inspector"
       className={cn(
-        'mt-1.5 flex min-h-10 flex-wrap items-center justify-between gap-2 rounded-control bg-glaze-n0 px-3.5 py-2 text-[12px] text-glaze-n700',
+        'mt-1.5 flex min-h-10 flex-wrap items-center justify-between gap-2 rounded-control bg-glaze-n0 px-3.5 py-2 text-xs text-glaze-n700',
         className,
       )}
       {...props}
@@ -327,7 +327,7 @@ export function AiTraceLegend({ className, ...props }: React.ComponentProps<'div
   return (
     <div
       data-slot="ai-trace-legend"
-      className={cn('mt-2 flex flex-wrap items-center gap-3 text-[12px] text-glaze-n600', className)}
+      className={cn('mt-2 flex flex-wrap items-center gap-3 text-xs text-glaze-n600', className)}
       {...props}
     >
       {(Object.keys(KIND_HUE) as AiTraceSpanKind[]).map((kind) => (

@@ -83,7 +83,7 @@ export function PagesIndexPage({ pages, hideHeader = false }: PagesIndexPageProp
           <div className="flex flex-wrap items-end justify-between gap-4">
             <div className="flex flex-col gap-1">
               <div className="flex items-baseline gap-3">
-                <h1 className="m-0 font-glaze-display text-[34px] leading-10 font-semibold tracking-[-0.015em] text-glaze-sky-900">
+                <h1 className="m-0 font-glaze-display text-3xl leading-10 font-semibold tracking-tight text-glaze-sky-900">
                   {ui.pagesIndex.title}
                 </h1>
               </div>
@@ -110,7 +110,7 @@ export function PagesIndexPage({ pages, hideHeader = false }: PagesIndexPageProp
                 type="button"
                 onClick={() => setCategory(cat.id)}
                 className={cn(
-                  'cursor-pointer rounded-full px-3.5 py-1.5 text-[12px] font-semibold transition-colors',
+                  'cursor-pointer rounded-full px-3.5 py-1.5 text-xs font-medium transition-colors',
                   category === cat.id
                     ? 'bg-glaze-sky-900 text-glaze-on-inverse'
                     : 'bg-glaze-n0 text-glaze-n700 hover:bg-glaze-n100 hover:text-glaze-n900',
@@ -123,8 +123,8 @@ export function PagesIndexPage({ pages, hideHeader = false }: PagesIndexPageProp
         </header>
 
         {filtered.length === 0 ? (
-          <div className="flex flex-col items-center justify-center gap-2 rounded-tile bg-glaze-n0 py-16 text-center">
-            <span className="font-glaze-display text-[17px] font-semibold text-glaze-sky-900">
+          <div className="flex flex-col items-center justify-center gap-2 rounded-tile shadow-glaze-tile bg-glaze-n0 py-16 text-center">
+            <span className="font-glaze-display text-base font-semibold text-glaze-sky-900">
               {ui.pagesIndex.empty}
             </span>
           </div>
@@ -141,7 +141,7 @@ export function PagesIndexPage({ pages, hideHeader = false }: PagesIndexPageProp
               return (
                 <article
                   key={page.slug}
-                  className="group flex flex-col gap-4 rounded-tile bg-glaze-n0 p-4 transition-transform duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-0.5"
+                  className="group flex flex-col gap-4 rounded-tile shadow-glaze-tile bg-glaze-n0 p-4 transition-transform duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-0.5"
                 >
                   <a
                     href={standaloneUrl}
@@ -160,10 +160,10 @@ export function PagesIndexPage({ pages, hideHeader = false }: PagesIndexPageProp
                       rel="noopener noreferrer"
                       className="flex min-w-0 flex-col gap-0.5 no-underline"
                     >
-                      <h2 className="m-0 truncate font-glaze-display text-[17px] leading-snug font-semibold text-glaze-sky-900 transition-colors group-hover:text-glaze-periwinkle-700">
+                      <h2 className="m-0 truncate font-glaze-display text-base leading-snug font-semibold text-glaze-sky-900 transition-colors group-hover:text-glaze-periwinkle-700">
                         {displayTitle}
                       </h2>
-                      <span className="truncate font-glaze-mono text-[12px] font-medium text-glaze-n600">
+                      <span className="truncate font-glaze-mono text-xs font-medium text-glaze-n600">
                         {displaySub}
                       </span>
                     </a>
@@ -187,13 +187,13 @@ export function PagesIndexPage({ pages, hideHeader = false }: PagesIndexPageProp
                     >
                       <span className="flex min-w-0 items-center gap-2">
                         <TerminalWindow size={14} className="shrink-0 text-glaze-n500" />
-                        <code className="truncate font-glaze-mono text-[12px] font-medium text-glaze-n900">
+                        <code className="truncate font-glaze-mono text-xs font-medium text-glaze-n900">
                           {cliText}
                         </code>
                       </span>
                       <span
                         className={cn(
-                          'inline-flex shrink-0 items-center gap-1 rounded-full px-2 py-0.5 text-[11px] font-semibold',
+                          'inline-flex shrink-0 items-center gap-1 rounded-full px-2 py-0.5 text-2xs font-medium',
                           copied
                             ? 'bg-glaze-mint-100 text-glaze-mint-700'
                             : 'bg-glaze-n0 text-glaze-n700',
@@ -208,7 +208,7 @@ export function PagesIndexPage({ pages, hideHeader = false }: PagesIndexPageProp
                       href={standaloneUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex h-10 w-full items-center justify-center gap-1.5 rounded-full bg-glaze-sky-900 px-4 text-[13px] font-semibold text-glaze-on-inverse no-underline transition-colors hover:brightness-110"
+                      className="inline-flex h-10 w-full items-center justify-center gap-1.5 rounded-full bg-glaze-sky-900 px-4 text-sm font-medium text-glaze-on-inverse no-underline transition-colors hover:brightness-110"
                     >
                       <span>{ui.common.preview}</span>
                       <ArrowSquareOut size={14} weight="bold" />
@@ -238,25 +238,25 @@ export function PagesIndexPage({ pages, hideHeader = false }: PagesIndexPageProp
           <DialogBody>
             {inspectPage && (
               <div className="flex flex-col gap-5">
-                <p className="m-0 text-[14px] leading-relaxed text-glaze-n700">
+                <p className="m-0 text-sm leading-relaxed text-glaze-n700">
                   {pickLocale(locale, inspectPage.description, inspectPage.descriptionEn)}
                 </p>
 
                 <div className="flex flex-col gap-2">
-                  <span className="text-[12px] font-semibold text-glaze-n600">{ui.common.install}</span>
+                  <span className="text-xs font-medium text-glaze-n600">{ui.common.install}</span>
                   <CliCommand command={`shadcn@latest add @glaze/${inspectPage.registryName}`} />
                 </div>
 
                 {inspectPage.registryDependencies.length > 0 && (
                   <div className="flex flex-col gap-2">
-                    <span className="text-[12px] font-semibold text-glaze-n600">
+                    <span className="text-xs font-medium text-glaze-n600">
                       {ui.common.dependencies(inspectPage.registryDependencies.length)}
                     </span>
                     <div className="flex max-h-36 flex-wrap gap-1.5 overflow-y-auto rounded-inner bg-glaze-n25 p-3">
                       {inspectPage.registryDependencies.map((dep) => (
                         <code
                           key={dep}
-                          className="rounded-full bg-glaze-n0 px-2.5 py-0.5 font-glaze-mono text-[11px] font-semibold text-glaze-sky-900"
+                          className="rounded-full bg-glaze-n0 px-2.5 py-0.5 font-glaze-mono text-2xs font-medium text-glaze-sky-900"
                         >
                           {dep}
                         </code>
@@ -270,7 +270,7 @@ export function PagesIndexPage({ pages, hideHeader = false }: PagesIndexPageProp
                     href={`/r/${inspectPage.registryName}.json`}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="text-[13px] font-semibold text-glaze-periwinkle-700 no-underline hover:underline"
+                    className="text-sm font-medium text-glaze-periwinkle-700 no-underline hover:underline"
                   >
                     Registry JSON ↗
                   </a>

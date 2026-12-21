@@ -31,8 +31,8 @@ export function RadialGoalsCard({
   return (
     <Tile size={size} tone={tone} className={cn('justify-between gap-3', className)} data-slot="radial-goals-card" {...props}>
       <div className="flex items-baseline justify-between gap-2">
-        <span className="truncate text-[17px] font-bold">{title}</span>
-        <span className="shrink-0 text-[12px]" style={{ color: theme.soft }}>
+        <span className="truncate text-base font-semibold">{title}</span>
+        <span className="shrink-0 text-xs" style={{ color: theme.soft }}>
           {subtitle}
         </span>
       </div>
@@ -52,7 +52,7 @@ export function RadialGoalsCard({
           return (
             <div
               key={g.name}
-              className="flex items-center justify-between gap-2 pt-2 text-[14px]"
+              className="flex items-center justify-between gap-2 pt-2 text-sm"
               style={{ borderTop: idx === 0 ? 'none' : `1px solid ${theme.divider}` }}
             >
               <div className="flex min-w-0 items-center gap-2">
@@ -61,7 +61,7 @@ export function RadialGoalsCard({
               </div>
               <div className="flex shrink-0 items-baseline gap-1.5 whitespace-nowrap">
                 {g.detail && (
-                  <span className="text-[12px]" style={{ color: theme.soft }}>
+                  <span className="text-xs" style={{ color: theme.soft }}>
                     {g.detail}
                   </span>
                 )}

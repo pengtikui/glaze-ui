@@ -22,7 +22,7 @@ interface AiArtifactContextValue {
 }
 
 const AiArtifactContext = React.createContext<AiArtifactContextValue>({
-  hue: 'periwinkle',
+  hue: 'accent',
   view: 'preview',
   setView: () => {},
 })
@@ -36,6 +36,7 @@ const ICON_HUE: Record<Hue, string> = {
   lemon: 'bg-glaze-lemon-100 text-glaze-lemon-700',
   aqua: 'bg-glaze-aqua-100 text-glaze-aqua-700',
   periwinkle: 'bg-glaze-periwinkle-100 text-glaze-periwinkle-700',
+  accent: 'bg-glaze-accent-100 text-glaze-accent-700',
   coral: 'bg-glaze-coral-100 text-glaze-coral-700',
 }
 
@@ -48,11 +49,12 @@ const BADGE_HUE: Record<Hue, string> = {
   lemon: 'bg-glaze-lemon-50 text-glaze-lemon-700',
   aqua: 'bg-glaze-aqua-50 text-glaze-aqua-700',
   periwinkle: 'bg-glaze-periwinkle-50 text-glaze-periwinkle-700',
+  accent: 'bg-glaze-accent-50 text-glaze-accent-700',
   coral: 'bg-glaze-coral-50 text-glaze-coral-700',
 }
 
 export function AiArtifact({
-  hue = 'periwinkle',
+  hue = 'accent',
   view: controlledView,
   defaultView = 'preview',
   onViewChange,
@@ -75,7 +77,7 @@ export function AiArtifact({
       <div
         data-slot="ai-artifact"
         data-view={view}
-        className={cn('flex w-full flex-col overflow-hidden rounded-tile bg-glaze-n0', className)}
+        className={cn('flex w-full flex-col overflow-hidden rounded-tile shadow-glaze-tile bg-glaze-n0', className)}
         {...props}
       />
     </AiArtifactContext.Provider>
@@ -135,13 +137,13 @@ export function AiArtifactTitle({ badge, className, children, ...props }: AiArti
       className={cn('flex items-center gap-2', className)}
       {...props}
     >
-      <span className="truncate font-glaze-display text-[14px] font-semibold text-glaze-n900">
+      <span className="truncate font-glaze-display text-sm font-semibold text-glaze-n900">
         {children}
       </span>
       {badge && (
         <span
           className={cn(
-            'shrink-0 rounded-full px-2 py-0.5 font-glaze-mono text-[12px] font-semibold',
+            'shrink-0 rounded-full px-2 py-0.5 font-glaze-mono text-xs font-medium',
             BADGE_HUE[hue],
           )}
         >
@@ -156,7 +158,7 @@ export function AiArtifactDescription({ className, ...props }: React.ComponentPr
   return (
     <div
       data-slot="ai-artifact-description"
-      className={cn('truncate text-[12px] text-glaze-n600', className)}
+      className={cn('truncate text-xs text-glaze-n600', className)}
       {...props}
     />
   )
@@ -228,16 +230,16 @@ export function AiCheckpoint({
       {...props}
     >
       <span className="h-px flex-1 bg-glaze-n100" />
-      <div className="flex items-center gap-2 rounded-full bg-glaze-n25 py-1 pr-2 pl-3 text-[12px] font-semibold text-glaze-n700">
-        <FlagBanner size={14} weight="duotone" className="text-glaze-periwinkle-700" />
+      <div className="flex items-center gap-2 rounded-full bg-glaze-n25 py-1 pr-2 pl-3 text-xs font-medium text-glaze-n700">
+        <FlagBanner size={14} weight="duotone" className="text-glaze-accent-700" />
         <span>{label}</span>
-        {timestamp && <span className="font-glaze-mono text-[12px] text-glaze-n600">{timestamp}</span>}
+        {timestamp && <span className="font-glaze-mono text-xs text-glaze-n600">{timestamp}</span>}
         {onRestore && (
           <button
             type="button"
             onClick={onRestore}
             className={cn(
-              'ml-1 inline-flex cursor-pointer items-center gap-1 rounded-full bg-glaze-n0 px-2.5 py-0.5 text-[12px] font-semibold text-glaze-sky-900 hover:bg-glaze-periwinkle-100 hover:text-glaze-periwinkle-900',
+              'ml-1 inline-flex cursor-pointer items-center gap-1 rounded-full bg-glaze-n0 px-2.5 py-0.5 text-xs font-medium text-glaze-sky-900 hover:bg-glaze-accent-100 hover:text-glaze-accent-900',
               PRESS_CLASS,
             )}
           >

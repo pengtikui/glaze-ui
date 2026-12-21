@@ -34,7 +34,7 @@ Extends: `React.ComponentProps<typeof BaseCollapsible.Root>`
 | `completed?` | `number` | — | Completed steps; shown with total as a count and progress bar |
 | `total?` | `number` | — | — |
 | `streaming?` | `boolean` | `false` | Plan is still being generated; the title shows a shimmer |
-| `hue?` | `Hue` | `'periwinkle'` | — |
+| `hue?` | `Hue` | `'accent'` | — |
 
 ### AiPlanHeader
 
@@ -159,14 +159,14 @@ interface AiPlanContextValue {
 
 const AiPlanContext = React.createContext<AiPlanContextValue>({
   streaming: false,
-  hue: 'periwinkle',
+  hue: 'accent',
 })
 
 export function AiPlan({
   completed,
   total,
   streaming = false,
-  hue = 'periwinkle',
+  hue = 'accent',
   defaultOpen = true,
   className,
   ...props
@@ -213,7 +213,7 @@ export function AiPlanHeader({ className, children, ...props }: React.ComponentP
         <div className="flex shrink-0 items-center gap-2">
           {hasCount && (
             <span
-              className="rounded-full px-2.5 py-0.5 font-glaze-mono text-[12px] font-semibold"
+              className="rounded-full px-2.5 py-0.5 font-glaze-mono text-xs font-medium"
               style={{ backgroundColor: palette[100], color: palette[700] }}
             >
               {completed}/{total}
@@ -246,7 +246,7 @@ export function AiPlanTitle({ className, ...props }: React.ComponentProps<'div'>
     <div
       data-slot="ai-plan-title"
       className={cn(
-        'truncate font-glaze-display text-[14px] font-semibold text-glaze-n900',
+        'truncate font-glaze-display text-sm font-semibold text-glaze-n900',
         streaming && 'animate-glaze-shimmer',
         className,
       )}
@@ -259,7 +259,7 @@ export function AiPlanDescription({ className, ...props }: React.ComponentProps<
   return (
     <div
       data-slot="ai-plan-description"
-      className={cn('truncate text-[12px] text-glaze-n600', className)}
+      className={cn('truncate text-xs text-glaze-n600', className)}
       {...props}
     />
   )
@@ -301,7 +301,7 @@ export function AiPlanStep({
         size={15}
         weight="bold"
         className="animate-spin"
-        style={{ color: HUE_PALETTES.periwinkle[500] }}
+        style={{ color: HUE_PALETTES.accent[500] }}
       />
     ) : status === 'error' ? (
       <WarningCircle size={15} weight="fill" style={{ color: SEMANTIC_TOKENS.error.dot }} />
@@ -328,20 +328,20 @@ export function AiPlanStep({
         <div className="flex items-center justify-between gap-2">
           <span
             className={cn(
-              'text-[14px] font-semibold',
+              'text-sm font-semibold',
               status === 'done'
                 ? 'text-glaze-n700 line-through decoration-glaze-n300'
                 : 'text-glaze-n900',
-              status === 'running' && 'text-glaze-periwinkle-900',
+              status === 'running' && 'text-glaze-accent-900',
             )}
           >
             {title}
           </span>
           {duration && (
-            <span className="shrink-0 font-glaze-mono text-[12px] text-glaze-n600">{duration}</span>
+            <span className="shrink-0 font-glaze-mono text-xs text-glaze-n600">{duration}</span>
           )}
         </div>
-        {detail && <div className="mt-0.5 text-[12px] text-glaze-n600">{detail}</div>}
+        {detail && <div className="mt-0.5 text-xs text-glaze-n600">{detail}</div>}
       </div>
     </div>
   )

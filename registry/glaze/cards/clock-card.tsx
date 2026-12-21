@@ -52,13 +52,13 @@ export function ClockCard({
 
   return (
     <Tile size={size} tone={tone} data-slot="clock-card" className={className} {...props}>
-      <span className="text-[14px] font-medium" style={{ color: theme.soft }}>
+      <span className="text-sm font-medium" style={{ color: theme.soft }}>
         {displayWeekday}
       </span>
-      <span className="font-glaze-display text-[48px] leading-[50px] font-bold tracking-[-0.03em]">
+      <span className="font-glaze-display text-5xl leading-12.5 font-bold tracking-tight">
         {displayTime}
       </span>
-      <span className="text-[14px]" style={{ color: theme.soft }}>
+      <span className="text-sm" style={{ color: theme.soft }}>
         {displayDate}
       </span>
     </Tile>

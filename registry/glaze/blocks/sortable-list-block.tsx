@@ -84,14 +84,14 @@ function SortableRow({
         aria-pressed={grabbed}
         aria-label={`拖拽或按空格调整「${item.title}」顺序，当前第 ${index + 1} / ${total} 位`}
         onKeyDown={(e) => onKeyboardAction(e, item, index)}
-        className="inline-flex h-9 w-7 shrink-0 cursor-grab touch-none items-center justify-center rounded-full text-glaze-n500 outline-none hover:text-glaze-n900 focus-visible:ring-2 focus-visible:ring-glaze-periwinkle-500 active:cursor-grabbing"
+        className="inline-flex h-9 w-7 shrink-0 cursor-grab touch-none items-center justify-center rounded-full text-glaze-n500 outline-none hover:text-glaze-n900 focus-visible:ring-2 focus-visible:ring-glaze-accent-500 active:cursor-grabbing"
       >
         <DotsSixVertical size={18} weight="bold" />
       </button>
 
       <span
         className={cn(
-          'inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-full font-glaze-mono text-[12px] font-semibold',
+          'inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-full font-glaze-mono text-xs font-medium',
           committed ? 'bg-glaze-inverse text-glaze-on-inverse' : 'bg-glaze-n100 text-glaze-n700',
         )}
       >
@@ -99,8 +99,8 @@ function SortableRow({
       </span>
 
       <div className="flex min-w-0 flex-1 flex-col gap-1">
-        <span className="truncate text-[14px] leading-[20px] font-bold text-glaze-n900">{item.title}</span>
-        <div className="flex items-center gap-2 text-[12px] leading-[16px] text-glaze-n600">
+        <span className="truncate text-sm font-semibold text-glaze-n900">{item.title}</span>
+        <div className="flex items-center gap-2 text-xs text-glaze-n600">
           <HueTag hue={item.teamHue} size="xs">
             {item.team}
           </HueTag>
@@ -109,7 +109,7 @@ function SortableRow({
         </div>
       </div>
 
-      <span className="shrink-0 font-glaze-mono text-[14px] leading-[20px] font-bold text-glaze-n900 tabular-nums">
+      <span className="shrink-0 font-glaze-mono text-sm font-semibold text-glaze-n900 tabular-nums">
         {item.effort} 人日
       </span>
       <StatusPill status={committed ? 'normal' : 'disabled'} showDot={false} size="sm" className="hidden sm:inline-flex">{committed ? '已排期' : '候补'}</StatusPill>
@@ -190,8 +190,8 @@ export function SortableListBlock({
       <Tile tone="white" size="f" className="justify-start gap-4 p-5">
         <div className="flex flex-wrap items-end justify-between gap-3">
         <div className="flex flex-col gap-0.5">
-          <span className="font-glaze-display text-[22px] leading-[28px] font-semibold text-glaze-sky-900">{title}</span>
-          {subtitle && <span className="text-[14px] leading-[20px] text-glaze-n600">{subtitle}</span>}
+          <span className="font-glaze-display text-xl font-semibold text-glaze-sky-900">{title}</span>
+          {subtitle && <span className="text-sm text-glaze-n600">{subtitle}</span>}
         </div>
         <div className="flex flex-wrap items-center gap-2">
           <Button
@@ -250,25 +250,25 @@ export function SortableListBlock({
 
         <aside className="flex flex-col gap-4 rounded-inner bg-glaze-periwinkle-50 p-4">
           <div className="flex flex-col gap-1">
-            <span className="text-[12px] font-semibold text-glaze-periwinkle-700">季度研发容量</span>
+            <span className="text-xs font-medium text-glaze-periwinkle-700">季度研发容量</span>
             <div className="flex items-baseline gap-1.5">
-              <span className="font-glaze-display text-[32px] leading-[36px] font-bold tracking-[-0.02em] text-glaze-periwinkle-900 tabular-nums">
+              <span className="font-glaze-display text-3xl font-bold tracking-tight text-glaze-periwinkle-900 tabular-nums">
                 {used}
               </span>
-              <span className="text-[14px] leading-[20px] font-semibold text-glaze-periwinkle-700">/ {capacity} 人日</span>
+              <span className="text-sm font-semibold text-glaze-periwinkle-700">/ {capacity} 人日</span>
             </div>
           </div>
           <Progress value={used} max={capacity} hue="periwinkle" size="md" />
-          <dl className="m-0 grid grid-cols-2 gap-2 text-[12px] leading-[16px]">
+          <dl className="m-0 grid grid-cols-2 gap-2 text-xs">
             <div className="rounded-control bg-glaze-n0 p-3">
               <dt className="text-glaze-n600">已排期</dt>
-              <dd className="m-0 mt-1 font-glaze-display text-[22px] leading-[28px] font-semibold text-glaze-n900">
+              <dd className="m-0 mt-1 font-glaze-display text-xl font-semibold text-glaze-n900">
                 {committedIds.size} 项
               </dd>
             </div>
             <div className="rounded-control bg-glaze-n0 p-3">
               <dt className="text-glaze-n600">候补</dt>
-              <dd className="m-0 mt-1 font-glaze-display text-[22px] leading-[28px] font-semibold text-glaze-n900">
+              <dd className="m-0 mt-1 font-glaze-display text-xl font-semibold text-glaze-n900">
                 {items.length - committedIds.size} 项
               </dd>
             </div>

@@ -71,16 +71,16 @@ export function AiToolCallHeader({
         <span className="inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-[8px] bg-glaze-n0 text-glaze-sky-900">
           {icon ?? <Wrench size={14} weight="duotone" />}
         </span>
-        <span className="truncate font-glaze-mono text-[12px] font-semibold text-glaze-n900">
+        <span className="truncate font-glaze-mono text-xs font-medium text-glaze-n900">
           {name}
         </span>
         {title && (
-          <span className="hidden truncate text-[12px] text-glaze-n600 sm:inline">{title}</span>
+          <span className="hidden truncate text-xs text-glaze-n600 sm:inline">{title}</span>
         )}
       </div>
       <div className="flex shrink-0 items-center gap-2">
         {duration && (
-          <span className="font-glaze-mono text-[12px] text-glaze-n600">{duration}</span>
+          <span className="font-glaze-mono text-xs text-glaze-n600">{duration}</span>
         )}
         <StatusPill status={mapped.status} size="sm">
           {mapped.label}
@@ -121,11 +121,11 @@ export function AiToolCallInput({
 }: AiToolCallInputProps) {
   return (
     <div data-slot="ai-tool-call-input" className={cn('flex flex-col gap-1', className)} {...props}>
-      <span className="text-[12px] font-semibold tracking-[0.04em] text-glaze-n600 uppercase">
+      <span className="text-xs font-medium tracking-wide text-glaze-n600 uppercase">
         {label}
       </span>
       {typeof input === 'string' ? (
-        <pre className="m-0 overflow-x-auto rounded-item bg-glaze-n0 p-3 font-glaze-mono text-[12px] leading-relaxed text-glaze-n900">
+        <pre className="m-0 overflow-x-auto rounded-item bg-glaze-n0 p-3 font-glaze-mono text-xs leading-relaxed text-glaze-n900">
           <code>{input}</code>
         </pre>
       ) : (
@@ -160,18 +160,18 @@ export function AiToolCallOutput({
     >
       <span
         className={cn(
-          'text-[12px] font-semibold tracking-[0.04em] uppercase',
+          'text-xs font-medium tracking-wide uppercase',
           isError ? 'text-glaze-coral-700' : 'text-glaze-n500',
         )}
       >
         {isError ? '错误信息' : label}
       </span>
       {isError ? (
-        <pre className="m-0 overflow-x-auto rounded-item bg-glaze-coral-50 p-3 font-glaze-mono text-[12px] leading-relaxed text-glaze-coral-900">
+        <pre className="m-0 overflow-x-auto rounded-item bg-glaze-coral-50 p-3 font-glaze-mono text-xs leading-relaxed text-glaze-coral-900">
           <code>{errorText}</code>
         </pre>
       ) : typeof output === 'string' ? (
-        <pre className="m-0 overflow-x-auto rounded-item bg-glaze-n0 p-3 font-glaze-mono text-[12px] leading-relaxed text-glaze-n900">
+        <pre className="m-0 overflow-x-auto rounded-item bg-glaze-n0 p-3 font-glaze-mono text-xs leading-relaxed text-glaze-n900">
           <code>{output}</code>
         </pre>
       ) : (

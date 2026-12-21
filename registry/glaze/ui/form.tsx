@@ -316,7 +316,7 @@ export function FormLabel({
       htmlFor={htmlFor ?? item?.controlId}
       data-invalid={item?.invalid ? '' : undefined}
       className={cn(
-        'inline-flex items-center gap-1 text-[14px] font-semibold text-glaze-n900',
+        'inline-flex items-center gap-1 text-sm font-semibold text-glaze-n900',
         className,
       )}
       {...props}
@@ -374,7 +374,7 @@ export function FormDescription({ className, id, ...props }: FormDescriptionProp
     <p
       data-slot="form-description"
       id={id ?? item?.descriptionId}
-      className={cn('m-0 text-[12px] text-glaze-n600', className)}
+      className={cn('m-0 text-xs text-glaze-n600', className)}
       {...props}
     />
   )
@@ -416,7 +416,7 @@ export function FormMessage({
         data-slot="form-message"
         role="alert"
         id={id ?? item?.messageId}
-        className={cn('m-0 text-[12px] font-medium text-glaze-coral-700', className)}
+        className={cn('m-0 text-xs font-medium text-glaze-coral-700', className)}
         {...props}
       >
         {children}
@@ -430,7 +430,7 @@ export function FormMessage({
         data-slot="form-message"
         data-validating=""
         id={id ?? item?.messageId}
-        className={cn('m-0 text-[12px] text-glaze-n600', className)}
+        className={cn('m-0 text-xs text-glaze-n600', className)}
         {...props}
       >
         {validatingText}
@@ -449,7 +449,7 @@ export function FormMessage({
       data-slot="form-message"
       role="alert"
       id={id ?? item?.messageId}
-      className={cn('m-0 text-[12px] font-medium text-glaze-coral-700', className)}
+      className={cn('m-0 text-xs font-medium text-glaze-coral-700', className)}
       {...props}
     >
       {text}
@@ -497,7 +497,7 @@ function FormErrorsBound({
       data-slot="form-errors"
       status="error"
       variant="tinted"
-      className={cn('flex-col gap-1 rounded-control px-3.5 py-2.5 text-[14px] font-medium text-glaze-coral-700', className)}
+      className={cn('flex-col gap-1 rounded-control px-3.5 py-2.5 text-sm font-medium text-glaze-coral-700', className)}
       {...props}
     >
       {children ??

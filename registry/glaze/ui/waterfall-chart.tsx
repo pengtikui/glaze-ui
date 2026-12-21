@@ -30,7 +30,7 @@ export interface WaterfallItem {
 
 export interface WaterfallChartProps extends Omit<React.ComponentProps<'div'>, 'children'> {
   data: readonly WaterfallItem[]
-  /** Hue of total bars, defaults to periwinkle */
+  /** Hue of total bars, defaults to the accent */
   totalHue?: Hue
   tone?: TileTone
   showGrid?: boolean
@@ -121,7 +121,7 @@ function WaterfallTooltipBox({
   const cumulative = valueFormatter ? valueFormatter(row.end, 'total') : row.end.toLocaleString()
 
   return (
-    <div className="rounded-overlay border border-glaze-n100 bg-glaze-n0 px-3 py-2 text-[12px] text-glaze-n900 shadow-glaze-overlay">
+    <div className="rounded-overlay border border-glaze-n100 bg-glaze-n0 px-3 py-2 text-xs text-glaze-n900 shadow-glaze-overlay">
       <div className="flex items-center gap-2">
         <span className="h-2.5 w-2.5 shrink-0 rounded-full" style={{ backgroundColor: row.fill }} />
         <span className="font-semibold">{row.label}</span>
@@ -146,7 +146,7 @@ function WaterfallTooltipBox({
 
 export function WaterfallChart({
   data,
-  totalHue = 'periwinkle',
+  totalHue = 'accent',
   tone,
   showGrid = true,
   showXAxis = true,
@@ -237,7 +237,7 @@ export function WaterfallChart({
   return (
     <div data-slot="waterfall-chart" className={cn('mx-auto flex w-full flex-col gap-2', className)} {...props}>
       {showLegend && (
-        <div className="flex flex-wrap items-center gap-4 text-[12px]" style={{ color: theme.axisColor }}>
+        <div className="flex flex-wrap items-center gap-4 text-xs" style={{ color: theme.axisColor }}>
           {legendItems.map((item) => (
             <span key={item.label} className="inline-flex items-center gap-1.5">
               <span className="h-2.5 w-2.5 rounded-full" style={{ backgroundColor: item.color }} />
@@ -253,7 +253,7 @@ export function WaterfallChart({
           margin={{ top: showLabels ? 24 : 10, right: 12, bottom: 0, left: showYAxis ? 4 : 12 }}
         >
           {showGrid && (
-            <CartesianGrid vertical={false} stroke={theme.gridColor} strokeDasharray="3 4" />
+            <CartesianGrid vertical={false} stroke={theme.gridColor} />
           )}
           {showXAxis && (
             <XAxis

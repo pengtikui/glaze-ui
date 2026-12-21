@@ -156,12 +156,12 @@ export function BillingUsageBlock({
       {(title || subtitle) && (
         <div>
           {title && (
-            <h2 className="m-0 font-glaze-display text-[22px] leading-[28px] font-semibold text-glaze-sky-900">
+            <h2 className="m-0 font-glaze-display text-xl font-semibold text-glaze-sky-900">
               {title}
             </h2>
           )}
           {subtitle && (
-            <p className="m-0 mt-1 text-[14px] leading-[20px] text-glaze-n700">{subtitle}</p>
+            <p className="m-0 mt-1 text-sm text-glaze-n700">{subtitle}</p>
           )}
         </div>
       )}
@@ -218,10 +218,10 @@ export function BillingUsageBlock({
             tone="white"
             className="flex-row flex-wrap items-center justify-between gap-3 py-4"
           >
-            <div className="flex items-center gap-2.5 text-[13px]">
+            <div className="flex items-center gap-2.5 text-sm">
               <CreditCard size={18} weight="duotone" className="text-glaze-periwinkle-700" />
               <span className="font-semibold text-glaze-n900">{paymentMethod.label}</span>
-              <span className="text-[12px] text-glaze-n500">{paymentMethod.expiry}</span>
+              <span className="text-xs text-glaze-n500">{paymentMethod.expiry}</span>
             </div>
             <Button
               size="sm"

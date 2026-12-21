@@ -41,7 +41,7 @@ Extends: `React.ComponentProps<typeof BaseSlider.Root>`
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
-| `hue?` | `Hue \| 'ink'` | `'periwinkle'` | Color of the filled range |
+| `hue?` | `Hue \| 'ink'` | `'accent'` | Color of the filled range |
 
 ### SliderLabel
 
@@ -125,7 +125,7 @@ const SliderThumbCountContext = React.createContext(1)
  * to add a label or value, put SliderLabel, SliderValue and SliderControl inside together.
  */
 export function Slider({
-  hue = 'periwinkle',
+  hue = 'accent',
   className,
   style,
   children,
@@ -162,7 +162,7 @@ export function SliderLabel({
   return (
     <BaseSlider.Label
       data-slot="slider-label"
-      className={cn('text-[14px] font-semibold text-glaze-n900', className)}
+      className={cn('text-sm font-semibold text-glaze-n900', className)}
       {...props}
     />
   )
@@ -177,7 +177,7 @@ export function SliderValue({
     <BaseSlider.Value
       data-slot="slider-value"
       className={cn(
-        'font-glaze-display text-[14px] font-bold text-glaze-n900 tabular-nums',
+        'font-glaze-display text-sm font-semibold text-glaze-n900 tabular-nums',
         className,
       )}
       {...props}
@@ -249,7 +249,7 @@ export function SliderThumb({
     <BaseSlider.Thumb
       data-slot="slider-thumb"
       className={cn(
-        'h-5 w-5 cursor-grab rounded-full border-2 border-glaze-n0 bg-glaze-inverse shadow-glaze-knob outline-none transition-[scale] duration-150 ease-[cubic-bezier(0.2,0,0,1)] hover:scale-110 active:scale-95 active:cursor-grabbing focus-visible:ring-2 focus-visible:ring-glaze-periwinkle-500',
+        'h-5 w-5 cursor-grab rounded-full border-2 border-glaze-n0 bg-glaze-inverse shadow-glaze-knob outline-none transition-[scale] duration-150 ease-[cubic-bezier(0.2,0,0,1)] hover:scale-110 active:scale-95 active:cursor-grabbing focus-visible:ring-2 focus-visible:ring-glaze-accent-500',
         className,
       )}
       {...props}
@@ -262,7 +262,7 @@ export function SliderMarks({ className, ...props }: React.ComponentProps<'div'>
     <div
       data-slot="slider-marks"
       className={cn(
-        'flex items-center justify-between gap-2 pt-0.5 text-[12px] text-glaze-n600',
+        'flex items-center justify-between gap-2 pt-0.5 text-xs text-glaze-n600',
         className,
       )}
       {...props}
@@ -283,7 +283,7 @@ export function SliderMark({ active = false, className, ...props }: SliderMarkPr
       data-slot="slider-mark"
       data-active={active ? '' : undefined}
       className={cn(
-        'cursor-pointer rounded-full px-1.5 py-0.5 text-[12px] transition-colors outline-none focus-visible:ring-2 focus-visible:ring-glaze-periwinkle-500',
+        'cursor-pointer rounded-full px-1.5 py-0.5 text-xs transition-colors outline-none focus-visible:ring-2 focus-visible:ring-glaze-accent-500',
         active ? 'font-bold text-glaze-n900' : 'font-medium text-glaze-n600 hover:text-glaze-n900',
         className,
       )}

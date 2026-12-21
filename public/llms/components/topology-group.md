@@ -241,7 +241,7 @@ export function TopologyGroupCollapseTrigger({
       aria-expanded={!collapsed}
       aria-label={collapsed ? '展开分组' : '收起分组'}
       className={cn(
-        'nodrag nopan -ml-1 flex h-6 w-6 shrink-0 cursor-pointer items-center justify-center rounded-full text-(--topology-group-soft) outline-none transition-colors hover:bg-glaze-n0 hover:text-(--topology-group-ink) focus-visible:ring-2 focus-visible:ring-glaze-periwinkle-500',
+        'nodrag nopan -ml-1 flex h-6 w-6 shrink-0 cursor-pointer items-center justify-center rounded-full text-(--topology-group-soft) outline-none transition-colors hover:bg-glaze-n0 hover:text-(--topology-group-ink) focus-visible:ring-2 focus-visible:ring-glaze-accent-500',
         className,
       )}
       {...props}
@@ -278,7 +278,7 @@ export function TopologyGroupTitle({ className, ...props }: React.ComponentProps
     <span
       data-slot="topology-group-title"
       className={cn(
-        'order-2 min-w-0 flex-1 truncate font-glaze-display text-[14px] font-bold text-(--topology-group-ink) @[380px]/topology-group:flex-none',
+        'order-2 min-w-0 flex-1 truncate font-glaze-display text-sm font-semibold text-(--topology-group-ink) @[380px]/topology-group:flex-none',
         className,
       )}
       {...props}
@@ -291,7 +291,7 @@ export function TopologyGroupDescription({ className, ...props }: React.Componen
     <span
       data-slot="topology-group-description"
       className={cn(
-        'order-4 min-w-0 flex-1 truncate font-glaze-mono text-[12px] leading-4 text-(--topology-group-soft) @[380px]/topology-group:order-3 @[380px]/topology-group:flex-initial',
+        'order-4 min-w-0 flex-1 truncate font-glaze-mono text-xs text-(--topology-group-soft) @[380px]/topology-group:order-3 @[380px]/topology-group:flex-initial',
         className,
       )}
       {...props}
@@ -313,7 +313,7 @@ export function TopologyGroupSummary({
     <div
       data-slot="topology-group-summary"
       className={cn(
-        'order-5 ml-auto inline-flex shrink-0 items-center gap-1.5 rounded-full bg-glaze-n0 px-2.5 py-0.5 text-[12px] font-semibold text-(--topology-group-summary-ink)',
+        'order-5 ml-auto inline-flex shrink-0 items-center gap-1.5 rounded-full bg-glaze-n0 px-2.5 py-0.5 text-xs font-medium text-(--topology-group-summary-ink)',
         className,
       )}
       style={{ '--topology-group-summary-ink': SEMANTIC_TOKENS[status].ink, ...style } as CSSVars}

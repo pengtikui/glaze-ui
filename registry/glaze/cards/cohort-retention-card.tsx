@@ -58,15 +58,15 @@ export function CohortRetentionCard({
     >
       <div className="flex flex-wrap items-end justify-between gap-3">
         <div className="flex flex-col gap-0.5">
-          <span className="font-glaze-display text-[20px] font-semibold text-(--tile-ink)">
+          <span className="font-glaze-display text-xl font-semibold text-(--tile-ink)">
             {title}
           </span>
           {subtitle && (
-            <span className="text-[12px] text-(--tile-soft)">{subtitle}</span>
+            <span className="text-xs text-(--tile-soft)">{subtitle}</span>
           )}
         </div>
 
-        <div className="flex items-center gap-1.5 text-[11px] text-(--tile-soft)">
+        <div className="flex items-center gap-1.5 text-2xs text-(--tile-soft)">
           <span className="tabular-nums">低</span>
           <div className="flex items-center gap-1">
             {LEGEND_STEPS.map((pct) => (
@@ -86,16 +86,16 @@ export function CohortRetentionCard({
         <table className="w-full border-separate border-spacing-1.5 text-left">
           <thead>
             <tr>
-              <th className="min-w-24 pb-1 pr-2 text-[12px] font-semibold text-(--tile-soft)">
+              <th className="min-w-24 pb-1 pr-2 text-xs font-medium text-(--tile-soft)">
                 群组
               </th>
-              <th className="min-w-16 pb-1 pr-2 text-right text-[12px] font-semibold text-(--tile-soft)">
+              <th className="min-w-16 pb-1 pr-2 text-right text-xs font-medium text-(--tile-soft)">
                 人数
               </th>
               {headers.map((header) => (
                 <th
                   key={header}
-                  className="min-w-16 pb-1 text-center text-[12px] font-semibold whitespace-nowrap text-(--tile-soft)"
+                  className="min-w-16 pb-1 text-center text-xs font-medium whitespace-nowrap text-(--tile-soft)"
                 >
                   {header}
                 </th>
@@ -105,10 +105,10 @@ export function CohortRetentionCard({
           <tbody>
             {rows.map((row) => (
               <tr key={row.cohort}>
-                <td className="pr-2 text-[13px] font-semibold whitespace-nowrap text-(--tile-ink)">
+                <td className="pr-2 text-sm font-medium whitespace-nowrap text-(--tile-ink)">
                   {row.cohort}
                 </td>
-                <td className="pr-2 text-right font-glaze-mono text-[12px] whitespace-nowrap tabular-nums text-(--tile-soft)">
+                <td className="pr-2 text-right font-glaze-mono text-xs whitespace-nowrap tabular-nums text-(--tile-soft)">
                   {row.size.toLocaleString()}
                 </td>
                 {headers.map((header, idx) => {
@@ -117,7 +117,7 @@ export function CohortRetentionCard({
                     return (
                       <td
                         key={`${row.cohort}-${header}`}
-                        className="h-9 rounded-[10px] px-2 text-center font-glaze-mono text-[12px] tabular-nums"
+                        className="h-9 rounded-[10px] px-2 text-center font-glaze-mono text-xs tabular-nums"
                         style={{
                           backgroundColor: emptyBg,
                           color: alpha(theme.soft, 45),
@@ -138,7 +138,7 @@ export function CohortRetentionCard({
                     <td
                       key={`${row.cohort}-${header}`}
                       className={cn(
-                        'h-9 rounded-[10px] px-2 text-center font-glaze-mono text-[12px] font-semibold whitespace-nowrap tabular-nums',
+                        'h-9 rounded-[10px] px-2 text-center font-glaze-mono text-xs font-medium whitespace-nowrap tabular-nums',
                         clamped >= 55 && 'text-glaze-on-accent',
                       )}
                       style={{

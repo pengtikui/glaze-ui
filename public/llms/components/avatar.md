@@ -23,7 +23,7 @@ Extends: `Omit<React.ComponentProps<typeof BaseAvatar.Root>, 'className'>`
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
-| `hue?` | `Hue` | `'periwinkle'` | Background color when there is no image |
+| `hue?` | `Hue` | `'accent'` | Background color when there is no image |
 | `size?` | `AvatarSize` | `'md'` | Size: xs 24px, sm 32px, md 40px, lg 48px |
 | `className?` | `string` | — | — |
 
@@ -79,10 +79,10 @@ export interface AvatarProps
 }
 
 const SIZE_CLASSES: Record<AvatarSize, string> = {
-  xs: 'h-6 w-6 text-[12px]',
-  sm: 'h-8 w-8 text-[12px]',
-  md: 'h-10 w-10 text-[14px]',
-  lg: 'h-12 w-12 text-[17px]',
+  xs: 'h-6 w-6 text-xs',
+  sm: 'h-8 w-8 text-xs',
+  md: 'h-10 w-10 text-sm',
+  lg: 'h-12 w-12 text-base',
 }
 
 const HUE_CLASSES: Record<Hue, string> = {
@@ -94,10 +94,11 @@ const HUE_CLASSES: Record<Hue, string> = {
   lemon: 'bg-glaze-lemon-100 text-glaze-lemon-700',
   aqua: 'bg-glaze-aqua-100 text-glaze-aqua-700',
   periwinkle: 'bg-glaze-periwinkle-100 text-glaze-periwinkle-700',
+  accent: 'bg-glaze-accent-100 text-glaze-accent-700',
   coral: 'bg-glaze-coral-100 text-glaze-coral-700',
 }
 
-export function Avatar({ hue = 'periwinkle', size = 'md', className, ...props }: AvatarProps) {
+export function Avatar({ hue = 'accent', size = 'md', className, ...props }: AvatarProps) {
   return (
     <BaseAvatar.Root
       data-slot="avatar"

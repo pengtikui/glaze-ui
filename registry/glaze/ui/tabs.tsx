@@ -18,7 +18,7 @@ export function TabsList({
     <BaseTabs.List
       data-slot="tabs-list"
       className={cn(
-        'relative isolate inline-flex w-fit items-center gap-1 rounded-full bg-glaze-n50 p-1',
+        'relative isolate inline-flex w-fit items-center gap-1 rounded-control bg-glaze-n50 p-1',
         className,
       )}
       {...props}
@@ -37,7 +37,7 @@ export function TabsIndicator({
     <BaseTabs.Indicator
       data-slot="tabs-indicator"
       className={cn(
-        'pointer-events-none absolute top-0 left-0 z-0 rounded-full bg-glaze-raised shadow-glaze-subtle',
+        'pointer-events-none absolute top-0 left-0 z-0 rounded-thumb bg-glaze-raised shadow-glaze-subtle',
         'h-(--active-tab-height) w-(--active-tab-width)',
         '[transform:translate3d(var(--active-tab-left),var(--active-tab-top),0)]',
         'will-change-[transform,width] transition-[transform,width,height] duration-200 ease-[cubic-bezier(0.22,1,0.36,1)]',
@@ -53,10 +53,10 @@ export function TabsTrigger({ className, ...props }: React.ComponentProps<typeof
     <BaseTabs.Tab
       data-slot="tabs-trigger"
       className={cn(
-        'relative z-10 inline-flex h-8 cursor-pointer items-center justify-center gap-1.5 rounded-full px-4 text-[14px] font-semibold whitespace-nowrap select-none outline-none',
+        'relative z-10 inline-flex h-8 cursor-pointer items-center justify-center gap-1.5 rounded-thumb px-3.5 text-sm font-medium whitespace-nowrap select-none outline-none',
         'transition-colors duration-200 ease-[cubic-bezier(0.22,1,0.36,1)]',
         'text-glaze-n700 hover:text-glaze-n900 data-active:text-glaze-n900',
-        'focus-visible:ring-2 focus-visible:ring-glaze-periwinkle-500',
+        'focus-visible:ring-2 focus-visible:ring-glaze-accent-500',
         className,
       )}
       {...props}

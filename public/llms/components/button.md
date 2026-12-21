@@ -44,7 +44,7 @@ Extends: `Omit<React.ComponentProps<typeof BaseButton>, 'className'>`
 | --- | --- | --- | --- |
 | `variant?` | `ButtonVariant` | `'primary'` | — |
 | `size?` | `ButtonSize` | `'md'` | — |
-| `hue?` | `Hue` | `'periwinkle'` | Color of the `soft` variant |
+| `hue?` | `Hue` | `'accent'` | Color of the `soft` variant |
 | `pressScale?` | `boolean` | `true` | Scales to 0.97 when pressed; turned off automatically when used as a popup trigger |
 | `className?` | `string` | — | — |
 
@@ -100,9 +100,9 @@ export interface ButtonProps
 }
 
 const SIZE_CLASSES: Record<ButtonSize, string> = {
-  sm: 'h-8 px-3.5 text-[12px]',
-  md: 'h-11 px-5 text-[14px]',
-  lg: 'h-12 px-6 text-[15px]',
+  sm: 'h-8 px-3 text-xs',
+  md: 'h-10 px-4 text-sm',
+  lg: 'h-11 px-5 text-base',
   icon: 'h-10 w-10 p-0',
 }
 
@@ -115,12 +115,13 @@ const SOFT_CLASSES: Record<Hue, string> = {
   lemon: 'bg-glaze-lemon-100 text-glaze-lemon-700',
   aqua: 'bg-glaze-aqua-100 text-glaze-aqua-700',
   periwinkle: 'bg-glaze-periwinkle-100 text-glaze-periwinkle-700',
+  accent: 'bg-glaze-accent-100 text-glaze-accent-700',
   coral: 'bg-glaze-coral-100 text-glaze-coral-700',
 }
 
 const VARIANT_CLASSES: Record<Exclude<ButtonVariant, 'soft'>, string> = {
   primary:
-    'bg-glaze-inverse text-glaze-on-inverse hover:bg-glaze-inverse-hover data-popup-open:bg-glaze-inverse-hover',
+    'bg-glaze-inverse text-glaze-on-inverse shadow-glaze-button hover:bg-glaze-inverse-hover data-popup-open:bg-glaze-inverse-hover',
   secondary: 'bg-glaze-n50 text-glaze-n900 hover:bg-glaze-n100 data-popup-open:bg-glaze-n100',
   ghost:
     'bg-transparent text-glaze-n700 hover:bg-glaze-n50 hover:text-glaze-n900 data-popup-open:bg-glaze-n50 data-popup-open:text-glaze-n900',
@@ -143,7 +144,7 @@ const ButtonGroupContext = React.createContext<ButtonGroupOrientation | null>(nu
 export function Button({
   variant = 'primary',
   size = 'md',
-  hue = 'periwinkle',
+  hue = 'accent',
   pressScale = true,
   className,
   disabled,
@@ -160,11 +161,11 @@ export function Button({
       data-size={size}
       disabled={disabled}
       className={cn(
-        'inline-flex shrink-0 cursor-pointer items-center justify-center gap-2 rounded-full font-semibold whitespace-nowrap select-none outline-none',
+        'inline-flex shrink-0 cursor-pointer items-center justify-center gap-2 rounded-full font-medium whitespace-nowrap select-none outline-none',
         enablePressScale
           ? PRESS_CLASS
           : 'transition-[background-color,color,filter,box-shadow] duration-150 ease-[cubic-bezier(0.2,0,0,1)]',
-        'focus-visible:ring-2 focus-visible:ring-glaze-periwinkle-500 focus-visible:ring-offset-2',
+        'focus-visible:ring-2 focus-visible:ring-glaze-accent-500 focus-visible:ring-offset-2',
         'data-disabled:pointer-events-none data-disabled:opacity-45',
         size === 'icon' && groupOrientation
           ? GROUP_ICON_CLASSES[groupOrientation]

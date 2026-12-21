@@ -264,7 +264,7 @@ export function Sidebar({
           (variant === 'floating' || variant === 'inset'
             ? 'sticky top-4 h-[calc(100vh-32px)]'
             : 'sticky top-0 h-screen'),
-        variant === 'floating' && 'rounded-tile bg-glaze-n0',
+        variant === 'floating' && 'rounded-tile shadow-glaze-tile bg-glaze-n0',
         variant === 'sidebar' && 'bg-glaze-n0',
         variant === 'inset' && 'bg-transparent',
         side === 'right' && 'order-last',
@@ -295,7 +295,7 @@ export function SidebarInset({ className, ...props }: React.ComponentProps<'div'
         variant === 'sidebar' && 'bg-glaze-canvas',
         variant === 'inset' &&
           cn(
-            'overflow-hidden rounded-tile bg-glaze-n0',
+            'overflow-hidden rounded-tile shadow-glaze-tile bg-glaze-n0',
             contained ? 'h-full' : 'min-h-[calc(100vh-32px)]',
           ),
         className,
@@ -471,7 +471,7 @@ export function SidebarGroupLabel({ className, render, ...props }: SidebarGroupL
     props: {
       'data-slot': 'sidebar-group-label',
       className: cn(
-        'mb-1 flex h-5.5 shrink-0 items-center gap-1 px-3 text-[12px] font-semibold tracking-[0.06em] text-glaze-n600 uppercase outline-none transition-colors',
+        'mb-1 flex h-5.5 shrink-0 items-center gap-1 px-3 text-xs font-medium tracking-wide text-glaze-n600 uppercase outline-none transition-colors',
         '[&:is(button)]:cursor-pointer [&:is(button)]:hover:text-glaze-n900 [&>svg]:shrink-0',
         className,
       ),
@@ -501,7 +501,7 @@ export function SidebarGroupAction({ className, ...props }: React.ComponentProps
       type="button"
       data-slot="sidebar-group-action"
       className={cn(
-        'absolute top-3 right-3 inline-flex h-5.5 w-5.5 shrink-0 cursor-pointer items-center justify-center rounded-full text-glaze-n500 outline-none group-first/sidebar-group:top-1 hover:bg-glaze-n50 hover:text-glaze-n900 focus-visible:ring-2 focus-visible:ring-glaze-periwinkle-500',
+        'absolute top-3 right-3 inline-flex h-5.5 w-5.5 shrink-0 cursor-pointer items-center justify-center rounded-full text-glaze-n500 outline-none group-first/sidebar-group:top-1 hover:bg-glaze-n50 hover:text-glaze-n900 focus-visible:ring-2 focus-visible:ring-glaze-accent-500',
         PRESS_CLASS,
         className,
       )}
@@ -547,22 +547,22 @@ export function SidebarMenuItem({ className, ...props }: React.ComponentProps<'l
 type SidebarMenuButtonSize = 'sm' | 'default' | 'lg'
 
 const MENU_BUTTON_SIZE: Record<SidebarMenuButtonSize, string> = {
-  sm: 'h-8.5 text-[12px]',
-  default: 'h-9.5 text-[14px]',
-  lg: 'h-11 text-[14px]',
+  sm: 'h-8.5 text-xs',
+  default: 'h-9.5 text-sm',
+  lg: 'h-11 text-sm',
 }
 
 function menuButtonClass(isActive: boolean, iconRail: boolean, size: SidebarMenuButtonSize) {
   return cn(
-    'relative flex w-full items-center rounded-full text-left font-semibold transition-colors duration-150 ease-[cubic-bezier(0.2,0,0,1)] select-none outline-none no-underline',
-    'focus-visible:ring-2 focus-visible:ring-glaze-periwinkle-500',
+    'relative flex w-full items-center rounded-control text-left font-medium transition-colors duration-150 ease-[cubic-bezier(0.2,0,0,1)] select-none outline-none no-underline',
+    'focus-visible:ring-2 focus-visible:ring-glaze-accent-500',
     'disabled:pointer-events-none disabled:opacity-60 aria-disabled:pointer-events-none aria-disabled:opacity-60',
     '[&>span]:min-w-0 [&>span]:truncate [&>svg]:shrink-0',
     iconRail
       ? 'mx-auto h-10 w-10 justify-center p-0 [&>:not(:first-child)]:sr-only'
       : cn('gap-2.5 px-3', MENU_BUTTON_SIZE[size]),
     isActive
-      ? 'cursor-pointer bg-glaze-periwinkle-50 text-glaze-periwinkle-900 [&>svg:first-child]:text-glaze-periwinkle-700'
+      ? 'cursor-pointer bg-glaze-accent-50 text-glaze-accent-900 [&>svg:first-child]:text-glaze-accent-700'
       : 'cursor-pointer text-glaze-n700 hover:bg-glaze-n25 hover:text-glaze-n900 [&>svg:first-child]:text-glaze-n600 hover:[&>svg:first-child]:text-glaze-n900',
   )
 }
@@ -644,7 +644,7 @@ export function SidebarMenuBadge({ className, ...props }: React.ComponentProps<'
     <span
       data-slot="sidebar-menu-badge"
       className={cn(
-        'ml-auto inline-flex shrink-0 items-center justify-center gap-1.5 font-glaze-mono text-[12px] font-semibold text-glaze-n600 select-none',
+        'ml-auto inline-flex shrink-0 items-center justify-center gap-1.5 font-glaze-mono text-xs font-medium text-glaze-n600 select-none',
         className,
       )}
       {...props}
@@ -696,13 +696,13 @@ export function SidebarMenuSubButton({
       'data-active': isActive ? 'true' : undefined,
       'aria-current': isActive ? 'page' : undefined,
       className: cn(
-        'flex w-full cursor-pointer items-center gap-2.5 rounded-full pr-2.5 pl-3 text-left font-semibold transition-colors duration-150 select-none outline-none no-underline',
-        'focus-visible:ring-2 focus-visible:ring-glaze-periwinkle-500',
+        'flex w-full cursor-pointer items-center gap-2.5 rounded-control pr-2.5 pl-3 text-left font-medium transition-colors duration-150 select-none outline-none no-underline',
+        'focus-visible:ring-2 focus-visible:ring-glaze-accent-500',
         '[&>span]:min-w-0 [&>span]:truncate [&>svg]:shrink-0',
         'before:size-1.5 before:shrink-0 before:rounded-full before:transition-colors has-[>svg:first-child]:before:hidden',
-        size === 'sm' ? 'h-8 text-[12px]' : 'h-8.5 text-[12px]',
+        size === 'sm' ? 'h-8 text-xs' : 'h-8.5 text-xs',
         isActive
-          ? 'bg-glaze-periwinkle-50 text-glaze-periwinkle-900 before:bg-glaze-periwinkle-700 [&>svg:first-child]:text-glaze-periwinkle-700'
+          ? 'bg-glaze-accent-50 text-glaze-accent-900 before:bg-glaze-accent-700 [&>svg:first-child]:text-glaze-accent-700'
           : 'text-glaze-n700 before:bg-glaze-n300 hover:bg-glaze-n25 hover:text-glaze-n900 hover:before:bg-glaze-n500 [&>svg:first-child]:text-glaze-n600 hover:[&>svg:first-child]:text-glaze-n900',
         className,
       ),
@@ -802,7 +802,7 @@ export function SidebarMenuCollapsibleTrigger({
         'group/collapsible',
         menuButtonClass(false, false, size === 'sm' ? 'sm' : 'default'),
         isActive &&
-          'text-glaze-periwinkle-900 hover:bg-glaze-periwinkle-50/70 hover:text-glaze-periwinkle-900 [&>svg:first-child]:text-glaze-periwinkle-700 hover:[&>svg:first-child]:text-glaze-periwinkle-700',
+          'text-glaze-accent-900 hover:bg-glaze-accent-50/70 hover:text-glaze-accent-900 [&>svg:first-child]:text-glaze-accent-700 hover:[&>svg:first-child]:text-glaze-accent-700',
         '[&>[data-slot=sidebar-menu-badge]~[data-slot=sidebar-menu-collapsible-caret]]:ml-0',
         className,
       )}

@@ -20,21 +20,21 @@ export interface HoldButtonProps extends Omit<React.ComponentProps<'button'>, 'o
 }
 
 const SIZE_CLASSES: Record<HoldButtonSize, string> = {
-  sm: 'h-8 px-3.5 text-[12px]',
-  md: 'h-11 px-5 text-[14px]',
-  lg: 'h-12 px-6 text-[15px]',
+  sm: 'h-8 px-3.5 text-xs',
+  md: 'h-10 px-4 text-sm',
+  lg: 'h-12 px-6 text-base',
 }
 
 const BASE_VARIANT: Record<HoldButtonVariant, string> = {
   primary: 'bg-glaze-n50 text-glaze-n900 hover:bg-glaze-n100',
   danger: 'bg-glaze-coral-100 text-glaze-coral-700 hover:bg-glaze-coral-100/90',
-  secondary: 'bg-glaze-periwinkle-100 text-glaze-periwinkle-900',
+  secondary: 'bg-glaze-accent-100 text-glaze-accent-900',
 }
 
 const FILL_VARIANT: Record<HoldButtonVariant, string> = {
   primary: 'bg-glaze-inverse text-glaze-on-inverse',
   danger: 'bg-glaze-coral-700 text-glaze-on-inverse',
-  secondary: 'bg-glaze-periwinkle-700 text-glaze-on-inverse',
+  secondary: 'bg-glaze-accent-700 text-glaze-on-inverse',
 }
 
 export function HoldButton({
@@ -146,9 +146,9 @@ export function HoldButton({
         onKeyUp?.(e)
       }}
       className={cn(
-        'relative inline-flex shrink-0 cursor-pointer items-center justify-center overflow-hidden rounded-full font-semibold whitespace-nowrap select-none outline-none',
+        'relative inline-flex shrink-0 cursor-pointer items-center justify-center overflow-hidden rounded-full font-medium whitespace-nowrap select-none outline-none',
         PRESS_CLASS,
-        'focus-visible:ring-2 focus-visible:ring-glaze-periwinkle-500 focus-visible:ring-offset-2',
+        'focus-visible:ring-2 focus-visible:ring-glaze-accent-500 focus-visible:ring-offset-2',
         'disabled:pointer-events-none disabled:opacity-45',
         SIZE_CLASSES[size],
         BASE_VARIANT[variant],

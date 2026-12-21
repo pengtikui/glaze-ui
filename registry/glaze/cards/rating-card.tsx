@@ -23,10 +23,10 @@ export function RatingCard({
   const numericScore = Number.parseFloat(score)
   return (
     <Tile size={size} tone={tone} className={cn('justify-between', className)} data-slot="rating-card" {...props}>
-      <span className="text-[14px] font-medium" style={{ color: theme.soft }}>
+      <span className="text-sm font-medium" style={{ color: theme.soft }}>
         {label}
       </span>
-      <div className="font-glaze-display text-[48px] leading-none font-bold tracking-[-0.03em]">
+      <div className="font-glaze-display text-5xl leading-none font-bold tracking-tight">
         {score}
       </div>
       <div className="flex flex-col gap-1">
@@ -36,7 +36,7 @@ export function RatingCard({
           readOnly
           size="sm"
         />
-        <span className="text-[12px]" style={{ color: theme.soft }}>
+        <span className="text-xs" style={{ color: theme.soft }}>
           {reviews}
         </span>
       </div>

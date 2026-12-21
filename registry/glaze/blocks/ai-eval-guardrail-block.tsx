@@ -222,11 +222,11 @@ export function AiEvalGuardrailBlock({
     >
       <div className="flex flex-wrap items-end justify-between gap-4">
         <div>
-          <h2 className="m-0 font-glaze-display text-[22px] leading-[28px] font-semibold text-glaze-sky-900">
+          <h2 className="m-0 font-glaze-display text-xl font-semibold text-glaze-sky-900">
             {title}
           </h2>
           {subtitle && (
-            <p className="m-0 mt-1 text-[14px] leading-[20px] text-glaze-n700">{subtitle}</p>
+            <p className="m-0 mt-1 text-sm text-glaze-n700">{subtitle}</p>
           )}
         </div>
 
@@ -244,44 +244,44 @@ export function AiEvalGuardrailBlock({
 
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
         <Tile size="s" tone="peach" className="min-h-34 justify-between">
-          <div className="flex items-center justify-between text-[13px] font-semibold">
+          <div className="flex items-center justify-between text-sm font-medium">
             <span>待复核告警</span>
             <ShieldWarning size={18} weight="duotone" />
           </div>
           <div>
             <RollingNumber
               value={pendingCount}
-              className="font-glaze-display text-[34px] font-bold"
+              className="font-glaze-display text-3xl font-bold"
             />
-            <div className="mt-1 text-[12px] opacity-75">需确认拦截或放行</div>
+            <div className="mt-1 text-xs opacity-75">需确认拦截或放行</div>
           </div>
         </Tile>
 
         <Tile size="s" tone="coral" className="min-h-34 justify-between">
-          <div className="flex items-center justify-between text-[13px] font-semibold">
+          <div className="flex items-center justify-between text-sm font-medium">
             <span>今日拦截风险</span>
             <ShieldCheck size={18} weight="duotone" />
           </div>
           <div>
             <RollingNumber
               value={blockedCount}
-              className="font-glaze-display text-[34px] font-bold"
+              className="font-glaze-display text-3xl font-bold"
             />
-            <div className="mt-1 text-[12px] opacity-75">PII 脱敏与注入阻断累计</div>
+            <div className="mt-1 text-xs opacity-75">PII 脱敏与注入阻断累计</div>
           </div>
         </Tile>
 
         <Tile size="s" tone="mint" className="min-h-34 justify-between">
-          <div className="flex items-center justify-between text-[13px] font-semibold">
+          <div className="flex items-center justify-between text-sm font-medium">
             <span>人工复核放行</span>
             <CheckCircle size={18} weight="duotone" />
           </div>
           <div>
             <RollingNumber
               value={allowedCount}
-              className="font-glaze-display text-[34px] font-bold"
+              className="font-glaze-display text-3xl font-bold"
             />
-            <div className="mt-1 text-[12px] opacity-75">误报率 0.34% · 符合阈值</div>
+            <div className="mt-1 text-xs opacity-75">误报率 0.34% · 符合阈值</div>
           </div>
         </Tile>
       </div>

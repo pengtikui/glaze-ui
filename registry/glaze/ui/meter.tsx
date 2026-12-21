@@ -17,6 +17,7 @@ const INDICATOR_CLASSES: Record<Hue, string> = {
   lemon: 'bg-glaze-lemon-500',
   aqua: 'bg-glaze-aqua-500',
   periwinkle: 'bg-glaze-periwinkle-500',
+  accent: 'bg-glaze-accent-500',
   coral: 'bg-glaze-coral-500',
 }
 
@@ -87,7 +88,7 @@ export function MeterLabel({ className, ...props }: React.ComponentProps<typeof 
   return (
     <BaseMeter.Label
       data-slot="meter-label"
-      className={cn('text-[14px] font-semibold text-glaze-n900', className)}
+      className={cn('text-sm font-semibold text-glaze-n900', className)}
       {...props}
     />
   )
@@ -105,7 +106,7 @@ export function MeterValue({ className, children, ...props }: MeterValueProps) {
     <BaseMeter.Value
       data-slot="meter-value"
       className={cn(
-        'ms-auto font-glaze-display text-[14px] font-bold text-glaze-n900 tabular-nums',
+        'ms-auto font-glaze-display text-sm font-semibold text-glaze-n900 tabular-nums',
         className,
       )}
       {...props}

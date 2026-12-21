@@ -86,7 +86,7 @@ export function AiClarifyingQuestion({
         }}
         className={cn(
           'flex w-full flex-col gap-3 rounded-inner p-4 transition-colors',
-          answered ? 'bg-glaze-mint-50 text-glaze-mint-900' : 'bg-glaze-periwinkle-50 text-glaze-periwinkle-900',
+          answered ? 'bg-glaze-mint-50 text-glaze-mint-900' : 'bg-glaze-accent-50 text-glaze-accent-900',
           className,
         )}
         {...props}
@@ -121,18 +121,18 @@ export function AiClarifyingQuestionHeader({
             'mt-0.5 inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-full',
             answered
               ? 'bg-glaze-mint-100 text-glaze-mint-700'
-              : 'bg-glaze-periwinkle-100 text-glaze-periwinkle-700',
+              : 'bg-glaze-accent-100 text-glaze-accent-700',
           )}
         >
           {answered ? <CheckCircle size={16} weight="fill" /> : <Question size={16} weight="duotone" />}
         </span>
         <div className="flex min-w-0 flex-col gap-0.5">
-          <span className="font-glaze-display text-[14px] font-semibold">{title}</span>
+          <span className="font-glaze-display text-sm font-semibold">{title}</span>
           {answered ? (
-            <span className="text-[13px] font-medium text-glaze-mint-700">{value}</span>
+            <span className="text-sm font-medium text-glaze-mint-700">{value}</span>
           ) : (
             description && (
-              <span className="text-[12px] leading-relaxed text-glaze-periwinkle-700">
+              <span className="text-xs leading-relaxed text-glaze-accent-700">
                 {description}
               </span>
             )
@@ -145,7 +145,7 @@ export function AiClarifyingQuestionHeader({
           type="button"
           onClick={reopen}
           className={cn(
-            'inline-flex h-7 shrink-0 cursor-pointer items-center gap-1 rounded-full bg-glaze-mint-100 px-2.5 text-[12px] font-semibold text-glaze-mint-900 outline-none hover:brightness-95',
+            'inline-flex h-7 shrink-0 cursor-pointer items-center gap-1 rounded-full bg-glaze-mint-100 px-2.5 text-xs font-medium text-glaze-mint-900 outline-none hover:brightness-95',
             PRESS_CLASS,
           )}
         >
@@ -209,17 +209,17 @@ export function AiClarifyingQuestionOption({
         onClick?.(e)
       }}
       className={cn(
-        'flex w-full cursor-pointer items-center justify-between gap-3 rounded-control bg-glaze-n0 px-3.5 py-2.5 text-left text-[13px] transition-colors outline-none',
+        'flex w-full cursor-pointer items-center justify-between gap-3 rounded-control bg-glaze-n0 px-3.5 py-2.5 text-left text-sm transition-colors outline-none',
         PRESS_CLASS,
-        'hover:bg-glaze-periwinkle-100/70 focus-visible:ring-2 focus-visible:ring-glaze-periwinkle-500',
-        selected && 'ring-2 ring-inset ring-glaze-periwinkle-500',
+        'hover:bg-glaze-accent-100/70 focus-visible:ring-2 focus-visible:ring-glaze-accent-500',
+        selected && 'ring-2 ring-inset ring-glaze-accent-500',
         className,
       )}
       {...props}
     >
       <div className="flex min-w-0 flex-col gap-0.5">
         <span className="font-semibold text-glaze-n900">{children ?? value}</span>
-        {description && <span className="text-[12px] text-glaze-n600">{description}</span>}
+        {description && <span className="text-xs text-glaze-n600">{description}</span>}
       </div>
       {shortcut && <Kbd>{shortcut}</Kbd>}
     </button>

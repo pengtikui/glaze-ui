@@ -30,12 +30,12 @@ export function MilestoneBannerCard({
       <div className="flex items-start justify-between gap-3">
         <div className="min-w-0 flex-1">
           <span
-            className="inline-block rounded-full px-2.5 py-0.5 font-glaze-mono text-[12px] font-semibold whitespace-nowrap"
+            className="inline-block rounded-full px-2.5 py-0.5 font-glaze-mono text-xs font-medium whitespace-nowrap"
             style={{ backgroundColor: theme.track, color: theme.ink }}
           >
             {version}
           </span>
-          <div className="mt-1.5 truncate font-glaze-display text-[22px] font-semibold">{title}</div>
+          <div className="mt-1.5 truncate font-glaze-display text-xl font-semibold">{title}</div>
         </div>
         <div className="flex shrink-0 -space-x-2">
           {owners.map((o, i) => (
@@ -45,7 +45,7 @@ export function MilestoneBannerCard({
       </div>
       <div className="flex flex-col gap-1.5">
         <Progress value={progress} />
-        <div className="flex justify-between text-[12px]" style={{ color: theme.soft }}>
+        <div className="flex justify-between text-xs" style={{ color: theme.soft }}>
           <span>已完成 {progress}%</span>
           <span>目标交付：{dueDate}</span>
         </div>

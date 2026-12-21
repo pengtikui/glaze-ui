@@ -26,7 +26,7 @@ export function FieldLabel({ className, ...props }: React.ComponentProps<typeof 
   return (
     <BaseField.Label
       data-slot="field-label"
-      className={cn('text-[14px] font-semibold text-glaze-n900', className)}
+      className={cn('text-sm font-semibold text-glaze-n900', className)}
       {...props}
     />
   )
@@ -39,7 +39,7 @@ export function FieldDescription({
   return (
     <BaseField.Description
       data-slot="field-description"
-      className={cn('text-[12px] text-glaze-n600', className)}
+      className={cn('text-xs text-glaze-n600', className)}
       {...props}
     />
   )
@@ -49,7 +49,7 @@ export function FieldError({ className, ...props }: React.ComponentProps<typeof 
   return (
     <BaseField.Error
       data-slot="field-error"
-      className={cn('text-[12px] font-medium text-glaze-coral-700', className)}
+      className={cn('text-xs font-medium text-glaze-coral-700', className)}
       {...props}
     />
   )

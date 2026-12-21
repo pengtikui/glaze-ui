@@ -93,12 +93,12 @@ export function AiWorkspaceConsoleCard({
               <FileCode size={14} weight="duotone" className="shrink-0 text-glaze-periwinkle-500" />
             )
           }
-          className="text-[12px]"
+          className="text-xs"
         >
           <span className="truncate font-glaze-mono">{node.name}</span>
           {badge && (
             <span
-              className="ml-auto shrink-0 rounded-full px-1.5 py-0.5 font-glaze-mono text-[12px] font-semibold"
+              className="ml-auto shrink-0 rounded-full px-1.5 py-0.5 font-glaze-mono text-xs font-medium"
               style={{ backgroundColor: badge.bg, color: badge.color }}
             >
               {badge.label}
@@ -116,8 +116,8 @@ export function AiWorkspaceConsoleCard({
     <Tile size={size} tone={tone} className={cn('gap-4', className)} data-slot="ai-workspace-console-card" {...props}>
       <div className="flex flex-wrap items-center justify-between gap-2">
         <div>
-          <span className="font-glaze-display text-[22px] font-semibold">{title}</span>
-          {subtitle && <p className="m-0 mt-0.5 text-[14px] text-(--tile-soft)">{subtitle}</p>}
+          <span className="font-glaze-display text-xl font-semibold">{title}</span>
+          {subtitle && <p className="m-0 mt-0.5 text-sm text-(--tile-soft)">{subtitle}</p>}
         </div>
         <div className="flex items-center gap-2">
           <HueTag hue="mint" size="sm">

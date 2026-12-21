@@ -238,7 +238,7 @@ function SankeyTooltipBox({
   const formatted = valueFormatter ? valueFormatter(val) : val.toLocaleString()
 
   return (
-    <div className="rounded-overlay border border-glaze-n100 bg-glaze-n0 px-3 py-2 text-[12px] text-glaze-n900 shadow-glaze-overlay">
+    <div className="rounded-overlay border border-glaze-n100 bg-glaze-n0 px-3 py-2 text-xs text-glaze-n900 shadow-glaze-overlay">
       <div className="font-semibold">
         {sourceName && targetName ? `${sourceName} → ${targetName}` : (inner.name ?? outer?.name)}
       </div>

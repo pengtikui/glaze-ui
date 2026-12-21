@@ -340,10 +340,10 @@ export function CommerceProductCatalogBlock({
     >
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div className="min-w-0">
-          <h2 className="m-0 font-glaze-display text-[22px] leading-7 font-bold tracking-[-0.02em] text-glaze-n900">
+          <h2 className="m-0 font-glaze-display text-xl font-bold tracking-tight text-glaze-n900">
             {title}
           </h2>
-          <p className="mt-0.5 mb-0 text-[13px] text-glaze-n600">{resolvedSubtitle}</p>
+          <p className="mt-0.5 mb-0 text-sm text-glaze-n600">{resolvedSubtitle}</p>
         </div>
 
         <SegmentedControl
@@ -406,7 +406,7 @@ export function CommerceProductCatalogBlock({
             options={categories}
           />
 
-          <label className="inline-flex cursor-pointer items-center gap-2 text-[13px] font-medium text-glaze-n700 select-none">
+          <label className="inline-flex cursor-pointer items-center gap-2 text-sm font-medium text-glaze-n700 select-none">
             <Checkbox
               checked={allVisibleSelected}
               indeterminate={someVisibleSelected}
@@ -482,10 +482,10 @@ export function CommerceProductCatalogBlock({
                     <Package size={18} weight="duotone" />
                   </ItemIcon>
                   <div className="min-w-0 flex-1">
-                    <div className="truncate text-[15px] font-bold text-glaze-n900">
+                    <div className="truncate text-base font-semibold text-glaze-n900">
                       {product.name}
                     </div>
-                    <div className="mt-0.5 flex items-center gap-2 font-glaze-mono text-[12px] text-glaze-n600">
+                    <div className="mt-0.5 flex items-center gap-2 font-glaze-mono text-xs text-glaze-n600">
                       <span>{product.sku}</span>
                       <span>·</span>
                       <span>{product.updatedAt}</span>
@@ -495,33 +495,33 @@ export function CommerceProductCatalogBlock({
 
                 <div className="flex items-center justify-between gap-3 rounded-inner bg-glaze-n25 px-3.5 py-2.5">
                   <div>
-                    <div className="text-[11px] font-medium text-glaze-n600">售价（点击修改）</div>
+                    <div className="text-2xs font-medium text-glaze-n600">售价（点击修改）</div>
                     <InlineEdit
                       value={String(product.price)}
                       onValueCommit={(val) => handlePriceCommit(product, val)}
                       className="mt-0.5"
                     >
-                      <InlineEditPreview className="px-1.5 py-0.5 font-glaze-display text-[20px] font-bold text-glaze-n900 tabular-nums">
+                      <InlineEditPreview className="px-1.5 py-0.5 font-glaze-display text-xl font-bold text-glaze-n900 tabular-nums">
                         {formatPrice(product.price)}
                       </InlineEditPreview>
                       <InlineEditInput
                         aria-label={`${product.name} 售价`}
-                        className="w-24 font-glaze-mono text-[15px] font-bold tabular-nums"
+                        className="w-24 font-glaze-mono text-base font-semibold tabular-nums"
                       />
                       <InlineEditControls />
                     </InlineEdit>
                   </div>
 
                   <div className="text-right tabular-nums">
-                    <div className="text-[11px] font-medium text-glaze-n600">库存 / 30日销量</div>
-                    <div className="mt-1 font-glaze-mono text-[13px] font-semibold text-glaze-n900">
+                    <div className="text-2xs font-medium text-glaze-n600">库存 / 30日销量</div>
+                    <div className="mt-1 font-glaze-mono text-sm font-medium text-glaze-n900">
                       {product.stock} 件 · {product.sales30d}
                     </div>
                   </div>
                 </div>
 
                 <div className="flex items-center justify-between gap-2">
-                  <span className="text-[12px] font-semibold text-glaze-n600">
+                  <span className="text-xs font-medium text-glaze-n600">
                     {product.active ? '在售中' : '草稿 / 已下架'}
                   </span>
                   <Switch
@@ -579,7 +579,7 @@ export function CommerceProductCatalogBlock({
                           <div className="truncate font-semibold text-glaze-n900">
                             {product.name}
                           </div>
-                          <div className="font-glaze-mono text-[12px] text-glaze-n600">
+                          <div className="font-glaze-mono text-xs text-glaze-n600">
                             {product.sku}
                           </div>
                         </div>
@@ -600,7 +600,7 @@ export function CommerceProductCatalogBlock({
                         </InlineEditPreview>
                         <InlineEditInput
                           aria-label={`${product.name} 售价`}
-                          className="w-24 font-glaze-mono text-[13px] font-semibold"
+                          className="w-24 font-glaze-mono text-sm font-medium"
                         />
                         <InlineEditControls />
                       </InlineEdit>
@@ -610,7 +610,7 @@ export function CommerceProductCatalogBlock({
                         <StatusPill status={stockMeta.status} size="sm">
                           {stockMeta.label}
                         </StatusPill>
-                        <span className="font-glaze-mono text-[12px] text-glaze-n600">
+                        <span className="font-glaze-mono text-xs text-glaze-n600">
                           {product.stock}
                         </span>
                       </div>
@@ -620,7 +620,7 @@ export function CommerceProductCatalogBlock({
                     </TableCell>
                     <TableCell className="text-right">
                       <div className="inline-flex items-center gap-2">
-                        <span className="text-[12px] text-glaze-n600">
+                        <span className="text-xs text-glaze-n600">
                           {product.active ? '在售' : '草稿'}
                         </span>
                         <Switch

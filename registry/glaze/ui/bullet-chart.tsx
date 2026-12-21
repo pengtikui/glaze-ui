@@ -28,7 +28,7 @@ export interface BulletChartProps extends Omit<React.ComponentProps<'div'>, 'chi
 
 export function BulletChart({
   items,
-  hue = 'periwinkle',
+  hue = 'accent',
   tone,
   className,
   ...props
@@ -53,16 +53,16 @@ export function BulletChart({
           <div key={item.label} data-slot="bullet-item" className="flex flex-col gap-1.5">
             <div className="flex items-baseline justify-between gap-2">
               <div className="flex min-w-0 items-baseline gap-2">
-                <span className="truncate text-[13px] font-semibold" style={{ color: theme.tile.ink }}>
+                <span className="truncate text-sm font-medium" style={{ color: theme.tile.ink }}>
                   {item.label}
                 </span>
                 {item.subtitle && (
-                  <span className="truncate text-[12px]" style={{ color: theme.axisColor }}>
+                  <span className="truncate text-xs" style={{ color: theme.axisColor }}>
                     {item.subtitle}
                   </span>
                 )}
               </div>
-              <div className="flex shrink-0 items-baseline gap-2 font-glaze-mono text-[12px] tabular-nums">
+              <div className="flex shrink-0 items-baseline gap-2 font-glaze-mono text-xs tabular-nums">
                 <span className="font-bold" style={{ color: theme.tile.ink }}>
                   {item.value.toLocaleString()}
                   {item.unit ?? ''}

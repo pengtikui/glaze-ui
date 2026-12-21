@@ -24,7 +24,7 @@ export function MembersCard({
   const theme = TILE_THEMES[tone]
   return (
     <Tile size={size} tone={tone} data-slot="members-card" className={className} {...props}>
-      <span className="text-[14px] font-medium" style={{ color: theme.soft }}>
+      <span className="text-sm font-medium" style={{ color: theme.soft }}>
         {label}
       </span>
       <AvatarGroup>
@@ -41,11 +41,11 @@ export function MembersCard({
         )}
       </AvatarGroup>
       <span className="flex min-w-0 items-baseline gap-1.5">
-        <span className="shrink-0 font-glaze-display text-[32px] leading-7.5 font-bold whitespace-nowrap">
+        <span className="shrink-0 font-glaze-display text-3xl leading-7.5 font-bold whitespace-nowrap">
           {countLabel}
         </span>
         {description && (
-          <span className="truncate text-[14px]" style={{ color: theme.soft }}>
+          <span className="truncate text-sm" style={{ color: theme.soft }}>
             {description}
           </span>
         )}

@@ -24,7 +24,7 @@ export function AuthOnboardingPage() {
               云
             </ItemIcon>
             <div className="flex items-center gap-2.5">
-              <h1 className="m-0 font-glaze-display text-[22px] leading-[28px] font-semibold text-glaze-sky-900">
+              <h1 className="m-0 font-glaze-display text-xl font-semibold text-glaze-sky-900">
                 云帆科技
               </h1>
               <StatusPill status="normal" size="sm">

@@ -35,11 +35,11 @@ export function AlertBannerCard({
      data-slot="alert-banner-card" {...props}>
       <FeatureIcon icon={icon ?? TriangleAlertIcon} hue={iconHue} surface="solid" size="xl" />
       <span className="flex-1 min-w-0 flex flex-col gap-1.5">
-        <span className="font-glaze-display text-[22px] leading-7 font-semibold">
+        <span className="font-glaze-display text-xl font-semibold">
           {title}
         </span>
         {description && (
-          <span className="text-[14px] leading-5.5" style={{ color: theme.soft }}>
+          <span className="text-sm leading-5.5" style={{ color: theme.soft }}>
             {description}
           </span>
         )}

@@ -35,9 +35,9 @@ export function BulletTargetCard({
       {...props}
     >
       <div className="flex flex-wrap items-baseline justify-between gap-2">
-        <div className="font-glaze-display text-[17px] font-semibold">{title}</div>
+        <div className="font-glaze-display text-base font-semibold">{title}</div>
         {subtitle && (
-          <div className="text-[13px]" style={{ color: theme.soft }}>
+          <div className="text-sm" style={{ color: theme.soft }}>
             {subtitle}
           </div>
         )}

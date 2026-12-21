@@ -18,6 +18,7 @@ const TINTED: Record<Hue, string> = {
   lemon: 'bg-glaze-lemon-100 text-glaze-lemon-700',
   aqua: 'bg-glaze-aqua-100 text-glaze-aqua-700',
   periwinkle: 'bg-glaze-periwinkle-100 text-glaze-periwinkle-700',
+  accent: 'bg-glaze-accent-100 text-glaze-accent-700',
   coral: 'bg-glaze-coral-100 text-glaze-coral-700',
 }
 
@@ -50,7 +51,7 @@ export function AiSuggestion({
   onSelect,
   onClick,
   icon,
-  hue = 'periwinkle',
+  hue = 'accent',
   variant = 'neutral',
   className,
   children,
@@ -67,7 +68,7 @@ export function AiSuggestion({
         onSelect?.(suggestion)
       }}
       className={cn(
-        'inline-flex h-9 shrink-0 cursor-pointer items-center gap-1.5 rounded-full px-3.5 text-[12px] font-semibold outline-none',
+        'inline-flex h-9 shrink-0 cursor-pointer items-center gap-1.5 rounded-full px-3.5 text-xs font-medium outline-none',
         PRESS_CLASS,
         variant === 'neutral' && 'bg-glaze-n25 text-glaze-n900 hover:bg-glaze-n100',
         variant === 'tinted' && cn('hover:brightness-[0.96]', TINTED[hue]),
@@ -116,17 +117,17 @@ export function AiQueue({
       {...props}
     >
       <div className="flex items-center justify-between gap-2">
-        <span className="font-glaze-display text-[14px] font-semibold text-glaze-n900">
+        <span className="font-glaze-display text-sm font-semibold text-glaze-n900">
           {title}
         </span>
-        <span className="rounded-full bg-glaze-n0 px-2.5 py-0.5 font-glaze-mono text-[12px] font-semibold text-glaze-periwinkle-700">
+        <span className="rounded-full bg-glaze-n0 px-2.5 py-0.5 font-glaze-mono text-xs font-medium text-glaze-accent-700">
           {completed.length}/{items.length}
         </span>
       </div>
 
       {remaining.length > 0 && (
         <div className="flex flex-col gap-1">
-          <span className="px-1 text-[12px] font-semibold tracking-[0.04em] text-glaze-n600 uppercase">
+          <span className="px-1 text-xs font-medium tracking-wide text-glaze-n600 uppercase">
             待执行 ({remaining.length})
           </span>
           {remaining.map((item) => (
@@ -135,8 +136,8 @@ export function AiQueue({
               data-slot="ai-queue-item"
               data-status={item.status}
               className={cn(
-                'flex items-center justify-between gap-2 rounded-icon px-2.5 py-1.5 text-[12px]',
-                item.status === 'running' ? 'bg-glaze-n0 font-semibold text-glaze-periwinkle-900' : 'text-glaze-n900',
+                'flex items-center justify-between gap-2 rounded-icon px-2.5 py-1.5 text-xs',
+                item.status === 'running' ? 'bg-glaze-n0 font-semibold text-glaze-accent-900' : 'text-glaze-n900',
               )}
             >
               <div className="flex min-w-0 items-center gap-2">
@@ -144,7 +145,7 @@ export function AiQueue({
                   <CircleNotch
                     size={14}
                     weight="bold"
-                    className="shrink-0 animate-spin text-glaze-periwinkle-500"
+                    className="shrink-0 animate-spin text-glaze-accent-500"
                   />
                 ) : (
                   <Circle size={14} weight="bold" className="shrink-0 text-glaze-n300" />
@@ -152,7 +153,7 @@ export function AiQueue({
                 <span className="truncate">{item.title}</span>
               </div>
               {item.meta && (
-                <span className="shrink-0 font-glaze-mono text-[12px] text-glaze-n600">
+                <span className="shrink-0 font-glaze-mono text-xs text-glaze-n600">
                   {item.meta}
                 </span>
               )}
@@ -163,7 +164,7 @@ export function AiQueue({
 
       {showCompleted && completed.length > 0 && (
         <div className="flex flex-col gap-1">
-          <span className="px-1 text-[12px] font-semibold tracking-[0.04em] text-glaze-n600 uppercase">
+          <span className="px-1 text-xs font-medium tracking-wide text-glaze-n600 uppercase">
             已完成 ({completed.length})
           </span>
           {completed.map((item) => (
@@ -171,7 +172,7 @@ export function AiQueue({
               key={item.id}
               data-slot="ai-queue-item"
               data-status={item.status}
-              className="flex items-center justify-between gap-2 rounded-icon px-2.5 py-1 text-[12px] text-glaze-n600"
+              className="flex items-center justify-between gap-2 rounded-icon px-2.5 py-1 text-xs text-glaze-n600"
             >
               <div className="flex min-w-0 items-center gap-2">
                 <CheckCircle
@@ -183,7 +184,7 @@ export function AiQueue({
                 <span className="truncate line-through decoration-glaze-n300">{item.title}</span>
               </div>
               {item.meta && (
-                <span className="shrink-0 font-glaze-mono text-[12px] text-glaze-n600">
+                <span className="shrink-0 font-glaze-mono text-xs text-glaze-n600">
                   {item.meta}
                 </span>
               )}

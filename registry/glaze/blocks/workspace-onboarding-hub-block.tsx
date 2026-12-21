@@ -275,7 +275,7 @@ export function WorkspaceOnboardingHubBlock({
       <div className="flex flex-wrap items-end justify-between gap-4">
         <div className="min-w-0">
           <div className="flex flex-wrap items-center gap-2.5">
-            <h2 className="m-0 font-glaze-display text-[22px] leading-7 font-semibold text-glaze-n900">
+            <h2 className="m-0 font-glaze-display text-xl font-semibold text-glaze-n900">
               {title}
             </h2>
             <StatusPill status={allDone ? 'normal' : 'info'} size="sm">
@@ -283,7 +283,7 @@ export function WorkspaceOnboardingHubBlock({
             </StatusPill>
           </div>
           {subtitle && (
-            <p className="m-0 mt-1 text-[14px] leading-5 text-glaze-n600">{subtitle}</p>
+            <p className="m-0 mt-1 text-sm text-glaze-n600">{subtitle}</p>
           )}
         </div>
 

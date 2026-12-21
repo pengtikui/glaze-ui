@@ -124,10 +124,10 @@ export function PipelineRunCard({
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div className="flex min-w-0 flex-wrap items-center gap-2">
           <GitBranch size={18} weight="bold" className="shrink-0" style={{ color: theme.accent }} />
-          <span className="truncate font-glaze-display text-[17px] font-semibold text-(--tile-ink)">
+          <span className="truncate font-glaze-display text-base font-semibold text-(--tile-ink)">
             {repo}
           </span>
-          <span className="font-glaze-mono text-[13px] font-semibold text-(--tile-soft)">
+          <span className="font-glaze-mono text-sm font-medium text-(--tile-soft)">
             {runNumber}
           </span>
           <StatusPill status={status} size="sm">
@@ -139,8 +139,8 @@ export function PipelineRunCard({
           <HueTag hue="periwinkle" size="xs" className="font-glaze-mono">
             {branch}
           </HueTag>
-          <span className="font-glaze-mono text-[12px] text-(--tile-soft)">{commit}</span>
-          <span className="font-glaze-mono text-[12px] whitespace-nowrap tabular-nums text-(--tile-soft)">
+          <span className="font-glaze-mono text-xs text-(--tile-soft)">{commit}</span>
+          <span className="font-glaze-mono text-xs whitespace-nowrap tabular-nums text-(--tile-soft)">
             总耗时 {totalDuration}
           </span>
           {onRerun && (
@@ -177,7 +177,7 @@ export function PipelineRunCard({
                 type="button"
                 aria-pressed={isSelected}
                 onClick={() => handleStageSelect(stage.id)}
-                className="flex min-w-[140px] flex-1 cursor-pointer flex-col gap-2 rounded-inner px-3.5 py-3 text-left transition-[background-color,box-shadow] duration-150 outline-none focus-visible:ring-2 focus-visible:ring-glaze-periwinkle-500"
+                className="flex min-w-[140px] flex-1 cursor-pointer flex-col gap-2 rounded-inner px-3.5 py-3 text-left transition-[background-color,box-shadow] duration-150 outline-none focus-visible:ring-2 focus-visible:ring-glaze-accent-500"
                 style={{
                   backgroundColor: stageBg,
                   boxShadow: isSelected
@@ -187,11 +187,11 @@ export function PipelineRunCard({
               >
                 <div className="flex items-center gap-2">
                   <StageStatusIcon status={stage.status} />
-                  <span className="truncate text-[13px] font-semibold text-(--tile-ink)">
+                  <span className="truncate text-sm font-medium text-(--tile-ink)">
                     {stage.name}
                   </span>
                 </div>
-                <div className="flex items-center justify-between gap-2 text-[12px]">
+                <div className="flex items-center justify-between gap-2 text-xs">
                   <span style={{ color: theme.dark ? stageToken.dot : stageToken.ink }}>
                     {stageToken.label}
                   </span>

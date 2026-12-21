@@ -22,8 +22,8 @@ export function FloorPlanSensorCard({
   return (
     <Tile size={size} tone={tone} className={cn('justify-between gap-4', className)} data-slot="floor-plan-sensor-card" {...props}>
       <div className="flex items-center justify-between">
-        <span className="font-glaze-display text-[22px] font-semibold">{title}</span>
-        <span className="text-[12px] font-semibold" style={{ color: theme.soft }}>
+        <span className="font-glaze-display text-xl font-semibold">{title}</span>
+        <span className="text-xs font-medium" style={{ color: theme.soft }}>
           {rooms.length} 个房间
         </span>
       </div>
@@ -45,10 +45,10 @@ export function FloorPlanSensorCard({
               <span className="truncate font-bold">{r.name}</span>
               <StatusDot status={r.lightOn ? 'normal' : 'disabled'} />
             </div>
-            <div className="font-glaze-display text-[32px] leading-none font-bold whitespace-nowrap">
+            <div className="font-glaze-display text-3xl leading-none font-bold whitespace-nowrap">
               {r.temp}
             </div>
-            <div className="flex items-center justify-between gap-2 text-[12px]" style={{ color: theme.soft }}>
+            <div className="flex items-center justify-between gap-2 text-xs" style={{ color: theme.soft }}>
               <span className="whitespace-nowrap">湿度 {r.humidity}</span>
               <HueTag hue={r.hue} size="sm" className="shrink-0">
                 {r.lightOn ? '灯开' : '灯关'}

@@ -71,10 +71,10 @@ export function LineTrendCard({
     >
       <div className="flex flex-wrap items-center justify-between gap-2">
         <div className="flex min-w-0 items-baseline gap-2.5">
-          <span className="truncate text-[17px] font-bold">{title}</span>
+          <span className="truncate text-base font-semibold">{title}</span>
           {currentValue && (
             <span
-              className="shrink-0 font-glaze-display text-[17px] font-semibold tabular-nums"
+              className="shrink-0 font-glaze-display text-base font-semibold tabular-nums"
               style={{ color: theme.accent }}
             >
               {currentValue}
@@ -87,7 +87,7 @@ export function LineTrendCard({
             {statusLabel}
           </StatusPill>
         ) : legends && legends.length > 0 ? (
-          <div className="flex flex-wrap items-center gap-3.5 text-[12px]">
+          <div className="flex flex-wrap items-center gap-3.5 text-xs">
             {legends.map((lg) => (
               <span key={lg.name} className="inline-flex items-center gap-1.5 font-semibold">
                 <span

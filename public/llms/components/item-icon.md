@@ -95,8 +95,8 @@ export function ItemIcon({
       data-item-icon=""
       className={cn(
         'relative inline-flex shrink-0 items-center justify-center rounded-control bg-(--item-icon-bg) text-(--item-icon-fg)',
-        size === 'sm' && 'h-8 w-8 text-[15px]',
-        size === 'md' && 'h-10 w-10 text-[17px]',
+        size === 'sm' && 'h-8 w-8 text-base',
+        size === 'md' && 'h-10 w-10 text-base',
         className,
       )}
       style={{ '--item-icon-bg': bg, '--item-icon-fg': fg, ...style } as React.CSSProperties}

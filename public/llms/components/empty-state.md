@@ -42,7 +42,7 @@ Extends: `React.ComponentProps<'div'>`
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
 | `icon?` | `FeatureIconProps['icon']` | — | Icon component from `@/components/icons/*`, or a Phosphor icon element; uses the default icon when omitted and there are no children |
-| `hue?` | `Hue` | `'periwinkle'` | Icon color |
+| `hue?` | `Hue` | `'accent'` | Icon color |
 | `surface?` | `FeatureIconProps['surface']` | `'tinted'` | Backplate style |
 
 ### EmptyStateTitle
@@ -149,7 +149,7 @@ const CUSTOM_ICON_BOX: Record<EmptyStateSize, string> = {
 
 export function EmptyStateIcon({
   icon,
-  hue = 'periwinkle',
+  hue = 'accent',
   surface = 'tinted',
   className,
   children,
@@ -192,9 +192,9 @@ export function EmptyStateIcon({
 }
 
 const TITLE_SIZE_CLASSES: Record<EmptyStateSize, string> = {
-  sm: 'text-[15px] leading-5',
-  md: 'text-[18px] leading-6',
-  lg: 'text-[22px] leading-7',
+  sm: 'text-base leading-5',
+  md: 'text-lg leading-6',
+  lg: 'text-xl',
 }
 
 export function EmptyStateTitle({ className, style, ...props }: React.ComponentProps<'h3'>) {
@@ -218,9 +218,9 @@ export function EmptyStateTitle({ className, style, ...props }: React.ComponentP
 }
 
 const DESC_SIZE_CLASSES: Record<EmptyStateSize, string> = {
-  sm: 'text-[12px] leading-5',
-  md: 'text-[14px] leading-relaxed',
-  lg: 'text-[14px] leading-relaxed',
+  sm: 'text-xs leading-5',
+  md: 'text-sm leading-relaxed',
+  lg: 'text-sm leading-relaxed',
 }
 
 export function EmptyStateDescription({ className, style, ...props }: React.ComponentProps<'p'>) {

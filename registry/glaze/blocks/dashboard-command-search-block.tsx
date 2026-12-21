@@ -362,10 +362,10 @@ export function DashboardCommandSearchBlock({
     >
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div className="min-w-0">
-          <h2 className="m-0 font-glaze-display text-[22px] leading-7 font-bold tracking-[-0.02em] text-glaze-n900">
+          <h2 className="m-0 font-glaze-display text-xl font-bold tracking-tight text-glaze-n900">
             {title}
           </h2>
-          <p className="mt-0.5 mb-0 text-[13px] text-glaze-n600">{resolvedSubtitle}</p>
+          <p className="mt-0.5 mb-0 text-sm text-glaze-n600">{resolvedSubtitle}</p>
         </div>
 
         <SegmentedControl
@@ -451,7 +451,7 @@ export function DashboardCommandSearchBlock({
             <div className="flex flex-col gap-4">
               {groupedResults.map((group) => (
                 <div key={group.type} className="flex flex-col gap-1.5">
-                  <div className="flex items-center justify-between px-2 text-[12px] font-semibold text-glaze-n600">
+                  <div className="flex items-center justify-between px-2 text-xs font-medium text-glaze-n600">
                     <span>{group.label}</span>
                     <span className="font-glaze-mono tabular-nums">{group.entries.length}</span>
                   </div>
@@ -467,7 +467,7 @@ export function DashboardCommandSearchBlock({
                           onMouseEnter={() => setActiveId(item.id)}
                           onClick={() => handleOpenResult(item)}
                           className={cn(
-                            'flex w-full cursor-pointer items-center justify-between gap-3 rounded-inner px-3 py-2.5 text-left transition-colors outline-none focus-visible:ring-2 focus-visible:ring-glaze-periwinkle-500',
+                            'flex w-full cursor-pointer items-center justify-between gap-3 rounded-inner px-3 py-2.5 text-left transition-colors outline-none focus-visible:ring-2 focus-visible:ring-glaze-accent-500',
                             selected ? 'bg-glaze-periwinkle-50' : 'hover:bg-glaze-n25',
                           )}
                         >
@@ -482,10 +482,10 @@ export function DashboardCommandSearchBlock({
                               </ItemIcon>
                             )}
                             <div className="min-w-0">
-                              <div className="truncate text-[14px] font-semibold text-glaze-n900">
+                              <div className="truncate text-sm font-semibold text-glaze-n900">
                                 {item.title}
                               </div>
-                              <div className="truncate text-[12px] text-glaze-n600">
+                              <div className="truncate text-xs text-glaze-n600">
                                 {item.subtitle} · {item.updatedAt}
                               </div>
                             </div>
@@ -538,7 +538,7 @@ export function DashboardCommandSearchBlock({
                           </StatusPill>
                         )}
                       </div>
-                      <h3 className="mt-1.5 mb-0 font-glaze-display text-[19px] leading-snug font-bold text-glaze-n900">
+                      <h3 className="mt-1.5 mb-0 font-glaze-display text-lg leading-snug font-semibold text-glaze-n900">
                         {activeItem.title}
                       </h3>
                     </div>
@@ -547,7 +547,7 @@ export function DashboardCommandSearchBlock({
                   <Kbd size="md">{activeItem.shortcut}</Kbd>
                 </div>
 
-                <div className="rounded-inner bg-glaze-n25 p-4 text-[14px] leading-relaxed text-glaze-n800">
+                <div className="rounded-inner bg-glaze-n25 p-4 text-sm leading-relaxed text-glaze-n800">
                   {activeItem.summary}
                 </div>
 
@@ -555,7 +555,7 @@ export function DashboardCommandSearchBlock({
                   {activeItem.meta.map((entry) => (
                     <div
                       key={entry.label}
-                      className="flex items-center justify-between gap-2 rounded-item bg-glaze-n25/70 px-3.5 py-2 text-[13px]"
+                      className="flex items-center justify-between gap-2 rounded-item bg-glaze-n25/70 px-3.5 py-2 text-sm"
                     >
                       <span className="text-glaze-n600">{entry.label}</span>
                       <span className="font-semibold text-glaze-n900">{entry.value}</span>
@@ -573,7 +573,7 @@ export function DashboardCommandSearchBlock({
               </div>
 
               <div className="flex flex-wrap items-center justify-between gap-2 border-t border-glaze-n100 pt-4">
-                <div className="min-w-0 font-glaze-mono text-[12px] text-glaze-n600 truncate">
+                <div className="min-w-0 font-glaze-mono text-xs text-glaze-n600 truncate">
                   {activeItem.path}
                 </div>
                 <div className="flex items-center gap-2">

@@ -388,10 +388,10 @@ export function FinancePnlJournalBlock({
     >
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div className="min-w-0">
-          <h2 className="m-0 font-glaze-display text-[22px] leading-7 font-bold tracking-[-0.02em] text-glaze-n900">
+          <h2 className="m-0 font-glaze-display text-xl font-bold tracking-tight text-glaze-n900">
             {title}
           </h2>
-          <p className="mt-0.5 mb-0 text-[13px] text-glaze-n600">{resolvedSubtitle}</p>
+          <p className="mt-0.5 mb-0 text-sm text-glaze-n600">{resolvedSubtitle}</p>
         </div>
 
         <div className="flex flex-wrap items-center gap-2">
@@ -431,13 +431,13 @@ export function FinancePnlJournalBlock({
       <Grid>
         <Tile tone="white" size="s" className="justify-between gap-3">
           <div className="flex items-center justify-between gap-2">
-            <span className="text-[14px] font-medium text-glaze-n600">月度胜率</span>
+            <span className="text-sm font-medium text-glaze-n600">月度胜率</span>
             <ChartLineUp size={18} weight="bold" style={{ color: monthTrendColors.ink }} />
           </div>
-          <div className="font-glaze-display text-[42px] leading-none font-bold tracking-[-0.03em] tabular-nums">
+          <div className="font-glaze-display text-5xl leading-none font-bold tracking-tight tabular-nums">
             {activeMonth.winRate}
           </div>
-          <div className="flex items-center justify-between gap-2 text-[12px] font-semibold tabular-nums">
+          <div className="flex items-center justify-between gap-2 text-xs font-medium tabular-nums">
             <span style={{ color: TREND_HUES.up[700] }}>盈 {activeMonth.winDays} 天</span>
             <span style={{ color: TREND_HUES.down[700] }}>亏 {activeMonth.lossDays} 天</span>
           </div>
@@ -445,29 +445,29 @@ export function FinancePnlJournalBlock({
 
         <Tile tone="white" size="s" className="justify-between gap-3">
           <div className="flex items-center justify-between gap-2">
-            <span className="text-[14px] font-medium text-glaze-n600">最大回撤</span>
+            <span className="text-sm font-medium text-glaze-n600">最大回撤</span>
             <TrendDown size={18} weight="bold" style={{ color: drawdownColors.ink }} />
           </div>
           <div
-            className="font-glaze-display text-[42px] leading-none font-bold tracking-[-0.03em] tabular-nums"
+            className="font-glaze-display text-5xl leading-none font-bold tracking-tight tabular-nums"
             style={{ color: drawdownColors.ink }}
           >
             {activeMonth.maxDrawdown}
           </div>
-          <span className="truncate text-[12px] text-glaze-n600">
+          <span className="truncate text-xs text-glaze-n600">
             {activeMonth.maxDrawdownNote}
           </span>
         </Tile>
 
         <Tile tone="periwinkle" size="s" className="justify-between gap-3">
           <div className="flex items-center justify-between gap-2">
-            <span className="text-[14px] font-medium text-(--tile-soft)">夏普比率</span>
+            <span className="text-sm font-medium text-(--tile-soft)">夏普比率</span>
             <Scales size={18} weight="duotone" className="text-(--tile-accent)" />
           </div>
-          <div className="font-glaze-display text-[42px] leading-none font-bold tracking-[-0.03em] tabular-nums">
+          <div className="font-glaze-display text-5xl leading-none font-bold tracking-tight tabular-nums">
             {activeMonth.sharpeRatio}
           </div>
-          <div className="flex items-center justify-between gap-2 text-[12px] font-semibold text-(--tile-soft) tabular-nums">
+          <div className="flex items-center justify-between gap-2 text-xs font-medium text-(--tile-soft) tabular-nums">
             <span>盈亏比 {activeMonth.profitFactor}</span>
             <span>{activeMonth.tradeCount} 笔</span>
           </div>
@@ -511,7 +511,7 @@ export function FinancePnlJournalBlock({
         <Tile tone="white" size="f" className="gap-4">
           <div className="flex flex-wrap items-center justify-between gap-2">
             <div className="flex flex-wrap items-center gap-2.5">
-              <span className="inline-flex items-center gap-2 font-glaze-display text-[17px] font-semibold text-glaze-n900">
+              <span className="inline-flex items-center gap-2 font-glaze-display text-base font-semibold text-glaze-n900">
                 <Notebook size={18} weight="duotone" className="text-glaze-periwinkle-500" />
                 <span>
                   {selectedDay
@@ -521,7 +521,7 @@ export function FinancePnlJournalBlock({
               </span>
               {selectedDay && (
                 <span
-                  className="rounded-full px-2.5 py-0.5 font-glaze-mono text-[12px] font-semibold tabular-nums"
+                  className="rounded-full px-2.5 py-0.5 font-glaze-mono text-xs font-medium tabular-nums"
                   style={{
                     backgroundColor: selectedDayColors.pillBg,
                     color: selectedDayColors.ink,
@@ -531,7 +531,7 @@ export function FinancePnlJournalBlock({
                 </span>
               )}
               {selectedDay?.label && (
-                <span className="text-[12px] text-glaze-n600">{selectedDay.label}</span>
+                <span className="text-xs text-glaze-n600">{selectedDay.label}</span>
               )}
             </div>
 

@@ -61,8 +61,8 @@ export interface KbdProps extends React.ComponentProps<'kbd'> {
 }
 
 const SIZE_CLASSES: Record<KbdSize, string> = {
-  sm: 'h-5 min-w-5 px-1.5 text-[11px]',
-  md: 'h-6 min-w-6 px-2 text-[12px]',
+  sm: 'h-5 min-w-5 px-1.5 text-2xs',
+  md: 'h-6 min-w-6 px-2 text-xs',
 }
 
 const VARIANT_CLASSES: Record<KbdVariant, string> = {
@@ -87,7 +87,7 @@ export function Kbd({
       data-variant={variant}
       data-size={size}
       className={cn(
-        'inline-flex shrink-0 items-center justify-center rounded-full font-glaze-mono font-semibold leading-none tracking-wide whitespace-nowrap select-none',
+        'inline-flex shrink-0 items-center justify-center rounded-thumb font-glaze-mono font-medium leading-none tracking-wide whitespace-nowrap select-none',
         SIZE_CLASSES[size],
         !isTinted && VARIANT_CLASSES[variant],
         className,

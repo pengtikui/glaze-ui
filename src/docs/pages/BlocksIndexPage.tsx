@@ -47,7 +47,7 @@ function BlockShowcaseItem({ block, renderers }: { block: BlockSummary; renderer
     >
       <div className="flex flex-wrap items-end justify-between gap-3">
         <div className="flex flex-wrap items-center gap-2">
-          <h2 className="m-0 font-glaze-display text-[21px] font-semibold text-glaze-sky-900">
+          <h2 className="m-0 font-glaze-display text-xl font-semibold text-glaze-sky-900">
             {displayTitle}
           </h2>
           <HueTag hue={(block.tone as Hue) || 'periwinkle'} size="xs">
@@ -101,7 +101,7 @@ function BlockShowcaseItem({ block, renderers }: { block: BlockSummary; renderer
             href={standaloneUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex h-9 items-center gap-1.5 rounded-full bg-glaze-inverse px-3.5 text-[12px] font-semibold text-glaze-on-inverse no-underline transition-colors hover:bg-glaze-inverse-hover"
+            className="inline-flex h-9 items-center gap-1.5 rounded-full bg-glaze-inverse px-3.5 text-xs font-medium text-glaze-on-inverse no-underline transition-colors hover:bg-glaze-inverse-hover"
           >
             <span>{ui.common.openInNewTab}</span>
             <ArrowSquareOut size={13} weight="bold" />
@@ -182,7 +182,7 @@ export function BlocksIndexPage({ blocks, hideHeader = false, renderers }: Block
           <div className="flex flex-wrap items-end justify-between gap-4">
             <div className="flex flex-col gap-1">
               <div className="flex items-baseline gap-3">
-                <h1 className="m-0 font-glaze-display text-[34px] leading-10 font-semibold tracking-[-0.015em] text-glaze-sky-900">
+                <h1 className="m-0 font-glaze-display text-3xl leading-10 font-semibold tracking-tight text-glaze-sky-900">
                   {ui.blocksIndex.title}
                 </h1>
               </div>
@@ -209,7 +209,7 @@ export function BlocksIndexPage({ blocks, hideHeader = false, renderers }: Block
                 type="button"
                 onClick={() => setCategory(cat.id)}
                 className={cn(
-                  'cursor-pointer rounded-full px-3.5 py-1.5 text-[12px] font-semibold transition-colors',
+                  'cursor-pointer rounded-full px-3.5 py-1.5 text-xs font-medium transition-colors',
                   category === cat.id
                     ? 'bg-glaze-sky-900 text-glaze-on-inverse'
                     : 'bg-glaze-n0 text-glaze-n700 hover:bg-glaze-n100 hover:text-glaze-n900',

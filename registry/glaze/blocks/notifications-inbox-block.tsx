@@ -136,13 +136,13 @@ export function NotificationsInboxBlock({
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div className="flex flex-col gap-0.5">
             <div className="flex items-center gap-2.5">
-              <h3 className="m-0 font-glaze-display text-[19px] font-semibold">{title}</h3>
+              <h3 className="m-0 font-glaze-display text-lg font-semibold">{title}</h3>
               {unreadCount > 0 && <StatusPill status="info" size="sm">{unreadCount} 未读</StatusPill>}
             </div>
-            {subtitle && <span className="text-[12px] text-glaze-n600">{subtitle}</span>}
+            {subtitle && <span className="text-xs text-glaze-n600">{subtitle}</span>}
           </div>
           <div className="flex flex-wrap items-center gap-3">
-            <label className="flex cursor-pointer items-center gap-2 text-[12px] font-medium text-glaze-n600">
+            <label className="flex cursor-pointer items-center gap-2 text-xs font-medium text-glaze-n600">
               <BellSlash size={14} weight="bold" />
               <span>免打扰</span>
               <Switch
@@ -199,11 +199,11 @@ export function NotificationsInboxBlock({
                   </Avatar>
                   <div className="min-w-0">
                     <div className="flex items-center gap-2">
-                      <span className="text-[13px] font-bold text-glaze-n900">{item.actor}</span>
+                      <span className="text-sm font-semibold text-glaze-n900">{item.actor}</span>
                       {item.unread && <span className="h-2 w-2 rounded-full bg-glaze-periwinkle-500" />}
-                      <span className="text-[12px] text-glaze-n500">{item.time}</span>
+                      <span className="text-xs text-glaze-n500">{item.time}</span>
                     </div>
-                    <p className="m-0 mt-0.5 truncate text-[13px] text-glaze-n700">{item.title}</p>
+                    <p className="m-0 mt-0.5 truncate text-sm text-glaze-n700">{item.title}</p>
                   </div>
                 </div>
 

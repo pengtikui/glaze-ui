@@ -189,7 +189,7 @@ export function AreaChart({
         )}
 
         {showGrid && (
-          <CartesianGrid vertical={false} stroke={theme.gridColor} strokeDasharray="3 4" />
+          <CartesianGrid vertical={false} stroke={theme.gridColor} />
         )}
 
         {showXAxis && (
@@ -287,7 +287,7 @@ export function AreaChart({
             name={String(s.resolvedLabel)}
             stackId={stacked ? 'glaze-stack' : undefined}
             stroke={s.resolvedColor}
-            strokeWidth={s.strokeWidth ?? 2.5}
+            strokeWidth={s.strokeWidth ?? 2}
             strokeDasharray={s.dashed ? '5 4' : undefined}
             strokeLinecap="round"
             fill={gradient ? `url(#glaze-area-${uid}-${s.dataKey})` : s.resolvedColor}

@@ -116,7 +116,7 @@ export function AccordionTrigger({
       <BaseAccordion.Trigger
         data-slot="accordion-trigger"
         className={cn(
-          'group flex flex-1 cursor-pointer items-center justify-between gap-3 px-4 py-3.5 text-left text-[14px] font-bold text-glaze-n900 outline-none focus-visible:ring-2 focus-visible:ring-glaze-periwinkle-500 focus-visible:ring-inset',
+          'group flex flex-1 cursor-pointer items-center justify-between gap-3 px-4 py-3.5 text-left text-sm font-semibold text-glaze-n900 outline-none focus-visible:ring-2 focus-visible:ring-glaze-accent-500 focus-visible:ring-inset',
           className,
         )}
         {...props}
@@ -141,7 +141,7 @@ export function AccordionContent({
   return (
     <BaseAccordion.Panel
       data-slot="accordion-content"
-      className="h-(--accordion-panel-height) overflow-hidden text-[14px] leading-relaxed text-glaze-n700 transition-[height,opacity] duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] data-ending-style:h-0 data-ending-style:opacity-0 data-starting-style:h-0 data-starting-style:opacity-0"
+      className="h-(--accordion-panel-height) overflow-hidden text-sm leading-relaxed text-glaze-n700 transition-[height,opacity] duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] data-ending-style:h-0 data-ending-style:opacity-0 data-starting-style:h-0 data-starting-style:opacity-0"
       {...props}
     >
       <div className={cn('px-4 pb-4', className)}>{children}</div>

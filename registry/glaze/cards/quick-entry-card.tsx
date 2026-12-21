@@ -92,12 +92,12 @@ export function QuickEntryCard({
       </span>
 
       <span className="relative flex min-w-0 flex-col gap-0.5">
-        <span className={cn('truncate font-bold', badge ? 'font-glaze-display text-[17px] leading-snug font-semibold' : 'text-[22px]')}>
+        <span className={cn('truncate font-bold', badge ? 'font-glaze-display text-base leading-snug font-semibold' : 'text-xl')}>
           {title}
         </span>
         {subtitle && (
           <span
-            className={cn('truncate', platform ? 'font-glaze-mono text-[12px]' : 'text-[14px]')}
+            className={cn('truncate', platform ? 'font-glaze-mono text-xs' : 'text-sm')}
             style={{ color: theme.soft }}
           >
             {subtitle}
@@ -108,7 +108,7 @@ export function QuickEntryCard({
       {badge && (
         <div className="relative">
           <span
-            className="inline-flex items-center rounded-full px-3 py-1 text-[12px] font-semibold"
+            className="inline-flex items-center rounded-full px-3 py-1 text-xs font-medium"
             style={{ backgroundColor: pillBg, color: theme.ink }}
           >
             {badge}

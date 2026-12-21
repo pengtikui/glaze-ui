@@ -329,7 +329,7 @@ export function WorkspaceReviewCommentsBlock({
       <div className="flex flex-wrap items-end justify-between gap-4">
         <div className="min-w-0">
           <div className="flex flex-wrap items-center gap-2.5">
-            <h2 className="m-0 font-glaze-display text-[22px] leading-7 font-semibold text-glaze-n900">
+            <h2 className="m-0 font-glaze-display text-xl font-semibold text-glaze-n900">
               {title}
             </h2>
             <StatusPill status={openCount === 0 ? 'normal' : 'warning'} size="sm">
@@ -337,7 +337,7 @@ export function WorkspaceReviewCommentsBlock({
             </StatusPill>
           </div>
           {subtitle && (
-            <p className="m-0 mt-1 text-[14px] leading-5 text-glaze-n600">{subtitle}</p>
+            <p className="m-0 mt-1 text-sm text-glaze-n600">{subtitle}</p>
           )}
         </div>
 
@@ -357,7 +357,7 @@ export function WorkspaceReviewCommentsBlock({
           {visibleThreads.length === 0 ? (
             <Tile size="f" tone="white" className="items-center justify-center gap-3 py-12 text-center">
               <CheckCircle size={32} weight="duotone" className="text-glaze-mint-500" />
-              <div className="text-[15px] font-semibold text-glaze-n900">
+              <div className="text-base font-semibold text-glaze-n900">
                 {filter === 'open' ? '当前没有待处理的评审意见' : '暂无已解决的讨论记录'}
               </div>
               <Button
@@ -386,15 +386,15 @@ export function WorkspaceReviewCommentsBlock({
                       </Avatar>
                       <div className="min-w-0">
                         <div className="flex flex-wrap items-center gap-2">
-                          <span className="text-[14px] font-bold text-glaze-n900">
+                          <span className="text-sm font-semibold text-glaze-n900">
                             {thread.author.name}
                           </span>
                           {thread.author.role && (
-                            <span className="text-[12px] text-glaze-n600">
+                            <span className="text-xs text-glaze-n600">
                               {thread.author.role}
                             </span>
                           )}
-                          <span className="text-[12px] text-glaze-n500">
+                          <span className="text-xs text-glaze-n500">
                             {thread.createdAt}
                           </span>
                         </div>
@@ -431,7 +431,7 @@ export function WorkspaceReviewCommentsBlock({
                     </Button>
                   </div>
 
-                  <div className="flex flex-wrap items-center gap-1.5 text-[14px] leading-6 text-glaze-n900">
+                  <div className="flex flex-wrap items-center gap-1.5 text-sm leading-6 text-glaze-n900">
                     {thread.mentions?.map((m) => (
                       <HueTag key={m.name} hue={m.hue} size="xs">
                         @{m.name}
@@ -474,10 +474,10 @@ export function WorkspaceReviewCommentsBlock({
                               <Avatar hue={reply.author.hue} size="sm">
                                 <AvatarFallback>{reply.author.initials}</AvatarFallback>
                               </Avatar>
-                              <span className="truncate text-[13px] font-bold text-glaze-n900">
+                              <span className="truncate text-sm font-semibold text-glaze-n900">
                                 {reply.author.name}
                               </span>
-                              <span className="shrink-0 text-[12px] text-glaze-n500">
+                              <span className="shrink-0 text-xs text-glaze-n500">
                                 {reply.createdAt}
                               </span>
                             </div>
@@ -492,7 +492,7 @@ export function WorkspaceReviewCommentsBlock({
                               <span className="tabular-nums">{reply.likes}</span>
                             </Button>
                           </div>
-                          <div className="flex flex-wrap items-center gap-1.5 text-[13px] leading-5 text-glaze-n700">
+                          <div className="flex flex-wrap items-center gap-1.5 text-sm text-glaze-n700">
                             {reply.mentions?.map((m) => (
                               <HueTag key={m.name} hue={m.hue} size="xs">
                                 @{m.name}
@@ -528,7 +528,7 @@ export function WorkspaceReviewCommentsBlock({
                               type="button"
                               size="sm"
                               variant="ghost"
-                              className="h-7 px-2.5 text-[12px]"
+                              className="h-7 px-2.5 text-xs"
                               onClick={() =>
                                 setReplyDrafts((prev) => ({
                                   ...prev,
@@ -563,8 +563,8 @@ export function WorkspaceReviewCommentsBlock({
           <Tile size="f" tone="periwinkle" className="min-h-0 justify-between gap-4">
             <div className="flex items-start justify-between gap-2">
               <div>
-                <div className="text-[13px] font-medium text-(--tile-soft)">评审收敛率</div>
-                <div className="mt-1 font-glaze-display text-[36px] leading-none font-bold tabular-nums">
+                <div className="text-sm font-medium text-(--tile-soft)">评审收敛率</div>
+                <div className="mt-1 font-glaze-display text-4xl leading-none font-bold tabular-nums">
                   {resolvedPct}%
                 </div>
               </div>
@@ -578,7 +578,7 @@ export function WorkspaceReviewCommentsBlock({
             </div>
             <div className="flex flex-col gap-1.5">
               <Progress value={resolvedPct} max={100} size="sm" />
-              <div className="flex items-center justify-between text-[12px] text-(--tile-soft)">
+              <div className="flex items-center justify-between text-xs text-(--tile-soft)">
                 <span>已解决 {resolvedCount} 条</span>
                 <span>待处理 {openCount} 条</span>
               </div>
@@ -586,7 +586,7 @@ export function WorkspaceReviewCommentsBlock({
           </Tile>
 
           <Tile size="f" tone="white" className="min-h-0 justify-start gap-3">
-            <div className="font-glaze-display text-[17px] font-semibold text-glaze-n900">
+            <div className="font-glaze-display text-base font-semibold text-glaze-n900">
               新建评审意见
             </div>
             <form onSubmit={handleCreateThread} className="flex flex-col gap-3">

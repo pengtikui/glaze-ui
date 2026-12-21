@@ -164,6 +164,7 @@ const SURFACE: Record<Hue, string> = {
   lemon: 'bg-glaze-lemon-50 text-glaze-lemon-900',
   aqua: 'bg-glaze-aqua-50 text-glaze-aqua-900',
   periwinkle: 'bg-glaze-periwinkle-50 text-glaze-periwinkle-900',
+  accent: 'bg-glaze-accent-50 text-glaze-accent-900',
   coral: 'bg-glaze-coral-50 text-glaze-coral-900',
 }
 
@@ -242,7 +243,7 @@ export function AiConfirmationHeader({
       <div className="flex shrink-0 items-center gap-2">
         {state === 'requested' && expiresIn && (
           <span
-            className="font-glaze-mono text-[12px] font-medium tabular-nums"
+            className="font-glaze-mono text-xs font-medium tabular-nums"
             style={{ color: palette[700] }}
           >
             {expiresIn}
@@ -267,9 +268,9 @@ export function AiConfirmationTitle({ className, children, ...props }: React.Com
       className={cn('flex flex-wrap items-center gap-2', className)}
       {...props}
     >
-      <span className="font-glaze-display text-[14px] font-semibold">{children}</span>
+      <span className="font-glaze-display text-sm font-semibold">{children}</span>
       <span
-        className="rounded-full px-2 py-0.5 text-[12px] font-semibold"
+        className="rounded-full px-2 py-0.5 text-xs font-medium"
         style={{ backgroundColor: palette[100], color: palette[700] }}
       >
         {RISK_LABEL[risk]}
@@ -287,7 +288,7 @@ export function AiConfirmationDescription({
   return (
     <p
       data-slot="ai-confirmation-description"
-      className={cn('m-0 mt-0.5 text-[12px] leading-relaxed', className)}
+      className={cn('m-0 mt-0.5 text-xs leading-relaxed', className)}
       style={{ color: HUE_PALETTES[hue][700], ...style }}
       {...props}
     />
@@ -304,7 +305,7 @@ export function AiConfirmationCommand({
     <pre
       data-slot="ai-confirmation-command"
       className={cn(
-        'm-0 overflow-x-auto whitespace-pre-wrap break-words rounded-item glaze-glass-85 px-3 py-2 font-glaze-mono text-[12px] leading-relaxed text-glaze-n900',
+        'm-0 overflow-x-auto whitespace-pre-wrap break-words rounded-item glaze-glass-85 px-3 py-2 font-glaze-mono text-xs leading-relaxed text-glaze-n900',
         className,
       )}
       {...props}
@@ -320,7 +321,7 @@ export function AiConfirmationDetails({ className, ...props }: React.ComponentPr
     <dl
       data-slot="ai-confirmation-details"
       className={cn(
-        'm-0 grid grid-cols-1 gap-x-4 gap-y-1.5 rounded-item glaze-glass-85 px-3 py-2.5 text-[12px] sm:grid-cols-2',
+        'm-0 grid grid-cols-1 gap-x-4 gap-y-1.5 rounded-item glaze-glass-85 px-3 py-2.5 text-xs sm:grid-cols-2',
         className,
       )}
       {...props}
@@ -424,7 +425,7 @@ export function AiConfirmationResult({
     <div
       data-slot="ai-confirmation-result"
       role="status"
-      className={cn('flex items-center gap-2 text-[12px] font-semibold', className)}
+      className={cn('flex items-center gap-2 text-xs font-medium', className)}
       style={{ color: palette[700] }}
       {...props}
     >

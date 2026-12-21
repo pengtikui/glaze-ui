@@ -94,11 +94,11 @@ export function AiCodeBlockTitle({ className, children, ...props }: React.Compon
       <Code
         size={14}
         weight="bold"
-        className={isDark ? 'text-glaze-periwinkle-300' : 'text-glaze-periwinkle-700'}
+        className={isDark ? 'text-glaze-accent-300' : 'text-glaze-accent-700'}
       />
       <span
         className={cn(
-          'truncate font-glaze-mono text-[12px] font-semibold',
+          'truncate font-glaze-mono text-xs font-medium',
           isDark ? 'text-glaze-n300' : 'text-glaze-n700',
         )}
       >
@@ -107,8 +107,8 @@ export function AiCodeBlockTitle({ className, children, ...props }: React.Compon
       {children && (
         <span
           className={cn(
-            'rounded-full px-2 py-0.5 font-glaze-mono text-[12px] font-semibold uppercase',
-            isDark ? 'bg-glaze-n0/10 text-glaze-periwinkle-300' : 'bg-glaze-n0 text-glaze-n600',
+            'rounded-full px-2 py-0.5 font-glaze-mono text-xs font-medium uppercase',
+            isDark ? 'bg-glaze-n0/10 text-glaze-accent-300' : 'bg-glaze-n0 text-glaze-n600',
           )}
         >
           {language}
@@ -146,14 +146,14 @@ export function AiCodeBlockWrapButton({
         onClick?.(e)
       }}
       className={cn(
-        'inline-flex h-7 cursor-pointer items-center gap-1 rounded-full px-2 text-[12px] font-semibold outline-none',
+        'inline-flex h-7 cursor-pointer items-center gap-1 rounded-full px-2 text-xs font-medium outline-none',
         PRESS_CLASS,
         isDark
           ? wrap
             ? 'bg-glaze-n0/20 text-glaze-n0'
             : 'text-glaze-n300 hover:bg-glaze-n0/10'
           : wrap
-            ? 'bg-glaze-periwinkle-100 text-glaze-periwinkle-900'
+            ? 'bg-glaze-accent-100 text-glaze-accent-900'
             : 'text-glaze-n600 hover:bg-glaze-raised',
         className,
       )}
@@ -177,7 +177,7 @@ export function AiCodeBlockCopyButton({
       variant={isDark ? 'dark-surface' : 'secondary'}
       size="sm"
       className={cn(
-        'h-7 gap-1 px-2.5 text-[12px]',
+        'h-7 gap-1 px-2.5 text-xs',
         !isDark && 'bg-glaze-n0 hover:bg-glaze-n100',
         className,
       )}
@@ -198,7 +198,7 @@ export function AiCodeBlockContent({
     <div
       data-slot="ai-code-block-content"
       className={cn(
-        'max-h-90 min-h-0 flex-1 overflow-auto px-3 py-3 font-glaze-mono text-[12px] leading-[1.6]',
+        'max-h-90 min-h-0 flex-1 overflow-auto px-3 py-3 font-glaze-mono text-xs leading-[1.6]',
         className,
       )}
       {...props}
@@ -226,7 +226,7 @@ export function AiCodeBlockContent({
               {showLineNumbers && (
                 <span
                   className={cn(
-                    'mr-3 inline-block w-6 shrink-0 text-right text-[12px] select-none',
+                    'mr-3 inline-block w-6 shrink-0 text-right text-xs select-none',
                     isDark ? 'text-glaze-n0/30' : 'text-glaze-n500',
                   )}
                 >
@@ -277,7 +277,7 @@ export function AiTerminal({
       <div className="flex shrink-0 items-center justify-between gap-2 border-b border-glaze-n0/10 px-3.5 py-2">
         <div className="flex min-w-0 items-center gap-2">
           <TerminalWindow size={14} weight="duotone" className="shrink-0 text-glaze-aqua-300" />
-          <span className="truncate font-glaze-mono text-[12px] font-semibold text-glaze-n300">
+          <span className="truncate font-glaze-mono text-xs font-medium text-glaze-n300">
             {cwd}
           </span>
         </div>
@@ -293,14 +293,14 @@ export function AiTerminal({
             value={copyText}
             variant="dark-surface"
             size="sm"
-            className="h-6 gap-1 px-2 text-[12px]"
+            className="h-6 gap-1 px-2 text-xs"
           />
         </div>
       </div>
 
-      <div className="min-h-0 flex-1 overflow-auto px-3.5 py-3 font-glaze-mono text-[12px] leading-relaxed">
+      <div className="min-h-0 flex-1 overflow-auto px-3.5 py-3 font-glaze-mono text-xs leading-relaxed">
         {command && (
-          <div className="mb-1.5 flex items-baseline gap-2 text-glaze-periwinkle-300">
+          <div className="mb-1.5 flex items-baseline gap-2 text-glaze-accent-300">
             <span className="select-none text-glaze-aqua-300">$</span>
             <span className="font-semibold text-glaze-n0">{command}</span>
           </div>

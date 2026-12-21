@@ -81,11 +81,11 @@ export function MarketSentimentCard({
   return (
     <Tile size={size} tone={tone} className={cn('gap-2', className)} data-slot="market-sentiment-card" {...props}>
       <div className="flex items-center justify-between gap-2">
-        <span className="truncate text-[14px] font-medium" style={{ color: theme.soft }}>
+        <span className="truncate text-sm font-medium" style={{ color: theme.soft }}>
           {title}
         </span>
         <span
-          className="shrink-0 rounded-full px-2.5 py-0.5 text-[12px] font-semibold whitespace-nowrap"
+          className="shrink-0 rounded-full px-2.5 py-0.5 text-xs font-medium whitespace-nowrap"
           style={{
             backgroundColor: theme.dark
               ? alpha(theme.ink, 14)
@@ -132,10 +132,10 @@ export function MarketSentimentCard({
           />
         </svg>
         <div className="pointer-events-none absolute inset-x-0 bottom-0 flex flex-col items-center">
-          <span className="font-glaze-display text-[32px] leading-9 font-bold tracking-[-0.03em] tabular-nums">
+          <span className="font-glaze-display text-3xl font-bold tracking-tight tabular-nums">
             {clamped}
           </span>
-          <span className="text-[12px] leading-4 font-medium" style={{ color: theme.soft }}>
+          <span className="text-xs font-medium" style={{ color: theme.soft }}>
             0 – 100
           </span>
         </div>
@@ -143,7 +143,7 @@ export function MarketSentimentCard({
 
       {compares.length > 0 && (
         <div
-          className="flex items-center justify-between gap-3 text-[12px] whitespace-nowrap"
+          className="flex items-center justify-between gap-3 text-xs whitespace-nowrap"
           style={{ color: theme.soft }}
         >
           {compares.map((c) => {

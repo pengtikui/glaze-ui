@@ -26,7 +26,7 @@ export function CollapsibleTrigger({
     <BaseCollapsible.Trigger
       data-slot="collapsible-trigger"
       className={cn(
-        'group flex w-full cursor-pointer items-center justify-between gap-2 text-left text-[14px] font-bold text-glaze-n900 outline-none',
+        'group flex w-full cursor-pointer items-center justify-between gap-2 text-left text-sm font-semibold text-glaze-n900 outline-none',
         className,
       )}
       {...props}
@@ -53,7 +53,7 @@ export function CollapsibleContent({
       className="h-(--collapsible-panel-height) overflow-hidden transition-[height,opacity] duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] data-ending-style:h-0 data-ending-style:opacity-0 data-starting-style:h-0 data-starting-style:opacity-0"
       {...props}
     >
-      <div className={cn('pt-3 text-[14px] leading-relaxed text-glaze-n700', className)}>
+      <div className={cn('pt-3 text-sm leading-relaxed text-glaze-n700', className)}>
         {children}
       </div>
     </BaseCollapsible.Panel>

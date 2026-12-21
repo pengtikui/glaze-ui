@@ -145,14 +145,14 @@ export function FunnelChart({
         <div key={step.label} data-slot="funnel-step" className="flex flex-col gap-1.5">
           {showConversion && step.stepRate !== null && (
             <div
-              className="flex items-center justify-between text-[11px] font-medium"
+              className="flex items-center justify-between text-2xs font-medium"
               style={{ color: theme.axisColor }}
             >
               <span>↓ 转化率 {step.stepRate}%</span>
               {idx === resolved.length - 1 && <span>总转化 {step.pct}%</span>}
             </div>
           )}
-          <div className="flex items-center justify-between gap-2 text-[12px]">
+          <div className="flex items-center justify-between gap-2 text-xs">
             <span className="truncate font-semibold" style={{ color: theme.tile.ink }}>
               {step.label}
             </span>

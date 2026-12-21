@@ -26,10 +26,10 @@ export function UptimeStripCard({
       <div className="flex items-center justify-between gap-2">
         <div className="flex min-w-0 items-center gap-2">
           <StatusDot status="normal" mode="ripple" />
-          <span className="truncate font-glaze-display text-[17px] font-semibold">{service}</span>
+          <span className="truncate font-glaze-display text-base font-semibold">{service}</span>
         </div>
         <span
-          className="shrink-0 font-glaze-display text-[22px] font-semibold whitespace-nowrap"
+          className="shrink-0 font-glaze-display text-xl font-semibold whitespace-nowrap"
           style={{ color: theme.dark ? 'var(--glaze-aqua-300)' : 'var(--glaze-mint-700)' }}
         >
           {uptimePct}
@@ -55,7 +55,7 @@ export function UptimeStripCard({
           </Tooltip>
         ))}
       </div>
-      <div className="flex justify-between text-[12px]" style={{ color: theme.soft }}>
+      <div className="flex justify-between text-xs" style={{ color: theme.soft }}>
         <span>30 天前</span>
         <span>今天</span>
       </div>

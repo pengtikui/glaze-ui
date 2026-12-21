@@ -194,12 +194,12 @@ export function AiAgentOpsBlock({
       {(title || subtitle) && (
         <div>
           {title && (
-            <h2 className="m-0 font-glaze-display text-[22px] leading-[28px] font-semibold text-glaze-sky-900">
+            <h2 className="m-0 font-glaze-display text-xl font-semibold text-glaze-sky-900">
               {title}
             </h2>
           )}
           {subtitle && (
-            <p className="m-0 mt-1 text-[14px] leading-[20px] text-glaze-n700">{subtitle}</p>
+            <p className="m-0 mt-1 text-sm text-glaze-n700">{subtitle}</p>
           )}
         </div>
       )}
@@ -234,7 +234,7 @@ export function AiAgentOpsBlock({
       <div className="grid grid-cols-1 gap-4 lg:grid-cols-12">
         <Tile size="f" tone="white" className="justify-start gap-4 lg:col-span-5">
           <div className="flex items-center justify-between">
-            <span className="font-glaze-display text-[17px] font-semibold">待审批队列</span>
+            <span className="font-glaze-display text-base font-semibold">待审批队列</span>
             <HueTag hue="peach" size="xs">{pendingCount} 待处理</HueTag>
           </div>
           <div className="flex flex-col gap-3">
@@ -267,8 +267,8 @@ export function AiAgentOpsBlock({
         <div className="flex flex-col gap-4 lg:col-span-7">
           <Tile size="f" tone="white" className="justify-start gap-3">
             <div className="flex items-center justify-between">
-              <span className="font-glaze-display text-[17px] font-semibold">运行中代理</span>
-              <span className="text-[12px] text-glaze-n600">{agents.length} 个实例</span>
+              <span className="font-glaze-display text-base font-semibold">运行中代理</span>
+              <span className="text-xs text-glaze-n600">{agents.length} 个实例</span>
             </div>
             <div className="flex flex-col gap-2">
               {agents.map((agent) => (
@@ -277,10 +277,10 @@ export function AiAgentOpsBlock({
                   className="flex flex-wrap items-center justify-between gap-2 rounded-control bg-glaze-n25 px-3.5 py-2.5"
                 >
                   <div className="min-w-0">
-                    <div className="text-[13px] font-semibold text-glaze-n900">{agent.name}</div>
-                    <div className="truncate text-[12px] text-glaze-n600">{agent.task}</div>
+                    <div className="text-sm font-medium text-glaze-n900">{agent.name}</div>
+                    <div className="truncate text-xs text-glaze-n600">{agent.task}</div>
                   </div>
-                  <div className="flex items-center gap-3 font-glaze-mono text-[12px] text-glaze-n600 tabular-nums">
+                  <div className="flex items-center gap-3 font-glaze-mono text-xs text-glaze-n600 tabular-nums">
                     <span>{agent.tokens} tok</span>
                     <span>{agent.latency}</span>
                     <StatusPill status={agent.status} size="sm">{agent.statusLabel}</StatusPill>

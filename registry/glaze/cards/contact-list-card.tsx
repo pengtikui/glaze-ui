@@ -20,15 +20,15 @@ export function ContactListCard({
 }: ContactListCardProps) {
   return (
     <Tile size={size} tone={tone} className={cn('justify-start gap-4', className)} data-slot="contact-list-card" {...props}>
-      <span className="font-glaze-display text-[17px] font-semibold">{title}</span>
+      <span className="font-glaze-display text-base font-semibold">{title}</span>
       <div className="flex flex-col gap-3.5">
         {contacts.map((c) => (
           <div key={c.name} className="flex items-center justify-between gap-2.5">
             <div className="flex min-w-0 items-center gap-2.5">
               <Avatar hue={c.hue} size="sm"><AvatarFallback>{c.initials}</AvatarFallback></Avatar>
               <div className="min-w-0">
-                <div className="truncate text-[14px] font-bold text-(--tile-ink)">{c.name}</div>
-                <div className="truncate text-[12px] text-(--tile-soft)">{c.role}</div>
+                <div className="truncate text-sm font-semibold text-(--tile-ink)">{c.name}</div>
+                <div className="truncate text-xs text-(--tile-soft)">{c.role}</div>
               </div>
             </div>
             <StatusDot status={c.status} mode={c.status === 'normal' ? 'ripple' : 'static'} />

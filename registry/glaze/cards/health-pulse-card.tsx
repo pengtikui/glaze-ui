@@ -26,16 +26,16 @@ export function HealthPulseCard({
   return (
     <Tile size={size} tone={tone} className={cn('justify-between', className)} data-slot="health-pulse-card" {...props}>
       <div className="flex items-center justify-between">
-        <span className="text-[14px] font-medium" style={{ color: theme.soft }}>
+        <span className="text-sm font-medium" style={{ color: theme.soft }}>
           {label}
         </span>
         <Heart size={18} weight="fill" style={{ color: theme.accent }} />
       </div>
       <div className="flex items-baseline gap-1">
-        <span className="font-glaze-display text-[48px] leading-none font-bold">
+        <span className="font-glaze-display text-5xl leading-none font-bold">
           {bpm}
         </span>
-        <span className="text-[14px] font-semibold" style={{ color: theme.soft }}>
+        <span className="text-sm font-semibold" style={{ color: theme.soft }}>
           bpm
         </span>
       </div>
@@ -50,7 +50,7 @@ export function HealthPulseCard({
         className="h-7.5"
         strokeWidth={2.2}
       />
-      <span className="truncate text-[12px]" style={{ color: theme.soft }}>
+      <span className="truncate text-xs" style={{ color: theme.soft }}>
         {zone}
       </span>
     </Tile>

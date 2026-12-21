@@ -40,9 +40,9 @@ export function HorizontalBarRankCard({
   return (
     <Tile size={size} tone={tone} className={cn('justify-between gap-2 pb-4', className)} data-slot="horizontal-bar-rank-card" {...props}>
       <div className="flex items-baseline justify-between gap-2">
-        <span className="truncate text-[17px] font-bold">{title}</span>
+        <span className="truncate text-base font-semibold">{title}</span>
         {subtitle && (
-          <span className="shrink-0 text-[12px] whitespace-nowrap" style={{ color: theme.soft }}>
+          <span className="shrink-0 text-xs whitespace-nowrap" style={{ color: theme.soft }}>
             {subtitle}
           </span>
         )}

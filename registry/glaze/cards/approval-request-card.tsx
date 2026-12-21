@@ -99,12 +99,12 @@ export function ApprovalRequestCard({
                 {category}
               </HueTag>
             )}
-            <span className="truncate font-glaze-display text-[17px] leading-6 font-semibold">
+            <span className="truncate font-glaze-display text-base font-semibold">
               {title}
             </span>
           </div>
           <p
-            className="mt-1.5 line-clamp-2 text-[14px] leading-5"
+            className="mt-1.5 line-clamp-2 text-sm"
             style={{ color: theme.soft }}
           >
             {summary}
@@ -114,12 +114,12 @@ export function ApprovalRequestCard({
         {(amountOrMeta || submittedAt) && (
           <div className="flex shrink-0 flex-col items-end gap-0.5 text-right">
             {amountOrMeta && (
-              <span className="font-glaze-display text-[20px] leading-6 font-bold whitespace-nowrap tabular-nums">
+              <span className="font-glaze-display text-xl leading-6 font-bold whitespace-nowrap tabular-nums">
                 {amountOrMeta}
               </span>
             )}
             {submittedAt && (
-              <span className="text-[12px] whitespace-nowrap" style={{ color: theme.soft }}>
+              <span className="text-xs whitespace-nowrap" style={{ color: theme.soft }}>
                 {submittedAt}
               </span>
             )}
@@ -134,9 +134,9 @@ export function ApprovalRequestCard({
             <AvatarFallback>{requester.initials}</AvatarFallback>
           </Avatar>
           <div className="min-w-0">
-            <div className="truncate text-[13px] leading-4 font-semibold">{requester.name}</div>
+            <div className="truncate text-sm leading-4 font-medium">{requester.name}</div>
             {requester.role && (
-              <div className="truncate text-[12px] leading-4" style={{ color: theme.soft }}>
+              <div className="truncate text-xs" style={{ color: theme.soft }}>
                 {requester.role}
               </div>
             )}
@@ -174,7 +174,7 @@ export function ApprovalRequestCard({
               <button
                 type="button"
                 onClick={revert}
-                className="inline-flex cursor-pointer items-center gap-1 rounded-full border-0 px-2.5 py-1 text-[12px] font-semibold transition-opacity hover:opacity-80 focus-visible:ring-2 focus-visible:ring-glaze-periwinkle-500 outline-none"
+                className="inline-flex cursor-pointer items-center gap-1 rounded-full border-0 px-2.5 py-1 text-xs font-medium transition-opacity hover:opacity-80 focus-visible:ring-2 focus-visible:ring-glaze-accent-500 outline-none"
                 style={{ backgroundColor: revertBg, color: theme.soft }}
               >
                 <ArrowCounterClockwise size={12} weight="bold" />

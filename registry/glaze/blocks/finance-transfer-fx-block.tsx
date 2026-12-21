@@ -279,7 +279,7 @@ export function FinanceTransferFxBlock({
       <div className="flex flex-wrap items-end justify-between gap-4">
         <div className="min-w-0">
           <div className="flex flex-wrap items-center gap-2.5">
-            <h2 className="m-0 font-glaze-display text-[22px] leading-7 font-semibold text-glaze-n900">
+            <h2 className="m-0 font-glaze-display text-xl font-semibold text-glaze-n900">
               {title}
             </h2>
             <StatusPill status="normal" size="sm">
@@ -287,7 +287,7 @@ export function FinanceTransferFxBlock({
             </StatusPill>
           </div>
           {subtitle && (
-            <p className="m-0 mt-1 text-[14px] leading-5 text-glaze-n600">{subtitle}</p>
+            <p className="m-0 mt-1 text-sm text-glaze-n600">{subtitle}</p>
           )}
         </div>
 
@@ -295,7 +295,7 @@ export function FinanceTransferFxBlock({
           {fxTrends.map((item) => (
             <div
               key={item.pair}
-              className="inline-flex items-center gap-2 rounded-full bg-glaze-n0 px-3 py-1.5 text-[12px]"
+              className="inline-flex items-center gap-2 rounded-full bg-glaze-n0 px-3 py-1.5 text-xs"
             >
               <span className="font-glaze-mono font-semibold text-glaze-n700">{item.pair}</span>
               <span className="font-glaze-mono font-bold text-glaze-n900 tabular-nums">
@@ -347,8 +347,8 @@ export function FinanceTransferFxBlock({
 
           <Tile size="f" tone="sky" className="min-h-0 justify-between gap-3">
             <div className="flex items-center justify-between gap-2">
-              <span className="text-[13px] font-semibold text-(--tile-soft)">主要货币对当日波动</span>
-              <span className="text-[12px] text-(--tile-soft)">中间价参考</span>
+              <span className="text-sm font-medium text-(--tile-soft)">主要货币对当日波动</span>
+              <span className="text-xs text-(--tile-soft)">中间价参考</span>
             </div>
             <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-3">
               {fxTrends.map((item) => (
@@ -357,10 +357,10 @@ export function FinanceTransferFxBlock({
                   className="glaze-glass-60 flex items-center justify-between gap-2 rounded-inner px-3.5 py-2.5"
                 >
                   <div className="min-w-0">
-                    <div className="font-glaze-mono text-[12px] font-semibold text-(--tile-soft)">
+                    <div className="font-glaze-mono text-xs font-medium text-(--tile-soft)">
                       {item.pair}
                     </div>
-                    <div className="font-glaze-mono text-[16px] font-bold text-(--tile-ink) tabular-nums">
+                    <div className="font-glaze-mono text-base font-semibold text-(--tile-ink) tabular-nums">
                       {item.rate}
                     </div>
                   </div>
@@ -380,7 +380,7 @@ export function FinanceTransferFxBlock({
                 <div className="flex items-center justify-between gap-2">
                   <div className="flex items-center gap-2">
                     <CheckCircle size={22} weight="fill" className="text-glaze-mint-500" />
-                    <span className="font-glaze-display text-[20px] font-semibold text-glaze-n900">
+                    <span className="font-glaze-display text-xl font-semibold text-glaze-n900">
                       汇款回单
                     </span>
                   </div>
@@ -390,16 +390,16 @@ export function FinanceTransferFxBlock({
                 </div>
 
                 <div className="rounded-inner bg-glaze-mint-50 px-4 py-3.5">
-                  <div className="text-[12px] font-medium text-glaze-mint-700">预计收款金额</div>
-                  <div className="mt-1 flex items-baseline gap-1.5 font-glaze-display text-[32px] leading-none font-bold text-glaze-mint-900 tabular-nums">
+                  <div className="text-xs font-medium text-glaze-mint-700">预计收款金额</div>
+                  <div className="mt-1 flex items-baseline gap-1.5 font-glaze-display text-3xl leading-none font-bold text-glaze-mint-900 tabular-nums">
                     <span>{formatMoney(receipt.receiveAmount)}</span>
-                    <span className="font-glaze-mono text-[15px] font-bold">
+                    <span className="font-glaze-mono text-base font-semibold">
                       {receipt.toCurrency}
                     </span>
                   </div>
                 </div>
 
-                <div className="flex flex-col gap-2.5 rounded-inner bg-glaze-n25 p-4 text-[13px]">
+                <div className="flex flex-col gap-2.5 rounded-inner bg-glaze-n25 p-4 text-sm">
                   <div className="flex items-center justify-between gap-2">
                     <span className="text-glaze-n600">回单编号</span>
                     <div className="flex items-center gap-1.5">
@@ -433,7 +433,7 @@ export function FinanceTransferFxBlock({
                   </div>
                   <div className="flex items-center justify-between gap-2 border-t border-glaze-n150 pt-2.5">
                     <span className="text-glaze-n600">预计到账</span>
-                    <span className="text-right text-[12px] font-medium text-glaze-n900">
+                    <span className="text-right text-xs font-medium text-glaze-n900">
                       {receipt.estimatedArrival}
                     </span>
                   </div>
@@ -464,10 +464,10 @@ export function FinanceTransferFxBlock({
             <Tile size="f" tone="white" className="h-full justify-between gap-4">
               <div className="flex flex-col gap-4">
                 <div className="flex items-center justify-between gap-2">
-                  <span className="font-glaze-display text-[17px] font-semibold text-glaze-n900">
+                  <span className="font-glaze-display text-base font-semibold text-glaze-n900">
                     选择收款人
                   </span>
-                  <span className="text-[12px] text-glaze-n600">
+                  <span className="text-xs text-glaze-n600">
                     {beneficiaries.length} 个常用账户
                   </span>
                 </div>
@@ -484,7 +484,7 @@ export function FinanceTransferFxBlock({
                         onClick={() => setBeneficiaryId(ben.id)}
                         className={cn(
                           'flex w-full cursor-pointer items-center justify-between gap-3 rounded-inner border-0 px-3.5 py-2.5 text-left transition-colors duration-150 outline-none',
-                          'focus-visible:ring-2 focus-visible:ring-glaze-periwinkle-500',
+                          'focus-visible:ring-2 focus-visible:ring-glaze-accent-500',
                           selected
                             ? 'bg-glaze-periwinkle-50 ring-2 ring-inset ring-glaze-periwinkle-500'
                             : 'bg-glaze-n25 hover:bg-glaze-n50',
@@ -495,10 +495,10 @@ export function FinanceTransferFxBlock({
                             <AvatarFallback>{ben.initials}</AvatarFallback>
                           </Avatar>
                           <div className="min-w-0">
-                            <div className="truncate text-[14px] font-semibold text-glaze-n900">
+                            <div className="truncate text-sm font-semibold text-glaze-n900">
                               {ben.name}
                             </div>
-                            <div className="truncate text-[12px] text-glaze-n600">
+                            <div className="truncate text-xs text-glaze-n600">
                               {ben.bank} · <span className="font-glaze-mono">{ben.accountMask}</span>
                             </div>
                           </div>
@@ -512,7 +512,7 @@ export function FinanceTransferFxBlock({
                 </div>
 
                 <div className="flex flex-col gap-1.5">
-                  <label className="text-[12px] font-semibold text-glaze-n600" htmlFor="transfer-note">
+                  <label className="text-xs font-medium text-glaze-n600" htmlFor="transfer-note">
                     汇款附言
                   </label>
                   <Input
@@ -525,7 +525,7 @@ export function FinanceTransferFxBlock({
                   />
                 </div>
 
-                <div className="flex flex-col gap-2 rounded-inner bg-glaze-n25 p-4 text-[13px]">
+                <div className="flex flex-col gap-2 rounded-inner bg-glaze-n25 p-4 text-sm">
                   <div className="flex items-center justify-between gap-2">
                     <span className="text-glaze-n600">汇出金额</span>
                     <span className="font-glaze-mono font-semibold text-glaze-n900 tabular-nums">
@@ -540,14 +540,14 @@ export function FinanceTransferFxBlock({
                   </div>
                   <div className="flex items-center justify-between gap-2 border-t border-glaze-n150 pt-2.5">
                     <span className="font-semibold text-glaze-n900">预计对方实收</span>
-                    <span className="font-glaze-display text-[20px] font-bold text-glaze-n900 tabular-nums">
+                    <span className="font-glaze-display text-xl font-bold text-glaze-n900 tabular-nums">
                       {formatMoney(netReceive)}{' '}
-                      <span className="font-glaze-mono text-[13px] font-bold text-glaze-n600">
+                      <span className="font-glaze-mono text-sm font-semibold text-glaze-n600">
                         {fxState.to}
                       </span>
                     </span>
                   </div>
-                  <div className="flex items-center gap-1.5 text-[12px] text-glaze-n600">
+                  <div className="flex items-center gap-1.5 text-xs text-glaze-n600">
                     <Clock size={13} weight="bold" className="shrink-0" />
                     <span className="truncate">{activeBeneficiary.eta}</span>
                   </div>

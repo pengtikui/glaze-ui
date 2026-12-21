@@ -241,8 +241,8 @@ export function Example() {
         render: () => (
           <Tile tone="sky-dark" className="w-full">
             <div className="mb-3 flex items-baseline justify-between">
-              <span className="font-glaze-display text-[17px] font-semibold">流量趋势</span>
-              <span className="text-[12px] opacity-75">近 6 个月</span>
+              <span className="font-glaze-display text-base font-semibold">流量趋势</span>
+              <span className="text-xs opacity-75">近 6 个月</span>
             </div>
             <AreaChart
               data={TRAFFIC_DATA}
@@ -370,8 +370,8 @@ export function Example() {
                 ))}
               </Pie>
               <ChartCenter>
-                <span className="font-glaze-display text-[22px] font-bold text-glaze-n900">1,120万</span>
-                <span className="text-[11px] text-glaze-n600">年度营收</span>
+                <span className="font-glaze-display text-xl font-bold text-glaze-n900">1,120万</span>
+                <span className="text-2xs text-glaze-n600">年度营收</span>
               </ChartCenter>
             </RechartsPieChart>
           </ChartContainer>
@@ -389,8 +389,8 @@ export function Example() {
           {data.map((entry) => <Cell key={entry.name} fill={\`var(--glaze-\${entry.hue}-500)\`} />)}
         </Pie>
         <ChartCenter>
-          <span className="font-glaze-display text-[22px] font-bold">1,120万</span>
-          <span className="text-[11px] text-glaze-n600">年度营收</span>
+          <span className="font-glaze-display text-xl font-bold">1,120万</span>
+          <span className="text-2xs text-glaze-n600">年度营收</span>
         </ChartCenter>
       </PieChart>
     </ChartContainer>
@@ -1778,15 +1778,15 @@ export function Example() {
       render: () => (
         <div className="grid w-full max-w-lg grid-cols-3 gap-4">
           <div className="rounded-[16px] bg-glaze-sky-50 p-3">
-            <span className="text-[11px] font-semibold text-glaze-sky-700">面积</span>
+            <span className="text-2xs font-medium text-glaze-sky-700">面积</span>
             <SparkChart data={[24, 32, 29, 44, 52, 66]} variant="area" hue="sky" className="h-12" />
           </div>
           <div className="rounded-[16px] bg-glaze-mint-50 p-3">
-            <span className="text-[11px] font-semibold text-glaze-mint-700">折线</span>
+            <span className="text-2xs font-medium text-glaze-mint-700">折线</span>
             <SparkChart data={[18, 22, 19, 30, 28, 42]} variant="line" hue="mint" className="h-12" />
           </div>
           <div className="rounded-[16px] bg-glaze-periwinkle-50 p-3">
-            <span className="text-[11px] font-semibold text-glaze-periwinkle-700">柱状</span>
+            <span className="text-2xs font-medium text-glaze-periwinkle-700">柱状</span>
             <SparkChart data={[12, 28, 19, 36, 24, 44]} variant="bar" hue="periwinkle" className="h-12" />
           </div>
         </div>
@@ -1812,18 +1812,18 @@ export function Example() {
         render: () => (
           <div className="grid w-full grid-cols-1 gap-3 sm:grid-cols-3">
             <Tile tone="white" className="p-5 min-h-32">
-              <span className="text-[12px] font-semibold text-glaze-n600">活跃用户</span>
-              <span className="font-glaze-display text-[26px] font-semibold">12,480</span>
+              <span className="text-xs font-medium text-glaze-n600">活跃用户</span>
+              <span className="font-glaze-display text-2xl font-semibold">12,480</span>
               <SparkChart data={[82, 91, 88, 102, 114, 124]} variant="area" hue="periwinkle" className="h-9.5" unit="k" />
             </Tile>
             <Tile tone="mint" className="p-5 min-h-32">
-              <span className="text-[12px] font-semibold opacity-75">缓存命中率</span>
-              <span className="font-glaze-display text-[26px] font-semibold">96.4%</span>
+              <span className="text-xs font-medium opacity-75">缓存命中率</span>
+              <span className="font-glaze-display text-2xl font-semibold">96.4%</span>
               <SparkChart data={[91, 93, 92, 95, 94, 96.4]} variant="line" curve="linear" hue="mint" className="h-9.5" unit="%" />
             </Tile>
             <Tile tone="sky-dark" className="p-5 min-h-32">
-              <span className="text-[12px] font-semibold opacity-75">每秒请求</span>
-              <span className="font-glaze-display text-[26px] font-semibold">48.2k</span>
+              <span className="text-xs font-medium opacity-75">每秒请求</span>
+              <span className="font-glaze-display text-2xl font-semibold">48.2k</span>
               <SparkChart data={[22, 31, 28, 39, 35, 48]} variant="bar" hue="sky" className="h-9.5" unit="k/s" />
             </Tile>
           </div>
@@ -1834,8 +1834,8 @@ import { Tile } from '@/components/ui/tile'
 export function Example() {
   return (
     <Tile tone="sky-dark" className="p-5">
-      <span className="text-[12px] opacity-75">每秒请求</span>
-      <span className="font-glaze-display text-[26px] font-semibold">48.2k</span>
+      <span className="text-xs opacity-75">每秒请求</span>
+      <span className="font-glaze-display text-2xl font-semibold">48.2k</span>
       <SparkChart data={[22, 31, 28, 39, 35, 48]} variant="bar" hue="sky" className="h-9.5" unit="k/s" />
     </Tile>
   )
@@ -1848,11 +1848,11 @@ export function Example() {
         render: () => (
           <div className="grid w-full max-w-lg grid-cols-1 gap-4 sm:grid-cols-2">
             <div className="flex flex-col gap-1 rounded-[16px] bg-glaze-n25 p-3.5">
-              <span className="text-[12px] font-semibold text-glaze-n700">高亮末项</span>
+              <span className="text-xs font-medium text-glaze-n700">高亮末项</span>
               <SparkChart data={[14, 22, 18, 29, 25, 42]} variant="bar" hue="coral" highlightLast className="h-12" />
             </div>
             <div className="flex flex-col gap-1 rounded-[16px] bg-glaze-n25 p-3.5">
-              <span className="text-[12px] font-semibold text-glaze-n700">不高亮</span>
+              <span className="text-xs font-medium text-glaze-n700">不高亮</span>
               <SparkChart data={[14, 22, 18, 29, 25, 42]} variant="bar" hue="aqua" highlightLast={false} className="h-12" />
             </div>
           </div>
@@ -1875,7 +1875,7 @@ export function Example() {
         render: () => (
           <div className="flex w-full max-w-lg flex-col gap-4">
             <div className="rounded-[16px] bg-glaze-n25 p-3.5">
-              <div className="mb-1 text-[12px] font-semibold text-glaze-n700">带标签悬停提示</div>
+              <div className="mb-1 text-xs font-medium text-glaze-n700">带标签悬停提示</div>
               <SparkChart
                 data={[
                   { label: '周一', value: 124 },
@@ -1893,7 +1893,7 @@ export function Example() {
               />
             </div>
             <div className="flex items-center justify-between rounded-[16px] bg-glaze-n25 px-4 py-2.5">
-              <span className="text-[13px] font-semibold">静默内嵌（showTooltip=false）</span>
+              <span className="text-sm font-medium">静默内嵌（showTooltip=false）</span>
               <SparkChart
                 data={[18, 24, 21, 29, 34, 38]}
                 variant="line"

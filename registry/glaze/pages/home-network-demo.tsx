@@ -859,7 +859,7 @@ export function HomeNetworkDemoPage() {
         <div className="flex min-w-0 items-center gap-3">
           <FeatureIcon icon={HomeIcon} hue="aqua" surface="solid" size={24} className="size-11 rounded-control" />
           <div className="flex min-w-0 flex-wrap items-center gap-2">
-            <h1 className="m-0 font-glaze-display text-[22px] leading-[28px] font-semibold text-glaze-sky-900">
+            <h1 className="m-0 font-glaze-display text-xl font-semibold text-glaze-sky-900">
               家庭网络
             </h1>
             <HueTag hue={view === 'physical' ? 'aqua' : 'peach'} size="xs">
@@ -903,7 +903,7 @@ export function HomeNetworkDemoPage() {
 
         {/* Health Summary & Fault Drill */}
         <div className="flex items-center gap-2">
-          <div className="hidden items-center gap-3 rounded-full bg-glaze-n0 px-3.5 py-2 text-[12px] leading-[16px] font-semibold lg:flex">
+          <div className="hidden items-center gap-3 rounded-full bg-glaze-n0 px-3.5 py-2 text-xs font-medium lg:flex">
             <span className="inline-flex items-center gap-1.5 text-glaze-mint-700">
               <StatusDot status="normal" size="sm" />
               <span>{healthyCount} 在线</span>
@@ -1025,10 +1025,10 @@ export function HomeNetworkDemoPage() {
           <div className="mx-auto flex max-w-312 flex-col gap-6 px-5 pt-4 pb-10">
             <div className="flex flex-wrap items-end justify-between gap-3">
               <div>
-                <h2 className="m-0 font-glaze-display text-[22px] leading-[28px] font-semibold text-glaze-sky-900">
+                <h2 className="m-0 font-glaze-display text-xl font-semibold text-glaze-sky-900">
                   能源与基础设施
                 </h2>
-                <p className="m-0 mt-1 text-[14px] leading-[20px] text-glaze-n600">
+                <p className="m-0 mt-1 text-sm text-glaze-n600">
                   光伏储能 · 无线回程 · 存储盘温与反代证书
                 </p>
               </div>

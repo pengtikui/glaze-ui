@@ -74,7 +74,7 @@ const ALL_HUES = [
 function TileThemeReader() {
   const theme = useTileTheme()
   return (
-    <div className="mt-2 flex items-center justify-between text-[12px]" style={{ color: theme.soft }}>
+    <div className="mt-2 flex items-center justify-between text-xs" style={{ color: theme.soft }}>
       <span>dark: {String(Boolean(theme.dark))}</span>
       <span className="font-glaze-mono" style={{ color: theme.accent }}>
         {theme.accent}
@@ -90,7 +90,7 @@ function CountBadgeInteractiveDemo() {
     <div className="flex flex-wrap items-center gap-4">
       <div className="flex items-center gap-2 rounded-full bg-glaze-n25 px-4 py-2">
         <Bell size={16} weight="bold" className="text-glaze-n900" />
-        <span className="text-[13px] font-semibold">未读消息</span>
+        <span className="text-sm font-medium">未读消息</span>
         <CountBadge count={display} hue="coral" />
       </div>
       <div className="flex items-center gap-1.5">
@@ -121,7 +121,7 @@ function TextareaControlledDemo() {
         onChange={(e) => setText(e.target.value)}
         placeholder="更新说明"
       />
-      <div className="flex items-center justify-end text-[12px]">
+      <div className="flex items-center justify-end text-xs">
         <span className={remaining < 20 ? 'font-bold text-glaze-coral-700' : 'font-medium text-glaze-n600'}>
           {text.length} / {max}
         </span>
@@ -222,7 +222,7 @@ function RollingNumberInteractiveDemo() {
       <RollingNumber
         value={amount}
         prefix="¥"
-        className="font-glaze-display text-[36px] font-bold tracking-tight text-glaze-n900"
+        className="font-glaze-display text-4xl font-bold tracking-tight text-glaze-n900"
       />
       <div className="flex flex-wrap items-center gap-2">
         <Button size="sm" variant="secondary" onClick={() => setAmount((v) => Math.max(0, v - 1250))}>
@@ -250,9 +250,9 @@ function RollingNumberMountLocaleDemo() {
             value={48290}
             animateOnMount
             prefix="¥"
-            className="font-glaze-display text-[28px] font-bold text-glaze-n900"
+            className="font-glaze-display text-3xl font-bold text-glaze-n900"
           />
-          <span className="text-[12px] text-glaze-n600">zh-CN · 挂载滚动</span>
+          <span className="text-xs text-glaze-n600">zh-CN · 挂载滚动</span>
         </div>
         <div className="flex flex-col items-center gap-1">
           <RollingNumber
@@ -261,9 +261,9 @@ function RollingNumberMountLocaleDemo() {
             animateOnMount
             locale="en-US"
             format={{ style: 'currency', currency: 'USD', maximumFractionDigits: 0 }}
-            className="font-glaze-display text-[28px] font-bold text-glaze-n900"
+            className="font-glaze-display text-3xl font-bold text-glaze-n900"
           />
-          <span className="text-[12px] text-glaze-n600">en-US · USD</span>
+          <span className="text-xs text-glaze-n600">en-US · USD</span>
         </div>
         <div className="flex flex-col items-center gap-1">
           <RollingNumber
@@ -273,9 +273,9 @@ function RollingNumberMountLocaleDemo() {
             locale="de-DE"
             format={{ minimumFractionDigits: 2, maximumFractionDigits: 2 }}
             suffix=" €"
-            className="font-glaze-display text-[28px] font-bold text-glaze-n900"
+            className="font-glaze-display text-3xl font-bold text-glaze-n900"
           />
-          <span className="text-[12px] text-glaze-n600">de-DE</span>
+          <span className="text-xs text-glaze-n600">de-DE</span>
         </div>
       </div>
       <Button size="sm" variant="secondary" onClick={() => setRunKey((k) => k + 1)}>
@@ -296,22 +296,22 @@ function FeatureIconMotionDemo() {
       >
         <FeatureIcon icon={RocketIcon} hue="coral" surface="tinted" size="md" hover={hovered} />
         <div>
-          <div className="text-[13px] font-bold">受控联动</div>
-          <div className="text-[12px] text-glaze-n600">悬停整张卡片触发</div>
+          <div className="text-sm font-semibold">受控联动</div>
+          <div className="text-xs text-glaze-n600">悬停整张卡片触发</div>
         </div>
       </div>
       <div className="flex items-center gap-3 rounded-inner bg-glaze-n25 px-4 py-3">
         <FeatureIcon icon={BellIcon} hue="sky" surface="tinted" size="md" trigger="hover" />
         <div>
-          <div className="text-[13px] font-bold">trigger=&quot;hover&quot;</div>
-          <div className="text-[12px] text-glaze-n600">仅悬停图标本身</div>
+          <div className="text-sm font-semibold">trigger=&quot;hover&quot;</div>
+          <div className="text-xs text-glaze-n600">仅悬停图标本身</div>
         </div>
       </div>
       <div className="flex items-center gap-3 rounded-inner bg-glaze-n25 px-4 py-3">
         <FeatureIcon icon={WalletIcon} hue="peach" surface="tinted" size="md" trigger="none" />
         <div>
-          <div className="text-[13px] font-bold">trigger=&quot;none&quot;</div>
-          <div className="text-[12px] text-glaze-n600">关闭悬停动效</div>
+          <div className="text-sm font-semibold">trigger=&quot;none&quot;</div>
+          <div className="text-xs text-glaze-n600">关闭悬停动效</div>
         </div>
       </div>
     </div>
@@ -326,16 +326,16 @@ export const PRIMITIVES_DEMOS: Record<string, ComponentDemoGroup> = {
       render: () => (
         <Grid>
           <Tile size="s" tone="sky">
-            <span className="text-[13px] font-bold">在线设备</span>
-            <span className="font-glaze-display text-[32px] font-bold">24</span>
+            <span className="text-sm font-semibold">在线设备</span>
+            <span className="font-glaze-display text-3xl font-bold">24</span>
           </Tile>
           <Tile size="s" tone="mint">
-            <span className="text-[13px] font-bold">可用率</span>
-            <span className="font-glaze-display text-[32px] font-bold">99.9%</span>
+            <span className="text-sm font-semibold">可用率</span>
+            <span className="font-glaze-display text-3xl font-bold">99.9%</span>
           </Tile>
           <Tile size="w" tone="white">
-            <span className="text-[13px] font-bold">本周订单</span>
-            <span className="text-[13px] text-glaze-n700">1,284 笔，比上周多 12%</span>
+            <span className="text-sm font-semibold">本周订单</span>
+            <span className="text-sm text-glaze-n700">1,284 笔，比上周多 12%</span>
           </Tile>
         </Grid>
       ),
@@ -362,25 +362,25 @@ export function Example() {
         render: () => (
           <Grid>
             <Tile size="l" tone="sky-dark">
-              <span className="text-[12px] font-semibold opacity-75">size=&quot;l&quot; · 2×2</span>
-              <span className="mt-auto font-glaze-display text-[38px] font-bold">42.8k</span>
-              <span className="text-[13px] opacity-80">当前在线连接</span>
+              <span className="text-xs font-medium opacity-75">size=&quot;l&quot; · 2×2</span>
+              <span className="mt-auto font-glaze-display text-4xl font-bold">42.8k</span>
+              <span className="text-sm opacity-80">当前在线连接</span>
             </Tile>
             <Tile size="t" tone="white">
-              <span className="text-[12px] font-semibold text-glaze-n600">size=&quot;t&quot; · 1×2</span>
-              <span className="mt-auto text-[13px] text-glaze-n700">待办 6 项</span>
+              <span className="text-xs font-medium text-glaze-n600">size=&quot;t&quot; · 1×2</span>
+              <span className="mt-auto text-sm text-glaze-n700">待办 6 项</span>
             </Tile>
             <Tile size="s" tone="mint">
-              <span className="text-[12px] font-semibold">size=&quot;s&quot; · 1×1</span>
-              <span className="mt-auto font-glaze-display text-[28px] font-bold">14/14</span>
+              <span className="text-xs font-medium">size=&quot;s&quot; · 1×1</span>
+              <span className="mt-auto font-glaze-display text-3xl font-bold">14/14</span>
             </Tile>
             <Tile size="s" tone="peach">
-              <span className="text-[12px] font-semibold">size=&quot;s&quot; · 1×1</span>
-              <span className="mt-auto font-glaze-display text-[28px] font-bold">18ms</span>
+              <span className="text-xs font-medium">size=&quot;s&quot; · 1×1</span>
+              <span className="mt-auto font-glaze-display text-3xl font-bold">18ms</span>
             </Tile>
             <Tile size="f" tone="white" className="p-5">
               <div className="flex items-center justify-between">
-                <span className="text-[13px] font-bold">size=&quot;f&quot; · 整行</span>
+                <span className="text-sm font-semibold">size=&quot;f&quot; · 整行</span>
                 <HueTag hue="periwinkle" size="sm">128 条记录</HueTag>
               </div>
             </Tile>
@@ -409,12 +409,12 @@ export function Example() {
         render: () => (
           <Grid className="glaze-grid-cols-2">
             <Tile tone="white" className="p-5 min-h-24">
-              <span className="text-[12px] text-glaze-n600">已用</span>
-              <span className="font-glaze-display text-[22px] font-semibold">68%</span>
+              <span className="text-xs text-glaze-n600">已用</span>
+              <span className="font-glaze-display text-xl font-semibold">68%</span>
             </Tile>
             <Tile tone="lilac" className="p-5 min-h-24">
-              <span className="text-[12px] opacity-75">剩余</span>
-              <span className="font-glaze-display text-[22px] font-semibold">32%</span>
+              <span className="text-xs opacity-75">剩余</span>
+              <span className="font-glaze-display text-xl font-semibold">32%</span>
             </Tile>
           </Grid>
         ),
@@ -441,8 +441,8 @@ export function Example() {
         <div className="grid w-full grid-cols-2 gap-3 sm:grid-cols-4">
           {(['white', 'sky', 'mint', 'sky-dark'] as const).map((tone) => (
             <Tile key={tone} tone={tone} interactive className="min-h-32">
-              <span className="text-[12px] font-semibold opacity-75">tone=&quot;{tone}&quot;</span>
-              <span className="mt-auto font-glaze-display text-[20px] font-semibold">卡片</span>
+              <span className="text-xs font-medium opacity-75">tone=&quot;{tone}&quot;</span>
+              <span className="mt-auto font-glaze-display text-xl font-semibold">卡片</span>
             </Tile>
           ))}
         </div>
@@ -453,7 +453,7 @@ export function Example() {
   return (
     <Tile tone="sky" size="s" interactive>
       <span>活跃节点</span>
-      <strong className="font-glaze-display text-[44px] font-bold">14</strong>
+      <strong className="font-glaze-display text-5xl font-bold">14</strong>
     </Tile>
   )
 }`,
@@ -468,7 +468,7 @@ export function Example() {
           <div className="grid w-full grid-cols-3 gap-3">
             {ALL_HUES.map((hue) => (
               <Tile key={hue} tone={hue} className="p-5 min-h-24">
-                <span className="font-glaze-mono text-[11px] font-semibold opacity-75">{hue}</span>
+                <span className="font-glaze-mono text-2xs font-medium opacity-75">{hue}</span>
               </Tile>
             ))}
           </div>
@@ -498,8 +498,8 @@ export function Example() {
           <div className="grid w-full grid-cols-2 gap-3 sm:grid-cols-4">
             {(['sky-dark', 'lilac-dark', 'aqua-dark', 'ink'] as const).map((tone) => (
               <Tile key={tone} tone={tone} className="p-5 min-h-28">
-                <span className="font-glaze-mono text-[11px] opacity-75">{tone}</span>
-                <span className="mt-auto font-glaze-display text-[22px] font-semibold">深色卡</span>
+                <span className="font-glaze-mono text-2xs opacity-75">{tone}</span>
+                <span className="mt-auto font-glaze-display text-xl font-semibold">深色卡</span>
               </Tile>
             ))}
           </div>
@@ -532,17 +532,17 @@ export function Example() {
               className="min-h-32"
             >
               <div className="flex items-center justify-between">
-                <span className="text-[13px] font-bold">链接卡片</span>
+                <span className="text-sm font-semibold">链接卡片</span>
                 <ArrowUpRight size={16} weight="bold" />
               </div>
               <TileThemeReader />
             </Tile>
             <Tile tone="periwinkle" className="p-5 min-h-32">
-              <span className="text-[13px] font-bold">className=&quot;p-5&quot;</span>
+              <span className="text-sm font-semibold">className=&quot;p-5&quot;</span>
               <TileThemeReader />
             </Tile>
             <Tile tone="aqua-dark" className="p-5 min-h-32">
-              <span className="text-[13px] font-bold">深色卡片</span>
+              <span className="text-sm font-semibold">深色卡片</span>
               <TileThemeReader />
             </Tile>
           </div>
@@ -744,7 +744,7 @@ export function Example() {
           {(['normal', 'warning', 'error', 'info', 'disabled'] as const).map((s) => (
             <div key={s} className="flex items-center gap-2">
               <StatusDot status={s} mode="ripple" size="lg" />
-              <span className="text-[13px] font-medium text-glaze-n700">{s}</span>
+              <span className="text-sm font-medium text-glaze-n700">{s}</span>
             </div>
           ))}
         </div>
@@ -764,15 +764,15 @@ export function Example() {
           <div className="flex flex-wrap items-center gap-8">
             <div className="flex items-center gap-2.5">
               <StatusDot status="normal" mode="static" size="lg" />
-              <span className="text-[13px] font-semibold">static</span>
+              <span className="text-sm font-medium">static</span>
             </div>
             <div className="flex items-center gap-2.5">
               <StatusDot status="normal" mode="ripple" size="lg" />
-              <span className="text-[13px] font-semibold">ripple</span>
+              <span className="text-sm font-medium">ripple</span>
             </div>
             <div className="flex items-center gap-2.5">
               <StatusDot status="error" mode="blink" size="lg" />
-              <span className="text-[13px] font-semibold">blink</span>
+              <span className="text-sm font-medium">blink</span>
             </div>
           </div>
         ),
@@ -797,19 +797,19 @@ export function Example() {
           <div className="flex flex-wrap items-center gap-6">
             <div className="flex items-center gap-2">
               <StatusDot status="info" size="sm" />
-              <span className="text-[12px] text-glaze-n600">sm</span>
+              <span className="text-xs text-glaze-n600">sm</span>
             </div>
             <div className="flex items-center gap-2">
               <StatusDot status="info" size="md" />
-              <span className="text-[12px] text-glaze-n600">md</span>
+              <span className="text-xs text-glaze-n600">md</span>
             </div>
             <div className="flex items-center gap-2">
               <StatusDot status="info" size="lg" />
-              <span className="text-[12px] text-glaze-n600">lg</span>
+              <span className="text-xs text-glaze-n600">lg</span>
             </div>
             <div className="flex items-center gap-2">
               <StatusDot mode="ripple" className="text-glaze-periwinkle-500 size-3.5" />
-              <span className="text-[12px] text-glaze-n600">14px 自定义色</span>
+              <span className="text-xs text-glaze-n600">14px 自定义色</span>
             </div>
           </div>
         ),
@@ -887,7 +887,7 @@ export function Example() {
             ].map((row) => (
               <div
                 key={row.label}
-                className="flex items-center justify-between rounded-[14px] bg-glaze-n25 px-4 py-2.5 text-[13px] font-semibold"
+                className="flex items-center justify-between rounded-[14px] bg-glaze-n25 px-4 py-2.5 text-sm font-medium"
               >
                 <span>{row.label}</span>
                 <CountBadge count={row.count} hue={row.hue} />
@@ -900,7 +900,7 @@ export function Example() {
 export function Example() {
   return (
     <div className="flex items-center justify-between rounded-[14px] bg-glaze-n25 px-4 py-2.5">
-      <span className="text-[13px] font-semibold">待审批工单</span>
+      <span className="text-sm font-medium">待审批工单</span>
       <CountBadge count={16} hue="periwinkle" />
     </div>
   )
@@ -917,7 +917,7 @@ export function Example() {
           <ItemIcon hue="mint"><Sparkle size={18} weight="duotone" /></ItemIcon>
           <ItemIcon hue="peach"><Bell size={18} weight="duotone" /></ItemIcon>
           <ItemIcon hue="periwinkle"><Gear size={18} weight="duotone" /></ItemIcon>
-          <ItemIcon hue="rose" className="text-[15px] font-bold">林</ItemIcon>
+          <ItemIcon hue="rose" className="text-base font-semibold">林</ItemIcon>
         </div>
       ),
       code: `import { House } from '@phosphor-icons/react'
@@ -976,8 +976,8 @@ export function Example() {
               <div key={row.title} className="flex items-center gap-3">
                 <ItemIcon hue={row.hue} size="sm" className="rounded-icon">{row.icon}</ItemIcon>
                 <div className="min-w-0">
-                  <div className="truncate text-[14px] font-semibold">{row.title}</div>
-                  <div className="truncate text-[12px] text-glaze-n600">{row.meta}</div>
+                  <div className="truncate text-sm font-semibold">{row.title}</div>
+                  <div className="truncate text-xs text-glaze-n600">{row.meta}</div>
                 </div>
               </div>
             ))}
@@ -993,8 +993,8 @@ export function Example() {
         <ShieldCheck size={16} weight="duotone" />
       </ItemIcon>
       <div>
-        <div className="text-[14px] font-semibold">防火墙规则</div>
-        <div className="text-[12px] text-glaze-n600">12 条 · 2 分钟前同步</div>
+        <div className="text-sm font-semibold">防火墙规则</div>
+        <div className="text-xs text-glaze-n600">12 条 · 2 分钟前同步</div>
       </div>
     </div>
   )
@@ -1010,15 +1010,15 @@ export function Example() {
           <div className="grid w-full max-w-xl grid-cols-1 gap-3 sm:grid-cols-3">
             <Tile tone="white" className="p-4 min-h-0 flex-row items-center gap-3">
               <ItemIcon hue="neutral"><Gear size={18} weight="duotone" /></ItemIcon>
-              <span className="text-[13px] font-semibold">中性底托</span>
+              <span className="text-sm font-medium">中性底托</span>
             </Tile>
             <Tile tone="sky" className="p-4 min-h-0 flex-row items-center gap-3">
               <ItemIcon hue="sky"><CloudCheck size={18} weight="duotone" /></ItemIcon>
-              <span className="text-[13px] font-semibold">同色柔彩卡</span>
+              <span className="text-sm font-medium">同色柔彩卡</span>
             </Tile>
             <Tile tone="ink" className="p-4 min-h-0 flex-row items-center gap-3">
               <ItemIcon hue="sky" onTone="ink"><Sparkle size={18} weight="duotone" /></ItemIcon>
-              <span className="text-[13px] font-semibold">深色卡</span>
+              <span className="text-sm font-medium">深色卡</span>
             </Tile>
           </div>
         ),
@@ -1091,7 +1091,7 @@ export function Example() {
   return (
     <div className="flex flex-col gap-2">
       <Textarea rows={3} maxLength={140} value={text} onChange={(e) => setText(e.target.value)} />
-      <span className="text-right text-[12px] text-glaze-n600">{text.length} / 140</span>
+      <span className="text-right text-xs text-glaze-n600">{text.length} / 140</span>
     </div>
   )
 }`,
@@ -1320,7 +1320,7 @@ export function Example() {
             {(['soft', 'tinted', 'solid', 'circle', 'none'] as const).map((surface) => (
               <div key={surface} className="flex flex-col items-center gap-1.5">
                 <FeatureIcon icon={RocketIcon} hue="coral" surface={surface} size="lg" />
-                <span className="text-[11px] text-glaze-n600">{surface}</span>
+                <span className="text-2xs text-glaze-n600">{surface}</span>
               </div>
             ))}
           </div>
@@ -1373,15 +1373,15 @@ export function Example() {
             <Tile tone="ink" className="p-5 min-h-0 flex-row items-center gap-3">
               <FeatureIcon icon={SparklesIcon} hue="periwinkle" surface="soft" />
               <div>
-                <div className="text-[14px] font-bold">智能摘要</div>
-                <div className="text-[12px] opacity-70">3 条新建议</div>
+                <div className="text-sm font-semibold">智能摘要</div>
+                <div className="text-xs opacity-70">3 条新建议</div>
               </div>
             </Tile>
             <Tile tone="sky-dark" className="p-5 min-h-0 flex-row items-center gap-3">
               <FeatureIcon icon={ClockIcon} hue="sky" surface="none" size={34} />
               <div>
-                <div className="text-[14px] font-bold">专注时长</div>
-                <div className="text-[12px] opacity-70">今天 2 小时 40 分</div>
+                <div className="text-sm font-semibold">专注时长</div>
+                <div className="text-xs opacity-70">今天 2 小时 40 分</div>
               </div>
             </Tile>
           </div>
@@ -1495,19 +1495,19 @@ export function Example() {
             <div className="flex flex-wrap items-center gap-4">
               <div className="flex flex-col items-center gap-1.5">
                 <Skeleton shape="pill" className="h-6 w-20" />
-                <span className="text-[11px] text-glaze-n600">pill</span>
+                <span className="text-2xs text-glaze-n600">pill</span>
               </div>
               <div className="flex flex-col items-center gap-1.5">
                 <Skeleton shape="box" className="h-12 w-24" />
-                <span className="text-[11px] text-glaze-n600">box</span>
+                <span className="text-2xs text-glaze-n600">box</span>
               </div>
               <div className="flex flex-col items-center gap-1.5">
                 <Skeleton shape="circle" className="h-12 w-12" />
-                <span className="text-[11px] text-glaze-n600">circle</span>
+                <span className="text-2xs text-glaze-n600">circle</span>
               </div>
               <div className="flex flex-col items-center gap-1.5">
                 <Skeleton shape="tile" className="h-14 w-28" />
-                <span className="text-[11px] text-glaze-n600">tile</span>
+                <span className="text-2xs text-glaze-n600">tile</span>
               </div>
             </div>
             <SkeletonText lines={3} />
@@ -1756,16 +1756,16 @@ export function Example() {
               <div className="flex items-center gap-2">
                 <Kbd variant="soft">⌘</Kbd>
                 <Kbd variant="soft">S</Kbd>
-                <span className="text-[12px] text-glaze-n600">soft</span>
+                <span className="text-xs text-glaze-n600">soft</span>
               </div>
               <div className="flex items-center gap-2">
                 <Kbd variant="raised">⌘</Kbd>
                 <Kbd variant="raised">Enter</Kbd>
-                <span className="text-[12px] text-glaze-n600">raised</span>
+                <span className="text-xs text-glaze-n600">raised</span>
               </div>
               <div className="flex items-center gap-2">
                 <Kbd variant="ghost">Esc</Kbd>
-                <span className="text-[12px] text-glaze-n600">ghost</span>
+                <span className="text-xs text-glaze-n600">ghost</span>
               </div>
             </div>
             <div className="flex items-center gap-4">
@@ -1805,14 +1805,14 @@ export function Example() {
         render: () => (
           <div className="grid w-full max-w-xl grid-cols-1 gap-3 sm:grid-cols-2">
             <Tile tone="sky" className="min-h-0 flex-row items-center justify-between py-4">
-              <span className="text-[14px] font-semibold">切换视图</span>
+              <span className="text-sm font-semibold">切换视图</span>
               <KbdGroup>
                 <Kbd size="md">G</Kbd>
                 <Kbd size="md">L</Kbd>
               </KbdGroup>
             </Tile>
             <Tile tone="ink" className="min-h-0 flex-row items-center justify-between py-4">
-              <span className="text-[14px] font-semibold">命令面板</span>
+              <span className="text-sm font-semibold">命令面板</span>
               <KbdGroup>
                 <Kbd size="md">⌘</Kbd>
                 <Kbd size="md">K</Kbd>
@@ -1849,7 +1849,7 @@ export function Example() {
   const [amount, setAmount] = React.useState(12840)
   return (
     <div className="flex flex-col items-center gap-4">
-      <RollingNumber value={amount} prefix="¥" className="font-glaze-display text-[36px] font-bold" />
+      <RollingNumber value={amount} prefix="¥" className="font-glaze-display text-4xl font-bold" />
       <Button size="sm" variant="secondary" onClick={() => setAmount((v) => v + 2400)}>
         +2,400
       </Button>
@@ -1871,7 +1871,7 @@ export function Example() {
                 suffix="%"
                 colorByTrend
                 format={{ minimumFractionDigits: 2, maximumFractionDigits: 2 }}
-                className="font-glaze-display text-[28px] font-bold"
+                className="font-glaze-display text-3xl font-bold"
               />
               <Button size="sm" variant="secondary" onClick={() => setRate((v) => Number((v + 0.12).toFixed(2)))}>
                 +0.12%
@@ -1895,7 +1895,7 @@ export function Example() {
         suffix="%"
         colorByTrend
         format={{ minimumFractionDigits: 2, maximumFractionDigits: 2 }}
-        className="font-glaze-display text-[28px] font-bold"
+        className="font-glaze-display text-3xl font-bold"
       />
       <Button size="sm" variant="secondary" onClick={() => setRate((v) => Number((v + 0.12).toFixed(2)))}>
         +0.12%

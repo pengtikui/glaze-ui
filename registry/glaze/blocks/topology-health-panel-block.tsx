@@ -112,12 +112,12 @@ export function TopologyHealthPanelBlock({
       {(title || subtitle) && (
         <div>
           {title && (
-            <h2 className="m-0 font-glaze-display text-[22px] leading-[28px] font-semibold text-glaze-sky-900">
+            <h2 className="m-0 font-glaze-display text-xl font-semibold text-glaze-sky-900">
               {title}
             </h2>
           )}
           {subtitle && (
-            <p className="m-0 mt-1 text-[14px] leading-[20px] text-glaze-n700">{subtitle}</p>
+            <p className="m-0 mt-1 text-sm text-glaze-n700">{subtitle}</p>
           )}
         </div>
       )}
@@ -149,8 +149,8 @@ export function TopologyHealthPanelBlock({
           ]}
         />
         <Tile tone="sky-dark" className="justify-between gap-3">
-          <span className="text-[14px] leading-[20px] font-medium text-(--tile-soft)">故障演练</span>
-          <div className="font-glaze-display text-[22px] leading-[28px] font-semibold text-(--tile-ink)">
+          <span className="text-sm font-medium text-(--tile-soft)">故障演练</span>
+          <div className="font-glaze-display text-xl font-semibold text-(--tile-ink)">
             {faultInjected ? `${faultTargetLabel} 延迟中` : '未开始'}
           </div>
           <Button

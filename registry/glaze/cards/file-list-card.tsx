@@ -26,7 +26,7 @@ export function FileListCard({
   }
   return (
     <Tile size={size} tone={tone} className={cn('justify-start gap-4', className)} data-slot="file-list-card" {...props}>
-      <span className="font-glaze-display text-[17px] font-semibold">{title}</span>
+      <span className="font-glaze-display text-base font-semibold">{title}</span>
       <div className="flex flex-col gap-2.5">
         {files.map((f) => {
           const meta = iconMap[f.type]
@@ -39,8 +39,8 @@ export function FileListCard({
                 {meta.icon}
               </ItemIcon>
               <div className="min-w-0 flex-1">
-                <div className="truncate text-[14px] font-semibold text-(--tile-ink)">{f.name}</div>
-                <div className="text-[12px] text-(--tile-soft)">
+                <div className="truncate text-sm font-semibold text-(--tile-ink)">{f.name}</div>
+                <div className="text-xs text-(--tile-soft)">
                   {f.size} · {f.updated}
                 </div>
               </div>

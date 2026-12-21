@@ -77,7 +77,7 @@ export function ExperimentCard({
       <div className="flex items-start justify-between gap-3">
         <div className="flex min-w-0 items-center gap-2">
           <Flask size={17} weight="bold" className="shrink-0" style={{ color: theme.accent }} />
-          <span className="truncate font-glaze-display text-[17px] font-semibold text-(--tile-ink)">
+          <span className="truncate font-glaze-display text-base font-semibold text-(--tile-ink)">
             {title}
           </span>
           <StatusPill status={status} size="sm">
@@ -86,12 +86,12 @@ export function ExperimentCard({
         </div>
         <div className="flex shrink-0 flex-col items-end">
           <span
-            className="font-glaze-display text-[18px] leading-none font-bold tabular-nums"
+            className="font-glaze-display text-lg leading-none font-semibold tabular-nums"
             style={{ color: upliftColor }}
           >
             {uplift}
           </span>
-          <span className="mt-1 text-[11px] whitespace-nowrap tabular-nums text-(--tile-soft)">
+          <span className="mt-1 text-2xs whitespace-nowrap tabular-nums text-(--tile-soft)">
             置信度 {confidence}
           </span>
         </div>
@@ -108,7 +108,7 @@ export function ExperimentCard({
 
           return (
             <div key={variant.id} className="flex flex-col gap-1.5">
-              <div className="flex items-center justify-between gap-2 text-[12px]">
+              <div className="flex items-center justify-between gap-2 text-xs">
                 <div className="flex min-w-0 items-center gap-1.5">
                   <span className="truncate font-semibold text-(--tile-ink)">
                     {variant.name}
@@ -143,7 +143,7 @@ export function ExperimentCard({
 
       {onShip && winnerVariant && (
         <div className="flex items-center justify-between gap-2 pt-0.5">
-          <span className="truncate text-[12px] text-(--tile-soft)">
+          <span className="truncate text-xs text-(--tile-soft)">
             建议发布：{winnerVariant.name}
           </span>
           <Button

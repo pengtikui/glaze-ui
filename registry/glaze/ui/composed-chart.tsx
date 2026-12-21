@@ -177,7 +177,6 @@ export function ComposedChart({
           <CartesianGrid
             vertical={false}
             stroke={theme.gridColor}
-            strokeDasharray="3 4"
           />
         )}
 
@@ -219,7 +218,7 @@ export function ComposedChart({
 
         {showTooltip && (
           <ChartTooltip
-            cursor={{ fill: theme.cursorFill, radius: 8 }}
+            cursor={{ fill: theme.cursorFill, radius: 6 }}
             content={<ChartTooltipContent valueFormatter={valueFormatter} />}
           />
         )}
@@ -238,7 +237,7 @@ export function ComposedChart({
                 stackId={s.stackId}
                 fill={s.resolvedColor}
                 barSize={s.barSize ?? 20}
-                radius={[7, 7, 3, 3]}
+                radius={[4, 4, 0, 0]}
                 isAnimationActive={shouldAnimate}
                 animationDuration={CHART_ANIMATION_DURATION}
                 animationEasing={CHART_ANIMATION_EASING}
@@ -256,7 +255,7 @@ export function ComposedChart({
                 name={String(s.resolvedLabel)}
                 stackId={s.stackId}
                 stroke={s.resolvedColor}
-                strokeWidth={s.strokeWidth ?? 2.25}
+                strokeWidth={s.strokeWidth ?? 2}
                 strokeDasharray={s.dashed ? '5 4' : undefined}
                 fill={`url(#glaze-composed-${uid}-${s.dataKey})`}
                 dot={false}
@@ -276,7 +275,7 @@ export function ComposedChart({
               dataKey={s.dataKey}
               name={String(s.resolvedLabel)}
               stroke={s.resolvedColor}
-              strokeWidth={s.strokeWidth ?? 2.5}
+              strokeWidth={s.strokeWidth ?? 2}
               strokeDasharray={s.dashed ? '5 4' : undefined}
               strokeLinecap="round"
               dot={{ r: 3.5, fill: theme.tile.bg, stroke: s.resolvedColor, strokeWidth: 2 }}

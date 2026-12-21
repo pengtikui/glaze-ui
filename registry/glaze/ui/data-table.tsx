@@ -248,7 +248,7 @@ export function createDataTableExpandColumn<TData extends RowData>(): DataTableC
           onClick={() => row.toggleExpanded()}
           className={cn(
             'inline-flex h-7 w-7 cursor-pointer items-center justify-center rounded-full text-glaze-n600 transition-colors hover:bg-glaze-n150 hover:text-glaze-n900',
-            isOpen && 'bg-glaze-periwinkle-50 text-glaze-periwinkle-700',
+            isOpen && 'bg-glaze-accent-50 text-glaze-accent-700',
           )}
         >
           <CaretRight
@@ -353,7 +353,7 @@ export function DataTable<TData extends RowData>({
             <TableCell colSpan={columnCount} className="py-6 text-center">
               {empty ?? (
                 <EmptyState size="sm">
-                  <EmptyStateIcon hue="periwinkle">
+                  <EmptyStateIcon hue="accent">
                     <FadersHorizontal size={18} weight="duotone" />
                   </EmptyStateIcon>
                   <EmptyStateTitle>没有匹配的数据</EmptyStateTitle>
@@ -364,7 +364,7 @@ export function DataTable<TData extends RowData>({
                         type="button"
                         size="sm"
                         variant="soft"
-                        hue="periwinkle"
+                        hue="accent"
                         onClick={() => resetFilters(table)}
                       >
                         重置筛选
@@ -465,10 +465,10 @@ export function DataTableColumnHeader<TData extends RowData>({
       data-slot="data-table-column-header"
       onClick={column.getToggleSortingHandler()}
       className={cn(
-        'group inline-flex cursor-pointer items-center gap-1 rounded-full py-0.5 text-[12px] font-semibold transition-colors outline-none',
-        'focus-visible:ring-2 focus-visible:ring-glaze-periwinkle-500',
+        'group inline-flex cursor-pointer items-center gap-1 rounded-full py-0.5 text-xs font-medium transition-colors outline-none',
+        'focus-visible:ring-2 focus-visible:ring-glaze-accent-500',
         alignRight && 'flex-row-reverse',
-        sorted ? 'text-glaze-periwinkle-900' : 'text-glaze-n600 hover:text-glaze-n900',
+        sorted ? 'text-glaze-accent-900' : 'text-glaze-n600 hover:text-glaze-n900',
         className,
       )}
       {...props}
@@ -477,7 +477,7 @@ export function DataTableColumnHeader<TData extends RowData>({
       <span
         className={cn(
           'inline-flex shrink-0 transition-colors',
-          sorted ? 'text-glaze-periwinkle-700' : 'text-glaze-n300 group-hover:text-glaze-n500',
+          sorted ? 'text-glaze-accent-700' : 'text-glaze-n300 group-hover:text-glaze-n500',
         )}
       >
         {sorted === 'asc' ? (
@@ -515,7 +515,7 @@ export function DataTableTitle({ className, ...props }: React.ComponentProps<'h2
     <h2
       data-slot="data-table-title"
       className={cn(
-        'm-0 font-glaze-display text-[22px] leading-7 font-semibold text-glaze-n900',
+        'm-0 font-glaze-display text-xl font-semibold text-glaze-n900',
         className,
       )}
       {...props}
@@ -527,7 +527,7 @@ export function DataTableDescription({ className, ...props }: React.ComponentPro
   return (
     <p
       data-slot="data-table-description"
-      className={cn('m-0 text-[14px] text-glaze-n600', className)}
+      className={cn('m-0 text-sm text-glaze-n600', className)}
       {...props}
     />
   )
@@ -676,7 +676,7 @@ export function DataTableResetFilters<TData extends RowData>({
         resetFilters(table)
       }}
       className={cn(
-        'inline-flex h-8 cursor-pointer items-center gap-1 rounded-full bg-glaze-n50 px-3 text-[12px] font-semibold text-glaze-n700 transition-colors hover:bg-glaze-n100 hover:text-glaze-n900',
+        'inline-flex h-8 cursor-pointer items-center gap-1 rounded-full bg-glaze-n50 px-3 text-xs font-medium text-glaze-n700 transition-colors hover:bg-glaze-n100 hover:text-glaze-n900',
         className,
       )}
       {...props}
@@ -759,7 +759,7 @@ export function DataTableColumnToggle<TData extends RowData>({
         <Columns size={14} weight="duotone" />
         <span>列设置</span>
         {hiddenCount > 0 && (
-          <span className="rounded-full bg-glaze-periwinkle-100 px-1.5 py-0.5 font-glaze-mono text-[12px] font-semibold text-glaze-periwinkle-700">
+          <span className="rounded-full bg-glaze-accent-100 px-1.5 py-0.5 font-glaze-mono text-xs font-medium text-glaze-accent-700">
             -{hiddenCount}
           </span>
         )}
@@ -772,7 +772,7 @@ export function DataTableColumnToggle<TData extends RowData>({
           {columns.map((col) => (
             <label
               key={col.id}
-              className="inline-flex cursor-pointer items-center gap-2.5 text-[14px] font-medium text-glaze-n900 select-none"
+              className="inline-flex cursor-pointer items-center gap-2.5 text-sm font-medium text-glaze-n900 select-none"
             >
               <Checkbox
                 checked={col.getIsVisible()}
@@ -787,7 +787,7 @@ export function DataTableColumnToggle<TData extends RowData>({
               <button
                 type="button"
                 onClick={() => table.resetColumnVisibility()}
-                className="cursor-pointer text-[12px] font-semibold text-glaze-periwinkle-700 hover:underline"
+                className="cursor-pointer text-xs font-medium text-glaze-accent-700 hover:underline"
               >
                 显示全部列
               </button>
@@ -827,7 +827,7 @@ export function DataTablePagination<TData extends RowData>({
     <div
       data-slot="data-table-pagination"
       className={cn(
-        'flex flex-wrap items-center justify-between gap-3 border-t border-glaze-n50 pt-3.5 text-[12px] text-glaze-n600',
+        'flex flex-wrap items-center justify-between gap-3 border-t border-glaze-n50 pt-3.5 text-xs text-glaze-n600',
         className,
       )}
       {...props}
@@ -845,7 +845,7 @@ export function DataTablePagination<TData extends RowData>({
 
       <div className="flex flex-wrap items-center gap-2.5">
         <div className="flex items-center gap-1.5">
-          <span className="hidden text-[12px] text-glaze-n600 sm:inline">每页</span>
+          <span className="hidden text-xs text-glaze-n600 sm:inline">每页</span>
           <Select
             items={sizeItems}
             value={String(pageSize)}

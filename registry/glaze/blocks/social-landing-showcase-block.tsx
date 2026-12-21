@@ -219,11 +219,11 @@ export function SocialLandingShowcaseBlock({
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div className="min-w-0">
             {title && (
-              <h2 className="m-0 font-glaze-display text-[22px] leading-7 font-bold tracking-[-0.02em] text-glaze-n900">
+              <h2 className="m-0 font-glaze-display text-xl font-bold tracking-tight text-glaze-n900">
                 {title}
               </h2>
             )}
-            {subtitle && <p className="mt-0.5 mb-0 text-[13px] text-glaze-n600">{subtitle}</p>}
+            {subtitle && <p className="mt-0.5 mb-0 text-sm text-glaze-n600">{subtitle}</p>}
           </div>
           <div className="flex items-center gap-2">
             <Button variant="secondary" size="sm" onClick={triggerSecondary}>
@@ -242,7 +242,7 @@ export function SocialLandingShowcaseBlock({
             <div className="flex max-w-2xl flex-col gap-4">
               <div className="flex items-center gap-2">
                 <span
-                  className="inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-[12px] font-semibold"
+                  className="inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-medium"
                   style={{
                     backgroundColor: alpha(heroTheme.ink, heroTheme.dark ? 14 : 10),
                     color: heroTheme.ink,
@@ -253,12 +253,12 @@ export function SocialLandingShowcaseBlock({
                 </span>
               </div>
 
-              <h3 className="m-0 font-glaze-display text-[32px] leading-[1.15] font-bold tracking-[-0.03em] sm:text-[40px]">
+              <h3 className="m-0 font-glaze-display text-3xl leading-[1.15] font-bold tracking-tight sm:text-4xl">
                 {heroHeadline}
               </h3>
 
               <p
-                className="m-0 max-w-xl text-[15px] leading-relaxed"
+                className="m-0 max-w-xl text-base leading-relaxed"
                 style={{ color: heroTheme.soft }}
               >
                 {heroDescription}
@@ -294,10 +294,10 @@ export function SocialLandingShowcaseBlock({
                     backgroundColor: alpha(heroTheme.ink, heroTheme.dark ? 10 : 6),
                   }}
                 >
-                  <div className="font-glaze-display text-[24px] leading-7 font-bold tracking-[-0.02em] tabular-nums">
+                  <div className="font-glaze-display text-2xl leading-7 font-bold tracking-tight tabular-nums">
                     {m.value}
                   </div>
-                  <div className="mt-1 text-[12px]" style={{ color: heroTheme.soft }}>
+                  <div className="mt-1 text-xs" style={{ color: heroTheme.soft }}>
                     {m.label}
                   </div>
                 </div>
@@ -335,10 +335,10 @@ export function SocialLandingShowcaseBlock({
               </div>
 
               <div className="flex flex-col gap-1">
-                <div className="font-glaze-display text-[17px] leading-snug font-semibold">
+                <div className="font-glaze-display text-base leading-snug font-semibold">
                   {feature.title}
                 </div>
-                <p className="m-0 text-[13px] leading-relaxed text-(--tile-soft)">
+                <p className="m-0 text-sm leading-relaxed text-(--tile-soft)">
                   {feature.description}
                 </p>
               </div>
@@ -358,15 +358,15 @@ export function SocialLandingShowcaseBlock({
           <Tile key={item.id} tone="white" size="s" className="justify-between gap-4">
             <div className="flex flex-col gap-2.5">
               <Quotes size={18} weight="fill" className="text-glaze-periwinkle-300" />
-              <p className="m-0 text-[14px] leading-relaxed text-glaze-n900">{item.quote}</p>
+              <p className="m-0 text-sm leading-relaxed text-glaze-n900">{item.quote}</p>
             </div>
             <div className="flex items-center gap-2.5">
               <Avatar hue={item.hue} size="sm">
                 <AvatarFallback>{item.initials}</AvatarFallback>
               </Avatar>
               <div className="min-w-0">
-                <div className="truncate text-[13px] font-bold text-glaze-n900">{item.author}</div>
-                <div className="truncate text-[12px] text-glaze-n600">{item.role}</div>
+                <div className="truncate text-sm font-semibold text-glaze-n900">{item.author}</div>
+                <div className="truncate text-xs text-glaze-n600">{item.role}</div>
               </div>
             </div>
           </Tile>
@@ -377,11 +377,11 @@ export function SocialLandingShowcaseBlock({
             <div className="flex flex-col gap-1">
               <div className="flex items-center gap-2">
                 <CheckCircle size={18} weight="fill" className="text-glaze-periwinkle-700" />
-                <span className="font-glaze-display text-[22px] leading-7 font-bold tracking-[-0.02em]">
+                <span className="font-glaze-display text-xl font-bold tracking-tight">
                   {ctaHeadline}
                 </span>
               </div>
-              <p className="m-0 text-[14px] text-(--tile-soft)">{ctaSubtext}</p>
+              <p className="m-0 text-sm text-(--tile-soft)">{ctaSubtext}</p>
             </div>
 
             <div className="flex flex-wrap items-center gap-2">

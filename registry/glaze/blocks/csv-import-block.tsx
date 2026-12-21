@@ -132,8 +132,8 @@ export function CsvImportBlock({
       <Tile size="f" tone="white" className="justify-start gap-5">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <div>
-            <h3 className="m-0 font-glaze-display text-[19px] font-semibold">{title}</h3>
-            <p className="m-0 text-[12px] text-glaze-n600">
+            <h3 className="m-0 font-glaze-display text-lg font-semibold">{title}</h3>
+            <p className="m-0 text-xs text-glaze-n600">
               {subtitle ?? `${fileName} · ${previewRows.length} 行样本`}
             </p>
           </div>
@@ -191,10 +191,10 @@ export function CsvImportBlock({
                 key={col.source}
                 className="grid grid-cols-1 items-center gap-3 rounded-control bg-glaze-n0 px-3.5 py-2.5 sm:grid-cols-3"
               >
-                <span className="font-glaze-mono text-[13px] font-semibold text-glaze-n900">
+                <span className="font-glaze-mono text-sm font-medium text-glaze-n900">
                   {col.source}
                 </span>
-                <span className="truncate text-[12px] text-glaze-n600">示例：{col.sample}</span>
+                <span className="truncate text-xs text-glaze-n600">示例：{col.sample}</span>
                 <Select
                   items={targetFields}
                   value={mapping[col.source] ?? col.defaultTarget}
@@ -239,12 +239,12 @@ export function CsvImportBlock({
               {previewRows.map((r) => (
                 <div
                   key={r.row}
-                  className="flex flex-wrap items-center justify-between gap-2 rounded-control bg-glaze-n25 px-3.5 py-2.5 text-[13px]"
+                  className="flex flex-wrap items-center justify-between gap-2 rounded-control bg-glaze-n25 px-3.5 py-2.5 text-sm"
                 >
                   <div className="flex items-center gap-3">
-                    <span className="font-glaze-mono text-[12px] text-glaze-n500">#{r.row}</span>
+                    <span className="font-glaze-mono text-xs text-glaze-n500">#{r.row}</span>
                     <span className="font-semibold text-glaze-n900">{r.name}</span>
-                    <span className="font-glaze-mono text-[12px] text-glaze-n600">{r.email}</span>
+                    <span className="font-glaze-mono text-xs text-glaze-n600">{r.email}</span>
                   </div>
                   <StatusPill status={r.ok ? 'normal' : 'error'} size="sm">
                     {r.note}

@@ -26,7 +26,7 @@ export function ScheduleAgendaCard({
   return (
     <Tile size={size} tone={tone} className={cn('p-5 justify-start gap-3', className)} data-slot="schedule-agenda-card" {...props}>
       <div className="flex items-center justify-between gap-2">
-        <span className="truncate font-glaze-display text-[17px] font-semibold">{dateLabel}</span>
+        <span className="truncate font-glaze-display text-base font-semibold">{dateLabel}</span>
         <CalendarBlank size={18} weight="duotone" className="shrink-0" style={{ color: theme.accent }} />
       </div>
       <div className="flex flex-col gap-2.5">
@@ -41,13 +41,13 @@ export function ScheduleAgendaCard({
               style={{ backgroundColor: HUE_PALETTES[ev.hue][500] }}
             />
             <div className="min-w-0 flex-1">
-              <div className="font-glaze-mono text-[12px] font-semibold" style={{ color: theme.soft }}>
+              <div className="font-glaze-mono text-xs font-medium" style={{ color: theme.soft }}>
                 {ev.time}
               </div>
-              <div className="truncate text-[14px] font-bold" style={{ color: theme.ink }}>
+              <div className="truncate text-sm font-semibold" style={{ color: theme.ink }}>
                 {ev.title}
               </div>
-              <div className="truncate text-[12px]" style={{ color: theme.soft }}>
+              <div className="truncate text-xs" style={{ color: theme.soft }}>
                 {ev.room}
               </div>
             </div>

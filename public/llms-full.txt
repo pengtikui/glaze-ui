@@ -627,7 +627,7 @@ Compact tag in 9 pastel hues.
 - Alternatives: StatusPill (Semantic states (normal, warning, error, info, inactive)); Toggle (Interactive filter chips that toggle selected state on click); Combobox (Typing to add or remove multiple tags (ComboboxTagInput))
 
 **HueTag Props:**
-- `hue: Hue` = `'periwinkle'`
+- `hue: Hue` = `'accent'`
 - `tone: 'soft' | 'solid' | 'neutral'` = `'soft'` — soft light background with dark text, solid solid fill with white text, neutral gray background
 - `size: 'xs' | 'sm' | 'md'` = `'md'`
 
@@ -768,7 +768,7 @@ Placeholder view with prompt and actions for empty lists, tables, or chats.
 
 **EmptyStateIcon Props:**
 - `icon: FeatureIconProps['icon']` — Icon component from `@/components/icons/*`, or a Phosphor icon element; uses the default icon when omitted and there are no children
-- `hue: Hue` = `'periwinkle'` — Icon color
+- `hue: Hue` = `'accent'` — Icon color
 - `surface: FeatureIconProps['surface']` = `'tinted'` — Backplate style
 
 **Data Attributes:** `data-size` (Size preset (sm | md | lg)), `data-surface` (Surface background (transparent | soft))
@@ -860,7 +860,7 @@ Pill-shaped button in 7 variants with ButtonGroup composition.
 **Button Props:**
 - `variant: ButtonVariant` = `'primary'`
 - `size: ButtonSize` = `'md'`
-- `hue: Hue` = `'periwinkle'` — Color of the `soft` variant
+- `hue: Hue` = `'accent'` — Color of the `soft` variant
 - `pressScale: boolean` = `true` — Scales to 0.97 when pressed; turned off automatically when used as a popup trigger
 - `className: string`
 
@@ -881,12 +881,12 @@ Single-line text input with optional leading and trailing addons.
 
 **Input Props:**
 - `surface: InputSurface` = `'soft'` — Background: soft on white cards, white on the page background
-- `size: InputSize` = `'md'` — Height: sm 36px, md 44px
+- `size: InputSize` = `'md'` — Height: sm 32px, md 40px
 - `className: string`
 
 **InputGroup Props:**
 - `surface: InputSurface` = `'soft'` — Background: soft on white cards, white on the page background
-- `size: InputSize` = `'md'` — Height: sm 36px, md 44px
+- `size: InputSize` = `'md'` — Height: sm 32px, md 40px
 
 **InputGroupAddon Props:**
 - `align: 'inline-start' | 'inline-end'` = `'inline-start'` — Whether it goes before or after the input
@@ -1022,7 +1022,7 @@ Single-value or range slider control.
 - Keys: `← / → / ↑ / ↓` Adjust slider value by step · `PageUp / PageDown` Adjust by large step · `Home / End` Jump to range minimum or maximum
 
 **Slider Props:**
-- `hue: Hue | 'ink'` = `'periwinkle'` — Color of the filled range
+- `hue: Hue | 'ink'` = `'accent'` — Color of the filled range
 
 **SliderMark Props:**
 - `active: boolean` = `false` — Whether this is the active tick
@@ -1226,7 +1226,7 @@ Popover date and range picker with quick presets.
 - `closeOnSelect: boolean` = `true` — Closes the popup after a date is selected
 - `formatStr: string` = `'yyyy/MM/dd'` — Display format, defaults to yyyy/MM/dd
 - `locale: Locale` = `zhCN` — date-fns locale
-- `accent: CalendarAccent` = `'periwinkle'` — Calendar highlight color
+- `accent: CalendarAccent` = `'accent'` — Calendar highlight color
 - `disabled: boolean` = `false` — Disables selection
 - `children: React.ReactNode`
 
@@ -1239,7 +1239,7 @@ Popover date and range picker with quick presets.
 - `onOpenChange: (open: boolean) => void`
 - `formatStr: string` = `'yyyy/MM/dd'` — Display format, defaults to yyyy/MM/dd
 - `locale: Locale` = `zhCN` — date-fns locale
-- `accent: CalendarAccent` = `'periwinkle'` — Calendar highlight color
+- `accent: CalendarAccent` = `'accent'` — Calendar highlight color
 - `disabled: boolean` = `false` — Disables selection
 - `children: React.ReactNode`
 
@@ -1683,7 +1683,7 @@ User avatar and avatar group with text fallback on image load failure.
 - Registry Deps: @glaze/style, @glaze/tokens
 
 **Avatar Props:**
-- `hue: Hue` = `'periwinkle'` — Background color when there is no image
+- `hue: Hue` = `'accent'` — Background color when there is no image
 - `size: AvatarSize` = `'md'` — Size: xs 24px, sm 32px, md 40px, lg 48px
 - `className: string`
 
@@ -1935,11 +1935,11 @@ Split-pane layout with draggable resize handles.
 **ResizableHandle Props:**
 - `withHandle: boolean` = `false` — Whether to show a pill handle with a grip icon in the middle of the separator
 - `variant: ResizableHandleVariant` = `'line'` — Separator style: line (thin line), pill (soft pill track), gap (transparent gap, for separating cards)
-- `hue: Hue` = `'periwinkle'` — Accent color on hover, focus and drag
+- `hue: Hue` = `'accent'` — Accent color on hover, focus and drag
 - `className: string` — Custom class name for the separator container
 
 **ResizableSeparatorOverlay Props:**
-- `hue: Hue` = `'periwinkle'` — Accent color of the preview line
+- `hue: Hue` = `'accent'` — Accent color of the preview line
 - `className: string` — Custom class name for the preview line
 
 **Data Attributes:** `data-orientation` (Panel group orientation (horizontal | vertical)), `data-variant` (Resize handle visual variant (line | pill | gap)), `data-separator` (Handle interaction state (inactive | hover | focus | active | disabled)), `data-separator-overlay` (Deferred preview line state (active | inactive))
@@ -2479,7 +2479,7 @@ Waterfall bridge chart with cumulative totals colored by trend direction.
 
 **WaterfallChart Props:**
 - `data: readonly WaterfallItem[]` (required)
-- `totalHue: Hue` = `'periwinkle'` — Hue of total bars, defaults to periwinkle
+- `totalHue: Hue` = `'accent'` — Hue of total bars, defaults to the accent
 - `tone: TileTone`
 - `showGrid: boolean` = `true`
 - `showXAxis: boolean` = `true`
@@ -2502,7 +2502,7 @@ Bullet chart with three qualitative ranges and a target marker for SLOs and quot
 
 **BulletChart Props:**
 - `items: readonly BulletItem[]` (required)
-- `hue: Hue` = `'periwinkle'`
+- `hue: Hue` = `'accent'`
 - `tone: TileTone`
 
 ## AiConversation — `@glaze/ai-conversation`
@@ -2530,7 +2530,7 @@ Chat message list, bubbles, citations, and queued follow-up prompts.
 
 **AiMessageContent Props:**
 - `variant: 'flat' | 'bubble' | 'tinted'` — bubble for user messages by default, flat for the rest
-- `hue: Hue` = `'periwinkle'`
+- `hue: Hue` = `'accent'`
 
 **AiMessageActions Props:**
 - `alwaysVisible: boolean` = `true` — When off, shown only while hovering the message
@@ -2581,7 +2581,7 @@ AI prompt composer with attachments, connector bar, send, and stop controls.
 
 **AiPromptInputAction Props:**
 - `active: boolean` = `false`
-- `hue: Hue` = `'periwinkle'`
+- `hue: Hue` = `'accent'`
 - `icon: React.ReactNode`
 
 **AiPromptInputSubmit Props:**
@@ -2673,7 +2673,7 @@ Task breakdown and execution progress generated by an AI agent.
 - `completed: number` — Completed steps; shown with total as a count and progress bar
 - `total: number`
 - `streaming: boolean` = `false` — Plan is still being generated; the title shows a shimmer
-- `hue: Hue` = `'periwinkle'`
+- `hue: Hue` = `'accent'`
 
 **AiPlanStep Props:**
 - `title: React.ReactNode` (required)
@@ -2730,7 +2730,7 @@ Reference source list and inline citation badges for AI answers.
 - `title: React.ReactNode` (required)
 - `domain: string` — Defaults to the domain of href
 - `snippet: React.ReactNode`
-- `hue: Hue` = `'periwinkle'`
+- `hue: Hue` = `'accent'`
 
 **Data Attributes:** `data-panel-open` (Present when the sources list is expanded)
 
@@ -2775,7 +2775,7 @@ Quick prompt suggestion chips and pending task queue.
 - `suggestion: string` (required)
 - `onSelect: (suggestion: string) => void` — Receives the suggestion text on click
 - `icon: React.ReactNode`
-- `hue: Hue` = `'periwinkle'`
+- `hue: Hue` = `'accent'`
 - `variant: 'neutral' | 'tinted'` = `'neutral'`
 
 **AiQueue Props:**
@@ -2806,7 +2806,7 @@ Context window token meter and model selector.
 - `onOpenChange: (open: boolean) => void`
 
 **AiModelSelectorTrigger Props:**
-- `hue: Hue` = `'periwinkle'` — Color of the current model
+- `hue: Hue` = `'accent'` — Color of the current model
 - `surface: 'soft' | 'white'` = `'soft'`
 
 **AiModelSelectorItem Props:**
@@ -2824,7 +2824,7 @@ Preview pane and checkpoints for AI-generated artifacts.
 - Alternatives: AiCodeBlock (Short inline code block in chat without a separate artifact header or live preview)
 
 **AiArtifact Props:**
-- `hue: Hue` = `'periwinkle'`
+- `hue: Hue` = `'accent'`
 - `view: AiArtifactView` — Current view (controlled)
 - `defaultView: AiArtifactView` = `'preview'`
 - `onViewChange: (view: AiArtifactView) => void`
@@ -2949,14 +2949,14 @@ Five-state voice orb, live audio level bars, and speech captions.
 **AiVoiceOrb Props:**
 - `state: AiVoiceState` = `'idle'` — Current voice interaction state
 - `level: number` = `0` — Live volume level (0–1), drives the orb's breathing amplitude
-- `hue: Hue` = `'periwinkle'` — Theme color
+- `hue: Hue` = `'accent'` — Theme color
 - `size: number` = `96` — Orb diameter (px)
 
 **AiVoiceBar Props:**
 - `state: AiVoiceState` = `'listening'` — Current state
 - `bars: number[]` = `DEFAULT_BARS` — Volume bar values (each 0–1)
 - `duration: string` — Timer text, e.g. `00:14`
-- `hue: Hue` = `'periwinkle'`
+- `hue: Hue` = `'accent'`
 - `onStop: () => void`
 
 **Data Attributes:** `data-state` (Voice state (idle | connecting | listening | thinking | speaking))

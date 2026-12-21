@@ -177,11 +177,11 @@ export function SplitInboxBlock({
             <div className="flex h-full flex-col gap-3 rounded-inner bg-glaze-n25 p-3">
               <div className="flex items-center justify-between gap-2">
                 <div className="flex min-w-0 items-baseline gap-2">
-                  <span className="truncate text-[17px] leading-[24px] font-bold text-glaze-sky-900">
+                  <span className="truncate text-base font-semibold text-glaze-sky-900">
                     {title}
                   </span>
                   {subtitle && (
-                    <span className="truncate text-[12px] leading-[16px] text-glaze-n600">
+                    <span className="truncate text-xs text-glaze-n600">
                       {subtitle}
                     </span>
                   )}
@@ -232,15 +232,15 @@ export function SplitInboxBlock({
                         <div className="flex items-center justify-between gap-2">
                           <div className="flex items-center gap-2">
                             <Avatar hue={t.hue} size="xs"><AvatarFallback>{t.initials}</AvatarFallback></Avatar>
-                            <span className="text-[14px] leading-[20px] font-bold text-glaze-n900">{t.sender}</span>
+                            <span className="text-sm font-semibold text-glaze-n900">{t.sender}</span>
                             {t.unread && <span className="h-2 w-2 rounded-full bg-glaze-sky-500" />}
                           </div>
-                          <span className="text-[12px] leading-[16px] text-glaze-n600">{t.time}</span>
+                          <span className="text-xs text-glaze-n600">{t.time}</span>
                         </div>
-                        <div className="truncate text-[14px] leading-[20px] font-semibold text-glaze-sky-900">
+                        <div className="truncate text-sm font-semibold text-glaze-sky-900">
                           {t.subject}
                         </div>
-                        <div className="line-clamp-2 text-[12px] leading-[16px] text-glaze-n600">{t.preview}</div>
+                        <div className="line-clamp-2 text-xs text-glaze-n600">{t.preview}</div>
                       </button>
                     )
                   })}
@@ -259,10 +259,10 @@ export function SplitInboxBlock({
                     <div className="flex items-center gap-3">
                       <Avatar hue={active.hue} size="md"><AvatarFallback>{active.initials}</AvatarFallback></Avatar>
                       <div>
-                        <h3 className="m-0 font-glaze-display text-[17px] font-semibold text-glaze-sky-900">
+                        <h3 className="m-0 font-glaze-display text-base font-semibold text-glaze-sky-900">
                           {active.subject}
                         </h3>
-                        <div className="mt-1 flex items-center gap-2 text-[12px] text-glaze-n600">
+                        <div className="mt-1 flex items-center gap-2 text-xs text-glaze-n600">
                           <span>{active.sender}</span>
                           <span>·</span>
                           <span>{active.time}</span>
@@ -296,7 +296,7 @@ export function SplitInboxBlock({
                     </div>
                   </div>
 
-                  <div className="rounded-inner bg-glaze-n0 p-4 text-[15px] leading-[24px] whitespace-pre-line text-glaze-n900">
+                  <div className="rounded-inner bg-glaze-n0 p-4 text-base whitespace-pre-line text-glaze-n900">
                     {active.body}
                   </div>
                 </div>
@@ -324,7 +324,7 @@ export function SplitInboxBlock({
                 </div>
               </div>
             ) : (
-              <div className="flex h-full items-center justify-center rounded-inner bg-glaze-n25 text-[14px] leading-[20px] text-glaze-n500">
+              <div className="flex h-full items-center justify-center rounded-inner bg-glaze-n25 text-sm text-glaze-n500">
                 没有消息
               </div>
             )}
