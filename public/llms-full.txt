@@ -860,11 +860,11 @@ Cards are specialized Bento components on the same dimension as UI components. I
 - `variant: ButtonVariant` = 'primary'
 - `size: ButtonSize` = 'md'
 - `hue: Hue` = 'periwinkle' — `soft` 样式的颜色
-- `pressScale: boolean` = true — 按下时缩小到 0.97；作为浮层触发器或放在 ButtonGroup 里时自动关闭
+- `pressScale: boolean` = true — 按下时缩小到 0.97；作为浮层触发器时自动关闭
 - `className: string`
 
 **ButtonGroup Props:**
-- `orientation: 'horizontal' | 'vertical'` = 'horizontal' — 排列方向：horizontal 水平拼接（可用于分段下拉按钮），vertical 垂直堆叠
+- `orientation: ButtonGroupOrientation` = 'horizontal' — 排列方向：horizontal 水平拼接（可用于分段下拉按钮），vertical 垂直堆叠
 
 **Data Attributes:** `data-variant` (当前样式), `data-size` (当前尺寸（sm | md | lg | icon）), `data-disabled` (按钮处于禁用态时添加), `data-popup-open` (当按钮作为浮层触发器且浮层打开时添加)
 

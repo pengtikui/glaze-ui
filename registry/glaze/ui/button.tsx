@@ -20,7 +20,7 @@ export interface ButtonProps
   size?: ButtonSize
   /** `soft` 样式的颜色 */
   hue?: Hue
-  /** 按下时缩小到 0.97；作为浮层触发器或放在 ButtonGroup 里时自动关闭 */
+  /** 按下时缩小到 0.97；作为浮层触发器时自动关闭 */
   pressScale?: boolean
   className?: string
 }
@@ -58,7 +58,13 @@ const VARIANT_CLASSES: Record<Exclude<ButtonVariant, 'soft'>, string> = {
     'bg-glaze-coral-900 text-glaze-on-inverse hover:brightness-90 data-popup-open:brightness-90',
 }
 
-const ButtonGroupContext = React.createContext(false)
+/** 图标按钮在组里不固定高度（纵向时不固定宽度），由同组按钮撑开 */
+const GROUP_ICON_CLASSES: Record<ButtonGroupOrientation, string> = {
+  horizontal: 'min-h-10 w-10 p-0',
+  vertical: 'h-10 min-w-10 p-0',
+}
+
+const ButtonGroupContext = React.createContext<ButtonGroupOrientation | null>(null)
 
 export function Button({
   variant = 'primary',
@@ -70,9 +76,8 @@ export function Button({
   ...props
 }: ButtonProps) {
   const isPopupTrigger = useIsPopupTrigger()
-  // 组内单个按钮缩小会和相邻按钮脱开，露出拼接一侧的直角
-  const inGroup = React.useContext(ButtonGroupContext)
-  const enablePressScale = !disabled && pressScale && !isPopupTrigger && !inGroup
+  const groupOrientation = React.useContext(ButtonGroupContext)
+  const enablePressScale = !disabled && pressScale && !isPopupTrigger
 
   return (
     <BaseButton
@@ -87,7 +92,9 @@ export function Button({
           : 'transition-[background-color,color,filter,box-shadow] duration-150 ease-[cubic-bezier(0.2,0,0,1)]',
         'focus-visible:ring-2 focus-visible:ring-glaze-periwinkle-500 focus-visible:ring-offset-2',
         'data-disabled:pointer-events-none data-disabled:opacity-45',
-        SIZE_CLASSES[size],
+        size === 'icon' && groupOrientation
+          ? GROUP_ICON_CLASSES[groupOrientation]
+          : SIZE_CLASSES[size],
         variant === 'soft'
           ? cn(SOFT_CLASSES[hue], 'hover:brightness-[0.96] data-popup-open:brightness-[0.96]')
           : VARIANT_CLASSES[variant],
@@ -98,9 +105,31 @@ export function Button({
   )
 }
 
+export type ButtonGroupOrientation = 'horizontal' | 'vertical'
+
 export interface ButtonGroupProps extends React.ComponentProps<'div'> {
   /** 排列方向：horizontal 水平拼接（可用于分段下拉按钮），vertical 垂直堆叠 */
-  orientation?: 'horizontal' | 'vertical'
+  orientation?: ButtonGroupOrientation
+}
+
+/*
+ * 组内成员 = 带 data-slot 的直接子元素，首尾用 :nth-child(1 of [data-slot]) 判断。
+ * 不能用 :first-child / :last-child：浮层打开时 Base UI 会在触发器两侧插入焦点哨兵等
+ * 辅助节点，触发器就不再是首尾，圆角会被整个削平。
+ */
+const GROUP_CLASSES: Record<ButtonGroupOrientation, string> = {
+  horizontal: cn(
+    'flex-row',
+    '[&>[data-slot]:not(:nth-child(1_of_[data-slot]))]:rounded-l-none',
+    '[&>[data-slot]:not(:nth-last-child(1_of_[data-slot]))]:rounded-r-none',
+    '[&>[data-slot]:not(:nth-child(1_of_[data-slot]))]:border-l',
+  ),
+  vertical: cn(
+    'flex-col',
+    '[&>[data-slot]:not(:nth-child(1_of_[data-slot]))]:rounded-t-none',
+    '[&>[data-slot]:not(:nth-last-child(1_of_[data-slot]))]:rounded-b-none',
+    '[&>[data-slot]:not(:nth-child(1_of_[data-slot]))]:border-t',
+  ),
 }
 
 /** 拼接一组相邻按钮；搭配 MenuTrigger 即可构成主按钮加下拉菜单的组合按钮。 */
@@ -110,7 +139,7 @@ export function ButtonGroup({
   ...props
 }: ButtonGroupProps) {
   return (
-    <ButtonGroupContext.Provider value={true}>
+    <ButtonGroupContext.Provider value={orientation}>
       <div
         data-slot="button-group"
         data-orientation={orientation}
@@ -118,13 +147,10 @@ export function ButtonGroup({
         className={cn(
           'inline-flex items-stretch',
           // 分隔线跟随按钮自身的文字色，任何样式与明暗模式下都看得见
-          '[&>*:not(:first-child)]:border-current/15',
+          '[&>[data-slot]]:border-current/15',
           // 聚焦环不被相邻按钮盖住
-          '[&>*]:focus-visible:relative [&>*]:focus-visible:z-10',
-          // 图标按钮是固定的 40px 方形，在组里改为跟随同组按钮的高度（纵向时跟随宽度）
-          orientation === 'horizontal'
-            ? 'flex-row [&>*:not(:first-child)]:rounded-l-none [&>*:not(:last-child)]:rounded-r-none [&>*:not(:first-child)]:border-l [&>[data-size=icon]]:h-auto [&>[data-size=icon]]:min-h-10'
-            : 'flex-col [&>*:not(:first-child)]:rounded-t-none [&>*:not(:last-child)]:rounded-b-none [&>*:not(:first-child)]:border-t [&>[data-size=icon]]:w-auto [&>[data-size=icon]]:min-w-10',
+          '[&>[data-slot]]:focus-visible:relative [&>[data-slot]]:focus-visible:z-10',
+          GROUP_CLASSES[orientation],
           className,
         )}
         {...props}
