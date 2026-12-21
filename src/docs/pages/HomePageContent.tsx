@@ -578,7 +578,7 @@ export function HomePageContent({ counts, featuredPages, featuredBlocks }: HomeP
             <a
               href={L('/docs/components')}
               className={cn(
-                'inline-flex h-11 items-center gap-2 rounded-full bg-glaze-n0 px-5 text-base font-medium text-glaze-n900 no-underline shadow-glaze-subtle hover:bg-glaze-n50',
+                'inline-flex h-11 items-center gap-2 rounded-full bg-glaze-n0 px-5 text-base font-medium text-glaze-n900 no-underline hover:bg-glaze-n50',
                 PRESS_CLASS,
               )}
             >

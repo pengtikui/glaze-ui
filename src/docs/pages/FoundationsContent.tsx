@@ -537,7 +537,7 @@ export function FoundationsPage({ hideHeader = false }: { hideHeader?: boolean }
         {/* Recommended 70 / 20 / 10 mix of white, accent and dark cards */}
         <div className="flex flex-col gap-2">
           <div className="flex h-3 w-full gap-1">
-            <span className="w-[70%] rounded-full bg-glaze-n0 shadow-glaze-subtle" />
+            <span className="w-[70%] rounded-full bg-glaze-n0" />
             <span className="w-[20%] rounded-full bg-glaze-accent-100" />
             <span className="w-[10%] rounded-full bg-glaze-ink" />
           </div>

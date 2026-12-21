@@ -411,7 +411,7 @@ function InspectorDrawerContent({
                 className={cn(
                   'h-7 cursor-pointer rounded-full px-3 text-2xs font-medium transition-colors',
                   codeTab === t
-                    ? 'bg-glaze-raised text-glaze-n900 shadow-glaze-subtle'
+                    ? 'bg-glaze-raised text-glaze-n900'
                     : 'text-glaze-n600 hover:text-glaze-n900',
                 )}
               >
@@ -746,7 +746,7 @@ export function IconsIndexPage({ hideHeader = false }: { hideHeader?: boolean } 
                     className={cn(
                       'h-7 cursor-pointer rounded-full px-2.5 text-xs font-medium transition-colors',
                       surface === v
-                        ? 'bg-glaze-raised text-glaze-n900 shadow-glaze-subtle'
+                        ? 'bg-glaze-raised text-glaze-n900'
                         : 'text-glaze-n700 hover:text-glaze-n900',
                     )}
                   >
@@ -764,7 +764,7 @@ export function IconsIndexPage({ hideHeader = false }: { hideHeader?: boolean } 
                     className={cn(
                       'h-7 cursor-pointer rounded-full px-2 font-glaze-mono text-2xs font-medium transition-colors',
                       iconPx === px
-                        ? 'bg-glaze-raised text-glaze-n900 shadow-glaze-subtle'
+                        ? 'bg-glaze-raised text-glaze-n900'
                         : 'text-glaze-n600 hover:text-glaze-n900',
                     )}
                   >

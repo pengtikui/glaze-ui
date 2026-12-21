@@ -1,6 +1,7 @@
 import * as React from 'react'
 import { ArrowsClockwise, Code, Eye } from '@phosphor-icons/react'
 import { cn } from 'cn'
+import { SegmentedControl } from '@/components/ui/segmented-control'
 import type { PreviewSurface } from '@/docs/examples/types'
 import { getUi } from '@/docs/i18n/ui'
 import { useLocale } from '@/docs/router'
@@ -34,34 +35,16 @@ export function ComponentPreview({
   return (
     <div className={cn('flex flex-col gap-3', className)}>
       <div className="flex items-center justify-between gap-2">
-        <div className="inline-flex rounded-full bg-glaze-n100 p-1">
-          <button
-            type="button"
-            onClick={() => setTab('preview')}
-            className={cn(
-              'inline-flex cursor-pointer items-center gap-1.5 rounded-full px-3.5 py-1.5 text-xs font-medium transition-colors',
-              tab === 'preview'
-                ? 'bg-glaze-raised text-glaze-n900 shadow-glaze-subtle'
-                : 'text-glaze-n700 hover:text-glaze-n900',
-            )}
-          >
-            <Eye size={14} weight="bold" />
-            <span>{ui.common.preview}</span>
-          </button>
-          <button
-            type="button"
-            onClick={() => setTab('code')}
-            className={cn(
-              'inline-flex cursor-pointer items-center gap-1.5 rounded-full px-3.5 py-1.5 text-xs font-medium transition-colors',
-              tab === 'code'
-                ? 'bg-glaze-raised text-glaze-n900 shadow-glaze-subtle'
-                : 'text-glaze-n700 hover:text-glaze-n900',
-            )}
-          >
-            <Code size={14} weight="bold" />
-            <span>{ui.common.code}</span>
-          </button>
-        </div>
+        <SegmentedControl
+          size="sm"
+          value={tab}
+          onValueChange={setTab}
+          className="bg-glaze-n100"
+          options={[
+            { value: 'preview', label: ui.common.preview, icon: <Eye size={14} weight="bold" /> },
+            { value: 'code', label: ui.common.code, icon: <Code size={14} weight="bold" /> },
+          ]}
+        />
 
         {tab === 'preview' && (
           <button

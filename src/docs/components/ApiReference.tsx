@@ -38,7 +38,7 @@ export function ApiReference({ component, locale = DEFAULT_LOCALE }: ApiReferenc
           {api.exportedComponents.map((part) => (
             <span
               key={part}
-              className="inline-flex items-center gap-1.5 rounded-full bg-glaze-n0 px-3 py-1 font-glaze-mono text-xs font-medium text-glaze-n800 shadow-glaze-subtle"
+              className="inline-flex items-center gap-1.5 rounded-full bg-glaze-n0 px-3 py-1 font-glaze-mono text-xs font-medium text-glaze-n800"
             >
               <Cube size={13} className="text-glaze-n500" />
               {part}
@@ -201,7 +201,7 @@ export function ApiReference({ component, locale = DEFAULT_LOCALE }: ApiReferenc
             {cssVars.map((cv) => (
               <code
                 key={cv}
-                className="rounded-full bg-glaze-n0 px-3 py-1 font-glaze-mono text-xs font-medium text-glaze-n800 shadow-glaze-subtle"
+                className="rounded-full bg-glaze-n0 px-3 py-1 font-glaze-mono text-xs font-medium text-glaze-n800"
               >
                 {cv}
               </code>
