@@ -25,14 +25,14 @@ const { title, description, toc = [] } = Astro.props
 const rawPath = Astro.url.pathname.replace(/\/+$/, '') || '/'
 
 const docEntries = (await getCollection('docs'))
-  .filter((entry) => entry.id.startsWith(`${locale}/`))
+  .filter((entry) => entry.id === locale || entry.id.startsWith(`${locale}/`))
   .sort((a, b) => a.data.order - b.data.order)
 
 const toDocNavItem = (entry: (typeof docEntries)[number]) => {
-  const slug = entry.id.slice(locale.length + 1)
+  const slug = entry.id === locale ? '' : entry.id.slice(locale.length + 1)
   return {
     label: entry.data.navLabel || entry.data.title,
-    to: slug === 'index' ? localizePath('/docs', locale) : localizePath(`/docs/${slug}`, locale),
+    to: !slug || slug === 'index' ? localizePath('/docs', locale) : localizePath(`/docs/${slug}`, locale),
   }
 }
 
