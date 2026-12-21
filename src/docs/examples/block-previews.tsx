@@ -49,7 +49,9 @@ import { WorkspaceOnboardingHubBlock } from '@/components/blocks/workspace-onboa
 import { WorkspaceReviewCommentsBlock } from '@/components/blocks/workspace-review-comments-block'
 import { WorkspaceRoadmapBlock } from '@/components/blocks/workspace-roadmap-block'
 
-export const BLOCK_PREVIEW_RENDERERS: Record<string, () => React.ReactNode> = {
+export type BlockPreviewRenderers = Record<string, () => React.ReactNode>
+
+export const BLOCK_PREVIEW_RENDERERS: BlockPreviewRenderers = {
   'auth-login-block': () => <AuthLoginBlock />,
   'auth-onboarding-wizard-block': () => <AuthOnboardingWizardBlock />,
   'auth-security-recovery-block': () => <AuthSecurityRecoveryBlock />,

@@ -1,13 +1,16 @@
 import { ArrowSquareOut, Cube, Link as LinkIcon, Package } from '@phosphor-icons/react'
 import { HueTag } from '@/components/ui/hue-tag'
-import { Link } from '@/docs/router'
+import { DEFAULT_LOCALE, localizePath, pickLocale, type Locale } from '@/docs/i18n'
+import { getUi } from '@/docs/i18n/ui'
 import type { ComponentDocMeta } from '@/docs/data/site'
 
 export interface ApiReferenceProps {
   component: ComponentDocMeta
+  locale?: Locale
 }
 
-export function ApiReference({ component }: ApiReferenceProps) {
+export function ApiReference({ component, locale = DEFAULT_LOCALE }: ApiReferenceProps) {
+  const ui = getUi(locale)
   const { api, dataAttributes, cssVars, baseUiUrl, baseUiPackage, dependencies, registryDependencies } =
     component
 
@@ -65,10 +68,10 @@ export function ApiReference({ component }: ApiReferenceProps) {
               <table className="w-full border-collapse text-left text-[13px]">
                 <thead>
                   <tr className="border-b border-glaze-n150 text-[12px] font-semibold text-glaze-n600">
-                    <th className="px-4 py-2.5">Prop</th>
-                    <th className="px-4 py-2.5">Type</th>
-                    <th className="px-4 py-2.5">Default</th>
-                    <th className="px-4 py-2.5">Description</th>
+                    <th className="px-4 py-2.5">{ui.componentPage.apiProp}</th>
+                    <th className="px-4 py-2.5">{ui.componentPage.apiType}</th>
+                    <th className="px-4 py-2.5">{ui.componentPage.apiDefault}</th>
+                    <th className="px-4 py-2.5">{ui.componentPage.apiDescription}</th>
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-glaze-n50">
@@ -104,7 +107,7 @@ export function ApiReference({ component }: ApiReferenceProps) {
             </div>
           ) : (
             <div className="rounded-[16px] bg-glaze-n0 px-4 py-3 text-[13px] text-glaze-n600">
-              属性与 Base UI / HTML 一致
+              {ui.componentPage.apiExtendsFallback}
               {baseUiUrl && (
                 <>
                   {' · '}
@@ -178,7 +181,9 @@ export function ApiReference({ component }: ApiReferenceProps) {
                         {da.attr}
                       </code>
                     </td>
-                    <td className="px-4 py-2.5 text-glaze-n700">{da.desc}</td>
+                    <td className="px-4 py-2.5 text-glaze-n700">
+                      {pickLocale(locale, da.desc, da.descEn)}
+                    </td>
                   </tr>
                 ))}
               </tbody>
@@ -229,13 +234,13 @@ export function ApiReference({ component }: ApiReferenceProps) {
             {registryDependencies.length > 0 ? (
               registryDependencies.map((d) => {
                 const slug = d.replace(/^@glaze\//, '')
-                const isUi = !['style', 'tokens', 'motion'].includes(slug)
+                const isUi = !['style', 'tokens', 'motion', 'theme', 'topology', 'social', 'social-icons', 'finance', 'glaze-icon'].includes(slug) && !slug.startsWith('icon-')
                 return isUi ? (
-                  <Link key={d} to={`/docs/components/${slug}`} className="no-underline">
+                  <a key={d} href={localizePath(`/docs/components/${slug}`, locale)} className="no-underline">
                     <HueTag hue="periwinkle" size="xs">
                       {d}
                     </HueTag>
-                  </Link>
+                  </a>
                 ) : (
                   <HueTag key={d} hue="aqua" size="xs">
                     {d}

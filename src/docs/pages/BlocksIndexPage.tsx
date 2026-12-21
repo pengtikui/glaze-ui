@@ -14,8 +14,11 @@ import { CliCommand } from '@/docs/components/CliCommand'
 import { CodeBlock } from '@/docs/components/CodeBlock'
 import { SiteHeader } from '@/docs/components/SiteHeader'
 import { BLOCK_CATEGORIES, type BlockSummary } from '@/docs/data/site'
-import { BLOCK_PREVIEW_RENDERERS } from '@/docs/examples/block-previews'
+import type { BlockPreviewRenderers } from '@/docs/examples/block-previews'
+import { pickLocale } from '@/docs/i18n'
+import { getUi } from '@/docs/i18n/ui'
 import { useSource } from '@/docs/lib/source'
+import { useLocale } from '@/docs/router'
 import type { Hue } from '@/lib/tokens'
 
 type ViewportMode = 'desktop' | 'tablet' | 'mobile'
@@ -26,13 +29,16 @@ const VIEWPORT_WIDTH: Record<ViewportMode, string> = {
   mobile: '410px',
 }
 
-function BlockShowcaseItem({ block }: { block: BlockSummary }) {
+function BlockShowcaseItem({ block, renderers }: { block: BlockSummary; renderers: BlockPreviewRenderers }) {
+  const locale = useLocale()
+  const ui = getUi(locale)
   const [tab, setTab] = React.useState<'preview' | 'code'>('preview')
   const [viewport, setViewport] = React.useState<ViewportMode>('desktop')
-  const renderBlock = BLOCK_PREVIEW_RENDERERS[block.slug]
-  const standaloneUrl = `/view/blocks/${block.slug}`
-  // Prerendered, highlighted source is only fetched once the 源码 tab is opened.
+  const renderBlock = renderers[block.slug]
+  const standaloneUrl = `/view/blocks/${block.slug}${locale === 'en' ? '?lang=en' : ''}`
+  // Prerendered, highlighted source is only fetched once the source tab is opened.
   const source = useSource('blocks', tab === 'code' ? block.slug : null)
+  const displayTitle = pickLocale(locale, block.title, block.enTitle)
 
   return (
     <section
@@ -42,7 +48,7 @@ function BlockShowcaseItem({ block }: { block: BlockSummary }) {
       <div className="flex flex-wrap items-end justify-between gap-3">
         <div className="flex flex-wrap items-center gap-2">
           <h2 className="m-0 font-glaze-display text-[21px] font-semibold text-glaze-sky-900">
-            {block.title}
+            {displayTitle}
           </h2>
           <HueTag hue={(block.tone as Hue) || 'periwinkle'} size="xs">
             {block.exportName}
@@ -56,8 +62,8 @@ function BlockShowcaseItem({ block }: { block: BlockSummary }) {
             onValueChange={setTab}
             className="bg-glaze-n100"
             options={[
-              { value: 'preview', label: '预览' },
-              { value: 'code', label: '源码' },
+              { value: 'preview', label: ui.common.preview },
+              { value: 'code', label: ui.common.source },
             ]}
           />
 
@@ -65,9 +71,9 @@ function BlockShowcaseItem({ block }: { block: BlockSummary }) {
             <div className="hidden items-center rounded-full bg-glaze-n100 p-1 sm:inline-flex">
               {(
                 [
-                  { id: 'desktop', icon: Desktop, label: '桌面' },
-                  { id: 'tablet', icon: DeviceTablet, label: '平板' },
-                  { id: 'mobile', icon: DeviceMobile, label: '手机' },
+                  { id: 'desktop', icon: Desktop, label: ui.blocksIndex.viewportDesktop },
+                  { id: 'tablet', icon: DeviceTablet, label: ui.blocksIndex.viewportTablet },
+                  { id: 'mobile', icon: DeviceMobile, label: ui.blocksIndex.viewportMobile },
                 ] as const
               ).map((item) => {
                 const Icon = item.icon
@@ -97,7 +103,7 @@ function BlockShowcaseItem({ block }: { block: BlockSummary }) {
             rel="noopener noreferrer"
             className="inline-flex h-9 items-center gap-1.5 rounded-full bg-glaze-inverse px-3.5 text-[12px] font-semibold text-glaze-on-inverse no-underline transition-colors hover:bg-glaze-inverse-hover"
           >
-            <span>新窗口打开</span>
+            <span>{ui.common.openInNewTab}</span>
             <ArrowSquareOut size={13} weight="bold" />
           </a>
         </div>
@@ -115,7 +121,7 @@ function BlockShowcaseItem({ block }: { block: BlockSummary }) {
             <iframe
               key={`${standaloneUrl}-${viewport}`}
               src={standaloneUrl}
-              title={block.title}
+              title={displayTitle}
               style={{ width: VIEWPORT_WIDTH[viewport], height: 640 }}
               className="max-w-full rounded-[24px] border border-glaze-n100 bg-glaze-canvas transition-[width] duration-200"
             />
@@ -137,9 +143,13 @@ export interface BlocksIndexPageProps {
   /** Trimmed catalog rows from the build-time catalog (no source code / prop tables). */
   blocks: BlockSummary[]
   hideHeader?: boolean
+  /** `BLOCK_PREVIEW_RENDERERS` from `block-previews` or its English twin `block-previews.en`. */
+  renderers: BlockPreviewRenderers
 }
 
-export function BlocksIndexPage({ blocks, hideHeader = false }: BlocksIndexPageProps) {
+export function BlocksIndexPage({ blocks, hideHeader = false, renderers }: BlocksIndexPageProps) {
+  const locale = useLocale()
+  const ui = getUi(locale)
   const [category, setCategory] = React.useState('all')
   const [query, setQuery] = React.useState('')
 
@@ -153,7 +163,8 @@ export function BlocksIndexPage({ blocks, hideHeader = false }: BlocksIndexPageP
           b.title.toLowerCase().includes(q) ||
           b.enTitle.toLowerCase().includes(q) ||
           b.slug.includes(q) ||
-          b.description.toLowerCase().includes(q)
+          b.description.toLowerCase().includes(q) ||
+          (b.descriptionEn?.toLowerCase().includes(q) ?? false)
         )
       ) {
         return false
@@ -172,7 +183,7 @@ export function BlocksIndexPage({ blocks, hideHeader = false }: BlocksIndexPageP
             <div className="flex flex-col gap-1">
               <div className="flex items-baseline gap-3">
                 <h1 className="m-0 font-glaze-display text-[34px] leading-10 font-semibold tracking-[-0.015em] text-glaze-sky-900">
-                  区块
+                  {ui.blocksIndex.title}
                 </h1>
               </div>
             </div>
@@ -185,7 +196,7 @@ export function BlocksIndexPage({ blocks, hideHeader = false }: BlocksIndexPageP
                 <InputGroupInput
                   value={query}
                   onChange={(e) => setQuery(e.target.value)}
-                  placeholder="搜索区块"
+                  placeholder={ui.blocksIndex.searchPlaceholder}
                 />
               </InputGroup>
             </div>
@@ -204,7 +215,7 @@ export function BlocksIndexPage({ blocks, hideHeader = false }: BlocksIndexPageP
                     : 'bg-glaze-n0 text-glaze-n700 hover:bg-glaze-n100 hover:text-glaze-n900',
                 )}
               >
-                {cat.title}
+                {locale === 'en' ? cat.en : cat.title}
               </button>
             ))}
           </div>
@@ -212,7 +223,7 @@ export function BlocksIndexPage({ blocks, hideHeader = false }: BlocksIndexPageP
 
         <div className="flex flex-col gap-14">
           {filtered.map((block) => (
-            <BlockShowcaseItem key={block.slug} block={block} />
+            <BlockShowcaseItem key={block.slug} block={block} renderers={renderers} />
           ))}
         </div>
       </main>

@@ -1,0 +1,54 @@
+---
+import DocsLayout, { type TocItem } from '@/layouts/DocsLayout.astro'
+import { COMPONENTS_LIST, SELECTION_GUIDE } from '@/docs/data/catalog'
+import { SelectionGuideIsland } from '@/docs/islands/SelectionGuideIsland'
+import { LOCALES, localizePath, type Locale } from '@/docs/i18n'
+import { getUi } from '@/docs/i18n/ui'
+
+export function getStaticPaths() {
+  return LOCALES.map((locale) => ({ params: { locale } }))
+}
+
+const locale = Astro.params.locale as Locale
+const ui = getUi(locale)
+
+const titleToSlug: Record<string, string> = Object.fromEntries(
+  COMPONENTS_LIST.map((c) => [c.title, c.slug]),
+)
+
+const toc: TocItem[] = [
+  ...SELECTION_GUIDE.groups.map((g) => ({
+    id: g.id,
+    label: locale === 'en' ? g.enTitle : g.title,
+  })),
+  { id: 'runtime-contracts', label: ui.selectionGuide.contractsHeading },
+]
+
+const totalItems = SELECTION_GUIDE.groups.reduce((sum, g) => sum + g.items.length, 0)
+---
+
+<DocsLayout
+  locale={locale}
+  title={ui.meta.selectionGuideTitle}
+  description={ui.meta.selectionGuideDescription(SELECTION_GUIDE.groups.length, totalItems)}
+  toc={toc}
+>
+  <SelectionGuideIsland guide={SELECTION_GUIDE} titleToSlug={titleToSlug} locale={locale} client:load />
+
+  <div slot="toc-footer" class="flex flex-col gap-1 border-t border-glaze-n100 pt-3">
+    <a
+      href="/llms/selection-guide.md"
+      target="_blank"
+      rel="noopener noreferrer"
+      class="flex items-center gap-1.5 py-1 text-[12px] font-medium text-glaze-n700 no-underline hover:text-glaze-sky-900"
+    >
+      <span>{ui.common.openMd}</span>
+    </a>
+    <a
+      href={localizePath('/docs/components', locale)}
+      class="flex items-center gap-1.5 py-1 text-[12px] font-medium text-glaze-n700 no-underline hover:text-glaze-sky-900"
+    >
+      <span>{ui.common.allComponentsLink}</span>
+    </a>
+  </div>
+</DocsLayout>

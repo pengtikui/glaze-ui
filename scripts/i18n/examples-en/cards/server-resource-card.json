@@ -1,0 +1,8 @@
+{
+  "内存": "Memory",
+  "磁盘": "Disk",
+  "健康": "Healthy",
+  "偏高": "High",
+  "中等": "Medium",
+  "正常": "Normal"
+}

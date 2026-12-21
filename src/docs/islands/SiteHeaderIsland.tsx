@@ -10,6 +10,8 @@ import {
 import { GlazeProviders } from '@/docs/components/GlazeProviders'
 import { SiteHeader } from '@/docs/components/SiteHeader'
 import type { ComponentSummary } from '@/docs/data/site'
+import { localizePath, type Locale } from '@/docs/i18n'
+import { getUi } from '@/docs/i18n/ui'
 import { useRouter } from '@/docs/router'
 
 export interface DocsNavItem {
@@ -24,6 +26,7 @@ export interface ComponentNavGroup {
 
 export interface SiteHeaderIslandProps {
   pathname: string
+  locale?: Locale
   showMobileMenuButton?: boolean
   docsNav?: DocsNavItem[]
   /** Sidebar groups for the mobile drawer — built by the layout from the build-time catalog. */
@@ -34,8 +37,9 @@ function SiteHeaderShell({
   showMobileMenuButton = false,
   docsNav = [],
   componentNav = [],
-}: Omit<SiteHeaderIslandProps, 'pathname'>) {
-  const { pathname } = useRouter()
+}: Omit<SiteHeaderIslandProps, 'pathname' | 'locale'>) {
+  const { pathname, locale } = useRouter()
+  const ui = getUi(locale)
   const [mobileOpen, setMobileOpen] = React.useState(false)
 
   return (
@@ -45,20 +49,17 @@ function SiteHeaderShell({
         onOpenMobileMenu={() => setMobileOpen(true)}
       />
       {showMobileMenuButton && (
-        <Drawer
-          open={mobileOpen}
-          onOpenChange={setMobileOpen}
-        >
+        <Drawer open={mobileOpen} onOpenChange={setMobileOpen}>
           <DrawerContent>
             <DrawerHeader>
-              <DrawerTitle>导航</DrawerTitle>
+              <DrawerTitle>{ui.nav.drawerTitle}</DrawerTitle>
             </DrawerHeader>
             <DrawerBody>
               <div className="flex flex-col gap-6 pb-12">
                 {docsNav.length > 0 && (
                   <div className="flex flex-col gap-1">
                     <span className="px-3 text-[11px] font-semibold tracking-[0.06em] text-glaze-n600 uppercase">
-                      指南
+                      {ui.nav.guideSection}
                     </span>
                     {docsNav.map((item) => {
                       const active = pathname === item.to
@@ -89,7 +90,7 @@ function SiteHeaderShell({
                         {cat.title} ({items.length})
                       </span>
                       {items.map((c) => {
-                        const to = `/docs/components/${c.slug}`
+                        const to = localizePath(`/docs/components/${c.slug}`, locale)
                         const active = pathname === to
                         return (
                           <a
@@ -104,7 +105,9 @@ function SiteHeaderShell({
                             )}
                           >
                             <span className="truncate">{c.title}</span>
-                            <span className="shrink-0 text-[11px] text-glaze-n600">{c.cnTitle}</span>
+                            {locale === 'zh' && (
+                              <span className="shrink-0 text-[11px] text-glaze-n600">{c.cnTitle}</span>
+                            )}
                           </a>
                         )
                       })}
@@ -120,9 +123,9 @@ function SiteHeaderShell({
   )
 }
 
-export function SiteHeaderIsland({ pathname, ...shell }: SiteHeaderIslandProps) {
+export function SiteHeaderIsland({ pathname, locale, ...shell }: SiteHeaderIslandProps) {
   return (
-    <GlazeProviders pathname={pathname}>
+    <GlazeProviders pathname={pathname} locale={locale}>
       <SiteHeaderShell {...shell} />
     </GlazeProviders>
   )

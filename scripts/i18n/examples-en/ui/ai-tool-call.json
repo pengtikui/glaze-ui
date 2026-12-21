@@ -1,0 +1,10 @@
+{
+  "'生成参数'": "'Preparing input'",
+  "'执行中'": "'Running'",
+  "'待审批'": "'Awaiting approval'",
+  "'已完成'": "'Completed'",
+  "'执行失败'": "'Failed'",
+  "'调用参数'": "'Input'",
+  "'返回结果'": "'Output'",
+  "'错误信息'": "'Error'"
+}

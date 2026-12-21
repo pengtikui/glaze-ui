@@ -1,0 +1,10 @@
+{
+  "'智能体'": "'Agent'",
+  "'模型推理'": "'LLM'",
+  "'工具调用'": "'Tool call'",
+  "'检索'": "'Retrieval'",
+  "'执行追踪'": "'Trace'",
+  "<span>阶段</span>": "<span>Span</span>",
+  ">耗时<": ">Duration<",
+  ">失败<": ">Failed<"
+}

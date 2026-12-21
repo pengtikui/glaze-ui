@@ -3,11 +3,14 @@ import { Font } from 'astro:assets'
 import { ClientRouter } from 'astro:transitions'
 import notoSansScCss from '@fontsource-variable/noto-sans-sc/index.css?url'
 import { THEME_INIT_SCRIPT, THEME_STORAGE_KEY } from '@/lib/theme'
+import { DEFAULT_LOCALE, LOCALE_HTML_LANG, switchLocalePath, type Locale } from '@/docs/i18n'
+import { getUi } from '@/docs/i18n/ui'
 import '../styles/docs.css'
 
 export interface Props {
   title?: string
   description?: string
+  locale?: Locale
   clientRouter?: boolean
 }
 
@@ -15,20 +18,32 @@ export interface Props {
 // shell (iframes, other tabs) and with OS-level changes.
 const THEME_SYNC_SCRIPT = `(function(){if(window.__glazeThemeSync)return;window.__glazeThemeSync=1;var apply=function(){${THEME_INIT_SCRIPT}};addEventListener('storage',function(e){if(!e.key||e.key==='${THEME_STORAGE_KEY}')apply()});matchMedia('(prefers-color-scheme: dark)').addEventListener('change',apply)})()`
 
+const locale: Locale = Astro.props.locale ?? DEFAULT_LOCALE
+const ui = getUi(locale)
+
 const {
-  title = 'Glaze UI · 柔和、干净的 React 组件库',
-  description = '基于 Base UI、Tailwind CSS v4 与 Recharts 的 React 组件库，用 shadcn CLI 安装',
+  title = ui.meta.defaultTitle,
+  description = ui.meta.defaultDescription,
   clientRouter = true,
 } = Astro.props
+
+const htmlLang = LOCALE_HTML_LANG[locale]
+const pathname = Astro.url.pathname.replace(/\/+$/, '') || '/'
+const isLocalizedRoute = pathname === '/zh' || pathname.startsWith('/zh/') || pathname === '/en' || pathname.startsWith('/en/')
+const zhAltPath = isLocalizedRoute ? switchLocalePath(pathname, 'zh') : null
+const enAltPath = isLocalizedRoute ? switchLocalePath(pathname, 'en') : null
 ---
 
 <!doctype html>
-<html lang="zh-CN">
+<html lang={htmlLang}>
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="description" content={description} />
     <meta name="color-scheme" content="light dark" />
+    {zhAltPath && <link rel="alternate" hreflang="zh-CN" href={zhAltPath} />}
+    {enAltPath && <link rel="alternate" hreflang="en" href={enAltPath} />}
+    {zhAltPath && <link rel="alternate" hreflang="x-default" href={zhAltPath} />}
     <!-- Apply the stored / system theme before first paint (no flash) -->
     <script is:inline set:html={THEME_INIT_SCRIPT} />
     <script is:inline set:html={THEME_SYNC_SCRIPT} />
@@ -63,6 +78,10 @@ const {
     <script is:inline>
       ;(function () {
         function enhanceMarkdownCodeBlocks() {
+          const isEn = (document.documentElement.lang || '').toLowerCase().startsWith('en')
+          const copyLabel = isEn ? 'Copy' : '复制'
+          const copiedLabel = isEn ? 'Copied' : '已复制'
+
           document.querySelectorAll('.docs-prose pre.astro-code').forEach((pre) => {
             if (pre.parentElement && pre.parentElement.classList.contains('docs-md-code-frame')) return
             const lang = pre.getAttribute('data-language') || 'code'
@@ -79,15 +98,15 @@ const {
             const btn = document.createElement('button')
             btn.type = 'button'
             btn.className = 'docs-md-code-copy'
-            btn.textContent = '复制'
+            btn.textContent = copyLabel
             btn.addEventListener('click', () => {
               const text = pre.textContent || ''
               navigator.clipboard?.writeText(text.trim()).catch(() => {})
               btn.setAttribute('data-copied', 'true')
-              btn.textContent = '已复制'
+              btn.textContent = copiedLabel
               window.setTimeout(() => {
                 btn.removeAttribute('data-copied')
-                btn.textContent = '复制'
+                btn.textContent = copyLabel
               }, 1600)
             })
 

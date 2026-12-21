@@ -1,0 +1,56 @@
+---
+import { getCollection, render } from 'astro:content'
+import DocsLayout from '@/layouts/DocsLayout.astro'
+import AiEndpoints from '@/components/AiEndpoints.astro'
+import { FoundationsIsland } from '@/docs/islands/FoundationsIsland'
+import { TypesetPlaygroundIsland } from '@/docs/islands/TypesetPlaygroundIsland'
+import { isLocale, type Locale } from '@/docs/i18n'
+
+export async function getStaticPaths() {
+  const entries = await getCollection('docs')
+  return entries.flatMap((entry) => {
+    const [maybeLocale, ...rest] = entry.id.split('/')
+    const slug = rest.join('/')
+    if (!isLocale(maybeLocale) || !slug || slug === 'index') return []
+    return [
+      {
+        params: { locale: maybeLocale, slug },
+        props: { locale: maybeLocale as Locale, entry },
+      },
+    ]
+  })
+}
+
+const { locale, entry } = Astro.props
+const { Content, headings } = await render(entry)
+const toc = headings
+  .filter((h) => h.depth >= 2 && h.depth <= 3)
+  .map((h) => ({ id: h.slug, label: h.text, depth: h.depth }))
+---
+
+<DocsLayout locale={locale} title={`${entry.data.title} · Glaze UI`} description={entry.data.description} toc={toc}>
+  <article class="flex flex-col gap-7">
+    <header class="flex flex-col gap-2">
+      <h1 class="m-0 font-glaze-display text-[34px] leading-10 font-semibold tracking-[-0.015em] text-glaze-sky-900">
+        {entry.data.title}
+      </h1>
+      <p class="m-0 text-[15px] text-glaze-n700">{entry.data.description}</p>
+    </header>
+
+    {entry.data.interactiveWidget === 'ai-endpoints' && (
+      <AiEndpoints locale={locale} />
+    )}
+
+    {entry.data.interactiveWidget === 'foundations' && (
+      <FoundationsIsland locale={locale} client:load />
+    )}
+
+    {entry.data.interactiveWidget === 'typeset' && (
+      <TypesetPlaygroundIsland locale={locale} client:load />
+    )}
+
+    <div class="typeset typeset-docs docs-prose">
+      <Content />
+    </div>
+  </article>
+</DocsLayout>

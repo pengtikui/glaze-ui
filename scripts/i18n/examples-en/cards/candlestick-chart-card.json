@@ -1,0 +1,13 @@
+{
+  "if (v >= 1e8) return `${(v / 1e8).toFixed(2)}亿`": "if (v >= 1e9) return `${(v / 1e9).toFixed(2)}B`",
+  "if (v >= 1e4) return `${(v / 1e4).toFixed(2)}万`": "if (v >= 1e6) return `${(v / 1e6).toFixed(2)}M`\n  if (v >= 1e3) return `${(v / 1e3).toFixed(1)}K`",
+  "'开'": "'Open'",
+  "'高'": "'High'",
+  "'低'": "'Low'",
+  "'量'": "'Vol'",
+  "K 线周期": "Candle interval",
+  "{active.t} 收": "{active.t} close",
+  "K 线图，${active.t} 收盘 ${fmt(active.c)}，涨跌幅 ${sign}": "candlestick chart, ${active.t} close ${fmt(active.c)}, change ${sign}",
+  "成交量": "Volume",
+  "暂无行情数据": "No market data"
+}

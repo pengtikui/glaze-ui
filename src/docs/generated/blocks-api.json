@@ -12,6 +12,12 @@
       "TanStack Form 实时表单校验",
       "深色品牌视觉栏 + 纯白表单卡"
     ],
+    "descriptionEn": "Split-screen sign-in form supporting password, verification code, and Passkey.",
+    "highlightsEn": [
+      "Switch between password and 2FA verification code modes",
+      "Live form validation with TanStack Form",
+      "Dark brand panel paired with a white form card"
+    ],
     "dependencies": [
       "@phosphor-icons/react",
       "cn"
@@ -129,6 +135,12 @@
       "Popover 嵌入式日期区间选择",
       "可直接嵌入任意数据看板顶部"
     ],
+    "descriptionEn": "Top-of-dashboard KPI card row with synchronized date range switching.",
+    "highlightsEn": [
+      "One-click 7/30/90-day window refresh across all cards",
+      "Embedded date range picker inside a Popover",
+      "Drops cleanly into the top of any analytics dashboard"
+    ],
     "dependencies": [
       "@phosphor-icons/react",
       "cn"
@@ -217,6 +229,12 @@
       "排序、搜索、筛选、列显隐与行选择",
       "右侧 Drawer 详情检查与一键审批",
       "新建表单校验 + 删除二次确认"
+    ],
+    "descriptionEn": "Full CRUD interface with KPI summary, data table, detail drawer, create modal, and delete confirmation.",
+    "highlightsEn": [
+      "Sorting, search, faceted filters, column toggles, and row selection",
+      "Right-side Drawer inspection with one-click approval",
+      "Validated creation form and two-step delete confirmation"
     ],
     "dependencies": [
       "@phosphor-icons/react",
@@ -315,6 +333,12 @@
       "深色推荐档位聚焦高亮",
       "内嵌计费 FAQ 折叠问答"
     ],
+    "descriptionEn": "Three-tier pricing comparison with billing cycle toggle, seat calculator, and FAQ.",
+    "highlightsEn": [
+      "Dynamic pricing synced to monthly/annual billing and seat count",
+      "Dark highlight treatment for the recommended tier",
+      "Built-in collapsible billing FAQ accordion"
+    ],
     "dependencies": [
       "@phosphor-icons/react",
       "cn"
@@ -403,6 +427,12 @@
       "Tabs 分模块清晰承载设置项",
       "OTPField 交互式绑定 MFA",
       "集成 QuickSettingsCard 与 AlertDialog"
+    ],
+    "descriptionEn": "Account profile, two-factor authentication, and notification preferences.",
+    "highlightsEn": [
+      "Tabbed layout separating profile, security, and alerts",
+      "Interactive MFA binding powered by OTPField",
+      "Integrates QuickSettingsCard and destructive AlertDialog"
     ],
     "dependencies": [
       "cn"
@@ -518,6 +548,12 @@
       "可滚动时段胶囊与选中锁定状态",
       "提交后即时呈现预约确认凭证"
     ],
+    "descriptionEn": "End-to-end scheduling flow to pick a date, select a time slot, and confirm details.",
+    "highlightsEn": [
+      "Date selection built on react-day-picker v10",
+      "Scrollable time-slot pills with locked selection state",
+      "Instant booking receipt upon submission"
+    ],
     "dependencies": [
       "@phosphor-icons/react",
       "cn",
@@ -632,6 +668,12 @@
       "左右面板可自由拖拽调宽",
       "推理过程折叠 + 快捷提示胶囊",
       "右侧产物预览与深色源码一键切换"
+    ],
+    "descriptionEn": "Split AI chat and artifact preview workbench with a draggable divider.",
+    "highlightsEn": [
+      "Resizable left chat pane and right preview pane",
+      "Collapsible reasoning panel and quick prompt pills",
+      "Toggle between live artifact preview and dark source code"
     ],
     "dependencies": [
       "cn"
@@ -758,6 +800,12 @@
       "实时检索成员与行内切换 RBAC 角色",
       "内置表单校验的新成员邀请弹窗"
     ],
+    "descriptionEn": "Workspace member directory with inline role updates and member invitations.",
+    "highlightsEn": [
+      "Header avatar stack and seat quota summary cards",
+      "Live member search with inline RBAC role switching",
+      "Validated invite dialog for adding new members"
+    ],
     "dependencies": [
       "@phosphor-icons/react",
       "cn"
@@ -844,6 +892,12 @@
       "可拖拽调整列表与阅读区宽度",
       "未读状态即时消红与星标过滤",
       "直接嵌入任意协作或客服页面"
+    ],
+    "descriptionEn": "Resizable split inbox with thread list on the left and message viewer/reply on the right.",
+    "highlightsEn": [
+      "Draggable divider between message list and reading pane",
+      "Instant unread clearing and starred filtering",
+      "Embeds directly into collaboration or support pages"
     ],
     "dependencies": [
       "@phosphor-icons/react",
@@ -936,6 +990,12 @@
       "故障演练按钮实时联动拓扑与健康卡",
       "ELK 自动布局 + 实时流量动效连线",
       "配套 30 日 SLA 状态条"
+    ],
+    "descriptionEn": "Service topology map paired with health metrics and fault simulation.",
+    "highlightsEn": [
+      "Fault drill toggle updates both topology and health cards live",
+      "ELK auto-layout with animated traffic edges",
+      "Paired with a 30-day SLA uptime strip"
     ],
     "dependencies": [
       "cn"
@@ -1047,6 +1107,12 @@
       "WIP 上限预警与故事点汇总",
       "键盘可达的拖拽与取消回滚"
     ],
+    "descriptionEn": "Drag-and-drop multi-column task board.",
+    "highlightsEn": [
+      "Cross-column card dragging and whole-lane reordering",
+      "WIP limit warnings and story point totals",
+      "Keyboard-accessible drag with cancel and rollback"
+    ],
     "dependencies": [
       "@dnd-kit/helpers",
       "@dnd-kit/react",
@@ -1123,6 +1189,12 @@
       "容量占用与承诺/候补自动划线",
       "按影响力排序、恢复与保存"
     ],
+    "descriptionEn": "Drag-to-prioritize backlog list with automatic capacity cutoff line.",
+    "highlightsEn": [
+      "Drag-handle reordering with live rank updates",
+      "Capacity utilization with committed vs. stretch cutoff line",
+      "Sort by impact, reset, and save actions"
+    ],
     "dependencies": [
       "@dnd-kit/helpers",
       "@dnd-kit/react",
@@ -1191,6 +1263,12 @@
       "编辑模式切换宽度与显隐",
       "组件库托盘一键恢复"
     ],
+    "descriptionEn": "Editable dashboard grid supporting card drag-reordering and width resizing.",
+    "highlightsEn": [
+      "Freely reorder mixed-width cards inside the grid",
+      "Edit mode for toggling card width and visibility",
+      "One-click card restoration from the widget tray"
+    ],
     "dependencies": [
       "@dnd-kit/helpers",
       "@dnd-kit/react",
@@ -1258,6 +1336,12 @@
       "成员池 → 班次的拖放分配",
       "满员与重复分配即时拦截提示",
       "自动轮转排班与覆盖率统计"
+    ],
+    "descriptionEn": "Drag-to-assign shift roster mapping team members to time slots.",
+    "highlightsEn": [
+      "Drag members from the pool directly onto shift slots",
+      "Immediate validation against full shifts and duplicate assignments",
+      "Auto-rotation fill and shift coverage stats"
     ],
     "dependencies": [
       "@dnd-kit/react",
@@ -1345,6 +1429,12 @@
       "自选 → K 线 / 盘口 / 下单四卡联动",
       "买卖委托实时更新可用资金与持仓",
       "确定性模拟行情，SSR 与客户端一致"
+    ],
+    "descriptionEn": "Linked trading workspace combining watchlist, candlestick chart, order book, and order ticket.",
+    "highlightsEn": [
+      "Watchlist selection syncs chart, order book, and trade ticket",
+      "Order placement updates buying power and positions immediately",
+      "Deterministic simulated quotes matching across SSR and client"
     ],
     "dependencies": [
       "@phosphor-icons/react",
@@ -1448,6 +1538,12 @@
       "板块热力 + 资金流向 + 涨跌分布",
       "点击榜单或跑马灯回调选中标的"
     ],
+    "descriptionEn": "Indices, sector heatmap, top movers, and capital flow with market switching.",
+    "highlightsEn": [
+      "Switch datasets across three markets in one click",
+      "Sector heatmap, capital flow, and advance/decline distribution",
+      "Click callbacks on mover rows and ticker tape items"
+    ],
     "dependencies": [
       "cn"
     ],
@@ -1530,6 +1626,12 @@
       "人民币 / 港美股账户切换",
       "持仓明细带仓位占比条与盈亏着色",
       "对账单导出与持仓点击回调"
+    ],
+    "descriptionEn": "Multi-account equity trend, allocation breakdown, holdings, and transaction history.",
+    "highlightsEn": [
+      "Switch between CNY and HK/US brokerage accounts",
+      "Holdings table with position weight bars and PnL coloring",
+      "Statement export and holding row click callbacks"
     ],
     "dependencies": [
       "@phosphor-icons/react",
@@ -1614,6 +1716,12 @@
       "待审批风险分级与高危拦截",
       "运行中代理与 Token 预算概览",
       "执行追踪瀑布流与 SLO 子弹图"
+    ],
+    "descriptionEn": "Operations console for active agents, approval queue, trace waterfall, and cache metrics.",
+    "highlightsEn": [
+      "Risk-tiered approval queue with high-risk safeguards",
+      "Running agent status and token budget summary",
+      "Execution trace waterfall and SLO bullet chart"
     ],
     "dependencies": [
       "@phosphor-icons/react",
@@ -1749,6 +1857,12 @@
       "实时统计修改项并浮起 ActionBar",
       "一键保存或撤销未提交改动"
     ],
+    "descriptionEn": "Role switcher, grouped permission toggles, and floating container save bar.",
+    "highlightsEn": [
+      "Permission toggle matrix grouped by business domain",
+      "Tracks pending edits and floats an ActionBar automatically",
+      "One-click save or discard for uncommitted changes"
+    ],
     "dependencies": [
       "@phosphor-icons/react",
       "cn"
@@ -1836,6 +1950,12 @@
       "点击行打开抽屉查看元数据与 JSON 载荷",
       "支持复制资源 ID 与来源 IP"
     ],
+    "descriptionEn": "Searchable security audit table with row-click payload inspection drawer.",
+    "highlightsEn": [
+      "Multi-facet filtering by category and outcome",
+      "Row click opens a drawer with metadata and JSON payload",
+      "Quick copy for resource IDs and source IPs"
+    ],
     "dependencies": [
       "@phosphor-icons/react",
       "cn"
@@ -1903,6 +2023,12 @@
       "滚动数字展示月费与续费周期",
       "虚线预测配额触顶告警卡",
       "资源用量对比与发票下载"
+    ],
+    "descriptionEn": "Active plan card, quota forecast alert, resource bullet charts, and invoice history.",
+    "highlightsEn": [
+      "RollingNumber display for monthly spend and billing cycle",
+      "Dashed forecast alert warning before quota exhaustion",
+      "Resource utilization comparison with invoice downloads"
     ],
     "dependencies": [
       "@phosphor-icons/react",
@@ -2007,6 +2133,12 @@
       "网格与列表双视图切换",
       "多选触发容器底部悬浮 ActionBar"
     ],
+    "descriptionEn": "Directory tree, breadcrumb path, grid/list toggle, drag upload, and bulk actions.",
+    "highlightsEn": [
+      "TreeView folders synchronized with Breadcrumb path",
+      "Toggle between grid and list file views",
+      "Multi-selection triggers a floating container ActionBar"
+    ],
     "dependencies": [
       "@phosphor-icons/react",
       "cn"
@@ -2106,6 +2238,12 @@
       "逐列下拉绑定目标字段",
       "异常行高亮提示与自动跳过"
     ],
+    "descriptionEn": "Three-step CSV import wizard covering upload, column mapping, and row validation.",
+    "highlightsEn": [
+      "Stepper-guided upload and schema mapping flow",
+      "Per-column dropdown mapping to target fields",
+      "Invalid row highlighting with automatic skip option"
+    ],
     "dependencies": [
       "cn"
     ],
@@ -2200,6 +2338,12 @@
       "审批消息直接批准或拒绝",
       "免打扰开关与一键全部已读"
     ],
+    "descriptionEn": "All, mentions, and unread inbox filter with inline approvals and do-not-disturb toggle.",
+    "highlightsEn": [
+      "Segmented filter for All, Mentions, and Unread",
+      "Approve or reject workflow items directly inline",
+      "Do-not-disturb switch and mark-all-read action"
+    ],
     "dependencies": [
       "@phosphor-icons/react",
       "cn"
@@ -2289,6 +2433,12 @@
       "SLO 错误预算子弹图监控",
       "灰度放量与 HoldButton 长按防误触回滚",
       "集成 Webhook 指数退避重试卡"
+    ],
+    "descriptionEn": "DORA metrics, SLO error budget, canary rollout, hold-to-rollback, and webhook retries.",
+    "highlightsEn": [
+      "SLO error budget monitoring with bullet charts",
+      "Canary traffic ramp and HoldButton rollback safeguard",
+      "Integrated Webhook exponential backoff retry card"
     ],
     "dependencies": [
       "@phosphor-icons/react",
@@ -2421,6 +2571,12 @@
       "团队规模与角色偏好快捷选择",
       "支持邀请多名成员并生成工作区凭证"
     ],
+    "descriptionEn": "Four-step workspace setup wizard: account, team size, member invites, and activation pass.",
+    "highlightsEn": [
+      "Four-step Stepper flow with form validation",
+      "Quick presets for team size and role preferences",
+      "Multi-member invitations and workspace activation summary"
+    ],
     "dependencies": [
       "@phosphor-icons/react",
       "cn"
@@ -2505,6 +2661,12 @@
       "6 位验证码校验与密码重置流程",
       "Passkey 设备列表增删管理",
       "活跃登录会话一键强制下线"
+    ],
+    "descriptionEn": "OTP verification, Passkey credentials, and active device session revocation.",
+    "highlightsEn": [
+      "6-digit OTP verification and password reset flow",
+      "Add and remove registered Passkey devices",
+      "One-click sign-out for active device sessions"
     ],
     "dependencies": [
       "@phosphor-icons/react",
@@ -2604,6 +2766,12 @@
       "群组留存热力表与实验置信度推全",
       "转化漏斗与区域增长明细"
     ],
+    "descriptionEn": "Time-window switcher driving cohort retention, A/B experiments, funnel, and regional breakdown.",
+    "highlightsEn": [
+      "30/90/180-day timeframe selector syncs every card",
+      "Cohort retention heatmap and experiment rollout trigger",
+      "Conversion funnel paired with regional growth table"
+    ],
     "dependencies": [
       "cn"
     ],
@@ -2676,6 +2844,12 @@
       "季度切换联动四大财务视图",
       "营收 → 净利瀑布桥接与桑基流向",
       "成本结构矩形树图与一键导出"
+    ],
+    "descriptionEn": "Quarterly P&L waterfall, revenue Sankey flow, and cost treemap breakdown.",
+    "highlightsEn": [
+      "Quarter selector updates all four financial views",
+      "Revenue-to-net-income waterfall bridge and Sankey flow",
+      "Cost structure treemap with one-click export"
     ],
     "dependencies": [
       "@phosphor-icons/react",
@@ -2761,6 +2935,12 @@
       "FileDropzoneCard 拖拽新增文档",
       "按文档源启停控制检索范围",
       "实时查询联动参考来源与检索瀑布"
+    ],
+    "descriptionEn": "Drag-and-drop document ingestion, index toggles, semantic recall, and retrieval latency trace.",
+    "highlightsEn": [
+      "Add knowledge files via FileDropzoneCard",
+      "Toggle individual document sources in the search scope",
+      "Live query linked to matched sources and latency waterfall"
     ],
     "dependencies": [
       "@phosphor-icons/react",
@@ -2855,6 +3035,12 @@
       "PII / 提示词注入护栏放行或拦截",
       "集成澄清追问与语音交互卡片"
     ],
+    "descriptionEn": "Primary route benchmarks, PII/injection guardrails, clarifying prompts, and voice interaction.",
+    "highlightsEn": [
+      "One-click primary production model route switch",
+      "Allow or block PII and prompt-injection guardrail hits",
+      "Combines clarifying question and voice interaction cards"
+    ],
     "dependencies": [
       "@phosphor-icons/react",
       "cn"
@@ -2945,6 +3131,12 @@
       "主备值班交班倒计时与一键呼出",
       "深色实时日志流按级别筛选暂停",
       "告警确认/恢复状态即时联动"
+    ],
+    "descriptionEn": "On-call paging, incident log, live filtered log stream, and SSL expiry monitoring.",
+    "highlightsEn": [
+      "Primary/backup rotation countdown with one-click paging",
+      "Dark live log stream with level filters and pause toggle",
+      "Instant incident acknowledge and resolve state sync"
     ],
     "dependencies": [
       "@phosphor-icons/react",
@@ -3045,6 +3237,12 @@
       "点击流水线阶段动态切换日志载荷",
       "配套部署状态与构建耗时指标",
       "一键触发重跑流水线"
+    ],
+    "descriptionEn": "Multi-stage build and deploy pipeline synced with a JSON payload inspector and rerun trigger.",
+    "highlightsEn": [
+      "Clicking a pipeline stage switches the inspected JSON payload",
+      "Paired with deployment status and build duration metrics",
+      "One-click pipeline rerun trigger"
     ],
     "dependencies": [
       "@phosphor-icons/react",
@@ -3165,6 +3363,12 @@
       "支持银行卡 / 扫码 / 对公转账切换",
       "下单提交生成订单确认回执"
     ],
+    "descriptionEn": "Cart quantity steppers, promo code redemption, invoicing, and multi-method payment.",
+    "highlightsEn": [
+      "Live total calculation on item quantity and promo code changes",
+      "Supports card, QR code, and bank transfer payment methods",
+      "Generates an order confirmation receipt on submission"
+    ],
     "dependencies": [
       "@phosphor-icons/react",
       "cn"
@@ -3267,6 +3471,12 @@
       "选中订单实时同步物流节点进度",
       "抽屉内查看详情并处理退款申请"
     ],
+    "descriptionEn": "Multi-status order list synced with horizontal shipment tracking and a refund detail drawer.",
+    "highlightsEn": [
+      "Segmented filter for shipping, transit, delivered, and after-sales",
+      "Selecting an order syncs the shipment milestone tracker",
+      "Drawer for order inspection and refund processing"
+    ],
     "dependencies": [
       "@phosphor-icons/react",
       "cn"
@@ -3340,6 +3550,12 @@
       "全网多平台粉丝矩阵与分类筛选",
       "2×2 交互式设计作品画廊与趋势图",
       "集成邮件订阅与多档位赞赏支持"
+    ],
+    "descriptionEn": "Creator bio card, multi-platform follower grid, portfolio gallery, audience trend, and tipping.",
+    "highlightsEn": [
+      "Cross-platform follower grid with category filtering",
+      "2×2 interactive design gallery paired with growth chart",
+      "Includes newsletter signup and tiered creator support"
     ],
     "dependencies": [
       "cn"
@@ -3452,6 +3668,12 @@
       "卡片内直接同意/驳回或展开详情",
       "一键批量通过当前待办队列"
     ],
+    "descriptionEn": "Pending approval queue with category filters, detail drawer, and batch approval.",
+    "highlightsEn": [
+      "Switch between Pending, Processed, and All views",
+      "Approve or reject directly on cards or open details",
+      "One-click batch approval for the current pending queue"
+    ],
     "dependencies": [
       "@phosphor-icons/react",
       "cn"
@@ -3518,6 +3740,12 @@
       "任务勾选实时更新总体激活进度",
       "团队投票与 NPS 分布同屏展示",
       "集成成员概览与快捷文档入口"
+    ],
+    "descriptionEn": "Activation checklist, quick team poll, NPS sentiment score, and key workspace links.",
+    "highlightsEn": [
+      "Checking off tasks updates overall activation progress live",
+      "Displays team poll alongside NPS score distribution",
+      "Pairs member overview with quick documentation shortcuts"
     ],
     "dependencies": [
       "@phosphor-icons/react",
@@ -3628,6 +3856,12 @@
       "PhaseTimeline 与甘特泳道双视图",
       "配套实时团队动态流"
     ],
+    "descriptionEn": "Quarter-filtered phase timeline, Gantt schedule, milestone banner, and activity feed.",
+    "highlightsEn": [
+      "Quarter switcher updates milestones and schedule bars together",
+      "Dual PhaseTimeline and Gantt lane views",
+      "Accompanied by a live team activity feed"
+    ],
     "dependencies": [
       "@phosphor-icons/react",
       "cn"
@@ -3705,6 +3939,12 @@
       "待解决 / 已解决状态即时切换",
       "支持楼层回复、@提及标签与点赞",
       "顶部快捷发表新评审意见"
+    ],
+    "descriptionEn": "Threaded document review comments with open/resolved filter, likes, and inline replies.",
+    "highlightsEn": [
+      "Toggle between Open and Resolved comment threads",
+      "Supports nested replies, @mention tags, and likes",
+      "Top composer for posting new review comments"
     ],
     "dependencies": [
       "@phosphor-icons/react",
@@ -3790,6 +4030,12 @@
       "一键启停已连接应用与状态统计",
       "弹窗配置 Webhook 地址与事件范围"
     ],
+    "descriptionEn": "Searchable third-party integrations directory with enable toggles and config modal.",
+    "highlightsEn": [
+      "Live filtering by keyword and integration category",
+      "One-click connect/disconnect switches with active count",
+      "Modal dialog to configure Webhook URLs and event scopes"
+    ],
     "dependencies": [
       "@phosphor-icons/react",
       "cn"
@@ -3873,6 +4119,12 @@
       "弹窗按权限作用域签发新密钥",
       "密钥显隐复制与一键轮换失效旧键",
       "Webhook 重试状态联动 JSON 日志"
+    ],
+    "descriptionEn": "API key reveal and rotation, key creation modal, backoff retry track, and delivery payloads.",
+    "highlightsEn": [
+      "Issue scoped API keys from a creation dialog",
+      "Reveal, copy, and rotate keys while invalidating old ones",
+      "Webhook retry states synced with JSON delivery logs"
     ],
     "dependencies": [
       "@phosphor-icons/react",
@@ -3966,6 +4218,12 @@
       "收款人切换与到账手续费透明试算",
       "提交转账生成交易参考号回执"
     ],
+    "descriptionEn": "Source bank card, live FX converter, recipient selector, fee breakdown, and receipt.",
+    "highlightsEn": [
+      "BankCard linked with multi-currency FX conversion",
+      "Recipient switcher with transparent fee and arrival estimate",
+      "Generates a transfer reference receipt on submission"
+    ],
     "dependencies": [
       "@phosphor-icons/react",
       "cn"
@@ -4057,6 +4315,12 @@
       "遵循红涨绿跌规范展示盈亏分布",
       "整合持仓仓位占比与目标储蓄进度"
     ],
+    "descriptionEn": "Monthly profit/loss calendar, holdings breakdown, savings goal, and win-rate summary.",
+    "highlightsEn": [
+      "Month switcher updates PnL heatmap and win-rate metrics",
+      "Follows trend color conventions for daily profit and loss",
+      "Combines position weights with savings goal progress"
+    ],
     "dependencies": [
       "@phosphor-icons/react",
       "cn"
@@ -4134,6 +4398,12 @@
       "网格与列表视图无缝切换",
       "InlineEdit 行内即时调整商品售价",
       "多选触发容器底部悬浮批量操作条"
+    ],
+    "descriptionEn": "Dual grid/table product catalog with inline price editing, publish toggles, and bulk actions.",
+    "highlightsEn": [
+      "Switch between card grid and table layouts",
+      "Edit product prices in place using InlineEdit",
+      "Multi-selection opens a floating container bulk ActionBar"
     ],
     "dependencies": [
       "@phosphor-icons/react",
@@ -4217,6 +4487,12 @@
       "选择话题与可见范围即时发布置顶",
       "动态卡片支持点赞与互动计数",
       "侧栏展示活跃创作者榜与社区邀请"
+    ],
+    "descriptionEn": "Post composer with topic tags and visibility selector synced to a live community feed.",
+    "highlightsEn": [
+      "Pick topics and audience visibility to publish immediately",
+      "Interactive like and engagement counters on feed cards",
+      "Sidebar with top creators leaderboard and community invite"
     ],
     "dependencies": [
       "@phosphor-icons/react",
@@ -4309,6 +4585,12 @@
       "深色主卡配柔和特性格的视觉节奏",
       "Glaze 釉面图标与客户评价墙组合",
       "主副操作按钮与转化回调完整"
+    ],
+    "descriptionEn": "Bento hero header, four feature tiles, customer review wall, and bottom CTA banner.",
+    "highlightsEn": [
+      "High-contrast dark hero paired with soft pastel feature cards",
+      "Combines Glaze feature icons with a customer testimonial wall",
+      "Primary and secondary action buttons with conversion callbacks"
     ],
     "dependencies": [
       "@phosphor-icons/react",
@@ -4467,6 +4749,12 @@
       "System Prompt 与 Temperature 实时调节",
       "展示 TTFT 延迟、吞吐速度与估算费用"
     ],
+    "descriptionEn": "Side-by-side dual-model prompt runner with system prompt, temperature, latency, and cost comparison.",
+    "highlightsEn": [
+      "Run and compare any two selected models in parallel",
+      "Adjust System Prompt and Temperature in real time",
+      "Displays TTFT latency, throughput, and estimated cost"
+    ],
     "dependencies": [
       "@phosphor-icons/react",
       "cn"
@@ -4562,6 +4850,12 @@
       "支持关键词实时模糊匹配与类型切换",
       "结果项带快捷键提示与元信息预览",
       "集成 CommandPaletteBarCard 弹窗入口"
+    ],
+    "descriptionEn": "Dark command bar, resource type filters, grouped results, and live right-side preview.",
+    "highlightsEn": [
+      "Live fuzzy keyword matching with resource category filters",
+      "Result items show shortcut hints and metadata previews",
+      "Integrates CommandPaletteBarCard modal trigger"
     ],
     "dependencies": [
       "@phosphor-icons/react",

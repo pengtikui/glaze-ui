@@ -1,14 +1,17 @@
 import * as React from 'react'
+import {
+  DEFAULT_LOCALE,
+  getLocaleFromPath,
+  localizePath,
+  normalizePath,
+  type Locale,
+} from '@/docs/i18n'
 
 export interface RouterContextValue {
   pathname: string
+  locale: Locale
   hash: string
   navigate: (to: string, opts?: { replace?: boolean }) => void
-}
-
-function normalizePath(p: string) {
-  const clean = p.replace(/\/+$/, '')
-  return clean || '/'
 }
 
 async function performClientNavigate(to: string, replace?: boolean) {
@@ -31,6 +34,7 @@ async function performClientNavigate(to: string, replace?: boolean) {
 
 const RouterContext = React.createContext<RouterContextValue>({
   pathname: '/',
+  locale: DEFAULT_LOCALE,
   hash: '',
   navigate: (to, opts) => {
     void performClientNavigate(to, opts?.replace)
@@ -40,9 +44,11 @@ const RouterContext = React.createContext<RouterContextValue>({
 export function RouterProvider({
   children,
   pathname: initialPathname,
+  locale: initialLocale,
 }: {
   children: React.ReactNode
   pathname?: string
+  locale?: Locale
 }) {
   const [pathname, setPathname] = React.useState(() => {
     if (initialPathname) return normalizePath(initialPathname)
@@ -72,13 +78,19 @@ export function RouterProvider({
     }
   }, [])
 
+  const locale = React.useMemo<Locale>(() => {
+    if (pathname === '/en' || pathname.startsWith('/en/')) return 'en'
+    if (pathname === '/zh' || pathname.startsWith('/zh/')) return 'zh'
+    return initialLocale ?? getLocaleFromPath(pathname)
+  }, [pathname, initialLocale])
+
   const navigate = React.useCallback((to: string, opts?: { replace?: boolean }) => {
     void performClientNavigate(to, opts?.replace)
   }, [])
 
   const value = React.useMemo(
-    () => ({ pathname, hash, navigate }),
-    [pathname, hash, navigate],
+    () => ({ pathname, locale, hash, navigate }),
+    [pathname, locale, hash, navigate],
   )
 
   return <RouterContext.Provider value={value}>{children}</RouterContext.Provider>
@@ -88,16 +100,24 @@ export function useRouter() {
   return React.useContext(RouterContext)
 }
 
+export function useLocale(): Locale {
+  return React.useContext(RouterContext).locale
+}
+
 export interface LinkProps extends React.AnchorHTMLAttributes<HTMLAnchorElement> {
   to: string
   external?: boolean
+  /** Disable automatic `/<locale>` prefixing when `to` is already an explicit unlocalized path. */
+  unlocalized?: boolean
 }
 
-export function Link({ to, external, target, rel, ...props }: LinkProps) {
+export function Link({ to, external, unlocalized, target, rel, ...props }: LinkProps) {
+  const { locale } = useRouter()
   const resolvedTarget = target ?? (external ? '_blank' : undefined)
+  const href = external || unlocalized ? to : localizePath(to, locale)
   return (
     <a
-      href={to}
+      href={href}
       target={resolvedTarget}
       rel={resolvedTarget === '_blank' ? (rel ?? 'noopener noreferrer') : rel}
       {...props}

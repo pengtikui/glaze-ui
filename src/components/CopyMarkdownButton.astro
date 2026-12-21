@@ -1,13 +1,17 @@
 ---
 import { Check, Copy } from '@phosphor-icons/react'
+import { DEFAULT_LOCALE, type Locale } from '@/docs/i18n'
+import { getUi } from '@/docs/i18n/ui'
 
 /** Copies a component's `/llms/components/<slug>.md` to the clipboard (wired by `copy-actions.ts`). */
 export interface Props {
   slug: string
   variant?: 'pill' | 'link'
+  locale?: Locale
 }
 
-const { slug, variant = 'pill' } = Astro.props
+const { slug, variant = 'pill', locale = DEFAULT_LOCALE } = Astro.props
+const ui = getUi(locale)
 const url = `/llms/components/${slug}.md`
 ---
 
@@ -20,7 +24,7 @@ const url = `/llms/components/${slug}.md`
     >
       <Copy size={13} className="group-data-[copied=true]:hidden" />
       <Check size={13} className="hidden text-glaze-mint-700 group-data-[copied=true]:block" />
-      <span data-copy-label data-label-done="已复制 MD">复制 Markdown</span>
+      <span data-copy-label data-label-done={ui.common.copiedMarkdown}>{ui.common.copyMarkdown}</span>
     </button>
   ) : (
     <button

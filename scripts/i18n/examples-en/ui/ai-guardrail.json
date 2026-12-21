@@ -1,0 +1,9 @@
+{
+  "'策略拦截'": "'Blocked by policy'",
+  "'注入告警'": "'Prompt injection'",
+  "'已脱敏'": "'Redacted'",
+  "'敏感信息'": "'Sensitive info'",
+  "`已脱敏：${label}`": "`Redacted: ${label}`",
+  "'重新遮蔽'": "'Hide'",
+  "'临时查看'": "'Reveal'"
+}

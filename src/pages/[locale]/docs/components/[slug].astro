@@ -1,0 +1,365 @@
+---
+import DocsLayout, { type TocItem } from '@/layouts/DocsLayout.astro'
+import CliCommand from '@/components/CliCommand.astro'
+import CodeBlock from '@/components/CodeBlock.astro'
+import CopyMarkdownButton from '@/components/CopyMarkdownButton.astro'
+import { ApiReference } from '@/docs/components/ApiReference'
+import { COMPONENT_CATEGORIES, COMPONENTS_SIDEBAR_ORDER } from '@/docs/data/catalog'
+import { COMPONENT_DEMOS, DEMO_SOURCE_BY_SLUG } from '@/docs/examples/component-demos'
+import { COMPONENT_DEMOS as COMPONENT_DEMOS_EN } from '@/docs/examples/component-demos.en'
+import { ComponentDemoIsland } from '@/docs/islands/ComponentDemoIsland'
+import { LOCALES, localizePath, pickLocale, type Locale } from '@/docs/i18n'
+import { getUi } from '@/docs/i18n/ui'
+
+export async function getStaticPaths() {
+  return LOCALES.flatMap((locale) =>
+    COMPONENTS_SIDEBAR_ORDER.map((comp, idx) => ({
+      params: { locale, slug: comp.slug },
+      props: {
+        locale: locale as Locale,
+        comp,
+        prev: idx > 0 ? COMPONENTS_SIDEBAR_ORDER[idx - 1] : null,
+        next: idx < COMPONENTS_SIDEBAR_ORDER.length - 1 ? COMPONENTS_SIDEBAR_ORDER[idx + 1] : null,
+      },
+    })),
+  )
+}
+
+const KEY_LABEL_EN: Record<string, string> = {
+  '长按 Space / Enter': 'Hold Space / Enter',
+  'Enter（搜索框内）': 'Enter (in search)',
+}
+
+const { locale, comp, prev, next } = Astro.props
+const ui = getUi(locale)
+const cat = COMPONENT_CATEGORIES.find((c) => c.id === comp.category)
+const catLabel = cat ? (locale === 'en' ? cat.en : cat.title) : ''
+const compDescription = pickLocale(locale, comp.description, comp.descriptionEn)
+// English pages use the `.en` twin: same demos with English titles, sample data and code.
+const demoGroup = (locale === 'en' ? COMPONENT_DEMOS_EN : COMPONENT_DEMOS)[comp.slug]
+const examples = (demoGroup?.examples ?? []).map((ex) => ({
+  ...ex,
+  displayTitle: ex.title,
+  displayDescription: ex.description,
+}))
+
+const importCode = `import { ${comp.api.exportedComponents.join(', ') || comp.title} } from '@/components/ui/${comp.slug}'`
+const demoSource = DEMO_SOURCE_BY_SLUG[comp.slug]
+const guidance = comp.guidance ?? null
+const whenToUsePoints =
+  locale === 'en' && guidance?.whenToUseEn?.length
+    ? guidance.whenToUseEn
+    : guidance?.whenToUse ?? []
+const hasSelectionGuidance = Boolean(whenToUsePoints.length || guidance?.alternatives?.length)
+const hasA11yGuidance = Boolean(guidance?.accessibility?.keys?.length || guidance?.accessibility?.reducedMotion)
+const hasGuidance = hasSelectionGuidance || hasA11yGuidance
+
+const toc: TocItem[] = [
+  { id: 'preview', label: ui.componentPage.tocPreview },
+  { id: 'installation', label: ui.componentPage.tocInstall },
+  ...(hasGuidance ? [{ id: 'guidance', label: ui.componentPage.tocGuidance }] : []),
+  ...(examples.length > 0
+    ? [
+        { id: 'examples', label: ui.componentPage.tocExamples },
+        ...examples.map((ex) => ({
+          id: `example-${ex.id}`,
+          label: ex.displayTitle,
+          depth: 3,
+        })),
+      ]
+    : []),
+  { id: 'usage', label: ui.componentPage.tocSource },
+  { id: 'api-reference', label: ui.componentPage.tocApi },
+  ...(comp.dataAttributes.length > 0 ? [{ id: 'data-attributes', label: ui.componentPage.tocDataAttrs }] : []),
+  ...(comp.cssVars.length > 0 ? [{ id: 'css-variables', label: ui.componentPage.tocCssVars }] : []),
+  { id: 'registry-dependencies', label: ui.componentPage.tocDeps },
+]
+---
+
+<DocsLayout locale={locale} title={`${comp.title} · Glaze UI`} description={compDescription} toc={toc}>
+  <article class="flex flex-col gap-9">
+    <header class="flex flex-col gap-2.5">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <div class="flex items-center gap-1.5 text-[12px] text-glaze-n600">
+          <a
+            href={localizePath('/docs/components', locale)}
+            class="font-medium text-glaze-n600 no-underline hover:text-glaze-sky-900"
+          >
+            {ui.componentPage.breadcrumbComponents}
+          </a>
+          <span>/</span>
+          <span>{catLabel}</span>
+          <span>/</span>
+          <span class="font-semibold text-glaze-n900">{comp.title}</span>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-1.5">
+          <CopyMarkdownButton slug={comp.slug} variant="pill" locale={locale} />
+          <a
+            href={`/r/${comp.slug}.json`}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-flex items-center gap-1 rounded-full bg-glaze-n0 px-3 py-1 text-[12px] font-semibold text-glaze-n700 no-underline hover:bg-glaze-n100 hover:text-glaze-n900"
+          >
+            <span>JSON ↗</span>
+          </a>
+          {comp.baseUiUrl && (
+            <a
+              href={comp.baseUiUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-flex items-center gap-1 rounded-full bg-glaze-periwinkle-100 px-3 py-1 text-[12px] font-semibold text-glaze-periwinkle-900 no-underline hover:opacity-85"
+            >
+              <span>Base UI ↗</span>
+            </a>
+          )}
+        </div>
+      </div>
+
+      <div class="flex flex-wrap items-baseline gap-2.5">
+        <h1 class="m-0 font-glaze-display text-[34px] leading-10 font-semibold tracking-[-0.015em] text-glaze-sky-900">
+          {comp.title}
+        </h1>
+        {locale === 'zh' && (
+          <span class="text-[17px] font-bold text-glaze-n600">{comp.cnTitle}</span>
+        )}
+        <span class="inline-flex items-center rounded-full bg-glaze-periwinkle-100 px-2.5 py-0.5 font-glaze-mono text-[11px] font-semibold text-glaze-periwinkle-900">
+          @glaze/{comp.slug}
+        </span>
+      </div>
+
+      <p class="m-0 text-[14px] text-glaze-n700">{compDescription}</p>
+    </header>
+
+    <section id="preview">
+      {/* Prerendered, then hydrated once on screen; the code tab is a static slot. */}
+      {
+        demoGroup &&
+          (demoGroup.hero.clientOnly ? (
+            <ComponentDemoIsland slug={comp.slug} locale={locale} source={demoSource} client:only="react">
+              <CodeBlock slot="code" code={demoGroup.hero.code} filename={`${comp.slug}-demo.tsx`} maxHeight={460} locale={locale} />
+            </ComponentDemoIsland>
+          ) : (
+            <ComponentDemoIsland slug={comp.slug} locale={locale} source={demoSource} client:visible>
+              <CodeBlock slot="code" code={demoGroup.hero.code} filename={`${comp.slug}-demo.tsx`} maxHeight={460} locale={locale} />
+            </ComponentDemoIsland>
+          ))
+      }
+    </section>
+
+    <section id="installation" class="flex flex-col gap-3">
+      <h2 class="m-0 font-glaze-display text-[20px] font-semibold text-glaze-n900">
+        {ui.componentPage.installHeading}
+      </h2>
+      <CliCommand command={`shadcn@latest add @glaze/${comp.slug}`} locale={locale} />
+    </section>
+
+    {hasGuidance && guidance && (
+      <section id="guidance" class="flex scroll-mt-24 flex-col gap-3">
+        <div class="flex items-center justify-between gap-2">
+          <h2 class="m-0 font-glaze-display text-[20px] font-semibold text-glaze-n900">
+            {ui.componentPage.guidanceHeading}
+          </h2>
+          <a
+            href={localizePath('/docs/selection-guide', locale)}
+            class="text-[12px] font-medium text-glaze-n600 no-underline hover:text-glaze-sky-900"
+          >
+            {ui.componentPage.allSelectionGuide}
+          </a>
+        </div>
+
+        <div
+          class:list={[
+            'grid grid-cols-1 gap-4',
+            hasSelectionGuidance && hasA11yGuidance && 'lg:grid-cols-12',
+          ]}
+        >
+          {hasSelectionGuidance && (
+            <div
+              class:list={[
+                'flex flex-col gap-4 rounded-[22px] bg-glaze-n0 p-5',
+                hasA11yGuidance ? 'lg:col-span-7' : '',
+              ]}
+            >
+              {whenToUsePoints.length > 0 && (
+                <div class="flex flex-col gap-2">
+                  <span class="text-[12px] font-semibold text-glaze-n600">{ui.componentPage.whenToUse}</span>
+                  <ul class="m-0 flex list-none flex-col gap-1.5 p-0">
+                    {whenToUsePoints.map((point) => (
+                      <li class="flex items-start gap-2 text-[13px] leading-relaxed text-glaze-n800">
+                        <span class="mt-[7px] size-1.5 shrink-0 rounded-full bg-glaze-sky-500" />
+                        <span>{point}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              )}
+
+              {guidance.alternatives && guidance.alternatives.length > 0 && (
+                <div class="flex flex-col gap-2 border-t border-glaze-n100 pt-3.5">
+                  <span class="text-[12px] font-semibold text-glaze-n600">{ui.componentPage.alternatives}</span>
+                  <ul class="m-0 flex list-none flex-col gap-2 p-0">
+                    {guidance.alternatives.map((alt) => (
+                      <li class="flex flex-wrap items-baseline gap-x-2 gap-y-1 text-[13px] leading-relaxed text-glaze-n700">
+                        <a
+                          href={localizePath(`/docs/components/${alt.slug}`, locale)}
+                          class="inline-flex shrink-0 items-center rounded-full bg-glaze-periwinkle-100 px-2.5 py-0.5 font-glaze-mono text-[11px] font-semibold text-glaze-periwinkle-900 no-underline transition-opacity hover:opacity-80"
+                        >
+                          {alt.title}
+                        </a>
+                        <span>{pickLocale(locale, alt.when, alt.whenEn)}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              )}
+            </div>
+          )}
+
+          {hasA11yGuidance && guidance.accessibility && (
+            <div
+              class:list={[
+                'flex flex-col gap-4 rounded-[22px] bg-glaze-n0 p-5',
+                hasSelectionGuidance ? 'lg:col-span-5' : '',
+              ]}
+            >
+              {guidance.accessibility.keys && guidance.accessibility.keys.length > 0 && (
+                <div class="flex flex-col gap-2">
+                  <span class="text-[12px] font-semibold text-glaze-n600">{ui.componentPage.keyboard}</span>
+                  <dl class="m-0 flex flex-col gap-2">
+                    {guidance.accessibility.keys.map((kb) => (
+                      <div class="flex items-start justify-between gap-3 text-[13px]">
+                        <dt class="shrink-0">
+                          <kbd class="inline-flex items-center rounded-[7px] bg-glaze-n50 px-2 py-0.5 font-glaze-mono text-[11px] font-semibold text-glaze-n900 shadow-glaze-subtle">
+                            {locale === 'en' ? (KEY_LABEL_EN[kb.key] ?? kb.key) : kb.key}
+                          </kbd>
+                        </dt>
+                        <dd class="m-0 text-right leading-relaxed text-glaze-n700">
+                          {pickLocale(locale, kb.desc, kb.descEn)}
+                        </dd>
+                      </div>
+                    ))}
+                  </dl>
+                </div>
+              )}
+
+              {guidance.accessibility.reducedMotion && (
+                <div
+                  class:list={[
+                    'flex flex-col gap-1.5',
+                    guidance.accessibility.keys?.length && 'border-t border-glaze-n100 pt-3.5',
+                  ]}
+                >
+                  <span class="text-[12px] font-semibold text-glaze-n600">{ui.componentPage.reducedMotion}</span>
+                  <p class="m-0 text-[13px] leading-relaxed text-glaze-n700">
+                    {pickLocale(
+                      locale,
+                      guidance.accessibility.reducedMotion,
+                      guidance.accessibility.reducedMotionEn,
+                    )}
+                  </p>
+                </div>
+              )}
+            </div>
+          )}
+        </div>
+      </section>
+    )}
+
+    {examples.length > 0 && (
+      <section id="examples" class="flex flex-col gap-8">
+        <div class="flex items-baseline gap-2.5">
+          <h2 class="m-0 font-glaze-display text-[20px] font-semibold text-glaze-n900">
+            {ui.componentPage.examplesHeading}
+          </h2>
+          <span class="rounded-full bg-glaze-n0 px-2.5 py-0.5 text-[11px] font-semibold text-glaze-n600">
+            {examples.length}
+          </span>
+        </div>
+
+        <div class="flex flex-col gap-9">
+          {examples.map((ex) => (
+            <div id={`example-${ex.id}`} class="flex scroll-mt-24 flex-col gap-3">
+              <div class="flex flex-col gap-1">
+                <h3 class="m-0 font-glaze-display text-[17px] font-semibold text-glaze-sky-900">
+                  {ex.displayTitle}
+                </h3>
+                {ex.displayDescription && (
+                  <p class="m-0 text-[14px] leading-relaxed text-glaze-n700">
+                    {ex.displayDescription}
+                  </p>
+                )}
+              </div>
+              {ex.clientOnly ? (
+                <ComponentDemoIsland slug={comp.slug} locale={locale} source={demoSource} exampleId={ex.id} client:only="react">
+                  <CodeBlock slot="code" code={ex.code} filename={`${comp.slug}-${ex.id}.tsx`} maxHeight={460} locale={locale} />
+                </ComponentDemoIsland>
+              ) : (
+                <ComponentDemoIsland slug={comp.slug} locale={locale} source={demoSource} exampleId={ex.id} client:visible>
+                  <CodeBlock slot="code" code={ex.code} filename={`${comp.slug}-${ex.id}.tsx`} maxHeight={460} locale={locale} />
+                </ComponentDemoIsland>
+              )}
+            </div>
+          ))}
+        </div>
+      </section>
+    )}
+
+    <section id="usage" class="flex flex-col gap-3">
+      <h2 class="m-0 font-glaze-display text-[20px] font-semibold text-glaze-n900">
+        {ui.componentPage.sourceHeading}
+      </h2>
+      <CodeBlock code={importCode} filename="import" locale={locale} />
+      <CodeBlock code={comp.sourceCode} filename={`components/ui/${comp.slug}.tsx`} maxHeight={380} locale={locale} />
+    </section>
+
+    <ApiReference component={comp} locale={locale} />
+
+    <nav class="grid grid-cols-1 gap-3 border-t border-glaze-n100 pt-6 sm:grid-cols-2">
+      {prev ? (
+        <a
+          href={localizePath(`/docs/components/${prev.slug}`, locale)}
+          class="flex items-center gap-3 rounded-[18px] bg-glaze-n0 px-4 py-3.5 no-underline transition-transform hover:-translate-y-0.5"
+        >
+          <span class="text-glaze-n600">←</span>
+          <span class="font-glaze-display text-[15px] font-semibold text-glaze-sky-900">
+            {prev.title}
+          </span>
+        </a>
+      ) : (
+        <div />
+      )}
+      {next && (
+        <a
+          href={localizePath(`/docs/components/${next.slug}`, locale)}
+          class="flex items-center justify-end gap-3 rounded-[18px] bg-glaze-n0 px-4 py-3.5 text-right no-underline transition-transform hover:-translate-y-0.5"
+        >
+          <span class="font-glaze-display text-[15px] font-semibold text-glaze-sky-900">
+            {next.title}
+          </span>
+          <span class="text-glaze-n600">→</span>
+        </a>
+      )}
+    </nav>
+  </article>
+
+  <div slot="toc-footer" class="flex flex-col gap-1 border-t border-glaze-n100 pt-3">
+    <CopyMarkdownButton slug={comp.slug} variant="link" locale={locale} />
+    <a
+      href={`/r/${comp.slug}.json`}
+      target="_blank"
+      rel="noopener noreferrer"
+      class="flex items-center gap-1.5 py-1 text-[12px] font-medium text-glaze-n700 no-underline hover:text-glaze-sky-900"
+    >
+      <span>Registry JSON ↗</span>
+    </a>
+    <a
+      href={`/llms/components/${comp.slug}.md`}
+      target="_blank"
+      rel="noopener noreferrer"
+      class="flex items-center gap-1.5 py-1 text-[12px] font-medium text-glaze-n700 no-underline hover:text-glaze-sky-900"
+    >
+      <span>{ui.common.openMd}</span>
+    </a>
+  </div>
+</DocsLayout>

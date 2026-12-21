@@ -46,8 +46,91 @@ import {
   type GlazeIconMotion,
 } from '@/lib/glaze-icon'
 import { HUE_HEX, HUE_LIST, HUE_PALETTES, type Hue } from '@/lib/tokens'
+import { localizePath, type Locale } from '@/docs/i18n'
+import { getUi } from '@/docs/i18n/ui'
+import { useLocale } from '@/docs/router'
 
 type CodeTab = 'jsx' | 'install' | 'svg'
+
+const ICONS_COPY_ZH = {
+  title: '图标',
+  usage: '用法',
+  light: '浅色',
+  dark: '深色',
+  color: (hue: string) => `颜色 · ${hue}`,
+  size: '尺寸',
+  install: '安装',
+  loadError: '图标加载失败，请先运行 pnpm run build:registry',
+  copied: (label: string) => `已复制 ${label}`,
+  downloaded: (file: string) => `已下载 ${file}`,
+  searchPlaceholder: '搜索图标',
+  clearSearch: '清空搜索',
+  iconColorAria: '图标颜色',
+  autoColorTitle: '按分类自动配色',
+  multicolor: '多彩',
+  surfaces: { soft: '灰底', tinted: '彩底', solid: '实色', circle: '圆底', none: '无底' } as Record<string, string>,
+  toggleBackgroundAria: '切换预览背景',
+  lightBackground: '浅色背景',
+  darkBackground: '深色背景',
+  all: (count: number) => `全部 (${count})`,
+  allCategories: '全部分类',
+  empty: '没有找到图标',
+  resetFilters: '重置筛选',
+  loadMore: (rest: number) => `加载更多（剩余 ${rest}）`,
+  showAll: '展开全部',
+  creditPrefix: '画法、工具和分类参考',
+  creditSuffix: '（MIT License，© 2026 Kubai087 and the Kubai Icons contributors）；图标清单对照了 Lucide、Tabler Icons 和 Phosphor Icons',
+  details: '图标详情',
+  downloadSvg: '下载 SVG',
+  installCommand: '安装命令',
+  copiedShort: '已复制',
+  copyCommand: '复制命令',
+  copyFormat: (format: string) => `复制 ${format}`,
+}
+
+const ICONS_COPY: Record<Locale, typeof ICONS_COPY_ZH> = {
+  zh: ICONS_COPY_ZH,
+  en: {
+    title: 'Icons',
+    usage: 'Usage',
+    light: 'Light',
+    dark: 'Dark',
+    color: (hue) => `Color · ${hue}`,
+    size: 'Size',
+    install: 'Install',
+    loadError: 'Failed to load icons. Run pnpm run build:registry first.',
+    copied: (label) => `Copied ${label}`,
+    downloaded: (file) => `Downloaded ${file}`,
+    searchPlaceholder: 'Search icons',
+    clearSearch: 'Clear search',
+    iconColorAria: 'Icon color',
+    autoColorTitle: 'Color by category',
+    multicolor: 'Multicolor',
+    surfaces: { soft: 'Soft', tinted: 'Tinted', solid: 'Solid', circle: 'Circle', none: 'None' },
+    toggleBackgroundAria: 'Toggle preview background',
+    lightBackground: 'Light background',
+    darkBackground: 'Dark background',
+    all: (count) => `All (${count})`,
+    allCategories: 'All categories',
+    empty: 'No icons found',
+    resetFilters: 'Reset filters',
+    loadMore: (rest) => `Load more (${rest} left)`,
+    showAll: 'Show all',
+    creditPrefix: 'Drawing style, tooling, and categories based on',
+    creditSuffix: ' (MIT License, © 2026 Kubai087 and the Kubai Icons contributors). The icon list was cross-checked against Lucide, Tabler Icons, and Phosphor Icons.',
+    details: 'Icon details',
+    downloadSvg: 'Download SVG',
+    installCommand: 'install command',
+    copiedShort: 'Copied',
+    copyCommand: 'Copy command',
+    copyFormat: (format) => `Copy ${format}`,
+  },
+}
+
+function useIconsCopy() {
+  const locale = useLocale()
+  return { locale, isEn: locale === 'en', copy: ICONS_COPY[locale] }
+}
 
 interface IconCategory {
   id: string
@@ -174,6 +257,7 @@ const IconGridCell = React.memo(function IconGridCell({
 }) {
   // 整个格子悬停或用键盘聚焦时播放图标的动效
   const [hot, setHot] = React.useState(false)
+  const { isEn } = useIconsCopy()
   return (
     <button
       type="button"
@@ -183,7 +267,7 @@ const IconGridCell = React.memo(function IconGridCell({
       onPointerLeave={() => setHot(false)}
       onFocus={(e) => e.currentTarget.matches(':focus-visible') && setHot(true)}
       onBlur={() => setHot(false)}
-      title={`${item.zh} · ${item.exportName}`}
+      title={isEn ? item.exportName : `${item.zh} · ${item.exportName}`}
       className={cn(
         'group relative flex cursor-pointer flex-col items-center gap-2 rounded-[20px] px-2 py-3 text-center transition-colors',
         selected
@@ -236,6 +320,7 @@ function InspectorDrawerContent({
 }) {
   const p = HUE_PALETTES[hue]
   const Icon = icon
+  const { isEn, copy } = useIconsCopy()
   const snippet = buildCodeSnippet(codeTab, item, hue, surface, previewSize, darkCard)
 
   return (
@@ -248,7 +333,7 @@ function InspectorDrawerContent({
               <Icon hue={hue} size={24} />
               <Icon hue={hue} size={16} />
             </span>
-            <span className="text-[11px] font-medium text-glaze-n600">浅色</span>
+            <span className="text-[11px] font-medium text-glaze-n600">{copy.light}</span>
           </div>
           <div className="dark flex flex-col items-center justify-center gap-2 rounded-inner bg-glaze-n0 py-4 text-glaze-n900">
             <FeatureIcon icon={icon} hue={hue} surface={surface} size={previewSize} />
@@ -256,14 +341,14 @@ function InspectorDrawerContent({
               <Icon hue={hue} size={24} />
               <Icon hue={hue} size={16} />
             </span>
-            <span className="text-[11px] font-medium text-glaze-n600">深色</span>
+            <span className="text-[11px] font-medium text-glaze-n600">{copy.dark}</span>
           </div>
         </div>
 
         <div className="flex flex-col justify-between gap-3 rounded-inner bg-glaze-n25 p-3.5">
           <div className="flex flex-col gap-2">
             <div className="flex items-center justify-between text-[12px]">
-              <span className="font-semibold text-glaze-n700">颜色 · {p.cn}</span>
+              <span className="font-semibold text-glaze-n700">{copy.color(isEn ? p.en : p.cn)}</span>
               <span className="font-glaze-mono text-[11px] text-glaze-n600">{hue}</span>
             </div>
             <div className="flex items-center justify-between gap-1">
@@ -272,8 +357,8 @@ function InspectorDrawerContent({
                   key={h.id}
                   type="button"
                   onClick={() => onChangeHue(h.id)}
-                  title={`${h.cn} (${h.id})`}
-                  aria-label={h.cn}
+                  title={isEn ? h.en : `${h.cn} (${h.id})`}
+                  aria-label={isEn ? h.en : h.cn}
                   className={cn(
                     'flex h-6 w-6 cursor-pointer items-center justify-center rounded-full transition-transform hover:scale-110',
                     hue === h.id && 'ring-2 ring-glaze-n900 ring-offset-2 ring-offset-glaze-n25',
@@ -287,7 +372,7 @@ function InspectorDrawerContent({
           </div>
 
           <div className="flex items-center justify-between border-t border-glaze-n100 pt-2.5">
-            <span className="text-[12px] font-semibold text-glaze-n700">尺寸</span>
+            <span className="text-[12px] font-semibold text-glaze-n700">{copy.size}</span>
             <div className="flex items-center gap-1">
               {(['md', 'lg', 'xl'] as FeatureIconSize[]).map((sz) => (
                 <button
@@ -315,7 +400,7 @@ function InspectorDrawerContent({
             {(
               [
                 ['jsx', 'JSX'],
-                ['install', '安装'],
+                ['install', copy.install],
                 ['svg', 'SVG'],
               ] as [CodeTab, string][]
             ).map(([t, label]) => (
@@ -358,6 +443,8 @@ function InspectorDrawerContent({
 }
 
 export function IconsIndexPage({ hideHeader = false }: { hideHeader?: boolean } = {}) {
+  const { locale, isEn, copy } = useIconsCopy()
+  const ui = getUi(locale)
   const toast = useToast()
 
   const [catalog, setCatalog] = React.useState<IconCatalog | null>(catalogCache)
@@ -396,7 +483,7 @@ export function IconsIndexPage({ hideHeader = false }: { hideHeader?: boolean } 
         if (alive) setCatalog(d)
       })
       .catch(() => {
-        if (alive) setError('图标加载失败，请先运行 pnpm run build:registry')
+        if (alive) setError(copy.loadError)
       })
     return () => {
       alive = false
@@ -484,9 +571,9 @@ export function IconsIndexPage({ hideHeader = false }: { hideHeader?: boolean } 
   const copyText = React.useCallback(
     (text: string, label: string) => {
       navigator.clipboard?.writeText(text).catch(() => {})
-      toast({ title: `已复制 ${label}`, status: 'normal' })
+      toast({ title: copy.copied(label), status: 'normal' })
     },
-    [toast],
+    [toast, copy],
   )
 
   const handleSelect = React.useCallback((item: IconCatalogItem) => {
@@ -513,16 +600,16 @@ export function IconsIndexPage({ hideHeader = false }: { hideHeader?: boolean } 
       a.download = `${item.name}.svg`
       a.click()
       URL.revokeObjectURL(url)
-      toast({ title: `已下载 ${item.name}.svg`, status: 'normal' })
+      toast({ title: copy.downloaded(`${item.name}.svg`), status: 'normal' })
     },
-    [darkCard, toast],
+    [darkCard, toast, copy],
   )
 
   const copyCli = () => {
     const cmd = 'npx shadcn@latest add @glaze/feature-icon'
     navigator.clipboard?.writeText(cmd).catch(() => {})
     setCliCopied(true)
-    toast({ title: '已复制安装命令', description: cmd, status: 'normal' })
+    toast({ title: ui.common.copiedCommandToast, description: cmd, status: 'normal' })
     window.setTimeout(() => setCliCopied(false), 1500)
   }
 
@@ -540,13 +627,13 @@ export function IconsIndexPage({ hideHeader = false }: { hideHeader?: boolean } 
           <div className="flex flex-col gap-1.5">
             <div className="flex flex-wrap items-baseline gap-3">
               <h1 className="m-0 font-glaze-display text-[34px] leading-10 font-semibold tracking-[-0.015em] text-glaze-sky-900">
-                图标
+                {copy.title}
               </h1>
               <a
-                href="/docs/icons"
+                href={localizePath('/docs/icons', locale)}
                 className="inline-flex items-center gap-1 rounded-full bg-glaze-n0 px-3 py-1 text-[12px] font-semibold text-glaze-periwinkle-700 no-underline transition-colors hover:bg-glaze-periwinkle-100"
               >
-                用法
+                {copy.usage}
                 <ArrowRight size={12} weight="bold" />
               </a>
               <button
@@ -579,13 +666,13 @@ export function IconsIndexPage({ hideHeader = false }: { hideHeader?: boolean } 
                   ref={searchRef}
                   value={query}
                   onChange={(e) => setQuery(e.target.value)}
-                  placeholder="搜索图标"
+                  placeholder={copy.searchPlaceholder}
                 />
                 <InputGroupAddon align="inline-end">
                   {query ? (
                     <button
                       type="button"
-                      aria-label="清空搜索"
+                      aria-label={copy.clearSearch}
                       onClick={() => setQuery('')}
                       className="cursor-pointer text-glaze-n500 hover:text-glaze-n900"
                     >
@@ -601,14 +688,14 @@ export function IconsIndexPage({ hideHeader = false }: { hideHeader?: boolean } 
             </div>
 
             {/* Hue Swatches */}
-            <div className="flex items-center gap-1.5" role="group" aria-label="图标颜色">
+            <div className="flex items-center gap-1.5" role="group" aria-label={copy.iconColorAria}>
               <button
                 type="button"
                 onClick={() => {
                   setHueMode('semantic')
                   setInspectorHueOverride(null)
                 }}
-                title="按分类自动配色"
+                title={copy.autoColorTitle}
                 className={cn(
                   'inline-flex h-7 cursor-pointer items-center gap-1 rounded-full px-2.5 text-[12px] font-semibold transition-colors',
                   hueMode === 'semantic'
@@ -617,7 +704,7 @@ export function IconsIndexPage({ hideHeader = false }: { hideHeader?: boolean } 
                 )}
               >
                 <Sparkle size={12} weight="fill" />
-                多彩
+                {copy.multicolor}
               </button>
               {HUE_LIST.map((h) => (
                 <button
@@ -627,8 +714,8 @@ export function IconsIndexPage({ hideHeader = false }: { hideHeader?: boolean } 
                     setHueMode(h.id)
                     setInspectorHueOverride(null)
                   }}
-                  title={`${h.cn} (${h.id})`}
-                  aria-label={h.cn}
+                  title={isEn ? h.en : `${h.cn} (${h.id})`}
+                  aria-label={isEn ? h.en : h.cn}
                   className={cn(
                     'h-5 w-5 cursor-pointer rounded-full transition-transform hover:scale-115',
                     hueMode === h.id && 'ring-2 ring-glaze-n900 ring-offset-2 ring-offset-white',
@@ -645,11 +732,11 @@ export function IconsIndexPage({ hideHeader = false }: { hideHeader?: boolean } 
               <div className="inline-flex rounded-full bg-glaze-n25 p-0.5">
                 {(
                   [
-                    ['soft', '灰底'],
-                    ['tinted', '彩底'],
-                    ['solid', '实色'],
-                    ['circle', '圆底'],
-                    ['none', '无底'],
+                    ['soft', copy.surfaces.soft],
+                    ['tinted', copy.surfaces.tinted],
+                    ['solid', copy.surfaces.solid],
+                    ['circle', copy.surfaces.circle],
+                    ['none', copy.surfaces.none],
                   ] as [FeatureIconSurface, string][]
                 ).map(([v, lbl]) => (
                   <button
@@ -689,8 +776,8 @@ export function IconsIndexPage({ hideHeader = false }: { hideHeader?: boolean } 
               <button
                 type="button"
                 onClick={() => setDarkCard((d) => !d)}
-                aria-label="切换预览背景"
-                title={darkCard ? '浅色背景' : '深色背景'}
+                aria-label={copy.toggleBackgroundAria}
+                title={darkCard ? copy.lightBackground : copy.darkBackground}
                 className={cn(
                   'inline-flex h-8 w-8 cursor-pointer items-center justify-center rounded-full transition-colors',
                   darkCard
@@ -716,7 +803,7 @@ export function IconsIndexPage({ hideHeader = false }: { hideHeader?: boolean } 
                 category === 'all' ? 'bg-glaze-sky-900 text-glaze-on-inverse' : 'bg-glaze-n0 text-glaze-n700',
               )}
             >
-              全部 ({items.length})
+              {copy.all(items.length)}
             </button>
             {catalog.categories.map((cat) => {
               const count = categoryCounts.get(cat.id) ?? 0
@@ -733,7 +820,7 @@ export function IconsIndexPage({ hideHeader = false }: { hideHeader?: boolean } 
                       : 'bg-glaze-n0 text-glaze-n700',
                   )}
                 >
-                  {cat.cn} ({count})
+                  {isEn ? cat.en : cat.cn} ({count})
                 </button>
               )
             })}
@@ -756,7 +843,7 @@ export function IconsIndexPage({ hideHeader = false }: { hideHeader?: boolean } 
                       : 'font-medium text-glaze-n700 hover:bg-glaze-n25 hover:text-glaze-n900',
                   )}
                 >
-                  <span>全部分类</span>
+                  <span>{copy.allCategories}</span>
                   <span className="font-glaze-mono text-[11px] opacity-65 tabular-nums">
                     {items.length}
                   </span>
@@ -777,7 +864,7 @@ export function IconsIndexPage({ hideHeader = false }: { hideHeader?: boolean } 
                           : 'font-medium text-glaze-n700 hover:bg-glaze-n25 hover:text-glaze-n900',
                       )}
                     >
-                      <span className="truncate">{cat.cn}</span>
+                      <span className="truncate">{isEn ? cat.en : cat.cn}</span>
                       <span className="font-glaze-mono text-[11px] opacity-60 tabular-nums">
                         {count}
                       </span>
@@ -810,7 +897,7 @@ export function IconsIndexPage({ hideHeader = false }: { hideHeader?: boolean } 
             ) : filtered.length === 0 ? (
               <EmptyState className="py-20">
                 <EmptyStateIcon hue="periwinkle" />
-                <EmptyStateTitle>没有找到图标</EmptyStateTitle>
+                <EmptyStateTitle>{copy.empty}</EmptyStateTitle>
                 <EmptyStateActions>
                   <Button
                     size="sm"
@@ -820,7 +907,7 @@ export function IconsIndexPage({ hideHeader = false }: { hideHeader?: boolean } 
                       setCategory('all')
                     }}
                   >
-                    重置筛选
+                    {copy.resetFilters}
                   </Button>
                 </EmptyStateActions>
               </EmptyState>
@@ -854,14 +941,14 @@ export function IconsIndexPage({ hideHeader = false }: { hideHeader?: boolean } 
                         setVisibleCount((v) => Math.min(v + PAGE_SIZE * 2, filtered.length))
                       }
                     >
-                      加载更多（剩余 {filtered.length - visibleCount}）
+                      {copy.loadMore(filtered.length - visibleCount)}
                     </Button>
                     <Button
                       size="sm"
                       variant="ghost"
                       onClick={() => setVisibleCount(filtered.length)}
                     >
-                      展开全部
+                      {copy.showAll}
                     </Button>
                   </div>
                 )}
@@ -871,7 +958,7 @@ export function IconsIndexPage({ hideHeader = false }: { hideHeader?: boolean } 
         </div>
 
         <p className="m-0 text-center text-[12px] text-glaze-n600">
-          画法、工具和分类参考{' '}
+          {copy.creditPrefix}{' '}
           <a
             href="https://github.com/kubai087/kubai-icons"
             target="_blank"
@@ -880,8 +967,7 @@ export function IconsIndexPage({ hideHeader = false }: { hideHeader?: boolean } 
           >
             Kubai Icons
           </a>
-          （MIT License，© 2026 Kubai087 and the Kubai Icons contributors）；图标清单对照了 Lucide、Tabler
-          Icons 和 Phosphor Icons
+          {copy.creditSuffix}
         </p>
       </main>
 
@@ -895,10 +981,13 @@ export function IconsIndexPage({ hideHeader = false }: { hideHeader?: boolean } 
       >
         <DrawerContent>
           <DrawerHeader>
-            <DrawerTitle>{selected ? `${selected.zh} · ${selected.exportName}` : '图标详情'}</DrawerTitle>
+            <DrawerTitle>
+              {selected ? (isEn ? selected.exportName : `${selected.zh} · ${selected.exportName}`) : copy.details}
+            </DrawerTitle>
             {selected && (
               <DrawerDescription>
-                {selected.name} · {categoryMap.get(selected.category)?.cn ?? selected.category}
+                {selected.name} ·{' '}
+                {(isEn ? categoryMap.get(selected.category)?.en : categoryMap.get(selected.category)?.cn) ?? selected.category}
               </DrawerDescription>
             )}
           </DrawerHeader>
@@ -926,7 +1015,7 @@ export function IconsIndexPage({ hideHeader = false }: { hideHeader?: boolean } 
                 onClick={() => handleDownloadSvg(selected, activeHue)}
               >
                 <DownloadSimple size={14} weight="bold" />
-                下载 SVG
+                {copy.downloadSvg}
               </Button>
               <Button
                 size="sm"
@@ -939,13 +1028,17 @@ export function IconsIndexPage({ hideHeader = false }: { hideHeader?: boolean } 
                     drawerPreviewSize,
                     darkCard,
                   )
-                  copyText(text, `${selected.exportName} ${drawerCodeTab === 'install' ? '安装命令' : drawerCodeTab.toUpperCase()}`)
+                  copyText(text, `${selected.exportName} ${drawerCodeTab === 'install' ? copy.installCommand : drawerCodeTab.toUpperCase()}`)
                   setDrawerCopied(true)
                   window.setTimeout(() => setDrawerCopied(false), 1400)
                 }}
               >
                 {drawerCopied ? <Check size={14} weight="bold" /> : <Copy size={14} weight="bold" />}
-                {drawerCopied ? '已复制' : drawerCodeTab === 'install' ? '复制命令' : `复制 ${drawerCodeTab.toUpperCase()}`}
+                {drawerCopied
+                  ? copy.copiedShort
+                  : drawerCodeTab === 'install'
+                    ? copy.copyCommand
+                    : copy.copyFormat(drawerCodeTab.toUpperCase())}
               </Button>
             </DrawerFooter>
           )}

@@ -3,6 +3,8 @@ import { getCollection } from 'astro:content'
 import BaseLayout from '@/layouts/BaseLayout.astro'
 import { SiteHeaderIsland } from '@/docs/islands/SiteHeaderIsland'
 import { COMPONENT_CATEGORIES, COMPONENTS_LIST, getComponentsByCategory } from '@/docs/data/catalog'
+import { DEFAULT_LOCALE, localizePath, type Locale } from '@/docs/i18n'
+import { getUi } from '@/docs/i18n/ui'
 
 export interface TocItem {
   id: string
@@ -13,26 +15,35 @@ export interface TocItem {
 export interface Props {
   title?: string
   description?: string
+  locale?: Locale
   toc?: TocItem[]
 }
 
+const locale: Locale = Astro.props.locale ?? DEFAULT_LOCALE
+const ui = getUi(locale)
 const { title, description, toc = [] } = Astro.props
 const rawPath = Astro.url.pathname.replace(/\/+$/, '') || '/'
 
-const docEntries = (await getCollection('docs')).sort((a, b) => a.data.order - b.data.order)
+const docEntries = (await getCollection('docs'))
+  .filter((entry) => entry.id.startsWith(`${locale}/`))
+  .sort((a, b) => a.data.order - b.data.order)
+
 const docsNav = [
-  ...docEntries.map((entry) => ({
-    label: entry.data.navLabel || entry.data.title,
-    to: entry.id === 'index' ? '/docs' : `/docs/${entry.id}`,
-  })),
-  { label: '选型对照', to: '/docs/selection-guide' },
-  { label: `全部组件 (${COMPONENTS_LIST.length})`, to: '/docs/components' },
+  ...docEntries.map((entry) => {
+    const slug = entry.id.slice(locale.length + 1)
+    return {
+      label: entry.data.navLabel || entry.data.title,
+      to: slug === 'index' ? localizePath('/docs', locale) : localizePath(`/docs/${slug}`, locale),
+    }
+  }),
+  { label: ui.nav.selectionGuide, to: localizePath('/docs/selection-guide', locale) },
+  { label: ui.nav.allComponents(COMPONENTS_LIST.length), to: localizePath('/docs/components', locale) },
 ]
 
 // Sidebar groups, computed once here and reused by the desktop sidebar and the mobile drawer
 // (the drawer island gets them as props instead of bundling the catalog).
 const componentNav = COMPONENT_CATEGORIES.map((cat) => ({
-  title: cat.title,
+  title: locale === 'en' ? cat.en : cat.title,
   items: getComponentsByCategory(cat.id).map(({ slug, title, cnTitle, category }) => ({
     slug,
     title,
@@ -42,30 +53,31 @@ const componentNav = COMPONENT_CATEGORIES.map((cat) => ({
 }))
 ---
 
-<BaseLayout title={title} description={description}>
+<BaseLayout title={title} description={description} locale={locale}>
   <div class="min-h-screen bg-glaze-canvas text-glaze-n900">
     <SiteHeaderIsland
       pathname={rawPath}
+      locale={locale}
       docsNav={docsNav}
       componentNav={componentNav}
       showMobileMenuButton={true}
-      transition:persist="docs-header"
+      transition:persist={`docs-header-${locale}`}
       transition:animate="none"
       client:load
     />
 
     <div class="mx-auto flex max-w-[1440px] items-start gap-8 px-4 pb-24 sm:px-6">
-      {/* Left Sticky Sidebar — persisted across SPA transitions to preserve scroll position */}
+      {/* Left Sticky Sidebar — persisted per locale across SPA transitions to preserve scroll position */}
       <aside
         id="docs-sidebar"
-        transition:persist="docs-sidebar"
+        transition:persist={`docs-sidebar-${locale}`}
         transition:animate="none"
         class="docs-sidebar-scroll sticky top-16 hidden max-h-[calc(100vh-64px)] w-[248px] shrink-0 overflow-y-auto pr-2 lg:block"
       >
         <div class="flex flex-col gap-6 pt-8 pb-12">
           <div class="flex flex-col gap-1">
             <span class="px-3 text-[11px] font-semibold tracking-[0.06em] text-glaze-n600 uppercase">
-              指南
+              {ui.nav.guideSection}
             </span>
             {docsNav.map((item) => {
               const active = rawPath === item.to
@@ -95,7 +107,7 @@ const componentNav = COMPONENT_CATEGORIES.map((cat) => ({
                   {cat.title} ({items.length})
                 </span>
                 {items.map((c) => {
-                  const to = `/docs/components/${c.slug}`
+                  const to = localizePath(`/docs/components/${c.slug}`, locale)
                   const active = rawPath === to
                   return (
                     <a
@@ -110,7 +122,9 @@ const componentNav = COMPONENT_CATEGORIES.map((cat) => ({
                       ]}
                     >
                       <span class="truncate">{c.title}</span>
-                      <span class="shrink-0 text-[11px] text-glaze-n600">{c.cnTitle}</span>
+                      {locale === 'zh' && (
+                        <span class="shrink-0 text-[11px] text-glaze-n600">{c.cnTitle}</span>
+                      )}
                     </a>
                   )
                 })}
@@ -132,7 +146,7 @@ const componentNav = COMPONENT_CATEGORIES.map((cat) => ({
         <aside class="docs-sidebar-scroll sticky top-16 hidden max-h-[calc(100vh-64px)] w-[210px] shrink-0 flex-col gap-5 overflow-y-auto pt-8 pr-2 pb-12 xl:flex">
           <div class="flex flex-col gap-1.5">
             <span class="text-[11px] font-semibold tracking-[0.06em] text-glaze-n600 uppercase">
-              本页目录
+              {ui.nav.tocHeading}
             </span>
             <nav id="docs-toc-nav" class="flex flex-col border-l border-glaze-n100">
               {toc.map((item, idx) => (

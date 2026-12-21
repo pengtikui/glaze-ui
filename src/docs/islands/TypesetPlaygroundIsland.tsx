@@ -7,6 +7,8 @@ import { Slider, SliderControl, SliderLabel, SliderValue } from '@/components/ui
 import { StatusPill } from '@/components/ui/status-pill'
 import { Tile } from '@/components/ui/tile'
 import type { TileTone } from '@/lib/tokens'
+import { DEFAULT_LOCALE, localizePath, type Locale } from '@/docs/i18n'
+import { useLocale } from '@/docs/router'
 
 type Preset = 'default' | 'docs' | 'chat' | 'reading' | 'compact'
 
@@ -19,21 +21,93 @@ interface Metrics {
 }
 
 /** Mirrors the variable values each preset sets in registry/glaze/styles/typeset.css. */
-const PRESETS: Record<Preset, { label: string; metrics: Metrics; note: string }> = {
-  default: { label: '默认', metrics: { size: 16, leading: 1.75, flow: 1.25 }, note: '字号跟随容器' },
-  docs: { label: 'docs', metrics: { size: 15, leading: 1.75, flow: 1.1 }, note: '文档、知识库' },
-  chat: { label: 'chat', metrics: { size: 16, leading: 1.6, flow: 0.9 }, note: '聊天气泡、AI 回答' },
-  reading: { label: 'reading', metrics: { size: 17, leading: 1.85, flow: 1.5 }, note: '长文章' },
-  compact: { label: 'compact', metrics: { size: 13, leading: 1.55, flow: 0.75 }, note: '卡片、浮层、侧栏' },
+const PRESETS: Record<Preset, { metrics: Metrics }> = {
+  default: { metrics: { size: 16, leading: 1.75, flow: 1.25 } },
+  docs: { metrics: { size: 15, leading: 1.75, flow: 1.1 } },
+  chat: { metrics: { size: 16, leading: 1.6, flow: 0.9 } },
+  reading: { metrics: { size: 17, leading: 1.85, flow: 1.5 } },
+  compact: { metrics: { size: 13, leading: 1.55, flow: 0.75 } },
 }
 
-const SURFACES: { value: TileTone; label: string }[] = [
-  { value: 'white', label: '白色' },
-  { value: 'sky', label: '柔彩' },
-  { value: 'ink', label: '深色' },
-]
+const SURFACE_TONES: TileTone[] = ['white', 'sky', 'ink']
+
+const TYPESET_COPY_ZH = {
+  presetLabels: { default: '默认', docs: 'docs', chat: 'chat', reading: 'reading', compact: 'compact' } as Record<Preset, string>,
+  presetNotes: {
+    default: '字号跟随容器',
+    docs: '文档、知识库',
+    chat: '聊天气泡、AI 回答',
+    reading: '长文章',
+    compact: '卡片、浮层、侧栏',
+  } as Record<Preset, string>,
+  surfaces: { white: '白色', sky: '柔彩', ink: '深色' } as Record<string, string>,
+  preset: '预设',
+  presetAria: 'Typeset 预设',
+  surface: '背景',
+  size: '字号',
+  leading: '行高',
+  flow: '段落间距',
+  sample: {
+    title: '3.2 版本更新',
+    featuresTitle: '新功能',
+    features: ['导出支持 CSV 和 Excel', '表格可以冻结首列'],
+    darkMode: '新增暗色模式',
+    darkModeItems: ['跟随系统', '手动切换'],
+    quote: '升级前请先备份数据。',
+    tableHead: ['套餐', '单次导出上限', '保留时间'],
+    tableRows: [
+      ['免费版', '1 万行', '7 天'],
+      ['团队版', '100 万行', '90 天'],
+      ['企业版', '不限', '永久'],
+    ],
+    published: '已发布',
+    details: '查看详情',
+    date: '2026 年 11 月 27 日发布',
+  },
+}
+
+const TYPESET_COPY: Record<Locale, typeof TYPESET_COPY_ZH> = {
+  zh: TYPESET_COPY_ZH,
+  en: {
+    presetLabels: { default: 'default', docs: 'docs', chat: 'chat', reading: 'reading', compact: 'compact' },
+    presetNotes: {
+      default: 'Size follows the container',
+      docs: 'Docs, knowledge bases',
+      chat: 'Chat bubbles, AI answers',
+      reading: 'Long-form articles',
+      compact: 'Cards, overlays, sidebars',
+    },
+    surfaces: { white: 'White', sky: 'Pastel', ink: 'Dark' },
+    preset: 'Preset',
+    presetAria: 'Typeset preset',
+    surface: 'Background',
+    size: 'Font size',
+    leading: 'Line height',
+    flow: 'Paragraph spacing',
+    sample: {
+      title: 'Release 3.2',
+      featuresTitle: 'New features',
+      features: ['Export to CSV and Excel', 'Freeze the first table column'],
+      darkMode: 'Dark mode',
+      darkModeItems: ['Follow system', 'Manual toggle'],
+      quote: 'Back up your data before upgrading.',
+      tableHead: ['Plan', 'Rows per export', 'Retention'],
+      tableRows: [
+        ['Free', '10K rows', '7 days'],
+        ['Team', '1M rows', '90 days'],
+        ['Enterprise', 'Unlimited', 'Forever'],
+      ],
+      published: 'Published',
+      details: 'View details',
+      date: 'Released November 27, 2026',
+    },
+  },
+}
 
 function PlaygroundBody() {
+  const locale = useLocale()
+  const copy = TYPESET_COPY[locale]
+  const sample = copy.sample
   const [preset, setPreset] = React.useState<Preset>('docs')
   const [metrics, setMetrics] = React.useState<Metrics>(PRESETS.docs.metrics)
   const [surface, setSurface] = React.useState<TileTone>('white')
@@ -66,27 +140,27 @@ function PlaygroundBody() {
       <Tile tone="white" size="f" className="p-5 justify-start gap-5">
         <div className="grid grid-cols-1 gap-x-6 gap-y-5 md:grid-cols-2">
           <div className="flex flex-col gap-2">
-            <span className="text-[12px] font-semibold text-glaze-n600">预设</span>
+            <span className="text-[12px] font-semibold text-glaze-n600">{copy.preset}</span>
             <SegmentedControl
               size="sm"
               value={preset}
               onValueChange={selectPreset}
-              aria-label="Typeset 预设"
+              aria-label={copy.presetAria}
               className="flex-wrap"
-              options={(Object.keys(PRESETS) as Preset[]).map((key) => ({ value: key, label: PRESETS[key].label }))}
+              options={(Object.keys(PRESETS) as Preset[]).map((key) => ({ value: key, label: copy.presetLabels[key] }))}
             />
-            <span className="text-[12px] text-glaze-n600">{PRESETS[preset].note}</span>
+            <span className="text-[12px] text-glaze-n600">{copy.presetNotes[preset]}</span>
           </div>
 
           <div className="flex flex-col gap-2">
-            <span className="text-[12px] font-semibold text-glaze-n600">背景</span>
+            <span className="text-[12px] font-semibold text-glaze-n600">{copy.surface}</span>
             <SegmentedControl
               size="sm"
               value={surface}
               onValueChange={setSurface}
-              aria-label="背景"
+              aria-label={copy.surface}
               className="flex-wrap"
-              options={SURFACES}
+              options={SURFACE_TONES.map((value) => ({ value, label: copy.surfaces[value] }))}
             />
           </div>
         </div>
@@ -100,7 +174,7 @@ function PlaygroundBody() {
             onValueChange={(value) => setMetrics((prev) => ({ ...prev, size: value as number }))}
           >
             <div className="flex items-center justify-between">
-              <SliderLabel>字号</SliderLabel>
+              <SliderLabel>{copy.size}</SliderLabel>
               <SliderValue>{(values) => `${values[0]}px`}</SliderValue>
             </div>
             <SliderControl />
@@ -113,7 +187,7 @@ function PlaygroundBody() {
             onValueChange={(value) => setMetrics((prev) => ({ ...prev, leading: Number((value as number).toFixed(2)) }))}
           >
             <div className="flex items-center justify-between">
-              <SliderLabel>行高</SliderLabel>
+              <SliderLabel>{copy.leading}</SliderLabel>
               <SliderValue />
             </div>
             <SliderControl />
@@ -126,7 +200,7 @@ function PlaygroundBody() {
             onValueChange={(value) => setMetrics((prev) => ({ ...prev, flow: Number((value as number).toFixed(2)) }))}
           >
             <div className="flex items-center justify-between">
-              <SliderLabel>段落间距</SliderLabel>
+              <SliderLabel>{copy.flow}</SliderLabel>
               <SliderValue>{(values) => `${values[0]}em`}</SliderValue>
             </div>
             <SliderControl />
@@ -140,51 +214,52 @@ function PlaygroundBody() {
 
       <Tile tone={surface} size="f" className="justify-start">
         <div className={className} style={style}>
-          <h2>3.2 版本更新</h2>
-          <p>
-            这次重写了<a href="#">导出功能</a>，大文件导出<strong>快了约 3 倍</strong>，并修复了{' '}
-            <mark>12 个</mark>已知问题。按 <kbd>⌘</kbd> <kbd>K</kbd> 可以随时打开搜索。
-          </p>
-          <h3>新功能</h3>
+          <h2>{sample.title}</h2>
+          {locale === 'en' ? (
+            <p>
+              We rewrote <a href="#">export</a>: large files now export <strong>about 3× faster</strong>, and we fixed{' '}
+              <mark>12</mark> known issues. Press <kbd>⌘</kbd> <kbd>K</kbd> to open search at any time.
+            </p>
+          ) : (
+            <p>
+              这次重写了<a href="#">导出功能</a>，大文件导出<strong>快了约 3 倍</strong>，并修复了{' '}
+              <mark>12 个</mark>已知问题。按 <kbd>⌘</kbd> <kbd>K</kbd> 可以随时打开搜索。
+            </p>
+          )}
+          <h3>{sample.featuresTitle}</h3>
           <ul>
-            <li>导出支持 CSV 和 Excel</li>
-            <li>表格可以冻结首列</li>
+            {sample.features.map((item) => (
+              <li key={item}>{item}</li>
+            ))}
             <li>
-              新增暗色模式
+              {sample.darkMode}
               <ul>
-                <li>跟随系统</li>
-                <li>手动切换</li>
+                {sample.darkModeItems.map((item) => (
+                  <li key={item}>{item}</li>
+                ))}
               </ul>
             </li>
           </ul>
           <blockquote>
-            <p>升级前请先备份数据。</p>
+            <p>{sample.quote}</p>
           </blockquote>
           <div className="typeset-scroll">
             <table>
               <thead>
                 <tr>
-                  <th>套餐</th>
-                  <th>单次导出上限</th>
-                  <th>保留时间</th>
+                  {sample.tableHead.map((cell) => (
+                    <th key={cell}>{cell}</th>
+                  ))}
                 </tr>
               </thead>
               <tbody>
-                <tr>
-                  <td>免费版</td>
-                  <td>1 万行</td>
-                  <td>7 天</td>
-                </tr>
-                <tr>
-                  <td>团队版</td>
-                  <td>100 万行</td>
-                  <td>90 天</td>
-                </tr>
-                <tr>
-                  <td>企业版</td>
-                  <td>不限</td>
-                  <td>永久</td>
-                </tr>
+                {sample.tableRows.map((row) => (
+                  <tr key={row[0]}>
+                    {row.map((cell) => (
+                      <td key={cell}>{cell}</td>
+                    ))}
+                  </tr>
+                ))}
               </tbody>
             </table>
           </div>
@@ -192,15 +267,15 @@ function PlaygroundBody() {
             <code>{`npm install example@3.2.0`}</code>
           </pre>
           <div className="not-typeset flex flex-wrap items-center gap-2.5 rounded-inner bg-glaze-n25 p-3.5 text-glaze-n900">
-            <StatusPill status="normal">已发布</StatusPill>
+            <StatusPill status="normal">{sample.published}</StatusPill>
             <code className="font-glaze-mono text-[12px] text-glaze-n600">not-typeset</code>
             <Button size="sm" variant="secondary" className="ml-auto">
-              查看详情
+              {sample.details}
             </Button>
           </div>
           <hr />
           <p>
-            <small>2026 年 11 月 27 日发布</small>
+            <small>{sample.date}</small>
           </p>
         </div>
       </Tile>
@@ -208,9 +283,9 @@ function PlaygroundBody() {
   )
 }
 
-export function TypesetPlaygroundIsland() {
+export function TypesetPlaygroundIsland({ locale = DEFAULT_LOCALE }: { locale?: Locale }) {
   return (
-    <GlazeProviders pathname="/docs/typeset">
+    <GlazeProviders pathname={localizePath('/docs/typeset', locale)} locale={locale}>
       <PlaygroundBody />
     </GlazeProviders>
   )

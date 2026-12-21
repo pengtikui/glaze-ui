@@ -2,7 +2,7 @@ import * as React from 'react'
 import { useToast } from '@/components/ui/toast'
 import { GlazeProviders } from '@/docs/components/GlazeProviders'
 import type { CardSummary } from '@/docs/data/site'
-import { CARD_PREVIEW_RENDERERS } from '@/docs/examples/card-previews'
+import type { CardPreviewRenderers } from '@/docs/examples/card-previews'
 
 export interface StandaloneCardIslandProps {
   slug: string
@@ -17,10 +17,22 @@ const MAX_WIDTH: Record<CardSummary['size'], string> = {
   f: 'max-w-[1200px]',
 }
 
+let renderersPromise: Promise<CardPreviewRenderers> | undefined
+
+/** `?lang=en` (links from English pages) loads the `.en` twin with English sample data. */
+function loadRenderers(): Promise<CardPreviewRenderers> {
+  renderersPromise ??= (
+    new URLSearchParams(window.location.search).get('lang') === 'en'
+      ? import('@/docs/examples/card-previews.en')
+      : import('@/docs/examples/card-previews')
+  ).then((m) => m.CARD_PREVIEW_RENDERERS)
+  return renderersPromise
+}
+
 function StandaloneCardView({ slug, size }: StandaloneCardIslandProps) {
   const toast = useToast()
   const [demoSwitch, setDemoSwitch] = React.useState(true)
-  const renderPreview = CARD_PREVIEW_RENDERERS[slug]
+  const renderPreview = React.use(loadRenderers())[slug]
 
   if (!renderPreview) {
     return (
@@ -45,7 +57,9 @@ function StandaloneCardView({ slug, size }: StandaloneCardIslandProps) {
 export function StandaloneCardIsland(props: StandaloneCardIslandProps) {
   return (
     <GlazeProviders pathname={`/view/cards/${props.slug}`}>
-      <StandaloneCardView {...props} />
+      <React.Suspense fallback={null}>
+        <StandaloneCardView {...props} />
+      </React.Suspense>
     </GlazeProviders>
   )
 }

@@ -1,0 +1,22 @@
+{
+  "tag: '推荐'": "tag: 'Recommended'",
+  "tag: '快速'": "tag: 'Fast'",
+  "做一个边缘监控的指标条，放节点状态和实时 QPS。": "Build an edge monitoring metrics strip with node status and live QPS.",
+  "需要两项指标：节点在线状态、实时 QPS 及环比。用两张并排的指标卡，数据取最近 5 分钟。": "Two metrics: node status, plus live QPS with period-over-period change. Two side-by-side metric cards using the last 5 minutes of data.",
+  "做好了：左边是节点状态，右边是实时 QPS 和环比。": "Done. Node status on the left, live QPS and change on the right.",
+  "加错误率卡片": "Add error rate",
+  "再加一张错误率卡片": "Add an error rate card",
+  "换成趋势图": "Use a trend chart",
+  "把 QPS 换成近 24 小时趋势图": "Turn QPS into a 24-hour trend chart",
+  "边缘节点": "Edge nodes",
+  "value=\"在线\"": "value=\"Online\"",
+  ">在线<": ">Online<",
+  "24/24 健康": "24/24 healthy",
+  "实时 QPS": "Live QPS",
+  "+18% 环比": "+18% vs prev.",
+  "AI 对话": "AI chat",
+  "已按「${trimmed}」更新。": "Updated: ${trimmed}",
+  "选择模型": "Select model",
+  "实时同步": "Live sync",
+  "描述要改的地方": "Describe what to change"
+}

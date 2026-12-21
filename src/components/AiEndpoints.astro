@@ -1,16 +1,25 @@
 ---
 import { ArrowSquareOut, FileText } from '@phosphor-icons/react'
+import { DEFAULT_LOCALE, type Locale } from '@/docs/i18n'
+import { getUi } from '@/docs/i18n/ui'
 
-/** Machine-readable entry points listed on /docs/ai-agent. Plain links — no client JS. */
+export interface Props {
+  locale?: Locale
+}
+
+const locale: Locale = Astro.props.locale ?? DEFAULT_LOCALE
+const ui = getUi(locale)
+
+/** Machine-readable entry points listed on /<locale>/docs/ai-agent. Plain links — no client JS. */
 const endpoints = [
-  { title: '/llms.txt', tag: '目录', href: '/llms.txt' },
-  { title: '/llms-full.txt', tag: '完整文档', href: '/llms-full.txt' },
-  { title: '/llms/foundations.md', tag: '设计规范', href: '/llms/foundations.md' },
-  { title: '/llms/selection-guide.md', tag: '选型指南', href: '/llms/selection-guide.md' },
-  { title: '/r/registry.json', tag: '全部条目', href: '/r/registry.json' },
-  { title: '/llms/cards.md', tag: '卡片', href: '/llms/cards.md' },
-  { title: '/llms/blocks.md', tag: '区块', href: '/llms/blocks.md' },
-  { title: '/llms/pages.md', tag: '页面', href: '/llms/pages.md' },
+  { title: '/llms.txt', tag: ui.aiEndpoints.directory, href: '/llms.txt' },
+  { title: '/llms-full.txt', tag: ui.aiEndpoints.fullDocs, href: '/llms-full.txt' },
+  { title: '/llms/foundations.md', tag: ui.aiEndpoints.foundations, href: '/llms/foundations.md' },
+  { title: '/llms/selection-guide.md', tag: ui.aiEndpoints.selectionGuide, href: '/llms/selection-guide.md' },
+  { title: '/r/registry.json', tag: ui.aiEndpoints.allItems, href: '/r/registry.json' },
+  { title: '/llms/cards.md', tag: ui.aiEndpoints.cards, href: '/llms/cards.md' },
+  { title: '/llms/blocks.md', tag: ui.aiEndpoints.blocks, href: '/llms/blocks.md' },
+  { title: '/llms/pages.md', tag: ui.aiEndpoints.pages, href: '/llms/pages.md' },
 ]
 ---
 

@@ -1,0 +1,10 @@
+{
+  "统计周期": "Period",
+  "近 7 天": "Last 7 days",
+  "近 14 天": "Last 14 days",
+  "近 30 天": "Last 30 days",
+  "共 {dayCount} 天": "{dayCount} days",
+  "开始日期": "Start date",
+  "结束日期": "End date",
+  "修改区间": "Edit range"
+}

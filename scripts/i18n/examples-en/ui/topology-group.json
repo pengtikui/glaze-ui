@@ -1,0 +1,10 @@
+{
+  "展开分组": "Expand group",
+  "收起分组": "Collapse group",
+  "'故障'": "'Down'",
+  "'部分降级'": "'Partially degraded'",
+  "'正常'": "'Healthy'",
+  "} 个故障`": "} down`",
+  "} 个降级`": "} degraded`",
+  "} 个节点`": "} nodes`"
+}

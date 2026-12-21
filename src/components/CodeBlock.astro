@@ -1,6 +1,8 @@
 ---
 import { Code } from 'astro:components'
 import { Check, Copy } from '@phosphor-icons/react'
+import { DEFAULT_LOCALE, type Locale } from '@/docs/i18n'
+import { getUi } from '@/docs/i18n/ui'
 
 /**
  * Static code block: highlighted by Astro's built-in Shiki `<Code />` at build time and
@@ -11,10 +13,12 @@ export interface Props {
   language?: 'tsx' | 'ts' | 'bash' | 'json' | 'css' | 'markdown' | 'html' | 'text'
   filename?: string
   maxHeight?: number
+  locale?: Locale
   class?: string
 }
 
-const { code, language = 'tsx', filename, maxHeight, class: className } = Astro.props
+const { code, language = 'tsx', filename, maxHeight, locale = DEFAULT_LOCALE, class: className } = Astro.props
+const ui = getUi(locale)
 ---
 
 <div
@@ -30,7 +34,7 @@ const { code, language = 'tsx', filename, maxHeight, class: className } = Astro.
     >
       <Copy size={13} className="group-data-[copied=true]:hidden" />
       <Check size={13} weight="bold" className="hidden text-glaze-aqua-300 group-data-[copied=true]:block" />
-      <span data-copy-label data-label-done="已复制">复制</span>
+      <span data-copy-label data-label-done={ui.common.copied}>{ui.common.copy}</span>
     </button>
   </div>
   <div

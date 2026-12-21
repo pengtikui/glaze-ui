@@ -13,6 +13,7 @@
     "cssVars": [
       "--glaze-canvas"
     ],
+    "descriptionEn": "4-column card grid (2 columns on tablet, 1 on mobile) with automatic dense packing.",
     "baseUiUrl": null,
     "dependencies": [
       "cn"
@@ -51,11 +52,13 @@
     "dataAttributes": [
       {
         "attr": "data-tone",
-        "desc": "当前卡片色调（white | sky | mint | ... | ink）"
+        "desc": "当前卡片色调（white | sky | mint | ... | ink）",
+        "descEn": "Current card tone (white | sky | mint | ... | ink)"
       },
       {
         "attr": "data-size",
-        "desc": "当前卡片栅格尺寸（s | w | t | l | f）"
+        "desc": "当前卡片栅格尺寸（s | w | t | l | f）",
+        "descEn": "Current card grid size (s | w | t | l | f)"
       }
     ],
     "cssVars": [
@@ -66,6 +69,7 @@
       "--tile-accent",
       "--tile-track"
     ],
+    "descriptionEn": "Container for all cards with 14 tones and 5 grid sizes, without borders or shadows.",
     "baseUiUrl": null,
     "dependencies": [
       "cn"
@@ -79,24 +83,31 @@
         "作为仪表盘或业务页面的卡片容器，靠底色与页面背景区分层级",
         "需要随底色自动适配内部文字与玻璃层对比度（useTileTheme）"
       ],
+      "whenToUseEn": [
+        "Surface container for dashboard and application cards, separated from the page canvas by background color",
+        "Automatically adapts inner text and glass-layer contrast to the card tone (useTileTheme)"
+      ],
       "alternatives": [
         {
           "slug": "grid",
           "title": "Grid",
           "cnTitle": "栅格",
-          "when": "需要 4 列自适应密排栅格来摆放多张 Tile"
+          "when": "需要 4 列自适应密排栅格来摆放多张 Tile",
+          "whenEn": "4-column responsive dense grid for arranging multiple Tile cards"
         },
         {
           "slug": "dialog",
           "title": "Dialog",
           "cnTitle": "对话框",
-          "when": "需要中断当前流程的居中浮层"
+          "when": "需要中断当前流程的居中浮层",
+          "whenEn": "Centered modal overlay that interrupts the current flow"
         },
         {
           "slug": "popover",
           "title": "Popover",
           "cnTitle": "气泡卡片",
-          "when": "需要贴着触发按钮弹出的局部浮层"
+          "when": "需要贴着触发按钮弹出的局部浮层",
+          "whenEn": "Local floating panel anchored next to a trigger button"
         }
       ]
     },
@@ -170,10 +181,12 @@
     "dataAttributes": [
       {
         "attr": "data-status",
-        "desc": "当前状态（normal | warning | error | info | disabled）"
+        "desc": "当前状态（normal | warning | error | info | disabled）",
+        "descEn": "Current status (normal | warning | error | info | disabled)"
       }
     ],
     "cssVars": [],
+    "descriptionEn": "Pill badge for 5 semantic states: normal, warning, error, info, and disabled.",
     "baseUiUrl": null,
     "dependencies": [
       "cn"
@@ -187,24 +200,31 @@
         "表达 5 种固定业务状态：正常、注意、异常、信息、停用",
         "列表行、表格状态列或卡片标题旁的语义状态标记"
       ],
+      "whenToUseEn": [
+        "Represent 5 fixed semantic states: normal, warning, error, info, and inactive",
+        "Inline semantic status badge for list rows, table status columns, or card headers"
+      ],
       "alternatives": [
         {
           "slug": "hue-tag",
           "title": "HueTag",
           "cnTitle": "彩色标签",
-          "when": "分类、标签或品牌主题，不带告警/成功语义"
+          "when": "分类、标签或品牌主题，不带告警/成功语义",
+          "whenEn": "Categories, tags, or brand themes without alert/success semantics"
         },
         {
           "slug": "status-dot",
           "title": "StatusDot",
           "cnTitle": "状态点",
-          "when": "空间紧凑，仅用圆点表示在线或告警状态"
+          "when": "空间紧凑，仅用圆点表示在线或告警状态",
+          "whenEn": "Compact spaces where a single dot indicates online or alert state"
         },
         {
           "slug": "count-badge",
           "title": "CountBadge",
           "cnTitle": "数字角标",
-          "when": "只需展示数字角标或未读数"
+          "when": "只需展示数字角标或未读数",
+          "whenEn": "Displaying numeric counters or unread counts only"
         }
       ]
     },
@@ -259,14 +279,17 @@
     "dataAttributes": [
       {
         "attr": "data-hue",
-        "desc": "当前颜色"
+        "desc": "当前颜色",
+        "descEn": "Current hue"
       },
       {
         "attr": "data-tone",
-        "desc": "当前样式（soft | solid | neutral）"
+        "desc": "当前样式（soft | solid | neutral）",
+        "descEn": "Current surface style (soft | solid | neutral)"
       }
     ],
     "cssVars": [],
+    "descriptionEn": "Compact tag in 9 pastel hues.",
     "baseUiUrl": null,
     "dependencies": [
       "cn"
@@ -280,24 +303,31 @@
         "按 9 种柔彩色区分分类、部门、环境或内容标签",
         "展示非状态语义的只读元信息"
       ],
+      "whenToUseEn": [
+        "Distinguish categories, departments, environments, or content labels across the 9 pastel hues",
+        "Display read-only metadata without status semantics"
+      ],
       "alternatives": [
         {
           "slug": "status-pill",
           "title": "StatusPill",
           "cnTitle": "状态标签",
-          "when": "表达正常/警告/错误/信息/停用语义"
+          "when": "表达正常/警告/错误/信息/停用语义",
+          "whenEn": "Semantic states (normal, warning, error, info, inactive)"
         },
         {
           "slug": "toggle",
           "title": "Toggle",
           "cnTitle": "切换按钮",
-          "when": "标签需要点击切换筛选选中态"
+          "when": "标签需要点击切换筛选选中态",
+          "whenEn": "Interactive filter chips that toggle selected state on click"
         },
         {
           "slug": "combobox",
           "title": "Combobox",
           "cnTitle": "可搜索下拉",
-          "when": "需要输入并增删多个标签（ComboboxTagInput）"
+          "when": "需要输入并增删多个标签（ComboboxTagInput）",
+          "whenEn": "Typing to add or remove multiple tags (ComboboxTagInput)"
         }
       ]
     },
@@ -352,10 +382,12 @@
     "dataAttributes": [
       {
         "attr": "data-status",
-        "desc": "当前状态（normal | warning | error | info | disabled）"
+        "desc": "当前状态（normal | warning | error | info | disabled）",
+        "descEn": "Current status (normal | warning | error | info | disabled)"
       }
     ],
     "cssVars": [],
+    "descriptionEn": "Indicator dot for online or alert states, with optional pulse animation.",
     "baseUiUrl": null,
     "dependencies": [
       "cn"
@@ -369,22 +401,29 @@
         "头像、节点或设备名旁紧凑表示在线、告警、离线状态",
         "需要轻量呼吸动画提示实时运行中"
       ],
+      "whenToUseEn": [
+        "Compact online, alert, or offline indicator next to avatars, nodes, or device names",
+        "Subtle breathing pulse to signal live activity"
+      ],
       "alternatives": [
         {
           "slug": "status-pill",
           "title": "StatusPill",
           "cnTitle": "状态标签",
-          "when": "需要文字直接说明状态含义"
+          "when": "需要文字直接说明状态含义",
+          "whenEn": "When text is needed to state the status explicitly"
         },
         {
           "slug": "count-badge",
           "title": "CountBadge",
           "cnTitle": "数字角标",
-          "when": "需要表达具体数量"
+          "when": "需要表达具体数量",
+          "whenEn": "When displaying an exact numeric count"
         }
       ],
       "accessibility": {
-        "reducedMotion": "开启减动效时停止呼吸脉冲动画"
+        "reducedMotion": "开启减动效时停止呼吸脉冲动画",
+        "reducedMotionEn": "Stops the breathing pulse animation when reduced motion is enabled"
       }
     },
     "api": {
@@ -437,6 +476,7 @@
     ],
     "dataAttributes": [],
     "cssVars": [],
+    "descriptionEn": "Compact badge for displaying numeric counts.",
     "baseUiUrl": null,
     "dependencies": [
       "cn"
@@ -449,18 +489,23 @@
       "whenToUse": [
         "菜单项、标签页或消息入口旁展示未读数与条目数"
       ],
+      "whenToUseEn": [
+        "Display unread counts or item totals next to menu items, tabs, or inbox triggers"
+      ],
       "alternatives": [
         {
           "slug": "status-pill",
           "title": "StatusPill",
           "cnTitle": "状态标签",
-          "when": "表达状态文字而非纯数字"
+          "when": "表达状态文字而非纯数字",
+          "whenEn": "Text-based status labels rather than bare numbers"
         },
         {
           "slug": "rolling-number",
           "title": "RollingNumber",
           "cnTitle": "滚动数字",
-          "when": "大号 KPI 数字变化时需要平滑滚动过渡"
+          "when": "大号 KPI 数字变化时需要平滑滚动过渡",
+          "whenEn": "Smooth animated transitions for large KPI values"
         }
       ]
     },
@@ -508,7 +553,8 @@
     "dataAttributes": [
       {
         "attr": "data-item-icon",
-        "desc": "标识 ItemIcon 根容器"
+        "desc": "标识 ItemIcon 根容器",
+        "descEn": "Marks the ItemIcon root container"
       }
     ],
     "cssVars": [
@@ -516,6 +562,7 @@
       "--item-icon-bg",
       "--item-icon-fg"
     ],
+    "descriptionEn": "Tinted icon badge for list rows and inline headings.",
     "baseUiUrl": null,
     "dependencies": [
       "cn"
@@ -529,18 +576,23 @@
       "whenToUse": [
         "列表行、设置项或卡片次级标题旁的 14–20px 小图标容器（配 Phosphor 图标）"
       ],
+      "whenToUseEn": [
+        "14–20px icon container for list rows, settings items, or secondary card titles (with Phosphor icons)"
+      ],
       "alternatives": [
         {
           "slug": "feature-icon",
           "title": "FeatureIcon",
           "cnTitle": "大图标",
-          "when": "24px 以上卡片主图标、功能入口或空状态（配 Glaze 釉面图标）"
+          "when": "24px 以上卡片主图标、功能入口或空状态（配 Glaze 釉面图标）",
+          "whenEn": "24px+ primary card icons, feature entries, or empty states (with Glaze icons)"
         },
         {
           "slug": "avatar",
           "title": "Avatar",
           "cnTitle": "头像",
-          "when": "展示人物头像或团队徽标"
+          "when": "展示人物头像或团队徽标",
+          "whenEn": "User portraits or team logos"
         }
       ]
     },
@@ -595,21 +647,25 @@
     "dataAttributes": [
       {
         "attr": "data-feature-icon",
-        "desc": "标识 FeatureIcon 根容器"
+        "desc": "标识 FeatureIcon 根容器",
+        "descEn": "Marks the FeatureIcon root container"
       },
       {
         "attr": "data-hue",
-        "desc": "当前颜色（sky | mint | peach | ... | coral）"
+        "desc": "当前颜色（sky | mint | peach | ... | coral）",
+        "descEn": "Current hue (sky | mint | peach | ... | coral)"
       },
       {
         "attr": "data-surface",
-        "desc": "当前底托样式（none | soft | tinted | solid | circle）"
+        "desc": "当前底托样式（none | soft | tinted | solid | circle）",
+        "descEn": "Current surface backdrop (none | soft | tinted | solid | circle)"
       }
     ],
     "cssVars": [
       "--feature-icon-box",
       "--feature-icon-bg"
     ],
+    "descriptionEn": "Glaze icon container for primary card visuals and feature entries.",
     "baseUiUrl": null,
     "dependencies": [
       "cn"
@@ -625,18 +681,24 @@
         "卡片主视觉、功能入口、应用图标或空状态 / 结果页（24px 以上）",
         "配合 @glaze/icon-<name> 釉面图标并跟随 9 种柔彩色"
       ],
+      "whenToUseEn": [
+        "Primary card visuals, feature entries, app icons, empty states, and result pages (24px+)",
+        "Pairs with @glaze/icon-<name> Glaze icons and adapts to the 9 pastel hues"
+      ],
       "alternatives": [
         {
           "slug": "item-icon",
           "title": "ItemIcon",
           "cnTitle": "小图标",
-          "when": "控件内或列表行的 14–20px 小图标"
+          "when": "控件内或列表行的 14–20px 小图标",
+          "whenEn": "14–20px inline icons inside controls or list rows"
         },
         {
           "slug": "avatar",
           "title": "Avatar",
           "cnTitle": "头像",
-          "when": "展示真实用户或组织头像"
+          "when": "展示真实用户或组织头像",
+          "whenEn": "Real user or organization avatars"
         }
       ]
     },
@@ -773,6 +835,7 @@
     "cssVars": [
       "--radius-inner"
     ],
+    "descriptionEn": "Multi-line text input field.",
     "baseUiUrl": null,
     "dependencies": [
       "cn"
@@ -785,18 +848,23 @@
       "whenToUse": [
         "多行说明、评论、原因填写或长文本表单字段"
       ],
+      "whenToUseEn": [
+        "Multi-line descriptions, comments, reasons, or long-form text fields"
+      ],
       "alternatives": [
         {
           "slug": "input",
           "title": "Input",
           "cnTitle": "输入框",
-          "when": "单行文本输入"
+          "when": "单行文本输入",
+          "whenEn": "Single-line text entry"
         },
         {
           "slug": "ai-prompt-input",
           "title": "AiPromptInput",
           "cnTitle": "AI 输入框",
-          "when": "AI 对话底部带附件、模式和发送键的复合输入框"
+          "when": "AI 对话底部带附件、模式和发送键的复合输入框",
+          "whenEn": "Composite AI chat composer with attachments, mode switches, and send button"
         }
       ]
     },
@@ -841,17 +909,20 @@
     "dataAttributes": [
       {
         "attr": "data-active",
-        "desc": "当前选中的分段项"
+        "desc": "当前选中的分段项",
+        "descEn": "Present on the active segment item"
       },
       {
         "attr": "data-disabled",
-        "desc": "禁用状态的分段项"
+        "desc": "禁用状态的分段项",
+        "descEn": "Present when the segment item is disabled"
       }
     ],
     "cssVars": [
       "--active-tab-left",
       "--active-tab-width"
     ],
+    "descriptionEn": "Pill-shaped switcher for selecting one option from a small set.",
     "baseUiUrl": "https://base-ui.com/react/components/tabs",
     "dependencies": [
       "@base-ui/react",
@@ -865,38 +936,48 @@
         "2–5 个互斥视图、周期或筛选条件的即时切换（如 日 / 周 / 月）",
         "作为工具栏或卡片头部的紧凑状态切换器"
       ],
+      "whenToUseEn": [
+        "Instant switching between 2–5 mutually exclusive views, ranges, or filters (e.g. Day / Week / Month)",
+        "Compact mode switcher for toolbars or card headers"
+      ],
       "alternatives": [
         {
           "slug": "tabs",
           "title": "Tabs",
           "cnTitle": "标签页",
-          "when": "每个选项对应一块独立的内容面板（TabPanel）"
+          "when": "每个选项对应一块独立的内容面板（TabPanel）",
+          "whenEn": "When each option owns a dedicated content panel (TabPanel)"
         },
         {
           "slug": "radio-group",
           "title": "RadioGroup",
           "cnTitle": "单选框组",
-          "when": "表单内提交单选值，且选项带多行说明"
+          "when": "表单内提交单选值，且选项带多行说明",
+          "whenEn": "Form submission choices with multi-line descriptions"
         },
         {
           "slug": "select",
           "title": "Select",
           "cnTitle": "下拉选择",
-          "when": "选项超过 5 个或文字较长，放不下横排胶囊"
+          "when": "选项超过 5 个或文字较长，放不下横排胶囊",
+          "whenEn": "More than 5 options or long labels that do not fit in a horizontal pill bar"
         }
       ],
       "accessibility": {
         "keys": [
           {
             "key": "← / →",
-            "desc": "在相邻分段间移动焦点并切换"
+            "desc": "在相邻分段间移动焦点并切换",
+            "descEn": "Move focus and switch between adjacent segments"
           },
           {
             "key": "Home / End",
-            "desc": "跳到首尾分段"
+            "desc": "跳到首尾分段",
+            "descEn": "Jump to the first or last segment"
           }
         ],
-        "reducedMotion": "系统开启减动效时自动取消过渡与脉冲动画"
+        "reducedMotion": "系统开启减动效时自动取消过渡与脉冲动画",
+        "reducedMotionEn": "Automatically disables transitions and pulse animations when reduced motion is enabled"
       }
     },
     "api": {
@@ -1026,14 +1107,17 @@
     "dataAttributes": [
       {
         "attr": "data-variant",
-        "desc": "动效方式（pulse | shimmer）"
+        "desc": "动效方式（pulse | shimmer）",
+        "descEn": "Animation style (pulse | shimmer)"
       },
       {
         "attr": "data-shape",
-        "desc": "形状圆角（pill | box | circle | tile）"
+        "desc": "形状圆角（pill | box | circle | tile）",
+        "descEn": "Border radius shape (pill | box | circle | tile)"
       }
     ],
     "cssVars": [],
+    "descriptionEn": "Loading placeholder block that adapts to the surrounding card tone.",
     "baseUiUrl": null,
     "dependencies": [
       "cn"
@@ -1048,22 +1132,29 @@
         "已知目标布局结构的异步加载占位，减少内容到达后的抖动",
         "放在任意柔彩或深色 Tile 内自动适配占位底色"
       ],
+      "whenToUseEn": [
+        "Async loading placeholder matching a known layout to prevent layout shift",
+        "Automatically adapts placeholder tone inside any pastel or dark Tile"
+      ],
       "alternatives": [
         {
           "slug": "progress",
           "title": "Progress",
           "cnTitle": "进度条",
-          "when": "可量化完成百分比的任务（上传、导入、导出）"
+          "when": "可量化完成百分比的任务（上传、导入、导出）",
+          "whenEn": "Tasks with measurable completion percentage (upload, import, export)"
         },
         {
           "slug": "empty-state",
           "title": "EmptyState",
           "cnTitle": "空状态",
-          "when": "加载已完成但结果为空"
+          "when": "加载已完成但结果为空",
+          "whenEn": "Loading has finished and returned no results"
         }
       ],
       "accessibility": {
-        "reducedMotion": "开启减动效时关闭 shimmer / pulse 闪烁，保持静态占位块"
+        "reducedMotion": "开启减动效时关闭 shimmer / pulse 闪烁，保持静态占位块",
+        "reducedMotionEn": "Disables shimmer/pulse animations and renders static blocks when reduced motion is enabled"
       }
     },
     "api": {
@@ -1146,16 +1237,19 @@
     "dataAttributes": [
       {
         "attr": "data-size",
-        "desc": "尺寸（sm | md | lg）"
+        "desc": "尺寸（sm | md | lg）",
+        "descEn": "Size preset (sm | md | lg)"
       },
       {
         "attr": "data-surface",
-        "desc": "底面（transparent | soft）"
+        "desc": "底面（transparent | soft）",
+        "descEn": "Surface background (transparent | soft)"
       }
     ],
     "cssVars": [
       "--radius-inner"
     ],
+    "descriptionEn": "Placeholder view with prompt and actions for empty lists, tables, or chats.",
     "baseUiUrl": null,
     "dependencies": [
       "cn"
@@ -1172,18 +1266,24 @@
         "列表、表格、搜索结果或对话无内容时的占位提示与下一步操作",
         "统一替代手写的居中空态块"
       ],
+      "whenToUseEn": [
+        "Placeholder message and next-step actions when lists, tables, searches, or chats are empty",
+        "Consistent replacement for ad-hoc centered empty blocks"
+      ],
       "alternatives": [
         {
           "slug": "alert",
           "title": "Alert",
           "cnTitle": "提示横幅",
-          "when": "页面已有主内容，只需顶部提示警告或错误信息"
+          "when": "页面已有主内容，只需顶部提示警告或错误信息",
+          "whenEn": "Top-level warning or error notice when primary page content is still present"
         },
         {
           "slug": "skeleton",
           "title": "Skeleton",
           "cnTitle": "骨架屏",
-          "when": "数据仍在加载中，尚未确定为空"
+          "when": "数据仍在加载中，尚未确定为空",
+          "whenEn": "Data is still loading and not yet confirmed empty"
         }
       ]
     },
@@ -1289,16 +1389,19 @@
     "dataAttributes": [
       {
         "attr": "data-variant",
-        "desc": "外观（soft | raised | ghost）"
+        "desc": "外观（soft | raised | ghost）",
+        "descEn": "Visual style (soft | raised | ghost)"
       },
       {
         "attr": "data-size",
-        "desc": "尺寸（sm | md）"
+        "desc": "尺寸（sm | md）",
+        "descEn": "Size preset (sm | md)"
       }
     ],
     "cssVars": [
       "--glaze-shadow-subtle"
     ],
+    "descriptionEn": "Keycap label for displaying keyboard keys and shortcut combinations.",
     "baseUiUrl": null,
     "dependencies": [
       "cn"
@@ -1370,10 +1473,12 @@
     "dataAttributes": [
       {
         "attr": "data-trend",
-        "desc": "变化方向（up | down | flat）"
+        "desc": "变化方向（up | down | flat）",
+        "descEn": "Direction of change (up | down | flat)"
       }
     ],
     "cssVars": [],
+    "descriptionEn": "Tabular numeric display that smoothly animates value transitions.",
     "baseUiUrl": null,
     "dependencies": [
       "cn",
@@ -1387,16 +1492,22 @@
         "实时看板、价格、计数器或 KPI 数值变化时的平滑数字过渡",
         "自动按当前值推断小数位数并保持等宽不抖动"
       ],
+      "whenToUseEn": [
+        "Smooth rolling digit transitions for live dashboards, prices, counters, and KPI values",
+        "Infers decimal precision automatically with tabular numerals to avoid jitter"
+      ],
       "alternatives": [
         {
           "slug": "count-badge",
           "title": "CountBadge",
           "cnTitle": "数字角标",
-          "when": "导航或标签旁的小号静态角标数"
+          "when": "导航或标签旁的小号静态角标数",
+          "whenEn": "Small static numeric badges next to nav items or tabs"
         }
       ],
       "accessibility": {
-        "reducedMotion": "useReducedMotion 开启时直接跳到目标数值，不做中间帧插值"
+        "reducedMotion": "useReducedMotion 开启时直接跳到目标数值，不做中间帧插值",
+        "reducedMotionEn": "Jumps directly to the target value without interpolation when useReducedMotion is active"
       }
     },
     "api": {
@@ -1488,14 +1599,17 @@
     "dataAttributes": [
       {
         "attr": "data-layout",
-        "desc": "布局方式（list | grid）"
+        "desc": "布局方式（list | grid）",
+        "descEn": "Layout mode (list | grid)"
       },
       {
         "attr": "data-revealed",
-        "desc": "脱敏密钥已展开显示"
+        "desc": "脱敏密钥已展开显示",
+        "descEn": "Present when a masked secret is revealed"
       }
     ],
     "cssVars": [],
+    "descriptionEn": "Key-value property list with copy support and masked secret reveal.",
     "baseUiUrl": null,
     "dependencies": [
       "@phosphor-icons/react",
@@ -1512,18 +1626,24 @@
         "展示对象详情、工单属性、环境配置或含密钥的只读键值对",
         "内置复制与脱敏密钥显隐（KeyValueSecret）"
       ],
+      "whenToUseEn": [
+        "Read-only property lists for object details, ticket metadata, environment configs, or secrets",
+        "Built-in copy action and masked secret reveal (KeyValueSecret)"
+      ],
       "alternatives": [
         {
           "slug": "table",
           "title": "Table",
           "cnTitle": "表格",
-          "when": "展示多行同构记录的二维对比"
+          "when": "展示多行同构记录的二维对比",
+          "whenEn": "Comparing multiple homogeneous records across rows and columns"
         },
         {
           "slug": "json-viewer",
           "title": "JsonViewer",
           "cnTitle": "JSON 查看器",
-          "when": "展示嵌套层级未知的原始 JSON 载荷"
+          "when": "展示嵌套层级未知的原始 JSON 载荷",
+          "whenEn": "Inspecting raw JSON payloads with arbitrary nesting depth"
         }
       ]
     },
@@ -1631,10 +1751,12 @@
     "dataAttributes": [
       {
         "attr": "data-surface",
-        "desc": "底面（soft | white）"
+        "desc": "底面（soft | white）",
+        "descEn": "Surface background (soft | white)"
       }
     ],
     "cssVars": [],
+    "descriptionEn": "Structured JSON viewer with syntax coloring, collapse counts, and JSONPath copy.",
     "baseUiUrl": null,
     "dependencies": [
       "@phosphor-icons/react",
@@ -1649,18 +1771,24 @@
         "调试面板、Webhook 载荷、API 响应或工具调用原始参数查看",
         "需要按节点折叠与复制 JSONPath"
       ],
+      "whenToUseEn": [
+        "Inspecting webhook payloads, API responses, debug panels, or raw tool-call arguments",
+        "Collapsible tree nodes with one-click JSONPath copy"
+      ],
       "alternatives": [
         {
           "slug": "key-value-list",
           "title": "KeyValueList",
           "cnTitle": "属性列表",
-          "when": "扁平、面向业务用户的属性列表"
+          "when": "扁平、面向业务用户的属性列表",
+          "whenEn": "Flat, user-facing property lists"
         },
         {
           "slug": "ai-code-block",
           "title": "AiCodeBlock",
           "cnTitle": "代码块与终端",
-          "when": "展示整段源码或命令行输出"
+          "when": "展示整段源码或命令行输出",
+          "whenEn": "Full source code snippets or CLI output"
         }
       ]
     },
@@ -1725,24 +1853,29 @@
     "dataAttributes": [
       {
         "attr": "data-variant",
-        "desc": "当前样式"
+        "desc": "当前样式",
+        "descEn": "Current button variant"
       },
       {
         "attr": "data-size",
-        "desc": "当前尺寸（sm | md | lg | icon）"
+        "desc": "当前尺寸（sm | md | lg | icon）",
+        "descEn": "Current button size (sm | md | lg | icon)"
       },
       {
         "attr": "data-disabled",
-        "desc": "按钮处于禁用态时添加"
+        "desc": "按钮处于禁用态时添加",
+        "descEn": "Present when the button is disabled"
       },
       {
         "attr": "data-popup-open",
-        "desc": "当按钮作为浮层触发器且浮层打开时添加"
+        "desc": "当按钮作为浮层触发器且浮层打开时添加",
+        "descEn": "Present when the button triggers an open popup"
       }
     ],
     "cssVars": [
       "--glaze-dur-fast"
     ],
+    "descriptionEn": "Pill-shaped button in 7 variants with ButtonGroup composition.",
     "baseUiUrl": "https://base-ui.com/react/components/button",
     "dependencies": [
       "@base-ui/react",
@@ -1758,34 +1891,43 @@
         "触发页面动作、表单提交或打开浮层",
         "相邻一组关联操作用 ButtonGroup 拼接"
       ],
+      "whenToUseEn": [
+        "Trigger page actions, submit forms, or open overlays",
+        "Join adjacent related actions with ButtonGroup"
+      ],
       "alternatives": [
         {
           "slug": "hold-button",
           "title": "HoldButton",
           "cnTitle": "长按确认按钮",
-          "when": "高风险不可逆操作（删除生产库、重置密钥），需长按防误触"
+          "when": "高风险不可逆操作（删除生产库、重置密钥），需长按防误触",
+          "whenEn": "High-risk irreversible actions (drop prod DB, reset keys) requiring hold-to-confirm"
         },
         {
           "slug": "copy-button",
           "title": "CopyButton",
           "cnTitle": "复制按钮",
-          "when": "一键复制文本并带已复制反馈"
+          "when": "一键复制文本并带已复制反馈",
+          "whenEn": "One-click text copy with built-in copied feedback"
         },
         {
           "slug": "toggle",
           "title": "Toggle",
           "cnTitle": "切换按钮",
-          "when": "按钮需要保持按下/抬起两种切换状态"
+          "when": "按钮需要保持按下/抬起两种切换状态",
+          "whenEn": "Buttons that persist pressed/unpressed state"
         }
       ],
       "accessibility": {
         "keys": [
           {
             "key": "Enter / Space",
-            "desc": "触发按钮点击"
+            "desc": "触发按钮点击",
+            "descEn": "Activate the button"
           }
         ],
-        "reducedMotion": "系统开启减动效时自动取消过渡与脉冲动画"
+        "reducedMotion": "系统开启减动效时自动取消过渡与脉冲动画",
+        "reducedMotionEn": "Automatically disables transitions and pulse animations when reduced motion is enabled"
       }
     },
     "api": {
@@ -1885,22 +2027,27 @@
     "dataAttributes": [
       {
         "attr": "data-disabled",
-        "desc": "输入框禁用态"
+        "desc": "输入框禁用态",
+        "descEn": "Present when the input is disabled"
       },
       {
         "attr": "data-focused",
-        "desc": "获得焦点时添加"
+        "desc": "获得焦点时添加",
+        "descEn": "Present when the input is focused"
       },
       {
         "attr": "data-invalid",
-        "desc": "在 Field 校验失败时添加"
+        "desc": "在 Field 校验失败时添加",
+        "descEn": "Present when validation fails inside a Field"
       },
       {
         "attr": "data-align",
-        "desc": "InputGroupAddon 的位置（inline-start | inline-end）"
+        "desc": "InputGroupAddon 的位置（inline-start | inline-end）",
+        "descEn": "Alignment of InputGroupAddon (inline-start | inline-end)"
       }
     ],
     "cssVars": [],
+    "descriptionEn": "Single-line text input with optional leading and trailing addons.",
     "baseUiUrl": "https://base-ui.com/react/components/input",
     "dependencies": [
       "@base-ui/react",
@@ -1914,30 +2061,37 @@
       "whenToUse": [
         "单行文本、邮箱、搜索词或带前后缀的输入（InputGroup）"
       ],
+      "whenToUseEn": [
+        "Single-line text, email, search queries, or prefix/suffix compositions (InputGroup)"
+      ],
       "alternatives": [
         {
           "slug": "textarea",
           "title": "Textarea",
           "cnTitle": "多行输入框",
-          "when": "多行备注、长描述或需要换行"
+          "when": "多行备注、长描述或需要换行",
+          "whenEn": "Multi-line notes, long descriptions, or text requiring line breaks"
         },
         {
           "slug": "number-field",
           "title": "NumberField",
           "cnTitle": "数字输入框",
-          "when": "带上下限、步长或加减步进的数值输入"
+          "when": "带上下限、步长或加减步进的数值输入",
+          "whenEn": "Numeric values with min/max bounds, steps, or increment/decrement buttons"
         },
         {
           "slug": "inline-edit",
           "title": "InlineEdit",
           "cnTitle": "行内编辑",
-          "when": "阅读态展示文本，点击后原地进入编辑"
+          "when": "阅读态展示文本，点击后原地进入编辑",
+          "whenEn": "Read-first text that switches to inline editing on click"
         },
         {
           "slug": "autocomplete",
           "title": "Autocomplete",
           "cnTitle": "自动补全",
-          "when": "允许自由输入同时给出联想建议"
+          "when": "允许自由输入同时给出联想建议",
+          "whenEn": "Free-text input with live dropdown suggestions"
         }
       ]
     },
@@ -2074,14 +2228,17 @@
     "dataAttributes": [
       {
         "attr": "data-disabled",
-        "desc": "禁用态"
+        "desc": "禁用态",
+        "descEn": "Present when disabled"
       },
       {
         "attr": "data-scrubbing",
-        "desc": "正在通过指针拖动调节数值"
+        "desc": "正在通过指针拖动调节数值",
+        "descEn": "Present while dragging the scrub area to adjust the value"
       }
     ],
     "cssVars": [],
+    "descriptionEn": "Numeric input with increment/decrement controls, bounds, and unit labels.",
     "baseUiUrl": "https://base-ui.com/react/components/number-field",
     "dependencies": [
       "@base-ui/react",
@@ -2097,33 +2254,42 @@
         "数量、配额、阈值或金额等有步长与边界约束的数值输入",
         "需要键盘上下键微调、加减按钮或指针拖动调值（ScrubArea）"
       ],
+      "whenToUseEn": [
+        "Numeric inputs with step and boundary constraints such as quantities, quotas, thresholds, or amounts",
+        "Supports arrow-key stepping, +/- buttons, and pointer scrubbing (ScrubArea)"
+      ],
       "alternatives": [
         {
           "slug": "slider",
           "title": "Slider",
           "cnTitle": "滑块",
-          "when": "关注相对区间拖动，不要求逐位精确输入"
+          "when": "关注相对区间拖动，不要求逐位精确输入",
+          "whenEn": "Dragging within a relative range without digit-by-digit precision"
         },
         {
           "slug": "input",
           "title": "Input",
           "cnTitle": "输入框",
-          "when": "手机号、邮编、卡号等只是数字字符的文本"
+          "when": "手机号、邮编、卡号等只是数字字符的文本",
+          "whenEn": "Digit strings like phone numbers, postal codes, or card numbers"
         }
       ],
       "accessibility": {
         "keys": [
           {
             "key": "↑ / ↓",
-            "desc": "按步长增减数值"
+            "desc": "按步长增减数值",
+            "descEn": "Increment or decrement by step"
           },
           {
             "key": "PageUp / PageDown",
-            "desc": "按大步长快速增减"
+            "desc": "按大步长快速增减",
+            "descEn": "Increment or decrement by large step"
           },
           {
             "key": "Home / End",
-            "desc": "跳到最小值 / 最大值"
+            "desc": "跳到最小值 / 最大值",
+            "descEn": "Jump to minimum or maximum value"
           }
         ]
       }
@@ -2246,14 +2412,17 @@
     "dataAttributes": [
       {
         "attr": "data-filled",
-        "desc": "该槽位已输入字符"
+        "desc": "该槽位已输入字符",
+        "descEn": "Present when the slot contains a character"
       },
       {
         "attr": "data-focused",
-        "desc": "该槽位处于聚焦激活态"
+        "desc": "该槽位处于聚焦激活态",
+        "descEn": "Present when the slot is focused"
       }
     ],
     "cssVars": [],
+    "descriptionEn": "Segmented verification code input with paste support.",
     "baseUiUrl": "https://base-ui.com/react/components/otp-field",
     "dependencies": [
       "@base-ui/react",
@@ -2266,27 +2435,34 @@
       "whenToUse": [
         "短信验证码、TOTP 动态口令、邀请码等固定位数的分格输入"
       ],
+      "whenToUseEn": [
+        "Fixed-length segmented entry for SMS codes, TOTP passcodes, or invite codes"
+      ],
       "alternatives": [
         {
           "slug": "input",
           "title": "Input",
           "cnTitle": "输入框",
-          "when": "长度不固定或普通密码输入"
+          "when": "长度不固定或普通密码输入",
+          "whenEn": "Variable-length text or standard passwords"
         }
       ],
       "accessibility": {
         "keys": [
           {
             "key": "← / →",
-            "desc": "在输入格间移动光标"
+            "desc": "在输入格间移动光标",
+            "descEn": "Move cursor between input slots"
           },
           {
             "key": "Backspace",
-            "desc": "清空当前格并回退上一格"
+            "desc": "清空当前格并回退上一格",
+            "descEn": "Clear current slot and move back one slot"
           },
           {
             "key": "⌘V / Ctrl+V",
-            "desc": "整段粘贴自动分发到各格"
+            "desc": "整段粘贴自动分发到各格",
+            "descEn": "Paste and distribute a full code across slots"
           }
         ]
       }
@@ -2343,22 +2519,27 @@
     "dataAttributes": [
       {
         "attr": "data-checked",
-        "desc": "已选中状态"
+        "desc": "已选中状态",
+        "descEn": "Present when checked"
       },
       {
         "attr": "data-unchecked",
-        "desc": "未选中状态"
+        "desc": "未选中状态",
+        "descEn": "Present when unchecked"
       },
       {
         "attr": "data-indeterminate",
-        "desc": "半选状态"
+        "desc": "半选状态",
+        "descEn": "Present when indeterminate"
       },
       {
         "attr": "data-disabled",
-        "desc": "禁用状态"
+        "desc": "禁用状态",
+        "descEn": "Present when disabled"
       }
     ],
     "cssVars": [],
+    "descriptionEn": "Checkbox control with indeterminate state support.",
     "baseUiUrl": "https://base-ui.com/react/components/checkbox",
     "dependencies": [
       "@base-ui/react",
@@ -2373,31 +2554,39 @@
         "表单里的单条勾选（同意条款）或表格/列表的多选行",
         "父子级联需要半选（indeterminate）状态"
       ],
+      "whenToUseEn": [
+        "Single form opt-ins (accept terms) or multi-row selection in tables and lists",
+        "Parent-child hierarchies requiring an indeterminate state"
+      ],
       "alternatives": [
         {
           "slug": "switch",
           "title": "Switch",
           "cnTitle": "开关",
-          "when": "拨动后立即生效的系统设置开关"
+          "when": "拨动后立即生效的系统设置开关",
+          "whenEn": "System settings that take effect immediately"
         },
         {
           "slug": "checkbox-group",
           "title": "CheckboxGroup",
           "cnTitle": "复选框组",
-          "when": "一组关联多选项需要统一状态与全选联动"
+          "when": "一组关联多选项需要统一状态与全选联动",
+          "whenEn": "Related multi-select options with shared state and select-all syncing"
         },
         {
           "slug": "radio-group",
           "title": "RadioGroup",
           "cnTitle": "单选框组",
-          "when": "只能从多个选项里选一个"
+          "when": "只能从多个选项里选一个",
+          "whenEn": "Choosing exactly one option from a set"
         }
       ],
       "accessibility": {
         "keys": [
           {
             "key": "Space",
-            "desc": "切换选中 / 未选中状态"
+            "desc": "切换选中 / 未选中状态",
+            "descEn": "Toggle checked / unchecked state"
           }
         ]
       }
@@ -2439,10 +2628,12 @@
     "dataAttributes": [
       {
         "attr": "data-disabled",
-        "desc": "整组禁用状态"
+        "desc": "整组禁用状态",
+        "descEn": "Present when the entire group is disabled"
       }
     ],
     "cssVars": [],
+    "descriptionEn": "Group of checkboxes with select-all support.",
     "baseUiUrl": "https://base-ui.com/react/components/checkbox-group",
     "dependencies": [
       "@base-ui/react",
@@ -2453,18 +2644,23 @@
       "whenToUse": [
         "多个可同时勾选的偏好、权限或筛选项，含父级全选/半选联动"
       ],
+      "whenToUseEn": [
+        "Multiple simultaneously selectable preferences, permissions, or filters with select-all / indeterminate support"
+      ],
       "alternatives": [
         {
           "slug": "radio-group",
           "title": "RadioGroup",
           "cnTitle": "单选框组",
-          "when": "选项之间互斥，仅能选一项"
+          "when": "选项之间互斥，仅能选一项",
+          "whenEn": "Mutually exclusive choices where only one can be selected"
         },
         {
           "slug": "combobox",
           "title": "Combobox",
           "cnTitle": "可搜索下拉",
-          "when": "多选项超过 8 个，需要搜索过滤或标签收纳"
+          "when": "多选项超过 8 个，需要搜索过滤或标签收纳",
+          "whenEn": "More than 8 options needing search filtering or tag chips"
         }
       ]
     },
@@ -2500,18 +2696,22 @@
     "dataAttributes": [
       {
         "attr": "data-checked",
-        "desc": "选中状态"
+        "desc": "选中状态",
+        "descEn": "Present when selected"
       },
       {
         "attr": "data-unchecked",
-        "desc": "未选中状态"
+        "desc": "未选中状态",
+        "descEn": "Present when unselected"
       },
       {
         "attr": "data-disabled",
-        "desc": "禁用状态"
+        "desc": "禁用状态",
+        "descEn": "Present when disabled"
       }
     ],
     "cssVars": [],
+    "descriptionEn": "Radio option used inside a RadioGroup.",
     "baseUiUrl": "https://base-ui.com/react/components/radio",
     "dependencies": [
       "@base-ui/react",
@@ -2558,10 +2758,12 @@
     "dataAttributes": [
       {
         "attr": "data-disabled",
-        "desc": "整组禁用状态"
+        "desc": "整组禁用状态",
+        "descEn": "Present when the entire group is disabled"
       }
     ],
     "cssVars": [],
+    "descriptionEn": "Group of mutually exclusive radio options.",
     "baseUiUrl": "https://base-ui.com/react/components/radio-group",
     "dependencies": [
       "@base-ui/react",
@@ -2572,35 +2774,43 @@
       "whenToUse": [
         "2–6 个互斥表单选项，希望全部平铺可见并可附带说明"
       ],
+      "whenToUseEn": [
+        "2–6 mutually exclusive form options that should remain visible with optional descriptions"
+      ],
       "alternatives": [
         {
           "slug": "select",
           "title": "Select",
           "cnTitle": "下拉选择",
-          "when": "选项超过 6 个，需要收进下拉列表节省空间"
+          "when": "选项超过 6 个，需要收进下拉列表节省空间",
+          "whenEn": "More than 6 options that should collapse into a dropdown"
         },
         {
           "slug": "segmented-control",
           "title": "SegmentedControl",
           "cnTitle": "分段选择",
-          "when": "工具栏或卡片头部的紧凑即时切换"
+          "when": "工具栏或卡片头部的紧凑即时切换",
+          "whenEn": "Compact instant switching in toolbars or card headers"
         },
         {
           "slug": "checkbox-group",
           "title": "CheckboxGroup",
           "cnTitle": "复选框组",
-          "when": "允许同时勾选多项"
+          "when": "允许同时勾选多项",
+          "whenEn": "Allowing multiple options to be checked at once"
         }
       ],
       "accessibility": {
         "keys": [
           {
             "key": "↑ / ↓ / ← / →",
-            "desc": "在组内切换单选项"
+            "desc": "在组内切换单选项",
+            "descEn": "Move between radio options in the group"
           },
           {
             "key": "Space",
-            "desc": "选中当前聚焦项"
+            "desc": "选中当前聚焦项",
+            "descEn": "Select the focused option"
           }
         ]
       }
@@ -2636,6 +2846,7 @@
       "--glaze-raised",
       "--glaze-shadow-subtle"
     ],
+    "descriptionEn": "Control for switching between light, dark, and system themes.",
     "baseUiUrl": null,
     "dependencies": [
       "@phosphor-icons/react",
@@ -2708,21 +2919,25 @@
     "dataAttributes": [
       {
         "attr": "data-checked",
-        "desc": "开启状态"
+        "desc": "开启状态",
+        "descEn": "Present when turned on"
       },
       {
         "attr": "data-unchecked",
-        "desc": "关闭状态"
+        "desc": "关闭状态",
+        "descEn": "Present when turned off"
       },
       {
         "attr": "data-disabled",
-        "desc": "禁用状态"
+        "desc": "禁用状态",
+        "descEn": "Present when disabled"
       }
     ],
     "cssVars": [
       "--switch-active-bg",
       "--switch-thumb-on"
     ],
+    "descriptionEn": "Toggle switch with customizable accent hues.",
     "baseUiUrl": "https://base-ui.com/react/components/switch",
     "dependencies": [
       "@base-ui/react",
@@ -2736,28 +2951,35 @@
       "whenToUse": [
         "即时生效的二态设置（通知开关、暗色模式、功能启用）"
       ],
+      "whenToUseEn": [
+        "Immediate binary settings (notifications, dark mode, feature toggles)"
+      ],
       "alternatives": [
         {
           "slug": "checkbox",
           "title": "Checkbox",
           "cnTitle": "复选框",
-          "when": "需点击「保存/提交」才生效，或用于列表多选"
+          "when": "需点击「保存/提交」才生效，或用于列表多选",
+          "whenEn": "Changes that require clicking Save/Submit, or multi-selecting list rows"
         },
         {
           "slug": "toggle",
           "title": "Toggle",
           "cnTitle": "切换按钮",
-          "when": "工具栏里的图标/文字状态按钮（加粗、置顶）"
+          "when": "工具栏里的图标/文字状态按钮（加粗、置顶）",
+          "whenEn": "Toolbar icon or label toggle buttons (bold, pin)"
         }
       ],
       "accessibility": {
         "keys": [
           {
             "key": "Space / Enter",
-            "desc": "切换开关状态"
+            "desc": "切换开关状态",
+            "descEn": "Toggle switch state"
           }
         ],
-        "reducedMotion": "系统开启减动效时自动取消过渡与脉冲动画"
+        "reducedMotion": "系统开启减动效时自动取消过渡与脉冲动画",
+        "reducedMotionEn": "Automatically disables transitions and pulse animations when reduced motion is enabled"
       }
     },
     "api": {
@@ -2820,16 +3042,19 @@
     "dataAttributes": [
       {
         "attr": "data-dragging",
-        "desc": "正在拖拽滑块"
+        "desc": "正在拖拽滑块",
+        "descEn": "Present while dragging the thumb"
       },
       {
         "attr": "data-disabled",
-        "desc": "禁用状态"
+        "desc": "禁用状态",
+        "descEn": "Present when disabled"
       }
     ],
     "cssVars": [
       "--slider-accent"
     ],
+    "descriptionEn": "Single-value or range slider control.",
     "baseUiUrl": "https://base-ui.com/react/components/slider",
     "dependencies": [
       "@base-ui/react",
@@ -2844,33 +3069,42 @@
         "在连续范围或刻度点（SliderMarks）内直观调节音量、预算、温度、阈值",
         "支持单点或双滑块区间选择"
       ],
+      "whenToUseEn": [
+        "Adjusting volume, budget, temperature, or thresholds along a continuous range or marked ticks (SliderMarks)",
+        "Supports single-value and dual-thumb range selection"
+      ],
       "alternatives": [
         {
           "slug": "number-field",
           "title": "NumberField",
           "cnTitle": "数字输入框",
-          "when": "需要精确输入具体数值或大范围数值"
+          "when": "需要精确输入具体数值或大范围数值",
+          "whenEn": "Exact numeric entry or very wide numeric ranges"
         },
         {
           "slug": "rating",
           "title": "Rating",
           "cnTitle": "星级评分",
-          "when": "离散的 1–5 星评分"
+          "when": "离散的 1–5 星评分",
+          "whenEn": "Discrete 1–5 star ratings"
         }
       ],
       "accessibility": {
         "keys": [
           {
             "key": "← / → / ↑ / ↓",
-            "desc": "按步长调节滑块值"
+            "desc": "按步长调节滑块值",
+            "descEn": "Adjust slider value by step"
           },
           {
             "key": "PageUp / PageDown",
-            "desc": "按大步长调节"
+            "desc": "按大步长调节",
+            "descEn": "Adjust by large step"
           },
           {
             "key": "Home / End",
-            "desc": "跳到范围最小值 / 最大值"
+            "desc": "跳到范围最小值 / 最大值",
+            "descEn": "Jump to range minimum or maximum"
           }
         ]
       }
@@ -2970,14 +3204,17 @@
     "dataAttributes": [
       {
         "attr": "data-pressed",
-        "desc": "按钮处于激活按下态"
+        "desc": "按钮处于激活按下态",
+        "descEn": "Present when the toggle is pressed"
       },
       {
         "attr": "data-disabled",
-        "desc": "禁用状态"
+        "desc": "禁用状态",
+        "descEn": "Present when disabled"
       }
     ],
     "cssVars": [],
+    "descriptionEn": "Two-state pressable button for actions like bold, favorite, or pin.",
     "baseUiUrl": "https://base-ui.com/react/components/toggle",
     "dependencies": [
       "@base-ui/react",
@@ -2991,31 +3228,38 @@
       "whenToUse": [
         "工具栏或卡片内的独立二态切换按钮（收藏、静音、筛选启用）"
       ],
+      "whenToUseEn": [
+        "Standalone two-state button inside toolbars or cards (favorite, mute, filter active)"
+      ],
       "alternatives": [
         {
           "slug": "switch",
           "title": "Switch",
           "cnTitle": "开关",
-          "when": "设置页里的开启/关闭滑块"
+          "when": "设置页里的开启/关闭滑块",
+          "whenEn": "On/off sliders in settings pages"
         },
         {
           "slug": "toggle-group",
           "title": "ToggleGroup",
           "cnTitle": "切换按钮组",
-          "when": "多个切换按钮组成一组（如对齐方式、格式开关）"
+          "when": "多个切换按钮组成一组（如对齐方式、格式开关）",
+          "whenEn": "Multiple related toggle buttons grouped together (alignment, text formatting)"
         },
         {
           "slug": "button",
           "title": "Button",
           "cnTitle": "按钮",
-          "when": "一次性触发动作，不需要持久按下态"
+          "when": "一次性触发动作，不需要持久按下态",
+          "whenEn": "One-shot actions without a persistent pressed state"
         }
       ],
       "accessibility": {
         "keys": [
           {
             "key": "Space / Enter",
-            "desc": "切换按下 / 抬起状态"
+            "desc": "切换按下 / 抬起状态",
+            "descEn": "Toggle pressed / unpressed state"
           }
         ]
       }
@@ -3067,10 +3311,12 @@
     "dataAttributes": [
       {
         "attr": "data-multiple",
-        "desc": "允许同时选中多项"
+        "desc": "允许同时选中多项",
+        "descEn": "Present when multiple items can be pressed simultaneously"
       }
     ],
     "cssVars": [],
+    "descriptionEn": "Group of toggle buttons supporting single or multiple selection.",
     "baseUiUrl": "https://base-ui.com/react/components/toggle-group",
     "dependencies": [
       "@base-ui/react",
@@ -3084,29 +3330,36 @@
       "whenToUse": [
         "工具栏里一组紧密排列的图标或短文字切换（左/中/右对齐、粗体/斜体/下划线）"
       ],
+      "whenToUseEn": [
+        "Closely grouped toolbar icon or short-label toggles (left/center/right align, bold/italic/underline)"
+      ],
       "alternatives": [
         {
           "slug": "segmented-control",
           "title": "SegmentedControl",
           "cnTitle": "分段选择",
-          "when": "带胶囊滑块的单选视图切换"
+          "when": "带胶囊滑块的单选视图切换",
+          "whenEn": "Single-select view switcher with a sliding pill indicator"
         },
         {
           "slug": "checkbox-group",
           "title": "CheckboxGroup",
           "cnTitle": "复选框组",
-          "when": "表单里的文字多选列表"
+          "when": "表单里的文字多选列表",
+          "whenEn": "Multi-select text list inside a form"
         }
       ],
       "accessibility": {
         "keys": [
           {
             "key": "← / →",
-            "desc": "在组内按钮间移动焦点"
+            "desc": "在组内按钮间移动焦点",
+            "descEn": "Move focus between buttons in the group"
           },
           {
             "key": "Space / Enter",
-            "desc": "切换当前项状态"
+            "desc": "切换当前项状态",
+            "descEn": "Toggle the focused item"
           }
         ]
       }
@@ -3163,22 +3416,27 @@
     "dataAttributes": [
       {
         "attr": "data-invalid",
-        "desc": "字段校验未通过"
+        "desc": "字段校验未通过",
+        "descEn": "Present when field validation fails"
       },
       {
         "attr": "data-valid",
-        "desc": "字段校验通过"
+        "desc": "字段校验通过",
+        "descEn": "Present when field validation passes"
       },
       {
         "attr": "data-dirty",
-        "desc": "字段值已变更"
+        "desc": "字段值已变更",
+        "descEn": "Present when the field value has changed"
       },
       {
         "attr": "data-touched",
-        "desc": "字段已失焦触碰"
+        "desc": "字段已失焦触碰",
+        "descEn": "Present when the field has been blurred"
       }
     ],
     "cssVars": [],
+    "descriptionEn": "Composes a label, control, description, and validation message.",
     "baseUiUrl": "https://base-ui.com/react/components/field",
     "dependencies": [
       "@base-ui/react",
@@ -3270,12 +3528,14 @@
     "dataAttributes": [
       {
         "attr": "data-disabled",
-        "desc": "整组禁用态"
+        "desc": "整组禁用态",
+        "descEn": "Present when the fieldset is disabled"
       }
     ],
     "cssVars": [
       "--radius-inner"
     ],
+    "descriptionEn": "Grouped form fields with a shared legend.",
     "baseUiUrl": "https://base-ui.com/react/components/fieldset",
     "dependencies": [
       "@base-ui/react",
@@ -3334,30 +3594,37 @@
     "dataAttributes": [
       {
         "attr": "data-invalid",
-        "desc": "字段校验未通过（自动同步至 FormItem、FormLabel 与 FormControl 子控件）"
+        "desc": "字段校验未通过（自动同步至 FormItem、FormLabel 与 FormControl 子控件）",
+        "descEn": "Present when validation fails (synced to FormItem, FormLabel, and FormControl children)"
       },
       {
         "attr": "data-valid",
-        "desc": "字段已触碰且校验通过"
+        "desc": "字段已触碰且校验通过",
+        "descEn": "Present when the field is touched and valid"
       },
       {
         "attr": "data-dirty",
-        "desc": "字段值相对默认值已发生变更"
+        "desc": "字段值相对默认值已发生变更",
+        "descEn": "Present when the field value differs from its default"
       },
       {
         "attr": "data-touched",
-        "desc": "字段已被触碰或失焦"
+        "desc": "字段已被触碰或失焦",
+        "descEn": "Present when the field has been touched or blurred"
       },
       {
         "attr": "data-validating",
-        "desc": "异步校验器正在执行"
+        "desc": "异步校验器正在执行",
+        "descEn": "Present while an async validator is running"
       },
       {
         "attr": "data-submitting",
-        "desc": "FormSubmit 处于异步提交进行中"
+        "desc": "FormSubmit 处于异步提交进行中",
+        "descEn": "Present on FormSubmit during async submission"
       }
     ],
     "cssVars": [],
+    "descriptionEn": "Form wrapper built on TanStack Form with validation and error feedback.",
     "baseUiUrl": null,
     "dependencies": [
       "@tanstack/react-form",
@@ -3372,12 +3639,16 @@
       "whenToUse": [
         "配合 Field / FieldSet 统一处理表单提交、字段级错误汇总与校验状态"
       ],
+      "whenToUseEn": [
+        "Coordinate form submission, field-level error aggregation, and validation state alongside Field and FieldSet"
+      ],
       "alternatives": [
         {
           "slug": "field",
           "title": "Field",
           "cnTitle": "表单字段",
-          "when": "只需单个带标签与错误提示的控件包装"
+          "when": "只需单个带标签与错误提示的控件包装",
+          "whenEn": "Wrapping a single control with a label and error message"
         }
       ]
     },
@@ -3783,43 +4054,53 @@
     "dataAttributes": [
       {
         "attr": "data-accent",
-        "desc": "当前强调色主题（ink | sky | mint | peach | lilac | rose | lemon | aqua | periwinkle | coral）"
+        "desc": "当前强调色主题（ink | sky | mint | peach | lilac | rose | lemon | aqua | periwinkle | coral）",
+        "descEn": "Accent color theme (ink | sky | mint | peach | lilac | rose | lemon | aqua | periwinkle | coral)"
       },
       {
         "attr": "data-surface",
-        "desc": "外层表面形态（card | soft | embedded）"
+        "desc": "外层表面形态（card | soft | embedded）",
+        "descEn": "Outer surface style (card | soft | embedded)"
       },
       {
         "attr": "data-size",
-        "desc": "日期格子尺寸密度（sm | md | lg）"
+        "desc": "日期格子尺寸密度（sm | md | lg）",
+        "descEn": "Day cell size density (sm | md | lg)"
       },
       {
         "attr": "data-selected-single",
-        "desc": "单选/多选模式下处于选中态的日期按钮"
+        "desc": "单选/多选模式下处于选中态的日期按钮",
+        "descEn": "Present on selected day buttons in single or multiple mode"
       },
       {
         "attr": "data-range-start",
-        "desc": "范围选择起始日期按钮"
+        "desc": "范围选择起始日期按钮",
+        "descEn": "Present on the start date button of a selected range"
       },
       {
         "attr": "data-range-middle",
-        "desc": "范围选择中间连续区间日期按钮"
+        "desc": "范围选择中间连续区间日期按钮",
+        "descEn": "Present on intermediate date buttons within a selected range"
       },
       {
         "attr": "data-range-end",
-        "desc": "范围选择结束日期按钮"
+        "desc": "范围选择结束日期按钮",
+        "descEn": "Present on the end date button of a selected range"
       },
       {
         "attr": "data-today",
-        "desc": "今日高亮标记"
+        "desc": "今日高亮标记",
+        "descEn": "Present on today’s date button"
       },
       {
         "attr": "data-outside",
-        "desc": "属于上月或下月的补齐日期"
+        "desc": "属于上月或下月的补齐日期",
+        "descEn": "Present on leading or trailing days outside the current month"
       },
       {
         "attr": "data-disabled",
-        "desc": "不可选择的禁用日期"
+        "desc": "不可选择的禁用日期",
+        "descEn": "Present on unselectable disabled dates"
       }
     ],
     "cssVars": [
@@ -3832,6 +4113,7 @@
       "--cal-today-ink",
       "--cal-today-dot"
     ],
+    "descriptionEn": "Date calendar supporting single, multiple, and range selection.",
     "baseUiUrl": null,
     "dependencies": [
       "@phosphor-icons/react",
@@ -3848,23 +4130,29 @@
       "whenToUse": [
         "预约页、日程面板或侧栏里需要直接展示月历网格"
       ],
+      "whenToUseEn": [
+        "Always-visible month grid for booking pages, schedule panels, or sidebars"
+      ],
       "alternatives": [
         {
           "slug": "date-picker",
           "title": "DatePicker",
           "cnTitle": "日期选择",
-          "when": "作为表单字段，点击输入框再弹出日历"
+          "when": "作为表单字段，点击输入框再弹出日历",
+          "whenEn": "Form input that opens the calendar on demand"
         }
       ],
       "accessibility": {
         "keys": [
           {
             "key": "↑ / ↓ / ← / →",
-            "desc": "按天 / 周移动日期焦点"
+            "desc": "按天 / 周移动日期焦点",
+            "descEn": "Move focus by day or week"
           },
           {
             "key": "PageUp / PageDown",
-            "desc": "切换上一月 / 下一月"
+            "desc": "切换上一月 / 下一月",
+            "descEn": "Switch to previous or next month"
           }
         ]
       }
@@ -3963,12 +4251,14 @@
     "dataAttributes": [
       {
         "attr": "data-copied",
-        "desc": "刚刚完成复制时添加"
+        "desc": "刚刚完成复制时添加",
+        "descEn": "Present briefly after copying succeeds"
       }
     ],
     "cssVars": [
       "--glaze-dur-fast"
     ],
+    "descriptionEn": "Button that copies text to the clipboard with confirmation feedback.",
     "baseUiUrl": null,
     "dependencies": [
       "@phosphor-icons/react",
@@ -3981,18 +4271,23 @@
       "whenToUse": [
         "复制代码、Token、邀请链接或单条 ID，自动切换已复制状态"
       ],
+      "whenToUseEn": [
+        "Copy code, tokens, invite links, or IDs with automatic copied-state feedback"
+      ],
       "alternatives": [
         {
           "slug": "button",
           "title": "Button",
           "cnTitle": "按钮",
-          "when": "非复制类动作"
+          "when": "非复制类动作",
+          "whenEn": "General non-copy actions"
         },
         {
           "slug": "key-value-list",
           "title": "KeyValueList",
           "cnTitle": "属性列表",
-          "when": "多组属性都需要展示并复制"
+          "when": "多组属性都需要展示并复制",
+          "whenEn": "Displaying and copying multiple key-value fields together"
         }
       ]
     },
@@ -4084,20 +4379,24 @@
     "dataAttributes": [
       {
         "attr": "data-dragging",
-        "desc": "文件拖到投放区上方时添加"
+        "desc": "文件拖到投放区上方时添加",
+        "descEn": "Present while dragging files over the dropzone"
       },
       {
         "attr": "data-status",
-        "desc": "上传项状态（idle | uploading | done | error）"
+        "desc": "上传项状态（idle | uploading | done | error）",
+        "descEn": "Upload item status (idle | uploading | done | error)"
       },
       {
         "attr": "data-disabled",
-        "desc": "上传被禁用"
+        "desc": "上传被禁用",
+        "descEn": "Present when uploading is disabled"
       }
     ],
     "cssVars": [
       "--radius-inner"
     ],
+    "descriptionEn": "File uploader with drag-and-drop, type/size validation, and progress list.",
     "baseUiUrl": null,
     "dependencies": [
       "@base-ui/react",
@@ -4116,19 +4415,24 @@
       "whenToUse": [
         "表单或导入流程中的文件拖拽上传、类型大小校验与队列展示"
       ],
+      "whenToUseEn": [
+        "Drag-and-drop file upload with type/size validation and queue management in forms or import flows"
+      ],
       "alternatives": [
         {
           "slug": "ai-prompt-input",
           "title": "AiPromptInput",
           "cnTitle": "AI 输入框",
-          "when": "AI 对话里随消息附带上下文附件"
+          "when": "AI 对话里随消息附带上下文附件",
+          "whenEn": "Attaching context files directly to AI chat messages"
         }
       ],
       "accessibility": {
         "keys": [
           {
             "key": "Enter / Space",
-            "desc": "打开系统文件选择器"
+            "desc": "打开系统文件选择器",
+            "descEn": "Open the system file picker"
           }
         ]
       }
@@ -4458,16 +4762,19 @@
     "dataAttributes": [
       {
         "attr": "data-popup-open",
-        "desc": "日历浮层处于打开态"
+        "desc": "日历浮层处于打开态",
+        "descEn": "Present when the calendar popover is open"
       },
       {
         "attr": "data-placeholder",
-        "desc": "当前尚未选择日期"
+        "desc": "当前尚未选择日期",
+        "descEn": "Present when no date is selected"
       }
     ],
     "cssVars": [
       "--transform-origin"
     ],
+    "descriptionEn": "Popover date and range picker with quick presets.",
     "baseUiUrl": null,
     "dependencies": [
       "@phosphor-icons/react",
@@ -4484,33 +4791,41 @@
       "whenToUse": [
         "表单内需要弹出日历选择单个日期或日期区间（range）"
       ],
+      "whenToUseEn": [
+        "Form field that opens a calendar popover to pick a single date or date range"
+      ],
       "alternatives": [
         {
           "slug": "calendar",
           "title": "Calendar",
           "cnTitle": "日历",
-          "when": "日历需要直接平铺在页面或卡片内常驻显示"
+          "when": "日历需要直接平铺在页面或卡片内常驻显示",
+          "whenEn": "Always-visible inline month grid on a page or card"
         },
         {
           "slug": "select",
           "title": "Select",
           "cnTitle": "下拉选择",
-          "when": "只需在固定预设区间里挑（近 7 天 / 近 30 天）"
+          "when": "只需在固定预设区间里挑（近 7 天 / 近 30 天）",
+          "whenEn": "Picking from fixed presets (Last 7 days / Last 30 days)"
         }
       ],
       "accessibility": {
         "keys": [
           {
             "key": "↑ / ↓ / ← / →",
-            "desc": "在日期格间移动焦点"
+            "desc": "在日期格间移动焦点",
+            "descEn": "Move focus across calendar days"
           },
           {
             "key": "Enter / Space",
-            "desc": "选中日期"
+            "desc": "选中日期",
+            "descEn": "Select the focused date"
           },
           {
             "key": "Esc",
-            "desc": "关闭日期弹层"
+            "desc": "关闭日期弹层",
+            "descEn": "Close the date popover"
           }
         ]
       }
@@ -4952,16 +5267,19 @@
     "dataAttributes": [
       {
         "attr": "data-holding",
-        "desc": "正在长按充能"
+        "desc": "正在长按充能",
+        "descEn": "Present while holding to charge confirmation"
       },
       {
         "attr": "data-confirmed",
-        "desc": "已触发确认"
+        "desc": "已触发确认",
+        "descEn": "Present once confirmation triggers"
       }
     ],
     "cssVars": [
       "--glaze-dur-fast"
     ],
+    "descriptionEn": "Press-and-hold confirmation button to guard destructive actions.",
     "baseUiUrl": null,
     "dependencies": [
       "@phosphor-icons/react",
@@ -4976,28 +5294,36 @@
         "高风险或不可逆操作（清空环境、回滚生产、撤销密钥），用按住进度防误触",
         "无需额外弹窗打断时替代二次确认"
       ],
+      "whenToUseEn": [
+        "High-risk or irreversible actions (purge environment, rollback production, revoke keys) with press-and-hold confirmation",
+        "Replaces a confirmation modal when you want to avoid interrupting flow"
+      ],
       "alternatives": [
         {
           "slug": "alert-dialog",
           "title": "AlertDialog",
           "cnTitle": "确认对话框",
-          "when": "需要详细说明后果或让用户输入确认词"
+          "when": "需要详细说明后果或让用户输入确认词",
+          "whenEn": "When consequences require explanation or typing a confirmation phrase"
         },
         {
           "slug": "button",
           "title": "Button",
           "cnTitle": "按钮",
-          "when": "普通可撤销操作"
+          "when": "普通可撤销操作",
+          "whenEn": "Standard reversible actions"
         }
       ],
       "accessibility": {
         "keys": [
           {
             "key": "长按 Space / Enter",
-            "desc": "推进确认进度直至触发，松手即取消"
+            "desc": "推进确认进度直至触发，松手即取消",
+            "descEn": "Hold Space or Enter to fill confirmation progress; release early to cancel"
           }
         ],
-        "reducedMotion": "系统开启减动效时自动取消过渡与脉冲动画"
+        "reducedMotion": "系统开启减动效时自动取消过渡与脉冲动画",
+        "reducedMotionEn": "Automatically disables transitions and pulse animations when reduced motion is enabled"
       }
     },
     "api": {
@@ -5086,14 +5412,17 @@
     "dataAttributes": [
       {
         "attr": "data-editing",
-        "desc": "处于编辑态"
+        "desc": "处于编辑态",
+        "descEn": "Present while in edit mode"
       },
       {
         "attr": "data-disabled",
-        "desc": "禁用状态"
+        "desc": "禁用状态",
+        "descEn": "Present when disabled"
       }
     ],
     "cssVars": [],
+    "descriptionEn": "Click or press Enter to edit text in place without layout shift.",
     "baseUiUrl": null,
     "dependencies": [
       "@phosphor-icons/react",
@@ -5107,23 +5436,29 @@
       "whenToUse": [
         "标题、标签、备注等以阅读为主、偶尔就地修改的字段"
       ],
+      "whenToUseEn": [
+        "Titles, labels, or notes that are primarily read and edited in place occasionally"
+      ],
       "alternatives": [
         {
           "slug": "input",
           "title": "Input",
           "cnTitle": "输入框",
-          "when": "始终处于表单填写态，直接展示输入框"
+          "when": "始终处于表单填写态，直接展示输入框",
+          "whenEn": "Always-editable form fields where an input box should stay visible"
         }
       ],
       "accessibility": {
         "keys": [
           {
             "key": "Enter",
-            "desc": "进入编辑或提交当前修改"
+            "desc": "进入编辑或提交当前修改",
+            "descEn": "Start editing or commit changes"
           },
           {
             "key": "Esc",
-            "desc": "放弃修改并恢复原值"
+            "desc": "放弃修改并恢复原值",
+            "descEn": "Discard changes and restore the previous value"
           }
         ]
       }
@@ -5317,14 +5652,17 @@
     "dataAttributes": [
       {
         "attr": "data-readonly",
-        "desc": "只读展示模式"
+        "desc": "只读展示模式",
+        "descEn": "Present in read-only display mode"
       },
       {
         "attr": "data-disabled",
-        "desc": "禁用状态"
+        "desc": "禁用状态",
+        "descEn": "Present when disabled"
       }
     ],
     "cssVars": [],
+    "descriptionEn": "Star rating control supporting full stars, half stars, read-only mode, and keyboard navigation.",
     "baseUiUrl": null,
     "dependencies": [
       "@phosphor-icons/react",
@@ -5339,29 +5677,36 @@
       "whenToUse": [
         "评价、满意度或优先级打分（支持半星与只读展示）"
       ],
+      "whenToUseEn": [
+        "Reviews, satisfaction, or priority scoring with half-star and read-only support"
+      ],
       "alternatives": [
         {
           "slug": "slider",
           "title": "Slider",
           "cnTitle": "滑块",
-          "when": "连续数值或大刻度打分（如 0–100）"
+          "when": "连续数值或大刻度打分（如 0–100）",
+          "whenEn": "Continuous values or fine-grained scales (e.g. 0–100)"
         },
         {
           "slug": "radio-group",
           "title": "RadioGroup",
           "cnTitle": "单选框组",
-          "when": "每个档位需要独立文字标签"
+          "when": "每个档位需要独立文字标签",
+          "whenEn": "When each level needs an explicit text label"
         }
       ],
       "accessibility": {
         "keys": [
           {
             "key": "← / →",
-            "desc": "增减星级分数"
+            "desc": "增减星级分数",
+            "descEn": "Increase or decrease star rating"
           },
           {
             "key": "Home / End",
-            "desc": "跳到最低 / 最高分"
+            "desc": "跳到最低 / 最高分",
+            "descEn": "Jump to lowest or highest score"
           }
         ]
       }
@@ -5466,10 +5811,12 @@
     "dataAttributes": [
       {
         "attr": "data-checked",
-        "desc": "当前选中色块"
+        "desc": "当前选中色块",
+        "descEn": "Present on the selected swatch"
       }
     ],
     "cssVars": [],
+    "descriptionEn": "Compact circular color picker preconfigured with 9 pastel hues.",
     "baseUiUrl": null,
     "dependencies": [
       "@phosphor-icons/react",
@@ -5484,23 +5831,29 @@
       "whenToUse": [
         "从预设色板（默认 Glaze 9 色系或自定义色值）中选择主题色或标签色"
       ],
+      "whenToUseEn": [
+        "Pick a theme or tag color from a preset palette (default 9 Glaze hues or custom colors)"
+      ],
       "alternatives": [
         {
           "slug": "radio-group",
           "title": "RadioGroup",
           "cnTitle": "单选框组",
-          "when": "选项以文字说明为主而非直观色块"
+          "when": "选项以文字说明为主而非直观色块",
+          "whenEn": "When options are text descriptions rather than visual color swatches"
         }
       ],
       "accessibility": {
         "keys": [
           {
             "key": "← / →",
-            "desc": "在色块间切换选择"
+            "desc": "在色块间切换选择",
+            "descEn": "Move selection across swatches"
           },
           {
             "key": "Space / Enter",
-            "desc": "确认当前色块"
+            "desc": "确认当前色块",
+            "descEn": "Confirm the focused swatch"
           }
         ]
       }
@@ -5634,29 +5987,35 @@
     "dataAttributes": [
       {
         "attr": "data-popup-open",
-        "desc": "下拉列表处于展开状态"
+        "desc": "下拉列表处于展开状态",
+        "descEn": "Present when the dropdown list is open"
       },
       {
         "attr": "data-highlighted",
-        "desc": "当前键盘/悬停高亮选项"
+        "desc": "当前键盘/悬停高亮选项",
+        "descEn": "Present on the keyboard- or pointer-highlighted item"
       },
       {
         "attr": "data-selected",
-        "desc": "当前已选中选项"
+        "desc": "当前已选中选项",
+        "descEn": "Present on the currently selected item"
       },
       {
         "attr": "data-starting-style",
-        "desc": "浮层进场初始帧"
+        "desc": "浮层进场初始帧",
+        "descEn": "Present on the initial enter animation frame"
       },
       {
         "attr": "data-ending-style",
-        "desc": "浮层退场结束帧"
+        "desc": "浮层退场结束帧",
+        "descEn": "Present on the final exit animation frame"
       }
     ],
     "cssVars": [
       "--transform-origin",
       "--anchor-width"
     ],
+    "descriptionEn": "Dropdown select control with option groups.",
     "baseUiUrl": "https://base-ui.com/react/components/select",
     "dependencies": [
       "@base-ui/react",
@@ -5672,52 +6031,65 @@
         "从 5–15 个固定预定义选项中单选，不需要输入关键字过滤",
         "表单提交字段（状态、国家、角色、排序方式）"
       ],
+      "whenToUseEn": [
+        "Single selection from 5–15 fixed options without keyword filtering",
+        "Form fields such as status, country, role, or sort order"
+      ],
       "alternatives": [
         {
           "slug": "combobox",
           "title": "Combobox",
           "cnTitle": "可搜索下拉",
-          "when": "选项超过 15 个需要输入筛选，或需要多选标签（ComboboxTagInput）"
+          "when": "选项超过 15 个需要输入筛选，或需要多选标签（ComboboxTagInput）",
+          "whenEn": "More than 15 options needing type-to-filter, or multi-select tags (ComboboxTagInput)"
         },
         {
           "slug": "autocomplete",
           "title": "Autocomplete",
           "cnTitle": "自动补全",
-          "when": "允许用户输入列表里不存在的自由值，仅提供联想"
+          "when": "允许用户输入列表里不存在的自由值，仅提供联想",
+          "whenEn": "Allowing arbitrary user text outside the suggestion list"
         },
         {
           "slug": "segmented-control",
           "title": "SegmentedControl",
           "cnTitle": "分段选择",
-          "when": "只有 2–4 个短选项，直接平铺点击更高效"
+          "when": "只有 2–4 个短选项，直接平铺点击更高效",
+          "whenEn": "2–4 short options that are faster to click inline"
         },
         {
           "slug": "menu",
           "title": "Menu",
           "cnTitle": "下拉菜单",
-          "when": "点击列表项执行的是动作/命令，而不是选中并保留一个表单值"
+          "when": "点击列表项执行的是动作/命令，而不是选中并保留一个表单值",
+          "whenEn": "Items execute actions or commands instead of selecting a form value"
         }
       ],
       "accessibility": {
         "keys": [
           {
             "key": "Space / Enter / ↓",
-            "desc": "展开选项列表"
+            "desc": "展开选项列表",
+            "descEn": "Open the option list"
           },
           {
             "key": "↑ / ↓",
-            "desc": "高亮上下选项"
+            "desc": "高亮上下选项",
+            "descEn": "Highlight previous or next option"
           },
           {
             "key": "Enter",
-            "desc": "确认选择并关闭"
+            "desc": "确认选择并关闭",
+            "descEn": "Confirm selection and close"
           },
           {
             "key": "Esc",
-            "desc": "关闭列表不改动当前值"
+            "desc": "关闭列表不改动当前值",
+            "descEn": "Close list without changing the value"
           }
         ],
-        "reducedMotion": "系统开启减动效时自动取消过渡与脉冲动画"
+        "reducedMotion": "系统开启减动效时自动取消过渡与脉冲动画",
+        "reducedMotionEn": "Automatically disables transitions and pulse animations when reduced motion is enabled"
       }
     },
     "api": {
@@ -5833,21 +6205,25 @@
     "dataAttributes": [
       {
         "attr": "data-popup-open",
-        "desc": "选项面板展开态"
+        "desc": "选项面板展开态",
+        "descEn": "Present when the options popup is open"
       },
       {
         "attr": "data-highlighted",
-        "desc": "高亮选项"
+        "desc": "高亮选项",
+        "descEn": "Present on the highlighted option"
       },
       {
         "attr": "data-selected",
-        "desc": "已选选项"
+        "desc": "已选选项",
+        "descEn": "Present on a selected option"
       }
     ],
     "cssVars": [
       "--transform-origin",
       "--anchor-width"
     ],
+    "descriptionEn": "Searchable dropdown select supporting single and multiple values.",
     "baseUiUrl": "https://base-ui.com/react/components/combobox",
     "dependencies": [
       "@base-ui/react",
@@ -5864,46 +6240,58 @@
         "选项数量多（> 15）需要边输入边筛选，但结果仍受限于候选项",
         "需要芯片式多选标签输入（ComboboxTagInput）"
       ],
+      "whenToUseEn": [
+        "Large option sets (> 15) needing live type-to-filter while constraining values to valid candidates",
+        "Multi-select chip input (ComboboxTagInput)"
+      ],
       "alternatives": [
         {
           "slug": "select",
           "title": "Select",
           "cnTitle": "下拉选择",
-          "when": "选项很少（≤ 10）且无需搜索过滤"
+          "when": "选项很少（≤ 10）且无需搜索过滤",
+          "whenEn": "Small option sets (≤ 10) without search filtering"
         },
         {
           "slug": "autocomplete",
           "title": "Autocomplete",
           "cnTitle": "自动补全",
-          "when": "允许自由文本输入，候选仅作补全提示"
+          "when": "允许自由文本输入，候选仅作补全提示",
+          "whenEn": "Free-text entry where suggestions are optional hints"
         },
         {
           "slug": "command",
           "title": "Command",
           "cnTitle": "命令面板",
-          "when": "全局快捷跳转或混合执行命令（⌘K 面板）"
+          "when": "全局快捷跳转或混合执行命令（⌘K 面板）",
+          "whenEn": "Global quick navigation or mixed command execution (⌘K palette)"
         }
       ],
       "accessibility": {
         "keys": [
           {
             "key": "↑ / ↓",
-            "desc": "在过滤结果中移动高亮项"
+            "desc": "在过滤结果中移动高亮项",
+            "descEn": "Move highlight through filtered results"
           },
           {
             "key": "Enter",
-            "desc": "选中高亮项（多选模式追加标签）"
+            "desc": "选中高亮项（多选模式追加标签）",
+            "descEn": "Select highlighted item (or append tag in multi-select)"
           },
           {
             "key": "Backspace",
-            "desc": "输入为空时删除最后一个已选标签"
+            "desc": "输入为空时删除最后一个已选标签",
+            "descEn": "Remove the last selected tag when input is empty"
           },
           {
             "key": "Esc",
-            "desc": "关闭下拉列表"
+            "desc": "关闭下拉列表",
+            "descEn": "Close the dropdown list"
           }
         ],
-        "reducedMotion": "系统开启减动效时自动取消过渡与脉冲动画"
+        "reducedMotion": "系统开启减动效时自动取消过渡与脉冲动画",
+        "reducedMotionEn": "Automatically disables transitions and pulse animations when reduced motion is enabled"
       }
     },
     "api": {
@@ -6179,17 +6567,20 @@
     "dataAttributes": [
       {
         "attr": "data-popup-open",
-        "desc": "建议列表展开态"
+        "desc": "建议列表展开态",
+        "descEn": "Present when the suggestion list is open"
       },
       {
         "attr": "data-highlighted",
-        "desc": "高亮建议项"
+        "desc": "高亮建议项",
+        "descEn": "Present on the highlighted suggestion"
       }
     ],
     "cssVars": [
       "--transform-origin",
       "--anchor-width"
     ],
+    "descriptionEn": "Text input that shows matching suggestions as you type.",
     "baseUiUrl": "https://base-ui.com/react/components/autocomplete",
     "dependencies": [
       "@base-ui/react",
@@ -6206,33 +6597,42 @@
         "搜索框、邮箱地址或自定义标签，允许用户保留自己输入的任意文本",
         "下拉建议只是输入辅助，不强制限制在列表范围内"
       ],
+      "whenToUseEn": [
+        "Search boxes, email inputs, or custom tags where users can keep any typed text",
+        "Dropdown suggestions assist typing without restricting the final value"
+      ],
       "alternatives": [
         {
           "slug": "combobox",
           "title": "Combobox",
           "cnTitle": "可搜索下拉",
-          "when": "必须从给定集合里选值，不允许任意文本"
+          "when": "必须从给定集合里选值，不允许任意文本",
+          "whenEn": "Values must come from a predefined set, disallowing arbitrary text"
         },
         {
           "slug": "select",
           "title": "Select",
           "cnTitle": "下拉选择",
-          "when": "选项少且不需要键盘打字过滤"
+          "when": "选项少且不需要键盘打字过滤",
+          "whenEn": "Few options where keyboard filtering is unnecessary"
         }
       ],
       "accessibility": {
         "keys": [
           {
             "key": "↑ / ↓",
-            "desc": "在建议列表间移动"
+            "desc": "在建议列表间移动",
+            "descEn": "Move through suggestions"
           },
           {
             "key": "Enter",
-            "desc": "采纳建议填入输入框"
+            "desc": "采纳建议填入输入框",
+            "descEn": "Fill input with the highlighted suggestion"
           },
           {
             "key": "Esc",
-            "desc": "收起建议列表"
+            "desc": "收起建议列表",
+            "descEn": "Dismiss the suggestion list"
           }
         ]
       }
@@ -6372,15 +6772,18 @@
     "dataAttributes": [
       {
         "attr": "data-selected",
-        "desc": "当前键盘或鼠标高亮选中的命令项（cmdk）"
+        "desc": "当前键盘或鼠标高亮选中的命令项（cmdk）",
+        "descEn": "Present on the highlighted command item (cmdk)"
       },
       {
         "attr": "data-disabled",
-        "desc": "不可触发的禁用命令项"
+        "desc": "不可触发的禁用命令项",
+        "descEn": "Present on disabled command items"
       },
       {
         "attr": "data-open",
-        "desc": "CommandDialog 模态面板处于打开态"
+        "desc": "CommandDialog 模态面板处于打开态",
+        "descEn": "Present when CommandDialog is open"
       }
     ],
     "cssVars": [
@@ -6388,6 +6791,7 @@
       "--glaze-dur-base",
       "--glaze-dur-modal-exit"
     ],
+    "descriptionEn": "⌘K search and command palette.",
     "baseUiUrl": null,
     "dependencies": [
       "@base-ui/react",
@@ -6404,37 +6808,46 @@
       "whenToUse": [
         "全局 ⌘K 搜索跳转、跨页面快速执行命令或统一检索多类实体"
       ],
+      "whenToUseEn": [
+        "Global ⌘K search, cross-page navigation, command execution, or unified multi-entity lookup"
+      ],
       "alternatives": [
         {
           "slug": "combobox",
           "title": "Combobox",
           "cnTitle": "可搜索下拉",
-          "when": "表单内针对单一字段的下拉搜索选择"
+          "when": "表单内针对单一字段的下拉搜索选择",
+          "whenEn": "Dropdown search for a single form field"
         },
         {
           "slug": "menu",
           "title": "Menu",
           "cnTitle": "下拉菜单",
-          "when": "固定少量操作项，无需关键字检索"
+          "when": "固定少量操作项，无需关键字检索",
+          "whenEn": "Small fixed list of actions without keyword search"
         }
       ],
       "accessibility": {
         "keys": [
           {
             "key": "⌘ K / Ctrl + K",
-            "desc": "常用快捷键唤起命令面板"
+            "desc": "常用快捷键唤起命令面板",
+            "descEn": "Common shortcut to open the command palette"
           },
           {
             "key": "↑ / ↓",
-            "desc": "在匹配命令间移动"
+            "desc": "在匹配命令间移动",
+            "descEn": "Move between matching commands"
           },
           {
             "key": "Enter",
-            "desc": "执行当前高亮命令"
+            "desc": "执行当前高亮命令",
+            "descEn": "Run the highlighted command"
           },
           {
             "key": "Esc",
-            "desc": "关闭命令面板"
+            "desc": "关闭命令面板",
+            "descEn": "Close the command palette"
           }
         ]
       }
@@ -6589,28 +7002,34 @@
     "dataAttributes": [
       {
         "attr": "data-popup-open",
-        "desc": "菜单展开态"
+        "desc": "菜单展开态",
+        "descEn": "Present when the menu is open"
       },
       {
         "attr": "data-highlighted",
-        "desc": "当前焦点菜单项"
+        "desc": "当前焦点菜单项",
+        "descEn": "Present on the focused menu item"
       },
       {
         "attr": "data-variant",
-        "desc": "菜单项变体（default | danger）"
+        "desc": "菜单项变体（default | danger）",
+        "descEn": "Menu item variant (default | danger)"
       },
       {
         "attr": "data-starting-style",
-        "desc": "浮层进场帧"
+        "desc": "浮层进场帧",
+        "descEn": "Present on the enter animation frame"
       },
       {
         "attr": "data-ending-style",
-        "desc": "浮层退场帧"
+        "desc": "浮层退场帧",
+        "descEn": "Present on the exit animation frame"
       }
     ],
     "cssVars": [
       "--transform-origin"
     ],
+    "descriptionEn": "Dropdown menu triggered by a button.",
     "baseUiUrl": "https://base-ui.com/react/components/menu",
     "dependencies": [
       "@base-ui/react",
@@ -6627,46 +7046,58 @@
         "点击按钮展开一组操作命令（编辑、复制、导出、删除）或子菜单",
         "菜单项触发动作或勾选设置，不充当表单取值控件"
       ],
+      "whenToUseEn": [
+        "Button-triggered dropdown of actions (edit, duplicate, export, delete) and submenus",
+        "Items run commands or toggle settings rather than acting as a form value picker"
+      ],
       "alternatives": [
         {
           "slug": "select",
           "title": "Select",
           "cnTitle": "下拉选择",
-          "when": "需要选定一个值并回显在触发按钮上"
+          "when": "需要选定一个值并回显在触发按钮上",
+          "whenEn": "Picking a value and displaying it on the trigger button"
         },
         {
           "slug": "context-menu",
           "title": "ContextMenu",
           "cnTitle": "右键菜单",
-          "when": "在画布、行或卡片上右键唤起操作菜单"
+          "when": "在画布、行或卡片上右键唤起操作菜单",
+          "whenEn": "Right-click menu on canvas items, rows, or cards"
         },
         {
           "slug": "popover",
           "title": "Popover",
           "cnTitle": "气泡卡片",
-          "when": "弹层内放表单、滑块或自定义图文内容而非纯命令列表"
+          "when": "弹层内放表单、滑块或自定义图文内容而非纯命令列表",
+          "whenEn": "Floating panel containing forms, sliders, or custom rich content"
         }
       ],
       "accessibility": {
         "keys": [
           {
             "key": "Enter / Space / ↓",
-            "desc": "打开菜单"
+            "desc": "打开菜单",
+            "descEn": "Open the menu"
           },
           {
             "key": "↑ / ↓",
-            "desc": "在菜单项间移动"
+            "desc": "在菜单项间移动",
+            "descEn": "Move between menu items"
           },
           {
             "key": "→ / ←",
-            "desc": "展开或收起子菜单"
+            "desc": "展开或收起子菜单",
+            "descEn": "Open or close a submenu"
           },
           {
             "key": "Esc",
-            "desc": "关闭菜单并归还焦点"
+            "desc": "关闭菜单并归还焦点",
+            "descEn": "Close menu and restore focus"
           }
         ],
-        "reducedMotion": "系统开启减动效时自动取消过渡与脉冲动画"
+        "reducedMotion": "系统开启减动效时自动取消过渡与脉冲动画",
+        "reducedMotionEn": "Automatically disables transitions and pulse animations when reduced motion is enabled"
       }
     },
     "api": {
@@ -6811,16 +7242,19 @@
     "dataAttributes": [
       {
         "attr": "data-popup-open",
-        "desc": "上下文菜单展开态"
+        "desc": "上下文菜单展开态",
+        "descEn": "Present when the context menu is open"
       },
       {
         "attr": "data-highlighted",
-        "desc": "高亮菜单项"
+        "desc": "高亮菜单项",
+        "descEn": "Present on the highlighted menu item"
       }
     ],
     "cssVars": [
       "--transform-origin"
     ],
+    "descriptionEn": "Menu opened by right-clicking a target area.",
     "baseUiUrl": "https://base-ui.com/react/components/context-menu",
     "dependencies": [
       "@base-ui/react",
@@ -6835,33 +7269,42 @@
         "表格行、文件树节点、画布元素或聊天消息的右键快捷操作",
         "把高频次级操作藏进右键，避免每个节点堆满图标按钮"
       ],
+      "whenToUseEn": [
+        "Right-click shortcuts on table rows, file tree nodes, canvas elements, or chat messages",
+        "Tucks frequent secondary actions into right-click to avoid cluttering every row with icon buttons"
+      ],
       "alternatives": [
         {
           "slug": "menu",
           "title": "Menu",
           "cnTitle": "下拉菜单",
-          "when": "需要页面上可见的「更多」触发按钮（对触屏用户更友好）"
+          "when": "需要页面上可见的「更多」触发按钮（对触屏用户更友好）",
+          "whenEn": "Visible \"More\" trigger button on the page (better for touch devices)"
         },
         {
           "slug": "action-bar",
           "title": "ActionBar",
           "cnTitle": "批量操作栏",
-          "when": "同时勾选多条记录进行批量操作"
+          "when": "同时勾选多条记录进行批量操作",
+          "whenEn": "Bulk actions across multiple selected records"
         }
       ],
       "accessibility": {
         "keys": [
           {
             "key": "Shift + F10 / Menu",
-            "desc": "键盘打开当前焦点区域的右键菜单"
+            "desc": "键盘打开当前焦点区域的右键菜单",
+            "descEn": "Open the context menu for the focused target via keyboard"
           },
           {
             "key": "↑ / ↓ / Enter",
-            "desc": "导航并执行菜单项"
+            "desc": "导航并执行菜单项",
+            "descEn": "Navigate and activate menu items"
           },
           {
             "key": "Esc",
-            "desc": "关闭右键菜单"
+            "desc": "关闭右键菜单",
+            "descEn": "Close the context menu"
           }
         ]
       }
@@ -6989,16 +7432,19 @@
     "dataAttributes": [
       {
         "attr": "data-popup-open",
-        "desc": "当前激活菜单触发器"
+        "desc": "当前激活菜单触发器",
+        "descEn": "Present on the active menu trigger"
       },
       {
         "attr": "data-instant",
-        "desc": "菜单之间快速切换时消除过渡延迟"
+        "desc": "菜单之间快速切换时消除过渡延迟",
+        "descEn": "Removes transition delay when switching quickly between menus"
       }
     ],
     "cssVars": [
       "--transform-origin"
     ],
+    "descriptionEn": "Desktop-style top menu bar.",
     "baseUiUrl": "https://base-ui.com/react/components/menubar",
     "dependencies": [
       "@base-ui/react",
@@ -7012,33 +7458,41 @@
       "whenToUse": [
         "桌面端编辑器、IDE 或工作台顶部的多组水平菜单栏（文件 / 编辑 / 视图）"
       ],
+      "whenToUseEn": [
+        "Horizontal top command bar with multiple menus (File / Edit / View) in desktop editors, IDEs, or workbenches"
+      ],
       "alternatives": [
         {
           "slug": "navigation-menu",
           "title": "NavigationMenu",
           "cnTitle": "导航菜单",
-          "when": "营销站或文档站顶部带富内容下拉的站点导航"
+          "when": "营销站或文档站顶部带富内容下拉的站点导航",
+          "whenEn": "Top-level site navigation with rich multi-column dropdowns"
         },
         {
           "slug": "toolbar",
           "title": "Toolbar",
           "cnTitle": "工具栏",
-          "when": "以单点图标按钮、切换键为主的操作工具条"
+          "when": "以单点图标按钮、切换键为主的操作工具条",
+          "whenEn": "Direct icon buttons and toggles for quick actions"
         }
       ],
       "accessibility": {
         "keys": [
           {
             "key": "← / →",
-            "desc": "在顶层菜单组间切换"
+            "desc": "在顶层菜单组间切换",
+            "descEn": "Switch between top-level menus"
           },
           {
             "key": "↑ / ↓",
-            "desc": "在展开菜单项间移动"
+            "desc": "在展开菜单项间移动",
+            "descEn": "Move between items in the open menu"
           },
           {
             "key": "Esc",
-            "desc": "关闭当前菜单"
+            "desc": "关闭当前菜单",
+            "descEn": "Close the active menu"
           }
         ]
       }
@@ -7164,16 +7618,19 @@
     "dataAttributes": [
       {
         "attr": "data-popup-open",
-        "desc": "导航面板展开态"
+        "desc": "导航面板展开态",
+        "descEn": "Present when the navigation panel is open"
       },
       {
         "attr": "data-active",
-        "desc": "当前激活导航链接"
+        "desc": "当前激活导航链接",
+        "descEn": "Present on the active navigation link"
       }
     ],
     "cssVars": [
       "--transform-origin"
     ],
+    "descriptionEn": "Site navigation bar with expandable dropdown panels.",
     "baseUiUrl": "https://base-ui.com/react/components/navigation-menu",
     "dependencies": [
       "@base-ui/react",
@@ -7188,39 +7645,48 @@
       "whenToUse": [
         "站点顶部导航栏，悬停或点击展开多列分组链接与产品入口"
       ],
+      "whenToUseEn": [
+        "Site header navigation with hover or click multi-column link panels and product entries"
+      ],
       "alternatives": [
         {
           "slug": "sidebar",
           "title": "Sidebar",
           "cnTitle": "侧边栏",
-          "when": "应用左侧持久展开的多级导航目录"
+          "when": "应用左侧持久展开的多级导航目录",
+          "whenEn": "Persistent multi-level app navigation on the left edge"
         },
         {
           "slug": "tabs",
           "title": "Tabs",
           "cnTitle": "标签页",
-          "when": "同一页面内的内容视图切换"
+          "when": "同一页面内的内容视图切换",
+          "whenEn": "Switching views within the same page"
         },
         {
           "slug": "menubar",
           "title": "Menubar",
           "cnTitle": "菜单栏",
-          "when": "应用内命令式下拉菜单栏"
+          "when": "应用内命令式下拉菜单栏",
+          "whenEn": "Desktop-style command dropdown bar"
         }
       ],
       "accessibility": {
         "keys": [
           {
             "key": "Tab / ← / →",
-            "desc": "在顶级导航项间移动"
+            "desc": "在顶级导航项间移动",
+            "descEn": "Move between top-level navigation items"
           },
           {
             "key": "Enter / Space",
-            "desc": "展开导航面板或跳转链接"
+            "desc": "展开导航面板或跳转链接",
+            "descEn": "Expand the navigation panel or follow a link"
           },
           {
             "key": "Esc",
-            "desc": "收起导航面板"
+            "desc": "收起导航面板",
+            "descEn": "Collapse the navigation panel"
           }
         ]
       }
@@ -7302,15 +7768,18 @@
     "dataAttributes": [
       {
         "attr": "data-open",
-        "desc": "对话框已打开"
+        "desc": "对话框已打开",
+        "descEn": "Present when the dialog is open"
       },
       {
         "attr": "data-starting-style",
-        "desc": "进场动画起点"
+        "desc": "进场动画起点",
+        "descEn": "Initial state of the enter animation"
       },
       {
         "attr": "data-ending-style",
-        "desc": "退场动画终点"
+        "desc": "退场动画终点",
+        "descEn": "Final state of the exit animation"
       }
     ],
     "cssVars": [
@@ -7318,6 +7787,7 @@
       "--glaze-dur-modal-exit",
       "--radius-tile"
     ],
+    "descriptionEn": "Centered modal dialog.",
     "baseUiUrl": "https://base-ui.com/react/components/dialog",
     "dependencies": [
       "@base-ui/react",
@@ -7333,38 +7803,48 @@
         "需要用户专注完成一个独立任务（新建项目、编辑表单、查看详情）",
         "允许点击遮罩或按 Esc 随时取消退出"
       ],
+      "whenToUseEn": [
+        "Focused standalone tasks (create project, edit form, inspect details)",
+        "Allows dismissing anytime via backdrop click or Esc"
+      ],
       "alternatives": [
         {
           "slug": "alert-dialog",
           "title": "AlertDialog",
           "cnTitle": "确认对话框",
-          "when": "不可逆删除或关键确认，禁止点遮罩误关"
+          "when": "不可逆删除或关键确认，禁止点遮罩误关",
+          "whenEn": "Irreversible deletions or critical confirmations that must not close on backdrop click"
         },
         {
           "slug": "drawer",
           "title": "Drawer",
           "cnTitle": "抽屉",
-          "when": "内容较长（日志、审批详情、筛选器）或希望保留主页面上下文"
+          "when": "内容较长（日志、审批详情、筛选器）或希望保留主页面上下文",
+          "whenEn": "Longer content (logs, approval details, filters) or keeping main page context visible"
         },
         {
           "slug": "popover",
           "title": "Popover",
           "cnTitle": "气泡卡片",
-          "when": "轻量设置或就地编辑，不需要整页遮罩打断"
+          "when": "轻量设置或就地编辑，不需要整页遮罩打断",
+          "whenEn": "Lightweight inline settings without a full-page backdrop"
         }
       ],
       "accessibility": {
         "keys": [
           {
             "key": "Tab / Shift + Tab",
-            "desc": "焦点限制在对话框内循环"
+            "desc": "焦点限制在对话框内循环",
+            "descEn": "Cycle focus within the dialog"
           },
           {
             "key": "Esc",
-            "desc": "关闭对话框并将焦点归还触发器"
+            "desc": "关闭对话框并将焦点归还触发器",
+            "descEn": "Close the dialog and return focus to the trigger"
           }
         ],
-        "reducedMotion": "系统开启减动效时自动取消过渡与脉冲动画"
+        "reducedMotion": "系统开启减动效时自动取消过渡与脉冲动画",
+        "reducedMotionEn": "Automatically disables transitions and pulse animations when reduced motion is enabled"
       }
     },
     "api": {
@@ -7476,21 +7956,25 @@
     "dataAttributes": [
       {
         "attr": "data-open",
-        "desc": "确认框已打开"
+        "desc": "确认框已打开",
+        "descEn": "Present when the alert dialog is open"
       },
       {
         "attr": "data-starting-style",
-        "desc": "进场动画起点"
+        "desc": "进场动画起点",
+        "descEn": "Initial state of the enter animation"
       },
       {
         "attr": "data-ending-style",
-        "desc": "退场动画终点"
+        "desc": "退场动画终点",
+        "descEn": "Final state of the exit animation"
       }
     ],
     "cssVars": [
       "--glaze-dur-base",
       "--glaze-dur-modal-exit"
     ],
+    "descriptionEn": "Confirmation dialog for irreversible actions; backdrop clicks do not dismiss it.",
     "baseUiUrl": "https://base-ui.com/react/components/alert-dialog",
     "dependencies": [
       "@base-ui/react",
@@ -7505,32 +7989,41 @@
         "破坏性操作或必须明确表态的二次确认（删除数据、停用账号、放弃未保存改动）",
         "点击外部遮罩不会关闭，强制点击确认或取消按钮"
       ],
+      "whenToUseEn": [
+        "Destructive actions or mandatory decisions (delete data, disable account, discard unsaved changes)",
+        "Ignores backdrop clicks, requiring an explicit confirm or cancel action"
+      ],
       "alternatives": [
         {
           "slug": "dialog",
           "title": "Dialog",
           "cnTitle": "对话框",
-          "when": "常规表单或信息展示弹窗"
+          "when": "常规表单或信息展示弹窗",
+          "whenEn": "Standard forms or informational modals"
         },
         {
           "slug": "hold-button",
           "title": "HoldButton",
           "cnTitle": "长按确认按钮",
-          "when": "希望原地长按防误触，避免弹窗打断节奏"
+          "when": "希望原地长按防误触，避免弹窗打断节奏",
+          "whenEn": "In-place hold-to-confirm without opening a modal"
         }
       ],
       "accessibility": {
         "keys": [
           {
             "key": "Tab",
-            "desc": "在取消与确认按钮间切换"
+            "desc": "在取消与确认按钮间切换",
+            "descEn": "Move focus between cancel and confirm buttons"
           },
           {
             "key": "Esc",
-            "desc": "按取消路径退出"
+            "desc": "按取消路径退出",
+            "descEn": "Dismiss along the cancel path"
           }
         ],
-        "reducedMotion": "系统开启减动效时自动取消过渡与脉冲动画"
+        "reducedMotion": "系统开启减动效时自动取消过渡与脉冲动画",
+        "reducedMotionEn": "Automatically disables transitions and pulse animations when reduced motion is enabled"
       }
     },
     "api": {
@@ -7640,19 +8133,23 @@
     "dataAttributes": [
       {
         "attr": "data-swipe-direction",
-        "desc": "滑出方向（right | left | down | up）"
+        "desc": "滑出方向（right | left | down | up）",
+        "descEn": "Dismiss swipe direction (right | left | down | up)"
       },
       {
         "attr": "data-swiping",
-        "desc": "用户正在拖动关闭抽屉"
+        "desc": "用户正在拖动关闭抽屉",
+        "descEn": "Present while dragging to dismiss the drawer"
       },
       {
         "attr": "data-starting-style",
-        "desc": "进场初始位置"
+        "desc": "进场初始位置",
+        "descEn": "Initial position for enter animation"
       },
       {
         "attr": "data-ending-style",
-        "desc": "退场目标位置"
+        "desc": "退场目标位置",
+        "descEn": "Target position for exit animation"
       }
     ],
     "cssVars": [
@@ -7660,6 +8157,7 @@
       "--drawer-swipe-movement-y",
       "--glaze-dur-drawer-in"
     ],
+    "descriptionEn": "Slide-out panel anchored to a viewport edge.",
     "baseUiUrl": "https://base-ui.com/react/components/drawer",
     "dependencies": [
       "@base-ui/react",
@@ -7675,32 +8173,41 @@
         "承载详情侧栏、多条件筛选面板、配置表单或移动端底部操作面板",
         "通过 side（right / left / bottom / top）和 DrawerContent 的 className 控制尺寸"
       ],
+      "whenToUseEn": [
+        "Detail side panels, multi-filter drawers, configuration forms, or mobile bottom sheets",
+        "Control edge and size with side (right / left / bottom / top) and DrawerContent className"
+      ],
       "alternatives": [
         {
           "slug": "dialog",
           "title": "Dialog",
           "cnTitle": "对话框",
-          "when": "短平快的居中焦点任务"
+          "when": "短平快的居中焦点任务",
+          "whenEn": "Short centered tasks requiring full attention"
         },
         {
           "slug": "sidebar",
           "title": "Sidebar",
           "cnTitle": "侧边栏",
-          "when": "需要常驻页面一侧、不遮挡主画布的导航栏"
+          "when": "需要常驻页面一侧、不遮挡主画布的导航栏",
+          "whenEn": "Persistent side navigation that does not cover the main canvas"
         }
       ],
       "accessibility": {
         "keys": [
           {
             "key": "Tab / Shift + Tab",
-            "desc": "焦点保持在抽屉内部"
+            "desc": "焦点保持在抽屉内部",
+            "descEn": "Keep focus trapped inside the drawer"
           },
           {
             "key": "Esc",
-            "desc": "关闭抽屉并归还焦点"
+            "desc": "关闭抽屉并归还焦点",
+            "descEn": "Close the drawer and restore focus"
           }
         ],
-        "reducedMotion": "系统开启减动效时自动取消过渡与脉冲动画"
+        "reducedMotion": "系统开启减动效时自动取消过渡与脉冲动画",
+        "reducedMotionEn": "Automatically disables transitions and pulse animations when reduced motion is enabled"
       }
     },
     "api": {
@@ -7808,24 +8315,29 @@
     "dataAttributes": [
       {
         "attr": "data-open",
-        "desc": "气泡处于打开态"
+        "desc": "气泡处于打开态",
+        "descEn": "Present when the popover is open"
       },
       {
         "attr": "data-side",
-        "desc": "实际弹出方向（top | bottom | left | right）"
+        "desc": "实际弹出方向（top | bottom | left | right）",
+        "descEn": "Resolved placement side (top | bottom | left | right)"
       },
       {
         "attr": "data-starting-style",
-        "desc": "进场起点"
+        "desc": "进场起点",
+        "descEn": "Initial state of the enter animation"
       },
       {
         "attr": "data-ending-style",
-        "desc": "退场终点"
+        "desc": "退场终点",
+        "descEn": "Final state of the exit animation"
       }
     ],
     "cssVars": [
       "--transform-origin"
     ],
+    "descriptionEn": "Floating panel triggered on click for forms and quick actions.",
     "baseUiUrl": "https://base-ui.com/react/components/popover",
     "dependencies": [
       "@base-ui/react",
@@ -7839,38 +8351,47 @@
       "whenToUse": [
         "点击触发器后在就近位置展开表单、筛选器、快捷设置或复杂交互内容"
       ],
+      "whenToUseEn": [
+        "Click-triggered floating card anchored near its trigger for forms, filters, quick settings, or interactive content"
+      ],
       "alternatives": [
         {
           "slug": "tooltip",
           "title": "Tooltip",
           "cnTitle": "文字提示",
-          "when": "仅展示简短纯文字提示，里面没有任何可点击控件"
+          "when": "仅展示简短纯文字提示，里面没有任何可点击控件",
+          "whenEn": "Short read-only text hints with no interactive controls"
         },
         {
           "slug": "preview-card",
           "title": "PreviewCard",
           "cnTitle": "悬停预览",
-          "when": "鼠标悬停在链接/用户名上预览卡片信息"
+          "when": "鼠标悬停在链接/用户名上预览卡片信息",
+          "whenEn": "Hover previews over links or usernames"
         },
         {
           "slug": "menu",
           "title": "Menu",
           "cnTitle": "下拉菜单",
-          "when": "弹层里只是垂直排列的命令项"
+          "when": "弹层里只是垂直排列的命令项",
+          "whenEn": "Vertical list of command items only"
         }
       ],
       "accessibility": {
         "keys": [
           {
             "key": "Enter / Space",
-            "desc": "打开或关闭气泡卡片"
+            "desc": "打开或关闭气泡卡片",
+            "descEn": "Open or close the popover"
           },
           {
             "key": "Esc",
-            "desc": "关闭并将焦点归还触发器"
+            "desc": "关闭并将焦点归还触发器",
+            "descEn": "Close and return focus to the trigger"
           }
         ],
-        "reducedMotion": "系统开启减动效时自动取消过渡与脉冲动画"
+        "reducedMotion": "系统开启减动效时自动取消过渡与脉冲动画",
+        "reducedMotionEn": "Automatically disables transitions and pulse animations when reduced motion is enabled"
       }
     },
     "api": {
@@ -7942,20 +8463,24 @@
     "dataAttributes": [
       {
         "attr": "data-open",
-        "desc": "预览卡处于展开态"
+        "desc": "预览卡处于展开态",
+        "descEn": "Present when the preview card is open"
       },
       {
         "attr": "data-starting-style",
-        "desc": "进场起点"
+        "desc": "进场起点",
+        "descEn": "Initial state of the enter animation"
       },
       {
         "attr": "data-ending-style",
-        "desc": "退场终点"
+        "desc": "退场终点",
+        "descEn": "Final state of the exit animation"
       }
     ],
     "cssVars": [
       "--transform-origin"
     ],
+    "descriptionEn": "Hover-triggered preview card for links.",
     "baseUiUrl": "https://base-ui.com/react/components/preview-card",
     "dependencies": [
       "@base-ui/react",
@@ -7968,28 +8493,35 @@
       "whenToUse": [
         "悬停或聚焦链接、用户名、工单号时展示只读摘要卡片"
       ],
+      "whenToUseEn": [
+        "Read-only summary card shown when hovering or focusing links, usernames, or ticket IDs"
+      ],
       "alternatives": [
         {
           "slug": "popover",
           "title": "Popover",
           "cnTitle": "气泡卡片",
-          "when": "需要点击打开并在内部操作按钮或表单"
+          "when": "需要点击打开并在内部操作按钮或表单",
+          "whenEn": "Click-opened floating panels containing buttons or forms"
         },
         {
           "slug": "tooltip",
           "title": "Tooltip",
           "cnTitle": "文字提示",
-          "when": "只需一行简短文字说明"
+          "when": "只需一行简短文字说明",
+          "whenEn": "Single-line plain text explanation"
         }
       ],
       "accessibility": {
         "keys": [
           {
             "key": "Esc",
-            "desc": "收起悬停预览卡片"
+            "desc": "收起悬停预览卡片",
+            "descEn": "Dismiss the hover preview card"
           }
         ],
-        "reducedMotion": "系统开启减动效时自动取消过渡与脉冲动画"
+        "reducedMotion": "系统开启减动效时自动取消过渡与脉冲动画",
+        "reducedMotionEn": "Automatically disables transitions and pulse animations when reduced motion is enabled"
       }
     },
     "api": {
@@ -8038,16 +8570,19 @@
     "dataAttributes": [
       {
         "attr": "data-open",
-        "desc": "提示可见"
+        "desc": "提示可见",
+        "descEn": "Present when the tooltip is visible"
       },
       {
         "attr": "data-instant",
-        "desc": "连续悬停切换时跳过延迟"
+        "desc": "连续悬停切换时跳过延迟",
+        "descEn": "Skips open delay when moving continuously between tooltips"
       }
     ],
     "cssVars": [
       "--transform-origin"
     ],
+    "descriptionEn": "Brief label displayed on hover or focus.",
     "baseUiUrl": "https://base-ui.com/react/components/tooltip",
     "dependencies": [
       "@base-ui/react",
@@ -8062,32 +8597,41 @@
         "为纯图标按钮、截断文本或快捷键补充一行简短说明",
         "内容只读，绝不在内部放链接或按钮"
       ],
+      "whenToUseEn": [
+        "One-line label or shortcut hint for icon-only buttons or truncated text",
+        "Strictly read-only; never place links or buttons inside"
+      ],
       "alternatives": [
         {
           "slug": "popover",
           "title": "Popover",
           "cnTitle": "气泡卡片",
-          "when": "需要包含按钮、链接或表单控件"
+          "when": "需要包含按钮、链接或表单控件",
+          "whenEn": "Interactive content with buttons, links, or form controls"
         },
         {
           "slug": "preview-card",
           "title": "PreviewCard",
           "cnTitle": "悬停预览",
-          "when": "悬停展示富媒体预览卡片"
+          "when": "悬停展示富媒体预览卡片",
+          "whenEn": "Rich hover preview cards"
         }
       ],
       "accessibility": {
         "keys": [
           {
             "key": "Tab",
-            "desc": "聚焦触发器时自动显示提示"
+            "desc": "聚焦触发器时自动显示提示",
+            "descEn": "Show tooltip when the trigger receives focus"
           },
           {
             "key": "Esc",
-            "desc": "立即隐藏提示"
+            "desc": "立即隐藏提示",
+            "descEn": "Hide tooltip immediately"
           }
         ],
-        "reducedMotion": "系统开启减动效时自动取消过渡与脉冲动画"
+        "reducedMotion": "系统开启减动效时自动取消过渡与脉冲动画",
+        "reducedMotionEn": "Automatically disables transitions and pulse animations when reduced motion is enabled"
       }
     },
     "api": {
@@ -8143,35 +8687,43 @@
     "dataAttributes": [
       {
         "attr": "data-position",
-        "desc": "视口停靠位置（top/bottom × left/center/right）"
+        "desc": "视口停靠位置（top/bottom × left/center/right）",
+        "descEn": "Viewport anchor position (top/bottom × left/center/right)"
       },
       {
         "attr": "data-status",
-        "desc": "当前通知语义状态（normal / warning / error / info / disabled / loading）"
+        "desc": "当前通知语义状态（normal / warning / error / info / disabled / loading）",
+        "descEn": "Semantic toast status (normal / warning / error / info / disabled / loading)"
       },
       {
         "attr": "data-bump",
-        "desc": "重复触发同一 ID 或状态更新时的缩放提醒动效标记（a / b）"
+        "desc": "重复触发同一 ID 或状态更新时的缩放提醒动效标记（a / b）",
+        "descEn": "Scale-pulse animation marker on repeated ID trigger or status update (a / b)"
       },
       {
         "attr": "data-expanded",
-        "desc": "通知堆叠处于展开态"
+        "desc": "通知堆叠处于展开态",
+        "descEn": "Present when the toast stack is expanded"
       },
       {
         "attr": "data-behind",
-        "desc": "处于非最前方的折叠内容"
+        "desc": "处于非最前方的折叠内容",
+        "descEn": "Present on collapsed items behind the front toast"
       },
       {
         "attr": "data-swiping",
-        "desc": "正在滑动关闭"
+        "desc": "正在滑动关闭",
+        "descEn": "Present while swiping to dismiss"
       },
       {
         "attr": "data-swipe-direction",
-        "desc": "滑动关闭方向（up / down / left / right）"
+        "desc": "滑动关闭方向（up / down / left / right）",
+        "descEn": "Swipe dismiss direction (up / down / left / right)"
       },
       {
         "attr": "data-limited",
-        "desc": "超出最大显示数量被隐藏"
+        "desc": "超出最大显示数量被隐藏",
+        "descEn": "Present when hidden beyond the visible stack limit"
       }
     ],
     "cssVars": [
@@ -8182,6 +8734,7 @@
       "--glaze-toast-inset",
       "--glaze-dur-toast"
     ],
+    "descriptionEn": "Corner notification overlay with automatic stacking.",
     "baseUiUrl": "https://base-ui.com/react/components/toast",
     "dependencies": [
       "@base-ui/react",
@@ -8197,28 +8750,35 @@
       "whenToUse": [
         "操作完成后的轻量异步反馈（已保存、已发送、已复制、撤回动作），几秒后自动消失"
       ],
+      "whenToUseEn": [
+        "Lightweight transient feedback after an action (saved, sent, copied, undo) that auto-dismisses"
+      ],
       "alternatives": [
         {
           "slug": "alert",
           "title": "Alert",
           "cnTitle": "提示横幅",
-          "when": "需要持续停留在页面内容中让用户阅读或处理"
+          "when": "需要持续停留在页面内容中让用户阅读或处理",
+          "whenEn": "Persistent page-level messages that stay visible until resolved"
         },
         {
           "slug": "alert-dialog",
           "title": "AlertDialog",
           "cnTitle": "确认对话框",
-          "when": "必须阻断流程并等待用户确认"
+          "when": "必须阻断流程并等待用户确认",
+          "whenEn": "Blocking confirmation required before proceeding"
         }
       ],
       "accessibility": {
         "keys": [
           {
             "key": "Esc",
-            "desc": "关闭当前聚焦的通知"
+            "desc": "关闭当前聚焦的通知",
+            "descEn": "Dismiss the focused toast"
           }
         ],
-        "reducedMotion": "系统开启减动效时自动取消过渡与脉冲动画"
+        "reducedMotion": "系统开启减动效时自动取消过渡与脉冲动画",
+        "reducedMotionEn": "Automatically disables transitions and pulse animations when reduced motion is enabled"
       }
     },
     "api": {
@@ -8645,17 +9205,20 @@
     "dataAttributes": [
       {
         "attr": "data-complete",
-        "desc": "进度达到 100%"
+        "desc": "进度达到 100%",
+        "descEn": "Present when progress reaches 100%"
       },
       {
         "attr": "data-indeterminate",
-        "desc": "不确定进度态"
+        "desc": "不确定进度态",
+        "descEn": "Present in indeterminate progress state"
       }
     ],
     "cssVars": [
       "--tile-track",
       "--tile-accent"
     ],
+    "descriptionEn": "Linear, circular, and segmented progress indicators.",
     "baseUiUrl": "https://base-ui.com/react/components/progress",
     "dependencies": [
       "@base-ui/react",
@@ -8669,28 +9232,35 @@
       "whenToUse": [
         "展示有明确起点和终点的任务进度（上传、构建、同步、导出），支持不确定加载态"
       ],
+      "whenToUseEn": [
+        "In-flight task progress with a clear start and end (upload, build, sync, export), including indeterminate mode"
+      ],
       "alternatives": [
         {
           "slug": "meter",
           "title": "Meter",
           "cnTitle": "计量条",
-          "when": "展示静态配额、容量占用或健康评分而非进行中任务"
+          "when": "展示静态配额、容量占用或健康评分而非进行中任务",
+          "whenEn": "Static quota, capacity usage, or health score rather than an active task"
         },
         {
           "slug": "radial-chart",
           "title": "RadialChart",
           "cnTitle": "环形进度与仪表盘",
-          "when": "需要环形进度或仪表盘视觉表现"
+          "when": "需要环形进度或仪表盘视觉表现",
+          "whenEn": "Circular progress rings or gauge visuals"
         },
         {
           "slug": "skeleton",
           "title": "Skeleton",
           "cnTitle": "骨架屏",
-          "when": "页面内容首次加载占位，不强调百分比"
+          "when": "页面内容首次加载占位，不强调百分比",
+          "whenEn": "Initial page loading placeholders where percentages are not emphasized"
         }
       ],
       "accessibility": {
-        "reducedMotion": "系统开启减动效时自动取消过渡与脉冲动画"
+        "reducedMotion": "系统开启减动效时自动取消过渡与脉冲动画",
+        "reducedMotionEn": "Automatically disables transitions and pulse animations when reduced motion is enabled"
       }
     },
     "api": {
@@ -8883,6 +9453,7 @@
     ],
     "dataAttributes": [],
     "cssVars": [],
+    "descriptionEn": "Usage and quota gauge that shifts color automatically at thresholds.",
     "baseUiUrl": "https://base-ui.com/react/components/meter",
     "dependencies": [
       "@base-ui/react",
@@ -8896,24 +9467,30 @@
       "whenToUse": [
         "表达静态区间内的占用比例或读数（存储空间、CPU 水位、Token 配额、风险分）"
       ],
+      "whenToUseEn": [
+        "Static utilization or gauge readings within a known range (storage, CPU level, token quota, risk score)"
+      ],
       "alternatives": [
         {
           "slug": "progress",
           "title": "Progress",
           "cnTitle": "进度条",
-          "when": "表达正在推进并最终完成的异步任务进度"
+          "when": "表达正在推进并最终完成的异步任务进度",
+          "whenEn": "Ongoing async tasks progressing toward completion"
         },
         {
           "slug": "bullet-chart",
           "title": "BulletChart",
           "cnTitle": "子弹图",
-          "when": "需要同时对比目标线与多段阈值背景"
+          "when": "需要同时对比目标线与多段阈值背景",
+          "whenEn": "Comparing actuals against a target marker and qualitative range bands"
         },
         {
           "slug": "ai-context-meter",
           "title": "AiContextMeter",
           "cnTitle": "上下文用量与模型选择",
-          "when": "AI 对话里带模型切换和分项明细的上下文窗口仪表"
+          "when": "AI 对话里带模型切换和分项明细的上下文窗口仪表",
+          "whenEn": "AI chat context-window meter with model switching and token breakdown"
         }
       ]
     },
@@ -8992,10 +9569,12 @@
     "dataAttributes": [
       {
         "attr": "data-size",
-        "desc": "当前尺寸（xs | sm | md | lg）"
+        "desc": "当前尺寸（xs | sm | md | lg）",
+        "descEn": "Current size (xs | sm | md | lg)"
       }
     ],
     "cssVars": [],
+    "descriptionEn": "User avatar and avatar group with text fallback on image load failure.",
     "baseUiUrl": "https://base-ui.com/react/components/avatar",
     "dependencies": [
       "@base-ui/react",
@@ -9101,16 +9680,19 @@
     "dataAttributes": [
       {
         "attr": "data-status",
-        "desc": "语义状态（normal | warning | error | info | disabled）"
+        "desc": "语义状态（normal | warning | error | info | disabled）",
+        "descEn": "Semantic status (normal | warning | error | info | disabled)"
       },
       {
         "attr": "data-variant",
-        "desc": "表面浓度（soft | tinted）"
+        "desc": "表面浓度（soft | tinted）",
+        "descEn": "Surface intensity (soft | tinted)"
       }
     ],
     "cssVars": [
       "--radius-inner"
     ],
+    "descriptionEn": "Inline status banner supporting 5 semantic states and action buttons.",
     "baseUiUrl": null,
     "dependencies": [
       "@phosphor-icons/react",
@@ -9125,24 +9707,30 @@
       "whenToUse": [
         "页面顶部或区块内持久展示的系统通知、配额告警、校验摘要或升级提示"
       ],
+      "whenToUseEn": [
+        "Persistent banners for system notices, quota warnings, validation summaries, or upgrade prompts"
+      ],
       "alternatives": [
         {
           "slug": "toast",
           "title": "Toast",
           "cnTitle": "通知",
-          "when": "操作结果的短暂浮层提示，无需占页面版面"
+          "when": "操作结果的短暂浮层提示，无需占页面版面",
+          "whenEn": "Brief floating action feedback that does not occupy layout space"
         },
         {
           "slug": "status-pill",
           "title": "StatusPill",
           "cnTitle": "状态标签",
-          "when": "行内紧凑的单词级状态标记"
+          "when": "行内紧凑的单词级状态标记",
+          "whenEn": "Compact inline one-word status badge"
         },
         {
           "slug": "empty-state",
           "title": "EmptyState",
           "cnTitle": "空状态",
-          "when": "整个区域没有数据时的大面积占位提示"
+          "when": "整个区域没有数据时的大面积占位提示",
+          "whenEn": "Full-area placeholder when no data exists"
         }
       ]
     },
@@ -9263,16 +9851,19 @@
     "dataAttributes": [
       {
         "attr": "data-position",
-        "desc": "位置形态（floating | inline）"
+        "desc": "位置形态（floating | inline）",
+        "descEn": "Position mode (floating | inline)"
       },
       {
         "attr": "data-scope",
-        "desc": "悬浮范围（page | container，仅 floating 生效）"
+        "desc": "悬浮范围（page | container，仅 floating 生效）",
+        "descEn": "Floating boundary scope (page | container, applies only when floating)"
       }
     ],
     "cssVars": [
       "--glaze-shadow-overlay"
     ],
+    "descriptionEn": "Floating or inline bulk-action bar shown on multi-selection.",
     "baseUiUrl": null,
     "dependencies": [
       "@phosphor-icons/react",
@@ -9287,28 +9878,35 @@
       "whenToUse": [
         "表格、文件列表或卡片墙多选后的底部悬浮批量操作栏（支持页面底部和容器内底部两种定位）"
       ],
+      "whenToUseEn": [
+        "Floating bottom bulk-action bar after multi-selecting table rows, files, or cards (page- or container-scoped)"
+      ],
       "alternatives": [
         {
           "slug": "toolbar",
           "title": "Toolbar",
           "cnTitle": "工具栏",
-          "when": "固定在区域顶部常驻的工具栏"
+          "when": "固定在区域顶部常驻的工具栏",
+          "whenEn": "Fixed persistent toolbar at the top of a region"
         },
         {
           "slug": "context-menu",
           "title": "ContextMenu",
           "cnTitle": "右键菜单",
-          "when": "针对单条记录的右键快捷操作"
+          "when": "针对单条记录的右键快捷操作",
+          "whenEn": "Right-click shortcuts for a single record"
         }
       ],
       "accessibility": {
         "keys": [
           {
             "key": "Esc",
-            "desc": "由业务绑定清空已选并收起操作栏"
+            "desc": "由业务绑定清空已选并收起操作栏",
+            "descEn": "Bind to clear selection and dismiss the action bar"
           }
         ],
-        "reducedMotion": "useReducedMotion 开启时直接显隐，关闭位移动效"
+        "reducedMotion": "useReducedMotion 开启时直接显隐，关闭位移动效",
+        "reducedMotionEn": "Toggles visibility immediately without slide motion when useReducedMotion is active"
       }
     },
     "api": {
@@ -9405,11 +10003,13 @@
     "dataAttributes": [
       {
         "attr": "data-active",
-        "desc": "当前激活的标签触发器"
+        "desc": "当前激活的标签触发器",
+        "descEn": "Present on the active tab trigger"
       },
       {
         "attr": "data-orientation",
-        "desc": "排列方向（horizontal | vertical）"
+        "desc": "排列方向（horizontal | vertical）",
+        "descEn": "Layout orientation (horizontal | vertical)"
       }
     ],
     "cssVars": [
@@ -9417,6 +10017,7 @@
       "--active-tab-width",
       "--glaze-dur-base"
     ],
+    "descriptionEn": "Tabbed interface for switching between content views.",
     "baseUiUrl": "https://base-ui.com/react/components/tabs",
     "dependencies": [
       "@base-ui/react",
@@ -9429,42 +10030,52 @@
       "whenToUse": [
         "同一页面内切换多块互斥的内容面板（TabPanel）"
       ],
+      "whenToUseEn": [
+        "Switch between mutually exclusive content panels (TabPanel) within the same page"
+      ],
       "alternatives": [
         {
           "slug": "segmented-control",
           "title": "SegmentedControl",
           "cnTitle": "分段选择",
-          "when": "只需切换筛选条件或图表周期，没有独立 TabPanel"
+          "when": "只需切换筛选条件或图表周期，没有独立 TabPanel",
+          "whenEn": "Switching filters or chart timeframes without dedicated TabPanels"
         },
         {
           "slug": "accordion",
           "title": "Accordion",
           "cnTitle": "折叠面板",
-          "when": "内容块需要垂直依次展开对比，不互斥隐藏"
+          "when": "内容块需要垂直依次展开对比，不互斥隐藏",
+          "whenEn": "Vertically stacked sections that can be expanded together for comparison"
         },
         {
           "slug": "sidebar",
           "title": "Sidebar",
           "cnTitle": "侧边栏",
-          "when": "应用级多页面路由导航"
+          "when": "应用级多页面路由导航",
+          "whenEn": "App-level multi-page route navigation"
         }
       ],
       "accessibility": {
         "keys": [
           {
             "key": "← / →",
-            "desc": "水平标签页间移动焦点"
+            "desc": "水平标签页间移动焦点",
+            "descEn": "Move focus between horizontal tabs"
           },
           {
             "key": "Home / End",
-            "desc": "跳到首尾标签页"
+            "desc": "跳到首尾标签页",
+            "descEn": "Jump to the first or last tab"
           },
           {
             "key": "Enter / Space",
-            "desc": "激活标签页（手动激活模式下）"
+            "desc": "激活标签页（手动激活模式下）",
+            "descEn": "Activate the focused tab (in manual activation mode)"
           }
         ],
-        "reducedMotion": "系统开启减动效时自动取消过渡与脉冲动画"
+        "reducedMotion": "系统开启减动效时自动取消过渡与脉冲动画",
+        "reducedMotionEn": "Automatically disables transitions and pulse animations when reduced motion is enabled"
       }
     },
     "api": {
@@ -9525,20 +10136,24 @@
     "dataAttributes": [
       {
         "attr": "data-open",
-        "desc": "面板处于展开态"
+        "desc": "面板处于展开态",
+        "descEn": "Present when the panel is expanded"
       },
       {
         "attr": "data-panel-open",
-        "desc": "触发器对应面板已展开"
+        "desc": "触发器对应面板已展开",
+        "descEn": "Present on the trigger when its panel is expanded"
       },
       {
         "attr": "data-disabled",
-        "desc": "面板项被禁用"
+        "desc": "面板项被禁用",
+        "descEn": "Present when the item is disabled"
       }
     ],
     "cssVars": [
       "--accordion-panel-height"
     ],
+    "descriptionEn": "Stack of collapsible content panels.",
     "baseUiUrl": "https://base-ui.com/react/components/accordion",
     "dependencies": [
       "@base-ui/react",
@@ -9552,32 +10167,40 @@
       "whenToUse": [
         "一组结构相同的 FAQ、配置分类或详情分段，支持单项或多项同时展开"
       ],
+      "whenToUseEn": [
+        "Uniform groups of FAQs, settings categories, or detail sections supporting single or multiple expansion"
+      ],
       "alternatives": [
         {
           "slug": "collapsible",
           "title": "Collapsible",
           "cnTitle": "折叠区",
-          "when": "只有一个独立的展开/收起区域"
+          "when": "只有一个独立的展开/收起区域",
+          "whenEn": "A single standalone expand/collapse section"
         },
         {
           "slug": "tabs",
           "title": "Tabs",
           "cnTitle": "标签页",
-          "when": "各区块地位平等且每次只看其中一个"
+          "when": "各区块地位平等且每次只看其中一个",
+          "whenEn": "Peer sections viewed one at a time"
         }
       ],
       "accessibility": {
         "keys": [
           {
             "key": "Enter / Space",
-            "desc": "展开或收起当前面板"
+            "desc": "展开或收起当前面板",
+            "descEn": "Expand or collapse the active panel"
           },
           {
             "key": "↑ / ↓",
-            "desc": "在折叠标题间移动焦点"
+            "desc": "在折叠标题间移动焦点",
+            "descEn": "Move focus between accordion triggers"
           }
         ],
-        "reducedMotion": "系统开启减动效时自动取消过渡与脉冲动画"
+        "reducedMotion": "系统开启减动效时自动取消过渡与脉冲动画",
+        "reducedMotionEn": "Automatically disables transitions and pulse animations when reduced motion is enabled"
       }
     },
     "api": {
@@ -9631,16 +10254,19 @@
     "dataAttributes": [
       {
         "attr": "data-open",
-        "desc": "处于展开态"
+        "desc": "处于展开态",
+        "descEn": "Present when expanded"
       },
       {
         "attr": "data-panel-open",
-        "desc": "触发器关联面板已展开"
+        "desc": "触发器关联面板已展开",
+        "descEn": "Present on the trigger when the panel is expanded"
       }
     ],
     "cssVars": [
       "--collapsible-panel-height"
     ],
+    "descriptionEn": "Single expandable and collapsible content section.",
     "baseUiUrl": "https://base-ui.com/react/components/collapsible",
     "dependencies": [
       "@base-ui/react",
@@ -9654,22 +10280,28 @@
       "whenToUse": [
         "单个「高级设置」「更多筛选」「展开详情」的局部显隐控制"
       ],
+      "whenToUseEn": [
+        "Single show/hide disclosure such as \"Advanced settings\", \"More filters\", or \"Show details\""
+      ],
       "alternatives": [
         {
           "slug": "accordion",
           "title": "Accordion",
           "cnTitle": "折叠面板",
-          "when": "多组平级折叠项需要统一编排或手风琴互斥"
+          "when": "多组平级折叠项需要统一编排或手风琴互斥",
+          "whenEn": "Multiple peer collapsible sections coordinated together"
         }
       ],
       "accessibility": {
         "keys": [
           {
             "key": "Enter / Space",
-            "desc": "切换展开 / 收起状态"
+            "desc": "切换展开 / 收起状态",
+            "descEn": "Toggle expanded / collapsed state"
           }
         ],
-        "reducedMotion": "系统开启减动效时自动取消过渡与脉冲动画"
+        "reducedMotion": "系统开启减动效时自动取消过渡与脉冲动画",
+        "reducedMotionEn": "Automatically disables transitions and pulse animations when reduced motion is enabled"
       }
     },
     "api": {
@@ -9720,10 +10352,12 @@
     "dataAttributes": [
       {
         "attr": "data-orientation",
-        "desc": "排列方向"
+        "desc": "排列方向",
+        "descEn": "Layout orientation"
       }
     ],
     "cssVars": [],
+    "descriptionEn": "Horizontal bar of buttons, groups, and separators.",
     "baseUiUrl": "https://base-ui.com/react/components/toolbar",
     "dependencies": [
       "@base-ui/react",
@@ -9796,14 +10430,17 @@
     "dataAttributes": [
       {
         "attr": "data-hovering",
-        "desc": "指针悬停在滚动区上方"
+        "desc": "指针悬停在滚动区上方",
+        "descEn": "Present while the pointer hovers over the scroll area"
       },
       {
         "attr": "data-scrolling",
-        "desc": "正在发生滚动"
+        "desc": "正在发生滚动",
+        "descEn": "Present while actively scrolling"
       }
     ],
     "cssVars": [],
+    "descriptionEn": "Scrollable container with custom-styled scrollbars.",
     "baseUiUrl": "https://base-ui.com/react/components/scroll-area",
     "dependencies": [
       "@base-ui/react",
@@ -9850,10 +10487,12 @@
     "dataAttributes": [
       {
         "attr": "data-orientation",
-        "desc": "horizontal | vertical"
+        "desc": "horizontal | vertical",
+        "descEn": "horizontal | vertical"
       }
     ],
     "cssVars": [],
+    "descriptionEn": "Horizontal or vertical dividing line.",
     "baseUiUrl": "https://base-ui.com/react/components/separator",
     "dependencies": [
       "@base-ui/react",
@@ -9893,6 +10532,7 @@
     ],
     "dataAttributes": [],
     "cssVars": [],
+    "descriptionEn": "Sets left-to-right (LTR) or right-to-left (RTL) reading direction.",
     "baseUiUrl": "https://base-ui.com/react/components/direction-provider",
     "dependencies": [
       "@base-ui/react"
@@ -9935,14 +10575,17 @@
     "dataAttributes": [
       {
         "attr": "data-density",
-        "desc": "表格密度（compact | comfortable | spacious）"
+        "desc": "表格密度（compact | comfortable | spacious）",
+        "descEn": "Table row density (compact | comfortable | spacious)"
       },
       {
         "attr": "data-state",
-        "desc": "行上传 selected 时显示选中底色"
+        "desc": "行上传 selected 时显示选中底色",
+        "descEn": "Highlights row background when set to selected"
       }
     ],
     "cssVars": [],
+    "descriptionEn": "Base table with three row densities and optional sticky header.",
     "baseUiUrl": null,
     "dependencies": [
       "cn"
@@ -9954,18 +10597,23 @@
       "whenToUse": [
         "轻量静态数据展示、键值对比或已由外部控制好数据的简单表格"
       ],
+      "whenToUseEn": [
+        "Lightweight static tables, structured comparisons, or externally managed tabular data"
+      ],
       "alternatives": [
         {
           "slug": "data-table",
           "title": "DataTable",
           "cnTitle": "数据表格",
-          "when": "需要列排序、搜索过滤、列显隐、分页或勾选批量操作"
+          "when": "需要列排序、搜索过滤、列显隐、分页或勾选批量操作",
+          "whenEn": "Column sorting, search filtering, column visibility, pagination, or bulk selection"
         },
         {
           "slug": "key-value-list",
           "title": "KeyValueList",
           "cnTitle": "属性列表",
-          "when": "只展示单条对象的属性名与值"
+          "when": "只展示单条对象的属性名与值",
+          "whenEn": "Attributes of a single object"
         }
       ]
     },
@@ -10078,17 +10726,20 @@
     "dataAttributes": [
       {
         "attr": "data-density",
-        "desc": "表格密度（compact | comfortable | spacious）"
+        "desc": "表格密度（compact | comfortable | spacious）",
+        "descEn": "Table row density (compact | comfortable | spacious)"
       },
       {
         "attr": "data-state",
-        "desc": "勾选的行为 selected"
+        "desc": "勾选的行为 selected",
+        "descEn": "Set to selected on checked rows"
       }
     ],
     "cssVars": [
       "--radius-tile",
       "--radius-inner"
     ],
+    "descriptionEn": "Data table built on TanStack Table with sorting, search, filters, selection, and pagination.",
     "baseUiUrl": null,
     "dependencies": [
       "@phosphor-icons/react",
@@ -10112,18 +10763,23 @@
       "whenToUse": [
         "中后台管理列表：内置 TanStack Table 排序、搜索过滤、列显示切换、分页与多选 ActionBar"
       ],
+      "whenToUseEn": [
+        "Admin and operational tables powered by TanStack Table with sorting, search, column visibility, pagination, and ActionBar"
+      ],
       "alternatives": [
         {
           "slug": "table",
           "title": "Table",
           "cnTitle": "表格",
-          "when": "无交互的简单静态表格，不需要引入 TanStack Table"
+          "when": "无交互的简单静态表格，不需要引入 TanStack Table",
+          "whenEn": "Simple static tables without TanStack Table overhead"
         },
         {
           "slug": "tree-view",
           "title": "TreeView",
           "cnTitle": "树形视图",
-          "when": "数据为不规则深度的父子层级树"
+          "when": "数据为不规则深度的父子层级树",
+          "whenEn": "Parent-child hierarchies of irregular depth"
         }
       ]
     },
@@ -10500,23 +11156,28 @@
     "dataAttributes": [
       {
         "attr": "data-state",
-        "desc": "桌面展开或收起态（expanded | collapsed）"
+        "desc": "桌面展开或收起态（expanded | collapsed）",
+        "descEn": "Desktop sidebar state (expanded | collapsed)"
       },
       {
         "attr": "data-collapsible",
-        "desc": "收起模式（icon | offcanvas | \"\"）"
+        "desc": "收起模式（icon | offcanvas | \"\"）",
+        "descEn": "Collapse mode (icon | offcanvas | \"\")"
       },
       {
         "attr": "data-variant",
-        "desc": "外观变体（floating | sidebar | inset）"
+        "desc": "外观变体（floating | sidebar | inset）",
+        "descEn": "Appearance variant (floating | sidebar | inset)"
       },
       {
         "attr": "data-side",
-        "desc": "停靠方向（left | right）"
+        "desc": "停靠方向（left | right）",
+        "descEn": "Anchored side (left | right)"
       },
       {
         "attr": "data-active",
-        "desc": "当前菜单项处于激活路由态"
+        "desc": "当前菜单项处于激活路由态",
+        "descEn": "Present on the active route menu item"
       }
     ],
     "cssVars": [
@@ -10524,6 +11185,7 @@
       "--sidebar-width-icon",
       "--sidebar-width-mobile"
     ],
+    "descriptionEn": "Application sidebar that collapses to an icon rail on desktop and a drawer on mobile.",
     "baseUiUrl": null,
     "dependencies": [
       "@base-ui/react",
@@ -10542,18 +11204,23 @@
       "whenToUse": [
         "应用级持久左侧导航栏，支持折叠收起与移动端自动切换为抽屉"
       ],
+      "whenToUseEn": [
+        "Persistent app-level left navigation with desktop collapse and automatic mobile drawer behavior"
+      ],
       "alternatives": [
         {
           "slug": "drawer",
           "title": "Drawer",
           "cnTitle": "抽屉",
-          "when": "临时打开、用完即关的详情或筛选侧栏"
+          "when": "临时打开、用完即关的详情或筛选侧栏",
+          "whenEn": "Temporary detail or filter panels dismissed after use"
         },
         {
           "slug": "navigation-menu",
           "title": "NavigationMenu",
           "cnTitle": "导航菜单",
-          "when": "页面顶部的横向站点导航"
+          "when": "页面顶部的横向站点导航",
+          "whenEn": "Horizontal top-level site navigation"
         }
       ]
     },
@@ -10995,19 +11662,23 @@
     "dataAttributes": [
       {
         "attr": "data-orientation",
-        "desc": "面板分组排列方向（horizontal | vertical）"
+        "desc": "面板分组排列方向（horizontal | vertical）",
+        "descEn": "Panel group orientation (horizontal | vertical)"
       },
       {
         "attr": "data-variant",
-        "desc": "分隔把手外观变体（line | pill | gap）"
+        "desc": "分隔把手外观变体（line | pill | gap）",
+        "descEn": "Resize handle visual variant (line | pill | gap)"
       },
       {
         "attr": "data-separator",
-        "desc": "分隔把手交互状态（inactive | hover | focus | active | disabled）"
+        "desc": "分隔把手交互状态（inactive | hover | focus | active | disabled）",
+        "descEn": "Handle interaction state (inactive | hover | focus | active | disabled)"
       },
       {
         "attr": "data-separator-overlay",
-        "desc": "延迟预览线激活状态（active | inactive）"
+        "desc": "延迟预览线激活状态（active | inactive）",
+        "descEn": "Deferred preview line state (active | inactive)"
       }
     ],
     "cssVars": [
@@ -11016,6 +11687,7 @@
       "--glaze-resize-active",
       "--glaze-resize-ink"
     ],
+    "descriptionEn": "Split-pane layout with draggable resize handles.",
     "baseUiUrl": null,
     "dependencies": [
       "@phosphor-icons/react",
@@ -11030,23 +11702,29 @@
       "whenToUse": [
         "工作台、IDE、邮件双栏或日志查看器，需要用户拖动分隔手柄调节面板比例"
       ],
+      "whenToUseEn": [
+        "Workbenches, IDEs, split mail views, or log viewers where users drag handles to resize panes"
+      ],
       "alternatives": [
         {
           "slug": "grid",
           "title": "Grid",
           "cnTitle": "栅格",
-          "when": "响应式 Bento 卡片网格，无需手动拖拽改宽"
+          "when": "响应式 Bento 卡片网格，无需手动拖拽改宽",
+          "whenEn": "Responsive Bento card layouts without manual drag resizing"
         }
       ],
       "accessibility": {
         "keys": [
           {
             "key": "← / → / ↑ / ↓",
-            "desc": "键盘微调分隔手柄位置"
+            "desc": "键盘微调分隔手柄位置",
+            "descEn": "Adjust the resize handle position via keyboard"
           },
           {
             "key": "Home / End",
-            "desc": "折叠或展开至边界尺寸"
+            "desc": "折叠或展开至边界尺寸",
+            "descEn": "Collapse or expand to boundary sizes"
           }
         ]
       }
@@ -11211,6 +11889,7 @@
     ],
     "dataAttributes": [],
     "cssVars": [],
+    "descriptionEn": "Navigation trail showing the current page hierarchy.",
     "baseUiUrl": null,
     "dependencies": [
       "@base-ui/react",
@@ -11224,18 +11903,23 @@
       "whenToUse": [
         "3 层及以上的深层目录、文件浏览器或设置子页，标明当前位置并支持快速回溯"
       ],
+      "whenToUseEn": [
+        "Hierarchies 3+ levels deep (folders, file browsers, nested settings) to show location and jump back up"
+      ],
       "alternatives": [
         {
           "slug": "tabs",
           "title": "Tabs",
           "cnTitle": "标签页",
-          "when": "同层级视图切换，而非父子层级路径"
+          "when": "同层级视图切换，而非父子层级路径",
+          "whenEn": "Sibling views at the same hierarchy level"
         },
         {
           "slug": "stepper",
           "title": "Stepper",
           "cnTitle": "步骤条",
-          "when": "有先后顺序的线性流程步骤"
+          "when": "有先后顺序的线性流程步骤",
+          "whenEn": "Sequential multi-step workflows"
         }
       ]
     },
@@ -11321,14 +12005,17 @@
     "dataAttributes": [
       {
         "attr": "data-size",
-        "desc": "页码尺寸（sm | md）"
+        "desc": "页码尺寸（sm | md）",
+        "descEn": "Page item size (sm | md)"
       },
       {
         "attr": "data-active",
-        "desc": "当前激活页码"
+        "desc": "当前激活页码",
+        "descEn": "Present on the active page item"
       }
     ],
     "cssVars": [],
+    "descriptionEn": "Standalone pill pagination with first, last, and ellipsis truncation.",
     "baseUiUrl": null,
     "dependencies": [
       "@base-ui/react",
@@ -11343,12 +12030,16 @@
       "whenToUse": [
         "后端分页的列表、搜索结果或商品卡片墙，明确展示页码与跳转"
       ],
+      "whenToUseEn": [
+        "Server-paginated lists, search results, or card grids with explicit page numbers and navigation"
+      ],
       "alternatives": [
         {
           "slug": "data-table",
           "title": "DataTable",
           "cnTitle": "数据表格",
-          "when": "内置排序、筛选、分页和批量操作的完整数据表格"
+          "when": "内置排序、筛选、分页和批量操作的完整数据表格",
+          "whenEn": "Full-featured data table with built-in sorting, filtering, pagination, and bulk actions"
         }
       ]
     },
@@ -11503,10 +12194,12 @@
     "dataAttributes": [
       {
         "attr": "data-status",
-        "desc": "节点状态（normal | warning | error | info | disabled）"
+        "desc": "节点状态（normal | warning | error | info | disabled）",
+        "descEn": "Event node status (normal | warning | error | info | disabled)"
       }
     ],
     "cssVars": [],
+    "descriptionEn": "Vertical chronological event list.",
     "baseUiUrl": null,
     "dependencies": [
       "cn"
@@ -11521,18 +12214,23 @@
       "whenToUse": [
         "按时间顺序记录已发生的事件流：物流轨迹、发布记录、工单动态、审计流"
       ],
+      "whenToUseEn": [
+        "Chronological feeds of past events: shipping updates, release history, ticket activity, or audit logs"
+      ],
       "alternatives": [
         {
           "slug": "stepper",
           "title": "Stepper",
           "cnTitle": "步骤条",
-          "when": "引导用户按顺序完成待办步骤（向导、结账、导入流程）"
+          "when": "引导用户按顺序完成待办步骤（向导、结账、导入流程）",
+          "whenEn": "Guiding users sequentially through upcoming steps (wizards, checkout, imports)"
         },
         {
           "slug": "ai-trace-waterfall",
           "title": "AiTraceWaterfall",
           "cnTitle": "AI 执行瀑布流",
-          "when": "需要按毫秒级时间轴和耗时条展示嵌套 Span 调用链"
+          "when": "需要按毫秒级时间轴和耗时条展示嵌套 Span 调用链",
+          "whenEn": "Millisecond timeline bars for nested execution spans"
         }
       ]
     },
@@ -11637,14 +12335,17 @@
     "dataAttributes": [
       {
         "attr": "data-orientation",
-        "desc": "排列方向（horizontal | vertical）"
+        "desc": "排列方向（horizontal | vertical）",
+        "descEn": "Layout orientation (horizontal | vertical)"
       },
       {
         "attr": "data-status",
-        "desc": "步骤状态（complete | active | pending）"
+        "desc": "步骤状态（complete | active | pending）",
+        "descEn": "Step status (complete | active | pending)"
       }
     ],
     "cssVars": [],
+    "descriptionEn": "Horizontal or vertical step flow with summaries for completed steps.",
     "baseUiUrl": null,
     "dependencies": [
       "@phosphor-icons/react",
@@ -11659,18 +12360,23 @@
       "whenToUse": [
         "多步骤向导、审批节点或导入流程，明确当前所处步骤与完成状态"
       ],
+      "whenToUseEn": [
+        "Multi-step wizards, approval pipelines, or import flows showing current step and completion status"
+      ],
       "alternatives": [
         {
           "slug": "timeline",
           "title": "Timeline",
           "cnTitle": "时间轴",
-          "when": "展示已发生的日志事件流而非流程进度"
+          "when": "展示已发生的日志事件流而非流程进度",
+          "whenEn": "Historical event logs rather than workflow progress"
         },
         {
           "slug": "tabs",
           "title": "Tabs",
           "cnTitle": "标签页",
-          "when": "各个面板无先后依赖，可任意自由跳转"
+          "when": "各个面板无先后依赖，可任意自由跳转",
+          "whenEn": "Independent panels that can be visited in any order"
         }
       ]
     },
@@ -11838,16 +12544,19 @@
     "dataAttributes": [
       {
         "attr": "data-open",
-        "desc": "分支节点已展开"
+        "desc": "分支节点已展开",
+        "descEn": "Present when a branch node is expanded"
       },
       {
         "attr": "data-selected",
-        "desc": "当前选中节点"
+        "desc": "当前选中节点",
+        "descEn": "Present on the selected node"
       }
     ],
     "cssVars": [
       "--radius-inner"
     ],
+    "descriptionEn": "Hierarchical tree with expand/collapse, indent guides, and checkboxes.",
     "baseUiUrl": null,
     "dependencies": [
       "@phosphor-icons/react",
@@ -11861,33 +12570,41 @@
       "whenToUse": [
         "文件目录、组织架构、多级分类或代码仓库结构的展开与选中"
       ],
+      "whenToUseEn": [
+        "Browsing and selecting hierarchical structures such as file directories, org charts, nested categories, or code repos"
+      ],
       "alternatives": [
         {
           "slug": "sidebar",
           "title": "Sidebar",
           "cnTitle": "侧边栏",
-          "when": "一级或两级固定的应用侧栏导航"
+          "when": "一级或两级固定的应用侧栏导航",
+          "whenEn": "Fixed 1–2 level app navigation"
         },
         {
           "slug": "json-viewer",
           "title": "JsonViewer",
           "cnTitle": "JSON 查看器",
-          "when": "展示带数据类型着色的只读 JSON 对象"
+          "when": "展示带数据类型着色的只读 JSON 对象",
+          "whenEn": "Read-only JSON objects with value-type syntax highlighting"
         }
       ],
       "accessibility": {
         "keys": [
           {
             "key": "↑ / ↓",
-            "desc": "在可见树节点间移动"
+            "desc": "在可见树节点间移动",
+            "descEn": "Move between visible tree nodes"
           },
           {
             "key": "→ / ←",
-            "desc": "展开目录或收起 / 回到父节点"
+            "desc": "展开目录或收起 / 回到父节点",
+            "descEn": "Expand branch, or collapse / move to parent node"
           },
           {
             "key": "Enter / Space",
-            "desc": "选中节点或切换展开"
+            "desc": "选中节点或切换展开",
+            "descEn": "Select node or toggle expansion"
           }
         ]
       }
@@ -12107,6 +12824,7 @@
       "--chart-cursor",
       "--chart-cursor-fill"
     ],
+    "descriptionEn": "Chart container, tooltip, and legend that inherit colors from the enclosing card.",
     "baseUiUrl": null,
     "dependencies": [
       "cn",
@@ -12122,36 +12840,46 @@
         "所有 Recharts 图表的统一容器（ChartContainer）、色板映射、图例与浮层 Tooltip",
         "传 a11ySummary 自动开启键盘逐点读取和 aria-live 播报；内部用 useChartAnimate 响应减动效"
       ],
+      "whenToUseEn": [
+        "Shared wrapper (ChartContainer), palette mapping, legends, and tooltips for all Recharts visualizations",
+        "Pass a11ySummary for keyboard point-by-point navigation and aria-live announcements; uses useChartAnimate for reduced motion"
+      ],
       "alternatives": [
         {
           "slug": "line-chart",
           "title": "LineChart",
           "cnTitle": "折线图",
-          "when": "直接绘制时间序列折线图，无需手写 Recharts 容器"
+          "when": "直接绘制时间序列折线图，无需手写 Recharts 容器",
+          "whenEn": "Ready-to-use time-series line chart without wiring Recharts manually"
         },
         {
           "slug": "bar-chart",
           "title": "BarChart",
           "cnTitle": "柱状图",
-          "when": "直接绘制分类对比柱状图"
+          "when": "直接绘制分类对比柱状图",
+          "whenEn": "Ready-to-use categorical comparison bar chart"
         }
       ],
       "accessibility": {
         "keys": [
           {
             "key": "← / →",
-            "desc": "按数据点依次读取并播报"
+            "desc": "按数据点依次读取并播报",
+            "descEn": "Step through and announce data points"
           },
           {
             "key": "Home / End",
-            "desc": "跳到首尾数据点"
+            "desc": "跳到首尾数据点",
+            "descEn": "Jump to the first or last data point"
           },
           {
             "key": "Esc",
-            "desc": "清除当前读取焦点"
+            "desc": "清除当前读取焦点",
+            "descEn": "Clear active reading focus"
           }
         ],
-        "reducedMotion": "useChartAnimate 在系统减动效时关闭 Recharts 过渡动画"
+        "reducedMotion": "useChartAnimate 在系统减动效时关闭 Recharts 过渡动画",
+        "reducedMotionEn": "useChartAnimate disables Recharts transitions when reduced motion is enabled"
       }
     },
     "api": {
@@ -12574,6 +13302,7 @@
     ],
     "dataAttributes": [],
     "cssVars": [],
+    "descriptionEn": "Area chart supporting multiple and stacked series.",
     "baseUiUrl": null,
     "dependencies": [
       "cn",
@@ -12587,36 +13316,45 @@
       "whenToUse": [
         "展示随时间变化的累计量、流量规模或堆叠构成趋势，支持事件标注线（annotations）"
       ],
+      "whenToUseEn": [
+        "Cumulative totals, traffic volume, or stacked composition over time with optional event annotations"
+      ],
       "alternatives": [
         {
           "slug": "line-chart",
           "title": "LineChart",
           "cnTitle": "折线图",
-          "when": "多条指标线交叉频繁，填充面积会造成遮挡"
+          "when": "多条指标线交叉频繁，填充面积会造成遮挡",
+          "whenEn": "Frequently crossing series where filled areas would obscure values"
         },
         {
           "slug": "bar-chart",
           "title": "BarChart",
           "cnTitle": "柱状图",
-          "when": "强调每个离散周期的独立数值高低"
+          "when": "强调每个离散周期的独立数值高低",
+          "whenEn": "Comparing standalone values for each discrete period"
         }
       ],
       "accessibility": {
         "keys": [
           {
             "key": "← / →",
-            "desc": "按数据点依次读取并播报"
+            "desc": "按数据点依次读取并播报",
+            "descEn": "Step through and announce data points"
           },
           {
             "key": "Home / End",
-            "desc": "跳到首尾数据点"
+            "desc": "跳到首尾数据点",
+            "descEn": "Jump to the first or last data point"
           },
           {
             "key": "Esc",
-            "desc": "清除当前读取焦点"
+            "desc": "清除当前读取焦点",
+            "descEn": "Clear active reading focus"
           }
         ],
-        "reducedMotion": "useChartAnimate 在系统减动效时关闭 Recharts 过渡动画"
+        "reducedMotion": "useChartAnimate 在系统减动效时关闭 Recharts 过渡动画",
+        "reducedMotionEn": "useChartAnimate disables Recharts transitions when reduced motion is enabled"
       }
     },
     "api": {
@@ -12900,6 +13638,7 @@
     ],
     "dataAttributes": [],
     "cssVars": [],
+    "descriptionEn": "Line chart supporting multiple series and reference lines.",
     "baseUiUrl": null,
     "dependencies": [
       "cn",
@@ -12913,42 +13652,52 @@
       "whenToUse": [
         "展示连续时间序列的趋势走向、多条指标曲线对比，以及关键事件标注（annotations）"
       ],
+      "whenToUseEn": [
+        "Continuous time-series trends, multi-metric line comparisons, and event markers (annotations)"
+      ],
       "alternatives": [
         {
           "slug": "area-chart",
           "title": "AreaChart",
           "cnTitle": "面积图",
-          "when": "强调总量规模或需要堆叠面积展示占比构成"
+          "when": "强调总量规模或需要堆叠面积展示占比构成",
+          "whenEn": "Emphasizing cumulative volume or stacked part-to-whole trends"
         },
         {
           "slug": "bar-chart",
           "title": "BarChart",
           "cnTitle": "柱状图",
-          "when": "横轴是离散分类而非连续时间"
+          "when": "横轴是离散分类而非连续时间",
+          "whenEn": "Discrete categories rather than continuous time"
         },
         {
           "slug": "spark-chart",
           "title": "SparkChart",
           "cnTitle": "迷你图",
-          "when": "KPI 卡片内无坐标轴的极简趋势缩略线"
+          "when": "KPI 卡片内无坐标轴的极简趋势缩略线",
+          "whenEn": "Minimal axis-free trend sparkline inside KPI cards"
         }
       ],
       "accessibility": {
         "keys": [
           {
             "key": "← / →",
-            "desc": "按数据点依次读取并播报"
+            "desc": "按数据点依次读取并播报",
+            "descEn": "Step through and announce data points"
           },
           {
             "key": "Home / End",
-            "desc": "跳到首尾数据点"
+            "desc": "跳到首尾数据点",
+            "descEn": "Jump to the first or last data point"
           },
           {
             "key": "Esc",
-            "desc": "清除当前读取焦点"
+            "desc": "清除当前读取焦点",
+            "descEn": "Clear active reading focus"
           }
         ],
-        "reducedMotion": "useChartAnimate 在系统减动效时关闭 Recharts 过渡动画"
+        "reducedMotion": "useChartAnimate 在系统减动效时关闭 Recharts 过渡动画",
+        "reducedMotionEn": "useChartAnimate disables Recharts transitions when reduced motion is enabled"
       }
     },
     "api": {
@@ -13225,6 +13974,7 @@
     ],
     "dataAttributes": [],
     "cssVars": [],
+    "descriptionEn": "Vertical and horizontal bar chart supporting grouped and stacked layouts.",
     "baseUiUrl": null,
     "dependencies": [
       "cn",
@@ -13238,42 +13988,52 @@
       "whenToUse": [
         "离散分类对比、分组/堆叠对比或横向排行榜（layout=\"vertical\"）"
       ],
+      "whenToUseEn": [
+        "Discrete category comparisons, grouped/stacked bars, or horizontal rankings (layout=\"vertical\")"
+      ],
       "alternatives": [
         {
           "slug": "line-chart",
           "title": "LineChart",
           "cnTitle": "折线图",
-          "when": "时间点密集（> 20）且重点看连续趋势斜率"
+          "when": "时间点密集（> 20）且重点看连续趋势斜率",
+          "whenEn": "Dense time series (> 20 points) focused on continuous slope"
         },
         {
           "slug": "waterfall-chart",
           "title": "WaterfallChart",
           "cnTitle": "瀑布图",
-          "when": "展示从期初到期末的正负增减拆解"
+          "when": "展示从期初到期末的正负增减拆解",
+          "whenEn": "Positive and negative step changes from opening to closing totals"
         },
         {
           "slug": "bullet-chart",
           "title": "BulletChart",
           "cnTitle": "子弹图",
-          "when": "单指标对比实际值、目标线与区间阈值"
+          "when": "单指标对比实际值、目标线与区间阈值",
+          "whenEn": "Single metric compared against a target line and threshold bands"
         }
       ],
       "accessibility": {
         "keys": [
           {
             "key": "← / →",
-            "desc": "按数据点依次读取并播报"
+            "desc": "按数据点依次读取并播报",
+            "descEn": "Step through and announce data points"
           },
           {
             "key": "Home / End",
-            "desc": "跳到首尾数据点"
+            "desc": "跳到首尾数据点",
+            "descEn": "Jump to the first or last data point"
           },
           {
             "key": "Esc",
-            "desc": "清除当前读取焦点"
+            "desc": "清除当前读取焦点",
+            "descEn": "Clear active reading focus"
           }
         ],
-        "reducedMotion": "useChartAnimate 在系统减动效时关闭 Recharts 过渡动画"
+        "reducedMotion": "useChartAnimate 在系统减动效时关闭 Recharts 过渡动画",
+        "reducedMotionEn": "useChartAnimate disables Recharts transitions when reduced motion is enabled"
       }
     },
     "api": {
@@ -13550,6 +14310,7 @@
     ],
     "dataAttributes": [],
     "cssVars": [],
+    "descriptionEn": "Pie and donut chart.",
     "baseUiUrl": null,
     "dependencies": [
       "cn",
@@ -13564,42 +14325,52 @@
       "whenToUse": [
         "2–6 个部分占整体的比例构成（推荐使用环形 Donut + 中心总数）"
       ],
+      "whenToUseEn": [
+        "Part-to-whole proportions across 2–6 categories (donut style with centered total recommended)"
+      ],
       "alternatives": [
         {
           "slug": "bar-chart",
           "title": "BarChart",
           "cnTitle": "柱状图",
-          "when": "分类超过 6 个或需要精确比较相近数值大小"
+          "when": "分类超过 6 个或需要精确比较相近数值大小",
+          "whenEn": "More than 6 categories or precise comparison of close values"
         },
         {
           "slug": "treemap-chart",
           "title": "TreemapChart",
           "cnTitle": "矩形树图",
-          "when": "分类数量多或存在分层占比结构"
+          "when": "分类数量多或存在分层占比结构",
+          "whenEn": "Many categories or hierarchical part-to-whole proportions"
         },
         {
           "slug": "radial-chart",
           "title": "RadialChart",
           "cnTitle": "环形进度与仪表盘",
-          "when": "表达单一目标的完成百分比而非多分类拆分"
+          "when": "表达单一目标的完成百分比而非多分类拆分",
+          "whenEn": "Completion percentage toward a single goal rather than a full category split"
         }
       ],
       "accessibility": {
         "keys": [
           {
             "key": "← / →",
-            "desc": "按数据点依次读取并播报"
+            "desc": "按数据点依次读取并播报",
+            "descEn": "Step through and announce data points"
           },
           {
             "key": "Home / End",
-            "desc": "跳到首尾数据点"
+            "desc": "跳到首尾数据点",
+            "descEn": "Jump to the first or last data point"
           },
           {
             "key": "Esc",
-            "desc": "清除当前读取焦点"
+            "desc": "清除当前读取焦点",
+            "descEn": "Clear active reading focus"
           }
         ],
-        "reducedMotion": "useChartAnimate 在系统减动效时关闭 Recharts 过渡动画"
+        "reducedMotion": "useChartAnimate 在系统减动效时关闭 Recharts 过渡动画",
+        "reducedMotionEn": "useChartAnimate disables Recharts transitions when reduced motion is enabled"
       }
     },
     "api": {
@@ -13771,6 +14542,7 @@
     ],
     "dataAttributes": [],
     "cssVars": [],
+    "descriptionEn": "Radar chart for comparing multi-dimensional series.",
     "baseUiUrl": null,
     "dependencies": [
       "cn",
@@ -13784,30 +14556,38 @@
       "whenToUse": [
         "3–8 个固定维度的综合能力画像或多对象能力对比（模型评测、岗位画像）"
       ],
+      "whenToUseEn": [
+        "Multi-dimensional profiles or comparisons across 3–8 fixed dimensions (model benchmarks, skill profiles)"
+      ],
       "alternatives": [
         {
           "slug": "bar-chart",
           "title": "BarChart",
           "cnTitle": "柱状图",
-          "when": "维度超过 8 个或需要精确读取每个维度数值"
+          "when": "维度超过 8 个或需要精确读取每个维度数值",
+          "whenEn": "More than 8 dimensions or when exact per-dimension readings matter"
         }
       ],
       "accessibility": {
         "keys": [
           {
             "key": "← / →",
-            "desc": "按数据点依次读取并播报"
+            "desc": "按数据点依次读取并播报",
+            "descEn": "Step through and announce data points"
           },
           {
             "key": "Home / End",
-            "desc": "跳到首尾数据点"
+            "desc": "跳到首尾数据点",
+            "descEn": "Jump to the first or last data point"
           },
           {
             "key": "Esc",
-            "desc": "清除当前读取焦点"
+            "desc": "清除当前读取焦点",
+            "descEn": "Clear active reading focus"
           }
         ],
-        "reducedMotion": "useChartAnimate 在系统减动效时关闭 Recharts 过渡动画"
+        "reducedMotion": "useChartAnimate 在系统减动效时关闭 Recharts 过渡动画",
+        "reducedMotionEn": "useChartAnimate disables Recharts transitions when reduced motion is enabled"
       }
     },
     "api": {
@@ -14008,6 +14788,7 @@
     ],
     "dataAttributes": [],
     "cssVars": [],
+    "descriptionEn": "Multi-ring radial progress chart and semi-circular gauge.",
     "baseUiUrl": null,
     "dependencies": [
       "cn",
@@ -14022,28 +14803,35 @@
       "whenToUse": [
         "单个或多个目标的完成度环形条、半圆仪表盘（GaugeChart）"
       ],
+      "whenToUseEn": [
+        "Circular goal-completion rings or semi-circular gauges (GaugeChart) for one or more targets"
+      ],
       "alternatives": [
         {
           "slug": "pie-chart",
           "title": "PieChart",
           "cnTitle": "饼图",
-          "when": "展示各分类加总为 100% 的占比拆分"
+          "when": "展示各分类加总为 100% 的占比拆分",
+          "whenEn": "Category shares summing to 100%"
         },
         {
           "slug": "progress",
           "title": "Progress",
           "cnTitle": "进度条",
-          "when": "列表或表单内简洁的线性进度条"
+          "when": "列表或表单内简洁的线性进度条",
+          "whenEn": "Simple linear progress bar inside lists or forms"
         },
         {
           "slug": "bullet-chart",
           "title": "BulletChart",
           "cnTitle": "子弹图",
-          "when": "空间紧凑且需要标出目标线与优/良/差区间"
+          "when": "空间紧凑且需要标出目标线与优/良/差区间",
+          "whenEn": "Compact single-row target marker with qualitative performance bands"
         }
       ],
       "accessibility": {
-        "reducedMotion": "useChartAnimate 在系统减动效时关闭 Recharts 过渡动画"
+        "reducedMotion": "useChartAnimate 在系统减动效时关闭 Recharts 过渡动画",
+        "reducedMotionEn": "useChartAnimate disables Recharts transitions when reduced motion is enabled"
       }
     },
     "api": {
@@ -14320,6 +15108,7 @@
     ],
     "dataAttributes": [],
     "cssVars": [],
+    "descriptionEn": "Scatter plot and bubble chart.",
     "baseUiUrl": null,
     "dependencies": [
       "cn",
@@ -14333,22 +15122,28 @@
       "whenToUse": [
         "分析两个连续变量之间的相关性、聚类分布或气泡大小（第三维 zKey）"
       ],
+      "whenToUseEn": [
+        "Correlation, clustering, or bubble sizing (third dimension zKey) across two continuous variables"
+      ],
       "alternatives": [
         {
           "slug": "heatmap-chart",
           "title": "HeatmapChart",
           "cnTitle": "热力图",
-          "when": "两个维度是离散网格（星期 × 小时）且重点看密度热点"
+          "when": "两个维度是离散网格（星期 × 小时）且重点看密度热点",
+          "whenEn": "Discrete grids (day × hour) focused on density hotspots"
         },
         {
           "slug": "line-chart",
           "title": "LineChart",
           "cnTitle": "折线图",
-          "when": "数据按时间严格递增并需要连线表达变化过程"
+          "when": "数据按时间严格递增并需要连线表达变化过程",
+          "whenEn": "Strictly ordered time data connected to show progression"
         }
       ],
       "accessibility": {
-        "reducedMotion": "useChartAnimate 在系统减动效时关闭 Recharts 过渡动画"
+        "reducedMotion": "useChartAnimate 在系统减动效时关闭 Recharts 过渡动画",
+        "reducedMotionEn": "useChartAnimate disables Recharts transitions when reduced motion is enabled"
       }
     },
     "api": {
@@ -14569,6 +15364,7 @@
     ],
     "dataAttributes": [],
     "cssVars": [],
+    "descriptionEn": "Mixed bar, line, and area chart with dual Y-axis support.",
     "baseUiUrl": null,
     "dependencies": [
       "cn",
@@ -14582,36 +15378,45 @@
       "whenToUse": [
         "同图展示量级或类型不同的混合指标（如柱状营收 + 折线毛利率双轴）"
       ],
+      "whenToUseEn": [
+        "Combining mixed series types or dual-axis scales in one chart (e.g. revenue bars + margin line)"
+      ],
       "alternatives": [
         {
           "slug": "bar-chart",
           "title": "BarChart",
           "cnTitle": "柱状图",
-          "when": "所有系列量纲一致，纯柱状更清晰"
+          "when": "所有系列量纲一致，纯柱状更清晰",
+          "whenEn": "All series share the same unit and bar representation"
         },
         {
           "slug": "line-chart",
           "title": "LineChart",
           "cnTitle": "折线图",
-          "when": "所有系列均为同量纲趋势线"
+          "when": "所有系列均为同量纲趋势线",
+          "whenEn": "All series share the same unit as trend lines"
         }
       ],
       "accessibility": {
         "keys": [
           {
             "key": "← / →",
-            "desc": "按数据点依次读取并播报"
+            "desc": "按数据点依次读取并播报",
+            "descEn": "Step through and announce data points"
           },
           {
             "key": "Home / End",
-            "desc": "跳到首尾数据点"
+            "desc": "跳到首尾数据点",
+            "descEn": "Jump to the first or last data point"
           },
           {
             "key": "Esc",
-            "desc": "清除当前读取焦点"
+            "desc": "清除当前读取焦点",
+            "descEn": "Clear active reading focus"
           }
         ],
-        "reducedMotion": "useChartAnimate 在系统减动效时关闭 Recharts 过渡动画"
+        "reducedMotion": "useChartAnimate 在系统减动效时关闭 Recharts 过渡动画",
+        "reducedMotionEn": "useChartAnimate disables Recharts transitions when reduced motion is enabled"
       }
     },
     "api": {
@@ -14874,6 +15679,7 @@
     ],
     "dataAttributes": [],
     "cssVars": [],
+    "descriptionEn": "Axis-free sparkline chart designed to sit inside cards.",
     "baseUiUrl": null,
     "dependencies": [
       "cn",
@@ -14887,16 +15693,21 @@
       "whenToUse": [
         "指标卡片、表格行或列表里无坐标轴的极简趋势缩略图"
       ],
+      "whenToUseEn": [
+        "Minimal axis-free trend sparkline inside metric cards, table rows, or lists"
+      ],
       "alternatives": [
         {
           "slug": "line-chart",
           "title": "LineChart",
           "cnTitle": "折线图",
-          "when": "需要坐标轴刻度、图例与逐点交互 Tooltip"
+          "when": "需要坐标轴刻度、图例与逐点交互 Tooltip",
+          "whenEn": "Axis ticks, legends, and interactive point tooltips"
         }
       ],
       "accessibility": {
-        "reducedMotion": "useChartAnimate 在系统减动效时关闭 Recharts 过渡动画"
+        "reducedMotion": "useChartAnimate 在系统减动效时关闭 Recharts 过渡动画",
+        "reducedMotionEn": "useChartAnimate disables Recharts transitions when reduced motion is enabled"
       }
     },
     "api": {
@@ -15033,10 +15844,12 @@
     "dataAttributes": [
       {
         "attr": "data-level",
-        "desc": "单元格强度档位（0..4）"
+        "desc": "单元格强度档位（0..4）",
+        "descEn": "Cell intensity level (0..4)"
       }
     ],
     "cssVars": [],
+    "descriptionEn": "2D grid density and activity heatmap with cell tooltips.",
     "baseUiUrl": null,
     "dependencies": [
       "cn"
@@ -15051,22 +15864,28 @@
       "whenToUse": [
         "活跃日历、时段负载矩阵或相关性矩阵，用颜色深浅直观暴露高峰与低谷"
       ],
+      "whenToUseEn": [
+        "Activity calendars, time-slot load matrices, or correlation matrices highlighting peaks and troughs by color intensity"
+      ],
       "alternatives": [
         {
           "slug": "scatter-chart",
           "title": "ScatterChart",
           "cnTitle": "散点图",
-          "when": "横纵轴为连续实数坐标而非离散格子"
+          "when": "横纵轴为连续实数坐标而非离散格子",
+          "whenEn": "Continuous numeric X/Y coordinates instead of discrete cells"
         },
         {
           "slug": "bar-chart",
           "title": "BarChart",
           "cnTitle": "柱状图",
-          "when": "只需对比一维分类大小"
+          "when": "只需对比一维分类大小",
+          "whenEn": "Comparing a single dimension of categories"
         }
       ],
       "accessibility": {
-        "reducedMotion": "系统开启减动效时自动取消过渡与脉冲动画"
+        "reducedMotion": "系统开启减动效时自动取消过渡与脉冲动画",
+        "reducedMotionEn": "Automatically disables transitions and pulse animations when reduced motion is enabled"
       }
     },
     "api": {
@@ -15162,10 +15981,12 @@
     "dataAttributes": [
       {
         "attr": "data-variant",
-        "desc": "布局形态（bars | centered）"
+        "desc": "布局形态（bars | centered）",
+        "descEn": "Layout style (bars | centered)"
       }
     ],
     "cssVars": [],
+    "descriptionEn": "Stage conversion funnel with step-to-step conversion rates.",
     "baseUiUrl": null,
     "dependencies": [
       "cn"
@@ -15179,22 +16000,28 @@
       "whenToUse": [
         "严格单向递减的阶段转化分析（访问 → 注册 → 试用 → 付费），自动计算步进转化率"
       ],
+      "whenToUseEn": [
+        "Strictly monotonic stage conversion analysis (Visit → Sign up → Trial → Paid) with automatic step conversion rates"
+      ],
       "alternatives": [
         {
           "slug": "sankey-chart",
           "title": "SankeyChart",
           "cnTitle": "桑基图",
-          "when": "路径存在多分支分流、回流或多来源汇聚"
+          "when": "路径存在多分支分流、回流或多来源汇聚",
+          "whenEn": "Flows with branching, loops, or multiple converging sources"
         },
         {
           "slug": "bar-chart",
           "title": "BarChart",
           "cnTitle": "柱状图",
-          "when": "各阶段无先后转化关系，只是普通分类对比"
+          "when": "各阶段无先后转化关系，只是普通分类对比",
+          "whenEn": "Independent categories without sequential drop-off"
         }
       ],
       "accessibility": {
-        "reducedMotion": "系统开启减动效时自动取消过渡与脉冲动画"
+        "reducedMotion": "系统开启减动效时自动取消过渡与脉冲动画",
+        "reducedMotionEn": "Automatically disables transitions and pulse animations when reduced motion is enabled"
       }
     },
     "api": {
@@ -15310,6 +16137,7 @@
     ],
     "dataAttributes": [],
     "cssVars": [],
+    "descriptionEn": "Proportional area treemap for cost, storage, and sector breakdown.",
     "baseUiUrl": null,
     "dependencies": [
       "cn",
@@ -15324,22 +16152,28 @@
       "whenToUse": [
         "在有限矩形区域内展示大量分类的体量占比（磁盘占用、预算分布、品类营收）"
       ],
+      "whenToUseEn": [
+        "Comparing proportional volume across many categories in a compact rectangle (disk usage, budget breakdown, category revenue)"
+      ],
       "alternatives": [
         {
           "slug": "pie-chart",
           "title": "PieChart",
           "cnTitle": "饼图",
-          "when": "分类不超过 6 个，环形图更易读"
+          "when": "分类不超过 6 个，环形图更易读",
+          "whenEn": "6 or fewer categories where a donut chart is easier to scan"
         },
         {
           "slug": "bar-chart",
           "title": "BarChart",
           "cnTitle": "柱状图",
-          "when": "需要按精确排名和数值长度对比"
+          "when": "需要按精确排名和数值长度对比",
+          "whenEn": "Exact rankings and direct length comparisons"
         }
       ],
       "accessibility": {
-        "reducedMotion": "useChartAnimate 在系统减动效时关闭 Recharts 过渡动画"
+        "reducedMotion": "useChartAnimate 在系统减动效时关闭 Recharts 过渡动画",
+        "reducedMotionEn": "useChartAnimate disables Recharts transitions when reduced motion is enabled"
       }
     },
     "api": {
@@ -15489,6 +16323,7 @@
     ],
     "dataAttributes": [],
     "cssVars": [],
+    "descriptionEn": "Sankey diagram visualizing node flows and proportional band widths.",
     "baseUiUrl": null,
     "dependencies": [
       "cn",
@@ -15503,22 +16338,28 @@
       "whenToUse": [
         "多阶段、多分支的流量来源去向、资金流转或能耗分配（节点流向守恒）"
       ],
+      "whenToUseEn": [
+        "Multi-stage, multi-branch traffic, funds, or energy flows where volume is conserved across nodes"
+      ],
       "alternatives": [
         {
           "slug": "funnel-chart",
           "title": "FunnelChart",
           "cnTitle": "漏斗图",
-          "when": "单链条线性转化，无需展示分流去向"
+          "when": "单链条线性转化，无需展示分流去向",
+          "whenEn": "Single linear conversion pipeline without branching"
         },
         {
           "slug": "topology-canvas",
           "title": "TopologyCanvas",
           "cnTitle": "拓扑画布",
-          "when": "表达可缩放拖拽的系统架构拓扑而非流量占比"
+          "when": "表达可缩放拖拽的系统架构拓扑而非流量占比",
+          "whenEn": "Zoomable, draggable system architecture graph rather than proportional flows"
         }
       ],
       "accessibility": {
-        "reducedMotion": "系统开启减动效时自动取消过渡与脉冲动画"
+        "reducedMotion": "系统开启减动效时自动取消过渡与脉冲动画",
+        "reducedMotionEn": "Automatically disables transitions and pulse animations when reduced motion is enabled"
       }
     },
     "api": {
@@ -15654,6 +16495,7 @@
     ],
     "dataAttributes": [],
     "cssVars": [],
+    "descriptionEn": "Waterfall bridge chart with cumulative totals colored by trend direction.",
     "baseUiUrl": null,
     "dependencies": [
       "cn",
@@ -15668,30 +16510,38 @@
       "whenToUse": [
         "财务利润桥、ARR 变动或预算拆解：清晰展示期初、各项正负增减与期末合计"
       ],
+      "whenToUseEn": [
+        "Profit bridges, ARR movements, or budget breakdowns showing opening balance, positive/negative deltas, and closing total"
+      ],
       "alternatives": [
         {
           "slug": "bar-chart",
           "title": "BarChart",
           "cnTitle": "柱状图",
-          "when": "各项独立并行，不存在累计桥接关系"
+          "when": "各项独立并行，不存在累计桥接关系",
+          "whenEn": "Independent categories without cumulative bridging"
         }
       ],
       "accessibility": {
         "keys": [
           {
             "key": "← / →",
-            "desc": "按数据点依次读取并播报"
+            "desc": "按数据点依次读取并播报",
+            "descEn": "Step through and announce data points"
           },
           {
             "key": "Home / End",
-            "desc": "跳到首尾数据点"
+            "desc": "跳到首尾数据点",
+            "descEn": "Jump to the first or last data point"
           },
           {
             "key": "Esc",
-            "desc": "清除当前读取焦点"
+            "desc": "清除当前读取焦点",
+            "descEn": "Clear active reading focus"
           }
         ],
-        "reducedMotion": "useChartAnimate 在系统减动效时关闭 Recharts 过渡动画"
+        "reducedMotion": "useChartAnimate 在系统减动效时关闭 Recharts 过渡动画",
+        "reducedMotionEn": "useChartAnimate disables Recharts transitions when reduced motion is enabled"
       }
     },
     "api": {
@@ -15911,6 +16761,7 @@
     ],
     "dataAttributes": [],
     "cssVars": [],
+    "descriptionEn": "Bullet chart with three qualitative ranges and a target marker for SLOs and quotas.",
     "baseUiUrl": null,
     "dependencies": [
       "cn"
@@ -15924,22 +16775,28 @@
       "whenToUse": [
         "KPI 达成监控：在一行紧凑空间内同时呈现实际值、目标基准线与多段区间阈值"
       ],
+      "whenToUseEn": [
+        "Compact single-row KPI tracking showing actual value, target benchmark line, and threshold bands together"
+      ],
       "alternatives": [
         {
           "slug": "meter",
           "title": "Meter",
           "cnTitle": "计量条",
-          "when": "只需展示单一占用率，无目标线和多段背景区间"
+          "when": "只需展示单一占用率，无目标线和多段背景区间",
+          "whenEn": "Simple single utilization bar without target markers or background bands"
         },
         {
           "slug": "radial-chart",
           "title": "RadialChart",
           "cnTitle": "环形进度与仪表盘",
-          "when": "需要占据独立小卡的大号仪表盘视觉"
+          "when": "需要占据独立小卡的大号仪表盘视觉",
+          "whenEn": "Standalone large gauge visual occupying its own tile"
         }
       ],
       "accessibility": {
-        "reducedMotion": "系统开启减动效时自动取消过渡与脉冲动画"
+        "reducedMotion": "系统开启减动效时自动取消过渡与脉冲动画",
+        "reducedMotionEn": "Automatically disables transitions and pulse animations when reduced motion is enabled"
       }
     },
     "api": {
@@ -16070,24 +16927,29 @@
     "dataAttributes": [
       {
         "attr": "data-at-bottom",
-        "desc": "对话流滚动区当前处于底部"
+        "desc": "对话流滚动区当前处于底部",
+        "descEn": "Present when the conversation scroll view is at the bottom"
       },
       {
         "attr": "data-role",
-        "desc": "消息发送者角色（user | assistant | system）"
+        "desc": "消息发送者角色（user | assistant | system）",
+        "descEn": "Message sender role (user | assistant | system)"
       },
       {
         "attr": "data-variant",
-        "desc": "消息内容样式（flat | bubble | tinted）"
+        "desc": "消息内容样式（flat | bubble | tinted）",
+        "descEn": "Message surface style (flat | bubble | tinted)"
       },
       {
         "attr": "data-active",
-        "desc": "消息快捷操作按钮处于激活态"
+        "desc": "消息快捷操作按钮处于激活态",
+        "descEn": "Present when a quick message action button is active"
       }
     ],
     "cssVars": [
       "--radius-inner"
     ],
+    "descriptionEn": "Chat message list, bubbles, citations, and queued follow-up prompts.",
     "baseUiUrl": null,
     "dependencies": [
       "@phosphor-icons/react",
@@ -16103,12 +16965,16 @@
       "whenToUse": [
         "AI 问答或 Agent 工作台的主消息流，内置自动贴底滚动、回到底部按钮与分支切换"
       ],
+      "whenToUseEn": [
+        "Primary message stream for AI chat or agent workspaces with auto-stick scrolling, scroll-to-bottom button, and branch switching"
+      ],
       "alternatives": [
         {
           "slug": "ai-trace-waterfall",
           "title": "AiTraceWaterfall",
           "cnTitle": "AI 执行瀑布流",
-          "when": "排查多 Agent / 工具调用的毫秒级耗时瀑布流"
+          "when": "排查多 Agent / 工具调用的毫秒级耗时瀑布流",
+          "whenEn": "Inspecting millisecond latency across multi-agent and tool-call spans"
         }
       ]
     },
@@ -16403,20 +17269,24 @@
     "dataAttributes": [
       {
         "attr": "data-surface",
-        "desc": "输入框底色（white | soft）"
+        "desc": "输入框底色（white | soft）",
+        "descEn": "Composer background (white | soft)"
       },
       {
         "attr": "data-active",
-        "desc": "工具栏能力开关处于激活态"
+        "desc": "工具栏能力开关处于激活态",
+        "descEn": "Present when a toolbar capability toggle is active"
       },
       {
         "attr": "data-status",
-        "desc": "发送按钮状态（ready | submitted | streaming | error）"
+        "desc": "发送按钮状态（ready | submitted | streaming | error）",
+        "descEn": "Submit button state (ready | submitted | streaming | error)"
       }
     ],
     "cssVars": [
       "--radius-tile"
     ],
+    "descriptionEn": "AI prompt composer with attachments, connector bar, send, and stop controls.",
     "baseUiUrl": null,
     "dependencies": [
       "@phosphor-icons/react",
@@ -16431,23 +17301,29 @@
       "whenToUse": [
         "AI 对话底部的复合输入区，集合多行输入、附件、模式切换和发送/停止按钮"
       ],
+      "whenToUseEn": [
+        "Composite chat composer combining multi-line input, attachments, mode switches, and send/stop controls"
+      ],
       "alternatives": [
         {
           "slug": "textarea",
           "title": "Textarea",
           "cnTitle": "多行输入框",
-          "when": "普通表单里的纯多行文本输入框"
+          "when": "普通表单里的纯多行文本输入框",
+          "whenEn": "Plain multi-line text field inside a regular form"
         }
       ],
       "accessibility": {
         "keys": [
           {
             "key": "Enter",
-            "desc": "发送消息"
+            "desc": "发送消息",
+            "descEn": "Send message"
           },
           {
             "key": "Shift + Enter",
-            "desc": "换行"
+            "desc": "换行",
+            "descEn": "Insert line break"
           }
         ]
       }
@@ -16683,17 +17559,20 @@
     "dataAttributes": [
       {
         "attr": "data-streaming",
-        "desc": "推理内容正在流式输出"
+        "desc": "推理内容正在流式输出",
+        "descEn": "Present while reasoning text is streaming"
       },
       {
         "attr": "data-panel-open",
-        "desc": "推理明细面板已展开"
+        "desc": "推理明细面板已展开",
+        "descEn": "Present when the reasoning details panel is expanded"
       }
     ],
     "cssVars": [
       "--collapsible-panel-height",
       "--radius-inner"
     ],
+    "descriptionEn": "Collapsible AI reasoning panel with live timer and skip-to-answer action.",
     "baseUiUrl": null,
     "dependencies": [
       "@base-ui/react",
@@ -16709,28 +17588,35 @@
       "whenToUse": [
         "展示模型单段流式思考过程（如 DeepSeek / Claude Thinking），完成后自动折叠并显示耗时"
       ],
+      "whenToUseEn": [
+        "Single streaming thought block (e.g. DeepSeek / Claude Thinking) that auto-collapses with elapsed time once finished"
+      ],
       "alternatives": [
         {
           "slug": "ai-chain-of-thought",
           "title": "AiChainOfThought",
           "cnTitle": "AI 思考步骤",
-          "when": "思考过程是结构化的多步阶段（搜索、分析、结论）"
+          "when": "思考过程是结构化的多步阶段（搜索、分析、结论）",
+          "whenEn": "Structured multi-step stages (search, analyze, conclude)"
         },
         {
           "slug": "ai-trace-waterfall",
           "title": "AiTraceWaterfall",
           "cnTitle": "AI 执行瀑布流",
-          "when": "需要精确时间轴与父子 Span 耗时对比"
+          "when": "需要精确时间轴与父子 Span 耗时对比",
+          "whenEn": "Exact timelines and parent-child span latency breakdowns"
         }
       ],
       "accessibility": {
         "keys": [
           {
             "key": "Enter / Space",
-            "desc": "展开或折叠推理详情"
+            "desc": "展开或折叠推理详情",
+            "descEn": "Expand or collapse reasoning details"
           }
         ],
-        "reducedMotion": "系统开启减动效时自动取消过渡与脉冲动画"
+        "reducedMotion": "系统开启减动效时自动取消过渡与脉冲动画",
+        "reducedMotionEn": "Automatically disables transitions and pulse animations when reduced motion is enabled"
       }
     },
     "api": {
@@ -16856,13 +17742,15 @@
     "dataAttributes": [
       {
         "attr": "data-status",
-        "desc": "步骤状态（complete | active | pending | error）"
+        "desc": "步骤状态（complete | active | pending | error）",
+        "descEn": "Step status (complete | active | pending | error)"
       }
     ],
     "cssVars": [
       "--collapsible-panel-height",
       "--radius-inner"
     ],
+    "descriptionEn": "Timeline view for multi-step AI retrieval and analysis.",
     "baseUiUrl": null,
     "dependencies": [
       "@base-ui/react",
@@ -16877,24 +17765,30 @@
       "whenToUse": [
         "以有序步骤清单展示 Agent 的检索、工具与总结阶段及每步状态"
       ],
+      "whenToUseEn": [
+        "Ordered step list presenting an agent’s retrieval, tool, and synthesis stages with per-step status"
+      ],
       "alternatives": [
         {
           "slug": "ai-reasoning",
           "title": "AiReasoning",
           "cnTitle": "AI 推理过程",
-          "when": "模型输出的是单段连续思考文本"
+          "when": "模型输出的是单段连续思考文本",
+          "whenEn": "Single continuous stream of model thinking text"
         },
         {
           "slug": "ai-plan",
           "title": "AiPlan",
           "cnTitle": "执行计划",
-          "when": "执行前先向用户展示待办计划清单并逐项勾选完成"
+          "when": "执行前先向用户展示待办计划清单并逐项勾选完成",
+          "whenEn": "Upfront checklist of planned tasks updated as each step completes"
         },
         {
           "slug": "ai-trace-waterfall",
           "title": "AiTraceWaterfall",
           "cnTitle": "AI 执行瀑布流",
-          "when": "面向工程调试的完整 Span 耗时瀑布流"
+          "when": "面向工程调试的完整 Span 耗时瀑布流",
+          "whenEn": "Engineering-grade span waterfall with full timing data"
         }
       ]
     },
@@ -17019,17 +17913,20 @@
     "dataAttributes": [
       {
         "attr": "data-panel-open",
-        "desc": "工具入参/输出详情已展开"
+        "desc": "工具入参/输出详情已展开",
+        "descEn": "Present when tool input/output details are expanded"
       },
       {
         "attr": "data-tool-state",
-        "desc": "调用状态（input-streaming | input-available | approval-requested | output-available | output-error）"
+        "desc": "调用状态（input-streaming | input-available | approval-requested | output-available | output-error）",
+        "descEn": "Invocation state (input-streaming | input-available | approval-requested | output-available | output-error)"
       }
     ],
     "cssVars": [
       "--collapsible-panel-height",
       "--radius-inner"
     ],
+    "descriptionEn": "Displays a tool invocation’s status, structured arguments, and output.",
     "baseUiUrl": null,
     "dependencies": [
       "@base-ui/react",
@@ -17046,18 +17943,23 @@
       "whenToUse": [
         "在对话气泡内展示单次工具/MCP 调用的状态、入参 JSON 与返回输出"
       ],
+      "whenToUseEn": [
+        "Display status, JSON arguments, and returned output for a single tool or MCP call inside a chat turn"
+      ],
       "alternatives": [
         {
           "slug": "ai-trace-waterfall",
           "title": "AiTraceWaterfall",
           "cnTitle": "AI 执行瀑布流",
-          "when": "同时审视一整条嵌套调用链的时间轴与耗时分布"
+          "when": "同时审视一整条嵌套调用链的时间轴与耗时分布",
+          "whenEn": "Reviewing an entire nested call tree with timeline offsets"
         },
         {
           "slug": "ai-confirmation",
           "title": "AiConfirmation",
           "cnTitle": "操作确认",
-          "when": "高风险工具执行前需要先暂停并请用户批准"
+          "when": "高风险工具执行前需要先暂停并请用户批准",
+          "whenEn": "Pausing before a high-risk tool runs to request user approval"
         }
       ]
     },
@@ -17199,17 +18101,20 @@
     "dataAttributes": [
       {
         "attr": "data-streaming",
-        "desc": "计划仍在生成"
+        "desc": "计划仍在生成",
+        "descEn": "Present while the plan is still generating"
       },
       {
         "attr": "data-status",
-        "desc": "计划步骤状态（pending | running | done | skipped | error）"
+        "desc": "计划步骤状态（pending | running | done | skipped | error）",
+        "descEn": "Plan step status (pending | running | done | skipped | error)"
       }
     ],
     "cssVars": [
       "--collapsible-panel-height",
       "--radius-inner"
     ],
+    "descriptionEn": "Task breakdown and execution progress generated by an AI agent.",
     "baseUiUrl": null,
     "dependencies": [
       "@base-ui/react",
@@ -17224,18 +18129,23 @@
       "whenToUse": [
         "Agent 动手前先给出分步执行计划，并在执行中实时更新每项完成进度"
       ],
+      "whenToUseEn": [
+        "Present a step-by-step execution plan before the agent acts and update progress live as steps finish"
+      ],
       "alternatives": [
         {
           "slug": "stepper",
           "title": "Stepper",
           "cnTitle": "步骤条",
-          "when": "普通业务表单或向导页面的固定流程条"
+          "when": "普通业务表单或向导页面的固定流程条",
+          "whenEn": "Fixed multi-step indicator for standard forms or wizards"
         },
         {
           "slug": "ai-chain-of-thought",
           "title": "AiChainOfThought",
           "cnTitle": "AI 思考步骤",
-          "when": "事后或实时回放模型的思考检索轨迹"
+          "when": "事后或实时回放模型的思考检索轨迹",
+          "whenEn": "Replaying or streaming the model’s reasoning and retrieval trail"
         }
       ]
     },
@@ -17455,16 +18365,19 @@
     "dataAttributes": [
       {
         "attr": "data-state",
-        "desc": "审批状态（requested | approved | rejected）"
+        "desc": "审批状态（requested | approved | rejected）",
+        "descEn": "Approval state (requested | approved | rejected)"
       },
       {
         "attr": "data-risk",
-        "desc": "操作风险等级（low | medium | high）"
+        "desc": "操作风险等级（low | medium | high）",
+        "descEn": "Action risk level (low | medium | high)"
       }
     ],
     "cssVars": [
       "--radius-inner"
     ],
+    "descriptionEn": "Human-in-the-loop approval prompt before an agent runs sensitive actions.",
     "baseUiUrl": null,
     "dependencies": [
       "@phosphor-icons/react",
@@ -17480,24 +18393,30 @@
       "whenToUse": [
         "Human-in-the-loop 审批卡：Agent 执行写操作、命令或外发前在对话流内请求批准或拒绝"
       ],
+      "whenToUseEn": [
+        "Human-in-the-loop approval card inside chat for approving or rejecting writes, commands, or external actions"
+      ],
       "alternatives": [
         {
           "slug": "ai-diff-review",
           "title": "AiDiffReview",
           "cnTitle": "AI 补丁审查",
-          "when": "审批对象是代码/文件补丁，需要逐行 diff 与按文件接受/拒绝"
+          "when": "审批对象是代码/文件补丁，需要逐行 diff 与按文件接受/拒绝",
+          "whenEn": "Code or file patches requiring line-level diff inspection and per-file accept/reject"
         },
         {
           "slug": "ai-clarifying-question",
           "title": "AiClarifyingQuestion",
           "cnTitle": "AI 澄清提问",
-          "when": "信息不足需要向用户收集选项或补充说明，而非批不批准"
+          "when": "信息不足需要向用户收集选项或补充说明，而非批不批准",
+          "whenEn": "Collecting missing choices or context rather than approve/reject"
         },
         {
           "slug": "alert-dialog",
           "title": "AlertDialog",
           "cnTitle": "确认对话框",
-          "when": "非对话流里的常规页面删除确认弹窗"
+          "when": "非对话流里的常规页面删除确认弹窗",
+          "whenEn": "Standard page-level delete confirmation modal outside chat"
         }
       ]
     },
@@ -17691,13 +18610,15 @@
     "dataAttributes": [
       {
         "attr": "data-panel-open",
-        "desc": "引用来源列表已展开"
+        "desc": "引用来源列表已展开",
+        "descEn": "Present when the sources list is expanded"
       }
     ],
     "cssVars": [
       "--collapsible-panel-height",
       "--radius-inner"
     ],
+    "descriptionEn": "Reference source list and inline citation badges for AI answers.",
     "baseUiUrl": null,
     "dependencies": [
       "@base-ui/react",
@@ -17713,12 +18634,16 @@
       "whenToUse": [
         "RAG 或联网搜索回答中的行内角标引用与底部来源列表"
       ],
+      "whenToUseEn": [
+        "Inline citation badges and footer source lists for RAG or web-search answers"
+      ],
       "alternatives": [
         {
           "slug": "preview-card",
           "title": "PreviewCard",
           "cnTitle": "悬停预览",
-          "when": "通用页面链接的悬停预览卡片"
+          "when": "通用页面链接的悬停预览卡片",
+          "whenEn": "General hover preview card for standard links"
         }
       ]
     },
@@ -17918,16 +18843,19 @@
     "dataAttributes": [
       {
         "attr": "data-variant",
-        "desc": "代码块底色（light | dark）"
+        "desc": "代码块底色（light | dark）",
+        "descEn": "Code block surface theme (light | dark)"
       },
       {
         "attr": "data-status",
-        "desc": "终端运行状态（running | success | error）"
+        "desc": "终端运行状态（running | success | error）",
+        "descEn": "Terminal execution status (running | success | error)"
       }
     ],
     "cssVars": [
       "--radius-inner"
     ],
+    "descriptionEn": "Code block with diff highlighting and terminal output for AI responses.",
     "baseUiUrl": null,
     "dependencies": [
       "@phosphor-icons/react",
@@ -17943,18 +18871,23 @@
       "whenToUse": [
         "带语言标签、一键复制和终端输出样式的代码与命令行展示"
       ],
+      "whenToUseEn": [
+        "Syntax-labeled code snippets and terminal output with one-click copy"
+      ],
       "alternatives": [
         {
           "slug": "ai-diff-review",
           "title": "AiDiffReview",
           "cnTitle": "AI 补丁审查",
-          "when": "需要展示增删行 diff 并审批代码改动"
+          "when": "需要展示增删行 diff 并审批代码改动",
+          "whenEn": "Reviewing and approving line-level code changes"
         },
         {
           "slug": "json-viewer",
           "title": "JsonViewer",
           "cnTitle": "JSON 查看器",
-          "when": "需要树形折叠节点和复制 JSONPath"
+          "when": "需要树形折叠节点和复制 JSONPath",
+          "whenEn": "Collapsible JSON tree inspection with JSONPath copy"
         }
       ]
     },
@@ -18159,20 +19092,24 @@
     "dataAttributes": [
       {
         "attr": "data-layout",
-        "desc": "建议排列方式（wrap | scroll）"
+        "desc": "建议排列方式（wrap | scroll）",
+        "descEn": "Suggestion layout mode (wrap | scroll)"
       },
       {
         "attr": "data-variant",
-        "desc": "建议样式（neutral | tinted）"
+        "desc": "建议样式（neutral | tinted）",
+        "descEn": "Suggestion style (neutral | tinted)"
       },
       {
         "attr": "data-status",
-        "desc": "队列任务状态（pending | running | completed）"
+        "desc": "队列任务状态（pending | running | completed）",
+        "descEn": "Queued task status (pending | running | completed)"
       }
     ],
     "cssVars": [
       "--radius-inner"
     ],
+    "descriptionEn": "Quick prompt suggestion chips and pending task queue.",
     "baseUiUrl": null,
     "dependencies": [
       "@phosphor-icons/react",
@@ -18187,12 +19124,16 @@
       "whenToUse": [
         "空对话开场引导、回答后的下一步快捷追问，或排队中的待执行任务条"
       ],
+      "whenToUseEn": [
+        "Empty-chat starter prompts, quick follow-up chips after a reply, or queued upcoming tasks"
+      ],
       "alternatives": [
         {
           "slug": "ai-clarifying-question",
           "title": "AiClarifyingQuestion",
           "cnTitle": "AI 澄清提问",
-          "when": "需要用户在多个明确约束项里做出选择后才能继续"
+          "when": "需要用户在多个明确约束项里做出选择后才能继续",
+          "whenEn": "Blocking structured choices required before the agent can proceed"
         }
       ]
     },
@@ -18348,12 +19289,14 @@
     "dataAttributes": [
       {
         "attr": "data-popup-open",
-        "desc": "用量明细或模型选择浮层处于打开态"
+        "desc": "用量明细或模型选择浮层处于打开态",
+        "descEn": "Present when the usage breakdown or model selector popover is open"
       }
     ],
     "cssVars": [
       "--transform-origin"
     ],
+    "descriptionEn": "Context window token meter and model selector.",
     "baseUiUrl": null,
     "dependencies": [
       "@base-ui/react",
@@ -18369,12 +19312,16 @@
       "whenToUse": [
         "展示当前对话的上下文 Token 占用明细、费用估算与模型切换器"
       ],
+      "whenToUseEn": [
+        "Context-window token breakdown, cost estimate, and model switcher for an active conversation"
+      ],
       "alternatives": [
         {
           "slug": "meter",
           "title": "Meter",
           "cnTitle": "计量条",
-          "when": "普通存储或资源占用条，不涉及 Token 分项与模型选择"
+          "when": "普通存储或资源占用条，不涉及 Token 分项与模型选择",
+          "whenEn": "Generic storage or resource meter without token breakdown or model selection"
         }
       ]
     },
@@ -18694,13 +19641,15 @@
     "dataAttributes": [
       {
         "attr": "data-view",
-        "desc": "当前视图（preview | code）"
+        "desc": "当前视图（preview | code）",
+        "descEn": "Active view mode (preview | code)"
       }
     ],
     "cssVars": [
       "--radius-tile",
       "--radius-inner"
     ],
+    "descriptionEn": "Preview pane and checkpoints for AI-generated artifacts.",
     "baseUiUrl": null,
     "dependencies": [
       "@phosphor-icons/react",
@@ -18716,12 +19665,16 @@
       "whenToUse": [
         "在对话旁或卡片内承载可独立预览、复制与切换源码/渲染态的生成产物（文档、组件、HTML）"
       ],
+      "whenToUseEn": [
+        "Dedicated container for generated deliverables (documents, components, HTML) with copy and preview/source switching"
+      ],
       "alternatives": [
         {
           "slug": "ai-code-block",
           "title": "AiCodeBlock",
           "cnTitle": "代码块与终端",
-          "when": "对话流里内联展示单段代码，无需独立产物头部和预览切换"
+          "when": "对话流里内联展示单段代码，无需独立产物头部和预览切换",
+          "whenEn": "Short inline code block in chat without a separate artifact header or live preview"
         }
       ]
     },
@@ -18931,20 +19884,24 @@
     "dataAttributes": [
       {
         "attr": "data-kind",
-        "desc": "跨度类型（agent | llm | tool | retrieval）"
+        "desc": "跨度类型（agent | llm | tool | retrieval）",
+        "descEn": "Span type (agent | llm | tool | retrieval)"
       },
       {
         "attr": "data-status",
-        "desc": "执行状态（running | complete | error）"
+        "desc": "执行状态（running | complete | error）",
+        "descEn": "Execution status (running | complete | error)"
       },
       {
         "attr": "data-selected",
-        "desc": "当前选中跨度"
+        "desc": "当前选中跨度",
+        "descEn": "Present on the selected span"
       }
     ],
     "cssVars": [
       "--radius-inner"
     ],
+    "descriptionEn": "Waterfall timeline showing multi-agent and tool span durations and costs.",
     "baseUiUrl": null,
     "dependencies": [
       "cn",
@@ -18958,28 +19915,35 @@
       "whenToUse": [
         "Agent 可观测性与调试面板：按父子层级、时间偏移条和 Token/状态展示完整执行链路"
       ],
+      "whenToUseEn": [
+        "Agent observability and debugging panel showing nested spans, timing offset bars, token counts, and statuses"
+      ],
       "alternatives": [
         {
           "slug": "ai-chain-of-thought",
           "title": "AiChainOfThought",
           "cnTitle": "AI 思考步骤",
-          "when": "面向终端用户的简化思考步骤展示"
+          "when": "面向终端用户的简化思考步骤展示",
+          "whenEn": "Simplified user-facing reasoning steps"
         },
         {
           "slug": "ai-tool-call",
           "title": "AiToolCall",
           "cnTitle": "AI 工具调用",
-          "when": "对话流中展示单次工具调用的入参和返回结果"
+          "when": "对话流中展示单次工具调用的入参和返回结果",
+          "whenEn": "Single tool invocation inputs and outputs inline in chat"
         }
       ],
       "accessibility": {
         "keys": [
           {
             "key": "Enter / Space",
-            "desc": "展开或折叠子 Span 节点"
+            "desc": "展开或折叠子 Span 节点",
+            "descEn": "Expand or collapse child span nodes"
           }
         ],
-        "reducedMotion": "useReducedMotion 开启时关闭新增行弹簧动画，直接渲染位置"
+        "reducedMotion": "useReducedMotion 开启时关闭新增行弹簧动画，直接渲染位置",
+        "reducedMotionEn": "Disables spring entrance animations for new rows when useReducedMotion is active"
       }
     },
     "api": {
@@ -19213,16 +20177,19 @@
     "dataAttributes": [
       {
         "attr": "data-answered",
-        "desc": "已完成作答并折叠"
+        "desc": "已完成作答并折叠",
+        "descEn": "Present when answered and collapsed"
       },
       {
         "attr": "data-selected",
-        "desc": "当前选中选项"
+        "desc": "当前选中选项",
+        "descEn": "Present on the selected option"
       }
     ],
     "cssVars": [
       "--radius-inner"
     ],
+    "descriptionEn": "Follow-up prompt with quick options and custom input that collapses to a summary after answering.",
     "baseUiUrl": null,
     "dependencies": [
       "@phosphor-icons/react",
@@ -19239,18 +20206,23 @@
       "whenToUse": [
         "Agent 执行前需求不明确时，在对话中给出结构化单选/多选/补充输入卡片让用户澄清"
       ],
+      "whenToUseEn": [
+        "Structured single-select, multi-select, or free-text follow-up card when the agent needs clarification before acting"
+      ],
       "alternatives": [
         {
           "slug": "ai-confirmation",
           "title": "AiConfirmation",
           "cnTitle": "操作确认",
-          "when": "方案已确定，只需用户点击批准或拒绝"
+          "when": "方案已确定，只需用户点击批准或拒绝",
+          "whenEn": "The action is already defined and only needs approve or reject"
         },
         {
           "slug": "ai-suggestions",
           "title": "AiSuggestions",
           "cnTitle": "建议与任务队列",
-          "when": "非阻塞的快捷追问气泡，点一下直接发消息"
+          "when": "非阻塞的快捷追问气泡，点一下直接发消息",
+          "whenEn": "Non-blocking quick follow-up chips sent immediately on click"
         }
       ]
     },
@@ -19433,12 +20405,14 @@
     "dataAttributes": [
       {
         "attr": "data-decision",
-        "desc": "区块审批态（pending | accepted | rejected）"
+        "desc": "区块审批态（pending | accepted | rejected）",
+        "descEn": "Hunk review decision (pending | accepted | rejected)"
       }
     ],
     "cssVars": [
       "--radius-inner"
     ],
+    "descriptionEn": "Review and accept or reject AI-generated code patches hunk by hunk.",
     "baseUiUrl": null,
     "dependencies": [
       "@phosphor-icons/react",
@@ -19453,18 +20427,23 @@
       "whenToUse": [
         "AI 编程助手生成多文件修改时，展示行级增删差异并支持按文件或全局接受/拒绝"
       ],
+      "whenToUseEn": [
+        "Line-by-line additions/deletions across multi-file coding agent edits with per-file or global accept/reject"
+      ],
       "alternatives": [
         {
           "slug": "ai-code-block",
           "title": "AiCodeBlock",
           "cnTitle": "代码块与终端",
-          "when": "展示完整代码片段或终端日志，不涉及前后对比审批"
+          "when": "展示完整代码片段或终端日志，不涉及前后对比审批",
+          "whenEn": "Read-only code snippets or terminal output without before/after diff review"
         },
         {
           "slug": "ai-confirmation",
           "title": "AiConfirmation",
           "cnTitle": "操作确认",
-          "when": "审批命令行或 API 调用而非代码文件补丁"
+          "when": "审批命令行或 API 调用而非代码文件补丁",
+          "whenEn": "Approving shell commands or API calls rather than file patches"
         }
       ]
     },
@@ -19609,10 +20588,12 @@
     "dataAttributes": [
       {
         "attr": "data-state",
-        "desc": "语音状态（idle | connecting | listening | thinking | speaking）"
+        "desc": "语音状态（idle | connecting | listening | thinking | speaking）",
+        "descEn": "Voice state (idle | connecting | listening | thinking | speaking)"
       }
     ],
     "cssVars": [],
+    "descriptionEn": "Five-state voice orb, live audio level bars, and speech captions.",
     "baseUiUrl": null,
     "dependencies": [
       "@phosphor-icons/react",
@@ -19628,16 +20609,21 @@
       "whenToUse": [
         "语音输入/实时语音对话的录音波形条、状态徽章与麦克风控制"
       ],
+      "whenToUseEn": [
+        "Recording waveform bars, live status badge, and mic controls for voice input or real-time voice chat"
+      ],
       "alternatives": [
         {
           "slug": "ai-prompt-input",
           "title": "AiPromptInput",
           "cnTitle": "AI 输入框",
-          "when": "以键盘文字与附件输入为主的对话框"
+          "when": "以键盘文字与附件输入为主的对话框",
+          "whenEn": "Keyboard text and file-attachment chat composer"
         }
       ],
       "accessibility": {
-        "reducedMotion": "useReducedMotion 开启时停止波形跳动与脉冲环，保持静态电平条"
+        "reducedMotion": "useReducedMotion 开启时停止波形跳动与脉冲环，保持静态电平条",
+        "reducedMotionEn": "Stops waveform animation and pulse rings, showing static level bars when useReducedMotion is active"
       }
     },
     "api": {
@@ -19758,16 +20744,19 @@
     "dataAttributes": [
       {
         "attr": "data-kind",
-        "desc": "拦截类型（policy | injection | pii）"
+        "desc": "拦截类型（policy | injection | pii）",
+        "descEn": "Interception type (policy | injection | pii)"
       },
       {
         "attr": "data-revealed",
-        "desc": "脱敏文本已临时显示"
+        "desc": "脱敏文本已临时显示",
+        "descEn": "Present when redacted text is temporarily revealed"
       }
     ],
     "cssVars": [
       "--radius-inner"
     ],
+    "descriptionEn": "Policy block alert, prompt injection warning, and monospace PII redaction.",
     "baseUiUrl": null,
     "dependencies": [
       "@phosphor-icons/react",
@@ -19782,12 +20771,16 @@
       "whenToUse": [
         "标记输入/输出触发的内容安全、PII 脱敏、越权拦截或合规审查结果"
       ],
+      "whenToUseEn": [
+        "Surface content-safety, PII redaction, permission-block, or compliance check results on inputs and outputs"
+      ],
       "alternatives": [
         {
           "slug": "alert",
           "title": "Alert",
           "cnTitle": "提示横幅",
-          "when": "普通业务提示或系统告警横幅"
+          "when": "普通业务提示或系统告警横幅",
+          "whenEn": "General business notices or system warning banners"
         }
       ]
     },
@@ -19885,16 +20878,19 @@
     "dataAttributes": [
       {
         "attr": "data-surface",
-        "desc": "画布底面模式（canvas | transparent）"
+        "desc": "画布底面模式（canvas | transparent）",
+        "descEn": "Canvas background mode (canvas | transparent)"
       },
       {
         "attr": "data-direction",
-        "desc": "当前布局方向（LR | TB）"
+        "desc": "当前布局方向（LR | TB）",
+        "descEn": "Current layout direction (LR | TB)"
       }
     ],
     "cssVars": [
       "--glaze-canvas"
     ],
+    "descriptionEn": "Zoomable, pannable topology canvas with automatic layout and upstream/downstream highlighting.",
     "baseUiUrl": null,
     "dependencies": [
       "@xyflow/react",
@@ -19912,37 +20908,46 @@
       "whenToUse": [
         "微服务依赖、云架构、数据管道等可平移缩放的交互式节点拓扑画布（配合 elkjs 自动布局）"
       ],
+      "whenToUseEn": [
+        "Pannable, zoomable node-and-edge topology canvas for microservice dependencies, cloud architecture, or data pipelines (with elkjs auto-layout)"
+      ],
       "alternatives": [
         {
           "slug": "sankey-chart",
           "title": "SankeyChart",
           "cnTitle": "桑基图",
-          "when": "重点表达阶段之间的流量大小占比而非节点拓扑结构"
+          "when": "重点表达阶段之间的流量大小占比而非节点拓扑结构",
+          "whenEn": "Proportional flow volumes between stages rather than interactive node graphs"
         },
         {
           "slug": "tree-view",
           "title": "TreeView",
           "cnTitle": "树形视图",
-          "when": "纯树状层级列表，无需二维连线画布"
+          "when": "纯树状层级列表，无需二维连线画布",
+          "whenEn": "Pure hierarchical lists without a 2D connected canvas"
         }
       ],
       "accessibility": {
         "keys": [
           {
             "key": "Tab",
-            "desc": "在节点、连线和工具栏按钮之间移动焦点"
+            "desc": "在节点、连线和工具栏按钮之间移动焦点",
+            "descEn": "Move focus between nodes, edges, and toolbar buttons"
           },
           {
             "key": "Enter / Space",
-            "desc": "选中或取消选中当前节点、连线"
+            "desc": "选中或取消选中当前节点、连线",
+            "descEn": "Select or deselect the focused node or edge"
           },
           {
             "key": "Esc",
-            "desc": "取消选中"
+            "desc": "取消选中",
+            "descEn": "Clear selection"
           },
           {
             "key": "Enter（搜索框内）",
-            "desc": "跳到下一个命中的节点，Shift + Enter 跳到上一个"
+            "desc": "跳到下一个命中的节点，Shift + Enter 跳到上一个",
+            "descEn": "Jump to the next matched node (Shift + Enter for previous)"
           }
         ]
       }
@@ -20195,24 +21200,29 @@
     "dataAttributes": [
       {
         "attr": "data-kind",
-        "desc": "节点语义类型（service | database | firewall | switch 等 26 种）"
+        "desc": "节点语义类型（service | database | firewall | switch 等 26 种）",
+        "descEn": "Node semantic kind (26 types including service | database | firewall | switch)"
       },
       {
         "attr": "data-status",
-        "desc": "当前健康状态（normal | warning | error | info | disabled）"
+        "desc": "当前健康状态（normal | warning | error | info | disabled）",
+        "descEn": "Current health status (normal | warning | error | info | disabled)"
       },
       {
         "attr": "data-selected",
-        "desc": "节点处于选中高亮态"
+        "desc": "节点处于选中高亮态",
+        "descEn": "Present when the node is selected"
       },
       {
         "attr": "data-dimmed",
-        "desc": "链路追踪或过滤时弱化显示"
+        "desc": "链路追踪或过滤时弱化显示",
+        "descEn": "Present when dimmed during path tracing or filtering"
       }
     ],
     "cssVars": [
       "--radius-inner"
     ],
+    "descriptionEn": "Architecture node for servers, databases, and network devices.",
     "baseUiUrl": null,
     "dependencies": [
       "@phosphor-icons/react",
@@ -20519,28 +21529,34 @@
     "dataAttributes": [
       {
         "attr": "data-kind",
-        "desc": "分组类型（vpc | az | subnet | cluster | vlan | rack | zone）"
+        "desc": "分组类型（vpc | az | subnet | cluster | vlan | rack | zone）",
+        "descEn": "Group type (vpc | az | subnet | cluster | vlan | rack | zone)"
       },
       {
         "attr": "data-status",
-        "desc": "区域汇总状态"
+        "desc": "区域汇总状态",
+        "descEn": "Aggregated group health status"
       },
       {
         "attr": "data-collapsed",
-        "desc": "分组已收起"
+        "desc": "分组已收起",
+        "descEn": "Present when the group is collapsed"
       },
       {
         "attr": "data-selected",
-        "desc": "分组被选中高亮"
+        "desc": "分组被选中高亮",
+        "descEn": "Present when the group is selected"
       },
       {
         "attr": "data-dimmed",
-        "desc": "链路追踪或过滤时弱化显示"
+        "desc": "链路追踪或过滤时弱化显示",
+        "descEn": "Present when dimmed during path tracing or filtering"
       }
     ],
     "cssVars": [
       "--radius-tile"
     ],
+    "descriptionEn": "Grouping container for nodes such as VPCs, availability zones, and racks.",
     "baseUiUrl": null,
     "dependencies": [
       "@phosphor-icons/react",
@@ -20719,14 +21735,17 @@
     "dataAttributes": [
       {
         "attr": "data-status",
-        "desc": "链路健康状态（normal | warning | error | disabled）"
+        "desc": "链路健康状态（normal | warning | error | disabled）",
+        "descEn": "Link health status (normal | warning | error | disabled)"
       },
       {
         "attr": "data-selected",
-        "desc": "链路被选中高亮"
+        "desc": "链路被选中高亮",
+        "descEn": "Present when the link is selected"
       }
     ],
     "cssVars": [],
+    "descriptionEn": "Connection line between nodes with directional arrows, status styling, and animated traffic flow.",
     "baseUiUrl": null,
     "dependencies": [
       "@xyflow/react",
@@ -20863,6 +21882,7 @@
     "cssVars": [
       "--glaze-shadow-overlay"
     ],
+    "descriptionEn": "Toolbar, legend, and minimap controls for the topology canvas.",
     "baseUiUrl": null,
     "dependencies": [
       "@phosphor-icons/react",
@@ -21111,17 +22131,20 @@
     "dataAttributes": [
       {
         "attr": "data-kind",
-        "desc": "当前检查对象类型（edge | group | 节点类型）"
+        "desc": "当前检查对象类型（edge | group | 节点类型）",
+        "descEn": "Inspected element type (edge | group | node kind)"
       },
       {
         "attr": "data-status",
-        "desc": "当前对象健康状态"
+        "desc": "当前对象健康状态",
+        "descEn": "Current health status of the inspected element"
       }
     ],
     "cssVars": [
       "--radius-tile",
       "--radius-inner"
     ],
+    "descriptionEn": "Detail panel opened when inspecting a selected node, group, or edge.",
     "baseUiUrl": null,
     "dependencies": [
       "@phosphor-icons/react",

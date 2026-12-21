@@ -1,0 +1,9 @@
+{
+  "label: '浅色'": "label: 'Light'",
+  "label: '深色'": "label: 'Dark'",
+  "label: '跟随系统'": "label: 'System'",
+  "\"主题\"": "\"Theme\"",
+  "切换到浅色模式": "Switch to light mode",
+  "切换到深色模式": "Switch to dark mode",
+  "切换主题": "Toggle theme"
+}

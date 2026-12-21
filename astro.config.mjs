@@ -2,6 +2,7 @@ import { defineConfig, fontProviders } from 'astro/config'
 import cloudflare from '@astrojs/cloudflare'
 import react from '@astrojs/react'
 import tailwindcss from '@tailwindcss/vite'
+import { glazeExamplesEn } from './scripts/i18n/examples-en.mjs'
 
 const r = (rel) => new URL(rel, import.meta.url).pathname
 
@@ -24,6 +25,14 @@ const latinFont = (name, cssVariable, weights, styles = ['normal']) => ({
 
 export default defineConfig({
   site: 'https://github.com/pengtikui/glaze-ui',
+  i18n: {
+    locales: ['zh', 'en'],
+    defaultLocale: 'zh',
+    routing: {
+      prefixDefaultLocale: true,
+      redirectToDefaultLocale: false,
+    },
+  },
   // Every docs route is prerendered and served from Cloudflare's edge asset store;
   // the Worker only runs for requests that match no asset (404s, future on-demand routes).
   output: 'static',
@@ -55,7 +64,8 @@ export default defineConfig({
     },
   },
   vite: {
-    plugins: [tailwindcss()],
+    // `glazeExamplesEn` serves `<module>.en` twins of demos, cards and blocks with English sample data.
+    plugins: [glazeExamplesEn(), tailwindcss()],
     resolve: {
       alias: [
         { find: /^@\/components\/ui$/, replacement: r('./registry/glaze/ui/index.ts') },

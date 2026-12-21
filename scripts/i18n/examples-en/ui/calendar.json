@@ -1,0 +1,10 @@
+{
+  "zhCN": "enUS",
+  "'yyyy 年 M 月'": "'MMMM yyyy'",
+  "'M 月'": "'MMM'",
+  "'yyyy 年'": "'yyyy'",
+  "上个月": "Previous month",
+  "下个月": "Next month",
+  "选择月份": "Select month",
+  "选择年份": "Select year"
+}

@@ -1,0 +1,17 @@
+{
+  "线上告警": "Production alert",
+  "需求变更": "Change request",
+  "权限申请": "Access request",
+  "提交工单": "New ticket",
+  "提交": "Submit",
+  "已提交": "Submitted",
+  "请填写标题": "Title is required",
+  "至少输入 3 个字符": "At least 3 characters",
+  "标题": "Title",
+  "例如：华东网关证书续期": "e.g. Renew us-east gateway certificate",
+  "分类": "Category",
+  "请选择": "Select",
+  "补充说明": "Details",
+  "影响范围、期望完成时间": "Impact, expected due date",
+  "重置": "Reset"
+}

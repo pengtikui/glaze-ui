@@ -1,0 +1,8 @@
+{
+  "买入": "Buy",
+  "卖出": "Sell",
+  "分红": "Dividend",
+  "转入": "Deposit",
+  "转出": "Withdrawal",
+  "近 ${rows.length} 笔": "${rows.length} recent"
+}

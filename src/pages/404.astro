@@ -1,23 +1,49 @@
 ---
 import BaseLayout from '@/layouts/BaseLayout.astro'
 import { SiteHeaderIsland } from '@/docs/islands/SiteHeaderIsland'
+import { LOCALE_DETECT_EXPR } from '@/docs/i18n'
+
+// Redirect legacy unprefixed docs paths (e.g. /docs, /cards, /blocks, /pages, /icons) to /<locale>/...
+// and adapt 404 copy to English when the path starts with /en or the user prefers English.
+const NOT_FOUND_SCRIPT = `(function(){
+  var p = location.pathname.replace(/\\/+$/, '') || '/';
+  var legacy = /^\\/(docs|cards|blocks|pages|icons)(\\/|$)/.test(p);
+  if (legacy) {
+    var l = ${LOCALE_DETECT_EXPR};
+    location.replace('/' + l + p + location.search + location.hash);
+    return;
+  }
+  var isEn = p === '/en' || p.indexOf('/en/') === 0 || (!/^\\/zh(\\/|$)/.test(p) && ${LOCALE_DETECT_EXPR} === 'en');
+  if (isEn) {
+    document.documentElement.lang = 'en';
+    document.title = 'Page Not Found · Glaze UI';
+    var msg = document.getElementById('nf-msg');
+    var home = document.getElementById('nf-home');
+    var docs = document.getElementById('nf-docs');
+    if (msg) msg.textContent = 'This page does not exist.';
+    if (home) { home.textContent = 'Back to Home'; home.setAttribute('href', '/en'); }
+    if (docs) { docs.textContent = 'Read Docs'; docs.setAttribute('href', '/en/docs'); }
+  }
+})()`
 ---
 
 <BaseLayout title="页面未找到 · Glaze UI">
-  <SiteHeaderIsland pathname="/404" client:load />
+  <SiteHeaderIsland pathname="/zh/404" locale="zh" client:load />
   <main class="mx-auto flex min-h-[70vh] max-w-[640px] flex-col items-center justify-center gap-4 px-6 text-center">
     <div class="rounded-tile bg-glaze-n0 p-10">
       <h1 class="m-0 font-glaze-display text-[36px] font-bold text-glaze-sky-900">404</h1>
-      <p class="m-0 mt-2 text-[15px] text-glaze-n700">这个页面不存在。</p>
+      <p id="nf-msg" class="m-0 mt-2 text-[15px] text-glaze-n700">这个页面不存在。</p>
       <div class="mt-6 flex flex-wrap justify-center gap-2.5">
         <a
-          href="/"
+          id="nf-home"
+          href="/zh"
           class="inline-flex h-11 items-center rounded-full bg-glaze-sky-900 px-5 text-[14px] font-semibold text-glaze-on-inverse no-underline hover:brightness-110"
         >
           返回首页
         </a>
         <a
-          href="/docs"
+          id="nf-docs"
+          href="/zh/docs"
           class="inline-flex h-11 items-center rounded-full bg-glaze-n50 px-5 text-[14px] font-semibold text-glaze-n900 no-underline hover:bg-glaze-n100"
         >
           看文档
@@ -25,4 +51,5 @@ import { SiteHeaderIsland } from '@/docs/islands/SiteHeaderIsland'
       </div>
     </div>
   </main>
+  <script is:inline set:html={NOT_FOUND_SCRIPT} />
 </BaseLayout>

@@ -1,0 +1,8 @@
+{
+  "敏感信息": "Sensitive data",
+  "放行": "Allow",
+  "维持拦截": "Keep blocked",
+  "已放行": "Allowed",
+  "已拦截": "Blocked",
+  "撤销": "Undo"
+}

@@ -1,0 +1,11 @@
+{
+  "能源流向": "Energy flow",
+  "光伏": "Solar",
+  "家庭负载": "Home",
+  "储能": "Battery",
+  "'充'": "'In'",
+  "'放'": "'Out'",
+  "电网取电": "From grid",
+  "余电上网": "To grid",
+  "自给率": "Self-supply"
+}

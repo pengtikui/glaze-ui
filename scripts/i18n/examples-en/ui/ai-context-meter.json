@@ -1,0 +1,11 @@
+{
+  "上下文用量": "Context usage",
+  "label: '输入'": "label: 'Input'",
+  "label: '缓存命中'": "label: 'Cache hits'",
+  "label: '推理'": "label: 'Reasoning'",
+  "label: '输出'": "label: 'Output'",
+  "label: '输入 Tokens'": "label: 'Input tokens'",
+  "label: '推理 Tokens'": "label: 'Reasoning tokens'",
+  "label: '输出 Tokens'": "label: 'Output tokens'",
+  "model.tag === '极速'": "model.tag === 'Fast'"
+}

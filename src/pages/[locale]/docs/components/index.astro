@@ -1,0 +1,28 @@
+---
+import DocsLayout from '@/layouts/DocsLayout.astro'
+import { COMPONENT_CATEGORIES, COMPONENT_SUMMARIES } from '@/docs/data/catalog'
+import { ComponentsIndexIsland } from '@/docs/islands/ComponentsIndexIsland'
+import { LOCALES, type Locale } from '@/docs/i18n'
+import { getUi } from '@/docs/i18n/ui'
+
+export function getStaticPaths() {
+  return LOCALES.map((locale) => ({ params: { locale } }))
+}
+
+const locale = Astro.params.locale as Locale
+const ui = getUi(locale)
+
+const toc = COMPONENT_CATEGORIES.map((c) => ({
+  id: `cat-${c.id}`,
+  label: locale === 'en' ? c.en : c.title,
+}))
+---
+
+<DocsLayout
+  locale={locale}
+  title={ui.meta.componentsTitle}
+  description={ui.meta.componentsDescription(COMPONENT_SUMMARIES.length)}
+  toc={toc}
+>
+  <ComponentsIndexIsland components={COMPONENT_SUMMARIES} locale={locale} client:load />
+</DocsLayout>

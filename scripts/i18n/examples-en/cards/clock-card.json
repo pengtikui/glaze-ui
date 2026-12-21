@@ -1,0 +1,10 @@
+{
+  "星期日": "Sunday",
+  "星期一": "Monday",
+  "星期二": "Tuesday",
+  "星期三": "Wednesday",
+  "星期四": "Thursday",
+  "星期五": "Friday",
+  "星期六": "Saturday",
+  "${now.getFullYear()} 年 ${now.getMonth() + 1} 月 ${now.getDate()} 日": "${now.getMonth() + 1}/${now.getDate()}/${now.getFullYear()}"
+}

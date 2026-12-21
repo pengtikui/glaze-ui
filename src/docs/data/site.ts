@@ -36,19 +36,23 @@ export interface ComponentAlternativeDoc {
   title: string
   cnTitle: string
   when: string
+  whenEn?: string
 }
 
 export interface ComponentKeyBindingDoc {
   key: string
   desc: string
+  descEn?: string
 }
 
 export interface ComponentGuidanceDoc {
   whenToUse?: string[]
+  whenToUseEn?: string[]
   alternatives?: ComponentAlternativeDoc[]
   accessibility?: {
     keys?: ComponentKeyBindingDoc[]
     reducedMotion?: string
+    reducedMotionEn?: string
   }
 }
 
@@ -57,7 +61,9 @@ export interface SelectionGuideItemDoc {
   title: string
   cnTitle: string
   bestFor: string
+  bestForEn?: string
   avoidWhen: string
+  avoidWhenEn?: string
 }
 
 export interface SelectionGuideGroupDoc {
@@ -70,11 +76,14 @@ export interface SelectionGuideGroupDoc {
 export interface RuntimeContractDoc {
   id: string
   surface: string
+  surfaceEn?: string
   components: { slug: string; title: string }[]
   blockSlugs: string[]
   keys: string[]
   keyboard: string
+  keyboardEn?: string
   reducedMotion: string
+  reducedMotionEn?: string
 }
 
 export interface SelectionGuideDoc {
@@ -92,8 +101,9 @@ export interface ComponentDocMeta {
   baseUiPackage?: string
   baseUiUrl: string | null
   description: string
+  descriptionEn?: string
   parts: string[]
-  dataAttributes: { attr: string; desc: string }[]
+  dataAttributes: { attr: string; desc: string; descEn?: string }[]
   cssVars: string[]
   dependencies: string[]
   registryDependencies: string[]
@@ -112,7 +122,9 @@ export interface CardDocMeta {
   slug: string
   componentName: string
   cnName: string
+  enName?: string
   slots: string
+  slotsEn?: string
   size: 's' | 'w' | 't' | 'l' | 'f'
   domain: string
   dependencies: string[]
@@ -129,7 +141,9 @@ export interface BlockDocMeta {
   category: string
   tone: string
   description: string
+  descriptionEn?: string
   highlights: string[]
+  highlightsEn?: string[]
   dependencies: string[]
   registryDependencies: string[]
   props: PropDoc[]
@@ -145,11 +159,14 @@ export interface PageDocMeta {
   title: string
   enTitle: string
   badge: string
+  badgeEn?: string
   tone: string
   category: string
   fullBleed: boolean
   description: string
+  descriptionEn?: string
   highlights: string[]
+  highlightsEn?: string[]
   dependencies: string[]
   registryDependencies: string[]
 }
@@ -230,10 +247,12 @@ export interface CatalogCounts {
   pages: number
 }
 
-/** One row of `/search-index.json`, consumed lazily by the ⌘K dialog. */
+/** One row of `/<locale>/search-index.json`, consumed lazily by the ⌘K dialog. */
+export type SearchGroupKey = 'docs' | 'components' | 'cards' | 'blocks' | 'pages'
+
 export interface SearchIndexItem {
   id: string
-  group: '文档' | '组件' | '卡片' | '区块' | '页面'
+  group: SearchGroupKey
   title: string
   subtitle: string
   to: string

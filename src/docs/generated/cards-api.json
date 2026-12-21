@@ -4,7 +4,9 @@
     "slug": "status-card",
     "componentName": "StatusCard",
     "cnName": "状态",
+    "enName": "System Status",
     "slots": "标签 · 状态大字 · 状态点",
+    "slotsEn": "Label · large status text · status dot",
     "size": "s",
     "domain": "ops",
     "dependencies": [
@@ -74,7 +76,9 @@
     "slug": "metric-card",
     "componentName": "MetricCard",
     "cnName": "指标",
+    "enName": "KPI Metric",
     "slots": "标签 · 主数字 · 单位 · 图标",
+    "slotsEn": "Label · primary figure · unit · icon",
     "size": "s",
     "domain": "metrics",
     "dependencies": [
@@ -137,7 +141,9 @@
     "slug": "progress-card",
     "componentName": "ProgressCard",
     "cnName": "进度与配额",
+    "enName": "Progress & Quota",
     "slots": "标签 · 百分比或用量/总量 · 线性进度条 · 说明",
+    "slotsEn": "Label · percentage or used/total · linear progress bar · caption",
     "size": "s",
     "domain": "metrics",
     "dependencies": [
@@ -200,7 +206,9 @@
     "slug": "ring-card",
     "componentName": "RingCard",
     "cnName": "环形进度与评分",
+    "enName": "Ring Progress & Score",
     "slots": "单环进度或多环径向评分 · 中心指标 · 图例",
+    "slotsEn": "Single or multi-ring radial progress · center metric · legend",
     "size": "s",
     "domain": "metrics",
     "dependencies": [
@@ -284,7 +292,9 @@
     "slug": "spark-metric-card",
     "componentName": "SparkMetricCard",
     "cnName": "微图指标",
+    "enName": "Sparkline Metric",
     "slots": "KPI · 环比胶囊 · 面积/柱状/折线微图",
+    "slotsEn": "KPI · delta pill · area, bar, or line sparkline",
     "size": "s",
     "domain": "metrics",
     "dependencies": [
@@ -361,7 +371,9 @@
     "slug": "dot-matrix-card",
     "componentName": "DotMatrixCard",
     "cnName": "点阵占比",
+    "enName": "Dot Matrix",
     "slots": "标签 · 24 点阵 · 统计",
+    "slotsEn": "Label · 24-dot matrix · summary stat",
     "size": "s",
     "domain": "metrics",
     "dependencies": [
@@ -416,7 +428,9 @@
     "slug": "gauge-card",
     "componentName": "GaugeCard",
     "cnName": "仪表盘",
+    "enName": "Arc Gauge",
     "slots": "标签 · 弧形表盘 · 百分比",
+    "slotsEn": "Label · arc gauge · percentage",
     "size": "s",
     "domain": "metrics",
     "dependencies": [
@@ -471,7 +485,9 @@
     "slug": "quick-entry-card",
     "componentName": "QuickEntryCard",
     "cnName": "快捷入口",
+    "enName": "Quick Entry",
     "slots": "图标或平台徽章 · 标题 · 角标 · 跳转箭头",
+    "slotsEn": "Icon or platform badge · title · count badge · arrow",
     "size": "s",
     "domain": "controls",
     "dependencies": [
@@ -530,7 +546,9 @@
     "slug": "compare-card",
     "componentName": "CompareCard",
     "cnName": "两项对比",
+    "enName": "Two-Item Compare",
     "slots": "两项数值对比条 · 差值",
+    "slotsEn": "Paired comparison bars · delta",
     "size": "s",
     "domain": "metrics",
     "dependencies": [
@@ -585,7 +603,9 @@
     "slug": "countdown-card",
     "componentName": "CountdownCard",
     "cnName": "倒计时",
+    "enName": "Countdown",
     "slots": "事件名 · 剩余天数 · 进度格",
+    "slotsEn": "Event name · days remaining · progress blocks",
     "size": "s",
     "domain": "life",
     "dependencies": [
@@ -654,7 +674,9 @@
     "slug": "switch-card",
     "componentName": "SwitchCard",
     "cnName": "开关",
+    "enName": "Quick Switch",
     "slots": "图标 · 实时 Switch 开关",
+    "slotsEn": "Icon · live Switch toggle",
     "size": "s",
     "domain": "controls",
     "dependencies": [
@@ -732,7 +754,9 @@
     "slug": "members-card",
     "componentName": "MembersCard",
     "cnName": "成员",
+    "enName": "Team Members",
     "slots": "人数 · 头像组 · 活跃说明",
+    "slotsEn": "Headcount · avatar group · activity note",
     "size": "s",
     "domain": "workspace",
     "dependencies": [
@@ -788,7 +812,9 @@
     "slug": "clock-card",
     "componentName": "ClockCard",
     "cnName": "时钟",
+    "enName": "World Clock",
     "slots": "城市 · 实时时间 · 日期",
+    "slotsEn": "City · live time · date",
     "size": "s",
     "domain": "life",
     "dependencies": [
@@ -843,7 +869,9 @@
     "slug": "weather-card",
     "componentName": "WeatherCard",
     "cnName": "天气",
+    "enName": "Weather",
     "slots": "城市 · 温度 · 体感湿度",
+    "slotsEn": "City · temperature · feels-like and humidity",
     "size": "s",
     "domain": "life",
     "dependencies": [
@@ -900,7 +928,9 @@
     "slug": "battery-card",
     "componentName": "BatteryCard",
     "cnName": "电量",
+    "enName": "Battery Level",
     "slots": "设备 · 5 段电芯 · 剩余时长",
+    "slotsEn": "Device · 5-cell charge bar · remaining runtime",
     "size": "s",
     "domain": "life",
     "dependencies": [
@@ -956,7 +986,9 @@
     "slug": "temperature-card",
     "componentName": "TemperatureCard",
     "cnName": "温度调节",
+    "enName": "Thermostat",
     "slots": "房间 · 可交互 ± 调温",
+    "slotsEn": "Room · interactive +/- temperature controls",
     "size": "s",
     "domain": "life",
     "dependencies": [
@@ -1027,7 +1059,9 @@
     "slug": "streak-card",
     "componentName": "StreakCard",
     "cnName": "连续打卡",
+    "enName": "Daily Streak",
     "slots": "天数 · 7 天完成点阵",
+    "slotsEn": "Day count · 7-day completion dots",
     "size": "s",
     "domain": "life",
     "dependencies": [
@@ -1076,7 +1110,9 @@
     "slug": "rating-card",
     "componentName": "RatingCard",
     "cnName": "评分",
+    "enName": "Star Rating",
     "slots": "大数字评分 · 五星 · 评价数",
+    "slotsEn": "Large score · 5-star display · review count",
     "size": "s",
     "domain": "metrics",
     "dependencies": [
@@ -1125,7 +1161,9 @@
     "slug": "slider-control-card",
     "componentName": "SliderControlCard",
     "cnName": "滑块",
+    "enName": "Slider Control",
     "slots": "实时数值 · 嵌入式 Slider",
+    "slotsEn": "Live value · embedded Slider",
     "size": "s",
     "domain": "controls",
     "dependencies": [
@@ -1209,7 +1247,9 @@
     "slug": "mini-calendar-day-card",
     "componentName": "MiniCalendarDayCard",
     "cnName": "今日日期",
+    "enName": "Today Date",
     "slots": "月份胶囊 · 超大日期 · 日程数",
+    "slotsEn": "Month pill · oversized day number · event count",
     "size": "s",
     "domain": "life",
     "dependencies": [
@@ -1264,7 +1304,9 @@
     "slug": "health-pulse-card",
     "componentName": "HealthPulseCard",
     "cnName": "心率",
+    "enName": "Heart Rate",
     "slots": "BPM 大数字 · 心电折线",
+    "slotsEn": "Large BPM value · ECG sparkline",
     "size": "s",
     "domain": "life",
     "dependencies": [
@@ -1314,7 +1356,9 @@
     "slug": "water-intake-card",
     "componentName": "WaterIntakeCard",
     "cnName": "饮水记录",
+    "enName": "Water Intake",
     "slots": "杯数统计 · 点击 +1 交互",
+    "slotsEn": "Cup count · interactive +1 increment",
     "size": "s",
     "domain": "life",
     "dependencies": [
@@ -1364,7 +1408,9 @@
     "slug": "signal-strength-card",
     "componentName": "SignalStrengthCard",
     "cnName": "信号强度",
+    "enName": "Signal Strength",
     "slots": "SSID · 4 格信号柱 · 延迟",
+    "slotsEn": "SSID · 4-bar signal indicator · latency",
     "size": "s",
     "domain": "ops",
     "dependencies": [
@@ -1421,7 +1467,9 @@
     "slug": "disk-temp-card",
     "componentName": "DiskTempCard",
     "cnName": "硬件温度",
+    "enName": "Hardware Temp",
     "slots": "温度 · 竖条温度计 · 设备",
+    "slotsEn": "Temperature · vertical thermometer bar · device name",
     "size": "s",
     "domain": "ops",
     "dependencies": [
@@ -1477,7 +1525,9 @@
     "slug": "tag-cloud-card",
     "componentName": "TagCloudCard",
     "cnName": "标签云",
+    "enName": "Tag Cloud",
     "slots": "标题 · 多色 HueTag 集合",
+    "slotsEn": "Title · multi-hue HueTag cluster",
     "size": "s",
     "domain": "workspace",
     "dependencies": [
@@ -1518,7 +1568,9 @@
     "slug": "quick-action-grid-card",
     "componentName": "QuickActionGridCard",
     "cnName": "快捷操作",
+    "enName": "Quick Actions",
     "slots": "4 个高密度快捷按钮",
+    "slotsEn": "4 high-density shortcut buttons",
     "size": "s",
     "domain": "controls",
     "dependencies": [
@@ -1561,7 +1613,9 @@
     "slug": "ai-token-budget-card",
     "componentName": "AiTokenBudgetCard",
     "cnName": "Token 用量",
+    "enName": "Token Budget",
     "slots": "Token 环形用量 · 缓存命中 · 费用",
+    "slotsEn": "Radial token usage · cache hit rate · cost",
     "size": "s",
     "domain": "ai",
     "dependencies": [
@@ -1619,7 +1673,9 @@
     "slug": "ai-agent-status-card",
     "componentName": "AiAgentStatusCard",
     "cnName": "AI 运行状态",
+    "enName": "Agent Status",
     "slots": "模型标识 · 状态点 · 子智能体数",
+    "slotsEn": "Model badge · status dot · active subagent count",
     "size": "s",
     "domain": "ai",
     "dependencies": [
@@ -1698,7 +1754,9 @@
     "slug": "social-follower-card",
     "componentName": "SocialFollowerCard",
     "cnName": "粉丝数",
+    "enName": "Followers",
     "slots": "平台预设 · 粉丝大数 · 增长胶囊 · 关注按钮",
+    "slotsEn": "Platform preset · follower count · growth pill · follow button",
     "size": "s",
     "domain": "social",
     "dependencies": [
@@ -1840,7 +1898,9 @@
     "slug": "social-status-card",
     "componentName": "SocialStatusCard",
     "cnName": "社交状态",
+    "enName": "Social Status",
     "slots": "平台标识 · 状态点 · 正在进行的动态",
+    "slotsEn": "Platform badge · status dot · current activity",
     "size": "s",
     "domain": "social",
     "dependencies": [
@@ -1933,7 +1993,9 @@
     "slug": "social-qr-card",
     "componentName": "SocialQrCard",
     "cnName": "二维码名片",
+    "enName": "QR Contact",
     "slots": "品牌徽章 · 自适应点阵码 · 账号一键复制",
+    "slotsEn": "Brand badge · adaptive dot QR code · one-click handle copy",
     "size": "s",
     "domain": "social",
     "dependencies": [
@@ -2004,7 +2066,9 @@
     "slug": "social-support-card",
     "componentName": "SocialSupportCard",
     "cnName": "赞赏",
+    "enName": "Creator Support",
     "slots": "支持者头像组 · 目标进度条 · 多档位打赏支持",
+    "slotsEn": "Supporter avatars · goal progress bar · tiered tip options",
     "size": "s",
     "domain": "social",
     "dependencies": [
@@ -2092,7 +2156,9 @@
     "slug": "social-community-invite-card",
     "componentName": "SocialCommunityInviteCard",
     "cnName": "社区邀请",
+    "enName": "Community Invite",
     "slots": "在线状态点 · 成员头像组 · 一键加入社区",
+    "slotsEn": "Online status dot · member avatars · one-click join button",
     "size": "s",
     "domain": "social",
     "dependencies": [
@@ -2180,7 +2246,9 @@
     "slug": "quote-card",
     "componentName": "QuoteCard",
     "cnName": "行情报价",
+    "enName": "Market Quote",
     "slots": "代码/币种对 · 涨跌幅胶囊 · 现价 · 分时微图 · 区间高低",
+    "slotsEn": "Ticker/pair · change pill · last price · intraday sparkline · high/low",
     "size": "s",
     "domain": "finance",
     "dependencies": [
@@ -2286,7 +2354,9 @@
     "slug": "market-sentiment-card",
     "componentName": "MarketSentimentCard",
     "cnName": "市场情绪",
+    "enName": "Market Sentiment",
     "slots": "情绪标签胶囊 · 四段半圆仪表 + 指针 · 昨日/上周对比",
+    "slotsEn": "Sentiment pill · 4-segment arc gauge with needle · prior day/week delta",
     "size": "s",
     "domain": "finance",
     "dependencies": [
@@ -2349,7 +2419,9 @@
     "slug": "hold-action-card",
     "componentName": "HoldActionCard",
     "cnName": "长按确认",
+    "enName": "Hold to Confirm",
     "slots": "危险操作说明 · 长按进度确认按钮",
+    "slotsEn": "Risky action note · press-and-hold confirmation button",
     "size": "s",
     "domain": "controls",
     "dependencies": [
@@ -2435,7 +2507,9 @@
     "slug": "ssl-cert-expiry-card",
     "componentName": "SslCertExpiryCard",
     "cnName": "证书到期",
+    "enName": "SSL Certificate",
     "slots": "域名 · 剩余天数 · 自动续签状态 · 到期进度条",
+    "slotsEn": "Domain · days left · auto-renew status · expiry bar",
     "size": "s",
     "domain": "ops",
     "dependencies": [
@@ -2514,7 +2588,9 @@
     "slug": "savings-goal-card",
     "componentName": "SavingsGoalCard",
     "cnName": "储蓄目标",
+    "enName": "Savings Goal",
     "slots": "已存金额 · 目标占比 · 进度条 · 每月定投计划",
+    "slotsEn": "Saved amount · target percentage · progress bar · monthly contribution",
     "size": "s",
     "domain": "finance",
     "dependencies": [
@@ -2584,7 +2660,9 @@
     "slug": "poll-card",
     "componentName": "PollCard",
     "cnName": "快速投票",
+    "enName": "Quick Poll",
     "slots": "问题 · 可投票选项条 · 实时占比与票数",
+    "slotsEn": "Question · votable option bars · live percentages and vote counts",
     "size": "s",
     "domain": "workspace",
     "dependencies": [
@@ -2647,7 +2725,9 @@
     "slug": "area-trend-card",
     "componentName": "AreaTrendCard",
     "cnName": "面积趋势",
+    "enName": "Area Trend",
     "slots": "单序列或堆叠多序列面积图 · 现值 · 图例",
+    "slotsEn": "Single or stacked area chart · current value · legend",
     "size": "w",
     "domain": "charts",
     "dependencies": [
@@ -2738,7 +2818,9 @@
     "slug": "line-trend-card",
     "componentName": "LineTrendCard",
     "cnName": "折线对比与目标线",
+    "enName": "Line Trend & Target",
     "slots": "双线对比或目标参考线 · 状态胶囊",
+    "slotsEn": "Dual-line comparison or target reference line · status pill",
     "size": "w",
     "domain": "charts",
     "dependencies": [
@@ -2844,7 +2926,9 @@
     "slug": "app-launcher-card",
     "componentName": "AppLauncherCard",
     "cnName": "应用入口",
+    "enName": "App Launcher",
     "slots": "8 宫格彩色应用入口",
+    "slotsEn": "8-tile colorful app shortcut grid",
     "size": "w",
     "domain": "controls",
     "dependencies": [
@@ -2893,7 +2977,9 @@
     "slug": "steps-card",
     "componentName": "StepsCard",
     "cnName": "步骤流程",
+    "enName": "Step Flow",
     "slots": "编号进度 · 当前激活步骤",
+    "slotsEn": "Numbered progress steps · active step indicator",
     "size": "w",
     "domain": "workspace",
     "dependencies": [
@@ -2941,7 +3027,9 @@
     "slug": "object-detail-card",
     "componentName": "ObjectDetailCard",
     "cnName": "对象详情",
+    "enName": "Object Details",
     "slots": "图标 · 标题 · 属性键值",
+    "slotsEn": "Icon · title · key-value attributes",
     "size": "w",
     "domain": "ops",
     "dependencies": [
@@ -3021,7 +3109,9 @@
     "slug": "multi-metric-card",
     "componentName": "MultiMetricCard",
     "cnName": "多指标",
+    "enName": "Multi-Metric",
     "slots": "3 列并排指标 · 可选环比与迷你柱图",
+    "slotsEn": "3-column metrics · optional deltas and mini bars",
     "size": "w",
     "domain": "metrics",
     "dependencies": [
@@ -3056,7 +3146,9 @@
     "slug": "heatmap-card",
     "componentName": "HeatmapCard",
     "cnName": "热力图",
+    "enName": "Activity Heatmap",
     "slots": "7×24 活跃色阶方块矩阵",
+    "slotsEn": "7×24 intensity matrix grid",
     "size": "w",
     "domain": "charts",
     "dependencies": [
@@ -3104,7 +3196,9 @@
     "slug": "alert-banner-card",
     "componentName": "AlertBannerCard",
     "cnName": "告警横幅",
+    "enName": "Alert Banner",
     "slots": "标题 · 说明 · 动作按钮",
+    "slotsEn": "Title · description · action button",
     "size": "w",
     "domain": "ops",
     "dependencies": [
@@ -3169,7 +3263,9 @@
     "slug": "distribution-bar-card",
     "componentName": "DistributionBarCard",
     "cnName": "分布条",
+    "enName": "Distribution Bar",
     "slots": "堆叠彩色比例条 · 横向图例或纵向明细",
+    "slotsEn": "Stacked proportional color bar · horizontal legend or vertical breakdown",
     "size": "w",
     "domain": "metrics",
     "dependencies": [
@@ -3254,7 +3350,9 @@
     "slug": "media-player-card",
     "componentName": "MediaPlayerCard",
     "cnName": "媒体播放器",
+    "enName": "Media Player",
     "slots": "封面 · 播停切歌 · 进度条 · 支持 S 紧凑模式",
+    "slotsEn": "Cover art · play/pause/skip · scrubber bar · compact S mode",
     "size": "w",
     "domain": "life",
     "dependencies": [
@@ -3392,7 +3490,9 @@
     "slug": "uptime-strip-card",
     "componentName": "UptimeStripCard",
     "cnName": "30 天可用性",
+    "enName": "30-Day Uptime",
     "slots": "30 根可用性绿条 · Tooltip",
+    "slotsEn": "30 daily availability bars · hover tooltip",
     "size": "w",
     "domain": "ops",
     "dependencies": [
@@ -3442,7 +3542,9 @@
     "slug": "profile-card",
     "componentName": "ProfileCard",
     "cnName": "个人名片",
+    "enName": "Profile Bio",
     "slots": "头像认证 · 简介/职位 · 关注分享或 3 栏数据指标",
+    "slotsEn": "Verified avatar · bio/role · follow/share actions or 3-column stats",
     "size": "w",
     "domain": "social",
     "dependencies": [
@@ -3594,7 +3696,9 @@
     "slug": "command-launcher-card",
     "componentName": "CommandLauncherCard",
     "cnName": "命令搜索",
+    "enName": "Command Search",
     "slots": "卡片内模糊命令筛选与触发",
+    "slotsEn": "Inline fuzzy command filtering and execution",
     "size": "w",
     "domain": "controls",
     "dependencies": [
@@ -3650,7 +3754,9 @@
     "slug": "flight-route-card",
     "componentName": "FlightRouteCard",
     "cnName": "航班行程",
+    "enName": "Flight Route",
     "slots": "三字码 · 虚线航迹 · 登机口",
+    "slotsEn": "Airport codes · dashed flight path · gate info",
     "size": "w",
     "domain": "life",
     "dependencies": [
@@ -3734,7 +3840,9 @@
     "slug": "weather-forecast-card",
     "componentName": "WeatherForecastCard",
     "cnName": "天气预报",
+    "enName": "5-Day Forecast",
     "slots": "5 天最高/最低温与降水率",
+    "slotsEn": "5-day high/low temperatures and precipitation chance",
     "size": "w",
     "domain": "life",
     "dependencies": [
@@ -3776,7 +3884,9 @@
     "slug": "server-resource-card",
     "componentName": "ServerResourceCard",
     "cnName": "服务器资源",
+    "enName": "Server Resources",
     "slots": "CPU / RAM / Disk 并排环图",
+    "slotsEn": "Side-by-side CPU, RAM, and Disk rings",
     "size": "w",
     "domain": "ops",
     "dependencies": [
@@ -3833,7 +3943,9 @@
     "slug": "budget-meter-card",
     "componentName": "BudgetMeterCard",
     "cnName": "预算",
+    "enName": "Budget Meter",
     "slots": "自动语义 Meter · 分类标签",
+    "slotsEn": "Threshold-aware semantic Meter · category tags",
     "size": "w",
     "domain": "commerce",
     "dependencies": [
@@ -3890,7 +4002,9 @@
     "slug": "pomodoro-card",
     "componentName": "PomodoroCard",
     "cnName": "番茄钟",
+    "enName": "Pomodoro Timer",
     "slots": "可运行倒计时 · 开始/重置",
+    "slotsEn": "Live countdown timer · start/reset controls",
     "size": "w",
     "domain": "life",
     "dependencies": [
@@ -3940,7 +4054,9 @@
     "slug": "quick-note-card",
     "componentName": "QuickNoteCard",
     "cnName": "便签",
+    "enName": "Quick Note",
     "slots": "可编辑文本区 · 字数统计",
+    "slotsEn": "Editable note area · character count",
     "size": "w",
     "domain": "life",
     "dependencies": [
@@ -3995,7 +4111,9 @@
     "slug": "device-control-strip-card",
     "componentName": "DeviceControlStripCard",
     "cnName": "设备开关",
+    "enName": "Device Switches",
     "slots": "3 组可切换智能设备开关",
+    "slotsEn": "3 toggleable smart device switches",
     "size": "w",
     "domain": "life",
     "dependencies": [
@@ -4037,7 +4155,9 @@
     "slug": "milestone-banner-card",
     "componentName": "MilestoneBannerCard",
     "cnName": "里程碑",
+    "enName": "Milestone",
     "slots": "版本号 · 进度条 · 负责人头像",
+    "slotsEn": "Version tag · progress bar · owner avatars",
     "size": "w",
     "domain": "workspace",
     "dependencies": [
@@ -4101,7 +4221,9 @@
     "slug": "code-deploy-card",
     "componentName": "CodeDeployCard",
     "cnName": "部署状态",
+    "enName": "Deployment Status",
     "slots": "仓库 · 分支 · SHA · 构建耗时",
+    "slotsEn": "Repository · branch · commit SHA · build duration",
     "size": "w",
     "domain": "ops",
     "dependencies": [
@@ -4173,7 +4295,9 @@
     "slug": "notification-digest-card",
     "componentName": "NotificationDigestCard",
     "cnName": "消息摘要",
+    "enName": "Notification Digest",
     "slots": "未读数 · 分类标签 · 最新预览",
+    "slotsEn": "Unread count · category tags · latest preview",
     "size": "w",
     "domain": "workspace",
     "dependencies": [
@@ -4231,7 +4355,9 @@
     "slug": "horizontal-bar-rank-card",
     "componentName": "HorizontalBarRankCard",
     "cnName": "条形排行",
+    "enName": "Horizontal Bar Rank",
     "slots": "横向圆角条形图 · 悬停提示",
+    "slotsEn": "Rounded horizontal bar chart · hover tooltips",
     "size": "w",
     "domain": "charts",
     "dependencies": [
@@ -4307,7 +4433,9 @@
     "slug": "ai-prompt-bar-card",
     "componentName": "AiPromptBarCard",
     "cnName": "AI 提问栏",
+    "enName": "AI Prompt Bar",
     "slots": "模型选择 · 思考联网开关 · 快捷建议",
+    "slotsEn": "Model selector · reasoning and web-search toggles · quick suggestions",
     "size": "w",
     "domain": "ai",
     "dependencies": [
@@ -4373,7 +4501,9 @@
     "slug": "ai-approval-card",
     "componentName": "AiApprovalCard",
     "cnName": "操作审批",
+    "enName": "Agent Approval",
     "slots": "风险等级 · 命令预览 · 批准/拒绝",
+    "slotsEn": "Risk level · command preview · approve/reject buttons",
     "size": "w",
     "domain": "ai",
     "dependencies": [
@@ -4436,7 +4566,9 @@
     "slug": "date-range-card",
     "componentName": "DateRangeCard",
     "cnName": "日期区间",
+    "enName": "Date Range",
     "slots": "跨月区间选择与预设切换",
+    "slotsEn": "Cross-month range selection and quick preset switcher",
     "size": "w",
     "domain": "workspace",
     "dependencies": [
@@ -4503,7 +4635,9 @@
     "slug": "otp-verify-card",
     "componentName": "OtpVerifyCard",
     "cnName": "两步验证",
+    "enName": "Two-Factor Verify",
     "slots": "6 位安全验证码实时校验",
+    "slotsEn": "6-digit verification code input with live validation",
     "size": "w",
     "domain": "controls",
     "dependencies": [
@@ -4570,7 +4704,9 @@
     "slug": "node-health-chain-card",
     "componentName": "NodeHealthChainCard",
     "cnName": "服务链路",
+    "enName": "Service Chain",
     "slots": "上游依赖延迟链条",
+    "slotsEn": "Upstream dependency chain with hop latency",
     "size": "w",
     "domain": "ops",
     "dependencies": [
@@ -4631,7 +4767,9 @@
     "slug": "social-platform-row-card",
     "componentName": "SocialPlatformRowCard",
     "cnName": "多平台粉丝",
+    "enName": "Platform Followers",
     "slots": "全网总粉 · 4 平台粉丝数与增速快捷矩阵",
+    "slotsEn": "Total audience · 4-platform follower counts and growth rates",
     "size": "w",
     "domain": "social",
     "dependencies": [
@@ -4701,7 +4839,9 @@
     "slug": "social-post-highlight-card",
     "componentName": "SocialPostHighlightCard",
     "cnName": "置顶动态",
+    "enName": "Pinned Post",
     "slots": "平台账号 · 置顶推文正文 · 交互点赞与互动数",
+    "slotsEn": "Account handle · pinned post body · interactive like and engagement counts",
     "size": "w",
     "domain": "social",
     "dependencies": [
@@ -4815,7 +4955,9 @@
     "slug": "social-newsletter-card",
     "componentName": "SocialNewsletterCard",
     "cnName": "邮件订阅",
+    "enName": "Newsletter Signup",
     "slots": "读者头像组 · 最新期数 · 胶囊邮箱输入与一键订阅",
+    "slotsEn": "Reader avatars · latest issue · pill email input and subscribe button",
     "size": "w",
     "domain": "social",
     "dependencies": [
@@ -4916,7 +5058,9 @@
     "slug": "social-video-drop-card",
     "componentName": "SocialVideoDropCard",
     "cnName": "最新视频",
+    "enName": "Latest Video",
     "slots": "柔彩封面 · 订阅追番与稍后再看 · 播放量互动",
+    "slotsEn": "Pastel thumbnail · subscribe and watch-later controls · view metrics",
     "size": "w",
     "domain": "social",
     "dependencies": [
@@ -5030,7 +5174,9 @@
     "slug": "social-github-contrib-card",
     "componentName": "SocialGithubContribCard",
     "cnName": "GitHub 提交记录",
+    "enName": "GitHub Contributions",
     "slots": "7×18 绿阶贡献热力图 · 连续提交 · 语言条与 Follow",
+    "slotsEn": "7×18 contribution heatmap · streak · language bar and follow button",
     "size": "w",
     "domain": "social",
     "dependencies": [
@@ -5123,7 +5269,9 @@
     "slug": "social-app-download-card",
     "componentName": "SocialAppDownloadCard",
     "cnName": "App 下载",
+    "enName": "App Download",
     "slots": "应用图标 · 评分 · 交互式获取/下载按钮",
+    "slotsEn": "App icon · star rating · interactive install/download button",
     "size": "w",
     "domain": "social",
     "dependencies": [
@@ -5237,7 +5385,9 @@
     "slug": "portfolio-summary-card",
     "componentName": "PortfolioSummaryCard",
     "cnName": "投资组合",
+    "enName": "Portfolio Summary",
     "slots": "总资产大字 · 盈亏胶囊 + 收益率 · 周期分段切换 · 净值面积图",
+    "slotsEn": "Total equity · PnL pill and return rate · timeframe switcher · NAV area chart",
     "size": "w",
     "domain": "finance",
     "dependencies": [
@@ -5302,7 +5452,9 @@
     "slug": "sector-heatmap-card",
     "componentName": "SectorHeatmapCard",
     "cnName": "板块热力",
+    "enName": "Sector Heatmap",
     "slots": "涨跌图例条 · 板块热力网格 · 名称 + 涨跌幅",
+    "slotsEn": "Trend legend bar · sector grid tiles · name and percentage change",
     "size": "w",
     "domain": "finance",
     "dependencies": [
@@ -5351,7 +5503,9 @@
     "slug": "currency-converter-card",
     "componentName": "CurrencyConverterCard",
     "cnName": "汇率换算",
+    "enName": "Currency Converter",
     "slots": "金额输入 · 源/目标币种下拉 · 交换按钮 · 换算结果",
+    "slotsEn": "Amount input · source/target currency selects · swap button · converted output",
     "size": "w",
     "domain": "finance",
     "dependencies": [
@@ -5431,7 +5585,9 @@
     "slug": "bank-card-card",
     "componentName": "BankCardCard",
     "cnName": "银行卡",
+    "enName": "Bank Card",
     "slots": "银行名 + 卡组织 · 芯片 · 掩码卡号 + 显隐按钮 · 可用余额",
+    "slotsEn": "Bank and network · chip · masked number with reveal toggle · available balance",
     "size": "w",
     "domain": "finance",
     "dependencies": [
@@ -5523,7 +5679,9 @@
     "slug": "power-flow-card",
     "componentName": "PowerFlowCard",
     "cnName": "能源流向",
+    "enName": "Energy Flow",
     "slots": "光伏 / 储能 / 电网 / 负载四节点与动态功率流点",
+    "slotsEn": "Solar, battery, grid, and load nodes with animated power flow dots",
     "size": "w",
     "domain": "life",
     "dependencies": [
@@ -5594,7 +5752,9 @@
     "slug": "since-last-visit-card",
     "componentName": "SinceLastVisitCard",
     "cnName": "上次访问至今",
+    "enName": "Since Last Visit",
     "slots": "增量事件胶囊 · 带上次访问标注线的趋势面积图",
+    "slotsEn": "Delta event pill · trend area chart with last-visit reference line",
     "size": "w",
     "domain": "charts",
     "dependencies": [
@@ -5665,7 +5825,9 @@
     "slug": "forecast-alert-card",
     "componentName": "ForecastAlertCard",
     "cnName": "配额预测告警",
+    "enName": "Quota Forecast Alert",
     "slots": "用量摘要 · 预警胶囊 · 虚线预测趋势与配额红线",
+    "slotsEn": "Usage summary · alert pill · dashed forecast curve and quota threshold line",
     "size": "w",
     "domain": "commerce",
     "dependencies": [
@@ -5750,7 +5912,9 @@
     "slug": "webhook-retry-card",
     "componentName": "WebhookRetryCard",
     "cnName": "Webhook 重试",
+    "enName": "Webhook Retry",
     "slots": "端点地址 · 退避重试轴 · 失败码与立即重试按钮",
+    "slotsEn": "Endpoint URL · backoff retry timeline · error code and retry button",
     "size": "w",
     "domain": "ops",
     "dependencies": [
@@ -5815,7 +5979,9 @@
     "slug": "file-dropzone-card",
     "componentName": "FileDropzoneCard",
     "cnName": "文件上传",
+    "enName": "File Dropzone",
     "slots": "拖拽上传区 · 格式限制提示 · 已选文件队列",
+    "slotsEn": "Drag-and-drop area · format limit note · queued file list",
     "size": "w",
     "domain": "controls",
     "dependencies": [
@@ -5901,7 +6067,9 @@
     "slug": "bullet-target-card",
     "componentName": "BulletTargetCard",
     "cnName": "目标子弹图",
+    "enName": "Target Bullet Chart",
     "slots": "多指标实绩 vs 目标线 · 优/良/差区间带",
+    "slotsEn": "Actual vs target markers across multiple metrics with range bands",
     "size": "w",
     "domain": "charts",
     "dependencies": [
@@ -5950,7 +6118,9 @@
     "slug": "ai-voice-card",
     "componentName": "AiVoiceCard",
     "cnName": "AI 语音对话",
+    "enName": "AI Voice",
     "slots": "动态声球与声波条 · 状态切换 · 实时字幕",
+    "slotsEn": "Animated voice orb and audio bars · state switcher · live captions",
     "size": "w",
     "domain": "ai",
     "dependencies": [
@@ -6029,7 +6199,9 @@
     "slug": "ai-guardrail-card",
     "componentName": "AiGuardrailCard",
     "cnName": "AI 安全护栏",
+    "enName": "AI Guardrail",
     "slots": "策略命中类型 · 敏感文本脱敏摘录 · 放行/拦截",
+    "slotsEn": "Matched policy type · redacted excerpt · allow/block controls",
     "size": "w",
     "domain": "ai",
     "dependencies": [
@@ -6122,7 +6294,9 @@
     "slug": "ai-clarify-card",
     "componentName": "AiClarifyCard",
     "cnName": "AI 澄清追问",
+    "enName": "AI Clarify",
     "slots": "快捷键多选项确认 · 自定义补充输入",
+    "slotsEn": "Shortcut-enabled option picker · custom follow-up input",
     "size": "w",
     "domain": "ai",
     "dependencies": [
@@ -6197,7 +6371,9 @@
     "slug": "subscription-plan-card",
     "componentName": "SubscriptionPlanCard",
     "cnName": "当前套餐",
+    "enName": "Current Plan",
     "slots": "套餐版本 · 续费日期 · 席位进度条 · 升级入口",
+    "slotsEn": "Plan tier · renewal date · seat usage bar · upgrade action",
     "size": "w",
     "domain": "commerce",
     "dependencies": [
@@ -6298,7 +6474,9 @@
     "slug": "order-tracking-card",
     "componentName": "OrderTrackingCard",
     "cnName": "订单物流",
+    "enName": "Order Tracking",
     "slots": "订单号 · 承运商 · 横向节点进度 · 预计送达",
+    "slotsEn": "Order ID · carrier · horizontal milestone track · ETA",
     "size": "w",
     "domain": "commerce",
     "dependencies": [
@@ -6376,7 +6554,9 @@
     "slug": "experiment-card",
     "componentName": "ExperimentCard",
     "cnName": "A/B 实验对照",
+    "enName": "A/B Experiment",
     "slots": "实验组与对照组转化率 · 置信度 · 推全按钮",
+    "slotsEn": "Variant vs control conversion rates · confidence · rollout button",
     "size": "w",
     "domain": "charts",
     "dependencies": [
@@ -6463,7 +6643,9 @@
     "slug": "api-key-card",
     "componentName": "ApiKeyCard",
     "cnName": "API 密钥",
+    "enName": "API Key",
     "slots": "掩码密钥显隐 · 一键复制 · 作用域 · 轮换按钮",
+    "slotsEn": "Masked key reveal · one-click copy · scopes · rotate button",
     "size": "w",
     "domain": "ops",
     "dependencies": [
@@ -6572,7 +6754,9 @@
     "slug": "on-call-card",
     "componentName": "OnCallCard",
     "cnName": "值班排班",
+    "enName": "On-Call Rotation",
     "slots": "主/备值班人头像 · 交班倒计时 · 呼出按钮",
+    "slotsEn": "Primary/backup responder avatars · handoff countdown · page button",
     "size": "w",
     "domain": "ops",
     "dependencies": [
@@ -6653,7 +6837,9 @@
     "slug": "approval-request-card",
     "componentName": "ApprovalRequestCard",
     "cnName": "审批请求",
+    "enName": "Approval Request",
     "slots": "申请人头像 · 事由摘要 · 金额/范围 · 同意/驳回",
+    "slotsEn": "Requester avatar · summary · amount/scope · approve/reject actions",
     "size": "w",
     "domain": "workspace",
     "dependencies": [
@@ -6741,7 +6927,9 @@
     "slug": "nps-score-card",
     "componentName": "NpsScoreCard",
     "cnName": "NPS 净推荐值",
+    "enName": "NPS Score",
     "slots": "NPS 得分 · 推荐/中立/贬损三段分布条",
+    "slotsEn": "NPS figure · promoter/passive/detractor 3-segment distribution bar",
     "size": "w",
     "domain": "metrics",
     "dependencies": [
@@ -6819,7 +7007,9 @@
     "slug": "bar-list-card",
     "componentName": "BarListCard",
     "cnName": "排行列表",
+    "enName": "Ranked Bar List",
     "slots": "总指标 · 进度条排行列表",
+    "slotsEn": "Total metric · ranked horizontal progress rows",
     "size": "t",
     "domain": "metrics",
     "dependencies": [
@@ -6882,7 +7072,9 @@
     "slug": "event-timeline-card",
     "componentName": "EventTimelineCard",
     "cnName": "事件时间线",
+    "enName": "Event Timeline",
     "slots": "时间戳 · 状态点 · 事件描述",
+    "slotsEn": "Timestamps · status dots · event descriptions",
     "size": "t",
     "domain": "workspace",
     "dependencies": [
@@ -6930,7 +7122,9 @@
     "slug": "bar-trend-card",
     "componentName": "BarTrendCard",
     "cnName": "柱状趋势",
+    "enName": "Bar Trend",
     "slots": "大数字 · 单序列或堆叠多序列竖柱",
+    "slotsEn": "Headline number · single or stacked vertical bar chart",
     "size": "t",
     "domain": "charts",
     "dependencies": [
@@ -7007,7 +7201,9 @@
     "slug": "checklist-card",
     "componentName": "ChecklistCard",
     "cnName": "待办清单",
+    "enName": "Checklist",
     "slots": "复选框 · 完成统计 · 分类标签",
+    "slotsEn": "Checkboxes · completion count · category tags",
     "size": "t",
     "domain": "workspace",
     "dependencies": [
@@ -7050,7 +7246,9 @@
     "slug": "leaderboard-card",
     "componentName": "LeaderboardCard",
     "cnName": "排行榜",
+    "enName": "Leaderboard",
     "slots": "名次徽章 · 头像 · 得分",
+    "slotsEn": "Rank badges · avatars · scores",
     "size": "t",
     "domain": "workspace",
     "dependencies": [
@@ -7093,7 +7291,9 @@
     "slug": "file-list-card",
     "componentName": "FileListCard",
     "cnName": "最近文件",
+    "enName": "Recent Files",
     "slots": "文件类型图标 · 体积时间",
+    "slotsEn": "File type icons · file sizes and timestamps",
     "size": "t",
     "domain": "workspace",
     "dependencies": [
@@ -7136,7 +7336,9 @@
     "slug": "schedule-agenda-card",
     "componentName": "ScheduleAgendaCard",
     "cnName": "今日日程",
+    "enName": "Daily Agenda",
     "slots": "色条 · 时间 · 会议地点",
+    "slotsEn": "Color markers · time slots · meeting locations",
     "size": "t",
     "domain": "workspace",
     "dependencies": [
@@ -7178,7 +7380,9 @@
     "slug": "disk-partitions-card",
     "componentName": "DiskPartitionsCard",
     "cnName": "磁盘分区",
+    "enName": "Disk Partitions",
     "slots": "多卷 Meter · 挂载路径",
+    "slotsEn": "Per-volume Meters · mount paths",
     "size": "t",
     "domain": "ops",
     "dependencies": [
@@ -7220,7 +7424,9 @@
     "slug": "contact-list-card",
     "componentName": "ContactListCard",
     "cnName": "联系人",
+    "enName": "Contacts",
     "slots": "头像 · 角色 · 在线状态点",
+    "slotsEn": "Avatars · roles · online status dots",
     "size": "t",
     "domain": "workspace",
     "dependencies": [
@@ -7263,7 +7469,9 @@
     "slug": "habit-tracker-card",
     "componentName": "HabitTrackerCard",
     "cnName": "习惯打卡",
+    "enName": "Habit Tracker",
     "slots": "多习惯 × 7 日胶囊点阵",
+    "slotsEn": "Multiple habits × 7-day pill completion grid",
     "size": "t",
     "domain": "life",
     "dependencies": [
@@ -7304,7 +7512,9 @@
     "slug": "quick-settings-card",
     "componentName": "QuickSettingsCard",
     "cnName": "设置开关",
+    "enName": "Quick Settings",
     "slots": "多项实时 Switch 偏好项",
+    "slotsEn": "Multiple live Switch preference rows",
     "size": "t",
     "domain": "controls",
     "dependencies": [
@@ -7346,7 +7556,9 @@
     "slug": "funnel-card",
     "componentName": "FunnelCard",
     "cnName": "转化漏斗",
+    "enName": "Conversion Funnel",
     "slots": "4 阶段递减宽条 · 转化率",
+    "slotsEn": "4 tapered stage bars · conversion percentages",
     "size": "t",
     "domain": "charts",
     "dependencies": [
@@ -7388,7 +7600,9 @@
     "slug": "radial-goals-card",
     "componentName": "RadialGoalsCard",
     "cnName": "多环目标",
+    "enName": "Radial Goals",
     "slots": "3 环径向进度 · 目标明细行",
+    "slotsEn": "3-ring radial progress · goal breakdown rows",
     "size": "t",
     "domain": "charts",
     "dependencies": [
@@ -7451,7 +7665,9 @@
     "slug": "ai-plan-queue-card",
     "componentName": "AiPlanQueueCard",
     "cnName": "AI 计划与队列",
+    "enName": "AI Plan & Queue",
     "slots": "阶段进度条 · 执行步骤 · 待办队列",
+    "slotsEn": "Stage progress bar · execution steps · pending task queue",
     "size": "t",
     "domain": "ai",
     "dependencies": [
@@ -7514,7 +7730,9 @@
     "slug": "ai-sources-card",
     "componentName": "AiSourcesCard",
     "cnName": "参考来源",
+    "enName": "Reference Sources",
     "slots": "语义命中文档 · 相关度 · 摘要跳转",
+    "slotsEn": "Matched documents · relevance scores · snippet links",
     "size": "t",
     "domain": "ai",
     "dependencies": [
@@ -7565,7 +7783,9 @@
     "slug": "social-links-stack-card",
     "componentName": "SocialLinksStackCard",
     "cnName": "链接列表",
+    "enName": "Link Stack",
     "slots": "头像抬头 · 胶囊堆叠链接树 · 底部社媒栏",
+    "slotsEn": "Avatar header · stacked pill links · social icon footer",
     "size": "t",
     "domain": "social",
     "dependencies": [
@@ -7665,7 +7885,9 @@
     "slug": "social-presence-list-card",
     "componentName": "SocialPresenceListCard",
     "cnName": "多平台状态",
+    "enName": "Multi-Platform Presence",
     "slots": "总体可用状态 · 多平台实时动态与粉丝数列表",
+    "slotsEn": "Overall availability status · live platform activity and follower rows",
     "size": "t",
     "domain": "social",
     "dependencies": [
@@ -7730,7 +7952,9 @@
     "slug": "social-milestone-feed-card",
     "componentName": "SocialMilestoneFeedCard",
     "cnName": "涨粉里程碑",
+    "enName": "Follower Milestones",
     "slots": "跨平台成就时间轴 · 平台图标与高亮数据胶囊",
+    "slotsEn": "Cross-platform achievement timeline · platform icons and stat pills",
     "size": "t",
     "domain": "social",
     "dependencies": [
@@ -7788,7 +8012,9 @@
     "slug": "market-movers-card",
     "componentName": "MarketMoversCard",
     "cnName": "涨跌幅榜",
+    "enName": "Market Movers",
     "slots": "榜单分段切换 · 排名行（代码/现价/涨跌幅）",
+    "slotsEn": "List switcher · ranked rows with ticker, price, and percent change",
     "size": "t",
     "domain": "finance",
     "dependencies": [
@@ -7859,7 +8085,9 @@
     "slug": "order-book-card",
     "componentName": "OrderBookCard",
     "cnName": "买卖盘口",
+    "enName": "Order Book",
     "slots": "五档卖盘深度条 · 最新价 + 价差 · 五档买盘深度条",
+    "slotsEn": "5 ask depth levels · last price and spread · 5 bid depth levels",
     "size": "t",
     "domain": "finance",
     "dependencies": [
@@ -7949,7 +8177,9 @@
     "slug": "transaction-list-card",
     "componentName": "TransactionListCard",
     "cnName": "交易流水",
+    "enName": "Transactions",
     "slots": "类型图标 · 标题/说明 · 带符号金额 · 时间",
+    "slotsEn": "Type icon · title/memo · signed amount · timestamp",
     "size": "t",
     "domain": "finance",
     "dependencies": [
@@ -8012,7 +8242,9 @@
     "slug": "invoice-history-card",
     "componentName": "InvoiceHistoryCard",
     "cnName": "账单发票",
+    "enName": "Invoice History",
     "slots": "账期 · 金额 · 支付状态胶囊 · 下载发票",
+    "slotsEn": "Billing period · amount · payment status pill · invoice download",
     "size": "t",
     "domain": "commerce",
     "dependencies": [
@@ -8070,7 +8302,9 @@
     "slug": "hero-metric-card",
     "componentName": "HeroMetricCard",
     "cnName": "主指标",
+    "enName": "Hero Metric",
     "slots": "深色底 · 趋势线 · 3 副指标",
+    "slotsEn": "Dark surface · trend line · 3 secondary metrics",
     "size": "l",
     "domain": "metrics",
     "dependencies": [
@@ -8133,7 +8367,9 @@
     "slug": "donut-chart-card",
     "componentName": "DonutChartCard",
     "cnName": "环形图",
+    "enName": "Donut Chart",
     "slots": "多段圆环 · 中心汇总 · 图例",
+    "slotsEn": "Multi-segment donut · center total · legend",
     "size": "l",
     "domain": "charts",
     "dependencies": [
@@ -8195,7 +8431,9 @@
     "slug": "item-list-card",
     "componentName": "ItemListCard",
     "cnName": "明细列表",
+    "enName": "Item List",
     "slots": "图标 · 标题 · 状态胶囊列表",
+    "slotsEn": "Icons · titles · status pill rows",
     "size": "l",
     "domain": "workspace",
     "dependencies": [
@@ -8245,7 +8483,9 @@
     "slug": "calendar-card",
     "componentName": "CalendarCard",
     "cnName": "日历",
+    "enName": "Calendar",
     "slots": "月份切换 · 事件圆点 · 日期选择",
+    "slotsEn": "Month switcher · event dots · date selection",
     "size": "l",
     "domain": "workspace",
     "dependencies": [
@@ -8308,7 +8548,9 @@
     "slug": "grouped-bar-chart-card",
     "componentName": "GroupedBarChartCard",
     "cnName": "分组柱状图",
+    "enName": "Grouped Bar Chart",
     "slots": "双色并排分组柱状图",
+    "slotsEn": "Two-tone side-by-side grouped bars",
     "size": "l",
     "domain": "charts",
     "dependencies": [
@@ -8371,7 +8613,9 @@
     "slug": "kanban-mini-card",
     "componentName": "KanbanMiniCard",
     "cnName": "迷你看板",
+    "enName": "Mini Kanban",
     "slots": "泳道计数 · 任务卡片组",
+    "slotsEn": "Column counters · stacked task cards",
     "size": "l",
     "domain": "workspace",
     "dependencies": [
@@ -8413,7 +8657,9 @@
     "slug": "activity-feed-card",
     "componentName": "ActivityFeedCard",
     "cnName": "动态",
+    "enName": "Activity Feed",
     "slots": "头像 · 动作目标 · 时间",
+    "slotsEn": "Avatars · action targets · timestamps",
     "size": "l",
     "domain": "workspace",
     "dependencies": [
@@ -8455,7 +8701,9 @@
     "slug": "server-rack-card",
     "componentName": "ServerRackCard",
     "cnName": "机架监控",
+    "enName": "Server Rack",
     "slots": "深色机柜 · 状态灯 · 负载条",
+    "slotsEn": "Dark rack bay · status LEDs · load bars",
     "size": "l",
     "domain": "ops",
     "dependencies": [
@@ -8499,7 +8747,9 @@
     "slug": "floor-plan-sensor-card",
     "componentName": "FloorPlanSensorCard",
     "cnName": "房间传感器",
+    "enName": "Room Sensors",
     "slots": "4 房间温湿度与灯光状态",
+    "slotsEn": "4-room temperature, humidity, and lighting status",
     "size": "l",
     "domain": "life",
     "dependencies": [
@@ -8542,7 +8792,9 @@
     "slug": "chat-preview-card",
     "componentName": "ChatPreviewCard",
     "cnName": "会话预览",
+    "enName": "Chat Preview",
     "slots": "团队会话 · 快捷回复",
+    "slotsEn": "Team message thread · quick reply input",
     "size": "l",
     "domain": "workspace",
     "dependencies": [
@@ -8595,7 +8847,9 @@
     "slug": "gallery-showcase-card",
     "componentName": "GalleryShowcaseCard",
     "cnName": "相册与作品集",
+    "enName": "Gallery Showcase",
     "slots": "2×2 相册色块或交互式设计作品画廊",
+    "slotsEn": "2×2 media tiles or interactive portfolio gallery",
     "size": "l",
     "domain": "social",
     "dependencies": [
@@ -8688,7 +8942,9 @@
     "slug": "incident-log-card",
     "componentName": "IncidentLogCard",
     "cnName": "告警日志",
+    "enName": "Incident Log",
     "slots": "事件编号 · 影响服务 · 状态",
+    "slotsEn": "Incident IDs · affected services · status badges",
     "size": "l",
     "domain": "ops",
     "dependencies": [
@@ -8732,7 +8988,9 @@
     "slug": "composed-chart-card",
     "componentName": "ComposedChartCard",
     "cnName": "双轴组合图",
+    "enName": "Dual-Axis Composed Chart",
     "slots": "柱状 + 面积 + 折线双 Y 轴 · 支持 L/F 尺寸",
+    "slotsEn": "Bar, area, and line series with dual Y-axes · supports L/F sizes",
     "size": "l",
     "domain": "charts",
     "dependencies": [
@@ -8824,7 +9082,9 @@
     "slug": "scatter-bubble-card",
     "componentName": "ScatterBubbleCard",
     "cnName": "散点气泡图",
+    "enName": "Scatter & Bubble Chart",
     "slots": "多组 X/Y 散点 · Z 轴气泡映射",
+    "slotsEn": "Multi-series X/Y points · Z-axis bubble sizing",
     "size": "l",
     "domain": "charts",
     "dependencies": [
@@ -8937,7 +9197,9 @@
     "slug": "multi-radar-compare-card",
     "componentName": "MultiRadarCompareCard",
     "cnName": "雷达对比",
+    "enName": "Radar Compare",
     "slots": "单/双序列对比 · 多边形/同心圆切换",
+    "slotsEn": "Single/dual series radar · polygon or circular grid toggle",
     "size": "l",
     "domain": "charts",
     "dependencies": [
@@ -9001,7 +9263,9 @@
     "slug": "ai-assistant-card",
     "componentName": "AiAssistantCard",
     "cnName": "AI 对话",
+    "enName": "AI Assistant",
     "slots": "流式推理折叠 · 对话流 · 实时发送",
+    "slotsEn": "Collapsible streaming reasoning · message stream · live composer",
     "size": "l",
     "domain": "ai",
     "dependencies": [
@@ -9054,7 +9318,9 @@
     "slug": "ai-trace-inspector-card",
     "componentName": "AiTraceInspectorCard",
     "cnName": "AI 执行过程",
+    "enName": "AI Trace Inspector",
     "slots": "思维链步骤 · 检索胶囊 · 工具入参输出",
+    "slotsEn": "Chain-of-thought steps · retrieval chips · tool inputs and outputs",
     "size": "l",
     "domain": "ai",
     "dependencies": [
@@ -9112,7 +9378,9 @@
     "slug": "service-mesh-card",
     "componentName": "ServiceMeshCard",
     "cnName": "服务依赖",
+    "enName": "Service Mesh",
     "slots": "核心指标带 · 紧凑交互拓扑预览",
+    "slotsEn": "Core KPI strip · compact interactive topology preview",
     "size": "l",
     "domain": "ops",
     "dependencies": [
@@ -9199,7 +9467,9 @@
     "slug": "quick-form-card",
     "componentName": "QuickFormCard",
     "cnName": "快捷表单",
+    "enName": "Quick Form",
     "slots": "轻量工单提交与实时校验",
+    "slotsEn": "Lightweight ticket submission with live validation",
     "size": "l",
     "domain": "controls",
     "dependencies": [
@@ -9259,7 +9529,9 @@
     "slug": "social-audience-trend-card",
     "componentName": "SocialAudienceTrendCard",
     "cnName": "涨粉趋势",
+    "enName": "Audience Trend",
     "slots": "多平台分段切换 · 面积趋势图 · 互动率与日均净增",
+    "slotsEn": "Platform segmented switcher · area trend · engagement rate and daily net gain",
     "size": "l",
     "domain": "social",
     "dependencies": [
@@ -9303,7 +9575,9 @@
     "slug": "candlestick-chart-card",
     "componentName": "CandlestickChartCard",
     "cnName": "K 线",
+    "enName": "Candlestick Chart",
     "slots": "周期分段切换 · 蜡烛图 + MA5 + 成交量条 · 悬停十字线",
+    "slotsEn": "Timeframe switcher · OHLC candles + MA5 + volume bars · hover crosshair",
     "size": "l",
     "domain": "finance",
     "dependencies": [
@@ -9374,7 +9648,9 @@
     "slug": "asset-allocation-card",
     "componentName": "AssetAllocationCard",
     "cnName": "资产配置",
+    "enName": "Asset Allocation",
     "slots": "环形图 + 中心总资产 · 图例行（占比/市值/涨跌）",
+    "slotsEn": "Donut chart with center total · legend rows with weight, value, and delta",
     "size": "l",
     "domain": "finance",
     "dependencies": [
@@ -9437,7 +9713,9 @@
     "slug": "watchlist-card",
     "componentName": "WatchlistCard",
     "cnName": "自选股",
+    "enName": "Watchlist",
     "slots": "分组分段切换 · 走势微线 · 现价 · 涨跌幅 · 星标",
+    "slotsEn": "Group switcher · sparklines · last price · percent change · star toggle",
     "size": "l",
     "domain": "finance",
     "dependencies": [
@@ -9533,7 +9811,9 @@
     "slug": "trade-ticket-card",
     "componentName": "TradeTicketCard",
     "cnName": "快捷下单",
+    "enName": "Trade Ticket",
     "slots": "买卖方向 · 委托类型 · 步进输入 · 仓位快捷 · 费用汇总",
+    "slotsEn": "Buy/sell toggle · order type · stepped quantity · position presets · fee summary",
     "size": "l",
     "domain": "finance",
     "dependencies": [
@@ -9648,7 +9928,9 @@
     "slug": "waterfall-chart-card",
     "componentName": "WaterfallChartCard",
     "cnName": "瀑布图",
+    "enName": "Waterfall Chart",
     "slots": "正负增减阶梯与汇总柱 · 财务归因分析",
+    "slotsEn": "Positive/negative step bars and total columns for financial attribution",
     "size": "l",
     "domain": "charts",
     "dependencies": [
@@ -9726,7 +10008,9 @@
     "slug": "sankey-flow-card",
     "componentName": "SankeyFlowCard",
     "cnName": "桑基流向",
+    "enName": "Sankey Flow",
     "slots": "多级节点与流向宽带 · 路径转化与成本分摊",
+    "slotsEn": "Multi-level nodes and proportional flow bands for funnels and cost allocation",
     "size": "l",
     "domain": "charts",
     "dependencies": [
@@ -9789,7 +10073,9 @@
     "slug": "treemap-card",
     "componentName": "TreemapCard",
     "cnName": "矩形树图",
+    "enName": "Treemap",
     "slots": "层级面积占比块 · 容量/市值/成本构成",
+    "slotsEn": "Proportional area blocks for storage, market cap, or cost share",
     "size": "l",
     "domain": "charts",
     "dependencies": [
@@ -9845,7 +10131,9 @@
     "slug": "ai-trace-waterfall-card",
     "componentName": "AiTraceWaterfallCard",
     "cnName": "AI 链路瀑布",
+    "enName": "AI Trace Waterfall",
     "slots": "多阶段 Span 耗时瀑布 · 点击检视详情",
+    "slotsEn": "Multi-stage span latency waterfall · click to inspect details",
     "size": "l",
     "domain": "ai",
     "dependencies": [
@@ -9908,7 +10196,9 @@
     "slug": "json-inspector-card",
     "componentName": "JsonInspectorCard",
     "cnName": "JSON 检视",
+    "enName": "JSON Inspector",
     "slots": "结构化可折叠 JSON 树 · 一键复制载荷",
+    "slotsEn": "Collapsible structured JSON tree · one-click payload copy",
     "size": "l",
     "domain": "ops",
     "dependencies": [
@@ -9973,7 +10263,9 @@
     "slug": "live-log-card",
     "componentName": "LiveLogCard",
     "cnName": "实时日志流",
+    "enName": "Live Log Stream",
     "slots": "深色等宽日志流 · 级别筛选 · 暂停与清空",
+    "slotsEn": "Dark monospace log stream · level filter · pause and clear controls",
     "size": "l",
     "domain": "ops",
     "dependencies": [
@@ -10073,7 +10365,9 @@
     "slug": "pnl-calendar-card",
     "componentName": "PnlCalendarCard",
     "cnName": "收益日历",
+    "enName": "PnL Calendar",
     "slots": "月历每日红绿盈亏热力 · 胜率与月度净收益",
+    "slotsEn": "Monthly daily profit/loss heatmap · win rate and net monthly return",
     "size": "l",
     "domain": "finance",
     "dependencies": [
@@ -10150,7 +10444,9 @@
     "slug": "holdings-card",
     "componentName": "HoldingsCard",
     "cnName": "持仓明细",
+    "enName": "Holdings",
     "slots": "持仓数量 · 成本/现价 · 浮动盈亏 · 仓位权重条",
+    "slotsEn": "Share quantity · cost vs market price · unrealized PnL · weight bars",
     "size": "l",
     "domain": "finance",
     "dependencies": [
@@ -10220,7 +10516,9 @@
     "slug": "onboarding-checklist-card",
     "componentName": "OnboardingChecklistCard",
     "cnName": "入门引导",
+    "enName": "Onboarding Checklist",
     "slots": "总体激活进度条 · 交互式步骤清单与快捷动作",
+    "slotsEn": "Activation progress bar · interactive step checklist and quick actions",
     "size": "l",
     "domain": "workspace",
     "dependencies": [
@@ -10279,7 +10577,9 @@
     "slug": "geo-region-card",
     "componentName": "GeoRegionCard",
     "cnName": "区域分布",
+    "enName": "Regional Distribution",
     "slots": "区域代码徽章 · 比例进度条 · 数值与同比变化",
+    "slotsEn": "Region code badges · proportional bars · values and YoY change",
     "size": "l",
     "domain": "charts",
     "dependencies": [
@@ -10342,7 +10642,9 @@
     "slug": "data-table-card",
     "componentName": "DataTableCard",
     "cnName": "数据表格",
+    "enName": "Data Table",
     "slots": "排序、搜索、筛选与列显隐通栏表",
+    "slotsEn": "Full-width table with sorting, search, filters, and column visibility",
     "size": "f",
     "domain": "workspace",
     "dependencies": [
@@ -10402,7 +10704,9 @@
     "slug": "hierarchy-card",
     "componentName": "HierarchyCard",
     "cnName": "层级结构",
+    "enName": "Hierarchy Tree",
     "slots": "根节点 · 多分支节点树",
+    "slotsEn": "Root node · branching child node tree",
     "size": "f",
     "domain": "ops",
     "dependencies": [
@@ -10462,7 +10766,9 @@
     "slug": "phase-timeline-card",
     "componentName": "PhaseTimelineCard",
     "cnName": "阶段时间轴",
+    "enName": "Phase Timeline",
     "slots": "横向里程碑节点连线",
+    "slotsEn": "Horizontal milestone nodes with connecting track",
     "size": "f",
     "domain": "workspace",
     "dependencies": [
@@ -10510,7 +10816,9 @@
     "slug": "kpi-strip-card",
     "componentName": "KpiStripCard",
     "cnName": "指标带",
+    "enName": "KPI Strip",
     "slots": "4 列通栏大数字与环比",
+    "slotsEn": "4-column full-width headline numbers and period deltas",
     "size": "f",
     "domain": "metrics",
     "dependencies": [
@@ -10545,7 +10853,9 @@
     "slug": "pricing-plans-card",
     "componentName": "PricingPlansCard",
     "cnName": "定价方案",
+    "enName": "Pricing Plans",
     "slots": "3 栏方案对比 · 推荐高亮",
+    "slotsEn": "3-column plan comparison · highlighted recommended tier",
     "size": "f",
     "domain": "commerce",
     "dependencies": [
@@ -10589,7 +10899,9 @@
     "slug": "service-status-matrix-card",
     "componentName": "ServiceStatusMatrixCard",
     "cnName": "服务状态",
+    "enName": "Service Status Matrix",
     "slots": "多服务可用性条与状态胶囊",
+    "slotsEn": "Per-service uptime strips and status pills",
     "size": "f",
     "domain": "ops",
     "dependencies": [
@@ -10631,7 +10943,9 @@
     "slug": "gantt-schedule-card",
     "componentName": "GanttScheduleCard",
     "cnName": "甘特图",
+    "enName": "Gantt Schedule",
     "slots": "多泳道时间条 · 负责人",
+    "slotsEn": "Multi-lane timeline bars · assignees",
     "size": "f",
     "domain": "workspace",
     "dependencies": [
@@ -10679,7 +10993,9 @@
     "slug": "release-changelog-card",
     "componentName": "ReleaseChangelogCard",
     "cnName": "版本记录",
+    "enName": "Release Changelog",
     "slots": "3 列版本卡片 · 亮点列表",
+    "slotsEn": "3-column release cards · highlight lists",
     "size": "f",
     "domain": "ops",
     "dependencies": [
@@ -10714,7 +11030,9 @@
     "slug": "resource-allocation-card",
     "componentName": "ResourceAllocationCard",
     "cnName": "资源分配",
+    "enName": "Resource Allocation",
     "slots": "堆叠占比条 · 4 部门配额与头像",
+    "slotsEn": "Stacked share bar · 4 department quotas and avatars",
     "size": "f",
     "domain": "metrics",
     "dependencies": [
@@ -10757,7 +11075,9 @@
     "slug": "command-palette-bar-card",
     "componentName": "CommandPaletteBarCard",
     "cnName": "命令栏",
+    "enName": "Command Bar",
     "slots": "深色命令输入 · ⌘K 弹窗",
+    "slotsEn": "Dark command trigger bar · ⌘K palette dialog",
     "size": "f",
     "domain": "controls",
     "dependencies": [
@@ -10809,7 +11129,9 @@
     "slug": "metric-comparison-table-card",
     "componentName": "MetricComparisonTableCard",
     "cnName": "指标对比表",
+    "enName": "Metric Comparison Table",
     "slots": "横向指标矩阵 · 最优值高亮",
+    "slotsEn": "Horizontal metric matrix · best-value highlights",
     "size": "f",
     "domain": "metrics",
     "dependencies": [
@@ -10857,7 +11179,9 @@
     "slug": "interactive-analytics-card",
     "componentName": "InteractiveAnalyticsCard",
     "cnName": "多视图趋势",
+    "enName": "Multi-View Analytics",
     "slots": "面积/折线/柱状即时切换 · 3 KPI 摘要带",
+    "slotsEn": "Instant area/line/bar switcher · 3-KPI summary strip",
     "size": "f",
     "domain": "charts",
     "dependencies": [
@@ -10938,7 +11262,9 @@
     "slug": "ai-workspace-console-card",
     "componentName": "AiWorkspaceConsoleCard",
     "cnName": "AI 代码工作区",
+    "enName": "AI Code Workspace",
     "slots": "变更文件树 · 代码/Diff 审查 · 终端输出",
+    "slotsEn": "Changed file tree · code/diff review · terminal output",
     "size": "f",
     "domain": "ai",
     "dependencies": [
@@ -11021,7 +11347,9 @@
     "slug": "ai-model-eval-card",
     "componentName": "AiModelEvalCard",
     "cnName": "模型评测",
+    "enName": "Model Evaluation",
     "slots": "延迟/吞吐/推理得分对比 · 一键切换主路由",
+    "slotsEn": "Latency, throughput, and reasoning score table · one-click primary route switch",
     "size": "f",
     "domain": "ai",
     "dependencies": [
@@ -11088,7 +11416,9 @@
     "slug": "topology-map-card",
     "componentName": "TopologyMapCard",
     "cnName": "网络拓扑",
+    "enName": "Network Topology",
     "slots": "实时流量连线 · 上下游路径追踪 · 缩放工具栏",
+    "slotsEn": "Live traffic edges · upstream/downstream path trace · zoom toolbar",
     "size": "f",
     "domain": "ops",
     "dependencies": [
@@ -11199,7 +11529,9 @@
     "slug": "split-compare-card",
     "componentName": "SplitCompareCard",
     "cnName": "分栏对比",
+    "enName": "Split Compare",
     "slots": "双版本灰度配置与指标拖拽对照",
+    "slotsEn": "Side-by-side canary configuration and metric comparison with draggable divider",
     "size": "f",
     "domain": "ops",
     "dependencies": [
@@ -11257,7 +11589,9 @@
     "slug": "social-hub-banner-card",
     "componentName": "SocialHubBannerCard",
     "cnName": "社交主页",
+    "enName": "Social Hub Banner",
     "slots": "创作者名片 · 全网粉丝汇总 · 4 列平台矩阵 · 精选条",
+    "slotsEn": "Creator profile · total followers · 4-column platform grid · featured bar",
     "size": "f",
     "domain": "social",
     "dependencies": [
@@ -11424,7 +11758,9 @@
     "slug": "stock-screener-card",
     "componentName": "StockScreenerCard",
     "cnName": "行情筛选",
+    "enName": "Stock Screener",
     "slots": "搜索 + 板块筛选 · 多维行情指标 · 近 7 日走势 · 分页",
+    "slotsEn": "Search + sector filter · multi-metric columns · 7-day sparklines · pagination",
     "size": "f",
     "domain": "finance",
     "dependencies": [
@@ -11499,7 +11835,9 @@
     "slug": "ticker-tape-card",
     "componentName": "TickerTapeCard",
     "cnName": "行情跑马灯",
+    "enName": "Ticker Tape",
     "slots": "实时标签胶囊 + 状态点 · 无缝循环行情带",
+    "slotsEn": "Live label pill + status dot · continuous marquee quote strip",
     "size": "f",
     "domain": "finance",
     "dependencies": [
@@ -11555,7 +11893,9 @@
     "slug": "cohort-retention-card",
     "componentName": "CohortRetentionCard",
     "cnName": "留存矩阵",
+    "enName": "Cohort Retention",
     "slots": "按周/月群组色阶留存热力表",
+    "slotsEn": "Weekly/monthly cohort retention heatmap table",
     "size": "f",
     "domain": "charts",
     "dependencies": [
@@ -11617,7 +11957,9 @@
     "slug": "pipeline-run-card",
     "componentName": "PipelineRunCard",
     "cnName": "CI/CD 流水线",
+    "enName": "CI/CD Pipeline",
     "slots": "多阶段构建部署链条 · 耗时状态与重试按钮",
+    "slotsEn": "Multi-stage build and deploy chain · durations, statuses, and retry action",
     "size": "f",
     "domain": "ops",
     "dependencies": [

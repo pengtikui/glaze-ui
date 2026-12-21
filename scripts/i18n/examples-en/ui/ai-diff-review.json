@@ -1,0 +1,8 @@
+{
+  "'变更区块'": "'Changes'",
+  "<span>拒绝</span>": "<span>Reject</span>",
+  "<span>采纳</span>": "<span>Accept</span>",
+  "'已采纳'": "'Accepted'",
+  "'已拒绝'": "'Rejected'",
+  "撤销": "Undo"
+}

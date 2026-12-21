@@ -1,0 +1,6 @@
+{
+  "自选分组": "Watchlist groups",
+  "暂无自选": "Watchlist is empty",
+  "取消自选 ${item.name}": "Remove ${item.name} from watchlist",
+  "加入自选 ${item.name}": "Add ${item.name} to watchlist"
+}

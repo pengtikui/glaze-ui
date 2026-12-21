@@ -1,0 +1,8 @@
+{
+  "重试": "retries",
+  "已恢复": "Recovered",
+  "退避重试中": "Backing off",
+  "发送中": "Sending",
+  "立即重试": "Retry now",
+  "回调已确认送达": "Delivered"
+}

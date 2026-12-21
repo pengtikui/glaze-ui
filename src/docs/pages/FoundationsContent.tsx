@@ -48,6 +48,8 @@ import {
   type TileTone,
 } from '@/lib/tokens'
 import { useTheme } from '@/lib/theme'
+import type { Locale } from '@/docs/i18n'
+import { useLocale } from '@/docs/router'
 
 const TILE_PREVIEW_ORDER: TileTone[] = [
   'sky',
@@ -67,14 +69,245 @@ const TILE_PREVIEW_ORDER: TileTone[] = [
 
 const SHADE_KEYS = [50, 100, 300, 500, 700, 900] as const
 
-const GRID_SPECS = [
-  { k: '容器', v: '1200', n: '最大宽度，两侧边距 24' },
-  { k: '列数', v: '4', n: '平板 2 列 · 手机 1 列' },
-  { k: '列宽', v: '288', n: '容器 1200 时' },
-  { k: '行高', v: '200', n: '手机端改为最小 160' },
-  { k: '间隙', v: '16', n: '行列一致' },
-  { k: '圆角', v: '28', n: '所有卡片统一' },
-]
+const GRID_SPEC_VALUES = ['1200', '4', '288', '200', '16', '28']
+
+const FOUNDATIONS_COPY_ZH = {
+  title: '设计规范',
+  subtitle: '颜色 · 字体 · 圆角 · 间距 · 栅格 · 动效',
+  copied: (hex: string) => `已复制 ${hex}`,
+  palette: '色板',
+  shadeUses: ['50 · 浅底', '100 · 卡片底', '300 · 描边', '500 · 图表', '700 · 标签', '900 · 标题'],
+  tilePairings: '卡片配色',
+  white: '白色 60%',
+  pastel: '柔彩 30%',
+  dark: '深色 10%',
+  neutrals: '中性色',
+  semantic: '语义色',
+  dataviz: '图表配色',
+  categorical: '分类',
+  categoricalColor: (i: number) => `分类色 ${i}`,
+  sequential: '连续',
+  diverging: '发散',
+  typography: '字体',
+  specimen: '中英混排 Specimen · 1,284.90',
+  specimenCode: 'const latency = 42 // 平均响应 ms',
+  radii: '圆角',
+  iconColors: '图标配色 · 100 底 + 700 图标',
+  spacing: '间距',
+  spacingSubtitle: '4 的倍数',
+  cardSizes: '卡片尺寸',
+  previewColumnsAria: '预览列数',
+  desktop: '桌面',
+  tablet: '平板',
+  mobile: '手机',
+  gridSpecs: [
+    { k: '容器', n: '最大宽度，两侧边距 24' },
+    { k: '列数', n: '平板 2 列 · 手机 1 列' },
+    { k: '列宽', n: '容器 1200 时' },
+    { k: '行高', n: '手机端改为最小 160' },
+    { k: '间隙', n: '行列一致' },
+    { k: '圆角', n: '所有卡片统一' },
+  ],
+  sizeLarge: '大 · 2 × 2',
+  sizeLargeUse: '592 × 416 · 大图表、日历、地图',
+  sizeTall: '竖 · 1 × 2',
+  sizeTallUse: '288 × 416 · 列表、排行、时间线',
+  sizeSmall: '小 · 1 × 1',
+  sizeSmallUse: '288 × 200 · 单个指标、状态',
+  sizeWide: '宽 · 2 × 1',
+  sizeWideUse: '592 × 200 · 趋势图、多指标',
+  sizeFull: '通栏 · 4 列',
+  sizeFullUse: '1200 × 内容高度 · 表格、拓扑图',
+  motion: '动效',
+  press: '按压 · 150ms',
+  pressHold: '按住试试',
+  pressAgain: '再试一个',
+  switchLabel: '开关 · 200ms',
+  switchOn: '已开启',
+  switchOff: '已关闭',
+  overlayLabel: '浮层 · 150 / 120ms',
+  openOverlay: '打开浮层',
+  overlayTitle: '浮层',
+  overlayDescription: '进场 150ms，退场 120ms。',
+  toastLabel: '通知 · 360ms',
+  toastTitle: '已保存',
+  toastDescription: '多点几次看看堆叠效果',
+  showToast: '弹出通知',
+}
+
+type FoundationsCopy = typeof FOUNDATIONS_COPY_ZH
+
+const FOUNDATIONS_COPY: Record<Locale, FoundationsCopy> = {
+  zh: FOUNDATIONS_COPY_ZH,
+  en: {
+    title: 'Foundations',
+    subtitle: 'Color · Typography · Radii · Spacing · Grid · Motion',
+    copied: (hex) => `Copied ${hex}`,
+    palette: 'Palette',
+    shadeUses: ['50 · Tint', '100 · Card', '300 · Border', '500 · Chart', '700 · Label', '900 · Heading'],
+    tilePairings: 'Card tones',
+    white: 'White 60%',
+    pastel: 'Pastel 30%',
+    dark: 'Dark 10%',
+    neutrals: 'Neutrals',
+    semantic: 'Status colors',
+    dataviz: 'Chart colors',
+    categorical: 'Categorical',
+    categoricalColor: (i) => `Categorical ${i}`,
+    sequential: 'Sequential',
+    diverging: 'Diverging',
+    typography: 'Typography',
+    specimen: 'Mixed script 中英 · 1,284.90',
+    specimenCode: 'const latency = 42 // avg response ms',
+    radii: 'Radii',
+    iconColors: 'Icon colors · 100 fill + 700 icon',
+    spacing: 'Spacing',
+    spacingSubtitle: 'Multiples of 4',
+    cardSizes: 'Card sizes',
+    previewColumnsAria: 'Preview columns',
+    desktop: 'Desktop',
+    tablet: 'Tablet',
+    mobile: 'Mobile',
+    gridSpecs: [
+      { k: 'Container', n: 'Max width, 24 side padding' },
+      { k: 'Columns', n: '2 on tablet · 1 on mobile' },
+      { k: 'Column', n: 'At 1200 container' },
+      { k: 'Row', n: 'Min 160 on mobile' },
+      { k: 'Gap', n: 'Rows and columns' },
+      { k: 'Radius', n: 'All cards' },
+    ],
+    sizeLarge: 'Large · 2 × 2',
+    sizeLargeUse: '592 × 416 · Large charts, calendars, maps',
+    sizeTall: 'Tall · 1 × 2',
+    sizeTallUse: '288 × 416 · Lists, rankings, timelines',
+    sizeSmall: 'Small · 1 × 1',
+    sizeSmallUse: '288 × 200 · Single metric, status',
+    sizeWide: 'Wide · 2 × 1',
+    sizeWideUse: '592 × 200 · Trends, multiple metrics',
+    sizeFull: 'Full · 4 columns',
+    sizeFullUse: '1200 × content height · Tables, topology',
+    motion: 'Motion',
+    press: 'Press · 150ms',
+    pressHold: 'Press and hold',
+    pressAgain: 'Try another',
+    switchLabel: 'Switch · 200ms',
+    switchOn: 'On',
+    switchOff: 'Off',
+    overlayLabel: 'Overlay · 150 / 120ms',
+    openOverlay: 'Open overlay',
+    overlayTitle: 'Overlay',
+    overlayDescription: 'Enters in 150ms, exits in 120ms.',
+    toastLabel: 'Toast · 360ms',
+    toastTitle: 'Saved',
+    toastDescription: 'Click a few times to see them stack',
+    showToast: 'Show toast',
+  },
+}
+
+/** English labels for token data defined (in Chinese) in registry/glaze/lib. */
+const TOKENS_EN = {
+  neutralUse: {
+    n0: 'Cards, overlays',
+    canvas: 'Page background',
+    n25: 'Inner sections, form controls',
+    n50: 'Pill tracks, secondary buttons',
+    n100: 'Dividers, overlay borders',
+    n150: 'List dividers',
+    n300: 'Connectors, disabled state',
+    n500: 'Placeholders, decorative icons',
+    n600: 'Captions',
+    n700: 'Labels',
+    n900: 'Body text, numbers, primary buttons',
+  } as Record<string, string>,
+  semanticName: {
+    normal: 'Normal',
+    warning: 'Warning',
+    error: 'Error',
+    info: 'Info',
+    disabled: 'Disabled',
+  } as Record<Status, string>,
+  statusLabel: {
+    normal: 'Normal',
+    warning: 'Warning',
+    error: 'Error',
+    info: 'In progress',
+    disabled: 'Disabled',
+  } as Record<Status, string>,
+  radii: {
+    28: 'Cards / Dialog / Drawer',
+    20: 'Overlays (Menu / Select / Popover)',
+    18: 'Inner blocks (Textarea / Fieldset / Accordion)',
+    14: 'App icons, menu items',
+    10: 'Icon backgrounds',
+    999: 'Single-line controls (Button / Input / Select / Tabs)',
+  } as Record<number, string>,
+  spacing: {
+    4: 'Icon to text',
+    8: 'Between tags',
+    12: 'List rows',
+    16: 'Grid gap',
+    20: 'Inner section padding',
+    24: 'Card padding',
+    32: 'Between sections',
+    48: 'Page regions',
+  } as Record<number, string>,
+  fontRoles: {
+    '--font-display': { role: 'Headings & numbers', weights: '600 (headings) · 700 (large numbers)' },
+    '--font-sans': { role: 'Body & controls', weights: '400 (body) · 500 (labels) · 600 (emphasis)' },
+    '--font-mono': { role: 'Code & monospace', weights: '400 / 500 / 600 · italic comments' },
+  } as Record<string, { role: string; weights: string }>,
+  typeScale: {
+    '数字 XL': { name: 'Number XL', spec: '700 · 68 / 68 · tracking -3%' },
+    '数字 L': { name: 'Number L', spec: '700 · 48 / 52 · tracking -2.5%' },
+    '数字 M': { name: 'Number M', spec: '700 · 32 / 36 · tracking -2%' },
+    页面标题: { name: 'Page title', sample: 'Page title Overview' },
+    卡片标题: { name: 'Card title', sample: 'Card title API status' },
+    小标题: { name: 'Subtitle', sample: 'Subtitle SLA overview' },
+    正文: { name: 'Body', sample: 'Handled 128 requests this week, 42 ms average response.' },
+    标签: { name: 'Label', sample: 'Requests today · P95' },
+    说明: { name: 'Caption', sample: 'Updated 12:30 · 3 nodes online', spec: '400 · 12 / 18 · smallest body' },
+  } as Record<string, { name: string; sample?: string; spec?: string }>,
+  tileName: {
+    white: 'White',
+    sky: 'Sky',
+    mint: 'Mint',
+    peach: 'Peach',
+    lilac: 'Lilac',
+    rose: 'Rose',
+    lemon: 'Lemon',
+    aqua: 'Aqua',
+    periwinkle: 'Periwinkle',
+    coral: 'Coral',
+    'sky-dark': 'Sky · Dark',
+    'lilac-dark': 'Lilac · Dark',
+    'aqua-dark': 'Aqua · Dark',
+    ink: 'Ink',
+  } as Record<TileTone, string>,
+  motion: {
+    '150ms / 120ms': {
+      name: 'Fast · Overlays & press',
+      use: 'Menu, Popover, Tooltip, Select, Combobox, list highlight, button press',
+    },
+    '200ms / 150ms': {
+      name: 'Medium · Controls & dialogs',
+      use: 'Tabs, SegmentedControl, Switch, Accordion, Collapsible, Dialog, AlertDialog',
+    },
+    '300ms / 360ms': {
+      name: 'Slow · Drawers & toasts',
+      use: 'Drawer (in 300ms / out 220ms), Toast (360ms)',
+    },
+    PRESS_SCALE: {
+      name: 'Press scale',
+      use: 'Only Button, Toggle, Checkbox, Radio, ToolbarButton; Select, Tabs, Switch, Tile, and overlay triggers do not scale',
+    },
+  } as Record<string, { name: string; use: string }>,
+}
+
+function useFoundationsLocale() {
+  const locale = useLocale()
+  const isEn = locale === 'en'
+  return { locale, isEn, copy: FOUNDATIONS_COPY[locale] }
+}
 
 const ICON_SAMPLES = [Star, Bell, ChartBar, Folder, Heart, Clock, List, Sun, Check]
 
@@ -96,20 +329,21 @@ function SectionHeader({
 }
 
 const FoundationsTypographySection = React.memo(function FoundationsTypographySection() {
+  const { isEn, copy } = useFoundationsLocale()
   return (
     <section className="flex flex-col gap-5">
       <SectionHeader
-        title="字体"
+        title={copy.typography}
         subtitle="IBM Plex Sans · Noto Sans SC · IBM Plex Mono"
       />
 
       <Tile tone="white" className="gap-4">
         <div className="flex flex-wrap items-baseline justify-between gap-4">
           <span className="font-glaze-display text-[28px] leading-snug font-semibold tracking-[-0.015em] text-glaze-sky-900">
-            中英混排 Specimen · 1,284.90
+            {copy.specimen}
           </span>
           <span className="font-glaze-mono text-[13px] font-medium text-glaze-n600">
-            const latency = 42 // 平均响应 ms
+            {copy.specimenCode}
           </span>
         </div>
 
@@ -117,11 +351,11 @@ const FoundationsTypographySection = React.memo(function FoundationsTypographySe
           {FONT_STACK_ROLES.map((item) => (
             <div key={item.token} className="flex flex-col gap-1 rounded-item bg-glaze-n25 px-3.5 py-2.5">
               <div className="flex items-center justify-between gap-2">
-                <span className="text-[12px] font-semibold text-glaze-n900">{item.role}</span>
+                <span className="text-[12px] font-semibold text-glaze-n900">{isEn ? TOKENS_EN.fontRoles[item.token]?.role ?? item.role : item.role}</span>
                 <span className="font-glaze-mono text-[11px] text-glaze-n500">{item.token}</span>
               </div>
               <span className="text-[12px] leading-relaxed text-glaze-n700">{item.family}</span>
-              <span className="text-[11px] text-glaze-n600">{item.weights}</span>
+              <span className="text-[11px] text-glaze-n600">{isEn ? TOKENS_EN.fontRoles[item.token]?.weights ?? item.weights : item.weights}</span>
             </div>
           ))}
         </div>
@@ -130,13 +364,14 @@ const FoundationsTypographySection = React.memo(function FoundationsTypographySe
       <div className="flex flex-col">
         {TYPOGRAPHY_SCALE.map((t) => {
           const isDisplay = t.family === 'var(--font-display)'
+          const en = isEn ? TOKENS_EN.typeScale[t.name] : undefined
           return (
             <div
               key={t.name}
               className="grid grid-cols-1 md:grid-cols-[120px_1fr_240px] gap-3 md:gap-6 items-center py-3.5 border-b border-glaze-n50"
             >
               <span className="text-[13px] font-semibold text-glaze-n700">
-                {t.name}
+                {en?.name ?? t.name}
               </span>
               <span
                 className={isDisplay ? 'font-glaze-display' : undefined}
@@ -149,9 +384,9 @@ const FoundationsTypographySection = React.memo(function FoundationsTypographySe
                   color: t.color,
                 }}
               >
-                {t.sample}
+                {en?.sample ?? t.sample}
               </span>
-              <span className="text-[12px] text-glaze-n600">{t.spec}</span>
+              <span className="text-[12px] text-glaze-n600">{en?.spec ?? t.spec}</span>
             </div>
           )
         })}
@@ -162,6 +397,7 @@ const FoundationsTypographySection = React.memo(function FoundationsTypographySe
 
 export function FoundationsPage({ hideHeader = false }: { hideHeader?: boolean } = {}) {
   const toast = useToast()
+  const { isEn, copy } = useFoundationsLocale()
   const [gridCols, setGridCols] = React.useState<'4' | '2' | '1'>('4')
   const [motionSwitch, setMotionSwitch] = React.useState(true)
 
@@ -175,7 +411,7 @@ export function FoundationsPage({ hideHeader = false }: { hideHeader?: boolean }
       ? getComputedStyle(document.documentElement).getPropertyValue(token).trim() || value
       : value
     navigator.clipboard?.writeText(hex).catch(() => {})
-    toast({ title: `已复制 ${hex}`, description: name, status: 'normal' })
+    toast({ title: copy.copied(hex), description: name, status: 'normal' })
   }
 
   return (
@@ -184,25 +420,22 @@ export function FoundationsPage({ hideHeader = false }: { hideHeader?: boolean }
       {!hideHeader && (
         <header className="flex flex-col gap-1.5">
           <h1 className="m-0 font-glaze-display text-[34px] leading-10 font-semibold tracking-[-0.015em] text-glaze-sky-900">
-            设计规范
+            {copy.title}
           </h1>
-          <span className="text-[14px] text-glaze-n600">颜色 · 字体 · 圆角 · 间距 · 栅格 · 动效</span>
+          <span className="text-[14px] text-glaze-n600">{copy.subtitle}</span>
         </header>
       )}
 
       {/* Color Palette 9 × 6 */}
       <section className="flex flex-col gap-6">
-        <SectionHeader title="色板" />
+        <SectionHeader title={copy.palette} />
         <div className="overflow-x-auto">
           <div className="min-w-180 flex flex-col gap-3.5">
             <div className="grid grid-cols-[136px_repeat(6,minmax(0,1fr))] gap-x-2.5 text-[12px] text-glaze-n600">
               <span />
-              <span>50 · 浅底</span>
-              <span>100 · 卡片底</span>
-              <span>300 · 描边</span>
-              <span>500 · 图表</span>
-              <span>700 · 标签</span>
-              <span>900 · 标题</span>
+              {copy.shadeUses.map((label) => (
+                <span key={label}>{label}</span>
+              ))}
             </div>
             {HUE_LIST.map((h) => (
               <div
@@ -210,8 +443,8 @@ export function FoundationsPage({ hideHeader = false }: { hideHeader?: boolean }
                 className="grid grid-cols-[136px_repeat(6,minmax(0,1fr))] gap-2.5 items-start"
               >
                 <span className="flex flex-col gap-0.5 pt-2">
-                  <span className="text-[15px] font-bold">{h.cn}</span>
-                  <span className="text-[12px] text-glaze-n600">{h.en}</span>
+                  <span className="text-[15px] font-bold">{isEn ? h.en : h.cn}</span>
+                  {!isEn && <span className="text-[12px] text-glaze-n600">{h.en}</span>}
                 </span>
                 {SHADE_KEYS.map((step) => {
                   const fill = h[step]
@@ -220,7 +453,7 @@ export function FoundationsPage({ hideHeader = false }: { hideHeader?: boolean }
                     <button
                       key={step}
                       type="button"
-                      onClick={() => copyHex(hex, `${h.cn} ${step}`)}
+                      onClick={() => copyHex(hex, `${isEn ? h.en : h.cn} ${step}`)}
                       className="group flex flex-col gap-1.5 border-0 bg-transparent p-0 text-left cursor-pointer glaze-focus rounded-[12px]"
                     >
                       <span
@@ -248,7 +481,7 @@ export function FoundationsPage({ hideHeader = false }: { hideHeader?: boolean }
 
       {/* Tile Pairings */}
       <section className="flex flex-col gap-5">
-        <SectionHeader title="卡片配色" />
+        <SectionHeader title={copy.tilePairings} />
         <div className="grid grid-cols-[repeat(auto-fit,minmax(min(196px,100%),1fr))] gap-4">
           {TILE_PREVIEW_ORDER.map((toneKey) => {
             const t = TILE_THEMES[toneKey]
@@ -262,8 +495,8 @@ export function FoundationsPage({ hideHeader = false }: { hideHeader?: boolean }
                   className="flex justify-between text-[13px] font-medium"
                   style={{ color: t.soft }}
                 >
-                  <span>{t.cn}</span>
-                  <span>{t.code}</span>
+                  <span>{isEn ? TOKENS_EN.tileName[toneKey] : t.cn}</span>
+                  {(!isEn || t.code !== TOKENS_EN.tileName[toneKey]) && <span>{t.code}</span>}
                 </span>
                 <span className="flex flex-col gap-2.5">
                   <span className="font-glaze-display text-[40px] leading-10.5 font-bold tracking-[-0.03em]">
@@ -293,9 +526,9 @@ export function FoundationsPage({ hideHeader = false }: { hideHeader?: boolean }
             <span className="w-[10%] rounded-full bg-glaze-sky-900" />
           </div>
           <div className="flex text-[12px] font-medium text-glaze-n600">
-            <span className="w-[60%]">白色 60%</span>
-            <span className="w-[30%]">柔彩 30%</span>
-            <span className="w-[10%] whitespace-nowrap">深色 10%</span>
+            <span className="w-[60%]">{copy.white}</span>
+            <span className="w-[30%]">{copy.pastel}</span>
+            <span className="w-[10%] whitespace-nowrap">{copy.dark}</span>
           </div>
         </div>
       </section>
@@ -303,7 +536,7 @@ export function FoundationsPage({ hideHeader = false }: { hideHeader?: boolean }
       {/* Neutrals & Semantic */}
       <section className="grid grid-cols-1 lg:grid-cols-2 gap-10">
         <div className="flex flex-col gap-5">
-          <SectionHeader title="中性色" />
+          <SectionHeader title={copy.neutrals} />
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
             {NEUTRALS.map((n) => (
               <button
@@ -326,7 +559,7 @@ export function FoundationsPage({ hideHeader = false }: { hideHeader?: boolean }
                       {isDarkTheme ? n.darkHex : n.hex}
                     </span>
                   </span>
-                  <span className="text-[12px] text-glaze-n600">{n.use}</span>
+                  <span className="text-[12px] text-glaze-n600">{isEn ? TOKENS_EN.neutralUse[n.key] ?? n.use : n.use}</span>
                 </span>
               </button>
             ))}
@@ -334,7 +567,7 @@ export function FoundationsPage({ hideHeader = false }: { hideHeader?: boolean }
         </div>
 
         <div className="flex flex-col gap-5">
-          <SectionHeader title="语义色" />
+          <SectionHeader title={copy.semantic} />
           <div className="flex flex-col gap-3">
             {(Object.keys(SEMANTIC_TOKENS) as Status[]).map((key) => {
               const m = SEMANTIC_TOKENS[key]
@@ -348,7 +581,7 @@ export function FoundationsPage({ hideHeader = false }: { hideHeader?: boolean }
                     className="text-[14px] font-bold"
                     style={{ color: m.ink }}
                   >
-                    {m.name}
+                    {isEn ? TOKENS_EN.semanticName[key] : m.name}
                   </span>
                   <span className="flex items-center gap-2.5 text-[12px] text-glaze-n700">
                     <span
@@ -356,9 +589,9 @@ export function FoundationsPage({ hideHeader = false }: { hideHeader?: boolean }
                       style={{ backgroundColor: m.dot }}
                     />
                     <span className="font-glaze-mono">{m.dot.replace(/^var\((.*)\)$/, '$1')}</span>
-                    <span>{m.base}</span>
+                    {!isEn && <span>{m.base}</span>}
                   </span>
-                  <StatusPill status={key} />
+                  <StatusPill status={key}>{isEn ? TOKENS_EN.statusLabel[key] : undefined}</StatusPill>
                 </div>
               )
             })}
@@ -368,16 +601,16 @@ export function FoundationsPage({ hideHeader = false }: { hideHeader?: boolean }
 
       {/* Data Visualization Palettes */}
       <section className="flex flex-col gap-5">
-        <SectionHeader title="图表配色" />
+        <SectionHeader title={copy.dataviz} />
         <div className="flex flex-wrap gap-10 items-end">
           <div className="flex flex-col gap-2.5">
-            <span className="text-[13px] font-bold">分类</span>
+            <span className="text-[13px] font-bold">{copy.categorical}</span>
             <div className="flex flex-wrap gap-1.5">
               {DATAVIZ_PALETTES.categorical.map((hex, i) => (
                 <button
                   key={hex}
                   type="button"
-                  onClick={() => copyHex(hex, `分类色 ${i + 1}`)}
+                  onClick={() => copyHex(hex, copy.categoricalColor(i + 1))}
                   className="flex flex-col items-center gap-1.5 border-0 bg-transparent p-0 cursor-pointer"
                 >
                   <span
@@ -390,7 +623,7 @@ export function FoundationsPage({ hideHeader = false }: { hideHeader?: boolean }
             </div>
           </div>
           <div className="flex flex-col gap-2.5">
-            <span className="text-[13px] font-bold">连续</span>
+            <span className="text-[13px] font-bold">{copy.sequential}</span>
             <div className="flex">
               {DATAVIZ_PALETTES.sequential.map((hex, i, arr) => (
                 <span
@@ -410,7 +643,7 @@ export function FoundationsPage({ hideHeader = false }: { hideHeader?: boolean }
             </div>
           </div>
           <div className="flex flex-col gap-2.5">
-            <span className="text-[13px] font-bold">发散</span>
+            <span className="text-[13px] font-bold">{copy.diverging}</span>
             <div className="flex">
               {DATAVIZ_PALETTES.diverging.map((hex, i, arr) => (
                 <span
@@ -438,7 +671,7 @@ export function FoundationsPage({ hideHeader = false }: { hideHeader?: boolean }
       {/* Radii & Spacing */}
       <section className="grid grid-cols-1 lg:grid-cols-2 gap-10">
         <div className="flex flex-col gap-5">
-          <SectionHeader title="圆角" />
+          <SectionHeader title={copy.radii} />
           <div className="flex flex-wrap gap-4 items-end">
             {RADII_TOKENS.map((r) => (
               <div key={r.label} className="flex flex-col gap-2">
@@ -452,16 +685,16 @@ export function FoundationsPage({ hideHeader = false }: { hideHeader?: boolean }
                 />
                 <span className="text-[12px] text-glaze-n700">
                   <b className="text-glaze-n900">
-                    {'displayLabel' in r ? r.displayLabel : r.px}
+                    {'displayLabel' in r ? (isEn ? 'Pill' : r.displayLabel) : r.px}
                   </b>{' '}
-                  {r.label}
+                  {isEn ? TOKENS_EN.radii[r.px] ?? r.label : r.label}
                 </span>
               </div>
             ))}
           </div>
 
           <div className="mt-4 flex flex-col gap-3">
-            <span className="text-[13px] font-bold">图标配色 · 100 底 + 700 图标</span>
+            <span className="text-[13px] font-bold">{copy.iconColors}</span>
             <div className="flex flex-wrap gap-2.5">
               {HUE_LIST.map((h, i) => {
                 const Icon = ICON_SAMPLES[i]
@@ -480,7 +713,7 @@ export function FoundationsPage({ hideHeader = false }: { hideHeader?: boolean }
         </div>
 
         <div className="flex flex-col gap-5">
-          <SectionHeader title="间距" subtitle="4 的倍数" />
+          <SectionHeader title={copy.spacing} subtitle={copy.spacingSubtitle} />
           <div className="flex flex-col gap-2.5">
             {SPACING_TOKENS.map((p) => (
               <div
@@ -492,7 +725,7 @@ export function FoundationsPage({ hideHeader = false }: { hideHeader?: boolean }
                   className="h-3 rounded-[3px] bg-glaze-periwinkle-500"
                   style={{ width: `${p.v * 4.5}px` }}
                 />
-                <span className="text-glaze-n600">{p.use}</span>
+                <span className="text-glaze-n600">{isEn ? TOKENS_EN.spacing[p.v] ?? p.use : p.use}</span>
               </div>
             ))}
           </div>
@@ -503,28 +736,28 @@ export function FoundationsPage({ hideHeader = false }: { hideHeader?: boolean }
       <section className="flex flex-col gap-6">
         <div className="flex flex-wrap items-center justify-between gap-4 pb-3 border-b border-glaze-n150">
           <h2 className="m-0 font-glaze-display text-[24px] font-semibold text-glaze-n900">
-            卡片尺寸
+            {copy.cardSizes}
           </h2>
           <SegmentedControl
             value={gridCols}
             onValueChange={setGridCols}
-            aria-label="预览列数"
+            aria-label={copy.previewColumnsAria}
             className="bg-glaze-n100"
             options={[
-              { value: '4', label: '桌面' },
-              { value: '2', label: '平板' },
-              { value: '1', label: '手机' },
+              { value: '4', label: copy.desktop },
+              { value: '2', label: copy.tablet },
+              { value: '1', label: copy.mobile },
             ]}
           />
         </div>
 
         {/* Spec Strip */}
         <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 border-y border-glaze-n150">
-          {GRID_SPECS.map((s) => (
+          {copy.gridSpecs.map((s, i) => (
             <div key={s.k} className="py-5 pr-5 flex flex-col gap-1">
               <span className="text-[13px] text-glaze-n600">{s.k}</span>
               <span className="font-glaze-display text-[28px] leading-8.5 font-bold">
-                {s.v}
+                {GRID_SPEC_VALUES[i]}
               </span>
               <span className="text-[12px] text-glaze-n600">{s.n}</span>
             </div>
@@ -547,9 +780,9 @@ export function FoundationsPage({ hideHeader = false }: { hideHeader?: boolean }
                 L
               </span>
               <span className="flex flex-col gap-1">
-                <span className="text-[18px] font-bold">大 · 2 × 2</span>
+                <span className="text-[18px] font-bold">{copy.sizeLarge}</span>
                 <span className="text-[14px] text-glaze-sky-700">
-                  592 × 416 · 大图表、日历、地图
+                  {copy.sizeLargeUse}
                 </span>
               </span>
             </Tile>
@@ -558,9 +791,9 @@ export function FoundationsPage({ hideHeader = false }: { hideHeader?: boolean }
                 T
               </span>
               <span className="flex flex-col gap-1">
-                <span className="text-[17px] font-bold">竖 · 1 × 2</span>
+                <span className="text-[17px] font-bold">{copy.sizeTall}</span>
                 <span className="text-[13px] text-glaze-lilac-700">
-                  288 × 416 · 列表、排行、时间线
+                  {copy.sizeTallUse}
                 </span>
               </span>
             </Tile>
@@ -569,9 +802,9 @@ export function FoundationsPage({ hideHeader = false }: { hideHeader?: boolean }
                 S
               </span>
               <span className="flex flex-col gap-1">
-                <span className="text-[16px] font-bold">小 · 1 × 1</span>
+                <span className="text-[16px] font-bold">{copy.sizeSmall}</span>
                 <span className="text-[13px] text-glaze-mint-700">
-                  288 × 200 · 单个指标、状态
+                  {copy.sizeSmallUse}
                 </span>
               </span>
             </Tile>
@@ -580,7 +813,7 @@ export function FoundationsPage({ hideHeader = false }: { hideHeader?: boolean }
                 S
               </span>
               <span className="flex flex-col gap-1">
-                <span className="text-[16px] font-bold">小 · 1 × 1</span>
+                <span className="text-[16px] font-bold">{copy.sizeSmall}</span>
                 <span className="text-[13px] text-glaze-n600">288 × 200</span>
               </span>
             </Tile>
@@ -589,9 +822,9 @@ export function FoundationsPage({ hideHeader = false }: { hideHeader?: boolean }
                 W
               </span>
               <span className="flex flex-col gap-1">
-                <span className="text-[17px] font-bold">宽 · 2 × 1</span>
+                <span className="text-[17px] font-bold">{copy.sizeWide}</span>
                 <span className="text-[13px] text-glaze-peach-700">
-                  592 × 200 · 趋势图、多指标
+                  {copy.sizeWideUse}
                 </span>
               </span>
             </Tile>
@@ -600,7 +833,7 @@ export function FoundationsPage({ hideHeader = false }: { hideHeader?: boolean }
                 W
               </span>
               <span className="flex flex-col gap-1">
-                <span className="text-[17px] font-bold">宽 · 2 × 1</span>
+                <span className="text-[17px] font-bold">{copy.sizeWide}</span>
                 <span className="text-[13px] text-glaze-n600">592 × 200</span>
               </span>
             </Tile>
@@ -614,9 +847,9 @@ export function FoundationsPage({ hideHeader = false }: { hideHeader?: boolean }
                   F
                 </span>
                 <span className="flex flex-col gap-1">
-                  <span className="text-[17px] font-bold">通栏 · 4 列</span>
+                  <span className="text-[17px] font-bold">{copy.sizeFull}</span>
                   <span className="text-[13px] text-glaze-n600">
-                    1200 × 内容高度 · 表格、拓扑图
+                    {copy.sizeFullUse}
                   </span>
                 </span>
               </span>
@@ -627,7 +860,7 @@ export function FoundationsPage({ hideHeader = false }: { hideHeader?: boolean }
 
       {/* Motion System Section */}
       <section className="flex flex-col gap-6">
-        <SectionHeader title="动效" />
+        <SectionHeader title={copy.motion} />
 
         <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
           {MOTION_TOKENS.map((m) => (
@@ -637,7 +870,7 @@ export function FoundationsPage({ hideHeader = false }: { hideHeader?: boolean }
             >
               <div className="flex items-center justify-between gap-2">
                 <span className="font-glaze-display text-[17px] font-semibold text-glaze-n900">
-                  {m.name}
+                  {isEn ? TOKENS_EN.motion[m.token]?.name ?? m.name : m.name}
                 </span>
                 <HueTag hue="periwinkle" size="sm">
                   {m.token}
@@ -647,7 +880,7 @@ export function FoundationsPage({ hideHeader = false }: { hideHeader?: boolean }
                 {m.spec}
               </span>
               <p className="m-0 text-[13px] leading-relaxed text-glaze-n700">
-                {m.use}
+                {isEn ? TOKENS_EN.motion[m.token]?.use ?? m.use : m.use}
               </p>
             </div>
           ))}
@@ -656,44 +889,44 @@ export function FoundationsPage({ hideHeader = false }: { hideHeader?: boolean }
         {/* Interactive Motion Playground */}
         <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
           <div className="flex flex-col justify-between gap-3 rounded-overlay bg-glaze-n0 p-4">
-            <span className="text-[12px] font-semibold text-glaze-n600">按压 · 150ms</span>
+            <span className="text-[12px] font-semibold text-glaze-n600">{copy.press}</span>
             <div className="flex flex-wrap gap-2">
-              <Button variant="primary">按住试试</Button>
+              <Button variant="primary">{copy.pressHold}</Button>
               <Button variant="soft" hue="mint">
-                再试一个
+                {copy.pressAgain}
               </Button>
             </div>
           </div>
 
           <div className="flex flex-col justify-between gap-3 rounded-overlay bg-glaze-n0 p-4">
-            <span className="text-[12px] font-semibold text-glaze-n600">开关 · 200ms</span>
+            <span className="text-[12px] font-semibold text-glaze-n600">{copy.switchLabel}</span>
             <div className="flex items-center justify-between">
-              <span className="text-[13px] font-semibold">{motionSwitch ? '已开启' : '已关闭'}</span>
+              <span className="text-[13px] font-semibold">{motionSwitch ? copy.switchOn : copy.switchOff}</span>
               <Switch hue="periwinkle" checked={motionSwitch} onCheckedChange={setMotionSwitch} />
             </div>
           </div>
 
           <div className="flex flex-col justify-between gap-3 rounded-overlay bg-glaze-n0 p-4">
-            <span className="text-[12px] font-semibold text-glaze-n600">浮层 · 150 / 120ms</span>
+            <span className="text-[12px] font-semibold text-glaze-n600">{copy.overlayLabel}</span>
             <Popover>
-              <PopoverTrigger render={<Button variant="secondary">打开浮层</Button>} />
+              <PopoverTrigger render={<Button variant="secondary">{copy.openOverlay}</Button>} />
               <PopoverContent>
                 <PopoverHeader>
-                  <PopoverTitle>浮层</PopoverTitle>
-                  <PopoverDescription>进场 150ms，退场 120ms。</PopoverDescription>
+                  <PopoverTitle>{copy.overlayTitle}</PopoverTitle>
+                  <PopoverDescription>{copy.overlayDescription}</PopoverDescription>
                 </PopoverHeader>
               </PopoverContent>
             </Popover>
           </div>
 
           <div className="flex flex-col justify-between gap-3 rounded-overlay bg-glaze-n0 p-4">
-            <span className="text-[12px] font-semibold text-glaze-n600">通知 · 360ms</span>
+            <span className="text-[12px] font-semibold text-glaze-n600">{copy.toastLabel}</span>
             <Button
               variant="soft"
               hue="sky"
-              onClick={() => toast({ title: '已保存', description: '多点几次看看堆叠效果', status: 'info' })}
+              onClick={() => toast({ title: copy.toastTitle, description: copy.toastDescription, status: 'info' })}
             >
-              弹出通知
+              {copy.showToast}
             </Button>
           </div>
         </div>

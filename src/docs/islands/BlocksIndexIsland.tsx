@@ -1,11 +1,14 @@
 import { GlazeProviders } from '@/docs/components/GlazeProviders'
 import type { BlockSummary } from '@/docs/data/site'
+import { BLOCK_PREVIEW_RENDERERS } from '@/docs/examples/block-previews'
+import { localizePath } from '@/docs/i18n'
 import { BlocksIndexPage } from '@/docs/pages/BlocksIndexPage'
 
+/** Chinese `/zh/blocks`. The English page uses `BlocksIndexIslandEn` so each page ships one set of previews. */
 export function BlocksIndexIsland({ blocks }: { blocks: BlockSummary[] }) {
   return (
-    <GlazeProviders pathname="/blocks">
-      <BlocksIndexPage blocks={blocks} hideHeader />
+    <GlazeProviders pathname={localizePath('/blocks', 'zh')} locale="zh">
+      <BlocksIndexPage blocks={blocks} hideHeader renderers={BLOCK_PREVIEW_RENDERERS} />
     </GlazeProviders>
   )
 }

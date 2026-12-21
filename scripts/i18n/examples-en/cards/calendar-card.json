@@ -1,0 +1,5 @@
+{
+  "日程": "Schedule",
+  "${selected.getFullYear()} 年 ${selected.getMonth() + 1} 月 ${selected.getDate()} 日": "${selected.getMonth() + 1}/${selected.getDate()}/${selected.getFullYear()}",
+  "${month.getFullYear()} 年 ${month.getMonth() + 1} 月": "${month.getMonth() + 1}/${month.getFullYear()}"
+}

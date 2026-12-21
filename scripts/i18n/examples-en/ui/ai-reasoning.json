@@ -1,0 +1,6 @@
+{
+  "思考中": "Thinking",
+  "已思考 ${resolvedDuration.toFixed(resolvedDuration % 1 === 0 ? 0 : 1)} 秒": "Thought for ${resolvedDuration.toFixed(resolvedDuration % 1 === 0 ? 0 : 1)}s",
+  "推理过程": "Reasoning",
+  "立即回答": "Answer now"
+}

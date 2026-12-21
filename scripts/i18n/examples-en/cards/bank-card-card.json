@@ -1,0 +1,8 @@
+{
+  "currency = '¥'": "currency = '$'",
+  "隐藏卡号": "Hide card number",
+  "显示完整卡号": "Show card number",
+  "持卡人": "Cardholder",
+  "有效期": "Expires",
+  "可用余额": "Available balance"
+}

@@ -17,6 +17,13 @@
       "融合通知中心与审批待办视图及角标联动",
       "内置撰写邮件弹窗与快捷回复"
     ],
+    "badgeEn": "MAIL.DESK",
+    "descriptionEn": "Three-pane mail interface with built-in notification center and approval queue.",
+    "highlightsEn": [
+      "Collapsible icon Sidebar with Resizable dual-pane layout",
+      "Unifies notifications and approvals with synchronized unread badges",
+      "Built-in compose modal and inline quick reply"
+    ],
     "dependencies": [
       "@phosphor-icons/react",
       "cn"
@@ -58,6 +65,13 @@
       "周视图 / 预约页 / 班次排班 / 项目排期四视图",
       "预约确认后实时写入团队周日程",
       "右侧 Drawer 表单新建团队日程"
+    ],
+    "badgeEn": "PLAN.CAL",
+    "descriptionEn": "Weekly calendar, public booking page, shift roster, and project schedule.",
+    "highlightsEn": [
+      "Four views: Week Calendar, Booking, Shift Roster, and Roadmap",
+      "Confirmed bookings write directly into the team weekly schedule",
+      "Right-side Drawer form for creating team events"
     ],
     "dependencies": [
       "@phosphor-icons/react",
@@ -102,6 +116,13 @@
       "弹窗内置 CSV 线索批量导入向导",
       "漏斗、双轴回款、区域分布与 NPS 联合分析"
     ],
+    "badgeEn": "CRM.PIPE",
+    "descriptionEn": "Order ledger, drag-and-drop deal Kanban, fulfillment tracking, and conversion analytics.",
+    "highlightsEn": [
+      "Four views: Order Ledger, Deal Kanban, Fulfillment, and Analytics",
+      "Modal CSV lead import wizard built in",
+      "Combines funnel, dual-axis revenue, regional distribution, and NPS"
+    ],
     "dependencies": [
       "@phosphor-icons/react"
     ],
@@ -141,6 +162,13 @@
       "覆盖账户安全、RBAC 权限矩阵与审计日志",
       "内置订阅账单、API/Webhook 与集成市场"
     ],
+    "badgeEn": "SPACE.CFG",
+    "descriptionEn": "Account security, roles and permissions, billing, API keys, integrations, and audit log.",
+    "highlightsEn": [
+      "7 settings sections composing 9 workspace blocks",
+      "Covers account security, RBAC permission matrix, and audit logs",
+      "Includes subscription billing, API/Webhooks, and integrations directory"
+    ],
     "dependencies": [
       "@phosphor-icons/react",
       "cn"
@@ -178,6 +206,13 @@
       "密码 / 6 位 OTP / Passkey 多种认证方式",
       "活跃设备会话与恢复码管理"
     ],
+    "badgeEn": "AUTH.FLOW",
+    "descriptionEn": "Sign-in screen, four-step workspace onboarding wizard, and session recovery.",
+    "highlightsEn": [
+      "Connects Sign In, 4-step Onboarding, and Security Recovery flows",
+      "Supports password, 6-digit OTP, and Passkey authentication",
+      "Active device session management and recovery codes"
+    ],
     "dependencies": [],
     "registryDependencies": [
       "@glaze/auth-login-block",
@@ -207,6 +242,13 @@
       "子路由直连账单、权限、审计、集成与增长区块",
       "全宽 / 居中布局与展开 / 图标栏切换",
       "⌘K 命令面板与全局检索工作台"
+    ],
+    "badgeEn": "CONSOLE.OS",
+    "descriptionEn": "Application shell with collapsible sidebar, ⌘K command search, and core workspace modules.",
+    "highlightsEn": [
+      "Sub-routes wired to billing, permissions, audit, integrations, and growth blocks",
+      "Toggle full-width vs. centered layout and expanded vs. icon sidebar",
+      "⌘K command palette paired with global search workbench"
     ],
     "dependencies": [
       "@phosphor-icons/react",
@@ -286,6 +328,13 @@
       "集成语音对话、澄清追问、安全护栏与耗时瀑布",
       "流式推理、产物预览与实时终端联动"
     ],
+    "badgeEn": "AI.STUDIO",
+    "descriptionEn": "AI chat, agent operations, RAG knowledge base, evaluation guardrails, and prompt playground.",
+    "highlightsEn": [
+      "Five views: Chat, Agent Ops, RAG, Guardrails, and Prompt Playground",
+      "Integrates voice mode, clarifying prompts, guardrails, and trace waterfall",
+      "Streaming reasoning synced with artifact preview and live terminal"
+    ],
     "dependencies": [
       "@phosphor-icons/react"
     ],
@@ -354,6 +403,13 @@
       "点击节点自动高亮上下游并滑出检查器",
       "故障演练联动健康面板、实时日志与 JSON 载荷"
     ],
+    "badgeEn": "NET.TOPO",
+    "descriptionEn": "Cloud architecture and datacenter topology paired with health diagnostics and live logs.",
+    "highlightsEn": [
+      "Cloud and physical VLAN canvases plus health and log views",
+      "Clicking a node highlights upstream/downstream paths and opens the inspector",
+      "Fault simulation syncs health cards, live logs, and JSON payloads"
+    ],
     "dependencies": [
       "@phosphor-icons/react"
     ],
@@ -395,6 +451,13 @@
       "双宽带 + 软路由 + 万兆交换机 + 4 VLAN 拓扑",
       "网络拓扑与能源设备诊断双视图切换",
       "集成光伏能源流向、信号强度、证书与设备开关"
+    ],
+    "badgeEn": "HOME.LAN",
+    "descriptionEn": "Home network wiring topology paired with solar energy flow and device diagnostics.",
+    "highlightsEn": [
+      "Dual WAN, soft router, 10GbE switch, and 4-VLAN topology graph",
+      "Switch between network topology and energy/device diagnostic views",
+      "Includes solar power flow, signal strength, SSL certs, and device switches"
     ],
     "dependencies": [
       "@phosphor-icons/react"
@@ -439,6 +502,13 @@
       "新增 NAS 矩形树图、TLS 证书与实时容器日志",
       "集成 JSON 集群配置检视与长按防误触重启",
       "4 列 dense 栅格混排与实时新增服务 Dialog"
+    ],
+    "badgeEn": "HOME.LOCAL",
+    "descriptionEn": "Self-hosted servers, NAS storage, container logs, certificates, and app launcher.",
+    "highlightsEn": [
+      "NAS storage treemap, TLS cert expiry, and live container logs",
+      "JSON cluster config inspector and hold-to-confirm reboot guard",
+      "4-column dense grid with a modal dialog to add services"
     ],
     "dependencies": [
       "@phosphor-icons/react"
@@ -506,6 +576,13 @@
       "新增 CI/CD 流水线、审批卡与团队投票",
       "集成文件管理、入门引导与文档评审讨论"
     ],
+    "badgeEn": "TEAM.DEV",
+    "descriptionEn": "Three-view engineering workspace for project overview, approvals, onboarding, and file reviews.",
+    "highlightsEn": [
+      "Three views: Project Overview, Approvals & Onboarding, and Files & Reviews",
+      "Includes CI/CD pipeline runs, approval cards, and team polls",
+      "Integrates file browser, onboarding checklist, and review threads"
+    ],
     "dependencies": [
       "@phosphor-icons/react"
     ],
@@ -563,6 +640,13 @@
       "新增家庭光伏/储能/电网动态能源流向卡",
       "长按离家断电防误触确认与多曲目播放控制"
     ],
+    "badgeEn": "LIVING.OS",
+    "descriptionEn": "Room sensors, climate and lighting controls, solar power flow, and home scenes.",
+    "highlightsEn": [
+      "Home, Cinema, Sleep, and Away scenes sync devices and power draw live",
+      "Animated solar, battery, and grid power flow card",
+      "Hold-to-confirm away power-off guard and multi-track media player"
+    ],
     "dependencies": [
       "@phosphor-icons/react"
     ],
@@ -611,6 +695,13 @@
       "经营总览 / 增长留存 / 利润流向 / 商品计费四视图",
       "季度切换动态联动 KPI、子弹图与 NPS",
       "内置留存矩阵、A/B 实验、利润瀑布与桑基流向"
+    ],
+    "badgeEn": "FINOPS.HQ",
+    "descriptionEn": "Revenue overview, growth cohorts, P&L flow reports, and product billing analytics.",
+    "highlightsEn": [
+      "Four views: Overview, Growth & Cohorts, P&L Flow, and Product & Billing",
+      "Quarter selector dynamically updates KPIs, bullet charts, and NPS",
+      "Includes cohort retention, A/B experiments, waterfall, and Sankey flow"
     ],
     "dependencies": [],
     "registryDependencies": [
@@ -663,6 +754,13 @@
       "日常看板新增储蓄目标、周末投票与歌单切歌",
       "创作者视图聚合多平台粉丝、作品画廊与赞赏"
     ],
+    "badgeEn": "DAILY.ME",
+    "descriptionEn": "Daily focus dashboard, multi-platform creator profile, and community feed.",
+    "highlightsEn": [
+      "Three views: Today, Creator Hub, and Community Feed",
+      "Daily dashboard includes savings goal, weekend poll, and playlist switcher",
+      "Creator view aggregates platform followers, portfolio gallery, and tipping"
+    ],
     "dependencies": [
       "@phosphor-icons/react"
     ],
@@ -709,6 +807,13 @@
       "集群总览 / 故障指挥 / 发布流水线 / 服务拓扑四视图",
       "总览新增值班排班、TLS 证书与深色实时日志流",
       "集成 SLO 错误预算、长按回滚与 CI/CD 控制台"
+    ],
+    "badgeEn": "K8S.PROD",
+    "descriptionEn": "Cluster observability, incident on-call command, release pipelines, and service topology.",
+    "highlightsEn": [
+      "Four views: Cluster Overview, Incident Command, Release Pipeline, and Topology",
+      "Overview includes on-call rotation, TLS certs, and dark live log stream",
+      "Integrates SLO error budgets, hold-to-rollback, and CI/CD console"
     ],
     "dependencies": [
       "@phosphor-icons/react"
@@ -763,6 +868,13 @@
       "拖拽流转实时联动迭代指标与任务详情 Drawer",
       "打通从需求排期到评审审批的研发交付闭环"
     ],
+    "badgeEn": "BOARD.DND",
+    "descriptionEn": "Kanban board, priority backlog, shift roster, roadmap, document reviews, and approvals.",
+    "highlightsEn": [
+      "Six views: Kanban, Priority, Roster, Roadmap, Reviews, and Approvals",
+      "Dragging cards updates sprint metrics and opens task detail Drawer",
+      "Covers the delivery workflow from planning to review and approval"
+    ],
     "dependencies": [
       "@phosphor-icons/react"
     ],
@@ -804,6 +916,13 @@
       "21 张混合尺寸卡片素材库自由增删与拖拽重排",
       "支持切换自由编排网格与全局命令检索台",
       "布局本地持久化与一键恢复默认"
+    ],
+    "badgeEn": "DASH.DND",
+    "descriptionEn": "Card assembler, drag-and-drop grid editor, and global command search console.",
+    "highlightsEn": [
+      "Add, remove, and reorder 21 mixed-size cards from the widget library",
+      "Switch between editable grid mode and global command search view",
+      "Persists layout locally with one-click reset to defaults"
     ],
     "dependencies": [
       "@dnd-kit/helpers",
@@ -864,6 +983,13 @@
       "任意视图点击标的直达交易台下单",
       "复盘视图集成红绿收益日历、持仓与交易笔记"
     ],
+    "badgeEn": "TRADE.DESK",
+    "descriptionEn": "Linked trading desk, market overview, stock screener, and PnL journal.",
+    "highlightsEn": [
+      "Four views: Trading, Market Overview, Screener, and PnL Journal",
+      "Clicking any symbol jumps directly to the order ticket",
+      "Journal view combines PnL calendar, holdings, and trade notes"
+    ],
     "dependencies": [
       "@phosphor-icons/react"
     ],
@@ -901,6 +1027,13 @@
       "资产总览 / 收益日历 / 转账与汇兑三视图",
       "多目标储蓄进度卡、持仓明细与定投管理",
       "跨境转账与多币种汇率实时试算并生成回执"
+    ],
+    "badgeEn": "WEALTH.HOME",
+    "descriptionEn": "Multi-account net worth, savings goals, PnL calendar, and cross-border FX transfers.",
+    "highlightsEn": [
+      "Three views: Portfolio Overview, PnL Calendar, and Transfer & FX",
+      "Goal progress cards, holdings breakdown, and recurring contribution plans",
+      "Live multi-currency FX estimate and transfer receipt generation"
     ],
     "dependencies": [
       "@phosphor-icons/react"

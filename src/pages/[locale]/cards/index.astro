@@ -1,0 +1,29 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro'
+import { CARD_SUMMARIES } from '@/docs/data/catalog'
+import { SiteHeaderIsland } from '@/docs/islands/SiteHeaderIsland'
+import { CardsIndexIsland } from '@/docs/islands/CardsIndexIsland'
+import { CardsIndexIslandEn } from '@/docs/islands/CardsIndexIslandEn'
+import { LOCALES, type Locale } from '@/docs/i18n'
+import { getUi } from '@/docs/i18n/ui'
+
+export function getStaticPaths() {
+  return LOCALES.map((locale) => ({ params: { locale } }))
+}
+
+const locale = Astro.params.locale as Locale
+const ui = getUi(locale)
+---
+
+<BaseLayout
+  locale={locale}
+  title={ui.meta.cardsTitle}
+  description={ui.meta.cardsDescription(CARD_SUMMARIES.length)}
+>
+  <SiteHeaderIsland pathname={`/${locale}/cards`} locale={locale} client:load />
+  {locale === 'en' ? (
+    <CardsIndexIslandEn cards={CARD_SUMMARIES} client:load />
+  ) : (
+    <CardsIndexIsland cards={CARD_SUMMARIES} client:load />
+  )}
+</BaseLayout>

@@ -13,6 +13,8 @@ import {
   PAGES_CATALOG,
 } from './catalog-meta.mjs'
 import { COMPONENT_GUIDANCE, SELECTION_GROUPS, RUNTIME_CONTRACTS } from './component-guidance.mjs'
+import { COMPONENTS_EN, CARDS_EN, BLOCKS_EN, PAGES_EN } from './i18n/catalog-en.mjs'
+import { COMPONENT_GUIDANCE_EN, SELECTION_GROUPS_EN, RUNTIME_CONTRACTS_EN } from './i18n/guidance-en.mjs'
 
 const require = createRequire(import.meta.url)
 const ts = require('../node_modules/typescript')
@@ -691,22 +693,54 @@ for (const group of SELECTION_GROUPS) {
 function resolveGuidance(slug) {
   const raw = COMPONENT_GUIDANCE[slug]
   if (!raw) return null
+  const en = COMPONENT_GUIDANCE_EN[slug]
   return {
-    ...(raw.whenToUse?.length ? { whenToUse: raw.whenToUse } : {}),
+    ...(raw.whenToUse?.length
+      ? {
+          whenToUse: raw.whenToUse,
+          ...(en?.whenToUse?.length ? { whenToUseEn: en.whenToUse } : {}),
+        }
+      : {}),
     ...(raw.alternatives?.length
       ? {
           alternatives: raw.alternatives.map((alt) => {
             const target = componentCatalogBySlug.get(alt.slug)
+            const whenEn = en?.alternatives?.[alt.slug]
             return {
               slug: alt.slug,
               title: target.title,
               cnTitle: target.cnTitle,
               when: alt.when,
+              ...(whenEn ? { whenEn } : {}),
             }
           }),
         }
       : {}),
-    ...(raw.accessibility ? { accessibility: raw.accessibility } : {}),
+    ...(raw.accessibility
+      ? {
+          accessibility: {
+            ...(raw.accessibility.keys?.length
+              ? {
+                  keys: raw.accessibility.keys.map((kb) => {
+                    const descEn = en?.accessibility?.keys?.[kb.key]
+                    return {
+                      ...kb,
+                      ...(descEn ? { descEn } : {}),
+                    }
+                  }),
+                }
+              : {}),
+            ...(raw.accessibility.reducedMotion
+              ? {
+                  reducedMotion: raw.accessibility.reducedMotion,
+                  ...(en?.accessibility?.reducedMotion
+                    ? { reducedMotionEn: en.accessibility.reducedMotion }
+                    : {}),
+                }
+              : {}),
+          },
+        }
+      : {}),
   }
 }
 
@@ -733,8 +767,14 @@ for (const meta of COMPONENTS_CATALOG) {
     new Map([[relPath, content]]),
   )
 
+  const compEn = COMPONENTS_EN[meta.slug]
   componentsApiMap[meta.slug] = {
     ...meta,
+    ...(compEn?.description ? { descriptionEn: compEn.description } : {}),
+    dataAttributes: (meta.dataAttributes ?? []).map((da) => {
+      const descEn = compEn?.dataAttributes?.[da.attr]
+      return descEn ? { ...da, descEn } : da
+    }),
     baseUiUrl: meta.baseUiSlug ? `${SITE_META.baseUiDocsBase}/${meta.baseUiSlug}` : null,
     dependencies: deps.dependencies,
     registryDependencies: deps.registryDependencies,
@@ -773,12 +813,15 @@ for (const [code, componentName, cnName, slots, domain] of CARDS_CATALOG_RAW) {
     new Map([[relPath, content]]),
   )
 
+  const cardEn = CARDS_EN[componentName]
   cardsApiList.push({
     code,
     slug,
     componentName,
     cnName,
+    ...(cardEn?.enName ? { enName: cardEn.enName } : {}),
     slots,
+    ...(cardEn?.slots ? { slotsEn: cardEn.slots } : {}),
     size,
     domain,
     dependencies: deps.dependencies,
@@ -815,8 +858,11 @@ for (const block of BLOCKS_CATALOG) {
     new Map([[relPath, content]]),
   )
 
+  const blockEn = BLOCKS_EN[block.slug]
   blocksApiList.push({
     ...block,
+    ...(blockEn?.description ? { descriptionEn: blockEn.description } : {}),
+    ...(blockEn?.highlights ? { highlightsEn: blockEn.highlights } : {}),
     dependencies: deps.dependencies,
     registryDependencies: deps.registryDependencies,
     props: api.sections[0]?.props || [],
@@ -850,8 +896,12 @@ for (const page of PAGES_CATALOG) {
     new Map([[relPath, content]]),
   )
 
+  const pageEn = PAGES_EN[page.slug]
   pagesApiList.push({
     ...page,
+    ...(pageEn?.badge ? { badgeEn: pageEn.badge } : {}),
+    ...(pageEn?.description ? { descriptionEn: pageEn.description } : {}),
+    ...(pageEn?.highlights ? { highlightsEn: pageEn.highlights } : {}),
     dependencies: deps.dependencies,
     registryDependencies: deps.registryDependencies,
   })
@@ -1208,36 +1258,51 @@ const foundationsMd = `# Glaze Design Foundations & Strict Rules for AI Agents
 `
 fs.writeFileSync(path.join(PUBLIC_LLMS_DIR, 'foundations.md'), foundationsMd, 'utf8')
 
-// Write selection-guide.json for human docs (/docs/selection-guide)
+// Write selection-guide.json for human docs (/<locale>/docs/selection-guide)
 const selectionGuideData = {
-  groups: SELECTION_GROUPS.map((group) => ({
-    id: group.id,
-    title: group.title,
-    enTitle: group.enTitle,
-    items: group.items.map((item) => {
-      const meta = componentCatalogBySlug.get(item.slug)
-      return {
-        slug: item.slug,
-        title: meta.title,
-        cnTitle: meta.cnTitle,
-        bestFor: item.bestFor,
-        avoidWhen: item.avoidWhen,
-      }
-    }),
-  })),
-  contracts: RUNTIME_CONTRACTS.map((c) => ({
-    id: c.id,
-    surface: c.surface,
-    components: (c.components ?? []).map((slug) => {
-      const meta = componentCatalogBySlug.get(slug)
-      if (!meta) throw new Error(`Unknown component slug "${slug}" in RUNTIME_CONTRACTS`)
-      return { slug, title: meta.title }
-    }),
-    blockSlugs: c.blockSlugs ?? [],
-    keys: c.keys,
-    keyboard: c.keyboard,
-    reducedMotion: c.reducedMotion,
-  })),
+  groups: SELECTION_GROUPS.map((group) => {
+    const groupEn = SELECTION_GROUPS_EN[group.id]
+    return {
+      id: group.id,
+      title: group.title,
+      enTitle: group.enTitle,
+      items: group.items.map((item) => {
+        const meta = componentCatalogBySlug.get(item.slug)
+        const itemEn = groupEn?.items?.[item.slug]
+        return {
+          slug: item.slug,
+          title: meta.title,
+          cnTitle: meta.cnTitle,
+          bestFor: item.bestFor,
+          ...(itemEn?.bestFor ? { bestForEn: itemEn.bestFor } : {}),
+          avoidWhen: item.avoidWhen,
+          ...(itemEn?.avoidWhen ? { avoidWhenEn: itemEn.avoidWhen } : {}),
+        }
+      }),
+    }
+  }),
+  contracts: RUNTIME_CONTRACTS.map((c) => {
+    const cEn = RUNTIME_CONTRACTS_EN[c.id]
+    const surfaceEn = cEn?.surface ?? c.enSurface
+    const keyboardEn = cEn?.keyboard ?? c.enKeyboard
+    const reducedMotionEn = cEn?.reducedMotion ?? c.enReducedMotion
+    return {
+      id: c.id,
+      surface: c.surface,
+      ...(surfaceEn ? { surfaceEn } : {}),
+      components: (c.components ?? []).map((slug) => {
+        const meta = componentCatalogBySlug.get(slug)
+        if (!meta) throw new Error(`Unknown component slug "${slug}" in RUNTIME_CONTRACTS`)
+        return { slug, title: meta.title }
+      }),
+      blockSlugs: c.blockSlugs ?? [],
+      keys: c.keys,
+      keyboard: c.keyboard,
+      ...(keyboardEn ? { keyboardEn } : {}),
+      reducedMotion: c.reducedMotion,
+      ...(reducedMotionEn ? { reducedMotionEn } : {}),
+    }
+  }),
 }
 fs.writeFileSync(
   path.join(GENERATED_DIR, 'selection-guide.json'),

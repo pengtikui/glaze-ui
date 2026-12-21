@@ -2,6 +2,8 @@ import * as React from 'react'
 import { Check, Copy, TerminalWindow } from '@phosphor-icons/react'
 import { cn } from 'cn'
 import { useToast } from '@/components/ui/toast'
+import { getUi } from '@/docs/i18n/ui'
+import { useLocale } from '@/docs/router'
 
 type Pm = 'pnpm' | 'npm' | 'yarn' | 'bun'
 
@@ -21,6 +23,8 @@ export interface CliCommandProps {
 
 export function CliCommand({ command, className, compact = false }: CliCommandProps) {
   const toast = useToast()
+  const locale = useLocale()
+  const ui = getUi(locale)
   const [pm, setPm] = React.useState<Pm>('pnpm')
   const [copied, setCopied] = React.useState(false)
 
@@ -29,7 +33,7 @@ export function CliCommand({ command, className, compact = false }: CliCommandPr
   const handleCopy = () => {
     navigator.clipboard?.writeText(fullCommand).catch(() => {})
     setCopied(true)
-    toast({ title: '已复制安装命令', description: fullCommand, status: 'normal' })
+    toast({ title: ui.common.copiedCommandToast, description: fullCommand, status: 'normal' })
     window.setTimeout(() => setCopied(false), 1600)
   }
 
@@ -66,7 +70,7 @@ export function CliCommand({ command, className, compact = false }: CliCommandPr
             className="inline-flex cursor-pointer items-center gap-1.5 rounded-full bg-white/8 px-3 py-1 text-[12px] font-medium text-[#D5DAE5] transition-colors hover:bg-white/14 hover:text-white"
           >
             {copied ? <Check size={13} weight="bold" className="text-glaze-aqua-300" /> : <Copy size={13} />}
-            <span>{copied ? '已复制' : '复制'}</span>
+            <span>{copied ? ui.common.copied : ui.common.copy}</span>
           </button>
         </div>
       )}
@@ -80,7 +84,7 @@ export function CliCommand({ command, className, compact = false }: CliCommandPr
           <button
             type="button"
             onClick={handleCopy}
-            aria-label="复制命令"
+            aria-label={ui.common.copyCommandAria}
             className="inline-flex h-7 w-7 shrink-0 cursor-pointer items-center justify-center rounded-full bg-white/10 text-[#D5DAE5] hover:bg-white/20 hover:text-white"
           >
             {copied ? <Check size={13} weight="bold" className="text-glaze-aqua-300" /> : <Copy size={13} />}

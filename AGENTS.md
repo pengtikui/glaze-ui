@@ -1,14 +1,14 @@
 # AGENTS.md — Glaze UI 仓库开发指南
 
 > 本文件写给在**本仓库**里改代码的 AI Agent（Claude Code、Codex、Cursor 等）。
-> 给 Glaze 使用者看的 Agent 规则不在这里，见 `src/content/docs/ai-agent.md`（文档站 `/docs/ai-agent`）和构建生成的 `public/llms*.txt`。
+> 给 Glaze 使用者看的 Agent 规则不在这里，见 `src/content/docs/{zh,en}/ai-agent.md`（文档站 `/zh/docs/ai-agent`、`/en/docs/ai-agent`）和构建生成的 `public/llms*.txt`。
 
 ## 1. 这是什么
 
 Glaze（釉）是一个以 shadcn Registry 形式分发的 React 界面库，同时带一个 Astro 文档站。仓库里有两部分：
 
 - **Registry 源码** `registry/glaze/`：组件、卡片、区块、页面、Token、样式。用户通过 `npx shadcn add @glaze/<name>` 把这些文件拷进自己的项目，所以这里的每个文件都必须能**单独**拷出去用。
-- **文档站** `src/`：Astro 7 + React 19 Islands，全部预渲染，部署在 Cloudflare Workers。
+- **文档站** `src/`：Astro 7 + React 19 Islands，全部预渲染，部署在 Cloudflare Workers。简体中文与英文两套，路由都带语言前缀（`/zh/...`、`/en/...`），见 §7。
 
 技术栈：`@base-ui/react` 1.9、Tailwind CSS v4、Recharts 3、`@tanstack/react-form` / `react-table`、`@xyflow/react` + `elkjs`、`@dnd-kit/react`、`motion`、`@phosphor-icons/react`，以及仓库自带的 Glaze Icons（`glaze-icons/`）。包管理器是 pnpm。
 
@@ -19,6 +19,7 @@ pnpm install
 pnpm dev                  # 文档站 http://localhost:4321
 pnpm run build:registry   # 重新生成 registry 产物、API 元数据与 llms 文档（见 §4）
 pnpm run typecheck        # astro sync + astro check + tsc --noEmit
+pnpm run i18n:check       # 英文页示例数据的词典覆盖检查（见 §7 多语言）
 pnpm run build            # build:registry + astro build，产物在 dist/client
 pnpm preview              # 用 workerd 本地预览生产构建
 ```
@@ -51,11 +52,19 @@ scripts/
   catalog-meta.mjs        所有条目的元数据：名称、分类、简介、Base UI 映射、卡片编号……
   build-registry.mjs      Registry 编译器 + TS AST 提取 Props + llms 文档生成器
   sync-simple-icons.mjs   同步 Simple Icons（联网）
+  i18n/catalog-en.mjs     catalog-meta 的英文版：组件简介与 data 属性、卡片名与槽位、区块与页面的简介和要点
+  i18n/guidance-en.mjs    component-guidance 的英文版：何时选用、替代方案、键盘与减动效说明
+  i18n/examples-en.mjs    英文页示例数据：Vite 插件（`<模块>.en`）+ 覆盖检查 CLI
+  i18n/examples-en/       示例、卡片预览、卡片、区块的中→英词典，每个源文件一份 JSON
 
 src/
-  content/docs/*.md       文档页 Markdown（Astro Content Collections）
-  pages/                  Astro 路由：/docs、/docs/components/[slug]、/cards、/blocks、/pages、
-                          /view/{cards,blocks,pages}/[slug]（不带文档站外框的预览）、/source/[kind]/[slug].json
+  content/docs/{zh,en}/*.md  文档页 Markdown（Astro Content Collections），中英文同名成对
+  pages/[locale]/         带语言前缀的路由：/<locale>、/<locale>/docs、/<locale>/docs/components/[slug]、
+                          /<locale>/{cards,blocks,pages,icons}、/<locale>/search-index.json
+  pages/index.astro       按存储的偏好或浏览器语言跳到 /zh 或 /en
+  pages/404.astro         把旧的无前缀路径（/docs、/cards……）跳到带语言前缀的地址
+  pages/view/、source/    不分语言：/view/{cards,blocks,pages}/[slug]（不带文档站外框的预览）、/source/[kind]/[slug].json
+  docs/i18n/              index.ts（语言列表、localizePath 等）、ui.ts（文档站界面文案）
   docs/data/catalog.ts    读取 generated/*.json 的完整目录，体积大，只能在 .astro frontmatter / endpoint 里导入
   docs/data/site.ts       可在 Island 中使用的常量与类型（含分类表）
   docs/examples/          组件示例、卡片 / 区块预览、懒加载表
@@ -99,15 +108,15 @@ src/
 ### 新增或修改基础组件（`ui/`）
 
 1. `registry/glaze/ui/<slug>.tsx`，文件名即 registry 名。
-2. `scripts/catalog-meta.mjs` → `COMPONENTS_CATALOG` 加条目（`slug`、`title`、`cnTitle`、`category`、`description`、`baseUiSlug`、`parts`、`dataAttributes`、`cssVars`）。
+2. `scripts/catalog-meta.mjs` → `COMPONENTS_CATALOG` 加条目（`slug`、`title`、`cnTitle`、`category`、`description`、`baseUiSlug`、`parts`、`dataAttributes`、`cssVars`）；`scripts/i18n/catalog-en.mjs` → `COMPONENTS_EN` 加英文简介和 data 属性说明。有选型说明时，`component-guidance.mjs` 与 `i18n/guidance-en.mjs` 一起加。
 3. `registry/glaze/ui/index.ts` 加 `export *`。
-4. 示例写进 `src/docs/examples/demos/<category>.tsx` 对应的 `*_DEMOS` 映射（新开一个示例文件时，同步 `demo-sources.ts` 与 `component-demos.tsx`）。
+4. 示例写进 `src/docs/examples/demos/<category>.tsx` 对应的 `*_DEMOS` 映射（新开一个示例文件时，同步 `demo-sources.ts` 与 `component-demos.tsx`）；新增的中文（标题、说明、示例数据）在 `scripts/i18n/examples-en/demos/<category>.json` 里补英文，组件自带的中文默认文案在 `scripts/i18n/examples-en/ui/<slug>.json` 里补英文，`pnpm run i18n:check` 归零。
 5. `pnpm run build:registry && pnpm run typecheck`。
 
 ### 新增卡片（`cards/`）
 
 1. `registry/glaze/cards/<kebab-name>-card.tsx`，导出 `XxxCard` 与 `XxxCardProps`，根元素是 `<Tile size=… tone=…>`。
-2. `CARDS_CATALOG_RAW` 加一行 `[编号, 组件名, 中文名, 内容槽位, 领域]`。编号首字母即尺寸（`S/W/T/L/F`），在同尺寸里顺延；slug 由组件名转 kebab-case 得到，必须与文件名一致，否则构建报错。
+2. `CARDS_CATALOG_RAW` 加一行 `[编号, 组件名, 中文名, 内容槽位, 领域]`。编号首字母即尺寸（`S/W/T/L/F`），在同尺寸里顺延；slug 由组件名转 kebab-case 得到，必须与文件名一致，否则构建报错。`CARDS_EN` 以组件名为键加 `enName` 与 `slots`。
 3. `cards/index.ts` 加导出；`src/docs/examples/card-previews.tsx` → `CARD_PREVIEW_RENDERERS` 加预览（带好示例数据）。
 4. 新领域要同时加到 `catalog-meta.mjs` 与 `src/docs/data/site.ts` 两处的 `CARD_DOMAIN_CATEGORIES`。
 
@@ -122,7 +131,7 @@ src/
 ### 新增区块（`blocks/`）
 
 1. `registry/glaze/blocks/<slug>-block.tsx`。
-2. `BLOCKS_CATALOG` 加条目（`slug`、`exportName`、`title`、`enTitle`、`category`、`tone`、`description`、`highlights`）。
+2. `BLOCKS_CATALOG` 加条目（`slug`、`exportName`、`title`、`enTitle`、`category`、`tone`、`description`、`highlights`）；`BLOCKS_EN` 加英文 `description` 与 `highlights`。
 3. `blocks/index.ts`、`src/docs/examples/block-previews.tsx`（`BLOCK_PREVIEW_RENDERERS`）、`src/docs/examples/block-loaders.ts`（`BLOCK_LOADERS`）各加一项。
 4. 新分类同步 `catalog-meta.mjs` 与 `site.ts` 的 `BLOCK_CATEGORIES`。
 
@@ -146,7 +155,7 @@ src/
 
 ### 数量变化
 
-增删条目后，下列位置写死了数量，需要一起更新：`README.md`、`package.json` 的 `description`、`docs/*.md`、`src/content/docs/*.md`，以及 `catalog-meta.mjs` / `build-registry.mjs` 里的注释。提交前用 `grep -rn --include='*.md' --exclude-dir=node_modules --exclude-dir=public '156 \|84 \|17 个\|19 个' .` 之类的命令查一遍。
+增删条目后，下列位置写死了数量，需要一起更新：`README.md`、`package.json` 的 `description`、`docs/*.md`、`src/content/docs/{zh,en}/*.md`、`src/docs/i18n/ui.ts`，以及 `catalog-meta.mjs` / `build-registry.mjs` 里的注释。提交前用 `grep -rn --include='*.md' --exclude-dir=node_modules --exclude-dir=public '156 \|84 \|17 个\|19 个' .` 之类的命令查一遍。
 
 ## 6. Registry 代码规则
 
@@ -202,14 +211,29 @@ src/
 
 ## 7. 文档站约定
 
-- `src/docs/data/catalog.ts` 体积约 1.6 MB，只在 `.astro` frontmatter 或 endpoint 里导入；Island 拿裁剪后的 props，或懒加载 `/search-index.json`、`/source/*`。Island 里要用的常量放 `site.ts`。
+- `src/docs/data/catalog.ts` 体积约 1.6 MB，只在 `.astro` frontmatter 或 endpoint 里导入；Island 拿裁剪后的 props，或懒加载 `/<locale>/search-index.json`、`/source/*`。Island 里要用的常量放 `site.ts`。
 - 示例、卡片、区块、页面都按需懒加载（`demo-sources.ts`、`block-loaders.ts`、`page-loaders.ts`），不要在 Island 里把整个目录一次性导入。
 - 页面默认预渲染；确实需要服务端能力的路由才加 `export const prerender = false`。
 - 文档站界面本身也是用 Glaze 搭的，同样遵守 §6 与 §8。
 
+### 多语言
+
+- 语言是 `zh`（默认）与 `en`，定义在 `src/docs/i18n/index.ts`。所有文档页都在 `src/pages/[locale]/` 下用 `getStaticPaths` 生成两份；`/view/*`、`/source/*`、`/r/*`、`/llms*` 不分语言。
+- 站内链接一律加语言前缀：`.astro` 里用 `localizePath(path, locale)`，React 里用 router 的 `<Link to="/docs/...">`（自动加前缀）或 `useLocale()` + `localizePath`。不要写裸的 `href="/docs/..."`，旧路径只靠 404 页跳转兜底。
+- 文案不要写死在组件里。跨页面复用的界面文案放 `src/docs/i18n/ui.ts`（`getUi(locale)`）；只在一个页面用的大段文案，在该文件里放一份 `XXX_COPY: Record<Locale, …>`，英文版的类型取自中文版，缺字段 typecheck 会报错。
+- Island 通过 `GlazeProviders` 的 `locale` 拿到语言，内部组件用 `useLocale()`；`.astro` 页面把 `locale` 作为 prop 传给 Layout 和 Island。
+- 目录数据的英文字段（`descriptionEn`、`slotsEn`、`highlightsEn`……）由 `build:registry` 从 `scripts/i18n/*.mjs` 合并进生成的 JSON，展示时用 `pickLocale(locale, zh, en)`，英文缺失会回落到中文。
+- `registry/glaze/lib` 里的中文说明（`NEUTRALS.use`、`MOTION_TOKENS` 等）属于发布给用户的源码，不加英文字段；文档站需要英文时在页面里按 key 映射（见 `FoundationsContent.tsx` 的 `TOKENS_EN`）。
+- 新增文档页时，`src/content/docs/zh/` 与 `en/` 同名各写一份，Markdown 里的站内链接带上对应的 `/zh` 或 `/en` 前缀。
+- 示例数据（组件示例、卡片预览、卡片与区块源码里的默认数据和文案，以及 `ui/` 组件和 `lib/{social,tokens,topology}.ts` 自带的中文文案）不复制源码：英文页导入 `<模块>.en`（如 `@/docs/examples/card-previews.en`），`scripts/i18n/examples-en.mjs` 里的 Vite 插件读原文件，按 `scripts/i18n/examples-en/<分组>/<文件名>.json` 把中文片段换成英文，并把它导入的卡片、区块、示例、`ui/` 组件和上述 `lib` 文件也换成 `.en` 版本。中文源码照常写，不用为英文改结构。
+  - 词典的键是源码里的原样子串，最长优先、全文件替换，所以示例的渲染和 `code` 字符串一起被翻译。语序不同时用包含插值的长键（`"已选 ${count} 项": "${count} selected"`）；`'zh-CN'` 之类的非中文片段也可以作键。
+  - 改了示例、卡片或区块里的中文后，跑 `node scripts/i18n/examples-en.mjs report <文件>` 看缺哪些、替换后有没有语法错误，`todo <文件>` 输出带空值的词典骨架；`pnpm run i18n:check` 全部归零再提交。缺译不会让构建失败，英文页会显示中文原文。
+  - 英文页的卡片 / 区块索引用 `CardsIndexIslandEn` / `BlocksIndexIslandEn`，每页只打包一套预览；`/view/{cards,blocks}/*` 带 `?lang=en` 时加载英文版本。`toast.tsx` 与 `tooltip.tsx` 不做英文版本（它们的 Provider 在 `GlazeProviders` 里，必须共用一份）；新增的 `ui/` 文件如果要和文档站代码共用 React Context，也要加进 `examples-en.mjs` 的 `exclude`。
+- 英文文案同样遵守 §8：写用户平时会说的话，按钮写动作，不夸实现。
+
 ## 8. 文案规范
 
-一句话：**能用界面表达的不写字；必须写的，写用户平时会说的话。** 适用于 `registry/glaze/` 的默认文案与示例数据、`src/` 的文档站界面、`src/content/docs/*.md`、`scripts/catalog-meta.mjs` 里的名称与简介。
+一句话：**能用界面表达的不写字；必须写的，写用户平时会说的话。** 适用于 `registry/glaze/` 的默认文案与示例数据、`src/` 的文档站界面、`src/content/docs/{zh,en}/*.md`、`scripts/catalog-meta.mjs` 与 `scripts/i18n/*.mjs` 里的名称与简介。
 
 ### 少写
 

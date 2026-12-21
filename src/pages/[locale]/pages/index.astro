@@ -1,0 +1,24 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro'
+import { PAGES_LIST } from '@/docs/data/catalog'
+import { SiteHeaderIsland } from '@/docs/islands/SiteHeaderIsland'
+import { PagesIndexIsland } from '@/docs/islands/PagesIndexIsland'
+import { LOCALES, type Locale } from '@/docs/i18n'
+import { getUi } from '@/docs/i18n/ui'
+
+export function getStaticPaths() {
+  return LOCALES.map((locale) => ({ params: { locale } }))
+}
+
+const locale = Astro.params.locale as Locale
+const ui = getUi(locale)
+---
+
+<BaseLayout
+  locale={locale}
+  title={ui.meta.pagesTitle}
+  description={ui.meta.pagesDescription(PAGES_LIST.length)}
+>
+  <SiteHeaderIsland pathname={`/${locale}/pages`} locale={locale} client:load />
+  <PagesIndexIsland pages={PAGES_LIST} locale={locale} client:load />
+</BaseLayout>

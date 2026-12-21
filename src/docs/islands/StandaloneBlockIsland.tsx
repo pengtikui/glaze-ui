@@ -4,9 +4,16 @@ import { BLOCK_LOADERS } from '@/docs/examples/block-loaders'
 
 const lazyBlocks = new Map<string, React.LazyExoticComponent<React.ComponentType>>()
 
+/** `?lang=en` (links from English pages) loads the `.en` twin with English sample data. */
+function loadersModule(): Promise<{ BLOCK_LOADERS: typeof BLOCK_LOADERS }> {
+  return new URLSearchParams(window.location.search).get('lang') === 'en'
+    ? import('@/docs/examples/block-loaders.en')
+    : Promise.resolve({ BLOCK_LOADERS })
+}
+
 function lazyBlock(slug: string) {
-  const load = BLOCK_LOADERS[slug]
-  if (!load) return null
+  if (!BLOCK_LOADERS[slug]) return null
+  const load = () => loadersModule().then((m) => m.BLOCK_LOADERS[slug]())
   let Block = lazyBlocks.get(slug)
   if (!Block) {
     Block = React.lazy(() => load().then((component) => ({ default: component })))

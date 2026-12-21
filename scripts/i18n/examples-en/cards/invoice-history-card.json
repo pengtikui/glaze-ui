@@ -1,0 +1,4 @@
+{
+  "账单记录": "Invoices",
+  "下载 ${item.period} 账单": "Download ${item.period} invoice"
+}

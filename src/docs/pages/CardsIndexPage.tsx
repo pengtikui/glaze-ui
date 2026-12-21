@@ -23,8 +23,11 @@ import { CliCommand } from '@/docs/components/CliCommand'
 import { CodeBlock } from '@/docs/components/CodeBlock'
 import { SiteHeader } from '@/docs/components/SiteHeader'
 import { CARD_DOMAIN_CATEGORIES, type CardSummary } from '@/docs/data/site'
-import { CARD_PREVIEW_RENDERERS } from '@/docs/examples/card-previews'
+import type { CardPreviewRenderers } from '@/docs/examples/card-previews'
+import { pickLocale } from '@/docs/i18n'
+import { getUi } from '@/docs/i18n/ui'
 import { useSource } from '@/docs/lib/source'
+import { useLocale } from '@/docs/router'
 
 type SizeFilter = 'all' | 's' | 'w' | 't' | 'l' | 'f'
 
@@ -48,10 +51,14 @@ export interface CardsIndexPageProps {
   /** Trimmed catalog rows from the build-time catalog (no source code / prop tables). */
   cards: CardSummary[]
   hideHeader?: boolean
+  /** `CARD_PREVIEW_RENDERERS` from `card-previews` or its English twin `card-previews.en`. */
+  renderers: CardPreviewRenderers
 }
 
-export function CardsIndexPage({ cards, hideHeader = false }: CardsIndexPageProps) {
+export function CardsIndexPage({ cards, hideHeader = false, renderers }: CardsIndexPageProps) {
   const toast = useToast()
+  const locale = useLocale()
+  const ui = getUi(locale)
   const [domain, setDomain] = React.useState<string>('all')
   const [size, setSize] = React.useState<SizeFilter>('all')
   const [query, setQuery] = React.useState('')
@@ -73,7 +80,9 @@ export function CardsIndexPage({ cards, hideHeader = false }: CardsIndexPageProp
           c.slug.includes(q) ||
           c.componentName.toLowerCase().includes(q) ||
           c.cnName.toLowerCase().includes(q) ||
-          c.slots.toLowerCase().includes(q)
+          (c.enName?.toLowerCase().includes(q) ?? false) ||
+          c.slots.toLowerCase().includes(q) ||
+          (c.slotsEn?.toLowerCase().includes(q) ?? false)
         )
       ) {
         return false
@@ -86,9 +95,11 @@ export function CardsIndexPage({ cards, hideHeader = false }: CardsIndexPageProp
     const cmd = `npx shadcn@latest add @glaze/${slug}`
     navigator.clipboard?.writeText(cmd).catch(() => {})
     setCopiedSlug(slug)
-    toast({ title: '已复制安装命令', description: cmd, status: 'normal' })
+    toast({ title: ui.common.copiedCommandToast, description: cmd, status: 'normal' })
     window.setTimeout(() => setCopiedSlug(null), 1500)
   }
+
+  const cardLabel = (c: CardSummary) => pickLocale(locale, c.cnName, c.enName || c.componentName)
 
   return (
     <div className="min-h-screen bg-glaze-canvas text-glaze-n900">
@@ -100,7 +111,7 @@ export function CardsIndexPage({ cards, hideHeader = false }: CardsIndexPageProp
             <div className="flex flex-col gap-1">
               <div className="flex items-baseline gap-3">
                 <h1 className="m-0 font-glaze-display text-[34px] leading-10 font-semibold tracking-[-0.015em] text-glaze-sky-900">
-                  卡片
+                  {ui.cardsIndex.title}
                 </h1>
               </div>
             </div>
@@ -112,7 +123,7 @@ export function CardsIndexPage({ cards, hideHeader = false }: CardsIndexPageProp
                 <InputGroupInput
                   value={query}
                   onChange={(e) => setQuery(e.target.value)}
-                  placeholder="搜索卡片"
+                  placeholder={ui.cardsIndex.searchPlaceholder}
                 />
               </InputGroup>
             </div>
@@ -132,7 +143,7 @@ export function CardsIndexPage({ cards, hideHeader = false }: CardsIndexPageProp
                       : 'bg-glaze-n0 text-glaze-n700 hover:bg-glaze-n100 hover:text-glaze-n900',
                   )}
                 >
-                  {cat.title}
+                  {locale === 'en' ? cat.en : cat.title}
                 </button>
               ))}
             </div>
@@ -143,7 +154,7 @@ export function CardsIndexPage({ cards, hideHeader = false }: CardsIndexPageProp
               onValueChange={setSize}
               className="bg-glaze-n100"
               options={[
-                { value: 'all', label: '全部' },
+                { value: 'all', label: ui.cardsIndex.allSizes },
                 { value: 's', label: 'S' },
                 { value: 'w', label: 'W' },
                 { value: 't', label: 'T' },
@@ -156,7 +167,7 @@ export function CardsIndexPage({ cards, hideHeader = false }: CardsIndexPageProp
 
         <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
           {filtered.map((card) => {
-            const renderPreview = CARD_PREVIEW_RENDERERS[card.slug]
+            const renderPreview = renderers[card.slug]
             return (
               <div
                 key={card.slug}
@@ -169,7 +180,7 @@ export function CardsIndexPage({ cards, hideHeader = false }: CardsIndexPageProp
                       {card.code}
                     </span>
                     <span className="truncate text-[13px] font-bold text-glaze-n900">
-                      {card.cnName}
+                      {cardLabel(card)}
                     </span>
                   </div>
 
@@ -186,16 +197,16 @@ export function CardsIndexPage({ cards, hideHeader = false }: CardsIndexPageProp
                     <button
                       type="button"
                       onClick={() => setInspectCard(card)}
-                      title="源码"
+                      title={ui.cardsIndex.sourceTitle}
                       className="inline-flex h-7 w-7 cursor-pointer items-center justify-center rounded-full bg-glaze-n0 text-glaze-n700 transition-colors hover:bg-glaze-periwinkle-100 hover:text-glaze-periwinkle-900"
                     >
                       <Code size={13} weight="bold" />
                     </button>
                     <a
-                      href={`/view/cards/${card.slug}`}
+                      href={`/view/cards/${card.slug}${locale === 'en' ? '?lang=en' : ''}`}
                       target="_blank"
                       rel="noopener noreferrer"
-                      title="新窗口打开"
+                      title={ui.common.openInNewTab}
                       className="inline-flex h-7 w-7 items-center justify-center rounded-full bg-glaze-n0 text-glaze-n700 no-underline transition-colors hover:bg-glaze-sky-100 hover:text-glaze-sky-900"
                     >
                       <ArrowSquareOut size={13} weight="bold" />
@@ -220,8 +231,12 @@ export function CardsIndexPage({ cards, hideHeader = false }: CardsIndexPageProp
       <Dialog open={Boolean(inspectCard)} onOpenChange={(open) => !open && setInspectCard(null)}>
         <DialogContent className="max-w-[760px]">
           <DialogHeader>
-            <DialogTitle>{inspectCard ? `${inspectCard.code} ${inspectCard.cnName}` : ''}</DialogTitle>
-            <DialogDescription>{inspectCard ? `@glaze/${inspectCard.slug}` : ''}</DialogDescription>
+            <DialogTitle>{inspectCard ? `${inspectCard.code} ${cardLabel(inspectCard)}` : ''}</DialogTitle>
+            <DialogDescription>
+              {inspectCard
+                ? `@glaze/${inspectCard.slug} · ${pickLocale(locale, inspectCard.slots, inspectCard.slotsEn)}`
+                : ''}
+            </DialogDescription>
           </DialogHeader>
           <DialogBody>
             {inspectCard && (

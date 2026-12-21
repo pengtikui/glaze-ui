@@ -1,0 +1,19 @@
+{
+  "命中 99.1%": "Hit rate 99.1%",
+  "Core API 与 Edge Gateway · 近 30 天可用性": "Core API and Edge Gateway · 30-day uptime",
+  "label=\"生产环境\"": "label=\"Production\"",
+  "缓存降级": "Cache degraded",
+  "运行正常": "Healthy",
+  "已切换为只读回源": "Serving read-only from origin",
+  "`${nodes.length} 个服务 · 0 丢包`": "`${nodes.length} services · 0 packet loss`",
+  "交易链路": "Checkout path",
+  "回源 32ms": "Origin 32ms",
+  "端到端 14ms": "End-to-end 14ms",
+  "故障演练": "Fault drill",
+  "`${faultTargetLabel} 延迟中`": "`${faultTargetLabel} delayed`",
+  "'未开始'": "'Not started'",
+  "已注入 ${faultTargetLabel} 延迟": "Injected latency into ${faultTargetLabel}",
+  "'已恢复'": "'Recovered'",
+  "'恢复'": "'Recover'",
+  "注入延迟": "Inject latency"
+}

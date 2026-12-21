@@ -1,0 +1,4 @@
+{
+  "↓ 转化率 {step.stepRate}%": "↓ {step.stepRate}% converted",
+  "总转化 {step.pct}%": "Overall {step.pct}%"
+}

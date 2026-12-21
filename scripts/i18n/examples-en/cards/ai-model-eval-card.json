@@ -1,0 +1,15 @@
+{
+  "模型评测": "Model eval",
+  "默认模型": "Default model",
+  "选择模型": "Select model",
+  "模型": "Model",
+  "上下文": "Context",
+  "首字延迟": "TTFT",
+  "吞吐": "Throughput",
+  "推理得分": "Reasoning",
+  "编程得分": "Coding",
+  "价格": "Price",
+  "状态": "Status",
+  "'默认'": "'Default'",
+  "'可用'": "'Available'"
+}

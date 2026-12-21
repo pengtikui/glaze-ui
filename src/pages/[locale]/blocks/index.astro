@@ -1,0 +1,29 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro'
+import { BLOCK_SUMMARIES } from '@/docs/data/catalog'
+import { SiteHeaderIsland } from '@/docs/islands/SiteHeaderIsland'
+import { BlocksIndexIsland } from '@/docs/islands/BlocksIndexIsland'
+import { BlocksIndexIslandEn } from '@/docs/islands/BlocksIndexIslandEn'
+import { LOCALES, type Locale } from '@/docs/i18n'
+import { getUi } from '@/docs/i18n/ui'
+
+export function getStaticPaths() {
+  return LOCALES.map((locale) => ({ params: { locale } }))
+}
+
+const locale = Astro.params.locale as Locale
+const ui = getUi(locale)
+---
+
+<BaseLayout
+  locale={locale}
+  title={ui.meta.blocksTitle}
+  description={ui.meta.blocksDescription(BLOCK_SUMMARIES.length)}
+>
+  <SiteHeaderIsland pathname={`/${locale}/blocks`} locale={locale} client:load />
+  {locale === 'en' ? (
+    <BlocksIndexIslandEn blocks={BLOCK_SUMMARIES} client:load />
+  ) : (
+    <BlocksIndexIsland blocks={BLOCK_SUMMARIES} client:load />
+  )}
+</BaseLayout>

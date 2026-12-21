@@ -1,0 +1,3 @@
+{
+  "第 {currentStep + 1} 步 / 共 {steps.length} 步": "Step {currentStep + 1} of {steps.length}"
+}

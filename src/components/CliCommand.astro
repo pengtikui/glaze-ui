@@ -1,5 +1,7 @@
 ---
 import { Check, Copy, TerminalWindow } from '@phosphor-icons/react'
+import { DEFAULT_LOCALE, type Locale } from '@/docs/i18n'
+import { getUi } from '@/docs/i18n/ui'
 
 /**
  * Static install command with a package-manager switcher. Rendered as plain HTML and wired
@@ -8,6 +10,7 @@ import { Check, Copy, TerminalWindow } from '@phosphor-icons/react'
 export interface Props {
   /** Command arguments after the runner, e.g. "shadcn@latest add @glaze/button" */
   command: string
+  locale?: Locale
   class?: string
 }
 
@@ -18,7 +21,8 @@ const PM_PREFIX = {
   bun: 'bunx --bun',
 } as const
 
-const { command, class: className } = Astro.props
+const { command, locale = DEFAULT_LOCALE, class: className } = Astro.props
+const ui = getUi(locale)
 const managers = Object.keys(PM_PREFIX) as (keyof typeof PM_PREFIX)[]
 ---
 
@@ -51,7 +55,7 @@ const managers = Object.keys(PM_PREFIX) as (keyof typeof PM_PREFIX)[]
     >
       <Copy size={13} className="group-data-[copied=true]:hidden" />
       <Check size={13} weight="bold" className="hidden text-glaze-aqua-300 group-data-[copied=true]:block" />
-      <span data-copy-label data-label-done="已复制">复制</span>
+      <span data-copy-label data-label-done={ui.common.copied}>{ui.common.copy}</span>
     </button>
   </div>
 

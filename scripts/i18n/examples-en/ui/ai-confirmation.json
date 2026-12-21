@@ -1,0 +1,13 @@
+{
+  "'低风险'": "'Low risk'",
+  "'中风险'": "'Medium risk'",
+  "'高风险'": "'High risk'",
+  ">已批准<": ">Approved<",
+  ">已拒绝<": ">Rejected<",
+  ">等待确认<": ">Awaiting approval<",
+  "'批准'": "'Approve'",
+  "'始终允许'": "'Always allow'",
+  "'拒绝'": "'Reject'",
+  "'已批准执行'": "'Approved'",
+  "'已拒绝此操作'": "'Rejected'"
+}

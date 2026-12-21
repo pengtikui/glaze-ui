@@ -1,0 +1,24 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro'
+import { SiteHeaderIsland } from '@/docs/islands/SiteHeaderIsland'
+import { IconsIndexIsland } from '@/docs/islands/IconsIndexIsland'
+import { LOCALES, type Locale } from '@/docs/i18n'
+import { getUi } from '@/docs/i18n/ui'
+import glazeIconsData from '@/docs/generated/glaze-icons.json'
+
+export function getStaticPaths() {
+  return LOCALES.map((locale) => ({ params: { locale } }))
+}
+
+const locale = Astro.params.locale as Locale
+const ui = getUi(locale)
+---
+
+<BaseLayout
+  locale={locale}
+  title={ui.meta.iconsTitle}
+  description={ui.meta.iconsDescription(glazeIconsData.icons.length)}
+>
+  <SiteHeaderIsland pathname={`/${locale}/icons`} locale={locale} client:load />
+  <IconsIndexIsland locale={locale} client:load />
+</BaseLayout>

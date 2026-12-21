@@ -19,7 +19,8 @@ import {
   CommandList,
   CommandSeparator,
 } from '@/components/ui/command'
-import type { SearchIndex, SearchIndexItem } from '@/docs/data/site'
+import type { SearchGroupKey, SearchIndex, SearchIndexItem } from '@/docs/data/site'
+import { getUi } from '@/docs/i18n/ui'
 import { useRouter } from '@/docs/router'
 
 type SearchItem = SearchIndexItem
@@ -27,7 +28,7 @@ type SearchItem = SearchIndexItem
 export interface CommandSearchProps {
   open: boolean
   onOpenChange: (open: boolean) => void
-  /** `/search-index.json`, or `null` while it is still loading. */
+  /** `/<locale>/search-index.json`, or `null` while it is still loading. */
   index: SearchIndex | null
 }
 
@@ -38,18 +39,19 @@ const EMPTY_ITEMS: SearchItem[] = []
  * command palette and its index stay out of every page's initial bundle.
  */
 export default function CommandSearch({ open, onOpenChange, index }: CommandSearchProps) {
-  const { navigate } = useRouter()
+  const { navigate, locale } = useRouter()
+  const ui = getUi(locale)
   const [query, setQuery] = React.useState('')
 
   const groups = React.useMemo(() => {
-    const by = (group: SearchItem['group']) =>
+    const by = (group: SearchGroupKey) =>
       index ? index.items.filter((item) => item.group === group) : EMPTY_ITEMS
     return {
-      docs: by('文档'),
-      components: by('组件'),
-      cards: by('卡片'),
-      blocks: by('区块'),
-      pages: by('页面'),
+      docs: by('docs'),
+      components: by('components'),
+      cards: by('cards'),
+      blocks: by('blocks'),
+      pages: by('pages'),
     }
   }, [index])
 
@@ -68,12 +70,12 @@ export default function CommandSearch({ open, onOpenChange, index }: CommandSear
     }
   }
 
-  const iconFor = (group: SearchItem['group'], id: string) => {
+  const iconFor = (group: SearchGroupKey, id: string) => {
     if (id === 'doc-ai') return <Robot size={15} className="text-glaze-periwinkle-500" />
-    if (group === '文档') return <BookOpen size={15} className="text-glaze-sky-500" />
-    if (group === '组件') return <Cube size={15} className="text-glaze-periwinkle-500" />
-    if (group === '卡片') return <Stack size={15} className="text-glaze-aqua-500" />
-    if (group === '区块') return <Layout size={15} className="text-glaze-rose-500" />
+    if (group === 'docs') return <BookOpen size={15} className="text-glaze-sky-500" />
+    if (group === 'components') return <Cube size={15} className="text-glaze-periwinkle-500" />
+    if (group === 'cards') return <Stack size={15} className="text-glaze-aqua-500" />
+    if (group === 'blocks') return <Layout size={15} className="text-glaze-rose-500" />
     return <House size={15} className="text-glaze-peach-500" />
   }
 
@@ -102,7 +104,7 @@ export default function CommandSearch({ open, onOpenChange, index }: CommandSear
       </div>
       <div className="flex shrink-0 items-center gap-2">
         <span className="rounded-full bg-glaze-n50 px-2 py-0.5 text-[11px] font-medium text-glaze-n700">
-          {item.group}
+          {ui.search.groups[item.group]}
         </span>
         <ArrowRight size={13} className="text-glaze-n500" />
       </div>
@@ -113,47 +115,42 @@ export default function CommandSearch({ open, onOpenChange, index }: CommandSear
     <CommandDialog
       open={open}
       onOpenChange={onOpenChange}
-      title="搜索"
-      description="搜索文档、组件、卡片、区块和页面"
+      title={ui.search.title}
+      description={ui.search.description}
     >
       <Command loop>
         <CommandInput
           autoFocus
           value={query}
           onValueChange={setQuery}
-          placeholder="搜索文档、组件、卡片、区块、页面"
+          placeholder={ui.search.placeholder}
         />
         <CommandList className="max-h-[420px]">
           <CommandEmpty>
-            {index ? `没有找到“${query}”` : '加载中…'}
+            {index ? ui.search.empty(query) : ui.search.loading}
           </CommandEmpty>
 
-          <CommandGroup heading="文档">{groups.docs.map(renderEntry)}</CommandGroup>
+          <CommandGroup heading={ui.search.groups.docs}>{groups.docs.map(renderEntry)}</CommandGroup>
           <CommandSeparator />
-          <CommandGroup heading="组件">
+          <CommandGroup heading={ui.search.groups.components}>
             {visibleComponents.map(renderEntry)}
           </CommandGroup>
           <CommandSeparator />
-          <CommandGroup heading="区块">
+          <CommandGroup heading={ui.search.groups.blocks}>
             {visibleBlocks.map(renderEntry)}
           </CommandGroup>
           <CommandSeparator />
-          <CommandGroup heading="页面">
+          <CommandGroup heading={ui.search.groups.pages}>
             {visiblePages.map(renderEntry)}
           </CommandGroup>
           <CommandSeparator />
-          <CommandGroup heading="卡片">
+          <CommandGroup heading={ui.search.groups.cards}>
             {visibleCards.map(renderEntry)}
           </CommandGroup>
         </CommandList>
         <CommandFooter>
-          <span>↑↓ 切换 · Enter 打开 · Esc 关闭</span>
-          {index && (
-            <span>
-              {index.counts.components} 组件 · {index.counts.cards} 卡片 · {index.counts.blocks} 区块 ·{' '}
-              {index.counts.pages} 页面
-            </span>
-          )}
+          <span>{ui.search.footerHint}</span>
+          {index && <span>{ui.search.footerCounts(index.counts)}</span>}
         </CommandFooter>
       </Command>
     </CommandDialog>

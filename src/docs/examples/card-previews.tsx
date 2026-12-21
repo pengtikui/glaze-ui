@@ -309,7 +309,9 @@ export interface BlockPreviewContext {
   setDemoSwitch: (v: boolean) => void
 }
 
-export const CARD_PREVIEW_RENDERERS: Record<string, (ctx: BlockPreviewContext) => React.ReactNode> = {
+export type CardPreviewRenderers = Record<string, (ctx: BlockPreviewContext) => React.ReactNode>
+
+export const CARD_PREVIEW_RENDERERS: CardPreviewRenderers = {
   'spark-metric-card': () => (
     <SparkMetricCard
       tone="sky"

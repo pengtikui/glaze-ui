@@ -1,0 +1,6 @@
+{
+  "<span>少</span>": "<span>Less</span>",
+  "<span>多</span>": "<span>More</span>",
+  "`第 ${row + 1} 行`": "`Row ${row + 1}`",
+  "· 列 ${col + 1}": "· Column ${col + 1}"
+}

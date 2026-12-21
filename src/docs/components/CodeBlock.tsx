@@ -2,6 +2,8 @@ import * as React from 'react'
 import { Check, Copy } from '@phosphor-icons/react'
 import { cn } from 'cn'
 import { useToast } from '@/components/ui/toast'
+import { getUi } from '@/docs/i18n/ui'
+import { useLocale } from '@/docs/router'
 
 export interface CodeBlockProps {
   /** Raw source for the copy button; falls back to the rendered text when omitted. */
@@ -26,6 +28,8 @@ export function CodeBlock({
   className,
 }: CodeBlockProps) {
   const toast = useToast()
+  const locale = useLocale()
+  const ui = getUi(locale)
   const [copied, setCopied] = React.useState(false)
   const bodyRef = React.useRef<HTMLDivElement | null>(null)
   const trimmed = code?.trim()
@@ -35,7 +39,7 @@ export function CodeBlock({
     if (!text) return
     navigator.clipboard?.writeText(text).catch(() => {})
     setCopied(true)
-    toast({ title: '已复制代码', description: filename || language.toUpperCase(), status: 'normal' })
+    toast({ title: ui.common.copiedCodeToast, description: filename || language.toUpperCase(), status: 'normal' })
     window.setTimeout(() => setCopied(false), 1600)
   }
 
@@ -58,7 +62,7 @@ export function CodeBlock({
           className="inline-flex cursor-pointer items-center gap-1.5 rounded-full bg-white/8 px-3 py-1 text-[12px] font-medium text-[#D5DAE5] transition-colors hover:bg-white/14 hover:text-white"
         >
           {copied ? <Check size={13} weight="bold" className="text-glaze-aqua-300" /> : <Copy size={13} />}
-          <span>{copied ? '已复制' : '复制'}</span>
+          <span>{copied ? ui.common.copied : ui.common.copy}</span>
         </button>
       </div>
       {highlightedHtml ? (
@@ -81,7 +85,7 @@ export function CodeBlock({
           className="flex items-center p-4 font-glaze-mono text-[13px] leading-6 text-[#9CA3B5]"
           style={{ minHeight: maxHeight ? Math.min(maxHeight, 160) : 96 }}
         >
-          正在加载源码…
+          {ui.common.loadingSource}
         </div>
       )}
     </div>

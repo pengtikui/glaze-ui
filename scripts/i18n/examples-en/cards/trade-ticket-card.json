@@ -1,0 +1,23 @@
+{
+  "currency = '¥'": "currency = '$'",
+  "买入": "Buy",
+  "卖出": "Sell",
+  "限价委托": "Limit",
+  "市价委托": "Market",
+  "全仓": "Max",
+  "可用资金不足": "Insufficient funds",
+  "可卖数量不足": "Not enough shares",
+  "预估金额": "Est. amount",
+  "手续费（${(feeRate * 100).toFixed(2)}%）": "Fee (${(feeRate * 100).toFixed(2)}%)",
+  "可用资金": "Available",
+  "可卖数量": "Sellable",
+  " 股`": " shares`",
+  "最新价": "Last",
+  "买卖方向": "Side",
+  "请选择": "Select",
+  "委托价格": "Price",
+  "\"元\"": "\"USD\"",
+  "委托数量": "Quantity",
+  "\"股\"": "\"shares\"",
+  "快捷仓位": "Quick size"
+}

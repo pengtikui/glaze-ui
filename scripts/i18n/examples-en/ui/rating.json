@@ -1,0 +1,4 @@
+{
+  "`评分 ${value} / ${max}`": "`Rating ${value} / ${max}`",
+  "`${starNum} 星`": "`${starNum} star${starNum > 1 ? 's' : ''}`"
+}

@@ -1,0 +1,13 @@
+{
+  "if (size >= 1e8) return `${(size / 1e8).toFixed(2)}亿`": "if (size >= 1e9) return `${(size / 1e9).toFixed(2)}B`",
+  "if (size >= 1e4) return `${(size / 1e4).toFixed(1)}万`": "if (size >= 1e6) return `${(size / 1e6).toFixed(1)}M`\n  if (size >= 1e3) return `${(size / 1e3).toFixed(1)}K`",
+  "买卖盘口": "Order book",
+  "'手'": "'lots'",
+  "'卖'": "'A'",
+  "'买'": "'B'",
+  "档位 · 价格": "Level · Price",
+  "数量（{sizeUnit}）": "Size ({sizeUnit})",
+  "卖盘": "Asks",
+  "买盘": "Bids",
+  "价差": "Spread"
+}

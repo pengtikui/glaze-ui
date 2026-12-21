@@ -1,0 +1,22 @@
+{
+  "name: '管理员'": "name: 'Admin'",
+  "name: '研发'": "name: 'Engineer'",
+  "name: '运维'": "name: 'Ops'",
+  "name: '只读访客'": "name: 'Viewer'",
+  "项目与发布": "Projects and releases",
+  "预发部署": "Deploy to staging",
+  "生产发布与回滚": "Release and roll back prod",
+  "修改灰度开关": "Edit feature flags",
+  "数据与账单": "Data and billing",
+  "导出报表与日志": "Export reports and logs",
+  "管理订阅与发票": "Manage plan and invoices",
+  "安全与审计": "Security and audit",
+  "签发与吊销密钥": "Issue and revoke keys",
+  "查看审计日志": "View audit log",
+  "角色权限矩阵": "Roles and permissions",
+  "`${roles.length} 个角色 · ${totalMembers} 名成员`": "`${roles.length} roles · ${totalMembers} members`",
+  "已修改 {changedCount} 项权限": "{changedCount} permissions changed",
+  "已保存 ${changedCount} 项权限变更": "Saved ${changedCount} permission changes",
+  "保存变更": "Save changes",
+  ">撤销<": ">Discard<"
+}
