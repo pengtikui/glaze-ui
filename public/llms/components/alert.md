@@ -1,6 +1,6 @@
-# Alert (提示横幅)
+# Alert
 
-> 行内状态提示条，支持 5 种语义状态与操作按钮。
+> Inline status banner supporting 5 semantic states and action buttons.
 
 ## Installation (shadcn CLI)
 
@@ -16,13 +16,13 @@ npx shadcn@latest add @glaze/alert
 
 ## When to Use & Alternatives
 
-- 页面顶部或区块内持久展示的系统通知、配额告警、校验摘要或升级提示
+- Persistent banners for system notices, quota warnings, validation summaries, or upgrade prompts
 
 | Alternative | When to Choose It Instead |
 | --- | --- |
-| [Toast (通知)](/llms/components/toast.md) | 操作结果的短暂浮层提示，无需占页面版面 |
-| [StatusPill (状态标签)](/llms/components/status-pill.md) | 行内紧凑的单词级状态标记 |
-| [EmptyState (空状态)](/llms/components/empty-state.md) | 整个区域没有数据时的大面积占位提示 |
+| [Toast](/llms/components/toast.md) | Brief floating action feedback that does not occupy layout space |
+| [StatusPill](/llms/components/status-pill.md) | Compact inline one-word status badge |
+| [EmptyState](/llms/components/empty-state.md) | Full-area placeholder when no data exists |
 
 ## API Reference
 
@@ -32,9 +32,9 @@ Extends: `React.ComponentProps<'div'>`
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
-| `status?` | `Status` | `'info'` | 语义状态，决定默认颜色和图标 |
-| `hue?` | `Hue` | — | 覆盖默认颜色 |
-| `variant?` | `AlertVariant` | `'soft'` | 表面浓度：soft 浅柔彩底，tinted 稍深柔彩底 |
+| `status?` | `Status` | `'info'` | Semantic status; sets the default color and icon |
+| `hue?` | `Hue` | — | Overrides the default color |
+| `variant?` | `AlertVariant` | `'soft'` | Surface strength: soft light pastel background, tinted slightly deeper pastel background |
 
 ### AlertIcon
 
@@ -85,8 +85,8 @@ Inherits standard Base UI / HTML element props.
 
 | Attribute | Description |
 | --- | --- |
-| `data-status` | 语义状态（normal | warning | error | info | disabled） |
-| `data-variant` | 表面浓度（soft | tinted） |
+| `data-status` | Semantic status (normal | warning | error | info | disabled) |
+| `data-variant` | Surface intensity (soft | tinted) |
 
 ### CSS Variables
 
@@ -104,11 +104,11 @@ import { HUE_PALETTES, type Hue, type Status } from '@/lib/tokens'
 export type AlertVariant = 'soft' | 'tinted'
 
 export interface AlertProps extends React.ComponentProps<'div'> {
-  /** 语义状态，决定默认颜色和图标 */
+  /** Semantic status; sets the default color and icon */
   status?: Status
-  /** 覆盖默认颜色 */
+  /** Overrides the default color */
   hue?: Hue
-  /** 表面浓度：soft 浅柔彩底，tinted 稍深柔彩底 */
+  /** Surface strength: soft light pastel background, tinted slightly deeper pastel background */
   variant?: AlertVariant
 }
 

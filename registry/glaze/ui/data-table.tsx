@@ -90,42 +90,42 @@ import {
 
 export interface DataTableProps<TData extends RowData>
   extends Omit<React.ComponentProps<'table'>, 'children'> {
-  /** useDataTable 返回的表格实例 */
+  /** Table instance returned by useDataTable */
   table: DataTableInstance<TData>
-  /** 行高 */
+  /** Row height */
   density?: TableDensity
-  /** 表头吸顶 */
+  /** Sticky header */
   stickyHeader?: boolean
-  /** 隔行底色 */
+  /** Striped rows */
   striped?: boolean
-  /** 显示骨架行 */
+  /** Shows skeleton rows */
   loading?: boolean
-  /** 点击行（点到行内按钮、链接、复选框时不触发） */
+  /** Row click (not fired when clicking buttons, links or checkboxes inside the row) */
   onRowClick?: (row: TData) => void
-  /** 行展开后的详情内容，配合 createDataTableExpandColumn 使用 */
+  /** Detail content of an expanded row; use with createDataTableExpandColumn */
   renderSubComponent?: (row: DataTableRow<TData>) => React.ReactNode
-  /** 没有数据时显示的内容，默认使用 EmptyState */
+  /** Content shown when there is no data; defaults to EmptyState */
   empty?: React.ReactNode
 }
 
 // ============================================================================
-// TanStack Table 功能集与类型
+// TanStack Table features and types
 // ============================================================================
 
 export interface GlazeColumnMeta {
-  /** 表头和单元格的对齐方式 */
+  /** Alignment of header and cells */
   align?: 'left' | 'center' | 'right'
-  /** 列设置里显示的列名 */
+  /** Column name shown in column settings */
   label?: string
-  /** 加在表头 <th> 上 */
+  /** Goes on the header <th> */
   headerClassName?: string
-  /** 加在每个 <td> 上 */
+  /** Goes on every <td> */
   cellClassName?: string
-  /** 数字列：右对齐、等宽数字 */
+  /** Numeric column: right-aligned, tabular figures */
   numeric?: boolean
 }
 
-/** DataTable 用到的 TanStack Table 功能：排序、全局与列筛选、分页、多选、展开、列显隐。 */
+/** TanStack Table features used by DataTable: sorting, global and column filters, pagination, row selection, expansion, column visibility. */
 export const glazeTableFeatures = tableFeatures({
   columnVisibilityFeature,
   columnFilteringFeature,
@@ -171,19 +171,19 @@ export type DataTableOptions<TData extends RowData> = Omit<
   'features'
 >
 
-/** 绑定了 glazeTableFeatures 的列定义工具。 */
+/** Column definition helper bound to glazeTableFeatures. */
 export function createGlazeColumnHelper<TData extends RowData>() {
   return createColumnHelper<GlazeTableFeatures, TData>()
 }
 
-/** `useTable` 加上 glazeTableFeatures；参数和返回值都是 TanStack Table 的。 */
+/** `useTable` with glazeTableFeatures; arguments and return value are TanStack Table's. */
 export function useDataTable<TData extends RowData>(
   options: DataTableOptions<TData>,
 ): DataTableInstance<TData> {
   return useTable<GlazeTableFeatures, TData>({ features: glazeTableFeatures, ...options })
 }
 
-/** 勾选列：表头全选当前页，每行一个复选框。 */
+/** Selection column: the header selects all rows on the current page, each row has a checkbox. */
 export function createDataTableSelectColumn<TData extends RowData>(): DataTableColumnDef<
   TData,
   unknown
@@ -221,7 +221,7 @@ export function createDataTableSelectColumn<TData extends RowData>(): DataTableC
   }
 }
 
-/** 展开列：每行一个展开按钮。表格选项里还要传 `getRowCanExpand`。 */
+/** Expand column: an expand button per row. Also pass `getRowCanExpand` in the table options. */
 export function createDataTableExpandColumn<TData extends RowData>(): DataTableColumnDef<
   TData,
   unknown
@@ -287,10 +287,10 @@ function resetFilters<TData extends RowData>(table: DataTableInstance<TData>) {
 }
 
 // ============================================================================
-// DataTable：表头、表体、空状态
+// DataTable: header, body, empty state
 // ============================================================================
 
-/** 表格本体：用 Table 部件渲染 `table` 的表头和当前页的行。 */
+/** Table body: renders the `table` header and the current page's rows with Table parts. */
 export function DataTable<TData extends RowData>({
   table,
   density = 'comfortable',
@@ -441,7 +441,7 @@ export interface DataTableColumnHeaderProps<TData extends RowData>
   column: Column<GlazeTableFeatures, TData, any>
 }
 
-/** 表头文字；列可排序时是一个切换排序的按钮。 */
+/** Header text; a sort toggle button when the column is sortable. */
 export function DataTableColumnHeader<TData extends RowData>({
   column,
   className,
@@ -493,10 +493,10 @@ export function DataTableColumnHeader<TData extends RowData>({
 }
 
 // ============================================================================
-// 标题区
+// Header area
 // ============================================================================
 
-/** 标题区。DataTableActions 放在右侧。 */
+/** Header area. DataTableActions goes on the right. */
 export function DataTableHeader({ className, ...props }: React.ComponentProps<'div'>) {
   return (
     <div
@@ -547,7 +547,7 @@ export function DataTableActions({ className, ...props }: React.ComponentProps<'
 }
 
 // ============================================================================
-// 工具栏
+// Toolbar
 // ============================================================================
 
 export function DataTableToolbar({ className, ...props }: React.ComponentProps<'div'>) {
@@ -565,7 +565,7 @@ export interface DataTableSearchProps<TData extends RowData> extends React.Compo
   placeholder?: string
 }
 
-/** 全局搜索框。 */
+/** Global search input. */
 export function DataTableSearch<TData extends RowData>({
   table,
   placeholder = '搜索…',
@@ -615,16 +615,16 @@ export interface DataTableFacetFilterProps<TData extends RowData>
     'value' | 'defaultValue' | 'onValueChange' | 'options'
   > {
   table: DataTableInstance<TData>
-  /** 要筛选的列 */
+  /** Column to filter */
   columnId: string
   options: SegmentedOption<string>[]
-  /** 「全部」选项的文字 */
+  /** Label of the "All" option (Chinese by default) */
   allLabel?: React.ReactNode
 }
 
 const FACET_ALL = '__all__'
 
-/** 按某一列筛选的分段选择，第一项是「全部」。 */
+/** Segmented filter on one column; the first item is "All". */
 export function DataTableFacetFilter<TData extends RowData>({
   table,
   columnId,
@@ -658,7 +658,7 @@ export interface DataTableResetFiltersProps<TData extends RowData> extends React
   table: DataTableInstance<TData>
 }
 
-/** 有筛选条件时出现的「重置筛选」按钮。 */
+/** "Reset filters" button shown when filters are active. */
 export function DataTableResetFilters<TData extends RowData>({
   table,
   className,
@@ -703,7 +703,7 @@ export interface DataTableDensityToggleProps extends Omit<ButtonProps, 'value' |
   onValueChange: (density: TableDensity) => void
 }
 
-/** 在标准、紧凑、宽松之间轮换行高。 */
+/** Cycles row height between default, compact and relaxed. */
 export function DataTableDensityToggle({
   value,
   onValueChange,
@@ -732,7 +732,7 @@ export interface DataTableColumnToggleProps<TData extends RowData> extends Butto
   table: DataTableInstance<TData>
 }
 
-/** 「列设置」按钮，弹出可隐藏列的勾选列表。`className` 加在按钮上。 */
+/** "Columns" button that opens a checklist for hiding columns. `className` goes on the button. */
 export function DataTableColumnToggle<TData extends RowData>({
   table,
   variant = 'secondary',
@@ -800,16 +800,16 @@ export function DataTableColumnToggle<TData extends RowData>({
 }
 
 // ============================================================================
-// 分页
+// Pagination
 // ============================================================================
 
 export interface DataTablePaginationProps<TData extends RowData> extends React.ComponentProps<'div'> {
   table: DataTableInstance<TData>
-  /** 每页条数的选项 */
+  /** Page size options */
   pageSizeOptions?: number[]
 }
 
-/** 分页栏：条数、每页条数、页码。 */
+/** Pagination bar: row count, page size, page numbers. */
 export function DataTablePagination<TData extends RowData>({
   table,
   pageSizeOptions = [5, 10, 20, 50],

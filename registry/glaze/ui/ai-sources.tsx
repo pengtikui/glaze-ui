@@ -54,7 +54,7 @@ export function AiSources({ className, ...props }: AiSourcesProps) {
 
 export interface AiSourcesTriggerProps
   extends React.ComponentProps<typeof BaseCollapsible.Trigger> {
-  /** 来源数量；不传 children 时显示为「N 个来源」 */
+  /** Number of sources; shown as a Chinese "N sources" label when children is omitted */
   count?: number
 }
 
@@ -100,10 +100,10 @@ export function AiSourcesContent({
 
 export interface AiSourceItemProps extends Omit<React.ComponentProps<'a'>, 'title' | 'children'> {
   title: React.ReactNode
-  /** 不传时取 href 的域名 */
+  /** Defaults to the domain of href */
   domain?: string
   snippet?: React.ReactNode
-  /** 相关度，0–1 */
+  /** Relevance, 0–1 */
   score?: number
   hue?: Hue
 }
@@ -170,16 +170,16 @@ export function AiSourceItem({
 
 export interface AiInlineCitationProps
   extends Omit<React.ComponentProps<'a'>, 'title' | 'children'> {
-  /** 角标文字，如 `1` */
+  /** Badge text, e.g. `1` */
   index: number | string
   title: React.ReactNode
-  /** 不传时取 href 的域名 */
+  /** Defaults to the domain of href */
   domain?: string
   snippet?: React.ReactNode
   hue?: Hue
 }
 
-/** 正文里的引用角标，悬停显示来源。`className` 加在角标上。 */
+/** Inline citation badge in body text; shows the source on hover. `className` goes on the badge. */
 export function AiInlineCitation({
   index,
   title,

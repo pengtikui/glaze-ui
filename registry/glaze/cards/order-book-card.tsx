@@ -28,9 +28,9 @@ export interface OrderBookCardProps extends CardTileProps {
   precision?: number
   /** Number of levels per side (default 5). */
   levels?: number
-  /** Card heading (default `买卖盘口`). */
+  /** Card heading (defaults to "Order book" in Chinese). */
   title?: string
-  /** Unit appended to the size column heading (default `手`). */
+  /** Unit appended to the size column heading (defaults to "lots" in Chinese). */
   sizeUnit?: string
   tone?: TileTone
 }

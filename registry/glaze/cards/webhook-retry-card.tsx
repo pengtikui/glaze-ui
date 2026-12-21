@@ -7,7 +7,7 @@ import { Tile, type CardTileProps } from '@/components/ui/tile'
 import { alpha, HUE_PALETTES, TILE_THEMES, type TileTone } from '@/lib/tokens'
 
 export interface WebhookAttempt {
-  /** 间隔或序号标签，如 "1m"、"5m"、"15m" */
+  /** Interval or sequence label, e.g. "1m", "5m", "15m" */
   delay: string
   state: 'failed' | 'pending' | 'retrying' | 'succeeded'
   code?: string
@@ -15,9 +15,9 @@ export interface WebhookAttempt {
 
 export interface WebhookRetryCardProps extends CardTileProps {
   title?: string
-  /** 目标回调地址 */
+  /** Target callback URL */
   endpoint: string
-  /** 最近一次失败原因 */
+  /** Last failure reason */
   errorMessage: string
   attempts: WebhookAttempt[]
   onRetry?: () => void

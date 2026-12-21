@@ -16,89 +16,89 @@ import type { Hue, TileTone } from '@/lib/tokens'
 
 export interface SocialFeedComposerBlockProps
   extends Omit<React.ComponentProps<'section'>, 'title' | 'onSelect' | 'onSubmit' | 'onChange'> {
-  /** 区块标题 */
+  /** Block title */
   title?: string
-  /** 区块副标题（不传时显示动态条数） */
+  /** Block subtitle (shows the post count when omitted) */
   subtitle?: string
-  /** 初始动态流数据 */
+  /** Initial feed posts */
   posts?: FeedPostItem[]
-  /** 可选话题列表 */
+  /** Available topics */
   topics?: FeedTopicOption[]
-  /** 右侧活跃创作者榜单 */
+  /** Active creators leaderboard on the right */
   leaderboard?: FeedLeaderboardEntry[]
-  /** 右侧社群邀请卡片配置 */
+  /** Community invite card config on the right */
   community?: FeedCommunityConfig
-  /** 当前发帖人信息 */
+  /** Current poster info */
   currentUser?: { name: string; handle: string; initials: string; hue: Hue }
-  /** 发布新动态后的回调 */
+  /** Called after a new post is published */
   onPublish?: (post: FeedPostItem) => void
 }
 
 export type FeedVisibility = 'public' | 'followers' | 'private'
 
 export interface FeedTopicOption {
-  /** 话题标识 */
+  /** Topic ID */
   id: string
-  /** 话题展示文案 */
+  /** Topic label */
   label: string
-  /** 标签颜色 */
+  /** Tag color */
   hue: Hue
 }
 
 export interface FeedPostItem {
-  /** 动态唯一 ID */
+  /** Unique post ID */
   id: string
-  /** 平台标识 */
+  /** Platform ID */
   platform: SocialPlatformId
-  /** 作者名称 */
+  /** Author name */
   author: string
-  /** 作者账号 */
+  /** Author handle */
   handle: string
-  /** 发布时间文本 */
+  /** Published time text */
   timestamp: string
-  /** 动态正文 */
+  /** Post body */
   content: string
-  /** 所属话题 ID */
+  /** Topic ID it belongs to */
   topicId: string
-  /** 可见范围 */
+  /** Visibility */
   visibility: FeedVisibility
-  /** 是否置顶 */
+  /** Whether pinned */
   pinned?: boolean
-  /** 点赞数 */
+  /** Like count */
   likes: number
-  /** 评论数文案 */
+  /** Comment count text */
   replies: string
-  /** 转发数文案 */
+  /** Repost count text */
   reposts: string
-  /** 浏览数文案 */
+  /** View count text */
   views?: string
-  /** 卡片色调 */
+  /** Card tone */
   tone?: TileTone
 }
 
 export interface FeedLeaderboardEntry {
-  /** 创作者姓名 */
+  /** Creator name */
   name: string
-  /** 头像缩写 */
+  /** Avatar initials */
   initials: string
-  /** 头像色系 */
+  /** Avatar hue */
   hue: Hue
-  /** 积分或互动数 */
+  /** Points or engagement count */
   score: string
-  /** 副文案 */
+  /** Secondary text */
   sub?: string
 }
 
 export interface FeedCommunityConfig {
-  /** 社群平台 */
+  /** Community platform */
   platform: SocialPlatformId
-  /** 社群名称 */
+  /** Community name */
   communityName: string
-  /** 社群补充说明 */
+  /** Community details */
   subtitle?: string
-  /** 在线人数文案 */
+  /** Online count text */
   onlineCount: string
-  /** 总成员数文案 */
+  /** Total member count text */
   memberCount: string
 }
 

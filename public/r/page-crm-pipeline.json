@@ -2,8 +2,8 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "page-crm-pipeline",
   "type": "registry:block",
-  "title": "Page 03 · CRM",
-  "description": "订单台账、拖拽商机看板、订单履约与转化分析。",
+  "title": "Page 03 · CRM & Order Pipeline",
+  "description": "Order ledger, drag-and-drop deal Kanban, fulfillment tracking, and conversion analytics.",
   "dependencies": [
     "@phosphor-icons/react"
   ],

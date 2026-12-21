@@ -1,6 +1,6 @@
-# Button (按钮)
+# Button
 
-> 胶囊形按钮，7 种样式，支持 ButtonGroup 拼接。
+> Pill-shaped button in 7 variants with ButtonGroup composition.
 
 ## Installation (shadcn CLI)
 
@@ -17,22 +17,22 @@ npx shadcn@latest add @glaze/button
 
 ## When to Use & Alternatives
 
-- 触发页面动作、表单提交或打开浮层
-- 相邻一组关联操作用 ButtonGroup 拼接
+- Trigger page actions, submit forms, or open overlays
+- Join adjacent related actions with ButtonGroup
 
 | Alternative | When to Choose It Instead |
 | --- | --- |
-| [HoldButton (长按确认按钮)](/llms/components/hold-button.md) | 高风险不可逆操作（删除生产库、重置密钥），需长按防误触 |
-| [CopyButton (复制按钮)](/llms/components/copy-button.md) | 一键复制文本并带已复制反馈 |
-| [Toggle (切换按钮)](/llms/components/toggle.md) | 按钮需要保持按下/抬起两种切换状态 |
+| [HoldButton](/llms/components/hold-button.md) | High-risk irreversible actions (drop prod DB, reset keys) requiring hold-to-confirm |
+| [CopyButton](/llms/components/copy-button.md) | One-click text copy with built-in copied feedback |
+| [Toggle](/llms/components/toggle.md) | Buttons that persist pressed/unpressed state |
 
 ## Keyboard & Reduced Motion
 
 | Key | Action |
 | --- | --- |
-| `Enter / Space` | 触发按钮点击 |
+| `Enter / Space` | Activate the button |
 
-- **Reduced Motion**: 系统开启减动效时自动取消过渡与脉冲动画
+- **Reduced Motion**: Automatically disables transitions and pulse animations when reduced motion is enabled
 
 ## API Reference
 
@@ -44,8 +44,8 @@ Extends: `Omit<React.ComponentProps<typeof BaseButton>, 'className'>`
 | --- | --- | --- | --- |
 | `variant?` | `ButtonVariant` | `'primary'` | — |
 | `size?` | `ButtonSize` | `'md'` | — |
-| `hue?` | `Hue` | `'periwinkle'` | `soft` 样式的颜色 |
-| `pressScale?` | `boolean` | `true` | 按下时缩小到 0.97；作为浮层触发器时自动关闭 |
+| `hue?` | `Hue` | `'periwinkle'` | Color of the `soft` variant |
+| `pressScale?` | `boolean` | `true` | Scales to 0.97 when pressed; turned off automatically when used as a popup trigger |
 | `className?` | `string` | — | — |
 
 ### ButtonGroup
@@ -54,16 +54,16 @@ Extends: `React.ComponentProps<'div'>`
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
-| `orientation?` | `ButtonGroupOrientation` | `'horizontal'` | 排列方向：horizontal 水平拼接（可用于分段下拉按钮），vertical 垂直堆叠 |
+| `orientation?` | `ButtonGroupOrientation` | `'horizontal'` | Orientation: horizontal joins buttons side by side (e.g. split dropdown buttons), vertical stacks them |
 
 ### Data Attributes (Base UI State)
 
 | Attribute | Description |
 | --- | --- |
-| `data-variant` | 当前样式 |
-| `data-size` | 当前尺寸（sm | md | lg | icon） |
-| `data-disabled` | 按钮处于禁用态时添加 |
-| `data-popup-open` | 当按钮作为浮层触发器且浮层打开时添加 |
+| `data-variant` | Current button variant |
+| `data-size` | Current button size (sm | md | lg | icon) |
+| `data-disabled` | Present when the button is disabled |
+| `data-popup-open` | Present when the button triggers an open popup |
 
 ### CSS Variables
 
@@ -92,9 +92,9 @@ export interface ButtonProps
   extends Omit<React.ComponentProps<typeof BaseButton>, 'className'> {
   variant?: ButtonVariant
   size?: ButtonSize
-  /** `soft` 样式的颜色 */
+  /** Color of the `soft` variant */
   hue?: Hue
-  /** 按下时缩小到 0.97；作为浮层触发器时自动关闭 */
+  /** Scales to 0.97 when pressed; turned off automatically when used as a popup trigger */
   pressScale?: boolean
   className?: string
 }
@@ -132,7 +132,7 @@ const VARIANT_CLASSES: Record<Exclude<ButtonVariant, 'soft'>, string> = {
     'bg-glaze-coral-900 text-glaze-on-inverse hover:brightness-90 data-popup-open:brightness-90',
 }
 
-/** 图标按钮在组里不固定高度（纵向时不固定宽度），由同组按钮撑开 */
+/** In a group, icon buttons have no fixed height (no fixed width when vertical); sibling buttons size them */
 const GROUP_ICON_CLASSES: Record<ButtonGroupOrientation, string> = {
   horizontal: 'min-h-10 w-10 p-0',
   vertical: 'h-10 min-w-10 p-0',
@@ -182,14 +182,14 @@ export function Button({
 export type ButtonGroupOrientation = 'horizontal' | 'vertical'
 
 export interface ButtonGroupProps extends React.ComponentProps<'div'> {
-  /** 排列方向：horizontal 水平拼接（可用于分段下拉按钮），vertical 垂直堆叠 */
+  /** Orientation: horizontal joins buttons side by side (e.g. split dropdown buttons), vertical stacks them */
   orientation?: ButtonGroupOrientation
 }
 
 /*
- * 组内成员 = 带 data-slot 的直接子元素，首尾用 :nth-child(1 of [data-slot]) 判断。
- * 不能用 :first-child / :last-child：浮层打开时 Base UI 会在触发器两侧插入焦点哨兵等
- * 辅助节点，触发器就不再是首尾，圆角会被整个削平。
+ * Group members = direct children with data-slot; first and last use :nth-child(1 of [data-slot]).
+ * Can't use :first-child / :last-child: when a popup opens, Base UI inserts focus guards and other
+ * helper nodes around the trigger, so it's no longer first or last and its corners get flattened.
  */
 const GROUP_CLASSES: Record<ButtonGroupOrientation, string> = {
   horizontal: cn(
@@ -206,7 +206,7 @@ const GROUP_CLASSES: Record<ButtonGroupOrientation, string> = {
   ),
 }
 
-/** 拼接一组相邻按钮；搭配 MenuTrigger 即可构成主按钮加下拉菜单的组合按钮。 */
+/** Joins adjacent buttons; with MenuTrigger it forms a split button with a main action and a dropdown menu. */
 export function ButtonGroup({
   orientation = 'horizontal',
   className,
@@ -220,9 +220,9 @@ export function ButtonGroup({
         role="group"
         className={cn(
           'inline-flex items-stretch',
-          // 分隔线跟随按钮自身的文字色，任何样式与明暗模式下都看得见
+          // The divider follows the button's own text color, so it's visible in every variant and color mode
           '[&>[data-slot]]:border-current/15',
-          // 聚焦环不被相邻按钮盖住
+          // Keep the focus ring from being covered by adjacent buttons
           '[&>[data-slot]]:focus-visible:relative [&>[data-slot]]:focus-visible:z-10',
           GROUP_CLASSES[orientation],
           className,

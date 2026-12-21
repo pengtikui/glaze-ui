@@ -1,6 +1,6 @@
-# Breadcrumb (面包屑)
+# Breadcrumb
 
-> 展示当前页面层级路径的导航条。
+> Navigation trail showing the current page hierarchy.
 
 ## Installation (shadcn CLI)
 
@@ -16,12 +16,12 @@ npx shadcn@latest add @glaze/breadcrumb
 
 ## When to Use & Alternatives
 
-- 3 层及以上的深层目录、文件浏览器或设置子页，标明当前位置并支持快速回溯
+- Hierarchies 3+ levels deep (folders, file browsers, nested settings) to show location and jump back up
 
 | Alternative | When to Choose It Instead |
 | --- | --- |
-| [Tabs (标签页)](/llms/components/tabs.md) | 同层级视图切换，而非父子层级路径 |
-| [Stepper (步骤条)](/llms/components/stepper.md) | 有先后顺序的线性流程步骤 |
+| [Tabs](/llms/components/tabs.md) | Sibling views at the same hierarchy level |
+| [Stepper](/llms/components/stepper.md) | Sequential multi-step workflows |
 
 ## API Reference
 
@@ -31,7 +31,7 @@ Extends: `React.ComponentProps<'nav'>`
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
-| `aria-label?` | `string` | — | 屏幕阅读器标签 |
+| `aria-label?` | `string` | — | Screen reader label |
 
 ### BreadcrumbList
 
@@ -78,7 +78,7 @@ import { CaretRight, DotsThree } from '@phosphor-icons/react'
 import { cn } from 'cn'
 
 export interface BreadcrumbProps extends React.ComponentProps<'nav'> {
-  /** 屏幕阅读器标签 */
+  /** Screen reader label */
   'aria-label'?: string
 }
 
@@ -111,7 +111,7 @@ export function BreadcrumbItem({ className, ...props }: React.ComponentProps<'li
 
 export interface BreadcrumbLinkProps extends useRender.ComponentProps<'a'> {}
 
-/** 面包屑可点击项；搭配路由或按钮用 `render={<button onClick={…} />}`。 */
+/** Clickable breadcrumb item; with a router or button use `render={<button onClick={…} />}`. */
 export function BreadcrumbLink({ render, className, ...props }: BreadcrumbLinkProps) {
   return useRender({
     defaultTagName: 'a',

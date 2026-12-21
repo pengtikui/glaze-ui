@@ -21,16 +21,16 @@ import { HUE_PALETTES, TREND_HUES, type Hue, type TileTone } from '@/lib/tokens'
 
 export interface WaterfallItem {
   label: string
-  /** 增减变化量；当 isTotal 为 true 时可省略（自动累计）或显式传入 */
+  /** Change amount; when isTotal is true, omit it (accumulated automatically) or pass it explicitly */
   value?: number
-  /** 标记为汇总柱（从 0 起算） */
+  /** Marks a total bar (starts from 0) */
   isTotal?: boolean
   hue?: Hue
 }
 
 export interface WaterfallChartProps extends Omit<React.ComponentProps<'div'>, 'children'> {
   data: readonly WaterfallItem[]
-  /** 汇总柱色系，默认 periwinkle */
+  /** Hue of total bars, defaults to periwinkle */
   totalHue?: Hue
   tone?: TileTone
   showGrid?: boolean

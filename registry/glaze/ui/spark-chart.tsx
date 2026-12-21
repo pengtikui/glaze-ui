@@ -25,10 +25,10 @@ import {
 export interface SparkChartProps extends Omit<React.ComponentProps<'div'>, 'children' | 'color'> {
   data: SparkChartDataItem[]
   variant?: 'line' | 'area' | 'bar'
-  /** 主色，优先于 hue */
+  /** Main color; takes precedence over hue */
   color?: string
   hue?: Hue
-  /** 柱状迷你图里非末根柱子的颜色 */
+  /** Color of bars other than the last in a bar sparkline */
   mutedColor?: string
   highlightLast?: boolean
   curve?: 'monotone' | 'natural' | 'linear'

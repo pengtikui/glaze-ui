@@ -2,8 +2,8 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "bullet-target-card",
   "type": "registry:component",
-  "title": "W45 目标子弹图 (BulletTargetCard)",
-  "description": "目标子弹图（W45 · 尺寸 W）— 多指标实绩 vs 目标线 · 优/良/差区间带",
+  "title": "W45 Target Bullet Chart (BulletTargetCard)",
+  "description": "Target Bullet Chart (W45 · size W) — Actual vs target markers across multiple metrics with range bands",
   "dependencies": [
     "cn"
   ],
@@ -23,7 +23,7 @@
       "path": "registry/glaze/cards/bullet-target-card.tsx",
       "type": "registry:component",
       "target": "components/cards/bullet-target-card.tsx",
-      "content": "import { cn } from 'cn'\nimport { BulletChart, type BulletItem } from '@/components/ui/bullet-chart'\nimport { Tile, type CardTileProps } from '@/components/ui/tile'\nimport { TILE_THEMES, type Hue } from '@/lib/tokens'\n\nexport interface BulletTargetCardProps extends CardTileProps {\n  /** 卡片标题 */\n  title: string\n  /** 副标题（统计周期或指标口径） */\n  subtitle?: string\n  /** 子弹图指标项列表 */\n  items: readonly BulletItem[]\n  /** 默认进度条色系 */\n  hue?: Hue\n}\n\nexport function BulletTargetCard({\n  title,\n  subtitle,\n  items,\n  hue = 'periwinkle',\n  size = 'w',\n  tone = 'white',\n  className,\n  ...props\n}: BulletTargetCardProps) {\n  const theme = TILE_THEMES[tone]\n\n  return (\n    <Tile\n      size={size}\n      tone={tone}\n      data-slot=\"bullet-target-card\"\n      className={cn('justify-start gap-4', className)}\n      {...props}\n    >\n      <div className=\"flex flex-wrap items-baseline justify-between gap-2\">\n        <div className=\"font-glaze-display text-[17px] font-semibold\">{title}</div>\n        {subtitle && (\n          <div className=\"text-[13px]\" style={{ color: theme.soft }}>\n            {subtitle}\n          </div>\n        )}\n      </div>\n\n      <BulletChart items={items} hue={hue} tone={tone} />\n    </Tile>\n  )\n}\n"
+      "content": "import { cn } from 'cn'\nimport { BulletChart, type BulletItem } from '@/components/ui/bullet-chart'\nimport { Tile, type CardTileProps } from '@/components/ui/tile'\nimport { TILE_THEMES, type Hue } from '@/lib/tokens'\n\nexport interface BulletTargetCardProps extends CardTileProps {\n  /** Card title */\n  title: string\n  /** Subtitle (period or metric definition) */\n  subtitle?: string\n  /** Bullet chart metrics */\n  items: readonly BulletItem[]\n  /** Default progress bar hue */\n  hue?: Hue\n}\n\nexport function BulletTargetCard({\n  title,\n  subtitle,\n  items,\n  hue = 'periwinkle',\n  size = 'w',\n  tone = 'white',\n  className,\n  ...props\n}: BulletTargetCardProps) {\n  const theme = TILE_THEMES[tone]\n\n  return (\n    <Tile\n      size={size}\n      tone={tone}\n      data-slot=\"bullet-target-card\"\n      className={cn('justify-start gap-4', className)}\n      {...props}\n    >\n      <div className=\"flex flex-wrap items-baseline justify-between gap-2\">\n        <div className=\"font-glaze-display text-[17px] font-semibold\">{title}</div>\n        {subtitle && (\n          <div className=\"text-[13px]\" style={{ color: theme.soft }}>\n            {subtitle}\n          </div>\n        )}\n      </div>\n\n      <BulletChart items={items} hue={hue} tone={tone} />\n    </Tile>\n  )\n}\n"
     }
   ]
 }

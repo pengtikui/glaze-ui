@@ -1,6 +1,6 @@
-# BulletChart (子弹图)
+# BulletChart
 
-> 带三档区间与目标刻度线的子弹图，适合 SLO 与配额。
+> Bullet chart with three qualitative ranges and a target marker for SLOs and quotas.
 
 ## Installation (shadcn CLI)
 
@@ -16,16 +16,16 @@ npx shadcn@latest add @glaze/bullet-chart
 
 ## When to Use & Alternatives
 
-- KPI 达成监控：在一行紧凑空间内同时呈现实际值、目标基准线与多段区间阈值
+- Compact single-row KPI tracking showing actual value, target benchmark line, and threshold bands together
 
 | Alternative | When to Choose It Instead |
 | --- | --- |
-| [Meter (计量条)](/llms/components/meter.md) | 只需展示单一占用率，无目标线和多段背景区间 |
-| [RadialChart (环形进度与仪表盘)](/llms/components/radial-chart.md) | 需要占据独立小卡的大号仪表盘视觉 |
+| [Meter](/llms/components/meter.md) | Simple single utilization bar without target markers or background bands |
+| [RadialChart](/llms/components/radial-chart.md) | Standalone large gauge visual occupying its own tile |
 
 ## Keyboard & Reduced Motion
 
-- **Reduced Motion**: 系统开启减动效时自动取消过渡与脉冲动画
+- **Reduced Motion**: Automatically disables transitions and pulse animations when reduced motion is enabled
 
 ## API Reference
 
@@ -64,18 +64,18 @@ import { alpha, HUE_PALETTES, type Hue, type TileTone } from '@/lib/tokens'
 
 export interface BulletItem {
   label: string
-  /** 当前实际值 */
+  /** Current actual value */
   value: number
-  /** 目标基准值（渲染竖向刻度线） */
+  /** Target value (rendered as a vertical tick) */
   target?: number
-  /** 量程上限，默认取 max(ranges, value, target) */
+  /** Scale maximum, defaults to max(ranges, value, target) */
   max?: number
-  /** 三段背景区间阈值 [低, 中, 高]，如 [60, 85, 100] */
+  /** Thresholds of the three background bands [low, mid, high], e.g. [60, 85, 100] */
   ranges?: readonly [number, number, number]
-  /** 单位或后缀，如 "%" / "ms" */
+  /** Unit or suffix, e.g. "%" / "ms" */
   unit?: string
   hue?: Hue
-  /** 副标题或补充说明 */
+  /** Subtitle or extra note */
   subtitle?: string
 }
 
@@ -136,7 +136,7 @@ export function BulletChart({
             </div>
 
             <div className="relative h-5 w-full overflow-hidden rounded-full p-[3px]">
-              {/* 三档背景区间 */}
+              {/* Three background bands */}
               <span
                 aria-hidden="true"
                 className="pointer-events-none absolute inset-y-0 left-0"
@@ -162,7 +162,7 @@ export function BulletChart({
                 }}
               />
 
-              {/* 四周对称内边距的进度轨，保证上下左右留白完全一致 */}
+              {/* Progress track with equal padding on all sides */}
               <div className="relative h-full w-full">
                 <span
                   className="block h-full rounded-full transition-[width] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)]"
@@ -172,7 +172,7 @@ export function BulletChart({
                   }}
                 />
 
-                {/* 目标基准刻度线 */}
+                {/* Target tick */}
                 {item.target !== undefined && (
                   <span
                     aria-hidden="true"

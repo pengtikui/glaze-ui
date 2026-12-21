@@ -10,37 +10,37 @@ import { getSocialPlatform, SocialPlatformBadge, type SocialPlatformId } from '@
 import { alpha, glass, HUE_PALETTES, TILE_THEMES, type Hue } from '@/lib/tokens'
 
 export interface MediaPlayerCardProps extends CardTileProps {
-  /** 曲目或播客单集标题 */
+  /** Track or podcast episode title */
   title: string
-  /** 歌手或播客节目名 */
+  /** Artist or podcast show name */
   artist: string
-  /** 可选流媒体平台标识（如 spotify / netease-music / xiaoyuzhou） */
+  /** Optional streaming platform key (e.g. spotify / netease-music / xiaoyuzhou) */
   platform?: SocialPlatformId
-  /** 可选封面图 URL */
+  /** Optional cover image URL */
   coverSrc?: string
-  /** 封面与声波色系 */
+  /** Hue of the cover and waveform */
   coverHue?: Hue
-  /** 已播放时长文案（宽卡模式显示，默认根据 progress 与 duration 估算） */
+  /** Elapsed time text (shown in wide mode; estimated from progress and duration by default) */
   elapsed?: string
-  /** 总时长文案，如 `03:42` */
+  /** Total duration text, e.g. `03:42` */
   duration?: string
-  /** 播放进度（0–100，宽卡模式显示） */
+  /** Playback progress (0–100, shown in wide mode) */
   progress?: number
-  /** 受控播放状态 */
+  /** Playing state (controlled) */
   playing?: boolean
-  /** 默认播放状态 */
+  /** Default playing state */
   defaultPlaying?: boolean
-  /** 播放/暂停切换回调 */
+  /** Called when play/pause is toggled */
   onPlayingChange?: (playing: boolean) => void
-  /** 受控收藏状态 */
+  /** Favorite state (controlled) */
   liked?: boolean
-  /** 默认收藏状态 */
+  /** Default favorite state */
   defaultLiked?: boolean
-  /** 收藏切换回调 */
+  /** Called when favorite is toggled */
   onLikeChange?: (liked: boolean) => void
-  /** 上一首回调 */
+  /** Called for the previous track */
   onPrev?: () => void
-  /** 下一首回调 */
+  /** Called for the next track */
   onNext?: () => void
 }
 

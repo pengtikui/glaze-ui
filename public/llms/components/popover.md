@@ -1,6 +1,6 @@
-# Popover (气泡卡片)
+# Popover
 
-> 点击后弹出的小面板，可以放表单和操作。
+> Floating panel triggered on click for forms and quick actions.
 
 ## Installation (shadcn CLI)
 
@@ -17,22 +17,22 @@ npx shadcn@latest add @glaze/popover
 
 ## When to Use & Alternatives
 
-- 点击触发器后在就近位置展开表单、筛选器、快捷设置或复杂交互内容
+- Click-triggered floating card anchored near its trigger for forms, filters, quick settings, or interactive content
 
 | Alternative | When to Choose It Instead |
 | --- | --- |
-| [Tooltip (文字提示)](/llms/components/tooltip.md) | 仅展示简短纯文字提示，里面没有任何可点击控件 |
-| [PreviewCard (悬停预览)](/llms/components/preview-card.md) | 鼠标悬停在链接/用户名上预览卡片信息 |
-| [Menu (下拉菜单)](/llms/components/menu.md) | 弹层里只是垂直排列的命令项 |
+| [Tooltip](/llms/components/tooltip.md) | Short read-only text hints with no interactive controls |
+| [PreviewCard](/llms/components/preview-card.md) | Hover previews over links or usernames |
+| [Menu](/llms/components/menu.md) | Vertical list of command items only |
 
 ## Keyboard & Reduced Motion
 
 | Key | Action |
 | --- | --- |
-| `Enter / Space` | 打开或关闭气泡卡片 |
-| `Esc` | 关闭并将焦点归还触发器 |
+| `Enter / Space` | Open or close the popover |
+| `Esc` | Close and return focus to the trigger |
 
-- **Reduced Motion**: 系统开启减动效时自动取消过渡与脉冲动画
+- **Reduced Motion**: Automatically disables transitions and pulse animations when reduced motion is enabled
 
 ## API Reference
 
@@ -93,10 +93,10 @@ Inherits standard Base UI / HTML element props.
 
 | Attribute | Description |
 | --- | --- |
-| `data-open` | 气泡处于打开态 |
-| `data-side` | 实际弹出方向（top | bottom | left | right） |
-| `data-starting-style` | 进场起点 |
-| `data-ending-style` | 退场终点 |
+| `data-open` | Present when the popover is open |
+| `data-side` | Resolved placement side (top | bottom | left | right) |
+| `data-starting-style` | Initial state of the enter animation |
+| `data-ending-style` | Final state of the exit animation |
 
 ### CSS Variables
 
@@ -143,7 +143,7 @@ export function PopoverClose(props: React.ComponentProps<typeof BasePopover.Clos
   return <BasePopover.Close data-slot="popover-close" {...props} />
 }
 
-/** 弹出面板，定位参数（`side`、`align`、`sideOffset`……）直接写在这里。 */
+/** Popup panel; positioning props (`side`, `align`, `sideOffset`, ...) go here directly. */
 export function PopoverContent({
   className,
   side = 'bottom',

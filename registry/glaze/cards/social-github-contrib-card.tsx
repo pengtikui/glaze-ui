@@ -13,25 +13,25 @@ export interface GithubLanguageStat {
 }
 
 export interface SocialGithubContribCardProps extends CardTileProps {
-  /** GitHub 用户名或组织名，如 pengtikui */
+  /** GitHub user or organization name, e.g. pengtikui */
   username: string
-  /** 副标题或仓库名 */
+  /** Subtitle or repository name */
   subtitle?: string
-  /** 年度提交总数，如 1,428 */
+  /** Total commits this year, e.g. 1,428 */
   totalCommits: string
-  /** 连续提交天数，如 42 天 */
+  /** Commit streak in days, e.g. 42 days */
   streak?: string
-  /** 累计 Stars 数 */
+  /** Total stars */
   stars?: string
-  /** 18 列 × 7 行贡献等级矩阵（0–4），不传时根据用户名生成真实感提交矩阵 */
+  /** 18 × 7 contribution level matrix (0–4); generated from the username when not passed */
   weeks?: number[][]
-  /** 主力编程语言占比条 */
+  /** Top language share bar */
   languages?: GithubLanguageStat[]
-  /** GitHub 主页链接 */
+  /** GitHub profile link */
   href?: string
-  /** Follow 切换回调 */
+  /** Called when Follow is toggled */
   onFollowChange?: (following: boolean) => void
-  /** 卡片色调 */
+  /** Card tone */
   tone?: TileTone
 }
 

@@ -30,7 +30,7 @@ export interface WatchlistItem {
 
 export interface WatchlistGroup {
   id: string
-  /** Label of the group tab, e.g. `沪深`. */
+  /** Label of the group tab, e.g. Shanghai/Shenzhen. */
   label: string
   items: WatchlistItem[]
 }

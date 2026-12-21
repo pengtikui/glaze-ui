@@ -1,6 +1,6 @@
-# Select (下拉选择)
+# Select
 
-> 下拉选择框，支持分组。
+> Dropdown select control with option groups.
 
 ## Installation (shadcn CLI)
 
@@ -17,26 +17,26 @@ npx shadcn@latest add @glaze/select
 
 ## When to Use & Alternatives
 
-- 从 5–15 个固定预定义选项中单选，不需要输入关键字过滤
-- 表单提交字段（状态、国家、角色、排序方式）
+- Single selection from 5–15 fixed options without keyword filtering
+- Form fields such as status, country, role, or sort order
 
 | Alternative | When to Choose It Instead |
 | --- | --- |
-| [Combobox (可搜索下拉)](/llms/components/combobox.md) | 选项超过 15 个需要输入筛选，或需要多选标签（ComboboxTagInput） |
-| [Autocomplete (自动补全)](/llms/components/autocomplete.md) | 允许用户输入列表里不存在的自由值，仅提供联想 |
-| [SegmentedControl (分段选择)](/llms/components/segmented-control.md) | 只有 2–4 个短选项，直接平铺点击更高效 |
-| [Menu (下拉菜单)](/llms/components/menu.md) | 点击列表项执行的是动作/命令，而不是选中并保留一个表单值 |
+| [Combobox](/llms/components/combobox.md) | More than 15 options needing type-to-filter, or multi-select tags (ComboboxTagInput) |
+| [Autocomplete](/llms/components/autocomplete.md) | Allowing arbitrary user text outside the suggestion list |
+| [SegmentedControl](/llms/components/segmented-control.md) | 2–4 short options that are faster to click inline |
+| [Menu](/llms/components/menu.md) | Items execute actions or commands instead of selecting a form value |
 
 ## Keyboard & Reduced Motion
 
 | Key | Action |
 | --- | --- |
-| `Space / Enter / ↓` | 展开选项列表 |
-| `↑ / ↓` | 高亮上下选项 |
-| `Enter` | 确认选择并关闭 |
-| `Esc` | 关闭列表不改动当前值 |
+| `Space / Enter / ↓` | Open the option list |
+| `↑ / ↓` | Highlight previous or next option |
+| `Enter` | Confirm selection and close |
+| `Esc` | Close list without changing the value |
 
-- **Reduced Motion**: 系统开启减动效时自动取消过渡与脉冲动画
+- **Reduced Motion**: Automatically disables transitions and pulse animations when reduced motion is enabled
 
 ## API Reference
 
@@ -50,8 +50,8 @@ Extends: `React.ComponentProps<typeof BaseSelect.Trigger>`
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
-| `size?` | `'sm' \| 'md'` | `'md'` | 高度：sm 36px，md 44px |
-| `surface?` | `'soft' \| 'white'` | `'soft'` | 底色：soft 放在白卡上，white 放在页面背景上 |
+| `size?` | `'sm' \| 'md'` | `'md'` | Height: sm 36px, md 44px |
+| `surface?` | `'soft' \| 'white'` | `'soft'` | Background: soft on white cards, white on the page background |
 
 ### SelectValue
 
@@ -74,7 +74,7 @@ Extends: `React.ComponentProps<typeof BaseSelect.Item>`
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
-| `description?` | `React.ReactNode` | — | 选项文字下方的一行补充信息 |
+| `description?` | `React.ReactNode` | — | Extra line of info below the option label |
 
 ### SelectGroup
 
@@ -98,11 +98,11 @@ Inherits standard Base UI / HTML element props.
 
 | Attribute | Description |
 | --- | --- |
-| `data-popup-open` | 下拉列表处于展开状态 |
-| `data-highlighted` | 当前键盘/悬停高亮选项 |
-| `data-selected` | 当前已选中选项 |
-| `data-starting-style` | 浮层进场初始帧 |
-| `data-ending-style` | 浮层退场结束帧 |
+| `data-popup-open` | Present when the dropdown list is open |
+| `data-highlighted` | Present on the keyboard- or pointer-highlighted item |
+| `data-selected` | Present on the currently selected item |
+| `data-starting-style` | Present on the initial enter animation frame |
+| `data-ending-style` | Present on the final exit animation frame |
 
 ### CSS Variables
 
@@ -125,13 +125,13 @@ import {
 } from '@/lib/motion'
 
 export interface SelectTriggerProps extends React.ComponentProps<typeof BaseSelect.Trigger> {
-  /** 高度：sm 36px，md 44px */
+  /** Height: sm 36px, md 44px */
   size?: 'sm' | 'md'
-  /** 底色：soft 放在白卡上，white 放在页面背景上 */
+  /** Background: soft on white cards, white on the page background */
   surface?: 'soft' | 'white'
 }
 
-/** 下拉选择的根部件，不渲染 DOM。传 `items` 后 SelectValue 会自动显示选中项的文字。 */
+/** Select root; renders no DOM. When `items` is passed, SelectValue shows the selected item's label automatically. */
 export const Select = BaseSelect.Root
 
 export function SelectTrigger({
@@ -184,7 +184,7 @@ export interface SelectContentProps
       'side' | 'sideOffset' | 'align' | 'alignOffset' | 'alignItemWithTrigger'
     > {}
 
-/** 下拉面板。`className` 落在面板上；列表高度用 `[&_[data-slot=select-list]]:max-h-96` 之类覆盖。 */
+/** Dropdown panel. `className` goes on the panel; override the list height with something like `[&_[data-slot=select-list]]:max-h-96`. */
 export function SelectContent({
   side,
   sideOffset = 8,
@@ -225,7 +225,7 @@ export function SelectContent({
 }
 
 export interface SelectItemProps extends React.ComponentProps<typeof BaseSelect.Item> {
-  /** 选项文字下方的一行补充信息 */
+  /** Extra line of info below the option label */
   description?: React.ReactNode
 }
 

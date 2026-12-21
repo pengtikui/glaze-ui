@@ -7,46 +7,46 @@ import { getSocialPlatform, SocialPlatformBadge, type SocialPlatformId } from '@
 import { alpha, glass, HUE_PALETTES, TILE_THEMES, type Hue } from '@/lib/tokens'
 
 export interface GalleryShowcaseItem {
-  /** 唯一标识 */
+  /** Unique ID */
   id: string
-  /** 作品或相册标题 */
+  /** Work or album title */
   title: string
-  /** 数量说明或分类标签，如 `128 张`、`UI Kit` */
+  /** Count or category tag, e.g. `128 photos`, `UI Kit` */
   subtitle?: string
-  /** 预览色系 */
+  /** Preview hue */
   hue: Hue
-  /** 封面图片 URL（可选） */
+  /** Cover image URL (optional) */
   imageSrc?: string
-  /** 预览版式风格（作品集模式使用） */
+  /** Preview layout style (portfolio mode) */
   artStyle?: 'ui-grid' | 'mobile-app' | 'palette' | 'typography'
-  /** 点赞数（传入后展示互动点赞/收藏栏） */
+  /** Like count (shows the like/save bar when passed) */
   likes?: number
-  /** 浏览量文案 */
+  /** View count text */
   views?: string
-  /** 外部链接 */
+  /** External link */
   href?: string
 }
 
 export interface GalleryShowcaseCardProps extends CardTileProps {
-  /** 卡片标题（相册模式）或作者/工作室名（作品集模式） */
+  /** Card title (album mode) or author/studio name (portfolio mode) */
   title: string
-  /** 副标题或汇总数据，如 `共 482 张` / `28 个开源文件 · 42K 复用` */
+  /** Subtitle or summary data, e.g. `482 photos` / `28 open files · 42K reuses` */
   subtitle?: string
-  /** 账号 Handle（作品集模式可选） */
+  /** Account handle (optional, portfolio mode) */
   handle?: string
-  /** 设计平台预设（传入后渲染平台徽章与关注按钮） */
+  /** Design platform preset (renders the platform badge and follow button when passed) */
   platform?: SocialPlatformId
-  /** 2×2 画廊或作品条目列表（最多展示 4 项） */
+  /** 2×2 gallery or work items (shows up to 4) */
   items: GalleryShowcaseItem[]
-  /** 受控关注状态 */
+  /** Follow state (controlled) */
   following?: boolean
-  /** 默认关注状态 */
+  /** Default follow state */
   defaultFollowing?: boolean
-  /** 关注切换回调 */
+  /** Called when follow is toggled */
   onFollowChange?: (following: boolean) => void
-  /** 点击作品/相册回调 */
+  /** Called when a work or album is clicked */
   onSelect?: (item: GalleryShowcaseItem) => void
-  /** 点赞变化回调 */
+  /** Called when the like state changes */
   onLikeChange?: (id: string, liked: boolean) => void
 }
 

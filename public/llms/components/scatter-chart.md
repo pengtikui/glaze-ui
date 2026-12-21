@@ -1,6 +1,6 @@
-# ScatterChart (散点图)
+# ScatterChart
 
-> 散点图和气泡图。
+> Scatter plot and bubble chart.
 
 ## Installation (shadcn CLI)
 
@@ -16,16 +16,16 @@ npx shadcn@latest add @glaze/scatter-chart
 
 ## When to Use & Alternatives
 
-- 分析两个连续变量之间的相关性、聚类分布或气泡大小（第三维 zKey）
+- Correlation, clustering, or bubble sizing (third dimension zKey) across two continuous variables
 
 | Alternative | When to Choose It Instead |
 | --- | --- |
-| [HeatmapChart (热力图)](/llms/components/heatmap-chart.md) | 两个维度是离散网格（星期 × 小时）且重点看密度热点 |
-| [LineChart (折线图)](/llms/components/line-chart.md) | 数据按时间严格递增并需要连线表达变化过程 |
+| [HeatmapChart](/llms/components/heatmap-chart.md) | Discrete grids (day × hour) focused on density hotspots |
+| [LineChart](/llms/components/line-chart.md) | Strictly ordered time data connected to show progression |
 
 ## Keyboard & Reduced Motion
 
-- **Reduced Motion**: useChartAnimate 在系统减动效时关闭 Recharts 过渡动画
+- **Reduced Motion**: useChartAnimate disables Recharts transitions when reduced motion is enabled
 
 ## API Reference
 
@@ -50,12 +50,12 @@ Extends: `Omit<React.ComponentProps<'div'>, 'children'>`
 | `showYAxis?` | `boolean` | `true` | — |
 | `showTooltip?` | `boolean` | `true` | — |
 | `showLegend?` | `boolean` | `true` | — |
-| `interactiveLegend?` | `boolean` | `true` | 点图例显示 / 隐藏序列 |
+| `interactiveLegend?` | `boolean` | `true` | Click legend items to show / hide series |
 | `xTickFormatter?` | `(value: unknown) => string` | — | — |
 | `yTickFormatter?` | `(value: unknown) => string` | — | — |
 | `yAxisWidth?` | `number \| 'auto'` | `'auto'` | — |
 | `animate?` | `boolean` | `true` | — |
-| `children?` | `React.ReactNode` | — | 追加到 Recharts 图表里的元素，如 ReferenceArea、自定义的 ChartTooltip |
+| `children?` | `React.ReactNode` | — | Elements appended inside the Recharts chart, e.g. ReferenceArea or a custom ChartTooltip |
 
 ### Supporting Types
 
@@ -115,13 +115,13 @@ export interface ScatterChartProps extends Omit<React.ComponentProps<'div'>, 'ch
   showYAxis?: boolean
   showTooltip?: boolean
   showLegend?: boolean
-  /** 点图例显示 / 隐藏序列 */
+  /** Click legend items to show / hide series */
   interactiveLegend?: boolean
   xTickFormatter?: (value: unknown) => string
   yTickFormatter?: (value: unknown) => string
   yAxisWidth?: number | 'auto'
   animate?: boolean
-  /** 追加到 Recharts 图表里的元素，如 ReferenceArea、自定义的 ChartTooltip */
+  /** Elements appended inside the Recharts chart, e.g. ReferenceArea or a custom ChartTooltip */
   children?: React.ReactNode
 }
 

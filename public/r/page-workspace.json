@@ -2,8 +2,8 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "page-workspace",
   "type": "registry:block",
-  "title": "Page 11 · 研发协作",
-  "description": "研发总览、审批入门与文件评审三视图协作台。",
+  "title": "Page 11 · Engineering Workspace",
+  "description": "Three-view engineering workspace for project overview, approvals, onboarding, and file reviews.",
   "dependencies": [
     "@phosphor-icons/react"
   ],

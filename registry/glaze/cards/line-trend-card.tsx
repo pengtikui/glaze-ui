@@ -5,38 +5,38 @@ import { Tile, type CardTileProps } from '@/components/ui/tile'
 import { HUE_PALETTES, TILE_THEMES, type Hue, type Status } from '@/lib/tokens'
 
 export interface LineTrendLegend {
-  /** 序列名称 */
+  /** Series name */
   name: string
-  /** 当前数值 */
+  /** Current value */
   current: string
-  /** 序列色系 */
+  /** Series hue */
   hue: Hue
 }
 
 export interface LineTrendCardProps extends CardTileProps {
-  /** 卡片标题 */
+  /** Card title */
   title: string
-  /** 当前主数值（目标线模式常用） */
+  /** Current main value (common in target line mode) */
   currentValue?: string
-  /** 结构化数据数组 */
+  /** Structured data array */
   data: readonly object[]
-  /** X 轴字段键名 */
+  /** X-axis field key */
   xKey: string
-  /** 折线序列配置（支持实线/虚线多序列对比） */
+  /** Line series config (solid/dashed multi-series comparison) */
   series: LineSeries[]
-  /** 可选右上角自定义图例与现值列表（双线对比模式） */
+  /** Optional custom legend with current values in the top-right corner (two-line comparison mode) */
   legends?: LineTrendLegend[]
-  /** 可选水平目标参考线数值 */
+  /** Optional horizontal target line value */
   targetValue?: number
-  /** 目标参考线标签 */
+  /** Target line label */
   targetLabel?: string
-  /** 达标语义状态 */
+  /** Semantic status of meeting the target */
   status?: Status
-  /** 状态胶囊文案 */
+  /** Status pill text */
   statusLabel?: string
-  /** 是否显示数据点 */
+  /** Whether to show data points */
   showDots?: boolean
-  /** 是否显示 Y 轴 */
+  /** Whether to show the Y axis */
   showYAxis?: boolean
 }
 

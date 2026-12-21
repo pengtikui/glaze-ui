@@ -15,52 +15,52 @@ import { useToast } from '@/components/ui/toast'
 import type { Hue } from '@/lib/tokens'
 
 export interface RoleDefinition {
-  /** 角色唯一标识 */
+  /** Unique role ID */
   id: string
-  /** 角色名称 */
+  /** Role name */
   name: string
-  /** 角色下的成员数 */
+  /** Number of members in the role */
   members: number
-  /** 标签色系 */
+  /** Tag hue */
   hue: Hue
 }
 
 export interface PermissionItem {
-  /** 权限键名 */
+  /** Permission key */
   key: string
-  /** 权限显示名称 */
+  /** Permission display name */
   label: string
-  /** 权限作用域标识 */
+  /** Permission scope ID */
   scope: string
 }
 
 export interface PermissionGroup {
-  /** 分组名称 */
+  /** Group name */
   group: string
-  /** 分组内的权限项 */
+  /** Permissions in the group */
   items: PermissionItem[]
 }
 
-/** 按角色 ID 索引的权限开关矩阵 */
+/** Permission toggle matrix keyed by role ID */
 export type PermissionMatrix = Record<string, Record<string, boolean>>
 
 export interface RolesPermissionsBlockProps
   extends Omit<React.ComponentProps<'section'>, 'title' | 'onSelect' | 'onSubmit' | 'onChange'> {
-  /** 区块标题 */
+  /** Block title */
   title?: string
-  /** 副标题，默认汇总角色与成员数 */
+  /** Subtitle; defaults to a role and member summary */
   subtitle?: string
-  /** 角色列表 */
+  /** Roles */
   roles?: RoleDefinition[]
-  /** 权限分组列表 */
+  /** Permission groups */
   permissionGroups?: PermissionGroup[]
-  /** 初始权限矩阵，按角色 ID 索引 */
+  /** Initial permission matrix, keyed by role ID */
   defaultMatrix?: PermissionMatrix
-  /** 默认选中的角色 ID */
+  /** Initially selected role ID */
   defaultRoleId?: string
-  /** 切换当前角色时触发 */
+  /** Called when the current role changes */
   onRoleChange?: (roleId: string) => void
-  /** 保存权限变更时触发 */
+  /** Called when permission changes are saved */
   onSave?: (matrix: PermissionMatrix, changedCount: number) => void
 }
 

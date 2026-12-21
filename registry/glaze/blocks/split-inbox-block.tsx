@@ -20,48 +20,48 @@ import type { Hue } from '@/lib/tokens'
 
 export interface SplitInboxBlockProps
   extends Omit<React.ComponentProps<'section'>, 'title' | 'onSelect' | 'onSubmit' | 'onChange'> {
-  /** 收件箱标题 */
+  /** Inbox title */
   title?: string
-  /** 副标题（未读数或邮箱账号） */
+  /** Subtitle (unread count or mailbox account) */
   subtitle?: string
-  /** 初始消息会话列表 */
+  /** Initial conversations */
   defaultThreads?: InboxThread[]
-  /** 默认选中的会话 ID */
+  /** Initially selected conversation ID */
   defaultActiveId?: string
-  /** 选中某条会话时触发 */
+  /** Called when a conversation is selected */
   onSelectThread?: (thread: InboxThread) => void
-  /** 切换会话星标状态时触发 */
+  /** Called when a conversation's star is toggled */
   onToggleStar?: (threadId: string, starred: boolean) => void
-  /** 点击归档按钮时触发 */
+  /** Called when Archive is clicked */
   onArchive?: (thread: InboxThread) => void
-  /** 发送回复内容时触发 */
+  /** Called when a reply is sent */
   onReply?: (payload: { thread: InboxThread; content: string }) => void
 }
 
 export interface InboxThread {
-  /** 会话唯一标识 */
+  /** Unique conversation ID */
   id: string
-  /** 发件人姓名 */
+  /** Sender name */
   sender: string
-  /** 发件人头像缩写 */
+  /** Sender avatar initials */
   initials: string
-  /** 头像色系 */
+  /** Avatar hue */
   hue: Hue
-  /** 邮件主题 */
+  /** Email subject */
   subject: string
-  /** 列表摘要预览 */
+  /** Preview snippet in the list */
   preview: string
-  /** 正文全文 */
+  /** Full body text */
   body: string
-  /** 接收时间 */
+  /** Received time */
   time: string
-  /** 分类标签文案 */
+  /** Category tag text */
   tag: string
-  /** 分类标签色系 */
+  /** Category tag hue */
   tagHue: Hue
-  /** 是否未读 */
+  /** Whether unread */
   unread: boolean
-  /** 是否标星 */
+  /** Whether starred */
   starred: boolean
 }
 

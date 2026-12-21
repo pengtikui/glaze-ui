@@ -4,11 +4,11 @@ import { cn } from 'cn'
 import { Checkbox } from '@/components/ui/checkbox'
 
 export interface TreeViewProps extends Omit<React.ComponentProps<'div'>, 'defaultValue'> {
-  /** 当前选中节点 ID（受控） */
+  /** Selected node ID (controlled) */
   selectedId?: string
   defaultSelectedId?: string
   onSelectedChange?: (id: string) => void
-  /** 展开的节点 ID 列表（受控） */
+  /** Expanded node IDs (controlled) */
   expandedIds?: string[]
   defaultExpandedIds?: string[]
   onExpandedChange?: (ids: string[]) => void
@@ -97,9 +97,9 @@ export function TreeView({
 }
 
 export interface TreeViewItemProps extends React.ComponentProps<'div'> {
-  /** 节点唯一 ID */
+  /** Unique node ID */
   id: string
-  /** 是否包含子节点（可展开/收起） */
+  /** Whether it has children (can expand/collapse) */
   branch?: boolean
 }
 
@@ -132,9 +132,9 @@ export function TreeViewItem({ id, branch = false, className, ...props }: TreeVi
 }
 
 export interface TreeViewItemTriggerProps extends React.ComponentProps<'button'> {
-  /** 自定义节点图标；不传时按是否分支显示文件夹/文件图标 */
+  /** Custom node icon; shows a folder/file icon by branch state when omitted */
   icon?: React.ReactNode
-  /** 隐藏默认图标 */
+  /** Hides the default icon */
   hideIcon?: boolean
 }
 
@@ -237,7 +237,7 @@ export function TreeViewItemContent({ className, ...props }: React.ComponentProp
 
 export interface TreeViewCheckboxProps extends React.ComponentProps<typeof Checkbox> {}
 
-/** 可放在 TreeViewItemTrigger 内的复选框，点击时不触发展开/选中冒泡。 */
+/** Checkbox for use inside TreeViewItemTrigger; clicks don't bubble up to expand/select. */
 export function TreeViewCheckbox({ onClick, ...props }: TreeViewCheckboxProps) {
   return (
     <span

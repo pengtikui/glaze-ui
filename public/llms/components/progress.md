@@ -1,6 +1,6 @@
-# Progress (进度条)
+# Progress
 
-> 线形、环形和多段进度条。
+> Linear, circular, and segmented progress indicators.
 
 ## Installation (shadcn CLI)
 
@@ -17,17 +17,17 @@ npx shadcn@latest add @glaze/progress
 
 ## When to Use & Alternatives
 
-- 展示有明确起点和终点的任务进度（上传、构建、同步、导出），支持不确定加载态
+- In-flight task progress with a clear start and end (upload, build, sync, export), including indeterminate mode
 
 | Alternative | When to Choose It Instead |
 | --- | --- |
-| [Meter (计量条)](/llms/components/meter.md) | 展示静态配额、容量占用或健康评分而非进行中任务 |
-| [RadialChart (环形进度与仪表盘)](/llms/components/radial-chart.md) | 需要环形进度或仪表盘视觉表现 |
-| [Skeleton (骨架屏)](/llms/components/skeleton.md) | 页面内容首次加载占位，不强调百分比 |
+| [Meter](/llms/components/meter.md) | Static quota, capacity usage, or health score rather than an active task |
+| [RadialChart](/llms/components/radial-chart.md) | Circular progress rings or gauge visuals |
+| [Skeleton](/llms/components/skeleton.md) | Initial page loading placeholders where percentages are not emphasized |
 
 ## Keyboard & Reduced Motion
 
-- **Reduced Motion**: 系统开启减动效时自动取消过渡与脉冲动画
+- **Reduced Motion**: Automatically disables transitions and pulse animations when reduced motion is enabled
 
 ## API Reference
 
@@ -37,8 +37,8 @@ Extends: `React.ComponentProps<typeof BaseProgress.Root>`
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
-| `hue?` | `ProgressHue` | — | 进度条颜色；不传时跟随所在卡片的主色 |
-| `size?` | `ProgressSize` | `'md'` | 粗细：sm 6px、md 10px、lg 14px |
+| `hue?` | `ProgressHue` | — | Bar color; follows the enclosing card's main color when omitted |
+| `size?` | `ProgressSize` | `'md'` | Thickness: sm 6px, md 10px, lg 14px |
 
 ### ProgressTrack
 
@@ -64,7 +64,7 @@ Extends: `Omit<React.ComponentProps<typeof BaseProgress.Value>, 'children'>`
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
-| `children?` | `React.ReactNode \| ((formattedValue: string \| null, value: number \| null) => React.ReactNode)` | — | 显示的文字；不传时显示百分比，进度不确定时显示「进行中」 |
+| `children?` | `React.ReactNode \| ((formattedValue: string \| null, value: number \| null) => React.ReactNode)` | — | Displayed text; shows the percentage when omitted, and a Chinese "In progress" label when indeterminate |
 
 ### ProgressRing
 
@@ -73,11 +73,11 @@ Extends: `Omit<React.ComponentProps<typeof BaseProgress.Root>, 'children' | 'sty
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
 | `style?` | `React.CSSProperties` | — | — |
-| `hue?` | `ProgressHue` | — | 圆环颜色；不传时跟随所在卡片的主色 |
-| `size?` | `number` | `64` | 直径（px） |
-| `strokeWidth?` | `number` | `7` | 圆环粗细（px） |
-| `showValue?` | `boolean` | `false` | 在圆心显示百分比 |
-| `children?` | `React.ReactNode` | — | 圆心内容，传了就不显示百分比 |
+| `hue?` | `ProgressHue` | — | Ring color; follows the enclosing card's main color when omitted |
+| `size?` | `number` | `64` | Diameter (px) |
+| `strokeWidth?` | `number` | `7` | Ring thickness (px) |
+| `showValue?` | `boolean` | `false` | Shows the percentage in the center |
+| `children?` | `React.ReactNode` | — | Center content; the percentage is hidden when passed |
 
 ### SegmentedProgress
 
@@ -86,7 +86,7 @@ Extends: `React.ComponentProps<'div'>`
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
 | `segments` | `SegmentedProgressSegment[]` | — | — |
-| `size?` | `ProgressSize` | `'md'` | 粗细：sm 6px、md 10px、lg 14px |
+| `size?` | `ProgressSize` | `'md'` | Thickness: sm 6px, md 10px, lg 14px |
 
 ### Supporting Types
 
@@ -102,8 +102,8 @@ Extends: `React.ComponentProps<'div'>`
 
 | Attribute | Description |
 | --- | --- |
-| `data-complete` | 进度达到 100% |
-| `data-indeterminate` | 不确定进度态 |
+| `data-complete` | Present when progress reaches 100% |
+| `data-indeterminate` | Present in indeterminate progress state |
 
 ### CSS Variables
 
@@ -122,9 +122,9 @@ export type ProgressHue = Hue | 'ink'
 export type ProgressSize = 'sm' | 'md' | 'lg'
 
 export interface ProgressProps extends React.ComponentProps<typeof BaseProgress.Root> {
-  /** 进度条颜色；不传时跟随所在卡片的主色 */
+  /** Bar color; follows the enclosing card's main color when omitted */
   hue?: ProgressHue
-  /** 粗细：sm 6px、md 10px、lg 14px */
+  /** Thickness: sm 6px, md 10px, lg 14px */
   size?: ProgressSize
 }
 
@@ -160,7 +160,7 @@ const TRACK_SIZES: Record<ProgressSize, string> = {
   lg: 'h-3.5',
 }
 
-/** 默认颜色跟随外层 <Tile>：轨道 `--tile-track`，进度 `--tile-accent`；不在卡片里时用中性轨道和长春花色。 */
+/** Default colors follow the outer <Tile>: track `--tile-track`, indicator `--tile-accent`; outside a card, a neutral track and periwinkle. */
 const TILE_TRACK = 'bg-[color:var(--tile-track,var(--glaze-track))]'
 const TILE_ACCENT = 'bg-[color:var(--tile-accent,var(--glaze-periwinkle-500))]'
 
@@ -169,8 +169,8 @@ const ProgressContext = React.createContext<{ hue?: ProgressHue; size: ProgressS
 })
 
 /**
- * 线形进度条。`ProgressLabel`、`ProgressValue` 作为 children 放在进度条上方；
- * 改轨道或进度颜色可以在 `className` 里写 `*:data-[slot=progress-track]:bg-…`、`**:data-[slot=progress-indicator]:bg-…`。
+ * Linear progress bar. Put `ProgressLabel` and `ProgressValue` as children above the bar;
+ * change track or indicator colors with `*:data-[slot=progress-track]:bg-…` and `**:data-[slot=progress-indicator]:bg-…` in `className`.
  */
 export function Progress({ hue, size = 'md', className, children, ...props }: ProgressProps) {
   return (
@@ -236,7 +236,7 @@ export function ProgressLabel({
 
 export interface ProgressValueProps
   extends Omit<React.ComponentProps<typeof BaseProgress.Value>, 'children'> {
-  /** 显示的文字；不传时显示百分比，进度不确定时显示「进行中」 */
+  /** Displayed text; shows the percentage when omitted, and a Chinese "In progress" label when indeterminate */
   children?: React.ReactNode | ((formattedValue: string | null, value: number | null) => React.ReactNode)
 }
 
@@ -262,19 +262,19 @@ export function ProgressValue({ className, children, ...props }: ProgressValuePr
 export interface ProgressRingProps
   extends Omit<React.ComponentProps<typeof BaseProgress.Root>, 'children' | 'style'> {
   style?: React.CSSProperties
-  /** 圆环颜色；不传时跟随所在卡片的主色 */
+  /** Ring color; follows the enclosing card's main color when omitted */
   hue?: ProgressHue
-  /** 直径（px） */
+  /** Diameter (px) */
   size?: number
-  /** 圆环粗细（px） */
+  /** Ring thickness (px) */
   strokeWidth?: number
-  /** 在圆心显示百分比 */
+  /** Shows the percentage in the center */
   showValue?: boolean
-  /** 圆心内容，传了就不显示百分比 */
+  /** Center content; the percentage is hidden when passed */
   children?: React.ReactNode
 }
 
-/** 环形进度。 */
+/** Circular progress. */
 export function ProgressRing({
   value,
   max = 100,
@@ -348,18 +348,18 @@ export function ProgressRing({
 
 export interface SegmentedProgressSegment {
   value: number
-  /** 这一段的颜色，CSS 颜色值 */
+  /** Color of this segment, a CSS color value */
   color: string
   label?: string
 }
 
 export interface SegmentedProgressProps extends React.ComponentProps<'div'> {
   segments: SegmentedProgressSegment[]
-  /** 粗细：sm 6px、md 10px、lg 14px */
+  /** Thickness: sm 6px, md 10px, lg 14px */
   size?: ProgressSize
 }
 
-/** 多段进度条，各段按 value 占比分配宽度。 */
+/** Multi-segment progress bar; each segment's width is proportional to its value. */
 export function SegmentedProgress({
   segments,
   size = 'md',

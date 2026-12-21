@@ -2,8 +2,8 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "habit-tracker-card",
   "type": "registry:component",
-  "title": "T10 习惯打卡 (HabitTrackerCard)",
-  "description": "习惯打卡（T10 · 尺寸 T）— 多习惯 × 7 日胶囊点阵",
+  "title": "T10 Habit Tracker (HabitTrackerCard)",
+  "description": "Habit Tracker (T10 · size T) — Multiple habits × 7-day pill completion grid",
   "dependencies": [
     "cn"
   ],

@@ -1,6 +1,6 @@
-# LineChart (折线图)
+# LineChart
 
-> 折线图，支持多条线和参考线。
+> Line chart supporting multiple series and reference lines.
 
 ## Installation (shadcn CLI)
 
@@ -16,23 +16,23 @@ npx shadcn@latest add @glaze/line-chart
 
 ## When to Use & Alternatives
 
-- 展示连续时间序列的趋势走向、多条指标曲线对比，以及关键事件标注（annotations）
+- Continuous time-series trends, multi-metric line comparisons, and event markers (annotations)
 
 | Alternative | When to Choose It Instead |
 | --- | --- |
-| [AreaChart (面积图)](/llms/components/area-chart.md) | 强调总量规模或需要堆叠面积展示占比构成 |
-| [BarChart (柱状图)](/llms/components/bar-chart.md) | 横轴是离散分类而非连续时间 |
-| [SparkChart (迷你图)](/llms/components/spark-chart.md) | KPI 卡片内无坐标轴的极简趋势缩略线 |
+| [AreaChart](/llms/components/area-chart.md) | Emphasizing cumulative volume or stacked part-to-whole trends |
+| [BarChart](/llms/components/bar-chart.md) | Discrete categories rather than continuous time |
+| [SparkChart](/llms/components/spark-chart.md) | Minimal axis-free trend sparkline inside KPI cards |
 
 ## Keyboard & Reduced Motion
 
 | Key | Action |
 | --- | --- |
-| `← / →` | 按数据点依次读取并播报 |
-| `Home / End` | 跳到首尾数据点 |
-| `Esc` | 清除当前读取焦点 |
+| `← / →` | Step through and announce data points |
+| `Home / End` | Jump to the first or last data point |
+| `Esc` | Clear active reading focus |
 
-- **Reduced Motion**: useChartAnimate 在系统减动效时关闭 Recharts 过渡动画
+- **Reduced Motion**: useChartAnimate disables Recharts transitions when reduced motion is enabled
 
 ## API Reference
 
@@ -53,11 +53,11 @@ Extends: `Omit<React.ComponentProps<'div'>, 'children'>`
 | `showYAxis?` | `boolean` | `false` | — |
 | `showTooltip?` | `boolean` | `true` | — |
 | `showLegend?` | `boolean` | `false` | — |
-| `interactiveLegend?` | `boolean` | `true` | 点图例显示 / 隐藏序列 |
+| `interactiveLegend?` | `boolean` | `true` | Click legend items to show / hide series |
 | `showDots?` | `boolean` | `false` | — |
 | `connectNulls?` | `boolean` | `true` | — |
 | `referenceLine?` | `{ y: number; label?: string; color?: string }` | — | — |
-| `annotations?` | `{ x: string \| number; label?: string; hue?: Hue; color?: string }[]` | — | 竖向事件标注线（如版本发布、上次访问、预测起点） |
+| `annotations?` | `{ x: string \| number; label?: string; hue?: Hue; color?: string }[]` | — | Vertical event marker lines (e.g. release, last visit, forecast start) |
 | `xAxisTicks?` | `(string \| number)[]` | — | — |
 | `xTickFormatter?` | `(value: unknown) => string` | — | — |
 | `yTickFormatter?` | `(value: unknown) => string` | — | — |
@@ -67,7 +67,7 @@ Extends: `Omit<React.ComponentProps<'div'>, 'children'>`
 | `yAxisWidth?` | `number \| 'auto'` | `'auto'` | — |
 | `margin?` | `{ top?: number; right?: number; bottom?: number; left?: number }` | — | — |
 | `animate?` | `boolean` | `true` | — |
-| `children?` | `React.ReactNode` | — | 追加到 Recharts 图表里的元素，如 ReferenceArea、自定义的 ChartTooltip |
+| `children?` | `React.ReactNode` | — | Elements appended inside the Recharts chart, e.g. ReferenceArea or a custom ChartTooltip |
 
 ### Supporting Types
 
@@ -126,12 +126,12 @@ export interface LineChartProps extends Omit<React.ComponentProps<'div'>, 'child
   showYAxis?: boolean
   showTooltip?: boolean
   showLegend?: boolean
-  /** 点图例显示 / 隐藏序列 */
+  /** Click legend items to show / hide series */
   interactiveLegend?: boolean
   showDots?: boolean
   connectNulls?: boolean
   referenceLine?: { y: number; label?: string; color?: string }
-  /** 竖向事件标注线（如版本发布、上次访问、预测起点） */
+  /** Vertical event marker lines (e.g. release, last visit, forecast start) */
   annotations?: { x: string | number; label?: string; hue?: Hue; color?: string }[]
   xAxisTicks?: (string | number)[]
   xTickFormatter?: (value: unknown) => string
@@ -142,7 +142,7 @@ export interface LineChartProps extends Omit<React.ComponentProps<'div'>, 'child
   yAxisWidth?: number | 'auto'
   margin?: { top?: number; right?: number; bottom?: number; left?: number }
   animate?: boolean
-  /** 追加到 Recharts 图表里的元素，如 ReferenceArea、自定义的 ChartTooltip */
+  /** Elements appended inside the Recharts chart, e.g. ReferenceArea or a custom ChartTooltip */
   children?: React.ReactNode
 }
 

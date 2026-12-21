@@ -37,19 +37,19 @@ export interface SocialPlatformMeta {
   hue: Hue
   category: SocialPlatformCategory
   defaultMetricLabel: string
-  /** 默认交互动词，如 关注 / 订阅 / Star / 加入 */
+  /** Default action verb, e.g. Follow / Subscribe / Star / Join */
   defaultActionLabel: string
-  /** 已完成态动词，如 已关注 / 已订阅 / 已 Star / 已加入 */
+  /** Completed-state verb, e.g. Following / Subscribed / Starred / Joined */
   defaultActiveActionLabel: string
-  /** 关联的 Simple Icons 官方 slug（保存在 registry/glaze/assets/simple-icons/*.svg） */
+  /** Official Simple Icons slug (stored in registry/glaze/assets/simple-icons/*.svg) */
   simpleIcon?: SimpleIconSlug
-  /** 品牌徽章官方主色（优先取 Simple Icons 官方 hex） */
+  /** Official brand badge color (Simple Icons official hex preferred) */
   brandBg: string
-  /** 品牌徽章前景色（依据背景亮度自动对比） */
+  /** Brand badge foreground color (contrast picked from background luminance) */
   brandFg: string
-  /** 品牌徽章形态 */
+  /** Brand badge style */
   badgeShape: SocialBadgeShape
-  /** 平台图标组件（优先渲染 Simple Icons 官方 SVG） */
+  /** Platform icon component (renders the official Simple Icons SVG when available) */
   Icon: SocialPlatformIconComponent
 }
 
@@ -345,9 +345,9 @@ export function getSocialPlatform(platform: SocialPlatformId = 'custom'): Social
 export interface SocialPlatformBadgeProps {
   platform: SocialPlatformId
   size?: 'xs' | 'sm' | 'md' | 'lg'
-  /** brand: 官方 Simple Icons 品牌色底 | soft: 柔彩低饱和底 | glass: 深色卡片毛玻璃 */
+  /** brand: official Simple Icons brand color background | soft: low-saturation pastel background | glass: frosted glass on dark cards */
   variant?: 'brand' | 'soft' | 'glass'
-  /** 自定义图标覆盖 */
+  /** Custom icon override */
   icon?: React.ReactNode
   className?: string
 }

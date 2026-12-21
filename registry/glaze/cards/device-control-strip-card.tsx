@@ -5,26 +5,26 @@ import { Tile, type CardTileProps } from '@/components/ui/tile'
 import { alpha, glass, HUE_PALETTES, TILE_THEMES, type Hue } from '@/lib/tokens'
 
 export interface DeviceControlItem {
-  /** 设备唯一标识 */
+  /** Unique device ID */
   id: string
-  /** 设备名称 */
+  /** Device name */
   label: string
-  /** 开启态说明，如 `暖光 2700K` */
+  /** Caption when on, e.g. `Warm 2700K` */
   description?: string
-  /** 关闭态说明（默认 `已关闭`） */
+  /** Caption when off (defaults to "Off" in Chinese) */
   offLabel?: string
-  /** 开关色系 */
+  /** Switch hue */
   hue: Hue
-  /** 默认是否开启 */
+  /** Whether it is on by default */
   defaultChecked: boolean
 }
 
 export interface DeviceControlStripCardProps extends CardTileProps {
-  /** 卡片标题 */
+  /** Card title */
   title: string
-  /** 智能设备开关列表（最多展示 3 项） */
+  /** Smart device switches (shows up to 3) */
   devices: DeviceControlItem[]
-  /** 设备开关状态变更回调 */
+  /** Called when a device switch changes */
   onCheckedChange?: (id: string, checked: boolean) => void
 }
 

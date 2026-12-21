@@ -2,8 +2,8 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "event-timeline-card",
   "type": "registry:component",
-  "title": "T2 事件时间线 (EventTimelineCard)",
-  "description": "事件时间线（T2 · 尺寸 T）— 时间戳 · 状态点 · 事件描述",
+  "title": "T2 Event Timeline (EventTimelineCard)",
+  "description": "Event Timeline (T2 · size T) — Timestamps · status dots · event descriptions",
   "dependencies": [
     "cn"
   ],

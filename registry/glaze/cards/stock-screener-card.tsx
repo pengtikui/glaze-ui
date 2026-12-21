@@ -37,9 +37,9 @@ export interface ScreenerStock {
   price: number
   /** Signed percentage change (e.g. `2.35` → `+2.35%`). */
   changePct: number
-  /** Pre-formatted volume, e.g. `3.28万手`. */
+  /** Pre-formatted volume, e.g. `32.8K lots`. */
   volume: string
-  /** Pre-formatted market cap, e.g. `2.12万亿`. */
+  /** Pre-formatted market cap, e.g. `2.12T`. */
   marketCap: string
   /** Price / earnings ratio; `null` renders a dash (loss-making). */
   pe: number | null

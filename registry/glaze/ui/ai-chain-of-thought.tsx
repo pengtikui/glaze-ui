@@ -48,7 +48,7 @@ export function AiChainOfThought({
 
 export interface AiChainOfThoughtHeaderProps
   extends React.ComponentProps<typeof BaseCollapsible.Trigger> {
-  /** 标题右侧的标签，如步骤数 */
+  /** Tag to the right of the title, e.g. the step count */
   badge?: React.ReactNode
 }
 

@@ -5,24 +5,24 @@ import { Tile, type CardTileProps } from '@/components/ui/tile'
 import { alpha, glass, HUE_PALETTES, TILE_THEMES, type Hue } from '@/lib/tokens'
 
 export interface ResourceAllocationTeam {
-  /** 团队或部门名称 */
+  /** Team or department name */
   name: string
-  /** 配额占比（0–100） */
+  /** Quota share (0–100) */
   share: number
-  /** 色系 */
+  /** Hue */
   hue: Hue
-  /** 成员头像缩写列表 */
+  /** Member avatar initials */
   members: string[]
-  /** 配额说明，如 `128 vCPU` */
+  /** Quota description, e.g. `128 vCPU` */
   quota: string
 }
 
 export interface ResourceAllocationCardProps extends CardTileProps {
-  /** 卡片标题 */
+  /** Card title */
   title: string
-  /** 右侧辅助说明 */
+  /** Helper text on the right */
   subtitle?: string
-  /** 团队配额列表 */
+  /** Team quotas */
   teams: ResourceAllocationTeam[]
 }
 

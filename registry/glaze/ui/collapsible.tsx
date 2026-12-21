@@ -16,7 +16,7 @@ export function Collapsible({
   )
 }
 
-/** 标题行，右侧带展开箭头。 */
+/** Header row with an expand chevron on the right. */
 export function CollapsibleTrigger({
   className,
   children,
@@ -41,7 +41,7 @@ export function CollapsibleTrigger({
   )
 }
 
-/** 展开的内容。`className` 加在内层内容上，改间距直接写 `pt-*`。 */
+/** Expanded content. `className` goes on the inner content, so set spacing with `pt-*` directly. */
 export function CollapsibleContent({
   className,
   children,

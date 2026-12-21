@@ -7,9 +7,9 @@ export type SkeletonVariant = 'pulse' | 'shimmer'
 export type SkeletonShape = 'pill' | 'box' | 'circle' | 'tile'
 
 export interface SkeletonProps extends React.ComponentProps<'div'> {
-  /** 动效方式：pulse 呼吸闪烁，shimmer 扫光 */
+  /** Animation: pulse fades in and out, shimmer sweeps a highlight */
   variant?: SkeletonVariant
-  /** 形状圆角：pill 胶囊、box 内圆角、circle 正圆、tile 卡片圆角 */
+  /** Corner shape: pill, box inner radius, circle, tile card radius */
   shape?: SkeletonShape
 }
 
@@ -54,13 +54,13 @@ export function Skeleton({
 }
 
 export interface SkeletonTextProps extends React.ComponentProps<'div'> {
-  /** 占位行数 */
+  /** Number of placeholder lines */
   lines?: number
-  /** 动效方式 */
+  /** Animation */
   variant?: SkeletonVariant
 }
 
-/** 多行文字骨架占位，最后一行自动缩短。 */
+/** Multi-line text skeleton; the last line is shorter. */
 export function SkeletonText({
   lines = 3,
   variant = 'pulse',

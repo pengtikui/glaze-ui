@@ -1,6 +1,6 @@
-# Collapsible (折叠区)
+# Collapsible
 
-> 单个可以展开收起的区域。
+> Single expandable and collapsible content section.
 
 ## Installation (shadcn CLI)
 
@@ -17,19 +17,19 @@ npx shadcn@latest add @glaze/collapsible
 
 ## When to Use & Alternatives
 
-- 单个「高级设置」「更多筛选」「展开详情」的局部显隐控制
+- Single show/hide disclosure such as "Advanced settings", "More filters", or "Show details"
 
 | Alternative | When to Choose It Instead |
 | --- | --- |
-| [Accordion (折叠面板)](/llms/components/accordion.md) | 多组平级折叠项需要统一编排或手风琴互斥 |
+| [Accordion](/llms/components/accordion.md) | Multiple peer collapsible sections coordinated together |
 
 ## Keyboard & Reduced Motion
 
 | Key | Action |
 | --- | --- |
-| `Enter / Space` | 切换展开 / 收起状态 |
+| `Enter / Space` | Toggle expanded / collapsed state |
 
-- **Reduced Motion**: 系统开启减动效时自动取消过渡与脉冲动画
+- **Reduced Motion**: Automatically disables transitions and pulse animations when reduced motion is enabled
 
 ## API Reference
 
@@ -55,8 +55,8 @@ Inherits standard Base UI / HTML element props.
 
 | Attribute | Description |
 | --- | --- |
-| `data-open` | 处于展开态 |
-| `data-panel-open` | 触发器关联面板已展开 |
+| `data-open` | Present when expanded |
+| `data-panel-open` | Present on the trigger when the panel is expanded |
 
 ### CSS Variables
 
@@ -83,7 +83,7 @@ export function Collapsible({
   )
 }
 
-/** 标题行，右侧带展开箭头。 */
+/** Header row with an expand chevron on the right. */
 export function CollapsibleTrigger({
   className,
   children,
@@ -108,7 +108,7 @@ export function CollapsibleTrigger({
   )
 }
 
-/** 展开的内容。`className` 加在内层内容上，改间距直接写 `pt-*`。 */
+/** Expanded content. `className` goes on the inner content, so set spacing with `pt-*` directly. */
 export function CollapsibleContent({
   className,
   children,

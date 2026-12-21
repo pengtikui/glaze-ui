@@ -6,7 +6,7 @@ import { PRESS_CLASS } from '@/lib/motion'
 
 export interface DrawerProps extends React.ComponentProps<typeof BaseDrawer.Root> {}
 
-/** 根组件，`swipeDirection` 决定滑出方向，默认从右侧。 */
+/** Root; `swipeDirection` sets the slide direction, from the right by default. */
 export function Drawer(props: DrawerProps) {
   return <BaseDrawer.Root swipeDirection="right" {...props} />
 }
@@ -37,11 +37,11 @@ export function DrawerOverlay({
 }
 
 export interface DrawerContentProps extends React.ComponentProps<typeof BaseDrawer.Popup> {
-  /** 右上角的关闭按钮 */
+  /** Close button in the top-right corner */
   showCloseButton?: boolean
 }
 
-/** 面板本身。位置和默认尺寸由 `glaze-drawer-popup` 按滑出方向给出，`className` 可以直接覆盖。 */
+/** The panel. Position and default size come from `glaze-drawer-popup` per slide direction; `className` can override them directly. */
 export function DrawerContent({
   className,
   children,
@@ -119,7 +119,7 @@ export function DrawerDescription({
   )
 }
 
-/** 可滚动的正文区，在这里拖动不会触发滑动关闭。 */
+/** Scrollable body; dragging here doesn't trigger swipe-to-close. */
 export function DrawerBody({
   className,
   ...props

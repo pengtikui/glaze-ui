@@ -13,17 +13,17 @@ import {
 } from '@/lib/topology'
 
 export interface TopologyGroupSurfaceProps extends React.ComponentProps<'div'> {
-  /** 分组类型，决定默认颜色和标签 */
+  /** Group type; sets the default color and label */
   kind?: TopologyGroupKind
-  /** 颜色，默认取分组类型的颜色 */
+  /** Color; defaults to the group type's color */
   hue?: Hue
-  /** 区域汇总状态，降级和故障时改用橙色、红色 */
+  /** Aggregate status of the area; switches to orange or red when degraded or down */
   status?: Status
-  /** 选中 */
+  /** Selected */
   selected?: boolean
-  /** 链路追踪或筛选时弱化 */
+  /** Dimmed during path tracing or filtering */
   dimmed?: boolean
-  /** 已收起：只剩标题栏 */
+  /** Collapsed: only the header remains */
   collapsed?: boolean
 }
 
@@ -31,7 +31,7 @@ type CSSVars = React.CSSProperties & Record<`--${string}`, string | undefined>
 
 interface TopologyGroupContextValue {
   kind: TopologyGroupKind
-  /** 已按状态换算过的颜色 */
+  /** Color already adjusted for status */
   hue: Hue
   status: Status
   collapsed: boolean
@@ -45,8 +45,8 @@ const TopologyGroupContext = React.createContext<TopologyGroupContextValue>({
 })
 
 /**
- * 分组区域外壳（VPC、可用区、子网、VLAN、机柜）。
- * 底色、描边和文字色走 `--topology-group-*` 变量，`className` 可以直接覆盖。
+ * Group area shell (VPC, availability zone, subnet, VLAN, rack).
+ * Background, border and text color use the `--topology-group-*` variables; `className` overrides them directly.
  */
 export function TopologyGroupSurface({
   kind = 'zone',
@@ -113,7 +113,7 @@ export function TopologyGroupHeader({ className, ...props }: React.ComponentProp
     <div
       data-slot="topology-group-header"
       className={cn(
-        // 窄分组排两行：类型和标题一行，说明和状态一行；::after 是强制换行的占位
+        // Narrow groups use two rows: type and title on one, description and status on the other; ::after is a forced line-break placeholder
         "flex flex-wrap items-center gap-x-2 gap-y-0.5 px-4 pt-3 pb-2 after:order-3 after:basis-full after:content-[''] @[380px]/topology-group:after:hidden",
         className,
       )}
@@ -122,7 +122,7 @@ export function TopologyGroupHeader({ className, ...props }: React.ComponentProp
   )
 }
 
-/** 收起或展开分组的按钮，放在标题栏最前面；图标按分组的 `collapsed` 切换。 */
+/** Button that collapses or expands the group, placed first in the header; the icon follows the group's `collapsed`. */
 export function TopologyGroupCollapseTrigger({
   className,
   children,
@@ -147,7 +147,7 @@ export function TopologyGroupCollapseTrigger({
   )
 }
 
-/** 分组类型标签；不传 children 时显示类型名（如「VPC」「可用区」）。 */
+/** Group type tag; shows the type name (e.g. "VPC", "Availability zone", Chinese labels) when children is omitted. */
 export function TopologyGroupBadge({
   className,
   children,
@@ -194,7 +194,7 @@ export function TopologyGroupDescription({ className, ...props }: React.Componen
   )
 }
 
-/** 状态胶囊，靠右对齐；不传 children 时按状态显示「正常 / 部分降级 / 故障」。 */
+/** Status pill, right-aligned; shows a Chinese "Healthy / Partially degraded / Down" label by status when children is omitted. */
 export function TopologyGroupSummary({
   className,
   style,
@@ -220,7 +220,7 @@ export function TopologyGroupSummary({
   )
 }
 
-/** 分组内放节点或其它内容的区域。 */
+/** Area inside the group for nodes or other content. */
 export function TopologyGroupContent({ className, ...props }: React.ComponentProps<'div'>) {
   return (
     <div data-slot="topology-group-content" className={cn('px-4 pb-4', className)} {...props} />
@@ -232,8 +232,8 @@ export type TopologyGroupProps = NodeProps<TopologyGroupItem>
 const HIDDEN_HANDLE_CLASS = '!pointer-events-none !h-px !w-px !min-h-0 !min-w-0 !border-0 opacity-0'
 
 /**
- * 注册为 `topologyGroup` 的 React Flow 分组节点，按 `data` 渲染。
- * 收起后只剩标题栏，进出分组的连线会改接到分组上。
+ * React Flow group node registered as `topologyGroup`, rendered from `data`.
+ * When collapsed only the header remains, and edges into or out of the group reconnect to the group.
  */
 export const TopologyGroup = React.memo(function TopologyGroup({
   id,
@@ -255,7 +255,7 @@ export const TopologyGroup = React.memo(function TopologyGroup({
   const collapsed = collapsedGroupIds.has(id)
   const members = groupSummaries.get(id)
   const statusOverride = nodeStatusOverrides.get(id)
-  // 收起后看不到里面的节点，分组状态要反映最严重的那个
+  // Nodes inside aren't visible when collapsed, so the group status reflects the most severe one
   const memberStatus: Status | undefined =
     collapsed && members
       ? members.error > 0

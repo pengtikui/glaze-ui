@@ -23,7 +23,7 @@ export interface TreemapNode {
 
 export interface TreemapChartProps extends Omit<React.ComponentProps<'div'>, 'children'> {
   data: readonly TreemapNode[]
-  /** 数值键名，默认 size */
+  /** Value key, defaults to size */
   dataKey?: string
   tone?: TileTone
   showTooltip?: boolean

@@ -1,6 +1,6 @@
-# AiSources (引用来源)
+# AiSources
 
-> AI 回答的参考来源列表和行内角标。
+> Reference source list and inline citation badges for AI answers.
 
 ## Installation (shadcn CLI)
 
@@ -16,11 +16,11 @@ npx shadcn@latest add @glaze/ai-sources
 
 ## When to Use & Alternatives
 
-- RAG 或联网搜索回答中的行内角标引用与底部来源列表
+- Inline citation badges and footer source lists for RAG or web-search answers
 
 | Alternative | When to Choose It Instead |
 | --- | --- |
-| [PreviewCard (悬停预览)](/llms/components/preview-card.md) | 通用页面链接的悬停预览卡片 |
+| [PreviewCard](/llms/components/preview-card.md) | General hover preview card for standard links |
 
 ## API Reference
 
@@ -36,7 +36,7 @@ Extends: `React.ComponentProps<typeof BaseCollapsible.Trigger>`
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
-| `count?` | `number` | — | 来源数量；不传 children 时显示为「N 个来源」 |
+| `count?` | `number` | — | Number of sources; shown as a Chinese "N sources" label when children is omitted |
 
 ### AiSourcesContent
 
@@ -51,9 +51,9 @@ Extends: `Omit<React.ComponentProps<'a'>, 'title' | 'children'>`
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
 | `title` | `React.ReactNode` | — | — |
-| `domain?` | `string` | — | 不传时取 href 的域名 |
+| `domain?` | `string` | — | Defaults to the domain of href |
 | `snippet?` | `React.ReactNode` | — | — |
-| `score?` | `number` | — | 相关度，0–1 |
+| `score?` | `number` | — | Relevance, 0–1 |
 | `hue?` | `Hue` | `'sky'` | — |
 
 ### AiInlineCitation
@@ -62,9 +62,9 @@ Extends: `Omit<React.ComponentProps<'a'>, 'title' | 'children'>`
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
-| `index` | `number \| string` | — | 角标文字，如 `1` |
+| `index` | `number \| string` | — | Badge text, e.g. `1` |
 | `title` | `React.ReactNode` | — | — |
-| `domain?` | `string` | — | 不传时取 href 的域名 |
+| `domain?` | `string` | — | Defaults to the domain of href |
 | `snippet?` | `React.ReactNode` | — | — |
 | `hue?` | `Hue` | `'periwinkle'` | — |
 
@@ -86,7 +86,7 @@ Extends: `Omit<React.ComponentProps<'a'>, 'title' | 'children'>`
 
 | Attribute | Description |
 | --- | --- |
-| `data-panel-open` | 引用来源列表已展开 |
+| `data-panel-open` | Present when the sources list is expanded |
 
 ### CSS Variables
 
@@ -152,7 +152,7 @@ export function AiSources({ className, ...props }: AiSourcesProps) {
 
 export interface AiSourcesTriggerProps
   extends React.ComponentProps<typeof BaseCollapsible.Trigger> {
-  /** 来源数量；不传 children 时显示为「N 个来源」 */
+  /** Number of sources; shown as a Chinese "N sources" label when children is omitted */
   count?: number
 }
 
@@ -198,10 +198,10 @@ export function AiSourcesContent({
 
 export interface AiSourceItemProps extends Omit<React.ComponentProps<'a'>, 'title' | 'children'> {
   title: React.ReactNode
-  /** 不传时取 href 的域名 */
+  /** Defaults to the domain of href */
   domain?: string
   snippet?: React.ReactNode
-  /** 相关度，0–1 */
+  /** Relevance, 0–1 */
   score?: number
   hue?: Hue
 }
@@ -268,16 +268,16 @@ export function AiSourceItem({
 
 export interface AiInlineCitationProps
   extends Omit<React.ComponentProps<'a'>, 'title' | 'children'> {
-  /** 角标文字，如 `1` */
+  /** Badge text, e.g. `1` */
   index: number | string
   title: React.ReactNode
-  /** 不传时取 href 的域名 */
+  /** Defaults to the domain of href */
   domain?: string
   snippet?: React.ReactNode
   hue?: Hue
 }
 
-/** 正文里的引用角标，悬停显示来源。`className` 加在角标上。 */
+/** Inline citation badge in body text; shows the source on hover. `className` goes on the badge. */
 export function AiInlineCitation({
   index,
   title,

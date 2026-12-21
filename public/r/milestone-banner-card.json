@@ -2,8 +2,8 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "milestone-banner-card",
   "type": "registry:component",
-  "title": "W21 里程碑 (MilestoneBannerCard)",
-  "description": "里程碑（W21 · 尺寸 W）— 版本号 · 进度条 · 负责人头像",
+  "title": "W21 Milestone (MilestoneBannerCard)",
+  "description": "Milestone (W21 · size W) — Version tag · progress bar · owner avatars",
   "dependencies": [
     "cn"
   ],

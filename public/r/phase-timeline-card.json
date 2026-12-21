@@ -2,8 +2,8 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "phase-timeline-card",
   "type": "registry:component",
-  "title": "F3 阶段时间轴 (PhaseTimelineCard)",
-  "description": "阶段时间轴（F3 · 尺寸 F）— 横向里程碑节点连线",
+  "title": "F3 Phase Timeline (PhaseTimelineCard)",
+  "description": "Phase Timeline (F3 · size F) — Horizontal milestone nodes with connecting track",
   "dependencies": [
     "cn"
   ],

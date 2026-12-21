@@ -19,7 +19,7 @@ export function Toolbar({
   )
 }
 
-/** 工具栏按钮。按下态读 `aria-pressed` / `data-pressed`，可配合 `render={<Toggle />}` 做开关按钮。 */
+/** Toolbar button. Pressed state reads `aria-pressed` / `data-pressed`; use with `render={<Toggle />}` for toggle buttons. */
 export function ToolbarButton({
   className,
   ...props

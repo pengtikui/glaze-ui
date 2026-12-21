@@ -1,6 +1,6 @@
-# Toast (通知)
+# Toast
 
-> 屏幕角落弹出的通知，多条自动堆叠。
+> Corner notification overlay with automatic stacking.
 
 ## Installation (shadcn CLI)
 
@@ -17,20 +17,20 @@ npx shadcn@latest add @glaze/toast
 
 ## When to Use & Alternatives
 
-- 操作完成后的轻量异步反馈（已保存、已发送、已复制、撤回动作），几秒后自动消失
+- Lightweight transient feedback after an action (saved, sent, copied, undo) that auto-dismisses
 
 | Alternative | When to Choose It Instead |
 | --- | --- |
-| [Alert (提示横幅)](/llms/components/alert.md) | 需要持续停留在页面内容中让用户阅读或处理 |
-| [AlertDialog (确认对话框)](/llms/components/alert-dialog.md) | 必须阻断流程并等待用户确认 |
+| [Alert](/llms/components/alert.md) | Persistent page-level messages that stay visible until resolved |
+| [AlertDialog](/llms/components/alert-dialog.md) | Blocking confirmation required before proceeding |
 
 ## Keyboard & Reduced Motion
 
 | Key | Action |
 | --- | --- |
-| `Esc` | 关闭当前聚焦的通知 |
+| `Esc` | Dismiss the focused toast |
 
-- **Reduced Motion**: 系统开启减动效时自动取消过渡与脉冲动画
+- **Reduced Motion**: Automatically disables transitions and pulse animations when reduced motion is enabled
 
 ## API Reference
 
@@ -43,22 +43,22 @@ Inherits standard Base UI / HTML element props.
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
 | `children?` | `React.ReactNode` | — | — |
-| `position?` | `ToastPosition` | `'bottom-right'` | 通知视口停靠位置；同时决定入场方向、堆叠方向与默认滑动关闭方向。 @default 'bottom-right' |
-| `limit?` | `number` | `4` | 同时可见的最大通知数，超出的旧通知会标记 `data-limited` 并淡出。 @default 4 |
-| `timeout?` | `number` | `4200` | 默认自动关闭时长（ms），`0` 表示不自动关闭。 @default 4200 |
-| `swipeDirection?` | `ToastSwipeDirection \| ToastSwipeDirection[]` | — | 自定义滑动关闭方向，默认根据 `position` 推导（如 `top-right` → `['up', 'right']`）。 |
-| `toastManager?` | `GlobalToaster` | — | `createToaster()` 创建的全局通知器，用于在组件外部触发通知 |
-| `className?` | `string` | — | 加在通知视口上 |
+| `position?` | `ToastPosition` | `'bottom-right'` | Docking position of the toast viewport; also sets the enter direction, stacking direction and default swipe-to-close direction. @default 'bottom-right' |
+| `limit?` | `number` | `4` | Max number of visible toasts; older ones beyond that get `data-limited` and fade out. @default 4 |
+| `timeout?` | `number` | `4200` | Default auto-close duration (ms); `0` disables auto-close. @default 4200 |
+| `swipeDirection?` | `ToastSwipeDirection \| ToastSwipeDirection[]` | — | Custom swipe-to-close directions; derived from `position` by default (e.g. `top-right` → `['up', 'right']`). |
+| `toastManager?` | `GlobalToaster` | — | Global toaster created by `createToaster()`, for triggering toasts outside components |
+| `className?` | `string` | — | Goes on the toast viewport |
 
 ### AnchoredToastProvider
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
 | `children?` | `React.ReactNode` | — | — |
-| `limit?` | `number` | `3` | 同时可见的最大锚定通知数。 @default 3 |
-| `timeout?` | `number` | `2600` | 锚定通知默认自动关闭时长（ms），`0` 表示不自动关闭。 @default 2600 |
-| `toastManager?` | `GlobalToaster` | — | `createToaster()` 创建的独立锚定通知器 |
-| `className?` | `string` | — | 加在锚定通知视口上 |
+| `limit?` | `number` | `3` | Max number of visible anchored toasts. @default 3 |
+| `timeout?` | `number` | `2600` | Default auto-close duration of anchored toasts (ms); `0` disables auto-close. @default 2600 |
+| `toastManager?` | `GlobalToaster` | — | Standalone anchored toaster created by `createToaster()` |
+| `className?` | `string` | — | Goes on the anchored toast viewport |
 
 ### createToaster
 
@@ -137,14 +137,14 @@ Inherits standard Base UI / HTML element props.
 
 | Attribute | Description |
 | --- | --- |
-| `data-position` | 视口停靠位置（top/bottom × left/center/right） |
-| `data-status` | 当前通知语义状态（normal / warning / error / info / disabled / loading） |
-| `data-bump` | 重复触发同一 ID 或状态更新时的缩放提醒动效标记（a / b） |
-| `data-expanded` | 通知堆叠处于展开态 |
-| `data-behind` | 处于非最前方的折叠内容 |
-| `data-swiping` | 正在滑动关闭 |
-| `data-swipe-direction` | 滑动关闭方向（up / down / left / right） |
-| `data-limited` | 超出最大显示数量被隐藏 |
+| `data-position` | Viewport anchor position (top/bottom × left/center/right) |
+| `data-status` | Semantic toast status (normal / warning / error / info / disabled / loading) |
+| `data-bump` | Scale-pulse animation marker on repeated ID trigger or status update (a / b) |
+| `data-expanded` | Present when the toast stack is expanded |
+| `data-behind` | Present on collapsed items behind the front toast |
+| `data-swiping` | Present while swiping to dismiss |
+| `data-swipe-direction` | Swipe dismiss direction (up / down / left / right) |
+| `data-limited` | Present when hidden beyond the visible stack limit |
 
 ### CSS Variables
 
@@ -179,7 +179,7 @@ import { cn } from 'cn'
 import { SEMANTIC_TOKENS, type Status } from '@/lib/tokens'
 import { PRESS_CLASS } from '@/lib/motion'
 
-/** 通知视口在屏幕中的 6 个停靠位置（遵循 Base UI「Custom position」范式，通过 `data-position` 驱动 CSS）。 */
+/** The 6 docking positions of the toast viewport on screen (follows Base UI's "Custom position" pattern, CSS driven by `data-position`). */
 export type ToastPosition =
   | 'top-left'
   | 'top-center'
@@ -190,20 +190,20 @@ export type ToastPosition =
 
 export type ToastSwipeDirection = 'up' | 'down' | 'left' | 'right'
 
-/** 锚定通知相对于锚点元素的停靠方位 */
+/** Side of the anchored toast relative to its anchor element */
 export type ToastAnchorSide = 'top' | 'bottom' | 'left' | 'right'
 
-/** 锚定通知相对于锚点元素的对齐方式 */
+/** Alignment of the anchored toast relative to its anchor element */
 export type ToastAnchorAlign = 'start' | 'center' | 'end'
 
-/** 5 种语义状态 + `loading`（加载中：显示旋转图标且暂停自动关闭计时）。 */
+/** 5 semantic statuses + `loading` (shows a spinner and pauses the auto-close timer). */
 export type ToastStatus = Status | 'loading'
 
 export interface ToastData {
   status?: ToastStatus
-  /** 点击操作按钮后是否自动关闭该通知，默认 `true` */
+  /** Whether clicking the action button closes the toast, `true` by default */
   closeOnAction?: boolean
-  /** 加在这条通知的根元素上 */
+  /** Goes on this toast's root element */
   className?: string
 }
 
@@ -282,25 +282,25 @@ function useIsViewportOwner(manager?: ToastManager<any>) {
 export interface ToastProviderProps {
   children?: React.ReactNode
   /**
-   * 通知视口停靠位置；同时决定入场方向、堆叠方向与默认滑动关闭方向。
+   * Docking position of the toast viewport; also sets the enter direction, stacking direction and default swipe-to-close direction.
    * @default 'bottom-right'
    */
   position?: ToastPosition
   /**
-   * 同时可见的最大通知数，超出的旧通知会标记 `data-limited` 并淡出。
+   * Max number of visible toasts; older ones beyond that get `data-limited` and fade out.
    * @default 4
    */
   limit?: number
   /**
-   * 默认自动关闭时长（ms），`0` 表示不自动关闭。
+   * Default auto-close duration (ms); `0` disables auto-close.
    * @default 4200
    */
   timeout?: number
-  /** 自定义滑动关闭方向，默认根据 `position` 推导（如 `top-right` → `['up', 'right']`）。 */
+  /** Custom swipe-to-close directions; derived from `position` by default (e.g. `top-right` → `['up', 'right']`). */
   swipeDirection?: ToastSwipeDirection | ToastSwipeDirection[]
-  /** `createToaster()` 创建的全局通知器，用于在组件外部触发通知 */
+  /** Global toaster created by `createToaster()`, for triggering toasts outside components */
   toastManager?: GlobalToaster
-  /** 加在通知视口上 */
+  /** Goes on the toast viewport */
   className?: string
 }
 
@@ -347,24 +347,24 @@ export function ToastProvider({
 export interface AnchoredToastProviderProps {
   children?: React.ReactNode
   /**
-   * 同时可见的最大锚定通知数。
+   * Max number of visible anchored toasts.
    * @default 3
    */
   limit?: number
   /**
-   * 锚定通知默认自动关闭时长（ms），`0` 表示不自动关闭。
+   * Default auto-close duration of anchored toasts (ms); `0` disables auto-close.
    * @default 2600
    */
   timeout?: number
-  /** `createToaster()` 创建的独立锚定通知器 */
+  /** Standalone anchored toaster created by `createToaster()` */
   toastManager?: GlobalToaster
-  /** 加在锚定通知视口上 */
+  /** Goes on the anchored toast viewport */
   className?: string
 }
 
 /**
- * 独立的锚定通知 Provider（遵循 Base UI Anchored Toasts 规范，基于 `Toast.Positioner`）。
- * `<ToastProvider>` 已内置一份默认实例，通常直接使用 `useAnchoredToast()` 即可；如需自定义超时、上限或全局实例，可单独挂载本组件。
+ * Standalone anchored toast provider (follows Base UI Anchored Toasts, built on `Toast.Positioner`).
+ * `<ToastProvider>` already includes a default instance, so usually just use `useAnchoredToast()`; mount this separately for a custom timeout, limit or global instance.
  */
 export function AnchoredToastProvider({
   children,
@@ -609,52 +609,52 @@ function AnchoredToastViewport({ className }: { className?: string }) {
 }
 
 export interface NotifyOptions {
-  /** 通知标题 */
+  /** Toast title */
   title: React.ReactNode
-  /** 加在这条通知的根元素上 */
+  /** Goes on this toast's root element */
   className?: string
-  /** 通知描述，支持任意 ReactNode */
+  /** Toast description; any ReactNode */
   description?: React.ReactNode
   /**
-   * 语义状态；`loading` 会显示旋转图标并暂停自动关闭，直到被 `update` 为其它状态。
+   * Semantic status; `loading` shows a spinner and pauses auto-close until it is `update`d to another status.
    * @default 'info'
    */
   status?: ToastStatus
-  /** 自定义 ID：使用已存在的 ID 会原地更新该通知、重置计时并触发缩放提醒动效（去重 / upsert）。 */
+  /** Custom ID: an existing ID updates that toast in place, resets its timer and plays a scale nudge (dedupe / upsert). */
   id?: string
-  /** 本条通知的自动关闭时长（ms），`0` 表示常驻直到手动关闭；默认继承 `ToastProvider.timeout`。 */
+  /** Auto-close duration of this toast (ms); `0` keeps it until closed manually; inherits `ToastProvider.timeout` by default. */
   timeout?: number
   /**
-   * 读屏播报优先级：`low` 礼貌播报（polite），`high` 立即打断播报（assertive）。
+   * Screen reader priority: `low` announces politely (polite), `high` interrupts immediately (assertive).
    * @default 'low'
    */
   priority?: 'low' | 'high'
-  /** 操作按钮文案（如「撤销」） */
+  /** Action button label (e.g. "Undo") */
   actionLabel?: React.ReactNode
-  /** 点击操作按钮的回调 */
+  /** Called when the action button is clicked */
   onAction?: () => void
   /**
-   * 点击操作按钮后是否自动关闭本条通知。
+   * Whether clicking the action button closes this toast.
    * @default true
    */
   closeOnAction?: boolean
-  /** 通知开始关闭时触发（自动超时、手动关闭、滑动关闭均会触发） */
+  /** Fired when the toast starts closing (auto timeout, manual close and swipe-to-close all fire it) */
   onClose?: () => void
-  /** 通知退场动画结束、从列表中移除后触发 */
+  /** Fired after the exit animation ends and the toast is removed from the list */
   onRemove?: () => void
-  /** 锚定通知的目标 DOM 元素（配合 `useAnchoredToast()` 使用，对应 `positionerProps.anchor`） */
+  /** Target DOM element of an anchored toast (used with `useAnchoredToast()`, maps to `positionerProps.anchor`) */
   anchor?: Element | null
-  /** 锚定通知相对锚点的停靠方位（默认 `'top'`） */
+  /** Side of the anchored toast relative to the anchor (default `'top'`) */
   side?: ToastAnchorSide
-  /** 锚定通知相对锚点的对齐方式（默认 `'center'`） */
+  /** Alignment of the anchored toast relative to the anchor (default `'center'`) */
   align?: ToastAnchorAlign
-  /** 锚定通知与锚点之间的像素间距（默认 `8`） */
+  /** Pixel gap between the anchored toast and the anchor (default `8`) */
   sideOffset?: number
-  /** 透传给 Base UI `Toast.Positioner` 的完整定位参数 */
+  /** Full positioning props passed through to Base UI `Toast.Positioner` */
   positionerProps?: ToastManagerPositionerProps
 }
 
-/** `toast.update(id, options)` 可局部更新的字段 */
+/** Fields that `toast.update(id, options)` can partially update */
 export type ToastUpdateOptions = Partial<Omit<NotifyOptions, 'id'>>
 
 type ToastPromiseStage<Arg> =
@@ -663,26 +663,26 @@ type ToastPromiseStage<Arg> =
   | ((value: Arg) => string | ToastUpdateOptions)
 
 export interface ToastPromiseOptions<Value> {
-  /** Promise 进行中的展示内容（自动使用 `loading` 状态） */
+  /** Content shown while the promise is pending (uses the `loading` status) */
   loading: string | ToastUpdateOptions
-  /** Promise resolve 后的展示内容（默认 `normal` 状态），可传函数读取结果 */
+  /** Content shown after the promise resolves (`normal` status by default); pass a function to read the result */
   success: ToastPromiseStage<Value>
-  /** Promise reject 后的展示内容（默认 `error` 状态），可传函数读取错误 */
+  /** Content shown after the promise rejects (`error` status by default); pass a function to read the error */
   error: ToastPromiseStage<unknown>
 }
 
 export interface Toaster {
-  /** 新增一条通知，返回通知 ID */
+  /** Adds a toast and returns its ID */
   (options: NotifyOptions): string
-  /** 局部更新指定通知（标题、描述、状态、计时等） */
+  /** Partially updates a toast (title, description, status, timer, etc.) */
   update: (id: string, options: ToastUpdateOptions) => void
-  /** 关闭指定通知；不传 ID 时关闭全部 */
+  /** Closes the given toast; closes all when no ID is passed */
   close: (id?: string) => void
-  /** 绑定 Promise：进行中显示 loading，结束后自动切换为成功 / 失败通知 */
+  /** Binds a promise: shows loading while pending, then switches to a success / failure toast */
   promise: <Value>(promise: Promise<Value>, options: ToastPromiseOptions<Value>) => Promise<Value>
 }
 
-/** `createToaster()` 的返回值，传给 `ToastProvider` / `AnchoredToastProvider` 的 `toastManager` */
+/** Return value of `createToaster()`; pass it to `toastManager` of `ToastProvider` / `AnchoredToastProvider` */
 export interface GlobalToaster extends Toaster {
   manager: ToastManager<ToastData>
 }
@@ -760,15 +760,15 @@ function buildToaster(manager: ManagerLike): Toaster {
 }
 
 /**
- * 在 React 组件外部（请求拦截器、Store、工具函数等）触发通知的全局通知器。
- * 需将其传给 `<ToastProvider toastManager={toaster}>` 或 `<AnchoredToastProvider toastManager={toaster}>`。
+ * Global toaster for triggering toasts outside React components (request interceptors, stores, utilities, etc.).
+ * Pass it to `<ToastProvider toastManager={toaster}>` or `<AnchoredToastProvider toastManager={toaster}>`.
  */
 export function createToaster(): GlobalToaster {
   const manager = BaseToast.createToastManager<ToastData>()
   return Object.assign(buildToaster(manager), { manager })
 }
 
-/** 读取最近的 `ToastProvider`，返回通知器：直接调用即发送，另有 `update` / `close` / `promise`。 */
+/** Reads the nearest `ToastProvider` and returns the toaster: call it directly to show a toast; also has `update` / `close` / `promise`. */
 export function useToast(): Toaster {
   const sharedToaster = React.useContext(ToasterContext)
   const { add, close, update, promise } = BaseToast.useToastManager<ToastData>()
@@ -780,8 +780,8 @@ export function useToast(): Toaster {
 }
 
 /**
- * 读取最近的 `AnchoredToastProvider`（`<ToastProvider>` 已自动内置），
- * 用于在按钮、输入框等指定锚点元素附近弹出轻提示（Base UI Anchored Toasts）。
+ * Reads the nearest `AnchoredToastProvider` (already built into `<ToastProvider>`),
+ * for showing brief toasts next to an anchor element such as a button or input (Base UI Anchored Toasts).
  */
 export function useAnchoredToast(): Toaster {
   const anchored = React.useContext(AnchoredToastContext)

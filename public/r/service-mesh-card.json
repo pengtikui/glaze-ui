@@ -2,8 +2,8 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "service-mesh-card",
   "type": "registry:component",
-  "title": "L18 服务依赖 (ServiceMeshCard)",
-  "description": "服务依赖（L18 · 尺寸 L）— 核心指标带 · 紧凑交互拓扑预览",
+  "title": "L18 Service Mesh (ServiceMeshCard)",
+  "description": "Service Mesh (L18 · size L) — Core KPI strip · compact interactive topology preview",
   "dependencies": [
     "cn"
   ],

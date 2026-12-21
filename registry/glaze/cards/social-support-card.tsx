@@ -9,23 +9,23 @@ import { SocialPlatformBadge, type SocialPlatformId } from '@/lib/social'
 import { alpha, HUE_PALETTES, TILE_THEMES, type Hue, type TileTone, glass } from '@/lib/tokens'
 
 export interface SocialSupportCardProps extends CardTileProps {
-  /** 平台预设（默认 coffee，也支持 patreon / github / wechat 等） */
+  /** Platform preset (default coffee; also patreon / github / wechat and more) */
   platform?: SocialPlatformId
-  /** 标题，如 请我喝杯手冲咖啡 */
+  /** Title, e.g. Buy me a pour-over coffee */
   title?: string
-  /** 副说明 */
+  /** Secondary text */
   subtitle?: string
-  /** 可选支持档位（如 ['1 杯', '3 杯', '5 杯'] 或 ['¥18', '¥50', '¥99']） */
+  /** Optional support tiers (e.g. ['1 cup', '3 cups', '5 cups'] or ['¥18', '¥50', '¥99']) */
   tiers?: string[]
-  /** 初始累计支持人数 */
+  /** Initial total supporters */
   supporters?: number
-  /** 本月目标达成百分比（0–100） */
+  /** Monthly goal progress percentage (0–100) */
   goalPercent?: number
-  /** 最近支持者头像组 */
+  /** Recent supporter avatars */
   recentSupporters?: { label: string; hue: Hue; src?: string }[]
-  /** 按钮提交回调 */
+  /** Called when the button is submitted */
   onSupport?: (tier: string) => void
-  /** 卡片色调 */
+  /** Card tone */
   tone?: TileTone
 }
 

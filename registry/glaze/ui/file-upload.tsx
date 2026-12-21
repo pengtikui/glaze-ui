@@ -29,25 +29,25 @@ export interface FileRejection {
 }
 
 export interface FileUploadProps extends Omit<React.ComponentProps<'div'>, 'defaultValue'> {
-  /** 已选文件列表（受控） */
+  /** Selected files (controlled) */
   value?: File[]
-  /** 默认已选文件列表（非受控） */
+  /** Default selected files (uncontrolled) */
   defaultValue?: File[]
-  /** 文件列表变更回调 */
+  /** Called when the file list changes */
   onValueChange?: (files: File[]) => void
-  /** 新文件通过校验时触发 */
+  /** Fired when a new file passes validation */
   onFilesAccept?: (files: File[]) => void
-  /** 文件未通过校验时触发 */
+  /** Fired when a file fails validation */
   onFilesReject?: (rejections: FileRejection[]) => void
-  /** 允许的文件类型，同 input[accept] */
+  /** Accepted file types, same as input[accept] */
   accept?: string
-  /** 允许选择多个文件 */
+  /** Allows selecting multiple files */
   multiple?: boolean
-  /** 最大文件数量 */
+  /** Max number of files */
   maxFiles?: number
-  /** 单文件最大字节数 */
+  /** Max bytes per file */
   maxSize?: number
-  /** 禁用上传 */
+  /** Disables uploading */
   disabled?: boolean
 }
 
@@ -376,13 +376,13 @@ function useFileUploadItemContext() {
 }
 
 export interface FileUploadItemProps extends Omit<React.ComponentProps<'li'>, 'value'> {
-  /** 对应的 File 对象 */
+  /** The matching File object */
   value: File
-  /** 上传状态 */
+  /** Upload status */
   status?: FileUploadItemStatus
-  /** 上传进度（0–100） */
+  /** Upload progress (0–100) */
   progress?: number
-  /** 错误提示文案 */
+  /** Error message */
   error?: string
 }
 

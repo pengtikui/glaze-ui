@@ -16,23 +16,23 @@ import { Tile, type CardTileProps } from '@/components/ui/tile'
 import { TILE_THEMES, alpha, glass } from '@/lib/tokens'
 
 export interface FileDropzoneCardProps extends CardTileProps {
-  /** 卡片标题 */
+  /** Card title */
   title: string
-  /** 副标题（如已选数量或上限说明） */
+  /** Subtitle (e.g. selected count or limits) */
   subtitle?: string
-  /** 允许上传的文件类型，同 input[accept] */
+  /** Accepted file types, same as input[accept] */
   accept?: string
-  /** 最大文件数量 */
+  /** Maximum number of files */
   maxFiles?: number
-  /** 单文件最大字节数 */
+  /** Maximum size per file in bytes */
   maxSize?: number
-  /** 拖放区底部的格式或体积提示 */
+  /** Format or size hint at the bottom of the drop zone */
   hint?: string
-  /** 已选文件列表（受控） */
+  /** Selected files (controlled) */
   value?: File[]
-  /** 默认已选文件列表（非受控） */
+  /** Default selected files (uncontrolled) */
   defaultValue?: File[]
-  /** 文件列表变更回调 */
+  /** Called when the file list changes */
   onValueChange?: (files: File[]) => void
 }
 

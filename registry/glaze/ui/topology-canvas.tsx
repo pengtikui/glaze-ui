@@ -50,7 +50,7 @@ const GLAZE_EDGE_TYPES = {
   topologyEdge: TopologyEdge,
 } as const
 
-// xyflow 13 里数字留白按像素算，要按比例留白得写成百分比
+// In xyflow 13 numeric padding is in pixels; write percentages for proportional padding
 const DEFAULT_FIT_VIEW_OPTIONS: FitViewOptions = {
   padding: '7%',
   duration: 280,
@@ -79,17 +79,17 @@ export interface TopologyCanvasProps
   traceOnSelect?: boolean
   /** Direction of path tracing when an item is selected */
   traceDirection?: 'both' | 'upstream' | 'downstream'
-  /** 高亮指定的节点和连线，其余弱化，优先于选中后的上下游追踪；可以直接传 `findTopologyPath` 的结果 */
+  /** Highlights the given nodes and edges and dims the rest; takes precedence over upstream/downstream tracing after selection; accepts the result of `findTopologyPath` directly */
   highlight?: TopologyHighlight | null
-  /** 选中的节点不在可视范围内时，把视口移过去 */
+  /** Pans the viewport to the selected node when it is out of view */
   focusOnSelect?: boolean
-  /** 分组标题上显示收起按钮 */
+  /** Shows a collapse button on group headers */
   collapsibleGroups?: boolean
-  /** 已收起的分组（受控） */
+  /** Collapsed groups (controlled) */
   collapsedGroupIds?: string[]
-  /** 初始收起的分组 */
+  /** Groups collapsed initially */
   defaultCollapsedGroupIds?: string[]
-  /** 收起或展开分组时触发 */
+  /** Fired when a group is collapsed or expanded */
   onCollapsedGroupIdsChange?: (groupIds: string[]) => void
   /** Optional search keyword dimming non-matching nodes */
   searchQuery?: string
@@ -111,11 +111,11 @@ export interface TopologyCanvasProps
   layoutOptions?: Omit<TopologyLayoutOptions, 'direction' | 'density'>
   /** Automatically re-fit viewport when `fitViewKey` changes */
   fitViewKey?: string | number
-  /** 加在画布容器上，可改尺寸、圆角、底色；容器默认撑满父元素 */
+  /** Goes on the canvas container; change size, corner radius and background here; the container fills its parent by default */
   className?: string
-  /** 自定义节点类型，和内置的 `topologyNode`、`topologyGroup` 合并；同名时替换内置节点。自动布局会读取节点真实渲染尺寸；也可写 `width` / `height` 作为首帧估算提示 */
+  /** Custom node types, merged with the built-in `topologyNode` and `topologyGroup`; same names replace the built-ins. Auto layout reads each node's rendered size; `width` / `height` can be set as a first-frame estimate */
   nodeTypes?: ReactFlowProps<TopologyFlowNode, TopologyFlowEdge>['nodeTypes']
-  /** 自定义连线类型，和内置的 `topologyEdge` 合并；同名时替换内置连线 */
+  /** Custom edge types, merged with the built-in `topologyEdge`; same names replace the built-in edge */
   edgeTypes?: ReactFlowProps<TopologyFlowNode, TopologyFlowEdge>['edgeTypes']
   /** Floating overlay children (`TopologyToolbar`, `TopologyLegend`, `TopologyMinimap`, etc.) */
   children?: React.ReactNode
@@ -183,7 +183,7 @@ function TopologyCanvasInner({
     [collapsedKey],
   )
 
-  // 收起分组后实际显示的图：后面的布局、追踪和渲染都基于它
+  // The graph actually shown after collapsing groups: layout, tracing and rendering below are all based on it
   const {
     nodes,
     edges,
@@ -420,12 +420,12 @@ function TopologyCanvasInner({
     return summaries
   }, [allNodes, effectiveNodeOverrides])
 
-  // 高亮优先级：搜索和状态筛选 > 外部传入的 highlight > 选中后的上下游追踪
+  // Highlight priority: search and status filter > externally passed highlight > upstream/downstream tracing after selection
   const { hasActiveHighlight, highlightedNodeIds, highlightedEdgeIds, matchedNodeIds } =
     React.useMemo(() => {
       const hasFilter = searchQuery.trim().length > 0 || statusFilter !== 'all'
       const allNodeMap = new Map<string, TopologyFlowNode>(allNodes.map((n) => [n.id, n]))
-      // 节点在收起的分组里时，点亮代替它的分组；同时保留所有外层分组
+      // When a node is inside a collapsed group, light up the group standing in for it, and keep all enclosing groups
       const withContainers = (ids: Iterable<string>) => {
         const result = new Set<string>()
         for (const id of ids) {
@@ -574,7 +574,7 @@ function TopologyCanvasInner({
   const revealRef = React.useRef({ allNodes, collapsedIds, setCollapsedGroupIds })
   revealRef.current = { allNodes, collapsedIds, setCollapsedGroupIds }
 
-  // 展开分组后节点才出现在画布上；自动布局会重新适应窗口，手动布局时要自己把视口带过去
+  // A node appears on the canvas only after its group expands; auto layout refits the view, with manual layout the viewport must be moved there explicitly
   const pendingFocusRef = React.useRef<string | null>(null)
   React.useEffect(() => {
     const id = pendingFocusRef.current
@@ -585,7 +585,7 @@ function TopologyCanvasInner({
     return () => window.cancelAnimationFrame(raf)
   }, [collapsedInto, autoLayout, focusNode])
 
-  // 选中项变化（详情面板里跳转、搜索定位）时：节点在收起的分组里就先展开，不在可视范围内就把视口带过去
+  // When the selection changes (jump from the details panel, search focus): expand the group if the node is in a collapsed one, and pan to it if it's out of view
   const focusedSelectionRef = React.useRef(selection)
   React.useEffect(() => {
     const prev = focusedSelectionRef.current
@@ -621,7 +621,7 @@ function TopologyCanvasInner({
     }
     if (event.key !== 'Enter' && event.key !== ' ') return
 
-    // 只处理焦点落在节点或连线本身的情况，里面的按钮照常响应
+    // Only handle focus on the node or edge itself; buttons inside respond as usual
     const target = event.target as HTMLElement
     const id = target.dataset.id
     if (!id) return

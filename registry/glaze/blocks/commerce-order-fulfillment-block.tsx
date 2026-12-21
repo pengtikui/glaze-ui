@@ -43,15 +43,15 @@ import type { Status } from '@/lib/tokens'
 
 export interface CommerceOrderFulfillmentBlockProps
   extends Omit<React.ComponentProps<'section'>, 'title' | 'onSelect' | 'onSubmit' | 'onChange'> {
-  /** 区块标题 */
+  /** Block title */
   title?: string
-  /** 区块副标题 */
+  /** Block subtitle */
   subtitle?: string
-  /** 订单履约列表数据 */
+  /** Order fulfillment data */
   orders?: FulfillmentOrder[]
-  /** 选中订单时回调 */
+  /** Called when an order is selected */
   onSelectOrder?: (order: FulfillmentOrder) => void
-  /** 提交退款或售后申请时回调 */
+  /** Called when a refund or after-sales request is submitted */
   onRefund?: (orderId: string, reason: string) => void
 }
 
@@ -59,44 +59,44 @@ export type FulfillmentOrderStatus = 'pending' | 'shipping' | 'delivered' | 'aft
 export type FulfillmentFilterTab = 'all' | FulfillmentOrderStatus
 
 export interface FulfillmentOrderItem {
-  /** 商品名称 */
+  /** Product name */
   name: string
-  /** 规格说明 */
+  /** Variant description */
   spec: string
-  /** 数量 */
+  /** Quantity */
   qty: number
-  /** 单价（元） */
+  /** Unit price (CNY) */
   price: number
 }
 
 export interface FulfillmentOrder {
-  /** 订单唯一标识 */
+  /** Unique order ID */
   id: string
-  /** 运单或订单编号 */
+  /** Tracking or order number */
   orderNo: string
-  /** 客户姓名 */
+  /** Customer name */
   customer: string
-  /** 联系电话 */
+  /** Phone number */
   phone: string
-  /** 收货地址 */
+  /** Shipping address */
   address: string
-  /** 承运商 */
+  /** Carrier */
   carrier: string
-  /** 预计送达时间 */
+  /** Estimated delivery time */
   eta: string
-  /** 订单状态 */
+  /** Order status */
   fulfillmentStatus: FulfillmentOrderStatus
-  /** 下单时间 */
+  /** Order time */
   createdAt: string
-  /** 实付金额（元） */
+  /** Amount paid (CNY) */
   amount: number
-  /** 物流当前节点索引 */
+  /** Index of the current shipping step */
   currentStep: number
-  /** 物流轨迹节点 */
+  /** Shipping tracking steps */
   steps: OrderTrackingStep[]
-  /** 商品明细 */
+  /** Line items */
   items: FulfillmentOrderItem[]
-  /** 售后原因（售后单展示） */
+  /** After-sales reason (shown on after-sales orders) */
   refundReason?: string
 }
 

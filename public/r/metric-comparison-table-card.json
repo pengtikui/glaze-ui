@@ -2,8 +2,8 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "metric-comparison-table-card",
   "type": "registry:component",
-  "title": "F11 指标对比表 (MetricComparisonTableCard)",
-  "description": "指标对比表（F11 · 尺寸 F）— 横向指标矩阵 · 最优值高亮",
+  "title": "F11 Metric Comparison Table (MetricComparisonTableCard)",
+  "description": "Metric Comparison Table (F11 · size F) — Horizontal metric matrix · best-value highlights",
   "dependencies": [
     "cn"
   ],

@@ -2,8 +2,8 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "ai-plan-queue-card",
   "type": "registry:component",
-  "title": "T14 AI 计划与队列 (AiPlanQueueCard)",
-  "description": "AI 计划与队列（T14 · 尺寸 T）— 阶段进度条 · 执行步骤 · 待办队列",
+  "title": "T14 AI Plan & Queue (AiPlanQueueCard)",
+  "description": "AI Plan & Queue (T14 · size T) — Stage progress bar · execution steps · pending task queue",
   "dependencies": [
     "cn"
   ],

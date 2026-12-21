@@ -36,7 +36,7 @@ export function PopoverClose(props: React.ComponentProps<typeof BasePopover.Clos
   return <BasePopover.Close data-slot="popover-close" {...props} />
 }
 
-/** 弹出面板，定位参数（`side`、`align`、`sideOffset`……）直接写在这里。 */
+/** Popup panel; positioning props (`side`, `align`, `sideOffset`, ...) go here directly. */
 export function PopoverContent({
   className,
   side = 'bottom',

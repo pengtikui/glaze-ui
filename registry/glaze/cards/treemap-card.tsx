@@ -5,15 +5,15 @@ import { TreemapChart, type TreemapNode } from '@/components/ui/treemap-chart'
 import { TILE_THEMES } from '@/lib/tokens'
 
 export interface TreemapCardProps extends CardTileProps {
-  /** 卡片标题 */
+  /** Card title */
   title: string
-  /** 副标题（统计范围或口径） */
+  /** Subtitle (scope or metric definition) */
   subtitle?: string
-  /** 右上角汇总数值展示 */
+  /** Summary value in the top-right corner */
   total?: string
-  /** 矩形树图节点数据 */
+  /** Treemap node data */
   data: readonly TreemapNode[]
-  /** 数值格式化 */
+  /** Value formatter */
   valueFormatter?: (value: number | string, name?: string) => React.ReactNode
 }
 

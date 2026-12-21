@@ -1,6 +1,6 @@
-# SankeyChart (桑基图)
+# SankeyChart
 
-> 节点与流向宽度的桑基图，展示流量或资金流转。
+> Sankey diagram visualizing node flows and proportional band widths.
 
 ## Installation (shadcn CLI)
 
@@ -16,16 +16,16 @@ npx shadcn@latest add @glaze/sankey-chart
 
 ## When to Use & Alternatives
 
-- 多阶段、多分支的流量来源去向、资金流转或能耗分配（节点流向守恒）
+- Multi-stage, multi-branch traffic, funds, or energy flows where volume is conserved across nodes
 
 | Alternative | When to Choose It Instead |
 | --- | --- |
-| [FunnelChart (漏斗图)](/llms/components/funnel-chart.md) | 单链条线性转化，无需展示分流去向 |
-| [TopologyCanvas (拓扑画布)](/llms/components/topology-canvas.md) | 表达可缩放拖拽的系统架构拓扑而非流量占比 |
+| [FunnelChart](/llms/components/funnel-chart.md) | Single linear conversion pipeline without branching |
+| [TopologyCanvas](/llms/components/topology-canvas.md) | Zoomable, draggable system architecture graph rather than proportional flows |
 
 ## Keyboard & Reduced Motion
 
-- **Reduced Motion**: 系统开启减动效时自动取消过渡与脉冲动画
+- **Reduced Motion**: Automatically disables transitions and pulse animations when reduced motion is enabled
 
 ## API Reference
 

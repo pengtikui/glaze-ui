@@ -1,6 +1,6 @@
-# CheckboxGroup (复选框组)
+# CheckboxGroup
 
-> 一组复选框，支持全选。
+> Group of checkboxes with select-all support.
 
 ## Installation (shadcn CLI)
 
@@ -16,12 +16,12 @@ npx shadcn@latest add @glaze/checkbox-group
 
 ## When to Use & Alternatives
 
-- 多个可同时勾选的偏好、权限或筛选项，含父级全选/半选联动
+- Multiple simultaneously selectable preferences, permissions, or filters with select-all / indeterminate support
 
 | Alternative | When to Choose It Instead |
 | --- | --- |
-| [RadioGroup (单选框组)](/llms/components/radio-group.md) | 选项之间互斥，仅能选一项 |
-| [Combobox (可搜索下拉)](/llms/components/combobox.md) | 多选项超过 8 个，需要搜索过滤或标签收纳 |
+| [RadioGroup](/llms/components/radio-group.md) | Mutually exclusive choices where only one can be selected |
+| [Combobox](/llms/components/combobox.md) | More than 8 options needing search filtering or tag chips |
 
 ## API Reference
 
@@ -35,7 +35,7 @@ Inherits standard Base UI / HTML element props.
 
 | Attribute | Description |
 | --- | --- |
-| `data-disabled` | 整组禁用状态 |
+| `data-disabled` | Present when the entire group is disabled |
 
 ## Source Code
 
@@ -44,7 +44,7 @@ import * as React from 'react'
 import { CheckboxGroup as BaseCheckboxGroup } from '@base-ui/react/checkbox-group'
 import { cn } from 'cn'
 
-/** 复选框组，里面放 Checkbox；带 `parent` 的 Checkbox 是全选框。 */
+/** Checkbox group containing Checkboxes; a Checkbox with `parent` is the select-all box. */
 export function CheckboxGroup({
   className,
   ...props

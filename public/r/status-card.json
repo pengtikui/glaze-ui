@@ -2,8 +2,8 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "status-card",
   "type": "registry:component",
-  "title": "S1 状态 (StatusCard)",
-  "description": "状态（S1 · 尺寸 S）— 标签 · 状态大字 · 状态点",
+  "title": "S1 System Status (StatusCard)",
+  "description": "System Status (S1 · size S) — Label · large status text · status dot",
   "dependencies": [
     "cn"
   ],

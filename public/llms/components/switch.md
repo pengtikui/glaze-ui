@@ -1,6 +1,6 @@
-# Switch (开关)
+# Switch
 
-> 开关，可换颜色。
+> Toggle switch with customizable accent hues.
 
 ## Installation (shadcn CLI)
 
@@ -17,20 +17,20 @@ npx shadcn@latest add @glaze/switch
 
 ## When to Use & Alternatives
 
-- 即时生效的二态设置（通知开关、暗色模式、功能启用）
+- Immediate binary settings (notifications, dark mode, feature toggles)
 
 | Alternative | When to Choose It Instead |
 | --- | --- |
-| [Checkbox (复选框)](/llms/components/checkbox.md) | 需点击「保存/提交」才生效，或用于列表多选 |
-| [Toggle (切换按钮)](/llms/components/toggle.md) | 工具栏里的图标/文字状态按钮（加粗、置顶） |
+| [Checkbox](/llms/components/checkbox.md) | Changes that require clicking Save/Submit, or multi-selecting list rows |
+| [Toggle](/llms/components/toggle.md) | Toolbar icon or label toggle buttons (bold, pin) |
 
 ## Keyboard & Reduced Motion
 
 | Key | Action |
 | --- | --- |
-| `Space / Enter` | 切换开关状态 |
+| `Space / Enter` | Toggle switch state |
 
-- **Reduced Motion**: 系统开启减动效时自动取消过渡与脉冲动画
+- **Reduced Motion**: Automatically disables transitions and pulse animations when reduced motion is enabled
 
 ## API Reference
 
@@ -40,7 +40,7 @@ Extends: `React.ComponentProps<typeof BaseSwitch.Root>`
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
-| `hue?` | `Hue \| 'ink'` | `'mint'` | 开启时的底色 |
+| `hue?` | `Hue \| 'ink'` | `'mint'` | Background when on |
 | `size?` | `'sm' \| 'md'` | `'md'` | — |
 
 ### SwitchThumb
@@ -53,9 +53,9 @@ Inherits standard Base UI / HTML element props.
 
 | Attribute | Description |
 | --- | --- |
-| `data-checked` | 开启状态 |
-| `data-unchecked` | 关闭状态 |
-| `data-disabled` | 禁用状态 |
+| `data-checked` | Present when turned on |
+| `data-unchecked` | Present when turned off |
+| `data-disabled` | Present when disabled |
 
 ### CSS Variables
 
@@ -71,14 +71,14 @@ import { cn } from 'cn'
 import { HUE_PALETTES, type Hue } from '@/lib/tokens'
 
 export interface SwitchProps extends React.ComponentProps<typeof BaseSwitch.Root> {
-  /** 开启时的底色 */
+  /** Background when on */
   hue?: Hue | 'ink'
   size?: 'sm' | 'md'
 }
 
 const SwitchSizeContext = React.createContext<'sm' | 'md'>('md')
 
-/** 开关本体，文字标签由外层 `<label>` 或 Field 组合。不传 children 时渲染默认的 SwitchThumb。 */
+/** The switch itself; compose the text label with an outer `<label>` or Field. Renders the default SwitchThumb when children is omitted. */
 export function Switch({
   hue = 'mint',
   size = 'md',
@@ -118,7 +118,7 @@ export function Switch({
   )
 }
 
-/** 开关里的圆形滑块，尺寸跟随 Switch 的 `size`。 */
+/** Round thumb inside the switch; its size follows the Switch's `size`. */
 export function SwitchThumb({
   className,
   ...props

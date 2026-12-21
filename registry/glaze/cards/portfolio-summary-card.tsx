@@ -12,7 +12,7 @@ import {
 
 export interface PortfolioSummaryPeriod {
   id: string
-  /** Short segmented-control label (e.g. `日` / `周` / `月` / `年`). */
+  /** Short segmented-control label (e.g. D / W / M / Y). */
   label: string
   /** Pre-formatted total assets at the end of the period, without currency sign. */
   total: string
@@ -24,7 +24,7 @@ export interface PortfolioSummaryPeriod {
   trend: 'up' | 'down' | 'flat'
   /** Net asset value series for the period; the chart is auto-scaled to its min / max. */
   points: number[]
-  /** Caption after the P&L figures (e.g. `今日盈亏`). */
+  /** Caption after the P&L figures (e.g. "Today's P&L"). */
   pnlLabel?: string
 }
 
@@ -40,7 +40,7 @@ export interface PortfolioSummaryCardProps extends CardTileProps {
   defaultPeriod?: string
   /** Currency sign shown before the total. */
   currency?: string
-  /** Up to two period-independent sub stats (e.g. 持仓市值 / 可用资金). */
+  /** Up to two period-independent sub stats (e.g. position value / available cash). */
   stats?: PortfolioSummaryStat[]
   /** Fired when the user switches period. */
   onPeriodChange?: (id: string) => void

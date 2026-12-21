@@ -11,36 +11,36 @@ import { TILE_THEMES, alpha, glass, type Hue } from '@/lib/tokens'
 export type ApprovalState = 'pending' | 'approved' | 'rejected'
 
 export interface ApprovalRequestCardProps extends CardTileProps {
-  /** 审批事项标题 */
+  /** Approval item title */
   title: string
-  /** 审批分类标签（如 `费用报销`、`发布审批`） */
+  /** Approval category tag (e.g. expense claim, release approval) */
   category?: string
-  /** 审批发起人信息 */
+  /** Requester info */
   requester: ApprovalRequester
-  /** 审批摘要说明 */
+  /** Approval summary */
   summary: string
-  /** 金额或关键元数据（如 `¥12,800`） */
+  /** Amount or key metadata (e.g. `¥12,800`) */
   amountOrMeta?: string
-  /** 提交时间文本 */
+  /** Submission time text */
   submittedAt?: string
-  /** 受控审批状态 */
+  /** Approval state (controlled) */
   state?: ApprovalState
-  /** 非受控默认审批状态 */
+  /** Default approval state (uncontrolled) */
   defaultState?: ApprovalState
-  /** 通过或驳回决策回调 */
+  /** Called with the approve or reject decision */
   onDecision?: (decision: 'approved' | 'rejected') => void
 }
 
 export interface ApprovalRequester {
-  /** 发起人姓名 */
+  /** Requester name */
   name: string
-  /** 职位或部门 */
+  /** Title or department */
   role?: string
-  /** 头像缩写文字 */
+  /** Avatar initials */
   initials: string
-  /** 头像色系 */
+  /** Avatar hue */
   hue: Hue
-  /** 可选头像图片地址 */
+  /** Optional avatar image URL */
   avatarSrc?: string
 }
 

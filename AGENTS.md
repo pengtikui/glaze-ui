@@ -54,6 +54,7 @@ scripts/
   sync-simple-icons.mjs   同步 Simple Icons（联网）
   i18n/catalog-en.mjs     catalog-meta 的英文版：组件简介与 data 属性、卡片名与槽位、区块与页面的简介和要点
   i18n/guidance-en.mjs    component-guidance 的英文版：何时选用、替代方案、键盘与减动效说明
+  i18n/api-zh.json        组件 Props 说明的中文（英文 JSDoc 原文 → 中文），只给 /zh 页面的 API 表用
   i18n/examples-en.mjs    英文页示例数据：Vite 插件（`<模块>.en`）+ 覆盖检查 CLI
   i18n/examples-en/       示例、卡片预览、卡片、区块的中→英词典，每个源文件一份 JSON
 
@@ -100,7 +101,8 @@ src/
 
 - **依赖是从 import 语句自动分析的**（`analyzeFileDependencies`）。npm 依赖取包名；`@/components/{ui,cards,blocks}/<slug>` 与 `@/lib/<name>` 转成 `registryDependencies`，`@/components/icons/<名字>` 转成 `icon-<名字>`；用到 `glaze-*` 类名、`var(--glaze-*)` 或 `rounded-tile` 等圆角类会自动依赖 `@glaze/style`。所以 registry 代码里**只能**用这些别名导入彼此，不要用相对路径、不要从 `index.ts` barrel 导入、不要导入 `src/` 下的任何东西。新增 npm 依赖要同时加到 `package.json`。
 - 新增 `lib/*.ts` 时，要在 `build-registry.mjs` 里手动加条目，并在 `analyzeFileDependencies` 里加别名映射。
-- **Props 表来自文件中第一个导出的 interface**，属性上的 JSDoc 会成为说明列。把 `XxxProps` 放在文件靠前位置。
+- **Props 表来自文件中第一个导出的 interface**，属性上的 JSDoc 会成为说明列。把 `XxxProps` 放在文件靠前位置。JSDoc 用英文写；`/zh` 页面显示的中文在 `scripts/i18n/api-zh.json` 里按英文原文对照，新增或改动组件 Props 说明后在那里补中文，`pnpm run i18n:check` 会列出缺的。
+- **给 AI 读的内容全部是英文**：`registry.json`、`public/r/*.json` 的 `title` / `description`，以及 `public/llms*`。这些文字取自 `scripts/i18n/*.mjs` 的英文字段和源码里的英文 JSDoc，缺英文或混进中文时 `build:registry` 直接报错（代码块里引用的中文界面文案不算）。
 - `glaze.css` 中 `:root` 里的颜色变量必须在 `.dark` 里有对应值，缺了构建直接报错。
 
 ## 5. 常见任务
@@ -164,6 +166,7 @@ src/
 ### 结构
 
 - 单文件、可独立拷贝；只依赖 §4 列出的别名和 npm 包。
+- 注释和 JSDoc 用英文（源码会原样装进用户项目，也会进 llms 文档）。界面默认文案和示例数据照常写中文，英文页由 §7 的英文版本处理。
 - 底层是 Base UI 1.9，**不要用 Radix API**：没有 `asChild`，组合触发器用 `render={<Button />}`。
 - `cn` 从 `'cn'` 导入。
 - 图标按作用分两档：控件、列表行、跟在文字旁的状态用 `@phosphor-icons/react`（14–20px，需要底色时套 `<ItemIcon>`）；卡片主图标、功能入口、应用图标、空状态和结果页用 Glaze 釉面图标配 `<FeatureIcon>`（24px 以上）：`import { WalletIcon } from '@/components/icons/wallet'`，传组件 `icon={WalletIcon}`。缺图时给 `FeatureIcon` 传 Phosphor 元素兜底，或按 `glaze-icons/SKILL.md` 新画一个。不要引入 `lucide-react`。
@@ -222,7 +225,7 @@ src/
 - 站内链接一律加语言前缀：`.astro` 里用 `localizePath(path, locale)`，React 里用 router 的 `<Link to="/docs/...">`（自动加前缀）或 `useLocale()` + `localizePath`。不要写裸的 `href="/docs/..."`，旧路径只靠 404 页跳转兜底。
 - 文案不要写死在组件里。跨页面复用的界面文案放 `src/docs/i18n/ui.ts`（`getUi(locale)`）；只在一个页面用的大段文案，在该文件里放一份 `XXX_COPY: Record<Locale, …>`，英文版的类型取自中文版，缺字段 typecheck 会报错。
 - Island 通过 `GlazeProviders` 的 `locale` 拿到语言，内部组件用 `useLocale()`；`.astro` 页面把 `locale` 作为 prop 传给 Layout 和 Island。
-- 目录数据的英文字段（`descriptionEn`、`slotsEn`、`highlightsEn`……）由 `build:registry` 从 `scripts/i18n/*.mjs` 合并进生成的 JSON，展示时用 `pickLocale(locale, zh, en)`，英文缺失会回落到中文。
+- 目录数据的英文字段（`descriptionEn`、`slotsEn`、`highlightsEn`……）由 `build:registry` 从 `scripts/i18n/*.mjs` 合并进生成的 JSON，展示时用 `pickLocale(locale, zh, en)`。这些英文字段同时是 Registry 与 llms 的唯一来源，新增条目必须写全。
 - `registry/glaze/lib` 里的中文说明（`NEUTRALS.use`、`MOTION_TOKENS` 等）属于发布给用户的源码，不加英文字段；文档站需要英文时在页面里按 key 映射（见 `FoundationsContent.tsx` 的 `TOKENS_EN`）。
 - 新增文档页时，`src/content/docs/zh/` 与 `en/` 同名各写一份，Markdown 里的站内链接带上对应的 `/zh` 或 `/en` 前缀。
 - 示例数据（组件示例、卡片预览、卡片与区块源码里的默认数据和文案，以及 `ui/` 组件和 `lib/{social,tokens,topology}.ts` 自带的中文文案）不复制源码：英文页导入 `<模块>.en`（如 `@/docs/examples/card-previews.en`），`scripts/i18n/examples-en.mjs` 里的 Vite 插件读原文件，按 `scripts/i18n/examples-en/<分组>/<文件名>.json` 把中文片段换成英文，并把它导入的卡片、区块、示例、`ui/` 组件和上述 `lib` 文件也换成 `.en` 版本。中文源码照常写，不用为英文改结构。

@@ -48,7 +48,7 @@ import {
 } from '@/lib/topology'
 
 // ============================================================================
-// View 1: 家庭全屋物理布线与 VLAN 分区拓扑
+// View 1: Whole-home physical cabling and VLAN zoning topology
 // ============================================================================
 
 const HOME_PHYSICAL_NODES: TopologyFlowNode[] = [
@@ -526,7 +526,7 @@ const HOME_PHYSICAL_EDGES: TopologyFlowEdge[] = [
 ]
 
 // ============================================================================
-// View 2: 家庭自托管服务与异地安全访问架构
+// View 2: Self-hosted home services and secure remote access architecture
 // ============================================================================
 
 const HOME_SERVICES_NODES: TopologyFlowNode[] = [

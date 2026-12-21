@@ -2,8 +2,8 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "page-smart-home",
   "type": "registry:block",
-  "title": "Page 12 · 智能家居",
-  "description": "房间传感器、空调灯光、光伏能源流向与场景控制。",
+  "title": "Page 12 · Smart Home Console",
+  "description": "Room sensors, climate and lighting controls, solar power flow, and home scenes.",
   "dependencies": [
     "@phosphor-icons/react"
   ],

@@ -8,28 +8,28 @@ import { Tile, type CardTileProps } from '@/components/ui/tile'
 import { TILE_THEMES, alpha, glass } from '@/lib/tokens'
 
 export interface OnboardingChecklistCardProps extends CardTileProps {
-  /** 卡片标题 */
+  /** Card title */
   title: string
-  /** 可选副标题（如当前阶段或进度摘要） */
+  /** Optional subtitle (e.g. current stage or progress summary) */
   subtitle?: string
-  /** 引导步骤列表 */
+  /** Onboarding steps */
   steps: OnboardingStep[]
-  /** 切换步骤完成状态时的回调 */
+  /** Called when a step's done state is toggled */
   onToggle?: (id: string, completed: boolean) => void
-  /** 点击步骤右侧操作按钮时的回调 */
+  /** Called when a step's action button is clicked */
   onStepAction?: (id: string) => void
 }
 
 export interface OnboardingStep {
-  /** 步骤唯一标识 */
+  /** Unique step ID */
   id: string
-  /** 步骤标题 */
+  /** Step title */
   title: string
-  /** 步骤简短说明 */
+  /** Short step description */
   description?: string
-  /** 是否已完成 */
+  /** Whether it is done */
   completed?: boolean
-  /** 可选操作按钮文案（如 `去配置`） */
+  /** Optional action button text (e.g. "Set up") */
   actionLabel?: string
 }
 

@@ -1,6 +1,6 @@
-# TreemapChart (矩形树图)
+# TreemapChart
 
-> 面积占比矩形树图，适合成本、存储与板块分布。
+> Proportional area treemap for cost, storage, and sector breakdown.
 
 ## Installation (shadcn CLI)
 
@@ -16,16 +16,16 @@ npx shadcn@latest add @glaze/treemap-chart
 
 ## When to Use & Alternatives
 
-- 在有限矩形区域内展示大量分类的体量占比（磁盘占用、预算分布、品类营收）
+- Comparing proportional volume across many categories in a compact rectangle (disk usage, budget breakdown, category revenue)
 
 | Alternative | When to Choose It Instead |
 | --- | --- |
-| [PieChart (饼图)](/llms/components/pie-chart.md) | 分类不超过 6 个，环形图更易读 |
-| [BarChart (柱状图)](/llms/components/bar-chart.md) | 需要按精确排名和数值长度对比 |
+| [PieChart](/llms/components/pie-chart.md) | 6 or fewer categories where a donut chart is easier to scan |
+| [BarChart](/llms/components/bar-chart.md) | Exact rankings and direct length comparisons |
 
 ## Keyboard & Reduced Motion
 
-- **Reduced Motion**: useChartAnimate 在系统减动效时关闭 Recharts 过渡动画
+- **Reduced Motion**: useChartAnimate disables Recharts transitions when reduced motion is enabled
 
 ## API Reference
 
@@ -36,7 +36,7 @@ Extends: `Omit<React.ComponentProps<'div'>, 'children'>`
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
 | `data` | `readonly TreemapNode[]` | — | — |
-| `dataKey?` | `string` | `'size'` | 数值键名，默认 size |
+| `dataKey?` | `string` | `'size'` | Value key, defaults to size |
 | `tone?` | `TileTone` | — | — |
 | `showTooltip?` | `boolean` | `true` | — |
 | `valueFormatter?` | `(value: number \| string, name?: string) => React.ReactNode` | — | — |
@@ -91,7 +91,7 @@ export interface TreemapNode {
 
 export interface TreemapChartProps extends Omit<React.ComponentProps<'div'>, 'children'> {
   data: readonly TreemapNode[]
-  /** 数值键名，默认 size */
+  /** Value key, defaults to size */
   dataKey?: string
   tone?: TileTone
   showTooltip?: boolean

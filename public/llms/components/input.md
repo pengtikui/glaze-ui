@@ -1,6 +1,6 @@
-# Input (输入框)
+# Input
 
-> 单行输入框，可带前后图标。
+> Single-line text input with optional leading and trailing addons.
 
 ## Installation (shadcn CLI)
 
@@ -17,14 +17,14 @@ npx shadcn@latest add @glaze/input
 
 ## When to Use & Alternatives
 
-- 单行文本、邮箱、搜索词或带前后缀的输入（InputGroup）
+- Single-line text, email, search queries, or prefix/suffix compositions (InputGroup)
 
 | Alternative | When to Choose It Instead |
 | --- | --- |
-| [Textarea (多行输入框)](/llms/components/textarea.md) | 多行备注、长描述或需要换行 |
-| [NumberField (数字输入框)](/llms/components/number-field.md) | 带上下限、步长或加减步进的数值输入 |
-| [InlineEdit (行内编辑)](/llms/components/inline-edit.md) | 阅读态展示文本，点击后原地进入编辑 |
-| [Autocomplete (自动补全)](/llms/components/autocomplete.md) | 允许自由输入同时给出联想建议 |
+| [Textarea](/llms/components/textarea.md) | Multi-line notes, long descriptions, or text requiring line breaks |
+| [NumberField](/llms/components/number-field.md) | Numeric values with min/max bounds, steps, or increment/decrement buttons |
+| [InlineEdit](/llms/components/inline-edit.md) | Read-first text that switches to inline editing on click |
+| [Autocomplete](/llms/components/autocomplete.md) | Free-text input with live dropdown suggestions |
 
 ## API Reference
 
@@ -34,8 +34,8 @@ Extends: `Omit<React.ComponentProps<typeof BaseInput>, 'className' | 'size'>`
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
-| `surface?` | `InputSurface` | `'soft'` | 底色：soft 放在白卡上，white 放在页面背景上 |
-| `size?` | `InputSize` | `'md'` | 高度：sm 36px，md 44px |
+| `surface?` | `InputSurface` | `'soft'` | Background: soft on white cards, white on the page background |
+| `size?` | `InputSize` | `'md'` | Height: sm 36px, md 44px |
 | `className?` | `string` | — | — |
 
 ### InputGroup
@@ -44,8 +44,8 @@ Extends: `React.ComponentProps<'div'>`
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
-| `surface?` | `InputSurface` | `'soft'` | 底色：soft 放在白卡上，white 放在页面背景上 |
-| `size?` | `InputSize` | `'md'` | 高度：sm 36px，md 44px |
+| `surface?` | `InputSurface` | `'soft'` | Background: soft on white cards, white on the page background |
+| `size?` | `InputSize` | `'md'` | Height: sm 36px, md 44px |
 
 ### InputGroupAddon
 
@@ -53,7 +53,7 @@ Extends: `React.ComponentProps<'div'>`
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
-| `align?` | `'inline-start' \| 'inline-end'` | `'inline-start'` | 放在输入框前面还是后面 |
+| `align?` | `'inline-start' \| 'inline-end'` | `'inline-start'` | Whether it goes before or after the input |
 
 ### InputGroupInput
 
@@ -79,10 +79,10 @@ Inherits standard Base UI / HTML element props.
 
 | Attribute | Description |
 | --- | --- |
-| `data-disabled` | 输入框禁用态 |
-| `data-focused` | 获得焦点时添加 |
-| `data-invalid` | 在 Field 校验失败时添加 |
-| `data-align` | InputGroupAddon 的位置（inline-start | inline-end） |
+| `data-disabled` | Present when the input is disabled |
+| `data-focused` | Present when the input is focused |
+| `data-invalid` | Present when validation fails inside a Field |
+| `data-align` | Alignment of InputGroupAddon (inline-start | inline-end) |
 
 ## Source Code
 
@@ -97,9 +97,9 @@ export type InputSurface = 'soft' | 'white'
 
 export interface InputProps
   extends Omit<React.ComponentProps<typeof BaseInput>, 'className' | 'size'> {
-  /** 底色：soft 放在白卡上，white 放在页面背景上 */
+  /** Background: soft on white cards, white on the page background */
   surface?: InputSurface
-  /** 高度：sm 36px，md 44px */
+  /** Height: sm 36px, md 44px */
   size?: InputSize
   className?: string
 }
@@ -133,13 +133,13 @@ export function Input({ surface = 'soft', size = 'md', className, ...props }: In
 }
 
 export interface InputGroupProps extends React.ComponentProps<'div'> {
-  /** 底色：soft 放在白卡上，white 放在页面背景上 */
+  /** Background: soft on white cards, white on the page background */
   surface?: InputSurface
-  /** 高度：sm 36px，md 44px */
+  /** Height: sm 36px, md 44px */
   size?: InputSize
 }
 
-/** 带图标、按钮或文字的输入框外壳，里面放 InputGroupInput 和 InputGroupAddon。 */
+/** Input shell with icons, buttons or text; put InputGroupInput and InputGroupAddon inside. */
 export function InputGroup({ surface = 'soft', size = 'md', className, ...props }: InputGroupProps) {
   return (
     <div
@@ -160,7 +160,7 @@ export function InputGroup({ surface = 'soft', size = 'md', className, ...props 
 }
 
 export interface InputGroupAddonProps extends React.ComponentProps<'div'> {
-  /** 放在输入框前面还是后面 */
+  /** Whether it goes before or after the input */
   align?: 'inline-start' | 'inline-end'
 }
 

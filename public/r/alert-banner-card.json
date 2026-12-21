@@ -2,8 +2,8 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "alert-banner-card",
   "type": "registry:component",
-  "title": "W8 告警横幅 (AlertBannerCard)",
-  "description": "告警横幅（W8 · 尺寸 W）— 标题 · 说明 · 动作按钮",
+  "title": "W8 Alert Banner (AlertBannerCard)",
+  "description": "Alert Banner (W8 · size W) — Title · description · action button",
   "dependencies": [
     "cn"
   ],

@@ -4,18 +4,18 @@ import { cn } from 'cn'
 import { PRESS_CLASS } from '@/lib/motion'
 
 export interface InlineEditProps extends Omit<React.ComponentProps<'div'>, 'defaultValue'> {
-  /** 当前文本值（受控） */
+  /** Current text value (controlled) */
   value?: string
-  /** 初始文本值（非受控） */
+  /** Initial text value (uncontrolled) */
   defaultValue?: string
-  /** 确认保存后回调 */
+  /** Called after saving is confirmed */
   onValueCommit?: (value: string) => void
-  /** 是否处于编辑态（受控） */
+  /** Whether it is in edit mode (controlled) */
   editing?: boolean
   onEditingChange?: (editing: boolean) => void
-  /** 文本为空时的占位文案 */
+  /** Placeholder text when empty */
   placeholder?: string
-  /** 失焦时自动保存，否则还原 */
+  /** Saves on blur; otherwise reverts */
   submitOnBlur?: boolean
   disabled?: boolean
 }
@@ -120,7 +120,7 @@ export function InlineEdit({
 }
 
 export interface InlineEditPreviewProps extends React.ComponentProps<'button'> {
-  /** 悬停时显示编辑图标 */
+  /** Shows an edit icon on hover */
   showIcon?: boolean
 }
 

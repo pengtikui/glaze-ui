@@ -5,40 +5,40 @@ import { formatSignedPct, trendColors, trendFromNumber } from '@/lib/finance'
 import { TILE_THEMES, alpha, glass } from '@/lib/tokens'
 
 export interface HoldingsCardProps extends CardTileProps {
-  /** 卡片标题 */
+  /** Card title */
   title: string
-  /** 持仓总市值文本 */
+  /** Total holdings value text */
   totalValue: string
-  /** 累计盈亏文本 */
+  /** Total P&L text */
   totalPnl: string
-  /** 累计盈亏收益率（百分比数值，如 `8.42`） */
+  /** Total P&L return (percent number, e.g. `8.42`) */
   totalPnlPct: number
-  /** 持仓标的列表 */
+  /** Holdings */
   positions: HoldingPosition[]
-  /** 币种符号（默认 `¥`） */
+  /** Currency symbol (default `¥`) */
   currency?: string
-  /** 点击某一行持仓时的回调 */
+  /** Called when a holding row is clicked */
   onSelect?: (symbol: string) => void
 }
 
 export interface HoldingPosition {
-  /** 证券代码 */
+  /** Ticker */
   symbol: string
-  /** 证券名称 */
+  /** Security name */
   name: string
-  /** 持仓数量 */
+  /** Position size */
   qty: number
-  /** 持仓均价 */
+  /** Average cost */
   avgCost: number
-  /** 最新现价 */
+  /** Last price */
   lastPrice: number
-  /** 持仓市值文本 */
+  /** Position value text */
   marketValue: string
-  /** 浮动盈亏文本 */
+  /** Unrealized P&L text */
   pnl: string
-  /** 浮动盈亏收益率（百分比数值） */
+  /** Unrealized P&L return (percent number) */
   pnlPct: number
-  /** 仓位占比（0–100） */
+  /** Position weight (0–100) */
   weight: number
 }
 

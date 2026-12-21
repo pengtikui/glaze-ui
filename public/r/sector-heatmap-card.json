@@ -2,8 +2,8 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "sector-heatmap-card",
   "type": "registry:component",
-  "title": "W37 板块热力 (SectorHeatmapCard)",
-  "description": "板块热力（W37 · 尺寸 W）— 涨跌图例条 · 板块热力网格 · 名称 + 涨跌幅",
+  "title": "W37 Sector Heatmap (SectorHeatmapCard)",
+  "description": "Sector Heatmap (W37 · size W) — Trend legend bar · sector grid tiles · name and percentage change",
   "dependencies": [
     "cn"
   ],

@@ -71,48 +71,48 @@ import type { Hue, Status } from '@/lib/tokens'
 
 export interface DataManagementBlockProps
   extends Omit<React.ComponentProps<'section'>, 'title' | 'onSelect' | 'onSubmit' | 'onChange'> {
-  /** 表格区域标题 */
+  /** Table section title */
   title?: string
-  /** 表格区域副标题（数据统计或状态） */
+  /** Table section subtitle (data stats or status) */
   subtitle?: string
-  /** 初始订单记录列表 */
+  /** Initial order records */
   defaultRecords?: ManagedRecord[]
-  /** 顶部指标条中的签约总额文案 */
+  /** Total contract value text in the metrics bar at the top */
   totalAmountLabel?: string
-  /** 新建订单后触发 */
+  /** Called after an order is created */
   onCreate?: (record: ManagedRecord) => void
-  /** 批准订单后触发 */
+  /** Called after an order is approved */
   onApprove?: (record: ManagedRecord) => void
-  /** 删除订单后触发 */
+  /** Called after an order is deleted */
   onDelete?: (record: ManagedRecord) => void
-  /** 打开订单详情抽屉时触发 */
+  /** Called when the order details drawer opens */
   onInspect?: (record: ManagedRecord) => void
 }
 
 export interface ManagedRecord {
-  /** 订单编号 */
+  /** Order number */
   id: string
-  /** 项目名称 */
+  /** Project name */
   name: string
-  /** 归属团队名称 */
+  /** Owning team name */
   team: string
-  /** 团队标签色系 */
+  /** Team label hue */
   teamHue: Hue
-  /** 负责人姓名 */
+  /** Owner name */
   owner: string
-  /** 负责人头像缩写 */
+  /** Owner avatar initials */
   ownerInitials: string
-  /** 负责人头像色系 */
+  /** Owner avatar hue */
   ownerHue: Hue
-  /** 合同金额文案 */
+  /** Contract amount text */
   amount: string
-  /** 状态键值 */
+  /** Status key */
   statusKey: 'active' | 'review' | 'paused'
-  /** 状态展示文案 */
+  /** Status display text */
   statusLabel: string
-  /** 语义状态色 */
+  /** Semantic status color */
   status: Status
-  /** 最近更新时间 */
+  /** Last updated time */
   updatedAt: string
 }
 

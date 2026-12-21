@@ -1,6 +1,6 @@
-# Stepper (步骤条)
+# Stepper
 
-> 横向或纵向步骤流程，已完成步骤可展示摘要。
+> Horizontal or vertical step flow with summaries for completed steps.
 
 ## Installation (shadcn CLI)
 
@@ -16,12 +16,12 @@ npx shadcn@latest add @glaze/stepper
 
 ## When to Use & Alternatives
 
-- 多步骤向导、审批节点或导入流程，明确当前所处步骤与完成状态
+- Multi-step wizards, approval pipelines, or import flows showing current step and completion status
 
 | Alternative | When to Choose It Instead |
 | --- | --- |
-| [Timeline (时间轴)](/llms/components/timeline.md) | 展示已发生的日志事件流而非流程进度 |
-| [Tabs (标签页)](/llms/components/tabs.md) | 各个面板无先后依赖，可任意自由跳转 |
+| [Timeline](/llms/components/timeline.md) | Historical event logs rather than workflow progress |
+| [Tabs](/llms/components/tabs.md) | Independent panels that can be visited in any order |
 
 ## API Reference
 
@@ -31,9 +31,9 @@ Extends: `React.ComponentProps<'ol'>`
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
-| `activeStep` | `number` | — | 当前步骤索引（0-based） |
-| `orientation?` | `StepperOrientation` | `'horizontal'` | 排列方向 |
-| `hue?` | `Hue` | — | 强调色 |
+| `activeStep` | `number` | — | Current step index (0-based) |
+| `orientation?` | `StepperOrientation` | `'horizontal'` | Orientation |
+| `hue?` | `Hue` | — | Accent color |
 
 ### StepperItem
 
@@ -41,7 +41,7 @@ Extends: `React.ComponentProps<'li'>`
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
-| `step` | `number` | — | 步骤索引（0-based） |
+| `step` | `number` | — | Step index (0-based) |
 
 ### StepperSeparator
 
@@ -100,8 +100,8 @@ Inherits standard Base UI / HTML element props.
 
 | Attribute | Description |
 | --- | --- |
-| `data-orientation` | 排列方向（horizontal | vertical） |
-| `data-status` | 步骤状态（complete | active | pending） |
+| `data-orientation` | Layout orientation (horizontal | vertical) |
+| `data-status` | Step status (complete | active | pending) |
 
 ## Source Code
 
@@ -116,11 +116,11 @@ export type StepperOrientation = 'horizontal' | 'vertical'
 export type StepStatus = 'complete' | 'active' | 'pending'
 
 export interface StepperProps extends React.ComponentProps<'ol'> {
-  /** 当前步骤索引（0-based） */
+  /** Current step index (0-based) */
   activeStep: number
-  /** 排列方向 */
+  /** Orientation */
   orientation?: StepperOrientation
-  /** 强调色 */
+  /** Accent color */
   hue?: Hue
 }
 
@@ -174,7 +174,7 @@ export function Stepper({
 }
 
 export interface StepperItemProps extends React.ComponentProps<'li'> {
-  /** 步骤索引（0-based） */
+  /** Step index (0-based) */
   step: number
 }
 
@@ -338,7 +338,7 @@ export function StepperDescription({ className, style, ...props }: React.Compone
   )
 }
 
-/** 仅在步骤处于 complete 状态时显示的已选值摘要。 */
+/** Summary of the chosen value, shown only when the step is complete. */
 export function StepperSummary({ className, ...props }: React.ComponentProps<'div'>) {
   const { status } = React.useContext(StepItemContext)
   if (status !== 'complete') return null

@@ -5,29 +5,29 @@ import { rebaseSeries, trendColors } from '@/lib/finance'
 import { TILE_THEMES, type MarketTrend } from '@/lib/tokens'
 
 export interface QuoteCardProps extends CardTileProps {
-  /** 代码或币种对（等宽展示，如 `NVDA`、`000001.SH`、`USD / CNY`） */
+  /** Ticker or currency pair (monospace, e.g. `NVDA`, `000001.SH`, `USD / CNY`) */
   symbol: string
-  /** 标的名称（如 `上证指数`、`英伟达`；汇率场景可省略） */
+  /** Instrument name (e.g. SSE Composite, NVIDIA; can be omitted for FX pairs) */
   name?: string
-  /** 格式化后的最新价或点位 */
+  /** Formatted last price or index level */
   price: string
-  /** 格式化后的涨跌额或涨跌点（如 `+20.56`） */
+  /** Formatted change in price or points (e.g. `+20.56`) */
   change?: string
-  /** 格式化后的涨跌幅（如 `+1.24%`），显示于右上胶囊 */
+  /** Formatted percent change (e.g. `+1.24%`), shown in the top-right pill */
   changePct: string
-  /** 涨跌方向（通过 TREND_HUES 映射红涨绿跌） */
+  /** Price direction (mapped to red-up/green-down via TREND_HUES) */
   trend: MarketTrend
-  /** 可选分时走势序列，传入后渲染自适应微图 */
+  /** Optional intraday series; renders an adaptive sparkline when passed */
   points?: number[]
-  /** 分时微图形态：line 折线（个股）/ area 面积（指数） */
+  /** Intraday sparkline style: line (stocks) / area (indices) */
   sparkVariant?: 'line' | 'area'
-  /** 交易状态标签（如 `交易中` / `已收盘`） */
+  /** Trading status tag (e.g. trading / closed) */
   marketStatus?: string
-  /** 区间最高价/点位 */
+  /** Period high price or level */
   high?: string
-  /** 区间最低价/点位 */
+  /** Period low price or level */
   low?: string
-  /** 底部区间说明文本（如 `24h 7.19 – 7.23`，不传 high/low 时展示） */
+  /** Range text at the bottom (e.g. `24h 7.19 – 7.23`, shown when high/low are not passed) */
   range?: string
 }
 

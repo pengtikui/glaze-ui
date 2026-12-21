@@ -44,55 +44,55 @@ import { useToast } from '@/components/ui/toast'
 
 export interface WorkspaceApprovalCenterBlockProps
   extends Omit<React.ComponentProps<'section'>, 'title' | 'onSelect' | 'onSubmit' | 'onChange'> {
-  /** 区块标题 */
+  /** Block title */
   title?: string
-  /** 区块副标题 */
+  /** Block subtitle */
   subtitle?: string
-  /** 审批单列表 */
+  /** Approval requests */
   items?: ApprovalCenterItem[]
-  /** 审批通过或驳回时回调 */
+  /** Called when a request is approved or rejected */
   onDecision?: (id: string, decision: 'approved' | 'rejected') => void
 }
 
 export type ApprovalFilterTab = 'pending' | 'processed' | 'all'
 
 export interface ApprovalCenterStep {
-  /** 审批人姓名 */
+  /** Approver name */
   approver: string
-  /** 节点说明 */
+  /** Step description */
   role: string
-  /** 节点状态 */
+  /** Step status */
   status: 'done' | 'current' | 'upcoming'
-  /** 处理时间 */
+  /** Handled at */
   time?: string
 }
 
 export interface ApprovalCenterItem {
-  /** 审批单唯一标识 */
+  /** Unique request ID */
   id: string
-  /** 审批单编号 */
+  /** Request number */
   code: string
-  /** 审批标题 */
+  /** Request title */
   title: string
-  /** 审批分类 */
+  /** Request category */
   category: string
-  /** 发起人信息 */
+  /** Requester info */
   requester: ApprovalRequester
-  /** 审批摘要 */
+  /** Request summary */
   summary: string
-  /** 金额或关键指标 */
+  /** Amount or key metric */
   amountOrMeta: string
-  /** 提交时间 */
+  /** Submitted at */
   submittedAt: string
-  /** 当前状态 */
+  /** Current status */
   state: ApprovalState
-  /** 成本中心或关联项目 */
+  /** Cost center or related project */
   project: string
-  /** 附件文件名列表 */
+  /** Attachment file names */
   attachments?: string[]
-  /** 审批链路节点 */
+  /** Approval chain steps */
   chain: ApprovalCenterStep[]
-  /** 审批意见 */
+  /** Approval comment */
   comment?: string
 }
 

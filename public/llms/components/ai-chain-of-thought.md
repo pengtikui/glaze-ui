@@ -1,6 +1,6 @@
-# AiChainOfThought (AI 思考步骤)
+# AiChainOfThought
 
-> 把 AI 的多步检索和分析显示成时间线。
+> Timeline view for multi-step AI retrieval and analysis.
 
 ## Installation (shadcn CLI)
 
@@ -16,13 +16,13 @@ npx shadcn@latest add @glaze/ai-chain-of-thought
 
 ## When to Use & Alternatives
 
-- 以有序步骤清单展示 Agent 的检索、工具与总结阶段及每步状态
+- Ordered step list presenting an agent’s retrieval, tool, and synthesis stages with per-step status
 
 | Alternative | When to Choose It Instead |
 | --- | --- |
-| [AiReasoning (AI 推理过程)](/llms/components/ai-reasoning.md) | 模型输出的是单段连续思考文本 |
-| [AiPlan (执行计划)](/llms/components/ai-plan.md) | 执行前先向用户展示待办计划清单并逐项勾选完成 |
-| [AiTraceWaterfall (AI 执行瀑布流)](/llms/components/ai-trace-waterfall.md) | 面向工程调试的完整 Span 耗时瀑布流 |
+| [AiReasoning](/llms/components/ai-reasoning.md) | Single continuous stream of model thinking text |
+| [AiPlan](/llms/components/ai-plan.md) | Upfront checklist of planned tasks updated as each step completes |
+| [AiTraceWaterfall](/llms/components/ai-trace-waterfall.md) | Engineering-grade span waterfall with full timing data |
 
 ## API Reference
 
@@ -38,7 +38,7 @@ Extends: `React.ComponentProps<typeof BaseCollapsible.Trigger>`
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
-| `badge?` | `React.ReactNode` | — | 标题右侧的标签，如步骤数 |
+| `badge?` | `React.ReactNode` | — | Tag to the right of the title, e.g. the step count |
 
 ### AiChainOfThoughtContent
 
@@ -76,7 +76,7 @@ Extends: `React.ComponentProps<'a'>`
 
 | Attribute | Description |
 | --- | --- |
-| `data-status` | 步骤状态（complete | active | pending | error） |
+| `data-status` | Step status (complete | active | pending | error) |
 
 ### CSS Variables
 
@@ -136,7 +136,7 @@ export function AiChainOfThought({
 
 export interface AiChainOfThoughtHeaderProps
   extends React.ComponentProps<typeof BaseCollapsible.Trigger> {
-  /** 标题右侧的标签，如步骤数 */
+  /** Tag to the right of the title, e.g. the step count */
   badge?: React.ReactNode
 }
 

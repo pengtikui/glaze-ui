@@ -1,6 +1,6 @@
-# HeatmapChart (热力图)
+# HeatmapChart
 
-> 二维网格密度与活跃度热力图，带单元格提示。
+> 2D grid density and activity heatmap with cell tooltips.
 
 ## Installation (shadcn CLI)
 
@@ -16,16 +16,16 @@ npx shadcn@latest add @glaze/heatmap-chart
 
 ## When to Use & Alternatives
 
-- 活跃日历、时段负载矩阵或相关性矩阵，用颜色深浅直观暴露高峰与低谷
+- Activity calendars, time-slot load matrices, or correlation matrices highlighting peaks and troughs by color intensity
 
 | Alternative | When to Choose It Instead |
 | --- | --- |
-| [ScatterChart (散点图)](/llms/components/scatter-chart.md) | 横纵轴为连续实数坐标而非离散格子 |
-| [BarChart (柱状图)](/llms/components/bar-chart.md) | 只需对比一维分类大小 |
+| [ScatterChart](/llms/components/scatter-chart.md) | Continuous numeric X/Y coordinates instead of discrete cells |
+| [BarChart](/llms/components/bar-chart.md) | Comparing a single dimension of categories |
 
 ## Keyboard & Reduced Motion
 
-- **Reduced Motion**: 系统开启减动效时自动取消过渡与脉冲动画
+- **Reduced Motion**: Automatically disables transitions and pulse animations when reduced motion is enabled
 
 ## API Reference
 
@@ -35,21 +35,21 @@ Extends: `Omit<React.ComponentProps<'div'>, 'children'>`
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
-| `values` | `readonly number[]` | — | 扁平化的强度数组（长度 = rows * cols），取值 0..4 或任意正数 |
-| `rows?` | `number` | `7` | 行数 |
-| `columns?` | `number` | `24` | 列数 |
-| `rowLabels?` | `readonly string[]` | — | 行标签（展示在左侧，如周一..周日） |
-| `axisLabels?` | `readonly string[]` | — | 列刻度标签（展示在底部，如 00 时..23 时） |
-| `hue?` | `Hue` | — | 单色色系；不传时使用 DATAVIZ_PALETTES.heatmapLevels |
-| `tone?` | `TileTone` | — | 配色跟随的卡片主题 |
-| `showLegend?` | `boolean` | `false` | 显示右上角少/多图例 |
-| `cellTooltip?` | `(cell: { row: number; col: number; value: number; level: number }) => React.ReactNode` | — | 自定义单元格悬停提示 |
+| `values` | `readonly number[]` | — | Flattened intensity array (length = rows * cols), values 0..4 or any positive number |
+| `rows?` | `number` | `7` | Number of rows |
+| `columns?` | `number` | `24` | Number of columns |
+| `rowLabels?` | `readonly string[]` | — | Row labels (shown on the left, e.g. Mon..Sun) |
+| `axisLabels?` | `readonly string[]` | — | Column tick labels (shown at the bottom, e.g. 00:00..23:00) |
+| `hue?` | `Hue` | — | Single hue; uses DATAVIZ_PALETTES.heatmapLevels when omitted |
+| `tone?` | `TileTone` | — | Card theme the colors follow |
+| `showLegend?` | `boolean` | `false` | Shows the less/more legend in the top-right corner |
+| `cellTooltip?` | `(cell: { row: number; col: number; value: number; level: number }) => React.ReactNode` | — | Custom cell hover tooltip |
 
 ### Data Attributes (Base UI State)
 
 | Attribute | Description |
 | --- | --- |
-| `data-level` | 单元格强度档位（0..4） |
+| `data-level` | Cell intensity level (0..4) |
 
 ## Source Code
 
@@ -61,23 +61,23 @@ import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip
 import { alpha, DATAVIZ_PALETTES, HUE_PALETTES, type Hue, type TileTone } from '@/lib/tokens'
 
 export interface HeatmapChartProps extends Omit<React.ComponentProps<'div'>, 'children'> {
-  /** 扁平化的强度数组（长度 = rows * cols），取值 0..4 或任意正数 */
+  /** Flattened intensity array (length = rows * cols), values 0..4 or any positive number */
   values: readonly number[]
-  /** 行数 */
+  /** Number of rows */
   rows?: number
-  /** 列数 */
+  /** Number of columns */
   columns?: number
-  /** 行标签（展示在左侧，如周一..周日） */
+  /** Row labels (shown on the left, e.g. Mon..Sun) */
   rowLabels?: readonly string[]
-  /** 列刻度标签（展示在底部，如 00 时..23 时） */
+  /** Column tick labels (shown at the bottom, e.g. 00:00..23:00) */
   axisLabels?: readonly string[]
-  /** 单色色系；不传时使用 DATAVIZ_PALETTES.heatmapLevels */
+  /** Single hue; uses DATAVIZ_PALETTES.heatmapLevels when omitted */
   hue?: Hue
-  /** 配色跟随的卡片主题 */
+  /** Card theme the colors follow */
   tone?: TileTone
-  /** 显示右上角少/多图例 */
+  /** Shows the less/more legend in the top-right corner */
   showLegend?: boolean
-  /** 自定义单元格悬停提示 */
+  /** Custom cell hover tooltip */
   cellTooltip?: (cell: { row: number; col: number; value: number; level: number }) => React.ReactNode
 }
 

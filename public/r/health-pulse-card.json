@@ -2,8 +2,8 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "health-pulse-card",
   "type": "registry:component",
-  "title": "S21 心率 (HealthPulseCard)",
-  "description": "心率（S21 · 尺寸 S）— BPM 大数字 · 心电折线",
+  "title": "S21 Heart Rate (HealthPulseCard)",
+  "description": "Heart Rate (S21 · size S) — Large BPM value · ECG sparkline",
   "dependencies": [
     "@phosphor-icons/react",
     "cn"

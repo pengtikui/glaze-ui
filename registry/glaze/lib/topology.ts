@@ -84,7 +84,7 @@ export interface TopologyNodeData extends Record<string, unknown> {
   address?: string
   /** Zone / region / rack location metadata */
   location?: string
-  /** Logical layer label (e.g. '边缘接入', '核心路由', '数据层') */
+  /** Logical layer label (e.g. 'Edge access', 'Core routing', 'Data layer') */
   layer?: string
   /** Compact inline telemetry metrics displayed on the node and inspector */
   metrics?: TopologyMetric[]
@@ -104,7 +104,7 @@ export interface TopologyNodeData extends Record<string, unknown> {
   density?: 'compact' | 'detailed'
   /** Optional custom icon element overriding the built-in kind icon */
   icon?: React.ReactNode
-  /** 未处理的告警数，大于 0 时显示在卡片右上角 */
+  /** Number of unhandled alerts; shown in the card's top-right corner when greater than 0 */
   alerts?: number
 }
 
@@ -121,7 +121,7 @@ export interface TopologyGroupData extends Record<string, unknown> {
   hue?: Hue
   /** Aggregate group health status */
   status?: Status
-  /** Summary text (e.g. '4/4 在线') */
+  /** Summary text (e.g. '4/4 online') */
   summary?: string
 }
 
@@ -142,11 +142,11 @@ export interface TopologyEdgeData extends Record<string, unknown> {
   status?: Status
   /** Whether to render flowing traffic animation */
   animated?: boolean
-  /** 在目标端画箭头，默认 true；物理链路等没有方向的连线设为 false */
+  /** Draws an arrow at the target end, true by default; set false for undirected links such as physical cabling */
   arrow?: boolean
-  /** 双向链路：两端都画箭头，流量动画双向流动 */
+  /** Bidirectional link: arrows at both ends, traffic animation flows both ways */
   bidirectional?: boolean
-  /** 线型：直角折线、贝塞尔曲线或直线 */
+  /** Line type: step, bezier curve or straight line */
   curve?: 'smoothstep' | 'bezier' | 'straight'
   /** Render static dashed line (e.g. backup / standby / logical link) */
   dashed?: boolean
@@ -157,13 +157,13 @@ export interface TopologyEdgeData extends Record<string, unknown> {
 }
 
 /**
- * 内置节点的类型名是 `topologyNode`。自定义节点起一个新名字（如 `'service'`），在
- * `TopologyCanvas` 的 `nodeTypes` 里注册；数据仍是 `TopologyNodeData`，追踪、筛选和检查器照常可用。
+ * The built-in node type name is `topologyNode`. Give a custom node a new name (e.g. `'service'`) and
+ * register it in `nodeTypes` on `TopologyCanvas`; its data is still `TopologyNodeData`, so tracing, filtering and the inspector keep working.
  */
 export type TopologyNodeItem<TType extends string = string> = Node<TopologyNodeData, TType>
 export type TopologyGroupItem = Node<TopologyGroupData, 'topologyGroup'>
 export type TopologyFlowNode = TopologyNodeItem | TopologyGroupItem
-/** 内置连线的类型名是 `topologyEdge`；自定义连线同理，在 `edgeTypes` 里注册。 */
+/** The built-in edge type name is `topologyEdge`; register custom edges the same way in `edgeTypes`. */
 export type TopologyFlowEdge<TType extends string = string> = Edge<TopologyEdgeData, TType>
 
 export interface TopologyTraceResult {
@@ -551,21 +551,21 @@ export function computeFaultImpact(
 }
 
 export interface TopologyHighlight {
-  /** 要高亮的节点 */
+  /** Nodes to highlight */
   nodeIds: readonly string[]
-  /** 要高亮的连线 */
+  /** Edges to highlight */
   edgeIds: readonly string[]
 }
 
 /**
- * 两个节点之间跳数最少的路径，按从起点到终点的顺序返回；走不通时返回 null。
- * 结果可以直接传给 `TopologyCanvas` 的 `highlight`。
+ * Path with the fewest hops between two nodes, returned in order from start to end; null when unreachable.
+ * The result can be passed directly to `highlight` on `TopologyCanvas`.
  */
 export function findTopologyPath(
   edges: readonly TopologyFlowEdge[],
   fromId: string,
   toId: string,
-  { directed = true }: { /** 只沿连线方向走；物理网络这类无方向的图设为 false */ directed?: boolean } = {},
+  { directed = true }: { /** Only follows edge direction; set false for undirected graphs such as physical networks */ directed?: boolean } = {},
 ): TopologyHighlight | null {
   if (fromId === toId) return { nodeIds: [fromId], edgeIds: [] }
 
@@ -609,12 +609,12 @@ export function findTopologyPath(
 }
 
 export type TopologyStatusSummary = Record<Status, number> & {
-  /** 节点总数，不含分组 */
+  /** Total number of nodes, excluding groups */
   total: number
 }
 
 /**
- * 按健康状态统计节点数，不含分组本身。`statusOverrides` 传故障模拟的结果。
+ * Counts nodes by health status, excluding groups themselves. Pass failure simulation results as `statusOverrides`.
  */
 export function summarizeTopologyStatus(
   nodes: readonly TopologyFlowNode[],
@@ -637,8 +637,8 @@ export function summarizeTopologyStatus(
 }
 
 /**
- * 按关键词和健康状态筛选节点，返回命中的节点 ID（不含分组），顺序同 `nodes`。
- * 关键词匹配名称、副标题、地址、标签和层级。
+ * Filters nodes by keyword and health status; returns matching node IDs (excluding groups) in `nodes` order.
+ * Keywords match name, subtitle, address, tags and layer.
  */
 export function matchTopologyNodes(
   nodes: readonly TopologyFlowNode[],
@@ -669,7 +669,7 @@ export function matchTopologyNodes(
   return matched
 }
 
-/** 折叠后的分组在画布上的尺寸 */
+/** Size of a collapsed group on the canvas */
 export const TOPOLOGY_COLLAPSED_GROUP_SIZE = { width: 264, height: 76 } as const
 
 const STATUS_SEVERITY: Record<Status, number> = {
@@ -681,17 +681,17 @@ const STATUS_SEVERITY: Record<Status, number> = {
 }
 
 export interface TopologyCollapseResult {
-  /** 折叠后仍然显示的节点 */
+  /** Nodes still shown after collapsing */
   nodes: TopologyFlowNode[]
-  /** 折叠后的连线：端点在折叠分组里的改接到分组上，同一对端点之间的多条合并成一条 */
+  /** Edges after collapsing: endpoints inside collapsed groups reconnect to the group, and multiple edges between the same pair merge into one */
   edges: TopologyFlowEdge[]
-  /** 被收起的节点 ID → 代替它显示的分组 ID */
+  /** Collapsed node ID → ID of the group shown in its place */
   collapsedInto: Map<string, string>
 }
 
 /**
- * 把指定分组收起：分组里的节点隐藏，进出分组的连线改接到分组本身。
- * `TopologyCanvas` 内部已经在用，传 `collapsedGroupIds` 即可；只有自己接 React Flow 时才需要直接调用。
+ * Collapses the given groups: nodes inside are hidden and edges into or out of the group reconnect to the group itself.
+ * `TopologyCanvas` already uses this internally, so just pass `collapsedGroupIds`; call it directly only when wiring React Flow yourself.
  */
 export function collapseTopologyGroups(
   nodes: TopologyFlowNode[],
@@ -703,7 +703,7 @@ export function collapseTopologyGroups(
 
   const nodeMap = new Map<string, TopologyFlowNode>(nodes.map((n) => [n.id, n]))
   for (const n of nodes) {
-    // 嵌套时以最外层收起的分组为准
+    // When nested, the outermost collapsed group wins
     const ancestors = collectTopologyAncestorIds(n.id, nodeMap)
     for (let i = ancestors.length - 1; i >= 0; i -= 1) {
       if (collapsedGroupIds.has(ancestors[i])) {
@@ -739,7 +739,7 @@ export function collapseTopologyGroups(
       visibleEdges.push(e)
       continue
     }
-    // 两端都在同一个收起的分组里
+    // Both ends are inside the same collapsed group
     if (source === target) continue
 
     const key = `${source}>${target}`
@@ -1218,19 +1218,19 @@ export interface TopologyViewContextValue {
   edgeStatusOverrides: Map<string, Status>
   /** Select a node or edge programmatically */
   selectItem: (selection: TopologySelection | null) => void
-  /** 搜索或状态筛选命中的节点 ID，按节点顺序；没有筛选时为 null */
+  /** Node IDs matched by search or status filter, in node order; null when no filter is active */
   matchedNodeIds: readonly string[] | null
-  /** 已收起的分组 */
+  /** Collapsed groups */
   collapsedGroupIds: ReadonlySet<string>
-  /** 每个分组里各状态的节点数，含嵌套分组里的节点 */
+  /** Node count per status in each group, including nodes in nested groups */
   groupSummaries: ReadonlyMap<string, TopologyStatusSummary>
-  /** 分组是否可以收起 */
+  /** Whether the group can be collapsed */
   collapsibleGroups: boolean
-  /** 收起或展开分组；传入的列表会整体替换当前已收起的分组 */
+  /** Collapses or expands groups; the passed list replaces the current set of collapsed groups */
   setCollapsedGroupIds: (groupIds: string[]) => void
-  /** 节点不在可视范围内时，把视口移到节点上；节点在收起的分组里时移到分组上 */
+  /** Pans the viewport to the node when it's out of view; to its group when the node is inside a collapsed group */
   focusNode: (nodeId: string) => void
-  /** 按画布的 `fitViewOptions` 适应窗口 */
+  /** Fits the view using the canvas `fitViewOptions` */
   fitView: () => void
 }
 

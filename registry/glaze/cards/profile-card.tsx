@@ -17,48 +17,48 @@ import {
 } from '@/lib/tokens'
 
 export interface ProfileStatItem {
-  /** 指标标签 */
+  /** Metric label */
   label: string
-  /** 指标数值 */
+  /** Metric value */
   value: string
 }
 
 export interface ProfileCardProps extends CardTileProps {
-  /** 姓名或创作者展示名 */
+  /** Name or creator display name */
   name: string
-  /** 职位或副标题（职场名片模式） */
+  /** Title or subtitle (business card mode) */
   role?: string
-  /** 账号 Handle（创作者简介模式，如 `@pengtikui`） */
+  /** Account handle (creator mode, e.g. `@pengtikui`) */
   handle?: string
-  /** 个人简介正文 */
+  /** Bio */
   bio?: string
-  /** 头像图片 URL */
+  /** Avatar image URL */
   avatarSrc?: string
-  /** 头像缩写回退字符 */
+  /** Avatar initials fallback */
   initials: string
-  /** 头像色系 */
+  /** Avatar hue */
   avatarHue?: Hue
-  /** 是否显示认证徽章 */
+  /** Whether to show the verified badge */
   verified?: boolean
-  /** 在线或工作状态 */
+  /** Online or work status */
   status?: Status
-  /** 状态文本（传入后在右上角展示状态胶囊） */
+  /** Status text (shows a status pill in the top-right corner when passed) */
   statusLabel?: string
-  /** 所在城市或坐标 */
+  /** City or location */
   location?: string
-  /** 身份标签列表（最多展示 3 个） */
+  /** Identity tags (shows up to 3) */
   tags?: string[]
-  /** 底部 3 栏数据指标（职场名片模式） */
+  /** Three stats at the bottom (business card mode) */
   stats?: ProfileStatItem[]
-  /** 个人主页链接（用于分享复制） */
+  /** Profile link (for copy/share) */
   profileUrl?: string
-  /** 受控关注状态 */
+  /** Follow state (controlled) */
   following?: boolean
-  /** 默认关注状态 */
+  /** Default follow state */
   defaultFollowing?: boolean
-  /** 关注状态切换回调（传入后展示关注按钮） */
+  /** Called when follow is toggled (shows the follow button when passed) */
   onFollowChange?: (following: boolean) => void
-  /** 复制主页链接回调 */
+  /** Called when the profile link is copied */
   onShare?: (url: string) => void
 }
 

@@ -1,6 +1,6 @@
-# AiClarifyingQuestion (AI 澄清提问)
+# AiClarifyingQuestion
 
-> AI 追问时提供快捷选项与自定义输入，答完折叠为摘要。
+> Follow-up prompt with quick options and custom input that collapses to a summary after answering.
 
 ## Installation (shadcn CLI)
 
@@ -16,12 +16,12 @@ npx shadcn@latest add @glaze/ai-clarifying-question
 
 ## When to Use & Alternatives
 
-- Agent 执行前需求不明确时，在对话中给出结构化单选/多选/补充输入卡片让用户澄清
+- Structured single-select, multi-select, or free-text follow-up card when the agent needs clarification before acting
 
 | Alternative | When to Choose It Instead |
 | --- | --- |
-| [AiConfirmation (操作确认)](/llms/components/ai-confirmation.md) | 方案已确定，只需用户点击批准或拒绝 |
-| [AiSuggestions (建议与任务队列)](/llms/components/ai-suggestions.md) | 非阻塞的快捷追问气泡，点一下直接发消息 |
+| [AiConfirmation](/llms/components/ai-confirmation.md) | The action is already defined and only needs approve or reject |
+| [AiSuggestions](/llms/components/ai-suggestions.md) | Non-blocking quick follow-up chips sent immediately on click |
 
 ## API Reference
 
@@ -31,10 +31,10 @@ Extends: `Omit<React.ComponentProps<'div'>, 'defaultValue'>`
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
-| `value?` | `string` | — | 已选或已输入的答案（受控） |
+| `value?` | `string` | — | Selected or typed answer (controlled) |
 | `defaultValue?` | `string` | — | — |
 | `onValueChange?` | `(answer: string) => void` | — | — |
-| `collapsible?` | `boolean` | `true` | 提交回答后自动折叠为摘要 |
+| `collapsible?` | `boolean` | `true` | Collapses to a summary after the answer is submitted |
 
 ### AiClarifyingQuestionHeader
 
@@ -57,8 +57,8 @@ Extends: `Omit<React.ComponentProps<'button'>, 'value'>`
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
-| `value` | `string` | — | 选项值（提交时作为回答） |
-| `shortcut?` | `string` | — | 快捷数字键，如 `1`、`2`、`3`、`4` |
+| `value` | `string` | — | Option value (submitted as the answer) |
+| `shortcut?` | `string` | — | Number shortcut key, e.g. `1`, `2`, `3`, `4` |
 | `description?` | `React.ReactNode` | — | — |
 
 ### AiClarifyingQuestionInput
@@ -86,8 +86,8 @@ Extends: `Omit<React.ComponentProps<'form'>, 'onSubmit'>`
 
 | Attribute | Description |
 | --- | --- |
-| `data-answered` | 已完成作答并折叠 |
-| `data-selected` | 当前选中选项 |
+| `data-answered` | Present when answered and collapsed |
+| `data-selected` | Present on the selected option |
 
 ### CSS Variables
 
@@ -106,11 +106,11 @@ import { PRESS_CLASS } from '@/lib/motion'
 
 export interface AiClarifyingQuestionProps
   extends Omit<React.ComponentProps<'div'>, 'defaultValue'> {
-  /** 已选或已输入的答案（受控） */
+  /** Selected or typed answer (controlled) */
   value?: string
   defaultValue?: string
   onValueChange?: (answer: string) => void
-  /** 提交回答后自动折叠为摘要 */
+  /** Collapses to a summary after the answer is submitted */
   collapsible?: boolean
 }
 
@@ -273,9 +273,9 @@ export function AiClarifyingQuestionOptions({
 
 export interface AiClarifyingQuestionOptionProps
   extends Omit<React.ComponentProps<'button'>, 'value'> {
-  /** 选项值（提交时作为回答） */
+  /** Option value (submitted as the answer) */
   value: string
-  /** 快捷数字键，如 `1`、`2`、`3`、`4` */
+  /** Number shortcut key, e.g. `1`, `2`, `3`, `4` */
   shortcut?: string
   description?: React.ReactNode
 }

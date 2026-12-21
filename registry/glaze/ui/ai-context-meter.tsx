@@ -61,11 +61,11 @@ export function AiContextMeter({ usage, ...props }: AiContextMeterProps) {
 
 export interface AiContextMeterTriggerProps
   extends React.ComponentProps<typeof BasePopover.Trigger> {
-  /** soft 放在白色背景上，white 放在浅灰或柔彩背景上 */
+  /** soft for white backgrounds, white for light gray or pastel backgrounds */
   surface?: 'soft' | 'white'
 }
 
-/** 圆环加百分比；传 children 换成自己的内容。 */
+/** Ring plus percentage; pass children to replace it with your own content. */
 export function AiContextMeterTrigger({
   surface = 'soft',
   className,
@@ -135,7 +135,7 @@ export function AiContextMeterContent({
   )
 }
 
-/** 标题、百分比、已用 / 上限和预估费用。 */
+/** Title, percentage, used / limit and estimated cost. */
 export function AiContextMeterHeader({ className, ...props }: React.ComponentProps<'div'>) {
   const { usage, pct, ringColor } = React.useContext(AiContextMeterContext)
   return (
@@ -162,7 +162,7 @@ export function AiContextMeterHeader({ className, ...props }: React.ComponentPro
   )
 }
 
-/** 输入、缓存、推理、输出各占多少的分段条。 */
+/** Segmented bar showing the share of input, cache, reasoning and output. */
 export function AiContextMeterBreakdown({ className, ...props }: React.ComponentProps<'div'>) {
   const { usage } = React.useContext(AiContextMeterContext)
   const segments = [
@@ -192,7 +192,7 @@ export function AiContextMeterBreakdown({ className, ...props }: React.Component
   )
 }
 
-/** 各类 Token 的明细行。 */
+/** Breakdown row for each token type. */
 export function AiContextMeterDetails({ className, ...props }: React.ComponentProps<'div'>) {
   const { usage } = React.useContext(AiContextMeterContext)
   const rows = [
@@ -253,7 +253,7 @@ const AiModelSelectorContext = React.createContext<AiModelSelectorContextValue>(
   select: () => {},
 })
 
-/** 选中后自动关闭浮层。 */
+/** Closes the popup after selection. */
 export function AiModelSelector({
   value,
   onValueChange,
@@ -295,12 +295,12 @@ export function AiModelSelector({
 
 export interface AiModelSelectorTriggerProps
   extends React.ComponentProps<typeof BasePopover.Trigger> {
-  /** 当前模型的颜色 */
+  /** Color of the current model */
   hue?: Hue
   surface?: 'soft' | 'white'
 }
 
-/** children 放当前模型名。 */
+/** Put the current model name in children. */
 export function AiModelSelectorTrigger({
   hue = 'periwinkle',
   surface = 'soft',

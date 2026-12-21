@@ -22,79 +22,79 @@ import type { Hue } from '@/lib/tokens'
 
 export interface WorkspaceReviewCommentsBlockProps
   extends Omit<React.ComponentProps<'section'>, 'title' | 'onSelect' | 'onSubmit' | 'onChange'> {
-  /** 区块标题 */
+  /** Block title */
   title?: string
-  /** 可选副标题（展示数据或状态） */
+  /** Optional subtitle (data or status) */
   subtitle?: string
-  /** 评审讨论主题列表 */
+  /** Review discussion threads */
   threads?: ReviewCommentThread[]
-  /** 默认筛选状态 */
+  /** Initial filter status */
   defaultFilter?: 'open' | 'resolved'
-  /** 当前回复人信息 */
+  /** Current replier info */
   currentUser?: ReviewCommentAuthor
-  /** 提交主题回复时触发 */
+  /** Called when a thread reply is submitted */
   onReply?: (threadId: string, content: string) => void
-  /** 切换主题解决或重开状态时触发 */
+  /** Called when a thread is resolved or reopened */
   onResolveChange?: (threadId: string, resolved: boolean) => void
 }
 
 export interface ReviewCommentAuthor {
-  /** 成员姓名 */
+  /** Member name */
   name: string
-  /** 头像缩写 */
+  /** Avatar initials */
   initials: string
-  /** 角色或部门标签 */
+  /** Role or department tag */
   role?: string
-  /** 头像色系 */
+  /** Avatar hue */
   hue: Hue
 }
 
 export interface ReviewMention {
-  /** 被提及人姓名 */
+  /** Mentioned person's name */
   name: string
-  /** 标签色系 */
+  /** Tag hue */
   hue: Hue
 }
 
 export interface ReviewCommentReply {
-  /** 回复唯一标识 */
+  /** Unique reply ID */
   id: string
-  /** 回复人信息 */
+  /** Replier info */
   author: ReviewCommentAuthor
-  /** 回复时间 */
+  /** Reply time */
   createdAt: string
-  /** 提及成员列表 */
+  /** Mentioned members */
   mentions?: ReviewMention[]
-  /** 回复正文 */
+  /** Reply body */
   content: string
-  /** 点赞数 */
+  /** Like count */
   likes: number
-  /** 当前用户是否已点赞 */
+  /** Whether the current user has liked it */
   liked?: boolean
 }
 
 export interface ReviewCommentThread {
-  /** 主题唯一标识 */
+  /** Unique thread ID */
   id: string
-  /** 对应文档章节或位置 */
+  /** Related document section or location */
   section: string
-  /** 章节标签色系 */
+  /** Section tag hue */
   sectionHue?: Hue
-  /** 发起人信息 */
+  /** Author info */
   author: ReviewCommentAuthor
-  /** 发起时间 */
+  /** Created at */
   createdAt: string
-  /** 提及成员列表 */
+  /** Mentioned members */
   mentions?: ReviewMention[]
-  /** 评论正文 */
+  /** Comment body */
   content: string
-  /** 点赞数 */
+  /** Like count */
   likes: number
-  /** 当前用户是否已点赞 */
+  /** Whether the current user has liked it */
   liked?: boolean
-  /** 是否已解决 */
+  /** Whether resolved */
   resolved: boolean
-  /** 嵌套回复列表 */
+  /** Nested replies */
   replies: ReviewCommentReply[]
 }
 

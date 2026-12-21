@@ -2,8 +2,8 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "split-compare-card",
   "type": "registry:component",
-  "title": "F16 分栏对比 (SplitCompareCard)",
-  "description": "分栏对比（F16 · 尺寸 F）— 双版本灰度配置与指标拖拽对照",
+  "title": "F16 Split Compare (SplitCompareCard)",
+  "description": "Split Compare (F16 · size F) — Side-by-side canary configuration and metric comparison with draggable divider",
   "dependencies": [
     "cn"
   ],

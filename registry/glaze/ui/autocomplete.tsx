@@ -13,22 +13,22 @@ import { POPUP_SURFACE, POPUP_TRANSITION_CLASS } from '@/lib/motion'
 
 export interface AutocompleteInputProps
   extends Omit<React.ComponentProps<typeof BaseAutocomplete.Input>, 'className' | 'size'> {
-  /** 加在输入框外壳上 */
+  /** Goes on the input shell */
   className?: string
-  /** 底色：soft 放在白卡上，white 放在页面背景上 */
+  /** Background: soft on white cards, white on the page background */
   surface?: InputSurface
-  /** 高度：sm 36px，md 44px */
+  /** Height: sm 36px, md 44px */
   size?: InputSize
-  /** 左侧的搜索图标 */
+  /** Search icon on the left */
   showIcon?: boolean
-  /** 有内容时右侧的清空按钮 */
+  /** Clear button on the right when there is input */
   showClear?: boolean
 }
 
-/** 自动补全的根部件，不渲染 DOM。 */
+/** Autocomplete root; renders no DOM. */
 export const Autocomplete = BaseAutocomplete.Root
 
-/** 带搜索图标的输入框。`className` 落在外壳上，其余 props 落在 input 上。 */
+/** Input with a search icon. `className` goes on the shell, other props go on the input. */
 export function AutocompleteInput({
   className,
   surface = 'soft',
@@ -93,7 +93,7 @@ export interface AutocompleteContentProps
       'side' | 'sideOffset' | 'align' | 'alignOffset' | 'anchor'
     > {}
 
-/** 建议面板。`className` 落在面板上。 */
+/** Suggestion panel. `className` goes on the panel. */
 export function AutocompleteContent({
   side,
   sideOffset = 8,

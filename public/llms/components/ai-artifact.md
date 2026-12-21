@@ -1,6 +1,6 @@
-# AiArtifact (产物预览)
+# AiArtifact
 
-> AI 生成内容的预览面板与检查点。
+> Preview pane and checkpoints for AI-generated artifacts.
 
 ## Installation (shadcn CLI)
 
@@ -16,11 +16,11 @@ npx shadcn@latest add @glaze/ai-artifact
 
 ## When to Use & Alternatives
 
-- 在对话旁或卡片内承载可独立预览、复制与切换源码/渲染态的生成产物（文档、组件、HTML）
+- Dedicated container for generated deliverables (documents, components, HTML) with copy and preview/source switching
 
 | Alternative | When to Choose It Instead |
 | --- | --- |
-| [AiCodeBlock (代码块与终端)](/llms/components/ai-code-block.md) | 对话流里内联展示单段代码，无需独立产物头部和预览切换 |
+| [AiCodeBlock](/llms/components/ai-code-block.md) | Short inline code block in chat without a separate artifact header or live preview |
 
 ## API Reference
 
@@ -31,7 +31,7 @@ Extends: `React.ComponentProps<'div'>`
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
 | `hue?` | `Hue` | `'periwinkle'` | — |
-| `view?` | `AiArtifactView` | — | 当前视图（受控） |
+| `view?` | `AiArtifactView` | — | Current view (controlled) |
 | `defaultView?` | `AiArtifactView` | `'preview'` | — |
 | `onViewChange?` | `(view: AiArtifactView) => void` | — | — |
 
@@ -47,7 +47,7 @@ Extends: `React.ComponentProps<'div'>`
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
-| `icon?` | `React.ReactNode` | — | 替换左侧的文件图标 |
+| `icon?` | `React.ReactNode` | — | Replaces the file icon on the left |
 
 ### AiArtifactTitle
 
@@ -55,7 +55,7 @@ Extends: `React.ComponentProps<'div'>`
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
-| `badge?` | `React.ReactNode` | — | 标题后的小标签，如文件类型 |
+| `badge?` | `React.ReactNode` | — | Small tag after the title, e.g. the file type |
 
 ### AiArtifactDescription
 
@@ -81,7 +81,7 @@ Extends: `React.ComponentProps<'div'>`
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
-| `view?` | `AiArtifactView` | — | 只在对应视图下显示；不传时总是显示 |
+| `view?` | `AiArtifactView` | — | Shown only in the matching view; always shown when omitted |
 
 ### AiCheckpoint
 
@@ -108,7 +108,7 @@ Extends: `React.ComponentProps<'div'>`
 
 | Attribute | Description |
 | --- | --- |
-| `data-view` | 当前视图（preview | code） |
+| `data-view` | Active view mode (preview | code) |
 
 ### CSS Variables
 
@@ -129,7 +129,7 @@ export type AiArtifactView = 'preview' | 'code'
 
 export interface AiArtifactProps extends React.ComponentProps<'div'> {
   hue?: Hue
-  /** 当前视图（受控） */
+  /** Current view (controlled) */
   view?: AiArtifactView
   defaultView?: AiArtifactView
   onViewChange?: (view: AiArtifactView) => void
@@ -216,11 +216,11 @@ export function AiArtifactHeader({ className, ...props }: React.ComponentProps<'
 }
 
 export interface AiArtifactHeadingProps extends React.ComponentProps<'div'> {
-  /** 替换左侧的文件图标 */
+  /** Replaces the file icon on the left */
   icon?: React.ReactNode
 }
 
-/** 图标加标题区；children 放 AiArtifactTitle、AiArtifactDescription。 */
+/** Icon and title area; put AiArtifactTitle and AiArtifactDescription in children. */
 export function AiArtifactHeading({ icon, className, children, ...props }: AiArtifactHeadingProps) {
   const { hue } = React.useContext(AiArtifactContext)
   return (
@@ -243,7 +243,7 @@ export function AiArtifactHeading({ icon, className, children, ...props }: AiArt
 }
 
 export interface AiArtifactTitleProps extends React.ComponentProps<'div'> {
-  /** 标题后的小标签，如文件类型 */
+  /** Small tag after the title, e.g. the file type */
   badge?: React.ReactNode
 }
 
@@ -292,7 +292,7 @@ export function AiArtifactActions({ className, ...props }: React.ComponentProps<
   )
 }
 
-/** 预览 / 源码切换。 */
+/** Preview / source toggle. */
 export function AiArtifactViewToggle({ className }: { className?: string }) {
   const { view, setView } = React.useContext(AiArtifactContext)
   return (
@@ -310,7 +310,7 @@ export function AiArtifactViewToggle({ className }: { className?: string }) {
 }
 
 export interface AiArtifactContentProps extends React.ComponentProps<'div'> {
-  /** 只在对应视图下显示；不传时总是显示 */
+  /** Shown only in the matching view; always shown when omitted */
   view?: AiArtifactView
 }
 

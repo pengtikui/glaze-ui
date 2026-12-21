@@ -2,8 +2,8 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "page-auth-onboarding",
   "type": "registry:block",
-  "title": "Page 05 · 登录与新用户引导",
-  "description": "登录、四步空间引导向导与安全会话恢复。",
+  "title": "Page 05 · Auth & Onboarding Portal",
+  "description": "Sign-in screen, four-step workspace onboarding wizard, and session recovery.",
   "registryDependencies": [
     "@glaze/auth-login-block",
     "@glaze/auth-onboarding-wizard-block",

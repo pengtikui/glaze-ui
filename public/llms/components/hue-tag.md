@@ -1,6 +1,6 @@
-# HueTag (彩色标签)
+# HueTag
 
-> 9 种颜色的小标签。
+> Compact tag in 9 pastel hues.
 
 ## Installation (shadcn CLI)
 
@@ -16,14 +16,14 @@ npx shadcn@latest add @glaze/hue-tag
 
 ## When to Use & Alternatives
 
-- 按 9 种柔彩色区分分类、部门、环境或内容标签
-- 展示非状态语义的只读元信息
+- Distinguish categories, departments, environments, or content labels across the 9 pastel hues
+- Display read-only metadata without status semantics
 
 | Alternative | When to Choose It Instead |
 | --- | --- |
-| [StatusPill (状态标签)](/llms/components/status-pill.md) | 表达正常/警告/错误/信息/停用语义 |
-| [Toggle (切换按钮)](/llms/components/toggle.md) | 标签需要点击切换筛选选中态 |
-| [Combobox (可搜索下拉)](/llms/components/combobox.md) | 需要输入并增删多个标签（ComboboxTagInput） |
+| [StatusPill](/llms/components/status-pill.md) | Semantic states (normal, warning, error, info, inactive) |
+| [Toggle](/llms/components/toggle.md) | Interactive filter chips that toggle selected state on click |
+| [Combobox](/llms/components/combobox.md) | Typing to add or remove multiple tags (ComboboxTagInput) |
 
 ## API Reference
 
@@ -34,15 +34,15 @@ Extends: `React.ComponentProps<'span'>`
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
 | `hue?` | `Hue` | `'periwinkle'` | — |
-| `tone?` | `'soft' \| 'solid' \| 'neutral'` | `'soft'` | soft 浅底深字、solid 实色底白字、neutral 灰底 |
+| `tone?` | `'soft' \| 'solid' \| 'neutral'` | `'soft'` | soft light background with dark text, solid solid fill with white text, neutral gray background |
 | `size?` | `'xs' \| 'sm' \| 'md'` | `'md'` | — |
 
 ### Data Attributes (Base UI State)
 
 | Attribute | Description |
 | --- | --- |
-| `data-hue` | 当前颜色 |
-| `data-tone` | 当前样式（soft | solid | neutral） |
+| `data-hue` | Current hue |
+| `data-tone` | Current surface style (soft | solid | neutral) |
 
 ## Source Code
 
@@ -53,7 +53,7 @@ import type { Hue } from '@/lib/tokens'
 
 export interface HueTagProps extends React.ComponentProps<'span'> {
   hue?: Hue
-  /** soft 浅底深字、solid 实色底白字、neutral 灰底 */
+  /** soft light background with dark text, solid solid fill with white text, neutral gray background */
   tone?: 'soft' | 'solid' | 'neutral'
   size?: 'xs' | 'sm' | 'md'
 }
@@ -104,7 +104,7 @@ export function HueTag({
         'inline-flex items-center gap-1 rounded-full font-semibold whitespace-nowrap select-none',
         SIZE_CLASSES[size],
         tone === 'neutral' && 'bg-glaze-n50 text-glaze-n700',
-        // 实色底上的字在两种模式下都是白色
+        // Text on solid fills is white in both color modes
         tone === 'solid' && cn('glaze-on-dark text-glaze-n0', SOLID_CLASSES[hue]),
         tone === 'soft' && SOFT_CLASSES[hue],
         className,

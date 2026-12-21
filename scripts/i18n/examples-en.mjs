@@ -17,6 +17,7 @@
  *   node scripts/i18n/examples-en.mjs report [file|dir ...]   untranslated runs per file
  *   node scripts/i18n/examples-en.mjs todo <file>             JSON skeleton of missing runs
  *   node scripts/i18n/examples-en.mjs check                    exit 1 if anything is missing
+ *                                                              (also checks scripts/i18n/api-zh.json)
  */
 import fs from 'node:fs'
 import path from 'node:path'
@@ -300,6 +301,27 @@ function resolveTargets(args) {
   })
 }
 
+/**
+ * Prop descriptions come from the (English) source JSDoc; the zh docs pages show the Chinese
+ * from scripts/i18n/api-zh.json (English text → Chinese). List component props missing one.
+ */
+function checkApiZh() {
+  const apiFile = path.join(ROOT, 'src/docs/generated/components-api.json')
+  const zh = JSON.parse(fs.readFileSync(path.join(ROOT, 'scripts/i18n/api-zh.json'), 'utf8'))
+  const missing = new Set()
+  for (const comp of Object.values(JSON.parse(fs.readFileSync(apiFile, 'utf8')))) {
+    for (const sec of comp.api.sections) {
+      for (const p of sec.props) if (p.description && !zh[p.description]) missing.add(p.description)
+    }
+  }
+  if (missing.size) {
+    console.log(`\nscripts/i18n/api-zh.json: ${missing.size} prop descriptions without Chinese`)
+    for (const d of missing) console.log(`  ${JSON.stringify(d)}`)
+  }
+  console.log(`${missing.size} prop descriptions without Chinese`)
+  return missing.size
+}
+
 function main() {
   const [cmd = 'report', ...args] = process.argv.slice(2)
   if (cmd === 'todo') {
@@ -327,7 +349,8 @@ function main() {
       }
     }
     console.log(`\n${missing} untranslated runs, ${broken} syntax errors`)
-    if (cmd === 'check' && (missing || broken)) process.exit(1)
+    const apiMissing = cmd === 'check' ? checkApiZh() : 0
+    if (cmd === 'check' && (missing || broken || apiMissing)) process.exit(1)
     return
   }
   console.error(`Unknown command: ${cmd}`)

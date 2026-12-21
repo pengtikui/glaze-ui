@@ -2,8 +2,8 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "release-changelog-card",
   "type": "registry:component",
-  "title": "F8 版本记录 (ReleaseChangelogCard)",
-  "description": "版本记录（F8 · 尺寸 F）— 3 列版本卡片 · 亮点列表",
+  "title": "F8 Release Changelog (ReleaseChangelogCard)",
+  "description": "Release Changelog (F8 · size F) — 3-column release cards · highlight lists",
   "dependencies": [
     "cn"
   ],

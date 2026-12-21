@@ -2,7 +2,7 @@ import * as React from 'react'
 import { CheckboxGroup as BaseCheckboxGroup } from '@base-ui/react/checkbox-group'
 import { cn } from 'cn'
 
-/** 复选框组，里面放 Checkbox；带 `parent` 的 Checkbox 是全选框。 */
+/** Checkbox group containing Checkboxes; a Checkbox with `parent` is the select-all box. */
 export function CheckboxGroup({
   className,
   ...props

@@ -3,7 +3,7 @@ import { Checkbox as BaseCheckbox } from '@base-ui/react/checkbox'
 import { Check, Minus } from '@phosphor-icons/react'
 import { cn } from 'cn'
 
-/** 复选框本体，文字标签由外层 `<label>` 或 Field 组合。不传 children 时渲染默认的勾选图标。 */
+/** The checkbox itself; compose the text label with an outer `<label>` or Field. Renders the default check icon when children is omitted. */
 export function Checkbox({
   className,
   children,
@@ -29,7 +29,7 @@ export function Checkbox({
   )
 }
 
-/** 勾选图标。半选时显示横线；传 children 可换成自己的图标。 */
+/** Check icon. Shows a dash when indeterminate; pass children to use your own icon. */
 export function CheckboxIndicator({
   className,
   children,

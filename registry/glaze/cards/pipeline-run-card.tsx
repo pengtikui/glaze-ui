@@ -23,42 +23,42 @@ import {
 } from '@/lib/tokens'
 
 export interface PipelineStage {
-  /** 阶段唯一标识 */
+  /** Unique stage ID */
   id: string
-  /** 阶段名称（如 "构建"、"单测"、"发布"） */
+  /** Stage name (e.g. "Build", "Unit tests", "Release") */
   name: string
-  /** 阶段耗时（如 "1m 12s"） */
+  /** Stage duration (e.g. "1m 12s") */
   duration: string
-  /** 阶段执行状态 */
+  /** Stage status */
   status: Status
 }
 
 export interface PipelineRunCardProps extends CardTileProps {
-  /** 仓库名称 */
+  /** Repository name */
   repo: string
-  /** 分支名称 */
+  /** Branch name */
   branch: string
-  /** 提交哈希或说明 */
+  /** Commit hash or message */
   commit: string
-  /** 流水线运行编号（如 "#482"） */
+  /** Pipeline run number (e.g. "#482") */
   runNumber: string
-  /** 总耗时 */
+  /** Total duration */
   totalDuration: string
-  /** 整体运行状态 */
+  /** Overall run status */
   status?: Status
-  /** 状态文案 */
+  /** Status text */
   statusLabel?: string
-  /** 流水线阶段列表 */
+  /** Pipeline stages */
   stages: PipelineStage[]
-  /** 当前选中的阶段 ID（受控） */
+  /** Selected stage ID (controlled) */
   selectedStageId?: string
-  /** 默认选中的阶段 ID（非受控） */
+  /** Default selected stage ID (uncontrolled) */
   defaultSelectedStageId?: string
-  /** 点击重新运行按钮时触发 */
+  /** Called when the rerun button is clicked */
   onRerun?: () => void
-  /** 点击阶段卡片时触发 */
+  /** Called when a stage is clicked */
   onSelectStage?: (id: string) => void
-  /** 卡片底色 */
+  /** Card background */
   tone?: TileTone
 }
 

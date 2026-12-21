@@ -5,7 +5,7 @@ import { HUE_PALETTES, SEMANTIC_TOKENS, type Hue } from '@/lib/tokens'
 import { PRESS_CLASS } from '@/lib/motion'
 
 export interface AiSuggestionsProps extends React.ComponentProps<'div'> {
-  /** 换行排列，或单行横向滚动 */
+  /** Wrap onto multiple lines, or scroll horizontally in one row */
   layout?: 'wrap' | 'scroll'
 }
 
@@ -38,7 +38,7 @@ export function AiSuggestions({ layout = 'wrap', className, ...props }: AiSugges
 
 export interface AiSuggestionProps extends Omit<React.ComponentProps<'button'>, 'onSelect'> {
   suggestion: string
-  /** 点击时收到 suggestion 文本 */
+  /** Receives the suggestion text on click */
   onSelect?: (suggestion: string) => void
   icon?: React.ReactNode
   hue?: Hue

@@ -15,42 +15,42 @@ import { useToast } from '@/components/ui/toast'
 
 export interface AiEvalGuardrailBlockProps
   extends Omit<React.ComponentProps<'section'>, 'title' | 'onSelect' | 'onSubmit' | 'onChange'> {
-  /** 区块标题 */
+  /** Block title */
   title?: string
-  /** 可选副标题（评测批次或策略状态） */
+  /** Optional subtitle (eval run or policy status) */
   subtitle?: string
-  /** 参评模型评测指标行 */
+  /** Eval metric rows for the models under evaluation */
   defaultModels?: AiModelEvalRow[]
-  /** 默认选中的生产路由模型 ID */
+  /** Production routing model ID selected by default */
   defaultModelId?: string
-  /** 待复核的安全护栏事件列表 */
+  /** Guardrail events awaiting review */
   defaultGuardrails?: EvalGuardrailItem[]
-  /** 评测兜底策略澄清选项 */
+  /** Clarification options for the eval fallback policy */
   clarifyOptions?: AiClarifyOption[]
-  /** 切换默认评测模型时触发 */
+  /** Called when the default eval model changes */
   onSelectModel?: (modelId: string) => void
-  /** 对安全护栏事件做出放行或拦截决策时触发 */
+  /** Called when a guardrail event is allowed or blocked */
   onGuardrailDecision?: (payload: { id: string; decision: 'allowed' | 'blocked' }) => void
 }
 
 export interface EvalGuardrailItem {
-  /** 事件唯一标识 */
+  /** Unique event ID */
   id: string
-  /** 拦截事件标题 */
+  /** Blocked event title */
   title: string
-  /** 规则触发说明 */
+  /** Description of the triggered rule */
   description: string
-  /** 护栏类型 */
+  /** Guardrail type */
   kind: AiGuardrailKind
-  /** 命中的规则编号 */
+  /** ID of the matched rule */
   ruleName: string
-  /** 脱敏字段标签 */
+  /** Redacted field label */
   redactedLabel?: string
-  /** 脱敏前原文 */
+  /** Original text before redaction */
   excerptBefore?: string
-  /** 脱敏遮蔽原文 */
+  /** Masked original text */
   excerptSecret?: string
-  /** 脱敏后原文 */
+  /** Original text after redaction */
   excerptAfter?: string
 }
 

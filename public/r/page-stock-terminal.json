@@ -2,8 +2,8 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "page-stock-terminal",
   "type": "registry:block",
-  "title": "Page 18 · 股票交易终端",
-  "description": "交易、行情、选股与收益复盘四个联动视图。",
+  "title": "Page 18 · Stock Trading Terminal",
+  "description": "Linked trading desk, market overview, stock screener, and PnL journal.",
   "dependencies": [
     "@phosphor-icons/react"
   ],

@@ -22,70 +22,70 @@ import type { Hue, Status, TileTone } from '@/lib/tokens'
 
 export interface WorkspaceOnboardingHubBlockProps
   extends Omit<React.ComponentProps<'section'>, 'title' | 'onSelect' | 'onSubmit' | 'onChange'> {
-  /** 区块标题 */
+  /** Block title */
   title?: string
-  /** 可选副标题（展示数据或状态） */
+  /** Optional subtitle (data or status) */
   subtitle?: string
-  /** 入职引导步骤列表 */
+  /** Onboarding steps */
   steps?: OnboardingStep[]
-  /** 团队调研投票问题 */
+  /** Team survey poll question */
   pollQuestion?: string
-  /** 团队调研投票选项列表 */
+  /** Team survey poll options */
   pollOptions?: PollOption[]
-  /** 团队满意度 NPS 汇总数据 */
+  /** Team satisfaction NPS summary */
   nps?: OnboardingNpsSummary
-  /** 快捷入口列表 */
+  /** Shortcut entries */
   shortcuts?: OnboardingShortcutItem[]
-  /** 新成员概况数据 */
+  /** New member overview data */
   members?: OnboardingMemberSummary
-  /** 切换引导步骤完成状态时触发 */
+  /** Called when an onboarding step's completion is toggled */
   onStepToggle?: (id: string, completed: boolean) => void
-  /** 提交或切换投票选项时触发 */
+  /** Called when a poll option is submitted or changed */
   onVote?: (optionId: string) => void
 }
 
 export interface OnboardingNpsSummary {
-  /** 卡片标题 */
+  /** Card title */
   title: string
-  /** 净推荐值得分（-100 至 100） */
+  /** Net Promoter Score (-100 to 100) */
   score: number
-  /** 较上期变化文本 */
+  /** Change vs. previous period text */
   delta?: string
-  /** 变化胶囊语义状态 */
+  /** Status of the change pill */
   deltaStatus?: Status
-  /** 有效回收样本数 */
+  /** Number of valid responses */
   responses: number
-  /** 推荐者占比（0–100） */
+  /** Promoter share (0–100) */
   promoters: number
-  /** 中立者占比（0–100） */
+  /** Passive share (0–100) */
   passives: number
-  /** 贬损者占比（0–100） */
+  /** Detractor share (0–100) */
   detractors: number
 }
 
 export interface OnboardingShortcutItem {
-  /** 入口唯一标识 */
+  /** Unique entry ID */
   id: string
-  /** 入口标题 */
+  /** Entry title */
   title: string
-  /** 入口副标题 */
+  /** Entry subtitle */
   subtitle: string
-  /** 底部数据标签 */
+  /** Bottom data label */
   badge?: string
-  /** 卡片底色 */
+  /** Card background */
   tone: TileTone
-  /** 图标（Glaze 图标组件或 ReactNode） */
+  /** Icon (Glaze icon component or ReactNode) */
   icon: FeatureIconProps['icon']
 }
 
 export interface OnboardingMemberSummary {
-  /** 卡片标签 */
+  /** Card label */
   label: string
-  /** 人数主文案 */
+  /** Headcount text */
   countLabel: string
-  /** 补充说明 */
+  /** Additional note */
   description?: string
-  /** 成员头像列表 */
+  /** Member avatars */
   list: { label: string; hue: Hue; src?: string }[]
 }
 

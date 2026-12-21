@@ -1,6 +1,6 @@
-# ToggleGroup (切换按钮组)
+# ToggleGroup
 
-> 一组切换按钮，单选或多选。
+> Group of toggle buttons supporting single or multiple selection.
 
 ## Installation (shadcn CLI)
 
@@ -17,19 +17,19 @@ npx shadcn@latest add @glaze/toggle-group
 
 ## When to Use & Alternatives
 
-- 工具栏里一组紧密排列的图标或短文字切换（左/中/右对齐、粗体/斜体/下划线）
+- Closely grouped toolbar icon or short-label toggles (left/center/right align, bold/italic/underline)
 
 | Alternative | When to Choose It Instead |
 | --- | --- |
-| [SegmentedControl (分段选择)](/llms/components/segmented-control.md) | 带胶囊滑块的单选视图切换 |
-| [CheckboxGroup (复选框组)](/llms/components/checkbox-group.md) | 表单里的文字多选列表 |
+| [SegmentedControl](/llms/components/segmented-control.md) | Single-select view switcher with a sliding pill indicator |
+| [CheckboxGroup](/llms/components/checkbox-group.md) | Multi-select text list inside a form |
 
 ## Keyboard & Reduced Motion
 
 | Key | Action |
 | --- | --- |
-| `← / →` | 在组内按钮间移动焦点 |
-| `Space / Enter` | 切换当前项状态 |
+| `← / →` | Move focus between buttons in the group |
+| `Space / Enter` | Toggle the focused item |
 
 ## API Reference
 
@@ -39,7 +39,7 @@ Extends: `React.ComponentProps<typeof BaseToggleGroup>`
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
-| `size?` | `'sm' \| 'md'` | — | 组内按钮的默认尺寸 |
+| `size?` | `'sm' \| 'md'` | — | Default size of buttons in the group |
 
 ### ToggleGroupItem
 
@@ -49,7 +49,7 @@ Inherits standard Base UI / HTML element props.
 
 | Attribute | Description |
 | --- | --- |
-| `data-multiple` | 允许同时选中多项 |
+| `data-multiple` | Present when multiple items can be pressed simultaneously |
 
 ## Source Code
 
@@ -60,7 +60,7 @@ import { cn } from 'cn'
 import { Toggle, type ToggleProps } from '@/components/ui/toggle'
 
 export interface ToggleGroupProps extends React.ComponentProps<typeof BaseToggleGroup> {
-  /** 组内按钮的默认尺寸 */
+  /** Default size of buttons in the group */
   size?: 'sm' | 'md'
 }
 
@@ -79,7 +79,7 @@ export function ToggleGroup({ size, className, ...props }: ToggleGroupProps) {
   )
 }
 
-/** 组内的一个按钮，`size` 默认取 ToggleGroup 的设置。 */
+/** A button in the group; `size` defaults to the ToggleGroup setting. */
 export function ToggleGroupItem({ size, ...props }: ToggleProps) {
   const groupSize = React.useContext(ToggleGroupSizeContext)
   return <Toggle data-slot="toggle-group-item" size={size ?? groupSize} {...props} />

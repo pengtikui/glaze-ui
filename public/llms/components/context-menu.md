@@ -1,6 +1,6 @@
-# ContextMenu (右键菜单)
+# ContextMenu
 
-> 右键弹出的菜单。
+> Menu opened by right-clicking a target area.
 
 ## Installation (shadcn CLI)
 
@@ -17,21 +17,21 @@ npx shadcn@latest add @glaze/context-menu
 
 ## When to Use & Alternatives
 
-- 表格行、文件树节点、画布元素或聊天消息的右键快捷操作
-- 把高频次级操作藏进右键，避免每个节点堆满图标按钮
+- Right-click shortcuts on table rows, file tree nodes, canvas elements, or chat messages
+- Tucks frequent secondary actions into right-click to avoid cluttering every row with icon buttons
 
 | Alternative | When to Choose It Instead |
 | --- | --- |
-| [Menu (下拉菜单)](/llms/components/menu.md) | 需要页面上可见的「更多」触发按钮（对触屏用户更友好） |
-| [ActionBar (批量操作栏)](/llms/components/action-bar.md) | 同时勾选多条记录进行批量操作 |
+| [Menu](/llms/components/menu.md) | Visible "More" trigger button on the page (better for touch devices) |
+| [ActionBar](/llms/components/action-bar.md) | Bulk actions across multiple selected records |
 
 ## Keyboard & Reduced Motion
 
 | Key | Action |
 | --- | --- |
-| `Shift + F10 / Menu` | 键盘打开当前焦点区域的右键菜单 |
-| `↑ / ↓ / Enter` | 导航并执行菜单项 |
-| `Esc` | 关闭右键菜单 |
+| `Shift + F10 / Menu` | Open the context menu for the focused target via keyboard |
+| `↑ / ↓ / Enter` | Navigate and activate menu items |
+| `Esc` | Close the context menu |
 
 ## API Reference
 
@@ -122,8 +122,8 @@ Inherits standard Base UI / HTML element props.
 
 | Attribute | Description |
 | --- | --- |
-| `data-popup-open` | 上下文菜单展开态 |
-| `data-highlighted` | 高亮菜单项 |
+| `data-popup-open` | Present when the context menu is open |
+| `data-highlighted` | Present on the highlighted menu item |
 
 ### CSS Variables
 
@@ -165,7 +165,7 @@ export function ContextMenu(props: React.ComponentProps<typeof BaseContextMenu.R
   return <BaseContextMenu.Root {...props} />
 }
 
-/** 右键生效的区域，默认渲染为 `div`。 */
+/** Area that responds to right-click; renders a `div` by default. */
 export function ContextMenuTrigger({
   className,
   ...props

@@ -1,6 +1,6 @@
-# AiVoice (AI 语音交互)
+# AiVoice
 
-> 五态形变语音球体、实时声波条与语音字幕。
+> Five-state voice orb, live audio level bars, and speech captions.
 
 ## Installation (shadcn CLI)
 
@@ -16,15 +16,15 @@ npx shadcn@latest add @glaze/ai-voice
 
 ## When to Use & Alternatives
 
-- 语音输入/实时语音对话的录音波形条、状态徽章与麦克风控制
+- Recording waveform bars, live status badge, and mic controls for voice input or real-time voice chat
 
 | Alternative | When to Choose It Instead |
 | --- | --- |
-| [AiPromptInput (AI 输入框)](/llms/components/ai-prompt-input.md) | 以键盘文字与附件输入为主的对话框 |
+| [AiPromptInput](/llms/components/ai-prompt-input.md) | Keyboard text and file-attachment chat composer |
 
 ## Keyboard & Reduced Motion
 
-- **Reduced Motion**: useReducedMotion 开启时停止波形跳动与脉冲环，保持静态电平条
+- **Reduced Motion**: Stops waveform animation and pulse rings, showing static level bars when useReducedMotion is active
 
 ## API Reference
 
@@ -34,10 +34,10 @@ Extends: `React.ComponentProps<'button'>`
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
-| `state?` | `AiVoiceState` | `'idle'` | 当前语音交互状态 |
-| `level?` | `number` | `0` | 实时音量强度（0–1），用于驱动球体呼吸幅度 |
-| `hue?` | `Hue` | `'periwinkle'` | 主题色 |
-| `size?` | `number` | `96` | 球体直径（px） |
+| `state?` | `AiVoiceState` | `'idle'` | Current voice interaction state |
+| `level?` | `number` | `0` | Live volume level (0–1), drives the orb's breathing amplitude |
+| `hue?` | `Hue` | `'periwinkle'` | Theme color |
+| `size?` | `number` | `96` | Orb diameter (px) |
 
 ### AiVoiceBar
 
@@ -45,9 +45,9 @@ Extends: `React.ComponentProps<'div'>`
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
-| `state?` | `AiVoiceState` | `'listening'` | 当前状态 |
-| `bars?` | `number[]` | `DEFAULT_BARS` | 音量条数组（每项 0–1） |
-| `duration?` | `string` | — | 计时文案，如 `00:14` |
+| `state?` | `AiVoiceState` | `'listening'` | Current state |
+| `bars?` | `number[]` | `DEFAULT_BARS` | Volume bar values (each 0–1) |
+| `duration?` | `string` | — | Timer text, e.g. `00:14` |
 | `hue?` | `Hue` | `'periwinkle'` | — |
 | `onStop?` | `() => void` | — | — |
 
@@ -61,7 +61,7 @@ Inherits standard Base UI / HTML element props.
 
 | Attribute | Description |
 | --- | --- |
-| `data-state` | 语音状态（idle | connecting | listening | thinking | speaking） |
+| `data-state` | Voice state (idle | connecting | listening | thinking | speaking) |
 
 ## Source Code
 
@@ -76,13 +76,13 @@ import { HUE_PALETTES, type Hue } from '@/lib/tokens'
 export type AiVoiceState = 'idle' | 'connecting' | 'listening' | 'thinking' | 'speaking'
 
 export interface AiVoiceOrbProps extends React.ComponentProps<'button'> {
-  /** 当前语音交互状态 */
+  /** Current voice interaction state */
   state?: AiVoiceState
-  /** 实时音量强度（0–1），用于驱动球体呼吸幅度 */
+  /** Live volume level (0–1), drives the orb's breathing amplitude */
   level?: number
-  /** 主题色 */
+  /** Theme color */
   hue?: Hue
-  /** 球体直径（px） */
+  /** Orb diameter (px) */
   size?: number
 }
 
@@ -129,7 +129,7 @@ export function AiVoiceOrb({
       style={{ width: size, height: size }}
       {...props}
     >
-      {/* 外层声波光环 */}
+      {/* Outer sound-wave halo */}
       <motion.span
         aria-hidden="true"
         className="absolute inset-0 rounded-full"
@@ -149,7 +149,7 @@ export function AiVoiceOrb({
         }}
       />
 
-      {/* 内核球体（只做呼吸缩放，不旋转图标） */}
+      {/* Inner orb (breathing scale only, the icon doesn't rotate) */}
       <motion.span
         aria-hidden="true"
         className="relative flex items-center justify-center overflow-hidden rounded-full text-glaze-on-accent"
@@ -171,7 +171,7 @@ export function AiVoiceOrb({
             : { type: 'spring', stiffness: 260, damping: 20 }
         }
       >
-        {/* 思考态内部的柔和流光层，图标保持静止正向 */}
+        {/* Soft shimmer layer inside the thinking state; the icon stays still and upright */}
         {state === 'thinking' && !reducedMotion && (
           <motion.span
             aria-hidden="true"
@@ -199,11 +199,11 @@ export function AiVoiceOrb({
 }
 
 export interface AiVoiceBarProps extends React.ComponentProps<'div'> {
-  /** 当前状态 */
+  /** Current state */
   state?: AiVoiceState
-  /** 音量条数组（每项 0–1） */
+  /** Volume bar values (each 0–1) */
   bars?: number[]
-  /** 计时文案，如 `00:14` */
+  /** Timer text, e.g. `00:14` */
   duration?: string
   hue?: Hue
   onStop?: () => void

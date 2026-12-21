@@ -33,69 +33,69 @@ import type { Status } from '@/lib/tokens'
 
 export interface AiAgentOpsBlockProps
   extends Omit<React.ComponentProps<'section'>, 'title' | 'onSelect' | 'onSubmit' | 'onChange'> {
-  /** 区块标题（可选，传入时显示顶部标题栏） */
+  /** Block title (optional; shows a header bar when set) */
   title?: string
-  /** 副标题（集群或时间范围说明） */
+  /** Subtitle (cluster or time range) */
   subtitle?: string
-  /** 活跃代理总数 */
+  /** Total number of active agents */
   activeAgentCount?: number
-  /** 运行中代理实例列表 */
+  /** Running agent instances */
   agents?: AgentOpsInstance[]
-  /** 初始待审批操作列表 */
+  /** Initial pending approval actions */
   defaultApprovals?: AgentApprovalItem[]
-  /** 今日 Token 预算上下文用量 */
+  /** Today's token budget context usage */
   tokenUsage?: AiContextUsage
-  /** 提示词缓存命中率文案 */
+  /** Prompt cache hit rate text */
   cacheHitRate?: string
-  /** 追踪瀑布流卡片标题 */
+  /** Trace waterfall card title */
   traceTitle?: string
-  /** 追踪总耗时标尺（毫秒） */
+  /** Total trace duration scale (ms) */
   traceTotalMs?: number
-  /** 追踪执行跨度列表 */
+  /** Trace execution spans */
   traceSpans?: AiTraceSpanItem[]
-  /** 执行质量子弹图指标 */
+  /** Execution quality bullet chart metrics */
   qualityMetrics?: readonly BulletItem[]
-  /** 审批通过时触发 */
+  /** Called when an approval is approved */
   onApprove?: (item: AgentApprovalItem, always: boolean) => void
-  /** 拒绝审批时触发 */
+  /** Called when an approval is rejected */
   onReject?: (item: AgentApprovalItem) => void
-  /** 选中追踪跨度时触发 */
+  /** Called when a trace span is selected */
   onSelectSpan?: (spanId: string) => void
 }
 
 export interface AgentOpsInstance {
-  /** 代理实例唯一标识 */
+  /** Unique agent instance ID */
   id: string
-  /** 代理名称 */
+  /** Agent name */
   name: string
-  /** 当前执行任务说明 */
+  /** Current task description */
   task: string
-  /** 运行状态 */
+  /** Run status */
   status: Status
-  /** 状态文案 */
+  /** Status text */
   statusLabel: string
-  /** 已消耗 Token 文案 */
+  /** Tokens consumed text */
   tokens: string
-  /** 响应耗时文案 */
+  /** Response latency text */
   latency: string
 }
 
 export interface AgentApprovalItem {
-  /** 审批单唯一标识 */
+  /** Unique approval ID */
   id: string
-  /** 审批动作标题 */
+  /** Approval action title */
   title: string
-  /** 审批动作说明 */
+  /** Approval action description */
   description: string
-  /** 风险等级 */
+  /** Risk level */
   risk: AiConfirmationRisk
-  /** 调用工具名 */
+  /** Tool name being called */
   tool: string
-  /** 影响范围 */
+  /** Impact scope */
   scope: string
-  /** 超时倒计时文案 */
+  /** Timeout countdown text */
   expiresIn: string
-  /** 当前审批状态 */
+  /** Current approval status */
   state: AiConfirmationState
 }
 

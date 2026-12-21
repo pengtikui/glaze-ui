@@ -2,8 +2,8 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "ai-token-budget-card",
   "type": "registry:component",
-  "title": "S27 Token 用量 (AiTokenBudgetCard)",
-  "description": "Token 用量（S27 · 尺寸 S）— Token 环形用量 · 缓存命中 · 费用",
+  "title": "S27 Token Budget (AiTokenBudgetCard)",
+  "description": "Token Budget (S27 · size S) — Radial token usage · cache hit rate · cost",
   "dependencies": [
     "@phosphor-icons/react",
     "cn"

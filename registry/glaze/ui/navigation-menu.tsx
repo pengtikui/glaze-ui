@@ -4,12 +4,12 @@ import { CaretDown } from '@phosphor-icons/react'
 import { cn } from 'cn'
 import { POPUP_SURFACE, POPUP_TRANSITION_CLASS } from '@/lib/motion'
 
-/** 顶层触发器的样式，也可以给顶层的 `NavigationMenuLink` 用。 */
+/** Style of top-level triggers; also usable on a top-level `NavigationMenuLink`. */
 export function navigationMenuTriggerStyle() {
   return 'group inline-flex h-8 cursor-pointer items-center justify-center gap-1.5 rounded-full px-3.5 py-0 text-[14px] font-semibold text-glaze-n900 select-none outline-none transition-[background-color,color,box-shadow] duration-150 ease-[cubic-bezier(0.2,0,0,1)] hover:bg-glaze-raised data-popup-open:bg-glaze-raised data-popup-open:shadow-glaze-subtle'
 }
 
-/** 导航根节点，下拉面板的弹层已包含在内。 */
+/** Navigation root; includes the popup for dropdown panels. */
 export function NavigationMenu({
   className,
   children,

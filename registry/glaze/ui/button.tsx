@@ -18,9 +18,9 @@ export interface ButtonProps
   extends Omit<React.ComponentProps<typeof BaseButton>, 'className'> {
   variant?: ButtonVariant
   size?: ButtonSize
-  /** `soft` 样式的颜色 */
+  /** Color of the `soft` variant */
   hue?: Hue
-  /** 按下时缩小到 0.97；作为浮层触发器时自动关闭 */
+  /** Scales to 0.97 when pressed; turned off automatically when used as a popup trigger */
   pressScale?: boolean
   className?: string
 }
@@ -58,7 +58,7 @@ const VARIANT_CLASSES: Record<Exclude<ButtonVariant, 'soft'>, string> = {
     'bg-glaze-coral-900 text-glaze-on-inverse hover:brightness-90 data-popup-open:brightness-90',
 }
 
-/** 图标按钮在组里不固定高度（纵向时不固定宽度），由同组按钮撑开 */
+/** In a group, icon buttons have no fixed height (no fixed width when vertical); sibling buttons size them */
 const GROUP_ICON_CLASSES: Record<ButtonGroupOrientation, string> = {
   horizontal: 'min-h-10 w-10 p-0',
   vertical: 'h-10 min-w-10 p-0',
@@ -108,14 +108,14 @@ export function Button({
 export type ButtonGroupOrientation = 'horizontal' | 'vertical'
 
 export interface ButtonGroupProps extends React.ComponentProps<'div'> {
-  /** 排列方向：horizontal 水平拼接（可用于分段下拉按钮），vertical 垂直堆叠 */
+  /** Orientation: horizontal joins buttons side by side (e.g. split dropdown buttons), vertical stacks them */
   orientation?: ButtonGroupOrientation
 }
 
 /*
- * 组内成员 = 带 data-slot 的直接子元素，首尾用 :nth-child(1 of [data-slot]) 判断。
- * 不能用 :first-child / :last-child：浮层打开时 Base UI 会在触发器两侧插入焦点哨兵等
- * 辅助节点，触发器就不再是首尾，圆角会被整个削平。
+ * Group members = direct children with data-slot; first and last use :nth-child(1 of [data-slot]).
+ * Can't use :first-child / :last-child: when a popup opens, Base UI inserts focus guards and other
+ * helper nodes around the trigger, so it's no longer first or last and its corners get flattened.
  */
 const GROUP_CLASSES: Record<ButtonGroupOrientation, string> = {
   horizontal: cn(
@@ -132,7 +132,7 @@ const GROUP_CLASSES: Record<ButtonGroupOrientation, string> = {
   ),
 }
 
-/** 拼接一组相邻按钮；搭配 MenuTrigger 即可构成主按钮加下拉菜单的组合按钮。 */
+/** Joins adjacent buttons; with MenuTrigger it forms a split button with a main action and a dropdown menu. */
 export function ButtonGroup({
   orientation = 'horizontal',
   className,
@@ -146,9 +146,9 @@ export function ButtonGroup({
         role="group"
         className={cn(
           'inline-flex items-stretch',
-          // 分隔线跟随按钮自身的文字色，任何样式与明暗模式下都看得见
+          // The divider follows the button's own text color, so it's visible in every variant and color mode
           '[&>[data-slot]]:border-current/15',
-          // 聚焦环不被相邻按钮盖住
+          // Keep the focus ring from being covered by adjacent buttons
           '[&>[data-slot]]:focus-visible:relative [&>[data-slot]]:focus-visible:z-10',
           GROUP_CLASSES[orientation],
           className,

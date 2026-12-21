@@ -17,7 +17,7 @@ export interface TickerTapeCardProps extends CardTileProps {
   items: TickerTapeItem[]
   /** Seconds for one full loop of the tape (default 40). */
   speedSeconds?: number
-  /** Static leading pill, e.g. `实时行情`; omit to hide it. */
+  /** Static leading pill, e.g. live quotes; omit to hide it. */
   label?: string
   /** Makes each quote clickable and reports its symbol. */
   onSelect?: (symbol: string) => void

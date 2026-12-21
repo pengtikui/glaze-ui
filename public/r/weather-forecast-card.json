@@ -2,8 +2,8 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "weather-forecast-card",
   "type": "registry:component",
-  "title": "W15 天气预报 (WeatherForecastCard)",
-  "description": "天气预报（W15 · 尺寸 W）— 5 天最高/最低温与降水率",
+  "title": "W15 5-Day Forecast (WeatherForecastCard)",
+  "description": "5-Day Forecast (W15 · size W) — 5-day high/low temperatures and precipitation chance",
   "dependencies": [
     "@phosphor-icons/react",
     "cn"

@@ -6,12 +6,12 @@ import { useTheme, type ThemePreference } from '@/lib/theme'
 
 export interface ThemeToggleProps
   extends Omit<React.HTMLAttributes<HTMLElement>, 'onChange'> {
-  /** icon 单个按钮在浅色、深色间切换；segmented 浅色、深色、跟随系统三选一 */
+  /** icon is a single button switching between light and dark; segmented picks light, dark or system */
   variant?: 'icon' | 'segmented'
   size?: 'sm' | 'md'
-  /** segmented 样式下在图标旁显示文字 */
+  /** Shows text next to the icons in the segmented style */
   showLabels?: boolean
-  /** 切换后的回调 */
+  /** Called after switching */
   onThemeChange?: (theme: ThemePreference) => void
 }
 

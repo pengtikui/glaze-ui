@@ -30,74 +30,74 @@ import type { Hue } from '@/lib/tokens'
 
 export interface CommerceCheckoutFlowBlockProps
   extends Omit<React.ComponentProps<'section'>, 'title' | 'onSelect' | 'onSubmit' | 'onChange'> {
-  /** 区块标题 */
+  /** Block title */
   title?: string
-  /** 区块副标题 */
+  /** Block subtitle */
   subtitle?: string
-  /** 初始购物车商品列表 */
+  /** Initial cart items */
   items?: CheckoutCartItem[]
-  /** 初始收货与账单地址 */
+  /** Initial shipping and billing address */
   defaultAddress?: CheckoutAddress
-  /** 初始支付方式 */
+  /** Initial payment method */
   defaultPaymentMethod?: CheckoutPaymentMethod
-  /** 税率（0–1），默认 0.06 */
+  /** Tax rate (0–1), defaults to 0.06 */
   taxRate?: number
-  /** 有效优惠码（默认 `GLAZE20`，享 8 折） */
+  /** Valid coupon code (defaults to `GLAZE20`, 20% off) */
   promoCode?: string
-  /** 优惠码折扣比例（0–1），默认 0.2 */
+  /** Coupon discount ratio (0–1), defaults to 0.2 */
   promoDiscountRate?: number
-  /** 提交订单成功后触发 */
+  /** Called after the order is submitted */
   onCheckout?: (payload: CheckoutOrderPayload) => void
 }
 
 export type CheckoutPaymentMethod = 'card' | 'digital' | 'wire'
 
 export interface CheckoutCartItem {
-  /** 商品唯一标识 */
+  /** Unique item ID */
   id: string
-  /** 商品或套餐名称 */
+  /** Product or plan name */
   name: string
-  /** 规格或计费周期说明 */
+  /** Variant or billing period */
   spec: string
-  /** 单价（元） */
+  /** Unit price (CNY) */
   price: number
-  /** 购买数量 */
+  /** Quantity */
   quantity: number
-  /** 图标色系 */
+  /** Icon hue */
   hue: Hue
 }
 
 export interface CheckoutAddress {
-  /** 收件人或联系人 */
+  /** Recipient or contact */
   recipient: string
-  /** 联系电话 */
+  /** Phone number */
   phone: string
-  /** 账单接收邮箱 */
+  /** Billing email */
   email: string
-  /** 收货或开票地址 */
+  /** Shipping or invoice address */
   street: string
-  /** 订单备注或发票抬头 */
+  /** Order note or invoice title */
   note?: string
 }
 
 export interface CheckoutOrderPayload {
-  /** 生成的订单号 */
+  /** Generated order number */
   orderNo: string
-  /** 商品明细 */
+  /** Line items */
   items: CheckoutCartItem[]
-  /** 收货与账单信息 */
+  /** Shipping and billing info */
   address: CheckoutAddress
-  /** 选中的支付方式 */
+  /** Selected payment method */
   paymentMethod: CheckoutPaymentMethod
-  /** 已应用的优惠码 */
+  /** Applied coupon code */
   appliedPromo?: string
-  /** 商品小计 */
+  /** Item subtotal */
   subtotal: number
-  /** 优惠抵扣金额 */
+  /** Discount amount */
   discount: number
-  /** 税额 */
+  /** Tax amount */
   tax: number
-  /** 实付总额 */
+  /** Total paid */
   total: number
 }
 

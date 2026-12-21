@@ -11,19 +11,19 @@ import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip
 import { PRESS_CLASS } from '@/lib/motion'
 
 export interface SidebarProviderProps extends React.ComponentProps<'div'> {
-  /** 非受控时的初始展开状态 */
+  /** Initial expanded state when uncontrolled */
   defaultOpen?: boolean
-  /** 桌面端是否展开 */
+  /** Whether it is expanded on desktop */
   open?: boolean
   onOpenChange?: (open: boolean) => void
-  /** 手机端抽屉是否打开 */
+  /** Whether the mobile drawer is open */
   openMobile?: boolean
   onOpenMobileChange?: (open: boolean) => void
-  /** 外观，Sidebar 与 SidebarInset 共用 */
+  /** Appearance, shared by Sidebar and SidebarInset */
   variant?: SidebarVariant
-  /** 与 ⌘ / Ctrl 组合的快捷键字母，传 false 关闭 */
+  /** Shortcut letter combined with ⌘ / Ctrl; pass false to disable */
   shortcut?: string | false
-  /** 放在有边界的容器里（如文档预览），而不是占满视口 */
+  /** Placed in a bounded container (e.g. a docs preview) instead of filling the viewport */
   contained?: boolean
 }
 
@@ -35,23 +35,23 @@ export type SidebarSide = 'left' | 'right'
 const MOBILE_MEDIA_QUERY = '(max-width: 1023px)'
 
 export interface SidebarContextValue {
-  /** 桌面端展开或收起 */
+  /** Expands or collapses on desktop */
   state: SidebarState
   open: boolean
   setOpen: (open: boolean | ((prev: boolean) => boolean)) => void
   openMobile: boolean
   setOpenMobile: (open: boolean | ((prev: boolean) => boolean)) => void
-  /** 视口窄于 1024px */
+  /** Viewport narrower than 1024px */
   isMobile: boolean
   contained: boolean
   variant: SidebarVariant
-  /** 桌面端切换展开，手机端切换抽屉 */
+  /** Toggles expansion on desktop, the drawer on mobile */
   toggleSidebar: () => void
 }
 
 const SidebarContext = React.createContext<SidebarContextValue | null>(null)
 
-/** 在侧边栏收起时弹出的子菜单里为 true，里面的菜单按钮按展开样式显示。 */
+/** true inside the submenu that pops out when the sidebar is collapsed; menu buttons inside use the expanded style. */
 const SidebarFlyoutContext = React.createContext(false)
 
 export function useSidebar(): SidebarContextValue {
@@ -62,7 +62,7 @@ export function useSidebar(): SidebarContextValue {
   return ctx
 }
 
-/** 当前位置是否按图标栏显示（桌面端收起、且不在弹出子菜单里）。 */
+/** Whether the current position renders as an icon rail (collapsed on desktop and not inside a popout submenu). */
 function useIconRail() {
   const { state, isMobile } = useSidebar()
   const inFlyout = React.useContext(SidebarFlyoutContext)
@@ -74,9 +74,9 @@ function useIconRail() {
 // ============================================================================
 
 /**
- * 侧边栏的状态与外层布局。宽度用 CSS 变量改：`--sidebar-width`（默认 280px）、
- * `--sidebar-width-icon`（76px）、`--sidebar-width-mobile`（300px），
- * 例如 `className="[--sidebar-width:240px]"`。
+ * Sidebar state and outer layout. Change widths with CSS variables: `--sidebar-width` (default 280px),
+ * `--sidebar-width-icon` (76px), `--sidebar-width-mobile` (300px),
+ * e.g. `className="[--sidebar-width:240px]"`.
  */
 export function SidebarProvider({
   defaultOpen = true,
@@ -138,7 +138,7 @@ export function SidebarProvider({
     }
   }, [isMobile, setOpen, setOpenMobile])
 
-  // ⌘B / Ctrl+B；contained 时关闭，避免同页多个示例互相触发
+  // ⌘B / Ctrl+B; off when contained so multiple examples on one page don't trigger each other
   React.useEffect(() => {
     if (contained || !shortcut) return
     const onKeyDown = (e: KeyboardEvent) => {
@@ -190,15 +190,15 @@ export function SidebarProvider({
 }
 
 // ============================================================================
-// Sidebar（桌面端侧栏 / 手机端抽屉）
+// Sidebar (side rail on desktop / drawer on mobile)
 // ============================================================================
 
 export interface SidebarProps extends React.ComponentProps<'aside'> {
-  /** 停靠方向 */
+  /** Docking side */
   side?: SidebarSide
-  /** 外观，不传时跟随 SidebarProvider */
+  /** Appearance; follows SidebarProvider when omitted */
   variant?: SidebarVariant
-  /** 桌面端收起方式：icon 收成图标栏，offcanvas 完全隐藏，none 不收起 */
+  /** Desktop collapse mode: icon collapses to an icon rail, offcanvas hides it completely, none doesn't collapse */
   collapsible?: SidebarCollapsible
 }
 
@@ -283,7 +283,7 @@ export function Sidebar({
   )
 }
 
-/** 与 Sidebar 并排的主内容区。 */
+/** Main content area beside Sidebar. */
 export function SidebarInset({ className, ...props }: React.ComponentProps<'div'>) {
   const { variant, contained } = useSidebar()
   return (
@@ -309,7 +309,7 @@ export function SidebarInset({ className, ...props }: React.ComponentProps<'div'
 // SidebarTrigger / SidebarRail
 // ============================================================================
 
-/** 切换侧边栏的按钮。children 可替换默认图标。 */
+/** Button that toggles the sidebar. children can replace the default icon. */
 export function SidebarTrigger({
   variant,
   size = 'icon',
@@ -355,7 +355,7 @@ export function SidebarTrigger({
   )
 }
 
-/** 贴在侧边栏边缘的细条，点击切换展开。 */
+/** Thin strip along the sidebar edge; click to toggle expansion. */
 export function SidebarRail({ className, ...props }: React.ComponentProps<'button'>) {
   const { toggleSidebar, state } = useSidebar()
   return (
@@ -379,7 +379,7 @@ export function SidebarRail({ className, ...props }: React.ComponentProps<'butto
 }
 
 // ============================================================================
-// 结构：Header / Content / Footer / Separator
+// Structure: Header / Content / Footer / Separator
 // ============================================================================
 
 export function SidebarHeader({ className, ...props }: React.ComponentProps<'div'>) {
@@ -412,7 +412,7 @@ export function SidebarFooter({ className, ...props }: React.ComponentProps<'div
   )
 }
 
-/** 可滚动的导航区。 */
+/** Scrollable navigation area. */
 export function SidebarContent({ className, ...props }: React.ComponentProps<'nav'>) {
   const iconRail = useIconRail()
   return (
@@ -441,7 +441,7 @@ export function SidebarSeparator({ className, ...props }: React.ComponentProps<'
 }
 
 // ============================================================================
-// 分组：Group / GroupLabel / GroupAction / GroupContent
+// Groups: Group / GroupLabel / GroupAction / GroupContent
 // ============================================================================
 
 export function SidebarGroup({ className, ...props }: React.ComponentProps<'div'>) {
@@ -460,8 +460,8 @@ export function SidebarGroup({ className, ...props }: React.ComponentProps<'div'
 export type SidebarGroupLabelProps = useRender.ComponentProps<'div'>
 
 /**
- * 分组标题。图标栏里显示为一条短分隔线。
- * 要做成可折叠的标题，用 `render={<button type="button" onClick={…} />}`。
+ * Group label. Shown as a short divider in the icon rail.
+ * For a collapsible label, use `render={<button type="button" onClick={…} />}`.
  */
 export function SidebarGroupLabel({ className, render, ...props }: SidebarGroupLabelProps) {
   const iconRail = useIconRail()
@@ -492,7 +492,7 @@ export function SidebarGroupLabel({ className, render, ...props }: SidebarGroupL
   return label
 }
 
-/** 分组标题右侧的小按钮（如「新建」）。 */
+/** Small button to the right of the group label (e.g. "New"). */
 export function SidebarGroupAction({ className, ...props }: React.ComponentProps<'button'>) {
   const iconRail = useIconRail()
   if (iconRail) return null
@@ -521,7 +521,7 @@ export function SidebarGroupContent({ className, ...props }: React.ComponentProp
 }
 
 // ============================================================================
-// 菜单：Menu / MenuItem / MenuButton / MenuAction / MenuBadge
+// Menu: Menu / MenuItem / MenuButton / MenuAction / MenuBadge
 // ============================================================================
 
 export function SidebarMenu({ className, ...props }: React.ComponentProps<'ul'>) {
@@ -568,16 +568,16 @@ function menuButtonClass(isActive: boolean, iconRail: boolean, size: SidebarMenu
 }
 
 export interface SidebarMenuButtonProps extends useRender.ComponentProps<'button'> {
-  /** 当前页 */
+  /** Current page */
   isActive?: boolean
   size?: SidebarMenuButtonSize
-  /** 收成图标栏时悬停显示的提示，一般写菜单名 */
+  /** Tooltip shown on hover when collapsed to the icon rail, usually the menu name */
   tooltip?: React.ReactNode
 }
 
 /**
- * 菜单项按钮。children 写成「图标 + `<span>` 文字 + 可选 SidebarMenuBadge」，收成图标栏时只留第一个子元素。
- * 链接用 `render={<a href="…" />}`。
+ * Menu item button. Write children as "icon + `<span>` text + optional SidebarMenuBadge"; only the first child stays in the icon rail.
+ * For links use `render={<a href="…" />}`.
  */
 export function SidebarMenuButton({
   isActive = false,
@@ -613,11 +613,11 @@ export function SidebarMenuButton({
 }
 
 export interface SidebarMenuActionProps extends React.ComponentProps<'button'> {
-  /** 只在悬停菜单项时显示 */
+  /** Shown only while hovering the menu item */
   showOnHover?: boolean
 }
 
-/** 菜单项旁的操作按钮（如「更多」）。 */
+/** Action button next to a menu item (e.g. "More"). */
 export function SidebarMenuAction({ showOnHover = false, className, ...props }: SidebarMenuActionProps) {
   const iconRail = useIconRail()
   if (iconRail) return null
@@ -636,7 +636,7 @@ export function SidebarMenuAction({ showOnHover = false, className, ...props }: 
   )
 }
 
-/** 菜单项右侧的数字或标记，放在 SidebarMenuButton 里。 */
+/** Number or marker on the right of a menu item, placed inside SidebarMenuButton. */
 export function SidebarMenuBadge({ className, ...props }: React.ComponentProps<'span'>) {
   const iconRail = useIconRail()
   if (iconRail) return null
@@ -653,7 +653,7 @@ export function SidebarMenuBadge({ className, ...props }: React.ComponentProps<'
 }
 
 // ============================================================================
-// 子菜单：MenuSub / MenuSubItem / MenuSubButton
+// Submenu: MenuSub / MenuSubItem / MenuSubButton
 // ============================================================================
 
 export function SidebarMenuSub({ className, ...props }: React.ComponentProps<'ul'>) {
@@ -678,7 +678,7 @@ export interface SidebarMenuSubButtonProps extends useRender.ComponentProps<'but
   size?: 'sm' | 'md'
 }
 
-/** 子菜单项。children 里没有图标时前面显示一个小圆点。 */
+/** Submenu item. Shows a small dot in front when children has no icon. */
 export function SidebarMenuSubButton({
   isActive = false,
   size = 'md',
@@ -712,13 +712,13 @@ export function SidebarMenuSubButton({
 }
 
 // ============================================================================
-// 可折叠菜单：MenuCollapsible / Trigger / Content
-// 展开时是折叠面板；收成图标栏时，顶层的折叠菜单改成向右弹出的子菜单。
+// Collapsible menu: MenuCollapsible / Trigger / Content
+// A collapsible panel when expanded; in the icon rail, top-level collapsible menus become submenus that pop out to the right.
 // ============================================================================
 
 const SidebarMenuCollapsibleContext = React.createContext(false)
 
-/** 可折叠的菜单分组，放在 SidebarMenuItem 里。 */
+/** Collapsible menu group, placed inside SidebarMenuItem. */
 export interface SidebarMenuCollapsibleProps
   extends Omit<React.ComponentProps<typeof BaseCollapsible.Root>, 'className'> {
   className?: string
@@ -762,12 +762,12 @@ export function SidebarMenuCollapsible({
 
 export interface SidebarMenuCollapsibleTriggerProps
   extends React.ComponentProps<typeof BaseCollapsible.Trigger> {
-  /** 子菜单里有当前页 */
+  /** The submenu contains the current page */
   isActive?: boolean
   size?: 'default' | 'sm'
 }
 
-/** 折叠菜单的标题行。children 写法同 SidebarMenuButton，右侧自动加箭头。 */
+/** Header row of the collapsible menu. children follow the SidebarMenuButton pattern; a chevron is added on the right. */
 export function SidebarMenuCollapsibleTrigger({
   isActive = false,
   size = 'default',
@@ -819,7 +819,7 @@ export function SidebarMenuCollapsibleTrigger({
   )
 }
 
-/** 折叠菜单的内容，一般放 SidebarMenuSub。 */
+/** Content of the collapsible menu, usually SidebarMenuSub. */
 export function SidebarMenuCollapsibleContent({
   className,
   children,
@@ -863,7 +863,7 @@ export function SidebarMenuCollapsibleContent({
 // ============================================================================
 
 export interface SidebarMenuSkeletonProps extends React.ComponentProps<'div'> {
-  /** 显示图标占位 */
+  /** Shows an icon placeholder */
   showIcon?: boolean
 }
 

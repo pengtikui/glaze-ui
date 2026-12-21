@@ -5,7 +5,7 @@ import { PRESS_CLASS, useIsPopupTrigger } from '@/lib/motion'
 
 export interface ToggleProps extends React.ComponentProps<typeof BaseToggle> {
   size?: 'sm' | 'md'
-  /** 按下时轻微缩小 */
+  /** Scales down slightly when pressed */
   pressScale?: boolean
 }
 

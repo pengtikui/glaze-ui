@@ -5,7 +5,7 @@ import { cn } from 'cn'
 import { PRESS_CLASS } from '@/lib/motion'
 
 export interface DialogContentProps extends React.ComponentProps<typeof BaseDialog.Popup> {
-  /** 右上角的关闭按钮 */
+  /** Close button in the top-right corner */
   showCloseButton?: boolean
 }
 
@@ -38,7 +38,7 @@ export function DialogOverlay({
   )
 }
 
-/** 对话框面板，默认最大宽度 480px，`className` 可直接覆盖宽度、内边距和底色。 */
+/** Dialog panel, 480px max width by default; `className` can override width, padding and background directly. */
 export function DialogContent({
   className,
   children,

@@ -29,7 +29,7 @@ export function AccordionItem({
   )
 }
 
-/** 标题行，右侧带展开箭头。 */
+/** Header row with an expand chevron on the right. */
 export function AccordionTrigger({
   className,
   children,
@@ -56,7 +56,7 @@ export function AccordionTrigger({
   )
 }
 
-/** 展开的内容。`className` 加在内层内容上，改内边距直接写 `px-*`、`pb-*`。 */
+/** Expanded content. `className` goes on the inner content, so set padding with `px-*`, `pb-*` directly. */
 export function AccordionContent({
   className,
   children,

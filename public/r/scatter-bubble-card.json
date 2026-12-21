@@ -2,8 +2,8 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "scatter-bubble-card",
   "type": "registry:component",
-  "title": "L14 散点气泡图 (ScatterBubbleCard)",
-  "description": "散点气泡图（L14 · 尺寸 L）— 多组 X/Y 散点 · Z 轴气泡映射",
+  "title": "L14 Scatter & Bubble Chart (ScatterBubbleCard)",
+  "description": "Scatter & Bubble Chart (L14 · size L) — Multi-series X/Y points · Z-axis bubble sizing",
   "dependencies": [
     "cn"
   ],

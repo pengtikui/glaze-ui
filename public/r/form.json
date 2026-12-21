@@ -2,8 +2,8 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "form",
   "type": "registry:ui",
-  "title": "Form (表单)",
-  "description": "基于 TanStack Form 的表单，带校验和错误提示。",
+  "title": "Form",
+  "description": "Form wrapper built on TanStack Form with validation and error feedback.",
   "dependencies": [
     "@tanstack/react-form",
     "cn"

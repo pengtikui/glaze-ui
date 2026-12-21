@@ -1,6 +1,6 @@
-# NavigationMenu (导航菜单)
+# NavigationMenu
 
-> 带下拉面板的网站导航。
+> Site navigation bar with expandable dropdown panels.
 
 ## Installation (shadcn CLI)
 
@@ -17,21 +17,21 @@ npx shadcn@latest add @glaze/navigation-menu
 
 ## When to Use & Alternatives
 
-- 站点顶部导航栏，悬停或点击展开多列分组链接与产品入口
+- Site header navigation with hover or click multi-column link panels and product entries
 
 | Alternative | When to Choose It Instead |
 | --- | --- |
-| [Sidebar (侧边栏)](/llms/components/sidebar.md) | 应用左侧持久展开的多级导航目录 |
-| [Tabs (标签页)](/llms/components/tabs.md) | 同一页面内的内容视图切换 |
-| [Menubar (菜单栏)](/llms/components/menubar.md) | 应用内命令式下拉菜单栏 |
+| [Sidebar](/llms/components/sidebar.md) | Persistent multi-level app navigation on the left edge |
+| [Tabs](/llms/components/tabs.md) | Switching views within the same page |
+| [Menubar](/llms/components/menubar.md) | Desktop-style command dropdown bar |
 
 ## Keyboard & Reduced Motion
 
 | Key | Action |
 | --- | --- |
-| `Tab / ← / →` | 在顶级导航项间移动 |
-| `Enter / Space` | 展开导航面板或跳转链接 |
-| `Esc` | 收起导航面板 |
+| `Tab / ← / →` | Move between top-level navigation items |
+| `Enter / Space` | Expand the navigation panel or follow a link |
+| `Esc` | Collapse the navigation panel |
 
 ## API Reference
 
@@ -79,8 +79,8 @@ Inherits standard Base UI / HTML element props.
 
 | Attribute | Description |
 | --- | --- |
-| `data-popup-open` | 导航面板展开态 |
-| `data-active` | 当前激活导航链接 |
+| `data-popup-open` | Present when the navigation panel is open |
+| `data-active` | Present on the active navigation link |
 
 ### CSS Variables
 
@@ -95,12 +95,12 @@ import { CaretDown } from '@phosphor-icons/react'
 import { cn } from 'cn'
 import { POPUP_SURFACE, POPUP_TRANSITION_CLASS } from '@/lib/motion'
 
-/** 顶层触发器的样式，也可以给顶层的 `NavigationMenuLink` 用。 */
+/** Style of top-level triggers; also usable on a top-level `NavigationMenuLink`. */
 export function navigationMenuTriggerStyle() {
   return 'group inline-flex h-8 cursor-pointer items-center justify-center gap-1.5 rounded-full px-3.5 py-0 text-[14px] font-semibold text-glaze-n900 select-none outline-none transition-[background-color,color,box-shadow] duration-150 ease-[cubic-bezier(0.2,0,0,1)] hover:bg-glaze-raised data-popup-open:bg-glaze-raised data-popup-open:shadow-glaze-subtle'
 }
 
-/** 导航根节点，下拉面板的弹层已包含在内。 */
+/** Navigation root; includes the popup for dropdown panels. */
 export function NavigationMenu({
   className,
   children,

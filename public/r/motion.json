@@ -3,7 +3,7 @@
   "name": "motion",
   "type": "registry:lib",
   "title": "Glaze Motion & Surface Presets",
-  "description": "动效时长与缓动曲线、PRESS_CLASS 按压效果和浮层触发器上下文。",
+  "description": "Motion durations and easing curves, the PRESS_CLASS press effect and the popup trigger context.",
   "dependencies": [
     "motion"
   ],

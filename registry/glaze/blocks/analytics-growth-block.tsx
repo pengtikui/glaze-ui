@@ -11,64 +11,64 @@ import { useToast } from '@/components/ui/toast'
 
 export interface AnalyticsGrowthBlockProps
   extends Omit<React.ComponentProps<'section'>, 'title' | 'onSelect' | 'onSubmit' | 'onChange'> {
-  /** 区块标题 */
+  /** Block title */
   title?: string
-  /** 可选副标题（统计口径或时间说明） */
+  /** Optional subtitle (metric basis or time period) */
   subtitle?: string
-  /** 默认时间范围 */
+  /** Default time range */
   defaultRange?: GrowthRangeKey
-  /** 各时间范围对应的自定义数据集（局部覆盖默认数据） */
+  /** Custom datasets per time range (partially override the default data) */
   dataByRange?: Partial<Record<GrowthRangeKey, GrowthRangeDataset>>
-  /** 切换时间范围时触发 */
+  /** Called when the time range changes */
   onRangeChange?: (range: GrowthRangeKey) => void
-  /** 点击全量发布实验胜出分组时触发 */
+  /** Called when the full rollout of the winning experiment variant is clicked */
   onShipExperiment?: (variantId: string, range: GrowthRangeKey) => void
 }
 
 export type GrowthRangeKey = '30d' | '90d' | '180d'
 
 export interface GrowthRangeDataset {
-  /** 新增激活用户数值 */
+  /** New activated users value */
   activatedValue: string
-  /** 新增激活用户变化 */
+  /** New activated users change */
   activatedDelta: string
-  /** 新增激活趋势点 */
+  /** New activations trend points */
   activatedPoints: number[]
-  /** 留存率数值 */
+  /** Retention rate value */
   retentionValue: string
-  /** 留存率变化 */
+  /** Retention rate change */
   retentionDelta: string
-  /** 留存率趋势点 */
+  /** Retention rate trend points */
   retentionPoints: number[]
-  /** 付费转化率数值 */
+  /** Paid conversion rate value */
   conversionValue: string
-  /** 付费转化率变化 */
+  /** Paid conversion rate change */
   conversionDelta: string
-  /** 付费转化趋势点 */
+  /** Paid conversion trend points */
   conversionPoints: number[]
-  /** 净收入留存 NRR 数值 */
+  /** Net revenue retention (NRR) value */
   nrrValue: string
-  /** NRR 变化 */
+  /** NRR change */
   nrrDelta: string
-  /** NRR 趋势点 */
+  /** NRR trend points */
   nrrPoints: number[]
-  /** 核心实验标题 */
+  /** Key experiment title */
   experimentTitle: string
-  /** 实验置信度 */
+  /** Experiment confidence */
   experimentConfidence: string
-  /** 实验提升幅度 */
+  /** Experiment lift */
   experimentUplift: string
-  /** 实验分组列表 */
+  /** Experiment variants */
   experimentVariants: ExperimentVariant[]
-  /** 转化漏斗步骤 */
+  /** Conversion funnel steps */
   funnelSteps: { label: string; count: string; pct: number }[]
-  /** 区域汇总数值 */
+  /** Regional summary value */
   geoTotal: string
-  /** 区域明细列表 */
+  /** Regional breakdown */
   geoRegions: GeoRegionItem[]
-  /** 同期群周期列 */
+  /** Cohort period columns */
   cohortHeaders: string[]
-  /** 同期群留存行 */
+  /** Cohort retention rows */
   cohortRows: CohortRetentionRow[]
 }
 

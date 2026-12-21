@@ -1,6 +1,6 @@
-# OTPField (验证码输入框)
+# OTPField
 
-> 分格的验证码输入框，支持粘贴。
+> Segmented verification code input with paste support.
 
 ## Installation (shadcn CLI)
 
@@ -17,19 +17,19 @@ npx shadcn@latest add @glaze/otp-field
 
 ## When to Use & Alternatives
 
-- 短信验证码、TOTP 动态口令、邀请码等固定位数的分格输入
+- Fixed-length segmented entry for SMS codes, TOTP passcodes, or invite codes
 
 | Alternative | When to Choose It Instead |
 | --- | --- |
-| [Input (输入框)](/llms/components/input.md) | 长度不固定或普通密码输入 |
+| [Input](/llms/components/input.md) | Variable-length text or standard passwords |
 
 ## Keyboard & Reduced Motion
 
 | Key | Action |
 | --- | --- |
-| `← / →` | 在输入格间移动光标 |
-| `Backspace` | 清空当前格并回退上一格 |
-| `⌘V / Ctrl+V` | 整段粘贴自动分发到各格 |
+| `← / →` | Move cursor between input slots |
+| `Backspace` | Clear current slot and move back one slot |
+| `⌘V / Ctrl+V` | Paste and distribute a full code across slots |
 
 ## API Reference
 
@@ -39,7 +39,7 @@ Extends: `React.ComponentProps<typeof BaseOTPField.Root>`
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
-| `surface?` | `'soft' \| 'white'` | `'soft'` | 格子底色：soft 放在白卡上，white 放在页面背景上 |
+| `surface?` | `'soft' \| 'white'` | `'soft'` | Slot background: soft on white cards, white on the page background |
 
 ### OTPFieldInput
 
@@ -57,8 +57,8 @@ Inherits standard Base UI / HTML element props.
 
 | Attribute | Description |
 | --- | --- |
-| `data-filled` | 该槽位已输入字符 |
-| `data-focused` | 该槽位处于聚焦激活态 |
+| `data-filled` | Present when the slot contains a character |
+| `data-focused` | Present when the slot is focused |
 
 ## Source Code
 
@@ -68,13 +68,13 @@ import { OTPField as BaseOTPField } from '@base-ui/react/otp-field'
 import { cn } from 'cn'
 
 export interface OTPFieldProps extends React.ComponentProps<typeof BaseOTPField.Root> {
-  /** 格子底色：soft 放在白卡上，white 放在页面背景上 */
+  /** Slot background: soft on white cards, white on the page background */
   surface?: 'soft' | 'white'
 }
 
 const OTPFieldSurfaceContext = React.createContext<'soft' | 'white'>('soft')
 
-/** 验证码输入框的根部件，里面按位数放 OTPFieldInput，需要分隔时插入 OTPFieldSeparator。 */
+/** One-time code input root; put one OTPFieldInput per digit inside, and OTPFieldSeparator where a separator is needed. */
 export function OTPField({ surface = 'soft', className, ...props }: OTPFieldProps) {
   return (
     <OTPFieldSurfaceContext.Provider value={surface}>

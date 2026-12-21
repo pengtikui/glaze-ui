@@ -2,8 +2,8 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "ai-sources-card",
   "type": "registry:component",
-  "title": "T15 参考来源 (AiSourcesCard)",
-  "description": "参考来源（T15 · 尺寸 T）— 语义命中文档 · 相关度 · 摘要跳转",
+  "title": "T15 Reference Sources (AiSourcesCard)",
+  "description": "Reference Sources (T15 · size T) — Matched documents · relevance scores · snippet links",
   "dependencies": [
     "@phosphor-icons/react",
     "cn"

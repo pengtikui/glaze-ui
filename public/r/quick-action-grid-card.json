@@ -2,8 +2,8 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "quick-action-grid-card",
   "type": "registry:component",
-  "title": "S26 快捷操作 (QuickActionGridCard)",
-  "description": "快捷操作（S26 · 尺寸 S）— 4 个高密度快捷按钮",
+  "title": "S26 Quick Actions (QuickActionGridCard)",
+  "description": "Quick Actions (S26 · size S) — 4 high-density shortcut buttons",
   "dependencies": [
     "cn"
   ],

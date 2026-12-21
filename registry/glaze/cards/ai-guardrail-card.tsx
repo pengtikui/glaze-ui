@@ -16,25 +16,25 @@ import { Tile, type CardTileProps } from '@/components/ui/tile'
 import { HUE_PALETTES, TILE_THEMES, alpha, type Hue } from '@/lib/tokens'
 
 export interface AiGuardrailCardProps extends CardTileProps {
-  /** 拦截事件标题 */
+  /** Blocked event title */
   title: string
-  /** 触发原因或规则说明 */
+  /** Trigger reason or rule description */
   description: string
-  /** 拦截类型：policy 策略拦截、injection 注入告警、pii 隐私脱敏 */
+  /** Block type: policy (policy block), injection (injection alert), pii (PII redaction) */
   kind?: AiGuardrailKind
-  /** 命中的策略或规则标识 */
+  /** ID of the matched policy or rule */
   ruleName?: string
-  /** 脱敏字段分类标签 */
+  /** Category label of the redacted field */
   redactedLabel?: string
-  /** 脱敏片段前的原文内容 */
+  /** Original text before the redacted span */
   excerptBefore?: string
-  /** 需要脱敏遮蔽的敏感原文 */
+  /** Sensitive original text to mask */
   excerptSecret?: string
-  /** 脱敏片段后的原文内容 */
+  /** Original text after the redacted span */
   excerptAfter?: string
-  /** 点击放行时回调 */
+  /** Called when Allow is clicked */
   onAllow?: () => void
-  /** 点击维持拦截时回调 */
+  /** Called when Keep blocked is clicked */
   onBlock?: () => void
 }
 

@@ -1,6 +1,6 @@
-# Drawer (抽屉)
+# Drawer
 
-> 从侧边或底部滑出的面板。
+> Slide-out panel anchored to a viewport edge.
 
 ## Installation (shadcn CLI)
 
@@ -17,22 +17,22 @@ npx shadcn@latest add @glaze/drawer
 
 ## When to Use & Alternatives
 
-- 承载详情侧栏、多条件筛选面板、配置表单或移动端底部操作面板
-- 通过 side（right / left / bottom / top）和 DrawerContent 的 className 控制尺寸
+- Detail side panels, multi-filter drawers, configuration forms, or mobile bottom sheets
+- Control edge and size with side (right / left / bottom / top) and DrawerContent className
 
 | Alternative | When to Choose It Instead |
 | --- | --- |
-| [Dialog (对话框)](/llms/components/dialog.md) | 短平快的居中焦点任务 |
-| [Sidebar (侧边栏)](/llms/components/sidebar.md) | 需要常驻页面一侧、不遮挡主画布的导航栏 |
+| [Dialog](/llms/components/dialog.md) | Short centered tasks requiring full attention |
+| [Sidebar](/llms/components/sidebar.md) | Persistent side navigation that does not cover the main canvas |
 
 ## Keyboard & Reduced Motion
 
 | Key | Action |
 | --- | --- |
-| `Tab / Shift + Tab` | 焦点保持在抽屉内部 |
-| `Esc` | 关闭抽屉并归还焦点 |
+| `Tab / Shift + Tab` | Keep focus trapped inside the drawer |
+| `Esc` | Close the drawer and restore focus |
 
-- **Reduced Motion**: 系统开启减动效时自动取消过渡与脉冲动画
+- **Reduced Motion**: Automatically disables transitions and pulse animations when reduced motion is enabled
 
 ## API Reference
 
@@ -72,7 +72,7 @@ Extends: `React.ComponentProps<typeof BaseDrawer.Popup>`
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
-| `showCloseButton?` | `boolean` | `true` | 右上角的关闭按钮 |
+| `showCloseButton?` | `boolean` | `true` | Close button in the top-right corner |
 
 ### DrawerHeader
 
@@ -108,10 +108,10 @@ Inherits standard Base UI / HTML element props.
 
 | Attribute | Description |
 | --- | --- |
-| `data-swipe-direction` | 滑出方向（right | left | down | up） |
-| `data-swiping` | 用户正在拖动关闭抽屉 |
-| `data-starting-style` | 进场初始位置 |
-| `data-ending-style` | 退场目标位置 |
+| `data-swipe-direction` | Dismiss swipe direction (right | left | down | up) |
+| `data-swiping` | Present while dragging to dismiss the drawer |
+| `data-starting-style` | Initial position for enter animation |
+| `data-ending-style` | Target position for exit animation |
 
 ### CSS Variables
 
@@ -130,7 +130,7 @@ import { PRESS_CLASS } from '@/lib/motion'
 
 export interface DrawerProps extends React.ComponentProps<typeof BaseDrawer.Root> {}
 
-/** 根组件，`swipeDirection` 决定滑出方向，默认从右侧。 */
+/** Root; `swipeDirection` sets the slide direction, from the right by default. */
 export function Drawer(props: DrawerProps) {
   return <BaseDrawer.Root swipeDirection="right" {...props} />
 }
@@ -161,11 +161,11 @@ export function DrawerOverlay({
 }
 
 export interface DrawerContentProps extends React.ComponentProps<typeof BaseDrawer.Popup> {
-  /** 右上角的关闭按钮 */
+  /** Close button in the top-right corner */
   showCloseButton?: boolean
 }
 
-/** 面板本身。位置和默认尺寸由 `glaze-drawer-popup` 按滑出方向给出，`className` 可以直接覆盖。 */
+/** The panel. Position and default size come from `glaze-drawer-popup` per slide direction; `className` can override them directly. */
 export function DrawerContent({
   className,
   children,
@@ -243,7 +243,7 @@ export function DrawerDescription({
   )
 }
 
-/** 可滚动的正文区，在这里拖动不会触发滑动关闭。 */
+/** Scrollable body; dragging here doesn't trigger swipe-to-close. */
 export function DrawerBody({
   className,
   ...props

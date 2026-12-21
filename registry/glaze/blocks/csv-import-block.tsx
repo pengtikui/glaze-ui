@@ -18,66 +18,66 @@ import { Tile } from '@/components/ui/tile'
 import { useToast } from '@/components/ui/toast'
 
 export interface CsvSourceColumn {
-  /** 源表头列名 */
+  /** Source header column name */
   source: string
-  /** 列样本值 */
+  /** Sample values for the column */
   sample: string
-  /** 默认映射的目标字段值 */
+  /** Target field value mapped by default */
   defaultTarget: string
 }
 
 export interface CsvTargetField {
-  /** 目标字段值 */
+  /** Target field value */
   value: string
-  /** 目标字段显示名 */
+  /** Target field display name */
   label: string
 }
 
 export interface CsvPreviewRow {
-  /** 源文件行号 */
+  /** Row number in the source file */
   row: number
-  /** 姓名样本 */
+  /** Name sample */
   name: string
-  /** 邮箱样本 */
+  /** Email sample */
   email: string
-  /** 部门样本 */
+  /** Department sample */
   dept: string
-  /** 校验是否通过 */
+  /** Whether validation passed */
   ok: boolean
-  /** 校验结果说明 */
+  /** Validation result message */
   note: string
 }
 
 export interface CsvImportResult {
-  /** 导入的文件名 */
+  /** Imported file name */
   fileName: string
-  /** 源列到目标字段的映射表 */
+  /** Mapping from source columns to target fields */
   mapping: Record<string, string>
-  /** 成功导入的行数 */
+  /** Number of rows imported */
   importedCount: number
-  /** 跳过的异常行数 */
+  /** Number of invalid rows skipped */
   skippedCount: number
 }
 
 export interface CsvImportBlockProps
   extends Omit<React.ComponentProps<'section'>, 'title' | 'onSelect' | 'onSubmit' | 'onChange'> {
-  /** 区块标题 */
+  /** Block title */
   title?: string
-  /** 副标题，默认显示文件名与样本行数 */
+  /** Subtitle; defaults to the file name and sample row count */
   subtitle?: string
-  /** 默认展示的文件名 */
+  /** File name shown by default */
   defaultFileName?: string
-  /** 初始步骤索引（0 上传 / 1 映射 / 2 校验） */
+  /** Initial step index (0 upload / 1 map / 2 validate) */
   defaultStep?: 0 | 1 | 2
-  /** 源表头列定义 */
+  /** Source header column definitions */
   sourceColumns?: CsvSourceColumn[]
-  /** 可选目标字段列表 */
+  /** Available target fields */
   targetFields?: CsvTargetField[]
-  /** 校验预览行数据 */
+  /** Validation preview rows */
   previewRows?: CsvPreviewRow[]
-  /** 选择新 CSV 文件时触发 */
+  /** Called when a new CSV file is selected */
   onFileSelect?: (file: File) => void
-  /** 点击确认导入时触发 */
+  /** Called when the confirm import button is clicked */
   onImport?: (result: CsvImportResult) => void
 }
 

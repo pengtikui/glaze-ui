@@ -8,7 +8,7 @@ export function Tabs({ className, ...props }: React.ComponentProps<typeof BaseTa
   )
 }
 
-/** 胶囊形标签栏，选中项下方的浮起底块随选中项滑动。 */
+/** Pill-shaped tab bar; a raised block under the selected tab slides with the selection. */
 export function TabsList({
   className,
   children,

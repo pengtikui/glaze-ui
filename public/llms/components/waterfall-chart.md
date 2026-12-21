@@ -1,6 +1,6 @@
-# WaterfallChart (瀑布图)
+# WaterfallChart
 
-> 增减桥接与累计汇总的瀑布图，按涨跌色系着色。
+> Waterfall bridge chart with cumulative totals colored by trend direction.
 
 ## Installation (shadcn CLI)
 
@@ -16,21 +16,21 @@ npx shadcn@latest add @glaze/waterfall-chart
 
 ## When to Use & Alternatives
 
-- 财务利润桥、ARR 变动或预算拆解：清晰展示期初、各项正负增减与期末合计
+- Profit bridges, ARR movements, or budget breakdowns showing opening balance, positive/negative deltas, and closing total
 
 | Alternative | When to Choose It Instead |
 | --- | --- |
-| [BarChart (柱状图)](/llms/components/bar-chart.md) | 各项独立并行，不存在累计桥接关系 |
+| [BarChart](/llms/components/bar-chart.md) | Independent categories without cumulative bridging |
 
 ## Keyboard & Reduced Motion
 
 | Key | Action |
 | --- | --- |
-| `← / →` | 按数据点依次读取并播报 |
-| `Home / End` | 跳到首尾数据点 |
-| `Esc` | 清除当前读取焦点 |
+| `← / →` | Step through and announce data points |
+| `Home / End` | Jump to the first or last data point |
+| `Esc` | Clear active reading focus |
 
-- **Reduced Motion**: useChartAnimate 在系统减动效时关闭 Recharts 过渡动画
+- **Reduced Motion**: useChartAnimate disables Recharts transitions when reduced motion is enabled
 
 ## API Reference
 
@@ -41,7 +41,7 @@ Extends: `Omit<React.ComponentProps<'div'>, 'children'>`
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
 | `data` | `readonly WaterfallItem[]` | — | — |
-| `totalHue?` | `Hue` | `'periwinkle'` | 汇总柱色系，默认 periwinkle |
+| `totalHue?` | `Hue` | `'periwinkle'` | Hue of total bars, defaults to periwinkle |
 | `tone?` | `TileTone` | — | — |
 | `showGrid?` | `boolean` | `true` | — |
 | `showXAxis?` | `boolean` | `true` | — |
@@ -104,16 +104,16 @@ import { HUE_PALETTES, TREND_HUES, type Hue, type TileTone } from '@/lib/tokens'
 
 export interface WaterfallItem {
   label: string
-  /** 增减变化量；当 isTotal 为 true 时可省略（自动累计）或显式传入 */
+  /** Change amount; when isTotal is true, omit it (accumulated automatically) or pass it explicitly */
   value?: number
-  /** 标记为汇总柱（从 0 起算） */
+  /** Marks a total bar (starts from 0) */
   isTotal?: boolean
   hue?: Hue
 }
 
 export interface WaterfallChartProps extends Omit<React.ComponentProps<'div'>, 'children'> {
   data: readonly WaterfallItem[]
-  /** 汇总柱色系，默认 periwinkle */
+  /** Hue of total bars, defaults to periwinkle */
   totalHue?: Hue
   tone?: TileTone
   showGrid?: boolean

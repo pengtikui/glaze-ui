@@ -1,6 +1,6 @@
-# AiConfirmation (操作确认)
+# AiConfirmation
 
-> AI 执行敏感操作前，请人批准或拒绝。
+> Human-in-the-loop approval prompt before an agent runs sensitive actions.
 
 ## Installation (shadcn CLI)
 
@@ -16,13 +16,13 @@ npx shadcn@latest add @glaze/ai-confirmation
 
 ## When to Use & Alternatives
 
-- Human-in-the-loop 审批卡：Agent 执行写操作、命令或外发前在对话流内请求批准或拒绝
+- Human-in-the-loop approval card inside chat for approving or rejecting writes, commands, or external actions
 
 | Alternative | When to Choose It Instead |
 | --- | --- |
-| [AiDiffReview (AI 补丁审查)](/llms/components/ai-diff-review.md) | 审批对象是代码/文件补丁，需要逐行 diff 与按文件接受/拒绝 |
-| [AiClarifyingQuestion (AI 澄清提问)](/llms/components/ai-clarifying-question.md) | 信息不足需要向用户收集选项或补充说明，而非批不批准 |
-| [AlertDialog (确认对话框)](/llms/components/alert-dialog.md) | 非对话流里的常规页面删除确认弹窗 |
+| [AiDiffReview](/llms/components/ai-diff-review.md) | Code or file patches requiring line-level diff inspection and per-file accept/reject |
+| [AiClarifyingQuestion](/llms/components/ai-clarifying-question.md) | Collecting missing choices or context rather than approve/reject |
+| [AlertDialog](/llms/components/alert-dialog.md) | Standard page-level delete confirmation modal outside chat |
 
 ## API Reference
 
@@ -34,7 +34,7 @@ Extends: `React.ComponentProps<'div'>`
 | --- | --- | --- | --- |
 | `state?` | `AiConfirmationState` | `'requested'` | — |
 | `risk?` | `AiConfirmationRisk` | `'medium'` | — |
-| `expiresIn?` | `string` | — | 审批过期提示，如 `5 分钟后超时` |
+| `expiresIn?` | `string` | — | Approval expiry hint, e.g. `Times out in 5 min` |
 
 ### AiConfirmationHeader
 
@@ -42,7 +42,7 @@ Extends: `React.ComponentProps<'div'>`
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
-| `icon?` | `React.ReactNode` | — | 替换左侧的盾牌图标 |
+| `icon?` | `React.ReactNode` | — | Replaces the shield icon on the left |
 
 ### AiConfirmationTitle
 
@@ -116,8 +116,8 @@ Inherits standard Base UI / HTML element props.
 
 | Attribute | Description |
 | --- | --- |
-| `data-state` | 审批状态（requested | approved | rejected） |
-| `data-risk` | 操作风险等级（low | medium | high） |
+| `data-state` | Approval state (requested | approved | rejected) |
+| `data-risk` | Action risk level (low | medium | high) |
 
 ### CSS Variables
 
@@ -139,7 +139,7 @@ export type AiConfirmationRisk = 'low' | 'medium' | 'high'
 export interface AiConfirmationProps extends React.ComponentProps<'div'> {
   state?: AiConfirmationState
   risk?: AiConfirmationRisk
-  /** 审批过期提示，如 `5 分钟后超时` */
+  /** Approval expiry hint, e.g. `Times out in 5 min` */
   expiresIn?: string
 }
 
@@ -204,11 +204,11 @@ export function AiConfirmation({
 }
 
 export interface AiConfirmationHeaderProps extends React.ComponentProps<'div'> {
-  /** 替换左侧的盾牌图标 */
+  /** Replaces the shield icon on the left */
   icon?: React.ReactNode
 }
 
-/** 图标、标题区和右侧状态标签；children 放 AiConfirmationTitle、AiConfirmationDescription。 */
+/** Icon, title area and status tag on the right; put AiConfirmationTitle and AiConfirmationDescription in children. */
 export function AiConfirmationHeader({
   icon,
   className,
@@ -256,7 +256,7 @@ export function AiConfirmationHeader({
   )
 }
 
-/** 标题，后面跟风险等级标签。 */
+/** Title, followed by the risk level tag. */
 export function AiConfirmationTitle({ className, children, ...props }: React.ComponentProps<'div'>) {
   const { risk, hue } = React.useContext(AiConfirmationContext)
   const palette = HUE_PALETTES[hue]
@@ -294,7 +294,7 @@ export function AiConfirmationDescription({
   )
 }
 
-/** 待执行的命令或工具调用预览。 */
+/** Preview of the command or tool call to run. */
 export function AiConfirmationCommand({
   className,
   children,
@@ -314,7 +314,7 @@ export function AiConfirmationCommand({
   )
 }
 
-/** 语义化键值对参数列表（如工具名、影响范围、金额）。 */
+/** Semantic key-value parameter list (e.g. tool name, scope, amount). */
 export function AiConfirmationDetails({ className, ...props }: React.ComponentProps<'dl'>) {
   return (
     <dl
@@ -359,7 +359,7 @@ export function AiConfirmationDetail({
   )
 }
 
-/** 批准 / 拒绝按钮区，只在 state 为 requested 时显示。 */
+/** Approve / reject button area, shown only when state is requested. */
 export function AiConfirmationActions({ className, ...props }: React.ComponentProps<'div'>) {
   const { state } = React.useContext(AiConfirmationContext)
   if (state !== 'requested') return null
@@ -387,7 +387,7 @@ export function AiConfirmationApprove({ children = '批准', ...props }: ButtonP
   )
 }
 
-/** 「始终允许」按钮；当 risk="high" 时自动隐藏以防止高危操作被静默放行。 */
+/** "Always allow" button (Chinese label by default); hidden automatically when risk="high" so high-risk actions can't be silently allowed. */
 export function AiConfirmationApproveAlways({
   children = '始终允许',
   ...props
@@ -410,7 +410,7 @@ export function AiConfirmationReject({ children = '拒绝', ...props }: ButtonPr
   )
 }
 
-/** 批准或拒绝后原地展示的静态结果行。 */
+/** Static result row shown in place after approval or rejection. */
 export function AiConfirmationResult({
   className,
   children,

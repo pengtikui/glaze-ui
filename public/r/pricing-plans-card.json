@@ -2,8 +2,8 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "pricing-plans-card",
   "type": "registry:component",
-  "title": "F5 定价方案 (PricingPlansCard)",
-  "description": "定价方案（F5 · 尺寸 F）— 3 栏方案对比 · 推荐高亮",
+  "title": "F5 Pricing Plans (PricingPlansCard)",
+  "description": "Pricing Plans (F5 · size F) — 3-column plan comparison · highlighted recommended tier",
   "dependencies": [
     "@phosphor-icons/react",
     "cn"

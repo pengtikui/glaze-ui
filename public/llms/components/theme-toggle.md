@@ -1,6 +1,6 @@
-# ThemeToggle (主题切换)
+# ThemeToggle
 
-> 切换浅色、深色或跟随系统。
+> Control for switching between light, dark, and system themes.
 
 ## Installation (shadcn CLI)
 
@@ -22,10 +22,10 @@ Extends: `Omit<React.HTMLAttributes<HTMLElement>, 'onChange'>`
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
-| `variant?` | `'icon' \| 'segmented'` | `'icon'` | icon 单个按钮在浅色、深色间切换；segmented 浅色、深色、跟随系统三选一 |
+| `variant?` | `'icon' \| 'segmented'` | `'icon'` | icon is a single button switching between light and dark; segmented picks light, dark or system |
 | `size?` | `'sm' \| 'md'` | `'md'` | — |
-| `showLabels?` | `boolean` | `false` | segmented 样式下在图标旁显示文字 |
-| `onThemeChange?` | `(theme: ThemePreference) => void` | — | 切换后的回调 |
+| `showLabels?` | `boolean` | `false` | Shows text next to the icons in the segmented style |
+| `onThemeChange?` | `(theme: ThemePreference) => void` | — | Called after switching |
 
 ### CSS Variables
 
@@ -43,12 +43,12 @@ import { useTheme, type ThemePreference } from '@/lib/theme'
 
 export interface ThemeToggleProps
   extends Omit<React.HTMLAttributes<HTMLElement>, 'onChange'> {
-  /** icon 单个按钮在浅色、深色间切换；segmented 浅色、深色、跟随系统三选一 */
+  /** icon is a single button switching between light and dark; segmented picks light, dark or system */
   variant?: 'icon' | 'segmented'
   size?: 'sm' | 'md'
-  /** segmented 样式下在图标旁显示文字 */
+  /** Shows text next to the icons in the segmented style */
   showLabels?: boolean
-  /** 切换后的回调 */
+  /** Called after switching */
   onThemeChange?: (theme: ThemePreference) => void
 }
 

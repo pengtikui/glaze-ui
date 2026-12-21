@@ -9,23 +9,23 @@ import { getSocialPlatform, SocialPlatformBadge, type SocialPlatformId } from '@
 import { alpha, SEMANTIC_TOKENS, TILE_THEMES, type Hue, type TileTone, glass } from '@/lib/tokens'
 
 export interface SocialCommunityInviteCardProps extends CardTileProps {
-  /** 社区平台（如 discord / telegram / zsxq / qq / slack / feishu / wechat） */
+  /** Community platform (e.g. discord / telegram / zsxq / qq / slack / feishu / wechat) */
   platform?: SocialPlatformId
-  /** 社区 / 频道 / 星球名称 */
+  /** Community, channel or group name */
   communityName: string
-  /** 一句话说明 */
+  /** One-line description */
   subtitle?: string
-  /** 当前在线人数文案，如 348 在线 */
+  /** Online count text, e.g. 348 online */
   onlineCount: string
-  /** 总成员数文案，如 12.4K 成员 */
+  /** Total member count text, e.g. 12.4K members */
   memberCount: string
-  /** 活跃成员头像组 */
+  /** Avatars of active members */
   members?: { label: string; hue: Hue; src?: string }[]
-  /** 邀请链接 */
+  /** Invite link */
   inviteUrl?: string
-  /** 加入切换回调 */
+  /** Called when join is toggled */
   onJoinChange?: (joined: boolean) => void
-  /** 卡片色调 */
+  /** Card tone */
   tone?: TileTone
 }
 

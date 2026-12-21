@@ -1,6 +1,6 @@
-# ActionBar (批量操作栏)
+# ActionBar
 
-> 多选后浮起或行内呈现的批量操作条。
+> Floating or inline bulk-action bar shown on multi-selection.
 
 ## Installation (shadcn CLI)
 
@@ -16,20 +16,20 @@ npx shadcn@latest add @glaze/action-bar
 
 ## When to Use & Alternatives
 
-- 表格、文件列表或卡片墙多选后的底部悬浮批量操作栏（支持页面底部和容器内底部两种定位）
+- Floating bottom bulk-action bar after multi-selecting table rows, files, or cards (page- or container-scoped)
 
 | Alternative | When to Choose It Instead |
 | --- | --- |
-| [Toolbar (工具栏)](/llms/components/toolbar.md) | 固定在区域顶部常驻的工具栏 |
-| [ContextMenu (右键菜单)](/llms/components/context-menu.md) | 针对单条记录的右键快捷操作 |
+| [Toolbar](/llms/components/toolbar.md) | Fixed persistent toolbar at the top of a region |
+| [ContextMenu](/llms/components/context-menu.md) | Right-click shortcuts for a single record |
 
 ## Keyboard & Reduced Motion
 
 | Key | Action |
 | --- | --- |
-| `Esc` | 由业务绑定清空已选并收起操作栏 |
+| `Esc` | Bind to clear selection and dismiss the action bar |
 
-- **Reduced Motion**: useReducedMotion 开启时直接显隐，关闭位移动效
+- **Reduced Motion**: Toggles visibility immediately without slide motion when useReducedMotion is active
 
 ## API Reference
 
@@ -39,9 +39,9 @@ Extends: `React.ComponentProps<'div'>`
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
-| `open?` | `boolean` | `true` | 是否展示操作栏 |
-| `position?` | `ActionBarPosition` | `'floating'` | 位置：floating 底部悬浮胶囊，inline 嵌入文档流 |
-| `scope?` | `ActionBarScope` | `'page'` | 悬浮范围（仅 position="floating" 生效）：page 固定在页面底部，container 悬浮在当前 relative 容器底部 |
+| `open?` | `boolean` | `true` | Whether the action bar is shown |
+| `position?` | `ActionBarPosition` | `'floating'` | Position: floating is a pill floating at the bottom, inline sits in the document flow |
+| `scope?` | `ActionBarScope` | `'page'` | Float scope (only with position="floating"): page fixes it to the bottom of the page, container floats it at the bottom of the nearest relative container |
 
 ### ActionBarCount
 
@@ -49,7 +49,7 @@ Extends: `React.ComponentProps<'div'>`
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
-| `count` | `number` | — | 已选条数 |
+| `count` | `number` | — | Number of selected items |
 
 ### ActionBarActions
 
@@ -67,8 +67,8 @@ Inherits standard Base UI / HTML element props.
 
 | Attribute | Description |
 | --- | --- |
-| `data-position` | 位置形态（floating | inline） |
-| `data-scope` | 悬浮范围（page | container，仅 floating 生效） |
+| `data-position` | Position mode (floating | inline) |
+| `data-scope` | Floating boundary scope (page | container, applies only when floating) |
 
 ### CSS Variables
 
@@ -87,11 +87,11 @@ export type ActionBarPosition = 'inline' | 'floating'
 export type ActionBarScope = 'page' | 'container'
 
 export interface ActionBarProps extends React.ComponentProps<'div'> {
-  /** 是否展示操作栏 */
+  /** Whether the action bar is shown */
   open?: boolean
-  /** 位置：floating 底部悬浮胶囊，inline 嵌入文档流 */
+  /** Position: floating is a pill floating at the bottom, inline sits in the document flow */
   position?: ActionBarPosition
-  /** 悬浮范围（仅 position="floating" 生效）：page 固定在页面底部，container 悬浮在当前 relative 容器底部 */
+  /** Float scope (only with position="floating"): page fixes it to the bottom of the page, container floats it at the bottom of the nearest relative container */
   scope?: ActionBarScope
 }
 
@@ -178,7 +178,7 @@ export function ActionBar({
 }
 
 export interface ActionBarCountProps extends React.ComponentProps<'div'> {
-  /** 已选条数 */
+  /** Number of selected items */
   count: number
 }
 

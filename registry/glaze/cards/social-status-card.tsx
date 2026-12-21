@@ -7,25 +7,25 @@ import { getSocialPlatform, SocialPlatformBadge, type SocialPlatformId } from '@
 import { alpha, HUE_PALETTES, SEMANTIC_TOKENS, TILE_THEMES, type Status, type TileTone, glass } from '@/lib/tokens'
 
 export interface SocialStatusCardProps extends CardTileProps {
-  /** 社交平台预设（支持 65 个国内外主流平台） */
+  /** Social platform preset (65 major platforms available) */
   platform?: SocialPlatformId
-  /** 平台名称覆盖 */
+  /** Platform name override */
   platformName?: string
-  /** 语义状态：normal 在线 / error 直播中 / info 正在听 / warning 离开 / disabled 离线 */
+  /** Semantic status: normal online / error live / info listening / warning away / disabled offline */
   status?: Status
-  /** 状态胶囊文案，如 正在听歌 / 直播中 / 在线写代码 */
+  /** Status pill text, e.g. Listening / Live / Coding */
   statusLabel: string
-  /** 当前活动主标题，如 Midnight City / 重构登录页 */
+  /** Current activity title, e.g. Midnight City / Rebuilding the login page */
   activity: string
-  /** 活动副说明，如 M83 · Hurry Up, We're Dreaming */
+  /** Activity subtitle, e.g. M83 · Hurry Up, We're Dreaming */
   detail?: string
-  /** 持续时长或观看人数，如 已持续 24m / 1.4K 观看 */
+  /** Duration or viewer count, e.g. 24m so far / 1.4K watching */
   elapsed?: string
-  /** 自定义图标覆盖 */
+  /** Custom icon override */
   icon?: React.ReactNode
-  /** 点击跳转链接 */
+  /** Link to open on click */
   href?: string
-  /** 卡片色调 */
+  /** Card tone */
   tone?: TileTone
 }
 

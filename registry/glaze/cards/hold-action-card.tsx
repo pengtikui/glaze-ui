@@ -6,23 +6,23 @@ import { Tile, type CardTileProps } from '@/components/ui/tile'
 import { TILE_THEMES, glass, type Hue } from '@/lib/tokens'
 
 export interface HoldActionCardProps extends CardTileProps {
-  /** 操作标题 */
+  /** Action title */
   title: string
-  /** 操作影响说明 */
+  /** Impact of the action */
   description: string
-  /** 长按按钮默认文案 */
+  /** Default hold button text */
   actionLabel: string
-  /** 长按过程中的提示文案 */
+  /** Text shown while holding */
   holdingLabel?: string
-  /** 触发完成后的提示文案 */
+  /** Text shown after it fires */
   confirmedLabel?: string
-  /** 长按触发时长（毫秒） */
+  /** Hold duration to trigger (ms) */
   duration?: number
-  /** 长按按钮样式变体 */
+  /** Hold button variant */
   variant?: HoldButtonVariant
-  /** 顶部图标色系 */
+  /** Hue of the top icon */
   hue?: Hue
-  /** 长按确认完成回调 */
+  /** Called when the hold completes */
   onConfirm?: () => void
 }
 

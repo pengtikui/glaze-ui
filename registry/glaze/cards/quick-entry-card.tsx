@@ -8,15 +8,15 @@ import { getSocialPlatform, SocialPlatformBadge, type SocialPlatformId } from '@
 import { alpha, glass, HUE_PALETTES, TILE_THEMES, type Hue } from '@/lib/tokens'
 
 export interface QuickEntryCardProps extends CardTileProps {
-  /** 入口标题 */
+  /** Entry title */
   title: string
-  /** 副标题、域名或账号 Handle */
+  /** Subtitle, domain or account handle */
   subtitle?: string
-  /** 可选底部数据胶囊，如 `12.8W 获赞` / `4.6K Stars` */
+  /** Optional data pill at the bottom, e.g. `128K likes` / `4.6K Stars` */
   badge?: string
-  /** 可选社交平台预设（传入后展示平台品牌徽章与角标水印） */
+  /** Optional social platform preset (shows the brand badge and corner watermark when passed) */
   platform?: SocialPlatformId
-  /** 自定义图标（Glaze 图标组件或 ReactNode） */
+  /** Custom icon (Glaze icon component or ReactNode) */
   icon?: FeatureIconProps['icon']
 }
 

@@ -19,70 +19,70 @@ import type { Status } from '@/lib/tokens'
 
 export interface BillingUsageBlockProps
   extends Omit<React.ComponentProps<'section'>, 'title' | 'onSelect' | 'onSubmit' | 'onChange'> {
-  /** 区块标题（可选，传入时显示顶部标题栏） */
+  /** Block title (optional; shows a header bar when set) */
   title?: string
-  /** 副标题（账期或计费主体说明） */
+  /** Subtitle (billing period or billed entity) */
   subtitle?: string
-  /** 当前订阅套餐信息 */
+  /** Current subscription plan */
   plan?: BillingPlanInfo
-  /** API 配额预测告警数据 */
+  /** API quota forecast alert data */
   forecast?: BillingForecastData
-  /** 周期资源用量项列表 */
+  /** Resource usage items for the period */
   resourceUsage?: readonly BulletItem[]
-  /** 当前付款方式信息 */
+  /** Current payment method */
   paymentMethod?: BillingPaymentMethod
-  /** 历史账单列表 */
+  /** Past invoices */
   invoices?: InvoiceItem[]
-  /** 点击升级套餐按钮时触发 */
+  /** Called when the upgrade plan button is clicked */
   onUpgrade?: () => void
-  /** 点击更换付款方式时触发 */
+  /** Called when change payment method is clicked */
   onChangePayment?: () => void
-  /** 点击下载单条账单时触发 */
+  /** Called when a single invoice download is clicked */
   onDownload?: (invoiceId: string) => void
 }
 
 export interface BillingPlanInfo {
-  /** 套餐名称 */
+  /** Plan name */
   planName: string
-  /** 套餐状态 */
+  /** Plan status */
   status?: Status
-  /** 状态标签文案 */
+  /** Status label text */
   statusLabel?: string
-  /** 价格展示文案 */
+  /** Price display text */
   price: string
-  /** 计费周期文案 */
+  /** Billing period text */
   cycle?: string
-  /** 下次续费日期 */
+  /** Next renewal date */
   renewalDate: string
-  /** 已使用席位数 */
+  /** Seats used */
   seatsUsed: number
-  /** 席位总量 */
+  /** Total seats */
   seatsTotal: number
-  /** 升级按钮文案 */
+  /** Upgrade button text */
   upgradeLabel?: string
 }
 
 export interface BillingForecastData {
-  /** 配额卡片标题 */
+  /** Quota card title */
   title: string
-  /** 当前用量摘要 */
+  /** Current usage summary */
   usageText: string
-  /** 预测告警标签 */
+  /** Forecast alert label */
   alertLabel: string
-  /** 告警状态 */
+  /** Alert status */
   status?: Status
-  /** 配额上限数值 */
+  /** Quota limit value */
   limit: number
-  /** 预测起始点横轴标签 */
+  /** X-axis label where the forecast starts */
   todayPoint?: string
-  /** 实际与预测数据点序列 */
+  /** Actual and forecast data points */
   data: ForecastAlertPoint[]
 }
 
 export interface BillingPaymentMethod {
-  /** 卡种与尾号文案 */
+  /** Card brand and last digits text */
   label: string
-  /** 有效期文案 */
+  /** Expiry date text */
   expiry: string
 }
 

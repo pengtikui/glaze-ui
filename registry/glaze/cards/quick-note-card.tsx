@@ -4,15 +4,15 @@ import { Tile, type CardTileProps } from '@/components/ui/tile'
 import { TILE_THEMES, type TileTone } from '@/lib/tokens'
 
 export interface QuickNoteCardProps extends CardTileProps {
-  /** 卡片标题 */
+  /** Card title */
   title?: string
-  /** 受控便签内容 */
+  /** Note content (controlled) */
   value?: string
-  /** 默认便签内容 */
+  /** Default note content */
   defaultValue?: string
-  /** 内容变更回调 */
+  /** Called when the content changes */
   onValueChange?: (value: string) => void
-  /** 右上角分组标签 */
+  /** Group tag in the top-right corner */
   tag?: string
 }
 

@@ -16,7 +16,7 @@ export interface MarketSentimentCardProps extends CardTileProps {
   title?: string
   /** Sentiment score, 0 (extreme fear) – 100 (extreme greed); clamped. */
   score: number
-  /** Reading for the current score (e.g. `贪婪`). */
+  /** Reading for the current score (e.g. greed). */
   label: string
   /** Yesterday's score, compared against `score` in the footer. */
   yesterday?: number

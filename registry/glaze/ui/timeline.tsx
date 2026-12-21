@@ -17,7 +17,7 @@ export function Timeline({ className, ...props }: TimelineProps) {
 }
 
 export interface TimelineItemProps extends React.ComponentProps<'li'> {
-  /** 语义状态，传给默认圆点颜色 */
+  /** Semantic status, passed to the default dot color */
   status?: Status
 }
 
@@ -60,9 +60,9 @@ export function TimelineConnector({ className, style, ...props }: React.Componen
 }
 
 export interface TimelineDotProps extends React.ComponentProps<'span'> {
-  /** 覆盖父级 TimelineItem 的语义状态 */
+  /** Overrides the semantic status of the parent TimelineItem */
   status?: Status
-  /** 覆盖圆点颜色（CSS 颜色或变量） */
+  /** Overrides the dot color (CSS color or variable) */
   color?: string
 }
 

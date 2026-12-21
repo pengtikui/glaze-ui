@@ -9,7 +9,7 @@ export type AiArtifactView = 'preview' | 'code'
 
 export interface AiArtifactProps extends React.ComponentProps<'div'> {
   hue?: Hue
-  /** 当前视图（受控） */
+  /** Current view (controlled) */
   view?: AiArtifactView
   defaultView?: AiArtifactView
   onViewChange?: (view: AiArtifactView) => void
@@ -96,11 +96,11 @@ export function AiArtifactHeader({ className, ...props }: React.ComponentProps<'
 }
 
 export interface AiArtifactHeadingProps extends React.ComponentProps<'div'> {
-  /** 替换左侧的文件图标 */
+  /** Replaces the file icon on the left */
   icon?: React.ReactNode
 }
 
-/** 图标加标题区；children 放 AiArtifactTitle、AiArtifactDescription。 */
+/** Icon and title area; put AiArtifactTitle and AiArtifactDescription in children. */
 export function AiArtifactHeading({ icon, className, children, ...props }: AiArtifactHeadingProps) {
   const { hue } = React.useContext(AiArtifactContext)
   return (
@@ -123,7 +123,7 @@ export function AiArtifactHeading({ icon, className, children, ...props }: AiArt
 }
 
 export interface AiArtifactTitleProps extends React.ComponentProps<'div'> {
-  /** 标题后的小标签，如文件类型 */
+  /** Small tag after the title, e.g. the file type */
   badge?: React.ReactNode
 }
 
@@ -172,7 +172,7 @@ export function AiArtifactActions({ className, ...props }: React.ComponentProps<
   )
 }
 
-/** 预览 / 源码切换。 */
+/** Preview / source toggle. */
 export function AiArtifactViewToggle({ className }: { className?: string }) {
   const { view, setView } = React.useContext(AiArtifactContext)
   return (
@@ -190,7 +190,7 @@ export function AiArtifactViewToggle({ className }: { className?: string }) {
 }
 
 export interface AiArtifactContentProps extends React.ComponentProps<'div'> {
-  /** 只在对应视图下显示；不传时总是显示 */
+  /** Shown only in the matching view; always shown when omitted */
   view?: AiArtifactView
 }
 

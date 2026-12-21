@@ -1,6 +1,6 @@
-# KeyValueList (属性列表)
+# KeyValueList
 
-> 键值属性列表，支持复制与脱敏密钥显隐。
+> Key-value property list with copy support and masked secret reveal.
 
 ## Installation (shadcn CLI)
 
@@ -16,13 +16,13 @@ npx shadcn@latest add @glaze/key-value-list
 
 ## When to Use & Alternatives
 
-- 展示对象详情、工单属性、环境配置或含密钥的只读键值对
-- 内置复制与脱敏密钥显隐（KeyValueSecret）
+- Read-only property lists for object details, ticket metadata, environment configs, or secrets
+- Built-in copy action and masked secret reveal (KeyValueSecret)
 
 | Alternative | When to Choose It Instead |
 | --- | --- |
-| [Table (表格)](/llms/components/table.md) | 展示多行同构记录的二维对比 |
-| [JsonViewer (JSON 查看器)](/llms/components/json-viewer.md) | 展示嵌套层级未知的原始 JSON 载荷 |
+| [Table](/llms/components/table.md) | Comparing multiple homogeneous records across rows and columns |
+| [JsonViewer](/llms/components/json-viewer.md) | Inspecting raw JSON payloads with arbitrary nesting depth |
 
 ## API Reference
 
@@ -32,7 +32,7 @@ Extends: `React.ComponentProps<'dl'>`
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
-| `layout?` | `KeyValueLayout` | `'list'` | 布局方式：list 逐行分隔，grid 两列紧凑排列 |
+| `layout?` | `KeyValueLayout` | `'list'` | Layout: list separates rows, grid is a compact two-column layout |
 
 ### KeyValueItem
 
@@ -52,8 +52,8 @@ Extends: `React.ComponentProps<'dd'>`
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
-| `copyValue?` | `string` | — | 传值时右侧自动显示一键复制按钮 |
-| `mono?` | `boolean` | `false` | 使用等宽字体 |
+| `copyValue?` | `string` | — | When passed, a copy button is shown on the right |
+| `mono?` | `boolean` | `false` | Uses a monospace font |
 
 ### KeyValueSecret
 
@@ -61,16 +61,16 @@ Extends: `Omit<React.ComponentProps<'dd'>, 'children'>`
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
-| `value` | `string` | — | 完整密钥值 |
-| `visiblePrefix?` | `number` | `8` | 保留显示的明文前缀长度 |
-| `copyable?` | `boolean` | `true` | 允许复制 |
+| `value` | `string` | — | Full secret value |
+| `visiblePrefix?` | `number` | `8` | Length of the plaintext prefix kept visible |
+| `copyable?` | `boolean` | `true` | Allows copying |
 
 ### Data Attributes (Base UI State)
 
 | Attribute | Description |
 | --- | --- |
-| `data-layout` | 布局方式（list | grid） |
-| `data-revealed` | 脱敏密钥已展开显示 |
+| `data-layout` | Layout mode (list | grid) |
+| `data-revealed` | Present when a masked secret is revealed |
 
 ## Source Code
 
@@ -85,7 +85,7 @@ import { PRESS_CLASS } from '@/lib/motion'
 export type KeyValueLayout = 'list' | 'grid'
 
 export interface KeyValueListProps extends React.ComponentProps<'dl'> {
-  /** 布局方式：list 逐行分隔，grid 两列紧凑排列 */
+  /** Layout: list separates rows, grid is a compact two-column layout */
   layout?: KeyValueLayout
 }
 
@@ -144,9 +144,9 @@ export function KeyValueLabel({ className, style, ...props }: React.ComponentPro
 }
 
 export interface KeyValueValueProps extends React.ComponentProps<'dd'> {
-  /** 传值时右侧自动显示一键复制按钮 */
+  /** When passed, a copy button is shown on the right */
   copyValue?: string
-  /** 使用等宽字体 */
+  /** Uses a monospace font */
   mono?: boolean
 }
 
@@ -181,15 +181,15 @@ export function KeyValueValue({
 }
 
 export interface KeyValueSecretProps extends Omit<React.ComponentProps<'dd'>, 'children'> {
-  /** 完整密钥值 */
+  /** Full secret value */
   value: string
-  /** 保留显示的明文前缀长度 */
+  /** Length of the plaintext prefix kept visible */
   visiblePrefix?: number
-  /** 允许复制 */
+  /** Allows copying */
   copyable?: boolean
 }
 
-/** 带显隐切换与一键复制的脱敏密钥值。 */
+/** Masked secret value with a show/hide toggle and copy button. */
 export function KeyValueSecret({
   value,
   visiblePrefix = 8,

@@ -7,7 +7,7 @@ import { Kbd, type KbdProps } from '@/components/ui/kbd'
 import { PRESS_CLASS } from '@/lib/motion'
 
 export interface CommandProps extends React.ComponentProps<typeof CommandPrimitive> {
-  /** 底色：white 放在页面背景上，soft 放在白卡里 */
+  /** Background: white on the page background, soft inside a white card */
   surface?: 'white' | 'soft'
 }
 
@@ -27,18 +27,18 @@ export function Command({ surface = 'white', className, ...props }: CommandProps
 
 export interface CommandDialogProps
   extends Omit<React.ComponentProps<typeof BaseDialog.Root>, 'children'> {
-  /** 读屏用的标题，不显示 */
+  /** Title for screen readers, not displayed */
   title?: string
-  /** 读屏用的说明，不显示 */
+  /** Description for screen readers, not displayed */
   description?: string
-  /** 右上角的关闭按钮 */
+  /** Close button in the top-right corner */
   showCloseButton?: boolean
-  /** 加在弹窗面板上，可改宽度、圆角、底色 */
+  /** Goes on the dialog panel; change width, corner radius and background here */
   className?: string
   children?: React.ReactNode
 }
 
-/** 弹窗里的命令面板，里面放 `<Command>`。 */
+/** Command palette inside a dialog; put `<Command>` inside. */
 export function CommandDialog({
   title = '命令面板',
   description = '搜索命令、页面或操作',
@@ -85,7 +85,7 @@ export function CommandDialog({
   )
 }
 
-/** 搜索框。`className` 落在 input 上；外框用 `[&_[data-slot=command-input-wrapper]]:…` 定位。 */
+/** Search input. `className` goes on the input; target the outer frame with `[&_[data-slot=command-input-wrapper]]:…`. */
 export function CommandInput({
   className,
   ...props

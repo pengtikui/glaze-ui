@@ -2,8 +2,8 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "disk-partitions-card",
   "type": "registry:component",
-  "title": "T8 磁盘分区 (DiskPartitionsCard)",
-  "description": "磁盘分区（T8 · 尺寸 T）— 多卷 Meter · 挂载路径",
+  "title": "T8 Disk Partitions (DiskPartitionsCard)",
+  "description": "Disk Partitions (T8 · size T) — Per-volume Meters · mount paths",
   "dependencies": [
     "cn"
   ],

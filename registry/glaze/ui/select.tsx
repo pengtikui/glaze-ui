@@ -11,13 +11,13 @@ import {
 } from '@/lib/motion'
 
 export interface SelectTriggerProps extends React.ComponentProps<typeof BaseSelect.Trigger> {
-  /** 高度：sm 36px，md 44px */
+  /** Height: sm 36px, md 44px */
   size?: 'sm' | 'md'
-  /** 底色：soft 放在白卡上，white 放在页面背景上 */
+  /** Background: soft on white cards, white on the page background */
   surface?: 'soft' | 'white'
 }
 
-/** 下拉选择的根部件，不渲染 DOM。传 `items` 后 SelectValue 会自动显示选中项的文字。 */
+/** Select root; renders no DOM. When `items` is passed, SelectValue shows the selected item's label automatically. */
 export const Select = BaseSelect.Root
 
 export function SelectTrigger({
@@ -70,7 +70,7 @@ export interface SelectContentProps
       'side' | 'sideOffset' | 'align' | 'alignOffset' | 'alignItemWithTrigger'
     > {}
 
-/** 下拉面板。`className` 落在面板上；列表高度用 `[&_[data-slot=select-list]]:max-h-96` 之类覆盖。 */
+/** Dropdown panel. `className` goes on the panel; override the list height with something like `[&_[data-slot=select-list]]:max-h-96`. */
 export function SelectContent({
   side,
   sideOffset = 8,
@@ -111,7 +111,7 @@ export function SelectContent({
 }
 
 export interface SelectItemProps extends React.ComponentProps<typeof BaseSelect.Item> {
-  /** 选项文字下方的一行补充信息 */
+  /** Extra line of info below the option label */
   description?: React.ReactNode
 }
 

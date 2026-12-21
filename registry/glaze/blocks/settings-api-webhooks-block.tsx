@@ -25,68 +25,68 @@ import type { Status } from '@/lib/tokens'
 
 export interface SettingsApiWebhooksBlockProps
   extends Omit<React.ComponentProps<'section'>, 'title' | 'onSelect' | 'onSubmit' | 'onChange'> {
-  /** 区块标题 */
+  /** Block title */
   title?: string
-  /** 可选副标题（展示数据或状态） */
+  /** Optional subtitle (data or status) */
   subtitle?: string
-  /** API 密钥列表 */
+  /** API keys */
   apiKeys?: ApiKeyRecord[]
-  /** Webhook 退避重试状态数据 */
+  /** Webhook backoff retry status */
   webhook?: WebhookRetryConfig
-  /** 最近回调投递记录与负载列表 */
+  /** Recent delivery records and payloads */
   deliveries?: WebhookDeliveryRecord[]
-  /** 创建新 API 密钥时触发 */
+  /** Called when a new API key is created */
   onCreateKey?: (key: ApiKeyRecord) => void
-  /** 轮换指定 API 密钥时触发 */
+  /** Called when an API key is rotated */
   onRotateKey?: (keyId: string, nextSecret: string) => void
-  /** 手动重试 Webhook 投递时触发 */
+  /** Called when a webhook delivery is retried manually */
   onRetryWebhook?: (endpoint: string) => void
 }
 
 export interface ApiKeyRecord {
-  /** 密钥唯一标识 */
+  /** Unique key ID */
   id: string
-  /** 密钥名称 */
+  /** Key name */
   name: string
-  /** 密钥脱敏前缀 */
+  /** Masked key prefix */
   keyPrefix: string
-  /** 完整密钥 */
+  /** Full key */
   secretKey: string
-  /** 权限范围标签 */
+  /** Scope tags */
   scopes: string[]
-  /** 最近使用时间 */
+  /** Last used time */
   lastUsed: string
-  /** 密钥状态 */
+  /** Key status */
   status?: Status
-  /** 状态文案 */
+  /** Status text */
   statusLabel?: string
 }
 
 export interface WebhookRetryConfig {
-  /** 卡片标题 */
+  /** Card title */
   title?: string
-  /** 回调目标地址 */
+  /** Callback endpoint URL */
   endpoint: string
-  /** 最近一次失败原因 */
+  /** Reason for the last failure */
   errorMessage: string
-  /** 退避尝试记录 */
+  /** Backoff attempts */
   attempts: WebhookAttempt[]
 }
 
 export interface WebhookDeliveryRecord {
-  /** 投递记录唯一标识 */
+  /** Unique delivery ID */
   id: string
-  /** 事件类型名称 */
+  /** Event type name */
   event: string
-  /** HTTP 状态码文案 */
+  /** HTTP status code text */
   statusCode: string
-  /** 投递状态 */
+  /** Delivery status */
   status: Status
-  /** 触发时间 */
+  /** Triggered at */
   timestamp: string
-  /** 响应耗时（毫秒） */
+  /** Response time (ms) */
   durationMs: number
-  /** 投递 JSON 负载 */
+  /** Delivered JSON payload */
   payload: Record<string, unknown>
 }
 

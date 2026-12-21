@@ -2,7 +2,7 @@ import * as React from 'react'
 import { ScrollArea as BaseScrollArea } from '@base-ui/react/scroll-area'
 import { cn } from 'cn'
 
-/** 滚动容器，默认带一条竖向滚动条；横向滚动在 children 里加 `<ScrollBar orientation="horizontal" />`。 */
+/** Scroll container with a vertical scrollbar by default; for horizontal scrolling add `<ScrollBar orientation="horizontal" />` in children. */
 export function ScrollArea({
   className,
   children,

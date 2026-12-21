@@ -1,6 +1,6 @@
-# NumberField (数字输入框)
+# NumberField
 
-> 带加减按钮的数字输入框，可设范围和单位。
+> Numeric input with increment/decrement controls, bounds, and unit labels.
 
 ## Installation (shadcn CLI)
 
@@ -17,21 +17,21 @@ npx shadcn@latest add @glaze/number-field
 
 ## When to Use & Alternatives
 
-- 数量、配额、阈值或金额等有步长与边界约束的数值输入
-- 需要键盘上下键微调、加减按钮或指针拖动调值（ScrubArea）
+- Numeric inputs with step and boundary constraints such as quantities, quotas, thresholds, or amounts
+- Supports arrow-key stepping, +/- buttons, and pointer scrubbing (ScrubArea)
 
 | Alternative | When to Choose It Instead |
 | --- | --- |
-| [Slider (滑块)](/llms/components/slider.md) | 关注相对区间拖动，不要求逐位精确输入 |
-| [Input (输入框)](/llms/components/input.md) | 手机号、邮编、卡号等只是数字字符的文本 |
+| [Slider](/llms/components/slider.md) | Dragging within a relative range without digit-by-digit precision |
+| [Input](/llms/components/input.md) | Digit strings like phone numbers, postal codes, or card numbers |
 
 ## Keyboard & Reduced Motion
 
 | Key | Action |
 | --- | --- |
-| `↑ / ↓` | 按步长增减数值 |
-| `PageUp / PageDown` | 按大步长快速增减 |
-| `Home / End` | 跳到最小值 / 最大值 |
+| `↑ / ↓` | Increment or decrement by step |
+| `PageUp / PageDown` | Increment or decrement by large step |
+| `Home / End` | Jump to minimum or maximum value |
 
 ## API Reference
 
@@ -41,10 +41,10 @@ Extends: `Omit<React.ComponentProps<typeof BaseNumberField.Root>, 'className'>`
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
-| `label?` | `React.ReactNode` | — | 输入框上方的标签，按住左右拖动可调数值 |
-| `unit?` | `React.ReactNode` | — | 数值后面的单位 |
-| `surface?` | `'soft' \| 'white'` | `'soft'` | 底色：soft 放在白卡上，white 放在页面背景上 |
-| `className?` | `string` | — | 加在加减按钮所在的胶囊上 |
+| `label?` | `React.ReactNode` | — | Label above the input; drag left or right on it to scrub the value |
+| `unit?` | `React.ReactNode` | — | Unit after the value |
+| `surface?` | `'soft' \| 'white'` | `'soft'` | Background: soft on white cards, white on the page background |
+| `className?` | `string` | — | Goes on the pill holding the increment and decrement buttons |
 
 ### NumberFieldRoot
 
@@ -70,7 +70,7 @@ Extends: `React.ComponentProps<typeof BaseNumberField.Group>`
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
-| `surface?` | `'soft' \| 'white'` | `'soft'` | 底色：soft 放在白卡上，white 放在页面背景上 |
+| `surface?` | `'soft' \| 'white'` | `'soft'` | Background: soft on white cards, white on the page background |
 
 ### NumberFieldInput
 
@@ -100,8 +100,8 @@ Inherits standard Base UI / HTML element props.
 
 | Attribute | Description |
 | --- | --- |
-| `data-disabled` | 禁用态 |
-| `data-scrubbing` | 正在通过指针拖动调节数值 |
+| `data-disabled` | Present when disabled |
+| `data-scrubbing` | Present while dragging the scrub area to adjust the value |
 
 ## Source Code
 
@@ -114,17 +114,17 @@ import { CONTROL_SOFT, CONTROL_WHITE, PILL_CONTROL, PRESS_CLASS } from '@/lib/mo
 
 export interface NumberFieldProps
   extends Omit<React.ComponentProps<typeof BaseNumberField.Root>, 'className'> {
-  /** 输入框上方的标签，按住左右拖动可调数值 */
+  /** Label above the input; drag left or right on it to scrub the value */
   label?: React.ReactNode
-  /** 数值后面的单位 */
+  /** Unit after the value */
   unit?: React.ReactNode
-  /** 底色：soft 放在白卡上，white 放在页面背景上 */
+  /** Background: soft on white cards, white on the page background */
   surface?: 'soft' | 'white'
-  /** 加在加减按钮所在的胶囊上 */
+  /** Goes on the pill holding the increment and decrement buttons */
   className?: string
 }
 
-/** 常用结构；需要改动按钮或排布时用 NumberFieldRoot、NumberFieldGroup 等部件组合。 */
+/** Common structure; to change the buttons or layout, compose NumberFieldRoot, NumberFieldGroup and other parts. */
 export function NumberField({
   label,
   unit,
@@ -191,7 +191,7 @@ export function NumberFieldLabel({ className, ...props }: React.ComponentProps<'
 }
 
 export interface NumberFieldGroupProps extends React.ComponentProps<typeof BaseNumberField.Group> {
-  /** 底色：soft 放在白卡上，white 放在页面背景上 */
+  /** Background: soft on white cards, white on the page background */
   surface?: 'soft' | 'white'
 }
 

@@ -2,8 +2,8 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "page-wealth-dashboard",
   "type": "registry:block",
-  "title": "Page 19 · 个人理财",
-  "description": "多账户资产、储蓄目标、收益日历与跨境汇兑转账。",
+  "title": "Page 19 · Personal Wealth Dashboard",
+  "description": "Multi-account net worth, savings goals, PnL calendar, and cross-border FX transfers.",
   "dependencies": [
     "@phosphor-icons/react"
   ],

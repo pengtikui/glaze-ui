@@ -1,6 +1,6 @@
-# Kbd (快捷键)
+# Kbd
 
-> 展示键盘按键与组合快捷键的标签。
+> Keycap label for displaying keyboard keys and shortcut combinations.
 
 ## Installation (shadcn CLI)
 
@@ -22,8 +22,8 @@ Extends: `React.ComponentProps<'kbd'>`
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
-| `variant?` | `KbdVariant` | `'soft'` | 外观：soft 柔底，raised 轻浮起按键，ghost 无底色 |
-| `size?` | `KbdSize` | `'sm'` | 尺寸 |
+| `variant?` | `KbdVariant` | `'soft'` | Appearance: soft soft background, raised slightly raised key, ghost no background |
+| `size?` | `KbdSize` | `'sm'` | Size |
 
 ### KbdGroup
 
@@ -35,8 +35,8 @@ Inherits standard Base UI / HTML element props.
 
 | Attribute | Description |
 | --- | --- |
-| `data-variant` | 外观（soft | raised | ghost） |
-| `data-size` | 尺寸（sm | md） |
+| `data-variant` | Visual style (soft | raised | ghost) |
+| `data-size` | Size preset (sm | md) |
 
 ### CSS Variables
 
@@ -54,9 +54,9 @@ export type KbdVariant = 'soft' | 'raised' | 'ghost'
 export type KbdSize = 'sm' | 'md'
 
 export interface KbdProps extends React.ComponentProps<'kbd'> {
-  /** 外观：soft 柔底，raised 轻浮起按键，ghost 无底色 */
+  /** Appearance: soft soft background, raised slightly raised key, ghost no background */
   variant?: KbdVariant
-  /** 尺寸 */
+  /** Size */
   size?: KbdSize
 }
 

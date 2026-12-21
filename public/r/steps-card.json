@@ -2,8 +2,8 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "steps-card",
   "type": "registry:component",
-  "title": "W4 步骤流程 (StepsCard)",
-  "description": "步骤流程（W4 · 尺寸 W）— 编号进度 · 当前激活步骤",
+  "title": "W4 Step Flow (StepsCard)",
+  "description": "Step Flow (W4 · size W) — Numbered progress steps · active step indicator",
   "dependencies": [
     "cn"
   ],

@@ -2,8 +2,8 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "app-launcher-card",
   "type": "registry:component",
-  "title": "W3 应用入口 (AppLauncherCard)",
-  "description": "应用入口（W3 · 尺寸 W）— 8 宫格彩色应用入口",
+  "title": "W3 App Launcher (AppLauncherCard)",
+  "description": "App Launcher (W3 · size W) — 8-tile colorful app shortcut grid",
   "dependencies": [
     "cn"
   ],

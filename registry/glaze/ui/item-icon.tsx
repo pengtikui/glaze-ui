@@ -4,18 +4,18 @@ import { HUE_PALETTES, TILE_THEMES, type Hue, type TileTone, glass } from '@/lib
 import { useTileTheme } from '@/components/ui/tile'
 
 export interface ItemIconProps extends React.ComponentProps<'span'> {
-  /** 颜色；放在深色卡片上时自动改为半透明白底 */
+  /** Color; switches to a translucent white background on dark cards */
   hue?: Hue | 'neutral'
-  /** 尺寸：sm 32px、md 40px（底托边长） */
+  /** Size: sm 32px, md 40px (backplate side) */
   size?: 'sm' | 'md'
-  /** 所在卡片底色；默认读取外层 <Tile> 的 tone */
+  /** Background of the enclosing card; reads the tone of the outer <Tile> by default */
   onTone?: TileTone
 }
 
 /**
- * 列表行、标题旁的小图标底托，放 14–20px 的 Phosphor 图标或一两个字。
- * 默认圆角 14px，`className` 里写 `rounded-icon`、`rounded-full` 等可以改；
- * 卡片主图标、功能入口等大图标用 FeatureIcon。
+ * Small icon backplate for list rows and next to titles; holds a 14–20px Phosphor icon or one or two characters.
+ * 14px corner radius by default; change it with `rounded-icon`, `rounded-full` etc. in `className`.
+ * Use FeatureIcon for large icons such as card header icons and feature entries.
  */
 export function ItemIcon({
   hue = 'sky',

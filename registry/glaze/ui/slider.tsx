@@ -4,16 +4,16 @@ import { cn } from 'cn'
 import { HUE_PALETTES, type Hue } from '@/lib/tokens'
 
 export interface SliderProps extends React.ComponentProps<typeof BaseSlider.Root> {
-  /** 已选区段的颜色 */
+  /** Color of the filled range */
   hue?: Hue | 'ink'
 }
 
-/** 滑块拇指的个数，由 value / defaultValue 是否为数组决定 */
+/** Number of thumbs, determined by whether value / defaultValue is an array */
 const SliderThumbCountContext = React.createContext(1)
 
 /**
- * 滑块根节点。不传 children 时只渲染 SliderControl；
- * 要加标签或数值时，把 SliderLabel、SliderValue 和 SliderControl 一起放进来。
+ * Slider root. Renders only SliderControl when children is omitted;
+ * to add a label or value, put SliderLabel, SliderValue and SliderControl inside together.
  */
 export function Slider({
   hue = 'periwinkle',
@@ -59,7 +59,7 @@ export function SliderLabel({
   )
 }
 
-/** 当前数值；children 传函数可自定义格式，如加单位。 */
+/** Current value; pass a function as children to customize formatting, e.g. add a unit. */
 export function SliderValue({
   className,
   ...props
@@ -76,7 +76,7 @@ export function SliderValue({
   )
 }
 
-/** 可拖动区域。不传 children 时渲染轨道、已选区段和拇指。 */
+/** Draggable area. Renders the track, filled range and thumbs when children is omitted. */
 export function SliderControl({
   className,
   children,
@@ -118,7 +118,7 @@ export function SliderTrack({
   )
 }
 
-/** 已选区段，颜色取 Slider 的 `hue`。 */
+/** Filled range; color comes from the Slider's `hue`. */
 export function SliderIndicator({
   className,
   ...props
@@ -162,11 +162,11 @@ export function SliderMarks({ className, ...props }: React.ComponentProps<'div'>
 }
 
 export interface SliderMarkProps extends React.ComponentProps<'button'> {
-  /** 是否为当前激活刻度 */
+  /** Whether this is the active tick */
   active?: boolean
 }
 
-/** 滑块下方的离散档位标签（如思考深度：快速 / 均衡 / 深度）。 */
+/** Discrete step labels below the slider (e.g. thinking depth: fast / balanced / deep). */
 export function SliderMark({ active = false, className, ...props }: SliderMarkProps) {
   return (
     <button

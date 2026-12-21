@@ -1,6 +1,6 @@
-# Table (表格)
+# Table
 
-> 基础表格，有三种行高，表头可吸顶。
+> Base table with three row densities and optional sticky header.
 
 ## Installation (shadcn CLI)
 
@@ -16,12 +16,12 @@ npx shadcn@latest add @glaze/table
 
 ## When to Use & Alternatives
 
-- 轻量静态数据展示、键值对比或已由外部控制好数据的简单表格
+- Lightweight static tables, structured comparisons, or externally managed tabular data
 
 | Alternative | When to Choose It Instead |
 | --- | --- |
-| [DataTable (数据表格)](/llms/components/data-table.md) | 需要列排序、搜索过滤、列显隐、分页或勾选批量操作 |
-| [KeyValueList (属性列表)](/llms/components/key-value-list.md) | 只展示单条对象的属性名与值 |
+| [DataTable](/llms/components/data-table.md) | Column sorting, search filtering, column visibility, pagination, or bulk selection |
+| [KeyValueList](/llms/components/key-value-list.md) | Attributes of a single object |
 
 ## API Reference
 
@@ -31,8 +31,8 @@ Extends: `React.ComponentProps<'table'>`
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
-| `density?` | `TableDensity` | `'comfortable'` | 行高 |
-| `stickyHeader?` | `boolean` | `false` | 表头吸顶；外层滚动容器默认最高 540px，可用 `[&_[data-slot=table-container]]:max-h-80` 改 |
+| `density?` | `TableDensity` | `'comfortable'` | Row height |
+| `stickyHeader?` | `boolean` | `false` | Sticky header; the outer scroll container is 540px max height by default, change it with `[&_[data-slot=table-container]]:max-h-80` |
 
 ### TableHeader
 
@@ -80,8 +80,8 @@ Inherits standard Base UI / HTML element props.
 
 | Attribute | Description |
 | --- | --- |
-| `data-density` | 表格密度（compact | comfortable | spacious） |
-| `data-state` | 行上传 selected 时显示选中底色 |
+| `data-density` | Table row density (compact | comfortable | spacious) |
+| `data-state` | Highlights row background when set to selected |
 
 ## Source Code
 
@@ -92,9 +92,9 @@ import { cn } from 'cn'
 export type TableDensity = 'compact' | 'comfortable' | 'spacious'
 
 export interface TableProps extends React.ComponentProps<'table'> {
-  /** 行高 */
+  /** Row height */
   density?: TableDensity
-  /** 表头吸顶；外层滚动容器默认最高 540px，可用 `[&_[data-slot=table-container]]:max-h-80` 改 */
+  /** Sticky header; the outer scroll container is 540px max height by default, change it with `[&_[data-slot=table-container]]:max-h-80` */
   stickyHeader?: boolean
 }
 
@@ -115,7 +115,7 @@ const TableContext = React.createContext<{ density: TableDensity; stickyHeader: 
   stickyHeader: false,
 })
 
-/** 表格本体，外面包一层横向滚动容器（`data-slot="table-container"`）。 */
+/** The table itself, wrapped in a horizontal scroll container (`data-slot="table-container"`). */
 export function Table({
   density = 'comfortable',
   stickyHeader = false,
@@ -179,7 +179,7 @@ export function TableFooter({ className, ...props }: React.ComponentProps<'tfoot
   )
 }
 
-/** 选中行传 `data-state="selected"`。 */
+/** Pass `data-state="selected"` for selected rows. */
 export function TableRow({ className, ...props }: React.ComponentProps<'tr'>) {
   return (
     <tr

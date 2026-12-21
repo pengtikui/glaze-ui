@@ -58,47 +58,47 @@ import { Tile } from '@/components/ui/tile'
 
 export interface AiChatWorkbenchBlockProps
   extends Omit<React.ComponentProps<'section'>, 'title' | 'onSelect' | 'onSubmit' | 'onChange'> {
-  /** 工作台标题 */
+  /** Workbench title */
   title?: string
-  /** 副标题（会话状态或工作区摘要） */
+  /** Subtitle (session status or workspace summary) */
   subtitle?: string
-  /** 可选模型列表 */
+  /** Available models */
   models?: AiModelOption[]
-  /** 默认选中的模型 ID */
+  /** Model ID selected by default */
   defaultModel?: string
-  /** 初始对话消息列表 */
+  /** Initial chat messages */
   defaultMessages?: AiWorkbenchMessage[]
-  /** 快捷提示词列表 */
+  /** Quick prompts */
   suggestions?: AiWorkbenchSuggestion[]
-  /** 上下文窗口 Token 用量 */
+  /** Context window token usage */
   contextUsage?: AiContextUsage
-  /** 右侧产物标题 */
+  /** Title of the artifact panel on the right */
   artifactTitle?: string
-  /** 右侧产物源码 */
+  /** Source code of the artifact on the right */
   artifactCode?: string
-  /** 右侧产物代码语言 */
+  /** Code language of the artifact on the right */
   artifactLanguage?: string
-  /** 自定义右侧产物预览节点 */
+  /** Custom preview node for the artifact on the right */
   artifactPreview?: React.ReactNode
-  /** 切换模型时触发 */
+  /** Called when the model changes */
   onModelChange?: (modelId: string) => void
-  /** 发送消息时触发 */
+  /** Called when a message is sent */
   onSend?: (payload: { text: string; model: string }) => void
 }
 
 export interface AiWorkbenchMessage {
-  /** 消息发送方 */
+  /** Message sender */
   role: 'user' | 'assistant'
-  /** 消息正文 */
+  /** Message body */
   text: string
-  /** 可选思考过程 */
+  /** Optional reasoning */
   reasoning?: string
 }
 
 export interface AiWorkbenchSuggestion {
-  /** 胶囊展示文案 */
+  /** Chip label */
   label: string
-  /** 点击后发送的完整提示词 */
+  /** Full prompt sent on click */
   prompt: string
 }
 

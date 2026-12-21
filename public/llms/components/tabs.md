@@ -1,6 +1,6 @@
-# Tabs (标签页)
+# Tabs
 
-> 在几块内容之间切换的标签页。
+> Tabbed interface for switching between content views.
 
 ## Installation (shadcn CLI)
 
@@ -17,23 +17,23 @@ npx shadcn@latest add @glaze/tabs
 
 ## When to Use & Alternatives
 
-- 同一页面内切换多块互斥的内容面板（TabPanel）
+- Switch between mutually exclusive content panels (TabPanel) within the same page
 
 | Alternative | When to Choose It Instead |
 | --- | --- |
-| [SegmentedControl (分段选择)](/llms/components/segmented-control.md) | 只需切换筛选条件或图表周期，没有独立 TabPanel |
-| [Accordion (折叠面板)](/llms/components/accordion.md) | 内容块需要垂直依次展开对比，不互斥隐藏 |
-| [Sidebar (侧边栏)](/llms/components/sidebar.md) | 应用级多页面路由导航 |
+| [SegmentedControl](/llms/components/segmented-control.md) | Switching filters or chart timeframes without dedicated TabPanels |
+| [Accordion](/llms/components/accordion.md) | Vertically stacked sections that can be expanded together for comparison |
+| [Sidebar](/llms/components/sidebar.md) | App-level multi-page route navigation |
 
 ## Keyboard & Reduced Motion
 
 | Key | Action |
 | --- | --- |
-| `← / →` | 水平标签页间移动焦点 |
-| `Home / End` | 跳到首尾标签页 |
-| `Enter / Space` | 激活标签页（手动激活模式下） |
+| `← / →` | Move focus between horizontal tabs |
+| `Home / End` | Jump to the first or last tab |
+| `Enter / Space` | Activate the focused tab (in manual activation mode) |
 
-- **Reduced Motion**: 系统开启减动效时自动取消过渡与脉冲动画
+- **Reduced Motion**: Automatically disables transitions and pulse animations when reduced motion is enabled
 
 ## API Reference
 
@@ -71,8 +71,8 @@ Inherits standard Base UI / HTML element props.
 
 | Attribute | Description |
 | --- | --- |
-| `data-active` | 当前激活的标签触发器 |
-| `data-orientation` | 排列方向（horizontal | vertical） |
+| `data-active` | Present on the active tab trigger |
+| `data-orientation` | Layout orientation (horizontal | vertical) |
 
 ### CSS Variables
 
@@ -93,7 +93,7 @@ export function Tabs({ className, ...props }: React.ComponentProps<typeof BaseTa
   )
 }
 
-/** 胶囊形标签栏，选中项下方的浮起底块随选中项滑动。 */
+/** Pill-shaped tab bar; a raised block under the selected tab slides with the selection. */
 export function TabsList({
   className,
   children,

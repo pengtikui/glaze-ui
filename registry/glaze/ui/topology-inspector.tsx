@@ -24,30 +24,30 @@ import {
 
 export interface TopologyInspectorProps
   extends Omit<React.ComponentProps<'aside'>, 'onSelect' | 'children'> {
-  /** 画布上的全部节点 */
+  /** All nodes on the canvas */
   nodes: TopologyFlowNode[]
-  /** 画布上的全部连线 */
+  /** All edges on the canvas */
   edges: TopologyFlowEdge[]
-  /** 当前选中的节点或连线，为空时不渲染 */
+  /** Currently selected node or edge; renders nothing when empty */
   selection: TopologySelection | null
-  /** 点关闭按钮；不传则不显示关闭按钮 */
+  /** Close button click; the close button is hidden when omitted */
   onClose?: () => void
-  /** 点上下游、端点或分组成员时跳转 */
+  /** Navigates when an upstream/downstream item, endpoint or group member is clicked */
   onSelect?: (selection: TopologySelection) => void
-  /** 节点状态覆盖，如故障模拟 */
+  /** Node status overrides, e.g. failure simulation */
   nodeStatusOverrides?: Map<string, Status>
-  /** 连线状态覆盖 */
+  /** Edge status overrides */
   edgeStatusOverrides?: Map<string, Status>
-  /** 选中节点正处于模拟故障 */
+  /** The selected node is in simulated failure */
   isFaultInjected?: boolean
-  /** 传入后在节点详情底部显示「模拟故障 / 恢复节点」按钮 */
+  /** When passed, a "Simulate failure / Restore node" button is shown at the bottom of node details */
   onToggleFault?: (nodeId: string) => void
-  /** 节点详情底部的其它操作 */
+  /** Other actions at the bottom of node details */
   footerActions?: React.ReactNode
 }
 
 /**
- * 详情面板外壳。点击和触摸不会冒泡到画布，避免关闭后误选背后的节点。
+ * Details panel shell. Clicks and touches don't bubble to the canvas, so closing it doesn't select the node behind.
  */
 export function TopologyInspectorContent({
   className,
@@ -113,7 +113,7 @@ export function TopologyInspectorDescription({ className, ...props }: React.Comp
   )
 }
 
-/** 右上角关闭按钮，不传 children 时显示 × 图标。 */
+/** Close button in the top-right corner; shows a × icon when children is omitted. */
 export function TopologyInspectorClose({
   className,
   children,
@@ -140,7 +140,7 @@ export function TopologyInspectorClose({
   )
 }
 
-/** 可滚动的正文区，`className` 加在内容容器上。 */
+/** Scrollable body; `className` goes on the content container. */
 export function TopologyInspectorBody({ className, ...props }: React.ComponentProps<'div'>) {
   return (
     <ScrollArea className="max-h-[calc(100vh-220px)] flex-1">
@@ -187,7 +187,7 @@ export interface TopologyInspectorMetricProps
   extends Omit<React.ComponentProps<'div'>, 'children'> {
   label: React.ReactNode
   value: React.ReactNode
-  /** 数值按状态着色 */
+  /** Colors the value by status */
   status?: Status
 }
 
@@ -215,7 +215,7 @@ export function TopologyInspectorMetric({
   )
 }
 
-/** 可点击的一行，用于端点、上下游和分组成员。 */
+/** Clickable row for endpoints, upstream/downstream items and group members. */
 export function TopologyInspectorItem({ className, ...props }: React.ComponentProps<'button'>) {
   return (
     <button
@@ -630,8 +630,8 @@ function NodeView({
 }
 
 /**
- * 选中节点、分组或连线后的详情面板，按 `selection` 从 `nodes` / `edges` 取数据渲染。
- * 要换结构时用 `TopologyInspectorContent`、`TopologyInspectorHeader` 等部件自己拼。
+ * Details panel for a selected node, group or edge; renders data from `nodes` / `edges` per `selection`.
+ * To change the structure, compose `TopologyInspectorContent`, `TopologyInspectorHeader` and other parts yourself.
  */
 export function TopologyInspector({
   nodes,

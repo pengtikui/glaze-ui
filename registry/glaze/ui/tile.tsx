@@ -8,17 +8,17 @@ import {
 } from '@/lib/tokens'
 
 export interface TileProps extends React.ComponentProps<'div'> {
-  /** 底色 */
+  /** Background */
   tone?: TileTone
-  /** 栅格尺寸：s 1×1、w 2×1、t 1×2、l 2×2、f 通栏 */
+  /** Grid size: s 1×1, w 2×1, t 1×2, l 2×2, f full width */
   size?: TileSize
-  /** 悬停时轻微上浮 */
+  /** Lifts slightly on hover */
   interactive?: boolean
-  /** 点击后在新标签页打开的链接 */
+  /** Link opened in a new tab on click */
   href?: string
 }
 
-/** 业务卡片统一继承的 Tile 属性基类，排除与业务 prop 常见冲突的原生事件和属性。 */
+/** Base Tile props for all cards; omits native events and attributes that often clash with card props. */
 export type CardTileProps = Omit<
   TileProps,
   | 'children'
@@ -35,7 +35,7 @@ export type CardTileProps = Omit<
 
 const TileContext = React.createContext<TileTheme>(TILE_THEMES.white)
 
-/** 外层 `<Tile>` 的配色；不在卡片里时返回白卡配色。 */
+/** Colors of the outer `<Tile>`; returns the white card colors outside a card. */
 export function useTileTheme() {
   return React.useContext(TileContext)
 }
@@ -49,8 +49,8 @@ const SIZE_CLASSES: Record<TileSize, string> = {
 }
 
 /**
- * 卡片容器。底色和文字色通过 `--tile-bg` / `--tile-ink` 设置，`className` 里的 `bg-*`、`text-*` 可以直接覆盖；
- * 子元素可以用 `--tile-bg`、`--tile-ink`、`--tile-soft`、`--tile-accent`、`--tile-track` 跟随卡片配色。
+ * Card container. Background and text color are set via `--tile-bg` / `--tile-ink`; `bg-*` and `text-*` in `className` override them directly.
+ * Children can follow the card colors with `--tile-bg`, `--tile-ink`, `--tile-soft`, `--tile-accent`, `--tile-track`.
  */
 export function Tile({
   tone = 'white',
@@ -84,7 +84,7 @@ export function Tile({
         className={cn(
           'relative flex flex-col justify-between overflow-hidden rounded-tile bg-(--tile-bg) p-6 text-(--tile-ink) contain-[layout_style]',
           SIZE_CLASSES[size],
-          // 深色卡片在两种模式下都保持深色，内容改用浅色那套变量
+          // Dark cards stay dark in both color modes; their content uses the light-on-dark variable set
           theme.dark && 'glaze-on-dark',
           (interactive || Boolean(href)) &&
             'cursor-pointer transition-[translate,filter] duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-0.5 hover:brightness-[0.985]',

@@ -7,15 +7,15 @@ export interface SegmentedControlProps<T extends string = string>
     React.ComponentProps<typeof BaseTabs.Root>,
     'value' | 'defaultValue' | 'onValueChange' | 'className'
   > {
-  /** 选项数据；也可以直接把 SegmentedControlItem 写成 children */
+  /** Option data; or write SegmentedControlItem directly as children */
   options?: SegmentedOption<T>[]
   value?: T
   defaultValue?: T
   onValueChange?: (value: T) => void
   size?: 'sm' | 'md'
-  /** 放在深色背景上 */
+  /** On a dark background */
   dark?: boolean
-  /** 加在胶囊轨道上，可改宽度、底色、圆角 */
+  /** Goes on the pill track; change width, background and corner radius here */
   className?: string
 }
 
@@ -32,8 +32,8 @@ const SegmentedControlContext = React.createContext<{ size: 'sm' | 'md'; dark: b
 })
 
 /**
- * 分段选择。`options` 生成选项，或者在 children 里写 SegmentedControlItem。
- * 选中项下方的浮起胶囊会自动渲染（`data-slot="segmented-control-indicator"`）。
+ * Segmented control. `options` generates the items, or write SegmentedControlItem in children.
+ * The raised pill under the selected item is rendered automatically (`data-slot="segmented-control-indicator"`).
  */
 export function SegmentedControl<T extends string = string>({
   options,
@@ -105,7 +105,7 @@ export function SegmentedControlItem({
   )
 }
 
-/** 选项右侧的计数 */
+/** Count on the right of the option */
 export function SegmentedControlBadge({ className, ...props }: React.ComponentProps<'span'>) {
   return (
     <span

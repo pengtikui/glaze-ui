@@ -5,34 +5,34 @@ import { Tile, type CardTileProps } from '@/components/ui/tile'
 import { HUE_PALETTES, TILE_THEMES, type Hue, type Status } from '@/lib/tokens'
 
 export interface ComposedChartHighlight {
-  /** 指标名 */
+  /** Metric name */
   label: string
-  /** 指标数值 */
+  /** Metric value */
   value: string
-  /** 数值强调色系 */
+  /** Value accent hue */
   hue?: Hue
 }
 
 export interface ComposedChartCardProps extends CardTileProps {
-  /** 卡片标题 */
+  /** Card title */
   title: string
-  /** 副标题（数据范围或统计口径） */
+  /** Subtitle (data range or metric definition) */
   subtitle?: string
-  /** 右上角单指标变化胶囊（L 尺寸常用） */
+  /** Single-metric change pill in the top-right corner (common at L size) */
   delta?: string
-  /** 变化胶囊语义状态 */
+  /** Semantic status of the change pill */
   deltaStatus?: Status
-  /** 右上角多指标摘要列表（F 尺寸常用） */
+  /** Multi-metric summary in the top-right corner (common at F size) */
   highlights?: ComposedChartHighlight[]
-  /** 组合图数据源 */
+  /** Chart data */
   data: readonly object[]
-  /** X 轴字段键名 */
+  /** X-axis field key */
   xKey: string
-  /** 柱/面积/折线序列配置 */
+  /** Bar/area/line series config */
   series: ComposedSeries[]
-  /** 左侧 Y 轴刻度格式化 */
+  /** Left Y-axis tick formatter */
   leftYTickFormatter?: (value: unknown) => string
-  /** 右侧 Y 轴刻度格式化 */
+  /** Right Y-axis tick formatter */
   rightYTickFormatter?: (value: unknown) => string
 }
 

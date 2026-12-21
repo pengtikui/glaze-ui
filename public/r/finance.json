@@ -3,7 +3,7 @@
   "name": "finance",
   "type": "registry:lib",
   "title": "Glaze Finance & Market Helpers",
-  "description": "金融卡片通用的涨跌配色、分时序列重基准与百分比格式化工具。",
+  "description": "Shared finance helpers: up/down colors, intraday series rebasing and percentage formatting.",
   "registryDependencies": [
     "@glaze/tokens"
   ],
@@ -15,7 +15,7 @@
       "path": "registry/glaze/lib/finance.ts",
       "type": "registry:lib",
       "target": "lib/finance.ts",
-      "content": "import {\n  alpha,\n  glass,\n  SEMANTIC_TOKENS,\n  TREND_HUES,\n  TREND_STATUS,\n  type MarketTrend,\n  type TileTheme,\n} from '@/lib/tokens'\n\n/** 根据涨跌趋势与卡片配色返回折线、文字及胶囊底色。 */\nexport function trendColors(trend: MarketTrend, theme: TileTheme) {\n  const token = SEMANTIC_TOKENS[TREND_STATUS[trend]]\n  const hue = trend === 'flat' ? null : TREND_HUES[trend]\n  return {\n    line: hue ? hue[500] : theme.dark ? theme.mutedBar : token.dot,\n    ink: theme.dark ? (hue ? hue[300] : theme.soft) : token.ink,\n    pillBg: theme.dark\n      ? alpha(theme.ink, 14)\n      : theme.id === 'white'\n        ? token.pillBg\n        : glass(0.7),\n  }\n}\n\n/** 将价格序列按自身最小/最大值重基准，避免微图从 0 起点被压平。 */\nexport function rebaseSeries(points: number[]) {\n  if (points.length === 0) return { data: points, base: 0 }\n  const min = Math.min(...points)\n  const max = Math.max(...points)\n  const base = min - ((max - min) * 0.18 || Math.abs(min) * 0.01 || 1)\n  return { data: points.map((p) => p - base), base }\n}\n\n/** 根据涨跌幅数值推断涨跌方向。 */\nexport function trendFromNumber(value: number): MarketTrend {\n  return value > 0 ? 'up' : value < 0 ? 'down' : 'flat'\n}\n\n/** 将涨跌幅数值格式化为带正负号的百分比文本。 */\nexport function formatSignedPct(pct: number, digits = 2): string {\n  const sign = pct > 0 ? '+' : ''\n  return `${sign}${pct.toFixed(digits)}%`\n}\n"
+      "content": "import {\n  alpha,\n  glass,\n  SEMANTIC_TOKENS,\n  TREND_HUES,\n  TREND_STATUS,\n  type MarketTrend,\n  type TileTheme,\n} from '@/lib/tokens'\n\n/** Returns line, text and pill background colors from the trend and card colors. */\nexport function trendColors(trend: MarketTrend, theme: TileTheme) {\n  const token = SEMANTIC_TOKENS[TREND_STATUS[trend]]\n  const hue = trend === 'flat' ? null : TREND_HUES[trend]\n  return {\n    line: hue ? hue[500] : theme.dark ? theme.mutedBar : token.dot,\n    ink: theme.dark ? (hue ? hue[300] : theme.soft) : token.ink,\n    pillBg: theme.dark\n      ? alpha(theme.ink, 14)\n      : theme.id === 'white'\n        ? token.pillBg\n        : glass(0.7),\n  }\n}\n\n/** Rebases a price series to its own min/max so sparklines aren't flattened by starting from 0. */\nexport function rebaseSeries(points: number[]) {\n  if (points.length === 0) return { data: points, base: 0 }\n  const min = Math.min(...points)\n  const max = Math.max(...points)\n  const base = min - ((max - min) * 0.18 || Math.abs(min) * 0.01 || 1)\n  return { data: points.map((p) => p - base), base }\n}\n\n/** Infers the trend direction from a change value. */\nexport function trendFromNumber(value: number): MarketTrend {\n  return value > 0 ? 'up' : value < 0 ? 'down' : 'flat'\n}\n\n/** Formats a change value as signed percentage text. */\nexport function formatSignedPct(pct: number, digits = 2): string {\n  const sign = pct > 0 ? '+' : ''\n  return `${sign}${pct.toFixed(digits)}%`\n}\n"
     }
   ]
 }

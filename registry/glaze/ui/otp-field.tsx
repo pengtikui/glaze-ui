@@ -3,13 +3,13 @@ import { OTPField as BaseOTPField } from '@base-ui/react/otp-field'
 import { cn } from 'cn'
 
 export interface OTPFieldProps extends React.ComponentProps<typeof BaseOTPField.Root> {
-  /** 格子底色：soft 放在白卡上，white 放在页面背景上 */
+  /** Slot background: soft on white cards, white on the page background */
   surface?: 'soft' | 'white'
 }
 
 const OTPFieldSurfaceContext = React.createContext<'soft' | 'white'>('soft')
 
-/** 验证码输入框的根部件，里面按位数放 OTPFieldInput，需要分隔时插入 OTPFieldSeparator。 */
+/** One-time code input root; put one OTPFieldInput per digit inside, and OTPFieldSeparator where a separator is needed. */
 export function OTPField({ surface = 'soft', className, ...props }: OTPFieldProps) {
   return (
     <OTPFieldSurfaceContext.Provider value={surface}>

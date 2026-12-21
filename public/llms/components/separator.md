@@ -1,6 +1,6 @@
-# Separator (分隔线)
+# Separator
 
-> 水平或垂直分隔线。
+> Horizontal or vertical dividing line.
 
 ## Installation (shadcn CLI)
 

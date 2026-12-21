@@ -13,7 +13,7 @@ import { PRESS_CLASS } from '@/lib/motion'
 export type PaginationSize = 'sm' | 'md'
 
 export interface PaginationProps extends React.ComponentProps<'nav'> {
-  /** 页码按钮尺寸 */
+  /** Page button size */
   size?: PaginationSize
 }
 
@@ -54,9 +54,9 @@ export function PaginationItem({ className, ...props }: React.ComponentProps<'li
 }
 
 export interface PaginationLinkProps extends useRender.ComponentProps<'button'> {
-  /** 是否为当前页 */
+  /** Whether this is the current page */
   isActive?: boolean
-  /** 覆盖父级 Pagination 的尺寸 */
+  /** Overrides the size of the parent Pagination */
   size?: PaginationSize
 }
 
@@ -65,7 +65,7 @@ const LINK_SIZE_CLASSES: Record<PaginationSize, string> = {
   md: 'h-9 min-w-9 px-2.5 text-[14px]',
 }
 
-/** 页码按钮；需要跳转链接时传 `render={<a href="…" />}`。 */
+/** Page button; for links pass `render={<a href="…" />}`. */
 export function PaginationLink({
   isActive = false,
   size: sizeProp,
@@ -208,7 +208,7 @@ export function PaginationEllipsis({ className, ...props }: React.ComponentProps
 }
 
 /**
- * 计算带省略号的可视页码序列（1-based），如 `[1, 'ellipsis', 4, 5, 6, 'ellipsis', 12]`。
+ * Computes the visible page sequence with ellipses (1-based), e.g. `[1, 'ellipsis', 4, 5, 6, 'ellipsis', 12]`.
  */
 export function getPaginationRange(
   page: number,

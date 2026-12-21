@@ -1,6 +1,6 @@
-# Form (表单)
+# Form
 
-> 基于 TanStack Form 的表单，带校验和错误提示。
+> Form wrapper built on TanStack Form with validation and error feedback.
 
 ## Installation (shadcn CLI)
 
@@ -16,11 +16,11 @@ npx shadcn@latest add @glaze/form
 
 ## When to Use & Alternatives
 
-- 配合 Field / FieldSet 统一处理表单提交、字段级错误汇总与校验状态
+- Coordinate form submission, field-level error aggregation, and validation state alongside Field and FieldSet
 
 | Alternative | When to Choose It Instead |
 | --- | --- |
-| [Field (表单字段)](/llms/components/field.md) | 只需单个带标签与错误提示的控件包装 |
+| [Field](/llms/components/field.md) | Wrapping a single control with a label and error message |
 
 ## API Reference
 
@@ -182,12 +182,12 @@ Extends: `Omit<ButtonProps, 'form'>`
 
 | Attribute | Description |
 | --- | --- |
-| `data-invalid` | 字段校验未通过（自动同步至 FormItem、FormLabel 与 FormControl 子控件） |
-| `data-valid` | 字段已触碰且校验通过 |
-| `data-dirty` | 字段值相对默认值已发生变更 |
-| `data-touched` | 字段已被触碰或失焦 |
-| `data-validating` | 异步校验器正在执行 |
-| `data-submitting` | FormSubmit 处于异步提交进行中 |
+| `data-invalid` | Present when validation fails (synced to FormItem, FormLabel, and FormControl children) |
+| `data-valid` | Present when the field is touched and valid |
+| `data-dirty` | Present when the field value differs from its default |
+| `data-touched` | Present when the field has been touched or blurred |
+| `data-validating` | Present while an async validator is running |
+| `data-submitting` | Present on FormSubmit during async submission |
 
 ## Source Code
 

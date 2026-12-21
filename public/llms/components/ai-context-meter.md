@@ -1,6 +1,6 @@
-# AiContextMeter (上下文用量与模型选择)
+# AiContextMeter
 
-> Token 用量指示和模型选择器。
+> Context window token meter and model selector.
 
 ## Installation (shadcn CLI)
 
@@ -16,11 +16,11 @@ npx shadcn@latest add @glaze/ai-context-meter
 
 ## When to Use & Alternatives
 
-- 展示当前对话的上下文 Token 占用明细、费用估算与模型切换器
+- Context-window token breakdown, cost estimate, and model switcher for an active conversation
 
 | Alternative | When to Choose It Instead |
 | --- | --- |
-| [Meter (计量条)](/llms/components/meter.md) | 普通存储或资源占用条，不涉及 Token 分项与模型选择 |
+| [Meter](/llms/components/meter.md) | Generic storage or resource meter without token breakdown or model selection |
 
 ## API Reference
 
@@ -38,7 +38,7 @@ Extends: `React.ComponentProps<typeof BasePopover.Trigger>`
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
-| `surface?` | `'soft' \| 'white'` | `'soft'` | soft 放在白色背景上，white 放在浅灰或柔彩背景上 |
+| `surface?` | `'soft' \| 'white'` | `'soft'` | soft for white backgrounds, white for light gray or pastel backgrounds |
 
 ### AiContextMeterContent
 
@@ -80,7 +80,7 @@ Extends: `React.ComponentProps<typeof BasePopover.Trigger>`
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
-| `hue?` | `Hue` | `'periwinkle'` | 当前模型的颜色 |
+| `hue?` | `Hue` | `'periwinkle'` | Color of the current model |
 | `surface?` | `'soft' \| 'white'` | `'soft'` | — |
 
 ### AiModelSelectorContent
@@ -148,7 +148,7 @@ Extends: `Omit<React.ComponentProps<'button'>, 'value' | 'children'>`
 
 | Attribute | Description |
 | --- | --- |
-| `data-popup-open` | 用量明细或模型选择浮层处于打开态 |
+| `data-popup-open` | Present when the usage breakdown or model selector popover is open |
 
 ### CSS Variables
 
@@ -220,11 +220,11 @@ export function AiContextMeter({ usage, ...props }: AiContextMeterProps) {
 
 export interface AiContextMeterTriggerProps
   extends React.ComponentProps<typeof BasePopover.Trigger> {
-  /** soft 放在白色背景上，white 放在浅灰或柔彩背景上 */
+  /** soft for white backgrounds, white for light gray or pastel backgrounds */
   surface?: 'soft' | 'white'
 }
 
-/** 圆环加百分比；传 children 换成自己的内容。 */
+/** Ring plus percentage; pass children to replace it with your own content. */
 export function AiContextMeterTrigger({
   surface = 'soft',
   className,
@@ -294,7 +294,7 @@ export function AiContextMeterContent({
   )
 }
 
-/** 标题、百分比、已用 / 上限和预估费用。 */
+/** Title, percentage, used / limit and estimated cost. */
 export function AiContextMeterHeader({ className, ...props }: React.ComponentProps<'div'>) {
   const { usage, pct, ringColor } = React.useContext(AiContextMeterContext)
   return (
@@ -321,7 +321,7 @@ export function AiContextMeterHeader({ className, ...props }: React.ComponentPro
   )
 }
 
-/** 输入、缓存、推理、输出各占多少的分段条。 */
+/** Segmented bar showing the share of input, cache, reasoning and output. */
 export function AiContextMeterBreakdown({ className, ...props }: React.ComponentProps<'div'>) {
   const { usage } = React.useContext(AiContextMeterContext)
   const segments = [
@@ -351,7 +351,7 @@ export function AiContextMeterBreakdown({ className, ...props }: React.Component
   )
 }
 
-/** 各类 Token 的明细行。 */
+/** Breakdown row for each token type. */
 export function AiContextMeterDetails({ className, ...props }: React.ComponentProps<'div'>) {
   const { usage } = React.useContext(AiContextMeterContext)
   const rows = [
@@ -412,7 +412,7 @@ const AiModelSelectorContext = React.createContext<AiModelSelectorContextValue>(
   select: () => {},
 })
 
-/** 选中后自动关闭浮层。 */
+/** Closes the popup after selection. */
 export function AiModelSelector({
   value,
   onValueChange,
@@ -454,12 +454,12 @@ export function AiModelSelector({
 
 export interface AiModelSelectorTriggerProps
   extends React.ComponentProps<typeof BasePopover.Trigger> {
-  /** 当前模型的颜色 */
+  /** Color of the current model */
   hue?: Hue
   surface?: 'soft' | 'white'
 }
 
-/** children 放当前模型名。 */
+/** Put the current model name in children. */
 export function AiModelSelectorTrigger({
   hue = 'periwinkle',
   surface = 'soft',

@@ -7,11 +7,11 @@ import { StatusPill } from '@/components/ui/status-pill'
 export type AiDiffDecision = 'pending' | 'accepted' | 'rejected'
 
 export interface AiDiffReviewProps extends React.ComponentProps<'div'> {
-  /** 变更文件路径 */
+  /** Path of the changed file */
   filePath: string
-  /** 新增行数 */
+  /** Number of added lines */
   additions?: number
-  /** 删除行数 */
+  /** Number of removed lines */
   deletions?: number
 }
 
@@ -81,11 +81,11 @@ export function AiDiffReviewHeader({
 }
 
 export interface AiDiffReviewHunkProps extends React.ComponentProps<'div'> {
-  /** 区块头部位置或修改说明，如 `@@ -24,6 +24,9 @@` */
+  /** Hunk header or change note, e.g. `@@ -24,6 +24,9 @@` */
   header?: React.ReactNode
-  /** 统一 diff 格式代码文本（以 `+` / `-` 开头） */
+  /** Code text in unified diff format (lines start with `+` / `-`) */
   diff: string
-  /** 当前审批状态（受控） */
+  /** Current review state (controlled) */
   decision?: AiDiffDecision
   defaultDecision?: AiDiffDecision
   onDecisionChange?: (decision: AiDiffDecision) => void

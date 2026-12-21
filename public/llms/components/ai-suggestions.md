@@ -1,6 +1,6 @@
-# AiSuggestions (建议与任务队列)
+# AiSuggestions
 
-> 快捷提问建议和任务队列。
+> Quick prompt suggestion chips and pending task queue.
 
 ## Installation (shadcn CLI)
 
@@ -16,11 +16,11 @@ npx shadcn@latest add @glaze/ai-suggestions
 
 ## When to Use & Alternatives
 
-- 空对话开场引导、回答后的下一步快捷追问，或排队中的待执行任务条
+- Empty-chat starter prompts, quick follow-up chips after a reply, or queued upcoming tasks
 
 | Alternative | When to Choose It Instead |
 | --- | --- |
-| [AiClarifyingQuestion (AI 澄清提问)](/llms/components/ai-clarifying-question.md) | 需要用户在多个明确约束项里做出选择后才能继续 |
+| [AiClarifyingQuestion](/llms/components/ai-clarifying-question.md) | Blocking structured choices required before the agent can proceed |
 
 ## API Reference
 
@@ -30,7 +30,7 @@ Extends: `React.ComponentProps<'div'>`
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
-| `layout?` | `'wrap' \| 'scroll'` | `'wrap'` | 换行排列，或单行横向滚动 |
+| `layout?` | `'wrap' \| 'scroll'` | `'wrap'` | Wrap onto multiple lines, or scroll horizontally in one row |
 
 ### AiSuggestion
 
@@ -39,7 +39,7 @@ Extends: `Omit<React.ComponentProps<'button'>, 'onSelect'>`
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
 | `suggestion` | `string` | — | — |
-| `onSelect?` | `(suggestion: string) => void` | — | 点击时收到 suggestion 文本 |
+| `onSelect?` | `(suggestion: string) => void` | — | Receives the suggestion text on click |
 | `icon?` | `React.ReactNode` | — | — |
 | `hue?` | `Hue` | `'periwinkle'` | — |
 | `variant?` | `'neutral' \| 'tinted'` | `'neutral'` | — |
@@ -69,9 +69,9 @@ Extends: `Omit<React.ComponentProps<'div'>, 'title' | 'children'>`
 
 | Attribute | Description |
 | --- | --- |
-| `data-layout` | 建议排列方式（wrap | scroll） |
-| `data-variant` | 建议样式（neutral | tinted） |
-| `data-status` | 队列任务状态（pending | running | completed） |
+| `data-layout` | Suggestion layout mode (wrap | scroll) |
+| `data-variant` | Suggestion style (neutral | tinted) |
+| `data-status` | Queued task status (pending | running | completed) |
 
 ### CSS Variables
 
@@ -87,7 +87,7 @@ import { HUE_PALETTES, SEMANTIC_TOKENS, type Hue } from '@/lib/tokens'
 import { PRESS_CLASS } from '@/lib/motion'
 
 export interface AiSuggestionsProps extends React.ComponentProps<'div'> {
-  /** 换行排列，或单行横向滚动 */
+  /** Wrap onto multiple lines, or scroll horizontally in one row */
   layout?: 'wrap' | 'scroll'
 }
 
@@ -120,7 +120,7 @@ export function AiSuggestions({ layout = 'wrap', className, ...props }: AiSugges
 
 export interface AiSuggestionProps extends Omit<React.ComponentProps<'button'>, 'onSelect'> {
   suggestion: string
-  /** 点击时收到 suggestion 文本 */
+  /** Receives the suggestion text on click */
   onSelect?: (suggestion: string) => void
   icon?: React.ReactNode
   hue?: Hue

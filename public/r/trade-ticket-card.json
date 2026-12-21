@@ -2,8 +2,8 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "trade-ticket-card",
   "type": "registry:component",
-  "title": "L24 快捷下单 (TradeTicketCard)",
-  "description": "快捷下单（L24 · 尺寸 L）— 买卖方向 · 委托类型 · 步进输入 · 仓位快捷 · 费用汇总",
+  "title": "L24 Trade Ticket (TradeTicketCard)",
+  "description": "Trade Ticket (L24 · size L) — Buy/sell toggle · order type · stepped quantity · position presets · fee summary",
   "dependencies": [
     "cn"
   ],

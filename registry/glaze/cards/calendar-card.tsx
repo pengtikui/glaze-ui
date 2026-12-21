@@ -5,17 +5,17 @@ import { Tile, type CardTileProps } from '@/components/ui/tile'
 import { TILE_THEMES, type Hue, type TileTone } from '@/lib/tokens'
 
 export interface CalendarCardProps extends CardTileProps {
-  /** 卡片标题 */
+  /** Card title */
   title?: string
-  /** 默认年份 */
+  /** Default year */
   defaultYear?: number
-  /** 默认月份（1–12） */
+  /** Default month (1–12) */
   defaultMonth?: number
-  /** 默认高亮选中日期 */
+  /** Default highlighted date */
   todayDay?: number
-  /** 带日程圆点标记的日期列表 */
+  /** Dates marked with an event dot */
   eventDays?: number[]
-  /** 选择日期回调 */
+  /** Called when a date is selected */
   onSelectDate?: (year: number, month: number, day: number) => void
 }
 

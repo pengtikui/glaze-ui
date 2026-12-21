@@ -2,8 +2,8 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "object-detail-card",
   "type": "registry:component",
-  "title": "W5 对象详情 (ObjectDetailCard)",
-  "description": "对象详情（W5 · 尺寸 W）— 图标 · 标题 · 属性键值",
+  "title": "W5 Object Details (ObjectDetailCard)",
+  "description": "Object Details (W5 · size W) — Icon · title · key-value attributes",
   "dependencies": [
     "@phosphor-icons/react",
     "cn"

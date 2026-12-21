@@ -25,7 +25,7 @@ export interface Candle {
 
 export interface CandlestickPeriod {
   id: string
-  /** Label of the period tab, e.g. `日K`. */
+  /** Label of the period tab, e.g. `1D`. */
   label: string
   candles: Candle[]
 }
@@ -33,7 +33,7 @@ export interface CandlestickPeriod {
 export interface CandlestickChartCardProps extends CardTileProps {
   symbol: string
   name: string
-  /** One entry per switchable period (日K / 周K / 月K …). */
+  /** One entry per switchable period (daily / weekly / monthly K-line …). */
   periods: CandlestickPeriod[]
   /** Id of the initially selected period (defaults to the first one). */
   defaultPeriod?: string

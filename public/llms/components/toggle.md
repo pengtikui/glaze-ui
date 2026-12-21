@@ -1,6 +1,6 @@
-# Toggle (切换按钮)
+# Toggle
 
-> 可以按下保持的按钮，如加粗、收藏、置顶。
+> Two-state pressable button for actions like bold, favorite, or pin.
 
 ## Installation (shadcn CLI)
 
@@ -17,19 +17,19 @@ npx shadcn@latest add @glaze/toggle
 
 ## When to Use & Alternatives
 
-- 工具栏或卡片内的独立二态切换按钮（收藏、静音、筛选启用）
+- Standalone two-state button inside toolbars or cards (favorite, mute, filter active)
 
 | Alternative | When to Choose It Instead |
 | --- | --- |
-| [Switch (开关)](/llms/components/switch.md) | 设置页里的开启/关闭滑块 |
-| [ToggleGroup (切换按钮组)](/llms/components/toggle-group.md) | 多个切换按钮组成一组（如对齐方式、格式开关） |
-| [Button (按钮)](/llms/components/button.md) | 一次性触发动作，不需要持久按下态 |
+| [Switch](/llms/components/switch.md) | On/off sliders in settings pages |
+| [ToggleGroup](/llms/components/toggle-group.md) | Multiple related toggle buttons grouped together (alignment, text formatting) |
+| [Button](/llms/components/button.md) | One-shot actions without a persistent pressed state |
 
 ## Keyboard & Reduced Motion
 
 | Key | Action |
 | --- | --- |
-| `Space / Enter` | 切换按下 / 抬起状态 |
+| `Space / Enter` | Toggle pressed / unpressed state |
 
 ## API Reference
 
@@ -40,14 +40,14 @@ Extends: `React.ComponentProps<typeof BaseToggle>`
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
 | `size?` | `'sm' \| 'md'` | `'md'` | — |
-| `pressScale?` | `boolean` | `true` | 按下时轻微缩小 |
+| `pressScale?` | `boolean` | `true` | Scales down slightly when pressed |
 
 ### Data Attributes (Base UI State)
 
 | Attribute | Description |
 | --- | --- |
-| `data-pressed` | 按钮处于激活按下态 |
-| `data-disabled` | 禁用状态 |
+| `data-pressed` | Present when the toggle is pressed |
+| `data-disabled` | Present when disabled |
 
 ## Source Code
 
@@ -59,7 +59,7 @@ import { PRESS_CLASS, useIsPopupTrigger } from '@/lib/motion'
 
 export interface ToggleProps extends React.ComponentProps<typeof BaseToggle> {
   size?: 'sm' | 'md'
-  /** 按下时轻微缩小 */
+  /** Scales down slightly when pressed */
   pressScale?: boolean
 }
 

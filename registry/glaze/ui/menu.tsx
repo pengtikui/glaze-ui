@@ -23,7 +23,7 @@ export interface MenuContentProps
     > {}
 
 export interface MenuItemProps extends React.ComponentProps<typeof BaseMenu.Item> {
-  /** `danger` 用于删除等危险操作 */
+  /** `danger` for destructive actions such as delete */
   variant?: 'default' | 'danger'
 }
 
@@ -51,7 +51,7 @@ export function MenuPortal(props: React.ComponentProps<typeof BaseMenu.Portal>) 
   return <BaseMenu.Portal data-slot="menu-portal" {...props} />
 }
 
-/** 菜单面板，定位参数（`side`、`align`、`sideOffset`……）直接写在这里。 */
+/** Menu panel; positioning props (`side`, `align`, `sideOffset`, ...) go here directly. */
 export function MenuContent({
   className,
   side = 'bottom',

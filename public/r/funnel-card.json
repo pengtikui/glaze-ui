@@ -2,8 +2,8 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "funnel-card",
   "type": "registry:component",
-  "title": "T12 转化漏斗 (FunnelCard)",
-  "description": "转化漏斗（T12 · 尺寸 T）— 4 阶段递减宽条 · 转化率",
+  "title": "T12 Conversion Funnel (FunnelCard)",
+  "description": "Conversion Funnel (T12 · size T) — 4 tapered stage bars · conversion percentages",
   "dependencies": [
     "cn"
   ],

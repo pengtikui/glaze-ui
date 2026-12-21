@@ -4,7 +4,7 @@ import { cn } from 'cn'
 import { Toggle, type ToggleProps } from '@/components/ui/toggle'
 
 export interface ToggleGroupProps extends React.ComponentProps<typeof BaseToggleGroup> {
-  /** 组内按钮的默认尺寸 */
+  /** Default size of buttons in the group */
   size?: 'sm' | 'md'
 }
 
@@ -23,7 +23,7 @@ export function ToggleGroup({ size, className, ...props }: ToggleGroupProps) {
   )
 }
 
-/** 组内的一个按钮，`size` 默认取 ToggleGroup 的设置。 */
+/** A button in the group; `size` defaults to the ToggleGroup setting. */
 export function ToggleGroupItem({ size, ...props }: ToggleProps) {
   const groupSize = React.useContext(ToggleGroupSizeContext)
   return <Toggle data-slot="toggle-group-item" size={size ?? groupSize} {...props} />

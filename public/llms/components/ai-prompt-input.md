@@ -1,6 +1,6 @@
-# AiPromptInput (AI 输入框)
+# AiPromptInput
 
-> AI 对话输入框，支持附件、连接器状态栏、发送和停止。
+> AI prompt composer with attachments, connector bar, send, and stop controls.
 
 ## Installation (shadcn CLI)
 
@@ -16,18 +16,18 @@ npx shadcn@latest add @glaze/ai-prompt-input
 
 ## When to Use & Alternatives
 
-- AI 对话底部的复合输入区，集合多行输入、附件、模式切换和发送/停止按钮
+- Composite chat composer combining multi-line input, attachments, mode switches, and send/stop controls
 
 | Alternative | When to Choose It Instead |
 | --- | --- |
-| [Textarea (多行输入框)](/llms/components/textarea.md) | 普通表单里的纯多行文本输入框 |
+| [Textarea](/llms/components/textarea.md) | Plain multi-line text field inside a regular form |
 
 ## Keyboard & Reduced Motion
 
 | Key | Action |
 | --- | --- |
-| `Enter` | 发送消息 |
-| `Shift + Enter` | 换行 |
+| `Enter` | Send message |
+| `Shift + Enter` | Insert line break |
 
 ## API Reference
 
@@ -37,8 +37,8 @@ Extends: `Omit<React.ComponentProps<'form'>, 'onSubmit'>`
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
-| `onSubmit?` | `(event: React.FormEvent<HTMLFormElement>) => void` | — | 已阻止默认提交，不会刷新页面 |
-| `surface?` | `'white' \| 'soft'` | `'white'` | white 放在页面背景上，soft 放在白色卡片里 |
+| `onSubmit?` | `(event: React.FormEvent<HTMLFormElement>) => void` | — | Default submission is already prevented, so the page won't reload |
+| `surface?` | `'white' \| 'soft'` | `'white'` | white for the page background, soft inside a white card |
 
 ### AiPromptInputAttachments
 
@@ -53,10 +53,10 @@ Extends: `Omit<React.ComponentProps<'div'>, 'children'>`
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
 | `name` | `string` | — | — |
-| `size?` | `string` | — | 文件大小文字，如 `14 KB` |
+| `size?` | `string` | — | File size text, e.g. `14 KB` |
 | `kind?` | `AiPromptAttachmentItem['kind']` | `'file'` | — |
 | `hue?` | `Hue` | — | — |
-| `onRemove?` | `() => void` | — | 传了才显示移除按钮 |
+| `onRemove?` | `() => void` | — | Remove button is shown only when passed |
 
 ### AiPromptInputTextarea
 
@@ -64,8 +64,8 @@ Extends: `React.ComponentProps<'textarea'>`
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
-| `submitOnEnter?` | `boolean` | `true` | Enter 提交所在表单，Shift+Enter 换行 |
-| `maxRows?` | `number` | `6` | 自动增高的最大行数 |
+| `submitOnEnter?` | `boolean` | `true` | Enter submits the enclosing form, Shift+Enter inserts a newline |
+| `maxRows?` | `number` | `6` | Max rows for auto-grow |
 
 ### AiPromptInputToolbar
 
@@ -96,7 +96,7 @@ Extends: `React.ComponentProps<'button'>`
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
 | `status?` | `AiPromptInputStatus` | `'ready'` | — |
-| `onStop?` | `() => void` | — | 生成中点击按钮时调用 |
+| `onStop?` | `() => void` | — | Called when the button is clicked while generating |
 
 ### AiPromptInputFooter
 
@@ -120,9 +120,9 @@ Inherits standard Base UI / HTML element props.
 
 | Attribute | Description |
 | --- | --- |
-| `data-surface` | 输入框底色（white | soft） |
-| `data-active` | 工具栏能力开关处于激活态 |
-| `data-status` | 发送按钮状态（ready | submitted | streaming | error） |
+| `data-surface` | Composer background (white | soft) |
+| `data-active` | Present when a toolbar capability toggle is active |
+| `data-status` | Submit button state (ready | submitted | streaming | error) |
 
 ### CSS Variables
 
@@ -148,9 +148,9 @@ import { PRESS_CLASS } from '@/lib/motion'
 export type AiPromptInputStatus = 'ready' | 'submitted' | 'streaming' | 'error'
 
 export interface AiPromptInputProps extends Omit<React.ComponentProps<'form'>, 'onSubmit'> {
-  /** 已阻止默认提交，不会刷新页面 */
+  /** Default submission is already prevented, so the page won't reload */
   onSubmit?: (event: React.FormEvent<HTMLFormElement>) => void
-  /** white 放在页面背景上，soft 放在白色卡片里 */
+  /** white for the page background, soft inside a white card */
   surface?: 'white' | 'soft'
 }
 
@@ -223,11 +223,11 @@ export function AiPromptInputAttachments({ className, ...props }: React.Componen
 export interface AiPromptInputAttachmentProps
   extends Omit<React.ComponentProps<'div'>, 'children'> {
   name: string
-  /** 文件大小文字，如 `14 KB` */
+  /** File size text, e.g. `14 KB` */
   size?: string
   kind?: AiPromptAttachmentItem['kind']
   hue?: Hue
-  /** 传了才显示移除按钮 */
+  /** Remove button is shown only when passed */
   onRemove?: () => void
 }
 
@@ -277,9 +277,9 @@ export function AiPromptInputAttachment({
 }
 
 export interface AiPromptInputTextareaProps extends React.ComponentProps<'textarea'> {
-  /** Enter 提交所在表单，Shift+Enter 换行 */
+  /** Enter submits the enclosing form, Shift+Enter inserts a newline */
   submitOnEnter?: boolean
-  /** 自动增高的最大行数 */
+  /** Max rows for auto-grow */
   maxRows?: number
 }
 
@@ -402,7 +402,7 @@ export function AiPromptInputAction({
 
 export interface AiPromptInputSubmitProps extends React.ComponentProps<'button'> {
   status?: AiPromptInputStatus
-  /** 生成中点击按钮时调用 */
+  /** Called when the button is clicked while generating */
   onStop?: () => void
 }
 
@@ -457,7 +457,7 @@ export function AiPromptInputSubmit({
   )
 }
 
-/** 输入框底部轻量信息栏，适合放置已连接的工具/MCP 状态条。 */
+/** Lightweight info bar at the bottom of the input, for connected tools / MCP status. */
 export function AiPromptInputFooter({ className, ...props }: React.ComponentProps<'div'>) {
   return (
     <div

@@ -4,7 +4,7 @@ import { SEMANTIC_TOKENS, type Status } from '@/lib/tokens'
 
 export interface StatusPillProps extends React.ComponentProps<'span'> {
   status: Status
-  /** 文字前的圆点 */
+  /** Dot before the text */
   showDot?: boolean
   size?: 'sm' | 'md'
 }
@@ -17,7 +17,7 @@ const STATUS_CLASSES: Record<Status, { pill: string; dot: string }> = {
   disabled: { pill: 'bg-glaze-n50 text-glaze-n700', dot: 'bg-glaze-n300' },
 }
 
-/** 状态胶囊。不传 children 时显示该状态的默认文字（正常、注意、异常、进行中、已停用）。 */
+/** Status pill. Shows the status's default label when children is omitted (Chinese labels for normal, warning, error, in progress, disabled). */
 export function StatusPill({
   status,
   showDot = true,

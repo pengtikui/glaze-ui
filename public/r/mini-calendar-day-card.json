@@ -2,8 +2,8 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "mini-calendar-day-card",
   "type": "registry:component",
-  "title": "S20 今日日期 (MiniCalendarDayCard)",
-  "description": "今日日期（S20 · 尺寸 S）— 月份胶囊 · 超大日期 · 日程数",
+  "title": "S20 Today Date (MiniCalendarDayCard)",
+  "description": "Today Date (S20 · size S) — Month pill · oversized day number · event count",
   "dependencies": [
     "cn"
   ],

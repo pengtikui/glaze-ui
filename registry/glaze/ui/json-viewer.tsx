@@ -4,13 +4,13 @@ import { cn } from 'cn'
 import { useCopyToClipboard } from '@/components/ui/copy-button'
 
 export interface JsonViewerProps extends Omit<React.ComponentProps<'div'>, 'children'> {
-  /** 要展示的任意 JSON 数据 */
+  /** Any JSON data to display */
   data: unknown
-  /** 默认展开深度 */
+  /** Default expanded depth */
   defaultExpandDepth?: number
-  /** 根节点名称（不传则不显示键名） */
+  /** Root node name (no key shown when omitted) */
   rootName?: string
-  /** 底面风格：soft 柔灰块，white 纯白块 */
+  /** Surface: soft light gray block, white plain white block */
   surface?: 'soft' | 'white'
 }
 

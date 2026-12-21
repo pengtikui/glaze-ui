@@ -29,56 +29,56 @@ export interface SocialHubPlatformItem {
 }
 
 export interface SocialHubFeaturedLink {
-  /** 精选标签，如 `最新开源` */
+  /** Featured tag, e.g. `New open source` */
   badge: string
-  /** 精选标题 */
+  /** Featured title */
   title: string
-  /** 精选说明 */
+  /** Featured description */
   subtitle: string
-  /** 外部链接 */
+  /** External link */
   href?: string
 }
 
 export interface SocialHubBannerCardProps extends CardTileProps {
-  /** 创作者姓名 */
+  /** Creator name */
   name: string
-  /** 主账号 Handle */
+  /** Main account handle */
   handle: string
-  /** 个人简介 */
+  /** Bio */
   bio: string
-  /** 头像 URL */
+  /** Avatar URL */
   avatarSrc?: string
-  /** 头像缩写 */
+  /** Avatar initials */
   initials: string
-  /** 头像颜色 */
+  /** Avatar color */
   avatarHue?: Hue
-  /** 是否认证 */
+  /** Whether verified */
   verified?: boolean
-  /** 坐标 */
+  /** Location */
   location?: string
-  /** 身份标签 */
+  /** Identity tags */
   tags?: string[]
-  /** 总体实时状态 */
+  /** Overall live status */
   status?: Status
-  /** 状态文案 */
+  /** Status text */
   statusLabel?: string
-  /** 全网总粉丝汇总 */
+  /** Total followers across platforms */
   totalAudience: string
-  /** 近 30 日净增汇总 */
+  /** Net growth over the last 30 days */
   audienceDelta?: string
-  /** 分享链接 */
+  /** Share link */
   profileUrl?: string
-  /** 4–8 个平台矩阵卡片（支持 65 个国内外平台预设） */
+  /** 4–8 platform tiles (65 platform presets available) */
   platforms: SocialHubPlatformItem[]
-  /** 是否显示平台分类快速筛选胶囊 */
+  /** Whether to show the platform category filter pills */
   showCategoryFilter?: boolean
-  /** 可选底部精选作品/项目聚焦条 */
+  /** Optional featured work/project strip at the bottom */
   featured?: SocialHubFeaturedLink
-  /** 点击某个平台卡片回调 */
+  /** Called when a platform tile is clicked */
   onPlatformClick?: (item: SocialHubPlatformItem) => void
-  /** 复制主页链接回调 */
+  /** Called when the profile link is copied */
   onShare?: (url: string) => void
-  /** 关注切换回调 */
+  /** Called when follow is toggled */
   onFollowChange?: (following: boolean) => void
 }
 

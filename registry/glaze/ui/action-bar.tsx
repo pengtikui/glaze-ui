@@ -8,11 +8,11 @@ export type ActionBarPosition = 'inline' | 'floating'
 export type ActionBarScope = 'page' | 'container'
 
 export interface ActionBarProps extends React.ComponentProps<'div'> {
-  /** 是否展示操作栏 */
+  /** Whether the action bar is shown */
   open?: boolean
-  /** 位置：floating 底部悬浮胶囊，inline 嵌入文档流 */
+  /** Position: floating is a pill floating at the bottom, inline sits in the document flow */
   position?: ActionBarPosition
-  /** 悬浮范围（仅 position="floating" 生效）：page 固定在页面底部，container 悬浮在当前 relative 容器底部 */
+  /** Float scope (only with position="floating"): page fixes it to the bottom of the page, container floats it at the bottom of the nearest relative container */
   scope?: ActionBarScope
 }
 
@@ -99,7 +99,7 @@ export function ActionBar({
 }
 
 export interface ActionBarCountProps extends React.ComponentProps<'div'> {
-  /** 已选条数 */
+  /** Number of selected items */
   count: number
 }
 

@@ -1,6 +1,6 @@
-# Textarea (多行输入框)
+# Textarea
 
-> 多行文本输入框。
+> Multi-line text input field.
 
 ## Installation (shadcn CLI)
 
@@ -16,12 +16,12 @@ npx shadcn@latest add @glaze/textarea
 
 ## When to Use & Alternatives
 
-- 多行说明、评论、原因填写或长文本表单字段
+- Multi-line descriptions, comments, reasons, or long-form text fields
 
 | Alternative | When to Choose It Instead |
 | --- | --- |
-| [Input (输入框)](/llms/components/input.md) | 单行文本输入 |
-| [AiPromptInput (AI 输入框)](/llms/components/ai-prompt-input.md) | AI 对话底部带附件、模式和发送键的复合输入框 |
+| [Input](/llms/components/input.md) | Single-line text entry |
+| [AiPromptInput](/llms/components/ai-prompt-input.md) | Composite AI chat composer with attachments, mode switches, and send button |
 
 ## API Reference
 
@@ -31,7 +31,7 @@ Extends: `React.ComponentProps<'textarea'>`
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
-| `surface?` | `'soft' \| 'white'` | `'soft'` | 底色：soft 放在白卡上，white 放在页面背景上 |
+| `surface?` | `'soft' \| 'white'` | `'soft'` | Background: soft on white cards, white on the page background |
 
 ### CSS Variables
 
@@ -45,7 +45,7 @@ import { cn } from 'cn'
 import { BOX_CONTROL, CONTROL_SOFT, CONTROL_WHITE } from '@/lib/motion'
 
 export interface TextareaProps extends React.ComponentProps<'textarea'> {
-  /** 底色：soft 放在白卡上，white 放在页面背景上 */
+  /** Background: soft on white cards, white on the page background */
   surface?: 'soft' | 'white'
 }
 

@@ -11,30 +11,30 @@ import {
 } from '@/lib/tokens'
 
 export interface PnlCalendarCardProps extends CardTileProps {
-  /** 卡片标题 */
+  /** Card title */
   title: string
-  /** 月份标签（如 `2026 年 11 月`） */
+  /** Month label (e.g. `November 2026`) */
   monthLabel: string
-  /** 本月累计盈亏文本（如 `+¥18,420`） */
+  /** Month-to-date P&L text (e.g. `+¥18,420`) */
   totalPnl: string
-  /** 累计盈亏涨跌方向 */
+  /** Direction of the month-to-date P&L */
   totalTrend: MarketTrend
-  /** 胜率文本（如 `68%`） */
+  /** Win rate text (e.g. `68%`) */
   winRate: string
-  /** 每日盈亏数据列表 */
+  /** Daily P&L data */
   days: PnlCalendarDay[]
-  /** 颜色深浅归一化的最大绝对盈亏值；不传时按数据最大值计算 */
+  /** Max absolute P&L used to normalize color depth; defaults to the data maximum */
   maxAbsPnl?: number
-  /** 点击某一天时的回调 */
+  /** Called when a day is clicked */
   onSelectDay?: (day: PnlCalendarDay) => void
 }
 
 export interface PnlCalendarDay {
-  /** 日期（1–31） */
+  /** Day of month (1–31) */
   day: number
-  /** 当日盈亏数值（正数盈利、负数亏损、0 持平） */
+  /** Daily P&L value (positive is profit, negative is loss, 0 is flat) */
   pnl: number
-  /** 可选当日盈亏说明或格式化文本 */
+  /** Optional daily P&L note or formatted text */
   label?: string
 }
 

@@ -8,15 +8,15 @@ export type ColorSwatchSize = 'sm' | 'md' | 'lg'
 
 export interface ColorSwatchGroupProps
   extends Omit<React.ComponentProps<'div'>, 'defaultValue' | 'onChange'> {
-  /** 当前选中的色值或色系名（受控） */
+  /** Selected color value or hue name (controlled) */
   value?: string
-  /** 默认选中值（非受控） */
+  /** Default selected value (uncontrolled) */
   defaultValue?: string
-  /** 变更回调 */
+  /** Change callback */
   onValueChange?: (value: string) => void
-  /** 色块尺寸 */
+  /** Swatch size */
   size?: ColorSwatchSize
-  /** 不传 children 时渲染 Glaze 9 种预设柔彩 */
+  /** Renders the 9 Glaze preset pastel hues when children is omitted */
   hues?: readonly Hue[]
 }
 
@@ -79,9 +79,9 @@ export function ColorSwatchGroup({
 }
 
 export interface ColorSwatchProps extends Omit<React.ComponentProps<'button'>, 'value'> {
-  /** 选项值（如 Hue 名称或 CSS 颜色） */
+  /** Option value (e.g. a Hue name or CSS color) */
   value: string
-  /** 色块背景色，默认取 value 对应的 Glaze 500 强调色 */
+  /** Swatch background; defaults to the Glaze 500 accent for value */
   color?: string
 }
 

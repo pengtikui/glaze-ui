@@ -26,23 +26,23 @@ import type { Hue, Status, TileTone } from '@/lib/tokens'
 
 export interface OpsIncidentCommandBlockProps
   extends Omit<React.ComponentProps<'section'>, 'title' | 'onSelect' | 'onSubmit' | 'onChange'> {
-  /** 区块标题 */
+  /** Block title */
   title?: string
-  /** 区块副标题，通常展示当前值班或告警统计 */
+  /** Block subtitle, usually the current on-call or alert summary */
   subtitle?: string
-  /** 当前主值班信息 */
+  /** Current primary on-call info */
   onCall?: IncidentOnCallConfig
-  /** 故障事件列表 */
+  /** Incident list */
   incidents?: IncidentCommandItem[]
-  /** 实时日志流条目 */
+  /** Live log stream entries */
   logs?: LiveLogEntry[]
-  /** SSL 证书到期监控数据 */
+  /** SSL certificate expiry monitoring data */
   sslCert?: SslCertSummary
-  /** 点击呼叫值班人时触发 */
+  /** Called when Page on-call is clicked */
   onPageOnCall?: (engineerName: string) => void
-  /** 确认响应故障时触发 */
+  /** Called when an incident is acknowledged */
   onAcknowledge?: (incidentId: string) => void
-  /** 标记故障恢复时触发 */
+  /** Called when an incident is marked resolved */
   onResolve?: (incidentId: string) => void
 }
 
@@ -50,47 +50,47 @@ export type IncidentSeverity = 'P0' | 'P1' | 'P2'
 export type IncidentLifecycleState = 'triggered' | 'acknowledged' | 'resolved'
 
 export interface IncidentOnCallConfig {
-  /** 值班团队名称 */
+  /** On-call team name */
   team: string
-  /** 排班表名称 */
+  /** Schedule name */
   scheduleName?: string
-  /** 主值班人 */
+  /** Primary on-call */
   primary: OnCallPrimary
-  /** 备班人 */
+  /** Secondary on-call */
   secondary?: OnCallSecondary
-  /** 距离下次交班时间 */
+  /** Time until the next handoff */
   handoffIn: string
 }
 
 export interface IncidentCommandItem {
-  /** 故障编号 */
+  /** Incident ID */
   id: string
-  /** 故障标题 */
+  /** Incident title */
   title: string
-  /** 受影响服务 */
+  /** Affected service */
   service: string
-  /** 严重等级 */
+  /** Severity */
   severity: IncidentSeverity
-  /** 处理阶段 */
+  /** Response stage */
   lifecycle: IncidentLifecycleState
-  /** 发生时间说明 */
+  /** When it started */
   time: string
-  /** 故障摘要 */
+  /** Incident summary */
   summary: string
 }
 
 export interface SslCertSummary {
-  /** 证书域名 */
+  /** Certificate domain */
   domain: string
-  /** 签发机构 */
+  /** Issuer */
   issuer: string
-  /** 剩余有效天数 */
+  /** Days remaining */
   daysLeft: number
-  /** 总有效天数 */
+  /** Total validity in days */
   totalDays?: number
-  /** 到期日期 */
+  /** Expiry date */
   expiresAt: string
-  /** 是否开启自动续签 */
+  /** Whether auto-renewal is on */
   autoRenew?: boolean
 }
 

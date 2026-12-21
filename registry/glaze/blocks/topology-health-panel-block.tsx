@@ -17,27 +17,27 @@ import type { TopologyFlowEdge, TopologyFlowNode } from '@/lib/topology'
 
 export interface TopologyHealthPanelBlockProps
   extends Omit<React.ComponentProps<'section'>, 'title' | 'onSelect' | 'onSubmit' | 'onChange'> {
-  /** 区块标题（可选，传入时显示顶部标题栏） */
+  /** Block title (optional; shows a header bar when set) */
   title?: string
-  /** 副标题（集群或区域状态） */
+  /** Subtitle (cluster or region status) */
   subtitle?: string
-  /** 拓扑节点列表 */
+  /** Topology nodes */
   nodes?: TopologyFlowNode[]
-  /** 拓扑连线列表 */
+  /** Topology edges */
   edges?: TopologyFlowEdge[]
-  /** 故障演练注入的目标节点 ID */
+  /** Target node ID for fault injection drills */
   faultTargetNodeId?: string
-  /** 故障演练目标服务名称 */
+  /** Target service name for fault injection drills */
   faultTargetLabel?: string
-  /** 初始是否处于故障注入状态 */
+  /** Whether fault injection is initially active */
   defaultFaultInjected?: boolean
-  /** 底部可用性条的服务名称 */
+  /** Service name in the bottom uptime bar */
   uptimeService?: string
-  /** 底部可用性百分比文案 */
+  /** Uptime percentage text at the bottom */
   uptimePct?: string
-  /** 近 30 天每日可用性状态 */
+  /** Daily uptime status for the last 30 days */
   uptimeDays?: ('ok' | 'warn' | 'down')[]
-  /** 切换故障演练状态时触发 */
+  /** Called when the fault drill is toggled */
   onFaultToggle?: (injected: boolean) => void
 }
 

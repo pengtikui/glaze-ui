@@ -1,6 +1,6 @@
-# EmptyState (空状态)
+# EmptyState
 
-> 列表、表格或对话无内容时的占位提示与操作入口。
+> Placeholder view with prompt and actions for empty lists, tables, or chats.
 
 ## Installation (shadcn CLI)
 
@@ -16,13 +16,13 @@ npx shadcn@latest add @glaze/empty-state
 
 ## When to Use & Alternatives
 
-- 列表、表格、搜索结果或对话无内容时的占位提示与下一步操作
-- 统一替代手写的居中空态块
+- Placeholder message and next-step actions when lists, tables, searches, or chats are empty
+- Consistent replacement for ad-hoc centered empty blocks
 
 | Alternative | When to Choose It Instead |
 | --- | --- |
-| [Alert (提示横幅)](/llms/components/alert.md) | 页面已有主内容，只需顶部提示警告或错误信息 |
-| [Skeleton (骨架屏)](/llms/components/skeleton.md) | 数据仍在加载中，尚未确定为空 |
+| [Alert](/llms/components/alert.md) | Top-level warning or error notice when primary page content is still present |
+| [Skeleton](/llms/components/skeleton.md) | Data is still loading and not yet confirmed empty |
 
 ## API Reference
 
@@ -32,8 +32,8 @@ Extends: `React.ComponentProps<'div'>`
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
-| `size?` | `EmptyStateSize` | `'md'` | 尺寸：sm 适合表格或紧凑卡片，md 为默认，lg 适合整页 |
-| `surface?` | `EmptyStateSurface` | `'transparent'` | 底面：transparent 融入容器，soft 带柔灰背景 |
+| `size?` | `EmptyStateSize` | `'md'` | Size: sm for tables or compact cards, md default, lg for full pages |
+| `surface?` | `EmptyStateSurface` | `'transparent'` | Surface: transparent blends into the container, soft has a light gray background |
 
 ### EmptyStateIcon
 
@@ -41,9 +41,9 @@ Extends: `React.ComponentProps<'div'>`
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
-| `icon?` | `FeatureIconProps['icon']` | — | `@/components/icons/*` 的图标组件，或 Phosphor 图标元素；不传且无 children 时使用默认图标 |
-| `hue?` | `Hue` | `'periwinkle'` | 图标颜色 |
-| `surface?` | `FeatureIconProps['surface']` | `'tinted'` | 底托样式 |
+| `icon?` | `FeatureIconProps['icon']` | — | Icon component from `@/components/icons/*`, or a Phosphor icon element; uses the default icon when omitted and there are no children |
+| `hue?` | `Hue` | `'periwinkle'` | Icon color |
+| `surface?` | `FeatureIconProps['surface']` | `'tinted'` | Backplate style |
 
 ### EmptyStateTitle
 
@@ -67,8 +67,8 @@ Inherits standard Base UI / HTML element props.
 
 | Attribute | Description |
 | --- | --- |
-| `data-size` | 尺寸（sm | md | lg） |
-| `data-surface` | 底面（transparent | soft） |
+| `data-size` | Size preset (sm | md | lg) |
+| `data-surface` | Surface background (transparent | soft) |
 
 ### CSS Variables
 
@@ -88,9 +88,9 @@ export type EmptyStateSize = 'sm' | 'md' | 'lg'
 export type EmptyStateSurface = 'transparent' | 'soft'
 
 export interface EmptyStateProps extends React.ComponentProps<'div'> {
-  /** 尺寸：sm 适合表格或紧凑卡片，md 为默认，lg 适合整页 */
+  /** Size: sm for tables or compact cards, md default, lg for full pages */
   size?: EmptyStateSize
-  /** 底面：transparent 融入容器，soft 带柔灰背景 */
+  /** Surface: transparent blends into the container, soft has a light gray background */
   surface?: EmptyStateSurface
 }
 
@@ -127,11 +127,11 @@ export function EmptyState({
 }
 
 export interface EmptyStateIconProps extends React.ComponentProps<'div'> {
-  /** `@/components/icons/*` 的图标组件，或 Phosphor 图标元素；不传且无 children 时使用默认图标 */
+  /** Icon component from `@/components/icons/*`, or a Phosphor icon element; uses the default icon when omitted and there are no children */
   icon?: FeatureIconProps['icon']
-  /** 图标颜色 */
+  /** Icon color */
   hue?: Hue
-  /** 底托样式 */
+  /** Backplate style */
   surface?: FeatureIconProps['surface']
 }
 

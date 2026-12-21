@@ -2,8 +2,8 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "otp-verify-card",
   "type": "registry:component",
-  "title": "W28 两步验证 (OtpVerifyCard)",
-  "description": "两步验证（W28 · 尺寸 W）— 6 位安全验证码实时校验",
+  "title": "W28 Two-Factor Verify (OtpVerifyCard)",
+  "description": "Two-Factor Verify (W28 · size W) — 6-digit verification code input with live validation",
   "dependencies": [
     "@phosphor-icons/react",
     "cn"

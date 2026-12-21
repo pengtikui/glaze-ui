@@ -12,34 +12,34 @@ import {
 } from '@/lib/tokens'
 
 export interface GeoRegionCardProps extends CardTileProps {
-  /** 卡片标题 */
+  /** Card title */
   title: string
-  /** 可选右侧副标题 */
+  /** Optional subtitle on the right */
   subtitle?: string
-  /** 汇总指标数值文本 */
+  /** Summary metric value text */
   totalValue: string
-  /** 汇总指标单位 */
+  /** Summary metric unit */
   unit?: string
-  /** 区域分布数据列表 */
+  /** Region distribution data */
   regions: GeoRegionItem[]
-  /** 点击区域行时的回调 */
+  /** Called when a region row is clicked */
   onSelect?: (code: string) => void
 }
 
 export interface GeoRegionItem {
-  /** 区域代码（如 `CN`、`US`、`EU`） */
+  /** Region code (e.g. `CN`, `US`, `EU`) */
   code: string
-  /** 区域名称 */
+  /** Region name */
   name: string
-  /** 区域指标数值文本 */
+  /** Region metric value text */
   value: string
-  /** 区域占比百分比（0–100） */
+  /** Region share percentage (0–100) */
   percent: number
-  /** 可选变化幅度文本（如 `+12.4%`） */
+  /** Optional change text (e.g. `+12.4%`) */
   delta?: string
-  /** 变化胶囊语义状态 */
+  /** Semantic status of the change pill */
   deltaStatus?: Status
-  /** 区域进度条与代码徽章色系 */
+  /** Hue of the region bar and code badge */
   hue?: Hue
 }
 

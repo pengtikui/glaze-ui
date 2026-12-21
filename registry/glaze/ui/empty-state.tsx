@@ -9,9 +9,9 @@ export type EmptyStateSize = 'sm' | 'md' | 'lg'
 export type EmptyStateSurface = 'transparent' | 'soft'
 
 export interface EmptyStateProps extends React.ComponentProps<'div'> {
-  /** 尺寸：sm 适合表格或紧凑卡片，md 为默认，lg 适合整页 */
+  /** Size: sm for tables or compact cards, md default, lg for full pages */
   size?: EmptyStateSize
-  /** 底面：transparent 融入容器，soft 带柔灰背景 */
+  /** Surface: transparent blends into the container, soft has a light gray background */
   surface?: EmptyStateSurface
 }
 
@@ -48,11 +48,11 @@ export function EmptyState({
 }
 
 export interface EmptyStateIconProps extends React.ComponentProps<'div'> {
-  /** `@/components/icons/*` 的图标组件，或 Phosphor 图标元素；不传且无 children 时使用默认图标 */
+  /** Icon component from `@/components/icons/*`, or a Phosphor icon element; uses the default icon when omitted and there are no children */
   icon?: FeatureIconProps['icon']
-  /** 图标颜色 */
+  /** Icon color */
   hue?: Hue
-  /** 底托样式 */
+  /** Backplate style */
   surface?: FeatureIconProps['surface']
 }
 

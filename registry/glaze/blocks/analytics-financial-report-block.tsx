@@ -16,42 +16,42 @@ import { TREND_STATUS, type Status } from '@/lib/tokens'
 
 export interface AnalyticsFinancialReportBlockProps
   extends Omit<React.ComponentProps<'section'>, 'title' | 'onSelect' | 'onSubmit' | 'onChange'> {
-  /** 区块标题 */
+  /** Block title */
   title?: string
-  /** 可选副标题（财年与货币口径） */
+  /** Optional subtitle (fiscal year and currency basis) */
   subtitle?: string
-  /** 财年标签 */
+  /** Fiscal year label */
   fiscalYear?: string
-  /** 默认选中的季度 */
+  /** Quarter selected by default */
   defaultQuarter?: FinancialQuarter
-  /** 按季度覆盖的财务报表数据集 */
+  /** Financial report datasets overridden per quarter */
   dataByQuarter?: Partial<Record<FinancialQuarter, FinancialQuarterDataset>>
-  /** 切换季度时触发 */
+  /** Called when the quarter changes */
   onQuarterChange?: (quarter: FinancialQuarter) => void
-  /** 点击导出财报时触发 */
+  /** Called when the export report button is clicked */
   onExport?: (quarter: FinancialQuarter) => void
 }
 
 export type FinancialQuarter = 'Q1' | 'Q2' | 'Q3' | 'Q4'
 
 export interface FinancialQuarterDataset {
-  /** 顶部 4 项核心财务指标 */
+  /** The 4 key financial metrics at the top */
   kpis: { label: string; value: string; delta: string; status: Status; sub?: string }[]
-  /** 利润桥变化说明 */
+  /** Profit bridge change description */
   waterfallDelta: string
-  /** 利润桥状态语义 */
+  /** Profit bridge status semantics */
   waterfallStatus: Status
-  /** 利润桥瀑布图数据 */
+  /** Profit bridge waterfall chart data */
   waterfall: WaterfallItem[]
-  /** 成本费用总额展示 */
+  /** Displayed total of costs and expenses */
   costTotal: string
-  /** 成本构成矩形树图数据 */
+  /** Cost breakdown treemap data */
   costs: TreemapNode[]
-  /** 营收流向汇总标签 */
+  /** Revenue flow summary label */
   sankeyTotalLabel: string
-  /** 桑基图节点 */
+  /** Sankey chart nodes */
   sankeyNodes: SankeyNodeData[]
-  /** 桑基图连线 */
+  /** Sankey chart links */
   sankeyLinks: SankeyLinkData[]
 }
 

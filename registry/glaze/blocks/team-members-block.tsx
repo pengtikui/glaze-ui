@@ -39,40 +39,40 @@ import type { Hue, Status } from '@/lib/tokens'
 
 export interface TeamMembersBlockProps
   extends Omit<React.ComponentProps<'section'>, 'title' | 'onSelect' | 'onSubmit' | 'onChange'> {
-  /** 成员列表标题 */
+  /** Member list title */
   title?: string
-  /** 副标题（成员分布或权限摘要） */
+  /** Subtitle (member breakdown or permission summary) */
   subtitle?: string
-  /** 初始团队成员列表 */
+  /** Initial team members */
   defaultMembers?: TeamMember[]
-  /** 席位配额上限 */
+  /** Seat quota */
   seatLimit?: number
-  /** 席位到期时间文案 */
+  /** Seat expiry text */
   seatExpiryLabel?: string
-  /** 邀请新成员提交时触发 */
+  /** Called when a member invite is submitted */
   onInvite?: (member: TeamMember) => void
-  /** 调整成员角色时触发 */
+  /** Called when a member's role changes */
   onRoleChange?: (memberId: string, role: TeamMember['role']) => void
 }
 
 export interface TeamMember {
-  /** 成员唯一标识 */
+  /** Unique member ID */
   id: string
-  /** 成员姓名 */
+  /** Member name */
   name: string
-  /** 成员邮箱 */
+  /** Member email */
   email: string
-  /** 头像缩写 */
+  /** Avatar initials */
   initials: string
-  /** 头像色系 */
+  /** Avatar hue */
   hue: Hue
-  /** 成员角色 */
+  /** Member role */
   role: 'owner' | 'admin' | 'editor' | 'viewer'
-  /** 在线状态 */
+  /** Online status */
   status: Status
-  /** 状态文案 */
+  /** Status text */
   statusLabel: string
-  /** 最近活跃时间 */
+  /** Last active time */
   lastActive: string
 }
 

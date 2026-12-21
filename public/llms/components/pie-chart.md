@@ -1,6 +1,6 @@
-# PieChart (饼图)
+# PieChart
 
-> 饼图和环形图。
+> Pie and donut chart.
 
 ## Installation (shadcn CLI)
 
@@ -16,23 +16,23 @@ npx shadcn@latest add @glaze/pie-chart
 
 ## When to Use & Alternatives
 
-- 2–6 个部分占整体的比例构成（推荐使用环形 Donut + 中心总数）
+- Part-to-whole proportions across 2–6 categories (donut style with centered total recommended)
 
 | Alternative | When to Choose It Instead |
 | --- | --- |
-| [BarChart (柱状图)](/llms/components/bar-chart.md) | 分类超过 6 个或需要精确比较相近数值大小 |
-| [TreemapChart (矩形树图)](/llms/components/treemap-chart.md) | 分类数量多或存在分层占比结构 |
-| [RadialChart (环形进度与仪表盘)](/llms/components/radial-chart.md) | 表达单一目标的完成百分比而非多分类拆分 |
+| [BarChart](/llms/components/bar-chart.md) | More than 6 categories or precise comparison of close values |
+| [TreemapChart](/llms/components/treemap-chart.md) | Many categories or hierarchical part-to-whole proportions |
+| [RadialChart](/llms/components/radial-chart.md) | Completion percentage toward a single goal rather than a full category split |
 
 ## Keyboard & Reduced Motion
 
 | Key | Action |
 | --- | --- |
-| `← / →` | 按数据点依次读取并播报 |
-| `Home / End` | 跳到首尾数据点 |
-| `Esc` | 清除当前读取焦点 |
+| `← / →` | Step through and announce data points |
+| `Home / End` | Jump to the first or last data point |
+| `Esc` | Clear active reading focus |
 
-- **Reduced Motion**: useChartAnimate 在系统减动效时关闭 Recharts 过渡动画
+- **Reduced Motion**: useChartAnimate disables Recharts transitions when reduced motion is enabled
 
 ## API Reference
 
@@ -43,19 +43,19 @@ Extends: `Omit<React.ComponentProps<'div'>, 'children'>`
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
 | `data` | `PieChartItem[]` | — | — |
-| `variant?` | `'donut' \| 'pie'` | `'donut'` | 环形图或实心饼图 |
+| `variant?` | `'donut' \| 'pie'` | `'donut'` | Donut or solid pie chart |
 | `tone?` | `TileTone` | — | — |
 | `innerRadius?` | `number \| string` | — | — |
 | `outerRadius?` | `number \| string` | `'88%'` | — |
 | `paddingAngle?` | `number` | — | — |
 | `cornerRadius?` | `number` | — | — |
-| `centerValue?` | `React.ReactNode` | — | 环形图中心的主数值 |
-| `centerLabel?` | `React.ReactNode` | — | 环形图中心数值下方的说明 |
+| `centerValue?` | `React.ReactNode` | — | Main value in the donut center |
+| `centerLabel?` | `React.ReactNode` | — | Caption below the center value |
 | `showTooltip?` | `boolean` | `true` | — |
 | `showLegend?` | `boolean` | `false` | — |
 | `valueFormatter?` | `(value: number \| string, name?: string) => React.ReactNode` | — | — |
 | `animate?` | `boolean` | `true` | — |
-| `children?` | `React.ReactNode` | — | 追加到 Recharts 图表里的元素，如自定义的 ChartTooltip |
+| `children?` | `React.ReactNode` | — | Elements appended inside the Recharts chart, e.g. a custom ChartTooltip |
 
 ### Supporting Types
 
@@ -93,22 +93,22 @@ import {
 
 export interface PieChartProps extends Omit<React.ComponentProps<'div'>, 'children'> {
   data: PieChartItem[]
-  /** 环形图或实心饼图 */
+  /** Donut or solid pie chart */
   variant?: 'donut' | 'pie'
   tone?: TileTone
   innerRadius?: number | string
   outerRadius?: number | string
   paddingAngle?: number
   cornerRadius?: number
-  /** 环形图中心的主数值 */
+  /** Main value in the donut center */
   centerValue?: React.ReactNode
-  /** 环形图中心数值下方的说明 */
+  /** Caption below the center value */
   centerLabel?: React.ReactNode
   showTooltip?: boolean
   showLegend?: boolean
   valueFormatter?: (value: number | string, name?: string) => React.ReactNode
   animate?: boolean
-  /** 追加到 Recharts 图表里的元素，如自定义的 ChartTooltip */
+  /** Elements appended inside the Recharts chart, e.g. a custom ChartTooltip */
   children?: React.ReactNode
 }
 

@@ -5,11 +5,11 @@ import { alpha, DATAVIZ_PALETTES, HUE_PALETTES, type Hue, type TileTone } from '
 
 export interface FunnelStep {
   label: string
-  /** 原始数值；与 pct 二选一或同时传入 */
+  /** Raw value; pass this, pct, or both */
   value?: number
-  /** 自定义展示文本（如 "12,480"） */
+  /** Custom display text (e.g. "12,480") */
   displayValue?: React.ReactNode
-  /** 百分比 0..100；未传时按首步 value 自动换算 */
+  /** Percentage 0..100; derived from the first step's value when omitted */
   pct?: number
   hue?: Hue
   color?: string
@@ -17,11 +17,11 @@ export interface FunnelStep {
 
 export interface FunnelChartProps extends Omit<React.ComponentProps<'div'>, 'children'> {
   steps: readonly FunnelStep[]
-  /** 默认单色色系；不传时按卡片主色或分类调色板 */
+  /** Default single hue; falls back to the card's main color or the categorical palette when omitted */
   hue?: Hue
-  /** 条形布局：bars 左对齐进度条，centered 居中漏斗 */
+  /** Bar layout: bars are left-aligned progress bars, centered is a centered funnel */
   variant?: 'bars' | 'centered'
-  /** 在步骤之间展示相邻转化率 */
+  /** Shows step-to-step conversion rates between steps */
   showConversion?: boolean
   tone?: TileTone
 }

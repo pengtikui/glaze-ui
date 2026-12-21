@@ -38,9 +38,9 @@ export function AiToolCall({ className, ...props }: AiToolCallProps) {
 
 export interface AiToolCallHeaderProps
   extends Omit<React.ComponentProps<typeof BaseCollapsible.Trigger>, 'name' | 'title'> {
-  /** 工具函数名，如 `query_metrics` */
+  /** Tool function name, e.g. `query_metrics` */
   name: string
-  /** 工具的中文名 */
+  /** Display name of the tool */
   title?: string
   state: AiToolCallState
   duration?: string

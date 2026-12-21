@@ -2,8 +2,8 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "ai-workspace-console-card",
   "type": "registry:component",
-  "title": "F13 AI 代码工作区 (AiWorkspaceConsoleCard)",
-  "description": "AI 代码工作区（F13 · 尺寸 F）— 变更文件树 · 代码/Diff 审查 · 终端输出",
+  "title": "F13 AI Code Workspace (AiWorkspaceConsoleCard)",
+  "description": "AI Code Workspace (F13 · size F) — Changed file tree · code/diff review · terminal output",
   "dependencies": [
     "@phosphor-icons/react",
     "cn"

@@ -3,7 +3,7 @@
   "name": "typeset",
   "type": "registry:item",
   "title": "Glaze Typeset",
-  "description": "给 Markdown、富文本和 AI 回答用的排版样式：外层加 .typeset 即可，另有 docs / chat / reading / compact 四个预设。",
+  "description": "Typography for Markdown, rich text and AI answers: wrap content in .typeset; presets docs / chat / reading / compact.",
   "registryDependencies": [
     "@glaze/style"
   ],

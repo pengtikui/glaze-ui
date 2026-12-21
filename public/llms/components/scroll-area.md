@@ -1,6 +1,6 @@
-# ScrollArea (滚动区)
+# ScrollArea
 
-> 带自定义滚动条的滚动容器。
+> Scrollable container with custom-styled scrollbars.
 
 ## Installation (shadcn CLI)
 
@@ -33,8 +33,8 @@ Inherits standard Base UI / HTML element props.
 
 | Attribute | Description |
 | --- | --- |
-| `data-hovering` | 指针悬停在滚动区上方 |
-| `data-scrolling` | 正在发生滚动 |
+| `data-hovering` | Present while the pointer hovers over the scroll area |
+| `data-scrolling` | Present while actively scrolling |
 
 ## Source Code
 
@@ -43,7 +43,7 @@ import * as React from 'react'
 import { ScrollArea as BaseScrollArea } from '@base-ui/react/scroll-area'
 import { cn } from 'cn'
 
-/** 滚动容器，默认带一条竖向滚动条；横向滚动在 children 里加 `<ScrollBar orientation="horizontal" />`。 */
+/** Scroll container with a vertical scrollbar by default; for horizontal scrolling add `<ScrollBar orientation="horizontal" />` in children. */
 export function ScrollArea({
   className,
   children,

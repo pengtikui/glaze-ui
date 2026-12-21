@@ -7,11 +7,11 @@ import { HUE_PALETTES, type Hue, type Status } from '@/lib/tokens'
 export type AlertVariant = 'soft' | 'tinted'
 
 export interface AlertProps extends React.ComponentProps<'div'> {
-  /** 语义状态，决定默认颜色和图标 */
+  /** Semantic status; sets the default color and icon */
   status?: Status
-  /** 覆盖默认颜色 */
+  /** Overrides the default color */
   hue?: Hue
-  /** 表面浓度：soft 浅柔彩底，tinted 稍深柔彩底 */
+  /** Surface strength: soft light pastel background, tinted slightly deeper pastel background */
   variant?: AlertVariant
 }
 

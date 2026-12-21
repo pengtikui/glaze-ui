@@ -752,9 +752,9 @@ export type AdminShellContentWidth = 'full' | 'centered'
 export type AdminShellSidebarStyle = Extract<SidebarVariant, 'floating' | 'sidebar'>
 
 export interface AdminShellDemoPageProps {
-  /** 主内容区默认宽度：'full' 全宽，'centered' 居中限宽 1360px（默认 'full'） */
+  /** Default main content width: 'full' full width, 'centered' centered with a 1360px max width (default 'full') */
   defaultContentWidth?: AdminShellContentWidth
-  /** 侧边栏默认外观：'floating' 悬浮，'sidebar' 贴边（默认 'floating'） */
+  /** Default sidebar appearance: 'floating' floating, 'sidebar' flush with the edge (default 'floating') */
   defaultSidebarVariant?: AdminShellSidebarStyle
 }
 
@@ -3550,7 +3550,7 @@ function AdminShellWorkspace({
         </CommandMenu>
       </CommandDialog>
 
-      {/* New Project Dialog (Triggered from Sidebar Section '+' or Topbar '+ 新建') */}
+      {/* New Project Dialog (Triggered from Sidebar Section '+' or Topbar '+ New') */}
       <Dialog open={newProjectOpen} onOpenChange={setNewProjectOpen}>
         <DialogContent>
           <DialogHeader>

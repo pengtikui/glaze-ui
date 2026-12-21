@@ -9,30 +9,30 @@ import {
 import { Tile, type CardTileProps } from '@/components/ui/tile'
 
 export interface AiClarifyCardProps extends CardTileProps {
-  /** 澄清问题标题 */
+  /** Clarifying question title */
   title: string
-  /** 问题补充说明 */
+  /** Extra context for the question */
   description?: string
-  /** 候选回答列表 */
+  /** Candidate answers */
   options: AiClarifyOption[]
-  /** 是否显示自定义回答输入框 */
+  /** Whether to show the custom answer input */
   allowCustomInput?: boolean
-  /** 自定义输入框占位文案 */
+  /** Placeholder for the custom answer input */
   placeholder?: string
-  /** 当前选中的回答（受控） */
+  /** Selected answer (controlled) */
   value?: string
-  /** 默认回答（非受控） */
+  /** Default answer (uncontrolled) */
   defaultValue?: string
-  /** 选择或提交回答后的回调 */
+  /** Called when an answer is picked or submitted */
   onValueChange?: (value: string) => void
 }
 
 export interface AiClarifyOption {
-  /** 选项值（提交时作为回答内容） */
+  /** Option value (submitted as the answer) */
   value: string
-  /** 选项补充说明 */
+  /** Extra description for the option */
   description?: string
-  /** 快捷数字键（如 1、2、3） */
+  /** Shortcut number key (e.g. 1, 2, 3) */
   shortcut?: string
 }
 

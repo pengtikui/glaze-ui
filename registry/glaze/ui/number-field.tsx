@@ -6,17 +6,17 @@ import { CONTROL_SOFT, CONTROL_WHITE, PILL_CONTROL, PRESS_CLASS } from '@/lib/mo
 
 export interface NumberFieldProps
   extends Omit<React.ComponentProps<typeof BaseNumberField.Root>, 'className'> {
-  /** 输入框上方的标签，按住左右拖动可调数值 */
+  /** Label above the input; drag left or right on it to scrub the value */
   label?: React.ReactNode
-  /** 数值后面的单位 */
+  /** Unit after the value */
   unit?: React.ReactNode
-  /** 底色：soft 放在白卡上，white 放在页面背景上 */
+  /** Background: soft on white cards, white on the page background */
   surface?: 'soft' | 'white'
-  /** 加在加减按钮所在的胶囊上 */
+  /** Goes on the pill holding the increment and decrement buttons */
   className?: string
 }
 
-/** 常用结构；需要改动按钮或排布时用 NumberFieldRoot、NumberFieldGroup 等部件组合。 */
+/** Common structure; to change the buttons or layout, compose NumberFieldRoot, NumberFieldGroup and other parts. */
 export function NumberField({
   label,
   unit,
@@ -83,7 +83,7 @@ export function NumberFieldLabel({ className, ...props }: React.ComponentProps<'
 }
 
 export interface NumberFieldGroupProps extends React.ComponentProps<typeof BaseNumberField.Group> {
-  /** 底色：soft 放在白卡上，white 放在页面背景上 */
+  /** Background: soft on white cards, white on the page background */
   surface?: 'soft' | 'white'
 }
 

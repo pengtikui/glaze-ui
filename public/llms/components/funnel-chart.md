@@ -1,6 +1,6 @@
-# FunnelChart (漏斗图)
+# FunnelChart
 
-> 阶段转化漏斗图，可展示相邻步骤转化率。
+> Stage conversion funnel with step-to-step conversion rates.
 
 ## Installation (shadcn CLI)
 
@@ -16,16 +16,16 @@ npx shadcn@latest add @glaze/funnel-chart
 
 ## When to Use & Alternatives
 
-- 严格单向递减的阶段转化分析（访问 → 注册 → 试用 → 付费），自动计算步进转化率
+- Strictly monotonic stage conversion analysis (Visit → Sign up → Trial → Paid) with automatic step conversion rates
 
 | Alternative | When to Choose It Instead |
 | --- | --- |
-| [SankeyChart (桑基图)](/llms/components/sankey-chart.md) | 路径存在多分支分流、回流或多来源汇聚 |
-| [BarChart (柱状图)](/llms/components/bar-chart.md) | 各阶段无先后转化关系，只是普通分类对比 |
+| [SankeyChart](/llms/components/sankey-chart.md) | Flows with branching, loops, or multiple converging sources |
+| [BarChart](/llms/components/bar-chart.md) | Independent categories without sequential drop-off |
 
 ## Keyboard & Reduced Motion
 
-- **Reduced Motion**: 系统开启减动效时自动取消过渡与脉冲动画
+- **Reduced Motion**: Automatically disables transitions and pulse animations when reduced motion is enabled
 
 ## API Reference
 
@@ -36,9 +36,9 @@ Extends: `Omit<React.ComponentProps<'div'>, 'children'>`
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
 | `steps` | `readonly FunnelStep[]` | — | — |
-| `hue?` | `Hue` | — | 默认单色色系；不传时按卡片主色或分类调色板 |
-| `variant?` | `'bars' \| 'centered'` | `'bars'` | 条形布局：bars 左对齐进度条，centered 居中漏斗 |
-| `showConversion?` | `boolean` | `false` | 在步骤之间展示相邻转化率 |
+| `hue?` | `Hue` | — | Default single hue; falls back to the card's main color or the categorical palette when omitted |
+| `variant?` | `'bars' \| 'centered'` | `'bars'` | Bar layout: bars are left-aligned progress bars, centered is a centered funnel |
+| `showConversion?` | `boolean` | `false` | Shows step-to-step conversion rates between steps |
 | `tone?` | `TileTone` | — | — |
 
 ### Supporting Types
@@ -58,7 +58,7 @@ Extends: `Omit<React.ComponentProps<'div'>, 'children'>`
 
 | Attribute | Description |
 | --- | --- |
-| `data-variant` | 布局形态（bars | centered） |
+| `data-variant` | Layout style (bars | centered) |
 
 ## Source Code
 
@@ -70,11 +70,11 @@ import { alpha, DATAVIZ_PALETTES, HUE_PALETTES, type Hue, type TileTone } from '
 
 export interface FunnelStep {
   label: string
-  /** 原始数值；与 pct 二选一或同时传入 */
+  /** Raw value; pass this, pct, or both */
   value?: number
-  /** 自定义展示文本（如 "12,480"） */
+  /** Custom display text (e.g. "12,480") */
   displayValue?: React.ReactNode
-  /** 百分比 0..100；未传时按首步 value 自动换算 */
+  /** Percentage 0..100; derived from the first step's value when omitted */
   pct?: number
   hue?: Hue
   color?: string
@@ -82,11 +82,11 @@ export interface FunnelStep {
 
 export interface FunnelChartProps extends Omit<React.ComponentProps<'div'>, 'children'> {
   steps: readonly FunnelStep[]
-  /** 默认单色色系；不传时按卡片主色或分类调色板 */
+  /** Default single hue; falls back to the card's main color or the categorical palette when omitted */
   hue?: Hue
-  /** 条形布局：bars 左对齐进度条，centered 居中漏斗 */
+  /** Bar layout: bars are left-aligned progress bars, centered is a centered funnel */
   variant?: 'bars' | 'centered'
-  /** 在步骤之间展示相邻转化率 */
+  /** Shows step-to-step conversion rates between steps */
   showConversion?: boolean
   tone?: TileTone
 }

@@ -6,13 +6,13 @@ import { Tile, type CardTileProps } from '@/components/ui/tile'
 import { TILE_THEMES, type TileTone } from '@/lib/tokens'
 
 export interface WaterIntakeCardProps extends CardTileProps {
-  /** 受控杯数 */
+  /** Cups (controlled) */
   value?: number
-  /** 默认杯数 */
+  /** Default cups */
   defaultValue?: number
-  /** 每日目标杯数 */
+  /** Daily goal in cups */
   goal?: number
-  /** 杯数变更回调 */
+  /** Called when the cup count changes */
   onValueChange?: (cups: number) => void
 }
 

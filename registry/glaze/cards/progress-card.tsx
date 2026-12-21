@@ -4,17 +4,17 @@ import { Tile, type CardTileProps } from '@/components/ui/tile'
 import { TILE_THEMES } from '@/lib/tokens'
 
 export interface ProgressCardProps extends CardTileProps {
-  /** 指标或配额名称 */
+  /** Metric or quota name */
   label: string
-  /** 进度百分比（0–100）；若传入 used/total 则自动计算 */
+  /** Progress percentage (0–100); computed automatically when used/total are passed */
   percent?: number
-  /** 已用量（配额模式） */
+  /** Amount used (quota mode) */
   used?: number
-  /** 总配额（配额模式） */
+  /** Total quota (quota mode) */
   total?: number
-  /** 配额单位（如 `次`、`GB`） */
+  /** Quota unit (e.g. `times`, `GB`) */
   unit?: string
-  /** 底部说明文字（如进度说明或重置日） */
+  /** Caption at the bottom (e.g. progress note or reset date) */
   description?: string
 }
 

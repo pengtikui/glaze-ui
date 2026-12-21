@@ -1,6 +1,6 @@
-# FileUpload (文件上传)
+# FileUpload
 
-> 支持拖拽、类型体积校验与进度列表的文件上传。
+> File uploader with drag-and-drop, type/size validation, and progress list.
 
 ## Installation (shadcn CLI)
 
@@ -16,17 +16,17 @@ npx shadcn@latest add @glaze/file-upload
 
 ## When to Use & Alternatives
 
-- 表单或导入流程中的文件拖拽上传、类型大小校验与队列展示
+- Drag-and-drop file upload with type/size validation and queue management in forms or import flows
 
 | Alternative | When to Choose It Instead |
 | --- | --- |
-| [AiPromptInput (AI 输入框)](/llms/components/ai-prompt-input.md) | AI 对话里随消息附带上下文附件 |
+| [AiPromptInput](/llms/components/ai-prompt-input.md) | Attaching context files directly to AI chat messages |
 
 ## Keyboard & Reduced Motion
 
 | Key | Action |
 | --- | --- |
-| `Enter / Space` | 打开系统文件选择器 |
+| `Enter / Space` | Open the system file picker |
 
 ## API Reference
 
@@ -40,16 +40,16 @@ Extends: `Omit<React.ComponentProps<'div'>, 'defaultValue'>`
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
-| `value?` | `File[]` | — | 已选文件列表（受控） |
-| `defaultValue?` | `File[]` | `[]` | 默认已选文件列表（非受控） |
-| `onValueChange?` | `(files: File[]) => void` | — | 文件列表变更回调 |
-| `onFilesAccept?` | `(files: File[]) => void` | — | 新文件通过校验时触发 |
-| `onFilesReject?` | `(rejections: FileRejection[]) => void` | — | 文件未通过校验时触发 |
-| `accept?` | `string` | — | 允许的文件类型，同 input[accept] |
-| `multiple?` | `boolean` | `true` | 允许选择多个文件 |
-| `maxFiles?` | `number` | — | 最大文件数量 |
-| `maxSize?` | `number` | — | 单文件最大字节数 |
-| `disabled?` | `boolean` | `false` | 禁用上传 |
+| `value?` | `File[]` | — | Selected files (controlled) |
+| `defaultValue?` | `File[]` | `[]` | Default selected files (uncontrolled) |
+| `onValueChange?` | `(files: File[]) => void` | — | Called when the file list changes |
+| `onFilesAccept?` | `(files: File[]) => void` | — | Fired when a new file passes validation |
+| `onFilesReject?` | `(rejections: FileRejection[]) => void` | — | Fired when a file fails validation |
+| `accept?` | `string` | — | Accepted file types, same as input[accept] |
+| `multiple?` | `boolean` | `true` | Allows selecting multiple files |
+| `maxFiles?` | `number` | — | Max number of files |
+| `maxSize?` | `number` | — | Max bytes per file |
+| `disabled?` | `boolean` | `false` | Disables uploading |
 
 ### FileUploadDropzone
 
@@ -75,10 +75,10 @@ Extends: `Omit<React.ComponentProps<'li'>, 'value'>`
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
-| `value` | `File` | — | 对应的 File 对象 |
-| `status?` | `FileUploadItemStatus` | `'idle'` | 上传状态 |
-| `progress?` | `number` | — | 上传进度（0–100） |
-| `error?` | `string` | — | 错误提示文案 |
+| `value` | `File` | — | The matching File object |
+| `status?` | `FileUploadItemStatus` | `'idle'` | Upload status |
+| `progress?` | `number` | — | Upload progress (0–100) |
+| `error?` | `string` | — | Error message |
 
 ### FileUploadItemPreview
 
@@ -145,9 +145,9 @@ Inherits standard Base UI / HTML element props.
 
 | Attribute | Description |
 | --- | --- |
-| `data-dragging` | 文件拖到投放区上方时添加 |
-| `data-status` | 上传项状态（idle | uploading | done | error） |
-| `data-disabled` | 上传被禁用 |
+| `data-dragging` | Present while dragging files over the dropzone |
+| `data-status` | Upload item status (idle | uploading | done | error) |
+| `data-disabled` | Present when uploading is disabled |
 
 ### CSS Variables
 
@@ -187,25 +187,25 @@ export interface FileRejection {
 }
 
 export interface FileUploadProps extends Omit<React.ComponentProps<'div'>, 'defaultValue'> {
-  /** 已选文件列表（受控） */
+  /** Selected files (controlled) */
   value?: File[]
-  /** 默认已选文件列表（非受控） */
+  /** Default selected files (uncontrolled) */
   defaultValue?: File[]
-  /** 文件列表变更回调 */
+  /** Called when the file list changes */
   onValueChange?: (files: File[]) => void
-  /** 新文件通过校验时触发 */
+  /** Fired when a new file passes validation */
   onFilesAccept?: (files: File[]) => void
-  /** 文件未通过校验时触发 */
+  /** Fired when a file fails validation */
   onFilesReject?: (rejections: FileRejection[]) => void
-  /** 允许的文件类型，同 input[accept] */
+  /** Accepted file types, same as input[accept] */
   accept?: string
-  /** 允许选择多个文件 */
+  /** Allows selecting multiple files */
   multiple?: boolean
-  /** 最大文件数量 */
+  /** Max number of files */
   maxFiles?: number
-  /** 单文件最大字节数 */
+  /** Max bytes per file */
   maxSize?: number
-  /** 禁用上传 */
+  /** Disables uploading */
   disabled?: boolean
 }
 
@@ -534,13 +534,13 @@ function useFileUploadItemContext() {
 }
 
 export interface FileUploadItemProps extends Omit<React.ComponentProps<'li'>, 'value'> {
-  /** 对应的 File 对象 */
+  /** The matching File object */
   value: File
-  /** 上传状态 */
+  /** Upload status */
   status?: FileUploadItemStatus
-  /** 上传进度（0–100） */
+  /** Upload progress (0–100) */
   progress?: number
-  /** 错误提示文案 */
+  /** Error message */
   error?: string
 }
 

@@ -4,23 +4,23 @@ import { Tile, type CardTileProps } from '@/components/ui/tile'
 import { HUE_PALETTES, TILE_THEMES } from '@/lib/tokens'
 
 export interface RingCardProps extends CardTileProps {
-  /** 指标标签 */
+  /** Metric label */
   label: string
-  /** 单环分子（完成量） */
+  /** Single-ring numerator (completed amount) */
   numerator?: number
-  /** 单环分母（目标量） */
+  /** Single-ring denominator (target amount) */
   denominator?: number
-  /** 单环百分比（0–100，未传分子/分母时使用） */
+  /** Single-ring percentage (0–100, used when numerator/denominator are not passed) */
   percent?: number
-  /** 单环底部说明 */
+  /** Single-ring caption at the bottom */
   description?: string
-  /** 多环数据（传入后自动切换为多环径向评分模式） */
+  /** Multi-ring data (switches to multi-ring radial score mode when passed) */
   rings?: RadialChartItem[]
-  /** 多环中心主得分 */
+  /** Main score in the multi-ring center */
   score?: string | number
-  /** 多环中心副标签 */
+  /** Secondary label in the multi-ring center */
   scoreLabel?: string
-  /** 多环右上角补充标签（如 `3 维度`） */
+  /** Extra label in the top-right corner for multi-ring mode (e.g. `3 dimensions`) */
   badge?: string
 }
 

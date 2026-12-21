@@ -7,7 +7,7 @@ import { HUE_PALETTES, type Hue } from '@/lib/tokens'
 export type AiGuardrailKind = 'policy' | 'injection' | 'pii'
 
 export interface AiGuardrailProps extends React.ComponentProps<'div'> {
-  /** 拦截类型：policy 规则阻断、injection 注入告警、pii 隐私脱敏 */
+  /** Interception type: policy blocked by a rule, injection prompt injection alert, pii privacy redaction */
   kind?: AiGuardrailKind
 }
 
@@ -108,7 +108,7 @@ export function AiGuardrailDescription({
   )
 }
 
-/** 展示被拦截或触发规则的原始片段。 */
+/** Shows the original snippet that was blocked or triggered the rule. */
 export function AiGuardrailExcerpt({ className, ...props }: React.ComponentProps<'div'>) {
   return (
     <div
@@ -133,13 +133,13 @@ export function AiGuardrailActions({ className, ...props }: React.ComponentProps
 }
 
 export interface AiRedactedTextProps extends React.ComponentProps<'span'> {
-  /** 脱敏分类标签，如 手机号、身份证、密钥 */
+  /** Redaction category label, e.g. phone number, ID number, secret key */
   label?: string
-  /** 允许点击临时查看原文 */
+  /** Allows clicking to reveal the original text temporarily */
   revealable?: boolean
 }
 
-/** 等宽 PII 脱敏遮罩，切换显隐时不引起段落换行跳动。 */
+/** Monospace PII redaction mask; toggling visibility doesn't reflow the paragraph. */
 export function AiRedactedText({
   label = '敏感信息',
   revealable = false,

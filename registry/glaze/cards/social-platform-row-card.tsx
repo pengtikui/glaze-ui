@@ -14,19 +14,19 @@ export interface SocialPlatformRowItem {
 }
 
 export interface SocialPlatformRowCardProps extends CardTileProps {
-  /** 卡片标题，如 全平台粉丝矩阵 */
+  /** Card title, e.g. Followers by platform */
   title?: string
-  /** 全网总粉丝数，如 286.4K */
+  /** Total followers across platforms, e.g. 286.4K */
   totalFollowers: string
-  /** 总增速标签，如 +6.8% */
+  /** Overall growth tag, e.g. +6.8% */
   totalDelta?: string
-  /** 总增速语义状态 */
+  /** Semantic status of overall growth */
   deltaStatus?: Status
-  /** 3–4 个核心社交平台条目 */
+  /** 3–4 core social platform entries */
   platforms: SocialPlatformRowItem[]
-  /** 点击平台条目回调 */
+  /** Called when a platform entry is clicked */
   onPlatformClick?: (item: SocialPlatformRowItem) => void
-  /** 卡片色调 */
+  /** Card tone */
   tone?: TileTone
 }
 

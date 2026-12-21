@@ -1,6 +1,6 @@
-# PreviewCard (悬停预览)
+# PreviewCard
 
-> 鼠标悬停在链接上时显示的预览卡片。
+> Hover-triggered preview card for links.
 
 ## Installation (shadcn CLI)
 
@@ -17,20 +17,20 @@ npx shadcn@latest add @glaze/preview-card
 
 ## When to Use & Alternatives
 
-- 悬停或聚焦链接、用户名、工单号时展示只读摘要卡片
+- Read-only summary card shown when hovering or focusing links, usernames, or ticket IDs
 
 | Alternative | When to Choose It Instead |
 | --- | --- |
-| [Popover (气泡卡片)](/llms/components/popover.md) | 需要点击打开并在内部操作按钮或表单 |
-| [Tooltip (文字提示)](/llms/components/tooltip.md) | 只需一行简短文字说明 |
+| [Popover](/llms/components/popover.md) | Click-opened floating panels containing buttons or forms |
+| [Tooltip](/llms/components/tooltip.md) | Single-line plain text explanation |
 
 ## Keyboard & Reduced Motion
 
 | Key | Action |
 | --- | --- |
-| `Esc` | 收起悬停预览卡片 |
+| `Esc` | Dismiss the hover preview card |
 
-- **Reduced Motion**: 系统开启减动效时自动取消过渡与脉冲动画
+- **Reduced Motion**: Automatically disables transitions and pulse animations when reduced motion is enabled
 
 ## API Reference
 
@@ -59,9 +59,9 @@ Inherits standard Base UI / HTML element props.
 
 | Attribute | Description |
 | --- | --- |
-| `data-open` | 预览卡处于展开态 |
-| `data-starting-style` | 进场起点 |
-| `data-ending-style` | 退场终点 |
+| `data-open` | Present when the preview card is open |
+| `data-starting-style` | Initial state of the enter animation |
+| `data-ending-style` | Final state of the exit animation |
 
 ### CSS Variables
 
@@ -105,7 +105,7 @@ export function PreviewCardTrigger({
   )
 }
 
-/** 预览面板，定位参数（`side`、`align`、`sideOffset`……）直接写在这里。 */
+/** Preview panel; positioning props (`side`, `align`, `sideOffset`, ...) go here directly. */
 export function PreviewCardContent({
   className,
   side = 'top',

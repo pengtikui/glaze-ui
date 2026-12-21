@@ -27,13 +27,13 @@ export type ResizableOrientation = Orientation
 export type ResizableHandleVariant = 'line' | 'pill' | 'gap'
 
 export interface ResizablePanelGroupProps extends GroupProps {
-  /** 面板排列方向：horizontal（左右分栏）或 vertical（上下分栏） */
+  /** Panel direction: horizontal (side by side) or vertical (stacked) */
   orientation?: ResizableOrientation
-  /** 自定义外层容器类名 */
+  /** Custom class name for the outer container */
   className?: string
 }
 
-/** 一组可调分栏（react-resizable-panels v4 的 Group），可嵌套。 */
+/** A group of resizable panels (react-resizable-panels v4 Group); can be nested. */
 export function ResizablePanelGroup({
   orientation = 'horizontal',
   className,
@@ -55,11 +55,11 @@ export function ResizablePanelGroup({
 }
 
 export interface ResizablePanelProps extends PanelProps {
-  /** 面板内容区类名（react-resizable-panels v4 会将其应用到内部 Flex 子节点） */
+  /** Class name for the panel content (react-resizable-panels v4 applies it to the inner flex child) */
   className?: string
 }
 
-/** 单个分栏。尺寸数字按 px、带 "%" 的字符串按百分比解析（如 defaultSize="30%"）。 */
+/** A single panel. Numeric sizes are px, strings with "%" are percentages (e.g. defaultSize="30%"). */
 export function ResizablePanel({ className, ...props }: ResizablePanelProps) {
   return (
     <Panel
@@ -71,17 +71,17 @@ export function ResizablePanel({ className, ...props }: ResizablePanelProps) {
 }
 
 export interface ResizableHandleProps extends SeparatorProps {
-  /** 是否在分隔条中央显示带抓手图标的胶囊把手 */
+  /** Whether to show a pill handle with a grip icon in the middle of the separator */
   withHandle?: boolean
-  /** 分隔条视觉形态：line（细线）、pill（柔和胶囊轨道）、gap（透明间隙，适合分隔卡片） */
+  /** Separator style: line (thin line), pill (soft pill track), gap (transparent gap, for separating cards) */
   variant?: ResizableHandleVariant
-  /** 悬停、聚焦与拖拽时的强调色 */
+  /** Accent color on hover, focus and drag */
   hue?: Hue
-  /** 自定义分隔条容器类名 */
+  /** Custom class name for the separator container */
   className?: string
 }
 
-/** 分栏之间的拖动把手，方向跟随父级 ResizablePanelGroup。 */
+/** Drag handle between panels; direction follows the parent ResizablePanelGroup. */
 export function ResizableHandle({
   withHandle = false,
   variant = 'line',
@@ -181,13 +181,13 @@ export function ResizableHandle({
 }
 
 export interface ResizableSeparatorOverlayProps extends SeparatorOverlayProps {
-  /** 预览线的强调色 */
+  /** Accent color of the preview line */
   hue?: Hue
-  /** 自定义预览线类名 */
+  /** Custom class name for the preview line */
   className?: string
 }
 
-/** 配合 ResizablePanelGroup 的 resizePreviewMode="separator"：拖动时只画预览线，松手后才改布局。 */
+/** Use with ResizablePanelGroup's resizePreviewMode="separator": only a preview line is drawn while dragging; the layout changes on release. */
 export function ResizableSeparatorOverlay({
   hue = 'periwinkle',
   className,

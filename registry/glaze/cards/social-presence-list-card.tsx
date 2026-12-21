@@ -17,17 +17,17 @@ export interface SocialPresenceItem {
 }
 
 export interface SocialPresenceListCardProps extends CardTileProps {
-  /** 卡片标题 */
+  /** Card title */
   title?: string
-  /** 总体可用状态 */
+  /** Overall availability status */
   overallStatus?: Status
-  /** 总体状态文案 */
+  /** Overall status text */
   overallLabel?: string
-  /** 多平台实时状态条目（支持 65 个平台，建议 4–5 项） */
+  /** Live status entries per platform (65 platforms available, 4–5 recommended) */
   accounts: SocialPresenceItem[]
-  /** 点击条目回调 */
+  /** Called when an entry is clicked */
   onAccountClick?: (item: SocialPresenceItem) => void
-  /** 卡片色调 */
+  /** Card tone */
   tone?: TileTone
 }
 

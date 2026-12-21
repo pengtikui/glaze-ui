@@ -2,8 +2,8 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "uptime-strip-card",
   "type": "registry:component",
-  "title": "W11 30 天可用性 (UptimeStripCard)",
-  "description": "30 天可用性（W11 · 尺寸 W）— 30 根可用性绿条 · Tooltip",
+  "title": "W11 30-Day Uptime (UptimeStripCard)",
+  "description": "30-Day Uptime (W11 · size W) — 30 daily availability bars · hover tooltip",
   "dependencies": [
     "cn"
   ],

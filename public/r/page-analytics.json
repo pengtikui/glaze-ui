@@ -2,8 +2,8 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "page-analytics",
   "type": "registry:block",
-  "title": "Page 13 · 营收分析",
-  "description": "经营总览、增长留存、利润流向与商品计费分析。",
+  "title": "Page 13 · SaaS Revenue & Finance",
+  "description": "Revenue overview, growth cohorts, P&L flow reports, and product billing analytics.",
   "registryDependencies": [
     "@glaze/analytics-financial-report-block",
     "@glaze/analytics-growth-block",

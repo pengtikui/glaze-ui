@@ -4,15 +4,15 @@ import { Tile, type CardTileProps } from '@/components/ui/tile'
 import { HUE_PALETTES, TILE_THEMES, type Hue } from '@/lib/tokens'
 
 export interface GaugeCardProps extends CardTileProps {
-  /** 指标标签 */
+  /** Metric label */
   label: string
-  /** 右上角辅助标签 */
+  /** Secondary label in the top-right corner */
   subLabel?: string
-  /** 当前百分比（0–100） */
+  /** Current percentage (0–100) */
   percent: number
-  /** 底部说明文字 */
+  /** Caption at the bottom */
   description?: string
-  /** 仪表盘强调色系（默认跟随卡片强调色） */
+  /** Gauge accent hue (defaults to the card accent) */
   hue?: Hue
 }
 

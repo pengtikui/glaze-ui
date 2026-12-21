@@ -2,8 +2,8 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "page-settings-portal",
   "type": "registry:block",
-  "title": "Page 04 · 设置",
-  "description": "账户安全、成员权限、账单定价、API、集成与审计。",
+  "title": "Page 04 · Workspace Settings & Billing",
+  "description": "Account security, roles and permissions, billing, API keys, integrations, and audit log.",
   "dependencies": [
     "@phosphor-icons/react",
     "cn"

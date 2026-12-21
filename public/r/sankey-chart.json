@@ -2,8 +2,8 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "sankey-chart",
   "type": "registry:ui",
-  "title": "SankeyChart (桑基图)",
-  "description": "节点与流向宽度的桑基图，展示流量或资金流转。",
+  "title": "SankeyChart",
+  "description": "Sankey diagram visualizing node flows and proportional band widths.",
   "dependencies": [
     "cn",
     "recharts"

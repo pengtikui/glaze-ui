@@ -15,55 +15,55 @@ import { StatusPill } from '@/components/ui/status-pill'
 import { useToast } from '@/components/ui/toast'
 
 export interface TradingInstrument {
-  /** 证券代码 */
+  /** Security code */
   symbol: string
-  /** 标的名称 */
+  /** Security name */
   name: string
-  /** 最新成交价 */
+  /** Last traded price */
   price: number
-  /** 当日涨跌幅百分比（如 `1.24` 表示 +1.24%） */
+  /** Daily change percentage (e.g. `1.24` means +1.24%) */
   changePct: number
-  /** 所属自选分组 ID 列表 */
+  /** Watchlist group IDs it belongs to */
   groups: string[]
-  /** 当前持仓股数 */
+  /** Shares currently held */
   holding?: number
 }
 
 export interface TradingGroup {
-  /** 分组标识 */
+  /** Group ID */
   id: string
-  /** 分组名称 */
+  /** Group name */
   label: string
 }
 
 export interface StockTradingOrder extends TradeOrder {
-  /** 成交标的代码 */
+  /** Traded symbol */
   symbol: string
-  /** 预估手续费 */
+  /** Estimated fee */
   fee: number
 }
 
 export interface StockTradingBlockProps
   extends Omit<React.ComponentProps<'section'>, 'title' | 'onSelect' | 'onSubmit' | 'onChange'> {
-  /** 区块标题 */
+  /** Block title */
   title?: string
-  /** 副标题 */
+  /** Subtitle */
   subtitle?: string
-  /** 行情列表分组定义 */
+  /** Watchlist group definitions */
   groups?: TradingGroup[]
-  /** 可交易标的列表 */
+  /** Tradable securities */
   instruments?: TradingInstrument[]
-  /** 默认选中的标的代码，缺省取列表首项 */
+  /** Initially selected symbol; defaults to the first in the list */
   defaultSymbol?: string
-  /** 初始可用资金 */
+  /** Initial available cash */
   defaultCash?: number
-  /** 交易手续费率 */
+  /** Trading fee rate */
   feeRate?: number
-  /** 每手股数 */
+  /** Shares per lot */
   lotSize?: number
-  /** 切换当前标的时触发 */
+  /** Called when the current symbol changes */
   onSymbolChange?: (symbol: string) => void
-  /** 提交买卖委托时触发 */
+  /** Called when a buy or sell order is submitted */
   onOrder?: (order: StockTradingOrder) => void
 }
 

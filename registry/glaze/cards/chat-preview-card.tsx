@@ -21,13 +21,13 @@ export interface ChatPreviewMessage {
 }
 
 export interface ChatPreviewCardProps extends CardTileProps {
-  /** 频道或会话名称 */
+  /** Channel or conversation name */
   channel: string
-  /** 消息记录列表 */
+  /** Messages */
   messages: ChatPreviewMessage[]
-  /** 右上角在线人数文案 */
+  /** Online count text in the top-right corner */
   onlineLabel?: string
-  /** 发送回复回调 */
+  /** Called when a reply is sent */
   onSend?: (text: string) => void
 }
 

@@ -2,8 +2,8 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "budget-meter-card",
   "type": "registry:component",
-  "title": "W17 预算 (BudgetMeterCard)",
-  "description": "预算（W17 · 尺寸 W）— 自动语义 Meter · 分类标签",
+  "title": "W17 Budget Meter (BudgetMeterCard)",
+  "description": "Budget Meter (W17 · size W) — Threshold-aware semantic Meter · category tags",
   "dependencies": [
     "cn"
   ],

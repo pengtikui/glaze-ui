@@ -1,6 +1,6 @@
-# RadarChart (雷达图)
+# RadarChart
 
-> 雷达图，可以对比两组数据。
+> Radar chart for comparing multi-dimensional series.
 
 ## Installation (shadcn CLI)
 
@@ -16,21 +16,21 @@ npx shadcn@latest add @glaze/radar-chart
 
 ## When to Use & Alternatives
 
-- 3–8 个固定维度的综合能力画像或多对象能力对比（模型评测、岗位画像）
+- Multi-dimensional profiles or comparisons across 3–8 fixed dimensions (model benchmarks, skill profiles)
 
 | Alternative | When to Choose It Instead |
 | --- | --- |
-| [BarChart (柱状图)](/llms/components/bar-chart.md) | 维度超过 8 个或需要精确读取每个维度数值 |
+| [BarChart](/llms/components/bar-chart.md) | More than 8 dimensions or when exact per-dimension readings matter |
 
 ## Keyboard & Reduced Motion
 
 | Key | Action |
 | --- | --- |
-| `← / →` | 按数据点依次读取并播报 |
-| `Home / End` | 跳到首尾数据点 |
-| `Esc` | 清除当前读取焦点 |
+| `← / →` | Step through and announce data points |
+| `Home / End` | Jump to the first or last data point |
+| `Esc` | Clear active reading focus |
 
-- **Reduced Motion**: useChartAnimate 在系统减动效时关闭 Recharts 过渡动画
+- **Reduced Motion**: useChartAnimate disables Recharts transitions when reduced motion is enabled
 
 ## API Reference
 
@@ -52,10 +52,10 @@ Extends: `Omit<React.ComponentProps<'div'>, 'children'>`
 | `showRadiusAxis?` | `boolean` | `false` | — |
 | `showTooltip?` | `boolean` | `true` | — |
 | `showLegend?` | `boolean` | `false` | — |
-| `interactiveLegend?` | `boolean` | `true` | 点图例显示 / 隐藏序列 |
+| `interactiveLegend?` | `boolean` | `true` | Click legend items to show / hide series |
 | `valueFormatter?` | `(value: number \| string, name?: string) => React.ReactNode` | — | — |
 | `animate?` | `boolean` | `true` | — |
-| `children?` | `React.ReactNode` | — | 追加到 Recharts 图表里的元素，如 ReferenceArea、自定义的 ChartTooltip |
+| `children?` | `React.ReactNode` | — | Elements appended inside the Recharts chart, e.g. ReferenceArea or a custom ChartTooltip |
 
 ### Supporting Types
 
@@ -113,11 +113,11 @@ export interface RadarChartProps extends Omit<React.ComponentProps<'div'>, 'chil
   showRadiusAxis?: boolean
   showTooltip?: boolean
   showLegend?: boolean
-  /** 点图例显示 / 隐藏序列 */
+  /** Click legend items to show / hide series */
   interactiveLegend?: boolean
   valueFormatter?: (value: number | string, name?: string) => React.ReactNode
   animate?: boolean
-  /** 追加到 Recharts 图表里的元素，如 ReferenceArea、自定义的 ChartTooltip */
+  /** Elements appended inside the Recharts chart, e.g. ReferenceArea or a custom ChartTooltip */
   children?: React.ReactNode
 }
 

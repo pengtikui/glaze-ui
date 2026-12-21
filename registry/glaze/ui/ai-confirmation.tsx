@@ -11,7 +11,7 @@ export type AiConfirmationRisk = 'low' | 'medium' | 'high'
 export interface AiConfirmationProps extends React.ComponentProps<'div'> {
   state?: AiConfirmationState
   risk?: AiConfirmationRisk
-  /** 审批过期提示，如 `5 分钟后超时` */
+  /** Approval expiry hint, e.g. `Times out in 5 min` */
   expiresIn?: string
 }
 
@@ -76,11 +76,11 @@ export function AiConfirmation({
 }
 
 export interface AiConfirmationHeaderProps extends React.ComponentProps<'div'> {
-  /** 替换左侧的盾牌图标 */
+  /** Replaces the shield icon on the left */
   icon?: React.ReactNode
 }
 
-/** 图标、标题区和右侧状态标签；children 放 AiConfirmationTitle、AiConfirmationDescription。 */
+/** Icon, title area and status tag on the right; put AiConfirmationTitle and AiConfirmationDescription in children. */
 export function AiConfirmationHeader({
   icon,
   className,
@@ -128,7 +128,7 @@ export function AiConfirmationHeader({
   )
 }
 
-/** 标题，后面跟风险等级标签。 */
+/** Title, followed by the risk level tag. */
 export function AiConfirmationTitle({ className, children, ...props }: React.ComponentProps<'div'>) {
   const { risk, hue } = React.useContext(AiConfirmationContext)
   const palette = HUE_PALETTES[hue]
@@ -166,7 +166,7 @@ export function AiConfirmationDescription({
   )
 }
 
-/** 待执行的命令或工具调用预览。 */
+/** Preview of the command or tool call to run. */
 export function AiConfirmationCommand({
   className,
   children,
@@ -186,7 +186,7 @@ export function AiConfirmationCommand({
   )
 }
 
-/** 语义化键值对参数列表（如工具名、影响范围、金额）。 */
+/** Semantic key-value parameter list (e.g. tool name, scope, amount). */
 export function AiConfirmationDetails({ className, ...props }: React.ComponentProps<'dl'>) {
   return (
     <dl
@@ -231,7 +231,7 @@ export function AiConfirmationDetail({
   )
 }
 
-/** 批准 / 拒绝按钮区，只在 state 为 requested 时显示。 */
+/** Approve / reject button area, shown only when state is requested. */
 export function AiConfirmationActions({ className, ...props }: React.ComponentProps<'div'>) {
   const { state } = React.useContext(AiConfirmationContext)
   if (state !== 'requested') return null
@@ -259,7 +259,7 @@ export function AiConfirmationApprove({ children = '批准', ...props }: ButtonP
   )
 }
 
-/** 「始终允许」按钮；当 risk="high" 时自动隐藏以防止高危操作被静默放行。 */
+/** "Always allow" button (Chinese label by default); hidden automatically when risk="high" so high-risk actions can't be silently allowed. */
 export function AiConfirmationApproveAlways({
   children = '始终允许',
   ...props
@@ -282,7 +282,7 @@ export function AiConfirmationReject({ children = '拒绝', ...props }: ButtonPr
   )
 }
 
-/** 批准或拒绝后原地展示的静态结果行。 */
+/** Static result row shown in place after approval or rejection. */
 export function AiConfirmationResult({
   className,
   children,

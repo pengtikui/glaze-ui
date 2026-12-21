@@ -13,21 +13,21 @@ import { TILE_THEMES, type TileTone } from '@/lib/tokens'
 
 export interface PricingComparisonBlockProps
   extends Omit<React.ComponentProps<'section'>, 'title' | 'onSelect' | 'onSubmit' | 'onChange'> {
-  /** 区块标题 */
+  /** Block title */
   title?: string
-  /** 副标题（计费规则或折扣说明） */
+  /** Subtitle (billing rules or discount note) */
   subtitle?: string
-  /** 订阅方案列表 */
+  /** Subscription plans */
   plans?: PricingPlan[]
-  /** 常见问题列表，传空数组时隐藏 */
+  /** FAQ items; pass an empty array to hide */
   faqs?: PricingFaqItem[]
-  /** 默认计费周期 */
+  /** Initial billing cycle */
   defaultBilling?: 'monthly' | 'yearly'
-  /** 默认席位数 */
+  /** Initial seat count */
   defaultSeats?: number
-  /** 年付折扣系数（0–1，默认 0.8 即 8 折） */
+  /** Annual discount factor (0–1; default 0.8, i.e. 20% off) */
   yearlyDiscount?: number
-  /** 点击方案操作按钮时触发 */
+  /** Called when a plan's action button is clicked */
   onSelectPlan?: (payload: {
     plan: PricingPlan
     billing: 'monthly' | 'yearly'
@@ -37,30 +37,30 @@ export interface PricingComparisonBlockProps
 }
 
 export interface PricingPlan {
-  /** 方案唯一标识 */
+  /** Unique plan ID */
   id: string
-  /** 方案名称 */
+  /** Plan name */
   name: string
-  /** 右上角推荐标签 */
+  /** Recommended tag in the top-right corner */
   badge?: string
-  /** 卡片底色 */
+  /** Card background */
   tone: TileTone
-  /** 按月计费单席位价格（0 表示免费） */
+  /** Monthly price per seat (0 means free) */
   monthlyPrice: number
-  /** 适用人群说明 */
+  /** Who the plan is for */
   desc: string
-  /** 权益条目列表 */
+  /** Feature list */
   features: string[]
-  /** 底部操作按钮文案 */
+  /** Action button text */
   cta: string
 }
 
 export interface PricingFaqItem {
-  /** 问题唯一标识 */
+  /** Unique question ID */
   id: string
-  /** 问题标题 */
+  /** Question title */
   question: string
-  /** 解答正文 */
+  /** Answer body */
   answer: string
 }
 

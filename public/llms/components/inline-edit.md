@@ -1,6 +1,6 @@
-# InlineEdit (行内编辑)
+# InlineEdit
 
-> 点击或回车原地编辑文本，保存不引起布局跳动。
+> Click or press Enter to edit text in place without layout shift.
 
 ## Installation (shadcn CLI)
 
@@ -16,18 +16,18 @@ npx shadcn@latest add @glaze/inline-edit
 
 ## When to Use & Alternatives
 
-- 标题、标签、备注等以阅读为主、偶尔就地修改的字段
+- Titles, labels, or notes that are primarily read and edited in place occasionally
 
 | Alternative | When to Choose It Instead |
 | --- | --- |
-| [Input (输入框)](/llms/components/input.md) | 始终处于表单填写态，直接展示输入框 |
+| [Input](/llms/components/input.md) | Always-editable form fields where an input box should stay visible |
 
 ## Keyboard & Reduced Motion
 
 | Key | Action |
 | --- | --- |
-| `Enter` | 进入编辑或提交当前修改 |
-| `Esc` | 放弃修改并恢复原值 |
+| `Enter` | Start editing or commit changes |
+| `Esc` | Discard changes and restore the previous value |
 
 ## API Reference
 
@@ -37,13 +37,13 @@ Extends: `Omit<React.ComponentProps<'div'>, 'defaultValue'>`
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
-| `value?` | `string` | — | 当前文本值（受控） |
-| `defaultValue?` | `string` | `''` | 初始文本值（非受控） |
-| `onValueCommit?` | `(value: string) => void` | — | 确认保存后回调 |
-| `editing?` | `boolean` | — | 是否处于编辑态（受控） |
+| `value?` | `string` | — | Current text value (controlled) |
+| `defaultValue?` | `string` | `''` | Initial text value (uncontrolled) |
+| `onValueCommit?` | `(value: string) => void` | — | Called after saving is confirmed |
+| `editing?` | `boolean` | — | Whether it is in edit mode (controlled) |
 | `onEditingChange?` | `(editing: boolean) => void` | — | — |
-| `placeholder?` | `string` | `'点击编辑…'` | 文本为空时的占位文案 |
-| `submitOnBlur?` | `boolean` | `true` | 失焦时自动保存，否则还原 |
+| `placeholder?` | `string` | `'点击编辑…'` | Placeholder text when empty |
+| `submitOnBlur?` | `boolean` | `true` | Saves on blur; otherwise reverts |
 | `disabled?` | `boolean` | `false` | — |
 
 ### InlineEditPreview
@@ -52,7 +52,7 @@ Extends: `React.ComponentProps<'button'>`
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
-| `showIcon?` | `boolean` | `true` | 悬停时显示编辑图标 |
+| `showIcon?` | `boolean` | `true` | Shows an edit icon on hover |
 
 ### InlineEditInput
 
@@ -87,8 +87,8 @@ Inherits standard Base UI / HTML element props.
 
 | Attribute | Description |
 | --- | --- |
-| `data-editing` | 处于编辑态 |
-| `data-disabled` | 禁用状态 |
+| `data-editing` | Present while in edit mode |
+| `data-disabled` | Present when disabled |
 
 ## Source Code
 
@@ -99,18 +99,18 @@ import { cn } from 'cn'
 import { PRESS_CLASS } from '@/lib/motion'
 
 export interface InlineEditProps extends Omit<React.ComponentProps<'div'>, 'defaultValue'> {
-  /** 当前文本值（受控） */
+  /** Current text value (controlled) */
   value?: string
-  /** 初始文本值（非受控） */
+  /** Initial text value (uncontrolled) */
   defaultValue?: string
-  /** 确认保存后回调 */
+  /** Called after saving is confirmed */
   onValueCommit?: (value: string) => void
-  /** 是否处于编辑态（受控） */
+  /** Whether it is in edit mode (controlled) */
   editing?: boolean
   onEditingChange?: (editing: boolean) => void
-  /** 文本为空时的占位文案 */
+  /** Placeholder text when empty */
   placeholder?: string
-  /** 失焦时自动保存，否则还原 */
+  /** Saves on blur; otherwise reverts */
   submitOnBlur?: boolean
   disabled?: boolean
 }
@@ -215,7 +215,7 @@ export function InlineEdit({
 }
 
 export interface InlineEditPreviewProps extends React.ComponentProps<'button'> {
-  /** 悬停时显示编辑图标 */
+  /** Shows an edit icon on hover */
   showIcon?: boolean
 }
 

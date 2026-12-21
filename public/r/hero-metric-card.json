@@ -2,8 +2,8 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "hero-metric-card",
   "type": "registry:component",
-  "title": "L1 主指标 (HeroMetricCard)",
-  "description": "主指标（L1 · 尺寸 L）— 深色底 · 趋势线 · 3 副指标",
+  "title": "L1 Hero Metric (HeroMetricCard)",
+  "description": "Hero Metric (L1 · size L) — Dark surface · trend line · 3 secondary metrics",
   "dependencies": [
     "cn"
   ],

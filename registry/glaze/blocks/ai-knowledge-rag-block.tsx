@@ -32,49 +32,49 @@ import type { Hue, Status } from '@/lib/tokens'
 
 export interface AiKnowledgeRagBlockProps
   extends Omit<React.ComponentProps<'section'>, 'title' | 'onSelect' | 'onSubmit' | 'onChange'> {
-  /** 区块标题 */
+  /** Block title */
   title?: string
-  /** 可选副标题（知识库统计信息） */
+  /** Optional subtitle (knowledge base stats) */
   subtitle?: string
-  /** 初始知识文档索引列表 */
+  /** Initial indexed knowledge documents */
   defaultDocuments?: RagDocumentItem[]
-  /** 默认检索问题 */
+  /** Default retrieval query */
   defaultQuery?: string
-  /** 默认命中的切片来源 */
+  /** Default matched chunk sources */
   defaultSources?: RagSourceChunk[]
-  /** 默认检索链路追踪跨度 */
+  /** Default retrieval pipeline trace spans */
   defaultTraceSpans?: AiTraceSpanItem[]
-  /** 上传新文档到知识库时触发 */
+  /** Called when a new document is uploaded to the knowledge base */
   onUpload?: (files: File[]) => void
-  /** 执行检索调试时触发 */
+  /** Called when a retrieval debug run starts */
   onQuery?: (payload: { query: string; activeDocIds: string[] }) => void
 }
 
 export interface RagDocumentItem {
-  /** 文档唯一标识 */
+  /** Unique document ID */
   id: string
-  /** 文档文件名 */
+  /** Document file name */
   name: string
-  /** 文档格式标签 */
+  /** Document format label */
   format: 'PDF' | 'MD' | 'DOCX' | 'TXT'
-  /** 格式徽章颜色 */
+  /** Format badge color */
   hue: Hue
-  /** 切分块数量 */
+  /** Number of chunks */
   chunks: number
-  /** 索引状态 */
+  /** Index status */
   status: Status
-  /** 状态文案 */
+  /** Status text */
   statusLabel: string
-  /** 是否参与检索 */
+  /** Whether the document is included in retrieval */
   enabled: boolean
-  /** 最近更新时间 */
+  /** Last updated time */
   updatedAt: string
 }
 
 export interface RagSourceChunk extends AiSourceEntry {
-  /** 所属文档 ID */
+  /** ID of the source document */
   docId: string
-  /** 检索关键词标签 */
+  /** Retrieval keyword labels */
   keywords: string[]
 }
 

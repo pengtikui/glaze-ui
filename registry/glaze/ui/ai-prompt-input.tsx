@@ -15,9 +15,9 @@ import { PRESS_CLASS } from '@/lib/motion'
 export type AiPromptInputStatus = 'ready' | 'submitted' | 'streaming' | 'error'
 
 export interface AiPromptInputProps extends Omit<React.ComponentProps<'form'>, 'onSubmit'> {
-  /** 已阻止默认提交，不会刷新页面 */
+  /** Default submission is already prevented, so the page won't reload */
   onSubmit?: (event: React.FormEvent<HTMLFormElement>) => void
-  /** white 放在页面背景上，soft 放在白色卡片里 */
+  /** white for the page background, soft inside a white card */
   surface?: 'white' | 'soft'
 }
 
@@ -90,11 +90,11 @@ export function AiPromptInputAttachments({ className, ...props }: React.Componen
 export interface AiPromptInputAttachmentProps
   extends Omit<React.ComponentProps<'div'>, 'children'> {
   name: string
-  /** 文件大小文字，如 `14 KB` */
+  /** File size text, e.g. `14 KB` */
   size?: string
   kind?: AiPromptAttachmentItem['kind']
   hue?: Hue
-  /** 传了才显示移除按钮 */
+  /** Remove button is shown only when passed */
   onRemove?: () => void
 }
 
@@ -144,9 +144,9 @@ export function AiPromptInputAttachment({
 }
 
 export interface AiPromptInputTextareaProps extends React.ComponentProps<'textarea'> {
-  /** Enter 提交所在表单，Shift+Enter 换行 */
+  /** Enter submits the enclosing form, Shift+Enter inserts a newline */
   submitOnEnter?: boolean
-  /** 自动增高的最大行数 */
+  /** Max rows for auto-grow */
   maxRows?: number
 }
 
@@ -269,7 +269,7 @@ export function AiPromptInputAction({
 
 export interface AiPromptInputSubmitProps extends React.ComponentProps<'button'> {
   status?: AiPromptInputStatus
-  /** 生成中点击按钮时调用 */
+  /** Called when the button is clicked while generating */
   onStop?: () => void
 }
 
@@ -324,7 +324,7 @@ export function AiPromptInputSubmit({
   )
 }
 
-/** 输入框底部轻量信息栏，适合放置已连接的工具/MCP 状态条。 */
+/** Lightweight info bar at the bottom of the input, for connected tools / MCP status. */
 export function AiPromptInputFooter({ className, ...props }: React.ComponentProps<'div'>) {
   return (
     <div

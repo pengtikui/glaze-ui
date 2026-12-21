@@ -1,6 +1,6 @@
-# Meter (计量条)
+# Meter
 
-> 显示用量或配额，超过阈值自动变色。
+> Usage and quota gauge that shifts color automatically at thresholds.
 
 ## Installation (shadcn CLI)
 
@@ -17,13 +17,13 @@ npx shadcn@latest add @glaze/meter
 
 ## When to Use & Alternatives
 
-- 表达静态区间内的占用比例或读数（存储空间、CPU 水位、Token 配额、风险分）
+- Static utilization or gauge readings within a known range (storage, CPU level, token quota, risk score)
 
 | Alternative | When to Choose It Instead |
 | --- | --- |
-| [Progress (进度条)](/llms/components/progress.md) | 表达正在推进并最终完成的异步任务进度 |
-| [BulletChart (子弹图)](/llms/components/bullet-chart.md) | 需要同时对比目标线与多段阈值背景 |
-| [AiContextMeter (上下文用量与模型选择)](/llms/components/ai-context-meter.md) | AI 对话里带模型切换和分项明细的上下文窗口仪表 |
+| [Progress](/llms/components/progress.md) | Ongoing async tasks progressing toward completion |
+| [BulletChart](/llms/components/bullet-chart.md) | Comparing actuals against a target marker and qualitative range bands |
+| [AiContextMeter](/llms/components/ai-context-meter.md) | AI chat context-window meter with model switching and token breakdown |
 
 ## API Reference
 
@@ -33,7 +33,7 @@ Extends: `React.ComponentProps<typeof BaseMeter.Root>`
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
-| `hue?` | `Hue \| 'auto'` | `'auto'` | 颜色；auto 按占比变色：65% 以下薄荷、85% 以下杏桃、以上珊瑚 |
+| `hue?` | `Hue \| 'auto'` | `'auto'` | Color; auto changes with the ratio: mint below 65%, peach below 85%, coral above |
 
 ### MeterTrack
 
@@ -59,7 +59,7 @@ Extends: `Omit<React.ComponentProps<typeof BaseMeter.Value>, 'children'>`
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
-| `children?` | `React.ReactNode \| ((formattedValue: string, value: number) => React.ReactNode)` | — | 显示的文字；不传时显示占比百分比 |
+| `children?` | `React.ReactNode \| ((formattedValue: string, value: number) => React.ReactNode)` | — | Displayed text; shows the percentage when omitted |
 
 ## Source Code
 
@@ -70,7 +70,7 @@ import { cn } from 'cn'
 import type { Hue } from '@/lib/tokens'
 
 export interface MeterProps extends React.ComponentProps<typeof BaseMeter.Root> {
-  /** 颜色；auto 按占比变色：65% 以下薄荷、85% 以下杏桃、以上珊瑚 */
+  /** Color; auto changes with the ratio: mint below 65%, peach below 85%, coral above */
   hue?: Hue | 'auto'
 }
 
@@ -88,7 +88,7 @@ const INDICATOR_CLASSES: Record<Hue, string> = {
 
 const MeterContext = React.createContext<{ hue: Hue; ratio: number }>({ hue: 'mint', ratio: 0 })
 
-/** 用量条。`MeterLabel`、`MeterValue` 作为 children 放在条的上方。 */
+/** Usage bar. Put `MeterLabel` and `MeterValue` as children above the bar. */
 export function Meter({
   value,
   min = 0,
@@ -161,7 +161,7 @@ export function MeterLabel({ className, ...props }: React.ComponentProps<typeof 
 
 export interface MeterValueProps
   extends Omit<React.ComponentProps<typeof BaseMeter.Value>, 'children'> {
-  /** 显示的文字；不传时显示占比百分比 */
+  /** Displayed text; shows the percentage when omitted */
   children?: React.ReactNode | ((formattedValue: string, value: number) => React.ReactNode)
 }
 

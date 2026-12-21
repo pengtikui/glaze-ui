@@ -7,31 +7,31 @@ import { SocialPlatformBadge } from '@/lib/social'
 import { alpha, HUE_PALETTES, SEMANTIC_TOKENS, TILE_THEMES, type Hue, type TileTone, glass } from '@/lib/tokens'
 
 export interface SocialAppDownloadCardProps extends CardTileProps {
-  /** 应用商店渠道：appstore 或 googleplay */
+  /** App store channel: appstore or googleplay */
   store?: 'appstore' | 'googleplay'
-  /** 应用名称 */
+  /** App name */
   appName: string
-  /** 开发者或应用副标题 */
+  /** Developer or app subtitle */
   tagline?: string
-  /** 应用分类标签，如 效率工具 · 免费 */
+  /** App category tag, e.g. Productivity · Free */
   category?: string
-  /** 星级评分，如 4.9 */
+  /** Star rating, e.g. 4.9 */
   rating?: string
-  /** 评分人数文案，如 3.2K 评分 */
+  /** Rating count text, e.g. 3.2K ratings */
   reviewCount?: string
-  /** 版本与包体信息，如 v2.4 · 42 MB */
+  /** Version and size info, e.g. v2.4 · 42 MB */
   versionInfo?: string
-  /** 支持平台标签，如 ['iOS', 'macOS', 'iPadOS'] */
+  /** Supported platform tags, e.g. ['iOS', 'macOS', 'iPadOS'] */
   devices?: string[]
-  /** 应用图标 URL（不传时渲染柔彩圆角应用图标） */
+  /** App icon URL (renders a pastel rounded app icon when not passed) */
   appIconSrc?: string
-  /** 应用图标底色 */
+  /** App icon background */
   appIconHue?: Hue
-  /** 商店下载链接 */
+  /** Store download link */
   href?: string
-  /** 点击下载回调 */
+  /** Called when download is clicked */
   onDownload?: () => void
-  /** 卡片色调 */
+  /** Card tone */
   tone?: TileTone
 }
 

@@ -13,15 +13,15 @@ import { SEMANTIC_TOKENS, type Status } from '@/lib/tokens'
 import { useTopologyView, type TopologyFlowEdge } from '@/lib/topology'
 
 export interface TopologyEdgeLabelProps extends React.ComponentProps<'button'> {
-  /** 标签中心点的画布坐标，取 `getSmoothStepPath` 等返回的 labelX */
+  /** Canvas x of the label center, the labelX returned by `getSmoothStepPath` etc. */
   x: number
-  /** 标签中心点的画布坐标，取 labelY */
+  /** Canvas y of the label center, the labelY */
   y: number
-  /** 链路状态 */
+  /** Link status */
   status?: Status
-  /** 选中 */
+  /** Selected */
   selected?: boolean
-  /** 链路追踪或筛选时弱化 */
+  /** Dimmed during path tracing or filtering */
   dimmed?: boolean
 }
 
@@ -44,8 +44,8 @@ const EDGE_ACTIVE_STROKE_BY_STATUS: Record<Status, string> = {
 }
 
 /**
- * 连线中点的胶囊标签，已包在 `EdgeLabelRenderer` 里。
- * 底色、文字色走 `--topology-edge-label-*` 变量，`className` 可以直接覆盖。
+ * Pill label at the edge midpoint, already wrapped in `EdgeLabelRenderer`.
+ * Background and text color use the `--topology-edge-label-*` variables; `className` overrides them directly.
  */
 export function TopologyEdgeLabel({
   x,
@@ -110,7 +110,7 @@ export function TopologyEdgeLabel({
 }
 
 /**
- * 自定义连线里读取画布状态：叠加故障模拟后的状态、是否选中、是否高亮或弱化，以及描边色。
+ * Reads canvas state inside a custom edge: status with failure simulation applied, selected, highlighted or dimmed, and stroke color.
  */
 export function useTopologyEdgeState(
   id: string,
@@ -135,7 +135,7 @@ export function useTopologyEdgeState(
 
 export type TopologyEdgeProps = EdgeProps<TopologyFlowEdge>
 
-/** 线头朝向：连线从哪一侧接入节点，箭头就指向相反方向 */
+/** Arrow direction: the arrow points opposite to the side where the edge enters the node */
 const ARROW_ANGLE_BY_SIDE: Record<Position, number> = {
   [Position.Left]: 0,
   [Position.Top]: 90,
@@ -144,14 +144,14 @@ const ARROW_ANGLE_BY_SIDE: Record<Position, number> = {
 }
 
 export interface TopologyEdgeArrowProps extends Omit<React.ComponentProps<'path'>, 'd'> {
-  /** 箭头尖端的画布坐标 */
+  /** Canvas coordinates of the arrow tip */
   x: number
   y: number
-  /** 朝向，单位度：0 朝右，90 朝下 */
+  /** Orientation in degrees: 0 points right, 90 points down */
   angle: number
 }
 
-/** 连线端点的箭头，颜色用 `stroke` 传入，和连线保持一致。 */
+/** Arrowhead at an edge endpoint; pass its color via `stroke` to match the edge. */
 export function TopologyEdgeArrow({ x, y, angle, stroke, className, ...props }: TopologyEdgeArrowProps) {
   return (
     <path
@@ -169,8 +169,8 @@ export function TopologyEdgeArrow({ x, y, angle, stroke, className, ...props }: 
 }
 
 /**
- * 注册为 `topologyEdge` 的 React Flow 连线：直角、贝塞尔或直线路径，方向箭头、流量动画、按状态着色、胶囊标签。
- * 连线对象上的 `style`、`markerStart`、`markerEnd`、`interactionWidth` 会透传给路径。
+ * React Flow edge registered as `topologyEdge`: step, bezier or straight path, direction arrows, traffic animation, status coloring, pill label.
+ * `style`, `markerStart`, `markerEnd` and `interactionWidth` on the edge object pass through to the path.
  */
 export const TopologyEdge = React.memo(function TopologyEdge({
   id,

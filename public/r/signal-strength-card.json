@@ -2,8 +2,8 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "signal-strength-card",
   "type": "registry:component",
-  "title": "S23 信号强度 (SignalStrengthCard)",
-  "description": "信号强度（S23 · 尺寸 S）— SSID · 4 格信号柱 · 延迟",
+  "title": "S23 Signal Strength (SignalStrengthCard)",
+  "description": "Signal Strength (S23 · size S) — SSID · 4-bar signal indicator · latency",
   "dependencies": [
     "@phosphor-icons/react",
     "cn"

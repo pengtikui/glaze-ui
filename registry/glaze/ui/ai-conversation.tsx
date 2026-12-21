@@ -17,7 +17,7 @@ import type { Hue } from '@/lib/tokens'
 import { PRESS_CLASS } from '@/lib/motion'
 
 export interface AiConversationProps extends React.ComponentProps<'div'> {
-  /** 用户停在底部附近时，内容更新后自动滚到底 */
+  /** Scrolls to the bottom when content updates while the user is near the bottom */
   autoScroll?: boolean
 }
 
@@ -124,7 +124,7 @@ export function AiConversationContent({ className, ...props }: React.ComponentPr
   )
 }
 
-/** 对话流内的上下文压缩或阶段分隔线。 */
+/** Context compaction or phase divider within the conversation. */
 export function AiConversationDivider({
   className,
   children,
@@ -146,7 +146,7 @@ export function AiConversationDivider({
 }
 
 export interface AiConversationScrollButtonProps extends React.ComponentProps<'button'> {
-  /** 不论滚动位置都显示 */
+  /** Shown regardless of scroll position */
   forceVisible?: boolean
 }
 
@@ -192,7 +192,7 @@ export type AiMessageRole = 'user' | 'assistant' | 'system'
 const AiMessageContext = React.createContext<AiMessageRole>('assistant')
 
 export interface AiMessageProps extends React.ComponentProps<'div'> {
-  /** 发送者；AiMessageAvatar、AiMessageContent 按它取默认样式 */
+  /** Sender; AiMessageAvatar and AiMessageContent pick their default styles from it */
   from: AiMessageRole
 }
 
@@ -216,7 +216,7 @@ export function AiMessage({ from, className, ...props }: AiMessageProps) {
 
 export interface AiMessageAvatarProps extends React.ComponentProps<'div'> {
   hue?: Hue
-  /** 显示前两个字；也作为读屏名称 */
+  /** Shows the first two characters; also used as the accessible name */
   label?: string
   icon?: React.ReactNode
 }
@@ -249,7 +249,7 @@ export function AiMessageAvatar({ hue, label, icon, className, ...props }: AiMes
 }
 
 export interface AiMessageContentProps extends React.ComponentProps<'div'> {
-  /** 默认用户消息为 bubble，其余为 flat */
+  /** bubble for user messages by default, flat for the rest */
   variant?: 'flat' | 'bubble' | 'tinted'
   hue?: Hue
 }
@@ -281,7 +281,7 @@ export function AiMessageContent({
   )
 }
 
-/** 划词引用回复时附带在消息顶部的原文摘录。 */
+/** Quoted excerpt shown at the top of the message when replying to a text selection. */
 export function AiMessageQuote({ className, children, ...props }: React.ComponentProps<'blockquote'>) {
   const from = React.useContext(AiMessageContext)
   return (
@@ -303,7 +303,7 @@ export function AiMessageQuote({ className, children, ...props }: React.Componen
 }
 
 export interface AiMessageActionsProps extends React.ComponentProps<'div'> {
-  /** 关掉后只在悬停消息时显示 */
+  /** When off, shown only while hovering the message */
   alwaysVisible?: boolean
 }
 
@@ -326,7 +326,7 @@ export function AiMessageActions({
 }
 
 export interface AiMessageActionProps extends React.ComponentProps<'button'> {
-  /** 悬停提示和读屏名称 */
+  /** Tooltip and accessible name */
   label: string
   active?: boolean
 }
@@ -358,13 +358,13 @@ export function AiMessageAction({
 }
 
 export interface AiMessageQuickToolbarProps extends AiMessageActionsProps {
-  /** 传了才显示复制按钮 */
+  /** Copy button is shown only when passed */
   textToCopy?: string
   onRegenerate?: () => void
   onFeedback?: (value: 'up' | 'down' | null) => void
 }
 
-/** 复制、重试、点赞点踩的常用组合；要换按钮就用 AiMessageActions + AiMessageAction。 */
+/** Common set of copy, retry, thumbs up and thumbs down; to change buttons use AiMessageActions + AiMessageAction. */
 export function AiMessageQuickToolbar({
   textToCopy,
   onRegenerate,
@@ -416,7 +416,7 @@ export function AiMessageQuickToolbar({
 }
 
 export interface AiMessageBranchProps extends Omit<React.ComponentProps<'div'>, 'onChange'> {
-  /** 当前版本，从 1 开始 */
+  /** Current version, starting from 1 */
   current: number
   total: number
   onChange: (nextIndex: number) => void
@@ -464,7 +464,7 @@ export function AiMessageBranch({
   )
 }
 
-/** 流式回答期间待发送的后续提问队列容器。 */
+/** Container for the queue of follow-up prompts waiting to be sent while an answer streams. */
 export function AiQueuedMessages({ className, ...props }: React.ComponentProps<'div'>) {
   return (
     <div

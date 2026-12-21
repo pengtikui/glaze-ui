@@ -2,8 +2,8 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "ai-model-eval-card",
   "type": "registry:component",
-  "title": "F14 模型评测 (AiModelEvalCard)",
-  "description": "模型评测（F14 · 尺寸 F）— 延迟/吞吐/推理得分对比 · 一键切换主路由",
+  "title": "F14 Model Evaluation (AiModelEvalCard)",
+  "description": "Model Evaluation (F14 · size F) — Latency, throughput, and reasoning score table · one-click primary route switch",
   "dependencies": [
     "@phosphor-icons/react",
     "cn"

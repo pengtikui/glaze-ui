@@ -16,17 +16,17 @@ import { Tile, type CardTileProps } from '@/components/ui/tile'
 import type { TileTone } from '@/lib/tokens'
 
 export interface AiApprovalCardProps extends CardTileProps {
-  /** 审批标题 */
+  /** Approval title */
   title: string
-  /** 审批内容说明 */
+  /** Description of what is being approved */
   description: string
-  /** 待执行命令或代码预览 */
+  /** Preview of the command or code to run */
   command?: string
-  /** 风险等级 */
+  /** Risk level */
   risk?: AiConfirmationRisk
-  /** 默认审批状态 */
+  /** Default approval state */
   defaultState?: AiConfirmationState
-  /** 审批决定回调 */
+  /** Called with the approval decision */
   onDecision?: (decision: 'approved' | 'rejected') => void
 }
 

@@ -7,21 +7,21 @@ import { HUE_PALETTES, type Hue } from '@/lib/tokens'
 export type RatingSize = 'sm' | 'md' | 'lg'
 
 export interface RatingProps extends Omit<React.ComponentProps<'div'>, 'defaultValue' | 'onChange'> {
-  /** 当前分值（受控） */
+  /** Current score (controlled) */
   value?: number
-  /** 默认分值（非受控） */
+  /** Default score (uncontrolled) */
   defaultValue?: number
-  /** 分值变化回调 */
+  /** Called when the score changes */
   onValueChange?: (value: number) => void
-  /** 总星数 */
+  /** Total number of stars */
   max?: number
-  /** 允许多选半星（0.5 步长） */
+  /** Allows half stars (0.5 step) */
   allowHalf?: boolean
-  /** 只读展示模式 */
+  /** Read-only display mode */
   readOnly?: boolean
-  /** 禁用交互 */
+  /** Disables interaction */
   disabled?: boolean
-  /** 星标颜色 */
+  /** Star color */
   hue?: Hue
   size?: RatingSize
 }

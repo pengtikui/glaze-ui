@@ -1,6 +1,6 @@
-# Timeline (时间轴)
+# Timeline
 
-> 按时间顺序排列的垂直事件轴。
+> Vertical chronological event list.
 
 ## Installation (shadcn CLI)
 
@@ -16,12 +16,12 @@ npx shadcn@latest add @glaze/timeline
 
 ## When to Use & Alternatives
 
-- 按时间顺序记录已发生的事件流：物流轨迹、发布记录、工单动态、审计流
+- Chronological feeds of past events: shipping updates, release history, ticket activity, or audit logs
 
 | Alternative | When to Choose It Instead |
 | --- | --- |
-| [Stepper (步骤条)](/llms/components/stepper.md) | 引导用户按顺序完成待办步骤（向导、结账、导入流程） |
-| [AiTraceWaterfall (AI 执行瀑布流)](/llms/components/ai-trace-waterfall.md) | 需要按毫秒级时间轴和耗时条展示嵌套 Span 调用链 |
+| [Stepper](/llms/components/stepper.md) | Guiding users sequentially through upcoming steps (wizards, checkout, imports) |
+| [AiTraceWaterfall](/llms/components/ai-trace-waterfall.md) | Millisecond timeline bars for nested execution spans |
 
 ## API Reference
 
@@ -37,7 +37,7 @@ Extends: `React.ComponentProps<'li'>`
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
-| `status?` | `Status` | `'normal'` | 语义状态，传给默认圆点颜色 |
+| `status?` | `Status` | `'normal'` | Semantic status, passed to the default dot color |
 
 ### TimelineConnector
 
@@ -51,8 +51,8 @@ Extends: `React.ComponentProps<'span'>`
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
-| `status?` | `Status` | — | 覆盖父级 TimelineItem 的语义状态 |
-| `color?` | `string` | — | 覆盖圆点颜色（CSS 颜色或变量） |
+| `status?` | `Status` | — | Overrides the semantic status of the parent TimelineItem |
+| `color?` | `string` | — | Overrides the dot color (CSS color or variable) |
 
 ### TimelineContent
 
@@ -82,7 +82,7 @@ Inherits standard Base UI / HTML element props.
 
 | Attribute | Description |
 | --- | --- |
-| `data-status` | 节点状态（normal | warning | error | info | disabled） |
+| `data-status` | Event node status (normal | warning | error | info | disabled) |
 
 ## Source Code
 
@@ -106,7 +106,7 @@ export function Timeline({ className, ...props }: TimelineProps) {
 }
 
 export interface TimelineItemProps extends React.ComponentProps<'li'> {
-  /** 语义状态，传给默认圆点颜色 */
+  /** Semantic status, passed to the default dot color */
   status?: Status
 }
 
@@ -149,9 +149,9 @@ export function TimelineConnector({ className, style, ...props }: React.Componen
 }
 
 export interface TimelineDotProps extends React.ComponentProps<'span'> {
-  /** 覆盖父级 TimelineItem 的语义状态 */
+  /** Overrides the semantic status of the parent TimelineItem */
   status?: Status
-  /** 覆盖圆点颜色（CSS 颜色或变量） */
+  /** Overrides the dot color (CSS color or variable) */
   color?: string
 }
 

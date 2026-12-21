@@ -7,12 +7,12 @@ import { HUE_PALETTES, type Hue } from '@/lib/tokens'
 
 export interface AiReasoningProps
   extends Omit<React.ComponentProps<typeof BaseCollapsible.Root>, 'onOpenChange'> {
-  /** 模型正在输出思考内容 */
+  /** The model is streaming its reasoning */
   isStreaming?: boolean
-  /** 思考用时（秒）；流式期间不传时自动实时计时 */
+  /** Thinking time (seconds); counted live during streaming when omitted */
   duration?: number
   onOpenChange?: (open: boolean) => void
-  /** 开始输出时展开，结束后收起 */
+  /** Opens when output starts, closes when it ends */
   autoCollapse?: boolean
   hue?: Hue
 }
@@ -119,7 +119,7 @@ export function AiReasoning({
   )
 }
 
-/** 默认显示「思考中…」或用时；传 children 换成自己的文字。 */
+/** Shows a Chinese "Thinking…" label or the elapsed time by default; pass children to use your own text. */
 export function AiReasoningTrigger({
   className,
   children,
@@ -176,7 +176,7 @@ export function AiReasoningTrigger({
   )
 }
 
-/** 流式推理期间的操作按钮（如「立即回答」打断深度思考）。 */
+/** Action buttons during streamed reasoning (e.g. "Answer now" to cut deep thinking short). */
 export function AiReasoningAction({
   className,
   children = '立即回答',

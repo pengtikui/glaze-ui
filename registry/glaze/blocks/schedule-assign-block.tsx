@@ -10,47 +10,47 @@ import { useToast } from '@/components/ui/toast'
 import type { Hue } from '@/lib/tokens'
 
 export interface ScheduleMember {
-  /** 成员唯一标识 */
+  /** Unique member ID */
   id: string
-  /** 成员姓名 */
+  /** Member name */
   name: string
-  /** 头像缩写 */
+  /** Avatar initials */
   initials: string
-  /** 岗位或角色 */
+  /** Job title or role */
   role: string
-  /** 头像色系 */
+  /** Avatar hue */
   hue: Hue
 }
 
 export interface ScheduleShift {
-  /** 班次标识 */
+  /** Shift ID */
   id: string
-  /** 班次名称 */
+  /** Shift name */
   label: string
-  /** 班次时段 */
+  /** Shift hours */
   time: string
 }
 
-/** 按槽位 ID（`<日期索引>-<班次 ID>`）索引的成员 ID 列表 */
+/** Member ID lists keyed by slot ID (`<day index>-<shift ID>`) */
 export type ScheduleAssignments = Record<string, string[]>
 
 export interface ScheduleAssignBlockProps
   extends Omit<React.ComponentProps<'section'>, 'title' | 'onSelect' | 'onSubmit' | 'onChange'> {
-  /** 区块标题 */
+  /** Block title */
   title?: string
-  /** 副标题 */
+  /** Subtitle */
   subtitle?: string
-  /** 可排班成员列表 */
+  /** Members available for scheduling */
   members?: ScheduleMember[]
-  /** 排班日期列标题 */
+  /** Date column headers */
   days?: string[]
-  /** 每日班次定义 */
+  /** Daily shift definitions */
   shifts?: ScheduleShift[]
-  /** 初始排班结果 */
+  /** Initial assignments */
   defaultAssignments?: ScheduleAssignments
-  /** 单个班次最多可安排的人数 */
+  /** Maximum members per shift */
   slotCapacity?: number
-  /** 排班变更时触发 */
+  /** Called when the schedule changes */
   onAssignmentsChange?: (assignments: ScheduleAssignments) => void
 }
 

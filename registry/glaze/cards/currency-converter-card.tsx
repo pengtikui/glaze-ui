@@ -36,7 +36,7 @@ export interface CurrencyConverterCardProps extends CardTileProps {
   /** Initial target currency code. */
   defaultTo: string
   defaultAmount?: number
-  /** Quote timestamp caption (e.g. `14:32 更新`). */
+  /** Quote timestamp caption (e.g. `Updated 14:32`). */
   updatedAt?: string
   /** Fired whenever the amount or either currency changes. */
   onChange?: (state: CurrencyConverterState) => void

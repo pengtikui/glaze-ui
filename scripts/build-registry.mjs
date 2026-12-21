@@ -19,11 +19,27 @@ import { COMPONENT_GUIDANCE_EN, SELECTION_GROUPS_EN, RUNTIME_CONTRACTS_EN } from
 const require = createRequire(import.meta.url)
 const ts = require('../node_modules/typescript')
 
+// Everything AI agents read (registry.json, public/r/*.json, llms*) is English. Chinese copy only
+// feeds the docs site; English comes from scripts/i18n/*.mjs and the (English) source comments.
+const CJK = /[\u3000-\u303f\u3400-\u4dbf\u4e00-\u9fff\uff00-\uffef]/
+function en(value, where) {
+  if (typeof value !== 'string' || !value.trim()) throw new Error(`Missing English text for ${where}`)
+  if (CJK.test(value)) throw new Error(`English text for ${where} contains Chinese: ${value}`)
+  return value
+}
+const enList = (list, where) => list.map((v, i) => en(v, `${where}[${i}]`))
+const kebabWords = (name) => name.replace(/-/g, ' ').replace(/^./, (c) => c.toUpperCase())
+
 const ROOT = path.resolve(new URL('..', import.meta.url).pathname)
 const REG_ROOT = path.join(ROOT, 'registry/glaze')
 const PUBLIC_R_DIR = path.join(ROOT, 'public/r')
 const PUBLIC_LLMS_DIR = path.join(ROOT, 'public/llms')
 const GENERATED_DIR = path.join(ROOT, 'src/docs/generated')
+
+// Chinese prop descriptions for the zh docs pages, keyed by the English JSDoc text.
+const API_ZH_PATH = path.join(ROOT, 'scripts/i18n/api-zh.json')
+const API_ZH = fs.existsSync(API_ZH_PATH) ? JSON.parse(fs.readFileSync(API_ZH_PATH, 'utf8')) : {}
+const withZh = (prop) => (prop.description && API_ZH[prop.description] ? { ...prop, descriptionZh: API_ZH[prop.description] } : prop)
 
 const REGISTRY_HOMEPAGE = SITE_META.homepage.replace(/\/$/, '')
 const REGISTRY_BASE_URL = SITE_META.registryBaseUrl.replace(/\/$/, '')
@@ -499,7 +515,7 @@ addRegistryItem(
     type: 'registry:style',
     title: 'Glaze Design System Style',
     description:
-      '基础样式：颜色变量（浅色 / 暗色）、Tailwind v4 主题、4 列栅格和浮层动效。',
+      'Base styles: color variables (light / dark), Tailwind v4 theme, 4-column grid and popup motion.',
     dependencies: ['cn', '@phosphor-icons/react'],
     registryDependencies: [depRef('tokens'), depRef('motion')],
     categories: ['core'],
@@ -518,7 +534,7 @@ addRegistryItem(
     type: 'registry:item',
     title: 'Glaze Typeset',
     description:
-      '给 Markdown、富文本和 AI 回答用的排版样式：外层加 .typeset 即可，另有 docs / chat / reading / compact 四个预设。',
+      'Typography for Markdown, rich text and AI answers: wrap content in .typeset; presets docs / chat / reading / compact.',
     registryDependencies: [depRef('style')],
     categories: ['core'],
     files: [{ path: typesetCssPath, type: 'registry:file', target: 'src/styles/typeset.css' }],
@@ -533,7 +549,7 @@ addRegistryItem(
     name: 'tokens',
     type: 'registry:lib',
     title: 'Glaze Design Tokens',
-    description: '颜色与设计变量：9 种柔彩色 × 6 级深浅、4 种深色卡片、中性色、5 种状态色和图表配色。',
+    description: 'Color and design tokens: 9 pastel hues × 6 shades, 4 dark card tones, neutrals, 5 status colors and chart palettes.',
     categories: ['core'],
     files: [{ path: tokensPath, type: 'registry:lib', target: 'lib/tokens.ts' }],
   },
@@ -547,7 +563,7 @@ addRegistryItem(
     name: 'motion',
     type: 'registry:lib',
     title: 'Glaze Motion & Surface Presets',
-    description: '动效时长与缓动曲线、PRESS_CLASS 按压效果和浮层触发器上下文。',
+    description: 'Motion durations and easing curves, the PRESS_CLASS press effect and the popup trigger context.',
     dependencies: ['motion'],
     categories: ['core'],
     files: [{ path: motionPath, type: 'registry:lib', target: 'lib/motion.ts' }],
@@ -563,7 +579,7 @@ addRegistryItem(
     type: 'registry:lib',
     title: 'Glaze Theme Controller',
     description:
-      '浅色 / 暗色 / 跟随系统的主题控制：useTheme、防闪烁脚本 THEME_INIT_SCRIPT 和跨标签页同步。',
+      'Light / dark / system theme control: useTheme, the THEME_INIT_SCRIPT anti-flash script and cross-tab sync.',
     registryDependencies: [depRef('style')],
     categories: ['core'],
     files: [{ path: themeLibPath, type: 'registry:lib', target: 'lib/theme.ts' }],
@@ -578,7 +594,7 @@ addRegistryItem(
     name: 'topology',
     type: 'registry:lib',
     title: 'Glaze Topology Data, ELK Layout & Trace Utils',
-    description: '拓扑图的数据模型、路径追踪、分组折叠、故障影响和自动布局。',
+    description: 'Topology data model, path tracing, group collapsing, failure impact and auto layout.',
     dependencies: ['@xyflow/react', 'elkjs'],
     registryDependencies: [depRef('tokens')],
     categories: ['topology'],
@@ -594,7 +610,7 @@ addRegistryItem(
     name: 'social-icons',
     type: 'registry:lib',
     title: 'Glaze Official Simple Icons SVG Paths',
-    description: '70 个社交、设计、开发和影音平台的官方图标路径与品牌色（来自 simple-icons）。',
+    description: 'Official icon paths and brand colors for 70 social, design, developer and media platforms (from simple-icons).',
     categories: ['social'],
     files: [{ path: socialIconsLibPath, type: 'registry:lib', target: 'lib/social-icons.ts' }],
   },
@@ -608,7 +624,7 @@ addRegistryItem(
     name: 'social',
     type: 'registry:lib',
     title: 'Glaze Social Platforms Registry',
-    description: '86 个社交、内容、开源、设计和音视频平台的图标与预设数据。',
+    description: 'Icons and presets for 86 social, content, open-source, design and media platforms.',
     dependencies: ['cn', '@phosphor-icons/react'],
     registryDependencies: [depRef('tokens'), depRef('social-icons')],
     categories: ['social'],
@@ -624,7 +640,7 @@ addRegistryItem(
     name: 'finance',
     type: 'registry:lib',
     title: 'Glaze Finance & Market Helpers',
-    description: '金融卡片通用的涨跌配色、分时序列重基准与百分比格式化工具。',
+    description: 'Shared finance helpers: up/down colors, intraday series rebasing and percentage formatting.',
     registryDependencies: [depRef('tokens')],
     categories: ['finance'],
     files: [{ path: financeLibPath, type: 'registry:lib', target: 'lib/finance.ts' }],
@@ -639,7 +655,7 @@ addRegistryItem(
     name: 'glaze-icon',
     type: 'registry:lib',
     title: 'Glaze Icon Runtime',
-    description: '釉面图标的渲染器：GlazeIcon 与 createGlazeIcon，颜色跟随 9 种柔彩色和明暗主题。',
+    description: 'Glaze Icons renderer: GlazeIcon and createGlazeIcon, colored by the 9 pastel hues and the light / dark theme.',
     dependencies: ['cn'],
     registryDependencies: analyzeFileDependencies(glazeIconLibContent, 'glaze-icon').registryDependencies,
     categories: ['icons'],
@@ -658,8 +674,8 @@ for (const icon of glazeIconsData.icons) {
     {
       name: `icon-${icon.name}`,
       type: 'registry:component',
-      title: `${icon.exportName} (${icon.zh})`,
-      description: `${icon.zh}图标，${glazeIconCategories[icon.category]?.cn ?? icon.category}。`,
+      title: icon.exportName,
+      description: `${kebabWords(icon.name)} icon (${en(glazeIconCategories[icon.category]?.en, `icon category ${icon.category}`)}).`,
       registryDependencies: [depRef('glaze-icon')],
       categories: ['icons', icon.category],
       files: [{ path: relPath, type: 'registry:component', target: `components/icons/${icon.name}.tsx` }],
@@ -751,14 +767,16 @@ for (const meta of COMPONENTS_CATALOG) {
   const absPath = path.join(ROOT, relPath)
   const content = fs.readFileSync(absPath, 'utf8')
   const deps = analyzeFileDependencies(content, meta.slug)
-  const api = extractApiInfo(absPath)
+  const rawApi = extractApiInfo(absPath)
+  const api = { ...rawApi, sections: rawApi.sections.map((sec) => ({ ...sec, props: sec.props.map(withZh) })) }
+  const compEn = COMPONENTS_EN[meta.slug]
 
   addRegistryItem(
     {
       name: meta.slug,
       type: 'registry:ui',
-      title: `${meta.title} (${meta.cnTitle})`,
-      description: meta.description,
+      title: meta.title,
+      description: en(compEn?.description, `COMPONENTS_EN.${meta.slug}.description`),
       dependencies: deps.dependencies,
       registryDependencies: deps.registryDependencies,
       categories: [meta.category],
@@ -767,7 +785,6 @@ for (const meta of COMPONENTS_CATALOG) {
     new Map([[relPath, content]]),
   )
 
-  const compEn = COMPONENTS_EN[meta.slug]
   componentsApiMap[meta.slug] = {
     ...meta,
     ...(compEn?.description ? { descriptionEn: compEn.description } : {}),
@@ -798,13 +815,16 @@ for (const [code, componentName, cnName, slots, domain] of CARDS_CATALOG_RAW) {
   const content = fs.readFileSync(absPath, 'utf8')
   const deps = analyzeFileDependencies(content, slug)
   const api = extractApiInfo(absPath)
+  const cardEn = CARDS_EN[componentName]
+  const cardEnName = en(cardEn?.enName, `CARDS_EN.${componentName}.enName`)
+  const cardEnSlots = en(cardEn?.slots, `CARDS_EN.${componentName}.slots`)
 
   addRegistryItem(
     {
       name: slug,
       type: 'registry:component',
-      title: `${code} ${cnName} (${componentName})`,
-      description: `${cnName}（${code} · 尺寸 ${size.toUpperCase()}）— ${slots}`,
+      title: `${code} ${cardEnName} (${componentName})`,
+      description: `${cardEnName} (${code} · size ${size.toUpperCase()}) — ${cardEnSlots}`,
       dependencies: deps.dependencies,
       registryDependencies: deps.registryDependencies,
       categories: ['cards', domain, `size-${size}`],
@@ -813,7 +833,6 @@ for (const [code, componentName, cnName, slots, domain] of CARDS_CATALOG_RAW) {
     new Map([[relPath, content]]),
   )
 
-  const cardEn = CARDS_EN[componentName]
   cardsApiList.push({
     code,
     slug,
@@ -848,8 +867,8 @@ for (const block of BLOCKS_CATALOG) {
     {
       name: block.slug,
       type: 'registry:block',
-      title: `${block.title} (${block.exportName})`,
-      description: block.description,
+      title: `${en(block.enTitle, `BLOCKS_CATALOG.${block.slug}.enTitle`)} (${block.exportName})`,
+      description: en(BLOCKS_EN[block.slug]?.description, `BLOCKS_EN.${block.slug}.description`),
       dependencies: deps.dependencies,
       registryDependencies: deps.registryDependencies,
       categories: ['blocks', block.category],
@@ -886,8 +905,8 @@ for (const page of PAGES_CATALOG) {
     {
       name: page.registryName,
       type: 'registry:block',
-      title: `Page ${page.index} · ${page.title}`,
-      description: page.description,
+      title: `Page ${page.index} · ${en(page.enTitle, `PAGES_CATALOG.${page.slug}.enTitle`)}`,
+      description: en(PAGES_EN[page.slug]?.description, `PAGES_EN.${page.slug}.description`),
       dependencies: deps.dependencies,
       registryDependencies: deps.registryDependencies,
       categories: ['pages', page.category],
@@ -947,11 +966,32 @@ fs.writeFileSync(
 // ============================================================================
 // GENERATE AI AGENT DOCS (public/llms.txt, public/llms-full.txt, public/llms/**)
 // ============================================================================
+// English view of a component's catalog data, guidance and data attributes (throws if missing)
+function componentEn(comp) {
+  const where = `component "${comp.slug}"`
+  const g = comp.guidance
+  return {
+    description: en(comp.descriptionEn, `${where} description`),
+    whenToUse: g?.whenToUse?.length ? enList(g.whenToUseEn ?? [], `${where} whenToUse`) : [],
+    alternatives: (g?.alternatives ?? []).map((alt) => ({ ...alt, when: en(alt.whenEn, `${where} alternative ${alt.slug}`) })),
+    keys: (g?.accessibility?.keys ?? []).map((kb) => ({ key: kb.key, desc: en(kb.descEn, `${where} key ${kb.key}`) })),
+    reducedMotion: g?.accessibility?.reducedMotion ? en(g.accessibility.reducedMotionEn, `${where} reducedMotion`) : '',
+    dataAttributes: (comp.dataAttributes ?? []).map((da) => ({ attr: da.attr, desc: en(da.descEn, `${where} ${da.attr}`) })),
+  }
+}
+
+// Prop descriptions come from JSDoc, which is English in registry sources
+function propDescEn(p, where) {
+  if (!p.description) return ''
+  return en(p.description, `${where} prop "${p.name}" JSDoc`)
+}
+
 function renderComponentMarkdown(comp) {
+  const E = componentEn(comp)
   const lines = []
-  lines.push(`# ${comp.title} (${comp.cnTitle})`)
+  lines.push(`# ${comp.title}`)
   lines.push('')
-  lines.push(`> ${comp.description}`)
+  lines.push(`> ${E.description}`)
   lines.push('')
   lines.push('## Installation (shadcn CLI)')
   lines.push('')
@@ -973,38 +1013,38 @@ function renderComponentMarkdown(comp) {
   }
   lines.push('')
 
-  if (comp.guidance?.whenToUse?.length || comp.guidance?.alternatives?.length) {
+  if (E.whenToUse.length || E.alternatives.length) {
     lines.push('## When to Use & Alternatives')
     lines.push('')
-    if (comp.guidance.whenToUse?.length) {
-      for (const item of comp.guidance.whenToUse) {
+    if (E.whenToUse.length) {
+      for (const item of E.whenToUse) {
         lines.push(`- ${item}`)
       }
       lines.push('')
     }
-    if (comp.guidance.alternatives?.length) {
+    if (E.alternatives.length) {
       lines.push('| Alternative | When to Choose It Instead |')
       lines.push('| --- | --- |')
-      for (const alt of comp.guidance.alternatives) {
-        lines.push(`| [${alt.title} (${alt.cnTitle})](/llms/components/${alt.slug}.md) | ${alt.when} |`)
+      for (const alt of E.alternatives) {
+        lines.push(`| [${alt.title}](/llms/components/${alt.slug}.md) | ${alt.when} |`)
       }
       lines.push('')
     }
   }
 
-  if (comp.guidance?.accessibility) {
+  if (E.keys.length || E.reducedMotion) {
     lines.push('## Keyboard & Reduced Motion')
     lines.push('')
-    if (comp.guidance.accessibility.keys?.length) {
+    if (E.keys.length) {
       lines.push('| Key | Action |')
       lines.push('| --- | --- |')
-      for (const kb of comp.guidance.accessibility.keys) {
+      for (const kb of E.keys) {
         lines.push(`| \`${kb.key}\` | ${kb.desc} |`)
       }
       lines.push('')
     }
-    if (comp.guidance.accessibility.reducedMotion) {
-      lines.push(`- **Reduced Motion**: ${comp.guidance.accessibility.reducedMotion}`)
+    if (E.reducedMotion) {
+      lines.push(`- **Reduced Motion**: ${E.reducedMotion}`)
       lines.push('')
     }
   }
@@ -1026,7 +1066,7 @@ function renderComponentMarkdown(comp) {
         const nameCell = `\`${p.name}${p.required ? '' : '?'}\``
         const typeCell = `\`${p.type.replace(/\|/g, '\\|')}\``
         const defCell = p.defaultValue ? `\`${p.defaultValue.replace(/\|/g, '\\|')}\`` : '—'
-        const descCell = p.description || '—'
+        const descCell = propDescEn(p, `${comp.slug}/${sec.name}`) || '—'
         lines.push(`| ${nameCell} | ${typeCell} | ${defCell} | ${descCell} |`)
       }
     } else {
@@ -1050,12 +1090,12 @@ function renderComponentMarkdown(comp) {
     }
   }
 
-  if (comp.dataAttributes?.length > 0) {
+  if (E.dataAttributes.length > 0) {
     lines.push('### Data Attributes (Base UI State)')
     lines.push('')
     lines.push('| Attribute | Description |')
     lines.push('| --- | --- |')
-    for (const da of comp.dataAttributes) {
+    for (const da of E.dataAttributes) {
       lines.push(`| \`${da.attr}\` | ${da.desc} |`)
     }
     lines.push('')
@@ -1241,10 +1281,11 @@ const foundationsMd = `# Glaze Design Foundations & Strict Rules for AI Agents
 - Rules live in \`@layer components\` with zero specificity, so utilities always win; spacing is \`margin-block-start\` only (safe while streaming). Typeset sets no max-width — size the container (e.g. \`max-w-[68ch]\`).
 
 ## Copy Rules (UI text you write with Glaze)
-- Do not explain the UI in the UI. No subtitle under a heading that says what the section is, what it supports, or how to operate it ("支持…", "可…", "拖拽…调整…"). Affordances (drag handles, segmented controls, placeholders, empty states) carry that.
-- Subtitles and descriptions hold data or state only ("5 人 · 2 位管理员", "2 秒前保存"). No data → no subtitle; leave optional \`subtitle\` / \`description\` props unset.
-- Use the plain everyday word, never an invented or literally translated term: 卡片 (not 瓷砖 / 格子), 字号、行高、间距 (not 节奏), 颜色 (not 色相), 通知 (not 3D 堆叠通知). Names are short nouns; buttons are 2–4 character actions ("登录", not "立即登录"); no mixed "管理员 Admin".
-- No self-praise or implementation trivia in user-facing text ("纯 CSS", "GPU 合成", "企业级", "开箱即用"). Sample data should look like a real product, not be about the component library itself.
+These apply in any UI language.
+- Do not explain the UI in the UI. No subtitle under a heading that says what the section is, what it supports, or how to operate it ("Supports…", "You can…", "Drag to…"). Affordances (drag handles, segmented controls, placeholders, empty states) carry that.
+- Subtitles and descriptions hold data or state only ("5 members · 2 admins", "Saved 2s ago"). No data → no subtitle; leave optional \`subtitle\` / \`description\` props unset.
+- Use the plain everyday word, never an invented or literally translated term ("card", not "tile" or "cell"; "font size, line height, spacing", not "rhythm"; "color", not "hue family"). Names are short nouns; buttons are short verbs ("Sign in", not "Sign in now"); do not mix two languages in one label.
+- No self-praise or implementation trivia in user-facing text ("pure CSS", "GPU-composited", "enterprise-grade", "out of the box"). Sample data should look like a real product, not be about the component library itself.
 
 ## Motion Rules (CSS-First, GPU-Composited)
 - NEVER use \`backdrop-blur\` on modal/drawer backdrops.
@@ -1318,14 +1359,16 @@ const selectionGuideLines = [
   '',
 ]
 for (const group of SELECTION_GROUPS) {
-  selectionGuideLines.push(`## ${group.enTitle} (${group.title})`)
+  selectionGuideLines.push(`## ${en(group.enTitle, `SELECTION_GROUPS.${group.id}.enTitle`)}`)
   selectionGuideLines.push('')
   selectionGuideLines.push('| Component | Best For | Avoid / Pick Instead |')
   selectionGuideLines.push('| --- | --- | --- |')
   for (const item of group.items) {
     const meta = componentCatalogBySlug.get(item.slug)
+    const itemEn = SELECTION_GROUPS_EN[group.id]?.items?.[item.slug]
+    const where = `SELECTION_GROUPS_EN.${group.id}.${item.slug}`
     selectionGuideLines.push(
-      `| [${meta.title} (${meta.cnTitle})](/llms/components/${item.slug}.md) | ${item.bestFor} | ${item.avoidWhen} |`,
+      `| [${meta.title}](/llms/components/${item.slug}.md) | ${en(itemEn?.bestFor, `${where}.bestFor`)} | ${en(itemEn?.avoidWhen, `${where}.avoidWhen`)} |`,
     )
   }
   selectionGuideLines.push('')
@@ -1335,9 +1378,11 @@ selectionGuideLines.push(
   '',
   '| Surface | Keyboard Interaction | Reduced Motion & Live Region |',
   '| --- | --- | --- |',
-  ...RUNTIME_CONTRACTS.map(
-    (c) => `| ${c.enSurface} | ${c.enKeyboard} | ${c.enReducedMotion} |`,
-  ),
+  ...RUNTIME_CONTRACTS.map((c) => {
+    const cEn = RUNTIME_CONTRACTS_EN[c.id]
+    const where = `RUNTIME_CONTRACTS_EN.${c.id}`
+    return `| ${en(cEn?.surface ?? c.enSurface, `${where}.surface`)} | ${en(cEn?.keyboard ?? c.enKeyboard, `${where}.keyboard`)} | ${en(cEn?.reducedMotion ?? c.enReducedMotion, `${where}.reducedMotion`)} |`
+  }),
   '',
 )
 const selectionGuideMd = selectionGuideLines.join('\n')
@@ -1354,7 +1399,7 @@ const cardsMdLines = [
 ]
 for (const c of cardsApiList) {
   cardsMdLines.push(
-    `| ${c.code} | \`${c.componentName}\` | \`@glaze/${c.slug}\` | ${c.size.toUpperCase()} | ${c.domain} | ${c.cnName} — ${c.slots} |`,
+    `| ${c.code} | \`${c.componentName}\` | \`@glaze/${c.slug}\` | ${c.size.toUpperCase()} | ${c.domain} | ${c.enName} — ${c.slotsEn} |`,
   )
 }
 cardsMdLines.push('')
@@ -1371,7 +1416,7 @@ const blocksMdLines = [
 ]
 for (const b of blocksApiList) {
   blocksMdLines.push(
-    `| ${b.title} | \`${b.exportName}\` | ${b.category} | \`npx shadcn@latest add @glaze/${b.slug}\` | ${b.description} |`,
+    `| ${b.enTitle} | \`${b.exportName}\` | ${b.category} | \`npx shadcn@latest add @glaze/${b.slug}\` | ${b.descriptionEn} |`,
   )
 }
 blocksMdLines.push('')
@@ -1387,8 +1432,8 @@ const iconsMdLines = [
 for (const cat of glazeIconsData.categories) {
   const list = glazeIconsData.icons.filter((i) => i.category === cat.id)
   if (!list.length) continue
-  iconsMdLines.push(`## ${cat.en} (${cat.cn})`, '')
-  iconsMdLines.push(list.map((i) => `\`${i.name}\` ${i.zh}`).join(' · '), '')
+  iconsMdLines.push(`## ${cat.en}`, '')
+  iconsMdLines.push(list.map((i) => `\`${i.name}\``).join(' · '), '')
 }
 fs.writeFileSync(path.join(PUBLIC_LLMS_DIR, 'icons.md'), iconsMdLines.join('\n'), 'utf8')
 
@@ -1403,7 +1448,7 @@ const pagesMdLines = [
 ]
 for (const p of pagesApiList) {
   pagesMdLines.push(
-    `| ${p.index} | ${p.title} (\`${p.exportName}\`) | ${p.category} | \`/view/pages/${p.slug}\` | \`npx shadcn@latest add @glaze/${p.registryName}\` | ${p.description} |`,
+    `| ${p.index} | ${p.enTitle} (\`${p.exportName}\`) | ${p.category} | \`/view/pages/${p.slug}\` | \`npx shadcn@latest add @glaze/${p.registryName}\` | ${p.descriptionEn} |`,
   )
 }
 pagesMdLines.push('')
@@ -1411,9 +1456,9 @@ fs.writeFileSync(path.join(PUBLIC_LLMS_DIR, 'pages.md'), pagesMdLines.join('\n')
 
 // Write public/llms.txt (llmstxt.org standard)
 const llmsTxtLines = [
-  `# ${SITE_META.cnName} Design System`,
+  `# ${SITE_META.name} Design System`,
   '',
-  `> ${SITE_META.tagline}. ${COMPONENTS_CATALOG.length} single-file UI components, ${cardsApiList.length} specialized Bento cards, ${blocksApiList.length} reusable business blocks, and ${pagesApiList.length} full application pages published as a shadcn Registry.`,
+  `> ${en(SITE_META.taglineEn, 'SITE_META.taglineEn')}. ${COMPONENTS_CATALOG.length} single-file UI components, ${cardsApiList.length} specialized Bento cards, ${blocksApiList.length} reusable business blocks, and ${pagesApiList.length} full application pages published as a shadcn Registry.`,
   '',
   '## Quick CLI Reference',
   '',
@@ -1437,10 +1482,10 @@ const llmsTxtLines = [
 ]
 
 for (const cat of COMPONENT_CATEGORIES) {
-  llmsTxtLines.push(`## Components — ${cat.en} (${cat.title})`)
+  llmsTxtLines.push(`## Components — ${en(cat.en, `COMPONENT_CATEGORIES.${cat.id}.en`)}`)
   llmsTxtLines.push('')
   for (const c of COMPONENTS_CATALOG.filter((x) => x.category === cat.id)) {
-    llmsTxtLines.push(`- [${c.title} (${c.cnTitle})](/llms/components/${c.slug}.md): ${c.description}`)
+    llmsTxtLines.push(`- [${c.title}](/llms/components/${c.slug}.md): ${componentEn(componentsApiMap[c.slug]).description}`)
   }
   llmsTxtLines.push('')
 }
@@ -1448,7 +1493,7 @@ fs.writeFileSync(path.join(ROOT, 'public/llms.txt'), llmsTxtLines.join('\n'), 'u
 
 // Write public/llms-full.txt (complete single-file context for AI Agents)
 const llmsFullParts = [
-  `# ${SITE_META.cnName} — Complete AI Agent Reference (llms-full.txt)`,
+  `# ${SITE_META.name} — Complete AI Agent Reference (llms-full.txt)`,
   '',
   gettingStartedMd,
   '---',
@@ -1473,49 +1518,72 @@ const llmsFullParts = [
 ]
 for (const meta of COMPONENTS_CATALOG) {
   const comp = componentsApiMap[meta.slug]
+  const E = componentEn(comp)
   const lines = []
-  lines.push(`## ${comp.title} (${comp.cnTitle}) — \`@glaze/${comp.slug}\``)
+  lines.push(`## ${comp.title} — \`@glaze/${comp.slug}\``)
   lines.push('')
-  lines.push(`${comp.description}`)
+  lines.push(E.description)
   lines.push(`- Install: \`npx shadcn@latest add @glaze/${comp.slug}\``)
   lines.push(`- Import: \`import { ${comp.api.exportedComponents.join(', ') || comp.title} } from '@/components/ui/${comp.slug}'\``)
   if (comp.baseUiUrl) lines.push(`- Base UI: \`${comp.baseUiPackage}\` (${comp.baseUiUrl})`)
   if (comp.registryDependencies.length) {
     lines.push(`- Registry Deps: ${comp.registryDependencies.join(', ')}`)
   }
-  if (comp.guidance?.whenToUse?.length) {
-    lines.push(`- When to use: ${comp.guidance.whenToUse.join('；')}`)
+  if (E.whenToUse.length) {
+    lines.push(`- When to use: ${E.whenToUse.join('; ')}`)
   }
-  if (comp.guidance?.alternatives?.length) {
-    lines.push(
-      `- Alternatives: ${comp.guidance.alternatives.map((a) => `${a.title} (${a.when})`).join('；')}`,
-    )
+  if (E.alternatives.length) {
+    lines.push(`- Alternatives: ${E.alternatives.map((a) => `${a.title} (${a.when})`).join('; ')}`)
   }
-  if (comp.guidance?.accessibility?.keys?.length) {
-    lines.push(
-      `- Keys: ${comp.guidance.accessibility.keys.map((k) => `\`${k.key}\` ${k.desc}`).join(' · ')}`,
-    )
+  if (E.keys.length) {
+    lines.push(`- Keys: ${E.keys.map((k) => `\`${k.key}\` ${k.desc}`).join(' · ')}`)
   }
   for (const sec of comp.api.sections) {
     if (sec.props.length > 0) {
       lines.push(`\n**${sec.name} Props:**`)
       for (const p of sec.props) {
         const req = p.required ? ' (required)' : ''
-        const def = p.defaultValue ? ` = ${p.defaultValue}` : ''
-        const desc = p.description ? ` — ${p.description}` : ''
+        const def = p.defaultValue ? ` = \`${p.defaultValue.replace(/\s+/g, ' ')}\`` : ''
+        const descEn = propDescEn(p, `${comp.slug}/${sec.name}`)
+        const desc = descEn ? ` — ${descEn}` : ''
         lines.push(`- \`${p.name}: ${p.type}\`${def}${req}${desc}`)
       }
     }
   }
-  if (comp.dataAttributes?.length) {
-    lines.push(
-      `\n**Data Attributes:** ${comp.dataAttributes.map((d) => `\`${d.attr}\` (${d.desc})`).join(', ')}`,
-    )
+  if (E.dataAttributes.length) {
+    lines.push(`\n**Data Attributes:** ${E.dataAttributes.map((d) => `\`${d.attr}\` (${d.desc})`).join(', ')}`)
   }
   lines.push('')
   llmsFullParts.push(lines.join('\n'))
 }
 fs.writeFileSync(path.join(ROOT, 'public/llms-full.txt'), llmsFullParts.join('\n'), 'utf8')
+
+// Guard: AI-facing text must be English. Code (fenced blocks, inline code) may quote Chinese UI copy.
+{
+  const proseOf = (md) => md.replace(/```[\s\S]*?```/g, '').replace(/`[^`\n]*`/g, '')
+  const offenders = []
+  for (const item of registryItems) {
+    for (const field of ['title', 'description']) {
+      if (CJK.test(item[field] ?? '')) offenders.push(`registry item ${item.name}.${field}: ${item[field]}`)
+    }
+  }
+  const llmsFiles = [
+    path.join(ROOT, 'public/llms.txt'),
+    path.join(ROOT, 'public/llms-full.txt'),
+    ...fs.readdirSync(PUBLIC_LLMS_DIR).filter((f) => f.endsWith('.md')).map((f) => path.join(PUBLIC_LLMS_DIR, f)),
+    ...fs.readdirSync(path.join(PUBLIC_LLMS_DIR, 'components')).map((f) => path.join(PUBLIC_LLMS_DIR, 'components', f)),
+  ]
+  for (const file of llmsFiles) {
+    proseOf(fs.readFileSync(file, 'utf8'))
+      .split('\n')
+      .forEach((line, i) => {
+        if (CJK.test(line)) offenders.push(`${path.relative(ROOT, file)}:${i + 1}: ${line.trim().slice(0, 120)}`)
+      })
+  }
+  if (offenders.length) {
+    throw new Error(`Chinese text in AI-facing output (${offenders.length}):\n${offenders.slice(0, 40).join('\n')}`)
+  }
+}
 
 console.log(
   `Built shadcn registry: ${registryItems.length} items -> registry.json & public/r/*.json`,

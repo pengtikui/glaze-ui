@@ -33,7 +33,7 @@ export function PreviewCardTrigger({
   )
 }
 
-/** 预览面板，定位参数（`side`、`align`、`sideOffset`……）直接写在这里。 */
+/** Preview panel; positioning props (`side`, `align`, `sideOffset`, ...) go here directly. */
 export function PreviewCardContent({
   className,
   side = 'top',

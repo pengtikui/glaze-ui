@@ -2,8 +2,8 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "notification-digest-card",
   "type": "registry:component",
-  "title": "W23 消息摘要 (NotificationDigestCard)",
-  "description": "消息摘要（W23 · 尺寸 W）— 未读数 · 分类标签 · 最新预览",
+  "title": "W23 Notification Digest (NotificationDigestCard)",
+  "description": "Notification Digest (W23 · size W) — Unread count · category tags · latest preview",
   "dependencies": [
     "@phosphor-icons/react",
     "cn"

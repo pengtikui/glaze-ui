@@ -4,17 +4,17 @@ import { Tile, type CardTileProps } from '@/components/ui/tile'
 import { HUE_PALETTES, TILE_THEMES, type Hue } from '@/lib/tokens'
 
 export interface GroupedBarChartCardProps extends CardTileProps {
-  /** 卡片标题 */
+  /** Card title */
   title: string
-  /** 序列 A 图例名 */
+  /** Legend name of series A */
   legendA: string
-  /** 序列 B 图例名 */
+  /** Legend name of series B */
   legendB: string
-  /** 序列 A 色系 */
+  /** Hue of series A */
   hueA?: Hue
-  /** 序列 B 色系 */
+  /** Hue of series B */
   hueB?: Hue
-  /** 分组数据列表 */
+  /** Grouped data */
   groups: { label: string; a: number; b: number }[]
 }
 

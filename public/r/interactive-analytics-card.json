@@ -2,8 +2,8 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "interactive-analytics-card",
   "type": "registry:component",
-  "title": "F12 多视图趋势 (InteractiveAnalyticsCard)",
-  "description": "多视图趋势（F12 · 尺寸 F）— 面积/折线/柱状即时切换 · 3 KPI 摘要带",
+  "title": "F12 Multi-View Analytics (InteractiveAnalyticsCard)",
+  "description": "Multi-View Analytics (F12 · size F) — Instant area/line/bar switcher · 3-KPI summary strip",
   "dependencies": [
     "cn"
   ],

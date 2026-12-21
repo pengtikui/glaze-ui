@@ -10,40 +10,40 @@ export type LiveLogLevel = 'info' | 'warn' | 'error'
 export type LiveLogFilter = 'all' | LiveLogLevel
 
 export interface LiveLogEntry {
-  /** 日志唯一标识 */
+  /** Unique log ID */
   id: string
-  /** 时间戳（如 "14:22:08.412"） */
+  /** Timestamp (e.g. "14:22:08.412") */
   time: string
-  /** 日志级别 */
+  /** Log level */
   level: LiveLogLevel
-  /** 日志消息内容 */
+  /** Log message */
   message: string
-  /** 来源模块或服务名 */
+  /** Source module or service name */
   source?: string
 }
 
 export interface LiveLogCardProps extends CardTileProps {
-  /** 卡片标题 */
+  /** Card title */
   title?: string
-  /** 服务或实例名称 */
+  /** Service or instance name */
   service?: string
-  /** 日志条目列表 */
+  /** Log entries */
   entries: LiveLogEntry[]
-  /** 当前筛选级别（受控） */
+  /** Current level filter (controlled) */
   level?: LiveLogFilter
-  /** 默认筛选级别（非受控） */
+  /** Default level filter (uncontrolled) */
   defaultLevel?: LiveLogFilter
-  /** 筛选级别切换时触发 */
+  /** Called when the level filter changes */
   onLevelChange?: (level: LiveLogFilter) => void
-  /** 是否暂停输出（受控） */
+  /** Whether output is paused (controlled) */
   paused?: boolean
-  /** 默认是否暂停输出（非受控） */
+  /** Whether output is paused by default (uncontrolled) */
   defaultPaused?: boolean
-  /** 暂停或继续状态变化时触发 */
+  /** Called when output is paused or resumed */
   onPauseChange?: (paused: boolean) => void
-  /** 点击清空按钮时触发 */
+  /** Called when the clear button is clicked */
   onClear?: () => void
-  /** 卡片底色 */
+  /** Card background */
   tone?: TileTone
 }
 

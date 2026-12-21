@@ -8,27 +8,27 @@ import { SocialPlatformBadge, type SocialPlatformId } from '@/lib/social'
 import { alpha, SEMANTIC_TOKENS, TILE_THEMES, type Hue, type TileTone, glass } from '@/lib/tokens'
 
 export interface SocialNewsletterCardProps extends CardTileProps {
-  /** 平台预设（默认 newsletter，也支持 substack / wechat-mp / medium / rss） */
+  /** Platform preset (default newsletter; also substack / wechat-mp / medium / rss) */
   platform?: SocialPlatformId
-  /** 专栏 / 周刊标题 */
+  /** Newsletter or column title */
   title: string
-  /** 简短介绍 */
+  /** Short intro */
   description?: string
-  /** 订阅人数展示，如 18.4K 读者 */
+  /** Subscriber count text, e.g. 18.4K readers */
   subscribers: string
-  /** 更新频率，如 每周五发送 */
+  /** Publishing frequency, e.g. Every Friday */
   cadence?: string
-  /** 最新一期标签，如 第 42 期 */
+  /** Latest issue tag, e.g. Issue 42 */
   latestIssue?: string
-  /** 订阅读者头像组 */
+  /** Subscriber avatars */
   readerAvatars?: { label: string; hue: Hue; src?: string }[]
-  /** 输入框占位提示 */
+  /** Input placeholder */
   placeholder?: string
-  /** 按钮文案 */
+  /** Button text */
   submitLabel?: string
-  /** 提交邮箱回调 */
+  /** Called when an email is submitted */
   onSubscribe?: (email: string) => void
-  /** 卡片色调 */
+  /** Card tone */
   tone?: TileTone
 }
 

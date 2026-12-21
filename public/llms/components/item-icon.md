@@ -1,6 +1,6 @@
-# ItemIcon (小图标)
+# ItemIcon
 
-> 列表行和标题旁带底色的小图标。
+> Tinted icon badge for list rows and inline headings.
 
 ## Installation (shadcn CLI)
 
@@ -16,12 +16,12 @@ npx shadcn@latest add @glaze/item-icon
 
 ## When to Use & Alternatives
 
-- 列表行、设置项或卡片次级标题旁的 14–20px 小图标容器（配 Phosphor 图标）
+- 14–20px icon container for list rows, settings items, or secondary card titles (with Phosphor icons)
 
 | Alternative | When to Choose It Instead |
 | --- | --- |
-| [FeatureIcon (大图标)](/llms/components/feature-icon.md) | 24px 以上卡片主图标、功能入口或空状态（配 Glaze 釉面图标） |
-| [Avatar (头像)](/llms/components/avatar.md) | 展示人物头像或团队徽标 |
+| [FeatureIcon](/llms/components/feature-icon.md) | 24px+ primary card icons, feature entries, or empty states (with Glaze icons) |
+| [Avatar](/llms/components/avatar.md) | User portraits or team logos |
 
 ## API Reference
 
@@ -31,15 +31,15 @@ Extends: `React.ComponentProps<'span'>`
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
-| `hue?` | `Hue \| 'neutral'` | `'sky'` | 颜色；放在深色卡片上时自动改为半透明白底 |
-| `size?` | `'sm' \| 'md'` | `'md'` | 尺寸：sm 32px、md 40px（底托边长） |
-| `onTone?` | `TileTone` | — | 所在卡片底色；默认读取外层 <Tile> 的 tone |
+| `hue?` | `Hue \| 'neutral'` | `'sky'` | Color; switches to a translucent white background on dark cards |
+| `size?` | `'sm' \| 'md'` | `'md'` | Size: sm 32px, md 40px (backplate side) |
+| `onTone?` | `TileTone` | — | Background of the enclosing card; reads the tone of the outer <Tile> by default |
 
 ### Data Attributes (Base UI State)
 
 | Attribute | Description |
 | --- | --- |
-| `data-item-icon` | 标识 ItemIcon 根容器 |
+| `data-item-icon` | Marks the ItemIcon root container |
 
 ### CSS Variables
 
@@ -56,18 +56,18 @@ import { HUE_PALETTES, TILE_THEMES, type Hue, type TileTone, glass } from '@/lib
 import { useTileTheme } from '@/components/ui/tile'
 
 export interface ItemIconProps extends React.ComponentProps<'span'> {
-  /** 颜色；放在深色卡片上时自动改为半透明白底 */
+  /** Color; switches to a translucent white background on dark cards */
   hue?: Hue | 'neutral'
-  /** 尺寸：sm 32px、md 40px（底托边长） */
+  /** Size: sm 32px, md 40px (backplate side) */
   size?: 'sm' | 'md'
-  /** 所在卡片底色；默认读取外层 <Tile> 的 tone */
+  /** Background of the enclosing card; reads the tone of the outer <Tile> by default */
   onTone?: TileTone
 }
 
 /**
- * 列表行、标题旁的小图标底托，放 14–20px 的 Phosphor 图标或一两个字。
- * 默认圆角 14px，`className` 里写 `rounded-icon`、`rounded-full` 等可以改；
- * 卡片主图标、功能入口等大图标用 FeatureIcon。
+ * Small icon backplate for list rows and next to titles; holds a 14–20px Phosphor icon or one or two characters.
+ * 14px corner radius by default; change it with `rounded-icon`, `rounded-full` etc. in `className`.
+ * Use FeatureIcon for large icons such as card header icons and feature entries.
  */
 export function ItemIcon({
   hue = 'sky',

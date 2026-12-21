@@ -1,6 +1,6 @@
-# RadioGroup (单选框组)
+# RadioGroup
 
-> 一组单选项。
+> Group of mutually exclusive radio options.
 
 ## Installation (shadcn CLI)
 
@@ -16,20 +16,20 @@ npx shadcn@latest add @glaze/radio-group
 
 ## When to Use & Alternatives
 
-- 2–6 个互斥表单选项，希望全部平铺可见并可附带说明
+- 2–6 mutually exclusive form options that should remain visible with optional descriptions
 
 | Alternative | When to Choose It Instead |
 | --- | --- |
-| [Select (下拉选择)](/llms/components/select.md) | 选项超过 6 个，需要收进下拉列表节省空间 |
-| [SegmentedControl (分段选择)](/llms/components/segmented-control.md) | 工具栏或卡片头部的紧凑即时切换 |
-| [CheckboxGroup (复选框组)](/llms/components/checkbox-group.md) | 允许同时勾选多项 |
+| [Select](/llms/components/select.md) | More than 6 options that should collapse into a dropdown |
+| [SegmentedControl](/llms/components/segmented-control.md) | Compact instant switching in toolbars or card headers |
+| [CheckboxGroup](/llms/components/checkbox-group.md) | Allowing multiple options to be checked at once |
 
 ## Keyboard & Reduced Motion
 
 | Key | Action |
 | --- | --- |
-| `↑ / ↓ / ← / →` | 在组内切换单选项 |
-| `Space` | 选中当前聚焦项 |
+| `↑ / ↓ / ← / →` | Move between radio options in the group |
+| `Space` | Select the focused option |
 
 ## API Reference
 
@@ -43,7 +43,7 @@ Inherits standard Base UI / HTML element props.
 
 | Attribute | Description |
 | --- | --- |
-| `data-disabled` | 整组禁用状态 |
+| `data-disabled` | Present when the entire group is disabled |
 
 ## Source Code
 
@@ -52,7 +52,7 @@ import * as React from 'react'
 import { RadioGroup as BaseRadioGroup } from '@base-ui/react/radio-group'
 import { cn } from 'cn'
 
-/** 单选框组，里面放 Radio。 */
+/** Radio group containing Radios. */
 export function RadioGroup({
   className,
   ...props

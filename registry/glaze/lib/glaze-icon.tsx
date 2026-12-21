@@ -5,8 +5,8 @@ import type { Hue } from '@/lib/tokens'
 export type GlazeIconTone = 'back' | 'body' | 'deep' | 'paper' | 'glint'
 
 /**
- * 一层：[色调, 路径, 选项]。选项 w 线宽（描边层）、e 奇偶填充、s 叠釉面过渡、
- * k 在徽标空隙处挖空（1 用 knock，2 用更宽的 knockWide）
+ * One layer: [tone, path, options]. Options: w stroke width (stroke layer), e even-odd fill, s glaze gradient overlay,
+ * k knocks out the gap around the badge (1 uses knock, 2 uses the wider knockWide)
  */
 export type GlazeIconLayer =
   | [GlazeIconTone, string]
@@ -15,8 +15,8 @@ export type GlazeIconLayer =
 type MoveKey = 'x' | 'y' | 'r' | 's' | 'sx' | 'sy' | 'a' | 'w'
 
 /**
- * 一个部件的悬停动作。x、y 平移，r 旋转（度），s、sx、sy 缩放，a 不透明度，w 描边画出的比例；
- * 每个键是停留值或一组关键帧。o 是旋转和缩放的中心，rest 是静止姿态。
+ * Hover motion of one part. x, y translate, r rotate (degrees), s, sx, sy scale, a opacity, w drawn stroke ratio;
+ * each key is a hold value or a list of keyframes. o is the rotation and scale origin, rest is the resting pose.
  */
 export type GlazeIconMove = Partial<Record<MoveKey, number | readonly number[]>> & {
   o?: readonly [number, number]
@@ -24,47 +24,47 @@ export type GlazeIconMove = Partial<Record<MoveKey, number | readonly number[]>>
 }
 
 export interface GlazeIconMotion {
-  /** 层号（几层一起动写 '0,2'，整个图标写 'all'，只在动效里出现的部件写 'e0'）→ 动作 */
+  /** Layer index (several layers moving together: '0,2', the whole icon: 'all', parts that only appear in the motion: 'e0') → motion */
   moves: Record<string, GlazeIconMove>
-  /** 悬停动作的总时长，默认 480ms，每多一个关键帧加 110ms */
+  /** Total hover motion duration, 480ms by default plus 110ms per extra keyframe */
   ms?: number
-  /** 只在动效里出现的部件；at 是插到第几层之前 */
+  /** Parts that only appear in the motion; at is the layer index to insert before */
   extra?: { at: number; layer: GlazeIconLayer }[]
 }
 
 export interface GlazeIconData {
   name: string
-  /** 默认颜色（图标所属分类的颜色） */
+  /** Default color (the color of the icon's category) */
   hue: Hue
   layers: GlazeIconLayer[]
-  /** 徽标四周要挖掉的区域 */
+  /** Area knocked out around the badge */
   knock?: string
-  /** 细节、纸面和釉光要挖掉的区域，比 knock 宽一圈 */
+  /** Area knocked out for details, paper and glaze highlights; one ring wider than knock */
   knockWide?: string
-  /** 悬停动效 */
+  /** Hover motion */
   motion?: GlazeIconMotion
 }
 
 export type GlazeIconVariant = 'glaze' | 'flat' | 'mono'
 
-/** 动效触发方式：hover 悬停图标本身；parent 悬停外面一层元素（例如底托、按钮）；none 不播放 */
+/** Motion trigger: hover hovers the icon itself; parent hovers an outer element (e.g. backplate, button); none doesn't play */
 export type GlazeIconTrigger = 'hover' | 'parent' | 'none'
 
 export interface GlazeIconProps extends Omit<React.ComponentProps<'svg'>, 'color'> {
-  /** 9 种颜色之一，默认用图标所属分类的颜色 */
+  /** One of the 9 hues; defaults to the color of the icon's category */
   hue?: Hue
-  /** 边长，默认 24；16 及以下自动改成平涂 */
+  /** Side length, 24 by default; 16 and below switch to flat fill automatically */
   size?: number | string
   /**
-   * `glaze` 釉面（默认）；`flat` 只保留色调不加釉面；
-   * `mono` 单色，主体取当前文字颜色，用在实色底托上
+   * `glaze` glazed (default); `flat` keeps the tones without glaze;
+   * `mono` single color, body uses the current text color, for solid backplates
    */
   variant?: GlazeIconVariant
-  /** 无障碍标题；不传时图标 aria-hidden */
+  /** Accessible title; the icon is aria-hidden when omitted */
   title?: string
-  /** 悬停动效的触发方式，默认 `hover` */
+  /** Hover motion trigger, `hover` by default */
   trigger?: GlazeIconTrigger
-  /** 受控的动效状态：传了以后只跟随这个值，不再监听悬停 */
+  /** Controlled motion state: when passed, follows only this value and stops listening for hover */
   hover?: boolean
 }
 
@@ -75,7 +75,7 @@ export type GlazeIconComponent = ((props: GlazeIconProps) => React.JSX.Element) 
 
 const STEPS = [50, 100, 300, 500, 700, 900] as const
 
-/** 釉面过渡：顶部提亮、底部压暗，坐标按画布算，全图标共用一个光源 */
+/** Glaze gradient: lightens the top, darkens the bottom; coordinates are in canvas space, one light source for the whole icon */
 function SheenGradient({ id }: { id: string }) {
   return (
     <linearGradient id={id} gradientUnits="userSpaceOnUse" x1="0" y1="2" x2="0" y2="22">
@@ -87,7 +87,7 @@ function SheenGradient({ id }: { id: string }) {
   )
 }
 
-// ---------- 动效（与 glaze-icons/motion.mjs 的算法一致） ----------
+// ---------- Motion (same algorithm as glaze-icons/motion.mjs) ----------
 
 const DURATION = 480
 const STEP = 110
@@ -120,13 +120,13 @@ function bezier(x1: number, y1: number, x2: number, y2: number) {
     return sy(t)
   }
 }
-// 悬停时略过头再回弹，移开时直接退回
+// Overshoots slightly and springs back on hover; returns directly on leave
 const EASE = bezier(0.34, 1.56, 0.64, 1)
 const EASE_BACK = bezier(0.33, 1, 0.68, 1)
 const inOut = (t: number) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2)
 const restOf = (p: GlazeIconMove): Record<MoveKey, number> => ({ ...REST, ...p.rest })
 
-// 关键帧按时间均分；同一方向的连续几段连成一段，只在掉头或停住的地方减速
+// Keyframes are evenly spaced in time; consecutive segments in the same direction join into one, easing only where it turns or stops
 function track(from: number, v: number | readonly number[], q: number, ease: (t: number) => number) {
   const pts = [from, ...(typeof v === 'number' ? [v] : v)]
   const m = pts.length - 1
@@ -193,7 +193,7 @@ interface MotionController {
   destroy(): void
 }
 
-/** 在渲染好的 svg 上播放悬停动作：直接改属性，不触发 React 重渲染 */
+/** Plays the hover motion on the rendered svg: sets attributes directly without triggering a React re-render */
 function playMotion(svg: SVGSVGElement, motion: GlazeIconMotion): MotionController {
   const els = Object.entries(motion.moves).map(([key, p]) => ({
     p,
@@ -210,7 +210,7 @@ function playMotion(svg: SVGSVGElement, motion: GlazeIconMotion): MotionControll
       node.setAttribute('transform', a.transform)
       if (a.opacity !== undefined) node.setAttribute('opacity', String(a.opacity))
       if (a.dash !== undefined) {
-        // 还没画出的描边整条藏起来，否则圆头会留下一个点
+        // Hide strokes that haven't been drawn yet entirely, otherwise the round cap leaves a dot
         for (const path of node.querySelectorAll('path[pathLength]')) {
           path.setAttribute('stroke-dasharray', `${a.dash} 2`)
           path.setAttribute('stroke-opacity', a.dash < 0.01 ? '0' : '1')
@@ -254,7 +254,7 @@ function playMotion(svg: SVGSVGElement, motion: GlazeIconMotion): MotionControll
   }
 }
 
-/** 鼠标悬停、键盘聚焦时播放；触屏点一下播放一遍再退回 */
+/** Plays on mouse hover and keyboard focus; on touch, one tap plays it once and returns */
 function bindTrigger(target: Element, ctl: MotionController) {
   let count = 0
   let focused = false
@@ -301,9 +301,9 @@ function bindTrigger(target: Element, ctl: MotionController) {
 }
 
 /**
- * Glaze 釉面图标的渲染器。一般直接用 `@/components/icons/<名字>` 导出的组件，
- * 只有拿到图标数据（例如图标库的 JSON）时才用 `<GlazeIcon icon={data} />`。
- * 悬停时播放表现图标含义的动作；系统开启“减少动态效果”时直接切到停留姿态。
+ * Renderer for Glaze glazed icons. Usually use the components exported from `@/components/icons/<name>` directly;
+ * use `<GlazeIcon icon={data} />` only when you have raw icon data (e.g. icon library JSON).
+ * On hover it plays a motion that expresses the icon's meaning; when the system "reduce motion" setting is on, it jumps straight to the hold pose.
  */
 export function GlazeIcon({
   icon,
@@ -353,17 +353,17 @@ export function GlazeIcon({
   const vars: Record<string, string> = {}
   for (const step of STEPS) vars[`--gi-${step}`] = `var(--glaze-${color}-${step})`
 
-  // 动效用到的层：层号 → 动作
+  // Layers used by the motion: layer index → motion
   const moved = new Map<string, GlazeIconMove>()
   if (motion) for (const [key, p] of Object.entries(motion.moves)) for (const k of keysOf(key)) moved.set(k, p)
-  // 静止姿态：只有写了 rest 的部件需要初始属性（例如只在悬停时出现的部件）
+  // Resting pose: only parts with rest need initial attributes (e.g. parts that appear only on hover)
   const restAttrs = (p: GlazeIconMove) => {
     if (!p.rest) return {}
     const a = attrsOf(p, restOf(p))
     return { transform: a.transform, opacity: a.opacity }
   }
 
-  // 绘制顺序：原有的层，加上只在动效里出现的部件
+  // Draw order: the original layers plus parts that appear only in the motion
   const list: { key: string; layer: GlazeIconLayer }[] = icon.layers.map((layer, i) => ({
     key: String(i),
     layer,
@@ -403,7 +403,7 @@ export function GlazeIcon({
         </>
       )
     }
-    // 变换包在内层、徽标空隙的蒙版包在外层：部件移动时空隙留在原处
+    // Transforms wrap the inner group, the badge-gap mask wraps the outer one: the gap stays put while the part moves
     if (p) {
       shape = (
         <g data-l={key} {...restAttrs(p)}>
@@ -467,7 +467,7 @@ export function GlazeIcon({
   )
 }
 
-/** 把图标数据包成组件：`export const BellIcon = createGlazeIcon({...})` */
+/** Wraps icon data into a component: `export const BellIcon = createGlazeIcon({...})` */
 export function createGlazeIcon(icon: GlazeIconData): GlazeIconComponent {
   const Component = ((props: GlazeIconProps) => <GlazeIcon icon={icon} {...props} />) as GlazeIconComponent
   Component.icon = icon

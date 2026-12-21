@@ -2,8 +2,8 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "page-calendar-planner",
   "type": "registry:block",
-  "title": "Page 02 · 日程",
-  "description": "周视图日程、对外预约、班次排班与项目排期。",
+  "title": "Page 02 · Schedule & Booking Planner",
+  "description": "Weekly calendar, public booking page, shift roster, and project schedule.",
   "dependencies": [
     "@phosphor-icons/react",
     "date-fns"

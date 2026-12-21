@@ -49,7 +49,7 @@ export interface BarChartProps extends Omit<React.ComponentProps<'div'>, 'childr
   showYAxis?: boolean
   showTooltip?: boolean
   showLegend?: boolean
-  /** 点图例显示 / 隐藏序列 */
+  /** Click legend items to show / hide series */
   interactiveLegend?: boolean
   referenceLine?: { value: number; label?: string; color?: string }
   xTickFormatter?: (value: unknown) => string
@@ -59,7 +59,7 @@ export interface BarChartProps extends Omit<React.ComponentProps<'div'>, 'childr
   yAxisWidth?: number | 'auto'
   margin?: { top?: number; right?: number; bottom?: number; left?: number }
   animate?: boolean
-  /** 追加到 Recharts 图表里的元素，如 ReferenceArea、自定义的 ChartTooltip */
+  /** Elements appended inside the Recharts chart, e.g. ReferenceArea or a custom ChartTooltip */
   children?: React.ReactNode
 }
 

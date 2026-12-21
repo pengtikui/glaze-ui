@@ -11,21 +11,21 @@ import {
 } from '@/lib/tokens'
 
 export interface SparkMetricCardProps extends CardTileProps {
-  /** 指标名称 */
+  /** Metric name */
   label: string
-  /** 主数值 */
+  /** Main value */
   value: string | number
-  /** 数值单位 */
+  /** Value unit */
   unit?: string
-  /** 趋势序列（用于面积、折线或迷你柱微图） */
+  /** Trend series (for the area, line or mini bar sparkline) */
   points: number[]
-  /** 微图样式：area 面积图 / bar 迷你柱 / line 折线 */
+  /** Sparkline style: area / bar (mini bars) / line */
   variant?: 'area' | 'bar' | 'line'
-  /** 环比或变化标签，如 +12.4% */
+  /** Period-over-period or change tag, e.g. +12.4% */
   delta?: string
-  /** 变化标签语义状态 */
+  /** Semantic status of the change tag */
   deltaStatus?: Status
-  /** 微图强调色系（默认跟随卡片强调色） */
+  /** Sparkline accent hue (defaults to the card accent) */
   hue?: Hue
 }
 

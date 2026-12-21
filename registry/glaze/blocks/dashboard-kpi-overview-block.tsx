@@ -22,48 +22,48 @@ export type DashboardKpiRangeKey = '7d' | '30d' | '90d'
 
 export interface DashboardKpiOverviewBlockProps
   extends Omit<React.ComponentProps<'section'>, 'title' | 'onSelect' | 'onSubmit' | 'onChange'> {
-  /** 区块标题 */
+  /** Block title */
   title?: string
-  /** 副标题（统计口径或数据更新时间） */
+  /** Subtitle (metric basis or data update time) */
   subtitle?: string
-  /** 各时间窗口对应的指标数据 */
+  /** Metric data per time window */
   rangeData?: Record<DashboardKpiRangeKey, DashboardKpiRangeData>
-  /** 默认选中的时间窗口 */
+  /** Time window selected by default */
   defaultRange?: DashboardKpiRangeKey
-  /** 默认选中的日期区间 */
+  /** Date range selected by default */
   defaultDateRange?: DateRange
-  /** 切换时间窗口时触发 */
+  /** Called when the time window changes */
   onRangeChange?: (range: DashboardKpiRangeKey) => void
-  /** 修改日期区间时触发 */
+  /** Called when the date range changes */
   onDateRangeChange?: (range: DateRange | undefined) => void
-  /** 点击导出报表时触发 */
+  /** Called when the export report button is clicked */
   onExport?: (payload: { range: DashboardKpiRangeKey; dateRange?: DateRange }) => void
 }
 
 export interface DashboardKpiRangeData {
-  /** 集群状态主文案 */
+  /** Cluster status headline */
   statusText: string
-  /** 集群状态说明 */
+  /** Cluster status description */
   statusDesc: string
-  /** 经常性营收数值 */
+  /** Recurring revenue value */
   mrr: string
-  /** 经常性营收变化幅度 */
+  /** Recurring revenue change */
   mrrDelta: string
-  /** 经常性营收迷你趋势序列 */
+  /** Recurring revenue sparkline series */
   mrrPoints: number[]
-  /** 活跃团队数 */
+  /** Active team count */
   activeUsers: string
-  /** 吞吐量摘要 */
+  /** Throughput summary */
   throughputSummary: string
-  /** 吞吐量面积图序列 */
+  /** Throughput area chart series */
   throughputPoints: number[]
-  /** 吞吐量横轴标签 */
+  /** Throughput x-axis labels */
   axisLabels: string[]
-  /** 转化率（百分比数值） */
+  /** Conversion rate (percentage value) */
   conversionRate?: string
-  /** P99 延迟（毫秒数值） */
+  /** P99 latency (value in ms) */
   p99Latency?: string
-  /** NPS 评分 */
+  /** NPS score */
   npsScore?: string
 }
 

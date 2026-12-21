@@ -21,36 +21,36 @@ import { useToast } from '@/components/ui/toast'
 
 export interface AuthLoginBlockProps
   extends Omit<React.ComponentProps<'section'>, 'title' | 'onSelect' | 'onSubmit' | 'onChange'> {
-  /** 登录表单标题 */
+  /** Sign-in form title */
   title?: string
-  /** 左侧品牌副标题 */
+  /** Brand subtitle on the left */
   subtitle?: string
-  /** 左侧品牌名称 */
+  /** Brand name on the left */
   brandName?: string
-  /** 左侧品牌主标题 */
+  /** Brand headline on the left */
   headline?: string
-  /** 左侧状态标签文案 */
+  /** Status label text on the left */
   statusLabel?: string
-  /** 左侧品牌指标列表 */
+  /** Brand metrics on the left */
   highlights?: AuthLoginHighlight[]
-  /** 默认登录方式 */
+  /** Default sign-in method */
   defaultMode?: 'password' | 'otp'
-  /** 默认填入的邮箱地址 */
+  /** Email address prefilled by default */
   defaultEmail?: string
-  /** 登录提交成功回调 */
+  /** Called when sign-in submits successfully */
   onSuccess?: (payload: { mode: 'password' | 'otp'; email: string; remember: boolean }) => void
-  /** 点击获取验证码时触发 */
+  /** Called when the get verification code button is clicked */
   onSendOtp?: (email: string) => void
-  /** 点击忘记密码时触发 */
+  /** Called when forgot password is clicked */
   onForgotPassword?: (email: string) => void
-  /** 点击 Passkey 登录时触发 */
+  /** Called when Passkey sign-in is clicked */
   onPasskeyLogin?: () => void
 }
 
 export interface AuthLoginHighlight {
-  /** 指标名称 */
+  /** Metric name */
   label: string
-  /** 指标数值 */
+  /** Metric value */
   value: string
 }
 

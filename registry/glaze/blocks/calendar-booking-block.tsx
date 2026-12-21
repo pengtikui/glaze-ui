@@ -26,49 +26,49 @@ import { PRESS_CLASS } from '@/lib/motion'
 
 export interface CalendarBookingBlockProps
   extends Omit<React.ComponentProps<'section'>, 'title' | 'onSelect' | 'onSubmit' | 'onChange'> {
-  /** 预约卡片主标题（未传时使用 meetingTitle） */
+  /** Booking card title (falls back to meetingTitle when omitted) */
   title?: string
-  /** 副标题（附加日程状态或地点说明） */
+  /** Subtitle (extra schedule status or location) */
   subtitle?: string
-  /** 主讲人姓名 */
+  /** Host name */
   hostName?: string
-  /** 会议主题标题 */
+  /** Meeting topic title */
   meetingTitle?: string
-  /** 时长与会议形式标签 */
+  /** Duration and meeting format label */
   durationLabel?: string
-  /** 时区展示文案 */
+  /** Time zone display text */
   timezoneLabel?: string
-  /** 可预约时段列表 */
+  /** Available time slots */
   timeSlots?: string[]
-  /** 咨询主题选项列表 */
+  /** Consultation topic options */
   topics?: BookingTopicOption[]
-  /** 默认选中的预约日期 */
+  /** Booking date selected by default */
   defaultDate?: Date
-  /** 默认选中的预约时段 */
+  /** Time slot selected by default */
   defaultSlot?: string
-  /** 提交预约确认时触发 */
+  /** Called when the booking is confirmed */
   onBook?: (payload: CalendarBookingPayload) => void
 }
 
 export interface BookingTopicOption {
-  /** 选项值 */
+  /** Option value */
   value: string
-  /** 选项展示名称 */
+  /** Option display name */
   label: string
 }
 
 export interface CalendarBookingPayload {
-  /** 预约日期 */
+  /** Booking date */
   date?: Date
-  /** 格式化日期字符串 */
+  /** Formatted date string */
   dateLabel: string
-  /** 预约时段 */
+  /** Booking time slot */
   slot: string
-  /** 参会人姓名 */
+  /** Attendee name */
   guestName: string
-  /** 参会人邮箱 */
+  /** Attendee email */
   guestEmail: string
-  /** 咨询主题值 */
+  /** Consultation topic value */
   topic: string
 }
 

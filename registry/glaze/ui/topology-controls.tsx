@@ -38,8 +38,8 @@ import {
 export type TopologyToolbarProps = PanelProps
 
 /**
- * 画布上的浮动工具栏，本身就是 React Flow 的 `Panel`，`position` 默认 `bottom-center`。
- * 里面放 `TopologyToolbarSearch`、`TopologyToolbarStatusFilter`、`TopologyToolbarZoom` 等部件。
+ * Floating toolbar on the canvas; it is a React Flow `Panel` itself, `position` defaults to `bottom-center`.
+ * Put `TopologyToolbarSearch`, `TopologyToolbarStatusFilter`, `TopologyToolbarZoom` and other parts inside.
  */
 export function TopologyToolbar({
   position = 'bottom-center',
@@ -82,11 +82,11 @@ export function TopologyToolbarSeparator({ className, ...props }: React.Componen
 }
 
 export interface TopologyToolbarButtonProps extends React.ComponentProps<typeof Button> {
-  /** 悬停提示 */
+  /** Tooltip */
   tooltip?: React.ReactNode
 }
 
-/** 工具栏里的图标按钮，默认 32px 方形、ghost 样式。 */
+/** Icon button in the toolbar, 32px square ghost style by default. */
 export function TopologyToolbarButton({
   tooltip,
   className,
@@ -123,8 +123,8 @@ export interface TopologyToolbarSearchProps
 }
 
 /**
- * 搜索框。`className` 和其余属性加在输入框上；有内容时显示命中数和清空按钮，
- * 按 Enter 跳到下一个命中的节点，Shift + Enter 跳到上一个。
+ * Search input. `className` and other props go on the input; with input it shows the match count and a clear button,
+ * Enter jumps to the next matching node, Shift + Enter to the previous one.
  */
 export function TopologyToolbarSearch({
   value = '',
@@ -165,7 +165,7 @@ export function TopologyToolbarSearch({
             e.preventDefault()
             jump(e.shiftKey ? -1 : 1)
           } else if (e.key === 'Escape' && value) {
-            // 先清空搜索，不让画布顺带取消选中
+            // Clear the search first so the canvas doesn't deselect along with it
             e.stopPropagation()
             onValueChange?.('')
           }
@@ -217,7 +217,7 @@ export interface TopologyToolbarStatusFilterProps
   onValueChange?: (value: 'all' | Status) => void
 }
 
-/** 按健康状态筛选：全部、正常、降级、故障。 */
+/** Filters by health status: all, healthy, degraded, down. */
 export function TopologyToolbarStatusFilter({
   value = 'all',
   onValueChange,
@@ -262,11 +262,11 @@ export function TopologyToolbarStatusFilter({
 export interface TopologyToolbarDirectionToggleProps
   extends Omit<TopologyToolbarButtonProps, 'children' | 'size'> {
   onDirectionChange?: (direction: TopologyDirection) => void
-  /** sm 带文字（中屏以上显示），icon 只有图标 */
+  /** sm shows text (from medium screens up), icon shows only the icon */
   size?: 'sm' | 'icon'
 }
 
-/** 在横向（LR）和纵向（TB）布局之间切换，当前方向读取自画布。 */
+/** Switches between horizontal (LR) and vertical (TB) layout; the current direction is read from the canvas. */
 export function TopologyToolbarDirectionToggle({
   onDirectionChange,
   onClick,
@@ -297,11 +297,11 @@ export function TopologyToolbarDirectionToggle({
 export interface TopologyToolbarFlowToggleProps
   extends Omit<TopologyToolbarButtonProps, 'children' | 'size'> {
   onAnimateFlowChange?: (animated: boolean) => void
-  /** sm 带文字（中屏以上显示），icon 只有图标 */
+  /** sm shows text (from medium screens up), icon shows only the icon */
   size?: 'sm' | 'icon'
 }
 
-/** 播放或暂停连线上的流量动画，当前状态读取自画布。 */
+/** Plays or pauses the traffic animation on edges; the current state is read from the canvas. */
 export function TopologyToolbarFlowToggle({
   onAnimateFlowChange,
   onClick,
@@ -334,7 +334,7 @@ export interface TopologyToolbarDensityToggleProps
   onDensityChange?: (density: 'compact' | 'detailed') => void
 }
 
-/** 在详细（带指标）和紧凑两种节点密度之间切换，当前密度读取自画布。 */
+/** Switches between detailed (with metrics) and compact node density; the current density is read from the canvas. */
 export function TopologyToolbarDensityToggle({
   onDensityChange,
   onClick,
@@ -357,7 +357,7 @@ export function TopologyToolbarDensityToggle({
   )
 }
 
-/** 一次收起或展开全部分组；画布里没有分组时不显示。 */
+/** Collapses or expands all groups at once; hidden when the canvas has no groups. */
 export function TopologyToolbarCollapseToggle({
   onClick,
   ...props
@@ -383,7 +383,7 @@ export function TopologyToolbarCollapseToggle({
   )
 }
 
-/** 缩小、当前比例、放大、适应窗口；点比例回到 100%。 */
+/** Zoom out, current zoom, zoom in, fit view; click the zoom level to return to 100%. */
 export function TopologyToolbarZoom({ className, ...props }: React.ComponentProps<'div'>) {
   const { zoomIn, zoomOut, zoomTo } = useReactFlow()
   const { zoom } = useViewport()
@@ -427,8 +427,8 @@ export function TopologyToolbarZoom({ className, ...props }: React.ComponentProp
 export type TopologyLegendProps = PanelProps
 
 /**
- * 画布上的图例，本身就是 React Flow 的 `Panel`，`position` 默认 `bottom-left`。
- * 不传 children 时显示正常、降级、故障和备用线路四项。
+ * Legend on the canvas; it is a React Flow `Panel` itself, `position` defaults to `bottom-left`.
+ * Shows healthy, degraded, down and backup link items when children is omitted.
  */
 export function TopologyLegend({
   position = 'bottom-left',
@@ -459,11 +459,11 @@ export function TopologyLegend({
 }
 
 export interface TopologyLegendItemProps extends React.ComponentProps<'span'> {
-  /** 用状态圆点做标记 */
+  /** Uses a status dot as the marker */
   status?: Status
-  /** 标记颜色，`status` 未传时生效 */
+  /** Marker color, used when `status` isn't passed */
   color?: string
-  /** 用虚线做标记，表示备用或逻辑链路 */
+  /** Uses a dashed line as the marker, for backup or logical links */
   dashed?: boolean
 }
 
@@ -502,8 +502,8 @@ export function TopologyLegendItem({
 export type TopologyMinimapProps = MiniMapProps<TopologyFlowNode>
 
 /**
- * 缩略图，按节点健康状态和颜色着色。尺寸用 `style={{ width, height }}` 设置（默认 168 × 108），
- * 其余属性透传给 React Flow 的 `MiniMap`。
+ * Minimap colored by node health status and color. Set its size with `style={{ width, height }}` (default 168 × 108);
+ * other props pass through to React Flow's `MiniMap`.
  */
 export function TopologyMinimap({
   position = 'bottom-right',

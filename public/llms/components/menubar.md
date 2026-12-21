@@ -1,6 +1,6 @@
-# Menubar (菜单栏)
+# Menubar
 
-> 桌面应用那样的顶部菜单栏。
+> Desktop-style top menu bar.
 
 ## Installation (shadcn CLI)
 
@@ -17,20 +17,20 @@ npx shadcn@latest add @glaze/menubar
 
 ## When to Use & Alternatives
 
-- 桌面端编辑器、IDE 或工作台顶部的多组水平菜单栏（文件 / 编辑 / 视图）
+- Horizontal top command bar with multiple menus (File / Edit / View) in desktop editors, IDEs, or workbenches
 
 | Alternative | When to Choose It Instead |
 | --- | --- |
-| [NavigationMenu (导航菜单)](/llms/components/navigation-menu.md) | 营销站或文档站顶部带富内容下拉的站点导航 |
-| [Toolbar (工具栏)](/llms/components/toolbar.md) | 以单点图标按钮、切换键为主的操作工具条 |
+| [NavigationMenu](/llms/components/navigation-menu.md) | Top-level site navigation with rich multi-column dropdowns |
+| [Toolbar](/llms/components/toolbar.md) | Direct icon buttons and toggles for quick actions |
 
 ## Keyboard & Reduced Motion
 
 | Key | Action |
 | --- | --- |
-| `← / →` | 在顶层菜单组间切换 |
-| `↑ / ↓` | 在展开菜单项间移动 |
-| `Esc` | 关闭当前菜单 |
+| `← / →` | Switch between top-level menus |
+| `↑ / ↓` | Move between items in the open menu |
+| `Esc` | Close the active menu |
 
 ## API Reference
 
@@ -122,8 +122,8 @@ Inherits standard Base UI / HTML element props.
 
 | Attribute | Description |
 | --- | --- |
-| `data-popup-open` | 当前激活菜单触发器 |
-| `data-instant` | 菜单之间快速切换时消除过渡延迟 |
+| `data-popup-open` | Present on the active menu trigger |
+| `data-instant` | Removes transition delay when switching quickly between menus |
 
 ### CSS Variables
 

@@ -2,8 +2,8 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "checkbox-group",
   "type": "registry:ui",
-  "title": "CheckboxGroup (复选框组)",
-  "description": "一组复选框，支持全选。",
+  "title": "CheckboxGroup",
+  "description": "Group of checkboxes with select-all support.",
   "dependencies": [
     "@base-ui/react",
     "cn"
@@ -15,7 +15,7 @@
     {
       "path": "registry/glaze/ui/checkbox-group.tsx",
       "type": "registry:ui",
-      "content": "import * as React from 'react'\nimport { CheckboxGroup as BaseCheckboxGroup } from '@base-ui/react/checkbox-group'\nimport { cn } from 'cn'\n\n/** 复选框组，里面放 Checkbox；带 `parent` 的 Checkbox 是全选框。 */\nexport function CheckboxGroup({\n  className,\n  ...props\n}: React.ComponentProps<typeof BaseCheckboxGroup>) {\n  return (\n    <BaseCheckboxGroup\n      data-slot=\"checkbox-group\"\n      className={cn('flex flex-col gap-2.5', className)}\n      {...props}\n    />\n  )\n}\n"
+      "content": "import * as React from 'react'\nimport { CheckboxGroup as BaseCheckboxGroup } from '@base-ui/react/checkbox-group'\nimport { cn } from 'cn'\n\n/** Checkbox group containing Checkboxes; a Checkbox with `parent` is the select-all box. */\nexport function CheckboxGroup({\n  className,\n  ...props\n}: React.ComponentProps<typeof BaseCheckboxGroup>) {\n  return (\n    <BaseCheckboxGroup\n      data-slot=\"checkbox-group\"\n      className={cn('flex flex-col gap-2.5', className)}\n      {...props}\n    />\n  )\n}\n"
     }
   ]
 }

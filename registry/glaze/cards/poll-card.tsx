@@ -5,28 +5,28 @@ import { Tile, type CardTileProps } from '@/components/ui/tile'
 import { HUE_PALETTES, TILE_THEMES, alpha, glass, type Hue } from '@/lib/tokens'
 
 export interface PollCardProps extends CardTileProps {
-  /** 投票问题标题 */
+  /** Poll question */
   question: string
-  /** 投票选项列表 */
+  /** Poll options */
   options: PollOption[]
-  /** 受控当前选中的选项 ID */
+  /** Selected option ID (controlled) */
   value?: string
-  /** 非受控默认选中的选项 ID */
+  /** Default selected option ID (uncontrolled) */
   defaultValue?: string
-  /** 选择或切换投票选项时的回调 */
+  /** Called when a poll option is picked or changed */
   onValueChange?: (optionId: string) => void
-  /** 底部总票数自定义文案 */
+  /** Custom text for the total votes at the bottom */
   totalVotesLabel?: string
 }
 
 export interface PollOption {
-  /** 选项唯一标识 */
+  /** Unique option ID */
   id: string
-  /** 选项显示文案 */
+  /** Option label */
   label: string
-  /** 当前票数 */
+  /** Current votes */
   votes: number
-  /** 进度条强调色系 */
+  /** Progress bar accent hue */
   hue?: Hue
 }
 

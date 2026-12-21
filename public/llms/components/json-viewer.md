@@ -1,6 +1,6 @@
-# JsonViewer (JSON 查看器)
+# JsonViewer
 
-> 带类型着色、折叠计数与 JSONPath 复制的数据查看器。
+> Structured JSON viewer with syntax coloring, collapse counts, and JSONPath copy.
 
 ## Installation (shadcn CLI)
 
@@ -16,13 +16,13 @@ npx shadcn@latest add @glaze/json-viewer
 
 ## When to Use & Alternatives
 
-- 调试面板、Webhook 载荷、API 响应或工具调用原始参数查看
-- 需要按节点折叠与复制 JSONPath
+- Inspecting webhook payloads, API responses, debug panels, or raw tool-call arguments
+- Collapsible tree nodes with one-click JSONPath copy
 
 | Alternative | When to Choose It Instead |
 | --- | --- |
-| [KeyValueList (属性列表)](/llms/components/key-value-list.md) | 扁平、面向业务用户的属性列表 |
-| [AiCodeBlock (代码块与终端)](/llms/components/ai-code-block.md) | 展示整段源码或命令行输出 |
+| [KeyValueList](/llms/components/key-value-list.md) | Flat, user-facing property lists |
+| [AiCodeBlock](/llms/components/ai-code-block.md) | Full source code snippets or CLI output |
 
 ## API Reference
 
@@ -32,16 +32,16 @@ Extends: `Omit<React.ComponentProps<'div'>, 'children'>`
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
-| `data` | `unknown` | — | 要展示的任意 JSON 数据 |
-| `defaultExpandDepth?` | `number` | `2` | 默认展开深度 |
-| `rootName?` | `string` | — | 根节点名称（不传则不显示键名） |
-| `surface?` | `'soft' \| 'white'` | `'soft'` | 底面风格：soft 柔灰块，white 纯白块 |
+| `data` | `unknown` | — | Any JSON data to display |
+| `defaultExpandDepth?` | `number` | `2` | Default expanded depth |
+| `rootName?` | `string` | — | Root node name (no key shown when omitted) |
+| `surface?` | `'soft' \| 'white'` | `'soft'` | Surface: soft light gray block, white plain white block |
 
 ### Data Attributes (Base UI State)
 
 | Attribute | Description |
 | --- | --- |
-| `data-surface` | 底面（soft | white） |
+| `data-surface` | Surface background (soft | white) |
 
 ## Source Code
 
@@ -52,13 +52,13 @@ import { cn } from 'cn'
 import { useCopyToClipboard } from '@/components/ui/copy-button'
 
 export interface JsonViewerProps extends Omit<React.ComponentProps<'div'>, 'children'> {
-  /** 要展示的任意 JSON 数据 */
+  /** Any JSON data to display */
   data: unknown
-  /** 默认展开深度 */
+  /** Default expanded depth */
   defaultExpandDepth?: number
-  /** 根节点名称（不传则不显示键名） */
+  /** Root node name (no key shown when omitted) */
   rootName?: string
-  /** 底面风格：soft 柔灰块，white 纯白块 */
+  /** Surface: soft light gray block, white plain white block */
   surface?: 'soft' | 'white'
 }
 

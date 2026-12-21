@@ -24,60 +24,60 @@ import { TILE_THEMES, TREND_HUES, type Hue, type MarketTrend } from '@/lib/token
 
 export interface FinancePnlJournalBlockProps
   extends Omit<React.ComponentProps<'section'>, 'title' | 'onSelect' | 'onSubmit' | 'onChange'> {
-  /** 区块标题 */
+  /** Block title */
   title?: string
-  /** 区块副标题（不传时按当前月份成交数据自动生成） */
+  /** Block subtitle (generated from the current month's trades when omitted) */
   subtitle?: string
-  /** 按月组织的复盘数据列表 */
+  /** Review data organized by month */
   months?: PnlJournalMonth[]
-  /** 初始选中的月份 ID */
+  /** Month ID selected initially */
   defaultMonthId?: string
-  /** 点击日历某一天时的回调 */
+  /** Called when a day in the calendar is clicked */
   onSelectDay?: (day: PnlCalendarDay, monthId: string) => void
-  /** 点击持仓标的时的回调 */
+  /** Called when a holding is clicked */
   onSelectSymbol?: (symbol: string) => void
 }
 
 export interface PnlJournalMonth {
-  /** 月份唯一标识 */
+  /** Unique month ID */
   id: string
-  /** 完整月份标签 */
+  /** Full month label */
   label: string
-  /** 分段切换器短标签 */
+  /** Short label for the segmented control */
   shortLabel: string
-  /** 本月累计盈亏文本 */
+  /** Month-to-date P&L text */
   totalPnl: string
-  /** 本月盈亏涨跌方向 */
+  /** Direction of this month's P&L */
   totalTrend: MarketTrend
-  /** 胜率文本 */
+  /** Win rate text */
   winRate: string
-  /** 盈利天数 */
+  /** Profitable days */
   winDays: number
-  /** 亏损天数 */
+  /** Losing days */
   lossDays: number
-  /** 最大回撤文本 */
+  /** Max drawdown text */
   maxDrawdown: string
-  /** 最大回撤发生日期说明 */
+  /** Date of the max drawdown */
   maxDrawdownNote: string
-  /** 夏普比率 */
+  /** Sharpe ratio */
   sharpeRatio: string
-  /** 盈亏比 */
+  /** Profit/loss ratio */
   profitFactor: string
-  /** 当月成交笔数 */
+  /** Number of trades this month */
   tradeCount: number
-  /** 每日盈亏记录 */
+  /** Daily P&L records */
   days: PnlCalendarDay[]
-  /** 按日期编号索引的复盘笔记 */
+  /** Review notes indexed by day number */
   notes: Record<number, { summary: string; tags: { label: string; hue: Hue }[] }>
-  /** 持仓总市值 */
+  /** Total market value of holdings */
   holdingsTotalValue: string
-  /** 持仓累计盈亏文本 */
+  /** Cumulative P&L text for holdings */
   holdingsTotalPnl: string
-  /** 持仓累计收益率 */
+  /** Cumulative return on holdings */
   holdingsTotalPnlPct: number
-  /** 持仓明细 */
+  /** Holdings breakdown */
   positions: HoldingPosition[]
-  /** 年度收益目标进度 */
+  /** Progress toward the annual return goal */
   goal: {
     title: string
     saved: number

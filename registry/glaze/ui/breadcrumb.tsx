@@ -4,7 +4,7 @@ import { CaretRight, DotsThree } from '@phosphor-icons/react'
 import { cn } from 'cn'
 
 export interface BreadcrumbProps extends React.ComponentProps<'nav'> {
-  /** 屏幕阅读器标签 */
+  /** Screen reader label */
   'aria-label'?: string
 }
 
@@ -37,7 +37,7 @@ export function BreadcrumbItem({ className, ...props }: React.ComponentProps<'li
 
 export interface BreadcrumbLinkProps extends useRender.ComponentProps<'a'> {}
 
-/** 面包屑可点击项；搭配路由或按钮用 `render={<button onClick={…} />}`。 */
+/** Clickable breadcrumb item; with a router or button use `render={<button onClick={…} />}`. */
 export function BreadcrumbLink({ render, className, ...props }: BreadcrumbLinkProps) {
   return useRender({
     defaultTagName: 'a',

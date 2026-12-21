@@ -58,44 +58,44 @@ import type { Hue, Status } from '@/lib/tokens'
 
 export interface CommerceProductCatalogBlockProps
   extends Omit<React.ComponentProps<'section'>, 'title' | 'onSelect' | 'onSubmit' | 'onChange'> {
-  /** 区块标题 */
+  /** Block title */
   title?: string
-  /** 区块副标题（不传时显示商品与在售统计） */
+  /** Block subtitle (shows product and on-sale counts when omitted) */
   subtitle?: string
-  /** 商品列表数据 */
+  /** Product data */
   products?: CatalogProduct[]
-  /** 初始视图模式 */
+  /** Initial view mode */
   defaultView?: 'grid' | 'table'
-  /** 商品单价修改后的回调 */
+  /** Called after a product's unit price changes */
   onPriceChange?: (productId: string, nextPrice: number) => void
-  /** 单个或批量切换上下架状态的回调 */
+  /** Called when one or more products are listed or unlisted */
   onStatusChange?: (productIds: string[], active: boolean) => void
 }
 
 export type ProductStockStatus = 'in_stock' | 'low_stock' | 'out_of_stock'
 
 export interface CatalogProduct {
-  /** 商品唯一 ID */
+  /** Unique product ID */
   id: string
-  /** SKU 编码 */
+  /** SKU code */
   sku: string
-  /** 商品名称 */
+  /** Product name */
   name: string
-  /** 所属类目 */
+  /** Category */
   category: string
-  /** 类目标签颜色 */
+  /** Category label color */
   categoryHue: Hue
-  /** 销售单价（元） */
+  /** Unit sale price (CNY) */
   price: number
-  /** 当前库存件数 */
+  /** Current stock count */
   stock: number
-  /** 库存状态 */
+  /** Stock status */
   stockStatus: ProductStockStatus
-  /** 是否上架在售 */
+  /** Whether the product is listed for sale */
   active: boolean
-  /** 近 30 天销量 */
+  /** Sales in the last 30 days */
   sales30d: number
-  /** 最近更新时间 */
+  /** Last updated time */
   updatedAt: string
 }
 

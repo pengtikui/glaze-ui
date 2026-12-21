@@ -1,6 +1,6 @@
-# Accordion (折叠面板)
+# Accordion
 
-> 一组可以展开收起的面板。
+> Stack of collapsible content panels.
 
 ## Installation (shadcn CLI)
 
@@ -17,21 +17,21 @@ npx shadcn@latest add @glaze/accordion
 
 ## When to Use & Alternatives
 
-- 一组结构相同的 FAQ、配置分类或详情分段，支持单项或多项同时展开
+- Uniform groups of FAQs, settings categories, or detail sections supporting single or multiple expansion
 
 | Alternative | When to Choose It Instead |
 | --- | --- |
-| [Collapsible (折叠区)](/llms/components/collapsible.md) | 只有一个独立的展开/收起区域 |
-| [Tabs (标签页)](/llms/components/tabs.md) | 各区块地位平等且每次只看其中一个 |
+| [Collapsible](/llms/components/collapsible.md) | A single standalone expand/collapse section |
+| [Tabs](/llms/components/tabs.md) | Peer sections viewed one at a time |
 
 ## Keyboard & Reduced Motion
 
 | Key | Action |
 | --- | --- |
-| `Enter / Space` | 展开或收起当前面板 |
-| `↑ / ↓` | 在折叠标题间移动焦点 |
+| `Enter / Space` | Expand or collapse the active panel |
+| `↑ / ↓` | Move focus between accordion triggers |
 
-- **Reduced Motion**: 系统开启减动效时自动取消过渡与脉冲动画
+- **Reduced Motion**: Automatically disables transitions and pulse animations when reduced motion is enabled
 
 ## API Reference
 
@@ -63,9 +63,9 @@ Inherits standard Base UI / HTML element props.
 
 | Attribute | Description |
 | --- | --- |
-| `data-open` | 面板处于展开态 |
-| `data-panel-open` | 触发器对应面板已展开 |
-| `data-disabled` | 面板项被禁用 |
+| `data-open` | Present when the panel is expanded |
+| `data-panel-open` | Present on the trigger when its panel is expanded |
+| `data-disabled` | Present when the item is disabled |
 
 ### CSS Variables
 
@@ -105,7 +105,7 @@ export function AccordionItem({
   )
 }
 
-/** 标题行，右侧带展开箭头。 */
+/** Header row with an expand chevron on the right. */
 export function AccordionTrigger({
   className,
   children,
@@ -132,7 +132,7 @@ export function AccordionTrigger({
   )
 }
 
-/** 展开的内容。`className` 加在内层内容上，改内边距直接写 `px-*`、`pb-*`。 */
+/** Expanded content. `className` goes on the inner content, so set padding with `px-*`, `pb-*` directly. */
 export function AccordionContent({
   className,
   children,

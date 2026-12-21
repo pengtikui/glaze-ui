@@ -1,6 +1,6 @@
-# Checkbox (复选框)
+# Checkbox
 
-> 复选框，支持半选状态。
+> Checkbox control with indeterminate state support.
 
 ## Installation (shadcn CLI)
 
@@ -17,20 +17,20 @@ npx shadcn@latest add @glaze/checkbox
 
 ## When to Use & Alternatives
 
-- 表单里的单条勾选（同意条款）或表格/列表的多选行
-- 父子级联需要半选（indeterminate）状态
+- Single form opt-ins (accept terms) or multi-row selection in tables and lists
+- Parent-child hierarchies requiring an indeterminate state
 
 | Alternative | When to Choose It Instead |
 | --- | --- |
-| [Switch (开关)](/llms/components/switch.md) | 拨动后立即生效的系统设置开关 |
-| [CheckboxGroup (复选框组)](/llms/components/checkbox-group.md) | 一组关联多选项需要统一状态与全选联动 |
-| [RadioGroup (单选框组)](/llms/components/radio-group.md) | 只能从多个选项里选一个 |
+| [Switch](/llms/components/switch.md) | System settings that take effect immediately |
+| [CheckboxGroup](/llms/components/checkbox-group.md) | Related multi-select options with shared state and select-all syncing |
+| [RadioGroup](/llms/components/radio-group.md) | Choosing exactly one option from a set |
 
 ## Keyboard & Reduced Motion
 
 | Key | Action |
 | --- | --- |
-| `Space` | 切换选中 / 未选中状态 |
+| `Space` | Toggle checked / unchecked state |
 
 ## API Reference
 
@@ -50,10 +50,10 @@ Inherits standard Base UI / HTML element props.
 
 | Attribute | Description |
 | --- | --- |
-| `data-checked` | 已选中状态 |
-| `data-unchecked` | 未选中状态 |
-| `data-indeterminate` | 半选状态 |
-| `data-disabled` | 禁用状态 |
+| `data-checked` | Present when checked |
+| `data-unchecked` | Present when unchecked |
+| `data-indeterminate` | Present when indeterminate |
+| `data-disabled` | Present when disabled |
 
 ## Source Code
 
@@ -63,7 +63,7 @@ import { Checkbox as BaseCheckbox } from '@base-ui/react/checkbox'
 import { Check, Minus } from '@phosphor-icons/react'
 import { cn } from 'cn'
 
-/** 复选框本体，文字标签由外层 `<label>` 或 Field 组合。不传 children 时渲染默认的勾选图标。 */
+/** The checkbox itself; compose the text label with an outer `<label>` or Field. Renders the default check icon when children is omitted. */
 export function Checkbox({
   className,
   children,
@@ -89,7 +89,7 @@ export function Checkbox({
   )
 }
 
-/** 勾选图标。半选时显示横线；传 children 可换成自己的图标。 */
+/** Check icon. Shows a dash when indeterminate; pass children to use your own icon. */
 export function CheckboxIndicator({
   className,
   children,

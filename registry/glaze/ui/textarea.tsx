@@ -3,7 +3,7 @@ import { cn } from 'cn'
 import { BOX_CONTROL, CONTROL_SOFT, CONTROL_WHITE } from '@/lib/motion'
 
 export interface TextareaProps extends React.ComponentProps<'textarea'> {
-  /** 底色：soft 放在白卡上，white 放在页面背景上 */
+  /** Background: soft on white cards, white on the page background */
   surface?: 'soft' | 'white'
 }
 

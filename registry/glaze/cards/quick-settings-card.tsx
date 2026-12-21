@@ -5,24 +5,24 @@ import { Tile, type CardTileProps } from '@/components/ui/tile'
 import { TILE_THEMES, type Hue } from '@/lib/tokens'
 
 export interface QuickSettingItem {
-  /** 设置项唯一标识 */
+  /** Unique setting ID */
   id: string
-  /** 设置项标题 */
+  /** Setting title */
   label: string
-  /** 辅助说明 */
+  /** Helper text */
   desc?: string
-  /** 开关色系 */
+  /** Switch hue */
   hue: Hue
-  /** 默认是否开启 */
+  /** Whether it is on by default */
   defaultChecked: boolean
 }
 
 export interface QuickSettingsCardProps extends CardTileProps {
-  /** 卡片标题 */
+  /** Card title */
   title: string
-  /** 开关配置列表 */
+  /** Switch settings */
   settings: QuickSettingItem[]
-  /** 开关变更回调 */
+  /** Called when a switch changes */
   onCheckedChange?: (id: string, checked: boolean) => void
 }
 

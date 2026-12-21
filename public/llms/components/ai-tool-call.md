@@ -1,6 +1,6 @@
-# AiToolCall (AI 工具调用)
+# AiToolCall
 
-> 显示一次工具调用的状态、结构化参数和结果。
+> Displays a tool invocation’s status, structured arguments, and output.
 
 ## Installation (shadcn CLI)
 
@@ -16,12 +16,12 @@ npx shadcn@latest add @glaze/ai-tool-call
 
 ## When to Use & Alternatives
 
-- 在对话气泡内展示单次工具/MCP 调用的状态、入参 JSON 与返回输出
+- Display status, JSON arguments, and returned output for a single tool or MCP call inside a chat turn
 
 | Alternative | When to Choose It Instead |
 | --- | --- |
-| [AiTraceWaterfall (AI 执行瀑布流)](/llms/components/ai-trace-waterfall.md) | 同时审视一整条嵌套调用链的时间轴与耗时分布 |
-| [AiConfirmation (操作确认)](/llms/components/ai-confirmation.md) | 高风险工具执行前需要先暂停并请用户批准 |
+| [AiTraceWaterfall](/llms/components/ai-trace-waterfall.md) | Reviewing an entire nested call tree with timeline offsets |
+| [AiConfirmation](/llms/components/ai-confirmation.md) | Pausing before a high-risk tool runs to request user approval |
 
 ## API Reference
 
@@ -37,8 +37,8 @@ Extends: `Omit<React.ComponentProps<typeof BaseCollapsible.Trigger>, 'name' | 't
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
-| `name` | `string` | — | 工具函数名，如 `query_metrics` |
-| `title?` | `string` | — | 工具的中文名 |
+| `name` | `string` | — | Tool function name, e.g. `query_metrics` |
+| `title?` | `string` | — | Display name of the tool |
 | `state` | `AiToolCallState` | — | — |
 | `duration?` | `string` | — | — |
 | `icon?` | `React.ReactNode` | — | — |
@@ -72,8 +72,8 @@ Extends: `Omit<React.ComponentProps<'div'>, 'children'>`
 
 | Attribute | Description |
 | --- | --- |
-| `data-panel-open` | 工具入参/输出详情已展开 |
-| `data-tool-state` | 调用状态（input-streaming | input-available | approval-requested | output-available | output-error） |
+| `data-panel-open` | Present when tool input/output details are expanded |
+| `data-tool-state` | Invocation state (input-streaming | input-available | approval-requested | output-available | output-error) |
 
 ### CSS Variables
 
@@ -123,9 +123,9 @@ export function AiToolCall({ className, ...props }: AiToolCallProps) {
 
 export interface AiToolCallHeaderProps
   extends Omit<React.ComponentProps<typeof BaseCollapsible.Trigger>, 'name' | 'title'> {
-  /** 工具函数名，如 `query_metrics` */
+  /** Tool function name, e.g. `query_metrics` */
   name: string
-  /** 工具的中文名 */
+  /** Display name of the tool */
   title?: string
   state: AiToolCallState
   duration?: string

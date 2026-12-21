@@ -5,21 +5,21 @@ import { Tile, type CardTileProps } from '@/components/ui/tile'
 import { HUE_PALETTES, TILE_THEMES, type Status } from '@/lib/tokens'
 
 export interface NpsScoreCardProps extends CardTileProps {
-  /** 卡片标题 */
+  /** Card title */
   title: string
-  /** 净推荐值得分（-100 至 100） */
+  /** Net Promoter Score (-100 to 100) */
   score: number
-  /** 较上期变化文本（如 `+6`） */
+  /** Change vs. last period (e.g. `+6`) */
   delta?: string
-  /** 变化胶囊语义状态 */
+  /** Semantic status of the change pill */
   deltaStatus?: Status
-  /** 有效回收样本数 */
+  /** Valid responses */
   responses: number
-  /** 推荐者占比百分比（0–100） */
+  /** Promoter percentage (0–100) */
   promoters: number
-  /** 中立者占比百分比（0–100） */
+  /** Passive percentage (0–100) */
   passives: number
-  /** 贬损者占比百分比（0–100） */
+  /** Detractor percentage (0–100) */
   detractors: number
 }
 

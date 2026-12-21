@@ -2,8 +2,8 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "server-rack-card",
   "type": "registry:component",
-  "title": "L8 机架监控 (ServerRackCard)",
-  "description": "机架监控（L8 · 尺寸 L）— 深色机柜 · 状态灯 · 负载条",
+  "title": "L8 Server Rack (ServerRackCard)",
+  "description": "Server Rack (L8 · size L) — Dark rack bay · status LEDs · load bars",
   "dependencies": [
     "cn"
   ],

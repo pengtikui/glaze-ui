@@ -5,23 +5,23 @@ import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip
 import { alpha, DATAVIZ_PALETTES, HUE_PALETTES, type Hue, type TileTone } from '@/lib/tokens'
 
 export interface HeatmapChartProps extends Omit<React.ComponentProps<'div'>, 'children'> {
-  /** 扁平化的强度数组（长度 = rows * cols），取值 0..4 或任意正数 */
+  /** Flattened intensity array (length = rows * cols), values 0..4 or any positive number */
   values: readonly number[]
-  /** 行数 */
+  /** Number of rows */
   rows?: number
-  /** 列数 */
+  /** Number of columns */
   columns?: number
-  /** 行标签（展示在左侧，如周一..周日） */
+  /** Row labels (shown on the left, e.g. Mon..Sun) */
   rowLabels?: readonly string[]
-  /** 列刻度标签（展示在底部，如 00 时..23 时） */
+  /** Column tick labels (shown at the bottom, e.g. 00:00..23:00) */
   axisLabels?: readonly string[]
-  /** 单色色系；不传时使用 DATAVIZ_PALETTES.heatmapLevels */
+  /** Single hue; uses DATAVIZ_PALETTES.heatmapLevels when omitted */
   hue?: Hue
-  /** 配色跟随的卡片主题 */
+  /** Card theme the colors follow */
   tone?: TileTone
-  /** 显示右上角少/多图例 */
+  /** Shows the less/more legend in the top-right corner */
   showLegend?: boolean
-  /** 自定义单元格悬停提示 */
+  /** Custom cell hover tooltip */
   cellTooltip?: (cell: { row: number; col: number; value: number; level: number }) => React.ReactNode
 }
 

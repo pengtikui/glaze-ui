@@ -2,8 +2,8 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "ai-prompt-bar-card",
   "type": "registry:component",
-  "title": "W25 AI 提问栏 (AiPromptBarCard)",
-  "description": "AI 提问栏（W25 · 尺寸 W）— 模型选择 · 思考联网开关 · 快捷建议",
+  "title": "W25 AI Prompt Bar (AiPromptBarCard)",
+  "description": "AI Prompt Bar (W25 · size W) — Model selector · reasoning and web-search toggles · quick suggestions",
   "dependencies": [
     "@phosphor-icons/react",
     "cn"

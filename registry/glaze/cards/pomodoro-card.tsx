@@ -6,13 +6,13 @@ import { Tile, type CardTileProps } from '@/components/ui/tile'
 import { TILE_THEMES, type TileTone } from '@/lib/tokens'
 
 export interface PomodoroCardProps extends CardTileProps {
-  /** 当前专注任务名 */
+  /** Current focus task name */
   task: string
-  /** 专注时长（分钟） */
+  /** Focus duration (minutes) */
   minutes?: number
-  /** 运行状态变化回调 */
+  /** Called when the running state changes */
   onRunningChange?: (running: boolean) => void
-  /** 倒计时归零回调 */
+  /** Called when the countdown reaches zero */
   onComplete?: () => void
 }
 

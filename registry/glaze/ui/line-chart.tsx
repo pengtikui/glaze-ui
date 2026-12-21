@@ -37,12 +37,12 @@ export interface LineChartProps extends Omit<React.ComponentProps<'div'>, 'child
   showYAxis?: boolean
   showTooltip?: boolean
   showLegend?: boolean
-  /** 点图例显示 / 隐藏序列 */
+  /** Click legend items to show / hide series */
   interactiveLegend?: boolean
   showDots?: boolean
   connectNulls?: boolean
   referenceLine?: { y: number; label?: string; color?: string }
-  /** 竖向事件标注线（如版本发布、上次访问、预测起点） */
+  /** Vertical event marker lines (e.g. release, last visit, forecast start) */
   annotations?: { x: string | number; label?: string; hue?: Hue; color?: string }[]
   xAxisTicks?: (string | number)[]
   xTickFormatter?: (value: unknown) => string
@@ -53,7 +53,7 @@ export interface LineChartProps extends Omit<React.ComponentProps<'div'>, 'child
   yAxisWidth?: number | 'auto'
   margin?: { top?: number; right?: number; bottom?: number; left?: number }
   animate?: boolean
-  /** 追加到 Recharts 图表里的元素，如 ReferenceArea、自定义的 ChartTooltip */
+  /** Elements appended inside the Recharts chart, e.g. ReferenceArea or a custom ChartTooltip */
   children?: React.ReactNode
 }
 

@@ -41,13 +41,13 @@ export interface ScatterChartProps extends Omit<React.ComponentProps<'div'>, 'ch
   showYAxis?: boolean
   showTooltip?: boolean
   showLegend?: boolean
-  /** 点图例显示 / 隐藏序列 */
+  /** Click legend items to show / hide series */
   interactiveLegend?: boolean
   xTickFormatter?: (value: unknown) => string
   yTickFormatter?: (value: unknown) => string
   yAxisWidth?: number | 'auto'
   animate?: boolean
-  /** 追加到 Recharts 图表里的元素，如 ReferenceArea、自定义的 ChartTooltip */
+  /** Elements appended inside the Recharts chart, e.g. ReferenceArea or a custom ChartTooltip */
   children?: React.ReactNode
 }
 

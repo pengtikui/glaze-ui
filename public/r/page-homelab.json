@@ -2,8 +2,8 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "page-homelab",
   "type": "registry:block",
-  "title": "Page 10 · 家庭服务器",
-  "description": "主机、NAS 容量、容器日志、证书与应用入口总览。",
+  "title": "Page 10 · Homelab Control Center",
+  "description": "Self-hosted servers, NAS storage, container logs, certificates, and app launcher.",
   "dependencies": [
     "@phosphor-icons/react"
   ],

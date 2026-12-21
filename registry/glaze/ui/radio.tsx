@@ -2,7 +2,7 @@ import * as React from 'react'
 import { Radio as BaseRadio } from '@base-ui/react/radio'
 import { cn } from 'cn'
 
-/** 单选框本体，放在 RadioGroup 里用；文字标签由外层 `<label>` 或 Field 组合。不传 children 时渲染默认圆点。 */
+/** The radio itself, used inside RadioGroup; compose the text label with an outer `<label>` or Field. Renders the default dot when children is omitted. */
 export function Radio({
   className,
   children,
@@ -27,7 +27,7 @@ export function Radio({
   )
 }
 
-/** 选中时显示的圆点。 */
+/** Dot shown when checked. */
 export function RadioIndicator({
   className,
   ...props

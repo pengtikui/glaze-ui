@@ -2,8 +2,8 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "menubar",
   "type": "registry:ui",
-  "title": "Menubar (菜单栏)",
-  "description": "桌面应用那样的顶部菜单栏。",
+  "title": "Menubar",
+  "description": "Desktop-style top menu bar.",
   "dependencies": [
     "@base-ui/react",
     "cn"

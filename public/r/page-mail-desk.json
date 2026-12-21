@@ -2,8 +2,8 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "page-mail-desk",
   "type": "registry:block",
-  "title": "Page 01 · 邮件",
-  "description": "三栏邮件界面，内置通知中心和审批待办。",
+  "title": "Page 01 · Mail & Support Desk",
+  "description": "Three-pane mail interface with built-in notification center and approval queue.",
   "dependencies": [
     "@phosphor-icons/react",
     "cn"

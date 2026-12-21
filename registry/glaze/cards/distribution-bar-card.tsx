@@ -10,38 +10,38 @@ import {
 } from '@/lib/tokens'
 
 export interface DistributionSegment {
-  /** 分项名称 */
+  /** Segment name */
   name: string
-  /** 占比百分比（0–100） */
+  /** Share percentage (0–100) */
   percent: number
-  /** 分项色系（推荐） */
+  /** Segment hue (recommended) */
   hue?: Hue
-  /** 兼容自定义 CSS 变量色值 */
+  /** Custom CSS variable color, kept for compatibility */
   color?: string
-  /** 可选展示数值（如 `¥482K` / `48 GB`） */
+  /** Optional display value (e.g. `¥482K` / `48 GB`) */
   amount?: string
-  /** 可选说明副文 */
+  /** Optional secondary text */
   detail?: string
 }
 
 export interface DistributionBarCardProps extends CardTileProps {
-  /** 卡片标题 */
+  /** Card title */
   title: string
-  /** 右侧摘要文本（紧凑网格模式） */
+  /** Summary text on the right (compact grid layout) */
   summary?: string
-  /** 汇总大数字（如 `¥1.28M` / `256`） */
+  /** Headline summary number (e.g. `¥1.28M` / `256`) */
   total?: string | number
-  /** 汇总单位 */
+  /** Summary unit */
   unit?: string
-  /** 环比或变化胶囊 */
+  /** Period-over-period or change pill */
   delta?: string
-  /** 变化胶囊语义状态 */
+  /** Semantic status of the change pill */
   deltaStatus?: Status
-  /** 占比分段列表 */
+  /** Share segments */
   segments: DistributionSegment[]
-  /** 明细布局：grid 横向均分列 / list 纵向明细行（L/F 尺寸推荐） */
+  /** Detail layout: grid (columns side by side) / list (stacked rows, recommended at L/F size) */
   layout?: 'grid' | 'list'
-  /** 底部注释 */
+  /** Footnote */
   footnote?: string
 }
 

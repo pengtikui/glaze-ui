@@ -4,9 +4,9 @@ import { cn } from 'cn'
 export type TableDensity = 'compact' | 'comfortable' | 'spacious'
 
 export interface TableProps extends React.ComponentProps<'table'> {
-  /** 行高 */
+  /** Row height */
   density?: TableDensity
-  /** 表头吸顶；外层滚动容器默认最高 540px，可用 `[&_[data-slot=table-container]]:max-h-80` 改 */
+  /** Sticky header; the outer scroll container is 540px max height by default, change it with `[&_[data-slot=table-container]]:max-h-80` */
   stickyHeader?: boolean
 }
 
@@ -27,7 +27,7 @@ const TableContext = React.createContext<{ density: TableDensity; stickyHeader: 
   stickyHeader: false,
 })
 
-/** 表格本体，外面包一层横向滚动容器（`data-slot="table-container"`）。 */
+/** The table itself, wrapped in a horizontal scroll container (`data-slot="table-container"`). */
 export function Table({
   density = 'comfortable',
   stickyHeader = false,
@@ -91,7 +91,7 @@ export function TableFooter({ className, ...props }: React.ComponentProps<'tfoot
   )
 }
 
-/** 选中行传 `data-state="selected"`。 */
+/** Pass `data-state="selected"` for selected rows. */
 export function TableRow({ className, ...props }: React.ComponentProps<'tr'>) {
   return (
     <tr

@@ -34,40 +34,40 @@ import type { Hue } from '@/lib/tokens'
 
 export interface SettingsAccountBlockProps
   extends Omit<React.ComponentProps<'section'>, 'title' | 'onSelect' | 'onSubmit' | 'onChange'> {
-  /** 区块标题 */
+  /** Block title */
   title?: string
-  /** 副标题（账号邮箱或角色摘要） */
+  /** Subtitle (account email or role summary) */
   subtitle?: string
-  /** 默认激活的设置页签 */
+  /** Initially active settings tab */
   defaultTab?: 'profile' | 'security' | 'notifications'
-  /** 初始个人资料数据 */
+  /** Initial profile data */
   defaultProfile?: AccountProfile
-  /** 初始是否已开启两步验证 */
+  /** Whether two-factor authentication is initially on */
   defaultMfaEnabled?: boolean
-  /** 已登录的其他设备数量 */
+  /** Number of other signed-in devices */
   activeDevicesCount?: number
-  /** 通知渠道开关列表 */
+  /** Notification channel toggles */
   notifications?: QuickSettingItem[]
-  /** 保存个人资料时触发 */
+  /** Called when the profile is saved */
   onSave?: (profile: AccountProfile) => void
-  /** 开启两步验证时触发 */
+  /** Called when two-factor authentication is turned on */
   onEnableMfa?: (code: string) => void
-  /** 确认下线所有其他设备时触发 */
+  /** Called when signing out of all other devices is confirmed */
   onSignOutDevices?: () => void
-  /** 切换通知开关时触发 */
+  /** Called when a notification toggle changes */
   onNotificationChange?: (id: string, checked: boolean) => void
 }
 
 export interface AccountProfile {
-  /** 姓名 */
+  /** Full name */
   displayName: string
-  /** 邮箱地址 */
+  /** Email address */
   email: string
-  /** 时区标识 */
+  /** Time zone ID */
   timezone: string
-  /** 个人简介 */
+  /** Bio */
   bio: string
-  /** 头像色系 */
+  /** Avatar hue */
   avatarHue?: Hue
 }
 

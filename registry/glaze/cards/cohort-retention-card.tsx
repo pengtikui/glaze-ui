@@ -4,26 +4,26 @@ import { Tile, type CardTileProps } from '@/components/ui/tile'
 import { alpha, glass, HUE_PALETTES, TILE_THEMES, type Hue, type TileTone } from '@/lib/tokens'
 
 export interface CohortRetentionRow {
-  /** 群组名称（如 "3 月第 1 周"） */
+  /** Cohort name (e.g. "Week 1 of March") */
   cohort: string
-  /** 初始样本人数 */
+  /** Initial cohort size */
   size: number
-  /** 各周期留存率（0–100），尚未到达的周期传 null */
+  /** Retention rate per period (0–100); pass null for periods not reached yet */
   values: (number | null)[]
 }
 
 export interface CohortRetentionCardProps extends CardTileProps {
-  /** 卡片标题 */
+  /** Card title */
   title?: string
-  /** 副标题（样本范围或统计口径） */
+  /** Subtitle (sample range or metric definition) */
   subtitle?: string
-  /** 周期列标题（如 ["第 0 周", "第 1 周", ...]） */
+  /** Period column headers (e.g. ["Week 0", "Week 1", ...]) */
   headers: string[]
-  /** 群组留存数据行 */
+  /** Cohort retention rows */
   rows: CohortRetentionRow[]
-  /** 热力色系 */
+  /** Heatmap hue */
   hue?: Hue
-  /** 卡片底色 */
+  /** Card background */
   tone?: TileTone
 }
 

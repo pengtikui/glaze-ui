@@ -2,8 +2,8 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "page-dashboard-builder",
   "type": "registry:block",
-  "title": "Page 17 · 自定义看板",
-  "description": "卡片拼装器、自由拖拽编排与全局数据检索工作台。",
+  "title": "Page 17 · Drag-and-Drop Dashboard Builder",
+  "description": "Card assembler, drag-and-drop grid editor, and global command search console.",
   "dependencies": [
     "@dnd-kit/helpers",
     "@dnd-kit/react",

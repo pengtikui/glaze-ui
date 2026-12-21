@@ -10,7 +10,10 @@ export interface PropDoc {
   type: string
   required: boolean
   defaultValue: string | null
+  /** English, from the source JSDoc */
   description: string
+  /** Chinese for the zh docs pages, from scripts/i18n/api-zh.json */
+  descriptionZh?: string
 }
 
 export interface ApiSectionDoc {

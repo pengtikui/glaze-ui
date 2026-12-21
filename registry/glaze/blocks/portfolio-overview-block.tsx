@@ -18,68 +18,68 @@ import { useToast } from '@/components/ui/toast'
 import { TREND_HUES, type Hue } from '@/lib/tokens'
 
 export interface PortfolioHolding {
-  /** 标的代码 */
+  /** Symbol */
   symbol: string
-  /** 标的名称 */
+  /** Security name */
   name: string
-  /** 标识条色系 */
+  /** Marker bar hue */
   hue: Hue
-  /** 持仓数量及单位，如 `200 股` */
+  /** Quantity with unit, e.g. `200 shares` */
   quantity: string
-  /** 格式化后的持仓市值 */
+  /** Formatted market value */
   marketValue: string
-  /** 带符号的浮动盈亏金额，如 `+12,480.00` */
+  /** Signed unrealized P&L amount, e.g. `+12,480.00` */
   pnl: string
-  /** 带符号的浮动盈亏百分比 */
+  /** Signed unrealized P&L percentage */
   pnlPct: number
-  /** 占账户总资产的仓位占比（0–100） */
+  /** Share of total account assets (0–100) */
   weight: number
 }
 
 export interface PortfolioAccount {
-  /** 账户唯一标识 */
+  /** Unique account ID */
   id: string
-  /** 账户名称 */
+  /** Account name */
   label: string
-  /** 货币符号 */
+  /** Currency symbol */
   currency: string
-  /** 各周期总资产与盈亏曲线 */
+  /** Total asset and P&L series per period */
   periods: PortfolioSummaryPeriod[]
-  /** 账户概览统计项 */
+  /** Account overview stats */
   stats: PortfolioSummaryStat[]
-  /** 资产配置卡片总计文案 */
+  /** Total value text on the allocation card */
   allocationTotal: string
-  /** 资产配置卡片总计标签 */
+  /** Total label on the allocation card */
   allocationLabel: string
-  /** 资产类别配置明细 */
+  /** Allocation by asset class */
   assets: AllocationAsset[]
-  /** 持仓明细列表 */
+  /** Holdings list */
   holdings: PortfolioHolding[]
-  /** 资金流水记录 */
+  /** Cash transactions */
   transactions: TransactionItem[]
-  /** 当日表现最佳的持仓卡片数据 */
+  /** Today's best-performing holding card data */
   topHolding: Omit<QuoteCardProps, 'tone'>
-  /** 业绩对比基准指数卡片数据 */
+  /** Benchmark index card data */
   benchmark: Omit<QuoteCardProps, 'tone'>
-  /** 关联银行卡卡片数据 */
+  /** Linked bank card data */
   card: Omit<BankCardCardProps, 'tone'>
 }
 
 export interface PortfolioOverviewBlockProps
   extends Omit<React.ComponentProps<'section'>, 'title' | 'onSelect' | 'onSubmit' | 'onChange'> {
-  /** 区块标题 */
+  /** Block title */
   title?: string
-  /** 副标题 */
+  /** Subtitle */
   subtitle?: string
-  /** 可切换的账户列表 */
+  /** Switchable accounts */
   accounts?: PortfolioAccount[]
-  /** 默认选中的账户 ID */
+  /** Initially selected account ID */
   defaultAccount?: string
-  /** 切换账户时触发 */
+  /** Called when the account changes */
   onAccountChange?: (id: string) => void
-  /** 点击持仓行时触发 */
+  /** Called when a holding row is clicked */
   onHoldingSelect?: (symbol: string) => void
-  /** 点击导出对账单时触发 */
+  /** Called when Export statement is clicked */
   onExport?: (accountId: string) => void
 }
 

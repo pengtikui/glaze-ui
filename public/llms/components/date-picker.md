@@ -1,6 +1,6 @@
-# DatePicker (日期选择)
+# DatePicker
 
-> 点击弹出日历的日期与区间选择器，支持快捷预设。
+> Popover date and range picker with quick presets.
 
 ## Installation (shadcn CLI)
 
@@ -16,20 +16,20 @@ npx shadcn@latest add @glaze/date-picker
 
 ## When to Use & Alternatives
 
-- 表单内需要弹出日历选择单个日期或日期区间（range）
+- Form field that opens a calendar popover to pick a single date or date range
 
 | Alternative | When to Choose It Instead |
 | --- | --- |
-| [Calendar (日历)](/llms/components/calendar.md) | 日历需要直接平铺在页面或卡片内常驻显示 |
-| [Select (下拉选择)](/llms/components/select.md) | 只需在固定预设区间里挑（近 7 天 / 近 30 天） |
+| [Calendar](/llms/components/calendar.md) | Always-visible inline month grid on a page or card |
+| [Select](/llms/components/select.md) | Picking from fixed presets (Last 7 days / Last 30 days) |
 
 ## Keyboard & Reduced Motion
 
 | Key | Action |
 | --- | --- |
-| `↑ / ↓ / ← / →` | 在日期格间移动焦点 |
-| `Enter / Space` | 选中日期 |
-| `Esc` | 关闭日期弹层 |
+| `↑ / ↓ / ← / →` | Move focus across calendar days |
+| `Enter / Space` | Select the focused date |
+| `Esc` | Close the date popover |
 
 ## API Reference
 
@@ -37,33 +37,33 @@ npx shadcn@latest add @glaze/date-picker
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
-| `value?` | `Date` | — | 选中日期（受控） |
-| `defaultValue?` | `Date` | — | 默认选中日期（非受控） |
-| `onValueChange?` | `(date: Date \| undefined) => void` | — | 选中日期变化回调 |
-| `open?` | `boolean` | — | 浮层打开状态（受控） |
+| `value?` | `Date` | — | Selected date (controlled) |
+| `defaultValue?` | `Date` | — | Default selected date (uncontrolled) |
+| `onValueChange?` | `(date: Date \| undefined) => void` | — | Called when the selected date changes |
+| `open?` | `boolean` | — | Popup open state (controlled) |
 | `defaultOpen?` | `boolean` | `false` | — |
 | `onOpenChange?` | `(open: boolean) => void` | — | — |
-| `closeOnSelect?` | `boolean` | `true` | 选中日期后自动收起浮层 |
-| `formatStr?` | `string` | `'yyyy/MM/dd'` | 展示格式，默认 yyyy/MM/dd |
-| `locale?` | `Locale` | `zhCN` | date-fns 语言包 |
-| `accent?` | `CalendarAccent` | `'periwinkle'` | 日历高亮色 |
-| `disabled?` | `boolean` | `false` | 禁用选择 |
+| `closeOnSelect?` | `boolean` | `true` | Closes the popup after a date is selected |
+| `formatStr?` | `string` | `'yyyy/MM/dd'` | Display format, defaults to yyyy/MM/dd |
+| `locale?` | `Locale` | `zhCN` | date-fns locale |
+| `accent?` | `CalendarAccent` | `'periwinkle'` | Calendar highlight color |
+| `disabled?` | `boolean` | `false` | Disables selection |
 | `children?` | `React.ReactNode` | — | — |
 
 ### DateRangePicker
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
-| `value?` | `DateRange` | — | 选中日期区间（受控） |
-| `defaultValue?` | `DateRange` | — | 默认选中区间（非受控） |
-| `onValueChange?` | `(range: DateRange \| undefined) => void` | — | 选中区间变化回调 |
-| `open?` | `boolean` | — | 浮层打开状态（受控） |
+| `value?` | `DateRange` | — | Selected date range (controlled) |
+| `defaultValue?` | `DateRange` | — | Default selected range (uncontrolled) |
+| `onValueChange?` | `(range: DateRange \| undefined) => void` | — | Called when the selected range changes |
+| `open?` | `boolean` | — | Popup open state (controlled) |
 | `defaultOpen?` | `boolean` | `false` | — |
 | `onOpenChange?` | `(open: boolean) => void` | — | — |
-| `formatStr?` | `string` | `'yyyy/MM/dd'` | 展示格式，默认 yyyy/MM/dd |
-| `locale?` | `Locale` | `zhCN` | date-fns 语言包 |
-| `accent?` | `CalendarAccent` | `'periwinkle'` | 日历高亮色 |
-| `disabled?` | `boolean` | `false` | 禁用选择 |
+| `formatStr?` | `string` | `'yyyy/MM/dd'` | Display format, defaults to yyyy/MM/dd |
+| `locale?` | `Locale` | `zhCN` | date-fns locale |
+| `accent?` | `CalendarAccent` | `'periwinkle'` | Calendar highlight color |
+| `disabled?` | `boolean` | `false` | Disables selection |
 | `children?` | `React.ReactNode` | — | — |
 
 ### DatePickerTrigger
@@ -72,8 +72,8 @@ Extends: `Omit<React.ComponentProps<typeof PopoverTrigger>, 'className'>`
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
-| `surface?` | `DatePickerSurface` | `'soft'` | 底色：soft 放在白卡上，white 放在页面背景上 |
-| `size?` | `DatePickerSize` | `'md'` | 高度：sm 36px，md 44px |
+| `surface?` | `DatePickerSurface` | `'soft'` | Background: soft on white cards, white on the page background |
+| `size?` | `DatePickerSize` | `'md'` | Height: sm 36px, md 44px |
 | `className?` | `string` | — | — |
 
 ### DatePickerValue
@@ -82,8 +82,8 @@ Extends: `React.ComponentProps<'span'>`
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
-| `placeholder?` | `string` | — | 未选择时的占位文案 |
-| `formatStr?` | `string` | — | 覆盖父级格式化串 |
+| `placeholder?` | `string` | — | Placeholder text when nothing is selected |
+| `formatStr?` | `string` | — | Overrides the parent format string |
 
 ### DatePickerContent
 
@@ -95,12 +95,12 @@ Extends: `Omit<CalendarStyleProps, 'surface'>`
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
-| `numberOfMonths?` | `number` | — | 同时显示的月份数 |
-| `defaultMonth?` | `Date` | — | 默认展示的月份 |
-| `disabled?` | `Matcher \| Matcher[]` | — | 禁用日期规则 |
-| `showOutsideDays?` | `boolean` | — | 是否显示上/下月补齐日期 |
-| `locale?` | `Locale` | — | 覆盖语言包 |
-| `size?` | `CalendarSize` | `'sm'` | 单元格密度 |
+| `numberOfMonths?` | `number` | — | Number of months shown at once |
+| `defaultMonth?` | `Date` | — | Month shown by default |
+| `disabled?` | `Matcher \| Matcher[]` | — | Disabled date matcher |
+| `showOutsideDays?` | `boolean` | — | Whether to show days from the previous / next month |
+| `locale?` | `Locale` | — | Overrides the locale |
+| `size?` | `CalendarSize` | `'sm'` | Cell density |
 | `className?` | `string` | — | — |
 
 ### DatePickerPresets
@@ -115,8 +115,8 @@ Extends: `Omit<React.ComponentProps<'button'>, 'value'>`
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
-| `value` | `Date \| DateRange` | — | 点击后设置的日期或区间 |
-| `closeOnSelect?` | `boolean` | `true` | 选中后关闭浮层 |
+| `value` | `Date \| DateRange` | — | Date or range set on click |
+| `closeOnSelect?` | `boolean` | `true` | Closes the popup after selection |
 
 ### DatePickerClear
 
@@ -146,8 +146,8 @@ Inherits standard Base UI / HTML element props.
 
 | Attribute | Description |
 | --- | --- |
-| `data-popup-open` | 日历浮层处于打开态 |
-| `data-placeholder` | 当前尚未选择日期 |
+| `data-popup-open` | Present when the calendar popover is open |
+| `data-placeholder` | Present when no date is selected |
 
 ### CSS Variables
 
@@ -205,25 +205,25 @@ function useDatePickerContext() {
 }
 
 export interface DatePickerProps {
-  /** 选中日期（受控） */
+  /** Selected date (controlled) */
   value?: Date
-  /** 默认选中日期（非受控） */
+  /** Default selected date (uncontrolled) */
   defaultValue?: Date
-  /** 选中日期变化回调 */
+  /** Called when the selected date changes */
   onValueChange?: (date: Date | undefined) => void
-  /** 浮层打开状态（受控） */
+  /** Popup open state (controlled) */
   open?: boolean
   defaultOpen?: boolean
   onOpenChange?: (open: boolean) => void
-  /** 选中日期后自动收起浮层 */
+  /** Closes the popup after a date is selected */
   closeOnSelect?: boolean
-  /** 展示格式，默认 yyyy/MM/dd */
+  /** Display format, defaults to yyyy/MM/dd */
   formatStr?: string
-  /** date-fns 语言包 */
+  /** date-fns locale */
   locale?: Locale
-  /** 日历高亮色 */
+  /** Calendar highlight color */
   accent?: CalendarAccent
-  /** 禁用选择 */
+  /** Disables selection */
   disabled?: boolean
   children?: React.ReactNode
 }
@@ -292,23 +292,23 @@ export function DatePicker({
 }
 
 export interface DateRangePickerProps {
-  /** 选中日期区间（受控） */
+  /** Selected date range (controlled) */
   value?: DateRange
-  /** 默认选中区间（非受控） */
+  /** Default selected range (uncontrolled) */
   defaultValue?: DateRange
-  /** 选中区间变化回调 */
+  /** Called when the selected range changes */
   onValueChange?: (range: DateRange | undefined) => void
-  /** 浮层打开状态（受控） */
+  /** Popup open state (controlled) */
   open?: boolean
   defaultOpen?: boolean
   onOpenChange?: (open: boolean) => void
-  /** 展示格式，默认 yyyy/MM/dd */
+  /** Display format, defaults to yyyy/MM/dd */
   formatStr?: string
-  /** date-fns 语言包 */
+  /** date-fns locale */
   locale?: Locale
-  /** 日历高亮色 */
+  /** Calendar highlight color */
   accent?: CalendarAccent
-  /** 禁用选择 */
+  /** Disables selection */
   disabled?: boolean
   children?: React.ReactNode
 }
@@ -376,9 +376,9 @@ export function DateRangePicker({
 
 export interface DatePickerTriggerProps
   extends Omit<React.ComponentProps<typeof PopoverTrigger>, 'className'> {
-  /** 底色：soft 放在白卡上，white 放在页面背景上 */
+  /** Background: soft on white cards, white on the page background */
   surface?: DatePickerSurface
-  /** 高度：sm 36px，md 44px */
+  /** Height: sm 36px, md 44px */
   size?: DatePickerSize
   className?: string
 }
@@ -434,9 +434,9 @@ export function DatePickerTrigger({
 }
 
 export interface DatePickerValueProps extends React.ComponentProps<'span'> {
-  /** 未选择时的占位文案 */
+  /** Placeholder text when nothing is selected */
   placeholder?: string
-  /** 覆盖父级格式化串 */
+  /** Overrides the parent format string */
   formatStr?: string
 }
 
@@ -487,17 +487,17 @@ export function DatePickerContent({
 }
 
 export interface DatePickerCalendarProps extends Omit<CalendarStyleProps, 'surface'> {
-  /** 同时显示的月份数 */
+  /** Number of months shown at once */
   numberOfMonths?: number
-  /** 默认展示的月份 */
+  /** Month shown by default */
   defaultMonth?: Date
-  /** 禁用日期规则 */
+  /** Disabled date matcher */
   disabled?: Matcher | Matcher[]
-  /** 是否显示上/下月补齐日期 */
+  /** Whether to show days from the previous / next month */
   showOutsideDays?: boolean
-  /** 覆盖语言包 */
+  /** Overrides the locale */
   locale?: Locale
-  /** 单元格密度 */
+  /** Cell density */
   size?: CalendarSize
   className?: string
 }
@@ -561,9 +561,9 @@ export function DatePickerPresets({ className, ...props }: React.ComponentProps<
 }
 
 export interface DatePickerPresetProps extends Omit<React.ComponentProps<'button'>, 'value'> {
-  /** 点击后设置的日期或区间 */
+  /** Date or range set on click */
   value: Date | DateRange
-  /** 选中后关闭浮层 */
+  /** Closes the popup after selection */
   closeOnSelect?: boolean
 }
 

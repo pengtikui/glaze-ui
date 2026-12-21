@@ -4,21 +4,21 @@ import { Tile, type CardTileProps } from '@/components/ui/tile'
 import { TILE_THEMES, type Hue } from '@/lib/tokens'
 
 export interface HorizontalBarRankCardProps extends CardTileProps {
-  /** 卡片标题 */
+  /** Card title */
   title: string
-  /** 右侧副标题 */
+  /** Subtitle on the right */
   subtitle?: string
-  /** 排行数据源 */
+  /** Ranking data */
   data: readonly object[]
-  /** 类目字段键名 */
+  /** Category field key */
   categoryKey: string
-  /** 数值字段键名 */
+  /** Value field key */
   valueKey: string
-  /** 数值显示名称 */
+  /** Value display name */
   valueLabel?: string
-  /** 数值单位 */
+  /** Value unit */
   unit?: string
-  /** 条形图色系 */
+  /** Bar hue */
   hue?: Hue
 }
 

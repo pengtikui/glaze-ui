@@ -4,14 +4,14 @@ import type { Hue } from '@/lib/tokens'
 
 export interface CountBadgeProps extends React.ComponentProps<'span'> {
   count: number | string
-  /** 颜色；ink 为反色，neutral 为灰底 */
+  /** Color; ink is inverse, neutral is a gray background */
   hue?: Hue | 'ink' | 'neutral'
 }
 
 const HUE_CLASSES: Record<Hue | 'ink' | 'neutral', string> = {
   ink: 'bg-glaze-inverse text-glaze-on-inverse',
   neutral: 'bg-glaze-n50 text-glaze-n700',
-  // 实色底上的字在两种模式下都是白色
+  // Text on solid fills is white in both color modes
   sky: 'glaze-on-dark bg-glaze-sky-500 text-glaze-n0',
   mint: 'glaze-on-dark bg-glaze-mint-500 text-glaze-n0',
   peach: 'glaze-on-dark bg-glaze-peach-500 text-glaze-n0',

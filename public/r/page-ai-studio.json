@@ -2,8 +2,8 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "page-ai-studio",
   "type": "registry:block",
-  "title": "Page 07 · AI 工作台",
-  "description": "AI 对话、代理运营、知识库 RAG、评测护栏与操场。",
+  "title": "Page 07 · AI Agent Studio",
+  "description": "AI chat, agent operations, RAG knowledge base, evaluation guardrails, and prompt playground.",
   "dependencies": [
     "@phosphor-icons/react"
   ],

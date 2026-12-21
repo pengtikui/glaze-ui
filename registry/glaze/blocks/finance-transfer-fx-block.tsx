@@ -32,93 +32,93 @@ import {
 
 export interface FinanceTransferFxBlockProps
   extends Omit<React.ComponentProps<'section'>, 'title' | 'onSelect' | 'onSubmit' | 'onChange'> {
-  /** 区块标题 */
+  /** Block title */
   title?: string
-  /** 可选副标题（展示数据或状态） */
+  /** Optional subtitle (data or status) */
   subtitle?: string
-  /** 付款账户卡片信息 */
+  /** Payer account card info */
   account?: TransferSourceAccount
-  /** 支持换汇的币种与汇率列表 */
+  /** Supported currencies and exchange rates */
   currencies?: CurrencyConverterCurrency[]
-  /** 常用收款人列表 */
+  /** Saved recipients */
   beneficiaries?: TransferBeneficiary[]
-  /** 参考汇率涨跌行情 */
+  /** Reference exchange rate movements */
   fxTrends?: FxRateTrendItem[]
-  /** 默认汇款金额 */
+  /** Default transfer amount */
   defaultAmount?: number
-  /** 确认发起汇款后触发 */
+  /** Called after the transfer is confirmed */
   onTransfer?: (receipt: TransferReceipt) => void
 }
 
 export interface TransferSourceAccount {
-  /** 开户银行名称 */
+  /** Bank name */
   bank: string
-  /** 账户持有人 */
+  /** Account holder */
   holder: string
-  /** 卡号或账号 */
+  /** Card or account number */
   number: string
-  /** 有效期（MM/YY） */
+  /** Expiry date (MM/YY) */
   expiry: string
-  /** 可用余额数值（基准币种 CNY） */
+  /** Available balance (base currency CNY) */
   balanceValue: number
-  /** 余额货币符号 */
+  /** Balance currency symbol */
   currency?: string
-  /** 卡组织标识 */
+  /** Card network */
   network?: string
 }
 
 export interface TransferBeneficiary {
-  /** 收款人唯一标识 */
+  /** Unique recipient ID */
   id: string
-  /** 收款人或企业名称 */
+  /** Recipient or company name */
   name: string
-  /** 头像缩写 */
+  /** Avatar initials */
   initials: string
-  /** 头像色系 */
+  /** Avatar hue */
   hue: Hue
-  /** 收款银行与地区 */
+  /** Recipient bank and region */
   bank: string
-  /** 脱敏账号或 IBAN */
+  /** Masked account number or IBAN */
   accountMask: string
-  /** 收款币种代码 */
+  /** Recipient currency code */
   currency: string
-  /** 清算渠道与预计时效 */
+  /** Clearing channel and estimated time */
   eta: string
 }
 
 export interface FxRateTrendItem {
-  /** 货币对名称（如 `USD/CNY`） */
+  /** Currency pair name (e.g. `USD/CNY`) */
   pair: string
-  /** 最新参考汇率 */
+  /** Latest reference rate */
   rate: string
-  /** 当日涨跌幅文案 */
+  /** Daily change text */
   change: string
-  /** 涨跌方向 */
+  /** Direction of change */
   trend: MarketTrend
 }
 
 export interface TransferReceipt {
-  /** 汇款流水号 */
+  /** Transfer reference number */
   referenceNo: string
-  /** 收款人信息 */
+  /** Recipient info */
   beneficiary: TransferBeneficiary
-  /** 汇出币种 */
+  /** Source currency */
   fromCurrency: string
-  /** 入账币种 */
+  /** Destination currency */
   toCurrency: string
-  /** 汇出金额 */
+  /** Amount sent */
   sendAmount: number
-  /** 预计入账金额 */
+  /** Estimated amount received */
   receiveAmount: number
-  /** 手续费（以汇出币种计） */
+  /** Fee (in the source currency) */
   fee: number
-  /** 成交参考汇率 */
+  /** Reference rate at execution */
   rate: number
-  /** 预计到账时效 */
+  /** Estimated arrival time */
   estimatedArrival: string
-  /** 附言备注 */
+  /** Transfer note */
   note: string
-  /** 提交时间 */
+  /** Submitted time */
   createdAt: string
 }
 

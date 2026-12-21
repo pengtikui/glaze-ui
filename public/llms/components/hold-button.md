@@ -1,6 +1,6 @@
-# HoldButton (长按确认按钮)
+# HoldButton
 
-> 需要按住一段时间的确认按钮，防误触高危操作。
+> Press-and-hold confirmation button to guard destructive actions.
 
 ## Installation (shadcn CLI)
 
@@ -16,21 +16,21 @@ npx shadcn@latest add @glaze/hold-button
 
 ## When to Use & Alternatives
 
-- 高风险或不可逆操作（清空环境、回滚生产、撤销密钥），用按住进度防误触
-- 无需额外弹窗打断时替代二次确认
+- High-risk or irreversible actions (purge environment, rollback production, revoke keys) with press-and-hold confirmation
+- Replaces a confirmation modal when you want to avoid interrupting flow
 
 | Alternative | When to Choose It Instead |
 | --- | --- |
-| [AlertDialog (确认对话框)](/llms/components/alert-dialog.md) | 需要详细说明后果或让用户输入确认词 |
-| [Button (按钮)](/llms/components/button.md) | 普通可撤销操作 |
+| [AlertDialog](/llms/components/alert-dialog.md) | When consequences require explanation or typing a confirmation phrase |
+| [Button](/llms/components/button.md) | Standard reversible actions |
 
 ## Keyboard & Reduced Motion
 
 | Key | Action |
 | --- | --- |
-| `长按 Space / Enter` | 推进确认进度直至触发，松手即取消 |
+| `长按 Space / Enter` | Hold Space or Enter to fill confirmation progress; release early to cancel |
 
-- **Reduced Motion**: 系统开启减动效时自动取消过渡与脉冲动画
+- **Reduced Motion**: Automatically disables transitions and pulse animations when reduced motion is enabled
 
 ## API Reference
 
@@ -40,10 +40,10 @@ Extends: `Omit<React.ComponentProps<'button'>, 'onClick'>`
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
-| `duration?` | `number` | `1000` | 长按时长（毫秒） |
-| `onConfirm?` | `() => void` | — | 长按完成后触发 |
-| `holdingLabel?` | `React.ReactNode` | — | 长按过程中的提示文案 |
-| `confirmedLabel?` | `React.ReactNode` | `'已确认'` | 触发完成后的短暂提示文案 |
+| `duration?` | `number` | `1000` | Hold duration (ms) |
+| `onConfirm?` | `() => void` | — | Fired when the hold completes |
+| `holdingLabel?` | `React.ReactNode` | — | Label shown while holding |
+| `confirmedLabel?` | `React.ReactNode` | `'已确认'` | Brief label shown after completion |
 | `variant?` | `HoldButtonVariant` | `'danger'` | — |
 | `size?` | `HoldButtonSize` | `'md'` | — |
 
@@ -51,8 +51,8 @@ Extends: `Omit<React.ComponentProps<'button'>, 'onClick'>`
 
 | Attribute | Description |
 | --- | --- |
-| `data-holding` | 正在长按充能 |
-| `data-confirmed` | 已触发确认 |
+| `data-holding` | Present while holding to charge confirmation |
+| `data-confirmed` | Present once confirmation triggers |
 
 ### CSS Variables
 
@@ -70,13 +70,13 @@ export type HoldButtonVariant = 'primary' | 'danger' | 'secondary'
 export type HoldButtonSize = 'sm' | 'md' | 'lg'
 
 export interface HoldButtonProps extends Omit<React.ComponentProps<'button'>, 'onClick'> {
-  /** 长按时长（毫秒） */
+  /** Hold duration (ms) */
   duration?: number
-  /** 长按完成后触发 */
+  /** Fired when the hold completes */
   onConfirm?: () => void
-  /** 长按过程中的提示文案 */
+  /** Label shown while holding */
   holdingLabel?: React.ReactNode
-  /** 触发完成后的短暂提示文案 */
+  /** Brief label shown after completion */
   confirmedLabel?: React.ReactNode
   variant?: HoldButtonVariant
   size?: HoldButtonSize

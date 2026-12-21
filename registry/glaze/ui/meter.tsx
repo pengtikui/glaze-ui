@@ -4,7 +4,7 @@ import { cn } from 'cn'
 import type { Hue } from '@/lib/tokens'
 
 export interface MeterProps extends React.ComponentProps<typeof BaseMeter.Root> {
-  /** 颜色；auto 按占比变色：65% 以下薄荷、85% 以下杏桃、以上珊瑚 */
+  /** Color; auto changes with the ratio: mint below 65%, peach below 85%, coral above */
   hue?: Hue | 'auto'
 }
 
@@ -22,7 +22,7 @@ const INDICATOR_CLASSES: Record<Hue, string> = {
 
 const MeterContext = React.createContext<{ hue: Hue; ratio: number }>({ hue: 'mint', ratio: 0 })
 
-/** 用量条。`MeterLabel`、`MeterValue` 作为 children 放在条的上方。 */
+/** Usage bar. Put `MeterLabel` and `MeterValue` as children above the bar. */
 export function Meter({
   value,
   min = 0,
@@ -95,7 +95,7 @@ export function MeterLabel({ className, ...props }: React.ComponentProps<typeof 
 
 export interface MeterValueProps
   extends Omit<React.ComponentProps<typeof BaseMeter.Value>, 'children'> {
-  /** 显示的文字；不传时显示占比百分比 */
+  /** Displayed text; shows the percentage when omitted */
   children?: React.ReactNode | ((formattedValue: string, value: number) => React.ReactNode)
 }
 

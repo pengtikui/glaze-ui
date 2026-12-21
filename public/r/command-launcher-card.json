@@ -2,8 +2,8 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "command-launcher-card",
   "type": "registry:component",
-  "title": "W13 命令搜索 (CommandLauncherCard)",
-  "description": "命令搜索（W13 · 尺寸 W）— 卡片内模糊命令筛选与触发",
+  "title": "W13 Command Search (CommandLauncherCard)",
+  "description": "Command Search (W13 · size W) — Inline fuzzy command filtering and execution",
   "dependencies": [
     "cn"
   ],

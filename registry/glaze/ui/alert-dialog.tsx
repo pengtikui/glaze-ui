@@ -30,7 +30,7 @@ export function AlertDialogOverlay({
   )
 }
 
-/** 确认框面板，默认最大宽度 420px，点击遮罩不会关闭。 */
+/** Alert dialog panel, 420px max width by default; clicking the backdrop doesn't close it. */
 export function AlertDialogContent({
   className,
   ...props
@@ -97,7 +97,7 @@ export function AlertDialogDescription({
   )
 }
 
-/** 确认按钮，点击后关闭确认框。危险操作传 `variant="danger"`。 */
+/** Confirm button; closes the dialog on click. Pass `variant="danger"` for destructive actions. */
 export function AlertDialogAction({ variant = 'primary', ...props }: AlertDialogActionProps) {
   return (
     <BaseAlertDialog.Close

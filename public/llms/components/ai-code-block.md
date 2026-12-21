@@ -1,6 +1,6 @@
-# AiCodeBlock (代码块与终端)
+# AiCodeBlock
 
-> AI 输出的代码块（支持 Diff）和终端。
+> Code block with diff highlighting and terminal output for AI responses.
 
 ## Installation (shadcn CLI)
 
@@ -16,12 +16,12 @@ npx shadcn@latest add @glaze/ai-code-block
 
 ## When to Use & Alternatives
 
-- 带语言标签、一键复制和终端输出样式的代码与命令行展示
+- Syntax-labeled code snippets and terminal output with one-click copy
 
 | Alternative | When to Choose It Instead |
 | --- | --- |
-| [AiDiffReview (AI 补丁审查)](/llms/components/ai-diff-review.md) | 需要展示增删行 diff 并审批代码改动 |
-| [JsonViewer (JSON 查看器)](/llms/components/json-viewer.md) | 需要树形折叠节点和复制 JSONPath |
+| [AiDiffReview](/llms/components/ai-diff-review.md) | Reviewing and approving line-level code changes |
+| [JsonViewer](/llms/components/json-viewer.md) | Collapsible JSON tree inspection with JSONPath copy |
 
 ## API Reference
 
@@ -34,8 +34,8 @@ Extends: `React.ComponentProps<'div'>`
 | `code` | `string` | — | — |
 | `language?` | `string` | `'tsx'` | — |
 | `showLineNumbers?` | `boolean` | `true` | — |
-| `diff?` | `boolean` | `false` | 按统一 diff 格式给 +/- 行上色 |
-| `variant?` | `'light' \| 'dark'` | `'light'` | light 放在白卡或柔彩卡里，dark 为深色终端风格 |
+| `diff?` | `boolean` | `false` | Colors +/- lines as a unified diff |
+| `variant?` | `'light' \| 'dark'` | `'light'` | light for white or pastel cards, dark for a dark terminal look |
 
 ### AiCodeBlockHeader
 
@@ -83,7 +83,7 @@ Extends: `Omit<React.ComponentProps<'div'>, 'children'>`
 | `output` | `string` | — | — |
 | `status?` | `'running' \| 'success' \| 'error'` | `'success'` | — |
 | `exitCode?` | `number` | — | — |
-| `cwd?` | `string` | `'~/projects/shop-web'` | 标题栏显示的工作目录 |
+| `cwd?` | `string` | `'~/projects/shop-web'` | Working directory shown in the title bar |
 
 ### Supporting Types
 
@@ -103,8 +103,8 @@ Extends: `Omit<React.ComponentProps<'div'>, 'children'>`
 
 | Attribute | Description |
 | --- | --- |
-| `data-variant` | 代码块底色（light | dark） |
-| `data-status` | 终端运行状态（running | success | error） |
+| `data-variant` | Code block surface theme (light | dark) |
+| `data-status` | Terminal execution status (running | success | error) |
 
 ### CSS Variables
 
@@ -124,9 +124,9 @@ export interface AiCodeBlockProps extends React.ComponentProps<'div'> {
   code: string
   language?: string
   showLineNumbers?: boolean
-  /** 按统一 diff 格式给 +/- 行上色 */
+  /** Colors +/- lines as a unified diff */
   diff?: boolean
-  /** light 放在白卡或柔彩卡里，dark 为深色终端风格 */
+  /** light for white or pastel cards, dark for a dark terminal look */
   variant?: 'light' | 'dark'
 }
 
@@ -197,7 +197,7 @@ export function AiCodeBlockHeader({ className, ...props }: React.ComponentProps<
   )
 }
 
-/** 文件名；传了 children 时右侧再显示语言标签，不传时只显示语言。 */
+/** File name; with children the language tag is shown on the right, otherwise only the language. */
 export function AiCodeBlockTitle({ className, children, ...props }: React.ComponentProps<'div'>) {
   const { language, isDark } = React.useContext(AiCodeBlockContext)
   return (
@@ -243,7 +243,7 @@ export function AiCodeBlockActions({ className, ...props }: React.ComponentProps
   )
 }
 
-/** 切换长行自动换行。 */
+/** Toggles wrapping of long lines. */
 export function AiCodeBlockWrapButton({
   className,
   onClick,
@@ -301,7 +301,7 @@ export function AiCodeBlockCopyButton({
   )
 }
 
-/** 代码区，默认最高 360px，超出滚动；用 `className="max-h-…"` 改高度。 */
+/** Code area, 360px max height by default, scrolls beyond that; change the height with `className="max-h-…"`. */
 export function AiCodeBlockContent({
   className,
   ...props
@@ -362,11 +362,11 @@ export interface AiTerminalProps extends Omit<React.ComponentProps<'div'>, 'chil
   output: string
   status?: 'running' | 'success' | 'error'
   exitCode?: number
-  /** 标题栏显示的工作目录 */
+  /** Working directory shown in the title bar */
   cwd?: string
 }
 
-/** 命令行输出。默认最高约 300px，超出滚动；用 `className="max-h-…"` 改高度。 */
+/** Command output. About 300px max height by default, scrolls beyond that; change the height with `className="max-h-…"`. */
 
 export function AiTerminal({
   command,

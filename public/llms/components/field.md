@@ -1,6 +1,6 @@
-# Field (表单字段)
+# Field
 
-> 把标签、输入框、说明和错误提示组合在一起。
+> Composes a label, control, description, and validation message.
 
 ## Installation (shadcn CLI)
 
@@ -23,7 +23,7 @@ Extends: `React.ComponentProps<typeof BaseField.Root>`
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
-| `orientation?` | `'vertical' \| 'horizontal'` | `'vertical'` | 排布：vertical 标签在上，horizontal 标签与控件同行（复选框、开关） |
+| `orientation?` | `'vertical' \| 'horizontal'` | `'vertical'` | Layout: vertical puts the label on top, horizontal puts label and control on one row (checkboxes, switches) |
 
 ### FieldLabel
 
@@ -71,10 +71,10 @@ Inherits standard Base UI / HTML element props.
 
 | Attribute | Description |
 | --- | --- |
-| `data-invalid` | 字段校验未通过 |
-| `data-valid` | 字段校验通过 |
-| `data-dirty` | 字段值已变更 |
-| `data-touched` | 字段已失焦触碰 |
+| `data-invalid` | Present when field validation fails |
+| `data-valid` | Present when field validation passes |
+| `data-dirty` | Present when the field value has changed |
+| `data-touched` | Present when the field has been blurred |
 
 ## Source Code
 
@@ -84,7 +84,7 @@ import { Field as BaseField } from '@base-ui/react/field'
 import { cn } from 'cn'
 
 export interface FieldProps extends React.ComponentProps<typeof BaseField.Root> {
-  /** 排布：vertical 标签在上，horizontal 标签与控件同行（复选框、开关） */
+  /** Layout: vertical puts the label on top, horizontal puts label and control on one row (checkboxes, switches) */
   orientation?: 'vertical' | 'horizontal'
 }
 
@@ -136,12 +136,12 @@ export function FieldError({ className, ...props }: React.ComponentProps<typeof 
   )
 }
 
-/** 不带样式的原生 input，接入 Field 的校验与无障碍关联；带样式时直接放 Glaze 的 Input。 */
+/** Unstyled native input wired to Field validation and accessibility; for a styled one, use Glaze's Input directly. */
 export function FieldControl(props: React.ComponentProps<typeof BaseField.Control>) {
   return <BaseField.Control data-slot="field-control" {...props} />
 }
 
-/** 一组纵向排列的 Field。 */
+/** A vertical stack of Fields. */
 export function FieldGroup({ className, ...props }: React.ComponentProps<'div'>) {
   return (
     <div
@@ -152,7 +152,7 @@ export function FieldGroup({ className, ...props }: React.ComponentProps<'div'>)
   )
 }
 
-/** 横排 Field 里放标签和说明的一列。 */
+/** Column holding the label and description in a horizontal Field. */
 export function FieldContent({ className, ...props }: React.ComponentProps<'div'>) {
   return (
     <div

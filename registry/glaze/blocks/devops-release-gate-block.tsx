@@ -16,44 +16,44 @@ import { useToast } from '@/components/ui/toast'
 
 export interface DevOpsReleaseGateBlockProps
   extends Omit<React.ComponentProps<'section'>, 'title' | 'onSelect' | 'onSubmit' | 'onChange'> {
-  /** 区块标题（可选，传入时显示顶部标题栏） */
+  /** Block title (optional; shows a header bar when set) */
   title?: string
-  /** 副标题（发布环境或窗口说明） */
+  /** Subtitle (release environment or window) */
   subtitle?: string
-  /** 当前灰度发布版本标识 */
+  /** Current canary release version */
   releaseVersion?: string
-  /** 回滚目标稳定版本标识 */
+  /** Stable version to roll back to */
   stableVersion?: string
-  /** 周均部署频率数值 */
+  /** Average deploys per week */
   deployFrequency?: string | number
-  /** SLO 错误预算剩余百分比 */
+  /** Remaining SLO error budget percentage */
   sloBudgetRemaining?: string | number
-  /** 灰度放量阶段百分比列表 */
+  /** Canary rollout stage percentages */
   stages?: readonly number[]
-  /** 默认所处的灰度阶段索引 */
+  /** Canary stage index selected by default */
   defaultStageIndex?: number
-  /** SLO 卡点子弹图指标 */
+  /** SLO gate bullet chart metrics */
   gateMetrics?: readonly BulletItem[]
-  /** 发布钩子投递与重试配置 */
+  /** Release hook delivery and retry config */
   webhook?: ReleaseWebhookConfig
-  /** 推进灰度流量时触发 */
+  /** Called when canary traffic is promoted */
   onPromote?: (trafficPct: number) => void
-  /** 长按确认回滚时触发 */
+  /** Called when rollback is confirmed with a long press */
   onRollback?: (stableVersion: string) => void
-  /** 回滚后重新发起灰度时触发 */
+  /** Called when the canary restarts after a rollback */
   onRestartRollout?: (trafficPct: number) => void
-  /** 点击钩子立即重试时触发 */
+  /** Called when the retry hook now button is clicked */
   onWebhookRetry?: () => void
 }
 
 export interface ReleaseWebhookConfig {
-  /** 卡片标题 */
+  /** Card title */
   title: string
-  /** 回调地址 */
+  /** Callback URL */
   endpoint: string
-  /** 最近一次失败原因 */
+  /** Most recent failure reason */
   errorMessage: string
-  /** 重试队列记录 */
+  /** Retry queue records */
   attempts: WebhookAttempt[]
 }
 

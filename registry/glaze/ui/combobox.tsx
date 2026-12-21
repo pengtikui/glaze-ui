@@ -13,24 +13,24 @@ import { CONTROL_SOFT, CONTROL_WHITE, POPUP_SURFACE, POPUP_TRANSITION_CLASS } fr
 
 export interface ComboboxInputProps
   extends Omit<React.ComponentProps<typeof BaseCombobox.Input>, 'className' | 'size'> {
-  /** 加在输入框外壳上 */
+  /** Goes on the input shell */
   className?: string
-  /** 底色：soft 放在白卡上，white 放在页面背景上 */
+  /** Background: soft on white cards, white on the page background */
   surface?: InputSurface
-  /** 高度：sm 36px，md 44px */
+  /** Height: sm 36px, md 44px */
   size?: InputSize
-  /** 左侧的搜索图标 */
+  /** Search icon on the left */
   showIcon?: boolean
-  /** 右侧的展开按钮 */
+  /** Expand button on the right */
   showTrigger?: boolean
-  /** 有值时右侧的清空按钮 */
+  /** Clear button on the right when there is a value */
   showClear?: boolean
 }
 
-/** 可搜索下拉的根部件，不渲染 DOM。 */
+/** Searchable select root; renders no DOM. */
 export const Combobox = BaseCombobox.Root
 
-/** 带搜索图标、清空和展开按钮的输入框。`className` 落在外壳上，其余 props 落在 input 上。 */
+/** Input with search icon, clear and expand buttons. `className` goes on the shell, other props go on the input. */
 export function ComboboxInput({
   className,
   surface = 'soft',
@@ -114,7 +114,7 @@ export interface ComboboxContentProps
       'side' | 'sideOffset' | 'align' | 'alignOffset' | 'anchor'
     > {}
 
-/** 下拉面板。`className` 落在面板上。 */
+/** Dropdown panel. `className` goes on the panel. */
 export function ComboboxContent({
   side,
   sideOffset = 8,
@@ -249,11 +249,11 @@ export function ComboboxValue(props: React.ComponentProps<typeof BaseCombobox.Va
 }
 
 export interface ComboboxChipsProps extends React.ComponentProps<typeof BaseCombobox.Chips> {
-  /** 底色：soft 放在白卡上，white 放在页面背景上 */
+  /** Background: soft on white cards, white on the page background */
   surface?: InputSurface
 }
 
-/** 多选时放已选标签和输入框的外壳；把 useComboboxAnchor() 的 ref 传给它，再传给 ComboboxContent 的 anchor。 */
+/** Shell holding selected chips and the input in multi-select; pass it the ref from useComboboxAnchor(), and pass the same ref to ComboboxContent's anchor. */
 export function ComboboxChips({ surface = 'soft', className, ...props }: ComboboxChipsProps) {
   return (
     <BaseCombobox.Chips
@@ -269,7 +269,7 @@ export function ComboboxChips({ surface = 'soft', className, ...props }: Combobo
 }
 
 export interface ComboboxChipProps extends React.ComponentProps<typeof BaseCombobox.Chip> {
-  /** 标签右侧的移除按钮 */
+  /** Remove button on the right of a chip */
   showRemove?: boolean
 }
 
@@ -320,28 +320,28 @@ export function ComboboxChipsInput({
 
 export interface ComboboxTagInputProps
   extends Omit<React.ComponentProps<'div'>, 'defaultValue' | 'onChange'> {
-  /** 已输入的标签列表（受控） */
+  /** Entered chips (controlled) */
   value?: string[]
-  /** 默认标签列表（非受控） */
+  /** Default chips (uncontrolled) */
   defaultValue?: string[]
-  /** 标签变更回调 */
+  /** Chips change callback */
   onValueChange?: (tags: string[]) => void
-  /** 底色：soft 放在白卡上，white 放在页面背景上 */
+  /** Background: soft on white cards, white on the page background */
   surface?: InputSurface
-  /** 输入占位提示 */
+  /** Input placeholder */
   placeholder?: string
-  /** 分隔符，粘贴或键入时自动拆分；默认逗号、分号与换行 */
+  /** Separators that split input on paste or typing; defaults to comma, semicolon and newline */
   delimiters?: RegExp
-  /** 自定义校验函数，返回 false 时忽略该项 */
+  /** Custom validator; items returning false are ignored */
   validate?: (tag: string) => boolean
-  /** 最大标签数量 */
+  /** Max number of chips */
   maxTags?: number
-  /** 允许重复值 */
+  /** Allows duplicate values */
   allowDuplicates?: boolean
   disabled?: boolean
 }
 
-/** 自由标签/邮箱芯片输入，沿用 ComboboxChips 外观，支持回车创建、批量粘贴拆分与两次 Backspace 删除。 */
+/** Free-form tag / email chip input with the ComboboxChips look; Enter creates a chip, pasted lists are split, Backspace twice removes one. */
 export function ComboboxTagInput({
   value: controlledValue,
   defaultValue = [],
@@ -493,7 +493,7 @@ export function ComboboxTagInput({
   )
 }
 
-/** 多选标签外壳的 ref，传给 ComboboxChips 和 ComboboxContent 的 anchor。 */
+/** Ref for the multi-select chip shell; pass it to ComboboxChips and to ComboboxContent's anchor. */
 export function useComboboxAnchor() {
   return React.useRef<HTMLDivElement | null>(null)
 }

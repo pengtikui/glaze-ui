@@ -2,8 +2,8 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "topology-map-card",
   "type": "registry:component",
-  "title": "F15 网络拓扑 (TopologyMapCard)",
-  "description": "网络拓扑（F15 · 尺寸 F）— 实时流量连线 · 上下游路径追踪 · 缩放工具栏",
+  "title": "F15 Network Topology (TopologyMapCard)",
+  "description": "Network Topology (F15 · size F) — Live traffic edges · upstream/downstream path trace · zoom toolbar",
   "dependencies": [
     "@phosphor-icons/react",
     "cn"

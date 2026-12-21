@@ -7,39 +7,39 @@ import { getSocialPlatform, SocialPlatformBadge, type SocialPlatformId } from '@
 import { alpha, HUE_PALETTES, SEMANTIC_TOKENS, TILE_THEMES, type Status, type TileTone, glass } from '@/lib/tokens'
 
 export interface SocialFollowerCardProps extends CardTileProps {
-  /** 平台预设，自动匹配图标、颜色和默认动词 */
+  /** Platform preset; sets the icon, color and default verb */
   platform?: SocialPlatformId
-  /** 平台名称覆盖（默认取平台预设名） */
+  /** Platform name override (defaults to the preset name) */
   platformName?: string
-  /** 账号 Handle，如 @linmo_ui */
+  /** Account handle, e.g. @linmo_ui */
   handle: string
-  /** 粉丝 / 订阅数大字展示，如 42.8K */
+  /** Follower / subscriber count in large type, e.g. 42.8K */
   followers: string
-  /** 粉丝单位说明（默认取平台预设） */
+  /** Follower unit label (defaults to the platform preset) */
   metricLabel?: string
-  /** 近期增长标签，如 +1.2K */
+  /** Recent growth tag, e.g. +1.2K */
   delta?: string
-  /** 增长标签语义状态 */
+  /** Semantic status of the growth tag */
   deltaStatus?: Status
-  /** 是否展示认证徽章 */
+  /** Whether to show the verified badge */
   verified?: boolean
-  /** 初始关注/订阅状态 */
+  /** Initial follow/subscribe state */
   defaultFollowing?: boolean
-  /** 是否展示更新提醒小铃铛按钮（适合 YouTube / B站 / 播客） */
+  /** Whether to show the notification bell button (suits YouTube / Bilibili / podcasts) */
   showBell?: boolean
-  /** 可选 7 天微柱增长趋势数组（0–100） */
+  /** Optional 7-day mini bar growth values (0–100) */
   trendBars?: number[]
-  /** 关注按钮文案覆盖 */
+  /** Follow button text override */
   followLabel?: string
-  /** 已关注按钮文案覆盖 */
+  /** Following button text override */
   followingLabel?: string
-  /** 自定义图标覆盖 */
+  /** Custom icon override */
   icon?: React.ReactNode
-  /** 外部主页链接 */
+  /** External profile link */
   href?: string
-  /** 关注状态切换回调 */
+  /** Called when follow is toggled */
   onFollowChange?: (following: boolean) => void
-  /** 卡片色调 */
+  /** Card tone */
   tone?: TileTone
 }
 

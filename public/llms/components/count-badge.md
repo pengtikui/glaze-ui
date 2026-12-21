@@ -1,6 +1,6 @@
-# CountBadge (数字角标)
+# CountBadge
 
-> 显示数量的小徽标。
+> Compact badge for displaying numeric counts.
 
 ## Installation (shadcn CLI)
 
@@ -16,12 +16,12 @@ npx shadcn@latest add @glaze/count-badge
 
 ## When to Use & Alternatives
 
-- 菜单项、标签页或消息入口旁展示未读数与条目数
+- Display unread counts or item totals next to menu items, tabs, or inbox triggers
 
 | Alternative | When to Choose It Instead |
 | --- | --- |
-| [StatusPill (状态标签)](/llms/components/status-pill.md) | 表达状态文字而非纯数字 |
-| [RollingNumber (滚动数字)](/llms/components/rolling-number.md) | 大号 KPI 数字变化时需要平滑滚动过渡 |
+| [StatusPill](/llms/components/status-pill.md) | Text-based status labels rather than bare numbers |
+| [RollingNumber](/llms/components/rolling-number.md) | Smooth animated transitions for large KPI values |
 
 ## API Reference
 
@@ -32,7 +32,7 @@ Extends: `React.ComponentProps<'span'>`
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
 | `count` | `number \| string` | — | — |
-| `hue?` | `Hue \| 'ink' \| 'neutral'` | `'coral'` | 颜色；ink 为反色，neutral 为灰底 |
+| `hue?` | `Hue \| 'ink' \| 'neutral'` | `'coral'` | Color; ink is inverse, neutral is a gray background |
 
 ## Source Code
 
@@ -43,14 +43,14 @@ import type { Hue } from '@/lib/tokens'
 
 export interface CountBadgeProps extends React.ComponentProps<'span'> {
   count: number | string
-  /** 颜色；ink 为反色，neutral 为灰底 */
+  /** Color; ink is inverse, neutral is a gray background */
   hue?: Hue | 'ink' | 'neutral'
 }
 
 const HUE_CLASSES: Record<Hue | 'ink' | 'neutral', string> = {
   ink: 'bg-glaze-inverse text-glaze-on-inverse',
   neutral: 'bg-glaze-n50 text-glaze-n700',
-  // 实色底上的字在两种模式下都是白色
+  // Text on solid fills is white in both color modes
   sky: 'glaze-on-dark bg-glaze-sky-500 text-glaze-n0',
   mint: 'glaze-on-dark bg-glaze-mint-500 text-glaze-n0',
   peach: 'glaze-on-dark bg-glaze-peach-500 text-glaze-n0',

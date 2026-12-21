@@ -1,6 +1,6 @@
-# DirectionProvider (文字方向)
+# DirectionProvider
 
-> 设置从左到右或从右到左（RTL）。
+> Sets left-to-right (LTR) or right-to-left (RTL) reading direction.
 
 ## Installation (shadcn CLI)
 

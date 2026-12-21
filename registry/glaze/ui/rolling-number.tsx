@@ -7,19 +7,19 @@ export type RollingNumberTrend = 'up' | 'down' | 'flat'
 
 export interface RollingNumberProps
   extends Omit<React.ComponentProps<'span'>, 'children' | 'prefix'> {
-  /** 要展示的数值，变化时平滑滚动过渡 */
+  /** Value to display; rolls smoothly when it changes */
   value: number
-  /** Intl.NumberFormat 格式化选项 */
+  /** Intl.NumberFormat options */
   format?: Intl.NumberFormatOptions
-  /** 地区格式，默认 zh-CN */
+  /** Locale, defaults to zh-CN */
   locale?: string
-  /** 数值前缀，如 ¥、+ */
+  /** Value prefix, e.g. ¥, + */
   prefix?: React.ReactNode
-  /** 数值后缀，如 %、ms */
+  /** Value suffix, e.g. %, ms */
   suffix?: React.ReactNode
-  /** 按涨跌方向着色（遵循红涨绿跌 TREND_HUES） */
+  /** Colors by trend direction (red-up/green-down via TREND_HUES) */
   colorByTrend?: boolean
-  /** 首次挂载时从 0 滚动到目标值 */
+  /** Rolls from 0 to the target value on first mount */
   animateOnMount?: boolean
 }
 

@@ -2,8 +2,8 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "bar-list-card",
   "type": "registry:component",
-  "title": "T1 排行列表 (BarListCard)",
-  "description": "排行列表（T1 · 尺寸 T）— 总指标 · 进度条排行列表",
+  "title": "T1 Ranked Bar List (BarListCard)",
+  "description": "Ranked Bar List (T1 · size T) — Total metric · ranked horizontal progress rows",
   "dependencies": [
     "cn"
   ],

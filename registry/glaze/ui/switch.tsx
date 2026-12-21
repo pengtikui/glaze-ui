@@ -4,14 +4,14 @@ import { cn } from 'cn'
 import { HUE_PALETTES, type Hue } from '@/lib/tokens'
 
 export interface SwitchProps extends React.ComponentProps<typeof BaseSwitch.Root> {
-  /** 开启时的底色 */
+  /** Background when on */
   hue?: Hue | 'ink'
   size?: 'sm' | 'md'
 }
 
 const SwitchSizeContext = React.createContext<'sm' | 'md'>('md')
 
-/** 开关本体，文字标签由外层 `<label>` 或 Field 组合。不传 children 时渲染默认的 SwitchThumb。 */
+/** The switch itself; compose the text label with an outer `<label>` or Field. Renders the default SwitchThumb when children is omitted. */
 export function Switch({
   hue = 'mint',
   size = 'md',
@@ -51,7 +51,7 @@ export function Switch({
   )
 }
 
-/** 开关里的圆形滑块，尺寸跟随 Switch 的 `size`。 */
+/** Round thumb inside the switch; its size follows the Switch's `size`. */
 export function SwitchThumb({
   className,
   ...props

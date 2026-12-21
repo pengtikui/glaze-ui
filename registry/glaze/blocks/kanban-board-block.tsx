@@ -24,55 +24,55 @@ import type { Hue } from '@/lib/tokens'
 export type KanbanPriority = 'high' | 'medium' | 'low'
 
 export interface KanbanTask {
-  /** 任务编号 */
+  /** Task ID */
   id: string
-  /** 任务标题 */
+  /** Task title */
   title: string
-  /** 分类标签文本 */
+  /** Category tag text */
   tag: string
-  /** 分类标签色系 */
+  /** Category tag hue */
   tagHue: Hue
-  /** 优先级 */
+  /** Priority */
   priority: KanbanPriority
-  /** 负责人头像缩写 */
+  /** Assignee avatar initials */
   assignee: string
-  /** 负责人头像色系 */
+  /** Assignee avatar hue */
   assigneeHue: Hue
-  /** 截止日期 */
+  /** Due date */
   due: string
-  /** 评论数 */
+  /** Comment count */
   comments: number
-  /** 故事点数，汇总展示在列头 */
+  /** Story points, summed in the column header */
   points: number
 }
 
 export interface KanbanColumn {
-  /** 列唯一标识 */
+  /** Unique column ID */
   id: string
-  /** 列标题 */
+  /** Column title */
   title: string
-  /** 列标签色系 */
+  /** Column tag hue */
   hue: Hue
-  /** 在制品数量上限，超出后触发提醒 */
+  /** WIP limit; exceeding it shows a warning */
   limit?: number
 }
 
-/** 按列 ID 索引的任务列表（按展示顺序排列） */
+/** Task lists keyed by column ID (in display order) */
 export type KanbanBoardState = Record<string, KanbanTask[]>
 
 export interface KanbanBoardBlockProps
   extends Omit<React.ComponentProps<'section'>, 'title' | 'onSelect' | 'onSubmit' | 'onChange'> {
-  /** 区块标题 */
+  /** Block title */
   title?: string
-  /** 副标题 */
+  /** Subtitle */
   subtitle?: string
-  /** 看板列定义 */
+  /** Board column definitions */
   columns?: KanbanColumn[]
-  /** 初始任务分组数据 */
+  /** Initial task groups */
   defaultTasks?: KanbanBoardState
-  /** 拖拽落位或快速新建任务后触发 */
+  /** Called after a task is dropped or quick-created */
   onTasksChange?: (tasks: KanbanBoardState) => void
-  /** 点击任务卡片或打开按钮时触发 */
+  /** Called when a task card or its open button is clicked */
   onTaskOpen?: (task: KanbanTask, columnId: string) => void
 }
 

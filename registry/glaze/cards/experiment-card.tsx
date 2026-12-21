@@ -8,40 +8,40 @@ import { Tile, type CardTileProps } from '@/components/ui/tile'
 import { HUE_PALETTES, TILE_THEMES, type Hue, type Status, type TileTone } from '@/lib/tokens'
 
 export interface ExperimentVariant {
-  /** 分组唯一标识 */
+  /** Unique variant ID */
   id: string
-  /** 分组名称（如 "对照组 A"、"实验组 B"） */
+  /** Variant name (e.g. "Control A", "Variant B") */
   name: string
-  /** 核心指标展示值（如 "4.82%"） */
+  /** Primary metric display value (e.g. "4.82%") */
   rate: string
-  /** 对比条占比（0–100） */
+  /** Comparison bar share (0–100) */
   percent: number
-  /** 样本量说明（如 "12.4k 样本"） */
+  /** Sample size text (e.g. "12.4k samples") */
   samples: string
-  /** 是否为胜出分组 */
+  /** Whether this variant is the winner */
   winner?: boolean
-  /** 分组条颜色 */
+  /** Variant bar color */
   hue?: Hue
 }
 
 export interface ExperimentCardProps extends CardTileProps {
-  /** 实验名称 */
+  /** Experiment name */
   title: string
-  /** 实验状态 */
+  /** Experiment status */
   status?: Status
-  /** 状态文案 */
+  /** Status text */
   statusLabel?: string
-  /** 统计置信度（如 "98.4%"） */
+  /** Statistical confidence (e.g. "98.4%") */
   confidence: string
-  /** 相对提升幅度（如 "+14.2%"） */
+  /** Relative lift (e.g. "+14.2%") */
   uplift: string
-  /** 实验分组列表 */
+  /** Experiment variants */
   variants: ExperimentVariant[]
-  /** 发布按钮文案 */
+  /** Ship button text */
   shipLabel?: string
-  /** 点击发布胜出分组时触发 */
+  /** Called when the winning variant is shipped */
   onShip?: (variantId: string) => void
-  /** 卡片底色 */
+  /** Card background */
   tone?: TileTone
 }
 

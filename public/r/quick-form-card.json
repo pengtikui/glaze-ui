@@ -2,8 +2,8 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "quick-form-card",
   "type": "registry:component",
-  "title": "L19 快捷表单 (QuickFormCard)",
-  "description": "快捷表单（L19 · 尺寸 L）— 轻量工单提交与实时校验",
+  "title": "L19 Quick Form (QuickFormCard)",
+  "description": "Quick Form (L19 · size L) — Lightweight ticket submission with live validation",
   "dependencies": [
     "cn"
   ],

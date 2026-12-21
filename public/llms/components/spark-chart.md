@@ -1,6 +1,6 @@
-# SparkChart (迷你图)
+# SparkChart
 
-> 放在卡片里的迷你趋势图，没有坐标轴。
+> Axis-free sparkline chart designed to sit inside cards.
 
 ## Installation (shadcn CLI)
 
@@ -16,15 +16,15 @@ npx shadcn@latest add @glaze/spark-chart
 
 ## When to Use & Alternatives
 
-- 指标卡片、表格行或列表里无坐标轴的极简趋势缩略图
+- Minimal axis-free trend sparkline inside metric cards, table rows, or lists
 
 | Alternative | When to Choose It Instead |
 | --- | --- |
-| [LineChart (折线图)](/llms/components/line-chart.md) | 需要坐标轴刻度、图例与逐点交互 Tooltip |
+| [LineChart](/llms/components/line-chart.md) | Axis ticks, legends, and interactive point tooltips |
 
 ## Keyboard & Reduced Motion
 
-- **Reduced Motion**: useChartAnimate 在系统减动效时关闭 Recharts 过渡动画
+- **Reduced Motion**: useChartAnimate disables Recharts transitions when reduced motion is enabled
 
 ## API Reference
 
@@ -36,9 +36,9 @@ Extends: `Omit<React.ComponentProps<'div'>, 'children' | 'color'>`
 | --- | --- | --- | --- |
 | `data` | `SparkChartDataItem[]` | — | — |
 | `variant?` | `'line' \| 'area' \| 'bar'` | `'line'` | — |
-| `color?` | `string` | — | 主色，优先于 hue |
+| `color?` | `string` | — | Main color; takes precedence over hue |
 | `hue?` | `Hue` | — | — |
-| `mutedColor?` | `string` | — | 柱状迷你图里非末根柱子的颜色 |
+| `mutedColor?` | `string` | — | Color of bars other than the last in a bar sparkline |
 | `highlightLast?` | `boolean` | `true` | — |
 | `curve?` | `'monotone' \| 'natural' \| 'linear'` | `'monotone'` | — |
 | `strokeWidth?` | `number` | `2.4` | — |
@@ -79,10 +79,10 @@ import {
 export interface SparkChartProps extends Omit<React.ComponentProps<'div'>, 'children' | 'color'> {
   data: SparkChartDataItem[]
   variant?: 'line' | 'area' | 'bar'
-  /** 主色，优先于 hue */
+  /** Main color; takes precedence over hue */
   color?: string
   hue?: Hue
-  /** 柱状迷你图里非末根柱子的颜色 */
+  /** Color of bars other than the last in a bar sparkline */
   mutedColor?: string
   highlightLast?: boolean
   curve?: 'monotone' | 'natural' | 'linear'

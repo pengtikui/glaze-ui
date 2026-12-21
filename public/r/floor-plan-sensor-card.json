@@ -2,8 +2,8 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "floor-plan-sensor-card",
   "type": "registry:component",
-  "title": "L9 房间传感器 (FloorPlanSensorCard)",
-  "description": "房间传感器（L9 · 尺寸 L）— 4 房间温湿度与灯光状态",
+  "title": "L9 Room Sensors (FloorPlanSensorCard)",
+  "description": "Room Sensors (L9 · size L) — 4-room temperature, humidity, and lighting status",
   "dependencies": [
     "cn"
   ],

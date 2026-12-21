@@ -15,17 +15,17 @@ import { PRESS_CLASS } from '@/lib/motion'
 import { TILE_THEMES, type Hue, type TileTone } from '@/lib/tokens'
 
 export interface DateRangeCardProps extends CardTileProps {
-  /** 卡片标题 */
+  /** Card title */
   title?: string
-  /** 默认起始日期 */
+  /** Default start date */
   defaultFrom?: Date
-  /** 默认结束日期 */
+  /** Default end date */
   defaultTo?: Date
-  /** 快捷天数预设列表 */
+  /** Quick day-count presets */
   presets?: { label: string; days: number }[]
-  /** 日历强调色 */
+  /** Calendar accent color */
   accent?: Hue | 'ink'
-  /** 日期区间变更回调 */
+  /** Called when the date range changes */
   onChange?: (range: DateRange | undefined) => void
 }
 

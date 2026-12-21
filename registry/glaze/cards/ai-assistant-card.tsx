@@ -30,13 +30,13 @@ export interface AiAssistantTurn {
 }
 
 export interface AiAssistantCardProps extends CardTileProps {
-  /** 助手卡片标题 */
+  /** Assistant card title */
   title?: string
-  /** 当前模型标签 */
+  /** Current model label */
   modelLabel?: string
-  /** 默认对话轮次 */
+  /** Default conversation turns */
   defaultTurns?: AiAssistantTurn[]
-  /** 发送消息回调 */
+  /** Called when a message is sent */
   onSend?: (text: string) => void
 }
 

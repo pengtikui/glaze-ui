@@ -16,81 +16,81 @@ import type { Hue, TileTone } from '@/lib/tokens'
 
 export interface WorkspaceRoadmapBlockProps
   extends Omit<React.ComponentProps<'section'>, 'title' | 'onSelect' | 'onSubmit' | 'onChange'> {
-  /** 区块标题 */
+  /** Block title */
   title?: string
-  /** 可选副标题（展示数据或状态） */
+  /** Optional subtitle (data or status) */
   subtitle?: string
-  /** 各季度路线图数据集 */
+  /** Roadmap datasets per quarter */
   quarters?: RoadmapQuarterData[]
-  /** 默认选中的季度标识 */
+  /** Initially selected quarter ID */
   defaultQuarter?: string
-  /** 默认选中的负责人筛选（`'all'` 表示全部） */
+  /** Initially selected owner filter (`'all'` means everyone) */
   defaultOwner?: string
-  /** 切换季度或负责人筛选时触发 */
+  /** Called when the quarter or owner filter changes */
   onFilterChange?: (filter: { quarter: string; owner: string }) => void
 }
 
 export interface RoadmapGanttLane {
-  /** 任务名称 */
+  /** Task name */
   name: string
-  /** 负责人姓名 */
+  /** Owner name */
   owner: string
-  /** 起点百分比（0–100） */
+  /** Start offset percentage (0–100) */
   startPct: number
-  /** 宽度百分比（0–100） */
+  /** Width percentage (0–100) */
   widthPct: number
-  /** 任务色系 */
+  /** Task hue */
   hue: Hue
 }
 
 export interface RoadmapMilestoneItem {
-  /** 里程碑唯一标识 */
+  /** Unique milestone ID */
   id: string
-  /** 版本标签 */
+  /** Version tag */
   version: string
-  /** 里程碑标题 */
+  /** Milestone title */
   title: string
-  /** 当前完成百分比（0–100） */
+  /** Current completion percentage (0–100) */
   progress: number
-  /** 目标交付日期 */
+  /** Target delivery date */
   dueDate: string
-  /** 负责成员列表 */
+  /** Assigned members */
   owners: { name: string; initials: string; hue: Hue }[]
-  /** 卡片底色 */
+  /** Card background */
   tone?: TileTone
 }
 
 export interface RoadmapActivityItem {
-  /** 操作人姓名 */
+  /** Actor name */
   user: string
-  /** 头像缩写 */
+  /** Avatar initials */
   initials: string
-  /** 头像色系 */
+  /** Avatar hue */
   hue: Hue
-  /** 动作描述 */
+  /** Action description */
   action: string
-  /** 关联目标 */
+  /** Related goal */
   target: string
-  /** 发生时间 */
+  /** Occurred at */
   time: string
 }
 
 export interface RoadmapQuarterData {
-  /** 季度标识 */
+  /** Quarter ID */
   id: string
-  /** 季度显示文案 */
+  /** Quarter label */
   label: string
-  /** 阶段时间线副标题 */
+  /** Phase timeline subtitle */
   phaseSubtitle: string
-  /** 阶段节点列表 */
+  /** Phase nodes */
   phases: PhaseItem[]
-  /** 甘特图周刻度 */
+  /** Gantt chart week ticks */
   weeks: string[]
-  /** 甘特图任务泳道 */
+  /** Gantt chart task lanes */
   lanes: RoadmapGanttLane[]
-  /** 关键里程碑列表 */
+  /** Key milestones */
   milestones: RoadmapMilestoneItem[]
-  /** 近期里程碑动态 */
+  /** Recent milestone activity */
   feed: RoadmapActivityItem[]
 }
 

@@ -19,22 +19,22 @@ import {
 
 export interface PieChartProps extends Omit<React.ComponentProps<'div'>, 'children'> {
   data: PieChartItem[]
-  /** 环形图或实心饼图 */
+  /** Donut or solid pie chart */
   variant?: 'donut' | 'pie'
   tone?: TileTone
   innerRadius?: number | string
   outerRadius?: number | string
   paddingAngle?: number
   cornerRadius?: number
-  /** 环形图中心的主数值 */
+  /** Main value in the donut center */
   centerValue?: React.ReactNode
-  /** 环形图中心数值下方的说明 */
+  /** Caption below the center value */
   centerLabel?: React.ReactNode
   showTooltip?: boolean
   showLegend?: boolean
   valueFormatter?: (value: number | string, name?: string) => React.ReactNode
   animate?: boolean
-  /** 追加到 Recharts 图表里的元素，如自定义的 ChartTooltip */
+  /** Elements appended inside the Recharts chart, e.g. a custom ChartTooltip */
   children?: React.ReactNode
 }
 

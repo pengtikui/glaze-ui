@@ -13,61 +13,61 @@ import { useToast } from '@/components/ui/toast'
 import { TREND_HUES } from '@/lib/tokens'
 
 export interface MarketBreadthBucket {
-  /** 涨跌幅区间标签，如 `涨停`、`3~5%`、`平` */
+  /** Change range label, e.g. `Limit up`, `3~5%`, `Flat` */
   label: string
-  /** 区间内的个股家数 */
+  /** Number of stocks in the range */
   count: number
-  /** 区间涨跌方向 */
+  /** Direction of the range */
   trend: 'up' | 'down' | 'flat'
 }
 
 export interface MarketCapitalFlow {
-  /** 板块名称 */
+  /** Sector name */
   name: string
-  /** 主力净流入额，负值表示净流出 */
+  /** Net main-force inflow; negative means net outflow */
   net: number
 }
 
 export interface MarketOverviewData {
-  /** 市场唯一标识 */
+  /** Unique market ID */
   id: string
-  /** 市场名称 */
+  /** Market name */
   label: string
-  /** 交易时段状态文案 */
+  /** Trading session status text */
   session: string
-  /** 交易时段状态胶囊类型 */
+  /** Trading session status pill type */
   sessionStatus: 'normal' | 'warning' | 'info'
-  /** 核心指数行情卡片数据 */
+  /** Key index quote cards */
   indices: Omit<QuoteCardProps, 'tone'>[]
-  /** 市场情绪指标 */
+  /** Market sentiment indicators */
   sentiment: { score: number; label: string; yesterday: number; lastWeek: number }
-  /** 板块涨跌热力数据 */
+  /** Sector change heatmap data */
   sectors: SectorHeatmapItem[]
-  /** 涨跌幅榜单数据 */
+  /** Top gainers/losers lists */
   movers: MarketMoversList[]
-  /** 涨跌家数分布数据 */
+  /** Advance/decline distribution */
   breadth: MarketBreadthBucket[]
-  /** 板块资金流向数据 */
+  /** Sector fund flow data */
   flows: MarketCapitalFlow[]
-  /** 资金流向金额单位 */
+  /** Fund flow amount unit */
   flowUnit: string
 }
 
 export interface MarketOverviewBlockProps
   extends Omit<React.ComponentProps<'section'>, 'title' | 'onSelect' | 'onSubmit' | 'onChange'> {
-  /** 区块标题 */
+  /** Block title */
   title?: string
-  /** 副标题 */
+  /** Subtitle */
   subtitle?: string
-  /** 可切换的市场数据集 */
+  /** Switchable market datasets */
   markets?: MarketOverviewData[]
-  /** 默认选中的市场 ID */
+  /** Initially selected market ID */
   defaultMarket?: string
-  /** 顶部滚动行情条数据，传空数组隐藏 */
+  /** Top scrolling ticker data; pass an empty array to hide */
   ticker?: TickerTapeItem[]
-  /** 切换市场时触发 */
+  /** Called when the market changes */
   onMarketChange?: (id: string) => void
-  /** 点击跑马灯或涨跌榜标的时触发 */
+  /** Called when a ticker or leaderboard symbol is clicked */
   onSymbolSelect?: (symbol: string) => void
 }
 

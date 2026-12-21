@@ -47,25 +47,25 @@ function useDatePickerContext() {
 }
 
 export interface DatePickerProps {
-  /** 选中日期（受控） */
+  /** Selected date (controlled) */
   value?: Date
-  /** 默认选中日期（非受控） */
+  /** Default selected date (uncontrolled) */
   defaultValue?: Date
-  /** 选中日期变化回调 */
+  /** Called when the selected date changes */
   onValueChange?: (date: Date | undefined) => void
-  /** 浮层打开状态（受控） */
+  /** Popup open state (controlled) */
   open?: boolean
   defaultOpen?: boolean
   onOpenChange?: (open: boolean) => void
-  /** 选中日期后自动收起浮层 */
+  /** Closes the popup after a date is selected */
   closeOnSelect?: boolean
-  /** 展示格式，默认 yyyy/MM/dd */
+  /** Display format, defaults to yyyy/MM/dd */
   formatStr?: string
-  /** date-fns 语言包 */
+  /** date-fns locale */
   locale?: Locale
-  /** 日历高亮色 */
+  /** Calendar highlight color */
   accent?: CalendarAccent
-  /** 禁用选择 */
+  /** Disables selection */
   disabled?: boolean
   children?: React.ReactNode
 }
@@ -134,23 +134,23 @@ export function DatePicker({
 }
 
 export interface DateRangePickerProps {
-  /** 选中日期区间（受控） */
+  /** Selected date range (controlled) */
   value?: DateRange
-  /** 默认选中区间（非受控） */
+  /** Default selected range (uncontrolled) */
   defaultValue?: DateRange
-  /** 选中区间变化回调 */
+  /** Called when the selected range changes */
   onValueChange?: (range: DateRange | undefined) => void
-  /** 浮层打开状态（受控） */
+  /** Popup open state (controlled) */
   open?: boolean
   defaultOpen?: boolean
   onOpenChange?: (open: boolean) => void
-  /** 展示格式，默认 yyyy/MM/dd */
+  /** Display format, defaults to yyyy/MM/dd */
   formatStr?: string
-  /** date-fns 语言包 */
+  /** date-fns locale */
   locale?: Locale
-  /** 日历高亮色 */
+  /** Calendar highlight color */
   accent?: CalendarAccent
-  /** 禁用选择 */
+  /** Disables selection */
   disabled?: boolean
   children?: React.ReactNode
 }
@@ -218,9 +218,9 @@ export function DateRangePicker({
 
 export interface DatePickerTriggerProps
   extends Omit<React.ComponentProps<typeof PopoverTrigger>, 'className'> {
-  /** 底色：soft 放在白卡上，white 放在页面背景上 */
+  /** Background: soft on white cards, white on the page background */
   surface?: DatePickerSurface
-  /** 高度：sm 36px，md 44px */
+  /** Height: sm 36px, md 44px */
   size?: DatePickerSize
   className?: string
 }
@@ -276,9 +276,9 @@ export function DatePickerTrigger({
 }
 
 export interface DatePickerValueProps extends React.ComponentProps<'span'> {
-  /** 未选择时的占位文案 */
+  /** Placeholder text when nothing is selected */
   placeholder?: string
-  /** 覆盖父级格式化串 */
+  /** Overrides the parent format string */
   formatStr?: string
 }
 
@@ -329,17 +329,17 @@ export function DatePickerContent({
 }
 
 export interface DatePickerCalendarProps extends Omit<CalendarStyleProps, 'surface'> {
-  /** 同时显示的月份数 */
+  /** Number of months shown at once */
   numberOfMonths?: number
-  /** 默认展示的月份 */
+  /** Month shown by default */
   defaultMonth?: Date
-  /** 禁用日期规则 */
+  /** Disabled date matcher */
   disabled?: Matcher | Matcher[]
-  /** 是否显示上/下月补齐日期 */
+  /** Whether to show days from the previous / next month */
   showOutsideDays?: boolean
-  /** 覆盖语言包 */
+  /** Overrides the locale */
   locale?: Locale
-  /** 单元格密度 */
+  /** Cell density */
   size?: CalendarSize
   className?: string
 }
@@ -403,9 +403,9 @@ export function DatePickerPresets({ className, ...props }: React.ComponentProps<
 }
 
 export interface DatePickerPresetProps extends Omit<React.ComponentProps<'button'>, 'value'> {
-  /** 点击后设置的日期或区间 */
+  /** Date or range set on click */
   value: Date | DateRange
-  /** 选中后关闭浮层 */
+  /** Closes the popup after selection */
   closeOnSelect?: boolean
 }
 

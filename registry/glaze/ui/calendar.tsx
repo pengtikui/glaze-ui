@@ -19,13 +19,13 @@ export type CalendarSurface = 'card' | 'soft' | 'embedded'
 export type CalendarSize = 'sm' | 'md' | 'lg'
 
 export interface CalendarStyleProps {
-  /** 选中日期与区间的高亮色：默认 ink，或 9 组颜色之一 */
+  /** Highlight color for selected dates and ranges: ink by default, or one of the 9 hues */
   accent?: CalendarAccent
-  /** 外观：card（白色卡片）、soft（浅灰底）、embedded（透明、无内边距，适合放进 Popover / Tile） */
+  /** Appearance: card (white card), soft (light gray background), embedded (transparent, no padding, for use inside Popover / Tile) */
   surface?: CalendarSurface
-  /** 日期单元格尺寸密度：sm (32px) | md (36px) | lg (42px) */
+  /** Day cell density: sm (32px) | md (36px) | lg (42px) */
   size?: CalendarSize
-  /** 是否在“今日”数字下方显示圆点提示（仅未选中今日时显示） */
+  /** Whether to show a dot under today's number (only when today isn't selected) */
   showTodayDot?: boolean
 }
 
@@ -62,12 +62,12 @@ function resolveCalendarPalette(accent: CalendarAccent) {
 }
 
 export interface CalendarDayButtonProps extends DayButtonProps {
-  /** 是否在未选中的“今日”下方展示圆点指示 */
+  /** Whether to show a dot under today when it isn't selected */
   showTodayDot?: boolean
 }
 
 /**
- * 日历单元格按钮，带标准 data-* 状态属性，用来自定义单元格内容。
+ * Calendar day button with the standard data-* state attributes, for customizing cell content.
  */
 export function CalendarDayButton({
   className,
@@ -139,8 +139,8 @@ export function CalendarDayButton({
 }
 
 /**
- * 日历，基于 react-day-picker v10 与 date-fns v4，默认中文、周一为一周第一天。
- * `className` 加在外层；`classNames` 按部件名与默认样式合并，`components` 替换部件。
+ * Calendar based on react-day-picker v10 and date-fns v4; Chinese locale and Monday as first day of week by default.
+ * `className` goes on the outer element; `classNames` merges with default styles by part name, `components` replaces parts.
  */
 export function Calendar({
   accent = 'ink',

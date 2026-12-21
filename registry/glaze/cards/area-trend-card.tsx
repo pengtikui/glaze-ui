@@ -5,25 +5,25 @@ import { Tile, type CardTileProps } from '@/components/ui/tile'
 import { HUE_PALETTES, TILE_THEMES, type Hue } from '@/lib/tokens'
 
 export interface AreaTrendCardProps extends CardTileProps {
-  /** 卡片标题 */
+  /** Card title */
   title: string
-  /** 右侧当前值或汇总文案 */
+  /** Current value or summary text on the right */
   summary?: string
-  /** 结构化多序列数据（与 xKey、series 配套使用） */
+  /** Structured multi-series data (used with xKey and series) */
   data?: readonly object[]
-  /** X 轴字段键名（默认 `label`） */
+  /** X-axis field key (default `label`) */
   xKey?: string
-  /** 面积序列定义 */
+  /** Area series definitions */
   series?: AreaSeries[]
-  /** 是否堆叠展示 */
+  /** Whether series are stacked */
   stacked?: boolean
-  /** 是否展示图例（多序列时默认开启） */
+  /** Whether to show the legend (on by default for multiple series) */
   showLegend?: boolean
-  /** 快捷单序列数值数组（不传 data/series 时使用） */
+  /** Shorthand single-series values (used when data/series are not passed) */
   points?: number[]
-  /** 快捷单序列底部坐标刻度 */
+  /** Shorthand single-series x-axis ticks */
   axisLabels?: string[]
-  /** 快捷单序列色系 */
+  /** Shorthand single-series hue */
   hue?: Hue
 }
 

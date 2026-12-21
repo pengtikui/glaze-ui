@@ -7,11 +7,11 @@ export type AiTraceSpanKind = 'agent' | 'llm' | 'tool' | 'retrieval'
 export type AiTraceSpanStatus = 'running' | 'complete' | 'error'
 
 export interface AiTraceWaterfallProps extends React.ComponentProps<'div'> {
-  /** 本次运行总时长标尺（毫秒） */
+  /** Total duration scale for this run (ms) */
   totalMs: number
-  /** 实时回放或流式推进时的当前游标位置（毫秒） */
+  /** Current cursor position during live replay or streaming (ms) */
   elapsedMs?: number
-  /** 当前选中的 Span ID */
+  /** Currently selected span ID */
   selectedSpanId?: string
   onSelectSpan?: (id: string) => void
 }
@@ -80,11 +80,11 @@ export function AiTraceWaterfall({
 
 export interface AiTraceHeaderProps extends Omit<React.ComponentProps<'div'>, 'title'> {
   title?: React.ReactNode
-  /** 总耗时文字，不传则按 elapsedMs / totalMs 格式化 */
+  /** Total duration text; formatted from elapsedMs / totalMs when omitted */
   duration?: React.ReactNode
-  /** 总费用或 Token 摘要 */
+  /** Total cost or token summary */
   meta?: React.ReactNode
-  /** 右侧附加操作（如重播按钮） */
+  /** Extra actions on the right (e.g. a replay button) */
   actions?: React.ReactNode
 }
 
@@ -121,7 +121,7 @@ export function AiTraceHeader({
   )
 }
 
-/** 时间轴刻度尺，与下方跨度条对齐。 */
+/** Timeline ruler, aligned with the span bars below. */
 export function AiTraceAxis({ className, ...props }: React.ComponentProps<'div'>) {
   const { totalMs } = React.useContext(AiTraceContext)
   const ticks = [0, 0.25, 0.5, 0.75, 1]
@@ -150,20 +150,20 @@ export function AiTraceAxis({ className, ...props }: React.ComponentProps<'div'>
 
 export interface AiTraceSpanProps extends Omit<React.ComponentProps<'button'>, 'id'> {
   id: string
-  /** 跨度名称 */
+  /** Span name */
   label: React.ReactNode
-  /** 跨度类型，决定条形颜色 */
+  /** Span type; sets the bar color */
   kind?: AiTraceSpanKind
-  /** 嵌套层级（0 为顶层） */
+  /** Nesting depth (0 is top level) */
   depth?: number
-  /** 起始偏移（毫秒） */
+  /** Start offset (ms) */
   startMs: number
-  /** 持续耗时（毫秒） */
+  /** Duration (ms) */
   durationMs: number
-  /** 前置未追踪等待间隙（毫秒），渲染斜纹占位 */
+  /** Untraced wait gap before the span (ms), rendered as a hatched placeholder */
   gapBeforeMs?: number
   status?: AiTraceSpanStatus
-  /** 右侧附加指标，如 Token 或费用 */
+  /** Extra metric on the right, e.g. tokens or cost */
   meta?: React.ReactNode
 }
 
@@ -243,12 +243,12 @@ export function AiTraceSpan({
           </div>
 
           <div className="relative h-5 w-full overflow-hidden rounded-full bg-glaze-n50">
-            {/* 25% / 50% / 75% 背景刻度线 */}
+            {/* 25% / 50% / 75% background grid lines */}
             <span aria-hidden="true" className="pointer-events-none absolute inset-y-0 left-1/4 w-px bg-glaze-n100" />
             <span aria-hidden="true" className="pointer-events-none absolute inset-y-0 left-1/2 w-px bg-glaze-n100" />
             <span aria-hidden="true" className="pointer-events-none absolute inset-y-0 left-3/4 w-px bg-glaze-n100" />
 
-            {/* 未追踪等待间隙（斜纹） */}
+            {/* Untraced wait gap (hatched) */}
             {hasGap && (
               <span
                 aria-hidden="true"
@@ -260,7 +260,7 @@ export function AiTraceSpan({
               />
             )}
 
-            {/* 跨度条：clip-path 推进避免每帧触发 layout，运行中带扫光 */}
+            {/* Span bar: advances via clip-path to avoid layout every frame; shows a sweep while running */}
             {visibleWidthPct > 0 && (
               <span
                 className={cn(
@@ -275,7 +275,7 @@ export function AiTraceSpan({
               />
             )}
 
-            {/* 实时推进游标线（GPU transform） */}
+            {/* Live cursor line (GPU transform) */}
             {cursorPct !== null && cursorPct < 100 && (
               <span
                 aria-hidden="true"
@@ -309,7 +309,7 @@ export function AiTraceSpan({
   )
 }
 
-/** 选中跨度的详情摘要栏，放在瀑布流底部。 */
+/** Detail summary bar for the selected span, placed at the bottom of the waterfall. */
 export function AiTraceInspector({ className, ...props }: React.ComponentProps<'div'>) {
   return (
     <div

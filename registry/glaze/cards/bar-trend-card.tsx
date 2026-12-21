@@ -5,30 +5,30 @@ import { Tile, type CardTileProps } from '@/components/ui/tile'
 import { TILE_THEMES } from '@/lib/tokens'
 
 export interface BarTrendItem {
-  /** 柱项标签 */
+  /** Bar label */
   label: string
-  /** 数值 */
+  /** Value */
   value: number
-  /** 是否高亮该柱 */
+  /** Whether this bar is highlighted */
   highlight?: boolean
 }
 
 export interface BarTrendCardProps extends CardTileProps {
-  /** 卡片标题 */
+  /** Card title */
   title: string
-  /** 顶部汇总大数字 */
+  /** Headline summary number */
   totalValue: string | number
-  /** 数值单位 */
+  /** Value unit */
   unit?: string
-  /** 多序列结构化数据（堆叠/分组柱状图） */
+  /** Structured multi-series data (stacked or grouped bars) */
   data?: readonly object[]
-  /** X 轴字段键名（默认 `label`） */
+  /** X-axis field key (default `label`) */
   xKey?: string
-  /** 柱状序列定义（不传则使用 bars 单序列） */
+  /** Bar series definitions (falls back to the single `bars` series) */
   series?: BarSeries[]
-  /** 是否堆叠展示 */
+  /** Whether series are stacked */
   stacked?: boolean
-  /** 快捷单序列柱项列表 */
+  /** Shorthand single-series bars */
   bars?: BarTrendItem[]
 }
 

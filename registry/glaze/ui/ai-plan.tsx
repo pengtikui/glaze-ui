@@ -16,10 +16,10 @@ import { HUE_PALETTES, SEMANTIC_TOKENS, type Hue } from '@/lib/tokens'
 export type AiPlanStepStatus = 'pending' | 'running' | 'done' | 'skipped' | 'error'
 
 export interface AiPlanProps extends React.ComponentProps<typeof BaseCollapsible.Root> {
-  /** 已完成步数，和 total 一起显示计数与进度条 */
+  /** Completed steps; shown with total as a count and progress bar */
   completed?: number
   total?: number
-  /** 计划仍在生成，标题显示流光 */
+  /** Plan is still being generated; the title shows a shimmer */
   streaming?: boolean
   hue?: Hue
 }
@@ -73,7 +73,7 @@ export function AiPlan({
   )
 }
 
-/** 折叠触发行和进度条；children 放 AiPlanTitle、AiPlanDescription。 */
+/** Collapsible trigger row and progress bar; put AiPlanTitle and AiPlanDescription in children. */
 export function AiPlanHeader({ className, children, ...props }: React.ComponentProps<'div'>) {
   const { completed, total, hue } = React.useContext(AiPlanContext)
   const palette = HUE_PALETTES[hue]

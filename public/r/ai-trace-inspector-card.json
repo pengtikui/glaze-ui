@@ -2,8 +2,8 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "ai-trace-inspector-card",
   "type": "registry:component",
-  "title": "L17 AI 执行过程 (AiTraceInspectorCard)",
-  "description": "AI 执行过程（L17 · 尺寸 L）— 思维链步骤 · 检索胶囊 · 工具入参输出",
+  "title": "L17 AI Trace Inspector (AiTraceInspectorCard)",
+  "description": "AI Trace Inspector (L17 · size L) — Chain-of-thought steps · retrieval chips · tool inputs and outputs",
   "dependencies": [
     "cn"
   ],

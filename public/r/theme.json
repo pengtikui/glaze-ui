@@ -3,7 +3,7 @@
   "name": "theme",
   "type": "registry:lib",
   "title": "Glaze Theme Controller",
-  "description": "浅色 / 暗色 / 跟随系统的主题控制：useTheme、防闪烁脚本 THEME_INIT_SCRIPT 和跨标签页同步。",
+  "description": "Light / dark / system theme control: useTheme, the THEME_INIT_SCRIPT anti-flash script and cross-tab sync.",
   "registryDependencies": [
     "@glaze/style"
   ],

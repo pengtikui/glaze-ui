@@ -2,8 +2,8 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "code-deploy-card",
   "type": "registry:component",
-  "title": "W22 部署状态 (CodeDeployCard)",
-  "description": "部署状态（W22 · 尺寸 W）— 仓库 · 分支 · SHA · 构建耗时",
+  "title": "W22 Deployment Status (CodeDeployCard)",
+  "description": "Deployment Status (W22 · size W) — Repository · branch · commit SHA · build duration",
   "dependencies": [
     "@phosphor-icons/react",
     "cn"

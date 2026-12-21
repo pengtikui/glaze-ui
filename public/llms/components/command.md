@@ -1,6 +1,6 @@
-# Command (命令面板)
+# Command
 
-> ⌘K 搜索与命令面板。
+> ⌘K search and command palette.
 
 ## Installation (shadcn CLI)
 
@@ -16,21 +16,21 @@ npx shadcn@latest add @glaze/command
 
 ## When to Use & Alternatives
 
-- 全局 ⌘K 搜索跳转、跨页面快速执行命令或统一检索多类实体
+- Global ⌘K search, cross-page navigation, command execution, or unified multi-entity lookup
 
 | Alternative | When to Choose It Instead |
 | --- | --- |
-| [Combobox (可搜索下拉)](/llms/components/combobox.md) | 表单内针对单一字段的下拉搜索选择 |
-| [Menu (下拉菜单)](/llms/components/menu.md) | 固定少量操作项，无需关键字检索 |
+| [Combobox](/llms/components/combobox.md) | Dropdown search for a single form field |
+| [Menu](/llms/components/menu.md) | Small fixed list of actions without keyword search |
 
 ## Keyboard & Reduced Motion
 
 | Key | Action |
 | --- | --- |
-| `⌘ K / Ctrl + K` | 常用快捷键唤起命令面板 |
-| `↑ / ↓` | 在匹配命令间移动 |
-| `Enter` | 执行当前高亮命令 |
-| `Esc` | 关闭命令面板 |
+| `⌘ K / Ctrl + K` | Common shortcut to open the command palette |
+| `↑ / ↓` | Move between matching commands |
+| `Enter` | Run the highlighted command |
+| `Esc` | Close the command palette |
 
 ## API Reference
 
@@ -40,7 +40,7 @@ Extends: `React.ComponentProps<typeof CommandPrimitive>`
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
-| `surface?` | `'white' \| 'soft'` | `'white'` | 底色：white 放在页面背景上，soft 放在白卡里 |
+| `surface?` | `'white' \| 'soft'` | `'white'` | Background: white on the page background, soft inside a white card |
 
 ### CommandDialog
 
@@ -48,10 +48,10 @@ Extends: `Omit<React.ComponentProps<typeof BaseDialog.Root>, 'children'>`
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
-| `title?` | `string` | `'命令面板'` | 读屏用的标题，不显示 |
-| `description?` | `string` | `'搜索命令、页面或操作'` | 读屏用的说明，不显示 |
-| `showCloseButton?` | `boolean` | `true` | 右上角的关闭按钮 |
-| `className?` | `string` | — | 加在弹窗面板上，可改宽度、圆角、底色 |
+| `title?` | `string` | `'命令面板'` | Title for screen readers, not displayed |
+| `description?` | `string` | `'搜索命令、页面或操作'` | Description for screen readers, not displayed |
+| `showCloseButton?` | `boolean` | `true` | Close button in the top-right corner |
+| `className?` | `string` | — | Goes on the dialog panel; change width, corner radius and background here |
 | `children?` | `React.ReactNode` | — | — |
 
 ### CommandInput
@@ -110,9 +110,9 @@ Inherits standard Base UI / HTML element props.
 
 | Attribute | Description |
 | --- | --- |
-| `data-selected` | 当前键盘或鼠标高亮选中的命令项（cmdk） |
-| `data-disabled` | 不可触发的禁用命令项 |
-| `data-open` | CommandDialog 模态面板处于打开态 |
+| `data-selected` | Present on the highlighted command item (cmdk) |
+| `data-disabled` | Present on disabled command items |
+| `data-open` | Present when CommandDialog is open |
 
 ### CSS Variables
 
@@ -132,7 +132,7 @@ import { Kbd, type KbdProps } from '@/components/ui/kbd'
 import { PRESS_CLASS } from '@/lib/motion'
 
 export interface CommandProps extends React.ComponentProps<typeof CommandPrimitive> {
-  /** 底色：white 放在页面背景上，soft 放在白卡里 */
+  /** Background: white on the page background, soft inside a white card */
   surface?: 'white' | 'soft'
 }
 
@@ -152,18 +152,18 @@ export function Command({ surface = 'white', className, ...props }: CommandProps
 
 export interface CommandDialogProps
   extends Omit<React.ComponentProps<typeof BaseDialog.Root>, 'children'> {
-  /** 读屏用的标题，不显示 */
+  /** Title for screen readers, not displayed */
   title?: string
-  /** 读屏用的说明，不显示 */
+  /** Description for screen readers, not displayed */
   description?: string
-  /** 右上角的关闭按钮 */
+  /** Close button in the top-right corner */
   showCloseButton?: boolean
-  /** 加在弹窗面板上，可改宽度、圆角、底色 */
+  /** Goes on the dialog panel; change width, corner radius and background here */
   className?: string
   children?: React.ReactNode
 }
 
-/** 弹窗里的命令面板，里面放 `<Command>`。 */
+/** Command palette inside a dialog; put `<Command>` inside. */
 export function CommandDialog({
   title = '命令面板',
   description = '搜索命令、页面或操作',
@@ -210,7 +210,7 @@ export function CommandDialog({
   )
 }
 
-/** 搜索框。`className` 落在 input 上；外框用 `[&_[data-slot=command-input-wrapper]]:…` 定位。 */
+/** Search input. `className` goes on the input; target the outer frame with `[&_[data-slot=command-input-wrapper]]:…`. */
 export function CommandInput({
   className,
   ...props

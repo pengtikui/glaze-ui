@@ -6,24 +6,24 @@ import { Tile, type CardTileProps } from '@/components/ui/tile'
 import { TILE_THEMES, type Hue, type TileTone } from '@/lib/tokens'
 
 export interface ChecklistItem {
-  /** 任务唯一标识 */
+  /** Unique task ID */
   id: string
-  /** 任务标题 */
+  /** Task title */
   label: string
-  /** 是否已完成 */
+  /** Whether it is done */
   checked?: boolean
-  /** 可选分类标签 */
+  /** Optional category tag */
   tag?: string
-  /** 标签色系 */
+  /** Tag hue */
   hue?: Hue
 }
 
 export interface ChecklistCardProps extends CardTileProps {
-  /** 卡片标题 */
+  /** Card title */
   title: string
-  /** 待办任务列表 */
+  /** To-do tasks */
   items: ChecklistItem[]
-  /** 勾选状态变更回调 */
+  /** Called when a checkbox changes */
   onCheckedChange?: (id: string, checked: boolean) => void
 }
 

@@ -7,21 +7,21 @@ import { Tile, type CardTileProps } from '@/components/ui/tile'
 import { SEMANTIC_TOKENS, type Hue, type Status, type TileTone } from '@/lib/tokens'
 
 export interface SslCertExpiryCardProps extends CardTileProps {
-  /** 证书绑定域名 */
+  /** Domain the certificate covers */
   domain: string
-  /** 签发机构（如 "Let’s Encrypt"） */
+  /** Issuer (e.g. "Let’s Encrypt") */
   issuer: string
-  /** 剩余有效天数 */
+  /** Days of validity left */
   daysLeft: number
-  /** 证书总有效天数，用于计算进度条比例 */
+  /** Total validity days, used for the progress bar ratio */
   totalDays?: number
-  /** 证书到期日期（如 "2026-06-18"） */
+  /** Certificate expiry date (e.g. "2026-06-18") */
   expiresAt: string
-  /** 是否开启自动续签 */
+  /** Whether auto-renewal is on */
   autoRenew?: boolean
-  /** 证书状态；不传时按剩余天数自动判断 */
+  /** Certificate status; inferred from days left when not passed */
   status?: Status
-  /** 卡片底色 */
+  /** Card background */
   tone?: TileTone
 }
 

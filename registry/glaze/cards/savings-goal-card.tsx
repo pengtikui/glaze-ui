@@ -4,19 +4,19 @@ import { Tile, type CardTileProps } from '@/components/ui/tile'
 import { HUE_PALETTES, TILE_THEMES, alpha, glass, type Hue } from '@/lib/tokens'
 
 export interface SavingsGoalCardProps extends CardTileProps {
-  /** 储蓄目标名称 */
+  /** Savings goal name */
   title: string
-  /** 已存金额 */
+  /** Amount saved */
   saved: number
-  /** 目标总金额 */
+  /** Target amount */
   target: number
-  /** 币种符号（默认 `¥`） */
+  /** Currency symbol (default `¥`) */
   currency?: string
-  /** 每月定投或存入计划（如 `每月定投 ¥2,500`） */
+  /** Monthly deposit plan (e.g. `¥2,500 monthly`) */
   monthlyPlan?: string
-  /** 预计达成时间（如 `预计 6 个月达成`） */
+  /** Estimated completion (e.g. `About 6 months to go`) */
   eta?: string
-  /** 进度条与进度标签强调色 */
+  /** Accent color of the progress bar and label */
   hue?: Hue
 }
 

@@ -29,47 +29,47 @@ import { useToast } from '@/components/ui/toast'
 
 export interface AiPromptPlaygroundBlockProps
   extends Omit<React.ComponentProps<'section'>, 'title' | 'onSelect' | 'onSubmit' | 'onChange'> {
-  /** 区块标题 */
+  /** Block title */
   title?: string
-  /** 区块副标题（不传时显示当前模型与温度） */
+  /** Block subtitle (shows the current model and temperature when omitted) */
   subtitle?: string
-  /** 可选对比模型列表 */
+  /** Models available for comparison */
   models?: PlaygroundModelOption[]
-  /** 左侧初始模型 ID */
+  /** Initial model ID on the left */
   defaultLeftModel?: string
-  /** 右侧初始模型 ID */
+  /** Initial model ID on the right */
   defaultRightModel?: string
-  /** 初始系统提示词 */
+  /** Initial system prompt */
   defaultSystemPrompt?: string
-  /** 初始用户提示词 */
+  /** Initial user prompt */
   defaultPrompt?: string
-  /** 初始温度值（0–1.5） */
+  /** Initial temperature (0–1.5) */
   defaultTemperature?: number
-  /** 点击运行并排对比时的回调 */
+  /** Called when the side-by-side comparison runs */
   onRun?: (payload: PlaygroundRunPayload) => void
 }
 
 export interface PlaygroundModelOption extends AiModelOption {
-  /** 首字延迟基准（毫秒） */
+  /** Baseline time to first token (ms) */
   ttftMs: number
-  /** 生成吞吐基准（tokens/s） */
+  /** Baseline generation throughput (tokens/s) */
   tokensPerSec: number
-  /** 每千 Token 综合估算价格（美元） */
+  /** Estimated blended price per 1K tokens (USD) */
   costPer1kTokens: number
-  /** 回答风格特征（用于模拟不同模型输出差异） */
+  /** Answer style traits (used to simulate differences between model outputs) */
   style: 'structured' | 'concise' | 'analytical' | 'creative'
 }
 
 export interface PlaygroundRunPayload {
-  /** 左侧模型 ID */
+  /** Model ID on the left */
   leftModel: string
-  /** 右侧模型 ID */
+  /** Model ID on the right */
   rightModel: string
-  /** 系统提示词 */
+  /** System prompt */
   systemPrompt: string
-  /** 用户提示词 */
+  /** User prompt */
   prompt: string
-  /** 采样温度 */
+  /** Sampling temperature */
   temperature: number
 }
 

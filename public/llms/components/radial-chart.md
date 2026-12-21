@@ -1,6 +1,6 @@
-# RadialChart (环形进度与仪表盘)
+# RadialChart
 
-> 多环进度图和半圆仪表盘。
+> Multi-ring radial progress chart and semi-circular gauge.
 
 ## Installation (shadcn CLI)
 
@@ -16,17 +16,17 @@ npx shadcn@latest add @glaze/radial-chart
 
 ## When to Use & Alternatives
 
-- 单个或多个目标的完成度环形条、半圆仪表盘（GaugeChart）
+- Circular goal-completion rings or semi-circular gauges (GaugeChart) for one or more targets
 
 | Alternative | When to Choose It Instead |
 | --- | --- |
-| [PieChart (饼图)](/llms/components/pie-chart.md) | 展示各分类加总为 100% 的占比拆分 |
-| [Progress (进度条)](/llms/components/progress.md) | 列表或表单内简洁的线性进度条 |
-| [BulletChart (子弹图)](/llms/components/bullet-chart.md) | 空间紧凑且需要标出目标线与优/良/差区间 |
+| [PieChart](/llms/components/pie-chart.md) | Category shares summing to 100% |
+| [Progress](/llms/components/progress.md) | Simple linear progress bar inside lists or forms |
+| [BulletChart](/llms/components/bullet-chart.md) | Compact single-row target marker with qualitative performance bands |
 
 ## Keyboard & Reduced Motion
 
-- **Reduced Motion**: useChartAnimate 在系统减动效时关闭 Recharts 过渡动画
+- **Reduced Motion**: useChartAnimate disables Recharts transitions when reduced motion is enabled
 
 ## API Reference
 
@@ -37,20 +37,20 @@ Extends: `Omit<React.ComponentProps<'div'>, 'children'>`
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
 | `data` | `RadialChartItem[]` | — | — |
-| `max?` | `number` | `100` | 满环对应的数值 |
+| `max?` | `number` | `100` | Value of a full ring |
 | `tone?` | `TileTone` | — | — |
 | `startAngle?` | `number` | `90` | — |
 | `endAngle?` | `number` | `-270` | — |
 | `innerRadius?` | `number \| string` | `'36%'` | — |
 | `outerRadius?` | `number \| string` | `'92%'` | — |
 | `barSize?` | `number` | `12` | — |
-| `centerValue?` | `React.ReactNode` | — | 中心的主数值 |
-| `centerLabel?` | `React.ReactNode` | — | 中心数值下方的说明 |
+| `centerValue?` | `React.ReactNode` | — | Main value in the center |
+| `centerLabel?` | `React.ReactNode` | — | Caption below the center value |
 | `showTooltip?` | `boolean` | `true` | — |
 | `showLegend?` | `boolean` | `false` | — |
 | `valueFormatter?` | `(value: number \| string, name?: string) => React.ReactNode` | — | — |
 | `animate?` | `boolean` | `true` | — |
-| `children?` | `React.ReactNode` | — | 追加到 Recharts 图表里的元素，如自定义的 ChartTooltip |
+| `children?` | `React.ReactNode` | — | Elements appended inside the Recharts chart, e.g. a custom ChartTooltip |
 
 ### GaugeChart
 
@@ -61,15 +61,15 @@ Extends: `Omit<React.ComponentProps<'div'>, 'children' | 'color'>`
 | `value` | `number` | — | — |
 | `max?` | `number` | `100` | — |
 | `label?` | `string` | `'数值'` | — |
-| `valueText?` | `React.ReactNode` | — | 替换中心显示的数值文本 |
+| `valueText?` | `React.ReactNode` | — | Replaces the value text shown in the center |
 | `unit?` | `string` | — | — |
-| `subLabel?` | `React.ReactNode` | — | 数值下方的说明 |
-| `variant?` | `'semicircle' \| 'ring'` | `'semicircle'` | 半圆仪表或整圆进度环 |
-| `color?` | `string` | — | 进度色，优先于 hue |
+| `subLabel?` | `React.ReactNode` | — | Caption below the value |
+| `variant?` | `'semicircle' \| 'ring'` | `'semicircle'` | Semicircle gauge or full progress ring |
+| `color?` | `string` | — | Progress color; takes precedence over hue |
 | `hue?` | `Hue` | — | — |
-| `trackColor?` | `string` | — | 轨道色 |
+| `trackColor?` | `string` | — | Track color |
 | `tone?` | `TileTone` | — | — |
-| `barSize?` | `number` | — | 环的粗细（px） |
+| `barSize?` | `number` | — | Ring thickness (px) |
 | `showTooltip?` | `boolean` | `false` | — |
 | `animate?` | `boolean` | `true` | — |
 
@@ -112,7 +112,7 @@ import {
 
 export interface RadialChartProps extends Omit<React.ComponentProps<'div'>, 'children'> {
   data: RadialChartItem[]
-  /** 满环对应的数值 */
+  /** Value of a full ring */
   max?: number
   tone?: TileTone
   startAngle?: number
@@ -120,15 +120,15 @@ export interface RadialChartProps extends Omit<React.ComponentProps<'div'>, 'chi
   innerRadius?: number | string
   outerRadius?: number | string
   barSize?: number
-  /** 中心的主数值 */
+  /** Main value in the center */
   centerValue?: React.ReactNode
-  /** 中心数值下方的说明 */
+  /** Caption below the center value */
   centerLabel?: React.ReactNode
   showTooltip?: boolean
   showLegend?: boolean
   valueFormatter?: (value: number | string, name?: string) => React.ReactNode
   animate?: boolean
-  /** 追加到 Recharts 图表里的元素，如自定义的 ChartTooltip */
+  /** Elements appended inside the Recharts chart, e.g. a custom ChartTooltip */
   children?: React.ReactNode
 }
 
@@ -246,26 +246,26 @@ export interface GaugeChartProps extends Omit<React.ComponentProps<'div'>, 'chil
   value: number
   max?: number
   label?: string
-  /** 替换中心显示的数值文本 */
+  /** Replaces the value text shown in the center */
   valueText?: React.ReactNode
   unit?: string
-  /** 数值下方的说明 */
+  /** Caption below the value */
   subLabel?: React.ReactNode
-  /** 半圆仪表或整圆进度环 */
+  /** Semicircle gauge or full progress ring */
   variant?: 'semicircle' | 'ring'
-  /** 进度色，优先于 hue */
+  /** Progress color; takes precedence over hue */
   color?: string
   hue?: Hue
-  /** 轨道色 */
+  /** Track color */
   trackColor?: string
   tone?: TileTone
-  /** 环的粗细（px） */
+  /** Ring thickness (px) */
   barSize?: number
   showTooltip?: boolean
   animate?: boolean
 }
 
-/** 默认尺寸：半圆 148 × 86，整圆 96 × 96 */
+/** Default size: semicircle 148 × 86, full ring 96 × 96 */
 const GAUGE_DEFAULT_SIZE = {
   semicircle: { width: 148, height: 86, className: 'h-21.5 w-37' },
   ring: { width: 96, height: 96, className: 'size-24' },

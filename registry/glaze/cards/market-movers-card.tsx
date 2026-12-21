@@ -17,7 +17,7 @@ export interface MarketMoversItem {
 
 export interface MarketMoversList {
   id: string
-  /** Segmented-control label (e.g. `涨幅榜` / `跌幅榜` / `成交额`). */
+  /** Segmented-control label (e.g. top gainers / top losers / turnover). */
   label: string
   /** Already ranked; rendered top to bottom. */
   items: MarketMoversItem[]

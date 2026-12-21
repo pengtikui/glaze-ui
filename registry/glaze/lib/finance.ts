@@ -8,7 +8,7 @@ import {
   type TileTheme,
 } from '@/lib/tokens'
 
-/** 根据涨跌趋势与卡片配色返回折线、文字及胶囊底色。 */
+/** Returns line, text and pill background colors from the trend and card colors. */
 export function trendColors(trend: MarketTrend, theme: TileTheme) {
   const token = SEMANTIC_TOKENS[TREND_STATUS[trend]]
   const hue = trend === 'flat' ? null : TREND_HUES[trend]
@@ -23,7 +23,7 @@ export function trendColors(trend: MarketTrend, theme: TileTheme) {
   }
 }
 
-/** 将价格序列按自身最小/最大值重基准，避免微图从 0 起点被压平。 */
+/** Rebases a price series to its own min/max so sparklines aren't flattened by starting from 0. */
 export function rebaseSeries(points: number[]) {
   if (points.length === 0) return { data: points, base: 0 }
   const min = Math.min(...points)
@@ -32,12 +32,12 @@ export function rebaseSeries(points: number[]) {
   return { data: points.map((p) => p - base), base }
 }
 
-/** 根据涨跌幅数值推断涨跌方向。 */
+/** Infers the trend direction from a change value. */
 export function trendFromNumber(value: number): MarketTrend {
   return value > 0 ? 'up' : value < 0 ? 'down' : 'flat'
 }
 
-/** 将涨跌幅数值格式化为带正负号的百分比文本。 */
+/** Formats a change value as signed percentage text. */
 export function formatSignedPct(pct: number, digits = 2): string {
   const sign = pct > 0 ? '+' : ''
   return `${sign}${pct.toFixed(digits)}%`

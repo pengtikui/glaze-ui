@@ -8,11 +8,11 @@ export type StepperOrientation = 'horizontal' | 'vertical'
 export type StepStatus = 'complete' | 'active' | 'pending'
 
 export interface StepperProps extends React.ComponentProps<'ol'> {
-  /** 当前步骤索引（0-based） */
+  /** Current step index (0-based) */
   activeStep: number
-  /** 排列方向 */
+  /** Orientation */
   orientation?: StepperOrientation
-  /** 强调色 */
+  /** Accent color */
   hue?: Hue
 }
 
@@ -66,7 +66,7 @@ export function Stepper({
 }
 
 export interface StepperItemProps extends React.ComponentProps<'li'> {
-  /** 步骤索引（0-based） */
+  /** Step index (0-based) */
   step: number
 }
 
@@ -230,7 +230,7 @@ export function StepperDescription({ className, style, ...props }: React.Compone
   )
 }
 
-/** 仅在步骤处于 complete 状态时显示的已选值摘要。 */
+/** Summary of the chosen value, shown only when the step is complete. */
 export function StepperSummary({ className, ...props }: React.ComponentProps<'div'>) {
   const { status } = React.useContext(StepItemContext)
   if (status !== 'complete') return null

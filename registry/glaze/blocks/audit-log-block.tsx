@@ -35,41 +35,41 @@ import { Tile } from '@/components/ui/tile'
 import type { Hue, Status } from '@/lib/tokens'
 
 export interface AuditEvent {
-  /** 事件唯一编号 */
+  /** Unique event ID */
   id: string
-  /** 记录时间 */
+  /** Recorded time */
   time: string
-  /** 操作人 */
+  /** Actor */
   actor: string
-  /** 动作标识 */
+  /** Action identifier */
   action: string
-  /** 目标资源 */
+  /** Target resource */
   resource: string
-  /** 事件分类键 */
+  /** Event category key */
   category: string
-  /** 事件分类显示名 */
+  /** Event category display name */
   categoryLabel: string
-  /** 结果状态 */
+  /** Result status */
   status: Status
-  /** 结果显示文案 */
+  /** Result display text */
   statusLabel: string
-  /** 来源 IP */
+  /** Source IP */
   ip: string
-  /** 请求载荷详情 */
+  /** Request payload details */
   payload: Record<string, unknown>
 }
 
 export interface AuditLogBlockProps
   extends Omit<React.ComponentProps<'section'>, 'title' | 'onSelect' | 'onSubmit' | 'onChange'> {
-  /** 区块标题 */
+  /** Block title */
   title?: string
-  /** 副标题 */
+  /** Subtitle */
   subtitle?: string
-  /** 审计事件列表 */
+  /** Audit events */
   events?: AuditEvent[]
-  /** 默认每页显示条数 */
+  /** Default rows per page */
   pageSize?: number
-  /** 查看或选中事件详情时触发 */
+  /** Called when an event's details are viewed or selected */
   onSelectEvent?: (event: AuditEvent) => void
 }
 

@@ -2,8 +2,8 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "multi-radar-compare-card",
   "type": "registry:component",
-  "title": "L15 雷达对比 (MultiRadarCompareCard)",
-  "description": "雷达对比（L15 · 尺寸 L）— 单/双序列对比 · 多边形/同心圆切换",
+  "title": "L15 Radar Compare (MultiRadarCompareCard)",
+  "description": "Radar Compare (L15 · size L) — Single/dual series radar · polygon or circular grid toggle",
   "dependencies": [
     "cn"
   ],

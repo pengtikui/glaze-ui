@@ -2,8 +2,8 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "service-status-matrix-card",
   "type": "registry:component",
-  "title": "F6 服务状态 (ServiceStatusMatrixCard)",
-  "description": "服务状态（F6 · 尺寸 F）— 多服务可用性条与状态胶囊",
+  "title": "F6 Service Status Matrix (ServiceStatusMatrixCard)",
+  "description": "Service Status Matrix (F6 · size F) — Per-service uptime strips and status pills",
   "dependencies": [
     "cn"
   ],

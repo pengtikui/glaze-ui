@@ -8,27 +8,27 @@ import { Tile, type CardTileProps } from '@/components/ui/tile'
 import { alpha, glass, TILE_THEMES, type Hue, type Status, type TileTone } from '@/lib/tokens'
 
 export interface SubscriptionPlanCardProps extends CardTileProps {
-  /** 当前套餐名称 */
+  /** Current plan name */
   planName: string
-  /** 订阅状态 */
+  /** Subscription status */
   status?: Status
-  /** 状态文案 */
+  /** Status text */
   statusLabel?: string
-  /** 套餐价格展示（如 "¥299"） */
+  /** Plan price display (e.g. "¥299") */
   price: string
-  /** 计费周期（如 "/ 月"、"/ 年"） */
+  /** Billing period (e.g. "/ month", "/ year") */
   cycle?: string
-  /** 下次续费或到期日期 */
+  /** Next renewal or expiry date */
   renewalDate: string
-  /** 已使用席位数 */
+  /** Seats used */
   seatsUsed: number
-  /** 席位上限 */
+  /** Seat limit */
   seatsTotal: number
-  /** 升级或管理按钮文案 */
+  /** Upgrade or manage button text */
   upgradeLabel?: string
-  /** 点击升级或管理按钮时触发 */
+  /** Called when the upgrade or manage button is clicked */
   onUpgrade?: () => void
-  /** 卡片底色 */
+  /** Card background */
   tone?: TileTone
 }
 

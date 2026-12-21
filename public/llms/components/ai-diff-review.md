@@ -1,6 +1,6 @@
-# AiDiffReview (AI 补丁审查)
+# AiDiffReview
 
-> 按变更区块逐条采纳或拒绝 AI 生成的代码补丁。
+> Review and accept or reject AI-generated code patches hunk by hunk.
 
 ## Installation (shadcn CLI)
 
@@ -16,12 +16,12 @@ npx shadcn@latest add @glaze/ai-diff-review
 
 ## When to Use & Alternatives
 
-- AI 编程助手生成多文件修改时，展示行级增删差异并支持按文件或全局接受/拒绝
+- Line-by-line additions/deletions across multi-file coding agent edits with per-file or global accept/reject
 
 | Alternative | When to Choose It Instead |
 | --- | --- |
-| [AiCodeBlock (代码块与终端)](/llms/components/ai-code-block.md) | 展示完整代码片段或终端日志，不涉及前后对比审批 |
-| [AiConfirmation (操作确认)](/llms/components/ai-confirmation.md) | 审批命令行或 API 调用而非代码文件补丁 |
+| [AiCodeBlock](/llms/components/ai-code-block.md) | Read-only code snippets or terminal output without before/after diff review |
+| [AiConfirmation](/llms/components/ai-confirmation.md) | Approving shell commands or API calls rather than file patches |
 
 ## API Reference
 
@@ -31,9 +31,9 @@ Extends: `React.ComponentProps<'div'>`
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
-| `filePath` | `string` | — | 变更文件路径 |
-| `additions?` | `number` | — | 新增行数 |
-| `deletions?` | `number` | — | 删除行数 |
+| `filePath` | `string` | — | Path of the changed file |
+| `additions?` | `number` | — | Number of added lines |
+| `deletions?` | `number` | — | Number of removed lines |
 
 ### AiDiffReviewHeader
 
@@ -47,9 +47,9 @@ Extends: `React.ComponentProps<'div'>`
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
-| `header?` | `React.ReactNode` | — | 区块头部位置或修改说明，如 `@@ -24,6 +24,9 @@` |
-| `diff` | `string` | — | 统一 diff 格式代码文本（以 `+` / `-` 开头） |
-| `decision?` | `AiDiffDecision` | — | 当前审批状态（受控） |
+| `header?` | `React.ReactNode` | — | Hunk header or change note, e.g. `@@ -24,6 +24,9 @@` |
+| `diff` | `string` | — | Code text in unified diff format (lines start with `+` / `-`) |
+| `decision?` | `AiDiffDecision` | — | Current review state (controlled) |
 | `defaultDecision?` | `AiDiffDecision` | `'pending'` | — |
 | `onDecisionChange?` | `(decision: AiDiffDecision) => void` | — | — |
 
@@ -73,7 +73,7 @@ Inherits standard Base UI / HTML element props.
 
 | Attribute | Description |
 | --- | --- |
-| `data-decision` | 区块审批态（pending | accepted | rejected） |
+| `data-decision` | Hunk review decision (pending | accepted | rejected) |
 
 ### CSS Variables
 
@@ -91,11 +91,11 @@ import { StatusPill } from '@/components/ui/status-pill'
 export type AiDiffDecision = 'pending' | 'accepted' | 'rejected'
 
 export interface AiDiffReviewProps extends React.ComponentProps<'div'> {
-  /** 变更文件路径 */
+  /** Path of the changed file */
   filePath: string
-  /** 新增行数 */
+  /** Number of added lines */
   additions?: number
-  /** 删除行数 */
+  /** Number of removed lines */
   deletions?: number
 }
 
@@ -165,11 +165,11 @@ export function AiDiffReviewHeader({
 }
 
 export interface AiDiffReviewHunkProps extends React.ComponentProps<'div'> {
-  /** 区块头部位置或修改说明，如 `@@ -24,6 +24,9 @@` */
+  /** Hunk header or change note, e.g. `@@ -24,6 +24,9 @@` */
   header?: React.ReactNode
-  /** 统一 diff 格式代码文本（以 `+` / `-` 开头） */
+  /** Code text in unified diff format (lines start with `+` / `-`) */
   diff: string
-  /** 当前审批状态（受控） */
+  /** Current review state (controlled) */
   decision?: AiDiffDecision
   defaultDecision?: AiDiffDecision
   onDecisionChange?: (decision: AiDiffDecision) => void

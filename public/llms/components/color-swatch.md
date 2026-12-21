@@ -1,6 +1,6 @@
-# ColorSwatch (色板选择)
+# ColorSwatch
 
-> 紧凑的圆点色板单选器，默认内置 9 种柔彩色系。
+> Compact circular color picker preconfigured with 9 pastel hues.
 
 ## Installation (shadcn CLI)
 
@@ -16,18 +16,18 @@ npx shadcn@latest add @glaze/color-swatch
 
 ## When to Use & Alternatives
 
-- 从预设色板（默认 Glaze 9 色系或自定义色值）中选择主题色或标签色
+- Pick a theme or tag color from a preset palette (default 9 Glaze hues or custom colors)
 
 | Alternative | When to Choose It Instead |
 | --- | --- |
-| [RadioGroup (单选框组)](/llms/components/radio-group.md) | 选项以文字说明为主而非直观色块 |
+| [RadioGroup](/llms/components/radio-group.md) | When options are text descriptions rather than visual color swatches |
 
 ## Keyboard & Reduced Motion
 
 | Key | Action |
 | --- | --- |
-| `← / →` | 在色块间切换选择 |
-| `Space / Enter` | 确认当前色块 |
+| `← / →` | Move selection across swatches |
+| `Space / Enter` | Confirm the focused swatch |
 
 ## API Reference
 
@@ -37,11 +37,11 @@ Extends: `Omit<React.ComponentProps<'div'>, 'defaultValue' | 'onChange'>`
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
-| `value?` | `string` | — | 当前选中的色值或色系名（受控） |
-| `defaultValue?` | `string` | — | 默认选中值（非受控） |
-| `onValueChange?` | `(value: string) => void` | — | 变更回调 |
-| `size?` | `ColorSwatchSize` | `'md'` | 色块尺寸 |
-| `hues?` | `readonly Hue[]` | `DEFAULT_HUES` | 不传 children 时渲染 Glaze 9 种预设柔彩 |
+| `value?` | `string` | — | Selected color value or hue name (controlled) |
+| `defaultValue?` | `string` | — | Default selected value (uncontrolled) |
+| `onValueChange?` | `(value: string) => void` | — | Change callback |
+| `size?` | `ColorSwatchSize` | `'md'` | Swatch size |
+| `hues?` | `readonly Hue[]` | `DEFAULT_HUES` | Renders the 9 Glaze preset pastel hues when children is omitted |
 
 ### ColorSwatch
 
@@ -49,8 +49,8 @@ Extends: `Omit<React.ComponentProps<'button'>, 'value'>`
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
-| `value` | `string` | — | 选项值（如 Hue 名称或 CSS 颜色） |
-| `color?` | `string` | — | 色块背景色，默认取 value 对应的 Glaze 500 强调色 |
+| `value` | `string` | — | Option value (e.g. a Hue name or CSS color) |
+| `color?` | `string` | — | Swatch background; defaults to the Glaze 500 accent for value |
 
 ### Supporting Types
 
@@ -66,7 +66,7 @@ Extends: `Omit<React.ComponentProps<'button'>, 'value'>`
 
 | Attribute | Description |
 | --- | --- |
-| `data-checked` | 当前选中色块 |
+| `data-checked` | Present on the selected swatch |
 
 ## Source Code
 
@@ -81,15 +81,15 @@ export type ColorSwatchSize = 'sm' | 'md' | 'lg'
 
 export interface ColorSwatchGroupProps
   extends Omit<React.ComponentProps<'div'>, 'defaultValue' | 'onChange'> {
-  /** 当前选中的色值或色系名（受控） */
+  /** Selected color value or hue name (controlled) */
   value?: string
-  /** 默认选中值（非受控） */
+  /** Default selected value (uncontrolled) */
   defaultValue?: string
-  /** 变更回调 */
+  /** Change callback */
   onValueChange?: (value: string) => void
-  /** 色块尺寸 */
+  /** Swatch size */
   size?: ColorSwatchSize
-  /** 不传 children 时渲染 Glaze 9 种预设柔彩 */
+  /** Renders the 9 Glaze preset pastel hues when children is omitted */
   hues?: readonly Hue[]
 }
 
@@ -152,9 +152,9 @@ export function ColorSwatchGroup({
 }
 
 export interface ColorSwatchProps extends Omit<React.ComponentProps<'button'>, 'value'> {
-  /** 选项值（如 Hue 名称或 CSS 颜色） */
+  /** Option value (e.g. a Hue name or CSS color) */
   value: string
-  /** 色块背景色，默认取 value 对应的 Glaze 500 强调色 */
+  /** Swatch background; defaults to the Glaze 500 accent for value */
   color?: string
 }
 

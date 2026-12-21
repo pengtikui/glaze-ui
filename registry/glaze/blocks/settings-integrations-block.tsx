@@ -33,51 +33,51 @@ export type IntegrationCategory = 'all' | 'collaboration' | 'engineering' | 'dat
 
 export interface SettingsIntegrationsBlockProps
   extends Omit<React.ComponentProps<'section'>, 'title' | 'onSelect' | 'onSubmit' | 'onChange'> {
-  /** 区块标题 */
+  /** Block title */
   title?: string
-  /** 可选副标题（展示数据或状态） */
+  /** Optional subtitle (data or status) */
   subtitle?: string
-  /** 第三方集成应用列表 */
+  /** Third-party integrations */
   integrations?: IntegrationItem[]
-  /** 默认选中的分类标签 */
+  /** Initially selected category tab */
   defaultCategory?: IntegrationCategory
-  /** 切换集成开关状态时触发 */
+  /** Called when an integration is toggled */
   onToggleIntegration?: (id: string, enabled: boolean) => void
-  /** 保存集成配置时触发 */
+  /** Called when integration settings are saved */
   onConfigure?: (id: string, config: IntegrationConfigValues) => void
 }
 
 export interface IntegrationConfigValues {
-  /** 回调或工作区地址 */
+  /** Callback or workspace URL */
   endpoint: string
-  /** 认证令牌或密钥 */
+  /** Auth token or secret */
   token: string
-  /** 同步环境 */
+  /** Sync environment */
   environment: 'production' | 'staging'
-  /** 是否开启实时事件同步 */
+  /** Whether real-time event sync is on */
   realtimeSync: boolean
 }
 
 export interface IntegrationItem {
-  /** 集成唯一标识 */
+  /** Unique integration ID */
   id: string
-  /** 集成名称 */
+  /** Integration name */
   name: string
-  /** 所属分类 */
+  /** Category */
   category: Exclude<IntegrationCategory, 'all'>
-  /** 一句话场景说明 */
+  /** One-line use case */
   summary: string
-  /** 主题色系 */
+  /** Theme hue */
   hue: Hue
-  /** 是否已启用 */
+  /** Whether it is enabled */
   enabled: boolean
-  /** 最近同步时间 */
+  /** Last sync time */
   lastSynced: string
-  /** 可选社交/研发平台品牌徽章标识 */
+  /** Optional social/dev platform brand badge ID */
   platform?: SocialPlatformId
-  /** 自定义 Glaze 图标（未提供 platform 时使用） */
+  /** Custom Glaze icon (used when platform is not set) */
   icon?: FeatureIconProps['icon']
-  /** 初始配置参数 */
+  /** Initial settings */
   config: IntegrationConfigValues
 }
 

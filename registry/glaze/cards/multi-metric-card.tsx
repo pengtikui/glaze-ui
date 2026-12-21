@@ -10,26 +10,26 @@ import {
 } from '@/lib/tokens'
 
 export interface MultiMetricItem {
-  /** 指标标签 */
+  /** Metric label */
   label: string
-  /** 指标数值 */
+  /** Metric value */
   value: string | number
-  /** 可选单位 */
+  /** Optional unit */
   unit?: string
-  /** 可选环比文本，如 +14.2% */
+  /** Optional period-over-period text, e.g. +14.2% */
   delta?: string
-  /** 可选环比语义状态 */
+  /** Optional semantic status of the change */
   deltaStatus?: Status
-  /** 可选迷你柱状图序列 */
+  /** Optional mini bar series */
   bars?: number[]
-  /** 可选微柱/强调色系 */
+  /** Optional mini bar / accent hue */
   hue?: Hue
 }
 
 export interface MultiMetricCardProps extends CardTileProps {
-  /** 可选卡片顶部标题 */
+  /** Optional title at the top of the card */
   title?: string
-  /** 并排指标列表（推荐 2–4 项） */
+  /** Metrics shown side by side (2–4 recommended) */
   items: MultiMetricItem[]
 }
 

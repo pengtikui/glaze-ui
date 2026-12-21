@@ -1,6 +1,6 @@
-# Tile (卡片)
+# Tile
 
-> 所有卡片的容器：14 种底色、5 种尺寸，无描边无阴影。
+> Container for all cards with 14 tones and 5 grid sizes, without borders or shadows.
 
 ## Installation (shadcn CLI)
 
@@ -16,14 +16,14 @@ npx shadcn@latest add @glaze/tile
 
 ## When to Use & Alternatives
 
-- 作为仪表盘或业务页面的卡片容器，靠底色与页面背景区分层级
-- 需要随底色自动适配内部文字与玻璃层对比度（useTileTheme）
+- Surface container for dashboard and application cards, separated from the page canvas by background color
+- Automatically adapts inner text and glass-layer contrast to the card tone (useTileTheme)
 
 | Alternative | When to Choose It Instead |
 | --- | --- |
-| [Grid (栅格)](/llms/components/grid.md) | 需要 4 列自适应密排栅格来摆放多张 Tile |
-| [Dialog (对话框)](/llms/components/dialog.md) | 需要中断当前流程的居中浮层 |
-| [Popover (气泡卡片)](/llms/components/popover.md) | 需要贴着触发按钮弹出的局部浮层 |
+| [Grid](/llms/components/grid.md) | 4-column responsive dense grid for arranging multiple Tile cards |
+| [Dialog](/llms/components/dialog.md) | Centered modal overlay that interrupts the current flow |
+| [Popover](/llms/components/popover.md) | Local floating panel anchored next to a trigger button |
 
 ## API Reference
 
@@ -37,17 +37,17 @@ Extends: `React.ComponentProps<'div'>`
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
-| `tone?` | `TileTone` | `'white'` | 底色 |
-| `size?` | `TileSize` | `'s'` | 栅格尺寸：s 1×1、w 2×1、t 1×2、l 2×2、f 通栏 |
-| `interactive?` | `boolean` | `false` | 悬停时轻微上浮 |
-| `href?` | `string` | — | 点击后在新标签页打开的链接 |
+| `tone?` | `TileTone` | `'white'` | Background |
+| `size?` | `TileSize` | `'s'` | Grid size: s 1×1, w 2×1, t 1×2, l 2×2, f full width |
+| `interactive?` | `boolean` | `false` | Lifts slightly on hover |
+| `href?` | `string` | — | Link opened in a new tab on click |
 
 ### Data Attributes (Base UI State)
 
 | Attribute | Description |
 | --- | --- |
-| `data-tone` | 当前卡片色调（white | sky | mint | ... | ink） |
-| `data-size` | 当前卡片栅格尺寸（s | w | t | l | f） |
+| `data-tone` | Current card tone (white | sky | mint | ... | ink) |
+| `data-size` | Current card grid size (s | w | t | l | f) |
 
 ### CSS Variables
 
@@ -71,17 +71,17 @@ import {
 } from '@/lib/tokens'
 
 export interface TileProps extends React.ComponentProps<'div'> {
-  /** 底色 */
+  /** Background */
   tone?: TileTone
-  /** 栅格尺寸：s 1×1、w 2×1、t 1×2、l 2×2、f 通栏 */
+  /** Grid size: s 1×1, w 2×1, t 1×2, l 2×2, f full width */
   size?: TileSize
-  /** 悬停时轻微上浮 */
+  /** Lifts slightly on hover */
   interactive?: boolean
-  /** 点击后在新标签页打开的链接 */
+  /** Link opened in a new tab on click */
   href?: string
 }
 
-/** 业务卡片统一继承的 Tile 属性基类，排除与业务 prop 常见冲突的原生事件和属性。 */
+/** Base Tile props for all cards; omits native events and attributes that often clash with card props. */
 export type CardTileProps = Omit<
   TileProps,
   | 'children'
@@ -98,7 +98,7 @@ export type CardTileProps = Omit<
 
 const TileContext = React.createContext<TileTheme>(TILE_THEMES.white)
 
-/** 外层 `<Tile>` 的配色；不在卡片里时返回白卡配色。 */
+/** Colors of the outer `<Tile>`; returns the white card colors outside a card. */
 export function useTileTheme() {
   return React.useContext(TileContext)
 }
@@ -112,8 +112,8 @@ const SIZE_CLASSES: Record<TileSize, string> = {
 }
 
 /**
- * 卡片容器。底色和文字色通过 `--tile-bg` / `--tile-ink` 设置，`className` 里的 `bg-*`、`text-*` 可以直接覆盖；
- * 子元素可以用 `--tile-bg`、`--tile-ink`、`--tile-soft`、`--tile-accent`、`--tile-track` 跟随卡片配色。
+ * Card container. Background and text color are set via `--tile-bg` / `--tile-ink`; `bg-*` and `text-*` in `className` override them directly.
+ * Children can follow the card colors with `--tile-bg`, `--tile-ink`, `--tile-soft`, `--tile-accent`, `--tile-track`.
  */
 export function Tile({
   tone = 'white',
@@ -147,7 +147,7 @@ export function Tile({
         className={cn(
           'relative flex flex-col justify-between overflow-hidden rounded-tile bg-(--tile-bg) p-6 text-(--tile-ink) contain-[layout_style]',
           SIZE_CLASSES[size],
-          // 深色卡片在两种模式下都保持深色，内容改用浅色那套变量
+          // Dark cards stay dark in both color modes; their content uses the light-on-dark variable set
           theme.dark && 'glaze-on-dark',
           (interactive || Boolean(href)) &&
             'cursor-pointer transition-[translate,filter] duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-0.5 hover:brightness-[0.985]',

@@ -1,6 +1,6 @@
-# Dialog (对话框)
+# Dialog
 
-> 居中弹出的对话框。
+> Centered modal dialog.
 
 ## Installation (shadcn CLI)
 
@@ -17,23 +17,23 @@ npx shadcn@latest add @glaze/dialog
 
 ## When to Use & Alternatives
 
-- 需要用户专注完成一个独立任务（新建项目、编辑表单、查看详情）
-- 允许点击遮罩或按 Esc 随时取消退出
+- Focused standalone tasks (create project, edit form, inspect details)
+- Allows dismissing anytime via backdrop click or Esc
 
 | Alternative | When to Choose It Instead |
 | --- | --- |
-| [AlertDialog (确认对话框)](/llms/components/alert-dialog.md) | 不可逆删除或关键确认，禁止点遮罩误关 |
-| [Drawer (抽屉)](/llms/components/drawer.md) | 内容较长（日志、审批详情、筛选器）或希望保留主页面上下文 |
-| [Popover (气泡卡片)](/llms/components/popover.md) | 轻量设置或就地编辑，不需要整页遮罩打断 |
+| [AlertDialog](/llms/components/alert-dialog.md) | Irreversible deletions or critical confirmations that must not close on backdrop click |
+| [Drawer](/llms/components/drawer.md) | Longer content (logs, approval details, filters) or keeping main page context visible |
+| [Popover](/llms/components/popover.md) | Lightweight inline settings without a full-page backdrop |
 
 ## Keyboard & Reduced Motion
 
 | Key | Action |
 | --- | --- |
-| `Tab / Shift + Tab` | 焦点限制在对话框内循环 |
-| `Esc` | 关闭对话框并将焦点归还触发器 |
+| `Tab / Shift + Tab` | Cycle focus within the dialog |
+| `Esc` | Close the dialog and return focus to the trigger |
 
-- **Reduced Motion**: 系统开启减动效时自动取消过渡与脉冲动画
+- **Reduced Motion**: Automatically disables transitions and pulse animations when reduced motion is enabled
 
 ## API Reference
 
@@ -73,7 +73,7 @@ Extends: `React.ComponentProps<typeof BaseDialog.Popup>`
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
-| `showCloseButton?` | `boolean` | `true` | 右上角的关闭按钮 |
+| `showCloseButton?` | `boolean` | `true` | Close button in the top-right corner |
 
 ### DialogHeader
 
@@ -109,9 +109,9 @@ Inherits standard Base UI / HTML element props.
 
 | Attribute | Description |
 | --- | --- |
-| `data-open` | 对话框已打开 |
-| `data-starting-style` | 进场动画起点 |
-| `data-ending-style` | 退场动画终点 |
+| `data-open` | Present when the dialog is open |
+| `data-starting-style` | Initial state of the enter animation |
+| `data-ending-style` | Final state of the exit animation |
 
 ### CSS Variables
 
@@ -129,7 +129,7 @@ import { cn } from 'cn'
 import { PRESS_CLASS } from '@/lib/motion'
 
 export interface DialogContentProps extends React.ComponentProps<typeof BaseDialog.Popup> {
-  /** 右上角的关闭按钮 */
+  /** Close button in the top-right corner */
   showCloseButton?: boolean
 }
 
@@ -162,7 +162,7 @@ export function DialogOverlay({
   )
 }
 
-/** 对话框面板，默认最大宽度 480px，`className` 可直接覆盖宽度、内边距和底色。 */
+/** Dialog panel, 480px max width by default; `className` can override width, padding and background directly. */
 export function DialogContent({
   className,
   children,

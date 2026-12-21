@@ -8,9 +8,9 @@ export type InputSurface = 'soft' | 'white'
 
 export interface InputProps
   extends Omit<React.ComponentProps<typeof BaseInput>, 'className' | 'size'> {
-  /** 底色：soft 放在白卡上，white 放在页面背景上 */
+  /** Background: soft on white cards, white on the page background */
   surface?: InputSurface
-  /** 高度：sm 36px，md 44px */
+  /** Height: sm 36px, md 44px */
   size?: InputSize
   className?: string
 }
@@ -44,13 +44,13 @@ export function Input({ surface = 'soft', size = 'md', className, ...props }: In
 }
 
 export interface InputGroupProps extends React.ComponentProps<'div'> {
-  /** 底色：soft 放在白卡上，white 放在页面背景上 */
+  /** Background: soft on white cards, white on the page background */
   surface?: InputSurface
-  /** 高度：sm 36px，md 44px */
+  /** Height: sm 36px, md 44px */
   size?: InputSize
 }
 
-/** 带图标、按钮或文字的输入框外壳，里面放 InputGroupInput 和 InputGroupAddon。 */
+/** Input shell with icons, buttons or text; put InputGroupInput and InputGroupAddon inside. */
 export function InputGroup({ surface = 'soft', size = 'md', className, ...props }: InputGroupProps) {
   return (
     <div
@@ -71,7 +71,7 @@ export function InputGroup({ surface = 'soft', size = 'md', className, ...props 
 }
 
 export interface InputGroupAddonProps extends React.ComponentProps<'div'> {
-  /** 放在输入框前面还是后面 */
+  /** Whether it goes before or after the input */
   align?: 'inline-start' | 'inline-end'
 }
 

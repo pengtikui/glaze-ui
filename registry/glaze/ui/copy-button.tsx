@@ -56,17 +56,17 @@ export function useCopyToClipboard(timeout = 1600) {
 }
 
 export interface CopyButtonProps extends Omit<ButtonProps, 'value' | 'children'> {
-  /** 要复制到剪贴板的文本 */
+  /** Text to copy to the clipboard */
   value: string
-  /** 默认按钮文案（size="icon" 时自动隐藏文字） */
+  /** Default button label (text is hidden when size="icon") */
   label?: React.ReactNode
-  /** 复制成功后的文案 */
+  /** Label after a successful copy */
   copiedLabel?: React.ReactNode
-  /** 复制状态的保持时长（毫秒） */
+  /** How long the copied state lasts (ms) */
   timeout?: number
-  /** 自定义复制前图标 */
+  /** Custom icon before copying */
   icon?: React.ReactNode
-  /** 复制成功后回调 */
+  /** Called after a successful copy */
   onCopied?: (value: string) => void
 }
 

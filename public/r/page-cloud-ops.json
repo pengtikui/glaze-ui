@@ -2,8 +2,8 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "page-cloud-ops",
   "type": "registry:block",
-  "title": "Page 15 · 运维监控",
-  "description": "集群监控、故障值班指挥、发布流水线与服务拓扑。",
+  "title": "Page 15 · Cloud Native Observability",
+  "description": "Cluster observability, incident on-call command, release pipelines, and service topology.",
   "dependencies": [
     "@phosphor-icons/react"
   ],

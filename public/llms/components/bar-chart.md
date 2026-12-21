@@ -1,6 +1,6 @@
-# BarChart (柱状图)
+# BarChart
 
-> 柱状图和条形图，支持分组与堆叠。
+> Vertical and horizontal bar chart supporting grouped and stacked layouts.
 
 ## Installation (shadcn CLI)
 
@@ -16,23 +16,23 @@ npx shadcn@latest add @glaze/bar-chart
 
 ## When to Use & Alternatives
 
-- 离散分类对比、分组/堆叠对比或横向排行榜（layout="vertical"）
+- Discrete category comparisons, grouped/stacked bars, or horizontal rankings (layout="vertical")
 
 | Alternative | When to Choose It Instead |
 | --- | --- |
-| [LineChart (折线图)](/llms/components/line-chart.md) | 时间点密集（> 20）且重点看连续趋势斜率 |
-| [WaterfallChart (瀑布图)](/llms/components/waterfall-chart.md) | 展示从期初到期末的正负增减拆解 |
-| [BulletChart (子弹图)](/llms/components/bullet-chart.md) | 单指标对比实际值、目标线与区间阈值 |
+| [LineChart](/llms/components/line-chart.md) | Dense time series (> 20 points) focused on continuous slope |
+| [WaterfallChart](/llms/components/waterfall-chart.md) | Positive and negative step changes from opening to closing totals |
+| [BulletChart](/llms/components/bullet-chart.md) | Single metric compared against a target line and threshold bands |
 
 ## Keyboard & Reduced Motion
 
 | Key | Action |
 | --- | --- |
-| `← / →` | 按数据点依次读取并播报 |
-| `Home / End` | 跳到首尾数据点 |
-| `Esc` | 清除当前读取焦点 |
+| `← / →` | Step through and announce data points |
+| `Home / End` | Jump to the first or last data point |
+| `Esc` | Clear active reading focus |
 
-- **Reduced Motion**: useChartAnimate 在系统减动效时关闭 Recharts 过渡动画
+- **Reduced Motion**: useChartAnimate disables Recharts transitions when reduced motion is enabled
 
 ## API Reference
 
@@ -60,7 +60,7 @@ Extends: `Omit<React.ComponentProps<'div'>, 'children'>`
 | `showYAxis?` | `boolean` | `false` | — |
 | `showTooltip?` | `boolean` | `true` | — |
 | `showLegend?` | `boolean` | `false` | — |
-| `interactiveLegend?` | `boolean` | `true` | 点图例显示 / 隐藏序列 |
+| `interactiveLegend?` | `boolean` | `true` | Click legend items to show / hide series |
 | `referenceLine?` | `{ value: number; label?: string; color?: string }` | — | — |
 | `xTickFormatter?` | `(value: unknown) => string` | — | — |
 | `yTickFormatter?` | `(value: unknown) => string` | — | — |
@@ -69,7 +69,7 @@ Extends: `Omit<React.ComponentProps<'div'>, 'children'>`
 | `yAxisWidth?` | `number \| 'auto'` | `'auto'` | — |
 | `margin?` | `{ top?: number; right?: number; bottom?: number; left?: number }` | — | — |
 | `animate?` | `boolean` | `true` | — |
-| `children?` | `React.ReactNode` | — | 追加到 Recharts 图表里的元素，如 ReferenceArea、自定义的 ChartTooltip |
+| `children?` | `React.ReactNode` | — | Elements appended inside the Recharts chart, e.g. ReferenceArea or a custom ChartTooltip |
 
 ### Supporting Types
 
@@ -138,7 +138,7 @@ export interface BarChartProps extends Omit<React.ComponentProps<'div'>, 'childr
   showYAxis?: boolean
   showTooltip?: boolean
   showLegend?: boolean
-  /** 点图例显示 / 隐藏序列 */
+  /** Click legend items to show / hide series */
   interactiveLegend?: boolean
   referenceLine?: { value: number; label?: string; color?: string }
   xTickFormatter?: (value: unknown) => string
@@ -148,7 +148,7 @@ export interface BarChartProps extends Omit<React.ComponentProps<'div'>, 'childr
   yAxisWidth?: number | 'auto'
   margin?: { top?: number; right?: number; bottom?: number; left?: number }
   animate?: boolean
-  /** 追加到 Recharts 图表里的元素，如 ReferenceArea、自定义的 ChartTooltip */
+  /** Elements appended inside the Recharts chart, e.g. ReferenceArea or a custom ChartTooltip */
   children?: React.ReactNode
 }
 

@@ -33,17 +33,17 @@ import type { Hue, Status } from '@/lib/tokens'
 
 export interface DashboardCommandSearchBlockProps
   extends Omit<React.ComponentProps<'section'>, 'title' | 'onSelect' | 'onSubmit' | 'onChange'> {
-  /** 区块标题 */
+  /** Block title */
   title?: string
-  /** 区块副标题（不传时显示匹配结果数量） */
+  /** Block subtitle (shows the match count when omitted) */
   subtitle?: string
-  /** 可检索的资源条目列表 */
+  /** Searchable resource items */
   items?: SearchResultItem[]
-  /** 顶部命令栏快捷操作列表 */
+  /** Quick actions in the command bar at the top */
   quickActions?: { label: string; shortcut: string }[]
-  /** 初始资源类型筛选 */
+  /** Initial resource type filter */
   defaultCategory?: SearchResourceCategory
-  /** 选中或打开某条搜索结果时的回调 */
+  /** Called when a search result is selected or opened */
   onSelectResult?: (item: SearchResultItem) => void
 }
 
@@ -51,33 +51,33 @@ export type SearchResourceType = 'page' | 'ticket' | 'member' | 'doc'
 export type SearchResourceCategory = 'all' | SearchResourceType
 
 export interface SearchResultItem {
-  /** 结果唯一 ID */
+  /** Unique result ID */
   id: string
-  /** 资源类型 */
+  /** Resource type */
   type: SearchResourceType
-  /** 主标题 */
+  /** Title */
   title: string
-  /** 副标题或路径 */
+  /** Subtitle or path */
   subtitle: string
-  /** 摘要详情 */
+  /** Summary details */
   summary: string
-  /** 归属人或作者 */
+  /** Owner or author */
   owner: string
-  /** 归属人缩写（成员项用于头像） */
+  /** Owner initials (used for the avatar on member items) */
   ownerInitials: string
-  /** 强调色 */
+  /** Accent color */
   hue: Hue
-  /** 状态标签（可选） */
+  /** Status label (optional) */
   status?: { label: string; kind: Status }
-  /** 最近更新时间 */
+  /** Last updated time */
   updatedAt: string
-  /** 跳转路径或编号 */
+  /** Link path or ID */
   path: string
-  /** 快捷提示按键 */
+  /** Shortcut key hint */
   shortcut: string
-  /** 关键属性键值 */
+  /** Key attribute key-value pairs */
   meta: { label: string; value: string }[]
-  /** 标签列表 */
+  /** Tags */
   tags: string[]
 }
 

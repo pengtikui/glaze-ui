@@ -23,7 +23,7 @@ import {
 
 export interface RadialChartProps extends Omit<React.ComponentProps<'div'>, 'children'> {
   data: RadialChartItem[]
-  /** 满环对应的数值 */
+  /** Value of a full ring */
   max?: number
   tone?: TileTone
   startAngle?: number
@@ -31,15 +31,15 @@ export interface RadialChartProps extends Omit<React.ComponentProps<'div'>, 'chi
   innerRadius?: number | string
   outerRadius?: number | string
   barSize?: number
-  /** 中心的主数值 */
+  /** Main value in the center */
   centerValue?: React.ReactNode
-  /** 中心数值下方的说明 */
+  /** Caption below the center value */
   centerLabel?: React.ReactNode
   showTooltip?: boolean
   showLegend?: boolean
   valueFormatter?: (value: number | string, name?: string) => React.ReactNode
   animate?: boolean
-  /** 追加到 Recharts 图表里的元素，如自定义的 ChartTooltip */
+  /** Elements appended inside the Recharts chart, e.g. a custom ChartTooltip */
   children?: React.ReactNode
 }
 
@@ -157,26 +157,26 @@ export interface GaugeChartProps extends Omit<React.ComponentProps<'div'>, 'chil
   value: number
   max?: number
   label?: string
-  /** 替换中心显示的数值文本 */
+  /** Replaces the value text shown in the center */
   valueText?: React.ReactNode
   unit?: string
-  /** 数值下方的说明 */
+  /** Caption below the value */
   subLabel?: React.ReactNode
-  /** 半圆仪表或整圆进度环 */
+  /** Semicircle gauge or full progress ring */
   variant?: 'semicircle' | 'ring'
-  /** 进度色，优先于 hue */
+  /** Progress color; takes precedence over hue */
   color?: string
   hue?: Hue
-  /** 轨道色 */
+  /** Track color */
   trackColor?: string
   tone?: TileTone
-  /** 环的粗细（px） */
+  /** Ring thickness (px) */
   barSize?: number
   showTooltip?: boolean
   animate?: boolean
 }
 
-/** 默认尺寸：半圆 148 × 86，整圆 96 × 96 */
+/** Default size: semicircle 148 × 86, full ring 96 × 96 */
 const GAUGE_DEFAULT_SIZE = {
   semicircle: { width: 148, height: 86, className: 'h-21.5 w-37' },
   ring: { width: 96, height: 96, className: 'size-24' },

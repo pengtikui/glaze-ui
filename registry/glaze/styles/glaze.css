@@ -272,7 +272,7 @@
 }
 
 /* ================================================================
-   Dark Theme — 「夜釉」
+   Dark Theme
    · Canvas is the deepest layer; tiles sit one step above it, so hierarchy
      still comes from surface contrast alone (no borders, no shadows).
    · Neutrals mirror: n0 = tile surface … n900 = body text.
@@ -1145,7 +1145,7 @@ body {
   outline: none;
 }
 
-/* 键盘焦点落在节点上时，把焦点环画在卡片上，圆角才对得上 */
+/* When keyboard focus lands on a node, draw the focus ring on the card so the radii match */
 .glaze-topology .react-flow__node:focus-visible > [data-slot^='topology-'] {
   outline: 2px solid var(--glaze-periwinkle-500);
   outline-offset: 3px;
@@ -1179,10 +1179,10 @@ body {
 
 
 /* ================================================================
-   Glaze Icons — 釉面图标的色调（glaze-icons/SPEC.md 第 3、4 节）
-   GlazeIcon 在 svg 上写 --gi-50…--gi-900 指向所选颜色的 6 级深浅，
-   这里把它们换算成 主体 / 后片 / 细节 / 纸面 和釉面过渡。
-   暗色下深浅对调；始终深色的区域（.glaze-on-dark）里沿用浅色的算法。
+   Glaze Icons — icon tones (glaze-icons/SPEC.md, sections 3 and 4)
+   GlazeIcon sets --gi-50…--gi-900 on the svg, pointing at the 6 shades of the chosen hue;
+   these rules turn them into body / back / detail / paper fills and the glaze gradient.
+   Shades flip in dark mode; always-dark areas (.glaze-on-dark) keep the light-mode mapping.
    ================================================================ */
 @layer components {
   .glaze-icon {
@@ -1215,7 +1215,7 @@ body {
     --gi-sheen-top: color-mix(in srgb, var(--glaze-on-accent) 42%, transparent);
     --gi-sheen-bottom: color-mix(in srgb, var(--gi-700) 12%, transparent);
   }
-  /* 单色：用在实色底托上。主体取文字颜色，细节和纸面取底托的颜色，像是镂空 */
+  /* Mono: for use on a solid backing. The body takes the text color; detail and paper take the backing color, like a cutout */
   .glaze-icon[data-variant='mono'] {
     --gi-body: currentColor;
     --gi-back: color-mix(in srgb, currentColor 62%, transparent);

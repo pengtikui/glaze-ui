@@ -18,71 +18,71 @@ import { TILE_THEMES, alpha, type Hue, type TileTone } from '@/lib/tokens'
 
 export interface SocialLandingShowcaseBlockProps
   extends Omit<React.ComponentProps<'section'>, 'title' | 'onSelect' | 'onSubmit' | 'onChange'> {
-  /** 区块可选顶部标题（不传时直接从主视觉卡片开始） */
+  /** Optional block title (omit to start with the hero card) */
   title?: string
-  /** 区块可选顶部副标题 */
+  /** Optional block subtitle */
   subtitle?: string
-  /** 主视觉顶部徽标文案 */
+  /** Hero badge text */
   heroBadge?: string
-  /** 主视觉大标题 */
+  /** Hero headline */
   heroHeadline?: string
-  /** 主视觉摘要文案 */
+  /** Hero summary text */
   heroDescription?: string
-  /** 主视觉卡片底色（默认深色 `ink`） */
+  /** Hero card background (defaults to dark `ink`) */
   heroTone?: TileTone
-  /** 主按钮文案 */
+  /** Primary button text */
   primaryActionLabel?: string
-  /** 次按钮文案 */
+  /** Secondary button text */
   secondaryActionLabel?: string
-  /** 主视觉核心指标列表 */
+  /** Hero key metrics */
   heroMetrics?: { label: string; value: string }[]
-  /** 4 项核心特性卡片 */
+  /** 4 key feature cards */
   features?: ShowcaseFeatureItem[]
-  /** 评分卡片数据 */
+  /** Rating card data */
   rating?: { label: string; score: string; reviews: string }
-  /** 客户评价列表 */
+  /** Customer testimonials */
   testimonials?: ShowcaseTestimonial[]
-  /** 底部转化横幅标题 */
+  /** Bottom CTA banner title */
   ctaHeadline?: string
-  /** 底部转化横幅副文案 */
+  /** Bottom CTA banner subtitle */
   ctaSubtext?: string
-  /** 底部转化主按钮文案 */
+  /** Bottom CTA primary button text */
   ctaActionLabel?: string
-  /** 点击主行动按钮时的回调 */
+  /** Called when the primary action button is clicked */
   onPrimaryAction?: () => void
-  /** 点击次行动按钮时的回调 */
+  /** Called when the secondary action button is clicked */
   onSecondaryAction?: () => void
 }
 
 export interface ShowcaseFeatureItem {
-  /** 特性唯一 ID */
+  /** Unique feature ID */
   id: string
-  /** 特性标题 */
+  /** Feature title */
   title: string
-  /** 特性说明 */
+  /** Feature description */
   description: string
-  /** 指标标签 */
+  /** Metric label */
   metric: string
-  /** Glaze 图标组件 */
+  /** Glaze icon component */
   icon: GlazeIconComponent
-  /** 图标与标签颜色 */
+  /** Icon and tag color */
   hue: Hue
-  /** 卡片底色 */
+  /** Card background */
   tone: TileTone
 }
 
 export interface ShowcaseTestimonial {
-  /** 评价 ID */
+  /** Testimonial ID */
   id: string
-  /** 评价正文 */
+  /** Testimonial body */
   quote: string
-  /** 客户姓名 */
+  /** Customer name */
   author: string
-  /** 职位与团队 */
+  /** Title and team */
   role: string
-  /** 头像缩写 */
+  /** Avatar initials */
   initials: string
-  /** 头像色系 */
+  /** Avatar hue */
   hue: Hue
 }
 

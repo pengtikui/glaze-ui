@@ -2,8 +2,8 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "flight-route-card",
   "type": "registry:component",
-  "title": "W14 航班行程 (FlightRouteCard)",
-  "description": "航班行程（W14 · 尺寸 W）— 三字码 · 虚线航迹 · 登机口",
+  "title": "W14 Flight Route (FlightRouteCard)",
+  "description": "Flight Route (W14 · size W) — Airport codes · dashed flight path · gate info",
   "dependencies": [
     "@phosphor-icons/react",
     "cn"

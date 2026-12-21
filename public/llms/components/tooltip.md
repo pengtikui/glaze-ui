@@ -1,6 +1,6 @@
-# Tooltip (文字提示)
+# Tooltip
 
-> 鼠标悬停时显示的简短提示。
+> Brief label displayed on hover or focus.
 
 ## Installation (shadcn CLI)
 
@@ -17,22 +17,22 @@ npx shadcn@latest add @glaze/tooltip
 
 ## When to Use & Alternatives
 
-- 为纯图标按钮、截断文本或快捷键补充一行简短说明
-- 内容只读，绝不在内部放链接或按钮
+- One-line label or shortcut hint for icon-only buttons or truncated text
+- Strictly read-only; never place links or buttons inside
 
 | Alternative | When to Choose It Instead |
 | --- | --- |
-| [Popover (气泡卡片)](/llms/components/popover.md) | 需要包含按钮、链接或表单控件 |
-| [PreviewCard (悬停预览)](/llms/components/preview-card.md) | 悬停展示富媒体预览卡片 |
+| [Popover](/llms/components/popover.md) | Interactive content with buttons, links, or form controls |
+| [PreviewCard](/llms/components/preview-card.md) | Rich hover preview cards |
 
 ## Keyboard & Reduced Motion
 
 | Key | Action |
 | --- | --- |
-| `Tab` | 聚焦触发器时自动显示提示 |
-| `Esc` | 立即隐藏提示 |
+| `Tab` | Show tooltip when the trigger receives focus |
+| `Esc` | Hide tooltip immediately |
 
-- **Reduced Motion**: 系统开启减动效时自动取消过渡与脉冲动画
+- **Reduced Motion**: Automatically disables transitions and pulse animations when reduced motion is enabled
 
 ## API Reference
 
@@ -67,8 +67,8 @@ Inherits standard Base UI / HTML element props.
 
 | Attribute | Description |
 | --- | --- |
-| `data-open` | 提示可见 |
-| `data-instant` | 连续悬停切换时跳过延迟 |
+| `data-open` | Present when the tooltip is visible |
+| `data-instant` | Skips open delay when moving continuously between tooltips |
 
 ### CSS Variables
 
@@ -91,7 +91,7 @@ export interface TooltipContentProps
       'side' | 'sideOffset' | 'align' | 'alignOffset' | 'anchor' | 'collisionPadding' | 'sticky'
     > {}
 
-/** 放在应用根部，统一悬停延迟（默认 180ms）。 */
+/** Place at the app root to share a hover delay (180ms by default). */
 export function TooltipProvider({
   delay = 180,
   ...props
@@ -111,7 +111,7 @@ export function TooltipTrigger(props: React.ComponentProps<typeof BaseTooltip.Tr
   )
 }
 
-/** 提示气泡，定位参数（`side`、`align`、`sideOffset`……）直接写在这里。 */
+/** Tooltip popup; positioning props (`side`, `align`, `sideOffset`, ...) go here directly. */
 export function TooltipContent({
   className,
   side = 'top',

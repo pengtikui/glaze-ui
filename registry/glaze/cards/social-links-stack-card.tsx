@@ -16,27 +16,27 @@ export interface SocialLinksStackItem {
 }
 
 export interface SocialLinksStackCardProps extends CardTileProps {
-  /** 创作者名称 */
+  /** Creator name */
   name: string
-  /** Handle 或一句话副标题 */
+  /** Handle or one-line subtitle */
   handle: string
-  /** 头像图片 URL（可选） */
+  /** Avatar image URL (optional) */
   avatarSrc?: string
-  /** 头像缩写 */
+  /** Avatar initials */
   initials: string
-  /** 头像颜色 */
+  /** Avatar color */
   avatarHue?: Hue
-  /** 认证标志 */
+  /** Verified badge */
   verified?: boolean
-  /** 堆叠展示的精选链接列表（建议 4–5 项） */
+  /** Featured links shown stacked (4–5 recommended) */
   links: SocialLinksStackItem[]
-  /** 底部快捷社媒图标平台列表（支持 65 个平台预设） */
+  /** Social icon platforms at the bottom (65 platform presets available) */
   socialBar?: SocialPlatformId[]
-  /** 点击链接回调 */
+  /** Called when a link is clicked */
   onLinkClick?: (item: SocialLinksStackItem) => void
-  /** 点击底部快捷社媒图标回调 */
+  /** Called when a social icon at the bottom is clicked */
   onSocialClick?: (platform: SocialPlatformId) => void
-  /** 卡片色调 */
+  /** Card tone */
   tone?: TileTone
 }
 

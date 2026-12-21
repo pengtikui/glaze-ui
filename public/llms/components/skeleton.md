@@ -1,6 +1,6 @@
-# Skeleton (骨架屏)
+# Skeleton
 
-> 内容加载时的占位块，自动适配卡片底色。
+> Loading placeholder block that adapts to the surrounding card tone.
 
 ## Installation (shadcn CLI)
 
@@ -16,17 +16,17 @@ npx shadcn@latest add @glaze/skeleton
 
 ## When to Use & Alternatives
 
-- 已知目标布局结构的异步加载占位，减少内容到达后的抖动
-- 放在任意柔彩或深色 Tile 内自动适配占位底色
+- Async loading placeholder matching a known layout to prevent layout shift
+- Automatically adapts placeholder tone inside any pastel or dark Tile
 
 | Alternative | When to Choose It Instead |
 | --- | --- |
-| [Progress (进度条)](/llms/components/progress.md) | 可量化完成百分比的任务（上传、导入、导出） |
-| [EmptyState (空状态)](/llms/components/empty-state.md) | 加载已完成但结果为空 |
+| [Progress](/llms/components/progress.md) | Tasks with measurable completion percentage (upload, import, export) |
+| [EmptyState](/llms/components/empty-state.md) | Loading has finished and returned no results |
 
 ## Keyboard & Reduced Motion
 
-- **Reduced Motion**: 开启减动效时关闭 shimmer / pulse 闪烁，保持静态占位块
+- **Reduced Motion**: Disables shimmer/pulse animations and renders static blocks when reduced motion is enabled
 
 ## API Reference
 
@@ -36,8 +36,8 @@ Extends: `React.ComponentProps<'div'>`
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
-| `variant?` | `SkeletonVariant` | `'pulse'` | 动效方式：pulse 呼吸闪烁，shimmer 扫光 |
-| `shape?` | `SkeletonShape` | `'pill'` | 形状圆角：pill 胶囊、box 内圆角、circle 正圆、tile 卡片圆角 |
+| `variant?` | `SkeletonVariant` | `'pulse'` | Animation: pulse fades in and out, shimmer sweeps a highlight |
+| `shape?` | `SkeletonShape` | `'pill'` | Corner shape: pill, box inner radius, circle, tile card radius |
 
 ### SkeletonText
 
@@ -45,15 +45,15 @@ Extends: `React.ComponentProps<'div'>`
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
-| `lines?` | `number` | `3` | 占位行数 |
-| `variant?` | `SkeletonVariant` | `'pulse'` | 动效方式 |
+| `lines?` | `number` | `3` | Number of placeholder lines |
+| `variant?` | `SkeletonVariant` | `'pulse'` | Animation |
 
 ### Data Attributes (Base UI State)
 
 | Attribute | Description |
 | --- | --- |
-| `data-variant` | 动效方式（pulse | shimmer） |
-| `data-shape` | 形状圆角（pill | box | circle | tile） |
+| `data-variant` | Animation style (pulse | shimmer) |
+| `data-shape` | Border radius shape (pill | box | circle | tile) |
 
 ## Source Code
 
@@ -67,9 +67,9 @@ export type SkeletonVariant = 'pulse' | 'shimmer'
 export type SkeletonShape = 'pill' | 'box' | 'circle' | 'tile'
 
 export interface SkeletonProps extends React.ComponentProps<'div'> {
-  /** 动效方式：pulse 呼吸闪烁，shimmer 扫光 */
+  /** Animation: pulse fades in and out, shimmer sweeps a highlight */
   variant?: SkeletonVariant
-  /** 形状圆角：pill 胶囊、box 内圆角、circle 正圆、tile 卡片圆角 */
+  /** Corner shape: pill, box inner radius, circle, tile card radius */
   shape?: SkeletonShape
 }
 
@@ -114,13 +114,13 @@ export function Skeleton({
 }
 
 export interface SkeletonTextProps extends React.ComponentProps<'div'> {
-  /** 占位行数 */
+  /** Number of placeholder lines */
   lines?: number
-  /** 动效方式 */
+  /** Animation */
   variant?: SkeletonVariant
 }
 
-/** 多行文字骨架占位，最后一行自动缩短。 */
+/** Multi-line text skeleton; the last line is shorter. */
 export function SkeletonText({
   lines = 3,
   variant = 'pulse',

@@ -1,6 +1,6 @@
-# AiGuardrail (AI 安全护栏)
+# AiGuardrail
 
-> 策略拦截、提示词注入告警与等宽敏感信息脱敏。
+> Policy block alert, prompt injection warning, and monospace PII redaction.
 
 ## Installation (shadcn CLI)
 
@@ -16,11 +16,11 @@ npx shadcn@latest add @glaze/ai-guardrail
 
 ## When to Use & Alternatives
 
-- 标记输入/输出触发的内容安全、PII 脱敏、越权拦截或合规审查结果
+- Surface content-safety, PII redaction, permission-block, or compliance check results on inputs and outputs
 
 | Alternative | When to Choose It Instead |
 | --- | --- |
-| [Alert (提示横幅)](/llms/components/alert.md) | 普通业务提示或系统告警横幅 |
+| [Alert](/llms/components/alert.md) | General business notices or system warning banners |
 
 ## API Reference
 
@@ -30,7 +30,7 @@ Extends: `React.ComponentProps<'div'>`
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
-| `kind?` | `AiGuardrailKind` | `'policy'` | 拦截类型：policy 规则阻断、injection 注入告警、pii 隐私脱敏 |
+| `kind?` | `AiGuardrailKind` | `'policy'` | Interception type: policy blocked by a rule, injection prompt injection alert, pii privacy redaction |
 
 ### AiGuardrailHeader
 
@@ -68,15 +68,15 @@ Extends: `React.ComponentProps<'span'>`
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
-| `label?` | `string` | `'敏感信息'` | 脱敏分类标签，如 手机号、身份证、密钥 |
-| `revealable?` | `boolean` | `false` | 允许点击临时查看原文 |
+| `label?` | `string` | `'敏感信息'` | Redaction category label, e.g. phone number, ID number, secret key |
+| `revealable?` | `boolean` | `false` | Allows clicking to reveal the original text temporarily |
 
 ### Data Attributes (Base UI State)
 
 | Attribute | Description |
 | --- | --- |
-| `data-kind` | 拦截类型（policy | injection | pii） |
-| `data-revealed` | 脱敏文本已临时显示 |
+| `data-kind` | Interception type (policy | injection | pii) |
+| `data-revealed` | Present when redacted text is temporarily revealed |
 
 ### CSS Variables
 
@@ -94,7 +94,7 @@ import { HUE_PALETTES, type Hue } from '@/lib/tokens'
 export type AiGuardrailKind = 'policy' | 'injection' | 'pii'
 
 export interface AiGuardrailProps extends React.ComponentProps<'div'> {
-  /** 拦截类型：policy 规则阻断、injection 注入告警、pii 隐私脱敏 */
+  /** Interception type: policy blocked by a rule, injection prompt injection alert, pii privacy redaction */
   kind?: AiGuardrailKind
 }
 
@@ -195,7 +195,7 @@ export function AiGuardrailDescription({
   )
 }
 
-/** 展示被拦截或触发规则的原始片段。 */
+/** Shows the original snippet that was blocked or triggered the rule. */
 export function AiGuardrailExcerpt({ className, ...props }: React.ComponentProps<'div'>) {
   return (
     <div
@@ -220,13 +220,13 @@ export function AiGuardrailActions({ className, ...props }: React.ComponentProps
 }
 
 export interface AiRedactedTextProps extends React.ComponentProps<'span'> {
-  /** 脱敏分类标签，如 手机号、身份证、密钥 */
+  /** Redaction category label, e.g. phone number, ID number, secret key */
   label?: string
-  /** 允许点击临时查看原文 */
+  /** Allows clicking to reveal the original text temporarily */
   revealable?: boolean
 }
 
-/** 等宽 PII 脱敏遮罩，切换显隐时不引起段落换行跳动。 */
+/** Monospace PII redaction mask; toggling visibility doesn't reflow the paragraph. */
 export function AiRedactedText({
   label = '敏感信息',
   revealable = false,

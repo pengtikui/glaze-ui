@@ -1,6 +1,6 @@
-# Glaze（釉） Design System
+# Glaze Design System
 
-> 基于 Base UI 1.9、Tailwind CSS v4 与 Recharts v3 的 React 组件库，用 shadcn CLI 安装. 115 single-file UI components, 171 specialized Bento cards, 49 reusable business blocks, and 19 full application pages published as a shadcn Registry.
+> React components built on Base UI 1.9, Tailwind CSS v4 and Recharts v3, installed with the shadcn CLI. 115 single-file UI components, 171 specialized Bento cards, 49 reusable business blocks, and 19 full application pages published as a shadcn Registry.
 
 ## Quick CLI Reference
 
@@ -21,141 +21,141 @@
 - [19 Full Application Pages](/llms/pages.md): End-to-end pages and their standalone preview routes (`/pages`).
 - [1430 Glaze Icons](/llms/icons.md): Every icon name for `<FeatureIcon>`, grouped by category (`/icons`).
 
-## Components — Primitives & Layout (布局与基础)
+## Components — Primitives & Layout
 
-- [Grid (栅格)](/llms/components/grid.md): 4 列卡片栅格，平板 2 列、手机 1 列，自动填满空位。
-- [Tile (卡片)](/llms/components/tile.md): 所有卡片的容器：14 种底色、5 种尺寸，无描边无阴影。
-- [StatusPill (状态标签)](/llms/components/status-pill.md): 正常、注意、异常、信息、停用 5 种状态的胶囊标签。
-- [HueTag (彩色标签)](/llms/components/hue-tag.md): 9 种颜色的小标签。
-- [StatusDot (状态点)](/llms/components/status-dot.md): 表示在线、告警等状态的圆点，可带动画。
-- [CountBadge (数字角标)](/llms/components/count-badge.md): 显示数量的小徽标。
-- [ItemIcon (小图标)](/llms/components/item-icon.md): 列表行和标题旁带底色的小图标。
-- [FeatureIcon (大图标)](/llms/components/feature-icon.md): 卡片主图标和功能入口用的釉面图标。
-- [Textarea (多行输入框)](/llms/components/textarea.md): 多行文本输入框。
-- [SegmentedControl (分段选择)](/llms/components/segmented-control.md): 在几个选项里选一个的胶囊形切换器。
-- [Skeleton (骨架屏)](/llms/components/skeleton.md): 内容加载时的占位块，自动适配卡片底色。
-- [EmptyState (空状态)](/llms/components/empty-state.md): 列表、表格或对话无内容时的占位提示与操作入口。
-- [Kbd (快捷键)](/llms/components/kbd.md): 展示键盘按键与组合快捷键的标签。
-- [RollingNumber (滚动数字)](/llms/components/rolling-number.md): 数值变化时平滑过渡的等宽数字显示。
-- [KeyValueList (属性列表)](/llms/components/key-value-list.md): 键值属性列表，支持复制与脱敏密钥显隐。
-- [JsonViewer (JSON 查看器)](/llms/components/json-viewer.md): 带类型着色、折叠计数与 JSONPath 复制的数据查看器。
+- [Grid](/llms/components/grid.md): 4-column card grid (2 columns on tablet, 1 on mobile) with automatic dense packing.
+- [Tile](/llms/components/tile.md): Container for all cards with 14 tones and 5 grid sizes, without borders or shadows.
+- [StatusPill](/llms/components/status-pill.md): Pill badge for 5 semantic states: normal, warning, error, info, and disabled.
+- [HueTag](/llms/components/hue-tag.md): Compact tag in 9 pastel hues.
+- [StatusDot](/llms/components/status-dot.md): Indicator dot for online or alert states, with optional pulse animation.
+- [CountBadge](/llms/components/count-badge.md): Compact badge for displaying numeric counts.
+- [ItemIcon](/llms/components/item-icon.md): Tinted icon badge for list rows and inline headings.
+- [FeatureIcon](/llms/components/feature-icon.md): Glaze icon container for primary card visuals and feature entries.
+- [Textarea](/llms/components/textarea.md): Multi-line text input field.
+- [SegmentedControl](/llms/components/segmented-control.md): Pill-shaped switcher for selecting one option from a small set.
+- [Skeleton](/llms/components/skeleton.md): Loading placeholder block that adapts to the surrounding card tone.
+- [EmptyState](/llms/components/empty-state.md): Placeholder view with prompt and actions for empty lists, tables, or chats.
+- [Kbd](/llms/components/kbd.md): Keycap label for displaying keyboard keys and shortcut combinations.
+- [RollingNumber](/llms/components/rolling-number.md): Tabular numeric display that smoothly animates value transitions.
+- [KeyValueList](/llms/components/key-value-list.md): Key-value property list with copy support and masked secret reveal.
+- [JsonViewer](/llms/components/json-viewer.md): Structured JSON viewer with syntax coloring, collapse counts, and JSONPath copy.
 
-## Components — Forms & Inputs (表单与输入)
+## Components — Forms & Inputs
 
-- [Button (按钮)](/llms/components/button.md): 胶囊形按钮，7 种样式，支持 ButtonGroup 拼接。
-- [Input (输入框)](/llms/components/input.md): 单行输入框，可带前后图标。
-- [NumberField (数字输入框)](/llms/components/number-field.md): 带加减按钮的数字输入框，可设范围和单位。
-- [OTPField (验证码输入框)](/llms/components/otp-field.md): 分格的验证码输入框，支持粘贴。
-- [Checkbox (复选框)](/llms/components/checkbox.md): 复选框，支持半选状态。
-- [CheckboxGroup (复选框组)](/llms/components/checkbox-group.md): 一组复选框，支持全选。
-- [Radio (单选框)](/llms/components/radio.md): 单选项，和 RadioGroup 一起用。
-- [RadioGroup (单选框组)](/llms/components/radio-group.md): 一组单选项。
-- [ThemeToggle (主题切换)](/llms/components/theme-toggle.md): 切换浅色、深色或跟随系统。
-- [Switch (开关)](/llms/components/switch.md): 开关，可换颜色。
-- [Slider (滑块)](/llms/components/slider.md): 单值或区间滑块。
-- [Toggle (切换按钮)](/llms/components/toggle.md): 可以按下保持的按钮，如加粗、收藏、置顶。
-- [ToggleGroup (切换按钮组)](/llms/components/toggle-group.md): 一组切换按钮，单选或多选。
-- [Field (表单字段)](/llms/components/field.md): 把标签、输入框、说明和错误提示组合在一起。
-- [FieldSet (表单分组)](/llms/components/fieldset.md): 带标题的一组表单字段。
-- [Form (表单)](/llms/components/form.md): 基于 TanStack Form 的表单，带校验和错误提示。
-- [Calendar (日历)](/llms/components/calendar.md): 日期选择日历，支持单选、多选和区间。
-- [CopyButton (复制按钮)](/llms/components/copy-button.md): 点击复制文本并显示已复制反馈。
-- [FileUpload (文件上传)](/llms/components/file-upload.md): 支持拖拽、类型体积校验与进度列表的文件上传。
-- [DatePicker (日期选择)](/llms/components/date-picker.md): 点击弹出日历的日期与区间选择器，支持快捷预设。
-- [HoldButton (长按确认按钮)](/llms/components/hold-button.md): 需要按住一段时间的确认按钮，防误触高危操作。
-- [InlineEdit (行内编辑)](/llms/components/inline-edit.md): 点击或回车原地编辑文本，保存不引起布局跳动。
-- [Rating (星级评分)](/llms/components/rating.md): 支持整星、半星、只读与键盘调节的评分控件。
-- [ColorSwatch (色板选择)](/llms/components/color-swatch.md): 紧凑的圆点色板单选器，默认内置 9 种柔彩色系。
+- [Button](/llms/components/button.md): Pill-shaped button in 7 variants with ButtonGroup composition.
+- [Input](/llms/components/input.md): Single-line text input with optional leading and trailing addons.
+- [NumberField](/llms/components/number-field.md): Numeric input with increment/decrement controls, bounds, and unit labels.
+- [OTPField](/llms/components/otp-field.md): Segmented verification code input with paste support.
+- [Checkbox](/llms/components/checkbox.md): Checkbox control with indeterminate state support.
+- [CheckboxGroup](/llms/components/checkbox-group.md): Group of checkboxes with select-all support.
+- [Radio](/llms/components/radio.md): Radio option used inside a RadioGroup.
+- [RadioGroup](/llms/components/radio-group.md): Group of mutually exclusive radio options.
+- [ThemeToggle](/llms/components/theme-toggle.md): Control for switching between light, dark, and system themes.
+- [Switch](/llms/components/switch.md): Toggle switch with customizable accent hues.
+- [Slider](/llms/components/slider.md): Single-value or range slider control.
+- [Toggle](/llms/components/toggle.md): Two-state pressable button for actions like bold, favorite, or pin.
+- [ToggleGroup](/llms/components/toggle-group.md): Group of toggle buttons supporting single or multiple selection.
+- [Field](/llms/components/field.md): Composes a label, control, description, and validation message.
+- [FieldSet](/llms/components/fieldset.md): Grouped form fields with a shared legend.
+- [Form](/llms/components/form.md): Form wrapper built on TanStack Form with validation and error feedback.
+- [Calendar](/llms/components/calendar.md): Date calendar supporting single, multiple, and range selection.
+- [CopyButton](/llms/components/copy-button.md): Button that copies text to the clipboard with confirmation feedback.
+- [FileUpload](/llms/components/file-upload.md): File uploader with drag-and-drop, type/size validation, and progress list.
+- [DatePicker](/llms/components/date-picker.md): Popover date and range picker with quick presets.
+- [HoldButton](/llms/components/hold-button.md): Press-and-hold confirmation button to guard destructive actions.
+- [InlineEdit](/llms/components/inline-edit.md): Click or press Enter to edit text in place without layout shift.
+- [Rating](/llms/components/rating.md): Star rating control supporting full stars, half stars, read-only mode, and keyboard navigation.
+- [ColorSwatch](/llms/components/color-swatch.md): Compact circular color picker preconfigured with 9 pastel hues.
 
-## Components — Selection & Menus (选择与菜单)
+## Components — Selection & Menus
 
-- [Select (下拉选择)](/llms/components/select.md): 下拉选择框，支持分组。
-- [Combobox (可搜索下拉)](/llms/components/combobox.md): 可以输入搜索的下拉选择，支持多选。
-- [Autocomplete (自动补全)](/llms/components/autocomplete.md): 输入时给出建议的输入框。
-- [Command (命令面板)](/llms/components/command.md): ⌘K 搜索与命令面板。
-- [Menu (下拉菜单)](/llms/components/menu.md): 点击按钮弹出的菜单。
-- [ContextMenu (右键菜单)](/llms/components/context-menu.md): 右键弹出的菜单。
-- [Menubar (菜单栏)](/llms/components/menubar.md): 桌面应用那样的顶部菜单栏。
-- [NavigationMenu (导航菜单)](/llms/components/navigation-menu.md): 带下拉面板的网站导航。
+- [Select](/llms/components/select.md): Dropdown select control with option groups.
+- [Combobox](/llms/components/combobox.md): Searchable dropdown select supporting single and multiple values.
+- [Autocomplete](/llms/components/autocomplete.md): Text input that shows matching suggestions as you type.
+- [Command](/llms/components/command.md): ⌘K search and command palette.
+- [Menu](/llms/components/menu.md): Dropdown menu triggered by a button.
+- [ContextMenu](/llms/components/context-menu.md): Menu opened by right-clicking a target area.
+- [Menubar](/llms/components/menubar.md): Desktop-style top menu bar.
+- [NavigationMenu](/llms/components/navigation-menu.md): Site navigation bar with expandable dropdown panels.
 
-## Components — Overlays & Feedback (浮层与反馈)
+## Components — Overlays & Feedback
 
-- [Dialog (对话框)](/llms/components/dialog.md): 居中弹出的对话框。
-- [AlertDialog (确认对话框)](/llms/components/alert-dialog.md): 删除等不可撤销操作前的确认框，点击遮罩不会关闭。
-- [Drawer (抽屉)](/llms/components/drawer.md): 从侧边或底部滑出的面板。
-- [Popover (气泡卡片)](/llms/components/popover.md): 点击后弹出的小面板，可以放表单和操作。
-- [PreviewCard (悬停预览)](/llms/components/preview-card.md): 鼠标悬停在链接上时显示的预览卡片。
-- [Tooltip (文字提示)](/llms/components/tooltip.md): 鼠标悬停时显示的简短提示。
-- [Toast (通知)](/llms/components/toast.md): 屏幕角落弹出的通知，多条自动堆叠。
-- [Progress (进度条)](/llms/components/progress.md): 线形、环形和多段进度条。
-- [Meter (计量条)](/llms/components/meter.md): 显示用量或配额，超过阈值自动变色。
-- [Avatar (头像)](/llms/components/avatar.md): 头像和头像组，图片加载失败时显示文字。
-- [Alert (提示横幅)](/llms/components/alert.md): 行内状态提示条，支持 5 种语义状态与操作按钮。
-- [ActionBar (批量操作栏)](/llms/components/action-bar.md): 多选后浮起或行内呈现的批量操作条。
+- [Dialog](/llms/components/dialog.md): Centered modal dialog.
+- [AlertDialog](/llms/components/alert-dialog.md): Confirmation dialog for irreversible actions; backdrop clicks do not dismiss it.
+- [Drawer](/llms/components/drawer.md): Slide-out panel anchored to a viewport edge.
+- [Popover](/llms/components/popover.md): Floating panel triggered on click for forms and quick actions.
+- [PreviewCard](/llms/components/preview-card.md): Hover-triggered preview card for links.
+- [Tooltip](/llms/components/tooltip.md): Brief label displayed on hover or focus.
+- [Toast](/llms/components/toast.md): Corner notification overlay with automatic stacking.
+- [Progress](/llms/components/progress.md): Linear, circular, and segmented progress indicators.
+- [Meter](/llms/components/meter.md): Usage and quota gauge that shifts color automatically at thresholds.
+- [Avatar](/llms/components/avatar.md): User avatar and avatar group with text fallback on image load failure.
+- [Alert](/llms/components/alert.md): Inline status banner supporting 5 semantic states and action buttons.
+- [ActionBar](/llms/components/action-bar.md): Floating or inline bulk-action bar shown on multi-selection.
 
-## Components — Navigation & Structure (导航与结构)
+## Components — Navigation & Structure
 
-- [Tabs (标签页)](/llms/components/tabs.md): 在几块内容之间切换的标签页。
-- [Accordion (折叠面板)](/llms/components/accordion.md): 一组可以展开收起的面板。
-- [Collapsible (折叠区)](/llms/components/collapsible.md): 单个可以展开收起的区域。
-- [Toolbar (工具栏)](/llms/components/toolbar.md): 一排按钮、分组和分隔线。
-- [ScrollArea (滚动区)](/llms/components/scroll-area.md): 带自定义滚动条的滚动容器。
-- [Separator (分隔线)](/llms/components/separator.md): 水平或垂直分隔线。
-- [DirectionProvider (文字方向)](/llms/components/direction-provider.md): 设置从左到右或从右到左（RTL）。
-- [Table (表格)](/llms/components/table.md): 基础表格，有三种行高，表头可吸顶。
-- [DataTable (数据表格)](/llms/components/data-table.md): 带排序、搜索、筛选、多选和分页的表格，基于 TanStack Table。
-- [Sidebar (侧边栏)](/llms/components/sidebar.md): 应用侧边栏，可收起成图标栏，手机上变成抽屉。
-- [Resizable (可调分栏)](/llms/components/resizable.md): 可以拖动调整大小的分栏布局。
-- [Breadcrumb (面包屑)](/llms/components/breadcrumb.md): 展示当前页面层级路径的导航条。
-- [Pagination (分页)](/llms/components/pagination.md): 独立的胶囊页码导航，支持首页、末页与省略折叠。
-- [Timeline (时间轴)](/llms/components/timeline.md): 按时间顺序排列的垂直事件轴。
-- [Stepper (步骤条)](/llms/components/stepper.md): 横向或纵向步骤流程，已完成步骤可展示摘要。
-- [TreeView (树形视图)](/llms/components/tree-view.md): 支持折叠展开、缩进引导线与复选框的层级树。
+- [Tabs](/llms/components/tabs.md): Tabbed interface for switching between content views.
+- [Accordion](/llms/components/accordion.md): Stack of collapsible content panels.
+- [Collapsible](/llms/components/collapsible.md): Single expandable and collapsible content section.
+- [Toolbar](/llms/components/toolbar.md): Horizontal bar of buttons, groups, and separators.
+- [ScrollArea](/llms/components/scroll-area.md): Scrollable container with custom-styled scrollbars.
+- [Separator](/llms/components/separator.md): Horizontal or vertical dividing line.
+- [DirectionProvider](/llms/components/direction-provider.md): Sets left-to-right (LTR) or right-to-left (RTL) reading direction.
+- [Table](/llms/components/table.md): Base table with three row densities and optional sticky header.
+- [DataTable](/llms/components/data-table.md): Data table built on TanStack Table with sorting, search, filters, selection, and pagination.
+- [Sidebar](/llms/components/sidebar.md): Application sidebar that collapses to an icon rail on desktop and a drawer on mobile.
+- [Resizable](/llms/components/resizable.md): Split-pane layout with draggable resize handles.
+- [Breadcrumb](/llms/components/breadcrumb.md): Navigation trail showing the current page hierarchy.
+- [Pagination](/llms/components/pagination.md): Standalone pill pagination with first, last, and ellipsis truncation.
+- [Timeline](/llms/components/timeline.md): Vertical chronological event list.
+- [Stepper](/llms/components/stepper.md): Horizontal or vertical step flow with summaries for completed steps.
+- [TreeView](/llms/components/tree-view.md): Hierarchical tree with expand/collapse, indent guides, and checkboxes.
 
-## Components — Charts & DataViz (图表)
+## Components — Charts & DataViz
 
-- [Chart (图表基础)](/llms/components/chart.md): 图表容器、提示框和图例，颜色跟随所在卡片。
-- [AreaChart (面积图)](/llms/components/area-chart.md): 面积图，支持多序列和堆叠。
-- [LineChart (折线图)](/llms/components/line-chart.md): 折线图，支持多条线和参考线。
-- [BarChart (柱状图)](/llms/components/bar-chart.md): 柱状图和条形图，支持分组与堆叠。
-- [PieChart (饼图)](/llms/components/pie-chart.md): 饼图和环形图。
-- [RadarChart (雷达图)](/llms/components/radar-chart.md): 雷达图，可以对比两组数据。
-- [RadialChart (环形进度与仪表盘)](/llms/components/radial-chart.md): 多环进度图和半圆仪表盘。
-- [ScatterChart (散点图)](/llms/components/scatter-chart.md): 散点图和气泡图。
-- [ComposedChart (组合图)](/llms/components/composed-chart.md): 柱、线、面积混合的图表，支持双 Y 轴。
-- [SparkChart (迷你图)](/llms/components/spark-chart.md): 放在卡片里的迷你趋势图，没有坐标轴。
-- [HeatmapChart (热力图)](/llms/components/heatmap-chart.md): 二维网格密度与活跃度热力图，带单元格提示。
-- [FunnelChart (漏斗图)](/llms/components/funnel-chart.md): 阶段转化漏斗图，可展示相邻步骤转化率。
-- [TreemapChart (矩形树图)](/llms/components/treemap-chart.md): 面积占比矩形树图，适合成本、存储与板块分布。
-- [SankeyChart (桑基图)](/llms/components/sankey-chart.md): 节点与流向宽度的桑基图，展示流量或资金流转。
-- [WaterfallChart (瀑布图)](/llms/components/waterfall-chart.md): 增减桥接与累计汇总的瀑布图，按涨跌色系着色。
-- [BulletChart (子弹图)](/llms/components/bullet-chart.md): 带三档区间与目标刻度线的子弹图，适合 SLO 与配额。
+- [Chart](/llms/components/chart.md): Chart container, tooltip, and legend that inherit colors from the enclosing card.
+- [AreaChart](/llms/components/area-chart.md): Area chart supporting multiple and stacked series.
+- [LineChart](/llms/components/line-chart.md): Line chart supporting multiple series and reference lines.
+- [BarChart](/llms/components/bar-chart.md): Vertical and horizontal bar chart supporting grouped and stacked layouts.
+- [PieChart](/llms/components/pie-chart.md): Pie and donut chart.
+- [RadarChart](/llms/components/radar-chart.md): Radar chart for comparing multi-dimensional series.
+- [RadialChart](/llms/components/radial-chart.md): Multi-ring radial progress chart and semi-circular gauge.
+- [ScatterChart](/llms/components/scatter-chart.md): Scatter plot and bubble chart.
+- [ComposedChart](/llms/components/composed-chart.md): Mixed bar, line, and area chart with dual Y-axis support.
+- [SparkChart](/llms/components/spark-chart.md): Axis-free sparkline chart designed to sit inside cards.
+- [HeatmapChart](/llms/components/heatmap-chart.md): 2D grid density and activity heatmap with cell tooltips.
+- [FunnelChart](/llms/components/funnel-chart.md): Stage conversion funnel with step-to-step conversion rates.
+- [TreemapChart](/llms/components/treemap-chart.md): Proportional area treemap for cost, storage, and sector breakdown.
+- [SankeyChart](/llms/components/sankey-chart.md): Sankey diagram visualizing node flows and proportional band widths.
+- [WaterfallChart](/llms/components/waterfall-chart.md): Waterfall bridge chart with cumulative totals colored by trend direction.
+- [BulletChart](/llms/components/bullet-chart.md): Bullet chart with three qualitative ranges and a target marker for SLOs and quotas.
 
-## Components — AI Elements (AI 对话)
+## Components — AI Elements
 
-- [AiConversation (AI 对话)](/llms/components/ai-conversation.md): AI 对话的消息列表、气泡、引用与排队续问。
-- [AiPromptInput (AI 输入框)](/llms/components/ai-prompt-input.md): AI 对话输入框，支持附件、连接器状态栏、发送和停止。
-- [AiReasoning (AI 推理过程)](/llms/components/ai-reasoning.md): 可折叠的 AI 思考过程，支持实时计时与立即回答。
-- [AiChainOfThought (AI 思考步骤)](/llms/components/ai-chain-of-thought.md): 把 AI 的多步检索和分析显示成时间线。
-- [AiToolCall (AI 工具调用)](/llms/components/ai-tool-call.md): 显示一次工具调用的状态、结构化参数和结果。
-- [AiPlan (执行计划)](/llms/components/ai-plan.md): AI 拆出的任务步骤和进度。
-- [AiConfirmation (操作确认)](/llms/components/ai-confirmation.md): AI 执行敏感操作前，请人批准或拒绝。
-- [AiSources (引用来源)](/llms/components/ai-sources.md): AI 回答的参考来源列表和行内角标。
-- [AiCodeBlock (代码块与终端)](/llms/components/ai-code-block.md): AI 输出的代码块（支持 Diff）和终端。
-- [AiSuggestions (建议与任务队列)](/llms/components/ai-suggestions.md): 快捷提问建议和任务队列。
-- [AiContextMeter (上下文用量与模型选择)](/llms/components/ai-context-meter.md): Token 用量指示和模型选择器。
-- [AiArtifact (产物预览)](/llms/components/ai-artifact.md): AI 生成内容的预览面板与检查点。
-- [AiTraceWaterfall (AI 执行瀑布流)](/llms/components/ai-trace-waterfall.md): 展示多智能体与工具并行调用的耗时跨度与费用。
-- [AiClarifyingQuestion (AI 澄清提问)](/llms/components/ai-clarifying-question.md): AI 追问时提供快捷选项与自定义输入，答完折叠为摘要。
-- [AiDiffReview (AI 补丁审查)](/llms/components/ai-diff-review.md): 按变更区块逐条采纳或拒绝 AI 生成的代码补丁。
-- [AiVoice (AI 语音交互)](/llms/components/ai-voice.md): 五态形变语音球体、实时声波条与语音字幕。
-- [AiGuardrail (AI 安全护栏)](/llms/components/ai-guardrail.md): 策略拦截、提示词注入告警与等宽敏感信息脱敏。
+- [AiConversation](/llms/components/ai-conversation.md): Chat message list, bubbles, citations, and queued follow-up prompts.
+- [AiPromptInput](/llms/components/ai-prompt-input.md): AI prompt composer with attachments, connector bar, send, and stop controls.
+- [AiReasoning](/llms/components/ai-reasoning.md): Collapsible AI reasoning panel with live timer and skip-to-answer action.
+- [AiChainOfThought](/llms/components/ai-chain-of-thought.md): Timeline view for multi-step AI retrieval and analysis.
+- [AiToolCall](/llms/components/ai-tool-call.md): Displays a tool invocation’s status, structured arguments, and output.
+- [AiPlan](/llms/components/ai-plan.md): Task breakdown and execution progress generated by an AI agent.
+- [AiConfirmation](/llms/components/ai-confirmation.md): Human-in-the-loop approval prompt before an agent runs sensitive actions.
+- [AiSources](/llms/components/ai-sources.md): Reference source list and inline citation badges for AI answers.
+- [AiCodeBlock](/llms/components/ai-code-block.md): Code block with diff highlighting and terminal output for AI responses.
+- [AiSuggestions](/llms/components/ai-suggestions.md): Quick prompt suggestion chips and pending task queue.
+- [AiContextMeter](/llms/components/ai-context-meter.md): Context window token meter and model selector.
+- [AiArtifact](/llms/components/ai-artifact.md): Preview pane and checkpoints for AI-generated artifacts.
+- [AiTraceWaterfall](/llms/components/ai-trace-waterfall.md): Waterfall timeline showing multi-agent and tool span durations and costs.
+- [AiClarifyingQuestion](/llms/components/ai-clarifying-question.md): Follow-up prompt with quick options and custom input that collapses to a summary after answering.
+- [AiDiffReview](/llms/components/ai-diff-review.md): Review and accept or reject AI-generated code patches hunk by hunk.
+- [AiVoice](/llms/components/ai-voice.md): Five-state voice orb, live audio level bars, and speech captions.
+- [AiGuardrail](/llms/components/ai-guardrail.md): Policy block alert, prompt injection warning, and monospace PII redaction.
 
-## Components — Topology & Architecture (拓扑图)
+## Components — Topology & Architecture
 
-- [TopologyCanvas (拓扑画布)](/llms/components/topology-canvas.md): 可缩放拖动的拓扑图，自动布局，点击高亮上下游。
-- [TopologyNode (拓扑节点)](/llms/components/topology-node.md): 服务器、数据库、网络设备等节点。
-- [TopologyGroup (拓扑分组)](/llms/components/topology-group.md): 把节点框成一组，如 VPC、可用区、机柜。
-- [TopologyEdge (拓扑连线)](/llms/components/topology-edge.md): 节点之间的连线，带方向箭头、状态和流量动画。
-- [TopologyControls (拓扑工具栏)](/llms/components/topology-controls.md): 拓扑图的工具栏、图例和缩略图。
-- [TopologyInspector (拓扑详情面板)](/llms/components/topology-inspector.md): 点击节点或连线后显示的详情面板。
+- [TopologyCanvas](/llms/components/topology-canvas.md): Zoomable, pannable topology canvas with automatic layout and upstream/downstream highlighting.
+- [TopologyNode](/llms/components/topology-node.md): Architecture node for servers, databases, and network devices.
+- [TopologyGroup](/llms/components/topology-group.md): Grouping container for nodes such as VPCs, availability zones, and racks.
+- [TopologyEdge](/llms/components/topology-edge.md): Connection line between nodes with directional arrows, status styling, and animated traffic flow.
+- [TopologyControls](/llms/components/topology-controls.md): Toolbar, legend, and minimap controls for the topology canvas.
+- [TopologyInspector](/llms/components/topology-inspector.md): Detail panel opened when inspecting a selected node, group, or edge.

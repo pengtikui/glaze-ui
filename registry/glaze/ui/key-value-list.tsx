@@ -8,7 +8,7 @@ import { PRESS_CLASS } from '@/lib/motion'
 export type KeyValueLayout = 'list' | 'grid'
 
 export interface KeyValueListProps extends React.ComponentProps<'dl'> {
-  /** 布局方式：list 逐行分隔，grid 两列紧凑排列 */
+  /** Layout: list separates rows, grid is a compact two-column layout */
   layout?: KeyValueLayout
 }
 
@@ -67,9 +67,9 @@ export function KeyValueLabel({ className, style, ...props }: React.ComponentPro
 }
 
 export interface KeyValueValueProps extends React.ComponentProps<'dd'> {
-  /** 传值时右侧自动显示一键复制按钮 */
+  /** When passed, a copy button is shown on the right */
   copyValue?: string
-  /** 使用等宽字体 */
+  /** Uses a monospace font */
   mono?: boolean
 }
 
@@ -104,15 +104,15 @@ export function KeyValueValue({
 }
 
 export interface KeyValueSecretProps extends Omit<React.ComponentProps<'dd'>, 'children'> {
-  /** 完整密钥值 */
+  /** Full secret value */
   value: string
-  /** 保留显示的明文前缀长度 */
+  /** Length of the plaintext prefix kept visible */
   visiblePrefix?: number
-  /** 允许复制 */
+  /** Allows copying */
   copyable?: boolean
 }
 
-/** 带显隐切换与一键复制的脱敏密钥值。 */
+/** Masked secret value with a show/hide toggle and copy button. */
 export function KeyValueSecret({
   value,
   visiblePrefix = 8,

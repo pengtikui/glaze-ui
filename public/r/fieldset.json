@@ -2,8 +2,8 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "fieldset",
   "type": "registry:ui",
-  "title": "FieldSet (表单分组)",
-  "description": "带标题的一组表单字段。",
+  "title": "FieldSet",
+  "description": "Grouped form fields with a shared legend.",
   "dependencies": [
     "@base-ui/react",
     "cn"

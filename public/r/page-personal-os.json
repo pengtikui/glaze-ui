@@ -2,8 +2,8 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "page-personal-os",
   "type": "registry:block",
-  "title": "Page 14 · 个人看板",
-  "description": "日常专注待办、创作者多平台主页与社区动态流。",
+  "title": "Page 14 · Personal Life OS",
+  "description": "Daily focus dashboard, multi-platform creator profile, and community feed.",
   "dependencies": [
     "@phosphor-icons/react"
   ],

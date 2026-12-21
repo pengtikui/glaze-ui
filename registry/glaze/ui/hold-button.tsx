@@ -7,13 +7,13 @@ export type HoldButtonVariant = 'primary' | 'danger' | 'secondary'
 export type HoldButtonSize = 'sm' | 'md' | 'lg'
 
 export interface HoldButtonProps extends Omit<React.ComponentProps<'button'>, 'onClick'> {
-  /** 长按时长（毫秒） */
+  /** Hold duration (ms) */
   duration?: number
-  /** 长按完成后触发 */
+  /** Fired when the hold completes */
   onConfirm?: () => void
-  /** 长按过程中的提示文案 */
+  /** Label shown while holding */
   holdingLabel?: React.ReactNode
-  /** 触发完成后的短暂提示文案 */
+  /** Brief label shown after completion */
   confirmedLabel?: React.ReactNode
   variant?: HoldButtonVariant
   size?: HoldButtonSize

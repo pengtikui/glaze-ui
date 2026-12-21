@@ -6,13 +6,13 @@ import { TILE_THEMES, type Hue, type TileTone } from '@/lib/tokens'
 
 export interface SinceLastVisitCardProps extends CardTileProps {
   title?: string
-  /** 上次访问时间文字，如 "昨天 18:40" */
+  /** Last visit time text, e.g. "Yesterday 18:40" */
   lastVisitTime: string
-  /** 趋势序列数据 */
+  /** Trend series data */
   data: { label: string; value: number }[]
-  /** 与 data 中某项 label 对应的上次访问标注点 */
+  /** Last-visit marker matching a `label` in data */
   lastVisitPoint: string
-  /** 增量事件摘要标签 */
+  /** Summary tag of new events */
   highlights?: { label: string; hue?: Hue }[]
   hue?: Hue
   tone?: TileTone

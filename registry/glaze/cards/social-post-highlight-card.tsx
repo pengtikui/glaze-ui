@@ -7,31 +7,31 @@ import { SocialPlatformBadge, type SocialPlatformId } from '@/lib/social'
 import { alpha, HUE_PALETTES, TILE_THEMES, type TileTone, glass } from '@/lib/tokens'
 
 export interface SocialPostHighlightCardProps extends Omit<CardTileProps, 'content'> {
-  /** 社交平台预设（支持 X、小红书、微博、即刻、Threads、Bluesky、知乎等 65 个平台） */
+  /** Social platform preset (65 platforms, including X, Xiaohongshu, Weibo, Jike, Threads, Bluesky and Zhihu) */
   platform?: SocialPlatformId
-  /** 作者展示名 */
+  /** Author display name */
   author: string
-  /** 作者账号 Handle */
+  /** Author account handle */
   handle: string
-  /** 发布时间，如 2 小时前 */
+  /** Post time, e.g. 2 hours ago */
   timestamp: string
-  /** 置顶 / 精选文案正文 */
+  /** Pinned or featured post text */
   content: string
-  /** 是否显示置顶标记 */
+  /** Whether to show the pinned marker */
   pinned?: boolean
-  /** 初始点赞数 */
+  /** Initial like count */
   likes: number
-  /** 评论数展示文案 */
+  /** Comment count text */
   replies?: string
-  /** 转发数展示文案 */
+  /** Repost count text */
   reposts?: string
-  /** 浏览数展示文案 */
+  /** View count text */
   views?: string
-  /** 外部原文链接 */
+  /** External link to the original post */
   href?: string
-  /** 点赞切换回调 */
+  /** Called when like is toggled */
   onLikeChange?: (liked: boolean) => void
-  /** 卡片色调 */
+  /** Card tone */
   tone?: TileTone
 }
 

@@ -21,39 +21,39 @@ import { TILE_THEMES, alpha, type Hue, type TileTone } from '@/lib/tokens'
 export type DashboardWidgetKind = 'metric' | 'spark' | 'progress' | 'bars'
 
 export interface DashboardWidget {
-  /** 卡片唯一标识 */
+  /** Unique card ID */
   id: string
-  /** 卡片标题 */
+  /** Card title */
   title: string
-  /** 展示形态 */
+  /** Display variant */
   kind: DashboardWidgetKind
-  /** 卡片宽度：`s` 占 1 列，`w` 占 2 列 */
+  /** Card width: `s` spans 1 column, `w` spans 2 */
   size: 's' | 'w'
-  /** 卡片色调 */
+  /** Card tone */
   tone?: TileTone
-  /** 核心指标数值 */
+  /** Key metric value */
   value: string
-  /** 次级说明或环比文案 */
+  /** Secondary text or period-over-period change */
   caption?: string
-  /** `spark` 形态下的趋势数据点 */
+  /** Trend data points for the `spark` variant */
   points?: number[]
-  /** `progress` 形态下的进度百分比（0–100） */
+  /** Progress percentage for the `progress` variant (0–100) */
   percent?: number
-  /** `bars` 形态下的占比条数据 */
+  /** Share bar data for the `bars` variant */
   bars?: { label: string; percent: number; hue: Hue }[]
 }
 
 export interface DashboardArrangeBlockProps
   extends Omit<React.ComponentProps<'section'>, 'title' | 'onSelect' | 'onSubmit' | 'onChange'> {
-  /** 区块标题 */
+  /** Block title */
   title?: string
-  /** 副标题 */
+  /** Subtitle */
   subtitle?: string
-  /** 初始仪表盘卡片列表 */
+  /** Initial dashboard cards */
   widgets?: DashboardWidget[]
-  /** 首次渲染时收入隐藏托盘的卡片 ID 列表 */
+  /** IDs of cards moved to the hidden tray on first render */
   defaultHidden?: string[]
-  /** 退出编辑模式时触发，返回可见卡片的顺序与宽度 */
+  /** Called when edit mode exits, with the order and width of the visible cards */
   onLayoutChange?: (layout: { id: string; size: 's' | 'w' }[]) => void
 }
 

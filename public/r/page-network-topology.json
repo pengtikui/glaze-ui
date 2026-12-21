@@ -2,8 +2,8 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "page-network-topology",
   "type": "registry:block",
-  "title": "Page 08 · 网络拓扑",
-  "description": "云架构和机房拓扑图，带健康诊断与实时日志视图。",
+  "title": "Page 08 · Network & Architecture Topology",
+  "description": "Cloud architecture and datacenter topology paired with health diagnostics and live logs.",
   "dependencies": [
     "@phosphor-icons/react"
   ],

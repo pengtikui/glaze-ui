@@ -2,8 +2,8 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "kpi-strip-card",
   "type": "registry:component",
-  "title": "F4 指标带 (KpiStripCard)",
-  "description": "指标带（F4 · 尺寸 F）— 4 列通栏大数字与环比",
+  "title": "F4 KPI Strip (KpiStripCard)",
+  "description": "KPI Strip (F4 · size F) — 4-column full-width headline numbers and period deltas",
   "dependencies": [
     "cn"
   ],

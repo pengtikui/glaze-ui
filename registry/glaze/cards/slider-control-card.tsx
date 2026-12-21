@@ -5,23 +5,23 @@ import { Tile, type CardTileProps } from '@/components/ui/tile'
 import { TILE_THEMES, type Hue, type TileTone } from '@/lib/tokens'
 
 export interface SliderControlCardProps extends CardTileProps {
-  /** 控制项名称 */
+  /** Control name */
   label: string
-  /** 受控数值 */
+  /** Value (controlled) */
   value?: number
-  /** 默认数值 */
+  /** Default value */
   defaultValue?: number
-  /** 最小值 */
+  /** Minimum value */
   min?: number
-  /** 最大值 */
+  /** Maximum value */
   max?: number
-  /** 步进值 */
+  /** Step */
   step?: number
-  /** 数值变化回调 */
+  /** Called when the value changes */
   onValueChange?: (value: number) => void
-  /** 单位 */
+  /** Unit */
   unit?: string
-  /** 滑块色系 */
+  /** Slider hue */
   hue?: Hue
 }
 

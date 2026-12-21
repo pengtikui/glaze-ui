@@ -1,6 +1,6 @@
-# Avatar (头像)
+# Avatar
 
-> 头像和头像组，图片加载失败时显示文字。
+> User avatar and avatar group with text fallback on image load failure.
 
 ## Installation (shadcn CLI)
 
@@ -23,8 +23,8 @@ Extends: `Omit<React.ComponentProps<typeof BaseAvatar.Root>, 'className'>`
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
-| `hue?` | `Hue` | `'periwinkle'` | 没有图片时的底色 |
-| `size?` | `AvatarSize` | `'md'` | 尺寸：xs 24px、sm 32px、md 40px、lg 48px |
+| `hue?` | `Hue` | `'periwinkle'` | Background color when there is no image |
+| `size?` | `AvatarSize` | `'md'` | Size: xs 24px, sm 32px, md 40px, lg 48px |
 | `className?` | `string` | — | — |
 
 ### AvatarImage
@@ -51,13 +51,13 @@ Extends: `React.ComponentProps<'span'>`
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
-| `size?` | `AvatarSize` | `'md'` | 与同组头像一致的尺寸 |
+| `size?` | `AvatarSize` | `'md'` | Same size as the avatars in the group |
 
 ### Data Attributes (Base UI State)
 
 | Attribute | Description |
 | --- | --- |
-| `data-size` | 当前尺寸（xs | sm | md | lg） |
+| `data-size` | Current size (xs | sm | md | lg) |
 
 ## Source Code
 
@@ -71,9 +71,9 @@ export type AvatarSize = 'xs' | 'sm' | 'md' | 'lg'
 
 export interface AvatarProps
   extends Omit<React.ComponentProps<typeof BaseAvatar.Root>, 'className'> {
-  /** 没有图片时的底色 */
+  /** Background color when there is no image */
   hue?: Hue
-  /** 尺寸：xs 24px、sm 32px、md 40px、lg 48px */
+  /** Size: xs 24px, sm 32px, md 40px, lg 48px */
   size?: AvatarSize
   className?: string
 }
@@ -139,7 +139,7 @@ export function AvatarFallback({
   )
 }
 
-/** 叠放的一组头像。每个头像带一圈与所在卡片同色的描边，`className` 里用 `*:ring-…` 改色。 */
+/** Stacked group of avatars. Each avatar has a ring matching the card color; change it with `*:ring-…` in `className`. */
 export function AvatarGroup({ className, ...props }: React.ComponentProps<'div'>) {
   return (
     <div
@@ -154,11 +154,11 @@ export function AvatarGroup({ className, ...props }: React.ComponentProps<'div'>
 }
 
 export interface AvatarGroupCountProps extends React.ComponentProps<'span'> {
-  /** 与同组头像一致的尺寸 */
+  /** Same size as the avatars in the group */
   size?: AvatarSize
 }
 
-/** 头像组末尾的「+N」。 */
+/** "+N" at the end of the avatar group. */
 export function AvatarGroupCount({ size = 'md', className, ...props }: AvatarGroupCountProps) {
   return (
     <span

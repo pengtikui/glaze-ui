@@ -1,6 +1,6 @@
-# AiReasoning (AI 推理过程)
+# AiReasoning
 
-> 可折叠的 AI 思考过程，支持实时计时与立即回答。
+> Collapsible AI reasoning panel with live timer and skip-to-answer action.
 
 ## Installation (shadcn CLI)
 
@@ -16,20 +16,20 @@ npx shadcn@latest add @glaze/ai-reasoning
 
 ## When to Use & Alternatives
 
-- 展示模型单段流式思考过程（如 DeepSeek / Claude Thinking），完成后自动折叠并显示耗时
+- Single streaming thought block (e.g. DeepSeek / Claude Thinking) that auto-collapses with elapsed time once finished
 
 | Alternative | When to Choose It Instead |
 | --- | --- |
-| [AiChainOfThought (AI 思考步骤)](/llms/components/ai-chain-of-thought.md) | 思考过程是结构化的多步阶段（搜索、分析、结论） |
-| [AiTraceWaterfall (AI 执行瀑布流)](/llms/components/ai-trace-waterfall.md) | 需要精确时间轴与父子 Span 耗时对比 |
+| [AiChainOfThought](/llms/components/ai-chain-of-thought.md) | Structured multi-step stages (search, analyze, conclude) |
+| [AiTraceWaterfall](/llms/components/ai-trace-waterfall.md) | Exact timelines and parent-child span latency breakdowns |
 
 ## Keyboard & Reduced Motion
 
 | Key | Action |
 | --- | --- |
-| `Enter / Space` | 展开或折叠推理详情 |
+| `Enter / Space` | Expand or collapse reasoning details |
 
-- **Reduced Motion**: 系统开启减动效时自动取消过渡与脉冲动画
+- **Reduced Motion**: Automatically disables transitions and pulse animations when reduced motion is enabled
 
 ## API Reference
 
@@ -39,10 +39,10 @@ Extends: `Omit<React.ComponentProps<typeof BaseCollapsible.Root>, 'onOpenChange'
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
-| `isStreaming?` | `boolean` | `false` | 模型正在输出思考内容 |
-| `duration?` | `number` | — | 思考用时（秒）；流式期间不传时自动实时计时 |
+| `isStreaming?` | `boolean` | `false` | The model is streaming its reasoning |
+| `duration?` | `number` | — | Thinking time (seconds); counted live during streaming when omitted |
 | `onOpenChange?` | `(open: boolean) => void` | — | — |
-| `autoCollapse?` | `boolean` | `false` | 开始输出时展开，结束后收起 |
+| `autoCollapse?` | `boolean` | `false` | Opens when output starts, closes when it ends |
 | `hue?` | `Hue` | `'lilac'` | — |
 
 ### AiReasoningTrigger
@@ -78,8 +78,8 @@ Inherits standard Base UI / HTML element props.
 
 | Attribute | Description |
 | --- | --- |
-| `data-streaming` | 推理内容正在流式输出 |
-| `data-panel-open` | 推理明细面板已展开 |
+| `data-streaming` | Present while reasoning text is streaming |
+| `data-panel-open` | Present when the reasoning details panel is expanded |
 
 ### CSS Variables
 
@@ -98,12 +98,12 @@ import { HUE_PALETTES, type Hue } from '@/lib/tokens'
 
 export interface AiReasoningProps
   extends Omit<React.ComponentProps<typeof BaseCollapsible.Root>, 'onOpenChange'> {
-  /** 模型正在输出思考内容 */
+  /** The model is streaming its reasoning */
   isStreaming?: boolean
-  /** 思考用时（秒）；流式期间不传时自动实时计时 */
+  /** Thinking time (seconds); counted live during streaming when omitted */
   duration?: number
   onOpenChange?: (open: boolean) => void
-  /** 开始输出时展开，结束后收起 */
+  /** Opens when output starts, closes when it ends */
   autoCollapse?: boolean
   hue?: Hue
 }
@@ -210,7 +210,7 @@ export function AiReasoning({
   )
 }
 
-/** 默认显示「思考中…」或用时；传 children 换成自己的文字。 */
+/** Shows a Chinese "Thinking…" label or the elapsed time by default; pass children to use your own text. */
 export function AiReasoningTrigger({
   className,
   children,
@@ -267,7 +267,7 @@ export function AiReasoningTrigger({
   )
 }
 
-/** 流式推理期间的操作按钮（如「立即回答」打断深度思考）。 */
+/** Action buttons during streamed reasoning (e.g. "Answer now" to cut deep thinking short). */
 export function AiReasoningAction({
   className,
   children = '立即回答',

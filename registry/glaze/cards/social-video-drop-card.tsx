@@ -7,31 +7,31 @@ import { getSocialPlatform, SocialPlatformBadge, type SocialPlatformId } from '@
 import { alpha, HUE_PALETTES, TILE_THEMES, type Hue, type TileTone, glass } from '@/lib/tokens'
 
 export interface SocialVideoDropCardProps extends CardTileProps {
-  /** 平台预设（如 bilibili / youtube / douyin / tiktok / xiaoyuzhou / apple-podcasts / spotify） */
+  /** Platform preset (e.g. bilibili / youtube / douyin / tiktok / xiaoyuzhou / apple-podcasts / spotify) */
   platform?: SocialPlatformId
-  /** 视频或播客标题 */
+  /** Video or podcast title */
   title: string
-  /** 频道名或期数说明，如 EP.42 · 设计工程实战 */
+  /** Channel name or episode info, e.g. EP.42 · Design engineering in practice */
   subtitle: string
-  /** 时长角标，如 18:42 */
+  /** Duration badge, e.g. 18:42 */
   duration: string
-  /** 播放量文案，如 84.2K 播放 */
+  /** Play count text, e.g. 84.2K plays */
   views: string
-  /** 点赞数文案（可选），如 6.4K 赞 */
+  /** Like count text (optional), e.g. 6.4K likes */
   likes?: string
-  /** 发布时间，如 昨天更新 */
+  /** Publish time, e.g. Updated yesterday */
   publishedAt?: string
-  /** 封面图片 URL（可选，不传则使用柔彩渐变封面） */
+  /** Cover image URL (optional; uses a pastel gradient cover when not passed) */
   coverSrc?: string
-  /** 封面底色 */
+  /** Cover background */
   coverHue?: Hue
-  /** 外部播放链接 */
+  /** External play link */
   href?: string
-  /** 点击播放回调 */
+  /** Called when play is clicked */
   onPlay?: () => void
-  /** 订阅频道回调 */
+  /** Called when subscribe is clicked */
   onSubscribeChange?: (subscribed: boolean) => void
-  /** 卡片色调 */
+  /** Card tone */
   tone?: TileTone
 }
 

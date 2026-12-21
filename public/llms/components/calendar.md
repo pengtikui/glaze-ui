@@ -1,6 +1,6 @@
-# Calendar (日历)
+# Calendar
 
-> 日期选择日历，支持单选、多选和区间。
+> Date calendar supporting single, multiple, and range selection.
 
 ## Installation (shadcn CLI)
 
@@ -16,18 +16,18 @@ npx shadcn@latest add @glaze/calendar
 
 ## When to Use & Alternatives
 
-- 预约页、日程面板或侧栏里需要直接展示月历网格
+- Always-visible month grid for booking pages, schedule panels, or sidebars
 
 | Alternative | When to Choose It Instead |
 | --- | --- |
-| [DatePicker (日期选择)](/llms/components/date-picker.md) | 作为表单字段，点击输入框再弹出日历 |
+| [DatePicker](/llms/components/date-picker.md) | Form input that opens the calendar on demand |
 
 ## Keyboard & Reduced Motion
 
 | Key | Action |
 | --- | --- |
-| `↑ / ↓ / ← / →` | 按天 / 周移动日期焦点 |
-| `PageUp / PageDown` | 切换上一月 / 下一月 |
+| `↑ / ↓ / ← / →` | Move focus by day or week |
+| `PageUp / PageDown` | Switch to previous or next month |
 
 ## API Reference
 
@@ -37,7 +37,7 @@ Extends: `DayButtonProps`
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
-| `showTodayDot?` | `boolean` | `true` | 是否在未选中的“今日”下方展示圆点指示 |
+| `showTodayDot?` | `boolean` | `true` | Whether to show a dot under today when it isn't selected |
 
 ### Calendar
 
@@ -45,25 +45,25 @@ Extends: `DayPickerProps`
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
-| `accent?` | `CalendarAccent` | `'ink'` | 选中日期与区间的高亮色：默认 ink，或 9 组颜色之一 |
-| `surface?` | `CalendarSurface` | `'card'` | 外观：card（白色卡片）、soft（浅灰底）、embedded（透明、无内边距，适合放进 Popover / Tile） |
-| `size?` | `CalendarSize` | `'md'` | 日期单元格尺寸密度：sm (32px) | md (36px) | lg (42px) |
-| `showTodayDot?` | `boolean` | `true` | 是否在“今日”数字下方显示圆点提示（仅未选中今日时显示） |
+| `accent?` | `CalendarAccent` | `'ink'` | Highlight color for selected dates and ranges: ink by default, or one of the 9 hues |
+| `surface?` | `CalendarSurface` | `'card'` | Appearance: card (white card), soft (light gray background), embedded (transparent, no padding, for use inside Popover / Tile) |
+| `size?` | `CalendarSize` | `'md'` | Day cell density: sm (32px) | md (36px) | lg (42px) |
+| `showTodayDot?` | `boolean` | `true` | Whether to show a dot under today's number (only when today isn't selected) |
 
 ### Data Attributes (Base UI State)
 
 | Attribute | Description |
 | --- | --- |
-| `data-accent` | 当前强调色主题（ink | sky | mint | peach | lilac | rose | lemon | aqua | periwinkle | coral） |
-| `data-surface` | 外层表面形态（card | soft | embedded） |
-| `data-size` | 日期格子尺寸密度（sm | md | lg） |
-| `data-selected-single` | 单选/多选模式下处于选中态的日期按钮 |
-| `data-range-start` | 范围选择起始日期按钮 |
-| `data-range-middle` | 范围选择中间连续区间日期按钮 |
-| `data-range-end` | 范围选择结束日期按钮 |
-| `data-today` | 今日高亮标记 |
-| `data-outside` | 属于上月或下月的补齐日期 |
-| `data-disabled` | 不可选择的禁用日期 |
+| `data-accent` | Accent color theme (ink | sky | mint | peach | lilac | rose | lemon | aqua | periwinkle | coral) |
+| `data-surface` | Outer surface style (card | soft | embedded) |
+| `data-size` | Day cell size density (sm | md | lg) |
+| `data-selected-single` | Present on selected day buttons in single or multiple mode |
+| `data-range-start` | Present on the start date button of a selected range |
+| `data-range-middle` | Present on intermediate date buttons within a selected range |
+| `data-range-end` | Present on the end date button of a selected range |
+| `data-today` | Present on today’s date button |
+| `data-outside` | Present on leading or trailing days outside the current month |
+| `data-disabled` | Present on unselectable disabled dates |
 
 ### CSS Variables
 
@@ -100,13 +100,13 @@ export type CalendarSurface = 'card' | 'soft' | 'embedded'
 export type CalendarSize = 'sm' | 'md' | 'lg'
 
 export interface CalendarStyleProps {
-  /** 选中日期与区间的高亮色：默认 ink，或 9 组颜色之一 */
+  /** Highlight color for selected dates and ranges: ink by default, or one of the 9 hues */
   accent?: CalendarAccent
-  /** 外观：card（白色卡片）、soft（浅灰底）、embedded（透明、无内边距，适合放进 Popover / Tile） */
+  /** Appearance: card (white card), soft (light gray background), embedded (transparent, no padding, for use inside Popover / Tile) */
   surface?: CalendarSurface
-  /** 日期单元格尺寸密度：sm (32px) | md (36px) | lg (42px) */
+  /** Day cell density: sm (32px) | md (36px) | lg (42px) */
   size?: CalendarSize
-  /** 是否在“今日”数字下方显示圆点提示（仅未选中今日时显示） */
+  /** Whether to show a dot under today's number (only when today isn't selected) */
   showTodayDot?: boolean
 }
 
@@ -143,12 +143,12 @@ function resolveCalendarPalette(accent: CalendarAccent) {
 }
 
 export interface CalendarDayButtonProps extends DayButtonProps {
-  /** 是否在未选中的“今日”下方展示圆点指示 */
+  /** Whether to show a dot under today when it isn't selected */
   showTodayDot?: boolean
 }
 
 /**
- * 日历单元格按钮，带标准 data-* 状态属性，用来自定义单元格内容。
+ * Calendar day button with the standard data-* state attributes, for customizing cell content.
  */
 export function CalendarDayButton({
   className,
@@ -220,8 +220,8 @@ export function CalendarDayButton({
 }
 
 /**
- * 日历，基于 react-day-picker v10 与 date-fns v4，默认中文、周一为一周第一天。
- * `className` 加在外层；`classNames` 按部件名与默认样式合并，`components` 替换部件。
+ * Calendar based on react-day-picker v10 and date-fns v4; Chinese locale and Monday as first day of week by default.
+ * `className` goes on the outer element; `classNames` merges with default styles by part name, `components` replaces parts.
  */
 export function Calendar({
   accent = 'ink',

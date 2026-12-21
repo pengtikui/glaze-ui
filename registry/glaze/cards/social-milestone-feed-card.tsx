@@ -16,15 +16,15 @@ export interface SocialMilestoneItem {
 }
 
 export interface SocialMilestoneFeedCardProps extends CardTileProps {
-  /** 卡片标题 */
+  /** Card title */
   title?: string
-  /** 副标题或年度统计，如 2026 创作成就 */
+  /** Subtitle or yearly stats, e.g. 2026 creator milestones */
   summary?: string
-  /** 跨平台涨粉与爆款里程碑列表（建议 4–5 条） */
+  /** Cross-platform follower and viral post milestones (4–5 recommended) */
   milestones: SocialMilestoneItem[]
-  /** 点击某条里程碑回调 */
+  /** Called when a milestone is clicked */
   onSelect?: (item: SocialMilestoneItem) => void
-  /** 卡片色调 */
+  /** Card tone */
   tone?: TileTone
 }
 

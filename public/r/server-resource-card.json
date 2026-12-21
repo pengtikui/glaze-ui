@@ -2,8 +2,8 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "server-resource-card",
   "type": "registry:component",
-  "title": "W16 服务器资源 (ServerResourceCard)",
-  "description": "服务器资源（W16 · 尺寸 W）— CPU / RAM / Disk 并排环图",
+  "title": "W16 Server Resources (ServerResourceCard)",
+  "description": "Server Resources (W16 · size W) — Side-by-side CPU, RAM, and Disk rings",
   "dependencies": [
     "cn"
   ],

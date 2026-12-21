@@ -7,9 +7,9 @@ export type AvatarSize = 'xs' | 'sm' | 'md' | 'lg'
 
 export interface AvatarProps
   extends Omit<React.ComponentProps<typeof BaseAvatar.Root>, 'className'> {
-  /** 没有图片时的底色 */
+  /** Background color when there is no image */
   hue?: Hue
-  /** 尺寸：xs 24px、sm 32px、md 40px、lg 48px */
+  /** Size: xs 24px, sm 32px, md 40px, lg 48px */
   size?: AvatarSize
   className?: string
 }
@@ -75,7 +75,7 @@ export function AvatarFallback({
   )
 }
 
-/** 叠放的一组头像。每个头像带一圈与所在卡片同色的描边，`className` 里用 `*:ring-…` 改色。 */
+/** Stacked group of avatars. Each avatar has a ring matching the card color; change it with `*:ring-…` in `className`. */
 export function AvatarGroup({ className, ...props }: React.ComponentProps<'div'>) {
   return (
     <div
@@ -90,11 +90,11 @@ export function AvatarGroup({ className, ...props }: React.ComponentProps<'div'>
 }
 
 export interface AvatarGroupCountProps extends React.ComponentProps<'span'> {
-  /** 与同组头像一致的尺寸 */
+  /** Same size as the avatars in the group */
   size?: AvatarSize
 }
 
-/** 头像组末尾的「+N」。 */
+/** "+N" at the end of the avatar group. */
 export function AvatarGroupCount({ size = 'md', className, ...props }: AvatarGroupCountProps) {
   return (
     <span

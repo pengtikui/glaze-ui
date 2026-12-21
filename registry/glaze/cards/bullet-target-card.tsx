@@ -4,13 +4,13 @@ import { Tile, type CardTileProps } from '@/components/ui/tile'
 import { TILE_THEMES, type Hue } from '@/lib/tokens'
 
 export interface BulletTargetCardProps extends CardTileProps {
-  /** 卡片标题 */
+  /** Card title */
   title: string
-  /** 副标题（统计周期或指标口径） */
+  /** Subtitle (period or metric definition) */
   subtitle?: string
-  /** 子弹图指标项列表 */
+  /** Bullet chart metrics */
   items: readonly BulletItem[]
-  /** 默认进度条色系 */
+  /** Default progress bar hue */
   hue?: Hue
 }
 

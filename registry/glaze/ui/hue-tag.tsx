@@ -4,7 +4,7 @@ import type { Hue } from '@/lib/tokens'
 
 export interface HueTagProps extends React.ComponentProps<'span'> {
   hue?: Hue
-  /** soft 浅底深字、solid 实色底白字、neutral 灰底 */
+  /** soft light background with dark text, solid solid fill with white text, neutral gray background */
   tone?: 'soft' | 'solid' | 'neutral'
   size?: 'xs' | 'sm' | 'md'
 }
@@ -55,7 +55,7 @@ export function HueTag({
         'inline-flex items-center gap-1 rounded-full font-semibold whitespace-nowrap select-none',
         SIZE_CLASSES[size],
         tone === 'neutral' && 'bg-glaze-n50 text-glaze-n700',
-        // 实色底上的字在两种模式下都是白色
+        // Text on solid fills is white in both color modes
         tone === 'solid' && cn('glaze-on-dark text-glaze-n0', SOLID_CLASSES[hue]),
         tone === 'soft' && SOFT_CLASSES[hue],
         className,

@@ -7,9 +7,9 @@ export type KbdVariant = 'soft' | 'raised' | 'ghost'
 export type KbdSize = 'sm' | 'md'
 
 export interface KbdProps extends React.ComponentProps<'kbd'> {
-  /** 外观：soft 柔底，raised 轻浮起按键，ghost 无底色 */
+  /** Appearance: soft soft background, raised slightly raised key, ghost no background */
   variant?: KbdVariant
-  /** 尺寸 */
+  /** Size */
   size?: KbdSize
 }
 

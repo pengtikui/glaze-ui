@@ -7,17 +7,17 @@ import { Tile, type CardTileProps } from '@/components/ui/tile'
 import { TILE_THEMES } from '@/lib/tokens'
 
 export interface JsonInspectorCardProps extends CardTileProps {
-  /** 卡片标题 */
+  /** Card title */
   title: string
-  /** 副标题（如接口路径或响应耗时） */
+  /** Subtitle (e.g. endpoint path or response time) */
   subtitle?: string
-  /** 右上角状态或格式徽标（如 200 OK） */
+  /** Status or format badge in the top-right corner (e.g. 200 OK) */
   badge?: string
-  /** 要展示的任意 JSON 数据 */
+  /** Any JSON data to display */
   data: unknown
-  /** 根节点键名 */
+  /** Root key name */
   rootName?: string
-  /** 默认展开深度 */
+  /** Default expand depth */
   defaultExpandDepth?: number
 }
 

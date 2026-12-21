@@ -5,21 +5,21 @@ import { WaterfallChart, type WaterfallItem } from '@/components/ui/waterfall-ch
 import { TILE_THEMES, type Hue, type Status } from '@/lib/tokens'
 
 export interface WaterfallChartCardProps extends CardTileProps {
-  /** 卡片标题 */
+  /** Card title */
   title: string
-  /** 副标题（统计口径或时间范围） */
+  /** Subtitle (metric definition or time range) */
   subtitle?: string
-  /** 右上角变化幅度胶囊文案 */
+  /** Change pill text in the top-right corner */
   delta?: string
-  /** 变化胶囊语义状态 */
+  /** Semantic status of the change pill */
   deltaStatus?: Status
-  /** 瀑布图数据项 */
+  /** Waterfall data items */
   data: readonly WaterfallItem[]
-  /** 汇总柱色系 */
+  /** Hue of the total bars */
   totalHue?: Hue
-  /** Y 轴刻度格式化 */
+  /** Y-axis tick formatter */
   yTickFormatter?: (value: unknown) => string
-  /** 数值标签与提示框格式化 */
+  /** Formatter for value labels and tooltips */
   valueFormatter?: (value: number, kind?: 'up' | 'down' | 'total') => string
 }
 

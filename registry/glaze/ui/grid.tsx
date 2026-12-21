@@ -4,8 +4,8 @@ import { cn } from 'cn'
 export interface GridProps extends React.ComponentProps<'div'> {}
 
 /**
- * 4 列卡片栅格，平板 2 列、手机 1 列。
- * 固定列数加 `glaze-grid-cols-2` 或 `glaze-grid-cols-1`。
+ * 4-column card grid; 2 columns on tablets, 1 on phones.
+ * Fix the column count with `glaze-grid-cols-2` or `glaze-grid-cols-1`.
  */
 export function Grid({ className, ...props }: GridProps) {
   return <div data-slot="grid" className={cn('glaze-grid', className)} {...props} />

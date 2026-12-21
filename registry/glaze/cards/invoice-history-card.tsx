@@ -7,30 +7,30 @@ import { Tile, type CardTileProps } from '@/components/ui/tile'
 import { alpha, glass, TILE_THEMES, type Status, type TileTone } from '@/lib/tokens'
 
 export interface InvoiceItem {
-  /** 账单唯一标识 */
+  /** Unique invoice ID */
   id: string
-  /** 账期名称（如 "2026 年 3 月"） */
+  /** Billing period (e.g. "March 2026") */
   period: string
-  /** 账单金额（如 "¥2,980.00"） */
+  /** Invoice amount (e.g. "¥2,980.00") */
   amount: string
-  /** 支付状态 */
+  /** Payment status */
   status: Status
-  /** 状态文案 */
+  /** Status text */
   statusLabel: string
-  /** 开票日期 */
+  /** Issue date */
   date: string
 }
 
 export interface InvoiceHistoryCardProps extends CardTileProps {
-  /** 卡片标题 */
+  /** Card title */
   title?: string
-  /** 副标题（展示笔数或周期汇总） */
+  /** Subtitle (count or period summary) */
   subtitle?: string
-  /** 账单列表 */
+  /** Invoices */
   invoices: InvoiceItem[]
-  /** 点击下载单条账单时触发 */
+  /** Called when a single invoice is downloaded */
   onDownload?: (id: string) => void
-  /** 卡片底色 */
+  /** Card background */
   tone?: TileTone
 }
 

@@ -1,6 +1,6 @@
-# Combobox (可搜索下拉)
+# Combobox
 
-> 可以输入搜索的下拉选择，支持多选。
+> Searchable dropdown select supporting single and multiple values.
 
 ## Installation (shadcn CLI)
 
@@ -17,25 +17,25 @@ npx shadcn@latest add @glaze/combobox
 
 ## When to Use & Alternatives
 
-- 选项数量多（> 15）需要边输入边筛选，但结果仍受限于候选项
-- 需要芯片式多选标签输入（ComboboxTagInput）
+- Large option sets (> 15) needing live type-to-filter while constraining values to valid candidates
+- Multi-select chip input (ComboboxTagInput)
 
 | Alternative | When to Choose It Instead |
 | --- | --- |
-| [Select (下拉选择)](/llms/components/select.md) | 选项很少（≤ 10）且无需搜索过滤 |
-| [Autocomplete (自动补全)](/llms/components/autocomplete.md) | 允许自由文本输入，候选仅作补全提示 |
-| [Command (命令面板)](/llms/components/command.md) | 全局快捷跳转或混合执行命令（⌘K 面板） |
+| [Select](/llms/components/select.md) | Small option sets (≤ 10) without search filtering |
+| [Autocomplete](/llms/components/autocomplete.md) | Free-text entry where suggestions are optional hints |
+| [Command](/llms/components/command.md) | Global quick navigation or mixed command execution (⌘K palette) |
 
 ## Keyboard & Reduced Motion
 
 | Key | Action |
 | --- | --- |
-| `↑ / ↓` | 在过滤结果中移动高亮项 |
-| `Enter` | 选中高亮项（多选模式追加标签） |
-| `Backspace` | 输入为空时删除最后一个已选标签 |
-| `Esc` | 关闭下拉列表 |
+| `↑ / ↓` | Move highlight through filtered results |
+| `Enter` | Select highlighted item (or append tag in multi-select) |
+| `Backspace` | Remove the last selected tag when input is empty |
+| `Esc` | Close the dropdown list |
 
-- **Reduced Motion**: 系统开启减动效时自动取消过渡与脉冲动画
+- **Reduced Motion**: Automatically disables transitions and pulse animations when reduced motion is enabled
 
 ## API Reference
 
@@ -49,12 +49,12 @@ Extends: `Omit<React.ComponentProps<typeof BaseCombobox.Input>, 'className' | 's
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
-| `className?` | `string` | — | 加在输入框外壳上 |
-| `surface?` | `InputSurface` | `'soft'` | 底色：soft 放在白卡上，white 放在页面背景上 |
-| `size?` | `InputSize` | `'md'` | 高度：sm 36px，md 44px |
-| `showIcon?` | `boolean` | `true` | 左侧的搜索图标 |
-| `showTrigger?` | `boolean` | `true` | 右侧的展开按钮 |
-| `showClear?` | `boolean` | `true` | 有值时右侧的清空按钮 |
+| `className?` | `string` | — | Goes on the input shell |
+| `surface?` | `InputSurface` | `'soft'` | Background: soft on white cards, white on the page background |
+| `size?` | `InputSize` | `'md'` | Height: sm 36px, md 44px |
+| `showIcon?` | `boolean` | `true` | Search icon on the left |
+| `showTrigger?` | `boolean` | `true` | Expand button on the right |
+| `showClear?` | `boolean` | `true` | Clear button on the right when there is a value |
 
 ### ComboboxTrigger
 
@@ -131,7 +131,7 @@ Extends: `React.ComponentProps<typeof BaseCombobox.Chips>`
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
-| `surface?` | `InputSurface` | `'soft'` | 底色：soft 放在白卡上，white 放在页面背景上 |
+| `surface?` | `InputSurface` | `'soft'` | Background: soft on white cards, white on the page background |
 
 ### ComboboxChip
 
@@ -139,7 +139,7 @@ Extends: `React.ComponentProps<typeof BaseCombobox.Chip>`
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
-| `showRemove?` | `boolean` | `true` | 标签右侧的移除按钮 |
+| `showRemove?` | `boolean` | `true` | Remove button on the right of a chip |
 
 ### ComboboxChipsInput
 
@@ -153,15 +153,15 @@ Extends: `Omit<React.ComponentProps<'div'>, 'defaultValue' | 'onChange'>`
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
-| `value?` | `string[]` | — | 已输入的标签列表（受控） |
-| `defaultValue?` | `string[]` | `[]` | 默认标签列表（非受控） |
-| `onValueChange?` | `(tags: string[]) => void` | — | 标签变更回调 |
-| `surface?` | `InputSurface` | `'soft'` | 底色：soft 放在白卡上，white 放在页面背景上 |
-| `placeholder?` | `string` | `'输入后按回车添加…'` | 输入占位提示 |
-| `delimiters?` | `RegExp` | `/[,，;\n]+/` | 分隔符，粘贴或键入时自动拆分；默认逗号、分号与换行 |
-| `validate?` | `(tag: string) => boolean` | — | 自定义校验函数，返回 false 时忽略该项 |
-| `maxTags?` | `number` | — | 最大标签数量 |
-| `allowDuplicates?` | `boolean` | `false` | 允许重复值 |
+| `value?` | `string[]` | — | Entered chips (controlled) |
+| `defaultValue?` | `string[]` | `[]` | Default chips (uncontrolled) |
+| `onValueChange?` | `(tags: string[]) => void` | — | Chips change callback |
+| `surface?` | `InputSurface` | `'soft'` | Background: soft on white cards, white on the page background |
+| `placeholder?` | `string` | `'输入后按回车添加…'` | Input placeholder |
+| `delimiters?` | `RegExp` | `/[,，;\n]+/` | Separators that split input on paste or typing; defaults to comma, semicolon and newline |
+| `validate?` | `(tag: string) => boolean` | — | Custom validator; items returning false are ignored |
+| `maxTags?` | `number` | — | Max number of chips |
+| `allowDuplicates?` | `boolean` | `false` | Allows duplicate values |
 | `disabled?` | `boolean` | `false` | — |
 
 ### useComboboxAnchor
@@ -172,9 +172,9 @@ Inherits standard Base UI / HTML element props.
 
 | Attribute | Description |
 | --- | --- |
-| `data-popup-open` | 选项面板展开态 |
-| `data-highlighted` | 高亮选项 |
-| `data-selected` | 已选选项 |
+| `data-popup-open` | Present when the options popup is open |
+| `data-highlighted` | Present on the highlighted option |
+| `data-selected` | Present on a selected option |
 
 ### CSS Variables
 
@@ -199,24 +199,24 @@ import { CONTROL_SOFT, CONTROL_WHITE, POPUP_SURFACE, POPUP_TRANSITION_CLASS } fr
 
 export interface ComboboxInputProps
   extends Omit<React.ComponentProps<typeof BaseCombobox.Input>, 'className' | 'size'> {
-  /** 加在输入框外壳上 */
+  /** Goes on the input shell */
   className?: string
-  /** 底色：soft 放在白卡上，white 放在页面背景上 */
+  /** Background: soft on white cards, white on the page background */
   surface?: InputSurface
-  /** 高度：sm 36px，md 44px */
+  /** Height: sm 36px, md 44px */
   size?: InputSize
-  /** 左侧的搜索图标 */
+  /** Search icon on the left */
   showIcon?: boolean
-  /** 右侧的展开按钮 */
+  /** Expand button on the right */
   showTrigger?: boolean
-  /** 有值时右侧的清空按钮 */
+  /** Clear button on the right when there is a value */
   showClear?: boolean
 }
 
-/** 可搜索下拉的根部件，不渲染 DOM。 */
+/** Searchable select root; renders no DOM. */
 export const Combobox = BaseCombobox.Root
 
-/** 带搜索图标、清空和展开按钮的输入框。`className` 落在外壳上，其余 props 落在 input 上。 */
+/** Input with search icon, clear and expand buttons. `className` goes on the shell, other props go on the input. */
 export function ComboboxInput({
   className,
   surface = 'soft',
@@ -300,7 +300,7 @@ export interface ComboboxContentProps
       'side' | 'sideOffset' | 'align' | 'alignOffset' | 'anchor'
     > {}
 
-/** 下拉面板。`className` 落在面板上。 */
+/** Dropdown panel. `className` goes on the panel. */
 export function ComboboxContent({
   side,
   sideOffset = 8,
@@ -435,11 +435,11 @@ export function ComboboxValue(props: React.ComponentProps<typeof BaseCombobox.Va
 }
 
 export interface ComboboxChipsProps extends React.ComponentProps<typeof BaseCombobox.Chips> {
-  /** 底色：soft 放在白卡上，white 放在页面背景上 */
+  /** Background: soft on white cards, white on the page background */
   surface?: InputSurface
 }
 
-/** 多选时放已选标签和输入框的外壳；把 useComboboxAnchor() 的 ref 传给它，再传给 ComboboxContent 的 anchor。 */
+/** Shell holding selected chips and the input in multi-select; pass it the ref from useComboboxAnchor(), and pass the same ref to ComboboxContent's anchor. */
 export function ComboboxChips({ surface = 'soft', className, ...props }: ComboboxChipsProps) {
   return (
     <BaseCombobox.Chips
@@ -455,7 +455,7 @@ export function ComboboxChips({ surface = 'soft', className, ...props }: Combobo
 }
 
 export interface ComboboxChipProps extends React.ComponentProps<typeof BaseCombobox.Chip> {
-  /** 标签右侧的移除按钮 */
+  /** Remove button on the right of a chip */
   showRemove?: boolean
 }
 
@@ -506,28 +506,28 @@ export function ComboboxChipsInput({
 
 export interface ComboboxTagInputProps
   extends Omit<React.ComponentProps<'div'>, 'defaultValue' | 'onChange'> {
-  /** 已输入的标签列表（受控） */
+  /** Entered chips (controlled) */
   value?: string[]
-  /** 默认标签列表（非受控） */
+  /** Default chips (uncontrolled) */
   defaultValue?: string[]
-  /** 标签变更回调 */
+  /** Chips change callback */
   onValueChange?: (tags: string[]) => void
-  /** 底色：soft 放在白卡上，white 放在页面背景上 */
+  /** Background: soft on white cards, white on the page background */
   surface?: InputSurface
-  /** 输入占位提示 */
+  /** Input placeholder */
   placeholder?: string
-  /** 分隔符，粘贴或键入时自动拆分；默认逗号、分号与换行 */
+  /** Separators that split input on paste or typing; defaults to comma, semicolon and newline */
   delimiters?: RegExp
-  /** 自定义校验函数，返回 false 时忽略该项 */
+  /** Custom validator; items returning false are ignored */
   validate?: (tag: string) => boolean
-  /** 最大标签数量 */
+  /** Max number of chips */
   maxTags?: number
-  /** 允许重复值 */
+  /** Allows duplicate values */
   allowDuplicates?: boolean
   disabled?: boolean
 }
 
-/** 自由标签/邮箱芯片输入，沿用 ComboboxChips 外观，支持回车创建、批量粘贴拆分与两次 Backspace 删除。 */
+/** Free-form tag / email chip input with the ComboboxChips look; Enter creates a chip, pasted lists are split, Backspace twice removes one. */
 export function ComboboxTagInput({
   value: controlledValue,
   defaultValue = [],
@@ -679,7 +679,7 @@ export function ComboboxTagInput({
   )
 }
 
-/** 多选标签外壳的 ref，传给 ComboboxChips 和 ComboboxContent 的 anchor。 */
+/** Ref for the multi-select chip shell; pass it to ComboboxChips and to ComboboxContent's anchor. */
 export function useComboboxAnchor() {
   return React.useRef<HTMLDivElement | null>(null)
 }

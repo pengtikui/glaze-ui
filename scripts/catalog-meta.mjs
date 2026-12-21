@@ -6,6 +6,7 @@ export const SITE_META = {
   name: 'Glaze',
   cnName: 'Glaze（釉）',
   tagline: '基于 Base UI 1.9、Tailwind CSS v4 与 Recharts v3 的 React 组件库，用 shadcn CLI 安装',
+  taglineEn: 'React components built on Base UI 1.9, Tailwind CSS v4 and Recharts v3, installed with the shadcn CLI',
   homepage: 'https://github.com/pengtikui/glaze-ui',
   repository: 'https://github.com/pengtikui/glaze-ui',
   registryNamespace: '@glaze',

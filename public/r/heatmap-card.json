@@ -2,8 +2,8 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "heatmap-card",
   "type": "registry:component",
-  "title": "W7 热力图 (HeatmapCard)",
-  "description": "热力图（W7 · 尺寸 W）— 7×24 活跃色阶方块矩阵",
+  "title": "W7 Activity Heatmap (HeatmapCard)",
+  "description": "Activity Heatmap (W7 · size W) — 7×24 intensity matrix grid",
   "dependencies": [
     "cn"
   ],

@@ -1,6 +1,6 @@
-# Pagination (分页)
+# Pagination
 
-> 独立的胶囊页码导航，支持首页、末页与省略折叠。
+> Standalone pill pagination with first, last, and ellipsis truncation.
 
 ## Installation (shadcn CLI)
 
@@ -16,11 +16,11 @@ npx shadcn@latest add @glaze/pagination
 
 ## When to Use & Alternatives
 
-- 后端分页的列表、搜索结果或商品卡片墙，明确展示页码与跳转
+- Server-paginated lists, search results, or card grids with explicit page numbers and navigation
 
 | Alternative | When to Choose It Instead |
 | --- | --- |
-| [DataTable (数据表格)](/llms/components/data-table.md) | 内置排序、筛选、分页和批量操作的完整数据表格 |
+| [DataTable](/llms/components/data-table.md) | Full-featured data table with built-in sorting, filtering, pagination, and bulk actions |
 
 ## API Reference
 
@@ -30,7 +30,7 @@ Extends: `React.ComponentProps<'nav'>`
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
-| `size?` | `PaginationSize` | `'sm'` | 页码按钮尺寸 |
+| `size?` | `PaginationSize` | `'sm'` | Page button size |
 
 ### PaginationContent
 
@@ -50,8 +50,8 @@ Extends: `useRender.ComponentProps<'button'>`
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
-| `isActive?` | `boolean` | `false` | 是否为当前页 |
-| `size?` | `PaginationSize` | — | 覆盖父级 Pagination 的尺寸 |
+| `isActive?` | `boolean` | `false` | Whether this is the current page |
+| `size?` | `PaginationSize` | — | Overrides the size of the parent Pagination |
 
 ### PaginationPrevious
 
@@ -99,8 +99,8 @@ Inherits standard Base UI / HTML element props.
 
 | Attribute | Description |
 | --- | --- |
-| `data-size` | 页码尺寸（sm | md） |
-| `data-active` | 当前激活页码 |
+| `data-size` | Page item size (sm | md) |
+| `data-active` | Present on the active page item |
 
 ## Source Code
 
@@ -120,7 +120,7 @@ import { PRESS_CLASS } from '@/lib/motion'
 export type PaginationSize = 'sm' | 'md'
 
 export interface PaginationProps extends React.ComponentProps<'nav'> {
-  /** 页码按钮尺寸 */
+  /** Page button size */
   size?: PaginationSize
 }
 
@@ -161,9 +161,9 @@ export function PaginationItem({ className, ...props }: React.ComponentProps<'li
 }
 
 export interface PaginationLinkProps extends useRender.ComponentProps<'button'> {
-  /** 是否为当前页 */
+  /** Whether this is the current page */
   isActive?: boolean
-  /** 覆盖父级 Pagination 的尺寸 */
+  /** Overrides the size of the parent Pagination */
   size?: PaginationSize
 }
 
@@ -172,7 +172,7 @@ const LINK_SIZE_CLASSES: Record<PaginationSize, string> = {
   md: 'h-9 min-w-9 px-2.5 text-[14px]',
 }
 
-/** 页码按钮；需要跳转链接时传 `render={<a href="…" />}`。 */
+/** Page button; for links pass `render={<a href="…" />}`. */
 export function PaginationLink({
   isActive = false,
   size: sizeProp,
@@ -315,7 +315,7 @@ export function PaginationEllipsis({ className, ...props }: React.ComponentProps
 }
 
 /**
- * 计算带省略号的可视页码序列（1-based），如 `[1, 'ellipsis', 4, 5, 6, 'ellipsis', 12]`。
+ * Computes the visible page sequence with ellipses (1-based), e.g. `[1, 'ellipsis', 4, 5, 6, 'ellipsis', 12]`.
  */
 export function getPaginationRange(
   page: number,

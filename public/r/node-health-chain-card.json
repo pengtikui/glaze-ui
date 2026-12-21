@@ -2,8 +2,8 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "node-health-chain-card",
   "type": "registry:component",
-  "title": "W29 服务链路 (NodeHealthChainCard)",
-  "description": "服务链路（W29 · 尺寸 W）— 上游依赖延迟链条",
+  "title": "W29 Service Chain (NodeHealthChainCard)",
+  "description": "Service Chain (W29 · size W) — Upstream dependency chain with hop latency",
   "dependencies": [
     "@phosphor-icons/react",
     "cn"

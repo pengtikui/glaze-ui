@@ -37,19 +37,19 @@ function buildMatrix(seed: string): boolean[][] {
 }
 
 export interface SocialQrCardProps extends CardTileProps {
-  /** 社交平台预设（如 wechat、wechat-mp、xiaohongshu、bilibili、telegram 等） */
+  /** Social platform preset (e.g. wechat, wechat-mp, xiaohongshu, bilibili, telegram) */
   platform?: SocialPlatformId
-  /** 标题（默认取平台名 + 名片） */
+  /** Title (defaults to the platform name + card) */
   title?: string
-  /** 账号 / 微信号 / 主页短链 */
+  /** Account, WeChat ID or short profile link */
   handle: string
-  /** 账号下方的补充信息（可选） */
+  /** Extra info under the account (optional) */
   hint?: string
-  /** 自定义二维码图片 URL（不传时自动生成柔和点阵码） */
+  /** Custom QR code image URL (generates a soft dot code when not passed) */
   qrImageSrc?: string
-  /** 复制账号回调 */
+  /** Called when the account is copied */
   onCopy?: (handle: string) => void
-  /** 卡片色调 */
+  /** Card tone */
   tone?: TileTone
 }
 

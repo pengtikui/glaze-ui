@@ -24,112 +24,112 @@ import type { Hue, Status } from '@/lib/tokens'
 
 export interface SocialCreatorHubBlockProps
   extends Omit<React.ComponentProps<'section'>, 'title' | 'onSelect' | 'onSubmit' | 'onChange'> {
-  /** 区块标题（不传时省略顶部标题栏，直接展示创作者名片） */
+  /** Block title (omit to skip the header bar and show the creator profile directly) */
   title?: string
-  /** 区块副标题 */
+  /** Block subtitle */
   subtitle?: string
-  /** 创作者基础档案与多平台矩阵 */
+  /** Creator profile and cross-platform accounts */
   profile?: CreatorHubProfile
-  /** 作品集画廊配置 */
+  /** Portfolio gallery config */
   gallery?: CreatorHubGallery
-  /** 多平台涨粉趋势序列 */
+  /** Follower growth series per platform */
   audienceChannels?: SocialAudienceTrendSeries[]
-  /** 专栏周刊订阅卡片配置 */
+  /** Newsletter subscription card config */
   newsletter?: CreatorHubNewsletter
-  /** 赞助支持卡片配置 */
+  /** Sponsorship card config */
   support?: CreatorHubSupport
-  /** 合作档期状态卡片配置 */
+  /** Collaboration availability card config */
   availability?: CreatorHubAvailability
-  /** 点击平台卡片时回调 */
+  /** Called when a platform card is clicked */
   onPlatformClick?: (item: SocialHubPlatformItem) => void
-  /** 提交周刊订阅邮箱时回调 */
+  /** Called when a newsletter email is submitted */
   onSubscribe?: (email: string) => void
-  /** 点击赞助支持时回调 */
+  /** Called when Sponsor is clicked */
   onSupport?: (tier: string) => void
 }
 
 export interface CreatorHubProfile {
-  /** 创作者姓名 */
+  /** Creator name */
   name: string
-  /** 主账号 Handle */
+  /** Main account handle */
   handle: string
-  /** 个人简介 */
+  /** Bio */
   bio: string
-  /** 头像缩写 */
+  /** Avatar initials */
   initials: string
-  /** 头像色系 */
+  /** Avatar hue */
   avatarHue?: Hue
-  /** 是否认证 */
+  /** Whether verified */
   verified?: boolean
-  /** 所在城市 */
+  /** City */
   location?: string
-  /** 身份标签 */
+  /** Role tags */
   tags?: string[]
-  /** 在线状态 */
+  /** Online status */
   status?: Status
-  /** 状态文案 */
+  /** Status text */
   statusLabel?: string
-  /** 全网粉丝总数 */
+  /** Total followers across platforms */
   totalAudience: string
-  /** 近 30 日涨粉 */
+  /** Followers gained in the last 30 days */
   audienceDelta?: string
-  /** 分享链接 */
+  /** Share link */
   profileUrl?: string
-  /** 多平台账号列表 */
+  /** Platform accounts */
   platforms: SocialHubPlatformItem[]
-  /** 底部置顶精选链接 */
+  /** Pinned featured links at the bottom */
   featured?: SocialHubFeaturedLink
 }
 
 export interface CreatorHubGallery {
-  /** 画廊标题 */
+  /** Gallery title */
   title: string
-  /** 副标题数据 */
+  /** Subtitle data */
   subtitle?: string
-  /** 关联设计平台 */
+  /** Linked design platform */
   platform?: SocialPlatformId
-  /** 作品列表 */
+  /** Works */
   items: GalleryShowcaseItem[]
 }
 
 export interface CreatorHubNewsletter {
-  /** 平台预设 */
+  /** Platform preset */
   platform?: SocialPlatformId
-  /** 周刊标题 */
+  /** Newsletter title */
   title: string
-  /** 一句话说明 */
+  /** One-line description */
   description?: string
-  /** 订阅人数 */
+  /** Subscriber count */
   subscribers: string
-  /** 更新频率 */
+  /** Publishing frequency */
   cadence?: string
-  /** 最新期号 */
+  /** Latest issue number */
   latestIssue?: string
 }
 
 export interface CreatorHubSupport {
-  /** 平台预设 */
+  /** Platform preset */
   platform?: SocialPlatformId
-  /** 标题 */
+  /** Title */
   title: string
-  /** 副说明 */
+  /** Secondary text */
   subtitle?: string
-  /** 支持档位 */
+  /** Support tiers */
   tiers?: string[]
-  /** 累计支持人数 */
+  /** Total supporters */
   supporters?: number
-  /** 目标达成率 */
+  /** Goal completion rate */
   goalPercent?: number
 }
 
 export interface CreatorHubAvailability {
-  /** 状态卡标签 */
+  /** Status card label */
   label: string
-  /** 核心状态字 */
+  /** Main status text */
   statusText: string
-  /** 补充说明 */
+  /** Additional note */
   description: string
-  /** 状态语义 */
+  /** Status semantics */
   status?: Status
 }
 

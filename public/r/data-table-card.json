@@ -2,8 +2,8 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "data-table-card",
   "type": "registry:component",
-  "title": "F1 数据表格 (DataTableCard)",
-  "description": "数据表格（F1 · 尺寸 F）— 排序、搜索、筛选与列显隐通栏表",
+  "title": "F1 Data Table (DataTableCard)",
+  "description": "Data Table (F1 · size F) — Full-width table with sorting, search, filters, and column visibility",
   "dependencies": [
     "cn"
   ],

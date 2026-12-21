@@ -1,6 +1,6 @@
-# StatusPill (状态标签)
+# StatusPill
 
-> 正常、注意、异常、信息、停用 5 种状态的胶囊标签。
+> Pill badge for 5 semantic states: normal, warning, error, info, and disabled.
 
 ## Installation (shadcn CLI)
 
@@ -16,14 +16,14 @@ npx shadcn@latest add @glaze/status-pill
 
 ## When to Use & Alternatives
 
-- 表达 5 种固定业务状态：正常、注意、异常、信息、停用
-- 列表行、表格状态列或卡片标题旁的语义状态标记
+- Represent 5 fixed semantic states: normal, warning, error, info, and inactive
+- Inline semantic status badge for list rows, table status columns, or card headers
 
 | Alternative | When to Choose It Instead |
 | --- | --- |
-| [HueTag (彩色标签)](/llms/components/hue-tag.md) | 分类、标签或品牌主题，不带告警/成功语义 |
-| [StatusDot (状态点)](/llms/components/status-dot.md) | 空间紧凑，仅用圆点表示在线或告警状态 |
-| [CountBadge (数字角标)](/llms/components/count-badge.md) | 只需展示数字角标或未读数 |
+| [HueTag](/llms/components/hue-tag.md) | Categories, tags, or brand themes without alert/success semantics |
+| [StatusDot](/llms/components/status-dot.md) | Compact spaces where a single dot indicates online or alert state |
+| [CountBadge](/llms/components/count-badge.md) | Displaying numeric counters or unread counts only |
 
 ## API Reference
 
@@ -34,14 +34,14 @@ Extends: `React.ComponentProps<'span'>`
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
 | `status` | `Status` | — | — |
-| `showDot?` | `boolean` | `true` | 文字前的圆点 |
+| `showDot?` | `boolean` | `true` | Dot before the text |
 | `size?` | `'sm' \| 'md'` | `'md'` | — |
 
 ### Data Attributes (Base UI State)
 
 | Attribute | Description |
 | --- | --- |
-| `data-status` | 当前状态（normal | warning | error | info | disabled） |
+| `data-status` | Current status (normal | warning | error | info | disabled) |
 
 ## Source Code
 
@@ -52,7 +52,7 @@ import { SEMANTIC_TOKENS, type Status } from '@/lib/tokens'
 
 export interface StatusPillProps extends React.ComponentProps<'span'> {
   status: Status
-  /** 文字前的圆点 */
+  /** Dot before the text */
   showDot?: boolean
   size?: 'sm' | 'md'
 }
@@ -65,7 +65,7 @@ const STATUS_CLASSES: Record<Status, { pill: string; dot: string }> = {
   disabled: { pill: 'bg-glaze-n50 text-glaze-n700', dot: 'bg-glaze-n300' },
 }
 
-/** 状态胶囊。不传 children 时显示该状态的默认文字（正常、注意、异常、进行中、已停用）。 */
+/** Status pill. Shows the status's default label when children is omitted (Chinese labels for normal, warning, error, in progress, disabled). */
 export function StatusPill({
   status,
   showDot = true,

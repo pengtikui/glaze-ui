@@ -3,7 +3,7 @@ import { Field as BaseField } from '@base-ui/react/field'
 import { cn } from 'cn'
 
 export interface FieldProps extends React.ComponentProps<typeof BaseField.Root> {
-  /** 排布：vertical 标签在上，horizontal 标签与控件同行（复选框、开关） */
+  /** Layout: vertical puts the label on top, horizontal puts label and control on one row (checkboxes, switches) */
   orientation?: 'vertical' | 'horizontal'
 }
 
@@ -55,12 +55,12 @@ export function FieldError({ className, ...props }: React.ComponentProps<typeof 
   )
 }
 
-/** 不带样式的原生 input，接入 Field 的校验与无障碍关联；带样式时直接放 Glaze 的 Input。 */
+/** Unstyled native input wired to Field validation and accessibility; for a styled one, use Glaze's Input directly. */
 export function FieldControl(props: React.ComponentProps<typeof BaseField.Control>) {
   return <BaseField.Control data-slot="field-control" {...props} />
 }
 
-/** 一组纵向排列的 Field。 */
+/** A vertical stack of Fields. */
 export function FieldGroup({ className, ...props }: React.ComponentProps<'div'>) {
   return (
     <div
@@ -71,7 +71,7 @@ export function FieldGroup({ className, ...props }: React.ComponentProps<'div'>)
   )
 }
 
-/** 横排 Field 里放标签和说明的一列。 */
+/** Column holding the label and description in a horizontal Field. */
 export function FieldContent({ className, ...props }: React.ComponentProps<'div'>) {
   return (
     <div

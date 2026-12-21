@@ -2,8 +2,8 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "page-project-kanban",
   "type": "registry:block",
-  "title": "Page 16 · 项目看板",
-  "description": "任务看板、优先级排序、排班、路线图、评审与审批。",
+  "title": "Page 16 · Project Kanban & Sprint Planner",
+  "description": "Kanban board, priority backlog, shift roster, roadmap, document reviews, and approvals.",
   "dependencies": [
     "@phosphor-icons/react"
   ],

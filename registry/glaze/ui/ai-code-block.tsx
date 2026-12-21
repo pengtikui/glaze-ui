@@ -9,9 +9,9 @@ export interface AiCodeBlockProps extends React.ComponentProps<'div'> {
   code: string
   language?: string
   showLineNumbers?: boolean
-  /** 按统一 diff 格式给 +/- 行上色 */
+  /** Colors +/- lines as a unified diff */
   diff?: boolean
-  /** light 放在白卡或柔彩卡里，dark 为深色终端风格 */
+  /** light for white or pastel cards, dark for a dark terminal look */
   variant?: 'light' | 'dark'
 }
 
@@ -82,7 +82,7 @@ export function AiCodeBlockHeader({ className, ...props }: React.ComponentProps<
   )
 }
 
-/** 文件名；传了 children 时右侧再显示语言标签，不传时只显示语言。 */
+/** File name; with children the language tag is shown on the right, otherwise only the language. */
 export function AiCodeBlockTitle({ className, children, ...props }: React.ComponentProps<'div'>) {
   const { language, isDark } = React.useContext(AiCodeBlockContext)
   return (
@@ -128,7 +128,7 @@ export function AiCodeBlockActions({ className, ...props }: React.ComponentProps
   )
 }
 
-/** 切换长行自动换行。 */
+/** Toggles wrapping of long lines. */
 export function AiCodeBlockWrapButton({
   className,
   onClick,
@@ -186,7 +186,7 @@ export function AiCodeBlockCopyButton({
   )
 }
 
-/** 代码区，默认最高 360px，超出滚动；用 `className="max-h-…"` 改高度。 */
+/** Code area, 360px max height by default, scrolls beyond that; change the height with `className="max-h-…"`. */
 export function AiCodeBlockContent({
   className,
   ...props
@@ -247,11 +247,11 @@ export interface AiTerminalProps extends Omit<React.ComponentProps<'div'>, 'chil
   output: string
   status?: 'running' | 'success' | 'error'
   exitCode?: number
-  /** 标题栏显示的工作目录 */
+  /** Working directory shown in the title bar */
   cwd?: string
 }
 
-/** 命令行输出。默认最高约 300px，超出滚动；用 `className="max-h-…"` 改高度。 */
+/** Command output. About 300px max height by default, scrolls beyond that; change the height with `className="max-h-…"`. */
 
 export function AiTerminal({
   command,

@@ -1,6 +1,6 @@
-# StatusDot (状态点)
+# StatusDot
 
-> 表示在线、告警等状态的圆点，可带动画。
+> Indicator dot for online or alert states, with optional pulse animation.
 
 ## Installation (shadcn CLI)
 
@@ -16,17 +16,17 @@ npx shadcn@latest add @glaze/status-dot
 
 ## When to Use & Alternatives
 
-- 头像、节点或设备名旁紧凑表示在线、告警、离线状态
-- 需要轻量呼吸动画提示实时运行中
+- Compact online, alert, or offline indicator next to avatars, nodes, or device names
+- Subtle breathing pulse to signal live activity
 
 | Alternative | When to Choose It Instead |
 | --- | --- |
-| [StatusPill (状态标签)](/llms/components/status-pill.md) | 需要文字直接说明状态含义 |
-| [CountBadge (数字角标)](/llms/components/count-badge.md) | 需要表达具体数量 |
+| [StatusPill](/llms/components/status-pill.md) | When text is needed to state the status explicitly |
+| [CountBadge](/llms/components/count-badge.md) | When displaying an exact numeric count |
 
 ## Keyboard & Reduced Motion
 
-- **Reduced Motion**: 开启减动效时停止呼吸脉冲动画
+- **Reduced Motion**: Stops the breathing pulse animation when reduced motion is enabled
 
 ## API Reference
 
@@ -37,14 +37,14 @@ Extends: `React.ComponentProps<'span'>`
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
 | `status?` | `Status` | `'normal'` | — |
-| `mode?` | `'static' \| 'ripple' \| 'blink'` | `'static'` | 动效：static 静止、ripple 向外扩散、blink 闪烁 |
-| `size?` | `'sm' \| 'md' \| 'lg'` | — | 直径：sm 7px、md 9px、lg 12px；不传为 8px |
+| `mode?` | `'static' \| 'ripple' \| 'blink'` | `'static'` | Animation: static, ripple spreads outward, blink |
+| `size?` | `'sm' \| 'md' \| 'lg'` | — | Diameter: sm 7px, md 9px, lg 12px; 8px when omitted |
 
 ### Data Attributes (Base UI State)
 
 | Attribute | Description |
 | --- | --- |
-| `data-status` | 当前状态（normal | warning | error | info | disabled） |
+| `data-status` | Current status (normal | warning | error | info | disabled) |
 
 ## Source Code
 
@@ -55,9 +55,9 @@ import type { Status } from '@/lib/tokens'
 
 export interface StatusDotProps extends React.ComponentProps<'span'> {
   status?: Status
-  /** 动效：static 静止、ripple 向外扩散、blink 闪烁 */
+  /** Animation: static, ripple spreads outward, blink */
   mode?: 'static' | 'ripple' | 'blink'
-  /** 直径：sm 7px、md 9px、lg 12px；不传为 8px */
+  /** Diameter: sm 7px, md 9px, lg 12px; 8px when omitted */
   size?: 'sm' | 'md' | 'lg'
 }
 
@@ -75,7 +75,7 @@ const SIZE_CLASSES = {
   lg: 'size-3',
 }
 
-/** 状态圆点。颜色取自文字色，`className` 里写 `text-*` 可以换色，写 `size-*` 可以改直径。 */
+/** Status dot. Color comes from the text color: set `text-*` in `className` to change it, `size-*` to change the diameter. */
 export function StatusDot({
   status = 'normal',
   mode = 'static',

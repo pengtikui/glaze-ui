@@ -10,26 +10,26 @@ export type FeatureIconSize = 'md' | 'lg' | 'xl'
 export interface FeatureIconProps
   extends Omit<React.ComponentProps<'span'>, 'color' | 'title'> {
   /**
-   * `@/components/icons/<名字>` 导出的图标组件，例如 `WalletIcon`。
-   * 没有合适的图标时，可以传 Phosphor 图标元素（建议 `weight="duotone"`）
-   * 或一两个字，底托、颜色和尺寸照常处理。
+   * Icon component exported from `@/components/icons/<name>`, e.g. `WalletIcon`.
+   * When no suitable icon exists, pass a Phosphor icon element (`weight="duotone"` recommended)
+   * or one or two characters; backplate, color and size work the same.
    */
   icon: GlazeIconComponent | React.ReactElement | string
-  /** 9 组颜色之一 */
+  /** One of the 9 hues */
   hue?: Hue
-  /** 底托样式：`solid` 为实色底配白色图标，用于需要强调的提醒 */
+  /** Backplate style: `solid` is a solid fill with a white icon, for alerts that need emphasis */
   surface?: FeatureIconSurface
-  /** 尺寸：md 48px、lg 64px、xl 80px（底托边长）；数值表示图标本体尺寸 */
+  /** Size: md 48px, lg 64px, xl 80px (backplate side); a number sets the icon size itself */
   size?: FeatureIconSize | number
-  /** 右上角数字，例如未读数；0 或不传时不显示 */
+  /** Number in the top-right corner, e.g. unread count; hidden when 0 or omitted */
   count?: number
-  /** 无障碍标题；不传时图标自动 aria-hidden */
+  /** Accessible title; the icon is aria-hidden when omitted */
   title?: string
-  /** 所在卡片底色；默认读取外层 <Tile> 的 tone */
+  /** Background of the enclosing card; reads the tone of the outer <Tile> by default */
   onTone?: TileTone
-  /** 悬停动效的触发方式：有底托时默认 `parent`（悬停整个底托），没有底托时默认 `hover`；`none` 关闭 */
+  /** Hover animation trigger: defaults to `parent` with a backplate (hovering the whole backplate), `hover` without one; `none` turns it off */
   trigger?: GlazeIconTrigger
-  /** 受控的动效状态，例如整张卡片悬停时传 true */
+  /** Controlled animation state, e.g. pass true while the whole card is hovered */
   hover?: boolean
 }
 
@@ -40,10 +40,10 @@ const SIZE_MAP: Record<FeatureIconSize, { icon: number; box: number; radius: str
 }
 
 interface ResolvedColors {
-  /** Phosphor 图标和文字的颜色 */
+  /** Color of Phosphor icons and text */
   accent: string
   surfaceBg: string
-  /** 图标落在深色底上：根节点加 `glaze-on-dark`，图标和文字按浅色的算法着色 */
+  /** Icon sits on a dark background: the root gets `glaze-on-dark`, icon and text use the light-on-dark coloring */
   onDark: boolean
 }
 
@@ -67,7 +67,7 @@ function resolveColors(hue: Hue, tone: TileTone, surface: FeatureIconSurface): R
   const sameTintAsTile = palette[100] === theme.bg
 
   return {
-    // 柔彩卡片上无底托时加深主色，保证对比度
+    // Without a backplate on pastel cards, darken the main color for contrast
     accent: isPastelTile && surface === 'none' ? palette[700] : palette[500],
     surfaceBg:
       surface === 'none'
@@ -84,9 +84,9 @@ function resolveColors(hue: Hue, tone: TileTone, surface: FeatureIconSurface): R
 }
 
 /**
- * 卡片主图标、功能入口、应用图标、空状态和结果页上的大图标（Glaze 釉面图标）。
- * 底托的边长和底色用 `--feature-icon-box`、`--feature-icon-bg` 设置，`className` 里的 `size-*`、`bg-*` 可以直接覆盖。
- * 20px 以下的小图标用 Phosphor，需要底托时用 ItemIcon。
+ * Large icons (Glaze glazed icons) for card headers, feature entries, app icons, empty states and result pages.
+ * Set backplate size and color with `--feature-icon-box` and `--feature-icon-bg`; `size-*` and `bg-*` in `className` override them directly.
+ * Use Phosphor for small icons under 20px, and ItemIcon when they need a backplate.
  */
 export function FeatureIcon({
   icon,
@@ -118,7 +118,7 @@ export function FeatureIcon({
 
   let glyph: React.ReactNode
   if (typeof icon === 'string' || React.isValidElement(icon)) {
-    // Phosphor 图标与文字都跟随这里的字号和颜色，svg 统一撑到图标尺寸
+    // Phosphor icons and text follow this font size and color; svgs stretch to the icon size
     glyph = (
       <span
         role={title ? 'img' : undefined}

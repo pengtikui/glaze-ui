@@ -51,19 +51,19 @@ import {
 } from '@/lib/topology'
 
 export interface TopologyNodeCardProps extends React.ComponentProps<'div'> {
-  /** 节点类型，决定默认图标和颜色 */
+  /** Node type; sets the default icon and color */
   kind?: TopologyNodeKind
-  /** 图标和选中描边的颜色，默认取节点类型的颜色 */
+  /** Color of the icon and selection border; defaults to the node type's color */
   hue?: Hue
-  /** 卡片底色 */
+  /** Card background */
   tone?: TileTone
-  /** 健康状态 */
+  /** Health status */
   status?: Status
-  /** 选中 */
+  /** Selected */
   selected?: boolean
-  /** 链路追踪或筛选时弱化 */
+  /** Dimmed during path tracing or filtering */
   dimmed?: boolean
-  /** 密度：detailed 显示指标，compact 只显示标题 */
+  /** Density: detailed shows metrics, compact shows only the title */
   density?: 'compact' | 'detailed'
 }
 
@@ -158,8 +158,8 @@ function useTopologyNodeContext() {
 }
 
 /**
- * 节点卡片外壳。底色、文字色和描边走 `--topology-node-*` 变量，`className` 可以直接覆盖。
- * 在 React Flow 自定义节点里，把 `TopologyNodeHandle` 放进来即可连线。
+ * Node card shell. Background, text color and border use the `--topology-node-*` variables; `className` overrides them directly.
+ * In a React Flow custom node, add `TopologyNodeHandle` inside to enable connections.
  */
 export function TopologyNodeCard({
   kind = 'service',
@@ -237,7 +237,7 @@ export function TopologyNodeHeader({ className, ...props }: React.ComponentProps
   )
 }
 
-/** 节点图标底托；不传 children 时显示节点类型的默认图标。 */
+/** Node icon backplate; shows the node type's default icon when children is omitted. */
 export function TopologyNodeIcon({
   className,
   children,
@@ -286,7 +286,7 @@ export function TopologyNodeDescription({ className, ...props }: React.Component
   )
 }
 
-/** 节点状态圆点，默认读取卡片的 `status`。 */
+/** Node status dot; reads the card's `status` by default. */
 export function TopologyNodeStatusDot({
   className,
   ...props
@@ -304,7 +304,7 @@ export function TopologyNodeStatusDot({
   )
 }
 
-/** 指标区，子项等宽排成一行。 */
+/** Metrics area; items are laid out in one row with equal widths. */
 export function TopologyNodeMetrics({ className, ...props }: React.ComponentProps<'div'>) {
   const { dark } = useTopologyNodeContext()
   return (
@@ -323,7 +323,7 @@ export function TopologyNodeMetrics({ className, ...props }: React.ComponentProp
 export interface TopologyNodeMetricProps extends Omit<React.ComponentProps<'div'>, 'children'> {
   label: React.ReactNode
   value: React.ReactNode
-  /** 数值按状态着色 */
+  /** Colors the value by status */
   status?: Status
 }
 
@@ -381,7 +381,7 @@ export function TopologyNodeFooter({ className, ...props }: React.ComponentProps
   )
 }
 
-/** 等宽字体的小标签，如版本号、链路规格。 */
+/** Small monospace tag, e.g. a version or link spec. */
 export function TopologyNodeBadge({ className, ...props }: React.ComponentProps<'span'>) {
   const { dark } = useTopologyNodeContext()
   return (
@@ -397,7 +397,7 @@ export function TopologyNodeBadge({ className, ...props }: React.ComponentProps<
   )
 }
 
-/** 卡片右上角的数字角标，用来显示未处理的告警数。 */
+/** Number badge in the card's top-right corner, for the count of unhandled alerts. */
 export function TopologyNodeCount({ className, ...props }: React.ComponentProps<typeof CountBadge>) {
   return (
     <CountBadge
@@ -411,8 +411,8 @@ export function TopologyNodeCount({ className, ...props }: React.ComponentProps<
 export type TopologyNodeToolbarProps = React.ComponentProps<typeof NodeToolbar>
 
 /**
- * 浮在节点旁的操作条，不随画布缩放。写在自定义节点里时跟随该节点，选中后显示；
- * 直接放进 `TopologyCanvas` 时跟随当前选中的节点。
+ * Action bar floating next to a node, unaffected by canvas zoom. Inside a custom node it follows that node and shows when selected;
+ * placed directly in `TopologyCanvas` it follows the currently selected node.
  */
 export function TopologyNodeToolbar({
   nodeId,
@@ -449,11 +449,11 @@ export function TopologyNodeToolbar({
 
 export interface TopologyNodeHandleProps
   extends Omit<React.ComponentProps<typeof Handle>, 'position'> {
-  /** 默认按画布方向放在左右（LR）或上下（TB） */
+  /** Placed left/right (LR) or top/bottom (TB) per canvas direction by default */
   position?: Position
 }
 
-/** 连线端口，悬停或选中时显示，颜色跟随卡片状态。 */
+/** Connection handle, shown on hover or selection; color follows the card status. */
 export function TopologyNodeHandle({
   type,
   position,
@@ -491,7 +491,7 @@ export function TopologyNodeHandle({
 }
 
 /**
- * 自定义节点里读取画布状态：叠加故障模拟后的状态、是否选中、是否因追踪或筛选被弱化。
+ * Reads canvas state inside a custom node: status with failure simulation applied, selected, and dimmed by tracing or filtering.
  */
 export function useTopologyNodeState(
   id: string,
@@ -564,8 +564,8 @@ function TopologyNodeBody({ data }: { data: TopologyNodeData }) {
 }
 
 /**
- * 注册为 `topologyNode` 的 React Flow 节点，按 `data` 渲染。
- * 要换结构时用 `TopologyNodeCard` 等部件写自己的节点，再通过 `TopologyCanvas` 的 `nodeTypes` 注册。
+ * React Flow node registered as `topologyNode`, rendered from `data`.
+ * To change the structure, write your own node with `TopologyNodeCard` and other parts, then register it via `nodeTypes` on `TopologyCanvas`.
  */
 export const TopologyNode = React.memo(function TopologyNode({
   id,

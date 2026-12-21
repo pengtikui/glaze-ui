@@ -13,31 +13,31 @@ import { useToast } from '@/components/ui/toast'
 import type { Hue } from '@/lib/tokens'
 
 export interface SortableListItem {
-  /** 事项唯一编号 */
+  /** Unique item ID */
   id: string
-  /** 事项标题 */
+  /** Item title */
   title: string
-  /** 负责团队名称 */
+  /** Owning team name */
   team: string
-  /** 团队标签色系 */
+  /** Team tag hue */
   teamHue: Hue
-  /** 预估工作量（人日），按顺序扣减总容量 */
+  /** Estimated effort (person-days), deducted from total capacity in order */
   effort: number
-  /** 业务影响力评分（1–10），用于快捷排序 */
+  /** Business impact score (1–10), used for quick sorting */
   impact: number
 }
 
 export interface SortableListBlockProps
   extends Omit<React.ComponentProps<'section'>, 'title' | 'onSelect' | 'onSubmit' | 'onChange'> {
-  /** 区块标题 */
+  /** Block title */
   title?: string
-  /** 副标题 */
+  /** Subtitle */
   subtitle?: string
-  /** 初始待排序事项列表 */
+  /** Initial items to sort */
   items?: SortableListItem[]
-  /** 可用总容量（人日），超出容量的事项标为候补 */
+  /** Total available capacity (person-days); items beyond it are marked as backlog */
   capacity?: number
-  /** 点击保存时触发，返回排序后的事项 ID 列表 */
+  /** Called on save with the sorted item IDs */
   onSave?: (orderedIds: string[]) => void
 }
 

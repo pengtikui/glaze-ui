@@ -8,7 +8,7 @@ export interface AllocationAsset {
   name: string
   /** Raw weight used for the arc size and the computed percentage. */
   value: number
-  /** Pre-formatted market value shown in the legend, e.g. `¥52.80万`. */
+  /** Pre-formatted market value shown in the legend, e.g. `¥528K`. */
   amount: string
   hue: Hue
   /** Optional signed change, e.g. `+2.4%`. A leading `+` / `-` decides the colour. */
@@ -17,11 +17,11 @@ export interface AllocationAsset {
 
 export interface AssetAllocationCardProps extends CardTileProps {
   title: string
-  /** Pre-formatted total shown in the donut centre, e.g. `128.64万`. */
+  /** Pre-formatted total shown in the donut centre, e.g. `1.2864M`. */
   total: string
-  /** Caption under the centre total (default `总资产`). */
+  /** Caption under the centre total (defaults to the Chinese for "Total assets"). */
   totalLabel?: string
-  /** Small caption on the right of the header (defaults to `N 类资产`). */
+  /** Small caption on the right of the header (defaults to "N asset classes" in Chinese). */
   subtitle?: string
   assets: AllocationAsset[]
   tone?: TileTone

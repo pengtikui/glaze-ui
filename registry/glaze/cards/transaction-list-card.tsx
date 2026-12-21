@@ -16,9 +16,9 @@ export type TransactionType = 'buy' | 'sell' | 'dividend' | 'deposit' | 'withdra
 export interface TransactionItem {
   id: string
   type: TransactionType
-  /** Primary line, e.g. `买入 贵州茅台`. */
+  /** Primary line, e.g. `Buy Kweichow Moutai`. */
   title: string
-  /** Secondary line, e.g. `600519 · 100 股 @ 1,688.20`. */
+  /** Secondary line, e.g. `600519 · 100 shares @ 1,688.20`. */
   sub: string
   /** Pre-formatted signed amount, e.g. `-¥168,820.00`. A leading `+` / `-` decides the colour. */
   amount: string
@@ -27,7 +27,7 @@ export interface TransactionItem {
 
 export interface TransactionListCardProps extends CardTileProps {
   title: string
-  /** Small caption on the right of the header (defaults to `近 N 笔`). */
+  /** Small caption on the right of the header (defaults to "last N" in Chinese). */
   subtitle?: string
   transactions: TransactionItem[]
   /** Maximum rows rendered so the list never overflows the tile (default 6). */

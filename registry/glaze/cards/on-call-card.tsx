@@ -9,47 +9,47 @@ import { Tile, type CardTileProps } from '@/components/ui/tile'
 import { alpha, glass, TILE_THEMES, type Hue, type Status, type TileTone } from '@/lib/tokens'
 
 export interface OnCallPrimary {
-  /** 主值班人姓名 */
+  /** Primary on-call name */
   name: string
-  /** 岗位或职责 */
+  /** Role or responsibility */
   role: string
-  /** 无头像时的姓名缩写 */
+  /** Initials shown without an avatar */
   initials: string
-  /** 头像底色 */
+  /** Avatar background */
   hue: Hue
-  /** 头像图片地址 */
+  /** Avatar image URL */
   avatarSrc?: string
-  /** 当前响应状态 */
+  /** Current response status */
   status?: Status
 }
 
 export interface OnCallSecondary {
-  /** 备班人姓名 */
+  /** Secondary on-call name */
   name: string
-  /** 无头像时的姓名缩写 */
+  /** Initials shown without an avatar */
   initials: string
-  /** 头像底色 */
+  /** Avatar background */
   hue: Hue
-  /** 头像图片地址 */
+  /** Avatar image URL */
   avatarSrc?: string
 }
 
 export interface OnCallCardProps extends CardTileProps {
-  /** 值班团队名称 */
+  /** On-call team name */
   team: string
-  /** 排班表名称 */
+  /** Schedule name */
   scheduleName?: string
-  /** 主值班人信息 */
+  /** Primary on-call info */
   primary: OnCallPrimary
-  /** 备班人信息 */
+  /** Secondary on-call info */
   secondary?: OnCallSecondary
-  /** 距离下次交班时间（如 "6 小时后交班"） */
+  /** Time until next handoff (e.g. "Handoff in 6 hours") */
   handoffIn: string
-  /** 呼叫按钮文案 */
+  /** Page button text */
   pageLabel?: string
-  /** 点击呼叫值班按钮时触发 */
+  /** Called when the page on-call button is clicked */
   onPage?: () => void
-  /** 卡片底色 */
+  /** Card background */
   tone?: TileTone
 }
 

@@ -6,28 +6,28 @@ import { Tile, type CardTileProps } from '@/components/ui/tile'
 import { alpha, glass, TILE_THEMES, type Status, type TileTone } from '@/lib/tokens'
 
 export interface OrderTrackingStep {
-  /** 节点名称 */
+  /** Checkpoint name */
   label: string
-  /** 到达或更新时间 */
+  /** Arrival or update time */
   time?: string
 }
 
 export interface OrderTrackingCardProps extends CardTileProps {
-  /** 订单号或运单号 */
+  /** Order or tracking number */
   orderNo: string
-  /** 承运商名称 */
+  /** Carrier name */
   carrier: string
-  /** 物流状态 */
+  /** Shipping status */
   status?: Status
-  /** 状态文案 */
+  /** Status text */
   statusLabel?: string
-  /** 预计送达时间 */
+  /** Estimated delivery time */
   eta: string
-  /** 当前所处节点索引（从 0 开始） */
+  /** Current checkpoint index (0-based) */
   currentStep: number
-  /** 物流进度节点列表 */
+  /** Shipping checkpoints */
   steps: OrderTrackingStep[]
-  /** 卡片底色 */
+  /** Card background */
   tone?: TileTone
 }
 

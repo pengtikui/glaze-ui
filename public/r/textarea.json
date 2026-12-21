@@ -2,8 +2,8 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "textarea",
   "type": "registry:ui",
-  "title": "Textarea (多行输入框)",
-  "description": "多行文本输入框。",
+  "title": "Textarea",
+  "description": "Multi-line text input field.",
   "dependencies": [
     "cn"
   ],
@@ -18,7 +18,7 @@
     {
       "path": "registry/glaze/ui/textarea.tsx",
       "type": "registry:ui",
-      "content": "import * as React from 'react'\nimport { cn } from 'cn'\nimport { BOX_CONTROL, CONTROL_SOFT, CONTROL_WHITE } from '@/lib/motion'\n\nexport interface TextareaProps extends React.ComponentProps<'textarea'> {\n  /** 底色：soft 放在白卡上，white 放在页面背景上 */\n  surface?: 'soft' | 'white'\n}\n\nexport function Textarea({ surface = 'soft', className, ...props }: TextareaProps) {\n  return (\n    <textarea\n      data-slot=\"textarea\"\n      className={cn(\n        'min-h-24 w-full resize-y px-4 py-3 text-[14px] text-glaze-n900 placeholder:text-glaze-n500',\n        BOX_CONTROL,\n        surface === 'white' ? CONTROL_WHITE : CONTROL_SOFT,\n        'aria-invalid:ring-2 aria-invalid:ring-inset aria-invalid:ring-glaze-coral-500',\n        'disabled:cursor-not-allowed disabled:opacity-50',\n        className,\n      )}\n      {...props}\n    />\n  )\n}\n"
+      "content": "import * as React from 'react'\nimport { cn } from 'cn'\nimport { BOX_CONTROL, CONTROL_SOFT, CONTROL_WHITE } from '@/lib/motion'\n\nexport interface TextareaProps extends React.ComponentProps<'textarea'> {\n  /** Background: soft on white cards, white on the page background */\n  surface?: 'soft' | 'white'\n}\n\nexport function Textarea({ surface = 'soft', className, ...props }: TextareaProps) {\n  return (\n    <textarea\n      data-slot=\"textarea\"\n      className={cn(\n        'min-h-24 w-full resize-y px-4 py-3 text-[14px] text-glaze-n900 placeholder:text-glaze-n500',\n        BOX_CONTROL,\n        surface === 'white' ? CONTROL_WHITE : CONTROL_SOFT,\n        'aria-invalid:ring-2 aria-invalid:ring-inset aria-invalid:ring-glaze-coral-500',\n        'disabled:cursor-not-allowed disabled:opacity-50',\n        className,\n      )}\n      {...props}\n    />\n  )\n}\n"
     }
   ]
 }

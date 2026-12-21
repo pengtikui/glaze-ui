@@ -1,6 +1,6 @@
-# Toolbar (工具栏)
+# Toolbar
 
-> 一排按钮、分组和分隔线。
+> Horizontal bar of buttons, groups, and separators.
 
 ## Installation (shadcn CLI)
 
@@ -57,7 +57,7 @@ Inherits standard Base UI / HTML element props.
 
 | Attribute | Description |
 | --- | --- |
-| `data-orientation` | 排列方向 |
+| `data-orientation` | Layout orientation |
 
 ## Source Code
 
@@ -83,7 +83,7 @@ export function Toolbar({
   )
 }
 
-/** 工具栏按钮。按下态读 `aria-pressed` / `data-pressed`，可配合 `render={<Toggle />}` 做开关按钮。 */
+/** Toolbar button. Pressed state reads `aria-pressed` / `data-pressed`; use with `render={<Toggle />}` for toggle buttons. */
 export function ToolbarButton({
   className,
   ...props

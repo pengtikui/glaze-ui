@@ -41,46 +41,46 @@ import {
 } from '@/components/ui/tree-view'
 
 export interface BrowserFile {
-  /** 文件唯一标识 */
+  /** Unique file ID */
   id: string
-  /** 文件名 */
+  /** File name */
   name: string
-  /** 所属目录 ID */
+  /** Parent folder ID */
   folder: string
-  /** 文件类型 */
+  /** File type */
   kind: 'doc' | 'image' | 'pdf'
-  /** 格式化后的文件大小 */
+  /** Formatted file size */
   size: string
-  /** 更新时间文案 */
+  /** Updated time text */
   updatedAt: string
 }
 
 export interface BrowserFolder {
-  /** 目录唯一标识 */
+  /** Unique folder ID */
   id: string
-  /** 目录名称 */
+  /** Folder name */
   label: string
 }
 
 export interface FileBrowserBlockProps
   extends Omit<React.ComponentProps<'section'>, 'title' | 'onSelect' | 'onSubmit' | 'onChange'> {
-  /** 根目录名称与区块标题 */
+  /** Root folder name and block title */
   title?: string
-  /** 副标题 */
+  /** Subtitle */
   subtitle?: string
-  /** 初始文件列表 */
+  /** Initial files */
   files?: BrowserFile[]
-  /** 子目录列表 */
+  /** Subfolders */
   folders?: BrowserFolder[]
-  /** 默认视图模式 */
+  /** Default view mode */
   defaultView?: 'grid' | 'list'
-  /** 默认选中的文件 ID 列表 */
+  /** File IDs selected by default */
   defaultSelectedIds?: string[]
-  /** 上传文件完成时触发 */
+  /** Called when a file upload completes */
   onUpload?: (added: BrowserFile[], rawFiles: File[]) => void
-  /** 点击批量下载时触发 */
+  /** Called when bulk download is clicked */
   onDownload?: (selectedFiles: BrowserFile[]) => void
-  /** 点击批量删除时触发 */
+  /** Called when bulk delete is clicked */
   onDelete?: (deletedIds: string[]) => void
 }
 

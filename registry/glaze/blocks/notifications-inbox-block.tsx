@@ -18,43 +18,43 @@ import { useToast } from '@/components/ui/toast'
 import type { Hue } from '@/lib/tokens'
 
 export interface NoticeItem {
-  /** 通知唯一标识 */
+  /** Unique notification ID */
   id: string
-  /** 发起人或系统名称 */
+  /** Sender or system name */
   actor: string
-  /** 头像缩写 */
+  /** Avatar initials */
   initials: string
-  /** 头像色系 */
+  /** Avatar hue */
   hue: Hue
-  /** 通知正文 */
+  /** Notification body */
   title: string
-  /** 相对时间 */
+  /** Relative time */
   time: string
-  /** 是否未读 */
+  /** Whether it is unread */
   unread: boolean
-  /** 是否提及当前用户 */
+  /** Whether it mentions the current user */
   mention?: boolean
-  /** 审批状态（设置后展示行内操作或结果） */
+  /** Approval status (when set, shows inline actions or the result) */
   approval?: 'pending' | 'approved' | 'rejected'
 }
 
 export interface NotificationsInboxBlockProps
   extends Omit<React.ComponentProps<'section'>, 'title' | 'onSelect' | 'onSubmit' | 'onChange'> {
-  /** 区块标题 */
+  /** Block title */
   title?: string
-  /** 副标题 */
+  /** Subtitle */
   subtitle?: string
-  /** 初始通知列表 */
+  /** Initial notifications */
   notices?: NoticeItem[]
-  /** 默认选中的筛选标签 */
+  /** Initially selected filter tab */
   defaultTab?: 'all' | 'mention' | 'unread'
-  /** 默认免打扰开关状态 */
+  /** Initial Do Not Disturb state */
   defaultMuted?: boolean
-  /** 切换免打扰状态时触发 */
+  /** Called when Do Not Disturb is toggled */
   onMutedChange?: (muted: boolean) => void
-  /** 处理行内审批（批准或拒绝）时触发 */
+  /** Called when an inline approval is handled (approve or reject) */
   onApprove?: (id: string, decision: 'approved' | 'rejected') => void
-  /** 点击全部已读时触发 */
+  /** Called when Mark all as read is clicked */
   onReadAll?: () => void
 }
 

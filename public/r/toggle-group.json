@@ -2,8 +2,8 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "toggle-group",
   "type": "registry:ui",
-  "title": "ToggleGroup (切换按钮组)",
-  "description": "一组切换按钮，单选或多选。",
+  "title": "ToggleGroup",
+  "description": "Group of toggle buttons supporting single or multiple selection.",
   "dependencies": [
     "@base-ui/react",
     "cn"
@@ -19,7 +19,7 @@
     {
       "path": "registry/glaze/ui/toggle-group.tsx",
       "type": "registry:ui",
-      "content": "import * as React from 'react'\nimport { ToggleGroup as BaseToggleGroup } from '@base-ui/react/toggle-group'\nimport { cn } from 'cn'\nimport { Toggle, type ToggleProps } from '@/components/ui/toggle'\n\nexport interface ToggleGroupProps extends React.ComponentProps<typeof BaseToggleGroup> {\n  /** 组内按钮的默认尺寸 */\n  size?: 'sm' | 'md'\n}\n\nconst ToggleGroupSizeContext = React.createContext<'sm' | 'md' | undefined>(undefined)\n\nexport function ToggleGroup({ size, className, ...props }: ToggleGroupProps) {\n  return (\n    <ToggleGroupSizeContext.Provider value={size}>\n      <BaseToggleGroup\n        data-slot=\"toggle-group\"\n        data-size={size}\n        className={cn('inline-flex items-center gap-1 rounded-full bg-glaze-n50 p-1', className)}\n        {...props}\n      />\n    </ToggleGroupSizeContext.Provider>\n  )\n}\n\n/** 组内的一个按钮，`size` 默认取 ToggleGroup 的设置。 */\nexport function ToggleGroupItem({ size, ...props }: ToggleProps) {\n  const groupSize = React.useContext(ToggleGroupSizeContext)\n  return <Toggle data-slot=\"toggle-group-item\" size={size ?? groupSize} {...props} />\n}\n"
+      "content": "import * as React from 'react'\nimport { ToggleGroup as BaseToggleGroup } from '@base-ui/react/toggle-group'\nimport { cn } from 'cn'\nimport { Toggle, type ToggleProps } from '@/components/ui/toggle'\n\nexport interface ToggleGroupProps extends React.ComponentProps<typeof BaseToggleGroup> {\n  /** Default size of buttons in the group */\n  size?: 'sm' | 'md'\n}\n\nconst ToggleGroupSizeContext = React.createContext<'sm' | 'md' | undefined>(undefined)\n\nexport function ToggleGroup({ size, className, ...props }: ToggleGroupProps) {\n  return (\n    <ToggleGroupSizeContext.Provider value={size}>\n      <BaseToggleGroup\n        data-slot=\"toggle-group\"\n        data-size={size}\n        className={cn('inline-flex items-center gap-1 rounded-full bg-glaze-n50 p-1', className)}\n        {...props}\n      />\n    </ToggleGroupSizeContext.Provider>\n  )\n}\n\n/** A button in the group; `size` defaults to the ToggleGroup setting. */\nexport function ToggleGroupItem({ size, ...props }: ToggleProps) {\n  const groupSize = React.useContext(ToggleGroupSizeContext)\n  return <Toggle data-slot=\"toggle-group-item\" size={size ?? groupSize} {...props} />\n}\n"
     }
   ]
 }

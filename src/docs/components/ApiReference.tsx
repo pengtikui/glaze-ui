@@ -99,7 +99,9 @@ export function ApiReference({ component, locale = DEFAULT_LOCALE }: ApiReferenc
                           <span className="text-glaze-n500">—</span>
                         )}
                       </td>
-                      <td className="px-4 py-2.5 text-glaze-n700">{prop.description || '—'}</td>
+                      <td className="px-4 py-2.5 text-glaze-n700">
+                        {(locale === 'zh' && prop.descriptionZh) || prop.description || '—'}
+                      </td>
                     </tr>
                   ))}
                 </tbody>

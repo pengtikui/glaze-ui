@@ -9,29 +9,29 @@ import { Tile, type CardTileProps } from '@/components/ui/tile'
 import { alpha, glass, TILE_THEMES, type Status, type TileTone } from '@/lib/tokens'
 
 export interface ApiKeyCardProps extends CardTileProps {
-  /** 密钥名称 */
+  /** Key name */
   name: string
-  /** 密钥前缀（脱敏展示时保留） */
+  /** Key prefix (kept when masked) */
   keyPrefix: string
-  /** 完整密钥（明文展示或复制时使用） */
+  /** Full key (used when revealed or copied) */
   secretKey: string
-  /** 权限范围标签列表 */
+  /** Scope tags */
   scopes: string[]
-  /** 最近使用时间 */
+  /** Last used time */
   lastUsed: string
-  /** 密钥状态 */
+  /** Key status */
   status?: Status
-  /** 状态文案 */
+  /** Status text */
   statusLabel?: string
-  /** 是否显示完整密钥（受控） */
+  /** Whether the full key is shown (controlled) */
   revealed?: boolean
-  /** 默认是否显示完整密钥（非受控） */
+  /** Whether the full key is shown by default (uncontrolled) */
   defaultRevealed?: boolean
-  /** 密钥明文显示状态变化时触发 */
+  /** Called when key visibility changes */
   onRevealedChange?: (revealed: boolean) => void
-  /** 点击轮换密钥按钮时触发 */
+  /** Called when the rotate key button is clicked */
   onRotate?: () => void
-  /** 卡片底色 */
+  /** Card background */
   tone?: TileTone
 }
 

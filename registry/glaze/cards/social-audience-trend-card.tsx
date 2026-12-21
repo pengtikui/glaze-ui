@@ -19,11 +19,11 @@ export interface SocialAudienceTrendSeries {
 }
 
 export interface SocialAudienceTrendCardProps extends CardTileProps {
-  /** 卡片标题 */
+  /** Card title */
   title?: string
-  /** 多平台涨粉趋势数据（支持分段切换查看各平台走势） */
+  /** Multi-platform follower growth data (switch between platforms with the segmented control) */
   channels: SocialAudienceTrendSeries[]
-  /** 卡片色调 */
+  /** Card tone */
   tone?: TileTone
 }
 

@@ -2,8 +2,8 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "gantt-schedule-card",
   "type": "registry:component",
-  "title": "F7 甘特图 (GanttScheduleCard)",
-  "description": "甘特图（F7 · 尺寸 F）— 多泳道时间条 · 负责人",
+  "title": "F7 Gantt Schedule (GanttScheduleCard)",
+  "description": "Gantt Schedule (F7 · size F) — Multi-lane timeline bars · assignees",
   "dependencies": [
     "cn"
   ],

@@ -20,13 +20,13 @@ import {
 import { useTileTheme } from '@/components/ui/tile'
 
 export interface ChartContainerProps extends Omit<React.ComponentProps<'div'>, 'children'> {
-  /** 各序列的名称、颜色和单位，键是 dataKey；颜色会写成 `--color-<key>` 变量 */
+  /** Name, color and unit of each series, keyed by dataKey; colors are written as `--color-<key>` variables */
   config?: ChartConfig
-  /** 配色跟随的卡片主题，默认继承外层 Tile */
+  /** Card theme the colors follow; inherits from the enclosing Tile by default */
   tone?: TileTone
-  /** 键盘方向键（← / → / Home / End）逐点读取的数据摘要；传入后图表自动支持聚焦与 aria-live 播报 */
+  /** Data summary read point by point with arrow keys (← / → / Home / End); when passed, the chart becomes focusable and announces via aria-live */
   a11ySummary?: readonly string[]
-  /** Recharts 图表，如 `<AreaChart>`、`<BarChart>` */
+  /** Recharts chart, e.g. `<AreaChart>`, `<BarChart>` */
   children: React.ReactNode
 }
 
@@ -58,7 +58,7 @@ export interface ChartContextValue {
 export const CHART_ANIMATION_DURATION = 420
 export const CHART_ANIMATION_EASING = 'ease-out' as const
 
-/** 读取系统 `prefers-reduced-motion: reduce` 偏好（SSR 安全）。 */
+/** Reads the system `prefers-reduced-motion: reduce` preference (SSR safe). */
 export function usePrefersReducedMotion(): boolean {
   const [reduced, setReduced] = React.useState(false)
 
@@ -74,7 +74,7 @@ export function usePrefersReducedMotion(): boolean {
   return reduced
 }
 
-/** 结合 `animate` 属性与系统减动效偏好，决定 Recharts 是否开启动画。 */
+/** Combines the `animate` prop with the system reduced motion preference to decide whether Recharts animates. */
 export function useChartAnimate(animate = true): boolean {
   const reduced = usePrefersReducedMotion()
   return animate && !reduced
@@ -117,7 +117,7 @@ export function resolveSeriesColor(
   return DATAVIZ_PALETTES.categorical[index % DATAVIZ_PALETTES.categorical.length]
 }
 
-/** 图例按给定的 key 顺序排列（Recharts 默认按名称排序），不在列表里的排在最后 */
+/** Legend follows the given key order (Recharts sorts by name by default); keys not in the list go last */
 export function chartLegendOrder(keys: readonly string[]) {
   return (item: LegendPayload) => {
     let idx = keys.indexOf(String(item.dataKey ?? item.value))
@@ -141,8 +141,8 @@ export function useChart(): ChartContextValue {
 }
 
 /**
- * Recharts 会把 Tooltip / Legend 的全部 props 克隆进 content 元素。
- * 只把 DOM 认识的属性透传到根元素，避免 `coordinate`、`chartWidth` 之类落到 div 上。
+ * Recharts clones all Tooltip / Legend props into the content element.
+ * Only pass DOM-known attributes to the root so `coordinate`, `chartWidth` and the like don't land on the div.
  */
 function pickDomProps(props: Record<string, unknown>) {
   const out: Record<string, unknown> = {}
@@ -285,7 +285,7 @@ export function ChartContainer({
 
 export type ChartTooltipProps = React.ComponentProps<typeof RechartsTooltip>
 
-/** Recharts Tooltip，默认内容是 ChartTooltipContent */
+/** Recharts Tooltip; default content is ChartTooltipContent */
 export function ChartTooltip({
   isAnimationActive = false,
   wrapperStyle,
@@ -307,17 +307,17 @@ export interface ChartTooltipContentProps
   active?: boolean
   payload?: readonly TooltipPayloadEntry[]
   label?: React.ReactNode
-  /** 序列标记的样式 */
+  /** Style of the series marker */
   indicator?: 'dot' | 'line' | 'dashed'
-  /** 浮层底色：白底或深色 */
+  /** Popup background: white or dark */
   surface?: 'white' | 'ink'
-  /** 紧凑尺寸，用在迷你图上 */
+  /** Compact size, for sparklines */
   compact?: boolean
   hideLabel?: boolean
   hideIndicator?: boolean
-  /** config 没写单位时的默认单位 */
+  /** Default unit when config doesn't specify one */
   unit?: string
-  /** 从数据项里取作 config 键的字段，默认用 dataKey */
+  /** Field of the data item used as the config key; defaults to dataKey */
   nameKey?: string
   labelFormatter?: (label: React.ReactNode, payload?: readonly TooltipPayloadEntry[]) => React.ReactNode
   valueFormatter?: (value: number | string, name?: string, item?: unknown) => React.ReactNode
@@ -453,7 +453,7 @@ export function ChartTooltipContent({
 
 export type ChartLegendProps = React.ComponentProps<typeof RechartsLegend>
 
-/** Recharts Legend，默认内容是 ChartLegendContent，按 config 的顺序排列 */
+/** Recharts Legend; default content is ChartLegendContent, ordered by config */
 export function ChartLegend({
   content = <ChartLegendContent />,
   itemSorter,
@@ -476,10 +476,10 @@ export interface ChartLegendContentProps
   verticalAlign?: 'top' | 'middle' | 'bottom'
   align?: 'left' | 'center' | 'right'
   layout?: 'horizontal' | 'vertical'
-  /** 从数据项里取作 config 键的字段，默认用 dataKey */
+  /** Field of the data item used as the config key; defaults to dataKey */
   nameKey?: string
   hideIcon?: boolean
-  /** 点击图例项时回传它的 dataKey；传了图例项就是可切换的按钮 */
+  /** Called with the item's dataKey when a legend item is clicked; when passed, legend items become toggle buttons */
   onToggleKey?: (key: string) => void
 }
 
@@ -581,7 +581,7 @@ export function ChartLegendContent({
 
 export type ChartCenterProps = React.ComponentProps<'div'>
 
-/** 叠在饼图、环形图中心的内容，放在 Recharts 图表内部 */
+/** Content overlaid on the center of a pie or donut chart, placed inside the Recharts chart */
 export function ChartCenter({ className, children, ...props }: ChartCenterProps) {
   const area = usePlotArea()
   if (!area) return null
@@ -608,7 +608,7 @@ export function ChartCenter({ className, children, ...props }: ChartCenterProps)
   )
 }
 
-/** 记录被图例隐藏的序列 */
+/** Tracks series hidden via the legend */
 export function useChartHiddenKeys() {
   const [hiddenKeys, setHiddenKeys] = React.useState<ReadonlySet<string>>(() => new Set())
   const toggleKey = React.useCallback((key: string) => {

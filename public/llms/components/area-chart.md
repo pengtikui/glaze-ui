@@ -1,6 +1,6 @@
-# AreaChart (面积图)
+# AreaChart
 
-> 面积图，支持多序列和堆叠。
+> Area chart supporting multiple and stacked series.
 
 ## Installation (shadcn CLI)
 
@@ -16,22 +16,22 @@ npx shadcn@latest add @glaze/area-chart
 
 ## When to Use & Alternatives
 
-- 展示随时间变化的累计量、流量规模或堆叠构成趋势，支持事件标注线（annotations）
+- Cumulative totals, traffic volume, or stacked composition over time with optional event annotations
 
 | Alternative | When to Choose It Instead |
 | --- | --- |
-| [LineChart (折线图)](/llms/components/line-chart.md) | 多条指标线交叉频繁，填充面积会造成遮挡 |
-| [BarChart (柱状图)](/llms/components/bar-chart.md) | 强调每个离散周期的独立数值高低 |
+| [LineChart](/llms/components/line-chart.md) | Frequently crossing series where filled areas would obscure values |
+| [BarChart](/llms/components/bar-chart.md) | Comparing standalone values for each discrete period |
 
 ## Keyboard & Reduced Motion
 
 | Key | Action |
 | --- | --- |
-| `← / →` | 按数据点依次读取并播报 |
-| `Home / End` | 跳到首尾数据点 |
-| `Esc` | 清除当前读取焦点 |
+| `← / →` | Step through and announce data points |
+| `Home / End` | Jump to the first or last data point |
+| `Esc` | Clear active reading focus |
 
-- **Reduced Motion**: useChartAnimate 在系统减动效时关闭 Recharts 过渡动画
+- **Reduced Motion**: useChartAnimate disables Recharts transitions when reduced motion is enabled
 
 ## API Reference
 
@@ -54,10 +54,10 @@ Extends: `Omit<React.ComponentProps<'div'>, 'children'>`
 | `showYAxis?` | `boolean` | `false` | — |
 | `showTooltip?` | `boolean` | `true` | — |
 | `showLegend?` | `boolean` | `false` | — |
-| `interactiveLegend?` | `boolean` | `true` | 点图例显示 / 隐藏序列 |
+| `interactiveLegend?` | `boolean` | `true` | Click legend items to show / hide series |
 | `showDots?` | `boolean` | `false` | — |
 | `referenceLine?` | `{ y: number; label?: string; color?: string }` | — | — |
-| `annotations?` | `{ x: string \| number; label?: string; hue?: Hue; color?: string }[]` | — | 竖向事件标注线（如版本发布、上次访问、预测起点） |
+| `annotations?` | `{ x: string \| number; label?: string; hue?: Hue; color?: string }[]` | — | Vertical event marker lines (e.g. release, last visit, forecast start) |
 | `xAxisTicks?` | `(string \| number)[]` | — | — |
 | `xTickFormatter?` | `(value: unknown) => string` | — | — |
 | `yTickFormatter?` | `(value: unknown) => string` | — | — |
@@ -67,7 +67,7 @@ Extends: `Omit<React.ComponentProps<'div'>, 'children'>`
 | `yAxisWidth?` | `number \| 'auto'` | `'auto'` | — |
 | `margin?` | `{ top?: number; right?: number; bottom?: number; left?: number }` | — | — |
 | `animate?` | `boolean` | `true` | — |
-| `children?` | `React.ReactNode` | — | 追加到 Recharts 图表里的元素，如 ReferenceArea、自定义的 ChartTooltip |
+| `children?` | `React.ReactNode` | — | Elements appended inside the Recharts chart, e.g. ReferenceArea or a custom ChartTooltip |
 
 ### Supporting Types
 
@@ -128,11 +128,11 @@ export interface AreaChartProps extends Omit<React.ComponentProps<'div'>, 'child
   showYAxis?: boolean
   showTooltip?: boolean
   showLegend?: boolean
-  /** 点图例显示 / 隐藏序列 */
+  /** Click legend items to show / hide series */
   interactiveLegend?: boolean
   showDots?: boolean
   referenceLine?: { y: number; label?: string; color?: string }
-  /** 竖向事件标注线（如版本发布、上次访问、预测起点） */
+  /** Vertical event marker lines (e.g. release, last visit, forecast start) */
   annotations?: { x: string | number; label?: string; hue?: Hue; color?: string }[]
   xAxisTicks?: (string | number)[]
   xTickFormatter?: (value: unknown) => string
@@ -143,7 +143,7 @@ export interface AreaChartProps extends Omit<React.ComponentProps<'div'>, 'child
   yAxisWidth?: number | 'auto'
   margin?: { top?: number; right?: number; bottom?: number; left?: number }
   animate?: boolean
-  /** 追加到 Recharts 图表里的元素，如 ReferenceArea、自定义的 ChartTooltip */
+  /** Elements appended inside the Recharts chart, e.g. ReferenceArea or a custom ChartTooltip */
   children?: React.ReactNode
 }
 

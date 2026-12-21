@@ -1,6 +1,6 @@
-# SegmentedControl (分段选择)
+# SegmentedControl
 
-> 在几个选项里选一个的胶囊形切换器。
+> Pill-shaped switcher for selecting one option from a small set.
 
 ## Installation (shadcn CLI)
 
@@ -17,23 +17,23 @@ npx shadcn@latest add @glaze/segmented-control
 
 ## When to Use & Alternatives
 
-- 2–5 个互斥视图、周期或筛选条件的即时切换（如 日 / 周 / 月）
-- 作为工具栏或卡片头部的紧凑状态切换器
+- Instant switching between 2–5 mutually exclusive views, ranges, or filters (e.g. Day / Week / Month)
+- Compact mode switcher for toolbars or card headers
 
 | Alternative | When to Choose It Instead |
 | --- | --- |
-| [Tabs (标签页)](/llms/components/tabs.md) | 每个选项对应一块独立的内容面板（TabPanel） |
-| [RadioGroup (单选框组)](/llms/components/radio-group.md) | 表单内提交单选值，且选项带多行说明 |
-| [Select (下拉选择)](/llms/components/select.md) | 选项超过 5 个或文字较长，放不下横排胶囊 |
+| [Tabs](/llms/components/tabs.md) | When each option owns a dedicated content panel (TabPanel) |
+| [RadioGroup](/llms/components/radio-group.md) | Form submission choices with multi-line descriptions |
+| [Select](/llms/components/select.md) | More than 5 options or long labels that do not fit in a horizontal pill bar |
 
 ## Keyboard & Reduced Motion
 
 | Key | Action |
 | --- | --- |
-| `← / →` | 在相邻分段间移动焦点并切换 |
-| `Home / End` | 跳到首尾分段 |
+| `← / →` | Move focus and switch between adjacent segments |
+| `Home / End` | Jump to the first or last segment |
 
-- **Reduced Motion**: 系统开启减动效时自动取消过渡与脉冲动画
+- **Reduced Motion**: Automatically disables transitions and pulse animations when reduced motion is enabled
 
 ## API Reference
 
@@ -46,13 +46,13 @@ Extends: `Omit<
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
-| `options?` | `SegmentedOption<T>[]` | — | 选项数据；也可以直接把 SegmentedControlItem 写成 children |
+| `options?` | `SegmentedOption<T>[]` | — | Option data; or write SegmentedControlItem directly as children |
 | `value?` | `T` | — | — |
 | `defaultValue?` | `T` | — | — |
 | `onValueChange?` | `(value: T) => void` | — | — |
 | `size?` | `'sm' \| 'md'` | `'md'` | — |
-| `dark?` | `boolean` | `false` | 放在深色背景上 |
-| `className?` | `string` | — | 加在胶囊轨道上，可改宽度、底色、圆角 |
+| `dark?` | `boolean` | `false` | On a dark background |
+| `className?` | `string` | — | Goes on the pill track; change width, background and corner radius here |
 
 ### SegmentedControlItem
 
@@ -81,8 +81,8 @@ Inherits standard Base UI / HTML element props.
 
 | Attribute | Description |
 | --- | --- |
-| `data-active` | 当前选中的分段项 |
-| `data-disabled` | 禁用状态的分段项 |
+| `data-active` | Present on the active segment item |
+| `data-disabled` | Present when the segment item is disabled |
 
 ### CSS Variables
 
@@ -101,15 +101,15 @@ export interface SegmentedControlProps<T extends string = string>
     React.ComponentProps<typeof BaseTabs.Root>,
     'value' | 'defaultValue' | 'onValueChange' | 'className'
   > {
-  /** 选项数据；也可以直接把 SegmentedControlItem 写成 children */
+  /** Option data; or write SegmentedControlItem directly as children */
   options?: SegmentedOption<T>[]
   value?: T
   defaultValue?: T
   onValueChange?: (value: T) => void
   size?: 'sm' | 'md'
-  /** 放在深色背景上 */
+  /** On a dark background */
   dark?: boolean
-  /** 加在胶囊轨道上，可改宽度、底色、圆角 */
+  /** Goes on the pill track; change width, background and corner radius here */
   className?: string
 }
 
@@ -126,8 +126,8 @@ const SegmentedControlContext = React.createContext<{ size: 'sm' | 'md'; dark: b
 })
 
 /**
- * 分段选择。`options` 生成选项，或者在 children 里写 SegmentedControlItem。
- * 选中项下方的浮起胶囊会自动渲染（`data-slot="segmented-control-indicator"`）。
+ * Segmented control. `options` generates the items, or write SegmentedControlItem in children.
+ * The raised pill under the selected item is rendered automatically (`data-slot="segmented-control-indicator"`).
  */
 export function SegmentedControl<T extends string = string>({
   options,
@@ -199,7 +199,7 @@ export function SegmentedControlItem({
   )
 }
 
-/** 选项右侧的计数 */
+/** Count on the right of the option */
 export function SegmentedControlBadge({ className, ...props }: React.ComponentProps<'span'>) {
   return (
     <span

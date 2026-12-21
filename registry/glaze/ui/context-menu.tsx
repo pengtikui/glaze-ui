@@ -31,7 +31,7 @@ export function ContextMenu(props: React.ComponentProps<typeof BaseContextMenu.R
   return <BaseContextMenu.Root {...props} />
 }
 
-/** 右键生效的区域，默认渲染为 `div`。 */
+/** Area that responds to right-click; renders a `div` by default. */
 export function ContextMenuTrigger({
   className,
   ...props

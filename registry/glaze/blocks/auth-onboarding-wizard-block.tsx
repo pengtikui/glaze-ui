@@ -38,19 +38,19 @@ import type { Hue } from '@/lib/tokens'
 
 export interface AuthOnboardingWizardBlockProps
   extends Omit<React.ComponentProps<'section'>, 'title' | 'onSelect' | 'onSubmit' | 'onChange'> {
-  /** 区块标题 */
+  /** Block title */
   title?: string
-  /** 可选副标题（数据或状态摘要） */
+  /** Optional subtitle (data or status summary) */
   subtitle?: string
-  /** 品牌名称 */
+  /** Brand name */
   brandName?: string
-  /** 初始步骤索引（0–3） */
+  /** Initial step index (0–3) */
   defaultStep?: number
-  /** 默认预填的受邀成员列表 */
+  /** Invited members prefilled by default */
   defaultInvites?: OnboardingInvite[]
-  /** 步骤切换回调 */
+  /** Called when the step changes */
   onStepChange?: (step: number) => void
-  /** 完成全部向导并激活工作区时触发 */
+  /** Called when the wizard finishes and the workspace is activated */
   onComplete?: (payload: OnboardingCompletePayload) => void
 }
 
@@ -58,36 +58,36 @@ export type OnboardingTeamSize = '1-10' | '11-50' | '51-200' | '200+'
 export type OnboardingRole = 'admin' | 'editor' | 'viewer'
 
 export interface OnboardingInvite {
-  /** 成员唯一标识 */
+  /** Unique member ID */
   id: string
-  /** 成员姓名或简称 */
+  /** Member name or short name */
   name: string
-  /** 成员邮箱 */
+  /** Member email */
   email: string
-  /** 分配角色 */
+  /** Assigned role */
   role: OnboardingRole
-  /** 头像色系 */
+  /** Avatar hue */
   hue: Hue
 }
 
 export interface OnboardingCompletePayload {
-  /** 账号姓名 */
+  /** Account name */
   fullName: string
-  /** 注册邮箱 */
+  /** Sign-up email */
   email: string
-  /** 工作区名称 */
+  /** Workspace name */
   workspaceName: string
-  /** 团队规模 */
+  /** Team size */
   teamSize: OnboardingTeamSize
-  /** 数据存储区域 */
+  /** Data storage region */
   region: string
-  /** 受邀成员列表 */
+  /** Invited members */
   invites: OnboardingInvite[]
-  /** 激活的工作区编号 */
+  /** ID of the activated workspace */
   workspaceId: string
-  /** 是否开启两步验证 */
+  /** Whether two-step verification is enabled */
   enforceMfa: boolean
-  /** 是否导入示例项目 */
+  /** Whether sample projects are imported */
   seedSample: boolean
 }
 

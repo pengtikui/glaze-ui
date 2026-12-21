@@ -2,8 +2,8 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "members-card",
   "type": "registry:component",
-  "title": "S12 成员 (MembersCard)",
-  "description": "成员（S12 · 尺寸 S）— 人数 · 头像组 · 活跃说明",
+  "title": "S12 Team Members (MembersCard)",
+  "description": "Team Members (S12 · size S) — Headcount · avatar group · activity note",
   "dependencies": [
     "cn"
   ],

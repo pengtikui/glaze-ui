@@ -12,21 +12,21 @@ import { PRESS_CLASS } from '@/lib/motion'
 import { TILE_THEMES, alpha, glass, type Hue } from '@/lib/tokens'
 
 export interface AiVoiceCardProps extends CardTileProps {
-  /** 卡片标题 */
+  /** Card title */
   title?: string
-  /** 模型或会话标识（如 Realtime · 4o） */
+  /** Model or session label (e.g. Realtime · 4o) */
   modelLabel?: string
-  /** 实时字幕或当前回复文本 */
+  /** Live captions or current reply text */
   caption?: string
-  /** 当前语音交互状态（受控） */
+  /** Current voice state (controlled) */
   state?: AiVoiceState
-  /** 默认语音交互状态（非受控） */
+  /** Default voice state (uncontrolled) */
   defaultState?: AiVoiceState
-  /** 语音状态切换回调 */
+  /** Called when the voice state changes */
   onStateChange?: (state: AiVoiceState) => void
-  /** 通话计时文案（如 00:18） */
+  /** Call timer text (e.g. 00:18) */
   duration?: string
-  /** 声波球与音量条主题色 */
+  /** Hue of the voice orb and level bars */
   hue?: Hue
 }
 

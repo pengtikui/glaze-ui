@@ -2,8 +2,8 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "radial-goals-card",
   "type": "registry:component",
-  "title": "T13 多环目标 (RadialGoalsCard)",
-  "description": "多环目标（T13 · 尺寸 T）— 3 环径向进度 · 目标明细行",
+  "title": "T13 Radial Goals (RadialGoalsCard)",
+  "description": "Radial Goals (T13 · size T) — 3-ring radial progress · goal breakdown rows",
   "dependencies": [
     "cn"
   ],

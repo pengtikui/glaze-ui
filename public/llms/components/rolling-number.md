@@ -1,6 +1,6 @@
-# RollingNumber (滚动数字)
+# RollingNumber
 
-> 数值变化时平滑过渡的等宽数字显示。
+> Tabular numeric display that smoothly animates value transitions.
 
 ## Installation (shadcn CLI)
 
@@ -16,16 +16,16 @@ npx shadcn@latest add @glaze/rolling-number
 
 ## When to Use & Alternatives
 
-- 实时看板、价格、计数器或 KPI 数值变化时的平滑数字过渡
-- 自动按当前值推断小数位数并保持等宽不抖动
+- Smooth rolling digit transitions for live dashboards, prices, counters, and KPI values
+- Infers decimal precision automatically with tabular numerals to avoid jitter
 
 | Alternative | When to Choose It Instead |
 | --- | --- |
-| [CountBadge (数字角标)](/llms/components/count-badge.md) | 导航或标签旁的小号静态角标数 |
+| [CountBadge](/llms/components/count-badge.md) | Small static numeric badges next to nav items or tabs |
 
 ## Keyboard & Reduced Motion
 
-- **Reduced Motion**: useReducedMotion 开启时直接跳到目标数值，不做中间帧插值
+- **Reduced Motion**: Jumps directly to the target value without interpolation when useReducedMotion is active
 
 ## API Reference
 
@@ -35,19 +35,19 @@ Extends: `Omit<React.ComponentProps<'span'>, 'children' | 'prefix'>`
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
-| `value` | `number` | — | 要展示的数值，变化时平滑滚动过渡 |
-| `format?` | `Intl.NumberFormatOptions` | — | Intl.NumberFormat 格式化选项 |
-| `locale?` | `string` | `'zh-CN'` | 地区格式，默认 zh-CN |
-| `prefix?` | `React.ReactNode` | — | 数值前缀，如 ¥、+ |
-| `suffix?` | `React.ReactNode` | — | 数值后缀，如 %、ms |
-| `colorByTrend?` | `boolean` | `false` | 按涨跌方向着色（遵循红涨绿跌 TREND_HUES） |
-| `animateOnMount?` | `boolean` | `false` | 首次挂载时从 0 滚动到目标值 |
+| `value` | `number` | — | Value to display; rolls smoothly when it changes |
+| `format?` | `Intl.NumberFormatOptions` | — | Intl.NumberFormat options |
+| `locale?` | `string` | `'zh-CN'` | Locale, defaults to zh-CN |
+| `prefix?` | `React.ReactNode` | — | Value prefix, e.g. ¥, + |
+| `suffix?` | `React.ReactNode` | — | Value suffix, e.g. %, ms |
+| `colorByTrend?` | `boolean` | `false` | Colors by trend direction (red-up/green-down via TREND_HUES) |
+| `animateOnMount?` | `boolean` | `false` | Rolls from 0 to the target value on first mount |
 
 ### Data Attributes (Base UI State)
 
 | Attribute | Description |
 | --- | --- |
-| `data-trend` | 变化方向（up | down | flat） |
+| `data-trend` | Direction of change (up | down | flat) |
 
 ## Source Code
 
@@ -61,19 +61,19 @@ export type RollingNumberTrend = 'up' | 'down' | 'flat'
 
 export interface RollingNumberProps
   extends Omit<React.ComponentProps<'span'>, 'children' | 'prefix'> {
-  /** 要展示的数值，变化时平滑滚动过渡 */
+  /** Value to display; rolls smoothly when it changes */
   value: number
-  /** Intl.NumberFormat 格式化选项 */
+  /** Intl.NumberFormat options */
   format?: Intl.NumberFormatOptions
-  /** 地区格式，默认 zh-CN */
+  /** Locale, defaults to zh-CN */
   locale?: string
-  /** 数值前缀，如 ¥、+ */
+  /** Value prefix, e.g. ¥, + */
   prefix?: React.ReactNode
-  /** 数值后缀，如 %、ms */
+  /** Value suffix, e.g. %, ms */
   suffix?: React.ReactNode
-  /** 按涨跌方向着色（遵循红涨绿跌 TREND_HUES） */
+  /** Colors by trend direction (red-up/green-down via TREND_HUES) */
   colorByTrend?: boolean
-  /** 首次挂载时从 0 滚动到目标值 */
+  /** Rolls from 0 to the target value on first mount */
   animateOnMount?: boolean
 }
 

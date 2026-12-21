@@ -33,53 +33,53 @@ import { useToast } from '@/components/ui/toast'
 
 export interface AuthSecurityRecoveryBlockProps
   extends Omit<React.ComponentProps<'section'>, 'title' | 'onSelect' | 'onSubmit' | 'onChange'> {
-  /** 区块标题 */
+  /** Block title */
   title?: string
-  /** 可选副标题（账号或状态信息） */
+  /** Optional subtitle (account or status info) */
   subtitle?: string
-  /** 当前受保护的账号邮箱 */
+  /** Email of the protected account */
   accountEmail?: string
-  /** 两步验证示例校验码 */
+  /** Sample two-step verification code */
   expectedOtp?: string
-  /** 默认激活的安全标签页 */
+  /** Security tab active by default */
   defaultTab?: 'password' | 'passkeys'
-  /** 默认通行密钥列表 */
+  /** Default passkeys */
   defaultPasskeys?: SecurityPasskeyItem[]
-  /** 默认活跃设备会话列表 */
+  /** Default active device sessions */
   defaultSessions?: SecuritySessionItem[]
-  /** 验证码校验完成时触发 */
+  /** Called when the verification code check completes */
   onVerify?: (code: string, ok: boolean) => void
-  /** 单点下线指定会话时触发 */
+  /** Called when a single session is signed out */
   onRevokeSession?: (sessionId: string) => void
 }
 
 export interface SecurityPasskeyItem {
-  /** 凭证唯一标识 */
+  /** Unique credential ID */
   id: string
-  /** 设备或密钥名称 */
+  /** Device or key name */
   name: string
-  /** 平台与同步方式 */
+  /** Platform and sync method */
   platform: string
-  /** 最近使用时间 */
+  /** Last used time */
   lastUsed: string
-  /** 绑定日期 */
+  /** Date added */
   createdAt: string
 }
 
 export interface SecuritySessionItem {
-  /** 会话唯一标识 */
+  /** Unique session ID */
   id: string
-  /** 设备名称 */
+  /** Device name */
   device: string
-  /** 设备类型 */
+  /** Device type */
   deviceType: 'desktop' | 'laptop' | 'mobile'
-  /** 浏览器或客户端 */
+  /** Browser or client */
   client: string
-  /** 登录城市与 IP */
+  /** Sign-in city and IP */
   location: string
-  /** 最近活跃时间 */
+  /** Last active time */
   lastActive: string
-  /** 是否为当前会话 */
+  /** Whether this is the current session */
   current?: boolean
 }
 

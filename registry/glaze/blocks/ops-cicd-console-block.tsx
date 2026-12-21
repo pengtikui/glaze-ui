@@ -15,62 +15,62 @@ import type { Status } from '@/lib/tokens'
 
 export interface OpsCicdConsoleBlockProps
   extends Omit<React.ComponentProps<'section'>, 'title' | 'onSelect' | 'onSubmit' | 'onChange'> {
-  /** 区块标题 */
+  /** Block title */
   title?: string
-  /** 区块副标题 */
+  /** Block subtitle */
   subtitle?: string
-  /** 代码仓库名 */
+  /** Repository name */
   repo?: string
-  /** 目标分支 */
+  /** Target branch */
   branch?: string
-  /** 最近提交说明 */
+  /** Latest commit message */
   commit?: string
-  /** 初始流水线编号 */
+  /** Initial pipeline number */
   runNumber?: string
-  /** 总构建耗时 */
+  /** Total build duration */
   totalDuration?: string
-  /** 流水线各阶段及对应调试输出 */
+  /** Pipeline stages and their debug output */
   stages?: CicdStageDetail[]
-  /** 最新部署卡片数据 */
+  /** Latest deployment card data */
   deployment?: CicdDeploymentSummary
-  /** 构建指标汇总 */
+  /** Build metrics summary */
   metrics?: CicdBuildMetrics
-  /** 触发重新运行时回调 */
+  /** Called when a rerun is triggered */
   onRerun?: (runNumber: string) => void
-  /** 切换选中阶段时回调 */
+  /** Called when the selected stage changes */
   onSelectStage?: (stageId: string) => void
 }
 
 export interface CicdStageDetail extends PipelineStage {
-  /** 阶段对应的执行器或环境路径 */
+  /** Runner or environment path for the stage */
   runner: string
-  /** 右上角状态标签 */
+  /** Status tag in the top-right corner */
   badge: string
-  /** 阶段执行详情 JSON 数据 */
+  /** Stage execution details as JSON */
   payload: Record<string, unknown>
 }
 
 export interface CicdDeploymentSummary {
-  /** 部署仓库或服务名 */
+  /** Deployed repository or service name */
   repo: string
-  /** 部署分支 */
+  /** Deployed branch */
   branch: string
-  /** 提交哈希 */
+  /** Commit hash */
   commit: string
-  /** 构建耗时 */
+  /** Build duration */
   duration: string
-  /** 部署状态 */
+  /** Deployment status */
   status?: Status
-  /** 状态文案 */
+  /** Status text */
   statusLabel?: string
 }
 
 export interface CicdBuildMetrics {
-  /** 7 日构建成功率（百分比数值） */
+  /** 7-day build success rate (percentage) */
   successRate: string
-  /** 单测覆盖率（0–100） */
+  /** Unit test coverage (0–100) */
   coveragePercent: number
-  /** 覆盖率底部说明 */
+  /** Note below the coverage */
   coverageNote: string
 }
 

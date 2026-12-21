@@ -8,11 +8,11 @@ import { PRESS_CLASS } from '@/lib/motion'
 
 export interface AiClarifyingQuestionProps
   extends Omit<React.ComponentProps<'div'>, 'defaultValue'> {
-  /** 已选或已输入的答案（受控） */
+  /** Selected or typed answer (controlled) */
   value?: string
   defaultValue?: string
   onValueChange?: (answer: string) => void
-  /** 提交回答后自动折叠为摘要 */
+  /** Collapses to a summary after the answer is submitted */
   collapsible?: boolean
 }
 
@@ -175,9 +175,9 @@ export function AiClarifyingQuestionOptions({
 
 export interface AiClarifyingQuestionOptionProps
   extends Omit<React.ComponentProps<'button'>, 'value'> {
-  /** 选项值（提交时作为回答） */
+  /** Option value (submitted as the answer) */
   value: string
-  /** 快捷数字键，如 `1`、`2`、`3`、`4` */
+  /** Number shortcut key, e.g. `1`, `2`, `3`, `4` */
   shortcut?: string
   description?: React.ReactNode
 }

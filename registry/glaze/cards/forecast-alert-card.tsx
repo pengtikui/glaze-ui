@@ -12,16 +12,16 @@ export interface ForecastAlertPoint {
 
 export interface ForecastAlertCardProps extends CardTileProps {
   title: string
-  /** 当前用量摘要，如 "82.4 / 100 GB" */
+  /** Current usage summary, e.g. "82.4 / 100 GB" */
   usageText: string
-  /** 预测告警胶囊文字，如 "预计 6 天后超限" */
+  /** Forecast alert pill text, e.g. "Over limit in 6 days" */
   alertLabel: string
   status?: Status
-  /** 趋势与预测序列 */
+  /** Trend and forecast series */
   data: ForecastAlertPoint[]
-  /** 额度上限水平线 */
+  /** Quota limit line */
   limit: number
-  /** 预测起始点（与 data.label 匹配） */
+  /** Forecast start point (matches data.label) */
   todayPoint?: string
   hue?: Hue
   tone?: TileTone

@@ -1,6 +1,6 @@
-# Autocomplete (自动补全)
+# Autocomplete
 
-> 输入时给出建议的输入框。
+> Text input that shows matching suggestions as you type.
 
 ## Installation (shadcn CLI)
 
@@ -17,21 +17,21 @@ npx shadcn@latest add @glaze/autocomplete
 
 ## When to Use & Alternatives
 
-- 搜索框、邮箱地址或自定义标签，允许用户保留自己输入的任意文本
-- 下拉建议只是输入辅助，不强制限制在列表范围内
+- Search boxes, email inputs, or custom tags where users can keep any typed text
+- Dropdown suggestions assist typing without restricting the final value
 
 | Alternative | When to Choose It Instead |
 | --- | --- |
-| [Combobox (可搜索下拉)](/llms/components/combobox.md) | 必须从给定集合里选值，不允许任意文本 |
-| [Select (下拉选择)](/llms/components/select.md) | 选项少且不需要键盘打字过滤 |
+| [Combobox](/llms/components/combobox.md) | Values must come from a predefined set, disallowing arbitrary text |
+| [Select](/llms/components/select.md) | Few options where keyboard filtering is unnecessary |
 
 ## Keyboard & Reduced Motion
 
 | Key | Action |
 | --- | --- |
-| `↑ / ↓` | 在建议列表间移动 |
-| `Enter` | 采纳建议填入输入框 |
-| `Esc` | 收起建议列表 |
+| `↑ / ↓` | Move through suggestions |
+| `Enter` | Fill input with the highlighted suggestion |
+| `Esc` | Dismiss the suggestion list |
 
 ## API Reference
 
@@ -45,11 +45,11 @@ Extends: `Omit<React.ComponentProps<typeof BaseAutocomplete.Input>, 'className' 
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
-| `className?` | `string` | — | 加在输入框外壳上 |
-| `surface?` | `InputSurface` | `'soft'` | 底色：soft 放在白卡上，white 放在页面背景上 |
-| `size?` | `InputSize` | `'md'` | 高度：sm 36px，md 44px |
-| `showIcon?` | `boolean` | `true` | 左侧的搜索图标 |
-| `showClear?` | `boolean` | `false` | 有内容时右侧的清空按钮 |
+| `className?` | `string` | — | Goes on the input shell |
+| `surface?` | `InputSurface` | `'soft'` | Background: soft on white cards, white on the page background |
+| `size?` | `InputSize` | `'md'` | Height: sm 36px, md 44px |
+| `showIcon?` | `boolean` | `true` | Search icon on the left |
+| `showClear?` | `boolean` | `false` | Clear button on the right when there is input |
 
 ### AutocompleteClear
 
@@ -112,8 +112,8 @@ Inherits standard Base UI / HTML element props.
 
 | Attribute | Description |
 | --- | --- |
-| `data-popup-open` | 建议列表展开态 |
-| `data-highlighted` | 高亮建议项 |
+| `data-popup-open` | Present when the suggestion list is open |
+| `data-highlighted` | Present on the highlighted suggestion |
 
 ### CSS Variables
 
@@ -138,22 +138,22 @@ import { POPUP_SURFACE, POPUP_TRANSITION_CLASS } from '@/lib/motion'
 
 export interface AutocompleteInputProps
   extends Omit<React.ComponentProps<typeof BaseAutocomplete.Input>, 'className' | 'size'> {
-  /** 加在输入框外壳上 */
+  /** Goes on the input shell */
   className?: string
-  /** 底色：soft 放在白卡上，white 放在页面背景上 */
+  /** Background: soft on white cards, white on the page background */
   surface?: InputSurface
-  /** 高度：sm 36px，md 44px */
+  /** Height: sm 36px, md 44px */
   size?: InputSize
-  /** 左侧的搜索图标 */
+  /** Search icon on the left */
   showIcon?: boolean
-  /** 有内容时右侧的清空按钮 */
+  /** Clear button on the right when there is input */
   showClear?: boolean
 }
 
-/** 自动补全的根部件，不渲染 DOM。 */
+/** Autocomplete root; renders no DOM. */
 export const Autocomplete = BaseAutocomplete.Root
 
-/** 带搜索图标的输入框。`className` 落在外壳上，其余 props 落在 input 上。 */
+/** Input with a search icon. `className` goes on the shell, other props go on the input. */
 export function AutocompleteInput({
   className,
   surface = 'soft',
@@ -218,7 +218,7 @@ export interface AutocompleteContentProps
       'side' | 'sideOffset' | 'align' | 'alignOffset' | 'anchor'
     > {}
 
-/** 建议面板。`className` 落在面板上。 */
+/** Suggestion panel. `className` goes on the panel. */
 export function AutocompleteContent({
   side,
   sideOffset = 8,

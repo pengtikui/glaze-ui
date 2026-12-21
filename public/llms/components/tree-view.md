@@ -1,6 +1,6 @@
-# TreeView (树形视图)
+# TreeView
 
-> 支持折叠展开、缩进引导线与复选框的层级树。
+> Hierarchical tree with expand/collapse, indent guides, and checkboxes.
 
 ## Installation (shadcn CLI)
 
@@ -16,20 +16,20 @@ npx shadcn@latest add @glaze/tree-view
 
 ## When to Use & Alternatives
 
-- 文件目录、组织架构、多级分类或代码仓库结构的展开与选中
+- Browsing and selecting hierarchical structures such as file directories, org charts, nested categories, or code repos
 
 | Alternative | When to Choose It Instead |
 | --- | --- |
-| [Sidebar (侧边栏)](/llms/components/sidebar.md) | 一级或两级固定的应用侧栏导航 |
-| [JsonViewer (JSON 查看器)](/llms/components/json-viewer.md) | 展示带数据类型着色的只读 JSON 对象 |
+| [Sidebar](/llms/components/sidebar.md) | Fixed 1–2 level app navigation |
+| [JsonViewer](/llms/components/json-viewer.md) | Read-only JSON objects with value-type syntax highlighting |
 
 ## Keyboard & Reduced Motion
 
 | Key | Action |
 | --- | --- |
-| `↑ / ↓` | 在可见树节点间移动 |
-| `→ / ←` | 展开目录或收起 / 回到父节点 |
-| `Enter / Space` | 选中节点或切换展开 |
+| `↑ / ↓` | Move between visible tree nodes |
+| `→ / ←` | Expand branch, or collapse / move to parent node |
+| `Enter / Space` | Select node or toggle expansion |
 
 ## API Reference
 
@@ -39,10 +39,10 @@ Extends: `Omit<React.ComponentProps<'div'>, 'defaultValue'>`
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
-| `selectedId?` | `string` | — | 当前选中节点 ID（受控） |
+| `selectedId?` | `string` | — | Selected node ID (controlled) |
 | `defaultSelectedId?` | `string` | — | — |
 | `onSelectedChange?` | `(id: string) => void` | — | — |
-| `expandedIds?` | `string[]` | — | 展开的节点 ID 列表（受控） |
+| `expandedIds?` | `string[]` | — | Expanded node IDs (controlled) |
 | `defaultExpandedIds?` | `string[]` | `[]` | — |
 | `onExpandedChange?` | `(ids: string[]) => void` | — | — |
 
@@ -52,8 +52,8 @@ Extends: `React.ComponentProps<'div'>`
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
-| `id` | `string` | — | 节点唯一 ID |
-| `branch?` | `boolean` | `false` | 是否包含子节点（可展开/收起） |
+| `id` | `string` | — | Unique node ID |
+| `branch?` | `boolean` | `false` | Whether it has children (can expand/collapse) |
 
 ### TreeViewItemTrigger
 
@@ -61,8 +61,8 @@ Extends: `React.ComponentProps<'button'>`
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
-| `icon?` | `React.ReactNode` | — | 自定义节点图标；不传时按是否分支显示文件夹/文件图标 |
-| `hideIcon?` | `boolean` | `false` | 隐藏默认图标 |
+| `icon?` | `React.ReactNode` | — | Custom node icon; shows a folder/file icon by branch state when omitted |
+| `hideIcon?` | `boolean` | `false` | Hides the default icon |
 
 ### TreeViewItemContent
 
@@ -101,8 +101,8 @@ Inherits standard Base UI / HTML element props.
 
 | Attribute | Description |
 | --- | --- |
-| `data-open` | 分支节点已展开 |
-| `data-selected` | 当前选中节点 |
+| `data-open` | Present when a branch node is expanded |
+| `data-selected` | Present on the selected node |
 
 ### CSS Variables
 
@@ -117,11 +117,11 @@ import { cn } from 'cn'
 import { Checkbox } from '@/components/ui/checkbox'
 
 export interface TreeViewProps extends Omit<React.ComponentProps<'div'>, 'defaultValue'> {
-  /** 当前选中节点 ID（受控） */
+  /** Selected node ID (controlled) */
   selectedId?: string
   defaultSelectedId?: string
   onSelectedChange?: (id: string) => void
-  /** 展开的节点 ID 列表（受控） */
+  /** Expanded node IDs (controlled) */
   expandedIds?: string[]
   defaultExpandedIds?: string[]
   onExpandedChange?: (ids: string[]) => void
@@ -210,9 +210,9 @@ export function TreeView({
 }
 
 export interface TreeViewItemProps extends React.ComponentProps<'div'> {
-  /** 节点唯一 ID */
+  /** Unique node ID */
   id: string
-  /** 是否包含子节点（可展开/收起） */
+  /** Whether it has children (can expand/collapse) */
   branch?: boolean
 }
 
@@ -245,9 +245,9 @@ export function TreeViewItem({ id, branch = false, className, ...props }: TreeVi
 }
 
 export interface TreeViewItemTriggerProps extends React.ComponentProps<'button'> {
-  /** 自定义节点图标；不传时按是否分支显示文件夹/文件图标 */
+  /** Custom node icon; shows a folder/file icon by branch state when omitted */
   icon?: React.ReactNode
-  /** 隐藏默认图标 */
+  /** Hides the default icon */
   hideIcon?: boolean
 }
 
@@ -350,7 +350,7 @@ export function TreeViewItemContent({ className, ...props }: React.ComponentProp
 
 export interface TreeViewCheckboxProps extends React.ComponentProps<typeof Checkbox> {}
 
-/** 可放在 TreeViewItemTrigger 内的复选框，点击时不触发展开/选中冒泡。 */
+/** Checkbox for use inside TreeViewItemTrigger; clicks don't bubble up to expand/select. */
 export function TreeViewCheckbox({ onClick, ...props }: TreeViewCheckboxProps) {
   return (
     <span

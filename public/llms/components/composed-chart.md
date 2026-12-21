@@ -1,6 +1,6 @@
-# ComposedChart (组合图)
+# ComposedChart
 
-> 柱、线、面积混合的图表，支持双 Y 轴。
+> Mixed bar, line, and area chart with dual Y-axis support.
 
 ## Installation (shadcn CLI)
 
@@ -16,22 +16,22 @@ npx shadcn@latest add @glaze/composed-chart
 
 ## When to Use & Alternatives
 
-- 同图展示量级或类型不同的混合指标（如柱状营收 + 折线毛利率双轴）
+- Combining mixed series types or dual-axis scales in one chart (e.g. revenue bars + margin line)
 
 | Alternative | When to Choose It Instead |
 | --- | --- |
-| [BarChart (柱状图)](/llms/components/bar-chart.md) | 所有系列量纲一致，纯柱状更清晰 |
-| [LineChart (折线图)](/llms/components/line-chart.md) | 所有系列均为同量纲趋势线 |
+| [BarChart](/llms/components/bar-chart.md) | All series share the same unit and bar representation |
+| [LineChart](/llms/components/line-chart.md) | All series share the same unit as trend lines |
 
 ## Keyboard & Reduced Motion
 
 | Key | Action |
 | --- | --- |
-| `← / →` | 按数据点依次读取并播报 |
-| `Home / End` | 跳到首尾数据点 |
-| `Esc` | 清除当前读取焦点 |
+| `← / →` | Step through and announce data points |
+| `Home / End` | Jump to the first or last data point |
+| `Esc` | Clear active reading focus |
 
-- **Reduced Motion**: useChartAnimate 在系统减动效时关闭 Recharts 过渡动画
+- **Reduced Motion**: useChartAnimate disables Recharts transitions when reduced motion is enabled
 
 ## API Reference
 
@@ -52,7 +52,7 @@ Extends: `Omit<React.ComponentProps<'div'>, 'children'>`
 | `showYAxis?` | `boolean` | `true` | — |
 | `showTooltip?` | `boolean` | `true` | — |
 | `showLegend?` | `boolean` | `true` | — |
-| `interactiveLegend?` | `boolean` | `true` | 点图例显示 / 隐藏序列 |
+| `interactiveLegend?` | `boolean` | `true` | Click legend items to show / hide series |
 | `xTickFormatter?` | `(value: unknown) => string` | — | — |
 | `leftYTickFormatter?` | `(value: unknown) => string` | — | — |
 | `rightYTickFormatter?` | `(value: unknown) => string` | — | — |
@@ -60,7 +60,7 @@ Extends: `Omit<React.ComponentProps<'div'>, 'children'>`
 | `leftYAxisWidth?` | `number \| 'auto'` | `'auto'` | — |
 | `rightYAxisWidth?` | `number \| 'auto'` | `'auto'` | — |
 | `animate?` | `boolean` | `true` | — |
-| `children?` | `React.ReactNode` | — | 追加到 Recharts 图表里的元素，如 ReferenceArea、自定义的 ChartTooltip |
+| `children?` | `React.ReactNode` | — | Elements appended inside the Recharts chart, e.g. ReferenceArea or a custom ChartTooltip |
 
 ### Supporting Types
 
@@ -124,7 +124,7 @@ export interface ComposedChartProps extends Omit<React.ComponentProps<'div'>, 'c
   showYAxis?: boolean
   showTooltip?: boolean
   showLegend?: boolean
-  /** 点图例显示 / 隐藏序列 */
+  /** Click legend items to show / hide series */
   interactiveLegend?: boolean
   xTickFormatter?: (value: unknown) => string
   leftYTickFormatter?: (value: unknown) => string
@@ -133,7 +133,7 @@ export interface ComposedChartProps extends Omit<React.ComponentProps<'div'>, 'c
   leftYAxisWidth?: number | 'auto'
   rightYAxisWidth?: number | 'auto'
   animate?: boolean
-  /** 追加到 Recharts 图表里的元素，如 ReferenceArea、自定义的 ChartTooltip */
+  /** Elements appended inside the Recharts chart, e.g. ReferenceArea or a custom ChartTooltip */
   children?: React.ReactNode
 }
 

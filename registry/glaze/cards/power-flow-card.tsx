@@ -7,15 +7,15 @@ import { alpha, HUE_PALETTES, TILE_THEMES, type Hue, type TileTone } from '@/lib
 
 export interface PowerFlowCardProps extends CardTileProps {
   title?: string
-  /** 光伏发电功率（kW） */
+  /** Solar output (kW) */
   solarKw: number
-  /** 储能功率（kW）：正数充电，负数放电 */
+  /** Battery power (kW): positive is charging, negative is discharging */
   batteryKw: number
-  /** 储能电量百分比 */
+  /** Battery charge percentage */
   batteryPct?: number
-  /** 电网功率（kW）：正数取电，负数并网售电 */
+  /** Grid power (kW): positive is drawing, negative is exporting */
   gridKw: number
-  /** 家庭负载功率（kW） */
+  /** Home load (kW) */
   homeKw: number
   tone?: TileTone
 }
@@ -151,13 +151,13 @@ export function PowerFlowCard({
           viewBox={`0 0 ${box.w} ${box.h}`}
           className="pointer-events-none absolute inset-0 h-full w-full"
         >
-          {/* 光伏 → 家庭负载 */}
+          {/* Solar → home load */}
           <FlowDot from={[cellW, topY]} to={[box.w - cellW, topY]} kw={solarKw} hue="peach" reduced={reduced} />
-          {/* 光伏 ↔ 储能 */}
+          {/* Solar ↔ battery */}
           <FlowDot from={[leftX, cellH]} to={[leftX, box.h - cellH]} kw={batteryKw} hue="mint" reduced={reduced} />
-          {/* 电网 ↔ 家庭负载 */}
+          {/* Grid ↔ home load */}
           <FlowDot from={[rightX, box.h - cellH]} to={[rightX, cellH]} kw={gridKw} hue="sky" reduced={reduced} />
-          {/* 储能放电 → 家庭负载 */}
+          {/* Battery discharge → home load */}
           <FlowDot
             from={[cellW, box.h - cellH]}
             to={[box.w - cellW, cellH]}

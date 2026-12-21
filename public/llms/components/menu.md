@@ -1,6 +1,6 @@
-# Menu (下拉菜单)
+# Menu
 
-> 点击按钮弹出的菜单。
+> Dropdown menu triggered by a button.
 
 ## Installation (shadcn CLI)
 
@@ -17,25 +17,25 @@ npx shadcn@latest add @glaze/menu
 
 ## When to Use & Alternatives
 
-- 点击按钮展开一组操作命令（编辑、复制、导出、删除）或子菜单
-- 菜单项触发动作或勾选设置，不充当表单取值控件
+- Button-triggered dropdown of actions (edit, duplicate, export, delete) and submenus
+- Items run commands or toggle settings rather than acting as a form value picker
 
 | Alternative | When to Choose It Instead |
 | --- | --- |
-| [Select (下拉选择)](/llms/components/select.md) | 需要选定一个值并回显在触发按钮上 |
-| [ContextMenu (右键菜单)](/llms/components/context-menu.md) | 在画布、行或卡片上右键唤起操作菜单 |
-| [Popover (气泡卡片)](/llms/components/popover.md) | 弹层内放表单、滑块或自定义图文内容而非纯命令列表 |
+| [Select](/llms/components/select.md) | Picking a value and displaying it on the trigger button |
+| [ContextMenu](/llms/components/context-menu.md) | Right-click menu on canvas items, rows, or cards |
+| [Popover](/llms/components/popover.md) | Floating panel containing forms, sliders, or custom rich content |
 
 ## Keyboard & Reduced Motion
 
 | Key | Action |
 | --- | --- |
-| `Enter / Space / ↓` | 打开菜单 |
-| `↑ / ↓` | 在菜单项间移动 |
-| `→ / ←` | 展开或收起子菜单 |
-| `Esc` | 关闭菜单并归还焦点 |
+| `Enter / Space / ↓` | Open the menu |
+| `↑ / ↓` | Move between menu items |
+| `→ / ←` | Open or close a submenu |
+| `Esc` | Close menu and restore focus |
 
-- **Reduced Motion**: 系统开启减动效时自动取消过渡与脉冲动画
+- **Reduced Motion**: Automatically disables transitions and pulse animations when reduced motion is enabled
 
 ## API Reference
 
@@ -80,7 +80,7 @@ Extends: `React.ComponentProps<typeof BaseMenu.Item>`
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
-| `variant?` | `'default' \| 'danger'` | `'default'` | `danger` 用于删除等危险操作 |
+| `variant?` | `'default' \| 'danger'` | `'default'` | `danger` for destructive actions such as delete |
 
 ### MenuLinkItem
 
@@ -161,11 +161,11 @@ Inherits standard Base UI / HTML element props.
 
 | Attribute | Description |
 | --- | --- |
-| `data-popup-open` | 菜单展开态 |
-| `data-highlighted` | 当前焦点菜单项 |
-| `data-variant` | 菜单项变体（default | danger） |
-| `data-starting-style` | 浮层进场帧 |
-| `data-ending-style` | 浮层退场帧 |
+| `data-popup-open` | Present when the menu is open |
+| `data-highlighted` | Present on the focused menu item |
+| `data-variant` | Menu item variant (default | danger) |
+| `data-starting-style` | Present on the enter animation frame |
+| `data-ending-style` | Present on the exit animation frame |
 
 ### CSS Variables
 
@@ -199,7 +199,7 @@ export interface MenuContentProps
     > {}
 
 export interface MenuItemProps extends React.ComponentProps<typeof BaseMenu.Item> {
-  /** `danger` 用于删除等危险操作 */
+  /** `danger` for destructive actions such as delete */
   variant?: 'default' | 'danger'
 }
 
@@ -227,7 +227,7 @@ export function MenuPortal(props: React.ComponentProps<typeof BaseMenu.Portal>) 
   return <BaseMenu.Portal data-slot="menu-portal" {...props} />
 }
 
-/** 菜单面板，定位参数（`side`、`align`、`sideOffset`……）直接写在这里。 */
+/** Menu panel; positioning props (`side`, `align`, `sideOffset`, ...) go here directly. */
 export function MenuContent({
   className,
   side = 'bottom',

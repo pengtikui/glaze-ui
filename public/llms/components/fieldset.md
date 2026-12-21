@@ -1,6 +1,6 @@
-# FieldSet (表单分组)
+# FieldSet
 
-> 带标题的一组表单字段。
+> Grouped form fields with a shared legend.
 
 ## Installation (shadcn CLI)
 
@@ -33,7 +33,7 @@ Inherits standard Base UI / HTML element props.
 
 | Attribute | Description |
 | --- | --- |
-| `data-disabled` | 整组禁用态 |
+| `data-disabled` | Present when the fieldset is disabled |
 
 ### CSS Variables
 

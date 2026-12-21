@@ -2,7 +2,7 @@ import * as React from 'react'
 import { RadioGroup as BaseRadioGroup } from '@base-ui/react/radio-group'
 import { cn } from 'cn'
 
-/** 单选框组，里面放 Radio。 */
+/** Radio group containing Radios. */
 export function RadioGroup({
   className,
   ...props

@@ -5,18 +5,18 @@ import { alpha, HUE_PALETTES, type Hue, type TileTone } from '@/lib/tokens'
 
 export interface BulletItem {
   label: string
-  /** 当前实际值 */
+  /** Current actual value */
   value: number
-  /** 目标基准值（渲染竖向刻度线） */
+  /** Target value (rendered as a vertical tick) */
   target?: number
-  /** 量程上限，默认取 max(ranges, value, target) */
+  /** Scale maximum, defaults to max(ranges, value, target) */
   max?: number
-  /** 三段背景区间阈值 [低, 中, 高]，如 [60, 85, 100] */
+  /** Thresholds of the three background bands [low, mid, high], e.g. [60, 85, 100] */
   ranges?: readonly [number, number, number]
-  /** 单位或后缀，如 "%" / "ms" */
+  /** Unit or suffix, e.g. "%" / "ms" */
   unit?: string
   hue?: Hue
-  /** 副标题或补充说明 */
+  /** Subtitle or extra note */
   subtitle?: string
 }
 
@@ -77,7 +77,7 @@ export function BulletChart({
             </div>
 
             <div className="relative h-5 w-full overflow-hidden rounded-full p-[3px]">
-              {/* 三档背景区间 */}
+              {/* Three background bands */}
               <span
                 aria-hidden="true"
                 className="pointer-events-none absolute inset-y-0 left-0"
@@ -103,7 +103,7 @@ export function BulletChart({
                 }}
               />
 
-              {/* 四周对称内边距的进度轨，保证上下左右留白完全一致 */}
+              {/* Progress track with equal padding on all sides */}
               <div className="relative h-full w-full">
                 <span
                   className="block h-full rounded-full transition-[width] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)]"
@@ -113,7 +113,7 @@ export function BulletChart({
                   }}
                 />
 
-                {/* 目标基准刻度线 */}
+                {/* Target tick */}
                 {item.target !== undefined && (
                   <span
                     aria-hidden="true"

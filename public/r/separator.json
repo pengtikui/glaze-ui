@@ -2,8 +2,8 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "separator",
   "type": "registry:ui",
-  "title": "Separator (分隔线)",
-  "description": "水平或垂直分隔线。",
+  "title": "Separator",
+  "description": "Horizontal or vertical dividing line.",
   "dependencies": [
     "@base-ui/react",
     "cn"

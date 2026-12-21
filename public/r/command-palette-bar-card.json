@@ -2,8 +2,8 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "command-palette-bar-card",
   "type": "registry:component",
-  "title": "F10 命令栏 (CommandPaletteBarCard)",
-  "description": "命令栏（F10 · 尺寸 F）— 深色命令输入 · ⌘K 弹窗",
+  "title": "F10 Command Bar (CommandPaletteBarCard)",
+  "description": "Command Bar (F10 · size F) — Dark command trigger bar · ⌘K palette dialog",
   "dependencies": [
     "@phosphor-icons/react",
     "cn"

@@ -1,6 +1,6 @@
-# Rating (星级评分)
+# Rating
 
-> 支持整星、半星、只读与键盘调节的评分控件。
+> Star rating control supporting full stars, half stars, read-only mode, and keyboard navigation.
 
 ## Installation (shadcn CLI)
 
@@ -16,19 +16,19 @@ npx shadcn@latest add @glaze/rating
 
 ## When to Use & Alternatives
 
-- 评价、满意度或优先级打分（支持半星与只读展示）
+- Reviews, satisfaction, or priority scoring with half-star and read-only support
 
 | Alternative | When to Choose It Instead |
 | --- | --- |
-| [Slider (滑块)](/llms/components/slider.md) | 连续数值或大刻度打分（如 0–100） |
-| [RadioGroup (单选框组)](/llms/components/radio-group.md) | 每个档位需要独立文字标签 |
+| [Slider](/llms/components/slider.md) | Continuous values or fine-grained scales (e.g. 0–100) |
+| [RadioGroup](/llms/components/radio-group.md) | When each level needs an explicit text label |
 
 ## Keyboard & Reduced Motion
 
 | Key | Action |
 | --- | --- |
-| `← / →` | 增减星级分数 |
-| `Home / End` | 跳到最低 / 最高分 |
+| `← / →` | Increase or decrease star rating |
+| `Home / End` | Jump to lowest or highest score |
 
 ## API Reference
 
@@ -38,22 +38,22 @@ Extends: `Omit<React.ComponentProps<'div'>, 'defaultValue' | 'onChange'>`
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
-| `value?` | `number` | — | 当前分值（受控） |
-| `defaultValue?` | `number` | `0` | 默认分值（非受控） |
-| `onValueChange?` | `(value: number) => void` | — | 分值变化回调 |
-| `max?` | `number` | `5` | 总星数 |
-| `allowHalf?` | `boolean` | `false` | 允许多选半星（0.5 步长） |
-| `readOnly?` | `boolean` | `false` | 只读展示模式 |
-| `disabled?` | `boolean` | `false` | 禁用交互 |
-| `hue?` | `Hue` | `'lemon'` | 星标颜色 |
+| `value?` | `number` | — | Current score (controlled) |
+| `defaultValue?` | `number` | `0` | Default score (uncontrolled) |
+| `onValueChange?` | `(value: number) => void` | — | Called when the score changes |
+| `max?` | `number` | `5` | Total number of stars |
+| `allowHalf?` | `boolean` | `false` | Allows half stars (0.5 step) |
+| `readOnly?` | `boolean` | `false` | Read-only display mode |
+| `disabled?` | `boolean` | `false` | Disables interaction |
+| `hue?` | `Hue` | `'lemon'` | Star color |
 | `size?` | `RatingSize` | `'md'` | — |
 
 ### Data Attributes (Base UI State)
 
 | Attribute | Description |
 | --- | --- |
-| `data-readonly` | 只读展示模式 |
-| `data-disabled` | 禁用状态 |
+| `data-readonly` | Present in read-only display mode |
+| `data-disabled` | Present when disabled |
 
 ## Source Code
 
@@ -67,21 +67,21 @@ import { HUE_PALETTES, type Hue } from '@/lib/tokens'
 export type RatingSize = 'sm' | 'md' | 'lg'
 
 export interface RatingProps extends Omit<React.ComponentProps<'div'>, 'defaultValue' | 'onChange'> {
-  /** 当前分值（受控） */
+  /** Current score (controlled) */
   value?: number
-  /** 默认分值（非受控） */
+  /** Default score (uncontrolled) */
   defaultValue?: number
-  /** 分值变化回调 */
+  /** Called when the score changes */
   onValueChange?: (value: number) => void
-  /** 总星数 */
+  /** Total number of stars */
   max?: number
-  /** 允许多选半星（0.5 步长） */
+  /** Allows half stars (0.5 step) */
   allowHalf?: boolean
-  /** 只读展示模式 */
+  /** Read-only display mode */
   readOnly?: boolean
-  /** 禁用交互 */
+  /** Disables interaction */
   disabled?: boolean
-  /** 星标颜色 */
+  /** Star color */
   hue?: Hue
   size?: RatingSize
 }

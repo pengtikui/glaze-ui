@@ -9,17 +9,17 @@ import { Tile, type CardTileProps } from '@/components/ui/tile'
 import { TILE_THEMES, alpha, glass } from '@/lib/tokens'
 
 export interface SankeyFlowCardProps extends CardTileProps {
-  /** 卡片标题 */
+  /** Card title */
   title: string
-  /** 副标题（统计周期或口径） */
+  /** Subtitle (period or metric definition) */
   subtitle?: string
-  /** 右上角总量摘要标签 */
+  /** Total summary tag in the top-right corner */
   totalLabel?: string
-  /** 桑基图节点列表 */
+  /** Sankey nodes */
   nodes: readonly SankeyNodeData[]
-  /** 桑基图流向连线列表 */
+  /** Sankey links */
   links: readonly SankeyLinkData[]
-  /** 节点与提示框数值格式化 */
+  /** Value formatter for nodes and tooltips */
   valueFormatter?: (value: number | string, name?: string) => React.ReactNode
 }
 

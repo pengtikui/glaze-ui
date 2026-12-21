@@ -6,19 +6,19 @@ import { PRESS_CLASS } from '@/lib/motion'
 import { alpha, TILE_THEMES, type TileTone, glass } from '@/lib/tokens'
 
 export interface TemperatureCardProps extends CardTileProps {
-  /** 房间或设备名称 */
+  /** Room or device name */
   room: string
-  /** 受控目标温度 */
+  /** Target temperature (controlled) */
   value?: number
-  /** 默认目标温度 */
+  /** Default target temperature */
   defaultValue?: number
-  /** 最低温度 */
+  /** Minimum temperature */
   min?: number
-  /** 最高温度 */
+  /** Maximum temperature */
   max?: number
-  /** 温度变更回调 */
+  /** Called when the temperature changes */
   onValueChange?: (temp: number) => void
-  /** 运行模式文案，如 `制冷`、`制热` */
+  /** Mode text, e.g. cooling, heating */
   mode?: string
 }
 

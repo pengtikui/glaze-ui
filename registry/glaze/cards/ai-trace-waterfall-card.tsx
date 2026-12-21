@@ -14,40 +14,40 @@ import { Tile, type CardTileProps } from '@/components/ui/tile'
 import { TILE_THEMES, glass } from '@/lib/tokens'
 
 export interface AiTraceWaterfallCardProps extends CardTileProps {
-  /** 卡片标题 */
+  /** Card title */
   title: string
-  /** 本次运行总时长标尺（毫秒） */
+  /** Total run duration scale (ms) */
   totalMs: number
-  /** 执行跨度列表 */
+  /** Execution spans */
   spans: AiTraceSpanItem[]
-  /** 当前选中的跨度 ID（受控） */
+  /** Selected span ID (controlled) */
   selectedId?: string
-  /** 默认选中的跨度 ID（非受控） */
+  /** Default selected span ID (uncontrolled) */
   defaultSelectedId?: string
-  /** 选中跨度回调 */
+  /** Called when a span is selected */
   onSelectSpan?: (id: string) => void
 }
 
 export interface AiTraceSpanItem {
-  /** 跨度唯一标识 */
+  /** Unique span ID */
   id: string
-  /** 跨度名称 */
+  /** Span name */
   label: string
-  /** 跨度类型 */
+  /** Span type */
   kind?: AiTraceSpanKind
-  /** 嵌套层级（0 为顶层） */
+  /** Nesting depth (0 is top level) */
   depth?: number
-  /** 起始偏移（毫秒） */
+  /** Start offset (ms) */
   startMs: number
-  /** 持续耗时（毫秒） */
+  /** Duration (ms) */
   durationMs: number
-  /** 前置未追踪等待间隙（毫秒） */
+  /** Untraced wait gap before the span (ms) */
   gapBeforeMs?: number
-  /** 执行状态 */
+  /** Execution status */
   status?: AiTraceSpanStatus
-  /** 右侧附加指标（如 Token 或费用） */
+  /** Extra metric on the right (e.g. tokens or cost) */
   meta?: string
-  /** 选中后在底部详情栏展示的说明 */
+  /** Description shown in the bottom detail bar when selected */
   detail?: string
 }
 
