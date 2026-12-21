@@ -11,7 +11,7 @@ interactiveWidget: foundations-colors
 
 - 颜色全部用 Token 类（`bg-glaze-*`、`text-glaze-*`、`border-glaze-*`）或 `var(--glaze-*)`。
 - 不要写死 `#Hex`、`bg-white`、`text-white` 或 `bg-white/60`，否则暗色模式不会切换。
-- 一个页面只用一个主色，其余颜色留给状态和分类。
+- 控件与交互强调色全站统一读 `accent`；多色卡片按 `BENTO_PALETTES` 三档色彩模式组合，不随意堆叠彩虹色。
 
 ## 强调色
 
@@ -65,18 +65,24 @@ interactiveWidget: foundations-colors
 
 `100` 底配 `700` 或 `900` 字在浅色与暗色下对比度都成立。实色 `500` 底上的字用 `text-glaze-on-accent`，两种模式都是白色。
 
-## 卡片配色
+## 卡片配色与多色配方
 
 `<Tile>` 有 15 种 `tone`：`white`、`accent`、9 种柔彩色和 4 种深色（`ink`、`sky-dark`、`lilac-dark`、`aqua-dark`）。
 
-页面按 **70% 白卡 · 20% 强调色卡 · 10% 深色卡** 分配：
+根据产品气质选择三档色彩模式之一，并直接复用 `@/lib/tokens` 中导出的 6 套官方配方（`BENTO_PALETTES`）：
 
-- 常规信息放 `tone="white"`。
-- 重点指标放 `tone="accent"`。
-- 深色卡一页最多放一到两张。
-- 其他柔彩色只用于状态和需要区分的类别（标签、日历日程），不用来给每张卡片换底色。
+| 色彩模式 | 白卡占比 | 配方（`BENTO_PALETTES`） | 柔彩组合 + 深色锚点 | 适用场景 |
+| --- | --- | --- | --- | --- |
+| **克制单色（`restrained`）** | ~70% | `monochrome-pro` | 仅 `accent` + `ink`（≤2 张） | 金融交易、企业后台、运维监控、系统设置 |
+| **邻近多色（`harmonious`）** | ~55% | `mineral-cool`、`glaze-studio` | 2–3 种邻近柔彩 + 同色系 `*-dark`（1 张） | AI 工作台、研发协作、数据分析、效率工具 |
+| **多彩 Bento（`expressive`）** | ~35–45% | `botanical`、`warm-editorial`、`pastel-bento` | 4–5 种协调柔彩 + `ink` / `aqua-dark`（1–2 张） | 个人看板、智能家居、创作者主页、产品展示页 |
 
-柔彩卡片里的半透明白块用 `glaze-glass-60` 或 `glass(0.6)`，不要写 `bg-white/60`。
+四条组合原则保证多色卡片高级且不杂乱：
+
+- **面积反比**：表格、表单、长列表与复杂图表等大卡（`L`、`T`、`F`）固定用 `tone="white"`；柔彩主要落在 `S` / `W` 重点卡上。
+- **不相邻同色**：4 列栅格中避免两张相同柔彩紧邻；深色卡每页最多 1–2 张且彼此错开。
+- **留白底线**：即使在 `expressive` 多彩模式下，白卡占比也不低于 35%。
+- **彩卡内降噪**：柔彩卡片里的半透明白块用 `glaze-glass-60` 或 `glass(0.6)`（不要写 `bg-white/60`），内部不再堆叠无关的饱和色标签；金融与运维页避免把 `coral` / `mint` 当作纯装饰底色。
 
 ## 中性色
 
@@ -124,6 +130,8 @@ interactiveWidget: foundations-colors
 import {
   HUE_PALETTES,
   TILE_THEMES,
+  BENTO_PALETTES,
+  pickBentoTone,
   SEMANTIC_TOKENS,
   TREND_HUES,
   DATAVIZ_PALETTES,

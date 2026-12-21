@@ -34,6 +34,7 @@ const ROOT = path.resolve(new URL('..', import.meta.url).pathname)
 const REG_ROOT = path.join(ROOT, 'registry/glaze')
 const PUBLIC_R_DIR = path.join(ROOT, 'public/r')
 const PUBLIC_LLMS_DIR = path.join(ROOT, 'public/llms')
+const SKILL_REFS_DIR = path.join(ROOT, 'skills/glaze-ui/references')
 const GENERATED_DIR = path.join(ROOT, 'src/docs/generated')
 
 // Chinese prop descriptions for the zh docs pages, keyed by the English JSDoc text.
@@ -1236,11 +1237,12 @@ const foundationsMd = `# Glaze Design Foundations & Strict Rules for AI Agents
 - Single-line controls are \`40px\` tall (\`h-10\`), small ones \`32px\` (\`h-8\`). Fields use \`PILL_CONTROL\` + \`CONTROL_SOFT\` / \`CONTROL_WHITE\` from \`@/lib/motion\`: borderless by default, with an accent focus ring.
 - Cards size to their content. When a short card sits beside a tall one, give it more content or change its grid span; do not let \`justify-between\` push content to the top and bottom with a hole in the middle.
 
-## Four-Layer Architecture
-1. **UI Components** (\`@/components/ui/*\`): ${COMPONENTS_CATALOG.length} atomic Base UI, primitive, chart, AI, and topology components.
-2. **Cards** (\`@/components/cards/*\`, URL \`/cards\`): ${cardsApiList.length} specialized Bento tile components across S/W/T/L/F sizes.
-3. **Blocks** (\`@/components/blocks/*\`, URL \`/blocks\`): ${blocksApiList.length} reusable multi-component business modules (Auth, KPI Overview, CRUD Data Management, Pricing, Calendar Booking, AI Workbench, etc.).
-4. **Pages** (\`@/components/pages/*\`, URL \`/pages\`): ${pagesApiList.length} full end-to-end application pages previewable standalone at \`/view/pages/<slug>\`.
+## Four-Layer Architecture & Top-Down Lookup Protocol
+Before writing any custom UI, check existing Glaze assets in **top-down order** using [the compact catalog](/llms/catalog-compact.md):
+1. **Pages** (\`@/components/pages/*\`, URL \`/pages\`): ${pagesApiList.length} full end-to-end application pages previewable standalone at \`/view/pages/<slug>\`. Check first for full-screen reference structure and palette usage.
+2. **Blocks** (\`@/components/blocks/*\`, URL \`/blocks\`): ${blocksApiList.length} reusable multi-component business modules (Auth, KPI Overview, CRUD Data Management, Pricing, Calendar Booking, AI Workbench, Approvals, API Keys, etc.). Install a Block whenever a section matches a business workflow.
+3. **Cards** (\`@/components/cards/*\`, URL \`/cards\`): ${cardsApiList.length} specialized Bento tile components across S/W/T/L/F sizes. Never hand-roll a card that already exists (e.g., KPI metric, sparkline, progress ring, weather, order tracking, API key, poll, approval request, countdown).
+4. **UI Components** (\`@/components/ui/*\`): ${COMPONENTS_CATALOG.length} atomic Base UI, primitive, chart, AI, and topology components. Compose \`<Tile>\` + UI components only when no Block or Card covers the requirement.
 
 ## Typography
 - Default font stacks (all SIL OFL): \`--font-display\` and \`--font-sans\` pair \`IBM Plex Sans\` with \`Noto Sans SC\` (falling back to native OS fonts when webfonts are not loaded); \`--font-mono\` pairs \`IBM Plex Mono\` with CJK sans-serif fallbacks so inline Chinese comments never drop to Songti/serif.
@@ -1259,7 +1261,11 @@ const foundationsMd = `# Glaze Design Foundations & Strict Rules for AI Agents
 - **Setting the brand color**: \`accent\` points at periwinkle by default. Put \`glaze-accent-<hue>\` (one of the 9 hues) on \`<html>\` or any container, or assign \`--glaze-accent-50 … --glaze-accent-900\` yourself for a custom brand scale. App-wide accents go on \`<html>\` so portalled overlays follow.
 - **9 Pastel Hue Families** (\`PastelHue\`): \`sky\`, \`mint\`, \`peach\`, \`lilac\`, \`rose\`, \`lemon\`, \`aqua\`, \`periwinkle\`, \`coral\` — each with 6 shades: \`50, 100, 300, 500, 700, 900\`. \`Hue\` = \`PastelHue | 'accent'\`.
 - **15 Tile Tones** (\`TileTone\`): \`white\`, \`accent\`, 9 pastel hues, and 4 deep tones (\`sky-dark\`, \`lilac-dark\`, \`aqua-dark\`, \`ink\`).
-- **One main color per screen**: build pages from \`tone="white"\` (about 70%), \`tone="accent"\` (about 20%) and at most one or two deep tiles. The other pastel hues are for status (\`SEMANTIC_TOKENS\`, \`TREND_HUES\`) and for categories a reader must tell apart (tags, calendar categories) — not for giving each card its own background.
+- **3 Bento Color Modes & Curated Palettes** (\`BENTO_PALETTES\` in \`@/lib/tokens\`, full guide in [/llms/color-recipes.md](/llms/color-recipes.md)):
+  - **Restrained** (\`monochrome-pro\`): ~70% \`white\`, ~20% \`accent\`, ≤2 deep anchors — for finance terminals, enterprise admin, cloud ops, and settings.
+  - **Harmonious** (\`mineral-cool\`, \`glaze-studio\`): ~55% \`white\`, 2–3 analogous pastel hues, 1 matching deep anchor — for AI studios, engineering workspaces, and analytics.
+  - **Expressive** (\`botanical\`, \`warm-editorial\`, \`pastel-bento\`): ~35–40% \`white\`, 4–5 coordinated pastel hues, 1–2 deep anchors — for personal OS, smart home, creator hubs, and Bento showcases.
+  - Keep dense cards (tables, forms, long lists, complex charts, \`L\`/\`F\` tiles) on \`tone="white"\`; assign pastel tones to \`S\`/\`W\` highlight tiles; avoid adjacent identical pastel tones or adjacent deep tiles.
 - **Charts**: series default to \`DATAVIZ_PALETTES.series\` (accent, deep accent, neutral, light accent; other hues only from the fifth series). Pass \`DATAVIZ_PALETTES.categorical\` only for unrelated categories.
 - **Status tags** (\`StatusPill\`, \`HueTag\`): at most one per card, only where the status needs attention. Write deltas (\`+18.4%\`) as colored text without a pill.
 - **5 Semantic Statuses** (\`Status\`): \`normal\` (mint), \`warning\` (peach), \`error\` (coral), \`info\` (sky), \`disabled\` (neutral).
@@ -1373,11 +1379,62 @@ fs.writeFileSync(
   'utf8',
 )
 
-// Write selection-guide.md (Decision matrices + accessibility runtime contract)
+// Write selection-guide.md (Top-down routing + anti-reinvent + decision matrices + accessibility runtime contract)
 const selectionGuideLines = [
   '# Glaze Component Selection Guide & Keyboard Contract',
   '',
-  '> Quick decision tables for choosing between similar Glaze components, plus runtime keyboard and reduced-motion guarantees.',
+  '> Top-down asset routing (Pages -> Blocks -> Cards -> UI), anti-reinvention checklist, decision tables for similar components, and runtime keyboard/reduced-motion contracts.',
+  '',
+  '## Top-Down Lookup Protocol (Check Before Coding)',
+  '',
+  'Glaze ships **' + pagesApiList.length + ' Pages**, **' + blocksApiList.length + ' Blocks**, **' + cardsApiList.length + ' Cards**, and **' + COMPONENTS_CATALOG.length + ' UI Components**. Always check [/llms/catalog-compact.md](/llms/catalog-compact.md) in this order before writing custom markup:',
+  '',
+  '1. **Full Page?** Check the ' + pagesApiList.length + ' Pages first for reference layouts, navigation shells, and palette recipes.',
+  '2. **Business Section / Workflow?** Check the ' + blocksApiList.length + ' Blocks (auth, KPI overview, CRUD table + drawer, billing, RBAC, audit log, approvals, Kanban, AI workbench, trading desk, checkout, etc.).',
+  '3. **Bento Card / Widget?** Check the ' + cardsApiList.length + ' Cards (S/W/T/L/F). Install the matching card with `npx shadcn@latest add @glaze/<slug>` instead of rebuilding `<Tile>` interiors from scratch.',
+  '4. **Custom Composition?** Only when no Block or Card fits, compose `<Tile>` + atomic UI components from the ' + COMPONENTS_CATALOG.length + ' UI primitives.',
+  '',
+  '## Intent-to-Asset Routing (Start Here)',
+  '',
+  '| User Requirement / Intent | Check Block First | Check Card Next | Atomic UI Fallback |',
+  '| --- | --- | --- | --- |',
+  '| Sign-in, OTP, Passkey, onboarding | `auth-login-block`, `auth-onboarding-wizard-block`, `auth-security-recovery-block` | `otp-verify-card` | `form`, `input`, `otp-field`, `stepper` |',
+  '| Dashboard KPIs & metrics | `dashboard-kpi-overview-block`, `analytics-growth-block` | `metric-card`, `spark-metric-card`, `multi-metric-card`, `hero-metric-card`, `compare-card` | `tile`, `rolling-number`, `spark-chart` |',
+  '| CRUD admin table + drawer | `data-management-block`, `audit-log-block`, `csv-import-block` | `data-table-card` | `data-table`, `drawer`, `dialog`, `action-bar` |',
+  '| Billing, pricing, subscription, checkout | `pricing-comparison-block`, `billing-usage-block`, `commerce-checkout-flow-block` | `subscription-plan-card`, `budget-meter-card`, `forecast-alert-card`, `invoice-summary-card` | `meter`, `progress`, `tabs`, `table` |',
+  '| Order fulfillment & catalog | `commerce-order-fulfillment-block`, `commerce-product-catalog-block` | `order-tracking-card` | `stepper`, `data-table`, `inline-edit`, `drawer` |',
+  '| Approvals, polls, onboarding, reviews | `workspace-approval-center-block`, `workspace-onboarding-hub-block`, `workspace-review-comments-block` | `approval-request-card`, `poll-card`, `nps-score-card`, `checklist-card` | `drawer`, `checkbox`, `action-bar`, `status-pill` |',
+  '| Project Kanban, backlog, roadmap, schedule | `kanban-board-block`, `sortable-list-block`, `workspace-roadmap-block`, `schedule-assign-block`, `calendar-booking-block` | `kanban-mini-card`, `gantt-schedule-card`, `phase-timeline-card`, `schedule-agenda-card`, `calendar-card` | `calendar`, `date-picker`, `timeline`, `stepper` |',
+  '| Settings, team RBAC, API keys, integrations | `settings-account-block`, `team-members-block`, `roles-permissions-block`, `settings-api-webhooks-block`, `settings-integrations-block` | `api-key-card`, `webhook-retry-card`, `members-card`, `quick-settings-card` | `switch`, `key-value-list`, `copy-button`, `action-bar` |',
+  '| AI chat, agent ops, RAG, eval, playground | `ai-chat-workbench-block`, `ai-agent-ops-block`, `ai-knowledge-rag-block`, `ai-eval-guardrail-block`, `ai-prompt-playground-block` | `ai-prompt-bar-card`, `ai-approval-card`, `ai-token-budget-card`, `ai-agent-status-card`, `ai-voice-card`, `ai-guardrail-card`, `ai-clarify-card`, `ai-plan-queue-card`, `ai-sources-card` | `ai-conversation`, `ai-prompt-input`, `ai-reasoning`, `ai-chain-of-thought`, `ai-tool-call`, `ai-trace-waterfall`, `ai-diff-review`, `ai-artifact` |',
+  '| DevOps, CI/CD, on-call, logs, topology | `devops-release-gate-block`, `ops-incident-command-block`, `ops-cicd-console-block`, `topology-health-panel-block` | `status-card`, `uptime-strip-card`, `code-deploy-card`, `pipeline-run-card`, `live-log-stream-card`, `on-call-card`, `ssl-cert-expiry-card`, `server-resource-card` | `topology-canvas`, `topology-node`, `topology-edge`, `topology-inspector`, `json-viewer`, `hold-button` |',
+  '| Finance, trading, portfolio, FX | `stock-trading-block`, `market-overview-block`, `portfolio-overview-block`, `finance-transfer-fx-block`, `finance-pnl-journal-block` | `quote-card`, `portfolio-summary-card`, `sector-heatmap-card`, `order-book-card`, `market-movers-card`, `currency-converter-card`, `bank-card-card`, `savings-goal-card` | `waterfall-chart`, `sankey-chart`, `treemap-chart`, `composed-chart`, `heatmap-chart` |',
+  '| Social, creator profile, landing showcase | `social-creator-hub-block`, `social-feed-composer-block`, `social-landing-showcase-block` | `profile-card`, `social-follower-card`, `social-platform-row-card`, `social-qr-card`, `social-github-contrib-card`, `rating-card` | `avatar`, `hue-tag`, `rating`, `feature-icon` |',
+  '| Smart home, personal OS, life tracking | `dashboard-arrange-block`, `dashboard-command-search-block` | `weather-card`, `weather-forecast-card`, `temperature-card`, `power-flow-card`, `floor-plan-sensor-card`, `media-player-card`, `pomodoro-card`, `habit-tracker-card`, `streak-card`, `countdown-card`, `flight-route-card` | `slider`, `switch`, `segmented-control`, `command` |',
+  '| Inbox, notifications, file browser | `split-inbox-block`, `notifications-inbox-block`, `file-browser-block` | `notification-digest-card`, `file-list-card`, `file-dropzone-card`, `chat-preview-card` | `resizable`, `tree-view`, `breadcrumb`, `file-upload`, `scroll-area` |',
+  '',
+  '## Do Not Reinvent (Common Hand-Rolled UI vs. Existing Glaze Assets)',
+  '',
+  '| Do NOT Hand-Roll This | Install & Use Instead |',
+  '| --- | --- |',
+  '| Custom card shell (`rounded-2xl border shadow bg-white`) | `<Tile tone="..." size="s|w|t|l|f">` (`@glaze/tile`) |',
+  '| Custom KPI box with figure, unit, delta, sparkline | `MetricCard`, `SparkMetricCard`, `MultiMetricCard`, `HeroMetricCard` |',
+  '| Custom circular progress / score gauge | `RingCard`, `GaugeCard`, `RadialGoalsCard`, or `Progress` / `RadialChart` |',
+  '| Custom API key / secret mask + copy row | `KeyValueList` (`@glaze/key-value-list`), `CopyButton`, or `ApiKeyCard` |',
+  '| Custom collapsible JSON payload viewer | `JsonViewer` (`@glaze/json-viewer`) |',
+  '| Custom hold-to-confirm destructive button | `HoldButton` (`@glaze/hold-button`) or `HoldActionCard` |',
+  '| Custom floating bulk-selection bottom bar | `ActionBar` (`@glaze/action-bar`) |',
+  '| Custom empty state / loading skeleton | `EmptyState` (`@glaze/empty-state`) / `Skeleton` (`@glaze/skeleton`) |',
+  '| Custom click-to-edit inline title/cell | `InlineEdit` (`@glaze/inline-edit`) |',
+  '| Custom 6-digit verification code inputs | `OTPField` (`@glaze/otp-field`) or `OtpVerifyCard` |',
+  '| Custom drag-and-drop file uploader | `FileUpload` (`@glaze/file-upload`) or `FileDropzoneCard` |',
+  '| Custom star rating widget | `Rating` (`@glaze/rating`) or `RatingCard` |',
+  '| Custom status badge or category chip | `StatusPill` (5 statuses) / `HueTag` (9 pastel hues) |',
+  '| Custom animated counter / rolling digits | `RollingNumber` (`@glaze/rolling-number`) |',
+  '| Custom timeline or multi-step wizard bar | `Timeline` / `Stepper` or `EventTimelineCard` / `StepsCard` |',
+  '| Custom AI thinking, tool call, approval, diff, or trace UI | `AiReasoning`, `AiToolCall`, `AiConfirmation`, `AiDiffReview`, `AiTraceWaterfall`, `AiGuardrail` |',
+  '| Custom Markdown prose styling (`h2`/`p`/`ul`/`table`) | `<div className="typeset typeset-docs">` (`@glaze/typeset`) |',
+  '| Custom light/dark theme switcher | `ThemeToggle` (`@glaze/theme-toggle`) + `@/lib/theme` |',
   '',
 ]
 for (const group of SELECTION_GROUPS) {
@@ -1465,16 +1522,259 @@ const pagesMdLines = [
   '',
   'Each page can be viewed standalone at `/view/pages/<slug>` (outside the docs frame) or installed via shadcn CLI.',
   '',
-  '| # | Title | Category | Standalone Route | Registry CLI | Description |',
-  '| --- | --- | --- | --- | --- | --- |',
+  '| # | Title | Category | Color Mode / Palette | Standalone Route | Registry CLI | Description |',
+  '| --- | --- | --- | --- | --- | --- | --- |',
 ]
 for (const p of pagesApiList) {
+  const paletteLabel = `${p.colorMode ?? 'restrained'} / \`${p.palette ?? 'monochrome-pro'}\``
   pagesMdLines.push(
-    `| ${p.index} | ${p.enTitle} (\`${p.exportName}\`) | ${p.category} | \`/view/pages/${p.slug}\` | \`npx shadcn@latest add @glaze/${p.registryName}\` | ${p.descriptionEn} |`,
+    `| ${p.index} | ${p.enTitle} (\`${p.exportName}\`) | ${p.category} | ${paletteLabel} | \`/view/pages/${p.slug}\` | \`npx shadcn@latest add @glaze/${p.registryName}\` | ${p.descriptionEn} |`,
   )
 }
 pagesMdLines.push('')
 fs.writeFileSync(path.join(PUBLIC_LLMS_DIR, 'pages.md'), pagesMdLines.join('\n'), 'utf8')
+
+// Write color-recipes.md (Multi-tone Bento palette system for AI Agents)
+const colorRecipesMd = `# Glaze Multi-Tone Bento Color Recipes for AI Agents
+
+> Glaze's signature look combines crisp \`white\` tiles, 9 luminous pastel hues, and 4 deep anchor tiles. Do NOT invent random rainbow palettes — pick a **Color Mode**, select one of the **6 curated palettes** from \`BENTO_PALETTES\` in \`@/lib/tokens\`, and follow the role and spatial rules below.
+
+## 1. Choose a Color Mode by Product Domain
+
+| Mode | White Share | Pastel Tiles | Deep Anchor Tiles | Best For |
+| --- | --- | --- | --- | --- |
+| \`restrained\` | ~70% | \`accent\` only (~20%) | 1–2 (\`ink\` or matching \`*-dark\`) | Finance terminals, enterprise admin, cloud ops, audit & settings |
+| \`harmonious\` | ~55% | 2–3 analogous hues (~30–35%) | 1 matching \`*-dark\` | AI studios, engineering workspaces, SaaS analytics, creative tools |
+| \`expressive\` | ~35–45% | 4–5 coordinated pastel hues (~45–55%) | 1–2 (\`ink\` or \`aqua-dark\`) | Personal life OS, smart home consoles, creator hubs, Bento landing showcases |
+
+## 2. Six Curated Palettes (\`BENTO_PALETTES\` in \`@/lib/tokens\`)
+
+| Palette ID | Mode | Root Accent Class | Coordinated Pastel Tones | Hero Deep Tone | White Share | Target Scenarios |
+| --- | --- | --- | --- | --- | --- | --- |
+| \`monochrome-pro\` | \`restrained\` | \`glaze-accent-periwinkle\` (or any hue) | \`accent\` | \`ink\` | 70% | Finance terminals, enterprise admin, cloud observability, settings |
+| \`mineral-cool\` | \`harmonious\` | \`glaze-accent-sky\` | \`sky\`, \`aqua\`, \`periwinkle\` | \`sky-dark\` | 55% | DevOps consoles, homelab dashboards, analytics, technical productivity |
+| \`glaze-studio\` | \`harmonious\` | \`glaze-accent-lilac\` | \`lilac\`, \`periwinkle\`, \`sky\`, \`peach\` | \`lilac-dark\` | 55% | AI studios, engineering workspaces, creative SaaS, product showcases |
+| \`botanical\` | \`expressive\` | \`glaze-accent-aqua\` | \`mint\`, \`aqua\`, \`lemon\`, \`peach\` | \`aqua-dark\` | 40% | Smart home consoles, solar & energy monitoring, health & wellness |
+| \`warm-editorial\` | \`expressive\` | \`glaze-accent-coral\` | \`peach\`, \`lemon\`, \`rose\`, \`coral\` | \`ink\` | 40% | Creator hubs, social profiles, lifestyle apps, editorial landing pages |
+| \`pastel-bento\` | \`expressive\` | \`glaze-accent-periwinkle\` | \`sky\`, \`peach\`, \`mint\`, \`lilac\`, \`lemon\` | \`ink\` | 35% | Personal life OS, multi-topic daily dashboards, expressive Bento portfolios |
+
+## 3. Assign Card Tones by Semantic Role
+
+| Card Role | Typical Sizes | Tone Assignment | Why |
+| --- | --- | --- | --- |
+| **Hero / Primary Anchor** | \`W\`, \`L\`, \`F\` (1–2 per page) | \`palette.hero\` (\`ink\`, \`sky-dark\`, \`lilac-dark\`, \`aqua-dark\`) | Grounds the grid with high contrast and clear visual entry |
+| **Dense Information** (tables, forms, long lists, chats, multi-series charts) | \`L\`, \`T\`, \`F\`, \`W\` | **Always \`white\`** | Preserves scanability and prevents visual fatigue |
+| **Highlight / Feature Tiles** (single KPI, weather, habit, toggle, countdown, note, quick action) | \`S\`, \`W\` | Cycle through \`palette.tones\` | Delivers Glaze's multi-tone Bento rhythm |
+| **True Alert / Risk Banner** | \`W\`, \`S\` | \`coral\` (error) or \`peach\` (warning) | Reserved for real status attention; avoid decorative \`coral\`/\`mint\` in ops or finance screens so status and market trends stay unambiguous |
+
+### Optional Semantic Affinity Hints (for Expressive / Harmonious Modes)
+- Weather, network, travel, info → \`sky\` / \`aqua\`
+- Health, battery, savings, eco, security armed → \`mint\` / \`aqua\`
+- Focus, study, AI, creative, calendar → \`lilac\` / \`periwinkle\`
+- Lighting, notes, ratings, sunny forecast → \`lemon\`
+- Climate/warmth, daily date, streak, social highlights → \`peach\` / \`rose\` / \`coral\`
+
+## 4. Four Spatial & Composition Rules (Prevent Visual Clutter)
+
+1. **Area-Inverse Saturation**: Put pastel tones on smaller tiles (\`S\` 1×1, \`W\` 2×1); keep large tiles (\`L\` 2×2, \`T\` 1×2 dense lists, \`F\` full-width tables) on \`white\`. The winning rhythm is **calm white anchors + crisp pastel accents**.
+2. **No Adjacent Same-Tone Touching**: In the 4-column \`<Grid>\`, avoid placing two tiles with the same pastel \`tone\` next to each other horizontally or vertically. Never place two deep tiles adjacent — limit deep tiles to 1–2 per page and separate them diagonally or across sections.
+3. **White Breathing Floor**: Even in \`expressive\` mode, keep at least **35% \`white\` tiles** and never pack an entire 4-column row with dark tiles.
+4. **Inner-Card Restraint**: Inside a pastel or deep \`<Tile>\`, never stack unrelated saturated \`HueTag\` clusters or \`DATAVIZ_PALETTES.categorical\` rainbows. Use \`glaze-glass-60\` / \`glass(0.6)\` for inner blocks and let text/charts inherit \`useTileTheme()\`.
+
+## 5. Usage in Code
+
+\`\`\`tsx
+import { BENTO_PALETTES, pickBentoTone } from '@/lib/tokens'
+
+const palette = BENTO_PALETTES['pastel-bento']
+
+export function DailyDashboard() {
+  return (
+    <div className={\`\${palette.accentClass} flex flex-col gap-8\`}>
+      <Grid>
+        <MiniCalendarDayCard tone={pickBentoTone(palette.id, 'highlight', 1)} />
+        <ClockCard tone={pickBentoTone(palette.id, 'dense')} />
+        <WaterIntakeCard tone={pickBentoTone(palette.id, 'highlight', 0)} />
+        <HealthPulseCard tone={pickBentoTone(palette.id, 'highlight', 2)} />
+        <FlightRouteCard tone={palette.hero} />
+        <ChecklistCard tone="white" />
+      </Grid>
+    </div>
+  )
+}
+\`\`\`
+
+## 6. Live Benchmark References in This Registry
+
+- **Expressive (\`pastel-bento\`)**: \`PersonalOsDemoPage\` (\`@glaze/page-personal-os\`, \`/view/pages/personal-os\`)
+- **Expressive (\`botanical\`)**: \`SmartHomeDemoPage\` (\`@glaze/page-smart-home\`, \`/view/pages/smart-home\`)
+- **Harmonious (\`glaze-studio\`)**: \`WorkspaceDemoPage\` (\`@glaze/page-workspace\`, \`/view/pages/workspace\`)
+- **Expressive Showcase Block**: \`SocialLandingShowcaseBlock\` (\`@glaze/social-landing-showcase-block\`, \`/view/blocks/social-landing-showcase-block\`)
+- **Restrained (\`monochrome-pro\`)**: \`CloudOpsDemoPage\` (\`@glaze/page-cloud-ops\`), \`StockTerminalPage\` (\`@glaze/page-stock-terminal\`), \`AdminShellDemoPage\` (\`@glaze/page-admin-shell\`)
+`
+fs.writeFileSync(path.join(PUBLIC_LLMS_DIR, 'color-recipes.md'), colorRecipesMd, 'utf8')
+
+// Write catalog-compact.md (All 4 layers in a single token-efficient index for AI Agents)
+const compactLines = [
+  `# Glaze Compact Catalog (${pagesApiList.length} Pages · ${blocksApiList.length} Blocks · ${cardsApiList.length} Cards · ${COMPONENTS_CATALOG.length} UI)`,
+  '',
+  '> Single-file top-down lookup index. Check in order: **Pages -> Blocks -> Cards -> UI**. Install any slug with `npx shadcn@latest add @glaze/<slug>`.',
+  '> Imports: `@/components/pages/<file>` | `@/components/blocks/<slug>` | `@/components/cards/<slug>` | `@/components/ui/<slug>`.',
+  '',
+  `## 1. Pages (${pagesApiList.length})`,
+  '',
+]
+for (const p of pagesApiList) {
+  compactLines.push(
+    `- \`${p.registryName}\` (\`${p.exportName}\`, ${p.category}, ${p.colorMode ?? 'restrained'}/${p.palette ?? 'monochrome-pro'}): ${p.descriptionEn}`,
+  )
+}
+compactLines.push('', `## 2. Blocks (${blocksApiList.length})`, '')
+for (const cat of BLOCK_CATEGORIES) {
+  const list = blocksApiList.filter((b) => b.category === cat.id)
+  if (!list.length) continue
+  compactLines.push(`### Blocks — ${en(cat.en, `BLOCK_CATEGORIES.${cat.id}.en`)}`)
+  for (const b of list) {
+    compactLines.push(`- \`${b.slug}\` (\`${b.exportName}\`): ${b.descriptionEn}`)
+  }
+  compactLines.push('')
+}
+compactLines.push(`## 3. Cards (${cardsApiList.length})`, '')
+for (const dom of CARD_DOMAIN_CATEGORIES) {
+  const list = cardsApiList.filter((c) => c.domain === dom.id)
+  if (!list.length) continue
+  compactLines.push(`### Cards — ${en(dom.en, `CARD_DOMAIN_CATEGORIES.${dom.id}.en`)}`)
+  for (const c of list) {
+    compactLines.push(`- \`${c.slug}\` (${c.code} ${c.size.toUpperCase()}, \`${c.componentName}\`): ${c.enName} — ${c.slotsEn}`)
+  }
+  compactLines.push('')
+}
+compactLines.push(`## 4. UI Components (${COMPONENTS_CATALOG.length})`, '')
+for (const cat of COMPONENT_CATEGORIES) {
+  const list = COMPONENTS_CATALOG.filter((c) => c.category === cat.id)
+  if (!list.length) continue
+  compactLines.push(`### UI — ${en(cat.en, `COMPONENT_CATEGORIES.${cat.id}.en`)}`)
+  for (const c of list) {
+    compactLines.push(`- \`${c.slug}\` (\`${c.title}\`): ${componentEn(componentsApiMap[c.slug]).description}`)
+  }
+  compactLines.push('')
+}
+const catalogCompactMd = compactLines.join('\n')
+fs.writeFileSync(path.join(PUBLIC_LLMS_DIR, 'catalog-compact.md'), catalogCompactMd, 'utf8')
+
+// Write catalog-index.json (Lightweight structured index with semantic keywords)
+const DOMAIN_SYNONYMS = {
+  auth: ['login', 'signin', 'signup', 'onboarding', 'otp', 'passkey', 'session', 'security'],
+  dashboard: ['kpi', 'analytics', 'metrics', 'overview', 'crud', 'report', 'cohort', 'search'],
+  commerce: ['pricing', 'billing', 'subscription', 'checkout', 'payment', 'order', 'shipment', 'tracking', 'invoice', 'catalog'],
+  settings: ['account', 'team', 'rbac', 'roles', 'permissions', 'audit', 'apikey', 'webhook', 'integrations'],
+  workspace: ['kanban', 'task', 'approval', 'calendar', 'booking', 'roadmap', 'schedule', 'inbox', 'notifications', 'files', 'poll', 'checklist'],
+  ai: ['llm', 'agent', 'chat', 'prompt', 'rag', 'reasoning', 'trace', 'guardrail', 'diff', 'artifact', 'voice', 'eval'],
+  ops: ['devops', 'monitoring', 'observability', 'server', 'deploy', 'cicd', 'incident', 'oncall', 'log', 'ssl', 'topology', 'uptime'],
+  finance: ['stock', 'trading', 'portfolio', 'wealth', 'market', 'fx', 'currency', 'pnl', 'bank', 'savings'],
+  social: ['creator', 'profile', 'follower', 'community', 'feed', 'newsletter', 'landing', 'showcase', 'qr'],
+  metrics: ['kpi', 'score', 'progress', 'ring', 'gauge', 'sparkline', 'nps', 'compare', 'distribution'],
+  charts: ['dataviz', 'graph', 'trend', 'area', 'line', 'bar', 'heatmap', 'funnel', 'bullet', 'experiment'],
+  controls: ['switch', 'toggle', 'slider', 'shortcut', 'command', 'upload', 'launcher', 'hold', 'confirm'],
+  life: ['smart-home', 'weather', 'energy', 'solar', 'habit', 'pomodoro', 'flight', 'media', 'health', 'clock', 'countdown'],
+  app: ['shell', 'admin', 'crm', 'mail', 'settings', 'auth'],
+  primitives: ['layout', 'grid', 'tile', 'badge', 'tag', 'icon', 'skeleton', 'empty', 'json', 'key-value'],
+  forms: ['input', 'field', 'form', 'button', 'date', 'upload', 'rating', 'color', 'otp', 'inline-edit'],
+  selection: ['select', 'combobox', 'autocomplete', 'menu', 'command', 'navigation'],
+  overlays: ['modal', 'dialog', 'drawer', 'popover', 'tooltip', 'toast', 'alert', 'action-bar'],
+  navigation: ['tabs', 'accordion', 'sidebar', 'table', 'datatable', 'breadcrumb', 'pagination', 'timeline', 'stepper', 'tree'],
+  topology: ['graph', 'architecture', 'network', 'node', 'edge', 'diagram'],
+}
+function buildKeywords(slug, category, text) {
+  const tokens = new Set()
+  for (const t of slug.split('-')) if (t.length > 1) tokens.add(t)
+  if (category) tokens.add(category)
+  for (const syn of DOMAIN_SYNONYMS[category] ?? []) tokens.add(syn)
+  for (const w of text.toLowerCase().replace(/[^a-z0-9-]+/g, ' ').split(/\s+/)) {
+    if (w.length > 2 && !['the', 'and', 'for', 'with', 'from', 'that', 'this', 'into'].includes(w)) {
+      tokens.add(w)
+    }
+  }
+  return [...tokens].slice(0, 18)
+}
+
+const catalogIndexJson = {
+  name: SITE_META.name,
+  registryBaseUrl: `${REGISTRY_BASE_URL}/r/{name}.json`,
+  counts: {
+    pages: pagesApiList.length,
+    blocks: blocksApiList.length,
+    cards: cardsApiList.length,
+    ui: COMPONENTS_CATALOG.length,
+    icons: glazeIconsData.icons.length,
+  },
+  lookupOrder: ['page', 'block', 'card', 'ui'],
+  palettes: [
+    { id: 'monochrome-pro', mode: 'restrained', accent: 'periwinkle', hero: 'ink', tones: ['accent'], whiteShare: 70 },
+    { id: 'mineral-cool', mode: 'harmonious', accent: 'sky', hero: 'sky-dark', tones: ['sky', 'aqua', 'periwinkle'], whiteShare: 55 },
+    { id: 'glaze-studio', mode: 'harmonious', accent: 'lilac', hero: 'lilac-dark', tones: ['lilac', 'periwinkle', 'sky', 'peach'], whiteShare: 55 },
+    { id: 'botanical', mode: 'expressive', accent: 'aqua', hero: 'aqua-dark', tones: ['mint', 'aqua', 'lemon', 'peach'], whiteShare: 40 },
+    { id: 'warm-editorial', mode: 'expressive', accent: 'coral', hero: 'ink', tones: ['peach', 'lemon', 'rose', 'coral'], whiteShare: 40 },
+    { id: 'pastel-bento', mode: 'expressive', accent: 'periwinkle', hero: 'ink', tones: ['sky', 'peach', 'mint', 'lilac', 'lemon'], whiteShare: 35 },
+  ],
+  items: [
+    ...pagesApiList.map((p) => ({
+      layer: 'page',
+      slug: p.slug,
+      registryName: p.registryName,
+      exportName: p.exportName,
+      category: p.category,
+      colorMode: p.colorMode ?? 'restrained',
+      palette: p.palette ?? 'monochrome-pro',
+      summary: `${p.enTitle} — ${p.descriptionEn}`,
+      keywords: buildKeywords(p.slug, p.category, `${p.enTitle} ${p.descriptionEn}`),
+    })),
+    ...blocksApiList.map((b) => ({
+      layer: 'block',
+      slug: b.slug,
+      registryName: b.slug,
+      exportName: b.exportName,
+      category: b.category,
+      summary: `${b.enTitle} — ${b.descriptionEn}`,
+      keywords: buildKeywords(b.slug, b.category, `${b.enTitle} ${b.descriptionEn}`),
+    })),
+    ...cardsApiList.map((c) => ({
+      layer: 'card',
+      slug: c.slug,
+      registryName: c.slug,
+      exportName: c.componentName,
+      code: c.code,
+      size: c.size,
+      category: c.domain,
+      summary: `${c.enName} — ${c.slotsEn}`,
+      keywords: buildKeywords(c.slug, c.domain, `${c.enName} ${c.slotsEn}`),
+    })),
+    ...COMPONENTS_CATALOG.map((c) => {
+      const desc = componentEn(componentsApiMap[c.slug]).description
+      return {
+        layer: 'ui',
+        slug: c.slug,
+        registryName: c.slug,
+        exportName: c.title,
+        category: c.category,
+        summary: desc,
+        keywords: buildKeywords(c.slug, c.category, `${c.title} ${desc}`),
+      }
+    }),
+  ],
+}
+fs.writeFileSync(
+  path.join(PUBLIC_LLMS_DIR, 'catalog-index.json'),
+  JSON.stringify(catalogIndexJson, null, 2) + '\n',
+  'utf8',
+)
+
+// Keep the local Glaze Agent Skill references automatically synchronized with public/llms
+ensureDir(SKILL_REFS_DIR)
+fs.writeFileSync(path.join(SKILL_REFS_DIR, 'catalog-compact.md'), catalogCompactMd, 'utf8')
+fs.writeFileSync(path.join(SKILL_REFS_DIR, 'selection-guide.md'), selectionGuideMd, 'utf8')
+fs.writeFileSync(path.join(SKILL_REFS_DIR, 'color-recipes.md'), colorRecipesMd, 'utf8')
+fs.writeFileSync(path.join(SKILL_REFS_DIR, 'foundations.md'), foundationsMd, 'utf8')
 
 // Write public/llms.txt (llmstxt.org standard)
 const llmsTxtLines = [
@@ -1485,20 +1785,26 @@ const llmsTxtLines = [
   '## Quick CLI Reference',
   '',
   `- Repository: ${SITE_META.repository}`,
+  `- Agent Skill (recommended — bundles compact catalog & color recipes locally): \`npx skills add pengtikui/glaze-ui\``,
   `- Registry URL Template: \`${REGISTRY_BASE_URL}/r/{name}.json\``,
   `- Registry Manifest: \`${REGISTRY_BASE_URL}/r/registry.json\``,
+  `- Compact All-in-One Catalog (Pages -> Blocks -> Cards -> UI): \`${REGISTRY_BASE_URL}/llms/catalog-compact.md\``,
+  `- Structured JSON Catalog Index: \`${REGISTRY_BASE_URL}/llms/catalog-index.json\``,
   `- Full Consolidated AI Reference: \`${REGISTRY_BASE_URL}/llms-full.txt\``,
   '- Install Base Theme & Tokens: `npx shadcn@latest add @glaze/style`',
   '- Install Any Component, Card, Block, or Page: `npx shadcn@latest add @glaze/<name>`',
   '',
   '## Core Documentation',
   '',
+  `- [Compact Catalog — All 4 Layers](/llms/catalog-compact.md): **Start here.** Single-file index of all ${pagesApiList.length} Pages, ${blocksApiList.length} Blocks, ${cardsApiList.length} Cards, and ${COMPONENTS_CATALOG.length} UI Components in top-down lookup order.`,
+  '- [Structured Catalog Index (JSON)](/llms/catalog-index.json): Lightweight machine-readable index with layers, sizes, domains, keywords, and Bento palettes.',
+  '- [Multi-Tone Bento Color Recipes](/llms/color-recipes.md): 3 Color Modes (`restrained` / `harmonious` / `expressive`), 6 curated `BENTO_PALETTES`, semantic role mapping, and spatial composition rules.',
   '- [Getting Started & Registry Setup](/llms/getting-started.md): Configure `components.json`, install `@glaze/style`, and wrap providers.',
-  '- [Design Foundations & Strict Rules](/llms/foundations.md): Canvas, shadowless cards, radius tiers and pill controls, type scale, one accent color and how to set it, class-driven dark mode, 4-col dense grid, Base UI v1.9 conventions, Typeset for rendered Markdown / AI output, CSS-first motion & accessibility rules.',
-  '- [Component Selection Guide & Keyboard Contract](/llms/selection-guide.md): Decision tables for choosing between similar components (Select vs Combobox vs Menu, Dialog vs AlertDialog vs Drawer, charts, AI elements) plus keyboard & reduced-motion guarantees.',
+  '- [Design Foundations & Strict Rules](/llms/foundations.md): Canvas, shadowless cards, radius tiers and pill controls, type scale, accent & Bento color modes, class-driven dark mode, 4-col dense grid, Base UI v1.9 conventions, Typeset for rendered Markdown / AI output, CSS-first motion & accessibility rules.',
+  '- [Component Selection Guide & Keyboard Contract](/llms/selection-guide.md): Top-down lookup protocol, intent-to-asset routing, anti-reinvention table, similar component comparisons, plus keyboard & reduced-motion guarantees.',
   `- [${cardsApiList.length} Specialized Cards Catalog](/llms/cards.md): Complete index of S/W/T/L/F Bento cards (\`/cards\`).`,
   `- [${blocksApiList.length} Reusable Business Blocks](/llms/blocks.md): Composite multi-component business modules (\`/blocks\`).`,
-  `- [${pagesApiList.length} Full Application Pages](/llms/pages.md): End-to-end pages and their standalone preview routes (\`/pages\`).`,
+  `- [${pagesApiList.length} Full Application Pages](/llms/pages.md): End-to-end pages, color modes/palettes, and standalone preview routes (\`/pages\`).`,
   `- [${glazeIconsData.icons.length} Glaze Icons](/llms/icons.md): Every icon name for \`<FeatureIcon>\`, grouped by category (\`/icons\`).`,
   '',
 ]
@@ -1521,6 +1827,9 @@ const llmsFullParts = [
   '---',
   '',
   foundationsMd,
+  '---',
+  '',
+  colorRecipesMd,
   '---',
   '',
   selectionGuideMd,
@@ -1614,5 +1923,5 @@ console.log(
   `Generated API metadata -> src/docs/generated/{components,cards,blocks,pages}-api.json`,
 )
 console.log(
-  `Generated AI Agent docs -> public/llms.txt, public/llms-full.txt & ${COMPONENTS_CATALOG.length + 7} markdown files under public/llms/`,
+  `Generated AI Agent docs -> public/llms.txt, public/llms-full.txt, public/llms/catalog-index.json & ${COMPONENTS_CATALOG.length + 9} markdown files under public/llms/ (+ synced skills/glaze-ui/references/)`,
 )

@@ -24,6 +24,9 @@ import { Grid } from '@/components/ui/grid'
 import { SegmentedControl } from '@/components/ui/segmented-control'
 import { StatusPill } from '@/components/ui/status-pill'
 import { useToast } from '@/components/ui/toast'
+import { BENTO_PALETTES } from '@/lib/tokens'
+
+const PALETTE = BENTO_PALETTES.botanical
 
 type SceneKey = 'home' | 'movie' | 'sleep' | 'away'
 
@@ -131,7 +134,7 @@ export function SmartHomeDemoPage() {
   }
 
   return (
-    <div className="glaze-accent-peach flex flex-col gap-8">
+    <div className={`${PALETTE.accentClass} flex flex-col gap-8`}>
       <header className="flex flex-wrap items-end justify-between gap-4">
         <div className="flex flex-col gap-1.5">
           <h1 className="m-0 font-glaze-display text-4xl font-semibold tracking-tight text-glaze-n900">
@@ -162,14 +165,14 @@ export function SmartHomeDemoPage() {
 
       <Grid>
         <WeatherCard
-          tone="accent"
+          tone="aqua"
           city="上海 · 浦东"
           temp={21}
           condition="多云转晴"
           feelsLike="体感 20° · 湿度 54%"
         />
         <TemperatureCard
-          tone="white"
+          tone="peach"
           room="客厅空调"
           value={acTemp}
           onValueChange={(next) => {
@@ -179,14 +182,15 @@ export function SmartHomeDemoPage() {
           mode={scene === 'sleep' ? '静音' : scene === 'away' ? '节能' : '舒适'}
         />
         <SliderControlCard
-          tone="white"
+          tone="lemon"
+          hue="lemon"
           label="客厅主灯"
           value={lightLevel}
           onValueChange={setLightLevel}
           unit="%"
         />
         <BatteryCard
-          tone="white"
+          tone="mint"
           device="扫拖机器人"
           percent={92}
           charging
@@ -205,7 +209,7 @@ export function SmartHomeDemoPage() {
         />
 
         <MediaPlayerCard
-          tone="ink"
+          tone={PALETTE.hero}
           title={currentTrack.title}
           artist={currentTrack.artist}
           duration={currentTrack.duration}
@@ -275,7 +279,7 @@ export function SmartHomeDemoPage() {
         />
 
         <QuickActionGridCard
-          tone="white"
+          tone="aqua"
           label="快捷操作"
           actions={[
             { id: 'a1', label: '全屋关灯', icon: <Lamp size={16} />, hue: 'accent', onClick: () => { setLightLevel(0); toast({ title: '已关闭全屋灯光', status: 'info' }) } },
@@ -286,13 +290,13 @@ export function SmartHomeDemoPage() {
         />
 
         <SwitchCard
-          tone="accent"
+          tone="mint"
           title="离家布防"
           description={securityArmed ? '已布防' : '已暂停'}
           checked={securityArmed}
           onCheckedChange={setSecurityArmed}
           icon={ShieldIcon}
-          iconHue="accent"
+          iconHue="mint"
         />
 
         <MetricCard
@@ -303,13 +307,13 @@ export function SmartHomeDemoPage() {
         />
 
         <SwitchCard
-          tone="white"
+          tone="peach"
           title="夜间暖光"
           description={nightWarmth ? '18:00 起 3000K' : '已暂停'}
           checked={nightWarmth}
           onCheckedChange={setNightWarmth}
           icon={scene === 'sleep' ? MoonIcon : SunIcon}
-          iconHue="accent"
+          iconHue="peach"
         />
 
         <HoldActionCard
@@ -337,7 +341,7 @@ export function SmartHomeDemoPage() {
         />
 
         <WeatherForecastCard
-          tone="accent"
+          tone="lemon"
           location="未来五天"
           days={[
             { day: '今天', high: 22, low: 14, rain: '10%' },

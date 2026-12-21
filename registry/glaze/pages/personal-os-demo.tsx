@@ -22,6 +22,9 @@ import { WaterIntakeCard } from '@/components/cards/water-intake-card'
 import { Grid } from '@/components/ui/grid'
 import { SegmentedControl } from '@/components/ui/segmented-control'
 import { useToast } from '@/components/ui/toast'
+import { BENTO_PALETTES } from '@/lib/tokens'
+
+const PALETTE = BENTO_PALETTES['pastel-bento']
 
 type PersonalOsView = 'today' | 'creator' | 'community'
 
@@ -48,7 +51,7 @@ export function PersonalOsDemoPage() {
   }
 
   return (
-    <div className="glaze-accent-coral flex flex-col gap-8">
+    <div className={`${PALETTE.accentClass} flex flex-col gap-8`}>
       <header className="flex flex-wrap items-end justify-between gap-4">
         <h1 className="m-0 font-glaze-display text-4xl font-semibold tracking-tight text-glaze-n900">
           早安，今天有 3 件事
@@ -71,23 +74,23 @@ export function PersonalOsDemoPage() {
       {view === 'today' && (
         <Grid>
           <MiniCalendarDayCard
-            tone="accent"
+            tone="peach"
             month="十一月"
             day={27}
             weekday="星期五"
             eventsCount={3}
           />
           <ClockCard tone="white" weekday="上海 · 周五" live />
-          <WaterIntakeCard tone="white" defaultValue={5} goal={8} />
-          <HealthPulseCard tone="white" bpm={64} zone="恢复良好" />
+          <WaterIntakeCard tone="sky" defaultValue={5} goal={8} />
+          <HealthPulseCard tone="mint" bpm={64} zone="恢复良好" />
 
           <PomodoroCard
-            tone="accent"
+            tone="lilac"
             task="写季度总结"
             minutes={25}
           />
           <FlightRouteCard
-            tone="ink"
+            tone={PALETTE.hero}
             flightNo="MU 5109"
             fromCode="SHA"
             fromCity="上海虹桥"
@@ -149,19 +152,19 @@ export function PersonalOsDemoPage() {
           />
 
           <QuickNoteCard
-            tone="accent"
+            tone="lemon"
             title="便签"
             defaultValue="周末去宜家看书架和台灯，顺路取干洗的大衣。"
           />
 
           <StreakCard
-            tone="white"
+            tone="peach"
             label="早起打卡"
             days={19}
             week={[true, true, true, true, true, true, false]}
           />
           <MediaPlayerCard
-            tone="ink"
+            tone={PALETTE.hero}
             title={currentTrack.title}
             artist={currentTrack.artist}
             duration={currentTrack.duration}
@@ -184,13 +187,13 @@ export function PersonalOsDemoPage() {
             onNext={() => switchTrack(1)}
           />
           <SavingsGoalCard
-            tone="white"
+            tone="mint"
             title="滑雪旅行基金"
             saved={14800}
             target={20000}
             monthlyPlan="每月存入 ¥2,500"
             eta="预计 2 个月"
-            hue="accent"
+            hue="mint"
           />
 
           <ChatPreviewCard
@@ -204,7 +207,7 @@ export function PersonalOsDemoPage() {
           />
 
           <CountdownCard
-            tone="accent"
+            tone="sky"
             label="年假滑雪之旅"
             remaining={18}
             unit="天"
@@ -213,7 +216,7 @@ export function PersonalOsDemoPage() {
             elapsedSteps={5}
           />
           <StreakCard
-            tone="white"
+            tone="lilac"
             label="英语听力"
             days={42}
             week={[true, true, true, false, true, true, true]}

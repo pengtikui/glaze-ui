@@ -12,10 +12,13 @@ const ui = getUi(locale)
 
 /** Machine-readable entry points listed on /<locale>/docs/ai-agent. Plain links — no client JS. */
 const endpoints = [
+  { title: '/llms/catalog-compact.md', tag: ui.aiEndpoints.compactCatalog, href: '/llms/catalog-compact.md' },
+  { title: '/llms/color-recipes.md', tag: ui.aiEndpoints.colorRecipes, href: '/llms/color-recipes.md' },
+  { title: '/llms/selection-guide.md', tag: ui.aiEndpoints.selectionGuide, href: '/llms/selection-guide.md' },
+  { title: '/llms/foundations.md', tag: ui.aiEndpoints.foundations, href: '/llms/foundations.md' },
+  { title: '/llms/catalog-index.json', tag: ui.aiEndpoints.catalogIndex, href: '/llms/catalog-index.json' },
   { title: '/llms.txt', tag: ui.aiEndpoints.directory, href: '/llms.txt' },
   { title: '/llms-full.txt', tag: ui.aiEndpoints.fullDocs, href: '/llms-full.txt' },
-  { title: '/llms/foundations.md', tag: ui.aiEndpoints.foundations, href: '/llms/foundations.md' },
-  { title: '/llms/selection-guide.md', tag: ui.aiEndpoints.selectionGuide, href: '/llms/selection-guide.md' },
   { title: '/r/registry.json', tag: ui.aiEndpoints.allItems, href: '/r/registry.json' },
   { title: '/llms/cards.md', tag: ui.aiEndpoints.cards, href: '/llms/cards.md' },
   { title: '/llms/blocks.md', tag: ui.aiEndpoints.blocks, href: '/llms/blocks.md' },

@@ -320,21 +320,21 @@ export function WorkspaceDemoPage() {
             ]}
           />
           <RingCard
-            tone="accent"
+            tone="lilac"
             label="测试用例"
             numerator={48}
             denominator={48}
             description="全部通过"
           />
           <MembersCard
-            tone="accent"
+            tone="periwinkle"
             label="成员"
             countLabel="8 人"
             members={[
-              { label: '周', hue: 'accent' },
-              { label: '林', hue: 'accent' },
-              { label: '陈', hue: 'accent' },
-              { label: '吴', hue: 'accent' },
+              { label: '周', hue: 'periwinkle' },
+              { label: '林', hue: 'lilac' },
+              { label: '陈', hue: 'sky' },
+              { label: '吴', hue: 'peach' },
             ]}
             description="今日 6 人提交"
           />
@@ -370,7 +370,7 @@ export function WorkspaceDemoPage() {
           />
 
           <CodeDeployCard
-            tone="white"
+            tone="sky"
             repo="order-center-web"
             branch="feat/refund-flow"
             commit="a8f31c2"
@@ -417,7 +417,7 @@ export function WorkspaceDemoPage() {
           />
           <PollCard
             size="w"
-            tone="white"
+            tone="peach"
             question="2.0 发版复盘会定在什么时间？"
             defaultValue="thu-pm"
             options={[

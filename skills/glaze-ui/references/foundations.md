@@ -1,0 +1,103 @@
+# Glaze Design Foundations & Strict Rules for AI Agents
+
+## Canvas, Cards & Controls (CRITICAL)
+- Page canvas background MUST be `bg-glaze-canvas` (`--glaze-canvas`: `#F7F8FB` light / `#0D0F13` dark).
+- Cards (`<Tile>`) draw their own hairline border one step off their background (`--glaze-n50` on white cards, a slightly deeper shade of the tone on tinted ones) and have **NO box-shadow**. Do NOT add `border-*` or `shadow-*` classes to a `<Tile>`. A white card container that is not a `<Tile>` is `rounded-tile bg-glaze-n0`.
+- Border radius scale:
+  - `rounded-tile` (`24px`): `Tile`, `Dialog`, `Drawer`
+  - `rounded-overlay` (`16px`): floating popups (`Menu`, `Select`, `Popover`, `Combobox`, `ContextMenu`, `Toast`)
+  - `rounded-inner` (`14px`): inset blocks and multiline surfaces (`Textarea`, `FieldSet`, `Accordion`, `Collapsible`)
+  - `rounded-control` (`10px`): list rows, slider tracks
+  - `rounded-item` / `rounded-icon` (`8px`): menu items, icon boxes
+  - `rounded-thumb` (`6px`): `Kbd`
+  - `rounded-full`: ALL single-line controls — `Button`, `Toggle`, `Input`, `Select`, `Combobox`, `Autocomplete`, `DatePicker`, `NumberField` (`PILL_CONTROL`), and the rail and items of `Tabs`, `SegmentedControl`, `ToggleGroup`, `Toolbar`, `Menubar` — plus tags, `Switch`, avatars and progress bars.
+- Single-line controls are `40px` tall (`h-10`), small ones `32px` (`h-8`). Fields use `PILL_CONTROL` + `CONTROL_SOFT` / `CONTROL_WHITE` from `@/lib/motion`: borderless by default, with an accent focus ring.
+- Cards size to their content. When a short card sits beside a tall one, give it more content or change its grid span; do not let `justify-between` push content to the top and bottom with a hole in the middle.
+
+## Four-Layer Architecture & Top-Down Lookup Protocol
+Before writing any custom UI, check existing Glaze assets in **top-down order** using [the compact catalog](/llms/catalog-compact.md):
+1. **Pages** (`@/components/pages/*`, URL `/pages`): 19 full end-to-end application pages previewable standalone at `/view/pages/<slug>`. Check first for full-screen reference structure and palette usage.
+2. **Blocks** (`@/components/blocks/*`, URL `/blocks`): 49 reusable multi-component business modules (Auth, KPI Overview, CRUD Data Management, Pricing, Calendar Booking, AI Workbench, Approvals, API Keys, etc.). Install a Block whenever a section matches a business workflow.
+3. **Cards** (`@/components/cards/*`, URL `/cards`): 171 specialized Bento tile components across S/W/T/L/F sizes. Never hand-roll a card that already exists (e.g., KPI metric, sparkline, progress ring, weather, order tracking, API key, poll, approval request, countdown).
+4. **UI Components** (`@/components/ui/*`): 115 atomic Base UI, primitive, chart, AI, and topology components. Compose `<Tile>` + UI components only when no Block or Card covers the requirement.
+
+## Typography
+- Default font stacks (all SIL OFL): `--font-display` and `--font-sans` pair `IBM Plex Sans` with `Noto Sans SC` (falling back to native OS fonts when webfonts are not loaded); `--font-mono` pairs `IBM Plex Mono` with CJK sans-serif fallbacks so inline Chinese comments never drop to Songti/serif.
+- Low-DPI protection: on 1x displays (`max-resolution: 1.49dppx`), `@layer theme` keeps `IBM Plex Sans` / `IBM Plex Mono` for Latin and numerals while falling back Chinese glyphs to native pixel-hinted CJK (`Microsoft YaHei UI` / `PingFang SC`); HiDPI displays (`>= 1.5dppx`) use `Noto Sans SC`. Users can override `--font-display`, `--font-sans`, and `--font-mono` via `@theme` (or `@theme inline` for `next/font` / Astro Fonts CSS variables) after importing `glaze.css`.
+- Global defaults: `font-optical-sizing: auto`, `font-variant-numeric: tabular-nums`, `text-autospace: normal`, and `font-synthesis-style: none` (prevents faux-italic distortion on CJK).
+- Font smoothing: native subpixel rendering is preserved on 1x displays so small CJK strokes stay crisp; grayscale `antialiased` is applied only on HiDPI (`>= 2dppx`) and dark surfaces (`.dark`, `.glaze-on-dark`).
+- Type scale (use only these, never `text-[13px]`): `text-2xs` 11 (badges, key caps, axis ticks), `text-xs` 12 (meta, tag text), `text-sm` 14 (body, controls, tables), `text-base` 16 (small headings), `text-lg` 18, `text-xl` 20 (card titles), `text-2xl` 24, `text-3xl` 30 (mid-size figures), `text-4xl` 36 (page titles), `text-5xl` 48 / `text-6xl` 60 (hero figures).
+- Sentences (descriptions, the second line of a list row, hints) are `text-sm`; `text-xs` is for meta only (time, counts, units, tags).
+- Weights: `400` body, `500` (`font-medium`) labels and controls, `600` (`font-semibold`) titles, `700` (`font-bold`) only for figures at `text-3xl` and above. No `font-bold` at 14px or below, no `font-semibold` at 12px or below.
+- Line height comes with the size; override with a scale step (`leading-5`) written after the size class. Tracking is `tracking-tight` (titles and figures from 20px) or `tracking-wide` (uppercase micro labels), nothing else.
+- Text colors: `n900` body and titles (page titles too — never a colored title), `n700` labels, `n600` descriptions; `n500` only for placeholders and decorative icons.
+- Numbers use the body font (tabular figures are on globally); `font-glaze-mono` is for code, commands, hashes and IDs.
+
+## Color Tokens
+- **One accent** (`accent`): focus rings, selected states, links, progress and the first chart series read `glaze-accent-*` (`bg-glaze-accent-100`, `text-glaze-accent-700`, `ring-glaze-accent-500`, `HUE_PALETTES.accent`). Components with a `hue` prop default to `'accent'`. Never hard-code `periwinkle` (or any other hue) in those places.
+- **Setting the brand color**: `accent` points at periwinkle by default. Put `glaze-accent-<hue>` (one of the 9 hues) on `<html>` or any container, or assign `--glaze-accent-50 … --glaze-accent-900` yourself for a custom brand scale. App-wide accents go on `<html>` so portalled overlays follow.
+- **9 Pastel Hue Families** (`PastelHue`): `sky`, `mint`, `peach`, `lilac`, `rose`, `lemon`, `aqua`, `periwinkle`, `coral` — each with 6 shades: `50, 100, 300, 500, 700, 900`. `Hue` = `PastelHue | 'accent'`.
+- **15 Tile Tones** (`TileTone`): `white`, `accent`, 9 pastel hues, and 4 deep tones (`sky-dark`, `lilac-dark`, `aqua-dark`, `ink`).
+- **3 Bento Color Modes & Curated Palettes** (`BENTO_PALETTES` in `@/lib/tokens`, full guide in [/llms/color-recipes.md](/llms/color-recipes.md)):
+  - **Restrained** (`monochrome-pro`): ~70% `white`, ~20% `accent`, ≤2 deep anchors — for finance terminals, enterprise admin, cloud ops, and settings.
+  - **Harmonious** (`mineral-cool`, `glaze-studio`): ~55% `white`, 2–3 analogous pastel hues, 1 matching deep anchor — for AI studios, engineering workspaces, and analytics.
+  - **Expressive** (`botanical`, `warm-editorial`, `pastel-bento`): ~35–40% `white`, 4–5 coordinated pastel hues, 1–2 deep anchors — for personal OS, smart home, creator hubs, and Bento showcases.
+  - Keep dense cards (tables, forms, long lists, complex charts, `L`/`F` tiles) on `tone="white"`; assign pastel tones to `S`/`W` highlight tiles; avoid adjacent identical pastel tones or adjacent deep tiles.
+- **Charts**: series default to `DATAVIZ_PALETTES.series` (accent, deep accent, neutral, light accent; other hues only from the fifth series). Pass `DATAVIZ_PALETTES.categorical` only for unrelated categories.
+- **Status tags** (`StatusPill`, `HueTag`): at most one per card, only where the status needs attention. Write deltas (`+18.4%`) as colored text without a pill.
+- **5 Semantic Statuses** (`Status`): `normal` (mint), `warning` (peach), `error` (coral), `info` (sky), `disabled` (neutral).
+- **NEVER hard-code hex or `bg-white`** in class names. Use token utilities (`bg-glaze-canvas`, `bg-glaze-n25`, `text-glaze-n900`, `bg-glaze-sky-100`, `text-glaze-sky-700`) or `var(--glaze-*)` in inline styles. `HUE_PALETTES` / `TILE_THEMES` / `SEMANTIC_TOKENS` / `DATAVIZ_PALETTES` values are `var(--glaze-*)` references that follow the active theme; literal hex per theme lives in `HUE_HEX[mode]`.
+
+## Dark Mode (class-driven, CSS variables only)
+- Toggle `.dark` on `<html>`. Inline `THEME_INIT_SCRIPT` from `@/lib/theme` in `<head>` to avoid a flash; read/write the preference (`light | dark | system`, localStorage key `glaze-theme`) with `useTheme()` or drop in `<ThemeToggle />` (`@glaze/theme-toggle`, variants `icon` / `segmented`).
+- **Mirrored scales**: neutral `n0` is always the tile surface and `n900` always body text. Hue steps `50/100/300` become deep low-chroma tints in dark, `700/900` become light text, `500` stays. So `bg-glaze-<hue>-100` + `text-glaze-<hue>-700|900` works in both themes.
+- **Inverse fills**: primary buttons, tooltips, checked states use `bg-glaze-inverse text-glaze-on-inverse` (hover `bg-glaze-inverse-hover`). Text on a solid `bg-glaze-<hue>-700|900` fill is `text-glaze-on-inverse`, not `text-white`. Text and knobs on a saturated `500` fill (switch thumb, active chip) use `text-glaze-on-accent` / `bg-glaze-on-accent`, white in both themes.
+- **Shadows**: `shadow-glaze-subtle` for small controls and raised pills, `shadow-glaze-knob` for slider / switch thumbs, `shadow-glaze-overlay` / `shadow-glaze-modal` for floating layers. Never `shadow-[…rgba(…)]`.
+- **Tracks & pills**: `bg-glaze-track` for tracks, `bg-glaze-raised` for the active pill / thumb sitting on a soft track, `bg-glaze-scrim` for modal backdrops.
+- **Always-dark surfaces** (deep tiles, code blocks, dark bubbles) add the `glaze-on-dark` class so nested scales resolve to their light values; backgrounds are `bg-glaze-ink`, `bg-glaze-sky-dark`, `bg-glaze-lilac-dark`, `bg-glaze-aqua-dark`. White text and tints inside them are `text-glaze-n0` / `bg-glaze-n0/15` (or `theme.ink` / `alpha(theme.ink, 15)` in a deep tile), never `text-white` / `rgba(255,255,255,…)`.
+- **Glass on pastel tiles**: use `glass(0.6)` from `@/lib/tokens` or the `glaze-glass-60` utility instead of `bg-white/60`. Per-tile foregrounds come from `theme.ink` / `theme.onInk`; detect the white tile with `theme.id === 'white'`; build translucent colors with `alpha(color, 25)`.
+- **Overlays** (`.glaze-popup`, Dialog, Drawer, Toast, `.glaze-elevated`) automatically use a one-step-lifted neutral scale in dark. Add `.light` / `.dark` to any container to pin a sub-tree to one theme.
+
+## Base UI v1.9 Conventions (DO NOT USE RADIX PATTERNS)
+- **NEVER** pass `asChild` (that is Radix UI). Base UI uses the `render` prop (e.g., `<DialogTrigger render={<Button>Open</Button>} />`).
+- Import directly from single component files: `@/components/ui/button`, `@/components/cards/status-card`, `@/components/blocks/auth-login-block`, `@/lib/tokens`, `@/lib/motion`.
+- Utility class merger is `import { cn } from 'cn'` (`shadcn-ui/cn`).
+- Icons: controls, list rows and inline status use `@phosphor-icons/react` (14–20px; put them in `<ItemIcon>` when they need a tinted box). Card hero icons, app entries, empty and result states use Glaze Icons inside `<FeatureIcon>` (24px and up): install `@glaze/icon-<name>`, import `{ XxxIcon } from '@/components/icons/<name>'`, pass the component (`icon={WalletIcon}`). See [/llms/icons.md](/llms/icons.md) for every name.
+
+## Customizing Components (shadcn-style)
+- Every rendered part accepts `className` (merged last with `cn`, so it wins) and forwards the rest of its HTML / Base UI props. Do not look for style props like `maxWidth`, `width` or `xxxClassName`; they do not exist.
+- Composite components are composition-only, with shadcn names: the root keeps the plain name (`Drawer`, `Select`, `Tooltip`) and parts are `DrawerTrigger`, `DrawerContent`, `DrawerHeader`, `DrawerTitle`, `DrawerFooter`, `SelectTrigger`, `SelectItem`… There are no `title` / `footer` / `items` / `options` shortcut props. Glaze-only components (charts, AI, topology, `SegmentedControl`, `StatusPill`) take data props and also export composable parts.
+- Every part carries `data-slot="<component>-<part>"`; style descendants from a parent with `[&_[data-slot=drawer-footer]]:justify-between`.
+- Root state props (`open`, `defaultOpen`, `onOpenChange`, `value`, `onValueChange`, `disabled`…) pass straight through to Base UI.
+
+## 4-Column Dense Bento Grid
+- Use `<Grid>` (`.glaze-grid`: 4 cols desktop, 2 cols tablet, 1 col mobile, 16px gap, `grid-auto-flow: row dense`).
+- Tile sizes:
+  - `s` (1×1, min 200px)
+  - `w` (2×1, min 200px)
+  - `t` (1×2, min 416px)
+  - `l` (2×2, min 416px)
+  - `f` (full-width 4×auto)
+
+## Typeset (rendered Markdown, CMS & AI output)
+- Install `@glaze/typeset` and `@import "./typeset.css"` after `glaze.css`. Wrap HTML you do not control in `<div class="typeset">`; never hand-style `h2 / p / ul / table` of rendered Markdown with utilities.
+- Presets only reassign variables: `typeset-docs` (docs pages), `typeset-chat` (chat bubbles / streamed answers), `typeset-reading` (long-form), `typeset-compact` (cards, popovers). Tune with `--typeset-size`, `--typeset-leading`, `--typeset-flow` (also `--typeset-font-body|heading|mono`, `--typeset-h1..h4`, `--typeset-ink`, `--typeset-link`).
+- Add `typeset-inherit` on pastel / deep Tiles and chat bubbles so every ink follows the surrounding text colour. Opt a subtree out with `not-typeset` or `data-not-typeset`; wrap wide tables in `<div class="typeset-scroll">`.
+- Rules live in `@layer components` with zero specificity, so utilities always win; spacing is `margin-block-start` only (safe while streaming). Typeset sets no max-width — size the container (e.g. `max-w-[68ch]`).
+
+## Copy Rules (UI text you write with Glaze)
+These apply in any UI language.
+- Do not explain the UI in the UI. No subtitle under a heading that says what the section is, what it supports, or how to operate it ("Supports…", "You can…", "Drag to…"). Affordances (drag handles, segmented controls, placeholders, empty states) carry that.
+- Subtitles and descriptions hold data or state only ("5 members · 2 admins", "Saved 2s ago"). No data → no subtitle; leave optional `subtitle` / `description` props unset.
+- Use the plain everyday word, never an invented or literally translated term ("card", not "tile" or "cell"; "font size, line height, spacing", not "rhythm"; "color", not "hue family"). Names are short nouns; buttons are short verbs ("Sign in", not "Sign in now"); do not mix two languages in one label.
+- No self-praise or implementation trivia in user-facing text ("pure CSS", "GPU-composited", "enterprise-grade", "out of the box"). Sample data should look like a real product, not be about the component library itself.
+
+## Motion Rules (CSS-First, GPU-Composited)
+- NEVER use `backdrop-blur` on modal/drawer backdrops.
+- `PRESS_SCALE` (`0.97`) is ONLY for standalone compact actions (`Button`, `Toggle`, `Checkbox`, `Radio`, `ToolbarButton`). NEVER scale popup triggers, `Select`, `Tabs`, `Switch`, or `Tile`.
+- Duration tiers: Fast `150ms/120ms` (popups & press), Base `200ms/150ms` (tabs, switch, dialog, accordion), Emphasized `300ms/220ms` (drawer) & `360ms` (3D stacked toast).
+
+## Accessibility & Reduced Motion Contract
+- With **reduced motion**, `@media (prefers-reduced-motion: reduce)` disables CSS transitions and keyframes. Motion components check `useReducedMotion()` or `useReducedMotionPreference()`. Recharts charts use `useChartAnimate(animate)` from `@/components/ui/chart` to turn off SVG animations.
+- For **keyboard navigation in charts**, pass a nonempty `a11ySummary` array to `ChartContainer` to enable focus and `aria-live="polite"` announcements. `LineChart`, `AreaChart`, `BarChart`, `PieChart`, `RadarChart`, `ComposedChart`, and `WaterfallChart` supply it for their data. Use ← / ↑ for the previous point, → / ↓ for the next, and Home / End for the first or last. Esc clears the active point and keeps focus on the chart.
+- To **reorder items with the keyboard**, focus a `SortableListBlock` handle or a `KanbanBoardBlock` task. Press Space or Enter to pick it up and again to drop it. Use ↑ / ↓ to reorder and ← / → to move tasks between columns. Esc cancels the move. Tab drops the item and moves focus to the next control. See [the selection guide](/llms/selection-guide.md) for focus and announcement behavior.

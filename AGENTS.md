@@ -199,8 +199,8 @@ src/
 - **强调色只有一个，读 `accent`**：焦点环、选中态、链接、进度、图表第一个系列一律写 `glaze-accent-*`（`bg-glaze-accent-100`、`text-glaze-accent-700`、`ring-glaze-accent-500`、`HUE_PALETTES.accent`），带 `hue` 参数的组件默认 `hue = 'accent'`。不要在这些位置写死 `periwinkle` 或别的颜色。
 - `accent` 默认指向 periwinkle。换色在容器上加 `glaze-accent-<色>`（9 种之一），或者自己给 `--glaze-accent-50…900` 赋值；应用级写在 `<html>` 上，浮层才能跟着变。
 - `Hue` = 9 种柔彩色（`PastelHue`）+ `accent`；`TileTone` 15 种，`Status` 5 种，类型都在 `lib/tokens.ts`，不要另造。
-- **一个页面一个主色**：页面和区块在根元素上定一个 `glaze-accent-<色>`，卡片用 `tone="white"`、`tone="accent"` 和最多一张深色卡。其余柔彩色只用来表达状态（`SEMANTIC_TOKENS`、`TREND_HUES`）和确实需要区分的类别（标签、日历分类），不拿来给卡片换底色。
-- 卡片比例：约 70% 白卡、20% `accent` 卡、10% 深色卡（最多 1–2 张）。
+- **卡片配色按三档模式选 `BENTO_PALETTES`**：页面根元素定一个 `glaze-accent-<色>` 作为控件强调色，卡片底色从 `lib/tokens.ts` 的 `BENTO_PALETTES` 选档——`restrained`（`monochrome-pro`：约 70% 白卡、20% `accent`、≤2 深色，适合金融/运维/后台）、`harmonious`（`mineral-cool` / `glaze-studio`：约 55% 白卡、2–3 种邻近柔彩 + 1 张同色系深色，适合协作/AI/分析）、`expressive`（`botanical` / `warm-editorial` / `pastel-bento`：约 35–45% 白卡、4–5 种协调柔彩 + 1–2 张深色，适合个人 OS/智能家居/创作者/展示页）。
+- **多色排布四约束**：大/密集卡（`L`/`T`/`F` 表格、表单、长列表、多系列图）用 `tone="white"`；柔彩落在 `S`/`W` 重点卡；相邻不重复同柔彩、不紧贴两张深色卡；金融/运维页不把 `coral`/`mint` 当纯装饰底色。
 - 图表系列默认取 `DATAVIZ_PALETTES.series`（强调色、强调色深、中性灰、强调色浅，第五个系列起才换色系）；只有互不相关的类别才显式传 `DATAVIZ_PALETTES.categorical`。
 - 状态标签（`StatusPill`、`HueTag`）只放在状态需要被注意到的地方，一张卡最多一个；涨跌幅写成带颜色的文字，不套底色。
 

@@ -236,6 +236,145 @@ export const DEEP_TILE_HEX: Record<ThemeMode, Record<DarkTone, string>> = {
   dark: { 'sky-dark': '#084066', 'lilac-dark': '#53245A', 'aqua-dark': '#024742', ink: '#2A2F38' },
 }
 
+/** Page-level color restraint tiers for Bento grids. */
+export type ColorMode = 'restrained' | 'harmonious' | 'expressive'
+
+/** Curated multi-tone and monochrome Bento palette identifiers. */
+export type BentoPaletteId =
+  | 'monochrome-pro'
+  | 'mineral-cool'
+  | 'glaze-studio'
+  | 'botanical'
+  | 'warm-editorial'
+  | 'pastel-bento'
+
+/** Semantic role of a card inside a Bento grid when assigning a tile tone. */
+export type BentoCardRole = 'hero' | 'dense' | 'highlight' | 'feature'
+
+export interface BentoPalette {
+  id: BentoPaletteId
+  /** English display name */
+  en: string
+  /** Chinese display name */
+  cn: string
+  /** Color restraint tier: restrained (1 hue), harmonious (2–3 hues), or expressive (3–5 hues) */
+  mode: ColorMode
+  /** Recommended root accent hue */
+  accent: PastelHue
+  /** CSS class to apply on the page container or `<html>` */
+  accentClass: `glaze-accent-${PastelHue}`
+  /** Deep anchor tone for 1–2 hero cards */
+  hero: DarkTone
+  /** Coordinated pastel tile tones ordered from primary to secondary accent */
+  tones: readonly TileTone[]
+  /** Target percentage of `white` tiles across the page (0–100) */
+  whiteShare: number
+  /** Recommended product and page domains */
+  useCase: string
+}
+
+/**
+ * Curated Bento tile palettes combining Glaze's pastel and deep tones.
+ * Pick one palette per page based on product tone instead of combining arbitrary hues:
+ * - `restrained`: ~70% white, `accent` + deep anchor (finance, enterprise admin, ops)
+ * - `harmonious`: ~55% white, 2–3 analogous hues + matching deep anchor (workspace, AI, analytics)
+ * - `expressive`: ~35–40% white, 4–5 balanced pastel hues + deep anchor (personal OS, smart home, creator)
+ */
+export const BENTO_PALETTES: Record<BentoPaletteId, BentoPalette> = {
+  'monochrome-pro': {
+    id: 'monochrome-pro',
+    en: 'Monochrome Pro',
+    cn: '专业单色',
+    mode: 'restrained',
+    accent: 'periwinkle',
+    accentClass: 'glaze-accent-periwinkle',
+    hero: 'ink',
+    tones: ['accent'],
+    whiteShare: 70,
+    useCase: 'Finance terminals, enterprise admin consoles, cloud observability, audit and settings',
+  },
+  'mineral-cool': {
+    id: 'mineral-cool',
+    en: 'Mineral Cool',
+    cn: '清透矿蓝',
+    mode: 'harmonious',
+    accent: 'sky',
+    accentClass: 'glaze-accent-sky',
+    hero: 'sky-dark',
+    tones: ['sky', 'aqua', 'periwinkle'],
+    whiteShare: 55,
+    useCase: 'DevOps consoles, homelab dashboards, analytics, technical productivity tools',
+  },
+  'glaze-studio': {
+    id: 'glaze-studio',
+    en: 'Glaze Studio',
+    cn: '经典釉彩',
+    mode: 'harmonious',
+    accent: 'lilac',
+    accentClass: 'glaze-accent-lilac',
+    hero: 'lilac-dark',
+    tones: ['lilac', 'periwinkle', 'sky', 'peach'],
+    whiteShare: 55,
+    useCase: 'AI studios, engineering workspaces, creative SaaS, product showcases',
+  },
+  botanical: {
+    id: 'botanical',
+    en: 'Botanical Living',
+    cn: '自然植萃',
+    mode: 'expressive',
+    accent: 'aqua',
+    accentClass: 'glaze-accent-aqua',
+    hero: 'aqua-dark',
+    tones: ['mint', 'aqua', 'lemon', 'peach'],
+    whiteShare: 40,
+    useCase: 'Smart home consoles, solar and energy monitoring, health and wellness dashboards',
+  },
+  'warm-editorial': {
+    id: 'warm-editorial',
+    en: 'Warm Editorial',
+    cn: '暖调生活',
+    mode: 'expressive',
+    accent: 'coral',
+    accentClass: 'glaze-accent-coral',
+    hero: 'ink',
+    tones: ['peach', 'lemon', 'rose', 'coral'],
+    whiteShare: 40,
+    useCase: 'Creator hubs, social profiles, lifestyle apps, editorial landing pages',
+  },
+  'pastel-bento': {
+    id: 'pastel-bento',
+    en: 'Pastel Bento',
+    cn: '轻盈多彩',
+    mode: 'expressive',
+    accent: 'periwinkle',
+    accentClass: 'glaze-accent-periwinkle',
+    hero: 'ink',
+    tones: ['sky', 'peach', 'mint', 'lilac', 'lemon'],
+    whiteShare: 35,
+    useCase: 'Personal life OS, multi-topic daily dashboards, expressive Bento portfolios',
+  },
+}
+
+/** Curated Bento palettes in display order. */
+export const BENTO_PALETTE_LIST: readonly BentoPalette[] = Object.values(BENTO_PALETTES)
+
+/**
+ * Picks a tile tone from a curated Bento palette by card role:
+ * - `hero`: deep anchor tone (`ink` / `*-dark`)
+ * - `dense`: `'white'` for tables, forms, long lists, and complex charts
+ * - `highlight` / `feature`: cycles through the palette's coordinated pastel tones
+ */
+export function pickBentoTone(
+  paletteId: BentoPaletteId,
+  role: BentoCardRole,
+  slotIndex = 0,
+): TileTone {
+  const p = BENTO_PALETTES[paletteId]
+  if (role === 'dense') return 'white'
+  if (role === 'hero') return p.hero
+  return p.tones[Math.abs(slotIndex) % p.tones.length] ?? 'accent'
+}
+
 export type NeutralKey =
   | 'n0'
   | 'canvas'

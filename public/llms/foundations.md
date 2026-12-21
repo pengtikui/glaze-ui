@@ -14,11 +14,12 @@
 - Single-line controls are `40px` tall (`h-10`), small ones `32px` (`h-8`). Fields use `PILL_CONTROL` + `CONTROL_SOFT` / `CONTROL_WHITE` from `@/lib/motion`: borderless by default, with an accent focus ring.
 - Cards size to their content. When a short card sits beside a tall one, give it more content or change its grid span; do not let `justify-between` push content to the top and bottom with a hole in the middle.
 
-## Four-Layer Architecture
-1. **UI Components** (`@/components/ui/*`): 115 atomic Base UI, primitive, chart, AI, and topology components.
-2. **Cards** (`@/components/cards/*`, URL `/cards`): 171 specialized Bento tile components across S/W/T/L/F sizes.
-3. **Blocks** (`@/components/blocks/*`, URL `/blocks`): 49 reusable multi-component business modules (Auth, KPI Overview, CRUD Data Management, Pricing, Calendar Booking, AI Workbench, etc.).
-4. **Pages** (`@/components/pages/*`, URL `/pages`): 19 full end-to-end application pages previewable standalone at `/view/pages/<slug>`.
+## Four-Layer Architecture & Top-Down Lookup Protocol
+Before writing any custom UI, check existing Glaze assets in **top-down order** using [the compact catalog](/llms/catalog-compact.md):
+1. **Pages** (`@/components/pages/*`, URL `/pages`): 19 full end-to-end application pages previewable standalone at `/view/pages/<slug>`. Check first for full-screen reference structure and palette usage.
+2. **Blocks** (`@/components/blocks/*`, URL `/blocks`): 49 reusable multi-component business modules (Auth, KPI Overview, CRUD Data Management, Pricing, Calendar Booking, AI Workbench, Approvals, API Keys, etc.). Install a Block whenever a section matches a business workflow.
+3. **Cards** (`@/components/cards/*`, URL `/cards`): 171 specialized Bento tile components across S/W/T/L/F sizes. Never hand-roll a card that already exists (e.g., KPI metric, sparkline, progress ring, weather, order tracking, API key, poll, approval request, countdown).
+4. **UI Components** (`@/components/ui/*`): 115 atomic Base UI, primitive, chart, AI, and topology components. Compose `<Tile>` + UI components only when no Block or Card covers the requirement.
 
 ## Typography
 - Default font stacks (all SIL OFL): `--font-display` and `--font-sans` pair `IBM Plex Sans` with `Noto Sans SC` (falling back to native OS fonts when webfonts are not loaded); `--font-mono` pairs `IBM Plex Mono` with CJK sans-serif fallbacks so inline Chinese comments never drop to Songti/serif.
@@ -37,7 +38,11 @@
 - **Setting the brand color**: `accent` points at periwinkle by default. Put `glaze-accent-<hue>` (one of the 9 hues) on `<html>` or any container, or assign `--glaze-accent-50 … --glaze-accent-900` yourself for a custom brand scale. App-wide accents go on `<html>` so portalled overlays follow.
 - **9 Pastel Hue Families** (`PastelHue`): `sky`, `mint`, `peach`, `lilac`, `rose`, `lemon`, `aqua`, `periwinkle`, `coral` — each with 6 shades: `50, 100, 300, 500, 700, 900`. `Hue` = `PastelHue | 'accent'`.
 - **15 Tile Tones** (`TileTone`): `white`, `accent`, 9 pastel hues, and 4 deep tones (`sky-dark`, `lilac-dark`, `aqua-dark`, `ink`).
-- **One main color per screen**: build pages from `tone="white"` (about 70%), `tone="accent"` (about 20%) and at most one or two deep tiles. The other pastel hues are for status (`SEMANTIC_TOKENS`, `TREND_HUES`) and for categories a reader must tell apart (tags, calendar categories) — not for giving each card its own background.
+- **3 Bento Color Modes & Curated Palettes** (`BENTO_PALETTES` in `@/lib/tokens`, full guide in [/llms/color-recipes.md](/llms/color-recipes.md)):
+  - **Restrained** (`monochrome-pro`): ~70% `white`, ~20% `accent`, ≤2 deep anchors — for finance terminals, enterprise admin, cloud ops, and settings.
+  - **Harmonious** (`mineral-cool`, `glaze-studio`): ~55% `white`, 2–3 analogous pastel hues, 1 matching deep anchor — for AI studios, engineering workspaces, and analytics.
+  - **Expressive** (`botanical`, `warm-editorial`, `pastel-bento`): ~35–40% `white`, 4–5 coordinated pastel hues, 1–2 deep anchors — for personal OS, smart home, creator hubs, and Bento showcases.
+  - Keep dense cards (tables, forms, long lists, complex charts, `L`/`F` tiles) on `tone="white"`; assign pastel tones to `S`/`W` highlight tiles; avoid adjacent identical pastel tones or adjacent deep tiles.
 - **Charts**: series default to `DATAVIZ_PALETTES.series` (accent, deep accent, neutral, light accent; other hues only from the fifth series). Pass `DATAVIZ_PALETTES.categorical` only for unrelated categories.
 - **Status tags** (`StatusPill`, `HueTag`): at most one per card, only where the status needs attention. Write deltas (`+18.4%`) as colored text without a pill.
 - **5 Semantic Statuses** (`Status`): `normal` (mint), `warning` (peach), `error` (coral), `info` (sky), `disabled` (neutral).

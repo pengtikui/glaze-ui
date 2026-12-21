@@ -145,6 +145,9 @@ export interface DocsUiMessages {
     detailsAria: (title: string) => string
   }
   aiEndpoints: {
+    compactCatalog: string
+    catalogIndex: string
+    colorRecipes: string
     directory: string
     fullDocs: string
     foundations: string
@@ -305,6 +308,9 @@ export const UI_MESSAGES: Record<Locale, DocsUiMessages> = {
       detailsAria: (title) => `${title} 详情`,
     },
     aiEndpoints: {
+      compactCatalog: '全量紧凑目录',
+      catalogIndex: '结构化索引 JSON',
+      colorRecipes: '多色卡片配方',
       directory: '目录',
       fullDocs: '完整文档',
       foundations: '设计规范',
@@ -466,6 +472,9 @@ export const UI_MESSAGES: Record<Locale, DocsUiMessages> = {
       detailsAria: (title) => `${title} details`,
     },
     aiEndpoints: {
+      compactCatalog: 'Compact Catalog',
+      catalogIndex: 'Catalog Index JSON',
+      colorRecipes: 'Color Recipes',
       directory: 'Index',
       fullDocs: 'Full Docs',
       foundations: 'Foundations',

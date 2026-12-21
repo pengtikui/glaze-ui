@@ -100,7 +100,7 @@ const DEFAULT_FEATURES: ShowcaseFeatureItem[] = [
     metric: '平均 42 秒',
     icon: RocketIcon,
     hue: 'sky',
-    tone: 'white',
+    tone: 'sky',
   },
   {
     id: 'compose',
@@ -126,8 +126,8 @@ const DEFAULT_FEATURES: ShowcaseFeatureItem[] = [
     description: '静态资源与边缘函数自动分发至最近节点，跨区访问同样流畅。',
     metric: '< 35ms TTFB',
     icon: GlobeIcon,
-    hue: 'aqua',
-    tone: 'white',
+    hue: 'peach',
+    tone: 'peach',
   },
 ]
 

@@ -39019,6 +39019,7 @@
         "@glaze/switch-card",
         "@glaze/temperature-card",
         "@glaze/toast",
+        "@glaze/tokens",
         "@glaze/weather-card",
         "@glaze/weather-forecast-card"
       ],
@@ -39113,6 +39114,7 @@
         "@glaze/streak-card",
         "@glaze/style",
         "@glaze/toast",
+        "@glaze/tokens",
         "@glaze/water-intake-card"
       ],
       "categories": [

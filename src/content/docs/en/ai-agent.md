@@ -1,23 +1,36 @@
 ---
 title: Using Glaze with AI
 navLabel: AI Agent
-description: Documentation endpoints, agent rules, and MCP setup for Cursor, Claude Code, and other coding agents.
+description: Documentation endpoints, agent rules, and MCP setup for Codex, Claude Code, and other coding agents.
 order: 4
 interactiveWidget: ai-endpoints
 ---
+
+## Install the Agent Skill (Recommended)
+
+Install the official Glaze Agent Skill so your coding agent has the compact full catalog, top-down routing protocol, and multi-tone Bento color recipes locally — no external URL fetches required:
+
+```bash
+npx skills add pengtikui/glaze-ui
+```
+
+This bundles `SKILL.md` together with auto-synced `references/{catalog-compact,selection-guide,color-recipes,foundations}.md`.
 
 ## Endpoints
 
 | File | URL (GitHub Raw) | Contents |
 | --- | --- | --- |
-| `llms.txt` | `https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/llms.txt` | Index |
-| `llms-full.txt` | `https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/llms-full.txt` | Foundations, selection guide, and full component APIs |
+| `catalog-compact.md` | `https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/llms/catalog-compact.md` | **Start here**: single-file index of all 19 Pages, 49 Blocks, 171 Cards, and 115 UI Components |
+| `color-recipes.md` | `https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/llms/color-recipes.md` | 3 Color Modes, 6 curated `BENTO_PALETTES`, role mapping, and spatial rules |
+| `selection-guide.md` | `https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/llms/selection-guide.md` | Top-down lookup protocol, intent routing, anti-reinvention list, component comparisons, and keyboard contracts |
 | `foundations.md` | `https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/llms/foundations.md` | Visual tokens, dark mode, motion, and accessibility |
-| `selection-guide.md` | `https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/llms/selection-guide.md` | Component comparisons and keyboard / reduced-motion contracts |
+| `catalog-index.json` | `https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/llms/catalog-index.json` | Lightweight structured index with layers, sizes, keywords, and curated palettes |
+| `llms.txt` | `https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/llms.txt` | Index |
+| `llms-full.txt` | `https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/llms-full.txt` | Foundations, color recipes, selection guide, and full component APIs |
 | `registry.json` | `https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/r/registry.json` | All installable registry items |
 | `cards.md` | `https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/llms/cards.md` | 171 cards |
 | `blocks.md` | `https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/llms/blocks.md` | 49 blocks |
-| `pages.md` | `https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/llms/pages.md` | 19 pages |
+| `pages.md` | `https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/llms/pages.md` | 19 pages (annotated with color mode & palette) |
 
 ## Agent Rules
 
@@ -28,12 +41,18 @@ Add this block to your project's `AGENTS.md`, `CLAUDE.md`, or `.cursor/rules/gla
 - Registry: "@glaze": "https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/r/{name}.json"
 - Init: npx shadcn@latest add @glaze/style
 - Add: npx shadcn@latest add @glaze/<slug>
-- Docs: https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/{llms.txt,llms-full.txt,llms/selection-guide.md,llms/components/<slug>.md}
+- Docs: https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/llms/{catalog-compact.md,color-recipes.md,selection-guide.md,foundations.md,components/<slug>.md}
+- Lookup Protocol (BEFORE coding any UI):
+  1. Check `/llms/catalog-compact.md` (or local `glaze-ui` skill) top-down: **Pages (19) → Blocks (49) → Cards (171) → UI (115)**.
+  2. Never hand-roll an existing Block or Card (KPI metrics, rings, gauges, weather, power flow, API keys, order tracking, approvals, polls, AI chat/reasoning/tool calls/diffs, hold-to-confirm, JSON viewer, etc.) — install with `npx shadcn@latest add @glaze/<slug>`.
 - Visual:
   1. Canvas `bg-glaze-canvas`. <Tile> cards: built-in hairline border, NO shadow; do not add border or shadow classes.
   2. Single-line controls (Button, Input, Select, Tabs, SegmentedControl…): rounded-full, h-10, `bg-glaze-n25`, no border.
   3. Radii: Tile/Dialog/Drawer 24px, popups 16px, inset/multiline 14px, list rows 10px, menu items and icon boxes 8px.
-  4. One accent: selection, focus, links, progress and the first chart series use `glaze-accent-*` / `hue="accent"`. Set the brand with `glaze-accent-<hue>` on `<html>` (or assign `--glaze-accent-50…900`). Cards ≈70% `white`, 20% `accent`, ≤2 deep; other hues only for status and categories.
+  4. Accent & Multi-Tone Bento Cards (`BENTO_PALETTES` + `pickBentoTone` from `@/lib/tokens`, see `/llms/color-recipes.md`):
+     - UI controls/focus/links/first chart series always read one `accent` (`glaze-accent-<hue>` on `<html>` or page root).
+     - Pick 1 of 3 card color modes + curated palette: `restrained` (`monochrome-pro`: ~70% white, `accent`, ≤2 deep — finance/admin/ops), `harmonious` (`mineral-cool` / `glaze-studio`: ~55% white, 2–3 analogous pastels + matching `*-dark` — AI/workspace/analytics), or `expressive` (`botanical` / `warm-editorial` / `pastel-bento`: ~35–45% white, 4–5 coordinated pastels + 1–2 deep — personal OS/smart home/creator/showcase).
+     - Keep dense/large cards (`L`/`F` tables, forms, long lists, complex charts) on `tone="white"`; put pastels on `S`/`W` highlights; never place identical pastel tones or two deep cards adjacent; keep ≥35% white cards.
   5. Type: `text-2xs`…`text-6xl` only; sentences `text-sm`, meta `text-xs`; `font-medium` labels, `font-semibold` titles, `font-bold` only for figures ≥ `text-3xl`; titles `text-glaze-n900`; mono only for code and IDs.
   6. Tokens from @/lib/tokens. NEVER hard-code hex / `bg-white`: use `bg-glaze-*` / `text-glaze-*` utilities or `var(--glaze-*)`.
   7. Dark mode: `.dark` on <html> (`@/lib/theme`, `<ThemeToggle />`). Filled-dark = `bg-glaze-inverse text-glaze-on-inverse`; on `500` fills = `text-glaze-on-accent`; always-dark surfaces add `glaze-on-dark` and use `text-glaze-n0` inside; glass on pastel tiles = `glass()` / `glaze-glass-NN`.
@@ -76,3 +95,5 @@ Add this block to your project's `AGENTS.md`, `CLAUDE.md`, or `.cursor/rules/gla
 | `bg-sky-500 text-white` | `bg-glaze-sky-500 text-glaze-on-accent` |
 | `text-white` (on dark cards) | `text-glaze-n0` with `glaze-on-dark` on container |
 | `shadow-[0_1px_2px_rgba(…)]` | `shadow-glaze-subtle` |
+| Hand-rolling KPI / approval / tracking / API key / JSON cards | Check `/llms/catalog-compact.md` first and install the matching Block or Card |
+| Random rainbow pastel cards or colored backgrounds on dense tables | Pick a `BENTO_PALETTES` recipe: `white` for dense/large tiles, coordinated pastels on `S`/`W`, no adjacent identical tones |

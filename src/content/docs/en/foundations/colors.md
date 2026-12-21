@@ -11,7 +11,7 @@ interactiveWidget: foundations-colors
 
 - Always use token classes (`bg-glaze-*`, `text-glaze-*`, `border-glaze-*`) or `var(--glaze-*)`.
 - Never hard-code `#Hex`, `bg-white`, `text-white`, or `bg-white/60`, or dark mode will break.
-- Use one main color per page. Keep other colors for status and categories.
+- Keep interactive UI controls on one `accent`; combine multi-tone Bento cards using the curated `BENTO_PALETTES` modes instead of ad-hoc rainbow fills.
 
 ## Accent Color
 
@@ -65,18 +65,24 @@ The 9 colors are `sky`, `mint`, `peach`, `lilac`, `rose`, `lemon`, `aqua`, `peri
 
 A `100` fill paired with `700` or `900` text keeps contrast in both light and dark mode. Text on solid `500` fills uses `text-glaze-on-accent` (white in both modes).
 
-## Card Tones
+## Card Tones & Multi-Tone Bento Recipes
 
 `<Tile>` supports 15 `tone` values: `white`, `accent`, 9 pastel colors, and 4 dark tones (`ink`, `sky-dark`, `lilac-dark`, `aqua-dark`).
 
-Aim for **70% white · 20% accent · 10% dark** across a screen:
+Pick one of three color modes based on the product domain and reuse one of the 6 curated palettes exported as `BENTO_PALETTES` in `@/lib/tokens`:
 
-- Put standard content on `tone="white"`.
-- Put key metrics on `tone="accent"`.
-- Limit dark cards to one or two per page.
-- Reserve other pastel colors for status and distinct categories (tags, calendar events), not for coloring every card differently.
+| Mode | White Share | Palettes (`BENTO_PALETTES`) | Pastels + Deep Anchor | Best For |
+| --- | --- | --- | --- | --- |
+| **Restrained (`restrained`)** | ~70% | `monochrome-pro` | `accent` + `ink` (≤2 deep) | Finance terminals, enterprise admin, cloud ops, settings |
+| **Harmonious (`harmonious`)** | ~55% | `mineral-cool`, `glaze-studio` | 2–3 analogous pastels + matching `*-dark` (1 deep) | AI studios, engineering workspaces, SaaS analytics, productivity |
+| **Expressive (`expressive`)** | ~35–45% | `botanical`, `warm-editorial`, `pastel-bento` | 4–5 coordinated pastels + `ink` / `aqua-dark` (1–2 deep) | Personal life OS, smart home, creator hubs, Bento showcases |
 
-Use `glaze-glass-60` or `glass(0.6)` for translucent white blocks inside pastel cards, never `bg-white/60`.
+Four rules keep multi-tone grids clean and legible:
+
+- **Area-inverse saturation**: Keep dense or large cards (`L`, `T`, `F` tables, forms, long lists, complex charts) on `tone="white"`; apply pastel tones to smaller `S` / `W` highlight cards.
+- **No adjacent same-tone touching**: Avoid placing identical pastel tones side by side or stacked vertically; keep deep tiles to 1–2 per page and separated.
+- **White breathing floor**: Keep at least 35% `white` cards even in `expressive` mode.
+- **Inner-card restraint**: Use `glaze-glass-60` or `glass(0.6)` for translucent white blocks inside pastel cards (never `bg-white/60`), avoid stacking unrelated saturated tags on colored tiles, and avoid decorative `coral` / `mint` on ops or finance pages where status and market trends take priority.
 
 ## Neutrals
 
@@ -124,6 +130,8 @@ Page titles use `text-glaze-n900`, not accent colors.
 import {
   HUE_PALETTES,
   TILE_THEMES,
+  BENTO_PALETTES,
+  pickBentoTone,
   SEMANTIC_TOKENS,
   TREND_HUES,
   DATAVIZ_PALETTES,

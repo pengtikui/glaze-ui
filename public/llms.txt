@@ -5,20 +5,26 @@
 ## Quick CLI Reference
 
 - Repository: https://github.com/pengtikui/glaze-ui
+- Agent Skill (recommended — bundles compact catalog & color recipes locally): `npx skills add pengtikui/glaze-ui`
 - Registry URL Template: `https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/r/{name}.json`
 - Registry Manifest: `https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/r/registry.json`
+- Compact All-in-One Catalog (Pages -> Blocks -> Cards -> UI): `https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/llms/catalog-compact.md`
+- Structured JSON Catalog Index: `https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/llms/catalog-index.json`
 - Full Consolidated AI Reference: `https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/llms-full.txt`
 - Install Base Theme & Tokens: `npx shadcn@latest add @glaze/style`
 - Install Any Component, Card, Block, or Page: `npx shadcn@latest add @glaze/<name>`
 
 ## Core Documentation
 
+- [Compact Catalog — All 4 Layers](/llms/catalog-compact.md): **Start here.** Single-file index of all 19 Pages, 49 Blocks, 171 Cards, and 115 UI Components in top-down lookup order.
+- [Structured Catalog Index (JSON)](/llms/catalog-index.json): Lightweight machine-readable index with layers, sizes, domains, keywords, and Bento palettes.
+- [Multi-Tone Bento Color Recipes](/llms/color-recipes.md): 3 Color Modes (`restrained` / `harmonious` / `expressive`), 6 curated `BENTO_PALETTES`, semantic role mapping, and spatial composition rules.
 - [Getting Started & Registry Setup](/llms/getting-started.md): Configure `components.json`, install `@glaze/style`, and wrap providers.
-- [Design Foundations & Strict Rules](/llms/foundations.md): Canvas, shadowless cards, radius tiers and pill controls, type scale, one accent color and how to set it, class-driven dark mode, 4-col dense grid, Base UI v1.9 conventions, Typeset for rendered Markdown / AI output, CSS-first motion & accessibility rules.
-- [Component Selection Guide & Keyboard Contract](/llms/selection-guide.md): Decision tables for choosing between similar components (Select vs Combobox vs Menu, Dialog vs AlertDialog vs Drawer, charts, AI elements) plus keyboard & reduced-motion guarantees.
+- [Design Foundations & Strict Rules](/llms/foundations.md): Canvas, shadowless cards, radius tiers and pill controls, type scale, accent & Bento color modes, class-driven dark mode, 4-col dense grid, Base UI v1.9 conventions, Typeset for rendered Markdown / AI output, CSS-first motion & accessibility rules.
+- [Component Selection Guide & Keyboard Contract](/llms/selection-guide.md): Top-down lookup protocol, intent-to-asset routing, anti-reinvention table, similar component comparisons, plus keyboard & reduced-motion guarantees.
 - [171 Specialized Cards Catalog](/llms/cards.md): Complete index of S/W/T/L/F Bento cards (`/cards`).
 - [49 Reusable Business Blocks](/llms/blocks.md): Composite multi-component business modules (`/blocks`).
-- [19 Full Application Pages](/llms/pages.md): End-to-end pages and their standalone preview routes (`/pages`).
+- [19 Full Application Pages](/llms/pages.md): End-to-end pages, color modes/palettes, and standalone preview routes (`/pages`).
 - [1430 Glaze Icons](/llms/icons.md): Every icon name for `<FeatureIcon>`, grouped by category (`/icons`).
 
 ## Components — Primitives & Layout
