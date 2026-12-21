@@ -26,8 +26,8 @@ npx shadcn@latest add @glaze/ai-prompt-input
 
 | Key | Action |
 | --- | --- |
-| `Enter` | Send message |
-| `Shift + Enter` | Insert line break |
+| `Enter` | Submit the form by default, except during IME composition. When submitOnEnter is false, insert a line break |
+| `Shift + Enter` | Insert a line break |
 
 ## API Reference
 
@@ -64,7 +64,7 @@ Extends: `React.ComponentProps<'textarea'>`
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
-| `submitOnEnter?` | `boolean` | `true` | Enter submits the enclosing form, Shift+Enter inserts a newline |
+| `submitOnEnter?` | `boolean` | `true` | Enter submits the enclosing form unless composing text. Set to false to insert a line break instead. Shift+Enter always inserts a line break |
 | `maxRows?` | `number` | `6` | Max rows for auto-grow |
 
 ### AiPromptInputToolbar
@@ -279,7 +279,7 @@ export function AiPromptInputAttachment({
 }
 
 export interface AiPromptInputTextareaProps extends React.ComponentProps<'textarea'> {
-  /** Enter submits the enclosing form, Shift+Enter inserts a newline */
+  /** Enter submits the enclosing form unless composing text. Set to false to insert a line break instead. Shift+Enter always inserts a line break */
   submitOnEnter?: boolean
   /** Max rows for auto-grow */
   maxRows?: number

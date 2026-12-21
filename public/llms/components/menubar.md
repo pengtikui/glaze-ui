@@ -18,6 +18,7 @@ npx shadcn@latest add @glaze/menubar
 ## When to Use & Alternatives
 
 - Horizontal top command bar with multiple menus (File / Edit / View) in desktop editors, IDEs, or workbenches
+- MenubarShortcut displays the key combination. Bind the shortcut in your app
 
 | Alternative | When to Choose It Instead |
 | --- | --- |

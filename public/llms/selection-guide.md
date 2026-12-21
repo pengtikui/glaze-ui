@@ -11,7 +11,7 @@
 | [Autocomplete](/llms/components/autocomplete.md) | Free-text input with live dropdown suggestions | Value must be constrained to predefined options (use Combobox / Select) |
 | [Menu](/llms/components/menu.md) | Button-triggered action commands and nested submenus | Selecting a form value displayed on the trigger (use Select) |
 | [ContextMenu](/llms/components/context-menu.md) | Right-click actions on table rows, nodes, or canvas items | Needs an always-visible button for touch devices (use Menu) |
-| [Command](/llms/components/command.md) | ⌘K global search, navigation, and command execution palette | Dropdown filter for a single form field (use Combobox) |
+| [Command](/llms/components/command.md) | Global search, navigation, and command execution palette | Dropdown filter for a single form field (use Combobox) |
 | [Menubar](/llms/components/menubar.md) | Horizontal desktop command bar with multiple menus | Multi-column marketing or docs site navigation (use NavigationMenu) |
 | [NavigationMenu](/llms/components/navigation-menu.md) | Top horizontal site navigation with multi-column dropdown panels | Persistent left-side app directory (use Sidebar) |
 
@@ -133,7 +133,7 @@
 
 | Surface | Keyboard Interaction | Reduced Motion & Live Region |
 | --- | --- | --- |
-| Base UI Overlays & Selection | Focus trap, arrow-key navigation, and Esc to dismiss and restore focus to the trigger | Automatically disables CSS transitions under prefers-reduced-motion: reduce |
-| Recharts Charts | Focus the chart to step through data points, jump to first/last with Home/End, and clear focus with Esc | useChartAnimate disables Recharts animation; aria-live="polite" announces the active data point |
-| Drag & Drop Blocks | Space picks up or drops, ↑ / ↓ reorders, ← / → moves across columns (Kanban), and Esc cancels | aria-live="polite" announces pick-up, move, drop, and cancel states live |
-| Motion Components | Follows standard focus and keyboard activation; core actions never rely on hover alone | useReducedMotion() switches automatically to instant visibility or static frames |
+| Base UI Overlays & Selection | Tab and Shift + Tab cycle within modal dialogs and drawers, including AlertDialog. Popover closes by default when focus leaves. In Menu, Select, and Combobox, ↑ / ↓ highlight an item and Enter activates it. Esc dismisses the popup | Automatically disables CSS transitions under prefers-reduced-motion: reduce |
+| Recharts Charts | Focus the chart. Use ← / ↑ for the previous point and → / ↓ for the next. Home and End jump to the first and last points. Esc clears the active point and keeps focus on the chart | useChartAnimate disables Recharts animation; aria-live="polite" announces the active data point |
+| Drag & Drop Blocks | Focus a list handle or a Kanban task. Press Space or Enter to pick it up and again to drop it. Use ↑ / ↓ to reorder and ← / → to move tasks between columns. Esc cancels the move. Tab drops the item and moves focus to the next control | An aria-live="polite" region announces pickup, movement, drop, and cancellation. Keyboard focus follows the task across columns |
+| Motion Components | Use Tab to focus a button and Enter or Space to activate it. RollingNumber only displays a number | With reduced motion, content appears immediately or stays still |

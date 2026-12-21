@@ -29,7 +29,8 @@ npx shadcn@latest add @glaze/popover
 
 | Key | Action |
 | --- | --- |
-| `Enter / Space` | Open or close the popover |
+| `Enter / Space` | Open or close the popover from its trigger button |
+| `Tab / Shift + Tab` | Move through controls. By default the popover closes when focus leaves |
 | `Esc` | Close and return focus to the trigger |
 
 - **Reduced Motion**: Automatically disables transitions and pulse animations when reduced motion is enabled

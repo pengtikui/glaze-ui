@@ -1615,7 +1615,14 @@ export function Example({ nodes, edges }: { nodes: any[]; edges: any[] }) {
       surface: 'canvas',
       align: 'start',
       minHeight: 460,
-      code: `<TopologyCanvas nodes={nodes} edges={edges} direction={direction} animateFlow={animateFlow}>
+      code: `<TopologyCanvas
+  nodes={nodes}
+  edges={edges}
+  direction={direction}
+  animateFlow={animateFlow}
+  searchQuery={searchQuery}
+  statusFilter={statusFilter}
+>
   <TopologyLegend position="top-left" />
   <TopologyToolbar position="bottom-center">
     <TopologyToolbarSearch value={searchQuery} onValueChange={setSearchQuery} />

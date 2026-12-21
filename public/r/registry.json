@@ -29441,7 +29441,7 @@
       "name": "kbd",
       "type": "registry:ui",
       "title": "Kbd",
-      "description": "Keycap label for displaying keyboard keys and shortcut combinations.",
+      "description": "A label for keys and key combinations. Bind shortcuts in your app.",
       "dependencies": [
         "cn"
       ],
@@ -30164,7 +30164,7 @@
       "name": "command",
       "type": "registry:ui",
       "title": "Command",
-      "description": "⌘K search and command palette.",
+      "description": "A palette for finding pages and running commands.",
       "dependencies": [
         "@base-ui/react",
         "@phosphor-icons/react",
@@ -31621,6 +31621,7 @@
         "motion"
       ],
       "registryDependencies": [
+        "@glaze/motion",
         "@glaze/style",
         "@glaze/tokens"
       ],
@@ -37091,6 +37092,7 @@
       "title": "Drag-and-Drop Kanban Board (KanbanBoardBlock)",
       "description": "Drag-and-drop multi-column task board.",
       "dependencies": [
+        "@dnd-kit/dom",
         "@dnd-kit/helpers",
         "@dnd-kit/react",
         "@phosphor-icons/react",
@@ -37125,6 +37127,7 @@
       "title": "Sortable Priority List (SortableListBlock)",
       "description": "Drag-to-prioritize backlog list with automatic capacity cutoff line.",
       "dependencies": [
+        "@dnd-kit/dom",
         "@dnd-kit/helpers",
         "@dnd-kit/react",
         "@phosphor-icons/react",

@@ -29,7 +29,6 @@
   "低优先级": "Low priority",
   "`${task.title}，按空格键抓起并用方向键移动`": "`${task.title}, press Space to pick up and arrow keys to move`",
   "打开 ${task.title}": "Open ${task.title}",
-  "拖拽调整「${column.title}」列顺序": "Reorder column ${column.title}",
   "在「${column.title}」添加任务": "Add task to ${column.title}",
   "placeholder=\"任务标题\"": "placeholder=\"Task title\"",
   "拖到这里": "Drop here",
@@ -47,5 +46,11 @@
   "placeholder=\"请选择\"": "placeholder=\"Select\"",
   "未命名任务": "Untitled task",
   "新建任务": "New task",
-  "已移至「${columnMap.get(to)?.title ?? to}」": "moved to ${columnMap.get(to)?.title ?? to}"
+  "已移至「${columnMap.get(to)?.title ?? to}」": "moved to ${columnMap.get(to)?.title ?? to}",
+  "`${task.title}，按空格键放下，Esc 取消`": "`${task.title}, press Space to drop or Esc to cancel`",
+  "调整「${column.title}」列顺序，空格抓起或放下，左右键移动，Esc 取消": "Reorder ${column.title}. Press Space to pick up or drop, left or right to move, and Esc to cancel",
+  "已抓起「${label}」": "Picked up ${label}",
+  "「${label}」列已移至第 ${target.sortable.index + 1} 位": "Moved the ${label} column to position ${target.sortable.index + 1}",
+  "已取消移动「${label}」列": "Canceled moving the ${label} column",
+  "已将「${label}」列放在第 ${next.indexOf(id) + 1} 位": "Dropped the ${label} column at position ${next.indexOf(id) + 1}"
 }

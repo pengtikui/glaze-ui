@@ -27,9 +27,9 @@ npx shadcn@latest add @glaze/otp-field
 
 | Key | Action |
 | --- | --- |
-| `← / →` | Move cursor between input slots |
-| `Backspace` | Clear current slot and move back one slot |
-| `⌘V / Ctrl+V` | Paste and distribute a full code across slots |
+| `← / →` | Move the cursor between slots |
+| `Backspace` | Delete the current digit and move back. In an empty slot, delete the previous digit. The remaining digits shift left |
+| `⌘V / Ctrl+V` | Paste a code across the slots |
 
 ## API Reference
 

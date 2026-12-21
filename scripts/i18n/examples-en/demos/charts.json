@@ -4,7 +4,7 @@
   "深色卡片": "Dark tile",
   "放在深色 Tile 里，图表自动用深色配色，不用传 tone。": "Inside a dark Tile, charts automatically adopt the dark palette without passing tone.",
   "深色提示卡、虚线标识与键盘导航": "Dark tooltip, dashed indicator, and keyboard navigation",
-  "ChartTooltipContent 支持 surface=\"ink\"、indicator=\"dashed\" 与格式化回调；ChartContainer 传 a11ySummary 开启键盘左右键逐点播报。": "ChartTooltipContent supports surface=\"ink\", indicator=\"dashed\", and formatter callbacks; pass a11ySummary to ChartContainer for arrow-key announcements.",
+  "ChartTooltipContent 可设置 surface=\"ink\"、indicator=\"dashed\" 和格式化回调。给 ChartContainer 传入非空的 a11ySummary 数组后，聚焦图表并用方向键逐点读取。": "ChartTooltipContent accepts surface=\"ink\", indicator=\"dashed\", and formatter callbacks. Pass a nonempty a11ySummary array to ChartContainer, then focus the chart and use the arrow keys to read each point.",
   "中心插槽 ChartCenter 与纵向图例": "ChartCenter slot and vertical legend",
   "ChartCenter 在绘图区中心叠加自定义内容；ChartLegendContent 设 layout=\"vertical\" 纵向排列图例。": "ChartCenter overlays custom content in the plot center; set layout=\"vertical\" on ChartLegendContent for a vertical legend.",
   "堆叠面积图": "Stacked area",

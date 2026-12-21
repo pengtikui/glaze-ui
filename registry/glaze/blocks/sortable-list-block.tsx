@@ -1,6 +1,7 @@
 import * as React from 'react'
+import { Accessibility } from '@dnd-kit/dom'
 import { move } from '@dnd-kit/helpers'
-import { DragDropProvider } from '@dnd-kit/react'
+import { DragDropProvider, PointerSensor } from '@dnd-kit/react'
 import { useSortable } from '@dnd-kit/react/sortable'
 import { ArrowCounterClockwise, DotsSixVertical, FloppyDisk, SortAscending } from '@phosphor-icons/react'
 import { cn } from 'cn'
@@ -65,7 +66,8 @@ function SortableRow({
   grabbed: boolean
   onKeyboardAction: (e: React.KeyboardEvent<HTMLButtonElement>, item: SortableListItem, index: number) => void
 }) {
-  const { ref, handleRef, isDragging } = useSortable({ id: item.id, index })
+  // The handle owns keyboard reordering and its localized announcements.
+  const { ref, handleRef, isDragging } = useSortable({ id: item.id, index, sensors: [PointerSensor] })
   const active = isDragging || grabbed
 
   return (
@@ -81,9 +83,11 @@ function SortableRow({
       <button
         ref={handleRef}
         type="button"
-        aria-pressed={grabbed}
+        aria-pressed={active}
         aria-label={`拖拽或按空格调整「${item.title}」顺序，当前第 ${index + 1} / ${total} 位`}
-        onKeyDown={(e) => onKeyboardAction(e, item, index)}
+        onKeyDown={(e) => {
+          if (!isDragging) onKeyboardAction(e, item, index)
+        }}
         className="inline-flex h-9 w-7 shrink-0 cursor-grab touch-none items-center justify-center rounded-full text-glaze-n500 outline-none hover:text-glaze-n900 focus-visible:ring-2 focus-visible:ring-glaze-periwinkle-500 active:cursor-grabbing"
       >
         <DotsSixVertical size={18} weight="bold" />
@@ -132,13 +136,27 @@ export function SortableListBlock({
   const [liveMessage, setLiveMessage] = React.useState('')
   const snapshot = React.useRef(items)
 
+  const finishMove = React.useCallback((id: string, canceled = false) => {
+    const index = items.findIndex((item) => item.id === id)
+    const item = items[index]
+    setGrabbedId(null)
+    if (canceled) setItems(snapshot.current)
+    if (!item) return
+    setLiveMessage(
+      canceled
+        ? `已取消移动「${item.title}」`
+        : `已放置「${item.title}」在第 ${index + 1} / ${items.length} 位`,
+    )
+  }, [items])
+
   const handleKeyboardAction = React.useCallback(
     (e: React.KeyboardEvent<HTMLButtonElement>, item: SortableListItem, index: number) => {
+      if (e.defaultPrevented) return
       if (e.key === ' ' || e.key === 'Enter') {
         e.preventDefault()
+        if (e.repeat) return
         if (grabbedId === item.id) {
-          setGrabbedId(null)
-          setLiveMessage(`已放置「${item.title}」在第 ${index + 1} / ${items.length} 位`)
+          finishMove(item.id)
         } else {
           snapshot.current = items
           setGrabbedId(item.id)
@@ -149,9 +167,7 @@ export function SortableListBlock({
       if (grabbedId !== item.id) return
       if (e.key === 'Escape') {
         e.preventDefault()
-        setItems(snapshot.current)
-        setGrabbedId(null)
-        setLiveMessage(`已取消移动「${item.title}」`)
+        finishMove(item.id, true)
         return
       }
       if (e.key === 'ArrowUp' || e.key === 'ArrowDown') {
@@ -168,7 +184,7 @@ export function SortableListBlock({
         setLiveMessage(`「${item.title}」已移至第 ${nextIndex + 1} / ${items.length} 位`)
       }
     },
-    [grabbedId, items],
+    [finishMove, grabbedId, items],
   )
 
   // Walk the ranking top-down: an item is committed while the running total still fits.
@@ -222,18 +238,27 @@ export function SortableListBlock({
 
       <div className="grid grid-cols-1 items-start gap-4 lg:grid-cols-[minmax(0,1fr)_260px]">
         <DragDropProvider
-          onDragStart={() => {
+          // The block owns drag announcements and ARIA state for both input methods.
+          plugins={(defaults) => defaults.filter((plugin) => plugin !== Accessibility)}
+          onDragStart={({ operation: { source } }) => {
             snapshot.current = items
+            const item = items.find((item) => item.id === source?.id)
+            if (item) setLiveMessage(`已抓起「${item.title}」`)
           }}
           onDragOver={(event) => setItems((prev) => move(prev, event))}
-          onDragEnd={(event) => {
-            if (event.canceled) setItems(snapshot.current)
+          onDragEnd={({ operation: { source }, canceled }) => {
+            if (source) finishMove(String(source.id), canceled)
           }}
         >
           <span className="sr-only" aria-live="polite" aria-atomic="true">
             {liveMessage}
           </span>
-          <ol className="m-0 flex list-none flex-col gap-2 p-0">
+          <ol
+            className="m-0 flex list-none flex-col gap-2 p-0"
+            onBlur={() => {
+              if (grabbedId !== null) finishMove(grabbedId)
+            }}
+          >
             {items.map((item, index) => (
               <SortableRow
                 key={item.id}

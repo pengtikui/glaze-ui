@@ -2631,7 +2631,7 @@ export function AppShell() {
       {
         id: 'variants-and-collapsible',
         title: '布局与收起',
-        description: 'variant 可选 floating、sidebar、inset；collapsible 可选 icon、offcanvas。',
+        description: 'variant 可选 floating、sidebar、inset，collapsible 可选 icon、offcanvas。本页示例启用了 contained，侧边栏快捷键已停用。',
         align: 'start',
         surface: 'canvas',
         render: () => <SidebarVariantsDemo />,

@@ -23,6 +23,13 @@ npx shadcn@latest add @glaze/sidebar
 | [Drawer](/llms/components/drawer.md) | Temporary detail or filter panels dismissed after use |
 | [NavigationMenu](/llms/components/navigation-menu.md) | Horizontal top-level site navigation |
 
+## Keyboard & Reduced Motion
+
+| Key | Action |
+| --- | --- |
+| `Enter / Space` | Toggle the sidebar when its trigger has focus |
+| `⌘B / Ctrl+B` | Toggle the sidebar. Use shortcut to change the key. Set it to false or enable contained to disable the shortcut |
+
 ## API Reference
 
 ### useSidebar
@@ -41,7 +48,7 @@ Extends: `React.ComponentProps<'div'>`
 | `openMobile?` | `boolean` | — | Whether the mobile drawer is open |
 | `onOpenMobileChange?` | `(open: boolean) => void` | — | — |
 | `variant?` | `SidebarVariant` | `'floating'` | Appearance, shared by Sidebar and SidebarInset |
-| `shortcut?` | `string \| false` | `'b'` | Shortcut letter combined with ⌘ / Ctrl; pass false to disable |
+| `shortcut?` | `string \| false` | `'b'` | Shortcut letter paired with ⌘ or Ctrl. Disabled when false or when contained is enabled |
 | `contained?` | `boolean` | `false` | Placed in a bounded container (e.g. a docs preview) instead of filling the viewport |
 
 ### Sidebar
@@ -262,7 +269,7 @@ export interface SidebarProviderProps extends React.ComponentProps<'div'> {
   onOpenMobileChange?: (open: boolean) => void
   /** Appearance, shared by Sidebar and SidebarInset */
   variant?: SidebarVariant
-  /** Shortcut letter combined with ⌘ / Ctrl; pass false to disable */
+  /** Shortcut letter paired with ⌘ or Ctrl. Disabled when false or when contained is enabled */
   shortcut?: string | false
   /** Placed in a bounded container (e.g. a docs preview) instead of filling the viewport */
   contained?: boolean
@@ -561,7 +568,7 @@ export function SidebarTrigger({
 }: ButtonProps) {
   const { isMobile, state, toggleSidebar } = useSidebar()
   const isCollapsed = state === 'collapsed'
-  const label = isMobile ? '打开导航菜单' : isCollapsed ? '展开侧边栏 (⌘B)' : '收起侧边栏 (⌘B)'
+  const label = isMobile ? '打开导航菜单' : isCollapsed ? '展开侧边栏' : '收起侧边栏'
 
   const button = (
     <Button
@@ -604,7 +611,7 @@ export function SidebarRail({ className, ...props }: React.ComponentProps<'butto
       type="button"
       data-slot="sidebar-rail"
       aria-label={state === 'collapsed' ? '展开侧边栏' : '收起侧边栏'}
-      title={state === 'collapsed' ? '展开侧边栏 (⌘B)' : '收起侧边栏 (⌘B)'}
+      title={state === 'collapsed' ? '展开侧边栏' : '收起侧边栏'}
       tabIndex={-1}
       onClick={toggleSidebar}
       className={cn(

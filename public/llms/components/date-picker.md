@@ -27,7 +27,7 @@ npx shadcn@latest add @glaze/date-picker
 
 | Key | Action |
 | --- | --- |
-| `↑ / ↓ / ← / →` | Move focus across calendar days |
+| `↑ / ↓ / ← / →` | Move focus between dates in the calendar |
 | `Enter / Space` | Select the focused date |
 | `Esc` | Close the date popover |
 

@@ -1,6 +1,7 @@
 import * as React from 'react'
-import { motion, useReducedMotion } from 'motion/react'
+import { motion } from 'motion/react'
 import { cn } from 'cn'
+import { useReducedMotionPreference } from '@/lib/motion'
 import { alpha, HUE_PALETTES, type Hue } from '@/lib/tokens'
 
 export type AiTraceSpanKind = 'agent' | 'llm' | 'tool' | 'retrieval'
@@ -18,12 +19,13 @@ export interface AiTraceWaterfallProps extends React.ComponentProps<'div'> {
 
 interface AiTraceContextValue {
   totalMs: number
+  animateRows: boolean
   elapsedMs?: number
   selectedSpanId?: string
   onSelectSpan?: (id: string) => void
 }
 
-const AiTraceContext = React.createContext<AiTraceContextValue>({ totalMs: 1000 })
+const AiTraceContext = React.createContext<AiTraceContextValue>({ totalMs: 1000, animateRows: false })
 
 const TRACE_ROW_GRID = 'grid-cols-[minmax(112px,30%)_minmax(0,1fr)_116px]'
 
@@ -60,9 +62,11 @@ export function AiTraceWaterfall({
   children,
   ...props
 }: AiTraceWaterfallProps) {
+  const reducedMotion = useReducedMotionPreference()
+  const animateRows = elapsedMs !== undefined && reducedMotion === false
   const ctx = React.useMemo(
-    () => ({ totalMs: Math.max(1, totalMs), elapsedMs, selectedSpanId, onSelectSpan }),
-    [totalMs, elapsedMs, selectedSpanId, onSelectSpan],
+    () => ({ totalMs: Math.max(1, totalMs), elapsedMs, selectedSpanId, onSelectSpan, animateRows }),
+    [totalMs, elapsedMs, selectedSpanId, onSelectSpan, animateRows],
   )
 
   return (
@@ -181,10 +185,8 @@ export function AiTraceSpan({
   onClick,
   ...props
 }: AiTraceSpanProps) {
-  const reducedMotion = useReducedMotion()
-  const { totalMs, elapsedMs, selectedSpanId, onSelectSpan } = React.useContext(AiTraceContext)
+  const { totalMs, elapsedMs, selectedSpanId, onSelectSpan, animateRows } = React.useContext(AiTraceContext)
   const selected = selectedSpanId === id
-  const isLive = elapsedMs !== undefined
   const hue = status === 'error' ? 'coral' : KIND_HUE[kind]
   const palette = HUE_PALETTES[hue]
 
@@ -204,7 +206,7 @@ export function AiTraceSpan({
   return (
     <motion.div
       data-slot="ai-trace-span-row"
-      initial={isLive && !reducedMotion ? { opacity: 0, height: 0, y: -4 } : false}
+      initial={animateRows ? { opacity: 0, height: 0, y: -4 } : false}
       animate={{ opacity: 1, height: 'auto', y: 0 }}
       transition={ROW_TRANSITION}
       className="overflow-hidden"

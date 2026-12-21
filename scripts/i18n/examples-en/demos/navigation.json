@@ -34,7 +34,7 @@
   "加载骨架屏与自定义空态": "Loading skeleton and custom empty state",
   "loading 显示骨架行，empty 定制无数据时的占位视图。": "loading renders skeleton rows; empty customizes the placeholder when no data is present.",
   "布局与收起": "Variants and collapsible modes",
-  "variant 可选 floating、sidebar、inset；collapsible 可选 icon、offcanvas。": "variant accepts floating, sidebar, or inset; collapsible accepts icon or offcanvas.",
+  "variant 可选 floating、sidebar、inset，collapsible 可选 icon、offcanvas。本页示例启用了 contained，侧边栏快捷键已停用。": "Set variant to floating, sidebar, or inset and collapsible to icon or offcanvas. The examples on this page use contained, which disables the sidebar shortcut.",
   "操作按钮、分隔线、骨架屏与 useSidebar": "Actions, separator, skeleton, and useSidebar",
   "包含 SidebarGroupAction、SidebarMenuAction（支持 showOnHover）、SidebarSeparator、SidebarMenuSkeleton 与 useSidebar()。": "Demonstrates SidebarGroupAction, SidebarMenuAction (with showOnHover), SidebarSeparator, SidebarMenuSkeleton, and useSidebar().",
   "折叠中间层级": "Collapsed middle items",

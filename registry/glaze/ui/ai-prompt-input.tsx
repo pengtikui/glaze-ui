@@ -146,7 +146,7 @@ export function AiPromptInputAttachment({
 }
 
 export interface AiPromptInputTextareaProps extends React.ComponentProps<'textarea'> {
-  /** Enter submits the enclosing form, Shift+Enter inserts a newline */
+  /** Enter submits the enclosing form unless composing text. Set to false to insert a line break instead. Shift+Enter always inserts a line break */
   submitOnEnter?: boolean
   /** Max rows for auto-grow */
   maxRows?: number

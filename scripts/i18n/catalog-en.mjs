@@ -76,7 +76,7 @@ export const COMPONENTS_EN = {
     },
   },
   kbd: {
-    description: 'Keycap label for displaying keyboard keys and shortcut combinations.',
+    description: 'A label for keys and key combinations. Bind shortcuts in your app.',
     dataAttributes: {
       'data-variant': 'Visual style (soft | raised | ghost)',
       'data-size': 'Size preset (sm | md)',
@@ -314,7 +314,7 @@ export const COMPONENTS_EN = {
     },
   },
   command: {
-    description: '⌘K search and command palette.',
+    description: 'A palette for finding pages and running commands.',
     dataAttributes: {
       'data-selected': 'Present on the highlighted command item (cmdk)',
       'data-disabled': 'Present on disabled command items',

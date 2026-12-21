@@ -26,8 +26,8 @@ npx shadcn@latest add @glaze/color-swatch
 
 | Key | Action |
 | --- | --- |
-| `← / →` | Move selection across swatches |
-| `Space / Enter` | Confirm the focused swatch |
+| `Tab / Shift + Tab` | Move focus between swatches |
+| `Space / Enter` | Select the focused color |
 
 ## API Reference
 

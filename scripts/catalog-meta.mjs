@@ -196,7 +196,7 @@ export const COMPONENTS_CATALOG = [
     cnTitle: '快捷键',
     category: 'primitives',
     kind: 'primitive',
-    description: '展示键盘按键与组合快捷键的标签。',
+    description: '展示按键或组合键的标签，快捷键由应用绑定。',
     parts: ['Kbd', 'KbdGroup'],
     dataAttributes: [
       { attr: 'data-variant', desc: '外观（soft | raised | ghost）' },
@@ -799,7 +799,7 @@ export const COMPONENTS_CATALOG = [
     cnTitle: '命令面板',
     category: 'selection',
     kind: 'primitive',
-    description: '⌘K 搜索与命令面板。',
+    description: '搜索页面或执行命令的面板。',
     parts: [
       'Command',
       'CommandDialog',

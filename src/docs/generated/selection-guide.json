@@ -54,8 +54,8 @@
           "slug": "command",
           "title": "Command",
           "cnTitle": "命令面板",
-          "bestFor": "⌘K 全局搜索、跳转与命令执行面板",
-          "bestForEn": "⌘K global search, navigation, and command execution palette",
+          "bestFor": "全局搜索、跳转与命令执行面板",
+          "bestForEn": "Global search, navigation, and command execution palette",
           "avoidWhen": "表单里单个字段的下拉筛选（用 Combobox）",
           "avoidWhenEn": "Dropdown filter for a single form field (use Combobox)"
         },
@@ -839,13 +839,13 @@
       ],
       "blockSlugs": [],
       "keys": [
-        "Tab",
+        "Tab / Shift + Tab",
         "↑ / ↓",
         "Enter",
         "Esc"
       ],
-      "keyboard": "焦点闭环、方向键导航、Esc 关闭并归还焦点至触发器",
-      "keyboardEn": "Focus trap, arrow-key navigation, and Esc to dismiss and restore focus to the trigger",
+      "keyboard": "默认情况下，Tab 和 Shift + Tab 在 Dialog、AlertDialog 或 Drawer 内循环。Popover 默认在焦点移出时关闭。Menu、Select、Combobox 用 ↑ / ↓ 移动高亮，Enter 确认。Esc 关闭浮层",
+      "keyboardEn": "Tab and Shift + Tab cycle within modal dialogs and drawers, including AlertDialog. Popover closes by default when focus leaves. In Menu, Select, and Combobox, ↑ / ↓ highlight an item and Enter activates it. Esc dismisses the popup",
       "reducedMotion": "prefers-reduced-motion: reduce 时自动关闭过渡动画",
       "reducedMotionEn": "Automatically disables CSS transitions under prefers-reduced-motion: reduce"
     },
@@ -885,12 +885,13 @@
       ],
       "blockSlugs": [],
       "keys": [
-        "← / →",
+        "← / ↑",
+        "→ / ↓",
         "Home / End",
         "Esc"
       ],
-      "keyboard": "聚焦图表后按数据点逐步读取并跳至首尾，Esc 清除读取焦点",
-      "keyboardEn": "Focus the chart to step through data points, jump to first/last with Home/End, and clear focus with Esc",
+      "keyboard": "聚焦图表后，← / ↑ 读取上一个数据点，→ / ↓ 读取下一个。Home / End 跳到首尾。Esc 清除当前数据点，焦点留在图表上",
+      "keyboardEn": "Focus the chart. Use ← / ↑ for the previous point and → / ↓ for the next. Home and End jump to the first and last points. Esc clears the active point and keeps focus on the chart",
       "reducedMotion": "useChartAnimate 自动关闭 Recharts 动画；aria-live=\"polite\" 播报当前数据点",
       "reducedMotionEn": "useChartAnimate disables Recharts animation; aria-live=\"polite\" announces the active data point"
     },
@@ -904,15 +905,16 @@
         "kanban-board-block"
       ],
       "keys": [
-        "Space",
+        "Space / Enter",
         "↑ / ↓",
         "← / →",
-        "Esc"
+        "Esc",
+        "Tab"
       ],
-      "keyboard": "Space 抓起与确认、上下键排序、左右键跨列移动（看板）、Esc 取消复原",
-      "keyboardEn": "Space picks up or drops, ↑ / ↓ reorders, ← / → moves across columns (Kanban), and Esc cancels",
-      "reducedMotion": "aria-live=\"polite\" 实时播报抓起、移动、放下与取消状态",
-      "reducedMotionEn": "aria-live=\"polite\" announces pick-up, move, drop, and cancel states live"
+      "keyboard": "聚焦列表手柄或看板任务，按 Space 或 Enter 抓起，再按一次放下。↑ / ↓ 调整顺序，← / → 跨列移动任务。Esc 撤销移动，Tab 放下并聚焦下一个控件",
+      "keyboardEn": "Focus a list handle or a Kanban task. Press Space or Enter to pick it up and again to drop it. Use ↑ / ↓ to reorder and ← / → to move tasks between columns. Esc cancels the move. Tab drops the item and moves focus to the next control",
+      "reducedMotion": "aria-live=\"polite\" 播报抓起、移动、放下和取消。用键盘跨列移动时，焦点跟随任务",
+      "reducedMotionEn": "An aria-live=\"polite\" region announces pickup, movement, drop, and cancellation. Keyboard focus follows the task across columns"
     },
     {
       "id": "motion-components",
@@ -941,10 +943,10 @@
         "Tab",
         "Enter / Space"
       ],
-      "keyboard": "遵循标准焦点与按键触发，不依赖悬停才能访问核心操作",
-      "keyboardEn": "Follows standard focus and keyboard activation; core actions never rely on hover alone",
-      "reducedMotion": "useReducedMotion() 自动切为瞬时显隐或静态帧",
-      "reducedMotionEn": "useReducedMotion() switches automatically to instant visibility or static frames"
+      "keyboard": "用 Tab 聚焦按钮，按 Enter 或 Space 触发操作。RollingNumber 仅展示数字",
+      "keyboardEn": "Use Tab to focus a button and Enter or Space to activate it. RollingNumber only displays a number",
+      "reducedMotion": "开启减动效时，内容直接显示或保持静止",
+      "reducedMotionEn": "With reduced motion, content appears immediately or stays still"
     }
   ]
 }

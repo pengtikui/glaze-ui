@@ -26,9 +26,10 @@ npx shadcn@latest add @glaze/radar-chart
 
 | Key | Action |
 | --- | --- |
-| `← / →` | Step through and announce data points |
+| `← / ↑` | Move to and announce the previous data point |
+| `→ / ↓` | Move to and announce the next data point |
 | `Home / End` | Jump to the first or last data point |
-| `Esc` | Clear active reading focus |
+| `Esc` | Clear the active data point and keep focus on the chart |
 
 - **Reduced Motion**: useChartAnimate disables Recharts transitions when reduced motion is enabled
 

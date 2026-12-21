@@ -17,7 +17,7 @@ npx shadcn@latest add @glaze/chart
 ## When to Use & Alternatives
 
 - Shared wrapper (ChartContainer), palette mapping, legends, and tooltips for all Recharts visualizations
-- Pass a11ySummary for keyboard point-by-point navigation and aria-live announcements; uses useChartAnimate for reduced motion
+- Pass a nonempty a11ySummary array to ChartContainer to focus the chart and read each point with the arrow keys
 
 | Alternative | When to Choose It Instead |
 | --- | --- |
@@ -28,9 +28,10 @@ npx shadcn@latest add @glaze/chart
 
 | Key | Action |
 | --- | --- |
-| `← / →` | Step through and announce data points |
+| `← / ↑` | Move to and announce the previous data point |
+| `→ / ↓` | Move to and announce the next data point |
 | `Home / End` | Jump to the first or last data point |
-| `Esc` | Clear active reading focus |
+| `Esc` | Clear the active data point and keep focus on the chart |
 
 - **Reduced Motion**: useChartAnimate disables Recharts transitions when reduced motion is enabled
 
@@ -80,7 +81,7 @@ Extends: `Omit<React.ComponentProps<'div'>, 'children'>`
 | --- | --- | --- | --- |
 | `config?` | `ChartConfig` | `{}` | Name, color and unit of each series, keyed by dataKey; colors are written as `--color-<key>` variables |
 | `tone?` | `TileTone` | — | Card theme the colors follow; inherits from the enclosing Tile by default |
-| `a11ySummary?` | `readonly string[]` | — | Data summary read point by point with arrow keys (← / → / Home / End); when passed, the chart becomes focusable and announces via aria-live |
+| `a11ySummary?` | `readonly string[]` | — | Data point summaries. A nonempty array enables chart focus, keyboard navigation and aria-live announcements |
 | `children` | `React.ReactNode` | — | Recharts chart, e.g. `<AreaChart>`, `<BarChart>` |
 
 ### ChartTooltip
@@ -200,7 +201,7 @@ export interface ChartContainerProps extends Omit<React.ComponentProps<'div'>, '
   config?: ChartConfig
   /** Card theme the colors follow; inherits from the enclosing Tile by default */
   tone?: TileTone
-  /** Data summary read point by point with arrow keys (← / → / Home / End); when passed, the chart becomes focusable and announces via aria-live */
+  /** Data point summaries. A nonempty array enables chart focus, keyboard navigation and aria-live announcements */
   a11ySummary?: readonly string[]
   /** Recharts chart, e.g. `<AreaChart>`, `<BarChart>` */
   children: React.ReactNode

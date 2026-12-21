@@ -14,6 +14,19 @@ npx shadcn@latest add @glaze/topology-controls
 - **NPM Dependencies**: `@phosphor-icons/react`, `@xyflow/react`, `cn`
 - **Registry Dependencies**: `@glaze/button`, `@glaze/status-dot`, `@glaze/style`, `@glaze/tokens`, `@glaze/tooltip`, `@glaze/topology`
 
+## When to Use & Alternatives
+
+- Find nodes, filter by status, or adjust the topology view
+- Pass the same query to the value prop of TopologyToolbarSearch and the searchQuery prop of TopologyCanvas
+
+## Keyboard & Reduced Motion
+
+| Key | Action |
+| --- | --- |
+| `Enter` | In the search field, jump to the next matching node |
+| `Shift + Enter` | In the search field, jump to the previous matching node |
+| `Esc` | Clear the selection. In a nonempty search field, clear the query first |
+
 ## API Reference
 
 ### TopologyToolbar

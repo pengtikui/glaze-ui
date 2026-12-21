@@ -456,7 +456,10 @@ function ContextMenuHeroDemo() {
   const toast = useToast()
   return (
     <ContextMenu>
-      <ContextMenuTrigger className="flex h-32 w-full max-w-sm cursor-context-menu items-center justify-center rounded-inner border border-dashed border-glaze-n300 bg-glaze-n25 text-sm font-medium text-glaze-n700">
+      <ContextMenuTrigger
+        tabIndex={0}
+        className="flex h-32 w-full max-w-sm cursor-context-menu items-center justify-center rounded-inner border border-dashed border-glaze-n300 bg-glaze-n25 text-sm font-medium text-glaze-n700 focus-visible:ring-2 focus-visible:ring-glaze-accent-500"
+      >
         右键点击这里
       </ContextMenuTrigger>
       <ContextMenuContent>
@@ -485,7 +488,10 @@ function ContextMenuCheckedDemo() {
   const [showLabels, setShowLabels] = React.useState(false)
   return (
     <ContextMenu>
-      <ContextMenuTrigger className="flex h-36 w-full max-w-md cursor-context-menu flex-col items-center justify-center gap-2 rounded-inner border border-dashed border-glaze-n300 bg-glaze-n25 p-4 text-center">
+      <ContextMenuTrigger
+        tabIndex={0}
+        className="flex h-36 w-full max-w-md cursor-context-menu flex-col items-center justify-center gap-2 rounded-inner border border-dashed border-glaze-n300 bg-glaze-n25 p-4 text-center focus-visible:ring-2 focus-visible:ring-glaze-accent-500"
+      >
         <span className="text-sm font-medium text-glaze-n900">右键点击这里</span>
         <div className="flex gap-2">
           <HueTag tone={showGrid ? 'soft' : 'neutral'} size="xs">
@@ -724,8 +730,7 @@ function CommandDialogDemo() {
   return (
     <div className="flex flex-col items-center gap-3">
       <Button variant="primary" onClick={() => setOpen(true)}>
-        <span>命令面板</span>
-        <kbd className="rounded bg-glaze-on-inverse/20 px-1.5 py-0.5 font-glaze-mono text-2xs">⌘K</kbd>
+        命令面板
       </Button>
 
       <CommandDialog open={open} onOpenChange={setOpen}>
@@ -998,7 +1003,10 @@ function ContextMenuRichDemo() {
   const toast = useToast()
   return (
     <ContextMenu>
-      <ContextMenuTrigger className="flex h-36 w-full max-w-md cursor-context-menu flex-col items-center justify-center gap-2 rounded-inner border border-dashed border-glaze-n300 bg-glaze-n25 p-4 text-center">
+      <ContextMenuTrigger
+        tabIndex={0}
+        className="flex h-36 w-full max-w-md cursor-context-menu flex-col items-center justify-center gap-2 rounded-inner border border-dashed border-glaze-n300 bg-glaze-n25 p-4 text-center focus-visible:ring-2 focus-visible:ring-glaze-accent-500"
+      >
         <span className="text-sm font-medium text-glaze-n900">右键体验单选与多级子菜单</span>
         <HueTag size="xs">排序：{sortBy}</HueTag>
       </ContextMenuTrigger>
@@ -2131,7 +2139,10 @@ import {
 export function Example() {
   return (
     <ContextMenu>
-      <ContextMenuTrigger className="rounded-inner bg-glaze-n25 p-8 text-center">
+      <ContextMenuTrigger
+        tabIndex={0}
+        className="rounded-inner bg-glaze-n25 p-8 text-center focus-visible:ring-2 focus-visible:ring-glaze-accent-500"
+      >
         右键点击这里
       </ContextMenuTrigger>
       <ContextMenuContent>
@@ -2172,7 +2183,10 @@ export function Example() {
   const [showGrid, setShowGrid] = React.useState(true)
   return (
     <ContextMenu>
-      <ContextMenuTrigger className="rounded-inner bg-glaze-n25 p-8 text-center">
+      <ContextMenuTrigger
+        tabIndex={0}
+        className="rounded-inner bg-glaze-n25 p-8 text-center focus-visible:ring-2 focus-visible:ring-glaze-accent-500"
+      >
         右键点击这里
       </ContextMenuTrigger>
       <ContextMenuContent>
@@ -2195,7 +2209,10 @@ export function Example() {
               { id: 'ap-sg-02', name: '新加坡节点 #2', latency: '38ms' },
             ].map((node) => (
               <ContextMenu key={node.id}>
-                <ContextMenuTrigger className="flex cursor-context-menu flex-col gap-1 rounded-tile bg-glaze-n0 p-4">
+                <ContextMenuTrigger
+                  tabIndex={0}
+                  className="flex cursor-context-menu flex-col gap-1 rounded-tile bg-glaze-n0 p-4 focus-visible:ring-2 focus-visible:ring-glaze-accent-500"
+                >
                   <span className="text-sm font-semibold text-glaze-n900">{node.name}</span>
                   <span className="text-xs text-glaze-n600">延迟 {node.latency}</span>
                 </ContextMenuTrigger>
@@ -2232,7 +2249,12 @@ import {
 export function Example() {
   return (
     <ContextMenu>
-      <ContextMenuTrigger className="rounded-tile bg-glaze-n0 p-4">华东边缘 #1</ContextMenuTrigger>
+      <ContextMenuTrigger
+        tabIndex={0}
+        className="rounded-tile bg-glaze-n0 p-4 focus-visible:ring-2 focus-visible:ring-glaze-accent-500"
+      >
+        华东边缘 #1
+      </ContextMenuTrigger>
       <ContextMenuContent>
         <ContextMenuItem>
           <Eye size={15} />
@@ -2278,7 +2300,10 @@ export function Example() {
   const [sortBy, setSortBy] = React.useState('updated')
   return (
     <ContextMenu>
-      <ContextMenuTrigger className="rounded-inner bg-glaze-n25 p-8 text-center">
+      <ContextMenuTrigger
+        tabIndex={0}
+        className="rounded-inner bg-glaze-n25 p-8 text-center focus-visible:ring-2 focus-visible:ring-glaze-accent-500"
+      >
         右键体验单选与多级子菜单
       </ContextMenuTrigger>
       <ContextMenuContent>
@@ -2359,7 +2384,7 @@ export function Example() {
     examples: [
       {
         id: 'shortcuts-and-actions',
-        title: '快捷键与回调',
+        title: '快捷键标签与回调',
         render: () => <MenubarInteractiveDemo />,
         code: `import * as React from 'react'
 import {
@@ -2812,6 +2837,7 @@ export function Example() {
       {
         id: 'dialog',
         title: '弹窗形式',
+        description: '此处用按钮打开弹窗。本站的 ⌘K / Ctrl+K 打开全站搜索。',
         render: () => <CommandDialogDemo />,
         code: `import * as React from 'react'
 import { Button } from '@/components/ui/button'
@@ -2830,7 +2856,7 @@ export function Example() {
   const [open, setOpen] = React.useState(false)
   return (
     <>
-      <Button onClick={() => setOpen(true)}>命令面板 ⌘K</Button>
+      <Button onClick={() => setOpen(true)}>命令面板</Button>
       <CommandDialog open={open} onOpenChange={setOpen}>
         <Command loop>
           <CommandInput autoFocus placeholder="搜索页面或操作" />

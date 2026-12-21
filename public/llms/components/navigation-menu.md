@@ -30,7 +30,8 @@ npx shadcn@latest add @glaze/navigation-menu
 | Key | Action |
 | --- | --- |
 | `Tab / ← / →` | Move between top-level navigation items |
-| `Enter / Space` | Expand the navigation panel or follow a link |
+| `Enter / Space` | Open the panel when its trigger button has focus |
+| `Enter` | Follow the focused link |
 | `Esc` | Collapse the navigation panel |
 
 ## API Reference

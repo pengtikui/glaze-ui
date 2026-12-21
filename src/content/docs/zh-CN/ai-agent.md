@@ -43,7 +43,7 @@ interactiveWidget: ai-endpoints
   3. Icons: controls, list rows and inline status use `@phosphor-icons/react` (14–20px; boxed: `<ItemIcon>`). Card hero icons, app entries, empty and result states use Glaze Icons in `<FeatureIcon>` (24px+): `npx shadcn@latest add @glaze/icon-<name>`, `import { WalletIcon } from '@/components/icons/wallet'`, `icon={WalletIcon}`; names in `/llms/icons.md`. Class merge: `import { cn } from 'cn'`.
   4. No `backdrop-blur` on backdrops. Root providers: `<TooltipProvider>` + `<ToastProvider>`.
   5. Composition API like shadcn: `<Drawer>` + `DrawerTrigger` / `DrawerContent` / `DrawerHeader` …; no `title` / `footer` / `items` / `options` shortcut props. Customize with `className` on the part (merged last); there are no style props like `maxWidth` or `xxxClassName`.
-  6. Selection & A11y: check `/llms/selection-guide.md` before picking between similar controls (Select vs Combobox vs Menu, Dialog vs AlertDialog vs Drawer, etc.). Charts respect `prefers-reduced-motion` via `useChartAnimate` and support keyboard reading (`←/→/Home/End/Esc`) via `ChartContainer`'s `a11ySummary`; DnD blocks support `Space` + arrow keys + `Esc` with `aria-live`.
+  6. Selection & A11y: check `/llms/selection-guide.md` before picking between similar controls (Select vs Combobox vs Menu, Dialog vs AlertDialog vs Drawer, etc.). Charts respect `prefers-reduced-motion` via `useChartAnimate`. A nonempty `a11ySummary` enables keyboard reading in `ChartContainer`. Arrow keys step through points, Home and End jump to the first and last, and Esc clears the active point. For list items and Kanban tasks, Space or Enter picks up or drops, arrow keys move the item, Esc cancels, and Tab drops the item and moves focus to the next control.
 ```
 
 ## shadcn MCP

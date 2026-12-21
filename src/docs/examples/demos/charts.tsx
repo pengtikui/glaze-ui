@@ -276,7 +276,7 @@ export function Example() {
       {
         id: 'tooltip-and-a11y',
         title: '深色提示卡、虚线标识与键盘导航',
-        description: 'ChartTooltipContent 支持 surface="ink"、indicator="dashed" 与格式化回调；ChartContainer 传 a11ySummary 开启键盘左右键逐点播报。',
+        description: 'ChartTooltipContent 可设置 surface="ink"、indicator="dashed" 和格式化回调。给 ChartContainer 传入非空的 a11ySummary 数组后，聚焦图表并用方向键逐点读取。',
         align: 'start',
         render: () => (
           <ChartContainer

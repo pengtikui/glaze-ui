@@ -177,7 +177,7 @@ export interface AiClarifyingQuestionOptionProps
   extends Omit<React.ComponentProps<'button'>, 'value'> {
   /** Option value (submitted as the answer) */
   value: string
-  /** Number shortcut key, e.g. `1`, `2`, `3`, `4` */
+  /** Number key for this option, active when focus is inside the expanded question but outside text fields */
   shortcut?: string
   description?: React.ReactNode
 }

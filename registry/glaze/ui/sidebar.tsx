@@ -21,7 +21,7 @@ export interface SidebarProviderProps extends React.ComponentProps<'div'> {
   onOpenMobileChange?: (open: boolean) => void
   /** Appearance, shared by Sidebar and SidebarInset */
   variant?: SidebarVariant
-  /** Shortcut letter combined with ⌘ / Ctrl; pass false to disable */
+  /** Shortcut letter paired with ⌘ or Ctrl. Disabled when false or when contained is enabled */
   shortcut?: string | false
   /** Placed in a bounded container (e.g. a docs preview) instead of filling the viewport */
   contained?: boolean
@@ -320,7 +320,7 @@ export function SidebarTrigger({
 }: ButtonProps) {
   const { isMobile, state, toggleSidebar } = useSidebar()
   const isCollapsed = state === 'collapsed'
-  const label = isMobile ? '打开导航菜单' : isCollapsed ? '展开侧边栏 (⌘B)' : '收起侧边栏 (⌘B)'
+  const label = isMobile ? '打开导航菜单' : isCollapsed ? '展开侧边栏' : '收起侧边栏'
 
   const button = (
     <Button
@@ -363,7 +363,7 @@ export function SidebarRail({ className, ...props }: React.ComponentProps<'butto
       type="button"
       data-slot="sidebar-rail"
       aria-label={state === 'collapsed' ? '展开侧边栏' : '收起侧边栏'}
-      title={state === 'collapsed' ? '展开侧边栏 (⌘B)' : '收起侧边栏 (⌘B)'}
+      title={state === 'collapsed' ? '展开侧边栏' : '收起侧边栏'}
       tabIndex={-1}
       onClick={toggleSidebar}
       className={cn(

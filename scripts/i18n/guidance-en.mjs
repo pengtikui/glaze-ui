@@ -6,9 +6,16 @@
  */
 
 const CHART_KEY_NAV_EN = {
-  '← / →': 'Step through and announce data points',
+  '← / ↑': 'Move to and announce the previous data point',
+  '→ / ↓': 'Move to and announce the next data point',
   'Home / End': 'Jump to the first or last data point',
-  Esc: 'Clear active reading focus',
+  Esc: 'Clear the active data point and keep focus on the chart',
+}
+
+const TOPOLOGY_SEARCH_KEYS_EN = {
+  Enter: 'In the search field, jump to the next matching node',
+  'Shift + Enter': 'In the search field, jump to the previous matching node',
+  Esc: 'Clear the selection. In a nonempty search field, clear the query first',
 }
 
 const CHART_REDUCED_MOTION_EN =
@@ -104,8 +111,9 @@ export const COMPONENT_GUIDANCE_EN = {
     },
     accessibility: {
       keys: {
-        '← / →': 'Move focus and switch between adjacent segments',
-        'Home / End': 'Jump to the first or last segment',
+        '← / →': 'Move focus to the adjacent segment without changing the selection',
+        'Home / End': 'Focus the first or last segment',
+        'Enter / Space': 'Select the focused segment',
       },
       reducedMotion: CSS_REDUCED_MOTION_EN,
     },
@@ -195,7 +203,7 @@ export const COMPONENT_GUIDANCE_EN = {
     },
     accessibility: {
       keys: {
-        '长按 Space / Enter': 'Hold Space or Enter to fill confirmation progress; release early to cancel',
+        'Space / Enter': 'Hold to confirm. Release early to cancel',
       },
       reducedMotion: CSS_REDUCED_MOTION_EN,
     },
@@ -241,9 +249,9 @@ export const COMPONENT_GUIDANCE_EN = {
     },
     accessibility: {
       keys: {
-        '↑ / ↓': 'Increment or decrement by step',
-        'PageUp / PageDown': 'Increment or decrement by large step',
-        'Home / End': 'Jump to minimum or maximum value',
+        '↑ / ↓': 'Increment or decrement by one step',
+        'Shift + ↑ / Shift + ↓': 'Increment or decrement by the large step',
+        'Home / End': 'Jump to min or max if the corresponding bound is set',
       },
     },
   },
@@ -256,9 +264,9 @@ export const COMPONENT_GUIDANCE_EN = {
     },
     accessibility: {
       keys: {
-        '← / →': 'Move cursor between input slots',
-        Backspace: 'Clear current slot and move back one slot',
-        '⌘V / Ctrl+V': 'Paste and distribute a full code across slots',
+        '← / →': 'Move the cursor between slots',
+        Backspace: 'Delete the current digit and move back. In an empty slot, delete the previous digit. The remaining digits shift left',
+        '⌘V / Ctrl+V': 'Paste a code across the slots',
       },
     },
   },
@@ -357,7 +365,8 @@ export const COMPONENT_GUIDANCE_EN = {
     },
     accessibility: {
       keys: {
-        '← / →': 'Move focus between buttons in the group',
+        '← / →': 'Move focus between buttons in a horizontal group',
+        '↑ / ↓': 'Move focus between buttons in a vertical group',
         'Space / Enter': 'Toggle the focused item',
       },
     },
@@ -373,9 +382,9 @@ export const COMPONENT_GUIDANCE_EN = {
     },
     accessibility: {
       keys: {
-        '← / → / ↑ / ↓': 'Adjust slider value by step',
-        'PageUp / PageDown': 'Adjust by large step',
-        'Home / End': 'Jump to range minimum or maximum',
+        '← / → / ↑ / ↓': 'Adjust the value by one step',
+        'PageUp / PageDown': 'Adjust the value by the large step',
+        'Home / End': 'Move the thumb to its lowest or highest allowed value',
       },
     },
   },
@@ -389,8 +398,9 @@ export const COMPONENT_GUIDANCE_EN = {
     },
     accessibility: {
       keys: {
-        '← / →': 'Increase or decrease star rating',
-        'Home / End': 'Jump to lowest or highest score',
+        '← / ↓': 'Decrease the rating',
+        '→ / ↑': 'Increase the rating',
+        'Home / End': 'Set the lowest or highest rating',
       },
     },
   },
@@ -403,8 +413,8 @@ export const COMPONENT_GUIDANCE_EN = {
     },
     accessibility: {
       keys: {
-        '← / →': 'Move selection across swatches',
-        'Space / Enter': 'Confirm the focused swatch',
+        'Tab / Shift + Tab': 'Move focus between swatches',
+        'Space / Enter': 'Select the focused color',
       },
     },
   },
@@ -418,7 +428,7 @@ export const COMPONENT_GUIDANCE_EN = {
     },
     accessibility: {
       keys: {
-        '↑ / ↓ / ← / →': 'Move focus across calendar days',
+        '↑ / ↓ / ← / →': 'Move focus between dates in the calendar',
         'Enter / Space': 'Select the focused date',
         Esc: 'Close the date popover',
       },
@@ -433,8 +443,9 @@ export const COMPONENT_GUIDANCE_EN = {
     },
     accessibility: {
       keys: {
-        '↑ / ↓ / ← / →': 'Move focus by day or week',
-        'PageUp / PageDown': 'Switch to previous or next month',
+        '← / →': 'Move focus by one day',
+        '↑ / ↓': 'Move focus by one week',
+        'PageUp / PageDown': 'Go to the previous or next month',
       },
     },
   },
@@ -475,9 +486,9 @@ export const COMPONENT_GUIDANCE_EN = {
     accessibility: {
       keys: {
         'Space / Enter / ↓': 'Open the option list',
-        '↑ / ↓': 'Highlight previous or next option',
-        Enter: 'Confirm selection and close',
-        Esc: 'Close list without changing the value',
+        '↑ / ↓': 'Highlight the previous or next option',
+        Enter: 'Select the highlighted option and close the list. In multiple mode, toggle the option and keep the list open',
+        Esc: 'Close the list and keep the current selection',
       },
       reducedMotion: CSS_REDUCED_MOTION_EN,
     },
@@ -490,13 +501,13 @@ export const COMPONENT_GUIDANCE_EN = {
     alternatives: {
       select: 'Small option sets (≤ 10) without search filtering',
       autocomplete: 'Free-text entry where suggestions are optional hints',
-      command: 'Global quick navigation or mixed command execution (⌘K palette)',
+      command: 'Global search, page navigation, or command execution',
     },
     accessibility: {
       keys: {
-        '↑ / ↓': 'Move highlight through filtered results',
-        Enter: 'Select highlighted item (or append tag in multi-select)',
-        Backspace: 'Remove the last selected tag when input is empty',
+        '↑ / ↓': 'Move the highlight through filtered results',
+        Enter: 'Select the highlighted item or toggle it in multiple mode. ComboboxTagInput adds the typed text as a tag',
+        Backspace: 'When the input is empty, remove the last chip. In ComboboxTagInput, press once to mark the last tag and again to remove it',
         Esc: 'Close the dropdown list',
       },
       reducedMotion: CSS_REDUCED_MOTION_EN,
@@ -513,8 +524,8 @@ export const COMPONENT_GUIDANCE_EN = {
     },
     accessibility: {
       keys: {
-        '↑ / ↓': 'Move through suggestions',
-        Enter: 'Fill input with the highlighted suggestion',
+        '↑ / ↓': 'Move the highlight through suggestions',
+        Enter: 'Fill the input with the highlighted suggestion',
         Esc: 'Dismiss the suggestion list',
       },
     },
@@ -523,6 +534,7 @@ export const COMPONENT_GUIDANCE_EN = {
     whenToUse: [
       'Button-triggered dropdown of actions (edit, duplicate, export, delete) and submenus',
       'Items run commands or toggle settings rather than acting as a form value picker',
+      'MenuShortcut displays the key combination. Bind the shortcut in your app',
     ],
     alternatives: {
       select: 'Picking a value and displaying it on the trigger button',
@@ -543,6 +555,7 @@ export const COMPONENT_GUIDANCE_EN = {
     whenToUse: [
       'Right-click shortcuts on table rows, file tree nodes, canvas elements, or chat messages',
       'Tucks frequent secondary actions into right-click to avoid cluttering every row with icon buttons',
+      'ContextMenuShortcut displays the key combination. Bind the shortcut in your app',
     ],
     alternatives: {
       menu: 'Visible "More" trigger button on the page (better for touch devices)',
@@ -550,8 +563,10 @@ export const COMPONENT_GUIDANCE_EN = {
     },
     accessibility: {
       keys: {
-        'Shift + F10 / Menu': 'Open the context menu for the focused target via keyboard',
-        '↑ / ↓ / Enter': 'Navigate and activate menu items',
+        Tab: 'Focus the trigger. Set tabIndex={0} on the default div',
+        'Menu / Shift + F10': 'Open the context menu for the focused trigger. Key support varies by system and browser',
+        '↑ / ↓': 'Move between menu items',
+        Enter: 'Activate the focused item',
         Esc: 'Close the context menu',
       },
     },
@@ -559,6 +574,7 @@ export const COMPONENT_GUIDANCE_EN = {
   menubar: {
     whenToUse: [
       'Horizontal top command bar with multiple menus (File / Edit / View) in desktop editors, IDEs, or workbenches',
+      'MenubarShortcut displays the key combination. Bind the shortcut in your app',
     ],
     alternatives: {
       'navigation-menu': 'Top-level site navigation with rich multi-column dropdowns',
@@ -584,14 +600,16 @@ export const COMPONENT_GUIDANCE_EN = {
     accessibility: {
       keys: {
         'Tab / ← / →': 'Move between top-level navigation items',
-        'Enter / Space': 'Expand the navigation panel or follow a link',
+        'Enter / Space': 'Open the panel when its trigger button has focus',
+        Enter: 'Follow the focused link',
         Esc: 'Collapse the navigation panel',
       },
     },
   },
   command: {
     whenToUse: [
-      'Global ⌘K search, cross-page navigation, command execution, or unified multi-entity lookup',
+      'Search pages, navigate, and run commands from one palette',
+      'CommandShortcut displays the key combination. Bind the shortcut in your app',
     ],
     alternatives: {
       combobox: 'Dropdown search for a single form field',
@@ -599,10 +617,10 @@ export const COMPONENT_GUIDANCE_EN = {
     },
     accessibility: {
       keys: {
-        '⌘ K / Ctrl + K': 'Common shortcut to open the command palette',
+        '⌘K / Ctrl+K': 'Bind this shortcut in your app to open CommandDialog',
         '↑ / ↓': 'Move between matching commands',
         Enter: 'Run the highlighted command',
-        Esc: 'Close the command palette',
+        Esc: 'Dismiss CommandDialog',
       },
     },
   },
@@ -628,8 +646,8 @@ export const COMPONENT_GUIDANCE_EN = {
   },
   'alert-dialog': {
     whenToUse: [
-      'Destructive actions or mandatory decisions (delete data, disable account, discard unsaved changes)',
-      'Ignores backdrop clicks, requiring an explicit confirm or cancel action',
+      'Confirm before deleting data, disabling an account, or discarding unsaved changes',
+      'Esc closes the dialog. Clicking the backdrop leaves it open',
     ],
     alternatives: {
       dialog: 'Standard forms or informational modals',
@@ -637,8 +655,8 @@ export const COMPONENT_GUIDANCE_EN = {
     },
     accessibility: {
       keys: {
-        Tab: 'Move focus between cancel and confirm buttons',
-        Esc: 'Dismiss along the cancel path',
+        'Tab / Shift + Tab': 'Cycle through focusable controls in the dialog',
+        Esc: 'Dismiss the dialog without clicking the Cancel button',
       },
       reducedMotion: CSS_REDUCED_MOTION_EN,
     },
@@ -671,7 +689,8 @@ export const COMPONENT_GUIDANCE_EN = {
     },
     accessibility: {
       keys: {
-        'Enter / Space': 'Open or close the popover',
+        'Enter / Space': 'Open or close the popover from its trigger button',
+        'Tab / Shift + Tab': 'Move through controls. By default the popover closes when focus leaves',
         Esc: 'Close and return focus to the trigger',
       },
       reducedMotion: CSS_REDUCED_MOTION_EN,
@@ -802,8 +821,8 @@ export const COMPONENT_GUIDANCE_EN = {
     },
     accessibility: {
       keys: {
-        'Enter / Space': 'Expand or collapse the active panel',
-        '↑ / ↓': 'Move focus between accordion triggers',
+        'Enter / Space': 'Expand or collapse the focused panel',
+        'Tab / Shift + Tab': 'Follow the page tab order, including controls in expanded panels',
       },
       reducedMotion: CSS_REDUCED_MOTION_EN,
     },
@@ -885,9 +904,9 @@ export const COMPONENT_GUIDANCE_EN = {
     },
     accessibility: {
       keys: {
-        '↑ / ↓': 'Move between visible tree nodes',
-        '→ / ←': 'Expand branch, or collapse / move to parent node',
-        'Enter / Space': 'Select node or toggle expansion',
+        'Tab / Shift + Tab': 'Move focus between visible controls',
+        '→ / ←': 'Press → to expand the focused branch or ← to collapse it',
+        'Enter / Space': 'Toggle a branch or select a leaf',
       },
     },
   },
@@ -899,6 +918,12 @@ export const COMPONENT_GUIDANCE_EN = {
       drawer: 'Temporary detail or filter panels dismissed after use',
       'navigation-menu': 'Horizontal top-level site navigation',
     },
+    accessibility: {
+      keys: {
+        'Enter / Space': 'Toggle the sidebar when its trigger has focus',
+        '⌘B / Ctrl+B': 'Toggle the sidebar. Use shortcut to change the key. Set it to false or enable contained to disable the shortcut',
+      },
+    },
   },
   resizable: {
     whenToUse: [
@@ -909,8 +934,10 @@ export const COMPONENT_GUIDANCE_EN = {
     },
     accessibility: {
       keys: {
-        '← / → / ↑ / ↓': 'Adjust the resize handle position via keyboard',
-        'Home / End': 'Collapse or expand to boundary sizes',
+        '← / →': 'Resize side-by-side panels with the handle focused',
+        '↑ / ↓': 'Resize stacked panels with the handle focused',
+        'Home / End': 'Move the handle to its minimum or maximum position',
+        Enter: 'Collapse or restore the panel before the handle if it is collapsible',
       },
     },
   },
@@ -919,7 +946,7 @@ export const COMPONENT_GUIDANCE_EN = {
   chart: {
     whenToUse: [
       'Shared wrapper (ChartContainer), palette mapping, legends, and tooltips for all Recharts visualizations',
-      'Pass a11ySummary for keyboard point-by-point navigation and aria-live announcements; uses useChartAnimate for reduced motion',
+      'Pass a nonempty a11ySummary array to ChartContainer to focus the chart and read each point with the arrow keys',
     ],
     alternatives: {
       'line-chart': 'Ready-to-use time-series line chart without wiring Recharts manually',
@@ -1137,8 +1164,8 @@ export const COMPONENT_GUIDANCE_EN = {
     },
     accessibility: {
       keys: {
-        Enter: 'Send message',
-        'Shift + Enter': 'Insert line break',
+        Enter: 'Submit the form by default, except during IME composition. When submitOnEnter is false, insert a line break',
+        'Shift + Enter': 'Insert a line break',
       },
     },
   },
@@ -1177,9 +1204,9 @@ export const COMPONENT_GUIDANCE_EN = {
     },
     accessibility: {
       keys: {
-        'Enter / Space': 'Expand or collapse child span nodes',
+        'Enter / Space': 'Call onSelectSpan so the app can select the focused span',
       },
-      reducedMotion: 'Disables spring entrance animations for new rows when useReducedMotion is active',
+      reducedMotion: 'With reduced motion, new rows appear immediately and the demo starts with the complete trace',
     },
   },
   'ai-tool-call': {
@@ -1217,6 +1244,13 @@ export const COMPONENT_GUIDANCE_EN = {
     alternatives: {
       'ai-confirmation': 'The action is already defined and only needs approve or reject',
       'ai-suggestions': 'Non-blocking quick follow-up chips sent immediately on click',
+    },
+    accessibility: {
+      keys: {
+        'Enter / Space': 'Choose the focused option',
+        '1 / 2 / 3': 'Press the key set by shortcut to choose an option. Focus must be inside the expanded question and outside text fields',
+        Enter: 'Submit a nonempty answer from the text field',
+      },
     },
   },
   'ai-diff-review': {
@@ -1300,11 +1334,19 @@ export const COMPONENT_GUIDANCE_EN = {
     },
     accessibility: {
       keys: {
-        Tab: 'Move focus between nodes, edges, and toolbar buttons',
+        'Tab / Shift + Tab': 'Move focus between nodes, edges, and toolbar controls',
         'Enter / Space': 'Select or deselect the focused node or edge',
-        Esc: 'Clear selection',
-        'Enter（搜索框内）': 'Jump to the next matched node (Shift + Enter for previous)',
+        ...TOPOLOGY_SEARCH_KEYS_EN,
       },
+    },
+  },
+  'topology-controls': {
+    whenToUse: [
+      'Find nodes, filter by status, or adjust the topology view',
+      'Pass the same query to the value prop of TopologyToolbarSearch and the searchQuery prop of TopologyCanvas',
+    ],
+    accessibility: {
+      keys: TOPOLOGY_SEARCH_KEYS_EN,
     },
   },
 }
@@ -1333,7 +1375,7 @@ export const SELECTION_GROUPS_EN = {
         avoidWhen: 'Needs an always-visible button for touch devices (use Menu)',
       },
       command: {
-        bestFor: '⌘K global search, navigation, and command execution palette',
+        bestFor: 'Global search, navigation, and command execution palette',
         avoidWhen: 'Dropdown filter for a single form field (use Combobox)',
       },
       menubar: {
@@ -1679,22 +1721,22 @@ export const SELECTION_GROUPS_EN = {
 export const RUNTIME_CONTRACTS_EN = {
   'base-ui-overlays': {
     surface: 'Base UI Overlays & Selection',
-    keyboard: 'Focus trap, arrow-key navigation, and Esc to dismiss and restore focus to the trigger',
+    keyboard: 'Tab and Shift + Tab cycle within modal dialogs and drawers, including AlertDialog. Popover closes by default when focus leaves. In Menu, Select, and Combobox, ↑ / ↓ highlight an item and Enter activates it. Esc dismisses the popup',
     reducedMotion: 'Automatically disables CSS transitions under prefers-reduced-motion: reduce',
   },
   'recharts-charts': {
     surface: 'Recharts Charts',
-    keyboard: 'Focus the chart to step through data points, jump to first/last with Home/End, and clear focus with Esc',
+    keyboard: 'Focus the chart. Use ← / ↑ for the previous point and → / ↓ for the next. Home and End jump to the first and last points. Esc clears the active point and keeps focus on the chart',
     reducedMotion: 'useChartAnimate disables Recharts animation; aria-live="polite" announces the active data point',
   },
   'dnd-blocks': {
     surface: 'Drag & Drop Blocks',
-    keyboard: 'Space picks up or drops, ↑ / ↓ reorders, ← / → moves across columns (Kanban), and Esc cancels',
-    reducedMotion: 'aria-live="polite" announces pick-up, move, drop, and cancel states live',
+    keyboard: 'Focus a list handle or a Kanban task. Press Space or Enter to pick it up and again to drop it. Use ↑ / ↓ to reorder and ← / → to move tasks between columns. Esc cancels the move. Tab drops the item and moves focus to the next control',
+    reducedMotion: 'An aria-live="polite" region announces pickup, movement, drop, and cancellation. Keyboard focus follows the task across columns',
   },
   'motion-components': {
     surface: 'Motion Components',
-    keyboard: 'Follows standard focus and keyboard activation; core actions never rely on hover alone',
-    reducedMotion: 'useReducedMotion() switches automatically to instant visibility or static frames',
+    keyboard: 'Use Tab to focus a button and Enter or Space to activate it. RollingNumber only displays a number',
+    reducedMotion: 'With reduced motion, content appears immediately or stays still',
   },
 }

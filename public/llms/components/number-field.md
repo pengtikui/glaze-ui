@@ -29,9 +29,9 @@ npx shadcn@latest add @glaze/number-field
 
 | Key | Action |
 | --- | --- |
-| `↑ / ↓` | Increment or decrement by step |
-| `PageUp / PageDown` | Increment or decrement by large step |
-| `Home / End` | Jump to minimum or maximum value |
+| `↑ / ↓` | Increment or decrement by one step |
+| `Shift + ↑ / Shift + ↓` | Increment or decrement by the large step |
+| `Home / End` | Jump to min or max if the corresponding bound is set |
 
 ## API Reference
 

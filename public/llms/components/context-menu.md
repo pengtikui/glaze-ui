@@ -19,6 +19,7 @@ npx shadcn@latest add @glaze/context-menu
 
 - Right-click shortcuts on table rows, file tree nodes, canvas elements, or chat messages
 - Tucks frequent secondary actions into right-click to avoid cluttering every row with icon buttons
+- ContextMenuShortcut displays the key combination. Bind the shortcut in your app
 
 | Alternative | When to Choose It Instead |
 | --- | --- |
@@ -29,8 +30,10 @@ npx shadcn@latest add @glaze/context-menu
 
 | Key | Action |
 | --- | --- |
-| `Shift + F10 / Menu` | Open the context menu for the focused target via keyboard |
-| `↑ / ↓ / Enter` | Navigate and activate menu items |
+| `Tab` | Focus the trigger. Set tabIndex={0} on the default div |
+| `Menu / Shift + F10` | Open the context menu for the focused trigger. Key support varies by system and browser |
+| `↑ / ↓` | Move between menu items |
+| `Enter` | Activate the focused item |
 | `Esc` | Close the context menu |
 
 ## API Reference

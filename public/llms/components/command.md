@@ -1,6 +1,6 @@
 # Command
 
-> ⌘K search and command palette.
+> A palette for finding pages and running commands.
 
 ## Installation (shadcn CLI)
 
@@ -16,7 +16,8 @@ npx shadcn@latest add @glaze/command
 
 ## When to Use & Alternatives
 
-- Global ⌘K search, cross-page navigation, command execution, or unified multi-entity lookup
+- Search pages, navigate, and run commands from one palette
+- CommandShortcut displays the key combination. Bind the shortcut in your app
 
 | Alternative | When to Choose It Instead |
 | --- | --- |
@@ -27,10 +28,10 @@ npx shadcn@latest add @glaze/command
 
 | Key | Action |
 | --- | --- |
-| `⌘ K / Ctrl + K` | Common shortcut to open the command palette |
+| `⌘K / Ctrl+K` | Bind this shortcut in your app to open CommandDialog |
 | `↑ / ↓` | Move between matching commands |
 | `Enter` | Run the highlighted command |
-| `Esc` | Close the command palette |
+| `Esc` | Dismiss CommandDialog |
 
 ## API Reference
 

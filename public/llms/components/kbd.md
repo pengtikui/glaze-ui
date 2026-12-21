@@ -1,6 +1,6 @@
 # Kbd
 
-> Keycap label for displaying keyboard keys and shortcut combinations.
+> A label for keys and key combinations. Bind shortcuts in your app.
 
 ## Installation (shadcn CLI)
 

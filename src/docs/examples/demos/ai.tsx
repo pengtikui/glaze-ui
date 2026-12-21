@@ -16,7 +16,7 @@ import {
   Wrench,
 } from '@phosphor-icons/react'
 import { SparklesIcon } from '@/components/icons/sparkles'
-import { useReducedMotion } from 'motion/react'
+import { useReducedMotionPreference } from '@/lib/motion'
 import {
   AiArtifact,
   AiArtifactActions,
@@ -638,34 +638,33 @@ const DEMO_TRACE_SPANS: DemoTraceSpan[] = [
 ]
 
 function AiTraceWaterfallDemo() {
-  const reducedMotion = useReducedMotion()
+  const reducedMotion = useReducedMotionPreference()
   const [selected, setSelected] = React.useState('s2')
   const [runId, setRunId] = React.useState(0)
-  const [elapsedMs, setElapsedMs] = React.useState(() => (reducedMotion ? TRACE_TOTAL_MS : 180))
-  const [playing, setPlaying] = React.useState(() => !reducedMotion)
+  const [elapsedMs, setElapsedMs] = React.useState(180)
+  const [playing, setPlaying] = React.useState(true)
+  const isDone = elapsedMs >= TRACE_TOTAL_MS
 
   React.useEffect(() => {
+    if (reducedMotion === null || isDone) return
+    // Only an explicit replay should run the clock with reduced motion enabled.
+    if (reducedMotion && runId === 0) {
+      setElapsedMs(TRACE_TOTAL_MS)
+      return
+    }
     if (!playing) return
     let rafId = 0
-    let lastTime = performance.now()
+    let lastTime: number | undefined
     const step = (now: number) => {
-      const dt = Math.min(48, now - lastTime)
+      const dt = Math.min(48, now - (lastTime ?? now))
       lastTime = now
-      setElapsedMs((prev) => {
-        const next = prev + dt * 0.72
-        if (next >= TRACE_TOTAL_MS) {
-          setPlaying(false)
-          return TRACE_TOTAL_MS
-        }
-        return next
-      })
+      setElapsedMs((prev) => Math.min(TRACE_TOTAL_MS, prev + dt * 0.72))
       rafId = requestAnimationFrame(step)
     }
     rafId = requestAnimationFrame(step)
     return () => cancelAnimationFrame(rafId)
-  }, [playing])
+  }, [playing, isDone, reducedMotion, runId])
 
-  const isDone = elapsedMs >= TRACE_TOTAL_MS
   const handleTogglePlay = () => {
     if (isDone) {
       setRunId((n) => n + 1)
@@ -1320,7 +1319,7 @@ export function Example() {
                     <span>运维知识库</span>
                   </HueTag>
                 </div>
-                <span className="font-glaze-mono text-2xs text-glaze-n600">Enter 发送</span>
+                <span className="font-glaze-mono text-2xs text-glaze-n600">Enter 提交</span>
               </AiPromptInputFooter>
             </AiPromptInput>
           </div>
@@ -1349,7 +1348,7 @@ export function Example() {
           <HueTag size="xs">Postgres 只读</HueTag>
           <HueTag size="xs">运维知识库</HueTag>
         </div>
-        <span>Enter 发送</span>
+        <span>Enter 提交</span>
       </AiPromptInputFooter>
     </AiPromptInput>
   )
@@ -2748,7 +2747,7 @@ export function Example() {
         <AiClarifyingQuestion className="max-w-lg">
           <AiClarifyingQuestionHeader
             title="索引迁移希望在哪个窗口执行？"
-            description="按数字键 1–3 或直接输入其他时段"
+            description="聚焦任一选项后按 1–3，或输入其他时段"
           />
           <AiClarifyingQuestionOptions>
             <AiClarifyingQuestionOption value="立即在线创建（不锁表）" shortcut="1" />

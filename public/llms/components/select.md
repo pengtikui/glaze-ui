@@ -32,9 +32,9 @@ npx shadcn@latest add @glaze/select
 | Key | Action |
 | --- | --- |
 | `Space / Enter / ↓` | Open the option list |
-| `↑ / ↓` | Highlight previous or next option |
-| `Enter` | Confirm selection and close |
-| `Esc` | Close list without changing the value |
+| `↑ / ↓` | Highlight the previous or next option |
+| `Enter` | Select the highlighted option and close the list. In multiple mode, toggle the option and keep the list open |
+| `Esc` | Close the list and keep the current selection |
 
 - **Reduced Motion**: Automatically disables transitions and pulse animations when reduced motion is enabled
 

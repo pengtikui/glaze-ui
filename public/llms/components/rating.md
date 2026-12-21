@@ -27,8 +27,9 @@ npx shadcn@latest add @glaze/rating
 
 | Key | Action |
 | --- | --- |
-| `← / →` | Increase or decrease star rating |
-| `Home / End` | Jump to lowest or highest score |
+| `← / ↓` | Decrease the rating |
+| `→ / ↑` | Increase the rating |
+| `Home / End` | Set the lowest or highest rating |
 
 ## API Reference
 

@@ -10,9 +10,16 @@
  */
 
 const CHART_KEY_NAV = [
-  { key: '← / →', desc: '按数据点依次读取并播报' },
+  { key: '← / ↑', desc: '读取并播报上一个数据点' },
+  { key: '→ / ↓', desc: '读取并播报下一个数据点' },
   { key: 'Home / End', desc: '跳到首尾数据点' },
-  { key: 'Esc', desc: '清除当前读取焦点' },
+  { key: 'Esc', desc: '清除当前读取的数据点，焦点留在图表上' },
+]
+
+const TOPOLOGY_SEARCH_KEYS = [
+  { key: 'Enter', desc: '在搜索框中跳到下一个匹配节点' },
+  { key: 'Shift + Enter', desc: '在搜索框中跳到上一个匹配节点' },
+  { key: 'Esc', desc: '取消选中。焦点在有内容的搜索框内时，先清空搜索词' },
 ]
 
 const CHART_REDUCED_MOTION = 'useChartAnimate 在系统减动效时关闭 Recharts 过渡动画'
@@ -110,8 +117,9 @@ export const COMPONENT_GUIDANCE = {
     ],
     accessibility: {
       keys: [
-        { key: '← / →', desc: '在相邻分段间移动焦点并切换' },
-        { key: 'Home / End', desc: '跳到首尾分段' },
+        { key: '← / →', desc: '将焦点移到相邻分段，保留当前选择' },
+        { key: 'Home / End', desc: '将焦点移到第一个或最后一个分段' },
+        { key: 'Enter / Space', desc: '选中聚焦的分段' },
       ],
       reducedMotion: CSS_REDUCED_MOTION,
     },
@@ -198,9 +206,7 @@ export const COMPONENT_GUIDANCE = {
       { slug: 'button', when: '普通可撤销操作' },
     ],
     accessibility: {
-      keys: [
-        { key: '长按 Space / Enter', desc: '推进确认进度直至触发，松手即取消' },
-      ],
+      keys: [{ key: 'Space / Enter', desc: '按住直至确认，提前松开取消' }],
       reducedMotion: CSS_REDUCED_MOTION,
     },
   },
@@ -246,8 +252,8 @@ export const COMPONENT_GUIDANCE = {
     accessibility: {
       keys: [
         { key: '↑ / ↓', desc: '按步长增减数值' },
-        { key: 'PageUp / PageDown', desc: '按大步长快速增减' },
-        { key: 'Home / End', desc: '跳到最小值 / 最大值' },
+        { key: 'Shift + ↑ / Shift + ↓', desc: '按大步长增减数值' },
+        { key: 'Home / End', desc: '分别跳到 min 或 max，需先设置对应的边界' },
       ],
     },
   },
@@ -261,8 +267,8 @@ export const COMPONENT_GUIDANCE = {
     accessibility: {
       keys: [
         { key: '← / →', desc: '在输入格间移动光标' },
-        { key: 'Backspace', desc: '清空当前格并回退上一格' },
-        { key: '⌘V / Ctrl+V', desc: '整段粘贴自动分发到各格' },
+        { key: 'Backspace', desc: '删除当前位并退一格，当前格为空时删除前一位。后续数字前移' },
+        { key: '⌘V / Ctrl+V', desc: '粘贴整段验证码，自动分填到各格' },
       ],
     },
   },
@@ -355,7 +361,8 @@ export const COMPONENT_GUIDANCE = {
     ],
     accessibility: {
       keys: [
-        { key: '← / →', desc: '在组内按钮间移动焦点' },
+        { key: '← / →', desc: '横排时在按钮间移动焦点' },
+        { key: '↑ / ↓', desc: '竖排时在按钮间移动焦点' },
         { key: 'Space / Enter', desc: '切换当前项状态' },
       ],
     },
@@ -373,7 +380,7 @@ export const COMPONENT_GUIDANCE = {
       keys: [
         { key: '← / → / ↑ / ↓', desc: '按步长调节滑块值' },
         { key: 'PageUp / PageDown', desc: '按大步长调节' },
-        { key: 'Home / End', desc: '跳到范围最小值 / 最大值' },
+        { key: 'Home / End', desc: '跳到当前滑块可达的最小值或最大值' },
       ],
     },
   },
@@ -387,8 +394,9 @@ export const COMPONENT_GUIDANCE = {
     ],
     accessibility: {
       keys: [
-        { key: '← / →', desc: '增减星级分数' },
-        { key: 'Home / End', desc: '跳到最低 / 最高分' },
+        { key: '← / ↓', desc: '降低评分' },
+        { key: '→ / ↑', desc: '提高评分' },
+        { key: 'Home / End', desc: '跳到最低分或最高分' },
       ],
     },
   },
@@ -401,8 +409,8 @@ export const COMPONENT_GUIDANCE = {
     ],
     accessibility: {
       keys: [
-        { key: '← / →', desc: '在色块间切换选择' },
-        { key: 'Space / Enter', desc: '确认当前色块' },
+        { key: 'Tab / Shift + Tab', desc: '在色块间移动焦点' },
+        { key: 'Space / Enter', desc: '选中聚焦的颜色' },
       ],
     },
   },
@@ -417,7 +425,7 @@ export const COMPONENT_GUIDANCE = {
     accessibility: {
       keys: [
         { key: '↑ / ↓ / ← / →', desc: '在日期格间移动焦点' },
-        { key: 'Enter / Space', desc: '选中日期' },
+        { key: 'Enter / Space', desc: '选中聚焦的日期' },
         { key: 'Esc', desc: '关闭日期弹层' },
       ],
     },
@@ -431,8 +439,9 @@ export const COMPONENT_GUIDANCE = {
     ],
     accessibility: {
       keys: [
-        { key: '↑ / ↓ / ← / →', desc: '按天 / 周移动日期焦点' },
-        { key: 'PageUp / PageDown', desc: '切换上一月 / 下一月' },
+        { key: '← / →', desc: '按天移动日期焦点' },
+        { key: '↑ / ↓', desc: '按周移动日期焦点' },
+        { key: 'PageUp / PageDown', desc: '切换上一月或下一月' },
       ],
     },
   },
@@ -471,9 +480,9 @@ export const COMPONENT_GUIDANCE = {
     accessibility: {
       keys: [
         { key: 'Space / Enter / ↓', desc: '展开选项列表' },
-        { key: '↑ / ↓', desc: '高亮上下选项' },
-        { key: 'Enter', desc: '确认选择并关闭' },
-        { key: 'Esc', desc: '关闭列表不改动当前值' },
+        { key: '↑ / ↓', desc: '高亮上一项或下一项' },
+        { key: 'Enter', desc: '单选时选中高亮项并关闭列表。多选时切换该项的选中状态，列表保持打开' },
+        { key: 'Esc', desc: '关闭列表，保留已做的选择' },
       ],
       reducedMotion: CSS_REDUCED_MOTION,
     },
@@ -486,13 +495,13 @@ export const COMPONENT_GUIDANCE = {
     alternatives: [
       { slug: 'select', when: '选项很少（≤ 10）且无需搜索过滤' },
       { slug: 'autocomplete', when: '允许自由文本输入，候选仅作补全提示' },
-      { slug: 'command', when: '全局快捷跳转或混合执行命令（⌘K 面板）' },
+      { slug: 'command', when: '全局搜索、跳转页面或执行命令' },
     ],
     accessibility: {
       keys: [
         { key: '↑ / ↓', desc: '在过滤结果中移动高亮项' },
-        { key: 'Enter', desc: '选中高亮项（多选模式追加标签）' },
-        { key: 'Backspace', desc: '输入为空时删除最后一个已选标签' },
+        { key: 'Enter', desc: '选中高亮项，多选时切换选中状态。ComboboxTagInput 将输入内容添加为标签' },
+        { key: 'Backspace', desc: '输入为空时删除最后一个标签。ComboboxTagInput 第一次按下标记标签，第二次删除' },
         { key: 'Esc', desc: '关闭下拉列表' },
       ],
       reducedMotion: CSS_REDUCED_MOTION,
@@ -509,8 +518,8 @@ export const COMPONENT_GUIDANCE = {
     ],
     accessibility: {
       keys: [
-        { key: '↑ / ↓', desc: '在建议列表间移动' },
-        { key: 'Enter', desc: '采纳建议填入输入框' },
+        { key: '↑ / ↓', desc: '在建议项间移动高亮' },
+        { key: 'Enter', desc: '将高亮的建议填入输入框' },
         { key: 'Esc', desc: '收起建议列表' },
       ],
     },
@@ -519,6 +528,7 @@ export const COMPONENT_GUIDANCE = {
     whenToUse: [
       '点击按钮展开一组操作命令（编辑、复制、导出、删除）或子菜单',
       '菜单项触发动作或勾选设置，不充当表单取值控件',
+      'MenuShortcut 只显示按键，快捷键由应用绑定',
     ],
     alternatives: [
       { slug: 'select', when: '需要选定一个值并回显在触发按钮上' },
@@ -539,6 +549,7 @@ export const COMPONENT_GUIDANCE = {
     whenToUse: [
       '表格行、文件树节点、画布元素或聊天消息的右键快捷操作',
       '把高频次级操作藏进右键，避免每个节点堆满图标按钮',
+      'ContextMenuShortcut 只显示按键，快捷键由应用绑定',
     ],
     alternatives: [
       { slug: 'menu', when: '需要页面上可见的「更多」触发按钮（对触屏用户更友好）' },
@@ -546,8 +557,10 @@ export const COMPONENT_GUIDANCE = {
     ],
     accessibility: {
       keys: [
-        { key: 'Shift + F10 / Menu', desc: '键盘打开当前焦点区域的右键菜单' },
-        { key: '↑ / ↓ / Enter', desc: '导航并执行菜单项' },
+        { key: 'Tab', desc: '聚焦触发区。默认的 div 需设置 tabIndex={0}' },
+        { key: 'Menu / Shift + F10', desc: '打开聚焦区域的右键菜单。可用按键取决于系统和浏览器' },
+        { key: '↑ / ↓', desc: '在菜单项间移动' },
+        { key: 'Enter', desc: '执行当前菜单项' },
         { key: 'Esc', desc: '关闭右键菜单' },
       ],
     },
@@ -555,6 +568,7 @@ export const COMPONENT_GUIDANCE = {
   menubar: {
     whenToUse: [
       '桌面端编辑器、IDE 或工作台顶部的多组水平菜单栏（文件 / 编辑 / 视图）',
+      'MenubarShortcut 只显示按键，快捷键由应用绑定',
     ],
     alternatives: [
       { slug: 'navigation-menu', when: '营销站或文档站顶部带富内容下拉的站点导航' },
@@ -580,14 +594,16 @@ export const COMPONENT_GUIDANCE = {
     accessibility: {
       keys: [
         { key: 'Tab / ← / →', desc: '在顶级导航项间移动' },
-        { key: 'Enter / Space', desc: '展开导航面板或跳转链接' },
+        { key: 'Enter / Space', desc: '聚焦触发按钮时展开导航面板' },
+        { key: 'Enter', desc: '打开聚焦的链接' },
         { key: 'Esc', desc: '收起导航面板' },
       ],
     },
   },
   command: {
     whenToUse: [
-      '全局 ⌘K 搜索跳转、跨页面快速执行命令或统一检索多类实体',
+      '在一个面板中搜索页面、跳转或执行命令',
+      'CommandShortcut 只显示按键，快捷键由应用绑定',
     ],
     alternatives: [
       { slug: 'combobox', when: '表单内针对单一字段的下拉搜索选择' },
@@ -595,10 +611,10 @@ export const COMPONENT_GUIDANCE = {
     ],
     accessibility: {
       keys: [
-        { key: '⌘ K / Ctrl + K', desc: '常用快捷键唤起命令面板' },
+        { key: '⌘K / Ctrl+K', desc: '需由应用绑定才能打开 CommandDialog' },
         { key: '↑ / ↓', desc: '在匹配命令间移动' },
         { key: 'Enter', desc: '执行当前高亮命令' },
-        { key: 'Esc', desc: '关闭命令面板' },
+        { key: 'Esc', desc: '关闭 CommandDialog 弹窗' },
       ],
     },
   },
@@ -624,8 +640,8 @@ export const COMPONENT_GUIDANCE = {
   },
   'alert-dialog': {
     whenToUse: [
-      '破坏性操作或必须明确表态的二次确认（删除数据、停用账号、放弃未保存改动）',
-      '点击外部遮罩不会关闭，强制点击确认或取消按钮',
+      '删除数据、停用账号或放弃未保存的改动前的二次确认',
+      '点击遮罩不会关闭对话框，按 Esc 可以关闭',
     ],
     alternatives: [
       { slug: 'dialog', when: '常规表单或信息展示弹窗' },
@@ -633,8 +649,8 @@ export const COMPONENT_GUIDANCE = {
     ],
     accessibility: {
       keys: [
-        { key: 'Tab', desc: '在取消与确认按钮间切换' },
-        { key: 'Esc', desc: '按取消路径退出' },
+        { key: 'Tab / Shift + Tab', desc: '在对话框内的可聚焦控件间循环' },
+        { key: 'Esc', desc: '关闭对话框，不触发取消按钮的点击事件' },
       ],
       reducedMotion: CSS_REDUCED_MOTION,
     },
@@ -667,7 +683,8 @@ export const COMPONENT_GUIDANCE = {
     ],
     accessibility: {
       keys: [
-        { key: 'Enter / Space', desc: '打开或关闭气泡卡片' },
+        { key: 'Enter / Space', desc: '聚焦触发按钮时打开或关闭气泡卡片' },
+        { key: 'Tab / Shift + Tab', desc: '按顺序移动焦点。默认情况下，焦点移出时关闭气泡卡片' },
         { key: 'Esc', desc: '关闭并将焦点归还触发器' },
       ],
       reducedMotion: CSS_REDUCED_MOTION,
@@ -793,7 +810,7 @@ export const COMPONENT_GUIDANCE = {
     accessibility: {
       keys: [
         { key: 'Enter / Space', desc: '展开或收起当前面板' },
-        { key: '↑ / ↓', desc: '在折叠标题间移动焦点' },
+        { key: 'Tab / Shift + Tab', desc: '按页面顺序移动焦点，包括展开内容中的可聚焦控件' },
       ],
       reducedMotion: CSS_REDUCED_MOTION,
     },
@@ -873,9 +890,9 @@ export const COMPONENT_GUIDANCE = {
     ],
     accessibility: {
       keys: [
-        { key: '↑ / ↓', desc: '在可见树节点间移动' },
-        { key: '→ / ←', desc: '展开目录或收起 / 回到父节点' },
-        { key: 'Enter / Space', desc: '选中节点或切换展开' },
+        { key: 'Tab / Shift + Tab', desc: '在可见控件间移动焦点' },
+        { key: '→ / ←', desc: '→ 展开当前目录，← 收起当前目录' },
+        { key: 'Enter / Space', desc: '展开或收起目录，或选中叶节点' },
       ],
     },
   },
@@ -887,6 +904,12 @@ export const COMPONENT_GUIDANCE = {
       { slug: 'drawer', when: '临时打开、用完即关的详情或筛选侧栏' },
       { slug: 'navigation-menu', when: '页面顶部的横向站点导航' },
     ],
+    accessibility: {
+      keys: [
+        { key: 'Enter / Space', desc: '聚焦切换按钮后展开或收起侧边栏' },
+        { key: '⌘B / Ctrl+B', desc: '默认切换侧边栏。用 shortcut 更换按键，设为 false 或启用 contained 时停用' },
+      ],
+    },
   },
   resizable: {
     whenToUse: [
@@ -897,8 +920,10 @@ export const COMPONENT_GUIDANCE = {
     ],
     accessibility: {
       keys: [
-        { key: '← / → / ↑ / ↓', desc: '键盘微调分隔手柄位置' },
-        { key: 'Home / End', desc: '折叠或展开至边界尺寸' },
+        { key: '← / →', desc: '聚焦分隔手柄后调整左右面板的宽度' },
+        { key: '↑ / ↓', desc: '聚焦分隔手柄后调整上下两块面板的高度' },
+        { key: 'Home / End', desc: '将分隔手柄移到允许范围的两端' },
+        { key: 'Enter', desc: '手柄前的面板可折叠时，折叠或恢复该面板' },
       ],
     },
   },
@@ -907,7 +932,7 @@ export const COMPONENT_GUIDANCE = {
   chart: {
     whenToUse: [
       '所有 Recharts 图表的统一容器（ChartContainer）、色板映射、图例与浮层 Tooltip',
-      '传 a11ySummary 自动开启键盘逐点读取和 aria-live 播报；内部用 useChartAnimate 响应减动效',
+      '给 ChartContainer 传入非空的 a11ySummary 数组后，可聚焦图表并用方向键逐点读取',
     ],
     alternatives: [
       { slug: 'line-chart', when: '直接绘制时间序列折线图，无需手写 Recharts 容器' },
@@ -1125,7 +1150,7 @@ export const COMPONENT_GUIDANCE = {
     ],
     accessibility: {
       keys: [
-        { key: 'Enter', desc: '发送消息' },
+        { key: 'Enter', desc: '默认提交所在表单，输入法组字时不提交。submitOnEnter 为 false 时换行' },
         { key: 'Shift + Enter', desc: '换行' },
       ],
     },
@@ -1162,8 +1187,8 @@ export const COMPONENT_GUIDANCE = {
       { slug: 'ai-tool-call', when: '对话流中展示单次工具调用的入参和返回结果' },
     ],
     accessibility: {
-      keys: [{ key: 'Enter / Space', desc: '展开或折叠子 Span 节点' }],
-      reducedMotion: 'useReducedMotion 开启时关闭新增行弹簧动画，直接渲染位置',
+      keys: [{ key: 'Enter / Space', desc: '触发 onSelectSpan，由应用选中当前聚焦的 Span' }],
+      reducedMotion: '开启减动效时，新行直接显示，示例默认展示完整链路',
     },
   },
   'ai-tool-call': {
@@ -1202,6 +1227,13 @@ export const COMPONENT_GUIDANCE = {
       { slug: 'ai-confirmation', when: '方案已确定，只需用户点击批准或拒绝' },
       { slug: 'ai-suggestions', when: '非阻塞的快捷追问气泡，点一下直接发消息' },
     ],
+    accessibility: {
+      keys: [
+        { key: 'Enter / Space', desc: '选择聚焦的选项' },
+        { key: '1 / 2 / 3', desc: '问题展开时，按选项配置的数字键选择。焦点需在组件内，输入框中不触发' },
+        { key: 'Enter', desc: '在输入框中提交非空回答' },
+      ],
+    },
   },
   'ai-diff-review': {
     whenToUse: [
@@ -1284,11 +1316,19 @@ export const COMPONENT_GUIDANCE = {
     ],
     accessibility: {
       keys: [
-        { key: 'Tab', desc: '在节点、连线和工具栏按钮之间移动焦点' },
-        { key: 'Enter / Space', desc: '选中或取消选中当前节点、连线' },
-        { key: 'Esc', desc: '取消选中' },
-        { key: 'Enter（搜索框内）', desc: '跳到下一个命中的节点，Shift + Enter 跳到上一个' },
+        { key: 'Tab / Shift + Tab', desc: '在节点、连线和工具栏控件间移动焦点' },
+        { key: 'Enter / Space', desc: '选中或取消选中聚焦的节点或连线' },
+        ...TOPOLOGY_SEARCH_KEYS,
       ],
+    },
+  },
+  'topology-controls': {
+    whenToUse: [
+      '在拓扑图中搜索节点、筛选状态或调整视图',
+      '将同一个搜索词传给 TopologyToolbarSearch 的 value 和 TopologyCanvas 的 searchQuery',
+    ],
+    accessibility: {
+      keys: TOPOLOGY_SEARCH_KEYS,
     },
   },
 }
@@ -1308,7 +1348,7 @@ export const SELECTION_GROUPS = [
       { slug: 'autocomplete', bestFor: '自由文本输入 + 联想建议', avoidWhen: '必须限定在固定候选项内（用 Combobox / Select）' },
       { slug: 'menu', bestFor: '点击按钮展开操作命令与子菜单', avoidWhen: '作为表单取值字段回显当前选中值（用 Select）' },
       { slug: 'context-menu', bestFor: '表格行、节点、画布的右键操作', avoidWhen: '需要页面可见按钮方便触屏点击（用 Menu）' },
-      { slug: 'command', bestFor: '⌘K 全局搜索、跳转与命令执行面板', avoidWhen: '表单里单个字段的下拉筛选（用 Combobox）' },
+      { slug: 'command', bestFor: '全局搜索、跳转与命令执行面板', avoidWhen: '表单里单个字段的下拉筛选（用 Combobox）' },
       { slug: 'menubar', bestFor: '桌面工作台顶部的多组水平命令菜单栏', avoidWhen: '营销/文档站的多列站点导航（用 NavigationMenu）' },
       { slug: 'navigation-menu', bestFor: '站点顶部横向导航与多列下拉面板', avoidWhen: '应用左侧持久展开目录（用 Sidebar）' },
     ],
@@ -1455,9 +1495,9 @@ export const RUNTIME_CONTRACTS = [
     surface: 'Base UI 浮层与选择控件',
     enSurface: 'Base UI Overlays (`Dialog`, `AlertDialog`, `Drawer`, `Popover`, `Menu`, `Select`, `Combobox`)',
     components: ['dialog', 'alert-dialog', 'drawer', 'popover', 'menu', 'select', 'combobox'],
-    keys: ['Tab', '↑ / ↓', 'Enter', 'Esc'],
-    keyboard: '焦点闭环、方向键导航、Esc 关闭并归还焦点至触发器',
-    enKeyboard: 'Focus trap, arrow navigation, `Esc` dismiss & focus restore',
+    keys: ['Tab / Shift + Tab', '↑ / ↓', 'Enter', 'Esc'],
+    keyboard: '默认情况下，Tab 和 Shift + Tab 在 Dialog、AlertDialog 或 Drawer 内循环。Popover 默认在焦点移出时关闭。Menu、Select、Combobox 用 ↑ / ↓ 移动高亮，Enter 确认。Esc 关闭浮层',
+    enKeyboard: 'Tab and Shift + Tab cycle within modal dialogs and drawers, including AlertDialog. Popover closes by default when focus leaves. In Menu, Select, and Combobox, ↑ / ↓ highlight an item and Enter activates it. Esc dismisses the popup',
     reducedMotion: 'prefers-reduced-motion: reduce 时自动关闭过渡动画',
     enReducedMotion: 'CSS transitions disabled under `prefers-reduced-motion: reduce`',
   },
@@ -1466,9 +1506,9 @@ export const RUNTIME_CONTRACTS = [
     surface: 'Recharts 图表',
     enSurface: 'Recharts Charts (`LineChart`, `AreaChart`, `BarChart`, `PieChart`, `RadarChart`, `ComposedChart`, `WaterfallChart`)',
     components: ['line-chart', 'area-chart', 'bar-chart', 'pie-chart', 'radar-chart', 'composed-chart', 'waterfall-chart'],
-    keys: ['← / →', 'Home / End', 'Esc'],
-    keyboard: '聚焦图表后按数据点逐步读取并跳至首尾，Esc 清除读取焦点',
-    enKeyboard: 'Focus chart → `←` / `→` step points, `Home` / `End` jump, `Esc` clear',
+    keys: ['← / ↑', '→ / ↓', 'Home / End', 'Esc'],
+    keyboard: '聚焦图表后，← / ↑ 读取上一个数据点，→ / ↓ 读取下一个。Home / End 跳到首尾。Esc 清除当前数据点，焦点留在图表上',
+    enKeyboard: 'Focus the chart. Use ← / ↑ for the previous point and → / ↓ for the next. Home and End jump to the first and last points. Esc clears the active point and keeps focus on the chart',
     reducedMotion: 'useChartAnimate 自动关闭 Recharts 动画；aria-live="polite" 播报当前数据点',
     enReducedMotion: '`useChartAnimate` turns off Recharts animation; `aria-live="polite"` narrates focused point',
   },
@@ -1478,11 +1518,11 @@ export const RUNTIME_CONTRACTS = [
     enSurface: 'Drag & Drop Blocks (`SortableListBlock`, `KanbanBoardBlock`)',
     components: [],
     blockSlugs: ['sortable-list-block', 'kanban-board-block'],
-    keys: ['Space', '↑ / ↓', '← / →', 'Esc'],
-    keyboard: 'Space 抓起与确认、上下键排序、左右键跨列移动（看板）、Esc 取消复原',
-    enKeyboard: '`Space` pick up / drop, `↑` / `↓` reorder, `←` / `→` cross-column (Kanban), `Esc` cancel',
-    reducedMotion: 'aria-live="polite" 实时播报抓起、移动、放下与取消状态',
-    enReducedMotion: '`aria-live="polite"` announces pick-up, move, drop, and cancel',
+    keys: ['Space / Enter', '↑ / ↓', '← / →', 'Esc', 'Tab'],
+    keyboard: '聚焦列表手柄或看板任务，按 Space 或 Enter 抓起，再按一次放下。↑ / ↓ 调整顺序，← / → 跨列移动任务。Esc 撤销移动，Tab 放下并聚焦下一个控件',
+    enKeyboard: 'Focus a list handle or a Kanban task. Press Space or Enter to pick it up and again to drop it. Use ↑ / ↓ to reorder and ← / → to move tasks between columns. Esc cancels the move. Tab drops the item and moves focus to the next control',
+    reducedMotion: 'aria-live="polite" 播报抓起、移动、放下和取消。用键盘跨列移动时，焦点跟随任务',
+    enReducedMotion: 'An aria-live="polite" region announces pickup, movement, drop, and cancellation. Keyboard focus follows the task across columns',
   },
   {
     id: 'motion-components',
@@ -1490,9 +1530,9 @@ export const RUNTIME_CONTRACTS = [
     enSurface: 'Motion Components (`ActionBar`, `RollingNumber`, `AiTraceWaterfall`, `AiVoice`, `PowerFlowCard`)',
     components: ['action-bar', 'rolling-number', 'ai-trace-waterfall', 'ai-voice'],
     keys: ['Tab', 'Enter / Space'],
-    keyboard: '遵循标准焦点与按键触发，不依赖悬停才能访问核心操作',
-    enKeyboard: 'Standard focus & button/key activation',
-    reducedMotion: 'useReducedMotion() 自动切为瞬时显隐或静态帧',
-    enReducedMotion: '`useReducedMotion()` switches to instant transitions or static frames',
+    keyboard: '用 Tab 聚焦按钮，按 Enter 或 Space 触发操作。RollingNumber 仅展示数字',
+    enKeyboard: 'Use Tab to focus a button and Enter or Space to activate it. RollingNumber only displays a number',
+    reducedMotion: '开启减动效时，内容直接显示或保持静止',
+    enReducedMotion: 'With reduced motion, content appears immediately or stays still',
   },
 ]

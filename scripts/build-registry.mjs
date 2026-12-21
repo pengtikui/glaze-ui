@@ -978,7 +978,10 @@ function componentEn(comp) {
     description: en(comp.descriptionEn, `${where} description`),
     whenToUse: g?.whenToUse?.length ? enList(g.whenToUseEn ?? [], `${where} whenToUse`) : [],
     alternatives: (g?.alternatives ?? []).map((alt) => ({ ...alt, when: en(alt.whenEn, `${where} alternative ${alt.slug}`) })),
-    keys: (g?.accessibility?.keys ?? []).map((kb) => ({ key: kb.key, desc: en(kb.descEn, `${where} key ${kb.key}`) })),
+    keys: (g?.accessibility?.keys ?? []).map((kb) => ({
+      key: en(kb.key, `${where} key label`),
+      desc: en(kb.descEn, `${where} key ${kb.key}`),
+    })),
     reducedMotion: g?.accessibility?.reducedMotion ? en(g.accessibility.reducedMotionEn, `${where} reducedMotion`) : '',
     dataAttributes: (comp.dataAttributes ?? []).map((da) => ({ attr: da.attr, desc: en(da.descEn, `${where} ${da.attr}`) })),
   }
@@ -1312,9 +1315,9 @@ These apply in any UI language.
 - Duration tiers: Fast \`150ms/120ms\` (popups & press), Base \`200ms/150ms\` (tabs, switch, dialog, accordion), Emphasized \`300ms/220ms\` (drawer) & \`360ms\` (3D stacked toast).
 
 ## Accessibility & Reduced Motion Contract
-- **Reduced Motion**: CSS transitions/keyframes disable under \`@media (prefers-reduced-motion: reduce)\`; \`motion/react\` components check \`useReducedMotion()\`; Recharts charts check \`useChartAnimate(animate)\` from \`@/components/ui/chart\` so SVG animations turn off automatically.
-- **Chart Keyboard Reading**: \`ChartContainer\` accepts \`a11ySummary\` (wired into \`LineChart\`, \`AreaChart\`, \`BarChart\`, \`PieChart\`, \`RadarChart\`, \`ComposedChart\`, \`WaterfallChart\`) so keyboard users can focus a chart and step through data points with \`←\` / \`→\` / \`Home\` / \`End\` / \`Esc\`, announced via \`aria-live="polite"\`.
-- **Drag-and-Drop Keyboard Reordering**: \`SortableListBlock\` and \`KanbanBoardBlock\` support \`Space\` to pick up / confirm, \`↑\` / \`↓\` to reorder, \`←\` / \`→\` to move across columns (Kanban), and \`Esc\` to cancel, with \`aria-live="polite"\` status announcements.
+- With **reduced motion**, \`@media (prefers-reduced-motion: reduce)\` disables CSS transitions and keyframes. Motion components check \`useReducedMotion()\` or \`useReducedMotionPreference()\`. Recharts charts use \`useChartAnimate(animate)\` from \`@/components/ui/chart\` to turn off SVG animations.
+- For **keyboard navigation in charts**, pass a nonempty \`a11ySummary\` array to \`ChartContainer\` to enable focus and \`aria-live="polite"\` announcements. \`LineChart\`, \`AreaChart\`, \`BarChart\`, \`PieChart\`, \`RadarChart\`, \`ComposedChart\`, and \`WaterfallChart\` supply it for their data. Use ← / ↑ for the previous point, → / ↓ for the next, and Home / End for the first or last. Esc clears the active point and keeps focus on the chart.
+- To **reorder items with the keyboard**, focus a \`SortableListBlock\` handle or a \`KanbanBoardBlock\` task. Press Space or Enter to pick it up and again to drop it. Use ↑ / ↓ to reorder and ← / → to move tasks between columns. Esc cancels the move. Tab drops the item and moves focus to the next control. See [the selection guide](/llms/selection-guide.md) for focus and announcement behavior.
 `
 fs.writeFileSync(path.join(PUBLIC_LLMS_DIR, 'foundations.md'), foundationsMd, 'utf8')
 

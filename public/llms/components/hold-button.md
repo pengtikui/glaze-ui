@@ -28,7 +28,7 @@ npx shadcn@latest add @glaze/hold-button
 
 | Key | Action |
 | --- | --- |
-| `长按 Space / Enter` | Hold Space or Enter to fill confirmation progress; release early to cancel |
+| `Space / Enter` | Hold to confirm. Release early to cancel |
 
 - **Reduced Motion**: Automatically disables transitions and pulse animations when reduced motion is enabled
 

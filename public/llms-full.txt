@@ -176,9 +176,9 @@ These apply in any UI language.
 - Duration tiers: Fast `150ms/120ms` (popups & press), Base `200ms/150ms` (tabs, switch, dialog, accordion), Emphasized `300ms/220ms` (drawer) & `360ms` (3D stacked toast).
 
 ## Accessibility & Reduced Motion Contract
-- **Reduced Motion**: CSS transitions/keyframes disable under `@media (prefers-reduced-motion: reduce)`; `motion/react` components check `useReducedMotion()`; Recharts charts check `useChartAnimate(animate)` from `@/components/ui/chart` so SVG animations turn off automatically.
-- **Chart Keyboard Reading**: `ChartContainer` accepts `a11ySummary` (wired into `LineChart`, `AreaChart`, `BarChart`, `PieChart`, `RadarChart`, `ComposedChart`, `WaterfallChart`) so keyboard users can focus a chart and step through data points with `←` / `→` / `Home` / `End` / `Esc`, announced via `aria-live="polite"`.
-- **Drag-and-Drop Keyboard Reordering**: `SortableListBlock` and `KanbanBoardBlock` support `Space` to pick up / confirm, `↑` / `↓` to reorder, `←` / `→` to move across columns (Kanban), and `Esc` to cancel, with `aria-live="polite"` status announcements.
+- With **reduced motion**, `@media (prefers-reduced-motion: reduce)` disables CSS transitions and keyframes. Motion components check `useReducedMotion()` or `useReducedMotionPreference()`. Recharts charts use `useChartAnimate(animate)` from `@/components/ui/chart` to turn off SVG animations.
+- For **keyboard navigation in charts**, pass a nonempty `a11ySummary` array to `ChartContainer` to enable focus and `aria-live="polite"` announcements. `LineChart`, `AreaChart`, `BarChart`, `PieChart`, `RadarChart`, `ComposedChart`, and `WaterfallChart` supply it for their data. Use ← / ↑ for the previous point, → / ↓ for the next, and Home / End for the first or last. Esc clears the active point and keeps focus on the chart.
+- To **reorder items with the keyboard**, focus a `SortableListBlock` handle or a `KanbanBoardBlock` task. Press Space or Enter to pick it up and again to drop it. Use ↑ / ↓ to reorder and ← / → to move tasks between columns. Esc cancels the move. Tab drops the item and moves focus to the next control. See [the selection guide](/llms/selection-guide.md) for focus and announcement behavior.
 
 ---
 
@@ -195,7 +195,7 @@ These apply in any UI language.
 | [Autocomplete](/llms/components/autocomplete.md) | Free-text input with live dropdown suggestions | Value must be constrained to predefined options (use Combobox / Select) |
 | [Menu](/llms/components/menu.md) | Button-triggered action commands and nested submenus | Selecting a form value displayed on the trigger (use Select) |
 | [ContextMenu](/llms/components/context-menu.md) | Right-click actions on table rows, nodes, or canvas items | Needs an always-visible button for touch devices (use Menu) |
-| [Command](/llms/components/command.md) | ⌘K global search, navigation, and command execution palette | Dropdown filter for a single form field (use Combobox) |
+| [Command](/llms/components/command.md) | Global search, navigation, and command execution palette | Dropdown filter for a single form field (use Combobox) |
 | [Menubar](/llms/components/menubar.md) | Horizontal desktop command bar with multiple menus | Multi-column marketing or docs site navigation (use NavigationMenu) |
 | [NavigationMenu](/llms/components/navigation-menu.md) | Top horizontal site navigation with multi-column dropdown panels | Persistent left-side app directory (use Sidebar) |
 
@@ -317,10 +317,10 @@ These apply in any UI language.
 
 | Surface | Keyboard Interaction | Reduced Motion & Live Region |
 | --- | --- | --- |
-| Base UI Overlays & Selection | Focus trap, arrow-key navigation, and Esc to dismiss and restore focus to the trigger | Automatically disables CSS transitions under prefers-reduced-motion: reduce |
-| Recharts Charts | Focus the chart to step through data points, jump to first/last with Home/End, and clear focus with Esc | useChartAnimate disables Recharts animation; aria-live="polite" announces the active data point |
-| Drag & Drop Blocks | Space picks up or drops, ↑ / ↓ reorders, ← / → moves across columns (Kanban), and Esc cancels | aria-live="polite" announces pick-up, move, drop, and cancel states live |
-| Motion Components | Follows standard focus and keyboard activation; core actions never rely on hover alone | useReducedMotion() switches automatically to instant visibility or static frames |
+| Base UI Overlays & Selection | Tab and Shift + Tab cycle within modal dialogs and drawers, including AlertDialog. Popover closes by default when focus leaves. In Menu, Select, and Combobox, ↑ / ↓ highlight an item and Enter activates it. Esc dismisses the popup | Automatically disables CSS transitions under prefers-reduced-motion: reduce |
+| Recharts Charts | Focus the chart. Use ← / ↑ for the previous point and → / ↓ for the next. Home and End jump to the first and last points. Esc clears the active point and keeps focus on the chart | useChartAnimate disables Recharts animation; aria-live="polite" announces the active data point |
+| Drag & Drop Blocks | Focus a list handle or a Kanban task. Press Space or Enter to pick it up and again to drop it. Use ↑ / ↓ to reorder and ← / → to move tasks between columns. Esc cancels the move. Tab drops the item and moves focus to the next control | An aria-live="polite" region announces pickup, movement, drop, and cancellation. Keyboard focus follows the task across columns |
+| Motion Components | Use Tab to focus a button and Enter or Space to activate it. RollingNumber only displays a number | With reduced motion, content appears immediately or stays still |
 
 ---
 
@@ -736,7 +736,7 @@ Pill-shaped switcher for selecting one option from a small set.
 - Registry Deps: @glaze/style
 - When to use: Instant switching between 2–5 mutually exclusive views, ranges, or filters (e.g. Day / Week / Month); Compact mode switcher for toolbars or card headers
 - Alternatives: Tabs (When each option owns a dedicated content panel (TabPanel)); RadioGroup (Form submission choices with multi-line descriptions); Select (More than 5 options or long labels that do not fit in a horizontal pill bar)
-- Keys: `← / →` Move focus and switch between adjacent segments · `Home / End` Jump to the first or last segment
+- Keys: `← / →` Move focus to the adjacent segment without changing the selection · `Home / End` Focus the first or last segment · `Enter / Space` Select the focused segment
 
 **SegmentedControl Props:**
 - `options: SegmentedOption<T>[]` — Option data; or write SegmentedControlItem directly as children
@@ -790,7 +790,7 @@ Placeholder view with prompt and actions for empty lists, tables, or chats.
 
 ## Kbd — `@glaze/kbd`
 
-Keycap label for displaying keyboard keys and shortcut combinations.
+A label for keys and key combinations. Bind shortcuts in your app.
 - Install: `npx shadcn@latest add @glaze/kbd`
 - Import: `import { Kbd, KbdGroup } from '@/components/ui/kbd'`
 - Registry Deps: @glaze/style, @glaze/tile, @glaze/tokens
@@ -927,7 +927,7 @@ Numeric input with increment/decrement controls, bounds, and unit labels.
 - Registry Deps: @glaze/motion, @glaze/style
 - When to use: Numeric inputs with step and boundary constraints such as quantities, quotas, thresholds, or amounts; Supports arrow-key stepping, +/- buttons, and pointer scrubbing (ScrubArea)
 - Alternatives: Slider (Dragging within a relative range without digit-by-digit precision); Input (Digit strings like phone numbers, postal codes, or card numbers)
-- Keys: `↑ / ↓` Increment or decrement by step · `PageUp / PageDown` Increment or decrement by large step · `Home / End` Jump to minimum or maximum value
+- Keys: `↑ / ↓` Increment or decrement by one step · `Shift + ↑ / Shift + ↓` Increment or decrement by the large step · `Home / End` Jump to min or max if the corresponding bound is set
 
 **NumberField Props:**
 - `label: React.ReactNode` — Label above the input; drag left or right on it to scrub the value
@@ -949,7 +949,7 @@ Segmented verification code input with paste support.
 - Registry Deps: @glaze/style
 - When to use: Fixed-length segmented entry for SMS codes, TOTP passcodes, or invite codes
 - Alternatives: Input (Variable-length text or standard passwords)
-- Keys: `← / →` Move cursor between input slots · `Backspace` Clear current slot and move back one slot · `⌘V / Ctrl+V` Paste and distribute a full code across slots
+- Keys: `← / →` Move the cursor between slots · `Backspace` Delete the current digit and move back. In an empty slot, delete the previous digit. The remaining digits shift left · `⌘V / Ctrl+V` Paste a code across the slots
 
 **OTPField Props:**
 - `surface: 'soft' | 'white'` = `'soft'` — Slot background: soft on white cards, white on the page background
@@ -1041,7 +1041,7 @@ Single-value or range slider control.
 - Registry Deps: @glaze/style, @glaze/tokens
 - When to use: Adjusting volume, budget, temperature, or thresholds along a continuous range or marked ticks (SliderMarks); Supports single-value and dual-thumb range selection
 - Alternatives: NumberField (Exact numeric entry or very wide numeric ranges); Rating (Discrete 1–5 star ratings)
-- Keys: `← / → / ↑ / ↓` Adjust slider value by step · `PageUp / PageDown` Adjust by large step · `Home / End` Jump to range minimum or maximum
+- Keys: `← / → / ↑ / ↓` Adjust the value by one step · `PageUp / PageDown` Adjust the value by the large step · `Home / End` Move the thumb to its lowest or highest allowed value
 
 **Slider Props:**
 - `hue: Hue | 'ink'` = `'accent'` — Color of the filled range
@@ -1077,7 +1077,7 @@ Group of toggle buttons supporting single or multiple selection.
 - Registry Deps: @glaze/style, @glaze/toggle
 - When to use: Closely grouped toolbar icon or short-label toggles (left/center/right align, bold/italic/underline)
 - Alternatives: SegmentedControl (Single-select view switcher with a sliding pill indicator); CheckboxGroup (Multi-select text list inside a form)
-- Keys: `← / →` Move focus between buttons in the group · `Space / Enter` Toggle the focused item
+- Keys: `← / →` Move focus between buttons in a horizontal group · `↑ / ↓` Move focus between buttons in a vertical group · `Space / Enter` Toggle the focused item
 
 **ToggleGroup Props:**
 - `size: 'sm' | 'md'` — Default size of buttons in the group
@@ -1166,7 +1166,7 @@ Date calendar supporting single, multiple, and range selection.
 - Registry Deps: @glaze/motion, @glaze/style, @glaze/tokens
 - When to use: Always-visible month grid for booking pages, schedule panels, or sidebars
 - Alternatives: DatePicker (Form input that opens the calendar on demand)
-- Keys: `↑ / ↓ / ← / →` Move focus by day or week · `PageUp / PageDown` Switch to previous or next month
+- Keys: `← / →` Move focus by one day · `↑ / ↓` Move focus by one week · `PageUp / PageDown` Go to the previous or next month
 
 **CalendarDayButton Props:**
 - `showTodayDot: boolean` = `true` — Whether to show a dot under today when it isn't selected
@@ -1241,7 +1241,7 @@ Popover date and range picker with quick presets.
 - Registry Deps: @glaze/calendar, @glaze/motion, @glaze/popover, @glaze/style
 - When to use: Form field that opens a calendar popover to pick a single date or date range
 - Alternatives: Calendar (Always-visible inline month grid on a page or card); Select (Picking from fixed presets (Last 7 days / Last 30 days))
-- Keys: `↑ / ↓ / ← / →` Move focus across calendar days · `Enter / Space` Select the focused date · `Esc` Close the date popover
+- Keys: `↑ / ↓ / ← / →` Move focus between dates in the calendar · `Enter / Space` Select the focused date · `Esc` Close the date popover
 
 **DatePicker Props:**
 - `value: Date` — Selected date (controlled)
@@ -1302,7 +1302,7 @@ Press-and-hold confirmation button to guard destructive actions.
 - Registry Deps: @glaze/motion, @glaze/style
 - When to use: High-risk or irreversible actions (purge environment, rollback production, revoke keys) with press-and-hold confirmation; Replaces a confirmation modal when you want to avoid interrupting flow
 - Alternatives: AlertDialog (When consequences require explanation or typing a confirmation phrase); Button (Standard reversible actions)
-- Keys: `长按 Space / Enter` Hold Space or Enter to fill confirmation progress; release early to cancel
+- Keys: `Space / Enter` Hold to confirm. Release early to cancel
 
 **HoldButton Props:**
 - `duration: number` = `1000` — Hold duration (ms)
@@ -1347,7 +1347,7 @@ Star rating control supporting full stars, half stars, read-only mode, and keybo
 - Registry Deps: @glaze/style, @glaze/tile, @glaze/tokens
 - When to use: Reviews, satisfaction, or priority scoring with half-star and read-only support
 - Alternatives: Slider (Continuous values or fine-grained scales (e.g. 0–100)); RadioGroup (When each level needs an explicit text label)
-- Keys: `← / →` Increase or decrease star rating · `Home / End` Jump to lowest or highest score
+- Keys: `← / ↓` Decrease the rating · `→ / ↑` Increase the rating · `Home / End` Set the lowest or highest rating
 
 **Rating Props:**
 - `value: number` — Current score (controlled)
@@ -1370,7 +1370,7 @@ Compact circular color picker preconfigured with 9 pastel hues.
 - Registry Deps: @glaze/motion, @glaze/style, @glaze/tokens
 - When to use: Pick a theme or tag color from a preset palette (default 9 Glaze hues or custom colors)
 - Alternatives: RadioGroup (When options are text descriptions rather than visual color swatches)
-- Keys: `← / →` Move selection across swatches · `Space / Enter` Confirm the focused swatch
+- Keys: `Tab / Shift + Tab` Move focus between swatches · `Space / Enter` Select the focused color
 
 **ColorSwatchGroup Props:**
 - `value: string` — Selected color value or hue name (controlled)
@@ -1394,7 +1394,7 @@ Dropdown select control with option groups.
 - Registry Deps: @glaze/motion, @glaze/style
 - When to use: Single selection from 5–15 fixed options without keyword filtering; Form fields such as status, country, role, or sort order
 - Alternatives: Combobox (More than 15 options needing type-to-filter, or multi-select tags (ComboboxTagInput)); Autocomplete (Allowing arbitrary user text outside the suggestion list); SegmentedControl (2–4 short options that are faster to click inline); Menu (Items execute actions or commands instead of selecting a form value)
-- Keys: `Space / Enter / ↓` Open the option list · `↑ / ↓` Highlight previous or next option · `Enter` Confirm selection and close · `Esc` Close list without changing the value
+- Keys: `Space / Enter / ↓` Open the option list · `↑ / ↓` Highlight the previous or next option · `Enter` Select the highlighted option and close the list. In multiple mode, toggle the option and keep the list open · `Esc` Close the list and keep the current selection
 
 **SelectTrigger Props:**
 - `size: 'sm' | 'md'` = `'md'` — Height: sm 32px, md 40px
@@ -1413,8 +1413,8 @@ Searchable dropdown select supporting single and multiple values.
 - Base UI: `@base-ui/react/combobox` (https://base-ui.com/react/components/combobox)
 - Registry Deps: @glaze/input, @glaze/motion, @glaze/style
 - When to use: Large option sets (> 15) needing live type-to-filter while constraining values to valid candidates; Multi-select chip input (ComboboxTagInput)
-- Alternatives: Select (Small option sets (≤ 10) without search filtering); Autocomplete (Free-text entry where suggestions are optional hints); Command (Global quick navigation or mixed command execution (⌘K palette))
-- Keys: `↑ / ↓` Move highlight through filtered results · `Enter` Select highlighted item (or append tag in multi-select) · `Backspace` Remove the last selected tag when input is empty · `Esc` Close the dropdown list
+- Alternatives: Select (Small option sets (≤ 10) without search filtering); Autocomplete (Free-text entry where suggestions are optional hints); Command (Global search, page navigation, or command execution)
+- Keys: `↑ / ↓` Move the highlight through filtered results · `Enter` Select the highlighted item or toggle it in multiple mode. ComboboxTagInput adds the typed text as a tag · `Backspace` When the input is empty, remove the last chip. In ComboboxTagInput, press once to mark the last tag and again to remove it · `Esc` Close the dropdown list
 
 **ComboboxInput Props:**
 - `className: string` — Goes on the input shell
@@ -1453,7 +1453,7 @@ Text input that shows matching suggestions as you type.
 - Registry Deps: @glaze/input, @glaze/motion, @glaze/style
 - When to use: Search boxes, email inputs, or custom tags where users can keep any typed text; Dropdown suggestions assist typing without restricting the final value
 - Alternatives: Combobox (Values must come from a predefined set, disallowing arbitrary text); Select (Few options where keyboard filtering is unnecessary)
-- Keys: `↑ / ↓` Move through suggestions · `Enter` Fill input with the highlighted suggestion · `Esc` Dismiss the suggestion list
+- Keys: `↑ / ↓` Move the highlight through suggestions · `Enter` Fill the input with the highlighted suggestion · `Esc` Dismiss the suggestion list
 
 **AutocompleteInput Props:**
 - `className: string` — Goes on the input shell
@@ -1466,13 +1466,13 @@ Text input that shows matching suggestions as you type.
 
 ## Command — `@glaze/command`
 
-⌘K search and command palette.
+A palette for finding pages and running commands.
 - Install: `npx shadcn@latest add @glaze/command`
 - Import: `import { Command, CommandDialog, CommandInput, CommandList, CommandEmpty, CommandLoading, CommandGroup, CommandSeparator, CommandItem, CommandShortcut, CommandFooter } from '@/components/ui/command'`
 - Registry Deps: @glaze/kbd, @glaze/motion, @glaze/style
-- When to use: Global ⌘K search, cross-page navigation, command execution, or unified multi-entity lookup
+- When to use: Search pages, navigate, and run commands from one palette; CommandShortcut displays the key combination. Bind the shortcut in your app
 - Alternatives: Combobox (Dropdown search for a single form field); Menu (Small fixed list of actions without keyword search)
-- Keys: `⌘ K / Ctrl + K` Common shortcut to open the command palette · `↑ / ↓` Move between matching commands · `Enter` Run the highlighted command · `Esc` Close the command palette
+- Keys: `⌘K / Ctrl+K` Bind this shortcut in your app to open CommandDialog · `↑ / ↓` Move between matching commands · `Enter` Run the highlighted command · `Esc` Dismiss CommandDialog
 
 **Command Props:**
 - `surface: 'white' | 'soft'` = `'white'` — Background: white on the page background, soft inside a white card
@@ -1493,7 +1493,7 @@ Dropdown menu triggered by a button.
 - Import: `import { Menu, MenuTrigger, MenuPortal, MenuContent, MenuItem, MenuLinkItem, MenuCheckboxItem, MenuRadioGroup, MenuRadioItem, MenuGroup, MenuLabel, MenuSeparator, MenuShortcut, MenuSub, MenuSubTrigger, MenuSubContent } from '@/components/ui/menu'`
 - Base UI: `@base-ui/react/menu` (https://base-ui.com/react/components/menu)
 - Registry Deps: @glaze/kbd, @glaze/motion, @glaze/style
-- When to use: Button-triggered dropdown of actions (edit, duplicate, export, delete) and submenus; Items run commands or toggle settings rather than acting as a form value picker
+- When to use: Button-triggered dropdown of actions (edit, duplicate, export, delete) and submenus; Items run commands or toggle settings rather than acting as a form value picker; MenuShortcut displays the key combination. Bind the shortcut in your app
 - Alternatives: Select (Picking a value and displaying it on the trigger button); ContextMenu (Right-click menu on canvas items, rows, or cards); Popover (Floating panel containing forms, sliders, or custom rich content)
 - Keys: `Enter / Space / ↓` Open the menu · `↑ / ↓` Move between menu items · `→ / ←` Open or close a submenu · `Esc` Close menu and restore focus
 
@@ -1509,9 +1509,9 @@ Menu opened by right-clicking a target area.
 - Import: `import { ContextMenu, ContextMenuTrigger, ContextMenuContent, ContextMenuItem, ContextMenuCheckboxItem, ContextMenuRadioGroup, ContextMenuRadioItem, ContextMenuGroup, ContextMenuLabel, ContextMenuSeparator, ContextMenuShortcut, ContextMenuSub, ContextMenuSubTrigger, ContextMenuSubContent } from '@/components/ui/context-menu'`
 - Base UI: `@base-ui/react/context-menu` (https://base-ui.com/react/components/context-menu)
 - Registry Deps: @glaze/menu, @glaze/motion
-- When to use: Right-click shortcuts on table rows, file tree nodes, canvas elements, or chat messages; Tucks frequent secondary actions into right-click to avoid cluttering every row with icon buttons
+- When to use: Right-click shortcuts on table rows, file tree nodes, canvas elements, or chat messages; Tucks frequent secondary actions into right-click to avoid cluttering every row with icon buttons; ContextMenuShortcut displays the key combination. Bind the shortcut in your app
 - Alternatives: Menu (Visible "More" trigger button on the page (better for touch devices)); ActionBar (Bulk actions across multiple selected records)
-- Keys: `Shift + F10 / Menu` Open the context menu for the focused target via keyboard · `↑ / ↓ / Enter` Navigate and activate menu items · `Esc` Close the context menu
+- Keys: `Tab` Focus the trigger. Set tabIndex={0} on the default div · `Menu / Shift + F10` Open the context menu for the focused trigger. Key support varies by system and browser · `↑ / ↓` Move between menu items · `Enter` Activate the focused item · `Esc` Close the context menu
 
 **Data Attributes:** `data-popup-open` (Present when the context menu is open), `data-highlighted` (Present on the highlighted menu item)
 
@@ -1522,7 +1522,7 @@ Desktop-style top menu bar.
 - Import: `import { Menubar, MenubarMenu, MenubarTrigger, MenubarContent, MenubarItem, MenubarCheckboxItem, MenubarRadioGroup, MenubarRadioItem, MenubarGroup, MenubarLabel, MenubarSeparator, MenubarShortcut, MenubarSub, MenubarSubTrigger, MenubarSubContent } from '@/components/ui/menubar'`
 - Base UI: `@base-ui/react/menubar` (https://base-ui.com/react/components/menubar)
 - Registry Deps: @glaze/menu, @glaze/style
-- When to use: Horizontal top command bar with multiple menus (File / Edit / View) in desktop editors, IDEs, or workbenches
+- When to use: Horizontal top command bar with multiple menus (File / Edit / View) in desktop editors, IDEs, or workbenches; MenubarShortcut displays the key combination. Bind the shortcut in your app
 - Alternatives: NavigationMenu (Top-level site navigation with rich multi-column dropdowns); Toolbar (Direct icon buttons and toggles for quick actions)
 - Keys: `← / →` Switch between top-level menus · `↑ / ↓` Move between items in the open menu · `Esc` Close the active menu
 
@@ -1537,7 +1537,7 @@ Site navigation bar with expandable dropdown panels.
 - Registry Deps: @glaze/motion, @glaze/style
 - When to use: Site header navigation with hover or click multi-column link panels and product entries
 - Alternatives: Sidebar (Persistent multi-level app navigation on the left edge); Tabs (Switching views within the same page); Menubar (Desktop-style command dropdown bar)
-- Keys: `Tab / ← / →` Move between top-level navigation items · `Enter / Space` Expand the navigation panel or follow a link · `Esc` Collapse the navigation panel
+- Keys: `Tab / ← / →` Move between top-level navigation items · `Enter / Space` Open the panel when its trigger button has focus · `Enter` Follow the focused link · `Esc` Collapse the navigation panel
 
 **Data Attributes:** `data-popup-open` (Present when the navigation panel is open), `data-active` (Present on the active navigation link)
 
@@ -1564,9 +1564,9 @@ Confirmation dialog for irreversible actions; backdrop clicks do not dismiss it.
 - Import: `import { AlertDialog, AlertDialogTrigger, AlertDialogPortal, AlertDialogOverlay, AlertDialogContent, AlertDialogHeader, AlertDialogFooter, AlertDialogTitle, AlertDialogDescription, AlertDialogAction, AlertDialogCancel } from '@/components/ui/alert-dialog'`
 - Base UI: `@base-ui/react/alert-dialog` (https://base-ui.com/react/components/alert-dialog)
 - Registry Deps: @glaze/button, @glaze/style
-- When to use: Destructive actions or mandatory decisions (delete data, disable account, discard unsaved changes); Ignores backdrop clicks, requiring an explicit confirm or cancel action
+- When to use: Confirm before deleting data, disabling an account, or discarding unsaved changes; Esc closes the dialog. Clicking the backdrop leaves it open
 - Alternatives: Dialog (Standard forms or informational modals); HoldButton (In-place hold-to-confirm without opening a modal)
-- Keys: `Tab` Move focus between cancel and confirm buttons · `Esc` Dismiss along the cancel path
+- Keys: `Tab / Shift + Tab` Cycle through focusable controls in the dialog · `Esc` Dismiss the dialog without clicking the Cancel button
 
 **Data Attributes:** `data-open` (Present when the alert dialog is open), `data-starting-style` (Initial state of the enter animation), `data-ending-style` (Final state of the exit animation)
 
@@ -1595,7 +1595,7 @@ Floating panel triggered on click for forms and quick actions.
 - Registry Deps: @glaze/motion, @glaze/style
 - When to use: Click-triggered floating card anchored near its trigger for forms, filters, quick settings, or interactive content
 - Alternatives: Tooltip (Short read-only text hints with no interactive controls); PreviewCard (Hover previews over links or usernames); Menu (Vertical list of command items only)
-- Keys: `Enter / Space` Open or close the popover · `Esc` Close and return focus to the trigger
+- Keys: `Enter / Space` Open or close the popover from its trigger button · `Tab / Shift + Tab` Move through controls. By default the popover closes when focus leaves · `Esc` Close and return focus to the trigger
 
 **Data Attributes:** `data-open` (Present when the popover is open), `data-side` (Resolved placement side (top | bottom | left | right)), `data-starting-style` (Initial state of the enter animation), `data-ending-style` (Final state of the exit animation)
 
@@ -1777,7 +1777,7 @@ Stack of collapsible content panels.
 - Registry Deps: @glaze/style
 - When to use: Uniform groups of FAQs, settings categories, or detail sections supporting single or multiple expansion
 - Alternatives: Collapsible (A single standalone expand/collapse section); Tabs (Peer sections viewed one at a time)
-- Keys: `Enter / Space` Expand or collapse the active panel · `↑ / ↓` Move focus between accordion triggers
+- Keys: `Enter / Space` Expand or collapse the focused panel · `Tab / Shift + Tab` Follow the page tab order, including controls in expanded panels
 
 **Data Attributes:** `data-open` (Present when the panel is expanded), `data-panel-open` (Present on the trigger when its panel is expanded), `data-disabled` (Present when the item is disabled)
 
@@ -1902,6 +1902,7 @@ Application sidebar that collapses to an icon rail on desktop and a drawer on mo
 - Registry Deps: @glaze/button, @glaze/motion, @glaze/popover, @glaze/skeleton, @glaze/style, @glaze/tooltip
 - When to use: Persistent app-level left navigation with desktop collapse and automatic mobile drawer behavior
 - Alternatives: Drawer (Temporary detail or filter panels dismissed after use); NavigationMenu (Horizontal top-level site navigation)
+- Keys: `Enter / Space` Toggle the sidebar when its trigger has focus · `⌘B / Ctrl+B` Toggle the sidebar. Use shortcut to change the key. Set it to false or enable contained to disable the shortcut
 
 **SidebarProvider Props:**
 - `defaultOpen: boolean` = `true` — Initial expanded state when uncontrolled
@@ -1910,7 +1911,7 @@ Application sidebar that collapses to an icon rail on desktop and a drawer on mo
 - `openMobile: boolean` — Whether the mobile drawer is open
 - `onOpenMobileChange: (open: boolean) => void`
 - `variant: SidebarVariant` = `'floating'` — Appearance, shared by Sidebar and SidebarInset
-- `shortcut: string | false` = `'b'` — Shortcut letter combined with ⌘ / Ctrl; pass false to disable
+- `shortcut: string | false` = `'b'` — Shortcut letter paired with ⌘ or Ctrl. Disabled when false or when contained is enabled
 - `contained: boolean` = `false` — Placed in a bounded container (e.g. a docs preview) instead of filling the viewport
 
 **Sidebar Props:**
@@ -1950,7 +1951,7 @@ Split-pane layout with draggable resize handles.
 - Registry Deps: @glaze/style, @glaze/tokens
 - When to use: Workbenches, IDEs, split mail views, or log viewers where users drag handles to resize panes
 - Alternatives: Grid (Responsive Bento card layouts without manual drag resizing)
-- Keys: `← / → / ↑ / ↓` Adjust the resize handle position via keyboard · `Home / End` Collapse or expand to boundary sizes
+- Keys: `← / →` Resize side-by-side panels with the handle focused · `↑ / ↓` Resize stacked panels with the handle focused · `Home / End` Move the handle to its minimum or maximum position · `Enter` Collapse or restore the panel before the handle if it is collapsible
 
 **ResizablePanelGroup Props:**
 - `orientation: ResizableOrientation` = `'horizontal'` — Panel direction: horizontal (side by side) or vertical (stacked)
@@ -2058,7 +2059,7 @@ Hierarchical tree with expand/collapse, indent guides, and checkboxes.
 - Registry Deps: @glaze/checkbox, @glaze/style
 - When to use: Browsing and selecting hierarchical structures such as file directories, org charts, nested categories, or code repos
 - Alternatives: Sidebar (Fixed 1–2 level app navigation); JsonViewer (Read-only JSON objects with value-type syntax highlighting)
-- Keys: `↑ / ↓` Move between visible tree nodes · `→ / ←` Expand branch, or collapse / move to parent node · `Enter / Space` Select node or toggle expansion
+- Keys: `Tab / Shift + Tab` Move focus between visible controls · `→ / ←` Press → to expand the focused branch or ← to collapse it · `Enter / Space` Toggle a branch or select a leaf
 
 **TreeView Props:**
 - `selectedId: string` — Selected node ID (controlled)
@@ -2084,14 +2085,14 @@ Chart container, tooltip, and legend that inherit colors from the enclosing card
 - Install: `npx shadcn@latest add @glaze/chart`
 - Import: `import { CHART_ANIMATION_DURATION, CHART_ANIMATION_EASING, usePrefersReducedMotion, useChartAnimate, getChartTheme, useChartTheme, resolveSeriesColor, chartLegendOrder, useChart, ChartContainer, ChartTooltip, ChartTooltipContent, ChartLegend, ChartLegendContent, ChartCenter, useChartHiddenKeys } from '@/components/ui/chart'`
 - Registry Deps: @glaze/style, @glaze/tile, @glaze/tokens
-- When to use: Shared wrapper (ChartContainer), palette mapping, legends, and tooltips for all Recharts visualizations; Pass a11ySummary for keyboard point-by-point navigation and aria-live announcements; uses useChartAnimate for reduced motion
+- When to use: Shared wrapper (ChartContainer), palette mapping, legends, and tooltips for all Recharts visualizations; Pass a nonempty a11ySummary array to ChartContainer to focus the chart and read each point with the arrow keys
 - Alternatives: LineChart (Ready-to-use time-series line chart without wiring Recharts manually); BarChart (Ready-to-use categorical comparison bar chart)
-- Keys: `← / →` Step through and announce data points · `Home / End` Jump to the first or last data point · `Esc` Clear active reading focus
+- Keys: `← / ↑` Move to and announce the previous data point · `→ / ↓` Move to and announce the next data point · `Home / End` Jump to the first or last data point · `Esc` Clear the active data point and keep focus on the chart
 
 **ChartContainer Props:**
 - `config: ChartConfig` = `{}` — Name, color and unit of each series, keyed by dataKey; colors are written as `--color-<key>` variables
 - `tone: TileTone` — Card theme the colors follow; inherits from the enclosing Tile by default
-- `a11ySummary: readonly string[]` — Data summary read point by point with arrow keys (← / → / Home / End); when passed, the chart becomes focusable and announces via aria-live
+- `a11ySummary: readonly string[]` — Data point summaries. A nonempty array enables chart focus, keyboard navigation and aria-live announcements
 - `children: React.ReactNode` (required) — Recharts chart, e.g. `<AreaChart>`, `<BarChart>`
 
 **ChartTooltipContent Props:**
@@ -2125,7 +2126,7 @@ Area chart supporting multiple and stacked series.
 - Registry Deps: @glaze/chart, @glaze/tokens
 - When to use: Cumulative totals, traffic volume, or stacked composition over time with optional event annotations
 - Alternatives: LineChart (Frequently crossing series where filled areas would obscure values); BarChart (Comparing standalone values for each discrete period)
-- Keys: `← / →` Step through and announce data points · `Home / End` Jump to the first or last data point · `Esc` Clear active reading focus
+- Keys: `← / ↑` Move to and announce the previous data point · `→ / ↓` Move to and announce the next data point · `Home / End` Jump to the first or last data point · `Esc` Clear the active data point and keep focus on the chart
 
 **AreaChart Props:**
 - `data: readonly object[]` (required)
@@ -2164,7 +2165,7 @@ Line chart supporting multiple series and reference lines.
 - Registry Deps: @glaze/chart, @glaze/tokens
 - When to use: Continuous time-series trends, multi-metric line comparisons, and event markers (annotations)
 - Alternatives: AreaChart (Emphasizing cumulative volume or stacked part-to-whole trends); BarChart (Discrete categories rather than continuous time); SparkChart (Minimal axis-free trend sparkline inside KPI cards)
-- Keys: `← / →` Step through and announce data points · `Home / End` Jump to the first or last data point · `Esc` Clear active reading focus
+- Keys: `← / ↑` Move to and announce the previous data point · `→ / ↓` Move to and announce the next data point · `Home / End` Jump to the first or last data point · `Esc` Clear the active data point and keep focus on the chart
 
 **LineChart Props:**
 - `data: readonly object[]` (required)
@@ -2202,7 +2203,7 @@ Vertical and horizontal bar chart supporting grouped and stacked layouts.
 - Registry Deps: @glaze/chart, @glaze/tokens
 - When to use: Discrete category comparisons, grouped/stacked bars, or horizontal rankings (layout="vertical")
 - Alternatives: LineChart (Dense time series (> 20 points) focused on continuous slope); WaterfallChart (Positive and negative step changes from opening to closing totals); BulletChart (Single metric compared against a target line and threshold bands)
-- Keys: `← / →` Step through and announce data points · `Home / End` Jump to the first or last data point · `Esc` Clear active reading focus
+- Keys: `← / ↑` Move to and announce the previous data point · `→ / ↓` Move to and announce the next data point · `Home / End` Jump to the first or last data point · `Esc` Clear the active data point and keep focus on the chart
 
 **BarChart Props:**
 - `data: readonly object[]` (required)
@@ -2242,7 +2243,7 @@ Pie and donut chart.
 - Registry Deps: @glaze/chart, @glaze/style, @glaze/tokens
 - When to use: Part-to-whole proportions across 2–6 categories (donut style with centered total recommended)
 - Alternatives: BarChart (More than 6 categories or precise comparison of close values); TreemapChart (Many categories or hierarchical part-to-whole proportions); RadialChart (Completion percentage toward a single goal rather than a full category split)
-- Keys: `← / →` Step through and announce data points · `Home / End` Jump to the first or last data point · `Esc` Clear active reading focus
+- Keys: `← / ↑` Move to and announce the previous data point · `→ / ↓` Move to and announce the next data point · `Home / End` Jump to the first or last data point · `Esc` Clear the active data point and keep focus on the chart
 
 **PieChart Props:**
 - `data: PieChartItem[]` (required)
@@ -2268,7 +2269,7 @@ Radar chart for comparing multi-dimensional series.
 - Registry Deps: @glaze/chart, @glaze/tokens
 - When to use: Multi-dimensional profiles or comparisons across 3–8 fixed dimensions (model benchmarks, skill profiles)
 - Alternatives: BarChart (More than 8 dimensions or when exact per-dimension readings matter)
-- Keys: `← / →` Step through and announce data points · `Home / End` Jump to the first or last data point · `Esc` Clear active reading focus
+- Keys: `← / ↑` Move to and announce the previous data point · `→ / ↓` Move to and announce the next data point · `Home / End` Jump to the first or last data point · `Esc` Clear the active data point and keep focus on the chart
 
 **RadarChart Props:**
 - `data: readonly object[]` (required)
@@ -2370,7 +2371,7 @@ Mixed bar, line, and area chart with dual Y-axis support.
 - Registry Deps: @glaze/chart, @glaze/tokens
 - When to use: Combining mixed series types or dual-axis scales in one chart (e.g. revenue bars + margin line)
 - Alternatives: BarChart (All series share the same unit and bar representation); LineChart (All series share the same unit as trend lines)
-- Keys: `← / →` Step through and announce data points · `Home / End` Jump to the first or last data point · `Esc` Clear active reading focus
+- Keys: `← / ↑` Move to and announce the previous data point · `→ / ↓` Move to and announce the next data point · `Home / End` Jump to the first or last data point · `Esc` Clear the active data point and keep focus on the chart
 
 **ComposedChart Props:**
 - `data: readonly object[]` (required)
@@ -2502,7 +2503,7 @@ Waterfall bridge chart with cumulative totals colored by trend direction.
 - Registry Deps: @glaze/chart, @glaze/style, @glaze/tokens
 - When to use: Profit bridges, ARR movements, or budget breakdowns showing opening balance, positive/negative deltas, and closing total
 - Alternatives: BarChart (Independent categories without cumulative bridging)
-- Keys: `← / →` Step through and announce data points · `Home / End` Jump to the first or last data point · `Esc` Clear active reading focus
+- Keys: `← / ↑` Move to and announce the previous data point · `→ / ↓` Move to and announce the next data point · `Home / End` Jump to the first or last data point · `Esc` Clear the active data point and keep focus on the chart
 
 **WaterfallChart Props:**
 - `data: readonly WaterfallItem[]` (required)
@@ -2589,7 +2590,7 @@ AI prompt composer with attachments, connector bar, send, and stop controls.
 - Registry Deps: @glaze/motion, @glaze/style, @glaze/tokens
 - When to use: Composite chat composer combining multi-line input, attachments, mode switches, and send/stop controls
 - Alternatives: Textarea (Plain multi-line text field inside a regular form)
-- Keys: `Enter` Send message · `Shift + Enter` Insert line break
+- Keys: `Enter` Submit the form by default, except during IME composition. When submitOnEnter is false, insert a line break · `Shift + Enter` Insert a line break
 
 **AiPromptInput Props:**
 - `onSubmit: (event: React.FormEvent<HTMLFormElement>) => void` — Default submission is already prevented, so the page won't reload
@@ -2603,7 +2604,7 @@ AI prompt composer with attachments, connector bar, send, and stop controls.
 - `onRemove: () => void` — Remove button is shown only when passed
 
 **AiPromptInputTextarea Props:**
-- `submitOnEnter: boolean` = `true` — Enter submits the enclosing form, Shift+Enter inserts a newline
+- `submitOnEnter: boolean` = `true` — Enter submits the enclosing form unless composing text. Set to false to insert a line break instead. Shift+Enter always inserts a line break
 - `maxRows: number` = `6` — Max rows for auto-grow
 
 **AiPromptInputAction Props:**
@@ -2881,10 +2882,10 @@ Preview pane and checkpoints for AI-generated artifacts.
 Waterfall timeline showing multi-agent and tool span durations and costs.
 - Install: `npx shadcn@latest add @glaze/ai-trace-waterfall`
 - Import: `import { AiTraceWaterfall, AiTraceHeader, AiTraceAxis, AiTraceSpan, AiTraceInspector, AiTraceLegend } from '@/components/ui/ai-trace-waterfall'`
-- Registry Deps: @glaze/style, @glaze/tokens
+- Registry Deps: @glaze/motion, @glaze/style, @glaze/tokens
 - When to use: Agent observability and debugging panel showing nested spans, timing offset bars, token counts, and statuses
 - Alternatives: AiChainOfThought (Simplified user-facing reasoning steps); AiToolCall (Single tool invocation inputs and outputs inline in chat)
-- Keys: `Enter / Space` Expand or collapse child span nodes
+- Keys: `Enter / Space` Call onSelectSpan so the app can select the focused span
 
 **AiTraceWaterfall Props:**
 - `totalMs: number` (required) — Total duration scale for this run (ms)
@@ -2919,6 +2920,7 @@ Follow-up prompt with quick options and custom input that collapses to a summary
 - Registry Deps: @glaze/button, @glaze/input, @glaze/kbd, @glaze/motion, @glaze/style
 - When to use: Structured single-select, multi-select, or free-text follow-up card when the agent needs clarification before acting
 - Alternatives: AiConfirmation (The action is already defined and only needs approve or reject); AiSuggestions (Non-blocking quick follow-up chips sent immediately on click)
+- Keys: `Enter / Space` Choose the focused option · `1 / 2 / 3` Press the key set by shortcut to choose an option. Focus must be inside the expanded question and outside text fields · `Enter` Submit a nonempty answer from the text field
 
 **AiClarifyingQuestion Props:**
 - `value: string` — Selected or typed answer (controlled)
@@ -2932,7 +2934,7 @@ Follow-up prompt with quick options and custom input that collapses to a summary
 
 **AiClarifyingQuestionOption Props:**
 - `value: string` (required) — Option value (submitted as the answer)
-- `shortcut: string` — Number shortcut key, e.g. `1`, `2`, `3`, `4`
+- `shortcut: string` — Number key for this option, active when focus is inside the expanded question but outside text fields
 - `description: React.ReactNode`
 
 **AiClarifyingQuestionInput Props:**
@@ -3014,7 +3016,7 @@ Zoomable, pannable topology canvas with automatic layout and upstream/downstream
 - Registry Deps: @glaze/style, @glaze/tokens, @glaze/topology, @glaze/topology-edge, @glaze/topology-group, @glaze/topology-node
 - When to use: Pannable, zoomable node-and-edge topology canvas for microservice dependencies, cloud architecture, or data pipelines (with elkjs auto-layout)
 - Alternatives: SankeyChart (Proportional flow volumes between stages rather than interactive node graphs); TreeView (Pure hierarchical lists without a 2D connected canvas)
-- Keys: `Tab` Move focus between nodes, edges, and toolbar buttons · `Enter / Space` Select or deselect the focused node or edge · `Esc` Clear selection · `Enter（搜索框内）` Jump to the next matched node (Shift + Enter for previous)
+- Keys: `Tab / Shift + Tab` Move focus between nodes, edges, and toolbar controls · `Enter / Space` Select or deselect the focused node or edge · `Enter` In the search field, jump to the next matching node · `Shift + Enter` In the search field, jump to the previous matching node · `Esc` Clear the selection. In a nonempty search field, clear the query first
 
 **TopologyCanvas Props:**
 - `nodes: TopologyFlowNode[]` (required) — Topology nodes (including optional `topologyGroup` parent containers)
@@ -3123,6 +3125,8 @@ Toolbar, legend, and minimap controls for the topology canvas.
 - Install: `npx shadcn@latest add @glaze/topology-controls`
 - Import: `import { TopologyToolbar, TopologyToolbarGroup, TopologyToolbarSeparator, TopologyToolbarButton, TopologyToolbarSearch, TopologyToolbarStatusFilter, TopologyToolbarDirectionToggle, TopologyToolbarFlowToggle, TopologyToolbarDensityToggle, TopologyToolbarCollapseToggle, TopologyToolbarZoom, TopologyLegend, TopologyLegendItem, TopologyMinimap } from '@/components/ui/topology-controls'`
 - Registry Deps: @glaze/button, @glaze/status-dot, @glaze/style, @glaze/tokens, @glaze/tooltip, @glaze/topology
+- When to use: Find nodes, filter by status, or adjust the topology view; Pass the same query to the value prop of TopologyToolbarSearch and the searchQuery prop of TopologyCanvas
+- Keys: `Enter` In the search field, jump to the next matching node · `Shift + Enter` In the search field, jump to the previous matching node · `Esc` Clear the selection. In a nonempty search field, clear the query first
 
 **TopologyToolbarButton Props:**
 - `tooltip: React.ReactNode` — Tooltip

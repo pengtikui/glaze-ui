@@ -28,7 +28,8 @@ npx shadcn@latest add @glaze/toggle-group
 
 | Key | Action |
 | --- | --- |
-| `← / →` | Move focus between buttons in the group |
+| `← / →` | Move focus between buttons in a horizontal group |
+| `↑ / ↓` | Move focus between buttons in a vertical group |
 | `Space / Enter` | Toggle the focused item |
 
 ## API Reference

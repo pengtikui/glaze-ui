@@ -27,10 +27,11 @@ npx shadcn@latest add @glaze/topology-canvas
 
 | Key | Action |
 | --- | --- |
-| `Tab` | Move focus between nodes, edges, and toolbar buttons |
+| `Tab / Shift + Tab` | Move focus between nodes, edges, and toolbar controls |
 | `Enter / Space` | Select or deselect the focused node or edge |
-| `Esc` | Clear selection |
-| `Enter（搜索框内）` | Jump to the next matched node (Shift + Enter for previous) |
+| `Enter` | In the search field, jump to the next matching node |
+| `Shift + Enter` | In the search field, jump to the previous matching node |
+| `Esc` | Clear the selection. In a nonempty search field, clear the query first |
 
 ## API Reference
 

@@ -3,7 +3,7 @@
   "name": "command",
   "type": "registry:ui",
   "title": "Command",
-  "description": "⌘K search and command palette.",
+  "description": "A palette for finding pages and running commands.",
   "dependencies": [
     "@base-ui/react",
     "@phosphor-icons/react",

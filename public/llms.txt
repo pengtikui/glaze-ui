@@ -35,7 +35,7 @@
 - [SegmentedControl](/llms/components/segmented-control.md): Pill-shaped switcher for selecting one option from a small set.
 - [Skeleton](/llms/components/skeleton.md): Loading placeholder block that adapts to the surrounding card tone.
 - [EmptyState](/llms/components/empty-state.md): Placeholder view with prompt and actions for empty lists, tables, or chats.
-- [Kbd](/llms/components/kbd.md): Keycap label for displaying keyboard keys and shortcut combinations.
+- [Kbd](/llms/components/kbd.md): A label for keys and key combinations. Bind shortcuts in your app.
 - [RollingNumber](/llms/components/rolling-number.md): Tabular numeric display that smoothly animates value transitions.
 - [KeyValueList](/llms/components/key-value-list.md): Key-value property list with copy and masked secrets that can load on demand.
 - [JsonViewer](/llms/components/json-viewer.md): Structured JSON viewer with syntax coloring, collapse counts, and JSONPath copy.
@@ -72,7 +72,7 @@
 - [Select](/llms/components/select.md): Dropdown select control with option groups.
 - [Combobox](/llms/components/combobox.md): Searchable dropdown select supporting single and multiple values.
 - [Autocomplete](/llms/components/autocomplete.md): Text input that shows matching suggestions as you type.
-- [Command](/llms/components/command.md): ⌘K search and command palette.
+- [Command](/llms/components/command.md): A palette for finding pages and running commands.
 - [Menu](/llms/components/menu.md): Dropdown menu triggered by a button.
 - [ContextMenu](/llms/components/context-menu.md): Menu opened by right-clicking a target area.
 - [Menubar](/llms/components/menubar.md): Desktop-style top menu bar.

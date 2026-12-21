@@ -24,15 +24,15 @@ npx shadcn@latest add @glaze/combobox
 | --- | --- |
 | [Select](/llms/components/select.md) | Small option sets (≤ 10) without search filtering |
 | [Autocomplete](/llms/components/autocomplete.md) | Free-text entry where suggestions are optional hints |
-| [Command](/llms/components/command.md) | Global quick navigation or mixed command execution (⌘K palette) |
+| [Command](/llms/components/command.md) | Global search, page navigation, or command execution |
 
 ## Keyboard & Reduced Motion
 
 | Key | Action |
 | --- | --- |
-| `↑ / ↓` | Move highlight through filtered results |
-| `Enter` | Select highlighted item (or append tag in multi-select) |
-| `Backspace` | Remove the last selected tag when input is empty |
+| `↑ / ↓` | Move the highlight through filtered results |
+| `Enter` | Select the highlighted item or toggle it in multiple mode. ComboboxTagInput adds the typed text as a tag |
+| `Backspace` | When the input is empty, remove the last chip. In ComboboxTagInput, press once to mark the last tag and again to remove it |
 | `Esc` | Close the dropdown list |
 
 - **Reduced Motion**: Automatically disables transitions and pulse animations when reduced motion is enabled

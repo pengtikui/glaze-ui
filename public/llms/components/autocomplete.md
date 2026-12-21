@@ -29,8 +29,8 @@ npx shadcn@latest add @glaze/autocomplete
 
 | Key | Action |
 | --- | --- |
-| `↑ / ↓` | Move through suggestions |
-| `Enter` | Fill input with the highlighted suggestion |
+| `↑ / ↓` | Move the highlight through suggestions |
+| `Enter` | Fill the input with the highlighted suggestion |
 | `Esc` | Dismiss the suggestion list |
 
 ## API Reference

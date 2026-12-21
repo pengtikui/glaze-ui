@@ -26,8 +26,9 @@ npx shadcn@latest add @glaze/calendar
 
 | Key | Action |
 | --- | --- |
-| `↑ / ↓ / ← / →` | Move focus by day or week |
-| `PageUp / PageDown` | Switch to previous or next month |
+| `← / →` | Move focus by one day |
+| `↑ / ↓` | Move focus by one week |
+| `PageUp / PageDown` | Go to the previous or next month |
 
 ## API Reference
 

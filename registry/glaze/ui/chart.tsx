@@ -24,7 +24,7 @@ export interface ChartContainerProps extends Omit<React.ComponentProps<'div'>, '
   config?: ChartConfig
   /** Card theme the colors follow; inherits from the enclosing Tile by default */
   tone?: TileTone
-  /** Data summary read point by point with arrow keys (← / → / Home / End); when passed, the chart becomes focusable and announces via aria-live */
+  /** Data point summaries. A nonempty array enables chart focus, keyboard navigation and aria-live announcements */
   a11ySummary?: readonly string[]
   /** Recharts chart, e.g. `<AreaChart>`, `<BarChart>` */
   children: React.ReactNode

@@ -17,8 +17,8 @@ npx shadcn@latest add @glaze/alert-dialog
 
 ## When to Use & Alternatives
 
-- Destructive actions or mandatory decisions (delete data, disable account, discard unsaved changes)
-- Ignores backdrop clicks, requiring an explicit confirm or cancel action
+- Confirm before deleting data, disabling an account, or discarding unsaved changes
+- Esc closes the dialog. Clicking the backdrop leaves it open
 
 | Alternative | When to Choose It Instead |
 | --- | --- |
@@ -29,8 +29,8 @@ npx shadcn@latest add @glaze/alert-dialog
 
 | Key | Action |
 | --- | --- |
-| `Tab` | Move focus between cancel and confirm buttons |
-| `Esc` | Dismiss along the cancel path |
+| `Tab / Shift + Tab` | Cycle through focusable controls in the dialog |
+| `Esc` | Dismiss the dialog without clicking the Cancel button |
 
 - **Reduced Motion**: Automatically disables transitions and pulse animations when reduced motion is enabled
 

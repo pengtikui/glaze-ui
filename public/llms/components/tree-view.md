@@ -27,9 +27,9 @@ npx shadcn@latest add @glaze/tree-view
 
 | Key | Action |
 | --- | --- |
-| `↑ / ↓` | Move between visible tree nodes |
-| `→ / ←` | Expand branch, or collapse / move to parent node |
-| `Enter / Space` | Select node or toggle expansion |
+| `Tab / Shift + Tab` | Move focus between visible controls |
+| `→ / ←` | Press → to expand the focused branch or ← to collapse it |
+| `Enter / Space` | Toggle a branch or select a leaf |
 
 ## API Reference
 

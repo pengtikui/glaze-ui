@@ -58,6 +58,28 @@ export const PRESS_SCALE = 0.97
 export const PRESS_CLASS =
   'transition-[transform,background-color,color,filter,box-shadow] duration-150 ease-[cubic-bezier(0.2,0,0,1)] active:[transform:scale(0.97)]'
 
+let reducedMotionQuery: MediaQueryList | undefined
+
+function motionQuery() {
+  if (typeof window === 'undefined') return
+  return (reducedMotionQuery ??= window.matchMedia?.('(prefers-reduced-motion: reduce)'))
+}
+
+function subscribeToMotionPreference(notify: () => void) {
+  const query = motionQuery()
+  query?.addEventListener('change', notify)
+  return () => query?.removeEventListener('change', notify)
+}
+
+/** Null during SSR and hydration. Only start automatic motion after the browser opts in. */
+export function useReducedMotionPreference(): boolean | null {
+  return React.useSyncExternalStore(
+    subscribeToMotionPreference,
+    () => motionQuery()?.matches ?? false,
+    () => null,
+  )
+}
+
 /**
  * Context for floating overlay triggers (Menu, Popover, Tooltip, PreviewCard).
  * Any nested Button/Toggle reads this context and automatically disables press scaling

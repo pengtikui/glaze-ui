@@ -1356,7 +1356,7 @@ export function Example() {
       {
         id: 'no-close-button',
         title: '隐藏关闭按钮与禁止点遮罩关闭',
-        description: 'showCloseButton={false} 隐藏右上角关闭按钮，disablePointerDismissal 强制通过底部按钮操作。',
+        description: 'showCloseButton={false} 隐藏关闭按钮，disablePointerDismissal 禁止点遮罩关闭，仍可按 Esc 关闭。',
         render: () => (
           <Dialog disablePointerDismissal>
             <DialogTrigger render={<Button variant="secondary">必读协议</Button>} />
@@ -2247,7 +2247,7 @@ export function Example() {
         <div className="flex items-center gap-3">
           <Tooltip>
             <TooltipTrigger render={<Button variant="secondary" size="icon" aria-label="复制"><Copy size={16} /></Button>} />
-            <TooltipContent>复制 ⌘C</TooltipContent>
+            <TooltipContent>复制</TooltipContent>
           </Tooltip>
           <Tooltip>
             <TooltipTrigger render={<Button variant="secondary" size="icon" aria-label="设置"><Gear size={16} /></Button>} />
@@ -2264,7 +2264,7 @@ export function Example() {
     <div className="flex items-center gap-3">
       <Tooltip>
         <TooltipTrigger render={<Button variant="secondary" size="icon" aria-label="复制"><Copy size={16} /></Button>} />
-        <TooltipContent>复制 ⌘C</TooltipContent>
+        <TooltipContent>复制</TooltipContent>
       </Tooltip>
       <Tooltip>
         <TooltipTrigger render={<Button variant="secondary" size="icon" aria-label="设置"><Gear size={16} /></Button>} />
@@ -2344,6 +2344,7 @@ export function Example() {
       {
         id: 'rich-shortcut',
         title: '快捷键提示',
+        description: '提示只显示按键，快捷键由应用绑定。',
         minHeight: 150,
         render: () => (
           <Tooltip>

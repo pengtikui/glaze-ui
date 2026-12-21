@@ -31,5 +31,6 @@
   ">已排期<": ">Scheduled<",
   ">候补<": ">Backlog<",
   "{committedIds.size} 项": "{committedIds.size}",
-  "{items.length - committedIds.size} 项": "{items.length - committedIds.size}"
+  "{items.length - committedIds.size} 项": "{items.length - committedIds.size}",
+  "`已抓起「${item.title}」`": "`Picked up ${item.title}`"
 }

@@ -26,8 +26,10 @@ npx shadcn@latest add @glaze/resizable
 
 | Key | Action |
 | --- | --- |
-| `← / → / ↑ / ↓` | Adjust the resize handle position via keyboard |
-| `Home / End` | Collapse or expand to boundary sizes |
+| `← / →` | Resize side-by-side panels with the handle focused |
+| `↑ / ↓` | Resize stacked panels with the handle focused |
+| `Home / End` | Move the handle to its minimum or maximum position |
+| `Enter` | Collapse or restore the panel before the handle if it is collapsible |
 
 ## API Reference
 

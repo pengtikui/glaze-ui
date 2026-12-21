@@ -29,9 +29,9 @@ npx shadcn@latest add @glaze/slider
 
 | Key | Action |
 | --- | --- |
-| `← / → / ↑ / ↓` | Adjust slider value by step |
-| `PageUp / PageDown` | Adjust by large step |
-| `Home / End` | Jump to range minimum or maximum |
+| `← / → / ↑ / ↓` | Adjust the value by one step |
+| `PageUp / PageDown` | Adjust the value by the large step |
+| `Home / End` | Move the thumb to its lowest or highest allowed value |
 
 ## API Reference
 

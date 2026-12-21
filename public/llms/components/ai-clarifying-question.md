@@ -23,6 +23,14 @@ npx shadcn@latest add @glaze/ai-clarifying-question
 | [AiConfirmation](/llms/components/ai-confirmation.md) | The action is already defined and only needs approve or reject |
 | [AiSuggestions](/llms/components/ai-suggestions.md) | Non-blocking quick follow-up chips sent immediately on click |
 
+## Keyboard & Reduced Motion
+
+| Key | Action |
+| --- | --- |
+| `Enter / Space` | Choose the focused option |
+| `1 / 2 / 3` | Press the key set by shortcut to choose an option. Focus must be inside the expanded question and outside text fields |
+| `Enter` | Submit a nonempty answer from the text field |
+
 ## API Reference
 
 ### AiClarifyingQuestion
@@ -58,7 +66,7 @@ Extends: `Omit<React.ComponentProps<'button'>, 'value'>`
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
 | `value` | `string` | — | Option value (submitted as the answer) |
-| `shortcut?` | `string` | — | Number shortcut key, e.g. `1`, `2`, `3`, `4` |
+| `shortcut?` | `string` | — | Number key for this option, active when focus is inside the expanded question but outside text fields |
 | `description?` | `React.ReactNode` | — | — |
 
 ### AiClarifyingQuestionInput
@@ -275,7 +283,7 @@ export interface AiClarifyingQuestionOptionProps
   extends Omit<React.ComponentProps<'button'>, 'value'> {
   /** Option value (submitted as the answer) */
   value: string
-  /** Number shortcut key, e.g. `1`, `2`, `3`, `4` */
+  /** Number key for this option, active when focus is inside the expanded question but outside text fields */
   shortcut?: string
   description?: React.ReactNode
 }

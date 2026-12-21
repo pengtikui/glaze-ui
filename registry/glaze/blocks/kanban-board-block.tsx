@@ -1,7 +1,8 @@
 import * as React from 'react'
+import { Accessibility } from '@dnd-kit/dom'
 import { move } from '@dnd-kit/helpers'
-import { DragDropProvider } from '@dnd-kit/react'
-import { useSortable } from '@dnd-kit/react/sortable'
+import { DragDropProvider, PointerSensor } from '@dnd-kit/react'
+import { isSortable, useSortable } from '@dnd-kit/react/sortable'
 import {
   ArrowUpRight,
   CalendarBlank,
@@ -145,6 +146,8 @@ function TaskCard({
     group: columnId,
     type: 'task',
     accept: 'task',
+    // Task keys are handled locally. Column handles still use the default keyboard sensor.
+    sensors: [PointerSensor],
   })
   const priority = PRIORITY_META[task.priority]
   const active = isDragging || grabbed
@@ -154,10 +157,17 @@ function TaskCard({
       ref={ref}
       tabIndex={0}
       role="listitem"
-      aria-label={`${task.title}，按空格键抓起并用方向键移动`}
+      data-task-id={task.id}
+      aria-label={
+        grabbed
+          ? `${task.title}，按空格键放下，Esc 取消`
+          : `${task.title}，按空格键抓起并用方向键移动`
+      }
       data-dragging={active || undefined}
       onClick={onOpen}
-      onKeyDown={(e) => onKeyboardMove(e, task, columnId, index)}
+      onKeyDown={(e) => {
+        if (!isDragging && e.target === e.currentTarget) onKeyboardMove(e, task, columnId, index)
+      }}
       className={cn(
         'group/task flex cursor-grab flex-col gap-2.5 rounded-control bg-glaze-n0 p-3.5 outline-none select-none',
         'transition-[opacity,box-shadow] duration-150 focus-visible:ring-2 focus-visible:ring-glaze-periwinkle-500',
@@ -262,7 +272,8 @@ function BoardColumn({
           <button
             ref={handleRef}
             type="button"
-            aria-label={`拖拽调整「${column.title}」列顺序`}
+            aria-pressed={isDragging}
+            aria-label={`调整「${column.title}」列顺序，空格抓起或放下，左右键移动，Esc 取消`}
             className="inline-flex h-7 w-5 shrink-0 cursor-grab touch-none items-center justify-center rounded-full text-glaze-n500 outline-none hover:text-glaze-n900 focus-visible:ring-2 focus-visible:ring-glaze-periwinkle-500 active:cursor-grabbing"
           >
             <DotsSixVertical size={16} weight="bold" />
@@ -353,8 +364,18 @@ export function KanbanBoardBlock({
   const [priority, setPriority] = React.useState('all')
   const snapshot = React.useRef(tasks)
   const latest = React.useRef(tasks)
+  const boardRef = React.useRef<HTMLDivElement>(null)
+  const pendingFocus = React.useRef<string | null>(null)
   const nextId = React.useRef(300)
   latest.current = tasks
+
+  // Crossing columns (including rollback) remounts the card under a different parent.
+  React.useLayoutEffect(() => {
+    const id = pendingFocus.current
+    if (id === null) return
+    pendingFocus.current = null
+    boardRef.current?.querySelector<HTMLElement>(`[data-task-id="${CSS.escape(id)}"]`)?.focus()
+  }, [tasks, grabbedTaskId])
 
   const columnMap = React.useMemo(() => new Map(columns.map((c) => [c.id, c])), [columns])
   const total = Object.values(tasks).reduce((sum, list) => sum + list.length, 0)
@@ -387,15 +408,31 @@ export function KanbanBoardBlock({
     onTasksChange?.(next)
   }
 
+  const finishTaskMove = React.useCallback((id: string, canceled = false) => {
+    const current = latest.current
+    const columnId = findColumn(current, id)
+    setGrabbedTaskId(null)
+    if (canceled) setTasks(snapshot.current)
+    if (columnId === undefined) return
+    const index = current[columnId].findIndex((task) => task.id === id)
+    const task = current[columnId][index]
+    const colTitle = columnMap.get(columnId)?.title ?? columnId
+    setLiveMessage(
+      canceled
+        ? `已取消移动「${task.title}」`
+        : `已放置「${task.title}」在「${colTitle}」第 ${index + 1} 位`,
+    )
+    if (!canceled) onTasksChange?.(current)
+  }, [columnMap, onTasksChange])
+
   const handleKeyboardMove = React.useCallback(
     (e: React.KeyboardEvent<HTMLDivElement>, task: KanbanTask, columnId: string, index: number) => {
-      if (e.key === ' ') {
+      if (e.defaultPrevented) return
+      if (e.key === ' ' || e.key === 'Enter') {
         e.preventDefault()
+        if (e.repeat) return
         if (grabbedTaskId === task.id) {
-          setGrabbedTaskId(null)
-          const colTitle = columnMap.get(columnId)?.title ?? columnId
-          setLiveMessage(`已放置「${task.title}」在「${colTitle}」第 ${index + 1} 位`)
-          onTasksChange?.(latest.current)
+          finishTaskMove(task.id)
         } else {
           snapshot.current = latest.current
           setGrabbedTaskId(task.id)
@@ -406,9 +443,8 @@ export function KanbanBoardBlock({
       if (grabbedTaskId !== task.id) return
       if (e.key === 'Escape') {
         e.preventDefault()
-        setTasks(snapshot.current)
-        setGrabbedTaskId(null)
-        setLiveMessage(`已取消移动「${task.title}」`)
+        pendingFocus.current = task.id
+        finishTaskMove(task.id, true)
         return
       }
       if (e.key === 'ArrowUp' || e.key === 'ArrowDown') {
@@ -421,6 +457,7 @@ export function KanbanBoardBlock({
         if (!moved) return
         copy.splice(nextIndex, 0, moved)
         const next = { ...latest.current, [columnId]: copy }
+        pendingFocus.current = task.id
         setTasks(next)
         const colTitle = columnMap.get(columnId)?.title ?? columnId
         setLiveMessage(`「${task.title}」已移至「${colTitle}」第 ${nextIndex + 1} 位`)
@@ -434,12 +471,13 @@ export function KanbanBoardBlock({
         const srcList = (latest.current[columnId] ?? []).filter((t) => t.id !== task.id)
         const dstList = [task, ...(latest.current[nextColId] ?? [])]
         const next = { ...latest.current, [columnId]: srcList, [nextColId]: dstList }
+        pendingFocus.current = task.id
         setTasks(next)
         const colTitle = columnMap.get(nextColId)?.title ?? nextColId
         setLiveMessage(`「${task.title}」已移至「${colTitle}」第 1 位`)
       }
     },
-    [grabbedTaskId, columnOrder, columnMap, onTasksChange],
+    [grabbedTaskId, columnOrder, columnMap, finishTaskMove],
   )
 
   return (
@@ -499,33 +537,57 @@ export function KanbanBoardBlock({
       </div>
 
       <DragDropProvider
-        onDragStart={() => {
+        // The block owns drag announcements and ARIA state for both input methods.
+        plugins={(defaults) => defaults.filter((plugin) => plugin !== Accessibility)}
+        onDragStart={({ operation: { source } }) => {
           snapshot.current = latest.current
+          if (!source) return
+          const id = String(source.id)
+          const label = source.type === 'column' ? columnMap.get(id)?.title ?? id : id
+          setLiveMessage(`已抓起「${label}」`)
         }}
         onDragOver={(event) => {
-          if (event.operation.source?.type === 'column') return
+          const { source, target } = event.operation
+          if (source?.type === 'column') {
+            if (isSortable(target) && target.id !== source.id) {
+              const label = columnMap.get(String(source.id))?.title ?? source.id
+              setLiveMessage(`「${label}」列已移至第 ${target.sortable.index + 1} 位`)
+            }
+            return
+          }
           setTasks((prev) => move(prev, event))
         }}
         onDragEnd={(event) => {
           const { source } = event.operation
           if (!source) return
-          if (event.canceled) {
-            if (source.type === 'task') setTasks(snapshot.current)
-            return
-          }
+          const id = String(source.id)
           if (source.type === 'column') {
-            setColumnOrder((prev) => move(prev, event))
+            const label = columnMap.get(id)?.title ?? id
+            if (event.canceled) {
+              setLiveMessage(`已取消移动「${label}」列`)
+              return
+            }
+            const next = move(columnOrder, event)
+            setColumnOrder(next)
+            setLiveMessage(`已将「${label}」列放在第 ${next.indexOf(id) + 1} 位`)
             return
           }
-          const from = findColumn(snapshot.current, String(source.id))
-          const to = findColumn(latest.current, String(source.id))
+          finishTaskMove(id, event.canceled)
+          if (event.canceled) return
+          const from = findColumn(snapshot.current, id)
+          const to = findColumn(latest.current, id)
           if (to && from !== to) {
             toast({ title: `${source.id} 已移至「${columnMap.get(to)?.title ?? to}」`, status: 'normal' })
           }
-          onTasksChange?.(latest.current)
         }}
       >
-        <div className="overflow-x-auto">
+        <div
+          ref={boardRef}
+          className="overflow-x-auto"
+          onBlur={() => {
+            if (grabbedTaskId !== null && pendingFocus.current === null) finishTaskMove(grabbedTaskId)
+          }}
+        >
           <div
             className="grid min-w-[880px] items-start gap-3"
             style={{ gridTemplateColumns: `repeat(${columnOrder.length}, minmax(0, 1fr))` }}

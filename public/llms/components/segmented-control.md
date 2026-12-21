@@ -30,8 +30,9 @@ npx shadcn@latest add @glaze/segmented-control
 
 | Key | Action |
 | --- | --- |
-| `← / →` | Move focus and switch between adjacent segments |
-| `Home / End` | Jump to the first or last segment |
+| `← / →` | Move focus to the adjacent segment without changing the selection |
+| `Home / End` | Focus the first or last segment |
+| `Enter / Space` | Select the focused segment |
 
 - **Reduced Motion**: Automatically disables transitions and pulse animations when reduced motion is enabled
 

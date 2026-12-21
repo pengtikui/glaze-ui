@@ -28,8 +28,8 @@ npx shadcn@latest add @glaze/accordion
 
 | Key | Action |
 | --- | --- |
-| `Enter / Space` | Expand or collapse the active panel |
-| `↑ / ↓` | Move focus between accordion triggers |
+| `Enter / Space` | Expand or collapse the focused panel |
+| `Tab / Shift + Tab` | Follow the page tab order, including controls in expanded panels |
 
 - **Reduced Motion**: Automatically disables transitions and pulse animations when reduced motion is enabled
 

@@ -19,6 +19,7 @@ npx shadcn@latest add @glaze/menu
 
 - Button-triggered dropdown of actions (edit, duplicate, export, delete) and submenus
 - Items run commands or toggle settings rather than acting as a form value picker
+- MenuShortcut displays the key combination. Bind the shortcut in your app
 
 | Alternative | When to Choose It Instead |
 | --- | --- |
