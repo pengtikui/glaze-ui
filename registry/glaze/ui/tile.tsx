@@ -49,7 +49,8 @@ const SIZE_CLASSES: Record<TileSize, string> = {
 }
 
 /**
- * Card container. Background and text color are set via `--tile-bg` / `--tile-ink`; `bg-*` and `text-*` in `className` override them directly.
+ * Card container. Background, text and hairline border colors are set via `--tile-bg` / `--tile-ink` / `--tile-border`;
+ * `bg-*`, `text-*` and `border-*` in `className` override them directly.
  * Children can follow the card colors with `--tile-bg`, `--tile-ink`, `--tile-soft`, `--tile-accent`, `--tile-track`.
  */
 export function Tile({
@@ -82,7 +83,7 @@ export function Tile({
         data-size={size}
         onClick={handleClick}
         className={cn(
-          'relative flex flex-col justify-between overflow-hidden rounded-tile bg-(--tile-bg) p-6 text-(--tile-ink) contain-[layout_style]',
+          'relative flex flex-col justify-between overflow-hidden rounded-tile border border-(--tile-border) bg-(--tile-bg) p-6 text-(--tile-ink) contain-[layout_style]',
           SIZE_CLASSES[size],
           // Dark cards stay dark in both color modes; their content uses the light-on-dark variable set
           theme.dark && 'glaze-on-dark',
@@ -97,6 +98,12 @@ export function Tile({
             '--tile-soft': theme.soft,
             '--tile-accent': theme.accent,
             '--tile-track': theme.track,
+            // A hairline one step off the card background: light gray on white cards,
+            // a slightly deeper shade of the tone on tinted ones
+            '--tile-border':
+              tone === 'white'
+                ? 'var(--glaze-n50)'
+                : 'color-mix(in oklab, var(--tile-bg) 97.5%, var(--glaze-n900))',
             ...style,
           } as React.CSSProperties
         }

@@ -75,7 +75,7 @@ const row = (name) => {
 ${cell(r({ size: 60 }), L.ground, 96, 22)}${cell(r({ size: 26 }), L.ground, 48, 12)}${cell(r({ size: 24 }), L.ground, 40)}${cell(r({ size: 24 }), '#fff', 40)}${cell(r({ size: 20 }), L.ground, 32, 8)}${cell(r({ size: 16, texture: false }), L.ground, 24, 6)}${cell(r({ size: 16, texture: false }), '#fff', 24, 6)}
 <span class="dark">${cell(r({ size: 60, theme: 'dark' }), D.ground, 96, 22)}${cell(r({ size: 24, theme: 'dark' }), D.ground, 40)}${cell(r({ size: 24, theme: 'dark' }), '#181B21', 40)}${cell(r({ size: 16, theme: 'dark', texture: false }), D.ground, 24, 6)}</span></div>`;
 };
-const html = `<!doctype html><meta charset="utf-8"><style>body{margin:0;padding:16px;font:12px/1.4 -apple-system,"PingFang SC","Noto Sans CJK SC",sans-serif;color:#1B1F27;background:#F2F4F8}
+const html = `<!doctype html><meta charset="utf-8"><style>body{margin:0;padding:16px;font:12px/1.4 -apple-system,"PingFang SC","Noto Sans CJK SC",sans-serif;color:#1B1F27;background:#F7F8FB}
 .row{display:flex;align-items:center;gap:12px;height:160px}.name{width:120px}.name i{color:#6B7280;font-style:normal}.dark{display:flex;align-items:center;gap:12px;background:#0D0F13;padding:8px 12px;border-radius:16px;height:112px}
 .head{display:flex;gap:12px;color:#6B7280;height:20px}</style>
 <div class="head"><span style="width:120px">名称</span><span style="width:144px">144 · 参考线</span><span>96/60 · 48/26 · 40/24 · 白底 24 · 32/20 · 16 平涂 · 白底 16 ｜ 深色</span></div>${shown.map(row).join('')}`;
@@ -94,7 +94,7 @@ ${STEPS.map((q) => `<span class="f"><span class="b" style="background:${L.ground
 };
 let framesOk = false;
 if (moving.length) {
-  writeFileSync(`${out}/frames.html`, `<!doctype html><meta charset="utf-8"><style>body{margin:0;padding:16px;font:12px/1.4 -apple-system,"PingFang SC","Noto Sans CJK SC",sans-serif;color:#1B1F27;background:#F2F4F8}
+  writeFileSync(`${out}/frames.html`, `<!doctype html><meta charset="utf-8"><style>body{margin:0;padding:16px;font:12px/1.4 -apple-system,"PingFang SC","Noto Sans CJK SC",sans-serif;color:#1B1F27;background:#F7F8FB}
 .row{display:flex;align-items:center;gap:10px;height:124px}.name{width:120px}.name i{color:#6B7280;font-style:normal}.f{display:flex;flex-direction:column;align-items:center;gap:4px}.f em{font-style:normal;color:#6B7280}
 .b{display:grid;place-items:center;width:96px;height:96px;border-radius:22px;outline:1px dashed rgba(0,0,0,.12);outline-offset:-12px}.s{display:inline-grid;place-items:center;width:34px;height:34px;border-radius:9px;margin:0 2px}.say{width:200px;color:#374151}</style>
 ${moving.map(frameRow).join('')}`);

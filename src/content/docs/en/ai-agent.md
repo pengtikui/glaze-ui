@@ -30,7 +30,7 @@ Add this block to your project's `AGENTS.md`, `CLAUDE.md`, or `.cursor/rules/gla
 - Add: npx shadcn@latest add @glaze/<slug>
 - Docs: https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/{llms.txt,llms-full.txt,llms/selection-guide.md,llms/components/<slug>.md}
 - Visual:
-  1. Canvas `bg-glaze-canvas`. <Tile> cards: NO border, NO shadow.
+  1. Canvas `bg-glaze-canvas`. <Tile> cards: built-in hairline border, NO shadow; do not add border or shadow classes.
   2. Single-line controls (Button, Input, Select, Tabs, SegmentedControl…): rounded-full, h-10, `bg-glaze-n25`, no border.
   3. Radii: Tile/Dialog/Drawer 24px, popups 16px, inset/multiline 14px, list rows 10px, menu items and icon boxes 8px.
   4. One accent: selection, focus, links, progress and the first chart series use `glaze-accent-*` / `hue="accent"`. Set the brand with `glaze-accent-<hue>` on `<html>` (or assign `--glaze-accent-50…900`). Cards ≈70% `white`, 20% `accent`, ≤2 deep; other hues only for status and categories.

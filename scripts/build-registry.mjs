@@ -1220,8 +1220,8 @@ fs.writeFileSync(path.join(PUBLIC_LLMS_DIR, 'getting-started.md'), gettingStarte
 const foundationsMd = `# Glaze Design Foundations & Strict Rules for AI Agents
 
 ## Canvas, Cards & Controls (CRITICAL)
-- Page canvas background MUST be \`bg-glaze-canvas\` (\`--glaze-canvas\`: \`#F2F4F8\` light / \`#0D0F13\` dark).
-- Cards (\`<Tile>\`) have **NO border and NO box-shadow** on the canvas in either theme; elevation is created purely by surface contrast (tile surface \`--glaze-n0\` or a tone against the canvas). A white card container that is not a \`<Tile>\` is \`rounded-tile bg-glaze-n0\`.
+- Page canvas background MUST be \`bg-glaze-canvas\` (\`--glaze-canvas\`: \`#F7F8FB\` light / \`#0D0F13\` dark).
+- Cards (\`<Tile>\`) draw their own hairline border one step off their background (\`--glaze-n50\` on white cards, a slightly deeper shade of the tone on tinted ones) and have **NO box-shadow**. Do NOT add \`border-*\` or \`shadow-*\` classes to a \`<Tile>\`. A white card container that is not a \`<Tile>\` is \`rounded-tile bg-glaze-n0\`.
 - Border radius scale:
   - \`rounded-tile\` (\`24px\`): \`Tile\`, \`Dialog\`, \`Drawer\`
   - \`rounded-overlay\` (\`16px\`): floating popups (\`Menu\`, \`Select\`, \`Popover\`, \`Combobox\`, \`ContextMenu\`, \`Toast\`)

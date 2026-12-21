@@ -21,7 +21,7 @@ Glaze 遵循 [llmstxt.org](https://llmstxt.org/) 规范自动生成实时同步�
 ```markdown
 You are building UI with the Glaze Design System (Base UI 1.9 + Tailwind v4 + Recharts v3 + Phosphor Icons).
 - Install components via shadcn CLI: `npx shadcn@latest add @glaze/<name>` (first run `npx shadcn@latest add @glaze/style`).
-- Canvas background is `bg-glaze-canvas` (`#F2F4F8` light / `#0D0F13` dark). Cards (`<Tile>`) MUST have NO border and NO box-shadow.
+- Canvas background is `bg-glaze-canvas` (`#F7F8FB` light / `#0D0F13` dark). Cards (`<Tile>`) draw their own hairline border and have NO box-shadow; do not add `border-*` or `shadow-*` to them.
 - Single-line controls (Button, Input, Select, Combobox, Switch, Tabs, SegmentedControl) are `rounded-full` with `h-10` (40px) and soft `bg-glaze-n25` surface.
 - One accent: selection, focus, links, progress and the first chart series use `glaze-accent-*` / `hue="accent"`. Set the brand color with `glaze-accent-<hue>` on `<html>`. Cards are mostly `tone="white"`, some `tone="accent"`, at most one or two deep.
 - Type scale `text-2xs`…`text-6xl` only; sentences `text-sm`; `font-medium` labels, `font-semibold` titles, `font-bold` only on figures ≥ `text-3xl`.
@@ -57,7 +57,7 @@ You are building UI with the Glaze Design System (Base UI 1.9 + Tailwind v4 + Re
 | 常见错误（不要这样做） | 正确做法（Glaze 标准） |
 | --- | --- |
 | `<DialogTrigger asChild><Button>打开</Button></DialogTrigger>` | `<DialogTrigger render={<Button>打开</Button>} />` |
-| 给卡片加 `border border-gray-200 shadow-sm rounded-xl` | 使用 `<Tile tone="white" size="s">`（24px 圆角、无描边无阴影） |
+| 给卡片加 `border border-gray-200 shadow-sm rounded-xl` | 使用 `<Tile tone="white" size="s">`（24px 圆角、自带细边框、无阴影） |
 | `import { Plus } from 'lucide-react'` | `import { Plus } from '@phosphor-icons/react'` |
 | `import { cn } from '@/lib/utils'` | `import { cn } from 'cn'`（Glaze 使用 `shadcn-ui/cn`） |
 | `import { Button, Input } from '@/components/ui'` | `import { Button } from '@/components/ui/button'` 分文件导入 |

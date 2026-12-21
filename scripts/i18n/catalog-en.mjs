@@ -9,7 +9,7 @@ export const COMPONENTS_EN = {
     description: '4-column card grid (2 columns on tablet, 1 on mobile) with automatic dense packing.',
   },
   tile: {
-    description: 'Container for all cards with 15 tones and 5 grid sizes, without borders or shadows.',
+    description: 'Container for all cards with 15 tones and 5 grid sizes and a hairline border.',
     dataAttributes: {
       'data-tone': 'Current card tone (white | sky | mint | ... | ink)',
       'data-size': 'Current card grid size (s | w | t | l | f)',

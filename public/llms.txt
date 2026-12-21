@@ -24,7 +24,7 @@
 ## Components — Primitives & Layout
 
 - [Grid](/llms/components/grid.md): 4-column card grid (2 columns on tablet, 1 on mobile) with automatic dense packing.
-- [Tile](/llms/components/tile.md): Container for all cards with 15 tones and 5 grid sizes, without borders or shadows.
+- [Tile](/llms/components/tile.md): Container for all cards with 15 tones and 5 grid sizes and a hairline border.
 - [StatusPill](/llms/components/status-pill.md): Pill badge for 5 semantic states: normal, warning, error, info, and disabled.
 - [HueTag](/llms/components/hue-tag.md): Compact tag in 9 pastel hues.
 - [StatusDot](/llms/components/status-dot.md): Indicator dot for online or alert states, with optional pulse animation.

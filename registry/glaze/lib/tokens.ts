@@ -254,7 +254,7 @@ export type NeutralKey =
 /** `hex` / `darkHex` are the literal values per theme; `color` is the theme-aware reference. */
 export const NEUTRALS = [
   { key: 'n0', name: 'N0', hex: '#FFFFFF', darkHex: '#171A20', color: 'var(--glaze-n0)', use: '卡片、浮层' },
-  { key: 'canvas', name: 'Canvas', hex: '#ECF0F5', darkHex: '#0D0E12', color: 'var(--glaze-canvas)', use: '页面背景' },
+  { key: 'canvas', name: 'Canvas', hex: '#F7F8FB', darkHex: '#0D0F13', color: 'var(--glaze-canvas)', use: '页面背景' },
   { key: 'n25', name: 'N25', hex: '#F6F7F9', darkHex: '#1F2229', color: 'var(--glaze-n25)', use: '内嵌区块、表单控件' },
   { key: 'n50', name: 'N50', hex: '#F1F2F5', darkHex: '#242830', color: 'var(--glaze-n50)', use: '胶囊轨道、次级按钮' },
   { key: 'n100', name: 'N100', hex: '#E9EBEF', darkHex: '#2B3039', color: 'var(--glaze-n100)', use: '分隔线、浮层描边' },

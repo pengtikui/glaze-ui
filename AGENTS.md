@@ -215,7 +215,7 @@ src/
 
 ### 形状与层级
 
-- 页面背景 `bg-glaze-canvas`。`<Tile>` 不加 `border`、不加 `shadow-*`，只靠底色区分层级；只有浮层（Menu、Popover、Select、Dialog、Drawer、Toast）有轻描边和阴影。不用 `<Tile>` 的白色卡片容器写 `rounded-tile bg-glaze-n0`。
+- 页面背景 `bg-glaze-canvas`。`<Tile>` 自带一圈比底色稍深的细边框（白卡 `n50`，彩色卡取同色系稍深一点），不要再加 `border` 或 `shadow-*`；只有浮层（Menu、Popover、Select、Dialog、Drawer、Toast）有轻描边和阴影。不用 `<Tile>` 的白色卡片容器写 `rounded-tile bg-glaze-n0`。
 - 圆角分层：`rounded-tile`（24px）用于 Tile、Dialog、Drawer；`rounded-overlay`（16px）用于浮层与 Toast；`rounded-inner`（14px）用于内嵌块、Textarea、FieldSet、Accordion；`rounded-control`（10px）用于列表行和滑块轨道；`rounded-item` / `rounded-icon`（8px）用于菜单项、图标底色；`rounded-thumb`（6px）用于键帽。
 - **单行控件是胶囊形**：Button、Toggle、Input、Select、Combobox、DatePicker、NumberField（`PILL_CONTROL`）和 Tabs、SegmentedControl、ToggleGroup、Toolbar、Menubar 的轨道与里面的项都用 `rounded-full`；标签、Switch、头像、进度条同样是 `rounded-full`。
 - 单行控件高度 40px（`h-10`），小号 32px（`h-8`）；输入类控件用 `CONTROL_SOFT` / `CONTROL_WHITE`，默认无描边，聚焦时显示强调色焦点环。

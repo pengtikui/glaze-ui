@@ -134,7 +134,7 @@
           "shadow-glaze-modal": "var(--glaze-shadow-modal)"
         },
         "light": {
-          "glaze-canvas": "#F2F4F8",
+          "glaze-canvas": "#F7F8FB",
           "glaze-n0": "#FFFFFF",
           "glaze-n25": "#F6F7F9",
           "glaze-n50": "#F1F2F5",
@@ -29192,7 +29192,7 @@
       "name": "tile",
       "type": "registry:ui",
       "title": "Tile",
-      "description": "Container for all cards with 15 tones and 5 grid sizes, without borders or shadows.",
+      "description": "Container for all cards with 15 tones and 5 grid sizes and a hairline border.",
       "dependencies": [
         "cn"
       ],

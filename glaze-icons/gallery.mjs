@@ -24,7 +24,7 @@ const col = (theme) => `<section class="${theme}"><h1>Glaze Icons · ${theme ===
 const rows = cats.reduce((s, c) => s + Math.ceil(names.filter((n) => ICONS[n].cat === c).length / 6), 0);
 const html = `<!doctype html><html lang="zh-CN"><meta charset="utf-8"><title>Glaze Icons</title><style>
 body{margin:0;display:flex;font:12px/1.35 -apple-system,"PingFang SC","Noto Sans CJK SC",sans-serif}
-section{flex:1;padding:24px}.light{background:#F2F4F8;color:#1B1F27}.dark{background:#0D0F13;color:#EDEFF3}
+section{flex:1;padding:24px}.light{background:#F7F8FB;color:#1B1F27}.dark{background:#0D0F13;color:#EDEFF3}
 h1{font-size:17px;margin:0 0 4px}h2{font-size:13px;margin:20px 0 10px;opacity:.7}
 .grid{display:grid;grid-template-columns:repeat(6,84px);gap:14px 8px}figure{margin:0;text-align:center}
 .box{display:grid;place-items:center;width:56px;height:56px;border-radius:14px;margin:0 auto 6px}code{opacity:.6;font-size:11px}

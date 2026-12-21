@@ -17,7 +17,7 @@ order: 1
 
 ## Conventions
 
-- Cards have no border or shadow; they separate from the page canvas through background contrast alone. Only floating overlays carry shadows.
+- Cards have a hairline border slightly deeper than their background and no shadow. Only floating overlays carry shadows.
 - Single-line controls are pill-shaped (`rounded-full`) at `40px` height.
 - There is one accent color, periwinkle by default. Add `glaze-accent-<hue>` to `<html>` to switch it to your brand.
 - Colors use token classes (`bg-glaze-*` / `text-glaze-*`) instead of hard-coded values, so [dark mode](/en/docs/foundations#dark-mode) works automatically.

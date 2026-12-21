@@ -139,7 +139,7 @@
 .light,
 .glaze-on-dark {
   /* Neutrals */
-  --glaze-canvas: #F2F4F8;
+  --glaze-canvas: #F7F8FB;
   --glaze-n0: #FFFFFF;
   --glaze-n25: #F6F7F9;
   --glaze-n50: #F1F2F5;
@@ -302,7 +302,7 @@
 /* ================================================================
    Dark Theme
    · Canvas is the deepest layer; tiles sit one step above it, so hierarchy
-     still comes from surface contrast alone (no borders, no shadows).
+     still comes from surface contrast plus the tile hairline (no shadows).
    · Neutrals mirror: n0 = tile surface … n900 = body text.
    · Hue scales mirror: 50/100/300 become low-chroma deep tints (surfaces),
      500 keeps the brand accent, 700/900 become the pastel inks.

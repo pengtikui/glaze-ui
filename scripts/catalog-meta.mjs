@@ -48,7 +48,7 @@ export const COMPONENTS_CATALOG = [
     cnTitle: '卡片',
     category: 'primitives',
     kind: 'primitive',
-    description: '所有卡片的容器：15 种底色、5 种尺寸，无描边无阴影。',
+    description: '所有卡片的容器：15 种底色、5 种尺寸，自带细边框。',
     parts: ['Tile', 'useTileTheme'],
     dataAttributes: [
       { attr: 'data-tone', desc: '当前卡片色调（white | sky | mint | ... | ink）' },
