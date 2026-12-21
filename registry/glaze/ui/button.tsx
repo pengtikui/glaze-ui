@@ -20,7 +20,7 @@ export interface ButtonProps
   size?: ButtonSize
   /** `soft` 样式的颜色 */
   hue?: Hue
-  /** 按下时缩小到 0.97；作为浮层触发器时自动关闭 */
+  /** 按下时缩小到 0.97；作为浮层触发器或放在 ButtonGroup 里时自动关闭 */
   pressScale?: boolean
   className?: string
 }
@@ -58,6 +58,8 @@ const VARIANT_CLASSES: Record<Exclude<ButtonVariant, 'soft'>, string> = {
     'bg-glaze-coral-900 text-glaze-on-inverse hover:brightness-90 data-popup-open:brightness-90',
 }
 
+const ButtonGroupContext = React.createContext(false)
+
 export function Button({
   variant = 'primary',
   size = 'md',
@@ -68,7 +70,9 @@ export function Button({
   ...props
 }: ButtonProps) {
   const isPopupTrigger = useIsPopupTrigger()
-  const enablePressScale = !disabled && pressScale && !isPopupTrigger
+  // 组内单个按钮缩小会和相邻按钮脱开，露出拼接一侧的直角
+  const inGroup = React.useContext(ButtonGroupContext)
+  const enablePressScale = !disabled && pressScale && !isPopupTrigger && !inGroup
 
   return (
     <BaseButton
@@ -106,23 +110,25 @@ export function ButtonGroup({
   ...props
 }: ButtonGroupProps) {
   return (
-    <div
-      data-slot="button-group"
-      data-orientation={orientation}
-      role="group"
-      className={cn(
-        'inline-flex items-stretch',
-        // 分隔线跟随按钮自身的文字色，任何样式与明暗模式下都看得见
-        '[&>*:not(:first-child)]:border-current/15',
-        // 聚焦环不被相邻按钮盖住
-        '[&>*]:focus-visible:relative [&>*]:focus-visible:z-10',
-        // 图标按钮是固定的 40px 方形，在组里改为跟随同组按钮的高度（纵向时跟随宽度）
-        orientation === 'horizontal'
-          ? 'flex-row [&>*:not(:first-child)]:rounded-l-none [&>*:not(:last-child)]:rounded-r-none [&>*:not(:first-child)]:border-l [&>[data-size=icon]]:h-auto [&>[data-size=icon]]:min-h-10'
-          : 'flex-col [&>*:not(:first-child)]:rounded-t-none [&>*:not(:last-child)]:rounded-b-none [&>*:not(:first-child)]:border-t [&>[data-size=icon]]:w-auto [&>[data-size=icon]]:min-w-10',
-        className,
-      )}
-      {...props}
-    />
+    <ButtonGroupContext.Provider value={true}>
+      <div
+        data-slot="button-group"
+        data-orientation={orientation}
+        role="group"
+        className={cn(
+          'inline-flex items-stretch',
+          // 分隔线跟随按钮自身的文字色，任何样式与明暗模式下都看得见
+          '[&>*:not(:first-child)]:border-current/15',
+          // 聚焦环不被相邻按钮盖住
+          '[&>*]:focus-visible:relative [&>*]:focus-visible:z-10',
+          // 图标按钮是固定的 40px 方形，在组里改为跟随同组按钮的高度（纵向时跟随宽度）
+          orientation === 'horizontal'
+            ? 'flex-row [&>*:not(:first-child)]:rounded-l-none [&>*:not(:last-child)]:rounded-r-none [&>*:not(:first-child)]:border-l [&>[data-size=icon]]:h-auto [&>[data-size=icon]]:min-h-10'
+            : 'flex-col [&>*:not(:first-child)]:rounded-t-none [&>*:not(:last-child)]:rounded-b-none [&>*:not(:first-child)]:border-t [&>[data-size=icon]]:w-auto [&>[data-size=icon]]:min-w-10',
+          className,
+        )}
+        {...props}
+      />
+    </ButtonGroupContext.Provider>
   )
 }
